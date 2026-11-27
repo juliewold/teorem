@@ -29,6 +29,19 @@ export const LECTURE5 = {
             <div className="rule"><b>Fullt binærtre:</b> {rt("alle interne noder har to barn.")}</div>
             <div className="rule"><b>Komplett binærtre:</b> {rt("alle nivåene er fulle, bortsett fra det nederste, som er fylt fra venstre. Høyden blir $h = \\lfloor \\lg n \\rfloor$, altså $\\Theta(\\lg n)$.")}</div>
             <div className="rule"><b>Huskeregel:</b> {rt("et tre med $n$ noder har $n - 1$ kanter, fordi hver node unntatt roten har én forelder.")}</div>
+            <h3>Forskjellen på trestrukturene</h3>
+            <div style={{ overflowX: "auto" }}>
+            <table className="tab" style={{ minWidth: 520 }}>
+              <thead><tr><th>Egenskap</th><th>Tre</th><th>Binærtre</th><th>Heap</th><th>Binært søketre</th></tr></thead>
+              <tbody>
+                <tr><td>Barn per node</td><td>{rt("ubegrenset")}</td><td>{rt("høyst 2")}</td><td>{rt("høyst 2")}</td><td>{rt("høyst 2")}</td></tr>
+                <tr><td>Rekkefølge</td><td>{rt("ingen")}</td><td>{rt("ingen")}</td><td>{rt("forelder $\\ge$ barn")}</td><td>{rt("venstre $<$ node $<$ høyre")}</td></tr>
+                <tr><td>Form</td><td>{rt("fritt")}</td><td>{rt("fritt")}</td><td>{rt("komplett: fylt fra venstre")}</td><td>{rt("fritt")}</td></tr>
+                <tr><td>Finn et tall</td><td>{rt("ingen egen regel")}</td><td>{rt("ingen egen regel")}</td><td>{rt("$O(n)$, ikke effektivt")}</td><td>{rt("$O(h)$")}</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <div className="rule"><b>Kort sagt:</b> {rt("et binærtre er et tre med to barn. En heap er et komplett binærtre med en rekkefølge mellom forelder og barn. Et binært søketre har rekkefølge mellom venstre, node og høyre.")}</div>
           </div>
         );
       }
@@ -44,8 +57,8 @@ export const LECTURE5 = {
             <SimBSTInsert />
             <h3>Søk, og hvor mange steg det tar</h3>
             <div className="rule"><b>h</b> {rt("er høyden på treet. Hvert steg i søket går ett nivå ned, så vi gjør høyst $h$ steg.")}</div>
-            <Eks tittel={"Utregning: kjøretid for TREE-SEARCH, linje for linje"}>
-            <RuntimeDerivation title="TREE-SEARCH" code={[["1", "while x ≠ NIL and k ≠ x.key"], ["2", "  if k < x.key: x = x.left"], ["3", "  else x = x.right"], ["4", "return x"]]} cols={["Antall ganger (verste tilfelle)"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange" }} rows={[{ line: "1", code: "while x ≠ NIL and k ≠ x.key", counts: ["$h + 2$"], why: "én test per nivå i søkeveien, pluss én test som stopper" }, { line: "2", code: "if k < x.key: x = x.left", counts: ["$h + 1$"], why: "høyst én gang per nivå" }, { line: "3", code: "else x = x.right", counts: ["$h + 1$"], why: "høyst én gang per nivå" }, { line: "4", code: "return x", counts: ["1"], why: "kjøres én gang" }]} sums={["[[blue:$(h + 2)$]] + [[purple:$(h + 1)$]] + [[teal:$(h + 1)$]] + [[orange:$1$]] = [[green:$O(h)$]]"]} result="$O(h)$. Hvert steg går ett nivå ned, og søket kan ikke gå dypere enn høyden." />
+            <Eks tittel={"Utregning: kjøretid for ITERATIVE-TREE-SEARCH, linje for linje"}>
+            <RuntimeDerivation title="ITERATIVE-TREE-SEARCH(x, k)" code={[["1", "while x ≠ NIL and k ≠ x.key"], ["2", "  if k < x.key"], ["3", "    x = x.left  eller  x = x.right"], ["4", "return x"]]} cols={["Antall ganger (verste tilfelle)"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange" }} rows={[{ line: "1", code: "while x ≠ NIL and k ≠ x.key", counts: ["$h + 2$"], why: "én test per nivå i søkeveien, pluss én test som stopper" }, { line: "2", code: "if k < x.key", counts: ["$h + 1$"], why: "én gang per nivå" }, { line: "3", code: "x = x.left eller x = x.right", counts: ["$h + 1$"], why: "bare én av grenene kjøres per nivå" }, { line: "4", code: "return x", counts: ["1"], why: "kjøres én gang" }]} sums={["[[blue:$(h + 2)$]] + [[purple:$(h + 1)$]] + [[teal:$(h + 1)$]] + [[orange:$1$]] = [[green:$O(h)$]]"]} result="$O(h)$. Hvert steg går ett nivå ned, og søket kan ikke gå dypere enn høyden." />
             </Eks>
             <SimBSTSearch />
             <div className="rule"><b>Iterativ søk:</b> {rt("samme søk skrevet som en løkke. Vi trenger ingen rekursjon, men kjøretiden er fortsatt $O(h)$.")}</div>
@@ -58,7 +71,7 @@ export const LECTURE5 = {
             </ul>
             <h3>Gjennomgang i sortert rekkefølge</h3>
             <p><b>Inorder-Tree-Walk</b> {rt("besøker venstre deltre, deretter roten, og så høyre deltre. Da kommer nøklene ut i sortert rekkefølge, i $\\Theta(n)$.")}</p>
-            <ExamSection ids={["e22d-8", "e24d-4", "o5-12"]} />
+            <ExamSection ids={["e22d-8", "e24d-4"]} />
             <SimHeight />
             <ul className="plain">
               <li><b>Tilfeldig innsetting:</b> {rt("forventet høyde er $\\Theta(\\lg n)$, så søk tar $\\Theta(\\lg n)$.")}</li>
@@ -66,7 +79,6 @@ export const LECTURE5 = {
               <li><b>Balanserte søketrær:</b> {rt("det finnes søketrær som holder høyden $\\Theta(\\lg n)$ uansett rekkefølge, for eksempel AVL-trær og rød-svarte trær. Her ser vi bare at de finnes.")}</li>
             </ul>
             <div className="rule"><b>Tree-Delete og Transplant:</b> {rt("kjenner du til, men de krever ikke grundig forståelse i pensum. Sletting tar også $O(h)$.")}</div>
-            <ExamSection ids={["o5-19"]} />
           </div>
         );
       }
@@ -98,7 +110,7 @@ export const LECTURE5 = {
               ], res: "MAX-HEAPIFY er $O(\\lg n)$ i verste tilfelle." }
             ]} />
             </Eks>
-            <ExamSection ids={["e23d-1e", "o5-6", "o5-8"]} />
+            <ExamSection ids={["e23d-1e"]} />
           </div>
         );
       }
@@ -109,7 +121,7 @@ export const LECTURE5 = {
           <div>
             <div className="rule"><b>Prioritetskø</b> {rt("er en samling der du alltid kan ta ut det største elementet. Maks-prioritetskø bruker maks-heap, og min-prioritetskø bruker min-heap.")}</div>
             <h3>Operasjonene</h3>
-            <table className="tab">
+            <div style={{ overflowX: "auto" }}><table className="tab" style={{ minWidth: 520 }}>
               <thead><tr><th>Operasjon</th><th>Hva skjer</th><th>Kjøretid</th></tr></thead>
               <tbody>
                 <tr><td>Max-Heap-Maximum</td><td>{rt("les ut toppen, A[1]")}</td><td>{rt("$\\Theta(1)$")}</td></tr>
@@ -118,9 +130,9 @@ export const LECTURE5 = {
                 <tr><td>Max-Heap-Insert</td><td>{rt("legg nytt element nederst med nøkkel $-\\infty$, og bruk Increase-Key til ønsket verdi")}</td><td>{rt("$O(\\lg n)$")}</td></tr>
                 <tr><td>Build-Max-Heap</td><td>{rt("gjør en vanlig tabell om til en heap")}</td><td>{rt("$\\Theta(n)$")}</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <div className="rule"><b>Min-heap:</b> {rt("er speilvendt: forelderen er minst. Min-Heap-Extract-Min og Min-Heap-Insert fungerer likt, med $O(\\lg n)$. Build-Min-Heap gjør en tabell om til en min-heap i $\\Theta(n)$.")}</div>
-            <div className="rule"><b>Increase-Key:</b> {rt("øk nøkkelen, og bytt elementet med forelderen så lenge det er større. Det stiger opptil $\\Theta(\\lg n)$ nivåer. Vi må også vite hvor objektet ligger i heapen (indeksen), for å finne det. Det brukes i Prim og Dijkstra.")}</div>
+            <div className="rule"><b>Increase-Key:</b> {rt("øk nøkkelen, og bytt elementet med forelderen så lenge det er større. Det stiger opptil $\\Theta(\\lg n)$ nivåer. Vi må også vite hvor objektet ligger i heapen (indeksen), for å finne det.")}</div>
             <div className="rule"><b>Andre prioritetskøer:</b> {rt("en lenket liste eller en dynamisk tabell gir innsetting i $\\Theta(1)$, men å finne og ta ut maksimum tar $\\Theta(n)$.")}</div>
                         <Eks tittel={"Utregning: Build-Max-Heap er Θ(n), ikke Θ(n lg n)"}>
             <MSol steps={[
@@ -139,7 +151,7 @@ export const LECTURE5 = {
             <div className="rule"><b>Hvorfor ikke Θ(n lg n)?</b> {rt("Å sette inn n elementer én og én koster $\\Theta(n \\lg n)$. Build-Max-Heap er raskere: nesten alle nodene står lavt, og der går MAX-HEAPIFY bare kort.")}</div>
             <SimBuildHeap />
             <SimPriorityQueue />
-            <ExamSection ids={["e25d-1", "e22d-11", "e24d-5", "o5-11", "e26a-15", "o5-7"]} />
+            <ExamSection ids={["e25d-1", "e22d-11", "e24d-5", "e26a-15"]} />
           </div>
         );
       }
@@ -160,15 +172,27 @@ export const LECTURE5 = {
             <h3>Kjøretid</h3>
             <div className="rule"><b>Beste tilfelle:</b> {rt("er alle elementene like, gjør MAX-HEAPIFY ingen ombyttinger, og kjøretiden blir $\\Theta(n)$.")}</div>
             <Eks tittel={"Utregning: kjøretid for Heapsort, linje for linje"}>
-            <RuntimeDerivation title="Heapsort" code={[["1", "BUILD-MAX-HEAP(A)"], ["2", "for i = n downto 2"], ["3", "  bytt A[1] og A[i]"], ["4", "  heap-size = heap-size − 1"], ["5", "  MAX-HEAPIFY(A, 1)"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink" }} rows={[{ line: "1", code: "BUILD-MAX-HEAP(A)", counts: ["1 gang, $\\Theta(n)$"], why: "bygger heapen én gang" }, { line: "2", code: "for i = n downto 2", counts: ["$n - 1$"], why: "én runde per plass, bakfra" }, { line: "3", code: "bytt A[1] og A[i]", counts: ["$n - 1$"], why: "én bytte per runde" }, { line: "4", code: "heap-size = heap-size − 1", counts: ["$n - 1$"], why: "én gang per runde" }, { line: "5", code: "MAX-HEAPIFY(A, 1)", counts: ["$n - 1$, hver $O(\\lg n)$"], why: "én vei ned gjennom heapen per runde" }]} sums={["[[blue:$\\Theta(n)$]] + [[pink:$(n - 1) \\cdot \\Theta(\\lg n)$]] = [[green:$\\Theta(n \\lg n)$]]"]} result="Heapsort er $\\Theta(n \\lg n)$ i alle tilfeller. Den er ikke stabil." />
+            <RuntimeDerivation title="HEAPSORT(A, n)" code={[["1", "BUILD-MAX-HEAP(A, n)"], ["2", "for i = n downto 2"], ["3", "  exchange A[1] with A[i]"], ["4", "  A.size = A.size − 1"], ["5", "  MAX-HEAPIFY(A, 1)"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink" }} rows={[{ line: "1", code: "BUILD-MAX-HEAP(A, n)", counts: ["1 gang, $\\Theta(n)$"], why: "bygger heapen én gang" }, { line: "2", code: "for i = n downto 2", counts: ["$n - 1$"], why: "én runde per plass, bakfra" }, { line: "3", code: "exchange A[1] with A[i]", counts: ["$n - 1$"], why: "én bytte per runde" }, { line: "4", code: "A.size = A.size − 1", counts: ["$n - 1$"], why: "én gang per runde" }, { line: "5", code: "MAX-HEAPIFY(A, 1)", counts: ["$n - 1$, hver $O(\\lg n)$"], why: "én vei ned gjennom heapen per runde" }]} sums={["[[blue:$\\Theta(n)$]] + [[pink:$(n - 1) \\cdot O(\\lg n)$]] = [[green:$O(n \\lg n)$]]"]} result="Verste tilfelle er $\\Theta(n \\lg n)$, siden MAX-HEAPIFY kan gå hele veien ned i heapen. Beste tilfelle, når alle elementene er like, er $\\Theta(n)$. Heapsort er ikke stabil." />
             </Eks>
-            <ExamSection ids={["e23a-13", "o5-10"]} />
+            <ExamSection ids={["e23a-13"]} />
           </div>
         );
       }
     },
     {
-      id: 6, title: "Eksamensrepetisjon", C: function T5t6() {
+      id: 6, title: "Øving 5", C: function T5t6Oving() {
+        return (
+          <div>
+            <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene er fra øving 5 og hører til forelesning 5. Du øver på indekser i heapen, tabellrepresentasjon, binære søketrær og heapsort. Ikke tatt med her: oppgave 4, 5 og 18 (Python og strengsøk), 16 og 17 (fritekst og frempek), 20 og 23 (bygger på nedre grense og øving 3), 24 og 26 (andre datastrukturer), og 25 (lang analyse, tas i repetisjon).")}</div>
+            <div className="rule"><b>Oppgave 21–22 fra øving 4:</b> {rt("hører til forelesning 5 fordi de handler om maks-heap. Løsningene følger lf-04.")}</div>
+            <div className="rule"><b>Slik jobber du:</b> {rt("Prøv først uten å se på svaret. Velg svaret, og les løsningen etterpå.")}</div>
+            <ExamSection title="Øvingsoppgaver til forelesning 5" ids={["o5-2", "o5-3", "o5-6", "o5-7", "o5-8", "o5-9", "o5-10", "o5-11", "o5-12", "o5-13", "o5-14", "o5-15", "o5-19", "o5-21", "o5-22", "o4-21", "o4-22"]} />
+          </div>
+        );
+      }
+    },
+    {
+      id: 7, title: "Eksamensrepetisjon", C: function T5t6() {
         const T = s => <TeX s={s} />;
         const Kort = ({ c, children }) => <div style={{ border: "2px solid " + c, borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}>{children}</div>;
         return (
@@ -184,7 +208,7 @@ export const LECTURE5 = {
             </div>
 
             <h3>Algoritmer</h3>
-            <table className="tab">
+            <div style={{ overflowX: "auto" }}><table className="tab" style={{ minWidth: 520 }}>
               <thead><tr><th>Algoritme</th><th><span style={{ color: "#16a34a" }}>Beste</span></th><th><span style={{ color: "#7c3aed" }}>Gjennomsnittlig</span></th><th><span style={{ color: "#dc2626" }}>Verste</span></th></tr></thead>
               <tbody>
                 <tr><td><b>Max-Heapify</b></td><td>{T("\\Theta(1)")}</td><td>{T("O(\\lg n)")}</td><td>{T("O(\\lg n)")}</td></tr>
@@ -195,7 +219,7 @@ export const LECTURE5 = {
                 <tr><td><b>Tree-Minimum / Successor</b></td><td>{T("\\Theta(1)")}</td><td>{T("\\Theta(\\lg n)")}</td><td>{T("\\Theta(n)")}</td></tr>
                 <tr><td><b>Inorder-Tree-Walk</b></td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <div className="small muted">* Heapsort er Θ(n) bare når alle elementene er like, så MAX-HEAPIFY ikke bytter noe. Ellers er den Θ(n lg n). Heap-operasjonene Extract-Max, Increase-Key og Insert er O(lg n) i verste tilfelle.</div>
 
             <h3>Formler</h3>
