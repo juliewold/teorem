@@ -194,11 +194,40 @@ export function VizAlgo({ makeSteps, codeLines, title, cards, defaultInput, comp
 }
 
 // Liten, statisk figur: viser en tilstand uten animasjon. Brukes der en animasjon er forklart tidligere.
+// Skalerer en figur med faste mål ned til tilgjengelig bredde, men ikke under minScale.
+// Er figuren fortsatt for bred, får den horisontal scrolling i stedet for å bli kuttet.
+export function FitScale({ children, minScale = 0.7 }) {
+  const outer = React.useRef(null);
+  const inner = React.useRef(null);
+  const [fit, setFit] = React.useState({ s: 1, h: null, scroll: false });
+  React.useLayoutEffect(() => {
+    const o = outer.current, i = inner.current;
+    if (!o || !i) return undefined;
+    const measure = () => {
+      const avail = o.clientWidth;
+      const natural = i.offsetWidth;
+      const s = natural > avail && avail > 0 ? Math.max(minScale, avail / natural) : 1;
+      const next = { s, h: Math.ceil(i.offsetHeight * s), scroll: natural * s > avail + 1 };
+      setFit(prev => (prev.s === next.s && prev.h === next.h && prev.scroll === next.scroll ? prev : next));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(o);
+    ro.observe(i);
+    return () => ro.disconnect();
+  }, [minScale]);
+  return (
+    <div ref={outer} className="fit-scale" style={{ width: "100%", height: fit.h ?? undefined, overflowX: fit.scroll ? "auto" : "visible" }}>
+      <div ref={inner} style={{ width: "max-content", transform: "scale(" + fit.s + ")", transformOrigin: "0 0" }}>{children}</div>
+    </div>
+  );
+}
+
 export function StaticArr({ values, sortedTo, ptr, roles, caption }) {
   const st = { slots: values.map((_, k) => k), lift: null, sorted: sortedTo || 0, roles: roles || {}, ptr: ptr || { i: null, j: null }, arcs: [], vals: values, banner: null };
   return (
     <figure style={{ margin: "8px 0", overflowX: "auto" }}>
-      <VizStage st={st} n={values.length} top={40} lifts={true} />
+      <FitScale><VizStage st={st} n={values.length} top={40} lifts={true} /></FitScale>
       {caption && <figcaption className="small muted">{caption}</figcaption>}
     </figure>
   );

@@ -64,7 +64,8 @@ export function AlgoBoard({ h, items, arrows, brackets, rows, rings }) {
   }, []);
   const X = p => (7 + p * 0.86) * W / 100;   // margen i hver side, så ytterste elementer ikke klippes   // 4 % margen i hver side, så ytterste elementer ikke klippes
   return (
-    <div ref={ref} style={{ position: "relative", width: "100%", height: h, borderRadius: 14, border: "1px solid var(--line)", background: "var(--surface)", overflow: "hidden", marginBottom: 10 }}>
+    <div style={{ width: "100%", overflowX: "auto" }}>
+    <div ref={ref} style={{ position: "relative", width: "100%", minWidth: 560, height: h, borderRadius: 14, border: "1px solid var(--line)", background: "var(--surface)", overflow: "auto", marginBottom: 10 }}>
       <svg width={W} height={h} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
         <defs>
           {Object.values(CL).map(c => (
@@ -106,7 +107,9 @@ export function AlgoBoard({ h, items, arrows, brackets, rows, rings }) {
         </div>
       ))}
     </div>
+    </div>
   );
+  
 }
 
 // ---------- Rekursjonstre (for rekurrenser i forelesning 3) ----------
