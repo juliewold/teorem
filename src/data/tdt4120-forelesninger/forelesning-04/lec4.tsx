@@ -2,7 +2,7 @@
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { CL } from "../shared/felles-algoritmefigurer";
 import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
-import { Eks, MSol } from "../forelesning-03/lec3-splitt-og-hersk";
+import { Eks, MSol, Treg } from "../forelesning-03/lec3-splitt-og-hersk";
 import { SimBucket, SimCounting, SimLowerBound, SimRadix, SimRandSelect } from "./lec4-simuleringer";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 
@@ -110,6 +110,7 @@ export const LECTURE4 = {
             <div className="rule"><div><b>Må kunne til eksamen:</b> {rt("Kjøretiden til Counting-Sort, Radix-Sort og Bucket-Sort (D3–D5). Bruke Randomized-Select og Select til å finne de k minste elementene (D6–D7).")}</div><div><b>Må forstå:</b> {rt("Hvorfor sammenligningsbasert sortering er Ω(n lg n) (D1). Hva stabil sortering er, og hvorfor Radix-Sort trenger den (D2, D4).")}</div><div><b>Trenger ikke til eksamen:</b> {rt("Grundig forståelse av hvordan Select virker inni.")}</div></div>
             <div className="rule"><b>Ja/nei-spørsmål:</b> en sammenligning, for eksempel «er a ≤ b?». Svaret er ja eller nei.</div>
             <h3>Hvorfor kan vi ikke gjøre bedre?</h3>
+            <div className="rule"><b>Kjipingen:</b> {rt("Tenk deg at en kjiping kjenner algoritmen din, og velger input som gir flest sammenligninger. Derfor må vi analysere verste tilfelle.")}</div>
             <ul className="plain">
               <li>Det finnes n! mulige rekkefølger av n tall. Med 3 tall er det 6.</li>
               <li>Ett spørsmål gir 2 svar. To spørsmål gir 4 svar. Tre spørsmål gir 8 svar.</li>
@@ -150,7 +151,8 @@ export const LECTURE4 = {
       id: 2, title: "Randomisert seleksjon", C: function T4t2() {
         return (
           <div>
-            <div className="rule"><b>Median:</b> det midterste tallet når tallene er sortert. For 5 tall er medianen det tredje.</div>
+            <div className="rule"><b>Median:</b> det midterste tallet når tallene er sortert. For 5 tall er medianen det tredje. Med partall bruker vi den nedre medianen, altså den til venstre av de to midterste.</div>
+            <div className="rule"><b>Antagelse i analysen:</b> {rt("verdiene er distinkte, altså ingen like tall. Da er det tydelig hvilken plass hvert tall har.")}</div>
             <div className="rule"><b>Det i-te minste</b> er tallet som ville stått på plass i i hvis tabellen var sortert. Det 1. minste er det minste tallet, og det n-te minste er det største.</div>
             <div className="rule"><b>Forventet</b> betyr gjennomsnittet over de tilfeldige valgene algoritmen gjør, uansett input. Det er ikke et gjennomsnitt over input, slik som i average-case.</div>
             <h3>Hvordan finner vi det i-te minste?</h3>
@@ -163,6 +165,23 @@ export const LECTURE4 = {
             <SimRandSelect />
             <h3>Kjøretid</h3>
             <Eks tittel={"Utregning: forventet kjøretid for Randomized-Select, T(n) = T(n/2) + n"}>
+            <MSol steps={[
+              { h: "Utrulling: hvert nivå halverer området", goal: "$T(n)$.", rows: [
+                { lab: "Første steg: $n$ for å dele, og videre med halvparten", m: "T(n) = n + T\\!\\left(\\frac{n}{2}\\right)" },
+                { lab: "Neste steg: $\\frac{n}{2}$ for å dele, og videre med en fjerdedel", m: "T(n) = n + \\frac{n}{2} + T\\!\\left(\\frac{n}{4}\\right)" },
+                { lab: "Etter $\\lg n$ steg er området 1, og $T(1) = 1$", m: "T(n) = n + \\frac{n}{2} + \\frac{n}{4} + \\cdots + 1" }
+              ]},
+              { h: "Summen", goal: "$T(n)$.", rows: [
+                { lab: "Halvering gir en geometrisk rekke: $1 + \\frac{1}{2} + \\frac{1}{4} + \\cdots$", m: "T(n) = n\\left(1 + \\frac{1}{2} + \\frac{1}{4} + \\cdots\\right) < 2n" },
+                { lab: "Eksakt, med $n = 2^k$: $n + \\frac{n}{2} + \\cdots + 1 = 2n - 1$", m: "T(n) = 2n - 1" }
+              ], res: "$T(n) = 2n - 1 = \\Theta(n)$ i forventning." }
+            ]} />
+            <Treg rows={[
+              { bokser: ["8"], kost: "kostnad $8$", label: "Nivå 1: alle 8 tall deles, og pivot er ett av dem" },
+              { bokser: ["4"], kost: "kostnad $4$", label: "Nivå 2: området er halvert" },
+              { bokser: ["2"], kost: "kostnad $2$", label: "Nivå 3" },
+              { bokser: ["1"], kost: "kostnad $1$", label: "Nivå 4: ett tall, ferdig" }
+            ]} total={"Sum: $8 + 4 + 2 + 1 = 15 = 2 \\cdot 8 - 1$"} />
             <MSol steps={[
               { h: "Rekurrensen i forventning", goal: "$T(n)$.", rows: [
                 { lab: "Hver runde koster $n$, og i forventning går vi videre med omtrent halvparten", m: "T(n) = T\\!\\left(\\frac{n}{2}\\right) + n" }
@@ -196,6 +215,7 @@ export const LECTURE4 = {
             <PseudoBlock title="Select(A, p, r, i)" lines={SELECT_LINES} />
             <PseudoBlock title="Partition-Around(A, p, r, x)" lines={PARTAROUND_LINES} />
             <div className="small muted">{rt("Læreboka bruker den øvre medianen av gruppemedianene her, ikke den nedre. Det er ikke viktig for resultatet, bare for hvilket tall som blir pivot.")}</div>
+            <div className="rule"><b>De k største:</b> {rt("det $k$-te største er det $(n - k + 1)$-te minste. Da finner Select det, og de andre tallene ligger på riktig side.")}</div>
             <Eks tittel={"Eksempel: median av medianer på 15 tall"}>
             <SelectFig />
             </Eks>
@@ -245,7 +265,7 @@ export const LECTURE4 = {
             <div className="rule"><b>Siffer:</b> ett av sifrene i tallet, for eksempel enerne, tierne eller hundrene. Radix-Sort sorterer først på enerne, så tierne, og så hundrene. <b>d</b> er antall siffer i tallene, og <b>k</b> er antall mulige verdier for hvert siffer (for desimaltall er k = 10).</div>
             <h3>Hvorfor stabil?</h3>
             <p>Etter at vi har sortert på et siffer, er tallene sortert etter de sifrene vi har sett så langt. Når vi sorterer på neste siffer, må like verdier for det sifferet beholde rekkefølgen. Ellers blir resultatet fra forrige siffer ødelagt.</p>
-            <div className="warn"><b>Feil:</b> å starte med det mest signifikante sifferet. Og å bruke en ustabil subrutine. Begge gir feil svar.</div>
+            <div className="warn"><b>Feil:</b> å starte med det mest signifikante sifferet (“motsatt retning”), og å bruke en ustabil subrutine. Begge gir feil svar. Bruk f.eks. Counting-Sort som subrutine.</div>
             <h3>Kjøretid</h3>
             <Eks tittel={"Utregning: kjøretid for Radix-Sort, linje for linje"}>
             <RuntimeDerivation title="Radix-Sort" code={[["1", "for i = 1 to d"], ["2", "  sort* A[1 : n] by digit i"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple" }} rows={[{ line: "1", code: "for i = 1 to d", counts: ["$d$"], why: "én runde per siffer" }, { line: "2", code: "sort* A[1 : n] by digit i", counts: ["$d \\cdot \\Theta(n + k)$"], why: "hver sortering koster Θ(n + k), som Counting-Sort" }]} sums={["[[blue:$d$]] · [[purple:$\\Theta(n + k)$]] = [[green:$\\Theta(d(n + k))$]]"]} result="$\\Theta(d(n + k))$. Når $d$ og $k$ er konstanter, er det $\\Theta(n)$. * Stabil sortering er påkrevd." />
