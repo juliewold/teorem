@@ -165,7 +165,7 @@ export const EXAM_CARDS_PART_1 = [
     ownOptions: true,
     options: [{ t: "$\\Theta(n)$", ok: false }, { t: "$\\Theta(n^2)$", ok: false }, { t: "$\\Theta(n^3)$", ok: true }, { t: "$\\Theta(n⁴)$", ok: false }],
     vis: { type: "bars", items: [
-      { label: "Linje 2 (i-løkken): n", value: 3, color: "var(--blue)" },
+      { label: "Linje 2 (i-løkken, m = m + 1): n", value: 3, color: "var(--blue)" },
       { label: "Linje 4 (j-løkken): n²", value: 9, color: "var(--purple)" },
       { label: "Linje 6 (k-løkken): n³", value: 27, color: "var(--pink)" }
     ] },
@@ -208,7 +208,7 @@ export const EXAM_CARDS_PART_1 = [
       { t: "$\\Theta(n)$", why: "Dette ville vært riktig om k ble lagt til med en fast verdi, ikke doblet." },
       { t: "$\\Theta(n^n)$", why: "Summen har bare n ledd, og hvert ledd er høyst 2ⁿ⁻¹." }
     ],
-    answer: "[[green:k]] blir 1, 2, 4, …, $2^n$⁻¹. Summen er $2^n$ − 1, altså $\\Theta(2^n)$."
+    answer: "[[green:k]] blir 1, 2, 4, …, $2^{n-1}$. Summen er $2^n - 1$, altså $\\Theta(2^n)$."
   },
   {
     id: "e25d-14", lecture: 1, theme: 4, year: 2025, term: "15. desember 2025", oppg: 14,
@@ -400,9 +400,6 @@ export const EXAM_CARDS_PART_1 = [
       { t: "$\\Theta(n^2)$", why: "Θ krever både øvre og nedre grense. Her har vi bare nedre." }
     ],
     answer: "$\\Omega(n + \\Theta(n^2) + \\mathcal{O}(n^3))$ forenkles til [[green:$\\Omega(n^2)$]]."
-  },
-  {
-    id: "e23a-x", lecture: 1, theme: 4, year: 0, term: "", oppg: 0, title: "", source: SRC_23A, text: [], options: [], steps: [], thinking: [], traps: [], answer: ""
   },
   {
     id: "e26a-5", lecture: 1, theme: 4, year: 2026, term: "3. august 2026", oppg: 5,
@@ -986,5 +983,5 @@ export const EXAM_CARDS_PART_1 = [
     ],
     answer: "[[green:(komplementet av G, k)]]. Uavhengige noder i G blir en klikk i komplementet."
   }
-].filter(c => !["e23a-x", "e23d-3a", "e24a-14", "e25d-14"].includes(c.id));
+].filter(c => !["e23d-3a", "e24a-14", "e25d-14"].includes(c.id)); // Rekurrenser: vises i forelesning 3 (masterteoremet), ikke her.
 

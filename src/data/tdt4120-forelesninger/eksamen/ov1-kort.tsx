@@ -326,7 +326,7 @@ export const EXAM_CARDS_PART_11 = [
     steps: [
       "Leddet $\\Omega(n)$ har ingen øvre grense. Derfor kan vi bare si noe om nedre grenser.",
       "Leddet $\\Theta(n^2 \\lg n)$ gir at kjøretiden er minst $n^2 \\lg n$ for store $n$.",
-      "Verste tilfelle: vi kan bare si $W(n) = \\Omega(n)$, fordi $\\Omega(n)$ er den eneste grensen vi er sikre på.",
+      "Verste tilfelle: kjøretiden er minst $\\Omega(n^2 \\lg n)$ fra Θ-leddet, og da er også $\\Omega(n)$ riktig. Av alternativene er $\\Omega(n)$ det som stemmer.",
       "Beste tilfelle: kjøretiden er mer enn $n^2$ for store $n$, så $B(n) = \\omega(n^2)$."
     ],
     thinking: [
@@ -336,7 +336,7 @@ export const EXAM_CARDS_PART_11 = [
     traps: [
       { t: "$W(n) = \\Theta(n)$", why: "$\\Theta$ krever en øvre grense også. Vi har ikke det her." }
     ],
-    answer: "$W(n) = \\Omega(n)$ og $B(n) = \\omega(n^2)$. Uttrykket gir bare nedre grenser, så vi kan ikke si noe eksakt."
+    answer: "$W(n) = \\Omega(n)$ og $B(n) = \\omega(n^2)$. Leddet $\\Theta(n^2 \\lg n)$ gir en nedre grense, og ingen øvre grense er gitt. Derfor kan vi ikke si noe eksakt om kjøretiden."
   },
   {
     id: "ov1-20", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 20, practice: true, ovNo: "1",
