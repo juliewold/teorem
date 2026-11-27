@@ -76,6 +76,30 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
   Multiplikasjonsmetoden og strenghashing er tatt ut, fordi de er utenfor pensum (11.3.1). Eksamenskortet e24d-3 var feil (`2k` skulle være `2^k`).
   Øving 2a og 2b har egne sider.
 
+## Kvalitetskrav for alle forelesninger
+
+Disse kravene skal være oppfylt før en forelesning godkjennes:
+
+1. **Læringsmål:** Alle relevante læringsmål for forelesningen (A, B, C, M og Z i pensumheftet 2026) er dekket. Dekningen står i en tabell i dokumentet, ikke i læremiddelet.
+2. **Pensum:** Ingen teori utenfor pensum. Støttestoff er merket som støttestoff. Forkunnskaper (Y-målene) antas kjent.
+3. **Pseudokode:** Hver pseudokode er kontrollert linje for linje mot originalsidene. Navn, variabler, linjenumre, indeksering, innrykk, betingelser, symboler og operasjoner er identiske. Hvis slidene mangler pseudokoden, brukes den offisielle pensumversjonen, og det står i kommentaren i koden.
+4. **Simuleringer:** Hvert steg følger pseudokoden. Riktig linje er markert. Variabelverdier og farger er riktige, og alle nødvendige operasjoner vises. Simuleringene skal være enkle å forstå.
+5. **Figurer og tabeller:** Faglig innhold som bare finnes i figurer, illustrasjoner, tabeller og pseudokoder, er gjennomgått visuelt.
+6. **Eksamen og øving:** Hvert kort er kontrollert mot løsningsforslaget. Kodeoppgaver legges bare inn hvis de lærer noe pensum og eksamen krever.
+7. **Forklaringer:** Så enkle, korte og visuelle som mulig. Pedagogiske eksempler beholdes, også når de ikke står i slidene.
+8. **Struktur:** Oversikt, temasider, egen øvingsside og egen eksamensrepetisjon. Repetisjonen er alltid den siste siden.
+
+## Slik kontrolleres pseudokode og simuleringer
+
+- **Sidene:** Finn sidene med pseudokode i tekstuttrekket (`all.txt`). Les den siste sidebildet for hver prosedyre, fordi den viser hele pseudokoden. Sjekk alle linjer på bildet, ikke i teksten.
+- **Koden:** Sammenlign med kodearrayene (`*_CODE`) i `shared/felles-simuleringer-clrs.tsx`, og med `PseudoBlock` i temasidene.
+- **Simuleringen:** Gå gjennom alle steg. For hvert steg: bannertekst, aktiv kodelinje og tellere skal stemme med prosedyren. Ett steg med `cond` viser en ja/nei-boks i stedet for banner. Dette er forventet.
+- **Kjente forskjeller:** Stakkens `if S.top == S.size`-steg vises som en ja/nei-boks.
+
+Sjekket i forelesning 2a og 2b: STACK-EMPTY, PUSH, POP, ENQUEUE, DEQUEUE, LIST-SEARCH, LIST-PREPEND, LIST-INSERT, LIST-DELETE,
+CHAINED-HASH-SEARCH/INSERT/DELETE, DIRECT-ADDRESS-SEARCH/INSERT/DELETE, TABLE-INSERT, MULTIPOP, IS-SORTED, SORTS, UNIQUE og SOLVE-X.
+Simuleringene for stakk, kø, lenket liste, hashtabell og tabelldobling er gått gjennom steg for steg.
+
 ## Forelesning 2a og 2b (støttestoff)
 
 Pensumheftet 2026 sier at 2a og 2b er støttelitteratur. Eksamen spør ikke direkte om stoffet, med unntak av det som dekkes av andre temaer.

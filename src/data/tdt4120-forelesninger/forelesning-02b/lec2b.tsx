@@ -103,9 +103,9 @@ export const LECTURE_ENTRY_2B = {
 
             <h3>Eksempel: Is-Sorted og Sorts</h3>
             <div className="rule"><b>Is-Sorted(A, n):</b> {rt("sjekk at $A[i] \\leq A[i+1]$ for alle $i$. Det tar $\\Theta(n)$.")}</div>
-            <div className="rule"><b>Sorts(A, ω, n):</b> {rt("gitt en permutasjon $\\omega$, sjekk at $A[\\omega[i]] \\leq A[\\omega[i+1]]$. Det er lineært. Men å finne $\\omega$ tar $\\Omega(n \\lg n)$ i verste tilfelle (mer i forelesning 4).")}</div>
-            <PseudoBlock title="Is-Sorted(A, n)" lines={["for i = 1 to n − 1", "  if A[i] > A[i + 1]", "    return false", "return true"]} />
-            <PseudoBlock title="Sorts(A, ω, n)" lines={["for i = 1 to n − 1", "  if A[ω[i]] > A[ω[i + 1]]", "    return false", "return true"]} />
+            <div className="rule"><b>Sorts(A, π, n):</b> {rt("gitt en permutasjon $\\pi$, sjekk at $A[\\pi[i]] \\leq A[\\pi[i+1]]$. Det er lineært. Men å finne $\\omega$ tar $\\Omega(n \\lg n)$ i verste tilfelle (mer i forelesning 4).")}</div>
+            <PseudoBlock title="IS-SORTED(A, n)" lines={["for i = 1 to n − 1", "  if A[i] > A[i + 1]", "    return FALSE", "return TRUE"]} />
+            <PseudoBlock title="SORTS(A, π, n)" lines={["for i = 1 to n − 1", "  if A[π[i]] > A[π[i + 1]]", "    return FALSE", "return TRUE"]} />
 
             <h3>Eksempel: CLIQUE</h3>
             <div className="rule"><b>Instans:</b> {rt("en urettet graf $G$ og et tall $k$.")}</div>
@@ -131,8 +131,9 @@ export const LECTURE_ENTRY_2B = {
             <ExamSection ids={["o2b-9"]} />
 
             <h3>Eksempel: Unique</h3>
-            <PseudoBlock title="UNIQUE(A, n)" lines={["Insertion-Sort(A, n)", "// Er naboverdier forskjellige?", "// Hvis ikke, er det to like elementer"]} />
+            <PseudoBlock title="UNIQUE(A, n)" lines={["INSERTION-SORT(A, n)", "// TODO: Er naboverdier forskjellige?"]} />
             <div className="rule">{rt("Vi vil sjekke om alle elementene i $A$ er forskjellige. Vi reduserer til å sortere med Insertion-Sort, og så sjekker vi at naboene er forskjellige.")}</div>
+            <PseudoBlock title="SOLVE-X(args)" lines={["do some work to reduce to Y", "// TODO: Solve problem Y"]} />
             <div className="rule"><b>Orakel:</b> {rt("løseren for problemet $Y$. Vi antar at den finnes, og at den svarer riktig. Vi bryr oss ikke om hvordan den virker inne i seg.")}</div>
 
             <div className="rule"><b>Gitt X ≤P Y:</b> {rt("$Y$ lett gir $X$ lett. $X$ vanskelig gir $Y$ vanskelig.")} De andre retningene følger ikke.</div>
@@ -155,6 +156,10 @@ export const LECTURE_ENTRY_2B = {
             <ExamSection ids={["e24a-18", "o2b-7"]} />
 
             <h3>Reduksjoner og vanskegrad</h3>
+            <PseudoBlock title="TUNGVINT" lines={["transformer instansen", "// TODO: Noe vanskelig"]} />
+            <PseudoBlock title="LETTVINT" lines={["transformer instansen", "// TODO: Noe enkelt"]} />
+            <PseudoBlock title="LØS-ENKELT-PROBLEM" lines={["enkel reduksjon", "// TODO: Fritt valg"]} />
+            <PseudoBlock title="LØS-VANSKELIG-PROBLEM" lines={["enkel reduksjon", "// TODO: Alltid vanskelig!"]} />
             <div className="rule"><b>Lås og kiste:</b> å åpne kista reduseres til å åpne låsen. Hvis låsen er lett å åpne, er kista lett å åpne. Kista kan aldri være lettere å åpne enn låsen.</div>
             <div className="rule"><b>Poenget:</b> {rt("man kan redusere til flere ulike problemer. Hvis ett av dem er enkelt, har vi funnet en løsning. Hvis vi vet at det vi reduserer fra ikke har en løsning, har ingen av dem vi reduserer til en løsning.")}</div>
           </div>

@@ -129,6 +129,7 @@ export function D4() {
       <h3>Node og peker</h3>
       <div className="rule"><b>Node:</b> en boks med en nøkkel og en peker til neste node. <b>NIL</b> betyr slutten av listen.</div>
       <SimList />
+      <PseudoBlock title="LIST-INSERT(x, y)" lines={["x.next = y.next", "x.prev = y", "if y.next ≠ NIL", "  y.next.prev = x", "y.next = x"]} />
       <RuntimeDerivation title="LIST-SEARCH i en lenket liste" code={[["LS1", "x = L.head"], ["LS2", "while x ≠ NIL and x.key ≠ k"], ["LS3", "  x = x.next"], ["LS4", "return x"]]} cols={["Antall ganger (verste tilfelle)"]} rows={[{ line: "LS1", code: "x = L.head", counts: ["$1$"], why: "starter på første node" }, { line: "LS2", code: "while x ≠ NIL and x.key ≠ k", counts: ["$n + 1$"], why: "én test per node, pluss én test ved NIL" }, { line: "LS3", code: "x = x.next", counts: ["$n$"], why: "én gang per node" }, { line: "LS4", code: "return x", counts: ["$1$"], why: "én gang" }]} lineColors={{ "LS1": "blue", "LS2": "purple", "LS3": "teal", "LS4": "orange" }} sums={["[[blue:$1$]] + [[purple:$(n + 1)$]] + [[teal:$n$]] + [[orange:$1$]] = [[green:$2n + 3$]] steg"]} result="$\Theta(n)$. Vi må gå gjennom listen node for node." />
       <div className="warn"><b>Viktig:</b> {rt("å slette en node med en peker til den er $O(1)$ bare i en dobbeltlenket liste, fordi vi har $x.prev$.")}</div>
       <ExamSection ids={["e25a-1", "o2a-13"]} />
@@ -148,6 +149,9 @@ export function D5() {
 
       <h3>Direkte adressering</h3>
       <div className="rule"><b>Idé:</b> {rt("nøkkelen er indeksen. $T[k]$ inneholder elementet med nøkkel $k$, eller ingenting.")}</div>
+      <PseudoBlock title="DIRECT-ADDRESS-SEARCH(T, k)" lines={["return T[k]"]} />
+      <PseudoBlock title="DIRECT-ADDRESS-INSERT(T, x)" lines={["T[x.key] = x"]} />
+      <PseudoBlock title="DIRECT-ADDRESS-DELETE(T, x)" lines={["T[x.key] = NIL"]} />
       <div className="rule"><b>Problem:</b> {rt("hvis nøklene er store, trenger vi en veldig stor tabell. Hashing deler nøklene inn i $m$ bøtter i stedet.")}</div>
 
       <h3>Divisjonsmetoden</h3>
@@ -202,6 +206,7 @@ export function D7() {
       <div className="math">{rt("$\\frac{24}{9} \\approx 2{,}7$ per innsetting")}</div>
       <div className="rule"><b>Resultat:</b> {rt("gjennomsnittet per innsetting er konstant, så innsetting er $O(1)$ amortisert.")}</div>
       <div className="rule"><b>Amortisert eller gjennomsnitt?</b> {rt("Amortisert er snitt over operasjonene i en følge, uten sannsynlighet. Gjennomsnitt (average-case) er snitt over tilfeldige input. Ikke forveksle dem.")}</div>
+      <PseudoBlock title="MULTIPOP(S, k)" lines={["while not STACK-EMPTY(S) and k > 0", "  POP(S)", "  k = k − 1"]} />
       <div className="rule"><b>Aggregert analyse (Multipop):</b> {rt("hvert element kan bare fjernes én gang etter at det er lagt inn. Med $n$ operasjoner er det høyst $n$ fjerninger totalt, altså $O(1)$ i snitt per operasjon.")}</div>
       <ExamSection ids={["e24a-6", "o2a-21"]} />
     </div>
