@@ -74,6 +74,11 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
   (`forelesn03`), øving 3 med løsningsforslag og eksamenene 2023–2026. Pseudokoden for Merge-Sort, MERGE og Bisect er gjort lik lysarkene,
   og simuleringene bruker samme kode. Rekurrenstemaet og masterteoremet er skrevet om. Rekurrenskortene (e23d-3a, e24a-14, e25d-14)
   er flyttet inn i tema 2. Øving 3 har egen side (tema 7). Eksamensrepetisjonen er siste side (tema 8).
+- **2026-11-27 (forelesning 4):** Rangering i lineær tid er gjennomgått mot pensumheftet (D1–D7, Z1–Z10), lysarkene `forelesn04`
+  (alle 167 sider gjennomgått som tekst, og sentrale pseudokodesider som bilde), øving 4 med løsningsforslag `lf-04` og eksamenene 2022–2026.
+  Pseudokodene for Counting-Sort, Radix-Sort, Bucket-Sort og Randomized-Select er lagt inn slik de står på lysarkene, og simuleringene
+  bruker samme linjenummer. Select har nå sin pseudokode fra lysarkene. Beslutningstreet og stabil sortering har fått egne figurer.
+  Øving 4 har egen side (tema 7), og eksamensrepetisjonen er siste side (tema 8).
 - **2026-11-27 (forelesning 3, kontroll del 2):** Eksamenskortene `e26a-4`, `e24d-16` og `e25d-15` er kontrollert mot
   løsningsforslagene. Øving 3 spørsmål 10 (substitusjon for Ω(n³)) er lagt inn som `o3-10`, med svar A2 og A3. Quicksort-simuleringen
   er kjørt steg for steg, og linjesekvensen stemmer med QUICKSORT og PARTITION. Samme for RANDOMIZED-QUICKSORT.
@@ -220,4 +225,51 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
 
 **Åpne punkter i forelesning 3:**
 - Lint gir 4 advarsler som ikke er nye: `lec1-temaer.tsx` (useMemo), `lec3` (useLayoutEffect i QtNode) og `felles-algoritmevisualisering.tsx`.
+
+## Status: forelesning 4 (rangering i lineær tid)
+
+Kilder: pensumheftet 2026 (D1–D7, Z1–Z10; kap. 8 og 9), lysarkene `forelesn04_kort` (167 sider; sidetall i tekst er trykte sidetall),
+øving 4 med løsningsforslag `lf-04`, og eksamener 2022–2026.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| D1 Ω(n lg n) for sammenligningsbasert sortering | Tema 1: beslutningstre (SimLowerBound), Stirling, eksamen 2024 des 10 | Lysarkene s. 5–24 |
+| D2 Stabil sortering | Tema 1: StabilFig og tabell | Øving 4 spørsmål 2–4 |
+| D3 Counting-Sort og stabilitet | Tema 4: variabeltabell, simulering, RuntimeDerivation | Baklengs iterasjon, øving 4 spørsmål 8, 10, 13 |
+| D4 Radix-Sort og stabil subrutine | Tema 5: forutsetning, simulering, RuntimeDerivation | Eksamen 2026 spørsmål 7, øving 4 spørsmål 15–16 |
+| D5 Bucket-Sort | Tema 6: forutsetning, simulering, RuntimeDerivation | Eksamen 2024 des 2, øving 4 spørsmål 9 |
+| D6 Randomized-Select | Tema 2: forklaring i tre steg, simulering, forventet kjøretid | Eksamen 2022 des 15 og 2023 des 8 |
+| D7 Select (O(n) i verste tilfelle, k minste) | Tema 3: pseudokode, eksempel, rekurrens | Øving 4 spørsmål 12 og 18 |
+| Z1–Z10 | Tema 1 og 4 (algoritmer og problemer) | Ikke punktvis kontrollert |
+
+**Pseudokode kontrollert mot lysarkene (trykt sidetall):** Counting-Sort 138, Radix-Sort 209, Bucket-Sort 298, Randomized-Select
+(RS) 53 og 41–42, Partition-Around 86, Select 88–110. Partition, Randomized-Partition og Quicksort er de samme som i forelesning 3.
+Algoritmebanken bruker de samme arrayene (`CS_CODE`, `RX_CODE`, `BK_CODE`, `RS_CODE`), og har ingen egen kopi.
+
+**Endringer i denne gjennomgangen:**
+- `CS_CODE`: slide-versjonen med 11 linjer, `COUNTING-SORT(A, n, k)`. Simuleringen bruker de samme linjene, og tilleggssteget `CS2` er lagt inn.
+- `RX_CODE`: `RADIX-SORT(A, n, d)` med `sort* A[1 : n] by digit i`. Stjernen står for kravet om stabil sortering.
+- `BK_CODE`: slide-versjonen med 9 linjer. Simuleringens linjenummer er flyttet tilsvarende.
+- `RS_CODE`: `RS(A, p, r, i)` med `RAND-PARTITION`, som i lysarkene. Simuleringen har et nytt steg `RS7` (`i < k?`).
+- Select: lysarkenes 19 linjer og Partition-Around er lagt inn som statisk pseudokode i tema 3. Det er ingen simulering, fordi lysarkene
+  selv sier at Select ikke er simulert (s. 100).
+- Beslutningstreet (`SimLowerBound`) og en figur for stabil sortering er lagt inn i tema 1.
+- Forklaring av Randomized-Select i tre steg er lagt inn i tema 2.
+- Variabeltabell for Counting-Sort, og forklaring av hvorfor de tre algoritmene kan være raskere, er lagt inn i temaene 4–6.
+- Nye eksamenskort: `e22d-15` (Lurviks Randomized-Select, hva må fikses) og `e23d-8` (Randomized-Select som finner de k minste, Θ(n + k lg k)).
+- Øvingskort: `o4-4` fikk manglende alternativ INSERTION-SORT (stabil), som løsningsforslaget har. Nye øvingskort i `eksamen/ov4-kort.tsx`:
+  spørsmål 2, 5, 7, 9, 12, 14, 15, 16 og 20.
+- Eksamenskortene `e26a-7`, `e25d-3`, `e24d-2` og `e24d-10` er kontrollert mot løsningsforslagene.
+- Øvingskortene `o4-3`, `o4-6`, `o4-8`, `o4-10`, `o4-13` og `o4-18` er kontrollert mot `lf-04`.
+
+**Utelatt med begrunnelse:**
+- Øving 4, spørsmål 1 (refleksjon), 11, 17 og 19 (Python-kode), 21–23 (maks-heap og datastrukturer, som er forelesning 5, og CLRS uten løsning).
+- Eksamen 2024 aug (sorteringen blir ustabil) og 2023 des oppgave 9 (Gale–Shapley) er ikke en del av forelesning 4.
+
+**Åpne punkter i forelesning 4:**
+- Ikke alle eksamensoppgaver fra 2022–2026 er gjennomgått. Det er bare de som er relevante for kortene i denne forelesningen.
+- Figurene i slidene om Counting-, Radix- og Bucket-Sort er ikke gjennomgått bilde for bilde. Pseudokodene er sjekket.
+- Simuleringene for Counting-, Radix-, Bucket- og Randomized-Select er gått steg for steg i nettleseren, og linjesekvensen stemmer med pseudokodene.
+- Responsivitet er sjekket automatisk: ingen sideoverløp ved 375 px, 768 px og 1280 px med sidepanelet åpent.
+- Lint gir 4 advarsler som ikke er nye.
 
