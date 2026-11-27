@@ -88,6 +88,32 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
   Multiplikasjonsmetoden og strenghashing er tatt ut, fordi de er utenfor pensum (11.3.1). Eksamenskortet e24d-3 var feil (`2k` skulle være `2^k`).
   Øving 2a og 2b har egne sider.
 
+## Arbeidsmetode for alle forelesninger (obligatorisk)
+
+Denne rekkefølgen gjelder for alle forelesninger, og den skal ikke gjentas i hver samtale. Prioriteringen er:
+
+1. **Læringsmål:** Kontroller alle relevante læringsmål i pensumheftet for 2026 (A, B, C, D, M, Z), og føy dem inn i dekningstabellen.
+2. **Forelesnings-PDF:** Gå gjennom hele PDF-en side for side visuelt, med bilder av sidene, ikke bare tekstuttrekk. Kontroller figurer,
+   illustrasjoner, tabeller, formler, definisjoner, eksempler og pseudokoder. Sidene samles i ark med 2×2 sider per bilde for effektivitet.
+   Bildene skal være så store at formler og pseudokode er lesbare.
+3. **Pensumdekning:** Alt pensum skal være dekket i læremiddelet, slik at det ikke er nødvendig å lese slidene eller læreboka. Fjern stoff som
+   er utenfor pensum, og merk historiske sidetall og teaser-sider som ikke er pensum.
+4. **Pseudokode:** Gjengi pseudokodene nøyaktig slik de står i forelesningsslidene. Linjenummer, variabler, indeksering og symboler skal være identiske,
+   og algoritmebanken skal bruke samme kode.
+5. **Simuleringer:** Kjør simuleringen steg for steg i nettleseren, og kontroller at linjesekvensen og banneret følger pseudokoden.
+6. **Forklaringer:** Så korte, enkle og visuelle som mulig. Ikke legg til tekst som ikke gjør stoffet lettere å forstå.
+7. **Øving:** Gå gjennom hele øvingen mot løsningsforslaget. Vurder hver oppgave mot pensum. Oppgaver som hører til en senere forelesning,
+   dokumenteres og vurderes der. Kodeoppgaver legges inn bare når de lærer et pensumkrav. Øvingsoppgaver i denne forelesningen legges på egen side.
+8. **Eksamenskort:** Eksisterende eksamenskort i forelesningen kontrolleres mot løsningsforslagene, og løsningene skal vise alle mellomsteg.
+   Nye eksamensoppgaver legges ikke inn nå. Alle tidligere eksamenssett (2022–2026, ordinære og kontinuasjonseksamener) gjennomgås samlet
+   etter at alle 14 forelesningene er ferdige, og manglende relevante oppgaver legges da inn.
+9. **Eksamensrepetisjon:** Siste side. Den skal være komplett og kompakt.
+10. **Skjermstørrelser:** Kontroller innholdet visuelt i nettleseren på mobil (375 px), nettbrett (768 px) og desktop (1280 px), også med sidepanelet
+    åpent. Automatisk måling av sideoverløp er ikke nok.
+
+Alt arbeid gjøres lokalt. Ingenting pushes, merges eller publiseres uten at Julie ber om det, og neste forelesning starter først når den
+forrige er godkjent.
+
 ## Kvalitetskrav for alle forelesninger
 
 Disse kravene skal være oppfylt før en forelesning godkjennes:
@@ -266,10 +292,29 @@ Algoritmebanken bruker de samme arrayene (`CS_CODE`, `RX_CODE`, `BK_CODE`, `RS_C
 - Øving 4, spørsmål 1 (refleksjon), 11, 17 og 19 (Python-kode), 21–23 (maks-heap og datastrukturer, som er forelesning 5, og CLRS uten løsning).
 - Eksamen 2024 aug (sorteringen blir ustabil) og 2023 des oppgave 9 (Gale–Shapley) er ikke en del av forelesning 4.
 
-**Åpne punkter i forelesning 4:**
-- Ikke alle eksamensoppgaver fra 2022–2026 er gjennomgått. Det er bare de som er relevante for kortene i denne forelesningen.
-- Figurene i slidene om Counting-, Radix- og Bucket-Sort er ikke gjennomgått bilde for bilde. Pseudokodene er sjekket.
-- Simuleringene for Counting-, Radix-, Bucket- og Randomized-Select er gått steg for steg i nettleseren, og linjesekvensen stemmer med pseudokodene.
-- Responsivitet er sjekket automatisk: ingen sideoverløp ved 375 px, 768 px og 1280 px med sidepanelet åpent.
-- Lint gir 4 advarsler som ikke er nye.
+**Gjennomgang (2026-11-27, økt 2):**
+- Alle 167 sider i `forelesn04_kort.pdf` er bildesjekket i 2×2-ark. Sidetall i denne dokumentasjonen er PDF-sider, ikke trykte sidetall.
+  Teaser-sider, historiske sitater (Ford–Johnson 1959, Randomized-Select 1961, Select 1973, Whirlwind 1954, Hollerith) og
+  animasjonsskjermer er ikke pensum og er ikke tatt med.
+- Pensum for kap. 8 (sorteringsgrensen, Counting-, Radix- og Bucket-Sort) og kap. 9 (Randomized-Select og Select) er dekket.
+  Ingen egen teori er lagt til ut over slidene. Forklaringene er holdt korte.
+- Lagt til etter sidegjennomgangen: kjiping-argumentet for verste tilfelle, distinkte verdier i analysen, nedre median ved partall,
+  utrulling av `T(n) = T(n/2) + n` til `2n − 1` med rekursjonstre, de k største som `(n − k + 1)`-te minste, motsatt retning og ustabil subrutine
+  som feil, og anbefaling av Counting-Sort som subrutine.
+- Øving 4, alle 23 oppgaver er vurdert mot `lf-04`:
+  - Lagt inn: 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 16, 18 og 20.
+  - Kode, ikke lagt inn: 11 (Counting-Sort i Python), 17 (`k_largest`-variant av Randomized-Select) og 19 (`flexradix` for strenger av ulik lengde).
+    Konseptene er dekket av eksisterende kort og temaene. Strengvarianten er utenfor pensum.
+  - Refleksjon, ikke lagt inn: 1. Den har ingen pensumkrav.
+  - Senere forelesning: 21 og 22 (maks-heap og sublineære operasjoner) hører til forelesning 5 og vurderes der.
+  - CLRS uten løsning: 23.
 
+**Eksamenskort som er kontrollert:** `e26a-7`, `e25d-3`, `e24d-2`, `e24d-10`, `e22d-15` og `e23d-8`.
+Tidligere eksamenssett er ikke gjennomgått samlet ennå. Det gjøres etter forelesning 14.
+
+**Åpne punkter i forelesning 4:**
+- Historiske sider, for eksempel lysark 113 om Whirlwind, er bare bekreftet som teaser og ikke gjennomgått i dybden.
+- Simuleringene bruker egne eksempelverdier, ikke lysarkenes eksempler (for eksempel `⟨4, 6, 8, 3, 2, 5, 7, 1⟩` i Randomized-Select
+  og `⟨2, 5, 3, 0, 2, 3, 0, 3⟩` i Counting-Sort). Lysarkenes eksempler er ikke lagt inn, fordi simuleringene fungerer, og de skal ikke bygges om.
+- Figurene i tellesortering (segmenter for B, lysarkene 116–126) er ikke tegnet som egne figurer. Pseudokoden og tabellene dekker stoffet.
+- Lint gir 4 advarsler som ikke er nye.
