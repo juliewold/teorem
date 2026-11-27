@@ -11,6 +11,7 @@ import { EXAM_CARDS_PART_9, EXAM_CARDS_PART_10 } from "./eksamen/ekstra-eksamens
 import { EXAM_CARDS_PART_11 } from "./eksamen/ov1-kort";
 import { REKURRENS_KORT_FOR_F3 } from "./eksamen/rekurrenser-til-forelesning-3";
 import { OVING_KORT_FOR_F3 } from "./eksamen/ov3-kort";
+import { OVING_KORT_FOR_F4 } from "./eksamen/ov4-kort";
 import { EXAM_CARDS_PART_12, LECTURE_ENTRY_14 } from "./forelesning-14/lec14";
 import { LECTURE_ENTRY_2B } from "./forelesning-02b/lec2b";
 import { LECTURE3 } from "./forelesning-03/lec3-splitt-og-hersk";
@@ -27,7 +28,7 @@ import { LECTURE_ENTRY_13 } from "./forelesning-13/lec13";
 import { LECTURES_BLOCK_26 } from "./forelesning-02a/lec2a";
 
 export function getExamCards(): unknown[] {
-  return [...EXAM_CARDS_PART_1, ...EXAM_CARDS_PART_2, ...EXAM_CARDS_PART_3, ...EXAM_CARDS_PART_4, ...EXAM_CARDS_PART_5, ...EXAM_CARDS_PART_6, ...EXAM_CARDS_PART_7, ...EXAM_CARDS_PART_8, ...EXAM_CARDS_PART_9, ...EXAM_CARDS_PART_10, ...EXAM_CARDS_PART_11, ...REKURRENS_KORT_FOR_F3, ...OVING_KORT_FOR_F3, ...EXAM_CARDS_PART_12];
+  return [...EXAM_CARDS_PART_1, ...EXAM_CARDS_PART_2, ...EXAM_CARDS_PART_3, ...EXAM_CARDS_PART_4, ...EXAM_CARDS_PART_5, ...EXAM_CARDS_PART_6, ...EXAM_CARDS_PART_7, ...EXAM_CARDS_PART_8, ...EXAM_CARDS_PART_9, ...EXAM_CARDS_PART_10, ...EXAM_CARDS_PART_11, ...REKURRENS_KORT_FOR_F3, ...OVING_KORT_FOR_F3, ...OVING_KORT_FOR_F4, ...EXAM_CARDS_PART_12];
 }
 
 export function getLectures(): Record<string, unknown> {

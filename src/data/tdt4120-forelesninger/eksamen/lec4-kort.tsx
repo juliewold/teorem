@@ -1,6 +1,6 @@
 // Migrert fra TDT4120-artifacten (02-lec4-kort.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
-import { SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_22D, SRC_23D, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 
 // Eksamenskort og øvingskort for forelesning 4 (lineær tid og seleksjon).
 // Oppgavetekst og fasit er hentet fra eksamensfilene og øving 4 (INGInious + løsningsforslag lf-04).
@@ -89,7 +89,7 @@ export const EXAM_CARDS_PART_3 = [
     title: "Hvilke sorteringer er stabile?", source: SRC_O4,
     text: ["Hvilke av følgende algoritmer er stabile sorteringsalgoritmer (som beskrevet i dette emnet)?"],
     note: "Flere svar kan være riktige. Kryss av alle du mener er stabile, og trykk Sjekk svar.",
-    options: [
+    options: [{ t: "INSERTION-SORT", ok: true }, 
       { t: "RADIX-SORT med INSERTION-SORT som subrutine", ok: true },
       { t: "QUICKSORT", ok: false },
       { t: "MERGE-SORT", ok: true },
@@ -105,7 +105,7 @@ export const EXAM_CARDS_PART_3 = [
     ],
     thinking: ["Spør om algoritmen bytter like elementer forbi hverandre. Radix-Sort og Bucket-Sort arver stabilitet fra subrutinen."],
     traps: [{ t: "RADIX-SORT med QUICKSORT som subrutine", why: "Radix-Sort trenger en stabil subrutine. Quicksort er ikke stabil, så resultatet er heller ikke stabilt." }],
-    answer: "[[green:RADIX-SORT med INSERTION-SORT]], [[green:MERGE-SORT]], [[green:COUNTING-SORT]] og [[green:BUCKET-SORT med INSERTION-SORT]] er stabile."
+    answer: "[[green:INSERTION-SORT]], [[green:MERGE-SORT]], [[green:COUNTING-SORT]], [[green:RADIX-SORT med INSERTION-SORT]] og [[green:BUCKET-SORT med INSERTION-SORT]] er stabile. QUICKSORT er ikke stabil, og det gjør heller ikke Radix- eller Bucket-Sort med QUICKSORT som subrutine."
   },
   {
     id: "o4-6", lecture: 4, theme: 1, practice: true, multi: true, ovNo: "4", oppg: 6, year: 2026, term: "øving 4", support: false,
@@ -196,6 +196,46 @@ export const EXAM_CARDS_PART_3 = [
     thinking: ["Hva er forskjellen i hvordan pivoten velges?"],
     traps: [{ t: "SELECT velger alltid det første elementet", why: "SELECT velger ikke det første elementet. Den bruker median av medianer." }],
     answer: "[[green:RANDOMIZED-SELECT velger tilfeldig pivot, mens SELECT velger en pivot nær medianen.]]"
+  },
+  {
+    id: "e22d-15", lecture: 4, theme: 2, year: 2022, term: "15. desember 2022", oppg: 15,
+    title: "Lurviks Randomized-Select: hva må fikses?", source: SRC_22D,
+    text: ["Din venn Lurvik har skrevet Randomized-Select etter hukommelsen. Pseudokoden er: 1 if r ⩽ p; 2 return A[p]; 3 q = Randomized-Partition(A, p, r); 4 k = q − p + 1; 5 if i == k; 6 return A[q]; 7 elseif i < k; 8 Randomized-Select(A, p, q − 1, i); 9 Randomized-Select(A, q + 1, r, i − k).", "Resultatet er ikke helt riktig. Hva må fikses for at algoritmen skal bli korrekt?"],
+    ownOptions: true,
+    options: [
+      { t: "Linje 8 og 9 må ha return og else, slik at resultatet fra det rekursive kallet returneres.", ok: true },
+      { t: "Randomized-Partition må byttes med Partition.", ok: false },
+      { t: "Linje 4 må være k = q − p.", ok: false },
+      { t: "Algoritmen er allerede korrekt.", ok: false }
+    ],
+    steps: [
+      "Uten return forkastes svaret fra det rekursive kallet, og funksjonen returnerer ingenting. Linje 8 og 9 må derfor ha return.",
+      "Linje 9 skal være else. Da er det bare én gren som kjøres.",
+      "Linje 1 kan gjerne være p == r. Det endrer ikke oppførselen, siden r < p aldri skjer."
+    ],
+    thinking: ["Hva skal funksjonen returnere, og hvilken linje gir svaret videre?"],
+    traps: [{ t: "Partition i stedet for Randomized-Partition", why: "Det er ikke feilen. Vanlig Partition ville fjerne den tilfeldige pivoten." }],
+    answer: "[[green:return foran de rekursive kallene på linje 8 og 9, og else på linje 9.]] Linje 1 kan være p == r, men det er ikke nødvendig."
+  },
+  {
+    id: "e23d-8", lecture: 4, theme: 2, year: 2023, term: "12. desember 2023", oppg: 8,
+    title: "Randomized-Select som finner de k minste", source: SRC_23D,
+    text: ["Algoritme 1, Untitled(A, p, r, k): 1 if p < r; 2 q = Randomized-Partition(A, p, r); 3 Untitled(A, p, q − 1, k); 4 if q < k; 5 Untitled(A, q + 1, r, k). Algoritmen startes med Untitled(A, 1, n, k).", "Hva er den forventede kjøretiden, som funksjon av n og k? Oppgi svaret i Θ-notasjon. Anta at q alltid havner midt mellom p og r."],
+    ownOptions: true,
+    options: [
+      { t: "$\\Theta(n + k\\lg k)$", ok: true },
+      { t: "$\\Theta(n)$", ok: false },
+      { t: "$\\Theta(k\\lg k)$", ok: false },
+      { t: "$\\Theta(n\\lg k)$", ok: false }
+    ],
+    steps: [
+      "Algoritmen sorterer de k minste elementene, så de havner i A[1 : k]. Den ligner Randomized-Select, men fortsetter bare inn i den delen som inneholder de k minste.",
+      "Fase 1 (q ≥ k): den oppfører seg som Randomized-Select. Hver runde koster Θ(n), og området halveres i forventning. Kostnad: Θ(n).",
+      "Fase 2 (q < k): da er de k minste i A[1 : r], og r er mindre enn 2k. Det sorteres med Randomized-Quicksort, som koster Θ(k lg k).",
+      "Til sammen: $\\Theta(n) + \\Theta(k\\lg k) = \\Theta(n + k\\lg k)$."
+    ],
+    thinking: ["Del algoritmen i to faser, og regn ut kostnaden for hver."],
+    traps: [{ t: "$\\Theta(n)$", why: "Fase 2 sorterer de k minste, og det koster mer enn Θ(n) når k er stor." }],
+    answer: "[[green:$\\Theta(n + k\\lg k)$]]. Fase 1 koster Θ(n), og fase 2 sorterer de k minste med Randomized-Quicksort, Θ(k lg k)."
   }
 ];
-
