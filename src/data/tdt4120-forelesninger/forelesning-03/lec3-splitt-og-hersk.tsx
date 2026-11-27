@@ -2,7 +2,7 @@
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import * as React from "react";
 import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
-import { CL, SimTree } from "../shared/felles-algoritmefigurer";
+import { CL } from "../shared/felles-algoritmefigurer";
 import { AlgoPlayer, QS_CODE, RQ_CODE, SimBisect, SimMerge } from "../shared/felles-simuleringer-clrs";
 import { MstPseudo } from "../forelesning-09/lec9";
 
@@ -333,68 +333,6 @@ export function Induksjon() {
 }
 
 // ---------- Rekursjonstrær ----------
-export const TREE_ITER = {
-  banners: ["$T(5) = T(4) + 1$", "Barnet $T(4)$ gir $T(3)$", "Kjeden fortsetter", "Ned til grunntilfellet $T(1)$", "Summen: $T(5) = 5$"],
-  intro: "Vi tegner alle kallene som et tre. Hvert kall er en boks. Hvert kall gjør bare ett nytt kall, så treet blir en rett linje, som en kjede.",
-  start: <div className="small">{rt("Oppskriften (rekurrensen) er $T(n) = T(n-1) + 1$, med grunntilfellet $T(1) = 1$. Vi vil finne $T(5)$. Hvert kall koster 1 steg.")}</div>,
-  varNotes: [["$T(n)$", "kostnaden for et problem av størrelse $n$"], ["kostnad", "steg som gjøres i ett kall, uten de nye kallene (her alltid 1)"], ["nivå", "én rad i treet, der alle kallene har samme størrelse"]],
-  rows: [
-    { boxes: [{ t: "T(5)", c: C3.cur }], cost: "1", cc: "var(--fg)" },
-    { boxes: [{ t: "T(4)", c: C3.cur }], cost: "1", cc: "var(--fg)" },
-    { boxes: [{ t: "T(3)", c: C3.cur }], cost: "1", cc: "var(--fg)" },
-    { boxes: [{ t: "T(2)", c: C3.cur }], cost: "1", cc: "var(--fg)" },
-    { boxes: [{ t: "T(1)", c: C3.cur }], cost: "1", cc: "var(--fg)" }
-  ],
-  texts: [
-    { what: "$T(5) = T(4) + 1$. Vi tegner boksen for $T(5)$ og én boks under den for $T(4)$. Hver boks koster 1 steg.", why: "Ett nytt kall pluss ett steg." },
-    { what: "Boksen $T(4)$ lager én ny boks, $T(3)$, som også koster 1.", why: "Hvert nivå har ett kall og kostar 1 steg." },
-    { what: "Fortsett nedover: $T(3)$ gir $T(2)$.", why: "Treet er en rett linje." },
-    { what: "$T(2)$ gir $T(1)$. Nå er vi ved grunntilfellet, som vi svarer direkte på.", why: "Grunntilfellet koster bare 1 steg." },
-    { what: "Vi har 5 nivåer med kostnad 1 hver, så $T(5) = 5$. Generelt er $T(n) = n$.", why: "Med $n$ nivåer og 1 steg per nivå blir summen $n$." }
-  ]
-};
-export const TREE_DC = {
-  banners: ["Øverst: $n = 8$, kostnad 8", "To bokser med størrelse $4$: $2 \\cdot 4 = 8$", "Fire bokser med størrelse $2$: $4 \\cdot 2 = 8$", "Åtte bunnbokser med størrelse $1$: $8 \\cdot 1 = 8$", "Fire nivåer: $4 \\cdot 8 = 32$"],
-  intro: "Her deler vi problemet i to halvdeler, løser hver halvdel med det samme trikset, og bruker $n$ steg til å flette dem sammen. Treet viser hvor mye arbeid hvert nivå gjør.",
-  start: <div className="small">{rt("Oppskriften er $T(n) = 2\\,T(\\frac{n}{2}) + n$, med $n = 8$. Øverst er det hele problemet, og fletting koster $n = 8$. Hvert av de to barna har størrelse $\\frac{n}{2} = 4$, og det fortsetter nedover til størrelse 1.")}</div>,
-  varNotes: [["$n$", "størrelsen på problemet i boksen (8, 4, 2, 1 nedover)"], ["kostnad", "antall bokser på nivået · størrelsen på hver boks"], ["$\\lg n$", "hvor mange ganger du må dele $n$ på 2 for å komme til 1. For 8 er det 3"]],
-  rows: [
-    { boxes: [{ t: "n = 8", c: C3.cur }], cost: "8", cc: "var(--fg)" },
-    { boxes: [{ t: "4", c: C3.cur }, { t: "4", c: C3.cur }], cost: "2 · 4 = 8", cc: "var(--fg)" },
-    { boxes: [{ t: "2", c: C3.cur }, { t: "2", c: C3.cur }, { t: "2", c: C3.cur }, { t: "2", c: C3.cur }], cost: "4 · 2 = 8", cc: "var(--fg)" },
-    { boxes: [{ t: "1", c: C3.cur }, { t: "1", c: C3.cur }, { t: "1", c: C3.cur }, { t: "1", c: C3.cur }, { t: "1", c: C3.cur }, { t: "1", c: C3.cur }, { t: "1", c: C3.cur }, { t: "1", c: C3.cur }], cost: "8 · 1 = 8", cc: "var(--fg)" }
-  ],
-  texts: [
-    { what: "Øverst er hele problemet, med $n = 8$. Å flette koster $n = 8$ steg.", why: "Flettingen gjør arbeidet som $n$ uttrykker i oppskriften." },
-    { what: "Hvert av de to barna har størrelse $\\frac{n}{2} = 4$. Nivået koster $2 \\cdot 4 = 8$.", why: "Det er to bokser, men de er halvparten så store. Kostnaden blir den samme." },
-    { what: "Neste nivå: fire bokser med størrelse 2. Kostnad $4 \\cdot 2 = 8$.", why: "Det samme mønsteret: dobbelt så mange bokser, halvparten så store." },
-    { what: "Nederst er det åtte bunnbokser med størrelse 1. Hver koster 1 steg, så totalt $8 \\cdot 1 = 8$.", why: "Bunnboksene er grunntilfellene, og det er $n$ av dem." },
-    { what: "Vi har 4 nivåer med kostnad 8 hver: $4 \\cdot 8 = 32$. Generelt er kostnaden $n \\cdot (\\lg n + 1) = \\Theta(n \\lg n)$.", why: "Det er $\\lg n + 1$ nivåer, og hvert nivå koster $n$. Dette er kjøretiden til Merge-Sort." }
-  ]
-};
-export const TREE_MASTER = {
-  banners: ["Øverst koster $n = 8$", "Tre bokser: $3 \\cdot 4 = 12$", "Ni bokser: $9 \\cdot 2 = 18$", "27 bunnbokser: kostnad 27", "Summen: $8 + 12 + 18 + 27 = 65$"],
-  intro: "Her lager hver boks tre nye bokser, hver halvparten så stor. Antall bokser vokser raskere enn størrelsen krymper. Derfor blir nivåene ulike dyre. Treet viser hvilket nivå som koster mest.",
-  start: <div className="small">{rt("Oppskriften er $T(n) = 3\\,T(\\frac{n}{2}) + n$, med $n = 8$. Øverst koster det $n = 8$. Hver boks lager 3 nye bokser, og kostnaden per nivå er antall bokser ganger størrelsen på hver boks.")}</div>,
-  varNotes: [["$3$", "antall nye bokser fra hver boks"], ["$\\frac{n}{2}$", "størrelsen på hver ny boks, halvparten av forelderen"], ["$27 = 3^3$", "antall bunnbokser: tre nivåer med 3 nye bokser hver"]],
-  rows: [
-    { boxes: [{ t: "n = 8", c: C3.cur }], cost: "8", cc: "var(--fg)" },
-    { boxes: [{ t: "4", c: C3.cur }, { t: "4", c: C3.cur }, { t: "4", c: C3.cur }], cost: "3 · 4 = 12", cc: "var(--fg)" },
-    { boxes: [{ t: "2", c: C3.cur }, { t: "2", c: C3.cur }, { t: "2", c: C3.cur }, { t: "2", c: C3.cur }, { t: "2", c: C3.cur }, { t: "2", c: C3.cur }, { t: "2", c: C3.cur }, { t: "2", c: C3.cur }, { t: "2", c: C3.cur }], cost: "9 · 2 = 18", cc: "var(--fg)" },
-    { boxes: [{ t: "1 ×27", c: C3.mov }], cost: "27 · 1 = 27", cc: C3.mov }
-  ],
-  texts: [
-    { what: "$T(n) = 3\\,T(\\frac{n}{2}) + n$. Øverst koster det $n = 8$.", why: "$f(n) = n$ er kostnaden utenfor kallene." },
-    { what: "Tre nye bokser med størrelse $\\frac{8}{2} = 4$. Kostnad $3 \\cdot 4 = 12$. Det er mer enn før, fordi antall bokser vokser.", why: "Antall bokser blir 3 ganger så mange per nivå, mens størrelsen bare halveres." },
-    { what: "Ni bokser med størrelse 2. Kostnad $9 \\cdot 2 = 18$.", why: "Kostnaden per nivå fortsetter å stige." },
-    { what: "Nederst er det $27 = 3^3$ bunnbokser med størrelse 1. Kostnad 27.", why: "Antall bunnbokser er $n^{\\log_2 3}$, og det er tallet masterteoremet bruker." },
-    { what: "Summen er $8 + 12 + 18 + 27 = 65$. Det er mest arbeid nederst, fordi antall bokser vokser raskere enn størrelsen krymper. Derfor er svaret $\\Theta(n^{\\log_2 3})$.", why: "Når antall bokser vokser fort, er det bunnen av treet som bestemmer kjøretiden." }
-  ]
-};
-export function TreeSim({ tree, title }) {
-  return <SimTree tree={tree} title={title} />;
-}
-
 // ---------- Masterteoremet: farger og fullstendige løsninger ----------
 // Fargeskjema for matematikken. Tall som erstatter en variabel får samme farge som variabelen.
 export const MK = { a: "#0d9488", b: "#ea580c", f: "#db2777", c: "#7c3aed", d: "#ca8a04", k: "#92400e", e: "#64748b", g: "#0e7490", t1: "#2563eb", t2: "#b45309", t3: "#16a34a" };
@@ -560,72 +498,120 @@ export const LECTURE3 = {
       }
     },
     {
-      id: 2, title: "Rekurrenser", C: function T3t2() {
+            id: 2, title: "Rekurrenser", C: function T3t2() {
         return (
           <div>
+            <h3>1. Hva er en rekurrens?</h3>
+            <div className="rule">{rt("En rekurrens er en formel for hvor mye arbeid $T(n)$ en rekursiv algoritme gjør på et problem med $n$ tall. Den bruker $T$ for de mindre kallene, og den trenger et grunntilfelle, for eksempel $T(1) = 1$.")}</div>
+            <div className="rule"><b>Mål:</b> {rt("Gå fra en rekurrens til et enkelt svar, for eksempel $\\Theta(n\\lg n)$. Det gjør vi med rekursjonstre, substitusjon eller iterasjon. Masterteoremet (tema 6) er en fjerde snarvei for en bestemt form.")}</div>
+
+            <h3>2. Slik setter du opp rekurrensen fra koden</h3>
+            <div className="small">{rt("Se på én kjøring av algoritmen, og svar på tre spørsmål. Svarene går rett inn i formelen.")}</div>
+            <ol className="plain">
+              <li>{rt("Hvor mange rekursive kall gjøres? Det er " + Ta("a") + ".")}</li>
+              <li>{rt("Hvor store er kallene? Hvert kall har størrelse " + "$\\frac{n}{" + Tb("b") + "}$" + ", eller $n - 1$ hvis algoritmen bare tar ett element bort.")}</li>
+              <li>{rt("Hva koster arbeidet utenfor kallene? Det er " + Tf("f(n)") + ". Konstant arbeid skriver vi som $\\Theta(1)$.")}</li>
+            </ol>
+            <table className="tab">
+              <thead><tr><th>Algoritme</th><th>Kall</th><th>Størrelse</th><th>Arbeid utenfor kallene</th><th>Rekurrens</th></tr></thead>
+              <tbody>
+                <tr><td><b>Bisect</b></td><td>{rt("1")}</td><td>{rt("$\\frac{n}{2}$")}</td><td>{rt("konstant, $1$")}</td><td>{rt("$T(n) = T(\\frac{n}{2}) + 1$")}</td></tr>
+                <tr><td><b>Merge-Sort</b></td><td>{rt("2")}</td><td>{rt("$\\frac{n}{2}$ hver")}</td><td>{rt("flettingen, $n$")}</td><td>{rt("$T(n) = 2\\,T(\\frac{n}{2}) + n$")}</td></tr>
+                <tr><td><b>Quicksort</b>, verste</td><td>{rt("1, den andre er tom")}</td><td>{rt("$n - 1$ (pivot ytterst)")}</td><td>{rt("partisjonen, $n$")}</td><td>{rt("$T(n) = T(n - 1) + n$")}</td></tr>
+              </tbody>
+            </table>
+            <div className="small muted">{rt("Konstanten $1$ kan være 2 sammenligninger i stedet for 1. Det endrer ikke svaret i $\\Theta$-notasjon.")}</div>
+
+            <h3>3. Rekursjonstreet med konkrete tall</h3>
             <div className="rule">
-              <b>Kall:</b> {rt("metoden kaller seg selv med mindre input.")}<br />
-              <b>Kostnad:</b> {rt("arbeidet i ett kall, utenom kallene det lager.")}<br />
-              <b>Iterasjon:</b> {rt("sett oppskriften inn i seg selv til vi kommer til $T(1)$.")}
+              <b>Slik tegner du treet:</b><br />
+              {rt("1. Øverst står hele problemet, med størrelse $n$.")}<br />
+              {rt("2. Under hver boks tegner du kallene den lager, med størrelsen de får.")}<br />
+              {rt("3. Kostnaden for ett kall er arbeidet utenfor kallene. Kostnaden for et nivå er antall bokser · kostnad per boks.")}<br />
+              {rt("4. Legg sammen alle nivåene. Det gir totalkostnaden.")}
             </div>
-            <Eks tittel={"Eksempel 1: $T(n) = T(n-1) + 1$, med $T(1) = 1$"}>
+
+            <h4>{rt("a) Bisect: $T(n) = T(\frac{n}{2}) + 1$, med $n = 8$")}</h4>
+            <Treg rows={[
+              { bokser: ["8"], kost: "kostnad $1$", label: "Nivå 1: ett kall med størrelse 8" },
+              { bokser: ["4"], kost: "kostnad $1$", label: "Nivå 2: ett kall med størrelse 4" },
+              { bokser: ["2"], kost: "kostnad $1$", label: "Nivå 3: ett kall med størrelse 2" },
+              { bokser: ["1"], kost: "kostnad $1$", label: "Nivå 4: grunntilfellet, størrelse 1" }
+            ]} total={"Sum: $1 + 1 + 1 + 1 = 4 = \\lg 8 + 1$"} />
+            <div className="small">{rt("Hvert nivå halverer størrelsen, så nivå $i$ har størrelse $n / 2^{i-1}$. Vi er ferdige når størrelsen er 1. Det gir $\\lg n + 1$ nivåer, og hvert koster 1. Derfor er $T(n) = \\lg n + 1 = \\Theta(\\lg n)$.")}</div>
+
+            <h4>{rt("b) Merge-Sort: $T(n) = 2\,T(\frac{n}{2}) + n$, med $n = 8$")}</h4>
+            <Treg rows={[
+              { bokser: ["8"], kost: "$1 \\cdot 8 = 8$", label: "Nivå 1: ett kall, størrelse 8. Flettingen koster $n = 8$" },
+              { bokser: ["4", "4"], kost: "$2 \\cdot 4 = 8$", label: "Nivå 2: to kall, størrelse 4 hver" },
+              { bokser: ["2", "2", "2", "2"], kost: "$4 \\cdot 2 = 8$", label: "Nivå 3: fire kall, størrelse 2 hver" },
+              { bokser: ["1", "1", "1", "1", "1", "1", "1", "1"], kost: "$8 \\cdot 1 = 8$", label: "Nivå 4: åtte grunntilfelle, størrelse 1" }
+            ]} total={"Sum: $8 + 8 + 8 + 8 = 32 = 8\\lg 8 + 8$"} />
+            <div className="small">{rt("Nivå $i$ har $2^{i}$ kall med størrelse $n / 2^{i}$. Kostnaden er $2^{i} \\cdot \\frac{n}{2^{i}} = n$ på hvert nivå. Det er $\\lg n + 1$ nivåer, så $T(n) = n\\lg n + n = \\Theta(n\\lg n)$.")}</div>
+
+            <h4>{rt("c) Quicksort i verste tilfelle: $T(n) = T(n - 1) + n$, med $n = 5$")}</h4>
+            <Treg rows={[
+              { bokser: ["5"], kost: "kostnad $5$", label: "Nivå 1: pivot havner ytterst, så det ene kallet har størrelse 4" },
+              { bokser: ["4"], kost: "kostnad $4$", label: "Nivå 2: størrelse 3 igjen etter partisjonen" },
+              { bokser: ["3"], kost: "kostnad $3$", label: "Nivå 3: størrelse 2" },
+              { bokser: ["2"], kost: "kostnad $2$", label: "Nivå 4: størrelse 1" },
+              { bokser: ["1"], kost: "kostnad $1$", label: "Nivå 5: grunntilfellet" }
+            ]} total={"Sum: $5 + 4 + 3 + 2 + 1 = 15 = \\frac{5 \\cdot 6}{2}$"} />
+            <div className="small">{rt("Her er nivåene ikke like store. Treet er en kjede, der hvert nivå er 1 mindre. Summen blir $1 + 2 + \\ldots + n = \\frac{n(n+1)}{2} = \\Theta(n^2)$.")}</div>
+
+            <h3>4. Substitusjon: gjett, og bevis med induksjon</h3>
+            <div className="small">{rt("Du gjetter svaret, for eksempel fra et rekursjonstre. Så setter du inn gjetningen i rekurrensen og viser at den holder. Vi antar at $n$ er en potens av 2, så $\\frac{n}{2}$ er et helt tall.")}</div>
             <MSol steps={[
-              { h: "Generell formel og oppgaven", goal: "$T(5)$.", rows: [
-                { lab: "Generell formel", m: "T(n) = T(n-1) + 1" },
-                { lab: "Oppgaven med n = 5", m: "T(5) = T(4) + 1" }
+              { h: "Gjett løsningen", goal: "$T(n)$ for Merge-Sort.", rows: [
+                { lab: "Fra treet med $n = 8$ fikk vi $32 = 8\\lg 8 + 8$. Gjetning:", m: "T(n) = n\\lg n + n" }
               ]},
-              { h: "Sett inn formelen igjen og igjen, til vi når T(1)", goal: "$T(5)$ med $T(1)$ innsatt.", rows: [
-                { lab: "Hvert innsatt steg bruker $T(k) = T(k-1) + 1$", m: "T(5) = T(4) + 1 = (T(3) + 1) + 1 = (T(2) + 1) + 1 + 1 = (T(1) + 1) + 1 + 1 + 1" },
-                { lab: "Bruk $T(1) = 1$", m: "T(5) = 1 + 1 + 1 + 1 + 1" }
+              { h: "Induksjonshypotese", goal: "at gjetningen holder for alle mindre tall.", rows: [
+                { lab: "Anta at $T(k) = k\\lg k + k$ for alle $k < n$. Vi bruker det for $k = \\frac{n}{2}$.", m: "T\\!\\left(\\frac{n}{2}\\right) = \\frac{n}{2}\\lg\\frac{n}{2} + \\frac{n}{2}" }
               ]},
-              { h: "Regn ut", goal: "$T(5)$.", rows: [
-                { lab: "Utregning", m: "T(5) = 5" }
-              ], res: "$T(5) = 5$." }
+              { h: "Sett inn i rekurrensen", goal: "$T(n)$.", rows: [
+                { lab: "Rekurrensen: $T(n) = 2\\,T(\\frac{n}{2}) + n$", m: "T(n) = 2\\!\\left(\\frac{n}{2}\\lg\\frac{n}{2} + \\frac{n}{2}\\right) + n" }
+              ]},
+              { h: "Forenkle", goal: "at vi får gjetningen tilbake.", rows: [
+                { lab: "Bruk $\\lg\\frac{n}{2} = \\lg n - 1$", m: "T(n) = n(\\lg n - 1) + n + n" },
+                { lab: "Regn ut", m: "T(n) = n\\lg n - n + 2n = n\\lg n + n" }
+              ], res: "gjetningen holder for store $n$." },
+              { h: "Grunntilfellet", goal: "at det stemmer for $n = 1$.", rows: [
+                { lab: "$T(1) = 1$, og $1\\lg 1 + 1 = 0 + 1 = 1$", m: "T(1) = 1 = 1\\lg 1 + 1" }
+              ], res: "$T(n) = n\\lg n + n = \\Theta(n\\lg n)$." }
             ]} />
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-start" }}>
-              <Figur style={{ flex: "1 1 260px" }} rows={[
-                { label: "[[purple:Nivå 1]]", bokser: ["5"], kost: "[[green:1]]" },
-                { label: "[[purple:Nivå 2]]", bokser: ["4"], kost: "[[green:1]]" },
-                { label: "[[purple:Nivå 3]]", bokser: ["3"], kost: "[[green:1]]" },
-                { label: "[[purple:Nivå 4]]", bokser: ["2"], kost: "[[green:1]]" },
-                { label: "[[purple:Nivå 5]]", bokser: ["1"], kost: "[[green:1]]" }
-              ]} total="Sum: $1 + 1 + 1 + 1 + 1 = 5$" />
+            <div className="rule"><b>To korte eksempler:</b><br />
+              {rt("$T(n) = T(\\frac{n}{2}) + 1$ med gjetning $\\lg n + 1$: $T(\\frac{n}{2}) = \\lg n - 1 + 1 = \\lg n$, så $T(n) = \\lg n + 1$. Grunntilfellet: $T(1) = 1$.")}<br />
+              {rt("$T(n) = T(n - 1) + n$ med gjetning $\\frac{n(n+1)}{2}$: $T(n) = \\frac{(n-1)n}{2} + n = \\frac{n^2 + n}{2}$. Grunntilfellet: $T(1) = 1$.")}
             </div>
-            </Eks>
-            <Eks tittel={"Eksempel 2: $T(n) = 2\\,T(\\frac{n}{2}) + n$, med $T(1) = 1$"}>
+            <div className="warn"><b>Felle:</b> {rt("Vær forsiktig med $\\Theta$ og $O$ i induksjonssteget. Hvis du bare skriver $T(n-1) = \\Theta(1)$, og så regner $\\Theta(1) + 1 = \\Theta(1)$, har du ikke vist noe. Bruk en konkret formel, og sjekk grunntilfellet.")}</div>
+
+            <h3>5. Iterasjon: sett inn igjen og igjen</h3>
+            <div className="small">{rt("Iterasjon er å sette rekurrensen inn i seg selv, til argumentet er lik grunntilfellet. Det er samme metode som å regne ut noen få trinn for hånd, men generelt.")}</div>
             <MSol steps={[
-              { h: "Generell formel og verdiene", goal: "$T(8)$.", rows: [
-                { lab: "Generell formel", m: "T(n) = " + mc("a", "a") + "\\,T\\!\\left(\\frac{n}{" + mc("b", "b") + "}\\right) + " + mc("f", "f(n)") },
-                { lab: "Verdiene fra oppgaven: $" + mc("a", "a") + " = " + mc("a", "2") + ",\\; " + mc("b", "b") + " = " + mc("b", "2") + ",\\; " + mc("f", "f(n)") + " = " + mc("f", "n") + "$. Med n = 8:", m: "T(8) = " + mc("a", "2") + "\\,T\\!\\left(\\frac{8}{" + mc("b", "2") + "}\\right) + " + mc("f", "8") + " = " + mc("a", "2") + "\\,T(4) + " + mc("f", "8") }
-              ]},
-              { h: "Sett inn T(4), og deretter T(2)", goal: "$T(8)$ uttrykt med $T(1)$.", rows: [
-                { lab: "n = 4: $T(4) = " + mc("a", "2") + "\\,T(2) + " + mc("f", "4") + "$", m: "T(8) = " + mc("a", "2") + "\\,(" + mc("a", "2") + "\\,T(2) + " + mc("f", "4") + ") + " + mc("f", "8") },
-                { lab: "Regn ut parentesen", m: "T(8) = 4\\,T(2) + " + mc("f", "8") + " + " + mc("f", "8") + " = 4\\,T(2) + 16" },
-                { lab: "n = 2: $T(2) = " + mc("a", "2") + "\\,T(1) + " + mc("f", "2") + "$", m: "T(8) = 4\\,(" + mc("a", "2") + "\\,T(1) + " + mc("f", "2") + ") + 16" },
-                { lab: "Regn ut parentesen", m: "T(8) = 8\\,T(1) + 8 + 16 = 8\\,T(1) + 24" }
-              ]},
-              { h: "Sett inn T(1) = 1", goal: "$T(8)$.", rows: [
-                { lab: "Utregning", m: "T(8) = 8 \\cdot 1 + 24 = 32" }
-              ], res: "$T(8) = 32$." }
+              { h: "Bisect: $T(n) = T(\\frac{n}{2}) + 1$", goal: "$T(n)$.", rows: [
+                { lab: "Første innsetting", m: "T(n) = T\\!\\left(\\frac{n}{2}\\right) + 1" },
+                { lab: "Andre innsetting: $T(\\frac{n}{2}) = T(\\frac{n}{4}) + 1$", m: "T(n) = T\\!\\left(\\frac{n}{4}\\right) + 2" },
+                { lab: "Etter $k$ innsettinger", m: "T(n) = T\\!\\left(\\frac{n}{2^{k}}\\right) + k" },
+                { lab: "Stopp når $\\frac{n}{2^k} = 1$, det vil si $k = \\lg n$", m: "T(n) = T(1) + \\lg n = \\lg n + 1" }
+              ], res: "$T(n) = \\lg n + 1 = \\Theta(\\lg n)$." },
+              { h: "Merge-Sort: $T(n) = 2\\,T(\\frac{n}{2}) + n$", goal: "$T(n)$.", rows: [
+                { lab: "Etter $k$ innsettinger, med $" + Ta("2") + "^{k}$ kall og kostnad $n$ per nivå", m: "T(n) = " + Ta("2") + "^{k}\\,T\\!\\left(\\frac{n}{" + Tb("2") + "^{k}}\\right) + k\\,n" },
+                { lab: "Stopp når $\\frac{n}{2^k} = 1$, det vil si $k = \\lg n$, og $2^{k} = n$", m: "T(n) = n\\,T(1) + n\\lg n = n + n\\lg n" }
+              ], res: "$T(n) = n\\lg n + n = \\Theta(n\\lg n)$." }
             ]} />
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-start" }}>
-              <Figur style={{ flex: "1 1 260px" }} rows={[
-                { label: "[[purple:Nivå 1]]", bokser: ["8"], kost: "[[green:8]]" },
-                { label: "[[purple:Nivå 2]]", bokser: ["4", "4"], kost: "[[green:2 · 4 = 8]]" },
-                { label: "[[purple:Nivå 3]]", bokser: ["2", "2", "2", "2"], kost: "[[green:4 · 2 = 8]]" },
-                { label: "[[purple:Nivå 4]]", bokser: ["1", "1", "1", "1", "1", "1", "1", "1"], kost: "[[green:8 · 1 = 8]]" }
-              ]} total="Sum: $8 + 8 + 8 + 8 = 32$" />
-            </div>
-            </Eks>
-            <div className="rule"><b>Slik leser du treet:</b><br />{rt("1. Hver boks er ett kall. Tallet er størrelsen.")}<br />{rt("2. Kostnaden per nivå er antall bokser · kostnad per boks.")}<br />{rt("3. Legg sammen kostnaden for alle nivåene.")}</div>
-            <div className="rule"><b>Substitusjon:</b> {rt("gjett en løsning, for eksempel $T(n) = O(n \\lg n)$, og bevis med induksjon at den holder. Metoden er generell, men du må gjette riktig først.")}</div>
-            <div className="rule"><b>Eksempel:</b> {rt("$T(n) = 2\\,T(\\frac{n}{2}) + n$ med $T(1) = 1$. Gjett $T(n) \\le 2n\\lg n$.")}</div>
-            <div className="rule"><b>Grunntilfelle:</b> {rt("$T(2) = 4 = 2 \\cdot 2 \\cdot \\lg 2$, altså holder det.")}</div>
-            <div className="rule"><b>Induksjon:</b> {rt("$2\\,T(\\frac{n}{2}) + n \\le 2n(\\lg n - 1) + n$")}<br />{rt("$= 2n\\lg n - n \\le 2n\\lg n$.")}</div>
-            <div className="rule"><b>Algoritmisk rekurrens:</b> {rt("grunntilfellet har konstant størrelse, og algoritmen gjør et endelig antall rekursive kall.")}</div>
-            <div className="rule"><b>Verifisering:</b> {rt("med substitusjon og induksjon. Vi må også sjekke at grunntilfellet stemmer, for eksempel $T(1) = 1$.")}</div>
-            <div className="warn"><b>Felle:</b> {rt("vær forsiktig med asymptotisk notasjon i induksjonssteget. Hvis vi bare sier $T(n-1) = O(1)$ og så regner $O(1) + 1 = O(1)$, har vi ikke vist noe. Grensen må være den samme før og etter. Bruk konkrete konstanter, for eksempel $T(n) \\le c\\,n$.")}</div>
-            <ExamSection ids={["e25d-iter14", "e26a-14"]} />
+
+            <h3>6. Hvilken metode skal jeg bruke?</h3>
+            <table className="tab">
+              <thead><tr><th>Metode</th><th>Bruk den når</th><th>Hva du må gjøre</th></tr></thead>
+              <tbody>
+                <tr><td><b>Rekursjonstre</b></td><td>{rt("du vil se mønsteret, eller gjette svaret.")}</td><td>{rt("Finn kostnaden per nivå og antall nivåer, og summer.")}</td></tr>
+                <tr><td><b>Substitusjon</b></td><td>{rt("du har en gjetning og vil bevise den.")}</td><td>{rt("Anta hypotesen, sett inn, forenkle, sjekk grunntilfellet.")}</td></tr>
+                <tr><td><b>Iterasjon</b></td><td>{rt("du vil regne ut en lukket formel direkte.")}</td><td>{rt("Sett inn til argumentet er $1$, og tell.")}</td></tr>
+                <tr><td><b>Masterteoremet</b></td><td>{rt("rekurrensen har formen $a\\,T(n/b) + f(n)$.")}</td><td>{rt("Følg de fire stegene i tema 6.")}</td></tr>
+              </tbody>
+            </table>
+
+            <ExamSection ids={["e25d-14", "e24a-14", "e23d-3a", "e26a-14"]} />
           </div>
         );
       }
@@ -682,7 +668,7 @@ export const LECTURE3 = {
           <div>
             <div className="rule"><b>Å flette</b> {rt("betyr å slå sammen to sorterte lister til én sortert liste, ved å ta det minste av de to første tallene hele tiden.")}</div>
             <div className="rule"><b>Kjernen:</b> {rt("del i to på midten, sorter hver halvdel rekursivt, og flett de sorterte halvdelene til én.")}</div>
-            <div className="rule"><b>Vaktpost:</b> {rt("$\\infty$ på slutten av $L$ og $R$ gjør at vi ikke trenger å sjekke om en halvdel er tom. Det er en enklere versjon av boka.")}</div>
+            <div className="rule"><b>Vaktpost:</b> {rt("$\\infty$ sist i $L$ og $R$ gjør at vi ikke trenger å sjekke om en halvdel er tom. Den største verdien i den andre halvdelen blir valgt til slutt, og $\\infty$ blir aldri valgt.")}</div>
             <SimMerge />
             <Eks tittel={"Utregning: T(n) = 2T(n/2) + Θ(n)"}>
             <MSol steps={[
@@ -699,7 +685,7 @@ export const LECTURE3 = {
             ]} />
             </Eks>
             <Eks tittel={"Kjøretid for Merge-Sort, linje for linje"}>
-            <RuntimeDerivation title="Merge-Sort" code={[["1", "if p < r"], ["2", "q = ⌊(p + r)/2⌋"], ["3", "MERGE-SORT(A, p, q)"], ["4", "MERGE-SORT(A, q + 1, r)"], ["5", "MERGE(A, p, q, r)"]]} cols={["Generelt", "Med n = 4"]} rows={[{ line: "1", code: "if p < r", counts: ["$2n - 1$", "7"], why: "ett kall for hver node i treet" }, { line: "2", code: "q = ⌊(p + r)/2⌋", counts: ["$n - 1$", "3"], why: "bare i kall som deler" }, { line: "3", code: "MERGE-SORT(A, p, q)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling" }, { line: "4", code: "MERGE-SORT(A, q + 1, r)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling" }, { line: "5", code: "MERGE(A, p, q, r)", counts: ["$n \\cdot \\lg n$", "$2 + 2 + 4 = 8$"], why: "flettingen koster $n$ per nivå, og det er $\\lg n$ nivåer" }]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink" }} sums={["Totalt: [[blue:$(2n - 1)$]] + [[purple:$(n - 1)$]] + [[teal:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[pink:$n \\lg n$]] = $n \\lg n + 5n - 4$", "Med $n = 4$: [[blue:$7$]] + [[purple:$3$]] + [[teal:$3$]] + [[orange:$3$]] + [[pink:$8$]] = $24$"]} result="Θ(n lg n) i alle tilfeller, fordi flettingen dominerer." />
+            <RuntimeDerivation title="Merge-Sort" code={[["1", "if p ≥ r"], ["2", "return"], ["3", "q = ⌊(p + r)/2⌋"], ["4", "MERGE-SORT(A, p, q)"], ["5", "MERGE-SORT(A, q + 1, r)"], ["6", "MERGE(A, p, q, r)"]]} cols={["Generelt", "Med n = 4"]} rows={[{ line: "1", code: "if p ≥ r", counts: ["$2n - 1$", "7"], why: "hvert kall, også bunnkallene, sjekker linje 1" }, { line: "2", code: "return", counts: ["$n$", "4"], why: "bare bunnkallene, med ett element" }, { line: "3", code: "q = ⌊(p + r)/2⌋", counts: ["$n - 1$", "3"], why: "bare kall som deler" }, { line: "4", code: "MERGE-SORT(A, p, q)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling, venstre" }, { line: "5", code: "MERGE-SORT(A, q + 1, r)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling, høyre" }, { line: "6", code: "MERGE(A, p, q, r)", counts: ["$n \\lg n$", "8"], why: "flettingen koster $n$ per nivå, og det er $\\lg n$ nivåer" }]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "orange", "6": "pink" }} sums={["Totalt: [[blue:$(2n - 1)$]] + [[purple:$n$]] + [[teal:$(n - 1)$]] + [[orange:$2(n - 1)$]] + [[pink:$n \\lg n$]] = $n\\lg n + 6n - 4$", "Med $n = 4$: $7 + 4 + 3 + 6 + 8 = 28$. Flettingen: $4$ i roten og $2 + 2$ i de to kallene under, til sammen $8$."]} result="Θ(n lg n) i alle tilfeller, fordi flettingen dominerer." />
             </Eks>
           </div>
         );
@@ -731,13 +717,13 @@ export const LECTURE3 = {
             ]} />
             </Eks>
             <QsRuntimeFig />
-            <ExamSection ids={["e26a-4", "e24d-16", "o3-4"]} />
+            <ExamSection ids={["e26a-4", "e24d-16"]} />
           </div>
         );
       }
     },
     {
-id: 6, title: "Masterteoremet", C: function T3t6() {
+      id: 6, title: "Masterteoremet", C: function T3t6() {
         const STD = "T(n) = " + Ta("a") + "\\,T\\!\\left(\\frac{n}{" + Tb("b") + "}\\right) + " + Tf("f(n)");
         const FG = Tf("f(n)") + " = n^{" + Td("d") + "}\\,\\lg^{" + Tk("k") + "} n";
         const CG = Tc("c") + " = \\log_{" + Tb("b") + "} " + Ta("a");
@@ -892,7 +878,7 @@ id: 6, title: "Masterteoremet", C: function T3t6() {
             ]} />
             </Eks>
 
-            <Eks tittel={"D. Eksamen 2024: $T(n) = 2\\,T(n/4) + \\sqrt{n\\lg n}$"}>
+                                    <Eks tittel={"D. Eksamen 2024 (desember), oppgave 11: $T(n) = 2\\,T(n/4) + \\sqrt{n\\lg n}$"}>
             <MSol steps={[
               { h: "Finn a, b, f(n), d og k", goal: "$a$, $b$, $f(n)$, $d$ og $k$.", rows: [
                 { lab: "Generell formel", m: STD },
@@ -918,7 +904,7 @@ id: 6, title: "Masterteoremet", C: function T3t6() {
             ]} />
             </Eks>
 
-            <Eks tittel={"E. Bisect: $T(n) = T(n/2) + 1$"}>
+<Eks tittel={"E. Bisect: $T(n) = T(n/2) + 1$"}>
             <MSol steps={[
               { h: "Finn a, b, f(n), d og k", goal: "$a$, $b$, $f(n)$, $d$ og $k$.", rows: [
                 { lab: "Generell formel", m: STD },
@@ -944,15 +930,27 @@ id: 6, title: "Masterteoremet", C: function T3t6() {
             </Eks>
 
             <h3>7. Eksamensoppgaver</h3>
-            <div className="small">{rt("Eksamen 2026 har et feil hint (log₂ 3 er 1,585, ikke 1,5496). Svaret $\\Theta(n^{\\log_2 3})$ er likevel riktig.")}</div>
-            <ExamSection ids={["e26a-13", "e25d-15", "e24d-11", "o3-12", "o3-21", "o3-22"]} />
+            <div className="small">{rt("Eksamen 2026 oppgir $\\log_2 3 \\approx 1{,}5496$ som hint. Riktig verdi er $\\log_2 3 \\approx 1{,}585$. Svaret $\\Theta(n^{\\log_2 3})$ gjelder.")}</div>
+            <ExamSection ids={["e26a-13", "e25d-15", "e24d-11"]} />
+          </div>
+        );
+      }
+    },
+    {
+      id: 7, title: "Øving 3", C: function T3tOving() {
+        return (
+          <div>
+            <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene under er fra øving 3 og hører til forelesning 3. Du øver på sorteringsbegrepene, Partition og Merge på konkrete tall, og på rekurrenser med masterteoremet, rekursjonstrær og substitusjon. Løsningene følger løsningsforslaget lf-03.")}</div>
+            <div className="rule"><b>Slik jobber du:</b> {rt("Prøv først uten å se på svaret. Velg svaret, og les løsningen etterpå. Hvis du bruker masterteoremet, følg de fem stegene i tema 6.")}</div>
+            <div className="warn"><b>Utelatt fra denne siden:</b> {rt("Kodeoppgavene 9 og 11 (Python), og oppgavene 20, 23 og 24. Oppgave 20 bruker variabelskifte, som ikke er i pensum. Oppgave 10 (substitusjon med ulikheter) er ikke lagt inn ennå.")}</div>
+            <ExamSection title="Øvingsoppgaver til forelesning 3" ids={["o3-2", "o3-3", "o3-4", "o3-5", "o3-6", "o3-7", "o3-8", "o3-12", "o3-13", "o3-14", "o3-15", "o3-16", "o3-17", "o3-18", "o3-19", "o3-21", "o3-22"]} />
           </div>
         );
       }
     },
     {
       
-      id: 7, title: "Eksamensrepetisjon", C: function T3t7() {
+      id: 8, title: "Eksamensrepetisjon", C: function T3t7() {
         const T = s => <TeX s={s} />;
         const Kort = ({ c, children }) => <div style={{ border: "2px solid " + c, borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}>{children}</div>;
         return (
