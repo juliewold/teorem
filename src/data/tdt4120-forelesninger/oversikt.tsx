@@ -1,0 +1,279 @@
+// Migrert fra TDT4120-artifacten (48-oversikt.jsx). Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+import { getLectures } from "./registry";
+
+// ---------- Oversiktssider: første side i hver forelesning (etter mønster fra Oversikt.pdf) ----------
+// Hver forelesning har: hva den handler om, spørsmålet den svarer på, og en tabell med begrepene.
+
+export const LEC_OVERVIEW = {
+  "1": {
+    intro: "Algoritmer er oppskrifter. Vi vil vite hvor raskt de blir når input blir større, og at de alltid gir riktig svar.",
+    q: "Hvordan måler vi hvor rask en algoritme er?",
+    rows: [
+      ["Algoritme", "En oppskrift som alltid gir riktig svar."],
+      ["n", "Størrelsen på input."],
+      ["O", "Øvre grense: vokser ikke raskere enn g(n)."],
+      ["Ω", "Nedre grense: vokser minst like raskt som g(n)."],
+      ["Θ", "Begge grensene: vokser like raskt som g(n)."],
+      ["Induksjon", "Vis at det gjelder for det minste tilfellet, og at hvert steg følger av det forrige."],
+      ["Løkkeinvariant", "En påstand som er sann før hver runde i en løkke."],
+      ["Insertion-Sort", "Setter inn ett og ett tall på riktig plass."]
+    ]
+  },
+  "2a": {
+    intro: "Her ser vi på hvordan vi organiserer data i minnet, slik at vi kan legge til, finne og fjerne elementer raskt. Valget av datastruktur bestemmer hvor raskt algoritmene våre blir.",
+    q: "Hvordan organiserer vi data så det er effektivt?",
+    rows: [
+      ["Array", "En indeksert tabell med elementer der vi kan hoppe direkte til hver plass."],
+      ["Stakk (stack)", "Sist inn, først ut (LIFO). Som en stabel med tallerkener."],
+      ["Kø (queue)", "Først inn, først ut (FIFO). Som en kø i kassen."],
+      ["Lenket liste", "Elementer koblet sammen med pekere. Innsetting er billig, men søk er tregt."],
+      ["Hashtabell", "Bruker en funksjon til å finne plassen til et element direkte."],
+      ["Tabelldobling", "Når tabellen blir full, lager vi en dobbelt så stor og kopierer over. Det gir rask innsetting i gjennomsnitt."]
+    ]
+  },
+  "2b": {
+    intro: "Her lærer du å skille mellom ulike typer problemer. Mange problemer kan gjøres om til andre problemer, og den ideen bruker vi senere til å vise hvor vanskelige de er.",
+    q: "Hvordan beskriver vi problemer, og sammenligner dem?",
+    rows: [
+      ["Søkeproblem", "Finn en gyldig løsning, hvis den finnes."],
+      ["Beslutningsproblem", "Et ja/nei-spørsmål, for eksempel: finnes det en løsning med egenskap X?"],
+      ["Optimeringsproblem", "Finn den beste løsningen av alle gyldige løsninger."],
+      ["Reduksjon", "Vi oversetter et problem til et annet, slik at svaret på det ene gir svaret på det andre."],
+      ["Dekomponering", "Del problemet i mindre delinstanser, løs dem, og sett sammen delsvarene."]
+    ]
+  },
+  "3": {
+    intro: "Her ser vi på splitt og hersk: vi deler et problem i mindre deler, løser delene, og setter sammen svaret. Vi bruker rekurrenser til å beskrive kjøretiden, og lærer metoder for å løse dem.",
+    q: "Hvordan løser vi problemer ved å dele dem opp?",
+    rows: [
+      ["Rekursjon", "En prosedyre som kaller seg selv på et mindre problem."],
+      ["Divide-and-Conquer", "Del problemet, løs delene hver for seg, og kombiner svarene."],
+      ["Rekurrens", "En likning som beskriver kjøretiden ved hjelp av kjøretiden til mindre instanser."],
+      ["Substitusjon", "Gjett på en løsning, og bevis den med induksjon."],
+      ["Rekursjonstre", "Et tre som viser hvor mye arbeid hvert kall gjør, og summen av alt arbeidet."],
+      ["Masterteoremet", "En regel for å løse rekurrenser av en bestemt form."],
+      ["Binærsøk (Bisect)", "Søk i en sortert tabell ved å halvere området hver gang."],
+      ["Merge-Sort", "Del tabellen i to, sorter hver del, og flett dem sammen."],
+      ["Quicksort", "Del tabellen rundt et pivotelement, og sorter hver side."],
+      ["Randomized-Quicksort", "Quicksort der pivotelementet velges tilfeldig, slik at verste tilfelle er sjelden."]
+    ]
+  },
+  "4": {
+    intro: "Her ser vi på hvor raskt vi kan sortere med sammenligninger, og hvorfor vi ikke kan gå under n lg n. Så ser vi på metoder som ikke sammenligner, og som derfor kan være raskere.",
+    q: "Hvordan kan vi sortere eller finne elementer raskere?",
+    rows: [
+      ["Sammenligningssortering", "Sorterer ved å sammenligne elementer to og to."],
+      ["Nedre grense", "Sammenligningssortering kan ikke bli raskere enn Θ(n lg n) i verste tilfelle."],
+      ["Stabil sortering", "Like verdier beholder rekkefølgen de hadde før sorteringen."],
+      ["Counting-Sort", "Teller hvor mange ganger hver verdi finnes, og plasserer dem direkte."],
+      ["Radix-Sort", "Sorterer siffer for siffer, fra det minste til det største, med en stabil sortering."],
+      ["Bucket-Sort", "Fordeler elementene i bøtter og sorterer hver bøtte."],
+      ["Randomized-Select", "Finner det i-te minste elementet med et tilfeldig pivotelement, i gjennomsnitt lineær tid."],
+      ["Select", "Finner det i-te minste elementet i lineær tid, også i verste tilfelle."]
+    ]
+  },
+  "5": {
+    intro: "Her lærer vi trær der hver node har en forelder, og hauger som er en effektiv måte å holde styr på det største elementet. Haugen er grunnlaget for prioritetskøer og Heapsort.",
+    q: "Hvordan organiserer vi data i et hierarki?",
+    rows: [
+      ["Rotfestet tre", "Et tre med en bestemt rotnode. Alle andre noder har én forelder."],
+      ["Max-Heap", "Hver forelder er minst like stor som barna sine."],
+      ["Min-Heap", "Hver forelder er minst like liten som barna sine."],
+      ["MAX-HEAPIFY", "Retter opp én node, slik at haugegenskapen gjelder igjen."],
+      ["BUILD-MAX-HEAP", "Lager en heap av en vilkårlig tabell, i Θ(n)."],
+      ["Heapsort", "Bygger en heap, og tar ut det største elementet én gang for hver plass."],
+      ["Prioritetskø", "Henter ut elementet med høyest prioritet."],
+      ["Binært søketre", "Elementene til venstre er mindre enn noden, og elementene til høyre er større."]
+    ]
+  },
+  "6": {
+    intro: "Her ser vi på dynamisk programmering: vi løser delproblemer én gang, lagrer svaret, og bruker det når vi trenger det igjen. Det er nyttig når delproblemene overlapper.",
+    q: "Hvordan løser vi problemer med overlappende delproblemer?",
+    rows: [
+      ["Delinstansgraf", "Viser hvilke delproblemer som avhenger av hvilke."],
+      ["Optimal delstruktur", "Den beste løsningen består av de beste løsningene for delproblemene."],
+      ["Overlappende delinstanser", "Det samme delproblemet må løses flere ganger hvis vi ikke lagrer svaret."],
+      ["Memorisering (top-down)", "Rekursjon der vi lagrer svar underveis, og slår opp i stedet for å regne på nytt."],
+      ["Iterasjon (bottom-up)", "Vi fyller en tabell fra de minste delproblemene opp til det største."],
+      ["Rekonstruksjon", "Vi finner selve løsningen, ikke bare verdien, ved å følge valgene vi har lagret."],
+      ["Stavkapping (Rod-Cutting)", "Kutt en stav i biter slik at summen av prisene blir størst mulig."],
+      ["LCS", "Lengste felles delsekvens av to tekster."],
+      ["0-1 ryggsekk", "Velg gjenstander med størst verdi, uten at vekten går over en grense. Hver gjenstand kan bare tas én gang."]
+    ]
+  },
+  "7": {
+    intro: "Her ser vi på grådige algoritmer: vi tar alltid det som ser best ut akkurat nå, og angrer aldri. Det er raskt, men fungerer bare når vi kan bevise at det lokale valget er riktig.",
+    q: "Hvordan løser vi problemer ved å ta lokale valg?",
+    rows: [
+      ["Grådig algoritme", "Gjør det som ser best ut akkurat nå, og går videre med et mindre problem."],
+      ["Grådighetsegenskap", "Et grådig valg fører alltid til en optimal løsning."],
+      ["Aktivitetsutvelgelse", "Velg flest mulig aktiviteter som ikke overlapper, ved å ta den som slutter tidligst."],
+      ["Fraksjonell ryggsekk", "Ryggsekk der vi kan ta en brøkdel av en gjenstand. Den grådige regelen fungerer her."],
+      ["Huffman-koder", "Lager optimale prefikskoder basert på hvor ofte hvert tegn forekommer."]
+    ]
+  },
+  "8": {
+    intro: "Her lærer vi å besøke alle nodene i en graf. Vi bruker bredde-først og dybde-først, og ser hvordan de kan brukes til å finne korteste vei uten vekter, og til å ordne noder etter avhengigheter.",
+    q: "Hvordan besøker vi alle noder i en graf?",
+    rows: [
+      ["Grafrepresentasjoner", "Nabolister (plass Θ(V + E)) eller nabomatrise (plass Θ(V²))."],
+      ["Generell traversering", "Velg neste node fra en mengde. Kø gir BFS, stakk gir DFS, og prioritetskø gir Prim og Dijkstra."],
+      ["BFS (bredde-først)", "Besøker nodene nivå for nivå med en kø. Gir korteste vei uten vekter, og et traverseringstre."],
+      ["DFS (dybde-først)", "Går så dypt den kan, og tidsstempler d og f. Kanter klassifiseres som trekant, bakoverkant, forover-kant eller kryss-kant."],
+      ["Topologisk sortering", "Sorterer nodene i en DAG etter synkende f, slik at alle kanter peker fremover."],
+      ["Sterke komponenter", "To DFS, med snudd graf G^T. Gir maksimale grupper der alle nodene kan nå hverandre."]
+    ]
+  },
+  "9": {
+    intro: "Her ser vi på hvordan vi kobler alle nodene i en vektet graf, med lavest mulig totalvekt. Det er et grådig problem, og to kjente algoritmer løser det: Kruskal og Prim.",
+    q: "Hvordan kobler vi alle noder billigst mulig?",
+    rows: [
+      ["Spenntre", "Et tre som inneholder alle nodene i grafen, og bruker |V| − 1 kanter."],
+      ["MST (minimalt spenntre)", "Spenntreet med minst mulig total vekt."],
+      ["Disjoint Sets", "Datastruktur som holder styr på hvilke noder som er i samme mengde."],
+      ["Snitt", "En deling av nodene i to mengder."],
+      ["Lett kant", "Kanten med lavest vekt som krysser et snitt."],
+      ["Trygg kant", "En kant vi kan legge til et delvis løst spenntre uten å miste optimalitet."],
+      ["Generic-MST", "Grunnidéen: legg til en trygg kant, til treet er ferdig."],
+      ["Kruskal", "Sorter kantene, og legg til de som ikke lager sykel."],
+      ["Prim", "Vokser ett tre, og legger til den letteste kanten ut fra treet."]
+    ]
+  },
+  "10": {
+    intro: "Her ser vi på hvordan vi finner korteste vei fra én node til alle andre, i vektede grafer. Vi må være forsiktige med negative vekter, og derfor finnes det flere algoritmer.",
+    q: "Hvordan finner vi korteste vei fra én node?",
+    rows: [
+      ["Korteste vei", "Stien med minst total vekt fra en node til en annen."],
+      ["Korteste-vei-tre", "Et tre som representerer de korteste veiene fra startnoden."],
+      ["Negativ sykel", "En sykel der summen av vektene er negativ. Da finnes ingen korteste vei til nodene etter sykelen."],
+      ["Relaksjon", "Vi sjekker om det er kortere å komme til en node via en annen, og oppdaterer i så fall estimatet."],
+      ["Bellman-Ford", "Finner korteste veier med negative kanter, og oppdager negative sykler."],
+      ["DAG-Shortest-Paths", "Finner korteste veier i en DAG ved å relaxe kantene i topologisk rekkefølge."],
+      ["Dijkstra", "Finner korteste veier når alle kantene er ikke-negative. Tar alltid ut noden med lavest estimat."]
+    ]
+  },
+  "11": {
+    intro: "Her ser vi på korteste vei mellom alle par av noder. Vi kan kjøre Dijkstra fra hver node, men Floyd-Warshall er ofte enklere og raskere når grafen er tett.",
+    q: "Hvordan finner vi korteste vei mellom alle noder?",
+    rows: [
+      ["Avstandsmatrise", "En tabell der cella (i, j) er korteste avstand fra i til j."],
+      ["Forgjengermatrise", "En tabell som viser forgjengeren til hver node, slik at vi kan rekonstruere veien."],
+      ["Floyd-Warshall", "Dynamisk programmering: finner korteste vei mellom alle par, ved å legge til én mellomnode om gangen."],
+      ["Transitiv lukking", "En tabell som viser om det finnes en vei mellom hvert par av noder, uten å bry seg om lengden."]
+    ]
+  },
+  "12": {
+    intro: "Her ser vi på hvor mye vi kan sende gjennom et nettverk. Kantene har kapasiteter, og vi vil finne flyten med størst verdi fra kilden til sluket. Det er et av de viktigste verktøyene i algoritmefaget.",
+    q: "Hvordan sender vi mest mulig gjennom et nettverk?",
+    rows: [
+      ["Flytnett", "En rettet graf med kapasiteter på kantene, en kilde og et sluk."],
+      ["Kilde og sluk", "Start- og sluttnoden for flyten."],
+      ["Kapasitet", "Den største flyten som kan gå langs en kant."],
+      ["Restkapasitet", "Hvor mye mer flyt som kan sendes langs en kant, gitt den flyten som allerede er der."],
+      ["Restnett", "Viser mulighetene for å endre flyten: framover og bakover."],
+      ["Forøkende sti", "En sti fra kilden til sluket i restnettet, som vi kan sende mer flyt langs."],
+      ["Minimalt snitt", "Et snitt mellom kilden og sluket med minst mulig kapasitet."],
+      ["Maks-flyt/min-snitt", "Maks-flyten er lik kapasiteten til det minimale snittet."],
+      ["Heltallsteoremet", "Hvis kapasitetene er heltall, finnes det en maks-flyt med heltall."],
+      ["Ford-Fulkerson", "Send flyt langs forøkende stier, til det ikke finnes flere."],
+      ["Edmonds-Karp", "Ford-Fulkerson der stien finnes med BFS, så den har færrest kanter."],
+      ["Bipartitt matching", "Finn flest mulige par mellom to grupper, der hver node bare brukes én gang."]
+    ]
+  },
+  "13": {
+    intro: "Her lærer vi å vurdere hvor vanskelige problemer er. Vi skiller mellom problemer som kan løses raskt, og problemer der vi bare kan sjekke et svar raskt. Mange vanlige problemer ligger i den siste gruppen.",
+    q: "Hvordan vurderer vi om et problem er vanskelig?",
+    rows: [
+      ["Polynomisk tid", "Kjøretiden er begrenset av et polynom i input-størrelsen."],
+      ["Pseudopolynomisk tid", "Polynomisk i tallverdiene, men ikke i antall bits. Kalles pseudopolynomisk."],
+      ["P", "Beslutningsproblemer som kan løses i polynomisk tid."],
+      ["NP", "Ja-svar kan verifiseres i polynomisk tid, med et bevis (sertifikat)."],
+      ["Co-NP", "Komplementet til et problem i NP. Nei-svar kan verifiseres raskt."],
+      ["NP-hard", "Minst like vanskelig som alle problemer i NP."],
+      ["NP-komplett", "Både NP-hard og i NP."],
+      ["Polynomisk reduksjon", "Vi oversetter et problem til et annet i polynomisk tid, slik at svaret blir det samme."],
+      ["P = NP?", "Det åpne spørsmålet. Den konvensjonelle hypotesen er at P ≠ NP."]
+    ]
+  },
+  "14": {
+    intro: "Her ser vi på de NP-komplette problemene som er kjent, og hvordan vi viser at et nytt problem er NP-komplett. Det gjør vi ved å redusere et kjent NP-komplett problem til det nye.",
+    q: "Hvordan løser vi problemer som er vanskelige?",
+    rows: [
+      ["NP-hardhetsbevis", "Vi reduserer et kjent NP-hardt problem til det nye problemet, og viser at det er i NP."],
+      ["CIRCUIT-SAT", "Finnes det en inngang som gir 1 ut fra en logisk krets?"],
+      ["SAT", "Kan en logisk formel gjøres sann?"],
+      ["3-CNF-SAT", "SAT der hvert ledd har tre literaler."],
+      ["CLIQUE", "Finnes det en komplett delgraf av størrelse k?"],
+      ["VERTEX-COVER", "Finnes det k noder som dekker alle kantene?"],
+      ["HAM-CYCLE", "Finnes det en sykel som besøker hver node nøyaktig én gang?"],
+      ["TSP", "Finnes det en rundtur med total vekt innenfor en grense?"],
+      ["SUBSET-SUM", "Finnes det en delmengde med en bestemt sum?"],
+      ["Binært ryggsekkproblem", "Finnes et valg med verdi minst k og vekt høyst W? NP-hardt."],
+      ["Lengste enkle vei", "Finnes en enkel vei med minst k kanter? NP-hardt."]
+    ]
+  }
+};
+
+// Hvilke begreper som hører til hvilket tema (rekkefølge som i temaene; tom liste betyr ingen nye begreper).
+export const LEC_MAP = {
+  "1": [["Algoritme", "RAM-modellen"], ["Induksjon", "Løkkeinvariant"], ["Insertion-Sort"], ["O", "Ω", "Θ", "o og ω", "Best-case, worst-case, average-case"], []],
+  "2a": [["Array"], ["Stakk (stack)", "Kø (queue)"], ["Lenket liste"], ["Hashtabell"], ["Tabelldobling"], []],
+  "2b": [["Søkeproblem", "Beslutningsproblem", "Optimeringsproblem"], ["Reduksjon"], ["Dekomponering"], []],
+  "3": [["Rekursjon", "Divide-and-Conquer"], ["Rekurrens", "Substitusjon", "Rekursjonstre"], ["Binærsøk (Bisect)"], ["Merge-Sort"], ["Quicksort", "Randomized-Quicksort"], ["Masterteoremet"], []],
+  "4": [["Sammenligningssortering", "Nedre grense", "Stabil sortering"], ["Randomized-Select"], ["Select"], ["Counting-Sort"], ["Radix-Sort"], ["Bucket-Sort"], []],
+  "5": [["Rotfestet tre"], ["Binært søketre"], ["Max-Heap", "Min-Heap", "MAX-HEAPIFY"], ["BUILD-MAX-HEAP", "Prioritetskø"], ["Heapsort"], []],
+  "6": [["Delinstansgraf", "Optimal delstruktur", "Overlappende delinstanser"], ["Memorisering (top-down)", "Iterasjon (bottom-up)"], ["Stavkapping (Rod-Cutting)", "Rekonstruksjon"], ["LCS"], ["0-1 ryggsekk"], []],
+  "7": [["Grådig algoritme", "Grådighetsegenskap"], ["Fraksjonell ryggsekk"], ["Aktivitetsutvelgelse"], ["Huffman-koder"], []],
+  "8": [["Nabolister", "Nabomatrise"], ["Generell traversering", "Traverseringstre", "Prioritetskø"], ["BFS (bredde-først)", "Korteste vei uten vekter", "PRINT-PATH"], ["DFS (dybde-først)", "Tidsstempler d og f", "Kantklassifisering", "Bipartitt"], ["DAG", "Topologisk sortering"], ["SCC", "G^T"]],
+  "9": [["Disjoint Sets"], ["Spenntre", "MST (minimalt spenntre)", "Snitt", "Lett kant", "Trygg kant", "Generic-MST"], ["Kruskal"], ["Prim"], [], []],
+  "10": [["Korteste vei", "Negativ sykel"], ["Relaksjon", "Korteste-vei-tre"], ["Bellman-Ford"], ["DAG-Shortest-Paths"], ["Dijkstra"], [], []],
+  "11": [["Korteste vei mellom alle par", "Vektmatrise W", "Avstandsmatrise D"], ["i, j og k", "Tillatt mellomnode"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], ["Transitiv lukning"], [], []],
+  "12": [["Flytnett", "Kilde og sluk", "Kapasitet"], ["Restkapasitet", "Restnett", "Forøkende sti"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching"], [], []],
+  "13": [[], ["NP"], ["Polynomisk tid", "Pseudopolynomisk tid"], ["Polynomisk reduksjon"], ["P", "Co-NP", "NP-hard", "P = NP?"], [], ["NP-komplett"], []],
+  "14": [["NP-komplette problemer", "Bevisoppskrift"], ["CIRCUIT-SAT", "SAT"], ["3-CNF-SAT"], ["CLIQUE"], ["VERTEX-COVER"], ["HAM-CYCLE", "TSP"], ["SUBSET-SUM", "Binært ryggsekkproblem", "Lengste enkle vei"], ["Reduksjonskjeden"], ["Eksamensrepetisjon"]]
+};
+
+export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", "c-green", "c-amber", "c-sky"];
+
+// Oversikten er temaene: hver rad er et tema, og begrepene i temaet står under. Hele raden kan klikkes.
+export function OverviewPage({ lecKey, base }) {
+  const o = LEC_OVERVIEW[lecKey];
+  const L = getLectures()[lecKey];
+  if (!o) return null;
+  const forklar = {};
+  o.rows.forEach(r => { forklar[r[0]] = r[1]; });
+  const map = LEC_MAP[lecKey] || [];
+  return (
+    <div>
+      <p className="lead" style={{ marginTop: 6 }}>{o.intro}</p>
+      <div className="rule"><b>Spørsmålet vi svarer på:</b> {o.q}</div>
+      <h3>Temaene i forelesningen</h3>
+      <div style={{ overflowX: "auto" }}>
+        <table className="tab">
+          <thead><tr><th>Tema</th><th>Begreper i temaet</th></tr></thead>
+          <tbody>
+            {L.themes.map((t, i) => {
+              const terms = map[i] || [];
+              return (
+                <tr key={t.id} onClick={() => { window.location.hash = base + "/" + t.id; }} style={{ cursor: "pointer" }}>
+                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.id}. {t.title}</a></td>
+                  <td>
+                    {terms.length === 0 && <span className="muted small">Ingen nye begreper</span>}
+                    {terms.map((term, k) => (
+                      <div key={term} style={{ marginBottom: 4 }}>
+                        <b className={OV_COLORS[(i + k) % OV_COLORS.length]}>{term}</b>{forklar[term] ? ": " + forklar[term] : ""}
+                      </div>
+                    ))}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <a href={base + "/1"} className="navbtn next" style={{ marginTop: 10 }}>Start med tema 1 ▶</a>
+    </div>
+  );
+}
+
