@@ -70,6 +70,38 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
   som skal inn i forelesning 3 når den gjennomgås. Øving 1 spørsmål 8 og 11 (kodeoppgaver) er ikke lagt inn: de lærer ikke pensum
   som eksamen krever. Spørsmål 10 (Dual-Sort-beviset) er med i øvingssiden.
 
+- **2026-11-28 (forelesning 2):** Layout for hele læremiddelet er rettet i felles stiler og komponenter (bredde følger innholdsområdet, kort og figurer
+  står under hverandre på smale skjermer, ingen skjult overflow). Forelesning 2a og 2b er gjennomgått mot pensum, lysark, øvinger og
+  løsningsforslag. Rettelser: stakk- og kø-pseudokode, LIST-PREPEND, kjedet hashing og TABLE-INSERT er gjort lik lysarkene.
+  Multiplikasjonsmetoden og strenghashing er tatt ut, fordi de er utenfor pensum (11.3.1). Eksamenskortet e24d-3 var feil (`2k` skulle være `2^k`).
+  Øving 2a og 2b har egne sider.
+
+## Forelesning 2a og 2b (støttestoff)
+
+Pensumheftet 2026 sier at 2a og 2b er støttelitteratur. Eksamen spør ikke direkte om stoffet, med unntak av det som dekkes av andre temaer.
+Stoffet er likevel med, fordi det brukes i senere forelesninger.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| B1 Tabeller, matriser, stakker, køer | 2a: tema 1, 2 | Radvis og kolonnevis lagring |
+| B2 Lenkede lister | 2a: tema 3 | LIST-SEARCH, LIST-PREPEND, LIST-DELETE |
+| B3 Hashtabeller | 2a: tema 4 | Divisjonsmetoden og kjeding |
+| B4 Perfekt hashing, O(1) for statiske data | 2a: tema 4 | Kort |
+| B5 Tabelldobling | 2a: tema 5 | Kostnad per innsetting og amortisert analyse |
+| B6 Søk-, beslutnings- og optimeringsproblemer | 2b: tema 1 | Fire typer, verifikasjon |
+| B7 Typer reduksjoner | 2b: tema 2 | Karp, Cook og Levin kort |
+| A7 Løkkeinvarianter og induksjon | 2b: tema 3 | Dekomponering |
+| C1, M6 | 2b: tema 2 og 3 | Støtter andre forelesninger |
+
+**Ikke med, med begrunnelse:** multiplikasjonsmetoden for hashing, strenghashing (rolling hash), Python-kode fra Øving 2a (spørsmål 19 og 20),
+BFS-oppgaven i øving 2a (spørsmål 22, forelesning 8), Nim-spillet i øving 2b (spørsmål 10 og 11) og Dijkstra-oppgaven i øving 2b (spørsmål 12).
+
+**Simuleringen IS → CLIQUE** (`lec2b-reduksjon-sim.tsx`) er ikke fra lysarkene. Den er fra øving 2b, spørsmål 9, og er beholdt.
+
+**Eksamenskort som er kontrollert mot løsninger:** e23d-1b, e25a-1, e22d-2, e24a-1, e24a-5, e24d-3 (rettet), e22d-4, e24a-6, e25d-9, e22d-14, e24a-18 (svaret rettet), og øvingskortene o2a-7, o2a-9, o2a-13, o2a-14, o2a-16, o2a-21, o2b-2, o2b-3, o2b-4, o2b-6, o2b-7 og o2b-9.
+
+**Lærdom om kildene:** tekstuttrekk fra PDF-ene mister eksponenter. Slik ble `h(k) = min{m, 2^k}` lest som `2k`. Kontroller alle formler mot bildet av siden.
+
 ## Status: forelesning 1
 
 Kilder: pensumheftet (læringsmål og pensum), alle 215 slides som tekst, og bilder av sidene 107, 116, 149 og 190.
