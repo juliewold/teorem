@@ -209,7 +209,7 @@ export const BS_CODE = [
   { n: "5", ln: 5, t: "  else if v < A[q]", m: "v kan bare ligge til venstre for q." },
   { n: "6", ln: 6, t: "    return BISECT(A, p, q − 1, v)", m: "Fjern høyre halvdel og søk i venstre." },
   { n: "7", ln: 7, t: "  else return BISECT(A, q + 1, r, v)", m: "Fjern venstre halvdel og søk i høyre." },
-  { n: "8", ln: 8, t: "else return nil", m: "Tomt segment: v finnes ikke i A." }
+  { n: "8", ln: 8, t: "return nil", m: "Tomt segment: v finnes ikke i A." }
 ];
 
 // Fyll i samme farge som kanten, så tekst, ramme og fyll i boksene stemmer (brukes i forelesning 3).
@@ -250,7 +250,7 @@ export function bisectSteps(v) {
     qv = null;
     push({ line: "1", banner: `BISECT(A, {{cur:${p}}}, {{sorted:${r}}}, {{k:${v}}}): if p ≤ r`, cond: `{{cur:${p}}} ≤ {{sorted:${r}}}? ${p <= r ? "Ja" : "Nei"}`, nxt: p <= r ? [{ n: "2", c: "ja", tag: "sant → finn midten" }] : [{ n: "8", c: "nei", tag: "usant → return nil" }], then: p <= r ? `Vi regner ut midten q.` : `Segmentet er tomt, så v finnes ikke i A.`, what: p <= r ? `Segmentet A[{{cur:${p}}}…{{sorted:${r}}}] har {{max:${size(p, r)}}} elementer igjen. Vi leter videre.` : `p = {{cur:${p}}} er større enn r = {{sorted:${r}}}: segmentet er tomt.`, why: "Så lenge segmentet har elementer, må vi sjekke midten.", counters: [["Sammenligninger", cmp], ["Elementer igjen", size(p, r)]] }, draw(p, r, 0, false, null));
     if (p > r) {
-      push({ line: "8", banner: "else return nil", what: "Segmentet er tomt, så v finnes ikke i A.", why: "Vi har sjekket alle mulige plasser uten å finne v." , counters: [["Sammenligninger", cmp], ["Elementer igjen", 0]]}, draw(1, 0, 0, false, null));
+      push({ line: "8", banner: "return nil", what: "Segmentet er tomt, så v finnes ikke i A.", why: "Vi har sjekket alle mulige plasser uten å finne v." , counters: [["Sammenligninger", cmp], ["Elementer igjen", 0]]}, draw(1, 0, 0, false, null));
       return out;
     }
     const q = Math.floor((p + r) / 2);
@@ -288,167 +288,29 @@ export function SimBisect() {
 // ---------- Merge-Sort: MERGE-SORT og MERGE (CLRS) ----------
 export const MS_A = [4, 1, 3, 2];
 export const MS_N = MS_A.length;
-export const MS_ROW = d => 28 + d * 64;
-export const TREE_ROW = d => 6 + d * 54;
+// Pseudokoden er lik lysarkene: MERGE-SORT (s. 278–284) og MERGE med vaktposter (s. 191–198).
+// Samme tekst og linjenummer brukes i algoritmebanken.
 export const MS_CODE = [
   { hdr: true, t: "MERGE-SORT(A, p, r)" },
-  { n: "1", ln: 1, t: "if p < r", m: "Mer enn ett element i segmentet? Ellers er det allerede sortert." },
-  { n: "2", ln: 2, t: "  q = ⌊(p + r)/2⌋", m: "Finn midten. Segmentet deles i A[p…q] og A[q+1…r]." },
-  { n: "3", ln: 3, t: "  MERGE-SORT(A, p, q)", m: "Sorter venstre halvdel. Et rekursivt kall, som deler den enda en gang." },
-  { n: "4", ln: 4, t: "  MERGE-SORT(A, q + 1, r)", m: "Sorter høyre halvdel. Også et rekursivt kall." },
-  { n: "5", ln: 5, t: "  MERGE(A, p, q, r)", m: "Begge halvdelene er sortert. Flett dem sammen." },
+  { n: "1", ln: 1, t: "if p ≥ r", m: "Tomt segment eller ett element? Da er det allerede sortert." },
+  { n: "2", ln: 2, t: "  return", m: "Grunntilfellet: ingenting å gjøre." },
+  { n: "3", ln: 3, t: "q = ⌊(p + r)/2⌋", m: "Finn midten. Segmentet deles i A[p : q] og A[q + 1 : r]." },
+  { n: "4", ln: 4, t: "MERGE-SORT(A, p, q)", m: "Sorter venstre halvdel. Et rekursivt kall, som deler den enda en gang." },
+  { n: "5", ln: 5, t: "MERGE-SORT(A, q + 1, r)", m: "Sorter høyre halvdel. Også et rekursivt kall." },
+  { n: "6", ln: 6, t: "MERGE(A, p, q, r)", m: "Begge halvdelene er sortert. Flett dem sammen." },
   { hdr: true, t: "MERGE(A, p, q, r)" },
-  { n: "M1", ln: 1, t: "n1 = q − p + 1", m: "Antall elementer i venstre halvdel." },
-  { n: "M2", ln: 2, t: "n2 = r − q", m: "Antall elementer i høyre halvdel." },
-  { n: "M3", ln: 3, t: "let L[1 .. n1 + 1] and R[1 .. n2 + 1] be new arrays", m: "Lag to hjelpetabeller. Vi kopierer, så A kan skrives over." },
-  { n: "M4", ln: 4, t: "for i = 1 to n1", m: "Kopier venstre halvdel til L, ett element om gangen." },
-  { n: "M5", ln: 5, t: "  L[i] = A[p + i − 1]", m: "Kopier element nummer i fra venstre halvdel." },
-  { n: "M6", ln: 6, t: "for j = 1 to n2", m: "Kopier høyre halvdel til R, ett element om gangen." },
-  { n: "M7", ln: 7, t: "  R[j] = A[q + j]", m: "Kopier element nummer j fra høyre halvdel." },
-  { n: "M8", ln: 8, t: "L[n1 + 1] = ∞", m: "Vaktpost: en verdi større enn alle, så L aldri blir tom før vi er ferdige." },
-  { n: "M9", ln: 9, t: "R[n2 + 1] = ∞", m: "Vaktpost for R på samme måte." },
-  { n: "M10", ln: 10, t: "i = 1", m: "i peker på det minste elementet som ikke er brukt i L." },
-  { n: "M11", ln: 11, t: "j = 1", m: "j peker på det minste elementet som ikke er brukt i R." },
-  { n: "M12", ln: 12, t: "for k = p to r", m: "Fyll A[p…r] med ett element per runde." },
-  { n: "M13", ln: 13, t: "  if L[i] ≤ R[j]", m: "Sammenlign de to minste ikke-brukte elementene." },
-  { n: "M14", ln: 14, t: "    A[k] = L[i]", m: "Venstre er minst. Skriv det til A[k]." },
-  { n: "M15", ln: 15, t: "    i = i + 1", m: "Gå til neste element i L." },
-  { n: "M16", ln: 16, t: "  else A[k] = R[j]", m: "Høyre er minst (eller lik). Skriv det til A[k]." },
-  { n: "M17", ln: 17, t: "    j = j + 1", m: "Gå til neste element i R." }
+  { n: "M1", ln: 1, t: "copy into L and R", m: "Kopier A[p : q] til L og A[q + 1 : r] til R. Sett ∞ sist i begge: vaktposten." },
+  { n: "M2", ln: 2, t: "for k = p to r", m: "Fyll A[p : r] med ett element per runde." },
+  { n: "M3", ln: 3, t: "  if L[i] ≤ R[j]", m: "Sammenlign de to minste elementene som ikke er brukt." },
+  { n: "M4", ln: 4, t: "    A[k] = L[i]", m: "Venstre er minst (eller lik). Skriv det til A[k]." },
+  { n: "M5", ln: 5, t: "    i = i + 1", m: "Neste element i L rykker frem." },
+  { n: "M6", ln: 6, t: "  else A[k] = R[j]", m: "Ellers er høyre minst. Skriv det til A[k]." },
+  { n: "M7", ln: 7, t: "    j = j + 1", m: "Neste element i R rykker frem." }
 ];
 
-export function msTree() {
-  const nodes = [], edges = [];
-  const go = (p, r, d, key, parent) => {
-    const x = colX(((p - 1) + (r - 1)) / 2, MS_N);
-    const node = { key, p, r, d, x, label: p === r ? String(p) : p + "–" + r };
-    nodes.push(node);
-    if (parent) edges.push({ x1: parent.x, y1: TREE_ROW(parent.d) + 46, x2: x, y2: TREE_ROW(d), plain: true, c: CL.idle });
-    if (p < r) {
-      const q = Math.floor((p + r) / 2);
-      go(p, q, d + 1, key + "L", node);
-      go(q + 1, r, d + 1, key + "R", node);
-    }
-  };
-  go(1, MS_N, 0, "", null);
-  return { nodes, edges, h: TREE_ROW(Math.max(...nodes.map(nd => nd.d))) + 60 };
-}
-export const MS_TREE = msTree();
-
-export function msRun() {
-  const n = MS_N, out = [];
-  const E = MS_A.map((v, k) => ({ id: "e" + k, v, col: k, row: 0, dx: 0, c: CL.idle, glow: null, tag: null, tc: null, done: false, wrote: false }));
-  const TS = {};
-  let cmpN = 0, mvN = 0;
-  const gapOf = d => (100 / n) * 0.34 / (d + 1);
-  const clear = () => E.forEach(e => { e.c = e.done ? CL.ok : e.wrote ? CL.out : CL.idle; e.glow = null; e.tag = null; e.tc = null; });
-  const seg = (p, r) => E.filter(e => e.col >= p - 1 && e.col <= r - 1);
-  const setT = (key, c) => { TS[key] = { c }; };
-  const span = (p, r, y, c, t) => ({ a: spanX(p, r, n).a, b: spanX(p, r, n).b, y, c, t });
-  const snap = (o) => {
-    const items = E.map(e => ({ id: e.id, v: e.v, x: colX(e.col, n) + e.dx, y: MS_ROW(e.row), c: e.c, glow: e.glow, tag: e.tag, tc: e.tc }));
-    const tItems = MS_TREE.nodes.map(nd => {
-      const s = TS[nd.key];
-      const vals = seg(nd.p, nd.r).sort((a, b) => a.col - b.col).map(e => e.v).join(",");
-      return { id: "t" + nd.key, v: vals, x: nd.x, y: TREE_ROW(nd.d), c: s ? s.c : CL.idle, op: s ? 1 : 0.35, fs: vals.length > 4 ? 11 : 13, wide: true };
-    });
-    out.push(Object.assign({ items, tItems, arrows: [], brackets: [], aux: null, vars: [], counters: [["Sammenligninger", cmpN], ["Flytt", mvN]], line: null, banner: null, what: "", why: "", cond: "" }, o));
-  };
-
-  const merge = (p, q, r, d, key) => {
-    const Lel = seg(p, q).sort((a, b) => a.col - b.col), Rel = seg(q + 1, r).sort((a, b) => a.col - b.col);
-    const n1 = Lel.length, n2 = Rel.length;
-    const Lc = [], Rc = [];
-    let i = 0, j = 0;
-    const aux = () => [
-      { name: "L", color: CL.cmp, vals: [...Lc, "∞"], ptr: i, ptrLabel: "i" },
-      { name: "R", color: CL.mov, vals: [...Rc, "∞"], ptr: j, ptrLabel: "j" }
-    ];
-    const lv = (arr, idx) => (idx < arr.length ? arr[idx] : Infinity);
-    clear(); setT(key, CL.cur);
-    Lel.forEach(e => e.c = CL.cmp); Rel.forEach(e => e.c = CL.mov);
-    snap({ line: "M1", banner: `n1 = q − p + 1 = {{max:${n1}}}`, brackets: [span(p, q, MS_ROW(d + 1) - 16, CL.cmp, `L: A[${p}}…${q}}]`), span(q + 1, r, MS_ROW(d + 1) - 16, CL.mov, `R: A[${q + 1}}…${r}}]`)], vars: [["p", p, "v-n"], ["q", q, "v-n"], ["r", r, "v-n"], ["n1", n1, "v-n"]], what: "Vi teller hvor mange elementer som er i venstre halvdel.", why: "Hjelpetabellene må ha riktig størrelse før vi lager dem." });
-    snap({ line: "M2", banner: `n2 = r − q = {{max:${n2}}}`, vars: [["n1", n1, "v-n"], ["n2", n2, "v-n"]], what: "Vi teller hvor mange elementer som er i høyre halvdel.", why: "Da vet vi hvor store L og R skal være." });
-    snap({ line: "M3", banner: "L og R er nye hjelpetabeller", aux: aux(), vars: [["n1", n1, "v-n"], ["n2", n2, "v-n"]], what: "L og R er tomme ennå. Ekstra plass til vaktposten ∞ på slutten.", why: "Vi kopierer før vi fletter, fordi A må skrives over under flettingen." });
-    snap({ line: "M4", banner: `for i = 1 to {{max:${n1}}}`, aux: aux(), what: "Vi starter løkken som kopierer venstre halvdel.", why: "Den kjører n1 ganger, én gang for hvert element i venstre halvdel." });
-    for (let t = 0; t < n1; t++) {
-      Lc.push(Lel[t].v);
-      snap({ line: "M5", banner: `L[{{ptr:${t + 1}}}] = A[{{ptr:${p + t}}}] = {{val:${Lel[t].v}}}`, aux: aux(), what: `Kopier element nummer {{ptr:${t + 1}}} fra venstre halvdel til L.`, why: "L er en kopi, så originalplassene i A kan brukes senere." });
-    }
-    snap({ line: "M6", banner: `for j = 1 to {{max:${n2}}}`, aux: aux(), what: "Så kopierer vi høyre halvdel til R.", why: "Samme prosedyre, bare for høyre halvdel." });
-    for (let t = 0; t < n2; t++) {
-      Rc.push(Rel[t].v);
-      snap({ line: "M7", banner: `R[{{ptr:${t + 1}}}] = A[{{ptr:${q + t + 1}}}] = {{val:${Rel[t].v}}}`, aux: aux(), what: `Kopier element nummer {{ptr:${t + 1}}} fra høyre halvdel til R.`, why: "Nå har vi begge halvdelene i hjelpetabeller." });
-    }
-    snap({ line: "M8", banner: "L[n1 + 1] = ∞", aux: aux(), what: "Vaktposten ∞ settes sist i L.", why: "Når L er tom, blir ∞ større enn alt i R, så R blir valgt. Da trenger vi ingen egen sjekk for tom L." });
-    snap({ line: "M9", banner: "R[n2 + 1] = ∞", aux: aux(), what: "Vaktposten ∞ settes sist i R.", why: "Samme idé for R." });
-    snap({ line: "M10", banner: "i = 1", aux: aux(), vars: [["i", 1, "v-n"]], what: "i peker på første element i L.", why: "Vi har ikke brukt noe element fra L ennå." });
-    snap({ line: "M11", banner: "j = 1", aux: aux(), vars: [["i", 1, "v-n"], ["j", 1, "v-n"]], what: "j peker på første element i R.", why: "Vi har ikke brukt noe element fra R ennå." });
-    let kk = p;
-    for (kk = p; kk <= r; kk++) {
-      const k = kk - 1;
-      snap({ line: "M12", banner: `for k = {{ptr:${p}}} to {{ptr:${r}}}: k = {{k:${kk}}}`, aux: aux(), vars: [["i", i + 1, "v-n"], ["j", j + 1, "v-n"], ["k", kk, "v-n"]], what: `Vi fyller plass {{k:${kk}}} i A med det minste ikke-brukte elementet.`, why: "Når alle plassene p…r er fylt, er A[p…r] sortert." });
-      const lval = lv(Lc, i), rval = lv(Rc, j);
-      const takeL = lval <= rval;
-      cmpN++;
-      snap({ line: "M13", banner: `L[{{i:${i + 1}}}] = ${i < n1 ? lval : "∞"} ≤ R[{{j:${j + 1}}}] = ${j < n2 ? rval : "∞"}?`, aux: aux(), cond: `${i < n1 ? lval : "∞"} ≤ ${j < n2 ? rval : "∞"}? ${takeL ? "Ja" : "Nei"}`, nxt: takeL ? [{ n: "14", c: "ja", tag: "sant → ta fra L" }] : [{ n: "16", c: "nei", tag: "usant → ta fra R" }], then: takeL ? `L[${i + 1}] = ${lval} skrives til A[${kk}].` : `R[${j + 1}] = ${rval} skrives til A[${kk}].`, vars: [["i", i + 1, "v-n"], ["j", j + 1, "v-n"], ["k", kk, "v-n"]], what: takeL ? `Venstre er minst. Vi tar L[{{i:${i + 1}}}].` : `Høyre er minst. Vi tar R[{{j:${j + 1}}}].`, why: "Begge halvdelene er sortert, så den minste av de to fremste er den minste som gjenstår." });
-      const from = takeL ? Lel[i] : Rel[j];
-      const oldX = colX(from.col, n) + from.dx, oldY = MS_ROW(from.row) + 25;
-      from.row = d; from.col = k; from.dx = 0; from.wrote = true; from.glow = CL.out; from.tag = null;
-      mvN++;
-      const arrow = [{ x1: oldX, y1: oldY, x2: colX(k, n), y2: MS_ROW(d) + 25, c: CL.out, dash: true }];
-      if (takeL) {
-        snap({ line: "M14", banner: `A[{{k:${kk}}}] = L[{{i:${i + 1}}}] = {{val:${lval}}}`, aux: aux(), arrows: arrow, vars: [["i", i + 1, "v-n"], ["j", j + 1, "v-n"], ["k", kk, "v-n"]], what: `{{val:${lval}}} flyttes fra venstre halvdel til A[{{k:${kk}}}].`, why: "Plassen er nå endelig for denne flettingen." });
-        i++;
-        snap({ line: "M15", banner: `i = {{i:${i + 1}}}`, aux: aux(), arrows: [], vars: [["i", i + 1, "v-n"], ["j", j + 1, "v-n"], ["k", kk, "v-n"]], what: "i øker: neste element i L er nå det som står først.", why: "Vi har brukt L[i], så vi går videre." });
-      } else {
-        snap({ line: "M16", banner: `else A[{{k:${kk}}}] = R[{{j:${j + 1}}}] = {{val:${rval}}}`, aux: aux(), arrows: arrow, vars: [["i", i + 1, "v-n"], ["j", j + 1, "v-n"], ["k", kk, "v-n"]], what: `{{val:${rval}}} flyttes fra høyre halvdel til A[{{k:${kk}}}].`, why: "Plassen er nå endelig for denne flettingen." });
-        j++;
-        snap({ line: "M17", banner: `j = {{j:${j + 1}}}`, aux: aux(), arrows: [], vars: [["i", i + 1, "v-n"], ["j", j + 1, "v-n"], ["k", kk, "v-n"]], what: "j øker: neste element i R er nå det som står først.", why: "Vi har brukt R[j], så vi går videre." });
-      }
-      void k;
-    }
-    clear();
-    seg(p, r).forEach(e => { e.done = true; e.wrote = false; e.c = CL.ok; });
-    setT(key, CL.ok);
-    snap({ line: "M12", banner: `A[{{ptr:${p}}}…{{ptr:${r}}}] er nå sortert`, aux: null, what: `Alle elementene i A[{{ptr:${p}}}…{{ptr:${r}}}] står i sortert rekkefølge på nivå {{ptr:${d}}}.`, why: "Derfor kan forrige nivå flette sine to halvdeler." });
-  };
-
-  const ms = (p, r, d, key) => {
-    clear(); setT(key, CL.cur);
-    seg(p, r).forEach(e => e.c = CL.cur);
-    snap({ line: "1", banner: `MERGE-SORT(A, {{ptr:${p}}}, {{ptr:${r}}}): if p < r`, brackets: [span(p, r, MS_ROW(d) - 16, CL.cur, `A[${p}…${r}]`)], vars: [["p", p, "v-n"], ["r", r, "v-n"]], cond: `{{ptr:${p}}} < {{ptr:${r}}}? ${p < r ? "Ja" : "Nei"}`, nxt: p < r ? [{ n: "2", c: "ja", tag: "sant → del i to" }] : [{ n: "1", c: "nei", tag: "usant → ferdig, ingen endring" }], then: p < r ? `Segmentet har flere enn ett element, så vi deler det.` : `Bare ett element. Det er allerede sortert, så vi gjør ingenting.`, what: `Vi tar segmentet A[{{ptr:${p}}}…{{ptr:${r}}}], med {{max:${r - p + 1}}} element${r > p ? "er" : ""}. Det ligger på nivå {{ptr:${d}}}.`, why: d === 0 ? "Dette er hele tabellen. Her starter oppdelingen." : "Dette er en av delene vi fikk da den større delen ble delt." });
-    if (p >= r) {
-      seg(p, r).forEach(e => { e.done = true; });
-      clear(); setT(key, CL.ok);
-      snap({ line: "1", banner: "p < r er falsk: ett element", what: "Segmentet har bare ett element, så det er allerede sortert.", why: "Dette er bunnen av rekursjonen." });
-      return;
-    }
-    const q = Math.floor((p + r) / 2);
-    clear(); setT(key, CL.cur); seg(p, r).forEach(e => e.c = CL.cur);
-    snap({ line: "2", banner: `q = ⌊({{ptr:${p}}} + {{ptr:${r}}})/2⌋ = {{ptr:${q}}}`, brackets: [span(p, q, MS_ROW(d) - 16, CL.cmp, `venstre ${p}}…${q}}`), span(q + 1, r, MS_ROW(d) - 16, CL.mov, `høyre ${q + 1}}…${r}}`)], vars: [["p", p, "v-n"], ["q", q, "v-n"], ["r", r, "v-n"]], what: `Vi deler på midten. Venstre halvdel er A[{{ptr:${p}}}…{{ptr:${q}}}], høyre er A[{{ptr:${q + 1}}}…{{ptr:${r}}}].`, why: "Hver halvdel sorteres for seg, og så flettes de sammen." });
-    const gap = gapOf(d);
-    seg(p, r).forEach(e => { e.row = d + 1; e.dx += e.col <= q - 1 ? -gap : gap; });
-    snap({ line: "2", banner: "Halvdelene flyttes ned ett nivå", brackets: [span(p, q, MS_ROW(d + 1) - 16, CL.cmp, "venstre"), span(q + 1, r, MS_ROW(d + 1) - 16, CL.mov, "høyre")], what: "De to halvdelene er nå to separate delarrayer. Gapet viser at de sorteres hver for seg.", why: "Hver halvdel blir et eget rekursivt kall, og derfor får vi to nye noder i rekursjonstreet." });
-    snap({ line: "3", banner: `MERGE-SORT(A, {{ptr:${p}}}, {{ptr:${q}}})`, what: "Første rekursive kall: venstre halvdel.", why: "Dette kallet sorterer A[p…q] før vi går videre." });
-    ms(p, q, d + 1, key + "L");
-    snap({ line: "4", banner: `MERGE-SORT(A, {{ptr:${q + 1}}}, {{ptr:${r}}})`, what: "Andre rekursive kall: høyre halvdel.", why: "Nå er venstre halvdel sortert, og vi sorterer høyre." });
-    ms(q + 1, r, d + 1, key + "R");
-    snap({ line: "5", banner: `MERGE(A, {{ptr:${p}}}, {{ptr:${q}}}, {{ptr:${r}}})`, what: "Begge halvdelene er sortert. Nå flettes de sammen.", why: "Det er flettingen som gjør jobben." });
-    merge(p, q, r, d, key);
-  };
-  snap({ line: null, banner: `Vi sorterer {{max:${MS_N}}} tall med MERGE-SORT`, what: "Tabellen er uordnet. MERGE-SORT deler den i to, deler hver halvdel i to, og så videre, til hvert element står alene.", why: "Når alle er enkeltelementer, bygger vi opp igjen ved å flette." });
-  ms(1, n, 0, "");
-  snap({ line: null, banner: "Hele tabellen er sortert", what: "Alle nivåene er flettet sammen. Hver flettingen kostet lineær tid i størrelsen på segmentet.", why: "Det er lg n nivåer, og hvert nivå koster Θ(n). Totalt Θ(n lg n)." });
-  return out;
-}
-export const MS_STEPS = msRun();
-
-// ---- Merge-Sort: figuren bygges nedover (som i læreboka), og alle sammenligningene vises ----
-// Hvert tall har en fast identitet (id). Figuren plasserer tallet etter nivå i treet og plass i delen.
+// Figuren bygges nedover (som i læreboka): deling i to om gangen, deretter fletting oppover.
+// Hvert steg lager NYE bokser (tallene flyttes ikke); gamle bokser blir stående.
 export function msRun4() {
-  // Læreboka-stil: hvert nivå er en rad med segmenter. Blå piler deler ned, grønne piler fletter opp.
-  // Hvert steg lager NYE bokser (tallene flyttes ikke); gamle bokser blir stående.
   const out = [];
   const n = MS_A.length;
   const D = Math.round(Math.log2(n));
@@ -500,89 +362,94 @@ export function msRun4() {
     pushArrow(pc, pb, gCenter(Rids), splitY(dep + 1), CL.blu, false);
   }
 
-  // Fletting: grønne piler fra de to halvdelene opp til det flettede segmentet, og ett nytt tall om gangen
+  // MERGE(A, p, q, r) med vaktposter: L og R får ∞ sist, og hver runde sammenlignes L[i] og R[j].
+  // Når den ene halvdelen er tom, er vaktposten ∞, så den andre halvdelen vinner alle sammenligningene.
   function merge(p, q, r, dep) {
     const Lid = [], Rid = [];
     for (let k = p; k <= q; k++) Lid.push(arr[k - 1]);
     for (let k = q + 1; k <= r; k++) Rid.push(arr[k - 1]);
     const Lv = Lid.map(id => MS_A[id]), Rv = Rid.map(id => MS_A[id]);
     let i = 0, j = 0;
+    const lv = () => (i < Lv.length ? Lv[i] : Infinity);
+    const rv = () => (j < Rv.length ? Rv[j] : Infinity);
+    const shown = x => (x === Infinity ? "∞" : String(x));
     const tgtX = cX(dep, (p - 1) / segSize(dep)), tgtY = mergeY(dep);
     pushArrow(gCenter(Lid), gBottom(Lid), tgtX, tgtY, CL.grn, false);
     pushArrow(gCenter(Rid), gBottom(Rid), tgtX, tgtY, CL.grn, false);
     const aux = () => [
-      { name: "L", color: CL.cmp, vals: [...Lv], ptr: i, ptrLabel: "i" },
-      { name: "R", color: CL.mov, vals: [...Rv], ptr: j, ptrLabel: "j" }
+      { name: "L", color: CL.cmp, vals: [...Lv, "∞"], ptr: i, ptrLabel: "i" },
+      { name: "R", color: CL.mov, vals: [...Rv, "∞"], ptr: j, ptrLabel: "j" }
     ];
-    snap({ line: "5", banner: `MERGE(A, {{cur:${p}}}, {{ptr:${q}}}, {{sorted:${r}}}): flett sammen`, what: "Begge halvdelene er sortert. Nå setter vi dem sammen i riktig rekkefølge.", aux: aux() },
-      [ring(Lid, CL.cmp), ring(Rid, CL.mov)]);
-    snap({ line: "M3", banner: "Kopier halvdelene til L og R", what: `L = {{cmp:${Lv.join(", ")}}} og R = {{cmp:${Rv.join(", ")}}}. Vi skriver over A, så vi trenger kopiene.`, aux: aux() },
-      [ring(Lid, CL.cmp), ring(Rid, CL.mov)]);
+    const restRings = () => [ring(Lid.slice(i), CL.cmp), ring(Rid.slice(j), CL.mov)];
+    snap({ line: "M1", banner: "copy into L and R", what: `L = {{cmp:${[...Lv, "∞"].join(", ")}}} og R = {{mov:${[...Rv, "∞"].join(", ")}}}. Vi skriver over A, så vi trenger kopiene.`, why: "∞ er vaktposten. Den er større enn alt, så den blir ikke valgt før den andre halvdelen er tom.", aux: aux() }, [ring(Lid, CL.cmp), ring(Rid, CL.mov)]);
     for (let k = p; k <= r; k++) {
-      const hasL = i < Lid.length, hasR = j < Rid.length;
-      let takeL;
-      if (hasL && hasR) {
-        cmp++;
-        takeL = Lv[i] <= Rv[j];
-        const bL = boxes[rep[Lid[i]]], bR = boxes[rep[Rid[j]]], cL0 = bL.c, cR0 = bR.c, gL0 = bL.bg, gR0 = bR.bg;
-        bL.c = CL.cmp; bR.c = CL.mov; bL.bg = "#cffafe"; bR.bg = "#fce7f3";   // både kant og fyll   // boksene får samme farge som tallene i teksten
-        snap({ line: "M13", banner: `L[{{i:${i + 1}}}] = {{cmp:${Lv[i]}}} og R[{{j:${j + 1}}}] = {{moved:${Rv[j]}}}: er {{cmp:${Lv[i]}}} ≤ {{moved:${Rv[j]}}}?`, cond: `{{cmp:${Lv[i]}}} ≤ {{moved:${Rv[j]}}}? ${takeL ? "Ja" : "Nei"}`,
-          nxt: takeL ? [{ n: "M14", c: "ja", tag: "sant → ta fra L" }] : [{ n: "M16", c: "nei", tag: "usant → ta fra R" }],
-          then: takeL ? `{{cmp:${Lv[i]}}} er minst, så vi tar {{cmp:${Lv[i]}}} fra L.` : `{{moved:${Rv[j]}}} er minst, så vi tar {{moved:${Rv[j]}}} fra R.`,
-          aux: aux() },
-          [ring([Lid[i]], CL.cmp), ring([Rid[j]], CL.mov)]);
-        bL.c = cL0; bR.c = cR0; bL.bg = gL0; bR.bg = gR0;
-      } else {
-        takeL = hasL;
-      }
+      snap({ line: "M2", banner: `for k = ${p} to ${r}: k = {{k:${k}}}`, what: `Vi fyller plass {{k:${k}}} i A med det minste elementet som ikke er brukt.`, why: "Når alle plassene p…r er fylt, er A[p…r] sortert.", aux: aux() }, restRings());
+      const lval = lv(), rval = rv();
+      const takeL = lval <= rval;
+      cmp++;
+      const bL = i < Lid.length ? boxes[rep[Lid[i]]] : null, bR = j < Rid.length ? boxes[rep[Rid[j]]] : null;
+      const cL0 = bL && bL.c, cR0 = bR && bR.c, gL0 = bL && bL.bg, gR0 = bR && bR.bg;
+      if (bL) { bL.c = CL.cmp; bL.bg = "#cffafe"; }
+      if (bR) { bR.c = CL.mov; bR.bg = "#fce7f3"; }
+      snap({ line: "M3", banner: `L[${i + 1}] = ${shown(lval)} ≤ R[${j + 1}] = ${shown(rval)}?`, cond: `${shown(lval)} ≤ ${shown(rval)}? ${takeL ? "Ja" : "Nei"}`,
+        nxt: takeL ? [{ n: "M4", c: "ja", tag: "sant → ta fra L" }] : [{ n: "M6", c: "nei", tag: "usant → ta fra R" }],
+        then: takeL ? `${shown(lval)} er minst, så vi tar den fra L.` : `${shown(rval)} er minst, så vi tar den fra R.`,
+        what: takeL ? `Venstre er minst. Vi tar L[${i + 1}].` : `Høyre er minst. Vi tar R[${j + 1}].`,
+        why: "Begge halvdelene er sortert, så den minste av de to fremste er den minste som gjenstår.", aux: aux() },
+        [...(i < Lid.length ? [ring([Lid[i]], CL.cmp)] : []), ...(j < Rid.length ? [ring([Rid[j]], CL.mov)] : [])]);
+      if (bL) { bL.c = cL0; bL.bg = gL0; }
+      if (bR) { bR.c = cR0; bR.bg = gR0; }
       const id = takeL ? Lid[i] : Rid[j];
-      const val = takeL ? Lv[i] : Rv[j];
+      const val = takeL ? lval : rval;
       const bb = Math.floor((k - 1) / segSize(dep)), t = (k - 1) % segSize(dep);
       const nb = addBox(val, eX(dep, bb, t), mergeY(dep), GOLD_C, GOLD_BG);
       extra.push({ x1: boxes[rep[id]].x, y1: boxes[rep[id]].y + BOX, x2: boxes[nb].x, y2: mergeY(dep), c: CL.out, dash: true });
       rep[id] = nb;
-      if (takeL) i++; else j++;
       arr[k - 1] = id;
-      boxes[nb].c = CL.out; boxes[nb].bg = "#dcfce7";   // grønn kant og fyll ("skrevet nå"), som i teksten
-      const why = hasL && hasR ? "" : (takeL ? "Alle tallene i R er brukt, så vi tar resten fra L." : "Alle tallene i L er brukt, så vi tar resten fra R.");
-      snap({ line: takeL ? "M14" : "M16", banner: `A[{{k:${k}}}] = {{out:${val}}}`, what: `{{out:${val}}} skrives til A[{{k:${k}}}] som en ny boks. Pilen viser hvor tallet kommer fra.`, why, aux: aux() },
-        [ring(Lid.slice(i), CL.cmp), ring(Rid.slice(j), CL.mov)]);
+      boxes[nb].c = CL.out; boxes[nb].bg = "#dcfce7";   // grønn kant og fyll ("skrevet nå")
+      snap({ line: takeL ? "M4" : "M6", banner: `A[${k}] = ${takeL ? "L" : "R"}[${takeL ? i + 1 : j + 1}] = {{out:${val}}}`, what: `{{out:${val}}} skrives til A[${k}] som en ny boks. Pilen viser hvor tallet kommer fra.`, why: "", aux: aux() }, restRings());
       boxes[nb].c = GOLD_C; boxes[nb].bg = GOLD_BG;
+      if (takeL) i++; else j++;
+      snap({ line: takeL ? "M5" : "M7", banner: takeL ? `i = ${i + 1}` : `j = ${j + 1}`, what: takeL ? "i øker: neste element i L er nå det som står først." : "j øker: neste element i R er nå det som står først.", why: "Vi har brukt elementet, så vi går videre.", aux: aux() }, restRings());
     }
-    snap({ line: "5", banner: `A[{{cur:${p}}}…{{sorted:${r}}}] er sortert`, what: "Hele segmentet er nå sortert. Vi går tilbake og fletter det med det neste segmentet." },
-      [ring(arr.slice(p - 1, r), SEG_C)]);
+    snap({ line: null, banner: `A[${p}…${r}] er nå sortert`, what: `Hele segmentet er sortert. Vi går tilbake og fletter det med det neste segmentet.` }, [ring(arr.slice(p - 1, r), SEG_C)]);
   }
 
   function sort(p, r, dep) {
     const seg = arr.slice(p - 1, r);
-    snap({ line: "1", banner: `MERGE-SORT(A, {{cur:${p}}}, {{sorted:${r}}}): er p < r?`, cond: `{{cur:${p}}} < {{sorted:${r}}}? ${p < r ? "Ja" : "Nei"}`,
-      nxt: p < r ? [{ n: "2", c: "ja", tag: "sant → del i to" }] : [{ n: "1", c: "nei", tag: "usant → ferdig" }],
-      then: p < r ? `Segmentet har flere enn ett tall, så vi deler det.` : `Bare ett tall. Det er allerede sortert.`,
-      what: `Segmentet A[{{cur:${p}}}…{{sorted:${r}}}] har ${r - p + 1} tall.` }, [ring(seg, SEG_C)]);
-    if (p >= r) return;
+    const tomt = p >= r;
+    snap({ line: "1", banner: `MERGE-SORT(A, ${p}, ${r}): er p ≥ r?`, cond: `{{cur:${p}}} ≥ {{sorted:${r}}}? ${tomt ? "Ja" : "Nei"}`,
+      nxt: tomt ? [{ n: "2", c: "ja", tag: "sant → return" }] : [{ n: "3", c: "nei", tag: "usant → del i to" }],
+      then: tomt ? "Ett tall, så det er allerede sortert." : "Segmentet har flere tall, så vi deler det.",
+      what: `Segmentet A[${p}…${r}] har ${r - p + 1} tall.` }, [ring(seg, SEG_C)]);
+    if (tomt) {
+      snap({ line: "2", banner: "return", what: "Ett tall står allerede der det skal være. Vi gjør ingenting.", why: "Dette er bunnen av rekursjonen." }, [ring(seg, SEG_C)]);
+      return;
+    }
     const q = Math.floor((p + r) / 2);
     const Lseg = arr.slice(p - 1, q), Rseg = arr.slice(q, r);
     splitInto(p, q, r, dep);
-    snap({ line: "2", banner: `q = ⌊({{cur:${p}}} + {{sorted:${r}}}) / 2⌋ = {{ptr:${q}}}`, what: `Vi deler i to: A[{{cur:${p}}}…{{ptr:${q}}}] og A[{{cur:${q + 1}}}…{{sorted:${r}}}]. Hvert tall får en ny boks på neste nivå.` }, [ring(seg, SEG_C)]);
-    snap({ line: "3", banner: `Sorter venstre halvdel: A[{{cur:${p}}}…{{ptr:${q}}}]`, what: "Venstre halvdel sorteres først, med sitt eget kall." }, [ring(Lseg, SEG_C)]);
+    snap({ line: "3", banner: `q = ⌊(${p} + ${r})/2⌋ = ${q}`, what: `Vi deler i to: A[${p}…${q}] og A[${q + 1}…${r}]. Hvert tall får en ny boks på neste nivå.` }, [ring(seg, SEG_C)]);
+    snap({ line: "4", banner: `MERGE-SORT(A, ${p}, ${q}): sorter venstre halvdel`, what: "Venstre halvdel sorteres først, med sitt eget kall." }, [ring(Lseg, SEG_C)]);
     sort(p, q, dep + 1);
-    snap({ line: "4", banner: `Sorter høyre halvdel: A[{{cur:${q + 1}}}…{{sorted:${r}}}]`, what: "Nå sorterer vi høyre halvdel på samme måte." }, [ring(Rseg, SEG_C)]);
+    snap({ line: "5", banner: `MERGE-SORT(A, ${q + 1}, ${r}): sorter høyre halvdel`, what: "Nå sorterer vi høyre halvdel på samme måte." }, [ring(Rseg, SEG_C)]);
     sort(q + 1, r, dep + 1);
+    snap({ line: "6", banner: `MERGE(A, ${p}, ${q}, ${r}): flett`, what: "Begge halvdelene er sortert. Nå flettes de sammen.", why: "Det er flettingen som gjør jobben." }, [ring(arr.slice(p - 1, q), CL.cmp), ring(arr.slice(q, r), CL.mov)]);
     merge(p, q, r, dep);
   }
 
   sort(1, n, 0);
-  snap({ line: null, banner: "Hele tabellen er sortert", what: `A = ${MS_A.slice().sort((x, y) => x - y).map(v => "{{sorted:" + v + "}}").join(", ")}.`, why: "Hver fletting går gjennom tallene én gang." });
+  snap({ line: null, banner: "Hele tabellen er sortert", what: `A = ${MS_A.slice().sort((x, y) => x - y).map(v => "{{sorted:" + v + "}}").join(", ")}.`, why: "Hver fletting går gjennom tallene én gang. Det er lg n nivåer, og hvert nivå koster Θ(n)." });
   return out;
 }
-export const MS_STEPS4 = msRun4();
+export const MS_STEPS = msRun4();
 
 export const GOLD_LEG = "#d97706";
 export function SimMerge() {
   return (
-    <AlgoPlayer title="Merge-Sort: deling nedover, sammenligning og fletting oppover" steps={MS_STEPS4} codeLines={MS_CODE} fit legend={[[CL.blu, "Deling: tall som ikke er flettet ennå"], [GOLD_LEG, "Flettet, sortert"], [CL.out, "Skrevet nå"], [CL.cmp, "L (venstre kopi)"], [CL.mov, "R (høyre kopi)"], ["#334155", "Segmentet vi jobber med (stiplet)"]]}
+    <AlgoPlayer title="Merge-Sort: deling nedover, sammenligning og fletting oppover" steps={MS_STEPS} codeLines={MS_CODE} fit legend={[[CL.blu, "Deling: tall som ikke er flettet ennå"], [GOLD_LEG, "Flettet, sortert"], [CL.out, "Skrevet nå"], [CL.cmp, "L (venstre kopi)"], [CL.mov, "R (høyre kopi)"], ["#334155", "Segmentet vi jobber med (stiplet)"]]}
       intro={"Merge-Sort deler tabellen i to, sorterer hver halvdel med seg selv, og flettes sammen. Et segment med ett tall er allerede sortert. Figuren viser delingen nedover, og flettingen oppover."}
-      varNotes={[["p, r", "start og slutt på segmentet (plassnummer)"], ["q", "midten: ⌊(p + r) / 2⌋"], ["L, R", "kopier av de to halvdelene, klare til flettingen"], ["i, j", "neste tall vi bruker i L og R"]]}
+      varNotes={[["p, r", "start og slutt på segmentet (plassnummer)"], ["q", "midten: ⌊(p + r) / 2⌋"], ["L, R", "kopier av de to halvdelene, klare til flettingen"], ["∞", "vaktpost sist i L og R"], ["i, j", "neste tall vi bruker i L og R"]]}
       render={st => (
         <div>
           <AlgoBoard h={410} items={st.items} arrows={st.arrows} rings={st.rings} />
