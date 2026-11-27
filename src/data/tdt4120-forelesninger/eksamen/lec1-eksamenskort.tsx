@@ -498,7 +498,7 @@ export const EXAM_CARDS_PART_1 = [
   {
     id: "e24d-3", lecture: "2a", support: true, theme: 4, year: 2024, term: "9. desember 2024", oppg: 3,
     title: "En dårlig hashfunksjon", source: SRC_24D,
-    text: ["Hvordan vurderer du følgende hashfunksjon? Forklar kort.", "h(k) = min{m, 2k}", "Her er k et positivt heltall og m er størrelsen på hashtabellen."],
+    text: ["Hvordan vurderer du følgende hashfunksjon? Forklar kort.", "h(k) = min{m, 2^k}", "Her er k et positivt heltall og m er størrelsen på hashtabellen."],
     ownOptions: true,
     options: [
       { t: "God: den sprer nøklene jevnt over tabellen.", ok: false },
@@ -506,9 +506,9 @@ export const EXAM_CARDS_PART_1 = [
       { t: "Perfekt: ingen nøkler kolliderer.", ok: false },
       { t: "Nøytral: den gir samme spredning som k mod m.", ok: false }
     ],
-    vis: { type: "table", head: ["k", "2k", "h(k) = min{m, 2k}"], rows: [["1", "2", "2"], ["2", "4", "4"], ["3", "6", "m (= 5)"], ["4", "8", "m (= 5)"], ["5", "10", "m (= 5)"]], hl: 2 },
+    vis: { type: "table", head: ["k", "2^k", "h(k) = min{m, 2^k}, m = 5"], rows: [["1", "2", "2"], ["2", "4", "4"], ["3", "8", "5 (= m)"], ["4", "16", "5 (= m)"], ["5", "32", "5 (= m)"]], hl: 2 },
     steps: [
-      "For $k \\geq \\frac{m}{2}$ er $2k \\geq m$, så $h(k) = m$.",
+      "For $k \\geq \\log_2 m$ er $2^k \\geq m$, så $h(k) = m$.",
       "Alle disse nøklene havner da i samme bøtte, og de kolliderer.",
       "Hashfunksjonen utnytter bare noen få av plassene. Den er derfor dårlig."
     ],
@@ -518,7 +518,7 @@ export const EXAM_CARDS_PART_1 = [
       { t: "Perfekt: ingen nøkler kolliderer.", why: "Perfekt hashing krever en spesiell konstruksjon. Her kolliderer mange nøkler." },
       { t: "Nøytral: den gir samme spredning som k mod m.", why: "k mod m fordeler nøklene over alle plassene. Her blir mange av dem liggende på samme plass." }
     ],
-    answer: "Hashfunksjonen er [[red:dårlig]]: for k ≥ m/2 er h(k) = m, så de fleste nøkler kolliderer på samme plass."
+    answer: "Hashfunksjonen er [[red:dårlig]]: for k ≥ log₂ m er h(k) = m, så alle disse nøklene kolliderer. Bare omtrent log₂ m av plassene brukes."
   },
   {
     id: "e22d-4", lecture: "2a", support: true, theme: 4, year: 2022, term: "19. desember 2022", oppg: 4,
