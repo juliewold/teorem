@@ -148,6 +148,7 @@ export const LECTURE5 = {
               ], res: "Build-Max-Heap er $\\Theta(n)$." }
             ]} />
             </Eks>
+            <div className="rule"><b>Korrekthet av BUILD-MAX-HEAP (invariant):</b> {rt("før hvert kall er deltrærne under $i$ heaper. Bladene er heaper av seg selv. MAX-HEAPIFY gjør deltreet under $i$ til en heap, og da holder invarianten for neste $i$.")}</div>
             <div className="rule"><b>Hvorfor ikke Θ(n lg n)?</b> {rt("Å sette inn n elementer én og én koster $\\Theta(n \\lg n)$. Build-Max-Heap er raskere: nesten alle nodene står lavt, og der går MAX-HEAPIFY bare kort.")}</div>
             <SimBuildHeap />
             <SimPriorityQueue />
@@ -168,7 +169,14 @@ export const LECTURE5 = {
             </ol>
             <div className="rule">{rt("Etter hver runde ligger det største elementet bakerst, der det hører hjemme. Heapen blir mindre, så de sorterte elementene er ikke med i heapen lenger.")}</div>
             <div className="rule"><b>In-place</b> betyr at den bare bruker tabellen selv, og ingen hjelpetabeller.</div>
+            <div className="rule"><b>Input:</b> {rt("en tabell $A[1 : n]$ med $n$ tall.")} <b>Output:</b> {rt("den samme tabellen, sortert stigende.")}</div>
+            <div className="rule"><b>Korrekthet (invariant):</b> {rt("etter hver runde ligger de $n - i + 1$ største elementene sortert i $A[i : n]$, og heapen er $A[1 : i - 1]$. Når heapen har ett element, er hele tabellen sortert.")}</div>
             <SimHeapsort />
+            <h3>Sammenligning</h3>
+            <ul className="plain">
+              <li>{rt("Merge-Sort og Heapsort er $\\Theta(n \\lg n)$ i verste tilfelle. Heapsort er in-place, og Merge-Sort trenger en hjelpetabell.")}</li>
+              <li>{rt("Quicksort er $\\Theta(n^2)$ i verste tilfelle, men raskere i praksis. Merge-Sort er stabil, og Heapsort er ikke.")}</li>
+            </ul>
             <h3>Kjøretid</h3>
             <div className="rule"><b>Beste tilfelle:</b> {rt("er alle elementene like, gjør MAX-HEAPIFY ingen ombyttinger, og kjøretiden blir $\\Theta(n)$.")}</div>
             <Eks tittel={"Utregning: kjøretid for Heapsort, linje for linje"}>
