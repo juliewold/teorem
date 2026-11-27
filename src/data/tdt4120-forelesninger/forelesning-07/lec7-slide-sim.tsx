@@ -16,7 +16,7 @@ export const ACT_CODE = [
   { n: "1", ln: 1, t: "A = {a1}", m: "Det lønner seg alltid å ta med første element. a1 slutter tidligst." },
   { n: "2", ln: 2, t: "k = 1", m: "k er indeksen til den siste valgte aktiviteten." },
   { n: "3", ln: 3, t: "for m = 2 to n", m: "Gå gjennom de andre aktivitetene (sortert etter sluttid)." },
-  { n: "4", ln: 4, t: "  if s[m] > f[k]", m: "Finn første lovlige: starter a_m etter at a_k er ferdig?" },
+  { n: "4", ln: 4, t: "  if s[m] ≥ f[k]", m: "Finn første lovlige: starter a_m etter at a_k er ferdig?" },
   { n: "5", ln: 5, t: "    A = A ∪ {a_m}", m: "Vi fant et lovlig intervall, og legger det til i løsningen." },
   { n: "6", ln: 6, t: "    k = m", m: "a_m er nå det som slutter sist av de valgte." },
   { n: "7", ln: 7, t: "return A", m: "Den grådige løsningen er ferdig." }
@@ -41,16 +41,16 @@ export function actSteps() {
   snap({ line: "2", banner: "k = 1: siste valgte er a1", what: "Vi ser nå bare på aktiviteter som starter etter at a1 er ferdig.", vars: [["k", 1], ["f[k]", ACT_F[0]]] });
   for (let m = 1; m < n; m++) {
     cur = m; cmp++;
-    const ok = ACT_S[m] > ACT_F[k];
+    const ok = ACT_S[m] >= ACT_F[k];
     if (ok) {
-      snap({ line: ["3", "4"], banner: `m = ${m + 1}: ${ACT_NAMES[m]} starter kl. ${ACT_S[m]}`, cond: `s[m] = ${ACT_S[m]} > f[k] = ${ACT_F[k]}? Ja`, nxt: [{ n: "5", c: "ja", tag: "sant → ta med" }], what: `${ACT_NAMES[m]} starter etter at ${ACT_NAMES[k]} er ferdig kl. ${ACT_F[k]}, så den overlapper ikke.`, vars: [["m", m + 1], ["s[m]", ACT_S[m]], ["f[k]", ACT_F[k]]] });
+      snap({ line: ["3", "4"], banner: `m = ${m + 1}: ${ACT_NAMES[m]} starter kl. ${ACT_S[m]}`, cond: `s[m] = ${ACT_S[m]} ≥ f[k] = ${ACT_F[k]}? Ja`, nxt: [{ n: "5", c: "ja", tag: "sant → ta med" }], what: `${ACT_NAMES[m]} starter etter at ${ACT_NAMES[k]} er ferdig kl. ${ACT_F[k]}, så den overlapper ikke.`, vars: [["m", m + 1], ["s[m]", ACT_S[m]], ["f[k]", ACT_F[k]]] });
       sel.push(m);
       snap({ line: "5", banner: `A = A ∪ {${ACT_NAMES[m]}}`, what: `${ACT_NAMES[m]} blir med i løsningen.`, vars: [["A", names(sel)]] });
       k = m;
       snap({ line: "6", banner: `k = ${m + 1}: ${ACT_NAMES[m]} er siste valgte`, what: `Nå ser vi på aktiviteter som starter etter kl. ${ACT_F[m]}.`, vars: [["k", m + 1], ["f[k]", ACT_F[m]]] });
     } else {
       rej.push(m);
-      snap({ line: ["3", "4"], banner: `m = ${m + 1}: ${ACT_NAMES[m]} starter kl. ${ACT_S[m]}`, cond: `s[m] = ${ACT_S[m]} > f[k] = ${ACT_F[k]}? Nei`, nxt: [{ n: "3", c: "nei", tag: "usant → neste m" }], what: `${ACT_NAMES[m]} starter før ${ACT_NAMES[k]} er ferdig kl. ${ACT_F[k]}. Den overlapper, og hoppes over.`, vars: [["m", m + 1], ["s[m]", ACT_S[m]], ["f[k]", ACT_F[k]]] });
+      snap({ line: ["3", "4"], banner: `m = ${m + 1}: ${ACT_NAMES[m]} starter kl. ${ACT_S[m]}`, cond: `s[m] = ${ACT_S[m]} ≥ f[k] = ${ACT_F[k]}? Nei`, nxt: [{ n: "3", c: "nei", tag: "usant → neste m" }], what: `${ACT_NAMES[m]} starter før ${ACT_NAMES[k]} er ferdig kl. ${ACT_F[k]}. Den overlapper, og hoppes over.`, vars: [["m", m + 1], ["s[m]", ACT_S[m]], ["f[k]", ACT_F[k]]] });
     }
     cur = null;
   }

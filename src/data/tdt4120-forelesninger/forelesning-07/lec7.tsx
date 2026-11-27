@@ -90,8 +90,22 @@ export const LECTURE7 = {
           <div>
             <div className="rule"><b>Grådig valg:</b> velg den aktiviteten som slutter tidligst og som ikke overlapper de valgte. Hopp over alle som starter før siste valgte er ferdig, og gjenta.</div>
             <p>{rt("Vi vil velge flest mulig aktiviteter som ikke overlapper. Aktivitetene er sortert etter sluttid, $f_1 \\le f_2 \\le \\dots \\le f_n$.")}</p>
-            <PseudoBlock title="Greedy-Activity-Selector(s, f, n)" lines={["A = {a1}", "k = 1", "for m = 2 to n", "  if s[m] > f[k]", "    A = A ∪ {a_m}", "    k = m", "return A"]} />
+            <PseudoBlock title="Greedy-Activity-Selector(s, f, n)" lines={["A = {a1}", "k = 1", "for m = 2 to n", "  if s[m] ≥ f[k]", "    A = A ∪ {a_m}", "    k = m", "return A"]} />
             <SimActivitySelector />
+            <h3>Rekursiv versjon: Rec-Act-Sel</h3>
+            <p>{rt("Lysarkene (trykt 90–99) viser først en rekursiv versjon. Den velger den første lovlige aktiviteten etter $a_k$, og løser resten rekursivt. Den iterative versjonen over er en omskriving av denne. Begge gir samme svar.")}</p>
+            <PseudoBlock title="Rec-Act-Sel(s, f, k, n)" lines={["m = k + 1", "while m ≤ n and s[m] < f[k]", "  m = m + 1", "if m ≤ n", "  S = Rec-Act-Sel(s, f, m, n)", "  return {a_m} ∪ S", "else return ∅"]} />
+            <table className="tab">
+              <thead><tr><th>Kall</th><th>Sjekker (s[m] &lt; f[k])</th><th>Velger</th></tr></thead>
+              <tbody>
+                <tr><td>k = 0 (a0 med f = 0)</td><td>{rt("a1: $1 < 0$? nei")}</td><td>{rt("$a_1$")}</td></tr>
+                <tr><td>k = 1 ($f = 4$)</td><td>{rt("a2: $3 < 4$? ja. a3: $0 < 4$? ja. a4: $5 < 4$? nei")}</td><td>{rt("$a_4$")}</td></tr>
+                <tr><td>k = 4 ($f = 7$)</td><td>{rt("a5: $3<7$, a6: $5<7$, a7: $6<7$ ja. a8: $8<7$? nei")}</td><td>{rt("$a_8$")}</td></tr>
+                <tr><td>k = 8 ($f = 11$)</td><td>{rt("a9: $8<11$, a10: $2<11$ ja. a11: $12<11$? nei")}</td><td>{rt("$a_{11}$")}</td></tr>
+                <tr><td>k = 11</td><td>{rt("$m = 12 > n$, så else")}</td><td>{rt("$\\emptyset$")}</td></tr>
+              </tbody>
+            </table>
+            <div className="rule">{rt("Resultatet er $\\{a_1, a_4, a_8, a_{11}\\}$, samme som den iterative versjonen. Vi kaller med $k = 0$ og en fiktiv $a_0$ med $f[0] = 0$. Det er CLRS-konvensjonen, og den står ikke på lysarkene.")}</div>
             <h3>Hvorfor sluttid, og ikke varighet?</h3>
             <p>Den som slutter tidligst, etterlater mest tid til de andre. En kort aktivitet midt i tidslinjen kan blokkere to andre. Regelen «ta den kortest» feiler derfor (se tema 5).</p>
             <h3>Korrekthet: grådighetsegenskapen</h3>
@@ -99,7 +113,7 @@ export const LECTURE7 = {
             <h3>Korrekthet: optimal delstruktur</h3>
             <p>{rt("Når $a_1$ er valgt, står igjen de aktivitetene som starter etter $f_1$. Dette er en mindre instans. En optimal løsning for den, pluss $a_1$, er optimal for hele problemet. Altså kan vi løse resten grådig.")}</p>
             <h3>Kjøretid</h3>
-            <RuntimeDerivation title="aktivitetsutvelgelse" code={[["1", "A = {a1}"], ["2", "k = 1"], ["3", "for m = 2 to n"], ["4", "  if s[m] > f[k]"], ["5", "    A = A ∪ {a_m}"], ["6", "    k = m"], ["7", "return A"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink", "6": "green", "7": "blue" }} rows={[{ line: "1", code: "A = {a1}", counts: ["1"], why: "konstant" }, { line: "2", code: "k = 1", counts: ["1"], why: "konstant" }, { line: "3", code: "for m = 2 to n", counts: ["$n - 1$"], why: "én runde per aktivitet" }, { line: "4", code: "if s[m] > f[k]", counts: ["$n - 1$"], why: "én sjekk per runde" }, { line: "5", code: "A = A ∪ {a_m}", counts: ["$\\le n - 1$"], why: "høyst én gang per aktivitet" }, { line: "6", code: "k = m", counts: ["$\\le n - 1$"], why: "følger linje 5" }, { line: "7", code: "return A", counts: ["1"], why: "konstant" }]} sums={["[[teal:$n - 1$]] + [[orange:$n - 1$]] + [[pink:$\\le n - 1$]] + [[green:$\\le n - 1$]] = [[green:$\\Theta(n)$]] gitt sortering"]} result="$\\Theta(n)$ når aktivitetene er sortert, og $\\Theta(n \\lg n)$ med sorteringen. Forutsetning: input er sortert etter sluttid." />
+            <RuntimeDerivation title="aktivitetsutvelgelse" code={[["1", "A = {a1}"], ["2", "k = 1"], ["3", "for m = 2 to n"], ["4", "  if s[m] ≥ f[k]"], ["5", "    A = A ∪ {a_m}"], ["6", "    k = m"], ["7", "return A"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink", "6": "green", "7": "blue" }} rows={[{ line: "1", code: "A = {a1}", counts: ["1"], why: "konstant" }, { line: "2", code: "k = 1", counts: ["1"], why: "konstant" }, { line: "3", code: "for m = 2 to n", counts: ["$n - 1$"], why: "én runde per aktivitet" }, { line: "4", code: "if s[m] ≥ f[k]", counts: ["$n - 1$"], why: "én sjekk per runde" }, { line: "5", code: "A = A ∪ {a_m}", counts: ["$\\le n - 1$"], why: "høyst én gang per aktivitet" }, { line: "6", code: "k = m", counts: ["$\\le n - 1$"], why: "følger linje 5" }, { line: "7", code: "return A", counts: ["1"], why: "konstant" }]} sums={["[[teal:$n - 1$]] + [[orange:$n - 1$]] + [[pink:$\\le n - 1$]] + [[green:$\\le n - 1$]] = [[green:$\\Theta(n)$]] gitt sortering"]} result="$\\Theta(n)$ når aktivitetene er sortert, og $\\Theta(n \\lg n)$ med sorteringen. Forutsetning: input er sortert etter sluttid." />
             <ExamSection ids={["e23d-11", "o7-5"]} />
           </div>
         );
