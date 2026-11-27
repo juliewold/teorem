@@ -7,6 +7,7 @@ import { SimInsertion } from "../shared/felles-simuleringer-clrs";
 import { AsymFig, AsymGrid } from "../shared/felles-asymptotisk-figur";
 import { SimNested } from "../shared/felles-algoritmefigurer";
 import { FL_BASE } from "../routes";
+import { OvT11 } from "./lec1-ov1-steg";
 
 // ---------- Diagram og graf ----------
 // series: [{name, color, ys}] ; vlines: [{x, color, label}] ; band: {from, color}
@@ -81,6 +82,20 @@ export function T1({ P = true } = {}) {
 
       <div className="rule"><b>Hvorfor ikke prøve alle rekkefølger?</b> {rt("Med $n = 20$ tall finnes over $2 \\cdot 10^{18}$ rekkefølger. Det tar for lang tid.")}</div>
       <div className="rule"><b>Huskeregel:</b> en algoritme må gi riktig svar for alt input. Derfor må vi bevise at den er riktig, og måle hvor raskt den er.</div>
+
+      <h3>Hvorfor ikke bare prøve alle?</h3>
+      <p>Ta matching av donorer og mottakere. Brute force prøver alle mulige par. Ford-Fulkerson er en smartere metode.</p>
+      <table className="tab">
+        <thead><tr><th>n</th><th>Brute force</th><th>Ford-Fulkerson</th></tr></thead>
+        <tbody>
+          <tr><td><b>4</b></td><td>24 permutasjoner</td><td>36 operasjoner</td></tr>
+          <tr><td><b>8</b></td><td>40 320 permutasjoner</td><td>ca. 70 operasjoner</td></tr>
+        </tbody>
+      </table>
+      <p className="small muted">Å doble n gir ca. dobbel tid for Ford-Fulkerson. For brute force stopper alt nesten opp.</p>
+
+      <h3>Hvorfor sortering?</h3>
+      <p>Sortering er en enkel modell for algoritmisk tenking. Mange andre algoritmer bruker sortering som et steg, for eksempel matching og Kruskal.</p>
     </div>
   );
 }
@@ -98,6 +113,7 @@ export function T2({ P = true } = {}) {
           <tr><td><b>while</b> j &gt; 0 …</td><td>Gjenta så lenge betingelsen er sann.</td></tr>
           <tr><td><span className="c-teal">A[3]</span></td><td>Elementet på plass 3. Tabellen starter på plass 1.</td></tr>
           <tr><td><span className="c-orange">A[j + 1]</span></td><td>Plassen rett til høyre for j.</td></tr>
+          <tr><td><span className="c-teal">A[1 : i − 1]</span></td><td>Hele delen fra plass 1 til plass i − 1. Brukes i løkkeinvarianter.</td></tr>
         </tbody>
       </table>
       <div className="rule"><b>Slik leser du:</b> gå linje for linje, og skriv ned verdiene etter hver linje.</div>
@@ -151,6 +167,30 @@ export function KortVisning({ start, label, svar }) {
   );
 }
 
+// Figur for verste tilfelle: de n/3 største først, og de må forbi den midterste tredelen.
+export function N3Figur() {
+  const box = { flex: 1, border: "2px solid var(--line)", padding: "12px 0", textAlign: "center", background: "var(--surface)", fontWeight: 700 };
+  return (
+    <div className="viz-wrap" style={{ padding: 12 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, marginBottom: 6 }}>
+        <span style={{ color: "var(--red)" }}>de n/3 største</span>
+        <span style={{ color: "var(--blue)" }}>for å komme hit</span>
+      </div>
+      <div style={{ display: "flex" }}>
+        <div style={{ ...box, background: "var(--red-soft)" }}>n/3</div>
+        <div style={{ ...box, background: "var(--blue-soft)" }}>n/3</div>
+        <div style={box}>n/3</div>
+      </div>
+      <div style={{ display: "flex", marginTop: 6 }}>
+        <span style={{ flex: 1 }} />
+        <span style={{ flex: 1, textAlign: "center", color: "var(--blue)", fontWeight: 700 }}>må forbi disse</span>
+        <span style={{ flex: 1 }} />
+      </div>
+      <p className="small" style={{ marginTop: 8 }}>{rt("Hvert av de $n/3$ største må flyttes minst $n/3$ plasser: $\\frac{n}{3} \\cdot \\frac{n}{3} = \\Omega(n^2)$.")}</p>
+    </div>
+  );
+}
+
 // ---------- Tema 3: Insertion Sort ----------
 export function T3({ P = true } = {}) {
   return (
@@ -177,6 +217,7 @@ export function T3({ P = true } = {}) {
       <KortVisning start={[4, 3, 2, 1]} label="Verste: helt snudd" svar="Flytt 6 og sjekk 9, altså Θ(n²)." />
 
       <h3>Hvorfor er verste tilfelle Ω(n²)?</h3>
+      <N3Figur />
       <ol className="plain">
         <li>{rt("Del tabellen i tre deler, med $n/3$ tall i hver.")}</li>
         <li>{rt("De $n/3$ største ligger først. Hvert av dem må flyttes forbi den midterste tredelen, altså minst $n/3$ plasser.")}</li>
@@ -194,6 +235,8 @@ export function T3({ P = true } = {}) {
         </tbody>
       </table>
       <div className="warn"><b>Viktig:</b> Θ kan ikke brukes når input er ukjent, fordi den øvre og nedre grensen da ikke er like.</div>
+
+      <div className="rule"><b>Er det bedre enn brute force?</b> {rt("Brute force prøver alle $n!$ rekkefølger. For $n = 8$ er det 40 320. Insertion-Sort bruker $\\Theta(n^2)$ i verste tilfelle, altså i størrelsesorden 64 for $n = 8$. Det er en kosmisk forbedring.")}</div>
 
       <h3>Tell arbeidet linje for linje</h3>
       <RuntimeDerivation title="Insertion-Sort" code={[[1, "for i = 2 to n"], [2, "key = A[i]"], [3, "j = i − 1"], [4, "while j > 0 and A[j] > key"], [5, "A[j + 1] = A[j]"], [6, "j = j − 1"], [7, "A[j + 1] = key"]]} cols={["Beste (sortert)", "Verste (snudd)"]} rows={[{ line: "1", code: "for i = 2 to n", counts: ["$n$", "$n$"], why: "i = 2, 3, …, n, pluss én gang til når løkken stopper" }, { line: "2", code: "key = A[i]", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "3", code: "j = i − 1", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "4", code: "while j > 0 and A[j] > key", counts: ["$n - 1$", "$\\frac{n(n+1)}{2} - 1$"], why: "beste: én sjekk per kort. Verste: flytt + 1 sjekk per kort (9 for n = 4)" }, { line: "5", code: "A[j + 1] = A[j]", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "beste: ingen flytt. Verste: kort nr. i flyttes i − 1 ganger" }, { line: "6", code: "j = j − 1", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "én gang per flytt" }, { line: "7", code: "A[j + 1] = key", counts: ["$n - 1$", "$n - 1$"], why: "én gang per kort" }]} lineColors={{ "1": "blue", "2": "purple", "3": "orange", "4": "teal", "5": "pink", "6": "green", "7": "amber" }} sums={["Beste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(n - 1)$]] + [[amber:$(n - 1)$]] $= 5n - 4$. Største ledd: $n$. Svar: [[green:$\\Theta(n)$]]", "Verste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(\\frac{n(n+1)}{2} - 1)$]] + [[pink:$\\frac{n(n-1)}{2}$]] + [[green:$\\frac{n(n-1)}{2}$]] + [[amber:$(n - 1)$]] $= \\frac{3n^2 + 7n - 8}{2}$. Største ledd: $n^2$. Svar: [[green:$\\Theta(n^2)$]]"]} result="Vi tar det største leddet og dropper resten. Beste: $\Theta(n)$. Verste: $\Theta(n^2)$." />
@@ -242,7 +285,13 @@ export function T4({ P = true } = {}) {
         <li><b className="c-purple">Hver runde:</b> {rt("hvis $A[1..i-1]$ er sortert, er $A[1..i]$ sortert etter at key er satt inn.")}</li>
         <li><b className="c-green">Slutt:</b> {rt("løkken stopper med $i = n + 1$. Da er hele tabellen sortert.")}</li>
       </ol>
-      <div className="rule"><b>Induksjon</b> har samme oppbygging: basis, induksjonssteg og konklusjon. Antagelsen i induksjonssteget kalles induksjonshypotesen (IH).</div>
+      <h3>Induksjon: som en stige</h3>
+      <ol className="plain">
+        <li><b className="c-blue">Grunntilfelle:</b> {rt("vis at $P(0)$ er sann. Det er det første trinnet.")}</li>
+        <li><b className="c-purple">Induksjonssteg:</b> {rt("anta at $P(n-1)$ er sann (induksjonshypotesen), og vis at $P(n)$ da også er sann.")}</li>
+      </ol>
+      <div className="rule"><b>Svak induksjon:</b> {rt("bruk bare $P(n-1)$. Passer til løkker.")} <b>Sterk induksjon:</b> {rt("anta $P(k)$ for alle $k < n$. Passer når steget trenger flere mindre tilfeller.")}</div>
+      <p className="small muted">Vi trenger ikke å sjekke hvert trinn. Grunntilfellet og steget gjør det for alle n.</p>
     </div>
   );
 }
@@ -252,12 +301,13 @@ export function T5() {
   return (
     <div>
       <h3>RAM-modellen: slik teller vi steg</h3>
-      <p>Vi later som om datamaskinen er enkel. Hvert trinn tar ett steg:</p>
+      <p>Vi later som om datamaskinen er enkel. Da kan vi telle steg:</p>
       <ul className="plain">
-        <li>regning og sammenligning, for eksempel <span className="c-orange">x = 5</span> eller <span className="c-teal">A[i] &gt; key</span></li>
-        <li>å lese eller skrive ett element i en tabell</li>
+        <li><b>Enkle operasjoner</b> tar konstant tid: regning, sammenligning som <span className="c-teal">A[i] &gt; key</span>, flytting av data og styring av programmet.</li>
+        <li><b>Tabeller:</b> å lese eller skrive ett element tar like lang tid, uansett plass. A[1] og A[100] koster det samme.</li>
+        <li><b>Tall:</b> heltall har høyst {rt("$c \\cdot \\lg n$")} bits, for en konstant {rt("$c \\geq 1$")}. Tallene er store nok til å indeksere input.</li>
       </ul>
-      <div className="rule"><b>Eksempel:</b> å lese A[1] og å lese A[100] tar like lang tid.</div>
+      <div className="rule"><b>Hvorfor:</b> da kan vi telle steg og få et tall for kjøretiden. Veldig store tall, for eksempel i kryptografi, følger ikke denne regelen.</div>
     </div>
   );
 }
@@ -311,6 +361,23 @@ export function T7({ P = true } = {}) {
         </tbody>
       </table>
       <p className="small muted">Grensen må holde fra et tall n₀ og oppover. c er en fast faktor.</p>
+
+      <h3>Forenkle: behold det raskeste leddet</h3>
+      <table className="tab">
+        <thead><tr><th>Uttrykk</th><th>Forenklet</th></tr></thead>
+        <tbody>
+          <tr><td>{rt("$42$")}</td><td>{rt("$\\Theta(1)$")}</td></tr>
+          <tr><td>{rt("$2n + 5$")}</td><td>{rt("$\\Theta(n)$")}</td></tr>
+          <tr><td>{rt("$4n^2 + 100n$")}</td><td>{rt("$\\Theta(n^2)$")}</td></tr>
+          <tr><td>{rt("$an^3 + bn^2$")}</td><td>{rt("$\\Theta(n^3)$")}</td></tr>
+          <tr><td>{rt("$n^k + n^{k-1}$")}</td><td>{rt("$\\Theta(n^k)$")}</td></tr>
+          <tr><td>{rt("$n + \\lg n$")}</td><td>{rt("$\\Theta(n)$")}</td></tr>
+          <tr><td>{rt("$n^2 + n \\lg n$")}</td><td>{rt("$\\Theta(n^2)$")}</td></tr>
+          <tr><td>{rt("$2^n + n^k$")}</td><td>{rt("$\\Theta(2^n)$")}</td></tr>
+          <tr><td>{rt("$n! + 2^n$")}</td><td>{rt("$\\Theta(n!)$")}</td></tr>
+        </tbody>
+      </table>
+      <div className="rule"><b>Ett ledd i O-uttrykk:</b> {rt("$n^2 + O(n) = O(n^2)$. Samme hva O(n) skjuler, blir resultatet $O(n^2)$. Likheten gjelder bare én vei: vi kan skrive $n^2 + O(n) = O(n^2)$, men ikke omvendt.")}</div>
 
       <AsymGrid>
         <AsymFig f="3n+10" title="O(n): under en øvre grense" bands={[{ type: "O", g: "n", c: 4 }]} xMax={20} math="$3n + 10 \le 4n$ for $n \ge 10$" />
@@ -388,6 +455,7 @@ export function T9({ P = true } = {}) {
         </tbody>
       </table>
       <div className="rule"><b>Husk:</b> O og Ω kan settes på alle tre tilfellene. Beste, verste og gjennomsnitt er bare typer input.</div>
+      <p><b>Vanligvis bruker vi worst-case.</b> Den gir en garanti: algoritmen blir aldri verre enn dette. Average-case krever en antagelse om hvordan input er fordelt.</p>
 
       <ExamSection ids={["e25a-5", "e23d-1a", "e24a-4", "e25d-4", "e26a-2"]} />
     </div>
@@ -423,19 +491,6 @@ export function T11({ P = true } = {}) {
     <div>
       <Why>Her er det viktigste fra forelesningen, på ett sted.</Why>
 
-      <h3>Begrepene</h3>
-      <table className="tab">
-        <thead><tr><th>Begrep</th><th>Betydning</th></tr></thead>
-        <tbody>
-          <tr><td><b className="c-blue">Algoritme</b></td><td>Oppskrift som gir riktig svar for alt input</td></tr>
-          <tr><td><b className="c-teal">n</b></td><td>Størrelsen på input</td></tr>
-          <tr><td><b className="c-purple">{rt("$O$, $\\Omega$, $\\Theta$")}</b></td><td>Øvre, nedre og stram grense</td></tr>
-          <tr><td><b className="c-pink">o, ω</b></td><td>Streng grense: må gjelde for alle {rt("$c$")}</td></tr>
-          <tr><td><b className="c-green">Beste / verste / gjennomsnitt</b></td><td>Typer input av samme størrelse</td></tr>
-          <tr><td><b className="c-orange">Løkkeinvariant</b></td><td>Påstand som er sann før hver runde</td></tr>
-        </tbody>
-      </table>
-
       <h3>Vanlige feil</h3>
       <ul className="plain">
         <li>O er ikke verste tilfelle. Den er en øvre grense.</li>
@@ -460,16 +515,18 @@ export function T11({ P = true } = {}) {
 }
 
 // Fire hovedtemaer, som i lysarket. Øving og repetisjon er egne temaer.
-export function Tema1() { return (<div><div className="rule"><div><b>Må kunne til eksamen:</b> {rt("Lese pseudokode (A1), definere problem, instans og størrelse n (A3), bruke O, Ω, Θ, o og ω (A4), skille beste, verste og gjennomsnittlig tilfelle (A5), og analysere Insertion-Sort (A8).")}</div><div><b>Må forstå:</b> {rt("Løkkeinvarianter og korrekthet (A7). RAM-modellen (A2).")}</div></div><T1 /><T2 P={false} /></div>); }
+export function Tema1() { return (<div><div className="rule"><div><b>Må kunne til eksamen:</b> {rt("Lese pseudokode (A1), definere problem, instans og størrelse n (A3), bruke O, Ω, Θ, o og ω (A4), skille beste, verste og gjennomsnittlig tilfelle (A5), og analysere Insertion-Sort (A8).")}</div><div><b>Må forstå:</b> {rt("Løkkeinvarianter og korrekthet (A7). RAM-modellen (A2).")}</div></div><T1 /><T2 P={false} /><T5 /></div>); }
 export function Tema2() { return <T4 />; }
-export function Tema3() { return (<div><T3 /><T5 P={false} /></div>); }
+export function Tema3() { return (<div><T3 /></div>); }
 export function Tema4() { return (<div><T6 /><T7 P={false} /><T8 P={false} /><T9 P={false} /><T10 P={false} /></div>); }
+
+export function Tema5() { return (<div><OvT11 /><T11 /></div>); }
 
 export const LECTURE1_THEMES = [
   { id: 1, title: "Hva og hvorfor?", C: Tema1 },
   { id: 2, title: "Induksjon og invarianter", C: Tema2 },
   { id: 3, title: "Insertion-sort", C: Tema3 },
   { id: 4, title: "Asymptotisk notasjon", C: Tema4 },
-  { id: 5, title: "Eksamensrepetisjon", C: T11 }
+  { id: 5, title: "Øving 1 og repetisjon", C: Tema5 }
 ];
 
