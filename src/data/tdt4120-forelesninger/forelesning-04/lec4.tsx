@@ -3,7 +3,8 @@
 import { CL } from "../shared/felles-algoritmefigurer";
 import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
 import { Eks, MSol } from "../forelesning-03/lec3-splitt-og-hersk";
-import { SimBucket, SimCounting, SimRadix, SimRandSelect } from "./lec4-simuleringer";
+import { SimBucket, SimCounting, SimLowerBound, SimRadix, SimRandSelect } from "./lec4-simuleringer";
+import { PseudoBlock } from "../forelesning-02a/lec2a";
 
 // ---------- Forelesning 4: Rangering i lineær tid (ordinært eksamenspensum) ----------
 // Pensum: kap. 8 (Sorting in linear time) og kap. 9 (Medians and order statistics), læringsmål D1–D7.
@@ -45,6 +46,61 @@ export function SelectFig() {
 }
 
 
+// Stabil sortering med tre elementer. To elementer har samme nøkkel x = 3, og de står i ulik rekkefølge i de to utgavene.
+export function StabilFig() {
+  const box = (t, k, c, bg) => (
+    <div key={k} style={{ minWidth: 74, padding: "5px 8px", borderRadius: 8, border: `2px solid ${c}`, background: bg, textAlign: "center", fontWeight: 700 }}>{t}</div>
+  );
+  const row = (label, items, note) => (
+    <div style={{ margin: "8px 0" }}>
+      <div className="small muted">{label}</div>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "4px 0" }}>{items.map((it, k) => box(it.t, k, it.c, it.bg))}</div>
+      {note && <div className="small">{note}</div>}
+    </div>
+  );
+  const a = { t: "(3, 4)", c: "#2563eb", bg: "#dbeafe" };
+  const b = { t: "(3, 2)", c: "#ea580c", bg: "#ffedd5" };
+  const c = { t: "(1, 5)", c: "#64748b", bg: "var(--surface)" };
+  return (
+    <section style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
+      <b style={{ fontSize: 15 }}>Eksempel: stabil og ustabil sortering på x</b>
+      {row("Input (sortert på x, bare x-verdien skal sorteres)", [a, b, c], "Begge (3, 4) og (3, 2) har x = 3. Blå står først, orange står etter.")}
+      {row("Stabil sortering: like x-verdier beholder rekkefølgen", [c, a, b], "Blå står fortsatt før orange, akkurat som i input. Det er stabilt.")}
+      {row("Ustabil sortering: like x-verdier kan bytte plass", [c, b, a], "Orange står nå før blå. Det er riktig sortert på x, men ikke stabilt.")}
+    </section>
+  );
+}
+
+// Select i pseudokode, slik lysarkene viser den (s. 88–110), og Partition-Around (s. 86).
+export const SELECT_LINES = [
+  "while (r − p + 1) mod 5 ≠ 0",
+  "  for j = p + 1 to r",
+  "    if A[p] > A[j]",
+  "      exchange A[p] with A[j]",
+  "  if i == 1",
+  "    return A[p]",
+  "  p = p + 1",
+  "  i = i − 1",
+  "g = (r − p + 1)/5",
+  "for j = p to p + g − 1",
+  "  sort A[j + (0…4) · g] in place",
+  "x = Select(A, p + 2g, p + 3g − 1, ⌈g/2⌉)",
+  "q = Partition-Around(A, p, r, x)",
+  "k = q − p + 1",
+  "if i == k",
+  "  return A[q]",
+  "elseif i < k",
+  "  return Select(A, p, q − 1, i)",
+  "else return Select(A, q + 1, r, i − k)"
+];
+export const PARTAROUND_LINES = [
+  "i = 1",
+  "while A[i] ≠ x",
+  "  i = i + 1",
+  "exchange A[r] and A[i]",
+  "return PARTITION(A, p, r)"
+];
+
 export const LECTURE4 = {
   no: "4", title: "Rangering i lineær tid (ordinært eksamenspensum)", themes: [
     {
@@ -60,6 +116,9 @@ export const LECTURE4 = {
               <li>For å skille 6 rekkefølger trenger vi minst 3 spørsmål, fordi 2² = 4 er for lite og 2³ = 8 er nok.</li>
               <li>For n tall trenger vi minst lg n! spørsmål. Og lg n! er Θ(n lg n).</li>
             </ul>
+            <h3>Beslutningstreet</h3>
+            <div className="rule">{rt("Et beslutningstre viser alle mulige sekvenser av ja/nei-spørsmål. Hver indre node er én sammenligning, og hver løvnode er én ferdig rekkefølge. Høyden er antall sammenligninger i verste tilfelle. Treet må ha minst $n!$ løvnoder, så høyden er minst $\\lg n!$.")}</div>
+            <SimLowerBound />
             <Eks tittel={"Utregning: nedre grense for verste tilfelle, Ω(n lg n)"}>
             <MSol steps={[
               { h: "Antall spørsmål", goal: "$T_w(n)$.", rows: [
@@ -80,14 +139,9 @@ export const LECTURE4 = {
             <div className="rule"><b>Bryte grensen:</b> bare med ekstra antagelser om input. Vi kan anta at verdiene er heltall i et lite område (Counting-Sort, tema 4), eller at de er uniformt fordelt i [0, 1) (Bucket-Sort, tema 6).</div>
             <h3>Stabilitet</h3>
             <p><b>Stabil</b> betyr at like verdier beholder rekkefølgen de hadde før sorteringen. Det er bare relevant når elementene har mer informasjon enn nøkkelen, for eksempel (x, navn).</p>
-            <table className="tab">
-              <thead><tr><th>Input</th><th>Stabil sortering på x</th><th>Ustabil sortering på x (mulig)</th></tr></thead>
-              <tbody>
-                <tr><td>(3,4), (3,2), (1,5)</td><td>(1,5), (3,4), (3,2)</td><td>(1,5), (3,2), (3,4)</td></tr>
-              </tbody>
-            </table>
-            <p className="small muted">Begge er sortert på x. Forskjellen er at de to elementene med x = 3 bytter plass i den ustabile utgaven.</p>
-            <ExamSection ids={["e24d-10", "o4-6", "o4-4"]} />
+            <StabilFig />
+            <p className="small muted">Stabilitet er ikke en egenskap ved selve sorteringen av tall, men ved om like nøkler bevarer rekkefølgen. Radix-Sort trenger stabilitet i hvert siffer.</p>
+            <ExamSection ids={["e24d-10"]} />
           </div>
         );
       }
@@ -99,6 +153,13 @@ export const LECTURE4 = {
             <div className="rule"><b>Median:</b> det midterste tallet når tallene er sortert. For 5 tall er medianen det tredje.</div>
             <div className="rule"><b>Det i-te minste</b> er tallet som ville stått på plass i i hvis tabellen var sortert. Det 1. minste er det minste tallet, og det n-te minste er det største.</div>
             <div className="rule"><b>Forventet</b> betyr gjennomsnittet over de tilfeldige valgene algoritmen gjør, uansett input. Det er ikke et gjennomsnitt over input, slik som i average-case.</div>
+            <h3>Hvordan finner vi det i-te minste?</h3>
+            <ol className="plain">
+              <li>{rt("Velg en tilfeldig pivot, og partisjoner rundt den, som i Quicksort. Pivot står nå på sin endelige plass $q$.")}</li>
+              <li>{rt("Pivot er det $k$-te minste i området, der $k = q - p + 1$. Det er pivots rang.")}</li>
+              <li>{rt("Er $i = k$, er pivot svaret. Er $i < k$, ligger svaret til venstre: søk i $A[p \\ldots q - 1]$ etter det $i$-te. Er $i > k$, ligger svaret til høyre: søk i $A[q + 1 \\ldots r]$ etter det $(i - k)$-te, fordi vi allerede har sett $k$ mindre elementer.")}</li>
+            </ol>
+            <div className="rule"><b>Hvorfor er det raskere enn å sortere?</b> {rt("Vi går bare inn i én side, ikke begge. Hver runde koster $\\Theta(n)$, og området halveres i forventning.")}</div>
             <SimRandSelect />
             <h3>Kjøretid</h3>
             <Eks tittel={"Utregning: forventet kjøretid for Randomized-Select, T(n) = T(n/2) + n"}>
@@ -117,6 +178,7 @@ export const LECTURE4 = {
             </Eks>
             <p>Hver runde partisjonerer vi hele det området vi ser på, og det koster n. Deretter går vi bare inn i den ene siden. I forventning blir området omtrent halvert, så kostnadene blir n + n/2 + n/4 + … ≤ 2n. Det er Θ(n) i forventning.</p>
             <div className="warn"><b>Verste tilfelle:</b> hvis pivot alltid havner ytterst, blir området bare én mindre hver gang. Da er det n + (n − 1) + … = Θ(n²).</div>
+            <ExamSection ids={["e22d-15", "e23d-8"]} />
           </div>
         );
       }
@@ -131,6 +193,9 @@ export const LECTURE4 = {
               <li>Partisjoner rundt denne pivoten. Den gir en fast andel av elementene på hver side.</li>
               <li>Gå inn i den siden som inneholder svaret, som i Randomized-Select.</li>
             </ol>
+            <PseudoBlock title="Select(A, p, r, i)" lines={SELECT_LINES} />
+            <PseudoBlock title="Partition-Around(A, p, r, x)" lines={PARTAROUND_LINES} />
+            <div className="small muted">{rt("Læreboka bruker den øvre medianen av gruppemedianene her, ikke den nedre. Det er ikke viktig for resultatet, bare for hvilket tall som blir pivot.")}</div>
             <Eks tittel={"Eksempel: median av medianer på 15 tall"}>
             <SelectFig />
             </Eks>
@@ -138,7 +203,6 @@ export const LECTURE4 = {
             <p>Rekurrensen blir T(n) ≤ T(n/5) + T(7n/10) + O(n): T(n/5) for å finne medianen av medianene, T(7n/10) for den siden vi går videre i, og O(n) for å dele opp i grupper og partisjonere. Den gir O(n) i verste tilfelle.</p>
             <div className="rule"><b>Pensum (D7):</b> Select kan også brukes til å finne de k minste elementene i O(n). Finn det k-te minste, og partisjoner rundt det. Alle tall mindre enn det er de k minste.</div>
             <div className="warn"><b>Merk:</b> Select er ikke pensum i detalj. Det holder å vite at den finner det i-te minste i lineær tid, og hvorfor den er bedre enn Randomized-Select i verste tilfelle.</div>
-            <ExamSection ids={["o4-18"]} />
           </div>
         );
       }
@@ -147,15 +211,27 @@ export const LECTURE4 = {
       id: 4, title: "Tellesortering (Counting-Sort)", C: function T4t4() {
         return (
           <div>
+            <div className="rule"><b>Hvorfor kan den være raskere enn Ω(n lg n)?</b> {rt("Den sammenligner aldri to tall. Den bruker i stedet at verdiene er heltall i et kjent, lite område $0 \\ldots k$. Da kan den telle, i stedet for å sammenligne. Forutsetningen er det som gjør jobben.")}</div>
             <div className="rule"><b>Begreper:</b> A er input. B er output, der vi legger resultatet. C er en hjelpetabell som teller. k er den største verdien i A, så tallene ligger i området 0 til k.</div>
             <div className="rule"><b>Tre steg:</b> 1) Tell hvor mange som finnes av hver verdi. 2) Legg sammen tallene i C, slik at C[i] blir antall tall som er mindre enn eller lik i. Da vet vi hvor hver verdi skal ligge. 3) Gå baklengs gjennom A og plasser hvert tall i B.</div>
+            <h3>Tabellene og variablene</h3>
+            <table className="tab">
+              <thead><tr><th>Navn</th><th>Betyr</th></tr></thead>
+              <tbody>
+                <tr><td>{rt("$A$")}</td><td>{rt("input: tallene vi skal sortere, med $n$ plasser.")}</td></tr>
+                <tr><td>{rt("$k$")}</td><td>{rt("største mulige verdi. Verdiene i A er heltall fra 0 til $k$.")}</td></tr>
+                <tr><td>{rt("$C$")}</td><td>{rt("telleren. $C[v]$ er først antall tall lik $v$, og etter steg 2 er $C[v]$ antall tall $\\le v$, altså siste plass for $v$ i $B$.")}</td></tr>
+                <tr><td>{rt("$B$")}</td><td>{rt("output: den sorterte tabellen, fylt inn baklengs fra $A$.")}</td></tr>
+                <tr><td>{rt("$i$, $j$")}</td><td>{rt("løkkevariabler. $i$ går over verdiene i $C$, og $j$ over posisjonene i $A$.")}</td></tr>
+              </tbody>
+            </table>
             <SimCounting />
             <h3>Kjøretid</h3>
             <Eks tittel={"Utregning: kjøretid for Counting-Sort, linje for linje"}>
-            <RuntimeDerivation title="Counting-Sort" code={[["1", "lag tabellene B og C"], ["2", "for i = 0 to k: C[i] = 0"], ["3", "for j = 1 to n: C[A[j]] = C[A[j]] + 1"], ["4", "for i = 1 to k: C[i] = C[i] + C[i − 1]"], ["5", "for j = n downto 1: plasser A[j] i B"]]} cols={["Antall ganger"]} lineColors={{ "1": "green", "2": "blue", "3": "purple", "4": "teal", "5": "orange" }} rows={[{ line: "2", code: "C[i] = 0", counts: ["$k + 1$"], why: "C har k + 1 plasser" }, { line: "3", code: "C[A[j]] = C[A[j]] + 1", counts: ["$n$"], why: "én gang per tall i A" }, { line: "4", code: "C[i] = C[i] + C[i − 1]", counts: ["$k$"], why: "én gang per verdi" }, { line: "5", code: "plasser A[j] i B", counts: ["$n$"], why: "én gang per tall i A" }]} sums={["[[blue:$(k + 1)$]] + [[purple:$n$]] + [[teal:$k$]] + [[orange:$n$]] = [[green:$2n + 2k + 1$]] = [[green:$\\Theta(n + k)$]]"]} result="$\Theta(n + k)$. Når $k$ er en konstant, er det $\Theta(n)$. Når $k$ er mye større enn $n$, er det $\Theta(k)$." />
+            <RuntimeDerivation title="Counting-Sort" code={[["1", "new: B[1 : n], C[0 : k]"], ["2", "for i = 0 to k"], ["3", "  C[i] = 0"], ["4", "for j = 1 to n"], ["5", "  C[A[j]] = C[A[j]] + 1"], ["6", "for i = 1 to k"], ["7", "  C[i] = C[i] + C[i − 1]"], ["8", "for j = n downto 1"], ["9", "  B[C[A[j]]] = A[j]"], ["10", "  C[A[j]] = C[A[j]] − 1"]]} cols={["Antall ganger"]} lineColors={{ "3": "blue", "5": "purple", "7": "teal", "9": "orange", "10": "pink" }} rows={[{ line: "3", code: "C[i] = 0", counts: ["$k + 1$"], why: "én gang for hver verdi 0…k" }, { line: "5", code: "C[A[j]] = C[A[j]] + 1", counts: ["$n$"], why: "én gang per tall i A" }, { line: "7", code: "C[i] = C[i] + C[i − 1]", counts: ["$k$"], why: "én gang for hver verdi 1…k" }, { line: "9", code: "B[C[A[j]]] = A[j]", counts: ["$n$"], why: "én gang per tall i A" }, { line: "10", code: "C[A[j]] = C[A[j]] − 1", counts: ["$n$"], why: "én gang per tall i A" }]} sums={["[[blue:$(k + 1)$]] + [[purple:$n$]] + [[teal:$k$]] + [[orange:$n$]] + [[pink:$n$]] = [[green:$3n + 2k + 1$]] = [[green:$\\Theta(n + k)$]]"]} result="$\\Theta(n + k)$. Når $k$ er en konstant, er det $\\Theta(n)$. Når $k$ er mye større enn $n$, er det $\\Theta(k)$." />
             </Eks>
             <div className="rule"><b>Stabilitet:</b> vi går baklengs gjennom A i siste steg. Da havner den siste av to like verdier sist i B, og rekkefølgen bevares.</div>
-            <ExamSection ids={["e25d-3", "o4-8", "o4-10"]} />
+            <ExamSection ids={["e25d-3"]} />
           </div>
         );
       }
@@ -164,6 +240,7 @@ export const LECTURE4 = {
       id: 5, title: "Radikssortering (Radix-Sort)", C: function T4t5() {
         return (
           <div>
+            <div className="rule"><b>Hvorfor kan den være raskere?</b> {rt("Den sorterer hvert siffer med en stabil sortering, og bruker ikke sammenligninger mellom hele tallene. Forutsetningen er at tallene kan skrives med $d$ siffer, der hvert siffer har $k$ mulige verdier.")}</div>
             <SimRadix />
             <div className="rule"><b>Siffer:</b> ett av sifrene i tallet, for eksempel enerne, tierne eller hundrene. Radix-Sort sorterer først på enerne, så tierne, og så hundrene. <b>d</b> er antall siffer i tallene, og <b>k</b> er antall mulige verdier for hvert siffer (for desimaltall er k = 10).</div>
             <h3>Hvorfor stabil?</h3>
@@ -171,9 +248,9 @@ export const LECTURE4 = {
             <div className="warn"><b>Feil:</b> å starte med det mest signifikante sifferet. Og å bruke en ustabil subrutine. Begge gir feil svar.</div>
             <h3>Kjøretid</h3>
             <Eks tittel={"Utregning: kjøretid for Radix-Sort, linje for linje"}>
-            <RuntimeDerivation title="Radix-Sort" code={[["1", "for i = 1 to d"], ["2", "  stabil sortering av A på siffer i"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple" }} rows={[{ line: "1", code: "for i = 1 to d", counts: ["$d$"], why: "én runde per siffer" }, { line: "2", code: "stabil sortering på siffer i", counts: ["$d \\cdot \\Theta(n + k)$"], why: "hver sortering koster Θ(n + k), som Counting-Sort" }]} sums={["[[blue:$d$]] · [[purple:$\\Theta(n + k)$]] = [[green:$\\Theta(d(n + k))$]]"]} result="$\Theta(d(n + k))$. Når $d$ og $k$ er konstanter, er det $\Theta(n)$." />
+            <RuntimeDerivation title="Radix-Sort" code={[["1", "for i = 1 to d"], ["2", "  sort* A[1 : n] by digit i"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple" }} rows={[{ line: "1", code: "for i = 1 to d", counts: ["$d$"], why: "én runde per siffer" }, { line: "2", code: "sort* A[1 : n] by digit i", counts: ["$d \\cdot \\Theta(n + k)$"], why: "hver sortering koster Θ(n + k), som Counting-Sort" }]} sums={["[[blue:$d$]] · [[purple:$\\Theta(n + k)$]] = [[green:$\\Theta(d(n + k))$]]"]} result="$\\Theta(d(n + k))$. Når $d$ og $k$ er konstanter, er det $\\Theta(n)$. * Stabil sortering er påkrevd." />
             </Eks>
-            <ExamSection ids={["e26a-7", "o4-3"]} />
+            <ExamSection ids={["e26a-7"]} />
           </div>
         );
       }
@@ -188,24 +265,37 @@ export const LECTURE4 = {
             <SimBucket />
             <h3>Kjøretid</h3>
             <Eks tittel={"Utregning: kjøretid for Bucket-Sort, linje for linje"}>
-            <RuntimeDerivation title="Bucket-Sort" code={[["1", "for i = 0 to n − 1: B[i] = tom liste"], ["2", "for hver x i A: legg x i B[⌊n·x⌋]"], ["3", "sorter hver bøtte (Insertion-Sort)"], ["4", "les ut bøttene i rekkefølge"]]} cols={["Forventet antall"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange" }} rows={[{ line: "1", code: "lag n tomme bøtter", counts: ["n"], why: "én bøtte per tall" }, { line: "2", code: "legg hvert x i riktig bøtte", counts: ["n"], why: "én gang per tall" }, { line: "3", code: "sorter hver bøtte", counts: ["$\\Theta(n)$ totalt"], why: "hver bøtte har i forventning $O(1)$ tall, så $n$ bøtter gir $\\Theta(n)$" }, { line: "4", code: "les ut bøttene", counts: ["n"], why: "én gang per tall" }]} sums={["Forventet: [[blue:$n$]] + [[purple:$n$]] + [[teal:$\\Theta(n)$]] + [[orange:$n$]] = [[green:$\\Theta(n)$]]", "Verste tilfelle: alle tallene i én bøtte, og Insertion-Sort bruker $\\Theta(n^2)$."]} result="$\Theta(n)$ i forventning, forutsatt jevn fordeling. Det er antagelsen om jevn fordeling som gir lineær tid." />
+            <RuntimeDerivation title="Bucket-Sort" code={[["1", "new: B[0 : n − 1]"], ["2", "for i = 0 to n − 1"], ["3", "  make B[i] an empty list"], ["4", "for i = 1 to n"], ["5", "  add A[i] to B[⌊n · A[i]⌋]"], ["6", "for i = 0 to n − 1"], ["7", "  sort list B[i]"], ["8", "concatenate B[0] … B[n − 1]"], ["9", "return the resulting list"]]} cols={["Forventet antall"]} lineColors={{ "3": "blue", "5": "purple", "7": "teal", "8": "orange" }} rows={[{ line: "3", code: "lag n tomme bøtter", counts: ["$n$"], why: "én bøtte per tall" }, { line: "5", code: "legg hvert A[i] i riktig bøtte", counts: ["$n$"], why: "én gang per tall" }, { line: "7", code: "sorter hver bøtte", counts: ["$\\Theta(n)$ totalt"], why: "hver bøtte har i forventning $O(1)$ tall, så $n$ bøtter gir $\\Theta(n)$" }, { line: "8", code: "les ut bøttene", counts: ["$n$"], why: "én gang per tall" }]} sums={["Forventet: [[blue:$n$]] + [[purple:$n$]] + [[teal:$\\Theta(n)$]] + [[orange:$n$]] = [[green:$\\Theta(n)$]]", "Verste tilfelle: alle tallene i én bøtte, og Insertion-Sort bruker $\\Theta(n^2)$."]} result="$\\Theta(n)$ i forventning, forutsatt jevn fordeling. Det er antagelsen om jevn fordeling som gir lineær tid." />
             </Eks>
             <div className="rule"><b>Forventet</b> her betyr gjennomsnitt over tilfeldige input (average-case), ikke tilfeldige valg i algoritmen.</div>
             <div className="rule"><b>Stabil:</b> Bucket-Sort er stabil når subrutinen er stabil, som Insertion-Sort.</div>
             <div className="rule"><b>Huskeregel:</b> Bucket-Sort er rask når fordelingen er jevn.</div>
-            <ExamSection ids={["e24d-2", "o4-13"]} />
+            <ExamSection ids={["e24d-2"]} />
           </div>
         );
       }
     },
     {
-      id: 7, title: "Eksamensrepetisjon", C: function T4t7() {
+      id: 7, title: "Øving 4", C: function T4t8Oving() {
+        return (
+          <div>
+            <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene er fra øving 4 og hører til forelesning 4. Du øver på stabilitet, sorteringsgrensen med beslutningstrær, Counting-, Radix- og Bucket-Sort, og Select. Løsningene følger løsningsforslaget lf-04.")}</div>
+            <div className="rule"><b>Slik jobber du:</b> {rt("Prøv først uten å se på svaret. Velg svaret, og les løsningen etterpå.")}</div>
+            <div className="warn"><b>Utelatt fra denne siden:</b> {rt("Kodeoppgavene 11, 17 og 19 (Python). Oppgave 21–23 handler om maks-heap og CLRS-oppgaver uten løsning. Maks-heap hører til forelesning 5.")}</div>
+            <ExamSection title="Øvingsoppgaver til forelesning 4" ids={["o4-2", "o4-3", "o4-4", "o4-5", "o4-6", "o4-7", "o4-8", "o4-9", "o4-10", "o4-12", "o4-13", "o4-14", "o4-15", "o4-16", "o4-18", "o4-20"]} />
+          </div>
+        );
+      }
+    },
+    {
+      id: 8, title: "Eksamensrepetisjon", C: function T4t7() {
         const T = s => <TeX s={s} />;
         const Kort = ({ c, children }) => <div style={{ border: "2px solid " + c, borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}>{children}</div>;
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <h3>Begrepene</h3>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 8 }}>
+              <Kort c="#2563eb"><b style={{ color: "#2563eb" }}>Beslutningstre</b><div className="small">{rt("Ja/nei-spørsmål som deler mulige rekkefølger. Høyden er minst $\\lg n!$.")}</div></Kort>
               <Kort c="#7c3aed"><b style={{ color: "#7c3aed" }}>Stabil</b><div className="small">Like verdier beholder rekkefølgen fra input.</div></Kort>
               <Kort c="#2563eb"><b style={{ color: "#2563eb" }}>Sammenligning</b><div className="small">{rt("Ja/nei-spørsmål: er $a \\le b$? Sorteringsgrensen gjelder bare for disse.")}</div></Kort>
               <Kort c="#0d9488"><b style={{ color: "#0d9488" }}>Pivot</b><div className="small">Tallet vi deler rundt. Står på sin endelige plass.</div></Kort>
