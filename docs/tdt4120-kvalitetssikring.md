@@ -364,9 +364,8 @@ Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_k
 
 **Eksamenskort som er kontrollert:**
 - `e22d-8` og `e22d-11` er kontrollert mot `lf` for 2022 des (`2022.des.tdt4120.losn.no.pdf`).
-- `e23a-13` er kontrollert ved å kjøre Heapsort-iterasjonen for hånd, med resultat ⟨8, 7, 5, 6, 1, 3, 2, 4, 9⟩, som kortet.
-- `e23d-1e`, `e24d-4`, `e24d-5`, `e25d-1` og `e26a-15` er kontrollert ved å løse oppgavene for hånd. De er ikke sammenlignet med løsningsforslagene for 2023 aug, 2023 des, 2024 des, 2025 des og 2026 aug.
-  Det gjenstår derfor.
+- `e23a-13` er kontrollert mot `2023.aug` og ved å kjøre Heapsort-iterasjonen for hånd. Svaret er ⟨8, 7, 5, 6, 1, 3, 2, 4, 9⟩, som kortet.
+- `e23d-1e` er kontrollert mot `2023.des`, `e24d-4` og `e24d-5` mot `2024.des`, `e25d-1` mot `2025.des`, og `e26a-15` mot `2026.aug`. Alle er i samsvar med løsningsforslagene.
 
 **Utelatt med begrunnelse:**
 - Rød-svarte trær, AVL-trær og Tree-Delete er bare nevnt. Pensum sier at Transplant og Tree-Delete ikke krever grundig forståelse.
@@ -376,5 +375,53 @@ Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_k
 - Figurene for trebegreper, BST og heap bruker den delte `AlgoBoard`, som har minimumsbredde 560 px.
   På 375 px scroller figuren horisontalt inne i boksen. Dokumentet har ingen horisontal sidescrolling. Figuren er ikke bygget om, fordi den er delt med andre forelesninger.
 - Konsollen viste ved første innlasting React-advarsler om dupliserte nøkler. De kommer ikke når man bytter mellom sidene. Kilden er ikke funnet.
-- Eksamenskortene `e23d-1e`, `e24d-4`, `e24d-5`, `e25d-1` og `e26a-15` må sjekkes mot løsningsforslagene.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
+
+## Status: forelesning 6 (dynamisk programmering)
+
+Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarkene `forelesn06_kort` (270 PDF-sider), øving 6 med
+`lf-06` og INGInious-oppgavene, og eksamener 2022 des.–2026 aug. (kortene i forelesningen).
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| F1 Delinstansgraf | Tema 1 | Lysark 8–19: ingen sykler, grunntilfelle |
+| F2 Dynamisk programmering som designmetode | Tema 1 og 2 | Fremgangsmåte i fem trinn |
+| F3 Memoisering (top-down) | Tema 2: FUNC′, DYNAMIC-PROGRAMMING′ | Lysark 337–351 |
+| F4 Iterasjon (bottom-up) | Tema 2: BOTTOM-UP, BOTTOM-UP-CUT-ROD, KNAPSACK′ | Lysark 352–364, 299–306, 636–644 |
+| F5 Rekonstruksjon fra lagrede valg | Tema 3 (s-tabell, utvidelse), tema 4 (PRINT-LCS), tema 5 (K[i,j]) | s-tabellen er ikke på lysarkene |
+| F6 Optimal delstruktur | Tema 1 og 3 (induksjon), lengste vei som eksempel | Lysark 20–31 |
+| F7 Overlappende delinstanser | Tema 1 og 2: rekursjonstre for Cut-Rod(4) | Lysark 328–333 |
+| F8 Stavkapping og LCS | Tema 3 og 4, med simuleringer | Lysark 33–69 og 370–436 |
+| F9 0-1 ryggsekk | Tema 5, med KNAPSACK og KNAPSACK′ | Appendiks E finnes ikke i den lokale pensumfilen |
+| Z1–Z6 for algoritmer | Problem, tilleggskrav, trinnvis utførelse, korrekthet, sammenligning og kjøretid i tema 1–5 | Sammenligningen med brute force er i tema 2 |
+| Z7–Z8 for datastrukturer | Ikke relevant: DP har ingen egen datastruktur utover tabellen | Tabellen er beskrevet i tema 2–5 |
+| Z9–Z10 for problemer | Input og output er skrevet ut i tema 3 og 5 | |
+
+**Pseudokode kontrollert mot lysarkene (trykte sidetall):**
+- CUT-ROD 52–57, BOTTOM-UP-CUT-ROD 299–306, FUNC′ 344–347, DYNAMIC-PROGRAMMING og DYNAMIC-PROGRAMMING′ 348–351, BOTTOM-UP 356–364.
+- LCS-LENGTH 420–436, PRINT-LCS 548–556, KNAPSACK 618–625, KNAPSACK′ 636–644.
+- Simuleringene `SimRodBottomUp`, `SimLCSLength`, `SimPrintLCS` og `SimKnapsackBU` bruker de samme linjene som pseudokoden.
+  Eksemplene er fra lysarkene der de finnes: stavkapping med p = 1, 5, 8, 9, 10, 17, 17, 20, LCS med klapper og takpapp, og ryggsekk med w = 1, 2, 1, 3, 1, 2 og v = 6, 5, 2, 1, 3, 4 (W = 5, K = 16).
+- Algoritmebanken bruker de samme arrayene (`BU_CODE`, `LCS_CODE_S`, `KN_CODE_S`) og simuleringene.
+
+**Endringer i denne gjennomgangen:**
+- Ny `lec6-slide-sim.tsx` med de fire simuleringene etter lysarkene. Gamle `lec6-kompakte-dp.tsx` er fjernet, og de gamle CLRS-simuleringene er tatt ut av `lec6-dp-simuleringer.tsx`.
+- Lysarkets pseudokode er lagt inn for alle algoritmene. Mynt-eksemplet og den ubegrensede ryggsekken er tatt ut, fordi de ikke er pensum.
+- Temaene er: 1 Dekomponering, 2 Rekursjon, memoisering og bottom-up, 3 Stavkapping, 4 LCS, 5 0-1 ryggsekk, 6 Andre DP-problemer, 7 Øving 6, 8 Eksamensrepetisjon.
+- 14 øvingskort i `OVING_KORT_FOR_F6` (eksamen/lec6-eksamenskort.tsx): oppgave 2, 3, 4, 5, 6, 8, 10, 11, 12, 13, 14, 17, 18 og 19.
+- Eksamenskortene er kontrollert mot løsningsforslagene: `e22d-3`, `e23a-15`, `e23a-16`, `e23a-19`, `e24d-20`, `e25d-5`, `e25d-19`, `e25a-12`, `e26a-10`, `e26a-18`, `e22d-19` og `e23d-9`.
+  Alle er i samsvar. Fasiten for `e25d-19` gir ingen kjøretid, så kortet markerer kjøretiden som egen analyse.
+- `e25a-12` er flyttet fra tema 6 til tema 3, fordi det er stavkapping med maksimin.
+
+**Utelatt med begrunnelse:**
+- Øving 6, oppgave 1 (refleksjon). Oppgave 7, 15, 16, 23 (kode som krever innlevering). Oppgave 9, 20, 21, 22, 24 er beskrevet i tekst, men har ikke eget kort. Oppgave 9 og 22 er i lf-06, men ikke kortet her.
+- Appendiks E (ryggsekk-NP-hardhet og reduksjon) finnes ikke i den lokale pensumfilen. Det er ikke verifisert mot pensumheftet.
+- Tidligere eksamenssett er ikke gjennomgått samlet. Det gjøres etter forelesning 14.
+
+**Åpne punkter i forelesning 6:**
+- Pensum F9 nevner appendiks E. Det er ikke lest. Den delen av lysarkene som tar for seg NP-hardhet (lysark 739–740) er bare nevnt, ikke gjennomgått.
+- Simuleringen for PRINT-LCS og den lange LCS-tabellen bruker mange steg. Ytelsen er ikke målt på mobil.
+- Øving 6, oppgave 9 og 20–22 har ikke eget kort.
+- Ingen ytterligere React-advarsler er undersøkt, jf. instruksjonen.
+- Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
+
