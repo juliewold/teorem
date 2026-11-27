@@ -39,13 +39,36 @@ en bilde av siden. Lag bilder med `scripts/tdt4120/pdfdump.swift` (se nedenfor),
 
 - Kort i `eksamen/` har `lecture: N`. Kontroller hvert kort mot løsningsforslaget (`losn.no.pdf` eller `lf-NN.pdf`).
 - Oppgaveteksten skal være fullstendig, med figurer. Løsningen skal vise alle steg.
-- Kort med rekurrenser (e23d-3a, e24a-14, e25d-14) er skjult i forelesning 1. De hører til forelesning 3.
+- Rekurrenskortene e23d-3a, e24a-14 og e25d-14 ligger i `eksamen/rekurrenser-til-forelesning-3.tsx` (`REKURRENS_KORT_FOR_F3`).
+  De er ikke i eksamensbanken før de flyttes til forelesning 3, og de må ikke slettes.
+- Kodeoppgaver i øvinger (for eksempel Python-implementasjoner) legges bare inn hvis de lærer noe pensum og eksamen krever.
+  Bevisoppgaver og oppgaver som bare trener kjente metoder, legges inn som tekst i øvingstemaet.
 
 ## Kodeplassering
 
 - Forelesningen: `forelesning-NN/lecN*.tsx`. Temaene er `TemaN`-funksjoner, og `LECTURE1_THEMES` er listen.
 - Filene har fortsatt `// @ts-nocheck`. Fjern det når en fil typesettes.
 - Ikke endre navigasjon eller design. Ikke legg til nye avhengigheter.
+
+## Fast struktur for alle forelesninger (1–14)
+
+Hver forelesning har disse sidene, i denne rekkefølgen:
+
+1. **Oversikt** (`oversikt.tsx`, `LEC_OVERVIEW`): hva forelesningen handler om, og begrepene.
+2. **Temasider**: korte forklaringer, figurer, simuleringer og pseudokode. Hvert tema har eksamensoppgaver under (`ExamSection`).
+3. **Øving**: egen side med øvingsoppgavene som kort og løsningsforslag. Øvingen står ikke i stedet for repetisjonen.
+4. **Eksamensrepetisjon**: siste side. Den samler begreper, formler, kjøretider, huskeregler og vanlige feil.
+   Den gjentar bevisst innhold fra temaene, for å kunne repetere hele forelesningen raskt før eksamen.
+
+Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie. Å forenkle innhold betyr ikke å fjerne sider.
+
+## Fremdrift
+
+- **2026-11-27:** Forelesning 1 er kvalitetssikret (commits `e59d46b`, `d7405ea`, `7b2c423`).
+- **2026-11-28:** Eksamensrepetisjonen er gjenopprettet som siste side i forelesning 1, med begreper, formler, kjøretider, huskeregler
+  og vanlige feil. Øving 1 er en egen side før den. Rekurrenskortene er flyttet til `eksamen/rekurrenser-til-forelesning-3.tsx`,
+  som skal inn i forelesning 3 når den gjennomgås. Øving 1 spørsmål 8 og 11 (kodeoppgaver) er ikke lagt inn: de lærer ikke pensum
+  som eksamen krever. Spørsmål 10 (Dual-Sort-beviset) er med i øvingssiden.
 
 ## Status: forelesning 1
 
@@ -67,7 +90,7 @@ Eksamenskort 2022–2026 og alle Øving 1-kort er kontrollert mot løsningsforsl
 | Pensum Ch 1, 2.1–2.2, 3.1–3.2, 25 (intro) | Tema 1 og 4, matchingeksempel | |
 
 **Åpne punkter i forelesning 1:**
-- Øving 1 spørsmål 8 (Insertion-Sort i Python) og spørsmål 11 (max_permutations) er kodeoppgaver. De er ikke lagt inn.
+- Øving 1 spørsmål 8 (Insertion-Sort i Python) og spørsmål 11 (max_permutations) er ikke lagt inn, av grunnene over.
 - Figurer i slidene som er animasjoner (sortering av kort, matching) er ikke gjennomgått bilde for bilde.
 - Simuleringen for Insertion-Sort har 26 steg for `[3, 1, 4, 2]`. Den er ikke kortet ned.
-- Eksamenskort som hører til forelesning 3 (e23d-3a, e24a-14, e25d-14) ligger skjult i forelesning 1.
+- Rekurrenskortene (e23d-3a, e24a-14, e25d-14) venter i `eksamen/rekurrenser-til-forelesning-3.tsx` til forelesning 3 gjennomgås.
