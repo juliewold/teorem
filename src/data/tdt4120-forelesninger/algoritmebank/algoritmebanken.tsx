@@ -46,17 +46,9 @@ export const TREE_MIN_CODE = [
   { n: 10, t: "  x = y; y = y.p", m: "" },
   { n: 11, t: "return y", m: "Forelderen vi kom fra venstre til." }
 ];
+// Adresseformelen fra forelesningsslidene: a er startadressen, b er antall byte per element, s er startindeksen.
 export const ADDR_CODE = [
-  { n: 1, t: "ADDRESS(A, i)", m: "Adressen til A[i] i minnet." },
-  { n: 2, t: "adr = start + (i − 1) · størrelse", m: "Alle elementene ligger like langt fra hverandre, så adressen regnes ut direkte." },
-  { n: 3, t: "return adr", m: "Oppslag er O(1), uansett hvor i tabellen vi er." }
-];
-export const PERFECT_CODE = [
-  { n: 1, t: "PERFECT-HASH(K)", m: "K er et fast sett med n nøkler." },
-  { n: 2, t: "hash alle nøklene inn i n bøtter", m: "Første nivå." },
-  { n: 3, t: "for hver bøtte i med nᵢ nøkler", m: "Andre nivå, én tabell per bøtte." },
-  { n: 4, t: "  velg hᵢ tilfeldig til ingen kollisjoner", m: "Med nᵢ² plasser er kollisjon mindre enn 1/2, så vi prøver på nytt." },
-  { n: 5, t: "  lag en tabell Tᵢ med nᵢ² plasser", m: "Søk er to oppslag, begge O(1)." }
+  { n: 1, t: "adresse(A[i]) = a + b(i − s)", m: "Alle elementene ligger like langt fra hverandre, så adressen regnes ut direkte. Oppslag er O(1), uansett hvor i tabellen vi er." }
 ];
 export const TOPO_CODE = [
   { n: 1, t: "TOPOLOGICAL-SORT(G)", m: "Ordne nodene i en rettet asyklisk graf." },
@@ -338,7 +330,7 @@ export const ALG_BANK = [
       runtime: "Verste tilfelle Θ(n), når alle nøkler havner i samme bøtte. Forventet O(1 + α) med α = n/m under antakelsen om uniform hashing.",
       correctness: "Hver nøkkel ligger i bøtta h(k). Søk må bare gå gjennom kjeden i den bøtta. Derfor finner vi nøkkelen hvis den er satt inn.",
       props: ["Kollisjon: to nøkler med samme hashverdi", "Hashfunksjonen må være deterministisk"] },
-    { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1).", pseudo: PERFECT_CODE, simRef: () => SimPerfect },
+    { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1). Pensum har ingen pseudokode for den, så forklaringen står i forelesningen.", simRef: () => SimPerfect },
     { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDyn, pseudo: DY_CODE,
       runtime: "Enkel innsetting O(1). Innsetting som dobler tabellen koster O(n). Amortisert O(1) per innsetting.",
       correctness: "Etter hver innsetting inneholder tabellen de innsatte elementene, og størrelsen er alltid minst antall elementer. Kopieringene er telt med i kostnaden.",
