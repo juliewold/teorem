@@ -485,26 +485,81 @@ export function T10({ P = true } = {}) {
   );
 }
 
-// ---------- Tema 11: Eksamensrepetisjon ----------
+// ---------- Eksamensrepetisjon: hele forelesningen på én side ----------
+// Repetisjonssiden. Den gjentar bevisst innhold fra temaene over, slik at alt er samlet før eksamen.
 export function T11({ P = true } = {}) {
   return (
     <div>
-      <Why>Her er det viktigste fra forelesningen, på ett sted.</Why>
+      <Why>Hele forelesning 1 på én side. Gå tilbake til temaene for forklaringene.</Why>
+
+      <h3>Begreper</h3>
+      <table className="tab">
+        <thead><tr><th>Begrep</th><th>Betydning</th></tr></thead>
+        <tbody>
+          <tr><td><b className="c-blue">Algoritme</b></td><td>Oppskrift som gir riktig svar for alt input</td></tr>
+          <tr><td><b className="c-teal">Problem, instans, n</b></td><td>Problemet er oppgaven. Instansen er ett konkret input. n er størrelsen på input.</td></tr>
+          <tr><td><b className="c-purple">{rt("$O$, $\\Omega$, $\\Theta$")}</b></td><td>Øvre, nedre og stram grense. Θ krever at både øvre og nedre grense gjelder.</td></tr>
+          <tr><td><b className="c-pink">{rt("$o$, $\\omega$")}</b></td><td>Streng grense: må gjelde for alle {rt("$c > 0$")}</td></tr>
+          <tr><td><b className="c-green">Beste / verste / gjennomsnitt</b></td><td>Typer input av samme størrelse. Verste tilfelle brukes vanligvis.</td></tr>
+          <tr><td><b className="c-orange">Løkkeinvariant</b></td><td>Påstand som er sann før hver runde. Tre steg: start, vedlikehold, slutt.</td></tr>
+          <tr><td><b className="c-amber">Induksjon</b></td><td>Grunntilfelle {rt("$P(0)$")}, og induksjonssteg: anta {rt("$P(n-1)$")}, vis {rt("$P(n)$")}.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Formler og kjøretider</h3>
+      <table className="tab">
+        <thead><tr><th>Insertion-Sort</th><th>Antall flytt</th><th>Kjøretid</th></tr></thead>
+        <tbody>
+          <tr><td className="c-green">Beste (sortert)</td><td>0</td><td className="c-green">{rt("$\\Theta(n)$, $T(n) = 5n - 4$")}</td></tr>
+          <tr><td className="c-red">Verste (snudd)</td><td>{rt("$\\frac{n(n-1)}{2}$")}</td><td className="c-red">{rt("$\\Theta(n^2)$, $T(n) = \\frac{3n^2 + 7n - 8}{2}$")}</td></tr>
+          <tr><td className="c-purple">Gjennomsnitt</td><td>{rt("$\\frac{n(n-1)}{4}$")}</td><td className="c-purple">{rt("$\\Theta(n^2)$")}</td></tr>
+        </tbody>
+      </table>
+      <p className="small muted">Ω og O for alle tre tilfellene: beste Ω(n) og O(n). Verste og gjennomsnitt Ω(n²) og O(n²). Input ukjent: Ω(n) og O(n²).</p>
+
+      <h3>Vekst og regler</h3>
+      <div className="warn">{rt("$1 \\ll \\lg n \\ll n \\ll n \\lg n \\ll n^2 \\ll n^3 \\ll 2^n \\ll n!$")}</div>
+      <table className="tab">
+        <thead><tr><th>Uttrykk</th><th>Forenklet</th></tr></thead>
+        <tbody>
+          <tr><td>{rt("$2n + 5$")}</td><td>{rt("$\\Theta(n)$")}</td></tr>
+          <tr><td>{rt("$n^2 + n \\lg n$")}</td><td>{rt("$\\Theta(n^2)$")}</td></tr>
+          <tr><td>{rt("$n^k + n^{k-1}$")}</td><td>{rt("$\\Theta(n^k)$")}</td></tr>
+          <tr><td>{rt("$2^n + n^k$")}</td><td>{rt("$\\Theta(2^n)$")}</td></tr>
+          <tr><td>{rt("$n^2 + O(n)$")}</td><td>{rt("$O(n^2)$")}</td></tr>
+        </tbody>
+      </table>
+      <table className="tab">
+        <thead><tr><th>Summe</th><th>Verdi</th></tr></thead>
+        <tbody>
+          <tr><td>{rt("$\\sum_{i=1}^{n} i$")}</td><td>{rt("$\\frac{n(n+1)}{2}$ (trekanttall)")}</td></tr>
+          <tr><td>{rt("$\\sum_{i=1}^{n} (2i - 1)$")}</td><td>{rt("$n^2$")}</td></tr>
+          <tr><td>{rt("$\\sum_{i=0}^{n-1} 2^i$")}</td><td>{rt("$2^n - 1$")}</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Huskeregler</h3>
+      <ul className="plain">
+        <li>{rt("Behold det raskeste leddet og dropp konstanter: $3n^2 + 100n + 500 = \\Theta(n^2)$.")}</li>
+        <li>{rt("$n^2 + O(n) = O(n^2)$ gjelder bare én vei. Vi kan ikke skrive $O(n^2) = n^2 + O(n)$.")}</li>
+        <li>{rt("Når du har bare nedre grenser (Ω), kan du ikke si noe om øvre grense.")}</li>
+      </ul>
 
       <h3>Vanlige feil</h3>
       <ul className="plain">
-        <li>O er ikke verste tilfelle. Den er en øvre grense.</li>
+        <li>O er ikke verste tilfelle. O er en øvre grense, og den kan brukes for alle tilfellene.</li>
+        <li>Bruker Θ når input er ukjent. Θ gjelder bare når øvre og nedre grense er like.</li>
         <li>Glemmer −1 eller +1 i summer. Sjekk med n = 1 og n = 2.</li>
-        <li>Svarer med en svak grense når en stram grense (Θ) er mulig.</li>
+        <li>Svarer med en svak grense (O) når en stram grense (Θ) er mulig.</li>
+        <li>Forenkler {rt("$\\Omega(n + \\Theta(n^2) + O(n^3))$")} til {rt("$\\Omega(n^3)$")}. Riktig er {rt("$\\Omega(n^2)$")}, fordi O(n³) bare gir øvre grense.</li>
       </ul>
 
       <h3>Du må kunne gjøre dette selv</h3>
       <ul className="plain">
-        <li>Følge Insertion-Sort linje for linje.</li>
-        <li>Beskrive beste, verste og gjennomsnitt for Insertion-Sort.</li>
+        <li>Følge Insertion-Sort linje for linje, og gi beste, verste og gjennomsnitt.</li>
         <li>Telle operasjoner i nøstede løkker, og bruke summene over.</li>
-        <li>Finne {rt("$c$")} og {rt("$n_0$")} fra definisjonen.</li>
-        <li>Forklare korrekthet med en løkkeinvariant.</li>
+        <li>Finne {rt("$c$")} og {rt("$n_0$")} fra definisjonen av O.</li>
+        <li>Forklare korrekthet med en løkkeinvariant og et induksjonsbevis.</li>
       </ul>
 
       <div className="hero-btns">
@@ -520,13 +575,14 @@ export function Tema2() { return <T4 />; }
 export function Tema3() { return (<div><T3 /></div>); }
 export function Tema4() { return (<div><T6 /><T7 P={false} /><T8 P={false} /><T9 P={false} /><T10 P={false} /></div>); }
 
-export function Tema5() { return (<div><OvT11 /><T11 /></div>); }
+export function Tema5() { return (<div><OvT11 /></div>); }
 
 export const LECTURE1_THEMES = [
   { id: 1, title: "Hva og hvorfor?", C: Tema1 },
   { id: 2, title: "Induksjon og invarianter", C: Tema2 },
   { id: 3, title: "Insertion-sort", C: Tema3 },
   { id: 4, title: "Asymptotisk notasjon", C: Tema4 },
-  { id: 5, title: "Øving 1 og repetisjon", C: Tema5 }
+  { id: 5, title: "Øving 1", C: Tema5 },
+  { id: 6, title: "Eksamensrepetisjon", C: T11 }
 ];
 
