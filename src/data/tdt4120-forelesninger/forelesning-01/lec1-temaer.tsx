@@ -339,7 +339,7 @@ export function T6({ P = true } = {}) {
       <div className="warn">{rt("$1 \\ll \\lg n \\ll n \\ll n \\lg n \\ll n^2 \\ll n^3 \\ll 2^n \\ll n!$")}</div>
       <div className="rule"><b>Tommelfingerregel:</b> {rt("store tall vinner. Konstanter og lavere ledd kan kastes: $3n^2 + 100n + 500 = \\Theta(n^2)$.")}</div>
 
-      <LineChart xs={FIG6_XS} W={560} H={240} series={FN.map((F, k) => ({ name: F.name, color: T_COLORS[k], ys: FIG6_XS.map(n => Math.log10(Math.max(F.f(n), 1))) }))} yMin={0} yMax={7} yTicks={[0, 1, 2, 3, 4, 5, 6, 7].map(v => ({ v, label: "10^" + v }))} xTicks={[1, 5, 10]} xLabel="n" />
+      <LineChart xs={FIG6_XS} W={480} H={240} series={FN.map((F, k) => ({ name: F.name, color: T_COLORS[k], ys: FIG6_XS.map(n => Math.log10(Math.max(F.f(n), 1))) }))} yMin={0} yMax={7} yTicks={[0, 1, 2, 3, 4, 5, 6, 7].map(v => ({ v, label: "10^" + v }))} xTicks={[1, 5, 10]} xLabel="n" />
       <VizLegend items={FN.map((F, k) => [T_COLORS[k], F.name])} />
       <p className="small muted">Y-aksen er logaritmisk: jo høyere kurven, desto raskere vokser den.</p>
     </div>

@@ -65,7 +65,7 @@ export function AsymFig(props) {
   const highVals = B.map(b => b.type === "Theta" ? xs.map(n => b.c2 * AF_FUNCS[b.g].f(n)) : null);
   let yMax = Math.max(fv[X - 1], ...lowVals.map(v => v[X - 1]), ...highVals.filter(Boolean).map(v => v[X - 1])) * 1.08;
   if (!isFinite(yMax) || yMax <= 0) yMax = 1;
-  const W = 640, H = 300, pl = 46, pr = 14, pt = 12, pb = 34;
+  const W = 480, H = 260, pl = 40, pr = 12, pt = 12, pb = 34;
   const iw = W - pl - pr, ih = H - pt - pb;
   const sx = n => pl + ((n - 1) / ((X - 1) || 1)) * iw;
   const sy = y => pt + (1 - Math.min(Math.max(y, 0), yMax) / yMax) * ih;
