@@ -425,3 +425,57 @@ Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarke
 - Ingen ytterligere React-advarsler er undersøkt, jf. instruksjonen.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
 
+## Status: forelesning 7 (grådige algoritmer)
+
+Kilder: pensumheftet 2026 (G1–G4, Z1–Z10, kap. 15 innledning og 15.1–15.3), lysarkene `forelesn07_kort` (158 PDF-sider, alle sider
+gjennomgått som bilde og tekst), øving 7 med `lf-07`, og eksamenskortene for forelesning 7 (eksamen 2023 des., 2026 aug.).
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| G1 Designmetoden grådighet | Tema 1 | Tre steg, grådig eller DP, snubletråd |
+| G2 Grådighetsegenskapen | Tema 1 (begrepet), tema 3 og 4 (bevis) | Bytteargument og forsprang |
+| G3 Aktivitetsutvelgelse og kontinuerlig ryggsekk | Tema 2 og 3 | Begge med simulering og kjøretid |
+| G4 Huffman og Huffman-koder | Tema 4 | Prefiksfri kode, Decode-PFC, bevis, kjøretid |
+| Z1–Z6 for algoritmer | Problem (tema 2–4), forutsetninger, trinnvis utførelse, korrekthet, styrker og svakheter (tema 5), kjøretid | Kjøretiden står i egen tabell i hvert eksempel |
+| Z7–Z8 for datastrukturer | Prioritetskø (min-haug) for Huffman i tema 4 | Minimal beskrivelse, ikke egen tema |
+| Z9–Z10 for problemer | Input og output i tema 2 (ryggsekk) og tema 3 (aktiviteter) | |
+
+**Pseudokode kontrollert mot lysarkene (trykte sidetall):**
+- GREEDY-ACTIVITY-SELECTOR 138–145 (PDF 100–107): `ACT_CODE` og `PseudoBlock` i tema 3. Linje 4 er `if s[m] > f[k]`, ikke `≥`, slik lysarkene står.
+- HUFFMAN 214–224 (PDF 123–133): `HUFF_CODE` og `PseudoBlock` i tema 4. Linjene bruker `Extract-Min`, `Insert` og `allocate a new node z`, som på lysarkene.
+- DECODE-PFC 149–157 (PDF 111–119): `PseudoBlock` i tema 4.
+- Den kontinuerlige ryggsekken har ingen pseudokode på lysarkene, bare drikke-analogien (lysark 45–75). `FK_CODE` i `lec7-simuleringer.tsx` er en egen formulering og er merket som det.
+
+**Eksempler:**
+- Aktivitetsutvelgelse: elleve aktiviteter fra CLRS 15.1. De står ikke på lysarkene 138–145, og er merket som CLRS-eksempel. Simuleringen gir {a1, a4, a8, a11}.
+- Huffman: frekvensene A = 5, B = 9, C = 12, D = 13, E = 16, F = 35 fra lysark 225. Treet på lysark 258 gir kodene F = 0, C = 100, D = 101, A = 1100, B = 1101, E = 111. Totalt 214 bit. Simuleringen gir samme tre.
+- Ryggsekk: w = 10, 20, 30 og v = 60, 100, 120, W = 50 (eget eksempel). Fraksjonell gir 240, 0-1 gir 220.
+
+**Endringer i denne gjennomgangen:**
+- Ny `lec7-slide-sim.tsx` med `SimActivitySelector` (Greedy-Activity-Selector) og `SimHuffman` etter lysarkenes pseudokode.
+- `lec7-simuleringer.tsx` inneholder nå bare den fraksjonelle ryggsekken. De gamle simuleringene med egne datasett er tatt ut, og mynteksemplene som ikke er pensum er også tatt ut.
+- `lec7.tsx` er skrevet om til åtte temaer: 1 Grådighet, 2 Eksempel: ryggsekk, 3 Eksempel: aktivitetsutvelgelse, 4 Eksempel: Huffman, 5 Når grådighet feiler, 6 Flere grådige problemer, 7 Øving 7, 8 Eksamensrepetisjon.
+- Eksamenskortene i `eksamen/lec7-kort.tsx` har fått nye temanumre: o7-2 (1), e26a-9 (2), o7-9 (5), e23d-4, o7-13 og o7-14 (4). Ingen kortinnhold er endret.
+- Algoritmebanken bruker `ACT_CODE`, `HUFF_CODE`, `SimActivitySelector` og `SimHuffman`. Oppføringen om grådige mynter er tatt ut.
+- Gale–Shapley (stabil matching) står på lysarkene, men er ikke i F7-pensum. Den er utelatt.
+
+**Utelatt med begrunnelse:**
+- Gale–Shapley (oversikten på lysark 4 og den tilhørende delen). Ikke i pensum for forelesning 7.
+- Recursive-Activity-Selector. Lysarkene utleder den, men pseudokoden er ikke gjengitt her, fordi den ikke er verifisert linje for linje i denne økten.
+- Mynt-eksempelet og den ubegrensede ryggsekken fra gammel versjon. Ikke pensum.
+- Appendiks E (NP-hardhet, ryggsekk). Finnes ikke i det offisielle materialet, jf. forelesning 6.
+
+**Øving 7:** kortene `o7-2`, `o7-4`, `o7-5`, `o7-9`, `o7-13` og `o7-14` er kontrollert mot `lf-07`. De er i tema 7. Hvilke øvingsoppgaver som er utelatt, og hvorfor, er ikke ferdig dokumentert. Det er et åpent punkt.
+
+**Verifisering:**
+- Nettleser: `#/fag/tdt4120/forelesninger/f7/3` gir 20 steg, og resultatet er {a1, a4, a8, a11}. `#/fag/tdt4120/forelesninger/f7/4` gir 28 steg, og treet stemmer med lysark 225–258.
+- Alle åtte temaene rendrer. Feilen `freq is not defined` i tema 4 ble funnet og rettet: `\text{freq}` sto i ren JSX-tekst og måtte ligge i `rt()`.
+- Build: bestått. Lint av F7-filene: ingen feil eller advarsler. Tester: 100 bestått.
+- Ikke gjort: full punktvis Z-kontroll mot pensumheftet i denne økten, og ytelse på mobil.
+
+**Åpne punkter i forelesning 7:**
+- Hvilke øvingsoppgaver fra øving 7 som er utelatt, er ikke dokumentert.
+- Recursive-Activity-Selector er ikke gjengitt, og pseudokoden for den er ikke kontrollert.
+- Kjøretidsforutsetningene (sortert input) er skrevet inn, men ikke sjekket punktvis mot pensum 15.1.
+- Lysarkenes korrekthetsbevis for Huffman (lysark 258–281) er oppsummert i tema 4, ikke gjengitt lysark for lysark.
+
