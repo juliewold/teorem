@@ -13,7 +13,7 @@ import { SimTopoV2 } from "../forelesning-08/lec8-topologisk";
 import { BF_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TC11_CODE } from "../forelesning-11/lec11-sim";
 import { EK_CODE, FF_A_CODE, SimBipMatch, SimEKA, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
-import { KN_CODE, LCS_CODE, RC_CODE, SimKnapsack, SimLCS, SimRodCut } from "../forelesning-06/lec6-dp-simuleringer";
+import { BU_CODE, KN_CODE_S, LCS_CODE_S, SimKnapsackBU, SimLCSLength, SimRodBottomUp } from "../forelesning-06/lec6-slide-sim";
 import { FK_CODE, GA_CODE, HF_CODE, SimAktivitet, SimFraksjonell, SimHuffman } from "../forelesning-07/lec7-simuleringer";
 import { RED_CODE, SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
 import { N13VerifySim } from "../forelesning-13/lec13";
@@ -380,15 +380,15 @@ export const ALG_BANK = [
     { n: "Bipartitt matching med maks-flyt", l: "12", d: "Gjør en bipartitt graf om til et flytnett med kapasitet 1. Antall par er maks-flyten.", pseudo: () => FF_A_CODE, simRef: () => SimBipMatch }
   ] },
   { cat: "Dynamisk programmering", items: [
-    { n: "Stavkapping (Rod-Cutting)", l: "6", d: "Deler en stav i biter for å få størst verdi. Tabellen fylles fra venstre, og s gir kuttingen.", sim: SimRodCut, pseudo: RC_CODE,
+    { n: "Stavkapping (Rod-Cutting)", l: "6", d: "Deler en stav i biter for å få størst verdi. Tabellen fylles fra venstre, og s gir kuttingen.", sim: SimRodBottomUp, pseudo: BU_CODE,
       runtime: "Θ(n²): to nøstede løkker. Rekonstruksjonen tar O(n).",
       correctness: "r[j] er beste pris for en stav av lengde j. Den første biten i den løsningen er s[j], og r[j − s[j]] er optimal for resten.",
       props: ["Bottom-up", "Rekonstruksjon med s", "Overlappende delinstanser"] },
-    { n: "LCS-Length (lengste felles delsekvens)", l: "6", d: "Finner lengden på den lengste felles delsekvensen, og henter ut selve løsningen med PRINT-LCS.", sim: SimLCS, pseudo: LCS_CODE,
+    { n: "LCS-Length (lengste felles delsekvens)", l: "6", d: "Finner lengden på den lengste felles delsekvensen, og henter ut selve løsningen med PRINT-LCS.", sim: SimLCSLength, pseudo: LCS_CODE_S,
       runtime: "Θ(mn) for tabellen, og O(m + n) for å hente ut løsningen.",
       correctness: "c[i, j] er lengden av LCS for prefiksene X[1…i] og Y[1…j]. Er tegnene like, tar vi dem med. Ellers velger vi det beste av å droppe ett tegn.",
       props: ["Bottom-up", "Pilene i b gir løsningen", "Tegnene trenger ikke ligge sammen"] },
-    { n: "0-1 ryggsekk (Knapsack)", l: "6", d: "Velger gjenstander med størst verdi innenfor en kapasitet, uten å dele gjenstander.", sim: SimKnapsack, pseudo: KN_CODE,
+    { n: "0-1 ryggsekk (Knapsack)", l: "6", d: "Velger gjenstander med størst verdi innenfor en kapasitet, uten å dele gjenstander.", sim: SimKnapsackBU, pseudo: KN_CODE_S,
       runtime: "Θ(nW). Ikke polynomisk i inputstørrelsen når W er skrevet i binær.",
       correctness: "K[i, j] er beste verdi med gjenstandene 1…i og kapasitet j. Gjenstand i er med hvis verdien endret seg da den ble lagt til.",
       props: ["NP-hardt", "Bottom-up", "Rekonstruksjon fra tabellen"] }
