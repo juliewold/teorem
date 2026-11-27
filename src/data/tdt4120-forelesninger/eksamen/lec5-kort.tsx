@@ -1,6 +1,7 @@
 // Migrert fra TDT4120-artifacten (03-lec5-kort.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { SRC_22D, SRC_23A, SRC_23D, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_O4 } from "./lec4-kort";
 
 // Eksamenskort og øvingskort for forelesning 5 (rotfestede trær, hauger og binære søketrær).
 // Oppgavetekst og fasit er hentet fra eksamenssettene 2022 des., 2023 aug. og des., 2024–2026 og øving 5 (lf-05).
@@ -135,7 +136,7 @@ export const EXAM_CARDS_PART_4 = [
     answer: "[[green:Ja. Build-Max-Heap bygger en maks-heap av de samme n elementene i $\\mathcal{O}(n)$.]]"
   },
   {
-    id: "o5-6", lecture: 5, theme: 3, practice: true, ovNo: "5", oppg: 6, year: 2026, term: "øving 5", support: false,
+    id: "o5-6", lecture: 5, theme: 6, practice: true, ovNo: "5", oppg: 6, year: 2026, term: "øving 5", support: false,
     title: "Binærhaug kontra binært søketre", source: SRC_O5,
     text: ["Anta at du bygger binære hauger og søketrær over minst tre elementer, alle unike. Hvilket utsagn er da korrekt?"],
     options: [{ t: "Noen binære hauger er binære søketrær.", ok: false }, { t: "Alle binære hauger er binære søketrær.", ok: false }, { t: "Ingen binære hauger er binære søketrær.", ok: true }, { t: "Alle binære søketrær er binære hauger.", ok: false }, { t: "Noen binære søketrær er binære hauger.", ok: false }],
@@ -149,7 +150,7 @@ export const EXAM_CARDS_PART_4 = [
     answer: "[[green:Ingen binære hauger er binære søketrær]]. Haugegenskapen og søketre-egenskapen krever ulike ting av barna."
   },
   {
-    id: "o5-7", lecture: 5, theme: 3, practice: true, ovNo: "5", oppg: 7, year: 2026, term: "øving 5", support: false,
+    id: "o5-7", lecture: 5, theme: 6, practice: true, ovNo: "5", oppg: 7, year: 2026, term: "øving 5", support: false,
     title: "De største elementene i en min-haug", source: SRC_O5,
     text: ["I en komplett binær min-haug med n elementer, ligger de ⌈n/2⌉ største elementene i løvnodene?"],
     options: [{ t: "Nei, ikke generelt.", ok: true }, { t: "Nei, aldri.", ok: false }, { t: "Ja, alltid.", ok: false }],
@@ -163,7 +164,7 @@ export const EXAM_CARDS_PART_4 = [
     answer: "[[green:Nei, ikke generelt]]. Store elementer kan være interne noder."
   },
   {
-    id: "o5-8", lecture: 5, theme: 3, practice: true, ovNo: "5", oppg: 8, year: 2026, term: "øving 5", support: false,
+    id: "o5-8", lecture: 5, theme: 6, practice: true, ovNo: "5", oppg: 8, year: 2026, term: "øving 5", support: false,
     title: "Sortert tabell som heap", source: SRC_O5,
     text: ["Representerer en sortert tabell med tall en binærhaug?"],
     options: [{ t: "Nei, aldri.", ok: false }, { t: "Ja, alltid.", ok: true }, { t: "Nei, ikke generelt.", ok: false }],
@@ -177,7 +178,7 @@ export const EXAM_CARDS_PART_4 = [
     answer: "[[green:Ja, alltid]]. En sortert tabell er en heap, i stigende eller synkende rekkefølge."
   },
   {
-    id: "o5-10", lecture: 5, theme: 5, practice: true, multi: true, ovNo: "5", oppg: 10, year: 2026, term: "øving 5", support: false,
+    id: "o5-10", lecture: 5, theme: 6, practice: true, multi: true, ovNo: "5", oppg: 10, year: 2026, term: "øving 5", support: false,
     title: "Hva er sant om Heapsort?", source: SRC_O5,
     text: ["Hva er sant om HEAPSORT?"],
     note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
@@ -192,7 +193,7 @@ export const EXAM_CARDS_PART_4 = [
     answer: "[[green:Algoritmen er in-place]] og [[green:har kjøretid $\\mathcal{O}(n)$ om alle verdiene er like]]. Den er ikke stabil."
   },
   {
-    id: "o5-11", lecture: 5, theme: 4, practice: true, multi: true, ovNo: "5", oppg: 11, year: 2026, term: "øving 5", support: false,
+    id: "o5-11", lecture: 5, theme: 6, practice: true, multi: true, ovNo: "5", oppg: 11, year: 2026, term: "øving 5", support: false,
     title: "Operasjoner på min-prioritetskø", source: SRC_O5,
     text: ["Hvilke operasjoner er støttet av en min-prioritetskø?"],
     note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
@@ -216,10 +217,10 @@ export const EXAM_CARDS_PART_4 = [
     answer: "[[green:INSERT]], [[green:MINIMUM]], [[green:EXTRACT-MIN]] og [[green:DECREASE-KEY]] er støttet."
   },
   {
-    id: "o5-12", lecture: 5, theme: 2, practice: true, multi: true, ovNo: "5", oppg: 12, year: 2026, term: "øving 5", support: false,
+    id: "o5-12", lecture: 5, theme: 6, practice: true, multi: true, ovNo: "5", oppg: 12, year: 2026, term: "øving 5", support: false,
     title: "Hvilke rekkefølger gir dette treet?", source: SRC_O5,
     text: ["Du setter tallene i en tabell A inn i et binært søketre T i den rekkefølgen tallene står i A. Hvis du setter inn tallene ved hjelp av TREE-INSERT, og T ser ut som på figuren under, hvilke av disse alternativene kunne ha vært A?"],
-    note: "Figuren mangler her. Flere alternativer kan være riktige. Forelderen må settes inn før sine etterkommere.",
+    note: "Treet: 6 er roten. Venstre barn er 4, med barna 3 (som har barnet 2) og 4. Høyre barn er 9, med barnet 7. Flere alternativer kan være riktige.",
     options: [
       { t: "⟨6, 9, 4, 3, 2, 7, 4⟩", ok: true },
       { t: "⟨6, 4, 4, 9, 2, 3, 7⟩", ok: false },
@@ -231,7 +232,7 @@ export const EXAM_CARDS_PART_4 = [
     steps: [
       "Roten må settes inn først, og den er 6 i alle alternativene.",
       "Forelderen til hver node må settes inn før nodene under den. Det fjerner de alternativene der et barn kommer før forelderen.",
-      "De tre alternativene som er riktige, gir samme tre som treet (med de samme forelderne)."
+      "De tre riktige rekkefølgene gir alle samme tre, så de er alle mulige svar."
     ],
     thinking: ["Hvilke noder må være satt inn før andre? Prøv å sette inn i hver rekkefølge."],
     traps: [{ t: "⟨6, 4, 4, 9, 2, 3, 7⟩", why: "Her settes 4 inn to ganger før 9, og 9 er ikke på riktig plass i det treet." }],
@@ -240,7 +241,7 @@ export const EXAM_CARDS_PART_4 = [
   {
     id: "o5-19", lecture: 5, theme: 6, practice: true, multi: true, ovNo: "5", oppg: 19, year: 2026, term: "øving 5", support: false,
     title: "Høyden til et binærtre", source: SRC_O5,
-    text: ["Hvilke beskrivelser kan vi gi av høyden til et binært tre uten å vite noe mer om det?"],
+    text: ["Hvilke beskrivelser kan vi gi av høyden til et binært søketre med n noder, uten å vite noe mer om det?"],
     note: "Flere svar kan være riktige.",
     options: [
       { t: "$\\Theta(\\lg n)$", ok: false },
@@ -261,3 +262,180 @@ export const EXAM_CARDS_PART_4 = [
   }
 ];
 
+export const OVING_KORT_FOR_F5 = [
+  {
+    id: "o5-2", lecture: 5, theme: 6, practice: true, ovNo: "5", oppg: 2, year: 2026, term: "øving 5", support: false,
+    title: "Indeksen til foreldrenoden", source: SRC_O5,
+    text: ["I en binærhaug har du en node med indeks 9. Hva er indeksen til foreldrenoden?"],
+    options: [{ t: "2", ok: false }, { t: "4", ok: true }, { t: "3", ok: false }, { t: "6", ok: false }, { t: "5", ok: false }],
+    steps: [
+      "Forelderen til plass i ligger på plass ⌊i/2⌋.",
+      "Her er i = 9, og ⌊9/2⌋ = 4.",
+      "Svaret er [[green:4]]."
+    ],
+    thinking: ["Går du opp eller ned i tabellen når du finner forelderen?"],
+    traps: [{ t: "5", why: "Det er ⌈9/2⌉. Forelderen finner du ved å runde ned, ikke opp." }],
+    answer: "[[green:4]]. Forelderen til plass i er ⌊i/2⌋."
+  },
+  {
+    id: "o5-3", lecture: 5, theme: 6, practice: true, ovNo: "5", oppg: 3, year: 2026, term: "øving 5", support: false,
+    title: "Indeksene til barnenodene", source: SRC_O5,
+    text: ["I en binærhaug har du en node med indeks 10. Hva er indeksen til de to barnenodene?"],
+    options: [{ t: "11 og 12", ok: false }, { t: "11 og 13", ok: false }, { t: "20 og 22", ok: false }, { t: "20 og 21", ok: true }],
+    steps: [
+      "Venstre barn til plass i ligger på plass 2i, og høyre barn på plass 2i + 1.",
+      "For i = 10 blir det 2 · 10 = 20 og 2 · 10 + 1 = 21.",
+      "Svaret er [[green:20 og 21]]."
+    ],
+    thinking: ["Hva er 2i + 1 når i = 10?"],
+    traps: [{ t: "20 og 22", why: "Høyre barn er 2i + 1, ikke 2i + 2." }],
+    answer: "[[green:20 og 21]]. Barna til plass i ligger på 2i og 2i + 1."
+  },
+  {
+    id: "o5-9", lecture: 5, theme: 6, practice: true, ovNo: "5", oppg: 9, year: 2026, term: "øving 5", support: false,
+    title: "Tabellen som representerer en heap", source: SRC_O5,
+    text: ["Hvilken av tabellene representerer denne binærhaugen? Treet har 5 øverst, med barna 6 (venstre) og 9 (høyre). 6 har barna 11 (venstre) og 8 (høyre). 9 har ett barn, 11, til venstre."],
+    options: [{ t: "⟨5, 6, 9, 11, 8, 11⟩", ok: true }, { t: "⟨5, 6, 8, 9, 11, 11⟩", ok: false }, { t: "⟨5, 6, 11, 8, 9, 11⟩", ok: false }, { t: "⟨11, 6, 8, 5, 9, 11⟩", ok: false }],
+    steps: [
+      "Les treet nivå for nivå, fra venstre til høyre. Plass 1 er 5, plass 2 og 3 er 6 og 9.",
+      "Plassene 4 og 5 er barna til 6, altså 11 og 8. Plass 6 er barnet til 9, altså 11.",
+      "Det gir [[green:⟨5, 6, 9, 11, 8, 11⟩]]."
+    ],
+    thinking: ["Hvilken plass har barnet til 9 i tabellen?"],
+    traps: [{ t: "⟨5, 6, 8, 9, 11, 11⟩", why: "Her ligger 8 på plass 3, som er barn av 5. Men 8 er barn av 6 i treet." }],
+    answer: "[[green:⟨5, 6, 9, 11, 8, 11⟩]]. Les treet nivå for nivå, fra venstre mot høyre."
+  },
+  {
+    id: "o5-13", lecture: 5, theme: 6, practice: true, ovNo: "5", oppg: 13, year: 2026, term: "øving 5", support: false,
+    title: "Finn nodeverdiene i et binært søketre", source: SRC_O5,
+    text: ["Treet er et binært søketre der noen nøkler er erstattet med «?». Roten har venstre barn «?» og høyre barn 9. Det venstre barnet har to barn «?». Det venstre av dem har barnet 3. Under 9 er det ett «?» til venstre.", "Hvis du fyller inn tall slik at det fortsatt er et gyldig binært søketre, hva er den minste og største mulige summen av nøklene?"],
+    note: "Søketre-egenskapen i CLRS bruker ⩽ og ⩾, så like verdier er tillatt.",
+    options: [{ t: "Minste er 38 og største er 48", ok: false }, { t: "Minste og største er begge 42", ok: false }, { t: "Minste er 31 og største er 51", ok: false }, { t: "Minste er 27 og største er 57", ok: true }],
+    steps: [
+      "Det er fem «?» og to kjente nøkler, 9 og 3. Summen er 9 + 3 + summen av de fem «?».",
+      "Minste: sett alle fem «?» lik 3. Det går, fordi like verdier er tillatt. Summen blir 9 + 3 + 5 · 3 = 27.",
+      "Største: sett alle fem «?» lik 9. Det går også, og summen blir 9 + 3 + 5 · 9 = 57.",
+      "Svaret er [[green:minste 27 og største 57]]."
+    ],
+    thinking: ["Hvilke verdier kan et «?» ha, når det ligger i venstre deltre til 9 og i høyre deltre til roten?"],
+    traps: [{ t: "Minste er 38 og største er 48", why: "Med alle «?» like får du summene 27 og 57. Testen er om hele treet fortsatt er et søketre." }],
+    answer: "[[green:Minste er 27 og største er 57]]. Sett alle «?» lik 3 for minste, og lik 9 for største."
+  },
+  {
+    id: "o5-14", lecture: 5, theme: 6, practice: true, ovNo: "5", oppg: 14, year: 2026, term: "øving 5", support: false,
+    title: "Sortering med binært søketre: kjøretid", source: SRC_O5,
+    text: ["Betrakt følgende sorteringsalgoritme: Først setter du alle tallene inn i et binært søketre T med algoritmene i pensum, og deretter kjører du INORDER-TREE-WALK(T.root). Hva blir kjøretiden i beste tilfelle, verste tilfelle og gjennomsnittlig?"],
+    options: [
+      { t: "Kjøretiden til algoritmen er $\\Theta(n^2)$ i alle tilfeller.", ok: false },
+      { t: "Kjøretiden er $\\Theta(n \\lg n)$ i beste tilfelle, men både gjennomsnittlig og verste tilfelle er $\\Theta(n^2)$.", ok: false },
+      { t: "Kjøretiden er $\\Theta(n \\lg n)$ i alle tilfeller.", ok: false },
+      { t: "Kjøretiden er $\\Theta(n)$ i beste tilfelle, gjennomsnittlig $\\Theta(n \\lg n)$, og $\\Theta(n^2)$ i verste tilfelle.", ok: false },
+      { t: "Både beste tilfelle og gjennomsnittlig kjøretid er $\\Theta(n \\lg n)$, mens verste tilfelle er $\\Theta(n^2)$.", ok: true }
+    ],
+    steps: [
+      "INORDER-TREE-WALK er $\\Theta(n)$ uansett hvordan treet ser ut. Det er innsettingen som avgjør.",
+      "Ved tilfeldig rekkefølge har treet høyde $\\Theta(\\lg n)$ i forventning, så innsettingen tar $\\Theta(n \\lg n)$.",
+      "Ved sortert innsetting blir treet en kjede med høyde $n - 1$, og innsettingen tar $\\Theta(n^2)$."
+    ],
+    thinking: ["Hva blir høyden på treet hvis tallene settes inn i stigende rekkefølge?"],
+    traps: [{ t: "Θ(n lg n) i alle tilfeller", why: "Det gjelder ikke verste tilfelle, der treet blir en kjede." }],
+    answer: "[[green:Beste tilfelle og gjennomsnittlig er $\\Theta(n \\lg n)$, verste tilfelle er $\\Theta(n^2)$]]."
+  },
+  {
+    id: "o5-15", lecture: 5, theme: 6, practice: true, multi: true, ovNo: "5", oppg: 15, year: 2026, term: "øving 5", support: false,
+    title: "Stabilitet og optimalitet for sortering med søketre", source: SRC_O5,
+    text: ["Hva er sant om sorteringsalgoritmen i forrige oppgave (sett inn i et binært søketre, og skriv ut med Inorder-Tree-Walk)?"],
+    note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
+    options: [
+      { t: "Hvis alle elementene er like, vil algoritmen ha kjøretid $\\mathcal{O}(n)$, siden tabellen allerede er sortert.", ok: false },
+      { t: "Sorteringsalgoritmen er stabil, dersom du setter inn tallene i samme rekkefølge som de var i den opprinnelige tabellen.", ok: true },
+      { t: "Sorteringsalgoritmen er asymptotisk optimal i verste tilfelle for sammenligningsbasert sortering.", ok: false }
+    ],
+    steps: [
+      "Like verdier legges alltid i høyre deltre, så de kommer ut i samme rekkefølge som de ble satt inn. Det gjør algoritmen stabil.",
+      "Er alle verdiene like, blir treet en kjede, og innsettingen tar $\\Theta(n^2)$, ikke $\\mathcal{O}(n)$.",
+      "Verste tilfelle er $\\Theta(n^2)$. En optimal sammenligningsbasert sortering må være $\\Theta(n \\lg n)$ i verste tilfelle, så denne er ikke optimal."
+    ],
+    thinking: ["Hvor havner en node med samme verdi som en tidligere node?"],
+    traps: [{ t: "O(n) når alle er like", why: "Tabellen er ikke et søketre før vi har satt inn elementene. Med like verdier blir treet en kjede." }],
+    answer: "[[green:Sorteringsalgoritmen er stabil dersom du setter inn tallene i samme rekkefølge som de var i den opprinnelige tabellen]]."
+  },
+  {
+    id: "o5-21", lecture: 5, theme: 6, practice: true, multi: true, ovNo: "5", oppg: 21, year: 2026, term: "øving 5", support: false,
+    title: "Forhold i binærtrær", source: SRC_O5,
+    text: ["Hvilke av følgende påstander stemmer for alle binærtrær med n noder?"],
+    note: "Flere svar kan være riktige. Oppgaven er vanskelig.",
+    options: [
+      { t: "Et komplett binærtre har høyde $\\Theta(\\lg n)$.", ok: true },
+      { t: "Hvis det er flere løvnoder enn det er interne noder i et binærtre, er høyden på treet $\\Theta(\\lg n)$.", ok: false },
+      { t: "Hvis antall interne noder med to barn er $k$ og antall løvnoder er $\\ell$, så er $k + 1 = \\ell$.", ok: true },
+      { t: "Hvis antall løvnoder er $\\mathcal{O}(1)$, er høyden på treet $\\Theta(n)$.", ok: true },
+      { t: "Et komplett binærtre har $\\lfloor n/2 \\rfloor$ interne noder.", ok: true },
+      { t: "Et komplett binærtre (alle interne noder har to barn, og alle løvnoder er på samme nivå) har $\\lfloor n/2 \\rfloor$ løvnoder.", ok: false },
+      { t: "Hvis antall interne noder med kun ett barn er $\\Theta(n)$, er høyden på treet $\\Theta(n)$.", ok: false }
+    ],
+    steps: [
+      "Induksjon: en ny node settes enten på en løvnode, eller på en intern node med ett barn. I begge tilfeller holder $k + 1 = \\ell$.",
+      "Et komplett binærtre har høyde $\\Theta(\\lg n)$. Hvis det bare er $\\mathcal{O}(1)$ løvnoder, må treet bestå av lange kjeder, og høyden blir $\\Theta(n)$.",
+      "Et tre med $\\ell$ løvnoder og $k$ interne noder med to barn har $k = \\lfloor n/2 \\rfloor$ interne noder. Løvnodene blir da $\\lfloor n/2 \\rfloor + 1$, så to påstander er feil."
+    ],
+    thinking: ["Hva er et motsteksempel? Prøv et lite tre med mange løvnoder, eller et komplett tre med ett ekstra barn under hver løv."],
+    traps: [{ t: "Hvis det er flere løvnoder enn interne noder, er høyden Θ(lg n)", why: "Motsteksempel: noder med to barn i en kjede, og en løvnode knyttet til hver. Høyden blir Θ(n)." }],
+    answer: "[[green:Komplett høyde Θ(lg n); k + 1 = ℓ; O(1) løvnoder gir høyde Θ(n); komplett med ⌊n/2⌋ interne noder]]."
+  },
+  {
+    id: "o5-22", lecture: 5, theme: 6, practice: true, ovNo: "5", oppg: 22, year: 2026, term: "øving 5", support: false,
+    title: "Høyde når nodene har mange barn", source: SRC_O5,
+    text: ["Du synes høyden på binære trær er for stor, så du ser om du kan minske høyden ved å la noder ha flere enn to barnenoder. Hva er den minste høyden som er mulig på et rotfast tre med n ≫ 1 noder der hver node kan ha opptil 2048 barnenoder?"],
+    options: [{ t: "$\\Theta(\\lg n)$", ok: true }, { t: "$\\Theta(\\lg \\lg n)$", ok: false }, { t: "$\\Theta(1)$", ok: false }],
+    steps: [
+      "Hvert nivå kan ha opptil 2048 ganger så mange noder som nivået over. Med høyde h er $n \\le 2048^0 + 2048^1 + \\cdots + 2048^h$.",
+      "Summen blir $(2048^{h+1} - 1)/2047$, så $h = \\log_{2048}(2047n + 1) - 1 = \\Theta(\\lg n)$.",
+      "Svaret er [[green:$\\Theta(\\lg n)$]]. Et større grunntall gir bare en mindre konstant, ikke en annen vekst."
+    ],
+    thinking: ["Hvor mange noder kan et tre med høyde h ha, når hver node kan ha 2048 barn?"],
+    traps: [{ t: "Θ(lg lg n)", why: "Det gjelder bare når antall barn avhenger av antall etterkommere, som i neste oppgave." }],
+    answer: "[[green:$\\Theta(\\lg n)$]]. Med et fast maksimalt antall barn er høyden fortsatt logaritmisk."
+  },
+  {
+    id: "o4-21", lecture: 5, theme: 6, practice: true, multi: true, ovNo: "4", oppg: 21, year: 2026, term: "øving 4", support: false,
+    title: "Datastruktur for innsetting, maksimum og fjerning", source: SRC_O4,
+    text: ["Med Select-prosedyren kan man finne det k-ende største elementet i lineær tid. Men ofte trenger man bare maksimum. Vi ønsker en datastruktur med tre operasjoner: sette inn en ny verdi, hente ut maksimumsverdien og fjerne maksimumsverdien. Klarer du å lage en datastruktur der to av disse tre operasjonene er sublineære, $o(n)$? Hva med alle tre?"],
+    note: "Flere svar kan være riktige. Alternativene er laget for denne siden, etter løsningsforslaget lf-04.",
+    ownOptions: true,
+    options: [
+      { t: "Med en sortert tabell er to av operasjonene sublineære: maksimum og fjerning av maksimum er $\\mathcal{O}(1)$. Innsetting tar $\\Theta(n)$.", ok: true },
+      { t: "Med en maks-heap er alle tre operasjonene sublineære: innsetting og fjerning av maksimum tar $\\mathcal{O}(\\lg n)$, og maksimum tar $\\mathcal{O}(1)$.", ok: true },
+      { t: "Det er umulig å få to sublineære operasjoner.", ok: false },
+      { t: "Med en usortert tabell er innsetting og fjerning av maksimum begge sublineære.", ok: false }
+    ],
+    steps: [
+      "Sortert tabell: det største elementet ligger bakerst, så maksimum og fjerning er $\\mathcal{O}(1)$. Innsetting må finne plassen og flytte elementer, så den er $\\Theta(n)$.",
+      "Maks-heap: innsetting og fjerning av maksimum er $\\mathcal{O}(\\lg n)$, og maksimum ligger på toppen, $\\mathcal{O}(1)$.",
+      "Svaret er [[green:to av tre med sortert tabell, og alle tre med maks-heap]]."
+    ],
+    thinking: ["Hvor ligger det største elementet i en heap, og hva må gjøres når det fjernes?"],
+    traps: [{ t: "Umulig å få to sublineære", why: "En sortert tabell gir to, og en maks-heap gir alle tre." }],
+    answer: "[[green:Sortert tabell gir to sublineære operasjoner. Maks-heap gir alle tre, med O(lg n) for innsetting og fjerning.]]"
+  },
+  {
+    id: "o4-22", lecture: 5, theme: 6, practice: true, ovNo: "4", oppg: 22, year: 2026, term: "øving 4", support: false,
+    title: "Kan alle tre operasjonene være O(1)?", source: SRC_O4,
+    text: ["Er det mulig å finne en datastruktur som den i forrige oppgave, der alle tre operasjonene har kjøretid $\\mathcal{O}(1)$ i verste tilfelle? Hvorfor eller hvorfor ikke?"],
+    note: "Alternativene er laget for denne siden, etter løsningsforslaget lf-04.",
+    ownOptions: true,
+    options: [
+      { t: "Ja, en maks-heap har $\\mathcal{O}(1)$ for alle tre operasjonene.", ok: false },
+      { t: "Ja, en sortert tabell har $\\mathcal{O}(1)$ for alle tre operasjonene.", ok: false },
+      { t: "Nei: da kunne vi sortert n tall i $\\mathcal{O}(n)$ tid, og det er umulig for sammenligningsbasert sortering.", ok: true }
+    ],
+    steps: [
+      "Anta at vi har en slik datastruktur. Vi setter inn alle n elementene, og det koster $\\mathcal{O}(n)$.",
+      "Så henter vi ut det største elementet n ganger og skriver dem inn bakfra i tabellen. Hver operasjon koster $\\mathcal{O}(1)$, så det blir $\\mathcal{O}(n)$ totalt.",
+      "Det ville gitt sortering i $\\mathcal{O}(n)$ for vilkårlige tall. Men sammenligningsbasert sortering har nedre grense $\\Omega(n \\lg n)$, så det er umulig."
+    ],
+    thinking: ["Hva kan du gjøre med en slik datastruktur for å sortere?"],
+    traps: [{ t: "Ja, en maks-heap", why: "Innsetting og fjerning av maksimum i en maks-heap er O(lg n), ikke O(1)." }],
+    answer: "[[green:Nei. Da kunne vi sortert vilkårlige tall i O(n), og det er umulig for sammenligningsbasert sortering.]]"
+  }
+];
