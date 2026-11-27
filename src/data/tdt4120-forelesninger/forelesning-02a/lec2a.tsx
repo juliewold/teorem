@@ -74,20 +74,37 @@ export function D1() {
   );
 }
 
+// Pseudokode som i forelesningsslidene: navn, linjenummer og betingelser som på lysarket.
+export function PseudoBlock({ title, lines }) {
+  return (
+    <div className="pseudo" style={{ marginBottom: 10 }} aria-label={title}>
+      <div style={{ fontWeight: 800, marginBottom: 4 }}>{title}</div>
+      {lines.map((t, k) => (
+        <span key={k} className="ln"><span className="num">{k + 1}</span>{t}</span>
+      ))}
+    </div>
+  );
+}
+
 // Tema 2: Stakk og kø
 export function D2() {
   return (
     <div>
       <h3>Stakk: sist inn, først ut</h3>
+      <div className="rule"><b>Stakk:</b> {rt("PUSH legger et element øverst, og POP tar ut det øverste. Vi holder styr på $S.top$, som er øverste indeks.")}</div>
       <SimStack />
-      <RuntimeDerivation title="PUSH og POP på en stakk" code={[["PU1", "S.top = S.top + 1"], ["PU2", "S[S.top] = x"], ["PO1", "if STACK-EMPTY(S)"], ["PO3", "else S.top = S.top − 1"], ["PO4", "return S[S.top + 1]"]]} cols={["Antall ganger"]} rows={[{ line: "PU1", code: "S.top = S.top + 1", counts: ["$1$"], why: "én tilordning" }, { line: "PU2", code: "S[S.top] = x", counts: ["$1$"], why: "én tilordning" }, { line: "PO1", code: "if STACK-EMPTY(S)", counts: ["$1$"], why: "én sjekk" }, { line: "PO3", code: "else S.top = S.top − 1", counts: ["$1$"], why: "én tilordning" }, { line: "PO4", code: "return S[S.top + 1]", counts: ["$1$"], why: "én henting" }]} lineColors={{ "PU1": "blue", "PU2": "purple", "PO1": "teal", "PO3": "orange", "PO4": "pink" }} sums={["PUSH: [[blue:$1$]] + [[purple:$1$]] = [[green:$2$]] steg", "POP: [[teal:$1$]] + [[orange:$1$]] + [[pink:$1$]] = [[green:$3$]] steg"]} result="$O(1)$. Ingen løkke, så hver operasjon tar et fast antall steg." />
-
-      <div className="rule"><b>Feil:</b> PUSH på en full stakk gir «overflow». POP på en tom stakk gir «underflow».</div>
-      <div className="rule"><b>Eksempel:</b> {rt("en stakk med plass til $7$ tall er full når $S.top = 7$. PUSH(9) gir ERROR: overflow, og ingenting legges inn. Dette vises ikke i simuleringen over.")}</div>
+      <PseudoBlock title="STACK-EMPTY(S)" lines={["if S.top == 0", "  return TRUE", "else return FALSE"]} />
+      <PseudoBlock title="PUSH(S, x)" lines={["if S.top == S.size", "  error \"overflow\"", "else S.top = S.top + 1", "  S[S.top] = x"]} />
+      <PseudoBlock title="POP(S)" lines={["if STACK-EMPTY(S)", "  error \"underflow\"", "else S.top = S.top − 1", "  return S[S.top + 1]"]} />
+      <div className="rule"><b>Kostnad:</b> {rt("PUSH og POP gjør et fast antall sjekker og tilordninger, så de tar $\\Theta(1)$.")}</div>
+      <div className="rule"><b>Eksempel:</b> {rt("en stakk med plass til 7 tall er full når $S.top = 7$. PUSH(9) gir ERROR: overflow, og ingenting legges inn.")}</div>
 
       <h3>Kø: først inn, først ut</h3>
+      <div className="rule"><b>Ringbuffer:</b> {rt("køen ligger i en tabell. Når halen (tail) er på slutten av tabellen, hopper den tilbake til plass 1. Hodet (head) peker på første element.")}</div>
       <SimQueue />
-      <RuntimeDerivation title="ENQUEUE i en kø" code={[["EN1", "Q[Q.tail] = x"], ["EN2", "if Q.tail == Q.length"], ["EN3", "  Q.tail = 1"], ["EN4", "else Q.tail = Q.tail + 1"]]} cols={["Antall ganger"]} rows={[{ line: "EN1", code: "Q[Q.tail] = x", counts: ["$1$"], why: "én tilordning" }, { line: "EN2", code: "if Q.tail == Q.length", counts: ["$1$"], why: "én sjekk" }, { line: "EN3", code: "Q.tail = 1", counts: ["0 eller 1"], why: "bare når tail står på siste plass" }, { line: "EN4", code: "else Q.tail = Q.tail + 1", counts: ["0 eller 1"], why: "det motsatte av EN3" }]} lineColors={{ "EN1": "blue", "EN2": "purple", "EN3": "orange", "EN4": "teal" }} sums={["Høyst [[blue:$1$]] + [[purple:$1$]] + [[orange:$1$]] = [[green:$3$]] steg"]} result="$O(1)$. DEQUEUE er også $O(1)$." />
+      <PseudoBlock title="ENQUEUE(Q, x)" lines={["Q[Q.tail] = x", "if Q.tail == Q.size", "  Q.tail = 1", "else Q.tail = Q.tail + 1"]} />
+      <PseudoBlock title="DEQUEUE(Q)" lines={["x = Q[Q.head]", "if Q.head == Q.size", "  Q.head = 1", "else Q.head = Q.head + 1", "return x"]} />
+      <div className="rule"><b>Kostnad:</b> {rt("ENQUEUE og DEQUEUE gjør et fast antall steg, så de tar $\\Theta(1)$.")}</div>
       <ExamSection ids={["e22d-2", "e24a-1", "o2a-7", "o2a-9"]} />
     </div>
   );
@@ -127,30 +144,25 @@ export function D5() {
       <SimHash />
       <div className="rule"><b>Hashfunksjon h(k):</b> {rt("regner ut hvilken bøtte nøkkelen $k$ skal i.")}</div>
       <div className="rule"><b>Kollisjon:</b> {rt("to nøkler havner i samme bøtte. De legges i en kjede.")}</div>
-      <div className="rule"><b>Søk:</b> {rt("med jevn fordeling er søk $O(1)$ i gjennomsnitt. I verste tilfelle, når alle nøkler er i samme bøtte, er det $\\Theta(n)$.")}</div>
-      <div className="rule"><b>Dårlig hashfunksjon:</b> {rt("$h(k) = 0$ legger alle nøkler i samme bøtte.")}</div>
+      <div className="rule"><b>Dårlig hashfunksjon:</b> {rt("$h(k) = 0$ legger alle nøkler i samme bøtte, så tabellen blir en vanlig lenket liste.")}</div>
 
       <h3>Direkte adressering</h3>
       <div className="rule"><b>Idé:</b> {rt("nøkkelen er indeksen. $T[k]$ inneholder elementet med nøkkel $k$, eller ingenting.")}</div>
       <div className="rule"><b>Problem:</b> {rt("hvis nøklene er store, trenger vi en veldig stor tabell. Hashing deler nøklene inn i $m$ bøtter i stedet.")}</div>
 
-      <h3>Hashfunksjoner</h3>
-      <div className="rule"><b>Divisjonsmetoden:</b> {rt("$h(k) = k \\bmod m$.")}</div>
-      <div className="rule"><b>Multiplikasjonsmetoden:</b> {rt("$h(k) = \\lfloor m \\cdot (kA \\bmod 1) \\rfloor$, der $0 < A < 1$ er et valgt tall.")}</div>
-      <div className="rule"><b>Strenger:</b> {rt("tegnene gjøres om til tall, og vi regner $\\sum_{i=1}^{n} A[i] \\cdot p^{i-1} \\bmod m$. Dette er et eksempel fra forelesningen, ikke en pensumalgoritme.")}</div>
+      <h3>Divisjonsmetoden</h3>
+      <div className="rule"><b>Hashfunksjon:</b> {rt("$h(k) = k \\bmod m$. Velg $m$ slik at den ikke er nær en toerpotens, ellers blir bare de lave bitene brukt.")}</div>
 
-      <h3>Kjeding og gjennomsnitt</h3>
-      <div className="rule"><b>Kjeding:</b> {rt("hver bøtte er en lenket liste. Søk, innsetting og sletting i kjeden fungerer som i en lenket liste.")}</div>
-      <div className="rule"><b>Uniform hashing:</b> {rt("hver nøkkel er like sannsynlig i hver bøtte. Da er forventet søketid $O(1 + \\alpha)$, der $\\alpha = n/m$ er hvor fulle bøttene er i snitt.")}</div>
+      <h3>Kjeding (chaining)</h3>
+      <div className="rule"><b>Kjeding:</b> {rt("hver bøtte er en lenket liste. Søk, innsetting og sletting skjer i kjeden til bøtta nøkkelen hører til.")}</div>
+      <PseudoBlock title="CHAINED-HASH-SEARCH(T, k)" lines={["return LIST-SEARCH(T[h(k)], k)"]} />
+      <PseudoBlock title="CHAINED-HASH-INSERT(T, x)" lines={["LIST-PREPEND(T[h(x.key)], x)"]} />
+      <PseudoBlock title="CHAINED-HASH-DELETE(T, x)" lines={["LIST-DELETE(T[h(x.key)], x)"]} />
+      <div className="rule"><b>Gjennomsnitt:</b> {rt("med uniform hashing er forventet søketid $O(1 + \\alpha)$, der $\\alpha = n/m$ er hvor fulle bøttene er i snitt. I verste tilfelle er søket $\\Theta(n)$.")}</div>
 
       <h3>Perfekt hashing</h3>
-      <div className="rule"><b>Perfekt hashing</b> {rt("gir ingen kollisjoner for et fast sett nøkler, med $O(1)$ søk i verste tilfelle.")}</div>
-      <ol className="plain">
-        <li>{rt("Hash nøklene inn i $n$ bøtter.")}</li>
-        <li>{rt("Hver bøtte med $n_i$ nøkler får en egen tabell med $n_i^2$ plasser.")}</li>
-        <li>{rt("Prøv tilfeldige hashfunksjoner til det ikke er noen kollisjoner. Sjansen for kollisjon er under $\\frac{1}{2}$, så det tar sjelden lang tid.")}</li>
-      </ol>
-      <div className="rule"><b>Huskeregel:</b> nøklene må være faste. Ved innsetting og sletting må tabellen bygges på nytt.</div>
+      <div className="rule"><b>Perfekt hashing</b> {rt("gir ingen kollisjoner for et fast sett nøkler, med $O(1)$ søk i verste tilfelle. Det brukes når nøklene er statiske.")}</div>
+      <div className="rule"><b>Huskeregel:</b> ved innsetting og sletting må tabellen bygges på nytt.</div>
       <ExamSection ids={["e24a-5", "e24d-3", "e22d-4", "o2a-14", "o2a-16"]} />
     </div>
   );
@@ -196,6 +208,16 @@ export function D7() {
   );
 }
 
+// Øving 2a: oppgavene som er relevante for pensum og eksamen. Løsningsforslag: lf-2a.pdf.
+export function D6() {
+  return (
+    <div>
+      <Why>Øvingen trener stakk, kø, lenkede lister, hashing og amortisert analyse. Oppgavene med Python-kode (19 og 20) og grafoppgaven (22) er utenfor pensum, og er ikke med her.</Why>
+      <ExamSection ids={["o2a-7", "o2a-9", "o2a-13", "o2a-14", "o2a-16", "o2a-21"]} />
+    </div>
+  );
+}
+
 // Eksamensrepetisjon: det viktigste fra forelesningen, på ett sted.
 export function D8() {
   return (
@@ -222,7 +244,7 @@ export function D8() {
           <tr><td className="c-green"><b>Oppslag i tabell</b></td><td>{rt("$\\Theta(1)$")}</td></tr>
           <tr><td className="c-green"><b>PUSH, POP, ENQUEUE, DEQUEUE</b></td><td>{rt("$O(1)$")}</td></tr>
           <tr><td className="c-red"><b>LIST-SEARCH</b></td><td>{rt("$\\Theta(n)$")}</td></tr>
-          <tr><td className="c-green"><b>LIST-INSERT og LIST-DELETE</b> (når vi har pekeren)</td><td>{rt("$O(1)$")}</td></tr>
+          <tr><td className="c-green"><b>LIST-PREPEND og LIST-DELETE</b> (når vi har pekeren)</td><td>{rt("$O(1)$")}</td></tr>
           <tr><td className="c-purple"><b>Hash-søk</b>, forventet</td><td>{rt("$O(1 + \\alpha)$")}</td></tr>
           <tr><td className="c-red"><b>Hash-søk</b>, verste tilfelle</td><td>{rt("$\\Theta(n)$")}</td></tr>
           <tr><td className="c-orange"><b>TABLE-INSERT</b>, amortisert</td><td>{rt("$O(1)$")}</td></tr>
@@ -256,7 +278,8 @@ export const LECTURES_BLOCK_26 = {
       { id: 3, title: "Lenkede lister", C: D4 },
       { id: 4, title: "Hashtabeller", C: D5 },
       { id: 5, title: "Dynamiske tabeller", C: D7 },
-      { id: 6, title: "Eksamensrepetisjon", C: D8 }
+      { id: 6, title: "Øving 2a", C: D6 },
+      { id: 7, title: "Eksamensrepetisjon", C: D8 }
     ]
   }
 };
