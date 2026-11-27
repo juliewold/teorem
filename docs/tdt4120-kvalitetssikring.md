@@ -420,7 +420,8 @@ Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarke
 
 **Åpne punkter i forelesning 6:**
 - Pensum F9 nevner appendiks E. Det er ikke lest. Den delen av lysarkene som tar for seg NP-hardhet (lysark 739–740) er bare nevnt, ikke gjennomgått.
-- Simuleringen for PRINT-LCS og den lange LCS-tabellen bruker mange steg. Ytelsen er ikke målt på mobil.
+- Verifisert steg for steg i nettleseren: PRINT-LCS (`f6/4`, 14 steg) gir delsekvensen `kapp`, som er maksimal lengde 4 for `klapper` og `takpapp`. SimKnapsackBU (`f6/5`, 50 steg) gir K[6, 5] = 16, og flere celler er kontrollert for hånd.
+- Ytelsen for den lange LCS-tabellen på mobil er ikke målt.
 - Øving 6, oppgave 9 og 20–22 har ikke eget kort.
 - Ingen ytterligere React-advarsler er undersøkt, jf. instruksjonen.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
