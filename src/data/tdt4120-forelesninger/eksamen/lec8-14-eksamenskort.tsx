@@ -8,7 +8,7 @@ import { SRC_24A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 
 export const EXAM_CARDS_PART_8 = [
   {
-    id: "e24a-7", lecture: 8, theme: 2, year: 2024, term: "5. august 2024", oppg: 7,
+    id: "e24a-7", lecture: 8, theme: 3, year: 2024, term: "5. august 2024", oppg: 7,
     title: "Korteste veier fra alle noder til én node", source: SRC_24A,
     text: ["Du har en rettet, uvektet graf G = (V, E), og skal finne korteste veier fra alle noder i V til én gitt node t. Hvordan vil du gå frem?"],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
@@ -32,7 +32,7 @@ export const EXAM_CARDS_PART_8 = [
     answer: "[[green:Snu alle kantene og kjør BFS fra t.]] Da får vi korteste veier fra alle noder til t i O(V + E)."
   },
   {
-    id: "e26a-1", lecture: 8, theme: 2, year: 2026, term: "3. august 2026", oppg: 1,
+    id: "e26a-1", lecture: 8, theme: 3, year: 2026, term: "3. august 2026", oppg: 1,
     title: "Kjøretiden til BFS", source: SRC_26A,
     text: ["Hva er kjøretiden til BFS? Oppgi svaret i O-notasjon. Anta at grafen er representert med nabolister."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
@@ -54,7 +54,7 @@ export const EXAM_CARDS_PART_8 = [
     answer: "[[green:$O(V + E)$]] med nabolister."
   },
   {
-    id: "e25d-6", lecture: 8, theme: 6, year: 2025, term: "15. desember 2025", oppg: 6,
+    id: "e25d-6", lecture: 8, theme: 2, year: 2025, term: "15. desember 2025", oppg: 6,
     title: "Forgjengerfeltet i traverseringer", source: SRC_25D,
     text: ["Felles for disse algoritmene er at hver node v har et felt av typen v.x (med et annet navn), som representerer en del av løsningen: DFS-Visit, BFS, Dag-Shortest-Paths, Dijkstra, Bellman-Ford og Prim.", "Hvilket felt er det snakk om, og hva representerer det? Forklar kort."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Dijkstra, Bellman-Ford, Dag-Shortest-Paths og Prim kommer i forelesning 9 og 10. For nå er det nok å kjenne BFS og DFS.",
@@ -78,7 +78,7 @@ export const EXAM_CARDS_PART_8 = [
     answer: "[[green:v.π]]: forgjengeren til v i treet som algoritmen bygger."
   },
   {
-    id: "e25d-10", lecture: 8, theme: 5, year: 2025, term: "15. desember 2025", oppg: 10,
+    id: "e25d-10", lecture: 8, theme: 7, year: 2025, term: "15. desember 2025", oppg: 10,
     title: "Sterke komponenter når en kant legges til", source: SRC_25D,
     text: ["Hvordan kan antall sterke komponenter (strongly connected components) i en rettet graf endres hvis man legger til en ny kant? Forklar kort."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
@@ -102,7 +102,7 @@ export const EXAM_CARDS_PART_8 = [
     answer: "[[green:Antallet kan gå fra n ned til 1, men også falle mindre, eller være uendret.]] Det avhenger av om den nye kanten lukker en sykel."
   },
   {
-    id: "e25d-20", lecture: 8, theme: 3, year: 2025, term: "15. desember 2025", oppg: 20,
+    id: "e25d-20", lecture: 8, theme: 4, year: 2025, term: "15. desember 2025", oppg: 20,
     title: "Grafhomomorfi til K3,3", source: SRC_25D,
     text: ["For to grafer G og H er en grafhomomorfi f: G → H en funksjon fra G.V til H.V som bevarer naboskap: hvis (u, v) er en kant i G, så er (f(u), f(v)) en kant i H. Det er NP-komplett generelt å avgøre om en homomorfi finnes.", "Anta at H alltid er K3,3. Input er nå bare G, og vi skal avgjøre om det finnes en homomorfi f: G → K3,3. Enten vis at denne begrensede versjonen fortsatt er NP-komplett, eller vis hvordan problemet kan løses i polynomisk tid. Kan du trekke generelle konklusjoner? Forklar."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
@@ -127,7 +127,7 @@ export const EXAM_CARDS_PART_8 = [
     answer: "[[green:Polynomisk. Sjekk om G er tofargbar ved traversering, i lineær tid.]] Det fungerer fordi K3,3 er bipartitt."
   },
   {
-    id: "e26a-17", lecture: 8, theme: 4, year: 2026, term: "3. august 2026", oppg: 17,
+    id: "e26a-17", lecture: 8, theme: 6, year: 2026, term: "3. august 2026", oppg: 17,
     title: "Topologiske sorteringer og hamiltonsti", source: SRC_26A,
     text: ["Lurvik har tegnet en rettet, asyklisk graf (DAG). Han påstår (a) at den har minst to ulike topologiske sorteringer, og (b) at den inneholder en rettet hamiltonsti, altså en sti som besøker hver node nøyaktig én gang. Tror du han har rett? Forklar kort."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",

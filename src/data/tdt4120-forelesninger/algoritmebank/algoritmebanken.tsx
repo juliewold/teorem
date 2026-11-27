@@ -6,10 +6,9 @@ import { BS_CODE, DY_CODE, HA_CODE, IN_CODE, LI_CODE, MS_CODE, QS_CODE, QU_CODE,
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
-import { SimAddr, SimCircuit, SimHamCycle, SimPerfect, SimSCC, SimSubsetSum, SimTreeMin, SimVertexCover } from "../forelesning-12/sim-ekstra";
+import { SimAddr, SimCircuit, SimHamCycle, SimPerfect, SimSubsetSum, SimTreeMin, SimVertexCover } from "../forelesning-12/sim-ekstra";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
-import { BFS_CODE, DFS_CODE, SimBFS, SimDFS } from "../forelesning-08/lec8-tegning";
-import { SimTopoV2 } from "../forelesning-08/lec8-topologisk";
+import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
 import { BF_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TC11_CODE } from "../forelesning-11/lec11-sim";
 import { EK_CODE, FF_A_CODE, SimBipMatch, SimEKA, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
@@ -50,19 +49,6 @@ export const TREE_MIN_CODE = [
 // Adresseformelen fra forelesningsslidene: a er startadressen, b er antall byte per element, s er startindeksen.
 export const ADDR_CODE = [
   { n: 1, t: "adresse(A[i]) = a + b(i − s)", m: "Alle elementene ligger like langt fra hverandre, så adressen regnes ut direkte. Oppslag er O(1), uansett hvor i tabellen vi er." }
-];
-export const TOPO_CODE = [
-  { n: 1, t: "TOPOLOGICAL-SORT(G)", m: "Ordne nodene i en rettet asyklisk graf." },
-  { n: 2, t: "kjør DFS(G) for å finne f-tidene", m: "Hver node får en sluttid f." },
-  { n: 3, t: "når en node blir ferdig, legg den først i en lenket liste", m: "Sist ferdig kommer først." },
-  { n: 4, t: "return listen", m: "Listen er en topologisk rekkefølge." }
-];
-export const SCC_CODE = [
-  { n: 1, t: "STRONGLY-CONNECTED-COMPONENTS(G)", m: "Finn grupper av noder som kan nå hverandre." },
-  { n: 2, t: "kjør DFS(G), og beregn f[u] for alle u", m: "Sluttidene brukes i steg 4." },
-  { n: 3, t: "beregn G^T: snu alle kantene", m: "" },
-  { n: 4, t: "kjør DFS(G^T), i synkende rekkefølge av f", m: "Start alltid fra noden med størst f som ikke er besøkt." },
-  { n: 5, t: "hvert DFS-tre er én sterk komponent", m: "" }
 ];
 export const GENMST_CODE = [
   { n: 1, t: "GENERIC-MST(G, w)", m: "Den generelle metoden som Kruskal og Prim bygger på." },
@@ -353,7 +339,7 @@ export const ALG_BANK = [
   { cat: "Traversering i grafer", items: [
     { n: "BFS (bredde-først-søk)", l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS },
     { n: "DFS og DFS-Visit (dybde-først-søk)", l: "8", d: "Går så dypt som mulig før den går tilbake. Gir tidsstempler og kantklassifisering.", pseudo: () => DFS_CODE, simRef: () => SimDFS },
-    { n: "Topological-Sort", l: "8", d: "Ordner noder i en rettet asyklisk graf slik at alle kanter peker fremover.", pseudo: TOPO_CODE, simRef: () => SimTopoV2 },
+    { n: "Topological-Sort", l: "8", d: "Ordner noder i en rettet asyklisk graf slik at alle kanter peker fremover.", pseudo: TOPO_CODE, simRef: () => SimTopo },
     { n: "Strongly-Connected-Components", l: "8", d: "Finner grupper av noder der alle kan nå hverandre i rettet graf.", pseudo: SCC_CODE, simRef: () => SimSCC }
   ] },
   { cat: "Minimale spenntrær", items: [
