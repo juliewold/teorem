@@ -861,8 +861,10 @@ export const ST_CODE = [
   { n: "SE2", ln: 2, t: "  return TRUE", m: "Ja, stakken er tom." },
   { n: "SE3", ln: 3, t: "else return FALSE", m: "Nei, stakken har minst ett element." },
   { hdr: true, t: "PUSH(S, x)" },
-  { n: "PU1", ln: 1, t: "S.top = S.top + 1", m: "Øk høyden: [[ptr:S.top]] får ett hakk mer, og stakken får ett element til." },
-  { n: "PU2", ln: 2, t: "S[S.top] = x", m: "Skriv [[out:x]] på den nye øverste plassen." },
+  { n: "PU1", ln: 1, t: "if S.top == S.size", m: "Er stakken full? Da er det ingen ledig plass til x." },
+  { n: "PU2", ln: 2, t: "  error \"overflow\"", m: "Full stakk: feil. Ingenting legges inn." },
+  { n: "PU3", ln: 3, t: "else S.top = S.top + 1", m: "Øk høyden: [[ptr:S.top]] får ett hakk mer, og stakken får ett element til." },
+  { n: "PU4", ln: 4, t: "  S[S.top] = x", m: "Skriv [[out:x]] på den nye øverste plassen." },
   { hdr: true, t: "POP(S)" },
   { n: "PO1", ln: 1, t: "if STACK-EMPTY(S)", m: "Sjekk først at stakken ikke er tom." },
   { n: "PO2", ln: 2, t: "  error \"underflow\"", m: "Tom stakk: feil. Ingenting å ta ut." },
@@ -882,12 +884,13 @@ export function stackRun() {
   const push = (x) => {
     cnt++; const id = "s" + cnt;
     const s = { id, v: x, c: CL.out, glow: CL.out, y: 0 };
+    snap({ line: "PU1", banner: `if S.top == S.size? S.top = {{ptr:${stack.length}}}`, cond: "S.top == S.size? Nei", nxt: [{ n: "PU3", c: "nei", tag: "nei → legg inn" }], then: "Det er plass til x.", what: "Stakken har ledig plass, så PUSH kan fortsette.", why: "Ved full stakk ville PUSH gi overflow." }, []);
     stack.push(s);
-    snap({ line: "PU1", banner: `PUSH(S, {{out:${x}}}): S.top = S.top + 1 = {{ptr:${stack.length}}}`, what: `{{out:${x}}} kommer inn fra toppen. S.top øker til {{ptr:${stack.length}}}.`, why: "Stakken er LIFO: det sist lagte elementet blir først tatt ut." }, []);
+    snap({ line: "PU3", banner: `PUSH(S, {{out:${x}}}): S.top = S.top + 1 = {{ptr:${stack.length}}}`, what: `{{out:${x}}} kommer inn fra toppen. S.top øker til {{ptr:${stack.length}}}.`, why: "Stakken er LIFO: det sist lagte elementet blir først tatt ut." }, []);
     s.y = null; s.glow = null;
-    snap({ line: "PU2", banner: `S[{{ptr:${stack.length}}}] = {{out:${x}}}`, what: `{{out:${x}}} ligger nå på plass {{ptr:${stack.length}}}, og er den nye toppen.`, why: "S.top peker alltid på det øverste elementet." }, []);
+    snap({ line: "PU4", banner: `S[{{ptr:${stack.length}}}] = {{out:${x}}}`, what: `{{out:${x}}} ligger nå på plass {{ptr:${stack.length}}}, og er den nye toppen.`, why: "S.top peker alltid på det øverste elementet." }, []);
     stack.forEach(t => { t.c = CL2.val; t.glow = null; });
-    snap({ line: "PU2", banner: `Stakken har {{max:${stack.length}}} elementer`, what: "Tallene under er uendret. Bare toppen er endret.", why: "PUSH rører bare øverste plass, så det tar konstant tid." }, []);
+    snap({ line: "PU4", banner: `Stakken har {{max:${stack.length}}} elementer`, what: "Tallene under er uendret. Bare toppen er endret.", why: "PUSH rører bare øverste plass, så det tar konstant tid." }, []);
   };
   const pop = () => {
     const top = stack[stack.length - 1];
@@ -921,12 +924,12 @@ export const QU_N = 4;
 export const QU_CODE = [
   { hdr: true, t: "ENQUEUE(Q, x)" },
   { n: "EN1", ln: 1, t: "Q[Q.tail] = x", m: "Skriv [[out:x]] på plassen bak i køen, der [[ptr:tail]] peker." },
-  { n: "EN2", ln: 2, t: "if Q.tail == Q.length", m: "Er [[ptr:tail]] på siste plass i tabellen?" },
+  { n: "EN2", ln: 2, t: "if Q.tail == Q.size", m: "Er [[ptr:tail]] på siste plass i tabellen?" },
   { n: "EN3", ln: 3, t: "  Q.tail = 1", m: "Ja: hopp tilbake til plass 1. Køen er sirkulær." },
   { n: "EN4", ln: 4, t: "else Q.tail = Q.tail + 1", m: "Nei: flytt [[ptr:tail]] ett hakk til høyre." },
   { hdr: true, t: "DEQUEUE(Q)" },
   { n: "DE1", ln: 1, t: "x = Q[Q.head]", m: "Les [[bad:elementet]] som står først i køen." },
-  { n: "DE2", ln: 2, t: "if Q.head == Q.length", m: "Er [[ptr:head]] på siste plass i tabellen?" },
+  { n: "DE2", ln: 2, t: "if Q.head == Q.size", m: "Er [[ptr:head]] på siste plass i tabellen?" },
   { n: "DE3", ln: 3, t: "  Q.head = 1", m: "Ja: hopp tilbake til plass 1." },
   { n: "DE4", ln: 4, t: "else Q.head = Q.head + 1", m: "Nei: flytt [[ptr:head]] ett hakk til høyre. Plassen er nå ledig." },
   { n: "DE5", ln: 5, t: "return x", m: "Returner elementet som ble tatt ut." }
@@ -954,7 +957,7 @@ export function queueRun() {
     slots[slot] = { id, v: x, y: TOP, c: CL.out, glow: CL.out };
     snap({ line: "EN1", banner: `Q[{{ptr:${slot}}}] = {{out:${x}}}`, what: `{{out:${x}}} settes inn bakerst, på plass tail = {{ptr:${slot}}}.`, why: "Bakerst er der nye elementer legges inn." });
     slots[slot].y = null; slots[slot].c = CL2.val; slots[slot].glow = null;
-    snap({ line: "EN2", banner: `tail == Q.length? {{ptr:${tail}}} == {{max:${QU_N}}}?`, cond: `{{ptr:${tail}}} == {{max:${QU_N}}}? ${tail === QU_N ? "Ja" : "Nei"}`, nxt: tail === QU_N ? [{ n: "EN3", c: "ja", tag: "sant → hopp til plass 1" }] : [{ n: "EN4", c: "nei", tag: "usant → flytt tail" }], then: tail === QU_N ? `tail står på siste plass, så den hopper tilbake til plass 1.` : `tail er ikke på siste plass, så den flyttes ett steg til høyre.`, what: tail === QU_N ? "tail står på siste plass, så den må hoppe tilbake." : "tail er ikke på siste plass.", why: "Vi sjekker det før vi flytter pekeren." });
+    snap({ line: "EN2", banner: `tail == Q.size? {{ptr:${tail}}} == {{max:${QU_N}}}?`, cond: `{{ptr:${tail}}} == {{max:${QU_N}}}? ${tail === QU_N ? "Ja" : "Nei"}`, nxt: tail === QU_N ? [{ n: "EN3", c: "ja", tag: "sant → hopp til plass 1" }] : [{ n: "EN4", c: "nei", tag: "usant → flytt tail" }], then: tail === QU_N ? `tail står på siste plass, så den hopper tilbake til plass 1.` : `tail er ikke på siste plass, så den flyttes ett steg til høyre.`, what: tail === QU_N ? "tail står på siste plass, så den må hoppe tilbake." : "tail er ikke på siste plass.", why: "Vi sjekker det før vi flytter pekeren." });
     if (tail === QU_N) {
       tail = 1;
       snap({ line: "EN3", banner: "tail = {{ptr:1}}", what: "tail hopper tilbake til plass {{ptr:1}}.", why: "Køen er sirkulær: etter siste plass kommer første plass igjen." });
@@ -967,7 +970,7 @@ export function queueRun() {
     const s = slots[head];
     s.c = CL.bad; s.glow = CL.bad;
     snap({ line: "DE1", banner: `x = Q[{{ptr:${head}}}] = {{bad:${s.v}}}`, what: `head peker på {{bad:${s.v}}}, som er først i køen. Det er det som tas ut nå.`, why: "FIFO: det første som kom inn, er det første som går ut." });
-    snap({ line: "DE2", banner: `head == Q.length? {{ptr:${head}}} == {{max:${QU_N}}}?`, cond: `{{ptr:${head}}} == {{max:${QU_N}}}? ${head === QU_N ? "Ja" : "Nei"}`, nxt: head === QU_N ? [{ n: "DE3", c: "ja", tag: "sant → hopp til plass 1" }] : [{ n: "DE4", c: "nei", tag: "usant → flytt head" }], then: head === QU_N ? `head står på siste plass, så den hopper tilbake til plass 1.` : `head er ikke på siste plass, så den flyttes ett steg til høyre.`, what: head === QU_N ? "head står på siste plass, så den hopper tilbake." : "head er ikke på siste plass.", why: "Samme sjekk som for tail, bare for enden av køen." });
+    snap({ line: "DE2", banner: `head == Q.size? {{ptr:${head}}} == {{max:${QU_N}}}?`, cond: `{{ptr:${head}}} == {{max:${QU_N}}}? ${head === QU_N ? "Ja" : "Nei"}`, nxt: head === QU_N ? [{ n: "DE3", c: "ja", tag: "sant → hopp til plass 1" }] : [{ n: "DE4", c: "nei", tag: "usant → flytt head" }], then: head === QU_N ? `head står på siste plass, så den hopper tilbake til plass 1.` : `head er ikke på siste plass, så den flyttes ett steg til høyre.`, what: head === QU_N ? "head står på siste plass, så den hopper tilbake." : "head er ikke på siste plass.", why: "Samme sjekk som for tail, bare for enden av køen." });
     const oldHead = head;
     const out_ = { id: s.id, v: s.v, x: colX(oldHead - 1, QU_N), y: TOP - 40, c: CL.bad, op: 0 };
     if (head === QU_N) {
@@ -1003,12 +1006,12 @@ export const LI_CODE = [
   { n: "LS2", ln: 2, t: "while x ≠ NIL and x.key ≠ k", m: "Så lenge vi ikke er forbi slutten og ikke har funnet [[k:k]] ..." },
   { n: "LS3", ln: 3, t: "  x = x.next", m: "... gå til neste node." },
   { n: "LS4", ln: 4, t: "return x", m: "Returner noden som har nøkkel [[k:k]], eller NIL." },
-  { hdr: true, t: "LIST-INSERT(L, x)" },
-  { n: "LI1", ln: 1, t: "x.next = L.head", m: "Den nye noden peker på den gamle første noden." },
-  { n: "LI2", ln: 2, t: "if L.head ≠ NIL", m: "Finnes det en gammel første node?" },
-  { n: "LI3", ln: 3, t: "  L.head.prev = x", m: "Den gamle noden peker tilbake på den nye." },
-  { n: "LI4", ln: 4, t: "L.head = x", m: "[[ptr:head]] peker nå på den nye noden." },
-  { n: "LI5", ln: 5, t: "x.prev = NIL", m: "Den nye noden er først, så ingen node står før den." },
+  { hdr: true, t: "LIST-PREPEND(L, x)" },
+  { n: "LI1", ln: 1, t: "x.next = L.head", m: "Forrige hode kommer nå etter x." },
+  { n: "LI2", ln: 2, t: "x.prev = NIL", m: "Det er ingen noder før x." },
+  { n: "LI3", ln: 3, t: "if L.head ≠ NIL", m: "Finnes det en forrige node, som nå har x som forgjenger?" },
+  { n: "LI4", ln: 4, t: "  L.head.prev = x", m: "Den forrige noden har x som forgjenger." },
+  { n: "LI5", ln: 5, t: "L.head = x", m: "[[ptr:head]] peker nå på x. Kryssreferansene er på plass." },
   { hdr: true, t: "LIST-DELETE(L, x)" },
   { n: "LD1", ln: 1, t: "if x.prev ≠ NIL", m: "Har x en forgjenger?" },
   { n: "LD2", ln: 2, t: "  x.prev.next = x.next", m: "Forgjengeren peker forbi x, til x sin neste node." },
@@ -1038,13 +1041,13 @@ export function listRun() {
     const oldTxt = old.length ? `{{val:${old[0].key}}}` : "NIL";
     snap({ line: "LI1", banner: `x.next = L.head: {{out:${key}}} peker på ${oldTxt}`, what: `Den nye noden {{out:${key}}} lages først. Den peker på den gamle første noden.`, why: "Vi kobler den nye noden til listen før vi endrer head." }, [], [{ x1: colX(0, 5), x2: colX(1, 5), dx1: 27, dx2: -27, y1: ROW - 14, y2: ROW - 14, c: CL.out }]);
     nodes[0].c = CL2.val; nodes[0].glow = null; nodes[0].tag = null;
+    snap({ line: "LI2", banner: "x.prev = NIL", what: `{{out:${key}}} har ingen forgjenger, så prev er NIL.`, why: "Det er den første noden i listen." });
     if (old.length) {
-      snap({ line: "LI2", banner: "if L.head ≠ NIL: ja", cond: "L.head ≠ NIL? Ja", nxt: [{ n: "LI3", c: "ja", tag: "sant → oppdater gammel første" }], then: `Det finnes en gammel første node, så den må peke tilbake på den nye.`, what: "Listen har en gammel første node, så vi må oppdatere den.", why: "Hvis listen var tom, ville det ikke finnes en gammel node å oppdatere." });
-      snap({ line: "LI3", banner: `L.head.prev = {{out:${key}}}`, what: `Den gamle første noden ({{val:${old[0].key}}}) peker nå tilbake på {{out:${key}}}.`, why: "Dobbeltlenket liste: begge veier må stemme." }, [], [{ x1: colX(1, 5), x2: colX(0, 5), dx1: -27, dx2: 27, y1: ROW + 34, y2: ROW + 34, c: CL2.ptr, dash: true }]);
+      snap({ line: "LI3", banner: "if L.head ≠ NIL: ja", cond: "L.head ≠ NIL? Ja", nxt: [{ n: "LI4", c: "ja", tag: "sant → oppdater gammel første" }], then: `Det finnes en gammel første node, så den må peke tilbake på den nye.`, what: "Listen har en gammel første node, så vi må oppdatere den.", why: "Hvis listen var tom, ville det ikke finnes en gammel node å oppdatere." });
+      snap({ line: "LI4", banner: `L.head.prev = {{out:${key}}}`, what: `Den gamle første noden ({{val:${old[0].key}}}) peker nå tilbake på {{out:${key}}}.`, why: "Dobbeltlenket liste: begge veier må stemme." }, [], [{ x1: colX(1, 5), x2: colX(0, 5), dx1: -27, dx2: 27, y1: ROW + 34, y2: ROW + 34, c: CL2.ptr, dash: true }]);
     }
     nodes[0].tag = "head"; nodes[0].tc = CL2.ptr;
-    snap({ line: "LI4", banner: `L.head = {{out:${key}}}`, what: `head peker nå på {{out:${key}}}, som er den nye første noden.`, why: "Dette er den eneste endringen av head." });
-    snap({ line: "LI5", banner: "x.prev = NIL", what: `{{out:${key}}} har ingen forgjenger, så prev er NIL.`, why: "Det er den første noden i listen." });
+    snap({ line: "LI5", banner: `L.head = {{out:${key}}}`, what: `head peker nå på {{out:${key}}}, som er den nye første noden.`, why: "Dette er den eneste endringen av head." });
     nodes.forEach(nd => { nd.c = CL2.val; nd.glow = null; });
   };
   const search = (key) => {
@@ -1092,9 +1095,9 @@ export function listRun() {
 export const LI_STEPS = listRun();
 export function SimList() {
   return (
-    <AlgoPlayer title="Dobbeltlenket liste: LIST-INSERT, LIST-SEARCH og LIST-DELETE" steps={LI_STEPS} codeLines={LI_CODE} legend={[[CL.out, "Ny node"], [CL.cur, "x (søkepeker)"], [CL.ok, "Funnet"], [CL.bad, "Fjernes"], [CL.mov, "next →"], [CL2.ptr, "prev ←"]]}
+    <AlgoPlayer title="Dobbeltlenket liste: LIST-PREPEND, LIST-SEARCH og LIST-DELETE" steps={LI_STEPS} codeLines={LI_CODE} legend={[[CL.out, "Ny node"], [CL.cur, "x (søkepeker)"], [CL.ok, "Funnet"], [CL.bad, "Fjernes"], [CL.mov, "next →"], [CL2.ptr, "prev ←"]]}
       intro={"En dobbeltlenket liste har noder som peker både fremover (next) og bakover (prev). L.head peker på første node. NIL betyr at det ikke finnes noen node."}
-      start={<div className="small">Listen L er tom: L.head = NIL. Vi setter inn 7, 4 og 9 med LIST-INSERT (ny node først), søker etter 7, og sletter 4.</div>}
+      start={<div className="small">Listen L er tom: L.head = NIL. Vi setter inn 7, 4 og 9 med LIST-PREPENDT (ny node først), søker etter 7, og sletter 4.</div>}
       why={"Lenkede lister viser hvordan pekere kobles om, og hvorfor sletting er O(1) når vi har en peker til noden. Den samme tankegangen gjelder trær og grafer senere."}
       varNotes={[["L.head", "den første noden i listen"], ["x", "noden vi ser på nå"], ["x.next / x.prev", "pekere til neste og forrige node"], ["NIL", "ingen node"]]}
       render={st => <AlgoBoard h={140} items={st.items} arrows={st.arrows} />} />
@@ -1103,9 +1106,13 @@ export function SimList() {
 
 // ---- Hashtabell med kjeding (CLRS 11.2) ----
 export const HA_CODE = [
+  { t: "// h(k) = k mod m, der m = 5 er antall bøtter", m: "Hashfunksjonen velger bøtte. Det er en definisjon, ikke en linje i prosedyren." },
+  { hdr: true, t: "CHAINED-HASH-SEARCH(T, k)" },
+  { t: "  return LIST-SEARCH(T[h(k)], k)" },
   { hdr: true, t: "CHAINED-HASH-INSERT(T, x)" },
-  { t: "  // h(k) = k mod m, der m = 5 er antall bøtter", m: "Hashfunksjonen velger bøtte. Det er en definisjon, ikke en linje i prosedyren." },
-  { n: "H1", ln: 1, t: "sett x først i kjeden T[h(x.key)]", m: "Sett [[out:x]] først i kjeden i bøtta [[ptr:T]] som h(x.key) peker på. Det gamle hodet blir nummer to." }
+  { n: "H1", ln: 1, t: "  LIST-PREPEND(T[h(x.key)], x)", m: "Legg [[out:x]] først i kjeden i bøtta som h(x.key) peker på. Det gamle hodet blir nummer to." },
+  { hdr: true, t: "CHAINED-HASH-DELETE(T, x)" },
+  { t: "  LIST-DELETE(T[h(x.key)], x)" }
 ];
 export function hashRun() {
   const out = [], M = 5;
@@ -1157,13 +1164,13 @@ export function SimHash() {
 export const DY_CODE = [
   { hdr: true, t: "TABLE-INSERT(T, x)" },
   { n: "TI1", ln: 1, t: "if T.size == 0", m: "Er tabellen helt tom, uten plass? [[m:T.size]] er størrelsen." },
-  { n: "TI2", ln: 2, t: "  allocate T.table with 1 slot", m: "Lag en tabell med én plass." },
+  { n: "TI2", ln: 2, t: "  alloc T.table[1 : 1]", m: "Lag en tabell med én plass." },
   { n: "TI3", ln: 3, t: "  T.size = 1", m: "Størrelsen er nå [[m:1]]." },
   { n: "TI4", ln: 4, t: "if T.num == T.size", m: "Er tabellen full? [[m:T.num]] plasser er brukt, av [[m:T.size]]." },
-  { n: "TI5", ln: 5, t: "  allocate newTable with 2 · T.size slots", m: "Lag en ny tabell med dobbel størrelse." },
-  { n: "TI6", ln: 6, t: "  insert all items in T.table into newTable", m: "Kopier alle elementene over. Dette er den dyre delen." },
+  { n: "TI5", ln: 5, t: "  alloc A[1 : 2 · T.size]", m: "Lag en ny tabell med dobbel størrelse." },
+  { n: "TI6", ln: 6, t: "  copy T.table into A", m: "Kopier alle elementene over. Dette er den dyre delen." },
   { n: "TI7", ln: 7, t: "  free T.table", m: "Den gamle tabellen trengs ikke lenger." },
-  { n: "TI8", ln: 8, t: "  T.table = newTable", m: "T peker nå på den nye, større tabellen." },
+  { n: "TI8", ln: 8, t: "  T.table = A", m: "T peker nå på den nye, større tabellen." },
   { n: "TI9", ln: 9, t: "  T.size = 2 · T.size", m: "Oppdater størrelsen: [[m:T.size]]." },
   { n: "TI10", ln: 10, t: "insert x into T.table", m: "Legg [[out:x]] på den første ledige plassen." },
   { n: "TI11", ln: 11, t: "T.num = T.num + 1", m: "Det er [[m:T.num]] elementer i tabellen nå." }
