@@ -14,7 +14,8 @@ import { BF_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDij
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TC11_CODE } from "../forelesning-11/lec11-sim";
 import { EK_CODE, FF_A_CODE, SimBipMatch, SimEKA, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
 import { BU_CODE, KN_CODE_S, LCS_CODE_S, SimKnapsackBU, SimLCSLength, SimRodBottomUp } from "../forelesning-06/lec6-slide-sim";
-import { FK_CODE, GA_CODE, HF_CODE, SimAktivitet, SimFraksjonell, SimHuffman } from "../forelesning-07/lec7-simuleringer";
+import { FK_CODE, SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
+import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../forelesning-07/lec7-slide-sim";
 import { RED_CODE, SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
 import { N13VerifySim } from "../forelesning-13/lec13";
 import { ExamCard, colorPseudo, rt } from "../shared/felles-komponenter";
@@ -394,15 +395,15 @@ export const ALG_BANK = [
       props: ["NP-hardt", "Bottom-up", "Rekonstruksjon fra tabellen"] }
   ] },
   { cat: "Grådige algoritmer", items: [
-    { n: "Aktivitetsutvelgelse", l: "7", d: "Velger flest mulig aktiviteter som ikke overlapper, ved alltid å ta den som slutter tidligst.", sim: SimAktivitet, pseudo: GA_CODE,
-      runtime: "Θ(n lg n): sorteringen dominerer, og gjennomgangen er Θ(n).",
+    { n: "Aktivitetsutvelgelse", l: "7", d: "Velger flest mulig aktiviteter som ikke overlapper, ved alltid å ta den som slutter tidligst.", sim: SimActivitySelector, pseudo: ACT_CODE,
+      runtime: "Θ(n) når aktivitetene er sortert etter sluttid. Med sortering blir det Θ(n lg n).",
       correctness: "Den tidligst sluttende aktiviteten kan byttes inn i en optimal løsning, og resten er en mindre instans av samme type.",
       props: ["Grådig etter sluttid", "Ingen tabell", "Optimal"] },
     { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7", d: "Tar gjenstander etter kilopris, og en brøkdel av den siste, slik at sekken fylles best mulig.", sim: SimFraksjonell, pseudo: FK_CODE,
       runtime: "Θ(n lg n) for sorteringen, og Θ(n) for å fylle sekken.",
       correctness: "Den beste verdien per kilo kan byttes inn: en mindre verdifull kilo kan erstattes med en mer verdifull, uten å endre vekten.",
       props: ["Grådig etter kilopris", "Brøkdeler er lov", "Ikke optimal for 0-1"] },
-    { n: "Huffman-koding", l: "7", d: "Bygger et binært kodetre der sjeldne tegn får lengre koder, ved å slå sammen de to minste trærne.", sim: SimHuffman, pseudo: HF_CODE,
+    { n: "Huffman-koding", l: "7", d: "Bygger et binært kodetre der sjeldne tegn får lengre koder, ved å slå sammen de to minste trærne.", sim: SimHuffman, pseudo: HUFF_CODE,
       runtime: "Θ(n lg n) med en prioritetskø (min-haug).",
       correctness: "Optimal delstruktur og grådighetsegenskapen: de to minste tegnene kan ligge som søsken på dypeste nivå i en optimal kode.",
       props: ["Prefiksfri", "Grådig sammenslåing", "Kodelengde = dybde"] },

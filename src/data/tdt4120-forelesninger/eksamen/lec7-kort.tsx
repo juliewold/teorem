@@ -35,7 +35,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:Det kontinuerlige ryggsekkproblemet og aktivitetsutvelgelse.]] Stavkutting, 0-1-ryggsekk og LCS krever dynamisk programmering."
   },
   {
-    id: "o7-2", lecture: 7, theme: 2, practice: true, multi: true, ovNo: "7", oppg: 2, year: 2026, term: "øving 7", support: false,
+    id: "o7-2", lecture: 7, theme: 1, practice: true, multi: true, ovNo: "7", oppg: 2, year: 2026, term: "øving 7", support: false,
     title: "Egenskaper for grådige algoritmer", source: SRC_O7,
     text: ["Hvilke egenskaper trenger vi for at et problem kan løses av en grådig algoritme?"],
     note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
@@ -181,7 +181,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:Aktivitet 7.]] Første valg er a1, og den første aktiviteten som starter etter kl. 3 er a7."
   },
   {
-    id: "e23d-4", lecture: 7, theme: 5, year: 2023, term: "12. desember 2023", oppg: 4,
+    id: "e23d-4", lecture: 7, theme: 4, year: 2023, term: "12. desember 2023", oppg: 4,
     title: "Huffman-koden for e", source: SRC_23D,
     text: [
       "Du har oppgitt følgende frekvenser for alfabetet a, …, h: a:1 b:1 c:2 d:3 e:5 f:8 g:13 h:21.",
@@ -206,7 +206,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:4 siffer.]] Koden for e har lengde 4, fordi e ligger på dybde 4 i Huffman-treet."
   },
   {
-    id: "o7-13", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 13, year: 2026, term: "øving 7", support: false,
+    id: "o7-13", lecture: 7, theme: 4, practice: true, ovNo: "7", oppg: 13, year: 2026, term: "øving 7", support: false,
     title: "Huffman-koden for C", source: SRC_O7,
     text: ["Du har en tekstfil som kun bruker bokstavene A, B, C og D, med frekvenser A = 2, B = 2, C = 5 og D = 10. Hva blir koden for C når du bruker Huffman?"],
     ownOptions: true,
@@ -228,7 +228,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:01]]. C ligger i venstre barn av roten, og der er det høyre barnet med kode 1."
   },
   {
-    id: "o7-14", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 14, year: 2026, term: "øving 7", support: false,
+    id: "o7-14", lecture: 7, theme: 4, practice: true, ovNo: "7", oppg: 14, year: 2026, term: "øving 7", support: false,
     title: "Lengden på en Huffman-kodet fil", source: SRC_O7,
     text: ["Du har en tekstfil som bruker bokstavene A til F, med frekvenser A = 86, B = 253, C = 127, D = 53, E = 210 og F = 116. Hva blir lengden på den huffmankodede filen i bit?"],
     ownOptions: true,
@@ -301,7 +301,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:Binærsøk over d, med grådig test for k punkter med avstand minst d.]] Hver test er $\\Theta(n)$, og det er $\\lg m$ tester."
   },
   {
-    id: "e26a-9", lecture: 7, theme: 4, year: 2026, term: "3. august 2026", oppg: 9,
+    id: "e26a-9", lecture: 7, theme: 2, year: 2026, term: "3. august 2026", oppg: 9,
     title: "Kontinuerlig ryggsekk", source: SRC_26A,
     text: [
       "I en instans av det kontinuerlige ryggsekkproblemet (fractional knapsack) har du tre gjenstander med verdier v = ⟨32, 30, 45⟩ og vekter w = ⟨8, 12, 15⟩. Kapasiteten W er 20.",
@@ -327,7 +327,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:68.]] Ta hele gjenstand 1, og 12/15 av gjenstand 3."
   },
   {
-    id: "o7-9", lecture: 7, theme: 6, practice: true, ovNo: "7", oppg: 9, year: 2026, term: "øving 7", support: false,
+    id: "o7-9", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 9, year: 2026, term: "øving 7", support: false,
     title: "Vasking av hotellrom", source: SRC_O7,
     text: [
       "Hotellet vil vaske så mange rom som mulig mens gjestene er ute. Hver gjest er ute til en seneste sluttid, og hvert rom tar en viss tid å vaske. Én ansatt. Algoritmen er: sorter etter tidsfrist synkende, og sett hvert rom inn på det seneste ledige tidsintervallet før fristen.",
