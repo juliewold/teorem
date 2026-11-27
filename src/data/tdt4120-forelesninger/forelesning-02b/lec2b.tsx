@@ -4,7 +4,6 @@ import * as React from "react";
 import { ExamSection, Why, rt } from "../shared/felles-komponenter";
 import { SimReduction } from "./lec2b-reduksjon-sim";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
-import { LECTURE3 } from "../forelesning-03/lec3-splitt-og-hersk";
 
 // ---------- Forelesning 2b: Problemer og reduksjoner ----------
 // Støttestoff i pensumheftet 2026 (læringsmål B6–B7). Reduksjoner brukes i forelesning 13 og 14.
@@ -267,5 +266,4 @@ export const LECTURE_ENTRY_2B = {
     }
   ]
 };
-export const LECTURE_ENTRY_3 = LECTURE3;
 

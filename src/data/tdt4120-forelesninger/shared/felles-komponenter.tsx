@@ -14,10 +14,10 @@ export function C(props) { return <span className={"c-" + props.c}>{props.childr
 // Verdiboks: samme utseende som elementene i animasjonen (farge, kantlinje og avrunding).
 // Brukes i forklaringer, betingelser, banner og variabler.
 export const VB_ROLE_BY_CLS = { "v-p": "p", "v-r": "r", "v-q": "q", "v-x": "key", "v-L": "L", "v-Rt": "Rt", "v-j": "j", "v-i": "i", "v-key": "key", "v-m": "max", "v-k": "k", "v-ptr": "ptr", "v-n": "n", "v-A": "plain", "v-d": "d", "v-C": "C", "v-B": "B", "v-w": "plain", "v-y": "y", "v-z": "z" };
+import { VAR_CLS, VARC } from "./felles-farger";
+export { VAR_CLS, VARC };
 // Ett felles fargesystem: variabelnavnet bestemmer fargen. Alle simuleringer bruker VARC (farger) og VAR_CLS (klasser).
 // Fargene er definert én gang i CSS (--v-*, i p1-head.html). Endre dem der.
-export const VAR_CLS = { l: "v-L", largest: "v-m", y: "v-y", z: "v-z", root: "v-ptr", i: "v-i", j: "v-j", k: "v-k", n: "v-n", n1: "v-n", n2: "v-n", v: "v-n", m: "v-m", p: "v-p", q: "v-q", r: "v-r", A: "v-A", key: "v-key", x: "v-key", L: "v-L", R: "v-Rt", d: "v-d", C: "v-C", B: "v-B", w: "v-w" };
-export const VARC = { i: "var(--v-i)", j: "var(--v-j)", k: "var(--v-k)", n: "var(--v-n)", m: "var(--v-m)", p: "var(--v-p)", q: "var(--v-q)", key: "var(--v-key)", r: "var(--v-r)", A: "var(--v-A)", L: "var(--v-L)", R: "var(--v-R)", y: "var(--v-y)", z: "var(--v-z)", d: "var(--v-d)", C: "var(--v-C)", B: "var(--v-B)", ptr: "var(--v-ptr)" };
 export function VB(props) {
   // A[indeks] i en boks: A får turkis farge som i kodepanelet, indeksen beholder rollens farge.
   const ch = props.children;
@@ -508,13 +508,13 @@ export function SingleExamCard({ card }) {
 }
 
 // Viser eksamenskort i et tema. Samme kort gjenbrukes i eksamensbanken.
-export function ExamSection({ ids }) {
+export function ExamSection({ ids, title }) {
   const all = getExamCards() || [];
   const cards = ids.map(id => all.find(c => c.id === id)).filter(Boolean);
   if (!cards.length) return null;
   return (
     <section aria-label="Eksamensoppgaver">
-      <h3>Eksamensoppgaver til dette temaet</h3>
+      <h3>{title || "Eksamensoppgaver til dette temaet"}</h3>
       <p className="muted small">Velg et svar først. Løsningen vises etterpå.</p>
       {cards.map(c => <ExamCard key={c.id} card={c} />)}
     </section>

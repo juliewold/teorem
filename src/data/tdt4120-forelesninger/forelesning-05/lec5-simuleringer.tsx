@@ -2,7 +2,8 @@
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import * as React from "react";
 import { AlgoBoard, CL, colX } from "../shared/felles-algoritmefigurer";
-import { VARC, Vars, rt } from "../shared/felles-komponenter";
+import { Vars, rt } from "../shared/felles-komponenter";
+import { VARC } from "../shared/felles-farger";
 import { CodePanel, StartArray } from "../shared/felles-simuleringer-clrs";
 
 // ---------- Forelesning 5: rotfestede trær, hauger og binære søketrær (simuleringer) ----------

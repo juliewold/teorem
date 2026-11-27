@@ -2,7 +2,7 @@
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { AlgoPlayer, CL2, StartArray } from "../shared/felles-simuleringer-clrs";
 import { CL } from "../shared/felles-algoritmefigurer";
-import { VARC } from "../shared/felles-komponenter";
+import { VARC } from "../shared/felles-farger";
 
 // ---------- Grafer: tegning og simuleringer (forelesning 8) ----------
 // Noder er sirkler med en bokstav. Fargen viser tilstanden:

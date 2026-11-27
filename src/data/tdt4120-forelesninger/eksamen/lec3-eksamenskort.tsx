@@ -183,7 +183,7 @@ export const EXAM_CARDS_PART_2 = [
     answer: "[[green:Quicksort, Insertion-Sort, Reverse, Merge-Sort]] og [[green:Quicksort, Reverse, Merge-Sort, Insertion-Sort]] er begge riktige."
   },
   {
-    id: "o3-4", lecture: 3, theme: 5, practice: true, ovNo: "3", oppg: 4, year: 2026, term: "øving 3", support: false,
+    id: "o3-4", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 4, year: 2026, term: "øving 3", support: false,
     title: "Partition: hva er garantert?", source: SRC_O3,
     text: ["Hvilke av utsagnene er sanne om å kjøre PARTITION(A, 1, n), der n er lengden til A?", "A[1] ≤ A[n] etter Partition.", "A er sortert etter Partition, uansett hvordan A ser ut før.", "Hvis A er sortert før Partition, er kjøretiden Θ(n²).", "A forblir uendret hvis A[n] er strengt større enn alle andre elementer før Partition."],
     note: "Flere utsagn kan være sanne. Velg alle du mener er sanne, og trykk Sjekk svar.",
@@ -208,7 +208,7 @@ export const EXAM_CARDS_PART_2 = [
     answer: "[[green:Riktige: første og fjerde utsagn.]] Partition er lineær, og den sorterer ikke tabellen."
   },
   {
-    id: "o3-21", lecture: 3, theme: 6, practice: true, ovNo: "3", oppg: 21, year: 2026, term: "øving 3", support: false,
+    id: "o3-21", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 21, year: 2026, term: "øving 3", support: false,
     title: "Rekurrens med ulikhet: T(n) ≥ 7T(n/4) + Θ(n lg n)", source: SRC_O3,
     text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩾ 7T(n/4) + Θ(n lg n). Hva stemmer om T(n)?", "Velg alle som stemmer."],
     note: "Flere svar kan være riktige. Med ulikhet gir masterteoremet bare en nedre grense.",
@@ -237,7 +237,7 @@ export const EXAM_CARDS_PART_2 = [
     answer: "$" + xc("t3", "\\Omega(n^{" + xc("c", "\\log_4 7") + "})") + "$ og $" + xc("t3", "\\Omega(n \\lg n)") + "$ er riktige. Med ulikhet gir bare Ω en gyldig konklusjon."
   },
   {
-    id: "o3-22", lecture: 3, theme: 6, practice: true, ovNo: "3", oppg: 22, year: 2026, term: "øving 3", support: false,
+    id: "o3-22", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 22, year: 2026, term: "øving 3", support: false,
     title: "To ulikheter: T ≤ 3T(n/4) og T ≥ 2T(n/3)", source: SRC_O3,
     text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩽ 3T(n/4) + Θ(n lg n) og T(n) ⩾ 2T(n/3) + O(n).", "Hva stemmer om T(n)? Velg alle som stemmer."],
     note: "Flere svar kan være riktige. Den første ulikheten gir en øvre grense, og den andre en nedre grense.",
@@ -269,7 +269,7 @@ export const EXAM_CARDS_PART_2 = [
     answer: "$" + xc("t3", "\\Omega(n^{" + xc("c", "\\log_3 2") + "})") + "$ og $" + xc("t3", "\\mathcal{O}(n \\lg n)") + "$ er riktige, ettersom de to ulikhetene gir hver sin grense."
   },
   {
-    id: "o3-12", lecture: 3, theme: 6, practice: true, ovNo: "3", oppg: 12, year: 2026, term: "øving 3", support: false,
+    id: "o3-12", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 12, year: 2026, term: "øving 3", support: false,
     title: "Masterteoremet: T(n) = 32T(n/4) + 3n³ + 7n", source: SRC_O3,
     text: ["La T(n) = 32 · T(n/4) + 3n³ + 7n være en algoritmisk rekurrens. Hvilket tilfelle tilhører rekurrensen når du bruker masterteoremet?"],
     ownOptions: true,

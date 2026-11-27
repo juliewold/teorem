@@ -1,7 +1,7 @@
 // Migrert fra TDT4120-artifacten (16-lec4-simuleringer.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { AlgoBoard, CL, SimTree, colX, spanX } from "../shared/felles-algoritmefigurer";
-import { VARC } from "../shared/felles-komponenter";
+import { VARC } from "../shared/felles-farger";
 import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
 import { LVL } from "../algoritmebank/levels";
 
