@@ -170,7 +170,7 @@ export const EXAM_CARDS_PART_2 = [
       { t: "Reverse, Quicksort, Merge-Sort, Insertion-Sort", ok: false }
     ],
     steps: [
-      "Quicksort først: input er et binært søketre hentet nivå for nivå, så Quicksort går i [[teal:$\\Theta(n \\lg n)$]].",
+      "Quicksort først: etter løsningsforslaget deler hver pivot tabellen i to like deler, så kjøretiden er [[teal:$\\Theta(n \\lg n)$]].",
       "Insertion-Sort etter Quicksort: tabellen er allerede sortert, så det går i [[green:$\\Theta(n)$]].",
       "Reverse er lineær, og Merge-Sort sorterer i [[teal:$\\Theta(n \\lg n)$]] uansett input.",
       "[[red:Insertion-Sort først]] gir $\\Theta(n^2)$, fordi tabellen er usortert. [[red:Reverse først]] gjør at Quicksort får $\\Theta(n^2)$."

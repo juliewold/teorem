@@ -6,6 +6,31 @@ import { SRC_O3, xc } from "./lec3-eksamenskort";
 
 export const OVING_KORT_FOR_F3 = [
   {
+    id: "o3-10", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 10, year: 2026, term: "øving 3", support: false,
+    title: "Substitusjon: hvilke nedre grenser holder?", source: SRC_O3,
+    text: ["Fire algoritmer, A₁ til A₄, har kjøretid T₁(n) til T₄(n). Du vil bevise at kjøretiden er $\\Omega(n^3)$ med substitusjonsmetoden, og antar den induktive hypotesen $T_i(n) \\ge c\\,n^3$ for alle $i$.", "Etter å ha gjennomført substitusjonen for hver algoritme får du disse uttrykkene for $T_i(n')$:", "$T_1(n') \\ge c\\,n'^3 - 5n'^2$,  $T_2(n') \\ge c\\,n'^4 + 5n'^2$,  $T_3(n') \\ge c\\,n'^3 + n'$,  $T_4(n') \\ge c\\,n'^3 - 1$.", "Hvilke av algoritmene har du bevist at har kjøretid $\\Omega(n^3)$? Anta at grunntilfellene stemmer."],
+    note: "Flere svar kan være riktige. Velg alle du mener er bevist.",
+    multi: true,
+    options: [
+      { t: "A₁", ok: false },
+      { t: "A₂", ok: true },
+      { t: "A₃", ok: true },
+      { t: "A₄", ok: false }
+    ],
+    steps: [
+      "Substitusjon for en nedre grense: vi må vise at $T(n') \\ge c\\,n'^3$ følger av hypotesen. Uttrykket må være minst $c\\,n'^3$.",
+      "[[red:A₁]]: $c\\,n^3 - 5n^2$ er mindre enn $c\\,n^3$ for store $n$. Vi har ikke bevist det.",
+      "[[green:A₂]]: $c\\,n^4 + 5n^2 > c\\,n^3$, fordi $c\\,n^4$ vokser raskere.",
+      "[[green:A₃]]: $c\\,n^3 + n > c\\,n^3$. Det er bevist.",
+      "[[red:A₄]]: $c\\,n^3 - 1 < c\\,n^3$. Vi har ikke bevist det. Konstantleddet kan ikke bare ignoreres, fordi det trekker fra."
+    ],
+    thinking: ["For en nedre grense må det du får etter induksjonssteget være minst $c\\,n^3$. Hvilke ledd trekkes fra?"],
+    traps: [
+      { t: "A₁ og A₄", why: "Et negativt ledd som $-5n^2$ eller $-1$ kan gjøre uttrykket mindre enn $c\\,n^3$. Det er ikke bevist, selv om leddet er lite." }
+    ],
+    answer: "[[green:A₂ og A₃ er bevist.]] Uttrykket må være minst $c\\,n^3$, og A₂ og A₃ oppfyller det, mens A₁ og A₄ har negative ledd."
+  },
+  {
     id: "o3-2", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 2, year: 2026, term: "øving 3", support: false,
     title: "Hva heter prosedyren som deler tabellen?", source: SRC_O3,
     text: ["Hva kalles prosedyren som deler tabellen rundt et splittelement i Quicksort?"],

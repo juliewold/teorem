@@ -294,7 +294,7 @@ export function QsRuntimeFig() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 10, margin: "12px 0" }}>
       <QsCase title="Beste tilfelle" color="#16a34a" rows={[[15], [7, 7], [3, 3, 3, 3], [1, 1, 1, 1, 1, 1, 1, 1]]}
-        note="Pivot deler i to like store deler. Hvert nivå har n tall, og det er lg n nivåer." formula={"$\\Theta(n \\lg n)$"} />
+        note="Pivot deler i to omtrent like store deler. Hver deling halverer størrelsen, så det er lg n nivåer, og hvert nivå koster Θ(n)." formula={"$\\Theta(n \\lg n)$"} />
       <QsCase title="Gjennomsnittlig" color="#16a34a" rows={[[8], [3, 4], [1, 1, 1, 2]]}
         note="Tilfeldig pivot deler ofte ganske jevnt. Forventet tid er som i beste tilfelle." formula={"$\\Theta(n \\lg n)$"} />
       <QsCase title="Verste tilfelle" color="#dc2626" rows={[[8], [7], [6], [5], [4], [3], [2], [1]]}
@@ -503,6 +503,7 @@ export const LECTURE3 = {
           <div>
             <h3>1. Hva er en rekurrens?</h3>
             <div className="rule">{rt("En rekurrens er en formel for hvor mye arbeid $T(n)$ en rekursiv algoritme gjør på et problem med $n$ tall. Den bruker $T$ for de mindre kallene, og den trenger et grunntilfelle, for eksempel $T(1) = 1$.")}</div>
+            <div className="rule"><b>Algoritmisk rekurrens:</b> {rt("grunntilfellet har konstant størrelse, og rekursjonen stopper etter et endelig antall kall. Det antar vi når ikke annet er sagt.")}</div>
             <div className="rule"><b>Mål:</b> {rt("Gå fra en rekurrens til et enkelt svar, for eksempel $\\Theta(n\\lg n)$. Det gjør vi med rekursjonstre, substitusjon eller iterasjon. Masterteoremet (tema 6) er en fjerde snarvei for en bestemt form.")}</div>
 
             <h3>2. Slik setter du opp rekurrensen fra koden</h3>
@@ -942,8 +943,8 @@ export const LECTURE3 = {
           <div>
             <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene under er fra øving 3 og hører til forelesning 3. Du øver på sorteringsbegrepene, Partition og Merge på konkrete tall, og på rekurrenser med masterteoremet, rekursjonstrær og substitusjon. Løsningene følger løsningsforslaget lf-03.")}</div>
             <div className="rule"><b>Slik jobber du:</b> {rt("Prøv først uten å se på svaret. Velg svaret, og les løsningen etterpå. Hvis du bruker masterteoremet, følg de fem stegene i tema 6.")}</div>
-            <div className="warn"><b>Utelatt fra denne siden:</b> {rt("Kodeoppgavene 9 og 11 (Python), og oppgavene 20, 23 og 24. Oppgave 20 bruker variabelskifte, som ikke er i pensum. Oppgave 10 (substitusjon med ulikheter) er ikke lagt inn ennå.")}</div>
-            <ExamSection title="Øvingsoppgaver til forelesning 3" ids={["o3-2", "o3-3", "o3-4", "o3-5", "o3-6", "o3-7", "o3-8", "o3-12", "o3-13", "o3-14", "o3-15", "o3-16", "o3-17", "o3-18", "o3-19", "o3-21", "o3-22"]} />
+            <div className="warn"><b>Utelatt fra denne siden:</b> {rt("Kodeoppgavene 9 og 11 (Python), og oppgavene 20, 23 og 24. Oppgave 20 bruker variabelskifte, som ikke er i pensum.")}</div>
+            <ExamSection title="Øvingsoppgaver til forelesning 3" ids={["o3-2", "o3-3", "o3-4", "o3-5", "o3-6", "o3-7", "o3-8", "o3-10", "o3-12", "o3-13", "o3-14", "o3-15", "o3-16", "o3-17", "o3-18", "o3-19", "o3-21", "o3-22"]} />
           </div>
         );
       }
@@ -973,7 +974,6 @@ export const LECTURE3 = {
                 <tr><td><b>Merge-Sort</b></td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td></tr>
                 <tr><td><b>Quicksort</b></td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n^2)")}</td></tr>
                 <tr><td><b>Randomized-Quicksort</b></td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n^2)")}</td></tr>
-                <tr><td><b>Randomized-Select</b></td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n^2)")}</td></tr>
               </tbody>
             </table>
 
