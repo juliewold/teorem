@@ -220,6 +220,13 @@ export const SubjectPage = () => {
 
       <div className="subject-features-grid">
         <SubjectFeatureCard title="Temaer" description="Utforsk temaer, undertemaer og begreper" link={`/fag/${subject.id}/tema`} />
+        {subject.id === "tdt4120" && (
+          <SubjectFeatureCard
+            title="Forelesninger"
+            description="Forelesninger, simuleringer, algoritmebanken og eksamensoppgaver"
+            link={`/fag/${subject.id}/forelesninger`}
+          />
+        )}
         <SubjectFeatureCard
           title="Notater"
           description="Les fagnotater og sammendrag"
