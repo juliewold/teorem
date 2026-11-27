@@ -273,7 +273,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:For hvert splittpunkt: legg til L − 1, og løs venstre og høyre del. Memoiser delinstansene med start- og sluttindeks.]] Kjøretiden er $\\mathcal{O}(m^3)$ med m splittpunkter (vår analyse; fasiten gir ingen eksplisitt kjøretid)."
   },
   {
-    id: "e25a-12", lecture: 6, theme: 6, year: 2025, term: "5. august 2025", oppg: 12,
+    id: "e25a-12", lecture: 6, theme: 3, year: 2025, term: "5. august 2025", oppg: 12,
     title: "Maksimin-fordeling av kontorer", source: SRC_25A,
     text: [
       "Innen fagfeltet rettferdig fordeling (fair allocation) skal man fordele nodene i en graf på et sett med mottakere, slik at nodene hver mottaker får utgjør en sammenhengende graf. Du skal løse et spesialtilfelle der kontorene ligger i en korridor, så grafen er en sti. Hvert kontor har en positiv verdi. Vi vil finne en maksimin-fordeling: den gruppen som får lavest totalverdi, skal likevel få så høy totalverdi som mulig.",
@@ -327,3 +327,243 @@ export const EXAM_CARDS_PART_5 = [
   }
 ];
 
+
+// Øvingskort for forelesning 6 (øving 6, med lf-06). Alternativene er fra INGInious-oppgavene.
+export const SRC_O6 = { oppg: "Øving 6, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026-ARKIV/06", losn: "lf-06 (løsningsforslag til øving 6)" };
+
+export const OVING_KORT_FOR_F6 = [
+  {
+    id: "o6-2", lecture: 6, theme: 7, practice: true, multi: true, ovNo: "6", oppg: 2, year: 2026, term: "øving 6", support: false,
+    title: "Egenskaper som gjør DP nyttig", source: SRC_O6,
+    text: ["Hvilke egenskaper må et problem ha for at det skal gi mening å bruke dynamisk programmering til å løse problemet?"],
+    note: "Flere svar kan være riktige.",
+    options: [
+      { t: "Input må kun bestå av heltall.", ok: false },
+      { t: "Man må bruke rekursive funksjoner for å løse problemet.", ok: false },
+      { t: "Problemet må ha optimal delstruktur.", ok: true },
+      { t: "Det må finnes overlappende delinstanser.", ok: true },
+      { t: "Problemet må kun ha én riktig løsning.", ok: false }
+    ],
+    steps: [
+      "Optimal delstruktur gjør at delløsninger kan brukes til å bygge løsningen av hele problemet.",
+      "Overlappende delinstanser gjør at det lønner seg å lagre svarene.",
+      "Heltall, rekursjon og én løsning er ikke krav. Svaret er [[green:optimal delstruktur og overlappende delinstanser]]."
+    ],
+    thinking: ["Må input være heltall for at DP skal fungere, for eksempel i stavkapping?"],
+    traps: [{ t: "Problemet må kun ha én riktig løsning", why: "Stavkapping kan ha flere optimale løsninger med samme pris." }],
+    answer: "[[green:Optimal delstruktur og overlappende delinstanser.]] Lf-06 sier det samme."
+  },
+  {
+    id: "o6-3", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 3, year: 2026, term: "øving 6", support: false,
+    title: "Hva er optimal delstruktur?", source: SRC_O6,
+    text: ["Hva vil det si at et problem har optimal delstruktur?"],
+    options: [
+      { t: "En optimal løsning på en instans kan konstrueres fra optimale løsninger på delinstansene.", ok: true },
+      { t: "Løsningen med best tidskompleksitet er en på-stedet-algoritme.", ok: false },
+      { t: "Ingen av de andre alternativene.", ok: false },
+      { t: "Man kan løse problemet ved iterasjon, men ikke ved memoisering.", ok: false },
+      { t: "Man kan løse problemet ved memoisering, men ikke ved iterasjon.", ok: false },
+      { t: "En optimal løsning på en instans inneholder ingen av de optimale løsningene på delinstansene.", ok: false },
+      { t: "Det samme som at problemet har overlappende delinstanser.", ok: false }
+    ],
+    steps: ["Optimal delstruktur betyr at den optimale løsningen bygges av optimale delløsninger. Det er grunnen til at DP kan bruke delløsningene."],
+    thinking: ["Hva må være sant om en optimal løsning, for at vi kan bruke de optimale delløsningene?"],
+    traps: [{ t: "Det samme som overlappende delinstanser", why: "Det er en egen egenskap. Den ene forteller om løsningen, den andre om hvordan delinstansene gjentas." }],
+    answer: "[[green:En optimal løsning kan konstrueres fra optimale løsninger på delinstansene.]] CLRS s. 382."
+  },
+  {
+    id: "o6-4", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 4, year: 2026, term: "øving 6", support: false,
+    title: "Hva er overlappende delinstanser?", source: SRC_O6,
+    text: ["Hva vil det si at et problem har overlappende delinstanser?"],
+    options: [
+      { t: "Det samme som at problemet har optimal delstruktur.", ok: false },
+      { t: "Man kan løse problemet ved iterasjon, men ikke ved memoisering.", ok: false },
+      { t: "Man kan løse problemet ved memoisering, men ikke ved iterasjon.", ok: false },
+      { t: "Ingen av de andre alternativene.", ok: false },
+      { t: "Alle delinstansene kan løses i konstant tid.", ok: false },
+      { t: "Flere oppdelinger av problemet inneholder noen av de samme delinstansene.", ok: true }
+    ],
+    steps: ["Overlappende delinstanser betyr at samme delinstans dukker opp i flere grener av rekursjonen."],
+    thinking: ["Dukker samme delinstans opp i to ulike oppdelinger av samme problem?"],
+    traps: [{ t: "Optimal delstruktur", why: "Det er en annen egenskap. Den handler om hvordan løsningen settes sammen." }],
+    answer: "[[green:Flere oppdelinger av problemet inneholder noen av de samme delinstansene.]] CLRS s. 387."
+  },
+  {
+    id: "o6-5", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 5, year: 2026, term: "øving 6", support: false,
+    title: "Stavkapping: r7 for en gitt pris", source: SRC_O6,
+    text: ["La n = 7 og p = ⟨1, 4, 3, 6, 8, 5, 9⟩ være en instans av stavkappingsproblemet. Hva blir den maksimale inntekten r7?"],
+    options: [
+      { t: "13", ok: true }, { t: "12", ok: false }, { t: "16", ok: false }, { t: "7", ok: false }, { t: "9", ok: false }, { t: "14", ok: false }
+    ],
+    steps: [
+      "r1 = 1, r2 = max(1 + 1, 4) = 4, r3 = max(1 + 4, 3) = 5, r4 = max(1 + 5, 4 + 4, 6) = 8.",
+      "r5 = max(1 + 8, 4 + 5, 5 + 4, 8) = 9, r6 = max(1 + 9, 4 + 8, 5 + 5, 5) = 12.",
+      "r7 = max(1 + 12, 4 + 9, 5 + 8, 9) = 13. Svaret er [[green:13]]: to biter 2, 2, 2 og 1."
+    ],
+    thinking: ["Hvilke par av delstaver gir størst sum, når du har løst alle kortere lengder?"],
+    traps: [{ t: "12", why: "Det er r6, ikke r7." }],
+    answer: "[[green:13]] (biter 2, 2, 2, 1). Lf-06 bruker samme rekurrens."
+  },
+  {
+    id: "o6-6", lecture: 6, theme: 7, practice: true, multi: true, ovNo: "6", oppg: 6, year: 2026, term: "øving 6", support: false,
+    title: "Stavkapping: hvilke oppdelinger kan ikke være optimale?", source: SRC_O6,
+    text: ["For en gitt instans av stavkappingsproblemet finnes det kun én optimal løsning når n = 6. Denne løsningen deler staven i en del av lengde 2 og en av lengde 4. Uten å vite noe mer om prisene, hvilke oppdelinger kan garantert ikke være løsninger når n = 8?"],
+    note: "Flere svar kan være riktige.",
+    options: [
+      { t: "4 staver av lengde 2.", ok: true },
+      { t: "2 staver av lengde 2 og 1 stav av lengde 4.", ok: true },
+      { t: "2 staver av lengde 3 og 1 stav av lengde 2.", ok: true },
+      { t: "1 stav av lengde 3 og 1 stav av lengde 5.", ok: false },
+      { t: "2 staver av lengde 4.", ok: false },
+      { t: "8 staver av lengde 1.", ok: true }
+    ],
+    steps: [
+      "Hvis p2 + p4 > 6 · p1 og p2 + p4 > 2 · p3 og p4 > 2 · p2, kan ingen oppdeling med 6 staver av lengde 1, to av lengde 3, eller fire av lengde 2 være bedre.",
+      "Hver av de fire alternativene kan erstattes av en stav av lengde 2 og en av lengde 4, med høyere pris.",
+      "Oppdelingene 3 + 5 og 4 + 4 kan være optimale, så de kan ikke utelukkes. Svaret er [[green:de fire markerte]]."
+    ],
+    thinking: ["Hvilke oppdelinger kan erstattes av 2 + 4 og få større pris?"],
+    traps: [{ t: "1 stav av lengde 3 og 1 stav av lengde 5", why: "Den kan være optimal for noen priser, så den kan ikke utelukkes." }],
+    answer: "[[green:4 staver av lengde 2, 2 staver av lengde 2 og 1 stav av lengde 4, 2 staver av lengde 3 og 1 stav av lengde 2, og 8 staver av lengde 1.]] Lf-06."
+  },
+  {
+    id: "o6-8", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 8, year: 2026, term: "øving 6", support: false,
+    title: "Stavkapping med kostnad per deling", source: SRC_O6,
+    text: ["I stavkappingsproblemet antas det at vi kan dele staven uten kostnad. Anta i stedet at hver deling koster k. La k = 2, n = 7 og p = ⟨1, 4, 3, 6, 8, 5, 9⟩. Hva blir r7?"],
+    options: [
+      { t: "5", ok: false }, { t: "16", ok: false }, { t: "9", ok: false }, { t: "10", ok: true }, { t: "13", ok: false }, { t: "12", ok: false }, { t: "7", ok: false }
+    ],
+    steps: [
+      "Rekurrensen blir r_j = max(max_i(r_i + r_{j−i} − k), p_j).",
+      "r1 = 1, r2 = 4, r3 = 3, r4 = 6, r5 = 8, r6 = 8. r7 = max(1 + 8 − 2, 4 + 8 − 2, 3 + 6 − 2, 9) = max(7, 10, 7, 9) = 10.",
+      "Svaret er [[green:10]], med biter 2 og 5."
+    ],
+    thinking: ["Hvor mange delinger trengs for biter 2 og 5, og hva koster de?"],
+    traps: [{ t: "13", why: "Det er uten kostnad per deling." }],
+    answer: "[[green:10]]. Lf-06 gir samme svar."
+  },
+  {
+    id: "o6-10", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 10, year: 2026, term: "øving 6", support: false,
+    title: "Fordeler med memoisering", source: SRC_O6,
+    text: ["Hvilke fordeler får man hvis man bruker memoisering over iterasjon i dynamisk programmering (top-down over bottom-up)?"],
+    options: [
+      { t: "Man må generelt utføre mindre ekstra arbeid.", ok: false },
+      { t: "Man slipper å løse samme delinstans flere ganger.", ok: false },
+      { t: "Man kan potensielt ende opp med å løse færre delinstanser.", ok: true },
+      { t: "Man vil alltid oppnå en bedre tidskompleksitet.", ok: false }
+    ],
+    steps: ["Memoisering løser bare de delinstansene som trengs. Den har mer overhead, og gir ikke alltid bedre tidskompleksitet."],
+    thinking: ["Hva gjør bottom-up med delinstanser som ikke trengs?"],
+    traps: [{ t: "Mindre ekstra arbeid", why: "Memoisering har mer overhead, fordi vi må holde styr på cachen og rekursive kall." }],
+    answer: "[[green:Man kan potensielt ende opp med å løse færre delinstanser.]] CLRS s. 368."
+  },
+  {
+    id: "o6-11", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 11, year: 2026, term: "øving 6", support: false,
+    title: "Fordeler med iterasjon", source: SRC_O6,
+    text: ["Hvilke fordeler får man hvis man bruker iterasjon over memoisering i dynamisk programmering (bottom-up over top-down)?"],
+    options: [
+      { t: "Man slipper å løse samme delinstans flere ganger.", ok: false },
+      { t: "Man må generelt utføre mindre ekstra arbeid.", ok: true },
+      { t: "Man vil alltid oppnå en bedre tidskompleksitet.", ok: false },
+      { t: "Man kan potensielt ende opp med å løse færre delinstanser.", ok: false }
+    ],
+    steps: ["Bottom-up har ingen rekursive kall og ingen cache-oppslag, så det er mindre ekstra arbeid. Det kan også løse flere delinstanser enn nødvendig."],
+    thinking: ["Hva må en memoisert løsning gjøre hver gang den kaller seg selv?"],
+    traps: [{ t: "Færre delinstanser", why: "Det er fordelen med memoisering, ikke iterasjon." }],
+    answer: "[[green:Man må generelt utføre mindre ekstra arbeid.]]"
+  },
+  {
+    id: "o6-12", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 12, year: 2026, term: "øving 6", support: false,
+    title: "Quicksort og memoisering", source: SRC_O6,
+    text: ["Quicksort bygger på splitt-og-hersk, og deler derfor en instans opp i delinstanser som løses hver for seg. Kan vi bruke memoisering i quicksort for å oppnå en bedre tidskompleksitet?"],
+    options: [
+      { t: "Nei, fordi quicksort ikke er en stabil sorteringsalgoritme.", ok: false },
+      { t: "Nei, fordi quicksort sorterer på stedet (in-place).", ok: false },
+      { t: "Nei, fordi dekomponeringen ikke har overlappende delinstanser.", ok: true },
+      { t: "Nei, fordi dekomponeringen ikke har optimal delstruktur.", ok: false },
+      { t: "Ja.", ok: false }
+    ],
+    steps: ["Delinstansene til venstre og høyre for pivoten er disjunkte. Ingen delinstans kommer tilbake, så memoisering hjelper ikke."],
+    thinking: ["Kan to ulike pivoter gi samme delinstans?"],
+    traps: [{ t: "Ja", why: "Quicksort løser hver delinstans bare én gang, så cachen ville aldri blitt brukt." }],
+    answer: "[[green:Nei, fordi dekomponeringen ikke har overlappende delinstanser.]]"
+  },
+  {
+    id: "o6-13", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 13, year: 2026, term: "øving 6", support: false,
+    title: "Antall stier i et rutenett", source: SRC_O6,
+    text: ["I et rutenett starter man i (1, 1) og skal til (i, j). Man kan bare gå ett steg ned eller ett steg mot høyre. La f(i, j) være antall unike stier fra (1, 1) til (i, j). Da er f(1, 2) = 1 og f(3, 3) = 6. Hva er f(2, 3)?"],
+    options: [
+      { t: "1", ok: false }, { t: "0", ok: false }, { t: "5", ok: false }, { t: "3", ok: true }, { t: "2", ok: false }, { t: "6", ok: false }, { t: "4", ok: false }
+    ],
+    steps: [
+      "Den siste bevegelsen kom enten ovenfra, fra (1, 3), eller fra venstre, fra (2, 2). Vi har f(2, 3) = f(1, 3) + f(2, 2).",
+      "f(1, 3) = 1, og f(2, 2) = f(1, 2) + f(2, 1) = 1 + 1 = 2.",
+      "Svaret er [[green:3]]: (ned, ned, høyre), (ned, høyre, ned) og (høyre, ned, ned)."
+    ],
+    thinking: ["Hvilke to ruter kan komme rett før (2, 3)?"],
+    traps: [{ t: "5", why: "Det er f(3, 3) − 1, ikke f(2, 3)." }],
+    answer: "[[green:3]]. Formelen er f(i, j) = f(i − 1, j) + f(i, j − 1)."
+  },
+  {
+    id: "o6-14", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 14, year: 2026, term: "øving 6", support: false,
+    title: "Rutenett med blokkerte ruter", source: SRC_O6,
+    text: ["Samme rutenett som i forrige oppgave, men nå med blokkerte ruter som ikke kan passeres. Ruter som er blokkert er (2, 3), (2, 5), (3, 6), (4, 2) og (5, 4), i et rutenett på 7 × 7. Hva blir f(5, 7)?"],
+    note: "Blokkeringene er lest av figuren i øvingen.",
+    options: [
+      { t: "70", ok: false }, { t: "35", ok: true }, { t: "130", ok: false }, { t: "210", ok: false }, { t: "23", ok: false }, { t: "84", ok: false }, { t: "330", ok: false }
+    ],
+    steps: [
+      "En blokkert rute har f = 0. Hver annen rute har f(i, j) = f(i − 1, j) + f(i, j − 1), og første rad og første kolonne er 1 der det ikke er blokkert.",
+      "Regner vi ut tabellen rad for rad, får vi f(5, 7) = 35.",
+      "Svaret er [[green:35]]. Lf-06 bruker samme formel."
+    ],
+    thinking: ["Hva skjer med f i en blokkert rute, og hva med cellene rett etter den?"],
+    traps: [{ t: "210", why: "Det er antall stier uten blokkeringer, ikke med." }],
+    answer: "[[green:35]]."
+  },
+  {
+    id: "o6-17", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 17, year: 2026, term: "øving 6", support: false,
+    title: "Segmentering av en sekvens", source: SRC_O6,
+    text: ["Gir det mening å bruke dynamisk programmering på segmentering, der hver delinstans er et sammenhengende segment av A, og du vil dele A i segmenter som summerer til tallene i B?"],
+    options: [
+      { t: "Ja", ok: true },
+      { t: "Nei, denne oppdelingen i delinstanser har ikke optimal delstruktur.", ok: false },
+      { t: "Nei, det vil ikke finnes overlappende delinstanser og oppdelingen i delinstanser har ikke optimal delstruktur.", ok: false },
+      { t: "Nei, det vil ikke finnes overlappende delinstanser.", ok: false }
+    ],
+    steps: ["Delinstansene er prefikser av A, og de overlapper. Hvert prefiks kan bygges av tidligere prefikser, så vi kan fylle en tabell T for prefikser."],
+    thinking: ["Hvor mange ulike prefikser av A finnes det, og kan de gjenbrukes?"],
+    traps: [{ t: "Nei, ingen overlapp", why: "Delinstansene overlapper: samme prefiks er del av flere segmenteringer." }],
+    answer: "[[green:Ja]]. Tabellen T[i] forteller om de første i tallene kan segmenteres."
+  },
+  {
+    id: "o6-18", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 18, year: 2026, term: "øving 6", support: false,
+    title: "Lengste vei uten gjentatte veistrekninger", source: SRC_O6,
+    text: ["Navigasjonssystemet AlgNav finner den lengste veien mellom A og B uten å bruke samme veistrekning to ganger. Gir det mening å bruke dynamisk programmering når hver delinstans er den lengste veien mellom to steder X og Y?"],
+    options: [
+      { t: "Nei, det vil da ikke finnes overlappende delinstanser.", ok: false },
+      { t: "Ja", ok: false },
+      { t: "Nei, det vil da ikke finnes overlappende delinstanser, og oppdelingen i delinstanser har ikke optimal delstruktur.", ok: false },
+      { t: "Nei, denne oppdelingen i delinstanser har ikke optimal delstruktur.", ok: true }
+    ],
+    steps: ["Den lengste veien fra A til C kan bruke en veistrekning som trengs for å komme fra C til B. Den delvise løsningen kan dermed ikke settes sammen."],
+    thinking: ["Kan lengste vei fra A til C og fra C til B bruke samme veistrekning?"],
+    traps: [{ t: "Ingen overlapp", why: "Det er overlapp, men oppdelingen mangler optimal delstruktur." }],
+    answer: "[[green:Nei, denne oppdelingen i delinstanser har ikke optimal delstruktur.]] CLRS s. 385."
+  },
+  {
+    id: "o6-19", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 19, year: 2026, term: "øving 6", support: false,
+    title: "Lengste vei i et enveisnett", source: SRC_O6,
+    text: ["AlgNav skal finne lengste vei fra A til B uten å bruke samme veistrekning to ganger, men nå bare i et veisystem der alle veistrekningene er enveiskjørte, og det ikke er mulig å komme tilbake til der man startet uten å kjøre feil vei. Gir det mening å bruke dynamisk programmering når hver delinstans er den lengste veien mellom to steder X og Y?"],
+    options: [
+      { t: "Nei, det vil da ikke finnes overlappende delinstanser, og oppdelingen i delinstanser har ikke optimal delstruktur.", ok: false },
+      { t: "Nei, denne oppdelingen i delinstanser har ikke optimal delstruktur.", ok: false },
+      { t: "Ja", ok: true },
+      { t: "Nei, det vil da ikke finnes overlappende delinstanser.", ok: false }
+    ],
+    steps: ["I et enveisnett med DAG-struktur har den lengste veien optimal delstruktur, og delveiene overlapper. Vi kan bruke DP."],
+    thinking: ["Kan to delveier i et enveisnett gjenbruke samme node?"],
+    traps: [{ t: "Nei, ingen overlapp", why: "Delinstanser kan overlappe i et nettverk med flere veier mellom samme noder." }],
+    answer: "[[green:Ja]]. Lf-06: enveiskjørte veier gir optimal delstruktur."
+  }
+];
