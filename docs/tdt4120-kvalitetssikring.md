@@ -74,6 +74,9 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
   (`forelesn03`), øving 3 med løsningsforslag og eksamenene 2023–2026. Pseudokoden for Merge-Sort, MERGE og Bisect er gjort lik lysarkene,
   og simuleringene bruker samme kode. Rekurrenstemaet og masterteoremet er skrevet om. Rekurrenskortene (e23d-3a, e24a-14, e25d-14)
   er flyttet inn i tema 2. Øving 3 har egen side (tema 7). Eksamensrepetisjonen er siste side (tema 8).
+- **2026-11-27 (forelesning 3, kontroll del 2):** Eksamenskortene `e26a-4`, `e24d-16` og `e25d-15` er kontrollert mot
+  løsningsforslagene. Øving 3 spørsmål 10 (substitusjon for Ω(n³)) er lagt inn som `o3-10`, med svar A2 og A3. Quicksort-simuleringen
+  er kjørt steg for steg, og linjesekvensen stemmer med QUICKSORT og PARTITION. Samme for RANDOMIZED-QUICKSORT.
 - **2026-11-28 (forelesning 2):** Layout for hele læremiddelet er rettet i felles stiler og komponenter (bredde følger innholdsområdet, kort og figurer
   står under hverandre på smale skjermer, ingen skjult overflow). Forelesning 2a og 2b er gjennomgått mot pensum, lysark, øvinger og
   løsningsforslag. Rettelser: stakk- og kø-pseudokode, LIST-PREPEND, kjedet hashing og TABLE-INSERT er gjort lik lysarkene.
@@ -194,14 +197,27 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
 - Øving 3, spørsmål 20: rekursjonstrær med `H(n) = H(√n) + 1` er ikke med. Oppgaveteksten i sandkassen er uklar i teksteksporten, og løsningen bruker variabelskifte.
 - Øving 3, spørsmål 23 og 24: kode, og CLRS-oppgaver uten løsningsforslag.
 - Eksamenskort `e25d-iter14` er et duplikat av `e25d-14`, og er tatt ut av visningen. Kortet ligger fortsatt i filen.
+- Tabellen med Randomized-Select i eksamensrepetisjonen er fjernet. Det er stoff for forelesning 4 (D6).
+
+**Kontroll av eksamenskort og øving (2026-11-27):**
+- `e26a-4` (Quicksort på like elementer): Θ(n²), og randomisering hjelper ikke. Samsvarer med løsningsforslaget.
+- `e24d-16` (rekkefølge på sorteringsalgoritmer): de to riktige rekkefølgene er de samme som i løsningsforslaget.
+  Teksten i forklaringen om Quicksort først er omformulert etter løsningsforslaget.
+- `e25d-15` (ligningssett): T(n) = 16T(n/4) + f(n) med f(n) = n²/2 + n²lg²n gir Θ(n²lg³n). Samsvarer med løsningsforslaget.
+- `e26a-13`, `e26a-14`, `e24d-11` (bildet av oppgaven, √(n lg n)) og øvingskortene i tema 7 er kontrollert mot teksten, og `o3-4`, `o3-12`, `o3-21`, `o3-22` og de nye kortene mot `lf-03`.
+- Øving 3 spørsmål 10 er lagt inn som `o3-10`. Det er substitusjonsmetoden, som er pensum (C6), og oppgaven har nedre grense Ω(n³).
+
+**Visuell kontroll av figurer og pseudokode (2026-11-27):**
+- Pseudokode for PARTITION (s. 385 som bilde, og linjene 154–161 som tekst), QUICKSORT (s. 414–416 som bilde) og Merge-Sort (s. 280 og 284 som bilde) er sjekket mot slidene. Alle linjene stemmer med `PART_CODE`, `QS_CODE` og `MS_CODE`.
+- Figurene for rekursjonstrær (s. 52) og Merge-Sort-treet (s. 362) er sjekket. De er enklere enn de faste tabellene i tema 2, men tydelige.
+- Ikke alle figurer på sidene 40–60, 90–150 og 160–200 er sett som bilde. Disse er kontrollert som tekst.
+- Trefigurene i tema 2 er tabeller med rader, ikke interaktive. Det er valgt med vilje, fordi de er tydelige.
+
+**Responsivitet (2026-11-27, automatisk måling og skjermbilde):**
+- 375 px og 768 px: ingen sideoverløp i tema 2, 4, 5, 6, 7 og 8.
+- 1280 px med sidepanelet åpent: ingen sideoverløp i tema 3, 4, 5 og 6. Innholdet er 1032 px bredt.
+- Med sidepanelet lukket på 1280 px ble ikke testet, fordi kontrollen for sidepanelet ikke var synlig i den testede visningen. Mobil overlapper sidepanelet innholdet, slik appen gjør for alle sider.
 
 **Åpne punkter i forelesning 3:**
-- Øving 3, spørsmål 10 (substitusjon med ulikheter for T₁–T₄, svar A2 og A3) er ikke lagt inn. Oppgaveteksten var ikke lesbar i teksteksporten.
-- Eksamenskort `e26a-4`, `e24d-16` og `e25d-15` er ikke kontrollert mot løsningsforslagene i denne gjennomgangen.
-  Kortene `e26a-13`, `e26a-14`, `e24d-11`, og øvingskortene `o3-4`, `o3-12`, `o3-21`, `o3-22` og de nye øvingskortene er kontrollert mot `lf-03`
-  eller eksamensteksten.
-- Trefigurene er tabeller med rader, ikke interaktive. Visuell sjekk av alle slidene i tema 2, 3 og 5 er ikke gjort.
-- Responsivitet: i telefonvisning (375 px) er det ingen sideoverløp i tema 2, 4, 5, 6 og 7. Ikke sjekket visuelt på nettbrett eller med sidepanelet åpent.
-- Lint gir 4 advarsler som ikke er nye: `lec1-temaer.tsx` (useMemo), `lec3` (useLayoutEffect i QtNode) og
-  `felles-algoritmevisualisering.tsx`.
+- Lint gir 4 advarsler som ikke er nye: `lec1-temaer.tsx` (useMemo), `lec3` (useLayoutEffect i QtNode) og `felles-algoritmevisualisering.tsx`.
 
