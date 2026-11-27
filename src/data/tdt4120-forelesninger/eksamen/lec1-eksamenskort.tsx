@@ -777,7 +777,7 @@ export const EXAM_CARDS_PART_1 = [
       { t: "Begge reduksjonene må være polynomiske.", why: "Det er ikke et krav i denne oppgaven. Lurvik kan ha reduksjoner med høy kjøretid." },
       { t: "Reduksjonene er uten betydning, fordi A og B er like vanskelige.", why: "Vi vet ikke at A og B er like vanskelige. Det er nettopp det reduksjonene skal fortelle." }
     ],
-    answer: "[[green:Reduksjonen fra A til B må være minst eksponentiell.]] Om reduksjonen fra B til A kan vi ikke si noe."
+    answer: "[[green:Reduksjonen fra A til B må være minst eksponentiell]], ellers kunne vi løse A raskere. Om reduksjonen fra B til A sier vi bare at den kan være polynomisk, for eksempel en som løser B og velger et svar. Den generelle reduksjonen kan likevel bli dyr, fordi den kan lage store instanser av A."
   },
   {
     id: "o2b-2", lecture: "2b", theme: 1, support: true, practice: true, ovNo: "2b", year: 2026, term: "Øving 2b", oppg: 2,
