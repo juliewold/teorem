@@ -318,3 +318,63 @@ Tidligere eksamenssett er ikke gjennomgått samlet ennå. Det gjøres etter fore
   og `⟨2, 5, 3, 0, 2, 3, 0, 3⟩` i Counting-Sort). Lysarkenes eksempler er ikke lagt inn, fordi simuleringene fungerer, og de skal ikke bygges om.
 - Figurene i tellesortering (segmenter for B, lysarkene 116–126) er ikke tegnet som egne figurer. Pseudokoden og tabellene dekker stoffet.
 - Lint gir 4 advarsler som ikke er nye.
+
+## Status: forelesning 5 (heapsort og trær)
+
+Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_kort` (227 sider; sidetall i tekst er trykte sidetall),
+øving 5 med løsningsforslag `lf-05`, øving 4 oppgave 21–22 med `lf-04`, og eksamener 2022–2026 (kun kortene i forelesningen).
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| E1 Heaps og prioritetskøer (Parent, Left, Right, Max-Heapify, Build-Max-Heap, Max-Heap-Insert, Extract-Max, Increase-Key, Maximum) | Tema 3 (MAX-HEAPIFY, indekser), tema 4 (operasjoner, simulering, Build-Max-Heap Θ(n)) | Min-heap er med som kort merknad |
+| E2 Heapsort | Tema 5: pseudokode, simulering, RuntimeDerivation (verste Θ(n lg n), beste Θ(n) når alle er like) | Lysarkene s. 402–412 og 449–453 |
+| E3 Rotfaste trær med pekere (første barn og neste søsken) | Tema 1: begreper, tabell for tre, binærtre, heap og BST | Første barn og neste søsken er bare på lysark |
+| E4 BST: Inorder, Search, Iterative-Search, Minimum, Maximum, Successor, Predecessor, Insert | Tema 2: TREE-INSERT og ITERATIVE-TREE-SEARCH med simulering, Inorder-Tree-Walk, min/maks/neste | Transplant og Tree-Delete er nevnt, ikke gjennomgått (pensum: ikke grundig) |
+| E5 Forventet høyde Θ(lg n) | Tema 2: SimHeight og tilfeldig/sortert innsetting | |
+| E6 Søketrær med garantert høyde Θ(lg n) | Tema 2: AVL og rød-svarte nevnt, ikke gjennomgått | |
+| Z1–Z10 | Ikke punktvis kontrollert i denne økten | Må gjøres før forelesning 5 godkjennes endelig |
+
+**Pseudokode kontrollert mot lysarkene (trykte sidetall):**
+- MAX-HEAPIFY 252–260, BUILD-MAX-HEAP 289–293, HEAPSORT 410–411 (og skisser 402–409), MAX-HEAP-EXTRACT-MAX 335–339,
+  MAX-HEAP-INCREASE-KEY 348–356, MAX-HEAP-INSERT 369–376. Lysarkene bruker `m` for det største av i, l og r, og `A.size`.
+- TREE-INSERT (1–13) og ITERATIVE-TREE-SEARCH (1–5) er som i lysarkene.
+- Lysarkenes eksempeltall er ikke lagt inn i simuleringene, fordi de fungerer med egne verdier.
+
+**Endringer i denne gjennomgangen:**
+- Kodelinjene i `HEAPIFY_CODE`, `BUILD_CODE`, `HEAPSORT_CODE`, `PQ_CODE` og `TI_CODE` er skrevet som i lysarkene. Variabelen `largest`
+  er `m`, og `heap-size` er `A.size`. Forklaringene er fortsatt på norsk.
+- `PQ_CODE` følger lysarkenes MAX-HEAP-INSERT(A, x, n), HEAP-INCREASE-KEY(A, x, key) og MAX-HEAP-EXTRACT-MAX(A) med linjenumrene 1–7, 1–7 og 1–5.
+- Simuleringene markerer nå alle kalllinjene (B3, X4, H5). BST-innsettingen markerer alle linjene 1–13, også løkkesjekken i linje 3.
+- Tema 1: tabell som sammenligner tre, binærtre, heap og binært søketre, og en kort oppsummering.
+- `ITERATIVE-TREE-SEARCH`-utregningen er rettet til den iterative versjonen i lysarkene.
+- Heapsort-utregningen bruker `BUILD-MAX-HEAP(A, n)` og `exchange A[1] with A[i]`, og konklusjonen er rettet. Verste tilfelle er Θ(n lg n).
+  Beste tilfelle er Θ(n), når alle elementene er like. Lysark 453 og øving 5 oppgave 10 er enige.
+- Tema 4: fjernet henvisningen til Prim og Dijkstra, som ligger utenfor dette temaet.
+- Ny tema 6 «Øving 5» med alle øvingskortene for forelesning 5. Eksamensrepetisjon er nå tema 7.
+- Nye øvingskort (`OVING_KORT_FOR_F5` i `eksamen/lec5-kort.tsx`): o5-2, o5-3, o5-9, o5-13, o5-14, o5-15, o5-21, o5-22, o4-21 og o4-22.
+  Oppgave 12 og 19 var allerede kort, og er flyttet til øving-siden. Teksten i o5-12 og o5-19 er rettet.
+- Tabeller som kan bli brede på mobil, ligger nå i en container med horisontal rulling.
+
+**Øvingsoppgaver kontrollert mot lf-05 og øving 4 mot lf-04:**
+- Øving 5 med kort: 2, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 19, 21 og 22. Svarene samsvarer med `lf-05`.
+- Øving 5 uten kort: 4, 5, 18 (Python og strengsøk), 16 og 17 (fritekst og frempek), 20 og 23 (bygger på nedre grense og øving 3),
+  24 og 26 (andre datastrukturer), og 25 (lang analyse, tas i repetisjon).
+- Øving 4 oppgave 21 og 22 er lagt inn som kort i forelesning 5, etter `lf-04`.
+  Oppgave 21: sortert tabell gir to sublineære operasjoner, maks-heap gir alle tre. Oppgave 22: nei, med O(1) for alle tre kunne vi sortert i O(n).
+
+**Eksamenskort som er kontrollert:**
+- `e22d-8` og `e22d-11` er kontrollert mot `lf` for 2022 des (`2022.des.tdt4120.losn.no.pdf`).
+- `e23a-13` er kontrollert ved å kjøre Heapsort-iterasjonen for hånd, med resultat ⟨8, 7, 5, 6, 1, 3, 2, 4, 9⟩, som kortet.
+- `e23d-1e`, `e24d-4`, `e24d-5`, `e25d-1` og `e26a-15` er kontrollert ved å løse oppgavene for hånd. De er ikke sammenlignet med løsningsforslagene for 2023 aug, 2023 des, 2024 des, 2025 des og 2026 aug.
+  Det gjenstår derfor.
+
+**Utelatt med begrunnelse:**
+- Rød-svarte trær, AVL-trær og Tree-Delete er bare nevnt. Pensum sier at Transplant og Tree-Delete ikke krever grundig forståelse.
+- Tidligere eksamenssett er ikke gjennomgått samlet. Det gjøres etter forelesning 14.
+
+**Åpne punkter i forelesning 5:**
+- Figurene for trebegreper, BST og heap bruker den delte `AlgoBoard`, som har minimumsbredde 560 px.
+  På 375 px scroller figuren horisontalt inne i boksen. Dokumentet har ingen horisontal sidescrolling. Figuren er ikke bygget om, fordi den er delt med andre forelesninger.
+- Konsollen viste ved første innlasting React-advarsler om dupliserte nøkler. De kommer ikke når man bytter mellom sidene. Kilden er ikke funnet.
+- Eksamenskortene `e23d-1e`, `e24d-4`, `e24d-5`, `e25d-1` og `e26a-15` må sjekkes mot løsningsforslagene.
+- Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
