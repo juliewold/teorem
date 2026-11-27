@@ -70,6 +70,10 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
   som skal inn i forelesning 3 når den gjennomgås. Øving 1 spørsmål 8 og 11 (kodeoppgaver) er ikke lagt inn: de lærer ikke pensum
   som eksamen krever. Spørsmål 10 (Dual-Sort-beviset) er med i øvingssiden.
 
+- **2026-11-27 (forelesning 3):** Splitt og hersk er gjennomgått mot pensumheftet (C1–C7, kap. 2.3, 4.3–4.5, 7, App. C og D), lysarkene
+  (`forelesn03`), øving 3 med løsningsforslag og eksamenene 2023–2026. Pseudokoden for Merge-Sort, MERGE og Bisect er gjort lik lysarkene,
+  og simuleringene bruker samme kode. Rekurrenstemaet og masterteoremet er skrevet om. Rekurrenskortene (e23d-3a, e24a-14, e25d-14)
+  er flyttet inn i tema 2. Øving 3 har egen side (tema 7). Eksamensrepetisjonen er siste side (tema 8).
 - **2026-11-28 (forelesning 2):** Layout for hele læremiddelet er rettet i felles stiler og komponenter (bredde følger innholdsområdet, kort og figurer
   står under hverandre på smale skjermer, ingen skjult overflow). Forelesning 2a og 2b er gjennomgått mot pensum, lysark, øvinger og
   løsningsforslag. Rettelser: stakk- og kø-pseudokode, LIST-PREPEND, kjedet hashing og TABLE-INSERT er gjort lik lysarkene.
@@ -149,4 +153,55 @@ Eksamenskort 2022–2026 og alle Øving 1-kort er kontrollert mot løsningsforsl
 - Øving 1 spørsmål 8 (Insertion-Sort i Python) og spørsmål 11 (max_permutations) er ikke lagt inn, av grunnene over.
 - Figurer i slidene som er animasjoner (sortering av kort, matching) er ikke gjennomgått bilde for bilde.
 - Simuleringen for Insertion-Sort har 26 steg for `[3, 1, 4, 2]`. Den er ikke kortet ned.
-- Rekurrenskortene (e23d-3a, e24a-14, e25d-14) venter i `eksamen/rekurrenser-til-forelesning-3.tsx` til forelesning 3 gjennomgås.
+- Rekurrenskortene (e23d-3a, e24a-14, e25d-14) er flyttet til forelesning 3, tema 2 (2026-11-27).
+
+## Status: forelesning 3 (splitt og hersk)
+
+Kilder: pensumheftet 2026 (læringsmål C1–C7, kap. 2.3, 4.3–4.5, 7, App. C og D), lysarkene `forelesn03` (alle sider lest som tekst,
+pseudokodesider og masterteorem-sider kontrollert som bilde), øving 3 med løsningsforslag `lf-03`, og eksamener 2023–2026.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| C1 Rekursiv dekomponering og induksjon | Tema 1 (DCSkjema), tema 2 (substitusjon) | |
+| C2 Splitt og hersk | Tema 1 | |
+| C3 Bisect og Bisect′ | Tema 3 | Bisect′ følger pensum App. D |
+| C4 Merge-Sort | Tema 4 | Pseudokode som lysarkene, med vaktposter |
+| C5 Quicksort og Randomized-Quicksort | Tema 5 | Partition som lysarkene |
+| C6 Rekurrenser: substitusjon, rekursjonstre, masterteorem | Tema 2 og 6 | |
+| C7 Iterasjonsmetoden | Tema 2, avsnitt 5 | |
+| A7 Induksjon | Tema 2 | |
+
+**Pseudokode kontrollert mot lysarkene (linje for linje, bilde):** BISECT (`s. 93–101`, `BS_CODE`), MERGE-SORT (`s. 278–284`), MERGE med
+vaktposter (`s. 191–198`, `MS_CODE`), PARTITION (`s. 377–383`, `PART_CODE`), QUICKSORT (`s. 412–416`, `QS_CODE`) og RANDOMIZED-PARTITION
+og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de samme arrayene. Ingen egen kopi.
+
+**Endringer i denne gjennomgangen:**
+- MERGE bruker lysarkenes versjon med vaktposter (∞), 7 linjer. Den lange versjonen fra boka er tatt ut av simuleringen.
+- MERGE-SORT bruker `if p ≥ r` og `return`, som lysarkene. Simuleringen bruker samme linjenummer.
+- BISECT har `return nil` på linje 8 (ikke `else return nil`).
+- Rekurrenstemaet (tema 2) er skrevet om: rekurrensen settes opp fra koden, rekursjonstrær med konkrete tall (n = 8 og n = 5),
+  substitusjon med induksjonshypotese og grunntilfelle, og iterasjon.
+- Masterteoremet (tema 6): standardform og symboler først, deretter de tre tilfellene og en fast fremgangsmåte med fem steg. Eksempel D er
+  eksamen 2024 desember, oppgave 11 (`2T(n/4) + √(n lg n)`, svar `Θ(√n lg^{3/2} n)`). Teksteksporten mister kvadratrottegnet,
+  og det er sjekket på bildet av oppgaven. Hintet i eksamen 2026 er merket som feil.
+- Tema 7 er egen øvingsside med 17 øvingskort (`eksamen/ov3-kort.tsx` og fire eldre kort i `lec3-eksamenskort.tsx`). Eksamensrepetisjonen er tema 8.
+- Trekk fra `lec2b.tsx`: den importerte `LECTURE3` og eksporterte `LECTURE_ENTRY_3`. Det ga en import-syklus. Registeret importerer nå `LECTURE3` direkte.
+- Fargene `VARC`/`VAR_CLS` ligger i `shared/felles-farger.ts`, og importeres derfra. Det brøt en syklus som ga TDZ-feil.
+- Ubrukte trefigurer (`TREE_ITER`, `TREE_DC`, `TREE_MASTER`) er fjernet, fordi temaet nå bruker tabeller med rader.
+
+**Utelatt med begrunnelse:**
+- Øving 3, spørsmål 9 og 11: Python-kode (merge og find_maximum). Ikke en del av pensumets læringsmål for forelesningen.
+- Øving 3, spørsmål 20: rekursjonstrær med `H(n) = H(√n) + 1` er ikke med. Oppgaveteksten i sandkassen er uklar i teksteksporten, og løsningen bruker variabelskifte.
+- Øving 3, spørsmål 23 og 24: kode, og CLRS-oppgaver uten løsningsforslag.
+- Eksamenskort `e25d-iter14` er et duplikat av `e25d-14`, og er tatt ut av visningen. Kortet ligger fortsatt i filen.
+
+**Åpne punkter i forelesning 3:**
+- Øving 3, spørsmål 10 (substitusjon med ulikheter for T₁–T₄, svar A2 og A3) er ikke lagt inn. Oppgaveteksten var ikke lesbar i teksteksporten.
+- Eksamenskort `e26a-4`, `e24d-16` og `e25d-15` er ikke kontrollert mot løsningsforslagene i denne gjennomgangen.
+  Kortene `e26a-13`, `e26a-14`, `e24d-11`, og øvingskortene `o3-4`, `o3-12`, `o3-21`, `o3-22` og de nye øvingskortene er kontrollert mot `lf-03`
+  eller eksamensteksten.
+- Trefigurene er tabeller med rader, ikke interaktive. Visuell sjekk av alle slidene i tema 2, 3 og 5 er ikke gjort.
+- Responsivitet: i telefonvisning (375 px) er det ingen sideoverløp i tema 2, 4, 5, 6 og 7. Ikke sjekket visuelt på nettbrett eller med sidepanelet åpent.
+- Lint gir 4 advarsler som ikke er nye: `lec1-temaer.tsx` (useMemo), `lec3` (useLayoutEffect i QtNode) og
+  `felles-algoritmevisualisering.tsx`.
+
