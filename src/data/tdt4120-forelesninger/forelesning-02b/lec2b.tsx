@@ -3,6 +3,7 @@
 import * as React from "react";
 import { ExamSection, Why, rt } from "../shared/felles-komponenter";
 import { SimReduction } from "./lec2b-reduksjon-sim";
+import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { LECTURE3 } from "../forelesning-03/lec3-splitt-og-hersk";
 
 // ---------- Forelesning 2b: Problemer og reduksjoner ----------
@@ -103,6 +104,8 @@ export const LECTURE_ENTRY_2B = {
             <h3>Eksempel: Is-Sorted og Sorts</h3>
             <div className="rule"><b>Is-Sorted(A, n):</b> {rt("sjekk at $A[i] \\leq A[i+1]$ for alle $i$. Det tar $\\Theta(n)$.")}</div>
             <div className="rule"><b>Sorts(A, ω, n):</b> {rt("gitt en permutasjon $\\omega$, sjekk at $A[\\omega[i]] \\leq A[\\omega[i+1]]$. Det er lineært. Men å finne $\\omega$ tar $\\Omega(n \\lg n)$ i verste tilfelle (mer i forelesning 4).")}</div>
+            <PseudoBlock title="Is-Sorted(A, n)" lines={["for i = 1 to n − 1", "  if A[i] > A[i + 1]", "    return false", "return true"]} />
+            <PseudoBlock title="Sorts(A, ω, n)" lines={["for i = 1 to n − 1", "  if A[ω[i]] > A[ω[i + 1]]", "    return false", "return true"]} />
 
             <h3>Eksempel: CLIQUE</h3>
             <div className="rule"><b>Instans:</b> {rt("en urettet graf $G$ og et tall $k$.")}</div>
@@ -128,6 +131,7 @@ export const LECTURE_ENTRY_2B = {
             <ExamSection ids={["o2b-9"]} />
 
             <h3>Eksempel: Unique</h3>
+            <PseudoBlock title="UNIQUE(A, n)" lines={["Insertion-Sort(A, n)", "// Er naboverdier forskjellige?", "// Hvis ikke, er det to like elementer"]} />
             <div className="rule">{rt("Vi vil sjekke om alle elementene i $A$ er forskjellige. Vi reduserer til å sortere med Insertion-Sort, og så sjekker vi at naboene er forskjellige.")}</div>
             <div className="rule"><b>Orakel:</b> {rt("løseren for problemet $Y$. Vi antar at den finnes, og at den svarer riktig. Vi bryr oss ikke om hvordan den virker inne i seg.")}</div>
 
@@ -210,8 +214,17 @@ export const LECTURE_ENTRY_2B = {
         );
       }
     },
+    { id: 4, title: "Øving 2b", C: function T2b5() {
+        return (
+          <div>
+            <Why>Øvingen trener problemtyper og reduksjoner. Oppgavene med Python-kode og spillet Nim er utenfor pensum, og er ikke med her.</Why>
+            <ExamSection ids={["o2b-2", "o2b-3", "o2b-4", "o2b-6", "o2b-7", "o2b-9"]} />
+          </div>
+        );
+      }
+    },
     {
-      id: 4, title: "Eksamensrepetisjon", C: function T2b4() {
+      id: 5, title: "Eksamensrepetisjon", C: function T2b4() {
         return (
           <div>
             <Why>Her er det viktigste fra forelesningen, på ett sted.</Why>
