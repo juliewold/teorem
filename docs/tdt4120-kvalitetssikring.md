@@ -498,3 +498,75 @@ gjennomgått som bilde og tekst), øving 7 med `lf-07` (løsningsforslag i `Øvi
 - Kjøretidsforutsetningene (sortert input) er skrevet inn, men ikke sjekket punktvis mot pensum 15.1.
 - Lysarkenes korrekthetsbevis for Huffman (lysark 258–281) er oppsummert i tema 4, ikke gjengitt lysark for lysark.
 - Øvingsoppgavene 7, 10, 11, 12, 16, 17, 18, 20 og 21 er ikke gjennomgått linje for linje mot kode. De er utelatt med begrunnelse over.
+
+## Status: forelesning 8 (traversering av grafer)
+
+Kilder: pensumheftet 2026 (Innledningen til del VI, H1–H9, Z1–Z10, kap. 20, appendiks F), lysarkene `forelesn08_kort` (244 PDF-sider, alle sider gjennomgått som kontaktark og de viktigste som bilde), øving 8 med `lf-08` (løsningsforslag i `Øvinger/`), og eksamenskortene for forelesning 8 (eksamen 2024 aug., 2025 des., 2026 aug.).
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| H1 Grafimplementasjon | Tema 1 | Nabolister og nabomatrise med Θ-kostnader, tabell over eksempelgrafen |
+| H2 BFS og korteste vei uten vekter | Tema 3 | BFS og PRINT-PATH etter lysarkene, simulering |
+| H3 DFS, parentesteorem og hvit-sti-teorem | Tema 4 | d- og f-stemplene, parentesteoremet og hvit-sti-teoremet. Lysark 107 kaller dem «selvstudium», men pensum H3 lister dem, så de er med kort |
+| H4 Kantklassifisering | Tema 5 | Tabell, og klassifiseringen av eksempelgrafen |
+| H5 Topologisk sortering | Tema 6 | TOPOLOGICAL-SORT etter lysark 124–127, simulering med lysark 130 |
+| H6 Sterkt sammenhengende komponenter | Tema 7 | STRONGLY-CONN-COMP etter lysark 157–161, simulering med lysark 161 |
+| H7 DFS med stakk | Tema 4 | Beskrevet i ord (appendiks F). Lysarkene gir ingen pseudokode for stakkversjonen |
+| H8 Traverseringstrær | Tema 2 og 3 | π-pekerne i BFS og DFS |
+| H9 Traversering med vilkårlig prioritetskø | Tema 2 | Kjøretid O(E lg V) med binærhaug, etter lysark 1189 |
+| Z1–Z6 for algoritmer | Problem, forutsetninger, trinnvis utførelse (simuleringene), korrekthet, styrker og svakheter, kjøretid i egne tabeller | |
+| Z7–Z8 for datastrukturer | Nabolister og nabomatrise (tema 1), kø og stakk (tema 2) | |
+| Z9–Z10 for problemer | Input og output i tema 1 (graf) og tema 3 (korteste vei) | |
+
+Overordnede læringsmål: X2, X4 og X5 er dekket av temaene om kjøretid, korrekthet og modellering av problemer som grafer (øving 8, oppgave 12–14).
+
+**Pseudokode kontrollert mot lysarkene (PDF-sider, bekreftet på bilde der symbolene er vanskelige):**
+- Generell traversering: `TRAVERSE(G, u)` og `TRAVERSE'(G, u)` på PDF 49–72, i tema 2.
+- BFS(G, s), linje 1–18: PDF 189–212. Linjene 8 (`Q = ∅`) og 10 (`while Q ≠ ∅`) er bekreftet på bilde. `BFS_CODE` i `lec8-slide-sim.tsx`.
+- Print-Path(G, s, v): PDF 215–220, i tema 3. Linje 4 er `print "no path from" s "to" v`.
+- DFS(G), linje 1–7: PDF 80–82 og 93. `DFS_CODE`. DFS-Visit(G, u), linje 1–10: PDF 91–92, bekreftet på bilde.
+- Topological-Sort(G), linje 1–3: PDF 124–127, `TOPO_CODE`. Linje 2 sier «insert in front of a list», og den flettes inn i DFS.
+- Strongly-Conn-Comp(G), linje 1–4: PDF 157–161, bekreftet på bilde. Linje 2 er `create G^T`, og linje 3 er `DFS(G^T) by decreasing u.f`.
+
+**Eksempler:**
+- BFS: CLRS-grafen med noder r, s, t, u, v, w, x, y. Avstandene er s = 0, r og w = 1, v, t og x = 2, u og y = 3. Simuleringen gir disse, og 85 steg.
+- DFS: CLRS-grafen med noder u, v, w, x, y, z. Tidsstemplene er u[1/8], v[2/7], y[3/6], x[4/5], w[9/12], z[10/11]. Kantklassifiseringen er trekant, bakover, forover og kryss, og den gir 33 steg.
+- Topologisk sortering: lysark 130 (9 noder). Tidsstemplene 1/8, 2/5, 3/4, 6/7, 9/10, 11/16, 12/15, 13/14, 17/18 reproduseres. Listen blir sokker, truse, bukse, sko, klokke, skjorte, belte, slips, jakke.
+- SCC: lysark 161 (8 noder). Komponentene {1, 2, 5}, {3, 4}, {6, 7} og {8} reproduseres.
+- Eksempelgrafen i tema 1 og DFS-simuleringen er den samme.
+
+**Eksamenskort (kontrollert mot løsningsforslagene):**
+- `e24a-7` (Snu kantene og kjør BFS fra t): stemmer med løsningsforslaget.
+- `e25d-6` (Feltet v.π): stemmer.
+- `e25d-10` (SCC når en kant legges til): stemmer. Løsningen sier at antallet kan gå fra n ned til 1.
+- `e25d-20` (homomorfi til K3,3): stemmer. Løsningen reduserer til bipartitt-test.
+- `e26a-1` (BFS-kjøretid med nabolister): stemmer.
+- `e26a-17` (topologisk sortering og hamiltonsti): stemmer. Svaret er nei, fordi en hamiltonsti gir en unik sortering.
+- Svaralternativene er laget for kortet, ikke hentet fra eksamen. Det står i kortets `note`.
+
+**Øving 8** (28 oppgaver, løsningsforslag `lf-08`): alle oppgavene er vurdert i tabellen i tema 8. Oppgave 1 (refleksjon) teller ikke. Oppgave 6, 9, 22 og 25 er kodeoppgaver. Oppgave 25 bruker A\* som ligger utenfor pensum. Oppgave 21 (søppeltømming) er en anvendelse av BFS og DFS. Det finnes ikke egne øvingskort for forelesning 8.
+
+**Endringer i denne gjennomgangen:**
+- Ny `lec8-slide-sim.tsx` med `SimBFS`, `SimDFS`, `SimTopo` og `SimSCC`. Pseudokoden er lysarkenes. Felles tegnemotor: `Graph`, med fargene fra `NODE_LEG` og `EDGE_LEG`.
+- `lec8.tsx` er skrevet om til ni temaer: 1 Grafer og representasjoner, 2 Generell traversering, 3 BFS, 4 DFS, 5 Kantklassifisering, 6 Topologisk sortering, 7 Sterke komponenter, 8 Øving 8, 9 Eksamensrepetisjon.
+- Eksamenskortene i `eksamen/lec8-14-eksamenskort.tsx` har fått nye temanumre. Kortene er ikke endret.
+- Algoritmebanken bruker de nye simuleringene og pseudokodene for BFS, DFS, Topological-Sort og SCC. De lokale versjonene som ikke var lysarkenes, er tatt ut.
+- Slettet: `lec8-topologisk.tsx`, `lec8-dfs-stakk.tsx` og `lec8-grafrepresentasjon.tsx`. De ble ikke lenger brukt, og hadde pseudokode som ikke var lysarkenes.
+- `lec8-tegning.tsx` er beholdt, fordi forelesning 12 bruker `GraphBoard` og `cv` derfra. Dens BFS- og DFS-simuleringer brukes ikke lenger i F8.
+
+**Utelatt med begrunnelse:**
+- Dualitet, s–t-snitt og matching (PDF 25–45). Motivasjon for forelesning 12, ikke pensum for F8.
+- «Klassisk variant» av topologisk sortering (fjern noder uten innkanter, PDF 110–114). Ikke i CLRS 20.4, og ikke i pensum for F8.
+- Edmonds–Karp (PDF 238). Forelesning 12.
+
+**Verifisering:**
+- Nettleser: alle ni temaene rendrer. BFS, DFS, topologisk sortering og SCC kjørt steg for steg, med resultatene over.
+- Build: bestått. Lint av F8-filene: ingen feil eller advarsler. Tester: 100 bestått.
+- Ikke gjort: punktvis Z-kontroll mot pensumheftet, responsivitet på 375/768/1280 px, og ytelse på mobil.
+
+**Åpne punkter i forelesning 8:**
+- Det finnes ikke egne øvingskort for forelesning 8. Øvingen er bare oversikt i tema 8.
+- Svaralternativene på eksamenskortene er laget for kortet, ikke hentet fra eksamen.
+- Kantklassifisering og DFS-kjøretid er ikke kontrollert punktvis mot pensum.
+- `lec8-tegning.tsx` har gamle BFS- og DFS-simuleringer som ikke brukes lenger. De kan ryddes når forelesning 12 er gjennomgått.
+- `SimSCC` i `forelesning-12/sim-ekstra.tsx` brukes ikke av F8 lenger.
