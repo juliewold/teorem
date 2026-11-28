@@ -68,7 +68,6 @@ export function D1() {
       <h3>Matrise</h3>
       <MatrixLinear />
       <div className="rule"><b>Radvis lagring:</b> {rt("$M[i, j]$ ligger på plass $k(i - 1) + j$, der $k$ er antall kolonner.")}</div>
-      <div className="rule"><b>Tabell per rad:</b> hver rad er en egen tabell med en peker til den. Radene kan da ha ulik lengde, og det kalles en jagged array.</div>
       <ExamSection ids={["e23d-1b"]} />
     </div>
   );
@@ -116,6 +115,7 @@ export function D4() {
     <div>
       <h3>Dynamiske mengder</h3>
       <div className="rule"><b>Dynamisk mengde:</b> {rt("en samling objekter med en nøkkel. Vi kan søke, sette inn og slette. Når nøklene har en ordning, kan vi også finne $\\text{Minimum}$, $\\text{Maximum}$, $\\text{Successor}$ og $\\text{Predecessor}$.")}</div>
+      <div className="rule"><b>Input og output:</b> {rt("input er en mengde $S$ og en nøkkel $k$ (eller et element $x$). Output er elementet med nøkkel $k$, eller NIL. Ved innsetting og sletting er output den endrede mengden.")}</div>
       <table className="tab">
         <thead><tr><th>Lagring</th><th>Søk</th><th>Innsetting og sletting</th><th>Minimum og successor</th></tr></thead>
         <tbody>
@@ -163,6 +163,8 @@ export function D5() {
       <PseudoBlock title="CHAINED-HASH-INSERT(T, x)" lines={["LIST-PREPEND(T[h(x.key)], x)"]} />
       <PseudoBlock title="CHAINED-HASH-DELETE(T, x)" lines={["LIST-DELETE(T[h(x.key)], x)"]} />
       <div className="rule"><b>Gjennomsnitt:</b> {rt("med uniform hashing er forventet søketid $O(1 + \\alpha)$, der $\\alpha = n/m$ er hvor fulle bøttene er i snitt. I verste tilfelle er søket $\\Theta(n)$.")}</div>
+      <div className="rule"><b>Forutsetning:</b> {rt("uniform hashing: hver nøkkel er like sannsynlig i hver bøtte, uavhengig av de andre. Uten den kan alle nøklene havne i samme bøtte.")}</div>
+      <div className="rule"><b>Korrekthet:</b> {rt("nøkkelen $k$ ligger i bøtta $h(k)$ hvis den finnes. Søket går gjennom hele bøtta, så vi finner den.")}</div>
 
       <h3>Perfekt hashing</h3>
       <div className="rule"><b>Perfekt hashing</b> {rt("gir ingen kollisjoner for et fast sett nøkler, med $O(1)$ søk i verste tilfelle. Det brukes når nøklene er statiske.")}</div>
@@ -205,6 +207,7 @@ export function D7() {
       <div className="math">{rt("$1 + 2 + 3 + 1 + 5 + 1 + 1 + 1 + 9 = 24$")}</div>
       <div className="math">{rt("$\\frac{24}{9} \\approx 2{,}7$ per innsetting")}</div>
       <div className="rule"><b>Resultat:</b> {rt("gjennomsnittet per innsetting er konstant, så innsetting er $O(1)$ amortisert.")}</div>
+      <div className="rule"><b>Forutsetning:</b> {rt("vi setter bare inn elementer. Analysen gjelder en følge av $n$ innsettinger, ikke hver enkelt innsetting.")}</div>
       <div className="rule"><b>Amortisert eller gjennomsnitt?</b> {rt("Amortisert er snitt over operasjonene i en følge, uten sannsynlighet. Gjennomsnitt (average-case) er snitt over tilfeldige input. Ikke forveksle dem.")}</div>
       <PseudoBlock title="MULTIPOP(S, k)" lines={["while not STACK-EMPTY(S) and k > 0", "  POP(S)", "  k = k − 1"]} />
       <div className="rule"><b>Aggregert analyse (Multipop):</b> {rt("hvert element kan bare fjernes én gang etter at det er lagt inn. Med $n$ operasjoner er det høyst $n$ fjerninger totalt, altså $O(1)$ i snitt per operasjon.")}</div>
@@ -253,6 +256,18 @@ export function D8() {
           <tr><td className="c-purple"><b>Hash-søk</b>, forventet</td><td>{rt("$O(1 + \\alpha)$")}</td></tr>
           <tr><td className="c-red"><b>Hash-søk</b>, verste tilfelle</td><td>{rt("$\\Theta(n)$")}</td></tr>
           <tr><td className="c-orange"><b>TABLE-INSERT</b>, amortisert</td><td>{rt("$O(1)$")}</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Styrker og svakheter</h3>
+      <table className="tab">
+        <thead><tr><th>Struktur</th><th>Styrke</th><th>Svakhet</th></tr></thead>
+        <tbody>
+          <tr><td>Tabell</td><td>{rt("$\\Theta(1)$ oppslag med indeks")}</td><td>Fast størrelse</td></tr>
+          <tr><td>Stakk og kø</td><td>{rt("$O(1)$ for PUSH, POP, ENQUEUE og DEQUEUE")}</td><td>Bare én ende er tilgjengelig</td></tr>
+          <tr><td>Lenket liste</td><td>Dynamisk størrelse, $O(1)$ innsetting først</td><td>{rt("$\\Theta(n)$ søk, og ingen tilgang med indeks")}</td></tr>
+          <tr><td>Hashtabell</td><td>{rt("forventet $O(1)$ søk")}</td><td>{rt("verste tilfelle $\\Theta(n)$, og krever god hashfunksjon")}</td></tr>
+          <tr><td>Dynamisk tabell</td><td>Ingen fast størrelse, amortisert $O(1)$ innsetting</td><td>{rt("enkelte innsettinger koster $\\Theta(n)$")}</td></tr>
         </tbody>
       </table>
 

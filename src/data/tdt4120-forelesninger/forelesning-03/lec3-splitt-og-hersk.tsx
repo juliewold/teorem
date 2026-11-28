@@ -1015,13 +1015,24 @@ export const LECTURE3 = {
               </Kort>
             </div>
 
+            <h3>Input, forutsetninger og korrekthet</h3>
+            <table className="tab">
+              <thead><tr><th>Algoritme</th><th>Input og output</th><th>Forutsetning</th><th>Korrekthet</th><th>Styrker og svakheter</th></tr></thead>
+              <tbody>
+                <tr><td><b>Bisect</b></td><td>{rt("sortert tabell $A$ og verdi $v$. Output: plassen til $v$, eller NIL")}</td><td>{rt("$A$ må være sortert")}</td><td>{rt("hver sammenligning halverer intervallet, og $v$ er i det som er igjen hvis den finnes")}</td><td>{rt("$\\Theta(\\lg n)$ verste tilfelle, men krever sortert input")}</td></tr>
+                <tr><td><b>Merge-Sort</b></td><td>{rt("tabell $A$ med $n$ tall. Output: $A$ sortert stigende")}</td><td>ingen</td><td>{rt("flettingen tar alltid det minste av de gjenværende, så etter flettingen er delen sortert")}</td><td>{rt("stabil, $\\Theta(n\\lg n)$ alltid, men trenger $\\Theta(n)$ hjelpeplass")}</td></tr>
+                <tr><td><b>Quicksort</b></td><td>{rt("tabell $A$ med $n$ tall. Output: $A$ sortert stigende")}</td><td>ingen</td><td>{rt("etter partisjonen står pivot på sin endelige plass, med mindre til venstre og større til høyre")}</td><td>{rt("in-place, ikke stabil, raskt i praksis, men $\\Theta(n^2)$ verste tilfelle")}</td></tr>
+                <tr><td><b>Randomized-Quicksort</b></td><td>{rt("samme som Quicksort")}</td><td>{rt("ingen, men pivot velges tilfeldig")}</td><td>{rt("samme som Quicksort")}</td><td>{rt("forventet $\\Theta(n\\lg n)$ for alle input, men verste tilfelle $\\Theta(n^2)$ er fortsatt mulig")}</td></tr>
+              </tbody>
+            </table>
+
             <h3>Huskeregler og feller</h3>
             <div className="small" style={{ lineHeight: 1.9 }}>
               <div>{rt("Masterteoremet gjelder bare $T(n) = aT(n/b) + f(n)$, ikke $T(n-1)$.")}</div>
               <div>{rt("Tilfelle 2 gir ett ekstra lg: $\\lg^{k+1}$.")}</div>
               <div>{rt("Quicksort er $\\Theta(n^2)$ på sortert input og like elementer.")}</div>
               <div>{rt("Randomisering fjerner ikke verste tilfelle, bare gjør det usannsynlig.")}</div>
-              <div>{rt("$\\log_2 3 = 1{,}585$. Hintet 1,5496 på eksamen 2026 er feil.")}</div>
+              <div>{rt("$\\log_2 3 \\approx 1{,}585$.")}</div>
             </div>
           </div>
         );
