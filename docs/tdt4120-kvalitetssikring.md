@@ -570,3 +570,51 @@ Overordnede læringsmål: X2, X4 og X5 er dekket av temaene om kjøretid, korrek
 - Kantklassifisering og DFS-kjøretid er ikke kontrollert punktvis mot pensum.
 - `lec8-tegning.tsx` har gamle BFS- og DFS-simuleringer som ikke brukes lenger. De kan ryddes når forelesning 12 er gjennomgått.
 - `SimSCC` i `forelesning-12/sim-ekstra.tsx` brukes ikke av F8 lenger.
+
+## Status: forelesning 9 (minimale spenntrær)
+
+Kilder: pensumheftet 2026 (I1–I6, Z1–Z10, kap. 19.1 og 19.3, kap. 21), lysarkene `forelesn09_kort` (162 PDF-sider, alle sider gjennomgått som kontaktark, og pseudokodene kontrollert på bilde), og eksamenskortene for forelesning 9 (eksamen 2023 des., 2024 aug., 2024 des., 2025 des., 2026 aug.). Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige, jf. instruksjonen.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| I1 Skog-implementasjonen av disjunkte mengder | Tema 1 | Make-Set, Find-Set, Union, Link, med simulering |
+| I2 Spenntre og minimale spenntrær | Tema 2 | Vekt, antall kanter |V| − 1 |
+| I3 Generic-MST | Tema 2 | Pseudokode fra lysark 116–121 |
+| I4 Lette kanter er trygge | Tema 2 | Snitt, respekterer A, broeksempelet |
+| I5 MST-Kruskal | Tema 3 | Pseudokode fra lysark 154–163 og simulering |
+| I6 MST-Prim | Tema 4 | Pseudokode fra lysark 232–249, simulering |
+| Z1–Z6 for algoritmer | Problem, forutsetninger, trinnvis utførelse, korrekthet, styrker og svakheter (tema 3 og 5), kjøretid i egne tabeller | |
+| Z7–Z8 for datastrukturer | Skogen med peker og rang (tema 1), binær haug for Prim (tema 4) | |
+| Z9–Z10 for problemer | Input (G, w) og output (T) i tema 2 | |
+
+**Pseudokode kontrollert mot lysarkene (PDF-sider):**
+- Make-Set, Find-Set, Union og Link: PDF 11–29, i tema 1. `DS_CODE` i `lec9-sim.tsx`. Linjene følger lysarkene: Link 1–5, Find-Set 1–3, Make-Set 1–2.
+- Connected-Components og Same-Component: PDF 45–56, i tema 1 (`PseudoBlock`).
+- Generic-MST: PDF 73–78 (`GENMST_CODE` i algoritmebanken og `PseudoBlock` i tema 2).
+- MST-Kruskal: PDF 111–122. Det er den fullstendige versjonen (linje 1–10), med «sort edge list by w» og «for each edge (u, v) in edge list». Lysark 116 sier «sort list by w», men det er en tidligere versjon. `KR_CODE`.
+- MST-Prim: PDF 133–151. Det er den fullstendige versjonen (linje 1–14) på PDF 150, bekreftet på bilde. `PR_CODE`. Linje 14 er `DECR-KEY(Q, v, w(u, v))`.
+
+**Eksempler:**
+- Kruskal og Prim bruker CLRS-grafen 21.1 med noder a–i (9 noder og 14 kanter). Lysark 122 og 150 bruker den samme grafen, med noder 1–9. Kruskal gir 8 kanter og total vekt 37. Prim fra a gir samme tre.
+- Disjunkte mengder: en egen åtte-nodes skog, med union etter rang og path compression. Simuleringen har 53 steg.
+
+**Endringer i denne gjennomgangen:**
+- `lec9-sim.tsx`: `KR_CODE`, `PR_CODE` og `DS_CODE` er skrevet om til lysarkenes linjer. `kruskalRun`, `primRun` og `dsRun` bruker de nye linjenumrene. Før var flere linjer slått sammen, og Prim brukte `Q = G.V`.
+- `lec9.tsx`: Connected-Components, Same-Component og Generic-MST er lagt inn som `PseudoBlock` etter lysarkene. Kjøretidstabellene for Kruskal og Prim er oppdatert til lysarkenes linjer. Broeksempelet fra lysark 84–96 er lagt til som forklaring av trygg kant.
+- `algoritmebanken.tsx`: `GENMST_CODE` er erstattet med lysarkenes Generic-MST. `KR_CODE`, `PR_CODE` og `DS_CODE` bruker de nye kodene.
+- Temaene er beholdt: 1 Disjunkte mengder, 2 Spenntre, snitt og trygge kanter, 3 Kruskal, 4 Prim, 5 Prim og Kruskal sammenlignet, 6 Eksamensrepetisjon. Eksamensrepetisjonen er ikke endret.
+
+**Utelatt med begrunnelse:**
+- Borůvkas algoritme (lysark 97–99). Historisk, og ikke i pensum.
+- Fibonacci-hauger. Pensum sier at mekanikken ikke trengs. Kjøretiden O(E + V lg V) står i tema 4 og 6.
+- Maksimalt spenntre som emne. Det er nevnt i «Typiske spørsmål fra øving 9» i tema 2, som er et eksisterende innhold, og er beholdt.
+
+**Verifisering:**
+- Nettleser: Kruskal kjører 32 steg og gir 8 kanter og vekt 37. Prim kjører 62 steg og avslutter med Q tom. Disjunkte mengder kjører 53 steg og gir ett tre med rot d.
+- Responsivitet: på 375 px er det ingen horisontal sidescroll, og simuleringen for Kruskal vises riktig. Desktop er også testet.
+- Build: bestått. Lint av F9-filene og algoritmebanken: ingen feil eller advarsler. Tester: 100 bestått.
+
+**Åpne punkter i forelesning 9:**
+- Øvingsoppgavene (øving 9) og eksamenskortene er ikke gjennomgått punktvis. Det gjøres etter forelesning 14, jf. instruksjonen.
+- Same-Component har ingen egen simulering. Den er bare vist som pseudokode.
+- Kjøretidsforutsetningene for Kruskal (sortering) er ikke sjekket punktvis mot pensum 21.2.
