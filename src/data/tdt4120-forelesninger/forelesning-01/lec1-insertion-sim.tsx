@@ -42,7 +42,7 @@ export function insertionSim(A0) {
     push({ line: "1", eq: `Ytre løkke: [[blue:i]] = {{i:${i}}}`, txt: `Plass {{i:${i}}} har verdien {{A:${kv}}}. Den skal settes inn i den sorterte delen til venstre.` });
 
     key = kv; c[i - 1] = null;
-    addRow(`i = ${i}: key løftes ut av plass ${i}, som blir tom`);
+    addRow(`[[blue:i]] = [[blue:${i}]]: [[sqkey:${key}]] løftes ut, og plass [[blue:${i}]] blir tom`);
     push({ line: "2", eq: `[[purple:key]] = A[[[blue:i]]] = A[{{i:${i}}}] = {{key:${key}}}`, txt: i === 2 ? `{{key:${key}}} kopieres ut av plass {{i:${i}}}. Pseudokoden endrer ikke A[i] før noe skrives over den, så den tomme ruten er bare en tegning av ledig plass.` : `{{key:${key}}} kopieres ut av plass {{i:${i}}}. Den tomme ruten viser ledig plass.` });
 
     jPos = i - 1;
@@ -66,7 +66,7 @@ export function insertionSim(A0) {
       if (!gt) break;
 
       c[jPos] = ac; c[jPos - 1] = null; mov++;
-      addRow(`i = ${i}: flytt ${ac} fra plass ${jPos} til plass ${jPos + 1}`, { arrow: { from: jPos, to: jPos + 1 } });
+      addRow(`[[blue:i]] = [[blue:${i}]]: [[sq:${ac}]] flyttes ett hakk til høyre`, { arrow: { from: jPos, to: jPos + 1 } });
       push({
         line: "5",
         eq: `A[{{j:${jPos}}} + 1] = A[{{j:${jPos}}}] = {{A:${ac}}}`,
@@ -83,7 +83,7 @@ export function insertionSim(A0) {
 
     const kv2 = key;
     c[jPos] = kv2; key = null; sorted = i;
-    addRow(i === n ? "Ferdig: hele tabellen er sortert" : `i = ${i}: ${kv2} settes inn på plass ${jPos + 1}`, { keyPos: jPos + 1 });
+    addRow(i === n ? "Ferdig: hele tabellen er sortert" : `[[blue:i]] = [[blue:${i}]]: [[sqkey:${kv2}]] settes inn der hullet er`, { keyPos: jPos + 1 });
     push({ line: "7", keyPos: jPos + 1, eq: `A[{{j:${jPos}}} + 1] = [[purple:key]] = {{key:${kv2}}}`, txt: `{{key:${kv2}}} settes inn på plass ${jPos + 1}, der den tomme ruten er. Plass 1 til ${i} er nå sortert.` });
     jPos = null;
   }
@@ -104,7 +104,39 @@ export const IN_ROWS = DATA.rows;
 //   Gruppe: grønn ramme rundt den sorterte delen A[1 : s] på den aktive raden.
 //   Flytting: pil over den raden der flyttingen skjer.
 // Tidligere rader står stille, slik at utviklingen kan følges nedover.
-const CELL_H = 74;
+const CELL_H = 86;
+
+// Markup i forklaringene (gul boks, bildetekster, variabelpanel).
+// Variabler, indekser og deres verdier er farget tekst uten boks.
+// Bokser brukes bare for konkrete elementer i illustrasjonen: [[sq:3]] svart boks, [[sqkey:1]] lilla boks (key).
+function toRich(s) {
+  if (typeof s !== "string") return s;
+  return s
+    .replace(/\{\{i:([^}]+)\}\}/g, "[[blue:$1]]")
+    .replace(/\{\{j:([^}]+)\}\}/g, "[[orange:$1]]")
+    .replace(/\{\{key:([^}]+)\}\}/g, "[[sqkey:$1]]")
+    .replace(/\{\{A:([^}]+)\}\}/g, "[[sq:$1]]")
+    .replace(/(^|[^\w\]])A\[/g, "$1[[teal:A]][");
+}
+export function rich(s) {
+  const parts = toRich(s).split(/(\[\[(?:sqkey|sq):[^\]]+\]\])/);
+  return parts.map((p, i) => {
+    const m = p.match(/^\[\[(sqkey|sq):([^\]]+)\]\]$/);
+    if (m) return <span key={i} className={"sqel" + (m[1] === "sqkey" ? " sqkey" : "")}>{m[2]}</span>;
+    return <React.Fragment key={i}>{rt(p)}</React.Fragment>;
+  });
+}
+// Variabelpanelet: navn og verdi i farge, uten bokser.
+function InsVars({ st }) {
+  const line = (name, val, col) => <div style={{ fontSize: 16, fontWeight: 800, color: col }}>{name} = {val === null || val === undefined ? "–" : val}</div>;
+  return (
+    <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10 }}>
+      {line("i", st.iPos, "var(--v-i)")}
+      {line("key", st.key, "var(--v-key)")}
+      {line("j", st.jPos, "var(--v-j)")}
+    </div>
+  );
+}
 
 export function InsFigur({ st, rows }) {
   const n = IN_A.length;
@@ -117,9 +149,10 @@ export function InsFigur({ st, rows }) {
     if (box) box.scrollTop = box.scrollHeight;
   }, [st.row]);
   const grid = { position: "relative", display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, height: CELL_H };
-  const frame = col => ({ position: "absolute", left: 3, right: 3, top: 1, height: 54, boxSizing: "border-box", border: `2px dashed ${col}`, borderRadius: 12 });
-  const box = (fg, bg, dashed) => ({ position: "absolute", left: 9, right: 9, top: 5, height: 44, boxSizing: "border-box", borderRadius: 10, border: dashed ? "2px dashed var(--muted)" : `3px solid ${fg}`, background: dashed ? "transparent" : bg, color: fg, fontWeight: 800, fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center" });
-  const tag = col => ({ position: "absolute", left: 0, right: 0, top: 58, textAlign: "center", fontSize: 14, fontWeight: 900, color: col });
+  // Kvadratiske elementbokser, alle 44 × 44 px og sentrert i kolonnen. Stiplet ytre ramme for plass, 52 × 52 px.
+  const frame = col => ({ position: "absolute", left: "50%", marginLeft: -26, top: 12, width: 52, height: 52, boxSizing: "border-box", border: `2px dashed ${col}`, borderRadius: 12 });
+  const box = (fg, bg, dashed) => ({ position: "absolute", left: "50%", marginLeft: -22, top: 16, width: 44, height: 44, boxSizing: "border-box", borderRadius: 8, border: dashed ? "2px dashed var(--muted)" : `2px solid ${fg}`, background: dashed ? "transparent" : bg, color: fg, fontWeight: 800, fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center" });
+  const tag = col => ({ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", fontSize: 14, fontWeight: 900, color: col });
   return (
     <div ref={scroller} aria-label="Utvikling av arrayet nedover" style={{ maxHeight: 460, overflowY: "auto", border: "1px solid var(--line)", borderRadius: 12, padding: "6px 10px 10px", background: "var(--surface)", boxSizing: "border-box" }}>
       <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>
@@ -132,8 +165,8 @@ export function InsFigur({ st, rows }) {
         return (
           <div key={idx} data-active={on ? "1" : undefined} style={{ marginTop: 8, padding: "4px 6px 6px", borderRadius: 10, background: on ? "var(--bg)" : "transparent", border: on ? "1px solid var(--line)" : "1px solid transparent" }}>
             <div style={{ fontSize: 13, fontWeight: on ? 800 : 600, color: on ? "var(--fg)" : "var(--muted)", display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-              <span>{r.caption}</span>
-              {on && s > 0 && <span style={{ color: "var(--green)" }}>{s === n ? "hele tabellen er sortert" : `A[1 : ${s}] er sortert`}</span>}
+              <span>{rich(r.caption)}</span>
+              {on && s > 0 && s < n && <span style={{ color: "var(--green)" }}>{`A[1 : ${s}] er sortert`}</span>}
             </div>
             <div style={{ position: "relative", marginTop: r.arrow && on ? 26 : 4 }}>
               {on && r.arrow && (
@@ -146,7 +179,7 @@ export function InsFigur({ st, rows }) {
                   <path d={`M ${r.arrow.from * 100 + 50} 22 Q ${(r.arrow.from + r.arrow.to) * 50 + 50} -2 ${r.arrow.to * 100 + 50} 22`} fill="none" stroke="var(--fg)" strokeWidth="5" markerEnd="url(#ins-arrowhead)" />
                 </svg>
               )}
-              {on && s > 0 && <div style={{ position: "absolute", left: `${colPct}%`, width: `${s * colPct}%`, top: -4, height: CELL_H - 8, boxSizing: "border-box", border: "3px solid var(--green)", borderRadius: 14, pointerEvents: "none" }} />}
+              {on && s > 0 && <div style={{ position: "absolute", left: `${colPct}%`, width: `${s * colPct}%`, top: 6, height: 62, boxSizing: "border-box", border: "3px solid var(--green)", borderRadius: 14, pointerEvents: "none" }} />}
               <div style={grid}>
                 <div style={{ position: "relative" }}>
                   {r.key !== null && r.key !== undefined && <div style={box("var(--v-key)", "var(--purple-soft)")}>{r.key}</div>}
@@ -161,7 +194,7 @@ export function InsFigur({ st, rows }) {
                       {isJ && <div style={frame("var(--v-j)")} />}
                       {v === null
                         ? <div style={box("var(--muted)", "transparent", true)}><span style={{ fontSize: 12, fontWeight: 700 }}>tom</span></div>
-                        : <div style={isKeyCell ? box("var(--v-key)", "var(--purple-soft)") : box("var(--v-A)", "var(--surface)")}>{v}</div>}
+                        : <div style={isKeyCell ? box("var(--v-key)", "var(--purple-soft)") : box("var(--fg)", "var(--surface)")}>{v}</div>}
                       {isI && <div style={tag("var(--v-i)")}>i</div>}
                       {isJ && <div style={tag("var(--v-j)")}>j</div>}
                     </div>
@@ -179,16 +212,17 @@ export function InsFigur({ st, rows }) {
 // Forklaring til markeringene. Den gjelder hele simuleringen.
 export function InsLegend() {
   const sw = { display: "inline-block", width: 16, height: 16, borderRadius: 4, verticalAlign: "middle", marginRight: 4, boxSizing: "border-box" };
-  const item = (shape, text) => <span key={text} style={{ marginRight: 12, whiteSpace: "nowrap" }}>{shape}{text}</span>;
+  const item = (shape, text) => <span key={text} style={{ marginRight: 12, display: "inline-block" }}>{shape}{text}</span>;
   return (
     <div className="small" style={{ margin: "4px 0", lineHeight: 1.9 }}>
       {item(<i style={{ ...sw, border: "2px dashed var(--v-i)" }} />, "plass i peker på (i)")}
       {item(<i style={{ ...sw, border: "2px dashed var(--v-j)" }} />, "plass j peker på (j)")}
-      {item(<i style={{ ...sw, border: "3px solid var(--v-A)", background: "var(--surface)" }} />, "verdi i A")}
-      {item(<i style={{ ...sw, border: "3px solid var(--v-key)", background: "var(--purple-soft)" }} />, "key (verdien vi setter inn)")}
-      {item(<i style={{ ...sw, border: "3px solid var(--green)", borderRadius: 6 }} />, "sortert del")}
+      {item(<i style={{ ...sw, border: "2px solid var(--fg)", background: "var(--surface)" }} />, "element (svart boks)")}
+      {item(<i style={{ ...sw, border: "2px solid var(--v-key)", background: "var(--purple-soft)" }} />, "key (lilla boks)")}
+      {item(<i style={{ ...sw, border: "3px solid var(--green)", borderRadius: 6 }} />, "sortert del (grønn ramme)")}
       {item(<i style={{ ...sw, border: "2px dashed var(--muted)", background: "transparent" }} />, "tom rute (tegning)")}
       {item(<b style={{ marginRight: 4 }}>→</b>, "pil = flytting")}
+      {item(<b style={{ color: "var(--v-i)", marginRight: 4 }}>i</b>, "farget tekst = variabel eller indeks, uten boks")}
     </div>
   );
 }
@@ -211,8 +245,8 @@ export function SimInsertion() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
         <div style={{ flex: "3 1 380px", minWidth: 0 }}>
           <div style={{ padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 138, boxSizing: "border-box" }} aria-live="polite">
-            <div style={{ fontSize: 18, fontWeight: 800 }}>{rt(st.eq)}</div>
-            {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.5 }}>{rt(st.txt)}</div>}
+            <div style={{ fontSize: 18, fontWeight: 800 }}>{rich(st.eq)}</div>
+            {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.5 }}>{rich(st.txt)}</div>}
             {st.cond && <div className="small" style={{ marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
           </div>
           <div style={{ marginTop: 8 }}>
@@ -228,7 +262,7 @@ export function SimInsertion() {
         </div>
         <div style={{ flex: "2 1 260px", minWidth: 0 }}>
           <CodePanel lines={IN_CODE} active={active} next={st.nxt} />
-          <Vars items={[["i", st.iPos, "v-i"], ["key", st.key, "v-key"], ["j", st.jPos, "v-j"]]} />
+          <InsVars st={st} />
           <div className="counters" style={{ marginTop: 4, fontSize: 13 }}>
             <span style={{ marginRight: 10 }}>Sammenligninger <b>{st.cmp}</b></span>
             <span>Flytt <b>{st.mov}</b></span>

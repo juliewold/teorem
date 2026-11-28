@@ -337,6 +337,9 @@
 .fl-root .vb.r-i { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
 .fl-root .vb.r-j { background: var(--orange-soft); border-color: var(--orange); color: var(--orange); }
 .fl-root .vb.r-A { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+/* Små kopier av elementboksene i illustrasjonen. Svart som standard, lilla for key. Brukes bare for konkrete elementer. */
+.fl-root .sqel { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; box-sizing: border-box; border: 2px solid var(--fg); border-radius: 6px; background: var(--surface); color: var(--fg); font-weight: 800; font-size: 14px; vertical-align: middle; margin: 0 3px; line-height: 1; }
+.fl-root .sqel.sqkey { border-color: var(--v-key); background: var(--purple-soft); color: var(--v-key); }
 .fl-root .vars { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .fl-root .var-item { display: inline-flex; align-items: center; gap: 6px; }
 .fl-root .var-name { font-weight: 800; font-size: 0.95rem; }
