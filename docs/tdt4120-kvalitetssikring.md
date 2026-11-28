@@ -39,14 +39,24 @@ en bilde av siden. Lag bilder med `scripts/tdt4120/pdfdump.swift` (se nedenfor),
 
 Insertion-Sort i forelesning 1 er kvalitetsstandarden. Disse prinsippene er obligatoriske for alle nye og rettede simuleringer. Hver simulering sjekkes steg for steg i nettleseren før den godkjennes. Ved en rettelse endres bare det som er påpekt, og resten av simuleringen beholdes.
 
+Kortversjonen av de visuelle prinsippene:
+
+- Svart elementboks = vanlig, inaktivt element.
+- Farget elementboks = element som aktivt behandles (lilla for key, oransje for elementet i en sammenligning eller flytting).
+- Stiplet ytre ramme = indeks eller peker (blå for i, oransje for j).
+- Grønn grupperamme = sortert del.
+- Farget tekst uten boks = variabel eller indeksverdi.
+- Små elementbokser i den gule forklaringen = kopier av de faktiske elementboksene i figuren, med identiske farger.
+
 1. **Plass og verdi er to ting.** Plassen i arrayet (indeksen) tegnes som en stiplet ytre ramme i variabelens farge. Indeksnummeret står over i grått, og ser ikke ut som en verdi. Verdien tegnes som en kvadratisk, heltrukket boks, alltid samme størrelse (44 × 44 px), og aldri strukket for å fylle bredden.
 2. **Farge følger rolle, ikke tallverdi.** Fargen sier hva tallet representerer: `i` blå, `j` oransje, `key` lilla, `n` rosa. `j = 1` og `key = 1` kan stå samtidig med hver sin farge. Konstanter i formler er nøytrale (ingen farge og ingen boks), for eksempel konstanten 1 i `i − 1`.
-3. **Standard element er svart.** Elementbokser uten spesiell rolle har svart ramme, svart tall og nøytral bakgrunn. Verdier i `A` skal ikke være turkise eller grønne som standard. Ved for mange farger er det vanskelig å se hva som faktisk er markert. Grønn grupperamme rundt den sorterte delen brukes, men elementene inni beholder svart boks hvis de ikke har en annen aktiv rolle.
+3. **Standard element er svart.** Elementbokser uten spesiell rolle har svart ramme, svart tall og nøytral bakgrunn. Verdier i `A` skal ikke være turkise eller grønne som standard. Et element får farge når algoritmen aktivt behandler det, for eksempel `A[j]` i en sammenligning med `key` eller et element som flyttes. Når algoritmen er ferdig med elementet, går det tilbake til svart, med mindre det har en annen aktiv rolle. Ved for mange farger er det vanskelig å se hva som faktisk er markert. Grønn grupperamme rundt den sorterte delen brukes, men elementene inni beholder svart boks hvis de ikke har en annen aktiv rolle.
 4. **Forklaringsboksen bruker de samme markeringene.** Det som er blått, oransje eller lilla i figuren, er det også i den gule boksen. Ved en sammenligning vises begge elementene, hver med sin farge og sin boksform.
 5. **Tekst eller boks: skill mellom virkemidlene.** Ikke bland disse sammen:
    - Farget tekst: variabler, indekser og deres verdier. Eksempel: `i = 2` skal være blå tekst, uten boks rundt noen av dem. `j = 1` er oransje tekst.
    - Svart kvadratisk boks: vanlig element uten spesiell rolle.
-   - Farget kvadratisk boks: element med en spesiell rolle, for eksempel lilla for `key`.
+   - Farget kvadratisk boks: element med en spesiell rolle. Lilla for `key`. Oransje for elementet som aktivt behandles (`A[j]` i en sammenligning, eller elementet som flyttes), med lys oransje bakgrunn og oransje tall.
+   - Små elementbokser i den gule forklaringsboksen er kopier av de faktiske boksene i figuren, med identiske farger. Ingen tallbokser brukes til variabler, indekser eller konstanter.
    - Stiplet ytre ramme: plassen en indeks eller peker refererer til.
    - Grønn grupperamme: en gruppe, for eksempel den sorterte delen.
    - Pil: flytting av et element.
