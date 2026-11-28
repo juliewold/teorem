@@ -45,7 +45,7 @@ Disse kravene gjelder alle forelesninger fremover. De er lært av forelesning 6,
 | 4 Rangering i lineær tid | Godkjent 2026-11-28. Restpunkter under. |
 | 5 Heapsort og trær | Godkjent av Julie 2026-11-28. Restpunkter under. |
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
-| 7 Grådige algoritmer | Klar for godkjenning, ikke godkjent av Julie. Restpunkter under «Status: forelesning 7, runde 2026-11-28». |
+| 7 Grådige algoritmer | Ikke godkjent. Ny kvalitetssikring etter tilbakemelding 2026-11-28, se «Status: forelesning 7, etter tilbakemelding (2026-11-28)». Ikke klar for ny godkjenning før åpne punkter er løst. |
 | 8–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
@@ -1090,7 +1090,43 @@ Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarke
 - Ingen ytterligere React-advarsler er undersøkt, jf. instruksjonen.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
 
-## Status: forelesning 7, siste runde (2026-11-28, klar for godkjenning)
+## Status: forelesning 7, etter tilbakemelding (2026-11-28)
+
+Denne runden erstatter «siste runde» under. Den er historikk, og den påsto feilaktig at forelesningen var klar for godkjenning.
+
+**Layout (referanse: Insertion-Sort, forelesning 1).** Felles layout `forelesning-07/lec7-player.tsx` (`F7Player`): venstre kolonne har illustrasjonen øverst, tabell eller formel under, og den gule boksen under det. Høyre kolonne har knapper øverst, hele pseudokoden, variabelpanelet åpent med korte forklaringer for hver variabel, og tellere. Legender er fjernet, fordi regelen om ingen unødvendige legender gjelder. Høyden på figur, tabellområde og gul boks er fast, så ingenting hopper mellom stegene.
+
+**Pseudokode.** Egenoppfunnet pseudokode for fraksjonell ryggsekk er fjernet. Lysarkene har ingen pseudokode for denne varianten, så den forklares i ord og med figur. Decode-PFC er lagt inn som simulering med lysarkets egen pseudokode (lysark 149–157). Eksempelet er lysark 120–121: treet, bitene `1 0 1 0 1 1 1 1 1 0 1`, og utskriften `B A D E`. Duplisert pseudokode i tema 4 er fjernet.
+
+**Faglig gjennomgang mot lysark og pensum.**
+- Huffman: treet og alle sammenslåinger er kontrollert mot lysark 225 og 258. Designmetoden er endret til lysark 41. Korrekthetsbeviset er oppsummert etter lysark 269–281 (vekslingsargument og delstruktur). Kostnaden 214 bit er regnet på nytt.
+- Aktivitetsutvelgelse: start- og sluttider er kontrollert mot lysark 98 (figuren) og CLRS 15.1. Sorteringsrekkefølgen er kontrollert. Korrekthetsargumentet er presisert.
+- Fraksjonell ryggsekk: verdier, vekter og kilopris er kontrollert. Sammenligningen med 0-1 er 68 mot 62. Vekslingsargumentet er lysark 75.
+- Rec-Act-Sel: tabellen er kontrollert kall for kall mot lysark 98.
+- Pensum G1–G4 og Z1–Z10: se tabellen i forrige runde. Z9–Z10 er inn- og utdata i hvert tema.
+
+**Kontrollert visuelt etter siste layoutendring (skjermbilde per steg, stegnummer kontrollert).**
+- Desktop, sidepanel åpent (1280 × 900): Decode-PFC 1–43, Huffman 1–36, aktivitetsutvelgelse 1–20, fraksjonell ryggsekk 1–10.
+- Sidepanel lukket (1000 × 900): Huffman steg 33 og 34, Decode-PFC steg 1, aktivitetsutvelgelse steg 1, fraksjonell steg 1. Kun utvalg. Layouten passer på skjermen.
+
+**Ikke gjort i denne runden:**
+- Nettbrett (768) er ikke kontrollert på nytt etter layoutendringen.
+- Sidepanel lukket er bare sjekket på utvalgte steg, ikke alle.
+- Mobil (375) er ikke kontrollert visuelt denne runden.
+- Øving 7 og eksamenskort er ikke gjennomgått. Det er utsatt i samsvar med instruksen.
+- Kjøretidsutregningene i tema 2, 3 og 4 viser kodelinjer. Det er bevisst, fordi de trengs for analysen. Samme pseudokode vises derfor både i simuleringen og i kjøretidstabellen. Hvis regelen skal følges strengt, må det endres.
+
+**Tekniske restpunkter (konsollfeil, ikke rettet):**
+- `Cannot access 'MS_A' before initialization` i `forelesning-03/lec3-sim.tsx` (`msRun`). Trolig en import-syklus mellom delte moduler. Forelesning 3 er godkjent, så den er ikke endret.
+- `Cannot access 'CL' before initialization` i `forelesning-08/lec8-tegning.tsx:271`. Samme type syklus. Forelesning 8 er ikke startet.
+- Retting krever at importsyklusen brytes i `shared/`, og det er utenfor forelesning 7.
+
+**Åpne punkter før ny godkjenning:**
+- Nettbrett og mobil må kontrolleres på nytt etter layoutendringen.
+- Sidepanel lukket må kontrolleres på alle steg, ikke bare utvalg.
+- Øving 7 og eksamenskort må gjennomgås etter forelesning 14, som instruksen sier.
+
+## Status: forelesning 7, siste runde (2026-11-28, erstattet)
 
 Denne runden erstatter «Status: forelesning 7, runde 2026-11-28» under. Den er historikk.
 
