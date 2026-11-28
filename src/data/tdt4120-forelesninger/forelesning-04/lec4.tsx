@@ -93,14 +93,6 @@ export const SELECT_LINES = [
   "  return Select(A, p, q − 1, i)",
   "else return Select(A, q + 1, r, i − k)"
 ];
-export const PARTAROUND_LINES = [
-  "i = 1",
-  "while A[i] ≠ x",
-  "  i = i + 1",
-  "exchange A[r] and A[i]",
-  "return PARTITION(A, p, r)"
-];
-
 export const LECTURE4 = {
   no: "4", title: "Rangering i lineær tid (ordinært eksamenspensum)", themes: [
     {
@@ -213,7 +205,7 @@ export const LECTURE4 = {
               <li>Gå inn i den siden som inneholder svaret, som i Randomized-Select.</li>
             </ol>
             <PseudoBlock title="Select(A, p, r, i)" lines={SELECT_LINES} />
-            <PseudoBlock title="Partition-Around(A, p, r, x)" lines={PARTAROUND_LINES} />
+            <div className="small muted">{rt("Partition-Around(A, p, r, x) er PARTITION med en gitt pivot x: x flyttes bakerst, og så partisjoneres som vanlig. CLRS utelater pseudokoden, fordi den ligner på PARTITION.")}</div>
             <div className="small muted">{rt("Læreboka bruker den øvre medianen av gruppemedianene her, ikke den nedre. Det er ikke viktig for resultatet, bare for hvilket tall som blir pivot.")}</div>
             <div className="rule"><b>De k største:</b> {rt("det $k$-te største er det $(n - k + 1)$-te minste. Da finner Select det, og de andre tallene ligger på riktig side.")}</div>
             <Eks tittel={"Eksempel: median av medianer på 15 tall"}>
@@ -222,7 +214,7 @@ export const LECTURE4 = {
             <div className="rule"><b>Hvorfor er pivoten god?</b> Halvparten av gruppemedianene er større enn x, og i hver av dem er minst 3 tall større enn x. Det gir minst 3n/10 tall større enn x. Tilsvarende er minst 3n/10 tall mindre enn x. Hver side har derfor høyst 7n/10 tall.</div>
             <p>Rekurrensen blir T(n) ≤ T(n/5) + T(7n/10) + O(n): T(n/5) for å finne medianen av medianene, T(7n/10) for den siden vi går videre i, og O(n) for å dele opp i grupper og partisjonere. Den gir O(n) i verste tilfelle.</p>
             <div className="rule"><b>Pensum (D7):</b> Select kan også brukes til å finne de k minste elementene i O(n). Finn det k-te minste, og partisjoner rundt det. Alle tall mindre enn det er de k minste.</div>
-            <div className="warn"><b>Merk:</b> Select er ikke pensum i detalj. Det holder å vite at den finner det i-te minste i lineær tid, og hvorfor den er bedre enn Randomized-Select i verste tilfelle.</div>
+            <div className="warn"><b>Merk:</b> Pensum krever at du kjenner til Select, og at den finner det i-te minste i O(n), også i verste tilfelle. Du trenger ikke kunne beviset i detalj.</div>
           </div>
         );
       }
