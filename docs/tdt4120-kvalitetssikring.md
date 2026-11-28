@@ -42,7 +42,12 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
 
 **Regler:**
 
-1. **Start hvert tema med «Må kunne» og «Hvorfor».** Første linje sier hva du må kunne, med læringsmålet (G, H, I, Z osv.). Den andre sier hvorfor det trengs. Ikke flere innledningsavsnitt.
+1. **Standardstrukturen for hvert tema er fire deler, i denne rekkefølgen:**
+   - **Må kunne:** kort og konkret, én setning.
+   - **Hvorfor:** hva kunnskapen brukes til, også kort.
+   - **Hovedinnhold:** enkle forklaringer, figurer og simuleringer. De gule boksene med forklaringer beholdes, fordi de trengs for å forstå simuleringene.
+   - **Fordypning:** sammenleggbare bokser (`fl-fold`, lukket som standard) med bevis, kjøretidsutledninger og nødvendige detaljer.
+   - **Læringsmålkoder** (G, H, I, Z osv.) styrer innholdet, men står ikke på temasiden. Dekningstabellen i dette dokumentet viser hvilket tema som dekker hvilket mål.
 2. **Vurder hvert avsnitt mot læringsmålene.** Teksten må dekke pensum. Tekst som ikke trengs for å forstå eller anvende pensum, fjernes. Innhold utenfor pensum fjernes også, eller merkes som støttestoff.
 3. **Ingen gjentakelser.** En regel står én gang. Samme sak skal ikke stå i både forklaring, simulering, tabell og oppsummering. Oppsummeringer er korte og er ikke ny tekst.
 4. **Illustrasjon fremfor tekst.** Lange tekstforklaringer erstattes av fargekodede illustrasjoner og simuleringer der det er mulig. Simuleringen gjør mesteparten av forklaringsarbeidet.
@@ -65,7 +70,7 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
 | 4 Rangering i lineær tid | Godkjent 2026-11-28. Restpunkter under. |
 | 5 Heapsort og trær | Godkjent av Julie 2026-11-28. Restpunkter under. |
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
-| 7 Grådige algoritmer | Ikke godkjent. Ny kvalitetssikring etter tilbakemelding 2026-11-28, se «Status: forelesning 7, etter tilbakemelding (2026-11-28)». Ikke klar for ny godkjenning før åpne punkter er løst. |
+| 7 Grådige algoritmer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter til samlet sluttkontroll». Statuslogg: «Status: forelesning 7, pedagogisk kutt av tekst (2026-11-28)». |
 | 8–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
@@ -79,6 +84,12 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
   3. Select er en statisk figur. Lysarkene simulerer ikke Select (s. 100). Det er godkjent.
   4. Historiske lysark (for eksempel 113) er bare bekreftet som teaser.
   5. Eksamens- og øvingskort i forelesning 4 er kontrollert. Samlet gjennomgang av eksamenssett 2022–2026 gjøres etter forelesning 14.
+- **Forelesning 7 (godkjent 2026-11-28):**
+  1. Antenneproblemet (`e26a-19`, eksamen 3. august 2026, oppgave 19) er ikke på temasidene. Oppgaven er flyttet til eksamensmaterialet og merket «Gjennomgås etter forelesning 14». Kortet er bevart.
+  2. Forklaringene i de gule boksene er beholdt, fordi de trengs for å forstå simuleringene.
+  3. Mobil (375), nettbrett (768) og sidebar lukket er ikke kontrollert samlet etter den siste kutt-runden. Det gjøres i sluttkontrollen.
+  4. Øving 7 og eksamenskort for forelesning 7 er ikke gjennomgått. Det gjøres etter forelesning 14.
+  5. Konsollfeilene `MS_A` (forelesning 3) og `CL` (forelesning 8) er tekniske importsykluser i `shared/`. Ikke rettet.
 - **Felles, til slutt:** samlet gjennomgang av alle eksamenssett 2022–2026 og øvingene etter forelesning 14. Oppgaver som mangler dekning legges inn da.
 
 ## Erfaringer fra forelesning 1–4 (gjelder fremover)
@@ -1117,11 +1128,11 @@ Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarke
 Julies krav: mest mulig læring med minst mulig tekst, uten å miste pensumdekning. Det permanente kravet står under «Permanent pedagogisk krav: minst mulig tekst».
 
 **Gjort:**
-- Hvert tema starter med «Må kunne» og «Hvorfor». Læringsmålene G1–G4 står der, og de er fortsatt dekket. Tema 1 viser G1–G2, tema 2 og 3 G3, tema 4 G4 og tema 5 G2.
+- Hvert tema starter med «Må kunne» og «Hvorfor». Læringsmålene G1–G4 styrer innholdet. Kodene står ikke på temasiden. Dekningen er: tema 1 G1–G2, tema 2 og 3 G3, tema 4 G4, tema 5 G2.
 - Bevis (bytteargument, grådighetsegenskap, optimal delstruktur, Huffman-korrekthet), kjøretidsutledninger, Rec-Act-Sel, DP-sammenligningen og eksempelet med tre gjenstander ligger i sammenleggbare bokser. Kjøretidens resultat står synlig.
 - Gjentakelser er fjernet: designmetodens tre steg står én gang, og Huffman-kodene står bare i tabellen, ikke også i en punktliste.
 - Innhold som ikke står i pensum er fjernet: lysark-henvisninger i brødtekst (de står nå i boksetitlene), «Slik tester du en grådig regel» og henvisningen til øving i tema 5.
-- Antenneproblemet (tema 6) er beholdt, fordi det er eksamensoppgave e26a-19. Det står merket som eksamensoppgave, ikke som G-mål.
+- Antenneproblemet (tema 6) er flyttet ut av temasidene etter godkjenningen. Se restpunktene for forelesning 7.
 - Intro-teksten i Decode-PFC og Fraksjonell ryggsekk er kortet. Simuleringene er ikke bygget om.
 - Kontroll i Chrome på 5180: tema 1–8 laster uten konsollfeil. Lukkede bokser er ikke synlige i tekstuttrekket, og simuleringene vises. ESLint er ren for `forelesning-07`.
 
