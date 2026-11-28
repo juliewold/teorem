@@ -843,3 +843,61 @@ Kilder: pensumheftet 2026 (læringsmål M1–M12, pensum kap. 34.1–34.3 og app
 - Eksamenskortene og øvingsoppgavene for forelesning 13 er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
 - Eksamenskort e24d-13 har et alternativ som bør vurderes når eksamen gjennomgås: en reduksjon fra X til SUBSET-SUM viser at X ligger under NP-hardt, ikke at X er NP-komplett. Kortet er ikke endret nå.
 - CLIQUE ligger fortsatt i oversikten og metadata for forelesning 14. Det må rettes når forelesning 14 gjennomgås.
+
+## Status: forelesning 14 (NP-komplette problemer)
+
+Kilder: pensumheftet 2026 (læringsmål N1–N6, pensum kap. 34.4–34.5), lysarkene `forelesn14.pdf` (153 PDF-sider, alle sider gjennomgått visuelt som kontaktark, og reduksjonene fulgt steg for steg), og eksamenskortene for forelesning 14. Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| N1 NP-kompletthet med én reduksjon | Tema 1 | Bevisoppskriften fire steg, lysark 8–13 |
+| N2 De åtte NP-komplette problemene | Tema 1 og 9 | CIRCUIT-SAT, SAT, 3-CNF-SAT, CLIQUE, VERTEX-COVER, HAM-CYCLE, TSP, SUBSET-SUM |
+| N3 Bevisideen for hvert problem | Tema 2–7 | Én reduksjon per tema, med steg og en hvorfor-forklaring |
+| N4 Binært ryggsekkproblem er NP-hardt | Tema 7 | SUBSET-SUM ≤ knapsack, lysark 150–151. Appendiks E mangler, se åpne punkter |
+| N5 Lengste enkle vei er NP-hardt | Tema 7 og 8 | HAM-CYCLE ≤ LONG-PATH er fra forelesning 13 |
+| N6 Reduksjonsstrategier og enkle bevis | Tema 1, 8 og 9 | Fast oppskrift, retning og hvorfor reduksjonen bevarer svaret |
+| Z1–Z10 | Ikke kontrollert punkt for punkt | Samme åpne punkt som forelesning 13 |
+
+**Pseudokode:** Lysarkene har ingen pseudokode for NP-komplette problemer, og det er ikke laget noen her. Tidligere pseudokode for SUBSET-SUM, VERTEX-COVER og HAM-CYCLE var skrevet selv og er fjernet.
+
+**Reduksjonskjeden (lysark, bekreftet på bilde):**
+- CIRCUIT-SAT ≤ SAT: lysark 32–40 (én variabel per signal, én ligning per port).
+- SAT ≤ 3-CNF-SAT: lysark 48–60 (syntakstre, CNF med sannhetstabell, dummy-variabler).
+- 3-CNF-SAT ≤ CLIQUE: lysark 64–72 (én node per literal, kanter mellom ulike ledd unntatt motsatte literaler, k = antall ledd).
+- CLIQUE ≤ VERTEX-COVER: lysark 76–87 (komplement, med k' = |V| − k).
+- VERTEX-COVER ≤ HAM-CYCLE: lysark 91–119 (widgets, nabolister og selektorer). Forklart som idé; gadgetene er ikke gjengitt i detalj.
+- HAM-CYCLE ≤ TSP: lysark 124–128 (kostnad 0 for kanter i G, 1 ellers, k = 0).
+- 3-CNF-SAT ≤ SUBSET-SUM: lysark 133–148 (tabellen er gjengitt, med eksempelformelen fra lysark 136–148).
+- SUBSET-SUM ≤ binært ryggsekkproblem: lysark 150–151.
+
+**Eksempler:**
+- Graf G med 6 noder fra lysark 83: klikken {1, 2, 4, 5} gir nodedekket {3, 6} i Ḡ, med k' = 6 − 4 = 2.
+- Formelen (x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ x2 ∨ x3) ∧ (x1 ∨ x2 ∨ x3): gir 9 noder og k = 3. Klikken {¬x2, x3, x3} gir x2 = 0, x3 = 1.
+- Formelen (x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ ¬x2 ∨ x3) ∧ (x1 ∨ x2 ∨ x3): tabellen med 14 tall og t = 1114444. Tilordningen x1 = 1, x2 = 0, x3 = 1 gir summen t. Tabellen beregner summen av de valgte radene, og den viser at de stemmer med t.
+- Graf G fra forelesning 13, med hamiltonsykel 1–2–4–5–7–6–3–1. Den brukes i TSP-reduksjonen.
+- Lite SUBSET-SUM-eksempel: S = {1, 2, 4, 7, 9}, t = 12, med 1 + 2 + 9 = 12.
+
+**Endringer i denne gjennomgangen:**
+- `lec14.tsx` er skrevet om, med samme ni temaer og eksamenskortene beholdt. Har-Peled-referansen er fjernet, og alle reduksjonene følger lysarkene.
+- Ny reduksjonskart-figur. Ny stegvis figur for hver reduksjon, der hvert steg viser det som er gjort.
+- Tidligere brute-force-simuleringer (prøv alle tilordninger, prøv alle delmengder osv.) er tatt ut. De var ikke på lysarkene, og de hadde pseudokode som var skrevet selv. `forelesning-12/sim-ekstra.tsx` er ryddet for de fire simuleringene som bare lå der for forelesning 14: SimCircuit, SimSubsetSum, SimVertexCover og SimHamCycle.
+- `algoritmebanken.tsx`: CLIQUE er gjenopprettet under forelesning 14, siden klikk er N2. SUBSET-SUM, VERTEX-COVER og HAM-CYCLE har ingen pseudokode og ingen simulering. Beskrivelsene og kjøretidene følger lysarkene. Oppføringen for CIRCUIT-SAT i forelesning 13 er uendret.
+
+**Utelatt med begrunnelse:**
+- MIP/MILP-kommentaren på lysark 152. Den er ikke pensum.
+- Euklidsk TSP som fun fact (lysark 129). Den er ikke pensum.
+- RAM-merknaden på lysark 149 er bare nevnt som snubletråd, ikke utdypet.
+- Kidney-donasjon og andre motivasjonseksempler fra forelesning 13 er ikke gjentatt.
+
+**Verifisering:**
+- Build: `npx vite build` bestått.
+- Lint: `npx eslint` på `forelesning-14`, `forelesning-12/sim-ekstra.tsx` og `algoritmebank`: ingen feil eller advarsler.
+- Tester: `npm test`, 100 av 100 bestått.
+- Nettleser: alle ni temaene laster uten konsollfeil. Stegvis CLIQUE-reduksjon går til steg 4 av 4. Tabellen for SUBSET-SUM viser at sumraden stemmer med t. VERTEX-COVER → HAM-CYCLE og HAM-CYCLE → TSP går til siste steg. Algoritmebanken for CLIQUE, SUBSET-SUM og HAM-CYCLE viser riktig innhold, og pseudokode vises bare der det finnes lysarkkode.
+- Responsivitet: på 375 px er det ingen horisontal sidescroll i noen av de ni temaene. Reduksjonskartet er kontrollert på telefonbredde, og etikettene ligger utenfor boksene.
+
+**Åpne punkter i forelesning 14:**
+- Z1–Z10 er ikke kontrollert punkt for punkt for denne forelesningen.
+- Appendiks E (ryggsekk-NP-hardhet) mangler i offisielt materiale. N4 er derfor dekket via SUBSET-SUM-reduksjonen på lysark 150–151, og det er ikke gjettet noe om appendiks E.
+- Eksamenskortene og øvingsoppgavene for forelesning 14 er ikke gjennomgått punktvis. Det gjøres etter at de andre forelesningene er ferdige. Kortene som er koblet til forelesning 14, er uendret.
+- Eksamensoppgavene for forelesning 14 har fasit fra løsningsforslagene, og de er ikke kontrollert mot de nye reduksjonsforklaringene.
