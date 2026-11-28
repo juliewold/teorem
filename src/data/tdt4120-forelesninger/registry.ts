@@ -1,4 +1,5 @@
 // Generert: samler eksamenskort og forelesninger i samme rekkefølge som i artifacten.
+import { setRegistryProvider } from "./shared/registry-hook";
 import { EXAM_CARDS_PART_1 } from "./eksamen/lec1-eksamenskort";
 import { EXAM_CARDS_PART_2 } from "./eksamen/lec3-eksamenskort";
 import { EXAM_CARDS_PART_3 } from "./eksamen/lec4-kort";
@@ -49,3 +50,6 @@ export function getLectures(): Record<string, unknown> {
     "14": LECTURE_ENTRY_14,
   };
 }
+
+// Gjør eksamenskort og forelesninger tilgjengelige for delte komponenter (se shared/registry-hook.ts).
+setRegistryProvider({ getExamCards, getLectures });

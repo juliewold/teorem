@@ -6,7 +6,9 @@ import { CL } from "../shared/felles-algoritmefigurer";
 import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "./lec3-sim";
 import { SimFrame, BOX_GREEN, BOX_GREEN_BG, rich3, VAR3, c } from "./lec3-layout";
-import { MstPseudo } from "../forelesning-09/lec9";
+import { MstPseudo } from "../shared/felles-komponenter";
+export { Eks, MSol } from "../shared/felles-losning";
+import { Eks, MSol } from "../shared/felles-losning";
 
 // ---------- Forelesning 3: Splitt og hersk (ordinært eksamenspensum) ----------
 // Pensum: Innledning del II, kap. 2.3, 4 (innl. og 4.3–4.5), 7 (Quicksort), App. C og D.
@@ -429,25 +431,6 @@ export function MtMath({ lines }) {
 
 // Fullstendig løsning: nummererte steg, alle synlige samtidig. Hvert steg viser hva vi skal finne,
 // den generelle formelen, formelen med verdiene satt inn, mellomregningen og resultatet.
-export function MSol({ steps }) {
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-      {steps.map((st, j) => (
-        <div key={j} style={{ display: "flex", flexDirection: "column", gap: 6, paddingLeft: 12, borderLeft: "3px solid var(--line)" }}>
-          <div style={{ fontWeight: 800 }}>{rt("Steg " + (j + 1) + ": " + st.h)}</div>
-          {st.goal && <div className="small">{rt("Vi skal finne: " + st.goal)}</div>}
-          {st.rows.map((r, q) => (
-            <div key={q} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              {r.lab && <div className="small muted">{rt(r.lab)}</div>}
-              <TeX block s={r.m} />
-            </div>
-          ))}
-          {st.res && <div style={{ fontWeight: 800 }}>{rt("Resultat: " + st.res)}</div>}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 // Illustrasjonene for de tre tilfellene: hvert nivå i treet koster a^i · f(n/b^i).
 // Stolpene viser hvor kostnaden ligger, og det forklarer kjøretiden.
@@ -458,14 +441,6 @@ export const MT_FIG = [
 ];
 // Regneeksempel som kan åpnes og lukkes. Tittelen og oppgaven er synlige når den er lukket.
 // Hele løsningen vises samtidig når den åpnes, med formler, mellomregninger, figurer og farger.
-export function Eks({ tittel, children }) {
-  return (
-    <details className="exam-fold">
-      <summary><span>{rt(tittel)}</span></summary>
-      <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "12px 4px 4px" }}>{children}</div>
-    </details>
-  );
-}
 export function MtCaseFig({ fig }) {
   const { kase, a, b, d, n } = fig;
   const levels = Math.round(Math.log(n) / Math.log(b)) + 1;

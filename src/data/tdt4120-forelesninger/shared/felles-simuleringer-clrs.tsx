@@ -2,7 +2,8 @@
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import * as React from "react";
 import { Vars, colorPseudo, rt } from "./felles-komponenter";
-import { AlgoBoard, CL, colX, spanX, useSteps } from "./felles-algoritmefigurer";
+import { AlgoBoard, colX, spanX, useSteps } from "./felles-algoritmeboard";
+import { CL } from "./felles-farger";
 import { VizLegend } from "./felles-algoritmevisualisering";
 
 // ---------- Algoritmesimuleringer med original pseudokode (CLRS / pensum) ----------

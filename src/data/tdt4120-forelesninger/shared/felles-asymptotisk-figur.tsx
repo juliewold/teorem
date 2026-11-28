@@ -1,7 +1,7 @@
 // Migrert fra TDT4120-artifacten (12-felles-asymptotisk-figur.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import * as React from "react";
-import { rt } from "./felles-komponenter";
+import { rt } from "./felles-tekst";
 
 // ---------- Asymptotisk notasjon som figur ----------
 // Fargene er faste: f(n) hvit, O blå, Ω rød, Θ grønn, o lilla, ω oransje.

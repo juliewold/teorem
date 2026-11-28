@@ -2,7 +2,7 @@
 import { ExamSection, RuntimeDerivation, colorPseudo, rt } from "../shared/felles-komponenter";
 import { MST_ALT_TREE, MST_ARB_TREE, MST_EDGES, MST_FINAL_TREE, MST_NODES, SimCompare, SimCutLight, SimForestDS, SimKruskal, SimPrim, TRI_EDGES, TRI_MST, TRI_NODES, TRI_SPT, mstWeight } from "./lec9-sim";
 import { GraphBoard } from "../forelesning-08/lec8-tegning";
-import { Eks, MSol } from "../forelesning-03/lec3-splitt-og-hersk";
+import { Eks, MSol } from "../shared/felles-losning";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 
 // ---------- Forelesning 9: Minimale spenntrær ----------
@@ -32,13 +32,6 @@ function Maa({ kunne, hvorfor }) {
   );
 }
 
-export function MstPseudo({ lines }) {
-  return (
-    <div className="pseudo" style={{ margin: "8px 0", fontSize: 15 }}>
-      {lines.map((l, k) => <div key={k} style={{ whiteSpace: "pre" }}>{colorPseudo(l)}</div>)}
-    </div>
-  );
-}
 
 // Eksamensgrafer fra figurene i oppgavene. Nodene står med faste plasser, og kantene er (fra, til, vekt).
 export const EX16_NODES = { "1": [50, 50], "2": [160, 50], "3": [270, 50], "4": [50, 200], "5": [160, 200], "6": [270, 200] };
