@@ -194,7 +194,7 @@ export const LECTURE9 = {
               <tbody>
                 <tr><td><b>Generic-MST</b></td><td>{rt("legg til trygge kanter, til [[teal:$A$]] er et spenntre")}</td><td>{rt("avhenger av valget av trygge kanter")}</td></tr>
                 <tr><td><b>MST-Kruskal</b></td><td>sorter, og ta den letteste som ikke lager sykel</td><td>{rt("$O(E \\lg E) = O(E \\lg V)$")}</td></tr>
-                <tr><td><b>MST-Prim</b></td><td>vokser ett tre, med den letteste kanten ut fra treet</td><td>{rt("$O(E \\lg V)$ med binær haug. $O(E + V \\lg V)$ med Fibonacci-haug")}</td></tr>
+                <tr><td><b>MST-Prim</b></td><td>vokser ett tre, med den letteste kanten ut fra treet</td><td>{rt("$O(E \\lg V)$ med binær haug")}</td></tr>
               </tbody>
             </table>
             <h3>Fremgangsmåte</h3>
@@ -206,7 +206,6 @@ export const LECTURE9 = {
             <ul className="plain">
               <li><b>Lett er ikke alltid trygg:</b> {rt("snittet må respektere [[teal:$A$]].")}</li>
               <li><b>Prim på usammenhengende graf:</b> Prim dekker bare startnodens komponent. Kruskal gir en skog.</li>
-              <li><b>Prim med key + w:</b> da blir det Dijkstra, og treet er ikke nødvendigvis minimalt.</li>
               <li><b>Rang er ikke høyde:</b> rang er bare en øvre grense for høyden.</li>
               <li><b>Maksimalt tre:</b> bytt fortegn på vektene, eller sorter synkende.</li>
             </ul>

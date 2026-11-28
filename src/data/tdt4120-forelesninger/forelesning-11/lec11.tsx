@@ -165,7 +165,6 @@ export const LECTURE11 = {
               </tbody>
             </table>
             <div className="rule"><b>Huskeregel:</b> {rt("Floyd-Warshall er dynamisk programmering over mellomnoder. Hver runde legger til én mellomnode, og alt annet bygger på forrige runde.")}</div>
-            <div className="warn"><b>Ikke med her:</b> {rt("Gjennomgangen av tidligere eksamenssett gjøres etter forelesning 14.")}</div>
           </div>
         );
       }

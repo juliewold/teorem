@@ -247,7 +247,6 @@ export const LECTURE8 = {
               </tbody>
             </table>
             <div className="rule"><b>Huskeregel:</b> {rt("BFS og DFS har samme kjøretid. Forskjellen er køen eller stakken, og det som kommer ut av dem: avstander, eller d- og f-tider.")}</div>
-            <div className="warn"><b>Ikke med her:</b> {rt("Gjennomgangen av tidligere eksamenssett gjøres etter forelesning 14.")}</div>
           </div>
         );
       }

@@ -234,14 +234,13 @@ export const LECTURE7 = {
             <table className="tab">
               <thead><tr><th>Problem</th><th>Grådig regel</th><th>Kjøretid</th></tr></thead>
               <tbody>
-                <tr><td><b>Aktivitetsutvelgelse</b></td><td>{rt("Tidligst sluttid først")}</td><td>{rt("$\\Theta(n \\lg n)$ med sortering")}</td></tr>
+                <tr><td><b>Aktivitetsutvelgelse</b></td><td>{rt("Tidligst sluttid først")}</td><td>{rt("$\\Theta(n \\lg n)$ med sortering. $\\Theta(n)$ når aktivitetene er sortert")}</td></tr>
                 <tr><td><b>Fraksjonell ryggsekk</b></td><td>{rt("Best verdi per kilo først")}</td><td>{rt("$\\Theta(n \\lg n)$")}</td></tr>
                 <tr><td><b>Huffman</b></td><td>{rt("Slå sammen de to sjeldneste")}</td><td>{rt("$\\Theta(n \\lg n)$")}</td></tr>
                 <tr><td><b>0-1 ryggsekk</b></td><td>{rt("Ikke grådig. Bruk DP")}</td><td>{rt("$\\Theta(nW)$")}</td></tr>
               </tbody>
             </table>
             <div className="rule"><b>Huskeregel:</b> {rt("grådighet er rask, men må bevises. Sjekk alltid med et lite motseksempel først.")}</div>
-            <div className="warn"><b>Ikke med her:</b> {rt("Gale–Shapley (stabil matching) står på lysarkene, men er ikke i F7-pensum.")}</div>
           </div>
         );
       }

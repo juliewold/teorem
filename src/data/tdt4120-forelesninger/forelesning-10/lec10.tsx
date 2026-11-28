@@ -157,7 +157,6 @@ export const LECTURE10 = {
               </tbody>
             </table>
             <div className="rule"><b>Huskeregel:</b> {rt("jo færre forutsetninger, jo tregere algoritme. DAG er raskest, Dijkstra er rask, og Bellman-Ford tåler mest.")}</div>
-            <div className="warn"><b>Ikke med her:</b> {rt("Gjennomgangen av tidligere eksamenssett gjøres etter forelesning 14.")}</div>
           </div>
         );
       }
