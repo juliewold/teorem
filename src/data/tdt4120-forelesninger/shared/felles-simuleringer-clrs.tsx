@@ -150,7 +150,7 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
                 <div role="status" style={{ boxSizing: "border-box", height: fit ? 52 : 100, padding: "4px 16px", borderRadius: 14, border: "3px solid " + (ja ? "var(--green)" : "var(--red)"), background: ja ? "var(--green-soft)" : "var(--red-soft)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 4 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                     <span style={{ fontSize: 22, fontWeight: 800, color: "var(--fg)" }}>{rt(q)}</span>
-                    <span style={{ padding: "6px 20px", borderRadius: 999, background: ja ? "var(--green)" : "var(--red)", color: "#fff", fontSize: 26, fontWeight: 900 }}>{ja ? "Ja, sant" : "Nei, ikke sant"}</span>
+                    <span style={{ padding: "6px 20px", borderRadius: 999, background: ja ? "var(--green)" : "var(--red)", color: "#fff", fontSize: 26, fontWeight: 900 }}>{ja ? "Ja, sant" : "Nei, usant"}</span>
                   </div>
                   {st.then && <div style={{ fontSize: 18, color: "var(--fg)" }}><b>Derfor:</b> {rt(st.then)}</div>}
                 </div>
