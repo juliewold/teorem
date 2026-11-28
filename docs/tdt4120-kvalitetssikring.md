@@ -4,6 +4,14 @@ Dette dokumentet er arbeidsinstruksen for å kvalitetssikre en forelesning i `sr
 Det skal leses av fremtidige Claude Code-chatter før de endrer innholdet. Den synlige siden skal ikke ha
 pensumsjekklister. Dekning, status og åpne punkter står her.
 
+## Gjeldende instrukser (les først)
+
+- Denne filen er den eneste kilden for kvalitetskrav og visuelle prinsipper. Ved motstrid gjelder «Visuelle prinsipper for simuleringer», «Kvalitetskrav», «Arbeidsmetode for alle forelesninger» og «Oppstart for neste chat».
+- Statuslogger («Status: …», «Runde N», «Pedagogisk og visuell kvalitetssikring», «Samlet faglig sluttkontroll») er historikk. De forteller hva som er gjort, og er ikke instruksjoner.
+- Godkjente referanser: Insertion-Sort (forelesning 1) og Merge-Sort (forelesning 3). Se «Godkjente referansesimuleringer».
+- Alt arbeid gjøres lokalt. Ingenting pushes, merges eller publiseres uten at Julie ber om det. Utviklingsserveren skal kjøre. Commit i små, logiske commits, med engelske meldinger.
+- Forelesning 3 er godkjent. Neste er forelesning 4, i en ny chat. Restpunkter fra forelesning 3 står under «Restpunkter forelesning 3».
+
 ## Kilder, i prioritert rekkefølge
 
 1. **Pensumheftet** (`pensumhefte.pdf` i Drive-mappen «01 Forelesninger» og «00 Pensum og eksamensinfo»).
@@ -37,7 +45,7 @@ en bilde av siden. Lag bilder med `scripts/tdt4120/pdfdump.swift` (se nedenfor),
 
 ## Visuelle prinsipper for simuleringer (obligatoriske for alle forelesninger)
 
-Insertion-Sort i forelesning 1 er referansen. Den er godkjent av Julie 2026-11-28, og den skal ikke endres uten at Julie ber om det. Prinsippene under gjelder alle nye og rettede simuleringer. Hver simulering sjekkes steg for steg i nettleseren før den godkjennes. En rettelse endrer bare det som er påpekt, og resten av simuleringen beholdes.
+Insertion-Sort (forelesning 1) og Merge-Sort (forelesning 3) er godkjente referanser, se «Godkjente referansesimuleringer». Begge er godkjent av Julie 2026-11-28, og de skal ikke endres uten at Julie ber om det. Prinsippene under gjelder alle nye og rettede simuleringer. Hver simulering sjekkes steg for steg i nettleseren før den godkjennes. En rettelse endrer bare det som er påpekt, og resten av simuleringen beholdes.
 
 Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur, markeringer og layout) og `forelesninger.css` (`.sqel`).
 
@@ -95,7 +103,7 @@ Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur,
 - **Hele pseudokoden vises samtidig.** Pseudokodepanelet har ingen maksimal høyde og ingen intern scrolling. Alle offisielle kodelinjer og linjenumre vises,
   og padding og avstand mellom linjene reduseres i stedet for at koden forkortes.
 - **Fargene følger rollen.** Variabelnavn, verdier og tilhørende elementbokser i forklaringen har samme farge som i figuren og i pseudokoden.
-- Kravene gjelder alle simuleringer fremover. Merge-Sort er første simulering som oppfyller dem i full bredde.
+- Kravene gjelder alle simuleringer fremover. Merge-Sort er referansen. Binærsøk, Quicksort og Randomized-Quicksort oppfyller dem også.
 
 ## Etablerte visualiseringer før bygging
 
@@ -116,7 +124,7 @@ Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur,
 - Kort i `eksamen/` har `lecture: N`. Kontroller hvert kort mot løsningsforslaget (`losn.no.pdf` eller `lf-NN.pdf`).
 - Oppgaveteksten skal være fullstendig, med figurer. Løsningen skal vise alle steg.
 - Rekurrenskortene e23d-3a, e24a-14 og e25d-14 ligger i `eksamen/rekurrenser-til-forelesning-3.tsx` (`REKURRENS_KORT_FOR_F3`).
-  De er ikke i eksamensbanken før de flyttes til forelesning 3, og de må ikke slettes.
+  De er registrert i `registry.ts` og hører til forelesning 3 (tema 2). De må ikke slettes.
 - Kodeoppgaver i øvinger (for eksempel Python-implementasjoner) legges bare inn hvis de lærer noe pensum og eksamen krever.
   Bevisoppgaver og oppgaver som bare trener kjente metoder, legges inn som tekst i øvingstemaet.
 
@@ -147,6 +155,7 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
   som skal inn i forelesning 3 når den gjennomgås. Øving 1 spørsmål 8 og 11 (kodeoppgaver) er ikke lagt inn: de lærer ikke pensum
   som eksamen krever. Spørsmål 10 (Dual-Sort-beviset) er med i øvingssiden.
 
+- **2026-11-28 (forelesning 3): godkjent av Julie.** Restpunktene er samlet under «Restpunkter forelesning 3». Neste er forelesning 4, i en ny chat.
 - **2026-11-27 (forelesning 3):** Splitt og hersk er gjennomgått mot pensumheftet (C1–C7, kap. 2.3, 4.3–4.5, 7, App. C og D), lysarkene
   (`forelesn03`), øving 3 med løsningsforslag og eksamenene 2023–2026. Pseudokoden for Merge-Sort, MERGE og Bisect er gjort lik lysarkene,
   og simuleringene bruker samme kode. Rekurrenstemaet og masterteoremet er skrevet om. Rekurrenskortene (e23d-3a, e24a-14, e25d-14)
@@ -185,7 +194,7 @@ Denne rekkefølgen gjelder for alle forelesninger, og den skal ikke gjentas i hv
    er utenfor pensum, og merk historiske sidetall og teaser-sider som ikke er pensum.
 4. **Pseudokode:** Gjengi pseudokodene nøyaktig slik de står i forelesningsslidene. Linjenummer, variabler, indeksering og symboler skal være identiske,
    og algoritmebanken skal bruke samme kode.
-5. **Simuleringer:** Kjør simuleringen steg for steg i nettleseren, og kontroller at linjesekvensen og banneret følger pseudokoden.
+5. **Simuleringer:** Kjør simuleringen steg for steg i nettleseren, og kontroller at linjesekvensen og forklaringen i den gule boksen følger pseudokoden.
 6. **Forklaringer:** Så korte, enkle og visuelle som mulig. Ikke legg til tekst som ikke gjør stoffet lettere å forstå.
 7. **Øving:** Gå gjennom hele øvingen mot løsningsforslaget. Vurder hver oppgave mot pensum. Oppgaver som hører til en senere forelesning,
    dokumenteres og vurderes der. Kodeoppgaver legges inn bare når de lærer et pensumkrav. Øvingsoppgaver i denne forelesningen legges på egen side.
@@ -211,13 +220,14 @@ Disse kravene skal være oppfylt før en forelesning godkjennes:
 6. **Eksamen og øving:** Hvert kort er kontrollert mot løsningsforslaget. Kodeoppgaver legges bare inn hvis de lærer noe pensum og eksamen krever.
 7. **Forklaringer:** Så enkle, korte og visuelle som mulig. Pedagogiske eksempler beholdes, også når de ikke står i slidene.
 8. **Struktur:** Oversikt, temasider, egen øvingsside og egen eksamensrepetisjon. Repetisjonen er alltid den siste siden.
+9. **Visuell kontroll:** Alle steg kontrolleres i nettleseren med oppdaterte skjermbilder (regel 25). Layouten skal være synlig samtidig på desktop så langt det er praktisk (regel 24). Mobil og nettbrett kontrolleres visuelt (regel 31).
 
 ## Slik kontrolleres pseudokode og simuleringer
 
 - **Sidene:** Finn sidene med pseudokode i tekstuttrekket (`all.txt`). Les den siste sidebildet for hver prosedyre, fordi den viser hele pseudokoden. Sjekk alle linjer på bildet, ikke i teksten.
 - **Koden:** Sammenlign med kodearrayene (`*_CODE`) i `shared/felles-simuleringer-clrs.tsx`, og med `PseudoBlock` i temasidene.
-- **Simuleringen:** Gå gjennom alle steg. For hvert steg: bannertekst, aktiv kodelinje og tellere skal stemme med prosedyren. Ett steg med `cond` viser en ja/nei-boks i stedet for banner. Dette er forventet.
-- **Kjente forskjeller:** Stakkens `if S.top == S.size`-steg vises som en ja/nei-boks.
+- **Simuleringen:** Gå gjennom alle steg. For hvert steg: forklaringen i den gule boksen, aktiv kodelinje og tellere skal stemme med prosedyren. Hvert steg kontrolleres med et oppdatert skjermbilde der stegnummeret («Steg N/M») stemmer. Ett steg med `cond` viser svaret som en ja/nei-linje (`Svar: …`) i den gule boksen. Dette er forventet.
+- **Kjente forskjeller:** Stakkens `if S.top == S.size`-steg vises som et ja/nei-svar i den gule boksen.
 
 Sjekket i forelesning 2a og 2b: STACK-EMPTY, PUSH, POP, ENQUEUE, DEQUEUE, LIST-SEARCH, LIST-PREPEND, LIST-INSERT, LIST-DELETE,
 CHAINED-HASH-SEARCH/INSERT/DELETE, DIRECT-ADDRESS-SEARCH/INSERT/DELETE, TABLE-INSERT, MULTIPOP, IS-SORTED, SORTS, UNIQUE og SOLVE-X.
@@ -249,11 +259,13 @@ BFS-oppgaven i øving 2a (spørsmål 22, forelesning 8), Nim-spillet i øving 2b
 
 **Lærdom om kildene:** tekstuttrekk fra PDF-ene mister eksponenter. Slik ble `h(k) = min{m, 2^k}` lest som `2k`. Kontroller alle formler mot bildet av siden.
 
-## Oppstart for neste chat: forelesning 2a
+## Oppstart for neste chat: forelesning 4
 
-Denne chatten avsluttes med forelesning 1. Forelesning 2a skal gjøres i en ny chat, med dette dokumentet som utgangspunkt.
+Forelesning 3 er godkjent av Julie. Forelesning 4 gjøres i en ny chat, med dette dokumentet som utgangspunkt. Restpunkter fra forelesning 3 står under «Restpunkter forelesning 3» og tas i en samlet sluttkontroll senere.
 
-**Referanse:** Insertion-Sort i `forelesning-01/lec1-insertion-sim.tsx` er godkjent av Julie som visuell og pedagogisk referanse. Den skal ikke endres. Bruk den som mal for figur, markeringer, gul forklaringsboks, pseudokode, layout (to kolonner) og stabile navigasjonsknapper. Les «Visuelle prinsipper for simuleringer» først.
+**Referanser:** Insertion-Sort (`forelesning-01/lec1-insertion-sim.tsx`) og Merge-Sort (`forelesning-03/lec3-sim.tsx`) er godkjent av Julie. De skal ikke endres. Bruk dem som mal for figur, markeringer, gul forklaringsboks, pseudokode, variabelforklaringer, layout og stabile knapper. Les «Visuelle prinsipper for simuleringer» først.
+
+**Status for forelesning 4:** se «Status: forelesning 4». Den viser hva som er gjort, og hva som er åpent. Forelesning 4 skal kontrolleres mot de nyeste reglene (regel 20–31) før den godkjennes.
 
 **Arbeidsmåte:** Én chat per forelesning. Hver forelesning skal ferdigstilles grundig før neste starter. Ikke begynn på øvings- eller eksamensoppgaver før etter forelesning 14. Ikke push, merge eller publiser. Commit lokalt, i små logiske commits, med engelske meldinger.
 
@@ -262,11 +274,12 @@ Denne chatten avsluttes med forelesning 1. Forelesning 2a skal gjøres i en ny c
 2. Kilder: pensumheftet og lysarkene. Lysarkene er pensum. Les sidene visuelt der figurer og pseudokode er viktige. Ikke les alt på nytt hvis det er gjort, bruk kildene til å avklare konkrete spørsmål.
 3. Pseudokode: identisk med lysarkene. Vises én gang per simulering.
 4. Simuleringer: gå gjennom alle steg i nettleseren. Sjekk farger, rammer, variabelverdier, forklaringer og aktiv pseudokodelinje. Ingen unødvendige mikrosteg.
-5. Visuelle prinsipper: følg standarden. Ren illustrasjon, ingen legende, farget tekst uten bokser for variabler, kvadratiske elementbokser, presis plassering, stabile knapper.
+5. Visuelle prinsipper: følg standarden. Ren illustrasjon, ingen legende, farget tekst uten bokser for variabler, kvadratiske elementbokser, presis plassering, stabile knapper. Layout og visuell kontroll: regel 20–25 og 31.
 6. Tekst: minst mulig tekst, korte forklaringer, ingen gjentakelser, og forklaringene samsvarer med figurene.
 7. Temasider: ingen overflow på mobil (375 px), nettbrett (768 px) og desktop. Kontrolleres visuelt i nettleseren.
 8. Algoritmebanken: oppføringene for forelesningen kontrolleres, med samme simulering, pseudokode og kjøretid.
 9. Dokumentasjon: status for forelesningen oppdateres her, og det som er ikke gjort, står eksplisitt.
+10. Responsiv kontroll: 375, 768 og 1280 px, også med sidepanelet åpent (regel 31 og arbeidsmetode punkt 10).
 
 **Tekniske forutsetninger:**
 - Utviklingsserver: `npx vite` (launch-navn `studienotater`, port 5177). Siden åpnes med hash-ruting: `#/fag/tdt4120/forelesninger/f2a/<tema>`. Hver forelesning har sin nøkkel (f1, f2a, f2b, f3 ...).
@@ -519,6 +532,22 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
   - Quicksort-treet på 375 px skaleres ned til ca. 0,45, og teksten i treet blir liten.
   - Tema 1, 7 og 8 og øvingskortene er ikke gått gjennom steg for steg, og algoritmebankens tekst er ikke lest på nytt.
   - Algorithm Visualizer er studert, men er ikke brukt som mal for layout.
+
+## Restpunkter forelesning 3 (til samlet sluttkontroll)
+
+Forelesning 3 er godkjent av Julie 2026-11-28. Punktene under er ikke gjort, og de kan tas samlet senere. Ingen av dem krever endring i den godkjente desktopvisningen av Merge-Sort, Binærsøk eller Quicksort.
+
+1. **Merge-Sort på 375 px:** figuren reserverer høyde for alle nivåene, så det er mye tom plass over den gule boksen i de første stegene. Mulig forbedring: lavere mobilhøyde.
+2. **Quicksort og Randomized-Quicksort på 375 px:** treet skaleres til ca. 0,45, og teksten i treet blir liten. Mulig forbedring: egen mobillayout for smale skjermer.
+3. **Simuleringer på mobil og nettbrett, steg for steg:** Merge-Sort er sjekket på 375 px i steg 1 og 30, Quicksort i steg 40, og Binærsøk har fått skalering. Ikke alle steg er sjekket på mobil og nettbrett.
+4. **Temasider på mobil og nettbrett:** tema 1, 2, 6, 7 og 8 er ikke kontrollert visuelt på 375 px og 768 px. Tema 1 og 7 er sjekket på desktop. Tema 2, 6 og 8 er lest i nettleseren.
+5. **Tema 6, masterteoremet:** bare eksempel A er åpnet og kontrollert. Eksemplene B–E og eksamensoppgavene er ikke kontrollert steg for steg.
+6. **Tema 8, eksamensrepetisjonen:** kontrollert som tekst. Den er ikke sjekket visuelt i nettleseren.
+7. **Algoritmebanken for forelesning 3:** simuleringene er de samme som på temasidene, og de er kontrollert der. Teksten («Må kunne i detalj», «Hva den gjør», kjøretid) er ikke lest på nytt.
+8. **Eksamenskort:** kortene som står i statusen er kontrollert mot løsningsforslag. Samlet gjennomgang av eksamenssettene 2022–2026 gjøres etter forelesning 14 (arbeidsmetode punkt 8).
+9. **Tekstmengde:** tema 2 og 6 har mye tekst. Mulig forenkling etter regel 27, uten å fjerne pensum.
+10. **Lint:** én advarsel om `useLayoutEffect` i `QtNode` (`lec3-splitt-og-hersk.tsx`). Den var der før, og den er ikke fikset.
+11. **Algorithm Visualizer:** studert, men ikke brukt som mal for layout. Det er ikke et krav.
 
 ## Status: forelesning 4 (rangering i lineær tid)
 
@@ -1397,8 +1426,8 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 
 **Forelesning 3** (Splitt-og-hersk)
 - Simuleringer kontrollert steg for steg: BISECT (rettet `v < A[q]`), Merge-Sort (62 steg, layout etter runde 12), Quicksort og Randomized-Quicksort (partisjon og pivot).
-- Mobil: Quicksort-treet er bredere enn en telefon. Det kan rulles sideveis, og en tekst sier det nå. Det gjenstår en designbeslutning (se under).
-- Gjenstår: tekst på tema 1, 2, 6 er ikke gjennomgått.
+- Mobil: Quicksort-treet skaleres nå til bredden (runde 13), og hintet om sideveis rulling er fjernet.
+- Gjenstår: se «Restpunkter forelesning 3».
 
 **Forelesning 4** (Rangering i lineær tid)
 - Simuleringer kontrollert: Randomized-Select (rettet `i < k`-testen), Counting-Sort, Radix-Sort, Bucket-Sort.
@@ -1417,8 +1446,8 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 **Algoritmebanken:** ikke gjennomgått i denne runden.
 
 **Åpne beslutninger til Julie**
-1. Quicksort-treet på telefon: enten egen layout for smale skjermer, eller godta sideveis rulling med hint.
+1. Løst i runde 13: Quicksort-treet skaleres til bredden på telefon.
 2. Heapsort og MAX-HEAPIFY: samle til én versjon (lengre heapsort-simulering), eller behold den korte versjonen.
 3. Curriculum-tema-sidene (`src/data/curriculum/lessons/tdt4120/`) er et eget system med egen tekst. Samme setning om sterk induksjon står der. Det er ikke med i denne QA-runden, men det bør følges opp.
 
-**Oppstart for en ny økt per forelesning:** les denne filen og den delen av «Status ved overgang til én økt per forelesning» som gjelder forelesningen. Arbeid bare med den forelesningen og dens oppføringer i algoritmebanken. Bruk kvalitetskravene over. Ikke endre andre forelesninger, med mindre det er en nødvendig rettelse i en felles komponent. Commit i små, logiske commits. Ikke push, merge eller publiser. Ikke start på eksamens- eller øvingsoppgaver.
+**Oppstart for en ny økt per forelesning (eldre formulering):** gjeldende oppstart står under «Oppstart for neste chat: forelesning 4». Denne eldre formuleringen er ikke oppdatert. Les denne filen og den delen av «Status ved overgang til én økt per forelesning» som gjelder forelesningen. Arbeid bare med den forelesningen og dens oppføringer i algoritmebanken. Bruk kvalitetskravene over. Ikke endre andre forelesninger, med mindre det er en nødvendig rettelse i en felles komponent. Commit i små, logiske commits. Ikke push, merge eller publiser. Ikke start på eksamens- eller øvingsoppgaver.
