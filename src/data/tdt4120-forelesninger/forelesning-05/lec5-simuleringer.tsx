@@ -119,31 +119,31 @@ export function heapifyRun(S, i, out, ctx) {
   // Linje 3–5: er venstre barn større enn forelderen?
   let m = i;
   if (hasL && val(l) > vi) {
-    snap({ line: "3", banner: `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}?  Ja`, cond: `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}? Ja`, nxt: [{ n: "4", c: "ja", tag: "sant → største er venstre barn" }], then: "Venstre barn er større enn forelderen.", what: `Venstre barn {{L:${val(l)}}} er større enn forelderen {{i:${vi}}}.` },
+    snap({ line: "3", banner: `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}?  Ja`, cond: `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}? Ja`, nxt: [{ n: "4", c: "ja", tag: "sant, største er venstre barn" }], then: "Venstre barn er større enn forelderen.", what: `Venstre barn {{L:${val(l)}}} er større enn forelderen {{i:${vi}}}.` },
       { [i]: HR.i, [l]: HR.l }, [["l", l], ["r", r]]);
     m = l;
     snap({ line: "4", banner: `m = [[vm:${l}]]`, what: `Venstre barn på plass [[vm:${l}]] er det største så langt.` },
       { [i]: HR.i, [l]: HR.max }, [["l", l], ["m", m]]);
   } else {
-    snap({ line: "3", banner: hasL ? `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}?  Nei` : `l = ${l} ≤ A.size (${S.size})?  Nei`, cond: hasL ? `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}? Nei` : `l = ${l} ≤ A.size (${S.size})? Nei`, nxt: [{ n: "5", c: "nei", tag: "usant → største er i" }], then: "Ingen større venstre barn, så forelderen er størst så langt.", what: hasL ? `Venstre barn {{L:${val(l)}}} er ikke større enn forelderen {{i:${vi}}}.` : "Det finnes ikke noe venstre barn i heapen." },
+    snap({ line: "3", banner: hasL ? `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}?  Nei` : `l = ${l} ≤ A.size (${S.size})?  Nei`, cond: hasL ? `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}? Nei` : `l = ${l} ≤ A.size (${S.size})? Nei`, nxt: [{ n: "5", c: "nei", tag: "usant, største er i" }], then: "Ingen større venstre barn, så forelderen er størst så langt.", what: hasL ? `Venstre barn {{L:${val(l)}}} er ikke større enn forelderen {{i:${vi}}}.` : "Det finnes ikke noe venstre barn i heapen." },
       { [i]: HR.i, ...(hasL ? { [l]: HR.l } : {}) }, hasL ? [["l", l], ["r", r]] : [["r", r]]);
     snap({ line: "5", banner: `m = [[vi:${i}]]`, what: "Forelderen er størst så langt." }, { [i]: HR.i }, [["m", i]]);
   }
 
   // Linje 6–7: er høyre barn større enn det største så langt?
   if (hasR && val(r) > val(m)) {
-    snap({ line: "6", banner: `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}?  Ja`, cond: `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}? Ja`, nxt: [{ n: "7", c: "ja", tag: "sant → høyre barn er størst" }], then: "Høyre barn er større enn det største så langt.", what: `Høyre barn {{r:${val(r)}}} er større enn {{max:${val(m)}}}.` },
+    snap({ line: "6", banner: `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}?  Ja`, cond: `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}? Ja`, nxt: [{ n: "7", c: "ja", tag: "sant, høyre barn er størst" }], then: "Høyre barn er større enn det største så langt.", what: `Høyre barn {{r:${val(r)}}} er større enn {{max:${val(m)}}}.` },
       { [i]: HR.i, [m]: HR.max, [r]: HR.r }, [["r", r], ["m", m]]);
     m = r;
     snap({ line: "7", banner: `m = [[vm:${r}]]`, what: `Høyre barn på plass [[vm:${r}]] er det største.` }, { [i]: HR.i, [r]: HR.max }, [["r", r], ["m", m]]);
   } else {
-    snap({ line: "6", banner: hasR ? `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}?  Nei` : `r = ${r} ≤ A.size (${S.size})?  Nei`, cond: hasR ? `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}? Nei` : `r = ${r} ≤ A.size (${S.size})? Nei`, nxt: [{ n: "8", c: "nei", tag: "usant → gå videre" }], then: hasR ? "Høyre barn er ikke større enn det største, så det største står fortsatt." : "Ingen høyre barn å ta, så det største står fortsatt.", what: hasR ? `Høyre barn {{r:${val(r)}}} er ikke større enn {{max:${val(m)}}}.` : `Plass ${r} finnes ikke i heapen.` },
+    snap({ line: "6", banner: hasR ? `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}?  Nei` : `r = ${r} ≤ A.size (${S.size})?  Nei`, cond: hasR ? `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}? Nei` : `r = ${r} ≤ A.size (${S.size})? Nei`, nxt: [{ n: "8", c: "nei", tag: "usant, gå videre" }], then: hasR ? "Høyre barn er ikke større enn det største, så det største står fortsatt." : "Ingen høyre barn å ta, så det største står fortsatt.", what: hasR ? `Høyre barn {{r:${val(r)}}} er ikke større enn {{max:${val(m)}}}.` : `Plass ${r} finnes ikke i heapen.` },
       { [i]: HR.i, [m]: HR.max, ...(hasR ? { [r]: HR.r } : {}) }, [["m", m]]);
   }
 
   // Linje 8–10: bytt hvis det største er et barn.
   if (m !== i) {
-    snap({ line: "8", banner: `m ≠ i?  [[vm:${m}]] ≠ [[vi:${i}]]`, cond: `m ≠ i? Ja`, nxt: [{ n: "9", c: "ja", tag: "sant → bytt" }], then: "Det største er et barn, så heapegenskapen er brutt her.", what: `Forelderen {{i:${vi}}} er mindre enn barnet {{max:${val(m)}}}, så de må bytte.` },
+    snap({ line: "8", banner: `m ≠ i?  [[vm:${m}]] ≠ [[vi:${i}]]`, cond: `m ≠ i? Ja`, nxt: [{ n: "9", c: "ja", tag: "sant, bytt" }], then: "Det største er et barn, så heapegenskapen er brutt her.", what: `Forelderen {{i:${vi}}} er mindre enn barnet {{max:${val(m)}}}, så de må bytte.` },
       { [i]: HR.i, [m]: HR.max }, [["m", m]]);
     const vl = val(m);
     snap({ line: "9", banner: `bytt A[[[vi:${i}]]] og A[[[vm:${m}]]]`, what: `Verdiene {{max:${vl}}} og {{i:${vi}}} bytter plass.` }, { [i]: HR.bytt, [m]: HR.bytt }, [["m", m]]);
@@ -314,7 +314,7 @@ export const PQ_STEPS = (() => {
   let i = S.size;
   while (i > 1 && S.val[S.arr[(i >> 1) - 1]] < S.val[S.arr[i - 1]]) {
     const p = i >> 1, vp = S.val[S.arr[p - 1]];
-    push({ line: "K5", banner: `A[[[vy:${p}]]].key = {{y:${vp}}} < A[[[vi:${i}]]].key = {{key:${PQ_KEY}}}?  Ja`, cond: `A[[[vy:${p}]]] = {{y:${vp}}} < A[[[vi:${i}]]] = {{key:${PQ_KEY}}}? Ja`, nxt: [{ n: "K6", c: "ja", tag: "sant → bytt" }], then: `Forelderen {{y:${vp}}} er mindre enn ${PQ_KEY}, så de må bytte.`, what: `Forelderen til [[vi:${i}]] er ⌊${i}/2⌋ = [[vy:${p}]]. A[[[vy:${p}]]] = {{y:${vp}}} er mindre enn ${PQ_KEY}, så den må ned.` }, { [i]: HR.key, [p]: HR.forelder }, [["i", i], ["key", PQ_KEY], ["y", p]]);
+    push({ line: "K5", banner: `A[[[vy:${p}]]].key = {{y:${vp}}} < A[[[vi:${i}]]].key = {{key:${PQ_KEY}}}?  Ja`, cond: `A[[[vy:${p}]]] = {{y:${vp}}} < A[[[vi:${i}]]] = {{key:${PQ_KEY}}}? Ja`, nxt: [{ n: "K6", c: "ja", tag: "sant, bytt" }], then: `Forelderen {{y:${vp}}} er mindre enn ${PQ_KEY}, så de må bytte.`, what: `Forelderen til [[vi:${i}]] er ⌊${i}/2⌋ = [[vy:${p}]]. A[[[vy:${p}]]] = {{y:${vp}}} er mindre enn ${PQ_KEY}, så den må ned.` }, { [i]: HR.key, [p]: HR.forelder }, [["i", i], ["key", PQ_KEY], ["y", p]]);
     [S.arr[p - 1], S.arr[i - 1]] = [S.arr[i - 1], S.arr[p - 1]];
     ctx.swaps++;
     push({ line: "K6", banner: `bytt A[[[vi:${i}]]] og A[[[vy:${p}]]]`, what: `${PQ_KEY} flyttes opp til plass [[vy:${p}]], og {{y:${vp}}} flyttes ned.` }, { [i]: HR.bytt, [p]: HR.bytt }, [["i", i], ["key", PQ_KEY], ["y", p]]);
@@ -409,23 +409,23 @@ export function bstInsertRun(keys) {
     push({ line: "1", banner: `Setter inn [[vz:${z}]]: x = T.root = ${N(root)}`, what: root === null ? `Treet er tomt, så x er NIL. Da hopper vi over løkken.` : `Vi starter i roten.` }, {}, V(z, x, y));
     push({ line: "2", banner: "y = NIL", what: "Vi har ikke funnet noen forelder ennå." }, {}, V(z, x, null));
     for (;;) {
-      push({ line: "3", banner: `x ≠ NIL? ${x === null ? "Nei" : "Ja"}`, cond: `x ≠ NIL? ${x === null ? "Nei" : "Ja"}`, nxt: x === null ? [] : [{ n: "4", c: "ja", tag: "sant → fortsett" }], then: x === null ? "Vi har funnet en ledig plass." : "Vi er fortsatt i treet, så vi må lete videre.", what: x === null ? "x er NIL, så vi har funnet en ledig plass under treet." : `Noden ${x} finnes, så vi fortsetter nedover.` }, {}, V(z, x, y));
+      push({ line: "3", banner: `x ≠ NIL? ${x === null ? "Nei" : "Ja"}`, cond: `x ≠ NIL? ${x === null ? "Nei" : "Ja"}`, nxt: x === null ? [] : [{ n: "4", c: "ja", tag: "sant, fortsett" }], then: x === null ? "Vi har funnet en ledig plass." : "Vi er fortsatt i treet, så vi må lete videre.", what: x === null ? "x er NIL, så vi har funnet en ledig plass under treet." : `Noden ${x} finnes, så vi fortsetter nedover.` }, {}, V(z, x, y));
       if (x === null) break;
       y = x;
       const goLeft = z < x;
       push({ line: "4", banner: `y = x = [[vy:${x}]]`, what: `y husker noden vi står på, i tilfelle den blir forelder.` }, {}, V(z, x, y));
-      push({ line: "5", banner: `[[vz:${z}]] < [[vkey:${x}]]?  ${goLeft ? "Ja" : "Nei"}`, cond: `[[vz:${z}]] < [[vkey:${x}]]? ${goLeft ? "Ja" : "Nei"}`, nxt: goLeft ? [{ n: "6", c: "ja", tag: "sant → venstre" }] : [{ n: "7", c: "nei", tag: "usant → høyre" }], then: goLeft ? `Gå til venstre.` : `Gå til høyre.`, what: goLeft ? `${z} er mindre enn ${x}, så vi går til venstre.` : `${z} er større enn ${x}, så vi går til høyre.` }, {}, V(z, x, y));
+      push({ line: "5", banner: `[[vz:${z}]] < [[vkey:${x}]]?  ${goLeft ? "Ja" : "Nei"}`, cond: `[[vz:${z}]] < [[vkey:${x}]]? ${goLeft ? "Ja" : "Nei"}`, nxt: goLeft ? [{ n: "6", c: "ja", tag: "sant, venstre" }] : [{ n: "7", c: "nei", tag: "usant, høyre" }], then: goLeft ? `Gå til venstre.` : `Gå til høyre.`, what: goLeft ? `${z} er mindre enn ${x}, så vi går til venstre.` : `${z} er større enn ${x}, så vi går til høyre.` }, {}, V(z, x, y));
       x = goLeft ? tree["n" + x].left : tree["n" + x].right;
       push({ line: goLeft ? "6" : "7", banner: `x = ${N(x)}`, what: x === null ? `Det finnes ingen node der, så vi slutter å lete.` : `Vi flytter x til ${x}.` }, {}, V(z, x, y));
     }
     push({ line: "8", banner: `z.p = y = ${N(y)}`, what: y === null ? `Treet er tomt, så z får ingen forelder.` : `${z} får forelder ${y}.` }, {}, V(z, x, y));
     tree["n" + z] = { left: null, right: null, parent: y };
-    push({ line: "9", banner: `y == NIL? ${y === null ? "Ja" : "Nei"}`, cond: `y == NIL? ${y === null ? "Ja" : "Nei"}`, nxt: y === null ? [{ n: "10", c: "ja", tag: "sant → z blir roten" }] : [{ n: "11", c: "nei", tag: "usant → sjekk barn" }], then: y === null ? "Treet var tomt, så z blir roten." : `Treet er ikke tomt, så z skal inn som barn av ${y}.`, what: y === null ? "Treet var tomt." : `${y} er forelderen til z.` }, {}, V(z, null, y));
+    push({ line: "9", banner: `y == NIL? ${y === null ? "Ja" : "Nei"}`, cond: `y == NIL? ${y === null ? "Ja" : "Nei"}`, nxt: y === null ? [{ n: "10", c: "ja", tag: "sant, z blir roten" }] : [{ n: "11", c: "nei", tag: "usant, sjekk barn" }], then: y === null ? "Treet var tomt, så z blir roten." : `Treet er ikke tomt, så z skal inn som barn av ${y}.`, what: y === null ? "Treet var tomt." : `${y} er forelderen til z.` }, {}, V(z, null, y));
     if (y === null) {
       root = z;
       push({ line: "10", banner: `T.root = [[vz:${z}]]`, what: `${z} blir roten, fordi treet var tomt.` }, {}, V(z, null, null));
     } else {
-      push({ line: "11", banner: `z.key < y.key? ${z < y ? "Ja" : "Nei"}`, cond: `z.key < y.key? ${z < y ? "Ja" : "Nei"}`, nxt: z < y ? [{ n: "12", c: "ja", tag: "sant → venstre barn" }] : [{ n: "13", c: "nei", tag: "usant → høyre barn" }], then: z < y ? `${z} er mindre enn ${y}.` : `${z} er større enn ${y}.`, what: z < y ? `${z} er mindre enn ${y}, så z blir venstre barn.` : `${z} er større enn ${y}, så z blir høyre barn.` }, {}, V(z, null, y));
+      push({ line: "11", banner: `z.key < y.key? ${z < y ? "Ja" : "Nei"}`, cond: `z.key < y.key? ${z < y ? "Ja" : "Nei"}`, nxt: z < y ? [{ n: "12", c: "ja", tag: "sant, venstre barn" }] : [{ n: "13", c: "nei", tag: "usant, høyre barn" }], then: z < y ? `${z} er mindre enn ${y}.` : `${z} er større enn ${y}.`, what: z < y ? `${z} er mindre enn ${y}, så z blir venstre barn.` : `${z} er større enn ${y}, så z blir høyre barn.` }, {}, V(z, null, y));
       if (z < y) {
         tree["n" + y].left = z;
         push({ line: "12", banner: `y.left = [[vz:${z}]]`, what: `${z} er mindre enn ${y}, så ${z} blir venstre barn av ${y}.` }, {}, V(z, null, y));
@@ -481,9 +481,9 @@ export function bstSearchRun(k) {
   };
   push({ line: "1", banner: `ITERATIVE-TREE-SEARCH(T.root, [[vk:${k}]])`, what: `Vi leter etter [[vk:${k}]]. Vi starter i roten, [[vkey:${x}]].` }, { [x]: BR_X });
   while (x !== null && k !== x) {
-    push({ line: "1", banner: `x = [[vkey:${x}]] ≠ [[vk:${k}]]?  Ja`, cond: `x ≠ NIL og [[vk:${k}]] ≠ {{key:${x}}}? Ja`, nxt: [{ n: "2", c: "ja", tag: "sant → sjekk retning" }], then: `${x} er ikke ${k}, så vi må sjekke hvilken vei vi går.`, what: `{{key:${x}}} er ikke [[vk:${k}]], så vi fortsetter.` }, { [x]: BR_X });
+    push({ line: "1", banner: `x = [[vkey:${x}]] ≠ [[vk:${k}]]?  Ja`, cond: `x ≠ NIL og [[vk:${k}]] ≠ {{key:${x}}}? Ja`, nxt: [{ n: "2", c: "ja", tag: "sant, sjekk retning" }], then: `${x} er ikke ${k}, så vi må sjekke hvilken vei vi går.`, what: `{{key:${x}}} er ikke [[vk:${k}]], så vi fortsetter.` }, { [x]: BR_X });
     const goLeft = k < x;
-    push({ line: "2", banner: `[[vk:${k}]] < {{key:${x}}}?  ${goLeft ? "Ja" : "Nei"}`, cond: `[[vk:${k}]] < {{key:${x}}}? ${goLeft ? "Ja" : "Nei"}`, nxt: goLeft ? [{ n: "3", c: "ja", tag: "sant → gå til venstre" }] : [{ n: "4", c: "nei", tag: "usant → gå til høyre" }], then: goLeft ? `${k} er mindre, så vi går til venstre.` : `${k} er større, så vi går til høyre.`, what: goLeft ? `[[vk:${k}]] er mindre enn {{key:${x}}}. Alt større kan vi se bort fra.` : `[[vk:${k}]] er større enn {{key:${x}}}. Alt mindre kan vi se bort fra.` }, { [x]: BR_X });
+    push({ line: "2", banner: `[[vk:${k}]] < {{key:${x}}}?  ${goLeft ? "Ja" : "Nei"}`, cond: `[[vk:${k}]] < {{key:${x}}}? ${goLeft ? "Ja" : "Nei"}`, nxt: goLeft ? [{ n: "3", c: "ja", tag: "sant, gå til venstre" }] : [{ n: "4", c: "nei", tag: "usant, gå til høyre" }], then: goLeft ? `${k} er mindre, så vi går til venstre.` : `${k} er større, så vi går til høyre.`, what: goLeft ? `[[vk:${k}]] er mindre enn {{key:${x}}}. Alt større kan vi se bort fra.` : `[[vk:${k}]] er større enn {{key:${x}}}. Alt mindre kan vi se bort fra.` }, { [x]: BR_X });
     x = goLeft ? t["n" + x].left : t["n" + x].right;
     push({ line: goLeft ? "3" : "4", banner: x === null ? "x = NIL" : `x = [[vkey:${x}]]`, what: x === null ? `Vi er ute av treet. [[vk:${k}]] finnes ikke.` : `Vi går til {{key:${x}}}.` }, x === null ? {} : { [x]: BR_X });
   }
