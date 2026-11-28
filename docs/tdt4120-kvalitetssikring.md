@@ -801,6 +801,27 @@ Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_k
 
 ## Status: forelesning 6, runde 2026-11-28 (ikke godkjent, venter på Julie)
 
+**Sluttkontroll før godkjenning (runde 2, 2026-11-28):**
+- *Pseudokode mot lysarkene (bilde og tekst):* CUT-ROD (p. 49), BOTTOM-UP-CUT-ROD (p. 80), FUNC′ (p. 118), DYNAMIC-PROGRAMMING (p. 120, med prim på linje 5), LCS-LENGTH (p. 196–208), PRINT-LCS (p. 216 og 221), Knapsack (p. 236–238) og KNAPSACK′ (p. 249–256) er kontrollert linje for linje. Rettet: LCS-LENGTH linje 1 er nå `new: b[1 : m, 1 : n], c[0 : m, 0 : n]`, som på lysarkene. Ikke med: BOTTOM-UP (generell, p. 128–134), som ikke simuleres og er ikke vist. Utelatt: DYNAMIC-PROGRAMMING′ (p. 122), fordi den gjentar FUNC′.
+- *CLRS 14.1 og tilbakesporing:* PRINT-CUT-ROD-SOLUTION er CLRS 14.1 og står merket. Tilbakesporingen i ryggsekken har ingen pensumpseudokode. Den vises med KNAPSACK′-koden uten aktiv linje, og forklaringen står i den gule boksen.
+- *Nettundersøkelse av 0/1-knapsack:* Ravensmove Knapsack DP Visualizer (`ravensmove.com/tools/knapsack-dp-visualizer`) og W3Schools DSA-knapsack (`w3schools.com/dsa/dsa_ref_knapsack.php`) er åpnet. Felles med vår løsning: gjenstander som rader, kapasitet som kolonner, og den valgte cellen markert. Ravensmove har i tillegg en liste over valgte gjenstander og en legende. Vurdering: strukturen beholdes, fordi den allerede viser gjenstander med vekt og verdi i radetiketten, både valg av ta med og la være med tall, og tilbakesporingen med sekken. En legende er ikke brukt, jf. regel 16.
+- *Farger:* variabelnavn i den gule boksen har samme farge som variabelpanelet og tabellen (`colorSteps`). Rekursjonstreet, tabellene og LCS-pilene er uendret.
+- *Formler først:* i banneren står den generelle formelen først, og tallene i forklaringen etterpå (BOTTOM-UP-CUT-ROD, LCS, ryggsekk, rekursjonstreet).
+- *Pseudokodefarger:* pseudokoden bruker den delte paletten `PSEUDO_COL`, som er uendret. Variablene `x`, `y`, `w`, `v`, `K`, `b` og `c` har derfor ikke samme farge i pseudokoden som i panelet og den gule boksen. Det er et kjent avvik. `PSEUDO_COL` er ikke endret, fordi den brukes av godkjente forelesninger.
+- *Kontroll i nettleseren:* alle steg i de åtte simuleringene er lest med tekstkontroll (ingen rå markup, `undefined`, `NaN` eller `null`). Et utvalg steg er kontrollert med skjermbilde etter endringene (LCS steg 14, ryggsekk steg 12 og tilbakesporing steg 6). Ikke alle steg er tatt som skjermbilde etter fargeendringen.
+- *Desktop 1280 × 900:* alle åtte simuleringene: seksjonen er 790 px, knappene slutter på 836 px, og det er ingen intern scrolling.
+- *iPad 768 px:* ingen sideoverløp på temasidene 1–8. Ryggsekken er kontrollert med skjermbilde (tabell, gul boks, knapper og pseudokode synlige).
+- *Mobil 375 px:* ingen sideoverløp på temasidene 1–8. Ryggsekktabellen er kontrollert med skjermbilde. Tabellene skaleres ned til bredden. Rekursjons- og memo-treet ligger i rulleboks.
+- *Temasidene:* tema 1 (fjernet gjentakelse om «Andre DP-problemer»), tema 4 (lagt til Input og Output), tema 6 (ny ingress og klarere tekst), tema 8 (fjernet gjentakelse om ryggsekk). Lysarkets eksempel for snubletråden er merket med lysark 30–31.
+- *Runtime:* summen i stavkapping (BOTTOM-UP-CUT-ROD) manglet et ledd. Den er rettet til n + n + n(n+1)/2 + n(n+1)/2 + n = Θ(n²).
+- *Algoritmebanken:* innholdet i de seks DP-oppføringene er lest i kode: kjøretider (Θ(2ⁿ), Θ(n²), O(n), Θ(mn), O(m + n), Θ(nW)), korrekthet og egenskaper stemmer. Hver oppføring har én simulering og én pseudokode.
+
+**Åpne punkter før godkjenning:**
+1. Tema 6 bygger på eksamensoppgaver. Rekurrensene er ikke kontrollert mot løsningsforslag, fordi eksamensoppgavene ikke er gjennomgått ennå (jf. instruksen).
+2. Pseudokodefargene for `x`, `y`, `w`, `v`, `K`, `b` og `c` (se over).
+3. Rekursjonstreet og memo-treet på telefon ligger i rulleboks, ikke skalert, for å beholde tekststørrelsen.
+4. Øving 6 og eksamenskortene er ikke gjennomgått.
+
 Denne runden erstatter den eldre statusen for forelesning 6 under («Status: forelesning 6 (dynamisk programmering)»). Den eldre er historikk.
 
 **Kilder lest:** pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4, appendiks E). Lysarkene `forelesn06_kort` (270 PDF-sider): pseudokodesidene er bildekontrollert (CUT-ROD PDF s. 49, BOTTOM-UP-CUT-ROD s. 79, LCS-LENGTH s. 208, PRINT-LCS s. 216). Øvrige pseudokodesider er kontrollert som tekstuttrekk. Øvingen og eksamenskortene er ikke gjennomgått (jf. instruksen).
