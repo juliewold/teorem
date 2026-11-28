@@ -52,6 +52,25 @@ export function rich3(s) {
 // Markup for en del av teksten: c("p", 1) gir farget tekst med variabelens farge. Brukes i alle forklaringer.
 export const c = (role, s) => "[[" + role + ":" + s + "]]";
 
+// Variabelpanelet med forklaringer: hver variabel har fast plass, med navn, verdi og kort forklaring.
+// Forklaringen vises også når variabelen ikke har en aktiv verdi (–), så panelet ikke endrer høyde.
+function VarHelp({ items, st, extra }) {
+  const valOf = name => { const v = (st.vars || []).find(x => x[0] === name); return v ? v[1] : null; };
+  return (
+    <div style={{ marginTop: 8, padding: "6px 8px", border: "1px solid var(--line)", borderRadius: 10, display: "grid", gridTemplateColumns: "1fr 1fr", gridAutoRows: "52px", columnGap: 12, rowGap: 2, alignContent: "start" }}>
+      {items.map(([name, text, col, kind]) => {
+        const v = extra && extra[name] !== undefined ? extra[name] : valOf(name);
+        return (
+          <div key={name} style={{ minWidth: 0, overflow: "hidden" }}>
+            <div style={{ fontSize: 15, fontWeight: 800, color: col, whiteSpace: "nowrap" }}>{kind === "none" ? name : name + " = " + (v === null || v === undefined ? "–" : v)}</div>
+            <div style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.25 }}>{text}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 // Variabelpanelet: navn og verdi i farge, uten bokser.
 function VarPanel({ vars, inline }) {
   if (!vars || !vars.length) return null;
@@ -75,7 +94,7 @@ const MIN_EXPL = 134;   // den gule boksen har fast minimumshøyde, så den ikke
 
 // Felles simuleringsramme. Hvert steg har: line (aktiv pseudokodelinje), nxt, eq (overskrift i den gule boksen),
 // txt (forklaring), cond (svar på et ja/nei-spørsmål), vars ([navn, verdi, farge]) og counters ([navn, verdi]).
-export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, codeH, inlineVars = false, pseudoMaxH }) {
+export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, codeH, inlineVars = false, pseudoMaxH, varHelp, varExtra }) {
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -99,7 +118,7 @@ export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, cod
           <div style={{ marginTop: 8 }}>
             <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={pseudoMaxH} />
           </div>
-          <VarPanel vars={st.vars} inline={inlineVars} />
+          {varHelp ? <VarHelp items={varHelp} st={st} extra={varExtra ? varExtra(st) : null} /> : <VarPanel vars={st.vars} inline={inlineVars} />}
           <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: explH, boxSizing: "border-box" }} aria-live="polite">
             {st.eq && <div style={{ fontSize: 17, fontWeight: 800 }}>{rich3(st.eq)}</div>}
             {st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich3(st.txt)}</div>}

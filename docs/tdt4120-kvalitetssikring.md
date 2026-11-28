@@ -74,6 +74,23 @@ Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur,
 22. **Få steg.** Ett steg per linje i pseudokoden, og ett steg per flytting. Lange forklaringer gis første gang. Senere steg sier bare det nye.
 23. **Ikke fjern det som fungerer.** En rettelse i ett prinsipp endrer ikke resten av simuleringen.
 
+## Variabelforklaringer og synlig pseudokode (gjelder alle simuleringer)
+
+- **Variabelpanelet forklarer variablene.** Det viser alle relevante variabler med navn, farge, gjeldende verdi og en kort forklaring, for eksempel
+  `p = 1` med forklaringen «første indeks i delarrayet». Forklaringen vises også når variabelen ikke har en aktiv verdi (`–`), slik at panelet
+  ikke forsvinner eller endrer høyde. Variablene står side om side i et rutenett med fast radhøyde.
+- **Hele pseudokoden vises samtidig.** Pseudokodepanelet har ingen maksimal høyde og ingen intern scrolling. Alle offisielle kodelinjer og linjenumre vises,
+  og padding og avstand mellom linjene reduseres i stedet for at koden forkortes.
+- **Fargene følger rollen.** Variabelnavn, verdier og tilhørende elementbokser i forklaringen har samme farge som i figuren og i pseudokoden.
+- Kravene gjelder alle simuleringer fremover. Merge-Sort er første simulering som oppfyller dem i full bredde.
+
+## Etablerte visualiseringer før bygging
+
+- Før en simulering bygges eller endres, søkes det etter etablerte pedagogiske visualiseringer av algoritmen (for eksempel VisuAlgo,
+  Algorithm Visualizer, UCR og universitetskurs). Det skal vises hvordan de viser oppdeling, rekursjon, sammenslåing og markeringer.
+- Visualiseringene brukes som inspirasjon. Faglig grunnlag er fortsatt NTNUs pensumhefte, forelesningsslidene og CLRS.
+- Kilder og hva som er tatt med, skrives i kvalitetsdokumentet for forelesningen.
+
 ## Eksamen og øving
 
 - Kort i `eksamen/` har `lecture: N`. Kontroller hvert kort mot løsningsforslaget (`losn.no.pdf` eller `lf-NN.pdf`).
@@ -442,6 +459,14 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
 - **Farger og markeringer:** svarte bokser som standard, blått aktivt L[i], oransje aktivt R[j], stiplede i- og j-rammer, lilla k-ramme,
   og grønn gruppe for ferdige segmenter. p, q og r samles per element.
 - Alle 62 steg er lest i nettleseren uten rå markup. Figuren er kontrollert visuelt på steg 1, 13, 15, 45 og 47.
+
+**Runde 11, 2026-11-28 (Merge-Sort, variabelforklaringer og synlig pseudokode):** Kun Merge-Sort er endret.
+- **Variabelforklaringer** i panelet, med fast høyde. Alle variabler vises, også uten aktiv verdi. L og R viser innholdet i kopien, og A vises med navn.
+- **Pseudokoden** vises fullt, uten høydebegrensning og intern scrolling.
+- **Sentrert tre.** Treet ligger sentrert i kolonnen.
+- **Sluttilstanden:** elementboksene er svarte i figuren og i forklaringen. Arbeidsområdeteksten vises ikke når arbeidsområdet er tomt.
+- **Pekere:** i og j følger elementet som brukes i skrivesteget, og flyttes først i økesteget. k er plassert under p, q og r, slik at markørene ikke overlapper.
+- **Gjennomgang:** alle 62 steg er lest i nettleseren uten rå markup, og figuren er kontrollert visuelt på alle steg. Skjermbildene er tatt i 800 px bredde, og noen steg er bare sett i en forsinket visning.
 
 **Ikke gjennomført i denne runden:**
 - Visuell kontroll på mobil (375 px), nettbrett (768 px) og desktop (1280 px) for alle temasidene.

@@ -265,25 +265,25 @@ export function msRun() {
         const srcIdx = i;
         tgt.cells[tk] = { v: lval, st: "g" };
         arrVals[k - 1] = lval;
-        i++; mov++; ws.L.ptr = i;
+        i++; mov++;
         snap({
           line: "M4", act: tid, kt, eq: `${K(id)}${c("A", "A")}[${c("k", "k")}] = ${c("L", "L")}[${c("i", "i")}]`,
           txt: `${c("A", "A")}[${c("k", k)}] = ${c("L", "L")}[${c("i", srcIdx + 1)}] = ${c("g", val(lval))}. Pilen viser hvor tallet kommer fra.`,
           arrow: { from: { side: "L", idx: srcIdx }, to: { node: tid, idx: tk }, color: VAR3.i }
         });
-        V.i = i + 1;
+        V.i = i + 1; ws.L.ptr = i;
         snap({ line: "M5", act: tid, kt, eq: `${K(id)}${c("i", "i")} = ${c("i", "i")} + 1`, txt: `${c("i", srcIdx + 1)} + 1 = ${c("i", i + 1)}. Neste tall i ${c("L", "L")} er nå først.` });
       } else {
         const srcIdx = j;
         tgt.cells[tk] = { v: rval, st: "g" };
         arrVals[k - 1] = rval;
-        j++; mov++; ws.R.ptr = j;
+        j++; mov++;
         snap({
           line: "M6", act: tid, kt, eq: `${K(id)}${c("A", "A")}[${c("k", "k")}] = ${c("R", "R")}[${c("j", "j")}]`,
           txt: `${c("A", "A")}[${c("k", k)}] = ${c("R", "R")}[${c("j", srcIdx + 1)}] = ${c("g", val(rval))}. Pilen viser hvor tallet kommer fra.`,
           arrow: { from: { side: "R", idx: srcIdx }, to: { node: tid, idx: tk }, color: VAR3.j }
         });
-        V.j = j + 1;
+        V.j = j + 1; ws.R.ptr = j;
         snap({ line: "M7", act: tid, kt, eq: `${K(id)}${c("j", "j")} = ${c("j", "j")} + 1`, txt: `${c("j", srcIdx + 1)} + 1 = ${c("j", j + 1)}. Neste tall i ${c("R", "R")} er nå først.` });
       }
     }
@@ -300,7 +300,7 @@ export function msRun() {
 
   sortRange(1, n);
   delete V.p; delete V.q; delete V.r;
-  snap({ line: null, act: null, eq: "Hele tabellen er sortert", txt: `${c("A", "A")} = ${arrVals.map(v => c("g", v)).join(", ")}. Det sorterte arrayet står nederst.` });
+  snap({ line: null, act: null, eq: "Hele tabellen er sortert", txt: `${c("A", "A")} = ${arrVals.map(v => c("b", v)).join(", ")}. Det sorterte arrayet står nederst.` });
   return out;
 }
 export const MS_STEPS = msRun();
@@ -337,7 +337,7 @@ function MsFigure({ st }) {
   }
   return (
     <div ref={ref} style={{ position: "relative", width: "100%", height: H * S }} aria-label="Fletting og deling av tabellen A">
-      <div style={{ position: "relative", width: MS_DW, height: H, zoom: S }}>
+      <div style={{ position: "relative", width: MS_DW, height: H, zoom: S, margin: "0 auto" }}>
         <svg width={MS_DW} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
           <defs>
             <marker id="msarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
@@ -391,7 +391,7 @@ function MsFigure({ st }) {
               {st.kt && st.kt.node === node.id && (
                 <React.Fragment>
                   <div style={{ position: "absolute", left: cellX(node, st.kt.idx) - 24, top: top - 4, width: 48, height: 48, boxSizing: "border-box", border: "2px dashed " + VAR3.k, borderRadius: 10 }} />
-                  <div style={{ position: "absolute", left: cellX(node, st.kt.idx) - 20, width: 40, top: msRowTop(node.row) + 60, textAlign: "center", fontSize: 14, fontWeight: 900, color: VAR3.k, lineHeight: 1 }}>k</div>
+                  <div style={{ position: "absolute", left: cellX(node, st.kt.idx) - 20, width: 40, top: msRowTop(node.row) + 78, textAlign: "center", fontSize: 14, fontWeight: 900, color: VAR3.k, lineHeight: 1 }}>k</div>
                 </React.Fragment>
               )}
             </React.Fragment>
@@ -428,12 +428,27 @@ function MsFigure({ st }) {
               )}
             </React.Fragment>
           );
-        }) : (
-          <div style={{ position: "absolute", left: 0, top: MS_WS + 36, width: MS_DW, textAlign: "center", fontSize: 13, color: "var(--muted)" }}>Arbeidsområde: L og R vises her under hver fletting.</div>
-        )}
+        }) : null}
       </div>
     </div>
   );
+}
+
+// Variablene med forklaring. Forklaringen vises alltid, også når variabelen ikke har en aktiv verdi.
+const MS_VARHELP = [
+  ["p", "første indeks i delarrayet", VAR3.p, "val"],
+  ["q", "midtindeksen som deler arrayet i to", VAR3.q, "val"],
+  ["r", "siste indeks i delarrayet", VAR3.r, "val"],
+  ["L", "kopi av venstre halvdel", VAR3.L, "val"],
+  ["R", "kopi av høyre halvdel", VAR3.R, "val"],
+  ["i", "gjeldende indeks i L", VAR3.i, "val"],
+  ["j", "gjeldende indeks i R", VAR3.j, "val"],
+  ["k", "indeksen i A der neste element skrives", VAR3.k, "val"],
+  ["A", "arrayet som sorteres", VAR3.A, "none"]
+];
+function msVarExtra(st) {
+  const list = side => (st.ws ? st.ws[side].cells.map(cl => cl.v).join(", ") + ", ∞" : null);
+  return { L: list("L"), R: list("R") };
 }
 
 export function SimMerge() {
@@ -441,8 +456,9 @@ export function SimMerge() {
     <SimFrame
       steps={MS_STEPS}
       codeLines={MS_CODE}
-      pseudoMaxH={250}
-      inlineVars
+      pseudoMaxH="none"
+      varHelp={MS_VARHELP}
+      varExtra={msVarExtra}
       renderFigure={st => <MsFigure st={st} />}
     />
   );
