@@ -59,6 +59,32 @@ export function SelectFig() {
   );
 }
 
+// Stabil sortering med tre elementer. To elementer har samme nøkkel x = 3, og de står i ulik rekkefølge i de to utgavene.
+export function StabilFig() {
+  const box = (t, k, c, bg) => (
+    <div key={k} style={{ minWidth: 74, padding: "5px 8px", borderRadius: 8, border: `2px solid ${c}`, background: bg, textAlign: "center", fontWeight: 700 }}>{t}</div>
+  );
+  const row = (label, items, note) => (
+    <div style={{ margin: "8px 0" }}>
+      <div className="small muted">{label}</div>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "4px 0" }}>{items.map((it, k) => box(it.t, k, it.c, it.bg))}</div>
+      {note && <div className="small">{note}</div>}
+    </div>
+  );
+  const a = { t: "(3, 4)", c: "#2563eb", bg: "#dbeafe" };
+  const b = { t: "(3, 2)", c: "#ea580c", bg: "#ffedd5" };
+  const c = { t: "(1, 5)", c: "#64748b", bg: "var(--surface)" };
+  return (
+    <section style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
+      <b style={{ fontSize: 15 }}>Eksempel: stabil og ustabil sortering på x</b>
+      {row("Input (sortert på x, bare x-verdien skal sorteres)", [a, b, c], "Begge (3, 4) og (3, 2) har x = 3. Blå står først, orange står etter.")}
+      {row("Stabil sortering: like x-verdier beholder rekkefølgen", [c, a, b], "Blå står fortsatt før orange, akkurat som i input. Det er stabilt.")}
+      {row("Ustabil sortering: like x-verdier kan bytte plass", [c, b, a], "Orange står nå før blå. Det er riktig sortert på x, men ikke stabilt.")}
+    </section>
+  );
+}
+
+// Select i pseudokode, slik lysarkene viser den (s. 88–110), og Partition-Around (s. 86).
 export const SELECT_LINES = [
   "while (r − p + 1) mod 5 ≠ 0",
   "  for j = p + 1 to r",
