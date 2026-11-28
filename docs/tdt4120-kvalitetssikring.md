@@ -1090,9 +1090,68 @@ Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarke
 - Ingen ytterligere React-advarsler er undersøkt, jf. instruksjonen.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
 
-## Status: forelesning 7, runde 2026-11-28 (klar for godkjenning)
+## Status: forelesning 7, siste runde (2026-11-28, klar for godkjenning)
 
-Denne runden erstatter den eldre statusen for forelesning 7 under («Status: forelesning 7 (grådige algoritmer), eldre runde»). Den eldre er historikk.
+Denne runden erstatter «Status: forelesning 7, runde 2026-11-28» under. Den er historikk.
+
+**Pensumdekning (G1–G4 og Z1–Z10).** Kilde: pensumheftet 2026, forelesning 7 (side 9) og læringsmål Z1–Z10 (side v).
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| G1 Designmetoden grådighet | Tema 1 | Grådig valg, krymp instansen, snubletråd |
+| G2 Grådighetsegenskapen | Tema 1 (begrep), tema 2, 3, 4 (korrekthet) | Bytteargument og delstruktur |
+| G3 Aktivitetsutvelgelse og kontinuerlig ryggsekk | Tema 2 og 3 | Begge med simulering og kjøretid |
+| G4 Huffman og Huffman-koder | Tema 4 | Prefiksfri kode, Decode-PFC, korrekthet, kjøretid |
+| Z1 Formell problemdefinisjon | Tema 2, 3, 4 | «Inngang og utgang», «Input/Output» |
+| Z2 Tilleggskrav | Tema 2, 3, 4 | Brøkdeler tillatt; sortert etter sluttid; prefiksfri |
+| Z3 Oppførsel trinn for trinn | Simuleringene | Aktivitet 20 steg, Huffman 36, fraksjonell 10 |
+| Z4 Korrekthetsbevis | Tema 2, 3, 4 | Bytteargument (fraksjonell), bytte og delstruktur (aktivitet), bytte og prefiks (Huffman) |
+| Z5 Styrker og svakheter | Tema 2, 5, 8 | 0-1 gir feil svar for grådig regel. Motseksempel i tema 5 |
+| Z6 Kjøretider | Tema 2, 3, 4 | Utregning per linje i hvert tema |
+| Z7 Operasjoner på datastruktur | Tema 4 | Min-haug (prioritetskø) i Huffman: Extract-Min og Insert er Θ(lg n) |
+| Z8 Representasjon i minnet | Tema 4 | Noder med frekvens og pekere til barn. Q er en min-haug |
+| Z9 Input | Tema 2, 3, 4 | Input er angitt i hvert tema |
+| Z10 Output og egenskaper | Tema 2, 3, 4 | Maks antall aktiviteter, minst total bit, størst verdi |
+
+**Tekst og begreper.** Gjennomgått tema for tema. Nye begreper forklares før de brukes: «instans» (tema 1), «kilopris» (tema 2), «motseksempel» (tema 5), «prefiksfri» (tema 4), «bytteargument» og «forsprang» (tema 1). Endret: tabellen i tema 1 sier nå at grådig krever både grådighetsegenskap og optimal delstruktur. «Forventet kodelengde» er erstattet med total lengde i bit. Løsrevet overskrift i tema 5 er fjernet. Vag tekst i tema 6 er erstattet med eksamenskortet *Antenner i en tunnel* (2026 aug., oppgave 19).
+
+**Nettundersøkelse aktivitetsutvelgelse og fraksjonell ryggsekk.**
+- *VLab Greedy Algorithms 2: Fractional Knapsack* (`daa-dei.vlabs.ac.in/exp/greedy-knapsack/simulation.html`): åpnet og studert. Bruker samme data som tema 2 (W = 50, vekter 10/20/30, verdier 60/100/120). Kapasitet vises som en stolpe med gjenstander som segmenter, og en tabell viser tatt andel og verdi. Tatt med: stolpen med tatt og ledig plass, og tabellen med tatt andel.
+- *ozidan13 Greedy Algorithms* (`ozidan13.github.io/algorithms/Week4/greedy_algorithms.html`): åpnet og studert. Aktivitetsutvelgelse vises som horisontale intervaller på en felles tidslinje med ✓ og ✗. Tatt med: tidslinjen. Ikke tatt med: rødt ✗. Vi bruker grå stiplet for forkastede aktiviteter.
+- *Oakland* (fractional_knapsack.html): 404. Galles har ikke grådige ryggsekk- eller aktivitetsvisualiseringer (se forrige runde).
+- *Ozidan knapsack-siden*: ikke åpnet.
+- Søk etter aktivitetsutvelgelse med animasjon ga bare tekst (Wikipedia, HKU-notater, UNC-lysark).
+
+**Simuleringer kontrollert visuelt (desktop 1280 × 900, skjermbilde per steg med stegnummer):**
+- Aktivitetsutvelgelse: steg 1–20 kontrollert. Steg 12 og 15 er bekreftet med bannertekst.
+- Fraksjonell ryggsekk: steg 1–6, 8 og 10 kontrollert etter at steg 2 (`rest = W`) og pseudokoden ble lagt til. Steg 7 og 9 er ikke fanget på skjermbilde etter siste endring.
+- Huffman: steg 1–36 kontrollert før fargeendringen. Steg 7 og 36 kontrollert etter fargeendringen og sentreringen. Steg 33 og 35 er kontrollert før fargeendringen, og innholdet i dem er uendret.
+
+**Fargekoding.** Hver variabel har én farge i pseudokode, variabelpanel og gul boks. Lokal palett (`pseudoPal`) og klasser i `forelesning-07/lec7.css`. Den globale paletten er uendret.
+- Farger: A teal, k brun, m gul, s[m] blå, f[k] grønn, x lilla, y lime, z skifergrå, Q oransje, n rosa, i blå, rest brun, verdi indigo.
+- Figur: tallet på en aktiv node får variabelens farge. Aktiv markering er en amber ring, og ny node z er stiplet skifergrå.
+- Rettet: aktivitetsbånd er grått. Forkastede aktiviteter er stiplet grått, ikke rødt. k-streken er brun, som variabelen k. `rest` i fraksjonell ryggsekk brukte rosa (n-fargen) og er nå brun.
+- Huffman-tallene x og y brukte ikke variabelfargene før (SVG-stil ble overstyrt av global CSS). Nå bruker de inline stil.
+
+**Layout og sentrering.** Huffman: hver node sentreres over bladene i sitt undertre, og roten 90 ligger midt i figuren. Fraksjonell: pseudokoden er korte linjer, og klippes ikke lenger.
+
+**Mellomsteg.** Huffman viser formel, tabell med produkter og sum 214 bit. Fraksjonell viser 32 + 36 = 68 og forklarer 0-1-svaret 62.
+
+**Responsivitet.** Nettbrett (768 px) er visuelt kontrollert for temasidene 1–6, 8 og oversikten. Tabellene i tema 8 og oversikten scroller sideveis, som akseptert. Simuleringene på nettbrett er lesbare. Mobil (375 px) er bare målt for sideoverløp, som var 0.
+
+**Tekniske restpunkter (konsollfeil):**
+- `Cannot access 'MS_A' before initialization` i `forelesning-03/lec3-sim.tsx` (`msRun`). Trolig en import-syklus mellom delte moduler (`felles-simuleringer-clrs` importerer `felles-algoritmefigurer`). Forelesning 3 er godkjent, så den er ikke endret. Feilen vises i Vite HMR-loggen, og den er ikke reprodusert ved ren oppstart.
+- `Cannot access 'CL' before initialization` i `forelesning-08/lec8-tegning.tsx:271`. Samme type import-syklus. Forelesning 8 er ikke startet, så den er ikke endret.
+- Retting krever at importsyklusen brytes i `shared/`. Det er utenfor forelesning 7 og gjøres etter Julies vurdering.
+
+**Åpne punkter før godkjenning:**
+- Fraksjonell ryggsekk: steg 7 og 9 er ikke kontrollert på skjermbilde etter siste endring. Det bør gjøres før godkjenning.
+- Øving 7 og eksamenskort: ikke gjennomgått (utsatt etter forelesning 14 i samsvar med instruksen).
+- Eksamensrepetisjonen: tabellen med kjøretider scroller sideveis på nettbrett.
+
+## Status: forelesning 7, runde 2026-11-28 (erstattet)
+
+Denne runden er erstattet av «siste runde» over. Den er historikk.
 
 **Kilder:** pensumheftet 2026 (G1–G4, Z1–Z10, kap. 15 innledning og 15.1–15.3), lysarkene `forelesn07_kort` (aktivitetsfiguren s. 98, Rec-Act-Sel 90–99, Greedy-Activity-Selector 138–145, Decode-PFC 149–157, Huffman 214–225), CLRS 15.1 og 15.3 for eksempeldata.
 
