@@ -29,6 +29,85 @@ export function VizLegend({ items }) {
   );
 }
 
+export function VizStage({ st, n, cards, top, lifts }) {
+  const TOP = top;
+  const W = Math.max(n, 1) * VZ_P;
+  const H = TOP + VZ_S + 64;
+  const pos = {};
+  st.slots.forEach((id, s) => { if (id !== null) pos[id] = { x: s, y: TOP }; });
+  if (st.lift) pos[st.lift.id] = { x: st.lift.x, y: st.lift.up ? 6 : TOP };
+  const ids = Object.keys(pos).map(Number);
+  const roleOf = id => (st.roles && st.roles[id]) ? st.roles[id] : (pos[id].x < st.sorted ? "sorted" : "unsorted");
+  const off = (VZ_P - VZ_S) / 2;
+  return (
+    <div className="vz" style={{ width: W, height: H }} aria-label="Visualisering av tabellen">
+      {lifts && st.sorted > 0 && <div className="band band-sorted" style={{ left: 0, width: st.sorted * VZ_P - 10, top: TOP - 12, height: VZ_S + 24 }} />}
+      {lifts && st.sorted < n && <div className="band band-unsorted" style={{ left: st.sorted * VZ_P, width: (n - st.sorted) * VZ_P - 10, top: TOP - 12, height: VZ_S + 24 }} />}
+      {lifts && st.slots.map((id, s) => id === null
+        ? <div key={"g" + s} className="gap" style={{ left: s * VZ_P + off, top: TOP, width: VZ_S, height: VZ_S }}>ledig</div>
+        : null)}
+      {st.arcs && st.arcs.map((a, k) => {
+        const x1 = a.from * VZ_P + VZ_P / 2, x2 = a.to * VZ_P + VZ_P / 2;
+        const y = TOP - 8, mid = (x1 + x2) / 2;
+        return (
+          <svg key={"a" + k} className="arcs" width={W} height={H} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", overflow: "visible" }}>
+            <path d={"M" + x1 + " " + y + " Q " + mid + " " + (y - 30) + " " + x2 + " " + y} fill="none" stroke={a.color} strokeWidth="4" strokeLinecap="round" />
+            <circle cx={x2} cy={y} r="6" fill={a.color} />
+          </svg>
+        );
+      })}
+      {ids.map(id => {
+        const p = pos[id];
+        const r = roleOf(id);
+        return (
+          <div key={id} className={"el r-" + r + (cards ? " card-el" : "")}
+            style={{ transform: "translate(" + (p.x * VZ_P + off) + "px, " + p.y + "px)" }}>
+            {st.vals[id]}
+          </div>
+        );
+      })}
+      {Array.from({ length: n }, (_, s) => (
+        <div key={"ix" + s} className="ix" style={{ left: s * VZ_P + off, top: TOP + VZ_S + 6, width: VZ_S }}>{s + 1}</div>
+      ))}
+      {st.ptr && st.ptr.j >= 1 && (
+        <div className="ptr p-j" style={{ left: (st.ptr.j - 1) * VZ_P + off - 8, top: TOP + VZ_S + 30, width: VZ_S + 16 }}>▲ j</div>
+      )}
+      {st.ptr && st.ptr.i >= 1 && (
+        <div className="ptr p-i" style={{ left: (st.ptr.i - 1) * VZ_P + off - 8, top: TOP + VZ_S + 50, width: VZ_S + 16 }}>▲ i</div>
+      )}
+    </div>
+  );
+}
+
+// Generisk spiller. Layout: venstre side = animasjon, høyre side = pseudokode og variabler,
+// under = forklaring og kontroller. Alt er synlig samtidig på bred skjerm.
+export function FitScale({ children, minScale = 0.7 }) {
+  const outer = React.useRef(null);
+  const inner = React.useRef(null);
+  const [fit, setFit] = React.useState({ s: 1, h: null, scroll: false });
+  React.useLayoutEffect(() => {
+    const o = outer.current, i = inner.current;
+    if (!o || !i) return undefined;
+    const measure = () => {
+      const avail = o.clientWidth;
+      const natural = i.offsetWidth;
+      const s = natural > avail && avail > 0 ? Math.max(minScale, avail / natural) : 1;
+      const next = { s, h: Math.ceil(i.offsetHeight * s), scroll: natural * s > avail + 1 };
+      setFit(prev => (prev.s === next.s && prev.h === next.h && prev.scroll === next.scroll ? prev : next));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(o);
+    ro.observe(i);
+    return () => ro.disconnect();
+  }, [minScale]);
+  return (
+    <div ref={outer} className="fit-scale" style={{ width: "100%", height: fit.h ?? undefined, overflowX: fit.scroll ? "auto" : "visible" }}>
+      <div ref={inner} style={{ width: "max-content", transform: "scale(" + fit.s + ")", transformOrigin: "0 0" }}>{children}</div>
+    </div>
+  );
+}
+
 export function StaticArr({ values, sortedTo, ptr, roles, caption }) {
   const st = { slots: values.map((_, k) => k), lift: null, sorted: sortedTo || 0, roles: roles || {}, ptr: ptr || { i: null, j: null }, arcs: [], vals: values, banner: null };
   return (
