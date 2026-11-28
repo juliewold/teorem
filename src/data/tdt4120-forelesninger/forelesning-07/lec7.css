@@ -39,3 +39,11 @@
 /* C[i] (bit i i den kodede teksten) i Decode-PFC: samme farge i pseudokode, panel og utskrift. */
 .fl-root .v-C, .fl-root .pseudo .v-C { color: #4d7c0f; font-weight: 800; }
 .fl-root .var-name.v-C { color: #4d7c0f; }
+
+/* Sammenleggbare fordypninger: bevis, kjøretid og mellomsteg. Lukket som standard, så temasiden er kort. */
+.fl-root .fl-fold { margin: 10px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.fl-root .fl-fold > summary { cursor: pointer; list-style: none; padding: 9px 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.fl-root .fl-fold > summary::-webkit-details-marker { display: none; }
+.fl-root .fl-fold > summary::after { content: "Åpne ▸"; margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 600; }
+.fl-root .fl-fold[open] > summary::after { content: "Lukk ▾"; }
+.fl-root .fl-fold > .fl-fold-body { padding: 2px 12px 12px; }

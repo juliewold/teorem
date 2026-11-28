@@ -146,7 +146,7 @@ export function SimDecode() {
         { name: "x", cls: "v-x", note: "noden vi står på nå" },
         { name: "C[i]", cls: "v-C", note: "biten i posisjon i" }
       ]}
-      intro={"Vi har kodetreet fra lysark 212 og den kodede teksten 1 0 1 0 1 1 1 1 1 0 1. Hver 0 går til venstre barn, og hver 1 går til høyre. Når vi er ved et blad, skriver vi ut tegnet og starter på nytt fra roten."}
+      intro={"Hver 0 går til venstre, hver 1 til høyre. Ved et blad skriver vi ut tegnet og starter på nytt fra roten."}
       render={st => <DecodeFigure st={st} />} extra={DecodeExtra} figH={300} extraH={100} explH={96} />
   );
 }

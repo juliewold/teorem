@@ -82,7 +82,7 @@ export const FK_VARS = [
 export function SimFraksjonell() {
   return (
     <F7Player title="Fraksjonell ryggsekk: grådig etter kilopris" steps={FK_STEPS} varDefs={FK_VARS}
-      intro={"Fremgangsmåte: sorter gjenstandene etter kilopris (verdi per kilo, v/w). Gå gjennom dem i den rekkefølgen. Ta hele gjenstanden hvis den får plass. Ellers tar vi en brøkdel som fyller sekken, og så er den full. Lysarkene viser dette med drink-analogien (lysark 45–75)."}
+      intro={"Sorter etter kilopris, v/w. Ta hele gjenstander til de ikke får plass. Den siste tas som brøkdel, og så er sekken full."}
       render={st => <FkView view={st.view} />} figH={250} explH={100} />
   );
 }
