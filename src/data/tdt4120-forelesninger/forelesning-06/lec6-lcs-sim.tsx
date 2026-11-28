@@ -10,7 +10,7 @@ const C_TXT = "#4d7c0f", X_COL = "#7c3aed", Y_COL = "#65a30d";
 
 // ---------- Lengste felles delsekvens (LCS), forelesning 6 tema 4 ----------
 // Eksempel: X = ABCB og Y = BDCAB. Lengste felles delsekvens er BCB, med lengde 3.
-// Pseudokoden er lysarkenes: LCS-LENGTH (lysark 436–437) og PRINT-LCS (lysark 552–553).
+// Pseudokoden er lysarkenes: LCS-LENGTH (lysark 425–437) og PRINT-LCS (lysark 548–553).
 
 export const LCS_X = "ABCB";
 export const LCS_Y = "BDCAB";
@@ -205,7 +205,7 @@ const PRINT_STEPS = colorSteps(printSteps(), { i: "vi", j: "vj", n: "vn", m: "vm
 export function SimPrintLCS() {
   return (
     <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight bannerBelow title="PRINT-LCS: hent ut selve delsekvensen" steps={PRINT_STEPS} codeLines={PRINT_CODE} pseudoPal={LCS_PRINT_PAL}
-      intro={"Vi starter nederst til høyre og følger pilene b. En diagonal pil betyr at tegnet er med. Opp og venstre betyr at tegnet ble droppet. Grønne tegn er med i løsningen."}
+      intro={"Vi starter nederst til høyre og følger pilene b. En diagonal pil betyr at tegnet er med. Opp og venstre betyr at tegnet ble droppet. Tegnene som er med i løsningen skrives ut under «Skrevet ut»."}
       varNotes={[["m, n", "lengdene på X og Y"], ["i", "rad vi er på nå"], ["j", "kolonne vi er på nå"], ["b[i,j]", "pilen i cellen"], ["x_i, y_j", "tegnene som er med i løsningen"]]}
       render={st => <DpTable rows={st.rows} cols={st.cols} cells={st.cells} arrows={st.arrows} hi={st.hi} top={60} labelW={70} pitch={64} valColor={C_TXT} />} />
   );

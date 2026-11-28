@@ -10,7 +10,7 @@ const K_TXT = "#4f46e5";
 // ---------- 0-1 ryggsekk, forelesning 6 tema 5 ----------
 // Eksempel: fire gjenstander med vekt w = 2, 3, 4, 5 og verdi v = 3, 4, 5, 6. Sekken tåler W = 5.
 // Beste løsning er gjenstand 1 og 2: vekt 2 + 3 = 5, verdi 3 + 4 = 7.
-// Pseudokoden er KNAPSACK′ fra lysarkene (lysark 636–644). Tilbakesporingen er ikke i lysarkene. Det står i teksten.
+// Pseudokoden er KNAPSACK′ fra lysarkene (lysark 636–643). Tilbakesporingen er ikke i lysarkene. Det står i teksten.
 
 export const KN_W = [2, 3, 4, 5];
 export const KN_V = [3, 4, 5, 6];

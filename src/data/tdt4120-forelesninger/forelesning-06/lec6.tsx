@@ -10,7 +10,7 @@ import { SimKnapsackFill, SimKnapsackTrace } from "./lec6-knapsack-sim";
 // ---------- Forelesning 6: Dynamisk programmering (ordinært eksamenspensum) ----------
 // Pensum: Innledningen til del IV, kap. 14.1 og 14.3–14.4, appendiks E (0-1 ryggsekk).
 // Læringsmål F1–F9 og Z1–Z10. Kilder: pensumheftet 2026, lysarkene forelesn06_kort, øving 6 med lf-06,
-// og eksamener 2022 des.–2026 aug. Pseudokoden er lysarkenes. Hver pseudokode vises én gang, i simuleringen.
+// og eksamener 2022 des.–2026 aug. Pseudokoden er lysarkenes. Simuleringene viser koden for stavkapping, LCS og ryggsekk. Den generelle DP-koden vises én gang i tema 2.
 
 const KNAP_REC_LINES = ["if n == 0", "  return 0", "x = KNAPSACK(n − 1, W)", "if w_n > W", "  return x", "else y = KNAPSACK(n − 1, W − w_n) + v_n", "return max(x, y)"];
 const DP_TOPDOWN_LINES = ["if X is a base case", "  return basic solution", "divide X into X1 … Xk", "for i = 1 to k", "  DYNAMIC-PROGRAMMING′(Xi)", "return solutions combined"];
@@ -38,15 +38,18 @@ export const LECTURE6 = {
           <div>
             <div className="rule"><b>Må kunne til eksamen:</b> {rt("Sette opp rekurrensen, fylle ut tabellen med memoisering og bottom-up (F2–F4), og hente ut løsningen fra lagrede valg (F5).")}</div>
             <div className="rule"><b>Idé:</b> {rt("løs hvert delproblem én gang, lagre svaret, og bruk det igjen når delproblemet dukker opp på nytt.")}</div>
-            <p>{rt("Dynamisk programmering er en generalisering av splitt og hersk. I splitt og hersk er delproblemene disjunkte. Her kan de overlappe, og det er derfor vi lagrer svarene.")}</p>
+            <p>{rt("Splitt og hersk deler problemet i delproblemer som ikke overlapper. I dynamisk programmering kan delproblemene overlappe. Da lagrer vi svarene, så hvert delproblem bare løses én gang.")}</p>
             <h3>Begrepene</h3>
             <ul className="plain">
               <li><b>Delproblem:</b> {rt("en mindre instans av samme problem. For stavkapping er et delproblem en stav kortere enn den vi har.")}</li>
+              <li><b>Rekurrens:</b> {rt("en formel som sier hva svaret for en instans er, uttrykt med svarene for mindre instanser.")}</li>
+              <li><b>Grunntilfelle:</b> {rt("en instans der svaret kan skrives uten rekursjon. For stavkapping er grunntilfellet staven med lengde 0, og prisen er 0.")}</li>
               <li><b>Overlappende delproblemer:</b> {rt("samme delproblem dukker opp flere ganger i rekursjonen. Se tema 2.")}</li>
               <li><b>Optimal delstruktur:</b> {rt("den beste løsningen for hele problemet er satt sammen av beste løsninger for delproblemene. Hvis den beste kuttingen av stav 4 starter med 2, må resten være den beste kuttingen av stav 2.")}</li>
+              <li><b>Memoisering:</b> {rt("rekursjon som lagrer svaret første gang, og slår det opp senere. Da løses hvert delproblem bare én gang.")}</li>
             </ul>
             <h3>Delinstansgrafen</h3>
-            <p>{rt("En node per delinstans, og en kant fra en delinstans til de den bruker. Kantene danner ingen sykler. Da finnes det et grunntilfelle, og vi kan løse delinstansene i en rekkefølge der alt vi trenger er ferdig.")}</p>
+            <p>{rt("En node per delinstans, og en kant fra en delinstans til de den bruker. Kantene danner ingen sykler. Nodene uten utgående kanter er grunntilfellene. Da kan vi løse delinstansene i en rekkefølge der alt vi trenger er ferdig.")}</p>
             <div className="warn"><b>Snubletråd (lysark 30–31):</b> {rt("lengste enkle vei ser ut som korteste vei, men den har ikke optimal delstruktur. Lengste vei $1 \\to 2$ er $1 \\to 3 \\to 2$, og lengste vei $2 \\to 4$ er $2 \\to 3 \\to 4$. Setter vi dem sammen, går vi innom node 3 to ganger. Sjekk alltid om delløsningene kan settes sammen.")}</div>
             <h3>Gjenkjenn problemet</h3>
             <ol className="plain">
@@ -71,9 +74,9 @@ export const LECTURE6 = {
             <p>{rt("Samme tre, men når et delproblem er i cachen, slår vi det opp. Da trenger vi ikke å regne ut treet under det.")}</p>
             <SimRodMemo />
             <h3>Bottom-up: ingen rekursjon</h3>
-            <p>{rt("Vi fyller tabellen i en rekkefølge der alle avhengigheter er ferdige. Det er tabulering. Stavkapping er et eksempel i tema 3.")}</p>
-            <PseudoBlock title="DYNAMIC-PROGRAMMING(X), top-down, lysark 348–351" lines={DP_TOPDOWN_LINES} />
-            <PseudoBlock title="BOTTOM-UP(X), lysark 356–364" lines={BOTTOM_UP_LINES} />
+            <p>{rt("Vi fyller tabellen i en rekkefølge der alle avhengigheter er ferdige. Det kalles tabulering: vi fyller en tabell i stedet for å kalle funksjonen om igjen. Stavkapping er et eksempel i tema 3.")}</p>
+            <PseudoBlock title="DYNAMIC-PROGRAMMING(X), top-down, lysark 349–351" lines={DP_TOPDOWN_LINES} />
+            <PseudoBlock title="BOTTOM-UP(X), lysark 356–360" lines={BOTTOM_UP_LINES} />
             <h3>Telling for n = 4</h3>
             <ul className="plain">
               <li>{rt("Rekursjon: 16 kall, og 5 ulike delproblemer.")}</li>
@@ -86,6 +89,7 @@ export const LECTURE6 = {
               <li>{rt("Definer verdien av en optimal løsning rekursivt, med delinstanser. Det er rekurrensen.")}</li>
               <li>{rt("Beregn verdien, bottom-up eller memoisert.")}</li>
               <li>{rt("Konstruer en optimal løsning fra det du har lagret. Lagre beslutningene, og følg dem tilbake.")}</li>
+              <li>{rt("Regn ut kjøretiden: antall celler ganger arbeid per celle.")}</li>
             </ol>
             <ExamSection ids={["e23a-15", "e23a-16"]} />
           </div>
@@ -138,7 +142,7 @@ export const LECTURE6 = {
             <div className="rule"><b>Pilene:</b> {rt("$b[i, j]$ peker tilbake dit verdien kom fra. ↖ betyr at tegnet er med. ↑ og ← betyr at vi droppet ett tegn.")}</div>
             <div className="rule"><b>Korrekthet:</b> {rt("hvis de siste tegnene er like, er de med i en lengste felles delsekvens. Hvis ikke, ligger en lengste delsekvens i én av cellene over eller til venstre. Vi velger den lengste av disse.")}</div>
             <h3>Hent ut løsningen</h3>
-            <p>{rt("Start nederst til høyre, og følg pilene. Tegnene som er med i løsningen er grønne.")}</p>
+            <p>{rt("Start nederst til høyre, og følg pilene. Tegnene som er med i løsningen skrives ut under «Skrevet ut», og de står til slutt i riktig rekkefølge.")}</p>
             <SimPrintLCS />
             <h3>Kjøretid</h3>
             <RuntimeDerivation title="LCS-LENGTH" code={[["1", "for i = 1 to m"], ["2", "  for j = 1 to n"], ["3", "    beregn c[i, j] etter rekurrensen"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal" }} rows={[{ line: "1", code: "for i = 1 to m", counts: ["$m$"], why: "én runde per tegn i $X$" }, { line: "2", code: "for j = 1 to n", counts: ["$m \\cdot n$"], why: "den indre løkken kjøres $n$ ganger i hver av de $m$ rundene" }, { line: "3", code: "beregn c[i, j]", counts: ["$m \\cdot n$"], why: "konstant arbeid per celle" }]} sums={["[[blue:$m$]] + [[purple:$mn$]] + [[teal:$mn$]] = [[green:$\\Theta(mn)$]]"]} result="$\\Theta(mn)$. Tabellen har $(m + 1)(n + 1)$ celler, og hver celle tar konstant tid. PRINT-LCS tar $O(m + n)$." />
@@ -154,8 +158,8 @@ export const LECTURE6 = {
             <div className="rule"><b>Input:</b> {rt("verdier $v_1, \\dots, v_n$, vekter $w_1, \\dots, w_n$, og kapasitet $W$.")}</div>
             <div className="rule"><b>Output:</b> {rt("indeksene $i_1, \\dots, i_k$ slik at $w_{i_1} + \\dots + w_{i_k} \\le W$, og totalverdien $v_{i_1} + \\dots + v_{i_k}$ er størst mulig. Hver gjenstand kan tas én gang, eller ikke.")}</div>
             <h3>Rekurrensen</h3>
-            <p>{rt("Se på den siste gjenstanden $n$. Er den for tung for hele kapasiteten, er svaret det samme som uten den. Ellers velger vi det beste av å ta den med, og fylle resten med de første $n - 1$ gjenstandene, eller la den ligge.")}</p>
-            <PseudoBlock title="KNAPSACK(n, W), rekursiv, lysark 618–625" lines={KNAP_REC_LINES} />
+            <p>{rt("Se på den siste gjenstanden $n$. Er den for tung for kapasiteten $W$ vi har, er svaret det samme som uten den. Ellers velger vi det beste av å ta den med, og fylle resten med de første $n - 1$ gjenstandene, eller la den ligge.")}</p>
+            <PseudoBlock title="KNAPSACK(n, W), rekursiv, lysark 619–625" lines={KNAP_REC_LINES} />
             <p>{rt("Den rekursive versjonen løser de samme delinstansene om igjen. Bottom-up fyller $K[i, j]$ rad for rad, og vi tar begge valgene i hver celle.")}</p>
             <h3>Bottom-up: KNAPSACK′(n, W)</h3>
             <SimKnapsackFill />
@@ -165,7 +169,7 @@ export const LECTURE6 = {
             <SimKnapsackTrace />
             <h3>Kjøretid</h3>
             <RuntimeDerivation title="KNAPSACK′" code={[["1", "for j = 0 to W"], ["2", "for i = 1 to n"], ["3", "  for j = 0 to W"], ["4", "    beregn K[i, j]"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange" }} rows={[{ line: "1", code: "for j = 0 to W", counts: ["$W + 1$"], why: "én gang per kapasitet" }, { line: "2", code: "for i = 1 to n", counts: ["$n$"], why: "én runde per gjenstand" }, { line: "3", code: "for j = 0 to W", counts: ["$n(W + 1)$"], why: "$W + 1$ celler i hver av de $n$ radene" }, { line: "4", code: "beregn K[i, j]", counts: ["$n(W + 1)$"], why: "konstant arbeid per celle" }]} sums={["[[blue:$(W + 1)$]] + [[purple:$n$]] + [[teal:$n(W + 1)$]] + [[orange:$n(W + 1)$]] = [[green:$\\Theta(nW)$]]"]} result="$\\Theta(nW)$. Det er polynomisk i $n$ og $W$, men $W$ tar bare $\\lg W$ bits å skrive ned. Derfor er det ikke polynomisk i størrelsen på inputen." />
-            <div className="warn"><b>Viktig:</b> {rt("problemet er NP-hardt (appendiks E i pensumheftet). Algoritmen over er bare rask når $W$ er lite.")}</div>
+            <div className="warn"><b>Viktig:</b> {rt("ryggsekkproblemet er NP-hardt (appendiks E i pensumheftet). Det betyr at vi ikke kjenner en algoritme som løser alle tilfeller raskt, og det er ikke bevist at en slik finnes. Mer om dette i forelesning 13. Algoritmen over er bare rask når $W$ er lite.")}</div>
             <ExamSection ids={["e22d-19", "e23d-9"]} />
           </div>
         );
@@ -195,7 +199,7 @@ export const LECTURE6 = {
           <div>
             <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene er fra øving 6 og hører til forelesning 6. Du øver på egenskapene til DP, rekurrenser for stavkapping og ryggsekk, rutenett, og varianter av stavkapping. Løsningene følger lf-06.")}</div>
             <div className="rule"><b>Slik jobber du:</b> {rt("Prøv først uten å se på svaret. Velg svaret, og les løsningen etterpå.")}</div>
-            <div className="warn"><b>Ikke med her:</b> {rt("refleksjon (oppgave 1), kodeoppgaver som krever innlevering (7, 15, 16, 23), og oppgave 9, 20–22, 24 som krever utledning. Oppgave 9 og 22 har svar i lf-06, og de er beskrevet i tekst. Oppgave 20, 21 og 22 er utenfor pensum eller frempek.")}</div>
+            <div className="warn"><b>Ikke med her:</b> {rt("refleksjon (oppgave 1), og kodeoppgaver som krever innlevering (7, 15, 16, 23). Oppgavene 9, 20–22 og 24 er ikke tatt med her, fordi de krever utledning eller er frempek.")}</div>
             <ExamSection title="Øvingsoppgaver til forelesning 6" ids={["o6-2", "o6-3", "o6-4", "o6-5", "o6-6", "o6-8", "o6-10", "o6-11", "o6-12", "o6-13", "o6-14", "o6-17", "o6-18", "o6-19"]} />
           </div>
         );
@@ -228,10 +232,10 @@ export const LECTURE6 = {
             <h3>Fremgangsmåter</h3>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 8 }}>
               <Kort c="#7c3aed"><b style={{ color: "#7c3aed" }}>Dynamisk programmering</b>
-                <div className="small">1. Definer delinstansen.</div>
-                <div className="small">2. Finn beslutningen.</div>
-                <div className="small">3. Skriv rekurrensen og grunntilfellet.</div>
-                <div className="small">4. Velg rekkefølgen. Hver celle må bruke ferdige celler.</div>
+                <div className="small">1. Karakteriser strukturen i en optimal løsning.</div>
+                <div className="small">2. Definer rekurrensen med delinstansene.</div>
+                <div className="small">3. Beregn verdien, bottom-up eller memoisert.</div>
+                <div className="small">4. Konstruer en optimal løsning fra det du har lagret.</div>
                 <div className="small">5. Regn ut kjøretiden: antall celler ganger arbeid per celle.</div>
               </Kort>
               <Kort c="#2563eb"><b style={{ color: "#2563eb" }}>Hent ut løsningen</b>

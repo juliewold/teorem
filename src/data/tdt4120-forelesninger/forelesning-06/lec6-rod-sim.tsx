@@ -12,7 +12,7 @@ const R_TXT = "#16a34a", S_TXT = "#d97706", RT_TXT = "#16a34a";
 
 // ---------- Stavkapping (forelesning 6, tema 3): simuleringer med samme eksempel ----------
 // Eksempel: n = 4 og priser p[1…4] = 1, 5, 8, 9. Beste løsning er 2 + 2 med inntekt 10.
-// Pseudokoden er lysarkenes: CUT-ROD (lysark 49), FUNC′ (lysark 344–347) og BOTTOM-UP-CUT-ROD (lysark 79–80).
+// Pseudokoden er lysarkenes: CUT-ROD (lysark 54–57), FUNC′ (lysark 344–347) og BOTTOM-UP-CUT-ROD (lysark 298–302).
 // PRINT-CUT-ROD-SOLUTION og s-tabellen er CLRS 14.1. Det står ikke på lysarkene, og det står i koden.
 
 export const RC_P = [0, 1, 5, 8, 9];
