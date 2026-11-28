@@ -2,7 +2,7 @@
 import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { CL } from "../shared/felles-farger";
-import { Graph, SimBFS, SimDFS, SimTopo, SimSCC, DFS_EDGES } from "./lec8-slide-sim";
+import { Graph, SimBFS, SimDFS, SimTopo, SimSCC, SimH9, DFS_EDGES } from "./lec8-slide-sim";
 
 // ---------- Forelesning 8: Traversering av grafer (ordinært eksamenspensum) ----------
 // Pensum: Innledningen til del VI, kap. 20 (Elementary graph algorithms) og appendiks F (generell graftraversering).
@@ -90,20 +90,20 @@ function RepFig() {
   );
 }
 
-// Stien fra s til y i BFS-treet. Trekantene er blå. Stien s → w → x → y er gul.
+// BFS-treet fra CLRS 4. utg., figur 20.3. Stien fra s til z er s → r → w → z (d[z] = 3).
 function BfsPathFig() {
-  const V = ["r", "s", "t", "u", "v", "w", "x", "y"];
-  const D = { s: 0, r: 1, w: 1, v: 2, t: 2, x: 2, u: 3, y: 3 };
-  const pos = { r: [110, 40], v: [220, 40], s: [40, 130], w: [150, 130], t: [260, 130], x: [150, 220], u: [260, 220], y: [260, 310] };
-  const tree = [["s", "r"], ["s", "w"], ["r", "v"], ["w", "t"], ["w", "x"], ["t", "u"], ["x", "y"]];
-  const path = new Set(["s-w", "w-x", "x-y"]);
-  const onPath = v => ["s", "w", "x", "y"].includes(v);
+  const V = ["r", "s", "t", "u", "v", "w", "x", "y", "z"];
+  const D = { s: 0, r: 1, u: 1, v: 1, w: 2, t: 2, y: 2, x: 3, z: 3 };
+  const pos = { w: [142, 40], x: [291, 40], r: [75, 139], v: [211, 139], z: [360, 139], s: [142, 212], t: [40, 265], u: [142, 300], y: [244, 265] };
+  const tree = [["s", "r"], ["r", "t"], ["r", "w"], ["s", "u"], ["s", "v"], ["u", "y"], ["w", "x"], ["w", "z"]];
+  const path = new Set(["s-r", "r-w", "w-z"]);
+  const onPath = v => ["s", "r", "w", "z"].includes(v);
   const nodes = V.map(v => ({ id: v, x: pos[v][0], y: pos[v][1], label: v, state: "w", hl: onPath(v), tag: v === "s" ? "start" : undefined, sub: [["d=" + D[v], "#d97706"]] }));
   const edges = tree.map(([a, b]) => ({ u: a, v: b, kind: path.has(a + "-" + b) || path.has(b + "-" + a) ? "cur" : "tree" }));
   return (
     <div style={{ textAlign: "center" }}>
-      <Graph nodes={nodes} edges={edges} W={320} H={340} />
-      <div className="small muted">{rt("BFS-treet. Stien til y er de gule kantene: s, w, x, y. Avstanden $d$ står under hver node.")}</div>
+      <Graph nodes={nodes} edges={edges} W={400} H={345} />
+      <div className="small muted">{rt("BFS-treet (CLRS, figur 20.3). Stien til z er de gule kantene: s, r, w, z. Tallet under hver node er d.")}</div>
     </div>
   );
 }
@@ -157,6 +157,9 @@ export const LECTURE8 = {
             <PseudoBlock title="Traverse(G, u)" lines={["print u", "adj = G.Adj[u]", "delete u from G", "for each v ∈ adj", "  Traverse(G, v)", "add u back to G"]} />
             <PseudoBlock title="Traverse′(G, u)" lines={["print u", "u.color = gray", "for each v ∈ G.Adj[u]", "  if v.color == white", "    Traverse′(G, v)", "u.color = black"]} />
             <div className="rule"><b>Huskeregel:</b> {rt("kø gir BFS, stakk gir DFS, og prioritetskø gir Prim og Dijkstra. Uten prioritetskø er kjøretiden $\\Theta(V + E)$.")}</div>
+            <h3>Vilkårlig prioritetskø (H9)</h3>
+            <p>{rt("Appendiks F: BFS er en traversering der køen er FIFO, og DFS-Visit er den der køen er LIFO. Vi kan velge en annen kø. Da kommer vi til en annen rekkefølge, men alle nodene som kan nås fra startnoden blir fortsatt besøkt.")}</p>
+            <SimH9 />
             <Fordyp tittel="Kjøretid med prioritetskø">
               <p>{rt("Hver node settes inn og tas ut én gang, og hver operasjon i en binærhaug koster $O(\\lg V)$. Hver kant kan gi én nedjustering, også $O(\\lg V)$. Totalt $O((V + E) \\lg V) = O(E \\lg V)$ når grafen er sammenhengende.")}</p>
             </Fordyp>
