@@ -780,3 +780,66 @@ Kilder: pensumheftet 2026 (L1–L13, Z1–Z10, kap. 24.1–24.3), lysarkene `for
 - Øvingsoppgaver og eksamenskort er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
 - Edmonds-Karp-pseudokoden er en avledning, siden lysarkene ikke har egen pseudokode for den.
 - Bipartitt matching er bare kontrollert mot lysarkene og pensum 24.3, ikke mot øving 12.
+
+## Status: forelesning 13 (NP-kompletthet)
+
+Kilder: pensumheftet 2026 (læringsmål M1–M12, pensum kap. 34.1–34.3 og appendiks B.2), lysarkene `forelesn13.pdf` (242 PDF-sider, alle sider gjennomgått som kontaktark, og pseudokoden lest på bilde), og eksamenskortene for forelesning 13. Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| M1 Koding (encoding) av en instans | Tema 3 | Nabomatrise som bitstreng, input-størrelse i bits |
+| M2 Binært ryggsekkproblem er ikke polynomisk | Tema 3 | Θ(nW), W med lg W bits. Ikke på lysarkene, men i pensum |
+| M3 Konkrete og abstrakte problemer | Tema 3 | Encoding må velges før kjøretid kan måles |
+| M4 Beslutningsproblemer som formelle språk | Tema 2 | L = mengden av instanser med svar ja |
+| M5 Klassene P, NP og co-NP | Tema 2 og 5 | Sertifikat, verifikasjon og komplement |
+| M6 Reduksjon som relativ vanskegrad | Tema 4 | Retningen og de to konsekvensene. HAM-CYCLE ≤P LONG-PATH |
+| M7 NP-hardhet og NP-kompletthet | Tema 5 og 7 | Definisjonene fra lysark 130 og 171 |
+| M8 Søk, beslutning og optimering | Tema 1 | Tre typer problemer og HAS-SHORT-PATH |
+| M9 Konvensjonell hypotese om P, NP og NPC | Tema 5 og 7 | Kjent og åpent. Ingen har bevist P = NP eller P ≠ NP |
+| M10 Terskling begge veier | Tema 1 | Optimering til beslutning, og beslutning til optimering med binærsøk |
+| M11 Søk og beslutning begge veier | Tema 1 og 7 | FIND-PATH-variantene og fire steg for NPC-søk |
+| M12 Beviset for CIRCUIT-SAT er NP-komplett | Tema 6 | Ideen i Cook-Levin med figur. Detaljene er ikke nødvendige |
+| Z1–Z10 | Ikke kontrollert punkt for punkt | Åpent punkt, se under |
+
+**Pseudokode kontrollert mot lysarkene (PDF-sider):**
+- HAS-SHORT-PATH(G, u, v, k): side 25 (linje 1–2). Bekreftet på bilde.
+- VERIFY-SHORT-PATH og VERIFY-LONG-PATH: side 115 (linje 1–8). Bekreftet på bilde.
+- HAS-HAM-CYCLE(G): side 69 (linje 1–6). Bekreftet på bilde. Etter linje 2 har G én node mer, så k = |G.V| − 1 blir 7 i eksemplet.
+- FIND-PATH(G, s, t, k): side 173 (linje 1–4). FIND-SHORTEST-PATH(G, s, t): side 174. FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t): side 176 (linje 1–9). FIND-PATH(G, s, t): side 178 (linje 1–6). Bekreftet på bilde.
+- HAS-LONG-PATH(G, u, v, k): lysarkene viser ingen kode, bare en grå blokk (side 70). Behandles som svart boks.
+- CIRCUIT-SAT: lysarkene har ingen pseudokode, bare navnet Is-Satisfiable(C) (side 191).
+
+**Eksempler:**
+- Graf G fra lysark 69: 7 noder, med hamiltonsykel 1–2–4–5–7–6–3–1. Brukes i VERIFY-SHORT-PATH (sti 1–2–4–5–7 gyldig, sti 1–2–6–7 ugyldig) og i reduksjonen HAM-CYCLE til LONG-PATH (G' med 1').
+- Kretsen y = (x1 og x2) eller ikke x1: ja-instans, med x1 = 0.
+- Cook-Levin-figur: x er låst inn i kretsen, y er fri.
+- LONG-PATH er NP-komplett: i NP via VERIFY-LONG-PATH, og NP-hard via HAM-CYCLE. Det er den faste fremgangsmåten fra lysark 165 og 180.
+
+**Endringer i denne gjennomgangen:**
+- `lec13.tsx` er skrevet om. Tidligere klikk-eksempel, komplement-reduksjon (klikk til stabil mengde) og stoppeproblem-eksempel er tatt ut. Klikk er ikke på lysarkene for forelesning 13, og det er ikke et læringsmål her. Stoppeproblemet er ikke pensum.
+- Tegningen for P, NP, co-NP og NP-hard er beholdt, med tydelig merknad om at dette er den vanlige tegningen, og at ingen vet om den stemmer.
+- Ny figur: Cook-Levin-idéen. Ny tabell: fast fremgangsmåte for NP-kompletthet, med LONG-PATH som eksempel.
+- Snubletråden fra pensum er med: «Om vi vil vise at X er vanskelig, må vi redusere til X!»
+- `algoritmebanken.tsx`: CLIQUE (forelesning 13) er tatt ut, fordi klikk ikke er på lysarkene for forelesning 13. Den ligger i oversikten for forelesning 14, og det rettes når forelesning 14 gjennomgås. CIRCUIT-SAT har ikke lenger pseudokode eller simulering, fordi den tidligere koden ikke finnes på lysarkene. Nye oppføringer: HAS-SHORT-PATH, VERIFY-SHORT-PATH og HAS-HAM-CYCLE, med pseudokode fra lysarkene. Simuleringene for VERIFY-SHORT-PATH og HAM-CYCLE ligger i forelesningen, ikke i algoritmebanken. Algoritmebanken viser pseudokoden bare når det ikke finnes en simulering.
+- `eksamen`-kortene er ikke endret. Plasseringen i temaene er beholdt: o2b-4 (tema 2), e24a-9 (tema 3), e24d-13 (tema 5), e26a-12 (tema 7).
+
+**Utelatt med begrunnelse:**
+- Kidney-donasjon som NP-hardt problem (lysark 56–58). Det er motivasjon, ikke pensum for denne forelesningen.
+- Reduksjonen MATCH til HAM-CYCLE (lysark 75–83). Lysarkene viser den som eksempel, men den er ikke et læringsmål.
+- Stoppeproblemet som NP-hardt eksempel. Ikke pensum.
+- Lysark 142 om Karp-reduksjoner til det tomme språket. Ikke et læringsmål.
+
+**Verifisering:**
+- Build: `npx vite build` bestått.
+- Lint: `npx eslint` på `forelesning-13` og `algoritmebank`: ingen feil eller advarsler.
+- Tester: `npm test`, 100 av 100 bestått.
+- Nettleser: alle 8 temaene laster. VERIFY-SHORT-PATH har 10 steg og slutter på ugyldig sertifikat. HAM-CYCLE-reduksjonen har 6 steg og slutter på hamiltonsykelen i G. Ingen nye konsollfeil etter omstart av dev-serveren.
+- Responsivitet: på 375 px er det ingen horisontal sidescroll i noen av de åtte temaene.
+
+**Åpne punkter i forelesning 13:**
+- Z1–Z10 er ikke kontrollert punkt for punkt for denne forelesningen.
+- Appendiks E (ryggsekk-NP-hardhet) mangler fortsatt i offisielt materiale. Ikke gjettet.
+- HAS-LONG-PATH er ikke vist på lysarkene. Vi har ingen kode for den, og den er en svart boks.
+- Eksamenskortene og øvingsoppgavene for forelesning 13 er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
+- Eksamenskort e24d-13 har et alternativ som bør vurderes når eksamen gjennomgås: en reduksjon fra X til SUBSET-SUM viser at X ligger under NP-hardt, ikke at X er NP-komplett. Kortet er ikke endret nå.
+- CLIQUE ligger fortsatt i oversikten og metadata for forelesning 14. Det må rettes når forelesning 14 gjennomgås.
