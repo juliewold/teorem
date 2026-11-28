@@ -41,7 +41,6 @@ export const LECTURE5 = {
               </tbody>
             </table>
             </div>
-            <div className="rule"><b>Kort sagt:</b> {rt("et binærtre er et tre med to barn. En heap er et komplett binærtre med en rekkefølge mellom forelder og barn. Et binært søketre har rekkefølge mellom venstre, node og høyre.")}</div>
           </div>
         );
       }
@@ -56,12 +55,13 @@ export const LECTURE5 = {
             <p>Start i roten. Mindre nøkkel: gå til venstre. Større: gå til høyre. Gjenta til plassen er tom, og sett inn noden der.</p>
             <SimBSTInsert />
             <h3>Søk, og hvor mange steg det tar</h3>
+            <div className="rule"><b>Input:</b> {rt("et binært søketre $T$ og en nøkkel $k$.")} <b>Output:</b> {rt("noden $x$ med $x.key = k$, eller NIL hvis $k$ ikke finnes i treet.")}</div>
             <div className="rule"><b>h</b> {rt("er høyden på treet. Hvert steg i søket går ett nivå ned, så vi gjør høyst $h$ steg.")}</div>
             <Eks tittel={"Utregning: kjøretid for ITERATIVE-TREE-SEARCH, linje for linje"}>
             <RuntimeDerivation title="ITERATIVE-TREE-SEARCH(x, k)" code={[["1", "while x ≠ NIL and k ≠ x.key"], ["2", "  if k < x.key"], ["3", "    x = x.left"], ["4", "  else x = x.right"], ["5", "return x"]]} cols={["Antall ganger (verste tilfelle)"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "teal", "5": "orange" }} rows={[{ line: "1", code: "while x ≠ NIL and k ≠ x.key", counts: ["$h + 2$"], why: "én test per nivå i søkeveien, pluss én test som stopper" }, { line: "2", code: "if k < x.key", counts: ["$h + 1$"], why: "én gang per nivå" }, { line: "3", code: "x = x.left", counts: ["høyst $h + 1$"], why: "bare når søket går til venstre" }, { line: "4", code: "else x = x.right", counts: ["høyst $h + 1$"], why: "bare når søket går til høyre. For hvert nivå kjøres én av linjene 3 og 4" }, { line: "5", code: "return x", counts: ["1"], why: "kjøres én gang" }]} sums={["[[blue:$(h + 2)$]] + [[purple:$(h + 1)$]] + [[teal:$(h + 1)$]] (linje 3 og 4 til sammen) + [[orange:$1$]] = [[green:$O(h)$]]"]} result="$O(h)$. Hvert steg går ett nivå ned, og søket kan ikke gå dypere enn høyden." />
             </Eks>
             <SimBSTSearch />
-            <div className="rule"><b>Iterativ søk:</b> {rt("samme søk skrevet som en løkke. Vi trenger ingen rekursjon, men kjøretiden er fortsatt $O(h)$.")}</div>
+            <div className="rule"><b>Iterativt søk:</b> {rt("samme søk skrevet som en løkke, uten rekursjon. Kjøretiden er fortsatt $O(h)$.")}</div>
             <h3>Minimum, maksimum og neste nøkkel</h3>
             <ul className="plain">
               <li><b>Tree-Minimum:</b> {rt("gå til venstre så lenge det finnes et venstre barn. Den noden har minst nøkkel. $O(h)$.")}</li>
@@ -77,7 +77,7 @@ export const LECTURE5 = {
               <li><b>Sortert innsetting:</b> {rt("hver ny nøkkel blir høyre barn av den forrige, og treet blir en kjede med høyde $n - 1$. Søk tar da $\\Theta(n)$.")}</li>
               <li><b>Balanserte søketrær:</b> {rt("det finnes søketrær som holder høyden $\\Theta(\\lg n)$ uansett rekkefølge, for eksempel AVL-trær og rød-svarte trær. Her ser vi bare at de finnes.")}</li>
             </ul>
-            <div className="rule"><b>Tree-Delete og Transplant:</b> {rt("kjenner du til, men de krever ikke grundig forståelse i pensum. Sletting tar også $O(h)$.")}</div>
+            <div className="rule"><b>Tree-Delete og Transplant:</b> {rt("trenger du ikke forstå i detalj til eksamen. Sletting tar likevel $O(h)$.")}</div>
           </div>
         );
       }
@@ -87,6 +87,7 @@ export const LECTURE5 = {
         return (
           <div>
             <div className="rule"><b>Haugegenskapen (maks-heap):</b> hver forelder er minst like stor som barna sine. Det sier ikke noe om rekkefølgen mellom søsken, så en heap er ikke et søketre.</div>
+            <div className="rule"><b>Input:</b> {rt("tabellen $A$ og en plass $i$.")} <b>Forutsetning:</b> {rt("deltrærne under $i$ er maks-heaper.")} <b>Output:</b> {rt("deltreet under $i$ er en maks-heap.")}</div>
             <h3>Hvor ligger barna?</h3>
             <ul className="plain">
               <li>Roten ligger på plass 1: A[1].</li>
@@ -131,7 +132,7 @@ export const LECTURE5 = {
               </tbody>
             </table></div>
             <div className="rule"><b>Min-heap:</b> {rt("er speilvendt: forelderen er minst. Min-Heap-Extract-Min og Min-Heap-Insert fungerer likt, med $O(\\lg n)$. Build-Min-Heap gjør en tabell om til en min-heap i $\\Theta(n)$.")}</div>
-            <div className="rule"><b>Increase-Key:</b> {rt("øk nøkkelen, og bytt elementet med forelderen så lenge det er større. Det stiger opptil $\\Theta(\\lg n)$ nivåer. Vi må også vite hvor objektet ligger i heapen (indeksen), for å finne det.")}</div>
+            <div className="rule"><b>Increase-Key:</b> {rt("elementet stiger høyst $\\Theta(\\lg n)$ nivåer. Vi må kjenne indeksen til elementet for å finne det i heapen.")}</div>
             <div className="rule"><b>Andre prioritetskøer:</b> {rt("en lenket liste eller en dynamisk tabell gir innsetting i $\\Theta(1)$, men å finne og ta ut maksimum tar $\\Theta(n)$.")}</div>
                         <Eks tittel={"Utregning: Build-Max-Heap er Θ(n), ikke Θ(n lg n)"}>
             <MSol steps={[
