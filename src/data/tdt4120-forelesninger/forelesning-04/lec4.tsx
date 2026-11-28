@@ -13,65 +13,52 @@ import { PseudoBlock } from "../forelesning-02a/lec2a";
 
 // Et lite regnet eksempel på median av medianer, med alle mellomregninger synlige.
 export function SelectFig() {
+  // Eksempel med 15 tall: gruppering på 5, median i hver gruppe, median av medianene, og partisjonering rundt pivot.
   const A = [9, 1, 7, 3, 5, 12, 4, 8, 2, 10, 6, 14, 11, 13, 15];
   const groups = [A.slice(0, 5), A.slice(5, 10), A.slice(10, 15)];
   const sortN = g => [...g].sort((a, b) => a - b);
   const meds = groups.map(g => sortN(g)[2]);
   const pivot = sortN(meds)[1];
   const lo = A.filter(v => v < pivot), hi = A.filter(v => v > pivot);
-  const box = (v, c, k) => (
-    <div key={k} style={{ minWidth: 30, padding: "3px 6px", borderRadius: 8, border: `2px solid ${c || CL.idle}`, fontWeight: 700, textAlign: "center", background: "var(--surface)" }}>{v}</div>
+  const sq = (v, k, c, w) => (
+    <div key={k} style={{ width: 36, height: 36, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, border: `${w || 2}px solid ${c || CL.idle}`, background: "var(--surface)", color: "var(--fg)", fontWeight: 700, fontSize: 15 }}>{v}</div>
   );
-  const rowOf = (vals, colorOf) => (
-    <div style={{ display: "flex", gap: 5, flexWrap: "wrap", margin: "4px 0" }}>{vals.map((v, k) => box(v, colorOf ? colorOf(v, k) : null, k))}</div>
+  const row = (items, sel) => (
+    <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", margin: "6px 0" }}>{items.map((v, k) => sq(v, k, sel ? sel(v, k) : null, sel && sel(v, k) ? 3 : 2))}</div>
+  );
+  const stage = (num, title, body) => (
+    <div style={{ marginTop: 12 }}>
+      <div style={{ fontWeight: 800, fontSize: 14 }}><span style={{ color: CL.piv }}>{num}</span> {title}</div>
+      {body}
+    </div>
+  );
+  const frame = (children, key) => (
+    <div key={key} style={{ border: `2px solid ${CL.grn}`, borderRadius: 12, padding: 8, margin: "6px 0", display: "inline-block", maxWidth: "100%" }}>{children}</div>
   );
   return (
     <section style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
       <b style={{ fontSize: 15 }}>Eksempel: median av medianer på 15 tall</b>
-      <div className="small muted" style={{ marginTop: 4 }}>Input A = ⟨9, 1, 7, 3, 5, 12, 4, 8, 2, 10, 6, 14, 11, 13, 15⟩. Vi deler tabellen i tre grupper på 5 tall, og sorterer hver gruppe bare for å finne medianen, altså det midterste tallet.</div>
-      <div className="small" style={{ marginTop: 8 }}><b>1. Medianen i hver gruppe.</b> Den midterste av de sorterte fem er median.</div>
-      {groups.map((g, gi) => (
-        <div key={gi}>
-          <div className="small muted">Gruppe {gi + 1}: {g.join(", ")}. Sortert: {sortN(g).join(", ")}. Median = {meds[gi]}.</div>
-          {rowOf(sortN(g), v => v === meds[gi] ? CL.piv : null)}
-        </div>
-      ))}
-      <div className="small" style={{ marginTop: 8 }}><b>2. Medianen av medianene.</b> Medianene er {meds.join(", ")}. Sortert: {sortN(meds).join(", ")}. Midten er {pivot}, så pivot = {pivot}.</div>
-      <div className="small" style={{ marginTop: 8 }}><b>3. Partisjonering rundt pivot = {pivot}.</b> Tallene mindre enn {pivot} står til venstre, og de større til høyre.</div>
-      <div className="small muted">Mindre enn {pivot}: {lo.length} tall, {lo.join(", ")}.</div>
-      <div className="small muted">Større enn {pivot}: {hi.length} tall, {hi.join(", ")}.</div>
-      <div className="small" style={{ marginTop: 8 }}><b>4. Rang til pivot.</b> Det er {lo.length} tall mindre enn {pivot}, så pivot er det {lo.length + 1}-te minste. Er i = {lo.length + 1}, er svaret {pivot}. Er i mindre, går vi til venstre. Er i større, går vi til høyre.</div>
+      <div className="small muted" style={{ marginTop: 4 }}>A = ⟨9, 1, 7, 3, 5, 12, 4, 8, 2, 10, 6, 14, 11, 13, 15⟩. Grønn ramme = en gruppe på 5 tall. Oransje = median og pivot.</div>
+      {stage("1", "Gruppering: del A i grupper på 5", <div>
+        {groups.map((g, gi) => frame(row(g), gi))}
+      </div>)}
+      {stage("2", "Median i hver gruppe: midterste av de sorterte fem", <div>
+        {groups.map((g, gi) => frame(row(sortN(g), v => v === meds[gi] ? CL.piv : null), "s" + gi))}
+        <div className="small muted">Medianene er {meds.join(", ")}.</div>
+      </div>)}
+      {stage("3", "Median av medianene gir pivot", <div>
+        {row(meds, v => v === pivot ? CL.piv : null)}
+        <div className="small">Sortert: {sortN(meds).join(", ")}. Midten er {pivot}, så pivot = {pivot}.</div>
+      </div>)}
+      {stage("4", `Partisjonering rundt pivot ${pivot}`, <div>
+        {row([...lo, pivot, ...hi], v => v === pivot ? CL.piv : null)}
+        <div className="small muted">Mindre enn {pivot}: {lo.length} tall, til venstre. Større enn {pivot}: {hi.length} tall, til høyre.</div>
+        <div className="small" style={{ marginTop: 4 }}>Pivot er det {lo.length + 1}-te minste. Er i = {lo.length + 1}, er svaret {pivot}. Er i mindre, går vi til venstre. Er i større, går vi til høyre.</div>
+      </div>)}
     </section>
   );
 }
 
-
-// Stabil sortering med tre elementer. To elementer har samme nøkkel x = 3, og de står i ulik rekkefølge i de to utgavene.
-export function StabilFig() {
-  const box = (t, k, c, bg) => (
-    <div key={k} style={{ minWidth: 74, padding: "5px 8px", borderRadius: 8, border: `2px solid ${c}`, background: bg, textAlign: "center", fontWeight: 700 }}>{t}</div>
-  );
-  const row = (label, items, note) => (
-    <div style={{ margin: "8px 0" }}>
-      <div className="small muted">{label}</div>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "4px 0" }}>{items.map((it, k) => box(it.t, k, it.c, it.bg))}</div>
-      {note && <div className="small">{note}</div>}
-    </div>
-  );
-  const a = { t: "(3, 4)", c: "#2563eb", bg: "#dbeafe" };
-  const b = { t: "(3, 2)", c: "#ea580c", bg: "#ffedd5" };
-  const c = { t: "(1, 5)", c: "#64748b", bg: "var(--surface)" };
-  return (
-    <section style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <b style={{ fontSize: 15 }}>Eksempel: stabil og ustabil sortering på x</b>
-      {row("Input (sortert på x, bare x-verdien skal sorteres)", [a, b, c], "Begge (3, 4) og (3, 2) har x = 3. Blå står først, orange står etter.")}
-      {row("Stabil sortering: like x-verdier beholder rekkefølgen", [c, a, b], "Blå står fortsatt før orange, akkurat som i input. Det er stabilt.")}
-      {row("Ustabil sortering: like x-verdier kan bytte plass", [c, b, a], "Orange står nå før blå. Det er riktig sortert på x, men ikke stabilt.")}
-    </section>
-  );
-}
-
-// Select i pseudokode, slik lysarkene viser den (s. 88–110), og Partition-Around (s. 86).
 export const SELECT_LINES = [
   "while (r − p + 1) mod 5 ≠ 0",
   "  for j = p + 1 to r",
@@ -208,9 +195,7 @@ export const LECTURE4 = {
             <div className="small muted">{rt("Partition-Around(A, p, r, x) er PARTITION med en gitt pivot x: x flyttes bakerst, og så partisjoneres som vanlig. CLRS utelater pseudokoden, fordi den ligner på PARTITION.")}</div>
             <div className="small muted">{rt("Læreboka bruker den øvre medianen av gruppemedianene her, ikke den nedre. Det er ikke viktig for resultatet, bare for hvilket tall som blir pivot.")}</div>
             <div className="rule"><b>De k største:</b> {rt("det $k$-te største er det $(n - k + 1)$-te minste. Da finner Select det, og de andre tallene ligger på riktig side.")}</div>
-            <Eks tittel={"Eksempel: median av medianer på 15 tall"}>
             <SelectFig />
-            </Eks>
             <div className="rule"><b>Hvorfor er pivoten god?</b> Halvparten av gruppemedianene er større enn x, og i hver av dem er minst 3 tall større enn x. Det gir minst 3n/10 tall større enn x. Tilsvarende er minst 3n/10 tall mindre enn x. Hver side har derfor høyst 7n/10 tall.</div>
             <p>Rekurrensen blir T(n) ≤ T(n/5) + T(7n/10) + O(n): T(n/5) for å finne medianen av medianene, T(7n/10) for den siden vi går videre i, og O(n) for å dele opp i grupper og partisjonere. Den gir O(n) i verste tilfelle.</p>
             <div className="rule"><b>Pensum (D7):</b> Select kan også brukes til å finne de k minste elementene i O(n). Finn det k-te minste, og partisjoner rundt det. Alle tall mindre enn det er de k minste.</div>
