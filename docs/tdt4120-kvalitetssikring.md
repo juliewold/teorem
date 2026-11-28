@@ -48,6 +48,9 @@ Insertion-Sort i forelesning 1 er kvalitetsstandarden. Nye og rettede simulering
 7. **Pseudokoden følger figuren.** Aktiv linje markeres i pseudokodepanelet, og forklaringen står i den gule boksen. Navnene er de samme som i figuren.
 8. **Få steg, uten gjentakelser.** Ett steg per linje i pseudokoden, og ett steg per flytt. Lang forklaring gis første gang. Senere runder skal bare si det nye.
 9. **Kompakt layout.** Figuren skal passe uten sidestilling på 375 px. Legenden står over figuren, med samme former som i figuren.
+10. **Vertikal utvikling (generelt krav).** Figuren viser det opprinnelige arrayet øverst, og utviklingen nedover med nye rader. Tidligere rader blir stående, slik at sorteringen kan følges og tegnes på papir, som på eksamen. En ny rad lages når arrayet endres (for eksempel når key løftes ut, et tall flyttes, eller key settes inn). Tilordninger til variabler som `i` og `j` gir ingen ny rad. De markeres på den aktive raden. Det ferdige arrayet vises nederst.
+11. **Ikke fjern det som fungerer.** Når en rettelse gjelder farger eller markeringer, endres bare det som er påpekt. Hele måten algoritmen visualiseres på beholdes.
+12. **Ingen unødvendig bevegelse.** Gul forklaringsboks og knapper har fast plass. Innholdet skal ikke hoppe opp og ned mellom stegene. Den aktive raden ligger nederst i figuren, og figuren ruller dit.
 
 ## Eksamen og øving
 
@@ -208,6 +211,7 @@ Eksamenskort 2022–2026 og alle Øving 1-kort er kontrollert mot løsningsforsl
   - Den gule boksen bruker de samme rollene og fargene som figuren. Konstanten 1 i `i − 1` er nøytral.
   - Alle 26 steg for `[3, 1, 4, 2]` er gått gjennom i nettleseren. Farger, rammer, variabelverdier, forklaringer og aktiv pseudokodelinje er kontrollert steg for steg.
   - Gjentakelse: lang forklaring om den tomme ruten gis bare første gang. Pseudokoden vises én gang på siden. Duplisert kodeblokk i «Slik finner du kjøretiden» er fjernet.
+- **Runde 4 (2026-11-28, vertikal visualisering gjenopprettet):** Runde 3 hadde bare én rad, og det fjernet utviklingen nedover. Figuren er nå vertikal igjen, slik den var før runde 3. Det opprinnelige arrayet står øverst, og en ny rad kommer for hver endring i arrayet. Alle 26 steg er gått gjennom i nettleseren. Fargene, de stiplede indeksrammene, den grønne gruppen, pilene og den gule boksen er beholdt.
 - Temaet «Induksjon og invarianter»: bruker slidenes begreper Initialisering, Vedlikehold, Terminering, og `A[1 : i−1]`-notasjonen. Sterk induksjon er med (lysark 78–80). Lysarkene er pensum, jf. pensumheftet, så den tidligere noten om at den er fjernet («ikke pensum») var feil.
 - Algoritmebanken, Insertion-Sort: korrekthetsbeviset brukte `A[1..j−1]` og `j = n + 1`. Det er rettet til `A[1 : i−1]` og `i = n + 1`. «Stabil» er fjernet fra egenskapene, fordi stabilitet er forelesning 4.
 - Ford-Fulkerson i motivasjonseksemplet er merket som «vi lærer den i forelesning 12».
