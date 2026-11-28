@@ -616,6 +616,41 @@ Tidligere eksamenssett er ikke gjennomgått samlet ennå. Det gjøres etter fore
 - Figurene i tellesortering (segmenter for B, lysarkene 116–126) er ikke tegnet som egne figurer. Pseudokoden og tabellene dekker stoffet.
 - Lint gir 4 advarsler som ikke er nye.
 
+## Status: forelesning 4, runde 2026-11-28 (simuleringer og visuell kontroll)
+
+Stoppet etter forelesning 4 for godkjenning. Forelesningen er **ikke** erklært ferdig: visuell kontroll av alle steg, mobil- og nettbrettkontroll og algoritmebanken er ikke fullført (se åpne punkter).
+
+**Visualiseringer undersøkt i nettleseren (2026-11-28):**
+- *VisuAlgo, Sorting* (visualgo.net/en/sorting, Counting Sort og Radix Sort): Counting Sort teller forekomster, og utdata skrives ut etter tellingen. Slidene sier at denne versjonen ikke er stabil. Brukt som inspirasjon for tellerarrayen C, ikke for stabilitetsdelen. Radix Sort vises der som rad per siffer.
+- *UCR CS 10C, Sorting Algorithms Visualization* (cs.ucr.edu/~tyf/10c/08.sorting/sorting-viz.html, Bucket Sort og Radix Sort): Bucket Sort fordeler, sorterer hver bøtte og setter sammen. Brukt for bøttene som synlige plasser og for at bøttene sorteres hver for seg.
+- *bkmashiro visual-cs, Radix Sort* (bkmashiro.github.io/visual-cs/visualizations/radix-sort): bøtter 0–9 per runde og et tellerfelt for runden. Brukt for bøtteplassene under hver rad.
+- *Søk etter median av medianer*: Princeton (Sedgewick/Wayne, selection-4up.pdf) og MIT 18.310 viser gruppering på 5, median i hver gruppe og median av medianene. Brukt for Select-figuren. Ingen animert visualisering ble funnet.
+
+**Endringer i denne runden:**
+- *Radix-Sort (tema 5):* bygd om. Hver runde får sin egen rad under den forrige, så alle tidligere runder er synlige nedover (regel 15). Bøttene 0–9 ligger mellom radene. Elementer i samme bøtte står side om side. Siffer-merkelappene under radene er fjernet, fordi de overlappet bøttetallene. Pseudokode-linje 2 hadde en stjerne (`sort* A[1 : n]`) som ikke står på lysarkene. Stjernen er fjernet, og kravet om stabil sortering står i forklaringen. Pseudokoden er nå identisk med lysark 209.
+- *Counting-Sort (tema 4):* C-raden og B-raden er flyttet fra hverandre, slik at `C[i]`-merkelappene ikke kolliderer med B-indeksene. Dobbel indeks på C er fjernet, fordi `C[i]` allerede sier indeksen. De tomme B-plassene er merket `B[i]`, så A, B og C står tydelig. Figuren er høyere, fordi det er plass i venstre kolonne.
+- *Bucket-Sort (tema 6):* bøtteberegningen viser nå multiplikasjonen: `5 · 0.78 = 3.90`, og `⌊3.90⌋ = 3`. Det er regnestykket som står på slidene for bøtteindeks.
+- *Randomized-Select (tema 2):* steget «bytt A[5] og A[5]» vises ikke lenger, når den tilfeldige pivoten allerede står bakerst. Det var et tomt mikrosteg.
+- *Select (tema 3):* figuren er bygd om til fire steg: gruppering på 5 (grønn ramme), median i hver gruppe (oransje), median av medianene gir pivot, og partisjonering rundt pivot. Den lå tidligere i en sammenfoldet boks, og er nå synlig direkte.
+
+**Kontroll:**
+- Alle steg i Counting-Sort (42), Radix-Sort (19), Bucket-Sort (17) og Randomized-Select (28) er gått gjennom i nettleseren med bannertekst per steg. Ingen `undefined`, `NaN` eller rå markører.
+- Riktig resultat er kontrollert for hver simulering. Counting: C = 2, 3, 5, 6 og B = 0, 0, 1, 2, 2, 3. Radix: 457, 839, 329, 657 → 457, 657, 839, 329 → 329, 839, 457, 657 → 329, 457, 657, 839. Bucket: bøttene 3, 0, 1, 1, 3 gir 0.17, 0.26, 0.39, 0.72, 0.78. Randomized-Select: 5 er det 4-te minste i ⟨7, 2, 9, 4, 1, 8, 5⟩.
+- Visuell kontroll i skjermbilder (desktop): Counting-Sort steg 24 (etter layoutrettelse), Radix-Sort steg 10 og 19, Select-figuren i sin helhet. Ikke alle steg er tatt som skjermbilde (regel 25).
+- Radix-Sort på desktop: hele illustrasjonen, pseudokoden, variabelpanelet og knappene er synlige, uten intern scrolling (høyde 430 px, som passer i venstre kolonne).
+- Sideoverløp: ingen på 375 px i temaene 4–6 (målt). Simuleringenes figurbokser har minimumsbredde 560 px, så de scroller sideveis inne i figuren på telefon.
+- Lint: 0 advarsler i `forelesning-04/` og `algoritmebank/`. Tester: 100 bestått.
+
+**Algoritmebanken (forelesning 4):** Counting-Sort, Radix-Sort, Bucket-Sort og Randomized-Select og Select bruker de samme simuleringene og pseudokodene som temasidene. Kjøretidene og egenskapene er kontrollert mot pensum (D1–D7). Ingen egen kopi av pseudokoden.
+
+**Åpne punkter (ikke gjort):**
+1. Visuell kontroll av alle steg med skjermbilder. Her er bare tekst-kontroll av alle steg og skjermbilder av utvalgte steg.
+2. Nettbrett (768 px) og telefon (375 px): figurene er ikke kontrollert visuelt. Minimumsbredden 560 px gir sideveis scrolling inne i figuren på telefon (samme problem som Quicksort i forelesning 3).
+3. Select har ingen simulering. Lysarkene sier at Select ikke er simulert (s. 100), så figuren er statisk. Julie kan velge om den skal få en simulering.
+4. Bucket-Sort: sorteringen inne i bøttene vises som ett steg med resultatet. Insertion-Sort inne i bøttene er ikke vist steg for steg.
+5. Pedagogisk gjennomgang av temasidene 1, 2 og 4–6 (begrepsrekkefølge, tekstmengde) er ikke gjort.
+6. Lysarkenes eksempler (`⟨4, 6, 8, 3, 2, 5, 7, 1⟩` og `⟨2, 5, 3, 0, 2, 3, 0, 3⟩`) er ikke brukt. Eksemplene i simuleringene er uendret.
+
 ## Status: forelesning 5 (heapsort og trær)
 
 Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_kort` (227 sider; sidetall i tekst er trykte sidetall),
