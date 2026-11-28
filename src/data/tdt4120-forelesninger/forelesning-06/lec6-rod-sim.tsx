@@ -4,8 +4,8 @@ import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
 import { DpTable, CallTree, RodBar, DPC, colorSteps } from "./lec6-dp-figurer";
 
 // Lokal palett for forelesning 6: pseudokodefarger følger variabelpanelet og tabellene.
-export const RC_PAL = { n: "v-n", q: "v-q", p: "v-p", i: "v-i" };
-export const MEMO_PAL = { n: "v-n", r: "v-r" };
+export const RC_PAL = { n: "v-n", q: "v-q", "q′": "v-q", p: "v-p", i: "v-i" };
+export const MEMO_PAL = { n: "v-n", i: "v-i", r: "v-r", q: "v-q", "q′": "v-q", p: "v-p" };
 export const BU_PAL = { i: "v-i", j: "v-j", n: "v-n", q: "v-q", r: "v-r", p: "v-p" };
 export const PRINT_PAL = { n: "v-n", r: "v-r", s: "v-d" };
 const R_TXT = "#16a34a", S_TXT = "#d97706", RT_TXT = "#16a34a";
@@ -68,16 +68,17 @@ export const RC_OPTIONS = [
 
 // ---------- Rekursjonstre ----------
 // Bygger treet for CUT-ROD(N) i preorden. Barn i rekkefølgen i = 1…k, slik pseudokoden kaller dem.
+// bit = i er lengden på biten som kuttes av i foreldrekallet (linje 5).
 function buildTree(N) {
   const nodes = [];
-  const rec = (k, depth, parent) => {
+  const rec = (k, depth, parent, bit) => {
     const id = nodes.length;
-    nodes.push({ n: k, depth, parent, children: [], rep: false });
+    nodes.push({ n: k, depth, parent, bit, children: [], rep: false });
     if (parent !== null) nodes[parent].children.push(id);
-    for (let i = 1; i <= k; i++) rec(k - i, depth + 1, id);
+    for (let i = 1; i <= k; i++) rec(k - i, depth + 1, id, i);
     return id;
   };
-  rec(N, 0, null);
+  rec(N, 0, null, null);
   return nodes;
 }
 
@@ -93,23 +94,26 @@ function layoutTree(nodes) {
     return xs[id];
   };
   place(0);
-  const PX = 84, PADX = 40, PY = 74, PADY = 26;
+  const PX = 84, PADX = 40, PY = 70, PADY = 26;
   const maxDepth = Math.max(...nodes.map(nd => nd.depth));
   const pos = nodes.map((nd, id) => ({ x: PADX + xs[id] * PX, y: PADY + nd.depth * PY }));
   return { pos, width: PADX * 2 + Math.max(0, leaf - 1) * PX, height: PADY * 2 + maxDepth * PY };
 }
 
-// Bygger figuren for ett steg. vis: noder som er synlige. st: id -> { active, rep, hit, val, valLabel, tag, tagCol }.
+// Bygger figuren for ett steg. vis: synlige noder. st: id -> { active, rep, hit, val, valLabel }.
+// Tallet i noden (n) har alltid variabelfargen. Aktiv node markeres med en ytre ring, ikke med ny tallfarge.
 function treeFrame(nodes, pos, vis, st) {
   const nodesOut = [], edges = [];
   nodes.forEach((nd, id) => {
     if (!vis.has(id)) { nodesOut.push({ show: false }); return; }
     const s = st[id] || {};
+    // Kant og bakgrunn viser type kall (gjentatt, oppslag). Aktiv node får en ytre lilla ring i tillegg.
     let style = {};
-    if (s.active) style = { border: "3px solid " + DPC.act, background: DPC.actBg, color: DPC.act };
-    else if (s.hit) style = { border: "3px solid " + DPC.win, background: DPC.winBg, color: DPC.win };
-    else if (s.rep) style = { border: "3px solid " + DPC.read, background: DPC.readBg, color: DPC.read };
-    nodesOut.push({ show: true, x: pos[id].x, y: pos[id].y, n: nd.n, style, val: s.val, valLabel: s.valLabel, tag: s.tag, tagCol: s.tagCol, valCol: s.valCol });
+    if (s.hit) style = { border: "3px solid " + DPC.win, background: DPC.winBg };
+    else if (s.rep) style = { border: "3px solid " + DPC.read, background: DPC.readBg };
+    else if (s.active) style = { border: "3px solid " + DPC.act, background: DPC.actBg };
+    if (s.active) style.boxShadow = "0 0 0 4px " + DPC.act;
+    nodesOut.push({ show: true, x: pos[id].x, y: pos[id].y, n: nd.n, style, valLabel: s.valLabel });
     if (nd.parent !== null && vis.has(nd.parent)) {
       const pp = pos[nd.parent];
       edges.push({ x1: pp.x, y1: pp.y + 20, x2: pos[id].x, y2: pos[id].y - 20, on: true, col: s.hit ? DPC.win : "var(--muted)" });
@@ -124,73 +128,91 @@ function setActive(st, id) {
   st[id] = Object.assign({}, st[id] || {}, { active: true });
 }
 
-// 1. Alle kall i rekursjonstreet. Gjentatte delproblemer får stiplet oransje ramme og merkelapp.
+// 1. Alle kall i rekursjonstreet, med ett steg per kall, per barn som returnerer og per retur.
 function recSteps() {
   const nodes = buildTree(RC_N);
   const { pos, width, height } = layoutTree(nodes);
-  // Gjentatte delproblemer: et kall med samme n som et tidligere kall i preordenen.
   const seen = {};
   const events = [];
-  const mark = id => {
+  // Preorden: et kall som har samme n som et tidligere kall, er gjentatt.
+  const walk = id => {
     const nd = nodes[id];
     nd.rep = seen[nd.n] === true;
     seen[nd.n] = true;
     events.push({ t: "enter", id });
-    for (const c of nd.children) mark(c);
-    if (nd.n > 0) events.push({ t: "exit", id });
+    if (nd.n === 0) return;
+    for (const c of nd.children) {
+      walk(c);
+      events.push({ t: "cand", id, child: c });
+    }
+    events.push({ t: "exit", id });
   };
-  mark(0);
+  walk(0);
   const out = [];
   const vis = new Set();
   const st = {};
-  const valOf = {};
+  const val = {};       // returnert q for fullførte kall
+  const run = {};       // løpende q i et kall
+  const bestI = {};     // første bit som ga løpende q
   let calls = 0;
-  const frame = (o) => {
+  const frame = o => {
     const { nodesOut, edges } = treeFrame(nodes, pos, vis, st);
+    const repeats = nodes.filter((nd, id) => vis.has(id) && nd.rep).length;
     const distinct = new Set([...vis].map(id => nodes[id].n)).size;
-    out.push({ line: o.line, cond: o.cond || "", banner: o.banner, what: o.what, vars: o.vars, counters: [["Kall", calls], ["Ulike delproblemer", distinct]], tree: { nodesOut, edges, width, height } });
+    out.push({ line: o.line, cond: o.cond || "", banner: o.banner, what: o.what, vars: o.vars || [], counters: [["Kall", calls], ["Gjentatte kall", repeats], ["Ulike delproblemer", distinct]], tree: { nodesOut, edges, width, height } });
   };
-  // Roten vises fra start, men er ikke aktiv før det første kallet.
-  vis.add(0);
-  frame({ line: null, banner: "Cut-Rod(4): hvert kall er én node, og tallet er n", what: "Et kall med n prøver alle første biter 1 … n. For hver bit kaller det seg selv på n − i. Vi går fra venstre mot høyre.", vars: [["n", RC_N, "v-n", "n"]] });
-  vis.delete(0);
+  frame({ line: null, banner: "Cut-Rod(4): hver node er ett kall", what: "Tallet i noden er n, lengden på staven kallet skal kutte. Vi går fra venstre mot høyre, og starter med det første kallet.", vars: [["n", RC_N, "v-n", "n"]] });
   for (const ev of events) {
     const nd = nodes[ev.id];
     if (ev.t === "enter") {
       vis.add(ev.id); calls++;
       setActive(st, ev.id);
-      if (nd.n === 0) {
-        valOf[ev.id] = 0;
-        st[ev.id].val = 0; st[ev.id].valLabel = "= 0";
-        frame({ line: ["1", "2"], cond: "n == 0? Ja", banner: "Cut-Rod(0) = 0: grunntilfelle", what: "Ingen stav igjen, så vi returnerer 0.", vars: [["n", 0, "v-n", "n"]] });
-        st[ev.id].active = false;
+      const rep = nd.rep ? " Samme n er regnet ut før. Uten lagring regnes det ut på nytt." : "";
+      if (nd.parent === null) {
+        frame({ line: ["1", "3", "4"], banner: "Kall 1: Cut-Rod(n = 4)", what: "Dette er kallet vi starter med. Linje 1 sjekker n = 0, og linje 3 setter q = −∞. Linje 4 prøver så alle første biter i = 1 … 4.", vars: [["n", RC_N, "v-n", "n"], ["q", "−∞", "v-q", "q"]] });
+      } else if (nd.n === 0) {
+        val[ev.id] = 0;
+        st[ev.id] = Object.assign({}, st[ev.id], { valLabel: "q = 0" });
+        frame({ line: ["1", "2"], banner: "Cut-Rod(n = 0) returnerer q = 0", what: `Linje 5 i Cut-Rod(n = ${nodes[nd.parent].n}) lager dette kallet med i = ${nd.bit}. Ingen stav er igjen, så linje 2 returnerer 0.`, vars: [["n", 0, "v-n", "n"], ["q", 0, "v-q", "q"]] });
+        st[ev.id] = Object.assign({}, st[ev.id], { active: false });
       } else {
-        frame({ line: ["1", "3", "4", "5"], cond: "n == 0? Nei", banner: `Cut-Rod(${nd.n}) kalles`, what: nd.rep ? `Vi har regnet ut Cut-Rod(${nd.n}) før. Uten lagring gjør vi det om igjen.` : `Vi prøver første biter 1 … ${nd.n}. Hver gir et nytt kall med ${nd.n} − i.`, vars: [["n", nd.n, "v-n", "n"], ["q", "−∞", "v-q", "q"]] });
+        frame({ line: ["1", "3", "4", "5"], banner: `Kall: Cut-Rod(n = ${nd.n})`, what: `Linje 5 i Cut-Rod(n = ${nodes[nd.parent].n}) lager dette kallet med i = ${nd.bit}, så n = ${nodes[nd.parent].n} − ${nd.bit} = ${nd.n}. Kallet prøver selv alle biter 1 … ${nd.n}.` + rep, vars: [["n", nd.n, "v-n", "n"], ["i", nd.bit, "v-i", "i"], ["q", "−∞", "v-q", "q"]] });
       }
-    } else {
-      // Exit: alle barn er ferdige. Vi finner maksimum over alle første biter.
+    } else if (ev.t === "cand") {
+      const parent = nodes[ev.id], child = nodes[ev.child];
       setActive(st, ev.id);
-      const vals = nd.children.map((c, k) => P[k + 1] + valOf[c]);
-      const q = Math.max(...vals);
-      const bi = vals.indexOf(q) + 1;
-      valOf[ev.id] = q;
-      st[ev.id].val = q; st[ev.id].valLabel = "= " + q;
-      const parts = nd.children.map((c, k) => `${P[k + 1]} + ${valOf[c]} = ${vals[k]}`).join(", ");
-      frame({ line: ["6", "7"], cond: "", banner: `Cut-Rod(${nd.n}): q = max(p[i] + Cut-Rod(n − i)) = ${q}`, what: `${parts}. Størst er ${q}, med første bit ${bi}.`, vars: [["n", nd.n, "v-n", "n"], ["q", q, "v-q", "q"]] });
-      st[ev.id].active = false;
+      const bit = child.bit, v = val[ev.child];
+      const cand = P[bit] + v;
+      const prev = run[ev.id];
+      const better = prev === undefined || cand > prev;
+      const next = better ? cand : prev;
+      run[ev.id] = next;
+      if (better) bestI[ev.id] = bit;
+      st[ev.id] = Object.assign({}, st[ev.id], { valLabel: "q = " + next });
+      frame({ line: ["5", "6"], banner: `i = ${bit}: q′ = p[${bit}] + Cut-Rod(n = ${child.n}) = ${P[bit]} + ${v} = ${cand}`, what: `q = max{q, q′} = max{${prev === undefined ? "−∞" : prev}, ${cand}} = ${next}. ` + (better ? "Ny beste pris for dette kallet." : "Ikke bedre, så q beholdes."), vars: [["n", parent.n, "v-n", "n"], ["i", bit, "v-i", "i"], ["q", next, "v-q", "q"], ["q′", cand, "v-q", "q"]] });
+      st[ev.id] = Object.assign({}, st[ev.id], { active: false });
+    } else {
+      // Exit: alle biter er prøvd. q returneres til kallet over.
+      setActive(st, ev.id);
+      const q = run[ev.id];
+      val[ev.id] = q;
+      st[ev.id] = Object.assign({}, st[ev.id], { valLabel: "q = " + q });
+      const root = ev.id === 0;
+      frame({ line: ["7"], banner: `Cut-Rod(n = ${nd.n}) returnerer q = ${q}`, what: `Alle biter er prøvd. Beste pris er ${q}, med første bit i = ${bestI[ev.id]}. ` + (root ? "Dette er svaret for hele staven." : "Verdien sendes opp til kallet som laget dette kallet, der den brukes i q′."), vars: [["n", nd.n, "v-n", "n"], ["q", q, "v-q", "q"]] });
+      st[ev.id] = Object.assign({}, st[ev.id], { active: false });
     }
   }
   Object.keys(st).forEach(k => { if (st[k]) st[k] = Object.assign({}, st[k], { active: false }); });
-  frame({ line: "7", banner: `Ferdig: Cut-Rod(4) = ${valOf[0]}`, what: `Treet har ${calls} kall, men bare 5 ulike delproblemer (n = 0 … 4). Det er derfor vi kan spare arbeid.`, vars: [["n", RC_N, "v-n", "n"], ["q", valOf[0], "v-q", "q"]] });
+  frame({ line: ["7"], banner: `Ferdig: Cut-Rod(4) = ${val[0]}`, what: `Treet har ${calls} kall, men bare 5 ulike delproblemer (n = 0 … 4). Derfor kan vi spare arbeid ved å lagre svarene.`, vars: [["n", RC_N, "v-n", "n"], ["q", val[0], "v-q", "q"]] });
   return out;
 }
-const REC_STEPS = colorSteps(recSteps(), { n: "vn", q: "vq", p: "vp" });
+const REC_STEPS = colorSteps(recSteps(), { n: "vn", i: "vi", q: "vq", "q′": "vq", p: "vp" });
 
 export function SimRodRecursion() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Cut-Rod(4): 16 kall, med gjentatte delproblemer" steps={REC_STEPS} codeLines={RC_CODE} pseudoPal={RC_PAL}
-      intro={"Hvert kall prøver alle første biter og kaller seg selv på resten. Oransje kall er gjentatte delproblemer, og de regnes ut på nytt. Verdien står til høyre for hver node."}
-      varNotes={[["n", "lengden på staven i kallet"], ["q", "beste pris så langt i kallet"], ["p[i]", "prisen for en bit av lengde i: 1, 5, 8, 9"]]}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight bannerBelow title="Cut-Rod(4): rekursjonstreet" steps={REC_STEPS} codeLines={RC_CODE} pseudoPal={RC_PAL}
+      intro={"Hver node er ett kall til CUT-ROD. Tallet i noden er n, lengden på staven kallet skal kutte. Tallet til høyre er q, den beste prisen kallet finner. Et kall prøver alle første biter i = 1 … n og kaller seg selv på resten n − i (linje 5). Oransje node: samme n er regnet ut før."}
+      varNotes={[["n", "lengden på staven i kallet (tallet i noden)"], ["i", "lengden på første bit (linje 4)"], ["q", "beste pris så langt i kallet (linje 3 og 6)"], ["q′", "pris for bit i pluss beste pris for resten (linje 5)"], ["p[i]", "prisen for en bit av lengde i: 1, 5, 8, 9"]]}
       render={st => <CallTree nodes={st.tree.nodesOut} edges={st.tree.edges} width={st.tree.width} height={st.tree.height} />} />
   );
 }
@@ -201,87 +223,100 @@ function memoSteps() {
   const events = [];
   const cache = {};
   const val = {};
-  // Bygger treet i samme rekkefølge som kallene skjer. Cachen oppdateres når et kall er ferdig.
-  const walk = (k, depth, parent) => {
+  const run = {};
+  // Preorden. Cachen oppdateres når et kall er ferdig, slik at senere søsken kan slå opp.
+  const walk = (k, depth, parent, bit) => {
     const id = nodes.length;
-    nodes.push({ n: k, depth, parent, children: [], kind: "" });
+    nodes.push({ n: k, depth, parent, bit, children: [], kind: "" });
     if (parent !== null) nodes[parent].children.push(id);
     events.push({ t: "enter", id });
-    if (k === 0) { nodes[id].kind = "base"; val[id] = 0; return { id, v: 0 }; }
-    if (cache[k] !== undefined) {
-      nodes[id].kind = "hit"; val[id] = cache[k];
-      events.push({ t: "hit", id });
-      return { id, v: cache[k] };
-    }
+    if (k === 0) { nodes[id].kind = "base"; val[id] = 0; events.push({ t: "leaf", id }); return id; }
+    if (cache[k] !== undefined) { nodes[id].kind = "hit"; val[id] = cache[k]; events.push({ t: "hit", id }); return id; }
     nodes[id].kind = "miss";
     let q = -Infinity;
-    const terms = [];
     for (let i = 1; i <= k; i++) {
-      const c = walk(k - i, depth + 1, id);
-      terms.push([i, c.v]);
-      q = Math.max(q, P[i] + c.v);
+      const c = walk(k - i, depth + 1, id, i);
+      events.push({ t: "cand", id, child: c });
+      q = Math.max(q, P[i] + val[c]);
     }
-    cache[k] = q;
     val[id] = q;
-    events.push({ t: "exit", id, terms, q });
-    return { id, v: q };
+    cache[k] = q;
+    events.push({ t: "exit", id });
+    return id;
   };
-  walk(RC_N, 0, null);
+  walk(RC_N, 0, null, null);
   const { pos, width, height } = layoutTree(nodes);
   const out = [];
   const vis = new Set();
   const st = {};
-  const tbl = {};     // j -> verdi lagret i cachen (kun j = 1…4)
+  const tbl = {};
   let computed = 0, lookups = 0;
-  const frame = (o) => {
+  const frame = o => {
     const { nodesOut, edges } = treeFrame(nodes, pos, vis, st);
     const cells = [];
-    for (let j = 1; j <= RC_N; j++) if (tbl[j] !== undefined) cells.push({ r: 0, c: j - 1, v: tbl[j], st: "done", tc: RT_TXT });
-    if (o.act !== undefined) cells.push({ r: 0, c: o.act - 1, v: tbl[o.act], st: "act" });
+    for (let j = 1; j <= RC_N; j++) if (tbl[j] !== undefined) cells.push({ r: 0, c: j - 1, v: tbl[j], st: "done", tc: "#16a34a" });
+    if (o.act !== undefined) cells.push({ r: 0, c: o.act - 1, v: tbl[o.act], st: "act", tc: "#16a34a" });
     out.push({
-      line: o.line, cond: o.cond || "", banner: o.banner, what: o.what, vars: o.vars,
+      line: o.line, cond: o.cond || "", banner: o.banner, what: o.what, vars: o.vars || [],
       counters: [["Utregninger", computed], ["Oppslag i cachen", lookups]],
       tree: { nodesOut, edges, width, height }, cells, hi: o.act !== undefined ? { r: 0, c: o.act - 1 } : undefined
     });
   };
-  frame({ line: null, banner: "Cut-Rod(4) med cache: et delproblem som er gjort før, slås opp", what: "Tabellen r[1…4] under treet fylles etter hvert som vi regner ut et delproblem.", vars: [["n", RC_N, "v-n", "n"]] });
+  frame({ line: null, banner: "Cut-Rod(4) med cache", what: "Første gang et n kommer, regner vi det ut og lagrer r[n] under treet. Neste gang det kommer, slår vi opp i stedet (grønn node).", vars: [["n", RC_N, "v-n", "n"]] });
   for (const ev of events) {
     const nd = nodes[ev.id];
     if (ev.t === "enter") {
       vis.add(ev.id);
       setActive(st, ev.id);
-      if (nd.kind === "base") {
-        st[ev.id] = { active: false, val: 0, valLabel: "= 0" };
-        frame({ line: null, banner: "Cut-Rod(0): grunntilfelle", what: "Ingen stav igjen. Vi returnerer 0, og det trenger ikke lagres.", vars: [["n", 0, "v-n", "n"]] });
+      if (nd.parent === null) {
+        frame({ line: ["1", "2"], banner: "Kall 1: Cut-Rod(n = 4)", what: "Er n = 4 i cachen? Nei. Da regner vi det ut. Kallene under er nye delproblemer.", vars: [["n", RC_N, "v-n", "n"]] });
+      } else if (nd.kind === "base") {
+        st[ev.id] = { active: false, valLabel: "q = 0" };
+        frame({ line: null, banner: "Cut-Rod(n = 0) returnerer q = 0", what: `Linje 5 i det forrige kallet lager dette kallet med i = ${nd.bit}. Grunntilfelle: ingen stav igjen, så svaret er 0. Dette trenger ikke lagres.`, vars: [["n", 0, "v-n", "n"]] });
+      } else if (nd.kind === "hit") {
+        // Treffet vises i hit-steget under, der svaret er «Ja». Her ville vi ellers vist «Nei» først.
       } else {
-        frame({ line: ["1", "2"], banner: `Cut-Rod(${nd.n}): sjekker cachen`, what: "Vi ser om svaret finnes fra før.", vars: [["n", nd.n, "v-n", "n"]] });
+        frame({ line: ["1", "2"], banner: `Kall: Cut-Rod(n = ${nd.n})`, what: `Er n = ${nd.n} i cachen? Nei. Da regner vi det ut, og kallene under er nye delproblemer.`, vars: [["n", nd.n, "v-n", "n"]] });
       }
     } else if (ev.t === "hit") {
       lookups++;
       setActive(st, ev.id);
-      st[ev.id] = { active: false, hit: true, val: val[ev.id], valLabel: "= " + val[ev.id], valCol: DPC.win };
-      frame({ line: ["1", "3"], cond: "i cache? Ja", banner: `Cut-Rod(${nd.n}) står i cachen: r[${nd.n}] = ${val[ev.id]}`, what: `Vi slår opp ${val[ev.id]} i stedet for å regne ut på nytt. Alt under dette kallet blir borte.`, vars: [["n", nd.n, "v-n", "n"], ["r[n]", val[ev.id], "v-r", "r"]] });
+      st[ev.id] = { active: false, hit: true, valLabel: "q = " + val[ev.id] };
+      frame({ line: ["1", "3"], cond: "i cache? Ja", banner: `Kall: Cut-Rod(n = ${nd.n}) returnerer q = ${val[ev.id]}`, what: `Er n = ${nd.n} i cachen? Ja, r[${nd.n}] = ${val[ev.id]}. Vi slår opp verdien i stedet for å regne den ut. Kallene under dette blir borte.`, vars: [["n", nd.n, "v-n", "n"], ["r[n]", val[ev.id], "v-r", "r"]] });
+    } else if (ev.t === "leaf") {
+      // grunntilfelle: vises i enter-steget
+    } else if (ev.t === "cand") {
+      const parent = nodes[ev.id], child = nodes[ev.child];
+      setActive(st, ev.id);
+      const bit = nodes[ev.child].bit, v = val[ev.child];
+      const cand = P[bit] + v;
+      const prev = run[ev.id];
+      const better = prev === undefined || cand > prev;
+      const next = better ? cand : prev;
+      run[ev.id] = next;
+      st[ev.id] = Object.assign({}, st[ev.id], { valLabel: "q = " + next });
+      frame({ line: null, banner: `i = ${bit}: q′ = p[${bit}] + Cut-Rod(n = ${child.n}) = ${P[bit]} + ${v} = ${cand}`, what: `q = max{q, q′} = max{${prev === undefined ? "−∞" : prev}, ${cand}} = ${next}. ` + (better ? "Ny beste pris for dette kallet." : "Ikke bedre, så q beholdes."), vars: [["n", parent.n, "v-n", "n"], ["i", bit, "v-i", "i"], ["q", next, "v-q", "q"], ["q′", cand, "v-q", "q"]] });
+      st[ev.id] = Object.assign({}, st[ev.id], { active: false });
     } else {
       computed++;
-      tbl[nd.n] = ev.q;
+      tbl[nd.n] = val[ev.id];
       setActive(st, ev.id);
-      st[ev.id] = { active: true, val: ev.q, valLabel: "= " + ev.q };
-      const parts = ev.terms.map(([i, v]) => `${P[i]} + ${v} = ${P[i] + v}`).join(", ");
-      frame({ line: ["2", "3"], cond: "i cache? Nei", banner: `Cut-Rod(${nd.n}) = ${ev.q}, lagres i cachen`, what: `${parts}. Største er ${ev.q}. Vi lagrer r[${nd.n}] = ${ev.q}.`, vars: [["n", nd.n, "v-n", "n"], ["r[n]", ev.q, "v-r", "r"]], act: nd.n });
-      st[ev.id].active = false;
+      st[ev.id] = { active: true, valLabel: "q = " + val[ev.id] };
+      frame({ line: ["2", "3"], banner: `Cut-Rod(n = ${nd.n}) returnerer q = ${val[ev.id]}`, what: `Alle biter er prøvd. Beste pris er ${val[ev.id]}. Lagres som r[${nd.n}] = ${val[ev.id]} (linje 2–3 i FUNC′), så neste kall med n = ${nd.n} kan slå det opp.`, vars: [["n", nd.n, "v-n", "n"], ["r[n]", val[ev.id], "v-r", "r"]], act: nd.n });
+      st[ev.id] = Object.assign({}, st[ev.id], { active: false });
     }
   }
   Object.keys(st).forEach(k => { if (st[k]) st[k] = Object.assign({}, st[k], { active: false }); });
   frame({ line: "3", banner: `Ferdig: Cut-Rod(4) = ${tbl[4]}`, what: `${computed} delproblemer regnes ut, og ${lookups} kall slås opp. Uten cache er det 16 kall.`, vars: [["n", RC_N, "v-n", "n"], ["r[n]", tbl[4], "v-r", "r"]] });
   return out;
 }
-const MEMO_STEPS = colorSteps(memoSteps(), { n: "vn", r: "vr", q: "vq" });
+const MEMO_STEPS = colorSteps(memoSteps(), { n: "vn", i: "vi", r: "vr", q: "vq", "q′": "vq", p: "vp" });
 
 export function SimRodMemo() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Memoisering: Cut-Rod(4) med cache" steps={MEMO_STEPS} codeLines={MEMO_CODE} pseudoPal={MEMO_PAL}
-      intro={"Første gang et delproblem kommer, regner vi det ut og lagrer svaret. Neste gang slår vi det opp. Grønne kall er oppslag, og de har ingen barn."}
-      varNotes={[["n", "lengden på staven i kallet"], ["r[n]", "lagret svar for lengde n"]]}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight bannerBelow title="Memoisering: Cut-Rod(4) med cache" steps={MEMO_STEPS} codeLines={MEMO_CODE} pseudoPal={MEMO_PAL}
+      intro={"Samme kall som i rekursjonstreet. Første gang et n kommer, regnes det ut og lagres i r[n]. Neste gang slår vi det opp, og den grønne noden har ingen barn. Kallene som regnes ut, er de samme som i forrige figur, men færre."}
+      varNotes={[["n", "lengden på staven i kallet (tallet i noden)"], ["i", "lengden på første bit (linje 5)"], ["q", "beste pris så langt i kallet"], ["q′", "pris for bit i pluss beste pris for resten"], ["r[n]", "lagret svar for lengde n"]]}
       render={st => <React.Fragment><CallTree nodes={st.tree.nodesOut} edges={st.tree.edges} width={st.tree.width} height={st.tree.height} /><DpTable rows={["r[j]"]} cols={["1", "2", "3", "4"]} cells={st.cells} hi={st.hi} top={36} labelW={70} pitch={56} /></React.Fragment>} />
   );
 }
@@ -346,9 +381,9 @@ export const BU_R = BU.r, BU_S = BU.s;
 
 export function SimRodBottomUp() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Tabellen r for stav 4 med priser 1, 5, 8, 9" steps={BU.out} codeLines={BU_CODE} pseudoPal={BU_PAL}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight bannerBelow title="Tabellen r for stav 4 med priser 1, 5, 8, 9" steps={BU.out} codeLines={BU_CODE} pseudoPal={BU_PAL}
       intro={"Vi fyller r fra venstre. Hver celle bruker bare celler til venstre, som allerede er ferdige. Alle kandidatene vises. s-raden husker hvilken første bit som ga den beste prisen."}
-      varNotes={[["j", "lengden vi løser nå"], ["i", "første bit vi prøver"], ["q", "beste pris så langt for lengde j"], ["r[j]", "beste pris for lengde j"], ["s[j]", "første bit i den beste løsningen"]]}
+      varNotes={[["n", "lengden på hele staven"], ["j", "lengden vi løser nå"], ["i", "første bit vi prøver"], ["q", "beste pris så langt for lengde j"], ["r[j]", "beste pris for lengde j"], ["s[j]", "første bit i den beste løsningen"]]}
       render={st => <DpTable rows={BU_ROWS} cols={BU_COLS} cells={st.cells} arrows={st.arrows} hi={st.hi} top={40} labelW={70} pitch={64} />} />
   );
 }
@@ -385,7 +420,7 @@ function printSteps() {
       cells: cellsOf(o.over), arrows: o.arrows || [], hi: o.hi, rod: rodOf()
     });
   };
-  push({ line: null, banner: `Start med n = ${n}: s[${n}] = ${BU_S[n]} er første bit`, what: `Den første biten er ${BU_S[n]}. Resten av staven løser vi med s[${n - BU_S[n]}].`, vars: [["n", n, "v-n", "n"]], over: [{ r: 1, c: n, v: BU_S[n], st: "act" }], hi: { r: 1, c: n } });
+  push({ line: null, banner: `Start med n = ${n}: s[${n}] = ${BU_S[n]} er første bit`, what: `Øverst er hele staven uten kutt. Den er verdt ${P[n]}, men ved å kutte får vi mer. Den første biten er ${BU_S[n]}, og resten av staven løser vi med s[${n - BU_S[n]}].`, vars: [["n", n, "v-n", "n"]], over: [{ r: 1, c: n, v: BU_S[n], st: "act" }], hi: { r: 1, c: n } });
   let guard = 0;
   while (rest > 0 && guard++ < 10) {
     push({ line: "2", cond: "n > 0? Ja", banner: `n = ${rest} > 0`, what: `Vi har ${rest} igjen av staven, så vi kutter av en bit til.`, vars: [["n", rest, "v-n", "n"]], over: [{ r: 1, c: rest, v: BU_S[rest], st: "read" }], hi: { r: 1, c: rest } });
@@ -403,7 +438,7 @@ const PRINT_STEPS = colorSteps(printSteps(), { n: "vn", s: "vd" });
 
 export function SimRodPrint() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Stav 4: kuttene gir 2 + 2" steps={PRINT_STEPS} codeLines={PRINT_CODE} pseudoPal={PRINT_PAL}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight bannerBelow title="Stav 4: kuttene gir 2 + 2" steps={PRINT_STEPS} codeLines={PRINT_CODE} pseudoPal={PRINT_PAL}
       intro={"Vi følger s fra n og til 0. Verdien s[n] er første bit, og resten av staven løser vi på samme måte."}
       varNotes={[["n", "lengden som er igjen av staven"], ["s[n]", "første bit i den beste løsningen for lengde n"]]}
       render={st => <React.Fragment><RodBar pieces={st.rod.pieces} p={P} total={RC_N} cutAt={st.rod.cutAt} /><DpTable rows={BU_ROWS} cols={BU_COLS} cells={st.cells} arrows={st.arrows} hi={st.hi} top={40} labelW={70} pitch={64} /></React.Fragment>} />
