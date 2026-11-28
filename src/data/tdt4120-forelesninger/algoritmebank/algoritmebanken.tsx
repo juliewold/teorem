@@ -222,7 +222,7 @@ export const ALG_BANK = [
       correctness: "Samme argument som Quicksort: RANDOMIZED-PARTITION plasserer pivot på sin endelige plass. Det tilfeldige valget endrer ikke korrektheten, bare kjøretiden.",
       props: ["Samme korrekthet som Quicksort", "Ingen input er verst for alle kjøringer", "Samme partisjon som Quicksort"] },
     { n: "Heapsort", l: "5", d: "Bygger en maks-haug og henter ut største element gang på gang.", sim: SimHeapsort, pseudo: HEAPSORT_CODE,
-      runtime: "Θ(n lg n) i alle tilfeller. BUILD-MAX-HEAP er Θ(n), og det går n − 1 uttak med MAX-HEAPIFY på Θ(lg n) hver.",
+      runtime: "Θ(n lg n) i verste tilfelle. BUILD-MAX-HEAP er Θ(n), og det går n − 1 uttak med MAX-HEAPIFY på O(lg n) hver. Θ(n) bare når alle elementene er like.",
       correctness: "Invariant: A[i+1…n] inneholder de største elementene i sortert rekkefølge. Ved hvert uttak er toppen størst av de gjenværende.",
       props: ["In-place", "Ikke stabil", "Θ(n) når alle verdiene er like"] },
     { n: "Counting-Sort", l: "4", d: "Teller forekomster av hver verdi i et lite verdiområde 0 til k.", sim: SimCounting, pseudo: CS_CODE,
