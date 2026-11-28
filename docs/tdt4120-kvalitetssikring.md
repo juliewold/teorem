@@ -11,7 +11,7 @@ pensumsjekklister. Dekning, status og åpne punkter står her.
 - Godkjenningsstatus og restpunkter står under «Godkjenningsstatus og restpunkter».
 - Godkjente referanser: Insertion-Sort (forelesning 1), Merge-Sort (forelesning 3) og forelesning 4 (Counting-, Radix-, Bucket-Sort og Randomized-Select). De skal ikke endres uten at Julie ber om det.
 - Alt arbeid gjøres lokalt. Ingenting pushes, merges, publiseres eller gjøres til PR uten at Julie ber om det. Utviklingsserveren skal kjøre. Commit i små, logiske commits, med engelske meldinger.
-- Neste er forelesning 5, i ny chat. Ikke begynn på forelesning 5, eksamens- eller øvingsoppgaver før Julie ber om det.
+- Forelesning 5 er godkjent. Forelesning 6 er under kvalitetssikring og venter på Julies godkjenning. Ikke begynn på forelesning 7, eksamens- eller øvingsoppgaver før Julie ber om det.
 
 ## Godkjenningsstatus og restpunkter
 
@@ -22,7 +22,9 @@ pensumsjekklister. Dekning, status og åpne punkter står her.
 | 2b Problemer og reduksjoner (støttestoff) | Godkjent. Restpunkter under. |
 | 3 Splitt og hersk | Godkjent 2026-11-28. Restpunkter under. |
 | 4 Rangering i lineær tid | Godkjent 2026-11-28. Restpunkter under. |
-| 5–14 | Ikke godkjent. |
+| 5 Heapsort og trær | Godkjent av Julie 2026-11-28. Restpunkter under. |
+| 6 Dynamisk programmering | Under kvalitetssikring, ikke godkjent. Se «Status: forelesning 6, runde 2026-11-28». |
+| 7–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
 - **Forelesning 1:** Øving 1 og eksamenskort er ikke gjennomgått (utsatt). Algoritmebanken: listen «Øving 4, spørsmål 9 (Bucket-Sort)» og ett eksamenskort som ikke hører til Insertion-Sort skal rettes.
@@ -797,7 +799,66 @@ Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_k
 - Konsollen viste ved første innlasting React-advarsler om dupliserte nøkler. De kommer ikke når man bytter mellom sidene. Kilden er ikke funnet.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
 
-## Status: forelesning 6 (dynamisk programmering)
+## Status: forelesning 6, runde 2026-11-28 (ikke godkjent, venter på Julie)
+
+Denne runden erstatter den eldre statusen for forelesning 6 under («Status: forelesning 6 (dynamisk programmering)»). Den eldre er historikk.
+
+**Kilder lest:** pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4, appendiks E). Lysarkene `forelesn06_kort` (270 PDF-sider): pseudokodesidene er bildekontrollert (CUT-ROD PDF s. 49, BOTTOM-UP-CUT-ROD s. 79, LCS-LENGTH s. 208, PRINT-LCS s. 216). Øvrige pseudokodesider er kontrollert som tekstuttrekk. Øvingen og eksamenskortene er ikke gjennomgått (jf. instruksen).
+
+**Nettundersøkelse (2026-11-28), åpnet og studert i nettleseren:**
+- *Virtual Labs, Rod Cutting Problem Visualizer* (`daa-dei.vlabs.ac.in/exp/dp-rod-cutting/procedure.html`): bottom-up-tabellen `revenue[0…n]`, `cuts[]` for første kutt, og tilbakesporing fra `n`. Tatt med: tabellen fylles fra venstre, og s-valgene brukes til å hente ut kuttene.
+- *linnps Algorithm Playground, Dynamic Programming* (`linnps.github.io/algorithm-playground/08-dp/`): LCS med tabell, der sekvensene står langs kantene og den tomme prefiksen er `ε`. Kjørt for LCS. Tilbakesporing i rød farge fra nederst til høyre. Tatt med: tilbakesporingen starter nederst til høyre, og tegnene i løsningen er markert.
+- Søk etter VisuAlgo ga ingen egen DP-side. Oakland-siden for LCS ga 404. USFCA Galles DPFib er ikke åpnet.
+- Forskjell fra visualiseringene: de bruker ikke en eksplisitt pil-kode (`↖ ↑ ←`) i cellen. Denne løsningen gjør det, fordi pilene er pensum (`b[i, j]`).
+
+**Eksempler (små, konkrete, ikke lysarkenes):**
+- Stavkapping: n = 4, p = 1, 5, 8, 9. Beste løsning 2 + 2 = 10. Lysarkenes eksempel med n = 8 er ikke brukt.
+- LCS: X = ABCB, Y = BDCAB. LCS = BCB, lengde 3.
+- 0-1 ryggsekk: w = 2, 3, 4, 5 og v = 3, 4, 5, 6, W = 5. Beste 1 + 2, verdi 7. Lysarkets eksempel (6 gjenstander, K[6,5] = 16) er ikke brukt, men det er henvist i teksten.
+
+**Pseudokode (identisk med lysarkene, unntak merket):**
+- CUT-ROD (lysark 49) og FUNC′ (lysark 344–347): lysarkene.
+- BOTTOM-UP-CUT-ROD (lysark 79): lysarkene, 8 linjer.
+- LCS-LENGTH, PRINT-LCS, KNAPSACK, KNAPSACK′: lysarkene.
+- **PRINT-CUT-ROD-SOLUTION og s-tabellen** er CLRS 14.1. De står ikke på lysarkene, og det er merket i koden og i temaet. Simuleringen viser bottom-up-koden fra lysarkene, og s-raden vises som utvidelse.
+- **Tilbakesporing i ryggsekken** står ikke som pseudokode i lysarkene. Simuleringen viser KNAPSACK′-koden uten aktiv linje, og forklaringen står i den gule boksen.
+
+**Simuleringer (alle steg kontrollert i nettleseren, 1280 × 900):**
+- Rekursjonstre (`SimRodRecursion`): 26 steg. Gjentatte delproblemer er markert med oransje ramme, og den gule boksen sier at delproblemet er regnet ut før. Kontrollert steg for steg.
+- Memoisering (`SimRodMemo`): 20 steg. Oppslag er grønne, og tabellen r[1…4] fylles under treet. Kontrollert steg for steg.
+- Bottom-up-tabell (`SimRodBottomUp`): 25 steg. Alle kandidater vises, med buer fra leste celler. s-raden fylles. Kontrollert steg for steg.
+- Hent ut oppdelingen (`SimRodPrint`): 8 steg. Staven kuttes i 2 + 2. Kontrollert steg for steg.
+- LCS-LENGTH (`SimLCSLength`): 56 steg. Rad, kolonne og celle markeres. Tegnene som sammenlignes markeres. Hver celle viser lesing og valg (↖, ↑ eller ←). Kontrollert steg for steg.
+- PRINT-LCS (`SimPrintLCS`): 11 steg. Gir BCB. Tegnene i løsningen markeres grønt.
+- 0-1 ryggsekk, KNAPSACK′ (`SimKnapsackFill`): 46 steg. Hver celle viser både «ikke ta med» (x) og «ta med» (y), med tall, og den valgte verdien er grønn. Kontrollert steg for steg. Sluttverdien er 7.
+- Tilbakesporing (`SimKnapsackTrace`): 6 steg. Gir gjenstand 1 og 2, vekt 5 av 5, verdi 7. Sekken viser de valgte gjenstandene.
+
+**Metode og fallgruver:**
+- Skjermbilder kan være ett steg bak (også etter 1,2 s). Stegnummeret i DOM ble lest samtidig, og der det ikke stemte ble bildet tatt om etter 1 px størrelsesendring eller ny lesing.
+- To feil ble funnet og rettet under kontrollen: barn ble lagt inn to ganger i memo-treet (treet ble for bredt), og en rest-verdi i reconstruction-steget viste feil lengde.
+- Pseudokodelinjene i simuleringene kommer fra `*_CODE`-arrayene, som også brukes i algoritmebanken.
+
+**Layout og responsivitet:**
+- Desktop 1280 × 900: illustrasjon, pseudokode, variabelpanel, knapper og gul boks er synlige i seksjonen. Gul boks står over figuren, som i forelesning 4.
+- 768 px: ingen sideoverløp på temasidene 1–8.
+- 375 px: ingen sideoverløp på temasidene 1–8. Rod-stavlinja på temasiden 3 er i egen rulleboks. DP-tabellene skaleres ned til bredden (`FitBox`), slik at alle kolonnene er synlige.
+- Rekursjonstreet og memo-treet rulles sideveis i egen boks på telefon. De er ikke skalert, for å bevare tekststørrelsen.
+
+**Algoritmebanken:** Oppføringene for stavkapping (rekursiv, memoisering, bottom-up og oppdelingen), LCS-LENGTH, PRINT-LCS og 0-1 ryggsekk bruker de samme simuleringene og pseudokodene som temasidene. Hver pseudokode vises én gang. Alle seks sidene er lastet med én simulering og kjøretidstekst.
+
+**Kontroll:** `npx eslint` for `forelesning-06` og `algoritmebanken`: 0 feil. `npm test`: 100 bestått.
+
+**Åpne punkter (ikke blokkerende for godkjenning, men må settes til sluttkontroll):**
+1. Øving 6 (tema 7) og eksamenskortene i forelesning 6 er ikke gjennomgått, jf. instruksen.
+2. Tema 1, 2, 6 og 8 har ingen simulering, og er lest i nettleseren, men ikke steg-for-steg. Tema 2 har rekursjonstre og memo-tre, som er kontrollert.
+3. Lysarkenes eksempler (stavkapping n = 8, ryggsekk med 6 gjenstander) er ikke brukt i simuleringene.
+4. CLRS 14.1 (PRINT-CUT-ROD-SOLUTION) er ikke på lysarkene. Det er merket.
+5. Tilbakesporingen i ryggsekken har ingen pensumpseudokode. Det er merket.
+6. Rekursjonstreet og memo-treet på telefon er bare rulleboks, ikke skalert.
+7. Visualiseringene undersøkt: VisuAlgo ga ingen DP-side, og Oakland ga 404. USFCA DPFib er ikke åpnet.
+8. Ikke committet og ikke pushet ennå. Ingen PR.
+
+## Status: forelesning 6 (dynamisk programmering), eldre runde (erstattet)
 
 Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarkene `forelesn06_kort` (270 PDF-sider), øving 6 med
 `lf-06` og INGInious-oppgavene, og eksamener 2022 des.–2026 aug. (kortene i forelesningen).
