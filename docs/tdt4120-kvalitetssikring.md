@@ -6,11 +6,88 @@ pensumsjekklister. Dekning, status og åpne punkter står her.
 
 ## Gjeldende instrukser (les først)
 
-- Denne filen er den eneste kilden for kvalitetskrav og visuelle prinsipper. Ved motstrid gjelder «Visuelle prinsipper for simuleringer», «Kvalitetskrav», «Arbeidsmetode for alle forelesninger» og «Oppstart for neste chat».
-- Statuslogger («Status: …», «Runde N», «Pedagogisk og visuell kvalitetssikring», «Samlet faglig sluttkontroll») er historikk. De forteller hva som er gjort, og er ikke instruksjoner.
-- Godkjente referanser: Insertion-Sort (forelesning 1) og Merge-Sort (forelesning 3). Se «Godkjente referansesimuleringer».
-- Alt arbeid gjøres lokalt. Ingenting pushes, merges eller publiseres uten at Julie ber om det. Utviklingsserveren skal kjøre. Commit i små, logiske commits, med engelske meldinger.
-- Forelesning 3 er godkjent. Neste er forelesning 4, i en ny chat. Restpunkter fra forelesning 3 står under «Restpunkter forelesning 3».
+- Denne filen er eneste kilde for kvalitetskrav, visuelle prinsipper og arbeidsmetode. Ved motstrid gjelder «Visuelle prinsipper», «Kvalitetskrav», «Arbeidsmetode», «Erfaringer fra forelesning 1–4» og «Oppstart for neste chat».
+- Statuslogger («Status: …», «Runde …», «Samlet faglig sluttkontroll», «Fremdrift» og «Status ved overgang …») er historikk. De forteller hva som er gjort, og er ikke instruksjoner.
+- Godkjenningsstatus og restpunkter står under «Godkjenningsstatus og restpunkter».
+- Godkjente referanser: Insertion-Sort (forelesning 1), Merge-Sort (forelesning 3) og forelesning 4 (Counting-, Radix-, Bucket-Sort og Randomized-Select). De skal ikke endres uten at Julie ber om det.
+- Alt arbeid gjøres lokalt. Ingenting pushes, merges, publiseres eller gjøres til PR uten at Julie ber om det. Utviklingsserveren skal kjøre. Commit i små, logiske commits, med engelske meldinger.
+- Neste er forelesning 5, i ny chat. Ikke begynn på forelesning 5, eksamens- eller øvingsoppgaver før Julie ber om det.
+
+## Godkjenningsstatus og restpunkter
+
+| Forelesning | Status |
+|---|---|
+| 1 Algoritmer og kompleksitet | Godkjent. Restpunkter under. |
+| 2a Datastrukturer (støttestoff) | Godkjent. Restpunkter under. |
+| 2b Problemer og reduksjoner (støttestoff) | Godkjent. Restpunkter under. |
+| 3 Splitt og hersk | Godkjent 2026-11-28. Restpunkter under. |
+| 4 Rangering i lineær tid | Godkjent 2026-11-28. Restpunkter under. |
+| 5–14 | Ikke godkjent. |
+
+**Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
+- **Forelesning 1:** Øving 1 og eksamenskort er ikke gjennomgått (utsatt). Algoritmebanken: listen «Øving 4, spørsmål 9 (Bucket-Sort)» og ett eksamenskort som ikke hører til Insertion-Sort skal rettes.
+- **Forelesning 2a:** CHAINED-HASH-DELETE og LIST-INSERT vises som pseudokode, men er ikke simulert. Kjøretidstabellen i tema 3 gjentar LIST-SEARCH-linjene som kostnadsoppsett, og det er bevisst. Øving 2a er ikke gjennomgått.
+- **Forelesning 2b:** Øving 2b og eksamenskort for 2b er ikke lest på nytt.
+- **Forelesning 3:** se «Restpunkter forelesning 3». Hovedpunktene er mobil- og nettbrettkontroll av noen temasider, og Merge-Sort på 375 px.
+- **Forelesning 4:**
+  1. Lysarkenes eksempler (`⟨4, 6, 8, 3, 2, 5, 7, 1⟩` og `⟨2, 5, 3, 0, 2, 3, 0, 3⟩`) er ikke brukt. Simuleringene bruker egne eksempler.
+  2. Radix-Sort scroller sideveis på mobil. Det er akseptert.
+  3. Select er en statisk figur. Lysarkene simulerer ikke Select (s. 100). Det er godkjent.
+  4. Historiske lysark (for eksempel 113) er bare bekreftet som teaser.
+  5. Eksamens- og øvingskort i forelesning 4 er kontrollert. Samlet gjennomgang av eksamenssett 2022–2026 gjøres etter forelesning 14.
+- **Felles, til slutt:** samlet gjennomgang av alle eksamenssett 2022–2026 og øvingene etter forelesning 14. Oppgaver som mangler dekning legges inn da.
+
+## Erfaringer fra forelesning 1–4 (gjelder fremover)
+
+Dette er samlet fra arbeidet med forelesning 1–4. Det som står her, gjelder for forelesning 5 og senere.
+
+**Pensum og pseudokode**
+- PDF-tekst mister indekser, eksponenter, stjerner og rotstegn (`⌈ ⌉`, `√`, `²`). Kontroller formler og pseudokode mot bilde av siden, også når teksten ser riktig ut.
+- Trykte sidetall og PDF-sider er ulike. Oppgi hvilken sidetype som brukes i kommentarer og statuser.
+- Pseudokoden er identisk med lysarkene, også stjerner, kommentarer og linjenummer. Ingen egen formulering eller avledning. I forelesning 4 ble en stjerne i RADIX-SORT funnet to steder, og den ble fjernet.
+- Samme pseudokode vises ikke to ganger på samme side. Simuleringen viser den, og temasiden viser den ikke.
+- Hvis lysarkene ikke simulerer en algoritme, kan den vises statisk (Select, forelesning 4).
+
+**Farger og variabler (Insertion-Sort-standarden)**
+- Elementbokser er svarte som standard. Oransje er elementet som sammenlignes eller flyttes. Lilla er key eller pivot. Blå er `i`. Grønn er ferdig. Grønn gruppe er aktivt område. Rosa er bare variabelen `n`.
+- Piler er oransje, ikke rosa. Rosa brukes ikke til flytting.
+- Variabler og indekser vises som farget tekst uten boks. Elementverdier som er kopier av elementbokser, beholder boksen.
+- Bruk `[[vX:…]]` for variabler i forklaringen, ikke `{{X:…}}`, fordi `{{…}}` gir boks.
+- Elementbokser er 40 × 40 px. Flere elementer i samme bøtte eller plass står side om side, ikke oppå hverandre.
+
+**Simuleringer og layout**
+- Variabelpanelet og forklaringene er åpne fra start (`varsOpen`) i nye simuleringer. Ikke skjul forklaringer i en lukket boks.
+- Pseudokode uten intern scrolling: `codeMaxH="none"`. Standardhøyden er 380 px og skjærer av lange prosedyrer.
+- Illustrasjonen må få plass i kolonnen. En figur på 450 px ble klippet i en 437 px kolonne i forelesning 4.
+- Forhåndsvis en simulering ved å scrolle seksjonen (`scrollIntoView` på `section[data-sim]`), ikke hele siden.
+- Desktop: illustrasjon, pseudokode, variabelpanel, knapper og gul forklaringsboks skal være synlige samtidig når seksjonen er scrollet til topp (seksjonshøyde `calc(100vh − 110px)`).
+- Minimumsbredde 560 px på figuren gir sideveis scrolling på telefon. Det er akseptert for Radix-Sort, der ti bøtter ikke gir plass uten overlapp. Andre figurer skal settes til mindre bredde når det går.
+
+**Kontroll i nettleseren**
+- Skjermbilder kan være ett steg bak. Tving repaint ved å endre vinduets størrelse med én piksel, vent 3,5 s, og kontroller at stegnummeret i samme bilde er riktig. Ikke godkjenn et steg på et bilde der stegnummeret ikke stemmer.
+- Tekstkontroll (JavaScript som leser banneren for hvert steg) er et tillegg. Den erstatter ikke skjermbilde.
+- Sideoverløp måles med `scrollWidth` mot `clientWidth` på 375 og 768 px. Det er et tillegg til visuell kontroll.
+- Tabeller med mange kolonner pakkes i en `overflowX: auto`-container (forelesning 4, eksamensrepetisjonen: 513 px på 375 px).
+- Etter hver endring: åpne siden i nettleseren. `@ts-nocheck`-filer fanger ikke `ReferenceError` i lint. I forelesning 4 slettet en splice `StabilFig`, og det gikk til commit før det ble oppdaget.
+- Vite kan nullstille en simulering ved hot reload og vise gamle feilmeldinger. Last siden på nytt før en konklusjon.
+
+**Delte komponenter og kode**
+- Endringer i delte komponenter (`AlgoPlayer`, `AlgoBoard`, `Vars`) skal være opt-in med standardverdier som beholder godkjente simuleringer. Kontroller Insertion-Sort og Merge-Sort etter hver slik endring.
+- Importsykluser gir `Cannot access … before initialization`. Flytt delte konstanter til `shared/felles-farger.ts` (forelesning 2a og 3).
+- Ved regex-erstatning i kildekode: kontroller at anførselstegn og klammer ikke blir til `\"` eller `[{{…}}]` i JSX.
+- Ved splice av tekst mellom funksjoner: kontroller at ingen eksporterte funksjoner er borte (`git diff` skal vise det).
+
+**Innhold og tekst**
+- Figurer skal ikke gjentas i tekst. Fjern gjentakelser, for eksempel beslutningstreet som både står i tekst og i simuleringen.
+- Eksempelfigurer må ha etiketter som stemmer med input. I forelesning 4 sto det «sortert på x» over en usortert input.
+- Mellomsteg vises: i bøtteberegningen `5 · 0,78 = 3,9` og `⌊3,9⌋ = 3`. Ingen mellomregning hoppes over.
+- Forklaringen i den gule boksen skal bruke de samme fargene og rollene som illustrasjonen.
+
+**Øving, eksamen og arbeidsmåte**
+- Øving og eksamenskort kontrolleres per forelesning mot løsningsforslag. Nye kort legges bare inn der pensum mangler dekning.
+- Samlet gjennomgang av alle eksamenssett 2022–2026 og øvingene gjøres etter forelesning 14.
+- Kodeoppgaver (Python) legges bare inn hvis de lærer pensum og eksamen krever.
+- Commit i små, logiske commits, med engelske meldinger og co-author-linje. Ikke push, merge eller PR.
 
 ## Kilder, i prioritert rekkefølge
 
@@ -49,7 +126,7 @@ Insertion-Sort (forelesning 1) og Merge-Sort (forelesning 3) er godkjente refera
 
 Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur, markeringer og layout) og `forelesninger.css` (`.sqel`).
 
-**Godkjente referansesimuleringer (2026-11-28).** Disse to er referanser for alle nye og rettede simuleringer, og de skal brukes som visuell og pedagogisk mal:
+**Godkjente referansesimuleringer (2026-11-28).** Forelesning 4 er godkjent 2026-11-28 og er referanse for Counting-, Radix-, Bucket-Sort og Randomized-Select. Disse to er referanser for alle nye og rettede simuleringer, og de skal brukes som visuell og pedagogisk mal:
 - **Insertion-Sort** (forelesning 1): referanse for arrayvisualisering, vertikal utvikling, fargekoding og elementmarkeringer.
 - **Merge-Sort** (forelesning 3): referanse for rekursjonstrær, delarrayer, hjelpearrayer (L og R med ∞-vaktpost) og fleksibel plassering av den gule forklaringsboksen (under illustrasjonen, se regel 20).
 - Desktopvisningen av begge er godkjent og skal ikke endres uten at Julie ber om det. Nye simuleringer skal ikke gjenta de visuelle problemene som er påpekt i disse.
@@ -148,6 +225,8 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
 
 ## Fremdrift
 
+*Historikk. Gjeldende instrukser står øverst i dokumentet.*
+
 - **2026-11-27:** Forelesning 1 er kvalitetssikret (commits `e59d46b`, `d7405ea`, `7b2c423`).
 - **2026-11-28:** Forelesning 1 er ferdig etter ny gjennomgang. Insertion-Sort er godkjent av Julie, og er referansen for alle visuelle prinsipper. Se «Status: forelesning 1» og «Visuelle prinsipper for simuleringer». Øving og eksamen er utsatt til etter forelesning 14.
 - **2026-11-28:** Eksamensrepetisjonen er gjenopprettet som siste side i forelesning 1, med begreper, formler, kjøretider, huskeregler
@@ -199,7 +278,7 @@ Denne rekkefølgen gjelder for alle forelesninger, og den skal ikke gjentas i hv
 7. **Øving:** Gå gjennom hele øvingen mot løsningsforslaget. Vurder hver oppgave mot pensum. Oppgaver som hører til en senere forelesning,
    dokumenteres og vurderes der. Kodeoppgaver legges inn bare når de lærer et pensumkrav. Øvingsoppgaver i denne forelesningen legges på egen side.
 8. **Eksamenskort:** Eksisterende eksamenskort i forelesningen kontrolleres mot løsningsforslagene, og løsningene skal vise alle mellomsteg.
-   Nye eksamensoppgaver legges ikke inn nå. Alle tidligere eksamenssett (2022–2026, ordinære og kontinuasjonseksamener) gjennomgås samlet
+   Nye kort legges bare inn der pensum mangler dekning. Alle tidligere eksamenssett (2022–2026, ordinære og kontinuasjonseksamener) gjennomgås samlet
    etter at alle 14 forelesningene er ferdige, og manglende relevante oppgaver legges da inn.
 9. **Eksamensrepetisjon:** Siste side. Den skal være komplett og kompakt.
 10. **Skjermstørrelser:** Kontroller innholdet visuelt i nettleseren på mobil (375 px), nettbrett (768 px) og desktop (1280 px), også med sidepanelet
@@ -259,37 +338,32 @@ BFS-oppgaven i øving 2a (spørsmål 22, forelesning 8), Nim-spillet i øving 2b
 
 **Lærdom om kildene:** tekstuttrekk fra PDF-ene mister eksponenter. Slik ble `h(k) = min{m, 2^k}` lest som `2k`. Kontroller alle formler mot bildet av siden.
 
-## Oppstart for neste chat: forelesning 4
+## Oppstart for neste chat: forelesning 5
 
-Forelesning 3 er godkjent av Julie. Forelesning 4 gjøres i en ny chat, med dette dokumentet som utgangspunkt. Restpunkter fra forelesning 3 står under «Restpunkter forelesning 3» og tas i en samlet sluttkontroll senere.
+Forelesning 1, 2a, 2b, 3 og 4 er godkjent av Julie. Forelesning 5 starter i en ny chat, med dette dokumentet som utgangspunkt.
 
-**Referanser:** Insertion-Sort (`forelesning-01/lec1-insertion-sim.tsx`) og Merge-Sort (`forelesning-03/lec3-sim.tsx`) er godkjent av Julie. De skal ikke endres. Bruk dem som mal for figur, markeringer, gul forklaringsboks, pseudokode, variabelforklaringer, layout og stabile knapper. Les «Visuelle prinsipper for simuleringer» først.
+**Les først:** «Gjeldende instrukser», «Godkjenningsstatus og restpunkter», «Visuelle prinsipper», «Kvalitetskrav», «Erfaringer fra forelesning 1–4» og «Arbeidsmetode».
 
-**Status for forelesning 4:** se «Status: forelesning 4». Den viser hva som er gjort, og hva som er åpent. Forelesning 4 skal kontrolleres mot de nyeste reglene (regel 20–31) før den godkjennes.
+**Referanser (skal ikke endres):** Insertion-Sort (`forelesning-01/lec1-insertion-sim.tsx`), Merge-Sort (`forelesning-03/lec3-sim.tsx`) og forelesning 4 (`forelesning-04/lec4-simuleringer.tsx`). Bruk dem for figur, markeringer, farger, gul forklaringsboks, pseudokode, variabelpanel, layout og stabile knapper.
 
-**Arbeidsmåte:** Én chat per forelesning. Hver forelesning skal ferdigstilles grundig før neste starter. Ikke begynn på øvings- eller eksamensoppgaver før etter forelesning 14. Ikke push, merge eller publiser. Commit lokalt, i små logiske commits, med engelske meldinger.
+**Arbeidsmåte:** én chat per forelesning. Ikke endre tidligere godkjente forelesninger. Ikke begynn på øvings- eller eksamensoppgaver før etter forelesning 14, utover det som hører til forelesningen. Ikke push, merge eller publiser.
 
 **Sjekkliste for forelesning N** (alt må være gjort før forelesningen erklæres ferdig):
-1. Læringsmål: dekningstabell for alle relevante mål (A, B, C, M, Z). Ikke noe utenfor pensum. Støttestoff merkes som støttestoff.
-2. Kilder: pensumheftet og lysarkene. Lysarkene er pensum. Les sidene visuelt der figurer og pseudokode er viktige. Ikke les alt på nytt hvis det er gjort, bruk kildene til å avklare konkrete spørsmål.
+1. Læringsmål: dekningstabell for alle relevante mål (A, B, C, D, M, Z). Ikke noe utenfor pensum. Støttestoff merkes som støttestoff.
+2. Kilder: pensumheftet og lysarkene. Les sidene visuelt der figurer og pseudokode er viktige.
 3. Pseudokode: identisk med lysarkene. Vises én gang per simulering.
-4. Simuleringer: gå gjennom alle steg i nettleseren. Sjekk farger, rammer, variabelverdier, forklaringer og aktiv pseudokodelinje. Ingen unødvendige mikrosteg.
-5. Visuelle prinsipper: følg standarden. Ren illustrasjon, ingen legende, farget tekst uten bokser for variabler, kvadratiske elementbokser, presis plassering, stabile knapper. Layout og visuell kontroll: regel 20–25 og 31.
-6. Tekst: minst mulig tekst, korte forklaringer, ingen gjentakelser, og forklaringene samsvarer med figurene.
-7. Temasider: ingen overflow på mobil (375 px), nettbrett (768 px) og desktop. Kontrolleres visuelt i nettleseren.
-8. Algoritmebanken: oppføringene for forelesningen kontrolleres, med samme simulering, pseudokode og kjøretid.
-9. Dokumentasjon: status for forelesningen oppdateres her, og det som er ikke gjort, står eksplisitt.
-10. Responsiv kontroll: 375, 768 og 1280 px, også med sidepanelet åpent (regel 31 og arbeidsmetode punkt 10).
+4. Simuleringer: alle steg i nettleseren, med skjermbilde per steg (regler i «Erfaringer»). Farger, variabler, forklaring og aktiv linje stemmer.
+5. Visuelle prinsipper: følg standarden og regel 20–31.
+6. Tekst: minst mulig tekst. Ingen gjentakelser. Figurer fremfor tekst der det er mulig.
+7. Temasider: ingen sideoverløp på 375 px. Visuell kontroll på 768 px og 1280 px.
+8. Algoritmebanken: oppføringene bruker samme simulering og pseudokode, og kjøretid og egenskaper stemmer.
+9. Dokumentasjon: status, godkjenning og restpunkter oppdateres i dette dokumentet.
 
 **Tekniske forutsetninger:**
-- Utviklingsserver: `npx vite` (launch-navn `studienotater`, port 5177). Siden åpnes med hash-ruting: `#/fag/tdt4120/forelesninger/f2a/<tema>`. Hver forelesning har sin nøkkel (f1, f2a, f2b, f3 ...).
-- Kvalitetskontroll: `npx eslint src/data/tdt4120-forelesninger/...` (0 feil er kravet). `npm test` (100 tester skal passere).
-- Pensumtekst: `scripts/tdt4120/pdfdump.swift` kompileres til scratchpad (`swiftc -O scripts/tdt4120/pdfdump.swift -o <scratchpad>/pdfdump`) og gir tekst og sidebilder per side. Pensumheftet og lysarkene finnes lokalt i `/Users/juliewold/3.semester/Algdat/` (`pensumhefte.pdf`, `forelesn01_kort.pdf`). Andre lysark hentes fra Drive, og de må sjekkes for at de finnes lokalt først.
+- Utviklingsserveren har kjørt på port 5177 med base `/studienotater/`, for eksempel `http://localhost:5177/studienotater/#/fag/tdt4120/forelesninger/f5`. `.claude/launch.json` nevner 5176. Bruk porten serveren faktisk kjører på.
+- Kvalitetskontroll: `npx eslint src/data/tdt4120-forelesninger/...` (0 feil). `npm test` (100 tester).
+- Pensumtekst: `scripts/tdt4120/pdfdump.swift` kompileres til scratchpad (`swiftc -O scripts/tdt4120/pdfdump.swift -o <scratchpad>/pdfdump`). Pensumheftet og lysarkene ligger lokalt i `/Users/juliewold/3.semester/Algdat/` (`pensumhefte.pdf`, `forelesnNN_kort.pdf`).
 - Kjente delte komponenter: `AsymFig` (`shared/felles-asymptotisk-figur.tsx`) brukes også av eksamenskort i andre forelesninger. Endringer der må ta hensyn til dem.
-
-**Åpne punkter som følger med:**
-- Algoritmebanken, Insertion-Sort, lister «Øving 4, spørsmål 9 (Bucket-Sort)» og et eksamenskort som ikke hører til. Det rettes når eksamen og øving gjennomgås etter forelesning 14.
-- Øving 1 og eksamenskort i forelesning 1 er ikke gjennomgått.
 
 ## Status: forelesning 1 (ferdig, 2026-11-28)
 
@@ -384,6 +458,8 @@ i `lec2a-sim.tsx`. Algoritmebanken bruker de samme arrayene, og pseudokoden vise
 - Ytelse på mobil er ikke målt.
 
 ## Status: forelesning 3 (splitt og hersk)
+
+**Godkjent av Julie 2026-11-28.** Restpunkter står under «Restpunkter forelesning 3» og «Godkjenningsstatus og restpunkter».
 
 Kilder: pensumheftet 2026 (læringsmål C1–C7, kap. 2.3, 4.3–4.5, 7, App. C og D), lysarkene `forelesn03` (alle sider lest som tekst,
 pseudokodesider og masterteorem-sider kontrollert som bilde), øving 3 med løsningsforslag `lf-03`, og eksamener 2023–2026.
@@ -617,6 +693,8 @@ Tidligere eksamenssett er ikke gjennomgått samlet ennå. Det gjøres etter fore
 - Lint gir 4 advarsler som ikke er nye.
 
 ## Status: forelesning 4 (rangering i lineær tid), runde 2026-11-28
+
+**Godkjent av Julie 2026-11-28.** Restpunkter står under «Godkjenningsstatus og restpunkter».
 
 Forelesningen er **klar for godkjenning** etter runde 3 (se under). Stoppet for Julies godkjenning.
 
@@ -1452,7 +1530,7 @@ Runden gikk gjennom Z1–Z10 punktvis for forelesning 2a, 2b, 3, 4, 5, 13 og 14,
 
 **Utdatert (2026-11-28):** Denne neste-steg-instruksen gjelder ikke lenger. Forelesning 1 er ferdig og står i «Status: forelesning 1». Arbeidet fortsetter forelesning for forelesning, i egne økter.
 
-## Status ved overgang til én økt per forelesning
+## Status ved overgang til én økt per forelesning (historikk)
 
 Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Ingen andre forelesninger er endret etter forelesning 5.
 
@@ -1474,7 +1552,7 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 - Mobil: Quicksort-treet skaleres nå til bredden (runde 13), og hintet om sideveis rulling er fjernet.
 - Gjenstår: se «Restpunkter forelesning 3».
 
-**Forelesning 4** (Rangering i lineær tid)
+**Forelesning 4** (Rangering i lineær tid), godkjent 2026-11-28
 - Simuleringer kontrollert: Randomized-Select (rettet `i < k`-testen), Counting-Sort, Radix-Sort, Bucket-Sort.
 - Egenskrevet pseudokode for Partition-Around er fjernet. Select-merknaden er endret til pensumformuleringen (D7).
 - Gjenstår: tekst på tema 1–2 og 4–6 er ikke gjennomgått. Tema 3 (Select) er uten simulering. Mobilkontroll mangler.
@@ -1495,4 +1573,4 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 2. Heapsort og MAX-HEAPIFY: samle til én versjon (lengre heapsort-simulering), eller behold den korte versjonen.
 3. Curriculum-tema-sidene (`src/data/curriculum/lessons/tdt4120/`) er et eget system med egen tekst. Samme setning om sterk induksjon står der. Det er ikke med i denne QA-runden, men det bør følges opp.
 
-**Oppstart for en ny økt per forelesning (eldre formulering):** gjeldende oppstart står under «Oppstart for neste chat: forelesning 4». Denne eldre formuleringen er ikke oppdatert. Les denne filen og den delen av «Status ved overgang til én økt per forelesning» som gjelder forelesningen. Arbeid bare med den forelesningen og dens oppføringer i algoritmebanken. Bruk kvalitetskravene over. Ikke endre andre forelesninger, med mindre det er en nødvendig rettelse i en felles komponent. Commit i små, logiske commits. Ikke push, merge eller publiser. Ikke start på eksamens- eller øvingsoppgaver.
+*Den eldre oppstartsinstruksen er fjernet. Gjeldende oppstart står under «Oppstart for neste chat: forelesning 5».*
