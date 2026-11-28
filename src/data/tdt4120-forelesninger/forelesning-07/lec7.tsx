@@ -18,6 +18,7 @@ export const LECTURE7 = {
           <div>
             <div className="rule"><div><b>Må kunne til eksamen:</b> {rt("Bruke grådig valg på aktivitetsutvelgelse og det kontinuerlige ryggsekkproblemet (G3). Lage en Huffman-kode (G4).")}</div><div><b>Må forstå:</b> {rt("Grådighetsegenskapen og optimal delstruktur, og hvorfor grådig kan feile (G1–G2).")}</div></div>
             <div className="rule"><b>Grådig:</b> ta det valget som ser best ut akkurat nå, og gå videre med en mindre instans av samme problem. Vi ser ikke tilbake.</div>
+            <p>{rt("En instans er én konkret inngang til problemet, for eksempel de elleve aktivitetene med start- og sluttid i eksemplet under. Vi bruker grådige algoritmer fordi de er enkle og raske: ett valg per steg, ofte etter én sortering. Utfordringen er å vise at valget er trygt.")}</p>
             <h3>Grådig eller dynamisk programmering?</h3>
             <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th></th><th><span style={{ color: "#2563eb" }}>Grådig</span></th><th><span style={{ color: "#7c3aed" }}>Dynamisk programmering</span></th></tr></thead>
@@ -25,7 +26,7 @@ export const LECTURE7 = {
                 <tr><td><b>Valg</b></td><td>{rt("Ett valg, tatt med én gang")}</td><td>{rt("Prøv alle valg, og velg det beste")}</td></tr>
                 <tr><td><b>Delinstanser</b></td><td>{rt("Løs én mindre instans")}</td><td>{rt("Løs alle delinstansene")}</td></tr>
                 <tr><td><b>Tabell</b></td><td>{rt("Ingen")}</td><td>{rt("Ja, svarene lagres")}</td></tr>
-                <tr><td><b>Når er den riktig?</b></td><td>{rt("Når grådighetsegenskapen holder")}</td><td>{rt("Når delstrukturen er optimal")}</td></tr>
+                <tr><td><b>Når er den riktig?</b></td><td>{rt("Når grådighetsegenskapen og optimal delstruktur holder")}</td><td>{rt("Når delstrukturen er optimal")}</td></tr>
               </tbody>
             </table></div>
             <h3>Tre steg for en grådig algoritme</h3>
@@ -77,6 +78,8 @@ export const LECTURE7 = {
               <li>{rt("0-1: gjenstand 2 og 3 veier $50$ og gir $100 + 120 = 220$. Den grådige regelen gir $160$ her, så den feiler.")}</li>
             </ul>
             <div className="rule"><b>Huskeregel:</b> {rt("kan vi dele gjenstander, er grådig etter kilopris optimal. Kan vi ikke dele, er den ikke det. 0-1 løses med dynamisk programmering i $\\Theta(nW)$, som i forelesning 6.")}</div>
+            <h3>Korrekthet: bytteargument</h3>
+            <p>{rt("La $A$ være en optimal løsning der gjenstand 1 (høyest kilopris) ikke er tatt fullt ut. Da finnes det en gjenstand $j$ med lavere kilopris som er med i $A$. Bytt $\\delta$ kilo av $j$ mot $\\delta$ kilo av gjenstand 1. Vekten er den samme, og verdien går ikke ned, fordi kiloprisen til gjenstand 1 er minst like høy. Altså finnes det en optimal løsning som tar gjenstand 1 fullt ut. Resten er en mindre instans av samme type.")}</p>
             <h3>Kjøretid</h3>
             <RuntimeDerivation title="fraksjonell ryggsekk" code={[["1", "sorter etter v[i] / w[i], synkende"], ["2", "rest = W"], ["3", "for hver gjenstand i sortert rekkefølge"], ["4", "  ta med min(w[i], rest) av gjenstand i"], ["5", "  rest = rest − min(w[i], rest)"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink" }} rows={[{ line: "1", code: "sorter etter kilopris", counts: ["$\\Theta(n \\lg n)$"], why: "sortering" }, { line: "2", code: "rest = W", counts: ["1"], why: "konstant" }, { line: "3", code: "for hver gjenstand", counts: ["$n$"], why: "én runde per gjenstand" }, { line: "4", code: "ta med så mye vi får plass til", counts: ["$n$"], why: "konstant arbeid" }, { line: "5", code: "rest = rest − …", counts: ["$n$"], why: "konstant arbeid" }]} sums={["[[blue:$\\Theta(n \\lg n)$]] + [[purple:$1$]] + [[teal:$n$]] + [[orange:$n$]] + [[pink:$n$]] = [[green:$\\Theta(n \\lg n)$]]"]} result="$\\Theta(n \\lg n)$. Sorteringen er det dyreste steget. Selve grådigheten koster $\\Theta(n)$." />
             <ExamSection ids={["e26a-9"]} />
@@ -89,7 +92,7 @@ export const LECTURE7 = {
         return (
           <div>
             <div className="rule"><b>Grådig valg:</b> velg den aktiviteten som slutter tidligst og som ikke overlapper de valgte. Hopp over alle som starter før siste valgte er ferdig, og gjenta.</div>
-            <p>{rt("Vi vil velge flest mulig aktiviteter som ikke overlapper. Aktivitetene er sortert etter sluttid, $f_1 \\le f_2 \\le \\dots \\le f_n$.")}</p>
+            <p>{rt("Input: starttider $s_1 \\dots s_n$ og sluttider $f_1 \\le f_2 \\le \\dots \\le f_n$, sortert etter sluttid. Output: en så stor mengde $A$ som mulig av aktiviteter som ikke overlapper.")}</p>
             <SimActivitySelector />
             <h3>Rekursiv versjon: Rec-Act-Sel</h3>
             <p>{rt("Lysarkene (trykt 90–99) viser først en rekursiv versjon. Den velger den første lovlige aktiviteten etter $a_k$, og løser resten rekursivt. Den iterative versjonen over er en omskriving av denne. Begge gir samme svar.")}</p>
@@ -124,9 +127,11 @@ export const LECTURE7 = {
           <div>
             <div className="rule"><b>Prefiksfri kode:</b> ingen kode er begynnelsen på en annen kode. Da kan vi dekode uten skilletegn. I treet: venstre kant gir 0, høyre kant gir 1, og tegnene står i bladene.</div>
             <h3>Hvorfor lengden varierer</h3>
-            <p>{rt("Vi vil minimere den forventede kodelengden $\\sum_c c.\\text{freq} \\cdot \\text{lengde}(c)$. Vanlige tegn får korte koder, og sjeldne tegn får lange koder.")}</p>
+            <p>{rt("Input: frekvensene $c.\\text{freq}$ for hvert tegn $c$. Output: en prefiksfri kode som gjør den totale lengden $\\sum_c c.\\text{freq} \\cdot \\text{lengde}(c)$ minst mulig. Vanlige tegn får korte koder, og sjeldne tegn får lange koder.")}</p>
             <h3>Dekoding</h3>
             <PseudoBlock title="Decode-PFC(T, C, n)" lines={["x = T.root", "for i = 1 to n", "  if C[i] == 0", "    x = x.left", "  else x = x.right", "  if x is a leaf", "    print x.key", "    x = T.root"]} />
+            <h3>Datastrukturene</h3>
+            <p>{rt("Treet lagres med noder som har frekvens og pekere til venstre og høyre barn. Løvnodene er tegnene. $Q$ er en min-haug (prioritetskø), slik at $\\text{Extract-Min}$ og $\\text{Insert}$ tar $\\Theta(\\lg n)$.")}</p>
             <h3>Bygg treet</h3>
             <SimHuffman />
             <h3>Slik finner du kodene</h3>
