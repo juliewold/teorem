@@ -445,15 +445,24 @@ export const BST_SHAPE = (() => { const t = {}; let root = null; BST_KEYS.forEac
 export const BST_POS = (() => { const pos = {}; const place = (k, lo, hi, d) => { if (k === null || k === undefined) return; const x = (lo + hi) / 2; pos[k] = { x, d }; place(BST_SHAPE.t["n" + k].left, lo, x, d + 1); place(BST_SHAPE.t["n" + k].right, x, hi, d + 1); }; place(BST_SHAPE.root, 4, 96, 0); return pos; })();
 export const BST_H = 40 + (Math.max(...Object.values(BST_POS).map(p => p.d)) + 1) * 60 + 40;
 // Tegner nodene som finnes nå, på faste plasser. Markører for x og y er egne bokser: y over noden, x under.
+// Har noden en egen tagg (f.eks. «ferdig»), flyttes x-markøren til venstre for noden, så de ikke overlapper.
+// Har noden taggen «x», vises den bare som markør.
 export function bstFixedItems(tree, roles, markers, base) {
   const items = [], edges = [];
+  const mk = (markers || []).filter(m => m.v === "x").map(m => m.k);
   Object.keys(tree).forEach(nk => {
     const k = Number(nk.slice(1)), P = BST_POS[k], r = roles && roles[k];
-    items.push({ id: "n" + k, v: k, x: P.x, y: 40 + P.d * 60, c: r ? r.c : (base || CL.idle), glow: r ? r.c : null, tag: r ? r.t : null, tc: r ? r.c : (base || CL.idle), op: 1, fs: 16 });
+    const tag = r && r.t && !(r.t === "x" && mk.includes(k)) ? r.t : null;
+    items.push({ id: "n" + k, v: k, x: P.x, y: 40 + P.d * 60, c: r ? r.c : (base || CL.idle), glow: r ? r.c : null, tag, tc: r ? r.c : (base || CL.idle), op: 1, fs: 16 });
     const t = tree[nk];
     [t.left, t.right].forEach(ch => { if (ch !== null && ch !== undefined) edges.push({ x1: P.x, y1: 40 + P.d * 60 + 46, x2: BST_POS[ch].x, y2: 40 + BST_POS[ch].d * 60, plain: true, c: CL.idle }); });
   });
-  (markers || []).forEach(m => { const P = BST_POS[m.k]; items.push({ id: "mk" + m.v, v: m.v, x: P.x, y: m.v === "y" ? 40 + P.d * 60 - 34 : 40 + P.d * 60 + 56, sz: 26, fs: 13, c: m.c, tc: m.c, op: 1 }); });
+  (markers || []).forEach(m => {
+    const P = BST_POS[m.k], r = roles && roles[m.k];
+    const beside = m.v === "x" && !!r && !!r.t && r.t !== "x";
+    const y = m.v === "y" ? 40 + P.d * 60 - 34 : beside ? 40 + P.d * 60 + 12 : 40 + P.d * 60 + 56;
+    items.push({ id: "mk" + m.v, v: m.v, x: beside ? P.x - 5 : P.x, y, sz: 26, fs: 13, c: m.c, tc: m.c, op: 1 });
+  });
   return { items, edges, h: BST_H };
 }
 export const BR_NY = { t: "ny", c: CL.ok };
