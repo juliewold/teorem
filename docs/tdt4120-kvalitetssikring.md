@@ -136,6 +136,10 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
 
 Denne rekkefølgen gjelder for alle forelesninger, og den skal ikke gjentas i hver samtale. Prioriteringen er:
 
+0. **Etablerte visualiseringer på nettet (før simuleringen bygges eller endres):** Søk etter pedagogiske visualiseringer av algoritmen,
+   for eksempel VisuAlgo, Algorithm Visualizer, UCR og universitetskurs. Se hvordan de viser oppdeling, rekursjon, sammenslåing og markeringer,
+   og bruk det som inspirasjon. Faglig grunnlag er fortsatt NTNUs pensumhefte, forelesningsslidene og CLRS. Kilder og vurdering skrives i
+   kvalitetsdokumentet for den forelesningen.
 1. **Læringsmål:** Kontroller alle relevante læringsmål i pensumheftet for 2026 (A, B, C, D, M, Z), og føy dem inn i dekningstabellen.
 2. **Forelesnings-PDF:** Gå gjennom hele PDF-en side for side visuelt, med bilder av sidene, ikke bare tekstuttrekk. Kontroller figurer,
    illustrasjoner, tabeller, formler, definisjoner, eksempler og pseudokoder. Sidene samles i ark med 2×2 sider per bilde for effektivitet.
@@ -428,6 +432,16 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
 - **Forklaringen** bruker samme farger som figuren. Elementboksene i den gule boksen er kopier av figurens bokser.
 - **Kallet** står i forklaringen (for eksempel «Kall 2 · L og R: kopier av halvdelene»), ikke som overskrift i figuren.
 - Alle 62 steg er lest i nettleseren uten rå markup. Figuren er kontrollert visuelt på steg 1, 13, 45, 47 og 62.
+
+**Runde 10, 2026-11-28 (Merge-Sort, klassisk trestruktur):** Kun Merge-Sort er endret.
+- **Undersøkt før bygging.** Søk etter etablerte visualiseringer (UCR sorting visualizer, VisuAlgo recursion, Oakland merge sort). UCR viser ett rekursjonsnivå per rad
+  og et hjelpearray under treet. VisuAlgo viser rekursjonstrær generelt. Søket ga bare sidene, og de er ikke gjennomgått i detalj. Se kravet over.
+- **Klassisk trestruktur.** Arrayet står samlet og sentrert øverst. Delarrayene deler seg diagonalt ned til enkeltelementene,
+  og flettingen går diagonalt tilbake til det sorterte arrayet nederst. Elementene i samme array ligger tett, og avstanden er mellom delarrayene.
+- **L og R i et eget arbeidsområde under treet**, med bokstaver i variabelfargene, indekser og ∞-vaktpost. Det tømmes når flettingen er ferdig.
+- **Farger og markeringer:** svarte bokser som standard, blått aktivt L[i], oransje aktivt R[j], stiplede i- og j-rammer, lilla k-ramme,
+  og grønn gruppe for ferdige segmenter. p, q og r samles per element.
+- Alle 62 steg er lest i nettleseren uten rå markup. Figuren er kontrollert visuelt på steg 1, 13, 15, 45 og 47.
 
 **Ikke gjennomført i denne runden:**
 - Visuell kontroll på mobil (375 px), nettbrett (768 px) og desktop (1280 px) for alle temasidene.
