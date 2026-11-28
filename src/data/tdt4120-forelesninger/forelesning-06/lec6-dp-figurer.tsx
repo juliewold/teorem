@@ -28,7 +28,7 @@ export const DP_LBL = 96;     // bredde på radetikettene
 // Celle-stil etter rolle. st: undefined = tom, "done" = ferdig, "act", "read", "win".
 function cellStyle(st) {
   const base = { position: "absolute", boxSizing: "border-box", width: DP_BOX, height: DP_BOX, borderRadius: 8, textAlign: "center", fontWeight: 800, fontSize: 16, lineHeight: (DP_BOX - 6) + "px", fontVariantNumeric: "tabular-nums", transition: "border-color .3s, background .3s" };
-  if (st === "act") return Object.assign(base, { border: `3px solid ${DPC.act}`, background: DPC.act, color: "#fff", boxShadow: `0 0 0 3px ${DPC.actBg}` });
+  if (st === "act") return Object.assign(base, { border: `3px solid ${DPC.act}`, background: DPC.actBg, color: "var(--fg)", boxShadow: `0 0 0 3px ${DPC.actBg}` });
   if (st === "read") return Object.assign(base, { border: `3px solid ${DPC.read}`, background: DPC.readBg, color: DPC.read });
   if (st === "win") return Object.assign(base, { border: `3px solid ${DPC.win}`, background: DPC.winBg, color: DPC.win });
   if (st === "vx") return Object.assign(base, { border: `3px solid ${DPC.vx}`, background: DPC.vxBg, color: DPC.vx });
@@ -81,7 +81,7 @@ export function DpTable({ rows, cols, cells, arrows, hi, grp, top = 50, labelW =
             return <div key={"e" + k} style={{ position: "absolute", left: x, top: y, width: DP_BOX, height: DP_BOX, boxSizing: "border-box", border: "2px dashed " + DPC.idle, borderRadius: 8 }} />;
           }
           return (
-            <div key={"e" + k} style={Object.assign(cellStyle(e.st), { left: x, top: y }, (e.tc || valColor) && (!e.st || e.st === "done") ? { color: e.tc || valColor } : {})}>
+            <div key={"e" + k} style={Object.assign(cellStyle(e.st), { left: x, top: y }, (e.tc || valColor) ? { color: e.tc || valColor } : {})}>
               {e.v}
               {e.sub && <span style={{ position: "absolute", right: 1, bottom: -1, fontSize: 12, color: DPC.ptr, fontWeight: 800 }}>{e.sub}</span>}
             </div>
@@ -199,9 +199,10 @@ export function RodBar({ pieces, p, total, cutAt, hiPiece, label }) {
 // Trestruktur for rekursjonstre: nodene har x (kolonne) og y (nivå). Tom node vises ikke.
 export function CallTree({ nodes, edges, width, height, pitch = 56 }) {
   const box = 40;
+  // Hele treet skaleres ned ved smal plass, slik at ingen noder eller tall skjules bak høyre kolonne.
   return (
-    <div style={{ overflowX: "auto", margin: "0 0 4px" }}>
-      <div style={{ position: "relative", width: width + 48, height, margin: "0 auto" }}>
+    <FitBox w={width + 48} h={height}>
+      <div style={{ position: "relative", width: width + 48, height }}>
         <svg width={width + 48} height={height} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
           {edges.map((e, k) => (
             <line key={"e" + k} x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} stroke={e.col || "var(--muted)"} strokeWidth="2" opacity={e.on ? 1 : 0.18} />
@@ -213,7 +214,7 @@ export function CallTree({ nodes, edges, width, height, pitch = 56 }) {
           return (
             <React.Fragment key={"nd" + k}>
               <div style={style}>{nd.n}</div>
-              {nd.val !== undefined && nd.val !== null && (
+              {(nd.valLabel || (nd.val !== undefined && nd.val !== null)) && (
                 <div style={{ position: "absolute", left: nd.x + box / 2 + 4, top: nd.y - 10, fontSize: 14, fontWeight: 800, color: nd.valCol || "#0e7490", whiteSpace: "nowrap" }}>{nd.valLabel || ("= " + nd.val)}</div>
               )}
               {nd.tag && (
@@ -223,7 +224,7 @@ export function CallTree({ nodes, edges, width, height, pitch = 56 }) {
           );
         })}
       </div>
-    </div>
+    </FitBox>
   );
 }
 
@@ -234,14 +235,17 @@ export function colorSteps(steps, map) {
   const keys = Object.keys(map);
   const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // x, y, w og v kan også stå i formler som max(x, y), og da skal de farges.
-  const FORMULA = ["x", "y", "w", "v"];
-  const res = keys.map(k => [k, new RegExp("(?<![\\wæøåÆØÅ\\[:])" + esc(k) + (FORMULA.indexOf(k) >= 0 ? "(?= = | =|_|\\[|, |\\))" : "(?= = | =|_|\\[)"), "g")]);
+  const res = keys.map(k => [k, new RegExp("(?<![\\wæøåÆØÅ\\[:])" + esc(k) + "(?= = | =|_|\\[| [−+] |\\)|\\]|, )", "g")]);
   const paint = t => {
     if (typeof t !== "string") return t;
     let s = t;
     for (const [k, re] of res) s = s.replace(re, "[[" + map[k] + ":" + k + "]]");
     return s;
   };
-  steps.forEach(st => { st.banner = paint(st.banner); st.what = paint(st.what); });
+  steps.forEach(st => {
+    // Et nei-svar er en del av forklaringen, ikke et feilmerke (ingen røde kryss).
+    if (st.cond && /Nei\s*$/.test(st.cond)) { st.what = st.cond.replace(/\s*Nei\s*$/, " Nei.") + " " + (st.what || ""); st.cond = ""; }
+    st.banner = paint(st.banner); st.what = paint(st.what);
+  });
   return steps;
 }
