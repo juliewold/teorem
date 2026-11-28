@@ -1,20 +1,21 @@
 // @ts-nocheck
 import "./lec7.css";
+import * as React from "react";
 import { CL } from "../shared/felles-algoritmefigurer";
-import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
+import { F7Player } from "./lec7-player";
+import { rt } from "../shared/felles-komponenter";
 
 // ---------- Forelesning 7: simuleringer med pseudokoden fra lysarkene ----------
 // GREEDY-ACTIVITY-SELECTOR: lysark trykt 138–145 (PDF 100–107). Pseudokoden er gjengitt linje for linje.
-//   Figuren følger lysark 98 (aktivitetene som bokser på en felles tidslinje).
-//   Eksempeldataene er CLRS 15.1 (elleve aktiviteter). De står ikke på lysarkene 138–145.
+//   Figuren følger lysark 98 (aktivitetene som bokser på en felles tidslinje). Data er som lysark 98 (CLRS 15.1).
 // HUFFMAN: lysark trykt 214–225 (PDF 123–134). Frekvensene A=5, B=9, C=12, D=13, E=16, F=35 er fra lysark 225.
-//   Treet tegnes med sirkelnoder og tegn under bladene, slik lysarkene gjør (s. 225).
+//   Treet tegnes med sirkelnoder og tegn under bladene, slik lysarkene gjør (s. 225). Treet er det samme som lysark 258.
 //
-// Fargene: hver variabel har én farge, brukt i pseudokoden (pseudoPal), i variabelpanelet (klasse) og
-// i den gule boksen ([[vX:…]]). Tallet på en aktiv node får variabelens farge. Den aktive markeringen er en ring.
+// Fargene: hver variabel har én farge i pseudokoden (pseudoPal), i variabelpanelet (klasse), i formler og i den gule boksen
+// ([[vX:…]]). Tallet på en aktiv node får variabelens farge. Den aktive markeringen er en ring.
 
 const A_ = "[[vA:A]]", K_ = "[[vk:k]]", M_ = "[[vm:m]]";
-const X_ = "[[vx:x]]", Y_ = "[[vy:y]]", Z_ = "[[vz:z]]", Q_ = "[[vQ:Q]]", N_ = "[[vn:n]]", I_ = "[[vi:i]]";
+const X_ = "[[vx:x]]", Y_ = "[[vy:y]]", Z_ = "[[vz:z]]", Q_ = "[[vQ:Q]]", I_ = "[[vi:i]]";
 
 // ---- GREEDY-ACTIVITY-SELECTOR ----
 export const ACT_NAMES = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11"];
@@ -32,6 +33,13 @@ export const ACT_CODE = [
 ];
 // Variabelfarger i pseudokoden. Samme farger som i variabelpanelet og den gule boksen.
 export const ACT_PAL = { A: "v-A", k: "v-k", m: "v-m", "s[m]": "v-s", "f[k]": "v-f" };
+export const ACT_VARS = [
+  { name: "A", cls: "v-A", note: "valgte aktiviteter så langt" },
+  { name: "k", cls: "v-k", note: "siste valgte aktivitet" },
+  { name: "m", cls: "v-m", note: "aktiviteten vi vurderer nå" },
+  { name: "s[m]", cls: "v-s", note: "starttiden til a_m" },
+  { name: "f[k]", cls: "v-f", note: "sluttiden til a_k (siste valgte)" }
+];
 
 export function actSteps() {
   const n = ACT_NAMES.length, out = [];
@@ -46,10 +54,10 @@ export function actSteps() {
       nxt: o.nxt || []
     });
   };
-  snap({ banner: "Elleve aktiviteter, sortert etter sluttid", what: "Sluttidene står i rekkefølge: 4, 5, 6, 7, 9, 9, 10, 11, 12, 14, 16.", why: "Den grådige regelen er: ta alltid den som slutter tidligst og som passer etter det vi allerede har valgt." });
+  snap({ banner: "Elleve aktiviteter, sortert etter sluttid", what: "Sluttidene står i rekkefølge: 4, 5, 6, 7, 9, 9, 10, 11, 12, 14, 16. Ingen aktiviteter er valgt ennå.", why: "Den grådige regelen er: ta alltid den som slutter tidligst og som passer etter det vi allerede har valgt." });
   sel.push(0);
   snap({ line: "1", banner: `${A_} = {a1}: a1 slutter tidligst (kl. 4)`, what: "a1 tas med først. Den slutter tidligst av alle, så den etterlater mest tid til de andre.", vars: [["A", names(sel)]] });
-  snap({ line: "2", banner: `${K_} = 1: siste valgte er a1`, what: "Vi ser nå bare på aktiviteter som starter etter at a1 er ferdig.", vars: [["k", 1], ["f[k]", ACT_F[0], "v-f"]] });
+  snap({ line: "2", banner: `${K_} = 1: siste valgte er a1`, what: "Vi ser nå bare på aktiviteter som starter etter at a1 er ferdig (kl. 4).", vars: [["k", 1], ["f[k]", ACT_F[0], "v-f"]] });
   for (let m = 1; m < n; m++) {
     cur = m; cmp++;
     const ok = ACT_S[m] >= ACT_F[k];
@@ -106,11 +114,10 @@ export function ActTimeline({ view }) {
 
 export function SimActivitySelector() {
   return (
-    <AlgoPlayer fit title="Greedy-Activity-Selector: elleve aktiviteter (CLRS 15.1)" steps={ACT_STEPS} codeLines={ACT_CODE} pseudoPal={ACT_PAL}
-      legend={[[CL.cur, "Vurderes nå"], [CL.ok, "Valgt"], ["#64748b", "Hoppes over (overlapper, stiplet)"], ["#b45309", "Siste valgte slutter her (k)"]]}
+    <F7Player title="Greedy-Activity-Selector: elleve aktiviteter (CLRS 15.1)" steps={ACT_STEPS} codeLines={ACT_CODE} pseudoPal={ACT_PAL}
+      varDefs={ACT_VARS}
       intro={"Vi vil velge flest mulig aktiviteter som ikke overlapper. Aktivitetene er sortert etter sluttid. Den brune streken viser sluttiden til siste valgte aktivitet (k)."}
-      varNotes={[["k", "siste valgte aktivitet"], ["m", "posisjonen vi ser på nå"], ["s[m]", "starttiden til aktivitet m"], ["f[k]", "sluttiden til siste valgte aktivitet"]]}
-      render={st => <ActTimeline view={st.view} />} />
+      render={st => <ActTimeline view={st.view} />} figH={312} explH={100} />
   );
 }
 
@@ -130,8 +137,17 @@ export const HUFF_CODE = [
   { n: "9", ln: 9, t: "  Insert(Q, z)", m: "Sett dette «tegnet» tilbake i køen." },
   { n: "10", ln: 10, t: "return Extract-Min(Q)", m: "Til slutt har vi bare én node i Q: roten i treet." }
 ];
-// Variabelfarger i pseudokoden. x, y og z er de samme som i figuren og den gule boksen.
+// Variabelfarger i pseudokoden. x, y og z er de samme som i figuren, panelet og den gule boksen.
 export const HUFF_PAL = { n: "v-n", i: "v-i", Q: "v-Q", x: "v-x", y: "v-y", z: "v-z" };
+export const HUFF_VARS = [
+  { name: "n", cls: "v-n", note: "antall tegn" },
+  { name: "i", cls: "v-i", note: "nummer på sammenslåingen" },
+  { name: "Q", cls: "v-Q", note: "prioritetskø: trærne som ikke er slått sammen" },
+  { name: "x", cls: "v-x", note: "minste tre i køen (venstre barn)" },
+  { name: "y", cls: "v-y", note: "nest minste tre (høyre barn)" },
+  { name: "z", cls: "v-z", note: "ny node som slår sammen x og y" },
+  { name: "z.freq", cls: "v-z", note: "frekvensen til z: x.freq + y.freq" }
+];
 // Tallfargen til en aktiv node er variabelens farge. Ringen markerer at den er aktiv.
 const HUFF_ROLE_COL = { x: "#7c3aed", y: "#65a30d", z: "#475569" };
 
@@ -194,16 +210,16 @@ export function huffSteps() {
   const q0 = HUFF_LETTERS.slice().sort((a, b) => htF(a) - htF(b));
 
   snap({ line: null, banner: "Vi vil gi hvert tegn en kode, slik at teksten blir kortest mulig", what: "Kodelengden til et tegn er dybden i treet. Alle tegnene skal få hver sin kode.", formula: "Bit totalt = Σ (frekvens · kodelengde)", queue: [] });
-  snap({ line: "1", banner: `${N_} = 6: seks tegn, altså seks løvnoder`, what: "Frekvensene: A = 5, B = 9, C = 12, D = 13, E = 16, F = 35.", vars: [["n", 6]], queue: [] });
+  snap({ line: "1", banner: `[[vn:n]] = 6: seks tegn, altså seks løvnoder`, what: "Frekvensene: A = 5, B = 9, C = 12, D = 13, E = 16, F = 35.", vars: [["n", 6]], queue: [] });
   snap({ line: "2", banner: `${Q_} = C: alle tegn legges i køen`, what: "Køen er sortert etter frekvens. Det minste står først.", vars: [["Q", chips(q0), "v-Q"]], queue: q0 });
 
   for (const m of HUFF_MERGES) {
     const { i, x, y, z, f, qBefore, qMid, qAfter } = m;
     snap({ line: ["3", "4"], banner: `${I_} = ${i}: ny node ${Z_}`, what: `Dette er sammenslåing ${i} av 5. Vi skal lage en ny node z.`, vars: [["i", i], ["Q", chips(qBefore), "v-Q"]], queue: qBefore });
     snap({ line: "5", banner: `${X_} = Extract-Min(${Q_}) = ${label(x)}`, what: `${label(x)} har den minste frekvensen i køen. Det blir x.`, vars: [["x", label(x)], ["Q", chips(qBefore), "v-Q"]], queue: qBefore, hi: [x], roles: { [x]: "x" } });
-    snap({ line: "6", banner: `${Y_} = Extract-Min(${Q_}) = ${label(y)}`, what: `${label(y)} er nest minst. Det blir y.`, vars: [["x", label(x)], ["y", label(y)]], queue: qBefore.filter(id => id !== x), hi: [x, y], roles: { [x]: "x", [y]: "y" } });
+    snap({ line: "6", banner: `${Y_} = Extract-Min(${Q_}) = ${label(y)}`, what: `${label(y)} er nest minst. Det blir y.`, vars: [["x", label(x)], ["y", label(y)], ["Q", chips(qBefore.filter(id => id !== x)), "v-Q"]], queue: qBefore.filter(id => id !== x), hi: [x, y], roles: { [x]: "x", [y]: "y" } });
     made.push(z);
-    snap({ line: ["7", "8"], banner: `${Z_}: ${x} blir venstre barn (0), ${y} høyre barn (1)`, what: `Frekvensen til ${Z_} er ${htF(x)} + ${htF(y)} = ${f}.`, formula: `z.freq = ${htF(x)} + ${htF(y)} = ${f}`, vars: [["x", label(x)], ["y", label(y)], ["z.freq", f, "v-z"]], queue: qMid, zid: z, roles: { [x]: "x", [y]: "y", [z]: "z" } });
+    snap({ line: ["7", "8"], banner: `${Z_}: ${x} blir venstre barn (0), ${y} høyre barn (1)`, what: `Frekvensen til ${Z_} er ${htF(x)} + ${htF(y)} = ${f}.`, formula: `[[vz:z.freq]] = ${htF(x)} + ${htF(y)} = ${f}`, vars: [["x", label(x)], ["y", label(y)], ["z.freq", f, "v-z"]], queue: qMid, zid: z, roles: { [x]: "x", [y]: "y", [z]: "z" } });
     snap({ line: "9", banner: `Insert(${Q_}, ${Z_}): ${label(z)} settes tilbake i køen`, what: `Køen er nå: ${chips(qAfter)}`, vars: [["Q", chips(qAfter), "v-Q"]], queue: qAfter });
   }
 
@@ -224,14 +240,14 @@ export function huffSteps() {
 }
 export const HUFF_STEPS = huffSteps();
 
-// Tegner treet nedenfra og opp. Alle noder som er laget, vises hele tiden på samme plass.
-export function HuffView({ st }) {
+// Figuren: treet, alltid på samme plass. Tegnene står under bladene.
+export function HuffFigure({ st }) {
   const W = 480, H = 300, colX = s => 40 + s * 80, rowY = r => 252 - r * 56, R = 17;
   const made = st.made || [];
-  const queue = st.queue || [];
   const hi = st.hi || [];
   const roles = st.roles || {};
   const path = st.path || null;
+  const queue = st.queue || [];
   const onPath = (a, b) => path && path.includes(a) && path.includes(b) && Math.abs(path.indexOf(a) - path.indexOf(b)) === 1;
   const edges = [];
   made.forEach(id => {
@@ -248,33 +264,38 @@ export function HuffView({ st }) {
       );
     });
   });
-  // Rolle: x, y eller z. Tallet får variabelens farge, og den aktive markeringen er ringen.
-  const roleOf = id => roles[id] || null;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} style={{ height: 262, width: "auto", maxWidth: "100%", display: "block", margin: "0 auto" }} role="img" aria-label="Huffman-treet">
+      {edges}
+      {made.map(id => {
+        const d = HT[id];
+        const cx = colX(d.slot), cy = rowY(d.row);
+        const active = hi.includes(id), isNew = st.zid === id, inQueue = queue.includes(id);
+        const role = roles[id] || null;
+        const stroke = active ? CL.cur : isNew ? HUFF_ROLE_COL.z : inQueue ? CL.idle : "var(--fg)";
+        const fill = active ? CL.cur + "33" : "var(--surface)";
+        const numCol = role ? HUFF_ROLE_COL[role] : "var(--fg)";
+        return (
+          <g key={id}>
+            <circle cx={cx} cy={cy} r={R} fill={fill} stroke={stroke} strokeWidth={active || isNew ? 3 : 2} strokeDasharray={isNew ? "5 4" : undefined} />
+            <text x={cx} y={cy + 5} textAnchor="middle" fontSize="14" fontWeight="800" style={{ fill: numCol }}>{d.f}</text>
+            {d.kids === null && <text x={cx} y={cy + R + 17} textAnchor="middle" fontSize="16" fontWeight="800" style={{ fill: "var(--fg)" }}>{id}</text>}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// Området under figuren: formel, tabell eller køen, alltid med samme høyde.
+export function HuffExtra(st) {
+  const queue = st.queue || [];
+  const hi = st.hi || [];
   return (
     <div>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 480, display: "block", margin: "0 auto" }} role="img" aria-label="Huffman-treet">
-        {edges}
-        {made.map(id => {
-          const d = HT[id];
-          const cx = colX(d.slot), cy = rowY(d.row);
-          const active = hi.includes(id), isNew = st.zid === id, inQueue = queue.includes(id);
-          const role = roleOf(id);
-          const stroke = active ? CL.cur : isNew ? HUFF_ROLE_COL.z : inQueue ? CL.idle : "var(--fg)";
-          const fill = active ? CL.cur + "33" : "var(--surface)";
-          const numCol = role ? HUFF_ROLE_COL[role] : "var(--fg)";
-          return (
-            <g key={id}>
-              <circle cx={cx} cy={cy} r={R} fill={fill} stroke={stroke} strokeWidth={active || isNew ? 3 : 2} strokeDasharray={isNew ? "5 4" : undefined} />
-              {/* Inline stil: en global SVG-regel overstyrer fill-attributtet. */}
-              <text x={cx} y={cy + 5} textAnchor="middle" fontSize="14" fontWeight="800" style={{ fill: numCol }}>{d.f}</text>
-              {d.kids === null && <text x={cx} y={cy + R + 17} textAnchor="middle" fontSize="16" fontWeight="800" fill="var(--fg)">{id}</text>}
-            </g>
-          );
-        })}
-      </svg>
-      {st.formula && <div style={{ textAlign: "center", fontSize: 18, fontWeight: 800, margin: "4px 0 6px" }}>{st.formula}</div>}
+      {st.formula && <div style={{ textAlign: "center", fontSize: 17, fontWeight: 800, margin: "2px 0 6px" }}>{rt(st.formula)}</div>}
       {st.table && (
-        <div style={{ overflowX: "auto", margin: "0 0 8px" }}>
+        <div style={{ overflowX: "auto", margin: "0 0 4px" }}>
           <table className="tab" style={{ margin: "0 auto" }}>
             <thead><tr>{st.table.cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
             <tbody>{st.table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} style={{ fontWeight: j === 0 ? 800 : 400 }}>{c}</td>)}</tr>)}</tbody>
@@ -282,9 +303,9 @@ export function HuffView({ st }) {
         </div>
       )}
       {!st.table && queue.length > 0 && (
-        <div style={{ marginTop: 6 }}>
+        <div>
           <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700, marginBottom: 4 }}>Prioritetskø Q (minst frekvens først)</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, minHeight: 34 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {queue.map(id => (
               <span key={"q" + id} style={{ border: "2px solid " + (hi.includes(id) ? CL.cur : CL.idle), borderRadius: 10, padding: "2px 8px", fontWeight: 800, background: hi.includes(id) ? CL.cur + "33" : "transparent" }}>{id}:{htF(id)}</span>
             ))}
@@ -297,10 +318,9 @@ export function HuffView({ st }) {
 
 export function SimHuffman() {
   return (
-    <AlgoPlayer fit title="Huffman: slå sammen de to minste trærne (CLRS 15.3)" steps={HUFF_STEPS} codeLines={HUFF_CODE} pseudoPal={HUFF_PAL}
-      legend={[[CL.cur, "Ring: hentes ut nå (x og y)"], ["#475569", "Stiplet: ny node z"], [CL.idle, "I køen"]]}
-      intro={"Huffman bygger treet nedenfra. Vi slår sammen de to minste trærne, og setter det nye treet tilbake i køen. Sjeldne tegn havner dypt i treet, og får lange koder."}
-      varNotes={[["n", "antall tegn"], ["x", "det minste treet i køen (venstre barn)"], ["y", "det nest minste treet (høyre barn)"], ["z", "den nye noden"], ["Q", "trærne som ikke er slått sammen ennå"]]}
-      render={st => <HuffView st={st} />} />
+    <F7Player title="Huffman: slå sammen de to minste trærne (CLRS 15.3)" steps={HUFF_STEPS} codeLines={HUFF_CODE} pseudoPal={HUFF_PAL}
+      varDefs={HUFF_VARS}
+      intro={"Huffman bygger treet nedenfra: vi slår sammen de to minste trærne. Sjeldne tegn havner dypt, og får lange koder."}
+      render={st => <HuffFigure st={st} />} extra={HuffExtra} figH={272} extraH={196} explH={90} />
   );
 }

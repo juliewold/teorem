@@ -35,3 +35,7 @@
 .fl-root .var-name.v-verdi { color: #4f46e5; }
 .fl-root .c-vrest { color: #92400e; font-weight: 800; }
 .fl-root .c-vverdi { color: #4f46e5; font-weight: 800; }
+
+/* C[i] (bit i i den kodede teksten) i Decode-PFC: samme farge i pseudokode, panel og utskrift. */
+.fl-root .v-C, .fl-root .pseudo .v-C { color: #4d7c0f; font-weight: 800; }
+.fl-root .var-name.v-C { color: #4d7c0f; }
