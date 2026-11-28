@@ -73,7 +73,7 @@ export const HR = {
   bytt: { t: "bytt", c: CL.mov },
   ok: { t: "ferdig", c: CL.ok },
   done: { t: "ferdig", c: BLK },
-  riktig: { t: "riktig plass", c: CL.ok }
+  riktig: { t: "ok", c: CL.ok }
 };
 // Felles felt for et steg: tabell og tre med gitte roller.
 export function frame(S, roles) { const it = heapItems(S, roles); return { row: it.row, tree: it.tree, edges: it.edges, groups: it.groups }; }
