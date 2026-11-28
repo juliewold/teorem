@@ -128,8 +128,8 @@ export const LECTURE8 = {
               <thead><tr><th></th><th>Nabolister</th><th>Nabomatrise</th></tr></thead>
               <tbody>
                 <tr><td><b>Plass</b></td><td>{rt("$\\Theta(V + E)$")}</td><td>{rt("$\\Theta(V^2)$")}</td></tr>
-                <tr><td><b>Finnes kanten $u \\to v$?</b></td><td>{rt("$O(\\deg u)$")}</td><td>{rt("$\\Theta(1)$")}</td></tr>
-                <tr><td><b>Gå gjennom naboene til $u$</b></td><td>{rt("$\\Theta(\\deg u)$")}</td><td>{rt("$\\Theta(V)$")}</td></tr>
+                <tr><td><b>{rt("Finnes kanten $u \\to v$?")}</b></td><td>{rt("$O(\\deg u)$")}</td><td>{rt("$\\Theta(1)$")}</td></tr>
+                <tr><td><b>{rt("Gå gjennom naboene til $u$")}</b></td><td>{rt("$\\Theta(\\deg u)$")}</td><td>{rt("$\\Theta(V)$")}</td></tr>
               </tbody>
             </table>
             <div className="rule"><b>Huskeregel:</b> {rt("nabolister bruker $\\Theta(V + E)$ plass og passer til traversering. Matrisen bruker $\\Theta(V^2)$ og passer til raske oppslag av kanter. I en urettet graf er matrisen symmetrisk.")}</div>
@@ -152,7 +152,7 @@ export const LECTURE8 = {
               </tbody>
             </table>
             <div className="rule"><b>Traverseringstre:</b> {rt("kantene vi går gjennom første gang vi oppdager en node, altså [[pi8:$\\pi$]]-pekerne, danner et tre. BFS gir et BFS-tre, og DFS gir en skog av DFS-trær.")}</div>
-            <ExamSection ids={["e25d-6"]} />
+            <div style={{ overflowX: "auto" }}><ExamSection ids={["e25d-6"]} /></div>
             <h3>Generell traversering</h3>
             <PseudoBlock title="Traverse(G, u)" lines={["print u", "adj = G.Adj[u]", "delete u from G", "for each v ∈ adj", "  Traverse(G, v)", "add u back to G"]} />
             <PseudoBlock title="Traverse′(G, u)" lines={["print u", "u.color = gray", "for each v ∈ G.Adj[u]", "  if v.color == white", "    Traverse′(G, v)", "u.color = black"]} />
@@ -172,14 +172,14 @@ export const LECTURE8 = {
             <div className="rule"><b>Hovedidé:</b> {rt("først alle nodene ett steg fra [[s8:$s$]], så de to steg fra [[s8:$s$]], og så videre. [[q8:$Q$]] er køen: først inn, først ut. $G.Adj[u]$ er listen over naboene til [[u8:$u$]].")}</div>
             <SimBFS />
             <h3>Korteste vei uten vekter</h3>
-            <div className="rule"><b>Avstand:</b> {rt("[[d8:$d[v]$]] er antall kanter fra [[s8:$s$]] til [[v8:$v$]]. Veien skriver vi ut ved å følge [[pi8:$\\pi$]]-pekerne bakover.")}</div>
+            <div className="rule"><b>Avstand:</b> {rt("[[d8:$v.d$]] er antall kanter fra [[s8:$s$]] til [[v8:$v$]]. Veien skriver vi ut ved å følge [[pi8:$\\pi$]]-pekerne bakover.")}</div>
             <BfsPathFig />
             <PseudoBlock title="Print-Path(G, s, v)" lines={["if v == s", "  print s", "elseif v.π == nil", "  print “no path from” s “to” v", "else Print-Path(G, s, v.π)", "  print v"]} />
             <div className="warn"><b>Viktig:</b> {rt("BFS gir korteste vei bare når alle kantene veier like mye. Med ulike vekter må vi bruke Dijkstra (forelesning 10).")}</div>
             <Fordyp tittel="Hvorfor er d lik korteste avstand?">
               <ol className="plain">
                 <li>{rt("Køen har $d$-verdier i ikke-synkende rekkefølge, og forskjellen mellom første og siste er høyst 1 (CLRS 20.2).")}</li>
-                <li>{rt("Når [[v8:$v$]] oppdages fra [[u8:$u$]], settes $d[v] = d[u] + 1$.")}</li>
+                <li>{rt("Når [[v8:$v$]] oppdages fra [[u8:$u$]], settes $v.d = u.d + 1$.")}</li>
                 <li>{rt("Derfor er $d[v]$ lik korteste avstand for alle $v$, ved induksjon over avstanden: en node på avstand $k$ er nabo til en node på avstand $k - 1$, og den blir oppdaget derfra.")}</li>
               </ol>
             </Fordyp>
@@ -187,7 +187,7 @@ export const LECTURE8 = {
             <Fordyp tittel="Utledning av kjøretiden">
               <RuntimeDerivation title="BFS" code={[["1–4", "for each u ≠ s: hvit, d = ∞, π = NIL"], ["10", "while Q ≠ ∅"], ["11", "u = Dequeue(Q)"], ["12", "for each v ∈ G.Adj[u]"], ["13–17", "if v hvit: oppdag, Enqueue"], ["18", "u.color = black"]]} cols={["Antall ganger"]} lineColors={{ "1–4": "blue", "10": "purple", "11": "teal", "12": "orange", "13–17": "pink", "18": "green" }} rows={[{ line: "1–4", code: "initialisering", counts: ["$|V| - 1$"], why: "én gang per node" }, { line: "10", code: "while Q ≠ ∅", counts: ["$|V| + 1$"], why: "én test per node som køes, pluss én som stopper" }, { line: "11", code: "Dequeue(Q)", counts: ["$|V|$"], why: "hver node køes og tas ut høyst én gang" }, { line: "12", code: "for each v ∈ G.Adj[u]", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "13–17", code: "if v hvit: oppdag", counts: ["$\\Theta(E)$"], why: "én test per kant. Oppdagelsen skjer høyst $|V|$ ganger" }, { line: "18", code: "u.color = black", counts: ["$|V|$"], why: "én gang per node" }]} sums={["[[u8:$(|V| - 1)$]] + [[purple:$(|V| + 1)$]] + [[teal:$|V|$]] + [[orange:$\\Theta(E)$]] + [[pink:$\\Theta(E)$]] + [[green:$|V|$]] = [[green:$\\Theta(V + E)$]]"]} result="$\\Theta(V + E)$." />
             </Fordyp>
-            <ExamSection ids={["e24a-7", "e26a-1"]} />
+            <div style={{ overflowX: "auto" }}><ExamSection ids={["e24a-7", "e26a-1"]} /></div>
           </div>
         );
       }
@@ -213,7 +213,7 @@ export const LECTURE8 = {
             <Fordyp tittel="Utledning av kjøretiden">
               <RuntimeDerivation title="DFS" code={[["1–3", "for each u: hvit, π = nil"], ["4", "time = 0"], ["5–7", "for each u: if hvit, DFS-Visit(G, u)"], ["V1–V3", "time = time + 1, u.d = time, u.color = gray"], ["V4–V7", "for each v ∈ G.Adj[u], if hvit: DFS-Visit"], ["V8–V10", "time = time + 1, u.f = time, u.color = black"]]} cols={["Antall ganger"]} lineColors={{ "1–3": "blue", "4": "purple", "5–7": "teal", "V1–V3": "orange", "V4–V7": "pink", "V8–V10": "green" }} rows={[{ line: "1–3", code: "init", counts: ["$|V|$"], why: "én gang per node" }, { line: "4", code: "time = 0", counts: ["1"], why: "kjøres én gang" }, { line: "5–7", code: "hovedløkken", counts: ["$|V|$"], why: "én test per node" }, { line: "V1–V3", code: "start på u", counts: ["$|V|$"], why: "DFS-Visit kalles én gang per node" }, { line: "V4–V7", code: "naboløkken", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "V8–V10", code: "slutt på u", counts: ["$|V|$"], why: "én gang per node" }]} sums={["[[u8:$|V|$]] + [[purple:$1$]] + [[teal:$|V|$]] + [[orange:$|V|$]] + [[pink:$\\Theta(E)$]] + [[green:$|V|$]] = [[green:$\\Theta(V + E)$]]"]} result="$\\Theta(V + E)$." />
             </Fordyp>
-            <ExamSection ids={["e25d-20"]} />
+            <div style={{ overflowX: "auto" }}><ExamSection ids={["e25d-20"]} /></div>
           </div>
         );
       }
@@ -246,10 +246,10 @@ export const LECTURE8 = {
             <div className="rule"><b>DAG</b> (directed acyclic graph): en rettet graf uten sykler.</div>
             <div className="rule"><b>Topologisk sortering:</b> {rt("en rekkefølge av nodene der alle kanter [[u8:$u$]] → [[v8:$v$]] har [[u8:$u$]] før [[v8:$v$]]. En DAG kan ha flere gyldige rekkefølger.")}</div>
             <SimTopo />
-            <div className="rule"><b>Hvorfor virker det?</b> {rt("hvis det finnes en kant [[u8:$u$]] → [[v8:$v$]], må [[v8:$v$]] være ferdig før [[u8:$u$]]. Ellers ville [[v8:$v$]] vært grå da [[u8:$u$]] sjekket kanten, og det ville vært en bakoverkant. Derfor er [[f8:$f[u]$]] større enn [[f8:$f[v]$]], og [[u8:$u$]] kommer før i listen.")}</div>
+            <div className="rule"><b>Hvorfor virker det?</b> {rt("hvis det finnes en kant [[u8:$u$]] → [[v8:$v$]], må [[v8:$v$]] være ferdig før [[u8:$u$]]. Ellers ville [[v8:$v$]] vært grå da [[u8:$u$]] sjekket kanten, og det ville vært en bakoverkant. Derfor er [[f8:$u.f$]] større enn [[f8:$v.f$]], og [[u8:$u$]] kommer før i listen.")}</div>
             <div className="warn"><b>Sykel:</b> {rt("en graf med en sykel kan ikke sorteres topologisk. Den første noden i sykelen må komme før seg selv.")}</div>
             <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(V + E)$: DFS pluss å legge til hver node først i en liste.")}</div>
-            <ExamSection ids={["e26a-17"]} />
+            <div style={{ overflowX: "auto" }}><ExamSection ids={["e26a-17"]} /></div>
           </div>
         );
       }
@@ -268,7 +268,7 @@ export const LECTURE8 = {
             <Fordyp tittel="Hvorfor virker det?">
               <p>{rt("Noden med størst [[f8:$f$]] ligger i en komponent som ingen andre komponenter har kanter inn til. I $G^T$ peker den komponenten ikke ut til andre komponenter, så DFS fra den finner nøyaktig den komponenten.")}</p>
             </Fordyp>
-            <ExamSection ids={["e25d-10"]} />
+            <div style={{ overflowX: "auto" }}><ExamSection ids={["e25d-10"]} /></div>
           </div>
         );
       }
@@ -279,7 +279,7 @@ export const LECTURE8 = {
           <div>
             <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene er fra øving 8 og hører til forelesning 8. Du øver på nabolister og nabomatriser, BFS og DFS, topologisk sortering, sterke komponenter og kantklassifisering. Løsningene følger lf-08.")}</div>
             <div className="warn"><b>Ikke med her:</b> {rt("refleksjon (oppgave 1), og oppgaver som krever kode eller innlevering. Oppgavene som er med, er dekket i temaene over. Hele listen med begrunnelse står i dokumentasjonen.")}</div>
-            <table className="tab">
+            <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th>Oppg.</th><th>Tema</th><th>Status</th></tr></thead>
               <tbody>
                 <tr><td>2</td><td>Nabolister: hvilken graf</td><td>Dekket i tema 1 (nabolister)</td></tr>
@@ -303,7 +303,7 @@ export const LECTURE8 = {
                 <tr><td>26</td><td>Topologisk sortering med lenket liste og dynamisk tabell</td><td>Dekket i tema 6. Datastrukturen er støttestoff (B5)</td></tr>
                 <tr><td>27</td><td>Traversering med prioritetskø: Dijkstra</td><td>Dekket i tema 2. Dijkstra er forelesning 10</td></tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
         );
       }
