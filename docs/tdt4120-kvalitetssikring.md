@@ -1425,6 +1425,59 @@ Overordnede læringsmål: X2, X4 og X5 er dekket av temaene om kjøretid, korrek
 - `lec8-tegning.tsx` har gamle BFS- og DFS-simuleringer som ikke brukes lenger. De kan ryddes når forelesning 12 er gjennomgått.
 - `SimSCC` i `forelesning-12/sim-ekstra.tsx` brukes ikke av F8 lenger.
 
+## Status: forelesning 8, runde 4 (2026-11-28, klar for godkjenning)
+
+**Forelesning 8 er faglig kvalitetssikret og klar for Julies godkjenning.** Godkjenningen erstatter ikke denne kontrollen.
+
+**Pensumdekning (H = pensumheftet side 10, Z = side v):**
+
+| Mål | Dekket i | Kontroll |
+|---|---|---|
+| H1 Grafimplementasjon | Tema 1 | Nabolister, nabomatrise og Θ-kostnader. Samme graf i tre former, med samme kant markert. |
+| H2 BFS og korteste vei uten vekter, inkl. Print-Path | Tema 3 og algoritmebanken | BFS 48 steg på CLRS figur 20.3. Print-Path: pseudokode linje 1–6 kontrollert mot lysark 913–915. Egen forklaring i tema 3. Simulering i forelesning 10. |
+| H3 DFS, parentesteoremet, hvit-sti-teoremet | Tema 4 | DFS 26 steg på CLRS figur 20.4. Parentesteoremet og hvit-sti-teoremet er i fordypning med bevis. |
+| H4 Kantklassifisering | Tema 5 | Alle fire kanttyper vises i DFS-simuleringen. Tabell over kanttypene med eksempel. |
+| H5 Topologisk sortering | Tema 6 | 36 steg på lysark 130. Listen bygges fra fronten. Korrekthetsargument i fordypning. |
+| H6 Sterkt sammenhengende komponenter | Tema 7 | 73 steg på lysark 161, i fem faser. Korrekthetsargument i fordypning. |
+| H7 DFS med stakk | Tema 4 | Beskrevet i teksten. Lysarkene har ingen egen pseudokode, og det er merket i teksten. |
+| H8 Traverseringstrær | Tema 2 og 3 | π-pekere i BFS og DFS. DFS-skog i DFS-simuleringen. |
+| H9 Traversering med vilkårlig prioritetskø (merket «!») | Tema 2 | Egen simulering `SimH9`, 21 steg, på BFS-grafen. Appendiks F er kilde. Ingen pseudokode av egen laging. |
+| Z1–Z6 for algoritmer | Problem, forutsetninger, trinnvis utførelse, korrekthet, styrker og svakheter, kjøretid | Alle fire algoritmer har input, output, korrekthet og kjøretid i algoritmebanken. |
+| Z4 Korrekthetsbevis (merket «!») | Fordypning i tema 3, 4, 6 og 7 | BFS: d er korteste avstand (induksjon). DFS: parentes- og hvit-sti-teoremet. Topo: bakoverkant gir sykel. SCC: noden med størst f ligger i en kildekomponent. |
+| Z7–Z8 for datastrukturer | Nabolister, nabomatrise (tema 1), kø og stakk (tema 2) | Minnerepresentasjon i tema 1. |
+| Z9–Z10 for problemer | Input og output i tema 1 (graf), tema 3 (korteste vei), tema 6 (topologisk sortering) | Input og output står i algoritmebanken. |
+
+**Kilder:**
+- Pensumheftet 2026 (lokalt): forelesning 8, appendiks F (side 36), læringsmål H1–H9 og Z1–Z10.
+- Lysarkene `forelesn08_kort.pdf` (lokalt): BFS PDF 189–212, DFS PDF 80–93, topo PDF 124–127, SCC PDF 158–161, Print-Path PDF 215–220. Alle pseudokoder kontrollert linje for linje.
+- CLRS 4. utg. (lokalt): kapittel 20 på PDF 577–606. Figur 20.3 (BFS) og 20.4 (DFS) er bruk som eksempelgrafer. Kapittelets pseudokode er identisk med `BFS_CODE` og `DFS_CODE`.
+- Emnesiden `algdat.idi.ntnu.no`: åpnet.
+- Visualiseringer studert: VisuAlgo (graphds, dfsbfs: DFS, BFS, topologisk sortering), USFCA Galles (BFS, DFS). VisuAlgo SCC var ikke tilgjengelig i denne runden (menyen klappet sammen to ganger). Lysark 161 og CLRS er brukt for SCC i stedet.
+
+**Visuell kontroll som er gjort (Chrome, 1429 × 796):**
+- BFS: alle 48 steg lest av i nettleseren og sett på skjermbilde.
+- DFS: alle 26 steg lest av og sett.
+- Topologisk sortering: alle 36 steg lest av og sett.
+- SCC: alle 73 steg lest av og sett. Fase 1 viser første DFS sine d og f, med etiketter `d=` og `f=`. Fase 3 viser G^T med kantlisten. Fase 4 viser andre DFS sine d og f. Fase 5 viser komponentene med rammer.
+- H9: alle 21 steg lest av i nettleseren. Sluttilstanden viser rekkefølge 1–9.
+- Nettbrett (768 px): ingen sideoverløp på alle sider, og SCC-simuleringen ble sett på skjermbilde.
+- Mobil (375 px): ingen sideoverløp på alle sider.
+
+**Funn og rettelser i denne runden:**
+- BFS-grafen var 3. utgave, ikke 4. utgave. Den er byttet til CLRS figur 20.3.
+- DFS-grafen er stilt opp som CLRS figur 20.4.
+- SCC blandet første og andre DFS sine tider i visningen. Nå er de adskilt, med etiketter som sier hvilken DFS de tilhører.
+- d og f står til høyre for hver node, og etikettene er flyttet opp over horisontale kanter.
+- Topo-tabellen er fjernet, fordi den klippet navn og dupliserte d og f.
+- H9-runtime: en setning var feil («høyst én innsetting per kant»). Nå står at hver node settes inn og tas ut én gang, og at hver kant gir høyst én prioritetsoppdatering.
+- PRINT-PATH: lagt inn en setning i tema 3 som forklarer hvorfor stien skrives i riktig rekkefølge.
+
+**Restpunkter (ingen blokkerer godkjenning):**
+1. **VisuAlgo SCC** kunne ikke studeres. Lysark 161 og CLRS er brukt. Det er et gjenstående punkt for kvalitetsdokumentet, men ikke for faglig innhold.
+2. **Eksempelgrafer:** BFS og DFS bruker CLRS 4. utgave, ikke lysarkene. Det er tillatt etter instruksen, og det er merket i kilder over.
+3. **Øving 8 og eksamenskort** er ikke gjennomgått. Det er bedt om å vente.
+4. **Algoritmebanken:** BFS, DFS, topologisk sortering og SCC er oppdatert. Hele algoritmebanken er ikke gjennomgått steg for steg, bare de fire simuleringene som hører til forelesning 8 og PRINT-PATH.
+
 ## Status: forelesning 8, runde 3 (2026-11-28, ikke klar for godkjenning)
 
 **Forelesning 8 er ikke godkjent.** Denne runden erstatter de forrige. Åpne punkter står nederst.
