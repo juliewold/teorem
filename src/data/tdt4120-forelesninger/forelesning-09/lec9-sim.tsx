@@ -398,12 +398,12 @@ export function ForestBoard({ p, rk, cur, path, changed }) {
         {DS_NAMES.map(x => {
           const [xx, yy] = DS_POS[x];
           const onPath = pa.indexOf(x) >= 0;
-          const fill = cur === x ? CL.cur : onPath ? CL.cmp : "var(--surface)";
-          const txt = cur === x || onPath ? "#ffffff" : "var(--fg)";
+          const fill = onPath ? CL.cmp : "var(--surface)";
+          const txt = onPath ? "#ffffff" : "var(--fg)";
           const isRoot = p[x] === x;
           return (
             <g key={x}>
-              <circle cx={xx} cy={yy} r={GR_R} style={{ fill, stroke: cur === x ? CL.ptr : isRoot ? CL.ptr : "#64748b", strokeWidth: cur === x || isRoot ? 4 : 2 }} />
+              <circle cx={xx} cy={yy} r={GR_R} style={{ fill, stroke: cur === x ? "#2563eb" : isRoot ? CL.ptr : "#64748b", strokeWidth: cur === x || isRoot ? 4 : 2 }} />
               <text x={xx} y={yy + 5} textAnchor="middle" style={{ fill: txt, fontWeight: 800, fontSize: 15 }}>{x}</text>
               <text x={xx + GR_R + 4} y={yy + 4} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>r={rk[x]}</text>
             </g>
@@ -414,7 +414,7 @@ export function ForestBoard({ p, rk, cur, path, changed }) {
   );
 }
 
-export const DS_LEG = [["var(--surface)", "Hvit: egen mengde eller ikke berørt"], [CL.cmp, "Blå: på stien FIND-SET går gjennom"], [CL.cur, "Gul: noden vi jobber med"], [CL.ok, "Grønn: peker som nettopp ble endret"], [CL.ptr, "Lilla ring: representant (rot)"]];
+export const DS_LEG = [["var(--surface)", "Hvit: egen mengde eller ikke berørt"], [CL.cmp, "Blå fyll: på stien FIND-SET går gjennom"], ["#2563eb", "Blå ring: x, noden vi jobber med"], [CL.ok, "Grønn: peker som nettopp ble endret"], [CL.ptr, "Lilla ring: representant (rot)"]];
 export function SimForestDS() {
   return (
     <AlgoPlayer fit varsOpen codeMaxH="none" title="Disjunkte mengder som skog: MAKE-SET, UNION og FIND-SET" steps={DS_STEPS} codeLines={DS_CODE} legend={DS_LEG}
