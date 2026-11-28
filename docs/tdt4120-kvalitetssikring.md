@@ -13,6 +13,14 @@ pensumsjekklister. Dekning, status og åpne punkter står her.
 - Alt arbeid gjøres lokalt. Ingenting pushes, merges, publiseres eller gjøres til PR uten at Julie ber om det. Utviklingsserveren skal kjøre. Commit i små, logiske commits, med engelske meldinger.
 - Forelesning 5 er godkjent. Forelesning 6 er under kvalitetssikring og venter på Julies godkjenning. Ikke begynn på forelesning 7, eksamens- eller øvingsoppgaver før Julie ber om det.
 
+## Varig kvalitetskrav (gjelder alle forelesninger)
+
+Julie har gitt dette kravet. Det gjelder alle forelesninger fremover, og det står her ordrett:
+
+> Brukeren er nybegynner og skal lære pensum fra nettsiden. Brukerens godkjenning er primært en vurdering av pedagogikk, forståelighet og visuell utforming. Den erstatter aldri selvstendig faglig kvalitetssikring mot de offisielle kildene. Dette gjelder alle forelesninger fremover. Arbeid kun med forelesning 6 nå. Ikke endre andre forelesninger, ikke push, merge eller publiser. Fullfør kvalitetssikringen før du ber om godkjenning igjen. La utviklingsserveren fortsette å kjøre.
+
+Konsekvens: før en forelesning sendes til godkjenning, er den faglig kontrollert mot pensumheftet 2026, de offisielle lysarkene, CLRS 4th ed. og F1–F9 og Z1–Z10. Hvert steg i simuleringene er kontrollert i nettleseren med skjermbilde. Forklaringene er lest som en nybegynner ville lese dem. Julies godkjenning kommer etterpå og erstatter ikke denne kontrollen.
+
 ## Godkjenningsstatus og restpunkter
 
 | Forelesning | Status |
@@ -798,6 +806,64 @@ Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_k
   På 375 px scroller figuren horisontalt inne i boksen. Dokumentet har ingen horisontal sidescrolling. Figuren er ikke bygget om, fordi den er delt med andre forelesninger.
 - Konsollen viste ved første innlasting React-advarsler om dupliserte nøkler. De kommer ikke når man bytter mellom sidene. Kilden er ikke funnet.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
+
+## Status: forelesning 6, runde 4 (2026-11-28, godkjenning trukket tilbake)
+
+Julie trakk godkjenningen av forelesning 6. Denne runden er svar på de fem punktene hun ga: variabelfarger i rekursjonstreet, gul boks, røde kryss, Cut-Rod for nybegynnere og navigasjonsknapper.
+
+**Fargekoding og aktiv markering**
+- Aktiv node i rekursjonstreet og memo-treet markeres med en lilla ytre ring. Variabelfargen brukes på tallene og teksten (`n` rosa), ikke på den aktive noden.
+- Aktiv tabellcelle har lilla fylling. Teksten i cellen har variabelfargen (`r` grønn, `c` oliven, `K` indigo, `s` ravgul).
+- Variabelnavn i den gule boksen farges etter samme palett som variabelpanelet og pseudokoden.
+- Pseudokoden for hver simulering har sin egen palett (opt-in `pseudoPal`). DOM-kontroll i bottom-up viser: `n` rosa, `j` oransje, `q` cyan, `i` blå, `p` brun og `r` grønn. Den globale paletten `PSEUDO_COL` er uendret.
+
+**Røde kryss**
+- Nei-svar på betingelser vises som vanlig tekst («… Nei.»). Ingen steg har rødt kryss på gyldige kall. ✓ betyr gyldig tilstand.
+
+**Cut-Rod: ombygd for nybegynnere** (`lec6-rod-sim.tsx`, `recSteps`)
+- Intro: hver node er ett kall. Tallet i noden er lengden `n` på staven som gjenstår.
+- Forgrening: linje 5 lager ett kall for hver bit `i = 1 … n`. Teksten sier hvilken `i`, og at det nye kallet har `n − i`.
+- Grunntilfelle: `n = 0` gir `q = 0`, fordi det ikke er stav igjen. Dette trenger ikke lagres.
+- Pris: `q′ = p[i] + Cut-Rod(n − i)`, og `q = max{q, q′}` med tallene skrevet ut i hvert steg.
+- Retur: verdien sendes opp til kallet som laget dette kallet. Der brukes den i `q′`.
+- Gjentatte delproblemer: tellerne «Kall», «Gjentatte kall» og «Ulike delproblemer». For `n = 4`: 16 kall, 5 ulike delproblemer.
+- Memoisering: oppslag med «Er n i cachen? Ja/Nei». Et treff blir grønt, og kallene under treffet forsvinner.
+- Kontrollert: Cut-Rod(4) = 10 (med første bit 2), 16 kall, 5 ulike. Memo: 4 utregninger og 3 oppslag.
+
+**Feil funnet og rettet i denne runden**
+1. *Memo:* hvert treff ble først vist som «Nei» og så som «Ja». Nå vises treffet i ett steg, med «Ja». Simuleringen er 27 steg (før 30). Kontrollert i steg 14, 21 og 23.
+2. *Rekursjonstreet var bredere enn kolonnen:* de høyre nodene lå bak høyre kolonne, og brukeren måtte rulle for å se dem. `CallTree` skaleres nå med `FitBox`, som DP-tabellene. Kontrollert på siste steg: hele treet vises.
+3. *Avstand mellom nodene:* en test med avstand 72 ga overlapp mellom `q`-etiketter og søsken. Avstanden er tilbake til 84.
+4. *Stavkapping, steg 1:* «pris 9» under hele staven ble ikke forklart. Teksten sier nå at staven uten kutt er verdt 9, men at kutt gir mer.
+5. *Ryggsekk:* «Å la gjenstand i ligge gir x» er erstattet med «Uten gjenstand i blir verdien x. Med den blir verdien y, og det er ikke mer enn x. Vi beholder x.» Kontrollert i steg 37.
+
+**Visuell kontroll av alle åtte simuleringer (1280 × 900, steg for steg med skjermbilde)**
+- Rekursjon, Cut-Rod(4): 41 steg. Tallene, treet og den gule boksen er kontrollert i hvert steg.
+- Memoisering: 27 steg. Oppslagene og cachen er kontrollert.
+- Bottom-up (stavkapping): 25 steg. `r = 0, 1, 5, 8, 10` og `s = 1, 2, 3, 2`, som CLRS 14.1.
+- Stavkapping, utskrift: 8 steg. Svaret er 2 + 2 = 10.
+- LCS, fylling: 56 steg. `c[4,5] = 3`.
+- LCS, utskrift: 11 steg. Svaret er BCB.
+- Ryggsekk, fylling: 46 steg. `K[4,5] = 7`.
+- Ryggsekk, tilbakesporing: 6 steg. Gjenstand 1 og 2 gir verdi 7 med vekt 5.
+
+**Sammenligning med godkjent Insertion-Sort (`f1/3`) og Merge-Sort (`f3/4`)**
+- Likt: figuren er til venstre. Pseudokoden og variabelpanelet er til høyre, med navigasjonsknappene øverst i høyre kolonne. Aktivt element markeres med lilla ramme. Pseudokoden og variabelpanelet bruker samme farger.
+- Ulikt: i Insertion-Sort og Merge-Sort står den gule forklaringsboksen i høyre kolonne, under variabelpanelet. I forelesning 6 står den under figuren i venstre kolonne. Dette er ikke endret i denne runden, fordi det berører alle åtte simuleringer. Julie må velge.
+- Tidligere sto det at forelesning 6 følger referansen. Det stemte ikke for den gule boksen.
+
+**Kontroll:** `eslint` på `forelesning-06`, `shared` og `algoritmebanken` ga ingen meldinger. `npm test`: 100 bestått.
+
+**Ikke gjort i denne runden:**
+- Mobil og nettbrett steg for steg. Dette er utsatt til samlet kontroll etter forelesning 14, jf. instruksen.
+- Øving 6 og eksamenskort er ikke gjennomgått, jf. instruksen.
+- Temasidene 1–5 og 8 er ikke lest linje for linje i denne runden. Kontrollert: kjøretidene (Θ(n²) for bottom-up, Θ(mn) for LCS, Θ(nW) for ryggsekk, som pseudopolynomisk og NP-hard), pseudokoden mot lysarkene (tidligere runder) og tallene i simuleringene, for hånd.
+- Algoritmebanken bruker de samme simuleringene som temasidene, og endringene gjelder også der. Den er ikke gjennomgått separat.
+
+**Åpne punkter før godkjenning:**
+1. Plassering av den gule boksen i forelesning 6 (venstre kolonne, under figuren) mot godkjente sims (høyre kolonne, under variabelpanelet). Julie må velge.
+2. Tema 6 (andre DP-problemer) bygger på eksamensoppgaver. Rekurrensene er ikke kontrollert mot løsningsforslag, jf. instruksen.
+3. Mobil og nettbrett, steg for steg, etter forelesning 14.
 
 ## Status: forelesning 6, runde 2026-11-28 (ikke godkjent, venter på Julie)
 
