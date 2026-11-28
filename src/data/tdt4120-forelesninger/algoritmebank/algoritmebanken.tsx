@@ -69,6 +69,8 @@ export const GENMST_CODE = [
 const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
 // Pseudokode fra forelesning 7 (Rec-Act-Sel, lysark 90–99) og forelesning 9 (Connected-Components, CLRS 19.1).
 const REC_ACT_LINES = ["m = k + 1", "while m ≤ n and s[m] < f[k]", "  m = m + 1", "if m ≤ n", "  S = Rec-Act-Sel(s, f, m, n)", "  return {a_m} ∪ S", "else return ∅"];
+// Decode-PFC fra forelesning 7 (lysark 149–157). Samme linjer som PseudoBlock i temaet.
+const DECODE_PFC_LINES = ["x = T.root", "for i = 1 to n", "  if C[i] == 0", "    x = x.left", "  else x = x.right", "  if x is a leaf", "    print x.key", "    x = T.root"];
 const CC_LINES = ["for each vertex v ∈ G.V", "  Make-Set(v)", "for each edge (u, v) ∈ G.E", "  if Find-Set(u) ≠ Find-Set(v)", "    Union(u, v)"];
 // Flere prosedyrer i samme blokk, med linjenummer per prosedyre (som i læreboka).
 const multiCode = (blocks) => blocks.flatMap(([head, lines]) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, ln: i + 1, t, m: "" }))]);
@@ -404,6 +406,10 @@ export const ALG_BANK = [
       runtime: "Θ(n lg n) med en prioritetskø (min-haug).",
       correctness: "Optimal delstruktur og grådighetsegenskapen: de to minste tegnene kan ligge som søsken på dypeste nivå i en optimal kode.",
       props: ["Prefiksfri", "Grådig sammenslåing", "Kodelengde = dybde"] },
+    { n: "Decode-PFC", l: "7", d: "Leser den kodede teksten bit for bit fra roten: venstre ved 0, høyre ved 1. Når vi når et blad, skriver vi ut tegnet og starter på nytt fra roten.", pseudo: slideCode("Decode-PFC(T, C, n)", DECODE_PFC_LINES),
+      runtime: "Θ(n), der n er antall bit i den kodede teksten. Hver bit leses én gang.",
+      correctness: "Prefiksfri kode: ingen kode er begynnelsen på en annen. Derfor treffer vi alltid riktig blad før vi har lest for mye.",
+      props: ["Prefiksfri kode", "Ingen skilletegn", "Pensum: lysark 149–157"] },
   ] },
   { cat: "NP-kompletthet og reduksjoner", items: [
     { n: "Reduksjoner (Karp, Cook og Levin)", l: "2b", d: "Oversetter en instans av ett problem til et annet, slik at svaret blir det samme. Viser retningen av vanskelighet.", sim: SimReduction,

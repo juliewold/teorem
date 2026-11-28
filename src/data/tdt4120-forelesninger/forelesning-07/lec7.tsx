@@ -19,7 +19,7 @@ export const LECTURE7 = {
             <div className="rule"><div><b>Må kunne til eksamen:</b> {rt("Bruke grådig valg på aktivitetsutvelgelse og det kontinuerlige ryggsekkproblemet (G3). Lage en Huffman-kode (G4).")}</div><div><b>Må forstå:</b> {rt("Grådighetsegenskapen og optimal delstruktur, og hvorfor grådig kan feile (G1–G2).")}</div></div>
             <div className="rule"><b>Grådig:</b> ta det valget som ser best ut akkurat nå, og gå videre med en mindre instans av samme problem. Vi ser ikke tilbake.</div>
             <h3>Grådig eller dynamisk programmering?</h3>
-            <table className="tab">
+            <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th></th><th><span style={{ color: "#2563eb" }}>Grådig</span></th><th><span style={{ color: "#7c3aed" }}>Dynamisk programmering</span></th></tr></thead>
               <tbody>
                 <tr><td><b>Valg</b></td><td>{rt("Ett valg, tatt med én gang")}</td><td>{rt("Prøv alle valg, og velg det beste")}</td></tr>
@@ -27,7 +27,7 @@ export const LECTURE7 = {
                 <tr><td><b>Tabell</b></td><td>{rt("Ingen")}</td><td>{rt("Ja, svarene lagres")}</td></tr>
                 <tr><td><b>Når er den riktig?</b></td><td>{rt("Når grådighetsegenskapen holder")}</td><td>{rt("Når delstrukturen er optimal")}</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <h3>Tre steg for en grådig algoritme</h3>
             <ol className="plain">
               <li>{rt("Gjør et grådig valg $c$, og gjør det bindende.")}</li>
@@ -64,14 +64,14 @@ export const LECTURE7 = {
             <p>{rt("Vi tar først den gjenstanden med høyest kilopris $v_i / w_i$. Sekken fylles til den er full, og den siste gjenstanden tas med en brøkdel. Kilopris er rett valg, fordi en gjenstand med lavere kilopris kan byttes mot litt mer av den med høyere kilopris, og verdien går opp.")}</p>
             <SimFraksjonell />
             <h3>Lite eksempel: tre gjenstander og W = 50</h3>
-            <table className="tab">
+            <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th>Gjenstand</th><th>Vekt</th><th>Verdi</th><th>Verdi per kilo</th></tr></thead>
               <tbody>
                 <tr><td>1</td><td>10</td><td>60</td><td>6</td></tr>
                 <tr><td>2</td><td>20</td><td>100</td><td>5</td></tr>
                 <tr><td>3</td><td>30</td><td>120</td><td>4</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <ul className="plain">
               <li>{rt("Fraksjonell: ta gjenstand 1 og 2 hele, vekt $30$, verdi $160$. Det er $20$ kg igjen, og $\\frac{20}{30} \\cdot 120 = 80$. Totalt $240$.")}</li>
               <li>{rt("0-1: gjenstand 2 og 3 veier $50$ og gir $100 + 120 = 220$. Den grådige regelen gir $160$ her, så den feiler.")}</li>
@@ -94,7 +94,7 @@ export const LECTURE7 = {
             <h3>Rekursiv versjon: Rec-Act-Sel</h3>
             <p>{rt("Lysarkene (trykt 90–99) viser først en rekursiv versjon. Den velger den første lovlige aktiviteten etter $a_k$, og løser resten rekursivt. Den iterative versjonen over er en omskriving av denne. Begge gir samme svar.")}</p>
             <PseudoBlock title="Rec-Act-Sel(s, f, k, n)" lines={["m = k + 1", "while m ≤ n and s[m] < f[k]", "  m = m + 1", "if m ≤ n", "  S = Rec-Act-Sel(s, f, m, n)", "  return {a_m} ∪ S", "else return ∅"]} />
-            <table className="tab">
+            <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th>Kall</th><th>Sjekker (s[m] &lt; f[k])</th><th>Velger</th></tr></thead>
               <tbody>
                 <tr><td>k = 0 (a0 med f = 0)</td><td>{rt("a1: $1 < 0$? nei")}</td><td>{rt("$a_1$")}</td></tr>
@@ -103,7 +103,7 @@ export const LECTURE7 = {
                 <tr><td>k = 8 ($f = 11$)</td><td>{rt("a9: $8<11$, a10: $2<11$ ja. a11: $12<11$? nei")}</td><td>{rt("$a_{11}$")}</td></tr>
                 <tr><td>k = 11</td><td>{rt("$m = 12 > n$, så else")}</td><td>{rt("$\\emptyset$")}</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <div className="rule">{rt("Resultatet er $\\{a_1, a_4, a_8, a_{11}\\}$, samme som den iterative versjonen. Vi kaller med $k = 0$ og en fiktiv $a_0$ med $f[0] = 0$. Det er CLRS-konvensjonen, og den står ikke på lysarkene.")}</div>
             <h3>Hvorfor sluttid, og ikke varighet?</h3>
             <p>Den som slutter tidligst, etterlater mest tid til de andre. En kort aktivitet midt i tidslinjen kan blokkere to andre. Regelen «ta den kortest» feiler derfor (se tema 5).</p>
@@ -136,7 +136,7 @@ export const LECTURE7 = {
               <li>{rt("$A$: $1$, $1$, $0$, $0$, altså $1100$. $E$: $1$, $1$, $1$, altså $111$.")}</li>
             </ul>
             <h3>Regn ut antall bit</h3>
-            <table className="tab">
+            <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th>Tegn</th><th>Frekvens</th><th>Kode</th><th>Kodelengde</th><th>Bit totalt</th></tr></thead>
               <tbody>
                 <tr><td>A</td><td>5</td><td>1100</td><td>4</td><td>{rt("$5 \\cdot 4 = 20$")}</td></tr>
@@ -146,7 +146,7 @@ export const LECTURE7 = {
                 <tr><td>E</td><td>16</td><td>111</td><td>3</td><td>{rt("$16 \\cdot 3 = 48$")}</td></tr>
                 <tr><td>F</td><td>35</td><td>0</td><td>1</td><td>{rt("$35 \\cdot 1 = 35$")}</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <div className="math">{rt("$20 + 36 + 36 + 39 + 48 + 35 = 214$ bit")}</div>
             <div className="rule"><b>Huskeregel:</b> {rt("kodelengden til et tegn er dybden i treet. Antall bit er $\\sum (\\text{frekvens} \\cdot \\text{kodelengde})$, summert over alle tegn.")}</div>
             <h3>Korrekthet</h3>
@@ -167,20 +167,19 @@ export const LECTURE7 = {
           <div>
             <div className="rule"><b>Motseksempel:</b> ett eksempel der regelen gir feil svar. Ett motseksempel er nok til å avvise regelen.</div>
             <h3>Velg kortest aktivitet først</h3>
-            <table className="tab">
+            <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th>Aktivitet</th><th>Start</th><th>Slutt</th><th>Lengde</th></tr></thead>
               <tbody>
                 <tr><td>L</td><td>0</td><td>5</td><td>5</td></tr>
                 <tr><td>M</td><td>4</td><td>8</td><td>4</td></tr>
                 <tr><td>R</td><td>7</td><td>12</td><td>5</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <ul className="plain">
               <li>{rt("Velg kortest først: M (lengde 4). Da overlapper både L og R, så vi får bare $1$.")}</li>
               <li>{rt("Optimalt: L og R er ikke overlappende, så vi får $2$.")}</li>
             </ul>
-            <h3>Sorter etter frist, og sett inn i ledige plasser</h3>
-            <p>{rt("Øving 7, oppgave 9 (vasking av hotellrom), spør nettopp om en slik regel er optimal. Test regelen på et lite eksempel før du prøver å bevise den.")}</p>
+            <p>{rt("Øving 7, oppgave 9 (vasking av hotellrom) er et eksempel: en regel som virker rimelig kan være feil.")}</p>
             <h3>Slik tester du en grådig regel</h3>
             <ol className="plain">
               <li><b>Finn et lokalt valg som kan være trygt.</b> For eksempel tidligste sluttid, eller best verdi per kilo.</li>
@@ -197,8 +196,15 @@ export const LECTURE7 = {
       id: 6, title: "Flere grådige problemer", C: function T7t6() {
         return (
           <div>
-            <div className="rule"><b>Hva er nytt her:</b> {rt("en grådig sjekk brukes som delrutine. Den kjøres mange ganger, i en binærsøk-løkke.")}</div>
-            <p>{rt("Mange grådige problemer er innsatte valg: vi sjekker hver kandidat i rekkefølge, og tar den hvis den passer. Viktig er at valget er trygt, og at delinstansen er samme type problem.")}</p>
+            <div className="rule"><b>Hva er nytt her:</b> {rt("den grådige sjekken er bare en test. Vi kjører den mange ganger, og velger svaret med binærsøk.")}</div>
+            <h3>Eksempel: antenner i en tunnel</h3>
+            <p>{rt("Vi skal velge $k$ av $n$ punkter $x_1, \\dots, x_n$ (sortert), slik at den minste avstanden mellom to antenner er størst mulig.")}</p>
+            <ol className="plain">
+              <li>{rt("Gjett en avstand $d$. Kan vi velge $k$ punkter som alle er minst $d$ fra hverandre?")}</li>
+              <li>{rt("Grådig test: ta første punkt, og deretter første punkt som er minst $d$ lenger fram. Gjenta. Å ta det første punktet er trygt, fordi det gir flest mulige punkter.")}</li>
+              <li>{rt("Får vi minst $k$ punkter, er $d$ mulig. Binærsøk over $d$ i $1 \\dots m$ gir det største $d$ som fungerer.")}</li>
+            </ol>
+            <div className="rule"><b>Kjøretid:</b> {rt("binærsøk gjør $\\lg m$ tester, og hver test er $\\Theta(n)$. Totalt $\\Theta(n \\lg m)$.")}</div>
             <ExamSection ids={["e26a-19"]} />
           </div>
         );
@@ -229,7 +235,7 @@ export const LECTURE7 = {
               <Kort c="#db2777"><b style={{ color: "#db2777" }}>Prefiksfri kode</b><div className="small">{rt("Ingen kode er begynnelsen på en annen. Kodene er stier i et binærtre.")}</div></Kort>
             </div>
             <h3>Algoritmer</h3>
-            <table className="tab">
+            <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th>Problem</th><th>Grådig regel</th><th>Kjøretid</th></tr></thead>
               <tbody>
                 <tr><td><b>Aktivitetsutvelgelse</b></td><td>{rt("Tidligst sluttid først")}</td><td>{rt("$\\Theta(n \\lg n)$ med sortering. $\\Theta(n)$ når aktivitetene er sortert")}</td></tr>
@@ -237,7 +243,7 @@ export const LECTURE7 = {
                 <tr><td><b>Huffman</b></td><td>{rt("Slå sammen de to sjeldneste")}</td><td>{rt("$\\Theta(n \\lg n)$")}</td></tr>
                 <tr><td><b>0-1 ryggsekk</b></td><td>{rt("Ikke grådig. Bruk DP")}</td><td>{rt("$\\Theta(nW)$")}</td></tr>
               </tbody>
-            </table>
+            </table></div>
             <div className="rule"><b>Huskeregel:</b> {rt("grådighet er rask, men må bevises. Sjekk alltid med et lite motseksempel først.")}</div>
           </div>
         );
