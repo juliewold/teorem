@@ -109,8 +109,6 @@
 @media (max-width: 640px) {
   .fl-root .themebar { position: static; }
   .fl-root .themebar .chips { flex-wrap: wrap; overflow-x: visible; }
-  /* Treet i quicksort er bredere enn en smal skjerm. Det kan rulles sideveis, og det sies tydelig. */
-  .fl-root .tree-scroll::before { content: "Sveip sideveis for å se hele treet."; display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
 }
 @media (max-width: 1100px) {
   .fl-root .algofit { height: auto !important; min-height: 0 !important; overflow: visible !important; }
