@@ -37,20 +37,30 @@ en bilde av siden. Lag bilder med `scripts/tdt4120/pdfdump.swift` (se nedenfor),
 
 ## Visuelle prinsipper for simuleringer (gjelder alle forelesninger)
 
-Insertion-Sort i forelesning 1 er kvalitetsstandarden. Nye og rettede simuleringer skal følge disse prinsippene. Hver simulering sjekkes steg for steg i nettleseren før den godkjennes.
+Insertion-Sort i forelesning 1 er kvalitetsstandarden. Disse prinsippene er obligatoriske for alle nye og rettede simuleringer. Hver simulering sjekkes steg for steg i nettleseren før den godkjennes. Ved en rettelse endres bare det som er påpekt, og resten av simuleringen beholdes.
 
-1. **Plass og verdi er to ting.** Plassen i arrayet (indeksen) tegnes som en stiplet ytre ramme i variabelens farge. Indeksnummeret står over i grått, og ser ikke ut som en verdi. Verdien tegnes som en heltrukket indre boks.
-2. **Farge følger rolle, ikke tallverdi.** Fargen sier hva tallet representerer: `i` blå, `j` oransje, `key` lilla, verdi i `A` turkis. `j = 1` og `key = 1` kan stå samtidig med hver sin farge. Konstanter i formler er nøytrale (ingen farge og ingen boks), for eksempel konstanten 1 i `i − 1`.
-3. **Forklaringsboksen bruker de samme markeringene.** Det som er blått, oransje eller lilla i figuren, er det også i den gule boksen. Ved en sammenligning vises begge elementene, hver med sin farge og sin boksform.
-4. **Grupper har egen ramme.** Den sorterte delen `A[1 : s]` har en heltrukket grønn ramme rundt hele gruppen. Elementene inni beholder sine egne farger. Samme prinsipp skal senere gjelde segmenter i Merge-Sort.
-5. **Flytting er en pil.** Rosa er variabelen `n` i hele appen. Ingen annen rolle bruker rosa, og flytting markeres med en pil over tabellen.
-6. **Tom rute er en tegning.** Når `key` løftes ut vises en stiplet grå rute med teksten «tom». Forklaringen må si at pseudokoden ikke endrer `A[i]` før noe skrives over den.
-7. **Pseudokoden følger figuren.** Aktiv linje markeres i pseudokodepanelet, og forklaringen står i den gule boksen. Navnene er de samme som i figuren.
-8. **Få steg, uten gjentakelser.** Ett steg per linje i pseudokoden, og ett steg per flytt. Lang forklaring gis første gang. Senere runder skal bare si det nye.
-9. **Kompakt layout.** Figuren skal passe uten sidestilling på 375 px. Legenden står over figuren, med samme former som i figuren.
-10. **Vertikal utvikling (generelt krav).** Figuren viser det opprinnelige arrayet øverst, og utviklingen nedover med nye rader. Tidligere rader blir stående, slik at sorteringen kan følges og tegnes på papir, som på eksamen. En ny rad lages når arrayet endres (for eksempel når key løftes ut, et tall flyttes, eller key settes inn). Tilordninger til variabler som `i` og `j` gir ingen ny rad. De markeres på den aktive raden. Det ferdige arrayet vises nederst.
-11. **Ikke fjern det som fungerer.** Når en rettelse gjelder farger eller markeringer, endres bare det som er påpekt. Hele måten algoritmen visualiseres på beholdes.
-12. **Ingen unødvendig bevegelse.** Gul forklaringsboks og knapper har fast plass. Innholdet skal ikke hoppe opp og ned mellom stegene. Den aktive raden ligger nederst i figuren, og figuren ruller dit.
+1. **Plass og verdi er to ting.** Plassen i arrayet (indeksen) tegnes som en stiplet ytre ramme i variabelens farge. Indeksnummeret står over i grått, og ser ikke ut som en verdi. Verdien tegnes som en kvadratisk, heltrukket boks, alltid samme størrelse (44 × 44 px), og aldri strukket for å fylle bredden.
+2. **Farge følger rolle, ikke tallverdi.** Fargen sier hva tallet representerer: `i` blå, `j` oransje, `key` lilla, `n` rosa. `j = 1` og `key = 1` kan stå samtidig med hver sin farge. Konstanter i formler er nøytrale (ingen farge og ingen boks), for eksempel konstanten 1 i `i − 1`.
+3. **Standard element er svart.** Elementbokser uten spesiell rolle har svart ramme, svart tall og nøytral bakgrunn. Verdier i `A` skal ikke være turkise eller grønne som standard. Ved for mange farger er det vanskelig å se hva som faktisk er markert. Grønn grupperamme rundt den sorterte delen brukes, men elementene inni beholder svart boks hvis de ikke har en annen aktiv rolle.
+4. **Forklaringsboksen bruker de samme markeringene.** Det som er blått, oransje eller lilla i figuren, er det også i den gule boksen. Ved en sammenligning vises begge elementene, hver med sin farge og sin boksform.
+5. **Tekst eller boks: skill mellom virkemidlene.** Ikke bland disse sammen:
+   - Farget tekst: variabler, indekser og deres verdier. Eksempel: `i = 2` skal være blå tekst, uten boks rundt noen av dem. `j = 1` er oransje tekst.
+   - Svart kvadratisk boks: vanlig element uten spesiell rolle.
+   - Farget kvadratisk boks: element med en spesiell rolle, for eksempel lilla for `key`.
+   - Stiplet ytre ramme: plassen en indeks eller peker refererer til.
+   - Grønn grupperamme: en gruppe, for eksempel den sorterte delen.
+   - Pil: flytting av et element.
+   - Tallbokser brukes bare når en konkret elementboks i illustrasjonen refereres. Eksempel: `A[i] = A[2] = 1` skriver `A` turkis, `i` og indeksverdien 2 blå tekst, og elementverdien 1 i en liten kvadratisk boks med samme farge og form som boksen i figuren. Uttrykket `j = i − 1 = 2 − 1 = 1` har ingen bokser, bare riktig tekstfarge.
+   - Farger og bokser skal formidle informasjon, ikke være dekorasjon.
+6. **Grupper har egen ramme.** Den sorterte delen `A[1 : s]` har en heltrukket grønn ramme rundt hele gruppen. Elementene inni beholder sine egne farger. Samme prinsipp skal senere gjelde segmenter i Merge-Sort.
+7. **Flytting er en pil.** Rosa er variabelen `n` i hele appen. Ingen annen rolle bruker rosa, og flytting markeres med en pil over raden der flyttingen skjer.
+8. **Tom rute er en tegning.** Når `key` løftes ut vises en stiplet grå rute med teksten «tom». Forklaringen må si at pseudokoden ikke endrer `A[i]` før noe skrives over den.
+9. **Pseudokoden følger figuren.** Aktiv linje markeres i pseudokodepanelet, og forklaringen står i den gule boksen. Navnene er de samme som i figuren.
+10. **Få steg, uten gjentakelser.** Ett steg per linje i pseudokoden, og ett steg per flytt. Lang forklaring gis første gang. Senere runder skal bare si det nye.
+11. **Kompakt layout.** Figuren skal passe uten sidestilling på 375 px. Legenden står over figuren, med samme former som i figuren.
+12. **Vertikal utvikling (generelt krav).** Figuren viser det opprinnelige arrayet øverst, og utviklingen nedover med nye rader. Tidligere rader blir stående, slik at sorteringen kan følges og tegnes på papir, som på eksamen. En ny rad lages når arrayet endres (for eksempel når key løftes ut, et tall flyttes, eller key settes inn). Tilordninger til variabler som `i` og `j` gir ingen ny rad. De markeres på den aktive raden. Det ferdige arrayet vises nederst.
+13. **Ikke fjern det som fungerer.** Når en rettelse gjelder farger eller markeringer, endres bare det som er påpekt. Hele måten algoritmen visualiseres på beholdes.
+14. **Ingen unødvendig bevegelse.** Gul forklaringsboks og knapper har fast plass. Innholdet skal ikke hoppe opp og ned mellom stegene. Den aktive raden ligger nederst i figuren, og figuren ruller dit.
 
 ## Eksamen og øving
 
@@ -212,6 +222,7 @@ Eksamenskort 2022–2026 og alle Øving 1-kort er kontrollert mot løsningsforsl
   - Alle 26 steg for `[3, 1, 4, 2]` er gått gjennom i nettleseren. Farger, rammer, variabelverdier, forklaringer og aktiv pseudokodelinje er kontrollert steg for steg.
   - Gjentakelse: lang forklaring om den tomme ruten gis bare første gang. Pseudokoden vises én gang på siden. Duplisert kodeblokk i «Slik finner du kjøretiden» er fjernet.
 - **Runde 4 (2026-11-28, vertikal visualisering gjenopprettet):** Runde 3 hadde bare én rad, og det fjernet utviklingen nedover. Figuren er nå vertikal igjen, slik den var før runde 3. Det opprinnelige arrayet står øverst, og en ny rad kommer for hver endring i arrayet. Alle 26 steg er gått gjennom i nettleseren. Fargene, de stiplede indeksrammene, den grønne gruppen, pilene og den gule boksen er beholdt.
+- **Runde 5 (2026-11-28, visuelle rettelser):** Elementboksene er kvadratiske (44 × 44 px) og svarte som standard. Variabler, indekser og deres verdier er farget tekst uten boks, i både den gule boksen og variabelpanelet. Bokser brukes bare for konkrete elementer, og lilla boks brukes for key. Den vertikale visualiseringen, tidligere rader, pseudokoden og grupperammene er beholdt. Alle 26 steg er gått gjennom etter rettelsen. Reglene er obligatoriske for alle simuleringer, jf. «Visuelle prinsipper».
 - Temaet «Induksjon og invarianter»: bruker slidenes begreper Initialisering, Vedlikehold, Terminering, og `A[1 : i−1]`-notasjonen. Sterk induksjon er med (lysark 78–80). Lysarkene er pensum, jf. pensumheftet, så den tidligere noten om at den er fjernet («ikke pensum») var feil.
 - Algoritmebanken, Insertion-Sort: korrekthetsbeviset brukte `A[1..j−1]` og `j = n + 1`. Det er rettet til `A[1 : i−1]` og `i = n + 1`. «Stabil» er fjernet fra egenskapene, fordi stabilitet er forelesning 4.
 - Ford-Fulkerson i motivasjonseksemplet er merket som «vi lærer den i forelesning 12».
