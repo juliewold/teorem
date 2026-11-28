@@ -1002,7 +1002,7 @@ Runden gikk gjennom Z1–Z10 punktvis for forelesning 2a, 2b, 3, 4, 5, 13 og 14,
 - Tatt ut ubrukte konstanter: APSP_CODE (SLOW-APSP og FASTER-APSP, som er CLRS 23.1 og ikke pensum), TC_CODE og FF_CODE (egen versjon av Ford-Fulkerson).
 
 **Gjenstående valg:**
-- Forelesning 7 (Fraksjonell ryggsekk) og forelesning 12 (Edmonds-Karp) viser fortsatt egen pseudokode i sine simuleringer. Den er merket som avledning. Algoritmebanken bruker den ikke lenger. Dette kan fjernes hvis du vil, men det tar fra forelesningene illustrasjoner som fungerer.
+- Forelesning 7 (Fraksjonell ryggsekk) og forelesning 12 (Edmonds-Karp) viser fortsatt egen pseudokode i sine simuleringer. (Løst i runde 3, se nedenfor.) Dette kan fjernes hvis du vil, men det tar fra forelesningene illustrasjoner som fungerer.
 - Memoisering (Memoized-Cut-Rod, pensum 14.3) er ikke egen oppføring i algoritmebanken. Forelesning 6 har den generelle FUNC′-formen fra lysarkene.
 
 **Eksamensrepetisjoner.** Vi har gått gjennom alle 16 repetisjonene. Alle er korrekte i forhold til pensum og lysark, bortsett fra det som er rettet over. Vi har sjekket Insertion-Sort og vekst i forelesning 1, og lagt til styrker og svakheter i 2a og 3.
@@ -1013,4 +1013,33 @@ Runden gikk gjennom Z1–Z10 punktvis for forelesning 2a, 2b, 3, 4, 5, 13 og 14,
 
 **Åpne faglige punkter etter runde 2:**
 - Memoisering som egen algoritmeoppføring (14.3), se over.
-- Egen pseudokode i forelesning 7 og 12, se over.
+- Egen pseudokode i forelesning 7 og 12: løst i runde 3.
+
+## Fjerning av egenoppfunnet pseudokode (runde 3, 2026-11-28)
+
+**Krav:** Ingen egenoppfunnet pseudokode noe sted i læremiddelet. Det gjelder også kode merket som «egen formulering» eller «avledning». All pseudokode skal være gjengitt nøyaktig slik den står på forelesningsslidene. Finnes den ikke der, brukes den offisielle pensumversjonen fra CLRS. Finnes ingen offisiell versjon, lages ingen. Algoritmen forklares i stedet med figurer, konkrete eksempler og steg-for-steg-tekst. Simuleringer uten egen pseudokode beholdes.
+
+**Fjernet:**
+- Fraksjonell ryggsekk: `FK_CODE` («egen formulering») og kodepanelet i simuleringen. Simuleringen står igjen med steg, figur og tekst.
+- Edmonds-Karp: `EK_CODE` («avledning») og kodepanelene i simuleringene. Forelesning 12 forklarer forskjellen fra Ford-Fulkerson i ord.
+- Reduksjonen INDEPENDENT-SET → CLIQUE: `RED_CODE` (IS-TO-CLIQUE). Prosedyren finnes ikke på lysarkene. Simuleringen står igjen med figur og steg.
+- Nøstede løkker i forelesning 1: `NL_CODE`. Figuren står igjen.
+- Ubrukte, egenskrevne pseudokoder og komponenter: `FM_CODE` og FIND-MAX-simuleringen, `TC_CODE` (TRANSITIVE-CLOSURE uten prim), `BFS_CODE`/`DFS_CODE` og ubrukte BFS/DFS-visninger i `lec8-tegning.tsx`, `STACK_CODE`, `QUEUE_CODE`, `LIST_CODE`, `HASH_CODE`, `DYN_CODE`, `FIND_CODE`, `INS_CODE` og ubrukte visninger i `felles-datastruktur-spiller.tsx` og `felles-algoritmevisualisering.tsx`.
+- Adresseformelen i algoritmebanken: formelen står nå i teksten, og det er ingen pseudokode.
+
+**Lagt til:**
+- MEMOIZED-CUT-ROD og MEMOIZED-CUT-ROD-AUX (CLRS 14.1) som egen oppføring i algoritmebanken, under navnet «Stavkapping med memoisering (MEMOIZED-CUT-ROD)». Pseudokoden er eksakt fra CLRS.
+
+**Beholdt, med begrunnelse:**
+- *Fraksjonell ryggsekk* (CLRS 15.2, pensum 15.1–15.3) og *Edmonds–Karp* (CLRS 24.2, pensum 24): inngår i pensum. Algoritmebanken viser dem med simulering og tekst, uten kode.
+- *Perfekt hashing*: pensum B4 er «vite at man for statiske datasett kan ha worst-case O(1) for søk (såkalt perfekt hashing)». Oppføringen beholdes som tekst, uten pseudokode og uten simulering.
+- *Rekursiv aktivitetsutvelgelse* (lysark 98), *Connected-Components* (lysark, og CLRS 19.1), *Trestrukturer* (CLRS 12.1–12.3), *Direkte adressering* (CLRS 11.1) og *MULTIPOP* (CLRS 16.1): pseudokoden er eksakt fra slides eller CLRS.
+- *Transplant* og *Tree-Delete* (CLRS 12.3): pensum sier de ikke krever grundig forståelse, men pseudokoden er fra CLRS og står som pensumtekst.
+
+**Kontroll:**
+- Alle pseudokodelinjer i læremiddelet er søkt opp mot slidetekst og CLRS-tekst. Linjer som ikke ga treff, skyldes oftest glyph-feil i PDF-tekstlaget (≠, ∞, −, ∪). Noen få linjer kan ikke sjekkes ordrett i tekstlaget, bl.a. Radix-Sort og Select i forelesning 4 og Print-Path i forelesning 8. De er verifisert visuelt i tidligere statusrunder og er ikke endret i denne runden.
+- Lysarkene for forelesning 4 og 5 er bildebaserte, og pseudokoden der er sjekket visuelt i tidligere runder.
+
+**Verifisering:** Build, lint og de 100 testene er grønne. I nettleseren er følgende kontrollert: forelesning 7 (fraksjonell ryggsekk, simulering), forelesning 12 (Edmonds–Karp, simulering), algoritmeside for reduksjonen (simulering og ingen kode), og algoritmesiden for MEMOIZED-CUT-ROD (kode eksakt fra CLRS).
+
+**Gjenstående:** Ingen egenskrevet pseudokode er funnet i søket. Linjene nevnt over er ikke sjekket ordrett i tekstlaget i denne runden. Eksamens- og øvingsoppgaver og teknisk opprydding er utsatt etter instruksjonen.
