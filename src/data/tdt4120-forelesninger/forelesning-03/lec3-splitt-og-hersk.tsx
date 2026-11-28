@@ -5,7 +5,7 @@ import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-kompon
 import { CL } from "../shared/felles-algoritmefigurer";
 import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "./lec3-sim";
-import { SimFrame, BOX_GREEN, BOX_GREEN_BG, rich3 } from "./lec3-layout";
+import { SimFrame, BOX_GREEN, BOX_GREEN_BG, rich3, VAR3, c } from "./lec3-layout";
 import { MstPseudo } from "../forelesning-09/lec9";
 
 // ---------- Forelesning 3: Splitt og hersk (ordinært eksamenspensum) ----------
@@ -48,12 +48,13 @@ export function qtSteps(A, rnd) {
   // Plassen i barnenoden er den PARTITION gir (samme rekkefølge som figuren).
   // rnd (valgfri, gir tall mellom 0 og 1): velger pivot tilfeldig. Det valgte tallet byttes bakerst i en arbeidskopi,
   // og arbeidskopien partisjoneres. Foreldrenoden står fortsatt urørt.
-  // Hvert steg markerer linjen i pseudokoden. L er prefikset for linjene: QS1–QS4 eller R1–R4.
-  // p, r, q, i og j er absolutte posisjoner i hele tabellen (1–9), slik som i pseudokoden.
+  // Alle variabler, indekser og elementer i forklaringen er farget etter rollen (se lec3-layout.tsx).
   const steps = [], T = {};
   let nid = 0, cmp = 0, colNo = 0, curWork = null, cur = null;
   const L = rnd ? "R" : "QS";
   const QN = rnd ? "RANDOMIZED-QUICKSORT" : "QUICKSORT";
+  const V = {};   // variablene som vises i variabelpanelet
+  const varList = () => ["p", "q", "r", "i", "j", "x"].filter(k => V[k] !== undefined).map(k => [k, V[k], VAR3[k]]);
   const newNode = (arr, kind, lab, filled, p, r) => {
     const id = ++nid;
     T[id] = { arr: arr.slice(), kind, lab: lab || null, col: null, j: null, pv: null, done: false, L: null, P: null, R: null, filled: arr.map(() => !!filled), p, r };
@@ -62,40 +63,45 @@ export function qtSteps(A, rnd) {
   const snap = o => {
     const nodes = {};
     Object.keys(T).forEach(k => { const n = T[k]; nodes[k] = Object.assign({}, n, { arr: n.arr.slice(), filled: n.filled.slice() }); });
-    steps.push(Object.assign({ line: null, banner: null, what: "", why: "", cond: "", vars: [], counters: [["Sammenligninger", cmp]], nodes, root: 1, work: curWork ? curWork.slice() : null, active: cur }, o));
+    steps.push(Object.assign({ line: null, eq: "", txt: "", cond: "", nxt: [], vars: varList(), counters: [["Sammenligninger", cmp]], nodes, root: 1, work: curWork ? curWork.slice() : null, active: cur }, o));
   };
-  // Kall på en tom deltabell (p > r): ingen node, bare basistilfellet.
+  const els = arr => arr.map(v => c("b", v)).join(" ");
   // Kall på en tom deltabell gir ingen ny figur, så det får ikke egne steg.
   const emptyCall = () => { cur = null; };
   newNode(A, "node", null, true, 1, A.length);
-  snap({ banner: "Rot-noden: hele tabellen", what: `Noden er [${A.join(", ")}]. Den blir stående uendret.`, why: "Vi leser tallene ett og ett og bestemmer hvor de havner.", vars: [["p", 1, "v-p"], ["r", A.length, "v-r"]] });
+  V.p = 1; V.r = A.length;
+  snap({ eq: "Rot-noden: hele tabellen", txt: `Noden er ${els(A)}. Den blir stående uendret.` });
   function split(id) {
     const n = T[id], arr = n.arr;
     cur = id;
     const pA = n.p, rA = n.r;   // absolutte grenser for deltabellen
+    V.p = pA; V.r = rA; delete V.q; delete V.i; delete V.j; delete V.x;
     if (arr.length === 1) {
       n.kind = "leaf"; n.done = true;
-      snap({ line: `${L}1`, banner: `[${arr[0]}] har ett element: if p < r er falsk`, what: `Ett tall: {{ng:${arr[0]}}} står allerede på sin plass. Deltabellen deles ikke videre.`, why: "Basistilfellet.", vars: [["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      snap({ line: `${L}1`, eq: `${c("p", "p")} < ${c("r", "r")}?`, cond: `${c("p", pA)} < ${c("r", rA)}? Nei`, txt: `Ett tall: ${c("g", arr[0])} står allerede på sin plass. Basistilfellet.` });
       return;
     }
     const last = arr.length - 1;
-    snap({ line: `${L}1`, banner: `Deltabell [${arr.join(", ")}]: if p < r er sann`, what: "Mer enn ett element, så vi deler.", why: "", vars: [["p", pA, "v-p"], ["r", rA, "v-r"]] });
+    snap({ line: `${L}1`, eq: `${c("p", "p")} < ${c("r", "r")}?`, cond: `${c("p", pA)} < ${c("r", rA)}? Ja`, txt: `Deltabellen ${els(arr)} har flere tall, så vi deler den.` });
     const pick = rnd ? Math.min(last, Math.floor(rnd() * arr.length)) : last;
     const x = arr[pick];
     n.col = QT_COLS[colNo++ % QT_COLS.length];
-    const nc = QT_NAME[n.col] || "nb";
     if (rnd) {
-      snap({ line: "R2", banner: "q = RANDOMIZED-PARTITION(A, p, r)", what: "Vi kaller på partisjonen med tilfeldig pivot.", why: "", vars: [["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      snap({ line: "R2", eq: "q = RANDOMIZED-PARTITION(A, p, r)", txt: "Vi kaller partisjonen med tilfeldig pivot." });
       n.pv = pick;
-      snap({ line: "RP1", lexp: `i = RANDOM(p, r): plass ${pA + pick} velges tilfeldig. Tallet {{${nc}:${x}}} blir pivot.`, banner: `Tilfeldig valg: {{${nc}:${x}}} på plass ${pA + pick}`, what: `Pivot er {{${nc}:${x}}}.`, why: "", vars: [["i", pA + pick, "v-i"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      V.i = pA + pick;
+      snap({ line: "RP1", eq: `${c("i", "i")} = RANDOM(${c("p", "p")}, ${c("r", "r")})`, txt: `${c("i", pA + pick)} er valgt tilfeldig. Tallet ${c("nx", x)} blir pivot.` });
       curWork = arr.slice(); { const t = curWork[pick]; curWork[pick] = curWork[last]; curWork[last] = t; }
-      snap({ line: "RP2", lexp: "bytt A[r] og A[i]: det valgte tallet flyttes bakerst i arbeidskopien.", banner: `Bytt {{${nc}:${x}}} bakerst i arbeidskopien`, what: "Arbeidskopien er den som deles. Foreldrenoden står fortsatt urørt.", why: "", vars: [["i", pA + pick, "v-i"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
-      snap({ line: "RP3", lexp: "return PARTITION(A, p, r): nå står pivot bakerst.", banner: "return PARTITION(A, p, r)", what: "Vanlig PARTITION gjør resten.", why: "", vars: [["p", pA, "v-p"], ["r", rA, "v-r"]] });
-      snap({ line: "P1", lexp: `x = A[r] er {{${nc}:${x}}}: det valgte tallet, nå bakerst.`, banner: `Pivot x = {{${nc}:${x}}}`, what: "Partisjonen gjøres på arbeidskopien.", why: "", vars: [["x", x, "v-B"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      snap({ line: "RP2", eq: `bytt ${c("A", "A")}[${c("r", "r")}] og ${c("A", "A")}[${c("i", "i")}]`, txt: `${c("nx", x)} byttes bakerst i arbeidskopien. Foreldrenoden står fortsatt urørt.` });
+      snap({ line: "RP3", eq: "return PARTITION(A, p, r)", txt: "Vanlig PARTITION gjør resten på arbeidskopien." });
+      delete V.i;
+      V.x = x;
+      snap({ line: "P1", eq: `${c("x", "x")} = ${c("A", "A")}[${c("r", "r")}]`, txt: `${c("x", "x")} = ${c("nx", x)}. Pivot står nå bakerst.` });
     } else {
-      snap({ line: "QS2", banner: "q = PARTITION(A, p, r)", what: "Vi kaller på PARTITION for denne deltabellen.", why: "", vars: [["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      snap({ line: "QS2", eq: "q = PARTITION(A, p, r)", txt: "Vi kaller PARTITION for denne deltabellen." });
       n.pv = last;
-      snap({ line: "P1", lexp: `x = A[r] er {{${nc}:${x}}}: det høyre ytterste tallet i noden.`, banner: `Pivot x = {{${nc}:${x}}}: tallet helt til høyre i noden`, what: `Noden [${arr.join(", ")}] blir stående. Pivot er {{${nc}:${x}}}.`, why: "", vars: [["x", x, "v-B"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      V.x = x;
+      snap({ line: "P1", eq: `${c("x", "x")} = ${c("A", "A")}[${c("r", "r")}]`, txt: `${c("x", "x")} = ${c("nx", x)}. Pivot er tallet helt til høyre i noden.` });
     }
     // PARTITION-rekkefølgen gir plassene i barnenodene. Med tilfeldig pivot er det arbeidskopien som partisjoneres.
     const wk = curWork ? curWork : arr;
@@ -106,45 +112,61 @@ export function qtSteps(A, rnd) {
     { const t = fa[pl]; fa[pl] = fa[last]; fa[last] = t; }
     const q = pA + pl;                        // pivots absolutte plass
     const Lv = fa.slice(0, pl), Rv = fa.slice(pl + 1);
-    const Lid = Lv.length ? newNode(Lv, "node", `≤ [[${nc}:${x}]]`, false, pA, q - 1) : null;
+    const Lid = Lv.length ? newNode(Lv, "node", `≤ ${c("nx", x)}`, false, pA, q - 1) : null;
     const Pid = newNode([x], "pivot", null, false, q, q); T[Pid].col = n.col;
-    const Rid = Rv.length ? newNode(Rv, "node", `> [[${nc}:${x}]]`, false, q + 1, rA) : null;
+    const Rid = Rv.length ? newNode(Rv, "node", `> ${c("nx", x)}`, false, q + 1, rA) : null;
     n.L = Lid; n.P = Pid; n.R = Rid;
     let iA = pA - 1;                          // i = p − 1
-    snap({ line: "P2", lexp: "i = p − 1: den lille delen er tom ennå.", banner: `Barnenodene under er tomme. Vi leser tallene fra venstre`, what: `Når alle tallene er lest, blir det ${Lv.length} tall til venstre og ${Rv.length} til høyre.`, why: "", vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+    V.i = iA;
+    snap({ line: "P2", eq: `${c("i", "i")} = ${c("p", "p")} − 1`, txt: `${c("i", iA)} = ${c("p", pA)} − 1. Den lille delen er tom ennå.` });
     for (let j = 0; j < last; j++) {
       const ri = rowOf(j), v = wk[j], jA = pA + j;   // j og i er absolutte posisjoner
       n.j = ri;
+      V.j = jA;
       const le = v <= x; cmp++;
-      snap({ line: "P4", lexp: `Er {{j:A[j]}} ≤ {{${nc}:${x}}}?`, banner: `{{j:${v}}} ≤ {{${nc}:${x}}}?`, cond: `{{j:${v}}} ≤ {{${nc}:${x}}}? ${le ? "Ja" : "Nei"}`, what: le ? `Ja: {{j:${v}}} faller ned til venstre.` : `Nei: {{j:${v}}} er større enn {{${nc}:${x}}}, og faller ned til høyre.`, vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      snap({
+        line: "P4", eq: `${c("A", "A")}[${c("j", "j")}] ≤ ${c("x", "x")}?`,
+        cond: `${c("o", v)} ≤ ${c("nx", x)}? ${le ? "Ja" : "Nei"}`,
+        txt: `${c("A", "A")}[${c("j", jA)}] = ${c("o", v)}. ${le ? "Den er ikke større enn x, så den går til venstre." : "Den er større enn x, så den går til høyre."}`
+      });
       const target = le ? Lid : Rid;
       const slot = le ? fa.indexOf(v) : fa.indexOf(v) - (pl + 1);
       T[target].filled[slot] = true;
       if (le) {
+        const old = iA;
         iA = iA + 1;
-        snap({ line: "P5", lexp: "i = i + 1: grensen for den lille delen flyttes ett steg til høyre.", banner: `i = i + 1`, what: `{{j:${v}}} er den nyeste i den lille delen.`, vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
-        snap({ line: "P6", lexp: "bytt A[i] og A[j]: {{j:A[j]}} flyttes inn i den lille delen.", banner: `{{j:${v}}} havner i venstre node, plass ${slot + 1}`, what: `Kopien av {{j:${v}}} faller ned. Foreldrenoden er uendret.`, vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+        V.i = iA;
+        snap({ line: "P5", eq: `${c("i", "i")} = ${c("i", "i")} + 1`, txt: `${c("i", old)} + 1 = ${c("i", iA)}. Grensen for den lille delen flyttes ett steg til høyre.` });
+        snap({ line: "P6", eq: `bytt ${c("A", "A")}[${c("i", "i")}] og ${c("A", "A")}[${c("j", "j")}]`, txt: `${c("o", v)} flyttes inn i venstre del, til plass ${c("i", iA)}.` });
       } else {
-        snap({ line: "P4", banner: `{{j:${v}}} havner i høyre node, plass ${slot + 1}`, what: `Kopien av {{j:${v}}} faller ned. Foreldrenoden er uendret.`, vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+        snap({ line: "P4", txt: `${c("o", v)} havner i høyre del, til plass ${c("j", jA)}.` });
       }
     }
     n.j = null;
+    delete V.j;
     T[Pid].filled[0] = true;
-    const vq = [["x", x, "v-B"], ["i", iA, "v-i"], ["q", q, "v-q"], ["p", pA, "v-p"], ["r", rA, "v-r"]];
-    snap({ line: "P7", lexp: `bytt A[i + 1] og A[r]: pivot {{${nc}:${x}}} settes på sin plass.`, banner: `Pivot {{${nc}:${x}}} settes inn mellom delene`, what: "Pivot står nå på sin endelige plass.", why: "", vars: vq });
-    snap({ line: "P8", lexp: `return i + 1: pivot {{${nc}:${x}}} står mellom delene.`, banner: `Pivot {{${nc}:${x}}} står alene midt mellom de to nodene`, what: `Venstre: [${Lv.join(", ")}]. Pivot: {{${nc}:${x}}}. Høyre: [${Rv.join(", ")}].`, why: "Hver node får sin egen splitt videre.", vars: vq });
+    V.q = q; V.i = iA; V.x = x;
+    snap({ line: "P7", eq: `bytt ${c("A", "A")}[${c("i", "i")} + 1] og ${c("A", "A")}[${c("r", "r")}]`, txt: `Pivot ${c("nx", x)} settes på sin endelige plass, ${c("q", q)}.` });
+    snap({ line: "P8", eq: "return i + 1", txt: `${c("q", q)} = ${c("i", iA)} + 1. Pivot står mellom venstre og høyre del.` });
     curWork = null;
     n.done = true;
     // Linje 3: rekursivt kall på venstre del. Hele kallet gjennomføres før linje 4.
-    if (Lid) { cur = Lid; snap({ line: `${L}3`, banner: `${QN}(A, p, q − 1): venstre deltabell [${Lv.join(", ")}]`, what: "Vi jobber nå med venstre node.", why: "", vars: [["p", pA, "v-p"], ["r", q - 1, "v-r"]] }); split(Lid); }
-    else emptyCall(3, pA, q - 1);
+    if (Lid) {
+      cur = Lid; V.p = pA; V.r = q - 1; delete V.q; delete V.x;
+      snap({ line: `${L}3`, eq: `${QN}(A, ${c("p", "p")}, ${c("r", "r")})`, txt: `Venstre del: ${els(Lv)}.` });
+      split(Lid);
+    } else emptyCall();
     // Linje 4: rekursivt kall på høyre del.
-    if (Rid) { cur = Rid; snap({ line: `${L}4`, banner: `${QN}(A, q + 1, r): høyre deltabell [${Rv.join(", ")}]`, what: "Når venstre del er ferdig, jobber vi med høyre node.", why: "", vars: [["p", q + 1, "v-p"], ["r", rA, "v-r"]] }); split(Rid); }
-    else emptyCall(4, q + 1, rA);
+    if (Rid) {
+      cur = Rid; V.p = q + 1; V.r = rA; delete V.q; delete V.x;
+      snap({ line: `${L}4`, eq: `${QN}(A, ${c("q", "q")} + 1, ${c("r", "r")})`, txt: `Høyre del: ${els(Rv)}.` });
+      split(Rid);
+    } else emptyCall();
   }
   split(1);
   cur = null;
-  snap({ line: null, banner: "Alle nodene er blad. Tabellen er sortert", what: "Lest fra venstre til høyre gir bladene den sorterte tabellen.", why: "", sorted: A.slice().sort((x, y) => x - y) });
+  delete V.p; delete V.r; delete V.q; delete V.i; delete V.j; delete V.x;
+  snap({ line: null, eq: "Alle nodene er blad. Tabellen er sortert", txt: "Lest fra venstre til høyre gir bladene den sorterte tabellen.", sorted: A.slice().sort((x, y) => x - y) });
   return steps;
 }
 
@@ -230,12 +252,8 @@ function TreeFit({ children }) {
 
 // Stegene i treet får samme felt som i den godkjente Insertion-Sort-simuleringen.
 function qtFrameSteps(steps) {
-  return steps.map(s => Object.assign({}, s, {
-    eq: s.banner || "",
-    txt: s.what || s.lexp || "",
-    vars: (s.vars || []).map(([name, val, cls]) => [name, val, "var(--" + cls + ")"]),
-    counters: s.counters || []
-  }));
+  // Stegene har allerede eq, txt, cond og vars i riktig form (se qtSteps).
+  return steps;
 }
 // Figuren: arbeidskopi (randomisert), treet og den sorterte tabellen nederst. Ingen legende.
 function QtFigure({ st, work }) {

@@ -49,6 +49,9 @@ export function rich3(s) {
   });
 }
 
+// Markup for en del av teksten: c("p", 1) gir farget tekst med variabelens farge. Brukes i alle forklaringer.
+export const c = (role, s) => "[[" + role + ":" + s + "]]";
+
 // Variabelpanelet: navn og verdi i farge, uten bokser.
 function VarPanel({ vars }) {
   if (!vars || !vars.length) return null;

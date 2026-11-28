@@ -389,28 +389,21 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
 - 1280 px med sidepanelet åpent: ingen sideoverløp i tema 3, 4, 5 og 6. Innholdet er 1032 px bredt.
 - Med sidepanelet lukket på 1280 px ble ikke testet, fordi kontrollen for sidepanelet ikke var synlig i den testede visningen. Mobil overlapper sidepanelet innholdet, slik appen gjør for alle sider.
 
-**Runde 6, 2026-11-28 (forelesning 3, simuleringer og layout):**
-- **Layout etter Insertion-Sort (godkjent referanse).** Alle fire simuleringene for tema 3–5 bruker nå `SimFrame` (`forelesning-03/lec3-layout.tsx`):
-  figur til venstre, og til høyre knapper, pseudokode, variabelpanel (farget tekst uten bokser), gul forklaringsboks med elementbokser
-  og tellere. Legendene er fjernet. Forklaringen står i den gule boksen.
-- **Elementbokser:** 40 × 40 px, svarte som standard. Oransje for elementet som sammenlignes, grønn for funnet eller skrevet.
-  Bokser i den gule boksen er 26 × 26 px, med samme farger. Stiplede rammer for pekere (p, r, q, i, j), grønn grupperamme for det aktive segmentet.
-- **Variabelfarger:** x (pivot) er indigo, ikke rosa. Rosa er bare `n`. Teksten i tema 3 og 5 bruker de samme rollene som simuleringene.
-- **Binærsøk** (`lec3-sim.tsx`): bygd om på nytt. Figuren viser søkeintervallet med grønn ramme, p og r som stiplede rammer, q og A[q] som
-  stiplede og oransje, og forkastede plasser blekner. Telleren heter «Runder» og teller halveringer (linje 3).
-  Gjennomgått steg for steg (14 steg). Linje 1 spør «Er p ≤ r?», ikke «tomt?».
-- **Merge-Sort** (`lec3-sim.tsx`): samme vertikale tegning (deling nedover, fletting oppover). Svarte bokser, oransje for L[i] og R[j],
-  grønne for det som er skrevet. Gjennomgått steg for steg (62 steg): verdiene, L- og R-kopiene med vaktposter og det sorterte resultatet stemmer.
-- **Quicksort** (`lec3-splitt-og-hersk.tsx`): samme trevisualisering og samme PARTITION-linjer. Treet er skalert med `TreeFit` bare når det må, og
-  det får plass på desktop. Ved 103 steg var det 85 før og nå. Fjernet: «Les A[j]»-steget (det er samme linje 4), og tomme kall som ikke endrer figuren.
-- **Randomized-Quicksort:** gjennomgått steg 1–41 og sekvensen av pivot, bytte, PARTITION og rekursjon. Banner bruker `RANDOMIZED-QUICKSORT`.
-  Fjernet tomme kall som ikke endrer figuren. Antall steg er nå 128, før 155.
-- Algoritmebanken importerer SimBisect og SimMerge fra `lec3-sim.tsx`, og QsTreeSim og QsRandSim fra forelesning 3.
-- Syntakssjekk og eslint (0 feil) er grønne for endrede filer.
+**Runde 7, 2026-11-28 (forelesning 3, fargekoding og pensumkontroll):**
+- **Fargekoding i den gule boksen** (`c()` i `lec3-layout.tsx`): variabler og indeksverdier er farget tekst, og verdiene har samme farge som variabelen.
+  Elementverdier er små bokser i samme farge som i figuren. Konstanter og operatorer er svarte.
+  Formler vises først i generell form, og så med innsatte verdier, for eksempel `q = ⌊(p + r)/2⌋` og så `= ⌊(1 + 4)/2⌋ = 2`.
+- **Merge-Sort:** venstre og høyre delarray har hver sin ramme (L- og R-farge). Variabelpanelet viser p, q, r, i, j og k med gjeldende verdier.
+  Steg 2 viser `A[1…2]` og `A[3…4]` med de riktige rollefargene.
+- **Quicksort og Randomized-Quicksort:** forklaringene er farget etter samme regler. Variabelpanelet viser p, q, r, i, j og x.
+  Alle steg er lest i nettleseren, og ingen steg viser rå markup (`[[…]]`, `{{…}}`).
+- **Binærsøk:** alle 14 steg er lest i nettleseren med formler, verdier og svar.
+- **Pensumkontroll:** BISECT og BISECT′ er kontrollert mot appendiks D i pensumheftet (`pensumhefte.pdf`, s. 31–32), som er lik
+  `BS_CODE` og den inline BISECT′-versjonen. Lysarkene (`forelesn03_kort.pdf`) er kontrollert for BISECT (s. 93–102), MERGE (s. 191–198),
+  MERGE-SORT (s. 280–284) og PARTITION (s. 154–161). Lokale kopier av pensumheftet og lysarkene ligger i `Algdat`-mappen.
+- Fjernet: tomme kall og legender. Quicksort har 83 steg og Randomized-Quicksort 124 steg.
 
 **Ikke gjennomført i denne runden:**
-- **BISECT′ mot appendiks D:** ikke kontrollert. Pensumheftet er for stort til at Drive-verktøyet kan returnere appendiks D, og lysarkene er bare lest til side 95.
-- **Pensumkontroll av pseudokoden:** lysarkene er bare delvis lest, og hele pensumheftet er ikke gjennomgått.
 - Visuell kontroll på mobil (375 px), nettbrett (768 px) og desktop (1280 px) for alle temasidene.
 - Visuell kontroll av DCSkjema, Induksjon, QsRuntimeFig, rekurrenssidene (tema 2), masterteoremet (tema 6) og eksamensrepetisjonen (tema 8).
 
