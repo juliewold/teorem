@@ -1074,3 +1074,48 @@ Runden gikk gjennom Z1–Z10 punktvis for forelesning 2a, 2b, 3, 4, 5, 13 og 14,
 - Gjennomgang av algoritmebanken mot de kvalitetssikrede simuleringene, herunder kontroll av at fjernede og gjenbrukte simuleringer ikke er duplisert.
 
 **Neste steg:** Fortsett med forelesning 1 og gå gjennom hver forelesning i rekkefølge, med steg-for-steg-kontroll av simuleringene før pedagogisk og visuell kontroll. Dokumentér hver forelesning her når den er ferdig.
+
+## Status ved overgang til én økt per forelesning
+
+Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Ingen andre forelesninger er endret etter forelesning 5.
+
+**Forelesning 1** (Algoritmer og kompleksitet)
+- Simuleringer: innsetting (tema 3) og nøstede løkker (tema 4) er kontrollert steg for steg. Tema 1 og 2 har ingen simulering.
+- Tekst: induksjon forenklet (svak/sterk induksjon fjernet, utenfor pensum).
+- Gjenstår: mobil og iPad-kontroll; tema 6 (eksamensrepetisjon) er ikke gjennomgått. Tema 5 er øving og er utenfor.
+
+**Forelesning 2a** (Datastrukturer, støttestoff)
+- Simuleringer kontrollert steg for steg: stakk, kø, lenket liste, hashtabell, dynamisk tabell. Rettet: lenket liste (søk og sletting), dynamisk tabell (`T.size`), entall og «usant».
+- Gjenstår: mobil og iPad-kontroll; teksten på tema 1 og 4 er ikke lest gjennom. Tema 6 (øving) og 7 (eksamensrepetisjon) er utenfor.
+
+**Forelesning 2b** (Problemer og reduksjoner, støttestoff)
+- Simulering: reduksjonsfiguren er kontrollert, og avkuttingen er rettet.
+- Gjenstår: teksten på tema 1, 3 og 4 er ikke gjennomgått. Mobilkontroll mangler.
+
+**Forelesning 3** (Splitt-og-hersk)
+- Simuleringer kontrollert steg for steg: BISECT (rettet `v < A[q]`), Merge-Sort (62 steg), Quicksort og Randomized-Quicksort (partisjon og pivot).
+- Mobil: Quicksort-treet er bredere enn en telefon. Det kan rulles sideveis, og en tekst sier det nå. Det gjenstår en designbeslutning (se under).
+- Gjenstår: tekst på tema 1, 2, 6 er ikke gjennomgått.
+
+**Forelesning 4** (Rangering i lineær tid)
+- Simuleringer kontrollert: Randomized-Select (rettet `i < k`-testen), Counting-Sort, Radix-Sort, Bucket-Sort.
+- Egenskrevet pseudokode for Partition-Around er fjernet. Select-merknaden er endret til pensumformuleringen (D7).
+- Gjenstår: tekst på tema 1–2 og 4–6 er ikke gjennomgått. Tema 3 (Select) er uten simulering. Mobilkontroll mangler.
+
+**Forelesning 5** (Trær og hauger)
+- Simuleringer kontrollert steg for steg: BST-innsetting (tre og kontroll), MAX-HEAPIFY (rettet banner), Build-Max-Heap (verifisert: ⟨16,4,10,2,1,9,3⟩), Hauger som prioritetskø (innsetting og uttak), Heapsort (sortert resultat).
+- Ikke steg-for-steg: BST-søk (tema 2, sim 2) og høydesimuleringen (tema 2, sim 3). De er kontrollert automatisk, uten tomme eller ødelagte verdier.
+- Tekst: tema 1–5 lest. Tree-Predecessor fjernet, siden det ikke er pensum (E4).
+- Ikke gjort: mobil- og iPad-kontroll.
+- Åpen beslutning: `heapifyCompact` (heapsort) er en kortere versjon av MAX-HEAPIFY enn `heapifyRun` (MAX-HEAPIFY-simuleringen). Det er to versjoner av samme prosedyre. Å samle dem gjør heapsort-simuleringen lengre.
+
+**Forelesning 6–14:** ikke gjennomgått i denne runden. Forelesning 6 er kjørt gjennom den automatiske sjekken (tomme verdier, `{{`-lekkasjer), og den viste ingen feil. Den er ikke steg-for-steg-kontrollert.
+
+**Algoritmebanken:** ikke gjennomgått i denne runden.
+
+**Åpne beslutninger til Julie**
+1. Quicksort-treet på telefon: enten egen layout for smale skjermer, eller godta sideveis rulling med hint.
+2. Heapsort og MAX-HEAPIFY: samle til én versjon (lengre heapsort-simulering), eller behold den korte versjonen.
+3. Curriculum-tema-sidene (`src/data/curriculum/lessons/tdt4120/`) er et eget system med egen tekst. Samme setning om sterk induksjon står der. Det er ikke med i denne QA-runden, men det bør følges opp.
+
+**Oppstart for en ny økt per forelesning:** les denne filen og avsnittet «Samlet status» for forelesningen. Arbeid bare med den forelesningen og dens oppføringer i algoritmebanken. Bruk kvalitetskravene over. Ikke endre andre forelesninger, med mindre det er en nødvendig rettelse i en felles komponent. Commit i små, logiske commits. Ikke push, merge eller publiser. Ikke start på eksamens- eller øvingsoppgaver.
