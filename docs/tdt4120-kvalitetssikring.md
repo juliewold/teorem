@@ -1641,3 +1641,57 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 3. Pedagogisk gjennomgang av temasidene, Z1–Z10-dekning og eksamensrepetisjonen (tema 7).
 4. Algoritmebanken: forklaringer, pseudokode, kjøretider og egenskaper for hver oppføring. Bare runtime-teksten for Heapsort er rettet.
 5. Øvingen og eksamenskortene er ikke gjennomgått, jf. instruksen.
+
+**Runde 2026-11-28, del 3 (forelesning 5, klar for Julies godkjenning med ett åpent valg under):**
+
+*Steg-for-steg-kontroll i nettleseren (1280 × 900, stegnummer synlig i bildet):*
+- Binært søketre, innsetting: 60 av 60 steg. Rettet: steg-taggene ga dobbel pil («→ sant → fortsett»). I lec5 skrives nå taggene som «sant, …». Den delte komponenten er uendret.
+- Binært søk: 8 av 8 steg. Rettet: x-markøren og taggen (`x` eller `ferdig`) lå oppå hverandre under noden. Når noden har taggen `x`, vises bare markøren. Når noden har en annen tagg, flyttes x-markøren til venstre for noden. En automatisk overlappsjekk over alle 60 innsettingssteg og 8 søkesteg fant ingen gjenværende overlapp.
+- Høyde: 3 av 3 steg. Rettet: begge trærne hadde 560 px minimumsbredde og ble klippet (node 4 og 7). Minimumsbredden er nå 300 px, så begge trærne vises helt.
+- Trebegreper: 6 av 6 steg. Rettet: «Rota» til «Roten», «rota» til «roten», og «et egenskap» til «en egenskap».
+
+*Temasider, pedagogisk gjennomgang:*
+- Tema 1: «Kort sagt»-boksen er fjernet, fordi tabellen gjentok det samme.
+- Tema 2: Input og output for søk (Z9–Z10). «Iterativ søk» er endret til «Iterativt søk». Setningen om Tree-Delete og Transplant er klargjort.
+- Tema 3: Input, forutsetning og output for MAX-HEAPIFY (Z1–Z2, Z9–Z10).
+- Tema 4: Increase-Key-boksen er forkortet, fordi tabellen allerede beskriver operasjonen.
+- Tema 5 og 7 er lest gjennom, uten endringer i innhold. Tema 6 (øving) og eksamenskortene er ikke vurdert innholdsmessig.
+
+*Læringsmål Z1–Z10* (kilde: pensumheftet side vi–vii, læringsmål for hver algoritme, datastruktur og problem):
+
+| Mål | Dekket i forelesning 5 |
+|---|---|
+| Z1–Z2 problem og tilleggskrav | Heapsort (tema 5 Input/Output), MAX-HEAPIFY (tema 3, forutsetning), BST-søk (tema 2) |
+| Z3 trinn for trinn | Alle simuleringene |
+| Z4 korrekthet | Tema 2 (søkeinvariant), tema 4 (BUILD-MAX-HEAP), tema 5 (Heapsort-invariant) |
+| Z5 styrker og svakheter | Tema 5 (in-place, ikke stabil), tema 2 (sortert innsetting gir kjede), tema 4 (andre prioritetskøer) |
+| Z6 kjøretid under ulike omstendigheter | Utregningene for BST-søk og Heapsort, MSol for MAX-HEAPIFY og BUILD-MAX-HEAP, tabellene i tema 7 |
+| Z7 operasjoner på datastrukturen | Tema 2 (søk, innsetting, minimum, maksimum, successor) og tema 4 (prioritetskøens operasjoner) |
+| Z8 minnerepresentasjon | Tema 1 (pekere, og første barn og neste søsken) og tema 3 (tabell og indekser) |
+| Z9–Z10 problem, input og output | Heapsort (tema 5), MAX-HEAPIFY (tema 3), BST-søk (tema 2) |
+
+Dekningen er vurdert mot teksten i pensumheftet. Den er ikke gjort punkt for punkt mot lysarkene.
+
+*Algoritmebanken (forelesning 5):*
+- Heapsort: invarianten bruker `A[i : n]` og heapen `A[1 : i − 1]`, som i tema 5. Forutsetningen er lagt til.
+- Tree-Minimum, Tree-Maximum og Tree-Successor manglet kjøretid, korrekthet og egenskaper. Dette er lagt til.
+- INORDER-TREE-WALK: kjøretidsforklaringen sa «kallet gjøres to ganger per node», og det er feil. Den sier nå at det blir ett NIL-kall per tomt barn. Forutsetningen er lagt til.
+- Prioritetskø: navnene er rettet til MAX-HEAP-INSERT, MAX-HEAP-EXTRACT-MAX og MAX-HEAP-INCREASE-KEY, slik de står i pseudokoden og i tema 4.
+- MAX-HEAPIFY og BUILD-MAX-HEAP: forutsetningene står under «Forutsetninger».
+- Algoritmesiden har en ny valgfri seksjon «Forutsetninger». Den vises bare der oppføringen har feltet `pre`, så oppføringene i andre forelesninger er uendret.
+
+*Responsiv kontroll:*
+- Desktop 1280 × 900: se steg-kontrollen ovenfor. Alle heap- og BST-simuleringer har figur, pseudokode, gul boks og variabelpanel synlig samtidig.
+- Nettbrett 768 px: ingen sideoverløp på f5/2 og f5/3. Figurene vises, men bare øverste del er kontrollert visuelt.
+- Mobil 375 px: ingen sideoverløp på f5/2, f5/3 og f5/5. Simuleringene er ikke kontrollert visuelt på 375 px.
+
+*Kontroller:*
+- `npx eslint src/data/tdt4120-forelesninger`: 0 feil, 3 advarsler. Advarslene ligger i forelesning 1 og 3, som ikke er endret her.
+- `npm test`: 100 av 100 tester består.
+- Ny innlasting av f5/2 gir ingen konsollfeil.
+
+*Åpne punkter:*
+1. BST-innsetting: en ny node vises under forelderen ett steg før kanten tegnes (steg 42–43 og 56–57). Julie bør velge om kanten skal tegnes samtidig med noden.
+2. Mobil (375 px) og nettbrett (768 px) er ikke kontrollert steg for steg for alle simuleringene.
+3. React-advarselen om dupliserte nøkler (`a3`) finnes også på forelesning 1 og er et restpunkt. Den er ikke rettet her.
+4. Øvingen og eksamenskortene er ikke gjennomgått, jf. instruksen.
