@@ -32,47 +32,47 @@ en bilde av siden. Lag bilder med `scripts/tdt4120/pdfdump.swift` (se nedenfor),
 
 - Pseudokoden skal være identisk med slidene: samme navn, linjenummer, indeksering og betingelser.
   Hvis slidene mangler pseudokode, bruk læreboka eller løsningsforslaget og si det i koden.
-- Variabelfarger: `i` blå, `j` oransje, `key` lilla, `A` turkis, sortert del grønn. Samme overalt. Flytting vises med en pil, ikke en farge (se nedenfor).
+- Visuelle regler (farger, bokser, rammer, piler, layout): se «Visuelle prinsipper for simuleringer» under. Det er den ene kilden for dem.
 - Den aktive pseudokodelinjen markeres i simuleringen. Simuleringen skal ikke ha unødvendig mange klikk.
 
-## Visuelle prinsipper for simuleringer (gjelder alle forelesninger)
+## Visuelle prinsipper for simuleringer (obligatoriske for alle forelesninger)
 
-Insertion-Sort i forelesning 1 er kvalitetsstandarden. Disse prinsippene er obligatoriske for alle nye og rettede simuleringer. Hver simulering sjekkes steg for steg i nettleseren før den godkjennes. Ved en rettelse endres bare det som er påpekt, og resten av simuleringen beholdes.
+Insertion-Sort i forelesning 1 er referansen. Den er godkjent av Julie 2026-11-28, og den skal ikke endres uten at Julie ber om det. Prinsippene under gjelder alle nye og rettede simuleringer. Hver simulering sjekkes steg for steg i nettleseren før den godkjennes. En rettelse endrer bare det som er påpekt, og resten av simuleringen beholdes.
 
-Kortversjonen av de visuelle prinsippene:
+Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur, markeringer og layout) og `forelesninger.css` (`.sqel`).
 
-- Svart elementboks = vanlig, inaktivt element.
-- Farget elementboks = element som aktivt behandles (lilla for key, oransje for elementet i en sammenligning eller flytting).
-- Stiplet ytre ramme = indeks eller peker (blå for i, oransje for j).
-- Grønn grupperamme = sortert del.
-- Farget tekst uten boks = variabel eller indeksverdi.
-- Små elementbokser i den gule forklaringen = kopier av de faktiske elementboksene i figuren, med identiske farger.
+### Elementer og bokser
+1. **Kvadratiske elementbokser.** Samme størrelse (40 × 40 px) for alle elementer. Boksene strekkes aldri for å fylle bredden.
+2. **Svart er standard.** Elementbokser uten spesiell rolle har svart ramme, svart tall og nøytral bakgrunn. Elementer i `A` er ikke turkise eller grønne som standard.
+3. **Farget boks når elementet aktivt behandles.** Lilla for `key`. Oransje for elementet som sammenlignes (`A[j]`) eller flyttes, med lys oransje bakgrunn og oransje tall. Når algoritmen er ferdig med elementet, går det tilbake til svart.
+4. **Grønn grupperamme** rundt en gruppe, for eksempel den sorterte delen `A[1 : s]`. Rammen er 8 px utenfor elementboksene på alle sider. Elementene inni beholder sine egne farger.
 
-1. **Plass og verdi er to ting.** Plassen i arrayet (indeksen) tegnes som en stiplet ytre ramme i variabelens farge. Indeksnummeret står over i grått, og ser ikke ut som en verdi. Verdien tegnes som en kvadratisk, heltrukket boks, alltid samme størrelse (44 × 44 px), og aldri strukket for å fylle bredden.
-2. **Farge følger rolle, ikke tallverdi.** Fargen sier hva tallet representerer: `i` blå, `j` oransje, `key` lilla, `n` rosa. `j = 1` og `key = 1` kan stå samtidig med hver sin farge. Konstanter i formler er nøytrale (ingen farge og ingen boks), for eksempel konstanten 1 i `i − 1`.
-3. **Standard element er svart.** Elementbokser uten spesiell rolle har svart ramme, svart tall og nøytral bakgrunn. Verdier i `A` skal ikke være turkise eller grønne som standard. Et element får farge når algoritmen aktivt behandler det, for eksempel `A[j]` i en sammenligning med `key` eller et element som flyttes. Når algoritmen er ferdig med elementet, går det tilbake til svart, med mindre det har en annen aktiv rolle. Ved for mange farger er det vanskelig å se hva som faktisk er markert. Grønn grupperamme rundt den sorterte delen brukes, men elementene inni beholder svart boks hvis de ikke har en annen aktiv rolle.
-4. **Forklaringsboksen bruker de samme markeringene.** Det som er blått, oransje eller lilla i figuren, er det også i den gule boksen. Ved en sammenligning vises begge elementene, hver med sin farge og sin boksform.
-5. **Tekst eller boks: skill mellom virkemidlene.** Ikke bland disse sammen:
-   - Farget tekst: variabler, indekser og deres verdier. Eksempel: `i = 2` skal være blå tekst, uten boks rundt noen av dem. `j = 1` er oransje tekst.
-   - Svart kvadratisk boks: vanlig element uten spesiell rolle.
-   - Farget kvadratisk boks: element med en spesiell rolle. Lilla for `key`. Oransje for elementet som aktivt behandles (`A[j]` i en sammenligning, eller elementet som flyttes), med lys oransje bakgrunn og oransje tall.
-   - Små elementbokser i den gule forklaringsboksen er kopier av de faktiske boksene i figuren, med identiske farger. Ingen tallbokser brukes til variabler, indekser eller konstanter.
-   - Stiplet ytre ramme: plassen en indeks eller peker refererer til.
-   - Grønn grupperamme: en gruppe, for eksempel den sorterte delen.
-   - Pil: flytting av et element.
-   - Tallbokser brukes bare når en konkret elementboks i illustrasjonen refereres. Eksempel: `A[i] = A[2] = 1` skriver `A` turkis, `i` og indeksverdien 2 blå tekst, og elementverdien 1 i en liten kvadratisk boks med samme farge og form som boksen i figuren. Uttrykket `j = i − 1 = 2 − 1 = 1` har ingen bokser, bare riktig tekstfarge.
-   - Farger og bokser skal formidle informasjon, ikke være dekorasjon.
-6. **Grupper har egen ramme.** Den sorterte delen `A[1 : s]` har en heltrukket grønn ramme rundt hele gruppen. Elementene inni beholder sine egne farger. Samme prinsipp skal senere gjelde segmenter i Merge-Sort.
-7. **Flytting er en pil.** Rosa er variabelen `n` i hele appen. Ingen annen rolle bruker rosa, og flytting markeres med en pil over raden der flyttingen skjer.
-8. **Tom rute er en tegning.** Når `key` løftes ut vises en stiplet grå rute med teksten «tom». Forklaringen må si at pseudokoden ikke endrer `A[i]` før noe skrives over den.
-9. **Pseudokoden følger figuren.** Aktiv linje markeres i pseudokodepanelet, og forklaringen står i den gule boksen. Navnene er de samme som i figuren.
-10. **Få steg, uten gjentakelser.** Ett steg per linje i pseudokoden, og ett steg per flytt. Lang forklaring gis første gang. Senere runder skal bare si det nye.
-11. **Kompakt layout.** Figuren skal passe uten sidestilling på 375 px. Legenden står over figuren, med samme former som i figuren.
-12. **Vertikal utvikling (generelt krav).** Figuren viser det opprinnelige arrayet øverst, og utviklingen nedover med nye rader. Tidligere rader blir stående, slik at sorteringen kan følges og tegnes på papir, som på eksamen. En ny rad lages når arrayet endres (for eksempel når key løftes ut, et tall flyttes, eller key settes inn). Tilordninger til variabler som `i` og `j` gir ingen ny rad. De markeres på den aktive raden. Det ferdige arrayet vises nederst.
-13. **Ikke fjern det som fungerer.** Når en rettelse gjelder farger eller markeringer, endres bare det som er påpekt. Hele måten algoritmen visualiseres på beholdes.
-14. **Ingen unødvendig bevegelse.** Gul forklaringsboks og knapper har fast plass. Innholdet skal ikke hoppe opp og ned mellom stegene. Den aktive raden ligger nederst i figuren, og figuren ruller dit.
-15. **Figuren er ren, uten tekst (generelt krav).** All forklarende tekst står i den gule forklaringsboksen. Figuren har ingen setninger, ingen radtekster, ingen tekst inne i tomme ruter og ingen bakgrunnsbokser rundt radene. Det som er i figuren er bare elementbokser, indeksnumre, variabelmarkeringer (`i`, `j`, `key`), stiplede rammer, grønne grupperammer og piler. Pseudokoden viser algoritmen. Den gule boksen forklarer. Figuren illustrerer. De tre delene skal utfylle hverandre, ikke gjenta hverandre. Figuren skal kunne tegnes for hånd på eksamen.
-16. **Kompakte simuleringer med stabile knapper (generelt krav).** Simuleringene skal utnytte skjermplassen godt og være kompakte. Navigasjonsknappene (Start på nytt, Forrige, Spill av, Neste, Siste) skal stå på nøyaktig samme sted gjennom hele simuleringen, slik at de kan trykkes gjentatte ganger uten å flytte musepekeren. Derfor ligger knappene i høyre kolonne, rett over pseudokoden. Den gule boksen, pseudokoden og variabelpanelet skal heller ikke hoppe mellom stegene. Figuren får fast høyde fra første steg, med plass til hele sluttilstanden. Den gule boksen har minimumshøyde lik den lengste forklaringen. Fremtidige rader er skjult, men tar plass. Kolonner og rader har fast og moderat avstand, og elementboksene er kvadratiske. Figuren skal ikke ha intern scrolling. Layouten tilpasses mindre skjermer ved behov.
+### Markeringer
+5. **Stiplet ytre ramme** for en indeks eller peker. Den er sentrert rundt elementboksen (48 × 48 px). Blå for `i`, oransje for `j`.
+6. **Piler** viser flytting. Pilen starter og slutter ved midten av de riktige elementboksene. Rosa brukes ikke til flytting.
+7. **Variabelmarkering `i` og `j`:** farget bokstav til høyre for den stiplede rammen, på linje med elementboksen. Plasseringen er den samme i alle steg.
+8. **Presis plassering.** Rammer, grupperammer og piler plasseres ut fra de målte posisjonene til elementboksene i DOM, ikke fra faste koordinater. Kontrolleres steg for steg.
+
+### Tekst og farge
+9. **Farget tekst uten boks** for variabler, indekser og deres verdier (`i`, `j`, `key`, `A`). Konstanter er nøytral tekst. Variabler og indekser skal ikke ha bokser.
+10. **Tallbokser** er små kopier av de faktiske elementboksene. De brukes bare når et konkret element i illustrasjonen refereres. Kopiene i den gule forklaringsboksen er identiske med elementboksene i figuren: samme farge, form og ramme (26 × 26 px).
+11. **Farge følger rolle, ikke tallverdi.** `j = 1` og `key = 1` kan stå samtidig med hver sin farge. Den samme verdien kan ha ulik farge i ulike roller.
+12. **Farger og bokser skal formidle informasjon**, ikke være dekorasjon.
+13. **Rosa er variabelen `n`** i hele appen. Ingen annen rolle bruker rosa.
+
+### Illustrasjonen
+14. **Ren illustrasjon.** Ingen forklarende tekst, ingen radtekster, ingen tekst i tomme ruter og ingen bakgrunnsbokser rundt radene. Tillatt er elementbokser, indeksnumre over kolonnene, variabelmarkeringer, stiplede rammer, grønne grupperammer og piler. En tom rute er en stiplet grå boks. Forklaringen står i den gule boksen.
+15. **Vertikal utvikling** der det er pedagogisk hensiktsmessig. Opprinnelig array står øverst. En ny rad lages når arrayet endres, for eksempel når `key` løftes ut, et element flyttes, eller `key` settes inn. Tidligere rader blir stående. Tilordninger til `i` og `j` gir ingen ny rad, og de markeres på den aktive raden. Fremtidige rader er skjult, men de reserverer plass.
+16. **Ingen legende.** Fargene forklares av pseudokoden, variabelpanelet og den gule forklaringsboksen.
+
+### Forklaring, pseudokode og layout
+17. **Tre deler som utfyller hverandre.** Den gule boksen forklarer. Figuren illustrerer. Pseudokoden viser algoritmen. Ingen av delene gjentar de andre.
+18. **Gul forklaringsboks.** Korte og enkle forklaringer, lesbar skrift, og minimumshøyde lik den lengste forklaringen. Den ligger i høyre kolonne, under variabelpanelet.
+19. **Offisiell pseudokode**, identisk med lysarkene. Den vises én gang per simulering og ikke flere ganger på samme temaside. Den aktive linjen markeres.
+20. **Standardlayout med to kolonner.** Venstre kolonne: kun illustrasjonen, helt øverst. Høyre kolonne, ovenfra og ned: navigasjonsknapper (kompakte), pseudokode med fast høyde, variabelpanel, gul forklaringsboks, tellere for sammenligninger og flyttinger. Hele simuleringen skal få plass på en vanlig laptopskjerm så langt det er praktisk mulig. Layouten kontrolleres visuelt i nettleseren.
+21. **Stabile komponenter.** Knapper, pseudokode, variabelpanel, gul boks og tellere har fast posisjon gjennom alle steg. Figuren har fast høyde fra første steg. Ingenting hopper mellom stegene.
+22. **Få steg.** Ett steg per linje i pseudokoden, og ett steg per flytting. Lange forklaringer gis første gang. Senere steg sier bare det nye.
+23. **Ikke fjern det som fungerer.** En rettelse i ett prinsipp endrer ikke resten av simuleringen.
 
 ## Eksamen og øving
 
@@ -104,6 +104,7 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
 ## Fremdrift
 
 - **2026-11-27:** Forelesning 1 er kvalitetssikret (commits `e59d46b`, `d7405ea`, `7b2c423`).
+- **2026-11-28:** Forelesning 1 er ferdig etter ny gjennomgang. Insertion-Sort er godkjent av Julie, og er referansen for alle visuelle prinsipper. Se «Status: forelesning 1» og «Visuelle prinsipper for simuleringer». Øving og eksamen er utsatt til etter forelesning 14.
 - **2026-11-28:** Eksamensrepetisjonen er gjenopprettet som siste side i forelesning 1, med begreper, formler, kjøretider, huskeregler
   og vanlige feil. Øving 1 er en egen side før den. Rekurrenskortene er flyttet til `eksamen/rekurrenser-til-forelesning-3.tsx`,
   som skal inn i forelesning 3 når den gjennomgås. Øving 1 spørsmål 8 og 11 (kodeoppgaver) er ikke lagt inn: de lærer ikke pensum
@@ -203,55 +204,46 @@ BFS-oppgaven i øving 2a (spørsmål 22, forelesning 8), Nim-spillet i øving 2b
 
 **Lærdom om kildene:** tekstuttrekk fra PDF-ene mister eksponenter. Slik ble `h(k) = min{m, 2^k}` lest som `2k`. Kontroller alle formler mot bildet av siden.
 
-## Status: forelesning 1
+## Status: forelesning 1 (ferdig, 2026-11-28)
 
-Kilder: pensumheftet (læringsmål og pensum), alle 215 slides som tekst, og bilder av sidene 107, 116, 149 og 190.
-Eksamenskort 2022–2026 og alle Øving 1-kort er kontrollert mot løsningsforslagene.
+Kilder: pensumheftet (kap. 1, 2.1–2.2, 3.1–3.2, innledningen til kap. 2 og 3, kap. 25 innledning, læringsmål A1–A8 og Z1–Z10), og lysarkene `forelesn01_kort` (alle 215 sider). Øvingen (tema 5) og eksamenskortene er ikke gjennomgått, og det er utsatt etter forelesning 14.
 
 | Mål | Dekket i | Merknad |
 |---|---|---|
-| A1 Pseudokode-konvensjoner | Tema 1: pseudokode-tabell | Inkl. `A[1 : i − 1]` |
-| A2 RAM-modellen | Tema 1: RAM | Konstant tid, `c·lg n` bits |
-| A3 Problem, instans, størrelse | Tema 1 | |
-| A4 O, Ω, Θ, o, ω | Tema 4: vekst, Θ-regler, O, o og ω | Eksamen og øving i tema 4 og 5 |
-| A5 Beste, verste, gjennomsnitt | Tema 3 og tema 4 | |
-| A6 O og Ω for alle tilfeller | Tema 3 (tabell), Tema 4 | |
-| A7 Løkkeinvariant og induksjon | Tema 2, og Dual-Sort i tema 5 | Svak og sterk induksjon |
-| A8 Insertion-Sort | Tema 3: simulering, kode, analyse | |
-| Z1–Z6 for algoritmer | Tema 1 og 3 | Brute force som sammenligning |
-| Z9–Z10 for problemer | Tema 1 | Input og output |
-| Pensum Ch 1, 2.1–2.2, 3.1–3.2, 25 (intro) | Tema 1 og 4, matchingeksempel | |
+| A1 Pseudokode-konvensjoner | Tema 2 | `A[1 : i − 1]`, `i = 2 to n` |
+| A2 RAM-modellen | Tema 1 | Konstant tid, `c · lg n` bits |
+| A3 Problem, instans, størrelse | Tema 1 | Output med egenskaper (Z10) |
+| A4 O, Ω, Θ, o og ω | Tema 4 | Vekst, notasjon, o og ω |
+| A5 Beste, verste, gjennomsnitt | Tema 3 og 4 | Verste tilfelle brukes vanligvis |
+| A6 O og Ω for alle tilfeller | Tema 3 (tabell) og 4 | |
+| A7 Løkkeinvariant og induksjon | Tema 2 | Svak og sterk induksjon (lysark 78–80) |
+| A8 Insertion-Sort | Tema 3 | Simulering, kode, analyse |
+| Z1–Z6 for algoritmer | Tema 1 og 3 | Problem, trinn for trinn, korrekthet, styrker og svakheter, kjøretid |
+| Z9–Z10 for problemer | Tema 1 | Input og output med egenskaper |
 
-**Gjennomgang 2026-11-28 (andre runde, mot slidene `forelesn01_kort` alle 215 sider og pensumheftet):**
-- Pensum for forelesning 1: kap. 1, 2.1–2.2, 3.1–3.2, innledningen til kap. 2 og 3, og 25 (innledning). Læringsmål A1–A8 og Z1–Z10.
-- Insertion-Sort: pseudokoden er identisk med slidene (sidene 174–193). `i` er den ytre løkken, `j` den indre. Samme kode i temaet og i algoritmebanken.
-- **Runde 3 (2026-11-28, Insertion-Sort omarbeidet):** Simuleringen er bygget om etter de visuelle prinsippene i «Visuelle prinsipper for simuleringer» over. Den ligger nå i `forelesning-01/lec1-insertion-sim.tsx`, og pseudokoden er flyttet dit uendret.
-  - Plass og verdi er atskilt. Indeksnumrene står over rutene i grått. Plassen som `i` eller `j` peker på har en stiplet ytre ramme i blå eller oransje. Verdien er en heltrukket boks: turkis i `A`, lilla når den er `key`.
-  - Den sorterte delen `A[1 : s]` har en grønn ramme rundt hele gruppen.
-  - Flytting vises med en pil. Rosa brukes ikke lenger for flytting, så rosa står bare for `n`.
-  - Den tomme ruten har teksten «tom», og forklaringen sier at den er en tegning.
-  - Den gule boksen bruker de samme rollene og fargene som figuren. Konstanten 1 i `i − 1` er nøytral.
-  - Alle 26 steg for `[3, 1, 4, 2]` er gått gjennom i nettleseren. Farger, rammer, variabelverdier, forklaringer og aktiv pseudokodelinje er kontrollert steg for steg.
-  - Gjentakelse: lang forklaring om den tomme ruten gis bare første gang. Pseudokoden vises én gang på siden. Duplisert kodeblokk i «Slik finner du kjøretiden» er fjernet.
-- **Runde 4 (2026-11-28, vertikal visualisering gjenopprettet):** Runde 3 hadde bare én rad, og det fjernet utviklingen nedover. Figuren er nå vertikal igjen, slik den var før runde 3. Det opprinnelige arrayet står øverst, og en ny rad kommer for hver endring i arrayet. Alle 26 steg er gått gjennom i nettleseren. Fargene, de stiplede indeksrammene, den grønne gruppen, pilene og den gule boksen er beholdt.
-- **Runde 5 (2026-11-28, visuelle rettelser):** Elementboksene er kvadratiske (44 × 44 px) og svarte som standard. Variabler, indekser og deres verdier er farget tekst uten boks, i både den gule boksen og variabelpanelet. Bokser brukes bare for konkrete elementer, og lilla boks brukes for key. Den vertikale visualiseringen, tidligere rader, pseudokoden og grupperammene er beholdt. Alle 26 steg er gått gjennom etter rettelsen. Reglene er obligatoriske for alle simuleringer, jf. «Visuelle prinsipper».
-- Temaet «Induksjon og invarianter»: bruker slidenes begreper Initialisering, Vedlikehold, Terminering, og `A[1 : i−1]`-notasjonen. Sterk induksjon er med (lysark 78–80). Lysarkene er pensum, jf. pensumheftet, så den tidligere noten om at den er fjernet («ikke pensum») var feil.
-- Algoritmebanken, Insertion-Sort: korrekthetsbeviset brukte `A[1..j−1]` og `j = n + 1`. Det er rettet til `A[1 : i−1]` og `i = n + 1`. «Stabil» er fjernet fra egenskapene, fordi stabilitet er forelesning 4.
-- Ford-Fulkerson i motivasjonseksemplet er merket som «vi lærer den i forelesning 12».
-- Kontrollert visuelt i nettleseren: oversikten, temaene 1–4 (tekst og figurer), Insertion-Sort-simuleringen steg 1–7, nøstede løkker (SimNested), KortVisning og Asymptotfigurene. Insertion-Sort-temaet er også sjekket på mobil 375 px, nettbrett 768 px og desktop, med sidepanelet åpent og lukket.
-- Tabeller: på 375 px ble kolonner i eksamensrepetisjonen kuttet bak en sidestilling. `forelesninger.css` lar nå tabellen bryte tekst under 640 px. Endringen gjelder alle forelesninger, ikke bare forelesning 1.
+**Ikke med, med begrunnelse:** Ford-Fulkerson-metoden vises bare som motivasjon i matchingeksemplet (lysark 28–34), og metoden læres i forelesning 12. Kruskal og stabilitet hører til senere forelesninger.
+
+**Endringer i runden (2026-11-28):**
+- Insertion-Sort er godkjent av Julie. Figuren, markeringene, layouten og pseudokoden er referansen for alle simuleringer.
+- Tema 2: invariantfiguren følger de visuelle prinsippene, uten legende. Grønn ramme rundt `A[1 : i−1]`, stiplet blå ramme rundt `i`.
+- Tema 3: verste tilfelle-visningen bruker svarte bokser og grønn gruppe, og forklaringen står i en gul boks. Kortene for beste, verste og tilfeldig tilfelle er nøytrale.
+- Tema 3: N3-figuren bruker nøytrale blokker. Rollefargene er fjernet, siden de ikke hadde en konkret betydning.
+- Tema 1: setningen om Ford-Fulkerson er merket som forelesning 12. Output-egenskapen er med (Z10).
+- Eksamensrepetisjonen: tabellene bryter linjer på smal skjerm.
+
+**Ikke endret, med vilje:**
+- Asymptotfigurene (tema 4) er mørke kort med grenser og glidebryter. De bruker egne farger for øvre og nedre grense, og det er en egen figur, ikke en simulering av elementer. Julie bør godkjenne dem eller be om endring.
+- Nøstede løkker (tema 4) bruker farger for tilstand: aktiv rute og ferdig rute. Det er en kontrollert simulering, men fargene er ikke de samme prinsippene som for elementer. Julie bør godkjenne dem.
+
+**Kontroll:**
+- Oversikt og temaene 1–6 uten overflow på mobil (375 px) og nettbrett (768 px), og på desktop.
+- Insertion-Sort er kontrollert steg for steg, og den er godkjent.
+- Algoritmebanken for Insertion-Sort viser simulering, pseudokode og kjøretid. Pseudokoden vises én gang.
 - Lint: 0 feil. Tester: 100 bestått.
 
-**Åpne punkter i forelesning 1:**
-- Øvingsoppgavene (Øving 1 og Dual-Sort-beviset) og eksamenskortene er ikke gjennomgått punktvis. Det gjøres etter forelesning 14, jf. instruksjonen.
-- Øving 1 spørsmål 8 (Insertion-Sort i Python) og spørsmål 11 (max_permutations) er ikke lagt inn, av grunnene over.
-- Algoritmebank-oppføringen for Insertion-Sort lister «Øving 4, spørsmål 9 (Bucket-Sort)» og et eksamenskort som ikke hører til Insertion-Sort. Det må kontrolleres når eksamen og øving gjennomgås.
-- Fargekonflikten rosa mellom `n` og flytting er løst. Flytting er nå en pil, og `n` beholder sin rosa farge i hele appen.
-- Insertion-Sort-simuleringen har 26 steg. Hver runde i den indre løkken har tre steg (sammenligning, flytting, `j = j − 1`), og de er nødvendige for å følge tellingen.
-- Asymptotfigurene (`AsymFig`) er mørke kort, mens resten av temaet er lyst. Det er eksisterende design og er ikke endret.
-- Ikke alle temasider er kontrollert på mobil, nettbrett og desktop, med sidepanelet åpent og lukket. Temaene 1, 2, 4 og Insertion-Sort-temaet er kontrollert på minst én bredde. Eksamensrepetisjonen (tema 6) er bare lest i kode. Øving 1 (tema 5) er bare lest i kode.
-- Ingen konsollfeil i de siste meldingene i nettleseren. Eldre meldinger i fanen er ikke gått gjennom.
-- Rekurrenskortene (e23d-3a, e24a-14, e25d-14) er flyttet til forelesning 3, tema 2 (2026-11-27).
+**Åpne punkter (ikke gjort i denne runden):**
+- Algoritmebanken, Insertion-Sort, lister «Øving 4, spørsmål 9 (Bucket-Sort)» og et eksamenskort som ikke hører til Insertion-Sort. Det må rettes når eksamen og øving gjennomgås. Øving og eksamen er ikke startet.
+- Øving 1 (tema 5) og eksamenskortene er ikke gjennomgått.
 
 ## Status: forelesning 3 (splitt og hersk)
 
@@ -1137,7 +1129,7 @@ Runden gikk gjennom Z1–Z10 punktvis for forelesning 2a, 2b, 3, 4, 5, 13 og 14,
 - Visuell og responsiv kontroll på mobil, iPad og desktop med sidepanel åpent og lukket.
 - Gjennomgang av algoritmebanken mot de kvalitetssikrede simuleringene, herunder kontroll av at fjernede og gjenbrukte simuleringer ikke er duplisert.
 
-**Neste steg:** Fortsett med forelesning 1 og gå gjennom hver forelesning i rekkefølge, med steg-for-steg-kontroll av simuleringene før pedagogisk og visuell kontroll. Dokumentér hver forelesning her når den er ferdig.
+**Utdatert (2026-11-28):** Denne neste-steg-instruksen gjelder ikke lenger. Forelesning 1 er ferdig og står i «Status: forelesning 1». Arbeidet fortsetter forelesning for forelesning, i egne økter.
 
 ## Status ved overgang til én økt per forelesning
 
@@ -1145,8 +1137,8 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 
 **Forelesning 1** (Algoritmer og kompleksitet)
 - Simuleringer: innsetting (tema 3) og nøstede løkker (tema 4) er kontrollert steg for steg. Tema 1 og 2 har ingen simulering.
-- Tekst: induksjon forenklet (svak/sterk induksjon fjernet, utenfor pensum).
-- Gjenstår: mobil og iPad-kontroll; tema 6 (eksamensrepetisjon) er ikke gjennomgått. Tema 5 er øving og er utenfor.
+- Tekst: induksjon. Svak/sterk induksjon var først fjernet, men det var feil: lysark 78–80 er pensum. Se «Status: forelesning 1».
+- Gjenstår: ingen i denne rapporten. Se «Status: forelesning 1» for det som står igjen (øving og eksamen, utsatt).
 
 **Forelesning 2a** (Datastrukturer, støttestoff)
 - Simuleringer kontrollert steg for steg: stakk, kø, lenket liste, hashtabell, dynamisk tabell. Rettet: lenket liste (søk og sletting), dynamisk tabell (`T.size`), entall og «usant».
