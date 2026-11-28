@@ -1,0 +1,37 @@
+/* Forelesning 7: lokale variabelklasser. Egen fil, så den globale paletten i forelesninger.css ikke endres.
+   Variabelnavn som ikke har klasse i den globale paletten (s[m], f[k], Q, y, z, rest, verdi) får egen farge her.
+   Samme farge brukes i pseudokode (pseudoPal), variabelpanel (klasse), figur (tallfarge) og gul boks ([[vX:…]]). */
+
+.fl-root .v-s, .fl-root .pseudo .v-s { color: #0369a1; font-weight: 800; }
+.fl-root .v-f, .fl-root .pseudo .v-f { color: #047857; font-weight: 800; }
+.fl-root .v-Q, .fl-root .pseudo .v-Q { color: #ea580c; font-weight: 800; }
+.fl-root .v-y, .fl-root .pseudo .v-y { color: #65a30d; font-weight: 800; }
+.fl-root .v-z, .fl-root .pseudo .v-z { color: #475569; font-weight: 800; }
+
+.fl-root .var-name.v-s { color: #0369a1; }
+.fl-root .var-name.v-f { color: #047857; }
+.fl-root .var-name.v-Q { color: #ea580c; }
+.fl-root .var-name.v-y { color: #65a30d; }
+.fl-root .var-name.v-z { color: #475569; }
+
+/* Farger i den gule forklaringsboksen: [[vX:…]] i teksten. */
+.fl-root .c-vk { color: #b45309; font-weight: 800; }
+.fl-root .c-vm { color: #a16207; font-weight: 800; }
+.fl-root .c-vA { color: #0f9488; font-weight: 800; }
+.fl-root .c-vs { color: #0369a1; font-weight: 800; }
+.fl-root .c-vf { color: #047857; font-weight: 800; }
+.fl-root .c-vx { color: #7c3aed; font-weight: 800; }
+.fl-root .c-vy { color: #65a30d; font-weight: 800; }
+.fl-root .c-vz { color: #475569; font-weight: 800; }
+.fl-root .c-vQ { color: #ea580c; font-weight: 800; }
+.fl-root .c-vn { color: #db2777; font-weight: 800; }
+.fl-root .c-vi { color: #2563eb; font-weight: 800; }
+.fl-root .c-vp { color: #92400e; font-weight: 800; }
+.fl-root .c-vB { color: #4f46e5; font-weight: 800; }
+
+.fl-root .v-rest, .fl-root .pseudo .v-rest { color: #92400e; font-weight: 800; }
+.fl-root .v-verdi, .fl-root .pseudo .v-verdi { color: #4f46e5; font-weight: 800; }
+.fl-root .var-name.v-rest { color: #92400e; }
+.fl-root .var-name.v-verdi { color: #4f46e5; }
+.fl-root .c-vrest { color: #92400e; font-weight: 800; }
+.fl-root .c-vverdi { color: #4f46e5; font-weight: 800; }
