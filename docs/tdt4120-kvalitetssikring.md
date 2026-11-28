@@ -1617,3 +1617,27 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 7. Lysarkets eksempel (10 elementer i HEAPSORT og BUILD) er ikke brukt. Simuleringene bruker egne eksempler med 7 elementer.
 8. Algorithm Visualizer er ikke åpnet.
 9. Heapsort bruker samme navn `i` for løkkevariabelen i HEAPSORT og for MAX-HEAPIFY-kallet. Forklaringen dekker det, men det kan bli tydeligere.
+
+**Runde 2026-11-28, del 2 (forelesning 5 fortsatt ikke godkjent):**
+
+*Visuell steg-for-steg-kontroll i nettleseren på 1280 × 900 (stegnummer i bildet):*
+- MAX-HEAPIFY: 22 av 22 steg. Rettet: høyre barn markeres også i «Nei»-grenen, og `m ≠ i` er skrevet som spørsmål.
+- BUILD-MAX-HEAP: 52 av 52 steg. Rettet: `m ≠ i`-teksten.
+- Heapsort: 53 av 53 steg. Rettet: teksten i sammenligningssteget (begge barn med verdi og plass), elementer utenfor heapen er svarte bokser i en grønn gruppe-ramme, og hele tabellen rammes i sluttsteget.
+- Prioritetskø: 44 av 44 steg. Rettet: pseudokoden viser bare PQ-koden (MAX-HEAPIFY vises på samme side i BUILD), variabelpanelet med forklaringer er synlig samtidig, en avkuttet trerad er rettet, og stoppbanneret i INCREASE-KEY er et spørsmål som stemmer med svaret. Etiketten «riktig plass» er kortet til «ok» i heap-figurene, fordi den overlappet «bytt» i en heap med 8 elementer.
+- Binært søketre (innsetting, 60 steg), binært søk (8 steg), høyde (3 steg) og trebegreper (6 steg): **ikke gjennomgått steg for steg i denne runden.** TREE-INSERT-pseudokoden er rettet til lysarkets rekkefølge (s. 184: `x = T.root` er linje 1, `y = NIL` linje 2).
+
+*Pseudokode mot lysark (bilde og tekst):* MAX-HEAPIFY (s. 262), HEAPSORT (s. 412), TREE-INSERT (s. 184), ITERATIVE-TREE-SEARCH (s. 148) og PQ-koden er kontrollert. TREE-MINIMUM og TREE-SUCCESSOR finnes ikke på lysarkene, og de er hentet fra CLRS.
+
+*Layout (desktop 1280 × 900):* Alle heap-simuleringer har figur, pseudokode, gul boks, variabelpanel og knapper synlige samtidig. Den gule boksen ligger under figuren. Prioritetskøen er fortsatt det tetteste oppsettet.
+
+*Mobil og nettbrett:* Ingen sideoverløp på 375 px for temasidene 1–5 og 7. Visuell kontroll av simuleringene på 375 px og 768 px er ikke gjort.
+
+*React-advarselen om dupliserte nøkler:* Den kommer ikke fra forelesning 5. Den gir samme meldingsantall på forelesning 1-siden (ikke rettet). Den er en felles feil i appen, og den er ikke rettet her.
+
+*Ikke gjort ennå (åpne punkter):*
+1. Steg-for-steg-kontroll av binært søketre (innsetting 60 steg, søk 8 steg), høyde (3 steg) og trebegreper (6 steg).
+2. Visuell kontroll på 768 px og 375 px av de heap-simuleringene som er gjennomgått.
+3. Pedagogisk gjennomgang av temasidene, Z1–Z10-dekning og eksamensrepetisjonen (tema 7).
+4. Algoritmebanken: forklaringer, pseudokode, kjøretider og egenskaper for hver oppføring. Bare runtime-teksten for Heapsort er rettet.
+5. Øvingen og eksamenskortene er ikke gjennomgått, jf. instruksen.
