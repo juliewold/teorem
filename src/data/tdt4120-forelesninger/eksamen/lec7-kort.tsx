@@ -276,7 +276,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:Dijkstra antar at en node med lavest estimat er ferdig. En negativ kant kan senere gi en lavere verdi.]]"
   },
   {
-    id: "e26a-19", lecture: 7, theme: 6, year: 2026, term: "3. august 2026", oppg: 19,
+    id: "e26a-19", lecture: 7, theme: 0, later: "Gjennomgås etter forelesning 14", year: 2026, term: "3. august 2026", oppg: 19,
     title: "Antenner i en tunnel", source: SRC_26A,
     text: [
       "I en m meter lang tunnel finnes det n monteringspunkter, x1, x2, …, xn meter fra inngangen. Du skal velge ut k av disse der det skal monteres antenner. Den minste avstanden mellom to antenner skal være så stor som mulig.",

@@ -6,7 +6,8 @@ import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";
 import { SimDecode } from "./lec7-decode";
 
 // ---------- Forelesning 7: Grådige algoritmer ----------
-// Pensum: kap. 15 (innledning og 15.1–15.3). Læringsmål G1–G4 og Z1–Z10.
+// Pensum: kap. 15 (innledning og 15.1–15.3). Læringsmål G1–G4 og Z1–Z10 (dekningstabellen står i kvalitetsdokumentet).
+// Eksamensoppgaven om antenner (e26a-19) er flyttet til eksamensmaterialet som gjennomgås etter forelesning 14. Den er ikke et G-mål.
 // Pseudokodene er gjengitt som på lysarkene (forelesn07_kort): Greedy-Activity-Selector (trykt 138–145),
 // Huffman (trykt 214–224) og Decode-PFC (trykt 149–157). Stabil matching (Gale–Shapley) er på lysarkene,
 // men ikke i F7-pensum, og er utelatt.
@@ -40,7 +41,7 @@ export const LECTURE7 = {
       id: 1, title: "Grådighet: hva er det?", C: function T7t1() {
         return (
           <div>
-            <Maa kunne="forklare hva grådig betyr, og de tre stegene i designmetoden (G1). Skille grådighetsegenskapen fra optimal delstruktur (G2)." hvorfor="på eksamen må du begrunne at en grådig regel er riktig, og ikke bare bruke den." />
+            <Maa kunne="forklare hva grådig betyr, og de tre stegene i designmetoden. Skille grådighetsegenskapen fra optimal delstruktur." hvorfor="på eksamen må du begrunne at en grådig regel er riktig, og ikke bare bruke den." />
             <div className="rule"><b>Grådig:</b> ta det valget som ser best ut akkurat nå, og løs en mindre instans av samme problem. Vi ser aldri tilbake.</div>
             <h3>Designmetoden: tre steg</h3>
             <ol className="plain">
@@ -74,7 +75,7 @@ export const LECTURE7 = {
       id: 2, title: "Eksempel: ryggsekk", C: function T7t2() {
         return (
           <div>
-            <Maa kunne="gi den grådige regelen for fraksjonell ryggsekk, og forklare hvorfor den ikke virker for 0-1 (G3)." hvorfor="ryggsekken er G3-eksempelet, og kontrasten viser når grådighet holder." />
+            <Maa kunne="gi den grådige regelen for fraksjonell ryggsekk, og forklare hvorfor den ikke virker for 0-1." hvorfor="ryggsekken er G3-eksempelet, og kontrasten viser når grådighet holder." />
             <ul className="plain">
               <li><b>Inn:</b> verdier $v_i$, vekter $w_i$ og kapasitet $W$.</li>
               <li><b>Ut:</b> brøk $0 \le x_i \le 1$ per gjenstand, med $\sum w_i x_i \le W$ og $\sum v_i x_i$ størst mulig.</li>
@@ -112,7 +113,7 @@ export const LECTURE7 = {
       id: 3, title: "Eksempel: aktivitetsutvelgelse", C: function T7t3() {
         return (
           <div>
-            <Maa kunne="velge aktiviteten som slutter tidligst og ikke overlapper, og utføre algoritmen på et eksempel (G3). Kjøretiden, og at input må være sortert etter sluttid." hvorfor="dette er G3-eksempelet, og det viser hvordan en god grådig regel ser ut." />
+            <Maa kunne="velge aktiviteten som slutter tidligst og ikke overlapper, og utføre algoritmen på et eksempel. Kjøretiden, og at input må være sortert etter sluttid." hvorfor="dette er G3-eksempelet, og det viser hvordan en god grådig regel ser ut." />
             <div className="rule"><b>Grådig valg:</b> velg aktiviteten som slutter tidligst, og som ikke overlapper de valgte. Hopp over alle som starter før den er ferdig.</div>
             <p>{rt("Input: starttider $s_i$ og sluttider $f_i$, sortert etter sluttid. Output: en størst mulig mengde ikke-overlappende aktiviteter.")}</p>
             <SimActivitySelector />
@@ -151,7 +152,7 @@ export const LECTURE7 = {
       id: 4, title: "Eksempel: Huffman", C: function T7t4() {
         return (
           <div>
-            <Maa kunne="bygge en Huffman-kode ved å slå sammen de to minste trærne, dekode en bitstreng med kodetreet, og regne ut antall bit (G4)." hvorfor="G4 er Huffman-koding, og oppgaven er å lage koden og regne ut hvor mange bit den bruker." />
+            <Maa kunne="bygge en Huffman-kode ved å slå sammen de to minste trærne, dekode en bitstreng med kodetreet, og regne ut antall bit." hvorfor="G4 er Huffman-koding, og oppgaven er å lage koden og regne ut hvor mange bit den bruker." />
             <div className="rule"><b>Prefiksfri kode:</b> ingen kode er begynnelsen på en annen, så vi kan dekode uten skilletegn. Venstre kant gir 0, høyre kant gir 1, og tegnene står i bladene. Koden for et tegn er stien fra roten.</div>
             <h3>Dekoding</h3>
             <SimDecode />
@@ -192,7 +193,7 @@ export const LECTURE7 = {
       id: 5, title: "Når grådighet feiler", C: function T7t5() {
         return (
           <div>
-            <Maa kunne="finne et motseksempel som avviser en grådig regel (G2)." hvorfor="en regel som virker rimelig kan være feil. Ett motseksempel er nok til å avvise den." />
+            <Maa kunne="finne et motseksempel som avviser en grådig regel." hvorfor="en regel som virker rimelig kan være feil. Ett motseksempel er nok til å avvise den." />
             <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th>Aktivitet</th><th>Start</th><th>Slutt</th><th>Lengde</th></tr></thead>
               <tbody>
@@ -212,26 +213,7 @@ export const LECTURE7 = {
       }
     },
     {
-      id: 6, title: "Flere grådige problemer", C: function T7t6() {
-        return (
-          <div>
-            <Maa kunne="forklare hvordan en grådig test og binærsøk gir svaret i antenneproblemet (eksamensoppgave e26a-19)." hvorfor="oppgaven er på eksamen, og den viser at en grådig test kan brukes som sjekk i en søkeprosedyre." />
-            <div className="rule"><b>Ny idé:</b> gjett en avstand $d$, og sjekk om vi kan velge $k$ punkter som er minst $d$ fra hverandre. Binærsøk over $d$ finner den største $d$ som fungerer.</div>
-            <ol className="plain">
-              <li>{rt("Grådig test: ta første punkt, og deretter første punkt som er minst $d$ lenger fram. Gjenta.")}</li>
-              <li>{rt("Får vi minst $k$ punkter, er $d$ mulig. Binærsøk over $d$ i $1 \\dots m$ gir den største verdien som fungerer.")}</li>
-            </ol>
-            <p><b>Kjøretid:</b> {rt("$\\Theta(n \\lg m)$. Binærsøk gjør $\\lg m$ tester, og hver test er $\\Theta(n)$.")}</p>
-            <Fordyp tittel="Hvorfor er den grådige testen riktig?">
-              <p>{rt("Den grådige løsningen tar hvert punkt så tidlig som mulig. Ved induksjon: det i-te grådige punktet ligger ikke senere enn det i-te punktet i en lovlig løsning. Derfor får den grådige minst like mange punkter.")}</p>
-            </Fordyp>
-            <ExamSection ids={["e26a-19"]} />
-          </div>
-        );
-      }
-    },
-    {
-      id: 7, title: "Øving 7", C: function T7t7Oving() {
+      id: 6, title: "Øving 7", C: function T7t7Oving() {
         return (
           <div>
             <div className="rule"><b>Slik jobber du:</b> {rt("prøv først uten å se på svaret, og les løsningen etterpå. Oppgavene er fra øving 7 og hører til forelesning 7.")}</div>
@@ -241,7 +223,7 @@ export const LECTURE7 = {
       }
     },
     {
-      id: 8, title: "Eksamensrepetisjon", C: function T7t8() {
+      id: 7, title: "Eksamensrepetisjon", C: function T7t8() {
         const Kort = ({ c, children }) => <div style={{ border: "2px solid " + c, borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}>{children}</div>;
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
