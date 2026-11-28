@@ -177,6 +177,11 @@
 .fl-root table.tab th, .fl-root table.tab td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; white-space: nowrap; }
 .fl-root table.tab th { font-weight: 700; font-size: 0.92rem; background: var(--accent-soft); }
 .fl-root table.tab tr.hl td { background: var(--amber-soft); }
+/* Smale skjermer: la tabellen bryte tekst i cellene, i stedet for å kutte kolonnene bak en sidestilling. */
+@media (max-width: 640px) {
+  .fl-root table.tab { display: table; overflow: visible; }
+  .fl-root table.tab th, .fl-root table.tab td { white-space: normal; padding: 6px 7px; }
+}
 .fl-root input[type="range"] { width: min(360px, 100%); accent-color: var(--accent); }
 .fl-root .slider { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
 .fl-root .svgwrap { width: 100%; overflow-x: auto; }
