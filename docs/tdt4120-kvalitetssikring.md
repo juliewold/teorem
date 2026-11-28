@@ -384,7 +384,9 @@ Forelesning 1, 2a, 2b, 3 og 4 er godkjent av Julie. Forelesning 5 starter i en n
 9. Dokumentasjon: status, godkjenning og restpunkter oppdateres i dette dokumentet.
 
 **Tekniske forutsetninger:**
-- Utviklingsserveren har kjørt på port 5177 med base `/studienotater/`, for eksempel `http://localhost:5177/studienotater/#/fag/tdt4120/forelesninger/f5`. `.claude/launch.json` nevner 5176. Bruk porten serveren faktisk kjører på.
+- Fast utviklingsserver: port **5180** (`.claude/launch.json` bruker samme port). Base er `/studienotater/`, for eksempel `http://localhost:5180/studienotater/#/fag/tdt4120/forelesninger/f7/0`.
+- Start serveren med `npx vite --port 5180 --strictPort --host 127.0.0.1` i prosjektmappen, eller bruk launch-konfigurasjonen «studienotater».
+- Nye Claude-chatter skal først sjekke om serveren svarer (`curl -sI http://localhost:5180/studienotater/`) og gjenbruke den. Ikke start en ny server på annen port. Port 5177 og 5176 er utgått.
 - Kvalitetskontroll: `npx eslint src/data/tdt4120-forelesninger/...` (0 feil). `npm test` (100 tester).
 - Pensumtekst: `scripts/tdt4120/pdfdump.swift` kompileres til scratchpad (`swiftc -O scripts/tdt4120/pdfdump.swift -o <scratchpad>/pdfdump`). Pensumheftet og lysarkene ligger lokalt i `/Users/juliewold/3.semester/Algdat/` (`pensumhefte.pdf`, `forelesnNN_kort.pdf`).
 - Kjente delte komponenter: `AsymFig` (`shared/felles-asymptotisk-figur.tsx`) brukes også av eksamenskort i andre forelesninger. Endringer der må ta hensyn til dem.
