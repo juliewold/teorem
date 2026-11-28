@@ -389,31 +389,30 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
 - 1280 px med sidepanelet åpent: ingen sideoverløp i tema 3, 4, 5 og 6. Innholdet er 1032 px bredt.
 - Med sidepanelet lukket på 1280 px ble ikke testet, fordi kontrollen for sidepanelet ikke var synlig i den testede visningen. Mobil overlapper sidepanelet innholdet, slik appen gjør for alle sider.
 
-**Ny runde, 2026-11-28 (forelesning 3, delvis):**
-- Strengfeil i `lec3-splitt-og-hersk.tsx`: `\frac`, `\,` og `\;` i dobbeltfnutte JS-strenger ble tolket som escape-tegn (form feed, komma).
-  Overskriftene for Bisect og Merge-Sort i tema 2 viste feil formel. Rettet med `\\`. Verifisert i nettleseren.
-- Tema 2c: forklaringen på nivå 2 sa «størrelse 3 igjen», men boksen viser 4. Teksten er rettet.
-- Eksamensrepetisjonen og tema 6: tilfelle 2 viste `lg n`. Den viser nå `lg^{k+1} n` med `k ≥ 0`.
-- **Binærsøk (`felles-simuleringer-clrs.tsx`):** telleren het «Sammenligninger», men talte bare runder (linje 3). Linje 5 sammenligner også,
-  så tellerne var feil. Telleren heter nå «Runder», og den teller runder. Tekst i banner og forklaring er rettet («1 element», ikke «1 elementer»).
-  Gjennomgått steg for steg (14 steg), og verdiene stemmer. Algoritmebanken og temaet bruker samme tekst (`runder`).
-- **Merge-Sort:** gjennomgått steg for steg (62 steg). Linjene, `L`/`R`, vaktpostene og det vertikale treet stemmer. Sluttresultatet er `1, 2, 3, 4`.
-- **Quicksort-treet:** gjennomgått steg 1–103 i tekst, og sluttilstanden visuelt. Høyre node `[8, 5, 9, 6]` er kontrollert mot PARTITION.
-  Sammenligningsteller 16 stemmer med en manuell telling. Treet var 668 px bredt i en kolonne på 580 px, og det ble kuttet med rulling.
-  Ny `TreeFit`-komponent skalerer treet ned ved behov. Det er ikke nødvendig nå, fordi treet er 564 px ved siste steg.
-- **Randomized-Quicksort:** banner brukte `QUICKSORT(A, …)` der pseudokoden viser `RANDOMIZED-QUICKSORT`. Rettet. Steg 1–41 er gjennomgått i tekst.
-- Algoritmebanken: fire oppføringer for forelesning 3 (Merge-Sort, Quicksort, Randomized-Quicksort, Bisect) åpnes og viser samme simulering.
-  Antall steg stemmer (14, 62, 103, 155).
-- Syntakssjekk med esbuild er grønn for alle endrede filer.
+**Runde 6, 2026-11-28 (forelesning 3, simuleringer og layout):**
+- **Layout etter Insertion-Sort (godkjent referanse).** Alle fire simuleringene for tema 3–5 bruker nå `SimFrame` (`forelesning-03/lec3-layout.tsx`):
+  figur til venstre, og til høyre knapper, pseudokode, variabelpanel (farget tekst uten bokser), gul forklaringsboks med elementbokser
+  og tellere. Legendene er fjernet. Forklaringen står i den gule boksen.
+- **Elementbokser:** 40 × 40 px, svarte som standard. Oransje for elementet som sammenlignes, grønn for funnet eller skrevet.
+  Bokser i den gule boksen er 26 × 26 px, med samme farger. Stiplede rammer for pekere (p, r, q, i, j), grønn grupperamme for det aktive segmentet.
+- **Variabelfarger:** x (pivot) er indigo, ikke rosa. Rosa er bare `n`. Teksten i tema 3 og 5 bruker de samme rollene som simuleringene.
+- **Binærsøk** (`lec3-sim.tsx`): bygd om på nytt. Figuren viser søkeintervallet med grønn ramme, p og r som stiplede rammer, q og A[q] som
+  stiplede og oransje, og forkastede plasser blekner. Telleren heter «Runder» og teller halveringer (linje 3).
+  Gjennomgått steg for steg (14 steg). Linje 1 spør «Er p ≤ r?», ikke «tomt?».
+- **Merge-Sort** (`lec3-sim.tsx`): samme vertikale tegning (deling nedover, fletting oppover). Svarte bokser, oransje for L[i] og R[j],
+  grønne for det som er skrevet. Gjennomgått steg for steg (62 steg): verdiene, L- og R-kopiene med vaktposter og det sorterte resultatet stemmer.
+- **Quicksort** (`lec3-splitt-og-hersk.tsx`): samme trevisualisering og samme PARTITION-linjer. Treet er skalert med `TreeFit` bare når det må, og
+  det får plass på desktop. Ved 103 steg var det 85 før og nå. Fjernet: «Les A[j]»-steget (det er samme linje 4), og tomme kall som ikke endrer figuren.
+- **Randomized-Quicksort:** gjennomgått steg 1–41 og sekvensen av pivot, bytte, PARTITION og rekursjon. Banner bruker `RANDOMIZED-QUICKSORT`.
+  Fjernet tomme kall som ikke endrer figuren. Antall steg er nå 128, før 155.
+- Algoritmebanken importerer SimBisect og SimMerge fra `lec3-sim.tsx`, og QsTreeSim og QsRandSim fra forelesning 3.
+- Syntakssjekk og eslint (0 feil) er grønne for endrede filer.
 
-**Gjenstår i forelesning 3 (ikke kontrollert):**
-- Randomized-Quicksort, steg 42–155 (bare steg 1–41 er lest). Simuleringen bruker samme generator som Quicksort-treet.
-- BISECT′-pseudokoden i tema 3 er skrevet direkte i temaet, ikke hentet fra `BS_CODE`. Den må sammenlignes med appendiks D.
-- Visuell kontroll av temasidene og DCSkjema, Induksjon, QsRuntimeFig, og eksamensrepetisjonen i nettleseren.
-- Mobil (375 px), nettbrett (768 px) og desktop (1280 px) er ikke kontrollert etter denne runden.
-- **Avvik fra visuelle prinsipper, ikke endret (må avgjøres av Julie):** Bisect- og Merge-Sort-simuleringene har en legende med fargeforklaringer
-  (prinsipp 16: «Ingen legende»). Bisect-banneret ligger i venstre kolonne, og ikke i den gule boksen i høyre kolonne (prinsipp 20).
-  Quicksort-treet har en legende med «j», «i (lille del)» og «Blad».
+**Ikke gjennomført i denne runden:**
+- **BISECT′ mot appendiks D:** ikke kontrollert. Pensumheftet er for stort til at Drive-verktøyet kan returnere appendiks D, og lysarkene er bare lest til side 95.
+- **Pensumkontroll av pseudokoden:** lysarkene er bare delvis lest, og hele pensumheftet er ikke gjennomgått.
+- Visuell kontroll på mobil (375 px), nettbrett (768 px) og desktop (1280 px) for alle temasidene.
+- Visuell kontroll av DCSkjema, Induksjon, QsRuntimeFig, rekurrenssidene (tema 2), masterteoremet (tema 6) og eksamensrepetisjonen (tema 8).
 
 **Åpne punkter i forelesning 3:**
 - Lint gir 4 advarsler som ikke er nye: `lec1-temaer.tsx` (useMemo), `lec3` (useLayoutEffect i QtNode) og `felles-algoritmevisualisering.tsx`.
