@@ -127,6 +127,8 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
   løsningsforslag. Rettelser: stakk- og kø-pseudokode, LIST-PREPEND, kjedet hashing og TABLE-INSERT er gjort lik lysarkene.
   Multiplikasjonsmetoden og strenghashing er tatt ut, fordi de er utenfor pensum (11.3.1). Eksamenskortet e24d-3 var feil (`2k` skulle være `2^k`).
   Øving 2a og 2b har egne sider.
+- **2026-11-28 (forelesning 2a, ny runde):** Alle fem simuleringene er bygd om i Insertion-Sort-layout (`forelesning-02a/lec2a-sim.tsx`).
+  Pseudokoden er kontrollert mot lysarkene. Direkte adressering har fått en figur. Se «Status: forelesning 2a».
 
 ## Arbeidsmetode for alle forelesninger (obligatorisk)
 
@@ -274,6 +276,56 @@ Kilder: pensumheftet (kap. 1, 2.1–2.2, 3.1–3.2, innledningen til kap. 2 og 3
 **Åpne punkter (ikke gjort i denne runden):**
 - Algoritmebanken, Insertion-Sort, lister «Øving 4, spørsmål 9 (Bucket-Sort)» og et eksamenskort som ikke hører til Insertion-Sort. Det må rettes når eksamen og øving gjennomgås. Øving og eksamen er ikke startet.
 - Øving 1 (tema 5) og eksamenskortene er ikke gjennomgått.
+
+## Status: forelesning 2a (datastrukturer, støttestoff)
+
+Kilder: pensumheftet 2026 (B1–B5, Z1–Z10, støttelitteratur kap. 10, kap. 11 til og med 11.3.1 og kap. 16 s. 460–463),
+lysarkene `forelesn02a_kort` (201 PDF-sider, alle sider gjennomgått som tekst, pseudokodesider kontrollert på bilde),
+og den tidligere kontrollen av eksamens- og øvingskortene. Øvingen (tema 6) og eksamenskortene er ikke gjennomgått på nytt.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| B1 Tabeller, matriser, stakker, køer | Tema 1 og 2 | Radvis og kolonnevis lagring med formlene fra lysark 18–21. Stakk, og sirkulær kø |
+| B2 Lenkede lister | Tema 3 | LIST-SEARCH, LIST-PREPEND, LIST-INSERT og LIST-DELETE, med simulering |
+| B3 Hashtabeller | Tema 4 | Direkte adressering med figur. Divisjonsmetoden. Kjeding med simulering og kollisjon |
+| B4 Perfekt hashing, O(1) for statiske data | Tema 4 | I tekst: faste nøkler gir ingen kollisjoner, og tabellen bygges på nytt ved endringer. Ingen pensumpseudokode |
+| B5 Tabelldobling | Tema 5 | TABLE-INSERT med simulering, regning for 9 innsettinger, og generell analyse under 2n |
+| Z1–Z10 | Tema 1–5 | Dekket i temaene. Ikke punktvis kontrollert på nytt i denne runden |
+
+**Pseudokode kontrollert mot lysarkene (PDF-sider, bilde der det trengs):** STACK-EMPTY (30–32), PUSH (36–39), POP (44–46),
+ENQUEUE (51–54), DEQUEUE (58–62), LIST-SEARCH (82–84), LIST-PREPEND (88–93, bilde 92), LIST-INSERT (96–100), LIST-DELETE (104–109),
+DIRECT-ADDRESS (118–120), CHAINED-HASH (149–151), MULTIPOP (167–169) og TABLE-INSERT (177–187, bilde 184).
+Alle linjer og betingelser er identiske. Koden ligger i `ST_CODE_V`, `QU_CODE_V`, `LI_CODE_V`, `HA_CODE_V` og `DY_CODE_V`
+i `lec2a-sim.tsx`. Algoritmebanken bruker de samme arrayene, og pseudokoden vises én gang per simulering.
+
+**Endringer i denne runden:**
+- Simuleringene er bygd om i Insertion-Sort-layout: figur til venstre, knapper, pseudokode, variabelpanel og gul forklaringsboks til høyre.
+  Forklaringene står bare i den gule boksen. Variablene har fargene fra pseudokoden, og elementboksene er kvadratiske og 40 × 40 px.
+- **Stakk:** `S.size = 4` er innført, slik at PUSH-overflow vises (før var den feilgrenen aldri vist). Sekvensen er PUSH 4, 9, 2, POP, PUSH 6, 1,
+  PUSH 7 (overflow) og POP.
+- **Kø:** én rad per tilstand. Head og tail er stiplede rammer, og den sirkulære ombrytingen vises.
+- **Lenket liste:** én rad per tilstand, next-piler over og prev-piler under. LIST-DELETE viser bro-piler som hopper over noden som fjernes.
+- **Hashtabell:** kollisjonen 12 og 22 i bøtte 2 vises, og CHAINED-HASH-SEARCH er simulert.
+- **Tabelldobling:** kopieringene vises med oransje bokser og piler. Generell analyse er lagt til.
+- **Direkte adressering:** statisk figur (lysark 113–117).
+- **Temasidene:** B1–B5 står eksplisitt. Teksten «trenger ikke til eksamen» om perfekt hashing er fjernet. Pseudokode som står i simuleringen
+  er ikke gjentatt i temaet. Kolonnevis lagring er lagt til. Perfekt hashing er lagt til i eksamensrepetisjonen.
+- `CL2` er flyttet til `shared/felles-farger.ts`. Det brøt en import-syklus som ga TDZ-feil ved oppstart.
+
+**Kontroll:**
+- Alle simuleringene er gått steg for steg i nettleseren: stakk 33, kø 24, lenket liste 25, hashtabell 16 og tabelldobling 59 steg. Ingen
+  `undefined`, `null`, `NaN` eller rå markering i den gule boksen.
+- Visuelt i nettleseren: PUSH og POP med overflow, kø med ombryting, LIST-DELETE med bro-pil, hashkollisjon, tabelldobling med kopiering og
+  direkte adressering. Ikke alle steg er sett som bilde. Overgangene er stikkprøver.
+- Responsivitet: ingen sideoverløp på temasidene 1–5 og 7 ved 375, 768 og 1280 px. Tabelldoblingsfiguren er tilpasset 375 px uten vannrett rulling.
+- Algoritmebanken: de fem oppføringene bruker de nye simuleringene. Pseudokoden vises én gang.
+- Lint: 0 feil. Tester: 100 bestått.
+
+**Åpne punkter:**
+- CHAINED-HASH-DELETE og LIST-INSERT vises som kode, men er ikke simulert.
+- Kjøretidstabellen i tema 3 gjentar LIST-SEARCH-linjene med antall kjøringer. Det er bevisst beholdt som kostnadsoppsett.
+- Øving 2a (tema 6) og eksamenskortene er ikke gjennomgått, jf. instruksjonen.
+- Ytelse på mobil er ikke målt.
 
 ## Status: forelesning 3 (splitt og hersk)
 
