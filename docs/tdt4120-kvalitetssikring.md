@@ -67,12 +67,15 @@ Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur,
 
 ### Forklaring, pseudokode og layout
 17. **Tre deler som utfyller hverandre.** Den gule boksen forklarer. Figuren illustrerer. Pseudokoden viser algoritmen. Ingen av delene gjentar de andre.
-18. **Gul forklaringsboks.** Korte og enkle forklaringer, lesbar skrift, og minimumshøyde lik den lengste forklaringen. Den ligger i høyre kolonne, under variabelpanelet.
+18. **Gul forklaringsboks.** Korte og enkle forklaringer, lesbar skrift, og minimumshøyde lik den lengste forklaringen. Den har fast plass gjennom alle steg: enten under illustrasjonen i venstre kolonne, eller i høyre kolonne under variabelpanelet. Plassen velges per algoritme, slik at hele simuleringen får plass på skjermen.
 19. **Offisiell pseudokode**, identisk med lysarkene. Den vises én gang per simulering og ikke flere ganger på samme temaside. Den aktive linjen markeres.
-20. **Standardlayout med to kolonner.** Venstre kolonne: kun illustrasjonen, helt øverst. Høyre kolonne, ovenfra og ned: navigasjonsknapper (kompakte), pseudokode med fast høyde, variabelpanel, gul forklaringsboks, tellere for sammenligninger og flyttinger. Hele simuleringen skal få plass på en vanlig laptopskjerm så langt det er praktisk mulig. Layouten kontrolleres visuelt i nettleseren.
+20. **Standardlayout med to kolonner.** Venstre kolonne: illustrasjonen helt øverst, og den gule boksen under den når den plasseres der. Høyre kolonne, ovenfra og ned: navigasjonsknapper (kompakte), hele pseudokoden uten høydebegrensning, variabelpanelet med forklaringer, tellere for sammenligninger og flyttinger, og den gule boksen når den står der. Layouten kan variere mellom algoritmer, men følger disse reglene. Under ca. 700 px bredde står kolonnene under hverandre, og knappene står fortsatt fast mellom stegene.
 21. **Stabile komponenter.** Knapper, pseudokode, variabelpanel, gul boks og tellere har fast posisjon gjennom alle steg. Figuren har fast høyde fra første steg. Ingenting hopper mellom stegene.
 22. **Få steg.** Ett steg per linje i pseudokoden, og ett steg per flytting. Lange forklaringer gis første gang. Senere steg sier bare det nye.
 23. **Ikke fjern det som fungerer.** En rettelse i ett prinsipp endrer ikke resten av simuleringen.
+24. **Hele simuleringen synlig samtidig (obligatorisk på desktop).** Ved 1280 × 900 px skal illustrasjonen, hele pseudokoden, hele den gule boksen, variabelpanelet og navigasjonsknappene være synlige samtidig, uten intern scrolling i simuleringen og så langt det er praktisk uten at siden må scrolles. Hvis det ikke lar seg gjøre, skrives årsaken i statusblokken. Bruk tilgjengelig plass før bokser, tekst eller pseudokode gjøres mindre.
+25. **Visuell kontroll er obligatorisk.** Før en simulering godkjennes, åpnes den i nettleseren, og hvert steg kontrolleres på et korrekt og oppdatert skjermbilde. Stegnummeret i skjermbildet («Steg N/M») må stemme med steget som kontrolleres. Et forsinket skjermbilde fra forrige steg teller ikke som kontroll. Kontrollen gjelder helheten: at alt er synlig, at ingenting er utenfor skjermen, at plassen er brukt godt, at forklaringene er lesbare, at posisjonene er stabile, og at markører, piler og farger stemmer med pseudokoden og forklaringen.
+26. **Kontrollen dokumenteres.** Statusblokken for forelesningen sier hvilke steg som er kontrollert visuelt, og hvilke som ikke er det. Steg som bare er sett i en forsinket visning, regnes ikke som kontrollert før de er tatt om.
 
 ## Variabelforklaringer og synlig pseudokode (gjelder alle simuleringer)
 
@@ -474,6 +477,16 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
 
 **Åpne punkter i forelesning 3:**
 - Lint gir 4 advarsler som ikke er nye: `lec1-temaer.tsx` (useMemo), `lec3` (useLayoutEffect i QtNode) og `felles-algoritmevisualisering.tsx`.
+
+**Runde 12, 2026-11-28 (Merge-Sort, layout og visuell kontroll):** Kun Merge-Sort er endret. Figuren, fargene, variabelforklaringene og den fulle pseudokoden er beholdt.
+- **Layout:** den gule forklaringsboksen ligger under illustrasjonen i venstre kolonne, med fast plass. Høyre kolonne har navigasjonsknapper, hele pseudokoden, variabelpanelet med forklaringer og tellere. Pseudokoden er kompakt, uten høydebegrensning og uten intern scrolling.
+- **Synlig samtidig på desktop (1280 × 900):** illustrasjon, pseudokode, gul boks, variabelpanel og knapper er synlige samtidig uten scrolling i simuleringen.
+- **Endring i figuren:** radhøyden er 84 px (før 92), og arbeidsområdet starter 432 px ned (før 450). Ingen andre endringer i tre, farger eller pekere.
+- **Visuell kontroll:** alle 62 steg er kontrollert i nettleseren med skjermbilder der «Steg N/62» stemmer med steget. Steg 1–26 og 9, 10, 13, 14 ble kontrollert tidligere i runden, og steg 27–62 i denne økten. Steg 34 og 48 ble tatt om etter forsinkede skjermbilder.
+- **Kontroll:** lint er rent for de tre endrede filene, og alle 100 tester er grønne.
+
+**Ikke gjennomført i denne runden:**
+- Mobil (375 px) og nettbrett (768 px) for Merge-Sort i det nye layoutet.
 
 ## Status: forelesning 4 (rangering i lineær tid)
 
@@ -1351,7 +1364,7 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 - Gjenstår: øving 2b og eksamenskortene for 2b er ikke lest på nytt.
 
 **Forelesning 3** (Splitt-og-hersk)
-- Simuleringer kontrollert steg for steg: BISECT (rettet `v < A[q]`), Merge-Sort (62 steg), Quicksort og Randomized-Quicksort (partisjon og pivot).
+- Simuleringer kontrollert steg for steg: BISECT (rettet `v < A[q]`), Merge-Sort (62 steg, layout etter runde 12), Quicksort og Randomized-Quicksort (partisjon og pivot).
 - Mobil: Quicksort-treet er bredere enn en telefon. Det kan rulles sideveis, og en tekst sier det nå. Det gjenstår en designbeslutning (se under).
 - Gjenstår: tekst på tema 1, 2, 6 er ikke gjennomgått.
 
@@ -1377,8 +1390,3 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 3. Curriculum-tema-sidene (`src/data/curriculum/lessons/tdt4120/`) er et eget system med egen tekst. Samme setning om sterk induksjon står der. Det er ikke med i denne QA-runden, men det bør følges opp.
 
 **Oppstart for en ny økt per forelesning:** les denne filen og den delen av «Status ved overgang til én økt per forelesning» som gjelder forelesningen. Arbeid bare med den forelesningen og dens oppføringer i algoritmebanken. Bruk kvalitetskravene over. Ikke endre andre forelesninger, med mindre det er en nødvendig rettelse i en felles komponent. Commit i små, logiske commits. Ikke push, merge eller publiser. Ikke start på eksamens- eller øvingsoppgaver.
-
-17. **Standardlayout med to kolonner.** Venstre kolonne: kun den vertikale illustrasjonen, helt øverst. Høyre kolonne, ovenfra og ned: navigasjonsknapper (kompakte), pseudokode, variabelpanel, gul forklaringsboks og tellere for sammenligninger og flyttinger. Ingen legende over simuleringen. Fargene forklares av pseudokoden, variabelpanelet og den gule boksen. Den gule boksen skal være kompakt: redusert padding, lesbar skrift, korte forklaringer og minimumshøyde lik den lengste forklaringen. Illustrasjonen skal være kompakt: fast radavstand, pilsone bare der det er flytting, og variabelmarkeringer i tilknytning til elementboksen. Hele simuleringen skal få plass på en vanlig laptopskjerm så langt det er praktisk mulig. Layouten kontrolleres visuelt i nettleseren, ikke bare ved at det ikke er overflow. Under ca. 700 px bredde står kolonnene under hverandre. Knappene ligger da under figuren, men står fortsatt fast mellom stegene.
-
-18. **Markeringene følger de faktiske elementene (generelt krav).** Grønn grupperamme, stiplede rammer og piler plasseres ut fra de målte posisjonene til elementboksene i DOM, ikke fra faste koordinater. Den grønne rammen omslutter hele den sorterte gruppen med jevn avstand på alle sider (8 px fra elementboksene). Stiplede rammer er sentrert rundt elementboksene. Piler starter og slutter ved midten av de riktige elementboksene. Variabelmarkeringene `i` og `j` ligger på samme sted i forhold til den stiplede rammen i alle steg, til høyre for den, slik at de ikke kommer i konflikt med grupperammen. Layouten kontrolleres steg for steg etter endringer.
-19. **Stabile komponenter.** Knapper, gul forklaringsboks, variabelpanel og tellere har fast posisjon gjennom alle steg. Pseudokodepanelet har fast høyde. Den gule boksen har fast minimumshøyde lik den lengste forklaringen. Målet er at ingenting hopper mellom stegene.
