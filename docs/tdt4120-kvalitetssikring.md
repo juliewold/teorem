@@ -1425,6 +1425,51 @@ Overordnede læringsmål: X2, X4 og X5 er dekket av temaene om kjøretid, korrek
 - `lec8-tegning.tsx` har gamle BFS- og DFS-simuleringer som ikke brukes lenger. De kan ryddes når forelesning 12 er gjennomgått.
 - `SimSCC` i `forelesning-12/sim-ekstra.tsx` brukes ikke av F8 lenger.
 
+## Status: forelesning 8, runde 3 (2026-11-28, ikke klar for godkjenning)
+
+**Forelesning 8 er ikke godkjent.** Denne runden erstatter de forrige. Åpne punkter står nederst.
+
+**Pensumkilder (lokalt, `3.semester/Algdat`):**
+- *Pensumheftet, forelesning 8* (side 10, PDF 19): H1–H9 og Pensum. H9 og Z4 er merket «!» («kanskje viktigere enn man skulle tro»).
+- *Appendiks F* (pensumheftet side 36, PDF 45): BFS og DFS-Visit er samme prosedyre med FIFO- eller LIFO-kø. Q kan være en vilkårlig prioritetskø. Dette er grunnlaget for H9.
+- *Lysarkene* (`forelesn08_kort.pdf`): BFS (PDF 189–212), DFS(G) og DFS-Visit (PDF 80–93), Topological-Sort (PDF 124–127) og Strongly-Conn-Comp (PDF 158–161) er kontrollert linje for linje. Print-Path (PDF 215–220) er kontrollert på tekst.
+- *CLRS 4. utg.*: kapittel 20 er på PDF-side 577–606. Figur 20.3 (BFS) og figur 20.4 (DFS) er lest på bilde. **BFS-grafen var feil i forrige runde. Det var 3. utgave, og den er byttet til CLRS 4. utgave figur 20.3.** DFS-grafen var riktig, og den er stilt opp som i figur 20.4. CLRS-pseudokoden for BFS og DFS-Visit er identisk med `BFS_CODE` og `DFS_CODE`.
+- *Emnesiden* (`algdat.idi.ntnu.no`): åpnet.
+
+**Eksempelgrafer (kontrollert mot CLRS 4. utg.):**
+- BFS: figur 20.3, 9 noder (r, s, t, u, v, w, x, y, z), ikke-rettet. Avstander fra s: r, u, v = 1; w, t, y = 2; x, z = 3.
+- DFS: figur 20.4, 6 noder (u, v, w, x, y, z), rettet. Tidsstempler `u 1/8, v 2/7, w 9/12, x 4/5, y 3/6, z 10/11`. Kanttyper: trekanter `u→v, v→y, y→x, w→z`, bakoverkanter `x→v, z→z`, forover-kant `u→x`, kryss-kant `w→y`.
+- SCC: lysark 161 (8 noder). Kantene er kontrollert mot lysarket, og de 13 kantene stemmer. Lysarket har ingen tidsstempler, så de er kontrollert ved å kjøre DFS.
+- Topologisk sortering: lysark 130 (9 noder). Kantene stemmer, og tidsstemplene `1/8, 2/5, 3/4, 6/7, 9/10, 11/16, 12/15, 13/14, 17/18` er reprodusert.
+
+**H9 (prioritetskø):** lagt inn som egen simulering (`SimH9`) i tema 2. Ingen pseudokode av egen laging: H9 er definert i appendiks F. Simuleringen viser at rekkefølgen bestemmes av prioritet, og at alle noder som kan nås blir besøkt. Prioritetene er valgt for eksemplet. Kompleksiteten O(E lg V) står i fordypningen.
+
+**Simuleringer (steg):** BFS 48 (ikke 40: init er delt i to steg for å vise hvite noder og s), DFS 26, topologisk sortering 36, SCC 73. Hele steg 1–48 for BFS er lest av i Chrome etter byttet til CLRS-grafen: avstander, forgjengere, kø og aktiv kant stemmer med figur 20.3. Steg 1–26 for DFS og 1–36 for topo er lest av. SCC er lest av i fase 1, fase 3 og sluttilstand, og den er rettet (se under).
+
+**Endringer i denne runden:**
+- BFS og DFS bruker CLRS 4. utgave figurer. Figurenes plassering er den samme.
+- d og f står til høyre for hver node, ikke under den. Kanter i samme kolonne krysser ikke tallene.
+- SCC: d og f fra første DFS (G) vises i fase 1–3. d og f fra andre DFS (G^T) vises i fase 4–5 og i listen. Tidligere blandet visningen to sett tall.
+- Topologisk sortering: tabellen er fjernet, fordi d og f allerede står ved nodene. Tabellen klippet navn ved høyre kant.
+- H9: ny simulering og ny seksjon i tema 2.
+
+**Visuell kontroll (Chrome, 1429 × 796; innebygd nettleser for nettbrett og mobil):**
+- BFS steg 1–48: lest av og sett på skjermbilde for steg 1–8, 9–13, 14–18, 19–24, 25–32, 33–40, 41–48.
+- DFS steg 1–26: lest av og sett for steg 1–26.
+- Topologisk sortering steg 1–36: lest av og sett for steg 1–26 og 27–36.
+- SCC steg 1, 23, 35, 73 og endringer etter rettelsen: sett på skjermbilde. Steg 2–22 og 24–34, 36–72 er ikke visuelt kontrollert etter siste endring.
+- Nettbrett (768 px) og mobil (375 px): ingen sideoverløp på temasidene og simuleringene.
+
+**Åpne punkter (må gjøres før godkjenning):**
+1. **SCC: steg 2–22, 24–34 og 36–72 er ikke visuelt kontrollert** etter rettelsen av d/f-plassering og visningen av to DFS-er.
+2. **BFS, DFS og topo: ikke alle skjermbilder er tatt etter den siste rettelsen.**
+3. **Kantene og pilspissene:** pilspissene er ikke målt mot nodekanten på desktop. Visuelt virker de riktige.
+4. **Z1–Z10 er ikke kontrollert punktvis** mot temasidene. Z4 (korrekthetsbevis) er dekket i fordypning for alle fire algoritmene, men ikke gjennomgått for hver.
+5. **VisuAlgo SCC er ikke studert.** Menyen klappet sammen. Galles og CLRS er brukt.
+6. **Temasidene og eksamensrepetisjonen** er ikke gjennomgått på nytt etter de nye simuleringene.
+7. **iPad (768 px) med sidepanel åpent og lukket** er ikke kontrollert. Mobil er bare sjekket for overløp.
+8. **Øving 8 og eksamenskort** er ikke gjennomgått, fordi du ba om at de skulle vente.
+
 ## Status: forelesning 8, runde 2 (2026-11-28, ikke klar for godkjenning)
 
 **Forelesning 8 er ikke godkjent og ikke ferdig kvalitetssikret.** Denne runden erstatter de visuelle og pedagogiske delene av runden over. Åpne punkter står nederst.
