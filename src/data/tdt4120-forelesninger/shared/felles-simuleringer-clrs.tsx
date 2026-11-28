@@ -1021,10 +1021,10 @@ export function dynRun() {
       elems.forEach(e => { e.y = 80; });
       snap({ line: "TI6", banner: "Kopier alle elementene fra T.table til den nye tabellen", what: `{{m:${num}}} ${num === 1 ? "element" : "elementer"} flyttes over til den nye tabellen.`, why: "Dette er den dyre delen. Hvert element må kopieres." }, newSize);
       copies += num;
+      snap({ line: "TI6", banner: `{{m:${num}}} ${num === 1 ? "element" : "elementer"} kopiert`, what: "Alle elementene er nå i den nye tabellen.", why: "Derfor er innsettinger dyre når tabellen dobles, men sjeldne." }, newSize);
+      snap({ line: "TI7", banner: "Frigi den gamle tabellen", what: "Den gamle tabellen er ikke i bruk lenger.", why: "Minnet kan frigjøres." }, newSize);
+      snap({ line: "TI8", banner: "T.table = newTable", what: "T peker nå på den nye tabellen.", why: "Alle videre innsettinger skjer i den nye." }, newSize);
       size = newSize;
-      snap({ line: "TI6", banner: `{{m:${num}}} ${num === 1 ? "element" : "elementer"} kopiert`, what: "Alle elementene er nå i den nye tabellen.", why: "Derfor er innsettinger dyre når tabellen dobles, men sjeldne." });
-      snap({ line: "TI7", banner: "Frigi den gamle tabellen", what: "Den gamle tabellen er ikke i bruk lenger.", why: "Minnet kan frigjøres." });
-      snap({ line: "TI8", banner: "T.table = newTable", what: "T peker nå på den nye tabellen.", why: "Alle videre innsettinger skjer i den nye." });
       snap({ line: "TI9", banner: `T.size = {{m:${size}}}`, what: `Størrelsen er nå {{m:${size}}}.`, why: "Størrelsen er dobbelt av den gamle." });
     }
     const e = { id: "d" + cnt, v: x, y: 4, c: CL.out, glow: CL.out };
