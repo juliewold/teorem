@@ -32,7 +32,7 @@ export function redSteps() {
 export const RED_STEPS = redSteps();
 
 export function ReductionGraph({ st }) {
-  const W = 380, H = 290;
+  const W = 400, H = 312;
   const edgesG = redEdges(RED_G);
   const edgesC = redEdges(RED_COMP);
   const inS = v => st.S && st.S.indexOf(v) >= 0;
