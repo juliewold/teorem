@@ -20,6 +20,7 @@ import { KN_CODE, SimKnapsackFill } from "../forelesning-06/lec6-knapsack-sim";
 import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../forelesning-07/lec7-slide-sim";
 import { SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
 import { SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
+import { SimDecode } from "../forelesning-07/lec7-decode";
 import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAM_REDUCTION, N13_HAS_SHORT, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { ExamCard, colorPseudo, rt } from "../shared/felles-komponenter";
 import { FL_BASE } from "../routes";
@@ -406,7 +407,7 @@ export const ALG_BANK = [
       runtime: "Θ(n lg n) med en prioritetskø (min-haug).",
       correctness: "Optimal delstruktur og grådighetsegenskapen: de to minste tegnene kan ligge som søsken på dypeste nivå i en optimal kode.",
       props: ["Prefiksfri", "Grådig sammenslåing", "Kodelengde = dybde"] },
-    { n: "Decode-PFC", l: "7", d: "Leser den kodede teksten bit for bit fra roten: venstre ved 0, høyre ved 1. Når vi når et blad, skriver vi ut tegnet og starter på nytt fra roten.", pseudo: slideCode("Decode-PFC(T, C, n)", DECODE_PFC_LINES),
+    { n: "Decode-PFC", l: "7", d: "Leser den kodede teksten bit for bit fra roten: venstre ved 0, høyre ved 1. Når vi når et blad, skriver vi ut tegnet og starter på nytt fra roten.", sim: SimDecode, pseudo: slideCode("Decode-PFC(T, C, n)", DECODE_PFC_LINES),
       runtime: "Θ(n), der n er antall bit i den kodede teksten. Hver bit leses én gang.",
       correctness: "Prefiksfri kode: ingen kode er begynnelsen på en annen. Derfor treffer vi alltid riktig blad før vi har lest for mye.",
       props: ["Prefiksfri kode", "Ingen skilletegn", "Pensum: lysark 149–157"] },
