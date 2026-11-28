@@ -714,7 +714,7 @@ export const LECTURE14 = {
             <h3>Reduksjon: SUBSET-SUM ≤ binært ryggsekkproblem (N4)</h3>
             <div className="rule"><b>Konstruksjon:</b> {rt("sett verdi lik vekt for hver gjenstand: $v_i = w_i = a_i$. Sett $W = t$ og $k = t$.")}</div>
             <div className="rule"><b>Hvorfor fungerer det?</b> {rt("En valgmengde med vekt $\\leq t$ og verdi $\\geq t$ må ha vekt og verdi lik $t$. Det er akkurat en delmengde med sum $t$.")}</div>
-            <div className="rule"><b>Konsekvens:</b> {rt("det binære ryggsekkproblemet er NP-hardt. Det gir også en pseudopolynomisk løsning på SUBSET-SUM, med tid $O(nt)$.")}</div>
+            <div className="rule"><b>Konsekvens:</b> {rt("det binære ryggsekkproblemet er NP-hardt (appendiks E i pensumheftet). Det gir også en pseudopolynomisk løsning på SUBSET-SUM, med tid $O(nt)$.")}</div>
             <div className="rule"><b>Lengste enkle vei (N5):</b> {rt("reduksjonen fra HAM-CYCLE er i forelesning 13. Lengste enkle vei er derfor NP-hard.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("binært ryggsekkproblem har en tabellløsning med tid $\\Theta(nW)$. Det er ikke polynomisk, fordi $W$ kan være eksponentielt stor i antall bits (forelesning 13).")}</div>
             <ExamSection ids={["e23d-9a", "e24a-8"]} />

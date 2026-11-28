@@ -6,7 +6,7 @@ import { SimSteps } from "../forelesning-12/lec12-sim";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 
 // ---------- Forelesning 13: NP-kompletthet (ordinært eksamenspensum) ----------
-// Pensum: CLRS kap. 34.1–34.3 (P, NP, co-NP, reduksjoner, NP-kompletthet, CIRCUIT-SAT) og appendiks B.2 (søk, beslutning, optimering).
+// Pensum: CLRS kap. 34.1–34.3 (P, NP, co-NP, reduksjoner, NP-kompletthet, CIRCUIT-SAT), appendiks B.2 (søk, beslutning, optimering) og appendiks E i pensumheftet (ryggsekk).
 // Lysarkene forelesn13.pdf (242 sider) er kilden for alle pseudokoder. Alle linjene er lest av sidene.
 // Kilden mangler for HAS-LONG-PATH: lysarkene viser den som grå blokk (side 70), og vi har ingen kode for den.
 // Derfor behandler vi den som en svart boks. Vi bruker bare at den svarer riktig.
@@ -407,7 +407,7 @@ export const LECTURE13 = {
             <N13EncodingFig />
             <div className="rule"><b>Konkret problem:</b> {rt("instansene er binærstrenger, og vi måler kjøretid i lengden av strengen.")}</div>
             <div className="rule"><b>Abstrakt problem:</b> {rt("instansene er objekter, for eksempel grafer. Vi må først velge en encoding for å kunne måle tid.")}</div>
-            <h3>Ryggsekk: polynomisk i tall, men ikke i bits</h3>
+            <h3>Ryggsekk: polynomisk i tall, men ikke i bits (appendiks E)</h3>
             <p>{rt("0-1-ryggsekken med $n$ gjenstander og kapasitet $W$ kan løses med dynamisk programmering på tid $\\Theta(nW)$. Tallet $W$ trenger bare $\\lg W$ bits. Derfor er $nW$ eksponentielt stort i forhold til input.")}</p>
             <N13BitsFig />
             <div className="rule"><b>Pseudopolynomisk:</b> {rt("en algoritme er pseudopolynomisk hvis kjøretiden er polynomisk i $n$ og i tallverdiene, men ikke i antall bits. Ryggsekk er pseudopolynomisk.")}</div>
