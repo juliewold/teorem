@@ -6,7 +6,7 @@ import { BS_CODE, DY_CODE, HA_CODE, IN_CODE, LI_CODE, MS_CODE, QS_CODE, QU_CODE,
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
-import { SimAddr, SimCircuit, SimHamCycle, SimPerfect, SimSubsetSum, SimTreeMin, SimVertexCover } from "../forelesning-12/sim-ekstra";
+import { SimAddr, SimHamCycle, SimPerfect, SimSubsetSum, SimTreeMin, SimVertexCover } from "../forelesning-12/sim-ekstra";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
 import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
@@ -16,7 +16,7 @@ import { BU_CODE, KN_CODE_S, LCS_CODE_S, SimKnapsackBU, SimLCSLength, SimRodBott
 import { FK_CODE, SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
 import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../forelesning-07/lec7-slide-sim";
 import { RED_CODE, SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
-import { N13VerifySim } from "../forelesning-13/lec13";
+import { N13_HAM_REDUCTION, N13_HAS_SHORT, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { ExamCard, colorPseudo, rt } from "../shared/felles-komponenter";
 import { FL_BASE } from "../routes";
 import { getExamCards } from "../registry";
@@ -84,13 +84,8 @@ export const FF_CODE = [
   { n: 6, t: "    f(u, v) = f(u, v) + c_f(p)", m: "Øk flyten framover." },
   { n: 7, t: "    f(v, u) = f(v, u) − c_f(p)", m: "Reduser flyten bakover." }
 ];
-export const CIRCUIT_CODE = [
-  { n: 1, t: "CIRCUIT-SAT(C)", m: "Prøv alle inngangsverdier. Ingen kjent rask metode." },
-  { n: 2, t: "for hver mulig tilordning x til inngangene", m: "2^n tilordninger." },
-  { n: 3, t: "  if C(x) = 1", m: "Gir kretsen 1 ut?" },
-  { n: 4, t: "    return JA", m: "" },
-  { n: 5, t: "return NEI", m: "Ingen tilordning ga 1 ut." }
-];
+// Pseudokode fra lysarkene for forelesning 13. Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
+const f13Code = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
 export const SUBSET_CODE = [
   { n: 1, t: "SUBSET-SUM(S, t)", m: "Prøv alle delmengder. Ingen kjent rask metode." },
   { n: 2, t: "for hver delmengde T av S", m: "2^n delmengder." },
@@ -391,14 +386,22 @@ export const ALG_BANK = [
       runtime: "Reduksjonen selv må være polynomisk i størrelsen på input. Svaret fra løseren kopieres direkte.",
       correctness: "Reduksjonen er korrekt når x ∈ X hvis og bare hvis f(x) ∈ Y. Da gir løsningen for Y svaret for X.",
       props: ["Karp: ett kall til løseren", "Cook (Turing): flere kall", "Retningen av reduksjonen avgjør hva som kan konkluderes"] },
-    { n: "CIRCUIT-SAT", l: "13", d: "Avgjør om en boolsk krets kan gjøres sann. Første NP-komplette problem.", pseudo: CIRCUIT_CODE, simRef: () => SimCircuit,
+    { n: "CIRCUIT-SAT", l: "13", d: "Avgjør om en boolsk krets kan gjøres sann. Første NP-komplette problem. Lysarkene har ingen pseudokode for den, bare navnet.",
       runtime: "Ingen kjent polynomisk algoritme. Å sjekke én gitt inngang er polynomisk, men å prøve alle $2^n$ inngangene er eksponentielt.",
       correctness: "Cook-Levin: CIRCUIT-SAT er NP-komplett. Alle problemer i NP reduserer til det.",
       props: ["Første problem vist NP-komplett (Cook-Levin)", "Brukes som utgangspunkt for mange andre reduksjoner", "Ingen kjent polynomisk løser, og P = NP er åpent"] },
-    { n: "CLIQUE (klikk)", l: "13", d: "Avgjør om grafen har en klikk med k noder: noder der alle parene er kanter.", simRef: () => N13VerifySim,
-      runtime: "Ingen kjent polynomisk algoritme. Å sjekke et gitt sertifikat tar $\\binom{k}{2}$ kantoppslag. Å prøve alle mengder med $k$ noder av $n$ tar $\\binom{n}{k}$ forsøk.",
-      correctness: "Sertifikatet er mengden av k noder. Den er en klikk hvis og bare hvis alle parene er kanter. Det gjør CLIQUE i NP.",
-      props: ["Beslutningsproblem: svaret er ja eller nei", "Komplementet gir stabil mengde: reduksjon i forelesning 13", "NP-komplett (forelesning 14)"] },
+    { n: "HAS-SHORT-PATH", l: "13", d: "Avgjør om det finnes en sti fra u til v med høyst k kanter. BFS gir avstanden, og vi sjekker den mot k.", pseudo: f13Code("HAS-SHORT-PATH(G, u, v, k)", N13_HAS_SHORT),
+      runtime: "$O(V + E)$ for BFS. Beslutningen legger bare til én sammenligning.",
+      correctness: "BFS gir korteste avstand $v.d$ i en uvektet graf. Det finnes en sti med høyst $k$ kanter hvis og bare hvis $v.d \\leq k$.",
+      props: ["Beslutningsproblem", "Bygger på BFS", "Polynomisk, så det er i P"] },
+    { n: "VERIFY-SHORT-PATH", l: "13", d: "Sjekker et sertifikat: er p en sti fra u til v med høyst k kanter?", pseudo: f13Code("VERIFY-SHORT-PATH(G, u, v, k; p, n)", N13_VERIFY_SHORT),
+      runtime: "$O(n)$ oppslag i $G.E$, der $n$ er antall noder i stien. Polynomisk.",
+      correctness: "Stien er gyldig hvis og bare hvis den har høyst $k$ kanter, starter i $u$, slutter i $v$, og hvert par etter hverandre er en kant.",
+      props: ["Verifikasjonsalgoritme for NP", "Sertifikatet er stien", "Lengdesjekken kommer først"] },
+    { n: "HAS-HAM-CYCLE", l: "13", d: "Reduserer HAM-CYCLE til LONG-PATH: en ny node u' får de samme naboene som u.", pseudo: f13Code("HAS-HAM-CYCLE(G)", N13_HAM_REDUCTION),
+      runtime: "Polynomisk: vi legger til én node og høyst $|V|$ kanter.",
+      correctness: "G har en hamiltonsykel hvis og bare hvis $G'$ har en lang sti fra $u$ til $u'$ med $|G.V| - 1$ kanter. Dermed er HAM-CYCLE $\\leq_P$ LONG-PATH.",
+      props: ["Reduksjon fra HAM-CYCLE", "Retning: HAM-CYCLE først, LONG-PATH etterpå", "HAS-LONG-PATH er en svart boks i lysarkene"] },
     { n: "SUBSET-SUM", l: "14", d: "Avgjør om noen delmengde av tallene har en gitt sum.", pseudo: SUBSET_CODE, simRef: () => SimSubsetSum },
     { n: "VERTEX-COVER", l: "14", d: "Avgjør om det finnes et nodedekke med høyst k noder.", pseudo: VC_CODE, simRef: () => SimVertexCover },
     { n: "HAM-CYCLE", l: "14", d: "Avgjør om grafen har en Hamilton-sykel.", pseudo: HAM_CODE, simRef: () => SimHamCycle },
