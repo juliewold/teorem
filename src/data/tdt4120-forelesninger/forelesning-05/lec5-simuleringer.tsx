@@ -558,11 +558,11 @@ export function SimHeight() {
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <div style={{ flex: "1 1 260px", minWidth: 0 }}>
             <div className="small muted">Sortert innsetting (kjede)</div>
-            <AlgoBoard h={st.h} items={st.tree} arrows={st.edges} />
+            <AlgoBoard h={st.h} items={st.tree} arrows={st.edges} minW={300} />
           </div>
           <div style={{ flex: "1 1 260px", minWidth: 0 }}>
             <div className="small muted">Balansert innsetting</div>
-            <AlgoBoard h={st.h} items={st.treeB} arrows={st.edgesB} />
+            <AlgoBoard h={st.h} items={st.treeB} arrows={st.edgesB} minW={300} />
           </div>
         </div>
       )} />
