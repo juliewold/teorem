@@ -2,7 +2,8 @@
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { LVL } from "./levels";
 import * as React from "react";
-import { BS_CODE, DY_CODE, HA_CODE, IN_CODE, LI_CODE, MS_CODE, QS_CODE, QU_CODE, RQ_CODE, ST_CODE, SimBare, SimBisect, SimDyn, SimHash, SimInsertion, SimList, SimMerge, SimQueue, SimStack } from "../shared/felles-simuleringer-clrs";
+import { BS_CODE, DY_CODE, HA_CODE, LI_CODE, MS_CODE, QS_CODE, QU_CODE, RQ_CODE, ST_CODE, SimBare, SimBisect, SimDyn, SimHash, SimList, SimMerge, SimQueue, SimStack } from "../shared/felles-simuleringer-clrs";
+import { IN_CODE, SimInsertion } from "../forelesning-01/lec1-insertion-sim";
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
