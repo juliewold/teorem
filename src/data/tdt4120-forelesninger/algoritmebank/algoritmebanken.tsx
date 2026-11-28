@@ -14,7 +14,9 @@ import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimSCC, SimTopo, TOPO_COD
 import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } from "../forelesning-11/lec11-sim";
 import { FF_A_CODE, SimBipMatch, SimEKA, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
-import { BU_CODE, KN_CODE_S, LCS_CODE_S, SimKnapsackBU, SimLCSLength, SimRodBottomUp } from "../forelesning-06/lec6-slide-sim";
+import { BU_CODE, MEMO_CODE as ROD_MEMO_CODE, PRINT_CODE as ROD_PRINT_CODE, RC_CODE as ROD_RC_CODE, SimRodBottomUp, SimRodMemo, SimRodPrint, SimRodRecursion } from "../forelesning-06/lec6-rod-sim";
+import { LCS_CODE, PRINT_CODE as LCS_PRINT_CODE, SimLCSLength, SimPrintLCS } from "../forelesning-06/lec6-lcs-sim";
+import { KN_CODE, SimKnapsackFill } from "../forelesning-06/lec6-knapsack-sim";
 import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../forelesning-07/lec7-slide-sim";
 import { SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
 import { SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
@@ -79,10 +81,6 @@ const FIND_SP_CODE = slideCode("FIND-SHORTEST-PATH(G, s, t)", N13_FIND_SHORTEST)
 const FIND_SW_CODE = slideCode("FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t)", N13_FIND_WEIGHTED);
 const FIND_REC_CODE = slideCode("FIND-PATH(G, s, t)", N13_FIND_PATH_REC);
 
-const MEMO_CODE = multiCode([
-  ["MEMOIZED-CUT-ROD(p, n)", ["let r[0 : n] be a new array", "for i = 0 to n", "  r[i] = −∞", "return MEMOIZED-CUT-ROD-AUX(p, n, r)"]],
-  ["MEMOIZED-CUT-ROD-AUX(p, n, r)", ["if r[n] ≥ 0", "  return r[n]", "if n == 0", "  q = 0", "else q = −∞", "for i = 1 to n", "  q = max{q, p[i] + MEMOIZED-CUT-ROD-AUX(p, n − i, r)}", "r[n] = q", "return q"]]
-]);
 // Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
 export function simOf(it) { return it.sim || (it.simRef ? it.simRef() : null); }
 export function pseudoOf(it) { const p = it.pseudo; return typeof p === "function" ? p() : p; }
@@ -360,19 +358,31 @@ export const ALG_BANK = [
     { n: "Bipartitt matching med maks-flyt", l: "12", d: "Gjør en bipartitt graf om til et flytnett med kapasitet 1. Antall par er maks-flyten.", pseudo: () => FF_A_CODE, simRef: () => SimBipMatch }
   ] },
   { cat: "Dynamisk programmering", items: [
-    { n: "Stavkapping (Rod-Cutting)", l: "6", d: "Deler en stav i biter for å få størst verdi. Tabellen fylles fra venstre, og s gir kuttingen.", sim: SimRodBottomUp, pseudo: BU_CODE,
-      runtime: "Θ(n²): to nøstede løkker. Rekonstruksjonen tar O(n).",
+    { n: "Stavkapping, rekursiv (CUT-ROD)", l: "6", d: "Prøver alle første biter og kaller seg selv på resten. Samme delproblem regnes ut flere ganger.", sim: SimRodRecursion, pseudo: ROD_RC_CODE,
+      runtime: "Θ(2ⁿ): hvert kall gjør opptil n nye kall. For n = 4 blir det 16 kall.",
+      correctness: "Cut-Rod(n) prøver alle første biter. For hver bit er resten en stav av lengde n − i, og svaret er maksimum av disse.",
+      props: ["Ovenfra og ned, uten lagring", "Overlappende delinstanser", "Grunnlaget for memoisering"] },
+    { n: "Stavkapping med memoisering (FUNC′)", l: "6", d: "Samme rekursjon som Stavkapping, men svaret for hver lengde lagres. Et kall som er i cachen, slås opp.", sim: SimRodMemo, pseudo: ROD_MEMO_CODE,
+      runtime: "$\\Theta(n^2)$. Hver av de $n$ delinstansene regnes ut én gang, og hver bruker en løkke på opptil $n$ steg.",
+      correctness: "Samme argument som for Stavkapping. Cachen endrer bare hvor mange ganger vi regner, ikke svaret.",
+      props: ["Ovenfra og ned med cache", "Gir samme svar som bottom-up", "Pensum: CLRS 14.3"] },
+    { n: "Stavkapping (Rod-Cutting)", l: "6", d: "Deler en stav i biter for å få størst verdi. Tabellen fylles fra venstre.", sim: SimRodBottomUp, pseudo: BU_CODE,
+      runtime: "Θ(n²): to nøstede løkker.",
       correctness: "r[j] er beste pris for en stav av lengde j. Den første biten i den løsningen er s[j], og r[j − s[j]] er optimal for resten.",
-      props: ["Bottom-up", "Rekonstruksjon med s", "Overlappende delinstanser"] },
-    { n: "Stavkapping med memoisering (MEMOIZED-CUT-ROD)", l: "6", d: "Samme rekursjon som Stavkapping, men svaret for hver lengde lagres i r. Hver delinstans løses bare én gang.", pseudo: MEMO_CODE,
-      runtime: "$\\Theta(n^2)$. Hver av de $n$ verdiene for r[n] regnes ut én gang, og hver bruker en løkke på opptil $n$ steg.",
-      correctness: "Samme argument som for Stavkapping. Memoiseringen endrer bare hvor mange ganger vi regner, ikke svaret.",
-      props: ["Ovenfra og ned med cache", "Gir samme svar som bottom-up", "Pensum: CLRS 14.1"] },
-    { n: "LCS-Length (lengste felles delsekvens)", l: "6", d: "Finner lengden på den lengste felles delsekvensen, og henter ut selve løsningen med PRINT-LCS.", sim: SimLCSLength, pseudo: LCS_CODE_S,
-      runtime: "Θ(mn) for tabellen, og O(m + n) for å hente ut løsningen.",
+      props: ["Bottom-up", "Tabellen r, og valgene s", "Overlappende delinstanser"] },
+    { n: "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", l: "6", d: "Følger s fra n til 0, og finner den første biten i hvert steg.", sim: SimRodPrint, pseudo: ROD_PRINT_CODE,
+      runtime: "O(n): hvert steg trekker minst én enhet fra n.",
+      correctness: "s[n] er første bit i en optimal løsning for n. Resten, n − s[n], er optimal på samme måte.",
+      props: ["Rekonstruksjon fra valgene", "Pensum: CLRS 14.1, ikke på lysarkene"] },
+    { n: "LCS-Length (lengste felles delsekvens)", l: "6", d: "Finner lengden på den lengste felles delsekvensen, og lagrer pilene som trengs for å hente ut løsningen.", sim: SimLCSLength, pseudo: LCS_CODE,
+      runtime: "Θ(mn) for tabellen.",
       correctness: "c[i, j] er lengden av LCS for prefiksene X[1…i] og Y[1…j]. Er tegnene like, tar vi dem med. Ellers velger vi det beste av å droppe ett tegn.",
       props: ["Bottom-up", "Pilene i b gir løsningen", "Tegnene trenger ikke ligge sammen"] },
-    { n: "0-1 ryggsekk (Knapsack)", l: "6", d: "Velger gjenstander med størst verdi innenfor en kapasitet, uten å dele gjenstander.", sim: SimKnapsackBU, pseudo: KN_CODE_S,
+    { n: "PRINT-LCS", l: "6", d: "Henter ut selve den lengste felles delsekvensen fra pilene b, startende nederst til høyre.", sim: SimPrintLCS, pseudo: LCS_PRINT_CODE,
+      runtime: "O(m + n): hvert kall går ett steg mot øverst til venstre.",
+      correctness: "Diagonal pil betyr at tegnet er med. Opp og venstre betyr at tegnet er droppet. Utskriften kommer etter rekursjonen, så tegnene kommer i rekkefølge.",
+      props: ["Følger pilene b", "Gir en lengste felles delsekvens"] },
+    { n: "0-1 ryggsekk (Knapsack)", l: "6", d: "Velger gjenstander med størst verdi innenfor en kapasitet, uten å dele gjenstander.", sim: SimKnapsackFill, pseudo: KN_CODE,
       runtime: "Θ(nW). Ikke polynomisk i inputstørrelsen når W er skrevet i binær.",
       correctness: "K[i, j] er beste verdi med gjenstandene 1…i og kapasitet j. Gjenstand i er med hvis verdien endret seg da den ble lagt til.",
       props: ["NP-hardt", "Bottom-up", "Rekonstruksjon fra tabellen"] }
@@ -507,6 +517,10 @@ export const ALG_META = {
   "Stavkapping (Rod-Cutting)": { lvl: "detalj", kw: ["Rod-Cutting", "Stavkapping", "stavkapping"], why: "Må kunne DP-tabellen, bottom-up og rekonstruksjon av løsningen (F2–F5, F8)." },
   "LCS-Length (lengste felles delsekvens)": { lvl: "detalj", kw: ["LCS"], why: "Må kunne LCS-tabellen og rekonstruksjonen (F8, F5)." },
   "0-1 ryggsekk (Knapsack)": { lvl: "detalj", kw: ["0-1", "Binær ryggsekk", "binær ryggsekk", "Knapsack"], why: "Må kunne tabellen for 0-1 ryggsekk, og forklare hvorfor den ikke er polynomisk i W (F9, M2)." },
+  "Stavkapping, rekursiv (CUT-ROD)": { lvl: "detalj", kw: ["CUT-ROD", "rekursiv stavkapping"], why: "Må kunne rekursjonstreet, og se hvorfor samme delproblem regnes ut flere ganger (F7)." },
+  "Stavkapping med memoisering (FUNC′)": { lvl: "detalj", kw: ["memoisering", "FUNC′", "cache"], why: "Må kunne memoisering, og når et kall slås opp i stedet for å regnes ut (F3)." },
+  "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": { lvl: "detalj", kw: ["PRINT-CUT-ROD", "s[j]"], why: "Må kunne hente ut de optimale bitene fra s (F5)." },
+  "PRINT-LCS": { lvl: "detalj", kw: ["PRINT-LCS"], why: "Må kunne følge pilene fra nederst til høyre og skrive ut tegnene (F5, F8)." },
   "Aktivitetsutvelgelse": { lvl: "detalj", kw: ["Aktivitetsutvelgelse", "aktivitetsutvelgelse"], why: "Må kunne det grådige valget (tidligste sluttid) og hvorfor det er riktig (G1–G3)." },
   "Fraksjonell ryggsekk (kontinuerlig)": { lvl: "detalj", kw: ["Fraksjonell", "fraksjonell", "Kontinuerlig ryggsekk", "kontinuerlig ryggsekk"], why: "Må kunne det grådige valget etter verdi per kilo (G2, G3)." },
   "Huffman-koding": { lvl: "detalj", kw: ["Huffman"], why: "Må kunne lage en Huffman-kode med prioritetskø, og kjøretiden Θ(n lg n) (G4)." },
