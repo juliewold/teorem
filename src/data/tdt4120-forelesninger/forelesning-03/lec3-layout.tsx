@@ -1,0 +1,107 @@
+// @ts-nocheck
+// Felles layout for forelesning 3, etter Insertion-Sort i forelesning 1 (godkjent referanse).
+// Venstre kolonne: illustrasjonen. Høyre kolonne: knapper, pseudokode, variabelpanel, gul forklaringsboks og tellere.
+// Elementboksene er 40 × 40 px i figuren og 26 × 26 px i den gule boksen, med samme farge og ramme.
+import * as React from "react";
+import { rt } from "../shared/felles-komponenter";
+import { CodePanel } from "../shared/felles-simuleringer-clrs";
+import { useSteps } from "../shared/felles-algoritmefigurer";
+
+// Elementboksene: svart er standard. Oransje og grønn brukes bare når elementet aktivt behandles eller er ferdig.
+export const BOX_BLACK = "var(--fg)";
+export const BOX_ORANGE = "#ea580c";
+export const BOX_ORANGE_BG = "#ffedd5";
+export const BOX_GREEN = "#16a34a";
+export const BOX_GREEN_BG = "#dcfce7";
+
+// Variabler: farget tekst uten boks. Fargene følger rollen og er de samme i hele simuleringen.
+export const VAR3 = {
+  p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(--v-i)", j: "var(--v-j)",
+  k: "var(--v-k)", key: "var(--v-key)", v: "var(--v-B)", x: "var(--v-B)", n: "var(--v-n)",
+  A: "var(--v-A)", L: "var(--v-L)", R: "var(--v-R)", m: "var(--v-m)", nx: "var(--v-B)",
+  cur: "var(--v-p)", ptr: "var(--v-q)", mov: "var(--v-R)"
+};
+
+// Markup i forklaringer:
+//   [[b:12]]  svart elementboks (som i figuren)
+//   [[o:12]]  oransje elementboks: elementet som behandles nå
+//   [[g:12]]  grønn elementboks: ferdig, funnet eller skrevet
+//   [[p:p]]   farget variabeltekst (roller: p, q, r, i, j, k, key, v, x, n, A, L, R, m, nx)
+//   $...$     matematikk
+const BOXKIND = { b: "", sq: "", o: " sqo", cmp: " sqo", g: " sqg", out: " sqg", sorted: " sqg", found: " sqg", ok: " sqg", nx: " sqx" };
+const CSS_OF_BOX = { sqo: { borderColor: BOX_ORANGE, background: BOX_ORANGE_BG, color: BOX_ORANGE }, sqg: { borderColor: BOX_GREEN, background: BOX_GREEN_BG, color: BOX_GREEN }, sqx: { borderColor: "#4f46e5", background: "#e0e7ff", color: "#4f46e5" } };
+export function rich3(s) {
+  if (typeof s !== "string") return s;
+  const toks = s.split(/(\[\[\w+:[^\]]*\]\]|\{\{\w+:[^}]*\}\})/);
+  return toks.map((t, i) => {
+    if (!t) return null;
+    const m = t.match(/^\[\[(\w+):([^\]]*)\]\]$/) || t.match(/^\{\{(\w+):([^}]*)\}\}$/);
+    if (!m) return <React.Fragment key={i}>{rt(t)}</React.Fragment>;
+    const role = m[1], val = m[2];
+    if (role in BOXKIND) {
+      const cls = BOXKIND[role];
+      const st = cls ? CSS_OF_BOX[cls.trim()] : null;
+      return <span key={i} className={"sqel" + cls} style={st || undefined}>{val}</span>;
+    }
+    if (VAR3[role]) return <span key={i} style={{ color: VAR3[role], fontWeight: 800 }}>{rt(val)}</span>;
+    if (t.startsWith("{{")) return <React.Fragment key={i}>{val}</React.Fragment>;
+    return <React.Fragment key={i}>{rt(val)}</React.Fragment>;
+  });
+}
+
+// Variabelpanelet: navn og verdi i farge, uten bokser.
+function VarPanel({ vars }) {
+  if (!vars || !vars.length) return null;
+  return (
+    <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10 }}>
+      {vars.map(([name, val, col], k) => (
+        <div key={k} style={{ fontSize: 16, fontWeight: 800, color: col }}>{name} = {val === null || val === undefined ? "–" : val}</div>
+      ))}
+    </div>
+  );
+}
+
+const MIN_EXPL = 134;   // den gule boksen har fast minimumshøyde, så den ikke hopper mellom stegene
+
+// Felles simuleringsramme. Hvert steg har: line (aktiv pseudokodelinje), nxt, eq (overskrift i den gule boksen),
+// txt (forklaring), cond (svar på et ja/nei-spørsmål), vars ([navn, verdi, farge]) og counters ([navn, verdi]).
+export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, codeH }) {
+  const S = useSteps(steps.length);
+  const cur = Math.min(S.i, steps.length - 1);
+  const st = steps[cur];
+  const active = st.line != null && st.line !== "" ? [String(st.line)] : [];
+  const btn = { minHeight: 30, padding: "4px 9px", fontSize: 14 };
+  return (
+    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
+        <div style={{ flex: "1 1 300px", minWidth: 0 }}>
+          {renderFigure(st, cur)}
+        </div>
+        <div style={{ flex: "0 1 380px", minWidth: 300 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
+            <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
+            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
+            <button onClick={S.end} style={btn}>⏭ Siste</button>
+            <span className="counter" style={{ marginLeft: "auto" }}>Steg {cur + 1}/{steps.length}</span>
+          </div>
+          <div style={{ marginTop: 8 }}>
+            <CodePanel lines={codeLines} active={active} next={st.nxt} />
+          </div>
+          <VarPanel vars={st.vars} />
+          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: explH, boxSizing: "border-box" }} aria-live="polite">
+            {st.eq && <div style={{ fontSize: 17, fontWeight: 800 }}>{rich3(st.eq)}</div>}
+            {st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich3(st.txt)}</div>}
+            {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {rich3(st.cond)}</div>}
+          </div>
+          {st.counters && st.counters.length > 0 && (
+            <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
+              {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 10 }}>{name} <b>{val}</b></span>)}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

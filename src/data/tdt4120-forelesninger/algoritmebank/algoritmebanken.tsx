@@ -2,7 +2,8 @@
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { LVL } from "./levels";
 import * as React from "react";
-import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE, SimBare, SimBisect, SimMerge } from "../shared/felles-simuleringer-clrs";
+import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE, SimBare } from "../shared/felles-simuleringer-clrs";
+import { SimBisect, SimMerge } from "../forelesning-03/lec3-sim";
 import { DY_CODE_V, HA_CODE_V, LI_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
 import { IN_CODE, SimInsertion } from "../forelesning-01/lec1-insertion-sim";
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";

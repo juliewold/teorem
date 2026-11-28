@@ -3,7 +3,9 @@
 import * as React from "react";
 import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
 import { CL } from "../shared/felles-algoritmefigurer";
-import { AlgoPlayer, QS_CODE, RQ_CODE, SimBisect, SimMerge } from "../shared/felles-simuleringer-clrs";
+import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
+import { SimBisect, SimMerge } from "./lec3-sim";
+import { SimFrame, BOX_GREEN, BOX_GREEN_BG, rich3 } from "./lec3-layout";
 import { MstPseudo } from "../forelesning-09/lec9";
 
 // ---------- Forelesning 3: Splitt og hersk (ordinært eksamenspensum) ----------
@@ -38,9 +40,9 @@ export function Cells({ a, role, below, size, idx }) {
 
 // Quicksort som rekursjonstre. Hver deltabell er en egen node. Under en splitt: venstre del, pivot i midten, høyre del.
 // Rekkefølgen i delene er den PARTITION-algoritmen gir (samme som figuren).
-export const QT_COLS = ["#db2777"];   // pivot x er rosa, som variabelen x i kodepanelet (v-n)
-export const QT_TINT = { "#2563eb": "#dbeafe", "#dc2626": "#fee2e2", "#16a34a": "#dcfce7", "#9333ea": "#f3e8ff", "#0d9488": "#ccfbf1", "#ea580c": "#ffedd5", "#db2777": "#fce7f3", "#ca8a04": "#fef9c3" };
-export const QT_NAME = { "#2563eb": "nb", "#dc2626": "nr", "#16a34a": "ng", "#9333ea": "np", "#0d9488": "nt", "#ea580c": "no", "#db2777": "nk", "#ca8a04": "na" };
+export const QT_COLS = ["#4f46e5"];   // pivot x er rosa, som variabelen x i kodepanelet (v-n)
+export const QT_TINT = { "#2563eb": "#dbeafe", "#dc2626": "#fee2e2", "#16a34a": "#dcfce7", "#9333ea": "#f3e8ff", "#0d9488": "#ccfbf1", "#ea580c": "#ffedd5", "#db2777": "#fce7f3", "#ca8a04": "#fef9c3", "#4f46e5": "#e0e7ff" };
+export const QT_NAME = { "#2563eb": "nb", "#dc2626": "nr", "#16a34a": "ng", "#9333ea": "np", "#0d9488": "nt", "#ea580c": "no", "#db2777": "nk", "#ca8a04": "na", "#4f46e5": "nx" };
 export function qtSteps(A, rnd) {
   // Foreldrenoden står urørt. Tallene leses ett og ett, og faller ned til venstre eller høyre barnenode.
   // Plassen i barnenoden er den PARTITION gir (samme rekkefølge som figuren).
@@ -63,11 +65,8 @@ export function qtSteps(A, rnd) {
     steps.push(Object.assign({ line: null, banner: null, what: "", why: "", cond: "", vars: [], counters: [["Sammenligninger", cmp]], nodes, root: 1, work: curWork ? curWork.slice() : null, active: cur }, o));
   };
   // Kall på en tom deltabell (p > r): ingen node, bare basistilfellet.
-  const emptyCall = (k, p, r) => {
-    cur = null;
-    snap({ line: `${L}${k}`, banner: `${QN}(A, ${p}, ${r}): kallet på en tom deltabell`, what: "Det er ingen tall å dele.", why: "", vars: [["p", p, "v-p"], ["r", r, "v-r"]] });
-    snap({ line: `${L}1`, banner: `p = ${p} og r = ${r}: if p < r er falsk`, what: "Basistilfellet: en tom deltabell deles ikke videre.", why: "", vars: [["p", p, "v-p"], ["r", r, "v-r"]] });
-  };
+  // Kall på en tom deltabell gir ingen ny figur, så det får ikke egne steg.
+  const emptyCall = () => { cur = null; };
   newNode(A, "node", null, true, 1, A.length);
   snap({ banner: "Rot-noden: hele tabellen", what: `Noden er [${A.join(", ")}]. Den blir stående uendret.`, why: "Vi leser tallene ett og ett og bestemmer hvor de havner.", vars: [["p", 1, "v-p"], ["r", A.length, "v-r"]] });
   function split(id) {
@@ -92,11 +91,11 @@ export function qtSteps(A, rnd) {
       curWork = arr.slice(); { const t = curWork[pick]; curWork[pick] = curWork[last]; curWork[last] = t; }
       snap({ line: "RP2", lexp: "bytt A[r] og A[i]: det valgte tallet flyttes bakerst i arbeidskopien.", banner: `Bytt {{${nc}:${x}}} bakerst i arbeidskopien`, what: "Arbeidskopien er den som deles. Foreldrenoden står fortsatt urørt.", why: "", vars: [["i", pA + pick, "v-i"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
       snap({ line: "RP3", lexp: "return PARTITION(A, p, r): nå står pivot bakerst.", banner: "return PARTITION(A, p, r)", what: "Vanlig PARTITION gjør resten.", why: "", vars: [["p", pA, "v-p"], ["r", rA, "v-r"]] });
-      snap({ line: "P1", lexp: `x = A[r] er {{${nc}:${x}}}: det valgte tallet, nå bakerst.`, banner: `Pivot x = {{${nc}:${x}}}`, what: "Partisjonen gjøres på arbeidskopien.", why: "", vars: [["x", x, "v-n"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      snap({ line: "P1", lexp: `x = A[r] er {{${nc}:${x}}}: det valgte tallet, nå bakerst.`, banner: `Pivot x = {{${nc}:${x}}}`, what: "Partisjonen gjøres på arbeidskopien.", why: "", vars: [["x", x, "v-B"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
     } else {
       snap({ line: "QS2", banner: "q = PARTITION(A, p, r)", what: "Vi kaller på PARTITION for denne deltabellen.", why: "", vars: [["p", pA, "v-p"], ["r", rA, "v-r"]] });
       n.pv = last;
-      snap({ line: "P1", lexp: `x = A[r] er {{${nc}:${x}}}: det høyre ytterste tallet i noden.`, banner: `Pivot x = {{${nc}:${x}}}: tallet helt til høyre i noden`, what: `Noden [${arr.join(", ")}] blir stående. Pivot er {{${nc}:${x}}}.`, why: "", vars: [["x", x, "v-n"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      snap({ line: "P1", lexp: `x = A[r] er {{${nc}:${x}}}: det høyre ytterste tallet i noden.`, banner: `Pivot x = {{${nc}:${x}}}: tallet helt til høyre i noden`, what: `Noden [${arr.join(", ")}] blir stående. Pivot er {{${nc}:${x}}}.`, why: "", vars: [["x", x, "v-B"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
     }
     // PARTITION-rekkefølgen gir plassene i barnenodene. Med tilfeldig pivot er det arbeidskopien som partisjoneres.
     const wk = curWork ? curWork : arr;
@@ -112,27 +111,26 @@ export function qtSteps(A, rnd) {
     const Rid = Rv.length ? newNode(Rv, "node", `> [[${nc}:${x}]]`, false, q + 1, rA) : null;
     n.L = Lid; n.P = Pid; n.R = Rid;
     let iA = pA - 1;                          // i = p − 1
-    snap({ line: "P2", lexp: "i = p − 1: den lille delen er tom ennå.", banner: `Barnenodene under er tomme. Vi leser tallene fra venstre`, what: `Når alle tallene er lest, blir det ${Lv.length} tall til venstre og ${Rv.length} til høyre.`, why: "", vars: [["x", x, "v-n"], ["i", iA, "v-i"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+    snap({ line: "P2", lexp: "i = p − 1: den lille delen er tom ennå.", banner: `Barnenodene under er tomme. Vi leser tallene fra venstre`, what: `Når alle tallene er lest, blir det ${Lv.length} tall til venstre og ${Rv.length} til høyre.`, why: "", vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
     for (let j = 0; j < last; j++) {
       const ri = rowOf(j), v = wk[j], jA = pA + j;   // j og i er absolutte posisjoner
       n.j = ri;
-      snap({ line: "P3", lexp: "for j: {{j:A[j]}} er neste tall som leses. Noden står urørt.", banner: `Les {{j:A[j]}} = {{j:${v}}}`, what: `Vi leser {{j:${v}}}.`, vars: [["x", x, "v-n"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
       const le = v <= x; cmp++;
-      snap({ line: "P4", lexp: `Er {{j:A[j]}} ≤ {{${nc}:${x}}}?`, banner: `{{j:${v}}} ≤ {{${nc}:${x}}}?`, cond: `{{j:${v}}} ≤ {{${nc}:${x}}}? ${le ? "Ja" : "Nei"}`, what: le ? `Ja: {{j:${v}}} faller ned til venstre.` : `Nei: {{j:${v}}} er større enn {{${nc}:${x}}}, og faller ned til høyre.`, vars: [["x", x, "v-n"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+      snap({ line: "P4", lexp: `Er {{j:A[j]}} ≤ {{${nc}:${x}}}?`, banner: `{{j:${v}}} ≤ {{${nc}:${x}}}?`, cond: `{{j:${v}}} ≤ {{${nc}:${x}}}? ${le ? "Ja" : "Nei"}`, what: le ? `Ja: {{j:${v}}} faller ned til venstre.` : `Nei: {{j:${v}}} er større enn {{${nc}:${x}}}, og faller ned til høyre.`, vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
       const target = le ? Lid : Rid;
       const slot = le ? fa.indexOf(v) : fa.indexOf(v) - (pl + 1);
       T[target].filled[slot] = true;
       if (le) {
         iA = iA + 1;
-        snap({ line: "P5", lexp: "i = i + 1: grensen for den lille delen flyttes ett steg til høyre.", banner: `i = i + 1`, what: `{{j:${v}}} er den nyeste i den lille delen.`, vars: [["x", x, "v-n"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
-        snap({ line: "P6", lexp: "bytt A[i] og A[j]: {{j:A[j]}} flyttes inn i den lille delen.", banner: `{{j:${v}}} havner i venstre node, plass ${slot + 1}`, what: `Kopien av {{j:${v}}} faller ned. Foreldrenoden er uendret.`, vars: [["x", x, "v-n"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+        snap({ line: "P5", lexp: "i = i + 1: grensen for den lille delen flyttes ett steg til høyre.", banner: `i = i + 1`, what: `{{j:${v}}} er den nyeste i den lille delen.`, vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+        snap({ line: "P6", lexp: "bytt A[i] og A[j]: {{j:A[j]}} flyttes inn i den lille delen.", banner: `{{j:${v}}} havner i venstre node, plass ${slot + 1}`, what: `Kopien av {{j:${v}}} faller ned. Foreldrenoden er uendret.`, vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
       } else {
-        snap({ line: "P4", banner: `{{j:${v}}} havner i høyre node, plass ${slot + 1}`, what: `Kopien av {{j:${v}}} faller ned. Foreldrenoden er uendret.`, vars: [["x", x, "v-n"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
+        snap({ line: "P4", banner: `{{j:${v}}} havner i høyre node, plass ${slot + 1}`, what: `Kopien av {{j:${v}}} faller ned. Foreldrenoden er uendret.`, vars: [["x", x, "v-B"], ["i", iA, "v-i"], ["j", jA, "v-j"], ["p", pA, "v-p"], ["r", rA, "v-r"]] });
       }
     }
     n.j = null;
     T[Pid].filled[0] = true;
-    const vq = [["x", x, "v-n"], ["i", iA, "v-i"], ["q", q, "v-q"], ["p", pA, "v-p"], ["r", rA, "v-r"]];
+    const vq = [["x", x, "v-B"], ["i", iA, "v-i"], ["q", q, "v-q"], ["p", pA, "v-p"], ["r", rA, "v-r"]];
     snap({ line: "P7", lexp: `bytt A[i + 1] og A[r]: pivot {{${nc}:${x}}} settes på sin plass.`, banner: `Pivot {{${nc}:${x}}} settes inn mellom delene`, what: "Pivot står nå på sin endelige plass.", why: "", vars: vq });
     snap({ line: "P8", lexp: `return i + 1: pivot {{${nc}:${x}}} står mellom delene.`, banner: `Pivot {{${nc}:${x}}} står alene midt mellom de to nodene`, what: `Venstre: [${Lv.join(", ")}]. Pivot: {{${nc}:${x}}}. Høyre: [${Rv.join(", ")}].`, why: "Hver node får sin egen splitt videre.", vars: vq });
     curWork = null;
@@ -169,7 +167,7 @@ export function QtNode({ T, id, labelColor, label, active }) {
   const isPivotNode = n.kind === "pivot";
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", minWidth: 52 }}>
-      <div style={{ minHeight: 20, fontSize: 14, fontWeight: 800, color: labelColor || "var(--fg)", whiteSpace: "nowrap" }}>{rt(label || "")}</div>
+      <div style={{ minHeight: 20, fontSize: 14, fontWeight: 800, color: labelColor || "var(--fg)", whiteSpace: "nowrap" }}>{rich3(label || "")}</div>
       <div ref={arrRef} style={{ display: "flex", gap: 4, borderRadius: 9, outline: (active != null && String(active) === String(id)) ? "3px solid #f59e0b" : "none", outlineOffset: 4 }}>
         {n.arr.map((v, k) => {
           if (!n.filled[k]) return <div key={k} style={{ width: 38, height: 38, boxSizing: "border-box", border: "2px dashed #94a3b8", borderRadius: 7 }} />;
@@ -180,7 +178,7 @@ export function QtNode({ T, id, labelColor, label, active }) {
           if (n.j !== null && k === n.j) { c = CL.piv; bg = "#ffedd5"; }
           if (n.kind === "leaf" && !c) { c = "#16a34a"; bg = "#dcfce7"; }
           return (
-            <div key={k} style={{ width: 38, height: 38, boxSizing: "border-box", border: "3px solid " + (c || "#64748b"), borderRadius: 7, background: bg || "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>
+            <div key={k} style={{ width: 38, height: 38, boxSizing: "border-box", border: "3px solid " + (c || "var(--fg)"), borderRadius: 7, background: bg || "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>
           );
         })}
       </div>
@@ -230,27 +228,45 @@ function TreeFit({ children }) {
   );
 }
 
-export function QsTreeSim() {
+// Stegene i treet får samme felt som i den godkjente Insertion-Sort-simuleringen.
+function qtFrameSteps(steps) {
+  return steps.map(s => Object.assign({}, s, {
+    eq: s.banner || "",
+    txt: s.what || s.lexp || "",
+    vars: (s.vars || []).map(([name, val, cls]) => [name, val, "var(--" + cls + ")"]),
+    counters: s.counters || []
+  }));
+}
+// Figuren: arbeidskopi (randomisert), treet og den sorterte tabellen nederst. Ingen legende.
+function QtFigure({ st, work }) {
   return (
-    <AlgoPlayer title="Quicksort: rekursjonstreet, steg for steg" steps={QT_STEPS} codeLines={QS_CODE} fit
-      legend={[[CL.piv, "j"], [CL.cur, "i (lille del)"], [CL.ok, "Blad"]]}
-      intro={"Hver deltabell er en node. Pivot er tallet helt til høyre i noden. Under splitten blir venstre del til venstre, pivot står i midten, og høyre del til høyre."}
-      render={st => (
-        <div className="tree-scroll" style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
-          <TreeFit>
-            <QtNode T={st.nodes} id={st.root} active={st.active} />
-          </TreeFit>
-          {st.sorted && (
-            <div style={{ marginTop: 18, borderTop: "1px dashed var(--line)", paddingTop: 12 }}>
-              <div style={{ fontSize: 14, fontWeight: 800, color: "#16a34a", marginBottom: 6 }}>Sortert tabell</div>
-              <div style={{ display: "flex", gap: 4 }}>
-                {st.sorted.map((v, k) => <div key={k} style={{ width: 38, height: 38, boxSizing: "border-box", border: "3px solid #16a34a", borderRadius: 7, background: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "#166534" }}>{v}</div>)}
-              </div>
-            </div>
-          )}
+    <div className="tree-scroll" style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
+      {work && (
+        <div style={{ marginBottom: 14 }}>
+          <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)", marginBottom: 4 }}>Arbeidskopi (RANDOMIZED-PARTITION)</div>
+          <div style={{ display: "flex", gap: 4 }}>
+            {work.map((v, k) => <div key={k} style={{ width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + (k === work.length - 1 ? "#4f46e5" : "var(--fg)"), borderRadius: 8, background: k === work.length - 1 ? "#e0e7ff" : "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>)}
+          </div>
         </div>
-      )} />
+      )}
+      <TreeFit>
+        <QtNode T={st.nodes} id={st.root} active={st.active} />
+      </TreeFit>
+      {st.sorted && (
+        <div style={{ marginTop: 18, borderTop: "1px dashed var(--line)", paddingTop: 12 }}>
+          <div style={{ fontSize: 14, fontWeight: 800, color: BOX_GREEN, marginBottom: 6 }}>Sortert tabell</div>
+          <div style={{ display: "flex", gap: 4 }}>
+            {st.sorted.map((v, k) => <div key={k} style={{ width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + BOX_GREEN, borderRadius: 8, background: BOX_GREEN_BG, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>)}
+          </div>
+        </div>
+      )}
+    </div>
   );
+}
+
+export function QsTreeSim() {
+  const steps = React.useMemo(() => qtFrameSteps(QT_STEPS), []);
+  return <SimFrame steps={steps} codeLines={QS_CODE} codeH={380} renderFigure={st => <QtFigure st={st} />} />;
 }
 
 // Randomized-Quicksort: samme tre, samme starttabell og samme fargeregler som QsTreeSim. Bare pivotvalget er tilfeldig.
@@ -260,39 +276,13 @@ export const QT_RAND_STEPS = (() => { let k = 0; return qtSteps([9, -3, 5, 2, 6,
 export function QsRandSim() {
   // Første kjøring bruker fast tallfølge, så figuren er den samme hver gang. "Ny tilfeldig kjøring" bruker Math.random.
   const [run, setRun] = React.useState(0);
-  const steps = React.useMemo(() => (run === 0 ? QT_RAND_STEPS : qtSteps([9, -3, 5, 2, 6, 8, -6, 1, 3], Math.random)), [run]);
+  const steps = React.useMemo(() => qtFrameSteps(run === 0 ? QT_RAND_STEPS : qtSteps([9, -3, 5, 2, 6, 8, -6, 1, 3], Math.random)), [run]);
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 6 }}>
         <button onClick={() => setRun(r => r + 1)} style={{ minHeight: 34 }}>Ny tilfeldig kjøring</button>
       </div>
-      <AlgoPlayer key={run} title="Randomized-Quicksort: tilfeldig pivot, samme tre" steps={steps} codeLines={RQ_CODE} fit
-        legend={[[CL.piv, "j"], [CL.cur, "i (lille del)"], [CL.ok, "Blad"]]}
-        intro={"Samme tre og samme starttabell som Quicksort. Eneste forskjell er at pivot velges tilfeldig i hver deltabell."}
-        render={st => (
-          <div className="tree-scroll" style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
-            {st.work && (
-              <div style={{ marginBottom: 14 }}>
-                <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)", marginBottom: 4 }}>Arbeidskopi (RANDOMIZED-PARTITION)</div>
-                <div style={{ display: "flex", gap: 4 }}>
-                  {st.work.map((v, k) => <div key={k} style={{ width: 38, height: 38, boxSizing: "border-box", border: "3px solid " + (k === st.work.length - 1 ? "#db2777" : "#64748b"), borderRadius: 7, background: k === st.work.length - 1 ? "#fce7f3" : "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>)}
-                </div>
-              </div>
-            )}
-            <TreeFit>
-              <QtNode T={st.nodes} id={st.root} active={st.active} />
-            </TreeFit>
-            {st.sorted && (
-              <div style={{ marginTop: 18, borderTop: "1px dashed var(--line)", paddingTop: 12 }}>
-                <div style={{ fontSize: 14, fontWeight: 800, color: "#16a34a", marginBottom: 6 }}>Sortert tabell</div>
-                <div style={{ display: "flex", gap: 4 }}>
-                  {st.sorted.map((v, k) => <div key={k} style={{ width: 38, height: 38, boxSizing: "border-box", border: "3px solid #16a34a", borderRadius: 7, background: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "#166534" }}>{v}</div>)}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-      />
+      <SimFrame key={run} steps={steps} codeLines={RQ_CODE} codeH={380} renderFigure={st => <QtFigure st={st} work={st.work} />} />
     </div>
   );
 }
@@ -654,7 +644,7 @@ export const LECTURE3 = {
             <div className="rule"><b>Poenget:</b> {rt("Vi leter etter et bestemt tall, og vet ikke hvor det står. Fordi tabellen er sortert, kan vi lete smartere enn å sjekke ett og ett tall.")}</div>
             <h3>Slik gjør vi det</h3>
             <ol className="plain">
-              <li>{rt("Finn midten: $q = \\lfloor \\frac{p + r}{2} \\rfloor$. [[amber:p]] er første plass og [[green:r]] siste. Vi runder ned.")}</li>
+              <li>{rich3("Finn midten: $q = \\lfloor \\frac{p + r}{2} \\rfloor$. [[p:p]] er første plass og [[r:r]] siste. Vi runder ned.")}</li>
               <li>{rt("Sammenlign tallet vi leter etter med tallet på midten.")}</li>
               <li>{rt("Er de like, er vi ferdige. Mindre: se på venstre halvdel. Større: se på høyre halvdel.")}</li>
               <li>{rt("Gjenta med halvdelen som er igjen. Stopp når tallet er funnet, eller området er tomt.")}</li>
@@ -725,7 +715,7 @@ export const LECTURE3 = {
         return (
           <div>
             <div className="rule"><b>Kjernen:</b> {rt("del i to deler: små tall til venstre, store tall til høyre. Sorter så hver del på samme måte.")}</div>
-            <div className="rule"><b>Variablene:</b> {rt("[[pink:x]] er pivot, tallet helt til høyre. [[blue:i]] er grensen for den lille delen. [[orange:j]] leser gjennom delen. [[purple:q]] er pivotens endelige plass.")}</div>
+            <div className="rule"><b>Variablene:</b> {rich3("[[x:x]] er pivot, tallet helt til høyre. [[i:i]] er grensen for den lille delen. [[j:j]] leser gjennom delen. [[q:q]] er pivotens endelige plass.")}</div>
             <h3>{rt("Quicksort")}</h3>
             <QsTreeSim />
             <h3>{rt("Randomized-Quicksort")}</h3>

@@ -216,74 +216,7 @@ export const BS_CODE = [
 export const FILL_OF = {};
 [[CL.cur, "#fef3c7"], [CL.ptr, "#f3e8ff"], [CL.cmp, "#cffafe"], [CL.mov, "#fce7f3"], [CL.piv, "#ffedd5"], [CL.ok, "#dcfce7"], [CL.out, "#ccfbf1"], [CL.blu, "#dbeafe"]].forEach(([c, bg]) => { FILL_OF[c] = bg; });
 
-export function bisectSteps(v) {
-  const A = BS_A, n = A.length, out = [];
-  let cmp = 0;
-  const Y_IN = 58, Y_OUT = 112;
-  const draw = (p, r, q, hit, leave) => {
-    const items = A.map((val, k) => {
-      const idx = k + 1;
-      const gone = leave && idx >= leave[0] && idx <= leave[1];
-      const inR = idx >= p && idx <= r && !gone;
-      const tg = [];
-      if (inR && idx === p) tg.push("p");
-      if (inR && idx === r) tg.push("r");
-      if (inR && idx === q) tg.push("q");
-      const isQ = inR && idx === q;
-      return {
-        id: "a" + k, v: val, idx, x: colX(k, n),
-        y: inR ? Y_IN : Y_OUT, op: inR ? 1 : 0.3,
-        c: isQ ? (hit ? CL.ok : CL.ptr) : (inR && idx === r) ? CL.ok : inR ? CL.cur : CL.idle,
-        bg: isQ ? (hit ? "#dcfce7" : "#f3e8ff") : (inR && idx === r) ? "#dcfce7" : inR ? "#fef3c7" : undefined,
-        glow: isQ ? (hit ? CL.ok : CL.ptr) : null,
-        tag: tg.length ? tg.join(" · ") : null, tc: isQ ? (hit ? CL.ok : CL.ptr) : CL.cur
-      };
-    });
-    const brackets = (p <= r && !hit) ? [{ a: spanX(p, r, n).a, b: spanX(p, r, n).b, y: 36, c: CL.cur, t: `søkeområde ${p}…${r}` }] : [];
-    return { items, brackets };
-  };
-  const push = (o, dr) => out.push(Object.assign({ vars: [["p", p, "v-p"], ["r", r, "v-r"], ["q", qv === null ? "–" : qv, "v-q"], ["A[q]", qv === null ? "–" : A[qv - 1], "v-A"], ["v", v, "v-n"]], counters: [["Runder", cmp]], line: null, banner: null, cond: "", what: "", why: "" }, dr, o));
-  const size = (p, r) => Math.max(0, r - p + 1);
-  let p = 1, r = n;
-  let qv = null;   // midten i denne runden, vises i variabelpanelet
-  while (true) {
-    qv = null;
-    push({ line: "1", banner: `BISECT(A, {{cur:${p}}}, {{sorted:${r}}}, {{k:${v}}}): if p ≤ r`, cond: `{{cur:${p}}} ≤ {{sorted:${r}}}? ${p <= r ? "Ja" : "Nei"}`, nxt: p <= r ? [{ n: "2", c: "ja", tag: "sant → finn midten" }] : [{ n: "8", c: "nei", tag: "usant → return nil" }], then: p <= r ? `Vi regner ut midten q.` : `Segmentet er tomt, så v finnes ikke i A.`, what: p <= r ? `Segmentet A[{{cur:${p}}}…{{sorted:${r}}}] har {{max:${size(p, r)}}} ${size(p, r) === 1 ? "element" : "elementer"} igjen. Vi leter videre.` : `p = {{cur:${p}}} er større enn r = {{sorted:${r}}}: segmentet er tomt.`, why: "Så lenge segmentet har elementer, må vi sjekke midten.", counters: [["Runder", cmp], ["Elementer igjen", size(p, r)]] }, draw(p, r, 0, false, null));
-    if (p > r) {
-      push({ line: "8", banner: "return nil", what: "Segmentet er tomt, så v finnes ikke i A.", why: "Vi har sjekket alle mulige plasser uten å finne v." , counters: [["Runder", cmp], ["Elementer igjen", 0]]}, draw(1, 0, 0, false, null));
-      return out;
-    }
-    const q = Math.floor((p + r) / 2);
-    qv = q;
-    push({ line: "2", banner: `q = ⌊({{cur:${p}}} + {{sorted:${r}}})/2⌋ = {{ptr:${q}}}`, what: `Midten er plass {{ptr:${q}}}. Verdien der er {{ptr:${A[q - 1]}}}.`, why: "Vi deler segmentet på midten, så halveres søkeområdet i hvert kall.", counters: [["Runder", cmp], ["Elementer igjen", size(p, r)]] }, draw(p, r, q, false, null));
-    cmp++;
-    push({ line: "3", banner: `v == A[{{ptr:${q}}}]? {{k:${v}}} == {{ptr:${A[q - 1]}}}?`, cond: `{{k:${v}}} == {{ptr:${A[q - 1]}}}? ${v === A[q - 1] ? "Ja" : "Nei"}`, nxt: v === A[q - 1] ? [{ n: "4", c: "ja", tag: "sant → return q" }] : [{ n: "5", c: "nei", tag: "usant → sjekk mindre eller større" }], then: v === A[q - 1] ? `v er funnet på plass ${q}.` : `v er ikke på midten, så vi må lete videre.`, what: v === A[q - 1] ? `A[{{ptr:${q}}}] = {{k:${v}}}. Verdien er funnet.` : `{{k:${v}}} er ikke lik {{ptr:${A[q - 1]}}}. Vi må lete videre.`, why: "Dette er den eneste sammenligningen med elementet i midten.", counters: [["Runder", cmp], ["Elementer igjen", size(p, r)]] }, draw(p, r, q, v === A[q - 1], null));
-    if (v === A[q - 1]) {
-      push({ line: "4", banner: `return q = {{ptr:${q}}}`, what: `Svaret er indeks {{ptr:${q}}}.`, why: "Hver runde halverer søkeområdet, så vi trenger bare lg n runder i stedet for n sammenligninger.", counters: [["Runder", cmp], ["Elementer igjen", 1]] }, draw(p, r, q, true, null));
-      return out;
-    }
-    if (v < A[q - 1]) {
-      push({ line: "5", banner: `v < A[{{ptr:${q}}}]: {{k:${v}}} < {{ptr:${A[q - 1]}}}`, cond: `{{k:${v}}} < {{ptr:${A[q - 1]}}}? Ja`, nxt: [{ n: "6", c: "ja", tag: "sant → fjern høyre halvdel" }], then: `v er mindre enn midten, så vi fjerner høyre halvdel (plass ${q} til ${r}).`, what: `{{k:${v}}} er mindre enn {{ptr:${A[q - 1]}}}, så hvis v finnes, er den til venstre for q.`, why: "A er sortert, så alt til høyre for q er større enn A[q].", counters: [["Runder", cmp], ["Elementer igjen", size(p, r)]] }, draw(p, r, q, false, null));
-      push({ line: "6", banner: `Fjerner høyre halvdel: plass {{ptr:${q}}}…{{sorted:${r}}}`, what: `Plassene {{ptr:${q}}}…{{sorted:${r}}} fjernes fra søkeområdet. Det er {{max:${r - q + 1}}} ${r - q + 1 === 1 ? "element" : "elementer"} som ikke kan være v.`, why: "Vi slipper å sjekke dem. Det er hele ideen med å halvere.", counters: [["Runder", cmp], ["Elementer igjen", size(p, q - 1)]] }, draw(p, q - 1, 0, false, [q, r]));
-      r = q - 1;
-    } else {
-      push({ line: "5", banner: `v < A[{{ptr:${q}}}]: {{k:${v}}} < {{ptr:${A[q - 1]}}}?`, cond: `{{k:${v}}} < {{ptr:${A[q - 1]}}}? Nei`, nxt: [{ n: "7", c: "nei", tag: "usant → søk til høyre" }], then: `v er ikke mindre enn midten, så v kan bare ligge til høyre for q.`, what: `{{k:${v}}} er ikke mindre enn {{ptr:${A[q - 1]}}}. Derfor må v ligge til høyre for q, hvis den finnes.`, why: "A er sortert, så alt til venstre for q er mindre enn eller lik A[q]. Da kan ikke v finnes der.", counters: [["Runder", cmp], ["Elementer igjen", size(p, r)]] }, draw(p, r, q, false, null));
-      push({ line: "7", banner: `Fjerner venstre halvdel: plass {{cur:${p}}}…{{ptr:${q}}}`, what: `Plassene {{cur:${p}}}…{{ptr:${q}}} fjernes fra søkeområdet. Det er {{max:${q - p + 1}}} ${q - p + 1 === 1 ? "element" : "elementer"} som ikke kan være v.`, why: "Halvparten av området er borte, og vi søker i resten.", counters: [["Runder", cmp], ["Elementer igjen", size(q + 1, r)]] }, draw(q + 1, r, 0, false, [p, q]));
-      p = q + 1;
-    }
-  }
-}
-export const BS_STEPS = bisectSteps(BS_V);
 
-export function SimBisect() {
-  return (
-    <AlgoPlayer title={`Binærsøk: BISECT(A, 1, ${BS_A.length}, ${BS_V})`} steps={BS_STEPS} codeLines={BS_CODE} fit
-      legend={[[CL.cur, "Søkeområdet"], [CL.ptr, "Midten q"], [CL.ok, "Funnet"], [CL.idle, "Fjernet fra søket (blekna)"]]}
-      intro={"Binærsøk krever at tabellen er sortert. Vi sjekker midten av søkeområdet, og fjerner den halvdelen som ikke kan inneholde v. Midten finner vi med ⌊(p + r)/2⌋, der ⌊ ⌋ betyr at vi runder ned."}
-      varNotes={[["[[amber:p]]", "første plass i søkeområdet (gul)"], ["[[green:r]]", "siste plass i søkeområdet (grønn)"], ["[[purple:q]]", "midten, ⌊(p + r)/2⌋ (lilla)"], ["[[pink:v]]", "tallet vi leter etter, 38 (rosa)"], ["[[teal:A]][q]", "tallet på midten (grønn)"]]}
-      render={st => <AlgoBoard h={176} items={st.items} brackets={st.brackets} />} />
-  );
-}
 
 // ---------- Merge-Sort: MERGE-SORT og MERGE (CLRS) ----------
 export const MS_A = [4, 1, 3, 2];
@@ -314,7 +247,7 @@ export function msRun4() {
   const out = [];
   const n = MS_A.length;
   const D = Math.round(Math.log2(n));
-  const BOX = 46, SP = 12;                    // boks-størrelse (px) og avstand mellom tall i samme segment (%)
+  const BOX = 40, SP = 12;                    // boks-størrelse (px) og avstand mellom tall i samme segment (%)
   const SEG_C = "#334155";                    // stiplet ramme rundt segmentet vi sorterer nå
   const GOLD_C = "#d97706", GOLD_BG = "#fef3c7";
   const BLUE_BG = "#dbeafe";
@@ -445,19 +378,6 @@ export function msRun4() {
 export const MS_STEPS = msRun4();
 
 export const GOLD_LEG = "#d97706";
-export function SimMerge() {
-  return (
-    <AlgoPlayer title="Merge-Sort: deling nedover, sammenligning og fletting oppover" steps={MS_STEPS} codeLines={MS_CODE} fit legend={[[CL.blu, "Deling: tall som ikke er flettet ennå"], [GOLD_LEG, "Flettet, sortert"], [CL.out, "Skrevet nå"], [CL.cmp, "L (venstre kopi)"], [CL.mov, "R (høyre kopi)"], ["#334155", "Segmentet vi jobber med (stiplet)"]]}
-      intro={"Merge-Sort deler tabellen i to, sorterer hver halvdel med seg selv, og flettes sammen. Et segment med ett tall er allerede sortert. Figuren viser delingen nedover, og flettingen oppover."}
-      varNotes={[["p, r", "start og slutt på segmentet (plassnummer)"], ["q", "midten: ⌊(p + r) / 2⌋"], ["L, R", "kopier av de to halvdelene, klare til flettingen"], ["∞", "vaktpost sist i L og R"], ["i, j", "neste tall vi bruker i L og R"]]}
-      render={st => (
-        <div>
-          <AlgoBoard h={410} items={st.items} arrows={st.arrows} rings={st.rings} />
-          {st.aux && st.aux.map((x, k) => <AuxRow key={k} {...x} />)}
-        </div>
-      )} />
-  );
-}
 
 export const PART_CODE = [
   { hdr: true, t: "PARTITION(A, p, r)" },
