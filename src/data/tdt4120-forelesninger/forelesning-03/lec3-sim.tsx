@@ -110,11 +110,29 @@ const BS_VARHELP = [
 // Høyden er fast fra første steg (alle runder er reservert på forhånd), så figuren ikke hopper.
 function BisectFig({ st, cur, A, rounds }) {
   const n = A.length;
+  const W = n * BS_CW;
   const started = rounds.filter(R => R.start <= cur).length;
   const H = BS_TOP + rounds.length * BS_RH;
   const boxX = k => k * BS_CW + 8;
+  // Figuren skaleres ned på smale skjermer, så den ikke går utenfor kolonnen. På desktop er skaleringen 1.
+  const wrap = React.useRef(null);
+  const [S, setS] = React.useState(1);
+  React.useLayoutEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const measure = () => {
+      const avail = el.clientWidth;
+      const s = avail > 0 && avail < W ? avail / W : 1;
+      setS(prev => (Math.abs(prev - s) > 0.001 ? s : prev));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [W]);
   return (
-    <div style={{ position: "relative", width: n * BS_CW, maxWidth: "100%", height: H, margin: "6px 0" }} aria-label="Søkeintervallet i tabellen A, én rad per runde">
+    <div ref={wrap} style={{ width: "100%" }}>
+    <div style={{ position: "relative", width: W, height: H, margin: "6px 0", zoom: S }} aria-label="Søkeintervallet i tabellen A, én rad per runde">
       {A.map((_, k) => <div key={"ix" + k} style={{ position: "absolute", left: boxX(k), width: 40, top: 0, textAlign: "center", fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{k + 1}</div>)}
       {rounds.map((R, m) => {
         const vis = m < started;
@@ -152,6 +170,7 @@ function BisectFig({ st, cur, A, rounds }) {
           </React.Fragment>
         );
       })}
+    </div>
     </div>
   );
 }
