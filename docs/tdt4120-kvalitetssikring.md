@@ -1057,6 +1057,12 @@ Runden gikk gjennom Z1–Z10 punktvis for forelesning 2a, 2b, 3, 4, 5, 13 og 14,
   - Forelesning 12: FORD-FULKERSON. FORD-FULKERSON-METHOD er beholdt.
 - *Ubrukte pseudokodekonstanter fjernet* i forelesning 6 (fire konstanter som bare var brukt av de fjernede blokkene).
 - Kontroll: build, lint og 100 tester er grønne. Sidene for forelesning 6, 7, 10, 11 og 12 laster i nettleseren, og simuleringene vises.
+- *Gjenopprettet `VizStage` og `FitScale`* i `felles-algoritmevisualisering.tsx`. De var fjernet som ubrukte, men `StaticArr` bruker dem. Forelesning 1 og 2a var tomme med `ReferenceError`. Commit `e841cec`.
+- *Røyktest av alle forelesninger 1–14, tema 1–9:* alle sider rendrer nå.
+- *Forelesning 1 (ferdig for simuleringer):* innsetting (tema 3) og nøstede løkker (tema 4) kontrollert steg for steg. Fjernet svak/sterk induksjon, som ikke er pensum (A7). Øving (tema 5) er utenfor denne runden.
+- *Forelesning 2a (simuleringer kontrollert):* stakk, kø, lenket liste og hashtabell. Feil rettet: lenket liste søkte etter 7 og slettet 4 (nå søk og sletting av 4). Dynamisk tabell viste ny størrelse før kopieringen var ferdig (`T.size` endres nå ved `T.size = 2 · T.size`, som i CLRS). Entallsform («1 element») og «usant» i statusboksen er rettet.
+- *Forelesning 2b:* reduksjonsfiguren avkuttet node 2 og overlappet teksten. Rettet.
+- *Fargekontroll, innsetting (forelesning 1, tema 3):* `j` er oransje i pseudokoden, i forklaringsboksen, i variabelpanelet og i legenden. Det er ingen kodefeil. Den røde oppfatningen kommer av at oransje tekst står på gul aktiv linje, og at oransje ligger nær rosa («flytting»). Fargene er ikke endret, fordi fargekodingen skal beholdes.
 
 **Gjenstår (ikke gjort):**
 - Steg-for-steg-gjennomgang av alle simuleringer i nettleseren (forelesning 1–14 og algoritmebanken): kontroll av markerte linjer, variabelverdier, gul forklaringsboks og unødvendige mikrosteg.
