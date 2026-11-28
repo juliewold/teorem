@@ -2,9 +2,9 @@
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import * as React from "react";
 import { AlgoBoard, CL, colX } from "../shared/felles-algoritmefigurer";
-import { Vars, rt } from "../shared/felles-komponenter";
+import { rt } from "../shared/felles-komponenter";
 import { VARC } from "../shared/felles-farger";
-import { CodePanel, StartArray } from "../shared/felles-simuleringer-clrs";
+import { AlgoPlayer, StartArray } from "../shared/felles-simuleringer-clrs";
 
 // ---------- Forelesning 5: rotfestede trær, hauger og binære søketrær (simuleringer) ----------
 // Pseudokode: CLRS kap. 6 og 12. Alle variabler bruker de faste fargene fra p3-core.jsx (VAR_CLS / VARC).
@@ -36,23 +36,26 @@ export function heapItems(S, roles) {
   const tree = [], row = [];
   for (let p = 1; p <= S.n; p++) {
     const e = S.arr[p - 1], r = roles[p], inHeap = p <= S.size, hp = heapPos(p);
-    const col = r ? r.c : CL.idle;
+    // Elementer utenfor heapen er ferdig sortert: grønn ramme, og ingen stiplet tomhet.
+    const col = r ? r.c : (inHeap ? CL.idle : CL.ok);
     if (inHeap) tree.push({ id: "t" + e, v: fmtv(S.val[e]), x: hp.x, y: HP_TREE(hp.d), c: col, glow: r ? r.c : null, tag: r ? r.t : null, tc: r ? r.c : CL.idle, vc: r ? r.c : null, idx: p, op: 1 });
-    row.push({ id: "a" + e, v: fmtv(S.val[e]), x: colX(p - 1, S.n), y: HP_ROW, c: col, glow: r ? r.c : null, tag: r ? r.t : null, tc: r ? r.c : CL.idle, vc: r ? r.c : null, idx: p, op: inHeap ? 1 : 0.35, dashed: !inHeap });
+    row.push({ id: "a" + e, v: fmtv(S.val[e]), x: colX(p - 1, S.n), y: HP_ROW, c: col, glow: r ? r.c : null, tag: r ? r.t : null, tc: r ? r.c : CL.idle, vc: r ? r.c : null, idx: p, op: 1, dashed: false });
   }
+  // Grønn klamme over den ferdig sorterte delen A[size+1 : n] (bare i Heapsort).
+  const brackets = S.size < S.n ? [{ a: colX(S.size, S.n) - 3, b: colX(S.n - 1, S.n) + 3, y: HP_ROW - 12, c: CL.ok, t: "" }] : [];
   const edges = [];
   for (let p = 2; p <= S.size; p++) {
     const par = heapPos(p >> 1), me = heapPos(p);
     edges.push({ x1: par.x, y1: HP_TREE(par.d) + 46, x2: me.x, y2: HP_TREE(me.d), plain: true, c: CL.idle });
   }
-  return { tree, row, edges };
+  return { tree, row, edges, brackets };
 }
-export function heapTreeH(n) { return HP_TREE(Math.floor(Math.log2(n))) + 62; }
+export function heapTreeH(n) { return HP_TREE(Math.floor(Math.log2(n))) + 74; }
 // Felles tegning: tabell øverst, tre under.
 export function HeapFig({ st, n }) {
   return (
     <div>
-      <AlgoBoard h={HP_ROW + 66} items={st.row} arrows={st.rowArrows || []} />
+      <AlgoBoard h={HP_ROW + 66} items={st.row} arrows={st.rowArrows || []} brackets={st.brackets || []} />
       <AlgoBoard h={heapTreeH(n)} items={st.tree} arrows={st.edges} />
     </div>
   );
@@ -70,40 +73,14 @@ export const HR = {
   riktig: { t: "riktig plass", c: CL.ok }
 };
 // Felles felt for et steg: tabell og tre med gitte roller.
-export function frame(S, roles) { const it = heapItems(S, roles); return { row: it.row, tree: it.tree, edges: it.edges }; }
+export function frame(S, roles) { const it = heapItems(S, roles); return { row: it.row, tree: it.tree, edges: it.edges, brackets: it.brackets }; }
 
-// Felles spiller for forelesning 5, etter referansebildet: formel og mellomregning øverst,
-// figuren med variabler under, pseudokoden til høyre, og alt synlig på én skjerm.
-export function SimPlayer({ title, steps, codeLines, render }) {
-  const [i, setI] = React.useState(0);
-  const n = steps.length, cur = Math.min(i, n - 1), st = steps[cur];
-  const active = st.line == null ? [] : Array.isArray(st.line) ? st.line : [st.line];
-  const btn = { minHeight: 32, padding: "4px 10px" };
+// Felles spiller for forelesning 5. Den er den godkjente AlgoPlayer fra forelesning 4 (fit-layout):
+// gul forklaringsboks, figur, variabelpanel med forklaringer, og hele pseudokoden uten intern scrolling.
+// Legender er utelatt (ingen unødvendige legender). Forklaringen står i den gule boksen og i variabelpanelet.
+export function SimPlayer({ title, steps, codeLines, render, intro, varNotes }) {
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 12, margin: "12px 0" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-        <b data-title="1" style={{ fontSize: 17 }}>{rt(title)}</b>
-        <span className="counter">Steg {cur + 1}/{n}</span>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 8 }}>
-        <div style={{ flex: "3 1 340px", minWidth: 0 }}>
-          <div className="banner" style={{ fontSize: 17, minHeight: 0, padding: "8px 12px", whiteSpace: "normal", display: "block", textAlign: "center", marginBottom: 8 }}>
-            <div style={{ fontWeight: 800 }}>{rt(st.banner || "")}{st.cond && /(Ja|Nei)\s*$/.test(st.cond) && <span style={{ marginLeft: 10, fontSize: 24, fontWeight: 900, color: /Ja\s*$/.test(st.cond) ? "var(--green)" : "var(--red)" }}>{/Ja\s*$/.test(st.cond) ? "✓" : "✗"}</span>}</div>
-            {st.what && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.4, fontWeight: 400 }}>{rt(st.what)}</div>}
-          </div>
-          {render(st)}
-          <div style={{ marginTop: 8 }}><Vars items={st.vars || []} /></div>
-        </div>
-        <div style={{ flex: "2 1 260px", minWidth: 0 }}>
-          {codeLines && <CodePanel lines={codeLines} active={active} next={st.nxt} />}
-        </div>
-      </div>
-      <div className="row" style={{ marginTop: 10, flexWrap: "wrap", gap: 6 }}>
-        <button style={btn} onClick={() => setI(0)}>⏮ Start på nytt</button>
-        <button style={btn} disabled={cur === 0} onClick={() => setI(Math.max(0, cur - 1))}>◀ Forrige steg</button>
-        <button style={btn} disabled={cur >= n - 1} onClick={() => setI(Math.min(n - 1, cur + 1))}>Neste steg ▶</button>
-      </div>
-    </section>
+    <AlgoPlayer fit varsOpen varsPlain wrap codeMaxH="none" title={title} steps={steps} codeLines={codeLines} render={render} intro={intro} varNotes={varNotes} />
   );
 }
 
@@ -131,48 +108,48 @@ export function heapifyRun(S, i, out, ctx) {
   const snap = (o, roles, extra, varsOverride) => out.push(Object.assign({ line: null, banner: null, what: "", cond: "", vars: [["i", i], ["A.size", S.size]].concat(extra || []), counters: [["Bytt", ctx.swaps]] }, frame(S, roles), o, varsOverride ? { vars: varsOverride } : {}));
 
   // Linje 1 og 2: finn barna.
-  snap({ line: "1", banner: `l = 2i = 2 · ${i} = {{L:${l}}}`, what: hasL ? `Forelderen er A[{{i:${i}}}] = {{i:${vi}}}. Venstre barn ligger på plass {{L:${l}}}.` : `Forelderen er A[{{i:${i}}}] = {{i:${vi}}}. Venstre barn skulle ligget på plass {{L:${l}}}, men A.size er ${S.size}, så det finnes ikke.` },
+  snap({ line: "1", banner: `l = 2i = 2 · ${i} = [[vL:${l}]]`, what: hasL ? `Forelderen er A[[[vi:${i}]]] = {{i:${vi}}}. Venstre barn ligger på plass [[vL:${l}]].` : `Forelderen er A[[[vi:${i}]]] = {{i:${vi}}}. Venstre barn skulle ligget på plass [[vL:${l}]], men A.size er ${S.size}, så det finnes ikke.` },
     { [i]: HR.i, ...(hasL ? { [l]: HR.l } : {}) }, hasL ? [["l", l]] : []);
-  snap({ line: "2", banner: `r = 2i + 1 = 2 · ${i} + 1 = {{r:${r}}}`, what: hasR ? `Høyre barn ligger på plass {{r:${r}}}.` : `Plass {{r:${r}}} er utenfor heapen (A.size er ${S.size}), så det finnes ikke noe høyre barn.` },
+  snap({ line: "2", banner: `r = 2i + 1 = 2 · ${i} + 1 = [[vr:${r}]]`, what: hasR ? `Høyre barn ligger på plass [[vr:${r}]].` : `Plass [[vr:${r}]] er utenfor heapen (A.size er ${S.size}), så det finnes ikke noe høyre barn.` },
     { [i]: HR.i, ...(hasL ? { [l]: HR.l } : {}), ...(hasR ? { [r]: HR.r } : {}) }, hasL ? [["l", l], ["r", r]] : [["r", r]]);
 
   // Linje 3–5: er venstre barn større enn forelderen?
   let m = i;
   if (hasL && val(l) > vi) {
-    snap({ line: "3", banner: `A[{{L:${l}}}] = {{L:${val(l)}}} > A[{{i:${i}}}] = {{i:${vi}}}?  Ja`, cond: `A[{{L:${l}}}] = {{L:${val(l)}}} > A[{{i:${i}}}] = {{i:${vi}}}? Ja`, nxt: [{ n: "4", c: "ja", tag: "sant → største er venstre barn" }], then: "Venstre barn er større enn forelderen.", what: `Venstre barn {{L:${val(l)}}} er større enn forelderen {{i:${vi}}}.` },
+    snap({ line: "3", banner: `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}?  Ja`, cond: `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}? Ja`, nxt: [{ n: "4", c: "ja", tag: "sant → største er venstre barn" }], then: "Venstre barn er større enn forelderen.", what: `Venstre barn {{L:${val(l)}}} er større enn forelderen {{i:${vi}}}.` },
       { [i]: HR.i, [l]: HR.l }, [["l", l], ["r", r]]);
     m = l;
-    snap({ line: "4", banner: `m = {{max:${l}}}`, what: `Venstre barn på plass {{max:${l}}} er det største så langt.` },
+    snap({ line: "4", banner: `m = [[vm:${l}]]`, what: `Venstre barn på plass [[vm:${l}]] er det største så langt.` },
       { [i]: HR.i, [l]: HR.max }, [["l", l], ["m", m]]);
   } else {
-    snap({ line: "3", banner: hasL ? `A[{{L:${l}}}] = {{L:${val(l)}}} > A[{{i:${i}}}] = {{i:${vi}}}?  Nei` : `l = ${l} ≤ A.size (${S.size})?  Nei`, cond: hasL ? `A[{{L:${l}}}] = {{L:${val(l)}}} > A[{{i:${i}}}] = {{i:${vi}}}? Nei` : `l = ${l} ≤ A.size (${S.size})? Nei`, nxt: [{ n: "5", c: "nei", tag: "usant → største er i" }], then: "Ingen større venstre barn, så forelderen er størst så langt.", what: hasL ? `Venstre barn {{L:${val(l)}}} er ikke større enn forelderen {{i:${vi}}}.` : "Det finnes ikke noe venstre barn i heapen." },
+    snap({ line: "3", banner: hasL ? `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}?  Nei` : `l = ${l} ≤ A.size (${S.size})?  Nei`, cond: hasL ? `A[[[vL:${l}]]] = {{L:${val(l)}}} > A[[[vi:${i}]]] = {{i:${vi}}}? Nei` : `l = ${l} ≤ A.size (${S.size})? Nei`, nxt: [{ n: "5", c: "nei", tag: "usant → største er i" }], then: "Ingen større venstre barn, så forelderen er størst så langt.", what: hasL ? `Venstre barn {{L:${val(l)}}} er ikke større enn forelderen {{i:${vi}}}.` : "Det finnes ikke noe venstre barn i heapen." },
       { [i]: HR.i, ...(hasL ? { [l]: HR.l } : {}) }, hasL ? [["l", l], ["r", r]] : [["r", r]]);
-    snap({ line: "5", banner: `m = {{i:${i}}}`, what: "Forelderen er størst så langt." }, { [i]: HR.i }, [["m", i]]);
+    snap({ line: "5", banner: `m = [[vi:${i}]]`, what: "Forelderen er størst så langt." }, { [i]: HR.i }, [["m", i]]);
   }
 
   // Linje 6–7: er høyre barn større enn det største så langt?
   if (hasR && val(r) > val(m)) {
-    snap({ line: "6", banner: `A[{{r:${r}}}] = {{r:${val(r)}}} > A[{{max:${m}}}] = {{max:${val(m)}}}?  Ja`, cond: `A[{{r:${r}}}] = {{r:${val(r)}}} > A[{{max:${m}}}] = {{max:${val(m)}}}? Ja`, nxt: [{ n: "7", c: "ja", tag: "sant → høyre barn er størst" }], then: "Høyre barn er større enn det største så langt.", what: `Høyre barn {{r:${val(r)}}} er større enn {{max:${val(m)}}}.` },
+    snap({ line: "6", banner: `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}?  Ja`, cond: `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}? Ja`, nxt: [{ n: "7", c: "ja", tag: "sant → høyre barn er størst" }], then: "Høyre barn er større enn det største så langt.", what: `Høyre barn {{r:${val(r)}}} er større enn {{max:${val(m)}}}.` },
       { [i]: HR.i, [m]: HR.max, [r]: HR.r }, [["r", r], ["m", m]]);
     m = r;
-    snap({ line: "7", banner: `m = {{max:${r}}}`, what: `Høyre barn på plass {{max:${r}}} er det største.` }, { [i]: HR.i, [r]: HR.max }, [["r", r], ["m", m]]);
+    snap({ line: "7", banner: `m = [[vm:${r}]]`, what: `Høyre barn på plass [[vm:${r}]] er det største.` }, { [i]: HR.i, [r]: HR.max }, [["r", r], ["m", m]]);
   } else {
-    snap({ line: "6", banner: hasR ? `A[{{r:${r}}}] = {{r:${val(r)}}} > A[{{max:${m}}}] = {{max:${val(m)}}}?  Nei` : `r = ${r} ≤ A.size (${S.size})?  Nei`, cond: hasR ? `A[{{r:${r}}}] = {{r:${val(r)}}} > A[{{max:${m}}}] = {{max:${val(m)}}}? Nei` : `r = ${r} ≤ A.size (${S.size})? Nei`, nxt: [{ n: "8", c: "nei", tag: "usant → gå videre" }], then: hasR ? "Høyre barn er ikke større enn det største, så det største står fortsatt." : "Ingen høyre barn å ta, så det største står fortsatt.", what: hasR ? `Høyre barn {{r:${val(r)}}} er ikke større enn {{max:${val(m)}}}.` : `Plass ${r} finnes ikke i heapen.` },
+    snap({ line: "6", banner: hasR ? `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}?  Nei` : `r = ${r} ≤ A.size (${S.size})?  Nei`, cond: hasR ? `A[[[vr:${r}]]] = {{r:${val(r)}}} > A[[[vm:${m}]]] = {{max:${val(m)}}}? Nei` : `r = ${r} ≤ A.size (${S.size})? Nei`, nxt: [{ n: "8", c: "nei", tag: "usant → gå videre" }], then: hasR ? "Høyre barn er ikke større enn det største, så det største står fortsatt." : "Ingen høyre barn å ta, så det største står fortsatt.", what: hasR ? `Høyre barn {{r:${val(r)}}} er ikke større enn {{max:${val(m)}}}.` : `Plass ${r} finnes ikke i heapen.` },
       { [i]: HR.i, [m]: HR.max }, [["m", m]]);
   }
 
   // Linje 8–10: bytt hvis det største er et barn.
   if (m !== i) {
-    snap({ line: "8", banner: `m = {{max:${m}}} ≠ {{i:${i}}}`, cond: `m ≠ i? Ja`, nxt: [{ n: "9", c: "ja", tag: "sant → bytt" }], then: "Det største er et barn, så heapegenskapen er brutt her.", what: `Forelderen {{i:${vi}}} er mindre enn barnet {{max:${val(m)}}}, så de må bytte.` },
+    snap({ line: "8", banner: `m = [[vm:${m}]] ≠ [[vi:${i}]]`, cond: `m ≠ i? Ja`, nxt: [{ n: "9", c: "ja", tag: "sant → bytt" }], then: "Det største er et barn, så heapegenskapen er brutt her.", what: `Forelderen {{i:${vi}}} er mindre enn barnet {{max:${val(m)}}}, så de må bytte.` },
       { [i]: HR.i, [m]: HR.max }, [["m", m]]);
     const vl = val(m);
-    snap({ line: "9", banner: `bytt A[{{i:${i}}}] og A[{{max:${m}}}]`, what: `Verdiene {{max:${vl}}} og {{i:${vi}}} bytter plass.` }, { [i]: HR.bytt, [m]: HR.bytt }, [["m", m]]);
+    snap({ line: "9", banner: `bytt A[[[vi:${i}]]] og A[[[vm:${m}]]]`, what: `Verdiene {{max:${vl}}} og {{i:${vi}}} bytter plass.` }, { [i]: HR.bytt, [m]: HR.bytt }, [["m", m]]);
     [S.arr[i - 1], S.arr[m - 1]] = [S.arr[m - 1], S.arr[i - 1]];
     ctx.swaps++;
-    snap({ line: "10", banner: `Nytt kall: MAX-HEAPIFY(A, {{i:${m}}})`, what: `Elementet {{i:${vi}}} står nå på plass {{L:${m}}}. Det nye i er ${m}, og vi sjekker om {{i:${vi}}} bryter heapegenskapen lenger ned.` }, { [m]: HR.i, [i]: HR.riktig }, [["m", m]], [["i", m], ["A.size", S.size], ["m", m]]);
+    snap({ line: "10", banner: `Nytt kall: MAX-HEAPIFY(A, [[vi:${m}]])`, what: `Elementet {{i:${vi}}} står nå på plass [[vL:${m}]]. Det nye i er ${m}, og vi sjekker om {{i:${vi}}} bryter heapegenskapen lenger ned.` }, { [m]: HR.i, [i]: HR.riktig }, [["m", m]], [["i", m], ["A.size", S.size], ["m", m]]);
     heapifyRun(S, m, out, ctx);
   } else {
-    snap({ line: "8", banner: `m ≠ i? {{i:${i}}} ≠ {{i:${i}}}?`, cond: "m ≠ i? Nei", nxt: [], then: "Heapegenskapen holder, så MAX-HEAPIFY er ferdig.", what: "Forelderen er størst, så ingen bytte trengs." }, { [i]: HR.riktig });
+    snap({ line: "8", banner: `m ≠ i? [[vi:${i}]] ≠ [[vi:${i}]]?`, cond: "m ≠ i? Nei", nxt: [], then: "Heapegenskapen holder, så MAX-HEAPIFY er ferdig.", what: "Forelderen er størst, så ingen bytte trengs." }, { [i]: HR.riktig });
   }
 }
 
@@ -206,8 +183,8 @@ export const HEAPSORT_CODE = [
 ];
 export function buildRun(S, out, ctx) {
   for (let i = Math.floor(S.n / 2); i >= 1; i--) {
-    out.push(Object.assign({ line: "B2", banner: i === Math.floor(S.n / 2) ? `i = ⌊n/2⌋ = ⌊${S.n}/2⌋ = ⌊${(S.n / 2).toString().replace(".", ",")}⌋ = {{i:${i}}}` : `BUILD-MAX-HEAP: i = {{i:${i}}}`, what: `Vi kaller MAX-HEAPIFY på plass {{i:${i}}}. Barna ligger lenger bak i tabellen, og er allerede heaper.`, vars: [["i", i], ["A.size", S.size]], counters: [["Bytt", ctx.swaps]] }, frame(S, { [i]: HR.i })));
-    out.push(Object.assign({ line: "B3", banner: `MAX-HEAPIFY(A, {{i:${i}}})`, what: `Vi reparerer delen under plass {{i:${i}}}, så den blir en heap.`, vars: [["i", i], ["A.size", S.size]], counters: [["Bytt", ctx.swaps]] }, frame(S, { [i]: HR.i })));
+    out.push(Object.assign({ line: "B2", banner: i === Math.floor(S.n / 2) ? `i = ⌊n/2⌋ = ⌊${S.n}/2⌋ = ⌊${(S.n / 2).toString().replace(".", ",")}⌋ = [[vi:${i}]]` : `BUILD-MAX-HEAP: i = [[vi:${i}]]`, what: `Vi kaller MAX-HEAPIFY på plass [[vi:${i}]]. Barna ligger lenger bak i tabellen, og er allerede heaper.`, vars: [["i", i], ["A.size", S.size]], counters: [["Bytt", ctx.swaps]] }, frame(S, { [i]: HR.i })));
+    out.push(Object.assign({ line: "B3", banner: `MAX-HEAPIFY(A, [[vi:${i}]])`, what: `Vi reparerer delen under plass [[vi:${i}]], så den blir en heap.`, vars: [["i", i], ["A.size", S.size]], counters: [["Bytt", ctx.swaps]] }, frame(S, { [i]: HR.i })));
     heapifyRun(S, i, out, ctx);
   }
 }
@@ -224,7 +201,7 @@ export function SimBuildHeap() {
     <SimPlayer title={`BUILD-MAX-HEAP på ⟨${HB_VALUES.join(", ")}⟩`} steps={ccSteps(HB_STEPS)} codeLines={[...BUILD_CODE, ...HEAPIFY_CODE]}
       legend={[[VARC.i, "i (forelder)"], [VARC.L, "l"], [VARC.r, "r"], [VARC.m, "største"], [CL.mov, "Bytter"], [CL.ok, "Riktig plass"]]}
       intro={"BUILD-MAX-HEAP gjør en vilkårlig tabell til en maks-heap. Vi går fra midten og bakover, og kaller MAX-HEAPIFY på hver forelder. Bladene er allerede heaper med ett element."}
-      varNotes={[["[[vi:i]]", "forelderen vi reparerer nå, fra ⌊n/2⌋ ned til 1"], ["A.size", "antall elementer i heapen (her 7)"]]}
+      varNotes={[["[[vi:i]]", "forelderen vi reparerer nå, fra ⌊n/2⌋ ned til 1"], ["[[vL:l]]", "venstre barn: plass 2i"], ["[[vr:r]]", "høyre barn: plass 2i + 1"], ["[[vm:m]]", "plassen til det største av i, l og r"], ["A.size", "antall elementer i heapen (her 7)"]]}
       render={st => <HeapFig st={st} n={HB_VALUES.length} />} />
   );
 }
@@ -241,16 +218,18 @@ export function heapifyCompact(S, i, out, ctx) {
   if (hasL && val(l) > val(m)) m = l;
   if (hasR && val(r) > val(m)) m = r;
   const roles = { [i]: HR.i, ...(hasL ? { [l]: HR.l } : {}), ...(hasR ? { [r]: HR.r } : {}) };
-  const L = hasL ? `A[{{L:${l}}}] = {{L:${val(l)}}}` : `{{L:${l}}} finnes ikke`;
-  const R = hasR ? `A[{{r:${r}}}] = {{r:${val(r)}}}` : `{{r:${r}}} finnes ikke`;
-  out.push(Object.assign({ line: ["3", "4", "5", "6", "7"], banner: `l = 2 · ${i} = {{L:${l}}}, r = 2 · ${i} + 1 = {{r:${r}}}`, what: `Største av A[{{i:${i}}}] = {{i:${val(i)}}}, ${L} og ${R} er {{max:${m}}}.`, counters: [["Bytt", ctx.swaps]], vars: [["i", i], ["A.size", S.size], ["m", m]] }, frame(S, { ...roles, [m]: HR.max })));
+  const L = hasL ? `A[[[vL:${l}]]] = {{L:${val(l)}}}` : `[[vL:${l}]] finnes ikke`;
+  const R = hasR ? `A[[[vr:${r}]]] = {{r:${val(r)}}}` : `[[vr:${r}]] finnes ikke`;
+  out.push(Object.assign({ line: ["3", "4", "5", "6", "7"], banner: `l = 2 · ${i} = [[vL:${l}]], r = 2 · ${i} + 1 = [[vr:${r}]]`, what: `Største av A[[[vi:${i}]]] = {{i:${val(i)}}}, ${L} og ${R} er [[vm:${m}]].`, counters: [["Bytt", ctx.swaps]], vars: [["i", i], ["A.size", S.size], ["m", m]] }, frame(S, { ...roles, [m]: HR.max })));
   if (m === i) {
-    out.push(Object.assign({ line: "8", banner: `Heapegenskapen holder: m = {{i:${i}}}`, what: "Forelderen er størst, så ingen bytte trengs.", counters: [["Bytt", ctx.swaps]], vars: [["i", i], ["A.size", S.size]] }, frame(S, { [i]: HR.riktig })));
+    out.push(Object.assign({ line: "8", banner: `Heapegenskapen holder: m = [[vi:${i}]]`, what: "Forelderen er størst, så ingen bytte trengs.", counters: [["Bytt", ctx.swaps]], vars: [["i", i], ["A.size", S.size]] }, frame(S, { [i]: HR.riktig })));
     return;
   }
+  // Verdiene tas før bytte, slik at teksten stemmer med figuren etter bytte.
+  const vi0 = val(i), vm0 = val(m);
   [S.arr[i - 1], S.arr[m - 1]] = [S.arr[m - 1], S.arr[i - 1]];
   ctx.swaps++;
-  out.push(Object.assign({ line: ["8", "9", "10"], banner: `bytt A[{{i:${i}}}] og A[{{max:${m}}}]`, what: `Nå står {{max:${val(m)}}} på plass {{i:${i}}}, og {{i:${val(i)}}} står på plass {{max:${m}}}. Vi fortsetter nedover fra {{max:${m}}}.`, counters: [["Bytt", ctx.swaps]], vars: [["i", i], ["A.size", S.size], ["m", m]] }, frame(S, { [i]: HR.riktig, [m]: HR.bytt })));
+  out.push(Object.assign({ line: ["8", "9", "10"], banner: `bytt A[[[vi:${i}]]] og A[[[vm:${m}]]]`, what: `Nå står {{sorted:${vm0}}} på plass [[vi:${i}]], og {{moved:${vi0}}} står på plass [[vm:${m}]]. Vi fortsetter nedover fra [[vm:${m}]].`, counters: [["Bytt", ctx.swaps]], vars: [["i", i], ["A.size", S.size], ["m", m]] }, frame(S, { [i]: HR.riktig, [m]: HR.bytt })));
   heapifyCompact(S, m, out, ctx);
 }
 export const HS_STEPS = (() => {
@@ -261,10 +240,10 @@ export const HS_STEPS = (() => {
   out.push(Object.assign({ line: "H1", banner: "BUILD-MAX-HEAP er ferdig", what: `Tabellen er nå en maks-heap: ⟨${S.arr.map(e => S.val[e]).join(", ")}⟩. Hvordan den ble bygget, er vist i simuleringen over.`, vars: [["A.size", S.size]], counters: [["Bytt", ctx.swaps]] }, frame(S, {})));
   for (let i = S.n; i >= 2; i--) {
     const mx = S.val[S.arr[0]];
-    out.push(Object.assign({ line: "H2", banner: `Hent ut det største, der i = {{i:${i}}}`, what: `Det største er {{max:${mx}}}, på toppen. Det skal til plass {{i:${i}}}.`, vars: [["i", i], ["A.size", S.size], ["max", mx, "v-m"]], counters: [["Bytt", ctx.swaps]] }, frame(S, { [i]: HR.i, 1: HR.max })));
+    out.push(Object.assign({ line: "H2", banner: `Hent ut det største, der i = [[vi:${i}]]`, what: `Det største er {{max:${mx}}}, på toppen. Det skal til plass [[vi:${i}]].`, vars: [["i", i], ["A.size", S.size], ["max", mx, "v-m"]], counters: [["Bytt", ctx.swaps]] }, frame(S, { [i]: HR.i, 1: HR.max })));
     [S.arr[0], S.arr[i - 1]] = [S.arr[i - 1], S.arr[0]];
     ctx.swaps++;
-    out.push(Object.assign({ line: "H3", banner: `bytt A[1] og A[{{i:${i}}}]`, what: `{{max:${mx}}} står nå på plass {{i:${i}}}, bakerst i den sorterte delen.`, vars: [["i", i], ["A.size", i - 1], ["max", mx, "v-m"]], counters: [["Bytt", ctx.swaps]] }, frame(Object.assign({}, S, { size: i - 1 }), { [i]: HR.ok, 1: HR.bytt })));
+    out.push(Object.assign({ line: "H3", banner: `bytt A[1] og A[[[vi:${i}]]]`, what: `{{max:${mx}}} står nå på plass [[vi:${i}]], bakerst i den sorterte delen.`, vars: [["i", i], ["A.size", i - 1], ["max", mx, "v-m"]], counters: [["Bytt", ctx.swaps]] }, frame(Object.assign({}, S, { size: i - 1 }), { [i]: HR.ok, 1: HR.bytt })));
     S.size -= 1;
     out.push(Object.assign({ line: "H4", banner: `A.size = ${S.size}`, what: `Heapen blir ett element mindre. Plass ${i} er utenfor heapen og er ferdig sortert.`, vars: [["i", i], ["A.size", S.size]], counters: [["Bytt", ctx.swaps]] }, frame(S, { [i]: HR.ok })));
     out.push(Object.assign({ line: "H5", banner: "MAX-HEAPIFY(A, 1)", what: "Det nye elementet på toppen kan være for lite. Vi reparerer heapen fra roten.", vars: [["i", i], ["A.size", S.size]], counters: [["Bytt", ctx.swaps]] }, frame(S, { 1: HR.key })));
@@ -279,7 +258,7 @@ export function SimHeapsort() {
     <SimPlayer title={`Heapsort på ⟨${HS_VALUES.join(", ")}⟩`} steps={ccSteps(HS_STEPS)} codeLines={[...HEAPSORT_CODE, ...HEAPIFY_CODE]}
       legend={[[VARC.i, "i"], [VARC.m, "største"], [CL.mov, "Bytter"], [CL.ok, "Ferdig sortert"]]}
       intro={"Heapsort bygger først en maks-heap, og henter deretter ut det største tallet én gang for hver plass, bakfra. Plassene til høyre for heapen er det ferdig sorterte området."}
-      varNotes={[["A.size", "hvor mange plasser som fortsatt er i heapen"], ["[[vi:i]]", "plassen vi henter det største tallet til"], ["[[vm:max]]", "det største tallet, som ligger på toppen"]]}
+      varNotes={[["A.size", "hvor mange plasser som fortsatt er i heapen"], ["[[vi:i]]", "i HEAPSORT: plassen det største hentes til. I MAX-HEAPIFY: forelderen som repareres"], ["[[vm:m]]", "plassen til det største av i og barna"], ["[[vm:max]]", "det største tallet, som ligger på toppen"]]}
       render={st => <HeapFig st={st} n={HS_VALUES.length} />} />
   );
 }
@@ -329,19 +308,19 @@ export const PQ_STEPS = (() => {
   // MAX-HEAP-INCREASE-KEY
   push({ line: "K1", banner: `${PQ_KEY} < −∞? Nei`, cond: `key < x.key: ${PQ_KEY} < −∞? Nei`, what: "Den nye nøkkelen er ikke mindre enn den gamle, så vi fortsetter." }, { [S.size]: HR.key }, [["key", PQ_KEY]]);
   S.val[id] = PQ_KEY;
-  push({ line: "K3", banner: `x.key = ${PQ_KEY}`, what: `Vi setter {{key:${PQ_KEY}}} på plass {{i:${S.size}}}.` }, { [S.size]: HR.key }, [["i", S.size], ["key", PQ_KEY]]);
-  push({ line: "K4", banner: `i = ${S.size}`, what: `x står nå på plass {{i:${S.size}}}.` }, { [S.size]: HR.key }, [["i", S.size], ["key", PQ_KEY]]);
+  push({ line: "K3", banner: `x.key = ${PQ_KEY}`, what: `Vi setter {{key:${PQ_KEY}}} på plass [[vi:${S.size}]].` }, { [S.size]: HR.key }, [["i", S.size], ["key", PQ_KEY]]);
+  push({ line: "K4", banner: `i = ${S.size}`, what: `x står nå på plass [[vi:${S.size}]].` }, { [S.size]: HR.key }, [["i", S.size], ["key", PQ_KEY]]);
   let i = S.size;
   while (i > 1 && S.val[S.arr[(i >> 1) - 1]] < S.val[S.arr[i - 1]]) {
     const p = i >> 1, vp = S.val[S.arr[p - 1]];
-    push({ line: "K5", banner: `A[{{y:${p}}}].key = {{y:${vp}}} < A[{{i:${i}}}].key = {{key:${PQ_KEY}}}?  Ja`, cond: `A[{{y:${p}}}] = {{y:${vp}}} < A[{{i:${i}}}] = {{key:${PQ_KEY}}}? Ja`, nxt: [{ n: "K6", c: "ja", tag: "sant → bytt" }], then: `Forelderen {{y:${vp}}} er mindre enn ${PQ_KEY}, så de må bytte.`, what: `Forelderen til {{i:${i}}} er ⌊${i}/2⌋ = {{y:${p}}}. A[{{y:${p}}}] = {{y:${vp}}} er mindre enn ${PQ_KEY}, så den må ned.` }, { [i]: HR.key, [p]: HR.forelder }, [["i", i], ["key", PQ_KEY], ["y", p]]);
+    push({ line: "K5", banner: `A[[[vy:${p}]]].key = {{y:${vp}}} < A[[[vi:${i}]]].key = {{key:${PQ_KEY}}}?  Ja`, cond: `A[[[vy:${p}]]] = {{y:${vp}}} < A[[[vi:${i}]]] = {{key:${PQ_KEY}}}? Ja`, nxt: [{ n: "K6", c: "ja", tag: "sant → bytt" }], then: `Forelderen {{y:${vp}}} er mindre enn ${PQ_KEY}, så de må bytte.`, what: `Forelderen til [[vi:${i}]] er ⌊${i}/2⌋ = [[vy:${p}]]. A[[[vy:${p}]]] = {{y:${vp}}} er mindre enn ${PQ_KEY}, så den må ned.` }, { [i]: HR.key, [p]: HR.forelder }, [["i", i], ["key", PQ_KEY], ["y", p]]);
     [S.arr[p - 1], S.arr[i - 1]] = [S.arr[i - 1], S.arr[p - 1]];
     ctx.swaps++;
-    push({ line: "K6", banner: `bytt A[{{i:${i}}}] og A[{{y:${p}}}]`, what: `${PQ_KEY} flyttes opp til plass {{y:${p}}}, og {{y:${vp}}} flyttes ned.` }, { [i]: HR.bytt, [p]: HR.bytt }, [["i", i], ["key", PQ_KEY], ["y", p]]);
+    push({ line: "K6", banner: `bytt A[[[vi:${i}]]] og A[[[vy:${p}]]]`, what: `${PQ_KEY} flyttes opp til plass [[vy:${p}]], og {{y:${vp}}} flyttes ned.` }, { [i]: HR.bytt, [p]: HR.bytt }, [["i", i], ["key", PQ_KEY], ["y", p]]);
     i = p;
-    push({ line: "K7", banner: `i = {{i:${i}}}`, what: `Vi fortsetter fra plass {{i:${i}}}.` }, { [i]: HR.key }, [["i", i], ["key", PQ_KEY]]);
+    push({ line: "K7", banner: `i = [[vi:${i}]]`, what: `Vi fortsetter fra plass [[vi:${i}]].` }, { [i]: HR.key }, [["i", i], ["key", PQ_KEY]]);
   }
-  push({ line: "K5", banner: i === 1 ? `i > 1? Nei, så i = {{i:1}} er roten` : `forelderen til {{i:${i}}} er større? Ja`, cond: i === 1 ? "i > 1? Nei" : `A[{{y:${i >> 1}}}] = {{y:${S.val[S.arr[(i >> 1) - 1]]}}} < {{key:${PQ_KEY}}}? Nei`, nxt: [], then: "Heapegenskapen gjelder igjen, så vi stopper å flytte opp.", what: "Nå er forelderen større enn eller lik nøkkelen, eller vi er i roten." }, { [i]: HR.key }, i > 1 ? [["i", i], ["key", PQ_KEY], ["y", i >> 1]] : [["i", i], ["key", PQ_KEY]]);
+  push({ line: "K5", banner: i === 1 ? `i > 1? Nei, så i = [[vi:1]] er roten` : `forelderen til [[vi:${i}]] er større? Ja`, cond: i === 1 ? "i > 1? Nei" : `A[[[vy:${i >> 1}]]] = {{y:${S.val[S.arr[(i >> 1) - 1]]}}} < {{key:${PQ_KEY}}}? Nei`, nxt: [], then: "Heapegenskapen gjelder igjen, så vi stopper å flytte opp.", what: "Nå er forelderen større enn eller lik nøkkelen, eller vi er i roten." }, { [i]: HR.key }, i > 1 ? [["i", i], ["key", PQ_KEY], ["y", i >> 1]] : [["i", i], ["key", PQ_KEY]]);
   // MAX-HEAP-EXTRACT-MAX
   const mx = S.val[S.arr[0]];
   push({ line: "X1", banner: `max = A[1] = {{max:${mx}}}`, what: `Det største er {{max:${mx}}}, på toppen.` }, { 1: HR.max }, [["max", mx, "v-m"]]);
@@ -359,7 +338,7 @@ export function SimPriorityQueue() {
     <SimPlayer title="Prioritetskø: MAX-HEAP-INSERT og HEAP-EXTRACT-MAX" steps={ccSteps(PQ_STEPS)} codeLines={[...PQ_CODE, ...HEAPIFY_CODE]}
       legend={[[VARC.key, "key: ny verdi"], [VARC.y, "y: forelder"], [VARC.i, "i"], [VARC.m, "største"], [CL.mov, "Bytter"], [CL.ok, "Riktig plass"]]}
       intro={"En prioritetskø er en maks-heap der vi kan sette inn et tall, og hente ut det største. Toppen A[1] er alltid det største tallet."}
-      varNotes={[["A.size", "antall elementer i heapen"], ["[[vkey:key]]", "tallet vi setter inn (15)"], ["[[vi:i]]", "plassen vi flytter oppover"], ["[[vy:y]]", "forelderen til i"], ["[[vm:max]]", "det største tallet, som hentes ut"]]}
+      varNotes={[["[[vn:n]]", "kapasiteten: høyeste antall elementer heapen kan ha"], ["A.size", "antall elementer i heapen"], ["[[vk:k]]", "den nye verdien, 15, som er husket i I4"], ["[[vkey:key]]", "tallet vi setter inn (15)"], ["[[vi:i]]", "plassen vi flytter oppover"], ["[[vy:y]]", "forelderen til i"], ["[[vm:max]]", "det største tallet, som hentes ut"]]}
       render={st => <HeapFig st={st} n={PQ_START.length + 1} />} />
   );
 }
@@ -427,14 +406,14 @@ export function bstInsertRun(keys) {
     ci = idx;
     let y = null, x = root;
     push({ line: "1", banner: "y = NIL", what: "Vi har ikke funnet noen forelder ennå." }, {}, V(z, null, null));
-    push({ line: "2", banner: `Setter inn {{z:${z}}}: x = T.root = ${N(root)}`, what: root === null ? `Treet er tomt, så x er NIL. Da hopper vi over løkken.` : `Vi starter i roten.` }, {}, V(z, x, y));
+    push({ line: "2", banner: `Setter inn [[vz:${z}]]: x = T.root = ${N(root)}`, what: root === null ? `Treet er tomt, så x er NIL. Da hopper vi over løkken.` : `Vi starter i roten.` }, {}, V(z, x, y));
     for (;;) {
       push({ line: "3", banner: `x ≠ NIL? ${x === null ? "Nei" : "Ja"}`, cond: `x ≠ NIL? ${x === null ? "Nei" : "Ja"}`, nxt: x === null ? [] : [{ n: "4", c: "ja", tag: "sant → fortsett" }], then: x === null ? "Vi har funnet en ledig plass." : "Vi er fortsatt i treet, så vi må lete videre.", what: x === null ? "x er NIL, så vi har funnet en ledig plass under treet." : `Noden ${x} finnes, så vi fortsetter nedover.` }, {}, V(z, x, y));
       if (x === null) break;
       y = x;
       const goLeft = z < x;
-      push({ line: "4", banner: `y = x = {{y:${x}}}`, what: `y husker noden vi står på, i tilfelle den blir forelder.` }, {}, V(z, x, y));
-      push({ line: "5", banner: `{{z:${z}}} < {{x:${x}}}?  ${goLeft ? "Ja" : "Nei"}`, cond: `{{z:${z}}} < {{x:${x}}}? ${goLeft ? "Ja" : "Nei"}`, nxt: goLeft ? [{ n: "6", c: "ja", tag: "sant → venstre" }] : [{ n: "7", c: "nei", tag: "usant → høyre" }], then: goLeft ? `Gå til venstre.` : `Gå til høyre.`, what: goLeft ? `${z} er mindre enn ${x}, så vi går til venstre.` : `${z} er større enn ${x}, så vi går til høyre.` }, {}, V(z, x, y));
+      push({ line: "4", banner: `y = x = [[vy:${x}]]`, what: `y husker noden vi står på, i tilfelle den blir forelder.` }, {}, V(z, x, y));
+      push({ line: "5", banner: `[[vz:${z}]] < [[vkey:${x}]]?  ${goLeft ? "Ja" : "Nei"}`, cond: `[[vz:${z}]] < [[vkey:${x}]]? ${goLeft ? "Ja" : "Nei"}`, nxt: goLeft ? [{ n: "6", c: "ja", tag: "sant → venstre" }] : [{ n: "7", c: "nei", tag: "usant → høyre" }], then: goLeft ? `Gå til venstre.` : `Gå til høyre.`, what: goLeft ? `${z} er mindre enn ${x}, så vi går til venstre.` : `${z} er større enn ${x}, så vi går til høyre.` }, {}, V(z, x, y));
       x = goLeft ? tree["n" + x].left : tree["n" + x].right;
       push({ line: goLeft ? "6" : "7", banner: `x = ${N(x)}`, what: x === null ? `Det finnes ingen node der, så vi slutter å lete.` : `Vi flytter x til ${x}.` }, {}, V(z, x, y));
     }
@@ -443,15 +422,15 @@ export function bstInsertRun(keys) {
     push({ line: "9", banner: `y == NIL? ${y === null ? "Ja" : "Nei"}`, cond: `y == NIL? ${y === null ? "Ja" : "Nei"}`, nxt: y === null ? [{ n: "10", c: "ja", tag: "sant → z blir roten" }] : [{ n: "11", c: "nei", tag: "usant → sjekk barn" }], then: y === null ? "Treet var tomt, så z blir roten." : `Treet er ikke tomt, så z skal inn som barn av ${y}.`, what: y === null ? "Treet var tomt." : `${y} er forelderen til z.` }, {}, V(z, null, y));
     if (y === null) {
       root = z;
-      push({ line: "10", banner: `T.root = {{z:${z}}}`, what: `${z} blir roten, fordi treet var tomt.` }, {}, V(z, null, null));
+      push({ line: "10", banner: `T.root = [[vz:${z}]]`, what: `${z} blir roten, fordi treet var tomt.` }, {}, V(z, null, null));
     } else {
       push({ line: "11", banner: `z.key < y.key? ${z < y ? "Ja" : "Nei"}`, cond: `z.key < y.key? ${z < y ? "Ja" : "Nei"}`, nxt: z < y ? [{ n: "12", c: "ja", tag: "sant → venstre barn" }] : [{ n: "13", c: "nei", tag: "usant → høyre barn" }], then: z < y ? `${z} er mindre enn ${y}.` : `${z} er større enn ${y}.`, what: z < y ? `${z} er mindre enn ${y}, så z blir venstre barn.` : `${z} er større enn ${y}, så z blir høyre barn.` }, {}, V(z, null, y));
       if (z < y) {
         tree["n" + y].left = z;
-        push({ line: "12", banner: `y.left = {{z:${z}}}`, what: `${z} er mindre enn ${y}, så ${z} blir venstre barn av ${y}.` }, {}, V(z, null, y));
+        push({ line: "12", banner: `y.left = [[vz:${z}]]`, what: `${z} er mindre enn ${y}, så ${z} blir venstre barn av ${y}.` }, {}, V(z, null, y));
       } else {
         tree["n" + y].right = z;
-        push({ line: "13", banner: `y.right = {{z:${z}}}`, what: `${z} er større enn ${y}, så ${z} blir høyre barn av ${y}.` }, {}, V(z, null, y));
+        push({ line: "13", banner: `y.right = [[vz:${z}]]`, what: `${z} er større enn ${y}, så ${z} blir høyre barn av ${y}.` }, {}, V(z, null, y));
       }
     }
   });
@@ -499,15 +478,15 @@ export function bstSearchRun(k) {
     const it = bstFixedItems(t, roles, markers);
     out.push(Object.assign({ line: null, banner: null, what: "", cond: "", vars, counters: [], row: [], tree: it.items, edges: it.edges, h: it.h }, o));
   };
-  push({ line: "1", banner: `ITERATIVE-TREE-SEARCH(T.root, {{k:${k}}})`, what: `Vi leter etter {{k:${k}}}. Vi starter i roten, {{x:${x}}}.` }, { [x]: BR_X });
+  push({ line: "1", banner: `ITERATIVE-TREE-SEARCH(T.root, [[vk:${k}]])`, what: `Vi leter etter [[vk:${k}]]. Vi starter i roten, [[vkey:${x}]].` }, { [x]: BR_X });
   while (x !== null && k !== x) {
-    push({ line: "1", banner: `x = {{x:${x}}} ≠ {{k:${k}}}?  Ja`, cond: `x ≠ NIL og {{k:${k}}} ≠ {{key:${x}}}? Ja`, nxt: [{ n: "2", c: "ja", tag: "sant → sjekk retning" }], then: `${x} er ikke ${k}, så vi må sjekke hvilken vei vi går.`, what: `{{key:${x}}} er ikke {{k:${k}}}, så vi fortsetter.` }, { [x]: BR_X });
+    push({ line: "1", banner: `x = [[vkey:${x}]] ≠ [[vk:${k}]]?  Ja`, cond: `x ≠ NIL og [[vk:${k}]] ≠ {{key:${x}}}? Ja`, nxt: [{ n: "2", c: "ja", tag: "sant → sjekk retning" }], then: `${x} er ikke ${k}, så vi må sjekke hvilken vei vi går.`, what: `{{key:${x}}} er ikke [[vk:${k}]], så vi fortsetter.` }, { [x]: BR_X });
     const goLeft = k < x;
-    push({ line: "2", banner: `{{k:${k}}} < {{key:${x}}}?  ${goLeft ? "Ja" : "Nei"}`, cond: `{{k:${k}}} < {{key:${x}}}? ${goLeft ? "Ja" : "Nei"}`, nxt: goLeft ? [{ n: "3", c: "ja", tag: "sant → gå til venstre" }] : [{ n: "4", c: "nei", tag: "usant → gå til høyre" }], then: goLeft ? `${k} er mindre, så vi går til venstre.` : `${k} er større, så vi går til høyre.`, what: goLeft ? `{{k:${k}}} er mindre enn {{key:${x}}}. Alt større kan vi se bort fra.` : `{{k:${k}}} er større enn {{key:${x}}}. Alt mindre kan vi se bort fra.` }, { [x]: BR_X });
+    push({ line: "2", banner: `[[vk:${k}]] < {{key:${x}}}?  ${goLeft ? "Ja" : "Nei"}`, cond: `[[vk:${k}]] < {{key:${x}}}? ${goLeft ? "Ja" : "Nei"}`, nxt: goLeft ? [{ n: "3", c: "ja", tag: "sant → gå til venstre" }] : [{ n: "4", c: "nei", tag: "usant → gå til høyre" }], then: goLeft ? `${k} er mindre, så vi går til venstre.` : `${k} er større, så vi går til høyre.`, what: goLeft ? `[[vk:${k}]] er mindre enn {{key:${x}}}. Alt større kan vi se bort fra.` : `[[vk:${k}]] er større enn {{key:${x}}}. Alt mindre kan vi se bort fra.` }, { [x]: BR_X });
     x = goLeft ? t["n" + x].left : t["n" + x].right;
-    push({ line: goLeft ? "3" : "4", banner: x === null ? "x = NIL" : `x = {{x:${x}}}`, what: x === null ? `Vi er ute av treet. {{k:${k}}} finnes ikke.` : `Vi går til {{key:${x}}}.` }, x === null ? {} : { [x]: BR_X });
+    push({ line: goLeft ? "3" : "4", banner: x === null ? "x = NIL" : `x = [[vkey:${x}]]`, what: x === null ? `Vi er ute av treet. [[vk:${k}]] finnes ikke.` : `Vi går til {{key:${x}}}.` }, x === null ? {} : { [x]: BR_X });
   }
-  push({ line: "5", banner: x === null ? "return NIL" : `return x  ({{k:${k}}} funnet)`, what: x === null ? `{{k:${k}}} finnes ikke i treet.` : `Vi fant {{k:${k}}} ved å gå ned i treet, ett nivå om gangen.` }, x === null ? {} : { [x]: HR.ok });
+  push({ line: "5", banner: x === null ? "return NIL" : `return x  ([[vk:${k}]] funnet)`, what: x === null ? `[[vk:${k}]] finnes ikke i treet.` : `Vi fant [[vk:${k}]] ved å gå ned i treet, ett nivå om gangen.` }, x === null ? {} : { [x]: HR.ok });
   return out;
 }
 export const BSTS_STEPS = bstSearchRun(4);
