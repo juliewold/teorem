@@ -208,7 +208,7 @@ export function QsTreeSim() {
       legend={[[CL.piv, "j"], [CL.cur, "i (lille del)"], [CL.ok, "Blad"]]}
       intro={"Hver deltabell er en node. Pivot er tallet helt til høyre i noden. Under splitten blir venstre del til venstre, pivot står i midten, og høyre del til høyre."}
       render={st => (
-        <div style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
+        <div className="tree-scroll" style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
           <div style={{ display: "flex", justifyContent: "flex-start", minWidth: "max-content" }}>
             <QtNode T={st.nodes} id={st.root} active={st.active} />
           </div>
@@ -242,7 +242,7 @@ export function QsRandSim() {
         legend={[[CL.piv, "j"], [CL.cur, "i (lille del)"], [CL.ok, "Blad"]]}
         intro={"Samme tre og samme starttabell som Quicksort. Eneste forskjell er at pivot velges tilfeldig i hver deltabell."}
         render={st => (
-          <div style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
+          <div className="tree-scroll" style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
             {st.work && (
               <div style={{ marginBottom: 14 }}>
                 <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)", marginBottom: 4 }}>Arbeidskopi (RANDOMIZED-PARTITION)</div>
