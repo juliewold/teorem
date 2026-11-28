@@ -6,17 +6,15 @@ import { BS_CODE, DY_CODE, HA_CODE, IN_CODE, LI_CODE, MS_CODE, QS_CODE, QU_CODE,
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
-import { SimAddr, SimPerfect, SimTreeMin } from "../forelesning-12/sim-ekstra";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
 import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } from "../forelesning-11/lec11-sim";
-import { EK_CODE, FF_A_CODE, SimBipMatch, SimEKA, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
+import { FF_A_CODE, SimBipMatch, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
 import { BU_CODE, KN_CODE_S, LCS_CODE_S, SimKnapsackBU, SimLCSLength, SimRodBottomUp } from "../forelesning-06/lec6-slide-sim";
-import { FK_CODE, SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
 import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../forelesning-07/lec7-slide-sim";
 import { RED_CODE, SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
-import { N13_HAM_REDUCTION, N13_HAS_SHORT, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
+import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAM_REDUCTION, N13_HAS_SHORT, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { ExamCard, colorPseudo, rt } from "../shared/felles-komponenter";
 import { FL_BASE } from "../routes";
 import { getExamCards } from "../registry";
@@ -34,17 +32,23 @@ export function algSlug(name) {
 
 // Pseudokode for algoritmer som ikke har egen simulering ennå. Format som i forelesningene: {n, t, m}.
 export const TREE_MIN_CODE = [
-  { n: 1, t: "TREE-MINIMUM(x)", m: "Finn noden med minst nøkkel i deltreet til x." },
-  { n: 2, t: "while x.left ≠ NIL", m: "Så lenge det finnes en node til venstre, er den mindre." },
-  { n: 3, t: "  x = x.left", m: "Gå til venstre." },
-  { n: 4, t: "return x", m: "Den siste noden uten venstre barn er minst." },
-  { n: 5, t: "TREE-SUCCESSOR(x)", m: "Neste nøkkel i sortert rekkefølge." },
-  { n: 6, t: "if x.right ≠ NIL", m: "Har x et høyre deltre?" },
-  { n: 7, t: "  return TREE-MINIMUM(x.right)", m: "Da er neste den minste i det høyre deltreet." },
-  { n: 8, t: "y = x.p", m: "Ellers: gå oppover til vi kommer fra venstre." },
-  { n: 9, t: "while y ≠ NIL and x == y.right", m: "Så lenge vi kom fra høyre, fortsett oppover." },
-  { n: 10, t: "  x = y; y = y.p", m: "" },
-  { n: 11, t: "return y", m: "Forelderen vi kom fra venstre til." }
+  { hdr: true, t: "TREE-MINIMUM(x)" },
+  { n: 1, ln: 1, t: "while x.left ≠ NIL", m: "" },
+  { n: 2, ln: 2, t: "  x = x.left", m: "" },
+  { n: 3, ln: 3, t: "return x", m: "" },
+  { hdr: true, t: "TREE-SUCCESSOR(x)" },
+  { n: 1, ln: 1, t: "if x.right ≠ NIL", m: "" },
+  { n: 2, ln: 2, t: "  return TREE-MINIMUM(x.right)", m: "" },
+  { n: 3, ln: 3, t: "else", m: "" },
+  { n: 4, ln: 4, t: "  y = x.p", m: "" },
+  { n: 5, ln: 5, t: "  while y ≠ NIL and x == y.right", m: "" },
+  { n: 6, ln: 6, t: "    x = y", m: "" },
+  { n: 7, ln: 7, t: "    y = y.p", m: "" },
+  { n: 8, ln: 8, t: "return y", m: "" },
+  { hdr: true, t: "TREE-MAXIMUM(x)" },
+  { n: 1, ln: 1, t: "while x.right ≠ NIL", m: "" },
+  { n: 2, ln: 2, t: "  x = x.right", m: "" },
+  { n: 3, ln: 3, t: "return x", m: "" }
 ];
 // Adresseformelen fra forelesningsslidene: a er startadressen, b er antall byte per element, s er startindeksen.
 export const ADDR_CODE = [
@@ -58,37 +62,22 @@ export const GENMST_CODE = [
   { n: "4", ln: 4, t: "  A = A ∪ {(u, v)}", m: "Legg den til." },
   { n: "5", ln: 5, t: "return A", m: "A er et minimalt spenntre." }
 ];
-export const APSP_CODE = [
-  { n: 1, t: "SLOW-APSP(W)", m: "Korteste vei mellom alle par, ved å utvide stiene én kant om gangen." },
-  { n: 2, t: "L(1) = W", m: "Stier med høyst én kant." },
-  { n: 3, t: "for m = 2 to n − 1", m: "" },
-  { n: 4, t: "  L(m) = EXTEND-SHORTEST-PATHS(L(m − 1), W)", m: "Legg til én kant." },
-  { n: 5, t: "return L(n − 1)", m: "" },
-  { n: 6, t: "FASTER-APSP(W): kvadrering L(2m) = EXTEND(L(m), L(m))", m: "Dobler antall kanter per steg, så log n steg er nok." }
-];
-export const TC_CODE = [
-  { n: 1, t: "TRANSITIVE-CLOSURE(G)", m: "Finn om det finnes en vei mellom hvert par." },
-  { n: 2, t: "T(0) = A", m: "1 der det finnes kant, 0 ellers." },
-  { n: 3, t: "for k = 1 to n", m: "Tillatt mellomnode." },
-  { n: 4, t: "  for i = 1 to n", m: "" },
-  { n: 5, t: "    for j = 1 to n", m: "" },
-  { n: 6, t: "      t[i][j] = t[i][j] ∨ (t[i][k] ∧ t[k][j])", m: "Floyd-Warshall med ∨ og ∧ i stedet for min og +." },
-  { n: 7, t: "return T(n)", m: "" }
-];
-export const FF_CODE = [
-  { n: 1, t: "FORD-FULKERSON(G, s, t)", m: "Finn maksimal flyt." },
-  { n: 2, t: "for each kant (u, v): f(u, v) = 0", m: "Start med null flyt." },
-  { n: 3, t: "while det finnes en forøkende sti p i restnettet G_f", m: "Så lenge vi kan øke flyten." },
-  { n: 4, t: "  c_f(p) = min restkapasitet langs p", m: "Flaskehalsen." },
-  { n: 5, t: "  for each kant (u, v) i p", m: "" },
-  { n: 6, t: "    f(u, v) = f(u, v) + c_f(p)", m: "Øk flyten framover." },
-  { n: 7, t: "    f(v, u) = f(v, u) − c_f(p)", m: "Reduser flyten bakover." }
-];
 // Pseudokode fra forelesningene (lysark, som i PseudoBlock). Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
 const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
 // Pseudokode fra forelesning 7 (Rec-Act-Sel, lysark 90–99) og forelesning 9 (Connected-Components, CLRS 19.1).
 const REC_ACT_LINES = ["m = k + 1", "while m ≤ n and s[m] < f[k]", "  m = m + 1", "if m ≤ n", "  S = Rec-Act-Sel(s, f, m, n)", "  return {a_m} ∪ S", "else return ∅"];
 const CC_LINES = ["for each vertex v ∈ G.V", "  Make-Set(v)", "for each edge (u, v) ∈ G.E", "  if Find-Set(u) ≠ Find-Set(v)", "    Union(u, v)"];
+// Flere prosedyrer i samme blokk, med linjenummer per prosedyre (som i læreboka).
+const multiCode = (blocks) => blocks.flatMap(([head, lines]) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, ln: i + 1, t, m: "" }))]);
+const DIRECT_CODE = multiCode([["DIRECT-ADDRESS-SEARCH(T, k)", ["return T[k]"]], ["DIRECT-ADDRESS-INSERT(T, x)", ["T[x.key] = x"]], ["DIRECT-ADDRESS-DELETE(T, x)", ["T[x.key] = NIL"]]]);
+const MULTIPOP_CODE = multiCode([["MULTIPOP(S, k)", ["while not STACK-EMPTY(S) and k > 0", "  POP(S)", "  k = k − 1"]]]);
+const INORDER_CODE = multiCode([["INORDER-TREE-WALK(x)", ["if x ≠ NIL", "  INORDER-TREE-WALK(x.left)", "  print x.key", "  INORDER-TREE-WALK(x.right)"]]]);
+const INIT_SS_CODE = multiCode([["INITIALIZE-SINGLE-SOURCE(G, s)", ["for each vertex v ∈ G.V", "  v.d = ∞", "  v.π = NIL", "s.d = 0"]]]);
+const FIND_K_CODE = slideCode("FIND-PATH(G, s, t, k)", N13_FIND_PATH_K);
+const FIND_SP_CODE = slideCode("FIND-SHORTEST-PATH(G, s, t)", N13_FIND_SHORTEST);
+const FIND_SW_CODE = slideCode("FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t)", N13_FIND_WEIGHTED);
+const FIND_REC_CODE = slideCode("FIND-PATH(G, s, t)", N13_FIND_PATH_REC);
+
 // Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
 export function simOf(it) { return it.sim || (it.simRef ? it.simRef() : null); }
 export function pseudoOf(it) { const p = it.pseudo; return typeof p === "function" ? p() : p; }
@@ -125,7 +114,7 @@ export const KT = {
   "Iterative-Tree-Search": [
     ["Balansert tre", "$O(\\lg n)$", "høyden $h$ er $\\lg n$", "green"],
     ["Verste (ubalansert)", "$O(n)$", "høyden $h$ er $n$", "red"]],
-  "Tree-Minimum og Tree-Successor": [
+  "Tree-Minimum, Tree-Maximum og Tree-Successor": [
     ["Balansert tre", "$O(\\lg n)$", "høyden $h$ er $\\lg n$", "green"],
     ["Verste (ubalansert)", "$O(n)$", "høyden $h$ er $n$", "red"]],
   "Tree-Insert": [
@@ -159,8 +148,8 @@ export const KT = {
   "Topological-Sort": [["Alle tilfeller", "$\\Theta(V + E)$", "én DFS", "blue"]],
   "Strongly-Connected-Components": [["Alle tilfeller", "$\\Theta(V + E)$", "to DFS, og kantene snus", "blue"]],
   "MST-Kruskal": [["Alle tilfeller", "$O(E \\lg E)$", "sorteringen dominerer, og $\\lg E = O(\\lg V)$", "blue"]],
-  "MST-Prim": [["Med binær haug", "$O(E \\lg V)$", "", "blue"], ["Med Fibonacci-haug", "$O(E + V \\lg V)$", "lettere å oppdatere nøkler", "purple"]],
-  "Dijkstra": [["Med binær haug", "$O(E \\lg V)$", "", "blue"], ["Med Fibonacci-haug", "$O(E + V \\lg V)$", "lettere å oppdatere nøkler", "purple"]],
+  "MST-Prim": [["Med binær haug", "$O(E \\lg V)$", "", "blue"]],
+  "Dijkstra": [["Med binær haug", "$O(E \\lg V)$", "", "blue"]],
   "Bellman-Ford": [["Alle tilfeller", "$O(VE)$", "$V - 1$ runder over alle kanter", "blue"]],
   "DAG-Shortest-Paths": [["Alle tilfeller", "$\\Theta(V + E)$", "topologisk sortering og én gjennomgang", "blue"]],
   "RELAX": [["Én kant", "$\\Theta(1)$", "konstant arbeid per kant", "blue"]],
@@ -257,7 +246,11 @@ export const ALG_BANK = [
       runtime: "O(h): Θ(lg n) forventet for et tilfeldig tre, og Θ(n) i verste tilfelle for et ubalansert tre.",
       correctness: "Binært søketre-egenskapen gjør at alle mindre nøkler er i venstre deltre, så vi kan kutte bort det andre deltreet.",
       props: ["Iterativ versjon uten kallstakk", "Følger én sti fra roten"] },
-    { n: "Tree-Minimum og Tree-Successor", l: "5", d: "Finner minste nøkkel og neste nøkkel i et binært søketre.", pseudo: TREE_MIN_CODE, simRef: () => SimTreeMin },
+    { n: "Tree-Minimum, Tree-Maximum og Tree-Successor", l: "5", d: "Finner minste og største nøkkel, og neste nøkkel i et binært søketre.", pseudo: TREE_MIN_CODE },
+    { n: "INORDER-TREE-WALK", l: "5", d: "Skriver ut nøklene i et binært søketre i sortert rekkefølge.", pseudo: INORDER_CODE,
+      runtime: "$\\Theta(n)$. Hver node besøkes én gang, og kallet gjøres to ganger per node.",
+      correctness: "Induksjon over treet: venstre deltre skrives ut først, så noden, så høyre deltre. Binærsøketre-egenskapen gir sortert rekkefølge.",
+      props: ["Gir nøklene i sortert rekkefølge", "Pensum: CLRS 12.1"] },
     { n: "Tree-Insert", l: "5", d: "Setter inn nøkler i et binært søketre og bevarer søketre-egenskapen.", sim: SimBSTInsert, pseudo: TI_CODE,
       runtime: "O(h), altså Θ(lg n) forventet og Θ(n) i verste tilfelle.",
       correctness: "Vi følger søkeveien til en ledig plass, så binært søketre-egenskapen gjelder for den nye noden.",
@@ -268,7 +261,11 @@ export const ALG_BANK = [
       props: ["Bevarer søketre-egenskapen", "TRANSPLANT bytter ut et subtre med et annet", "Kjøretid O(h), ikke O(lg n) med mindre treet er balansert"] }
   ] },
   { cat: "Datastrukturer", items: [
-    { n: "Tabell og matrise: adressering", l: "2a", d: "Tabeller ligger i sammenhengende minne, så et element finnes ved å regne ut adressen.", pseudo: ADDR_CODE, simRef: () => SimAddr },
+    { n: "Tabell og matrise: adressering", l: "2a", d: "Tabeller ligger i sammenhengende minne, så et element finnes ved å regne ut adressen.", pseudo: ADDR_CODE },
+    { n: "Direkte adressering", l: "2a", d: "Nøkkelen er indeksen i tabellen, så søk, innsetting og sletting er ett oppslag.", pseudo: DIRECT_CODE,
+      runtime: "$\\Theta(1)$ for hver operasjon.",
+      correctness: "Hver nøkkel har sin egen plass, så det er ingen kollisjoner. Oppslaget er riktig fordi $T[k]$ bare inneholder elementet med nøkkel $k$.",
+      props: ["Krever at nøklene er små heltall", "Stor tabell hvis nøkkelområdet er stort", "Pensum: CLRS 11.1"] },
     { n: "Stakk: PUSH og POP", l: "2a", d: "Legger inn og tar ut elementer øverst i en stakk (LIFO).", sim: SimStack, pseudo: ST_CODE,
       runtime: "PUSH, POP og STACK-EMPTY tar O(1).",
       correctness: "Hver operasjon endrer bare toppen. Derfor er stakken alltid et sett av elementer i innsettingsrekkefølge, og POP gir det sist innsatte.",
@@ -285,11 +282,15 @@ export const ALG_BANK = [
       runtime: "Verste tilfelle Θ(n), når alle nøkler havner i samme bøtte. Forventet O(1 + α) med α = n/m under antakelsen om uniform hashing.",
       correctness: "Hver nøkkel ligger i bøtta h(k). Søk må bare gå gjennom kjeden i den bøtta. Derfor finner vi nøkkelen hvis den er satt inn.",
       props: ["Kollisjon: to nøkler med samme hashverdi", "Hashfunksjonen må være deterministisk"] },
-    { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1). Pensum har ingen pseudokode for den, så forklaringen står i forelesningen.", simRef: () => SimPerfect },
+    { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1). Pensum har ingen pseudokode for den, så forklaringen står i forelesningen." },
     { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDyn, pseudo: DY_CODE,
       runtime: "Enkel innsetting O(1). Innsetting som dobler tabellen koster O(n). Amortisert O(1) per innsetting.",
       correctness: "Etter hver innsetting inneholder tabellen de innsatte elementene, og størrelsen er alltid minst antall elementer. Kopieringene er telt med i kostnaden.",
       props: ["Amortisert analyse: gjennomsnittet over en serie er lavt", "Verste tilfelle er for pessimistisk"] },
+    { n: "MULTIPOP (aggregert analyse)", l: "2a", d: "Fjerner de $k$ øverste elementene fra en stakk, eller alle hvis det er færre.", pseudo: MULTIPOP_CODE,
+      runtime: "$O(s)$ for én MULTIPOP, men $O(1)$ amortisert per operasjon.",
+      correctness: "Hvert element kan bare fjernes én gang etter at det er lagt inn. Med $n$ operasjoner er det høyst $n$ fjerninger i alt.",
+      props: ["Aggregert analyse av en følge av operasjoner", "Pensum: CLRS 16.1"] },
     { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5", d: "Setter inn og henter ut det største elementet i en maks-haug.", sim: SimPriorityQueue, pseudo: PQ_CODE,
       runtime: "MAX-HEAP-INSERT og HEAP-EXTRACT-MAX: O(lg n).",
       correctness: "Heapegenskapen gjelder før og etter hver operasjon. MAX-HEAPIFY og HEAP-INCREASE-KEY retter opp brudd med bytter langs én sti.",
@@ -324,6 +325,10 @@ export const ALG_BANK = [
     { n: "Bellman-Ford", l: "10", d: "Korteste vei fra én node, også med negative kantvekter. Finner negative sykler.", pseudo: () => BF_CODE, simRef: () => SimBellmanFord },
     { n: "DAG-Shortest-Paths", l: "10", d: "Korteste vei i en rettet asyklisk graf, ved å gå gjennom noder i topologisk rekkefølge.", pseudo: () => DAG_CODE, simRef: () => SimDag },
     { n: "RELAX", l: "10", d: "Sjekker én kant u → v, og oppdaterer d[v] og π[v] hvis det finnes en kortere vei. Alle algoritmene bruker den.", pseudo: () => RELAX_CODE, simRef: () => SimRelax },
+    { n: "INITIALIZE-SINGLE-SOURCE", l: "10", d: "Setter avstanden til startnoden til 0, og alle andre til ∞, før kantene relakseres.", pseudo: INIT_SS_CODE,
+      runtime: "$\\Theta(V)$.",
+      correctness: "Etter initialiseringen er $s.d = 0$ og alle andre $d = \\infty$, og ingen node har forgjenger. RELAX bygger videre på dette.",
+      props: ["Starter alle korteste-vei-algoritmene", "Pensum: CLRS 22.1"] },
     { n: "PRINT-PATH (sti fra π)", l: "10", d: "Skriver ut korteste vei fra s til v ved å følge forgjengerne π bakover, og snu rekkefølgen.", pseudo: () => PATH_CODE, simRef: () => SimPathRebuild }
   ] },
   { cat: "Korteste vei mellom alle par", items: [
@@ -333,7 +338,7 @@ export const ALG_BANK = [
   ] },
   { cat: "Maksimal flyt", items: [
     { n: "Ford-Fulkerson-Method og Ford-Fulkerson", l: "12", d: "Finner maksimal flyt ved å øke flyten langs forøkende stier i restnettet. Stiene kan velges fritt.", pseudo: () => FF_A_CODE, simRef: () => SimFFBad },
-    { n: "Edmonds-Karp", l: "12", d: "Ford-Fulkerson der forøkende stier velges med BFS, altså færrest kanter.", pseudo: () => EK_CODE, simRef: () => SimEKA },
+    { n: "Edmonds-Karp", l: "12", d: "Ford-Fulkerson der forøkende stier velges med BFS, altså færrest kanter.", },
     { n: "Restnett og forøkende sti", l: "12", d: "Flytnett og restnett side om side. Bakoverkanter opphever flyt.", pseudo: () => FF_A_CODE, simRef: () => SimResidual },
     { n: "Minimalt snitt (maks-flyt/min-snitt)", l: "12", d: "Snittet med minst kapasitet. Nodene som kan nås fra s i restnettet, gir snittet.", pseudo: () => FF_A_CODE, simRef: () => SimMinCut },
     { n: "Bipartitt matching med maks-flyt", l: "12", d: "Gjør en bipartitt graf om til et flytnett med kapasitet 1. Antall par er maks-flyten.", pseudo: () => FF_A_CODE, simRef: () => SimBipMatch }
@@ -361,7 +366,7 @@ export const ALG_BANK = [
       runtime: "$\\Theta(n)$ når aktivitetene er sortert etter sluttid. Hver aktivitet besøkes én gang.",
       correctness: "Samme argument som for den grådige versjonen: den tidligst sluttende aktiviteten som er forenlig med de valgte, kan byttes inn i en optimal løsning.",
       props: ["Rekursiv versjon av Greedy-Activity-Selector", "Forutsetter sortering etter sluttid", "Pensum: CLRS 15.1 og lysark 90–99"] },
-    { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7", d: "Tar gjenstander etter kilopris, og en brøkdel av den siste, slik at sekken fylles best mulig.", sim: SimFraksjonell, pseudo: FK_CODE,
+    { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7", d: "Tar gjenstander etter kilopris, og en brøkdel av den siste, slik at sekken fylles best mulig.", 
       runtime: "Θ(n lg n) for sorteringen, og Θ(n) for å fylle sekken.",
       correctness: "Den beste verdien per kilo kan byttes inn: en mindre verdifull kilo kan erstattes med en mer verdifull, uten å endre vekten.",
       props: ["Grådig etter kilopris", "Brøkdeler er lov", "Ikke optimal for 0-1"] },
@@ -391,6 +396,22 @@ export const ALG_BANK = [
       runtime: "Polynomisk: vi legger til én node og høyst $|V|$ kanter.",
       correctness: "G har en hamiltonsykel hvis og bare hvis $G'$ har en lang sti fra $u$ til $u'$ med $|G.V| - 1$ kanter. Dermed er HAM-CYCLE $\\leq_P$ LONG-PATH.",
       props: ["Reduksjon fra HAM-CYCLE", "Retning: HAM-CYCLE først, LONG-PATH etterpå", "HAS-LONG-PATH er en svart boks i lysarkene"] },
+    { n: "Søk vha. beslutning: FIND-PATH med k", l: "13", d: "Finn en sti med høyst $k$ kanter, ved å bruke en sti som er kortest (lysark 173).", pseudo: FIND_K_CODE,
+      runtime: "Avhenger av hvordan den korteste stien finnes. Beslutningen gjøres i tillegg.",
+      correctness: "Stien returneres hvis den er kort nok. Ellers returneres NIL, altså er svaret nei.",
+      props: ["Søkeproblem som bygger på en beslutning", "Pensum: appendiks B.2 og lysark 173"] },
+    { n: "Søk vha. beslutning: FIND-SHORTEST-PATH", l: "13", d: "Prøver $k = 0, 1, \\ldots, |V| - 1$ til det finnes en sti med høyst $k$ kanter (lysark 174).", pseudo: FIND_SP_CODE,
+      runtime: "$|V|$ kall til beslutningsproblemet, og polynomisk mange av dem er nok.",
+      correctness: "Den første $k$ der en sti finnes, er den korteste stiens lengde.",
+      props: ["Bygger løsningen steg for steg", "Pensum: appendiks B.2 og lysark 174"] },
+    { n: "Søk vha. beslutning: FIND-SHORTEST-WEIGHTED-PATH", l: "13", d: "Binærsøk i verdiområdet for å finne den korteste veien med vekter (lysark 176).", pseudo: FIND_SW_CODE,
+      runtime: "$\\lg w(p)$ kall til beslutningsproblemet, der $w(p)$ er vekten på startstien.",
+      correctness: "Intervallet $[lo, hi]$ inneholder den korteste vekten. Hvert kall halverer det.",
+      props: ["Binærsøk over verdier", "Pensum: appendiks B.2 og lysark 176"] },
+    { n: "Søk vha. beslutning: FIND-PATH rekursivt", l: "13", d: "Bygger stien én node om gangen: velg en nabo som fortsatt kan nå $t$, og løs resten rekursivt (lysark 178).", pseudo: FIND_REC_CODE,
+      runtime: "Avhenger av beslutningsproblemet. Hver nabo til hvert steg sjekkes.",
+      correctness: "Hvert valg sjekkes med beslutningsproblemet, så stien som bygges kan alltid fullføres.",
+      props: ["Viser at søk og beslutning er like vanskelig for NPC", "Pensum: appendiks B.2 og lysark 178"] },
     { n: "CLIQUE (klikk)", l: "14", d: "Avgjør om grafen har en klikk med k noder: noder der alle parene er kanter.",
       runtime: "Ingen kjent polynomisk algoritme. Å sjekke et gitt sertifikat tar $\\binom{k}{2}$ kantoppslag.",
       correctness: "3-CNF-SAT ≤ CLIQUE: én node per literal, ingen kant innen et ledd eller mellom motsatte literaler, og k = antall ledd. Se forelesning 14.",
@@ -429,7 +450,7 @@ export const ALG_META = {
   "Binærsøk (Bisect)": { lvl: "detalj", kw: ["Bisect"], why: "Må kunne Bisect og Bisect′ (C3), og kjøretiden Θ(lg n) fra rekurrensen T(n) = T(n/2) + Θ(1)." },
   "Randomized-Select og Select": { lvl: "detalj", kw: ["Randomized-Select", "Select"], why: "Må kunne Randomized-Select og forventet lineær tid (D6). Select skal du bare kjenne til: at den finner de k minste i O(n) (D7)." },
   "Iterative-Tree-Search": { lvl: "detalj", kw: ["Tree-Search", "Iterative-Tree-Search"], why: "Må kunne søke i et binært søketre, og forklare at kjøretiden er O(h) (E4, E5)." },
-  "Tree-Minimum og Tree-Successor": { lvl: "detalj", kw: ["Tree-Minimum", "Tree-Successor"], why: "Må kunne finne minste nøkkel og neste nøkkel i et binært søketre (E4)." },
+  "Tree-Minimum, Tree-Maximum og Tree-Successor": { lvl: "detalj", kw: ["Tree-Minimum", "Tree-Successor"], why: "Må kunne finne minste nøkkel og neste nøkkel i et binært søketre (E4)." },
   "Tree-Insert": { lvl: "detalj", kw: ["Tree-Insert"], why: "Må kunne sette inn i et binært søketre med kjøretid O(h) (E4)." },
   "Tree-Delete og Transplant": { lvl: "kjenne", kw: ["Tree-Delete", "TREE-DELETE", "Transplant", "TRANSPLANT"], why: "Pensum i kapittel 12 (binære søketrær). Lysarket i forelesning 5 sier at du bare skal kjenne til Tree-Delete og Transplant. Du må vite at sletting tar O(h), og hva de to prosedyrene gjør. Du trenger ikke kunne alle fire tilfellene utenat. Derfor finnes det ingen simulering her." },
   "Tabell og matrise: adressering": { lvl: "stotte", kw: [], why: "Støttestoff. Forklarer adressering i tabeller, som brukes i Heapsort og dynamisk programmering (B1)." },
