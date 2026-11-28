@@ -589,9 +589,9 @@ export const LECTURE3 = {
             <h3>2. Slik setter du opp rekurrensen fra koden</h3>
             <div className="small">{rt("Se på én kjøring av algoritmen, og svar på tre spørsmål. Svarene går rett inn i formelen.")}</div>
             <ol className="plain">
-              <li>{rt("Hvor mange rekursive kall gjøres? Det er " + Ta("a") + ".")}</li>
+              <li>{rt("Hvor mange rekursive kall gjøres? Det er $" + Ta("a") + "$.")}</li>
               <li>{rt("Hvor store er kallene? Hvert kall har størrelse " + "$\\frac{n}{" + Tb("b") + "}$" + ", eller $n - 1$ hvis algoritmen bare tar ett element bort.")}</li>
-              <li>{rt("Hva koster arbeidet utenfor kallene? Det er " + Tf("f(n)") + ". Konstant arbeid skriver vi som $\\Theta(1)$.")}</li>
+              <li>{rt("Hva koster arbeidet utenfor kallene? Det er $" + Tf("f(n)") + "$. Konstant arbeid skriver vi som $\\Theta(1)$.")}</li>
             </ol>
             <table className="tab">
               <thead><tr><th>Algoritme</th><th>Kall</th><th>Størrelse</th><th>Arbeid utenfor kallene</th><th>Rekurrens</th></tr></thead>
@@ -664,7 +664,7 @@ export const LECTURE3 = {
               {rt("$T(n) = T(\\frac{n}{2}) + 1$ med gjetning $\\lg n + 1$: $T(\\frac{n}{2}) = \\lg n - 1 + 1 = \\lg n$, så $T(n) = \\lg n + 1$. Grunntilfellet: $T(1) = 1$.")}<br />
               {rt("$T(n) = T(n - 1) + n$ med gjetning $\\frac{n(n+1)}{2}$: $T(n) = \\frac{(n-1)n}{2} + n = \\frac{n^2 + n}{2}$. Grunntilfellet: $T(1) = 1$.")}
             </div>
-            <div className="warn"><b>Felle:</b> {rt("Vær forsiktig med $\\Theta$ og $O$ i induksjonssteget. Hvis du bare skriver $T(n-1) = \\Theta(1)$, og så regner $\\Theta(1) + 1 = \\Theta(1)$, har du ikke vist noe. Bruk en konkret formel, og sjekk grunntilfellet.")}</div>
+            <div className="warn"><b>Fallgruve:</b>{rt("Vær forsiktig med $\\Theta$ og $O$ i induksjonssteget. Hvis du bare skriver $T(n-1) = \\Theta(1)$, og så regner $\\Theta(1) + 1 = \\Theta(1)$, har du ikke vist noe. Bruk en konkret formel, og sjekk grunntilfellet.")}</div>
 
             <h3>5. Iterasjon: sett inn igjen og igjen</h3>
             <div className="small">{rt("Iterasjon er å sette rekurrensen inn i seg selv, til argumentet er lik grunntilfellet. Det er samme metode som å regne ut noen få trinn for hånd, men generelt.")}</div>
