@@ -49,7 +49,7 @@ export function useSteps(total) {
 }
 
 // Tegneflate: elementer (absolutt posisjonert, i px), piler, klammer og rader.
-export function AlgoBoard({ h, items, arrows, brackets, rows, rings }) {
+export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW }) {
   const ref = React.useRef(null);
   const [W, setW] = React.useState(600);
   React.useEffect(() => {
@@ -65,7 +65,7 @@ export function AlgoBoard({ h, items, arrows, brackets, rows, rings }) {
   const X = p => (7 + p * 0.86) * W / 100;   // margen i hver side, så ytterste elementer ikke klippes   // 4 % margen i hver side, så ytterste elementer ikke klippes
   return (
     <div style={{ width: "100%", overflowX: "auto" }}>
-    <div ref={ref} style={{ position: "relative", width: "100%", minWidth: 560, height: h, borderRadius: 14, border: "1px solid var(--line)", background: "var(--surface)", overflow: "auto", marginBottom: 10 }}>
+    <div ref={ref} style={{ position: "relative", width: "100%", minWidth: minW ?? 560, height: h, borderRadius: 14, border: "1px solid var(--line)", background: "var(--surface)", overflow: "auto", marginBottom: 10 }}>
       <svg width={W} height={h} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none" }}>
         <defs>
           {Object.values(CL).map(c => (

@@ -109,7 +109,7 @@ export function StartTable({ caption, colLabels, rowLabels, cells }) {
 // Algoritmebanken viser bare kode, simulering og kjøretid. Forklaringstekst skjules der.
 export const SimBare = React.createContext(false);
 
-export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit }) {
+export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit, varsOpen, varsPlain, codeMaxH }) {
   // Én visning: alle stegene, med den aktive kodelinjen markert.
   const bare = React.useContext(SimBare);
   const measRef = React.useRef(null);
@@ -178,10 +178,10 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
           </div>
         </div>
         <div style={{ flex: fit ? "2 1 0" : "2 1 260px", minWidth: 0, ...(fit ? { overflowY: "auto", minHeight: 0 } : {}) }}>
-          {codeLines && <CodePanel lines={codeLines} active={active} next={st.nxt} />}
+          {codeLines && <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={codeMaxH} />}
           {!fit && !bare && (st.lexp || ln) && <div style={{ margin: "6px 0", padding: "4px 8px", borderLeft: "4px solid var(--amber)", background: "var(--amber-soft)", fontSize: 13 }}><b>Linje {ln ? ln.ln : active[0]}:</b> {rt(st.lexp || ln.m)}</div>}
-          <Vars items={st.vars || []} />
-          {!bare && varNotes && (fit ? <details style={{ marginTop: 4 }}><summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 13 }}>Variabler</summary><div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div></details> : <div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div>)}
+          <Vars items={st.vars || []} plain={varsPlain} />
+          {!bare && varNotes && (fit ? <details open={varsOpen} style={{ marginTop: 4 }}><summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 13 }}>Variabler</summary><div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div></details> : <div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div>)}
           {st.counters && (
             <div className="counters" style={{ marginTop: 4, fontSize: 13 }}>
               {st.counters.map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b style={{ color: c[2] || "var(--fg)" }}>{c[1]}</b></span>)}

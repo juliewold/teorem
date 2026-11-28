@@ -247,15 +247,20 @@ export function Pseudo({ lines, active, title }) {
 }
 
 // items: [[navn, verdi, klasse]] der klasse er v-j, v-i, v-key, v-m, v-k eller v-n
-export function Vars({ items }) {
+export function Vars({ items, plain }) {
+  // plain: verdien vises som farget tekst i variabelens farge, uten boks (brukes der det er bestilt).
   return (
     <div className="vars">
-      {items.map((it, k) => (
-        <div className="var-item" key={k}>
-          <span className={"var-name " + (VAR_CLS[it[0]] || it[2] || "")}>{it[0]}</span>
-          <VB role={it[3] || VB_ROLE_BY_CLS[VAR_CLS[it[0]] || it[2]] || "plain"}>{it[1] === null || it[1] === undefined ? "–" : String(it[1])}</VB>
-        </div>
-      ))}
+      {items.map((it, k) => {
+        const cls = VAR_CLS[it[0]] || it[2] || "";
+        const val = it[1] === null || it[1] === undefined ? "–" : String(it[1]);
+        return (
+          <div className="var-item" key={k}>
+            <span className={"var-name " + cls}>{it[0]}</span>
+            {plain ? <span className={"var-name " + cls} style={{ fontVariantNumeric: "tabular-nums" }}>{val}</span> : <VB role={it[3] || VB_ROLE_BY_CLS[cls] || "plain"}>{val}</VB>}
+          </div>
+        );
+      })}
     </div>
   );
 }
