@@ -417,6 +417,18 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
 - **Layout.** Variablene står ved siden av hverandre. Pseudokoden har fast maks høyde, så forklaringen er synlig samtidig.
 - Alle 62 steg er lest i nettleseren uten rå markup. Figuren er kontrollert på desktop og mobil (375 px). Ingen sideoverløp.
 
+**Runde 9, 2026-11-28 (Merge-Sort, sentrert og tydeligere farger):** Kun Merge-Sort er endret.
+- **Sentrert tre.** Elementene har faste kolonner over hele bredden. A står øverst, halvdelene under sine kolonner, og det flettede resultatet nederst.
+  Radene er fortsatt en vertikal utvikling, og tidligere rader blir stående.
+- **L og R under delarrayene.** L og R ligger under kolonnene de kommer fra, og er merket med tydelige L- og R-bokstaver i variabelfargene.
+  L- og R-kopiene for samme fletting ligger i samme rad. Vaktposten ∞ står rett etter siste element.
+- **Farger.** Inaktive elementer har svart ramme, svart tall og nøytral bakgrunn. Aktivt L[i] har blå ramme og lys blå bakgrunn.
+  Aktivt R[j] har oransje ramme og lys oransje bakgrunn. i og j er stiplede rammer i sine farger. k er lilla stiplet ramme rundt målplassen.
+  Kopien har kildeelementets farge (cyan for L, rød for R) under kopieringen. Ferdig sorterte grupper har grønn grupperamme og svarte bokser.
+- **Forklaringen** bruker samme farger som figuren. Elementboksene i den gule boksen er kopier av figurens bokser.
+- **Kallet** står i forklaringen (for eksempel «Kall 2 · L og R: kopier av halvdelene»), ikke som overskrift i figuren.
+- Alle 62 steg er lest i nettleseren uten rå markup. Figuren er kontrollert visuelt på steg 1, 13, 45, 47 og 62.
+
 **Ikke gjennomført i denne runden:**
 - Visuell kontroll på mobil (375 px), nettbrett (768 px) og desktop (1280 px) for alle temasidene.
 - Visuell kontroll av DCSkjema, Induksjon, QsRuntimeFig, rekurrenssidene (tema 2), masterteoremet (tema 6) og eksamensrepetisjonen (tema 8).
