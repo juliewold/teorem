@@ -31,7 +31,7 @@ Konsekvens: før en forelesning sendes til godkjenning, er den faglig kontroller
 | 3 Splitt og hersk | Godkjent 2026-11-28. Restpunkter under. |
 | 4 Rangering i lineær tid | Godkjent 2026-11-28. Restpunkter under. |
 | 5 Heapsort og trær | Godkjent av Julie 2026-11-28. Restpunkter under. |
-| 6 Dynamisk programmering | Under kvalitetssikring, ikke godkjent. Se «Status: forelesning 6, runde 2026-11-28». |
+| 6 Dynamisk programmering | Klar for godkjenning 2026-11-28, venter på Julie. Se «Status: forelesning 6, runde 5». Restpunkter etter forelesning 14 står der. |
 | 7–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
@@ -806,6 +806,45 @@ Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_k
   På 375 px scroller figuren horisontalt inne i boksen. Dokumentet har ingen horisontal sidescrolling. Figuren er ikke bygget om, fordi den er delt med andre forelesninger.
 - Konsollen viste ved første innlasting React-advarsler om dupliserte nøkler. De kommer ikke når man bytter mellom sidene. Kilden er ikke funnet.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
+
+## Status: forelesning 6, runde 5 (2026-11-28, klar for godkjenning)
+
+Julie har gitt disse retningslinjene for avslutningen. Den gule boksen blir under illustrasjonen. Det er tillatt, fordi plasseringen skal tilpasses hver algoritme. Den godkjente Merge-Sort har også boksen under illustrasjonen. Simuleringene er ikke bygd om.
+
+**Faglig og pedagogisk gjennomgang av temasidene 1–8.** Lest i sin helhet, ikke bare pseudokode, kjøretider og beregninger.
+
+*Rettet i denne runden:*
+- *Sidehenvisninger til lysarkene.* Tidligere henvisninger var feil: «348–351», «356–364» og «618–625» finnes ikke som lysarknummer. Lysarkene er nummerert med det trykte tallet nederst på siden. De riktige er:
+  - DYNAMIC-PROGRAMMING (top-down): lysark 349–351
+  - BOTTOM-UP(X): lysark 356–360
+  - Rekursiv KNAPSACK: lysark 619–625
+  - FUNC′: lysark 344–347
+  - Bottom-Up-Cut-Rod: lysark 298–302. Cut-Rod: lysark 54–57.
+  - LCS-LENGTH: lysark 425–437. PRINT-LCS: lysark 548–553.
+  - KNAPSACK′: lysark 636–643. Snubletråd: lysark 30–31 (riktig).
+  Kommentarer i simuleringene er rettet tilsvarende.
+- *Begreper før bruk:* rekurrens, grunntilfelle og memoisering er forklart i tema 1, før de brukes. Tabulering er forklart i tema 2. NP-hardt er forklart i tema 5, med henvisning til forelesning 13.
+- *Formuleringer:* «Splitt og hersk er en generalisering av …» er erstattet med en presis forklaring av forskjellen mellom delproblemer som overlapper og delproblemer som ikke gjør det. Setningen om grunntilfeller i delinstansgrafen er klarere. «Hvis ikke …» i ryggsekken er presisert til kapasiteten `W` som er igjen.
+- *Fremgangsmåten:* tema 2 og tema 8 bruker nå samme fem trinn. Tidligere var det to ulike oppskrifter.
+- *Stavkapping:* lysarkene og CLRS 14.1 er skilt tydelig. Det står at `s[j]` ikke er på lysarkene.
+- *LCS-utskrift:* teksten sa at tegnene var «grønne». Det stemmer ikke. Tegnene vises under «Skrevet ut», og teksten er rettet i temasiden og i simuleringen.
+- *Øvingsteksten (tema 7):* motsigelsen om oppgave 9 og 22 er fjernet. Det står nå bare at oppgavene 9, 20–22 og 24 ikke er tatt med, fordi de krever utledning eller er frempek.
+
+*Kontrollert uten endring:*
+- F1–F9 er dekket i temasidene: F1 og F6 i tema 1, F2 i tema 1–2, F3 i tema 2, F4 i tema 2–5, F5 i tema 3–5, F7 i tema 1–2, F8 i tema 3–4 og F9 i tema 5. Z1–Z10 er dekket som i tabellen under runde 3.
+- Kjøretidene: Θ(n²) for bottom-up stavkapping, Θ(mn) for LCS, Θ(nW) for ryggsekk (pseudopolynomisk, NP-hardt). Utledningene er riktige.
+- Algoritmebanken (DP-oppføringene): kjøretider, begreper og simuleringer er de samme som temasidene. Forklaringene samsvarer.
+- Eksamensrepetisjonen (tema 8): begrepene, tabellen over kjøretider, fremgangsmåtene og huskereglene er faglig riktige. Eksamensoppgavene er ikke gjennomgått.
+
+**Avsluttende kontroll av simuleringene etter rettelsene.** Teksten i de endrede stegene er kontrollert på skjerm. Memo (steg 14), ryggsekk (steg 37 med ny setning) og stavkapping-utskrift (steg 1 med ny tekst) er sjekket på skjermbilde. LCS-utskriftens intro er kontrollert i sidens tekst, ikke på skjermbilde. Variabelpanelene har forklaring i de simuleringene som er sjekket. Hele simuleringen er synlig samtidig på desktop. Ingen steg er endret i logikk etter forrige skjermbildekontroll.
+
+**Restpunkter til sluttkontrollen etter forelesning 14 (ikke til godkjenning nå):**
+1. Øving 6 og eksamensoppgavene: ikke gjennomgått, jf. instruksen. Oppgave 9, 20–22 og 24 er ikke avklart.
+2. Tema 6 (andre DP-problemer) bygger på eksamensoppgaver. Rekurrensene er ikke kontrollert mot løsningsforslag.
+3. Mobil og nettbrett, steg for steg.
+4. Lysarkenes Cut-Rod-kode (lysark 54–57) og KNAPSACK′ (lysark 636–643) er kontrollert i denne runden mot skjermdumpen, ikke bildekontrollert på nytt.
+
+**Konsoll:** i nettleseren ble det vist en eldre feil i `forelesning-03/lec3-sim.tsx` («MS_A before initialization»). Filen er ikke endret i denne økten. Feilen kommer fra den andre utviklingsserveren i mappen, og den påvirker ikke forelesning 6.
 
 ## Status: forelesning 6, runde 4 (2026-11-28, godkjenning trukket tilbake)
 
