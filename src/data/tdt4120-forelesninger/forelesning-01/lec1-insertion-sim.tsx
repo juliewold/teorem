@@ -54,23 +54,25 @@ export function insertionSim(A0) {
       const gt = jPos > 0 && ac > key;
       let txt;
       if (jPos === 0) txt = `Det finnes ingen plass til venstre. {{key:${key}}} settes inn først i tabellen.`;
-      else if (gt) txt = `{{A:${ac}}} er større enn {{key:${key}}}, så {{A:${ac}}} må flyttes ett hakk til høyre.`;
-      else txt = `{{A:${ac}}} er ikke større enn {{key:${key}}}. Riktig plass for {{key:${key}}} er funnet.`;
+      else if (gt) txt = `{{Aact:${ac}}} er større enn {{key:${key}}}, så {{Aact:${ac}}} må flyttes ett hakk til høyre.`;
+      else txt = `{{Aact:${ac}}} er ikke større enn {{key:${key}}}. Riktig plass for {{key:${key}}} er funnet.`;
       push({
         line: "4",
         cond: gt ? "Ja" : "Nei",
-        eq: jPos > 0 ? `[[orange:j]] > 0 og A[{{j:${jPos}}}] = {{A:${ac}}} > {{key:${key}}}?` : `[[orange:j]] > 0? Nei, [[orange:j]] er {{j:0}}`,
+        actPos: jPos > 0 ? jPos : null,
+        eq: jPos > 0 ? `[[orange:j]] > 0 og A[{{j:${jPos}}}] = {{Aact:${ac}}} > {{key:${key}}}?` : `[[orange:j]] > 0? Nei, [[orange:j]] er {{j:0}}`,
         txt,
         nxt: gt ? [{ n: "5", c: "ja", tag: "sant → flytt" }] : [{ n: "7", c: "nei", tag: jPos === 0 ? "stopp → sett key inn" : "usant → sett key inn" }]
       });
       if (!gt) break;
 
       c[jPos] = ac; c[jPos - 1] = null; mov++;
-      addRow(`[[blue:i]] = [[blue:${i}]]: [[sq:${ac}]] flyttes ett hakk til høyre`, { arrow: { from: jPos, to: jPos + 1 } });
+      addRow(`[[blue:i]] = [[blue:${i}]]: [[sqo:${ac}]] flyttes ett hakk til høyre`, { arrow: { from: jPos, to: jPos + 1 } });
       push({
         line: "5",
-        eq: `A[{{j:${jPos}}} + 1] = A[{{j:${jPos}}}] = {{A:${ac}}}`,
-        txt: `Flytt {{A:${ac}}} fra plass {{j:${jPos}}} til plass ${jPos + 1}. Plass {{j:${jPos}}} er nå tom.`
+        actPos: jPos + 1,
+        eq: `A[{{j:${jPos}}} + 1] = A[{{j:${jPos}}}] = {{Aact:${ac}}}`,
+        txt: `Flytt {{Aact:${ac}}} fra plass {{j:${jPos}}} til plass ${jPos + 1}. Plass {{j:${jPos}}} er nå tom.`
       });
 
       jPos--;
@@ -115,14 +117,15 @@ function toRich(s) {
     .replace(/\{\{i:([^}]+)\}\}/g, "[[blue:$1]]")
     .replace(/\{\{j:([^}]+)\}\}/g, "[[orange:$1]]")
     .replace(/\{\{key:([^}]+)\}\}/g, "[[sqkey:$1]]")
+    .replace(/\{\{Aact:([^}]+)\}\}/g, "[[sqo:$1]]")
     .replace(/\{\{A:([^}]+)\}\}/g, "[[sq:$1]]")
     .replace(/(^|[^\w\]])A\[/g, "$1[[teal:A]][");
 }
 export function rich(s) {
-  const parts = toRich(s).split(/(\[\[(?:sqkey|sq):[^\]]+\]\])/);
+  const parts = toRich(s).split(/(\[\[(?:sqkey|sqo|sq):[^\]]+\]\])/);
   return parts.map((p, i) => {
-    const m = p.match(/^\[\[(sqkey|sq):([^\]]+)\]\]$/);
-    if (m) return <span key={i} className={"sqel" + (m[1] === "sqkey" ? " sqkey" : "")}>{m[2]}</span>;
+    const m = p.match(/^\[\[(sqkey|sqo|sq):([^\]]+)\]\]$/);
+    if (m) return <span key={i} className={"sqel" + (m[1] === "sqkey" ? " sqkey" : m[1] === "sqo" ? " sqo" : "")}>{m[2]}</span>;
     return <React.Fragment key={i}>{rt(p)}</React.Fragment>;
   });
 }
@@ -188,13 +191,15 @@ export function InsFigur({ st, rows }) {
                   const isI = on && st.iPos === k + 1;
                   const isJ = on && st.jPos !== null && st.jPos === k + 1;
                   const isKeyCell = on && st.keyPos === k + 1;
+                  // Elementet algoritmen aktivt behandler (sammenligning og flytting) får farge. Resten er svart.
+                  const isAct = on && st.actPos === k + 1;
                   return (
                     <div key={k} style={{ position: "relative" }}>
                       {isI && <div style={frame("var(--v-i)")} />}
                       {isJ && <div style={frame("var(--v-j)")} />}
                       {v === null
                         ? <div style={box("var(--muted)", "transparent", true)}><span style={{ fontSize: 12, fontWeight: 700 }}>tom</span></div>
-                        : <div style={isKeyCell ? box("var(--v-key)", "var(--purple-soft)") : box("var(--fg)", "var(--surface)")}>{v}</div>}
+                        : <div style={isKeyCell ? box("var(--v-key)", "var(--purple-soft)") : isAct ? box("var(--v-j)", "var(--orange-soft)") : box("var(--fg)", "var(--surface)")}>{v}</div>}
                       {isI && <div style={tag("var(--v-i)")}>i</div>}
                       {isJ && <div style={tag("var(--v-j)")}>j</div>}
                     </div>
@@ -218,6 +223,7 @@ export function InsLegend() {
       {item(<i style={{ ...sw, border: "2px dashed var(--v-i)" }} />, "plass i peker på (i)")}
       {item(<i style={{ ...sw, border: "2px dashed var(--v-j)" }} />, "plass j peker på (j)")}
       {item(<i style={{ ...sw, border: "2px solid var(--fg)", background: "var(--surface)" }} />, "element (svart boks)")}
+      {item(<i style={{ ...sw, border: "2px solid var(--v-j)", background: "var(--orange-soft)" }} />, "aktivt element (oransje boks)")}
       {item(<i style={{ ...sw, border: "2px solid var(--v-key)", background: "var(--purple-soft)" }} />, "key (lilla boks)")}
       {item(<i style={{ ...sw, border: "3px solid var(--green)", borderRadius: 6 }} />, "sortert del (grønn ramme)")}
       {item(<i style={{ ...sw, border: "2px dashed var(--muted)", background: "transparent" }} />, "tom rute (tegning)")}
