@@ -906,7 +906,7 @@ export function listRun() {
   };
   snap({ line: null, banner: "En tom lenket liste", what: "head peker på NIL. Listen har ingen noder.", why: "NIL betyr 'ingenting'. Da er listen tom." });
   insert(7); insert(4); insert(9);
-  search(7);
+  search(4);
   del(4);
   return out;
 }
@@ -915,7 +915,7 @@ export function SimList() {
   return (
     <AlgoPlayer title="Dobbeltlenket liste: LIST-PREPEND, LIST-SEARCH og LIST-DELETE" steps={LI_STEPS} codeLines={LI_CODE} legend={[[CL.out, "Ny node"], [CL.cur, "x (søkepeker)"], [CL.ok, "Funnet"], [CL.bad, "Fjernes"], [CL.mov, "next →"], [CL2.ptr, "prev ←"]]}
       intro={"En dobbeltlenket liste har noder som peker både fremover (next) og bakover (prev). L.head peker på første node. NIL betyr at det ikke finnes noen node."}
-      start={<div className="small">Listen L er tom: L.head = NIL. Vi setter inn 7, 4 og 9 med LIST-PREPENDT (ny node først), søker etter 7, og sletter 4.</div>}
+      start={<div className="small">Listen L er tom: L.head = NIL. Vi setter inn 7, 4 og 9 med LIST-PREPEND (ny node først). Så søker vi etter 4 og sletter noden vi fant.</div>}
       why={"Lenkede lister viser hvordan pekere kobles om, og hvorfor sletting er O(1) når vi har en peker til noden. Den samme tankegangen gjelder trær og grafer senere."}
       varNotes={[["L.head", "den første noden i listen"], ["x", "noden vi ser på nå"], ["x.next / x.prev", "pekere til neste og forrige node"], ["NIL", "ingen node"]]}
       render={st => <AlgoBoard h={140} items={st.items} arrows={st.arrows} />} />
