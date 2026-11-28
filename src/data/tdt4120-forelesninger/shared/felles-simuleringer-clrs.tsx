@@ -110,7 +110,7 @@ export function StartTable({ caption, colLabels, rowLabels, cells }) {
 // Algoritmebanken viser bare kode, simulering og kjøretid. Forklaringstekst skjules der.
 export const SimBare = React.createContext(false);
 
-export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit, varsOpen, varsPlain, codeMaxH, wrap, bannerBelow, varsInFig, dense, varNotesCols, pseudoPal }) {
+export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit, varsOpen, varsPlain, codeMaxH, wrap, bannerBelow, varsInFig, dense, varNotesCols, pseudoPal, btnsRight }) {
   // Én visning: alle stegene, med den aktive kodelinjen markert.
   const bare = React.useContext(SimBare);
   const measRef = React.useRef(null);
@@ -160,6 +160,20 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
           )}
     </React.Fragment>
   );
+  const btnsEl = (
+            <div className="row" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
+              <button onClick={S.reset} style={{ minHeight: 34 }}>⏮ Start på nytt</button>
+              <button onClick={S.prev} disabled={cur === 0} style={{ minHeight: 34 }}>◀ Forrige steg</button>
+              <button onClick={() => S.setPlay(!S.play)} style={{ minHeight: 34 }}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+              <button onClick={S.next} disabled={cur >= list.length - 1} style={{ minHeight: 34 }}>Neste steg ▶</button>
+              <button onClick={S.end} style={{ minHeight: 34 }}>⏭ Siste steg</button>
+              <select value={S.speed} onChange={e => S.setSpeed(Number(e.target.value))} style={{ minHeight: 34 }} aria-label="Hastighet">
+                <option value={2200}>langsom</option>
+                <option value={1300}>middels</option>
+                <option value={700}>rask</option>
+              </select>
+            </div>
+  );
   return (
     <section data-sim="1" className={fit ? "algofit" : undefined} style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0", ...(fit ? { height: "calc(100vh - 110px)", minHeight: 540, display: "flex", flexDirection: "column", boxSizing: "border-box", overflow: "hidden", padding: 8 } : {}) }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
@@ -176,24 +190,14 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
           {!bannerBelow && bannerEl}          <div style={fit && !varsInFig ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column" } : fit ? { flexShrink: 0 } : { minHeight: minH }}>{render(st)}</div>
           {varsInFig && varsEl}
           {bannerBelow && bannerEl}
-          <div className="row" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
-            <button onClick={S.reset} style={{ minHeight: 34 }}>⏮ Start på nytt</button>
-            <button onClick={S.prev} disabled={cur === 0} style={{ minHeight: 34 }}>◀ Forrige steg</button>
-            <button onClick={() => S.setPlay(!S.play)} style={{ minHeight: 34 }}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
-            <button onClick={S.next} disabled={cur >= list.length - 1} style={{ minHeight: 34 }}>Neste steg ▶</button>
-            <button onClick={S.end} style={{ minHeight: 34 }}>⏭ Siste steg</button>
-            <select value={S.speed} onChange={e => S.setSpeed(Number(e.target.value))} style={{ minHeight: 34 }} aria-label="Hastighet">
-              <option value={2200}>langsom</option>
-              <option value={1300}>middels</option>
-              <option value={700}>rask</option>
-            </select>
-          </div>
+          {!btnsRight && btnsEl}
           {/* Skjult måling av alle steg, så kontrollene under ikke hopper når høyden endrer seg. */}
           <div ref={measRef} aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: 0, height: 0, overflow: "hidden", visibility: "hidden", pointerEvents: "none" }}>
             {steps.map((s, i) => <div key={i}>{render(s)}</div>)}
           </div>
         </div>
         <div style={{ flex: fit ? "2 1 0" : "2 1 260px", minWidth: 0, ...(fit ? { overflowY: "auto", minHeight: 0 } : {}) }}>
+          {btnsRight && btnsEl}
           {codeLines && <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={codeMaxH} wrap={wrap} dense={dense} pal={pseudoPal} />}
           {!fit && !bare && (st.lexp || ln) && <div style={{ margin: "6px 0", padding: "4px 8px", borderLeft: "4px solid var(--amber)", background: "var(--amber-soft)", fontSize: 13 }}><b>Linje {ln ? ln.ln : active[0]}:</b> {rt(st.lexp || ln.m)}</div>}
           {!varsInFig && varsEl}
