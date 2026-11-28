@@ -105,6 +105,12 @@ Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur,
 - Søkeresultater er ikke nok. Relevante visualiseringer og undervisningsressurser åpnes og studeres i nettleseren. Kildene skrives i kvalitetsdokumentet med hva som ble studert og hva som ble tatt med.
 - De godkjente referansesimuleringene (Insertion-Sort og Merge-Sort) er første valg som mal for layout og fargekoding.
 
+**Studerte kilder for forelesning 3 (2026-11-28, åpnet i nettleseren):**
+- *VisuAlgo, Merge Sort* (visualgo.net/en/sorting): søylene har samme farge gjennom hele flyttingen, så samme element kan følges. Pseudokoden står alltid synlig, med gjeldende linje markert. Det finnes en «Show depth»-knapp for rekursjonsdybde. VisuAlgo viser den nedenfra-og-opp-versjonen, ikke rekursjonstreet.
+- *USFCA Galles, Binary and Linear Search* (`Search.html`): low, mid og high har hver sin farge (blå, grønn, oransje) som stemmer med sirkler under elementene i arrayet. Den aktive linjen i pseudokoden er markert. Det er en tydelig trinnvis form med én markør per peker.
+- *USFCA Galles, Comparison Sorting, Quick Sort* (`ComparisonSort.html`): pivotverdien vises som en horisontal linje over søylene, og de indeksene som brukes markeres under søylene.
+- *Algorithm Visualizer, Merge Sort* (algorithm-visualizer.org): koden står ved siden av en tabell over arrayet, med én rad per sammenslåingsrunde (nedenfra-og-opp). Det samsvarer med vertikal utvikling i Insertion-Sort-referansen. Kodeforklaringen er for detaljert for nybegynnere, så den brukes ikke som mal for layout.
+
 ## Eksamen og øving
 
 - Kort i `eksamen/` har `lecture: N`. Kontroller hvert kort mot løsningsforslaget (`losn.no.pdf` eller `lf-NN.pdf`).
@@ -498,6 +504,21 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
 
 **Ikke gjennomført i denne runden:**
 - Mobil (375 px) og nettbrett (768 px) for Merge-Sort i det nye layoutet.
+
+**Runde 13, 2026-11-28 (forelesning 3: referanser, binærsøk, quicksort, responsiv kontroll):**
+- **Referanser:** Insertion-Sort og Merge-Sort er godkjent og er lagt inn som referanser i de visuelle prinsippene. Regel 27–31 er nye.
+- **Etablerte visualiseringer studert i nettleseren:** VisuAlgo (Merge Sort), USFCA Galles (Binary and Linear Search, og Quick Sort i Comparison Sorting) og Algorithm Visualizer (Merge Sort). Det som ble tatt med, står under «Studerte kilder».
+- **Binærsøk:** én rad per runde, slik at de forkastede halvdelene blir synlige. Forklaringsboksen ligger under figuren, alle variabler har forklaring, og midtindeksen har mellomsteget ⌊8/2⌋ = 4. Alle 14 steg er kontrollert med skjermbilder som viser stegnummeret. Figuren skaleres ned på smale skjermer (0,83 på 375 px). Ved 1280 × 900 er skaleringen 1.
+- **Quicksort (83 steg) og Randomized-Quicksort (124 steg):** forklaringsboksen ligger under figuren. Hele pseudokoden vises uten intern scrolling, og variabelpanelet forklarer p, r, q, x, i og j. Figuren reserverer høyden og bredden til det endelige treet og den sorterte raden, så treet kan vokse uten at resten flytter seg. Alle steg er kontrollert med skjermbilder. Noen steg ble tatt om fordi skjermbildet var forsinket.
+- **Rekurrenser (tema 2):** rå markup som `\textcolor` vises ikke lenger som tekst (tre steder manglet `$`). «Felle» er endret til «Fallgruve». Rekursjonstrærne er bokser per nivå med kostnad, som før.
+- **Masterteoremet (tema 6):** tekst, tabeller og figurer er kontrollert i nettleseren, uten rå markup. Eksempel A er åpnet og kontrollert.
+- **Tema 1, 7 og 8 og algoritmebankens tekst:** søket etter rå markup gir ingen treff. Disse er ikke gått gjennom steg for steg, siden de ikke har simuleringer.
+- **Responsivt:** 375 px og 768 px gir ingen sideoverløp på tema 3, 4 og 5, og heller ikke på algoritmebank-sidene for Merge-Sort, Binærsøk, Quicksort og Randomized-Quicksort. Binærsøk hadde overløp på 375 px, og det er rettet med skalering. Hintet «Sveip sideveis» er fjernet, fordi treet nå skaleres til bredden.
+- **Ikke gjort / åpent:**
+  - Merge-Sort på 375 px: figuren reserverer høyde for alle nivåene, så det er en del tom plass over den gule boksen i de første stegene. Desktopvisningen er uendret.
+  - Quicksort-treet på 375 px skaleres ned til ca. 0,45, og teksten i treet blir liten.
+  - Tema 1, 7 og 8 og øvingskortene er ikke gått gjennom steg for steg, og algoritmebankens tekst er ikke lest på nytt.
+  - Algorithm Visualizer er studert, men er ikke brukt som mal for layout.
 
 ## Status: forelesning 4 (rangering i lineær tid)
 
