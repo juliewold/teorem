@@ -28,15 +28,17 @@ export const MST_LEG_PRIM = [["var(--surface)", "Hvit: ikke nådd (nøkkel ∞)"
 
 // ---------- MST-Kruskal ----------
 export const KR_CODE = [
-  { hdr: true, t: "MST-KRUSKAL(G, w)" },
+  { hdr: true, t: "MST-Kruskal(G, w)" },
   { n: "1", ln: 1, t: "A = ∅", m: "[[teal:A]] er kantene i det minimale spenntreet. Vi starter med ingen kanter." },
-  { n: "2", ln: 2, t: "for each vertex v in G.V: MAKE-SET(v)", m: "Hver node er sin egen mengde av noder." },
-  { n: "3", ln: 3, t: "sort the edges of G.E by weight w", m: "Kantene sorteres fra letteste til tyngste." },
-  { n: "4", ln: 4, t: "for each edge (u, v) in that order", m: "Gå gjennom kantene i sortert rekkefølge." },
-  { n: "5", ln: 5, t: "  if FIND-SET(u) ≠ FIND-SET(v)", m: "Ligger [[blue:u]] og [[pink:v]] i ulike mengder? Da lager ikke kanten en sykel." },
-  { n: "6", ln: 6, t: "    A = A ∪ {(u, v)}", m: "Legg kanten til [[teal:A]]." },
-  { n: "7", ln: 7, t: "    UNION(u, v)", m: "Slå de to mengdene sammen, så [[blue:u]] og [[pink:v]] er i samme tre." },
-  { n: "8", ln: 8, t: "return A", m: "Når alle kantene er gått gjennom, er [[teal:A]] et minimalt spenntre." }
+  { n: "2", ln: 2, t: "for each vertex v ∈ G.V", m: "Hver node får sin egen mengde." },
+  { n: "3", ln: 3, t: "  Make-Set(v)", m: "Hver node er sin egen mengde av noder." },
+  { n: "4", ln: 4, t: "create list of edges in G.E", m: "Alle kantene samles i en liste." },
+  { n: "5", ln: 5, t: "sort edge list by w", m: "Kantene sorteres fra letteste til tyngste." },
+  { n: "6", ln: 6, t: "for each edge (u, v) in edge list", m: "Gå gjennom kantene i sortert rekkefølge." },
+  { n: "7", ln: 7, t: "  if Find-Set(u) ≠ Find-Set(v)", m: "Ligger [[blue:u]] og [[pink:v]] i ulike mengder? Da lager ikke kanten en sykel." },
+  { n: "8", ln: 8, t: "    A = A ∪ {(u, v)}", m: "Legg kanten til [[teal:A]]." },
+  { n: "9", ln: 9, t: "    Union(u, v)", m: "Slå de to mengdene sammen, så [[blue:u]] og [[pink:v]] er i samme tre." },
+  { n: "10", ln: 10, t: "return A", m: "Når alle kantene er gått gjennom, er [[teal:A]] et minimalt spenntre." }
 ];
 
 export function kruskalRun() {
@@ -61,25 +63,25 @@ export function kruskalRun() {
   };
   snap({ line: "1", banner: "A er en tom mengde. Vi starter uten kanter i treet.", what: "[[teal:A]] vokser med én kant om gangen. Til slutt har den $|V| - 1 = 8$ kanter.", why: "Kantene som ikke er i [[teal:A]], er enten hoppet over eller ikke sjekket ennå.", vars: [["A", "∅", "v-A"]] });
   made = true;
-  snap({ line: "2", banner: "MAKE-SET: hver node er sin egen mengde", what: "Hver node står alene i sin mengde. Merket under noden viser hvilken mengde den hører til.", why: "Når to noder er i samme mengde, er de koblet sammen i treet.", vars: [["A", "∅", "v-A"]] });
-  snap({ line: "3", banner: "Kantene er sortert etter vekt, den letteste først", what: "Kantlisten under figuren er den sorterte rekkefølgen. Vi går gjennom den fra topp til bunn.", why: "Når vi alltid tar den letteste kanten som ikke lager en sykel, får vi et minimalt tre.", vars: [["A", "∅", "v-A"]] });
+  snap({ line: ["2", "3"], banner: "MAKE-SET: hver node er sin egen mengde", what: "Hver node står alene i sin mengde. Merket under noden viser hvilken mengde den hører til.", why: "Når to noder er i samme mengde, er de koblet sammen i treet.", vars: [["A", "∅", "v-A"]] });
+  snap({ line: ["4", "5"], banner: "Kantene er sortert etter vekt, den letteste først", what: "Kantlisten under figuren er den sorterte rekkefølgen. Vi går gjennom den fra topp til bunn.", why: "Når vi alltid tar den letteste kanten som ikke lager en sykel, får vi et minimalt tre.", vars: [["A", "∅", "v-A"]] });
   for (let k = 0; k < MST_EDGES.length; k++) {
     const [u, v, w] = MST_EDGES[k];
     ci = k; kst[k] = "cur";
     const ulike = rep[u] !== rep[v];
-    snap({ line: "5", curEdge: u + "-" + v, banner: `Neste kant: ${u}–${v}, vekt ${w}. Ligger ${u} og ${v} i ulike mengder?`, cond: `${u} og ${v} i ulike mengder? ${ulike ? "Ja" : "Nei"}`, what: ulike ? `${u} og ${v} er i ulike mengder, så kanten forbinder to deler av skogen.` : `${u} og ${v} er allerede i samme mengde, så det finnes allerede en sti mellom dem.`, why: ulike ? "Da lager ikke kanten en sykel, så den kan trygt legges til." : "En ny kant mellom to noder i samme tre ville gi en sykel, og det er ikke lov i et spenntre.", vars: [["u", u, "v-i"], ["v", v, "v-n"], ["w", w, "v-w"]] });
+    snap({ line: ["6", "7"], curEdge: u + "-" + v, banner: `Neste kant: ${u}–${v}, vekt ${w}. Ligger ${u} og ${v} i ulike mengder?`, cond: `${u} og ${v} i ulike mengder? ${ulike ? "Ja" : "Nei"}`, what: ulike ? `${u} og ${v} er i ulike mengder, så kanten forbinder to deler av skogen.` : `${u} og ${v} er allerede i samme mengde, så det finnes allerede en sti mellom dem.`, why: ulike ? "Da lager ikke kanten en sykel, så den kan trygt legges til." : "En ny kant mellom to noder i samme tre ville gi en sykel, og det er ikke lov i et spenntre.", vars: [["u", u, "v-i"], ["v", v, "v-n"], ["w", w, "v-w"]] });
     if (ulike) {
       tree.push(u + "-" + v); total += w; kst[k] = "ok";
       const ru = rep[u], rv = rep[v];
       MST_NAMES.forEach(n => { if (rep[n] === rv) rep[n] = ru; });
-      snap({ line: "7", curEdge: u + "-" + v, banner: `${u}–${v} legges til A, og mengdene slås sammen`, what: `[[teal:A]] har nå ${tree.length} kanter, og total vekt ${total}.`, why: "UNION slår sammen de to mengdene, så resten av algoritmen vet at nodene er koblet.", vars: [["A", tree.length + " kanter", "v-A"], ["vekt", total, "v-m"]] });
+      snap({ line: ["8", "9"], curEdge: u + "-" + v, banner: `${u}–${v} legges til A, og mengdene slås sammen`, what: `[[teal:A]] har nå ${tree.length} kanter, og total vekt ${total}.`, why: "UNION slår sammen de to mengdene, så resten av algoritmen vet at nodene er koblet.", vars: [["A", tree.length + " kanter", "v-A"], ["vekt", total, "v-m"]] });
     } else {
       rej.push(u + "-" + v); kst[k] = "skip";
-      snap({ line: "5", curEdge: u + "-" + v, banner: `${u}–${v} hoppes over`, cond: "Lager sykel? Ja", what: `${u} og ${v} er allerede koblet sammen, så kanten lager en sykel.`, why: "Vi hopper over kanten og går videre til neste.", vars: [["A", tree.length + " kanter", "v-A"]] });
+      snap({ line: "7", curEdge: u + "-" + v, banner: `${u}–${v} hoppes over`, cond: "Lager sykel? Ja", what: `${u} og ${v} er allerede koblet sammen, så kanten lager en sykel.`, why: "Vi hopper over kanten og går videre til neste.", vars: [["A", tree.length + " kanter", "v-A"]] });
     }
   }
   ci = null;
-  snap({ line: "8", banner: `Ferdig: A har ${tree.length} kanter og total vekt ${total}`, what: "Alle kantene er sjekket. [[teal:A]] er et minimalt spenntre.", why: "Vekten 37 er den minste mulige for denne grafen.", vars: [["A", tree.length + " kanter", "v-A"], ["vekt", total, "v-m"]] });
+  snap({ line: "10", banner: `Ferdig: A har ${tree.length} kanter og total vekt ${total}`, what: "Alle kantene er sjekket. [[teal:A]] er et minimalt spenntre.", why: "Vekten 37 er den minste mulige for denne grafen.", vars: [["A", tree.length + " kanter", "v-A"], ["vekt", total, "v-m"]] });
   return out;
 }
 export const KR_STEPS = kruskalRun();
@@ -130,15 +132,21 @@ export function SimKruskal() {
 
 // ---------- MST-Prim ----------
 export const PR_CODE = [
-  { hdr: true, t: "MST-PRIM(G, w, r)" },
-  { n: "1", ln: 1, t: "for each u in G.V: u.key = ∞, u.π = NIL", m: "Alle noder begynner med [[purple:key]] ∞, som betyr at vi ikke har nådd dem ennå." },
-  { n: "2", ln: 2, t: "r.key = 0", m: "Startnoden [[blue:r]] får [[purple:key]] 0, så den blir tatt ut først." },
-  { n: "3", ln: 3, t: "Q = G.V", m: "Køen [[orange:Q]] inneholder alle nodene som ikke er i treet ennå." },
-  { n: "4", ln: 4, t: "while Q ≠ ∅", m: "Så lenge det finnes noder igjen i [[orange:Q]]." },
-  { n: "5", ln: 5, t: "  u = EXTRACT-MIN(Q)", m: "Ta ut [[blue:u]], noden med lavest [[purple:key]]. Kanten fra [[blue:u]] til treet er den letteste som forbinder den med treet." },
-  { n: "6", ln: 6, t: "  for each v in G.Adj[u]", m: "Sjekk naboene til [[blue:u]]." },
-  { n: "7", ln: 7, t: "    if v in Q and w(u, v) < v.key", m: "Er [[pink:v]] fortsatt i køen, og er kanten lettere enn den beste vi har sett til [[pink:v]]?" },
-  { n: "8", ln: 8, t: "      v.π = u; v.key = w(u, v)", m: "Da blir [[blue:u]] den beste forelderen til [[pink:v]] så langt, og [[purple:key]] settes til vekten." }
+  { hdr: true, t: "MST-Prim(G, w, r)" },
+  { n: "1", ln: 1, t: "for each u ∈ G.V", m: "Gå gjennom alle nodene." },
+  { n: "2", ln: 2, t: "  u.key = ∞", m: "Alle noder begynner med [[purple:key]] ∞, som betyr at vi ikke har nådd dem ennå." },
+  { n: "3", ln: 3, t: "  u.π = NIL", m: "Ingen forelder ennå." },
+  { n: "4", ln: 4, t: "r.key = 0", m: "Startnoden [[blue:r]] får [[purple:key]] 0, så den blir tatt ut først." },
+  { n: "5", ln: 5, t: "Q = ∅", m: "Køen [[orange:Q]] starter tom." },
+  { n: "6", ln: 6, t: "for each u ∈ G.V", m: "Legg alle nodene inn i køen." },
+  { n: "7", ln: 7, t: "  Insert(Q, u)", m: "Hver node settes inn i køen med sin key." },
+  { n: "8", ln: 8, t: "while Q ≠ ∅", m: "Så lenge det finnes noder igjen i [[orange:Q]]." },
+  { n: "9", ln: 9, t: "  u = Extract-Min(Q)", m: "Ta ut [[blue:u]], noden med lavest [[purple:key]]. Kanten fra [[blue:u]] til treet er den letteste som forbinder den med treet." },
+  { n: "10", ln: 10, t: "  for each v ∈ G.Adj[u]", m: "Sjekk naboene til [[blue:u]]." },
+  { n: "11", ln: 11, t: "    if v ∈ Q and w(u, v) < v.key", m: "Er [[pink:v]] fortsatt i køen, og er kanten lettere enn den beste vi har sett til [[pink:v]]?" },
+  { n: "12", ln: 12, t: "      v.π = u", m: "Da blir [[blue:u]] den beste forelderen til [[pink:v]] så langt." },
+  { n: "13", ln: 13, t: "      v.key = w(u, v)", m: "[[purple:key]] settes til vekten." },
+  { n: "14", ln: 14, t: "      Decr-Key(Q, v, w(u, v))", m: "Oppdater prioriteten til [[pink:v]] i køen." }
 ];
 
 export function primRun(start) {
@@ -156,26 +164,26 @@ export function primRun(start) {
     s.pi = Object.fromEntries(MST_NAMES.map(n => [n, pi[n] === null ? "NIL" : pi[n]]));
     out.push(s);
   };
-  snap({ line: "1", banner: "Alle noder har key ∞, så ingen er nådd ennå", what: "[[purple:key]] er den letteste kanten vi har sett fra treet til noden. ∞ betyr at vi ikke har sett noen kant ennå.", why: "Vi trenger en startnode. Den får [[purple:key]] 0 i neste steg.", vars: [["Q", "9 noder", "v-j"]] });
+  snap({ line: ["1", "2", "3"], banner: "Alle noder har key ∞, så ingen er nådd ennå", what: "[[purple:key]] er den letteste kanten vi har sett fra treet til noden. ∞ betyr at vi ikke har sett noen kant ennå.", why: "Vi trenger en startnode. Den får [[purple:key]] 0 i neste steg.", vars: [["Q", "9 noder", "v-j"]] });
   key[start] = 0;
-  snap({ line: "2", banner: `${start} får key 0: den er startnoden`, what: `${start} er første node i treet. Den har [[purple:key]] 0, så den blir tatt ut først.`, why: "Startnoden endrer ikke resultatet, bare rekkefølgen treet vokser i.", vars: [["key[" + start + "]", 0, "v-key"]] });
-  snap({ line: "3", banner: "Q inneholder alle nodene, sortert etter key", what: "Øverst i køen står noden med lavest [[purple:key]]. Den er den neste som tas ut.", why: "Prim tar alltid ut den noden som er nærmest treet.", vars: [["Q", "9 noder", "v-j"]] });
+  snap({ line: "4", banner: `${start} får key 0: den er startnoden`, what: `${start} er første node i treet. Den har [[purple:key]] 0, så den blir tatt ut først.`, why: "Startnoden endrer ikke resultatet, bare rekkefølgen treet vokser i.", vars: [["key[" + start + "]", 0, "v-key"]] });
+  snap({ line: ["5", "6", "7"], banner: "Q inneholder alle nodene, sortert etter key", what: "Øverst i køen står noden med lavest [[purple:key]]. Den er den neste som tas ut.", why: "Prim tar alltid ut den noden som er nærmest treet.", vars: [["Q", "9 noder", "v-j"]] });
   while (MST_NAMES.some(n => inQ[n])) {
-    snap({ line: "4", banner: "Er Q tom?", cond: "Q tom? Nei", what: "Det finnes fortsatt noder som ikke er i treet.", why: "Vi fortsetter til alle nodene er tatt ut.", vars: [["Q", pqNow().length + " noder", "v-j"]] });
+    snap({ line: "8", banner: "Er Q tom?", cond: "Q tom? Nei", what: "Det finnes fortsatt noder som ikke er i treet.", why: "Vi fortsetter til alle nodene er tatt ut.", vars: [["Q", pqNow().length + " noder", "v-j"]] });
     const u = pqNow()[0];
     inQ[u] = false;
     if (pi[u] !== null) tree.push(pi[u] + "-" + u);
-    snap({ line: "5", cur: u, banner: `EXTRACT-MIN: ta ut ${u}, med key ${kTxt(u)}`, what: pi[u] !== null ? `Kanten ${pi[u]}–${u} er den letteste som forbinder ${u} med treet, så den legges til.` : `${u} er startnoden, og den er første node i treet.`, why: "Prim vokser alltid treet med den letteste kanten ut fra treet.", vars: [["u", u, "v-i"], ["key[u]", kTxt(u), "v-key"], ["Q", pqNow().length + " noder", "v-j"]] });
+    snap({ line: "9", cur: u, banner: `EXTRACT-MIN: ta ut ${u}, med key ${kTxt(u)}`, what: pi[u] !== null ? `Kanten ${pi[u]}–${u} er den letteste som forbinder ${u} med treet, så den legges til.` : `${u} er startnoden, og den er første node i treet.`, why: "Prim vokser alltid treet med den letteste kanten ut fra treet.", vars: [["u", u, "v-i"], ["key[u]", kTxt(u), "v-key"], ["Q", pqNow().length + " noder", "v-j"]] });
     for (const [v, w] of MST_ADJ[u]) {
       const sjekk = inQ[v] && w < key[v];
-      snap({ line: "7", cur: u, curEdge: u + "-" + v, banner: `Sjekk nabo ${v} til ${u}, med vekt ${w}`, cond: `${v} i Q, og ${w} < key ${kTxt(v)}? ${sjekk ? "Ja" : "Nei"}`, what: sjekk ? `${w} er lettere enn den beste kanten vi har sett til ${v} (${kTxt(v)}), så ${v} får ${u} som forelder.` : `${v} er allerede tatt ut, eller har en lettere kant allerede, så vi endrer ingenting.`, why: "Vi holder bare den letteste kanten til hver node. Det er grådigheten i Prim.", vars: [["u", u, "v-i"], ["v", v, "v-n"], ["w", w, "v-w"]] });
+      snap({ line: ["10", "11"], cur: u, curEdge: u + "-" + v, banner: `Sjekk nabo ${v} til ${u}, med vekt ${w}`, cond: `${v} i Q, og ${w} < key ${kTxt(v)}? ${sjekk ? "Ja" : "Nei"}`, what: sjekk ? `${w} er lettere enn den beste kanten vi har sett til ${v} (${kTxt(v)}), så ${v} får ${u} som forelder.` : `${v} er allerede tatt ut, eller har en lettere kant allerede, så vi endrer ingenting.`, why: "Vi holder bare den letteste kanten til hver node. Det er grådigheten i Prim.", vars: [["u", u, "v-i"], ["v", v, "v-n"], ["w", w, "v-w"]] });
       if (sjekk) {
         pi[v] = u; key[v] = w;
-        snap({ line: "8", cur: u, curEdge: u + "-" + v, banner: `${v} får key ${w} og forelder ${u}`, what: `Nå er den letteste kanten fra treet til ${v} kanten ${u}–${v}, med vekt ${w}.`, why: "Hvis v tas ut senere, er denne kanten den som blir med i treet.", vars: [["v", v, "v-n"], ["key[v]", w, "v-key"], ["π[v]", u, "v-ptr"]] });
+        snap({ line: ["12", "13", "14"], cur: u, curEdge: u + "-" + v, banner: `${v} får key ${w} og forelder ${u}`, what: `Nå er den letteste kanten fra treet til ${v} kanten ${u}–${v}, med vekt ${w}.`, why: "Hvis v tas ut senere, er denne kanten den som blir med i treet.", vars: [["v", v, "v-n"], ["key[v]", w, "v-key"], ["π[v]", u, "v-ptr"]] });
       }
     }
   }
-  snap({ line: "4", banner: "Q er tom: alle nodene er i treet", cond: "Q tom? Ja", what: "Alle nodene er tatt ut, og kantene vi har valgt, er et minimalt spenntre.", why: "Prim fant et minimalt spenntre fordi den hver gang valgte den letteste kanten ut fra treet.", vars: [["Q", "tom", "v-j"]] });
+  snap({ line: "8", banner: "Q er tom: alle nodene er i treet", cond: "Q tom? Ja", what: "Alle nodene er tatt ut, og kantene vi har valgt, er et minimalt spenntre.", why: "Prim fant et minimalt spenntre fordi den hver gang valgte den letteste kanten ut fra treet.", vars: [["Q", "tom", "v-j"]] });
   return out;
 }
 export const PR_STEPS = primRun("a");
@@ -255,20 +263,21 @@ export function SimCompare() {
 export const DS_NAMES = ["a", "b", "c", "d", "e", "f", "g", "h"];
 export const DS_POS = { d: [180, 36], b: [60, 118], c: [130, 118], f: [230, 118], h: [306, 118], a: [60, 210], e: [230, 210], g: [306, 210] };
 export const DS_CODE = [
-  { hdr: true, t: "MAKE-SET(x)" },
+  { hdr: true, t: "Make-Set(x)" },
   { n: "1", ln: 1, t: "x.p = x", m: "Noden peker på seg selv, så den er representant for sin egen mengde." },
   { n: "2", ln: 2, t: "x.rank = 0", m: "Rangen er en øvre grense for høyden til treet." },
-  { hdr: true, t: "UNION(x, y)" },
-  { n: "3", ln: 3, t: "LINK(FIND-SET(x), FIND-SET(y))", m: "Finn representantene for x og y, og koble rotene sammen." },
-  { hdr: true, t: "LINK(x, y)" },
-  { n: "4", ln: 4, t: "if x.rank > y.rank", m: "Har x høyere rang enn y?" },
-  { n: "5", ln: 5, t: "  y.p = x", m: "Da henger det lave treet y under det høye treet x. Rangen til x endres ikke." },
-  { n: "6", ln: 6, t: "else x.p = y", m: "Ellers henger x under y." },
-  { n: "7", ln: 7, t: "  if x.rank == y.rank: y.rank += 1", m: "Ved lik rang blir treet ett nivå høyere, så roten får +1." },
-  { hdr: true, t: "FIND-SET(x)" },
-  { n: "8", ln: 8, t: "if x ≠ x.p", m: "Er x ikke roten? Da må vi gå oppover." },
-  { n: "9", ln: 9, t: "  x.p = FIND-SET(x.p)", m: "Path compression: alle på stien får peker direkte til roten." },
-  { n: "10", ln: 10, t: "return x.p", m: "Representanten er roten." }
+  { hdr: true, t: "Union(x, y)" },
+  { n: "U1", ln: 1, t: "Link(Find-Set(x), Find-Set(y))", m: "Finn representantene for x og y, og koble rotene sammen." },
+  { hdr: true, t: "Link(x, y)" },
+  { n: "L1", ln: 1, t: "if x.rank > y.rank", m: "Har x høyere rang enn y?" },
+  { n: "L2", ln: 2, t: "  y.p = x", m: "Da henger det lave treet y under det høye treet x. Rangen til x endres ikke." },
+  { n: "L3", ln: 3, t: "else x.p = y", m: "Ellers henger x under y." },
+  { n: "L4", ln: 4, t: "  if x.rank == y.rank", m: "Er rangene like?" },
+  { n: "L5", ln: 5, t: "    y.rank = y.rank + 1", m: "Ved lik rang blir treet ett nivå høyere, så roten får +1." },
+  { hdr: true, t: "Find-Set(x)" },
+  { n: "F1", ln: 1, t: "if x ≠ x.p", m: "Er x ikke roten? Da må vi gå oppover." },
+  { n: "F2", ln: 2, t: "  x.p = Find-Set(x.p)", m: "Path compression: alle på stien får peker direkte til roten." },
+  { n: "F3", ln: 3, t: "return x.p", m: "Representanten er roten." }
 ];
 
 export function dsRun() {
@@ -284,34 +293,34 @@ export function dsRun() {
   const find = x => {
     const path = []; let r = x;
     while (p[r] !== r) { path.push(r); r = p[r]; }
-    if (!path.length) snap({ line: "8", cur: x, path: [], banner: `FIND-SET(${x}): ${x} er selv roten`, what: `Roten er representanten for mengden, så vi returnerer ${x}.`, why: "Har x en forelder som ikke er x selv, må vi gå oppover. Her er det ikke nødvendig.", vars: [["x", x, "v-i"], ["x.p", x, "v-ptr"]] });
-    else snap({ line: "8", cur: x, path: path.slice(), banner: `FIND-SET(${x}): gå oppover fra ${x} til roten ${r}`, what: `Stien er ${path.concat([r]).join(" → ")}. Roten ${r} er representanten for mengden.`, why: "Vi må finne roten, fordi roten er det som identifiserer hele mengden.", vars: [["x", x, "v-i"], ["x.p", p[x], "v-ptr"]] });
+    if (!path.length) snap({ line: "F1", cur: x, path: [], banner: `FIND-SET(${x}): ${x} er selv roten`, what: `Roten er representanten for mengden, så vi returnerer ${x}.`, why: "Har x en forelder som ikke er x selv, må vi gå oppover. Her er det ikke nødvendig.", vars: [["x", x, "v-i"], ["x.p", x, "v-ptr"]] });
+    else snap({ line: "F1", cur: x, path: path.slice(), banner: `FIND-SET(${x}): gå oppover fra ${x} til roten ${r}`, what: `Stien er ${path.concat([r]).join(" → ")}. Roten ${r} er representanten for mengden.`, why: "Vi må finne roten, fordi roten er det som identifiserer hele mengden.", vars: [["x", x, "v-i"], ["x.p", p[x], "v-ptr"]] });
     const changed = path.filter(q => p[q] !== r);
     changed.forEach(q => { p[q] = r; });
-    if (changed.length) snap({ line: "9", cur: x, path: path.slice(), changed, banner: `Path compression: ${changed.join(" og ")} peker nå direkte på ${r}`, what: "Neste søk langs samme sti blir kortere, fordi nodene nå er nærmere roten.", why: "Rangen endres ikke ved komprimering. Den er bare en øvre grense for høyden, og den kan bli for høy etter at vi har flyttet pekere.", vars: [["x", x, "v-i"], ["x.p", r, "v-ptr"]] });
-    else if (path.length) snap({ line: "10", cur: x, path: path.slice(), banner: `Ingen endring: ${x} peker allerede på roten ${r}`, what: `Representanten for ${x} er ${r}.`, why: "Path compression trenger bare å endre noder som ikke allerede peker på roten.", vars: [["x", x, "v-i"], ["x.p", r, "v-ptr"]] });
+    if (changed.length) snap({ line: "F2", cur: x, path: path.slice(), changed, banner: `Path compression: ${changed.join(" og ")} peker nå direkte på ${r}`, what: "Neste søk langs samme sti blir kortere, fordi nodene nå er nærmere roten.", why: "Rangen endres ikke ved komprimering. Den er bare en øvre grense for høyden, og den kan bli for høy etter at vi har flyttet pekere.", vars: [["x", x, "v-i"], ["x.p", r, "v-ptr"]] });
+    else if (path.length) snap({ line: "F3", cur: x, path: path.slice(), banner: `Ingen endring: ${x} peker allerede på roten ${r}`, what: `Representanten for ${x} er ${r}.`, why: "Path compression trenger bare å endre noder som ikke allerede peker på roten.", vars: [["x", x, "v-i"], ["x.p", r, "v-ptr"]] });
     return r;
   };
   // LINK: den lave roten henger under den høye. Ved lik rang øker rangen til den nye roten.
   const link = (rx, ry) => {
     const ja = rk[rx] > rk[ry];
-    snap({ line: "4", banner: `LINK(${rx}, ${ry}): har ${rx} høyere rang enn ${ry}?`, cond: `Rang ${rx} = ${rk[rx]}, rang ${ry} = ${rk[ry]}. Er ${rx} høyest? ${ja ? "Ja" : "Nei"}`, what: ja ? `${rx} er høyere, så ${ry} henger under ${rx}.` : `${ry} er minst lik eller høyere, så ${rx} henger under ${ry}.`, why: "Vi vil at det lave treet henger under det høye, så trærne holder seg lave.", vars: [["x", rx, "v-i"], ["y", ry, "v-n"], ["rang x", rk[rx], "v-m"], ["rang y", rk[ry], "v-m"]] });
+    snap({ line: "L1", banner: `LINK(${rx}, ${ry}): har ${rx} høyere rang enn ${ry}?`, cond: `Rang ${rx} = ${rk[rx]}, rang ${ry} = ${rk[ry]}. Er ${rx} høyest? ${ja ? "Ja" : "Nei"}`, what: ja ? `${rx} er høyere, så ${ry} henger under ${rx}.` : `${ry} er minst lik eller høyere, så ${rx} henger under ${ry}.`, why: "Vi vil at det lave treet henger under det høye, så trærne holder seg lave.", vars: [["x", rx, "v-i"], ["y", ry, "v-n"], ["rang x", rk[rx], "v-m"], ["rang y", rk[ry], "v-m"]] });
     if (ja) {
       p[ry] = rx;
-      snap({ line: "5", changed: [ry], banner: `${ry} henger under ${rx}. Den lave roten peker på den høye.`, what: `Rangen til ${rx} er uendret, fordi ${rx} er den høyeste.`, why: `Høyden til ${rx}-treet øker ikke, fordi ${ry}-treet bare henger under.`, vars: [["x", rx, "v-i"], ["y", ry, "v-n"], ["y.p", rx, "v-ptr"]] });
+      snap({ line: "L2", changed: [ry], banner: `${ry} henger under ${rx}. Den lave roten peker på den høye.`, what: `Rangen til ${rx} er uendret, fordi ${rx} er den høyeste.`, why: `Høyden til ${rx}-treet øker ikke, fordi ${ry}-treet bare henger under.`, vars: [["x", rx, "v-i"], ["y", ry, "v-n"], ["y.p", rx, "v-ptr"]] });
     } else {
       p[rx] = ry;
-      snap({ line: "6", changed: [rx], banner: `${rx} henger under ${ry}`, what: rk[rx] === rk[ry] ? `Rangene er like, så rangen til ${ry} må økes.` : `${ry} har høyere rang, så rangen til ${ry} endres ikke.`, why: "Det holder å sjekke om rangene er like.", vars: [["x", rx, "v-i"], ["y", ry, "v-n"], ["x.p", ry, "v-ptr"]] });
+      snap({ line: "L3", changed: [rx], banner: `${rx} henger under ${ry}`, what: rk[rx] === rk[ry] ? `Rangene er like, så rangen til ${ry} må økes.` : `${ry} har høyere rang, så rangen til ${ry} endres ikke.`, why: "Det holder å sjekke om rangene er like.", vars: [["x", rx, "v-i"], ["y", ry, "v-n"], ["x.p", ry, "v-ptr"]] });
       if (rk[rx] === rk[ry]) {
         rk[ry] += 1;
-        snap({ line: "7", banner: `Lik rang: rangen til ${ry} øker til ${rk[ry]}`, what: `${ry} er nå ett nivå høyere, fordi ett tre ble hengt under det.`, why: "Rangen er en øvre grense for høyden, så den må økes når treet blir høyere.", vars: [["y", ry, "v-n"], ["rang y", rk[ry], "v-m"]] });
+        snap({ line: ["L4", "L5"], banner: `Lik rang: rangen til ${ry} øker til ${rk[ry]}`, what: `${ry} er nå ett nivå høyere, fordi ett tre ble hengt under det.`, why: "Rangen er en øvre grense for høyden, så den må økes når treet blir høyere.", vars: [["y", ry, "v-n"], ["rang y", rk[ry], "v-m"]] });
       }
     }
   };
   const union = (x, y) => {
-    snap({ line: "3", banner: `UNION(${x}, ${y}): finn representantene først`, what: `UNION slår sammen mengden til ${x} med mengden til ${y}. Først finner vi rotene.`, why: "Vi kobler rotene sammen, ikke nodene selv.", vars: [["x", x, "v-i"], ["y", y, "v-n"]] });
+    snap({ line: "U1", banner: `UNION(${x}, ${y}): finn representantene først`, what: `UNION slår sammen mengden til ${x} med mengden til ${y}. Først finner vi rotene.`, why: "Vi kobler rotene sammen, ikke nodene selv.", vars: [["x", x, "v-i"], ["y", y, "v-n"]] });
     const rx = find(x), ry = find(y);
-    if (rx === ry) { snap({ line: "3", banner: `${x} og ${y} er allerede i samme mengde`, what: "Da skal vi ikke koble dem sammen igjen.", why: "Ellers ville vi laget en sykel i treet.", vars: [["x", x, "v-i"], ["y", y, "v-n"]] }); return; }
+    if (rx === ry) { snap({ line: "U1", banner: `${x} og ${y} er allerede i samme mengde`, what: "Da skal vi ikke koble dem sammen igjen.", why: "Ellers ville vi laget en sykel i treet.", vars: [["x", x, "v-i"], ["y", y, "v-n"]] }); return; }
     link(rx, ry);
   };
   DS_NAMES.forEach(x => snap({ line: ["1", "2"], cur: x, banner: `MAKE-SET(${x}): ${x} blir en egen mengde`, what: `${x}.p = ${x}, og ${x}.rank = 0.`, why: "Hver node starter som en egen mengde, med seg selv som representant.", vars: [["x", x, "v-i"], ["x.p", x, "v-ptr"], ["x.rank", 0, "v-m"]] }));

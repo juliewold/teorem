@@ -51,12 +51,12 @@ export const ADDR_CODE = [
   { n: 1, t: "adresse(A[i]) = a + b(i − s)", m: "Alle elementene ligger like langt fra hverandre, så adressen regnes ut direkte. Oppslag er O(1), uansett hvor i tabellen vi er." }
 ];
 export const GENMST_CODE = [
-  { n: 1, t: "GENERIC-MST(G, w)", m: "Den generelle metoden som Kruskal og Prim bygger på." },
-  { n: 2, t: "A = ∅", m: "Tom kantmengde." },
-  { n: 3, t: "while A er ikke et spenntre", m: "" },
-  { n: 4, t: "  finn en trygg kant (u, v) for A", m: "En lett kant over et snitt som respekterer A." },
-  { n: 5, t: "  A = A ∪ {(u, v)}", m: "Legg den til." },
-  { n: 6, t: "return A", m: "" }
+  { hdr: true, t: "Generic-MST(G, w)" },
+  { n: "1", ln: 1, t: "A = ∅", m: "Tom kantmengde. A er kantene vi har valgt så langt." },
+  { n: "2", ln: 2, t: "while A does not form a spanning tree", m: "Så lenge A ikke er et spenntre." },
+  { n: "3", ln: 3, t: "  find an edge (u, v) that is safe for A", m: "En trygg kant: en lett kant over et snitt som respekterer A." },
+  { n: "4", ln: 4, t: "  A = A ∪ {(u, v)}", m: "Legg den til." },
+  { n: "5", ln: 5, t: "return A", m: "A er et minimalt spenntre." }
 ];
 export const DAGSP_CODE = [
   { n: 1, t: "DAG-SHORTEST-PATHS(G, w, s)", m: "Korteste vei i en rettet asyklisk graf, med negative vekter tillatt." },
