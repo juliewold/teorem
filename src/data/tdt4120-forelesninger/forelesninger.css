@@ -547,3 +547,13 @@
 .fl-root .n14 table.tab th, .fl-root .n14 table.tab td {white-space:normal;word-break:break-word;font-size:13px;padding:4px 6px}
 /* Teller for m i nøstede løkker: samme farge som variabelen m (tekst uten boks). */
 .fl-root .c-mcol { color: var(--v-m); font-weight: 700; }
+
+/* Forelesning 8: variabelfarger i tekst og i variabelpanelet (nye klasser, påvirker ingen andre forelesninger). */
+.fl-root .c-u8, .fl-root .var-name.c-u8 { color: #0284c7; font-weight: 800; }
+.fl-root .c-v8, .fl-root .var-name.c-v8 { color: #4f46e5; font-weight: 800; }
+.fl-root .c-s8, .fl-root .var-name.c-s8 { color: #0f9488; font-weight: 800; }
+.fl-root .c-q8, .fl-root .var-name.c-q8 { color: #ea580c; font-weight: 800; }
+.fl-root .c-d8, .fl-root .var-name.c-d8 { color: #d97706; font-weight: 800; }
+.fl-root .c-f8, .fl-root .var-name.c-f8 { color: #b45309; font-weight: 800; }
+.fl-root .c-pi8, .fl-root .var-name.c-pi8 { color: #7c3aed; font-weight: 800; }
+.fl-root .c-t8, .fl-root .var-name.c-t8 { color: #475569; font-weight: 800; }

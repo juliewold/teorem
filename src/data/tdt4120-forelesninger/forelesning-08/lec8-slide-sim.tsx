@@ -7,11 +7,16 @@ import { CL } from "../shared/felles-farger";
 // Topological-Sort: trykt 521–525 (PDF 124–127). Strongly-Conn-Comp: trykt 575 (PDF 161). Print-Path: trykt 913–915 (PDF 218–220).
 // Eksempelgrafene er hentet fra lysarkene der det går (lysark 130 og 161), og ellers fra CLRS-grafene for BFS og DFS.
 
+const EK_FWD = "#0891b2";   // forover-kant: cyan
+const EK_CROSS = "#65a30d"; // kryss-kant: lime
+const EK_CUR = "#111827";   // kanten vi sjekker nå: mørk og tykk, så den ikke forveksles med grå noder (amber)
+
 // Fargene betyr det samme i alle simuleringene i forelesningen:
 // hvit = ikke oppdaget, gul = oppdaget og ikke ferdig (i kø eller på stakken), grønn = ferdig.
-export const NODE_LEG = [["#94a3b8", "hvit: ikke oppdaget"], [CL.cur, "grå: oppdaget, ikke ferdig"], [CL.ok, "svart: ferdig"], [CL.ptr, "u: noden vi behandler nå"]];
-export const EDGE_LEG = [[CL.blu, "trekant (π-kant)"], [CL.bad, "bakoverkant"], [CL.mov, "forover-kant"], [CL.cmp, "kryss-kant"], [CL.cur, "kant vi sjekker nå"]];
-const EK = { tree: CL.blu, back: CL.bad, fwd: CL.mov, cross: CL.cmp, cur: CL.cur, plain: "#94a3b8" };
+export const NODE_LEG = [["#94a3b8", "hvit: ikke oppdaget"], [CL.cur, "grå: oppdaget, ikke ferdig"], [CL.ok, "svart: ferdig"], [CL.ptr, "ring: noden vi behandler nå"]];
+// Kantfarger: trekant, bakover, forover og kryss er fire ulike farger, og ingen av dem er rosa (rosa er n).
+export const EDGE_LEG = [[CL.blu, "trekant (π-kant)"], [CL.bad, "bakoverkant"], [EK_FWD, "forover-kant"], [EK_CROSS, "kryss-kant"], [EK_CUR, "kant vi sjekker nå"]];
+const EK = { tree: CL.blu, back: CL.bad, fwd: EK_FWD, cross: EK_CROSS, cur: EK_CUR, plain: "#94a3b8" };
 const KIND_NAME = { tree: "trekant", back: "bakoverkant", fwd: "forover-kant", cross: "kryss-kant" };
 const COMP_COL = ["#2563eb", "#16a34a", "#db2777", "#ea580c", "#0d9488", "#7c3aed", "#ca8a04", "#64748b"];
 
@@ -45,6 +50,7 @@ export function Graph({ nodes, edges, W, H, directed }) {
       })}
       {nodes.map(n => (
         <g key={n.id}>
+          {n.tag && <text x={n.x} y={n.y - R - 8} textAnchor="middle" fontSize="13" fontWeight="800" fill="#0f9488">{n.tag}</text>}
           {n.ring && <circle cx={n.x} cy={n.y} r={R + 6} fill="none" stroke={CL.ptr} strokeWidth={3} strokeDasharray="5 3" />}
           <circle cx={n.x} cy={n.y} r={R} fill={n.fill || "#ffffff"} stroke={n.stroke || "#94a3b8"} strokeWidth={2.5} />
           <text x={n.x} y={n.y + 6} textAnchor="middle" fontSize="16" fontWeight="800" fill="#0f172a">{n.label}</text>
@@ -68,10 +74,10 @@ export function Chips({ title, items, empty }) {
   );
 }
 
-export function NodeTable({ ids, rows }) {
+export function NodeTable({ ids, rows, compact }) {
   return (
     <div style={{ overflowX: "auto" }}>
-      <table className="tab" style={{ fontSize: 14, marginTop: 4 }}>
+      <table className="tab" style={{ fontSize: compact ? 13 : 14, marginTop: 2 }}>
         <thead><tr><th></th>{ids.map(v => <th key={v}>{v}</th>)}</tr></thead>
         <tbody>{rows.map((r, k) => <tr key={k}><th>{r[0]}</th>{ids.map(v => <td key={v} style={{ textAlign: "center" }}>{r[1](v)}</td>)}</tr>)}</tbody>
       </table>
@@ -79,10 +85,14 @@ export function NodeTable({ ids, rows }) {
   );
 }
 
+// Variabelfarger for forelesning 8 (klasse i posisjon 4 i vars). Samme farge som i teksten: u sky, v indigo, Q oransje, d gul-oransje, f brun, π fiolett, time skifer.
+const VV = (name, val, cls) => [name, val, null, null, cls];
+
 // ---------- BFS (CLRS-grafen, ikke-rettet) ----------
 export const BFS_V = ["r", "s", "t", "u", "v", "w", "x", "y"];
 export const BFS_ADJ = { s: ["r", "w"], r: ["s", "v"], w: ["s", "t", "x"], t: ["w", "x", "u"], x: ["w", "t", "u", "y"], v: ["r"], u: ["t", "x", "y"], y: ["x", "u"] };
-export const BFS_POS = { r: [110, 40], v: [220, 40], s: [40, 130], w: [150, 130], t: [260, 130], x: [150, 220], u: [260, 220], y: [260, 310] };
+// Plassene er komprimert vertikalt, så figuren er lav nok til at tabellen under den får plass på desktop.
+export const BFS_POS = { r: [110, 40], v: [220, 40], s: [40, 100], w: [150, 100], t: [260, 100], x: [150, 161], u: [260, 161], y: [260, 221] };
 export const BFS_EDGES = [["s", "r"], ["s", "w"], ["r", "v"], ["w", "t"], ["w", "x"], ["t", "x"], ["t", "u"], ["x", "u"], ["x", "y"], ["u", "y"]];
 export const BFS_CODE = [
   { hdr: true, t: "BFS(G, s)" },
@@ -113,7 +123,7 @@ export function bfsSteps() {
   const snap = o => {
     out.push({
       line: o.line, banner: o.banner, what: o.what || "", why: o.why || "", cond: o.cond || "", nxt: o.nxt || [],
-      vars: [["u", cur || "–"], ["v", hi ? hi[1] : "–"], ["Q", Q.length ? Q.join(" ") : "∅"]],
+      vars: [VV("u", cur || "–", "c-u8"), VV("v", hi ? hi[1] : "–", "c-v8"), VV("Q", Q.length ? Q.join(" ") : "∅", "c-q8")],
       counters: [["Kanter sjekket", checked]],
       view: { color: { ...color }, d: { ...d }, pi: { ...pi }, Q: [...Q], cur, hi }
     });
@@ -125,7 +135,7 @@ export function bfsSteps() {
     snap({ line: ["1", "2", "3", "4"], banner: `u = ${u}: hvit, d = ∞, π = NIL`, what: "Initialiseringen gjelder alle nodene unntatt s." });
   }
   color[S] = "gray";
-  snap({ line: "5", banner: `s = ${S}: grå`, what: "s er oppdaget, men ikke besøkt." });
+  snap({ line: "5", banner: `s: grå`, what: "s er oppdaget, men ikke besøkt." });
   d[S] = 0;
   snap({ line: "6", banner: "s.d = 0", what: "Avstanden fra s til s er 0." });
   pi[S] = "NIL";
@@ -146,7 +156,7 @@ export function bfsSteps() {
         color[v] = "gray"; d[v] = d[cur] + 1; pi[v] = cur; Q.push(v);
         snap({ line: ["14", "15", "16", "17"], banner: `${v}: grå, d = ${d[v]}, π = ${cur}, Enqueue`, what: `${v} legges bakerst i køen. Avstanden er ett steg mer enn ${cur}, og forgjengeren er ${cur}.`, why: "Kanten fra forgjengeren er med i BFS-treet." });
       } else {
-        snap({ line: "13", banner: `${v}.color = white? Nei`, cond: `${v} er hvit? Nei`, nxt: [{ n: "12", c: "nei", tag: "usant → neste nabo" }], what: `${v} er ${color[v] === "gray" ? "grå" : "svart"}, altså allerede oppdaget. Vi gjør ingenting.` });
+        snap({ line: "13", banner: `${v}.color = white? Nei`, nxt: [{ n: "12", c: "nei", tag: "usant → neste nabo" }], what: `${v} er ${color[v] === "gray" ? "grå" : "svart"}, altså allerede oppdaget. Vi gjør ingenting.` });
       }
     }
     hi = null;
@@ -161,7 +171,7 @@ export const BFS_STEPS = bfsSteps();
 
 export function BfsView({ view }) {
   const nodes = BFS_V.map(v => ({
-    id: v, x: BFS_POS[v][0], y: BFS_POS[v][1], label: v,
+    id: v, x: BFS_POS[v][0], y: BFS_POS[v][1], label: v, tag: v === "s" ? "start" : undefined,
     fill: view.color[v] === "gray" ? "#fef3c7" : view.color[v] === "black" ? "#dcfce7" : "#ffffff",
     stroke: view.color[v] === "gray" ? CL.cur : view.color[v] === "black" ? CL.ok : "#94a3b8",
     ring: view.cur === v, sub: view.d[v] !== undefined ? `d=${view.d[v]}` : ""
@@ -173,19 +183,19 @@ export function BfsView({ view }) {
   });
   return (
     <div>
-      <Graph nodes={nodes} edges={edges} W={320} H={340} directed={false} />
+      <Graph nodes={nodes} edges={edges} W={300} H={250} directed={false} />
       <Chips title="Kø Q (FIFO: først inn, først ut)" items={view.Q} empty="Q er tom" />
-      <NodeTable ids={BFS_V} rows={[["d", v => (view.d[v] !== undefined ? view.d[v] : "∞")], ["π", v => (view.pi[v] !== undefined ? view.pi[v] : "–")]]} />
+      <NodeTable ids={BFS_V} rows={[["d", v => (view.d[v] !== undefined ? view.d[v] : "∞")], ["π", v => (view.pi[v] !== undefined ? view.pi[v] : "–")]]} compact />
     </div>
   );
 }
 
 export function SimBFS() {
   return (
-    <AlgoPlayer fit title="BFS: bredde-først-søk fra s (CLRS-grafen)" steps={BFS_STEPS} codeLines={BFS_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight dense title="BFS: bredde-først-søk fra s (CLRS-grafen)" steps={BFS_STEPS} codeLines={BFS_CODE}
       legend={[...NODE_LEG.slice(0, 3), ...EDGE_LEG.filter(x => x[0] === CL.blu || x[0] === CL.cur)]}
       intro={"BFS besøker nodene nivå for nivå. Køen er FIFO, så den eldste oppdagede noden behandles først. d er avstanden fra s, og π peker tilbake til forgjengeren."}
-      varNotes={[["u", "noden vi behandler nå"], ["v", "nabo vi sjekker"], ["d", "avstand fra s (antall kanter)"], ["π", "forgjenger i BFS-treet"]]}
+      varNotesCols varNotes={[["[[u8:u]]", "noden vi behandler nå"], ["[[v8:v]]", "nabo vi sjekker"], ["[[d8:d]]", "avstand fra s (antall kanter)"], ["[[pi8:π]]", "forgjenger i BFS-treet"]]}
       render={st => <BfsView view={st.view} />} />
   );
 }
@@ -231,7 +241,7 @@ export function dfsRun(ctx, V, adj, outerLines, outerTop) {
   const snap = o => {
     ctx.out.push({
       line: o.line, banner: o.banner || "", what: o.what || "", why: o.why || "", cond: o.cond || "", nxt: o.nxt || [],
-      vars: [["time", ctx.time], ["u", ctx.u || "–"], ["v", ctx.v || "–"]],
+      vars: [VV("time", ctx.time, "c-t8"), VV("u", ctx.u || "–", "c-u8"), VV("v", ctx.v || "–", "c-v8")],
       counters: [["Kallstakk", ctx.stack.length], ["Kanter sjekket", ctx.cnt]],
       view: { color: { ...ctx.color }, d: { ...ctx.d }, f: { ...ctx.f }, pi: { ...ctx.pi }, kinds: { ...ctx.kinds }, stack: [...ctx.stack], list: ctx.list ? [...ctx.list] : null, comp: { ...ctx.comp }, hi: ctx.hi ? [...ctx.hi] : null, cur: ctx.u || null, gt: !!ctx.gt, top: ctx.top || null }
     });
@@ -252,7 +262,7 @@ export function dfsRun(ctx, V, adj, outerLines, outerTop) {
       } else {
         const kind = ctx.color[v] === "gray" ? "back" : ctx.d[v] > ctx.d[u] ? "fwd" : "cross";
         ctx.kinds[u + ">" + v] = kind;
-        snap({ line: ["V4", "V5"], banner: `v = ${v}: ${v} er ${ctx.color[v] === "gray" ? "grå" : "svart"}, altså ${KIND_NAME[kind]}`, cond: `${v} er hvit? Nei`, nxt: [{ n: "V4", c: "nei", tag: "usant → neste nabo" }], what: KIND_TEXT[kind](u, v) });
+        snap({ line: ["V4", "V5"], banner: `v = ${v}: ${v} er ${ctx.color[v] === "gray" ? "grå" : "svart"}, altså ${KIND_NAME[kind]}`, nxt: [{ n: "V4", c: "nei", tag: "usant → neste nabo" }], what: KIND_TEXT[kind](u, v) });
       }
     }
     ctx.hi = null; ctx.v = null;
@@ -275,7 +285,7 @@ export function dfsRun(ctx, V, adj, outerLines, outerTop) {
       snap({ line: ["5", "6", "7"], banner: `${u} er hvit: DFS-Visit(${u})`, cond: `${u} er hvit? Ja`, nxt: [{ n: "7", c: "ja", tag: "sant → besøk" }], what: `${u} er ikke besøkt ennå. Vi starter en ny DFS-Visit fra ${u}.` });
       visit(u);
     } else {
-      snap({ line: ["5", "6"], banner: `${u} er ${ctx.color[u] === "gray" ? "grå" : "svart"}, hopp over`, cond: `${u} er hvit? Nei`, nxt: [{ n: "5", c: "nei", tag: "usant → neste node" }], what: `${u} er allerede besøkt, så vi går videre.` });
+      snap({ line: ["5", "6"], banner: `${u} er ${ctx.color[u] === "gray" ? "grå" : "svart"}, hopp over`, nxt: [{ n: "5", c: "nei", tag: "usant → neste node" }], what: `${u} er allerede besøkt, så vi går videre.` });
     }
   }
   snap({ line: null, banner: "DFS(G) er ferdig: alle noder er svarte", what: `Starttider og sluttider: ${V.map(v => `${v}[${ctx.d[v]}/${ctx.f[v]}]`).join(" ")}.` });
@@ -321,10 +331,10 @@ export function DfsView({ view, V, pos, edges, directed }) {
 
 export function SimDFS() {
   return (
-    <AlgoPlayer fit title="DFS: dybde-først-søk fra alle hvite noder (CLRS-grafen)" steps={DFS_STEPS} codeLines={DFS_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight dense title="DFS: dybde-først-søk fra alle hvite noder (CLRS-grafen)" steps={DFS_STEPS} codeLines={DFS_CODE}
       legend={[...NODE_LEG.slice(0, 3), ...EDGE_LEG]}
       intro={"DFS går så dypt den kan langs en vei, og går tilbake når alle naboene er ferdige. Hver node får starttid d og sluttid f. Kallstakken viser hvilke DFS-Visit-kall som er i gang."}
-      varNotes={[["time", "klokken: øker ved hver start og slutt"], ["u", "noden vi behandler"], ["v", "nabo vi sjekker"], ["d, f", "start- og sluttid"], ["π", "forgjenger i DFS-skogen"]]}
+      varNotesCols varNotes={[["[[t8:time]]", "klokken: øker ved hver start og slutt"], ["[[u8:u]]", "noden vi behandler"], ["[[v8:v]]", "nabo vi sjekker"], ["[[d8:d]], [[f8:f]]", "start- og sluttid"], ["[[pi8:π]]", "forgjenger i DFS-skogen"]]}
       render={st => <DfsView view={st.view} V={DFS_V} pos={DFS_POS} edges={DFS_EDGES} directed />} />
   );
 }
@@ -345,7 +355,7 @@ export const TOPO_CODE = [
 export const TOPO_STEPS = (() => {
   const out = [];
   const ctx = newDfsCtx(out, { topo: true, list: [] });
-  out.push({ line: "T1", banner: "Topological-Sort(G) kaller DFS(G)", what: "Vi trenger bare sluttidene f. Rekkefølgen av listen følger av dem.", vars: [["time", 0], ["u", "–"], ["v", "–"]], counters: [], view: { color: {}, d: {}, f: {}, pi: {}, kinds: {}, stack: [], list: [], comp: {}, hi: null, cur: null } });
+  out.push({ line: "T1", banner: "Topological-Sort(G) kaller DFS(G)", what: "Vi trenger bare sluttidene f. Rekkefølgen av listen følger av dem.", vars: [VV("time", 0, "c-t8"), VV("u", "–", "c-u8"), VV("v", "–", "c-v8")], counters: [], view: { color: {}, d: {}, f: {}, pi: {}, kinds: {}, stack: [], list: [], comp: {}, hi: null, cur: null } });
   dfsRun(ctx, TOPO_V, TOPO_ADJ, null, "T1");
   out.push({ line: "T3", banner: `Returner listen: ${ctx.list.join(" → ")}`, what: "Listen er en topologisk sortering. Hver kant peker fra en node til en node lenger ut i listen.", why: "Sjekk: skjorte → belte, og belte står før jakke. Ingen kant peker bakover.", vars: [["list", ctx.list.join(" ")]], counters: [], view: { color: { ...ctx.color }, d: { ...ctx.d }, f: { ...ctx.f }, pi: { ...ctx.pi }, kinds: { ...ctx.kinds }, stack: [], list: [...ctx.list], comp: {}, hi: null, cur: null } });
   return out;
@@ -362,10 +372,10 @@ export function TopoView({ view }) {
 
 export function SimTopo() {
   return (
-    <AlgoPlayer fit title="Topologisk sortering: DFS, og listen bygges fra fronten (lysark 130)" steps={TOPO_STEPS} codeLines={TOPO_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight dense title="Topologisk sortering: DFS, og listen bygges fra fronten (lysark 130)" steps={TOPO_STEPS} codeLines={TOPO_CODE}
       legend={[...NODE_LEG.slice(0, 3), ...EDGE_LEG.slice(0, 4)]}
       intro={"Vi kjører DFS, og setter hver node først i en liste når den blir ferdig. Den som blir ferdig sist, kommer først. Da peker alle kantene framover i listen."}
-      varNotes={[["list", "den topologiske rekkefølgen, fremst først"], ["time", "klokken i DFS"], ["u, v", "node og nabo vi behandler"]]}
+      varNotesCols varNotes={[["list", "den topologiske rekkefølgen, fremst først"], ["[[t8:time]]", "klokken i DFS"], ["[[u8:u]], [[v8:v]]", "node og nabo vi behandler"]]}
       render={st => <TopoView view={st.view} />} />
   );
 }
@@ -401,7 +411,7 @@ export const SCC_STEPS = (() => {
   const ordered = order;
   const origAdj = SCC_ADJ_T;
   dfsRun(c2, ordered, origAdj, null, "S3");
-  out.push({ line: "S4", banner: "Ferdig: hver DFS-Visit fra toppnivå er én sterkt sammenhengende komponent", what: `Komponentene er {1, 2, 5}, {3, 4}, {6, 7} og {8}. Fargene på nodene viser hvilken komponent hver node tilhører.`, why: "Komponentene er sortert i topologisk rekkefølge i G^T, så vi kan traversere dem i den rekkefølgen.", vars: [["komponenter", "4"]], counters: [], view: { color: { ...c2.color }, d: { ...c2.d }, f: { ...c2.f }, pi: { ...c2.pi }, kinds: {}, stack: [], list: null, comp: { ...c2.comp }, hi: null, cur: null, gt: true } });
+  out.push({ line: "S4", banner: "Ferdig: hver DFS-Visit fra toppnivå er én sterkt sammenhengende komponent", what: `Komponentene er {1, 2, 5}, {3, 4}, {6, 7} og {8}. Fargene på nodene viser hvilken komponent hver node tilhører.`, why: "Kantene er snudd, så hver DFS-Visit fra toppnivå i andre runde når bare nodene i sin egen komponent.", vars: [["komponenter", "4"]], counters: [], view: { color: { ...c2.color }, d: { ...c2.d }, f: { ...c2.f }, pi: { ...c2.pi }, kinds: {}, stack: [], list: null, comp: { ...c2.comp }, hi: null, cur: null, gt: true } });
   return out;
 })();
 
@@ -411,10 +421,10 @@ export function SccView({ view }) {
 
 export function SimSCC() {
   return (
-    <AlgoPlayer fit title="Sterke komponenter: to DFS, med snudd graf i andre runde (lysark 161)" steps={SCC_STEPS} codeLines={SCC_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight dense title="Sterke komponenter: to DFS, med snudd graf i andre runde (lysark 161)" steps={SCC_STEPS} codeLines={SCC_CODE}
       legend={[...NODE_LEG.slice(0, 3), ...EDGE_LEG.slice(0, 4)]}
       intro={"En sterkt sammenhengende komponent er en mengde noder der alle kan nå hverandre. Vi kjører DFS, snur alle kantene, og kjører DFS igjen etter synkende sluttid. Hvert DFS-tre i andre runde er én komponent."}
-      varNotes={[["f", "sluttid fra første DFS"], ["G^T", "grafen med alle kanter snudd"], ["komponent", "hvilken DFS-Visit fra toppnivå noden tilhører"]]}
+      varNotesCols varNotes={[["[[f8:f]]", "sluttid fra første DFS"], ["G^T", "grafen med alle kanter snudd"], ["komponent", "hvilken DFS-Visit fra toppnivå noden tilhører"]]}
       render={st => <SccView view={st.view} />} />
   );
 }

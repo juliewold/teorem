@@ -271,7 +271,8 @@ export function Vars({ items, plain }) {
   return (
     <div className="vars">
       {items.map((it, k) => {
-        const cls = VAR_CLS[it[0]] || it[2] || "";
+        // it[4]: valgfri klasse som går foran VAR_CLS (brukes av forelesning 8). Andre kall er uendret.
+        const cls = it[4] || VAR_CLS[it[0]] || it[2] || "";
         const val = it[1] === null || it[1] === undefined ? "–" : String(it[1]);
         return (
           <div className="var-item" key={k}>
