@@ -10,10 +10,11 @@ import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPri
 import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
 import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } from "../forelesning-11/lec11-sim";
-import { FF_A_CODE, SimBipMatch, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
+import { FF_A_CODE, SimBipMatch, SimEKA, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
 import { BU_CODE, KN_CODE_S, LCS_CODE_S, SimKnapsackBU, SimLCSLength, SimRodBottomUp } from "../forelesning-06/lec6-slide-sim";
 import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../forelesning-07/lec7-slide-sim";
-import { RED_CODE, SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
+import { SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
+import { SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
 import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAM_REDUCTION, N13_HAS_SHORT, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { ExamCard, colorPseudo, rt } from "../shared/felles-komponenter";
 import { FL_BASE } from "../routes";
@@ -51,9 +52,6 @@ export const TREE_MIN_CODE = [
   { n: 3, ln: 3, t: "return x", m: "" }
 ];
 // Adresseformelen fra forelesningsslidene: a er startadressen, b er antall byte per element, s er startindeksen.
-export const ADDR_CODE = [
-  { n: 1, t: "adresse(A[i]) = a + b(i − s)", m: "Alle elementene ligger like langt fra hverandre, så adressen regnes ut direkte. Oppslag er O(1), uansett hvor i tabellen vi er." }
-];
 export const GENMST_CODE = [
   { hdr: true, t: "Generic-MST(G, w)" },
   { n: "1", ln: 1, t: "A = ∅", m: "Tom kantmengde. A er kantene vi har valgt så langt." },
@@ -78,6 +76,10 @@ const FIND_SP_CODE = slideCode("FIND-SHORTEST-PATH(G, s, t)", N13_FIND_SHORTEST)
 const FIND_SW_CODE = slideCode("FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t)", N13_FIND_WEIGHTED);
 const FIND_REC_CODE = slideCode("FIND-PATH(G, s, t)", N13_FIND_PATH_REC);
 
+const MEMO_CODE = multiCode([
+  ["MEMOIZED-CUT-ROD(p, n)", ["let r[0 : n] be a new array", "for i = 0 to n", "  r[i] = −∞", "return MEMOIZED-CUT-ROD-AUX(p, n, r)"]],
+  ["MEMOIZED-CUT-ROD-AUX(p, n, r)", ["if r[n] ≥ 0", "  return r[n]", "if n == 0", "  q = 0", "else q = −∞", "for i = 1 to n", "  q = max{q, p[i] + MEMOIZED-CUT-ROD-AUX(p, n − i, r)}", "r[n] = q", "return q"]]
+]);
 // Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
 export function simOf(it) { return it.sim || (it.simRef ? it.simRef() : null); }
 export function pseudoOf(it) { const p = it.pseudo; return typeof p === "function" ? p() : p; }
@@ -261,7 +263,7 @@ export const ALG_BANK = [
       props: ["Bevarer søketre-egenskapen", "TRANSPLANT bytter ut et subtre med et annet", "Kjøretid O(h), ikke O(lg n) med mindre treet er balansert"] }
   ] },
   { cat: "Datastrukturer", items: [
-    { n: "Tabell og matrise: adressering", l: "2a", d: "Tabeller ligger i sammenhengende minne, så et element finnes ved å regne ut adressen.", pseudo: ADDR_CODE },
+    { n: "Tabell og matrise: adressering", l: "2a", d: "Tabeller ligger i sammenhengende minne, så et element finnes ved å regne ut adressen: adresse(A[i]) = a + b·(i − s), der a er startadressen, b er størrelsen per element og s er startindeksen. Oppslag er O(1)." },
     { n: "Direkte adressering", l: "2a", d: "Nøkkelen er indeksen i tabellen, så søk, innsetting og sletting er ett oppslag.", pseudo: DIRECT_CODE,
       runtime: "$\\Theta(1)$ for hver operasjon.",
       correctness: "Hver nøkkel har sin egen plass, så det er ingen kollisjoner. Oppslaget er riktig fordi $T[k]$ bare inneholder elementet med nøkkel $k$.",
@@ -338,7 +340,7 @@ export const ALG_BANK = [
   ] },
   { cat: "Maksimal flyt", items: [
     { n: "Ford-Fulkerson-Method og Ford-Fulkerson", l: "12", d: "Finner maksimal flyt ved å øke flyten langs forøkende stier i restnettet. Stiene kan velges fritt.", pseudo: () => FF_A_CODE, simRef: () => SimFFBad },
-    { n: "Edmonds-Karp", l: "12", d: "Ford-Fulkerson der forøkende stier velges med BFS, altså færrest kanter.", },
+    { n: "Edmonds-Karp", l: "12", d: "Ford-Fulkerson der forøkende stier velges med BFS, altså færrest kanter. Lysarkene har ingen egen pseudokode for den: den er Ford-Fulkerson, og forskjellen er hvordan stien velges.", simRef: () => SimEKA },
     { n: "Restnett og forøkende sti", l: "12", d: "Flytnett og restnett side om side. Bakoverkanter opphever flyt.", pseudo: () => FF_A_CODE, simRef: () => SimResidual },
     { n: "Minimalt snitt (maks-flyt/min-snitt)", l: "12", d: "Snittet med minst kapasitet. Nodene som kan nås fra s i restnettet, gir snittet.", pseudo: () => FF_A_CODE, simRef: () => SimMinCut },
     { n: "Bipartitt matching med maks-flyt", l: "12", d: "Gjør en bipartitt graf om til et flytnett med kapasitet 1. Antall par er maks-flyten.", pseudo: () => FF_A_CODE, simRef: () => SimBipMatch }
@@ -348,6 +350,10 @@ export const ALG_BANK = [
       runtime: "Θ(n²): to nøstede løkker. Rekonstruksjonen tar O(n).",
       correctness: "r[j] er beste pris for en stav av lengde j. Den første biten i den løsningen er s[j], og r[j − s[j]] er optimal for resten.",
       props: ["Bottom-up", "Rekonstruksjon med s", "Overlappende delinstanser"] },
+    { n: "Stavkapping med memoisering (MEMOIZED-CUT-ROD)", l: "6", d: "Samme rekursjon som Stavkapping, men svaret for hver lengde lagres i r. Hver delinstans løses bare én gang.", pseudo: MEMO_CODE,
+      runtime: "$\\Theta(n^2)$. Hver av de $n$ verdiene for r[n] regnes ut én gang, og hver bruker en løkke på opptil $n$ steg.",
+      correctness: "Samme argument som for Stavkapping. Memoiseringen endrer bare hvor mange ganger vi regner, ikke svaret.",
+      props: ["Ovenfra og ned med cache", "Gir samme svar som bottom-up", "Pensum: CLRS 14.1"] },
     { n: "LCS-Length (lengste felles delsekvens)", l: "6", d: "Finner lengden på den lengste felles delsekvensen, og henter ut selve løsningen med PRINT-LCS.", sim: SimLCSLength, pseudo: LCS_CODE_S,
       runtime: "Θ(mn) for tabellen, og O(m + n) for å hente ut løsningen.",
       correctness: "c[i, j] er lengden av LCS for prefiksene X[1…i] og Y[1…j]. Er tegnene like, tar vi dem med. Ellers velger vi det beste av å droppe ett tegn.",
@@ -366,7 +372,7 @@ export const ALG_BANK = [
       runtime: "$\\Theta(n)$ når aktivitetene er sortert etter sluttid. Hver aktivitet besøkes én gang.",
       correctness: "Samme argument som for den grådige versjonen: den tidligst sluttende aktiviteten som er forenlig med de valgte, kan byttes inn i en optimal løsning.",
       props: ["Rekursiv versjon av Greedy-Activity-Selector", "Forutsetter sortering etter sluttid", "Pensum: CLRS 15.1 og lysark 90–99"] },
-    { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7", d: "Tar gjenstander etter kilopris, og en brøkdel av den siste, slik at sekken fylles best mulig.", 
+    { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7", d: "Tar gjenstander etter kilopris, og en brøkdel av den siste, slik at sekken fylles best mulig.", sim: SimFraksjonell, 
       runtime: "Θ(n lg n) for sorteringen, og Θ(n) for å fylle sekken.",
       correctness: "Den beste verdien per kilo kan byttes inn: en mindre verdifull kilo kan erstattes med en mer verdifull, uten å endre vekten.",
       props: ["Grådig etter kilopris", "Brøkdeler er lov", "Ikke optimal for 0-1"] },
@@ -376,7 +382,7 @@ export const ALG_BANK = [
       props: ["Prefiksfri", "Grådig sammenslåing", "Kodelengde = dybde"] },
   ] },
   { cat: "NP-kompletthet og reduksjoner", items: [
-    { n: "Reduksjoner (Karp, Cook og Levin)", l: "2b", d: "Oversetter en instans av ett problem til et annet, slik at svaret blir det samme. Viser retningen av vanskelighet.", sim: SimReduction, pseudo: RED_CODE,
+    { n: "Reduksjoner (Karp, Cook og Levin)", l: "2b", d: "Oversetter en instans av ett problem til et annet, slik at svaret blir det samme. Viser retningen av vanskelighet.", sim: SimReduction,
       runtime: "Reduksjonen selv må være polynomisk i størrelsen på input. Svaret fra løseren kopieres direkte.",
       correctness: "Reduksjonen er korrekt når x ∈ X hvis og bare hvis f(x) ∈ Y. Da gir løsningen for Y svaret for X.",
       props: ["Karp: ett kall til løseren", "Cook (Turing): flere kall", "Retningen av reduksjonen avgjør hva som kan konkluderes"] },
