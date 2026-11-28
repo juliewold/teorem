@@ -204,6 +204,35 @@ BFS-oppgaven i øving 2a (spørsmål 22, forelesning 8), Nim-spillet i øving 2b
 
 **Lærdom om kildene:** tekstuttrekk fra PDF-ene mister eksponenter. Slik ble `h(k) = min{m, 2^k}` lest som `2k`. Kontroller alle formler mot bildet av siden.
 
+## Oppstart for neste chat: forelesning 2a
+
+Denne chatten avsluttes med forelesning 1. Forelesning 2a skal gjøres i en ny chat, med dette dokumentet som utgangspunkt.
+
+**Referanse:** Insertion-Sort i `forelesning-01/lec1-insertion-sim.tsx` er godkjent av Julie som visuell og pedagogisk referanse. Den skal ikke endres. Bruk den som mal for figur, markeringer, gul forklaringsboks, pseudokode, layout (to kolonner) og stabile navigasjonsknapper. Les «Visuelle prinsipper for simuleringer» først.
+
+**Arbeidsmåte:** Én chat per forelesning. Hver forelesning skal ferdigstilles grundig før neste starter. Ikke begynn på øvings- eller eksamensoppgaver før etter forelesning 14. Ikke push, merge eller publiser. Commit lokalt, i små logiske commits, med engelske meldinger.
+
+**Sjekkliste for forelesning N** (alt må være gjort før forelesningen erklæres ferdig):
+1. Læringsmål: dekningstabell for alle relevante mål (A, B, C, M, Z). Ikke noe utenfor pensum. Støttestoff merkes som støttestoff.
+2. Kilder: pensumheftet og lysarkene. Lysarkene er pensum. Les sidene visuelt der figurer og pseudokode er viktige. Ikke les alt på nytt hvis det er gjort, bruk kildene til å avklare konkrete spørsmål.
+3. Pseudokode: identisk med lysarkene. Vises én gang per simulering.
+4. Simuleringer: gå gjennom alle steg i nettleseren. Sjekk farger, rammer, variabelverdier, forklaringer og aktiv pseudokodelinje. Ingen unødvendige mikrosteg.
+5. Visuelle prinsipper: følg standarden. Ren illustrasjon, ingen legende, farget tekst uten bokser for variabler, kvadratiske elementbokser, presis plassering, stabile knapper.
+6. Tekst: minst mulig tekst, korte forklaringer, ingen gjentakelser, og forklaringene samsvarer med figurene.
+7. Temasider: ingen overflow på mobil (375 px), nettbrett (768 px) og desktop. Kontrolleres visuelt i nettleseren.
+8. Algoritmebanken: oppføringene for forelesningen kontrolleres, med samme simulering, pseudokode og kjøretid.
+9. Dokumentasjon: status for forelesningen oppdateres her, og det som er ikke gjort, står eksplisitt.
+
+**Tekniske forutsetninger:**
+- Utviklingsserver: `npx vite` (launch-navn `studienotater`, port 5177). Siden åpnes med hash-ruting: `#/fag/tdt4120/forelesninger/f2a/<tema>`. Hver forelesning har sin nøkkel (f1, f2a, f2b, f3 ...).
+- Kvalitetskontroll: `npx eslint src/data/tdt4120-forelesninger/...` (0 feil er kravet). `npm test` (100 tester skal passere).
+- Pensumtekst: `scripts/tdt4120/pdfdump.swift` kompileres til scratchpad (`swiftc -O scripts/tdt4120/pdfdump.swift -o <scratchpad>/pdfdump`) og gir tekst og sidebilder per side. Pensumheftet og lysarkene finnes lokalt i `/Users/juliewold/3.semester/Algdat/` (`pensumhefte.pdf`, `forelesn01_kort.pdf`). Andre lysark hentes fra Drive, og de må sjekkes for at de finnes lokalt først.
+- Kjente delte komponenter: `AsymFig` (`shared/felles-asymptotisk-figur.tsx`) brukes også av eksamenskort i andre forelesninger. Endringer der må ta hensyn til dem.
+
+**Åpne punkter som følger med:**
+- Algoritmebanken, Insertion-Sort, lister «Øving 4, spørsmål 9 (Bucket-Sort)» og et eksamenskort som ikke hører til. Det rettes når eksamen og øving gjennomgås etter forelesning 14.
+- Øving 1 og eksamenskort i forelesning 1 er ikke gjennomgått.
+
 ## Status: forelesning 1 (ferdig, 2026-11-28)
 
 Kilder: pensumheftet (kap. 1, 2.1–2.2, 3.1–3.2, innledningen til kap. 2 og 3, kap. 25 innledning, læringsmål A1–A8 og Z1–Z10), og lysarkene `forelesn01_kort` (alle 215 sider). Øvingen (tema 5) og eksamenskortene er ikke gjennomgått, og det er utsatt etter forelesning 14.
@@ -231,9 +260,10 @@ Kilder: pensumheftet (kap. 1, 2.1–2.2, 3.1–3.2, innledningen til kap. 2 og 3
 - Tema 1: setningen om Ford-Fulkerson er merket som forelesning 12. Output-egenskapen er med (Z10).
 - Eksamensrepetisjonen: tabellene bryter linjer på smal skjerm.
 
-**Ikke endret, med vilje:**
-- Asymptotfigurene (tema 4) er mørke kort med grenser og glidebryter. De bruker egne farger for øvre og nedre grense, og det er en egen figur, ikke en simulering av elementer. Julie bør godkjenne dem eller be om endring.
-- Nøstede løkker (tema 4) bruker farger for tilstand: aktiv rute og ferdig rute. Det er en kontrollert simulering, men fargene er ikke de samme prinsippene som for elementer. Julie bør godkjenne dem.
+**Tema 4 (2026-11-28, siste runde):**
+- Nøstede løkker: indekser `i` og `j` er farget tekst uten boks. Aktiv rute er oransje, talte ruter er svarte, og ikke talte ruter er stiplede og grå. Legenden er fjernet, og introduksjonen er kortet ned. Variablene vises som farget tekst under rutenettet.
+- Asymptotfigurene: formelen under hver figur var fast, og den stemte ikke når glidebryteren endret `c`. Den er fjernet. Verdi-linjen under figuren er dynamisk, og den stemmer alltid med figuren.
+- Asymptotfigurene bruker egne farger for øvre grense (blå), nedre grense (rød) og Θ, og de er ikke elementsimuleringer. Fargene har en fast betydning, og de er beholdt.
 
 **Kontroll:**
 - Oversikt og temaene 1–6 uten overflow på mobil (375 px) og nettbrett (768 px), og på desktop.
