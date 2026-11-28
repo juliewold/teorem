@@ -35,7 +35,7 @@ export function fkRun() {
     cur = null;
     if (rest === 0) break;
   }
-  snap({ line: null, banner: `Totalverdi: ${Math.round(total * 10) / 10}`, what: "Sekken er full. Med 0-1 ryggsekk ville vi fått 62, ved å ta gjenstand 1 og 2.", why: "Brøkdelen av gjenstand 3 gir en større verdi enn å ta med 2 i stedet for 3." , view: { taken: taken.map(t => Object.assign({}, t)), rest: 0, cur: null, ord: FK_ORD } });
+  snap({ line: null, banner: `Totalverdi: ${Math.round(total * 10) / 10}`, what: "Sekken er full: gjenstand 1 hel og 12/15 av gjenstand 3. Verdi: 32 + 36 = 68.", why: "Vi kan dele gjenstand 3, så vi får med oss den delen som passer. Med 0-1 ryggsekk kan vi ikke dele, og beste svar blir 62 (gjenstand 1 og 2).", view: { taken: taken.map(t => Object.assign({}, t)), rest: 0, cur: null, ord: FK_ORD } });
   return out;
 }
 export const FK_STEPS = fkRun();
