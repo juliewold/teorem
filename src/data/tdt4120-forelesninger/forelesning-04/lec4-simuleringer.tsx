@@ -315,7 +315,8 @@ export function randSelRun() {
       snap({ line: "RS8", banner: `RS(A, {{p:${p}}}, {{r:${q - 1}}}, {{i:${i}}})`, what: `Vi søker videre i A[{{p:${p}}}…{{r:${q - 1}}}]. Pivot og alt til høyre er fjernet.`, why: "Området har blitt mindre, så vi kommer raskere frem.", i, q, k }, p, q - 1, null);
       return rec(p, q - 1, i, depth + 1);
     }
-    snap({ line: "RS5", banner: `i == k? {{i:${i}}} == {{k:${k}}}? Nei`, cond: `${i} == ${k}? Nei`, what: `{{i:${i}}} er større enn {{k:${k}}}. Svaret ligger blant de store elementene.`, why: "De små elementene og pivot kan vi se bort fra.", i, q, k }, p, r, { pos: q - 1, c: CL.piv, tag: `k=${k}`, tcol: CL.kBrown });
+    snap({ line: "RS5", banner: `i == k? {{i:${i}}} == {{k:${k}}}? Nei`, cond: `${i} == ${k}? Nei`, what: `{{i:${i}}} er ikke lik {{k:${k}}}.`, why: "Da sjekker vi om svaret ligger til venstre.", i, q, k }, p, r, { pos: q - 1, c: CL.piv, tag: `k=${k}`, tcol: CL.kBrown });
+    snap({ line: "RS7", banner: `i < k? {{i:${i}}} < {{k:${k}}}? Nei`, cond: `${i} < ${k}? Nei`, what: `{{i:${i}}} er større enn {{k:${k}}}. Svaret ligger blant de store elementene.`, why: "De små elementene og pivot kan vi se bort fra.", i, q, k }, p, r, { pos: q - 1, c: CL.piv, tag: `k=${k}`, tcol: CL.kBrown });
     snap({ line: "RS9", banner: `RS(A, {{p:${q + 1}}}, {{r:${r}}}, {{i:${i - k}}})`, what: `Vi søker i A[{{p:${q + 1}}}…{{r:${r}}}] etter det {{i:${i - k}}}-te minste der. Vi har allerede talt {{k:${k}}} elementer.`, why: "Derfor reduserer vi i med k.", i, q, k }, q + 1, r, null);
     return rec(q + 1, r, i - k, depth + 1);
   };
