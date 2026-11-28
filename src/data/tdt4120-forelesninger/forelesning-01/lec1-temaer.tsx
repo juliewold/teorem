@@ -145,6 +145,19 @@ export function kortSteg(start) {
   return steps;
 }
 
+// Rad med elementer etter prinsippene: svarte kvadratiske bokser, og én grønn ramme rundt den sorterte delen.
+export function ArrRow({ values, sortedTo = 0 }) {
+  const cell = { width: 40, height: 40, boxSizing: "border-box", border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)", fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" };
+  return (
+    <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", margin: "8px 0" }}>
+      <div style={{ display: "flex", gap: 12, border: sortedTo > 0 ? "3px solid var(--green)" : "3px solid transparent", borderRadius: 14, padding: "6px 8px" }}>
+        {values.slice(0, sortedTo).map((v, k) => <div key={"s" + k} style={cell}>{v}</div>)}
+      </div>
+      {values.slice(sortedTo).map((v, k) => <div key={"u" + k} style={cell}>{v}</div>)}
+    </div>
+  );
+}
+
 export function KortVisning({ start, label, svar }) {
   const steps = React.useMemo(() => kortSteg(start), [start.join(",")]);
   const [k, setK] = React.useState(0);
@@ -155,10 +168,12 @@ export function KortVisning({ start, label, svar }) {
         <b className="viz-title">{label}</b>
         <span className="counter">Steg {k}/{steps.length - 1}</span>
       </div>
-      <StaticArr values={s.arr} sortedTo={s.sorted} />
-      <p className="small"><b>{s.tekst}</b></p>
-      <p><b className="c-orange">Flytt: {s.flytt}</b> &nbsp; <b className="c-teal">Sjekk: {s.sjekk}</b></p>
-      {k === steps.length - 1 && <div className="rule"><b>Kjøretid:</b> {svar}</div>}
+      <ArrRow values={s.arr} sortedTo={s.sorted} />
+      <div style={{ padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", boxSizing: "border-box" }}>
+        <div style={{ fontWeight: 800 }}>{s.tekst}</div>
+        <div style={{ marginTop: 2 }}><span className="c-orange">Flytt: {s.flytt}</span> &nbsp; <span className="c-teal">Sjekk: {s.sjekk}</span></div>
+        {k === steps.length - 1 && <div style={{ marginTop: 2 }}><b>Kjøretid:</b> {svar}</div>}
+      </div>
       <div className="row">
         <button onClick={() => setK(Math.max(0, k - 1))} disabled={k === 0}>◀ Forrige</button>
         <button onClick={() => setK(0)}>Start på nytt</button>
@@ -174,17 +189,17 @@ export function N3Figur() {
   return (
     <div className="viz-wrap" style={{ padding: 12 }}>
       <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, marginBottom: 6 }}>
-        <span style={{ color: "var(--red)" }}>de n/3 største</span>
-        <span style={{ color: "var(--blue)" }}>for å komme hit</span>
+        <span>de n/3 største</span>
+        <span>for å komme hit</span>
       </div>
       <div style={{ display: "flex" }}>
-        <div style={{ ...box, background: "var(--red-soft)" }}>n/3</div>
-        <div style={{ ...box, background: "var(--blue-soft)" }}>n/3</div>
+        <div style={box}>n/3</div>
+        <div style={box}>n/3</div>
         <div style={box}>n/3</div>
       </div>
       <div style={{ display: "flex", marginTop: 6 }}>
         <span style={{ flex: 1 }} />
-        <span style={{ flex: 1, textAlign: "center", color: "var(--blue)", fontWeight: 700 }}>må forbi disse</span>
+        <span style={{ flex: 1, textAlign: "center", fontWeight: 700 }}>må forbi disse</span>
         <span style={{ flex: 1 }} />
       </div>
       <p className="small" style={{ marginTop: 8 }}>{rt("Hvert av de $n/3$ største må flyttes minst $n/3$ plasser: $\\frac{n}{3} \\cdot \\frac{n}{3} = \\Omega(n^2)$.")}</p>
@@ -247,22 +262,41 @@ export function T3({ P = true } = {}) {
   );
 }
 
-// Invariantfigur: viser tilstanden før en runde.
+// Invariantfigur: viser tilstanden før runden med i. Ren illustrasjon, som i simuleringen:
+// svarte elementbokser, grønn ramme rundt den sorterte delen (en vanlig omslutning, ingen koordinater),
+// og stiplet blå ramme rundt plassen i. Variabelverdien står som blå tekst uten boks.
 export function InvariantFigure() {
   const A = [5, 2, 4, 6, 1, 3];
   const [i, setI] = React.useState(4);
   const pre = A.slice(0, i - 1).slice().sort((a, b) => a - b);
   const arr = pre.concat(A.slice(i - 1));
+  const cell = { width: 40, height: 40, boxSizing: "border-box", border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)", fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" };
+  const ix = { width: 40, textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--muted)" };
   return (
     <div className="viz-wrap">
       <div className="viz-head">
-        <b className="viz-title">Før runden med i</b>
-        <span className="counter">i = <VB role="i">{i}</VB></span>
+        <b className="viz-title">Før runden med <span className="c-blue">i</span> = <span className="c-blue">{i}</span></b>
       </div>
-      <VizLegend items={[["var(--green)", "A[1 : i−1] er sortert"], ["var(--muted)", "Ikke sett inn ennå"], ["var(--blue)", "i"]]} />
-      <StaticArr values={arr} sortedTo={i - 1} ptr={{ i: i, j: null }} />
+      <div style={{ display: "flex", gap: 12, alignItems: "flex-start", flexWrap: "wrap", margin: "8px 0" }}>
+        {/* Sortert del A[1 : i−1] omsluttes av én grønn ramme */}
+        <div style={{ display: "flex", gap: 12, border: "3px solid var(--green)", borderRadius: 14, padding: "6px 8px" }}>
+          {arr.slice(0, i - 1).map((v, k) => (
+            <div key={"s" + k}>
+              <div style={ix}>{k + 1}</div>
+              <div style={cell}>{v}</div>
+            </div>
+          ))}
+        </div>
+        {/* Plassen i er stiplet blå; resten er ikke sett inn ennå */}
+        {arr.slice(i - 1).map((v, k) => (
+          <div key={"u" + k}>
+            <div style={ix}>{i + k}</div>
+            <div style={k === 0 ? { ...cell, border: "2px dashed var(--v-i)", background: "transparent", color: "var(--fg)" } : cell}>{v}</div>
+          </div>
+        ))}
+      </div>
       <div className="slider">
-        <label htmlFor="inv-i"><b className="c-blue">i</b> = <VB role="i">{i}</VB></label>
+        <label htmlFor="inv-i"><span className="c-blue">i</span> = <span className="c-blue">{i}</span></label>
         <input id="inv-i" type="range" min="2" max="6" value={i} onChange={e => setI(Number(e.target.value))} />
       </div>
       <div className="inv">Løkkeinvariant: <b>A[1 : <span className="c-blue">i</span> − 1] er sortert</b> ✓</div>
@@ -438,9 +472,9 @@ export function T9({ P = true } = {}) {
         {cases.map((c, k) => {
           const last = insertionSteps(c.a).slice(-1)[0];
           return (
-            <div key={k} className="card" style={{ borderTop: "6px solid " + c.c }}>
-              <b style={{ color: c.c }}>{c.name}</b>
-              <StaticArr values={c.a} />
+            <div key={k} className="card" style={{ borderTop: "6px solid var(--line)" }}>
+              <b>{c.name}</b>
+              <ArrRow values={c.a} />
               <p className="small">Sammenligninger <b>{last.cmp}</b> · Flytt <b>{last.mov}</b></p>
             </div>
           );
