@@ -45,7 +45,8 @@ Disse kravene gjelder alle forelesninger fremover. De er lært av forelesning 6,
 | 4 Rangering i lineær tid | Godkjent 2026-11-28. Restpunkter under. |
 | 5 Heapsort og trær | Godkjent av Julie 2026-11-28. Restpunkter under. |
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
-| 7–14 | Ikke godkjent. |
+| 7 Grådige algoritmer | Klar for godkjenning, ikke godkjent av Julie. Restpunkter under «Status: forelesning 7, runde 2026-11-28». |
+| 8–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
 - **Forelesning 1:** Øving 1 og eksamenskort er ikke gjennomgått (utsatt). Algoritmebanken: listen «Øving 4, spørsmål 9 (Bucket-Sort)» og ett eksamenskort som ikke hører til Insertion-Sort skal rettes.
@@ -1089,7 +1090,49 @@ Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarke
 - Ingen ytterligere React-advarsler er undersøkt, jf. instruksjonen.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
 
-## Status: forelesning 7 (grådige algoritmer)
+## Status: forelesning 7, runde 2026-11-28 (klar for godkjenning)
+
+Denne runden erstatter den eldre statusen for forelesning 7 under («Status: forelesning 7 (grådige algoritmer), eldre runde»). Den eldre er historikk.
+
+**Kilder:** pensumheftet 2026 (G1–G4, Z1–Z10, kap. 15 innledning og 15.1–15.3), lysarkene `forelesn07_kort` (aktivitetsfiguren s. 98, Rec-Act-Sel 90–99, Greedy-Activity-Selector 138–145, Decode-PFC 149–157, Huffman 214–225), CLRS 15.1 og 15.3 for eksempeldata.
+
+**Pseudokode kontrollert mot bilde av lysarkene:**
+- GREEDY-ACTIVITY-SELECTOR (PDF 107, trykt 145): linje 4 er `s[m] ≥ f[k]` på bildet. Tekstuttrekket gir `>`, og det er ikke brukt. `ACT_CODE` stemmer linje for linje.
+- HUFFMAN (PDF 133–134, trykt 224–225): linje 1–10 stemmer. `HUFF_CODE` og tema 4 er like.
+- DECODE-PFC (PDF 112–119, trykt 150–157): linje 1–8 stemmer. Nå også i algoritmebanken.
+- Rec-Act-Sel (PDF 98, trykt 98): linje 1–7 stemmer med `PseudoBlock` i tema 3.
+
+**Nettundersøkelse (før simuleringene ble endret):**
+- Åpnet og studert i nettleseren: *190n Huffman Visualization* (`190n.github.io/huffman-visualization`). Rot øverst, frekvens inni nodene, tegn i bladene, og en skyveknapp for stegvis bygging. Tatt med: rot øverst, stegvis bygging og frekvens i nodene. Ikke tatt med: løvnodene som små rektangler. Lysarkets sirkler ble valgt.
+- Åpnet, men ingen nyttig visualisering: *USFCA Galles* (`Algorithms.html`). Huffman finnes bare i Java-versjonen. Ingen grådig aktivitetsutvelgelse eller fraksjonell ryggsekk.
+- Forsøkt, men ikke tilgjengelig: Oakland (Huffman tree builder og algoritmevisualiseringene, begge 404). *ozidan greedy* viste bare startside.
+- Ikke åpnet: VisuAlgo (søk ga ingen grådige visualiseringer), *Algorithm Visualizer*.
+- Valgt visuell referanse: lysark 98 (aktiviteter som bokser på en felles tidslinje), og lysark 225 og 133 (sirkelnoder med frekvens og tegn under). Det samsvarer med Merge-Sort-referansen (trinnvis figur) og med det studenten skal tegne på eksamen.
+
+**Endringer i denne runden:**
+- **Huffman (`lec7-slide-sim.tsx`), bygd om:** treet tegnes nedenfra, med sirkelnoder og frekvens i nodene. Tegn står under bladene. Bladene står på faste plasser, og plasseringen endres ikke mellom stegene. Nye noder er stiplet grønne, `x` og `y` er amber, og køen står under treet. Kanter merkes 0 (venstre) og 1 (høyre). Simuleringen har 36 steg: formel før tall (`Bit totalt = Σ (frekvens · kodelengde)`), tre kodeveier (F, C og A), tabell over alle koder, og kostnaden regnet i to steg (produkter per tegn, deretter summen 214 bit).
+- **Aktivitetsutvelgelse:** når en aktivitet hoppes over, vises overlappområdet som et grått bånd. Den røde ✗-markeringen er borte, fordi forkastede aktiviteter er en gyldig operasjon, ikke en feil.
+- **Fraksjonell ryggsekk:** sluttbanneren var uklar. Den viser nå «gjenstand 1 hel og 12/15 av gjenstand 3, verdi 32 + 36 = 68», og forklarer hvorfor 0-1 gir 62.
+- **Tema 5:** løsrevet overskrift om «sorter etter frist» er fjernet. Øving 7 oppgave 9 er nå et eksempel i teksten.
+- **Tema 6:** den vage teksten er erstattet med en konkret forklaring. Grådig test brukes inne i binærsøk, og eksempelet er «antenner i en tunnel» (eksamen 2026 aug., oppgave 19). Kjøretiden er Θ(n lg m) med n punkter. Eksamenskortet er uendret.
+- **Algoritmebanken:** Decode-PFC er lagt inn (lysark 149–157). Huffman bruker den nye simuleringen.
+- **Tabeller:** alle seks tabellene i forelesning 7 er pakket i `overflowX: auto`. Tema 1 ga 447 px på 375 px.
+
+**Verifisering:**
+- Desktop (1280 × 900), én kontroll per steg: Huffman steg 1–36 (alle kontrollert med skjermbilde, og stegnummeret stemmer), Fraksjonell ryggsekk steg 1–9. Aktivitetsutvelgelse: steg 4 og 20 kontrollert visuelt. Steg 1–3 og 5–19 er ikke gjennomgått steg for steg etter siste endring.
+- Nettbrett (768) og mobil (375): sideoverløp målt til 0 for alle temasider 1–8, oversikten, og algoritmebanksidene Huffman og Decode-PFC på 375 px. Visuell kontroll på nettbrett: temaside 3 og 8. Temaside 1, 2, 4–7 og oversikten er bare målt for sideoverløp.
+- Lint: 0 feil på `forelesning-07/` og `algoritmebank/`. Tester: 100 bestått.
+- Konsoll: meldinger om `Cannot access 'MS_A'` (lec3-sim) og `Cannot access 'CL'` (lec8-tegning) finnes i Vite-loggen. Filene er ikke endret i denne runden. Siden rendrer riktig. Ikke undersøkt videre.
+
+**Åpne punkter i forelesning 7:**
+- Aktivitetsutvelgelse: steg 1–3 og 5–19 er ikke kontrollert visuelt etter siste endring. Dette må gjøres før godkjenning.
+- Fraksjonell ryggsekk: sluttbanneren er kontrollert, men ikke fullt visuelt med stegnummeret synlig. Det var en scroll-ramme.
+- Øving 7 og eksamenskort: ikke gjennomgått linje for linje, og det er utsatt etter forelesning 14 i samsvar med arbeidsinstruksen.
+- Kjøretidstabellen i eksamensrepetisjonen (tema 8) skrolles sideveis på 768 px. Akseptert etter dokumentets regel for tabeller.
+- Lysarkenes korrekthetsbevis for Huffman (lysark 258–281) er oppsummert i tema 4, ikke gjengitt lysark for lysark.
+- Gale–Shapley er utelatt fordi den ikke er i pensum for forelesning 7.
+
+## Status: forelesning 7 (grådige algoritmer), eldre runde (erstattet)
 
 Kilder: pensumheftet 2026 (G1–G4, Z1–Z10, kap. 15 innledning og 15.1–15.3), lysarkene `forelesn07_kort` (158 PDF-sider, alle sider
 gjennomgått som bilde og tekst), øving 7 med `lf-07` (løsningsforslag i `Øvinger/`), og eksamenskortene for forelesning 7 (eksamen 2023 des., 2026 aug.).
