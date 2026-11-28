@@ -239,7 +239,7 @@ export const ALG_BANK = [
   ] },
   { cat: "Søk, seleksjon og binære søketrær", items: [
     { n: "Binærsøk (Bisect)", l: "3", d: "Halverer søkeområdet i en sortert tabell til tallet er funnet.", sim: SimBisect, pseudo: BS_CODE,
-      runtime: "Θ(lg n). Rekurrens T(n) = T(n/2) + 1, som gir lg n + 1 sammenligninger i verste tilfelle.",
+      runtime: "Θ(lg n). Rekurrens T(n) = T(n/2) + 1, som gir lg n + 1 runder i verste tilfelle. Hver runde halverer søkeområdet.",
       correctness: "Invariant: hvis v finnes i A, ligger den i A[p…r]. Halvering beholder invarianten, og et tomt område betyr at v ikke finnes.",
       props: ["Krever en sortert tabell", "Bruker O(1) minne i iterativ form (Bisect′)", "Halverer søkeområdet hvert kall"] },
     { n: "Randomized-Select og Select", l: "4", d: "Finner det k-te minste elementet ved å dele tabellen rundt en pivot.", sim: SimRandSelect, pseudo: RS_CODE,
