@@ -7,8 +7,8 @@ import { PseudoBlock } from "../forelesning-02a/lec2a";
 
 // ---------- Forelesning 2b: Problemer og reduksjoner ----------
 // Støttestoff i pensumheftet 2026 (læringsmål B6–B7). Reduksjoner brukes i forelesning 13 og 14.
-// Kilder: lysark forelesn02b.pdf (160 sider, tre deler: 1:3 Problemer, 2:3 Reduksjoner, 3:3 Dekomponering),
-// pensumheftet, lysark lf-2b, øving 2b med løsning.
+// Kilder: lysark forelesn02b.pdf (tre deler: 1:3 Problemer, 2:3 Reduksjoner, 3:3 Dekomponering),
+// pensumheftet (appendiks B.1), og øving 2b med spørsmål 9 (INDEPENDENT-SET → CLIQUE).
 
 // Interaktiv: klassifiser et problem
 export const PT_ITEMS = [
@@ -73,19 +73,73 @@ export function Direction() {
   );
 }
 
+// Flytdiagram: bokser med piler. Under 600 px står boksene under hverandre, og pilene peker ned.
+const FLYT_CSS = ".flyt{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;margin:12px 0}" +
+  ".flyt .pil{font-size:18px;color:var(--muted)}" +
+  "@media (max-width:600px){.flyt{flex-direction:column}.flyt .pil{transform:rotate(90deg);line-height:1}}";
+
+function Flyt({ label, children }) {
+  return (
+    <div className="flyt" role="img" aria-label={label}>
+      <style>{FLYT_CSS}</style>
+      {children}
+    </div>
+  );
+}
+function Boks({ tittel, tekst, farge }) {
+  return (
+    <div style={{ border: "2px solid " + farge, borderRadius: 10, padding: "6px 10px", minWidth: 120, textAlign: "center", background: "var(--surface)" }}>
+      <div style={{ fontWeight: 800, color: farge, fontSize: 13 }}>{tittel}</div>
+      <div style={{ fontSize: 16, fontWeight: 800 }}>{tekst}</div>
+    </div>
+  );
+}
+const Pil = () => <span aria-hidden="true" className="pil">→</span>;
+
+// Figur: fra problem til svar. Én konkret instans går gjennom algoritmen.
+function FraProblemTilSvar() {
+  return (
+    <Flyt label="Fra problem til svar: problemet, instansen, algoritmen og svaret">
+      <Boks tittel="Problem" tekst="Sorter tall" farge="var(--blue)" />
+      <Pil />
+      <Boks tittel="Instans" tekst="⟨5, 2, 4⟩" farge="var(--blue)" />
+      <Pil />
+      <Boks tittel="Algoritme" tekst="Insertion-Sort" farge="var(--purple)" />
+      <Pil />
+      <Boks tittel="Svar" tekst="⟨2, 4, 5⟩" farge="var(--green)" />
+    </Flyt>
+  );
+}
+
+// Figur: én instans omformes til en instans av et annet problem, og svaret kommer tilbake.
+function Omforming() {
+  return (
+    <Flyt label="Reduksjon: instansen omformes, løseren svarer, og svaret gjelder for den opprinnelige instansen">
+      <Boks tittel="Instans x i X" tekst="G, k = 2" farge="var(--blue)" />
+      <Pil />
+      <Boks tittel="Reduksjon f" tekst="polynomisk" farge="var(--muted)" />
+      <Pil />
+      <Boks tittel="Instans f(x) i Y" tekst="G′, k = 2" farge="var(--purple)" />
+      <Pil />
+      <Boks tittel="Løser for Y" tekst="ja / nei" farge="var(--green)" />
+      <Pil />
+      <Boks tittel="Svar for x" tekst="samme svar" farge="var(--green)" />
+    </Flyt>
+  );
+}
+
 export const LECTURE_ENTRY_2B = {
   no: "2b", title: "Problemer og reduksjoner (støttestoff)", themes: [
     {
       id: 1, title: "Problemtyper", C: function T2b1() {
         return (
           <div>
-            <div className="rule"><div><b>Støttestoff, ikke direkte eksamenspensum.</b></div><div><b>Må forstå:</b> {rt("forskjellen på søke-, beslutnings- og optimeringsproblemer (B6), og hva en reduksjon er (B7).")}</div><div><b>Trenger ikke til eksamen:</b> {rt("detaljene i Turing- og Levin-reduksjoner. Reduksjoner brukes i forelesning 13 og 14.")}</div></div>
-            <Why>Et problem er bare en beskrivelse av hva som er en riktig løsning. Vi må vite hva vi skal finne før vi kan finne det.</Why>
+            <div className="rule"><b>Støttestoff, ikke direkte eksamenspensum.</b> {rt("Du må forstå søk-, beslutnings- og optimeringsproblemer (B6), og hva en reduksjon er (B7).")}</div>
+            <Why>Et problem sier hva et riktig svar er. Før vi kan finne svaret, må vi vite hva vi leter etter.</Why>
 
-            <h3>Spesifikt og generelt problem</h3>
-            <div className="rule"><b>Spesifikt problem:</b> {rt("en beskrivelse av akseptable løsninger.")}</div>
-            <div className="rule"><b>Generelt problem:</b> {rt("en familie av spesifikke problemer. Sortering er et generelt problem. Å sortere ⟨5, 2, 4, 6, 1, 3⟩ er én instans.")}</div>
-            <div className="rule"><b>Relasjon:</b> {rt("problemet er en relasjon $R$ mellom input $I$ og output $O$. $R$ sier hvilke outputs som er riktige for hvilke input. Noen input har ingen løsning. Vi kan se på dem som ugyldige.")}</div>
+            <h3>Fra problem til svar</h3>
+            <FraProblemTilSvar />
+            <div className="rule"><b>Problem:</b> {rt("alle oppgaver av denne typen.")} <b>Instans:</b> {rt("én konkret input.")} <b>Algoritme:</b> {rt("fremgangsmåten som gir riktig svar for hver instans.")}</div>
 
             <h3>Fire typer</h3>
             <table className="tab">
@@ -97,24 +151,20 @@ export const LECTURE_ENTRY_2B = {
                 <tr><td><b className="c-green">Verifikasjon</b></td><td>Sjekk en gitt løsning (et sertifikat).</td><td>Er ⟨3, 6, 9⟩ en sortert utgave av ⟨6, 3, 9⟩?</td></tr>
               </tbody>
             </table>
-            <div className="rule"><b>Sammenheng:</b> beslutningsproblemet er implisitt i søkeproblemet. Finner vi en løsning, er svaret ja. Finner vi ingen, er svaret nei.</div>
-            <div className="rule"><b>Verifisere:</b> {rt("å sjekke en gitt $y$ kan være enklere enn å finne en $y$.")}</div>
+            <div className="rule"><b>Sammenheng:</b> {rt("beslutningsproblemet ligger i søkeproblemet. Finner vi en løsning, er svaret ja. Finner vi ingen, er svaret nei.")}</div>
+            <div className="rule"><b>Huskeregel:</b> {rt("å sjekke en løsning er ofte raskt. Å finne den er ofte vanskelig.")}</div>
 
             <h3>Eksempel: Is-Sorted og Sorts</h3>
-            <div className="rule"><b>Is-Sorted(A, n):</b> {rt("sjekk at $A[i] \\leq A[i+1]$ for alle $i$. Det tar $\\Theta(n)$.")}</div>
-            <div className="rule"><b>Sorts(A, π, n):</b> {rt("gitt en permutasjon $\\pi$, sjekk at $A[\\pi[i]] \\leq A[\\pi[i+1]]$. Det er lineært. Men å finne $\\omega$ tar $\\Omega(n \\lg n)$ i verste tilfelle (mer i forelesning 4).")}</div>
             <PseudoBlock title="IS-SORTED(A, n)" lines={["for i = 1 to n − 1", "  if A[i] > A[i + 1]", "    return FALSE", "return TRUE"]} />
             <PseudoBlock title="SORTS(A, π, n)" lines={["for i = 1 to n − 1", "  if A[π[i]] > A[π[i + 1]]", "    return FALSE", "return TRUE"]} />
+            <div className="rule">{rt("Begge er lineære. Å finne permutasjonen π krever Ω(n lg n) i verste fall (forelesning 4).")}</div>
 
             <h3>Eksempel: CLIQUE</h3>
-            <div className="rule"><b>Instans:</b> {rt("en urettet graf $G$ og et tall $k$.")}</div>
-            <div className="rule"><b>Sertifikat:</b> {rt("en mengde av $k$ noder som alle er nabo med hverandre. Det er lett å sjekke.")}</div>
-            <div className="rule"><b>Søk, beslutning:</b> {rt("å finne en slik mengde er svært vanskelig. Et beslutningsproblem svarer «nei» når søkeproblemet ikke finner noen.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("det er lett å verifisere en $k$-klikk, men å finne en er svært vanskelig. Om det egentlig er en forskjell, er et åpent spørsmål.")}</div>
+            <div className="rule"><b>Instans:</b> {rt("en urettet graf $G$ og et tall $k$.")} <b>Sertifikat:</b> {rt("$k$ noder som alle har kant til hverandre. Det er lett å sjekke.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("å verifisere en $k$-klikk er lett, men å finne en er svært vanskelig. Om det egentlig er en forskjell, er et åpent spørsmål.")}</div>
 
             <h3>Prøv selv</h3>
             <ProblemTypes />
-            <div className="rule"><b>Huskeregel:</b> å sjekke en løsning er ofte raskt. Å finne den er ofte vanskelig.</div>
             <ExamSection ids={["o2b-2", "o2b-3", "o2b-4"]} />
           </div>
         );
@@ -124,43 +174,43 @@ export const LECTURE_ENTRY_2B = {
       id: 2, title: "Reduksjoner", C: function T2b2() {
         return (
           <div>
-            <div className="rule"><b>Polynomisk tid:</b> {rt("en kjøretid som $n^k$ for en fast $k$. Det er ikke eksponentielt, så det vokser ikke for raskt.")}</div>
-            <div className="rule"><b>Definisjon:</b> {rt("$X \\leq_P Y$ betyr at det finnes en funksjon $f$ som kjører i polynomisk tid, slik at $x \\in X$ hvis og bare hvis $f(x) \\in Y$. Oversett $x$ til $f(x)$, løs $Y$, og bruk svaret for $X$.")}</div>
+            <div className="rule"><b>Polynomisk tid:</b> {rt("kjøretid som $n^k$ for en fast $k$.")}</div>
+            <div className="rule"><b>Definisjon:</b> {rt("$X \\leq_P Y$ betyr: vi kan oversette hver instans $x$ av $X$ til en instans $f(x)$ av $Y$ i polynomisk tid, slik at svaret for $x$ er ja hvis og bare hvis svaret for $f(x)$ er ja.")}</div>
+            <Omforming />
+            <div className="rule">{rt("Vi endrer ikke svaret, bare instansen. Derfor kan løseren for $Y$ gi svaret for $X$.")}</div>
+
+            <h3>Eksempel: INDEPENDENT-SET → CLIQUE</h3>
             <SimReduction />
+            <div className="rule"><b>Hva endres:</b> {rt("kantene. Hva beholdes: nodene og $k$.")}</div>
             <ExamSection ids={["o2b-9"]} />
+
+            <h3>Retningen</h3>
+            <Direction />
+            <div className="rule"><b>Huskeregel:</b> {rt("for å vise at $P$ er vanskelig, reduser et kjent vanskelig problem $Q$ til $P$. For å vise at $P$ er lett, reduser $P$ til et kjent lett problem $Q$.")}</div>
+            <ExamSection ids={["e25d-9", "e22d-14", "o2b-6"]} />
 
             <h3>Eksempel: Unique</h3>
             <PseudoBlock title="UNIQUE(A, n)" lines={["INSERTION-SORT(A, n)", "// TODO: Er naboverdier forskjellige?"]} />
-            <div className="rule">{rt("Vi vil sjekke om alle elementene i $A$ er forskjellige. Vi reduserer til å sortere med Insertion-Sort, og så sjekker vi at naboene er forskjellige.")}</div>
-            <PseudoBlock title="SOLVE-X(args)" lines={["do some work to reduce to Y", "// TODO: Solve problem Y"]} />
-            <div className="rule"><b>Orakel:</b> {rt("løseren for problemet $Y$. Vi antar at den finnes, og at den svarer riktig. Vi bryr oss ikke om hvordan den virker inne i seg.")}</div>
-
-            <div className="rule"><b>Gitt X ≤P Y:</b> {rt("$Y$ lett gir $X$ lett. $X$ vanskelig gir $Y$ vanskelig.")} De andre retningene følger ikke.</div>
-            <h3>Prøv selv</h3>
-            <Direction />
-            <div className="rule"><b>Huskeregel:</b> for å vise at P er vanskelig, reduser et kjent vanskelig problem Q til P. For å vise at P er lett, reduser P til et kjent lett problem Q.</div>
-            <ExamSection ids={["e25d-9", "e22d-14", "o2b-6"]} />
+            <div className="rule">{rt("Vi sorterer, og så må vi bare sjekke at naboene er forskjellige. Sjekken er den delen som står igjen.")}</div>
+            <div className="rule"><b>Orakel:</b> {rt("løseren for $Y$. Vi antar at den finnes og svarer riktig. Vi bryr oss ikke om hvordan den virker.")}</div>
 
             <h3>Typer reduksjoner</h3>
-            <p><b>Løseren</b> er en algoritme som løser problemet Y. Reduksjonen kaller den.</p>
             <table className="tab">
-              <thead><tr><th>Type</th><th>Hva den gjør</th><th>Kall til løseren</th></tr></thead>
+              <thead><tr><th>Type</th><th>Kall til løseren for Y</th><th>Hva som gjøres med svaret</th></tr></thead>
               <tbody>
-                <tr><td><b className="c-blue">Karp</b></td><td>Oversetter x til f(x) og returnerer svaret for f(x).</td><td>Ett kall</td></tr>
-                <tr><td><b className="c-purple">Cook (Turing)</b></td><td>Kan kalle løseren flere ganger, og bruke svarene videre.</td><td>Flere kall</td></tr>
-                <tr><td><b className="c-teal">Levin</b></td><td>Brukes for søkeproblemer, der også løsningene må oversettes tilbake.</td><td>Ett kall, og svaret oversettes tilbake</td></tr>
+                <tr><td><b className="c-blue">Turing</b></td><td>Så mange som trengs</td><td>Brukes fritt. Ingen krav til tid.</td></tr>
+                <tr><td><b className="c-purple">Cook</b></td><td>Flere, i polynomisk tid</td><td>Brukes fritt, med polynomisk tid.</td></tr>
+                <tr><td><b className="c-green">Karp</b></td><td>Ett kall</td><td>Svaret fra løseren er svaret for X.</td></tr>
+                <tr><td><b className="c-teal">Levin</b></td><td>Ett kall</td><td>Løsningen for Y oversettes tilbake til en løsning for X.</td></tr>
               </tbody>
             </table>
-            <div className="rule"><b>Huskeregel:</b> en Karp-reduksjon er en Cook-reduksjon med ett kall.</div>
+            <div className="rule"><b>Forholdet:</b> {rt("Karp og Levin er spesialtilfeller av Cook, og Cook er en polynomisk Turing-reduksjon. En Karp-reduksjon er en Cook-reduksjon med ett kall. Karp brukes til å definere NP-kompletthet.")}</div>
             <ExamSection ids={["e24a-18", "o2b-7"]} />
 
             <h3>Reduksjoner og vanskegrad</h3>
-            <PseudoBlock title="TUNGVINT" lines={["transformer instansen", "// TODO: Noe vanskelig"]} />
-            <PseudoBlock title="LETTVINT" lines={["transformer instansen", "// TODO: Noe enkelt"]} />
             <PseudoBlock title="LØS-ENKELT-PROBLEM" lines={["enkel reduksjon", "// TODO: Fritt valg"]} />
             <PseudoBlock title="LØS-VANSKELIG-PROBLEM" lines={["enkel reduksjon", "// TODO: Alltid vanskelig!"]} />
-            <div className="rule"><b>Lås og kiste:</b> å åpne kista reduseres til å åpne låsen. Hvis låsen er lett å åpne, er kista lett å åpne. Kista kan aldri være lettere å åpne enn låsen.</div>
-            <div className="rule"><b>Poenget:</b> {rt("man kan redusere til flere ulike problemer. Hvis ett av dem er enkelt, har vi funnet en løsning. Hvis vi vet at det vi reduserer fra ikke har en løsning, har ingen av dem vi reduserer til en løsning.")}</div>
+            <div className="rule"><b>Lås og kiste:</b> {rt("å åpne kista reduseres til å åpne låsen. Hvis låsen er lett å åpne, er kista lett. Kista kan aldri være lettere å åpne enn låsen.")}</div>
           </div>
         );
       }
@@ -169,16 +219,15 @@ export const LECTURE_ENTRY_2B = {
       id: 3, title: "Dekomponering", C: function T2b3() {
         return (
           <div>
-            <div className="rule"><b>Kjerneprinsippet:</b> bryt ned problemet så det kan løses trinn for trinn. Fokuser på ett representativt trinn.</div>
+            <div className="rule"><b>Kjerneprinsippet:</b> {rt("bryt ned problemet så det kan løses trinn for trinn. Fokuser på ett representativt trinn.")}</div>
 
             <h3>Rekursjon og induksjon</h3>
-            <div className="rule"><b>Rekursjon:</b> en rekursiv prosedyre kaller seg selv, eller bruker seg selv som subrutine.</div>
             <ol className="plain">
               <li><b>Del opp</b> i mindre problemer.</li>
               <li><b>Induksjonshypotese:</b> anta at du kan løse de mindre problemene.</li>
               <li><b>Induksjonssteg:</b> lag en fullstendig løsning ut fra delløsningene.</li>
             </ol>
-            <div className="warn"><b>Terminering:</b> vi må også sørge for at rekursjonen stopper, altså at vi når grunntilfellet.</div>
+            <div className="warn"><b>Terminering:</b> {rt("rekursjonen må nå grunntilfellet.")}</div>
 
             <h3>Skjemaet</h3>
             <div aria-label="Dekomponering og kombinasjon" style={{ display: "grid", gridTemplateColumns: "auto 1fr auto", gap: "8px 10px", alignItems: "center", maxWidth: 460, margin: "12px auto", textAlign: "center" }}>
@@ -192,28 +241,27 @@ export const LECTURE_ENTRY_2B = {
               <span className="c-purple">antatt delløsning →</span>
               <b>delsvar</b>
             </div>
-            <div className="rule"><b>Hvorfor virker det?</b> {rt("Det er samme prinsipp som induksjon: grunntilfellet er riktig, dekomponeringen er riktig, og kombinasjonen er riktig. Da er alle svarene riktige.")}</div>
+            <div className="rule"><b>Hvorfor virker det?</b> {rt("Det er samme prinsipp som induksjon: grunntilfellet er riktig, og hvert trinn er riktig gitt at forrige trinn er riktig.")}</div>
 
-            <h3>Eksempel: Insertion-Sort som dekomponering</h3>
+            <h3>Eksempel: Insertion-Sort</h3>
             <ol className="plain">
-              <li><b className="c-blue">Dekomponer:</b> kutt av siste element. Delinstansen er resten av tabellen.</li>
+              <li><b className="c-blue">Dekomponer:</b> kutt av siste element. Delinstansen er resten.</li>
               <li><b className="c-purple">Løs delinstansen:</b> induksjonshypotesen sier at vi kan sortere resten.</li>
               <li><b className="c-green">Kombiner:</b> sett inn siste element på riktig plass.</li>
             </ol>
             <div className="rule"><b>Grunntilfelle:</b> ett element er alltid sortert.</div>
-            <div className="rule"><b>Merk:</b> dekomponeringen her er veldig enkel. Alt arbeidet ligger i kombineringen.</div>
 
             <h3>Samme idé, motsatt fordeling</h3>
             <table className="tab">
               <thead><tr><th>Algoritme</th><th>Dekomponering</th><th>Kombinering</th></tr></thead>
               <tbody>
-                <tr><td><b className="c-blue">Insertion-Sort</b></td><td className="c-green">Enkel: kutt av siste element</td><td className="c-red">Krevende: sett inn riktig plass</td></tr>
+                <tr><td><b className="c-blue">Insertion-Sort</b></td><td className="c-green">Enkel: kutt av siste element</td><td className="c-red">Krevende: sett inn på riktig plass</td></tr>
                 <tr><td><b className="c-purple">Sortering ved utvelgelse</b> (selection-sort)</td><td className="c-red">Krevende: finn det største elementet</td><td className="c-green">Enkel: sett det sist</td></tr>
               </tbody>
             </table>
 
             <h3>Løkkeinvarianter</h3>
-            <div className="rule"><b>Samme som induksjon:</b> {rt("vis at invarianten holder før løkka (grunntilfellet), at løkka bevarer den (induksjonssteget), og at den gir svaret når løkka er ferdig.")}</div>
+            <div className="rule"><b>Samme som induksjon:</b> {rt("vis at invarianten holder før løkka, at løkka bevarer den, og at den gir svaret når løkka er ferdig.")}</div>
           </div>
         );
       }
@@ -237,11 +285,11 @@ export const LECTURE_ENTRY_2B = {
             <table className="tab">
               <thead><tr><th>Begrep</th><th>Betydning</th></tr></thead>
               <tbody>
-                <tr><td><b className="c-blue">Instans</b></td><td>Ett konkret input til et generelt problem</td></tr>
+                <tr><td><b className="c-blue">Problem og instans</b></td><td>Problemet er hele familien av oppgaver. Instansen er én konkret input.</td></tr>
                 <tr><td><b className="c-purple">Sertifikat</b></td><td>Løsningen vi sjekker i en verifikasjon</td></tr>
                 <tr><td><b className="c-orange">Søk, beslutning, optimering, verifikasjon</b></td><td>De fire typene problemer</td></tr>
                 <tr><td><b className="c-teal">X ≤P Y</b></td><td>X kan reduseres til Y i polynomisk tid</td></tr>
-                <tr><td><b className="c-pink">Karp, Cook, Levin</b></td><td>Typer reduksjoner: ett kall, flere kall, og søk med tilbakeoversetting</td></tr>
+                <tr><td><b className="c-pink">Turing, Cook, Karp, Levin</b></td><td>Typer reduksjoner: generell, polynomisk, ett kall, og søk med tilbakeoversetting</td></tr>
                 <tr><td><b className="c-green">Dekomponering</b></td><td>Løs delinstanser, og kombiner delsvarene</td></tr>
               </tbody>
             </table>
@@ -257,6 +305,7 @@ export const LECTURE_ENTRY_2B = {
             <ul className="plain">
               <li>Avgjøre om et problem er søk, beslutning, optimering eller verifikasjon.</li>
               <li>Velge riktig retning for en reduksjon.</li>
+              <li>Si hva som endres og hva som beholdes i en reduksjon, og hvorfor svaret er det samme.</li>
               <li>Forklare dekomponering og kombinering for Insertion-Sort.</li>
               <li>Forklare forskjellen mellom Karp og Cook.</li>
             </ul>
@@ -266,4 +315,3 @@ export const LECTURE_ENTRY_2B = {
     }
   ]
 };
-
