@@ -34,6 +34,26 @@ Disse kravene gjelder alle forelesninger fremover. De er lært av forelesning 6,
 - **Layouten tilpasses hver algoritme.** Det finnes ikke én fast layout. Den gule boksen kan stå under illustrasjonen eller i høyre kolonne, avhengig av hva som gir best utnyttelse av skjermen og best forståelse. Godkjente simuleringer er referanse, ikke mal.
 - **Julies godkjenning erstatter ikke faglig kvalitetssikring.** En godkjenning betyr at pedagogikk og visuell utforming er godkjent. Det betyr ikke at det faglige er kontrollert.
 
+## Permanent pedagogisk krav: minst mulig tekst (fra forelesning 7, 2026-11-28)
+
+Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av tidligere forelesninger, og alle nye temasider. Det står her ordrett i kjernen:
+
+> Mest mulig læring med minst mulig tekst, uten å miste pensumdekning. Nettsiden skal være et effektivt læremiddel, ikke en ny lærebok. Jeg skal kunne gå raskt gjennom hver temaside og forstå hovedinnholdet uten å måtte lese store mengder tekst.
+
+**Regler:**
+
+1. **Start hvert tema med «Må kunne» og «Hvorfor».** Første linje sier hva du må kunne, med læringsmålet (G, H, I, Z osv.). Den andre sier hvorfor det trengs. Ikke flere innledningsavsnitt.
+2. **Vurder hvert avsnitt mot læringsmålene.** Teksten må dekke pensum. Tekst som ikke trengs for å forstå eller anvende pensum, fjernes. Innhold utenfor pensum fjernes også, eller merkes som støttestoff.
+3. **Ingen gjentakelser.** En regel står én gang. Samme sak skal ikke stå i både forklaring, simulering, tabell og oppsummering. Oppsummeringer er korte og er ikke ny tekst.
+4. **Illustrasjon fremfor tekst.** Lange tekstforklaringer erstattes av fargekodede illustrasjoner og simuleringer der det er mulig. Simuleringen gjør mesteparten av forklaringsarbeidet.
+5. **Korte definisjoner og konkrete eksempler.** Én setning per begrep. Eksempler med tall, ikke generell prosa.
+6. **Lange bevis, kjøretidsutledninger og fordypninger i sammenleggbare bokser.** Bruk `Fordyp`-boksen i `forelesning-07/lec7.tsx` (klassen `fl-fold`, lukket som standard). Alle nødvendige matematiske mellomsteg beholdes i boksen. Kjøretidens resultat står synlig som én linje.
+7. **Skill det du bør lese først fra detaljene.** Synlig på siden: «Må kunne», regelen, simuleringen, eksempelet og huskeregelen. Alt annet kan åpnes ved behov.
+8. **Ikke fjern læringsmål for å kutte tekst.** Kutt ordene, ikke dekningen. Kontroller dekningen mot pensumheftet før og etter kuttet.
+9. **Behold de fungerende simuleringene.** Layouten bygges ikke om uten konkret grunn. Intro-tekster i simuleringer kortes til én eller to setninger.
+
+**Kontroll før godkjenning:** Et tema er ferdig når en leser kan gå gjennom det raskt, forstå hovedinnholdet uten å åpne noen bokser, og når alle G/H/I/Z-mål fra pensumheftet fortsatt er dekket.
+
 ## Godkjenningsstatus og restpunkter
 
 | Forelesning | Status |
@@ -1091,6 +1111,25 @@ Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarke
 - Øving 6, oppgave 9 og 20–22 har ikke eget kort.
 - Ingen ytterligere React-advarsler er undersøkt, jf. instruksjonen.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
+
+## Status: forelesning 7, pedagogisk kutt av tekst (2026-11-28)
+
+Julies krav: mest mulig læring med minst mulig tekst, uten å miste pensumdekning. Det permanente kravet står under «Permanent pedagogisk krav: minst mulig tekst».
+
+**Gjort:**
+- Hvert tema starter med «Må kunne» og «Hvorfor». Læringsmålene G1–G4 står der, og de er fortsatt dekket. Tema 1 viser G1–G2, tema 2 og 3 G3, tema 4 G4 og tema 5 G2.
+- Bevis (bytteargument, grådighetsegenskap, optimal delstruktur, Huffman-korrekthet), kjøretidsutledninger, Rec-Act-Sel, DP-sammenligningen og eksempelet med tre gjenstander ligger i sammenleggbare bokser. Kjøretidens resultat står synlig.
+- Gjentakelser er fjernet: designmetodens tre steg står én gang, og Huffman-kodene står bare i tabellen, ikke også i en punktliste.
+- Innhold som ikke står i pensum er fjernet: lysark-henvisninger i brødtekst (de står nå i boksetitlene), «Slik tester du en grådig regel» og henvisningen til øving i tema 5.
+- Antenneproblemet (tema 6) er beholdt, fordi det er eksamensoppgave e26a-19. Det står merket som eksamensoppgave, ikke som G-mål.
+- Intro-teksten i Decode-PFC og Fraksjonell ryggsekk er kortet. Simuleringene er ikke bygget om.
+- Kontroll i Chrome på 5180: tema 1–8 laster uten konsollfeil. Lukkede bokser er ikke synlige i tekstuttrekket, og simuleringene vises. ESLint er ren for `forelesning-07`.
+
+**Ikke gjort:**
+- Intro-teksten i aktivitetsutvelgelse og Huffman er allerede kort, og den er ikke endret.
+- Stegtekstene (gul boks) i simuleringene er ikke kortet. De er del av simuleringen som gjør forklaringsarbeidet, og en konkret vurdering kan gjøres senere.
+- Mobil og nettbrett er bare sjekket på mobilbredde (ca. 375) for tema 3. Øvrige sider og bredder er ikke kontrollert på nytt.
+- Øving 7 og eksamenskort er ikke gjennomgått, i samsvar med instruksen.
 
 ## Status: forelesning 7, etter tilbakemelding (2026-11-28)
 
