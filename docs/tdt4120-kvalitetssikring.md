@@ -801,13 +801,43 @@ Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_k
 
 ## Status: forelesning 6, runde 2026-11-28 (ikke godkjent, venter på Julie)
 
+**Fargekoding (runde 3, 2026-11-28):** Variabelfargene er de samme i pseudokoden, tabellene, variabelpanelet, den gule boksen og formlene. Det gjelder forelesning 6. Den globale paletten er uendret.
+- *Lokal pseudokodepalett (opt-in):* `AlgoPlayer` og `CodePanel` tar en valgfri `pseudoPal`. Uten den brukes den globale paletten, slik den alltid har vært. Forelesning 6 bruker en palett per simulering (`RC_PAL`, `MEMO_PAL`, `BU_PAL`, `PRINT_PAL`, `LCS_PAL`, `LCS_PRINT_PAL`, `KN_PAL`).
+- *Variabelfarger (én fast farge per variabel innen forelesning 6):* `i` blå, `j` oransje, `n` rosa, `m` gul, `q` cyan, `r` grønn, `p` brun, `s` og `w` ravgul, `v` gul, `x` fiolett, `y` lime, `K` indigo, `c` oliven, `b` himmelblå. Samme farger i panelet, i pseudokoden, i den gule boksen og i tabellene.
+- *Tabellroller:* aktiv celle har lilla fylling. Celler som leses har oransje kant. For ryggsekken har x- og y-cellene sin variabelfarge (fiolett og lime). Valgt celle har ✓, og den bruker sin variabelfarge. I LCS og stavkapping er valgt celle grønn. Tekst i tabellcellene har variabelfargen: `c` oliven, `K` indigo, `r` grønn og `s` ravgul.
+- *Formler:* navnene i banneren og den gule boksen farges etter samme palett, også i formler som `max(x, y)`.
+- *Kontroll:* tekstkontroll av alle steg i de åtte simuleringene (ingen rå markup). Pseudokodeklasser er kontrollert i DOM, både i ryggsekken og LCS. Steg 12 i ryggsekken og steg 46 i LCS er kontrollert med skjermbilde. Stavkapping-tabellen er kontrollert på steg 20.
+
+**Pensumdekning (F1–F9 og Z1–Z10), kontrollert mot pensumheftet 2026 og lysarkene (runde 3):**
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| F1 Delinstansgraf | Tema 1 | Begreper, grunntilfelle og sykelfrihet |
+| F2 DP som designmetode | Tema 1 (gjenkjenn problemet) og tema 2 (fremgangsmåten i fem trinn) | |
+| F3 Memoisering (top-down) | Tema 2 (memo-simulering, DYNAMIC-PROGRAMMING) og algoritmebanken | |
+| F4 Iterasjon (bottom-up) | Tema 2, 3 (simulering), 4 og 5 | |
+| F5 Rekonstruksjon fra lagrede valg | Tema 3 (PRINT-CUT-ROD-SOLUTION, CLRS 14.1), tema 4 (PRINT-LCS), tema 5 (tilbakesporing) | Stavkapping: s-tabellen er CLRS 14.1, ikke på lysarkene. Merket. |
+| F6 Optimal delstruktur | Tema 1 (begrep og snubletråd, lysark 30–31) | |
+| F7 Overlappende delinstanser | Tema 1 (begrep), tema 2 (rekursjonstre og memo) | |
+| F8 Stavkapping og LCS | Tema 3, 4 og algoritmebanken | |
+| F9 0-1 ryggsekk | Tema 5 (KNAPSACK, KNAPSACK′, tilbakesporing) | Appendiks E: NP-hardhet er merket som forelesning 13 |
+| Z1–Z2 problem og tilleggskrav | Tema 3, 4 og 5 (Input og Output) | |
+| Z3 trinn for trinn | Alle simuleringer | |
+| Z4 korrekthet | Tema 3, 4 og 5 (Korrekthet-avsnitt) | |
+| Z5 styrker og svakheter | Tema 2 (memo og bottom-up), tema 8 (huskeregler) | |
+| Z6 kjøretid under ulike omstendigheter | Kjøretidsutledning i tema 3, 4 og 5, og i algoritmebanken | |
+| Z7–Z8 datastrukturer | Ikke relevant. DP bruker tabeller, og de er beskrevet i tema 2–5 | |
+| Z9–Z10 problem, input og output | Tema 3, 4 og 5 | |
+
+**Ikke gjort i denne runden (venter til samlet sluttkontroll etter forelesning 14):** kontroll av hvert steg på mobil og iPad, og eksamens- og øvingskort (jf. instruksen).
+
 **Sluttkontroll før godkjenning (runde 2, 2026-11-28):**
 - *Pseudokode mot lysarkene (bilde og tekst):* CUT-ROD (p. 49), BOTTOM-UP-CUT-ROD (p. 80), FUNC′ (p. 118), DYNAMIC-PROGRAMMING (p. 120, med prim på linje 5), LCS-LENGTH (p. 196–208), PRINT-LCS (p. 216 og 221), Knapsack (p. 236–238) og KNAPSACK′ (p. 249–256) er kontrollert linje for linje. Rettet: LCS-LENGTH linje 1 er nå `new: b[1 : m, 1 : n], c[0 : m, 0 : n]`, som på lysarkene. Ikke med: BOTTOM-UP (generell, p. 128–134), som ikke simuleres og er ikke vist. Utelatt: DYNAMIC-PROGRAMMING′ (p. 122), fordi den gjentar FUNC′.
 - *CLRS 14.1 og tilbakesporing:* PRINT-CUT-ROD-SOLUTION er CLRS 14.1 og står merket. Tilbakesporingen i ryggsekken har ingen pensumpseudokode. Den vises med KNAPSACK′-koden uten aktiv linje, og forklaringen står i den gule boksen.
 - *Nettundersøkelse av 0/1-knapsack:* Ravensmove Knapsack DP Visualizer (`ravensmove.com/tools/knapsack-dp-visualizer`) og W3Schools DSA-knapsack (`w3schools.com/dsa/dsa_ref_knapsack.php`) er åpnet. Felles med vår løsning: gjenstander som rader, kapasitet som kolonner, og den valgte cellen markert. Ravensmove har i tillegg en liste over valgte gjenstander og en legende. Vurdering: strukturen beholdes, fordi den allerede viser gjenstander med vekt og verdi i radetiketten, både valg av ta med og la være med tall, og tilbakesporingen med sekken. En legende er ikke brukt, jf. regel 16.
 - *Farger:* variabelnavn i den gule boksen har samme farge som variabelpanelet og tabellen (`colorSteps`). Rekursjonstreet, tabellene og LCS-pilene er uendret.
 - *Formler først:* i banneren står den generelle formelen først, og tallene i forklaringen etterpå (BOTTOM-UP-CUT-ROD, LCS, ryggsekk, rekursjonstreet).
-- *Pseudokodefarger:* pseudokoden bruker den delte paletten `PSEUDO_COL`, som er uendret. Variablene `x`, `y`, `w`, `v`, `K`, `b` og `c` har derfor ikke samme farge i pseudokoden som i panelet og den gule boksen. Det er et kjent avvik. `PSEUDO_COL` er ikke endret, fordi den brukes av godkjente forelesninger.
+- *Pseudokodefarger:* løst i runde 3, se under. Den globale paletten `PSEUDO_COL` er uendret.
 - *Kontroll i nettleseren:* alle steg i de åtte simuleringene er lest med tekstkontroll (ingen rå markup, `undefined`, `NaN` eller `null`). Et utvalg steg er kontrollert med skjermbilde etter endringene (LCS steg 14, ryggsekk steg 12 og tilbakesporing steg 6). Ikke alle steg er tatt som skjermbilde etter fargeendringen.
 - *Desktop 1280 × 900:* alle åtte simuleringene: seksjonen er 790 px, knappene slutter på 836 px, og det er ingen intern scrolling.
 - *iPad 768 px:* ingen sideoverløp på temasidene 1–8. Ryggsekken er kontrollert med skjermbilde (tabell, gul boks, knapper og pseudokode synlige).
@@ -818,7 +848,6 @@ Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_k
 
 **Åpne punkter før godkjenning:**
 1. Tema 6 bygger på eksamensoppgaver. Rekurrensene er ikke kontrollert mot løsningsforslag, fordi eksamensoppgavene ikke er gjennomgått ennå (jf. instruksen).
-2. Pseudokodefargene for `x`, `y`, `w`, `v`, `K`, `b` og `c` (se over).
 3. Rekursjonstreet og memo-treet på telefon ligger i rulleboks, ikke skalert, for å beholde tekststørrelsen.
 4. Øving 6 og eksamenskortene er ikke gjennomgått.
 
