@@ -290,7 +290,6 @@ export function T4({ P = true } = {}) {
         <li><b className="c-blue">Grunntilfelle:</b> {rt("vis at $P(0)$ er sann. Det er det første trinnet.")}</li>
         <li><b className="c-purple">Induksjonssteg:</b> {rt("anta at $P(n-1)$ er sann (induksjonshypotesen), og vis at $P(n)$ da også er sann.")}</li>
       </ol>
-      <div className="rule"><b>Svak induksjon:</b> {rt("bruk bare $P(n-1)$. Passer til løkker.")} <b>Sterk induksjon:</b> {rt("anta $P(k)$ for alle $k < n$. Passer når steget trenger flere mindre tilfeller.")}</div>
       <p className="small muted">Vi trenger ikke å sjekke hvert trinn. Grunntilfellet og steget gjør det for alle n.</p>
     </div>
   );
