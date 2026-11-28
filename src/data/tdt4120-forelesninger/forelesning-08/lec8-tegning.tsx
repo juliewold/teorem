@@ -1,7 +1,7 @@
 // Migrert fra TDT4120-artifacten (32-lec8-tegning.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { AlgoPlayer, CL2, StartArray } from "../shared/felles-simuleringer-clrs";
-import { CL } from "../shared/felles-algoritmefigurer";
+import { CL } from "../shared/felles-farger";
 import { VARC } from "../shared/felles-farger";
 
 // ---------- Grafer: tegning og simuleringer (forelesning 8) ----------

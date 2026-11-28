@@ -8,21 +8,9 @@ import { VB } from "./felles-komponenter";
 // Brukes i forelesning 1–3 og i algoritmebanken. Hvert element har en stabil id,
 // så det glir fra plass til plass når posisjonen endres (CSS-overganger).
 // Fargene betyr det samme i alle algoritmene:
-export const CL = {
-  blu: "#2563eb",  // deling: piler og bokser som ikke er flettet ennå (læreboka)
-  grn: "#16a34a",  // fletting: piler opp til det flettede segmentet
-
-  cur: "#f59e0b",  // aktivt område / området som sorteres
-  ptr: "#a855f7",  // peker: i, q, head, midten
-  cmp: "#0891b2",  // element vi sammenligner nå (turkis, ikke samme farge som variabelen i)
-  mval: "#ca8a04", // m: største tallet så langt
-  mov: "#ec4899",  // høyre side / flyttes / større enn
-  piv: "#f97316",  // pivot / nøkkel (key) / x
-  ok:  "#22c55e",  // ferdig, sortert, funnet
-  out: "#14b8a6",  // skrevet nå, på vei til endelig plass
-  idle:"#94a3b8",  // ikke aktiv
-  bad: "#ef4444"   // fjernes / feil
-};
+// CL ligger i felles-farger.ts (importfri fil), for å unngå importsyklus. Re-eksporteres her for eldre importører.
+import { CL } from "./felles-farger";
+export { CL };
 export const LEG_STD = [[CL.cur, "Aktivt område"], [CL.cmp, "Venstre"], [CL.mov, "Høyre / flyttes"], [CL.out, "Skrevet nå"], [CL.ok, "Ferdig"]];
 
 export const colX = (k, n) => (k + 0.5) / n * 100;           // prosent av bredden: senter i kolonne k (0-basert)

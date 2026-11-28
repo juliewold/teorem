@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
-import { CL } from "../shared/felles-algoritmefigurer";
+import { CL } from "../shared/felles-farger";
 
 // ---------- Forelesning 8: traversering med pseudokoden fra lysarkene (forelesn08_kort) ----------
 // BFS: trykt 866–868 (PDF 210–212). DFS(G) og DFS-Visit: trykt 352–354 (PDF 92–93).
