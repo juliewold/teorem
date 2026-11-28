@@ -320,11 +320,16 @@ export const ALG_BANK = [
       correctness: "Løkkeinvariant: hver node med indeks større enn i er rot i en maks-heap før hvert kall. Bladene er heaper med ett element.",
       pre: ["Tabellen A har n elementer. Ingen antakelser om rekkefølgen."],
       props: ["In-place", "Bygger heapen i lineær tid", "Første steg i Heapsort"] },
-    { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS },
+    { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS,
+      pre: ["Make-Set(x) må kalles for hvert element før Find-Set eller Union bruker x."],
+      runtime: "Make-Set: $\\Theta(1)$. Find-Set og Union: amortisert $O(\\alpha(n))$ med union etter rang og pekerkomprimering.",
+      correctness: "Hver mengde er et tre der roten er representanten. Find-Set(u) og Find-Set(v) er like hvis og bare hvis u og v er i samme mengde.",
+      props: ["Input: elementer x og y. Output: representant (Find-Set), eller sammenslått mengde (Union)", "Datastruktur: skog med foreldrepekere x.p og rang x.rank", "Minnebruk: $\\Theta(n)$ for n elementer", "Egenskap: Find-Set(u) ≠ Find-Set(v) betyr at kanten (u, v) ikke lager en sykel"] },
     { n: "Connected-Components og Same-Component", l: "9", d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen nodene i hver kant. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: slideCode("Connected-Components(G)", CC_LINES),
       runtime: "$O(V + E \\cdot \\alpha(V))$ med union by rank og pekerkomprimering.",
       correctness: "Etter at alle kantene er behandlet, har to noder samme mengde hvis og bare hvis de ligger i samme sammenhengende komponent.",
-      props: ["Bruker Make-Set, Find-Set og Union", "Same-Component er bare riktig etter CONNECTED-COMPONENTS", "Pensum: CLRS 19.1"] },
+      pre: ["Grafen kan være usammenhengende. Hver node er først en egen mengde."],
+      props: ["Input: graf G. Output: mengdene, én per sammenhengende komponent", "Bruker Make-Set, Find-Set og Union", "Minnebruk: $\\Theta(V)$", "Same-Component er bare riktig etter CONNECTED-COMPONENTS", "Pensum: CLRS 19.1"] },
   ] },
   { cat: "Traversering i grafer", items: [
     { n: "BFS (bredde-først-søk)", l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS,
@@ -345,9 +350,19 @@ export const ALG_BANK = [
       props: ["Input: rettet graf G. Output: hver node merket med sin komponent", "Datastruktur: G, G^T og sluttidene f", "Minnebruk: $\\Theta(V + E)$ for G^T", "Komponentene kan sorteres topologisk"] }
   ] },
   { cat: "Minimale spenntrær", items: [
-    { n: "Generic-MST", l: "9", d: "Den generelle metoden som Kruskal og Prim bygger på. Legger til trygge kanter.", pseudo: GENMST_CODE, simRef: () => SimCutLight },
-    { n: "MST-Kruskal", l: "9", d: "Legger til den letteste kanten som ikke lager en sykel.", pseudo: () => KR_CODE, simRef: () => SimKruskal },
-    { n: "MST-Prim", l: "9", d: "Vokser ett tre fra en startnode ved å legge til den letteste kanten ut av treet.", pseudo: () => PR_CODE, simRef: () => SimPrim }
+    { n: "Generic-MST", l: "9", d: "Den generelle metoden som Kruskal og Prim bygger på. Legger til trygge kanter.", pseudo: GENMST_CODE, simRef: () => SimCutLight,
+      pre: ["Grafen G er sammenhengende, urettet og har vekter w."],
+      runtime: "Avhenger av hvordan de trygge kantene finnes. For Kruskal og Prim: se oppføringene under.",
+      correctness: "Invariant: A er alltid en del av et minimalt spenntre. En lett kant over et snitt som respekterer A er trygg, så A ∪ {(u, v)} er fortsatt del av et minimalt spenntre.",
+      props: ["Input: graf G og vekter w. Output: et minimalt spenntre A", "Datastruktur: mengden A av kanter", "Minnebruk: $\\Theta(V)$ for A", "Egenskap: snittet må respektere A, ikke bare være lett"] },
+    { n: "MST-Kruskal", l: "9", d: "Legger til den letteste kanten som ikke lager en sykel.", pseudo: () => KR_CODE, simRef: () => SimKruskal,
+      pre: ["Grafen er sammenhengende. Ellers gir Kruskal en skog, ikke et spenntre.", "Sorteringen er sammenligningsbasert."],
+      correctness: "Hver kant som legges til, er en lett kant over et snitt som respekterer A. Derfor er den trygg, og Kruskal er et Generic-MST.",
+      props: ["Input: graf G og vekter w. Output: kantene A i et minimalt spenntre", "Datastruktur: kantliste sortert på vekt, og disjunkte mengder (skog)", "Minnebruk: $\\Theta(V + E)$", "Grådig: letteste kant som ikke lager sykel"] },
+    { n: "MST-Prim", l: "9", d: "Vokser ett tre fra en startnode ved å legge til den letteste kanten ut av treet.", pseudo: () => PR_CODE, simRef: () => SimPrim,
+      pre: ["Grafen er sammenhengende. Prim dekker bare komponenten til startnoden r."],
+      correctness: "Kanten (π(u), u) som legges til, er den letteste kanten over snittet mellom treet og resten av grafen. Derfor er den trygg.",
+      props: ["Input: graf G, vekter w og startnode r. Output: forgjengere π, og kantene i treet", "Datastruktur: prioritetskø Q (binær haug) med key og π", "Minnebruk: $\\Theta(V)$ for Q, key og π", "Nøkkelen er én kants vekt, ikke en korteste avstand fra r"] }
   ] },
   { cat: "Korteste vei fra én node", items: [
     { n: "Dijkstra", l: "10", d: "Korteste vei fra én node når alle kanter har ikke-negative vekter.", pseudo: () => DJ_CODE, simRef: () => SimDijkstra },
