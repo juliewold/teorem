@@ -47,7 +47,7 @@ export const LECTURE6 = {
             </ul>
             <h3>Delinstansgrafen</h3>
             <p>{rt("En node per delinstans, og en kant fra en delinstans til de den bruker. Kantene danner ingen sykler. Da finnes det et grunntilfelle, og vi kan løse delinstansene i en rekkefølge der alt vi trenger er ferdig.")}</p>
-            <div className="warn"><b>Snubletråd:</b> {rt("lengste enkle vei ser ut som korteste vei, men den har ikke optimal delstruktur. Lengste vei $1 \\to 2$ er $1 \\to 3 \\to 2$, og lengste vei $2 \\to 4$ er $2 \\to 3 \\to 4$. Setter vi dem sammen, går vi innom node 3 to ganger. Sjekk alltid om delløsningene kan settes sammen.")}</div>
+            <div className="warn"><b>Snubletråd (lysark 30–31):</b> {rt("lengste enkle vei ser ut som korteste vei, men den har ikke optimal delstruktur. Lengste vei $1 \\to 2$ er $1 \\to 3 \\to 2$, og lengste vei $2 \\to 4$ er $2 \\to 3 \\to 4$. Setter vi dem sammen, går vi innom node 3 to ganger. Sjekk alltid om delløsningene kan settes sammen.")}</div>
             <h3>Gjenkjenn problemet</h3>
             <ol className="plain">
               <li>{rt("Kan vi dele instansen i mindre instanser av samme type?")}</li>
@@ -55,8 +55,6 @@ export const LECTURE6 = {
               <li>{rt("Dukker de samme delinstansene opp flere ganger? Hvis ikke, er splitt og hersk nok.")}</li>
             </ol>
             <ExamSection ids={["e22d-3"]} />
-            <h3>Andre DP-problemer</h3>
-            <p>{rt("Oppgavene i tema 6 bruker de samme trinnene. Det er eksamensoppgaver, og de er ikke pensum utover dette.")}</p>
           </div>
         );
       }
@@ -67,7 +65,7 @@ export const LECTURE6 = {
           <div>
             <div className="rule"><b>Rekursjon:</b> {rt("løser delproblemene om igjen hver gang de trengs.")} <b>Memoisering (top-down):</b> {rt("rekursjon som lagrer svaret første gang.")} <b>Bottom-up:</b> {rt("fyll tabellen fra de minste delproblemene til den største.")}</div>
             <h3>Rekursjonstreet for Cut-Rod(4)</h3>
-            <p>{rt("Hver node er ett kall. Oransje stiplede kall er delproblemer vi har sett før. Kallene er gjort uten lagring, så de regnes ut på nytt.")}</p>
+            <p>{rt("Hver node er ett kall. Oransje kall er delproblemer vi har sett før. Uten lagring regnes de ut på nytt.")}</p>
             <SimRodRecursion />
             <h3>Memoisering: slå opp i stedet</h3>
             <p>{rt("Samme tre, men når et delproblem er i cachen, slår vi det opp. Da trenger vi ikke å regne ut treet under det.")}</p>
@@ -113,7 +111,7 @@ export const LECTURE6 = {
             <p>{rt("Lysarkene regner ut prisen. For å vite hvilke biter som gir prisen, lagrer vi også $s[j]$: første bit i den beste løsningen for lengde $j$. Se CLRS 14.1. Det står ikke på lysarkene.")}</p>
             <SimRodPrint />
             <h3>Kjøretid</h3>
-            <RuntimeDerivation title="BOTTOM-UP-CUT-ROD" code={[["1", "let r[0 : n]"], ["2", "r[0] = 0"], ["3", "for j = 1 to n"], ["4", "  q = −∞"], ["5", "  for i = 1 to j"], ["6", "    q = max(q, p[i] + r[j − i])"], ["7", "  r[j] = q"], ["8", "return r[n]"]]} cols={["Antall ganger"]} lineColors={{ "3": "purple", "4": "teal", "5": "orange", "6": "pink", "7": "green" }} rows={[{ line: "1", code: "let r[0 : n]", counts: ["1"], why: "én gang" }, { line: "3", code: "for j = 1 to n", counts: ["$n$"], why: "én runde per lengde $j$" }, { line: "4", code: "q = −∞", counts: ["$n$"], why: "én gang per $j$" }, { line: "5", code: "for i = 1 to j", counts: ["$\\frac{n(n + 1)}{2}$"], why: "$j$ runder for hver $j$, altså $1 + 2 + \\dots + n$" }, { line: "6", code: "q = max(…)", counts: ["$\\frac{n(n + 1)}{2}$"], why: "én gang per runde i den indre løkken" }, { line: "7", code: "r[j] = q", counts: ["$n$"], why: "én gang per $j$" }]} sums={["[[purple:$n$]] + [[teal:$n$]] + [[pink:$\\frac{n(n + 1)}{2}$]] + [[green:$n$]] = [[green:$\\Theta(n^2)$]]"]} result="$\\Theta(n^2)$. To løkker, og den indre går $j$ ganger for hver $j$. Hentingen av kuttene tar $O(n)$." />
+            <RuntimeDerivation title="BOTTOM-UP-CUT-ROD" code={[["1", "let r[0 : n]"], ["2", "r[0] = 0"], ["3", "for j = 1 to n"], ["4", "  q = −∞"], ["5", "  for i = 1 to j"], ["6", "    q = max(q, p[i] + r[j − i])"], ["7", "  r[j] = q"], ["8", "return r[n]"]]} cols={["Antall ganger"]} lineColors={{ "3": "purple", "4": "teal", "5": "orange", "6": "pink", "7": "green" }} rows={[{ line: "1", code: "let r[0 : n]", counts: ["1"], why: "én gang" }, { line: "3", code: "for j = 1 to n", counts: ["$n$"], why: "én runde per lengde $j$" }, { line: "4", code: "q = −∞", counts: ["$n$"], why: "én gang per $j$" }, { line: "5", code: "for i = 1 to j", counts: ["$\\frac{n(n + 1)}{2}$"], why: "$j$ runder for hver $j$, altså $1 + 2 + \\dots + n$" }, { line: "6", code: "q = max(…)", counts: ["$\\frac{n(n + 1)}{2}$"], why: "én gang per runde i den indre løkken" }, { line: "7", code: "r[j] = q", counts: ["$n$"], why: "én gang per $j$" }]} sums={["[[purple:$n$]] + [[teal:$n$]] + [[orange:$\\frac{n(n + 1)}{2}$]] + [[pink:$\\frac{n(n + 1)}{2}$]] + [[green:$n$]] = [[green:$\\Theta(n^2)$]]"]} result="$\\Theta(n^2)$. To løkker, og den indre går $j$ ganger for hver $j$. Hentingen av kuttene tar $O(n)$." />
             <ExamSection ids={["e26a-10", "e25a-12"]} />
           </div>
         );
@@ -123,6 +121,8 @@ export const LECTURE6 = {
       id: 4, title: "LCS", C: function T6t4() {
         return (
           <div>
+            <div className="rule"><b>Input:</b> {rt("to tegnfølger $X = x_1 \\dots x_m$ og $Y = y_1 \\dots y_n$.")}</div>
+            <div className="rule"><b>Output:</b> {rt("lengden på den lengste felles delsekvensen, og en slik delsekvens.")}</div>
             <div className="rule"><b>Delsekvens:</b> {rt("tegn fra teksten i samme rekkefølge, men ikke nødvendigvis etter hverandre. $ABD$ er en delsekvens av $ABCBDAB$.")}</div>
             <div className="rule"><b>Prefiks:</b> {rt("$X_i$ er de $i$ første tegnene i $X$, og $Y_j$ er de $j$ første tegnene i $Y$. Tomt prefiks er $X_0$ og $Y_0$.")}</div>
             <h3>Rekurrensen</h3>
@@ -173,9 +173,9 @@ export const LECTURE6 = {
       id: 6, title: "Andre DP-problemer", C: function T6t6() {
         return (
           <div>
-            <div className="rule">{rt("De samme trinnene gjelder her: definer delinstansen, finn beslutningen, skriv rekurrensen, velg rekkefølgen, og regn ut kjøretiden. Disse oppgavene er eksamensoppgaver, og de er ikke pensum utover dette.")}</div>
+            <div className="rule">{rt("Eksamensoppgaver som bruker de samme trinnene som i tema 1–5. Prøv med trinnene først, og les svaret etterpå.")}</div>
             <h3>Ord i en tekst (2023 aug.)</h3>
-            <p>{rt("Delinstansen er et suffiks av teksten, så det er bare $n$ delinstanser. Prøv hvert gyldige første ord, og løs resten med memoisering. Hopp over ord som ikke kan stå ved siden av det forrige. Det ligner stavkapping, men naboregelen må med.")}</p>
+            <p>{rt("Delinstansen er et suffiks av teksten, så det er bare $n$ delinstanser. For hvert gyldig første ord løser vi resten med memoisering. Ord som ikke kan stå ved siden av det forrige, hoppes over. Det ligner stavkapping, men naboregelen må med.")}</p>
             <ExamSection ids={["e23a-19"]} />
             <h3>Boder på en ring (2026 aug.)</h3>
             <p>{rt("Ta med bod 1 eller ikke. Hvis den tas med, er bod 2 og bod $n$ utelatt, og resten er en kjede. Hvis ikke, er bod 2 til $n$ en kjede. Velg maksimum. Kjøretid: $\\Theta(n)$.")}</p>
@@ -241,7 +241,6 @@ export const LECTURE6 = {
             <h3>Huskeregler og feller</h3>
             <div className="small" style={{ lineHeight: 1.9 }}>
               <div>{rt("Lengste enkle vei har ikke optimal delstruktur, så DP-oppskriften gjelder ikke for den.")}</div>
-              <div>{rt("0-1 ryggsekk er $\\Theta(nW)$. Det er pseudopolynomisk, ikke polynomisk, og problemet er NP-hardt.")}</div>
               <div>{rt("LCS handler om delsekvenser, ikke delstrenger. Tegnene trenger ikke ligge etter hverandre.")}</div>
               <div>{rt("Splitt og hersk har ingen overlappende delinstanser, så memoisering gir ingen gevinst.")}</div>
               <div>{rt("Klarer du ikke å skrive rekurrensen med bare delinstansene, mangler du beslutningen.")}</div>
