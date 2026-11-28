@@ -403,6 +403,20 @@ og RANDOMIZED-QUICKSORT (`s. 480–481`, `RQ_CODE`). Algoritmebanken bruker de s
   MERGE-SORT (s. 280–284) og PARTITION (s. 154–161). Lokale kopier av pensumheftet og lysarkene ligger i `Algdat`-mappen.
 - Fjernet: tomme kall og legender. Quicksort har 83 steg og Randomized-Quicksort 124 steg.
 
+**Runde 8, 2026-11-28 (Merge-Sort, bygget om):** Kun Merge-Sort er endret. Quicksort, Randomized-Quicksort og Binærsøk er ikke endret i denne runden.
+- **Figuren er en vertikal utvikling.** Hver rad er ett nivå i rekursjonstreet (A, halvdelene, enkeltelementene), eller én fase i flettingen.
+  Tidligere rader blir stående. Nye rader legges nederst, og de flyttes ikke.
+- **Indekser over elementene** i alle rader. I L- og R-radene er indeksene lokale (1 og 2 i hver kopi), slik at de samsvarer med L[i] og R[j].
+- **Delarrayene har egne rammer.** Det aktive kallet har en tykk svart ramme og en overskrift, for eksempel «Kall 3: MERGE-SORT(A, 1, 1)».
+- **p, q og r** vises under den aktive raden med hver sin farge. **i** (blå) og **j** (oransje) har stiplede rammer og bokstaver under elementet.
+  **k** (fuchsia) markerer plassen i målsegmentet som skal få neste element.
+- **L og R ligger under segmentet de kommer fra**, med ∞ som vaktpost. **Målsegmentet** i A vises med alle plassene, også tomme.
+  Skrevne tall blir stående, og en pil viser hvor hvert tall kommer fra.
+- **Forklaringen** bruker de samme fargene som figuren. Sammenligningen står som `L[i] ≤ R[j]?`, med elementboksene 4 og 1 i farge.
+  Den viser at sammenligningen er usann, at 1 skrives til A[k], og hvordan j økes.
+- **Layout.** Variablene står ved siden av hverandre. Pseudokoden har fast maks høyde, så forklaringen er synlig samtidig.
+- Alle 62 steg er lest i nettleseren uten rå markup. Figuren er kontrollert på desktop og mobil (375 px). Ingen sideoverløp.
+
 **Ikke gjennomført i denne runden:**
 - Visuell kontroll på mobil (375 px), nettbrett (768 px) og desktop (1280 px) for alle temasidene.
 - Visuell kontroll av DCSkjema, Induksjon, QsRuntimeFig, rekurrenssidene (tema 2), masterteoremet (tema 6) og eksamensrepetisjonen (tema 8).
