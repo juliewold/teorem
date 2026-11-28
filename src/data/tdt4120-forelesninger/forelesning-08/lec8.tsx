@@ -45,7 +45,7 @@ const EX_MAT = { u: [0, 1, 0, 1, 0, 0], v: [0, 0, 0, 0, 1, 0], w: [0, 0, 0, 0, 1
 // Graf, naboliste og nabomatrise side om side. Kanten u → v har samme farge i alle tre.
 function RepFig() {
   const hi = (a, b) => a === "u" && b === "v";
-  const nodes = DIR_EX.map(n => ({ ...n, fill: n.id === "u" || n.id === "v" ? "#fef3c7" : "#ffffff", stroke: n.id === "u" || n.id === "v" ? CL.cur : "#94a3b8" }));
+  const nodes = DIR_EX.map(n => ({ ...n, state: "w", hl: n.id === "u" || n.id === "v" }));
   const edges = DFS_EDGES.map(([a, b]) => ({ u: a, v: b, kind: hi(a, b) ? "cur" : "plain" }));
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, alignItems: "start", margin: "8px 0" }}>
@@ -98,7 +98,7 @@ function BfsPathFig() {
   const tree = [["s", "r"], ["s", "w"], ["r", "v"], ["w", "t"], ["w", "x"], ["t", "u"], ["x", "y"]];
   const path = new Set(["s-w", "w-x", "x-y"]);
   const onPath = v => ["s", "w", "x", "y"].includes(v);
-  const nodes = V.map(v => ({ id: v, x: pos[v][0], y: pos[v][1], label: v, sub: "d=" + D[v], fill: onPath(v) ? "#fef3c7" : "#ffffff", stroke: onPath(v) ? CL.cur : "#94a3b8", tag: v === "s" ? "start" : undefined }));
+  const nodes = V.map(v => ({ id: v, x: pos[v][0], y: pos[v][1], label: v, state: "w", hl: onPath(v), tag: v === "s" ? "start" : undefined, sub: [["d=" + D[v], "#d97706"]] }));
   const edges = tree.map(([a, b]) => ({ u: a, v: b, kind: path.has(a + "-" + b) || path.has(b + "-" + a) ? "cur" : "tree" }));
   return (
     <div style={{ textAlign: "center" }}>
