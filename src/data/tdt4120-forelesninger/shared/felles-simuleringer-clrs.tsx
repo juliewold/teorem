@@ -11,7 +11,7 @@ import { VizLegend } from "./felles-algoritmevisualisering";
 
 // Kodepanel: viser bare blokken som er aktiv nå (og hovedprosedyren). "Vis hele" åpner resten.
 // Pseudokodepanelet er kompakt og rullbart: hele pseudokoden er med, og den aktive linjen rulles inn i synsfeltet.
-export function CodePanel({ lines, active, next }) {
+export function CodePanel({ lines, active, next, maxH = 380 }) {
   const boxRef = React.useRef(null);
   const actKey = active.map(String).join(",") + "|" + (next || []).map(x => String(x.n)).join(",");
   React.useEffect(() => {
@@ -22,7 +22,7 @@ export function CodePanel({ lines, active, next }) {
     box.scrollTop = Math.max(0, el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2);
   }, [actKey]);
   return (
-    <div ref={boxRef} style={{ position: "relative", border: "1px solid var(--line)", borderRadius: 10, background: "var(--surface)", fontSize: 15, overflow: "auto", maxHeight: 380, overflowX: "auto" }}>
+    <div ref={boxRef} style={{ position: "relative", border: "1px solid var(--line)", borderRadius: 10, background: "var(--surface)", fontSize: 15, overflow: "auto", maxHeight: maxH, overflowX: "auto" }}>
       <div style={{ position: "sticky", top: 0, zIndex: 1, padding: "4px 10px", background: "var(--line)", fontWeight: 800 }}>Pseudokode</div>
       {lines.map((l, k) => {
         if (l.hdr) return <div key={k} style={{ padding: "4px 10px", fontWeight: 800, color: "var(--muted)", borderTop: "1px solid var(--line)" }}>{l.t}</div>;

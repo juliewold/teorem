@@ -28,8 +28,8 @@ export const VAR3 = {
 //   [[g:12]]  grønn elementboks: ferdig, funnet eller skrevet
 //   [[p:p]]   farget variabeltekst (roller: p, q, r, i, j, k, key, v, x, n, A, L, R, m, nx)
 //   $...$     matematikk
-const BOXKIND = { b: "", sq: "", o: " sqo", cmp: " sqo", g: " sqg", out: " sqg", sorted: " sqg", found: " sqg", ok: " sqg", nx: " sqx" };
-const CSS_OF_BOX = { sqo: { borderColor: BOX_ORANGE, background: BOX_ORANGE_BG, color: BOX_ORANGE }, sqg: { borderColor: BOX_GREEN, background: BOX_GREEN_BG, color: BOX_GREEN }, sqx: { borderColor: "#4f46e5", background: "#e0e7ff", color: "#4f46e5" } };
+const BOXKIND = { b: "", sq: "", o: " sqo", cmp: " sqo", g: " sqg", out: " sqg", sorted: " sqg", found: " sqg", ok: " sqg", nx: " sqx", bi: " sqi", oj: " sqo" };
+const CSS_OF_BOX = { sqo: { borderColor: BOX_ORANGE, background: BOX_ORANGE_BG, color: BOX_ORANGE }, sqg: { borderColor: BOX_GREEN, background: BOX_GREEN_BG, color: BOX_GREEN }, sqx: { borderColor: "#4f46e5", background: "#e0e7ff", color: "#4f46e5" }, sqi: { borderColor: VAR3.i, background: "#dbeafe", color: VAR3.i } };
 export function rich3(s) {
   if (typeof s !== "string") return s;
   const toks = s.split(/(\[\[\w+:[^\]]*\]\]|\{\{\w+:[^}]*\}\})/);
@@ -53,8 +53,15 @@ export function rich3(s) {
 export const c = (role, s) => "[[" + role + ":" + s + "]]";
 
 // Variabelpanelet: navn og verdi i farge, uten bokser.
-function VarPanel({ vars }) {
+function VarPanel({ vars, inline }) {
   if (!vars || !vars.length) return null;
+  if (inline) {
+    return (
+      <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10, display: "flex", flexWrap: "wrap", gap: "4px 14px" }}>
+        {vars.map(([name, val, col], k) => <span key={k} style={{ fontSize: 16, fontWeight: 800, color: col }}>{name} = {val === null || val === undefined ? "–" : val}</span>)}
+      </div>
+    );
+  }
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10 }}>
       {vars.map(([name, val, col], k) => (
@@ -68,7 +75,7 @@ const MIN_EXPL = 134;   // den gule boksen har fast minimumshøyde, så den ikke
 
 // Felles simuleringsramme. Hvert steg har: line (aktiv pseudokodelinje), nxt, eq (overskrift i den gule boksen),
 // txt (forklaring), cond (svar på et ja/nei-spørsmål), vars ([navn, verdi, farge]) og counters ([navn, verdi]).
-export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, codeH }) {
+export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, codeH, inlineVars = false, pseudoMaxH }) {
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -90,9 +97,9 @@ export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, cod
             <span className="counter" style={{ marginLeft: "auto" }}>Steg {cur + 1}/{steps.length}</span>
           </div>
           <div style={{ marginTop: 8 }}>
-            <CodePanel lines={codeLines} active={active} next={st.nxt} />
+            <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={pseudoMaxH} />
           </div>
-          <VarPanel vars={st.vars} />
+          <VarPanel vars={st.vars} inline={inlineVars} />
           <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: explH, boxSizing: "border-box" }} aria-live="polite">
             {st.eq && <div style={{ fontSize: 17, fontWeight: 800 }}>{rich3(st.eq)}</div>}
             {st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich3(st.txt)}</div>}
