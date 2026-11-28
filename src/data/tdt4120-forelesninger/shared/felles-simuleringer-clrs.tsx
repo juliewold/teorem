@@ -12,7 +12,7 @@ import { VizLegend } from "./felles-algoritmevisualisering";
 // Kodepanel: viser bare blokken som er aktiv nå (og hovedprosedyren). "Vis hele" åpner resten.
 // Pseudokodepanelet er kompakt og rullbart: hele pseudokoden er med, og den aktive linjen rulles inn i synsfeltet.
 // wrap: lange kodelinjer brytes i stedet for å klippes (opt-in, standard er uendret).
-export function CodePanel({ lines, active, next, maxH = 380, dense = false, wrap = false }) {
+export function CodePanel({ lines, active, next, maxH = 380, dense = false, wrap = false, pal }) {
   const boxRef = React.useRef(null);
   const actKey = active.map(String).join(",") + "|" + (next || []).map(x => String(x.n)).join(",");
   React.useEffect(() => {
@@ -33,7 +33,7 @@ export function CodePanel({ lines, active, next, maxH = 380, dense = false, wrap
         const nxTag = nx ? (nx.tag || (nx.c === "ja" ? "sant → denne" : "usant → denne")) : "";
         return (
           <div key={k} data-active={on ? "1" : undefined} style={{ padding: "1px 10px", whiteSpace: wrap ? "pre-wrap" : "pre", fontFamily: "ui-monospace, Menlo, monospace", background: on ? "#fde68a" : nxBg, fontWeight: on || nx ? 800 : 400, color: "var(--fg)", lineHeight: dense ? 1.3 : 1.5, borderLeft: nx ? "4px solid " + (nx.c === "ja" ? "var(--green)" : "var(--red)") : "4px solid transparent" }}>
-            <span style={{ display: "inline-block", width: 26, color: "var(--muted)" }}>{l.ln || ""}</span>{colorPseudo(l.t)}
+            <span style={{ display: "inline-block", width: 26, color: "var(--muted)" }}>{l.ln || ""}</span>{colorPseudo(l.t, pal)}
             {nx && <span style={{ display: "block", fontSize: 13, paddingLeft: 26, color: nx.c === "ja" ? "var(--green)" : "var(--red)" }}>→ {nxTag}</span>}
           </div>
         );
@@ -110,7 +110,7 @@ export function StartTable({ caption, colLabels, rowLabels, cells }) {
 // Algoritmebanken viser bare kode, simulering og kjøretid. Forklaringstekst skjules der.
 export const SimBare = React.createContext(false);
 
-export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit, varsOpen, varsPlain, codeMaxH, wrap, bannerBelow, varsInFig, dense, varNotesCols }) {
+export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit, varsOpen, varsPlain, codeMaxH, wrap, bannerBelow, varsInFig, dense, varNotesCols, pseudoPal }) {
   // Én visning: alle stegene, med den aktive kodelinjen markert.
   const bare = React.useContext(SimBare);
   const measRef = React.useRef(null);
@@ -194,7 +194,7 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
           </div>
         </div>
         <div style={{ flex: fit ? "2 1 0" : "2 1 260px", minWidth: 0, ...(fit ? { overflowY: "auto", minHeight: 0 } : {}) }}>
-          {codeLines && <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={codeMaxH} wrap={wrap} dense={dense} />}
+          {codeLines && <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={codeMaxH} wrap={wrap} dense={dense} pal={pseudoPal} />}
           {!fit && !bare && (st.lexp || ln) && <div style={{ margin: "6px 0", padding: "4px 8px", borderLeft: "4px solid var(--amber)", background: "var(--amber-soft)", fontSize: 13 }}><b>Linje {ln ? ln.ln : active[0]}:</b> {rt(st.lexp || ln.m)}</div>}
           {!varsInFig && varsEl}
         </div>

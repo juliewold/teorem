@@ -209,7 +209,8 @@ export const PSEUDO_TOK = { "S.top": "v-ptr", "Q.head": "v-ptr", "Q.tail": "v-pt
   "π": "v-pi", "TRUE": "pk", "FALSE": "pk", "NIL": "pk", "allocate": "pk", "free": "pk", "insert": "pk", "with": "pk" };
 export const PSEUDO_TOK_RE = new RegExp("(?:\\b(" + Object.keys(PSEUDO_TOK).concat(["for", "to", "while", "and", "if", "else", "return", "error", "key", "A", "i", "j", "n", "m", "k", "u", "v", "Q", "s", "d", "f", "time", "w", "S", "p", "q", "r", "x", "L", "R", "C", "B", "l", "largest", "y", "z", "root"])
   .sort((x, y) => y.length - x.length).map(t => t.replace(/[.]/g, "\\.")).join("|") + ")\\b|(π))", "g");
-export function colorPseudo(text) {
+export function colorPseudo(text, pal) {
+  if (pal) return colorPseudoPal(text, pal);
   const ci = text.indexOf("//");
   const code = ci >= 0 ? text.slice(0, ci) : text;
   const com = ci >= 0 ? text.slice(ci) : "";
@@ -228,6 +229,24 @@ export function colorPseudo(text) {
   }
   if (last < code.length) out.push(<span key={"t" + idx++}>{code.slice(last)}</span>);
   if (com) out.push(<span key="com" className="pcom">{com}</span>);
+  return out;
+}
+
+// Valgfri, lokal palett (opt-in). pal: { navn: CSS-klasse }. Nøkkelord vises i fet skrift som ellers.
+export function colorPseudoPal(text, pal) {
+  const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const names = Object.keys(pal).sort((a, b) => b.length - a.length);
+  const all = names.concat(["for", "to", "downto", "while", "and", "or", "if", "else", "return"]);
+  const re = new RegExp("(?<![A-Za-zÆØÅæøå0-9])(" + all.map(esc).join("|") + ")(?![A-Za-zÆØÅæøå0-9])", "g");
+  const out = [];
+  let last = 0, idx = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) out.push(<span key={"t" + idx++}>{text.slice(last, m.index)}</span>);
+    const t = m[1];
+    out.push(<span key={"t" + idx++} className={Object.prototype.hasOwnProperty.call(pal, t) ? pal[t] : "pk"}>{t}</span>);
+    last = m.index + t.length;
+  }
+  if (last < text.length) out.push(<span key={"t" + idx++}>{text.slice(last)}</span>);
   return out;
 }
 
