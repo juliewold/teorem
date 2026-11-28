@@ -110,7 +110,7 @@ export function StartTable({ caption, colLabels, rowLabels, cells }) {
 // Algoritmebanken viser bare kode, simulering og kjøretid. Forklaringstekst skjules der.
 export const SimBare = React.createContext(false);
 
-export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit, varsOpen, varsPlain, codeMaxH, wrap, bannerBelow }) {
+export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit, varsOpen, varsPlain, codeMaxH, wrap, bannerBelow, varsInFig, dense, varNotesCols }) {
   // Én visning: alle stegene, med den aktive kodelinjen markert.
   const bare = React.useContext(SimBare);
   const measRef = React.useRef(null);
@@ -149,6 +149,17 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
             )}
           </div>
   );
+  const varsEl = (
+    <React.Fragment>
+          <Vars items={st.vars || []} plain={varsPlain} />
+          {!bare && varNotes && (fit ? <details open={varsOpen} style={{ marginTop: 4 }}><summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 13 }}>Variabler</summary><div className="small muted" style={{ marginTop: 4, ...(varNotesCols ? { display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 10 } : {}) }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div></details> : <div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div>)}
+          {st.counters && (
+            <div className="counters" style={{ marginTop: 4, fontSize: 13 }}>
+              {st.counters.map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b style={{ color: c[2] || "var(--fg)" }}>{c[1]}</b></span>)}
+            </div>
+          )}
+    </React.Fragment>
+  );
   return (
     <section data-sim="1" className={fit ? "algofit" : undefined} style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0", ...(fit ? { height: "calc(100vh - 110px)", minHeight: 540, display: "flex", flexDirection: "column", boxSizing: "border-box", overflow: "hidden", padding: 8 } : {}) }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
@@ -162,7 +173,8 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
       {!bare && !fit && start && <div style={{ margin: "6px 0", padding: "6px 8px", border: "1px dashed var(--line)", borderRadius: 10 }}><div className="small" style={{ fontWeight: 800, marginBottom: 4 }}>Eksempel: utgangspunktet før vi starter</div>{start}</div>}
       <div className={fit ? "algofit-body" : undefined} style={fit ? { display: "flex", flexWrap: "nowrap", gap: 12, alignItems: "stretch", marginTop: 6, flex: "1 1 auto", minHeight: 0 } : { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-start", marginTop: 6 }}>
         <div style={{ flex: fit ? "3 1 0" : "3 1 340px", minWidth: 0, position: "relative", ...(fit ? { display: "flex", flexDirection: "column", minHeight: 0 } : {}) }}>
-          {!bannerBelow && bannerEl}          <div style={fit ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column" } : { minHeight: minH }}>{render(st)}</div>
+          {!bannerBelow && bannerEl}          <div style={fit && !varsInFig ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column" } : fit ? { flexShrink: 0 } : { minHeight: minH }}>{render(st)}</div>
+          {varsInFig && varsEl}
           {bannerBelow && bannerEl}
           <div className="row" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
             <button onClick={S.reset} style={{ minHeight: 34 }}>⏮ Start på nytt</button>
@@ -182,15 +194,9 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
           </div>
         </div>
         <div style={{ flex: fit ? "2 1 0" : "2 1 260px", minWidth: 0, ...(fit ? { overflowY: "auto", minHeight: 0 } : {}) }}>
-          {codeLines && <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={codeMaxH} wrap={wrap} />}
+          {codeLines && <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={codeMaxH} wrap={wrap} dense={dense} />}
           {!fit && !bare && (st.lexp || ln) && <div style={{ margin: "6px 0", padding: "4px 8px", borderLeft: "4px solid var(--amber)", background: "var(--amber-soft)", fontSize: 13 }}><b>Linje {ln ? ln.ln : active[0]}:</b> {rt(st.lexp || ln.m)}</div>}
-          <Vars items={st.vars || []} plain={varsPlain} />
-          {!bare && varNotes && (fit ? <details open={varsOpen} style={{ marginTop: 4 }}><summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 13 }}>Variabler</summary><div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div></details> : <div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div>)}
-          {st.counters && (
-            <div className="counters" style={{ marginTop: 4, fontSize: 13 }}>
-              {st.counters.map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b style={{ color: c[2] || "var(--fg)" }}>{c[1]}</b></span>)}
-            </div>
-          )}
+          {!varsInFig && varsEl}
         </div>
       </div>
       {!fit && <div style={{ fontSize: 17, marginTop: 8, lineHeight: 1.5, minHeight: 80 }}>

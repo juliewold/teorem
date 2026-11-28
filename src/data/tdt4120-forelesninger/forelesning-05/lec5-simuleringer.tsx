@@ -44,7 +44,7 @@ export function heapItems(S, roles) {
     row.push({ id: "a" + e, v: fmtv(S.val[e]), x: colX(p - 1, S.n), y: HP_ROW, c: col, glow: r ? r.c : null, tag: r ? r.t : null, tc: r ? r.c : BLK, vc: r ? r.c : null, idx: p, op: 1, dashed: false });
   }
   // Grønn gruppe-ramme rundt den ferdig sorterte delen A[size+1 : n] (bare i Heapsort).
-  const groups = S.size < S.n ? [{ a: colX(S.size, S.n), b: colX(S.n - 1, S.n), y1: HP_ROW - 8, y2: HP_ROW + 74, c: CL.ok }] : [];
+  const groups = S.sortedFrame && S.size < S.n ? [{ a: colX(S.size, S.n), b: colX(S.n - 1, S.n), y1: HP_ROW - 8, y2: HP_ROW + 74, c: CL.ok }] : [];
   const edges = [];
   for (let p = 2; p <= S.size; p++) {
     const par = heapPos(p >> 1), me = heapPos(p);
@@ -81,9 +81,9 @@ export function frame(S, roles) { const it = heapItems(S, roles); return { row: 
 // Felles spiller for forelesning 5. Den er den godkjente AlgoPlayer fra forelesning 4 (fit-layout):
 // gul forklaringsboks, figur, variabelpanel med forklaringer, og hele pseudokoden uten intern scrolling.
 // Legender er utelatt (ingen unødvendige legender). Forklaringen står i den gule boksen og i variabelpanelet.
-export function SimPlayer({ title, steps, codeLines, render, intro, varNotes }) {
+export function SimPlayer({ title, steps, codeLines, render, intro, varNotes, varsInFig, dense, varNotesCols }) {
   return (
-    <AlgoPlayer fit varsOpen varsPlain wrap bannerBelow codeMaxH="none" title={title} steps={steps} codeLines={codeLines} render={render} intro={intro} varNotes={varNotes} />
+    <AlgoPlayer fit varsOpen varsPlain wrap bannerBelow varsInFig={varsInFig} dense={dense} varNotesCols={varNotesCols} codeMaxH="none" title={title} steps={steps} codeLines={codeLines} render={render} intro={intro} varNotes={varNotes} />
   );
 }
 
@@ -234,7 +234,7 @@ export function heapifyCompact(S, i, out, ctx) {
   heapifyCompact(S, m, out, ctx);
 }
 export const HS_STEPS = (() => {
-  const S = heapState(HS_VALUES), out = [], ctx = { swaps: 0 };
+  const S = heapState(HS_VALUES), out = [], ctx = { swaps: 0 }; S.sortedFrame = true;
   out.push(Object.assign({ line: "H1", banner: "HEAPSORT: først BUILD-MAX-HEAP", what: "Vi gjør hele tabellen om til en maks-heap. Da ligger det største på toppen.", vars: [["A.size", S.size]], counters: [["Bytt", 0]] }, frame(S, {})));
   // BUILD-MAX-HEAP er vist i sin egen simulering. Her gjør vi den ferdig i ett steg, så tabellen ikke gjentas.
   { const S0 = heapState(HS_VALUES); buildRun(S0, [], ctx); S.arr = S0.arr; S.val = S0.val; }
@@ -321,7 +321,7 @@ export const PQ_STEPS = (() => {
     i = p;
     push({ line: "K7", banner: `i = [[vi:${i}]]`, what: `Vi fortsetter fra plass [[vi:${i}]].` }, { [i]: HR.key }, [["i", i], ["key", PQ_KEY]]);
   }
-  push({ line: "K5", banner: i === 1 ? `i > 1? Nei, så i = [[vi:1]] er roten` : `forelderen til [[vi:${i}]] er større? Ja`, cond: i === 1 ? "i > 1? Nei" : `A[[[vy:${i >> 1}]]] = {{y:${S.val[S.arr[(i >> 1) - 1]]}}} < {{key:${PQ_KEY}}}? Nei`, nxt: [], then: "Heapegenskapen gjelder igjen, så vi stopper å flytte opp.", what: "Nå er forelderen større enn eller lik nøkkelen, eller vi er i roten." }, { [i]: HR.key }, i > 1 ? [["i", i], ["key", PQ_KEY], ["y", i >> 1]] : [["i", i], ["key", PQ_KEY]]);
+  push({ line: "K5", banner: i === 1 ? `i > 1? Nei, så i = [[vi:1]] er roten` : `A[[[vy:${i >> 1}]]] < key?`, cond: i === 1 ? "i > 1? Nei" : `A[[[vy:${i >> 1}]]] = {{y:${S.val[S.arr[(i >> 1) - 1]]}}} < {{key:${PQ_KEY}}}? Nei`, nxt: [], then: "Heapegenskapen gjelder igjen, så vi stopper å flytte opp.", what: "Nå er forelderen større enn eller lik nøkkelen, eller vi er i roten." }, { [i]: HR.key }, i > 1 ? [["i", i], ["key", PQ_KEY], ["y", i >> 1]] : [["i", i], ["key", PQ_KEY]]);
   // MAX-HEAP-EXTRACT-MAX
   const mx = S.val[S.arr[0]];
   push({ line: "X1", banner: `max = A[1] = {{max:${mx}}}`, what: `Det største er {{max:${mx}}}, på toppen.` }, { 1: HR.max }, [["max", mx, "v-m"]]);
@@ -336,10 +336,10 @@ export const PQ_STEPS = (() => {
 })();
 export function SimPriorityQueue() {
   return (
-    <SimPlayer title="Prioritetskø: MAX-HEAP-INSERT og HEAP-EXTRACT-MAX" steps={ccSteps(PQ_STEPS)} codeLines={[...PQ_CODE, ...HEAPIFY_CODE]}
+    <SimPlayer title="Prioritetskø: MAX-HEAP-INSERT og HEAP-EXTRACT-MAX" steps={ccSteps(PQ_STEPS)} codeLines={PQ_CODE} dense varNotesCols
       legend={[[VARC.key, "key: ny verdi"], [VARC.y, "y: forelder"], [VARC.i, "i"], [VARC.m, "største"], [CL.mov, "Bytter"], [CL.ok, "Riktig plass"]]}
       intro={"En prioritetskø er en maks-heap der vi kan sette inn et tall, og hente ut det største. Toppen A[1] er alltid det største tallet."}
-      varNotes={[["[[vn:n]]", "kapasiteten: høyeste antall elementer heapen kan ha"], ["A.size", "antall elementer i heapen"], ["[[vk:k]]", "den nye verdien, 15, som er husket i I4"], ["[[vkey:key]]", "tallet vi setter inn (15)"], ["[[vi:i]]", "plassen vi flytter oppover"], ["[[vy:y]]", "forelderen til i"], ["[[vm:max]]", "det største tallet, som hentes ut"]]}
+      varNotes={[["[[vn:n]]", "kapasitet, største antall"], ["[[vk:k]]", "ny verdi, husket i I4"], ["[[vkey:key]]", "tallet vi setter inn"], ["[[vi:i]]", "plassen vi flytter opp"], ["[[vy:y]]", "forelderen til i"], ["[[vm:max]]", "største, som hentes ut"]]}
       render={st => <HeapFig st={st} n={PQ_START.length + 1} />} />
   );
 }
