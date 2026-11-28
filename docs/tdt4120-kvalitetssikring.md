@@ -726,3 +726,57 @@ Kilder: pensumheftet 2026 (K1–K3, Z1–Z10, kap. 23.1–23.2), lysarkene `fore
 - Diagonalsjekken d_ii < 0 for å finne negative sykler er en utvidelse, ikke pensumtekst. Den er merket som det i forelesningen.
 - Øvingsoppgaver og eksamenskort er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
 - Simuleringene for Floyd-Warshall og transitiv lukning har 60–70 steg. Ytelsen på mobil er ikke målt.
+
+## Status: forelesning 12 (maksimal flyt)
+
+Kilder: pensumheftet 2026 (L1–L13, Z1–Z10, kap. 24.1–24.3), lysarkene `forelesn12_kort` (239 PDF-sider, alle sider gjennomgått som kontaktark), og eksamenskortene for forelesning 12. Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige, jf. instruksjonen.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| L1 Flytnett, flyt og maks-flyt-problemet | Tema 1 | Kapasitet, kilde, sluk, flytbevaring, flytverdi |
+| L2 Antiparallelle kanter, flere kilder og sluk | Tema 1 og 2 | Ny node på den ene kanten, superkilde og supersluk |
+| L3 Restnettet | Tema 2 | c_f(u, v) med formelen fra lysark 154–157 |
+| L4 Oppheve (cancel) flyt | Tema 2 | Bakoverkanten og flyt som opphæves |
+| L5 Forøkende sti | Tema 2 | Flaskehalsen |
+| L6 Snitt, snittkapasitet | Tema 5 | Definisjon av c(S, T), netto flyt over snitt |
+| L7 Maks-flyt/min-snitt-teoremet | Tema 5 | Lemma 24.4 og Korollar 24.5, og teoremet |
+| L8 Ford-Fulkerson-metoden og Ford-Fulkerson | Tema 3 | Pseudokode fra lysark 172–181, simulering |
+| L9 Edmonds-Karp | Tema 4 | Ford-Fulkerson med BFS, simulering, O(VE²) |
+| L10 Minimalt snitt fra Ford-Fulkerson | Tema 5 | S er noder som kan nås fra s i restnettet |
+| L11 Maksimum bipartitt matching | Tema 6 | Reduksjon med kapasitet 1, simulering |
+| L12 Heltallsteoremet | Tema 3 | Heltallig flyt når kapasitetene er heltall (Teorem 24.10) |
+| L13 Reduksjoner til maks-flyt | Tema 6 | Ferieplan, bildesegmentering, veisperring, baseball-eliminasjon |
+| Z1–Z6 for algoritmer | Problem, forutsetninger, trinnvis utførelse, korrekthet, styrker og svakheter, kjøretid i tema 7 | |
+| Z7–Z8 for datastrukturer | Restnettet G_f og flytmatrisen | |
+| Z9–Z10 for problemer | Input (G, s, t, c) og output (f, S, T) | |
+
+**Pseudokode kontrollert mot lysarkene (PDF-sider):**
+- FORD-FULKERSON-METHOD(G, s, t): PDF 172–176 (linje 1–4). Bekreftet på bilde.
+- FORD-FULKERSON(G, s, t): PDF 177–181 (linje 1–9). Bekreftet på bilde.
+- EDMONDS-KARP: lysarkene nevner den som Ford-Fulkerson med BFS (PDF 176, «Om vi bruker BFS: Edmonds–Karp»). Det finnes ingen egen pseudokode på lysarkene. Vi bruker derfor FORD-FULKERSON med linje 3 som BFS-korteste sti (CLRS 24.2, og «Flett inn BFS» på PDF 183). Dette er en avledning, og det er merket i forelesningen.
+
+**Eksempler:**
+- Ford-Fulkerson med uheldige stier: fire runder, med stiene s a b t, s b a t, s a t og s b t. Maks-flyt 4. Minimalt snitt s–a, s–b.
+- Edmonds-Karp på 4 noder: to runder, med stiene s a t og s b t. Maks-flyt 4.
+- CLRS-nettverket (6 noder): maks-flyt 23. Minimalt snitt med S = {s, v1, v2, v4}, og kantene v1–v3 (12), v4–v3 (7) og v4–t (4). Kapasitet 23.
+- Bipartitt matching: tre og tre noder, med flyt 1 på hver kant i matchingen.
+
+**Endringer i denne gjennomgangen:**
+- `lec12-sim.tsx`: FF_A_CODE er lysarkenes FORD-FULKERSON (linje 1–9). EK_CODE er Edmonds-Karp som avledning av FF. Kjøringene bruker de nye linjenumrene: 1–2, 3, 4 og 5–8.
+- `lec12.tsx`: PseudoBlock for FORD-FULKERSON-METHOD og FORD-FULKERSON er lagt inn. Lemma 24.4 og Korollar 24.5 er lagt inn i snitt-temaet. Hopcroft-Karp er tatt ut, fordi det ikke er pensum. Baseball-eliminasjon er lagt inn som reduksjon fra lysarkene. Kjøretidsderivasjonen for Edmonds-Karp bruker de nye linjene.
+- Eksamenskortene er ikke endret. Plasseringen i temaene er beholdt.
+
+**Utelatt med begrunnelse:**
+- Dualitet og primal-dual-metoden (lysark 7–8 og 117). Ikke pensum (TDT4125).
+- Hopcroft-Karp. Nevnes bare i en lysark-kommentar, og er ikke pensum.
+- Kidney-donasjon som NP-hardt problem (lysark 236–239). Hører til forelesning 13.
+
+**Verifisering:**
+- Nettleser: Ford-Fulkerson med uheldige stier gir 4 runder og minimalt snitt s–a, s–b. Edmonds-Karp på 4 noder gir 2 runder. CLRS-nettverket gir maks-flyt 23, med minimalt snitt v1–v3, v4–v3 og v4–t.
+- Responsivitet: på 375 px er det ingen horisontal sidescroll i noen av de åtte temaene.
+- Build: bestått. Lint av F12-filene og algoritmebanken: ingen feil eller advarsler.
+
+**Åpne punkter i forelesning 12:**
+- Øvingsoppgaver og eksamenskort er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
+- Edmonds-Karp-pseudokoden er en avledning, siden lysarkene ikke har egen pseudokode for den.
+- Bipartitt matching er bare kontrollert mot lysarkene og pensum 24.3, ikke mot øving 12.

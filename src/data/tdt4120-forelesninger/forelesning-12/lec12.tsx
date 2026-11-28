@@ -3,6 +3,7 @@
 import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter";
 import { SimBipMatch, SimEKA, SimEdmondsKarp, SimFFBad, SimFlowBasics, SimMinCut, SimResidual } from "./lec12-sim";
 import { Eks, MSol } from "../forelesning-03/lec3-splitt-og-hersk";
+import { PseudoBlock } from "../forelesning-02a/lec2a";
 
 // ---------- Forelesning 12: Maksimal flyt (ordinært eksamenspensum) ----------
 // Pensum: CLRS kap. 24 (24.1 flytnett, 24.2 Ford-Fulkerson og Edmonds-Karp, 24.3 bipartitt matching).
@@ -65,6 +66,8 @@ export const LECTURE12 = {
           <div>
             <div className="rule"><b>Ford-Fulkerson-metoden:</b> {rt("så lenge det finnes en forøkende sti i restnettet, send flyt langs den. Når det ikke finnes flere, er flyten maksimal.")}</div>
             <div className="rule"><b>Valget av sti er ikke bestemt.</b> {rt("Metoden sier bare «finn en sti». Hvilken sti vi tar, kan avgjøre hvor mange runder vi trenger.")}</div>
+            <PseudoBlock title="Ford-Fulkerson-Method(G, s, t)" lines={["initialize flow f to 0", "while there is an augm. path p in G_f", "\u00a0\u00a0augment flow f along p", "return f"]} />
+            <PseudoBlock title="Ford-Fulkerson(G, s, t)" lines={["for each edge (u, v) ∈ G.E", "\u00a0\u00a0(u, v).f = 0", "while there is a path p from s to t in G_f", "\u00a0\u00a0c_f(p) = min{c_f(u, v): (u, v) is in p}", "\u00a0\u00a0for each edge (u, v) in p", "\u00a0\u00a0\u00a0\u00a0if (u, v) ∈ E", "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0(u, v).f = (u, v).f + c_f(p)", "\u00a0\u00a0\u00a0\u00a0else (v, u).f = (v, u).f − c_f(p)", "return f"]} />
             <SimFFBad />
             <div className="warn"><b>Snubletråd:</b> {rt("med store kapasiteter kan en uheldig sti bare gi en liten økning hver runde. CLRS har et eksempel med kapasiteter på $10^6$, der stiene kan velges slik at det tar $2 \\cdot 10^6$ runder.")}</div>
             <h3>Heltallsteoremet</h3>
@@ -79,6 +82,7 @@ export const LECTURE12 = {
         return (
           <div>
             <div className="rule"><b>Edmonds-Karp:</b> {rt("Ford-Fulkerson der stien finnes med [[sky:BFS]]. BFS gir stien med færrest kanter, så den er alltid den korteste i antall kanter.")}</div>
+            <div className="rule"><b>Pseudokoden:</b> {rt("lysarkene viser Ford-Fulkerson, og nevner Edmonds-Karp som Ford-Fulkerson med BFS. Linje 3 er den eneste endringen: stien er en korteste sti i restnettet. Det er den versjonen som vises under.")}</div>
             <SimEKA />
             <table className="tab">
               <thead><tr><th>Samme nettverk</th><th>Ford-Fulkerson (uheldige stier)</th><th>Edmonds-Karp (BFS)</th></tr></thead>
@@ -104,6 +108,7 @@ export const LECTURE12 = {
           <div>
             <div className="rule"><b>Snitt</b> {rt("$(S, T)$: en deling av nodene i to mengder, der [[teal:$s$]] er i $S$ og [[pink:$t$]] er i $T$.")}</div>
             <div className="rule"><b>Kapasiteten til snittet</b> {rt("$c(S, T)$ er summen av kapasitetene på kantene fra $S$ til $T$. Kanter fra $T$ til $S$ teller ikke.")}</div>
+            <div className="rule"><b>Netto flyt over et snitt:</b> {rt("$f(S, T) = \\sum_{u \\in S} \\sum_{v \\in T} f(u, v) - \\sum_{u \\in S} \\sum_{v \\in T} f(v, u)$. Lemma 24.4: $f(S, T) = |f|$ for alle snitt. Korollar 24.5: $|f| \\le c(S, T)$.")}</div>
             <div className="rule"><b>Maks-flyt/min-snitt-teoremet:</b> {rt("maks-flyten er lik den minste kapasiteten av alle snitt.")}</div>
             <SimMinCut />
             <h3>Hvorfor er det sant?</h3>
@@ -142,7 +147,7 @@ export const LECTURE12 = {
             <div className="rule"><b>Ferieplan på legekontor:</b> {rt("hver lege kan jobbe $c$ feriedager i alt, og høyst én dag per ferie. Kilden får kant til hver lege med kapasitet $c$. Hver lege og hver ferie får en egen node, med kapasitet 1 på kanten inn og kanten ut. Feriedagene får kant til sluket med kapasitet 1. Maks-flyten er lik antall feriedager hvis alle dagene kan dekkes.")}</div>
             <div className="rule"><b>Bildesegmentering:</b> {rt("hver piksel er en node. Kanten fra [[teal:$s$]] er forgrunnsaktighet, kanten til [[pink:$t$]] er bakgrunnsaktighet, og kanter mellom naboer har stor kapasitet når pikslene er like. Et minimalt snitt skiller forgrunn fra bakgrunn.")}</div>
             <div className="rule"><b>Veisperring:</b> {rt("veinettet settes opp som en flytgraf, der kostnaden for en sperring er kapasiteten. Et minimalt snitt gir den billigste omringingen.")}</div>
-            <div className="rule"><b>Raskere matching:</b> {rt("forelesningen nevner Hopcroft-Karp, som har kjøretid $O(E\\sqrt{V})$.")}</div>
+            <div className="rule"><b>Baseball-eliminasjon (lysark 101–116):</b> {rt("kan et lag fortsatt vinne? Hver kamp som gjenstår, er en node med tilbud 1. Hvert lag er en node med kapasitet til sluket. Vi har løst problemet hvis flyten fyller alle kantene fra kampene.")}</div>
             <ExamSection ids={["e23a-17", "e24d-19"]} />
           </div>
         );
@@ -152,7 +157,7 @@ export const LECTURE12 = {
       id: 7, title: "Kjøretid, korrekthet og forskjeller", C: function T12t7() {
         return (
           <div>
-            <RuntimeDerivation title="EDMONDS-KARP" code={[["1", "for each edge: f = 0"], ["2", "while BFS finner sti p i G_f"], ["3", "c_f(p) = min over p"], ["4", "for each edge in p: øk eller reduser f"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange" }} rows={[{ line: "1", code: "f = 0", counts: ["$|E|$"], why: "én gang per kant" }, { line: "2", code: "while BFS finner sti", counts: ["$O(VE)$"], why: "Edmonds-Karp har høyst $O(VE)$ forøkende stier, og hver BFS koster $O(V + E)$" }, { line: "3", code: "c_f(p) = min", counts: ["$O(VE)$"], why: "én gang per forøkende sti" }, { line: "4", code: "øk eller reduser f", counts: ["$O(VE) \\cdot O(E)$"], why: "stien har høyst $|E|$ kanter" }]} sums={["[[blue:$O(E)$]] + [[purple:$O(VE) \\cdot O(V + E)$]] + [[orange:$O(VE) \\cdot O(E)$]] = $O(VE^2)$"]} result="$O(VE^2)$. Dette er den kjente grensen for Edmonds-Karp. Du må kjenne resultatet, og ikke beviset." />
+            <RuntimeDerivation title="EDMONDS-KARP" code={[["1–2", "f = 0 på alle kanter"], ["3", "while BFS finner sti p i G_f"], ["4", "c_f(p) = min over p"], ["5–8", "for each edge in p: øk eller reduser f"]]} cols={["Antall ganger"]} lineColors={{ "1–2": "blue", "3": "purple", "4": "teal", "5–8": "orange" }} rows={[{ line: "1–2", code: "f = 0", counts: ["$|E|$"], why: "én gang per kant" }, { line: "3", code: "while BFS finner sti", counts: ["$O(VE)$"], why: "Edmonds-Karp har høyst $O(VE)$ forøkende stier, og hver BFS koster $O(V + E)$" }, { line: "4", code: "c_f(p) = min", counts: ["$O(VE)$"], why: "én gang per forøkende sti" }, { line: "5–8", code: "øk eller reduser f", counts: ["$O(VE) \\cdot O(E)$"], why: "stien har høyst $|E|$ kanter" }]} sums={["[[blue:$O(E)$]] + [[purple:$O(VE) \\cdot O(V + E)$]] + [[orange:$O(VE) \\cdot O(E)$]] = $O(VE^2)$"]} result="$O(VE^2)$. Dette er den kjente grensen for Edmonds-Karp. Du må kjenne resultatet, og ikke beviset." />
             <table className="tab">
               <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Merknad</th></tr></thead>
               <tbody>

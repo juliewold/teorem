@@ -64,7 +64,7 @@ export function faSnap(out, o, f, arcs) {
 export function faRun(kind) {
   const f = {}; FA_EDGES.forEach(([u, v]) => { f[u + "-" + v] = 0; });
   const out = []; let runde = 0;
-  faSnap(out, { line: "1", banner: "Start: null flyt på alle kanter", what: "Labelen på kanten viser flyt/kapasitet, for eksempel 0/2 betyr flyt 0 av kapasitet 2.", why: "Vi øker flyten én forøkende sti om gangen, til det ikke finnes flere.", vars: [["flyt", 0, "v-m"]] }, f, faArcs(f));
+  faSnap(out, { line: ["1", "2"], banner: "Start: null flyt på alle kanter", what: "Labelen på kanten viser flyt/kapasitet, for eksempel 0/2 betyr flyt 0 av kapasitet 2.", why: "Vi øker flyten én forøkende sti om gangen, til det ikke finnes flere.", vars: [["flyt", 0, "v-m"]] }, f, faArcs(f));
   while (true) {
     const arcs = faArcs(f);
     let sti = null;
@@ -75,7 +75,7 @@ export function faRun(kind) {
       const state = {}; ["a", "b"].forEach(n => { state[n] = besokt.has(n) ? "b" : "w"; });
       const kutt = FA_EDGES.filter(([u, v]) => besokt.has(u) && !besokt.has(v));
       const value = FA_EDGES.filter(e => e[0] === "s").reduce((x, e) => x + f[e[0] + "-" + e[1]], 0);
-      faSnap(out, { line: "2", state, cond: "Sti fra s til t? Nei", banner: "Ingen forøkende sti: vi er ferdige", what: "Svart er noder som kan nås fra s i restnettet. Kantene fra svart til hvitt er minimalt snitt: " + kutt.map(e => e[0] + "–" + e[1]).join(", ") + ".", why: "Flyten er " + value + ", og kapasiteten til snittet er også " + kutt.reduce((x, e) => x + e[2], 0) + ". Da er flyten maksimal.", rejF: kutt.map(e => e[0] + "-" + e[1]), vars: [["flyt", value, "v-m"]] }, f, arcs);
+      faSnap(out, { line: "3", state, cond: "Sti fra s til t? Nei", banner: "Ingen forøkende sti: vi er ferdige", what: "Svart er noder som kan nås fra s i restnettet. Kantene fra svart til hvitt er minimalt snitt: " + kutt.map(e => e[0] + "–" + e[1]).join(", ") + ".", why: "Flyten er " + value + ", og kapasiteten til snittet er også " + kutt.reduce((x, e) => x + e[2], 0) + ". Da er flyten maksimal.", rejF: kutt.map(e => e[0] + "-" + e[1]), vars: [["flyt", value, "v-m"]] }, f, arcs);
       break;
     }
     runde++;
@@ -84,8 +84,8 @@ export function faRun(kind) {
     const treeR = sti.map(a => a.from + "-" + a.to);
     const treeF = sti.filter(a => !a.back).map(a => a.key);
     const rejF = sti.filter(a => a.back).map(a => a.key);
-    faSnap(out, { line: "2", cond: "Sti fra s til t? Ja", banner: "Runde " + runde + ": stien " + navn, what: "Stien følger kanter der det fortsatt er restkapasitet. Bakoverkanter (↩) betyr at vi sender mindre tilbake langs en kant som allerede har flyt.", why: "Stien er funnet i restnettet, ikke i flytnettet: derfor kan den også oppheve flyt.", vars: [["runde", runde, "v-i"]], treeR, treeF, rejF }, f, arcs);
-    faSnap(out, { line: "3", banner: "Flaskehalsen er " + delta, what: "Restkapasitetene på stien er " + sti.map(a => a.r).join(", ") + ". Minst er " + delta + ", så det er så mye vi kan sende.", why: "Den minste restkapasiteten bestemmer hvor mye vi kan øke flyten med, uten å bryte en kapasitet.", vars: [["c_f(p)", delta, "v-n"]], treeR, treeF, rejF }, f, arcs);
+    faSnap(out, { line: "3", cond: "Sti fra s til t? Ja", banner: "Runde " + runde + ": stien " + navn, what: "Stien følger kanter der det fortsatt er restkapasitet. Bakoverkanter (↩) betyr at vi sender mindre tilbake langs en kant som allerede har flyt.", why: "Stien er funnet i restnettet, ikke i flytnettet: derfor kan den også oppheve flyt.", vars: [["runde", runde, "v-i"]], treeR, treeF, rejF }, f, arcs);
+    faSnap(out, { line: "4", banner: "Flaskehalsen er " + delta, what: "Restkapasitetene på stien er " + sti.map(a => a.r).join(", ") + ". Minst er " + delta + ", så det er så mye vi kan sende.", why: "Den minste restkapasiteten bestemmer hvor mye vi kan øke flyten med, uten å bryte en kapasitet.", vars: [["c_f(p)", delta, "v-n"]], treeR, treeF, rejF }, f, arcs);
     const tekst = sti.map(a => {
       const [ou, ov] = a.key.split("-");
       const gammel = f[a.key];
@@ -93,7 +93,7 @@ export function faRun(kind) {
       return a.back ? "$f(" + ou + "," + ov + ") = " + gammel + " - " + delta + " = " + ny + "$" : "$f(" + ou + "," + ov + ") = " + gammel + " + " + delta + " = " + ny + "$";
     });
     sti.forEach(a => { f[a.key] += a.back ? -delta : delta; });
-    faSnap(out, { line: "5", banner: "Øk flyten med " + delta + " langs stien", what: "Oppdatering: " + tekst.join("; ") + ".", why: "Flyten ut fra s er nå " + FA_EDGES.filter(e => e[0] === "s").reduce((x, e) => x + f[e[0] + "-" + e[1]], 0) + ". Kapasitetene holder: ingen flyt er større enn kapasiteten.", vars: [["flyt", FA_EDGES.filter(e => e[0] === "s").reduce((x, e) => x + f[e[0] + "-" + e[1]], 0), "v-m"]], treeR, treeF, rejF }, f, faArcs(f));
+    faSnap(out, { line: ["5", "6", "7", "8"], banner: "Øk flyten med " + delta + " langs stien", what: "Oppdatering: " + tekst.join("; ") + ".", why: "Flyten ut fra s er nå " + FA_EDGES.filter(e => e[0] === "s").reduce((x, e) => x + f[e[0] + "-" + e[1]], 0) + ". Kapasitetene holder: ingen flyt er større enn kapasiteten.", vars: [["flyt", FA_EDGES.filter(e => e[0] === "s").reduce((x, e) => x + f[e[0] + "-" + e[1]], 0), "v-m"]], treeR, treeF, rejF }, f, faArcs(f));
   }
   return out;
 }
@@ -106,20 +106,28 @@ export const FL_EDGES = [["s", "v1", 16], ["s", "v2", 13], ["v1", "v3", 12], ["v
 export const FL_NAMES = ["s", "v1", "v2", "v3", "v4", "t"];
 export const EK_CODE = [
   { hdr: true, t: "EDMONDS-KARP(G, s, t)" },
-  { n: "1", ln: 1, t: "for each edge (u, v): f(u, v) = 0", m: "Start med null flyt på alle kanter." },
-  { n: "2", ln: 2, t: "while BFS finner en sti p fra s til t i G_f", m: "Finn en forøkende sti i restnettet. BFS gir den korteste stien, med færrest kanter." },
-  { n: "3", ln: 3, t: "  c_f(p) = min{c_f(u, v): (u, v) i p}", m: "Flaskehalsen: den minste restkapasiteten på stien. Så mye kan vi sende." },
-  { n: "4", ln: 4, t: "  for each edge (u, v) in p", m: "Gå gjennom kantene på stien." },
-  { n: "5", ln: 5, t: "    øk eller reduser f med c_f(p)", m: "Framover øker vi flyten. Bakover (bakoverkant) reduserer vi flyten, altså opphever vi flyt." }
+  { n: "1", ln: 1, t: "for each edge (u, v) ∈ G.E", m: "Start med null flyt." },
+  { n: "2", ln: 2, t: "  (u, v).f = 0", m: "Ingen flyt på noen kant ennå." },
+  { n: "3", ln: 3, t: "while there is a shortest augm. path p from s to t in G_f", m: "BFS gir stien med færrest kanter. Det er den eneste forskjellen fra Ford-Fulkerson." },
+  { n: "4", ln: 4, t: "  c_f(p) = min{c_f(u, v): (u, v) is in p}", m: "Flaskehalsen: den minste restkapasiteten på stien." },
+  { n: "5", ln: 5, t: "  for each edge (u, v) in p", m: "Gå gjennom kantene på stien." },
+  { n: "6", ln: 6, t: "    if (u, v) ∈ E", m: "Er kanten en framoverkant i flytnettet?" },
+  { n: "7", ln: 7, t: "      (u, v).f = (u, v).f + c_f(p)", m: "Framover øker vi flyten." },
+  { n: "8", ln: 8, t: "    else (v, u).f = (v, u).f − c_f(p)", m: "Bakover opphever vi flyt på den motsatte kanten." },
+  { n: "9", ln: 9, t: "return f", m: "Flyten er maksimal når det ikke finnes flere stier." }
 ];
 EK_CODE.forEach(l => { if (l.m) l.m = cv(l.m); });
 export const FF_A_CODE = [
   { hdr: true, t: "FORD-FULKERSON(G, s, t)" },
-  { n: "1", ln: 1, t: "for each edge (u, v): f(u, v) = 0", m: "Start med null flyt." },
-  { n: "2", ln: 2, t: "while det finnes en sti p fra s til t i G_f", m: "Så lenge det finnes en forøkende sti i restnettet. Hvilken sti vi tar, er ikke bestemt." },
-  { n: "3", ln: 3, t: "  c_f(p) = min{c_f(u, v): (u, v) i p}", m: "Flaskehalsen: den minste restkapasiteten på stien." },
-  { n: "4", ln: 4, t: "  for each edge (u, v) in p", m: "Gå gjennom kantene på stien." },
-  { n: "5", ln: 5, t: "    øk eller reduser f med c_f(p)", m: "Framover øker vi flyten. Bakover (bakoverkant) opphever vi flyt." }
+  { n: "1", ln: 1, t: "for each edge (u, v) ∈ G.E", m: "Start med null flyt." },
+  { n: "2", ln: 2, t: "  (u, v).f = 0", m: "Ingen flyt på noen kant ennå." },
+  { n: "3", ln: 3, t: "while there is a path p from s to t in G_f", m: "Så lenge det finnes en forøkende sti i restnettet. Hvilken sti vi tar, er ikke bestemt." },
+  { n: "4", ln: 4, t: "  c_f(p) = min{c_f(u, v): (u, v) is in p}", m: "Flaskehalsen: den minste restkapasiteten på stien." },
+  { n: "5", ln: 5, t: "  for each edge (u, v) in p", m: "Gå gjennom kantene på stien." },
+  { n: "6", ln: 6, t: "    if (u, v) ∈ E", m: "Er kanten en framoverkant i flytnettet?" },
+  { n: "7", ln: 7, t: "      (u, v).f = (u, v).f + c_f(p)", m: "Framover øker vi flyten." },
+  { n: "8", ln: 8, t: "    else (v, u).f = (v, u).f − c_f(p)", m: "Bakover opphever vi flyt." },
+  { n: "9", ln: 9, t: "return f", m: "Flyten er maksimal når det ikke finnes flere stier." }
 ];
 FF_A_CODE.forEach(l => { if (l.m) l.m = cv(l.m); });
 
@@ -135,7 +143,7 @@ export function edmondsKarpRun() {
     s.items = [{ id: "_", x: 0, y: 0, v: JSON.stringify([s.edges, s.tree, s.state, s.curEdge]), op: 1 }];
     out.push(s);
   };
-  snap({ line: "1", banner: "Start: all flyt er 0", what: "Hver kant har nå flyt 0 av kapasiteten sin. Labelen viser flyt/kapasitet.", why: "Vi øker flyten én sti om gangen, til det ikke finnes flere stier.", vars: [["flyt", 0, "v-m"]] });
+  snap({ line: ["1", "2"], banner: "Start: all flyt er 0", what: "Hver kant har nå flyt 0 av kapasiteten sin. Labelen viser flyt/kapasitet.", why: "Vi øker flyten én sti om gangen, til det ikke finnes flere stier.", vars: [["flyt", 0, "v-m"]] });
   const restArcs = () => {
     const arcs = [];
     FL_EDGES.forEach(([a, b, c]) => {
@@ -158,21 +166,21 @@ export function edmondsKarpRun() {
     if (!besokt.has("t")) {
       const state = {}; FL_NAMES.forEach(n => { state[n] = besokt.has(n) ? "b" : "w"; });
       const kutt = FL_EDGES.filter(([a, b]) => besokt.has(a) && !besokt.has(b)).map(([a, b]) => a + "–" + b);
-      snap({ line: "2", state, cur: null, banner: "Ingen forøkende sti: vi er ferdige", cond: "Sti fra s til t? Nei", what: `Svart er noder som kan nås fra s i restnettet. Kantene fra svart til hvit er minimalt snitt: ${kutt.join(", ")}.`, why: `Maks-flyt er ${valueNow()}, og det er lik kapasiteten til det minimale snittet (maks-flyt/min-snitt-teoremet).`, vars: [["flyt", valueNow(), "v-m"]] });
+      snap({ line: "3", state, cur: null, banner: "Ingen forøkende sti: vi er ferdige", cond: "Sti fra s til t? Nei", what: `Svart er noder som kan nås fra s i restnettet. Kantene fra svart til hvit er minimalt snitt: ${kutt.join(", ")}.`, why: `Maks-flyt er ${valueNow()}, og det er lik kapasiteten til det minimale snittet (maks-flyt/min-snitt-teoremet).`, vars: [["flyt", valueNow(), "v-m"]] });
       break;
     }
     const sti = []; let v = "t";
     while (v !== "s") { const arc = forelder[v]; sti.unshift(arc); v = arc.from; }
     const tre = sti.map(a => a.key);
     const navn = ["s", ...sti.map(a => a.to)].join(" → ");
-    snap({ line: "2", tree: tre, banner: `Runde ${runde}: BFS finner stien ${navn}`, cond: "Sti fra s til t? Ja", what: "Stien følger kanter der det fortsatt er restkapasitet. En bakoverkant betyr at vi kan sende mindre tilbake.", why: "BFS gir stien med færrest kanter, så hver runde er rask.", vars: [["runde", runde, "v-i"]] });
+    snap({ line: "3", tree: tre, banner: `Runde ${runde}: BFS finner stien ${navn}`, cond: "Sti fra s til t? Ja", what: "Stien følger kanter der det fortsatt er restkapasitet. En bakoverkant betyr at vi kan sende mindre tilbake.", why: "BFS gir stien med færrest kanter, så hver runde er rask.", vars: [["runde", runde, "v-i"]] });
     const delta = Math.min(...sti.map(a => a.r));
-    snap({ line: "3", tree: tre, banner: `Flaskehalsen er ${delta}: den minste restkapasiteten på stien`, what: `Vi kan sende ${delta} enheter langs hele stien uten å bryte noen kapasitet.`, why: "Den minste restkapasiteten bestemmer hvor mye vi kan øke med.", vars: [["c_f(p)", delta, "v-n"]] });
+    snap({ line: "4", tree: tre, banner: `Flaskehalsen er ${delta}: den minste restkapasiteten på stien`, what: `Vi kan sende ${delta} enheter langs hele stien uten å bryte noen kapasitet.`, why: "Den minste restkapasiteten bestemmer hvor mye vi kan øke med.", vars: [["c_f(p)", delta, "v-n"]] });
     for (const arc of sti) {
       const k = arc.key;
       if (arc.back) f[k] -= delta; else f[k] += delta;
     }
-    snap({ line: "5", tree: tre, banner: `Øk flyten med ${delta} langs stien`, what: "Framoverkanter får mer flyt, og bakoverkanter får mindre flyt. Labelene er oppdatert.", why: `Maks-flyt er den totale flyten ut fra s. Nå er den ${valueNow()}.`, vars: [["flyt", valueNow(), "v-m"]] });
+    snap({ line: ["5", "6", "7", "8"], tree: tre, banner: `Øk flyten med ${delta} langs stien`, what: "Framoverkanter får mer flyt, og bakoverkanter får mindre flyt. Labelene er oppdatert.", why: `Maks-flyt er den totale flyten ut fra s. Nå er den ${valueNow()}.`, vars: [["flyt", valueNow(), "v-m"]] });
   }
   return out;
 }
