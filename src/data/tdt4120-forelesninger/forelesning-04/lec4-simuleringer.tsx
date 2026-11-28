@@ -15,6 +15,12 @@ import { LVL } from "../algoritmebank/levels";
 Object.assign(CL, { cmpJ: VARC.j, iBlue: VARC.i, key: VARC.key, kBrown: VARC.k });
 export const VI_BLUE = VARC.i;
 
+// Variabelverdier (n, k, i, j, p, q, r, d, key og bøttenummer) vises som farget tekst uten boks i forklaringene.
+// Elementverdier ({{val:…}}) beholder boksen, fordi de er kopier av elementboksene i illustrasjonen.
+const PLAIN_VAR_RE = /\{\{(n|k|i|j|p|q|r|d|key|ptr):([^}]*)\}\}/g;
+export const plainVars = t => (typeof t === "string" ? t.replace(PLAIN_VAR_RE, (_m, role, v) => "[[v" + role + ":" + v + "]]") : t);
+export const plainStep = st => Object.assign({}, st, { banner: plainVars(st.banner), what: plainVars(st.what), why: plainVars(st.why), cond: plainVars(st.cond) });
+
 // ===== Tellesortering (CLRS 8.2) =====
 export const CS_A = [2, 0, 2, 3, 0, 1];
 export const CS_K = 3;
@@ -52,15 +58,15 @@ export function countingRun() {
     A.forEach((v, j) => {
       const inB = placed[j] !== undefined;
       const act = cur.a === j;
-      items.push({ id: "e" + j, v, x: colX(inB ? placed[j] : j, n), y: inB ? YB : YA, c: act ? CL.cmpJ : inB ? CL.ok : CL.idle, glow: act ? CL.cmpJ : null, tag: "A" + (j + 1), tc: VARC.A });
+      items.push({ id: "e" + j, v, x: colX(inB ? placed[j] : j, n), y: inB ? YB : YA, c: act ? CL.cmpJ : inB ? CL.ok : CL.idle, glow: act ? CL.cmpJ : null, sz: 40, fs: 16, tag: "A" + (j + 1), tc: VARC.A });
     });
     for (let i = 0; i <= k; i++) {
       const act = cur.c === i;
       const col = cur.cCol && act ? cur.cCol : (act ? CL.cmpJ : CL.idle);
-      items.push({ id: "c" + i, v: Cc[i], x: colX(i, k + 1), y: YC, c: col, glow: act ? col : null, fs: 16, sz: 46, tag: "C[" + i + "]", tc: VARC.C });
+      items.push({ id: "c" + i, v: Cc[i], x: colX(i, k + 1), y: YC, c: col, glow: act ? col : null, fs: 16, sz: 40, tag: "C[" + i + "]", tc: VARC.C });
     }
     for (let p = 0; p < n; p++) {
-      if (!Object.values(placed).includes(p)) items.push({ id: "s" + p, v: "", x: colX(p, n), y: YB, c: VARC.B, dashed: true, op: 0.45, tag: "B[" + (p + 1) + "]", tc: VARC.B });
+      if (!Object.values(placed).includes(p)) items.push({ id: "s" + p, v: "", x: colX(p, n), y: YB, c: VARC.B, dashed: true, op: 0.45, sz: 40, tag: "B[" + (p + 1) + "]", tc: VARC.B });
     }
     out.push(Object.assign({ items, arrows: arrow ? [arrow] : [], brackets: [], aux: null, vars: base(), counters: [["Sammenligninger", cmp]], line: null, banner: null, what: "", why: "", cond: "" }, o));
   };
@@ -72,7 +78,7 @@ export function countingRun() {
     snap({ line: "CS4", banner: `j = {{j:${j + 1}}}: [[vA:A]][{{j:${j + 1}}}] = {{val:${A[j]}}}`, what: `Vi tar element nummer {{j:${j + 1}}} fra [[vA:A]], altså [[vA:A]][{{j:${j + 1}}}] = {{val:${A[j]}}}.`, why: "Løkken går gjennom alle elementene i A én gang." });
     Cc[A[j]]++;
     cur = { a: j, c: A[j], cCol: CL.cmpJ };
-    snap({ line: "CS5", banner: `[[vC:C]][{{val:${A[j]}}}] = [[vC:C]][{{val:${A[j]}}}] + 1 = {{val:${Cc[A[j]]}}}`, what: `Telleren for verdi {{val:${A[j]}}} går opp. Så langt er det {{val:${Cc[A[j]]}}} element${Cc[A[j]] > 1 ? "er" : ""} med verdi {{val:${A[j]}}}.`, why: "[[vC:C]] teller hvor mange elementer som har hver verdi." });
+    snap({ line: "CS5", banner: `[[vC:C]][[[vptr:${A[j]}]]] = [[vC:C]][[[vptr:${A[j]}]]] + 1 = {{val:${Cc[A[j]]}}}`, what: `Telleren for verdi {{val:${A[j]}}} går opp. Så langt er det {{val:${Cc[A[j]]}}} element${Cc[A[j]] > 1 ? "er" : ""} med verdi {{val:${A[j]}}}.`, why: "[[vC:C]] teller hvor mange elementer som har hver verdi." });
   }
   cur = { a: -1, c: -1 }; jv = null; iv = null;
   snap({ line: "CS6", banner: "[[vC:C]] = antall elementer lik verdien", what: "Tellerne sier nå hvor mange elementer det er av hver verdi.", why: "Men vi trenger plassen til hver verdi i B, ikke bare antallet." });
@@ -92,22 +98,22 @@ export function countingRun() {
     placed[j] = pos;
     const arrow = { x1: colX(j, n), y1: YA + 48, x2: colX(pos, n), y2: YB - 4, c: CL.mov, dash: true };
     cur = { a: j, c: v, cCol: CL.cmpJ };
-    snap({ line: "CS9", banner: `[[vB:B]][{{val:${pos + 1}}}] = {{val:${v}}}`, what: `Elementet {{val:${v}}} settes på plass {{val:${pos + 1}}} i [[vB:B]].`, why: `[[vC:C]][{{val:${v}}}] sier den siste ledige plassen for verdi {{val:${v}}}.` }, arrow);
+    snap({ line: "CS9", banner: `[[vB:B]][[[vptr:${pos + 1}]]] = {{val:${v}}}`, what: `Elementet {{val:${v}}} settes på plass [[[vptr:${pos + 1}]]] i [[vB:B]].`, why: `[[vC:C]][[[vptr:${v}]]] sier den siste ledige plassen for verdi {{val:${v}}}.` }, arrow);
     Cc[v]--;
-    snap({ line: "CS10", banner: `[[vC:C]][{{val:${v}}}] = {{val:${Cc[v]}}}`, what: `Telleren for {{val:${v}}} går ned, så neste {{val:${v}}} havner rett foran.`, why: "Like verdier kommer i samme rekkefølge som i A." });
+    snap({ line: "CS10", banner: `[[vC:C]][[[vptr:${v}]]] = {{val:${Cc[v]}}}`, what: `Telleren for {{val:${v}}} går ned, så neste {{val:${v}}} havner rett foran.`, why: "Like verdier kommer i samme rekkefølge som i A." });
   }
   cur = { a: -1, c: -1 }; jv = null;
   snap({ line: "CS11", banner: "return B: B er sortert og stabil", what: "B står i sortert rekkefølge. De to 2-erne står i samme rekkefølge som i A: A1 før A3.", why: "Stabilitet er viktig når Counting-Sort brukes som subrutine i Radix-Sort." });
-  return out;
+  return out.map(plainStep);
 }
 export const CS_STEPS = countingRun();
 export function SimCounting() {
   return (
-    <AlgoPlayer title={`Tellesortering: A = ⟨${CS_A.join(", ")}⟩, k = ${CS_K}`} steps={CS_STEPS} codeLines={CS_CODE} fit
+    <AlgoPlayer title={`Tellesortering: A = ⟨${CS_A.join(", ")}⟩, k = ${CS_K}`} steps={CS_STEPS} codeLines={CS_CODE} fit varsOpen varsPlain codeMaxH="none"
       legend={[[CL.cmpJ, "Behandles nå (j), og teller C[A[j]]"], [VI_BLUE, "Teller C[i] i steg 7–8"], [CL.mov, "Flyttes til B"], [CL.ok, "Plassert i B"]]}
       intro={"Tellesortering teller hvor mange ganger hver verdi forekommer, og bruker tellerne til å finne plassene. Verdiene må være heltall i et lite område 0…k. Vi sammenligner aldri to tall, og det er derfor den kan være raskere enn Ω(n lg n)."}
       varNotes={[["[[vA:A]]", "input-tabellen som skal sorteres"], ["[[vB:B]]", "utgangstabellen, som fylles med sortert innhold"], ["[[vC:C]][i]", "først: hvor mange elementer som er lik i; senere: hvor mange som er ≤ i"], ["[[vk:k]]", "største mulige verdi (her 3)"], ["[[vj:j]]", "plassen i A vi leser fra, baklengs i andre runde"], ["[[vi:i]]", "løkkevariabelen for tellerne i steg 7–8"]]}
-      render={st => <AlgoBoard h={300} items={st.items} arrows={st.arrows} />} />
+      render={st => <AlgoBoard h={300} items={st.items} arrows={st.arrows} minW={0} />} />
   );
 }
 
@@ -124,7 +130,7 @@ export const RX_CODE = [
 export function radixRun() {
   const n = RX_A.length, out = [];
   const digit = (v, p) => Math.floor(v / Math.pow(10, p - 1)) % 10;
-  const TOP = 8, ROW_H = 126, LABEL_Y = 50, BIN_Y = 82, EL = 34, SL = 24;
+  const TOP = 6, ROW_H = 120, LABEL_Y = 46, BIN_Y = 74, EL = 40, SL = 22;
   const rowY = r => TOP + r * ROW_H;
   const orders = [RX_A.map((_, j) => j)];   // orders[r] = rekkefølgen av elementer i rad r (rad 0 = input)
   let done = 0, pass = 0, open = false;     // done = antall fullførte runder, open = en runde pågår
@@ -176,21 +182,22 @@ export function radixRun() {
     open = false; placed = {}; curJ = -1; done = pass;
     snap({ line: "RX2", banner: `Samler bøttene 0…9 i rekkefølge`, what: `Ny rekkefølge: ${next.map(j => RX_A[j]).join(", ")}.`, why: pass === 3 ? "Etter siste siffer er tabellen sortert." : "Denne raden er inngangen til neste runde." });
   }
-  return out;
+  return out.map(plainStep);
 }
 export const RX_STEPS = radixRun();
 export function SimRadix() {
   return (
-    <AlgoPlayer title={`Radikssortering: ⟨${RX_A.join(", ")}⟩, tre siffer`} steps={RX_STEPS} codeLines={RX_CODE} fit
+    <AlgoPlayer title={`Radikssortering: ⟨${RX_A.join(", ")}⟩, tre siffer`} steps={RX_STEPS} codeLines={RX_CODE} fit varsOpen varsPlain codeMaxH="none"
       legend={[[CL.cmp, "Behandles nå"], [CL.mov, "I bøtte"], [CL.ok, "Sortert"], [CL.key, "Siffer (nøkkel)"]]}
       intro={"Radixsortering sorterer tall siffer for siffer, fra det minste sifferet (enerne) til det største. Hver sortering på ett siffer må være stabil: like sifre beholder rekkefølgen de hadde før. Da er tallene sortert etter alle sifrene når vi er ferdige."}
       varNotes={[["[[vi:i]]", "hvilket siffer vi sorterer på: 1 = enere, 2 = tiere, 3 = hundrere"], ["[[vd:d]]", "antall siffer (3)"], ["siffer", "sifferet i tallet som bestemmer bøtta (lilla)"]]}
-      render={st => <AlgoBoard h={430} items={st.items} arrows={st.arrows} />} />
+      render={st => <AlgoBoard h={416} items={st.items} arrows={st.arrows} />} />
   );
 }
 
 // ===== Bøttesortering (CLRS 8.4) =====
 export const BK_A = [0.78, 0.17, 0.39, 0.26, 0.72];
+// Pseudokoden er identisk med lysarkene (s. 246 og 298): BUCKET-SORT(A, n), linje 1–9.
 export const BK_CODE = [
   { hdr: true, t: "BUCKET-SORT(A, n)" },
   { n: "BK1", ln: 1, t: "new: B[0 : n − 1]", m: "Lag n bøtter, B[0] til B[n − 1]." },
@@ -199,71 +206,104 @@ export const BK_CODE = [
   { n: "BK4", ln: 4, t: "for i = 1 to n", m: "Gå gjennom alle elementene." },
   { n: "BK5", ln: 5, t: "  add A[i] to B[⌊n · A[i]⌋]", m: "Bøtte nummer ⌊n · A[i]⌋. For verdier i [0, 1) er den mellom 0 og n − 1." },
   { n: "BK6", ln: 6, t: "for i = 0 to n − 1", m: "Gå gjennom bøttene én og én." },
-  { n: "BK7", ln: 7, t: "  sort list B[i]", m: "Sorter den lille listen. Bøtta er kort, så vi bruker Insertion-Sort." },
+  { n: "BK7", ln: 7, t: "  sort list B[i]", m: "Sorter listen i bøtta. Bøttene er korte, så vi bruker Insertion-Sort (samme prinsipp som forelesning 1)." },
   { n: "BK8", ln: 8, t: "concatenate B[0] … B[n − 1]", m: "Les bøttene fra 0 til n − 1, og sett dem sammen." },
   { n: "BK9", ln: 9, t: "return the resulting list", m: "Den sorterte listen." }
 ];
-// n (rosa) er antall elementer og bøtter, i (blå) er løkkevariabelen, B (indigo) er bøttene,
-// og bøttenummeret ⌊n·x⌋ er en peker (lilla).
+// Fargene følger Insertion-Sort-referansen: lilla key (løftet ut), oransje element som sammenlignes,
+// stiplet tom plass der key ble løftet ut, og indigo bøtter. Bøttenummeret ⌊n·x⌋ regnes ut i forklaringen.
 export function bucketRun() {
   const A = BK_A, n = A.length, out = [];
   const bucketOf = v => Math.floor(n * v);
-  const loc = {};              // j -> {where:'row', pos} | {where:'bin', b, lvl}
-  A.forEach((v, j) => { loc[j] = { where: "row", pos: j }; });
-  const bins = Array.from({ length: n }, () => []);
-  let curJ = -1, iv = null;
-  const BIN_Y = 56, LVL = 44, ROW_Y = 12;
+  const ROW_Y = 6, BIN_Y = 56, STACK = 100, LVL = 44, EL = 40;
+  let bins = Array.from({ length: n }, () => []);
+  let rowOn = A.map(() => true), rowX = A.map((_, j) => j);
+  let curJ = -1, iv = null, jv = null, kv = null, sub = null, sortedAll = false;
+  const fmt = v => v.toFixed(2);
   const snap = (o, arrow) => {
     const items = [];
     for (let b = 0; b < n; b++) items.push({ id: "k" + b, v: b, x: colX(b, n), y: BIN_Y, c: VARC.B, dashed: true, op: 0.7, sz: 30, fs: 12 });
-    A.forEach((v, j) => {
-      const l = loc[j];
-      const x = l.where === "row" ? colX(l.pos, n) : colX(l.b, n);
-      const y = l.where === "row" ? ROW_Y : BIN_Y + 42 + l.lvl * LVL;
-      items.push({ id: "e" + j, v: v.toFixed(2), x, y, c: j === curJ ? CL.iBlue : l.where === "row" ? CL.ok : CL.mov, sz: 44, fs: 12, wide: true, tag: l.where === "bin" ? `⌊${n}·${v}⌋` : null, tc: CL.ptr });
-    });
+    A.forEach((v, j) => { if (rowOn[j]) items.push({ id: "e" + j, v: fmt(v), x: colX(rowX[j], n), y: ROW_Y, c: j === curJ ? CL.iBlue : sortedAll ? CL.ok : CL.idle, sz: EL, fs: 12, tc: CL.ptr }); });
+    for (let b = 0; b < n; b++) {
+      const list = sub && sub.b === b ? sub.arr : bins[b];
+      list.forEach((j, lvl) => {
+        const y = BIN_Y + STACK - 56 + lvl * LVL;
+        if (j < 0) items.push({ id: "h" + b + "-" + lvl, v: "", x: colX(b, n), y, c: VARC.B, dashed: true, op: 0.45, sz: EL });
+        else items.push({ id: "e" + j, v: fmt(A[j]), x: colX(b, n), y, c: sub && sub.cmp === j ? CL.piv : sortedAll ? CL.ok : CL.mov, sz: EL, fs: 12, tc: CL.ptr });
+      });
+    }
+    if (sub && sub.key !== null) items.push({ id: "key", v: fmt(A[sub.key]), x: colX(sub.b, n), y: ROW_Y, c: CL.key, sz: EL, fs: 12, tc: CL.key });
     const vars = [["n", n, "v-n", "n"]];
     if (iv !== null) vars.push(["i", iv, "v-i", "i"]);
+    if (jv !== null) vars.push(["j", jv, "v-j", "j"]);
+    if (kv !== null) vars.push(["key", kv, "v-key", "key"]);
     out.push(Object.assign({ items, arrows: arrow ? [arrow] : [], brackets: [], aux: null, vars, counters: [], line: null, banner: null, what: "", why: "", cond: "" }, o));
   };
-  snap({ line: "BK1", banner: `BUCKET-SORT(A): {{n:${n}}} = n`, what: `Vi har {{n:${n}}} tall i [0, 1), og lager {{n:${n}}} bøtter. Hver bøtte dekker et intervall av lengde 1/{{n:${n}}}.`, why: "Bøtte nummer ⌊n·x⌋ inneholder tall fra x-intervallet for den bøtta." });
-  snap({ line: "BK3", banner: "[[vB:B]][0…{{n:" + (n - 1) + "}}] er tomme lister", what: "Alle bøttene starter tomme.", why: "Nå fordeler vi elementene i bøttene." });
+  snap({ line: "BK1", banner: `BUCKET-SORT(A): ${n} = n`, what: `Vi har ${n} tall i [0, 1), og lager ${n} bøtter. Hver bøtte dekker et intervall av lengde 1/${n}.`, why: "Bøtte nummer ⌊n·x⌋ inneholder tall fra x-intervallet for den bøtta." });
+  snap({ line: "BK3", banner: `B[0…${n - 1}] er tomme lister`, what: "Alle bøttene starter tomme.", why: "Nå fordeler vi elementene i bøttene." });
   for (let j = 0; j < n; j++) {
     curJ = j; iv = j + 1;
-    snap({ line: "BK4", banner: `i = {{i:${j + 1}}}: [[vA:A]][{{i:${j + 1}}}] = {{val:${A[j]}}}`, what: `Vi tar [[vA:A]][{{i:${j + 1}}}] = {{val:${A[j]}}}.`, why: "Løkken går gjennom alle elementene." });
+    snap({ line: "BK4", banner: `i = ${j + 1}: A[${j + 1}] = ${fmt(A[j])}`, what: `Vi tar A[${j + 1}] = ${fmt(A[j])}.`, why: "Løkken går gjennom alle elementene." });
     const b = bucketOf(A[j]);
-    const from = { x: colX(j, n), y: ROW_Y + 44 };
-    loc[j] = { where: "bin", b, lvl: bins[b].length };
-    bins[b].push(j);
     const prod = (n * A[j]).toFixed(2);
-    snap({ line: "BK5", banner: `[[vB:B]][⌊{{n:${n}}}·{{val:${A[j]}}}⌋] = [[vB:B]][{{ptr:${b}}}]`, what: `Beregning: {{n:${n}}} · {{val:${A[j]}}} = ${prod}. Nedre heltall ⌊${prod}⌋ = {{ptr:${b}}}, så {{val:${A[j]}}} havner i bøtte {{ptr:${b}}}.`, why: "Denne plasseringen tar konstant tid per element." }, { x1: from.x, y1: from.y, x2: colX(b, n), y2: BIN_Y + 40, c: CL.mov, dash: true });
+    rowOn[j] = false;
+    bins[b].push(j);
+    const from = { x1: colX(rowX[j], n), y1: ROW_Y + EL + 2, x2: colX(b, n), y2: BIN_Y + STACK - 60 };
+    snap({ line: "BK5", banner: `B[⌊${n}·${fmt(A[j])}⌋] = B[${b}]`, what: `Beregning: ${n} · ${fmt(A[j])} = ${prod}. Nedre heltall ⌊${prod}⌋ = ${b}, så ${fmt(A[j])} havner i bøtte ${b}.`, why: "Denne plasseringen tar konstant tid per element." }, from);
   }
   curJ = -1; iv = null;
+  // Insertion-Sort i hver bøtte med minst to elementer
   for (let b = 0; b < n; b++) {
-    if (bins[b].length > 1) {
-      const sorted = [...bins[b]].sort((x, y) => A[x] - A[y]);
-      curJ = sorted[0];
-      snap({ line: "BK7", banner: `Bøtte {{ptr:${b}}}: insertion-sort`, what: `Bøtte {{ptr:${b}}} inneholder ${bins[b].map(j => A[j]).join(" og ")}. Etter sortering: ${sorted.map(j => A[j]).join(", ")}.`, why: "Insertion-Sort er rask på korte lister." });
-      sorted.forEach((j, lvl) => { loc[j] = { where: "bin", b, lvl }; });
-      bins[b] = sorted;
+    if (bins[b].length < 2) {
+      if (bins[b].length === 1) snap({ line: "BK6", banner: `i = ${b}: bøtte ${b} har bare ett tall`, what: `Bøtte ${b} har ${fmt(A[bins[b][0]])}, og den er allerede sortert.`, why: "Ingen sammenligninger trengs." });
+      continue;
     }
+    const arr = bins[b].slice();
+    sub = { b, arr, key: null, cmp: null }; iv = b;
+    snap({ line: "BK6", banner: `i = ${b}: sorter bøtte ${b} med Insertion-Sort`, what: `Bøtte ${b} inneholder ${arr.map(j => fmt(A[j])).join(" og ")}. Vi sorterer den som i Insertion-Sort.`, why: "Samme prinsipp som i forelesning 1: løft ut, sammenlign, flytt, og sett inn." });
+    for (let i = 1; i < arr.length; i++) {
+      const key = arr[i];
+      arr[i] = -1;
+      sub.key = key; kv = fmt(A[key]);
+      snap({ line: "BK7", banner: `key = ${fmt(A[key])} løftes ut av plass ${i + 1}`, what: `${fmt(A[key])} løftes ut, og plassen er tom. Nå sammenligner vi med tallene til venstre.`, why: "Løftet ut kan vi sammenligne uten å overskrive andre tall." });
+      let j = i - 1;
+      while (j >= 0 && A[arr[j]] > A[key]) {
+        jv = j + 1; sub.cmp = arr[j];
+        snap({ line: "BK7", banner: `${fmt(A[arr[j]])} > ${fmt(A[key])}? Ja`, what: `${fmt(A[arr[j]])} er større enn ${fmt(A[key])}, så ${fmt(A[arr[j]])} må flyttes ett hakk til høyre.`, why: "Tallene som er større enn key, flyttes til høyre." });
+        arr[j + 1] = arr[j]; arr[j] = -1; sub.cmp = null;
+        snap({ line: "BK7", banner: `${fmt(A[arr[j + 1]])} flyttes til plass ${j + 2}`, what: `Hullet flyttes til plass ${j + 1}, og vi sammenligner videre til venstre.`, why: "Når alle større tall er flyttet, finnes det en ledig plass for key." });
+        j--;
+      }
+      if (j >= 0) {
+        jv = j + 1; sub.cmp = arr[j];
+        snap({ line: "BK7", banner: `${fmt(A[arr[j]])} > ${fmt(A[key])}? Nei`, what: `${fmt(A[arr[j]])} er ikke større enn ${fmt(A[key])}. Riktig plass for ${fmt(A[key])} er rett til høyre for ${fmt(A[arr[j]])}.`, why: "Da stopper løkken." });
+        sub.cmp = null;
+      } else {
+        jv = 0;
+        snap({ line: "BK7", banner: `Ingen tall til venstre: plass 1`, what: `Det finnes ingen tall til venstre, så ${fmt(A[key])} settes først.`, why: "Da stopper løkken." });
+      }
+      arr[j + 1] = key; sub.key = null; kv = null; jv = null;
+      snap({ line: "BK7", banner: `${fmt(A[key])} settes inn på plass ${j + 2}`, what: `Plass 1 til ${i + 1} er nå sortert.`, why: "Neste tall i bøtta løftes ut." });
+    }
+    bins[b] = arr; sub = null; iv = null;
   }
-  curJ = -1;
+  sortedAll = true;
   snap({ line: "BK6", banner: "Alle bøttene er sortert hver for seg", what: "Hver bøtte har nå sine elementer i sortert rekkefølge.", why: "Nå kan vi lese dem ut i rekkefølge." });
   let p = 0;
-  for (let b = 0; b < n; b++) bins[b].forEach(j => { loc[j] = { where: "row", pos: p++ }; });
-  snap({ line: "BK8", banner: "Sett sammen [[vB:B]][0], [[vB:B]][1], …, [[vB:B]][n−1]", what: "Vi leser bøttene fra venstre og legger elementene etter hverandre.", why: "Bøttene er i økende rekkefølge, og innen hver bøtte er elementene sortert. Da er hele tabellen sortert." });
-  snap({ line: "BK9", banner: "return the resulting list", what: "Listen er sortert.", why: "Hver bøtte er sortert, og bøttene er i riktig rekkefølge." });
-  return out;
+  for (let b = 0; b < n; b++) bins[b].forEach(j => { rowOn[j] = true; rowX[j] = p++; });
+  bins = Array.from({ length: n }, () => []);
+  snap({ line: "BK8", banner: "Sett sammen B[0], B[1], …, B[n − 1]", what: "Vi leser bøttene fra venstre og legger elementene etter hverandre.", why: "Bøttene er i økende rekkefølge, og innen hver bøtte er elementene sortert. Da er hele tabellen sortert." });
+  snap({ line: "BK9", banner: "return the resulting list", what: `Listen er sortert: ${A.slice().sort((x, y) => x - y).map(fmt).join(", ")}.`, why: "Hver bøtte er sortert, og bøttene er i riktig rekkefølge." });
+  return out.map(plainStep);
 }
 export const BK_STEPS = bucketRun();
 export function SimBucket() {
   return (
-    <AlgoPlayer fit title={`Bøttesortering: ⟨${BK_A.map(v => v.toFixed(2)).join(", ")}⟩`} steps={BK_STEPS} codeLines={BK_CODE} fit
-      legend={[[CL.iBlue, "Behandles nå (i)"], [CL.mov, "I bøtte"], [CL.ok, "Sortert i rad"], [CL.ptr, "Bøttenummer"]]}
-      intro={"Bucket-Sort antar at tallene er jevnt fordelt i intervallet [0, 1). Vi deler intervallet i n bøtter, og legger hvert tall x i bøtta ⌊n·x⌋. Hver bøtte sorteres for seg, og til slutt leser vi bøttene fra venstre til høyre."}
-      varNotes={[["[[vn:n]]", "antall tall, som også er antall bøtter (5)"], ["[[vi:i]]", "løkkevariabelen over elementene i A"], ["[[vB:B]][i]", "bøtte i, som er en liste med tall"], ["⌊n·x⌋", "bøttenummeret for tallet x (lilla)"]]}
-      render={st => <AlgoBoard h={230} items={st.items} arrows={st.arrows} />} />
+    <AlgoPlayer fit title={`Bøttesortering: ⟨${BK_A.map(v => v.toFixed(2)).join(", ")}⟩`} steps={BK_STEPS} codeLines={BK_CODE} fit varsOpen varsPlain codeMaxH="none"
+      legend={[[CL.iBlue, "Behandles nå (i)"], [CL.mov, "I bøtte"], [CL.key, "key (løftet ut)"], [CL.piv, "Sammenlignes"], [CL.ok, "Sortert"]]}
+      intro={"Bucket-Sort antar at tallene er jevnt fordelt i intervallet [0, 1). Vi deler intervallet i n bøtter, og legger hvert tall x i bøtta ⌊n·x⌋. Hver bøtte sorteres med Insertion-Sort, og til slutt leser vi bøttene fra venstre til høyre."}
+      varNotes={[["[[vn:n]]", "antall tall, som også er antall bøtter (5)"], ["[[vi:i]]", "bøtta vi sorterer nå (0…4), som i BK6"], ["[[vj:j]]", "posisjonen vi sammenligner med i bøtta"], ["key", "tallet som er løftet ut av bøtta"]]}
+      render={st => <AlgoBoard h={236} items={st.items} arrows={st.arrows} minW={0} />} />
   );
 }
 
@@ -295,7 +335,7 @@ export function randSelRun() {
     const items = A.map((v, c) => {
       const inR = c + 1 >= p && c + 1 <= r;
       const isHi = hi && hi.pos === c;
-      return { id: "v" + v, v, x: colX(c, A.length), y: 62, c: isHi ? hi.c : inR ? CL.cur : CL.idle, glow: isHi ? hi.c : null, op: inR ? 1 : 0.3, idx: c + 1, tag: isHi ? hi.tag : null, tc: hi ? hi.tcol || hi.c : CL.ptr };
+      return { id: "v" + v, v, x: colX(c, A.length), y: 62, sz: 40, c: isHi ? hi.c : inR ? CL.cur : CL.idle, glow: isHi ? hi.c : null, op: inR ? 1 : 0.3, idx: c + 1, tag: isHi ? hi.tag : null, tc: hi ? hi.tcol || hi.c : CL.ptr };
     });
     const brackets = p <= r ? [{ a: spanX(p, r, A.length).a, b: spanX(p, r, A.length).b, y: 40, c: CL.cur, t: `A[${p}…${r}]` }] : [];
     const vars = [["i", o.i, "v-i", "i"], ["p", p, "v-p", "p"], ["r", r, "v-r", "r"]];
@@ -346,16 +386,16 @@ export function randSelRun() {
   snap({ line: null, banner: `Finn det {{i:${RS_I}}}-te minste i ⟨${RS_A.join(", ")}⟩`, what: `Det {{i:${RS_I}}}-te minste tallet er svaret. Vi sorterer ikke hele tabellen.`, why: "Randomisert seleksjon bruker partisjonering, men går bare inn i den ene siden hver gang.", i: RS_I }, 1, RS_A.length, null);
   const ans = rec(1, A.length, RS_I, 0);
   snap({ line: null, banner: `Svaret er {{val:${ans}}}`, what: `{{val:${ans}}} er det {{i:${RS_I}}}-te minste tallet i tabellen.`, why: "Forventet kjøretid er Θ(n), fordi hver runde halverer det som gjenstår i gjennomsnitt.", i: RS_I }, 1, RS_A.length, { pos: A.indexOf(ans), c: CL.ok, tag: "svar" });
-  return out;
+  return out.map(plainStep);
 }
 export const RS_STEPS = randSelRun();
 export function SimRandSelect() {
   return (
-    <AlgoPlayer title={`Randomisert seleksjon: det ${RS_I}-te minste i ⟨${RS_A.join(", ")}⟩`} steps={RS_STEPS} codeLines={RS_CODE} fit
+    <AlgoPlayer title={`Randomisert seleksjon: det ${RS_I}-te minste i ⟨${RS_A.join(", ")}⟩`} steps={RS_STEPS} codeLines={RS_CODE} fit varsOpen varsPlain codeMaxH="none"
       legend={[[CL.cur, "Aktivt område [p…r]"], [CL.mov, "Tilfeldig valgt"], [CL.piv, "Pivot"], [CL.ok, "Svar / funnet"]]}
       intro={"Vi vil finne det i-te minste tallet uten å sortere hele tabellen. Randomized-Select velger en tilfeldig pivot, deler tabellen rundt den, og går bare inn i den delen som inneholder svaret. Simuleringen bruker faste «tilfeldige» valg (6, 2, 3), så du kan følge med."}
       varNotes={[["[[vi:i]]", "rangen vi leter etter: det i-te minste tallet"], ["[[vp:p]], [[vr:r]]", "start og slutt på området vi søker i"], ["[[vq:q]]", "pivot sin plass etter partisjonering"], ["[[vk:k]]", "pivot sin rang innen området: q − p + 1"]]}
-      render={st => <AlgoBoard h={130} items={st.items} brackets={st.brackets} />} />
+      render={st => <AlgoBoard h={130} items={st.items} brackets={st.brackets} minW={0} />} />
   );
 }
 

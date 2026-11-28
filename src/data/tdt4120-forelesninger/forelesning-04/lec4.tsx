@@ -271,7 +271,7 @@ export const LECTURE4 = {
             <div className="warn"><b>Feil:</b> å starte med det mest signifikante sifferet (“motsatt retning”), og å bruke en ustabil subrutine. Begge gir feil svar. Bruk f.eks. Counting-Sort som subrutine.</div>
             <h3>Kjøretid</h3>
             <Eks tittel={"Utregning: kjøretid for Radix-Sort, linje for linje"}>
-            <RuntimeDerivation title="Radix-Sort" code={[["1", "for i = 1 to d"], ["2", "  sort* A[1 : n] by digit i"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple" }} rows={[{ line: "1", code: "for i = 1 to d", counts: ["$d$"], why: "én runde per siffer" }, { line: "2", code: "sort* A[1 : n] by digit i", counts: ["$d \\cdot \\Theta(n + k)$"], why: "hver sortering koster Θ(n + k), som Counting-Sort" }]} sums={["[[blue:$d$]] · [[purple:$\\Theta(n + k)$]] = [[green:$\\Theta(d(n + k))$]]"]} result="$\\Theta(d(n + k))$. Når $d$ og $k$ er konstanter, er det $\\Theta(n)$. * Stabil sortering er påkrevd." />
+            <RuntimeDerivation title="Radix-Sort" code={[["1", "for i = 1 to d"], ["2", "  sort A[1 : n] by digit i"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple" }} rows={[{ line: "1", code: "for i = 1 to d", counts: ["$d$"], why: "én runde per siffer" }, { line: "2", code: "sort A[1 : n] by digit i", counts: ["$d \\cdot \\Theta(n + k)$"], why: "hver sortering koster Θ(n + k), som Counting-Sort" }]} sums={["[[blue:$d$]] · [[purple:$\\Theta(n + k)$]] = [[green:$\\Theta(d(n + k))$]]"]} result="$\\Theta(d(n + k))$. Når $d$ og $k$ er konstanter, er det $\\Theta(n)$. * Stabil sortering er påkrevd." />
             </Eks>
             <ExamSection ids={["e26a-7"]} />
           </div>
@@ -284,7 +284,7 @@ export const LECTURE4 = {
           <div>
             <div className="rule"><b>Bøtte:</b> en liste der vi samler tall som ligger i samme del av intervallet. Hver bøtte sorteres til slutt.</div>
             <div className="rule"><b>Uniform fordeling:</b> tallene er like sannsynlige over hele intervallet, så hver bøtte får omtrent like mange tall.</div>
-            <div className="rule"><b>Hvilken bøtte?</b> {rt("Et tall $x$ i $[0, 1)$ havner i bøtte nummer $\\lfloor n \\cdot x \\rfloor$. Med $n = 5$ og $x = 0{,}78$ blir det $\\lfloor 3{,}9 \\rfloor = 3$, altså bøtte nummer 3.")}</div>
+            <div className="rule"><b>Hvilken bøtte?</b> {rt("Et tall $x$ i $[0, 1)$ havner i bøtte nummer $\\lfloor n \\cdot x \\rfloor$. Med $n = 5$ og $x = 0{,}78$ blir $n \\cdot x = 5 \\cdot 0{,}78 = 3{,}9$, og $\\lfloor 3{,}9 \\rfloor = 3$. Altså havner tallet i bøtte nummer 3.")}</div>
             <SimBucket />
             <h3>Kjøretid</h3>
             <Eks tittel={"Utregning: kjøretid for Bucket-Sort, linje for linje"}>
