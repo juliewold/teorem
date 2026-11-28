@@ -251,7 +251,7 @@ export const HS_STEPS = (() => {
     heapifyCompact(S, 1, out, ctx);
   }
   const sorted = S.arr.map(e => S.val[e]).join(", ");
-  out.push(Object.assign({ line: null, banner: "Tabellen er sortert", what: `Tabellen er nå ⟨${sorted}⟩, sortert stigende.`, vars: [["A.size", S.size]], counters: [["Bytt", ctx.swaps]] }, frame(S, {})));
+  out.push(Object.assign({ line: null, banner: "Tabellen er sortert", what: `Tabellen er nå ⟨${sorted}⟩, sortert stigende.`, vars: [["A.size", S.size]], counters: [["Bytt", ctx.swaps]] }, frame(S, {}), { groups: [{ a: colX(0, S.n), b: colX(S.n - 1, S.n), y1: HP_ROW - 8, y2: HP_ROW + 74, c: CL.ok }] }));
   return out;
 })();
 export function SimHeapsort() {
