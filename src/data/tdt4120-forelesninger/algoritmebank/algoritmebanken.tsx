@@ -84,8 +84,11 @@ export const FF_CODE = [
   { n: 6, t: "    f(u, v) = f(u, v) + c_f(p)", m: "Øk flyten framover." },
   { n: 7, t: "    f(v, u) = f(v, u) − c_f(p)", m: "Reduser flyten bakover." }
 ];
-// Pseudokode fra lysarkene for forelesning 13. Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
-const f13Code = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
+// Pseudokode fra forelesningene (lysark, som i PseudoBlock). Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
+const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
+// Pseudokode fra forelesning 7 (Rec-Act-Sel, lysark 90–99) og forelesning 9 (Connected-Components, CLRS 19.1).
+const REC_ACT_LINES = ["m = k + 1", "while m ≤ n and s[m] < f[k]", "  m = m + 1", "if m ≤ n", "  S = Rec-Act-Sel(s, f, m, n)", "  return {a_m} ∪ S", "else return ∅"];
+const CC_LINES = ["for each vertex v ∈ G.V", "  Make-Set(v)", "for each edge (u, v) ∈ G.E", "  if Find-Set(u) ≠ Find-Set(v)", "    Union(u, v)"];
 // Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
 export function simOf(it) { return it.sim || (it.simRef ? it.simRef() : null); }
 export function pseudoOf(it) { const p = it.pseudo; return typeof p === "function" ? p() : p; }
@@ -299,7 +302,11 @@ export const ALG_BANK = [
       runtime: "Θ(n) i alle tilfeller. Det er n/2 kall, men de fleste nodene står lavt og er billige å fikse. En grov analyse gir O(n lg n), som er for svakt.",
       correctness: "Løkkeinvariant: hver node med indeks større enn i er rot i en maks-heap før hvert kall. Bladene er heaper med ett element.",
       props: ["In-place", "Bygger heapen i lineær tid", "Første steg i Heapsort"] },
-    { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS }
+    { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS },
+    { n: "Connected-Components og Same-Component", l: "9", d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen nodene i hver kant. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: slideCode("Connected-Components(G)", CC_LINES),
+      runtime: "$O(V + E \\cdot \\alpha(V))$ med union by rank og pekerkomprimering.",
+      correctness: "Etter at alle kantene er behandlet, har to noder samme mengde hvis og bare hvis de ligger i samme sammenhengende komponent.",
+      props: ["Bruker Make-Set, Find-Set og Union", "Same-Component er bare riktig etter CONNECTED-COMPONENTS", "Pensum: CLRS 19.1"] },
   ] },
   { cat: "Traversering i grafer", items: [
     { n: "BFS (bredde-først-søk)", l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS },
@@ -350,6 +357,10 @@ export const ALG_BANK = [
       runtime: "Θ(n) når aktivitetene er sortert etter sluttid. Med sortering blir det Θ(n lg n).",
       correctness: "Den tidligst sluttende aktiviteten kan byttes inn i en optimal løsning, og resten er en mindre instans av samme type.",
       props: ["Grådig etter sluttid", "Ingen tabell", "Optimal"] },
+    { n: "Rekursiv aktivitetsutvelgelse (Rec-Act-Sel)", l: "7", d: "Samme idé som den grådige algoritmen, men skrevet rekursivt: velg den første aktiviteten som starter etter den sist valgte, og løs resten rekursivt.", pseudo: slideCode("Rec-Act-Sel(s, f, k, n)", REC_ACT_LINES),
+      runtime: "$\\Theta(n)$ når aktivitetene er sortert etter sluttid. Hver aktivitet besøkes én gang.",
+      correctness: "Samme argument som for den grådige versjonen: den tidligst sluttende aktiviteten som er forenlig med de valgte, kan byttes inn i en optimal løsning.",
+      props: ["Rekursiv versjon av Greedy-Activity-Selector", "Forutsetter sortering etter sluttid", "Pensum: CLRS 15.1 og lysark 90–99"] },
     { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7", d: "Tar gjenstander etter kilopris, og en brøkdel av den siste, slik at sekken fylles best mulig.", sim: SimFraksjonell, pseudo: FK_CODE,
       runtime: "Θ(n lg n) for sorteringen, og Θ(n) for å fylle sekken.",
       correctness: "Den beste verdien per kilo kan byttes inn: en mindre verdifull kilo kan erstattes med en mer verdifull, uten å endre vekten.",
@@ -368,15 +379,15 @@ export const ALG_BANK = [
       runtime: "Ingen kjent polynomisk algoritme. Å sjekke én gitt inngang er polynomisk, men å prøve alle $2^n$ inngangene er eksponentielt.",
       correctness: "Cook-Levin: CIRCUIT-SAT er NP-komplett. Alle problemer i NP reduserer til det.",
       props: ["Første problem vist NP-komplett (Cook-Levin)", "Brukes som utgangspunkt for mange andre reduksjoner", "Ingen kjent polynomisk løser, og P = NP er åpent"] },
-    { n: "HAS-SHORT-PATH", l: "13", d: "Avgjør om det finnes en sti fra u til v med høyst k kanter. BFS gir avstanden, og vi sjekker den mot k.", pseudo: f13Code("HAS-SHORT-PATH(G, u, v, k)", N13_HAS_SHORT),
+    { n: "HAS-SHORT-PATH", l: "13", d: "Avgjør om det finnes en sti fra u til v med høyst k kanter. BFS gir avstanden, og vi sjekker den mot k.", pseudo: slideCode("HAS-SHORT-PATH(G, u, v, k)", N13_HAS_SHORT),
       runtime: "$O(V + E)$ for BFS. Beslutningen legger bare til én sammenligning.",
       correctness: "BFS gir korteste avstand $v.d$ i en uvektet graf. Det finnes en sti med høyst $k$ kanter hvis og bare hvis $v.d \\leq k$.",
       props: ["Beslutningsproblem", "Bygger på BFS", "Polynomisk, så det er i P"] },
-    { n: "VERIFY-SHORT-PATH", l: "13", d: "Sjekker et sertifikat: er p en sti fra u til v med høyst k kanter?", pseudo: f13Code("VERIFY-SHORT-PATH(G, u, v, k; p, n)", N13_VERIFY_SHORT),
+    { n: "VERIFY-SHORT-PATH", l: "13", d: "Sjekker et sertifikat: er p en sti fra u til v med høyst k kanter?", pseudo: slideCode("VERIFY-SHORT-PATH(G, u, v, k; p, n)", N13_VERIFY_SHORT),
       runtime: "$O(n)$ oppslag i $G.E$, der $n$ er antall noder i stien. Polynomisk.",
       correctness: "Stien er gyldig hvis og bare hvis den har høyst $k$ kanter, starter i $u$, slutter i $v$, og hvert par etter hverandre er en kant.",
       props: ["Verifikasjonsalgoritme for NP", "Sertifikatet er stien", "Lengdesjekken kommer først"] },
-    { n: "HAS-HAM-CYCLE", l: "13", d: "Reduserer HAM-CYCLE til LONG-PATH: en ny node u' får de samme naboene som u.", pseudo: f13Code("HAS-HAM-CYCLE(G)", N13_HAM_REDUCTION),
+    { n: "HAS-HAM-CYCLE", l: "13", d: "Reduserer HAM-CYCLE til LONG-PATH: en ny node u' får de samme naboene som u.", pseudo: slideCode("HAS-HAM-CYCLE(G)", N13_HAM_REDUCTION),
       runtime: "Polynomisk: vi legger til én node og høyst $|V|$ kanter.",
       correctness: "G har en hamiltonsykel hvis og bare hvis $G'$ har en lang sti fra $u$ til $u'$ med $|G.V| - 1$ kanter. Dermed er HAM-CYCLE $\\leq_P$ LONG-PATH.",
       props: ["Reduksjon fra HAM-CYCLE", "Retning: HAM-CYCLE først, LONG-PATH etterpå", "HAS-LONG-PATH er en svart boks i lysarkene"] },
