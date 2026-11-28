@@ -66,7 +66,6 @@ export const LECTURE5 = {
             <ul className="plain">
               <li><b>Tree-Minimum:</b> {rt("gå til venstre så lenge det finnes et venstre barn. Den noden har minst nøkkel. $O(h)$.")}</li>
               <li><b>Tree-Maximum:</b> {rt("gå til høyre så lenge det finnes et høyre barn. Den noden har størst nøkkel. $O(h)$.")}</li>
-              <li><b>Tree-Predecessor:</b> {rt("er speilvendt av Tree-Successor: har noden et venstre deltre, er svaret maksimum i det deltreet. Ellers går vi opp til vi kommer fra et høyre barn. $O(h)$.")}</li>
               <li><b>Tree-Successor:</b> {rt("neste nøkkel i sortert rekkefølge. Har noden et høyre deltre, er svaret minimum i det deltreet. Ellers går vi opp til vi kommer fra et venstre barn. $O(h)$.")}</li>
             </ul>
             <h3>Gjennomgang i sortert rekkefølge</h3>
