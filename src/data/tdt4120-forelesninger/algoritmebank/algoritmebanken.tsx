@@ -204,8 +204,8 @@ export const ALG_BANK = [
   { cat: "Sortering", items: [
     { n: "Insertion-Sort", l: "1", d: "Setter ett og ett tall inn på riktig plass i en sortert del til venstre.", sim: SimInsertion, pseudo: IN_CODE,
       runtime: "Beste tilfelle Θ(n) (allerede sortert). Verste tilfelle Θ(n²) (omvendt sortert). Gjennomsnitt Θ(n²).",
-      correctness: "Løkkeinvariant: A[1..j−1] er sortert før hver runde. Initialisering gir at ett element er sortert. Vedlikehold setter key riktig inn. Terminering med j = n + 1 gir at hele tabellen er sortert.",
-      props: ["Sorterer på plass, uten ekstra tabell", "Stabil: like verdier beholder rekkefølgen", "Rask for små eller nesten sorterte tabeller"] },
+      correctness: "Løkkeinvariant: A[1 : i − 1] er sortert før hver runde. Initialisering: A[1 : 1] er alltid sortert. Vedlikehold: key settes inn på riktig plass, så A[1 : i] er sortert. Terminering: løkken stopper med i = n + 1, og da er hele tabellen sortert.",
+      props: ["Sorterer på plass, uten ekstra tabell", "Rask for små eller nesten sorterte tabeller"] },
     { n: "Merge-Sort", l: "3", d: "Deler tabellen i to, sorterer hver halvdel og flettes sammen.", sim: SimMerge, pseudo: MS_CODE,
       runtime: "Θ(n lg n) i alle tilfeller, siden hvert av de lg n nivåene koster Θ(n). Rekurrens T(n) = 2T(n/2) + Θ(n).",
       correctness: "Induksjon over n. Grunntilfelle: ett element er sortert. Induktivt steg: begge halvdelene er sortert av hypotesen, og MERGE gir en sortert tabell fordi den alltid velger det minste hodet.",
