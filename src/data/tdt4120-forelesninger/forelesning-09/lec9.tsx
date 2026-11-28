@@ -153,6 +153,7 @@ export const LECTURE9 = {
           <div>
             <Maa kunne="utføre MST-Kruskal for hånd: sortere kantene, sjekke Find-Set(u) ≠ Find-Set(v), og slå sammen. Kjøretiden O(E lg E) = O(E lg V) (I5)." hvorfor="Dette er den vanligste oppgaven om spenntrær på eksamen." />
             <div className="rule"><b>Idé:</b> ta alltid den letteste kanten som ikke lager en sykel. Det er grådig: vi ser bare på én kant om gangen.</div>
+            <div className="rule"><b>Input:</b> sammenhengende, urettet graf G med vekter w. <b>Output:</b> kantene i et minimalt spenntre.</div>
             <SimKruskal />
             <Fordyp tittel="Kjøretid for MST-Kruskal">
               <Eks tittel="Slik finner du kjøretiden til MST-Kruskal">
@@ -182,8 +183,9 @@ export const LECTURE9 = {
       id: 4, title: "Prim", C: function T9t4() {
         return (
           <div>
-            <Maa kunne="utføre MST-Prim: nøkkel (key), forelder (π), køen Q og EXTRACT-MIN. Kjøretiden O(E lg V) med binær haug (I6)." hvorfor="Oppgaver som gir en startnode, løses med Prim. Med binær haug har Prim og Kruskal samme kjøretid." />
+            <Maa kunne="utføre MST-Prim: nøkkel (key), forelder (π), køen Q og EXTRACT-MIN. Kjøretiden O(E lg V) med binær haug, og O(E + V lg V) med Fibonacci-haug (I6)." hvorfor="Oppgaver som gir en startnode, løses med Prim. Med binær haug har Prim og Kruskal samme kjøretid." />
             <div className="rule"><b>Idé:</b> ett tre som vokser fra startnoden. Hver gang tar vi ut den noden i køen som er nærmest treet, og legger til kanten til treet.</div>
+            <div className="rule"><b>Input:</b> sammenhengende, urettet graf G med vekter w og startnode r. <b>Output:</b> forgjengerne π, og kantene i et minimalt spenntre.</div>
             <SimPrim />
             <div className="rule"><b>Tre tall som ikke må forveksles:</b></div>
             <table className="tab">
@@ -200,6 +202,13 @@ export const LECTURE9 = {
                 <RuntimeDerivation title="MST-Prim med binær haug" code={[["1–3", "for each u: key = ∞, π = NIL"], ["4", "r.key = 0"], ["5–7", "Q = ∅, og INSERT(Q, u) for alle u"], ["8", "while Q ≠ ∅"], ["9", "u = Extract-Min(Q)"], ["10", "for each v ∈ G.Adj[u]"], ["11", "if v ∈ Q and w(u, v) < v.key"], ["12–13", "v.π = u; v.key = w(u, v)"], ["14", "Decr-Key(Q, v, w(u, v))"]]} cols={["Antall ganger"]} lineColors={{ "1–3": "blue", "4": "purple", "5–7": "teal", "8": "orange", "9": "pink", "10": "green", "11": "amber", "12–13": "sky", "14": "sky" }} rows={[{ line: "1–3", code: "key = ∞, π = NIL", counts: ["$|V|$"], why: "én gang per node" }, { line: "4", code: "r.key = 0", counts: ["1"], why: "én gang" }, { line: "5–7", code: "Insert(Q, u)", counts: ["$|V|$"], why: "én innsetting per node, hver $\\lg V$" }, { line: "8", code: "while Q ≠ ∅", counts: ["$|V| + 1$"], why: "én test per node som tas ut, pluss én som stopper" }, { line: "9", code: "Extract-Min(Q)", counts: ["$|V|$"], why: "én uttak per node, og hvert koster $\\lg V$ i en binær haug" }, { line: "10", code: "for each v ∈ G.Adj[u]", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "11", code: "if v ∈ Q and w < key", counts: ["$\\Theta(E)$"], why: "én test per kant" }, { line: "12–14", code: "oppdater v", counts: ["$O(E)$"], why: "høyst én nedjustering per kant, og hver koster $\\lg V$ i en binær haug" }]} sums={["[[pink:$\\Theta(V \\lg V)$]] + [[green:$\\Theta(E)$]] + [[sky:$O(E \\lg V)$]] = $O(E \\lg V)$"]} result="$O(E \\lg V)$ med en binær haug. Med en Fibonacci-haug, som pensum nevner, blir det $O(E + V \\lg V)$. Mekanikken i Fibonacci-hauger trenger du ikke kunne." />
               </Eks>
             </Fordyp>
+            <Fordyp tittel="Hvorfor er Prim korrekt?">
+              <div className="rule">{rt("La S være noden i treet, og u noden som tas ut. Kanten (π(u), u) krysser snittet (S, V − S). Den er en lett kant over snittet: en lettere kant (x, y) med x i S og y utenfor ville gitt y en lavere key enn key(u), og y ville blitt tatt ut før u. Snittet respekterer A, siden A ikke har kanter over S. Dermed er (π(u), u) trygg, og Prim er et Generic-MST.")}</div>
+            </Fordyp>
+            <Fordyp tittel="Fibonacci-haug gir O(E + V lg V) (pensum I6)">
+              <div className="rule">{rt("Med en Fibonacci-haug blir Decr-Key amortisert $O(1)$, og Extract-Min $O(\\lg V)$. Summen blir $V \\cdot O(\\lg V) + E \\cdot O(1) = O(E + V \\lg V)$. Mekanikken i Fibonacci-hauger trenger du ikke kunne.")}</div>
+            </Fordyp>
+
             <Fordyp tittel="Regneeksempel fra eksamen 9. august 2017, oppgave 6: MST-Prim med rot 5">
               <p className="small">Figuren har 6 noder og 9 kanter. Vi starter i rot 5. Vi skal finne den femte kanten som Prim legger til.</p>
               <div style={{ maxWidth: 360 }}><GraphBoard nodes={EX16_NODES} edges={EX17_EDGES} tree={["5-6", "3-6", "1-5", "1-4", "1-2"]} h={220} /></div>

@@ -154,7 +154,7 @@ export const KT = {
   "Topological-Sort": [["Alle tilfeller", "$\\Theta(V + E)$", "én DFS", "blue"]],
   "Strongly-Connected-Components": [["Alle tilfeller", "$\\Theta(V + E)$", "to DFS, og kantene snus", "blue"]],
   "MST-Kruskal": [["Alle tilfeller", "$O(E \\lg E)$", "sorteringen dominerer, og $\\lg E = O(\\lg V)$", "blue"]],
-  "MST-Prim": [["Med binær haug", "$O(E \\lg V)$", "", "blue"]],
+  "MST-Prim": [["Med binær haug", "$O(E \\lg V)$", "", "blue"], ["Med Fibonacci-haug (pensum I6)", "$O(E + V \\lg V)$", "mekanikken trengs ikke", "blue"]],
   "Dijkstra": [["Med binær haug", "$O(E \\lg V)$", "", "blue"]],
   "Bellman-Ford": [["Alle tilfeller", "$O(VE)$", "$V - 1$ runder over alle kanter", "blue"]],
   "DAG-Shortest-Paths": [["Alle tilfeller", "$\\Theta(V + E)$", "topologisk sortering og én gjennomgang", "blue"]],
