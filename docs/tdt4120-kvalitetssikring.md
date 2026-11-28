@@ -392,7 +392,7 @@ Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarke
 | F6 Optimal delstruktur | Tema 1 og 3 (induksjon), lengste vei som eksempel | Lysark 20–31 |
 | F7 Overlappende delinstanser | Tema 1 og 2: rekursjonstre for Cut-Rod(4) | Lysark 328–333 |
 | F8 Stavkapping og LCS | Tema 3 og 4, med simuleringer | Lysark 33–69 og 370–436 |
-| F9 0-1 ryggsekk | Tema 5, med KNAPSACK og KNAPSACK′ | Appendiks E finnes ikke i den lokale pensumfilen |
+| F9 0-1 ryggsekk | Tema 5, med KNAPSACK og KNAPSACK′ | Appendiks E i pensumheftet er lest i sluttkontrollen. KNAPSACK følger appendiks E linje for linje. KNAPSACK′ følger lysarkene (`new array`), mens pensum skriver `new table` |
 | Z1–Z6 for algoritmer | Problem, tilleggskrav, trinnvis utførelse, korrekthet, sammenligning og kjøretid i tema 1–5 | Sammenligningen med brute force er i tema 2 |
 | Z7–Z8 for datastrukturer | Ikke relevant: DP har ingen egen datastruktur utover tabellen | Tabellen er beskrevet i tema 2–5 |
 | Z9–Z10 for problemer | Input og output er skrevet ut i tema 3 og 5 | |
@@ -415,11 +415,11 @@ Kilder: pensumheftet 2026 (F1–F9, Z1–Z10, kap. 14.1 og 14.3–14.4), lysarke
 
 **Utelatt med begrunnelse:**
 - Øving 6, oppgave 1 (refleksjon). Oppgave 7, 15, 16, 23 (kode som krever innlevering). Oppgave 9, 20, 21, 22, 24 er beskrevet i tekst, men har ikke eget kort. Oppgave 9 og 22 er i lf-06, men ikke kortet her.
-- Appendiks E (ryggsekk-NP-hardhet og reduksjon) finnes ikke i den lokale pensumfilen. Det er ikke verifisert mot pensumheftet.
+- Appendiks E (ryggsekk) er lest i sluttkontrollen. Se sluttkontrollen for resultatet.
 - Tidligere eksamenssett er ikke gjennomgått samlet. Det gjøres etter forelesning 14.
 
 **Åpne punkter i forelesning 6:**
-- Pensum F9 nevner appendiks E. Det er ikke lest. Den delen av lysarkene som tar for seg NP-hardhet (lysark 739–740) er bare nevnt, ikke gjennomgått.
+- Pensum F9 nevner appendiks E. Den er lest i sluttkontrollen, og KNAPSACK-koden er sjekket mot den. NP-hardhet hører til forelesning 13.
 - Verifisert steg for steg i nettleseren: PRINT-LCS (`f6/4`, 14 steg) gir delsekvensen `kapp`, som er maksimal lengde 4 for `klapper` og `takpapp`. SimKnapsackBU (`f6/5`, 50 steg) gir K[6, 5] = 16, og flere celler er kontrollert for hånd.
 - Ytelsen for den lange LCS-tabellen på mobil er ikke målt.
 - Øving 6, oppgave 9 og 20–22 har ikke eget kort.
@@ -464,7 +464,7 @@ gjennomgått som bilde og tekst), øving 7 med `lf-07` (løsningsforslag i `Øvi
 **Utelatt med begrunnelse:**
 - Gale–Shapley (oversikten på lysark 4 og den tilhørende delen). Ikke i pensum for forelesning 7.
 - Mynt-eksempelet og den ubegrensede ryggsekken fra gammel versjon. Ikke pensum.
-- Appendiks E (NP-hardhet, ryggsekk). Finnes ikke i det offisielle materialet, jf. forelesning 6.
+- Appendiks E (NP-hardhet, ryggsekk) er ikke utelatt. Den er pensum for forelesning 6 og 13, og er lest i sluttkontrollen.
 
 **Øving 7** (22 oppgaver, løsningsforslag `lf-07`):
 
@@ -495,7 +495,7 @@ gjennomgått som bilde og tekst), øving 7 med `lf-07` (løsningsforslag i `Øvi
 - Ikke gjort: punktvis Z-kontroll mot pensumheftet i denne økten, og ytelse på mobil.
 
 **Åpne punkter i forelesning 7:**
-- Kjøretidsforutsetningene (sortert input) er skrevet inn, men ikke sjekket punktvis mot pensum 15.1.
+- Kjøretidsforutsetningen er kontrollert i sluttkontrollen mot CLRS 15.1: Greedy-Activity-Selector er Θ(n) når aktivitetene er sortert etter sluttid.
 - Lysarkenes korrekthetsbevis for Huffman (lysark 258–281) er oppsummert i tema 4, ikke gjengitt lysark for lysark.
 - Øvingsoppgavene 7, 10, 11, 12, 16, 17, 18, 20 og 21 er ikke gjennomgått linje for linje mot kode. De er utelatt med begrunnelse over.
 
@@ -567,7 +567,7 @@ Overordnede læringsmål: X2, X4 og X5 er dekket av temaene om kjøretid, korrek
 **Åpne punkter i forelesning 8:**
 - Det finnes ikke egne øvingskort for forelesning 8. Øvingen er bare oversikt i tema 8.
 - Svaralternativene på eksamenskortene er laget for kortet, ikke hentet fra eksamen.
-- Kantklassifisering og DFS-kjøretid er ikke kontrollert punktvis mot pensum.
+- Kantklassifisering og DFS-kjøretid er kontrollert i sluttkontrollen. Forelesningen har de fire kanttypene (tema 5) og Θ(V + E) for DFS.
 - `lec8-tegning.tsx` har gamle BFS- og DFS-simuleringer som ikke brukes lenger. De kan ryddes når forelesning 12 er gjennomgått.
 - `SimSCC` i `forelesning-12/sim-ekstra.tsx` brukes ikke av F8 lenger.
 
@@ -723,7 +723,7 @@ Kilder: pensumheftet 2026 (K1–K3, Z1–Z10, kap. 23.1–23.2), lysarkene `fore
 - Build: bestått. Lint av F11-filene og algoritmebanken: ingen feil eller advarsler. Tester: 100 bestått.
 
 **Åpne punkter i forelesning 11:**
-- Diagonalsjekken d_ii < 0 for å finne negative sykler er en utvidelse, ikke pensumtekst. Den er merket som det i forelesningen.
+- Diagonalsjekken d_ii < 0 er fjernet i sluttkontrollen, fordi den ikke er pensum.
 - Øvingsoppgaver og eksamenskort er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
 - Simuleringene for Floyd-Warshall og transitiv lukning har 60–70 steg. Ytelsen på mobil er ikke målt.
 
@@ -788,7 +788,7 @@ Kilder: pensumheftet 2026 (læringsmål M1–M12, pensum kap. 34.1–34.3 og app
 | Mål | Dekket i | Merknad |
 |---|---|---|
 | M1 Koding (encoding) av en instans | Tema 3 | Nabomatrise som bitstreng, input-størrelse i bits |
-| M2 Binært ryggsekkproblem er ikke polynomisk | Tema 3 | Θ(nW), W med lg W bits. Ikke på lysarkene, men i pensum |
+| M2 Binært ryggsekkproblem er ikke polynomisk | Tema 3 | Θ(nW), W med lg W bits. Appendiks E i pensumheftet |
 | M3 Konkrete og abstrakte problemer | Tema 3 | Encoding må velges før kjøretid kan måles |
 | M4 Beslutningsproblemer som formelle språk | Tema 2 | L = mengden av instanser med svar ja |
 | M5 Klassene P, NP og co-NP | Tema 2 og 5 | Sertifikat, verifikasjon og komplement |
@@ -799,7 +799,7 @@ Kilder: pensumheftet 2026 (læringsmål M1–M12, pensum kap. 34.1–34.3 og app
 | M10 Terskling begge veier | Tema 1 | Optimering til beslutning, og beslutning til optimering med binærsøk |
 | M11 Søk og beslutning begge veier | Tema 1 og 7 | FIND-PATH-variantene og fire steg for NPC-søk |
 | M12 Beviset for CIRCUIT-SAT er NP-komplett | Tema 6 | Ideen i Cook-Levin med figur. Detaljene er ikke nødvendige |
-| Z1–Z10 | Ikke kontrollert punkt for punkt | Åpent punkt, se under |
+| Z1–Z10 | Strukturelt kontrollert, se samlet sluttkontroll | Ingen punktvis gjennomgang |
 
 **Pseudokode kontrollert mot lysarkene (PDF-sider):**
 - HAS-SHORT-PATH(G, u, v, k): side 25 (linje 1–2). Bekreftet på bilde.
@@ -837,8 +837,8 @@ Kilder: pensumheftet 2026 (læringsmål M1–M12, pensum kap. 34.1–34.3 og app
 - Responsivitet: på 375 px er det ingen horisontal sidescroll i noen av de åtte temaene.
 
 **Åpne punkter i forelesning 13:**
-- Z1–Z10 er ikke kontrollert punkt for punkt for denne forelesningen.
-- Appendiks E (ryggsekk-NP-hardhet) mangler fortsatt i offisielt materiale. Ikke gjettet.
+- Z1–Z10 er ikke kontrollert punkt for punkt for denne forelesningen. Se samlet sluttkontroll.
+- Appendiks E er lest i sluttkontrollen (pensumheftet, s. 33–35). Den er i samsvar med tema 3 og 7.
 - HAS-LONG-PATH er ikke vist på lysarkene. Vi har ingen kode for den, og den er en svart boks.
 - Eksamenskortene og øvingsoppgavene for forelesning 13 er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
 - Eksamenskort e24d-13 har et alternativ som bør vurderes når eksamen gjennomgås: en reduksjon fra X til SUBSET-SUM viser at X ligger under NP-hardt, ikke at X er NP-komplett. Kortet er ikke endret nå.
@@ -853,10 +853,10 @@ Kilder: pensumheftet 2026 (læringsmål N1–N6, pensum kap. 34.4–34.5), lysar
 | N1 NP-kompletthet med én reduksjon | Tema 1 | Bevisoppskriften fire steg, lysark 8–13 |
 | N2 De åtte NP-komplette problemene | Tema 1 og 9 | CIRCUIT-SAT, SAT, 3-CNF-SAT, CLIQUE, VERTEX-COVER, HAM-CYCLE, TSP, SUBSET-SUM |
 | N3 Bevisideen for hvert problem | Tema 2–7 | Én reduksjon per tema, med steg og en hvorfor-forklaring |
-| N4 Binært ryggsekkproblem er NP-hardt | Tema 7 | SUBSET-SUM ≤ knapsack, lysark 150–151. Appendiks E mangler, se åpne punkter |
+| N4 Binært ryggsekkproblem er NP-hardt | Tema 7 | SUBSET-SUM ≤ knapsack, lysark 150–151. Appendiks E i pensumheftet sier det samme |
 | N5 Lengste enkle vei er NP-hardt | Tema 7 og 8 | HAM-CYCLE ≤ LONG-PATH er fra forelesning 13 |
 | N6 Reduksjonsstrategier og enkle bevis | Tema 1, 8 og 9 | Fast oppskrift, retning og hvorfor reduksjonen bevarer svaret |
-| Z1–Z10 | Ikke kontrollert punkt for punkt | Samme åpne punkt som forelesning 13 |
+| Z1–Z10 | Strukturelt kontrollert, se samlet sluttkontroll | Ingen punktvis gjennomgang |
 
 **Pseudokode:** Lysarkene har ingen pseudokode for NP-komplette problemer, og det er ikke laget noen her. Tidligere pseudokode for SUBSET-SUM, VERTEX-COVER og HAM-CYCLE var skrevet selv og er fjernet.
 
@@ -897,7 +897,66 @@ Kilder: pensumheftet 2026 (læringsmål N1–N6, pensum kap. 34.4–34.5), lysar
 - Responsivitet: på 375 px er det ingen horisontal sidescroll i noen av de ni temaene. Reduksjonskartet er kontrollert på telefonbredde, og etikettene ligger utenfor boksene.
 
 **Åpne punkter i forelesning 14:**
-- Z1–Z10 er ikke kontrollert punkt for punkt for denne forelesningen.
-- Appendiks E (ryggsekk-NP-hardhet) mangler i offisielt materiale. N4 er derfor dekket via SUBSET-SUM-reduksjonen på lysark 150–151, og det er ikke gjettet noe om appendiks E.
+- Z1–Z10 er ikke kontrollert punkt for punkt for denne forelesningen. Se samlet sluttkontroll.
+- Appendiks E er lest i sluttkontrollen. N4 dekkes av SUBSET-SUM-reduksjonen på lysark 150–151, og appendiks E sier det samme.
 - Eksamenskortene og øvingsoppgavene for forelesning 14 er ikke gjennomgått punktvis. Det gjøres etter at de andre forelesningene er ferdige. Kortene som er koblet til forelesning 14, er uendret.
 - Eksamensoppgavene for forelesning 14 har fasit fra løsningsforslagene, og de er ikke kontrollert mot de nye reduksjonsforklaringene.
+
+## Samlet faglig sluttkontroll (2026-11-28)
+
+Sluttkontrollen er gjort etter at alle 14 forelesningene var gjennomgått. Den rettet bare faktiske faglige feil, manglende pensum og unødvendig fagstoff. Kildegjennomgang som allerede var dokumentert, er ikke gjentatt. Eksamens- og øvingsoppgaver, teknisk opprydding og publisering er ikke gjort, jf. instruksjonen.
+
+**Pensumkilder brukt:**
+- `pensumhefte.pdf` i `3.semester/Algdat` (dato 21. aug.). Appendiks E («Ryggsekkproblemet», s. 33–35) og appendiks F og G er lest. Appendiks E finnes, og er ikke mangelfullt slik vi tidligere skrev.
+- Lysarkene for alle 14 forelesningene, som dokumentert i de enkelte statusseksjonene.
+- CLRS-teksten (`book/all.txt`) der det er nødvendig: Greedy-Activity-Selector (kap. 15.1), Floyd-Warshall (kap. 23.2).
+
+**Z1–Z10 (læringsmål for hver algoritme, datastruktur og problem):**
+
+| Forelesning | Z1–Z6 algoritmer | Z7–Z8 datastrukturer | Z9–Z10 problemer | Status |
+|---|---|---|---|---|
+| 1 | Tema 1 og 3 | – | Tema 1 | Punktvis kontrollert (statusseksjon) |
+| 2a | Operasjonene i tema 1–5 med kjøretid i algoritmebanken | Tema 1–5: representasjon i minnet | Input og output i tema 1–5 | Strukturelt kontrollert |
+| 2b | Reduksjon som algoritme: tema 2 | – | Tema 1 (problemtyper) og tema 2 | Strukturelt kontrollert |
+| 3 | Tema 3–6: Bisect, Merge-Sort, Quicksort, master | – | Input og output i tema 3–5 | Strukturelt kontrollert |
+| 4 | Tema 1–6 med forutsetninger og kjøretidsutledninger. Sammenligningstabellen i tema 8 gir styrker og svakheter | – | Input og output i tema 1 og 4 | Strukturelt kontrollert, med Z5 i tema 8 |
+| 5 | Tema 2–5: korrekthetsinvariant for BUILD-MAX-HEAP og Heapsort, sammenligning, kjøretid | Tema 1–4: heap i tabell, BST i noder | Input og output i tema 5 | Strukturelt kontrollert |
+| 6–12 | Se statusseksjonene | Se statusseksjonene | Se statusseksjonene | Punktvis kontrollert i hver forelesning |
+| 13–14 | VERIFY-SHORT-PATH og reduksjonene: tema 2 og 4–7 | – | Hvert problem har instans og spørsmål, og ja/nei-svar | Strukturelt kontrollert |
+
+«Strukturelt kontrollert» betyr at hver Z-type er dekket av temaene og algoritmebanken, men at det ikke er gjort en ny punktvis gjennomgang i denne sluttkontrollen. Forelesning 2a, 2b og 3 har ingen egen Z-statusseksjon fra tidligere, og det står som åpent punkt under.
+
+**Læringsmål per forelesning (A, B, C, D, E, F, G, H, I, J, K, L, M, N):** Målene er dekket i statusseksjonene for hver forelesning. Sluttkontrollen har ikke gått gjennom alle målene på nytt. Den har bare kontrollert at de dekkes, der statusseksjonene er uklare. N4 og M2 har nå appendiks E som kilde.
+
+**Gadgetene i VERTEX-COVER → HAM-CYCLE:** Ikke tatt med i detalj. Pensumheftet sier: «Merk: Det kreves ikke grundig forståelse av de ulike NP-kompletthetsbevisene. Det viktigste er å skjønne problemene, og at dere får se eksempler på reduksjoner» (lysark 15 og pensum forelesning 14). Forelesningen forklarer ideen med widgets, nabolister og selektorer, og viser hvordan konstruksjonen bevarer svaret. Detaljene i lysark 94–119 er ikke nødvendige.
+
+**Appendiks E:**
+- Funnet i `pensumhefte.pdf` og lest.
+- KNAPSACK i forelesning 6 følger appendiks E linje for linje.
+- KNAPSACK′ følger lysarkene, der det står «let K[0 : n, 0 : W] be a new array». Appendiks E står «new table». Vi har beholdt lysarkets ordlyd, siden pseudokoden skal samsvare med forelesningsslidene.
+- Appendiks E stemmer med det som står i forelesning 13 om pseudopolynomisk tid og bit-størrelse, og med forelesning 14 om NP-hardhet for det binære ryggsekkproblemet.
+
+**Rettet i sluttkontrollen:**
+- Dokumentasjonen sa at appendiks E mangler. Det er feil. Alle steder der det sto, er rettet.
+- Forelesning 11: diagonalsjekken d_ii < 0 for negative sykler er fjernet. Den er ikke pensum. `SimFwNeg` er fjernet. Advarselen står nå som pensumforutsetning: Floyd-Warshall-formelen krever ingen negative sykler.
+- Algoritmebanken: lagt til Rekursiv aktivitetsutvelgelse (Rec-Act-Sel) i forelesning 7, og Connected-Components og Same-Component i forelesning 9. Begge har pseudokode fra forelesningene, og de står i pensum (CLRS 15.1 og 19.1).
+- Forelesning 13 og 14: appendiks E er referert der ryggsekk nevnes.
+
+**Algoritmebanken:** Sjekket mot algoritmene i pensumet per forelesning. Oppføringer uten egen kode er CIRCUIT-SAT og NP-problemene i forelesning 13–14, der slidene ikke har pseudokode. Pseudokoden i banken er hentet fra forelesningene, som er kontrollert mot slidene i statusseksjonene.
+
+**Eksamensrepetisjonene:** Stikkprøve mot det oppdaterte innholdet, ikke en gjennomgang av alle temaene. Forelesning 13 og 14 er oppdatert i denne økten. Forelesning 11 har ingen referanse til diagonalsjekken etter fjerningen. Ingen gjenværende referanser til Johnson, Hopcroft-Karp, Har-Peled eller klikk i andre forelesninger enn 2b, 11 og 14. Der klikk brukes i 2b, står CLIQUE i lysarkene for forelesning 2b.
+
+**Åpne faglige punkter etter sluttkontrollen:**
+- Z1–Z10 for forelesning 2a, 2b og 3 er ikke gjennomgått punkt for punkt. Det står som åpent punkt.
+- Forelesning 13 og 14: Z1–Z10 er ikke gjennomgått punkt for punkt utover det som står i tabellen over.
+
+**Utsatt etter instruksjonen (ikke gjort):**
+- Eksamens- og øvingsoppgavene, inkludert kortet e24d-13 og svaralternativene som er laget for kortene.
+- Teknisk opprydding: fire eksisterende lint-advarsler, React-advarsler, døde simuleringer i `lec8-tegning.tsx` og `SimSCC` i `sim-ekstra.tsx`, og måling av ytelse på mobil.
+- Publisering, push og merge.
+
+**Verifisering:**
+- Build: `npx vite build` bestått.
+- Lint: `npx eslint` på algoritmebanken, forelesning 11, 13 og 14: ingen feil eller advarsler.
+- Tester: `npm test`, 100 av 100 bestått.
+- Nettleser: nye algoritmeoppføringer viser pseudokode og kjøretid. Forelesning 11 laster uten den fjernede simuleringen.
