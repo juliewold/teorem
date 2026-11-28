@@ -88,7 +88,8 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
 | 7 Grådige algoritmer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter til samlet sluttkontroll». Statuslogg: «Status: forelesning 7, pedagogisk kutt av tekst (2026-11-28)». |
 | 8 Traversering av grafer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter forelesning 8». Statuslogg: «Status: forelesning 8, runde 4». |
-| 9–14 | Ikke godkjent. Forelesning 9 startes i ny chat. |
+| 9 Minimale spenntrær | Ikke godkjent. Statuslogg: «Status: forelesning 9, runde 2026-11-28 (ikke klar for godkjenning)». |
+| 10–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
 - **Forelesning 1:** Øving 1 og eksamenskort er ikke gjennomgått (utsatt). Algoritmebanken: listen «Øving 4, spørsmål 9 (Bucket-Sort)» og ett eksamenskort som ikke hører til Insertion-Sort skal rettes.
@@ -1655,7 +1656,70 @@ Valget: noder som sirkler, kø og kallstakk som bokser, og d/f ved hver node. De
 8. **Rød tekst i kodepanelet** («usant → neste nabo») kommer fra den delte `CodePanel` og er ikke endret.
 9. **Ny aktiv kantfarge** (mørk, `EK_CUR`): kontrolleres visuelt sammen med punkt 2.
 
-## Status: forelesning 9 (minimale spenntrær)
+## Status: forelesning 9, runde 2026-11-28 (ikke klar for godkjenning)
+
+**Forelesning 9 er ikke klar for godkjenning.** Den visuelle kontrollen er ikke fullført, og dev-serveren på port 5180 svarte ikke på forespørsler mot slutten av økten. Se «Åpne punkter» nederst.
+
+**Kilder studert (lokalt, `3.semester/Algdat` og nettleseren):**
+- *Lysarkene* `forelesn09_kort.pdf`: alle sider er lest som tekst og kontaktark. Pseudokodesidene er kontrollert på bilde. Pensumboksen med I1–I6 er lest fra første side.
+- *Pensumkilder:* I1–I6 og kap. 19 og 21 er kontrollert mot lysarkene. Pensumheftet er ikke lest på nytt i denne runden, og Z1–Z10 er ikke kontrollert punktvis mot heftet.
+- *VisuAlgo, Minimum Spanning Tree* (`visualgo.net/en/mst`): åpnet, Kruskal og Prim. Grafen har vekter og en tydelig tegning. Den viser kantene som tas med, og den fargelegger treet.
+- *VisuAlgo, Union-Find Disjoint Sets* (`visualgo.net/en/ufds`): åpnet. Mengdene vises som trær med roten øverst, og en array-visning under. Brukt for at skogen skal ligne et tre med rot.
+- *USFCA Galles, Kruskal* (`Kruskal.html`): kjørt. Kantene vises i sortert liste til venstre, Disjoint Set-tabellen med foreldrepekere og rang er synlig, og den aktive kanten er rød. Brukt for kantlisten og mengdetabellen.
+- *USFCA Galles, Prim* (`Prim.html`): kjørt fra node 0. Tabell med Known, Cost og Path, og cellene som endres markeres. Brukt for tabellen med key og π.
+- *USFCA Galles, Disjoint Sets* (`DisjointSets.html`): åpnet. Noder over en array med foreldrepekere, og valgene Union by rank og Path compression.
+- *Algorithm Visualizer* (`algorithm-visualizer.org`): ikke åpnet. Nettleseren blokkerte navigasjonen. Galles og VisuAlgo er brukt i stedet.
+- *Anerkjent universitet:* ikke åpnet i denne runden.
+
+**Pseudokode kontrollert mot lysarkene (PDF-sider, bilde der det trengs):**
+- Make-Set, Find-Set, Union og Link: PDF 11–29. Linjene 1–5 for Link og 1–3 for Find-Set er identiske med `DS_CODE`.
+- Connected-Components og Same-Component: PDF 45–56. Identiske.
+- Generic-MST: PDF 73–78, fem linjer. `GENMST_LINES` er identisk.
+- MST-Kruskal: PDF 111–122 og 164–165, ti linjer med `return A`. `KR_CODE` er identisk.
+- MST-Prim: PDF 150–151, fjorton linjer med `Decr-Key`. `PR_CODE` er identisk.
+
+**Faglig kontroll av simuleringene (kjørt i Node, uavhengig av nettleseren):**
+- Kruskal: 32 steg. Åtte kanter legges til, seks hoppes over, og hver hoppet kant har en sykel. Totalvekt 37.
+- Prim: 62 steg. Treet får 8 kanter og totalvekt 37. Treet er et annet enn Kruskal-treet (`bc` i stedet for `ah`), men vekten er den samme.
+- Disjunkte mengder: 53 steg. Ett tre med rot d.
+- Snitt: 4 steg. Snitt 1 respekterer A, og c–d er lett og trygg. Snitt 2 respekterer ikke A, og g–i er lett, men ikke trygg.
+- Alternativt minimalt spenntre `{gh, ci, fg, ab, cf, cd, bc, de}` har vekt 37. Vilkårlig spenntre `{ab, bc, cd, de, ef, fg, gh, hi}` har vekt 48. Korteste-vei-treet i trekanten `s–a 2, s–b 2, a–b 1` er `{sa, sb}` med vekt 4, og MST er `{ab, sa}` med vekt 3.
+
+**Endringer i denne runden:**
+- *Tema 1:* ny tabell som skiller graf, spenntre og Union-Find-tre. Connected-Components og Same-Component er nummerert med linjene fra lysarkene. Fordypning om kjøretid og rang.
+- *Tema 2:* tre figurer: opprinnelig graf, vilkårlig spenntre (vekt 48) og minimalt spenntre (vekt 37). Et alternativt minimalt spenntre (vekt 37), og trekanten som viser at korteste-vei-treet ikke er minimalt. Fordypning om hvorfor en trygg kant er trygg, og øving 9-spørsmålene.
+- *Tema 3:* Kruskal har en kjøretidsfordypning og en korrekthetsfordypning. Eksamensoppgaven 2016 er i fordypning.
+- *Tema 4:* tabell som skiller vekten til én kant, nøkkelen (key) og total vekt. Eksemplet viser at key(c) = 8 rett etter at b er tatt ut. Eksamensoppgaven 2017 er i fordypning.
+- *Tema 5:* sammenligningstabellen står her, og er fjernet fra tema 4.
+- *Tema 6:* kortere. Begreper, fremgangsmåte og eksamensfeller. Tabellen som gjentok tema 5, er fjernet.
+- *Kruskal-simuleringen:* hopp over en kant viser sykelen: grønn sti i A pluss den stiplede kanten. Kanten som legges til, er grønn etter sammenslåingen. Etikettene `M:` under nodene er fjernet, siden de krysset kanter og listen over mengder viser det samme.
+- *Prim-simuleringen:* nodefyll følger forelesning 8: hvit = ikke nådd, grå = i Q med key, mørk = tatt ut og i treet. u er en blå ring og v en rosa ring, i samme farger som pseudokoden. Total vekt vises i variabelpanelet og i sluttbanneren. Navigasjonsknappene står øverst i høyre kolonne, slik at tabellen med key og π ikke overlapper knappene.
+- *Disjunkte mengder:* den aktive noden er en blå ring, ikke et gult fyll. Forklaringen er oppdatert.
+- *Alle fire simuleringene:* variabelpanelet er åpent fra start, og pseudokoden har ingen høydebegrensning.
+- *Delt komponent:* `GraphBoard` har to valgfrie props, `rings` og `fills[id].fg`. Standardverdiene er uendret.
+- *Algoritmebanken:* Disjunkte mengder, Connected-Components, Generic-MST, MST-Kruskal og MST-Prim har forutsetninger, input og output, kjøretid, minnebruk, korrekthet og egenskaper.
+
+**Kontroll som er gjort i nettleseren:**
+- *MST-Kruskal, desktop 1280 × 900 med sidepanel åpent:* alle 32 steg er tatt som skjermbilde, og stegnummeret i bildet («Steg N/32») stemmer med steget. Hoppene viser sykelen. Sluttbanneren viser 8 kanter og vekt 37. Overlapp og avkutting er ikke funnet.
+- *MST-Prim, desktop:* steg 1 er tatt, og layouten er kontrollert etter flytting av knappene. Overlappen mellom tabellen og knappene er rettet. Resten av stegene er ikke tatt.
+- *Tema 1 (Disjunkte mengder):* rendret uten konsollfeil ved første kontroll. Den er ikke kontrollert etter de siste endringene.
+- *Lint:* ingen feil for `forelesning-09`, `lec8-tegning.tsx` og algoritmebanken.
+- *Tester:* 100 av 100 bestått.
+
+**Ikke gjort (må gjøres før godkjenning):**
+1. Steg-for-steg-kontroll i nettleseren med skjermbilde av **Prim (62 steg)**, **Disjunkte mengder (53 steg)** og **Lett og trygg kant (4 steg)**. Ingen av disse er tatt som skjermbilde etter endringene.
+2. Nettbrett (768 px) med sidepanel åpent og lukket, og mobil (375 px), for alle simuleringene og temasidene. Ikke gjort.
+3. Desktop med sidepanel lukket. Ikke gjort.
+4. Temasidene (tema 1–6) er ikke gjennomgått visuelt etter omskrivingen.
+5. Z1–Z10 er ikke kontrollert punktvis mot pensumheftet.
+6. Eksamenskort og øving 9 er ikke gjennomgått, jf. instruksen.
+
+**Åpne punkter:**
+- **Dev-serveren på port 5180 svarte ikke** mot slutten av økten. Prosessen kjørte, men den besvarte ikke HTTP-forespørsler. Jeg prøvde å stoppe den for å starte den på nytt på samme port, men det ble ikke godkjent, og den fikk fortsette å kjøre. Visuell kontroll må gjøres når den svarer.
+- Importsyklusen `CV_MAP` (`lec8-tegning` ↔ `lec12-sim`) og `MS_A` (`lec3-sim`) ga konsollfeil under HMR. Dette er kjent fra tidligere forelesninger, og det er ikke rettet her.
+- Kruskal: mengdene vises i listen «Mengder nå» under grafen, og ikke som etiketter på nodene. Det er valgt for å unngå etiketter som krysser kanter.
+- Eksamensoppgavene i tema 1, 2, 3, 4 og 5 er uendret. De er ikke gjennomgått.
+
 
 Kilder: pensumheftet 2026 (I1–I6, Z1–Z10, kap. 19.1 og 19.3, kap. 21), lysarkene `forelesn09_kort` (162 PDF-sider, alle sider gjennomgått som kontaktark, og pseudokodene kontrollert på bilde), og eksamenskortene for forelesning 9 (eksamen 2023 des., 2024 aug., 2024 des., 2025 des., 2026 aug.). Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige, jf. instruksjonen.
 
