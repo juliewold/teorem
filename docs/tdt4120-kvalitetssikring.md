@@ -183,10 +183,30 @@ Eksamenskort 2022–2026 og alle Øving 1-kort er kontrollert mot løsningsforsl
 | Z9–Z10 for problemer | Tema 1 | Input og output |
 | Pensum Ch 1, 2.1–2.2, 3.1–3.2, 25 (intro) | Tema 1 og 4, matchingeksempel | |
 
+**Gjennomgang 2026-11-28 (andre runde, mot slidene `forelesn01_kort` alle 215 sider og pensumheftet):**
+- Pensum for forelesning 1: kap. 1, 2.1–2.2, 3.1–3.2, innledningen til kap. 2 og 3, og 25 (innledning). Læringsmål A1–A8 og Z1–Z10.
+- Insertion-Sort: pseudokoden er identisk med slidene (sidene 174–193). `i` er den ytre løkken, `j` den indre. Samme kode i temaet og i algoritmebanken.
+- Simuleringen: steg 1–7 for `[3, 1, 4, 2]` er kontrollert visuelt i nettleseren. Rettet:
+  - Elementet på plass `i` er blått i steg 1 (før det var ingen markering).
+  - Den sorterte delen `A[1 : i−1]` er grønn i alle steg. Forklaringen heter nå «sortert del (grønn)».
+  - Hullet der key skal settes inn er nøytralt stiplet. Det var blått eller oransje, og det konflikter med i og j.
+  - Innsettingen i steg 7 har key-farge (lilla), ikke blå.
+- Temaet «Induksjon og invarianter»: bruker slidenes begreper Initialisering, Vedlikehold, Terminering, og `A[1 : i−1]`-notasjonen. Sterk induksjon er lagt til (slide 78–80).
+- Algoritmebanken, Insertion-Sort: korrekthetsbeviset brukte `A[1..j−1]` og `j = n + 1`. Det er rettet til `A[1 : i−1]` og `i = n + 1`. «Stabil» er fjernet fra egenskapene, fordi stabilitet er forelesning 4.
+- Ford-Fulkerson i motivasjonseksemplet er merket som «vi lærer den i forelesning 12».
+- Kontrollert visuelt i nettleseren: oversikten, temaene 1–4 (tekst og figurer), Insertion-Sort-simuleringen steg 1–7, nøstede løkker (SimNested), KortVisning og Asymptotfigurene. Insertion-Sort-temaet er også sjekket på mobil 375 px, nettbrett 768 px og desktop, med sidepanelet åpent og lukket.
+- Tabeller: på 375 px ble kolonner i eksamensrepetisjonen kuttet bak en sidestilling. `forelesninger.css` lar nå tabellen bryte tekst under 640 px. Endringen gjelder alle forelesninger, ikke bare forelesning 1.
+- Lint: 0 feil. Tester: 100 bestått.
+
 **Åpne punkter i forelesning 1:**
+- Øvingsoppgavene (Øving 1 og Dual-Sort-beviset) og eksamenskortene er ikke gjennomgått punktvis. Det gjøres etter forelesning 14, jf. instruksjonen.
 - Øving 1 spørsmål 8 (Insertion-Sort i Python) og spørsmål 11 (max_permutations) er ikke lagt inn, av grunnene over.
-- Figurer i slidene som er animasjoner (sortering av kort, matching) er ikke gjennomgått bilde for bilde.
-- Simuleringen for Insertion-Sort har 26 steg for `[3, 1, 4, 2]`. Den er ikke kortet ned.
+- Algoritmebank-oppføringen for Insertion-Sort lister «Øving 4, spørsmål 9 (Bucket-Sort)» og et eksamenskort som ikke hører til Insertion-Sort. Det må kontrolleres når eksamen og øving gjennomgås.
+- Pseudokodens `n` er rosa (variabelfargen for `n` i hele appen). Rosa er også flyttefargen i simuleringen. Det er en delt palettbeslutning, og den er ikke endret.
+- Insertion-Sort-simuleringen har fortsatt 26 steg, fordi hver runde i den indre løkken har tre steg (sammenligning, flytting, `j = j − 1`). Stegene er nødvendige for å se tellingen.
+- Asymptotfigurene (`AsymFig`) er mørke kort, mens resten av temaet er lyst. Det er eksisterende design og er ikke endret.
+- Ikke alle temasider er kontrollert på mobil, nettbrett og desktop, med sidepanelet åpent og lukket. Temaene 1, 2, 4 og Insertion-Sort-temaet er kontrollert på minst én bredde. Eksamensrepetisjonen (tema 6) er bare lest i kode. Øving 1 (tema 5) er bare lest i kode.
+- Ingen konsollfeil i de siste meldingene i nettleseren. Eldre meldinger i fanen er ikke gått gjennom.
 - Rekurrenskortene (e23d-3a, e24a-14, e25d-14) er flyttet til forelesning 3, tema 2 (2026-11-27).
 
 ## Status: forelesning 3 (splitt og hersk)
