@@ -618,7 +618,7 @@ Tidligere eksamenssett er ikke gjennomgått samlet ennå. Det gjøres etter fore
 
 ## Status: forelesning 4 (rangering i lineær tid), runde 2026-11-28
 
-Forelesningen er **ikke erklært ferdig**. Simuleringene er gått gjennom steg for steg, men temasider og mobil/nettbrett er ikke fullført (se «Åpne punkter»). Stoppet for Julies godkjenning.
+Forelesningen er **klar for godkjenning** etter runde 3 (se under). Stoppet for Julies godkjenning.
 
 **Visualiseringer undersøkt i nettleseren (2026-11-28, runde 1 og 2):**
 - *VisuAlgo, Sorting* (visualgo.net/en/sorting): Counting Sort teller forekomster og skriver ut etter tellingen. Slidene sier at denne versjonen ikke er stabil. Brukt for tellerraden C. Stabilitetsdelen er fra lysarkene.
@@ -645,12 +645,21 @@ Forelesningen er **ikke erklært ferdig**. Simuleringene er gått gjennom steg f
 
 **Algoritmebanken (forelesning 4):** Counting-Sort, Radix-Sort, Bucket-Sort og Randomized-Select og Select bruker de samme simuleringene og pseudokodene som temasidene. Hver pseudokode vises én gang, og kjøretidene er kontrollert mot D1–D7.
 
+**Runde 3 (2026-11-28, fargekontroll, tekst og responsivitet):**
+- *Fargestandard (Insertion-Sort og Merge-Sort):* svart er standard for elementer. Oransje er elementet som sammenlignes eller flyttes, og er ikke lenger turkis eller rosa. Lilla er key eller pivot. Blå er i, og rosa er bare variabelen n. Grønn er ferdig. Aktivt område er en grønn gruppeoverskrift. Gjelder Counting-Sort, Radix-Sort, Bucket-Sort, Randomized-Select, Select-figuren, stabilitetsfiguren og beslutningstreet. Piler i Counting-Sort og Bucket-Sort er oransje, ikke rosa.
+- *Stabilitetsfiguren:* teksten sa «sortert på x», men input er usortert. Etiketten er rettet til «Input: sorter etter x-verdien». Den ustabile bokstaven er svart, ikke oransje.
+- *Tekst:* tema 1 hadde en liste som gjentok beslutningstreet, og er redusert til to punkter. Tema 2 hadde et avsnitt som gjentok utregningen, og er fjernet. Tema 3 hadde en note om Læreboka som ikke påvirker resultatet, og er fjernet. Rekurrensen i tema 3 er forkortet. Tema 4 har «Begreper» fjernet, fordi tabellen over variablene forklarer det. Tema 5 er slått sammen. Alle D1–D7 er fortsatt dekket av temaene, simuleringene og eksamensrepetisjonen.
+- *Eksamensrepetisjon:* kontrollert visuelt på desktop. Komplekstabellen ga sideveis scrolling på mobil (513 px). Tabellen er nå i egen scroll-container, og siden har ingen sideoverløp.
+- *Radix-Sort på mobil:* sideveis scrolling er akseptert. Overlapp er unngått med minimumsbredde 560 px.
+- *Randomized-Select på mobil (375):* kontrollert i partisjonssteget. Range-klammen er grønn, pivot er lilla, og elementene utenfor området er nedtonet. Pseudokoden vises helt uten intern scrolling.
+- *iPad (768):* Radix-Sort, Bucket-Sort, Counting-Sort og Select-figuren er kontrollert visuelt. Stabilitetsfiguren og eksamensrepetisjonen er også kontrollert.
+- *Desktop (1280 × 900):* hele illustrasjonen, pseudokoden, variabelpanelet, navigasjonsknappene og den gule forklaringsboksen er synlige i samme seksjon (høyde 790 px). Ingen intern scrolling.
+- *Sideoverløp:* alle temasider 1–8 er målt på 375 px uten sideoverløp.
+- *Lint:* 0 feil i forelesning 4 og algoritmebanken. *Tester:* 100 bestått.
+
 **Åpne punkter:**
-1. Temasidene 1, 2, 4–8 er lest gjennom i kildekoden. Mellomsteg og stjerner er rettet. De er ikke kontrollert visuelt på mobil og nettbrett, og tekstmengden er ikke forenklet etter regel 27.
-2. Radix-Sort og Randomized-Select på nettbrett og mobil er ikke fullstendig kontrollert. Radix-Sort scroller sideveis på mobil (akseptert, se over).
-3. Stabilitetsfiguren i tema 1 og eksamensrepetisjonen er ikke sjekket visuelt på mobil og nettbrett.
-4. Lysarkenes eksempler (`⟨4, 6, 8, 3, 2, 5, 7, 1⟩` og `⟨2, 5, 3, 0, 2, 3, 0, 3⟩`) er ikke brukt. Simuleringene bruker egne eksempler.
-5. Eksamensoppgaver og øvingsoppgaver er ikke gjennomgått, jf. instruksen.
+1. Lysarkenes eksempler (`⟨4, 6, 8, 3, 2, 5, 7, 1⟩` og `⟨2, 5, 3, 0, 2, 3, 0, 3⟩`) er ikke brukt. Simuleringene bruker egne eksempler.
+2. Eksamensoppgaver og øvingsoppgaver er ikke gjennomgått, jf. instruksen.
 
 ## Status: forelesning 5 (heapsort og trær)
 
