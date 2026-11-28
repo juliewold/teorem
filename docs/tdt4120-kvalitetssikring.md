@@ -88,7 +88,7 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
 | 7 Grådige algoritmer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter til samlet sluttkontroll». Statuslogg: «Status: forelesning 7, pedagogisk kutt av tekst (2026-11-28)». |
 | 8 Traversering av grafer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter forelesning 8». Statuslogg: «Status: forelesning 8, runde 4». |
-| 9 Minimale spenntrær | Ikke godkjent. Statuslogg: «Status: forelesning 9, runde 2026-11-28 (ikke klar for godkjenning)». |
+| 9 Minimale spenntrær | Ikke godkjent. Statuslogg: «Status: forelesning 9, runde 2 (2026-11-28, klar for godkjenning med åpne punkter)». |
 | 10–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
@@ -1656,7 +1656,89 @@ Valget: noder som sirkler, kø og kallstakk som bokser, og d/f ved hver node. De
 8. **Rød tekst i kodepanelet** («usant → neste nabo») kommer fra den delte `CodePanel` og er ikke endret.
 9. **Ny aktiv kantfarge** (mørk, `EK_CUR`): kontrolleres visuelt sammen med punkt 2.
 
-## Status: forelesning 9, runde 2026-11-28 (ikke klar for godkjenning)
+## Teknisk rettelse: importsykluser og tomme forelesningssider (2026-11-28)
+
+**Problemet:** Delte komponenter importerte `registry.ts`, som importerer alle forelesningene. Dermed fantes én syklus over 42 moduler. Ved oppstart og HMR ga den `MS_A before initialization`, `CV_MAP before initialization` og `CL`-feil. Etter en HMR-oppdatering kunne hele forelesningskjeden laste om i en løkke, og sidene ble tomme.
+
+**Rettelse (teknisk commit `af44767`):**
+- `shared/registry-hook.ts` er en leaf-modul uten importer. `registry.ts` registrerer leverandøren sin når den evalueres. `felles-komponenter` leser fra hooken og ikke fra `registry`.
+- `shared/felles-tekst.tsx`: `rt`, `rtPlain`, `TeX`, `VB`, `mathSplit` og matematikkhjelperne. `felles-asymptotisk-figur` importerer dem herfra. `felles-komponenter` re-eksporterer dem, så eksisterende importer virker.
+- `shared/felles-algoritmeboard.tsx`: `AlgoBoard`, `colX`, `spanX`, `useSteps`. Brøt syklusen mellom `felles-algoritmefigurer` og `felles-simuleringer-clrs`. `felles-algoritmefigurer` re-eksporterer.
+- `shared/felles-losning.tsx`: `Eks` og `MSol`, flyttet fra forelesning 3. Forelesning 3 re-eksporterer dem.
+- `MstPseudo` er flyttet fra forelesning 9 til `felles-komponenter`. Forelesning 9 importerer ikke lenger fra forelesning 3, og forelesning 3 importerer ikke lenger fra forelesning 9.
+- Ingen endring i innhold, pseudokode, simuleringenes oppførsel, fargekoding eller visuell utforming.
+
+**Verifisering:**
+- `node` mot `shared`/forelesningsfilene: 0 sykluser (`cycles: 0`).
+- Fersk innlasting og HMR: forelesning 1–14 (tema 0–8 per forelesning, `f2a` og `f2b`) rendrer med innhold. Algoritmebanken: alle 80 oppføringene rendrer.
+- Direkte localhost-lenker fungerer, og det er ingen konsollfeil i en ny fane (forelesning 9, forelesning 1 og algoritmebanken).
+- Steg-antall for godkjente simuleringer er uendret: Insertion-Sort 26, Merge-Sort 62, BFS 48, DFS 26, topologisk sortering 36, SCC 73. SCC-sluttilstanden viser de fire komponentene.
+- `tsc -b`, `npm test` (100/100), `vite build` og `eslint .` (0 feil, 3 eksisterende advarsler).
+- Dev-serveren er startet på nytt på port 5180 etter tillatelse. Den gamle prosessen ble stoppet. Vite-cachen i `node_modules/.vite` er slettet, og den bygges på nytt.
+
+## Status: forelesning 9, runde 2 (2026-11-28, klar for godkjenning med åpne punkter)
+
+Kilder: pensumheftet 2026 (læringsmål I1–I6 og Z1–Z10, lest fra tekstuttrekket av `pensumhefte.pdf`), lysarkene `forelesn09_kort` (pseudokode linje for linje mot bilde), og etablerte visualiseringer studert i nettleseren (se under). Øving 9 og eksamenskort er ikke gjennomgått, jf. instruksen.
+
+**Pensumdekning (I = pensumheftet, Z = læringsmål for hver algoritme, datastruktur og problem):**
+
+| Mål | Dekket i | Kontroll |
+|---|---|---|
+| I1 Skog-implementasjonen | Tema 1 | Make-Set, Find-Set, Union, Link, rang og pekerkomprimering. Simulering, 53 steg. |
+| I2 Spenntre og minimalt spenntre | Tema 2 | Tre figurer: graf, vilkårlig spenntre (48) og minimalt (37). Alternativt minimalt tre (37). |
+| I3 Generic-MST | Tema 2 | Pseudokode fra lysark 116–121. Fordypning om hvorfor en lett kant over et respektert snitt er trygg. |
+| I4 Lette kanter er trygge | Tema 2 | Snittsimulering, 4 steg. Snitt 2 viser at en lett kant ikke alltid er trygg. |
+| I5 MST-Kruskal | Tema 3 | Pseudokode fra lysark 154–165, simulering 32 steg, kjøretid og korrekthet i fordypning. |
+| I6 MST-Prim | Tema 4 | Pseudokode fra lysark 232–251, simulering 62 steg. Kjøretid med binær haug og Fibonacci-haug. |
+| Z1 Formell definisjon | Tema 2 og algoritmebanken | Input: sammenhengende graf med vekter. Output: spenntre med minst total vekt. |
+| Z2 Tilleggskrav | Algoritmebanken (forutsetninger) | Sammenhengende graf for Kruskal og Prim. Startnode for Prim. Make-Set før bruk. |
+| Z3 Trinn for trinn | Simuleringene | Alle fire simuleringene kjørt steg for steg. |
+| Z4 Korrekthet (!) | Fordypning i tema 2, 3 og 4 | Generic-MST (trygge kanter), Kruskal (snittargument), Prim (snittargument). |
+| Z5 Styrker og svakheter | Tema 5 | Tabell med når hver algoritme passer best. |
+| Z6 Kjøretid | Tema 3, 4 og algoritmebanken | Kruskal O(E lg E) = O(E lg V). Prim O(E lg V) med binær haug, og O(E + V lg V) med Fibonacci-haug. |
+| Z7 Operasjoner på datastrukturen | Tema 1 og 4 | MAKE-SET, FIND-SET, UNION (tema 1). INSERT, EXTRACT-MIN, DECR-KEY (tema 4). |
+| Z8 Minnerepresentasjon | Tema 1 | Foreldrepekere x.p og rang x.rank. Union-Find-tre skilles fra graf og spenntre. |
+| Z9 Input | Tema 3 og 4, algoritmebanken | Input er sammenhengende, urettet graf G med vekter w (og startnode r for Prim). |
+| Z10 Output og egenskaper | Tema 2, 3 og 4 | Output er et spenntre med |V| − 1 kanter, uten sykler, med minst total vekt. |
+
+**Visualiseringer studert i nettleseren (åpnet og kjørt):**
+- *VisuAlgo, Minimum Spanning Tree* (`visualgo.net/en/mst`): Kruskal- og Prim-visning. Brukt for at treet tegnes med tykke kanter.
+- *VisuAlgo, Union-Find Disjoint Sets* (`visualgo.net/en/ufds`): mengdene vises som trær med roten øverst. Brukt for skogvisningen.
+- *USFCA Galles, Kruskal* (`Kruskal.html`): kjørt. Kantene vises i sortert liste, Disjoint Set-tabellen med foreldrepekere og rang, og den aktive kanten er rød. Brukt for kantlisten og mengdevisningen.
+- *USFCA Galles, Prim* (`Prim.html`): kjørt fra node 0. Tabell med Known, Cost og Path, og cellene som endres markeres. Brukt for tabellen med key og π.
+- *USFCA Galles, Disjoint Sets* (`DisjointSets.html`): åpnet. Brukt for at nodene står over arrayen med foreldrepekere.
+- *Algorithm Visualizer*: ikke åpnet. Nettleseren blokkerte navigasjonen.
+- *Anerkjent universitet*: ikke åpnet i denne runden.
+
+**Endringer i runden:**
+- *Tema 1–6:* omskrevet til Må kunne, Hvorfor, hovedinnhold og fordypning. Ny tabell som skiller graf, spenntre og Union-Find-tre. Connected-Components og Same-Component er nummerert med lysarkets linjer. Kruskal har et korrekthetsargument i fordypning. Prim har et korrekthetsargument og Fibonacci-kjøretiden i fordypning. Repetisjonssiden har fått matematikk som rendres.
+- *Tema 2:* tre figurer (graf, vilkårlig spenntre, minimalt spenntre), et alternativt minimalt spenntre, og trekant-eksemplet som viser at korteste-vei-treet ikke er minimalt.
+- *Kruskal:* sykelen vises ved hvert hopp (grønn sti i treet pluss stiplet kant). Kanten som legges til, er grønn etter sammenslåingen. Komponentetikettene under nodene er fjernet, siden listen «Mengder nå» viser det samme.
+- *Prim:* nodefyll følger forelesning 8: hvit = ikke nådd, grå = i Q med key, mørk = tatt ut. u er en blå ring og v en rosa ring. Total vekt er i variabelpanelet og sluttbanneren. Key-etikettene under nodene er fjernet, siden de krysset kanter. Navigasjonsknappene står i høyre kolonne.
+- *Disjunkte mengder:* aktiv node er en blå ring, ikke et gult fyll.
+- *Snitt:* steget etter at c–d er lagt til, er skrevet om. Teksten var uklar om hvorfor snittet ikke lenger trengs.
+- *Algoritmebanken:* Disjunkte mengder, Connected-Components, Generic-MST, MST-Kruskal og MST-Prim har forutsetninger, input og output, kjøretid, minnebruk, korrekthet og egenskaper. Prim har Fibonacci-raden.
+- *Faglige rettelser:* påstanden om at Prim er raskere enn Kruskal på tette grafer er fjernet. Med binær haug er kjøretiden lik. Typo «Hver steg» er rettet.
+
+**Visuell kontroll som er gjort (desktop 1280 × 900, sidepanel åpent, stegnummer i bildet):**
+- *Kruskal:* alle 32 steg. Sykler vises på hopp. Sluttilstand: 8 kanter, vekt 37.
+- *Prim:* alle 62 steg. Nodefyll, ringer, PQ, tabell med key og π, og pseudokode stemmer. Sluttilstand: 8 kanter, vekt 37.
+- *Disjunkte mengder:* alle 53 steg. Rang, pekere, path compression og sluttilstanden (ett tre med rot d, rang 2).
+- *Snitt:* alle 4 steg.
+- *Insertion-Sort* (steg 1, 13, 26), *Merge-Sort* (steg 1, 30, 62), *BFS* (steg 1 og 48) og *SCC* (steg 73) er kontrollert. Stegantallene stemmer med tabellen over.
+- *Nettbrett (768 px):* Prim steg 1, disjunkte mengder steg 30, snitt steg 2. Ingen sideoverløp.
+- *Mobil (375 px):* Prim steg 1 og 21, Kruskal steg 29, snitt steg 4. Ingen sideoverløp.
+
+**Ikke gjort (åpne punkter):**
+1. *Desktop med sidepanel lukket* er ikke kontrollert. Sidepanelknappen ble ikke funnet pålitelig.
+2. *Nettbrett og mobil for alle steg:* bare utvalgte steg er tatt. Disjunkte mengder og snitt på mobil er ikke tatt.
+3. *Tema 5* (sammenligning) er ikke lest i tekst etter endringene. Tema 6 er lest.
+4. *Z-dekningen* er kontrollert mot pensumheftets tekst, ikke punkt for punkt mot lysarkene.
+5. *Algoritmebanken* er ikke lest tekst for tekst. De fem oppføringene er endret og rendrer.
+6. *Øving 9 og eksamenskort* er ikke gjennomgått, jf. instruksen.
+7. *Tre lint-advarsler* er eksisterende (`useLayoutEffect`, `useMemo`) og ikke rettet.
+
+## Status: forelesning 9, runde 1 (2026-11-28, erstattet av runde 2)
 
 **Forelesning 9 er ikke klar for godkjenning.** Den visuelle kontrollen er ikke fullført, og dev-serveren på port 5180 svarte ikke på forespørsler mot slutten av økten. Se «Åpne punkter» nederst.
 
