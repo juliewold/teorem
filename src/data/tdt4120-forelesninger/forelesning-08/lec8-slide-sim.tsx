@@ -93,7 +93,8 @@ export function Graph({ nodes, edges, W = 380, H = 280, directed = false, groups
             <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize={fs} fontWeight="800" fill={st.text} style={{ fill: st.text }}>{n.label}</text>
             {n.tag && <text x={n.x} y={n.y - Rr - 9} textAnchor="middle" fontSize="12" fontWeight="800" fill={C8.s}>{n.tag}</text>}
             {n.sub && (
-              <text x={n.x} y={n.y + Rr + 15} textAnchor="middle" fontSize="13" fontWeight="800" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">
+              // d og f står til høyre for noden, på samme linje som sentrum. Kanter mellom noder i samme kolonne krysser ikke denne plassen.
+              <text x={n.x + Rr + 6} y={n.y + 4} textAnchor="start" fontSize="13" fontWeight="800" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">
                 {n.sub.map((p, k) => <tspan key={k} fill={p[1]}>{p[0]}</tspan>)}
               </text>
             )}
@@ -182,7 +183,7 @@ function Lec8Sim({ title, steps, codeLines, figure, dataRow, legend, varNotes, m
             <button style={btn} onClick={() => go(cur + 1)} disabled={cur >= n - 1}>Neste ▶</button>
             <button style={btn} onClick={() => go(n - 1)} disabled={cur >= n - 1}>⏭ Siste</button>
           </div>
-          <CodePanel lines={codeLines} active={active} next={[]} maxH="none" dense pal={PAL} />
+          {codeLines ? <CodePanel lines={codeLines} active={active} next={[]} maxH="none" dense pal={PAL} /> : null}
           <div style={{ marginTop: 6 }}>
             <Vars items={st.vars || []} plain />
             {varNotes && (
@@ -198,10 +199,12 @@ function Lec8Sim({ title, steps, codeLines, figure, dataRow, legend, varNotes, m
 }
 
 // ---------- BFS (CLRS-grafen, ikke-rettet) ----------
-export const BFS_V = ["r", "s", "t", "u", "v", "w", "x", "y"];
-export const BFS_ADJ = { s: ["r", "w"], r: ["s", "v"], w: ["s", "t", "x"], t: ["w", "x", "u"], x: ["w", "t", "u", "y"], v: ["r"], u: ["t", "x", "y"], y: ["x", "u"] };
-export const BFS_POS = { r: [120, 46], v: [262, 46], s: [44, 142], w: [160, 142], t: [270, 142], x: [160, 236], u: [270, 236], y: [270, 318] };
-export const BFS_EDGES = [["s", "r"], ["s", "w"], ["r", "v"], ["w", "t"], ["w", "x"], ["t", "x"], ["t", "u"], ["x", "u"], ["x", "y"], ["u", "y"]];
+// CLRS 4. utg., figur 20.3 (ikke-rettet graf med 9 noder). Naboene er i samme rekkefølge som i figuren.
+export const BFS_V = ["r", "s", "t", "u", "v", "w", "x", "y", "z"];
+export const BFS_ADJ = { s: ["r", "u", "v"], r: ["s", "t", "w"], u: ["s", "t", "y"], v: ["s", "w", "y"], t: ["r", "u"], w: ["r", "v", "x", "z"], y: ["u", "v", "x"], x: ["w", "y", "z"], z: ["w", "x"] };
+// Plasseringene følger figuren, skalert til viewBox.
+export const BFS_POS = { w: [142, 40], x: [291, 40], r: [75, 139], v: [211, 139], z: [360, 139], s: [142, 212], t: [40, 265], u: [142, 300], y: [244, 265] };
+export const BFS_EDGES = [["r", "s"], ["r", "t"], ["r", "w"], ["s", "u"], ["s", "v"], ["t", "u"], ["u", "y"], ["v", "w"], ["v", "y"], ["w", "x"], ["w", "z"], ["x", "y"], ["x", "z"]];
 export const BFS_CODE = [
   { hdr: true, t: "BFS(G, s)" },
   { n: "1", ln: 1, t: "for each vertex u ∈ G.V − {s}" },
@@ -260,7 +263,7 @@ function bfsSteps() {
     snap(["18"], `${u} er ferdig: svart`, `Alle naboene til ${u} er sjekket.`);
   }
   u = null; v = null; cur = null;
-  snap([], "Q = ∅: alle noder som kan nås fra s er besøkt", "d er nå lik korteste avstand fra s, og π peker mot forgjengeren. Stien til y: y → x → w → s.");
+  snap([], "Q = ∅: alle noder som kan nås fra s er besøkt", "d er nå lik korteste avstand fra s, og π peker mot forgjengeren. Stien til z: s → r → w → z.");
   return out;
 }
 export const BFS_STEPS = bfsSteps();
@@ -278,7 +281,7 @@ function bfsFig(view) {
     const kind = view.cur === k ? "cur" : view.tree.has(k) ? "tree" : "plain";
     return { u: a, v: b, kind };
   });
-  return <Graph nodes={nodes} edges={edges} W={340} H={360} directed={false} />;
+  return <Graph nodes={nodes} edges={edges} W={400} H={345} directed={false} />;
 }
 
 function bfsData(view) {
@@ -310,7 +313,8 @@ export function SimBFS() {
 // ---------- DFS (CLRS-grafen, rettet). Brukes også av topologisk sortering og SCC ----------
 export const DFS_V = ["u", "v", "w", "x", "y", "z"];
 export const DFS_ADJ = { u: ["v", "x"], v: ["y"], w: ["y", "z"], x: ["v"], y: ["x"], z: ["z"] };
-export const DFS_POS = { u: [60, 50], v: [200, 50], x: [60, 140], y: [200, 140], w: [340, 140], z: [340, 230] };
+// Plasseringen følger CLRS 4. utg., figur 20.4: u, v, w øverst og x, y, z nederst.
+export const DFS_POS = { u: [60, 50], v: [200, 50], w: [340, 50], x: [60, 170], y: [200, 170], z: [340, 170] };
 export const DFS_EDGES = [["u", "v"], ["u", "x"], ["v", "y"], ["w", "y"], ["w", "z"], ["x", "v"], ["y", "x"], ["z", "z"]];
 
 export const DFS_CODE = [
@@ -473,9 +477,71 @@ export function SimDFS() {
       steps={DFS_STEPS}
       codeLines={DFS_CODE}
       legend={DFS_LEGEND}
-      figure={st => dfsFig(st.view, DFS_V, DFS_POS, DFS_EDGES, 270)}
+      figure={st => dfsFig(st.view, DFS_V, DFS_POS, DFS_EDGES, 225)}
       dataRow={st => dfsData(st.view, DFS_V)}
       varNotes={[["[[t8:time]]", "klokken: øker ved hver start og slutt"], ["[[u8:u]]", "noden vi behandler"], ["[[v8:v]]", "nabo vi sjekker"], ["[[d8:d]], [[f8:f]]", "start- og sluttid"], ["[[pi8:π]]", "forgjenger i DFS-skogen"]]}
+    />
+  );
+}
+
+// ---------- H9: traversering med vilkårlig prioritetskø (appendiks F) ----------
+// BFS med Q som prioritetskø: vi tar ut den node med lavest prioritet, ikke den eldste. Grafen er den samme som i BFS.
+// Prioriteten er valgt her, og den er ikke en del av BFS. Hele grafen blir besøkt, uansett prioritet.
+const H9_PRI = { r: 5, s: 0, t: 6, u: 2, v: 4, w: 3, x: 7, y: 1, z: 8 };
+function h9Steps() {
+  const out = [];
+  const color = {}, pq = [], order = {};
+  let k = 0, u = null;
+  const snap = (banner, what, why) => {
+    out.push({
+      line: null, banner, what: what || "", why: why || "", phase: null,
+      vars: [VV("u", u || "–", "c-u8"), VV("Q", pq.length ? pq.map(x => x + ":" + H9_PRI[x]).join(" ") : "∅", "c-q8")],
+      view: { color: { ...color }, pq: [...pq], order: { ...order }, u }
+    });
+  };
+  for (const x of BFS_V) color[x] = "w";
+  snap("Startnoden s legges i prioritetskøen", "Prioriteten er et tall per node. Lavest tall tas ut først. Her er prioriteten valgt, og den er ikke en del av BFS.", "Kø med vilkårlig prioritet gir en annen rekkefølge enn BFS, men alle noder som kan nås fra s blir besøkt.");
+  color.s = "g"; pq.push("s");
+  snap("s er grå og i køen", `Køen: s (prioritet ${H9_PRI.s}).`);
+  while (pq.length) {
+    pq.sort((a, b) => H9_PRI[a] - H9_PRI[b]);
+    u = pq.shift(); k++; order[u] = k;
+    snap(`Ta ut u = ${u}, som har lavest prioritet (${H9_PRI[u]}) i køen`, `Vi besøker ${u} som nummer ${k}. Den som ble oppdaget først, er ikke nødvendigvis den som tas ut.`);
+    const newNodes = BFS_ADJ[u].filter(w => color[w] === "w");
+    for (const w of newNodes) { color[w] = "g"; pq.push(w); }
+    color[u] = "b";
+    snap(newNodes.length ? `Naboene ${newNodes.join(", ")} er hvite: legg dem i køen` : `${u} har ingen nye naboer`, newNodes.length ? `${u} er ferdig: svart. Hver av naboene får prioritet, og blir lagt i køen.` : `${u} er ferdig: svart. Ingen nye noder blir lagt i køen.`);
+  }
+  u = null;
+  snap("Køen er tom: alle noder som kan nås fra s er besøkt", "Rekkefølgen er bestemt av prioritetene, ikke av avstanden fra s.", "Med binærhaug koster hver innsetting og uttak O(lg V). Hver kant gir høyst én innsetting, så totalt O(E lg V).");
+  return out;
+}
+export const H9_STEPS = h9Steps();
+
+function h9Fig(view) {
+  const nodes = BFS_V.map(x => ({
+    id: x, x: BFS_POS[x][0], y: BFS_POS[x][1], label: x,
+    state: view.color[x] === "g" ? "g" : view.color[x] === "b" ? "b" : "w",
+    ringU: view.u === x,
+    sub: view.color[x] === "g" ? [["p=" + H9_PRI[x], C8.Q]] : view.color[x] === "b" ? [["#" + view.order[x], C8.muted]] : undefined,
+    tag: x === "s" ? "start" : undefined
+  }));
+  const edges = BFS_EDGES.map(([a, b]) => ({ u: a, v: b, kind: "plain" }));
+  return <Graph nodes={nodes} edges={edges} W={400} H={345} directed={false} />;
+}
+
+export function SimH9() {
+  return (
+    <Lec8Sim
+      title="H9: traversering med vilkårlig prioritetskø (grafen fra BFS)"
+      steps={H9_STEPS}
+      codeLines={null}
+      legend={[{ color: STATE.w.fill, border: STATE.w.stroke, shape: "dot", text: STATE_NAME.w }, { color: STATE.g.fill, border: STATE.g.stroke, shape: "dot", text: "grå: i køen, p = prioritet" }, { color: STATE.b.fill, border: STATE.b.stroke, shape: "dot", text: "svart: besøkt, #nr = rekkefølge" }, { color: C8.u, shape: "dot", text: "u: noden vi tar ut" }]}
+      figure={st => h9Fig(st.view)}
+      dataRow={st => (
+        <Chips title="Prioritetskøen (lavest prioritet først)" items={st.view.pq.slice().sort((a, b) => H9_PRI[a] - H9_PRI[b]).map(x => x + " (p=" + H9_PRI[x] + ")")} color={C8.Q} empty="tom" />
+      )}
+      varNotes={[["[[u8:u]]", "noden vi tar ut av køen"], ["[[q8:Q]]", "prioritetskøen: lavest prioritet først"]]}
     />
   );
 }
@@ -518,10 +584,6 @@ export function SimTopo() {
       dataRow={st => (
         <div>
           <Chips title="Listen (fremst er sist ferdig)" items={st.view.list} color={C8.f} empty="tom ennå" />
-          <DataTable ids={TOPO_V} rows={[
-            { label: "d", colour: C8.d, get: x => (st.view.d[x] !== undefined ? st.view.d[x] : "–") },
-            { label: "f", colour: C8.f, get: x => (st.view.f[x] !== undefined ? st.view.f[x] : "–") }
-          ]} />
         </div>
       )}
       varNotes={[["list", "den topologiske rekkefølgen, fremst først"], ["[[t8:time]]", "klokken i DFS"], ["[[u8:u]], [[v8:v]]", "node og nabo vi behandler"]]}
@@ -577,7 +639,9 @@ export const SCC_STEPS = (() => {
 })();
 
 function sccFig(view) {
-  return dfsFig(view, SCC_V, SCC_POS, SCC_EDGES, 290);
+  // Fase 1–3: nodene viser bare f fra første DFS. Fase 4–5: d og f er fra DFS(G^T).
+  const v2 = view.gt && view.d && Object.keys(view.d).length ? view : { ...view, d: {}, f: view.f || {} };
+  return dfsFig(v2, SCC_V, SCC_POS, SCC_EDGES, 290);
 }
 
 function sccData(st) {
@@ -588,7 +652,10 @@ function sccData(st) {
   if (st.phase && st.phase.n === 3) {
     return <Chips title="Kantene i G^T (snudd)" items={view.mapping} color={C8.muted} />;
   }
-  return dfsData(view, SCC_V);
+  if (st.phase && st.phase.n === 1) {
+    return <Chips title="Stoppe-tider f fra første DFS (G)" items={SCC_V.map(x => x + ": " + (view.f[x] !== undefined ? view.f[x] : "–"))} color={C8.f} empty="ingen ennå" />;
+  }
+  return <Chips title="d og f i andre DFS (G^T)" items={SCC_V.map(x => x + ": " + (view.d[x] !== undefined ? view.d[x] : "–") + "/" + (view.f[x] !== undefined ? view.f[x] : "–"))} color={C8.f} empty="ingen ennå" />;
 }
 
 export function SimSCC() {
