@@ -34,6 +34,22 @@ Disse kravene gjelder alle forelesninger fremover. De er lært av forelesning 6,
 - **Layouten tilpasses hver algoritme.** Det finnes ikke én fast layout. Den gule boksen kan stå under illustrasjonen eller i høyre kolonne, avhengig av hva som gir best utnyttelse av skjermen og best forståelse. Godkjente simuleringer er referanse, ikke mal.
 - **Julies godkjenning erstatter ikke faglig kvalitetssikring.** En godkjenning betyr at pedagogikk og visuell utforming er godkjent. Det betyr ikke at det faglige er kontrollert.
 
+## Permanente krav til grafvisualiseringer (fra forelesning 8, godkjent 2026-11-28)
+
+Julie har godkjent forelesning 8. Disse erfaringene gjelder alle grafsimuleringer fremover, og de står her slik at de ikke må påpekes på nytt.
+
+- **Nodeplassering:** plasser nodene slik at grafen er naturlig og intuitiv, og slik at den utnytter skjermplassen. Plasseringen er fast gjennom hele simuleringen. Velg posisjoner der ingen kant går gjennom tall, etiketter eller andre noder. Kontroller dette visuelt, ikke bare i koordinater.
+- **Pilspisser:** pilspissen har samme farge som kanten, har fast størrelse og stopper presist ved nodens kant. Pilene skal ikke overlappe noder eller tall.
+- **Kantfarger:** hver kantklasse har én egen farge, og fargen er den samme i grafen, i forklaringen og i legenden. Rosa er reservert for variabelen n og brukes ikke på kanter.
+- **Nodetilstand og aktive markeringer skilles:** nodetilstanden vises som fyll på noden (hvit = ikke oppdaget, grå = oppdaget men ikke ferdig, svart = ferdig). Navnet på noden har alltid kontrastfarge og må være lesbart i alle tre tilstander. Aktive markeringer (for eksempel den noden som behandles, og naboen som sjekkes) er ytre ringer eller rammer i variabelfargen. De skal ikke overskrive nodefyllen.
+- **Variabelfarger:** u og v har samme farge i grafen, i pseudokoden, i variabelpanelet og i den gule forklaringsboksen. En variabel skal ikke bytte farge fordi den blir aktiv.
+- **d, f og π:** d og f har sine egne farger, og de vises ved nodene med etiketter (`d=`, `f=`), i tabellen og i den gule boksen. Når bare én av dem er satt, vises bare den, med etikett.
+- **Etiketter:** etiketter skal ikke gå gjennom kanter. Lange nodenavn skal sentreres og holdes innenfor sirkelen.
+- **Flere faser:** algoritmer med flere hovedfaser (for eksempel SCC) får tydelige faseoverskrifter. Overgangen mellom faser skal vises tydelig, også når grafen transponeres. Kantlisten for den transponerte grafen vises eksplisitt.
+- **Ulike tall i samme figur:** når to kjøringer av samme algoritme gir tall for samme node (SCC: første og andre DFS), skal tallene holdes adskilt og merkes med hvilken kjøring de tilhører.
+- **Legender:** bare nødvendige legender. Kantfarger forklares i en kompakt legende hvis det trengs.
+- **Layout:** hele pseudokoden uten intern scrolling. Navigasjonsknapper øverst i høyre kolonne. Variabelpanelet åpent. Ingen figur, tabell eller forklaring klippes.
+
 ## Permanent pedagogisk krav: minst mulig tekst (fra forelesning 7, 2026-11-28)
 
 Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av tidligere forelesninger, og alle nye temasider. Det står her ordrett i kjernen:
@@ -71,8 +87,8 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
 | 5 Heapsort og trær | Godkjent av Julie 2026-11-28. Restpunkter under. |
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
 | 7 Grådige algoritmer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter til samlet sluttkontroll». Statuslogg: «Status: forelesning 7, pedagogisk kutt av tekst (2026-11-28)». |
-| 8 Traversering av grafer | Ikke godkjent. Status under «Status: forelesning 8, runde 2026-11-28». |
-| 9–14 | Ikke godkjent. |
+| 8 Traversering av grafer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter forelesning 8». Statuslogg: «Status: forelesning 8, runde 4». |
+| 9–14 | Ikke godkjent. Forelesning 9 startes i ny chat. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
 - **Forelesning 1:** Øving 1 og eksamenskort er ikke gjennomgått (utsatt). Algoritmebanken: listen «Øving 4, spørsmål 9 (Bucket-Sort)» og ett eksamenskort som ikke hører til Insertion-Sort skal rettes.
@@ -393,6 +409,12 @@ BFS-oppgaven i øving 2a (spørsmål 22, forelesning 8), Nim-spillet i øving 2b
 **Eksamenskort som er kontrollert mot løsninger:** e23d-1b, e25a-1, e22d-2, e24a-1, e24a-5, e24d-3 (rettet), e22d-4, e24a-6, e25d-9, e22d-14, e24a-18 (svaret rettet), og øvingskortene o2a-7, o2a-9, o2a-13, o2a-14, o2a-16, o2a-21, o2b-2, o2b-3, o2b-4, o2b-6, o2b-7 og o2b-9.
 
 **Lærdom om kildene:** tekstuttrekk fra PDF-ene mister eksponenter. Slik ble `h(k) = min{m, 2^k}` lest som `2k`. Kontroller alle formler mot bildet av siden.
+
+## Oppstart for neste chat: forelesning 9
+
+Forelesning 1–8 er godkjent av Julie. Forelesning 9 (Minimale spenntrær) starter i ny chat, med dette dokumentet som utgangspunkt.
+
+**Les først:** «Gjeldende instrukser», «Permanente krav til grafvisualiseringer», «Godkjenningsstatus og restpunkter», «Visuelle prinsipper» og «Arbeidsmetode». Statusen for forelesning 8 står under «Status: forelesning 8, godkjent av Julie».
 
 ## Oppstart for neste chat: forelesning 5
 
@@ -1424,6 +1446,33 @@ Overordnede læringsmål: X2, X4 og X5 er dekket av temaene om kjøretid, korrek
 - Kantklassifisering og DFS-kjøretid er kontrollert i sluttkontrollen. Forelesningen har de fire kanttypene (tema 5) og Θ(V + E) for DFS.
 - `lec8-tegning.tsx` har gamle BFS- og DFS-simuleringer som ikke brukes lenger. De kan ryddes når forelesning 12 er gjennomgått.
 - `SimSCC` i `forelesning-12/sim-ekstra.tsx` brukes ikke av F8 lenger.
+
+## Status: forelesning 8, godkjent av Julie (2026-11-28)
+
+Julie har godkjent forelesning 8. Innholdet og simuleringene er ikke endret etter godkjenningen. Restpunktene under er ikke gjort, og de er dokumentert her, slik at de kan følges opp i sluttkontrollen.
+
+### Restpunkter forelesning 8
+
+**Visuelle kontroller som ikke er fullført etter siste endring:**
+1. **iPad med sidepanel åpent og lukket** er ikke kontrollert. Det er bare gjort nettbrett (768 px) uten sidepanelvurdering, og en skjermbildekontroll av SCC på nettbrett.
+2. **Mobil (375 px):** bare sideoverløp er kontrollert. Simuleringene er ikke vurdert visuelt på mobil.
+3. **Steg etter siste mindre tekstendring:** etter forrige visuelle runde ble teksten i temasider og i PRINT-PATH-avsnittet endret. Det er ikke tatt nytt skjermbilde av disse.
+
+**Kjente visuelle avvik som ikke er rettet:**
+4. **H9, siste steg:** sammendragsteksten i den gule boksen er lenger enn boksen. Teksten er ikke kortet. Forrige runde påsto at den var kortet, men det var ikke gjort. Simuleringen er ikke endret etter godkjenningen, så dette er et restpunkt.
+5. **BFS, steg med `sokker → sko`:** i topologisk sortering går pilspissen for `sokker → sko` nær etiketten på `sko`. Dette er ikke flyttet.
+
+**Ikke gjort som ble foreslått:**
+6. **VisuAlgo SCC** kunne ikke studeres, fordi SCC-menyen klappet sammen. Lysark 161 og CLRS er brukt. Et annet anerkjent undervisningsmateriale er ikke studert for SCC.
+7. **Pseudokode for DFS-Visit på lysark** er kontrollert på lysark 354 (DFS(G)), men den er ikke vist visuelt side for side for DFS-Visit. Den er lest på tekstuttrekk og på bilde av DFS(G)-siden.
+
+**Utenfor forelesning 8, men berørt:**
+8. **Konsollfeil `MS_A` i forelesning 3:** en importsyklus i en godkjent forelesning. Ikke endret.
+9. **Konsollfeil `CL` i gamle HMR-logger:** rettet i forelesning 8 ved å flytte `CL` til `felles-farger.ts`. Det er ikke sjekket om andre forelesninger bruker `CL` fra `felles-algoritmefigurer` med samme syklus.
+
+**Ikke gjennomgått (bevisst utsatt):**
+10. **Øving 8** og **eksamenskort** for forelesning 8 er ikke gjennomgått. Julie har bedt om at de ventes.
+11. **Algoritmebanken** er oppdatert for BFS, DFS, topologisk sortering, SCC og PRINT-PATH. Resten av algoritmebanken er ikke gjennomgått på nytt.
 
 ## Status: forelesning 8, runde 4 (2026-11-28, klar for godkjenning)
 
