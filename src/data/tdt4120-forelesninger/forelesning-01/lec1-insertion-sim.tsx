@@ -107,8 +107,8 @@ export const IN_ROWS = DATA.rows;
 //   Flytting: pil over den raden der flyttingen skjer.
 // Tidligere rader står stille, slik at utviklingen kan følges nedover.
 const CW = 64;      // bredde per kolonne (px). Gir kompakt figur som likevel er lett å lese.
-const ARROW = 22;   // plass over en rad som har en flytting
-const CELL_H = 72;  // høyde per rad, uten pilsonen
+const ARROW = 20;   // plass over en rad som har en flytting
+const CELL_H = 54;  // høyde per rad, uten pilsonen
 
 // Markup i forklaringene (gul boks, bildetekster, variabelpanel).
 // Variabler, indekser og deres verdier er farget tekst uten boks.
@@ -149,9 +149,10 @@ export function InsFigur({ st, rows }) {
   const W = cols * CW;
   const grid = { position: "relative", display: "grid", gridTemplateColumns: `repeat(${cols}, ${CW}px)`, height: CELL_H };
   // Stiplet ytre ramme rundt plassen (48 × 48 px), og kvadratisk elementboks (40 × 40 px) inni.
-  const frame = col => ({ position: "absolute", left: "50%", marginLeft: -24, top: 4, width: 48, height: 48, boxSizing: "border-box", border: `2px dashed ${col}`, borderRadius: 10 });
-  const box = (fg, bg, dashed) => ({ position: "absolute", left: "50%", marginLeft: -20, top: 8, width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, border: dashed ? "2px dashed var(--muted)" : `2px solid ${fg}`, background: dashed ? "transparent" : bg, color: fg, fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" });
-  const tag = col => ({ position: "absolute", left: 0, right: 0, top: 58, textAlign: "center", fontSize: 13, fontWeight: 900, color: col });
+  const frame = col => ({ position: "absolute", left: "50%", marginLeft: -24, top: 2, width: 48, height: 48, boxSizing: "border-box", border: `2px dashed ${col}`, borderRadius: 10 });
+  const box = (fg, bg, dashed) => ({ position: "absolute", left: "50%", marginLeft: -20, top: 6, width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, border: dashed ? "2px dashed var(--muted)" : `2px solid ${fg}`, background: dashed ? "transparent" : bg, color: fg, fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" });
+  // Variabelmarkering (i, j) til høyre for den stiplede rammen, på linje med elementboksen.
+  const tag = col => ({ position: "absolute", left: "50%", marginLeft: 26, top: 18, fontSize: 13, fontWeight: 900, color: col, lineHeight: 1 });
   // Hele figuren har fast høyde fra første steg. Rader etter det aktive steget er skjult, men tar plass.
   // Dermed hopper ikke innholdet under figuren mellom stegene.
   return (
@@ -165,7 +166,7 @@ export function InsFigur({ st, rows }) {
         const s = on ? st.sorted : 0;
         const ar = r.arrow ? ARROW : 0;
         return (
-          <div key={idx} data-active={on ? "1" : undefined} style={{ position: "relative", height: ar + CELL_H, visibility: idx <= st.row ? "visible" : "hidden" }}>
+          <div key={idx} data-active={on ? "1" : undefined} style={{ position: "relative", visibility: idx <= st.row ? "visible" : "hidden" }}>
             {on && r.arrow && (
               <svg viewBox={`0 0 ${W} ${ARROW}`} preserveAspectRatio="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: ARROW, overflow: "visible" }} aria-hidden="true">
                 <defs>
@@ -176,7 +177,7 @@ export function InsFigur({ st, rows }) {
                 <path d={`M ${(r.arrow.from + 0.5) * CW} ${ARROW - 3} Q ${((r.arrow.from + r.arrow.to) / 2 + 0.5) * CW} -2 ${(r.arrow.to + 0.5) * CW} ${ARROW - 3}`} fill="none" stroke="var(--fg)" strokeWidth="3" markerEnd="url(#ins-arrowhead)" />
               </svg>
             )}
-            {on && s > 0 && <div style={{ position: "absolute", left: CW + 2, width: (s - 0.5) * CW + 28, top: ar, height: 56, boxSizing: "border-box", border: "3px solid var(--green)", borderRadius: 14, pointerEvents: "none" }} />}
+            {on && s > 0 && <div style={{ position: "absolute", left: CW + 2, width: (s - 0.5) * CW + 28, top: ar, height: 52, boxSizing: "border-box", border: "3px solid var(--green)", borderRadius: 14, pointerEvents: "none" }} />}
             <div style={{ ...grid, marginTop: ar }}>
               <div style={{ position: "relative" }}>
                 {r.key !== null && r.key !== undefined && <div style={box("var(--v-key)", "var(--purple-soft)")}>{r.key}</div>}
@@ -227,38 +228,48 @@ export function InsLegend() {
 }
 
 // ---------- Simuleringen ----------
+// Høyden på den gule boksen er satt til den lengste forklaringen, slik at boksen ikke hopper mellom stegene.
+const MIN_EXPL = 97;
+
 export function SimInsertion() {
   const bare = React.useContext(SimBare);
   const S = useSteps(IN_STEPS.length);
   const cur = Math.min(S.i, IN_STEPS.length - 1);
   const st = IN_STEPS[cur];
   const active = st.line ? [st.line] : [];
-  const btn = { minHeight: 36, padding: "6px 12px" };
+  const btn = { minHeight: 30, padding: "4px 9px", fontSize: 14 };
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
+    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
         <b style={{ fontSize: 16 }}>Insertion-Sort: sett inn hvert element på riktig plass</b>
         <span className="counter">Steg {cur + 1}/{IN_STEPS.length}</span>
       </div>
       <InsLegend />
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
-        <div style={{ flex: "3 1 380px", minWidth: 0 }}>
-          <div style={{ padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 138, boxSizing: "border-box" }} aria-live="polite">
-            <div style={{ fontSize: 18, fontWeight: 800 }}>{rich(st.eq)}</div>
-            {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.5 }}>{rich(st.txt)}</div>}
-            {st.cond && <div className="small" style={{ marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 4 }}>
+        {/* Venstre kolonne: gul forklaringsboks og illustrasjon */}
+        <div style={{ flex: "1 1 340px", minWidth: 0 }}>
+          <div style={{ padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: MIN_EXPL, boxSizing: "border-box" }} aria-live="polite">
+            <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(st.eq)}</div>
+            {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(st.txt)}</div>}
+            {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {st.cond}</div>}
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8, marginBottom: 10 }}>
+          <div style={{ marginTop: 8 }}>
+            <InsFigur st={st} rows={IN_ROWS} />
+          </div>
+        </div>
+        {/* Høyre kolonne: knapper rett over pseudokoden, deretter variabelpanel og tellere */}
+        <div style={{ flex: "0 1 340px", minWidth: 280 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige steg</button>
+            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
             <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
             <button onClick={S.next} disabled={cur >= IN_STEPS.length - 1} style={btn}>Neste steg ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste steg</button>
+            <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          <InsFigur st={st} rows={IN_ROWS} />
-        </div>
-        <div style={{ flex: "2 1 260px", minWidth: 0 }}>
-          <CodePanel lines={IN_CODE} active={active} next={st.nxt} />
+          {/* Fast høyde, så variabelpanelet og tellerne ikke flytter seg når pseudokoden får en «→»-hint. */}
+          <div style={{ marginTop: 8, height: 264 }}>
+            <CodePanel lines={IN_CODE} active={active} next={st.nxt} />
+          </div>
           <InsVars st={st} />
           <div className="counters" style={{ marginTop: 4, fontSize: 13 }}>
             <span style={{ marginRight: 10 }}>Sammenligninger <b>{st.cmp}</b></span>
