@@ -150,18 +150,18 @@ export function nestedRun(n) {
       const isCur = cur && cur[0] === i && cur[1] === j;
       items.push({ id: "c" + key, v: done ? done : "", x: colX(j - 1, n), y: ROWY(i), c: isCur ? CL.cur : done ? CL.ok : CL.idle, glow: isCur ? CL.cur : null, op: (cur && cur[0] === i) || done || !cur ? 1 : 0.45, tag: isCur ? "i=" + i + ", j=" + j : null, tc: CL.cur });
     }
-    out.push(Object.assign({ items, grid: { cur: cur, done: Object.assign({}, cells) }, arrows: [], brackets: [], vars: [["i", cur ? cur[0] : 0, "v-i"], ["j", cur ? cur[1] : 0, "v-j"], ["m", m, "v-m"]], counters: [["m", m]], line: null, banner: null, what: "", why: "", cond: "" }, o));
+    out.push(Object.assign({ items, grid: { cur: cur, done: Object.assign({}, cells), m: m }, arrows: [], brackets: [], vars: [], counters: [], line: null, banner: null, what: "", why: "", cond: "" }, o));
   };
-  snap({ line: null, banner: `Nøstede løkker med n = {{n:${n}}}`, what: "Hver rute i tabellen er én kjøring av linjen m = m + 1. Ruta (i, j) telles når den ytre løkken står på i og den indre på j.", why: "Den indre løkken kjøres på nytt for hver verdi av i, så det blir produkt: n · n." }, null);
+  snap({ line: null, banner: `Nøstede løkker med n = [[pink:${n}]]`, what: "Hver rute i tabellen er én kjøring av linjen m = m + 1. Ruta (i, j) telles når den ytre løkken står på i og den indre på j.", why: "Den indre løkken kjøres på nytt for hver verdi av i, så det blir produkt: n · n." }, null);
   for (let i = 1; i <= n; i++) {
-    snap({ line: 1, banner: `Ytre løkke: i = {{i:${i}}}`, what: `Den indre løkken skal nå kjøre {{n:${n}}} ganger, fordi j går fra 1 til {{n:${n}}}.`, why: "Hver verdi av i gir én hel rad med ruter." }, [i, 0]);
+    snap({ line: 1, banner: `Ytre løkke: i = [[blue:${i}]]`, what: `Den indre løkken skal nå kjøre [[pink:${n}]] ganger, fordi j går fra 1 til [[pink:${n}]].`, why: "Hver verdi av i gir én hel rad med ruter." }, [i, 0]);
     for (let j = 1; j <= n; j++) {
-      snap({ line: 2, banner: `Indre løkke: j = {{j:${j}}}`, what: `Vi er på rad {{i:${i}}}, kolonne {{j:${j}}}.`, why: "j går gjennom alle kolonnene, én for hver kjøring." }, [i, j]);
+      snap({ line: 2, banner: `Indre løkke: j = [[orange:${j}]]`, what: `Vi er på rad [[blue:${i}]], kolonne [[orange:${j}]].`, why: "j går gjennom alle kolonnene, én for hver kjøring." }, [i, j]);
       m++; cells[i + "," + j] = m;
-      snap({ line: 3, banner: `m = {{max:${m}}}`, what: `Ruta ({{i:${i}}}, {{j:${j}}}) telles: m øker til {{max:${m}}}.`, why: "Når alle n² rutene er talt, er m = n²." }, [i, j]);
+      snap({ line: 3, banner: `m = [[mcol:${m}]]`, what: `Ruta ([[blue:${i}]], [[orange:${j}]]) telles: m øker til [[mcol:${m}]].`, why: "Når alle n² rutene er talt, er m = n²." }, [i, j]);
     }
   }
-  snap({ line: null, banner: `Ferdig: m = {{max:${m}}} = n²`, what: `Alle {{n:${n}}} · {{n:${n}}} rutene er talt. m er {{max:${m}}}.`, why: "Derfor er kjøretiden Θ(n²) for to nøstede løkker som hver går til n." }, null);
+  snap({ line: null, banner: `Ferdig: m = [[mcol:${m}]] = n²`, what: `Alle [[pink:${n}]] · [[pink:${n}]] rutene er talt. m er [[mcol:${m}]].`, why: "Derfor er kjøretiden Θ(n²) for to nøstede løkker som hver går til n." }, null);
   return out;
 }
 export const NL_STEPS = nestedRun(NL_N);
@@ -169,34 +169,45 @@ export const NL_STEPS = nestedRun(NL_N);
 export function NestedGrid({ g }) {
   const n = NL_N;
   const cur = g.cur, done = g.done;
+  // Indekser er farget tekst uten boks. Aktiv rute er oransje (som et aktivt element i innsettingssimuleringen).
+  // Talte ruter er svarte. Ikke talte ruter er stiplede og grå. Ingen grønn farge.
   return (
-    <table className="tab" style={{ fontSize: 15, margin: "4px 0" }}>
-      <thead><tr><th></th>{Array.from({ length: n }, (_, c) => <th key={c}><VB role="j">{c + 1}</VB></th>)}</tr></thead>
-      <tbody>{Array.from({ length: n }, (_, r) => {
-        const i = r + 1;
-        return (
-          <tr key={r}><th><VB role="i">{i}</VB></th>{Array.from({ length: n }, (_, c) => {
-            const j = c + 1, key = i + "," + j;
-            const isCur = !!cur && cur[0] === i && cur[1] === j;
-            const v = done[key];
-            const bg = isCur ? CL.cur : v ? CL.ok : CL.idle;
-            return (
-              <td key={c} style={{ textAlign: "center" }}>
-                <span style={{ display: "inline-block", minWidth: 48, padding: "4px 6px", borderRadius: 8, border: `3px solid ${bg}`, background: isCur ? "var(--amber-soft)" : v ? "var(--green-soft)" : "var(--surface)", fontWeight: 800 }}>
-                  {v ? <VB role="max">{v}</VB> : "·"}
-                </span>
-              </td>
-            );
-          })}</tr>
-        );
-      })}</tbody>
-    </table>
+    <div>
+      <table className="tab" style={{ fontSize: 15, margin: "4px 0" }}>
+        <thead><tr><th></th>{Array.from({ length: n }, (_, c) => <th key={c} className="c-orange">{c + 1}</th>)}</tr></thead>
+        <tbody>{Array.from({ length: n }, (_, r) => {
+          const i = r + 1;
+          return (
+            <tr key={r}><th className="c-blue">{i}</th>{Array.from({ length: n }, (_, c) => {
+              const j = c + 1, key = i + "," + j;
+              const isCur = !!cur && cur[0] === i && cur[1] === j;
+              const v = done[key];
+              const style = isCur
+                ? { border: "3px solid var(--v-j)", background: "var(--orange-soft)", color: "var(--v-j)" }
+                : v ? { border: "2px solid var(--fg)", background: "var(--surface)", color: "var(--fg)" }
+                : { border: "2px dashed var(--muted)", background: "transparent", color: "var(--muted)" };
+              return (
+                <td key={c} style={{ textAlign: "center" }}>
+                  <span style={{ display: "inline-block", minWidth: 40, padding: "4px 6px", borderRadius: 8, boxSizing: "border-box", fontWeight: 800, ...style }}>
+                    {v ? v : "·"}
+                  </span>
+                </td>
+              );
+            })}</tr>
+          );
+        })}</tbody>
+      </table>
+      <div style={{ marginTop: 6 }}>
+        <span className="c-blue" style={{ fontWeight: 800 }}>i = {cur ? cur[0] : 0}</span>{" "}
+        <span className="c-orange" style={{ fontWeight: 800 }}>j = {cur ? cur[1] : 0}</span>{" "}
+        <span className="c-mcol" style={{ fontWeight: 800 }}>m = {g.m}</span>
+      </div>
+    </div>
   );
 }
 export function SimNested() {
   return (
-    <AlgoPlayer title={`Nøstede løkker: n = ${NL_N}, m telles i hver rute`} steps={NL_STEPS} legend={[[CL.cur, "Kjøres nå"], [CL.ok, "Allerede talt"], [CL.idle, "Ikke ennå"]]}
-      intro={"En løkke inni en annen løkke kjøres én gang for hver runde i den ytre. Hver rute i rutenettet under er én kjøring av linjen m = m + 1. Rutenettet har n = 3 rader og 3 kolonner, og m starter på 0."}
+    <AlgoPlayer title={`Nøstede løkker: n = ${NL_N}, m telles i hver rute`} steps={NL_STEPS} intro={"Den indre løkken kjøres én gang for hver runde i den ytre. Hver rute er én kjøring av m = m + 1."}
       why={"Å telle operasjoner i nøstede løkker er grunnen til at vi får produkter som n · n, og dermed Θ(n²). Det er en av de vanligste kjøretidsanalysene i eksamen."}
       varNotes={[["i", "radnummeret i den ytre løkken"], ["j", "kolonnenummeret i den indre løkken"], ["m", "antall ruter talt så langt"]]}
       render={st => <NestedGrid g={st.grid} />} />

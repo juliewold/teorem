@@ -415,9 +415,9 @@ export function T7({ P = true } = {}) {
       <div className="rule"><b>Ett ledd i O-uttrykk:</b> {rt("$n^2 + O(n) = O(n^2)$. Samme hva O(n) skjuler, blir resultatet $O(n^2)$. Likheten gjelder bare én vei: vi kan skrive $n^2 + O(n) = O(n^2)$, men ikke omvendt.")}</div>
 
       <AsymGrid>
-        <AsymFig f="3n+10" title="O(n): under en øvre grense" bands={[{ type: "O", g: "n", c: 4 }]} xMax={20} math="$3n + 10 \le 4n$ for $n \ge 10$" />
-        <AsymFig f="3n+10" title="Ω(n): over en nedre grense" bands={[{ type: "Omega", g: "n", c: 1 }]} xMax={20} math="$n \le 3n + 10$ for alle $n \ge 1$" />
-        <AsymFig f="n2h" title="Θ(n²): mellom to grenser" bands={[{ type: "Theta", g: "n2", c: 0.25, c2: 0.5 }]} xMax={12} math="$\frac{1}{4}n^2 \le \frac{n^2}{2} - \frac{n}{2} \le \frac{1}{2}n^2$ for $n \ge 2$" />
+        <AsymFig f="3n+10" title="O(n): under en øvre grense" bands={[{ type: "O", g: "n", c: 4 }]} xMax={20} />
+        <AsymFig f="3n+10" title="Ω(n): over en nedre grense" bands={[{ type: "Omega", g: "n", c: 1 }]} xMax={20} />
+        <AsymFig f="n2h" title="Θ(n²): mellom to grenser" bands={[{ type: "Theta", g: "n2", c: 0.25, c2: 0.5 }]} xMax={12} />
       </AsymGrid>
 
       <h3>Eksempel: vis at 3n + 10 = O(n)</h3>
@@ -446,8 +446,8 @@ export function T8({ P = true } = {}) {
       </table>
 
       <AsymGrid>
-        <AsymFig f="n" title="o(n²)" bands={[{ type: "o", g: "n2", c: 1 }]} xMax={12} math="$n < c \cdot n^2$ for store $n$" />
-        <AsymFig f="n2" title="ω(n)" bands={[{ type: "omega", g: "n", c: 1 }]} xMax={12} math="$c \cdot n < n^2$ for store $n$" />
+        <AsymFig f="n" title="o(n²)" bands={[{ type: "o", g: "n2", c: 1 }]} xMax={12} />
+        <AsymFig f="n2" title="ω(n)" bands={[{ type: "omega", g: "n", c: 1 }]} xMax={12} />
       </AsymGrid>
 
       <div className="rule"><b>Huskeregel:</b> {rt("hvis $f(n) / g(n)$ går mot 0, er $f \\in o(g)$.")}</div>

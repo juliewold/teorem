@@ -547,3 +547,5 @@
 .fl-root .n13 table.tab th, .fl-root .n13 table.tab td {white-space:normal}
 .fl-root .n14 table.tab {display:table;overflow:visible;width:100%}
 .fl-root .n14 table.tab th, .fl-root .n14 table.tab td {white-space:normal;word-break:break-word;font-size:13px;padding:4px 6px}
+/* Teller for m i nøstede løkker: samme farge som variabelen m (tekst uten boks). */
+.fl-root .c-mcol { color: var(--v-m); font-weight: 700; }
