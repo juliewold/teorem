@@ -28,8 +28,8 @@ export const VAR3 = {
 //   [[g:12]]  grønn elementboks: ferdig, funnet eller skrevet
 //   [[p:p]]   farget variabeltekst (roller: p, q, r, i, j, k, key, v, x, n, A, L, R, m, nx)
 //   $...$     matematikk
-const BOXKIND = { b: "", sq: "", o: " sqo", cmp: " sqo", g: " sqg", out: " sqg", sorted: " sqg", found: " sqg", ok: " sqg", nx: " sqx", bi: " sqi", oj: " sqo" };
-const CSS_OF_BOX = { sqo: { borderColor: BOX_ORANGE, background: BOX_ORANGE_BG, color: BOX_ORANGE }, sqg: { borderColor: BOX_GREEN, background: BOX_GREEN_BG, color: BOX_GREEN }, sqx: { borderColor: "#4f46e5", background: "#e0e7ff", color: "#4f46e5" }, sqi: { borderColor: VAR3.i, background: "#dbeafe", color: VAR3.i } };
+const BOXKIND = { b: "", sq: "", o: " sqo", cmp: " sqo", g: " sqg", out: " sqg", sorted: " sqg", found: " sqg", ok: " sqg", nx: " sqx", bi: " sqi", oj: " sqj" };
+const CSS_OF_BOX = { sqo: { borderColor: BOX_ORANGE, background: BOX_ORANGE_BG, color: BOX_ORANGE }, sqg: { borderColor: BOX_GREEN, background: BOX_GREEN_BG, color: BOX_GREEN }, sqx: { borderColor: "#4f46e5", background: "#e0e7ff", color: "#4f46e5" }, sqi: { borderColor: VAR3.i, background: "#bfdbfe", color: "#1e40af" }, sqj: { borderColor: VAR3.j, background: "#fed7aa", color: "#c2410c" } };
 export function rich3(s) {
   if (typeof s !== "string") return s;
   const toks = s.split(/(\[\[\w+:[^\]]*\]\]|\{\{\w+:[^}]*\}\})/);

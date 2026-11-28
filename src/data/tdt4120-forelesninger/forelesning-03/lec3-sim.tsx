@@ -125,148 +125,179 @@ export function SimBisect() {
 }
 
 // ---------- Merge-Sort ----------
-// Figuren er en vertikal utvikling: hver rad er ett nivå i rekursjonstreet, eller én fase i flettingen.
-// Tidligere rader blir stående. L- og R-kopiene ligger rett under delarrayet de kommer fra,
-// og målsegmentet i A vises med alle plassene (tomme plasser er stiplede) før de fylles.
-// Farger: i er blå, j er oransje, k er fuchsia, p/q/r har egne farger, L er cyan og R er rød.
-export const MS_COL = 68;       // avstand mellom plassene (px). 5 plasser får plass også på mobil.
-const MS_ROW = 78;              // høyde per rad (px)
-const MS_HEAD = 22;             // plass til kallnavnet øverst
-const MS_OFF = 14;              // avstand fra kolonnens venstre kant til elementboksen
-const MS_SLATE = "#64748b";
+// Figuren er et sentrert rekursjonstre oppover i skjermen: A øverst, halvdelene under sine plasser, og det flettede
+// resultatet nederst. Hver rad er ett nivå, eller en fase i flettingen. Tidligere rader blir stående.
+// L- og R-kopiene ligger under de delarrayene de kommer fra. Farger:
+//   inaktive elementer: svart ramme, svart tall, nøytral bakgrunn
+//   aktivt L[i]: blå ramme og blått tall på lys blå bakgrunn. aktivt R[j]: oransje ramme og tall på lys oransje bakgrunn
+//   i og j: stiplede rammer i sine farger. k: lilla stiplet ramme rundt målplassen
+//   kopien har kildeelementets farge under kopieringen (L cyan, R rød)
+//   ferdig sortert gruppe: grønn grupperamme, med svarte elementbokser
+const MS_ROW = 80;     // høyde per rad (px)
+const MS_STYLE = {
+  b: { border: "2px solid var(--fg)", background: "var(--surface)", color: "var(--fg)" },
+  i: { border: "3px solid " + VAR3.i, background: "#bfdbfe", color: "#1e40af" },
+  j: { border: "3px solid " + VAR3.j, background: "#fed7aa", color: "#c2410c" },
+  g: { border: "3px solid " + BOX_GREEN, background: BOX_GREEN_BG, color: "var(--fg)" },
+  e: { border: "2px dashed #94a3b8", background: "transparent", color: "#94a3b8" },
+  inf: { border: "2px dashed #94a3b8", background: "transparent", color: "#64748b" },
+  srcL: { border: "3px dashed " + VAR3.L, background: "var(--surface)", color: "var(--fg)" },
+  srcR: { border: "3px dashed " + VAR3.R, background: "var(--surface)", color: "var(--fg)" }
+};
 
 export function msRun() {
   const A0 = MS_A.slice();
-  const n = A0.length, W = n + 1;   // én ekstra kolonne for vaktposten ∞
+  const n = A0.length;
   const rows = [], out = [];
-  const arrVals = A0.slice();       // gjeldende innhold i A (det som er skrevet så langt)
-  const bands = {};                 // størrelse → rader for L, R og målsegmentet T
+  const arrVals = A0.slice();     // det som står i A akkurat nå
+  const bands = {};               // størrelse på segmentet → rader for L/R-kopier og målsegment
   const V = {};
   let callNo = 0, cmp = 0, mov = 0;
   let rowA = -1, rowH = -1, rowLf = -1;
-  const cellsEmpty = () => Array(W).fill(null);
-  const baseCells = () => A0.map((v, k) => ({ v, st: "b", idx: String(k + 1) })).concat([null]);
+  const cellsEmpty = () => Array(n).fill(null);
+  const baseCells = () => A0.map((v, k) => ({ v, st: "b", idx: String(k + 1) }));
   const vlist = () => ["p", "q", "r", "k", "i", "j"].filter(k => V[k] !== undefined).map(k => [k, V[k], VAR3[k]]);
   const snap = o => {
     out.push(Object.assign({
-      rows: JSON.parse(JSON.stringify(rows)), act: null, marks: [], arrow: null, call: null, line: null,
+      rows: JSON.parse(JSON.stringify(rows)), act: null, marks: [], arrow: null, line: null,
       eq: "", txt: "", cond: "", nxt: [], vars: vlist(), counters: [["Sammenligninger", cmp], ["Flytt", mov]]
     }, o));
   };
   const val = x => (x === Infinity ? "∞" : String(x));
   const boxes = (vals, role) => vals.map(v => c(role || "b", v)).join(", ");
+  const K = id => `Kall ${id} · `;
 
-  // Startraden: hele tabellen A
-  rows.push({ kind: "A", cells: baseCells(), frames: [{ a: 0, b: n - 1, kind: "seg" }] });
+  rows.push({ kind: "A", cells: baseCells(), sent: [], labels: [], frames: [{ a: 0, b: n - 1, kind: "seg" }] });
   rowA = 0;
 
   function sortRange(p, r, depth) {
     const id = ++callNo;
     const myRow = depth === 0 ? rowA : depth === 1 ? rowH : rowLf;
     const act = { row: myRow, a: p - 1, b: r - 1 };
-    const call = `Kall ${id}: MERGE-SORT(A, ${p}, ${r})`;
     V.p = p; V.r = r; delete V.q; delete V.k; delete V.i; delete V.j;
     const tomt = p >= r;
     snap({
-      line: "1", act, call, eq: `${c("p", "p")} ≥ ${c("r", "r")}?`,
+      line: "1", act, eq: `${K(id)}${c("p", "p")} ≥ ${c("r", "r")}?`,
       cond: `${c("p", p)} ≥ ${c("r", r)}? ${tomt ? "Ja" : "Nei"}`,
       txt: tomt ? "Segmentet har ett tall, så det er allerede sortert." : `Segmentet ${c("A", "A")}[${c("p", p)}…${c("r", r)}] har ${r - p + 1} tall, så vi deler det.`,
       nxt: tomt ? [{ n: "2", c: "ja", tag: "sant → return" }] : [{ n: "3", c: "nei", tag: "usant → del i to" }]
     });
     if (tomt) {
-      snap({ line: "2", act, call, eq: "return", txt: "Ett tall står allerede der det skal være. Vi gjør ingenting." });
+      snap({ line: "2", act, eq: `${K(id)}return`, txt: "Ett tall står allerede der det skal være. Vi gjør ingenting." });
       return;
     }
     const q = Math.floor((p + r) / 2);
-    // Nivåene i treet legges til første gang de trengs, med alle tallene i A.
-    if (depth === 0) { rows.push({ kind: "H", cells: baseCells(), frames: [{ a: 0, b: 1, kind: "seg" }, { a: 2, b: 3, kind: "seg" }] }); rowH = rows.length - 1; }
-    if (depth === 1 && rowLf < 0) { rows.push({ kind: "Lf", cells: baseCells(), frames: [0, 1, 2, 3].map(k => ({ a: k, b: k, kind: "seg" })) }); rowLf = rows.length - 1; }
+    if (depth === 0) {
+      rows.push({ kind: "H", cells: baseCells(), sent: [], labels: [], frames: [{ a: 0, b: 1, kind: "seg" }, { a: 2, b: 3, kind: "seg" }] });
+      rowH = rows.length - 1;
+    }
+    if (depth === 1 && rowLf < 0) {
+      rows.push({ kind: "Lf", cells: baseCells(), sent: [], labels: [], frames: [0, 1, 2, 3].map(k => ({ a: k, b: k, kind: "seg" })) });
+      rowLf = rows.length - 1;
+    }
     V.q = q;
     snap({
-      line: "3", act, call, eq: `${c("q", "q")} = ⌊(${c("p", "p")} + ${c("r", "r")})/2⌋`,
+      line: "3", act, eq: `${K(id)}${c("q", "q")} = ⌊(${c("p", "p")} + ${c("r", "r")})/2⌋`,
       txt: `= ⌊(${c("p", p)} + ${c("r", r)})/2⌋ = ${c("q", q)}. Venstre del er ${c("A", "A")}[${c("p", p)}…${c("q", q)}], og høyre del er ${c("A", "A")}[${c("q", q + 1)}…${c("r", r)}].`
     });
-    snap({ line: "4", act, call, eq: `MERGE-SORT(A, ${c("p", "p")}, ${c("q", "q")})`, txt: `Vi sorterer venstre del ${c("A", "A")}[${c("p", p)}…${c("q", q)}] først.` });
+    snap({ line: "4", act, eq: `${K(id)}MERGE-SORT(A, ${c("p", "p")}, ${c("q", "q")})`, txt: `Vi sorterer venstre del ${c("A", "A")}[${c("p", p)}…${c("q", q)}] først.` });
     sortRange(p, q, depth + 1);
     V.p = p; V.r = r; V.q = q; delete V.k; delete V.i; delete V.j;
-    snap({ line: "5", act, call, eq: `MERGE-SORT(A, ${c("q", "q")} + 1, ${c("r", "r")})`, txt: `Nå sorterer vi høyre del ${c("A", "A")}[${c("q", q + 1)}…${c("r", r)}] på samme måte.` });
+    snap({ line: "5", act, eq: `${K(id)}MERGE-SORT(A, ${c("q", "q")} + 1, ${c("r", "r")})`, txt: `Nå sorterer vi høyre del ${c("A", "A")}[${c("q", q + 1)}…${c("r", r)}] på samme måte.` });
     sortRange(q + 1, r, depth + 1);
     V.p = p; V.r = r; V.q = q; delete V.k; delete V.i; delete V.j;
-    snap({ line: "6", act: { row: rowH, a: p - 1, b: r - 1 }, call, eq: `MERGE(A, ${c("p", "p")}, ${c("q", "q")}, ${c("r", "r")})`, txt: "Begge halvdelene er sortert. Nå flettes de sammen." });
-    mergeRange(p, q, r, call);
+    snap({ line: "6", act: { row: rowH, a: p - 1, b: r - 1 }, eq: `${K(id)}MERGE(A, ${c("p", "p")}, ${c("q", "q")}, ${c("r", "r")})`, txt: "Begge halvdelene er sortert. Nå flettes de sammen." });
+    mergeRange(p, q, r, id);
   }
 
-  function mergeRange(p, q, r, call) {
+  function mergeRange(p, q, r, id) {
     const size = r - p + 1, key = String(size);
     const lenL = q - p + 1, lenR = r - q;
     const Lv = arrVals.slice(p - 1, q), Rv = arrVals.slice(q, r);
     if (!bands[key]) {
-      rows.push({ kind: "L", cells: cellsEmpty(), frames: [] }); const Li = rows.length - 1;
-      rows.push({ kind: "R", cells: cellsEmpty(), frames: [] }); const Ri = rows.length - 1;
-      rows.push({ kind: "T", cells: Array.from({ length: W }, (_, k) => (k < n ? { v: null, st: "e", idx: String(k + 1) } : null)), frames: [] });
-      bands[key] = { L: Li, R: Ri, T: rows.length - 1 };
+      rows.push({ kind: "LR", cells: cellsEmpty(), sent: [], labels: [], frames: [] });
+      const LRi = rows.length - 1;
+      rows.push({ kind: "T", cells: Array.from({ length: n }, (_, k) => ({ v: null, st: "e", idx: String(k + 1) })), sent: [], labels: [], frames: [] });
+      bands[key] = { LR: LRi, T: rows.length - 1 };
     }
-    const B = bands[key], Lr = rows[B.L], Rr = rows[B.R], Tr = rows[B.T];
-    const Lc = p - 1, Rc = q;      // første kolonne for L-kopien og R-kopien
-    Lv.forEach((v, t) => { Lr.cells[Lc + t] = { v, st: "b", idx: String(t + 1) }; });
-    Lr.cells[Lc + lenL] = { v: "∞", st: "inf", idx: "" };
-    Lr.frames.push({ a: Lc, b: Lc + lenL - 1, kind: "L" });
-    Rv.forEach((v, t) => { Rr.cells[Rc + t] = { v, st: "b", idx: String(t + 1) }; });
-    Rr.cells[Rc + lenR] = { v: "∞", st: "inf", idx: "" };
-    Rr.frames.push({ a: Rc, b: Rc + lenR - 1, kind: "R" });
+    const B = bands[key], LR = rows[B.LR], Tr = rows[B.T];
+    const srcRow = size === 2 ? rowLf : bands["2"].T;   // kildeelementene: leaves for små fletting, halvdelene for den store
+    const Lc = p - 1, Rc = q;
+    const sentL = { v: "∞", st: "inf", after: Lc + lenL - 1, side: "L" };
+    const sentR = { v: "∞", st: "inf", after: Rc + lenR - 1, side: "R" };
+    Lv.forEach((v, t) => { LR.cells[Lc + t] = { v, st: "b", idx: String(t + 1) }; });
+    Rv.forEach((v, t) => { LR.cells[Rc + t] = { v, st: "b", idx: String(t + 1) }; });
+    LR.sent.push(sentL, sentR);
+    LR.labels.push({ col: Lc, letter: "L", color: VAR3.L }, { col: Rc, letter: "R", color: VAR3.R });
+    LR.frames.push({ a: Lc, b: Lc + lenL - 1, kind: "L" }, { a: Rc, b: Rc + lenR - 1, kind: "R" });
     Tr.frames.push({ a: p - 1, b: r - 1, kind: "T" });
     const actM = { row: rowH, a: p - 1, b: r - 1 };
     V.p = p; V.q = q; V.r = r; delete V.k; delete V.i; delete V.j;
+    // Kopien får kildeelementets farge under kopieringen.
+    const srcCells = [];
+    for (let t = 0; t < lenL; t++) { const cell = rows[srcRow].cells[Lc + t]; if (cell) { srcCells.push([cell, cell.st]); cell.st = "srcL"; } }
+    for (let t = 0; t < lenR; t++) { const cell = rows[srcRow].cells[Rc + t]; if (cell) { srcCells.push([cell, cell.st]); cell.st = "srcR"; } }
     snap({
-      line: "M1", act: actM, call, eq: `${c("L", "L")} og ${c("R", "R")}: kopier av halvdelene`,
-      txt: `${c("L", "L")} = ${boxes(Lv)}, ${c("b", "∞")} og ${c("R", "R")} = ${boxes(Rv)}, ${c("b", "∞")}. Vi skriver over A, så vi trenger kopiene. ∞ er vaktposten.`
+      line: "M1", act: actM, eq: `${K(id)}${c("L", "L")} og ${c("R", "R")}: kopier av halvdelene`,
+      txt: `${c("L", "L")} = ${boxes(Lv)} og ${c("R", "R")} = ${boxes(Rv)}. Vi skriver over A, så vi trenger kopiene. ∞ er vaktposten.`
     });
+    srcCells.forEach(([cell, st]) => { cell.st = st; });
     let i = 0, j = 0;
     const lv = () => (i < lenL ? Lv[i] : Infinity);
     const rv = () => (j < lenR ? Rv[j] : Infinity);
-    // i og j vises hele tiden de er relevante, også i skrive- og økesteg.
-    const ptrMarks = () => [{ row: B.L, col: Lc + i, letter: "i", color: VAR3.i }, { row: B.R, col: Rc + j, letter: "j", color: VAR3.j }];
+    // Markeringen for i og j følger pekeren hele tiden, også på vaktposten.
+    const ptrMark = (side, t) => {
+      const len = side === "L" ? lenL : lenR, base = side === "L" ? Lc : Rc;
+      const color = side === "L" ? VAR3.i : VAR3.j;
+      const letter = side === "L" ? "i" : "j";
+      if (t < len) return { row: B.LR, col: base + t, letter, color };
+      return { row: B.LR, col: base + len - 1, sent: side, letter, color };
+    };
+    const cellFor = (side, t) => {
+      if (side === "L") return t < lenL ? LR.cells[Lc + t] : sentL;
+      return t < lenR ? LR.cells[Rc + t] : sentR;
+    };
+    const ptrs = () => [ptrMark("L", i), ptrMark("R", j)];
     for (let k = p; k <= r; k++) {
       const tk = k - 1;
       V.k = k; V.i = i + 1; V.j = j + 1;
       const kMark = { row: B.T, col: tk, letter: "k", color: VAR3.k };
       snap({
-        line: "M2", act: actM, call, eq: `for ${c("k", "k")} = ${c("p", p)} to ${c("r", r)}`,
+        line: "M2", act: actM, eq: `${K(id)}for ${c("k", "k")} = ${c("p", p)} to ${c("r", r)}`,
         txt: `${c("k", k)} er neste plass i ${c("A", "A")}. Den skal få det minste tallet som ikke er brukt.`,
-        marks: [kMark, ...ptrMarks()]
+        marks: [kMark, ...ptrs()]
       });
       const lval = lv(), rval = rv(), takeL = lval <= rval;
       cmp++;
-      const lcol = Lc + i, rcol = Rc + j;
-      const prevL = Lr.cells[lcol].st, prevR = Rr.cells[rcol].st;
-      Lr.cells[lcol].st = "i"; Rr.cells[rcol].st = "j";
-      const iMark = { row: B.L, col: lcol, letter: "i", color: VAR3.i };
-      const jMark = { row: B.R, col: rcol, letter: "j", color: VAR3.j };
+      const cl = cellFor("L", i), cr = cellFor("R", j);
+      const prevL = cl.st, prevR = cr.st;
+      cl.st = "i"; cr.st = "j";
       snap({
-        line: "M3", act: actM, call,
-        eq: `${c("L", "L")}[${c("i", "i")}] ≤ ${c("R", "R")}[${c("j", "j")}]?`,
+        line: "M3", act: actM,
+        eq: `${K(id)}${c("L", "L")}[${c("i", "i")}] ≤ ${c("R", "R")}[${c("j", "j")}]?`,
         txt: takeL
           ? `${c("bi", val(lval))} er ikke større enn ${c("oj", val(rval))}. Derfor er ${c("bi", val(lval))} minst, og vi tar den fra L.`
           : `${c("bi", val(lval))} er større enn ${c("oj", val(rval))}. Derfor er ${c("oj", val(rval))} minst, og vi tar den fra R.`,
         cond: `${c("bi", val(lval))} ≤ ${c("oj", val(rval))}? ${takeL ? "Ja" : "Nei"}`,
         nxt: takeL ? [{ n: "M4", c: "ja", tag: "sant → ta fra L" }] : [{ n: "M6", c: "nei", tag: "usant → ta fra R" }],
-        marks: [iMark, jMark, kMark]
+        marks: [kMark, ...ptrs()]
       });
-      Lr.cells[lcol].st = prevL; Rr.cells[rcol].st = prevR;
+      cl.st = prevL; cr.st = prevR;
       if (takeL) {
         const old = i;
+        const srcCell = LR.cells[Lc + i];
         Tr.cells[tk] = { v: lval, st: "g", idx: String(k) };
         arrVals[tk] = lval;
         i++; mov++;
         snap({
-          line: "M4", act: actM, call, eq: `${c("A", "A")}[${c("k", "k")}] = ${c("L", "L")}[${c("i", "i")}]`,
+          line: "M4", act: actM, eq: `${K(id)}${c("A", "A")}[${c("k", "k")}] = ${c("L", "L")}[${c("i", "i")}]`,
           txt: `${c("A", "A")}[${c("k", k)}] = ${c("L", "L")}[${c("i", old + 1)}] = ${c("g", val(lval))}. Pilen viser hvor tallet kommer fra.`,
-          marks: [kMark, ...ptrMarks()], arrow: { from: { row: B.L, col: lcol }, to: { row: B.T, col: tk }, color: VAR3.i }
+          marks: [kMark, ...ptrs()], arrow: { from: { row: B.LR, col: Lc + old, side: "L" }, to: { row: B.T, col: tk }, color: VAR3.i }
         });
         V.i = i + 1;
         snap({
-          line: "M5", act: actM, call, eq: `${c("i", "i")} = ${c("i", "i")} + 1`,
-          txt: `${c("i", old + 1)} + 1 = ${c("i", i + 1)}. Neste tall i ${c("L", "L")} er nå først.`, marks: [kMark, ...ptrMarks()]
+          line: "M5", act: actM, eq: `${K(id)}${c("i", "i")} = ${c("i", "i")} + 1`,
+          txt: `${c("i", old + 1)} + 1 = ${c("i", i + 1)}. Neste tall i ${c("L", "L")} er nå først.`, marks: [kMark, ...ptrs()]
         });
       } else {
         const old = j;
@@ -274,115 +305,130 @@ export function msRun() {
         arrVals[tk] = rval;
         j++; mov++;
         snap({
-          line: "M6", act: actM, call, eq: `${c("A", "A")}[${c("k", "k")}] = ${c("R", "R")}[${c("j", "j")}]`,
+          line: "M6", act: actM, eq: `${K(id)}${c("A", "A")}[${c("k", "k")}] = ${c("R", "R")}[${c("j", "j")}]`,
           txt: `${c("A", "A")}[${c("k", k)}] = ${c("R", "R")}[${c("j", old + 1)}] = ${c("g", val(rval))}. Pilen viser hvor tallet kommer fra.`,
-          marks: [kMark, ...ptrMarks()], arrow: { from: { row: B.R, col: rcol }, to: { row: B.T, col: tk }, color: VAR3.j }
+          marks: [kMark, ...ptrs()], arrow: { from: { row: B.LR, col: Rc + old, side: "R" }, to: { row: B.T, col: tk }, color: VAR3.j }
         });
         V.j = j + 1;
         snap({
-          line: "M7", act: actM, call, eq: `${c("j", "j")} = ${c("j", "j")} + 1`,
-          txt: `${c("j", old + 1)} + 1 = ${c("j", j + 1)}. Neste tall i ${c("R", "R")} er nå først.`, marks: [kMark, ...ptrMarks()]
+          line: "M7", act: actM, eq: `${K(id)}${c("j", "j")} = ${c("j", "j")} + 1`,
+          txt: `${c("j", old + 1)} + 1 = ${c("j", j + 1)}. Neste tall i ${c("R", "R")} er nå først.`, marks: [kMark, ...ptrs()]
         });
       }
     }
+    // Segmentet er ferdig: elementene blir svarte i en grønn gruppe.
+    for (let k = p - 1; k < r; k++) Tr.cells[k] = Object.assign({}, Tr.cells[k], { st: "b" });
+    Tr.frames = Tr.frames.map(f => (f.kind === "T" && f.a === p - 1 && f.b === r - 1 ? Object.assign({}, f, { kind: "done" }) : f));
     delete V.k; delete V.i; delete V.j;
     snap({
-      line: null, act: { row: B.T, a: p - 1, b: r - 1 }, call,
-      eq: `${c("A", "A")}[${c("p", p)}…${c("r", r)}] er sortert`,
-      txt: "Hele segmentet er skrevet inn i A. Vi går tilbake og fletter det med det neste segmentet."
+      line: null, act: { row: B.T, a: p - 1, b: r - 1 }, eq: `${K(id)}${c("A", "A")}[${c("p", p)}…${c("r", r)}] er sortert`,
+      txt: "Hele segmentet står nå i A. Vi går tilbake og fletter det med det neste segmentet."
     });
   }
 
   sortRange(1, n, 0);
   delete V.p; delete V.q; delete V.r;
-  snap({
-    line: null, act: null, call: null, eq: "Hele tabellen er sortert",
-    txt: `${c("A", "A")} = ${arrVals.map(v => c("g", v)).join(", ")}.`
-  });
+  snap({ line: null, act: null, eq: "Hele tabellen er sortert", txt: `${c("A", "A")} = ${arrVals.map(v => c("g", v)).join(", ")}. Det flettede resultatet er sentrert nederst.` });
   return out;
 }
 export const MS_STEPS = msRun();
 
-// Tegning: rader med elementbokser, indekser over boksene, segmentrammer, i/j/k-markeringer og pekere.
+// Tegning: sentrert rekursjonstre. Kolonnene fordeler seg over hele bredden, og målt bredde gir riktig skala.
 function MsFigure({ st }) {
+  const ref = React.useRef(null);
+  const [W, setW] = React.useState(440);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const upd = () => setW(Math.max(300, Math.round(el.clientWidth)));
+    upd();
+    const ro = new ResizeObserver(upd);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const n = MS_A.length, PAD = 30;
+  const colW = (W - 2 * PAD) / n;
+  const x = c => PAD + (c + 0.5) * colW;
   const rows = st.rows || [];
-  const W = (MS_A.length + 1) * MS_COL;
-  const H = MS_HEAD + rows.length * MS_ROW + 4;
-  const rowTop = r => MS_HEAD + r * MS_ROW;
-  const boxStyle = s => {
-    const base = { position: "absolute", top: 16, width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16 };
-    if (s === "i") return Object.assign({}, base, { border: "2px solid " + VAR3.i, background: "#dbeafe", color: VAR3.i });
-    if (s === "j") return Object.assign({}, base, { border: "2px solid " + VAR3.j, background: BOX_ORANGE_BG, color: VAR3.j });
-    if (s === "g") return Object.assign({}, base, { border: "2px solid " + BOX_GREEN, background: BOX_GREEN_BG, color: "var(--fg)" });
-    if (s === "e") return Object.assign({}, base, { border: "2px dashed #94a3b8", background: "transparent", color: "var(--fg)" });
-    if (s === "inf") return Object.assign({}, base, { border: "2px dashed #94a3b8", background: "transparent", color: "#94a3b8" });
-    return Object.assign({}, base, { border: "2px solid var(--fg)", background: "var(--surface)", color: "var(--fg)" });
-  };
-  // Pekere (p, q, r) under den aktive raden. Flere pekere i samme kolonne skrives sammen.
+  const H = rows.length * MS_ROW + 4;
+  const top = r => r * MS_ROW;
   const pq = (st.vars || []).reduce((o, [name, v, col]) => (["p", "q", "r"].includes(name) ? Object.assign(o, { [name]: { v, col } }) : o), {});
   const tagsAct = [];
   if (st.act) {
     const byCol = {};
-    const add = (col, name, color) => { if (col < 0 || col >= W) return; (byCol[col] = byCol[col] || []).push([name, color]); };
+    const add = (cx, name, color) => { if (cx < 0 || cx >= n) return; (byCol[cx] = byCol[cx] || []).push([name, color]); };
     if (pq.p) add(pq.p.v - 1, "p", pq.p.col);
     if (pq.q) add(pq.q.v - 1, "q", pq.q.col);
     if (pq.r) add(pq.r.v - 1, "r", pq.r.col);
-    Object.keys(byCol).forEach(k => tagsAct.push({ col: Number(k), items: byCol[k] }));
+    Object.keys(byCol).forEach(k => tagsAct.push({ cx: Number(k), items: byCol[k] }));
   }
-  const arrowPaths = [];
+  const srcX = (s) => (s.sent ? x(s.col) + 28 + 20 : x(s.col));
+  const cellX = (ci) => x(ci);
+  const arrows = [];
   if (st.arrow) {
     const a = st.arrow;
-    const x1 = a.from.col * MS_COL + MS_OFF + 20, y1 = rowTop(a.from.row) + 58;
-    const x2 = a.to.col * MS_COL + MS_OFF + 20, y2 = rowTop(a.to.row) + 15;
-    const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 16;
-    arrowPaths.push({ d: `M ${x1} ${y1} Q ${mx} ${my} ${x2} ${y2}`, color: a.color });
+    const x1 = x(a.from.col), y1 = top(a.from.row) + 58;
+    const x2 = x(a.to.col), y2 = top(a.to.row) + 16;
+    arrows.push({ d: `M ${x1} ${y1} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}`, color: a.color });
   }
   return (
-    <div style={{ position: "relative", width: W, maxWidth: "100%", height: H }} aria-label="Fletting og deling av tabellen A">
-      {st.call && <div style={{ position: "absolute", left: 0, top: 0, fontSize: 14, fontWeight: 800, color: "var(--fg)", whiteSpace: "nowrap" }}>{st.call}</div>}
+    <div ref={ref} style={{ position: "relative", width: "100%", height: H }} aria-label="Fletting og deling av tabellen A">
       <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
         <defs>
-          {arrowPaths.map((ap, k) => (
-            <marker key={k} id={"msarr" + k} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+          {arrows.map((ap, k) => (
+            <marker key={k} id={"msarr" + k} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
               <path d="M0,0 L10,5 L0,10 z" fill={ap.color} />
             </marker>
           ))}
         </defs>
-        {arrowPaths.map((ap, k) => <path key={k} d={ap.d} fill="none" stroke={ap.color} strokeWidth="2.5" markerEnd={"url(#msarr" + k + ")"} />)}
+        {arrows.map((ap, k) => <path key={k} d={ap.d} fill="none" stroke={ap.color} strokeWidth="2.5" markerEnd={"url(#msarr" + k + ")"} />)}
       </svg>
       {rows.map((row, ri) => {
-        const top = rowTop(ri);
+        const t0 = top(ri);
         const isAct = st.act && st.act.row === ri;
         const marks = (st.marks || []).filter(m => m.row === ri);
         return (
-          <div key={ri} style={{ position: "absolute", left: 0, top, width: W, height: MS_ROW }}>
+          <div key={ri} style={{ position: "absolute", left: 0, top: t0, width: W, height: MS_ROW }}>
             {row.frames.map((f, fi) => {
-              const active = isAct && st.act && f.kind === "seg" && f.a >= st.act.a && f.b <= st.act.b;
-              const sameFrame = row.frames.length === 1 || true;
-              const color = f.kind === "L" ? VAR3.L : f.kind === "R" ? VAR3.R : (active ? "var(--fg)" : MS_SLATE);
-              const solid = f.kind === "L" || f.kind === "R" || active;
+              const active = isAct && f.kind === "seg" && f.a >= st.act.a && f.b <= st.act.b;
+              let border;
+              if (f.kind === "L") border = "2px solid " + VAR3.L;
+              else if (f.kind === "R") border = "2px solid " + VAR3.R;
+              else if (f.kind === "done") border = "3px solid #15803d";
+              else if (active) border = "3px solid var(--fg)";
+              else border = "2px dashed #64748b";
               return (
-                <div key={"f" + fi} style={{ position: "absolute", left: f.a * MS_COL + 4, top: 12, width: (f.b - f.a + 1) * MS_COL - 8, height: 48, boxSizing: "border-box", border: (active ? 3 : 2) + "px " + (solid ? "solid" : "dashed") + " " + color, borderRadius: 10, pointerEvents: "none" }} />
+                <div key={"f" + fi} style={{ position: "absolute", left: x(f.a) - 30, top: 10, width: x(f.b) - x(f.a) + 60, height: 54, boxSizing: "border-box", border, borderRadius: 12, pointerEvents: "none" }} />
               );
             })}
             {row.cells.map((cell, ci) => {
               if (!cell) return null;
-              const mark = marks.find(m => m.col === ci);
-              let s = cell.st;
-              const label = cell.st === "e" ? "" : cell.v === null ? "" : String(cell.v);
+              const sty = Object.assign({}, MS_STYLE[cell.st] || MS_STYLE.b);
               return (
                 <React.Fragment key={"c" + ci}>
-                  {cell.idx && <div style={{ position: "absolute", left: ci * MS_COL, width: MS_COL, top: 0, textAlign: "center", fontSize: 12, fontWeight: 800, color: "var(--muted)" }}>{cell.idx}</div>}
-                  <div style={Object.assign(boxStyle(s), { left: ci * MS_COL + MS_OFF })}>{label}</div>
-                  {mark && <div style={{ position: "absolute", left: ci * MS_COL + MS_OFF - 4, top: 12, width: 48, height: 48, boxSizing: "border-box", border: "2px dashed " + mark.color, borderRadius: 10, pointerEvents: "none" }} />}
+                  {cell.idx && <div style={{ position: "absolute", left: x(ci) - 20, width: 40, top: 0, textAlign: "center", fontSize: 12, fontWeight: 800, color: "var(--muted)" }}>{cell.idx}</div>}
+                  <div style={Object.assign({ position: "absolute", left: x(ci) - 20, top: 18, width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16 }, sty)}>{cell.v === null ? "" : cell.v}</div>
                 </React.Fragment>
               );
             })}
-            {marks.map((m, mi) => (
-              <div key={"m" + mi} style={{ position: "absolute", left: m.col * MS_COL, width: MS_COL, top: 62, textAlign: "center", fontSize: 14, fontWeight: 900, color: m.color, lineHeight: 1 }}>{m.letter}</div>
+            {row.sent.map((s, si) => {
+              const sty = Object.assign({}, MS_STYLE[s.st] || MS_STYLE.inf);
+              return <div key={"s" + si} style={Object.assign({ position: "absolute", left: x(s.after) + 28, top: 18, width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16 }, sty)}>∞</div>;
+            })}
+            {row.labels.map((lb, li) => (
+              <div key={"l" + li} style={{ position: "absolute", left: x(lb.col) - 44, top: 28, width: 16, textAlign: "center", fontSize: 16, fontWeight: 900, color: lb.color }}>{lb.letter}</div>
             ))}
+            {marks.map((m, mi) => {
+              const cx = m.sent ? x(m.col) + 28 + 20 : x(m.col);
+              return (
+                <React.Fragment key={"m" + mi}>
+                  <div style={{ position: "absolute", left: cx - 24, top: 14, width: 48, height: 48, boxSizing: "border-box", border: "2px dashed " + m.color, borderRadius: 10, pointerEvents: "none" }} />
+                  <div style={{ position: "absolute", left: cx - 20, width: 40, top: 64, textAlign: "center", fontSize: 14, fontWeight: 900, color: m.color, lineHeight: 1 }}>{m.letter}</div>
+                </React.Fragment>
+              );
+            })}
             {isAct && tagsAct.map((t, ti) => (
-              <div key={"t" + ti} style={{ position: "absolute", left: t.col * MS_COL, width: MS_COL, top: 62, textAlign: "center", fontSize: 14, fontWeight: 900, lineHeight: 1 }}>
+              <div key={"t" + ti} style={{ position: "absolute", left: x(t.cx) - 20, width: 40, top: 64, textAlign: "center", fontSize: 14, fontWeight: 900, lineHeight: 1 }}>
                 {t.items.map(([name, color], k) => <span key={k} style={{ color, marginLeft: k ? 3 : 0 }}>{name}</span>)}
               </div>
             ))}
