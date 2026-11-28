@@ -110,7 +110,7 @@ export function StartTable({ caption, colLabels, rowLabels, cells }) {
 // Algoritmebanken viser bare kode, simulering og kjøretid. Forklaringstekst skjules der.
 export const SimBare = React.createContext(false);
 
-export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit, varsOpen, varsPlain, codeMaxH, wrap }) {
+export function AlgoPlayer({ title, steps, render, codeLines, legend, start, intro, varNotes, why, fit, varsOpen, varsPlain, codeMaxH, wrap, bannerBelow }) {
   // Én visning: alle stegene, med den aktive kodelinjen markert.
   const bare = React.useContext(SimBare);
   const measRef = React.useRef(null);
@@ -129,19 +129,7 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
   const st = steps[list[cur]];
   const active = st.line == null ? [] : Array.isArray(st.line) ? st.line : [st.line];
   const ln = codeLines && active.length ? codeLines.find(l => !l.hdr && String(l.n) === String(active[0])) : null;
-  return (
-    <section data-sim="1" className={fit ? "algofit" : undefined} style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0", ...(fit ? { height: "calc(100vh - 110px)", minHeight: 540, display: "flex", flexDirection: "column", boxSizing: "border-box", overflow: "hidden", padding: 8 } : {}) }}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
-        <b data-title="1" style={{ fontSize: 16 }}>{rt(title)}</b>
-        <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
-          <span className="counter">Steg {cur + 1}/{list.length}</span>
-        </div>
-      </div>
-      {legend && <div style={{ margin: "4px 0" }}><VizLegend items={legend} /></div>}
-      {!bare && intro && (fit ? <details style={{ margin: "2px 0 4px", fontSize: 14 }}><summary style={{ cursor: "pointer", fontWeight: 700 }}>Hva vi gjør</summary><div style={{ marginTop: 4 }}>{rt(intro)}</div></details> : <div className="rule" style={{ margin: "6px 0", fontSize: 14 }}><b>Hva vi gjør:</b> {rt(intro)}</div>)}
-      {!bare && !fit && start && <div style={{ margin: "6px 0", padding: "6px 8px", border: "1px dashed var(--line)", borderRadius: 10 }}><div className="small" style={{ fontWeight: 800, marginBottom: 4 }}>Eksempel: utgangspunktet før vi starter</div>{start}</div>}
-      <div className={fit ? "algofit-body" : undefined} style={fit ? { display: "flex", flexWrap: "nowrap", gap: 12, alignItems: "stretch", marginTop: 6, flex: "1 1 auto", minHeight: 0 } : { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-start", marginTop: 6 }}>
-        <div style={{ flex: fit ? "3 1 0" : "3 1 340px", minWidth: 0, position: "relative", ...(fit ? { display: "flex", flexDirection: "column", minHeight: 0 } : {}) }}>
+  const bannerEl = (
           <div style={{ minHeight: fit ? 0 : 100, display: "flex", flexDirection: "column", justifyContent: "center", margin: fit ? "0 0 6px" : "0 0 8px" }}>
             {!fit && st.cond && /(Ja|Nei)\s*$/.test(st.cond) ? (() => {
               const ans = st.cond.match(/(Ja|Nei)\s*$/)[1];
@@ -160,7 +148,22 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
               <div className="banner" aria-live="polite" style={fit ? { padding: "8px 14px", display: "flex", flexDirection: "column", gap: 2 } : { padding: "6px 12px", fontSize: 20, fontWeight: 700 }}>{fit ? (<><div style={{ fontSize: 19, fontWeight: 800 }}>{st.banner ? rt(st.banner) : ""}{st.cond && /(Ja|Nei)\s*$/.test(st.cond) && <span style={{ marginLeft: 10, fontSize: 24, fontWeight: 900, color: /Ja\s*$/.test(st.cond) ? "var(--green)" : "var(--red)" }}>{/Ja\s*$/.test(st.cond) ? "✓" : "✗"}</span>}</div>{st.what && <div style={{ fontSize: 16, marginTop: 2, lineHeight: 1.4 }}>{rt(st.what)}</div>}</>) : (st.banner ? rt(st.banner) : st.what ? rt(st.what.split(/(?<=[.!?]) /)[0]) : <span className="muted">&nbsp;</span>)}</div>
             )}
           </div>
-          <div style={fit ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column" } : { minHeight: minH }}>{render(st)}</div>
+  );
+  return (
+    <section data-sim="1" className={fit ? "algofit" : undefined} style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0", ...(fit ? { height: "calc(100vh - 110px)", minHeight: 540, display: "flex", flexDirection: "column", boxSizing: "border-box", overflow: "hidden", padding: 8 } : {}) }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
+        <b data-title="1" style={{ fontSize: 16 }}>{rt(title)}</b>
+        <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+          <span className="counter">Steg {cur + 1}/{list.length}</span>
+        </div>
+      </div>
+      {legend && <div style={{ margin: "4px 0" }}><VizLegend items={legend} /></div>}
+      {!bare && intro && (fit ? <details style={{ margin: "2px 0 4px", fontSize: 14 }}><summary style={{ cursor: "pointer", fontWeight: 700 }}>Hva vi gjør</summary><div style={{ marginTop: 4 }}>{rt(intro)}</div></details> : <div className="rule" style={{ margin: "6px 0", fontSize: 14 }}><b>Hva vi gjør:</b> {rt(intro)}</div>)}
+      {!bare && !fit && start && <div style={{ margin: "6px 0", padding: "6px 8px", border: "1px dashed var(--line)", borderRadius: 10 }}><div className="small" style={{ fontWeight: 800, marginBottom: 4 }}>Eksempel: utgangspunktet før vi starter</div>{start}</div>}
+      <div className={fit ? "algofit-body" : undefined} style={fit ? { display: "flex", flexWrap: "nowrap", gap: 12, alignItems: "stretch", marginTop: 6, flex: "1 1 auto", minHeight: 0 } : { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-start", marginTop: 6 }}>
+        <div style={{ flex: fit ? "3 1 0" : "3 1 340px", minWidth: 0, position: "relative", ...(fit ? { display: "flex", flexDirection: "column", minHeight: 0 } : {}) }}>
+          {!bannerBelow && bannerEl}          <div style={fit ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column" } : { minHeight: minH }}>{render(st)}</div>
+          {bannerBelow && bannerEl}
           <div className="row" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
             <button onClick={S.reset} style={{ minHeight: 34 }}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={{ minHeight: 34 }}>◀ Forrige steg</button>

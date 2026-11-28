@@ -49,7 +49,7 @@ export function useSteps(total) {
 }
 
 // Tegneflate: elementer (absolutt posisjonert, i px), piler, klammer og rader.
-export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW }) {
+export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW, groups }) {
   const ref = React.useRef(null);
   const [W, setW] = React.useState(600);
   React.useEffect(() => {
@@ -75,6 +75,9 @@ export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW }) {
           ))}
         </defs>
         {(rows || []).map((r, k) => <line key={"r" + k} x1="0" x2={W} y1={r.y} y2={r.y} stroke="var(--line)" strokeDasharray="4 6" />)}
+        {(groups || []).map((g, k) => (
+          <rect key={"g" + k} x={X(g.a) - 33} y={g.y1} width={X(g.b) - X(g.a) + 66} height={g.y2 - g.y1} rx="14" fill="none" stroke={g.c} strokeWidth="3" />
+        ))}
         {(brackets || []).map((b, k) => (
           <g key={"b" + k}>
             <path d={`M${X(b.a)},${b.y + 7} L${X(b.a)},${b.y} L${X(b.b)},${b.y} L${X(b.b)},${b.y + 7}`} fill="none" stroke={b.c} strokeWidth="3" />
