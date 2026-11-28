@@ -22,9 +22,37 @@ MST_NAMES.forEach(n => MST_ADJ[n].sort((p, q) => (p[0] < q[0] ? -1 : 1)));
 export function mstHas(list, u, v) { return list.indexOf(u + "-" + v) >= 0 || list.indexOf(v + "-" + u) >= 0; }
 export function mstWeight(list) { return MST_EDGES.reduce((s, e) => s + (mstHas(list, e[0], e[1]) ? e[2] : 0), 0); }
 export function mstSame(a, b) { return a.length === b.length && a.every(k => { const [u, v] = k.split("-"); return mstHas(b, u, v); }); }
+// Stien mellom to noder i et tre (liste av noder fra s til t). Brukes til å vise sykelen.
+export function treePath(list, s, t) {
+  const adj = {};
+  list.forEach(k => { const [x, y] = k.split("-"); (adj[x] = adj[x] || []).push(y); (adj[y] = adj[y] || []).push(x); });
+  const prev = { [s]: null }, q = [s];
+  while (q.length) { const x = q.shift(); if (x === t) break; (adj[x] || []).forEach(y => { if (!(y in prev)) { prev[y] = x; q.push(y); } }); }
+  const path = []; let c = t;
+  while (c !== undefined && c !== null) { path.unshift(c); c = prev[c]; }
+  return path;
+}
+// Vekten på én kant (kanten må finnes i grafen).
+export function mstEdgeW(a, b) { const e = MST_EDGES.find(([x, y]) => (x === a && y === b) || (x === b && y === a)); return e ? e[2] : 0; }
 
 export const MST_LEG_KRUSKAL = [[CL.ok, "Grønn: kant i treet"], [CL.bad, "Stiplet rød: hoppet over (lager sykel)"], [CL.cur, "Gul: kanten vi sjekker nå"]];
-export const MST_LEG_PRIM = [["var(--surface)", "Hvit: ikke nådd (nøkkel ∞)"], [CL.cur, "Gul: i Q, har fått en nøkkel"], [CL2.val, "Svart: tatt ut, i treet"], [CL.ok, "Grønn kant: i treet"], [CL.bad, "Stiplet rød: ikke valgt"]];
+// Nodefyll (som i forelesning 8): hvit = ikke nådd, grå = i Q med nøkkel, mørk = tatt ut og i treet.
+export const MST_LEG_PRIM = [["var(--surface)", "Hvit: ikke nådd (key ∞)"], ["#cbd5e1", "Grå: i Q, har fått en key"], [CL2.val, "Mørk: tatt ut, i treet"], [CL.ok, "Grønn kant: i treet"], [CL.cur, "Gul kant: vi sjekker den nå"], ["#2563eb", "Blå ring: u, den som tas ut"], ["#db2777", "Rosa ring: v, naboen vi sjekker"]];
+// Ytre ringer: u (blå) og v (rosa), i samme farger som pseudokoden. Ringene overskriver ikke nodefyllet.
+export function primRings(st) {
+  const r = {};
+  if (st.cur) r[st.cur] = "#2563eb";
+  if (st.curV) r[st.curV] = "#db2777";
+  return r;
+}
+export function primFills(state) {
+  const f = {};
+  Object.keys(state).forEach(n => {
+    const s = state[n];
+    f[n] = s === "b" ? { bg: CL2.val, fg: "#ffffff" } : s === "g" ? { bg: "#cbd5e1", fg: "var(--fg)" } : { bg: "var(--surface)", fg: "var(--fg)" };
+  });
+  return f;
+}
 
 // ---------- MST-Kruskal ----------
 export const KR_CODE = [
@@ -74,10 +102,12 @@ export function kruskalRun() {
       tree.push(u + "-" + v); total += w; kst[k] = "ok";
       const ru = rep[u], rv = rep[v];
       MST_NAMES.forEach(n => { if (rep[n] === rv) rep[n] = ru; });
-      snap({ line: ["8", "9"], curEdge: u + "-" + v, banner: `${u}–${v} legges til A, og mengdene slås sammen`, what: `[[teal:A]] har nå ${tree.length} kanter, og total vekt ${total}.`, why: "UNION slår sammen de to mengdene, så resten av algoritmen vet at nodene er koblet.", vars: [["A", tree.length + " kanter", "v-A"], ["vekt", total, "v-m"]] });
+      snap({ line: ["8", "9"], curEdge: null, banner: `${u}–${v} legges til A, og mengdene slås sammen`, what: `[[teal:A]] har nå ${tree.length} kanter, og total vekt ${total}.`, why: "UNION slår sammen de to mengdene, så resten av algoritmen vet at nodene er koblet.", vars: [["A", tree.length + " kanter", "v-A"], ["vekt", total, "v-m"]] });
     } else {
       rej.push(u + "-" + v); kst[k] = "skip";
-      snap({ line: "7", curEdge: u + "-" + v, banner: `${u}–${v} hoppes over`, cond: "Lager sykel? Ja", what: `${u} og ${v} er allerede koblet sammen, så kanten lager en sykel.`, why: "Vi hopper over kanten og går videre til neste.", vars: [["A", tree.length + " kanter", "v-A"]] });
+      // Stien i A fra u til v, lukket med den forkastede kanten, er sykelen.
+      const sti = treePath(tree, u, v);
+      snap({ line: "7", curEdge: null, banner: `${u}–${v} hoppes over: den lager en sykel`, cond: "Lager sykel? Ja", what: `Grønn sti i A: ${sti.join("–")}. Med den stiplede kanten ${u}–${v} blir det sykelen ${sti.join("–")}–${u}.`, why: "En sykel er ikke et tre, så kanten blir ikke med i A.", vars: [["A", tree.length + " kanter", "v-A"]] });
     }
   }
   ci = null;
@@ -116,13 +146,13 @@ export function KrGroups({ comps }) {
 
 export function SimKruskal() {
   return (
-    <AlgoPlayer fit title="MST-Kruskal: sorter kantene, og legg til de som ikke lager sykler" steps={KR_STEPS} codeLines={KR_CODE} legend={MST_LEG_KRUSKAL}
+    <AlgoPlayer fit varsOpen codeMaxH="none" title="MST-Kruskal: sorter kantene, og legg til de som ikke lager sykler" steps={KR_STEPS} codeLines={KR_CODE} legend={MST_LEG_KRUSKAL}
       intro={"Kruskal bygger et minimalt spenntre ved å gå gjennom kantene fra letteste til tyngste. Vi tar en kant hvis den forbinder to ulike mengder, og hopper over den hvis den lager en sykel."}
       start={<div className="small">{rt("Grafen har 9 noder og 14 kanter, med vekter fra 1 til 14. [[teal:A]] starter tom, og hver node er sin egen mengde.")}</div>}
-      varNotes={[["A", "kantene i det minimale spenntreet (teal)"], ["w", "vekten på kanten (cyan)"], ["vekt", "summen av vektene i A (grønn)"]]}
+      varNotes={[["A", "kantene i det minimale spenntreet (teal)"], ["u, v", "endenodene til kanten vi sjekker nå (u blå, v rosa)"], ["w", "vekten på kanten vi sjekker nå"], ["vekt", "summen av vektene i A (ikke en variabel i pseudokoden)"]]}
       render={st => (
         <div>
-          <GraphBoard nodes={MST_NODES} edges={MST_EDGES} state={st.state} tags={st.tags} tree={st.tree} rej={st.rej} curEdge={st.curEdge} h={260} />
+          <GraphBoard nodes={MST_NODES} edges={MST_EDGES} state={st.state} tree={st.tree} rej={st.rej} curEdge={st.curEdge} h={260} />
           <KrEdgeList kst={st.kst} />
           <KrGroups comps={st.comps} />
         </div>
@@ -151,6 +181,7 @@ export const PR_CODE = [
 
 export function primRun(start) {
   const out = [], key = {}, pi = {}, inQ = {}, tree = [];
+  let total = 0; // summen av vektene på kantene i treet (ikke nøkkelverdiene)
   MST_NAMES.forEach(n => { key[n] = Infinity; pi[n] = null; inQ[n] = true; });
   const kTxt = n => key[n] === Infinity ? "∞" : String(key[n]);
   const tagsNow = () => { const t = {}; MST_NAMES.forEach(n => { t[n] = "k=" + kTxt(n); }); return t; };
@@ -172,18 +203,18 @@ export function primRun(start) {
     snap({ line: "8", banner: "Er Q tom?", cond: "Q tom? Nei", what: "Det finnes fortsatt noder som ikke er i treet.", why: "Vi fortsetter til alle nodene er tatt ut.", vars: [["Q", pqNow().length + " noder", "v-j"]] });
     const u = pqNow()[0];
     inQ[u] = false;
-    if (pi[u] !== null) tree.push(pi[u] + "-" + u);
-    snap({ line: "9", cur: u, banner: `EXTRACT-MIN: ta ut ${u}, med key ${kTxt(u)}`, what: pi[u] !== null ? `Kanten ${pi[u]}–${u} er den letteste som forbinder ${u} med treet, så den legges til.` : `${u} er startnoden, og den er første node i treet.`, why: "Prim vokser alltid treet med den letteste kanten ut fra treet.", vars: [["u", u, "v-i"], ["key[u]", kTxt(u), "v-key"], ["Q", pqNow().length + " noder", "v-j"]] });
+    if (pi[u] !== null) { tree.push(pi[u] + "-" + u); total += mstEdgeW(pi[u], u); }
+    snap({ line: "9", cur: u, banner: `EXTRACT-MIN: ta ut ${u}, med key ${kTxt(u)}`, what: pi[u] !== null ? `Kanten ${pi[u]}–${u} er den letteste som forbinder ${u} med treet, så den legges til.` : `${u} er startnoden, og den er første node i treet.`, why: "Prim vokser alltid treet med den letteste kanten ut fra treet.", vars: [["u", u, "v-i"], ["key[u]", kTxt(u), "v-key"], ["Q", pqNow().length + " noder", "v-j"], ["vekt", total, "v-m"]] });
     for (const [v, w] of MST_ADJ[u]) {
       const sjekk = inQ[v] && w < key[v];
-      snap({ line: ["10", "11"], cur: u, curEdge: u + "-" + v, banner: `Sjekk nabo ${v} til ${u}, med vekt ${w}`, cond: `${v} i Q, og ${w} < key ${kTxt(v)}? ${sjekk ? "Ja" : "Nei"}`, what: sjekk ? `${w} er lettere enn den beste kanten vi har sett til ${v} (${kTxt(v)}), så ${v} får ${u} som forelder.` : `${v} er allerede tatt ut, eller har en lettere kant allerede, så vi endrer ingenting.`, why: "Vi holder bare den letteste kanten til hver node. Det er grådigheten i Prim.", vars: [["u", u, "v-i"], ["v", v, "v-n"], ["w", w, "v-w"]] });
+      snap({ line: ["10", "11"], cur: u, curV: v, curEdge: u + "-" + v, banner: `Sjekk nabo ${v} til ${u}, med vekt ${w}`, cond: `${v} i Q, og ${w} < key ${kTxt(v)}? ${sjekk ? "Ja" : "Nei"}`, what: sjekk ? `${w} er lettere enn den beste kanten vi har sett til ${v} (${kTxt(v)}), så ${v} får ${u} som forelder.` : `${v} er allerede tatt ut, eller har en lettere kant allerede, så vi endrer ingenting.`, why: "Vi holder bare den letteste kanten til hver node. Det er grådigheten i Prim.", vars: [["u", u, "v-i"], ["v", v, "v-n"], ["w", w, "v-w"]] });
       if (sjekk) {
         pi[v] = u; key[v] = w;
-        snap({ line: ["12", "13", "14"], cur: u, curEdge: u + "-" + v, banner: `${v} får key ${w} og forelder ${u}`, what: `Nå er den letteste kanten fra treet til ${v} kanten ${u}–${v}, med vekt ${w}.`, why: "Hvis v tas ut senere, er denne kanten den som blir med i treet.", vars: [["v", v, "v-n"], ["key[v]", w, "v-key"], ["π[v]", u, "v-ptr"]] });
+        snap({ line: ["12", "13", "14"], cur: u, curV: v, curEdge: u + "-" + v, banner: `${v} får key ${w} og forelder ${u}`, what: `Nå er den letteste kanten fra treet til ${v} kanten ${u}–${v}, med vekt ${w}.`, why: "Hvis v tas ut senere, er denne kanten den som blir med i treet.", vars: [["v", v, "v-n"], ["key[v]", w, "v-key"], ["π[v]", u, "v-ptr"]] });
       }
     }
   }
-  snap({ line: "8", banner: "Q er tom: alle nodene er i treet", cond: "Q tom? Ja", what: "Alle nodene er tatt ut, og kantene vi har valgt, er et minimalt spenntre.", why: "Prim fant et minimalt spenntre fordi den hver gang valgte den letteste kanten ut fra treet.", vars: [["Q", "tom", "v-j"]] });
+  snap({ line: "8", banner: `Q er tom: treet har ${tree.length} kanter og total vekt ${total}`, cond: "Q tom? Ja", what: `Summen av vektene på de ${tree.length} kantene i treet er ${total}. Det er den samme vekten som Kruskal fikk.`, why: "Prim fant et minimalt spenntre fordi den hver gang valgte den letteste kanten ut fra treet.", vars: [["Q", "tom", "v-j"], ["vekt", total, "v-m"]] });
   return out;
 }
 export const PR_STEPS = primRun("a");
@@ -216,19 +247,29 @@ export function PrTable({ keys, pi }) {
 
 export function SimPrim() {
   return (
-    <AlgoPlayer fit title="MST-Prim: vokse ett tre fra startnoden a" steps={PR_STEPS} codeLines={PR_CODE} legend={MST_LEG_PRIM}
+    <AlgoPlayer fit varsOpen btnsRight codeMaxH="none" title="MST-Prim: vokse ett tre fra startnoden a" steps={PR_STEPS} codeLines={PR_CODE} legend={MST_LEG_PRIM}
       intro={"Prim vokser ett tre fra én startnode. Hver gang tar vi ut noden i køen som er nærmest treet, altså den med lavest key, og legger til kanten som forbinder den med treet."}
       start={<div className="small">Startnoden er a, med key 0. Alle andre noder har key ∞, siden vi ikke har sett noen kant til dem ennå.</div>}
-      varNotes={[["key", "den letteste kanten vi har sett fra treet til noden. ∞ = ikke nådd"], ["π", "forelderen: noden i treet som gir den letteste kanten"], ["Q", "noder som ikke er i treet ennå, minst key først"]]}
+      varNotes={[["key", "lettest kant fra treet til noden. ∞ = ikke nådd"], ["π", "forelderen: noden i treet med den kanten"], ["Q", "noder utenfor treet, minst key først"], ["vekt", "summen av vektene i treet"], ["u, v", "u tas ut (blå ring), v er nabo (rosa ring)"]]}
+      varNotesCols dense
       render={st => (
         <div>
-          <GraphBoard nodes={MST_NODES} edges={MST_EDGES} state={st.state} tags={st.tags} tree={st.tree} cur={st.cur} curEdge={st.curEdge} h={260} />
+          <GraphBoard nodes={MST_NODES} edges={MST_EDGES} fills={primFills(st.state)} tags={st.tags} tree={st.tree} rings={primRings(st)} curEdge={st.curEdge} h={260} />
           <PrQueue pq={st.pq} />
           <div style={{ overflowX: "auto" }}><PrTable keys={st.keys} pi={st.pi} /></div>
         </div>
       )} />
   );
 }
+
+// Tre figurer for «graf, vilkårlig spenntre og minimalt spenntre» (grafen er MST_EDGES).
+export const MST_ARB_TREE = ["a-b", "b-c", "c-d", "d-e", "e-f", "f-g", "g-h", "h-i"]; // et spenntre, vekt 48
+export const MST_ALT_TREE = ["g-h", "c-i", "f-g", "a-b", "c-f", "c-d", "b-c", "d-e"]; // et annet minimalt spenntre, vekt 37
+// Trekant: korteste-vei-treet fra s (s–a og s–b) er ikke et minimalt spenntre (a–b og s–a).
+export const TRI_NODES = { s: [60, 130], a: [230, 50], b: [230, 210] };
+export const TRI_EDGES = [["s", "a", 2], ["s", "b", 2], ["a", "b", 1]];
+export const TRI_MST = ["a-b", "s-a"];
+export const TRI_SPT = ["s-a", "s-b"];
 
 // Kruskal og Prim på samme graf: samme tre, samme vekt.
 export const MST_FINAL_TREE = KR_STEPS[KR_STEPS.length - 1].tree;
@@ -376,7 +417,7 @@ export function ForestBoard({ p, rk, cur, path, changed }) {
 export const DS_LEG = [["var(--surface)", "Hvit: egen mengde eller ikke berørt"], [CL.cmp, "Blå: på stien FIND-SET går gjennom"], [CL.cur, "Gul: noden vi jobber med"], [CL.ok, "Grønn: peker som nettopp ble endret"], [CL.ptr, "Lilla ring: representant (rot)"]];
 export function SimForestDS() {
   return (
-    <AlgoPlayer fit title="Disjunkte mengder som skog: MAKE-SET, UNION og FIND-SET" steps={DS_STEPS} codeLines={DS_CODE} legend={DS_LEG}
+    <AlgoPlayer fit varsOpen codeMaxH="none" title="Disjunkte mengder som skog: MAKE-SET, UNION og FIND-SET" steps={DS_STEPS} codeLines={DS_CODE} legend={DS_LEG}
       intro="Hver mengde er et tre. Roten er representanten, og alle nodene peker oppover til den. UNION kobler sammen to trær, og lav rang henger under høy rang. FIND-SET går oppover og komprimerer stien."
       start={<div className="small">Start: åtte mengder {"{a}, {b}, {c}, {d}, {e}, {f}, {g}, {h}"}, der hver node peker på seg selv og har rang 0.</div>}
       varNotes={[["x.p", "forelderen (roten peker på seg selv)"], ["r", "rangen til noden: en øvre grense for høyden i treet"]]}
@@ -393,12 +434,12 @@ export function cutFills(S) { const f = {}; MST_NAMES.forEach(n => { f[n] = { bg
 export const CUT_STEPS = [
   { tree: CUT_A, fills: {}, rej: [], curEdge: null, banner: "A er de grønne kantene. Vi har valgt dem så langt, og de er en del av et minimalt spenntre.", what: "Et snitt deler nodene i to mengder, $S$ og $V - S$. En kant krysser snittet hvis endene ligger på hver sin side.", why: "Vi velger et snitt som ingen kant i A krysser. Da sier vi at snittet respekterer A." },
   { tree: CUT_A, fills: cutFills(CUT_S1), rej: cutCross(CUT_S1).filter(k => k !== "c-d"), curEdge: "c-d", banner: "Snitt 1: $S = \\{c, f, g, h, i\\}$. Ingen kant i A krysser snittet, så snittet respekterer A.", what: "Kantene som krysser snittet er stiplet. Den letteste er c–d (7), og den er en lett kant over snittet.", why: "En lett kant over et snitt som respekterer A, er trygg. Vi kan legge den til uten å bryte at A er del av et minimalt spenntre." },
-  { tree: CUT_A.concat(["c-d"]), fills: cutFills(CUT_S1), rej: cutCross(CUT_S1).filter(k => k !== "c-d"), curEdge: "c-d", banner: "Vi legger til c–d. A har nå 6 kanter, og er fortsatt en del av et minimalt spenntre.", what: "Nå krysser c–d snittet S. Det er ikke en feil: snittet brukes bare til å vise at c–d var trygg da den ble valgt.", why: "Neste trygge kant finner vi med et nytt snitt, som respekterer den nye A." },
+  { tree: CUT_A.concat(["c-d"]), fills: {}, rej: [], curEdge: "c-d", banner: "Vi legger til c–d. A har nå 6 kanter, og er fortsatt en del av et minimalt spenntre.", what: "Snittet vi brukte, krysses nå av c–d, som er i A. Det er lov: snittet var bare grunnlaget for valget.", why: "Hver trygg kant finnes med et nytt snitt som respekterer den A vi har akkurat nå." },
   { tree: CUT_A, fills: cutFills(CUT_S2), rej: cutCross(CUT_S2).filter(k => k !== "g-i"), curEdge: "g-i", banner: "Snitt 2: $S = \\{g, h\\}$. Kanten f–g i A krysser snittet, så snittet respekterer ikke A.", what: "Den letteste kanten som krysser snittet og ikke er i A, er g–i (6). Men g–i er ikke trygg.", why: "Snittet krysser A, så g–i kan lage en sykel: g–f–c–i–g. Å være lett er ikke nok. Kanten må også respektere A." }
 ];
 export function SimCutLight() {
   return (
-    <AlgoPlayer fit title="Lett kant og trygg kant: snittet må respektere A" steps={CUT_STEPS}
+    <AlgoPlayer fit varsOpen codeMaxH="none" title="Lett kant og trygg kant: snittet må respektere A" steps={CUT_STEPS}
       legend={[[CL.ok, "Grønn: kant i A"], [CL.cur, "Gul: den lette kanten vi vurderer"], [CL.bad, "Stiplet rød: krysser snittet"], ["rgba(20,184,166,0.45)", "Blågrønn: S"], ["rgba(236,72,153,0.35)", "Rosa: V − S"]]}
       intro="Et snitt deler grafen i to. Ingen kant i A må krysse snittet. Da er den letteste kanten over snittet trygg for A."
       start={<div className="small">Grafen er den samme som i Kruskal og Prim. A er de fem første kantene som Kruskal velger.</div>}
