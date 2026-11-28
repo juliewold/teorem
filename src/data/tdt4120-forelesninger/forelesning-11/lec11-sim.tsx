@@ -1,198 +1,53 @@
-// Migrert fra TDT4120-artifacten (41-lec11-sim.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// @ts-nocheck
 import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
+import { CL } from "../shared/felles-algoritmefigurer";
+import { GraphBoard } from "../forelesning-08/lec8-tegning";
 
-// ---------- Korteste vei mellom alle par (forelesning 11): Floyd-Warshall, utskrift og transitiv lukning ----------
-// Fargene følger variablene i hele artifacten: i blå, j oransje, k fuchsia, d gulbrun.
-// Grønn tekst og grønn sti viser ny, kortere verdi eller veien som er brukt.
+// ---------- Forelesning 11: korteste vei fra alle til alle (lysark forelesn11_kort) ----------
+// FLOYD-WARSHALL(W, n) og FLOYD-WARSHALL'(W, n): lysark 127–137 (PDF 73–87). Den reduserte versjonen med én matrise
+// er FLOYD-WARSHALL' i lysarkene. PRINT-ALL-PAIRS-SHORTEST-PATH: PDF 97–99. TRANSITIVE-CLOSURE og TRANSITIVE-CLOSURE': PDF 26–66.
+// Eksemplene er små og egne (4 noder og 3 noder), slik at alle steg kan vises. Store tabeller vises med verdiene fra lysarkene.
 
-export const FW_INF = Infinity;
-// Eksempelgraf med 4 noder. Plassene er faste, så grafen og matrisene kan sammenlignes steg for steg.
-export const FW_POS4 = { 1: [60, 50], 2: [240, 50], 3: [240, 170], 4: [60, 170] };
-export const FW_EDGES4 = [[1, 2, 3], [1, 4, 7], [2, 1, 8], [2, 3, 2], [3, 1, 5], [3, 4, 1], [4, 1, 2]];
-// Graf med negativ sykel: 2 → 1 → 2 har vekt −3 + 1 = −2.
-export const FW_POS3 = { 1: [60, 50], 2: [240, 50], 3: [150, 170] };
-export const FW_EDGES3 = [[1, 2, 1], [2, 1, -3], [2, 3, 2], [3, 1, 4]];
+export const INF = Infinity;
+export const fmtN = x => (x === INF ? "∞" : String(x));
+export const FW_EDGES4 = [["1", "2", 3], ["1", "4", 7], ["2", "1", 8], ["2", "3", 2], ["3", "1", 5], ["3", "4", 1], ["4", "1", 2]];
+export const FW_NODES4 = { "1": [60, 50], "2": [240, 50], "3": [240, 170], "4": [60, 170] };
+export const FW_EDGES3 = [["1", "2", 1], ["2", "1", -3], ["2", "3", 2], ["3", "1", 4]];
+export const FW_NODES3 = { "1": [60, 50], "2": [240, 50], "3": [150, 170] };
+export const TC_EDGES = [["1", "2"], ["2", "3"], ["4", "2"]];
+export const TC_NODES = { "1": [60, 50], "2": [240, 50], "3": [240, 170], "4": [60, 170] };
 
-export const mq = s => "$" + s + "$";
-export const fmtN = x => (x === FW_INF ? "\\infty" : String(x));
-export const fmtT = x => (x === FW_INF ? "∞" : String(x));
-
-export function fwInitM(n, edges) {
-  const W = [];
-  for (let i = 0; i <= n; i++) { W[i] = []; for (let j = 0; j <= n; j++) W[i][j] = i === j ? 0 : FW_INF; }
-  edges.forEach(([a, b, w]) => { W[a][b] = w; });
+// Matrisen W: 0 på diagonalen, vekten på kanten, og ∞ der det ikke finnes kant. Indekser er 1-baserte.
+export function wMatrix(n, edges) {
+  const W = []; for (let i = 0; i <= n; i++) { W.push(Array(n + 1).fill(INF)); }
+  for (let i = 1; i <= n; i++) W[i][i] = 0;
+  edges.forEach(([u, v, w]) => { W[Number(u)][Number(v)] = w; });
   return W;
 }
-export function piInitM(n, W) {
-  const P = [];
-  for (let i = 0; i <= n; i++) { P[i] = []; for (let j = 0; j <= n; j++) P[i][j] = (i !== j && W[i][j] !== FW_INF) ? i : null; }
-  return P;
-}
-export const cpM = M => M.map(r => r.slice());
+const copyM = M => M.map(r => r.slice());
 
-// Kjører Floyd-Warshall steg for steg. Hvert steg har en kopi av matrisene, så alle steg kan vises samtidig.
-export function fwSteps(n, edges) {
-  const W = fwInitM(n, edges);
-  let D = cpM(W);
-  let P = cpM(piInitM(n, W));
-  // PA[i][j] er veien (listen av noder) som D[i][j] representerer. Den brukes til å tegne veien i grafen.
-  let PA = [];
-  for (let i = 0; i <= n; i++) { PA[i] = []; for (let j = 0; j <= n; j++) PA[i][j] = i === j ? [i] : (W[i][j] !== FW_INF ? [i, j] : null); }
-  const nodesTxt = p => (p ? p.join(" → ") : "ingen vei");
-  const out = [];
-  const push = o => out.push(Object.assign({ D: cpM(D), P: cpM(P), Dold: null, Pold: null, k: null, i: null, j: null, hi: null, uik: null, ukj: null, chg: null, pathColors: null, edges: edges }, o));
-  push({ kind: "init", line: "2", banner: "Start: D(0) = W. Diagonalen er 0, og ∞ betyr at det ikke finnes kant.", what: "Hver kant (a, b) med vekt w gir cella (a, b) verdien w. Grafen og matrisen viser det samme.", why: "Dette er den enkleste avstanden: en kant, uten mellomnoder.", vars: [["n", n, "v-m"]] });
-  for (let k = 1; k <= n; k++) {
-    const Dold = cpM(D), Pold = cpM(P), PAold = PA.map(r => r.map(x => (x ? x.slice() : x)));
-    push({ kind: "k", k, line: "3", Dold, Pold, banner: "$k = " + k + "$: nodene $1$ til $" + k + "$ får være mellomnoder", what: "Nå spør vi for hvert par om veien blir kortere når vi får gå via node " + k + ".", why: "Vi leser fra D(k−1) og skriver til en ny matrise D(k).", vars: [["k", k, "v-k"]] });
-    for (let i = 1; i <= n; i++) {
-      for (let j = 1; j <= n; j++) {
-        const g = Dold[i][j], a = Dold[i][k], b = Dold[k][j], s = a + b, ch = s < g;
-        // Veien i grafen for hver del av utregningen: i → k (blå), k → j (oransje), og den nye veien (grønn) hvis den blir kortere.
-        const pIK = PAold[i][k], pKJ = PAold[k][j];
-        const pNew = ch ? pIK.concat(pKJ.slice(1)) : null;
-        const pc = {};
-        const addEdges = (p, col) => { if (p) for (let t = 0; t + 1 < p.length; t++) pc[p[t] + "-" + p[t + 1]] = col; };
-        addEdges(pIK, "var(--v-i)"); addEdges(pKJ, "var(--v-j)"); addEdges(pNew, "#16a34a");
-        const pw = "Vei fra [[blue:$i$]] til [[fuchsia:$k$]] (blå i grafen): " + nodesTxt(pIK) + ". Vei fra [[fuchsia:$k$]] til [[orange:$j$]] (oransje i grafen): " + nodesTxt(pKJ) + ". ";
-        if (ch) { D[i][j] = s; P[i][j] = Pold[k][j]; PA[i][j] = pNew; }
-        const nv = Math.min(g, s);
-        const hdr = "[[fuchsia:$k = " + k + "$]], [[blue:$i = " + i + "$]], [[orange:$j = " + j + "$]]";
-        push({
-          kind: "cell", k, i, j, line: "7", Dold, Pold, hi: [i, j], uik: [i, k], ukj: [k, j], chg: ch ? [i, j] : null, pathColors: pc,
-          banner: hdr + ": " + mq("\\min(" + fmtN(g) + ",\\ " + fmtN(a) + " + " + fmtN(b) + ") = " + fmtN(nv)),
-          what: pw + "[[amber:$d_{ij}$]] er " + mq(fmtN(g)) + " fra før. Vi bruker [[blue:$d_{ik}$]] = " + mq(fmtN(a)) + " og [[orange:$d_{kj}$]] = " + mq(fmtN(b)) + ". Summen er " + mq(fmtN(s)) + (ch ? ", og veien " + nodesTxt(pNew) + " (grønn) er kortere." : ", så veien via k er ikke kortere."),
-          why: ch ? "Veien via " + mq(k) + " er kortere, så cella blir " + mq(fmtN(nv)) + ". Den grønne skriften viser endringen." : "Veien via " + mq(k) + " er ikke kortere, så vi beholder " + mq(fmtN(g)) + ".",
-          vars: [["i", i, "v-i"], ["j", j, "v-j"], ["k", k, "v-k"], ["d", fmtT(nv), "v-d"]]
-        });
-      }
-    }
-  }
-  const neg = [];
-  for (let i = 1; i <= n; i++) if (D[i][i] < 0) neg.push(i);
-  push({ kind: "end", line: "8", banner: neg.length ? "Ferdig. Diagonalen har negativt tall, så det finnes en negativ sykel." : "Ferdig: D(" + n + ") inneholder korteste avstand mellom alle par.", what: neg.length ? "Diagonalen viser en negativ sykel gjennom nodene " + neg.join(", ") + ". Da finnes det ingen korteste vei i de cellene." : "Tabellen viser avstanden fra raden til kolonnen. Diagonalen er 0, så det finnes ingen negativ sykel.", why: "Floyd-Warshall bruker Θ(n³) tid, uten å kjøre Dijkstra n ganger.", vars: [["n", n, "v-m"]] });
-  return out;
-}
-
-export const FW_STEPS = fwSteps(4, FW_EDGES4);
-export const FW_FIN = FW_STEPS[FW_STEPS.length - 1];
-export const FW_NEG_STEPS = fwSteps(3, FW_EDGES3);
-
-// Utskrift av stien fra π, som i PRINT-ALL-PAIRS-SHORTEST-PATH. Gir en liste med steg og utskrevne noder.
-export function fwPrintTrace(P, i0, j0) {
-  const out = [];
-  const printed = [];
-  const rec = (a, b, depth) => {
-    out.push({ a, b, depth, state: "call", printed: printed.slice() });
-    if (a === b) {
-      printed.push(a);
-      out.push({ a, b, depth, state: "self", printed: printed.slice() });
-      return;
-    }
-    if (P[a][b] === null) {
-      out.push({ a, b, depth, state: "nil", printed: printed.slice() });
-      return;
-    }
-    rec(a, P[a][b], depth + 1);
-    printed.push(b);
-    out.push({ a, b, depth, state: "after", printed: printed.slice() });
+// Matrise med fargede celler: gul = (i,j), blå = (i,k), oransje = (k,j), grønn = endret i dette steget.
+export function MatView({ M, n, title, hi, changed, fmt }) {
+  const f = fmt || fmtN;
+  const cellBg = (i, j) => {
+    if (changed && changed[0] === i && changed[1] === j) return CL.ok + "55";
+    if (hi && hi.i === i && hi.j === j) return CL.cur + "66";
+    if (hi && hi.i === i && hi.k === j) return CL.blu + "33";
+    if (hi && hi.k === i && hi.j === j) return CL.piv + "44";
+    return "transparent";
   };
-  rec(i0, j0, 0);
-  return out;
-}
-export function fwPathNodes(P, i, j) {
-  const tr = fwPrintTrace(P, i, j);
-  const last = tr[tr.length - 1];
-  return last.printed;
-}
-
-// Transitiv lukning: T(0) har 1 på diagonalen og der det finnes kant. Vi bruker én tabell, som i forelesningen.
-export function tcSteps(n, edges) {
-  const T = [];
-  for (let i = 0; i <= n; i++) { T[i] = []; for (let j = 0; j <= n; j++) T[i][j] = i === j ? 1 : 0; }
-  edges.forEach(([a, b]) => { T[a][b] = 1; });
-  const out = [];
-  const push = o => out.push(Object.assign({ T: cpM(T), k: null, i: null, j: null, hi: null, uik: null, ukj: null, chg: null, edges: edges }, o));
-  push({ kind: "init", line: "1", banner: "Start: T(0). Vi setter 1 på diagonalen og der det finnes en kant.", what: "1 betyr at det finnes en vei, og 0 betyr at det ikke finnes noen vei.", why: "Her er det ingen vekter. Bare om veien finnes teller.", vars: [["n", n, "v-m"]] });
-  for (let k = 1; k <= n; k++) {
-    push({ kind: "k", k, line: "2", banner: "$k = " + k + "$: vi får nå lov til å gå via node " + k, what: "Nå sjekker vi for hvert par om det finnes en vei via " + k + ".", why: "Én tabell er nok, siden en vei som bruker flere noder kan bygges av veier vi allerede har funnet.", vars: [["k", k, "v-k"]] });
-    for (let i = 1; i <= n; i++) {
-      for (let j = 1; j <= n; j++) {
-        const tij = T[i][j], tik = T[i][k], tkj = T[k][j];
-        const nv = tij | (tik & tkj);
-        const ch = nv !== tij;
-        T[i][j] = nv;
-        const hdr = "[[fuchsia:$k = " + k + "$]], [[blue:$i = " + i + "$]], [[orange:$j = " + j + "$]]";
-        push({
-          kind: "cell", k, i, j, line: "5", hi: [i, j], uik: [i, k], ukj: [k, j], chg: ch ? [i, j] : null,
-          banner: hdr + ": " + mq("t_{ij} = " + tij + " \\lor (" + tik + " \\land " + tkj + ") = " + nv),
-          what: "Det finnes en vei fra [[blue:$i$]] til [[orange:$j$]] via [[fuchsia:$k$]] hvis det finnes en vei fra [[blue:$i$]] til [[fuchsia:$k$]] og en fra [[fuchsia:$k$]] til [[orange:$j$]].",
-          why: ch ? "Ny vei via " + mq(k) + ", så cella blir 1." : "Ingen ny vei via " + mq(k) + ", så cella står som før.",
-          vars: [["i", i, "v-i"], ["j", j, "v-j"], ["k", k, "v-k"]]
-        });
-      }
-    }
-  }
-  push({ kind: "end", line: "6", banner: "Ferdig: T(n) viser om det finnes en vei mellom hvert par.", what: "1 i en celle betyr at veien finnes. 0 betyr at det ikke finnes noen vei.", why: "Her forsvinner lengden på veien. Vi vet bare om den finnes.", vars: [] });
-  return out;
-}
-export const TC11_STEPS = tcSteps(4, FW_EDGES4);
-
-export const FW_CODE = [
-  { hdr: true, t: "FLOYD-WARSHALL(W)" },
-  { n: "1", t: "n = W.rows", m: "n er antall noder." },
-  { n: "2", t: "D(0) = W", m: "Start med vektmatrisen: 0 på diagonalen, og ∞ der det ikke finnes kant." },
-  { n: "3", t: "for k = 1 to n", m: "k er den nye mellomnoden vi tillater." },
-  { n: "4", t: "  let D(k) be a new n × n matrix", m: "En ny matrise. Vi leser fra D(k−1) og skriver til D(k)." },
-  { n: "5", t: "  for i = 1 to n", m: "Alle radene (start)." },
-  { n: "6", t: "    for j = 1 to n", m: "Alle kolonnene (mål)." },
-  { n: "7", t: "      d(k)ij = min(d(k−1)ij, d(k−1)ik + d(k−1)kj)", m: "Enten bruker vi ikke k, eller vi går i → k → j. Velg den korteste." },
-  { n: "8", t: "return D(n)", m: "Når alle k er brukt, er D(n) avstandene mellom alle par." }
-];
-
-export const PRINT_CODE = [
-  { hdr: true, t: "PRINT-ALL-PAIRS-SHORTEST-PATH(Π, i, j)" },
-  { n: "1", t: "if i == j", m: "Stien fra i til seg selv er bare i." },
-  { n: "2", t: "  print i", m: "Vi er framme ved startnoden, så vi skriver den." },
-  { n: "3", t: "else if π_ij == NIL", m: "Ingen vei fra i til j." },
-  { n: "4", t: "  print „ingen sti“", m: "Det finnes ingen vei å skrive ut." },
-  { n: "5", t: "else PRINT-ALL-PAIRS-SHORTEST-PATH(Π, i, π_ij)", m: "Først skriver vi stien fra i til forgjengeren til j." },
-  { n: "6", t: "  print j", m: "Så skriver vi j til slutt." }
-];
-
-export const TC11_CODE = [
-  { hdr: true, t: "TRANSITIVE-CLOSURE(G)" },
-  { n: "1", t: "T(0) = A, med 1 på diagonalen", m: "1 der det finnes kant, eller i = j. 0 ellers." },
-  { n: "2", t: "for k = 1 to n", m: "k er den nye mellomnoden vi tillater." },
-  { n: "3", t: "  for i = 1 to n", m: "" },
-  { n: "4", t: "    for j = 1 to n", m: "" },
-  { n: "5", t: "      t_ij = t_ij ∨ (t_ik ∧ t_kj)", m: "Det finnes en vei fra i til j, enten før eller via k." },
-  { n: "6", t: "return T", m: "" }
-];
-// Linjenummeret vises under pseudokoden, så hver linje trenger ln.
-[FW_CODE, PRINT_CODE, TC11_CODE].forEach(code => code.forEach(l => { if (!l.hdr) l.ln = Number(l.n); }));
-
-// Matrise med fargede indekser. Cellen som regnes ut er gul, cella for i,k er blå og cella for k,j er oransje.
-export function FwMat({ M, n, hi, uik, ukj, k, chg, fmt, emphasize }) {
-  const idx = []; for (let v = 1; v <= n; v++) idx.push(v);
-  const eq = (p, q) => !!p && !!q && p[0] === q[0] && p[1] === q[1];
-  const tint = (i, j) => (eq([i, j], hi) ? "var(--amber-soft)" : eq([i, j], uik) ? "var(--blue-soft)" : eq([i, j], ukj) ? "var(--orange-soft)" : undefined);
-  const show = fmt || (x => fmtT(x));
   return (
-    <div style={{ overflowX: "auto", maxWidth: "100%" }}>
-      <table className="tab" style={{ fontSize: 15, margin: 0 }}>
-        <thead><tr><th>i \ j</th>{idx.map(j => <th key={j} style={{ textAlign: "center", color: k === j ? "var(--v-k)" : "var(--v-j)" }}>{j}</th>)}</tr></thead>
+    <div style={{ display: "inline-block", margin: "4px 8px 4px 0", verticalAlign: "top" }}>
+      <div style={{ fontSize: 13, fontWeight: 800, marginBottom: 2 }}>{title}</div>
+      <table className="tab" style={{ fontSize: 14, borderCollapse: "collapse" }}>
+        <thead><tr><th></th>{Array.from({ length: n }, (_, j) => <th key={j} style={{ color: hi && hi.j === j + 1 ? CL.cur : undefined }}>{j + 1}</th>)}</tr></thead>
         <tbody>
-          {idx.map(i => (
+          {Array.from({ length: n }, (_, i) => (
             <tr key={i}>
-              <th style={{ textAlign: "center", color: k === i ? "var(--v-k)" : "var(--v-i)" }}>{i}</th>
-              {idx.map(j => {
-                const val = M[i][j];
-                const isChg = eq([i, j], chg);
-                const neg = typeof val === "number" && val < 0;
-                return <td key={j} style={{ background: tint(i, j), color: neg ? "var(--red)" : isChg ? "var(--green)" : undefined, fontWeight: eq([i, j], hi) || isChg || neg ? 800 : 500, textAlign: "center", minWidth: 40 }}>{show(val)}</td>;
-              })}
+              <th style={{ color: hi && hi.i === i + 1 ? CL.cur : undefined }}>{i + 1}</th>
+              {Array.from({ length: n }, (_, j) => (
+                <td key={j} style={{ textAlign: "center", minWidth: 36, background: cellBg(i + 1, j + 1), fontWeight: 700 }}>{f(M[i + 1][j + 1])}</td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -201,180 +56,245 @@ export function FwMat({ M, n, hi, uik, ukj, k, chg, fmt, emphasize }) {
   );
 }
 
-// Grafen med faste plasser. i, j og k får samme farge som i matrisene. Grønne kanter er veien vi har brukt.
-export function FwGraph({ pos, edges, i, j, k, path, hiEdge, showW, pathColors }) {
-  const ids = Object.keys(pos).map(Number);
-  const pathSet = path || [];
-  const hasRev = (a, b) => edges.some(e => e[0] === b && e[1] === a);
-  const fill = v => (v === i ? "var(--v-i)" : v === j ? "var(--v-j)" : v === k ? "var(--v-k)" : "var(--surface)");
-  const txt = v => (v === i || v === j || v === k ? "#fff" : "var(--fg)");
-  return (
-    <svg viewBox="0 0 300 220" width="260" role="img" aria-label="Graf" style={{ maxWidth: "100%", height: "auto" }}>
-      <defs><marker id="fwarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" /></marker></defs>
-      {edges.map(([a, b, w]) => {
-        const p = pos[a], q = pos[b];
-        const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1;
-        const ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
-        const off = hasRev(a, b) ? (a < b ? 7 : -7) : 0;
-        const x1 = p[0] + ux * 18 + nx * off, y1 = p[1] + uy * 18 + ny * off;
-        const x2 = q[0] - ux * 18 + nx * off, y2 = q[1] - uy * 18 + ny * off;
-        const isHi = !!hiEdge && hiEdge[0] === a && hiEdge[1] === b;
-        const onPath = pathSet.indexOf(a + "-" + b) >= 0;
-        const pcol = pathColors ? pathColors[a + "-" + b] : undefined;
-        const col = isHi ? "var(--v-i)" : pcol ? pcol : onPath ? "#16a34a" : "var(--muted)";
-        return (
-          <g key={a + "-" + b}>
-            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={col} strokeWidth={isHi || onPath || pcol ? 4 : 2} markerEnd="url(#fwarrow)" />
-            {showW !== false && <text x={(x1 + x2) / 2 + nx * (off + 10)} y={(y1 + y2) / 2 + ny * (off + 10)} textAnchor="middle" fontSize="13" fontWeight="800" fill={col}>{w}</text>}
-          </g>
-        );
-      })}
-      {ids.map(v => (
-        <g key={v}>
-          <circle cx={pos[v][0]} cy={pos[v][1]} r="17" fill={fill(v)} stroke="var(--fg)" strokeWidth="1.5" />
-          <text x={pos[v][0]} y={pos[v][1] + 5} textAnchor="middle" fontSize="15" fontWeight="800" fill={txt(v)}>{v}</text>
-        </g>
-      ))}
-    </svg>
-  );
-}
+// ---- FLOYD-WARSHALL(W, n): D(k) er en ny matrise for hver k. Vi leser fra D(k−1) og skriver til D(k). ----
+export const FW_CODE = [
+  { hdr: true, t: "FLOYD-WARSHALL(W, n)" },
+  { n: "1", ln: 1, t: "D(0) = W", m: "Start med vektmatrisen." },
+  { n: "2", ln: 2, t: "for k = 1 to n", m: "k er den nye mellomnoden vi tillater." },
+  { n: "3", ln: 3, t: "  let D(k) = (d_ij(k)) be a new n × n matrix", m: "En ny matrise. Vi leser fra D(k−1) og skriver til D(k)." },
+  { n: "4", ln: 4, t: "  for i = 1 to n", m: "Alle radene (startnodene)." },
+  { n: "5", ln: 5, t: "    for j = 1 to n", m: "Alle kolonnene (målnodene)." },
+  { n: "6", ln: 6, t: "      d_ij(k) = min(d_ij(k−1), d_ik(k−1) + d_kj(k−1))", m: "Enten bruker vi ikke k, eller vi går i → k → j. Velg den korteste." },
+  { n: "7", ln: 7, t: "return D(n)", m: "Når alle k er brukt, er D(n) avstandene mellom alle par." }
+];
 
-export function FwView({ st, n, pos, edges, showW }) {
-  const isCell = st.kind === "cell";
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
-      <FwGraph pos={pos} edges={edges} i={st.i} j={st.j} k={st.k} showW={showW} pathColors={st.pathColors} />
-      {st.Dold && <div><div className="small muted">D(k−1), før</div><FwMat M={st.Dold} n={n} hi={isCell ? st.hi : null} uik={isCell ? st.uik : null} ukj={isCell ? st.ukj : null} k={st.k} /></div>}
-      <div><div className="small muted">{st.kind === "init" ? "D(0) = W" : "D(k), så langt"}</div><FwMat M={st.D} n={n} hi={isCell ? st.hi : null} uik={isCell ? st.uik : null} ukj={isCell ? st.ukj : null} k={st.k} chg={st.chg} /></div>
-    </div>
-  );
+export function fwSteps(n, edges) {
+  const out = [];
+  let Dprev = wMatrix(n, edges);
+  const snapM = (o, D) => out.push(Object.assign({ state: {}, D: copyM(D), hi: null, changed: null, cond: "", tags: {}, tree: [], k: null }, o));
+  snapM({ line: "1", banner: "D(0) = W: avstander som bare bruker direkte kanter", what: "Diagonalen er 0. Der det ikke finnes kant, er verdien ∞.", why: "Med ingen mellomnoder er den korteste veien en direkte kant." }, Dprev);
+  for (let k = 1; k <= n; k++) {
+    const Dk = copyM(Dprev);
+    snapM({ line: ["2", "3"], banner: `k = ${k}: ny matrise D(${k}), med ${k} som lovlig mellomnode`, what: `Nå får veien gå via node ${k}. Vi leser fra D(${k - 1}) og skriver til D(${k}).`, k: k }, Dk);
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) {
+      const a = Dprev[i][j], b = Dprev[i][k] + Dprev[k][j];
+      const nytt = Math.min(a, b);
+      const endret = nytt < a;
+      Dk[i][j] = nytt;
+      out.push({ line: ["4", "5", "6"], banner: `d_${i}${j}(${k}) = min(${fmtN(a)}, ${fmtN(Dprev[i][k])} + ${fmtN(Dprev[k][j])}) = ${fmtN(nytt)}`, what: endret ? `Veien ${i} → ${k} → ${j} er kortere enn veien uten ${k}, så vi tar den.` : `Veien uten ${k} er like god eller bedre, så vi beholder ${fmtN(a)}.`, why: `Hvis vi går via ${k}: ${fmtN(Dprev[i][k])} + ${fmtN(Dprev[k][j])}.`, cond: `d_${i}${j}(${k - 1}) > d_${i}${k} + d_${k}${j}? ${endret ? "Ja" : "Nei"}`, hi: { i, j, k }, changed: endret ? [i, j] : null, D: copyM(Dk), k: k, tags: {}, tree: [] });
+    }
+    Dprev = Dk;
+  }
+  out.push({ line: "7", banner: "return D(n): avstanden mellom alle par", what: "D(n) inneholder den korteste avstanden for hvert par (i, j).", why: "Alle mellomnoder er med når k = n.", D: copyM(Dprev), hi: null, changed: null, k: null, state: {}, tags: {}, tree: [] });
+  return out;
 }
+export const FW_STEPS = fwSteps(4, FW_EDGES4);
 
 export function SimFloyd() {
   return (
-    <AlgoPlayer fit title="Floyd-Warshall: korteste vei mellom alle par" steps={FW_STEPS} codeLines={FW_CODE}
-      legend={[["var(--v-i)", "i: rad, og veien i → k (blå kant)"], ["var(--v-j)", "j: kolonne, og veien k → j (oransje kant)"], ["var(--v-k)", "k: tillatt mellomnode"], ["var(--amber-soft)", "cella vi regner ut"], ["#16a34a", "ny, kortere vei (grønn kant)"]]}
-      intro="Floyd-Warshall finner avstanden mellom alle par. For hvert k sjekker vi om veien fra i til j blir kortere når vi får gå via k."
-      start={<div className="small">Fire noder og sju kanter. Matrisen starter med kantvektene, 0 på diagonalen og ∞ der det ikke finnes kant.</div>}
-      varNotes={[["i og j", "rad og kolonne i matrisen (blå og oransje)"], ["k", "mellomnoden vi nå tillater (fuchsia)"], ["d", "avstanden vi har funnet så langt (gulbrun)"]]}
-      render={st => <FwView st={st} n={4} pos={FW_POS4} edges={FW_EDGES4} showW={true} />} />
-  );
-}
-
-export function SimFwNeg() {
-  return (
-    <AlgoPlayer fit title="Floyd-Warshall med negativ sykel" steps={FW_NEG_STEPS} codeLines={FW_CODE}
-      legend={[["var(--v-i)", "i"], ["var(--v-j)", "j"], ["var(--v-k)", "k"], ["var(--red)", "negativt tall på diagonalen"]]}
-      intro="Vi bruker samme regel som før. Men når grafen har en negativ sykel, blir noen avstander stadig mindre, og tallene mister mening."
-      start={<div className="small">Tre noder. Sykelen 1 → 2 → 1 har vekt 1 + (−3) = −2.</div>}
-      varNotes={[["diagonalen", "d_ii skal være 0. Et negativt tall betyr en negativ sykel gjennom i"]]}
-      render={st => <FwView st={st} n={3} pos={FW_POS3} edges={FW_EDGES3} showW={true} />} />
-  );
-}
-
-// Steg 1: grafen. Steg 2–8: hver kant settes inn i W. Steg 9–11: korteste vei i D, med veien tegnet i grafen.
-export function fwLinkSteps() {
-  const steps = [];
-  const W0 = fwInitM(4, []);
-  steps.push({ kind: "graph", W: cpM(W0), hi: null, path: [], hiEdge: null, banner: "Grafen, vektmatrisen W og avstandsmatrisen D hører sammen.", what: "Hver kant (a, b) med vekt w gir cella W[a][b] = w. Ellers er cella ∞, og diagonalen er 0.", why: "Pil fra a til b betyr at kanten går fra a til b. Matrisen leser vi rad for rad: rad = start, kolonne = mål." });
-  let W = cpM(W0);
-  FW_EDGES4.forEach(([a, b, w]) => {
-    W[a][b] = w;
-    steps.push({ kind: "edge", W: cpM(W), hi: [a, b], path: [], hiEdge: [a, b], banner: "Kanten " + a + " → " + b + " med vekt " + w + " gir W[" + a + "][" + b + "] = " + w + ".", what: "Den blå kanten i grafen er den samme som den blå cella i W.", why: "Kanter som ikke finnes, står som ∞ i W." });
-  });
-  const Dfin = FW_FIN.D, Pfin = FW_FIN.P;
-  const pairs = [[1, 3], [4, 2], [3, 3]];
-  pairs.forEach(([i, j]) => {
-    const nodes = fwPathNodes(Pfin, i, j);
-    const pathEdges = [];
-    let sum = [];
-    for (let t = 0; t + 1 < nodes.length; t++) {
-      pathEdges.push(nodes[t] + "-" + nodes[t + 1]);
-      const e = FW_EDGES4.find(x => x[0] === nodes[t] && x[1] === nodes[t + 1]);
-      sum.push(e ? e[2] : 0);
-    }
-    const dist = Dfin[i][j];
-    const sumTxt = sum.length ? sum.join(" + ") + " = " + dist : "0 (vi er allerede i " + i + ")";
-    steps.push({ kind: "pair", W: null, D: cpM(Dfin), hi: [i, j], path: pathEdges, hiEdge: null, pairNodes: nodes,
-      banner: "$d_{" + i + j + "} = " + fmtN(dist) + "$: korteste vei er " + nodes.join(" → "),
-      what: "Veien er " + nodes.join(" → ") + ". Vi legger sammen kantvektene: " + sumTxt + ".",
-      why: "Cella (" + i + ", " + j + ") i D ligger på samme sted som par " + i + " → " + j + " i grafen." });
-  });
-  return steps;
-}
-export const FW_LINK_STEPS = fwLinkSteps();
-
-export function SimFwLink() {
-  return (
-    <AlgoPlayer fit title="Graf, vektmatrise W og avstandsmatrise D" steps={FW_LINK_STEPS}
-      legend={[["var(--v-i)", "i og kanten vi ser på"], ["#16a34a", "vei i grafen"], ["var(--amber-soft)", "cella vi ser på"]]}
-      intro="Grafen, vektmatrisen W og avstandsmatrisen D sier det samme på tre måter. Vi går gjennom kantene og ser hvor de havner i matrisene."
+    <AlgoPlayer fit title="Floyd-Warshall: én ny matrise per mellomnode k (4 noder)" steps={FW_STEPS} codeLines={FW_CODE}
+      legend={[[CL.cur, "(i, j): cella vi regner ut"], [CL.blu, "(i, k): veien inn til k"], [CL.piv, "(k, j): veien ut fra k"], [CL.ok, "endret i dette steget"]]}
+      intro={"Vi bygger avstandsmatrisen k for k. For hvert par (i, j) sjekker vi om det er kortere å gå via node k. Vi leser alltid fra forrige matrise, og skriver til den nye."}
+      varNotes={[["k", "den nye mellomnoden som er lov"], ["d_ij(k)", "korteste avstand fra i til j ved bare å bruke noder fra {1, …, k}"]]}
       render={st => (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
-          <FwGraph pos={FW_POS4} edges={FW_EDGES4} i={null} j={null} k={null} path={st.path} hiEdge={st.hiEdge} showW={true} />
-          <div>
-            <div className="small muted">{st.kind === "pair" ? "D (avstander)" : "W (kantvekter)"}</div>
-            <FwMat M={st.kind === "pair" ? st.D : st.W} n={4} hi={st.hi} uik={null} ukj={null} k={null} />
+        <div>
+          <div style={{ display: "flex", flexWrap: "wrap" }}>
+            <MatView M={st.D} n={4} title={st.k ? `D(${st.k})` : "D"} hi={st.hi} changed={st.changed} />
           </div>
+          <GraphBoard nodes={FW_NODES4} edges={FW_EDGES4} directed cur={st.hi ? String(st.hi.k) : null} h={200} />
         </div>
       )} />
   );
 }
 
-// Utskrift av stien fra π for paret (1, 3), steg for steg.
-export function fwPrintSteps() {
-  const tr = fwPrintTrace(FW_FIN.P, 1, 3);
-  const steps = [];
-  let path = [];
-  tr.forEach(t => {
-    if (t.state === "call") {
-      steps.push({ line: t.a === t.b ? "1" : "5", a: t.a, b: t.b, printed: t.printed, path: path.slice(), banner: "PRINT(π, " + t.a + ", " + t.b + ")" + (t.a === t.b ? ": i = j, så vi skriver " + t.a + "." : ": først stien fram til " + FW_FIN.P[t.a][t.b] + ", så skriver vi " + t.b + "."), what: t.a === t.b ? "Stien fra " + t.a + " til seg selv er bare " + t.a + "." : "Vi slår opp π(" + t.a + ", " + t.b + ") = " + FW_FIN.P[t.a][t.b] + ". Det er forgjengeren til " + t.b + " på veien fra " + t.a + ".", why: "Rekursjonen gjør at vi skriver stien i riktig rekkefølge." });
-    } else if (t.state === "self") {
-      steps.push({ line: "2", a: t.a, b: t.b, printed: t.printed, path: path.slice(), banner: "Skriv ut " + t.a + ".", what: "Vi har kommet til startnoden. Utskriften er nå " + t.printed.join(" → ") + ".", why: "Nå tilbake fra rekursjonen: vi skriver resten av stien." });
-    } else if (t.state === "after") {
-      path = []; for (let q = 0; q + 1 < t.printed.length; q++) path.push(t.printed[q] + "-" + t.printed[q + 1]);
-      steps.push({ line: "6", a: t.a, b: t.b, printed: t.printed, path: path.slice(), banner: "Skriv ut " + t.b + ".", what: "Utskriften er nå " + t.printed.join(" → ") + ".", why: "Vi snur ikke rekkefølgen, siden rekursjonen skriver fra start til mål." });
-    }
-  });
-  return steps;
-}
-export const FW_PRINT_STEPS = fwPrintSteps();
+// ---- FLOYD-WARSHALL'(W, n): én matrise, og Π for å kunne skrive ut stien ----
+export const FWP_CODE = [
+  { hdr: true, t: "FLOYD-WARSHALL'(W, n)" },
+  { n: "1", ln: 1, t: "initialize D and Π", m: "D = W, og Π settes til forgjengere etter startverdiene." },
+  { n: "2", ln: 2, t: "for k = 1 to n", m: "k er den nye mellomnoden." },
+  { n: "3", ln: 3, t: "  for i = 1 to n", m: "Radene." },
+  { n: "4", ln: 4, t: "    for j = 1 to n", m: "Kolonnene." },
+  { n: "5", ln: 5, t: "      if d_ij > d_ik + d_kj", m: "Er veien via k kortere enn den vi har?" },
+  { n: "6", ln: 6, t: "        d_ij = d_ik + d_kj", m: "Ja: oppdater avstanden." },
+  { n: "7", ln: 7, t: "        π_ij = π_kj", m: "Ja: forgjengeren til j blir forgjengeren til j på veien fra k." },
+  { n: "8", ln: 8, t: "return D, Π", m: "D inneholder avstandene, og Π inneholder forgjengerne." }
+];
 
+export function fwPrimeSteps(n, edges) {
+  const out = [];
+  const D = wMatrix(n, edges);
+  const P = []; for (let i = 0; i <= n; i++) P.push(Array(n + 1).fill(null));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) P[i][j] = (i !== j && D[i][j] < INF) ? i : null;
+  const snap = o => out.push(Object.assign({ state: {}, D: copyM(D), Pi: copyM(P), hi: null, changed: null, cond: "", tags: {}, tree: [], k: null }, o));
+  snap({ line: "1", banner: "Init: D = W, og π_ij = i der det finnes en kant fra i til j", what: "π_ij er forgjengeren til j på den korteste veien fra i. NIL betyr at det ikke finnes noen vei.", why: "Startverdiene er bare kanter, så forgjengeren er startnoden i." });
+  for (let k = 1; k <= n; k++) {
+    snap({ line: "2", banner: `k = ${k}: lovlig mellomnode`, what: `Nå kan veier gå via node ${k}.`, k: k });
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) {
+      const a = D[i][j], b = D[i][k] + D[k][j];
+      const bedre = a > b;
+      if (bedre) { D[i][j] = b; P[i][j] = P[k][j]; }
+      out.push({ line: bedre ? ["5", "6", "7"] : "5", banner: `d_${i}${j} = ${fmtN(a)}, og d_${i}${k} + d_${k}${j} = ${fmtN(b)}`, cond: `d_${i}${j} > d_${i}${k} + d_${k}${j}? ${bedre ? "Ja" : "Nei"}`, what: bedre ? `Via ${k} får vi ${fmtN(b)}, og det er mindre enn ${fmtN(a)}. Vi oppdaterer d og π.` : `Det vi har, ${fmtN(a)}, er ikke dårligere enn veien via ${k}.`, why: bedre ? `π_${i}${j} blir π_${k}${j} = ${P[k][j] === null ? "NIL" : P[k][j]}, så vi har forgjengeren på veien fra ${k}.` : "", hi: { i, j, k }, changed: bedre ? [i, j] : null, D: copyM(D), Pi: copyM(P), k: k, state: {}, tags: {}, tree: [] });
+    }
+  }
+  out.push({ line: "8", banner: "return D, Π", what: "Nå har vi avstandene i D og forgjengerne i Π.", why: "Π brukes til å skrive ut stien (neste tema).", D: copyM(D), Pi: copyM(P), hi: null, changed: null, k: null, state: {}, tags: {}, tree: [] });
+  return out;
+}
+export const FWP_STEPS = fwPrimeSteps(4, FW_EDGES4);
+export const FWP_FIN = FWP_STEPS[FWP_STEPS.length - 1];
+
+export function SimFwPi() {
+  return (
+    <AlgoPlayer fit title="Floyd-Warshall': én matrise, og Π oppdateres sammen med D" steps={FWP_STEPS} codeLines={FWP_CODE}
+      legend={[[CL.cur, "(i, j): cella vi sjekker"], [CL.blu, "(i, k)"], [CL.piv, "(k, j)"], [CL.ok, "endret i dette steget"]]}
+      intro={"Vi trenger bare én matrise for D, fordi tallene vi leser i denne runden ikke endrer seg i runden. Π oppdateres på samme måte som D."}
+      varNotes={[["D", "avstandsmatrisen"], ["Π", "forgjengermatrisen"]]}
+      render={st => (
+        <div>
+          <MatView M={st.D} n={4} title="D" hi={st.hi} changed={st.changed} />
+          <MatView M={st.Pi} n={4} title="Π" hi={st.hi} changed={st.changed} fmt={x => (x === null ? "NIL" : String(x))} />
+          <GraphBoard nodes={FW_NODES4} edges={FW_EDGES4} directed cur={st.hi ? String(st.hi.k) : null} h={200} />
+        </div>
+      )} />
+  );
+}
+
+// ---- Utskrift av stien: PRINT-ALL-PAIRS-SHORTEST-PATH(Π, i, j) ----
+export const PRINT_CODE = [
+  { hdr: true, t: "PRINT-ALL-PAIRS-SHORTEST-PATH(Π, i, j)" },
+  { n: "1", ln: 1, t: "if i == j", m: "Stien fra i til seg selv er bare i." },
+  { n: "2", ln: 2, t: "  print i", m: "Vi er framme ved startnoden, så vi skriver den." },
+  { n: "3", ln: 3, t: "elseif π_ij == NIL", m: "Ingen vei fra i til j." },
+  { n: "4", ln: 4, t: "  print “no path from” i “to” j “exists”", m: "Det finnes ingen vei å skrive ut." },
+  { n: "5", ln: 5, t: "else PRINT-ALL-PAIRS-SHORTEST-PATH(Π, i, π_ij)", m: "Først skriver vi stien fra i til forgjengeren til j." },
+  { n: "6", ln: 6, t: "  print j", m: "Så skriver vi j til slutt." }
+];
+
+export function printSteps(P, D, i0, j0) {
+  const out = [];
+  const printed = [];
+  const tree = [];
+  const snap = o => out.push(Object.assign({ state: {}, tags: {}, tree: tree.slice(), printed: printed.slice(), cur: null, curEdge: null, cond: "", hi: null, changed: null, D: null, Pi: null }, o));
+  const chain = [];
+  let cur = j0;
+  snap({ line: "1", banner: `PRINT(Π, ${i0}, ${j0}): er ${i0} lik ${j0}?`, what: `Vi følger forgjengerne bakover fra ${j0} til ${i0}.`, why: "Stien skrives ut forfra, men vi finner den bakfra." });
+  let guard = 0;
+  while (cur !== i0 && guard++ < 20) {
+    const p = P[i0][cur];
+    if (p === null) { snap({ line: ["3", "4"], banner: `π_${i0}${cur} = NIL: ingen sti fra ${i0} til ${j0}`, what: "Det finnes ingen vei som kan skrives ut.", why: "" }); return out; }
+    chain.push(cur);
+    tree.push(p + "-" + cur);
+    snap({ line: "5", cur: cur, curEdge: p + "-" + cur, banner: `π_${i0}${cur} = ${p}, så vi kaller PRINT(Π, ${i0}, ${p})`, what: `Forgjengeren til ${cur} er ${p}. Vi skriver først stien fra ${i0} til ${p}.`, why: "Rekursjon: vi går tilbake til startnoden først." });
+    cur = p;
+  }
+  snap({ line: ["1", "2"], banner: `${i0} = ${i0}: print ${i0}`, what: `Vi er framme ved startnoden ${i0}.`, why: "Nå skriver vi stien framover." });
+  printed.push(String(i0));
+  for (let k = chain.length - 1; k >= 0; k--) {
+    printed.push(String(chain[k]));
+    snap({ line: "6", cur: chain[k], curEdge: null, banner: `print ${chain[k]}`, what: `Stien er nå ${printed.join(" → ")}.`, why: "Hver node skrives ut etter forgjengeren sin." });
+  }
+  return out;
+}
+
+// Stien fra 1 til 3 i FW-eksemplet (4 noder), fra Π etter alle k.
+export const PATH_STEPS = printSteps(FWP_FIN.Pi, FWP_FIN.D, 1, 3);
 export function SimFwPath() {
   return (
-    <AlgoPlayer fit title="Utskrift av korteste vei fra forgjengermatrisen π" steps={FW_PRINT_STEPS} codeLines={PRINT_CODE}
-      legend={[["var(--v-i)", "i: startnode"], ["var(--v-j)", "j: sluttnode"], ["#16a34a", "vei som er skrevet ut"]]}
-      intro="Vi har π for alle par. For å skrive ut stien fra 1 til 3 går vi bakover fra 3 og bruker forgjengeren til hver node."
-      start={<div className="small">Matrisen π er den ferdige forgjengermatrisen. Stien fra 1 til 3 er 1 → 2 → 3, med lengde 3 + 2 = 5.</div>}
-      varNotes={[["π_ij", "forgjengeren til j på korteste vei fra i. NIL betyr at det ikke finnes vei eller at i = j."]]}
+    <AlgoPlayer fit title="Skriv ut stien fra 1 til 3 med Π: følg forgjengerne bakover, og skriv ut forfra" steps={PATH_STEPS} codeLines={PRINT_CODE}
+      legend={[[CL.cur, "Noden vi ser på"], [CL.ok, "Stien vi har skrevet ut"]]}
+      intro={"Π gir forgjengeren til hver node på veien fra en startnode. Vi følger Π bakover til startnoden, og skriver ut stien forfra."}
+      varNotes={[["i, j", "start- og målnode"], ["π_ij", "forgjengeren til j på veien fra i"]]}
       render={st => (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
-          <FwGraph pos={FW_POS4} edges={FW_EDGES4} i={1} j={3} k={null} path={st.path} showW={false} />
-          <div>
-            <div className="small muted">Utskrift så langt</div>
-            <div style={{ fontSize: 20, fontWeight: 800, minHeight: 28 }}>{st.printed.length ? st.printed.join(" → ") : "–"}</div>
-          </div>
+        <div>
+          <GraphBoard nodes={FW_NODES4} edges={FW_EDGES4} directed tree={st.tree} cur={st.cur ? String(st.cur) : null} h={200} />
+          <div className="small" style={{ fontWeight: 700 }}>Utskrift: {st.printed && st.printed.length ? st.printed.join(" → ") : "–"}</div>
         </div>
       )} />
   );
 }
+
+// ---- Negative sykler: 1 → 2 → 1 har vekt 1 + (−3) = −2 ----
+export const FWN_STEPS = (() => {
+  const steps = fwPrimeSteps(3, FW_EDGES3);
+  const last = steps[steps.length - 1];
+  const out = steps.slice();
+  const neg = last.D[1][1] < 0;
+  out.push({ line: null, banner: neg ? `d_11 = ${last.D[1][1]} < 0: negativ sykel` : "Ingen negativ sykel", what: neg ? "Veien 1 → 2 → 1 har vekt 1 + (−3) = −2. Den er negativ, og avstandene i matrisen er ikke meningsfulle lenger." : "", why: "Pensum forutsetter at det ikke finnes negative sykler. Sjekken d_ii < 0 er en utvidelse utenfor pensumteksten.", D: last.D, Pi: last.Pi, hi: null, changed: null, k: null, state: {}, tags: {}, tree: [] });
+  return out;
+})();
+export function SimFwNeg() {
+  return (
+    <AlgoPlayer fit title="Negativ sykel: d_11 blir negativ" steps={FWN_STEPS} codeLines={FWP_CODE}
+      legend={[[CL.cur, "(i, j)"], [CL.blu, "(i, k)"], [CL.piv, "(k, j)"], [CL.ok, "endret"]]}
+      intro={"Kantene 1 → 2 har vekt 1, og kanten 2 → 1 har vekt −3. Sykelen 1 → 2 → 1 har negativ vekt, så korteste vei er ikke veldefinert."}
+      varNotes={[["d_11", "avstanden fra 1 til 1 skal være 0, men blir negativ"]]}
+      render={st => (
+        <div>
+          <MatView M={st.D} n={3} title="D" hi={st.hi} changed={st.changed} />
+          <GraphBoard nodes={FW_NODES3} edges={FW_EDGES3} directed h={200} />
+        </div>
+      )} />
+  );
+}
+
+// ---- TRANSITIVE-CLOSURE(G, n) og den reduserte TRANSITIVE-CLOSURE' ----
+export const TC_CODE = [
+  { hdr: true, t: "TRANSITIVE-CLOSURE(G, n)" },
+  { n: "1", ln: 1, t: "let T(0) = (t_ij(0)) be a new n × n matrix", m: "Den første matrisen." },
+  { n: "2", ln: 2, t: "for i = 1 to n", m: "Radene." },
+  { n: "3", ln: 3, t: "  for j = 1 to n", m: "Kolonnene." },
+  { n: "4", ln: 4, t: "    if i == j or (i, j) ∈ G.E", m: "Samme node, eller en kant fra i til j?" },
+  { n: "5", ln: 5, t: "      t_ij(0) = 1", m: "Ja: det finnes en vei." },
+  { n: "6", ln: 6, t: "    else t_ij(0) = 0", m: "Nei: ingen vei ennå." },
+  { n: "7", ln: 7, t: "for k = 1 to n", m: "Legg til mellomnode k." },
+  { n: "8", ln: 8, t: "  let T(k) = (t_ij(k)) be a new n × n matrix", m: "En ny matrise for denne k-en." },
+  { n: "9", ln: 9, t: "  for i = 1 to n", m: "Radene." },
+  { n: "10", ln: 10, t: "    for j = 1 to n", m: "Kolonnene." },
+  { n: "11", ln: 11, t: "      t_ij(k) = t_ij(k−1) ∨ (t_ik(k−1) ∧ t_kj(k−1))", m: "Det finnes en vei fra i til j, enten før eller via k." },
+  { n: "12", ln: 12, t: "return T(n)", m: "Når alle k er brukt, er T(n) den transitive lukningen." }
+];
+export const TCP_CODE = [
+  { hdr: true, t: "TRANSITIVE-CLOSURE'(G, n)" },
+  { n: "1", ln: 1, t: "initialize T", m: "T som i TRANSITIVE-CLOSURE(G, n), med én matrise." },
+  { n: "2", ln: 2, t: "for k = 1 to n", m: "Mellomnoden k." },
+  { n: "3", ln: 3, t: "  for i = 1 to n", m: "Radene." },
+  { n: "4", ln: 4, t: "    for j = 1 to n", m: "Kolonnene." },
+  { n: "5", ln: 5, t: "      t_ij = t_ij ∨ (t_ik ∧ t_kj)", m: "Det finnes en vei fra i til j via noder fra {1, …, k}?" },
+  { n: "6", ln: 6, t: "return T", m: "T er den transitive lukningen." }
+];
+
+export function tcSteps(n, edges) {
+  const out = [];
+  const T = []; for (let i = 0; i <= n; i++) T.push(Array(n + 1).fill(0));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) T[i][j] = i === j ? 1 : 0;
+  edges.forEach(([u, v]) => { T[Number(u)][Number(v)] = 1; });
+  const snap = o => out.push(Object.assign({ state: {}, tags: {}, tree: [], hi: null, changed: null, cond: "", k: null, D: copyM(T) }, o));
+  snap({ line: "1", banner: "T(0): 1 på diagonalen og der det finnes en kant, ellers 0", what: "Med ingen mellomnoder finnes det bare veier som er direkte kanter.", why: "Hver node er alltid nådd fra seg selv." });
+  for (let k = 1; k <= n; k++) {
+    snap({ line: "7", banner: `k = ${k}: lovlig mellomnode`, what: `Nå kan veier gå via node ${k}.`, k: k });
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) {
+      const a = T[i][j], b = T[i][k] && T[k][j] ? 1 : 0;
+      const nytt = a || b ? 1 : 0;
+      const endret = nytt !== a;
+      T[i][j] = nytt;
+      out.push({ line: ["9", "10", "11"], banner: `t_${i}${j} = ${a} ∨ (${T[i][k]} ∧ ${T[k][j]}) = ${nytt}`, what: endret ? `Vi fant en ny vei ${i} ⇝ ${j} via ${k}.` : (a ? `Det var allerede en vei fra ${i} til ${j}.` : `Ingen vei fra ${i} til ${j} via ${k}.`), cond: `t_${i}${k} ∧ t_${k}${j} = 1? ${b ? "Ja" : "Nei"}`, hi: { i, j, k }, changed: endret ? [i, j] : null, D: copyM(T), k: k });
+    }
+  }
+  out.push({ line: "12", banner: "return T: alle par der det finnes en vei", what: "Alle 1-ere er par (i, j) der det finnes en vei fra i til j.", why: "Dette er den transitive lukningen G* = (V, E*).", D: copyM(T), hi: null, changed: null, k: null, state: {}, tags: {}, tree: [] });
+  return out;
+}
+export const TC_STEPS = tcSteps(4, TC_EDGES);
 
 export function SimTransClosure() {
   return (
-    <AlgoPlayer fit title="Transitiv lukning: finnes det en vei?" steps={TC11_STEPS} codeLines={TC11_CODE}
-      legend={[["var(--v-i)", "i"], ["var(--v-j)", "j"], ["var(--v-k)", "k"], ["var(--amber-soft)", "cella vi regner ut"], ["var(--blue-soft)", "t_ik brukt"], ["var(--orange-soft)", "t_kj brukt"]]}
-      intro="Transitiv lukning er Floyd-Warshall der vi bare bryr oss om det finnes en vei. Vi bytter min med ∨ (eller), og + med ∧ (og)."
-      start={<div className="small">Samme fire noder som i Floyd-Warshall. Der det finnes en kant, står 1 i matrisen.</div>}
-      varNotes={[["t_ij", "1 hvis det finnes en vei fra i til j, 0 hvis ikke"], ["k", "den tillatte mellomnoden (fuchsia)"]]}
+    <AlgoPlayer fit title="Transitiv lukning: 1 hvis det finnes en vei fra i til j" steps={TC_STEPS} codeLines={TCP_CODE}
+      legend={[[CL.cur, "(i, j)"], [CL.blu, "(i, k)"], [CL.piv, "(k, j)"], [CL.ok, "ny vei i dette steget"]]}
+      intro={"En transitiv lukning svarer på ja eller nei: finnes det en vei fra i til j? Vi bruker den samme idéen som Floyd-Warshall, men med 1 og 0 i stedet for avstander."}
+      varNotes={[["t_ij", "1 hvis det finnes en vei fra i til j"], ["k", "lovlig mellomnode"]]}
       render={st => (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}>
-          <FwGraph pos={FW_POS4} edges={FW_EDGES4} i={st.i} j={st.j} k={st.k} showW={false} />
-          <div>
-            <div className="small muted">T(k), så langt</div>
-            <FwMat M={st.T} n={4} hi={st.hi} uik={st.uik} ukj={st.ukj} k={st.k} chg={st.chg} fmt={x => String(x)} />
-          </div>
+        <div>
+          <MatView M={st.D} n={4} title={st.k ? `T(${st.k})` : "T"} hi={st.hi} changed={st.changed} fmt={x => String(x)} />
+          <GraphBoard nodes={TC_NODES} edges={TC_EDGES} directed cur={st.hi ? String(st.hi.k) : null} h={200} />
         </div>
       )} />
   );
 }
-

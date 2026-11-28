@@ -10,7 +10,7 @@ import { SimAddr, SimCircuit, SimHamCycle, SimPerfect, SimSubsetSum, SimTreeMin,
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
 import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
-import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TC11_CODE } from "../forelesning-11/lec11-sim";
+import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } from "../forelesning-11/lec11-sim";
 import { EK_CODE, FF_A_CODE, SimBipMatch, SimEKA, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
 import { BU_CODE, KN_CODE_S, LCS_CODE_S, SimKnapsackBU, SimLCSLength, SimRodBottomUp } from "../forelesning-06/lec6-slide-sim";
 import { FK_CODE, SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
@@ -349,7 +349,7 @@ export const ALG_BANK = [
   { cat: "Korteste vei mellom alle par", items: [
     { n: "Floyd-Warshall", l: "11", d: "Korteste vei mellom alle par med dynamisk programmering over mellomnoder. Tallene d(k)ij er korteste vei fra i til j der bare nodene 1 til k kan være mellomnoder.", pseudo: () => FW_CODE, simRef: () => SimFloyd },
     { n: "PRINT-ALL-PAIRS-SHORTEST-PATH", l: "11", d: "Skriver ut korteste vei mellom to noder ved å følge forgjengermatrisen π bakover fra j til i.", pseudo: () => PRINT_CODE, simRef: () => SimFwPath },
-    { n: "Transitive-Closure", l: "11", d: "Finner om det finnes en vei mellom hvert par med noder: 1 eller 0 i matrisen, ikke lengden.", pseudo: () => TC11_CODE, simRef: () => SimTransClosure }
+    { n: "Transitive-Closure", l: "11", d: "Finner om det finnes en vei mellom hvert par med noder: 1 eller 0 i matrisen, ikke lengden.", pseudo: () => TCP_CODE, simRef: () => SimTransClosure }
   ] },
   { cat: "Maksimal flyt", items: [
     { n: "Ford-Fulkerson-Method og Ford-Fulkerson", l: "12", d: "Finner maksimal flyt ved å øke flyten langs forøkende stier i restnettet. Stiene kan velges fritt.", pseudo: () => FF_A_CODE, simRef: () => SimFFBad },
