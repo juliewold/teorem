@@ -132,8 +132,8 @@ export function SimBisect() {
 // k er lilla stiplet ramme rundt målplassen, og kopien har kildefargen under kopieringen.
 const MS_DW = 420;          // tegnebredde (px). Figuren skaleres ned hvis kolonnen er smalere.
 const MS_SP = 44;           // avstand mellom midtpunktene i samme array (px)
-const MS_ROW = 92;          // høyde per nivå (px)
-const MS_WS = 450;          // toppen av arbeidsområdet (px)
+const MS_ROW = 84;          // høyde per nivå (px)
+const MS_WS = 432;          // toppen av arbeidsområdet (px)
 const msRowTop = r => r * MS_ROW;
 const msSegCx = (d, b) => MS_DW * (b + 0.5) / Math.pow(2, d);
 const MS_STYLE = {
@@ -319,7 +319,7 @@ function MsFigure({ st }) {
     return () => ro.disconnect();
   }, []);
   const nodes = st.nodes || {}, edges = st.edges || [];
-  const H = MS_WS + 118;
+  const H = MS_WS + 100;
   const cellX = (node, idx) => node.cx + (idx - (node.len - 1) / 2) * MS_SP;
   const boxStyle = s => Object.assign({ position: "absolute", width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16 }, MS_STYLE[s] || MS_STYLE.b);
   const act = st.act ? nodes[st.act] : null;
@@ -457,6 +457,8 @@ export function SimMerge() {
       steps={MS_STEPS}
       codeLines={MS_CODE}
       pseudoMaxH="none"
+      explUnder
+      explH={112}
       varHelp={MS_VARHELP}
       varExtra={msVarExtra}
       renderFigure={st => <MsFigure st={st} />}
