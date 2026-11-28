@@ -3,7 +3,7 @@
 import * as React from "react";
 import { ExamSection, RuntimeDerivation, VB, Why, rt } from "../shared/felles-komponenter";
 import { StaticArr } from "../shared/felles-algoritmevisualisering";
-import { SimDyn, SimHash, SimList, SimQueue, SimStack } from "../shared/felles-simuleringer-clrs";
+import { DirectFig, SimDynV, SimHashV, SimListV, SimQueueV, SimStackV } from "./lec2a-sim";
 import { LECTURE1_THEMES } from "../forelesning-01/lec1-temaer";
 
 // ---------- Forelesning 2a: Datastrukturer (støttestoff) ----------
@@ -68,6 +68,7 @@ export function D1() {
       <h3>Matrise</h3>
       <MatrixLinear />
       <div className="rule"><b>Radvis lagring:</b> {rt("$M[i, j]$ ligger på plass $k(i - 1) + j$, der $k$ er antall kolonner.")}</div>
+      <div className="rule"><b>Kolonnevis lagring:</b> {rt("$M[i, j]$ ligger på plass $r(j - 1) + i$, der $r$ er antall rader.")}</div>
       <ExamSection ids={["e23d-1b"]} />
     </div>
   );
@@ -91,18 +92,13 @@ export function D2() {
     <div>
       <h3>Stakk: sist inn, først ut</h3>
       <div className="rule"><b>Stakk:</b> {rt("PUSH legger et element øverst, og POP tar ut det øverste. Vi holder styr på $S.top$, som er øverste indeks.")}</div>
-      <SimStack />
-      <PseudoBlock title="STACK-EMPTY(S)" lines={["if S.top == 0", "  return TRUE", "else return FALSE"]} />
-      <PseudoBlock title="PUSH(S, x)" lines={["if S.top == S.size", "  error \"overflow\"", "else S.top = S.top + 1", "  S[S.top] = x"]} />
-      <PseudoBlock title="POP(S)" lines={["if STACK-EMPTY(S)", "  error \"underflow\"", "else S.top = S.top − 1", "  return S[S.top + 1]"]} />
+      <SimStackV />
       <div className="rule"><b>Kostnad:</b> {rt("PUSH og POP gjør et fast antall sjekker og tilordninger, så de tar $\\Theta(1)$.")}</div>
       <div className="rule"><b>Eksempel:</b> {rt("en stakk med plass til 7 tall er full når $S.top = 7$. PUSH(9) gir ERROR: overflow, og ingenting legges inn.")}</div>
 
       <h3>Kø: først inn, først ut</h3>
       <div className="rule"><b>Ringbuffer:</b> {rt("køen ligger i en tabell. Når halen (tail) er på slutten av tabellen, hopper den tilbake til plass 1. Hodet (head) peker på første element.")}</div>
-      <SimQueue />
-      <PseudoBlock title="ENQUEUE(Q, x)" lines={["Q[Q.tail] = x", "if Q.tail == Q.size", "  Q.tail = 1", "else Q.tail = Q.tail + 1"]} />
-      <PseudoBlock title="DEQUEUE(Q)" lines={["x = Q[Q.head]", "if Q.head == Q.size", "  Q.head = 1", "else Q.head = Q.head + 1", "return x"]} />
+      <SimQueueV />
       <div className="rule"><b>Kostnad:</b> {rt("ENQUEUE og DEQUEUE gjør et fast antall steg, så de tar $\\Theta(1)$.")}</div>
       <ExamSection ids={["e22d-2", "e24a-1", "o2a-7", "o2a-9"]} />
     </div>
@@ -128,7 +124,7 @@ export function D4() {
 
       <h3>Node og peker</h3>
       <div className="rule"><b>Node:</b> en boks med en nøkkel og en peker til neste node. <b>NIL</b> betyr slutten av listen.</div>
-      <SimList />
+      <SimListV />
       <PseudoBlock title="LIST-INSERT(x, y)" lines={["x.next = y.next", "x.prev = y", "if y.next ≠ NIL", "  y.next.prev = x", "y.next = x"]} />
       <RuntimeDerivation title="LIST-SEARCH i en lenket liste" code={[["LS1", "x = L.head"], ["LS2", "while x ≠ NIL and x.key ≠ k"], ["LS3", "  x = x.next"], ["LS4", "return x"]]} cols={["Antall ganger (verste tilfelle)"]} rows={[{ line: "LS1", code: "x = L.head", counts: ["$1$"], why: "starter på første node" }, { line: "LS2", code: "while x ≠ NIL and x.key ≠ k", counts: ["$n + 1$"], why: "én test per node, pluss én test ved NIL" }, { line: "LS3", code: "x = x.next", counts: ["$n$"], why: "én gang per node" }, { line: "LS4", code: "return x", counts: ["$1$"], why: "én gang" }]} lineColors={{ "LS1": "blue", "LS2": "purple", "LS3": "teal", "LS4": "orange" }} sums={["[[blue:$1$]] + [[purple:$(n + 1)$]] + [[teal:$n$]] + [[orange:$1$]] = [[green:$2n + 3$]] steg"]} result="$\Theta(n)$. Vi må gå gjennom listen node for node." />
       <div className="warn"><b>Viktig:</b> {rt("å slette en node med en peker til den er $O(1)$ bare i en dobbeltlenket liste, fordi vi har $x.prev$.")}</div>
@@ -142,13 +138,14 @@ export function D5() {
   return (
     <div>
       <h3>Hashtabell</h3>
-      <SimHash />
+      <SimHashV />
       <div className="rule"><b>Hashfunksjon h(k):</b> {rt("regner ut hvilken bøtte nøkkelen $k$ skal i.")}</div>
       <div className="rule"><b>Kollisjon:</b> {rt("to nøkler havner i samme bøtte. De legges i en kjede.")}</div>
       <div className="rule"><b>Dårlig hashfunksjon:</b> {rt("$h(k) = 0$ legger alle nøkler i samme bøtte, så tabellen blir en vanlig lenket liste.")}</div>
 
       <h3>Direkte adressering</h3>
       <div className="rule"><b>Idé:</b> {rt("nøkkelen er indeksen. $T[k]$ inneholder elementet med nøkkel $k$, eller ingenting.")}</div>
+      <DirectFig />
       <PseudoBlock title="DIRECT-ADDRESS-SEARCH(T, k)" lines={["return T[k]"]} />
       <PseudoBlock title="DIRECT-ADDRESS-INSERT(T, x)" lines={["T[x.key] = x"]} />
       <PseudoBlock title="DIRECT-ADDRESS-DELETE(T, x)" lines={["T[x.key] = NIL"]} />
@@ -159,15 +156,12 @@ export function D5() {
 
       <h3>Kjeding (chaining)</h3>
       <div className="rule"><b>Kjeding:</b> {rt("hver bøtte er en lenket liste. Søk, innsetting og sletting skjer i kjeden til bøtta nøkkelen hører til.")}</div>
-      <PseudoBlock title="CHAINED-HASH-SEARCH(T, k)" lines={["return LIST-SEARCH(T[h(k)], k)"]} />
-      <PseudoBlock title="CHAINED-HASH-INSERT(T, x)" lines={["LIST-PREPEND(T[h(x.key)], x)"]} />
-      <PseudoBlock title="CHAINED-HASH-DELETE(T, x)" lines={["LIST-DELETE(T[h(x.key)], x)"]} />
       <div className="rule"><b>Gjennomsnitt:</b> {rt("med uniform hashing er forventet søketid $O(1 + \\alpha)$, der $\\alpha = n/m$ er hvor fulle bøttene er i snitt. I verste tilfelle er søket $\\Theta(n)$.")}</div>
       <div className="rule"><b>Forutsetning:</b> {rt("uniform hashing: hver nøkkel er like sannsynlig i hver bøtte, uavhengig av de andre. Uten den kan alle nøklene havne i samme bøtte.")}</div>
       <div className="rule"><b>Korrekthet:</b> {rt("nøkkelen $k$ ligger i bøtta $h(k)$ hvis den finnes. Søket går gjennom hele bøtta, så vi finner den.")}</div>
 
       <h3>Perfekt hashing</h3>
-      <div className="rule"><b>Perfekt hashing</b> {rt("gir ingen kollisjoner for et fast sett nøkler, med $O(1)$ søk i verste tilfelle. Det brukes når nøklene er statiske.")}</div>
+      <div className="rule"><b>Perfekt hashing:</b> {rt("hvis nøklene er et fast sett som er kjent på forhånd, kan vi velge en hashfunksjon uten kollisjoner. Da er søk $O(1)$ også i verste tilfelle.")}</div>
       <div className="rule"><b>Huskeregel:</b> ved innsetting og sletting må tabellen bygges på nytt.</div>
       <ExamSection ids={["e24a-5", "e24d-3", "e22d-4", "o2a-14", "o2a-16"]} />
     </div>
@@ -189,7 +183,7 @@ export function D7() {
 
       <h3>Tabelldobling</h3>
       <div className="rule"><b>Idé:</b> {rt("når tabellen er full, lager vi en ny tabell med dobbel størrelse, og kopierer alt over.")}</div>
-      <SimDyn />
+      <SimDynV />
 
       <h3>Regning: 9 innsettinger</h3>
       <table className="tab">
@@ -207,6 +201,7 @@ export function D7() {
       <div className="math">{rt("$1 + 2 + 3 + 1 + 5 + 1 + 1 + 1 + 9 = 24$")}</div>
       <div className="math">{rt("$\\frac{24}{9} \\approx 2{,}7$ per innsetting")}</div>
       <div className="rule"><b>Resultat:</b> {rt("gjennomsnittet per innsetting er konstant, så innsetting er $O(1)$ amortisert.")}</div>
+      <div className="rule"><b>Generelt:</b> {rt("ved de $n$ innsettingene kopieres høyst $1 + 2 + 4 + \\cdots + n/2 = n - 1$ elementer. Innsettingene koster $n$, så totalt er kostnaden under $2n$, og snittet er under $2$ per innsetting.")}</div>
       <div className="rule"><b>Forutsetning:</b> {rt("vi setter bare inn elementer. Analysen gjelder en følge av $n$ innsettinger, ikke hver enkelt innsetting.")}</div>
       <div className="rule"><b>Amortisert eller gjennomsnitt?</b> {rt("Amortisert er snitt over operasjonene i en følge, uten sannsynlighet. Gjennomsnitt (average-case) er snitt over tilfeldige input. Ikke forveksle dem.")}</div>
       <PseudoBlock title="MULTIPOP(S, k)" lines={["while not STACK-EMPTY(S) and k > 0", "  POP(S)", "  k = k − 1"]} />
@@ -241,6 +236,7 @@ export function D8() {
           <tr><td><b className="c-teal">Kø</b></td><td>Først inn, først ut (FIFO), i en sirkulær tabell</td></tr>
           <tr><td><b className="c-orange">Lenket liste</b></td><td>Noder som peker på neste (og forrige)</td></tr>
           <tr><td><b className="c-pink">Hashtabell</b></td><td>Hashfunksjon velger bøtte. Kollisjoner legges i kjeder.</td></tr>
+          <tr><td><b className="c-pink">Perfekt hashing</b></td><td>Ingen kollisjoner for et fast sett nøkler, så søk er O(1) også i verste tilfelle.</td></tr>
           <tr><td><b className="c-green">Dynamisk tabell</b></td><td>Dobler størrelsen når den er full</td></tr>
         </tbody>
       </table>
@@ -293,7 +289,7 @@ export const LECTURES_BLOCK_26 = {
   "1": { no: "1", title: "Algoritmer og kompleksitet", themes: LECTURE1_THEMES },
   "2a": {
     no: "2a", title: "Datastrukturer (støttestoff)", themes: [
-      { id: 1, title: "Tabeller og matriser", C: function T2a1() { return (<div><div className="rule"><div><b>Støttestoff, ikke direkte eksamenspensum.</b></div><div><b>Må forstå:</b> {rt("tabeller, matriser, stakk, kø, lenkede lister og hashtabeller (B1–B3), og ideen bak tabelldobling (B5).")}</div><div><b>Trenger ikke til eksamen:</b> {rt("detaljene i implementasjonene, og perfekt hashing (B4) utover at det finnes.")}</div></div><D1 /></div>); } },
+      { id: 1, title: "Tabeller og matriser", C: function T2a1() { return (<div><div className="rule"><div><b>Støttestoff, ikke direkte eksamenspensum.</b> {rt("Læringsmål B1–B5 i pensumheftet 2026.")}</div><div><b>Må forstå:</b> {rt("tabeller, matriser, stakk og kø (B1), lenkede lister (B2), hashtabeller (B3), perfekt hashing for statiske datasett (B4) og tabelldobling (B5).")}</div></div><D1 /></div>); } },
       { id: 2, title: "Stakk og kø", C: D2 },
       { id: 3, title: "Lenkede lister", C: D4 },
       { id: 4, title: "Hashtabeller", C: D5 },

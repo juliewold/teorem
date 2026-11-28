@@ -2,7 +2,8 @@
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { LVL } from "./levels";
 import * as React from "react";
-import { BS_CODE, DY_CODE, HA_CODE, LI_CODE, MS_CODE, QS_CODE, QU_CODE, RQ_CODE, ST_CODE, SimBare, SimBisect, SimDyn, SimHash, SimList, SimMerge, SimQueue, SimStack } from "../shared/felles-simuleringer-clrs";
+import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE, SimBare, SimBisect, SimMerge } from "../shared/felles-simuleringer-clrs";
+import { DY_CODE_V, HA_CODE_V, LI_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
 import { IN_CODE, SimInsertion } from "../forelesning-01/lec1-insertion-sim";
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
@@ -269,24 +270,24 @@ export const ALG_BANK = [
       runtime: "$\\Theta(1)$ for hver operasjon.",
       correctness: "Hver nøkkel har sin egen plass, så det er ingen kollisjoner. Oppslaget er riktig fordi $T[k]$ bare inneholder elementet med nøkkel $k$.",
       props: ["Krever at nøklene er små heltall", "Stor tabell hvis nøkkelområdet er stort", "Pensum: CLRS 11.1"] },
-    { n: "Stakk: PUSH og POP", l: "2a", d: "Legger inn og tar ut elementer øverst i en stakk (LIFO).", sim: SimStack, pseudo: ST_CODE,
+    { n: "Stakk: PUSH og POP", l: "2a", d: "Legger inn og tar ut elementer øverst i en stakk (LIFO).", sim: SimStackV, pseudo: ST_CODE_V,
       runtime: "PUSH, POP og STACK-EMPTY tar O(1).",
       correctness: "Hver operasjon endrer bare toppen. Derfor er stakken alltid et sett av elementer i innsettingsrekkefølge, og POP gir det sist innsatte.",
       props: ["LIFO: sist inn, først ut", "Brukes til angre og til rekursjon"] },
-    { n: "Kø: ENQUEUE og DEQUEUE", l: "2a", d: "Legger inn bakerst og tar ut først (FIFO), i en sirkulær tabell.", sim: SimQueue, pseudo: QU_CODE,
+    { n: "Kø: ENQUEUE og DEQUEUE", l: "2a", d: "Legger inn bakerst og tar ut først (FIFO), i en sirkulær tabell.", sim: SimQueueV, pseudo: QU_CODE_V,
       runtime: "ENQUEUE og DEQUEUE tar O(1).",
       correctness: "Head peker alltid på det eldste elementet og tail på neste ledige plass. Når de når slutten, hopper de til plass 1, så ingen plass blir brukt to ganger.",
       props: ["FIFO: først inn, først ut", "Sirkulær tabell med head og tail"] },
-    { n: "Lenket liste: LIST-PREPEND, LIST-SEARCH og LIST-DELETE", l: "2a", d: "Lenket liste der hver node har en nøkkel og peker til neste.", sim: SimList, pseudo: LI_CODE,
+    { n: "Lenket liste: LIST-PREPEND, LIST-SEARCH og LIST-DELETE", l: "2a", d: "Lenket liste der hver node har en nøkkel og peker til neste.", sim: SimListV, pseudo: LI_CODE_V,
       runtime: "LIST-PREPEND O(1). LIST-SEARCH O(n). LIST-DELETE O(1) i dobbel-lenket liste, O(n) i enkel-lenket liste.",
       correctness: "LIST-PREPEND setter x først og peker på gammel head. LIST-SEARCH følger pekerne til nøkkelen finnes eller listen er slutt. LIST-DELETE oppdaterer pekerne rundt x.",
       props: ["Innsetting først og sletting med peker er raskt", "Søk må gå gjennom listen"] },
-    { n: "Hashtabell med kjeding: CHAINED-HASH-INSERT", l: "2a", d: "Hashfunksjon velger bøtte, og kollisjoner legges i en kjede i bøtta.", sim: SimHash, pseudo: HA_CODE,
+    { n: "Hashtabell med kjeding: CHAINED-HASH-INSERT", l: "2a", d: "Hashfunksjon velger bøtte, og kollisjoner legges i en kjede i bøtta.", sim: SimHashV, pseudo: HA_CODE_V,
       runtime: "Verste tilfelle Θ(n), når alle nøkler havner i samme bøtte. Forventet O(1 + α) med α = n/m under antakelsen om uniform hashing.",
       correctness: "Hver nøkkel ligger i bøtta h(k). Søk må bare gå gjennom kjeden i den bøtta. Derfor finner vi nøkkelen hvis den er satt inn.",
       props: ["Kollisjon: to nøkler med samme hashverdi", "Hashfunksjonen må være deterministisk"] },
     { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1). Pensum har ingen pseudokode for den, så forklaringen står i forelesningen." },
-    { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDyn, pseudo: DY_CODE,
+    { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDynV, pseudo: DY_CODE_V,
       runtime: "Enkel innsetting O(1). Innsetting som dobler tabellen koster O(n). Amortisert O(1) per innsetting.",
       correctness: "Etter hver innsetting inneholder tabellen de innsatte elementene, og størrelsen er alltid minst antall elementer. Kopieringene er telt med i kostnaden.",
       props: ["Amortisert analyse: gjennomsnittet over en serie er lavt", "Verste tilfelle er for pessimistisk"] },
