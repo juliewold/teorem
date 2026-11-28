@@ -21,8 +21,8 @@ const KIND_NAME = { tree: "trekant", back: "bakoverkant", fwd: "forover-kant", c
 const COMP_COL = ["#2563eb", "#16a34a", "#db2777", "#ea580c", "#0d9488", "#7c3aed", "#ca8a04", "#64748b"];
 
 // ---------- Tegning ----------
-export function Graph({ nodes, edges, W, H, directed }) {
-  const R = 20;
+export function Graph({ nodes, edges, W, H, directed, radius }) {
+  const R = radius || 20;
   const P = {};
   nodes.forEach(n => { P[n.id] = n; });
   const rev = new Set(edges.map(e => e.u + ">" + e.v));
@@ -53,8 +53,8 @@ export function Graph({ nodes, edges, W, H, directed }) {
           {n.tag && <text x={n.x} y={n.y - R - 8} textAnchor="middle" fontSize="13" fontWeight="800" fill="#0f9488">{n.tag}</text>}
           {n.ring && <circle cx={n.x} cy={n.y} r={R + 6} fill="none" stroke={CL.ptr} strokeWidth={3} strokeDasharray="5 3" />}
           <circle cx={n.x} cy={n.y} r={R} fill={n.fill || "#ffffff"} stroke={n.stroke || "#94a3b8"} strokeWidth={2.5} />
-          <text x={n.x} y={n.y + 6} textAnchor="middle" fontSize="16" fontWeight="800" fill="#0f172a">{n.label}</text>
-          {n.sub && <text x={n.x} y={n.y + R + 15} textAnchor="middle" fontSize="12" fontWeight="700" fill="#334155">{n.sub}</text>}
+          <text x={n.x} y={n.y + 5} textAnchor="middle" fontSize={String(n.label).length > 4 ? 11 : 16} fontWeight="800" fill="#0f172a">{n.label}</text>
+          {n.sub && <text x={n.x} y={n.y + R + 15} textAnchor="middle" fontSize="12" fontWeight="700" fill="#334155" stroke="#ffffff" strokeWidth="5" paintOrder="stroke">{n.sub}</text>}
         </g>
       ))}
     </svg>
@@ -203,7 +203,7 @@ export function SimBFS() {
 // ---------- DFS (CLRS-grafen, rettet). Brukes også av topologisk sortering og SCC ----------
 export const DFS_V = ["u", "v", "w", "x", "y", "z"];
 export const DFS_ADJ = { u: ["v", "x"], v: ["y"], w: ["y", "z"], x: ["v"], y: ["x"], z: ["z"] };
-export const DFS_POS = { u: [60, 60], v: [200, 60], x: [60, 180], y: [200, 180], w: [340, 180], z: [340, 300] };
+export const DFS_POS = { u: [60, 50], v: [200, 50], x: [60, 125], y: [200, 125], w: [340, 125], z: [340, 195] };
 export const DFS_EDGES = [["u", "v"], ["u", "x"], ["v", "y"], ["w", "y"], ["w", "z"], ["x", "v"], ["y", "x"], ["z", "z"]];
 
 export const DFS_CODE = [
@@ -254,7 +254,7 @@ export function dfsRun(ctx, V, adj, outerLines, outerTop) {
     for (const v of adj[u]) {
       ctx.hi = [u, v]; ctx.v = v; ctx.cnt++;
       if (ctx.color[v] === "white") {
-        snap({ line: ["V4", "V5"], banner: `v = ${v}: ${v} er hvit? Ja`, cond: `${v} er hvit? Ja`, nxt: [{ n: "V6", c: "ja", tag: "sant → trekant" }], what: `${v} er ikke oppdaget ennå. Vi går videre dit.` });
+        snap({ line: ["V4", "V5"], banner: `Nabo ${v}: ${v} er hvit? Ja`, cond: `${v} er hvit? Ja`, nxt: [{ n: "V6", c: "ja", tag: "sant → trekant" }], what: `${v} er ikke oppdaget ennå. Vi går videre dit.` });
         ctx.pi[v] = u; ctx.kinds[u + ">" + v] = "tree";
         snap({ line: ["V6", "V7"], banner: `${v}.π = ${u}, DFS-Visit(${v})`, what: `${u} er forgjengeren til ${v} i DFS-skogen. Vi kaller DFS-Visit på ${v} før vi fortsetter med naboene til ${u}.`, why: "Rekursjon: kallet på v er ferdig før vi går tilbake til u." });
         visit(v);
@@ -262,7 +262,7 @@ export function dfsRun(ctx, V, adj, outerLines, outerTop) {
       } else {
         const kind = ctx.color[v] === "gray" ? "back" : ctx.d[v] > ctx.d[u] ? "fwd" : "cross";
         ctx.kinds[u + ">" + v] = kind;
-        snap({ line: ["V4", "V5"], banner: `v = ${v}: ${v} er ${ctx.color[v] === "gray" ? "grå" : "svart"}, altså ${KIND_NAME[kind]}`, nxt: [{ n: "V4", c: "nei", tag: "usant → neste nabo" }], what: KIND_TEXT[kind](u, v) });
+        snap({ line: ["V4", "V5"], banner: `Nabo ${v}: ${v} er ${ctx.color[v] === "gray" ? "grå" : "svart"}, altså ${KIND_NAME[kind]}`, nxt: [{ n: "V4", c: "nei", tag: "usant → neste nabo" }], what: KIND_TEXT[kind](u, v) });
       }
     }
     ctx.hi = null; ctx.v = null;
@@ -301,7 +301,7 @@ export const DFS_STEPS = (() => {
   return out;
 })();
 
-export function DfsView({ view, V, pos, edges, directed }) {
+export function DfsView({ view, V, pos, edges, directed, radius, table = true, H = 260 }) {
   const nodes = V.map(v => {
     const col = view.color[v];
     const compKey = view.comp && view.comp[v] !== undefined && view.gt ? view.comp[v] : undefined;
@@ -311,7 +311,7 @@ export function DfsView({ view, V, pos, edges, directed }) {
       fill: cc ? cc + "22" : col === "gray" ? "#fef3c7" : col === "black" ? "#dcfce7" : "#ffffff",
       stroke: cc || (col === "gray" ? CL.cur : col === "black" ? CL.ok : "#94a3b8"),
       ring: view.cur === v,
-      sub: view.d[v] !== undefined ? `${view.d[v]}/${view.f[v] !== undefined ? view.f[v] : ""}` : ""
+      sub: view.d[v] !== undefined ? (view.f[v] !== undefined ? `${view.d[v]}/${view.f[v]}` : `${view.d[v]}`) : ""
     };
   });
   const es = edges.map(([a, b]) => {
@@ -322,9 +322,9 @@ export function DfsView({ view, V, pos, edges, directed }) {
   });
   return (
     <div>
-      <Graph nodes={nodes} edges={es} W={380} H={340} directed={directed} />
+      <Graph nodes={nodes} edges={es} W={380} H={H} directed={directed} radius={radius} />
       <Chips title="Kallstakk (DFS-Visit-kall som er i gang)" items={view.stack} empty="tomt: ingen kall i gang" />
-      <NodeTable ids={V} rows={[["d", v => (view.d[v] !== undefined ? view.d[v] : "–")], ["f", v => (view.f[v] !== undefined ? view.f[v] : "–")], ["π", v => (view.pi[v] !== undefined ? view.pi[v] : "–")]]} />
+      {table && <NodeTable ids={V} rows={[["d", v => (view.d[v] !== undefined ? view.d[v] : "–")], ["f", v => (view.f[v] !== undefined ? view.f[v] : "–")], ["π", v => (view.pi[v] !== undefined ? view.pi[v] : "–")]]} compact />}
     </div>
   );
 }
@@ -335,14 +335,15 @@ export function SimDFS() {
       legend={[...NODE_LEG.slice(0, 3), ...EDGE_LEG]}
       intro={"DFS går så dypt den kan langs en vei, og går tilbake når alle naboene er ferdige. Hver node får starttid d og sluttid f. Kallstakken viser hvilke DFS-Visit-kall som er i gang."}
       varNotesCols varNotes={[["[[t8:time]]", "klokken: øker ved hver start og slutt"], ["[[u8:u]]", "noden vi behandler"], ["[[v8:v]]", "nabo vi sjekker"], ["[[d8:d]], [[f8:f]]", "start- og sluttid"], ["[[pi8:π]]", "forgjenger i DFS-skogen"]]}
-      render={st => <DfsView view={st.view} V={DFS_V} pos={DFS_POS} edges={DFS_EDGES} directed />} />
+      render={st => <DfsView view={st.view} V={DFS_V} pos={DFS_POS} edges={DFS_EDGES} directed H={232} />} />
   );
 }
 
 // ---------- Topologisk sortering (lysark 130: skjorte, slips, jakke, belte, klokke, truse, bukse, sko, sokker) ----------
 export const TOPO_V = ["skjorte", "slips", "jakke", "belte", "klokke", "truse", "bukse", "sko", "sokker"];
 export const TOPO_ADJ = { skjorte: ["slips", "belte"], slips: ["jakke"], jakke: [], belte: ["jakke"], klokke: [], truse: ["bukse", "sko"], bukse: ["sko", "belte"], sko: [], sokker: ["sko"] };
-export const TOPO_POS = { skjorte: [40, 40], slips: [150, 40], jakke: [260, 40], belte: [150, 130], klokke: [260, 130], truse: [40, 220], bukse: [150, 220], sko: [150, 310], sokker: [40, 310] };
+// Plasseringen er valgt slik at ingen kant går gjennom tidsstemplene under nodene.
+export const TOPO_POS = { skjorte: [50, 40], slips: [160, 40], jakke: [270, 40], belte: [160, 100], klokke: [270, 100], truse: [50, 160], bukse: [270, 160], sokker: [50, 220], sko: [160, 220] };
 export const TOPO_EDGES = [["skjorte", "slips"], ["skjorte", "belte"], ["slips", "jakke"], ["belte", "jakke"], ["truse", "bukse"], ["truse", "sko"], ["bukse", "sko"], ["bukse", "belte"], ["sokker", "sko"]];
 export const TOPO_CODE = [
   { hdr: true, t: "Topological-Sort(G)" },
@@ -364,7 +365,7 @@ export const TOPO_STEPS = (() => {
 export function TopoView({ view }) {
   return (
     <div>
-      <DfsView view={view} V={TOPO_V} pos={TOPO_POS} edges={TOPO_EDGES} directed />
+      <DfsView view={view} V={TOPO_V} pos={TOPO_POS} edges={TOPO_EDGES} directed radius={22} table={false} />
       <Chips title="Listen (fremst er sist ferdig)" items={view.list} empty="tom ennå" />
     </div>
   );
@@ -383,7 +384,8 @@ export function SimTopo() {
 // ---------- Sterke komponenter (lysark 161: 8 noder) ----------
 export const SCC_V = ["1", "2", "3", "4", "5", "6", "7", "8"];
 export const SCC_ADJ = { "1": ["2"], "2": ["3", "5", "6"], "3": ["4", "7"], "4": ["3", "8"], "5": ["1", "6"], "6": ["7"], "7": ["6", "8"], "8": [] };
-export const SCC_POS = { "1": [40, 40], "5": [170, 40], "2": [40, 130], "6": [170, 130], "3": [40, 220], "7": [170, 220], "4": [40, 310], "8": [170, 310] };
+// Rader med 70 px avstand, så d/f-tallene under hver node ikke overlapper noden under.
+export const SCC_POS = { "1": [50, 40], "5": [210, 40], "2": [50, 110], "6": [210, 110], "3": [50, 180], "7": [210, 180], "4": [50, 250], "8": [210, 250] };
 export const SCC_EDGES = [["1", "2"], ["2", "3"], ["2", "5"], ["2", "6"], ["3", "4"], ["3", "7"], ["4", "3"], ["4", "8"], ["5", "1"], ["5", "6"], ["6", "7"], ["7", "6"], ["7", "8"]];
 export const SCC_ADJ_T = (() => {
   const t = {}; SCC_V.forEach(v => { t[v] = []; });
@@ -416,7 +418,7 @@ export const SCC_STEPS = (() => {
 })();
 
 export function SccView({ view }) {
-  return <DfsView view={view} V={SCC_V} pos={SCC_POS} edges={view.gt ? SCC_EDGES.map(([a, b]) => [b, a]) : SCC_EDGES} directed />;
+  return <DfsView view={view} V={SCC_V} pos={SCC_POS} edges={view.gt ? SCC_EDGES.map(([a, b]) => [b, a]) : SCC_EDGES} directed table={false} H={290} />;
 }
 
 export function SimSCC() {
