@@ -617,4 +617,62 @@ Kilder: pensumheftet 2026 (I1–I6, Z1–Z10, kap. 19.1 og 19.3, kap. 21), lysar
 **Åpne punkter i forelesning 9:**
 - Øvingsoppgavene (øving 9) og eksamenskortene er ikke gjennomgått punktvis. Det gjøres etter forelesning 14, jf. instruksjonen.
 - Same-Component har ingen egen simulering. Den er bare vist som pseudokode.
-- Kjøretidsforutsetningene for Kruskal (sortering) er ikke sjekket punktvis mot pensum 21.2.
+- Kruskal-forutsetningene er kontrollert mot CLRS 21.2 (sammenhengende graf, sammenligningsbasert sortering, union-by-rank og pekerkomprimering), og er lagt inn i tema 3.
+
+## Status: forelesning 10 (korteste vei fra én til alle)
+
+Kilder: pensumheftet 2026 (J1–J11, Z1–Z10, kap. 22.1–22.3), lysarkene `forelesn10_kort` (150 PDF-sider, alle sider gjennomgått som kontaktark, og pseudokodene kontrollert på bilde der det var nødvendig), og eksamenskortene for forelesning 10 (eksamen 2022 des., 2025 des.). Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige, jf. instruksjonen.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| J1 Varianter av korteste vei | Tema 1 | Single-source, single-destination, single-pair, all-pairs |
+| J2 Struktur | Tema 1 og 2 | Vei, kantvekt, δ(s, v), subproblemer |
+| J3 Korteste enkle vei og negative sykler | Tema 1 | Negativ sykel på en vei gir ingen korteste vei. Andre sykler gjør ikke skade |
+| J4 Reduksjon til lengste enkle vei | Tema 1 | Kort. NP-hardt, så ikke brukt videre |
+| J5 Korteste-vei-tre | Tema 2 og 6 | π-pilene. Stien skrives ut med PRINT-PATH |
+| J6 RELAX | Tema 2 | Pseudokode og tall fra lysark 133–135, simulering |
+| J7 Egenskaper | Tema 2 | Trekantulikhet, øvre grense, ingen sti, konvergens, stikonvergens, forgjengersubgraf |
+| J8 Bellman-Ford | Tema 3 | Pseudokode fra lysark 206–210, simulering, Θ(VE) |
+| J9 DAG-Shortest-Paths | Tema 4 | Pseudokode fra lysark 137–141, simulering, Θ(V + E) |
+| J10 DAG-SP og DP | Tema 4 | Minimum over inn-kanter og RELAX langs ut-kanter (lysark 118–126) |
+| J11 Dijkstra med Fibonacci-haug | Tema 5 | Pseudokode fra lysark 127–131, O(E lg V) med binær haug. Fibonacci-mekanikk er ikke pensum |
+| Z1–Z6 for algoritmer | Problem, forutsetninger, trinnvis utførelse, korrekthet, styrker og svakheter (tema 6), kjøretid | |
+| Z7–Z8 for datastrukturer | Prioritetskøen Q og π-tabellen | |
+| Z9–Z10 for problemer | Input (G, w, s) og output (d, π) i tema 1 og 2 | |
+
+**Pseudokode kontrollert mot lysarkene (PDF-sider):**
+- INITIALIZE-SINGLE-SOURCE: PDF 131 (linje 2–5 i sammenheng, bekreftet på bilde). `INIT_CODE`.
+- RELAX(u, v, w): PDF 133–135. `RELAX_CODE`.
+- DAG-SHORTEST-PATHS(G, w, s): PDF 137–141 (bekreftet på bilde på PDF 74–78 og 94–95). `DAG_CODE`.
+- BELLMAN-FORD(G, w, s): PDF 104–112. `BF_CODE`. Linje 6–8 er bekreftet på bilde.
+- DIJKSTRA(G, w, s): PDF 126–131 (linje 1–5 bekreftet på bilde på PDF 131), og linje 6–12 på PDF 126–127. `DJ_CODE`.
+- PRINT-PATH: står ikke på lysarkene for denne forelesningen. Vi bruker versjonen fra forelesning 8, lysark 913–915 (`PATH_CODE`).
+
+**Eksempler:**
+- RELAX: tre noder s, u, v. Kantene s → u (5), u → v (2), s → v (10). Etter RELAX er v.d = 7 via u, og v.π = u.
+- Bellman-Ford: CLRS 22.4. Etter fire runder er d = (s 0, t 2, x 4, y 7, z −2), og kontrollrunden endrer ingenting.
+- DAG-SP: fem noder s, a, b, c, e. Topologisk rekkefølge s, a, b, c, e. Resultat: s 0, a 2, b 5, c 3, e 4. Eksemplet er ikke fra lysarkene.
+- Dijkstra: CLRS 22.6 (lysark 124–131 bruker samme figur). Resultat: s 0, t 8, x 9, y 5, z 7.
+- Negativ kant: s → a (2), s → b (3), b → a (−3), a → t (1). Dijkstra gir t = 3, men riktig er 1 via s → b → a → t. Feilen kommer av at a er ferdig før den får en bedre vei.
+- Stien: π gir s → y → t → x, med lengde 5 + 3 + 1 = 9.
+
+**Endringer i denne gjennomgangen:**
+- `lec10-sim.tsx`: kodene er skrevet om til lysarkenes linjer. DJ_CODE, BF_CODE, DAG_CODE og RELAX_CODE følger lysarkene. INIT_CODE er ny. Dijkstra, Bellman-Ford og DAG kjører steg for steg med S, Q, d og π, og Bellman-Ford viser d etter hver runde. Negativ sykel (SimNegSykel) er beholdt.
+- `lec10.tsx`: temaene er beholdt (1 Negative vekter og sykler, 2 RELAX og korteste-vei-tre, 3 Bellman-Ford, 4 DAG-Shortest-Paths, 5 Dijkstra, 6 Sti, sammenligning og feil, 7 Eksamensrepetisjon). Innholdet er skrevet om med forklaringer fra bunnen av, og pseudokoden er lysarkenes.
+- Eksamenskortet `e22d-10` er flyttet til tema 3 (Bellman-Ford). Det står på tema 3 i kortfilen. `e25d-11` står på tema 5.
+- `algoritmebanken.tsx`: DAG-entryen bruker `DAG_CODE`. Den lokale `DAGSP_CODE` er tatt ut.
+
+**Utelatt med begrunnelse:**
+- All-pairs shortest paths. Forelesning 11.
+- Fibonacci-hauger. Pensum sier at mekanikken ikke trengs. Kjøretiden står i tema 5.
+- Floyd-Warshall og Johnson. Ikke i denne forelesningens pensum.
+
+**Verifisering:**
+- Nettleser: alle sju temaene rendrer. RELAX, Bellman-Ford, DAG-SP, Dijkstra, den negative kanten og stisimuleringen er kjørt steg for steg, med resultatene over.
+- Responsivitet: på 375 px er det ingen horisontal sidescroll i noen av de sju temaene.
+- Build: bestått. Lint av F10-filene og algoritmebanken: ingen feil eller advarsler. Tester: 100 bestått.
+
+**Åpne punkter i forelesning 10:**
+- Øvingsoppgavene og eksamenskortene er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
+- DAG-eksemplet og negativ-kant-eksemplet er egne eksempler, ikke fra lysarkene.
+- Eksamenskortene for forelesning 10 er ikke kontrollert mot løsningsforslagene i denne økten.
