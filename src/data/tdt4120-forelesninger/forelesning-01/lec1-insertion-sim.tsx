@@ -106,7 +106,9 @@ export const IN_ROWS = DATA.rows;
 //   Gruppe: grønn ramme rundt den sorterte delen A[1 : s] på den aktive raden.
 //   Flytting: pil over den raden der flyttingen skjer.
 // Tidligere rader står stille, slik at utviklingen kan følges nedover.
-const CELL_H = 86;
+const CW = 64;      // bredde per kolonne (px). Gir kompakt figur som likevel er lett å lese.
+const ARROW = 22;   // plass over en rad som har en flytting
+const CELL_H = 72;  // høyde per rad, uten pilsonen
 
 // Markup i forklaringene (gul boks, bildetekster, variabelpanel).
 // Variabler, indekser og deres verdier er farget tekst uten boks.
@@ -144,64 +146,59 @@ function InsVars({ st }) {
 export function InsFigur({ st, rows }) {
   const n = IN_A.length;
   const cols = n + 1;
-  const colPct = 100 / cols;
-  // Den nyeste raden (den aktive) ligger nederst. Figuren ruller dit, så det nye vises der det skjer.
-  const scroller = React.useRef(null);
-  React.useEffect(() => {
-    const box = scroller.current;
-    if (box) box.scrollTop = box.scrollHeight;
-  }, [st.row]);
-  const grid = { position: "relative", display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, height: CELL_H };
-  // Kvadratiske elementbokser, alle 44 × 44 px og sentrert i kolonnen. Stiplet ytre ramme for plass, 52 × 52 px.
-  const frame = col => ({ position: "absolute", left: "50%", marginLeft: -26, top: 12, width: 52, height: 52, boxSizing: "border-box", border: `2px dashed ${col}`, borderRadius: 12 });
-  const box = (fg, bg, dashed) => ({ position: "absolute", left: "50%", marginLeft: -22, top: 16, width: 44, height: 44, boxSizing: "border-box", borderRadius: 8, border: dashed ? "2px dashed var(--muted)" : `2px solid ${fg}`, background: dashed ? "transparent" : bg, color: fg, fontWeight: 800, fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center" });
-  const tag = col => ({ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", fontSize: 14, fontWeight: 900, color: col });
+  const W = cols * CW;
+  const grid = { position: "relative", display: "grid", gridTemplateColumns: `repeat(${cols}, ${CW}px)`, height: CELL_H };
+  // Stiplet ytre ramme rundt plassen (48 × 48 px), og kvadratisk elementboks (40 × 40 px) inni.
+  const frame = col => ({ position: "absolute", left: "50%", marginLeft: -24, top: 4, width: 48, height: 48, boxSizing: "border-box", border: `2px dashed ${col}`, borderRadius: 10 });
+  const box = (fg, bg, dashed) => ({ position: "absolute", left: "50%", marginLeft: -20, top: 8, width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, border: dashed ? "2px dashed var(--muted)" : `2px solid ${fg}`, background: dashed ? "transparent" : bg, color: fg, fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" });
+  const tag = col => ({ position: "absolute", left: 0, right: 0, top: 58, textAlign: "center", fontSize: 13, fontWeight: 900, color: col });
+  // Hele figuren har fast høyde fra første steg. Rader etter det aktive steget er skjult, men tar plass.
+  // Dermed hopper ikke innholdet under figuren mellom stegene.
   return (
-    <div ref={scroller} aria-label="Utvikling av arrayet nedover" style={{ maxHeight: 460, overflowY: "auto", padding: "4px 0 6px", boxSizing: "border-box" }}>
-      <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>
+    <div aria-label="Utvikling av arrayet nedover" style={{ width: W, maxWidth: "100%" }}>
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, ${CW}px)`, fontSize: 13, fontWeight: 800, color: "var(--muted)", height: 20 }}>
         <div style={{ textAlign: "center", color: "var(--v-key)" }}>key</div>
         {Array.from({ length: n }, (_, k) => <div key={k} style={{ textAlign: "center" }}>{k + 1}</div>)}
       </div>
-      {rows.slice(0, st.row + 1).map((r, idx) => {
+      {rows.map((r, idx) => {
         const on = idx === st.row;
         const s = on ? st.sorted : 0;
+        const ar = r.arrow ? ARROW : 0;
         return (
-          <div key={idx} data-active={on ? "1" : undefined} style={{ marginTop: 10 }}>
-            <div style={{ position: "relative", marginTop: r.arrow && on ? 26 : 0 }}>
-              {on && r.arrow && (
-                <svg viewBox={`0 0 ${cols * 100} 24`} preserveAspectRatio="none" style={{ position: "absolute", left: 0, top: -24, width: "100%", height: 24, overflow: "visible" }} aria-hidden="true">
-                  <defs>
-                    <marker id="ins-arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
-                      <path d="M0,0 L10,5 L0,10 z" fill="var(--fg)" />
-                    </marker>
-                  </defs>
-                  <path d={`M ${r.arrow.from * 100 + 50} 22 Q ${(r.arrow.from + r.arrow.to) * 50 + 50} -2 ${r.arrow.to * 100 + 50} 22`} fill="none" stroke="var(--fg)" strokeWidth="5" markerEnd="url(#ins-arrowhead)" />
-                </svg>
-              )}
-              {on && s > 0 && <div style={{ position: "absolute", left: `${colPct}%`, width: `${s * colPct}%`, top: 6, height: 62, boxSizing: "border-box", border: "3px solid var(--green)", borderRadius: 14, pointerEvents: "none" }} />}
-              <div style={grid}>
-                <div style={{ position: "relative" }}>
-                  {r.key !== null && r.key !== undefined && <div style={box("var(--v-key)", "var(--purple-soft)")}>{r.key}</div>}
-                </div>
-                {r.cells.map((v, k) => {
-                  const isI = on && st.iPos === k + 1;
-                  const isJ = on && st.jPos !== null && st.jPos === k + 1;
-                  const isKeyCell = on && st.keyPos === k + 1;
-                  // Elementet algoritmen aktivt behandler (sammenligning og flytting) får farge. Resten er svart.
-                  const isAct = on && st.actPos === k + 1;
-                  return (
-                    <div key={k} style={{ position: "relative" }}>
-                      {isI && <div style={frame("var(--v-i)")} />}
-                      {isJ && <div style={frame("var(--v-j)")} />}
-                      {v === null
-                        ? <div style={box("var(--muted)", "transparent", true)} />
-                        : <div style={isKeyCell ? box("var(--v-key)", "var(--purple-soft)") : isAct ? box("var(--v-j)", "var(--orange-soft)") : box("var(--fg)", "var(--surface)")}>{v}</div>}
-                      {isI && <div style={tag("var(--v-i)")}>i</div>}
-                      {isJ && <div style={tag("var(--v-j)")}>j</div>}
-                    </div>
-                  );
-                })}
+          <div key={idx} data-active={on ? "1" : undefined} style={{ position: "relative", height: ar + CELL_H, visibility: idx <= st.row ? "visible" : "hidden" }}>
+            {on && r.arrow && (
+              <svg viewBox={`0 0 ${W} ${ARROW}`} preserveAspectRatio="none" style={{ position: "absolute", left: 0, top: 0, width: W, height: ARROW, overflow: "visible" }} aria-hidden="true">
+                <defs>
+                  <marker id="ins-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M0,0 L8,4 L0,8 z" fill="var(--fg)" />
+                  </marker>
+                </defs>
+                <path d={`M ${(r.arrow.from + 0.5) * CW} ${ARROW - 3} Q ${((r.arrow.from + r.arrow.to) / 2 + 0.5) * CW} -2 ${(r.arrow.to + 0.5) * CW} ${ARROW - 3}`} fill="none" stroke="var(--fg)" strokeWidth="3" markerEnd="url(#ins-arrowhead)" />
+              </svg>
+            )}
+            {on && s > 0 && <div style={{ position: "absolute", left: CW + 2, width: (s - 0.5) * CW + 28, top: ar, height: 56, boxSizing: "border-box", border: "3px solid var(--green)", borderRadius: 14, pointerEvents: "none" }} />}
+            <div style={{ ...grid, marginTop: ar }}>
+              <div style={{ position: "relative" }}>
+                {r.key !== null && r.key !== undefined && <div style={box("var(--v-key)", "var(--purple-soft)")}>{r.key}</div>}
               </div>
+              {r.cells.map((v, k) => {
+                const isI = on && st.iPos === k + 1;
+                const isJ = on && st.jPos !== null && st.jPos === k + 1;
+                const isKeyCell = on && st.keyPos === k + 1;
+                // Elementet algoritmen aktivt behandler (sammenligning og flytting) får farge. Resten er svart.
+                const isAct = on && st.actPos === k + 1;
+                return (
+                  <div key={k} style={{ position: "relative" }}>
+                    {isI && <div style={frame("var(--v-i)")} />}
+                    {isJ && <div style={frame("var(--v-j)")} />}
+                    {v === null
+                      ? <div style={box("var(--muted)", "transparent", true)} />
+                      : <div style={isKeyCell ? box("var(--v-key)", "var(--purple-soft)") : isAct ? box("var(--v-j)", "var(--orange-soft)") : box("var(--fg)", "var(--surface)")}>{v}</div>}
+                    {isI && <div style={tag("var(--v-i)")}>i</div>}
+                    {isJ && <div style={tag("var(--v-j)")}>j</div>}
+                  </div>
+                );
+              })}
             </div>
           </div>
         );
@@ -251,16 +248,14 @@ export function SimInsertion() {
             {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.5 }}>{rich(st.txt)}</div>}
             {st.cond && <div className="small" style={{ marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
           </div>
-          <div style={{ marginTop: 8 }}>
-            <InsFigur st={st} rows={IN_ROWS} />
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8, marginBottom: 10 }}>
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige steg</button>
             <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
             <button onClick={S.next} disabled={cur >= IN_STEPS.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste steg</button>
           </div>
+          <InsFigur st={st} rows={IN_ROWS} />
         </div>
         <div style={{ flex: "2 1 260px", minWidth: 0 }}>
           <CodePanel lines={IN_CODE} active={active} next={st.nxt} />
