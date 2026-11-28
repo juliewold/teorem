@@ -157,7 +157,7 @@ export function InsFigur({ st, rows }) {
   const box = (fg, bg, dashed) => ({ position: "absolute", left: "50%", marginLeft: -22, top: 16, width: 44, height: 44, boxSizing: "border-box", borderRadius: 8, border: dashed ? "2px dashed var(--muted)" : `2px solid ${fg}`, background: dashed ? "transparent" : bg, color: fg, fontWeight: 800, fontSize: 20, display: "flex", alignItems: "center", justifyContent: "center" });
   const tag = col => ({ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center", fontSize: 14, fontWeight: 900, color: col });
   return (
-    <div ref={scroller} aria-label="Utvikling av arrayet nedover" style={{ maxHeight: 460, overflowY: "auto", border: "1px solid var(--line)", borderRadius: 12, padding: "6px 10px 10px", background: "var(--surface)", boxSizing: "border-box" }}>
+    <div ref={scroller} aria-label="Utvikling av arrayet nedover" style={{ maxHeight: 460, overflowY: "auto", padding: "4px 0 6px", boxSizing: "border-box" }}>
       <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>
         <div style={{ textAlign: "center", color: "var(--v-key)" }}>key</div>
         {Array.from({ length: n }, (_, k) => <div key={k} style={{ textAlign: "center" }}>{k + 1}</div>)}
@@ -166,12 +166,8 @@ export function InsFigur({ st, rows }) {
         const on = idx === st.row;
         const s = on ? st.sorted : 0;
         return (
-          <div key={idx} data-active={on ? "1" : undefined} style={{ marginTop: 8, padding: "4px 6px 6px", borderRadius: 10, background: on ? "var(--bg)" : "transparent", border: on ? "1px solid var(--line)" : "1px solid transparent" }}>
-            <div style={{ fontSize: 13, fontWeight: on ? 800 : 600, color: on ? "var(--fg)" : "var(--muted)", display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-              <span>{rich(r.caption)}</span>
-              {on && s > 0 && s < n && <span style={{ color: "var(--green)" }}>{`A[1 : ${s}] er sortert`}</span>}
-            </div>
-            <div style={{ position: "relative", marginTop: r.arrow && on ? 26 : 4 }}>
+          <div key={idx} data-active={on ? "1" : undefined} style={{ marginTop: 10 }}>
+            <div style={{ position: "relative", marginTop: r.arrow && on ? 26 : 0 }}>
               {on && r.arrow && (
                 <svg viewBox={`0 0 ${cols * 100} 24`} preserveAspectRatio="none" style={{ position: "absolute", left: 0, top: -24, width: "100%", height: 24, overflow: "visible" }} aria-hidden="true">
                   <defs>
@@ -198,7 +194,7 @@ export function InsFigur({ st, rows }) {
                       {isI && <div style={frame("var(--v-i)")} />}
                       {isJ && <div style={frame("var(--v-j)")} />}
                       {v === null
-                        ? <div style={box("var(--muted)", "transparent", true)}><span style={{ fontSize: 12, fontWeight: 700 }}>tom</span></div>
+                        ? <div style={box("var(--muted)", "transparent", true)} />
                         : <div style={isKeyCell ? box("var(--v-key)", "var(--purple-soft)") : isAct ? box("var(--v-j)", "var(--orange-soft)") : box("var(--fg)", "var(--surface)")}>{v}</div>}
                       {isI && <div style={tag("var(--v-i)")}>i</div>}
                       {isJ && <div style={tag("var(--v-j)")}>j</div>}
