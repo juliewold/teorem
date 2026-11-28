@@ -9,7 +9,7 @@ import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, S
 import { SimAddr, SimCircuit, SimHamCycle, SimPerfect, SimSubsetSum, SimTreeMin, SimVertexCover } from "../forelesning-12/sim-ekstra";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
-import { BF_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
+import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TC11_CODE } from "../forelesning-11/lec11-sim";
 import { EK_CODE, FF_A_CODE, SimBipMatch, SimEKA, SimFFBad, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
 import { BU_CODE, KN_CODE_S, LCS_CODE_S, SimKnapsackBU, SimLCSLength, SimRodBottomUp } from "../forelesning-06/lec6-slide-sim";
@@ -57,14 +57,6 @@ export const GENMST_CODE = [
   { n: "3", ln: 3, t: "  find an edge (u, v) that is safe for A", m: "En trygg kant: en lett kant over et snitt som respekterer A." },
   { n: "4", ln: 4, t: "  A = A ∪ {(u, v)}", m: "Legg den til." },
   { n: "5", ln: 5, t: "return A", m: "A er et minimalt spenntre." }
-];
-export const DAGSP_CODE = [
-  { n: 1, t: "DAG-SHORTEST-PATHS(G, w, s)", m: "Korteste vei i en rettet asyklisk graf, med negative vekter tillatt." },
-  { n: 2, t: "topologisk sorter G", m: "Så er alle innkanter til en node sjekket før noden." },
-  { n: 3, t: "INITIALIZE-SINGLE-SOURCE(G, s)", m: "" },
-  { n: 4, t: "for each u i topologisk rekkefølge", m: "" },
-  { n: 5, t: "  for each v i G.Adj[u]", m: "" },
-  { n: 6, t: "    RELAX(u, v, w)", m: "Én gjennomgang er nok." }
 ];
 export const APSP_CODE = [
   { n: 1, t: "SLOW-APSP(W)", m: "Korteste vei mellom alle par, ved å utvide stiene én kant om gangen." },
@@ -350,7 +342,7 @@ export const ALG_BANK = [
   { cat: "Korteste vei fra én node", items: [
     { n: "Dijkstra", l: "10", d: "Korteste vei fra én node når alle kanter har ikke-negative vekter.", pseudo: () => DJ_CODE, simRef: () => SimDijkstra },
     { n: "Bellman-Ford", l: "10", d: "Korteste vei fra én node, også med negative kantvekter. Finner negative sykler.", pseudo: () => BF_CODE, simRef: () => SimBellmanFord },
-    { n: "DAG-Shortest-Paths", l: "10", d: "Korteste vei i en rettet asyklisk graf, ved å gå gjennom noder i topologisk rekkefølge.", pseudo: DAGSP_CODE, simRef: () => SimDag },
+    { n: "DAG-Shortest-Paths", l: "10", d: "Korteste vei i en rettet asyklisk graf, ved å gå gjennom noder i topologisk rekkefølge.", pseudo: () => DAG_CODE, simRef: () => SimDag },
     { n: "RELAX", l: "10", d: "Sjekker én kant u → v, og oppdaterer d[v] og π[v] hvis det finnes en kortere vei. Alle algoritmene bruker den.", pseudo: () => RELAX_CODE, simRef: () => SimRelax },
     { n: "PRINT-PATH (sti fra π)", l: "10", d: "Skriver ut korteste vei fra s til v ved å følge forgjengerne π bakover, og snu rekkefølgen.", pseudo: () => PATH_CODE, simRef: () => SimPathRebuild }
   ] },
