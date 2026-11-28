@@ -40,7 +40,7 @@ export function countingRun() {
   const placed = {};           // j (0-basert) -> posisjon i B (0-basert)
   let cur = { a: -1, c: -1 }, cmp = 0;
   let jv = null, iv = null;    // aktiv j og i (1-basert), vises i variabeloversikten
-  const YA = 22, YC = 96, YB = 164;
+  const YA = 22, YC = 110, YB = 200;
   const base = () => {
     const v = [["n", n, "v-n", "n"], ["k", k, "v-k", "k"]];
     if (jv !== null) v.push(["j", jv, "v-j", "j"]);
@@ -57,10 +57,10 @@ export function countingRun() {
     for (let i = 0; i <= k; i++) {
       const act = cur.c === i;
       const col = cur.cCol && act ? cur.cCol : (act ? CL.cmpJ : CL.idle);
-      items.push({ id: "c" + i, v: Cc[i], x: colX(i, k + 1), y: YC, c: col, glow: act ? col : null, idx: i, fs: 16, sz: 46, tag: "C[" + i + "]", tc: VARC.C });
+      items.push({ id: "c" + i, v: Cc[i], x: colX(i, k + 1), y: YC, c: col, glow: act ? col : null, fs: 16, sz: 46, tag: "C[" + i + "]", tc: VARC.C });
     }
     for (let p = 0; p < n; p++) {
-      if (!Object.values(placed).includes(p)) items.push({ id: "s" + p, v: "", x: colX(p, n), y: YB, c: VARC.B, dashed: true, op: 0.45, idx: p + 1 });
+      if (!Object.values(placed).includes(p)) items.push({ id: "s" + p, v: "", x: colX(p, n), y: YB, c: VARC.B, dashed: true, op: 0.45, tag: "B[" + (p + 1) + "]", tc: VARC.B });
     }
     out.push(Object.assign({ items, arrows: arrow ? [arrow] : [], brackets: [], aux: null, vars: base(), counters: [["Sammenligninger", cmp]], line: null, banner: null, what: "", why: "", cond: "" }, o));
   };
@@ -107,54 +107,74 @@ export function SimCounting() {
       legend={[[CL.cmpJ, "Behandles nå (j), og teller C[A[j]]"], [VI_BLUE, "Teller C[i] i steg 7–8"], [CL.mov, "Flyttes til B"], [CL.ok, "Plassert i B"]]}
       intro={"Tellesortering teller hvor mange ganger hver verdi forekommer, og bruker tellerne til å finne plassene. Verdiene må være heltall i et lite område 0…k. Vi sammenligner aldri to tall, og det er derfor den kan være raskere enn Ω(n lg n)."}
       varNotes={[["[[vA:A]]", "input-tabellen som skal sorteres"], ["[[vB:B]]", "utgangstabellen, som fylles med sortert innhold"], ["[[vC:C]][i]", "først: hvor mange elementer som er lik i; senere: hvor mange som er ≤ i"], ["[[vk:k]]", "største mulige verdi (her 3)"], ["[[vj:j]]", "plassen i A vi leser fra, baklengs i andre runde"], ["[[vi:i]]", "løkkevariabelen for tellerne i steg 7–8"]]}
-      render={st => <AlgoBoard h={236} items={st.items} arrows={st.arrows} />} />
+      render={st => <AlgoBoard h={300} items={st.items} arrows={st.arrows} />} />
   );
 }
 
 // ===== Radikssortering (CLRS 8.3) =====
 export const RX_A = [457, 839, 329, 657];
+// Pseudokoden er identisk med lysarkene (s. 209): RADIX-SORT(A, n, d), linje 1 og 2.
 export const RX_CODE = [
   { hdr: true, t: "RADIX-SORT(A, n, d)" },
-  { n: "RX1", ln: 1, t: "for i = 1 to d", m: "Sorter på ett siffer om gangen, fra det minste mot det største." },
-  { n: "RX2", ln: 2, t: "  sort* A[1 : n] by digit i", m: "* Sorteringen per siffer må være stabil. Her: bøttene fylles i den rekkefølgen elementene har." }
+  { n: "RX1", ln: 1, t: "for i = 1 to d", m: "Sorter på ett siffer om gangen, fra det minste (enerne) mot det største." },
+  { n: "RX2", ln: 2, t: "  sort A[1 : n] by digit i", m: "Sorteringen per siffer må være stabil: elementer med samme siffer beholder rekkefølgen sin." }
 ];
-// i (blå) er sifferet vi sorterer på, d (oransje-brun) er antall siffer, og siffer-verdien er en nøkkel (lilla).
+// Hver runde får sin egen rad under den forrige. Bøttene ligger mellom radene, og den ferdige raden er inngangen til neste runde.
+// Elementer som havner i samme bøtte, står side om side (ikke under hverandre), så illustrasjonen får plass i den faste høyden.
 export function radixRun() {
   const n = RX_A.length, out = [];
   const digit = (v, p) => Math.floor(v / Math.pow(10, p - 1)) % 10;
-  let order = RX_A.map((_, j) => j);  // elementene i nåværende rekkefølge
-  const BIN_Y = 62, LVL = 38, ROW_Y = 14;
-  let loc = null, curJ = -1, pass = 0;
-  const snap = (o) => {
+  const TOP = 8, ROW_H = 126, LABEL_Y = 50, BIN_Y = 82, EL = 34, SL = 24;
+  const rowY = r => TOP + r * ROW_H;
+  const orders = [RX_A.map((_, j) => j)];   // orders[r] = rekkefølgen av elementer i rad r (rad 0 = input)
+  let done = 0, pass = 0, open = false;     // done = antall fullførte runder, open = en runde pågår
+  let placed = {}, curJ = -1, total = [];   // placed[j] = {b, lvl} for elementene som er fordelt; total[b] = antall i bøtte b denne runden
+  const xIn = (b, lvl) => total[b] > 1 ? colX(b, 10) + (lvl === 0 ? -3.2 : 3.2) : colX(b, 10);
+  const snap = (o, arrow) => {
     const items = [];
-    for (let b = 0; b < 10; b++) items.push({ id: "b" + b, v: b, x: colX(b, 10), y: BIN_Y, c: CL.idle, dashed: true, op: 0.6, sz: 28, fs: 12 });
-    order.forEach((j, pos) => {
-      const l = loc ? loc[j] : null;
-      const d = digit(RX_A[j], pass || 1);
-      if (l) items.push({ id: "r" + j, v: RX_A[j], x: colX(l.bin, 10), y: BIN_Y + 40 + l.lvl * LVL, c: j === curJ ? CL.cmp : CL.mov, sz: 36, fs: 13, tag: pass ? String(d) : null, tc: CL.key });
-      else items.push({ id: "r" + j, v: RX_A[j], x: colX(pos, n), y: ROW_Y, c: j === curJ ? CL.cmp : CL.idle, sz: 44, fs: 15, tag: pass ? "siffer " + d : null, tc: CL.key });
-    });
-    out.push(Object.assign({ items, arrows: [], brackets: [], aux: null, vars: [["i", pass, "v-i", "i"], ["d", 3, "v-d", "plain"]], counters: [], line: null, banner: null, what: "", why: "", cond: "" }, o));
+    for (let r = 0; r <= done; r++) {
+      orders[r].forEach((j, pos) => {
+        const isInput = open && r === done;
+        const moved = isInput && placed[j] !== undefined;
+        const active = isInput && j === curJ;
+        const finalRow = !open && done === 3;
+        const c = active ? CL.cmp : moved ? CL.idle : finalRow ? CL.ok : CL.idle;
+        items.push({ id: "r" + r + "e" + j, v: RX_A[j], x: colX(pos, n), y: rowY(r), c, op: moved ? 0.35 : 1, sz: EL, fs: 14 });
+      });
+    }
+    if (open) {
+      for (let b = 0; b < 10; b++) items.push({ id: "s" + b, v: b, x: colX(b, 10), y: rowY(done) + LABEL_Y, c: CL.idle, dashed: true, op: 0.6, sz: SL, fs: 12 });
+      Object.keys(placed).forEach(k => {
+        const j = Number(k), l = placed[k];
+        items.push({ id: "b" + j, v: RX_A[j], x: xIn(l.b, l.lvl), y: rowY(done) + BIN_Y, c: j === curJ ? CL.cmp : CL.mov, sz: EL, fs: 14 });
+      });
+    }
+    out.push(Object.assign({ items, arrows: arrow ? [arrow] : [], brackets: [], aux: null, vars: [["i", pass, "v-i", "i"], ["d", 3, "v-d", "plain"]], counters: [], line: null, banner: null, what: "", why: "", cond: "" }, o));
   };
-  snap({ line: null, banner: `Vi sorterer ${RX_A.join(", ")} med Radix-Sort`, what: "Tallene har tre siffer. Vi sorterer først på enerne, så tiere, så hundrere.", why: "Hvert sortering er enkel, og til sammen gir de en sortert tabell." });
+  snap({ line: null, banner: `Vi sorterer ${RX_A.join(", ")} med Radix-Sort`, what: "Tallene har tre siffer. Vi sorterer først på enerne, så tiere, så hundrere. Hver runde får sin egen rad, så du ser hele utviklingen nedover.", why: "Hver sortering er enkel, og til sammen gir de en sortert tabell." });
   for (pass = 1; pass <= 3; pass++) {
-    loc = null; curJ = -1;
-    snap({ line: "RX1", banner: `for [[vi:i]] = {{i:${pass}}}: sorter på siffer {{i:${pass}}}`, what: `Vi sorterer på siffer {{i:${pass}}} (${pass === 1 ? "enerne" : pass === 2 ? "tierne" : "hundrene"}).`, why: "Radix-Sort sorterer på ett siffer om gangen, og krever en stabil sortering per siffer." });
+    open = true; placed = {}; curJ = -1;
+    const navn = pass === 1 ? "enerne" : pass === 2 ? "tierne" : "hundrene";
+    snap({ line: "RX1", banner: `for i = ${pass}: sorter på siffer ${pass}`, what: `Vi sorterer på siffer ${pass} (${navn}). Bøttene 0…9 ligger under raden.`, why: "Radix-Sort sorterer på ett siffer om gangen, og hver sortering må være stabil." });
+    total = Array(10).fill(0);
+    orders[done].forEach(j => { total[digit(RX_A[j], pass)]++; });
+    const cnt = Array(10).fill(0);
     const bins = Array.from({ length: 10 }, () => []);
-    order.forEach(j => {
+    orders[done].forEach(j => {
       const d = digit(RX_A[j], pass);
-      loc = loc || {};
-      loc[j] = { bin: d, lvl: bins[d].length };
-      bins[d].push(j);
+      const from = { x1: colX(orders[done].indexOf(j), n), y1: rowY(done) + EL + 2, x2: xIn(d, cnt[d]), y2: rowY(done) + BIN_Y - 2 };
       curJ = j;
-      const note = pass === 2 && RX_A[j] === 457 ? "457 og 657 har samme tiersiffer (5). 457 var først i A, så den blir først i bøtta." : pass === 2 && RX_A[j] === 657 ? "657 havner bak 457 i samme bøtte, fordi den stod bak i A." : "Elementet legges bakerst i bøtta for sitt siffer.";
-      snap({ line: "RX2", banner: `${RX_A[j]}: siffer [[vi:i]] er {{key:${digit(RX_A[j], pass)}}}, så bøtte {{key:${digit(RX_A[j], pass)}}}`, what: note, why: "Stabil sortering: like sifre beholder rekkefølgen de hadde før dette passet." });
+      placed[j] = { b: d, lvl: cnt[d] };
+      cnt[d]++;
+      bins[d].push(j);
+      const note = pass === 2 && RX_A[j] === 457 ? "457 og 657 har samme tiersiffer (5). 457 står først i raden over, så den legges først i bøtta." : pass === 2 && RX_A[j] === 657 ? "657 havner til høyre for 457 i samme bøtte, fordi 457 ble lagt der først. Stabil sortering bevarer denne rekkefølgen." : "Elementet legges i bøtta for sitt siffer.";
+      snap({ line: "RX2", banner: `${RX_A[j]}: siffer ${pass} er ${d}, så bøtte ${d}`, what: note, why: "Stabil sortering: like sifre beholder rekkefølgen de hadde før denne runden." }, from);
     });
     const next = [];
     for (let b = 0; b < 10; b++) bins[b].forEach(j => next.push(j));
-    loc = null; curJ = -1;
-    order = next;
-    snap({ line: "RX2", banner: `Samler bøttene 0…9 i rekkefølge`, what: `Ny rekkefølge: ${order.map(j => RX_A[j]).join(", ")}.`, why: pass === 3 ? "Etter siste siffer er tabellen sortert." : "Denne rekkefølgen brukes som input til neste siffer." });
+    orders[pass] = next;
+    open = false; placed = {}; curJ = -1; done = pass;
+    snap({ line: "RX2", banner: `Samler bøttene 0…9 i rekkefølge`, what: `Ny rekkefølge: ${next.map(j => RX_A[j]).join(", ")}.`, why: pass === 3 ? "Etter siste siffer er tabellen sortert." : "Denne raden er inngangen til neste runde." });
   }
   return out;
 }
@@ -165,7 +185,7 @@ export function SimRadix() {
       legend={[[CL.cmp, "Behandles nå"], [CL.mov, "I bøtte"], [CL.ok, "Sortert"], [CL.key, "Siffer (nøkkel)"]]}
       intro={"Radixsortering sorterer tall siffer for siffer, fra det minste sifferet (enerne) til det største. Hver sortering på ett siffer må være stabil: like sifre beholder rekkefølgen de hadde før. Da er tallene sortert etter alle sifrene når vi er ferdige."}
       varNotes={[["[[vi:i]]", "hvilket siffer vi sorterer på: 1 = enere, 2 = tiere, 3 = hundrere"], ["[[vd:d]]", "antall siffer (3)"], ["siffer", "sifferet i tallet som bestemmer bøtta (lilla)"]]}
-      render={st => <AlgoBoard h={220} items={st.items} />} />
+      render={st => <AlgoBoard h={430} items={st.items} arrows={st.arrows} />} />
   );
 }
 
@@ -215,7 +235,8 @@ export function bucketRun() {
     const from = { x: colX(j, n), y: ROW_Y + 44 };
     loc[j] = { where: "bin", b, lvl: bins[b].length };
     bins[b].push(j);
-    snap({ line: "BK5", banner: `[[vB:B]][⌊{{n:${n}}}·{{val:${A[j]}}}⌋] = [[vB:B]][{{ptr:${b}}}]`, what: `{{val:${A[j]}}} havner i bøtte {{ptr:${b}}}, fordi ⌊{{n:${n}}}·{{val:${A[j]}}}⌋ = {{ptr:${b}}}.`, why: "Denne plasseringen tar konstant tid per element." }, { x1: from.x, y1: from.y, x2: colX(b, n), y2: BIN_Y + 40, c: CL.mov, dash: true });
+    const prod = (n * A[j]).toFixed(2);
+    snap({ line: "BK5", banner: `[[vB:B]][⌊{{n:${n}}}·{{val:${A[j]}}}⌋] = [[vB:B]][{{ptr:${b}}}]`, what: `Beregning: {{n:${n}}} · {{val:${A[j]}}} = ${prod}. Nedre heltall ⌊${prod}⌋ = {{ptr:${b}}}, så {{val:${A[j]}}} havner i bøtte {{ptr:${b}}}.`, why: "Denne plasseringen tar konstant tid per element." }, { x1: from.x, y1: from.y, x2: colX(b, n), y2: BIN_Y + 40, c: CL.mov, dash: true });
   }
   curJ = -1; iv = null;
   for (let b = 0; b < n; b++) {
@@ -292,8 +313,10 @@ export function randSelRun() {
     const seed = RS_SEEDS[pc++ % RS_SEEDS.length];
     const pick = p + ((seed - 1) % (r - p + 1));
     snap({ line: "RP1", banner: `RANDOM(${p}, ${r}) velger plass ${pick}`, what: `RANDOM velger plass ${pick}, med verdi {{val:${A[pick - 1]}}}.`, why: "Tilfeldig valg av pivot gir forventet lineær tid.", i }, p, r, { pos: pick - 1, c: CL.mov, tag: "valgt" });
-    [A[r - 1], A[pick - 1]] = [A[pick - 1], A[r - 1]];
-    snap({ line: "RP2", banner: `bytt A[${r}] og A[${pick}]`, what: `Det valgte elementet {{val:${A[r - 1]}}} flyttes bakerst. Pivot er nå {{val:${A[r - 1]}}}.`, why: "PARTITION bruker alltid siste element som pivot.", i }, p, r, { pos: r - 1, c: CL.piv, tag: "pivot" });
+    if (pick !== r) {
+      [A[r - 1], A[pick - 1]] = [A[pick - 1], A[r - 1]];
+      snap({ line: "RP2", banner: `bytt A[${r}] og A[${pick}]`, what: `Det valgte elementet {{val:${A[r - 1]}}} flyttes bakerst. Pivot er nå {{val:${A[r - 1]}}}.`, why: "PARTITION bruker alltid siste element som pivot.", i }, p, r, { pos: r - 1, c: CL.piv, tag: "pivot" });
+    }
     // PARTITION (som i Quicksort): elementer ≤ pivot til venstre, > pivot til høyre
     const x = A[r - 1];
     let ii = p - 1;
