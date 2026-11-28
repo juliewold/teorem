@@ -94,7 +94,7 @@ export function Graph({ nodes, edges, W = 380, H = 280, directed = false, groups
             {n.tag && <text x={n.x} y={n.y - Rr - 9} textAnchor="middle" fontSize="12" fontWeight="800" fill={C8.s}>{n.tag}</text>}
             {n.sub && (
               // d og f står til høyre for noden, på samme linje som sentrum. Kanter mellom noder i samme kolonne krysser ikke denne plassen.
-              <text x={n.x + Rr + 6} y={n.y + 4} textAnchor="start" fontSize="13" fontWeight="800" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">
+              <text x={n.x + Rr + 6} y={n.y - 7} textAnchor="start" fontSize="13" fontWeight="800" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">
                 {n.sub.map((p, k) => <tspan key={k} fill={p[1]}>{p[0]}</tspan>)}
               </text>
             )}
@@ -427,9 +427,8 @@ function dfsFig(view, V, POS, EDGES, H, o = {}) {
   const edges = view.gt ? EDGES.map(([a, b]) => [b, a]) : EDGES;
   const nodes = V.map(x => {
     const sub = [];
-    if (view.d[x] !== undefined) sub.push([String(view.d[x]), C8.d]);
-    if (view.f[x] !== undefined && view.d[x] !== undefined) { sub.push(["/", C8.muted]); sub.push([String(view.f[x]), C8.f]); }
-    else if (view.f[x] !== undefined) sub.push(["f=" + view.f[x], C8.f]);
+    if (view.d[x] !== undefined) sub.push(["d=" + view.d[x], C8.d]);
+    if (view.f[x] !== undefined) sub.push([(view.d[x] !== undefined ? "  " : "") + "f=" + view.f[x], C8.f]);
     return {
       id: x, x: POS[x][0], y: POS[x][1], label: x,
       state: view.color[x] === "g" ? "g" : view.color[x] === "b" ? "b" : "w",
@@ -513,7 +512,7 @@ function h9Steps() {
     snap(newNodes.length ? `Naboene ${newNodes.join(", ")} er hvite: legg dem i køen` : `${u} har ingen nye naboer`, newNodes.length ? `${u} er ferdig: svart. Hver av naboene får prioritet, og blir lagt i køen.` : `${u} er ferdig: svart. Ingen nye noder blir lagt i køen.`);
   }
   u = null;
-  snap("Køen er tom: alle noder som kan nås fra s er besøkt", "Rekkefølgen er bestemt av prioritetene, ikke av avstanden fra s.", "Med binærhaug koster hver innsetting og uttak O(lg V). Hver kant gir høyst én innsetting, så totalt O(E lg V).");
+  snap("Køen er tom: alle noder som kan nås fra s er besøkt", "Rekkefølgen er bestemt av prioritetene, ikke av avstanden fra s.", "Med binærhaug koster hver innsetting, uttak og prioritetsoppdatering O(lg V). Hver node settes inn og tas ut én gang, og hver kant kan gi én oppdatering, så totalt O(E lg V).");
   return out;
 }
 export const H9_STEPS = h9Steps();
@@ -625,7 +624,7 @@ export const SCC_STEPS = (() => {
   // Fase 2: sorter etter synkende f.
   out.push({ line: null, banner: "Sorter nodene etter synkende f", what: `Nodene med størst f er først: ${order.map(x => `${x} (${fAll[x]})`).join(", ")}.`, why: "Noden med størst f ligger i en komponent som ingen andre komponenter har kanter inn til.", phase: phaseOf(2), vars: [VV("u", "–", "c-u8"), VV("v", "–", "c-v8"), VV("time", "–", "c-t8")], view: { color: { ...a.X.color }, d: { ...a.X.d }, f: { ...fAll }, pi: { ...a.X.pi }, ek: { ...a.X.ek }, stack: [], list: null, groups: [], u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, order } });
   // Fase 3: transponering. Kantene er de samme, bare med motsatt retning.
-  out.push({ line: "S2", banner: "G^T: alle kantene er snudd", what: "Hver kant u → v i G blir v → u i G^T. Nodene er de samme.", why: "Kantene i G^T: " + SCC_EDGES.map(([x, y]) => `${y}→${x}`).join(", ") + ".", phase: phaseOf(3), vars: [VV("u", "–", "c-u8"), VV("v", "–", "c-v8"), VV("time", "–", "c-t8")], view: { color: {}, d: {}, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], u: null, v: null, edge: null, gt: true, topo: false, V: SCC_V, order, mapping: SCC_EDGES.map(([x, y]) => `${y}→${x}`) } });
+  out.push({ line: "S2", banner: "G^T: alle kantene er snudd", what: "Hver kant u → v i G blir v → u i G^T. Nodene er de samme.", why: "Kantene i G^T: " + SCC_EDGES.map(([x, y]) => `${y}→${x}`).join(", ") + ".", phase: phaseOf(3), vars: [VV("u", "–", "c-u8"), VV("v", "–", "c-v8"), VV("time", "–", "c-t8")], view: { color: {}, d: { ...a.X.d }, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, order, mapping: SCC_EDGES.map(([x, y]) => `${y}→${x}`) } });
   // Fase 4: DFS(G^T) i synkende f-rekkefølge. Hver toppnivå-DFS-Visit er én komponent.
   const b = dfsEngine({ out, V: order, ADJ: SCC_ADJ_T, gt: true, countComp: true, phase: phaseOf(4), order });
   b.snap(["S3"], `DFS(G^T) starter i ${order[0]}, som har størst f`, `Startnodene er i synkende f-rekkefølge: ${order.join(", ")}.`);
@@ -640,8 +639,7 @@ export const SCC_STEPS = (() => {
 
 function sccFig(view) {
   // Fase 1–3: nodene viser bare f fra første DFS. Fase 4–5: d og f er fra DFS(G^T).
-  const v2 = view.gt && view.d && Object.keys(view.d).length ? view : { ...view, d: {}, f: view.f || {} };
-  return dfsFig(v2, SCC_V, SCC_POS, SCC_EDGES, 290);
+  return dfsFig(view, SCC_V, SCC_POS, SCC_EDGES, 290);
 }
 
 function sccData(st) {
@@ -653,9 +651,9 @@ function sccData(st) {
     return <Chips title="Kantene i G^T (snudd)" items={view.mapping} color={C8.muted} />;
   }
   if (st.phase && st.phase.n === 1) {
-    return <Chips title="Stoppe-tider f fra første DFS (G)" items={SCC_V.map(x => x + ": " + (view.f[x] !== undefined ? view.f[x] : "–"))} color={C8.f} empty="ingen ennå" />;
+    return <Chips title="d/f fra første DFS (G)" items={SCC_V.map(x => x + ": " + (view.d[x] !== undefined ? view.d[x] : "–") + "/" + (view.f[x] !== undefined ? view.f[x] : "–"))} color={C8.f} empty="ingen ennå" />;
   }
-  return <Chips title="d og f i andre DFS (G^T)" items={SCC_V.map(x => x + ": " + (view.d[x] !== undefined ? view.d[x] : "–") + "/" + (view.f[x] !== undefined ? view.f[x] : "–"))} color={C8.f} empty="ingen ennå" />;
+  return <Chips title="d/f i andre DFS (G^T)" items={SCC_V.map(x => x + ": " + (view.d[x] !== undefined ? view.d[x] : "–") + "/" + (view.f[x] !== undefined ? view.f[x] : "–"))} color={C8.f} empty="ingen ennå" />;
 }
 
 export function SimSCC() {
@@ -664,7 +662,7 @@ export function SimSCC() {
       title="Sterke komponenter: fem faser (lysark 161)"
       steps={SCC_STEPS}
       codeLines={SCC_CODE}
-      legend={[...DFS_LEGEND.slice(0, 6)]}
+      legend={[...DFS_LEGEND.slice(0, 6), { color: C8.cur, shape: "line", text: "kant vi sjekker nå" }]}
       figure={st => sccFig(st.view)}
       dataRow={st => sccData(st)}
       varNotes={[["[[f8:f]]", "sluttid fra første DFS"], ["G^T", "grafen med alle kanter snudd"], ["komponent", "hvilken DFS-Visit fra toppnivå noden tilhører"], ["[[t8:time]]", "klokken i DFS(G^T)"]]}

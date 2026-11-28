@@ -161,7 +161,7 @@ export const LECTURE8 = {
             <p>{rt("Appendiks F: BFS er en traversering der køen er FIFO, og DFS-Visit er den der køen er LIFO. Vi kan velge en annen kø. Da kommer vi til en annen rekkefølge, men alle nodene som kan nås fra startnoden blir fortsatt besøkt.")}</p>
             <SimH9 />
             <Fordyp tittel="Kjøretid med prioritetskø">
-              <p>{rt("Hver node settes inn og tas ut én gang, og hver operasjon i en binærhaug koster $O(\\lg V)$. Hver kant kan gi én nedjustering, også $O(\\lg V)$. Totalt $O((V + E) \\lg V) = O(E \\lg V)$ når grafen er sammenhengende.")}</p>
+              <p>{rt("Hver node settes inn og tas ut av køen én gang. Hver kant kan gi én prioritetsoppdatering. Hver av disse operasjonene koster $O(\\lg V)$ i en binærhaug. Totalt $O((V + E) \\lg V) = O(E \\lg V)$ når grafen er sammenhengende.")}</p>
             </Fordyp>
           </div>
         );
@@ -177,6 +177,8 @@ export const LECTURE8 = {
             <h3>Korteste vei uten vekter</h3>
             <div className="rule"><b>Avstand:</b> {rt("[[d8:$v.d$]] er antall kanter fra [[s8:$s$]] til [[v8:$v$]]. Veien skriver vi ut ved å følge [[pi8:$\\pi$]]-pekerne bakover.")}</div>
             <BfsPathFig />
+            <h3>Skriv ut stien (PRINT-PATH)</h3>
+            <p>{rt("Hjelpeprosedyren følger forgjengerne [[pi8:$\\pi$]] fra [[v8:$v$]] tilbake til [[s8:$s$]]. Den skriver ut stien i riktig rekkefølge, fordi rekursjonen skriver ut forgjengeren før noden selv.")}</p>
             <PseudoBlock title="Print-Path(G, s, v)" lines={["if v == s", "  print s", "elseif v.π == nil", "  print “no path from” s “to” v", "else Print-Path(G, s, v.π)", "  print v"]} />
             <div className="warn"><b>Viktig:</b> {rt("BFS gir korteste vei bare når alle kantene veier like mye. Med ulike vekter må vi bruke Dijkstra (forelesning 10).")}</div>
             <Fordyp tittel="Hvorfor er d lik korteste avstand?">
