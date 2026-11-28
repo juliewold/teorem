@@ -71,6 +71,7 @@ Kortversjonen av de visuelle prinsippene:
 12. **Vertikal utvikling (generelt krav).** Figuren viser det opprinnelige arrayet øverst, og utviklingen nedover med nye rader. Tidligere rader blir stående, slik at sorteringen kan følges og tegnes på papir, som på eksamen. En ny rad lages når arrayet endres (for eksempel når key løftes ut, et tall flyttes, eller key settes inn). Tilordninger til variabler som `i` og `j` gir ingen ny rad. De markeres på den aktive raden. Det ferdige arrayet vises nederst.
 13. **Ikke fjern det som fungerer.** Når en rettelse gjelder farger eller markeringer, endres bare det som er påpekt. Hele måten algoritmen visualiseres på beholdes.
 14. **Ingen unødvendig bevegelse.** Gul forklaringsboks og knapper har fast plass. Innholdet skal ikke hoppe opp og ned mellom stegene. Den aktive raden ligger nederst i figuren, og figuren ruller dit.
+15. **Figuren er ren, uten tekst (generelt krav).** All forklarende tekst står i den gule forklaringsboksen. Figuren har ingen setninger, ingen radtekster, ingen tekst inne i tomme ruter og ingen bakgrunnsbokser rundt radene. Det som er i figuren er bare elementbokser, indeksnumre, variabelmarkeringer (`i`, `j`, `key`), stiplede rammer, grønne grupperammer og piler. Pseudokoden viser algoritmen. Den gule boksen forklarer. Figuren illustrerer. De tre delene skal utfylle hverandre, ikke gjenta hverandre. Figuren skal kunne tegnes for hånd på eksamen.
 
 ## Eksamen og øving
 
