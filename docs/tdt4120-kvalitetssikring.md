@@ -71,7 +71,8 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
 | 5 Heapsort og trær | Godkjent av Julie 2026-11-28. Restpunkter under. |
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
 | 7 Grådige algoritmer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter til samlet sluttkontroll». Statuslogg: «Status: forelesning 7, pedagogisk kutt av tekst (2026-11-28)». |
-| 8–14 | Ikke godkjent. |
+| 8 Traversering av grafer | Ikke godkjent. Status under «Status: forelesning 8, runde 2026-11-28». |
+| 9–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
 - **Forelesning 1:** Øving 1 og eksamenskort er ikke gjennomgått (utsatt). Algoritmebanken: listen «Øving 4, spørsmål 9 (Bucket-Sort)» og ett eksamenskort som ikke hører til Insertion-Sort skal rettes.
@@ -1423,6 +1424,46 @@ Overordnede læringsmål: X2, X4 og X5 er dekket av temaene om kjøretid, korrek
 - Kantklassifisering og DFS-kjøretid er kontrollert i sluttkontrollen. Forelesningen har de fire kanttypene (tema 5) og Θ(V + E) for DFS.
 - `lec8-tegning.tsx` har gamle BFS- og DFS-simuleringer som ikke brukes lenger. De kan ryddes når forelesning 12 er gjennomgått.
 - `SimSCC` i `forelesning-12/sim-ekstra.tsx` brukes ikke av F8 lenger.
+
+## Status: forelesning 8, runde 2026-11-28 (ikke klar for godkjenning)
+
+**Forelesning 8 er ikke godkjent og ikke ferdig kvalitetssikret.** Den er ikke sendt til godkjenning. Åpne punkter står nederst.
+
+**Kilder studert i nettleseren (åpnet, ikke bare søkeresultater):**
+- *VisuAlgo, Graph Data Structures* (`visualgo.net/en/graphds`): graf, nabomatrise og nabolister side om side, med samme graf. Brukt for representasjonsfiguren i tema 1.
+- *VisuAlgo, Graph Traversal* (`visualgo.net/en/dfsbfs`): rettet graf med piler, kildenoden merket «source», og kallet `DFS(0)` vist ved siden av grafen. Stegene med fargeendringer er ikke sett, fordi fanen ikke var i forgrunnen.
+- *USFCA Galles, BFS* (`BFS.html`): køen vises som en rad med bokser øverst til venstre, Parent- og Visited-tabeller under, og aktivt element markeres med rød ramme.
+- *USFCA Galles, DFS* (`DFS.html`): Parent- og Visited-tabeller. Kallstakken er ikke sett, fordi visningen var tom ved stopp.
+
+Valget: noder som sirkler, kø og kallstakk som bokser, og d/f ved hver node. Dette er det samme som i VisuAlgo og Galles.
+
+**Faglig kontroll som er gjort:**
+- Pseudokoden for BFS, DFS, DFS-Visit, Topological-Sort, Strongly-Conn-Comp og Print-Path er gjengitt med samme linjenummer som CLRS 4th ed. og dokumentasjonen fra forrige runde. **Ikke sammenlignet mot lysarkene i denne runden.** PDF-ene er ikke lastet ned, så dette gjenstår.
+- Alle steg i simuleringene er lest av i nettleseren: BFS 85 steg, DFS 33, topologisk sortering 55 og SCC 95. Banner, aktiv pseudokodelinje, kø, kallstakk og kantklassifisering stemmer med algoritmen.
+- Tidsstempler stemmer med eksemplene: DFS `u[1/8] v[2/7] w[9/12] x[4/5] y[3/6] z[10/11]`. Topologisk sortering `1/8, 2/5, 3/4, 6/7, 9/10, 11/16, 12/15, 13/14, 17/18` og listen `sokker, truse, bukse, sko, klokke, skjorte, belte, slips, jakke`. SCC `{1, 2, 5}, {3, 4}, {6, 7}, {8}`.
+- BFS-avstandene `s=0, r=w=1, v=t=x=2, u=y=3` og forgjengerne stemmer.
+
+**Teknisk:**
+- Konsollfeilen `Cannot access 'CL'` skyldtes importsyklusen registry → forelesning 8 → `felles-algoritmefigurer`. `CL` er flyttet til importfri `felles-farger.ts` og re-eksporteres. Forelesning 1–7 er ikke endret.
+- Konsollen viser fortsatt `Cannot access 'MS_A'` i forelesning 3. Det er en annen importsyklus i en godkjent forelesning, og den er ikke endret.
+- Build og lint er grønne. Tester: 100 bestått.
+- `Vars` har fått et valgfritt fjerde felt for variabelklasse. Det brukes bare av forelesning 8, så de andre forelesningene er uendret.
+
+**Visuell kontroll (Chrome, 1416 × 840, og innebygd nettleser):**
+- BFS: figur, kø, d/π-tabell, navigasjonsknapper og pseudokode vises samtidig. Stegene 1–4 og sluttilstanden er sett som skjermbilder.
+- DFS: steg 14 og sluttilstanden er sett. Topologisk sortering: steg 55 er sett. SCC: sluttilstanden er sett.
+- Mobil (375 px) og nettbrett (768 px) er emulert. Ingen temasider har sideoverløp. Simuleringen er bare sett øverst på mobil.
+
+**Åpne punkter (må gjøres før godkjenning):**
+1. **Høyre kolonne scroller på desktop** i BFS, DFS, topologisk sortering og SCC. Variabelpanelet ligger under pseudokoden og er ikke synlig samtidig med den. Løsning krever endring i den delte `AlgoPlayer` eller kortere pseudokode. Ikke gjort, fordi `AlgoPlayer` brukes av godkjente forelesninger.
+2. **Steg-for-steg-skjermbilder** er ikke tatt for alle steg. Gjenstår for BFS, DFS, topologisk sortering og SCC.
+3. **Lysarkene er ikke sjekket** for pseudokode og figurer (lysark 130, 161, 866–868, 352–354, 913–915).
+4. **Mobil og nettbrett:** visuell kontroll av simuleringene gjenstår.
+5. **Øving 8, eksamenskort og eksamensrepetisjon** er ikke gjennomgått faglig. Instruksjonen sier at øving og eksamen ikke gjennomgås ennå. Fargene i eksamensrepetisjonen er endret.
+6. **Z1–Z10** er ikke kontrollert punktvis mot pensumheftet, fordi heftet ikke er lastet ned i denne runden.
+7. **Algoritmebanken:** BFS, DFS, Topological-Sort og SCC har fått kjøretid, korrekthet og egenskaper. Det er ikke gjort en fullstendig gjennomgang av alle feltene.
+8. **Rød tekst i kodepanelet** («usant → neste nabo») kommer fra den delte `CodePanel` og er ikke endret.
+9. **Ny aktiv kantfarge** (mørk, `EK_CUR`): kontrolleres visuelt sammen med punkt 2.
 
 ## Status: forelesning 9 (minimale spenntrær)
 
