@@ -41,6 +41,11 @@ Insertion-Sort i forelesning 1 er referansen. Den er godkjent av Julie 2026-11-2
 
 Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur, markeringer og layout) og `forelesninger.css` (`.sqel`).
 
+**Godkjente referansesimuleringer (2026-11-28).** Disse to er referanser for alle nye og rettede simuleringer, og de skal brukes som visuell og pedagogisk mal:
+- **Insertion-Sort** (forelesning 1): referanse for arrayvisualisering, vertikal utvikling, fargekoding og elementmarkeringer.
+- **Merge-Sort** (forelesning 3): referanse for rekursjonstrær, delarrayer, hjelpearrayer (L og R med ∞-vaktpost) og fleksibel plassering av den gule forklaringsboksen (under illustrasjonen, se regel 20).
+- Desktopvisningen av begge er godkjent og skal ikke endres uten at Julie ber om det. Nye simuleringer skal ikke gjenta de visuelle problemene som er påpekt i disse.
+
 ### Elementer og bokser
 1. **Kvadratiske elementbokser.** Samme størrelse (40 × 40 px) for alle elementer. Boksene strekkes aldri for å fylle bredden.
 2. **Svart er standard.** Elementbokser uten spesiell rolle har svart ramme, svart tall og nøytral bakgrunn. Elementer i `A` er ikke turkise eller grønne som standard.
@@ -76,6 +81,11 @@ Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur,
 24. **Hele simuleringen synlig samtidig (obligatorisk på desktop).** Ved 1280 × 900 px skal illustrasjonen, hele pseudokoden, hele den gule boksen, variabelpanelet og navigasjonsknappene være synlige samtidig, uten intern scrolling i simuleringen og så langt det er praktisk uten at siden må scrolles. Hvis det ikke lar seg gjøre, skrives årsaken i statusblokken. Bruk tilgjengelig plass før bokser, tekst eller pseudokode gjøres mindre.
 25. **Visuell kontroll er obligatorisk.** Før en simulering godkjennes, åpnes den i nettleseren, og hvert steg kontrolleres på et korrekt og oppdatert skjermbilde. Stegnummeret i skjermbildet («Steg N/M») må stemme med steget som kontrolleres. Et forsinket skjermbilde fra forrige steg teller ikke som kontroll. Kontrollen gjelder helheten: at alt er synlig, at ingenting er utenfor skjermen, at plassen er brukt godt, at forklaringene er lesbare, at posisjonene er stabile, og at markører, piler og farger stemmer med pseudokoden og forklaringen.
 26. **Kontrollen dokumenteres.** Statusblokken for forelesningen sier hvilke steg som er kontrollert visuelt, og hvilke som ikke er det. Steg som bare er sett i en forsinket visning, regnes ikke som kontrollert før de er tatt om.
+27. **Minst mulig tekst, mange pedagogiske figurer.** Figuren, markeringene og fargene bærer forklaringen der det er mulig. Den gule boksen er kort. En figur som viser samme sak som teksten, er bedre enn en lang tekst.
+28. **Alle nødvendige matematiske mellomsteg vises.** Innsetting av verdier, forenkling og logaritmer skrives ut steg for steg, med ett steg per linje. Ingen mellomregning hoppes over.
+29. **Dekke pensum, men ikke mer.** Hele pensum for forelesningen skal dekkes. Stoff utenfor pensum tas ikke med. Dette kontrolleres mot pensumheftet, lysarkene og øvingene.
+30. **Layout tilpasses hver algoritme.** Reglene 18–24 er felles, men plasseringen av figur, pseudokode, variabelpanel og gul boks velges for den enkelte algoritmen, med de godkjente referansesimuleringene som mal.
+31. **Responsiv kontroll.** Simuleringene kontrolleres på 375 px (mobil) og 768 px (nettbrett) uten sideoverløp, og med figuren og teksten lesbar. Endringer for mobil og nettbrett skal ikke endre den godkjente desktopvisningen.
 
 ## Variabelforklaringer og synlig pseudokode (gjelder alle simuleringer)
 
@@ -92,7 +102,8 @@ Kilde for de visuelle detaljene: `forelesning-01/lec1-insertion-sim.tsx` (figur,
 - Før en simulering bygges eller endres, søkes det etter etablerte pedagogiske visualiseringer av algoritmen (for eksempel VisuAlgo,
   Algorithm Visualizer, UCR og universitetskurs). Det skal vises hvordan de viser oppdeling, rekursjon, sammenslåing og markeringer.
 - Visualiseringene brukes som inspirasjon. Faglig grunnlag er fortsatt NTNUs pensumhefte, forelesningsslidene og CLRS.
-- Kilder og hva som er tatt med, skrives i kvalitetsdokumentet for forelesningen.
+- Søkeresultater er ikke nok. Relevante visualiseringer og undervisningsressurser åpnes og studeres i nettleseren. Kildene skrives i kvalitetsdokumentet med hva som ble studert og hva som ble tatt med.
+- De godkjente referansesimuleringene (Insertion-Sort og Merge-Sort) er første valg som mal for layout og fargekoding.
 
 ## Eksamen og øving
 
