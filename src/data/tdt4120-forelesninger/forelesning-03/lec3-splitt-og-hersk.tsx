@@ -51,6 +51,7 @@ export function qtSteps(A, rnd) {
   const steps = [], T = {};
   let nid = 0, cmp = 0, colNo = 0, curWork = null, cur = null;
   const L = rnd ? "R" : "QS";
+  const QN = rnd ? "RANDOMIZED-QUICKSORT" : "QUICKSORT";
   const newNode = (arr, kind, lab, filled, p, r) => {
     const id = ++nid;
     T[id] = { arr: arr.slice(), kind, lab: lab || null, col: null, j: null, pv: null, done: false, L: null, P: null, R: null, filled: arr.map(() => !!filled), p, r };
@@ -64,7 +65,7 @@ export function qtSteps(A, rnd) {
   // Kall på en tom deltabell (p > r): ingen node, bare basistilfellet.
   const emptyCall = (k, p, r) => {
     cur = null;
-    snap({ line: `${L}${k}`, banner: `QUICKSORT(A, ${p}, ${r}): kallet på en tom deltabell`, what: "Det er ingen tall å dele.", why: "", vars: [["p", p, "v-p"], ["r", r, "v-r"]] });
+    snap({ line: `${L}${k}`, banner: `${QN}(A, ${p}, ${r}): kallet på en tom deltabell`, what: "Det er ingen tall å dele.", why: "", vars: [["p", p, "v-p"], ["r", r, "v-r"]] });
     snap({ line: `${L}1`, banner: `p = ${p} og r = ${r}: if p < r er falsk`, what: "Basistilfellet: en tom deltabell deles ikke videre.", why: "", vars: [["p", p, "v-p"], ["r", r, "v-r"]] });
   };
   newNode(A, "node", null, true, 1, A.length);
@@ -137,10 +138,10 @@ export function qtSteps(A, rnd) {
     curWork = null;
     n.done = true;
     // Linje 3: rekursivt kall på venstre del. Hele kallet gjennomføres før linje 4.
-    if (Lid) { cur = Lid; snap({ line: `${L}3`, banner: `QUICKSORT(A, p, q − 1): venstre deltabell [${Lv.join(", ")}]`, what: "Vi jobber nå med venstre node.", why: "", vars: [["p", pA, "v-p"], ["r", q - 1, "v-r"]] }); split(Lid); }
+    if (Lid) { cur = Lid; snap({ line: `${L}3`, banner: `${QN}(A, p, q − 1): venstre deltabell [${Lv.join(", ")}]`, what: "Vi jobber nå med venstre node.", why: "", vars: [["p", pA, "v-p"], ["r", q - 1, "v-r"]] }); split(Lid); }
     else emptyCall(3, pA, q - 1);
     // Linje 4: rekursivt kall på høyre del.
-    if (Rid) { cur = Rid; snap({ line: `${L}4`, banner: `QUICKSORT(A, q + 1, r): høyre deltabell [${Rv.join(", ")}]`, what: "Når venstre del er ferdig, jobber vi med høyre node.", why: "", vars: [["p", q + 1, "v-p"], ["r", rA, "v-r"]] }); split(Rid); }
+    if (Rid) { cur = Rid; snap({ line: `${L}4`, banner: `${QN}(A, q + 1, r): høyre deltabell [${Rv.join(", ")}]`, what: "Når venstre del er ferdig, jobber vi med høyre node.", why: "", vars: [["p", q + 1, "v-p"], ["r", rA, "v-r"]] }); split(Rid); }
     else emptyCall(4, q + 1, rA);
   }
   split(1);
@@ -202,6 +203,33 @@ export function QtNode({ T, id, labelColor, label, active }) {
   );
 }
 export const QT_STEPS = qtSteps([9, -3, 5, 2, 6, 8, -6, 1, 3]);
+// Skalerer treet ned, slik at det får plass i kolonnen uten vannrett rulling. Brukes av begge Quicksort-simuleringene.
+function TreeFit({ children }) {
+  const outer = React.useRef(null), inner = React.useRef(null);
+  const [z, setZ] = React.useState(1);
+  React.useLayoutEffect(() => {
+    const measure = () => {
+      const o = outer.current, i = inner.current;
+      if (!o || !i) return;
+      const have = o.clientWidth;
+      const need = i.getBoundingClientRect().width / z;   // bredde uten zoom
+      const s = need > have ? Math.max(0.45, have / need) : 1;
+      if (Math.abs(s - z) > 0.001) setZ(s);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (outer.current) ro.observe(outer.current);
+    return () => ro.disconnect();
+  });
+  return (
+    <div ref={outer} style={{ width: "100%" }}>
+      <div ref={inner} style={{ display: "flex", justifyContent: "flex-start", width: "max-content", zoom: z }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export function QsTreeSim() {
   return (
     <AlgoPlayer title="Quicksort: rekursjonstreet, steg for steg" steps={QT_STEPS} codeLines={QS_CODE} fit
@@ -209,9 +237,9 @@ export function QsTreeSim() {
       intro={"Hver deltabell er en node. Pivot er tallet helt til høyre i noden. Under splitten blir venstre del til venstre, pivot står i midten, og høyre del til høyre."}
       render={st => (
         <div className="tree-scroll" style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
-          <div style={{ display: "flex", justifyContent: "flex-start", minWidth: "max-content" }}>
+          <TreeFit>
             <QtNode T={st.nodes} id={st.root} active={st.active} />
-          </div>
+          </TreeFit>
           {st.sorted && (
             <div style={{ marginTop: 18, borderTop: "1px dashed var(--line)", paddingTop: 12 }}>
               <div style={{ fontSize: 14, fontWeight: 800, color: "#16a34a", marginBottom: 6 }}>Sortert tabell</div>
@@ -251,9 +279,9 @@ export function QsRandSim() {
                 </div>
               </div>
             )}
-            <div style={{ display: "flex", justifyContent: "flex-start", minWidth: "max-content" }}>
+            <TreeFit>
               <QtNode T={st.nodes} id={st.root} active={st.active} />
-            </div>
+            </TreeFit>
             {st.sorted && (
               <div style={{ marginTop: 18, borderTop: "1px dashed var(--line)", paddingTop: 12 }}>
                 <div style={{ fontSize: 14, fontWeight: 800, color: "#16a34a", marginBottom: 6 }}>Sortert tabell</div>
@@ -532,7 +560,7 @@ export const LECTURE3 = {
               {rt("4. Legg sammen alle nivåene. Det gir totalkostnaden.")}
             </div>
 
-            <h4>{rt("a) Bisect: $T(n) = T(\frac{n}{2}) + 1$, med $n = 8$")}</h4>
+            <h4>{rt("a) Bisect: $T(n) = T(\\frac{n}{2}) + 1$, med $n = 8$")}</h4>
             <Treg rows={[
               { bokser: ["8"], kost: "kostnad $1$", label: "Nivå 1: ett kall med størrelse 8" },
               { bokser: ["4"], kost: "kostnad $1$", label: "Nivå 2: ett kall med størrelse 4" },
@@ -541,7 +569,7 @@ export const LECTURE3 = {
             ]} total={"Sum: $1 + 1 + 1 + 1 = 4 = \\lg 8 + 1$"} />
             <div className="small">{rt("Hvert nivå halverer størrelsen, så nivå $i$ har størrelse $n / 2^{i-1}$. Vi er ferdige når størrelsen er 1. Det gir $\\lg n + 1$ nivåer, og hvert koster 1. Derfor er $T(n) = \\lg n + 1 = \\Theta(\\lg n)$.")}</div>
 
-            <h4>{rt("b) Merge-Sort: $T(n) = 2\,T(\frac{n}{2}) + n$, med $n = 8$")}</h4>
+            <h4>{rt("b) Merge-Sort: $T(n) = 2\\,T(\\frac{n}{2}) + n$, med $n = 8$")}</h4>
             <Treg rows={[
               { bokser: ["8"], kost: "$1 \\cdot 8 = 8$", label: "Nivå 1: ett kall, størrelse 8. Flettingen koster $n = 8$" },
               { bokser: ["4", "4"], kost: "$2 \\cdot 4 = 8$", label: "Nivå 2: to kall, størrelse 4 hver" },
@@ -553,7 +581,7 @@ export const LECTURE3 = {
             <h4>{rt("c) Quicksort i verste tilfelle: $T(n) = T(n - 1) + n$, med $n = 5$")}</h4>
             <Treg rows={[
               { bokser: ["5"], kost: "kostnad $5$", label: "Nivå 1: pivot havner ytterst, så det ene kallet har størrelse 4" },
-              { bokser: ["4"], kost: "kostnad $4$", label: "Nivå 2: størrelse 3 igjen etter partisjonen" },
+              { bokser: ["4"], kost: "kostnad $4$", label: "Nivå 2: kallet har størrelse 4. Pivot havner ytterst, så neste kall har størrelse 3" },
               { bokser: ["3"], kost: "kostnad $3$", label: "Nivå 3: størrelse 2" },
               { bokser: ["2"], kost: "kostnad $2$", label: "Nivå 4: størrelse 1" },
               { bokser: ["1"], kost: "kostnad $1$", label: "Nivå 5: grunntilfellet" }
@@ -651,7 +679,7 @@ export const LECTURE3 = {
               { h: "Med n = 7", goal: "antall runder.", rows: [
                 { lab: "Vi finner $\\lg 7$ ved å sammenligne med $2^2 = 4$ og $2^3 = 8$", m: "2^2 = 4 < 7 < 8 = 2^3 \\quad\\Rightarrow\\quad 2 < \\lg 7 < 3" },
                 { lab: "Vi runder opp, siden en runde til trengs for å nå 1 tall", m: "\\lg 7 \\approx 2{,}81 \\quad\\Rightarrow\\quad 3 \\text{ runder}" }
-              ], res: "3 runder, altså 3 sammenligninger." },
+              ], res: "3 runder." },
               { h: "Svar", goal: "$T(n)$.", rows: [
                 { lab: "Utregning", m: "T(n) = \\Theta(\\lg n)" }
               ], res: "$T(n) = \\Theta(\\lg n)$." }
@@ -800,7 +828,7 @@ export const LECTURE3 = {
                 { lab: "Rekurrensen fra oppgaven", m: sub("2", "2", "", Tf("n")) },
                 { lab: "Les av verdiene", m: Ta("a") + " = " + Ta("2") + ",\\quad " + Tb("b") + " = " + Tb("2") + ",\\quad " + Tf("f(n)") + " = " + Tf("n") },
                 { lab: "Generell form for f(n)", m: FG },
-                { lab: "Innsatt", m: Tf("n") + " = n^{" + Td("1") + "}\\,\\lg^{" + Tk("0") + "} n \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("1") + ",\; " + Tk("k") + " = " + Tk("0") }
+                { lab: "Innsatt", m: Tf("n") + " = n^{" + Td("1") + "}\\,\\lg^{" + Tk("0") + "} n \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("1") + ",\\; " + Tk("k") + " = " + Tk("0") }
               ]},
               { h: "Regn ut c", goal: "$c$.", rows: [
                 { lab: "Generell formel. Regel: $b^c = a$ betyr at $c$ er potensen som gir $a$.", m: CG },
@@ -808,7 +836,7 @@ export const LECTURE3 = {
                 { lab: "Utregning: $" + Tb("2") + "^{" + Tc("c") + "} = " + Ta("2") + "$, og $" + Ta("2") + " = " + Tb("2") + "^1$", m: Tb("2") + "^{" + Tc("c") + "} = " + Tb("2") + "^{1} \\quad\\Rightarrow\\quad " + Tc("c") + " = 1" }
               ], res: "$c = 1$." },
               { h: "Sammenlign d og c", goal: "tilfellet.", rows: [
-                { lab: "Betingelser: $d < c$ gir tilfelle 1, $d = c$ gir tilfelle 2, $d > c$ gir tilfelle 3.", m: Td("d") + " \;\\text{ og }\; " + Tc("c") },
+                { lab: "Betingelser: $d < c$ gir tilfelle 1, $d = c$ gir tilfelle 2, $d > c$ gir tilfelle 3.", m: Td("d") + " \\;\\text{ og }\\; " + Tc("c") },
                 { lab: "Innsatt", m: Td("1") + " = " + Tc("1") + " \\quad\\Rightarrow\\quad d = c" },
                 { lab: "Tilfelle 2 krever $f(n) = \\Theta(n^{c}\\lg^{k} n)$ med $k \\ge 0$. Her: $n = \\Theta(n^{" + Tc("1") + "}\\lg^{" + Tk("0") + "} n)$, og $" + Tk("0") + " \\ge 0$.", m: "n = \\Theta(n^{" + Tc("1") + "}\\lg^{" + Tk("0") + "} n)" }
               ], res: "tilfelle 2." },
@@ -827,7 +855,7 @@ export const LECTURE3 = {
                 { lab: "Rekurrensen fra oppgaven", m: sub("3", "2", "", Tf("n")) },
                 { lab: "Les av verdiene", m: Ta("a") + " = " + Ta("3") + ",\\quad " + Tb("b") + " = " + Tb("2") + ",\\quad " + Tf("f(n)") + " = " + Tf("n") },
                 { lab: "Generell form for f(n)", m: FG },
-                { lab: "Innsatt", m: Tf("n") + " = n^{" + Td("1") + "}\\,\\lg^{" + Tk("0") + "} n \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("1") + ",\; " + Tk("k") + " = " + Tk("0") }
+                { lab: "Innsatt", m: Tf("n") + " = n^{" + Td("1") + "}\\,\\lg^{" + Tk("0") + "} n \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("1") + ",\\; " + Tk("k") + " = " + Tk("0") }
               ]},
               { h: "Regn ut c", goal: "$c$.", rows: [
                 { lab: "Generell formel. Regel: $c = \\log_b a = \\frac{\\lg a}{\\lg b}$, og $\\lg 2 = 1$.", m: CG + " = \\frac{\\lg " + Ta("a") + "}{\\lg " + Tb("b") + "}" },
@@ -852,7 +880,7 @@ export const LECTURE3 = {
                 { lab: "Generell formel", m: STD },
                 { lab: "Rekurrensen fra oppgaven", m: sub("32", "4", "", "3n^3 + 7n") },
                 { lab: "Les av verdiene", m: Ta("a") + " = " + Ta("32") + ",\\quad " + Tb("b") + " = " + Tb("4") + ",\\quad " + Tf("f(n)") + " = " + Tf("3n^3 + 7n") },
-                { lab: "Generell form for f(n), og innsatt. Lavere ledd kan ikke bli større enn $n^3$ for $n \\ge 1$, så $f(n) = \\Theta(n^3)$.", m: Tf("3n^3 + 7n") + " = \\Theta(n^{" + Td("3") + "}) \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("3") + ",\; " + Tk("k") + " = " + Tk("0") },
+                { lab: "Generell form for f(n), og innsatt. Lavere ledd kan ikke bli større enn $n^3$ for $n \\ge 1$, så $f(n) = \\Theta(n^3)$.", m: Tf("3n^3 + 7n") + " = \\Theta(n^{" + Td("3") + "}) \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("3") + ",\\; " + Tk("k") + " = " + Tk("0") },
                 { lab: "Begrunnelse for $\\Theta(n^3)$: $3n^3 \\le 3n^3 + 7n \\le 3n^3 + 7n^3 = 10n^3$ for $n \\ge 1$.", m: "3n^3 \\le 3n^3 + 7n \\le 10n^3" }
               ]},
               { h: "Regn ut c", goal: "$c$.", rows: [
@@ -886,7 +914,7 @@ export const LECTURE3 = {
                 { lab: "Rekurrensen fra oppgaven", m: sub("2", "4", "", "\\sqrt{n\\lg n}") },
                 { lab: "Les av verdiene", m: Ta("a") + " = " + Ta("2") + ",\\quad " + Tb("b") + " = " + Tb("4") + ",\\quad " + Tf("f(n)") + " = " + Tf("\\sqrt{n\\lg n}") },
                 { lab: "Regler: $\\sqrt{xy} = \\sqrt{x}\\sqrt{y}$ og $\\sqrt{x} = x^{1/2}$", m: Tf("\\sqrt{n\\lg n}") + " = \\sqrt{n}\\cdot\\sqrt{\\lg n} = n^{1/2}\\,\\lg^{1/2} n" },
-                { lab: "Generell form for f(n), og innsatt", m: FG + " \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("\\tfrac{1}{2}") + ",\; " + Tk("k") + " = " + Tk("\\tfrac{1}{2}") }
+                { lab: "Generell form for f(n), og innsatt", m: FG + " \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("\\tfrac{1}{2}") + ",\\; " + Tk("k") + " = " + Tk("\\tfrac{1}{2}") }
               ]},
               { h: "Regn ut c", goal: "$c$.", rows: [
                 { lab: "Generell formel", m: CG + ",\\qquad " + Tb("b") + "^{" + Tc("c") + "} = " + Ta("a") },
@@ -911,7 +939,7 @@ export const LECTURE3 = {
                 { lab: "Generell formel", m: STD },
                 { lab: "Rekurrensen fra oppgaven", m: sub("1", "2", "", "1") },
                 { lab: "Les av verdiene", m: Ta("a") + " = " + Ta("1") + ",\\quad " + Tb("b") + " = " + Tb("2") + ",\\quad " + Tf("f(n)") + " = " + Tf("1") },
-                { lab: "Generell form, og innsatt: $1 = n^{0}\\lg^{0} n$", m: FG + " \\quad\\Rightarrow\\quad " + Tf("1") + " = n^{" + Td("0") + "}\\lg^{" + Tk("0") + "} n \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("0") + ",\; " + Tk("k") + " = " + Tk("0") }
+                { lab: "Generell form, og innsatt: $1 = n^{0}\\lg^{0} n$", m: FG + " \\quad\\Rightarrow\\quad " + Tf("1") + " = n^{" + Td("0") + "}\\lg^{" + Tk("0") + "} n \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("0") + ",\\; " + Tk("k") + " = " + Tk("0") }
               ]},
               { h: "Regn ut c", goal: "$c$.", rows: [
                 { lab: "Generell formel", m: CG + ",\\qquad " + Tb("b") + "^{" + Tc("c") + "} = " + Ta("a") },
@@ -983,7 +1011,7 @@ export const LECTURE3 = {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 8 }}>
               <Kort c={MK.t1}><div style={{ color: MK.t1, fontWeight: 800 }}>Tilfelle 1</div>{T(mc("d", "d") + " < " + mc("c", "c") + " \\Rightarrow \\Theta(n^{" + mc("c", "c") + "})")}</Kort>
-              <Kort c={MK.t2}><div style={{ color: MK.t2, fontWeight: 800 }}>Tilfelle 2</div>{T(mc("d", "d") + " = " + mc("c", "c") + " \\Rightarrow \\Theta(n^{" + mc("c", "c") + "}\\lg n)")}</Kort>
+              <Kort c={MK.t2}><div style={{ color: MK.t2, fontWeight: 800 }}>Tilfelle 2</div>{T(mc("d", "d") + " = " + mc("c", "c") + " \\Rightarrow \\Theta(n^{" + mc("c", "c") + "}\\lg^{" + mc("k", "k") + "+1} n)," + " \\; " + mc("k", "k") + " \\ge 0")}</Kort>
               <Kort c={MK.t3}><div style={{ color: MK.t3, fontWeight: 800 }}>Tilfelle 3</div>{T(mc("d", "d") + " > " + mc("c", "c") + " \\Rightarrow \\Theta(" + mc("f", "f(n)") + ")")}</Kort>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center" }}>
