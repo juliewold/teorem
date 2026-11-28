@@ -256,35 +256,69 @@ function qtFrameSteps(steps) {
   return steps;
 }
 // Figuren: arbeidskopi (randomisert), treet og den sorterte tabellen nederst. Ingen legende.
-function QtFigure({ st, work }) {
+// Figuren har fast størrelse fra første steg. Den endelige tabellen tegnes usynlig først, og stegene tegnes oppå den.
+// Treet vokser da nedover uten å flytte resten av simuleringen. Arbeidskopien og den sorterte raden reserveres også.
+const QT_CELL = (v, border, bg, key) => (
+  <div key={key} style={{ width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + border, borderRadius: 8, background: bg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>
+);
+function QtFigure({ st, fin, reserveWork }) {
+  const finArr = fin.nodes[fin.root].arr;
+  const work = st.work;
+  const wRow = work || finArr;
   return (
     <div className="tree-scroll" style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
-      {work && (
-        <div style={{ marginBottom: 14 }}>
+      {reserveWork && (
+        <div style={{ marginBottom: 14, visibility: work ? "visible" : "hidden" }}>
           <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)", marginBottom: 4 }}>Arbeidskopi (RANDOMIZED-PARTITION)</div>
           <div style={{ display: "flex", gap: 4 }}>
-            {work.map((v, k) => <div key={k} style={{ width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + (k === work.length - 1 ? "#4f46e5" : "var(--fg)"), borderRadius: 8, background: k === work.length - 1 ? "#e0e7ff" : "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>)}
+            {wRow.map((v, k) => QT_CELL(v, k === wRow.length - 1 ? "#4f46e5" : "var(--fg)", k === wRow.length - 1 ? "#e0e7ff" : "var(--surface)", k))}
           </div>
         </div>
       )}
       <TreeFit>
-        <QtNode T={st.nodes} id={st.root} active={st.active} />
-      </TreeFit>
-      {st.sorted && (
-        <div style={{ marginTop: 18, borderTop: "1px dashed var(--line)", paddingTop: 12 }}>
-          <div style={{ fontSize: 14, fontWeight: 800, color: BOX_GREEN, marginBottom: 6 }}>Sortert tabell</div>
-          <div style={{ display: "flex", gap: 4 }}>
-            {st.sorted.map((v, k) => <div key={k} style={{ width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + BOX_GREEN, borderRadius: 8, background: BOX_GREEN_BG, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>)}
+        <div style={{ position: "relative" }}>
+          <div style={{ visibility: "hidden" }} aria-hidden="true"><QtNode T={fin.nodes} id={fin.root} /></div>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 0, display: "flex", justifyContent: "center" }}>
+            <QtNode T={st.nodes} id={st.root} active={st.active} />
           </div>
         </div>
-      )}
+      </TreeFit>
+      <div style={{ marginTop: 18, borderTop: "1px dashed var(--line)", paddingTop: 12 }}>
+        <div style={{ fontSize: 14, fontWeight: 800, color: st.sorted ? BOX_GREEN : "var(--muted)", marginBottom: 6 }}>Sortert tabell</div>
+        <div style={{ display: "flex", gap: 4 }}>
+          {finArr.map((_, k) => (st.sorted
+            ? QT_CELL(st.sorted[k], BOX_GREEN, BOX_GREEN_BG, k)
+            : <div key={k} style={{ width: 40, height: 40, boxSizing: "border-box", border: "2px dashed #94a3b8", borderRadius: 8 }} />))}
+        </div>
+      </div>
     </div>
   );
 }
 
+// Variabelpanelet forklarer hver variabel. Det samme gjelder begge Quicksort-simuleringene.
+const QS_VARHELP = [
+  ["p", "første indeks i deltabellen", VAR3.p, "val"],
+  ["r", "siste indeks i deltabellen", VAR3.r, "val"],
+  ["q", "pivotens plass etter splitten", VAR3.q, "val"],
+  ["x", "pivot: tallet vi deler etter", VAR3.x, "val"],
+  ["i", "grensen for tall som er ≤ x", VAR3.i, "val"],
+  ["j", "tallet vi undersøker nå", VAR3.j, "val"]
+];
+
 export function QsTreeSim() {
   const steps = React.useMemo(() => qtFrameSteps(QT_STEPS), []);
-  return <SimFrame steps={steps} codeLines={QS_CODE} codeH={380} renderFigure={st => <QtFigure st={st} />} />;
+  const fin = steps[steps.length - 1];
+  return (
+    <SimFrame
+      steps={steps}
+      codeLines={QS_CODE}
+      pseudoMaxH="none"
+      explUnder
+      explH={112}
+      varHelp={QS_VARHELP}
+      renderFigure={st => <QtFigure st={st} fin={fin} />}
+    />
+  );
 }
 
 // Randomized-Quicksort: samme tre, samme starttabell og samme fargeregler som QsTreeSim. Bare pivotvalget er tilfeldig.
@@ -295,12 +329,22 @@ export function QsRandSim() {
   // Første kjøring bruker fast tallfølge, så figuren er den samme hver gang. "Ny tilfeldig kjøring" bruker Math.random.
   const [run, setRun] = React.useState(0);
   const steps = React.useMemo(() => qtFrameSteps(run === 0 ? QT_RAND_STEPS : qtSteps([9, -3, 5, 2, 6, 8, -6, 1, 3], Math.random)), [run]);
+  const fin = steps[steps.length - 1];
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 6 }}>
         <button onClick={() => setRun(r => r + 1)} style={{ minHeight: 34 }}>Ny tilfeldig kjøring</button>
       </div>
-      <SimFrame key={run} steps={steps} codeLines={RQ_CODE} codeH={380} renderFigure={st => <QtFigure st={st} work={st.work} />} />
+      <SimFrame
+        key={run}
+        steps={steps}
+        codeLines={RQ_CODE}
+        pseudoMaxH="none"
+        explUnder
+        explH={112}
+        varHelp={QS_VARHELP}
+        renderFigure={st => <QtFigure st={st} fin={fin} reserveWork />}
+      />
     </div>
   );
 }
