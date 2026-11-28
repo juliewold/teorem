@@ -11,7 +11,8 @@ pensumsjekklister. Dekning, status og åpne punkter står her.
 - Godkjenningsstatus og restpunkter står under «Godkjenningsstatus og restpunkter».
 - Godkjente referanser: Insertion-Sort (forelesning 1), Merge-Sort (forelesning 3) og forelesning 4 (Counting-, Radix-, Bucket-Sort og Randomized-Select). De skal ikke endres uten at Julie ber om det.
 - Alt arbeid gjøres lokalt. Ingenting pushes, merges, publiseres eller gjøres til PR uten at Julie ber om det. Utviklingsserveren skal kjøre. Commit i små, logiske commits, med engelske meldinger.
-- Forelesning 5 er godkjent. Forelesning 6 er under kvalitetssikring og venter på Julies godkjenning. Ikke begynn på forelesning 7, eksamens- eller øvingsoppgaver før Julie ber om det.
+- Forelesning 5 og forelesning 6 er godkjent av Julie 2026-11-28. Forelesning 7 skal startes i ny chat. Ikke begynn på forelesning 7, eksamens- eller øvingsoppgaver før Julie ber om det.
+- Permanente kvalitetskrav fra forelesning 6 står under «Permanente kvalitetskrav (fra forelesning 6)». De gjelder alle forelesninger fremover.
 
 ## Varig kvalitetskrav (gjelder alle forelesninger)
 
@@ -20,6 +21,18 @@ Julie har gitt dette kravet. Det gjelder alle forelesninger fremover, og det st�
 > Brukeren er nybegynner og skal lære pensum fra nettsiden. Brukerens godkjenning er primært en vurdering av pedagogikk, forståelighet og visuell utforming. Den erstatter aldri selvstendig faglig kvalitetssikring mot de offisielle kildene. Dette gjelder alle forelesninger fremover. Arbeid kun med forelesning 6 nå. Ikke endre andre forelesninger, ikke push, merge eller publiser. Fullfør kvalitetssikringen før du ber om godkjenning igjen. La utviklingsserveren fortsette å kjøre.
 
 Konsekvens: før en forelesning sendes til godkjenning, er den faglig kontrollert mot pensumheftet 2026, de offisielle lysarkene, CLRS 4th ed. og F1–F9 og Z1–Z10. Hvert steg i simuleringene er kontrollert i nettleseren med skjermbilde. Forklaringene er lest som en nybegynner ville lese dem. Julies godkjenning kommer etterpå og erstatter ikke denne kontrollen.
+
+## Permanente kvalitetskrav (fra forelesning 6)
+
+Disse kravene gjelder alle forelesninger fremover. De er lært av forelesning 6, der godkjenningen ble trukket tilbake to ganger før den ble gitt.
+
+- **Faglig kvalitetssikring er utviklerens ansvar, ikke Julies.** Julies godkjenning er primært en vurdering av pedagogikk, forståelighet og visuell utforming. Den erstatter ikke faglig kontroll mot pensumheftet 2026, de offisielle lysarkene, CLRS 4th ed. og F1–F9 og Z1–Z10.
+- **Fargekoding kontrolleres visuelt, ikke bare gjennom DOM og CSS.** Skjermbilde av hvert relevant steg er nødvendig. DOM-kontroll av farger er et supplement, ikke en erstatning.
+- **Skill mellom variabelfarger og aktive markeringer.** Variabelfargen brukes på tall og tekst. Aktiv markering er en ramme eller ring rundt elementet, ikke en ny farge på variabelen. En aktiv node skal ha samme tallfarge som sin variabel.
+- **Nettundersøkelse før simuleringene bygges.** Relevante visualiseringer skal undersøkes og dokumenteres før arbeidet starter, slik at valget av framstilling er begrunnet.
+- **Alle temasidene skal gjennomgås faglig og pedagogisk.** Ikke bare pseudokode, kjøretider og beregninger. Nye begreper skal forklares før de brukes, og det skal ikke være innhold utenfor pensum.
+- **Layouten tilpasses hver algoritme.** Det finnes ikke én fast layout. Den gule boksen kan stå under illustrasjonen eller i høyre kolonne, avhengig av hva som gir best utnyttelse av skjermen og best forståelse. Godkjente simuleringer er referanse, ikke mal.
+- **Julies godkjenning erstatter ikke faglig kvalitetssikring.** En godkjenning betyr at pedagogikk og visuell utforming er godkjent. Det betyr ikke at det faglige er kontrollert.
 
 ## Godkjenningsstatus og restpunkter
 
@@ -31,7 +44,7 @@ Konsekvens: før en forelesning sendes til godkjenning, er den faglig kontroller
 | 3 Splitt og hersk | Godkjent 2026-11-28. Restpunkter under. |
 | 4 Rangering i lineær tid | Godkjent 2026-11-28. Restpunkter under. |
 | 5 Heapsort og trær | Godkjent av Julie 2026-11-28. Restpunkter under. |
-| 6 Dynamisk programmering | Klar for godkjenning 2026-11-28, venter på Julie. Se «Status: forelesning 6, runde 5». Restpunkter etter forelesning 14 står der. |
+| 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
 | 7–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
@@ -806,6 +819,20 @@ Kilder: pensumheftet 2026 (E1–E6, kap. 6, 10.3 og 12), lysarkene `forelesn05_k
   På 375 px scroller figuren horisontalt inne i boksen. Dokumentet har ingen horisontal sidescrolling. Figuren er ikke bygget om, fordi den er delt med andre forelesninger.
 - Konsollen viste ved første innlasting React-advarsler om dupliserte nøkler. De kommer ikke når man bytter mellom sidene. Kilden er ikke funnet.
 - Lint: 4 advarsler, samme som før. Tester: 100 bestått. Build: bestått.
+
+## Status: forelesning 6, godkjent (2026-11-28)
+
+**Godkjent av Julie 2026-11-28.** Innhold og simuleringer er ikke endret etter godkjenningen. Den gule boksen står under illustrasjonen, og det er akseptert. Julie har bekreftet at godkjente Merge-Sort også gjør det. Layouten tilpasses hver algoritme, og simuleringene er ikke bygd om.
+
+Godkjenningen erstatter ikke faglig kvalitetssikring. Det faglige er kontrollert av utvikleren (se runde 5 nedenfor og de permanente kravene over).
+
+**Restpunkter (ikke til godkjenningen, men til sluttkontrollen etter forelesning 14):**
+1. Øving 6 og eksamensoppgavene er ikke gjennomgått, jf. instruksen. Oppgave 9, 20–22 og 24 er ikke avklart. Øvingskortene er ikke kontrollert mot løsningsforslag.
+2. Tema 6 (andre DP-problemer) bygger på eksamensoppgaver. Rekurrensene for ring-ryggsekk, ord i en tekst og splitting med minst kopiering er ikke kontrollert mot løsningsforslag.
+3. Mobil og nettbrett er ikke kontrollert steg for steg. Det er bare kontrollert at sidene ikke har sideoverløp.
+4. Cut-Rod- og KNAPSACK′-pseudokoden er kontrollert mot tekstutdraget fra lysarkene, ikke mot en ny bildekontroll av hver side.
+5. **Konsollfeil `MS_A` (teknisk restpunkt, ikke bekreftet ufarlig):** i nettleseren vises `ReferenceError: Cannot access 'MS_A' before initialization` i `forelesning-03/lec3-sim.tsx`, linje 465 og 840 (`msRun`). Feilen er logget også etter ny innlasting av `f3/4`, men Merge-Sort-siden vises og simuleringen har steg. Det er ikke bekreftet om feilen påvirker simuleringene i forelesning 3. Mistanken er en sirkulær import: `felles-simuleringer-clrs.tsx` → `felles-komponenter.tsx` → `registry` → `lec3-sim.tsx` → `felles-simuleringer-clrs.tsx`. Der kjøres `msRun()` ved modulinnlasting, før `MS_A` er initialisert. Dette er ikke bekreftet, og det er ikke endret i denne økten. Det må undersøkes og avklares før sluttkontrollen, uten at forelesning 3 endres nå.
+6. Konsollen viser også tidligere `Failed to reload`-meldinger for `lec6`-filer etter hot reload. Filene er ikke endret siste gang. De er fra den andre utviklingsserveren i mappen.
 
 ## Status: forelesning 6, runde 5 (2026-11-28, klar for godkjenning)
 
