@@ -11,7 +11,7 @@ import { VizLegend } from "./felles-algoritmevisualisering";
 
 // Kodepanel: viser bare blokken som er aktiv nå (og hovedprosedyren). "Vis hele" åpner resten.
 // Pseudokodepanelet er kompakt og rullbart: hele pseudokoden er med, og den aktive linjen rulles inn i synsfeltet.
-export function CodePanel({ lines, active, next, maxH = 380 }) {
+export function CodePanel({ lines, active, next, maxH = 380, dense = false }) {
   const boxRef = React.useRef(null);
   const actKey = active.map(String).join(",") + "|" + (next || []).map(x => String(x.n)).join(",");
   React.useEffect(() => {
@@ -25,13 +25,13 @@ export function CodePanel({ lines, active, next, maxH = 380 }) {
     <div ref={boxRef} style={{ position: "relative", border: "1px solid var(--line)", borderRadius: 10, background: "var(--surface)", fontSize: 15, overflow: "auto", maxHeight: maxH, overflowX: "auto" }}>
       <div style={{ position: "sticky", top: 0, zIndex: 1, padding: "4px 10px", background: "var(--line)", fontWeight: 800 }}>Pseudokode</div>
       {lines.map((l, k) => {
-        if (l.hdr) return <div key={k} style={{ padding: "4px 10px", fontWeight: 800, color: "var(--muted)", borderTop: "1px solid var(--line)" }}>{l.t}</div>;
+        if (l.hdr) return <div key={k} style={{ padding: dense ? "2px 10px" : "4px 10px", fontWeight: 800, color: "var(--muted)", borderTop: "1px solid var(--line)" }}>{l.t}</div>;
         const on = active.some(a => String(a) === String(l.n));
         const nx = (next || []).find(x => String(x.n) === String(l.n));
         const nxBg = nx ? (nx.c === "ja" ? "#dcfce7" : "#fee2e2") : "transparent";
         const nxTag = nx ? (nx.tag || (nx.c === "ja" ? "sant → denne" : "usant → denne")) : "";
         return (
-          <div key={k} data-active={on ? "1" : undefined} style={{ padding: "1px 10px", whiteSpace: "pre", fontFamily: "ui-monospace, Menlo, monospace", background: on ? "#fde68a" : nxBg, fontWeight: on || nx ? 800 : 400, color: "var(--fg)", lineHeight: 1.5, borderLeft: nx ? "4px solid " + (nx.c === "ja" ? "var(--green)" : "var(--red)") : "4px solid transparent" }}>
+          <div key={k} data-active={on ? "1" : undefined} style={{ padding: "1px 10px", whiteSpace: "pre", fontFamily: "ui-monospace, Menlo, monospace", background: on ? "#fde68a" : nxBg, fontWeight: on || nx ? 800 : 400, color: "var(--fg)", lineHeight: dense ? 1.3 : 1.5, borderLeft: nx ? "4px solid " + (nx.c === "ja" ? "var(--green)" : "var(--red)") : "4px solid transparent" }}>
             <span style={{ display: "inline-block", width: 26, color: "var(--muted)" }}>{l.ln || ""}</span>{colorPseudo(l.t)}
             {nx && <span style={{ display: "block", fontSize: 13, paddingLeft: 26, color: nx.c === "ja" ? "var(--green)" : "var(--red)" }}>→ {nxTag}</span>}
           </div>

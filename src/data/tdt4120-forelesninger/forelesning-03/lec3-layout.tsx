@@ -1,6 +1,7 @@
 // @ts-nocheck
 // Felles layout for forelesning 3, etter Insertion-Sort i forelesning 1 (godkjent referanse).
-// Venstre kolonne: illustrasjonen. Høyre kolonne: knapper, pseudokode, variabelpanel, gul forklaringsboks og tellere.
+// Standard: venstre kolonne er illustrasjonen, høyre kolonne har knapper, pseudokode, variabelpanel, gul forklaringsboks og tellere.
+// explUnder: den gule forklaringsboksen ligger under illustrasjonen i venstre kolonne (brukes for Merge-Sort).
 // Elementboksene er 40 × 40 px i figuren og 26 × 26 px i den gule boksen, med samme farge og ramme.
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
@@ -54,16 +55,16 @@ export const c = (role, s) => "[[" + role + ":" + s + "]]";
 
 // Variabelpanelet med forklaringer: hver variabel har fast plass, med navn, verdi og kort forklaring.
 // Forklaringen vises også når variabelen ikke har en aktiv verdi (–), så panelet ikke endrer høyde.
-function VarHelp({ items, st, extra }) {
+function VarHelp({ items, st, extra, rowH = 52 }) {
   const valOf = name => { const v = (st.vars || []).find(x => x[0] === name); return v ? v[1] : null; };
   return (
-    <div style={{ marginTop: 8, padding: "6px 8px", border: "1px solid var(--line)", borderRadius: 10, display: "grid", gridTemplateColumns: "1fr 1fr", gridAutoRows: "52px", columnGap: 12, rowGap: 2, alignContent: "start" }}>
+    <div style={{ marginTop: 8, padding: "6px 8px", border: "1px solid var(--line)", borderRadius: 10, display: "grid", gridTemplateColumns: "1fr 1fr", gridAutoRows: rowH + "px", columnGap: 12, rowGap: 2, alignContent: "start" }}>
       {items.map(([name, text, col, kind]) => {
         const v = extra && extra[name] !== undefined ? extra[name] : valOf(name);
         return (
           <div key={name} style={{ minWidth: 0, overflow: "hidden" }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: col, whiteSpace: "nowrap" }}>{kind === "none" ? name : name + " = " + (v === null || v === undefined ? "–" : v)}</div>
-            <div style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.25 }}>{text}</div>
+            <div style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.15 }}>{text}</div>
           </div>
         );
       })}
@@ -92,19 +93,38 @@ function VarPanel({ vars, inline }) {
 
 const MIN_EXPL = 134;   // den gule boksen har fast minimumshøyde, så den ikke hopper mellom stegene
 
+// Den gule forklaringsboksen. Høyden er fast (explH), så boksen ikke flytter seg mellom stegene.
+function ExplBox({ st, explH }) {
+  return (
+    <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: explH, boxSizing: "border-box" }} aria-live="polite">
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 800 }}>{rich3(st.eq)}</div>}
+      {st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich3(st.txt)}</div>}
+      {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {rich3(st.cond)}</div>}
+    </div>
+  );
+}
+
 // Felles simuleringsramme. Hvert steg har: line (aktiv pseudokodelinje), nxt, eq (overskrift i den gule boksen),
 // txt (forklaring), cond (svar på et ja/nei-spørsmål), vars ([navn, verdi, farge]) og counters ([navn, verdi]).
-export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, codeH, inlineVars = false, pseudoMaxH, varHelp, varExtra }) {
+// explUnder = true gir layouten der den gule boksen ligger under illustrasjonen (venstre kolonne), og
+// høyre kolonne har knapper, hele pseudokoden, variabelpanelet og tellere.
+export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, codeH, inlineVars = false, pseudoMaxH, varHelp, varExtra, explUnder = false }) {
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
   const active = st.line != null && st.line !== "" ? [String(st.line)] : [];
   const btn = { minHeight: 30, padding: "4px 9px", fontSize: 14 };
+  const counters = st.counters && st.counters.length > 0 ? (
+    <div className="counters" style={{ marginTop: 2, fontSize: 13 }}>
+      {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 10 }}>{name} <b>{val}</b></span>)}
+    </div>
+  ) : null;
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 300px", minWidth: 0 }}>
           {renderFigure(st, cur)}
+          {explUnder && <ExplBox st={st} explH={explH} />}
         </div>
         <div style={{ flex: "0 1 380px", minWidth: 300 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
@@ -116,19 +136,11 @@ export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, cod
             <span className="counter" style={{ marginLeft: "auto" }}>Steg {cur + 1}/{steps.length}</span>
           </div>
           <div style={{ marginTop: 8 }}>
-            <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={pseudoMaxH} />
+            <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={pseudoMaxH} dense={explUnder} />
           </div>
-          {varHelp ? <VarHelp items={varHelp} st={st} extra={varExtra ? varExtra(st) : null} /> : <VarPanel vars={st.vars} inline={inlineVars} />}
-          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: explH, boxSizing: "border-box" }} aria-live="polite">
-            {st.eq && <div style={{ fontSize: 17, fontWeight: 800 }}>{rich3(st.eq)}</div>}
-            {st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich3(st.txt)}</div>}
-            {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {rich3(st.cond)}</div>}
-          </div>
-          {st.counters && st.counters.length > 0 && (
-            <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
-              {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 10 }}>{name} <b>{val}</b></span>)}
-            </div>
-          )}
+          {varHelp ? <VarHelp items={varHelp} st={st} extra={varExtra ? varExtra(st) : null} rowH={explUnder ? 50 : 52} /> : <VarPanel vars={st.vars} inline={inlineVars} />}
+          {!explUnder && <ExplBox st={st} explH={explH} />}
+          {counters}
         </div>
       </div>
     </section>
