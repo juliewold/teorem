@@ -43,7 +43,6 @@ export const LECTURE10 = {
           <div>
             <h3>RELAX: én kant om gangen</h3>
             <p>{rt("RELAX sjekker én kant $u \\to v$. Er det kortere å komme til $v$ via $u$, oppdaterer vi $v.d$ og $v.\\pi$. Dette er hele byggeklossen i alle tre algoritmene.")}</p>
-            <PseudoBlock title="Relax(u, v, w)" lines={["if v.d > u.d + w(u, v)", "  v.d = u.d + w(u, v)", "  v.π = u"]} />
             <SimRelax />
             <h3>Initialisering</h3>
             <PseudoBlock title="Initialize-Single-Source(G, s)" lines={["for each vertex v ∈ V", "  v.d = ∞", "  v.π = NIL", "s.d = 0"]} />
@@ -62,7 +61,6 @@ export const LECTURE10 = {
         return (
           <div>
             <div className="rule"><b>Idé (J8):</b> {rt("en korteste vei har høyst $|V| - 1$ kanter. Etter runde $i$ har alle stier med høyst $i$ kanter fått riktig $d$. Derfor går vi gjennom alle kantene $|V| - 1$ ganger.")}</div>
-            <PseudoBlock title="Bellman-Ford(G, w, s)" lines={["INITIALIZE-SINGLE-SOURCE(G, s)", "for i = 1 to |G.V| − 1", "  for each edge (u, v) ∈ G.E", "    RELAX(u, v, w)", "for each edge (u, v) ∈ G.E", "  if v.d > u.d + w(u, v)", "    return false", "return true"]} />
             <SimBellmanFord />
             <div className="rule"><b>Negativ sykel:</b> {rt("hvis en kant fortsatt kan RELAX-es etter $|V| - 1$ runder, finnes det en negativ sykel som er nåbar fra $s$. Da returnerer algoritmen FALSE.")}</div>
             <div className="rule"><b>Hvorfor virker den når det ikke finnes negative sykler?</b> {rt("Hver korteste vei har høyst $|V| - 1$ kanter. Etter $i$ runder har alle stier med høyst $i$ kanter fått riktig $d$. Med $|V| - 1$ runder er alt riktig, og en ekstra runde endrer ingenting.")}</div>
@@ -79,7 +77,6 @@ export const LECTURE10 = {
         return (
           <div>
             <div className="rule"><b>Idé:</b> {rt("i en DAG kan vi sortere nodene topologisk. Da er alle inn-kanter til en node behandlet før noden selv. Vi trenger bare én gjennomgang.")}</div>
-            <PseudoBlock title="DAG-Shortest-Paths(G, w, s)" lines={["topologically sort G", "INITIALIZE-SINGLE-SOURCE(G, s)", "for each vertex u, in topsort order", "  for each vertex v ∈ G.Adj[u]", "    RELAX(u, v, w)"]} />
             <SimDag />
             <div className="rule"><b>Koblingen til dynamisk programmering (J10):</b> {rt("$v.d$ er minimum av $u.d + w(u, v)$ over alle inn-naboer $u$. Det er samme rekurrens som i forelesning 6, der delinstansene må løses i topologisk rekkefølge. Den første varianten tar minimum over inn-kanter, og den andre sender estimatet videre langs ut-kanter (RELAX).")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("ut-kant-varianten er bare riktig når alle inn-kanter til $u$ er behandlet før $u$. Derfor krever DAG-Shortest-Paths en topologisk sortering.")}</div>
@@ -94,7 +91,6 @@ export const LECTURE10 = {
         return (
           <div>
             <div className="rule"><b>Idé (J11):</b> {rt("ta alltid ut noden med lavest estimat $d$ fra $Q$. Den er ferdig, og vi kan sende estimatet videre langs ut-kantene. Når en node er i $S$, endrer ikke $d$ seg igjen.")}</div>
-            <PseudoBlock title="Dijkstra(G, w, s)" lines={["INITIALIZE-SINGLE-SOURCE(G, s)", "S = ∅", "Q = ∅", "for each vertex u ∈ G.V", "  INSERT(Q, u)", "while Q ≠ ∅", "  u = EXTRACT-MIN(Q)", "  S = S ∪ {u}", "  for each vertex v ∈ G.Adj[u]", "    RELAX(u, v, w)", "    if RELAX decreased v.d", "      DECR-KEY(Q, v, v.d)"]} />
             <SimDijkstra />
             <div className="rule"><b>Hvorfor virker det?</b> {rt("noden med lavest $d$ i $Q$ kan ikke få en kortere vei senere, siden alle andre noder har $d$ minst like stor, og kantene ikke er negative. Derfor er $d$ riktig når noden tas ut.")}</div>
             <h3>Negative kanter ødelegger det</h3>

@@ -1043,3 +1043,26 @@ Runden gikk gjennom Z1–Z10 punktvis for forelesning 2a, 2b, 3, 4, 5, 13 og 14,
 **Verifisering:** Build, lint og de 100 testene er grønne. I nettleseren er følgende kontrollert: forelesning 7 (fraksjonell ryggsekk, simulering), forelesning 12 (Edmonds–Karp, simulering), algoritmeside for reduksjonen (simulering og ingen kode), og algoritmesiden for MEMOIZED-CUT-ROD (kode eksakt fra CLRS).
 
 **Gjenstående:** Ingen egenskrevet pseudokode er funnet i søket. Linjene nevnt over er ikke sjekket ordrett i tekstlaget i denne runden. Eksamens- og øvingsoppgaver og teknisk opprydding er utsatt etter instruksjonen.
+
+## Pedagogisk og visuell kvalitetssikring (runde 4, pågår)
+
+**Krav i denne runden:** Hver simulering gjennomgås steg for steg i nettleseren. Pseudokoden skal følge slidene nøyaktig, og riktige linjer skal være markert. Variabelverdier og forklaringer skal stemme. Fargene skal være konsistente mellom pseudokode, gul forklaringsboks, variabelpanel, tabeller, pekere, grafer og formler. Duplisert pseudokode skal fjernes. Forelesningssidene skal være pedagogisk gode for en leser uten forkunnskaper. Layout skal kontrolleres på mobil, iPad og desktop, med sidepanel åpent og lukket. Algoritmebanken skal bruke de samme kvalitetssikrede simuleringene og pseudokodene. Arbeidet gjøres én forelesning om gangen, og fremdriften lagres her.
+
+**Gjort i denne runden:**
+- *Duplisert pseudokode fjernet.* Det var en frittstående `PseudoBlock` med samme kode som simuleringen på samme side. Den frittstående blokken er fjernet, og simuleringen beholder den fullstendige koden. Fjernet:
+  - Forelesning 6: BOTTOM-UP-CUT-ROD, LCS-LENGTH, PRINT-LCS og KNAPSACK′ (simuleringene beholder koden).
+  - Forelesning 7: Greedy-Activity-Selector og Huffman. Rec-Act-Sel og Decode-PFC er beholdt, fordi de er andre prosedyrer som ikke vises i simuleringen.
+  - Forelesning 10: RELAX, Bellman-Ford, DAG-Shortest-Paths og Dijkstra. INITIALIZE-SINGLE-SOURCE er beholdt som hjelpeprosedyre.
+  - Forelesning 11: FLOYD-WARSHALL, FLOYD-WARSHALL′ og TRANSITIVE-CLOSURE′. TRANSITIVE-CLOSURE er beholdt, fordi simuleringen viser den primede versjonen.
+  - Forelesning 12: FORD-FULKERSON. FORD-FULKERSON-METHOD er beholdt.
+- *Ubrukte pseudokodekonstanter fjernet* i forelesning 6 (fire konstanter som bare var brukt av de fjernede blokkene).
+- Kontroll: build, lint og 100 tester er grønne. Sidene for forelesning 6, 7, 10, 11 og 12 laster i nettleseren, og simuleringene vises.
+
+**Gjenstår (ikke gjort):**
+- Steg-for-steg-gjennomgang av alle simuleringer i nettleseren (forelesning 1–14 og algoritmebanken): kontroll av markerte linjer, variabelverdier, gul forklaringsboks og unødvendige mikrosteg.
+- Fargekontroll på tvers av pseudokode, forklaringsboks, variabelpanel, tabeller, pekere, grafer og formler.
+- Pedagogisk gjennomgang av temasidene (begrepsrekkefølge, mellomsteg i formler, unødvendige gjentakelser) for alle 14 forelesningene.
+- Visuell og responsiv kontroll på mobil, iPad og desktop med sidepanel åpent og lukket.
+- Gjennomgang av algoritmebanken mot de kvalitetssikrede simuleringene, herunder kontroll av at fjernede og gjenbrukte simuleringer ikke er duplisert.
+
+**Neste steg:** Fortsett med forelesning 1 og gå gjennom hver forelesning i rekkefølge, med steg-for-steg-kontroll av simuleringene før pedagogisk og visuell kontroll. Dokumentér hver forelesning her når den er ferdig.

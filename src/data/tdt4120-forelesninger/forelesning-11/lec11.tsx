@@ -77,12 +77,10 @@ export const LECTURE11 = {
         return (
           <div>
             <div className="rule"><b>Idé:</b> {rt("legg til én mellomnode $k$ om gangen. For hvert par $(i, j)$ sjekker vi om det er kortere å gå via $k$. Til slutt har vi alle mellomnoder med.")}</div>
-            <PseudoBlock title="Floyd-Warshall(W, n)" lines={["D(0) = W", "for k = 1 to n", "  let D(k) = (d_ij(k)) be a new n × n matrix", "  for i = 1 to n", "    for j = 1 to n", "      d_ij(k) = min(d_ij(k−1), d_ik(k−1) + d_kj(k−1))", "return D(n)"]} />
             <SimFloyd />
             <div className="rule"><b>Hva sammenlignes?</b> {rt("for hvert par $(i, j)$ sammenlignes $d_{ij}$ med $d_{ik} + d_{kj}$. Det som står i den gule cella, er det vi regner ut. Blå og oransje er de to delene av veien via $k$.")}</div>
             <h3>Med én matrise og Π (FLOYD-WARSHALL')</h3>
             <p>{rt("I stedet for en ny matrise per $k$, bruker vi én matrise $D$, og oppdaterer den på plass. Vi oppdaterer også $\\Pi$, slik at vi senere kan skrive ut stien. Startverdiene er $\\pi_{ij}^{(0)} = \\text{NIL}$ hvis $i = j$ eller $w_{ij} = \\infty$, og $\\pi_{ij}^{(0)} = i$ ellers.")}</p>
-            <PseudoBlock title="Floyd-Warshall'(W, n)" lines={["initialize D and Π", "for k = 1 to n", "  for i = 1 to n", "    for j = 1 to n", "      if d_ij > d_ik + d_kj", "        d_ij = d_ik + d_kj", "        π_ij = π_kj", "return D, Π"]} />
             <SimFwPi />
             <div className="rule"><b>Hvorfor er det riktig å bruke én matrise?</b> {rt("i runde $k$ endrer ikke $d_{ik}$ og $d_{kj}$ seg, siden $d_{kk} \\ge 0$. Derfor gir å lese og skrive i samme matrise samme svar.")}</div>
           </div>
@@ -109,7 +107,6 @@ export const LECTURE11 = {
           <div>
             <div className="rule"><b>Transitiv lukning (K3):</b> {rt("$G^* = (V, E^*)$, der $(i, j) \\in E^*$ hvis og bare hvis det finnes en sti fra $i$ til $j$ i $G$. Vi svarer bare ja eller nei.")}</div>
             <PseudoBlock title="Transitive-Closure(G, n)" lines={["let T(0) = (t_ij(0)) be a new n × n matrix", "for i = 1 to n", "  for j = 1 to n", "    if i == j or (i, j) ∈ G.E", "      t_ij(0) = 1", "    else t_ij(0) = 0", "for k = 1 to n", "  let T(k) = (t_ij(k)) be a new n × n matrix", "  for i = 1 to n", "    for j = 1 to n", "      t_ij(k) = t_ij(k−1) ∨ (t_ik(k−1) ∧ t_kj(k−1))", "return T(n)"]} />
-            <PseudoBlock title="Transitive-Closure'(G, n)" lines={["initialize T", "for k = 1 to n", "  for i = 1 to n", "    for j = 1 to n", "      t_ij = t_ij ∨ (t_ik ∧ t_kj)", "return T"]} />
             <SimTransClosure />
             <div className="rule"><b>Samme ide som Floyd-Warshall:</b> {rt("$\\vee$ er «eller» og $\\wedge$ er «og». Det finnes en vei fra $i$ til $j$ hvis det allerede finnes, eller hvis det finnes en vei fra $i$ til $k$ og fra $k$ til $j$.")}</div>
             <ExamSection ids={["e24a-15"]} />

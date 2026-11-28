@@ -90,7 +90,6 @@ export const LECTURE7 = {
           <div>
             <div className="rule"><b>Grådig valg:</b> velg den aktiviteten som slutter tidligst og som ikke overlapper de valgte. Hopp over alle som starter før siste valgte er ferdig, og gjenta.</div>
             <p>{rt("Vi vil velge flest mulig aktiviteter som ikke overlapper. Aktivitetene er sortert etter sluttid, $f_1 \\le f_2 \\le \\dots \\le f_n$.")}</p>
-            <PseudoBlock title="Greedy-Activity-Selector(s, f, n)" lines={["A = {a1}", "k = 1", "for m = 2 to n", "  if s[m] ≥ f[k]", "    A = A ∪ {a_m}", "    k = m", "return A"]} />
             <SimActivitySelector />
             <h3>Rekursiv versjon: Rec-Act-Sel</h3>
             <p>{rt("Lysarkene (trykt 90–99) viser først en rekursiv versjon. Den velger den første lovlige aktiviteten etter $a_k$, og løser resten rekursivt. Den iterative versjonen over er en omskriving av denne. Begge gir samme svar.")}</p>
@@ -129,7 +128,6 @@ export const LECTURE7 = {
             <h3>Dekoding</h3>
             <PseudoBlock title="Decode-PFC(T, C, n)" lines={["x = T.root", "for i = 1 to n", "  if C[i] == 0", "    x = x.left", "  else x = x.right", "  if x is a leaf", "    print x.key", "    x = T.root"]} />
             <h3>Bygg treet</h3>
-            <PseudoBlock title="Huffman(C)" lines={["n = |C|", "Q = C", "for i = 1 to n − 1", "  allocate a new node z", "  x = Extract-Min(Q)", "  y = Extract-Min(Q)", "  z.left, z.right = x, y", "  z.freq = x.freq + y.freq", "  Insert(Q, z)", "return Extract-Min(Q)"]} />
             <SimHuffman />
             <h3>Slik finner du kodene</h3>
             <div className="rule"><b>Regel:</b> {rt("gå fra roten ned til bladet. Venstre kant gir 0, høyre kant gir 1. Koden er bitene du passerer, i rekkefølge.")}</div>

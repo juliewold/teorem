@@ -67,7 +67,6 @@ export const LECTURE12 = {
             <div className="rule"><b>Ford-Fulkerson-metoden:</b> {rt("så lenge det finnes en forøkende sti i restnettet, send flyt langs den. Når det ikke finnes flere, er flyten maksimal.")}</div>
             <div className="rule"><b>Valget av sti er ikke bestemt.</b> {rt("Metoden sier bare «finn en sti». Hvilken sti vi tar, kan avgjøre hvor mange runder vi trenger.")}</div>
             <PseudoBlock title="Ford-Fulkerson-Method(G, s, t)" lines={["initialize flow f to 0", "while there is an augm. path p in G_f", "\u00a0\u00a0augment flow f along p", "return f"]} />
-            <PseudoBlock title="Ford-Fulkerson(G, s, t)" lines={["for each edge (u, v) ∈ G.E", "\u00a0\u00a0(u, v).f = 0", "while there is a path p from s to t in G_f", "\u00a0\u00a0c_f(p) = min{c_f(u, v): (u, v) is in p}", "\u00a0\u00a0for each edge (u, v) in p", "\u00a0\u00a0\u00a0\u00a0if (u, v) ∈ E", "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0(u, v).f = (u, v).f + c_f(p)", "\u00a0\u00a0\u00a0\u00a0else (v, u).f = (v, u).f − c_f(p)", "return f"]} />
             <SimFFBad />
             <div className="warn"><b>Snubletråd:</b> {rt("med store kapasiteter kan en uheldig sti bare gi en liten økning hver runde. CLRS har et eksempel med kapasiteter på $10^6$, der stiene kan velges slik at det tar $2 \\cdot 10^6$ runder.")}</div>
             <h3>Heltallsteoremet</h3>

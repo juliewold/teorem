@@ -11,11 +11,7 @@ import { SimKnapsackBU, SimLCSLength, SimPrintLCS, SimRodBottomUp } from "./lec6
 // LCS-LENGTH og PRINT-LCS er fra lysarkene (CLRS 14.4). Stavkapping er CLRS 14.1 og lysark 299–306.
 
 const CUT_ROD_LINES = ["if n == 0", "\u00a0\u00a0return 0", "q = −∞", "for i = 1 to n", "\u00a0\u00a0q' = p[i] + CUT-ROD(p, n − i)", "\u00a0\u00a0q = max{q, q'}", "return q"];
-const BU_CUT_ROD_LINES = ["let r[0 : n] be a new array", "r[0] = 0", "for j = 1 to n", "\u00a0\u00a0q = −∞", "\u00a0\u00a0for i = 1 to j", "\u00a0\u00a0\u00a0\u00a0q = max(q, p[i] + r[j − i])", "\u00a0\u00a0r[j] = q", "return r[n]"];
-const LCS_LENGTH_LINES = ["new: b[1 : m, 1 : n], c[0 : m, 0 : n]", "for i = 1 to m", "\u00a0\u00a0c[i, 0] = 0", "for j = 0 to n", "\u00a0\u00a0c[0, j] = 0", "for i = 1 to m", "\u00a0\u00a0for j = 1 to n", "\u00a0\u00a0\u00a0\u00a0if x_i == y_j", "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0c[i, j] = c[i − 1, j − 1] + 1", "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0b[i, j] = ↖", "\u00a0\u00a0\u00a0\u00a0elseif c[i − 1, j] ≥ c[i, j − 1]", "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0c[i, j] = c[i − 1, j]", "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0b[i, j] = ↑", "\u00a0\u00a0\u00a0\u00a0else c[i, j] = c[i, j − 1]", "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0b[i, j] = ←", "return c and b"];
-const PRINT_LCS_LINES = ["if i == 0 or j == 0", "\u00a0\u00a0return", "if b[i, j] == ↖", "\u00a0\u00a0PRINT-LCS(b, X, i − 1, j − 1)", "\u00a0\u00a0print x_i", "elseif b[i, j] == ↑", "\u00a0\u00a0PRINT-LCS(b, X, i − 1, j)", "else PRINT-LCS(b, X, i, j − 1)"];
 const KNAP_REC_LINES = ["if n == 0", "\u00a0\u00a0return 0", "x = KNAPSACK(n − 1, W)", "if w_n > W", "\u00a0\u00a0return x", "else y = KNAPSACK(n − 1, W − w_n) + v_n", "return max(x, y)"];
-const KNAP_BU_LINES = ["let K[0 : n, 0 : W] be a new array", "for j = 0 to W", "\u00a0\u00a0K[0, j] = 0", "for i = 1 to n", "\u00a0\u00a0for j = 0 to W", "\u00a0\u00a0\u00a0\u00a0x = K[i − 1, j]", "\u00a0\u00a0\u00a0\u00a0if j < w_i", "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0K[i, j] = x", "\u00a0\u00a0\u00a0\u00a0else y = K[i − 1, j − w_i] + v_i", "\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0K[i, j] = max(x, y)", "return K[n, W]"];
 const FUNC_LINES = ["if args not in cache", "\u00a0\u00a0cache[args] = FUNC(args)", "return cache[args]"];
 const DP_TOPDOWN_LINES = ["if X is a base case", "\u00a0\u00a0return basic solution", "divide X into X1 … Xk", "for i = 1 to k", "\u00a0\u00a0DYNAMIC-PROGRAMMING′(Xi)", "return solutions combined"];
 const DP_PRIME_LINES = ["if X not in cache", "\u00a0\u00a0cache[X] = DYNAMIC-PROGRAMMING(X)", "return cache[X]"];
@@ -100,7 +96,6 @@ export const LECTURE6 = {
             <PseudoBlock title="CUT-ROD(p, n)" lines={CUT_ROD_LINES} />
             <p>{rt("Dette er riktig, men det er eksponentielt: samme delinstans løses om igjen og om igjen. Lysark 50–69.")}</p>
             <h3>Bottom-up: fyll tabellen fra venstre</h3>
-            <PseudoBlock title="BOTTOM-UP-CUT-ROD(p, n)" lines={BU_CUT_ROD_LINES} />
             <SimRodBottomUp />
             <div className="rule"><b>Korrekthet (induksjon, lysark 45–49):</b> {rt("anta at $r[j - i]$ er optimal for alle kortere staver. Enten er første bit $i$ i en optimal løsning, og da er resten optimal, eller ikke. Vi prøver alle $i$ og velger den beste, så $r[j]$ er optimal.")}</div>
             <div className="rule"><b>Hver celle:</b> {rt("$r[j]$ er beste pris for en stav av lengde $j$. Den bruker bare celler til venstre, som allerede er ferdige. Vi må ikke finne rekursive kall, og hver delinstans løses én gang.")}</div>
@@ -129,11 +124,9 @@ export const LECTURE6 = {
               <li>{rt("$c[i, j] = \\max\\big(c[i-1, j],\\; c[i, j-1]\\big)$ ellers.")}</li>
             </ul>
             <h3>Pseudokoden for lengden</h3>
-            <PseudoBlock title="LCS-LENGTH(X, Y, m, n)" lines={LCS_LENGTH_LINES} />
             <SimLCSLength />
             <div className="rule"><b>Pilene:</b> {rt("$b[i, j]$ peker tilbake dit verdien kom fra. ↖ betyr at tegnet er med. ↑ og ← betyr at vi droppet ett tegn.")}</div>
             <h3>Hent ut løsningen</h3>
-            <PseudoBlock title="PRINT-LCS(b, X, i, j)" lines={PRINT_LCS_LINES} />
             <SimPrintLCS />
             <h3>Kjøretid</h3>
             <RuntimeDerivation title="LCS-LENGTH" code={[["1", "for i = 1 to m"], ["2", "  for j = 1 to n"], ["3", "    beregn c[i, j] etter rekurrensen"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal" }} rows={[{ line: "1", code: "for i = 1 to m", counts: ["$m$"], why: "én runde per tegn i $X$" }, { line: "2", code: "for j = 1 to n", counts: ["$m \\cdot n$"], why: "den indre løkken kjøres $n$ ganger i hver av de $m$ rundene" }, { line: "3", code: "beregn c[i, j]", counts: ["$m \\cdot n$"], why: "konstant arbeid per celle" }]} sums={["[[blue:$m$]] + [[purple:$mn$]] + [[teal:$mn$]] = [[green:$\\Theta(mn)$]]"]} result="$\\Theta(mn)$. Tabellen har $(m + 1)(n + 1)$ celler, og hver celle tar konstant tid. PRINT-LCS tar $O(m + n)$." />
@@ -153,7 +146,6 @@ export const LECTURE6 = {
             <PseudoBlock title="KNAPSACK(n, W)" lines={KNAP_REC_LINES} />
             <p>{rt("Den rekursive versjonen løser de samme delinstansene om igjen. Bottom-up fyller $K[i, j]$ rad for rad.")}</p>
             <h3>Bottom-up: KNAPSACK′(n, W)</h3>
-            <PseudoBlock title="KNAPSACK′(n, W)" lines={KNAP_BU_LINES} />
             <SimKnapsackBU />
             <div className="rule"><b>Lysark 644:</b> {rt("med $w = 1, 2, 1, 3, 1, 2$, $v = 6, 5, 2, 1, 3, 4$ og $W = 5$ blir $K[6, 5] = 16$. Den best løsningen bruker gjenstandene 1, 2, 5 og 3, med vekt $1 + 2 + 1 + 1 = 5$ og verdi $6 + 5 + 3 + 2 = 16$.")}</div>
             <h3>Kjøretid</h3>
