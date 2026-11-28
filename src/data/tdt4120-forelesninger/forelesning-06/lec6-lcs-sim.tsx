@@ -146,9 +146,9 @@ const LCS_C = FILL.c, LCS_B = FILL.b;
 
 export function SimLCSLength() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title={`LCS-LENGTH: X = ${LCS_X}, Y = ${LCS_Y}`} steps={FILL.out} codeLines={LCS_CODE} pseudoPal={LCS_PAL}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight bannerBelow title={`LCS-LENGTH: X = ${LCS_X}, Y = ${LCS_Y}`} steps={FILL.out} codeLines={LCS_CODE} pseudoPal={LCS_PAL}
       intro={"Vi fyller tabellen rad for rad. Hver celle c[i, j] er lengden av LCS for prefiksene X[1…i] og Y[1…j]. Pilen b[i, j] peker på cellen verdien kom fra."}
-      varNotes={[["i, j", "rad i (tegn i X) og kolonne j (tegn i Y)"], ["x_i, y_j", "tegnene vi sammenligner"], ["c[i,j]", "lengden av LCS for prefiksene"], ["↖ ↑ ←", "pilen i cellen: diagonal, opp eller venstre"]]}
+      varNotes={[["m", "lengden på X (antall tegn)"], ["n", "lengden på Y (antall tegn)"], ["i", "rad i: de første i tegnene i X"], ["j", "kolonne j: de første j tegnene i Y"], ["x_i, y_j", "tegnene vi sammenligner"], ["c[i,j]", "lengden av LCS for prefiksene"], ["↖ ↑ ←", "pilen i cellen: diagonal, opp eller venstre"]]}
       render={st => <DpTable rows={st.rows} cols={st.cols} cells={st.cells} arrows={st.arrows} hi={st.hi} top={60} labelW={70} pitch={64} valColor={C_TXT} />} />
   );
 }
@@ -204,9 +204,9 @@ const PRINT_STEPS = colorSteps(printSteps(), { i: "vi", j: "vj", n: "vn", m: "vm
 
 export function SimPrintLCS() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="PRINT-LCS: hent ut selve delsekvensen" steps={PRINT_STEPS} codeLines={PRINT_CODE} pseudoPal={LCS_PRINT_PAL}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight bannerBelow title="PRINT-LCS: hent ut selve delsekvensen" steps={PRINT_STEPS} codeLines={PRINT_CODE} pseudoPal={LCS_PRINT_PAL}
       intro={"Vi starter nederst til høyre og følger pilene b. En diagonal pil betyr at tegnet er med. Opp og venstre betyr at tegnet ble droppet. Grønne tegn er med i løsningen."}
-      varNotes={[["i, j", "hvor vi er nå i tabellen"], ["b[i,j]", "pilen i cellen"], ["x_i, y_j", "tegnene som er med i løsningen"]]}
+      varNotes={[["m, n", "lengdene på X og Y"], ["i", "rad vi er på nå"], ["j", "kolonne vi er på nå"], ["b[i,j]", "pilen i cellen"], ["x_i, y_j", "tegnene som er med i løsningen"]]}
       render={st => <DpTable rows={st.rows} cols={st.cols} cells={st.cells} arrows={st.arrows} hi={st.hi} top={60} labelW={70} pitch={64} valColor={C_TXT} />} />
   );
 }
