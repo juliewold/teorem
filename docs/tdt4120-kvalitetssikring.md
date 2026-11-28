@@ -1119,13 +1119,13 @@ Denne runden erstatter den eldre statusen for forelesning 7 under («Status: for
 - **Tabeller:** alle seks tabellene i forelesning 7 er pakket i `overflowX: auto`. Tema 1 ga 447 px på 375 px.
 
 **Verifisering:**
-- Desktop (1280 × 900), én kontroll per steg: Huffman steg 1–36 (alle kontrollert med skjermbilde, og stegnummeret stemmer), Fraksjonell ryggsekk steg 1–9. Aktivitetsutvelgelse: steg 4 og 20 kontrollert visuelt. Steg 1–3 og 5–19 er ikke gjennomgått steg for steg etter siste endring.
+- Desktop (1280 × 900), én kontroll per steg: Huffman steg 1–36 (alle kontrollert med skjermbilde, og stegnummeret stemmer), Fraksjonell ryggsekk steg 1–9. Aktivitetsutvelgelse steg 1–20 kontrollert visuelt. Steg 12 og 15: figur og variabler er kontrollert, men bannerteksten er ikke fanget i skjermbildet.
 - Nettbrett (768) og mobil (375): sideoverløp målt til 0 for alle temasider 1–8, oversikten, og algoritmebanksidene Huffman og Decode-PFC på 375 px. Visuell kontroll på nettbrett: temaside 3 og 8. Temaside 1, 2, 4–7 og oversikten er bare målt for sideoverløp.
 - Lint: 0 feil på `forelesning-07/` og `algoritmebank/`. Tester: 100 bestått.
 - Konsoll: meldinger om `Cannot access 'MS_A'` (lec3-sim) og `Cannot access 'CL'` (lec8-tegning) finnes i Vite-loggen. Filene er ikke endret i denne runden. Siden rendrer riktig. Ikke undersøkt videre.
 
 **Åpne punkter i forelesning 7:**
-- Aktivitetsutvelgelse: steg 1–3 og 5–19 er ikke kontrollert visuelt etter siste endring. Dette må gjøres før godkjenning.
+- Aktivitetsutvelgelse: steg 12 og 15 er ikke kontrollert med bannerteksten synlig. Det bør ses på før godkjenning.
 - Fraksjonell ryggsekk: sluttbanneren er kontrollert, men ikke fullt visuelt med stegnummeret synlig. Det var en scroll-ramme.
 - Øving 7 og eksamenskort: ikke gjennomgått linje for linje, og det er utsatt etter forelesning 14 i samsvar med arbeidsinstruksen.
 - Kjøretidstabellen i eksamensrepetisjonen (tema 8) skrolles sideveis på 768 px. Akseptert etter dokumentets regel for tabeller.
