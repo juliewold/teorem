@@ -89,7 +89,7 @@ export const LECTURE9 = {
       id: 2, title: "Spenntre, snitt og trygge kanter", C: function T9t2() {
         return (
           <div>
-            <Maa kunne="forklare spenntre, minimalt spenntre, snitt, lett kant og trygg kant. Bruke snittegenskapen til å finne en trygg kant (I2, I3, I4)." hvorfor="Kruskal og Prim er begge Generic-MST. Hver steg legger til en trygg kant." />
+            <Maa kunne="forklare spenntre, minimalt spenntre, snitt, lett kant og trygg kant. Bruke snittegenskapen til å finne en trygg kant (I2, I3, I4)." hvorfor="Kruskal og Prim er begge Generic-MST. Hvert steg legger til en trygg kant." />
             <div className="rule"><b>Spenntre:</b> alle nodene, sammenhengende, uten sykler. Har alltid |V| − 1 kanter. <b>Minimalt</b> er det spenntreet med minst total vekt.</div>
             <div className="rule"><b>Totalvekt:</b> summen av vektene på kantene i treet.</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
@@ -182,7 +182,7 @@ export const LECTURE9 = {
       id: 4, title: "Prim", C: function T9t4() {
         return (
           <div>
-            <Maa kunne="utføre MST-Prim: nøkkel (key), forelder (π), køen Q og EXTRACT-MIN. Kjøretiden O(E lg V) med binær haug (I6)." hvorfor="Prim er ofte raskere enn Kruskal på tette grafer, og oppgaver med en startnode er laget for Prim." />
+            <Maa kunne="utføre MST-Prim: nøkkel (key), forelder (π), køen Q og EXTRACT-MIN. Kjøretiden O(E lg V) med binær haug (I6)." hvorfor="Oppgaver som gir en startnode, løses med Prim. Med binær haug har Prim og Kruskal samme kjøretid." />
             <div className="rule"><b>Idé:</b> ett tre som vokser fra startnoden. Hver gang tar vi ut den noden i køen som er nærmest treet, og legger til kanten til treet.</div>
             <SimPrim />
             <div className="rule"><b>Tre tall som ikke må forveksles:</b></div>
@@ -230,7 +230,7 @@ export const LECTURE9 = {
                 <tr><td><b>Starter med</b></td><td>alle kantene, sortert</td><td>én startnode</td></tr>
                 <tr><td><b>Datastruktur</b></td><td>disjunkte mengder (skog)</td><td>prioritetskø (binær haug)</td></tr>
                 <tr><td><b>Kjøretid</b></td><td>{rt("$O(E \\lg E) = O(E \\lg V)$")}</td><td>{rt("$O(E \\lg V)$ med binær haug")}</td></tr>
-                <tr><td><b>Passer best</b></td><td>få kanter, eller kanter gitt som en liste</td><td>tette grafer, eller oppgaver med startnode</td></tr>
+                <tr><td><b>Passer best</b></td><td>få kanter, eller kanter gitt som en liste</td><td>oppgaver der en startnode er gitt</td></tr>
               </tbody>
             </table>
             <div className="warn"><b>Snubletråd:</b> Prim dekker bare komponenten til startnoden. I en usammenhengende graf finner Kruskal et minimalt spenntre i hver komponent, og gir en skog.</div>
@@ -256,7 +256,7 @@ export const LECTURE9 = {
             </table>
             <h3>Fremgangsmåte</h3>
             <ul className="plain">
-              <li><b>Kruskal:</b> sorter kantene. Gå gjennom dem fra letteste. Ta kanten hvis endene er i ulike mengder, og slå sammen. Stopp når det er $|V| - 1$ kanter.</li>
+              <li><b>Kruskal:</b> {rt("sorter kantene. Gå gjennom dem fra letteste. Ta kanten hvis endene er i ulike mengder, og slå sammen. Stopp når det er $|V| - 1$ kanter.")}</li>
               <li><b>Prim:</b> start i r, med key 0. Ta ut noden med lavest key fra Q. Oppdater naboene som fortsatt er i Q. Kanten (π, v) legges til treet.</li>
             </ul>
             <h3>Eksamensfeller</h3>

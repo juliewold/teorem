@@ -254,7 +254,7 @@ export function SimPrim() {
       varNotesCols dense
       render={st => (
         <div>
-          <GraphBoard nodes={MST_NODES} edges={MST_EDGES} fills={primFills(st.state)} tags={st.tags} tree={st.tree} rings={primRings(st)} curEdge={st.curEdge} h={260} />
+          <GraphBoard nodes={MST_NODES} edges={MST_EDGES} fills={primFills(st.state)} tree={st.tree} rings={primRings(st)} curEdge={st.curEdge} h={260} />
           <PrQueue pq={st.pq} />
           <div style={{ overflowX: "auto" }}><PrTable keys={st.keys} pi={st.pi} /></div>
         </div>
