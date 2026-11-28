@@ -676,3 +676,53 @@ Kilder: pensumheftet 2026 (J1–J11, Z1–Z10, kap. 22.1–22.3), lysarkene `for
 - Øvingsoppgavene og eksamenskortene er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
 - DAG-eksemplet og negativ-kant-eksemplet er egne eksempler, ikke fra lysarkene.
 - Eksamenskortene for forelesning 10 er ikke kontrollert mot løsningsforslagene i denne økten.
+
+## Status: forelesning 11 (korteste vei fra alle til alle)
+
+Kilder: pensumheftet 2026 (K1–K3, Z1–Z10, kap. 23.1–23.2), lysarkene `forelesn11_kort` (109 PDF-sider, alle sider gjennomgått som kontaktark, og pseudokodene kontrollert på bilde), og eksamenskortene for forelesning 11 (eksamen 2023 des., 2024 des., 2024 aug.). Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige, jf. instruksjonen.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| K1 Forgjengerstruktur (PRINT-ALL-PAIRS-SHORTEST-PATH) | Tema 4 | Pseudokode fra lysark 146–148 (PDF), simulering |
+| K2 Floyd-Warshall | Tema 3 | FLOYD-WARSHALL og FLOYD-WARSHALL' fra lysark 127–141, simulering |
+| K3 Transitiv lukning | Tema 5 | TRANSITIVE-CLOSURE og TRANSITIVE-CLOSURE' fra lysark 61–66, simulering |
+| Z1–Z6 for algoritmer | Problem, forutsetninger, trinnvis utførelse, korrekthet, styrker og svakheter (tema 6), kjøretid i egen tabell | |
+| Z7–Z8 for datastrukturer | Matrisene W, D, Π og T (tema 1 og 2) | |
+| Z9–Z10 for problemer | Input (W, G) og output (D, Π, T) i tema 1 og 5 | |
+
+**Pensum som ikke er med:** Johnsons algoritme og revekting er ikke i pensum for forelesning 11 (kap. 23 er bare innledningen og 23.2). De er derfor utelatt. Lysarkene nevner ikke Johnson.
+
+**Pseudokode kontrollert mot lysarkene (PDF-sider):**
+- TRANSITIVE-CLOSURE(G, n): PDF 66–67. Linje 1–12 er kontrollert på bilde.
+- TRANSITIVE-CLOSURE'(G, n): PDF 62–63. Linje 1–6 er kontrollert på bilde.
+- FLOYD-WARSHALL(W, n): PDF 73–80. Linje 1–7 er kontrollert på bilde.
+- FLOYD-WARSHALL'(W, n): PDF 91–93. Linje 1–8 er kontrollert på bilde.
+- PRINT-ALL-PAIRS-SHORTEST-PATH(Π, i, j): PDF 97–99. Linje 1–6 er kontrollert på bilde.
+
+**Eksempler:**
+- FLOYD-WARSHALL: fire noder, med kantene 1→2 (3), 1→4 (7), 2→1 (8), 2→3 (2), 3→1 (5), 3→4 (1), 4→1 (2). Resultat D(4): rad 1 = 0 3 5 6, rad 2 = 5 0 2 3, rad 3 = 3 6 0 1, rad 4 = 2 5 7 0. Verdiene er kontrollert for hånd.
+- PRINT: stien fra 1 til 3 er 1 → 2 → 3, med lengde 3 + 2 = 5.
+- Negativ sykel: tre noder, med sykelen 1 → 2 → 1 med vekt −2. Resultat d₁₁ = −2 < 0.
+- Transitiv lukning: fire noder, med kantene 1→2, 2→3 og 4→2. Resultat T: rad 1 = 1 1 1 0, rad 2 = 0 1 1 0, rad 3 = 0 0 1 0, rad 4 = 0 1 1 1.
+- Lysarkets eget eksempel med fem noder (D og Π, lysark 97–103) er ikke brukt i simuleringene. Det er bare vist som tabell i lysarkene.
+
+**Endringer i denne gjennomgangen:**
+- `lec11-sim.tsx` er skrevet om. FW_CODE, FWP_CODE, PRINT_CODE, TC_CODE og TCP_CODE følger lysarkene. Matrisene vises med fargede celler: gul for (i, j), blå for (i, k), oransje for (k, j) og grønn for en endring. Det er laget simuleringer for Floyd-Warshall (D(k) per k), Floyd-Warshall' (D og Π), utskrift av stien, negativ sykel og transitiv lukning.
+- `lec11.tsx` er beholdt med syv temaer: 1 Én node eller alle par, 2 Hva betyr i, j og k?, 3 Floyd-Warshall, 4 Forgjengermatrise og utskrift, 5 Transitiv lukning, 6 Kjøretid, plass og begrensninger, 7 Eksamensrepetisjon. Eksamenskortene står i temaene de tilhører i kortfilen: `e24d-18` (3), `e24a-15` (5) og `e23d-12` (6).
+- `algoritmebanken.tsx`: Transitive-Closure bruker `TCP_CODE`. Den gamle `TC11_CODE` er fjernet.
+
+**Sammenligning av all-pairs-metodene (lysark 61–62):**
+- Dijkstra n ganger med tabell: O(V³ + VE), forutsetter kanter ≥ 0.
+- Dijkstra n ganger med binærhaug: O(VE lg V), forutsetter kanter ≥ 0.
+- Bellman-Ford n ganger: Θ(V²E), tåler negative kanter.
+- Floyd-Warshall: Θ(V³), tåler negative kanter. Forutsetning: ingen negative sykler.
+
+**Verifisering:**
+- Nettleser: alle sju temaene rendrer uten konsollfeil. Floyd-Warshall, Floyd-Warshall', utskrift, negativ sykel og transitiv lukning er kjørt, og resultatene er som over.
+- Responsivitet: på 375 px er det ingen horisontal sidescroll i noen av temaene.
+- Build: bestått. Lint av F11-filene og algoritmebanken: ingen feil eller advarsler. Tester: 100 bestått.
+
+**Åpne punkter i forelesning 11:**
+- Diagonalsjekken d_ii < 0 for å finne negative sykler er en utvidelse, ikke pensumtekst. Den er merket som det i forelesningen.
+- Øvingsoppgaver og eksamenskort er ikke gjennomgått punktvis. Det gjøres etter forelesning 14.
+- Simuleringene for Floyd-Warshall og transitiv lukning har 60–70 steg. Ytelsen på mobil er ikke målt.
