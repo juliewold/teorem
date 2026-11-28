@@ -1,7 +1,7 @@
 // @ts-nocheck
 import * as React from "react";
 import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
-import { DpTable, DPC } from "./lec6-dp-figurer";
+import { DpTable, DPC, colorSteps } from "./lec6-dp-figurer";
 
 // ---------- Lengste felles delsekvens (LCS), forelesning 6 tema 4 ----------
 // Eksempel: X = ABCB og Y = BDCAB. Lengste felles delsekvens er BCB, med lengde 3.
@@ -14,7 +14,7 @@ const M = X.length, N = Y.length;
 
 export const LCS_CODE = [
   { hdr: true, t: "LCS-LENGTH(X, Y, m, n)" },
-  { n: "1", ln: 1, t: "let b[1 : m, 1 : n] and c[0 : m, 0 : n] be new tables", m: "c[i, j] er lengden av LCS for prefiksene X[1…i] og Y[1…j]. b[i, j] er pilen som viser hvor verdien kom fra." },
+  { n: "1", ln: 1, t: "new: b[1 : m, 1 : n], c[0 : m, 0 : n]", m: "c[i, j] er lengden av LCS for prefiksene X[1…i] og Y[1…j]. b[i, j] er pilen som viser hvor verdien kom fra." },
   { n: "2", ln: 2, t: "for i = 1 to m", m: "Første kolonne: tomt prefiks av Y." },
   { n: "3", ln: 3, t: "  c[i, 0] = 0", m: "Et tomt prefiks av Y gir lengde 0." },
   { n: "4", ln: 4, t: "for j = 0 to n", m: "Første rad: tomt prefiks av X." },
@@ -107,8 +107,8 @@ function fillSteps() {
         c[i][j] = v; b[i][j] = "↖";
         push({
           line: ["9", "10"], cond: `x_${i} == y_${j}? Ja`,
-          banner: `c[${i}, ${j}] = c[${i - 1}, ${j - 1}] + 1 = ${c[i - 1][j - 1]} + 1 = ${v}`,
-          what: `Pilen b[${i}, ${j}] = ↖, fordi verdien kom fra diagonalen. Den grønne cellen er den vi kopierer fra.`,
+          banner: `c[i, j] = c[i − 1, j − 1] + 1`,
+          what: `c[${i}, ${j}] = ${c[i - 1][j - 1]} + 1 = ${v}. Pilen b[${i}, ${j}] = ↖, fordi verdien kom fra diagonalen. Den grønne cellen er den vi kopierer fra.`,
           vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"], ["c[i,j]", v, "v-C", "c"]],
           over: [{ r: i, c: j, v, st: "act", sub: "↖" }, { r: i - 1, c: j - 1, v: c[i - 1][j - 1], st: "win" }],
           arrows: [{ from: [i - 1, j - 1], to: [i, j], col: "win" }], hi: { r: i, c: j }
@@ -123,8 +123,8 @@ function fillSteps() {
         push({
           line: goUp ? ["11", "12", "13"] : ["11", "14", "15"],
           cond: `c[${i - 1}, ${j}] ≥ c[${i}, ${j - 1}]? ${goUp ? "Ja" : "Nei"}`,
-          banner: `c[${i}, ${j}] = ${v} fra ${goUp ? "over" : "til venstre"}`,
-          what: `${goUp ? `Cellen over er ${up}, og den er ikke mindre enn ${left} til venstre.` : `Cellen til venstre er ${left}, og den er større enn ${up} over.`} Vi kopierer ${v}, og b[${i}, ${j}] = ${goUp ? "↑" : "←"}.`,
+          banner: `c[i, j] = største av c[i − 1, j] og c[i, j − 1]`,
+          what: `c[${i}, ${j}] = ${v} fra ${goUp ? "over" : "til venstre"}. ${goUp ? `Cellen over er ${up}, og den er ikke mindre enn ${left} til venstre.` : `Cellen til venstre er ${left}, og den er større enn ${up} over.`} Vi kopierer ${v}, og b[${i}, ${j}] = ${goUp ? "↑" : "←"}.`,
           vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"], ["c[i,j]", v, "v-C", "c"]],
           over: [{ r: i, c: j, v, st: "act", sub: goUp ? "↑" : "←" }, { ...winCell, v: c[winCell.r][winCell.c], st: "win" }, { ...loseCell, v: c[loseCell.r][loseCell.c], st: "read" }],
           arrows: [{ from: [winCell.r, winCell.c], to: [i, j], col: "win" }], hi: { r: i, c: j }
@@ -136,6 +136,7 @@ function fillSteps() {
   return { out, c, b };
 }
 const FILL = fillSteps();
+colorSteps(FILL.out, { i: "vi", j: "vj", n: "vn", m: "vm", c: "vC", b: "vptr", x: "vA", y: "vA" });
 const LCS_C = FILL.c, LCS_B = FILL.b;
 
 export function SimLCSLength() {
@@ -194,7 +195,7 @@ function printSteps() {
   push({ line: null, banner: `Ferdig: LCS = ${printed.join("")}`, what: `Tegnene ${printed.join(", ")} er skrevet ut i rekkefølge. Lengden er ${printed.length}.`, vars: [["m", M, "", "m"], ["n", N, "v-n", "n"]] });
   return out;
 }
-const PRINT_STEPS = printSteps();
+const PRINT_STEPS = colorSteps(printSteps(), { i: "vi", j: "vj", n: "vn", m: "vm", b: "vptr", x: "vA", y: "vA" });
 
 export function SimPrintLCS() {
   return (

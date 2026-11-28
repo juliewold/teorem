@@ -222,3 +222,20 @@ export function CallTree({ nodes, edges, width, height, pitch = 56 }) {
     </div>
   );
 }
+
+// Fargelegger variabelnavn i teksten (gul boks), med samme farge som variabelpanelet og tabellen.
+// map: { navn: klasse } der klasse er en CSS-klasse fra forelesninger.css (f.eks. "vi" gir c-vi).
+// Et navn matches bare når det står som navn før " = ", "_" eller "[" (f.eks. "r[2]", "q = 5", "x_1").
+export function colorSteps(steps, map) {
+  const keys = Object.keys(map);
+  const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const res = keys.map(k => [k, new RegExp("(?<![\\wæøåÆØÅ\\[:])" + esc(k) + "(?= = | =|_|\\[)", "g")]);
+  const paint = t => {
+    if (typeof t !== "string") return t;
+    let s = t;
+    for (const [k, re] of res) s = s.replace(re, "[[" + map[k] + ":" + k + "]]");
+    return s;
+  };
+  steps.forEach(st => { st.banner = paint(st.banner); st.what = paint(st.what); });
+  return steps;
+}

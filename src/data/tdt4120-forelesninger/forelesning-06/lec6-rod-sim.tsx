@@ -1,7 +1,7 @@
 // @ts-nocheck
 import * as React from "react";
 import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
-import { DpTable, CallTree, RodBar, DPC } from "./lec6-dp-figurer";
+import { DpTable, CallTree, RodBar, DPC, colorSteps } from "./lec6-dp-figurer";
 
 // ---------- Stavkapping (forelesning 6, tema 3): simuleringer med samme eksempel ----------
 // Eksempel: n = 4 og priser p[1…4] = 1, 5, 8, 9. Beste løsning er 2 + 2 med inntekt 10.
@@ -169,7 +169,7 @@ function recSteps() {
       valOf[ev.id] = q;
       st[ev.id].val = q; st[ev.id].valLabel = "= " + q;
       const parts = nd.children.map((c, k) => `${P[k + 1]} + ${valOf[c]} = ${vals[k]}`).join(", ");
-      frame({ line: ["6", "7"], cond: "", banner: `Cut-Rod(${nd.n}): q = max(${vals.join(", ")}) = ${q}`, what: `${parts}. Størst er ${q}, med første bit ${bi}.`, vars: [["n", nd.n, "v-n", "n"], ["q", q, "v-q", "q"]] });
+      frame({ line: ["6", "7"], cond: "", banner: `Cut-Rod(${nd.n}): q = max(p[i] + Cut-Rod(n − i)) = ${q}`, what: `${parts}. Størst er ${q}, med første bit ${bi}.`, vars: [["n", nd.n, "v-n", "n"], ["q", q, "v-q", "q"]] });
       st[ev.id].active = false;
     }
   }
@@ -177,12 +177,12 @@ function recSteps() {
   frame({ line: "7", banner: `Ferdig: Cut-Rod(4) = ${valOf[0]}`, what: `Treet har ${calls} kall, men bare 5 ulike delproblemer (n = 0 … 4). Det er derfor vi kan spare arbeid.`, vars: [["n", RC_N, "v-n", "n"], ["q", valOf[0], "v-q", "q"]] });
   return out;
 }
-const REC_STEPS = recSteps();
+const REC_STEPS = colorSteps(recSteps(), { n: "vn", q: "vq", p: "vp" });
 
 export function SimRodRecursion() {
   return (
     <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Cut-Rod(4): 16 kall, med gjentatte delproblemer" steps={REC_STEPS} codeLines={RC_CODE}
-      intro={"Hvert kall prøver alle første biter og kaller seg selv på resten. Oransje stiplede kall er gjentatte delproblemer, og de regnes ut på nytt. Verdien står til høyre for hver node."}
+      intro={"Hvert kall prøver alle første biter og kaller seg selv på resten. Oransje kall er gjentatte delproblemer, og de regnes ut på nytt. Verdien står til høyre for hver node."}
       varNotes={[["n", "lengden på staven i kallet"], ["q", "beste pris så langt i kallet"], ["p[i]", "prisen for en bit av lengde i: 1, 5, 8, 9"]]}
       render={st => <CallTree nodes={st.tree.nodesOut} edges={st.tree.edges} width={st.tree.width} height={st.tree.height} />} />
   );
@@ -268,7 +268,7 @@ function memoSteps() {
   frame({ line: "3", banner: `Ferdig: Cut-Rod(4) = ${tbl[4]}`, what: `${computed} delproblemer regnes ut, og ${lookups} kall slås opp. Uten cache er det 16 kall.`, vars: [["n", RC_N, "v-n", "n"], ["r[n]", tbl[4], "v-r", "r"]] });
   return out;
 }
-const MEMO_STEPS = memoSteps();
+const MEMO_STEPS = colorSteps(memoSteps(), { n: "vn", r: "vr", q: "vq" });
 
 export function SimRodMemo() {
   return (
@@ -317,10 +317,10 @@ function buSteps() {
       if (better) { q = cand; s[j] = i; }
       push({
         line: ["5", "6"],
-        banner: `i = ${i}: p[${i}] + r[${j - i}] = ${P[i]} + ${r[j - i]} = ${cand}`,
-        what: better
+        banner: `q = max(q, p[i] + r[j − i])`,
+        what: `i = ${i}: p[${i}] + r[${j - i}] = ${P[i]} + ${r[j - i]} = ${cand}. ` + (better
           ? (prevQ === -Infinity ? `Første kandidat, så q blir ${cand}, og s[${j}] = ${i}.` : `${cand} er større enn ${prevQ}, så q blir ${cand}, og s[${j}] = ${i}.`)
-          : `${cand} er ikke større enn q = ${q}, så q og s[${j}] beholdes.`,
+          : `${cand} er ikke større enn q = ${q}, så q og s[${j}] beholdes.`),
         vars: [["j", j, "v-j", "j"], ["i", i, "v-i", "i"], ["q", q, "v-q", "q"]],
         over: [{ r: 0, c: j, v: q, st: "act" }, { r: 0, c: j - i, v: r[j - i], st: "read" }],
         arrows: [{ from: [0, j - i], to: [0, j], col: better ? "win" : "read" }],
@@ -334,6 +334,7 @@ function buSteps() {
   return { out, r, s };
 }
 const BU = buSteps();
+colorSteps(BU.out, { i: "vi", j: "vj", n: "vn", q: "vq", r: "vr", p: "vp", s: "vd" });
 export const BU_R = BU.r, BU_S = BU.s;
 
 export function SimRodBottomUp() {
@@ -391,7 +392,7 @@ function printSteps() {
   push({ line: "2", banner: `Ferdig: ${printed.join(" + ")} gir ${BU_R[n]}`, what: `n = 0, så løkken stopper. Delene 2 og 2 gir prisen ${P[2]} + ${P[2]} = ${BU_R[n]}, som er den beste løsningen for stav 4.`, vars: [["n", 0, "v-n", "n"]] });
   return out;
 }
-const PRINT_STEPS = printSteps();
+const PRINT_STEPS = colorSteps(printSteps(), { n: "vn", s: "vd" });
 
 export function SimRodPrint() {
   return (

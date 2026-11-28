@@ -1,7 +1,7 @@
 // @ts-nocheck
 import * as React from "react";
 import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
-import { DpTable, Sack, DPC } from "./lec6-dp-figurer";
+import { DpTable, Sack, DPC, colorSteps } from "./lec6-dp-figurer";
 
 // ---------- 0-1 ryggsekk, forelesning 6 tema 5 ----------
 // Eksempel: fire gjenstander med vekt w = 2, 3, 4, 5 og verdi v = 3, 4, 5, 6. Sekken tåler W = 5.
@@ -81,7 +81,7 @@ function fillSteps() {
         // Steg A: begge alternativene. Ikke ta med (x) og ta med (y) vises med tall og piler.
         push({
           line: ["5", "6", "7", "9"], cond: `j < w_i? Nei`,
-          banner: `K[${i}, ${j}]: x = ${x} og y = ${y}`,
+          banner: `x = K[i − 1, j] og y = v_i + K[i − 1, j − w_i]`,
           what: `Ikke ta med: x = K[${i - 1}, ${j}] = ${x}. Ta med: y = K[${i - 1}, ${j - wi}] + v_${i} = ${K[i - 1][j - wi]} + ${vi} = ${y}.`,
           vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"], ["x", x, "v-key", "x"], ["y", y, "v-A", "y"]],
           over: [{ r: i, c: j, v: "", st: "act" }, { r: i - 1, c: j, v: x, st: "read" }, { r: i - 1, c: j - wi, v: K[i - 1][j - wi], st: "read" }],
@@ -92,8 +92,8 @@ function fillSteps() {
         const takeWins = y > x;
         push({
           line: "10", cond: `v_${i} + K[${i - 1}, ${j - wi}] > K[${i - 1}, ${j}]? ${takeWins ? "Ja" : "Nei"}`,
-          banner: `K[${i}, ${j}] = max(${x}, ${y}) = ${mx}`,
-          what: takeWins ? `Å ta med gjenstand ${i} gir ${y}, og det er mer enn ${x}. Vi tar med den.` : `Å la gjenstand ${i} ligge gir ${x}, og det er ikke mindre enn ${y}. Vi beholder ${x}.`,
+          banner: `K[i, j] = max(x, y)`,
+          what: `K[${i}, ${j}] = max(${x}, ${y}) = ${mx}. ` + (takeWins ? `Å ta med gjenstand ${i} gir ${y}, og det er mer enn ${x}. Vi tar med den.` : `Å la gjenstand ${i} ligge gir ${x}, og det er ikke mindre enn ${y}. Vi beholder ${x}.`),
           vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"], ["K[i,j]", mx, "v-B", "K"]],
           over: [{ r: i, c: j, v: mx, st: "act" }, takeWins ? { r: i - 1, c: j - wi, v: K[i - 1][j - wi], st: "win" } : { r: i - 1, c: j, v: x, st: "win" }, takeWins ? { r: i - 1, c: j, v: x, st: "read" } : { r: i - 1, c: j - wi, v: K[i - 1][j - wi], st: "read" }],
           arrows: takeWins ? [{ from: [i - 1, j - wi], to: [i, j], col: "win" }] : [{ from: [i - 1, j], to: [i, j], col: "win" }], hi: { r: i, c: j }
@@ -105,6 +105,7 @@ function fillSteps() {
   return { out, K };
 }
 const FILL = fillSteps();
+colorSteps(FILL.out, { i: "vi", j: "vj", n: "vn", x: "vkey", y: "vA", K: "vB", w: "vd", v: "vm" });
 const KN_K = FILL.K;
 
 // Tilbakesporing: sammenlign K[i, j] med K[i − 1, j]. Ulikt betyr at gjenstand i er tatt med.
@@ -151,7 +152,7 @@ function traceSteps() {
   push({ line: null, cond: "", banner: `Ferdig: gjenstand ${taken.slice().sort((a, b) => a - b).join(" og ")} gir verdi ${KN_K[n][W]}`, what: `Vekten er ${taken.reduce((s, k) => s + KN_W[k - 1], 0)} av ${W}, og verdien er ${taken.reduce((s, k) => s + KN_V[k - 1], 0)}. Gjenstand 4 alene gir bare 6, og det er mindre enn 7.`, vars: [["W", W, "", "W"]], cur: null });
   return out;
 }
-const TRACE = traceSteps();
+const TRACE = colorSteps(traceSteps(), { i: "vi", j: "vj", n: "vn", K: "vB" });
 
 export function SimKnapsackFill() {
   return (
