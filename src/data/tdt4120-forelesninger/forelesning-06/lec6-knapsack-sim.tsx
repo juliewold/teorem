@@ -97,7 +97,7 @@ function fillSteps() {
         push({
           line: "10", cond: `v_${i} + K[${i - 1}, ${j - wi}] > K[${i - 1}, ${j}]? ${takeWins ? "Ja" : "Nei"}`,
           banner: `K[i, j] = max(x, y)`,
-          what: `K[${i}, ${j}] = max(${x}, ${y}) = ${mx}. ` + (takeWins ? `Å ta med gjenstand ${i} gir ${y}, og det er mer enn ${x}. Vi tar med den.` : `Å la gjenstand ${i} ligge gir ${x}, og det er ikke mindre enn ${y}. Vi beholder ${x}.`),
+          what: `K[${i}, ${j}] = max(${x}, ${y}) = ${mx}. ` + (takeWins ? `Å ta med gjenstand ${i} gir ${y}, og det er mer enn ${x}. Vi tar med den.` : `Uten gjenstand ${i} blir verdien ${x}. Med den blir verdien ${y}, og det er ikke mer enn ${x}. Vi beholder ${x}.`),
           vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"], ["K[i,j]", mx, "v-B", "K"]],
           over: [{ r: i, c: j, v: mx, st: "act" }, takeWins ? { r: i - 1, c: j - wi, v: K[i - 1][j - wi], st: "vy", sub: "✓" } : { r: i - 1, c: j, v: x, st: "vx", sub: "✓" }, takeWins ? { r: i - 1, c: j, v: x, st: "vx" } : { r: i - 1, c: j - wi, v: K[i - 1][j - wi], st: "vy" }],
           arrows: takeWins ? [{ from: [i - 1, j - wi], to: [i, j], col: "vy" }] : [{ from: [i - 1, j], to: [i, j], col: "vx" }], hi: { r: i, c: j }
@@ -160,16 +160,16 @@ const TRACE = colorSteps(traceSteps(), { i: "vi", j: "vj", n: "vn", K: "vB" });
 
 export function SimKnapsackFill() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title={`0-1 ryggsekk: K[i, j] fylles rad for rad, W = ${W}`} steps={FILL.out} codeLines={KN_CODE} pseudoPal={KN_PAL}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight bannerBelow title={`0-1 ryggsekk: K[i, j] fylles rad for rad, W = ${W}`} steps={FILL.out} codeLines={KN_CODE} pseudoPal={KN_PAL}
       intro={"Hver celle K[i, j] er den største verdien med de i første gjenstandene og kapasitet j. Vi sammenligner å ta med og å la være, og velger den største."}
-      varNotes={[["i", "gjenstanden vi ser på"], ["j", "kapasiteten i kolonnen"], ["x", "verdien uten gjenstand i"], ["y", "verdien med gjenstand i"], ["w_i, v_i", "vekt og verdi for gjenstand i"]]}
+      varNotes={[["n", "antall gjenstander"], ["W", "kapasiteten til sekken"], ["i", "gjenstanden vi ser på"], ["j", "kapasiteten i kolonnen"], ["x", "verdien uten gjenstand i"], ["y", "verdien med gjenstand i"], ["w_i, v_i", "vekt og verdi for gjenstand i"], ["K[i,j]", "beste verdi med gjenstand 1 til i og kapasitet j"]]}
       render={st => <DpTable rows={st.rows} cols={COLS} cells={st.cells} arrows={st.arrows} hi={st.hi} top={50} labelW={170} pitch={64} valColor={K_TXT} />} />
   );
 }
 
 export function SimKnapsackTrace() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Tilbakesporing i K: hvilke gjenstander er med?" steps={TRACE} codeLines={KN_CODE} pseudoPal={KN_PAL}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" btnsRight bannerBelow title="Tilbakesporing i K: hvilke gjenstander er med?" steps={TRACE} codeLines={KN_CODE} pseudoPal={KN_PAL}
       intro={"Vi går fra nederst til høyre. Hvis verdien endret seg da gjenstanden kom til, er den med, og vi går til cellen med mindre kapasitet. Ellers går vi rett opp."}
       varNotes={[["i", "gjenstanden vi vurderer nå"], ["j", "kapasiteten som er igjen"]]}
       render={st => <React.Fragment><Sack W={W} items={st.cap} /><DpTable rows={st.rows} cols={COLS} cells={st.cells} arrows={st.arrows} hi={st.hi} top={50} labelW={170} pitch={64} valColor={K_TXT} /></React.Fragment>} />
