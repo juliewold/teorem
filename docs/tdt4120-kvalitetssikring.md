@@ -947,7 +947,7 @@ Sluttkontrollen er gjort etter at alle 14 forelesningene var gjennomgått. Den r
 **Eksamensrepetisjonene:** Stikkprøve mot det oppdaterte innholdet, ikke en gjennomgang av alle temaene. Forelesning 13 og 14 er oppdatert i denne økten. Forelesning 11 har ingen referanse til diagonalsjekken etter fjerningen. Ingen gjenværende referanser til Johnson, Hopcroft-Karp, Har-Peled eller klikk i andre forelesninger enn 2b, 11 og 14. Der klikk brukes i 2b, står CLIQUE i lysarkene for forelesning 2b.
 
 **Åpne faglige punkter etter sluttkontrollen:**
-- Z1–Z10 for forelesning 2a, 2b og 3 er ikke gjennomgått punkt for punkt. Det står som åpent punkt.
+- Z1–Z10 for forelesning 2a, 2b og 3 er gjennomgått i runde 2 nedenfor.
 - Forelesning 13 og 14: Z1–Z10 er ikke gjennomgått punkt for punkt utover det som står i tabellen over.
 
 **Utsatt etter instruksjonen (ikke gjort):**
@@ -960,3 +960,57 @@ Sluttkontrollen er gjort etter at alle 14 forelesningene var gjennomgått. Den r
 - Lint: `npx eslint` på algoritmebanken, forelesning 11, 13 og 14: ingen feil eller advarsler.
 - Tester: `npm test`, 100 av 100 bestått.
 - Nettleser: nye algoritmeoppføringer viser pseudokode og kjøretid. Forelesning 11 laster uten den fjernede simuleringen.
+
+## Samlet faglig sluttkontroll, runde 2 (2026-11-28)
+
+Runden gikk gjennom Z1–Z10 punktvis for forelesning 2a, 2b, 3, 4, 5, 13 og 14, gikk gjennom alle læringsmål for forelesningene, gikk gjennom algoritmebanken mot pensum og slides, og gikk gjennom eksamensrepetisjonene for forelesning 1–14, inkludert 2a og 2b. Vi har rettet faktiske faglige feil, manglende pensum og innhold utenfor pensum. Eksamens- og øvingsoppgaver og teknisk opprydding er ikke gjort.
+
+**Kilder:** `pensumhefte.pdf` (læringsmål, pensumlister og appendiks), lysark for alle forelesninger (sjekket via tekstdump og bilde der det var nødvendig), CLRS-teksten der pensum viser til den. CLRS er brukt for prosedyrer som ikke står på lysarkene: TREE-MINIMUM, TREE-MAXIMUM og TREE-SUCCESSOR (12.2), INORDER-TREE-WALK (12.1), DIRECT-ADDRESS-SEARCH/INSERT/DELETE (11.1), MULTIPOP (16.1).
+
+**Z1–Z10 per forelesning.** Z1–Z6 gjelder algoritmer, Z7–Z8 datastrukturer og Z9–Z10 problemer. Der en Z-type ikke gjelder, står det «–».
+
+| Forelesning | Z1 definisjon | Z2 forutsetninger | Z3 trinnvis (sim/pseudo) | Z4 korrekthet | Z5 styrker/svakheter | Z6 kjøretid | Z7–Z8 datastruktur | Z9–Z10 input/output |
+|---|---|---|---|---|---|---|---|---|
+| 2a | Tema 2–5 | Tema 4: uniform hashing og statisk sett (perfekt hashing). Tema 5: bare innsettinger | Stakk, kø, liste, hash, dynamisk tabell | Tema 4: søk i bøtte. Tema 5: amortisert argument | Repetisjon: styrker og svakheter for hver struktur (lagt til) | Tema 3 og 5, repetisjon | Tema 1: adressering. Tema 2: sirkulær kø. Tema 3: noder og pekere. Tema 4: bøtter | Tema 3: input og output for dynamisk mengde (lagt til) |
+| 2b | Tema 1: problemtyper. Is-Sorted og Sorts | – (ingen ekstra krav i pensum) | Reduksjon (SimReduction) og Is-Sorted-pseudo | Tema 2: reduksjon og retningen | Tema 2: Karp, Cook og Levin | Tema 2: polynomisk tid | – | Tema 1: instans og relasjon I → O |
+| 3 | Tema 1–6 | Bisect: sortert tabell (repetisjon, lagt til). Quick/Merge: ingen | Bisect, Merge, Quick, Randomized-Quick (sims) | Merge og Quick (repetisjon, lagt til). Substitusjon i tema 2 og 4 | Repetisjon: tabell over stabilitet, plass, verste tilfelle (lagt til) | Tema 4–6 og repetisjon | – | Repetisjon: input og output for Bisect og sortering (lagt til) |
+| 4 | Tema 1–6 | Counting: heltall 0…k. Radix: d siffer og stabil subrutine. Bucket: uniform input | Counting, Radix, Bucket, Randomized-Select, Select | Tema 1–6: «hvorfor» og stabilitet | Repetisjon: sammenligningstabell, Ω(n lg n) og stabilitet | Tema 4–6 og repetisjon | – | Input og output i tema 1, 4–6 |
+| 5 | Tema 2–5 | Heap i tabell med indekser. BST med unike nøkler er ikke nevnt eksplisitt | Heapsort, Max-Heapify, Build-Max-Heap, Tree-Insert, Tree-Search | Tema 5: invariant for BUILD-MAX-HEAP og Heapsort. Repetisjon: sammenligning | Tema 5 og repetisjon: in-place, stabilitet, sammenligning | Tema 3, 5 og repetisjon | Tema 1–4: heap i tabell, BST med noder og pekere | Tema 5: input og output |
+| 13 | Tema 1–2: beslutning, søk, optimering, sertifikat | Tema 3: encoding og polynomisk input | VERIFY-SHORT-PATH (10 steg), HAM→LONG-PATH (6 steg) | Tema 2: sertifikat, tema 4: reduksjonen i begge retninger | Repetisjon: NP-problemer har ingen kjent polynomisk løsning, men sjekk er raskt | Tema 2 og 4 | – | Tabell i tema 1–2 og 5 med instans og spørsmål |
+| 14 | Tema 1: bevisoppskrift og NP-problemene | Tema 1: reduksjonen må være polynomisk | Stegvise reduksjoner i tema 2–7 | Tema 1, 2–7: svaret bevares begge veier | Snubletråd i tema 1 og 8 | Tema 2–7 | – | Tabell i tema 1 og 9: instans, spørsmål, sertifikat |
+
+**Pensumlæringsmål.** Alle forelesningsspesifikke mål er dekket:
+- 2a: B1–B5 (tema 1–5). B4 er perfekt hashing, dekket som tekst og som kort. B5 er tabelldobling.
+- 2b: B6–B7 (tema 1–2).
+- 3: C1–C7 (tema 1–6). C7 er iterasjonsmetoden (tema 5).
+- 4: D1–D7 (tema 1–6).
+- 5: E1–E6 (tema 1–5). E5 og E6 er i tema 2.
+- 13: M1–M12. M3 er konkrete og abstrakte problemer (tema 3). M10–M11 er terskling og søk–beslutning (tema 1 og 7).
+- 14: N1–N6. N4 er knapsack via SUBSET-SUM og appendiks E (tema 7). N5 er LONG-PATH (tema 7–8).
+
+**Fjernet fagstoff utenfor pensum:**
+- Forelesning 2a: setningen om «jagged array».
+- Forelesning 3: en eksamenshint som ikke kunne verifiseres.
+- Forelesning 7, 8, 10 og 11: «Ikke med her»-notater i eksamensrepetisjonene. Forelesning 7 nevnte Gale–Shapley.
+- Forelesning 9: Fibonacci-hauger i kjøretidstabellene og repetisjonen (CLRS 19.2 er ikke pensum). Påstanden om «Prim med key + w» er fjernet.
+- Algoritmebanken: oppføringer med egenoppfunnet pseudokode er tatt ut (se under). `sim-ekstra.tsx` er slettet. Alle eksporter der var ubrukt, og de inneholdt egen pseudokode.
+
+**Algoritmebanken.** Endringer:
+- Lagt til: Rekursiv aktivitetsutvelgelse (forelesning 7), Connected-Components (9), INORDER-TREE-WALK (5), TREE-MAXIMUM (5, i samme blokk som TREE-MINIMUM), Direkte adressering (2a), MULTIPOP (2a), INITIALIZE-SINGLE-SOURCE (10), og tre søk-vha.-beslutning-prosedyrer fra lysark 173–178 (13). Alle har pseudokode fra CLRS eller forelesningene.
+- Pseudokode er byttet til CLRS-teksten: TREE-MINIMUM og TREE-SUCCESSOR er nå eksakte, med linjenumre som i læreboka.
+- Tatt ut pseudokode og simulering som ikke er offisiell: adresseformelen beholder formelen, men ikke simuleringen. Perfekt hashing har ingen pseudokode. Fraksjonell ryggsekk har ingen pseudokode eller simulering. Edmonds-Karp har ingen pseudokode eller simulering, siden lysarkene og CLRS ikke har egen pseudokode for den.
+- Tatt ut ubrukte konstanter: APSP_CODE (SLOW-APSP og FASTER-APSP, som er CLRS 23.1 og ikke pensum), TC_CODE og FF_CODE (egen versjon av Ford-Fulkerson).
+
+**Gjenstående valg:**
+- Forelesning 7 (Fraksjonell ryggsekk) og forelesning 12 (Edmonds-Karp) viser fortsatt egen pseudokode i sine simuleringer. Den er merket som avledning. Algoritmebanken bruker den ikke lenger. Dette kan fjernes hvis du vil, men det tar fra forelesningene illustrasjoner som fungerer.
+- Memoisering (Memoized-Cut-Rod, pensum 14.3) er ikke egen oppføring i algoritmebanken. Forelesning 6 har den generelle FUNC′-formen fra lysarkene.
+
+**Eksamensrepetisjoner.** Vi har gått gjennom alle 16 repetisjonene. Alle er korrekte i forhold til pensum og lysark, bortsett fra det som er rettet over. Vi har sjekket Insertion-Sort og vekst i forelesning 1, og lagt til styrker og svakheter i 2a og 3.
+
+**Utsatt etter instruksjonen:** Eksamens- og øvingsoppgaver, teknisk opprydding (lint-advarsler, React-advarsler, døde simuleringer i `lec8-tegning.tsx`), måling på mobil og publisering.
+
+**Verifisering:** Build, lint og 100 tester er grønne etter endringene. Nye algoritmeoppføringer er sjekket i nettleseren: DIREKTE-ADRESSERING, MULTIPOP, INORDER-TREE-WALK, INITIALIZE-SINGLE-SOURCE, og søk-vha.-beslutning-varianten viser pseudokode og kjøretid.
+
+**Åpne faglige punkter etter runde 2:**
+- Memoisering som egen algoritmeoppføring (14.3), se over.
+- Egen pseudokode i forelesning 7 og 12, se over.
