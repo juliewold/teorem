@@ -16,7 +16,9 @@ export const DPC = {
   ptr: "#0284c7",
   idle: "#94a3b8",
   bi: "#2563eb", bj: "#ea580c",
-  band: "rgba(37, 99, 235, 0.06)", bandJ: "rgba(234, 88, 12, 0.06)"
+  band: "rgba(37, 99, 235, 0.06)", bandJ: "rgba(234, 88, 12, 0.06)",
+  // Variabelfarger (samme som variabelpanelet og pseudokoden)
+  vx: "#7c3aed", vxBg: "#f5f3ff", vy: "#65a30d", vyBg: "#f7fee7"
 };
 
 export const DP_BOX = 40;     // elementboks: 40 × 40 px, som i resten av simuleringene
@@ -26,9 +28,11 @@ export const DP_LBL = 96;     // bredde på radetikettene
 // Celle-stil etter rolle. st: undefined = tom, "done" = ferdig, "act", "read", "win".
 function cellStyle(st) {
   const base = { position: "absolute", boxSizing: "border-box", width: DP_BOX, height: DP_BOX, borderRadius: 8, textAlign: "center", fontWeight: 800, fontSize: 16, lineHeight: (DP_BOX - 6) + "px", fontVariantNumeric: "tabular-nums", transition: "border-color .3s, background .3s" };
-  if (st === "act") return Object.assign(base, { border: `3px solid ${DPC.act}`, background: DPC.actBg, color: DPC.act, boxShadow: `0 0 0 3px ${DPC.actBg}` });
+  if (st === "act") return Object.assign(base, { border: `3px solid ${DPC.act}`, background: DPC.act, color: "#fff", boxShadow: `0 0 0 3px ${DPC.actBg}` });
   if (st === "read") return Object.assign(base, { border: `3px solid ${DPC.read}`, background: DPC.readBg, color: DPC.read });
   if (st === "win") return Object.assign(base, { border: `3px solid ${DPC.win}`, background: DPC.winBg, color: DPC.win });
+  if (st === "vx") return Object.assign(base, { border: `3px solid ${DPC.vx}`, background: DPC.vxBg, color: DPC.vx });
+  if (st === "vy") return Object.assign(base, { border: `3px solid ${DPC.vy}`, background: DPC.vyBg, color: DPC.vy });
   return Object.assign(base, { border: "2px solid var(--fg)", background: "var(--surface)", color: "var(--fg)" });
 }
 
@@ -37,7 +41,7 @@ function cellStyle(st) {
 // arrows: [{ from: [r, c], to: [r, c], col, dash }]. Piler innen samme rad tegnes som buer over cellene.
 // hi: { r, c } gir stiplet indeksramme og et svakt bånd på aktiv rad og kolonne.
 // grp: { r0, c0, r1, c1 } gir en grønn grupperamme rundt ferdige celler.
-export function DpTable({ rows, cols, cells, arrows, hi, grp, top = 50, labelW = DP_LBL, pitch = DP_PITCH, rowsLabelCls }) {
+export function DpTable({ rows, cols, cells, arrows, hi, grp, top = 50, labelW = DP_LBL, pitch = DP_PITCH, rowsLabelCls, valColor }) {
   const nr = rows.length, nc = cols.length;
   const W = labelW + nc * pitch + 10, H = top + nr * pitch + 10;
   const cx = c => labelW + c * pitch + pitch / 2;
@@ -46,7 +50,7 @@ export function DpTable({ rows, cols, cells, arrows, hi, grp, top = 50, labelW =
   const colsUsed = {};
   (arrows || []).forEach(a => { colsUsed[a.col || "read"] = true; });
   const markerId = k => "dpm-" + k;
-  const colorOf = k => ({ read: DPC.read, win: DPC.win, ptr: DPC.ptr, act: DPC.act }[k] || DPC.read);
+  const colorOf = k => ({ read: DPC.read, win: DPC.win, ptr: DPC.ptr, act: DPC.act, vx: DPC.vx, vy: DPC.vy }[k] || DPC.read);
   const byPos = {};
   (cells || []).forEach(e => { byPos[e.r + "_" + e.c] = e; });
   const bandRow = hi && hi.r !== undefined ? hi.r : null;
@@ -77,7 +81,7 @@ export function DpTable({ rows, cols, cells, arrows, hi, grp, top = 50, labelW =
             return <div key={"e" + k} style={{ position: "absolute", left: x, top: y, width: DP_BOX, height: DP_BOX, boxSizing: "border-box", border: "2px dashed " + DPC.idle, borderRadius: 8 }} />;
           }
           return (
-            <div key={"e" + k} style={Object.assign(cellStyle(e.st), { left: x, top: y })}>
+            <div key={"e" + k} style={Object.assign(cellStyle(e.st), { left: x, top: y }, (e.tc || valColor) && (!e.st || e.st === "done") ? { color: e.tc || valColor } : {})}>
               {e.v}
               {e.sub && <span style={{ position: "absolute", right: 1, bottom: -1, fontSize: 12, color: DPC.ptr, fontWeight: 800 }}>{e.sub}</span>}
             </div>
@@ -85,7 +89,7 @@ export function DpTable({ rows, cols, cells, arrows, hi, grp, top = 50, labelW =
         })}
         <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, pointerEvents: "none", overflow: "visible" }}>
           <defs>
-            {["read", "win", "ptr", "act"].map(k => (
+            {["read", "win", "ptr", "act", "vx", "vy"].map(k => (
               <marker key={k} id={markerId(k)} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
                 <path d="M0,0 L10,5 L0,10 z" fill={colorOf(k)} />
               </marker>
@@ -205,12 +209,12 @@ export function CallTree({ nodes, edges, width, height, pitch = 56 }) {
         </svg>
         {nodes.map((nd, k) => {
           if (!nd.show) return null;
-          const style = Object.assign({ position: "absolute", left: nd.x - box / 2, top: nd.y - box / 2, width: box, height: box, boxSizing: "border-box", borderRadius: 8, textAlign: "center", fontWeight: 800, fontSize: 16, lineHeight: (box - 6) + "px", background: "var(--surface)", color: "var(--fg)", border: "2px solid var(--fg)" }, nd.style || {});
+          const style = Object.assign({ position: "absolute", left: nd.x - box / 2, top: nd.y - box / 2, width: box, height: box, boxSizing: "border-box", borderRadius: 8, textAlign: "center", fontWeight: 800, fontSize: 16, lineHeight: (box - 6) + "px", background: "var(--surface)", color: "#db2777", border: "2px solid var(--fg)" }, nd.style || {});
           return (
             <React.Fragment key={"nd" + k}>
               <div style={style}>{nd.n}</div>
               {nd.val !== undefined && nd.val !== null && (
-                <div style={{ position: "absolute", left: nd.x + box / 2 + 4, top: nd.y - 10, fontSize: 14, fontWeight: 800, color: nd.valCol || "var(--fg)", whiteSpace: "nowrap" }}>{nd.valLabel || ("= " + nd.val)}</div>
+                <div style={{ position: "absolute", left: nd.x + box / 2 + 4, top: nd.y - 10, fontSize: 14, fontWeight: 800, color: nd.valCol || "#0e7490", whiteSpace: "nowrap" }}>{nd.valLabel || ("= " + nd.val)}</div>
               )}
               {nd.tag && (
                 <div style={{ position: "absolute", left: nd.x - 60, top: nd.y + box / 2 + 1, width: 120, textAlign: "center", fontSize: 12, fontWeight: 800, color: nd.tagCol || "var(--muted)" }}>{nd.tag}</div>
@@ -229,7 +233,9 @@ export function CallTree({ nodes, edges, width, height, pitch = 56 }) {
 export function colorSteps(steps, map) {
   const keys = Object.keys(map);
   const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const res = keys.map(k => [k, new RegExp("(?<![\\wæøåÆØÅ\\[:])" + esc(k) + "(?= = | =|_|\\[)", "g")]);
+  // x, y, w og v kan også stå i formler som max(x, y), og da skal de farges.
+  const FORMULA = ["x", "y", "w", "v"];
+  const res = keys.map(k => [k, new RegExp("(?<![\\wæøåÆØÅ\\[:])" + esc(k) + (FORMULA.indexOf(k) >= 0 ? "(?= = | =|_|\\[|, |\\))" : "(?= = | =|_|\\[)"), "g")]);
   const paint = t => {
     if (typeof t !== "string") return t;
     let s = t;

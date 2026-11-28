@@ -136,6 +136,7 @@ export const LECTURE6 = {
             <p>{rt("Sekvensene står langs kantene. Hver celle sammenligner ett tegn fra hver sekvens, og peker på cellen den kom fra.")}</p>
             <SimLCSLength />
             <div className="rule"><b>Pilene:</b> {rt("$b[i, j]$ peker tilbake dit verdien kom fra. ↖ betyr at tegnet er med. ↑ og ← betyr at vi droppet ett tegn.")}</div>
+            <div className="rule"><b>Korrekthet:</b> {rt("hvis de siste tegnene er like, er de med i en lengste felles delsekvens. Hvis ikke, ligger en lengste delsekvens i én av cellene over eller til venstre. Vi velger den lengste av disse.")}</div>
             <h3>Hent ut løsningen</h3>
             <p>{rt("Start nederst til høyre, og følg pilene. Tegnene som er med i løsningen er grønne.")}</p>
             <SimPrintLCS />
@@ -158,6 +159,7 @@ export const LECTURE6 = {
             <p>{rt("Den rekursive versjonen løser de samme delinstansene om igjen. Bottom-up fyller $K[i, j]$ rad for rad, og vi tar begge valgene i hver celle.")}</p>
             <h3>Bottom-up: KNAPSACK′(n, W)</h3>
             <SimKnapsackFill />
+            <div className="rule"><b>Korrekthet:</b> {rt("enten er gjenstand $i$ med i en optimal løsning, eller ikke. Vi regner begge alternativene, og velger den beste. Resten er en mindre instans av samme problem.")}</div>
             <h3>Hent ut de valgte gjenstandene</h3>
             <p>{rt("Gjenstand $i$ er med hvis $K[i, j] \\neq K[i - 1, j]$. Da går vi videre med $K[i - 1, j - w_i]$. Ellers går vi rett opp. Vi starter nederst til høyre, $K[n, W]$.")}</p>
             <SimKnapsackTrace />

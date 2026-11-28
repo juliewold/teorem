@@ -3,6 +3,13 @@ import * as React from "react";
 import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
 import { DpTable, CallTree, RodBar, DPC, colorSteps } from "./lec6-dp-figurer";
 
+// Lokal palett for forelesning 6: pseudokodefarger følger variabelpanelet og tabellene.
+export const RC_PAL = { n: "v-n", q: "v-q", p: "v-p", i: "v-i" };
+export const MEMO_PAL = { n: "v-n", r: "v-r" };
+export const BU_PAL = { i: "v-i", j: "v-j", n: "v-n", q: "v-q", r: "v-r", p: "v-p" };
+export const PRINT_PAL = { n: "v-n", r: "v-r", s: "v-d" };
+const R_TXT = "#16a34a", S_TXT = "#d97706", RT_TXT = "#16a34a";
+
 // ---------- Stavkapping (forelesning 6, tema 3): simuleringer med samme eksempel ----------
 // Eksempel: n = 4 og priser p[1…4] = 1, 5, 8, 9. Beste løsning er 2 + 2 med inntekt 10.
 // Pseudokoden er lysarkenes: CUT-ROD (lysark 49), FUNC′ (lysark 344–347) og BOTTOM-UP-CUT-ROD (lysark 79–80).
@@ -181,7 +188,7 @@ const REC_STEPS = colorSteps(recSteps(), { n: "vn", q: "vq", p: "vp" });
 
 export function SimRodRecursion() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Cut-Rod(4): 16 kall, med gjentatte delproblemer" steps={REC_STEPS} codeLines={RC_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Cut-Rod(4): 16 kall, med gjentatte delproblemer" steps={REC_STEPS} codeLines={RC_CODE} pseudoPal={RC_PAL}
       intro={"Hvert kall prøver alle første biter og kaller seg selv på resten. Oransje kall er gjentatte delproblemer, og de regnes ut på nytt. Verdien står til høyre for hver node."}
       varNotes={[["n", "lengden på staven i kallet"], ["q", "beste pris så langt i kallet"], ["p[i]", "prisen for en bit av lengde i: 1, 5, 8, 9"]]}
       render={st => <CallTree nodes={st.tree.nodesOut} edges={st.tree.edges} width={st.tree.width} height={st.tree.height} />} />
@@ -229,7 +236,7 @@ function memoSteps() {
   const frame = (o) => {
     const { nodesOut, edges } = treeFrame(nodes, pos, vis, st);
     const cells = [];
-    for (let j = 1; j <= RC_N; j++) if (tbl[j] !== undefined) cells.push({ r: 0, c: j - 1, v: tbl[j], st: "done" });
+    for (let j = 1; j <= RC_N; j++) if (tbl[j] !== undefined) cells.push({ r: 0, c: j - 1, v: tbl[j], st: "done", tc: RT_TXT });
     if (o.act !== undefined) cells.push({ r: 0, c: o.act - 1, v: tbl[o.act], st: "act" });
     out.push({
       line: o.line, cond: o.cond || "", banner: o.banner, what: o.what, vars: o.vars,
@@ -272,7 +279,7 @@ const MEMO_STEPS = colorSteps(memoSteps(), { n: "vn", r: "vr", q: "vq" });
 
 export function SimRodMemo() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Memoisering: Cut-Rod(4) med cache" steps={MEMO_STEPS} codeLines={MEMO_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Memoisering: Cut-Rod(4) med cache" steps={MEMO_STEPS} codeLines={MEMO_CODE} pseudoPal={MEMO_PAL}
       intro={"Første gang et delproblem kommer, regner vi det ut og lagrer svaret. Neste gang slår vi det opp. Grønne kall er oppslag, og de har ingen barn."}
       varNotes={[["n", "lengden på staven i kallet"], ["r[n]", "lagret svar for lengde n"]]}
       render={st => <React.Fragment><CallTree nodes={st.tree.nodesOut} edges={st.tree.edges} width={st.tree.width} height={st.tree.height} /><DpTable rows={["r[j]"]} cols={["1", "2", "3", "4"]} cells={st.cells} hi={st.hi} top={36} labelW={70} pitch={56} /></React.Fragment>} />
@@ -290,8 +297,8 @@ function buSteps() {
   // Cellene som er fylt ut. over: midlertidige celler (aktiv, lest) som erstatter de faste.
   const cellsOf = (over) => {
     const c = [];
-    r.forEach((v, j) => { if (v !== undefined) c.push({ r: 0, c: j, v, st: "done" }); });
-    s.forEach((v, j) => { if (v !== undefined && j > 0) c.push({ r: 1, c: j, v, st: "done" }); });
+    r.forEach((v, j) => { if (v !== undefined) c.push({ r: 0, c: j, v, st: "done", tc: R_TXT }); });
+    s.forEach((v, j) => { if (v !== undefined && j > 0) c.push({ r: 1, c: j, v, st: "done", tc: S_TXT }); });
     (over || []).forEach(x => {
       const k = c.findIndex(e => e.r === x.r && e.c === x.c);
       if (k >= 0) c[k] = x; else c.push(x);
@@ -339,7 +346,7 @@ export const BU_R = BU.r, BU_S = BU.s;
 
 export function SimRodBottomUp() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Tabellen r for stav 4 med priser 1, 5, 8, 9" steps={BU.out} codeLines={BU_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Tabellen r for stav 4 med priser 1, 5, 8, 9" steps={BU.out} codeLines={BU_CODE} pseudoPal={BU_PAL}
       intro={"Vi fyller r fra venstre. Hver celle bruker bare celler til venstre, som allerede er ferdige. Alle kandidatene vises. s-raden husker hvilken første bit som ga den beste prisen."}
       varNotes={[["j", "lengden vi løser nå"], ["i", "første bit vi prøver"], ["q", "beste pris så langt for lengde j"], ["r[j]", "beste pris for lengde j"], ["s[j]", "første bit i den beste løsningen"]]}
       render={st => <DpTable rows={BU_ROWS} cols={BU_COLS} cells={st.cells} arrows={st.arrows} hi={st.hi} top={40} labelW={70} pitch={64} />} />
@@ -353,8 +360,8 @@ function printSteps() {
   const cellsOf = (over) => {
     const c = [];
     for (let j = 0; j <= n; j++) {
-      c.push({ r: 0, c: j, v: BU_R[j], st: "done" });
-      if (j > 0) c.push({ r: 1, c: j, v: BU_S[j], st: "done" });
+      c.push({ r: 0, c: j, v: BU_R[j], st: "done", tc: R_TXT });
+      if (j > 0) c.push({ r: 1, c: j, v: BU_S[j], st: "done", tc: S_TXT });
     }
     (over || []).forEach(x => {
       const k = c.findIndex(e => e.r === x.r && e.c === x.c);
@@ -396,7 +403,7 @@ const PRINT_STEPS = colorSteps(printSteps(), { n: "vn", s: "vd" });
 
 export function SimRodPrint() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Stav 4: kuttene gir 2 + 2" steps={PRINT_STEPS} codeLines={PRINT_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="Stav 4: kuttene gir 2 + 2" steps={PRINT_STEPS} codeLines={PRINT_CODE} pseudoPal={PRINT_PAL}
       intro={"Vi følger s fra n og til 0. Verdien s[n] er første bit, og resten av staven løser vi på samme måte."}
       varNotes={[["n", "lengden som er igjen av staven"], ["s[n]", "første bit i den beste løsningen for lengde n"]]}
       render={st => <React.Fragment><RodBar pieces={st.rod.pieces} p={P} total={RC_N} cutAt={st.rod.cutAt} /><DpTable rows={BU_ROWS} cols={BU_COLS} cells={st.cells} arrows={st.arrows} hi={st.hi} top={40} labelW={70} pitch={64} /></React.Fragment>} />

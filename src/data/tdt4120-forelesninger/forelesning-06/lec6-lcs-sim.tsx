@@ -3,6 +3,11 @@ import * as React from "react";
 import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
 import { DpTable, DPC, colorSteps } from "./lec6-dp-figurer";
 
+// Lokal palett: x = violett, y = lime, c = oliven, b = himmelblå (samme som panelet og tabellene).
+export const LCS_PAL = { i: "v-i", j: "v-j", n: "v-n", m: "v-m", b: "v-ptr", c: "v-C", x: "v-key", y: "v-y" };
+export const LCS_PRINT_PAL = { i: "v-i", j: "v-j", b: "v-ptr", x: "v-key", y: "v-y" };
+const C_TXT = "#4d7c0f", X_COL = "#7c3aed", Y_COL = "#65a30d";
+
 // ---------- Lengste felles delsekvens (LCS), forelesning 6 tema 4 ----------
 // Eksempel: X = ABCB og Y = BDCAB. Lengste felles delsekvens er BCB, med lengde 3.
 // Pseudokoden er lysarkenes: LCS-LENGTH (lysark 436–437) og PRINT-LCS (lysark 552–553).
@@ -49,10 +54,10 @@ const TEAL = "var(--v-A)";
 // Radetikett: indeks i (liten) og tegnet fra X. Tegn i løsningen markeres grønt.
 const rowLbl = (i, solved) => i === 0
   ? <span style={{ color: "var(--muted)", fontWeight: 700 }}>0</span>
-  : <span><span style={{ color: "var(--muted)", fontSize: 12, marginRight: 4 }}>{i}</span><b style={{ color: solved ? DPC.win : TEAL, fontSize: 16 }}>{X[i - 1]}</b></span>;
+  : <span><span style={{ color: "var(--muted)", fontSize: 12, marginRight: 4 }}>{i}</span><b style={{ color: solved ? DPC.win : X_COL, fontSize: 16 }}>{X[i - 1]}</b></span>;
 const colLbl = (j, solved) => j === 0
   ? <span style={{ color: "var(--muted)", fontWeight: 700 }}>0</span>
-  : <span style={{ display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1.1 }}><span style={{ color: "var(--muted)", fontSize: 11 }}>{j}</span><b style={{ color: solved ? DPC.win : TEAL, fontSize: 16 }}>{Y[j - 1]}</b></span>;
+  : <span style={{ display: "flex", flexDirection: "column", alignItems: "center", lineHeight: 1.1 }}><span style={{ color: "var(--muted)", fontSize: 11 }}>{j}</span><b style={{ color: solved ? DPC.win : Y_COL, fontSize: 16 }}>{Y[j - 1]}</b></span>;
 
 // Bygger tabellen for LCS-LENGTH. c og b fylles i gangen; cellene vises bare når de er beregnet.
 function fillSteps() {
@@ -90,7 +95,7 @@ function fillSteps() {
     push({ line: ["4", "5"], banner: `j = ${j}: c[0, ${j}] = 0`, what: "Et tomt prefiks av X gir lengde 0.", vars: [["j", j, "v-j", "j"]], over: [{ r: 0, c: j, v: 0, st: "act" }], hi: { r: 0, c: j } });
   }
   for (let i = 1; i <= M; i++) {
-    push({ line: "6", banner: `i = ${i}: tegnet x_${i} = ${X[i - 1]}`, what: `Vi ser på prefikset X[1…${i}], og går gjennom Y ett tegn om gangen.`, vars: [["i", i, "v-i", "i"], ["x_i", X[i - 1], "v-A", "x"]], hi: { r: i, c: 0 } });
+    push({ line: "6", banner: `i = ${i}: tegnet x_${i} = ${X[i - 1]}`, what: `Vi ser på prefikset X[1…${i}], og går gjennom Y ett tegn om gangen.`, vars: [["i", i, "v-i", "i"], ["x_i", X[i - 1], "v-key", "x"]], hi: { r: i, c: 0 } });
     for (let j = 1; j <= N; j++) {
       const eq = X[i - 1] === Y[j - 1];
       cmp++;
@@ -99,7 +104,7 @@ function fillSteps() {
         line: ["7", "8"], cond: `x_${i} == y_${j}? ${eq ? "Ja" : "Nei"}`,
         banner: `x_${i} = ${X[i - 1]} og y_${j} = ${Y[j - 1]}: ${eq ? "like" : "ulike"}`,
         what: eq ? "Tegnene er like, så vi tar med tegnet. Det gir ett tegn mer enn prefiksene før." : "Tegnene er ulike, så vi kan ikke ta med begge. Vi ser på cellene over og til venstre.",
-        vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"], ["x_i", X[i - 1], "v-A", "x"], ["y_j", Y[j - 1], "v-A", "y"]],
+        vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"], ["x_i", X[i - 1], "v-key", "x"], ["y_j", Y[j - 1], "v-y", "y"]],
         over: [{ r: i, c: j, v: "", st: "act" }], hi: { r: i, c: j }
       });
       if (eq) {
@@ -136,15 +141,15 @@ function fillSteps() {
   return { out, c, b };
 }
 const FILL = fillSteps();
-colorSteps(FILL.out, { i: "vi", j: "vj", n: "vn", m: "vm", c: "vC", b: "vptr", x: "vA", y: "vA" });
+colorSteps(FILL.out, { i: "vi", j: "vj", n: "vn", m: "vm", c: "vC", b: "vptr", x: "vkey", y: "vy" });
 const LCS_C = FILL.c, LCS_B = FILL.b;
 
 export function SimLCSLength() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title={`LCS-LENGTH: X = ${LCS_X}, Y = ${LCS_Y}`} steps={FILL.out} codeLines={LCS_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title={`LCS-LENGTH: X = ${LCS_X}, Y = ${LCS_Y}`} steps={FILL.out} codeLines={LCS_CODE} pseudoPal={LCS_PAL}
       intro={"Vi fyller tabellen rad for rad. Hver celle c[i, j] er lengden av LCS for prefiksene X[1…i] og Y[1…j]. Pilen b[i, j] peker på cellen verdien kom fra."}
       varNotes={[["i, j", "rad i (tegn i X) og kolonne j (tegn i Y)"], ["x_i, y_j", "tegnene vi sammenligner"], ["c[i,j]", "lengden av LCS for prefiksene"], ["↖ ↑ ←", "pilen i cellen: diagonal, opp eller venstre"]]}
-      render={st => <DpTable rows={st.rows} cols={st.cols} cells={st.cells} arrows={st.arrows} hi={st.hi} top={60} labelW={70} pitch={64} />} />
+      render={st => <DpTable rows={st.rows} cols={st.cols} cells={st.cells} arrows={st.arrows} hi={st.hi} top={60} labelW={70} pitch={64} valColor={C_TXT} />} />
   );
 }
 
@@ -181,7 +186,7 @@ function printSteps() {
       rec(i - 1, j - 1);
       printed.push(X[i - 1]);
       solvedRow.add(i); solvedCol.add(j);
-      push({ line: "5", banner: `print x_${i} = ${X[i - 1]}`, what: `Tegnet skrives ut etter tegnene før det. Y-tegnet y_${j} = ${Y[j - 1]} er med også.`, vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"], ["x_i", X[i - 1], "v-A", "x"]], cur: [i, j] });
+      push({ line: "5", banner: `print x_${i} = ${X[i - 1]}`, what: `Tegnet skrives ut etter tegnene før det. Y-tegnet y_${j} = ${Y[j - 1]} er med også.`, vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"], ["x_i", X[i - 1], "v-key", "x"]], cur: [i, j] });
     } else if (arrow === "↑") {
       push({ line: ["3", "6", "7"], cond: "b[i, j] == ↑? Ja", banner: `b[${i}, ${j}] = ↑`, what: `Pilen peker opp, så x_${i} = ${X[i - 1]} er ikke med. Vi går til [${i - 1}, ${j}].`, vars: [["i", i, "v-i", "i"], ["j", j, "v-j", "j"]], cur: [i, j], arrows: [{ from: [i, j], to: [i - 1, j], col: "ptr" }] });
       rec(i - 1, j);
@@ -195,13 +200,13 @@ function printSteps() {
   push({ line: null, banner: `Ferdig: LCS = ${printed.join("")}`, what: `Tegnene ${printed.join(", ")} er skrevet ut i rekkefølge. Lengden er ${printed.length}.`, vars: [["m", M, "", "m"], ["n", N, "v-n", "n"]] });
   return out;
 }
-const PRINT_STEPS = colorSteps(printSteps(), { i: "vi", j: "vj", n: "vn", m: "vm", b: "vptr", x: "vA", y: "vA" });
+const PRINT_STEPS = colorSteps(printSteps(), { i: "vi", j: "vj", n: "vn", m: "vm", b: "vptr", x: "vkey", y: "vy" });
 
 export function SimPrintLCS() {
   return (
-    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="PRINT-LCS: hent ut selve delsekvensen" steps={PRINT_STEPS} codeLines={PRINT_CODE}
+    <AlgoPlayer fit varsOpen varsPlain codeMaxH="none" title="PRINT-LCS: hent ut selve delsekvensen" steps={PRINT_STEPS} codeLines={PRINT_CODE} pseudoPal={LCS_PRINT_PAL}
       intro={"Vi starter nederst til høyre og følger pilene b. En diagonal pil betyr at tegnet er med. Opp og venstre betyr at tegnet ble droppet. Grønne tegn er med i løsningen."}
       varNotes={[["i, j", "hvor vi er nå i tabellen"], ["b[i,j]", "pilen i cellen"], ["x_i, y_j", "tegnene som er med i løsningen"]]}
-      render={st => <DpTable rows={st.rows} cols={st.cols} cells={st.cells} arrows={st.arrows} hi={st.hi} top={60} labelW={70} pitch={64} />} />
+      render={st => <DpTable rows={st.rows} cols={st.cols} cells={st.cells} arrows={st.arrows} hi={st.hi} top={60} labelW={70} pitch={64} valColor={C_TXT} />} />
   );
 }
