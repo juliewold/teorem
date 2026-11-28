@@ -708,12 +708,12 @@ export function stackRun() {
     s.y = null; s.glow = null;
     snap({ line: "PU4", banner: `S[{{ptr:${stack.length}}}] = {{out:${x}}}`, what: `{{out:${x}}} ligger nå på plass {{ptr:${stack.length}}}, og er den nye toppen.`, why: "S.top peker alltid på det øverste elementet." }, []);
     stack.forEach(t => { t.c = CL2.val; t.glow = null; });
-    snap({ line: "PU4", banner: `Stakken har {{max:${stack.length}}} elementer`, what: "Tallene under er uendret. Bare toppen er endret.", why: "PUSH rører bare øverste plass, så det tar konstant tid." }, []);
+    snap({ line: "PU4", banner: `Stakken har {{max:${stack.length}}} ${stack.length === 1 ? "element" : "elementer"}`, what: "Tallene under er uendret. Bare toppen er endret.", why: "PUSH rører bare øverste plass, så det tar konstant tid." }, []);
   };
   const pop = () => {
     const top = stack[stack.length - 1];
     top.c = CL.bad; top.glow = CL.bad;
-    snap({ line: "PO1", banner: "if STACK-EMPTY(S)", cond: `{{ptr:${stack.length}}} == 0? Nei`, nxt: [{ n: "PO3", c: "nei", tag: "usant → ta ut" }], then: `Stakken er ikke tom, så vi fortsetter med POP.`, what: `Stakken har {{max:${stack.length}}} elementer, så den er ikke tom.`, why: "Vi tar bare ut fra en stakk som har elementer." });
+    snap({ line: "PO1", banner: "if STACK-EMPTY(S)", cond: `{{ptr:${stack.length}}} == 0? Nei`, nxt: [{ n: "PO3", c: "nei", tag: "usant → ta ut" }], then: `Stakken er ikke tom, så vi fortsetter med POP.`, what: `Stakken har {{max:${stack.length}}} ${stack.length === 1 ? "element" : "elementer"}, så den er ikke tom.`, why: "Vi tar bare ut fra en stakk som har elementer." });
     snap({ line: "SE1", banner: `STACK-EMPTY: S.top = {{ptr:${stack.length}}} == 0?`, cond: `{{ptr:${stack.length}}} == 0? Nei`, nxt: [{ n: "SE3", c: "nei", tag: "usant → return FALSE" }], then: `S.top er ikke 0, så stakken har elementer.`, what: `S.top er {{ptr:${stack.length}}}, ikke 0, så stakken har elementer.`, why: "Derfor går vi til else-grenen." });
     snap({ line: "SE3", banner: "else return FALSE", what: "Svaret er FALSE, så POP fortsetter.", why: "Vi kan trygt ta ut det øverste elementet." });
     top.x = 86; top.y = null; top.noTag = true;
