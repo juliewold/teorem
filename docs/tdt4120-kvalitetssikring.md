@@ -1574,3 +1574,46 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 3. Curriculum-tema-sidene (`src/data/curriculum/lessons/tdt4120/`) er et eget system med egen tekst. Samme setning om sterk induksjon står der. Det er ikke med i denne QA-runden, men det bør følges opp.
 
 *Den eldre oppstartsinstruksen er fjernet. Gjeldende oppstart står under «Oppstart for neste chat: forelesning 5».*
+
+## Status: forelesning 5, runde 2026-11-28 (ikke godkjent)
+
+**Forelesning 5 er ikke godkjent.** Denne runden er en delrunde. Den visuelle kontrollen av alle steg, mobil og nettbrett, algoritmebanken og eksamensrepetisjonen er ikke ferdig. Forelesningen venter på Julies godkjenning, og den erklæres ikke ferdig før alle obligatoriske kontroller er gjort.
+
+**Kilder studert i nettleseren (åpnet, ikke bare søkeresultater):**
+- *VisuAlgo, Binary Heap* (`visualgo.net/en/heap`): indeksene vises under nodene i treet, og det finnes en «Compact Array Mode». Trestrukturen er den samme som i lysarkene.
+- *USFCA Galles, Heap* (`cs.usfca.edu/~galles/visualization/Heap.html`): arrayet står øverst med indeksene under, treet står under, og de aktive elementene er markert med rød ramme i begge. Brukt for koblingen mellom treet og arrayet. Figuren i forelesning 5 følger samme prinsipp, med farger etter rolle.
+- *USFCA Galles, Binary Search Tree* (`BST.html`): åpnet. Det er ingen figur som er tatt med direkte.
+- *Algorithm Visualizer*: ikke åpnet i denne runden.
+
+**Pseudokode kontrollert mot lysarkene:**
+- MAX-HEAPIFY (trykt s. 262, PDF s. 127) og HEAPSORT (trykt s. 412, PDF s. 215) er kontrollert som bilde. Pseudokoden i simuleringene er identisk.
+- BUILD-MAX-HEAP (trykt 292–293), MAX-HEAP-EXTRACT-MAX (335–341), MAX-HEAP-INCREASE-KEY (348–356), MAX-HEAP-INSERT (369–376) og TREE-INSERT (151–164) er kontrollert mot tekstuttrekket. Linjenumrene stemmer.
+- Trykt sidetall er brukt i teksten over. PDF-sidene er oppgitt i parentes.
+
+**Endringer i denne runden:**
+- **Variabelpanelet forklarer variablene.** `SimPlayer` i `lec5-simuleringer.tsx` brukte ikke `varNotes`, så forklaringene manglet. Den bruker nå den godkjente `AlgoPlayer` fra forelesning 4 i fit-layout, med variabelforklaringer åpne fra start og hele pseudokoden uten intern scrolling. Legender er utelatt.
+- **Indekser og variabler er farget tekst uten boks** (regel 9 og «Variabler og indekser»). Det gjelder `i`, `l`, `r`, `m`, `y`, `z`, `x`, `k`, `p`, `q` og `n`. Elementverdier, for eksempel `A[l] = 16`, beholder elementboksen.
+- **Avkuttet nederste rad i treet** er rettet. Treboksen var 5 px for lav.
+- **HEAPSORT: feil tekst i bytteskrittet.** Teksten sa «3 står på plass 3, og 9 står på plass 6», mens figuren viste det motsatte. Verdiene tas nå før bytte. Elementene i teksten har samme farge som i figuren.
+- **HEAPSORT: ferdige elementer.** Elementer utenfor heapen er grønne, og en grønn klamme markerer den ferdig sorterte delen. Tidligere var de grå og stiplede.
+- **HEAPSORT: variabelforklaringen for `i`** dekker nå både HEAPSORT-løkken og MAX-HEAPIFY-kallet. `m` har fått forklaring.
+- **BUILD-MAX-HEAP:** forklaringer for `l`, `r` og `m` er lagt inn. **PRIORITETSKØ:** forklaringer for `n` og `k` er lagt inn.
+- **Lange kodelinjer klippes ikke.** `CodePanel` har fått opt-in-prop `wrap` (standard `false`), og forelesning 5 bruker den. Godkjente simuleringer er uendret.
+- **Algoritmebanken, Heapsort:** runtime-teksten sa «Θ(n lg n) i alle tilfeller». Den sier nå verste tilfelle, og at Θ(n) gjelder når alle elementene er like. Det samsvarer med temasiden.
+
+**Kontroll som er gjort:**
+- Visuelt i nettleseren på 1280 × 900, med stegnummer i bildet: MAX-HEAPIFY steg 1. BUILD-MAX-HEAP steg 1 og 5. Heapsort steg 1, 5 og 10. Prioritetskø steg 7. Binært søketre (innsetting) steg 12.
+- Sideoverløp på 375 px: ingen på temasidene 1–5 og 7. Mål på 768 px er ikke gjort.
+- Konsoll: en `ReferenceError` (`StartArray` manglet i importen etter en endring) ble funnet og rettet. Den vises ikke lenger. Gjenstående melding er React-advarselen om dupliserte nøkler, som var der før.
+- Lint: 0 feil for `forelesning-05`, `felles-simuleringer-clrs.tsx` og algoritmebanken. Tester: 100 bestått.
+
+**Ikke gjort (åpne punkter, må lukkes før godkjenning):**
+1. Visuell kontroll av hvert steg i alle simuleringene, med skjermbilde der stegnummeret stemmer. Antall steg: MAX-HEAPIFY 22, BUILD 52, Heapsort 53, Prioritetskø 44, Binært søketre innsetting 60, søk 8, høyde 3, trebegreper 6. Bare utvalgte steg er sett.
+2. Visuell kontroll på 375 px og 768 px for hver simulering. Bare sideoverløp på sidenivå er målt.
+3. Tema 1, 6 (øving 5) og 7 (eksamensrepetisjon) er ikke gått gjennom visuelt på mobil og nettbrett.
+4. Z1–Z10 er ikke kontrollert punktvis. Eksamenskort og øvingskort er bare kontrollert i forrige runde.
+5. Algoritmebanken er ikke lest på nytt utover runtime-teksten for Heapsort.
+6. Figurene bruker `AlgoBoard` med minimumsbredde 560 px. På 375 px scroller figuren sideveis inne i boksen. Det er ikke vurdert ennå.
+7. Lysarkets eksempel (10 elementer i HEAPSORT og BUILD) er ikke brukt. Simuleringene bruker egne eksempler med 7 elementer.
+8. Algorithm Visualizer er ikke åpnet.
+9. Heapsort bruker samme navn `i` for løkkevariabelen i HEAPSORT og for MAX-HEAPIFY-kallet. Forklaringen dekker det, men det kan bli tydeligere.
