@@ -13,7 +13,7 @@ export function DsPlayer({ steps, render, title, legend, codeLines }) {
     <div className="viz-wrap">
       <div className="viz-head">
         <b className="viz-title">{title}</b>
-        <span className="counter">Steg {s.i + 1} av {s.total}</span>
+        <span className="counter">Steg {s.i + 1}/{s.total}</span>
       </div>
       {legend && <VizLegend items={legend} />}
       <div className="viz-main">

@@ -83,7 +83,7 @@ export function SimPlayer({ title, steps, codeLines, render }) {
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 12, margin: "12px 0" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
         <b data-title="1" style={{ fontSize: 17 }}>{rt(title)}</b>
-        <span className="counter">Steg {cur + 1} av {n}</span>
+        <span className="counter">Steg {cur + 1}/{n}</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 8 }}>
         <div style={{ flex: "3 1 340px", minWidth: 0 }}>

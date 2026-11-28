@@ -156,7 +156,7 @@ export function StepControls({ s }) {
         ? <button onClick={s.pause}>⏸ Pause</button>
         : <button className="primary" onClick={s.play}>▶ Animer</button>}
       <button onClick={s.next} disabled={s.i >= s.total - 1}>Ett steg frem ▶</button>
-      <span className="muted small">Steg {s.i + 1} av {s.total}</span>
+      <span className="muted small">Steg {s.i + 1}/{s.total}</span>
     </div>
   );
 }

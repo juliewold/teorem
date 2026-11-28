@@ -152,7 +152,7 @@ export function KortVisning({ start, label, svar }) {
     <div className="viz-wrap">
       <div className="viz-head">
         <b className="viz-title">{label}</b>
-        <span className="counter">Steg {k} av {steps.length - 1}</span>
+        <span className="counter">Steg {k}/{steps.length - 1}</span>
       </div>
       <StaticArr values={s.arr} sortedTo={s.sorted} />
       <p className="small"><b>{s.tekst}</b></p>
