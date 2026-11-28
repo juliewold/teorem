@@ -172,7 +172,7 @@ export function heapifyRun(S, i, out, ctx) {
     snap({ line: "10", banner: `Nytt kall: MAX-HEAPIFY(A, {{i:${m}}})`, what: `Elementet {{i:${vi}}} står nå på plass {{L:${m}}}. Det nye i er ${m}, og vi sjekker om {{i:${vi}}} bryter heapegenskapen lenger ned.` }, { [m]: HR.i, [i]: HR.riktig }, [["m", m]], [["i", m], ["A.size", S.size], ["m", m]]);
     heapifyRun(S, m, out, ctx);
   } else {
-    snap({ line: "8", banner: `Heapegenskapen holder: m = {{i:${i}}}`, cond: "m ≠ i? Nei", nxt: [], then: "Heapegenskapen holder, så MAX-HEAPIFY er ferdig.", what: "Forelderen er størst, så ingen bytte trengs." }, { [i]: HR.riktig });
+    snap({ line: "8", banner: `m ≠ i? {{i:${i}}} ≠ {{i:${i}}}?`, cond: "m ≠ i? Nei", nxt: [], then: "Heapegenskapen holder, så MAX-HEAPIFY er ferdig.", what: "Forelderen er størst, så ingen bytte trengs." }, { [i]: HR.riktig });
   }
 }
 
