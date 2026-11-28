@@ -18,7 +18,7 @@ export function cv(t) {
   return t.replace(/\b(u|v|Q|s|d|f|time|A|w|key|S)\b|π/g, m => "[[" + CV_MAP[m] + ":" + m + "]]");
 }
 
-export function GraphBoard({ nodes, edges, state, tags, tree, cur, curEdge, directed, h, rej, fills }) {
+export function GraphBoard({ nodes, edges, state, tags, tree, cur, curEdge, directed, h, rej, fills, rings }) {
   const st = state || {}, tg = tags || {}, tr = tree || [], fl = fills || {};
   const isRej = (a, b) => (rej || []).indexOf(a + "-" + b) >= 0 || (rej || []).indexOf(b + "-" + a) >= 0;
   const isTree = (a, b) => tr.indexOf(a + "-" + b) >= 0 || tr.indexOf(b + "-" + a) >= 0;
@@ -26,7 +26,8 @@ export function GraphBoard({ nodes, edges, state, tags, tree, cur, curEdge, dire
   // x og y har variabelfarger (som i resten av forelesning 5). "g" er den gamle markeringen.
   // fills: egen farge per node (brukes for komponenter i SCC). Vinner over tilstandsfargene.
   const fillOf = id => fl[id] ? fl[id].bg : st[id] === "b" ? CL2.val : st[id] === "g" ? CL.cur : st[id] === "x" ? VARC.key : st[id] === "y" ? VARC.y : "var(--surface)";
-  const textOf = id => fl[id] ? "var(--fg)" : (st[id] === "b" || st[id] === "x" || st[id] === "y") ? "#ffffff" : "var(--fg)";
+  // fills[id].fg: valgfri tekstfarge (opt-in, for mørke fyll). rings[id]: valgfri ytre ring i variabelfarge (opt-in).
+  const textOf = id => fl[id] ? (fl[id].fg || "var(--fg)") : (st[id] === "b" || st[id] === "x" || st[id] === "y") ? "#ffffff" : "var(--fg)";
   // Kanten starter og slutter på kanten av sirklene, så pilene ikke går inn i noden.
   // To kanter a→b og b→a legges litt til siden for hverandre, så begge synes.
   const hasRev = (a, b) => !!directed && edges.some(e => e[0] === b && e[1] === a);
@@ -69,9 +70,10 @@ export function GraphBoard({ nodes, edges, state, tags, tree, cur, curEdge, dire
         {Object.keys(nodes).map(id => {
           const [x, y] = nodes[id];
           const sel = cur === id;
+          const ring = rings && rings[id];
           return (
             <g key={id}>
-              <circle cx={x} cy={y} r={GR_R} style={{ fill: fillOf(id), stroke: sel ? CL.ptr : "#64748b", strokeWidth: sel ? 4 : 2 }} />
+              <circle cx={x} cy={y} r={GR_R} style={{ fill: fillOf(id), stroke: ring || (sel ? CL.ptr : "#64748b"), strokeWidth: ring || sel ? 4 : 2 }} />
               <text x={x} y={y + 5} textAnchor="middle" style={{ fill: textOf(id), fontWeight: 800, fontSize: 14 }}>{id}</text>
               {tg[id] && <text x={x} y={y + GR_R + 14} textAnchor="middle" style={{ fill: "var(--fg)", fontWeight: 800, fontSize: 13 }}>{tg[id]}</text>}
             </g>
