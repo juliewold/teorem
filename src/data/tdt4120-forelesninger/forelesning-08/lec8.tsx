@@ -90,7 +90,7 @@ function RepFig() {
   );
 }
 
-// Stien fra s til y i BFS-treet. Trekantene er blå. Stien s → w → x → y er mørk.
+// Stien fra s til y i BFS-treet. Trekantene er blå. Stien s → w → x → y er gul.
 function BfsPathFig() {
   const V = ["r", "s", "t", "u", "v", "w", "x", "y"];
   const D = { s: 0, r: 1, w: 1, v: 2, t: 2, x: 2, u: 3, y: 3 };
@@ -103,7 +103,7 @@ function BfsPathFig() {
   return (
     <div style={{ textAlign: "center" }}>
       <Graph nodes={nodes} edges={edges} W={320} H={340} />
-      <div className="small muted">{rt("BFS-treet. Stien til y er de mørke kantene: s, w, x, y. Avstanden $d$ står under hver node.")}</div>
+      <div className="small muted">{rt("BFS-treet. Stien til y er de gule kantene: s, w, x, y. Avstanden $d$ står under hver node.")}</div>
     </div>
   );
 }

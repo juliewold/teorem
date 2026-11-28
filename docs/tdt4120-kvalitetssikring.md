@@ -1425,6 +1425,49 @@ Overordnede læringsmål: X2, X4 og X5 er dekket av temaene om kjøretid, korrek
 - `lec8-tegning.tsx` har gamle BFS- og DFS-simuleringer som ikke brukes lenger. De kan ryddes når forelesning 12 er gjennomgått.
 - `SimSCC` i `forelesning-12/sim-ekstra.tsx` brukes ikke av F8 lenger.
 
+## Status: forelesning 8, runde 2 (2026-11-28, ikke klar for godkjenning)
+
+**Forelesning 8 er ikke godkjent og ikke ferdig kvalitetssikret.** Denne runden erstatter de visuelle og pedagogiske delene av runden over. Åpne punkter står nederst.
+
+**Pensumkilder som er lest (lokalt, `3.semester/Algdat`):**
+- *Pensumheftet, forelesning 8* (side 10 i heftet, PDF side 19): læringsmål H1–H9, «Pensum: Innledningen til del VI, kap. 20, appendiks F». H9 er merket med «!», og det betyr «kanskje viktigere enn man skulle tro». Z1–Z10 står på side v (heftet): Z4 (korrekthetsbevis) er også merket med «!».
+- *Lysarkene* (`forelesn08_kort.pdf`): pseudokoden for BFS (PDF 189–212, full kode på PDF 199 og 212), DFS(G) og DFS-Visit (PDF 93, 80–92), Topological-Sort (PDF 124–127) og Strongly-Conn-Comp (PDF 158–161) er lest på bilde og sammenlignet linje for linje med `*_CODE`. Ingen avvik. Lysark 130 (topologisk sortering) og 161 (SCC) er kontrollert mot eksemplene: kantene og tidsstemplene stemmer.
+- *Emnesiden* (`algdat.idi.ntnu.no`): åpnet. Ingen innhold som endrer pensum.
+- *Ikke gjort i denne runden:* CLRS 4. utg. er ikke sjekket mot de aktuelle kapitlene. Google Disk er ikke brukt, fordi de samme filene finnes lokalt.
+
+**Etablerte visualiseringer som er studert (åpnet, ikke bare søkeresultater):**
+- *VisuAlgo, Graph Traversal (DFS/BFS)*, `visualgo.net/en/dfsbfs`, topologisk sortering (DFS-versjonen): den aktive kanten er tykk og oransje, besøkte noder er cyan, og en gul forklaringsboks viser neste steg og gjeldende liste. Trekanter blir stående oransje etter at de er brukt. Dette er samme prinsipp som i simuleringen.
+- *VisuAlgo, SCC*: menyen klappet sammen før jeg kom til SCC-animasjonen. **Ikke studert.** Lysark 161 er brukt i stedet.
+- *USFCA Galles, BFS og DFS*: fra forrige runde (køen som rad av bokser, Parent- og Visited-tabeller).
+- Konklusjon: noder som sirkler, gul aktiv kant, gul forklaringsboks, og en tabell eller liste som vokser. Det samsvarer med det vi bygger.
+
+**Endringer i denne runden:**
+- Ny spiller for forelesning 8 (`lec8-slide-sim.tsx`): navigasjon øverst i høyre kolonne, hele pseudokoden uten intern scrolling, variabelpanelet åpent, figur og tabeller til venstre. Den delte `AlgoPlayer` er ikke endret.
+- Nodetilstand er fyll på noden: hvit (ikke oppdaget), grå (oppdaget, ikke ferdig) og svart (ferdig). Navnene har kontrastfarge. Ingen node er grønn med mindre den er svart.
+- `u` er en sky ring rundt noden, og `v` er en indigo ring rundt naboen. Disse er ytre markeringer, og de er ikke variabelfargen på noden.
+- d og f står ved hver node i variabelfarge (d gul-oransje, f brun), og tabellene bruker samme farger.
+- Piler har samme farge som kanten, starter og slutter ved kanten av sirkelen, og størrelsen er fast.
+- Navn er sentrert. Kanter er lagt om, slik at ingen kant går gjennom d/f-tallene. Komponentrammer har plass under tallene.
+- SCC er delt i fem faser med overskrifter: DFS(G), sortering etter f, transponering (med kantlisten), DFS(G^T) i synkende f-rekkefølge, og komponenter med ramme.
+- Stegantall: BFS 85 → 40, DFS 33 → 26, topologisk sortering 55 → 36, SCC 95 → 73. Innsjekkingen av hvert steg er gjort etter den nye koden (se under).
+- Algoritmebanken: BFS, DFS, topologisk sortering og SCC har kjøretid, korrekthet og egenskaper (input, output, datastruktur, minnebruk, forutsetninger). Læringsmålkoder er fjernet fra forklaringene.
+
+**Faglig kontroll som er gjort:**
+- Alle steg i de nye simuleringene er lest av i nettleseren (stegteller, banner, aktiv pseudokodelinje, kø/stakk, tabell). BFS: tidsstempler og avstander 0,1,1,2,2,2,3,3 og forgjengere stemmer. DFS: `u[1/8] v[2/7] w[9/12] x[4/5] y[3/6] z[10/11]`. Topologisk sortering: `sokker, truse, bukse, sko, klokke, skjorte, belte, slips, jakke` og tidsstemplene fra lysark 130. SCC: `{1, 2, 5}, {3, 4}, {6, 7}, {8}`.
+
+**Visuell kontroll (Chrome 1429 × 796, innebygd nettleser for nettbrett og mobil):**
+- Desktop: BFS steg 1, 6 og sluttilstand, DFS steg 14 og sluttilstand, topologisk sortering sluttilstand, SCC fase 3 og fase 5. Ikke alle steg er tatt som skjermbilde.
+- Nettbrett (768 px): ingen sideoverløp på simuleringene, to kolonner. Mobil (375 px): ingen sideoverløp.
+
+**Åpne punkter (må gjøres før godkjenning):**
+1. **Ikke alle steg er visuelt kontrollert.** Det gjenstår for BFS (40), DFS (26), topologisk sortering (36) og SCC (73). Dette er det største gjenstående arbeidet.
+2. **Z1–Z10 er ikke kontrollert punktvis** mot temasidene. Z4 (korrekthetsbevis) er et «!»-mål og skal dekkes eksplisitt for BFS, DFS, topologisk sortering og SCC.
+3. **H9** (traversering med vilkårlig prioritetskø, merket med «!») har bare en fordypning i tema 2, uten simulering.
+4. **Temasidene og eksamensrepetisjonen** er ikke gjennomgått på nytt etter den nye spilleren. Tekst og figurer på temasidene er ikke sjekket mot de nye simuleringene.
+5. **Kantene følger CLRS-grafene** for BFS og DFS. Lysarkene bruker andre eksempelgrafer (for DFS: 9 noder). Dette er holdt med vilje, og det må godkjennes.
+6. **SCC i VisuAlgo** er ikke studert.
+7. **Ikke gjort:** CLRS 4. utgave er ikke kontrollert mot kapitlene. Øving 8 og eksamenskort er ikke gjennomgått, fordi det ble bedt om at de ventet.
+
 ## Status: forelesning 8, runde 2026-11-28 (ikke klar for godkjenning)
 
 **Forelesning 8 er ikke godkjent og ikke ferdig kvalitetssikret.** Den er ikke sendt til godkjenning. Åpne punkter står nederst.
