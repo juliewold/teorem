@@ -3,6 +3,7 @@ import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { SimFraksjonell } from "./lec7-simuleringer";
 import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";
+import { SimDecode } from "./lec7-decode";
 
 // ---------- Forelesning 7: Grådige algoritmer ----------
 // Pensum: kap. 15 (innledning og 15.1–15.3). Læringsmål G1–G4 og Z1–Z10.
@@ -29,11 +30,11 @@ export const LECTURE7 = {
                 <tr><td><b>Når er den riktig?</b></td><td>{rt("Når grådighetsegenskapen og optimal delstruktur holder")}</td><td>{rt("Når delstrukturen er optimal")}</td></tr>
               </tbody>
             </table></div>
-            <h3>Tre steg for en grådig algoritme</h3>
+            <h3>Designmetoden: tre steg</h3>
             <ol className="plain">
-              <li>{rt("Gjør et grådig valg $c$, og gjør det bindende.")}</li>
-              <li>{rt("Krymp instansen til en mindre instans $y$ av samme type.")}</li>
-              <li>{rt("Løs $y$ på samme måte, og sett sammen $c$ med svaret for $y$.")}</li>
+              <li>{rt("Formuler problemet slik at vi tar ett valg, og ett delproblem gjenstår.")}</li>
+              <li>{rt("Vis at det alltid finnes en optimal løsning som tar det grådige valget (grådighetsegenskapen).")}</li>
+              <li>{rt("Vis at en optimal løsning for det gjenværende delproblemet, sammen med det grådige valget, er en optimal løsning for hele problemet (optimal delstruktur).")}</li>
             </ol>
             <ul className="plain">
               <li><b>Grådighetsegenskapen:</b> det finnes en optimal løsning som starter med det grådige valget.</li>
@@ -42,7 +43,7 @@ export const LECTURE7 = {
             <div className="warn"><b>Snubletråd:</b> grådighetsegenskapen alene gir ikke optimalitet. Vi må også ha optimal delstruktur, og gjenta det grådige valget på den mindre delinstansen.</div>
             <h3>To måter å begrunne et grådig valg</h3>
             <ul className="plain">
-              <li><b>Bytteargument:</b> ta en optimal løsning, og bytt inn det grådige valget uten å gjøre den dårligere.</li>
+              <li><b>Bytteargument</b> (vekslingsargument, lysark 62–67): ta en optimal løsning, og bytt inn det grådige valget uten å gjøre den dårligere.</li>
               <li><b>Forsprang:</b> bygg den grådige og en annen løsning samtidig. Vis at den grådige aldri faller bak.</li>
             </ul>
             <div className="rule"><b>Huskeregel:</b> grådighetsegenskap + optimal delstruktur = den grådige algoritmen er optimal.</div>
@@ -62,7 +63,7 @@ export const LECTURE7 = {
               <li>{rt("Utgang: en fraksjon $0 \\le x_i \\le 1$ for hver gjenstand, slik at $\\sum w_i x_i \\le W$ og $\\sum v_i x_i$ er størst mulig.")}</li>
             </ul>
             <h3>Grådig valg: best verdi per kilo først</h3>
-            <p>{rt("Vi tar først den gjenstanden med høyest kilopris $v_i / w_i$. Sekken fylles til den er full, og den siste gjenstanden tas med en brøkdel. Kilopris er rett valg, fordi en gjenstand med lavere kilopris kan byttes mot litt mer av den med høyere kilopris, og verdien går opp.")}</p>
+            <p>{rt("Vi tar først den gjenstanden med høyest kilopris $v_i / w_i$. Sekken fylles til den er full, og den siste gjenstanden tas med en brøkdel. Kilopris er rett valg, fordi en gjenstand med lavere kilopris kan byttes mot litt mer av den med høyere kilopris, og verdien går opp. Lysarkene (45–60) bruker et glass som skal fylles med den dyreste drinken: først det dyreste, og resten av glasset fylles på samme måte.")}</p>
             <SimFraksjonell />
             <h3>Lite eksempel: tre gjenstander og W = 50</h3>
             <div style={{ overflowX: "auto" }}><table className="tab">
@@ -111,7 +112,7 @@ export const LECTURE7 = {
             <h3>Hvorfor sluttid, og ikke varighet?</h3>
             <p>Den som slutter tidligst, etterlater mest tid til de andre. En kort aktivitet midt i tidslinjen kan blokkere to andre. Regelen «ta den kortest» feiler derfor (se tema 5).</p>
             <h3>Korrekthet: grådighetsegenskapen</h3>
-            <p>{rt("La $a_1$ være aktiviteten som slutter tidligst. Ta en optimal løsning $A$. Hvis $a_1 \\notin A$, bytt den første aktiviteten i $A$ med $a_1$. Den slutter ikke senere enn den den erstatter, så ingen overlapp oppstår, og antallet forblir det samme. Altså finnes det en optimal løsning som tar $a_1$.")}</p>
+            <p>{rt("La $a_1$ være aktiviteten som slutter tidligst. Ta en optimal løsning $A$. Hvis $a_1 \\notin A$, bytt den første aktiviteten i $A$ med $a_1$. Den første aktiviteten $b$ i $A$ slutter ikke tidligere enn $a_1$, så alle de andre i $A$ starter etter $f_b \\ge f_1$ og overlapper ikke $a_1$. Antallet forblir det samme. Altså finnes det en optimal løsning som tar $a_1$.")}</p>
             <h3>Korrekthet: optimal delstruktur</h3>
             <p>{rt("Når $a_1$ er valgt, står igjen de aktivitetene som starter etter $f_1$. Dette er en mindre instans. En optimal løsning for den, pluss $a_1$, er optimal for hele problemet. Altså kan vi løse resten grådig.")}</p>
             <h3>Kjøretid</h3>
@@ -127,9 +128,9 @@ export const LECTURE7 = {
           <div>
             <div className="rule"><b>Prefiksfri kode:</b> ingen kode er begynnelsen på en annen kode. Da kan vi dekode uten skilletegn. I treet: venstre kant gir 0, høyre kant gir 1, og tegnene står i bladene.</div>
             <h3>Hvorfor lengden varierer</h3>
-            <p>{rt("Input: frekvensene $c.\\text{freq}$ for hvert tegn $c$. Output: en prefiksfri kode som gjør den totale lengden $\\sum_c c.\\text{freq} \\cdot \\text{lengde}(c)$ minst mulig. Vanlige tegn får korte koder, og sjeldne tegn får lange koder.")}</p>
+            <p>{rt("Input: frekvensene $c.\\text{freq}$ for hvert tegn $c$. Output: binær koding som minimerer forventet kodelengde $\\sum_c c.\\text{freq} \\cdot \\text{length}(\\text{code}(c))$. Vanlige tegn får korte koder, og sjeldne tegn får lange koder.")}</p>
             <h3>Dekoding</h3>
-            <PseudoBlock title="Decode-PFC(T, C, n)" lines={["x = T.root", "for i = 1 to n", "  if C[i] == 0", "    x = x.left", "  else x = x.right", "  if x is a leaf", "    print x.key", "    x = T.root"]} />
+            <SimDecode />
             <h3>Datastrukturene</h3>
             <p>{rt("Treet lagres med noder som har frekvens og pekere til venstre og høyre barn. Løvnodene er tegnene. $Q$ er en min-haug (prioritetskø), slik at $\\text{Extract-Min}$ og $\\text{Insert}$ tar $\\Theta(\\lg n)$.")}</p>
             <h3>Bygg treet</h3>
@@ -154,10 +155,11 @@ export const LECTURE7 = {
             </table></div>
             <div className="math">{rt("$20 + 36 + 36 + 39 + 48 + 35 = 214$ bit")}</div>
             <div className="rule"><b>Huskeregel:</b> {rt("kodelengden til et tegn er dybden i treet. Antall bit er $\\sum (\\text{frekvens} \\cdot \\text{kodelengde})$, summert over alle tegn.")}</div>
-            <h3>Korrekthet</h3>
+            <h3>Korrekthet (lysark 269–281)</h3>
             <ul className="plain">
-              <li><b>Grådighetsegenskapen:</b> de to sjeldneste tegnene kan settes som søsken nederst i et optimalt tre. Bytt dem inn der de sjeldneste står, uten å gjøre koden dårligere (bytteargument).</li>
-              <li><b>Optimal delstruktur:</b> {rt("behandle de to som ett tegn med frekvens $x.\\text{freq} + y.\\text{freq}$. Løs det mindre problemet optimalt, og del opp det nye tegnet igjen.")}</li>
+              <li><b>Grådighetsegenskapen:</b> {rt("det finnes en optimal kode der de to sjeldneste tegnene $X$ og $Y$ står som søsken nederst. Hvis ikke, bytt dem med to tegn som står dypest. Kostnaden endrer seg med $(d_1 - d_3)(X.f - A.f)$ for hvert bytte, og den blir ikke større. Den vanligste havner altså høyest.")}</li>
+              <li><b>Optimal delstruktur:</b> {rt("behandle $X$ og $Y$ som ett tegn med frekvens $X.f + Y.f$. Løs det mindre problemet optimalt, og del opp igjen. Kostnaden for hele treet er da kostnaden for det mindre treet pluss $X.f + Y.f$, fordi $X$ og $Y$ blir ett nivå dypere.")}</li>
+              <li><b>Merk:</b> {rt("med bare ett tegn blir koden tom. Lengden må derfor lagres separat (lysark 281).")}</li>
             </ul>
             <h3>Kjøretid</h3>
             <RuntimeDerivation title="Huffman" code={[["1", "n = |C|"], ["2", "Q = C"], ["3", "for i = 1 to n − 1"], ["4", "  z = ny node"], ["5", "  x = Extract-Min(Q)"], ["6", "  y = Extract-Min(Q)"], ["7", "  z.left, z.right = x, y"], ["8", "  z.freq = x.freq + y.freq"], ["9", "  Insert(Q, z)"], ["10", "return Extract-Min(Q)"]]} cols={["Antall ganger", "Kostnad hver"]} lineColors={{ "2": "blue", "3": "purple", "4": "teal", "5": "orange", "6": "pink", "7": "green", "8": "green", "9": "orange", "10": "blue" }} rows={[{ line: "2", code: "Q = C (bygg heap)", counts: ["1", "$\\Theta(n)$"], why: "heapen bygges én gang" }, { line: "3", code: "for i = 1 to n − 1", counts: ["$n - 1$", "—"], why: "én runde per sammenslåing" }, { line: "4", code: "z = ny node", counts: ["$n - 1$", "konstant"], why: "én ny node per runde" }, { line: "5", code: "Extract-Min(Q)", counts: ["$n - 1$", "$\\Theta(\\lg n)$"], why: "heap-uttak" }, { line: "6", code: "Extract-Min(Q)", counts: ["$n - 1$", "$\\Theta(\\lg n)$"], why: "heap-uttak" }, { line: "9", code: "Insert(Q, z)", counts: ["$n - 1$", "$\\Theta(\\lg n)$"], why: "heap-innsetting" }]} sums={["[[blue:$\\Theta(n)$]] + [[purple:$(n - 1)$]] · ([[orange:$\\Theta(\\lg n)$]] + [[pink:$\\Theta(\\lg n)$]] + [[green:$\\Theta(\\lg n)$]]) = [[green:$\\Theta(n \\lg n)$]]"]} result="$\\Theta(n \\lg n)$. Hver runde bruker $\\Theta(\\lg n)$ på $Q$, og det er $n - 1$ runder." />
@@ -247,6 +249,7 @@ export const LECTURE7 = {
                 <tr><td><b>Fraksjonell ryggsekk</b></td><td>{rt("Best verdi per kilo først")}</td><td>{rt("$\\Theta(n \\lg n)$")}</td></tr>
                 <tr><td><b>Huffman</b></td><td>{rt("Slå sammen de to sjeldneste")}</td><td>{rt("$\\Theta(n \\lg n)$")}</td></tr>
                 <tr><td><b>0-1 ryggsekk</b></td><td>{rt("Ikke grådig. Bruk DP")}</td><td>{rt("$\\Theta(nW)$")}</td></tr>
+                <tr><td><b>Decode-PFC</b></td><td>{rt("Følg stien fra roten: 0 går til venstre, 1 til høyre. Skriv ut ved blad.")}</td><td>{rt("$\\Theta(n)$, der $n$ er antall bit")}</td></tr>
               </tbody>
             </table></div>
             <div className="rule"><b>Huskeregel:</b> {rt("grådighet er rask, men må bevises. Sjekk alltid med et lite motseksempel først.")}</div>
