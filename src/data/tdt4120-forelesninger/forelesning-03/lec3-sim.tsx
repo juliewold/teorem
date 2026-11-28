@@ -38,7 +38,7 @@ export function bsSteps(A, v) {
     q = Math.floor((p + r) / 2);
     push({
       line: "2", eq: `${c("q", "q")} = ⌊(${c("p", "p")} + ${c("r", "r")})/2⌋`,
-      txt: `= ⌊(${c("p", p)} + ${c("r", r)})/2⌋ = ${c("q", q)}. Verdien der er ${c("o", A[q - 1])}.`
+      txt: `= ⌊(${c("p", p)} + ${c("r", r)})/2⌋ = ⌊${p + r}/2⌋ = ${c("q", q)}. Verdien der er ${c("o", A[q - 1])}.`
     });
     cmp++;
     cmpCell = q;
@@ -81,38 +81,75 @@ export function bsSteps(A, v) {
   }
 }
 
-const BS_CW = 48;   // avstand mellom plassene i figuren (px). 7 plasser får plass også på mobil.
-function BisectFig({ st, A }) {
+const BS_CW = 56;   // avstand mellom plassene i figuren (px)
+const BS_RH = 74;   // høyde per runde (px). Hver runde får en rad, og radene blir stående.
+const BS_TOP = 18;  // plass til indeksene over figuren
+
+// En runde starter der linje 1 testes. Raden for runden viser søkeområdet slik det er i starten av runden.
+export function bsRounds(steps) {
+  const out = [];
+  steps.forEach((s, i) => {
+    const R = out[out.length - 1];
+    if (s.line === "1") out.push({ start: i, p: s.p, r: s.r, q: null, qIdx: -1, found: null, foundIdx: -1 });
+    else if (s.line === "2" && R) { R.q = s.q; R.qIdx = i; }
+    else if (s.line === "4" && R) { R.found = s.found; R.foundIdx = i; }
+  });
+  return out;
+}
+
+const BS_VARHELP = [
+  ["p", "første indeks i søkeområdet", VAR3.p, "val"],
+  ["r", "siste indeks i søkeområdet", VAR3.r, "val"],
+  ["q", "midtindeksen, sammenlignes", VAR3.q, "val"],
+  ["A[q]", "tallet på midten", VAR3.A, "val"],
+  ["v", "tallet vi leter etter", VAR3.v, "val"],
+  ["A", "den sorterte tabellen", VAR3.A, "none"]
+];
+
+// Én rad per runde. Raden viser søkeområdet i starten av runden. Forkastede plasser er svakt synlige.
+// Høyden er fast fra første steg (alle runder er reservert på forhånd), så figuren ikke hopper.
+function BisectFig({ st, cur, A, rounds }) {
   const n = A.length;
-  const W = n * BS_CW;
-  const inSeg = k => st.p <= k + 1 && k + 1 <= st.r;
-  const pointers = [["p", st.p, VAR3.p], ["r", st.r, VAR3.r]];
-  if (st.q !== null && st.q !== undefined) pointers.push(["q", st.q, VAR3.q]);
+  const started = rounds.filter(R => R.start <= cur).length;
+  const H = BS_TOP + rounds.length * BS_RH;
+  const boxX = k => k * BS_CW + 8;
   return (
-    <div style={{ position: "relative", width: W, maxWidth: "100%", height: 104, margin: "10px 0" }} aria-label="Søkeintervallet i tabellen A">
-      {A.map((_, k) => <div key={"ix" + k} style={{ position: "absolute", left: k * BS_CW, top: 0, width: BS_CW, textAlign: "center", fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{k + 1}</div>)}
-      {st.p <= st.r && (
-        <div style={{ position: "absolute", left: (st.p - 1) * BS_CW - 4, top: 22, width: (st.r - st.p + 1) * BS_CW + 8, height: 56, boxSizing: "border-box", border: "3px solid " + BOX_GREEN, borderRadius: 12 }} />
-      )}
-      {A.map((val, k) => {
-        const cmp = st.cmpCell === k + 1;
-        const fnd = st.found === k + 1;
-        const col = fnd ? BOX_GREEN : cmp ? BOX_ORANGE : "var(--fg)";
-        const bg = fnd ? BOX_GREEN_BG : cmp ? BOX_ORANGE_BG : "var(--surface)";
+    <div style={{ position: "relative", width: n * BS_CW, maxWidth: "100%", height: H, margin: "6px 0" }} aria-label="Søkeintervallet i tabellen A, én rad per runde">
+      {A.map((_, k) => <div key={"ix" + k} style={{ position: "absolute", left: boxX(k), width: 40, top: 0, textAlign: "center", fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{k + 1}</div>)}
+      {rounds.map((R, m) => {
+        const vis = m < started;
+        const top = BS_TOP + m * BS_RH;
+        const qShown = R.qIdx >= 0 && R.qIdx <= cur;
+        const fnd = R.foundIdx >= 0 && R.foundIdx <= cur;
+        const segL = (R.p - 1) * BS_CW + 2, segR = (R.r - 1) * BS_CW + 54;
         return (
-          <div key={"bx" + k} data-box="1" style={{ position: "absolute", left: k * BS_CW + 4, top: 30, width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + col, borderRadius: 8, background: bg, color: (cmp || fnd) ? col : "var(--fg)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, opacity: inSeg(k) ? 1 : 0.3 }}>{val}</div>
-        );
-      })}
-      {pointers.map(([name, pos, col]) => (
-        <div key={"fr" + name} style={{ position: "absolute", left: (pos - 1) * BS_CW, top: 26, width: 48, height: 48, boxSizing: "border-box", border: "2px dashed " + col, borderRadius: 10 }} />
-      ))}
-      {A.map((_, k) => {
-        const names = pointers.filter(([, pos]) => pos === k + 1);
-        if (!names.length) return null;
-        return (
-          <div key={"tg" + k} style={{ position: "absolute", left: k * BS_CW, top: 80, width: BS_CW, textAlign: "center", fontSize: 14, fontWeight: 900, lineHeight: 1 }}>
-            {names.map(([name, , col], j) => <span key={j} style={{ color: col, marginLeft: j ? 3 : 0 }}>{name}</span>)}
-          </div>
+          <React.Fragment key={"rd" + m}>
+            <div style={{ position: "absolute", left: segL, width: segR - segL, top: top - 6, height: 52, boxSizing: "border-box", border: "1px solid var(--muted)", borderRadius: 10, opacity: vis ? 1 : 0 }} />
+            {A.map((val, k) => {
+              const idx = k + 1;
+              const inR = idx >= R.p && idx <= R.r;
+              const isF = fnd && R.q === idx;
+              const isC = qShown && !fnd && R.q === idx;
+              const col = isF ? BOX_GREEN : isC ? BOX_ORANGE : "var(--fg)";
+              const bg = isF ? BOX_GREEN_BG : isC ? BOX_ORANGE_BG : "var(--surface)";
+              return (
+                <div key={"bx" + k} data-box="1" style={{ position: "absolute", left: boxX(k), top, width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + col, borderRadius: 8, background: bg, color: col, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, opacity: !vis ? 0 : inR ? 1 : 0.3 }}>{val}</div>
+              );
+            })}
+            {A.map((_, k) => {
+              const idx = k + 1;
+              const names = [];
+              if (idx === R.p) names.push(["p", VAR3.p]);
+              if (qShown && idx === R.q) names.push(["q", VAR3.q]);
+              if (idx === R.r) names.push(["r", VAR3.r]);
+              if (!vis || !names.length) return null;
+              return (
+                <div key={"tg" + k} style={{ position: "absolute", left: boxX(k), width: 40, top: top + 46, textAlign: "center", fontSize: 14, fontWeight: 900, lineHeight: 1 }}>
+                  {names.map(([nm, col], j) => <span key={j} style={{ color: col, marginLeft: j ? 3 : 0 }}>{nm}</span>)}
+                </div>
+              );
+            })}
+          </React.Fragment>
         );
       })}
     </div>
@@ -121,7 +158,17 @@ function BisectFig({ st, A }) {
 
 export function SimBisect() {
   const steps = React.useMemo(() => bsSteps(BS_A, BS_V), []);
-  return <SimFrame steps={steps} codeLines={BS_CODE} renderFigure={st => <BisectFig st={st} A={BS_A} />} />;
+  const rounds = React.useMemo(() => bsRounds(steps), [steps]);
+  return (
+    <SimFrame
+      steps={steps}
+      codeLines={BS_CODE}
+      explUnder
+      explH={112}
+      varHelp={BS_VARHELP}
+      renderFigure={(st, cur) => <BisectFig st={st} cur={cur} A={BS_A} rounds={rounds} />}
+    />
+  );
 }
 
 // ---------- Merge-Sort ----------
