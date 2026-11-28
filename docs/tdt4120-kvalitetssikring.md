@@ -32,8 +32,22 @@ en bilde av siden. Lag bilder med `scripts/tdt4120/pdfdump.swift` (se nedenfor),
 
 - Pseudokoden skal være identisk med slidene: samme navn, linjenummer, indeksering og betingelser.
   Hvis slidene mangler pseudokode, bruk læreboka eller løsningsforslaget og si det i koden.
-- Variabelfarger: `i` blå, `j` oransje, `key` lilla, `A` turkis, flytting rosa, ferdig grønn. Samme overalt.
+- Variabelfarger: `i` blå, `j` oransje, `key` lilla, `A` turkis, sortert del grønn. Samme overalt. Flytting vises med en pil, ikke en farge (se nedenfor).
 - Den aktive pseudokodelinjen markeres i simuleringen. Simuleringen skal ikke ha unødvendig mange klikk.
+
+## Visuelle prinsipper for simuleringer (gjelder alle forelesninger)
+
+Insertion-Sort i forelesning 1 er kvalitetsstandarden. Nye og rettede simuleringer skal følge disse prinsippene. Hver simulering sjekkes steg for steg i nettleseren før den godkjennes.
+
+1. **Plass og verdi er to ting.** Plassen i arrayet (indeksen) tegnes som en stiplet ytre ramme i variabelens farge. Indeksnummeret står over i grått, og ser ikke ut som en verdi. Verdien tegnes som en heltrukket indre boks.
+2. **Farge følger rolle, ikke tallverdi.** Fargen sier hva tallet representerer: `i` blå, `j` oransje, `key` lilla, verdi i `A` turkis. `j = 1` og `key = 1` kan stå samtidig med hver sin farge. Konstanter i formler er nøytrale (ingen farge og ingen boks), for eksempel konstanten 1 i `i − 1`.
+3. **Forklaringsboksen bruker de samme markeringene.** Det som er blått, oransje eller lilla i figuren, er det også i den gule boksen. Ved en sammenligning vises begge elementene, hver med sin farge og sin boksform.
+4. **Grupper har egen ramme.** Den sorterte delen `A[1 : s]` har en heltrukket grønn ramme rundt hele gruppen. Elementene inni beholder sine egne farger. Samme prinsipp skal senere gjelde segmenter i Merge-Sort.
+5. **Flytting er en pil.** Rosa er variabelen `n` i hele appen. Ingen annen rolle bruker rosa, og flytting markeres med en pil over tabellen.
+6. **Tom rute er en tegning.** Når `key` løftes ut vises en stiplet grå rute med teksten «tom». Forklaringen må si at pseudokoden ikke endrer `A[i]` før noe skrives over den.
+7. **Pseudokoden følger figuren.** Aktiv linje markeres i pseudokodepanelet, og forklaringen står i den gule boksen. Navnene er de samme som i figuren.
+8. **Få steg, uten gjentakelser.** Ett steg per linje i pseudokoden, og ett steg per flytt. Lang forklaring gis første gang. Senere runder skal bare si det nye.
+9. **Kompakt layout.** Figuren skal passe uten sidestilling på 375 px. Legenden står over figuren, med samme former som i figuren.
 
 ## Eksamen og øving
 
@@ -186,12 +200,15 @@ Eksamenskort 2022–2026 og alle Øving 1-kort er kontrollert mot løsningsforsl
 **Gjennomgang 2026-11-28 (andre runde, mot slidene `forelesn01_kort` alle 215 sider og pensumheftet):**
 - Pensum for forelesning 1: kap. 1, 2.1–2.2, 3.1–3.2, innledningen til kap. 2 og 3, og 25 (innledning). Læringsmål A1–A8 og Z1–Z10.
 - Insertion-Sort: pseudokoden er identisk med slidene (sidene 174–193). `i` er den ytre løkken, `j` den indre. Samme kode i temaet og i algoritmebanken.
-- Simuleringen: steg 1–7 for `[3, 1, 4, 2]` er kontrollert visuelt i nettleseren. Rettet:
-  - Elementet på plass `i` er blått i steg 1 (før det var ingen markering).
-  - Den sorterte delen `A[1 : i−1]` er grønn i alle steg. Forklaringen heter nå «sortert del (grønn)».
-  - Hullet der key skal settes inn er nøytralt stiplet. Det var blått eller oransje, og det konflikter med i og j.
-  - Innsettingen i steg 7 har key-farge (lilla), ikke blå.
-- Temaet «Induksjon og invarianter»: bruker slidenes begreper Initialisering, Vedlikehold, Terminering, og `A[1 : i−1]`-notasjonen. Sterk induksjon er lagt til (slide 78–80).
+- **Runde 3 (2026-11-28, Insertion-Sort omarbeidet):** Simuleringen er bygget om etter de visuelle prinsippene i «Visuelle prinsipper for simuleringer» over. Den ligger nå i `forelesning-01/lec1-insertion-sim.tsx`, og pseudokoden er flyttet dit uendret.
+  - Plass og verdi er atskilt. Indeksnumrene står over rutene i grått. Plassen som `i` eller `j` peker på har en stiplet ytre ramme i blå eller oransje. Verdien er en heltrukket boks: turkis i `A`, lilla når den er `key`.
+  - Den sorterte delen `A[1 : s]` har en grønn ramme rundt hele gruppen.
+  - Flytting vises med en pil. Rosa brukes ikke lenger for flytting, så rosa står bare for `n`.
+  - Den tomme ruten har teksten «tom», og forklaringen sier at den er en tegning.
+  - Den gule boksen bruker de samme rollene og fargene som figuren. Konstanten 1 i `i − 1` er nøytral.
+  - Alle 26 steg for `[3, 1, 4, 2]` er gått gjennom i nettleseren. Farger, rammer, variabelverdier, forklaringer og aktiv pseudokodelinje er kontrollert steg for steg.
+  - Gjentakelse: lang forklaring om den tomme ruten gis bare første gang. Pseudokoden vises én gang på siden. Duplisert kodeblokk i «Slik finner du kjøretiden» er fjernet.
+- Temaet «Induksjon og invarianter»: bruker slidenes begreper Initialisering, Vedlikehold, Terminering, og `A[1 : i−1]`-notasjonen. Sterk induksjon er med (lysark 78–80). Lysarkene er pensum, jf. pensumheftet, så den tidligere noten om at den er fjernet («ikke pensum») var feil.
 - Algoritmebanken, Insertion-Sort: korrekthetsbeviset brukte `A[1..j−1]` og `j = n + 1`. Det er rettet til `A[1 : i−1]` og `i = n + 1`. «Stabil» er fjernet fra egenskapene, fordi stabilitet er forelesning 4.
 - Ford-Fulkerson i motivasjonseksemplet er merket som «vi lærer den i forelesning 12».
 - Kontrollert visuelt i nettleseren: oversikten, temaene 1–4 (tekst og figurer), Insertion-Sort-simuleringen steg 1–7, nøstede løkker (SimNested), KortVisning og Asymptotfigurene. Insertion-Sort-temaet er også sjekket på mobil 375 px, nettbrett 768 px og desktop, med sidepanelet åpent og lukket.
@@ -202,8 +219,8 @@ Eksamenskort 2022–2026 og alle Øving 1-kort er kontrollert mot løsningsforsl
 - Øvingsoppgavene (Øving 1 og Dual-Sort-beviset) og eksamenskortene er ikke gjennomgått punktvis. Det gjøres etter forelesning 14, jf. instruksjonen.
 - Øving 1 spørsmål 8 (Insertion-Sort i Python) og spørsmål 11 (max_permutations) er ikke lagt inn, av grunnene over.
 - Algoritmebank-oppføringen for Insertion-Sort lister «Øving 4, spørsmål 9 (Bucket-Sort)» og et eksamenskort som ikke hører til Insertion-Sort. Det må kontrolleres når eksamen og øving gjennomgås.
-- Pseudokodens `n` er rosa (variabelfargen for `n` i hele appen). Rosa er også flyttefargen i simuleringen. Det er en delt palettbeslutning, og den er ikke endret.
-- Insertion-Sort-simuleringen har fortsatt 26 steg, fordi hver runde i den indre løkken har tre steg (sammenligning, flytting, `j = j − 1`). Stegene er nødvendige for å se tellingen.
+- Fargekonflikten rosa mellom `n` og flytting er løst. Flytting er nå en pil, og `n` beholder sin rosa farge i hele appen.
+- Insertion-Sort-simuleringen har 26 steg. Hver runde i den indre løkken har tre steg (sammenligning, flytting, `j = j − 1`), og de er nødvendige for å følge tellingen.
 - Asymptotfigurene (`AsymFig`) er mørke kort, mens resten av temaet er lyst. Det er eksisterende design og er ikke endret.
 - Ikke alle temasider er kontrollert på mobil, nettbrett og desktop, med sidepanelet åpent og lukket. Temaene 1, 2, 4 og Insertion-Sort-temaet er kontrollert på minst én bredde. Eksamensrepetisjonen (tema 6) er bare lest i kode. Øving 1 (tema 5) er bare lest i kode.
 - Ingen konsollfeil i de siste meldingene i nettleseren. Eldre meldinger i fanen er ikke gått gjennom.
@@ -1079,7 +1096,7 @@ Runden gikk gjennom Z1–Z10 punktvis for forelesning 2a, 2b, 3, 4, 5, 13 og 14,
 - Kontroll: build, lint og 100 tester er grønne. Sidene for forelesning 6, 7, 10, 11 og 12 laster i nettleseren, og simuleringene vises.
 - *Gjenopprettet `VizStage` og `FitScale`* i `felles-algoritmevisualisering.tsx`. De var fjernet som ubrukte, men `StaticArr` bruker dem. Forelesning 1 og 2a var tomme med `ReferenceError`. Commit `e841cec`.
 - *Røyktest av alle forelesninger 1–14, tema 1–9:* alle sider rendrer nå.
-- *Forelesning 1 (ferdig for simuleringer):* innsetting (tema 3) og nøstede løkker (tema 4) kontrollert steg for steg. Fjernet svak/sterk induksjon, som ikke er pensum (A7). Øving (tema 5) er utenfor denne runden.
+- *Forelesning 1 (ferdig for simuleringer):* innsetting (tema 3) og nøstede løkker (tema 4) kontrollert steg for steg. Svak/sterk induksjon var fjernet som «ikke pensum (A7)». Det var feil: lysark 78–80 er pensum, så sterk induksjon er tilbake (se forelesning 1, runde 3). Øving (tema 5) er utenfor denne runden.
 - *Forelesning 2a (simuleringer kontrollert):* stakk, kø, lenket liste og hashtabell. Feil rettet: lenket liste søkte etter 7 og slettet 4 (nå søk og sletting av 4). Dynamisk tabell viste ny størrelse før kopieringen var ferdig (`T.size` endres nå ved `T.size = 2 · T.size`, som i CLRS). Entallsform («1 element») og «usant» i statusboksen er rettet.
 - *Forelesning 2b:* reduksjonsfiguren avkuttet node 2 og overlappet teksten. Rettet.
 - *Forelesning 3 (simuleringer kontrollert):* BISECT viste `v > A[q]` der pseudokoden har `v < A[q]`. Rettet. Merge-sort (62 steg) er kontrollert steg for steg, og Quicksort og Randomized-Quicksort (partisjonering) er kontrollert. Quicksort-treet er for bredt for en telefon (ca. 630 px). Det kan rulles sideveis, og en tekst sier det nå. Figuren bør få en mobilløsning, men det er en designbeslutning.
