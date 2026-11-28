@@ -78,13 +78,14 @@ export function T1({ P = true } = {}) {
         <li><b className="c-blue">Problem:</b> den generelle oppgaven, «sorter tall».</li>
         <li><b className="c-purple">Instans:</b> ett konkret input, her 5, 2, 4, 6, 1, 3.</li>
         <li><b className="c-teal">n:</b> antall tall. Her er {rt("$n = 6$")}.</li>
+        <li><b className="c-green">Output:</b> må være en omorganisering av input, og den må være sortert: {rt("$A[1] \\le A[2] \\le \\dots \\le A[n]$.")}</li>
       </ul>
 
       <div className="rule"><b>Hvorfor ikke prøve alle rekkefølger?</b> {rt("Med $n = 20$ tall finnes over $2 \\cdot 10^{18}$ rekkefølger. Det tar for lang tid.")}</div>
       <div className="rule"><b>Huskeregel:</b> en algoritme må gi riktig svar for alt input. Derfor må vi bevise at den er riktig, og måle hvor raskt den er.</div>
 
       <h3>Hvorfor ikke bare prøve alle?</h3>
-      <p>Ta matching av donorer og mottakere. Brute force prøver alle mulige par. Ford-Fulkerson er en smartere metode.</p>
+      <p>Ta matching av donorer og mottakere. Brute force prøver alle mulige par. Ford-Fulkerson er en smartere metode, som vi lærer i forelesning 12. Her er den bare et eksempel.</p>
       <table className="tab">
         <thead><tr><th>n</th><th>Brute force</th><th>Ford-Fulkerson</th></tr></thead>
         <tbody>
@@ -258,13 +259,13 @@ export function InvariantFigure() {
         <b className="viz-title">Før runden med i</b>
         <span className="counter">i = <VB role="i">{i}</VB></span>
       </div>
-      <VizLegend items={[["var(--green)", "A[1..i−1] er sortert"], ["var(--muted)", "Ikke sett inn ennå"], ["var(--blue)", "i"]]} />
+      <VizLegend items={[["var(--green)", "A[1 : i−1] er sortert"], ["var(--muted)", "Ikke sett inn ennå"], ["var(--blue)", "i"]]} />
       <StaticArr values={arr} sortedTo={i - 1} ptr={{ i: i, j: null }} />
       <div className="slider">
         <label htmlFor="inv-i"><b className="c-blue">i</b> = <VB role="i">{i}</VB></label>
         <input id="inv-i" type="range" min="2" max="6" value={i} onChange={e => setI(Number(e.target.value))} />
       </div>
-      <div className="inv">Løkkeinvariant: <b>A[1..<span className="c-blue">i</span> − 1] er sortert</b> ✓</div>
+      <div className="inv">Løkkeinvariant: <b>A[1 : <span className="c-blue">i</span> − 1] er sortert</b> ✓</div>
     </div>
   );
 }
@@ -276,26 +277,27 @@ export function T4({ P = true } = {}) {
       {P && <TemaPlan hva="bevise at algoritmen er riktig." eks="løkkeinvarianten A[1..i−1] er sortert, med i = 4." hvorfor="læringsmål A7: løkkeinvarianter og induksjon brukes i korrekthetsbevis." />}
 
       <h3>Løkkeinvariant</h3>
-      <p>En påstand som er sann før hver runde. For Insertion-Sort: {rt("$A[1..i-1]$ er sortert.")}</p>
+      <p>En påstand som er sann før hver runde. For Insertion-Sort: {rt("$A[1 : i-1]$ er sortert.")}</p>
       <InvariantFigure />
 
       <h3>Tre steg</h3>
       <ol className="plain">
-        <li><b className="c-blue">Start:</b> {rt("$A[1..1]$ er sortert. Ett element er alltid sortert.")}</li>
-        <li><b className="c-purple">Hver runde:</b> {rt("hvis $A[1..i-1]$ er sortert, er $A[1..i]$ sortert etter at key er satt inn.")}</li>
-        <li><b className="c-green">Slutt:</b> {rt("løkken stopper med $i = n + 1$. Da er hele tabellen sortert.")}</li>
+        <li><b className="c-blue">Initialisering:</b> {rt("før første runde er $A[1 : 1]$ sortert. Ett element er alltid sortert.")}</li>
+        <li><b className="c-purple">Vedlikehold:</b> {rt("hvis $A[1 : i-1]$ er sortert før runden, er $A[1 : i]$ sortert etter at key er satt inn.")}</li>
+        <li><b className="c-green">Terminering:</b> {rt("løkken stopper med $i = n + 1$. Da gir invarianten at hele tabellen er sortert.")}</li>
       </ol>
       <h3>Induksjon: som en stige</h3>
       <ol className="plain">
         <li><b className="c-blue">Grunntilfelle:</b> {rt("vis at $P(0)$ er sann. Det er det første trinnet.")}</li>
         <li><b className="c-purple">Induksjonssteg:</b> {rt("anta at $P(n-1)$ er sann (induksjonshypotesen), og vis at $P(n)$ da også er sann.")}</li>
       </ol>
+      <p className="small"><b>Sterk induksjon:</b> {rt("anta at $P(k)$ er sann for alle $k < n$, og vis $P(n)$. Samme metode, bare med mer å anta.")}</p>
       <p className="small muted">Vi trenger ikke å sjekke hvert trinn. Grunntilfellet og steget gjør det for alle n.</p>
     </div>
   );
 }
 
-// ---------- Tema 3, del 2: RAM-modellen ----------// ---------- Tema 3, del 2: RAM-modellen ----------
+// ---------- Tema 3, del 2: RAM-modellen ----------
 export function T5() {
   return (
     <div>
@@ -500,7 +502,7 @@ export function T11({ P = true } = {}) {
           <tr><td><b className="c-purple">{rt("$O$, $\\Omega$, $\\Theta$")}</b></td><td>Øvre, nedre og stram grense. Θ krever at både øvre og nedre grense gjelder.</td></tr>
           <tr><td><b className="c-pink">{rt("$o$, $\\omega$")}</b></td><td>Streng grense: må gjelde for alle {rt("$c > 0$")}</td></tr>
           <tr><td><b className="c-green">Beste / verste / gjennomsnitt</b></td><td>Typer input av samme størrelse. Verste tilfelle brukes vanligvis.</td></tr>
-          <tr><td><b className="c-orange">Løkkeinvariant</b></td><td>Påstand som er sann før hver runde. Tre steg: start, vedlikehold, slutt.</td></tr>
+          <tr><td><b className="c-orange">Løkkeinvariant</b></td><td>Påstand som er sann før hver runde. Tre steg: initialisering, vedlikehold, terminering.</td></tr>
           <tr><td><b className="c-amber">Induksjon</b></td><td>Grunntilfelle {rt("$P(0)$")}, og induksjonssteg: anta {rt("$P(n-1)$")}, vis {rt("$P(n)$")}.</td></tr>
         </tbody>
       </table>
