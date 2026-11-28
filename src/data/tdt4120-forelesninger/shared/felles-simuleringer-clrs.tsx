@@ -525,7 +525,7 @@ export function insertionRun(A0) {
     const items = E.map(e => ({ id: e.id, v: e.v, x: colX(e.col, n), y: e.lifted ? 4 : IN_ROW, c: e.c, glow: e.glow, tag: e.tag, tc: e.tc }));
     if (hole !== null) items.push({ id: "hole", v: "", x: colX(hole, n), y: IN_ROW, c: CL.idle, dashed: true, tag: holeTag, tc: holeTag === "i" ? CL.piv : CL.idle });
     const brackets = prefixEnd >= 1 ? [span(1, prefixEnd, IN_ROW - 22, CL.ok, "sortert del A[1…i−1]")] : [];
-    out.push(Object.assign({ sid: out.length, items, brackets, arrows: [], aux: null, vars: [], counters: [["Sammenligninger", cmpN], ["Flytt", mvN]], line: null, banner: null, what: "", why: "", cond: "", lexp: null }, o));
+    out.push(Object.assign({ sid: out.length, sortedN: prefixEnd || 0, items, brackets, arrows: [], aux: null, vars: [], counters: [["Sammenligninger", cmpN], ["Flytt", mvN]], line: null, banner: null, what: "", why: "", cond: "", lexp: null }, o));
   };
   const reset = (prefixEnd) => E.forEach(e => { e.c = e.col <= prefixEnd - 1 && !e.lifted ? CL.ok : CL.idle; e.glow = null; e.tag = null; e.tc = null; });
   snap({ line: null, banner: "INSERTION-SORT: den sorterte delen vokser fra venstre", what: `Første element, {{sorted:${E[0].v}}}, er alene, så det er allerede sortert.`, why: "Ett element er alltid sortert. Vi begynner med [[blue:i]] = {{i:2}}." }, 1);
@@ -592,26 +592,27 @@ export const IN_TEGN = (() => {
   const sig = t => JSON.stringify([t.cells.map(c => (c ? c.v : "_")), t.kv, t.hole]);
   // Farger for gjeldende steg: { cells: [{b, t} | null], key, hole }. b = kant, t = tekst.
   const colsFor = (st, idx) => {
-    const cells = Array(n).fill(null); let key = false, hole = null;
-    const B = "var(--v-i)", J = "var(--v-j)", P = "var(--pink)", G = "var(--green)";
+    // Hullet (der key skal settes inn) har ingen egen farge. Det er bare en stiplet rute.
+    // Den sorterte delen A[1..i−1] får grønn kant, samme grønne som «ferdig» i forklaringen.
+    const cells = Array(n).fill(null); let key = false;
+    const B = "var(--v-i)", J = "var(--v-j)", P = "var(--pink)", G = "var(--green)", KEY = "var(--v-key)";
     const K = (() => { const m = (st.banner || "").match(/\{\{j:(\d+)\}\}/); return m ? +m[1] : 0; })();
-    if (st.line === "2") { key = true; hole = B; }
-    else if (st.line === "3") { key = true; hole = B; if (K > 0) cells[K - 1] = { b: J, t: J }; }
-    else if (st.line === "4") { key = true; hole = B; if (K > 0) cells[K - 1] = { b: J, t: J }; }
+    const sortedN = st.sortedN || 0;
+    for (let k = 0; k < sortedN; k++) cells[k] = { b: G, t: G };
+    if (st.line === "1") { cells[sortedN] = { b: B, t: B }; }
+    else if (st.line === "2") { key = true; }
+    else if (st.line === "3" || st.line === "4" || st.line === "6") { key = true; if (K > 0) cells[K - 1] = { b: J, t: J }; }
     else if (st.line === "5") {
       key = true;
       const m = (st.banner || "").match(/fra plass \{\{j:(\d+)\}\} til plass \{\{j:(\d+)\}\}/);
-      if (m) { hole = J; cells[(+m[2]) - 1] = { b: P, t: P }; }
+      if (m) cells[(+m[2]) - 1] = { b: P, t: P };
     }
-    else if (st.line === "6") { key = true; if (K > 0) cells[K - 1] = { b: J, t: J }; }
     else if (st.line === "7") {
-      key = true;
       const m = (st.banner || "").match(/A\[\{\{j:(\d+)\}\}\]/);
       const N = m ? +m[1] : 0;
-      if (N > 0) cells[N - 1] = { b: B, t: "var(--v-key)" };
+      if (N > 0) cells[N - 1] = { b: KEY, t: KEY };
     }
-    else if (st.line == null && idx > 0) { for (let k = 0; k < n; k++) cells[k] = { b: G, t: G }; }
-    return { cells, key, hole };
+    return { cells, key, hole: null };
   };
   const rows = []; const frames = []; let prevSig = null;
   IN_STEPS.forEach((st, idx) => {
@@ -658,7 +659,7 @@ export function InsTegning({ sid }) {
 }
 export function SimInsertion() {
   return (
-    <AlgoPlayer title="Insertion-Sort: sett inn hvert element på riktig plass" steps={IN_STEPS} codeLines={IN_CODE} fit legend={[["var(--v-key)", "key (lilla)"], ["var(--v-i)", "i (blå)"], ["var(--v-j)", "j (oransje)"], ["var(--pink)", "flytting (rosa)"], ["var(--green)", "ferdig (grønn)"]]}
+    <AlgoPlayer title="Insertion-Sort: sett inn hvert element på riktig plass" steps={IN_STEPS} codeLines={IN_CODE} fit legend={[["var(--v-key)", "key (lilla)"], ["var(--v-i)", "i (blå)"], ["var(--v-j)", "j (oransje)"], ["var(--pink)", "flytting (rosa)"], ["var(--green)", "sortert del (grønn)"]]}
       intro={"Insertion-Sort tar ett element av gangen, og setter det inn på riktig plass i den sorterte delen til venstre. Den sorterte delen starter med bare A[1], som alltid er sortert. Vi må huske at tabellen flyttes når vi setter inn."}
       why={"Insertion-Sort er den enkleste sorteringen, og den er grunnlaget for å lese løkkeinvarianter og beste/verste tilfelle. Eksemplet viser at algoritmen flytter tall bare så langt som nødvendig."}
       varNotes={[["i", "plassen til elementet vi tar ut nå (blå)"], ["key", "verdien som løftes ut av A[i] (lilla)"], ["j", "plassen vi sammenligner key med, fra høyre mot venstre (oransje)"], ["hull (stiplet)", "den ledige plassen der key skal settes inn; den flyttes mot venstre"], ["sortert del", "A[1…i−1], som vokser for hvert i (grønn)"]]}
