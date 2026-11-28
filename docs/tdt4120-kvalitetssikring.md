@@ -129,6 +129,8 @@ Ikke fjern eksisterende sider eller funksjonalitet uten å avklare det med Julie
   Øving 2a og 2b har egne sider.
 - **2026-11-28 (forelesning 2a, ny runde):** Alle fem simuleringene er bygd om i Insertion-Sort-layout (`forelesning-02a/lec2a-sim.tsx`).
   Pseudokoden er kontrollert mot lysarkene. Direkte adressering har fått en figur. Se «Status: forelesning 2a».
+- **2026-11-28 (forelesning 2b, ny runde):** Turing er lagt til i typetabellen, og reduksjonsfiguren INDEPENDENT-SET → CLIQUE er bygd om
+  (G og G′ med samme noder, og bare kantene endres). Algoritmebanken er oppdatert. Se «Status: forelesning 2b». Ikke pushet.
 
 ## Arbeidsmetode for alle forelesninger (obligatorisk)
 
@@ -1040,6 +1042,41 @@ Kilder: pensumheftet 2026 (læringsmål N1–N6, pensum kap. 34.4–34.5), lysar
 - Eksamenskortene og øvingsoppgavene for forelesning 14 er ikke gjennomgått punktvis. Det gjøres etter at de andre forelesningene er ferdige. Kortene som er koblet til forelesning 14, er uendret.
 - Eksamensoppgavene for forelesning 14 har fasit fra løsningsforslagene, og de er ikke kontrollert mot de nye reduksjonsforklaringene.
 
+## Status: forelesning 2b (problemer og reduksjoner, støttestoff, 2026-11-28)
+
+Kilder: pensumheftet appendiks B.1 (B6, B7, og eksemplene Unique, Solve-X, Get-Rich-Quick og Solve-TSP), lysarkene `forelesn02b.pdf`
+(tekst for alle 160 sider, og sidene 41–49 om CLIQUE, 52–80 om reduksjoner og 3:3 om dekomponering og løkkeinvarianter), og øving 2b spørsmål 9
+(INDEPENDENT-SET → CLIQUE). Grafen og k = 2 i simuleringen er hentet fra øvingen. Løsningsforslaget til øving 2b er ikke funnet lokalt.
+
+| Mål | Dekket i | Merknad |
+|---|---|---|
+| B6 Søk-, beslutnings- og optimeringsproblemer | 2b: tema 1 | Fire typer, instans og algoritme, verifikasjon |
+| B7 Typer reduksjoner | 2b: tema 2 | Turing, Cook, Karp og Levin, og forholdet mellom dem |
+| A7, C1, M6 | 2b: tema 3 | Dekomponering og løkkeinvarianter |
+
+**Rettet i denne runden:**
+- *Typer reduksjoner:* Turing manglet i tabellen. Den er lagt til, og Cook er definert som polynomisk Turing-reduksjon (B.1).
+  Levin-raden sier at løsningen for Y oversettes tilbake til en løsning for X.
+- *Problem, instans og algoritme:* forklart med en figur i tema 1 før fire typer problemer.
+- *Reduksjonsfiguren er bygd om* (`forelesning-02b/lec2b-reduksjon-sim.tsx`). G og G′ har samme nodeplassering, så bare kantene endres.
+  Stiplede linjer er par uten kant i G. Lilla er mengden S vi prøver, og grønn er klikken i G′. Steget med S = {0, 1} viser hvorfor reduksjonen fungerer:
+  svaret er det samme i begge grafene. Det er ingen legende, og fargene forklares i den gule boksen. Layouten følger Insertion-Sort.
+- *Reduksjonen i tema 2:* en flytfigur viser instans x → f(x) → løser for Y → svar for x. Den står under 600 px som vertikal flyt.
+- *Fjernet:* setningen «Turing- og Levin-reduksjoner trenger ikke til eksamen», fordi B7 krever at de forstås. Duplisert forklaring («Lås og kiste» og «Poenget») er samlet.
+  To av de fire pseudokodeblokkene om vanskegrad er fjernet. De to som står igjen (LØS-ENKELT-PROBLEM og LØS-VANSKELIG-PROBLEM) er fra lysarkene.
+- *Algoritmebanken:* oppføringen «Reduksjoner (Karp, Cook og Levin)» lister nå Turing, Cook, Karp og Levin. Den bruker samme simulering.
+
+**Kontroll i nettleseren (2026-11-28):**
+- Simuleringen er gått steg for steg (7 steg) på 375, 768 og 1280 px. Steg 4, 6 og 7 er kontrollert visuelt.
+- Temasidene 1–5 er lastet på 375 px uten sideoverløp. Tema 2 er også sjekket på 768 og 1280 px.
+- Algoritmebanken: oppføringen viser den nye simuleringen.
+- `npm test` (100 tester), `npm run build` og eslint for 2b er grønne.
+
+**Gjenstår (ikke gjort):**
+- Øving 2b (tema 4) og eksamenskortene for forelesning 2b er ikke lest på nytt i denne runden. De ble kontrollert tidligere.
+- Dekomponering med Insertion-Sort og selection-sort har bare tekst og skjema, ikke steg-for-steg-simulering. Det er et valg, fordi forelesningen er støttestoff.
+- Julie må godkjenne forelesning 2b før forelesning 3 starter.
+
 ## Samlet faglig sluttkontroll (2026-11-28)
 
 Sluttkontrollen er gjort etter at alle 14 forelesningene var gjennomgått. Den rettet bare faktiske faglige feil, manglende pensum og unødvendig fagstoff. Kildegjennomgang som allerede var dokumentert, er ikke gjentatt. Eksamens- og øvingsoppgaver, teknisk opprydding og publisering er ikke gjort, jf. instruksjonen.
@@ -1227,8 +1264,8 @@ Dette er den nøyaktige statusen for runde 4 da arbeidsmetoden ble lagt om. Inge
 - Gjenstår: mobil og iPad-kontroll; teksten på tema 1 og 4 er ikke lest gjennom. Tema 6 (øving) og 7 (eksamensrepetisjon) er utenfor.
 
 **Forelesning 2b** (Problemer og reduksjoner, støttestoff)
-- Simulering: reduksjonsfiguren er kontrollert, og avkuttingen er rettet.
-- Gjenstår: teksten på tema 1, 3 og 4 er ikke gjennomgått. Mobilkontroll mangler.
+- Simulering: reduksjonen INDEPENDENT-SET → CLIQUE er bygd om og kontrollert steg for steg. Se «Status: forelesning 2b».
+- Gjenstår: øving 2b og eksamenskortene for 2b er ikke lest på nytt.
 
 **Forelesning 3** (Splitt-og-hersk)
 - Simuleringer kontrollert steg for steg: BISECT (rettet `v < A[q]`), Merge-Sort (62 steg), Quicksort og Randomized-Quicksort (partisjon og pivot).
