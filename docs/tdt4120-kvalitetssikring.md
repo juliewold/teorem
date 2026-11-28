@@ -1695,3 +1695,16 @@ Dekningen er vurdert mot teksten i pensumheftet. Den er ikke gjort punkt for pun
 2. Mobil (375 px) og nettbrett (768 px) er ikke kontrollert steg for steg for alle simuleringene.
 3. React-advarselen om dupliserte nøkler (`a3`) finnes også på forelesning 1 og er et restpunkt. Den er ikke rettet her.
 4. Øvingen og eksamenskortene er ikke gjennomgått, jf. instruksen.
+
+**Godkjenning: forelesning 5 (2026-11-28)**
+
+Julie har godkjent forelesning 5. Ingen endringer skal gjøres i forelesningen videre uten ny avtale.
+
+*Avgjørelse om BST-innsettingen:* Oppsettet beholdes slik det er. Kanten tegnes når den aktuelle pseudokodelinjen kobler noden til forelderen (`y.left = z` eller `y.right = z`, linje 12–13). Den tidligere merknaden om at noden vises ett steg før kanten, er derfor ikke et restpunkt.
+
+*Gjenværende restpunkter (ikke blokkerende for godkjenningen):*
+1. Mobil (375 px) og nettbrett (768 px) er kontrollert bare for sideoverflyt, ikke steg for steg for alle simuleringene.
+2. React-advarselen om dupliserte nøkler (`a3`) finnes også på forelesning 1. Den er et felles restpunkt i appen, og er ikke rettet i forelesning 5.
+3. Øvingen (tema 6) og eksamenskortene er ikke gjennomgått, jf. instruksen.
+
+*Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren på port 5177 kjører fortsatt.
