@@ -6,7 +6,7 @@ import { BS_CODE, DY_CODE, HA_CODE, IN_CODE, LI_CODE, MS_CODE, QS_CODE, QU_CODE,
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
-import { SimAddr, SimHamCycle, SimPerfect, SimSubsetSum, SimTreeMin, SimVertexCover } from "../forelesning-12/sim-ekstra";
+import { SimAddr, SimPerfect, SimTreeMin } from "../forelesning-12/sim-ekstra";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
 import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, RELAX_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild, SimRelax } from "../forelesning-10/lec10-sim";
@@ -86,28 +86,6 @@ export const FF_CODE = [
 ];
 // Pseudokode fra lysarkene for forelesning 13. Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
 const f13Code = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
-export const SUBSET_CODE = [
-  { n: 1, t: "SUBSET-SUM(S, t)", m: "Prøv alle delmengder. Ingen kjent rask metode." },
-  { n: 2, t: "for hver delmengde T av S", m: "2^n delmengder." },
-  { n: 3, t: "  if sum(T) = t", m: "" },
-  { n: 4, t: "    return JA", m: "" },
-  { n: 5, t: "return NEI", m: "" }
-];
-export const VC_CODE = [
-  { n: 1, t: "VERTEX-COVER(G, k)", m: "Prøv alle mengder med k noder. Ingen kjent rask metode." },
-  { n: 2, t: "for hver mengde C av k noder", m: "" },
-  { n: 3, t: "  if C dekker alle kantene", m: "" },
-  { n: 4, t: "    return JA", m: "" },
-  { n: 5, t: "return NEI", m: "" }
-];
-export const HAM_CODE = [
-  { n: 1, t: "HAM-CYCLE(G)", m: "Prøv alle rekkefølger av nodene. Ingen kjent rask metode." },
-  { n: 2, t: "for hver permutasjon p av nodene", m: "n! rekkefølger." },
-  { n: 3, t: "  if p er en sykel i G", m: "Hver nabo i rekkefølgen må være koblet, og første og siste også." },
-  { n: 4, t: "    return JA", m: "" },
-  { n: 5, t: "return NEI", m: "" }
-];
-
 // Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
 export function simOf(it) { return it.sim || (it.simRef ? it.simRef() : null); }
 export function pseudoOf(it) { const p = it.pseudo; return typeof p === "function" ? p() : p; }
@@ -402,9 +380,22 @@ export const ALG_BANK = [
       runtime: "Polynomisk: vi legger til én node og høyst $|V|$ kanter.",
       correctness: "G har en hamiltonsykel hvis og bare hvis $G'$ har en lang sti fra $u$ til $u'$ med $|G.V| - 1$ kanter. Dermed er HAM-CYCLE $\\leq_P$ LONG-PATH.",
       props: ["Reduksjon fra HAM-CYCLE", "Retning: HAM-CYCLE først, LONG-PATH etterpå", "HAS-LONG-PATH er en svart boks i lysarkene"] },
-    { n: "SUBSET-SUM", l: "14", d: "Avgjør om noen delmengde av tallene har en gitt sum.", pseudo: SUBSET_CODE, simRef: () => SimSubsetSum },
-    { n: "VERTEX-COVER", l: "14", d: "Avgjør om det finnes et nodedekke med høyst k noder.", pseudo: VC_CODE, simRef: () => SimVertexCover },
-    { n: "HAM-CYCLE", l: "14", d: "Avgjør om grafen har en Hamilton-sykel.", pseudo: HAM_CODE, simRef: () => SimHamCycle },
+    { n: "CLIQUE (klikk)", l: "14", d: "Avgjør om grafen har en klikk med k noder: noder der alle parene er kanter.",
+      runtime: "Ingen kjent polynomisk algoritme. Å sjekke et gitt sertifikat tar $\\binom{k}{2}$ kantoppslag.",
+      correctness: "3-CNF-SAT ≤ CLIQUE: én node per literal, ingen kant innen et ledd eller mellom motsatte literaler, og k = antall ledd. Se forelesning 14.",
+      props: ["NP-komplett (N2)", "Sertifikat: k noder", "Brukes til å vise at VERTEX-COVER er NP-komplett"] },
+    { n: "SUBSET-SUM", l: "14", d: "Avgjør om noen delmengde av tallene har en gitt sum.",
+      runtime: "Ingen kjent polynomisk algoritme. Å sjekke en gitt delmengde tar polynomisk tid. Tabellløsningen tar $O(nt)$, som er pseudopolynomisk.",
+      correctness: "3-CNF-SAT ≤ SUBSET-SUM: hver literal får et tall, og hvert ledd får slakk slik at sifferet i målet er 4. Se forelesning 14.",
+      props: ["NP-komplett (N2)", "Sertifikat: delmengden", "Gir også NP-hardhet for det binære ryggsekkproblemet"] },
+    { n: "VERTEX-COVER", l: "14", d: "Avgjør om det finnes et nodedekke med høyst k noder.",
+      runtime: "Ingen kjent polynomisk algoritme. Å sjekke et gitt sett med k noder tar polynomisk tid.",
+      correctness: "CLIQUE ≤ VERTEX-COVER: Ḡ har et nodedekke med |V| − k noder, hvis og bare hvis G har en k-klikk.",
+      props: ["NP-komplett (N2)", "Sertifikat: k noder", "Komplementet gjør klikk til nodedekke"] },
+    { n: "HAM-CYCLE", l: "14", d: "Avgjør om grafen har en sykel som besøker alle nodene.",
+      runtime: "Ingen kjent polynomisk algoritme. Å sjekke en gitt rekkefølge tar polynomisk tid.",
+      correctness: "VERTEX-COVER ≤ HAM-CYCLE med widgets, nabolister og selektorer (lysark 91–119). Ideen er nok; detaljene trenger du ikke.",
+      props: ["NP-komplett (N2)", "Sertifikat: rekkefølge av nodene", "Brukes til TSP og LONG-PATH"] },
     { n: "SAT", l: "14", d: "Avgjør om en logisk formel kan gjøres sann.", runtime: "Ingen kjent polynomisk algoritme. Å sjekke en gitt tilordning tar polynomisk tid.", correctness: "CIRCUIT-SAT ≤ SAT: ett ledd per port, og utgangen krever at kretsen gir 1. Se forelesning 14.", props: ["Sertifikat: tilordning av sannhetsverdier", "Direkte oversettelse fra krets kan bli eksponentielt stor"] },
     { n: "3-CNF-SAT", l: "14", d: "SAT der hvert ledd har nøyaktig tre literaler.", runtime: "Ingen kjent polynomisk algoritme. Sertifikatet er en tilordning, og den sjekkes i polynomisk tid.", correctness: "SAT ≤ 3-CNF-SAT: delformler får nye variabler, og ledd med færre enn tre literaler utvides med nye variabler.", props: ["Hvert ledd har tre literaler", "Utgangspunkt for reduksjonen til CLIQUE"] },
     { n: "TSP", l: "14", d: "Finnes en rundtur som besøker hver node én gang, med total vekt høyst k?", runtime: "Ingen kjent polynomisk algoritme. Å sjekke en gitt rundtur tar polynomisk tid.", correctness: "HAM-CYCLE ≤ TSP: kanter fra G får vekt 0, andre kanter vekt 1, og grensen er k = 0.", props: ["Komplett vektet graf", "Vekt 0 og 1, grense 0"] },
