@@ -213,21 +213,6 @@ export function SimFwPath() {
 }
 
 // ---- TRANSITIVE-CLOSURE(G, n) og den reduserte TRANSITIVE-CLOSURE' ----
-export const TC_CODE = [
-  { hdr: true, t: "TRANSITIVE-CLOSURE(G, n)" },
-  { n: "1", ln: 1, t: "let T(0) = (t_ij(0)) be a new n × n matrix", m: "Den første matrisen." },
-  { n: "2", ln: 2, t: "for i = 1 to n", m: "Radene." },
-  { n: "3", ln: 3, t: "  for j = 1 to n", m: "Kolonnene." },
-  { n: "4", ln: 4, t: "    if i == j or (i, j) ∈ G.E", m: "Samme node, eller en kant fra i til j?" },
-  { n: "5", ln: 5, t: "      t_ij(0) = 1", m: "Ja: det finnes en vei." },
-  { n: "6", ln: 6, t: "    else t_ij(0) = 0", m: "Nei: ingen vei ennå." },
-  { n: "7", ln: 7, t: "for k = 1 to n", m: "Legg til mellomnode k." },
-  { n: "8", ln: 8, t: "  let T(k) = (t_ij(k)) be a new n × n matrix", m: "En ny matrise for denne k-en." },
-  { n: "9", ln: 9, t: "  for i = 1 to n", m: "Radene." },
-  { n: "10", ln: 10, t: "    for j = 1 to n", m: "Kolonnene." },
-  { n: "11", ln: 11, t: "      t_ij(k) = t_ij(k−1) ∨ (t_ik(k−1) ∧ t_kj(k−1))", m: "Det finnes en vei fra i til j, enten før eller via k." },
-  { n: "12", ln: 12, t: "return T(n)", m: "Når alle k er brukt, er T(n) den transitive lukningen." }
-];
 export const TCP_CODE = [
   { hdr: true, t: "TRANSITIVE-CLOSURE'(G, n)" },
   { n: "1", ln: 1, t: "initialize T", m: "T som i TRANSITIVE-CLOSURE(G, n), med én matrise." },

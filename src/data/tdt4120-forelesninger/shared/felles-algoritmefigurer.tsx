@@ -137,11 +137,6 @@ export function SimTree({ tree, title }) {
 
 // ---------- Nøstede løkker: hver celle er én kjøring av m = m + 1 ----------
 export const NL_N = 3;
-export const NL_CODE = [
-  { n: "1", ln: 1, t: "for i = 1 to n", m: "Ytre løkke: i får verdiene 1, 2, …, n." },
-  { n: "2", ln: 2, t: "  for j = 1 to n", m: "Indre løkke: for hver verdi av i kjører j fra 1 til n." },
-  { n: "3", ln: 3, t: "    m = m + 1", m: "Dette skjer én gang for hver celle (i, j). Det er n · n = n² kjøringer." }
-];
 export function nestedRun(n) {
   const out = [];
   const cells = {};
@@ -200,7 +195,7 @@ export function NestedGrid({ g }) {
 }
 export function SimNested() {
   return (
-    <AlgoPlayer title={`Nøstede løkker: n = ${NL_N}, m telles i hver rute`} steps={NL_STEPS} codeLines={NL_CODE} legend={[[CL.cur, "Kjøres nå"], [CL.ok, "Allerede talt"], [CL.idle, "Ikke ennå"]]}
+    <AlgoPlayer title={`Nøstede løkker: n = ${NL_N}, m telles i hver rute`} steps={NL_STEPS} legend={[[CL.cur, "Kjøres nå"], [CL.ok, "Allerede talt"], [CL.idle, "Ikke ennå"]]}
       intro={"En løkke inni en annen løkke kjøres én gang for hver runde i den ytre. Hver rute i rutenettet under er én kjøring av linjen m = m + 1. Rutenettet har n = 3 rader og 3 kolonner, og m starter på 0."}
       why={"Å telle operasjoner i nøstede løkker er grunnen til at vi får produkter som n · n, og dermed Θ(n²). Det er en av de vanligste kjøretidsanalysene i eksamen."}
       varNotes={[["i", "radnummeret i den ytre løkken"], ["j", "kolonnenummeret i den indre løkken"], ["m", "antall ruter talt så langt"]]}

@@ -82,7 +82,7 @@ export const LECTURE12 = {
         return (
           <div>
             <div className="rule"><b>Edmonds-Karp:</b> {rt("Ford-Fulkerson der stien finnes med [[sky:BFS]]. BFS gir stien med færrest kanter, så den er alltid den korteste i antall kanter.")}</div>
-            <div className="rule"><b>Pseudokoden:</b> {rt("lysarkene viser Ford-Fulkerson, og nevner Edmonds-Karp som Ford-Fulkerson med BFS. Linje 3 er den eneste endringen: stien er en korteste sti i restnettet. Det er den versjonen som vises under.")}</div>
+            <div className="rule"><b>Hva er forskjellen fra Ford-Fulkerson?</b> {rt("Bare hvordan stien velges. Ford-Fulkerson kan velge en hvilken som helst forøkende sti. Edmonds-Karp velger den med færrest kanter, og lysarkene har ingen egen pseudokode for den. Simuleringen under viser stiene steg for steg.")}</div>
             <SimEKA />
             <table className="tab">
               <thead><tr><th>Samme nettverk</th><th>Ford-Fulkerson (uheldige stier)</th><th>Edmonds-Karp (BFS)</th></tr></thead>

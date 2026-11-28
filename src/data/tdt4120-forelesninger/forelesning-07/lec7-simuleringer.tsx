@@ -8,14 +8,6 @@ import { AlgoPlayer } from "../shared/felles-simuleringer-clrs";
 // ---------- Fraksjonell ryggsekk (grådig) mot 0-1 (samme data som eksamen 2026 aug., oppgave 9) ----------
 export const FK_V = [32, 30, 45], FK_W = [8, 12, 15], FK_CAP = 20;
 export const FK_ORD = [0, 2, 1]; // synkende kilopris: 4,0 · 3,0 · 2,5
-export const FK_CODE = [
-  { hdr: true, t: "FRACTIONAL-KNAPSACK(v, w, W)  (egen formulering)" },
-  { n: "1", ln: 1, t: "sorter gjenstandene etter v[i] / w[i], synkende", m: "Kilopris først: den beste verdien per kilo." },
-  { n: "2", ln: 2, t: "rest = W", m: "Hele sekken er ledig." },
-  { n: "3", ln: 3, t: "for hver gjenstand i i den sorterte rekkefølgen", m: "Gå fra høyest til lavest kilopris." },
-  { n: "4", ln: 4, t: "  ta med min(w[i], rest) av gjenstand i", m: "Ta hele gjenstanden hvis den får plass, ellers så mye som passer." },
-  { n: "5", ln: 5, t: "  rest = rest − min(w[i], rest)", m: "Oppdater ledig plass." }
-];
 export function fkRun() {
   const out = [], taken = [];
   let rest = FK_CAP, total = 0, cur = null;
@@ -74,7 +66,7 @@ export function FkView({ view }) {
 }
 export function SimFraksjonell() {
   return (
-    <AlgoPlayer fit title="Fraksjonell ryggsekk: grådig etter kilopris" steps={FK_STEPS} codeLines={FK_CODE}
+    <AlgoPlayer fit title="Fraksjonell ryggsekk: grådig etter kilopris" steps={FK_STEPS}
       legend={[[CL.cur, "Vurderes nå"], [CL.ok, "Tatt hele"], [CL.piv, "Tatt en brøkdel"]]}
       intro={"Fraksjonell ryggsekk: vi kan ta en brøkdel av en gjenstand. Derfor tar vi først gjenstandene med best verdi per kilo, v/w. Sekken fylles til den er full, og den siste gjenstanden tas med en brøkdel om nødvendig."}
       varNotes={[["rest", "ledig plass i sekken, i kilo"], ["verdi", "samlet verdi av det vi har tatt med"], ["v/w", "kiloprisen til gjenstanden"]]}

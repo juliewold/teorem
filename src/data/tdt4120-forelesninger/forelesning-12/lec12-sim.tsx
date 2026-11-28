@@ -104,19 +104,6 @@ export const FA_EK_STEPS = faRun("ek");
 export const FL_NODES = { s: [40, 130], v1: [130, 50], v2: [130, 210], v3: [240, 50], v4: [240, 210], t: [320, 130] };
 export const FL_EDGES = [["s", "v1", 16], ["s", "v2", 13], ["v1", "v3", 12], ["v2", "v1", 4], ["v2", "v4", 14], ["v3", "v2", 9], ["v3", "t", 20], ["v4", "v3", 7], ["v4", "t", 4]];
 export const FL_NAMES = ["s", "v1", "v2", "v3", "v4", "t"];
-export const EK_CODE = [
-  { hdr: true, t: "EDMONDS-KARP(G, s, t)" },
-  { n: "1", ln: 1, t: "for each edge (u, v) ∈ G.E", m: "Start med null flyt." },
-  { n: "2", ln: 2, t: "  (u, v).f = 0", m: "Ingen flyt på noen kant ennå." },
-  { n: "3", ln: 3, t: "while there is a shortest augm. path p from s to t in G_f", m: "BFS gir stien med færrest kanter. Det er den eneste forskjellen fra Ford-Fulkerson." },
-  { n: "4", ln: 4, t: "  c_f(p) = min{c_f(u, v): (u, v) is in p}", m: "Flaskehalsen: den minste restkapasiteten på stien." },
-  { n: "5", ln: 5, t: "  for each edge (u, v) in p", m: "Gå gjennom kantene på stien." },
-  { n: "6", ln: 6, t: "    if (u, v) ∈ E", m: "Er kanten en framoverkant i flytnettet?" },
-  { n: "7", ln: 7, t: "      (u, v).f = (u, v).f + c_f(p)", m: "Framover øker vi flyten." },
-  { n: "8", ln: 8, t: "    else (v, u).f = (v, u).f − c_f(p)", m: "Bakover opphever vi flyt på den motsatte kanten." },
-  { n: "9", ln: 9, t: "return f", m: "Flyten er maksimal når det ikke finnes flere stier." }
-];
-EK_CODE.forEach(l => { if (l.m) l.m = cv(l.m); });
 export const FF_A_CODE = [
   { hdr: true, t: "FORD-FULKERSON(G, s, t)" },
   { n: "1", ln: 1, t: "for each edge (u, v) ∈ G.E", m: "Start med null flyt." },
@@ -263,7 +250,7 @@ export function SimFFBad() {
 
 export function SimEKA() {
   return (
-    <AlgoPlayer fit title="Edmonds-Karp: korteste forøkende sti først: 2 runder" steps={FA_EK_STEPS} codeLines={EK_CODE}
+    <AlgoPlayer fit title="Edmonds-Karp: korteste forøkende sti først: 2 runder" steps={FA_EK_STEPS}
       legend={[[CL.ok, "Forøkende sti i restnettet"], [CL.bad, "Flyt som opphever (bakover)"]]}
       intro={"BFS finner stien med færrest kanter. Her er det to kanter per sti, og den første runden sender 2 enheter."}
       start={<div className="small">Samme nettverk som i forrige simulering. Vi starter med null flyt.</div>}
@@ -274,7 +261,7 @@ export function SimEKA() {
 
 export function SimEdmondsKarp() {
   return (
-    <AlgoPlayer fit title="Edmonds-Karp på et større nett: maks-flyt 23" steps={EK_STEPS} codeLines={EK_CODE}
+    <AlgoPlayer fit title="Edmonds-Karp på et større nett: maks-flyt 23" steps={EK_STEPS}
       legend={[[CL.ok, "Forøkende sti i restnettet"], [CL2.val, "Noder som kan nås fra s (i minimalt snitt)"]]}
       intro={"Vi vil sende så mye som mulig fra kilden s til sluket t. Vi finner en sti med restkapasitet, sender så mye vi kan langs den, og gjentar til det ikke finnes flere stier."}
       start={<div className="small">Kantene viser flyt/kapasitet. Kilden er s, og sluket er t. Vi starter med null flyt.</div>}

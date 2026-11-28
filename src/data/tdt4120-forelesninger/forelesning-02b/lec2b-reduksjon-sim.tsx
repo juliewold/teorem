@@ -18,12 +18,6 @@ export function redEdges(M) {
 }
 export const RED_COMP = RED_G.map((row, u) => row.map((x, v) => (u === v ? 0 : 1 - x)));
 
-export const RED_CODE = [
-  { n: 1, t: "IS-TO-CLIQUE(G, k)", m: "Gjør om en instans av INDEPENDENT-SET til en instans av CLIQUE." },
-  { n: 2, t: "  G' = komplementet av G", m: "Kanter der G har kant, fjernes. Kanter der G mangler kant, legges til." },
-  { n: 3, t: "  return (G', k)", m: "Sender den nye instansen til CLIQUE-løseren. Samme k." }
-];
-
 export function redSteps() {
   const out = [];
   const snap = (o) => out.push(Object.assign({ showG: true, showC: false, S: [], clique: false, line: null, banner: null, vars: [["k", RED_K, "v-n"]], cond: "", what: "", why: "", counters: null }, o));
@@ -69,7 +63,7 @@ export function SimReduction() {
     <div>
       <div className="rule" style={{ margin: "6px 0", fontSize: 14 }}><b>Før du starter:</b> En uavhengig mengde er noder der ingen to er nabo. En klikk er noder der alle er nabo. Komplementgrafen G' har kant der G mangler kant, så en uavhengig mengde i G blir en klikk i G'.</div>
       <StartTable caption="Input: nabomatrisen til G. Rad i og kolonne j er 1 hvis det er en kant mellom node i og node j, og 0 hvis ikke. Mengden S = {0, 3} er uavhengig, fordi rad 0 og kolonne 3 er 0." colLabels={["0", "1", "2", "3", "4"]} rowLabels={["0", "1", "2", "3", "4"]} cells={RED_G} />
-      <DsPlayer steps={RED_STEPS} title="Reduksjon: INDEPENDENT-SET → CLIQUE via komplementgrafen" codeLines={RED_CODE}
+      <DsPlayer steps={RED_STEPS} title="Reduksjon: INDEPENDENT-SET → CLIQUE via komplementgrafen"
       render={st => (
         <div>
           <ReductionGraph st={st} />

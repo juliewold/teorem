@@ -666,55 +666,6 @@ export function SimInsertion() {
   );
 }
 
-// ---------- FIND-MAX (forelesning 1) ----------
-export const FM_A = [4, 9, 2, 7];
-export const FM_CODE = [
-  { hdr: true, t: "FIND-MAX(A)" },
-  { n: "1", ln: 1, t: "m = A[1]", m: "Anta at første tall er størst så langt." },
-  { n: "2", ln: 2, t: "for i = 2 to A.length", m: "Gå gjennom resten av tallene, ett om gangen." },
-  { n: "3", ln: 3, t: "  if A[i] > m", m: "Er det nye tallet større enn det største vi har sett?" },
-  { n: "4", ln: 4, t: "    m = A[i]", m: "Ja: husk det nye største tallet." },
-  { n: "5", ln: 5, t: "return m", m: "Når alle er sjekket, er m det største tallet." }
-];
-export function findMaxRun(A) {
-  const n = A.length, out = [];
-  const E = A.map((v, k) => ({ id: "e" + k, v, col: k, c: CL.idle, tag: null, tc: null, glow: null }));
-  let cmpN = 0, m = 0;
-  const loopBr = { a: spanX(2, n, n).a, b: spanX(2, n, n).b, y: 40, c: CL.out, t: `i = 2 til A.length (${n})` };
-  const snap = (o) => out.push(Object.assign({ items: E.map(e => ({ id: e.id, v: e.v, x: colX(e.col, n), y: 66, c: e.c, tag: e.tag, tc: e.tc, glow: e.glow })), brackets: [], arrows: [], aux: null, vars: [["m", A[m], "v-m"]], counters: [["Sammenligninger", cmpN]], line: null, banner: null, what: "", why: "", cond: "", lexp: null }, o));
-  const hl = () => E.forEach(e => { e.c = CL.idle; e.tag = null; e.tc = null; e.glow = null; });
-  hl(); E[m].c = CL.mval; E[m].tag = "m"; E[m].tc = CL.mval;
-  snap({ line: "1", banner: `m = A[1] = {{max:${A[0]}}}`, what: `Vi starter med det første tallet, {{max:${A[0]}}}, som største så langt.`, why: "Vi trenger et startpunkt for å kunne sammenligne resten." });
-  for (let i = 2; i <= n; i++) {
-    const e = E[i - 1];
-    hl(); E[m].c = CL.mval; E[m].tag = "m"; E[m].tc = CL.mval;
-    e.c = CL.cmp; e.tag = "i"; e.tc = CL.cmp; e.glow = CL.cmp;
-    snap({ line: "2", brackets: [loopBr], banner: `for i = 2 til A.length (${n}): i = {{i:${i}}}`, what: `Vi ser på A[{{i:${i}}}] = {{cmp:${e.v}}}.`, why: "Løkken går gjennom alle tallene etter det første.", vars: [["i", i, "v-i"], ["m", A[m], "v-m"]] });
-    cmpN++;
-    const bigger = e.v > A[m];
-    snap({ line: "3", brackets: [loopBr], banner: `A[{{i:${i}}}] = {{cmp:${e.v}}} > m = {{max:${A[m]}}}?`, cond: `{{cmp:${e.v}}} > {{max:${A[m]}}}? ${bigger ? "Ja" : "Nei"}`, nxt: bigger ? [{ n: "4", c: "ja", tag: "sant → gjøres nå" }] : [{ n: "4", c: "nei", tag: "usant → hoppes over" }, { n: "2", c: "nei", tag: i < n ? `i = ${i + 1}, neste tall` : "løkken er ferdig" }], then: bigger ? `m blir {{cmp:${e.v}}}. Det nye tallet er nå det største vi har sett.` : (i < n ? `m beholder {{max:${A[m]}}}. Vi hopper over linje 4, og i øker til ${i + 1}.` : `m beholder {{max:${A[m]}}}. Vi hopper over linje 4, og det er ingen flere tall.`), what: bigger ? `{{cmp:${e.v}}} er større enn {{max:${A[m]}}}, så det blir nytt største tall.` : `{{cmp:${e.v}}} er ikke større enn {{max:${A[m]}}}. m endres ikke.`, why: "Vi må sammenligne hvert tall med det største vi har sett så langt.", vars: [["i", i, "v-i"], ["m", A[m], "v-m"]] });
-    if (bigger) {
-      m = i - 1;
-      hl(); E[m].c = CL.mval; E[m].tag = "m"; E[m].tc = CL.mval; E[m].glow = CL.mval;
-      snap({ line: "4", brackets: [loopBr], banner: `m = A[{{i:${i}}}] = {{max:${e.v}}}`, what: `m flytter seg til {{max:${e.v}}}, som er det nye største tallet.`, why: "Så sammenligner vi resten med det nye m.", vars: [["i", i, "v-i"], ["m", A[m], "v-m"]] });
-    }
-  }
-  hl(); E[m].c = CL.mval; E[m].glow = CL.mval; E[m].tag = "max";
-  snap({ line: "5", banner: `return m = {{max:${A[m]}}}`, what: `Hele tabellen er gjennomgått. Det største tallet er {{max:${A[m]}}}.`, why: "Vi har sett hvert tall nøyaktig én gang, så dette er riktig.", vars: [["m", A[m], "v-m"]] });
-  return out;
-}
-export const FM_STEPS = findMaxRun(FM_A);
-export function SimFindMax() {
-  return (
-    <AlgoPlayer title="FIND-MAX: finn det største tallet" steps={FM_STEPS} codeLines={FM_CODE} legend={[[CL.mval, "m: største så langt"], [CL.cmp, "Sammenlignes nå"]]}
-      intro={"En tabell A med n tall har plassene 1, 2, …, n. A[i] er tallet på plass i. Vi går fra venstre mot høyre, og husker det største tallet vi har sett så langt i variabelen m."}
-      start={<StartArray values={FM_A} caption={`Tabellen A med ${FM_A.length} tall. Ingen er sjekket ennå, og m er ikke satt.`} />}
-      why={"FIND-MAX er det enkleste eksemplet på en løkke der en variabel (m) er sann etter hvert steg. Det samme mønsteret kommer igjen i mange algoritmer."}
-      varNotes={[["m", "det største tallet vi har sett så langt"], ["i", "plassen (indeksen) vi ser på nå"], ["A[i]", "tallet som står på plass i"], ["A.length", `antall tall i tabellen. Her er A.length = ${FM_A.length}`]]}
-      render={st => <AlgoBoard h={176} items={st.items} brackets={st.brackets} />} />
-  );
-}
-
 // ---------- Forelesning 2a: stakk, kø, lenket liste, hashtabell og tabelldobling ----------
 // Fargene i disse simuleringene (samme bokser i figuren, i banneren og i forklaringene):
 //   verdi som ligger i strukturen = slate, nyskrevet = turkis, fjernet = rød,
