@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
-import { SimFloyd, SimFwNeg, SimFwPath, SimFwPi, SimTransClosure } from "./lec11-sim";
+import { SimFloyd, SimFwPath, SimFwPi, SimTransClosure } from "./lec11-sim";
 
 // ---------- Forelesning 11: Korteste vei fra alle til alle ----------
 // Pensum: kap. 23.1–23.2 (All-pairs shortest paths: innledning og 23.2). Læringsmål K1–K3 og Z1–Z10.
@@ -136,8 +136,7 @@ export const LECTURE11 = {
             <p className="small muted">{rt("Tabellen er fra lysark 61–62 og er med for sammenligning. Dijkstra-linjene forutsetter ikke-negative kanter, og Floyd-Warshall tåler negative kanter.")}</p>
             <h3>Negative kanter og negative sykler</h3>
             <div className="rule"><b>Negative kanter:</b> {rt("Floyd-Warshall tåler negative kanter, så lenge det ikke finnes negative sykler. Det er også pensumets forutsetning.")}</div>
-            <SimFwNeg />
-            <div className="warn"><b>Negativ sykel:</b> {rt("hvis det finnes en negativ sykel, er ikke avstandene meningsfulle. Sjekken $d_{ii} < 0$ viser at en sykel er negativ. Det er en utvidelse, ikke en del av pensumteksten.")}</div>
+            <div className="warn"><b>Negativ sykel:</b> {rt("hvis det finnes en negativ sykel, er ikke avstandene meningsfulle. Pensum forutsetter at det ikke finnes negative sykler.")}</div>
             <div className="rule"><b>Johnsons algoritme</b> er ikke pensum for denne forelesningen, og er derfor utelatt.</div>
             <ExamSection ids={["e23d-12"]} />
           </div>

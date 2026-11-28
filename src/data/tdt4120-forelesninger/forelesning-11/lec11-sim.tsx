@@ -212,30 +212,6 @@ export function SimFwPath() {
   );
 }
 
-// ---- Negative sykler: 1 → 2 → 1 har vekt 1 + (−3) = −2 ----
-export const FWN_STEPS = (() => {
-  const steps = fwPrimeSteps(3, FW_EDGES3);
-  const last = steps[steps.length - 1];
-  const out = steps.slice();
-  const neg = last.D[1][1] < 0;
-  out.push({ line: null, banner: neg ? `d_11 = ${last.D[1][1]} < 0: negativ sykel` : "Ingen negativ sykel", what: neg ? "Veien 1 → 2 → 1 har vekt 1 + (−3) = −2. Den er negativ, og avstandene i matrisen er ikke meningsfulle lenger." : "", why: "Pensum forutsetter at det ikke finnes negative sykler. Sjekken d_ii < 0 er en utvidelse utenfor pensumteksten.", D: last.D, Pi: last.Pi, hi: null, changed: null, k: null, state: {}, tags: {}, tree: [] });
-  return out;
-})();
-export function SimFwNeg() {
-  return (
-    <AlgoPlayer fit title="Negativ sykel: d_11 blir negativ" steps={FWN_STEPS} codeLines={FWP_CODE}
-      legend={[[CL.cur, "(i, j)"], [CL.blu, "(i, k)"], [CL.piv, "(k, j)"], [CL.ok, "endret"]]}
-      intro={"Kantene 1 → 2 har vekt 1, og kanten 2 → 1 har vekt −3. Sykelen 1 → 2 → 1 har negativ vekt, så korteste vei er ikke veldefinert."}
-      varNotes={[["d_11", "avstanden fra 1 til 1 skal være 0, men blir negativ"]]}
-      render={st => (
-        <div>
-          <MatView M={st.D} n={3} title="D" hi={st.hi} changed={st.changed} />
-          <GraphBoard nodes={FW_NODES3} edges={FW_EDGES3} directed h={200} />
-        </div>
-      )} />
-  );
-}
-
 // ---- TRANSITIVE-CLOSURE(G, n) og den reduserte TRANSITIVE-CLOSURE' ----
 export const TC_CODE = [
   { hdr: true, t: "TRANSITIVE-CLOSURE(G, n)" },
