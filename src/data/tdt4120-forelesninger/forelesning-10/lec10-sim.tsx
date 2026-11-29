@@ -1,459 +1,627 @@
-// Migrert fra TDT4120-artifacten (39-lec10-sim.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
-import { CL } from "../shared/felles-algoritmefigurer";
-import { AlgoPlayer, CL2 } from "../shared/felles-simuleringer-clrs";
-import { GraphBoard, cv } from "../forelesning-08/lec8-tegning";
-import { rt } from "../shared/felles-komponenter";
+// @ts-nocheck
+// Forelesning 10: korteste vei fra én node (RELAX, Bellman-Ford, DAG-Shortest-Paths, Dijkstra, PRINT-PATH, negativ sykel).
+// Layout og nodetilstander følger lec8-slide-sim (godkjent): figur til venstre, navigasjon øverst til høyre,
+// hele pseudokoden, variabelpanel og gul forklaringsboks. Den delte AlgoPlayer brukes ikke her.
+//
+// Nodetilstand er algoritmens egen tilstand, ikke BFS- eller DFS-tilstanden:
+//   hvit = d = ∞ (ikke nådd ennå)
+//   grå  = har fått et estimat d, men er ikke ferdig
+//   svart = ferdig, verdien er δ (Dijkstra: nodene i S. DAG-SP: nodene som er behandlet). Bellman-Ford har ingen svarte noder.
+// Ytre ring: sky for u (noden som behandles), indigo for v (noden som sjekkes).
+// Kanter: gul = kanten som sjekkes nå, lilla = forgjengerkant (π), grå = øvrige kanter. Negativ vekt er rød.
+// d er amber, π er lilla, og u, v, Q og s har samme farger som i variabelpanelet og pseudokoden.
 
-// ---------- Korteste vei fra én node: forelesning 10 (Dijkstra, Bellman-Ford, DAG, RELAX, sti og negative sykler) ----------
-// d[v] er avstandsestimatet til v, og π[v] er forelderen. d = ∞ betyr at vi ikke har nådd v ennå.
-// Variabelfarger hentes automatisk i cv(): u blå, v rosa, s turkis, d gul, π himmelblå.
+import * as React from "react";
+import { CodePanel } from "../shared/felles-simuleringer-clrs";
+import { Vars, rt } from "../shared/felles-komponenter";
+import { Chips, DataTable } from "../forelesning-08/lec8-slide-sim";
 
-export const SP_LEG = [["var(--surface)", "Hvit: ikke nådd (d = ∞)"], [CL.cur, "Gul: i Q, har fått et estimat"], [CL2.val, "Svart: ferdig, i S"], [CL.ok, "Grønn kant: i treet (π)"]];
+export const SPC = { u: "#0284c7", v: "#4f46e5", d: "#d97706", pi: "#7c3aed", cur: "#f59e0b", plain: "#94a3b8", neg: "#dc2626", Q: "#ea580c" };
+const SPST = {
+  w: { fill: "#ffffff", stroke: "#475569", text: "#0f172a" },
+  g: { fill: "#9ca3af", stroke: "#374151", text: "#0f172a" },
+  b: { fill: "#111827", stroke: "#111827", text: "#ffffff" }
+};
+const SP_R = 22;
+const PAL = { u: "c-u8", v: "c-v8", Q: "c-q8", d: "c-d8", "π": "c-pi8", s: "c-s8" };
 
-// Felles hjelpere for alle simuleringene i denne forelesningen.
-// cv() gjør enkeltbokstaven s om til turkis. Ordet "så" skal ikke få farge, så vi skjermer det.
-// Mellomrom rundt fargemarkører må være hardt (nbsp), fordi .banner er flex og ellers forsvinner de.
-export function spCv(t) {
-  if (typeof t !== "string") return t;
-  return cv(t.replace(/\bså\b/g, "SAATMP")).replace(/SAATMP/g, "så").replace(/ (?=\[\[)/g, "\u00A0").replace(/\]\] /g, "]]\u00A0");
+const LEG_STATE = [
+  { color: "#ffffff", border: "#475569", shape: "dot", text: "hvit: d = ∞" },
+  { color: "#9ca3af", border: "#374151", shape: "dot", text: "grå: har estimat d" },
+  { color: "#111827", border: "#111827", shape: "dot", text: "svart: ferdig, δ" }
+];
+const LEG_RING = [
+  { color: "#ffffff", border: SPC.u, shape: "dot", text: "sky ring: u" },
+  { color: "#ffffff", border: SPC.v, shape: "dot", text: "indigo ring: v" }
+];
+const LEG_EDGE = [
+  { color: SPC.cur, shape: "line", text: "gul kant: sjekkes nå" },
+  { color: SPC.pi, shape: "line", text: "lilla kant: forgjenger (π)" }
+];
+
+// ---------- Hjelpere ----------
+export const spDt = v => (v === Infinity ? "∞" : String(v));
+const wS = w => (w < 0 ? "(−" + (-w) + ")" : String(w));
+const dvOf = v => (v === Infinity ? "∞" : String(v));
+
+// Bygger figurens data for ett steg: noder med tilstand, ringer og estimater, og kanter med rolle.
+function scene(names, pos, edges, d, pi, o) {
+  return {
+    nodes: names.map(n => ({
+      id: n, x: pos[n].x, y: pos[n].y, state: o.state(n), ringU: o.U === n, ringV: o.V === n,
+      sub: o.sub ? o.sub(n) : "d=" + dvOf(d[n]), pi: pi[n] || null, tag: o.tag ? o.tag(n) : null
+    })),
+    edges: edges.map(([a, b, w]) => ({ u: a, v: b, w, kind: o.E === a + "-" + b ? "cur" : pi[b] === a ? "tree" : "plain" })),
+    tab: { d: names.map(n => dvOf(d[n])), pi: names.map(n => pi[n] || "–"), st: names.map(n => (o.statusOf ? o.statusOf(n) : "–")) }
+  };
 }
-export function spSnap(out, o) {
-  const s = Object.assign({ state: {}, tags: {}, tree: [], rej: [], cur: null, curEdge: null, vars: [], cond: "", then: null, line: null, banner: null, what: "", why: "", pq: null, tab: null, hist: null }, o);
-  s.banner = spCv(s.banner); s.what = spCv(s.what); s.why = spCv(s.why); s.cond = spCv(s.cond);
-  if (s.then) s.then = spCv(s.then);
-  s.items = [{ id: "_", x: 0, y: 0, v: JSON.stringify([s.state, s.tags, s.tree, s.curEdge, s.cur]), op: 1 }];
-  out.push(s);
-}
-export function spDt(v) { return v === Infinity ? "∞" : String(v); }
-export function spW(a, b, edges) { const e = edges.find(x => x[0] === a && x[1] === b); return e ? e[2] : null; }
 
-// Kantene i den rekkefølgen algoritmen sjekker dem. Den gjeldende kanten er uthevet.
-export function SpEdgeChips({ edges, cur }) {
+// ---------- Figur ----------
+// Samme tegnemåte som Graph i lec8-slide-sim: sirkler med fyll for tilstand, ytre ringer for u og v, og piler som stopper ved kanten.
+export function SpGraph({ nodes, edges, W = 380, H = 250 }) {
+  const P = {};
+  nodes.forEach(n => { P[n.id] = n; });
+  const has = new Set(edges.map(e => e.u + ">" + e.v));
+  const colOf = k => (k === "cur" ? SPC.cur : k === "tree" ? SPC.pi : SPC.plain);
+  const ends = (a, b, off) => {
+    const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+    const ux = dx / L, uy = dy / L, nx = -uy * off, ny = ux * off;
+    return { x1: a.x + ux * (SP_R + 2) + nx, y1: a.y + uy * (SP_R + 2) + ny, x2: b.x - ux * (SP_R + 3) + nx, y2: b.y - uy * (SP_R + 3) + ny, mx: (a.x + b.x) / 2 + nx, my: (a.y + b.y) / 2 + ny, ux, uy };
+  };
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 5, margin: "6px 0", fontSize: 13, alignItems: "center" }}>
-      <b style={{ marginRight: 2 }}>Kantrekkefølge:</b>
-      {edges.map((e, k) => {
-        const on = cur === e[0] + "-" + e[1];
+    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: W, height: "auto", display: "block", margin: "0 auto", overflow: "visible" }} role="img" aria-label="Graf">
+      <defs>
+        {["tree", "cur", "plain"].map(k => (
+          <marker key={k} id={"sp10-" + k} markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
+            <path d="M0,0 L11,5.5 L0,11 z" fill={colOf(k)} />
+          </marker>
+        ))}
+      </defs>
+      {edges.map((e, i) => {
+        const a = P[e.u], b = P[e.v];
+        if (!a || !b) return null;
+        const k = e.kind || "plain";
+        const c = colOf(k);
+        const off = has.has(e.v + ">" + e.u) ? 7 : 0;
+        const s = ends(a, b, off);
+        const lw = k === "plain" ? 2 : 3.5;
+        const wNeg = e.w < 0;
+        // Vekten settes utenfor linjen, på den siden som gir mest plass.
+        const lx = s.mx + (-s.uy) * 12 * (off ? 1.4 : 1), ly = s.my + s.ux * 12 * (off ? 1.4 : 1);
         return (
-          <span key={k} style={{ padding: "1px 7px", borderRadius: 8, border: "2px solid " + (on ? "var(--amber)" : "var(--line)"), background: on ? "var(--amber-soft)" : "var(--surface)", fontWeight: on ? 800 : 500 }}>
-            {k + 1}. {e[0]}→{e[1]} ({e[2]})
-          </span>
+          <g key={i}>
+            <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={c} strokeWidth={lw} markerEnd={"url(#sp10-" + k + ")"} strokeLinecap="round" />
+            {e.w !== undefined && (
+              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="800" fill={wNeg ? SPC.neg : "#0f172a"} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{wS(e.w)}</text>
+            )}
+          </g>
         );
       })}
+      {nodes.map(n => {
+        const st = SPST[n.state || "w"];
+        return (
+          <g key={n.id}>
+            {n.ringV && <circle cx={n.x} cy={n.y} r={SP_R + 11} fill="none" stroke={SPC.v} strokeWidth="2.5" strokeDasharray="4 3" />}
+            {n.ringU && <circle cx={n.x} cy={n.y} r={SP_R + 6} fill="none" stroke={SPC.u} strokeWidth="3" strokeDasharray="5 3" />}
+            <circle cx={n.x} cy={n.y} r={SP_R} fill={st.fill} stroke={st.stroke} strokeWidth="2" />
+            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="800" style={{ fill: st.text }}>{n.id}</text>
+            {n.tag && <text x={n.x - SP_R - 6} y={n.y - 7} textAnchor="end" fontSize="13" fontWeight="800" fill={SPC.Q} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.tag}</text>}
+            {n.sub && (
+              <text x={n.x} y={n.y - SP_R - 8} textAnchor="middle" fontSize="13" fontWeight="800" fill={SPC.d} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.sub}</text>
+            )}
+            {n.pi && (
+              <text x={n.x} y={n.y + SP_R + 15} textAnchor="middle" fontSize="13" fontWeight="800" fill={SPC.pi} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{"π=" + n.pi}</text>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// ---------- Felles spiller (samme layout som lec8-slide-sim) ----------
+export function SpSim({ title, steps, codeLines, figure, legend, varNotes }) {
+  const [i, setI] = React.useState(0);
+  const n = steps.length;
+  const cur = Math.min(i, n - 1);
+  const st = steps[cur];
+  const active = st.line == null ? [] : Array.isArray(st.line) ? st.line : [st.line];
+  const go = k => setI(Math.max(0, Math.min(n - 1, k)));
+  const btn = { padding: "6px 10px", borderRadius: 10, border: "1px solid var(--line)", background: "var(--surface)", fontWeight: 700, cursor: "pointer", fontSize: 14 };
+  return (
+    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
+        <b style={{ fontSize: 16 }}>{title}</b>
+        <span className="small muted">Steg {cur + 1}/{n}</span>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 12, alignItems: "start", marginTop: 6 }}>
+        <div style={{ minWidth: 0 }}>
+          <div className="small" style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 4 }}>
+            {legend.map((l, k) => (
+              <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                <i style={{ display: "inline-block", width: 12, height: l.shape === "line" ? 4 : 12, borderRadius: l.shape === "dot" ? "50%" : 2, background: l.color, border: l.border ? "2px solid " + l.border : "none" }} />{l.text}
+              </span>
+            ))}
+          </div>
+          {figure(st)}
+          <div style={{ marginTop: 6, padding: "9px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 124, fontSize: 15, lineHeight: 1.45 }}>
+            <div style={{ fontWeight: 800, fontSize: 16 }}>{rt(st.banner)}</div>
+            {st.cond && <div style={{ marginTop: 3, fontWeight: 700 }}>{rt(st.cond)}</div>}
+            {st.then && <div style={{ marginTop: 3 }}>{rt(st.then)}</div>}
+            {st.what && <div style={{ marginTop: 3 }}>{rt(st.what)}</div>}
+            {st.why && <div style={{ marginTop: 3, color: "#78350f" }}>{rt(st.why)}</div>}
+          </div>
+        </div>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
+            <button style={btn} onClick={() => go(0)} disabled={cur === 0}>⏮ Start på nytt</button>
+            <button style={btn} onClick={() => go(cur - 1)} disabled={cur === 0}>◀ Forrige</button>
+            <button style={btn} onClick={() => go(cur + 1)} disabled={cur >= n - 1}>Neste ▶</button>
+            <button style={btn} onClick={() => go(n - 1)} disabled={cur >= n - 1}>⏭ Siste</button>
+          </div>
+          {codeLines ? <CodePanel lines={codeLines} active={active} next={[]} maxH="none" dense pal={PAL} /> : null}
+          <div style={{ marginTop: 6 }}>
+            <Vars items={st.vars || []} plain />
+            {varNotes && (
+              <div className="small muted" style={{ marginTop: 4, display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 10 }}>
+                {varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SpFigure({ st, names, showQ, showHist, histLabel }) {
+  return (
+    <div>
+      <SpGraph nodes={st.nodes} edges={st.edges} />
+      {showQ && <Chips title="Q (prioritetskø, minst d først)" items={st.Q} color={SPC.Q} empty="tom" />}
+      {st.tab && (
+        <DataTable ids={names} rows={[
+          { label: "d / δ", colour: SPC.d, get: v => st.tab.d[names.indexOf(v)] },
+          { label: "π", colour: SPC.pi, get: v => st.tab.pi[names.indexOf(v)] },
+          { label: "Status", colour: "#0f172a", get: v => st.tab.st[names.indexOf(v)] }
+        ]} />
+      )}
+      {showHist && st.hist && (
+        <table className="tab" style={{ fontSize: 13, marginTop: 4 }}>
+          <thead><tr><th>{histLabel}</th>{names.map(n => <th key={n} style={{ textAlign: "center" }}><span style={{ color: SPC.d }}>d[{n}]</span></th>)}</tr></thead>
+          <tbody>
+            {st.hist.map((r, k) => (
+              <tr key={k} style={{ background: k === st.hist.length - 1 ? "#fef3c7" : undefined }}>
+                <td><b>{r[0]}</b></td>
+                {r[1].map((x, j) => <td key={j} style={{ textAlign: "center", color: SPC.d, fontWeight: 800 }}>{x}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
     </div>
   );
 }
 
-// Prioritetskøen Q: minst d først. Den neste noden som tas ut, er den første.
-export function SpPQ({ items }) {
-  return (
-    <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", margin: "6px 0", fontSize: 14 }}>
-      <b>{rt("[[orange:Q]] (prioritetskø, minst d først):")}</b>
-      {items.length === 0 ? <span className="small muted">tom</span> : items.map((it, k) => (
-        <span key={it.n} style={{ padding: "2px 10px", borderRadius: 999, border: "2px solid " + (k === 0 ? "var(--amber)" : "var(--line)"), background: k === 0 ? "var(--amber-soft)" : "var(--surface)", fontWeight: 700 }}>
-          {it.n}: <span className="c-amber">{it.d}</span>
-        </span>
-      ))}
-    </div>
-  );
-}
-
-// Tabell med nåværende d, π og status for alle noder.
-export function SpTab({ names, tab }) {
-  return (
-    <table className="tab" style={{ fontSize: 14, marginTop: 4 }}>
-      <thead><tr><th>Node</th>{names.map(n => <th key={n} style={{ textAlign: "center" }}>{n}</th>)}</tr></thead>
-      <tbody>
-        <tr><td><b>{rt("[[amber:d]]")}</b></td>{tab.d.map((x, k) => <td key={k} style={{ textAlign: "center" }}><span className="c-amber">{x}</span></td>)}</tr>
-        <tr><td><b>{rt("[[sky:π]]")}</b></td>{tab.pi.map((x, k) => <td key={k} style={{ textAlign: "center" }}><span className="c-sky">{x}</span></td>)}</tr>
-        <tr><td><b>Status</b></td>{tab.st.map((x, k) => <td key={k} style={{ textAlign: "center" }}>{x}</td>)}</tr>
-      </tbody>
-    </table>
-  );
-}
-
-// Historikk: d-verdiene etter hver runde eller hver node. Den siste raden er den nyeste.
-export function SpHist({ names, hist, label }) {
-  return (
-    <table className="tab" style={{ fontSize: 14, marginTop: 4 }}>
-      <thead><tr><th>{label}</th>{names.map(n => <th key={n} style={{ textAlign: "center" }}>{rt("[[amber:d]][" + n + "]")}</th>)}</tr></thead>
-      <tbody>
-        {hist.map((r, k) => (
-          <tr key={k} style={{ background: k === hist.length - 1 ? "var(--amber-soft)" : undefined }}>
-            <td><b>{r[0]}</b></td>
-            {r[1].map((x, j) => <td key={j} style={{ textAlign: "center" }}><span className="c-amber">{x}</span></td>)}
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-// ---- Negativ sykel: summen rundt sykelen er −2, så vekten synker for hver runde ----
-export const NEG_NODES = { s: [60, 130], a: [180, 60], b: [300, 130] };
-export const NEG_EDGES = [["s", "a", 4], ["a", "b", 1], ["b", "a", -3]];
-
-export function negRun() {
-  const out = [];
-  const base = o => spSnap(out, Object.assign({ state: {}, tags: {}, tree: [] }, o));
-  base({ banner: "Vi vil finne korteste vei fra s til b", what: "Vekten på en vei er summen av kantvektene. Her har kanten b → a vekt −3.", why: "En negativ kant kan gjøre en lang vei billigere enn en kort." });
-  base({ curEdge: "s-a", tree: ["s-a"], cur: "a", banner: "s → a: 0 + 4 = 4", what: "Vi er i a med vekt 4.", why: "Første kant på veien." , vars: [["vekt", "4", "v-m"]] });
-  base({ curEdge: "a-b", tree: ["s-a", "a-b"], cur: "b", banner: "a → b: 4 + 1 = 5", what: "Vi er i b med vekt 5. Dette er en vei fra s til b.", why: "Er det den korteste?", vars: [["vekt", "5", "v-m"]] });
-  base({ curEdge: "b-a", tree: ["s-a", "a-b"], cur: "a", banner: "b → a: 5 + (−3) = 2", what: "Vi er tilbake i a, med vekt 2 (4 + 1 − 3). Sykelen a → b → a har vekt 1 + (−3) = −2, så hver runde gjør veien kortere.", why: "Sykelen har negativ vekt, så den gjør veien kortere.", vars: [["vekt", "2", "v-m"]] });
-  base({ curEdge: "a-b", tree: ["s-a", "a-b"], cur: "b", banner: "a → b: 2 + 1 = 3", what: "Vi er i b med vekt 3. Forrige gang var det 5.", why: "Vi kan fortsette å gå rundt sykelen.", vars: [["vekt", "3", "v-m"]] });
-  base({ curEdge: "b-a", tree: ["s-a", "a-b"], cur: "a", banner: "b → a: 3 + (−3) = 0", what: "Vekten har gått ned igjen, til 0.", why: "Hver runde rundt sykelen gir −2.", vars: [["vekt", "0", "v-m"]] });
-  base({ banner: "Hver runde gir −2, så vekten går mot −∞", what: "Det finnes ingen korteste vei til b, fordi vi kan gjøre veien kortere uten slutt.", why: "Korteste vei er bare veldefinert når det ikke finnes negative sykler på veien.", cond: "Finnes det en korteste vei til b? Nei", then: "δ(s, b) = −∞. Negativ sykel på en vei fra s til b.", vars: [["vekt", "→ −∞", "v-m"]] });
-  return out;
-}
-export const NEG_STEPS = negRun();
-
-export function SimNegSykel() {
-  return (
-    <AlgoPlayer fit title="Negativ sykel: korteste vei finnes ikke" steps={NEG_STEPS} legend={SP_LEG}
-      intro={"Negative kanter er lov. Men hvis en sykel har negativ vekt, kan vi gå rundt den uten slutt, og da finnes ingen korteste vei."}
-      start={<div className="small">Grafen har tre noder. Sykelen a → b → a har vekt 1 + (−3) = −2.</div>}
-      varNotes={[["vekt", "summen av kantene vi har gått så langt"]]}
-      render={st => <GraphBoard nodes={NEG_NODES} edges={NEG_EDGES} directed state={st.state} tags={st.tags} tree={st.tree} cur={st.cur} curEdge={st.curEdge} h={230} />} />
-  );
-}
-
-// ---- RELAX: én kant om gangen, med full utregning. Tallene viser hvor de kommer fra. ----
-export const RLX_NODES = { s: [50, 130], u: [180, 50], v: [300, 130] };
+// ---------- RELAX ----------
+export const RLX_POS = { s: { x: 50, y: 130 }, u: { x: 180, y: 50 }, v: { x: 300, y: 130 } };
+export const RLX_NAMES = ["s", "u", "v"];
 export const RLX_EDGES = [["s", "u", 5], ["u", "v", 2], ["s", "v", 10]];
 export const RELAX_CODE = [
   { hdr: true, t: "RELAX(u, v, w)" },
-  { n: "1", ln: 1, t: "if v.d > u.d + w(u, v)", m: "Er det kortere å komme til v via u?" },
-  { n: "2", ln: 2, t: "  v.d = u.d + w(u, v)", m: "Ja: ny, kortere avstand til v." },
-  { n: "3", ln: 3, t: "  v.π = u", m: "Ja: u er nå forelderen til v." }
+  { n: "1", ln: 1, t: "if v.d > u.d + w(u, v)" },
+  { n: "2", ln: 2, t: "  v.d = u.d + w(u, v)" },
+  { n: "3", ln: 3, t: "  v.π = u" }
 ];
-RELAX_CODE.forEach(l => { if (l.m) l.m = cv(l.m); });
 
-export function relaxRun() {
+export function relaxSteps() {
   const out = [];
-  const T = (s0, u0, v0) => ({ s: "d=" + s0, u: "d=" + u0, v: "d=" + v0 });
-  const base = o => spSnap(out, Object.assign({ state: {}, tree: [] }, o));
-  base({ tags: T(0, "∞", "∞"), banner: "Start: s.d = 0, og alle andre har d = ∞", what: "d er vårt beste estimat. ∞ betyr at vi ikke har funnet noen vei ennå.", why: "Vi vet bare at avstanden fra s til s er 0." });
-  base({ line: "1", curEdge: "s-u", cur: "u", tags: T(0, "∞", "∞"), banner: "RELAX(s, u, 5): er 0 + 5 mindre enn u.d?", cond: "u.d > s.d + 5? Ja", then: "0 + 5 = 5, og 5 < ∞." });
-  base({ line: ["2", "3"], curEdge: "s-u", cur: "u", tags: T(0, 5, "∞"), tree: ["s-u"], banner: "u.d = 5, og u.π = s", what: "u har nå et bedre estimat, og s er forelderen." });
-  base({ line: "1", curEdge: "s-v", cur: "v", tags: T(0, 5, "∞"), tree: ["s-u"], banner: "RELAX(s, v, 10): er 0 + 10 mindre enn v.d?", cond: "v.d > s.d + 10? Ja", then: "0 + 10 = 10, og 10 < ∞." });
-  base({ line: ["2", "3"], curEdge: "s-v", cur: "v", tags: T(0, 5, 10), tree: ["s-u", "s-v"], banner: "v.d = 10, og v.π = s", what: "Nå har v et estimat, men det kan bli bedre." });
-  base({ line: "1", curEdge: "u-v", cur: "v", tags: T(0, 5, 10), tree: ["s-u", "s-v"], banner: "RELAX(u, v, 2): er u.d + 2 mindre enn v.d?", cond: "v.d > u.d + 2? Ja", then: "5 + 2 = 7, og 7 < 10. Derfor er u → v bedre." });
-  base({ line: ["2", "3"], curEdge: "u-v", cur: "v", tags: T(0, 5, 7), tree: ["s-u", "u-v"], banner: "v.d = 7, og v.π = u", what: "Den gamle forelderen s er byttet ut med u. Kanten s → v er ikke lenger i treet." });
-  base({ line: "1", curEdge: "s-v", cur: "v", tags: T(0, 5, 7), tree: ["s-u", "u-v"], banner: "RELAX(s, v, 10) igjen: er 0 + 10 mindre enn v.d?", cond: "v.d > s.d + 10? Nei", then: "0 + 10 = 10, og 10 er ikke mindre enn 7. Ingen endring." });
-  base({ tags: T(0, 5, 7), tree: ["s-u", "u-v"], banner: "Oppsummert: 0 → 5 → 7 er korteste vei fra s til v", what: "d-verdiene er 0, 5 og 7. π-pilene viser treet: s → u → v.", why: "Tre tall, alle med en forklaring: hvilken kant som ga det." });
+  const d = { s: 0, u: Infinity, v: Infinity }, pi = { s: null, u: null, v: null };
+  let U = null, V = null, E = null;
+  const push = (o) => out.push(Object.assign(scene(RLX_NAMES, RLX_POS, RLX_EDGES, d, pi, { state: n => (d[n] !== Infinity ? "g" : "w"), U, V, E }), { vars: [["u", U || "–", null, null, "c-u8"], ["v", V || "–", null, null, "c-v8"], ["d", "", null, null, "c-d8"]] }, o));
+  const dvS = n => dvOf(d[n]);
+  push({ line: null, banner: "Start: s.d = 0, og alle andre har d = ∞", what: "d er vårt beste estimat. ∞ betyr at vi ikke har funnet en vei ennå.", why: "Vi vet bare at avstanden fra s til s er 0." });
+  // Kant 1: s → u
+  U = "s"; V = "u"; E = "s-u";
+  push({ line: "1", banner: "RELAX(s, u): er u.d > s.d + w(s, u)?", cond: "∞ > 0 + 5 = 5? Ja", then: "Ja: 5 er mindre enn ∞, så vi oppdaterer u." });
+  d.u = 5; pi.u = "s";
+  push({ line: ["2", "3"], banner: "u.d = 5, og u.π = s", what: "Ny avstand til u er 0 + 5 = 5. Forgjengeren til u er s." });
+  // Kant 2: s → v
+  U = "s"; V = "v"; E = "s-v";
+  push({ line: "1", banner: "RELAX(s, v): er v.d > s.d + w(s, v)?", cond: "∞ > 0 + 10 = 10? Ja", then: "Ja: 10 er mindre enn ∞, så v får 10 med forgjenger s." });
+  d.v = 10; pi.v = "s";
+  push({ line: ["2", "3"], banner: "v.d = 10, og v.π = s", what: "Foreløpig er s → v den korteste veien vi kjenner til v." });
+  // Kant 3: u → v
+  U = "u"; V = "v"; E = "u-v";
+  push({ line: "1", banner: "RELAX(u, v): er v.d > u.d + w(u, v)?", cond: "10 > 5 + 2 = 7? Ja", then: "Ja: 7 er mindre enn 10, så v.d blir 7 og forgjengeren blir u." });
+  d.v = 7; pi.v = "u";
+  push({ line: ["2", "3"], banner: "v.d = 7, og v.π = u", what: "Den gamle forgjengeren s er byttet ut med u. Kanten s → v er ikke lenger i treet." });
+  // Kant 4: s → v igjen
+  U = "s"; V = "v"; E = "s-v";
+  push({ line: "1", banner: "RELAX(s, v) igjen: er v.d > s.d + w(s, v)?", cond: "7 > 0 + 10 = 10? Nei", then: "Nei: 10 er ikke mindre enn 7. Ingen endring." });
+  U = null; V = null; E = null;
+  push({ line: null, banner: "Oppsummert: d = 0, 5, 7 for s, u og v", what: "Veien s → u → v gir v.d = 7. π-pilene viser treet s → u → v.", why: "Kanten s → v med vekt 10 var riktig først, men ble erstattet av en kortere vei." });
   return out;
 }
-export const RLX_STEPS = relaxRun();
+export const RLX_STEPS = relaxSteps();
 export function SimRelax() {
   return (
-    <AlgoPlayer fit title="RELAX: én kant om gangen, med tallene" steps={RLX_STEPS} codeLines={RELAX_CODE} legend={SP_LEG}
-      intro={"RELAX sjekker én kant u → v. Er det kortere å komme til v via u, oppdaterer vi v.d og v.π. Vi gjør dette bare for kanter der u.d allerede er kjent."}
-      varNotes={[["d", "beste estimat på avstanden fra s"], ["π", "forelderen i korteste-vei-treet"]]}
-      render={st => <GraphBoard nodes={RLX_NODES} edges={RLX_EDGES} directed state={st.state} tags={st.tags} tree={st.tree} cur={st.cur} curEdge={st.curEdge} h={230} />} />
+    <SpSim title="RELAX: én kant om gangen, med tallene" steps={RLX_STEPS} codeLines={RELAX_CODE}
+      legend={[...LEG_STATE.slice(0, 2), ...LEG_RING, ...LEG_EDGE]}
+      figure={st => <SpFigure st={st} names={RLX_NAMES} />}
+      varNotes={[["d", "beste estimat på avstanden fra s"], ["π", "forelderen i korteste-vei-treet"]]} />
   );
 }
 
-// ---- Felles pseudokode-steg (lysark 133–136): INITIALIZE-SINGLE-SOURCE, RELAX og korteste vei ----
+// ---------- INITIALIZE-SINGLE-SOURCE ----------
 export const INIT_CODE = [
   { hdr: true, t: "INITIALIZE-SINGLE-SOURCE(G, s)" },
-  { n: "1", ln: 1, t: "for each vertex v ∈ V", m: "Alle noder begynner med d = ∞." },
-  { n: "2", ln: 2, t: "  v.d = ∞", m: "∞ betyr at vi ikke har funnet noen vei ennå." },
-  { n: "3", ln: 3, t: "  v.π = NIL", m: "Ingen forelder ennå." },
-  { n: "4", ln: 4, t: "s.d = 0", m: "Startnoden har avstand 0 til seg selv." }
+  { n: "1", ln: 1, t: "for each vertex v ∈ V" },
+  { n: "2", ln: 2, t: "  v.d = ∞" },
+  { n: "3", ln: 3, t: "  v.π = NIL" },
+  { n: "4", ln: 4, t: "s.d = 0" }
 ];
-INIT_CODE.forEach(l => { if (l.m) l.m = cv(l.m); });
 
-// ---- Dijkstra-motor (lysark 127–131). Brukes også for negative kanter (DF-eksemplet). ----
-export const SP_NODES = { s: [50, 60], t: [170, 60], x: [300, 60], y: [110, 170], z: [250, 200] };
-export const SP_EDGES = [["s", "t", 10], ["s", "y", 5], ["t", "x", 1], ["t", "y", 2], ["y", "t", 3], ["x", "z", 4], ["y", "x", 9], ["y", "z", 2], ["z", "s", 7], ["z", "x", 6]];
+// ---------- Dijkstra (CLRS figur 22.6) ----------
 export const SP_NAMES = ["s", "t", "x", "y", "z"];
+export const SP_POS = { s: { x: 45, y: 50 }, t: { x: 175, y: 45 }, x: { x: 325, y: 50 }, y: { x: 100, y: 190 }, z: { x: 270, y: 190 } };
+export const SP_EDGES = [["s", "t", 10], ["s", "y", 5], ["t", "x", 1], ["t", "y", 2], ["y", "t", 3], ["x", "z", 4], ["y", "x", 9], ["y", "z", 2], ["z", "s", 7], ["z", "x", 6]];
 
 export const DJ_CODE = [
   { hdr: true, t: "DIJKSTRA(G, w, s)" },
-  { n: "1", ln: 1, t: "INITIALIZE-SINGLE-SOURCE(G, s)", m: "Alle noder får d = ∞, og s får d = 0." },
-  { n: "2", ln: 2, t: "S = ∅", m: "S er mengden av noder der avstanden er ferdig beregnet." },
-  { n: "3", ln: 3, t: "Q = ∅", m: "Q er prioritetskøen. Den tomme køen fylles i neste linje." },
-  { n: "4", ln: 4, t: "for each vertex u ∈ G.V", m: "Gå gjennom alle nodene." },
-  { n: "5", ln: 5, t: "  INSERT(Q, u)", m: "Legg u i køen, med sin d-verdi som prioritet." },
-  { n: "6", ln: 6, t: "while Q ≠ ∅", m: "Så lenge det finnes noder igjen i køen." },
-  { n: "7", ln: 7, t: "  u = EXTRACT-MIN(Q)", m: "Ta ut u, noden med lavest d. Dens avstand er nå riktig." },
-  { n: "8", ln: 8, t: "  S = S ∪ {u}", m: "Legg u i S, fordi avstanden er ferdig." },
-  { n: "9", ln: 9, t: "  for each vertex v ∈ G.Adj[u]", m: "Sjekk alle kantene ut fra u." },
-  { n: "10", ln: 10, t: "    RELAX(u, v, w)", m: "Er det kortere å komme til v via u?" },
-  { n: "11", ln: 11, t: "    if RELAX decreased v.d", m: "Ble d-verdien til v mindre?" },
-  { n: "12", ln: 12, t: "      DECR-KEY(Q, v, v.d)", m: "Oppdater prioriteten til v i køen." }
+  { n: "1", ln: 1, t: "INITIALIZE-SINGLE-SOURCE(G, s)" },
+  { n: "2", ln: 2, t: "S = ∅" },
+  { n: "3", ln: 3, t: "Q = ∅" },
+  { n: "4", ln: 4, t: "for each vertex u ∈ G.V" },
+  { n: "5", ln: 5, t: "  INSERT(Q, u)" },
+  { n: "6", ln: 6, t: "while Q ≠ ∅" },
+  { n: "7", ln: 7, t: "  u = EXTRACT-MIN(Q)" },
+  { n: "8", ln: 8, t: "  S = S ∪ {u}" },
+  { n: "9", ln: 9, t: "  for each vertex v ∈ G.Adj[u]" },
+  { n: "10", ln: 10, t: "    RELAX(u, v, w)" },
+  { n: "11", ln: 11, t: "    if RELAX decreased v.d" },
+  { n: "12", ln: 12, t: "      DECR-KEY(Q, v, v.d)" }
 ];
-DJ_CODE.forEach(l => { if (l.m) l.m = cv(l.m); });
 
-export function spDijkstra(names, edges, src, opts) {
-  const out = [], d = {}, pi = {}, inS = {}, inQ = {};
+// Dijkstra-kjøring. Brukes for både CLRS-eksemplet og negativ-kant-eksemplet.
+export function dijkstraSteps(names, pos, edges, src, final) {
+  const out = [];
   const adj = {};
   names.forEach(n => { adj[n] = []; });
   edges.forEach(([a, b, w]) => adj[a].push([b, w]));
+  const d = {}, pi = {}, inS = {}, inQ = {};
   names.forEach(n => { d[n] = Infinity; pi[n] = null; inS[n] = false; inQ[n] = false; });
-  const dT = n => spDt(d[n]);
-  const stateNow = () => { const s = {}; names.forEach(n => { s[n] = inS[n] ? "b" : d[n] !== Infinity ? "g" : "w"; }); return s; };
-  const tagsNow = () => { const t = {}; names.forEach(n => { t[n] = "d=" + dT(n); }); return t; };
-  const treeNow = () => names.filter(n => pi[n] !== null).map(n => pi[n] + "-" + n);
-  const qNow = () => names.filter(n => inQ[n]).sort((x, y) => (d[x] - d[y]) || (x < y ? -1 : 1)).map(n => ({ n: n, d: dT(n) }));
-  const tabNow = () => ({ d: names.map(dT), pi: names.map(n => pi[n] || "–"), st: names.map(n => inS[n] ? "S" : inQ[n] ? "Q" : "–") });
-  const sNow = () => names.filter(n => inS[n]);
-  const snap = o => spSnap(out, Object.assign({ state: stateNow(), tags: tagsNow(), tree: treeNow(), pq: qNow(), tab: tabNow(), vars: [["S", sNow().join(", ") || "∅", "v-m"]] }, o));
-  snap({ line: "1", banner: "INITIALIZE-SINGLE-SOURCE: alle d = ∞, unntatt startnoden", what: "d[v] er vårt beste estimat på avstanden fra s til v. ∞ betyr at vi ikke har funnet noen vei ennå.", why: "Vi starter med det vi vet: avstanden fra s til s er 0." });
+  let U = null, V = null, E = null;
+  const qList = () => names.filter(n => inQ[n]).sort((x, y) => (d[x] - d[y]) || (x < y ? -1 : 1));
+  const sList = () => names.filter(n => inS[n]);
+  const push = (o) => {
+    const q = qList();
+    const sc = scene(names, pos, edges, d, pi, {
+      state: n => (inS[n] ? "b" : d[n] !== Infinity ? "g" : "w"),
+      sub: n => (inS[n] ? "δ=" : "d=") + dvOf(d[n]),
+      U, V, E, statusOf: n => (inS[n] ? "S" : inQ[n] ? "Q" : "–")
+    });
+    out.push(Object.assign(sc, {
+      Q: q.map(n => n + ": " + dvOf(d[n])),
+      vars: [["u", U || "–", null, null, "c-u8"], ["v", V || "–", null, null, "c-v8"], ["S", sList().join(", ") || "∅", null, null, ""], ["Q", q.length ? q.join(", ") : "∅", null, null, "c-q8"]]
+    }, o));
+  };
+  push({ line: "1", banner: "INITIALIZE-SINGLE-SOURCE: alle d = ∞, unntatt s", what: "d er vårt beste estimat på avstanden fra s. ∞ betyr at vi ikke har funnet en vei ennå." });
   d[src] = 0;
-  snap({ line: "1", banner: `${src}.d = 0`, what: `Avstanden fra ${src} til seg selv er 0. Alle andre har fortsatt ∞.`, why: "Dette er det eneste vi vet sikkert ennå." });
-  snap({ line: "2", banner: "S = ∅", what: "Ingen noder er ferdige ennå." });
-  snap({ line: "3", banner: "Q = ∅", what: "Køen er tom før vi fyller den." });
+  push({ line: "1", banner: `${src}.d = 0`, what: `Avstanden fra ${src} til seg selv er 0. Alle andre har fortsatt d = ∞.` });
+  push({ line: "2", banner: "S = ∅", what: "S er de nodene der avstanden er ferdig." });
+  push({ line: "3", banner: "Q = ∅", what: "Q er prioritetskøen. Den fylles i neste linje." });
   names.forEach(n => { inQ[n] = true; });
-  snap({ line: ["4", "5"], banner: "For hver node: INSERT(Q, u)", what: "Alle nodene settes i køen, med sin d-verdi som prioritet. Den med lavest d står først.", why: "Prioritetskøen gir oss den neste noden raskt." });
-  for (let guard = 0; guard < 50; guard++) {
-    const q = qNow();
+  push({ line: ["4", "5"], banner: "INSERT(Q, u) for alle noder", what: "Alle noder legges i Q med d som nøkkel. Noden med lavest d står først.", why: "Med ∞ bakerst og s først tar vi ut s først." });
+  for (let guard = 0; guard < 60; guard++) {
+    const q = qList();
     const nonEmpty = q.length > 0;
-    snap({ line: "6", banner: nonEmpty ? "Q ≠ ∅" : "Q = ∅", cond: `Q ≠ ∅? ${nonEmpty ? "Ja" : "Nei"}`, what: nonEmpty ? "Det finnes noder igjen i køen." : "Alle noder er i S." });
+    push({ line: "6", banner: `Q ≠ ∅? ${nonEmpty ? "Ja" : "Nei"}`, cond: nonEmpty ? "Ja: det finnes noder igjen i Q." : "Nei: alle noder er i S.", what: "" });
     if (!nonEmpty) break;
-    const u = q[0].n;
+    const u = q[0];
     if (d[u] === Infinity) {
-      snap({ line: null, banner: "Resten av nodene kan ikke nås fra s", what: "Det gjenstår bare noder med d = ∞." });
+      push({ line: null, banner: "Resten av nodene kan ikke nås fra s", what: "De står igjen med d = ∞, så det finnes ingen vei fra s til dem." });
       break;
     }
-    snap({ line: "7", cur: u, banner: `u = EXTRACT-MIN(Q) = ${u}, med d = ${dT(u)}`, what: `${u} står først i Q, fordi d[${u}] = ${dT(u)} er den minste. Avstanden til ${u} er nå riktig.`, why: "Dijkstra fungerer fordi ingen senere node kan gi en kortere vei, når kantene er ikke-negative." });
-    inQ[u] = false; inS[u] = true;
-    snap({ line: "8", cur: u, banner: `S = S ∪ {${u}}`, what: `${u} er ferdig og er i S. Nå sjekker vi kantene ut fra ${u}.` });
+    U = u; V = null; E = null;
+    inQ[u] = false;
+    push({ line: "7", banner: `u = EXTRACT-MIN(Q) = ${u}, med d = ${dvOf(d[u])}`, what: `${u} har lavest d i Q. ${dvOf(d[u])} er nå den riktige avstanden til ${u}.`, why: "Ingen andre noder i Q har lavere d, og kantene er ikke-negative, så ingen senere vei kan bli kortere." });
+    inS[u] = true;
+    push({ line: "8", banner: `S = S ∪ {${u}}`, what: `${u} er ferdig, så den blir svart. Verdien er nå δ.` });
+    push({ line: "9", banner: `for each v ∈ Adj[${u}]`, what: `Vi sjekker alle kantene ut fra ${u}.` });
     for (const [v, w] of adj[u]) {
-      const bedre = d[u] !== Infinity && d[u] + w < d[v];
-      const forSent = inS[v];
-      snap({ line: ["9", "10"], cur: u, curEdge: u + "-" + v, banner: `RELAX(${u}, ${v}, ${w}): er ${dT(u)} + ${w} mindre enn ${dT(v)}?`, cond: `${v}.d > ${u}.d + ${w}? ${bedre ? "Ja" : "Nei"}`, then: bedre ? `${dT(u)} + ${w} = ${d[u] + w}, og ${d[u] + w} < ${dT(v)}.` : `${dT(u)} + ${w} = ${d[u] + w === Infinity ? "∞" : d[u] + w}, og det er ikke mindre enn ${dT(v)}.`, what: forSent ? `${v} er allerede i S. Dijkstra regner med at d[${v}] er riktig, men kanten gir en kortere vei.` : "" });
+      V = v; E = u + "-" + v;
+      const sum = d[u] + w;
+      const bedre = sum < d[v];
+      push({
+        line: "10", banner: `RELAX(${u}, ${v}): er ${v}.d > ${u}.d + w(${u}, ${v})?`,
+        cond: `${dvOf(d[v])} > ${dvOf(d[u])} + ${wS(w)} = ${dvOf(sum)}? ${bedre ? "Ja" : "Nei"}`,
+        then: bedre ? `Ja: ${v}.d blir ${sum}, og ${v}.π blir ${u}.` : `Nei: ${dvOf(sum)} er ikke mindre enn ${dvOf(d[v])}. Ingen endring.`
+      });
       if (bedre) {
-        d[v] = d[u] + w; pi[v] = u;
-        snap({ line: ["11", "12"], cur: u, curEdge: u + "-" + v, banner: forSent ? `${v}.d = ${d[v]}, men ${v} er ikke i Q` : `${v}.d = ${d[v]}, DECR-KEY(Q, ${v}, ${d[v]})`, what: forSent ? `${v} får ny d, men ${v} er ferdig og ligger ikke i Q. Kantene ut fra ${v} blir ikke sjekket på nytt, så feilen sprer seg ikke videre.` : `${v} får ${u} som forelder, og prioriteten i Q blir ${d[v]}.`, why: forSent ? "Dijkstra antar at en node i S aldri endres igjen. Det gjelder bare uten negative kanter." : "Den nye, kortere veien er lagret i v.π." });
+        d[v] = sum; pi[v] = u;
+        push({ line: "11", banner: `${v}.d = ${sum}, og ${v}.π = ${u}`, what: `Den nye veien til ${v} er kortere, så ${v}.d og ${v}.π oppdateres.` });
+        if (inQ[v]) {
+          push({ line: "12", banner: `DECR-KEY(Q, ${v}, ${sum})`, what: `${v} er i Q, så prioriteten i køen settes ned til ${sum}.` });
+        } else {
+          push({ line: "12", banner: `${v} er ikke i Q, så DECR-KEY kan ikke kjøres`, what: `${v} er allerede svart, altså ferdig og tatt ut av Q. Den nye verdien ${sum} er lagret, men ${v} blir ikke behandlet på nytt.`, why: "Derfor blir feilen ikke rettet videre. Dette er grunnen til at Dijkstra krever kanter ≥ 0." });
+        }
       }
     }
+    U = null; V = null; E = null;
   }
-  snap({ line: null, banner: "Q = ∅: alle nodene som kan nås, har riktig d", what: "π-pilene danner treet av korteste veier fra s.", why: "Dijkstra gir korteste vei når alle kantene har vekt ≥ 0." });
+  const finalBanner = final && final.banner ? final.banner : "Q = ∅: alle noder er svarte, og d er δ for alle noder som kan nås";
+  push({ line: null, banner: finalBanner, what: final && final.what ? final.what : "π-pilene danner korteste-vei-treet fra s.", why: final && final.why ? final.why : "Dijkstra gir riktig avstand når alle kantene har vekt ≥ 0." });
   return out;
 }
 
-export const DJ_STEPS = spDijkstra(SP_NAMES, SP_EDGES, "s");
-export function dijkstraTree(steps) { return steps[steps.length - 1].tree; }
-
+export const DJ_STEPS = dijkstraSteps(SP_NAMES, SP_POS, SP_EDGES, "s");
 export function SimDijkstra() {
   return (
-    <AlgoPlayer fit title="Dijkstra: den neste noden er den med lavest d i Q (CLRS figur 22.6)" steps={DJ_STEPS} codeLines={DJ_CODE} legend={SP_LEG}
-      intro={"Dijkstra tar alltid ut noden med lavest estimat fra Q. Den noden er ferdig, og vi slakker ut kantene fra den. Med ikke-negative kanter blir hver node ferdig første gang den tas ut."}
-      varNotes={[["d", "beste estimat"], ["π", "forelderen"], ["S", "ferdige noder"], ["Q", "prioritetskøen, minst d først"]]}
-      render={st => (
-        <div>
-          <GraphBoard nodes={SP_NODES} edges={SP_EDGES} directed state={st.state} tags={st.tags} tree={st.tree} cur={st.cur} curEdge={st.curEdge} h={250} />
-          {st.pq && <SpPQ items={st.pq} />}
-          {st.tab && <SpTab names={SP_NAMES} tab={st.tab} />}
-        </div>
-      )} />
+    <SpSim title="Dijkstra: den neste noden er den med lavest d i Q (CLRS figur 22.6)" steps={DJ_STEPS} codeLines={DJ_CODE}
+      legend={[...LEG_STATE, ...LEG_RING, ...LEG_EDGE]}
+      figure={st => <SpFigure st={st} names={SP_NAMES} showQ />}
+      varNotes={[["d", "beste estimat, eller δ når noden er svart"], ["π", "forelderen"], ["S", "ferdige noder"], ["Q", "prioritetskøen, minst d først"]]} />
   );
 }
 
-// Dijkstra med negativ kant: kanten b → a har vekt −3, og a er allerede ferdig når den oppdages.
-export const DF_NODES = { s: [50, 130], a: [170, 50], b: [170, 210], t: [300, 130] };
-export const DF_EDGES = [["s", "a", 2], ["s", "b", 3], ["b", "a", -3], ["a", "t", 1]];
+// ---------- Dijkstra med negativ kant ----------
+export const DF_POS = { s: { x: 50, y: 130 }, a: { x: 170, y: 50 }, b: { x: 170, y: 210 }, t: { x: 300, y: 130 } };
 export const DF_NAMES = ["s", "a", "b", "t"];
-export const DF_STEPS = spDijkstra(DF_NAMES, DF_EDGES, "s");
+export const DF_EDGES = [["s", "a", 2], ["s", "b", 3], ["b", "a", -3], ["a", "t", 1]];
+export const DF_STEPS = dijkstraSteps(DF_NAMES, DF_POS, DF_EDGES, "s", {
+  banner: "Q = ∅: t får 3, men riktig avstand til t er 1",
+  what: "Dijkstra gir d[t] = 3. Veien s → b → a → t har vekt 3 + (−3) + 1 = 1, så svaret er feil.",
+  why: "t fikk 3 da a.d var 2. Da a senere ble 0, ble t aldri sjekket igjen, fordi a allerede var svart."
+});
 export function SimDijkFail() {
   return (
-    <AlgoPlayer fit title="Dijkstra med negativ kant: a er ferdig, men får likevel en kortere vei" steps={DF_STEPS} codeLines={DJ_CODE} legend={SP_LEG}
-      intro={"Kanten b → a har vekt −3. Når b tas ut, oppdager vi at a kan nås med 3 − 3 = 0. Men a er allerede ferdig og tatt ut av Q, så algoritmen rekker ikke å bruke det. Resultatet blir t = 3, men riktig avstand er 1, via s → b → a → t."}
-      varNotes={[["d", "beste estimat"], ["S", "ferdige noder"]]}
-      render={st => (
-        <div>
-          <GraphBoard nodes={DF_NODES} edges={DF_EDGES} directed state={st.state} tags={st.tags} tree={st.tree} cur={st.cur} curEdge={st.curEdge} h={230} />
-          {st.pq && <SpPQ items={st.pq} />}
-          {st.tab && <SpTab names={DF_NAMES} tab={st.tab} />}
-        </div>
-      )} />
+    <SpSim title="Dijkstra med negativ kant: a er ferdig, men får likevel en kortere vei" steps={DF_STEPS} codeLines={DJ_CODE}
+      legend={[...LEG_STATE, ...LEG_RING, ...LEG_EDGE]}
+      figure={st => <SpFigure st={st} names={DF_NAMES} showQ />}
+      varNotes={[["d", "beste estimat, eller δ når noden er svart"], ["S", "ferdige noder"], ["Q", "prioritetskøen"]]} />
   );
 }
 
-// ---- Bellman-Ford (lysark 205–210). Grafen er CLRS figur 22.4. ----
-export const BF_NODES = { s: [50, 50], t: [180, 50], y: [50, 180], x: [180, 200], z: [300, 130] };
-export const BF_EDGES = [["t", "x", 5], ["t", "y", 8], ["t", "z", -4], ["x", "t", -2], ["y", "x", -3], ["y", "z", 9], ["z", "x", 7], ["z", "s", 2], ["s", "t", 6], ["s", "y", 7]];
+// ---------- Bellman-Ford (CLRS figur 22.4) ----------
+export const BF_POS = { s: { x: 50, y: 50 }, t: { x: 180, y: 50 }, y: { x: 50, y: 180 }, x: { x: 180, y: 200 }, z: { x: 300, y: 130 } };
 export const BF_NAMES = ["s", "t", "x", "y", "z"];
+export const BF_EDGES = [["t", "x", 5], ["t", "y", 8], ["t", "z", -4], ["x", "t", -2], ["y", "x", -3], ["y", "z", 9], ["z", "x", 7], ["z", "s", 2], ["s", "t", 6], ["s", "y", 7]];
 export const BF_CODE = [
   { hdr: true, t: "BELLMAN-FORD(G, w, s)" },
-  { n: "1", ln: 1, t: "INITIALIZE-SINGLE-SOURCE(G, s)", m: "Alle noder får d = ∞, og s får d = 0." },
-  { n: "2", ln: 2, t: "for i = 1 to |G.V| − 1", m: "Gjør |V| − 1 runder. Hver runde må minst få én node riktig, så det er nok." },
-  { n: "3", ln: 3, t: "  for each edge (u, v) ∈ G.E", m: "Gå gjennom alle kantene, i en fast rekkefølge." },
-  { n: "4", ln: 4, t: "    RELAX(u, v, w)", m: "Sjekk om kanten gir en kortere vei til v." },
-  { n: "5", ln: 5, t: "for each edge (u, v) ∈ G.E", m: "Én ekstra runde, bare for å sjekke om det finnes en negativ sykel." },
-  { n: "6", ln: 6, t: "  if v.d > u.d + w(u, v)", m: "Fortsatt en kortere vei? Da finnes det en negativ sykel." },
-  { n: "7", ln: 7, t: "    return false", m: "Negativ sykel: det finnes ingen korteste vei som er veldefinert." },
-  { n: "8", ln: 8, t: "return true", m: "Ingen negativ sykel. d er riktig for alle noder." }
+  { n: "1", ln: 1, t: "INITIALIZE-SINGLE-SOURCE(G, s)" },
+  { n: "2", ln: 2, t: "for i = 1 to |G.V| − 1" },
+  { n: "3", ln: 3, t: "  for each edge (u, v) ∈ G.E" },
+  { n: "4", ln: 4, t: "    RELAX(u, v, w)" },
+  { n: "5", ln: 5, t: "for each edge (u, v) ∈ G.E" },
+  { n: "6", ln: 6, t: "  if v.d > u.d + w(u, v)" },
+  { n: "7", ln: 7, t: "    return false" },
+  { n: "8", ln: 8, t: "return true" }
 ];
-BF_CODE.forEach(l => { if (l.m) l.m = cv(l.m); });
 
-export function bellmanFordSteps(names, edges, src) {
-  const out = [], d = {}, pi = {};
+export function bellmanSteps() {
+  const out = [];
+  const names = BF_NAMES, edges = BF_EDGES, pos = BF_POS;
+  const d = {}, pi = {};
   names.forEach(n => { d[n] = Infinity; pi[n] = null; });
-  const dT = n => spDt(d[n]);
   const hist = [];
-  const tagsNow = () => { const t = {}; names.forEach(n => { t[n] = "d=" + dT(n); }); return t; };
-  const stateNow = () => { const s = {}; names.forEach(n => { s[n] = d[n] !== Infinity ? "g" : "w"; }); return s; };
-  const treeNow = () => names.filter(n => pi[n] !== null).map(n => pi[n] + "-" + n);
-  const snap = o => spSnap(out, Object.assign({ state: stateNow(), tags: tagsNow(), tree: treeNow(), hist: hist.map(r => [r[0], r[1].slice()]), vars: [["i", o.runde || "–", "v-i"]] }, o));
-  const row = label => hist.push([label, names.map(dT)]);
-  snap({ line: "1", banner: "INITIALIZE-SINGLE-SOURCE: alle d = ∞, unntatt startnoden", what: "Vi har ingen vei ennå, bortsett fra startnoden." });
-  d[src] = 0;
-  snap({ line: "1", banner: `${src}.d = 0`, what: "Startnoden har avstand 0." });
+  let U = null, V = null, E = null, runde = "–";
+  const histRows = () => hist.map(r => [r[0], r[1].slice()]);
+  const push = (o) => {
+    const sc = scene(names, pos, edges, d, pi, { state: n => (d[n] !== Infinity ? "g" : "w"), U, V, E });
+    out.push(Object.assign(sc, { hist: histRows(), vars: [["i", runde, null, null, "c-v8"], ["u", U || "–", null, null, "c-u8"], ["v", V || "–", null, null, "c-v8"]] }, o));
+  };
+  const row = label => hist.push([label, names.map(n => dvOf(d[n]))]);
+  push({ line: "1", banner: "INITIALIZE-SINGLE-SOURCE: alle d = ∞, unntatt s", what: "Vi har ingen vei ennå, bortsett fra startnoden." });
+  d.s = 0;
+  push({ line: "1", banner: "s.d = 0", what: "Startnoden har avstand 0." });
   row("Start");
   const n = names.length;
-  let changed = false;
   for (let i = 1; i <= n - 1; i++) {
-    snap({ line: "2", runde: i, banner: `Runde i = ${i}: gå gjennom alle kantene`, what: `Etter runde ${i} har alle stier med høyst ${i} kanter fått riktig d, hvis de ikke går via en negativ sykel.` });
+    runde = String(i);
+    push({ line: "2", banner: `Runde i = ${i}: gå gjennom alle kantene i samme rekkefølge`, what: `Etter runde ${i} har alle noder med korteste vei på høyst ${i} kanter riktig d.` });
     for (const [u, v, w] of edges) {
-      const bedre = d[u] !== Infinity && d[u] + w < d[v];
-      snap({ line: ["3", "4"], runde: i, cur: u, curEdge: u + "-" + v, banner: `RELAX(${u}, ${v}, ${w}): ${dT(u)} + (${w}) mindre enn ${dT(v)}?`, cond: `${v}.d > ${u}.d + ${w}? ${bedre ? "Ja" : "Nei"}`, then: bedre ? `${d[u] + w} < ${dT(v)}, så d[${v}] = ${d[u] + w}.` : "Nei, ingen endring." });
-      if (bedre) { d[v] = d[u] + w; pi[v] = u; changed = true; snap({ line: "4", runde: i, cur: u, curEdge: u + "-" + v, banner: `${v}.d = ${d[v]}, ${v}.π = ${u}`, what: "d-verdien ble mindre, så vi oppdaterer den." }); }
+      U = u; V = v; E = u + "-" + v;
+      const sum = d[u] + w, bedre = sum < d[v];
+      push({
+        line: ["3", "4"], banner: `RELAX(${u}, ${v}): er ${v}.d > ${u}.d + w(${u}, ${v})?`,
+        cond: `${dvOf(d[v])} > ${dvOf(d[u])} + ${wS(w)} = ${dvOf(sum)}? ${bedre ? "Ja" : "Nei"}`,
+        then: bedre ? `Ja: ${v}.d blir ${sum}, og ${v}.π blir ${u}.` : "Nei: ingen endring."
+      });
+      if (bedre) {
+        d[v] = sum; pi[v] = u;
+        push({ line: "4", banner: `${v}.d = ${sum}, og ${v}.π = ${u}`, what: "d-verdien ble mindre, så vi oppdaterer den og forgjengeren." });
+      }
     }
+    U = null; V = null; E = null;
     row("Runde " + i);
   }
-  snap({ line: "5", banner: "Kontrollrunde: går alle kantene fortsatt bedre?", what: "Hvis ingen kant kan bli bedre, finnes det ingen negativ sykel som er nåbar fra s.", cond: "" });
+  runde = "kontroll";
+  push({ line: "5", banner: "Kontrollrunde: kan noen kant fortsatt RELAX-es?", what: "Hvis ingen kant kan bli bedre, finnes det ingen negativ sykel som kan nås fra s." });
   let negativ = false;
   for (const [u, v, w] of edges) {
-    const bedre = d[u] !== Infinity && d[u] + w < d[v];
-    snap({ line: ["5", "6"], cur: u, curEdge: u + "-" + v, banner: `Sjekk ${u} → ${v}: ${dT(u)} + (${w}) < ${dT(v)}?`, cond: `${v}.d > ${u}.d + ${w}? ${bedre ? "Ja" : "Nei"}`, what: bedre ? "Den kan fortsatt bli mindre. Det betyr at det finnes en negativ sykel." : "" });
+    U = u; V = v; E = u + "-" + v;
+    const sum = d[u] + w, bedre = sum < d[v];
+    push({ line: ["5", "6"], banner: `Sjekk ${u} → ${v}: er ${v}.d > ${u}.d + w(${u}, ${v})?`, cond: `${dvOf(d[v])} > ${dvOf(d[u])} + ${wS(w)} = ${dvOf(sum)}? ${bedre ? "Ja" : "Nei"}`, then: bedre ? "Ja: det finnes en negativ sykel som kan nås fra s." : "Nei: ingen endring." });
     if (bedre) { negativ = true; break; }
   }
-  if (negativ) snap({ line: "7", banner: "return FALSE: det finnes en negativ sykel", what: "Korteste vei er ikke veldefinert for noder som kan nås via sykelen.", why: "Derfor kan vi ikke stole på d-verdiene." });
-  else snap({ line: "8", banner: "return TRUE: d er riktig for alle noder", what: "Ingen kant kan forbedres lenger. Da er d-verdiene korteste avstander.", why: "Hver korteste enkle sti har høyst |V| − 1 kanter, så |V| − 1 runder er nok." });
+  U = null; V = null; E = null;
+  if (negativ) {
+    push({ line: "7", banner: "return FALSE: det finnes en negativ sykel som kan nås fra s", what: "Korteste vei er ikke veldefinert for noder som kan nås via sykelen.", why: "Derfor kan vi ikke stole på d-verdiene." });
+  } else {
+    push({ line: "8", banner: "return TRUE: d er riktig for alle noder", what: "Ingen kant kan forbedres lenger. Da er d-verdiene de korteste avstandene.", why: "Hver korteste enkle vei har høyst |V| − 1 kanter, så |V| − 1 runder er nok." });
+  }
   return out;
 }
-export const BF_STEPS = bellmanFordSteps(BF_NAMES, BF_EDGES, "s");
-
+export const BF_STEPS = bellmanSteps();
 export function SimBellmanFord() {
   return (
-    <AlgoPlayer fit title="Bellman-Ford: |V| − 1 runder med RELAX på alle kanter (CLRS figur 22.4)" steps={BF_STEPS} codeLines={BF_CODE} legend={SP_LEG}
-      intro={"Bellman-Ford går gjennom alle kantene |V| − 1 ganger. Etter runde i er alle noder med korteste vei på høyst i kanter riktige. Med en ekstra runde sjekker vi om det finnes en negativ sykel."}
-      varNotes={[["i", "nummer på runden"], ["d", "beste estimat"]]}
-      render={st => (
-        <div>
-          <GraphBoard nodes={BF_NODES} edges={BF_EDGES} directed state={st.state} tags={st.tags} tree={st.tree} cur={st.cur} curEdge={st.curEdge} h={250} />
-          {st.hist && <SpHist names={BF_NAMES} hist={st.hist} label="Etter" />}
-        </div>
-      )} />
+    <SpSim title="Bellman-Ford: |V| − 1 runder med RELAX på alle kanter (CLRS figur 22.4)" steps={BF_STEPS} codeLines={BF_CODE}
+      legend={[LEG_STATE[0], LEG_STATE[1], ...LEG_RING, ...LEG_EDGE]}
+      figure={st => <SpFigure st={st} names={BF_NAMES} showHist histLabel="Etter" />}
+      varNotes={[["i", "nummer på runden"], ["d", "beste estimat"]]} />
   );
 }
 
-// ---- DAG-Shortest-Paths (lysark 137–141). Grafen er et eget eksempel. ----
-export const DAG_NODES = { s: [40, 130], a: [130, 50], b: [130, 210], c: [230, 130], e: [320, 130] };
+// ---------- DAG-Shortest-Paths ----------
+export const DAG_POS = { s: { x: 40, y: 130 }, a: { x: 130, y: 50 }, b: { x: 130, y: 210 }, c: { x: 230, y: 130 }, e: { x: 320, y: 130 } };
 export const DAG_EDGES = [["s", "a", 2], ["s", "b", 6], ["a", "c", 1], ["a", "b", 3], ["b", "c", 2], ["b", "e", 4], ["c", "e", 1]];
 export const DAG_ORDER = ["s", "a", "b", "c", "e"];
 export const DAG_NAMES = ["s", "a", "b", "c", "e"];
 export const DAG_CODE = [
   { hdr: true, t: "DAG-SHORTEST-PATHS(G, w, s)" },
-  { n: "1", ln: 1, t: "topologically sort G", m: "Sorter nodene så alle kanter peker framover." },
-  { n: "2", ln: 2, t: "INITIALIZE-SINGLE-SOURCE(G, s)", m: "Alle d = ∞, og s.d = 0." },
-  { n: "3", ln: 3, t: "for each vertex u, in topsort order", m: "Gå gjennom nodene i topologisk rekkefølge. Da er alle inn-kanter til u ferdig behandlet." },
-  { n: "4", ln: 4, t: "  for each vertex v ∈ G.Adj[u]", m: "Sjekk alle ut-kantene til u." },
-  { n: "5", ln: 5, t: "    RELAX(u, v, w)", m: "Oppdater d for v via u." }
+  { n: "1", ln: 1, t: "topologically sort G" },
+  { n: "2", ln: 2, t: "INITIALIZE-SINGLE-SOURCE(G, s)" },
+  { n: "3", ln: 3, t: "for each vertex u, in topsort order" },
+  { n: "4", ln: 4, t: "  for each vertex v ∈ G.Adj[u]" },
+  { n: "5", ln: 5, t: "    RELAX(u, v, w)" }
 ];
-DAG_CODE.forEach(l => { if (l.m) l.m = cv(l.m); });
 
 export function dagSteps() {
-  const out = [], d = {}, pi = {};
-  DAG_NAMES.forEach(n => { d[n] = Infinity; pi[n] = null; });
-  const dT = n => spDt(d[n]);
-  const tagsNow = () => { const t = {}; DAG_NAMES.forEach(n => { t[n] = "d=" + dT(n); }); return t; };
-  const stateNow = (cur) => { const s = {}; DAG_NAMES.forEach(n => { s[n] = n === cur ? "g" : d[n] !== Infinity ? "b" : "w"; }); return s; };
-  const treeNow = () => DAG_NAMES.filter(n => pi[n] !== null).map(n => pi[n] + "-" + n);
-  const tabNow = () => ({ d: DAG_NAMES.map(dT), pi: DAG_NAMES.map(n => pi[n] || "–"), st: DAG_NAMES.map(n => d[n] === Infinity ? "–" : "✓") });
-  const snap = o => spSnap(out, Object.assign({ state: stateNow(o.cur), tags: tagsNow(), tree: treeNow(), tab: tabNow(), vars: [["u", o.cur || "–", "v-i"]] }, o));
-  snap({ line: "1", banner: `Topologisk sortering: ${DAG_ORDER.join(" → ")}`, what: "Hver kant peker framover i denne rekkefølgen. Derfor er alle inn-kanter til en node behandlet før noden selv.", why: "Dette er grunnen til at vi kan bruke én gjennomgang i stedet for mange." });
-  snap({ line: "2", banner: "INITIALIZE-SINGLE-SOURCE: alle d = ∞, s.d = 0", what: "Startnoden s har avstand 0. Alle andre er ∞." });
+  const out = [];
+  const d = {}, pi = {}, done = {};
+  DAG_NAMES.forEach(n => { d[n] = Infinity; pi[n] = null; done[n] = false; });
+  let U = null, V = null, E = null;
+  const push = (o) => {
+    const sc = scene(DAG_NAMES, DAG_POS, DAG_EDGES, d, pi, {
+      state: n => (done[n] ? "b" : d[n] !== Infinity ? "g" : "w"),
+      sub: n => (done[n] ? "δ=" : "d=") + dvOf(d[n]),
+      U, V, E, statusOf: n => (done[n] ? "ferdig" : d[n] !== Infinity ? "estimat" : "–")
+    });
+    out.push(Object.assign(sc, { vars: [["u", U || "–", null, null, "c-u8"], ["v", V || "–", null, null, "c-v8"]] }, o));
+  };
+  push({ line: "1", banner: `Topologisk sortering: ${DAG_ORDER.join(" → ")}`, what: "Hver kant peker framover i denne rekkefølgen, så alle inn-kanter til en node er behandlet før noden selv.", why: "Derfor trenger vi bare én gjennomgang." });
+  push({ line: "2", banner: "INITIALIZE-SINGLE-SOURCE: alle d = ∞, s.d = 0", what: "Startnoden s har avstand 0. Alle andre er ∞." });
   d.s = 0;
-  snap({ line: "2", banner: "s.d = 0", what: "Vi har nå en startverdi." });
+  push({ line: "2", banner: "s.d = 0", what: "Vi har nå en startverdi." });
   for (const u of DAG_ORDER) {
-    snap({ line: "3", cur: u, banner: `u = ${u}, i topologisk rekkefølge`, what: `${u} har d = ${dT(u)}. Vi kan sende estimatet videre langs ut-kantene.`, why: "Når vi kommer til u, er d[u] allerede riktig." });
+    U = u;
+    push({ line: "3", banner: `u = ${u}, i topologisk rekkefølge`, what: `${u} har d = ${dvOf(d[u])}. Når vi kommer til ${u}, er d[${u}] riktig, fordi alle inn-kanter er behandlet.` });
     for (const [a, v, w] of DAG_EDGES.filter(e => e[0] === u)) {
-      const bedre = d[u] !== Infinity && d[u] + w < d[v];
-      snap({ line: ["4", "5"], cur: u, curEdge: u + "-" + v, banner: `RELAX(${u}, ${v}, ${w}): ${dT(u)} + ${w} mindre enn ${dT(v)}?`, cond: `${v}.d > ${u}.d + ${w}? ${bedre ? "Ja" : "Nei"}`, then: bedre ? `${d[u] + w} < ${dT(v)}, så d[${v}] = ${d[u] + w}.` : `${dT(u)} + ${w} = ${d[u] + w === Infinity ? "∞" : d[u] + w}, ikke mindre enn ${dT(v)}.` });
-      if (bedre) { d[v] = d[u] + w; pi[v] = u; snap({ line: "5", cur: u, curEdge: u + "-" + v, banner: `${v}.d = ${d[v]}, ${v}.π = ${u}`, what: "Vi husker hvilken kant som ga det beste estimatet." }); }
+      V = v; E = u + "-" + v;
+      const sum = d[u] + w, bedre = sum < d[v];
+      push({
+        line: "4", banner: `RELAX(${u}, ${v}): er ${v}.d > ${u}.d + w(${u}, ${v})?`,
+        cond: `${dvOf(d[v])} > ${dvOf(d[u])} + ${wS(w)} = ${dvOf(sum)}? ${bedre ? "Ja" : "Nei"}`,
+        then: bedre ? `Ja: ${v}.d blir ${sum}, og ${v}.π blir ${u}.` : "Nei: ingen endring."
+      });
+      if (bedre) {
+        d[v] = sum; pi[v] = u;
+        push({ line: "5", banner: `${v}.d = ${sum}, og ${v}.π = ${u}`, what: "Vi lagrer den nye verdien og forgjengeren." });
+      }
     }
+    done[u] = true;
+    U = null; V = null; E = null;
+    push({ line: "3", banner: `${u} er behandlet: δ(s, ${u}) = ${dvOf(d[u])}`, what: `Ingen senere kant kan endre ${u}, så ${u} blir svart.` });
   }
-  snap({ line: null, banner: `Ferdig: ${DAG_NAMES.map(n => n + "=" + dT(n)).join(", ")}`, what: "Alle nodene har fått riktig d, med én gjennomgang.", why: "Kjøretiden er Θ(V + E), fordi sorteringen og én gjennomgang av kantene er alt som trengs." });
+  push({ line: null, banner: "Ferdig: " + DAG_NAMES.map(n => n + " = " + dvOf(d[n])).join(", "), what: "π-pilene danner det korteste-vei-treet fra s.", why: "Én gjennomgang gir alle riktige avstander: Θ(V + E)." });
   return out;
 }
 export const DAG_STEPS = dagSteps();
-
 export function SimDag() {
   return (
-    <AlgoPlayer fit title="DAG-Shortest-Paths: topologisk sortering, deretter RELAX langs ut-kanter (lysark 137–141)" steps={DAG_STEPS} codeLines={DAG_CODE} legend={SP_LEG}
-      intro={"I en DAG kan vi sortere nodene topologisk. Da er alle inn-kanter til en node behandlet før noden selv, så vi trenger bare én gjennomgang."}
-      varNotes={[["u", "noden vi sender estimatet fra"], ["d", "beste estimat"]]}
-      render={st => (
-        <div>
-          <GraphBoard nodes={DAG_NODES} edges={DAG_EDGES} directed state={st.state} tags={st.tags} tree={st.tree} cur={st.cur} curEdge={st.curEdge} h={230} />
-          {st.tab && <SpTab names={DAG_NAMES} tab={st.tab} />}
-        </div>
-      )} />
+    <SpSim title="DAG-Shortest-Paths: topologisk sortering, deretter RELAX langs ut-kanter (CLRS figur 22.5)" steps={DAG_STEPS} codeLines={DAG_CODE}
+      legend={[LEG_STATE[0], LEG_STATE[1], LEG_STATE[2], ...LEG_RING, ...LEG_EDGE]}
+      figure={st => <SpFigure st={st} names={DAG_NAMES} />}
+      varNotes={[["u", "noden vi sender estimatet fra"], ["v", "naboen vi sjekker"]]} />
   );
 }
 
-// ---- Korteste vei i treet: Print-Path (pseudokoden er fra forelesning 8, lysark 913–915) ----
+// ---------- Negativ sykel ----------
+export const NEG_POS = { s: { x: 60, y: 130 }, a: { x: 180, y: 60 }, b: { x: 300, y: 130 } };
+export const NEG_NAMES = ["s", "a", "b"];
+export const NEG_EDGES = [["s", "a", 4], ["a", "b", 1], ["b", "a", -3]];
+export function negRun() {
+  const out = [];
+  const pos = NEG_POS;
+  const base = (o, cur, edge, vekt) => {
+    const sc = { nodes: NEG_NAMES.map(n => ({ id: n, x: pos[n].x, y: pos[n].y, state: "w", ringU: cur === n, ringV: false, sub: null, pi: null, tag: null })),
+      edges: NEG_EDGES.map(([a, b, w]) => ({ u: a, v: b, w, kind: edge === a + "-" + b ? "cur" : "plain" })) };
+    out.push(Object.assign(sc, { vars: [["vekt", vekt, null, null, "c-d8"]] }, o));
+  };
+  base({ banner: "Vi vil finne korteste vei fra s til b", what: "Vekten på en vei er summen av kantvektene. Kanten b → a har vekt −3.", why: "En negativ kant kan gjøre en vei billigere." }, null, null, "–");
+  base({ banner: "s → a: 0 + 4 = 4", what: "Vi er i a med vekt 4.", why: "Første kant på veien." }, "a", "s-a", "4");
+  base({ banner: "a → b: 4 + 1 = 5", what: "Vi er i b med vekt 5. Dette er en vei fra s til b.", why: "Er det den korteste veien?" }, "b", "a-b", "5");
+  base({ banner: "b → a: 5 + (−3) = 2", what: "Vi er tilbake i a med vekt 2 (4 + 1 − 3). Sykelen a → b → a har vekt 1 + (−3) = −2.", why: "Sykelen har negativ vekt, så den gjør veien kortere." }, "a", "b-a", "2");
+  base({ banner: "a → b: 2 + 1 = 3", what: "Vi er i b med vekt 3. Forrige gang var det 5.", why: "Vi kan fortsette rundt sykelen." }, "b", "a-b", "3");
+  base({ banner: "b → a: 3 + (−3) = 0", what: "Vekten har gått ned igjen, til 0. Hver runde rundt sykelen gir −2.", why: "Vekten synker for hver runde." }, "a", "b-a", "0");
+  base({ banner: "Hver runde gir −2, så vekten går mot −∞", what: "Det finnes ingen korteste vei til b, fordi vi kan gjøre veien kortere uten slutt.", why: "Korteste vei er bare veldefinert når det ikke finnes negative sykler på veien.", then: "δ(s, b) = −∞. Negativ sykel på en vei fra s til b." }, null, null, "→ −∞");
+  return out;
+}
+export const NEG_STEPS = negRun();
+export const NEG_CODE = [];
+export function SimNegSykel() {
+  return (
+    <SpSim title="Negativ sykel: korteste vei finnes ikke" steps={NEG_STEPS} codeLines={null}
+      legend={[...LEG_RING.slice(0, 1), ...LEG_EDGE.slice(0, 1)]}
+      figure={st => <SpGraph nodes={st.nodes} edges={st.edges} W={380} H={230} />}
+      varNotes={[["vekt", "summen av kantene vi har gått så langt"]]} />
+  );
+}
+
+// ---------- PRINT-PATH ----------
 export const PATH_CODE = [
   { hdr: true, t: "PRINT-PATH(G, s, v)" },
-  { n: "1", ln: 1, t: "if v == s", m: "Er vi framme ved startnoden?" },
-  { n: "2", ln: 2, t: "  print s", m: "Ja: skriv ut s, som første node i stien." },
-  { n: "3", ln: 3, t: "elseif v.π == NIL", m: "Har v ingen forelder? Da finnes det ingen sti fra s til v." },
-  { n: "4", ln: 4, t: "  print “no path from” s “to” v", m: "Skriv ut at stien ikke finnes." },
-  { n: "5", ln: 5, t: "else PRINT-PATH(G, s, v.π)", m: "Skriv først ut stien til forelderen, rekursivt." },
-  { n: "6", ln: 6, t: "  print v", m: "Så skriver vi ut v, etter forelderen." }
+  { n: "1", ln: 1, t: "if v == s" },
+  { n: "2", ln: 2, t: "  print s" },
+  { n: "3", ln: 3, t: "elseif v.π == NIL" },
+  { n: "4", ln: 4, t: "  print “no path from” s “to” v" },
+  { n: "5", ln: 5, t: "else PRINT-PATH(G, s, v.π)" },
+  { n: "6", ln: 6, t: "  print v" }
 ];
-PATH_CODE.forEach(l => { if (l.m) l.m = cv(l.m); });
 
-export function pathSteps(target, pi) {
+export function pathSteps(target, pi, dFinal) {
   const out = [];
   const chain = [target];
-  while (pi[chain[chain.length - 1]] && pi[chain[chain.length - 1]] !== "s") chain.push(pi[chain[chain.length - 1]]);
-  if (pi[chain[chain.length - 1]] === "s") chain.push("s");
-  const tree = Object.keys(pi).filter(k => pi[k]).map(k => pi[k] + "-" + k);
+  while (pi[chain[chain.length - 1]] && pi[chain[chain.length - 1]] !== null) chain.push(pi[chain[chain.length - 1]]);
   const printed = [];
-  const base = o => spSnap(out, Object.assign({ state: {}, tree: tree, printed: printed.slice() }, o));
-  base({ line: "1", banner: `PRINT-PATH(G, s, ${target}): er ${target} lik s?`, what: `Vi følger π-pilene bakover fra ${target}.`, why: "Stien skrives ut bakfra, men vises forfra." });
+  const order = {};
+  const names = SP_NAMES;
+  const push = (o, cur, edge, pr) => {
+    const sc = scene(names, SP_POS, SP_EDGES, dFinal, pi, {
+      state: () => "b", sub: n => "δ=" + dvOf(dFinal[n]), U: cur, V: null, E: edge,
+      tag: n => (order[n] ? String(order[n]) : null)
+    });
+    out.push(Object.assign(sc, { vars: [["v", cur || "–", null, null, "c-v8"], ["utskrift", printed.length ? printed.join(" → ") : "–", null, null, ""]] }, o));
+  };
+  push({ line: "1", banner: `PRINT-PATH(G, s, ${target}): er ${target} lik s?`, what: `Vi følger π-pilene bakover fra ${target}, og skriver ut stien forfra.`, why: "Den siste noden vi kommer til, er s, og den skrives ut først." }, target, pi[target] ? pi[target] + "-" + target : null, false);
   for (let k = 0; k < chain.length - 1; k++) {
     const v = chain[k], p = chain[k + 1];
-    base({ line: ["3", "5"], cur: v, curEdge: p + "-" + v, banner: `${v} ≠ s, og v.π = ${p}`, what: `Skriv først ut stien til ${p}, rekursivt. Så skriver vi ut ${v}.` });
+    push({ line: ["3", "5"], banner: `${v} ≠ s, og ${v}.π = ${p}`, what: `Skriv først ut stien til ${p}, rekursivt. Så skriver vi ut ${v}.` }, v, p + "-" + v, false);
   }
-  base({ line: ["1", "2"], cur: "s", banner: "v == s: print s", what: "Vi er framme ved startnoden, så vi skriver den ut først.", why: "Nå kommer stien tilbake, fra s og framover." });
+  order.s = 1;
   printed.push("s");
+  push({ line: ["1", "2"], banner: "v == s: print s", what: "Vi er framme ved startnoden, så vi skriver den ut først." }, "s", null, true);
   for (let k = chain.length - 2; k >= 0; k--) {
     const v = chain[k];
     printed.push(v);
-    base({ line: "6", cur: v, curEdge: pi[v] + "-" + v, banner: `print ${v}`, what: `Stien er nå ${printed.join(" → ")}.`, why: "Hver node skrives ut etter forelderen sin." });
+    order[v] = printed.length;
+    push({ line: "6", banner: `print ${v}`, what: `Stien er nå ${printed.join(" → ")}.`, why: `Hver node skrives ut etter forelderen sin. Forelderen til ${v} er ${pi[v]}.` }, v, pi[v] + "-" + v, true);
   }
   return out;
 }
 export const PATH_TARGET = "x";
 export const PATH_STEPS = (() => {
-  const steps = spDijkstra(SP_NAMES, SP_EDGES, "s");
-  const last = steps[steps.length - 1].tree;
-  const pi = {}; SP_NAMES.forEach(n => { pi[n] = null; });
-  last.forEach(e => { const [a, b] = e.split("-"); pi[b] = a; });
-  return pathSteps(PATH_TARGET, pi);
+  const steps = dijkstraSteps(SP_NAMES, SP_POS, SP_EDGES, "s");
+  const last = steps[steps.length - 1];
+  const pi = {};
+  SP_NAMES.forEach(n => { pi[n] = null; });
+  last.edges.forEach(e => { if (e.kind === "tree") pi[e.v] = e.u; });
+  const dF = { s: 0, t: 8, x: 9, y: 5, z: 7 };
+  return pathSteps(PATH_TARGET, pi, dF);
 })();
 
 export function SimPathRebuild() {
   return (
-    <AlgoPlayer fit title="Korteste vei ut fra π: følg forgjengerne bakover, og skriv ut forfra" steps={PATH_STEPS} codeLines={PATH_CODE} legend={SP_LEG}
-      intro={"π-pilene fra Dijkstra danner treet av korteste veier. For å skrive ut stien til x, følger vi π bakover til s, og skriver ut nodene forfra."}
-      varNotes={[["v", "noden vi ser på"], ["π", "forelderen i treet"]]}
-      render={st => (
-        <div>
-          <GraphBoard nodes={SP_NODES} edges={SP_EDGES} directed state={st.state} tags={st.tags} tree={st.tree} cur={st.cur} curEdge={st.curEdge} h={250} />
-          <div className="small" style={{ fontWeight: 700 }}>Utskrift: {st.printed && st.printed.length ? st.printed.join(" → ") : "–"}</div>
-        </div>
-      )} />
+    <SpSim title="Korteste vei ut fra π: følg forgjengerne bakover, og skriv ut forfra" steps={PATH_STEPS} codeLines={PATH_CODE}
+      legend={[LEG_STATE[2], ...LEG_RING.slice(0, 1), ...LEG_EDGE]}
+      figure={st => <SpGraph nodes={st.nodes} edges={st.edges} />}
+      varNotes={[["v", "noden vi ser på"], ["π", "forelderen i treet"]]} />
   );
 }
 
-// Forgjengerne fra den siste Dijkstra-tilstanden: "a-b" betyr π[b] = a.
-export const SP_PI = (() => { const m = {}; DJ_STEPS[DJ_STEPS.length - 1].tree.forEach(e => { const p = e.split("-"); m[p[1]] = p[0]; }); return m; })();
-export const SP_ADJ = {};
-SP_NAMES.forEach(n => { SP_ADJ[n] = []; });
+export const SP_PI = (() => {
+  const m = {};
+  DJ_STEPS[DJ_STEPS.length - 1].edges.forEach(e => { if (e.kind === "tree") m[e.v] = e.u; });
+  return m;
+})();
