@@ -14,7 +14,7 @@ export const SRC_22D = { oppg: "2022.des.tdt4120.oppg.no.pdf", oppgUrl: "https:/
 
 export const EXAM_CARDS_PART_1 = [
   {
-    id: "e23a-1", lecture: 1, theme: 4, year: 2023, term: "10. august 2023", oppg: 1,
+    id: "e23a-1", lecture: 1, theme: 2, year: 2023, term: "10. august 2023", oppg: 1,
     fig: { f: "n2", title: "Antall tester i Fung-Sort", bands: [{ type: "Theta", g: "n2", c: 0.5, c2: 2 }], xMax: 8, interactive: false, math: "0,5·n² ≤ n² ≤ 2·n²  for alle n  ⇒  Θ(n²)" },
     title: "Kjøretiden til Fung-Sort", source: SRC_23A,
     text: ["Algoritme 1 sorterer tabellen A[1: n]. Hva er kjøretiden, som funksjon av n?", "Oppgi svaret i asymptotisk notasjon."],
@@ -42,7 +42,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "Den ytre løkken kjører n ganger, og for hver av dem kjører den indre n ganger: n · n = $n^2$ tester. Ingen tidlig stopp, så kjøretiden er $\\Theta(n^2)$."
   },
   {
-    id: "e23a-9", lecture: 1, theme: 4, year: 2023, term: "10. august 2023", oppg: 9,
+    id: "e23a-9", lecture: 1, theme: 5, year: 2023, term: "10. august 2023", oppg: 9,
     fig: { f: "2^n", title: "Antall passord med k = 2 og n tegn", bands: [{ type: "O", g: "2^n", c: 1 }], xMax: 8, interactive: false, math: "2ⁿ ≤ 1 · kⁿ  for alle n  ⇒  O(kⁿ)" },
     title: "Brute force-passord", source: SRC_23A,
     text: ["Du skal finne et passord som består av n tegn fra et alfabet av størrelse k. Du prøver ett og ett passord (brute force). Hvor mange passord må du prøve før du finner det rette? Oppgi svaret i asymptotisk notasjon.", "Du kan anta at du kjenner både n og k."],
@@ -67,7 +67,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "Det finnes [[green:k]]ⁿ mulige passord. I verste tilfelle må du prøve alle, så antallet er $\\mathcal{O}([[green:k]]^n)$."
   },
   {
-    id: "e25d-2", lecture: 1, theme: 4, year: 2025, term: "15. desember 2025", oppg: 2,
+    id: "e25d-2", lecture: 1, theme: 5, year: 2025, term: "15. desember 2025", oppg: 2,
     fig: { f: "n3p", title: "Θ(n³) betyr at n³ er både øvre og nedre grense", bands: [{ type: "Theta", g: "n3", c: 1, c2: 2 }], xMax: 8, math: "n³ ≤ n³ + n² + n ≤ 2·n³  for n ≥ 2" },
     title: "Lurvik velger O, Ω eller Θ", source: SRC_25D,
     text: ["Din venn Lurvik har klart å vise at to av følgende beskrivelser av kjøretiden til en algoritme er korrekte, men han husker ikke hvilke to:", "1. T(n) = O(n³)   2. T(n) = Ω(n³)   3. T(n) = Θ(n³)", "Sjefen hans har bedt ham velge ut én av beskrivelsene, og nå har Lurvik bedt deg om hjelp. Hvilken av de tre velger du (nummer 1, 2 eller 3)? Forklar kort hvorfor dette er et godt valg."],
@@ -157,7 +157,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "Insertion-Sort er [[orange:$\\mathcal{O}(n^2)$]] i verste tilfelle og [[teal:$\\Omega(n)$]] i beste tilfelle."
   },
   {
-    id: "e25d-12", lecture: 1, theme: 4, year: 2025, term: "15. desember 2025", oppg: 12,
+    id: "e25d-12", lecture: 1, theme: 2, year: 2025, term: "15. desember 2025", oppg: 12,
     fig: { f: "n3p", title: "Tre nøstede løkker", bands: [{ type: "Theta", g: "n3", c: 1, c2: 2 }], xMax: 8, math: "n + n² + n³ = Θ(n³)" },
     title: "Tre nøstede løkker", source: SRC_25D,
     text: ["Hvor mye øker m om du utfører følgende prosedyre?", "Oppgi svaret i Θ-notasjon, som funksjon av n. Forklar kort."],
@@ -185,7 +185,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "Linje 2 gir [[blue:n]], linje 4 gir [[purple:$n^2$]], linje 6 gir [[pink:$n^3$]]. Summen er [[green:$\\Theta(n^3)$]]."
   },
   {
-    id: "e25d-13", lecture: 1, theme: 4, year: 2025, term: "15. desember 2025", oppg: 13,
+    id: "e25d-13", lecture: 1, theme: 2, year: 2025, term: "15. desember 2025", oppg: 13,
     fig: { f: "2^n", title: "Summen 2ⁿ − 1 er Θ(2ⁿ)", bands: [{ type: "Theta", g: "2^n", c: 0.5, c2: 1 }], xMax: 10, math: "½·2ⁿ ≤ 2ⁿ − 1 ≤ 2ⁿ  for n ≥ 1" },
     title: "Løkke der k dobles", source: SRC_25D,
     text: ["Hvor mye øker m om du utfører følgende prosedyre?", "Oppgi svaret i Θ-notasjon, som funksjon av n. Forklar kort."],
@@ -237,7 +237,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "Beste tilfelle $\\Theta(n)$, verste tilfelle [[orange:$\\Theta(kn)$]]. Prosedyren er Insertion-Sort med en grense på k flytt per element."
   },
   {
-    id: "e24d-9", lecture: 1, theme: 4, year: 2024, term: "9. desember 2024", oppg: 9,
+    id: "e24d-9", lecture: 1, theme: 2, year: 2024, term: "9. desember 2024", oppg: 9,
     fig: { f: "n", title: "Ytre løkke er Ω(n)", bands: [{ type: "Omega", g: "n", c: 1 }], xMax: 10, interactive: false, math: "Vi vet bare en nedre grense: Ω(n)" },
     title: "To løkker med Ω og O", source: SRC_24D,
     text: ["Hva er kjøretiden til følgende prosedyre, som funksjon av n?", "1 for i = 1 to Ω(n)", "2   for j = 1 to O(n)", "3     print \"Hello, world!\"", "De asymptotiske operatorene representerer her ukjente men reelle funksjoner, på samme måte som når de f.eks. brukes i aritmetiske uttrykk."],
@@ -295,7 +295,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "Beste tilfelle for Insertion-Sort er [[teal:$\\Theta(n)$]], fordi hvert element bare testes én gang."
   },
   {
-    id: "e22d-5", lecture: 1, theme: 4, year: 2022, term: "19. desember 2022", oppg: 5,
+    id: "e22d-5", lecture: 1, theme: 2, year: 2022, term: "19. desember 2022", oppg: 5,
     fig: { f: "n2+5n", title: "Nedre og øvre grense", bands: [{ type: "Omega", g: "n2", c: 1 }, { type: "O", g: "n3", c: 1 }], xMax: 12, interactive: false, math: "Ω(n²) ≤ f(n) ≤ O(n³)" },
     title: "Nedre og øvre grense for et sammensatt uttrykk", source: SRC_22D,
     text: ["Gi nedre og øvre asymptotiske grenser for uttrykket n + Θ(n²) + O(n³)."],
@@ -317,7 +317,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "Uttrykket er [[green:$\\Omega(n^2)$ og $\\mathcal{O}(n^3)$]]."
   },
   {
-    id: "e22d-6", lecture: 1, theme: 4, year: 2022, term: "19. desember 2022", oppg: 6,
+    id: "e22d-6", lecture: 1, theme: 2, year: 2022, term: "19. desember 2022", oppg: 6,
     fig: { f: "n2+5n", title: "Nedre grense Ω(n²)", bands: [{ type: "Omega", g: "n2", c: 1 }], xMax: 12, interactive: false, math: "n² ≤ n² + 5n  for alle n ≥ 1" },
     title: "Forenkle Ω-uttrykket", source: SRC_22D,
     text: ["Forenkle uttrykket Ω(n + Θ(n²) + O(n³))."],
@@ -338,7 +338,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "$\\Omega(n + \\Theta(n^2) + \\mathcal{O}(n^3))$ forenkles til [[green:$\\Omega(n^2)$]]."
   },
   {
-    id: "e26a-5", lecture: 1, theme: 4, year: 2026, term: "3. august 2026", oppg: 5,
+    id: "e26a-5", lecture: 1, theme: 5, year: 2026, term: "3. august 2026", oppg: 5,
     fig: { f: "2^(n+1)", title: "2ⁿ⁺¹ = O(2ⁿ)", bands: [{ type: "O", g: "2^n", c: 2 }], xMax: 8, math: "2ⁿ⁺¹ = 2 · 2ⁿ ≤ 2 · 2ⁿ  for alle n ≥ 1" },
     title: "Er 2ⁿ⁺¹ = O(2ⁿ)?", source: SRC_26A,
     text: ["Stemmer følgende påstand?", "2ⁿ⁺¹ = O(2ⁿ)", "Forklar kort."],
@@ -358,7 +358,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "[[green:Ja]]: $2^{n+1} = 2 \\cdot 2^n$, og $c = 2$ gjør ulikheten sann for alle $n \\geq 1$."
   },
   {
-    id: "e26a-6", lecture: 1, theme: 4, year: 2026, term: "3. august 2026", oppg: 6,
+    id: "e26a-6", lecture: 1, theme: 5, year: 2026, term: "3. august 2026", oppg: 6,
     fig: { f: "4^n", title: "4ⁿ er ikke O(2ⁿ)", bands: [{ type: "O", g: "2^n", c: 4 }], xMax: 6, math: "4ⁿ ≤ 4 · 2ⁿ  ⇔  2ⁿ ≤ 4  holder bare for n ≤ 2" },
     title: "Er 4ⁿ = O(2ⁿ)?", source: SRC_26A,
     text: ["Stemmer følgende påstand?", "4ⁿ = O(2ⁿ)", "Forklar kort."],

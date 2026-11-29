@@ -221,7 +221,7 @@ export const LEC_OVERVIEW = {
 
 // Hvilke begreper som hører til hvilket tema (rekkefølge som i temaene; tom liste betyr ingen nye begreper).
 export const LEC_MAP = {
-  "1": [["Algoritme", "RAM-modellen"], ["Induksjon", "Løkkeinvariant"], ["Insertion-Sort"], ["O", "Ω", "Θ", "o og ω", "Best-case, worst-case, average-case"], []],
+  "1": [["Algoritme", "Problem", "Instans"], ["n", "Operasjon", "RAM-modellen"], ["Induksjon", "Løkkeinvariant"], ["Insertion-Sort", "Best-case, worst-case, average-case"], ["O", "Ω", "Θ", "o og ω"], [], []],
   "2a": [["Array"], ["Stakk (stack)", "Kø (queue)"], ["Lenket liste"], ["Hashtabell"], ["Tabelldobling"], []],
   "2b": [["Søkeproblem", "Beslutningsproblem", "Optimeringsproblem"], ["Reduksjon"], ["Dekomponering"], []],
   "3": [["Rekursjon", "Divide-and-Conquer"], ["Rekurrens", "Substitusjon", "Rekursjonstre"], ["Binærsøk (Bisect)"], ["Merge-Sort"], ["Quicksort", "Randomized-Quicksort"], ["Masterteoremet"], []],

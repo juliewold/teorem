@@ -7,7 +7,7 @@ export const SRC_OV1 = { oppg: "Øving 1, INGInious", oppgUrl: "https://drive.go
 
 export const EXAM_CARDS_PART_11 = [
   {
-    id: "ov1-2", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 2, practice: true, ovNo: "1",
+    id: "ov1-2", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 2, practice: true, ovNo: "1",
     title: "Hvilke logaritmer stemmer?", source: SRC_OV1,
     text: ["Hvilke av disse utsagnene om logaritmer stemmer?"],
     multi: true,
@@ -38,7 +38,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "Riktig: $\\log_2 1024 = 10$, $\\log_a a^n = n$ og $\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$. Feil: $\\log_a b < \\log_{a+1} b$ og $\\log_3 126 \\approx 5.2$."
   },
   {
-    id: "ov1-3", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 3, practice: true, ovNo: "1",
+    id: "ov1-3", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 3, practice: true, ovNo: "1",
     title: "Hva må gjelde når a mod n = 1?", source: SRC_OV1,
     text: ["Hvilket av disse utsagnene må stemme, gitt at $a \\bmod n = 1$?"],
     options: [
@@ -63,7 +63,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "$a = x \\cdot n + 1$, altså $a - 1 = x \\cdot n$. Derfor er $a - 1$ delelig på $n$."
   },
   {
-    id: "ov1-4", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 4, practice: true, ovNo: "1",
+    id: "ov1-4", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 4, practice: true, ovNo: "1",
     title: "Rekkefølgen av kjøretidsklasser", source: SRC_OV1,
     text: ["Velg alternativet som ordner kjøretidsklassene i stigende rekkefølge. Med linearitmisk menes $\\Theta(n \\lg n)$."],
     options: [
@@ -88,7 +88,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "Rekkefølgen er konstant, logaritmisk, lineær, linearitmisk, kvadratisk, kubisk, eksponentiell, faktoriell."
   },
   {
-    id: "ov1-5", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 5, practice: true, ovNo: "1",
+    id: "ov1-5", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 5, practice: true, ovNo: "1",
     title: "Er $f(n) = \\lg(n^{\\lg 5})$ og $g(n) = \\lg(5^{\\lg n})$ like?", source: SRC_OV1,
     text: ["La $f(n) = \\lg(n^{\\lg 5})$ og $g(n) = \\lg(5^{\\lg n})$. Hvilke av disse utsagnene stemmer?"],
     multi: true,
@@ -116,7 +116,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "Riktig: $\\Omega$, $O$ og $\\Theta$. Feil: $o$ og $\\omega$. Grunnen er at $f(n) = g(n) = \\lg 5 \\cdot \\lg n$."
   },
   {
-    id: "ov1-6", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 6, practice: true, ovNo: "1",
+    id: "ov1-6", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 6, practice: true, ovNo: "1",
     title: "Er $f(n) = n^2 \\lg n + n + n \\lg n$ og $g(n) = n^2$ like?", source: SRC_OV1,
     text: ["La $f(n) = n^2 \\lg n + n + n \\lg n$ og $g(n) = n^2$. Hvilke av disse utsagnene stemmer?"],
     multi: true,
@@ -146,7 +146,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "Riktig: $f(n) = \\omega(g(n))$ og $g(n) = O(f(n))$. Forklaringen er at $f(n)/g(n) = \\lg n + \\dfrac{1}{n} + \\dfrac{\\lg n}{n}$ går mot uendelig."
   },
   {
-    id: "ov1-7", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 7, practice: true, ovNo: "1",
+    id: "ov1-7", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 7, practice: true, ovNo: "1",
     title: "Kjøretiden til Insertion-Sort", source: SRC_OV1,
     text: ["Hvilket av disse uttrykkene beskriver kjøretiden til Insertion-Sort?"],
     code: ["Insertion-Sort(A, n)", "1  for i = 2 to n", "2    key = A[i]", "3    j = i − 1", "4    while j > 0 and A[j] > key", "5      A[j + 1] = A[j]", "6      j = j − 1", "7    A[j + 1] = key"],
@@ -173,7 +173,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "$O(n^2)$. Insertion-Sort er $\\Omega(n)$ i beste tilfelle og $O(n^2)$ i verste tilfelle, så $O(n^2)$ gjelder for alle input."
   },
   {
-    id: "ov1-9", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 9, practice: true, ovNo: "1",
+    id: "ov1-9", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 9, practice: true, ovNo: "1",
     title: "Kjøretiden til Dual-Sort", source: SRC_OV1,
     text: ["En tenkt sorteringsalgoritme, DUAL-SORT, sorterer en tabell, A = ⟨a₁, a₂, …, aₙ⟩, ved å iterere over tabellen ⌊n/2⌋ ganger. I hver iterasjon, i, finner algoritmen det minste og største elementet i ⟨aᵢ, aᵢ₊₁, …, aₙ₋ᵢ₊₁⟩ og bytter om aᵢ og aₙ₋ᵢ₊₁ med henholdsvis det minste og største elementet.", "Hvilket uttrykk beskriver kjøretiden til DUAL-SORT mest nøyaktig?"],
     options: [
@@ -202,7 +202,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "$\\Theta(n^2)$. Antall runder er $\\lfloor n/2 \\rfloor$, og hver runde ser på $n - 2i + 2$ elementer. Summen er $\\Theta(n^2)$."
   },
   {
-    id: "ov1-12", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 12, practice: true, ovNo: "1",
+    id: "ov1-12", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 12, practice: true, ovNo: "1",
     title: "Forenkle $O(n^2) + \\Theta(n^3)$", source: SRC_OV1,
     text: ["Forenkle uttrykket $O(n^2) + \\Theta(n^3)$ til det enkleste ekvivalente uttrykket som ikke mister presisjon."],
     options: [
@@ -227,7 +227,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "$\\Theta(n^3)$. Leddet $n^3$ dominerer, så $n^2$ kan fjernes."
   },
   {
-    id: "ov1-13", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 13, practice: true, ovNo: "1",
+    id: "ov1-13", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 13, practice: true, ovNo: "1",
     title: "Forenkle $\\Omega(n^2) + \\Theta(n^3)$", source: SRC_OV1,
     text: ["Forenkle uttrykket $\\Omega(n^2) + \\Theta(n^3)$."],
     options: [
@@ -249,10 +249,10 @@ export const EXAM_CARDS_PART_11 = [
     traps: [
       { t: "$\\Theta(n^3)$", why: "Det er ikke sikkert kjøretiden er $\\Theta(n^3)$. $\\Omega(n^2)$-leddet kan være større enn $n^3$." }
     ],
-    answer: "$\\Omega(n^3)$. Leddet $\\Theta(n^3)$ gir en nedre grense, og $\\Omega(n^2)$ kan være større."
+    answer: "$\\Omega(n^3)$. $\\Theta(n^3)$ gir alltid et ledd av størrelse $n^3$, og $\\Omega(n^2)$ sier bare at det finnes et ledd på minst $n^2$. Derfor er svaret $\\Omega(n^3)$."
   },
   {
-    id: "ov1-14", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 14, practice: true, ovNo: "1",
+    id: "ov1-14", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 14, practice: true, ovNo: "1",
     title: "Forenkle $O(n^3) \\cdot \\Omega(n) + \\Theta(\\lg \\lg n)$", source: SRC_OV1,
     text: ["Forenkle uttrykket $O(n^3) \\cdot \\Omega(n) + \\Theta(\\lg \\lg n)$."],
     options: [
@@ -279,7 +279,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "$\\Omega(\\lg \\lg n)$. Vi kan ikke gi en øvre grense, men leddet $\\Theta(\\lg \\lg n)$ gir alltid en nedre grense."
   },
   {
-    id: "ov1-17", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 17, practice: true, ovNo: "1",
+    id: "ov1-17", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 17, practice: true, ovNo: "1",
     title: "Forenkle $O(n^a) + \\Omega(n^b / n^3) + \\Theta(n^{10} / n^c)$", source: SRC_OV1,
     text: ["Forenkle uttrykket $O(n^a) + \\Omega(n^b / O(n^3)) + \\Theta(n^{10} / \\Theta(n^c))$, der $a, b, c \\in [4, 7]$."],
     options: [
@@ -310,7 +310,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "$\\Omega(n^{b-3} + n^{10-c})$. Brøkene blir $\\Omega(n^{b-3})$ og $\\Theta(n^{10-c})$, og $O(n^a)$ faller bort."
   },
   {
-    id: "ov1-19", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 19, practice: true, ovNo: "1",
+    id: "ov1-19", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 19, practice: true, ovNo: "1",
     title: "Beste og verste tilfelle", source: SRC_OV1,
     text: ["Kjøretiden til en algoritme kan skrives som $\\Omega(n) + \\Theta(n^2 \\lg n) + O(n^3)$. La $B(n)$ være kjøretiden i beste tilfelle og $W(n)$ kjøretiden i verste tilfelle. Hvilke utsagn stemmer?"],
     multi: true,
@@ -339,7 +339,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "$W(n) = \\Omega(n)$ og $B(n) = \\omega(n^2)$. Leddet $\\Theta(n^2 \\lg n)$ gir en nedre grense, og ingen øvre grense er gitt. Derfor kan vi ikke si noe eksakt om kjøretiden."
   },
   {
-    id: "ov1-20", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 20, practice: true, ovNo: "1",
+    id: "ov1-20", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 20, practice: true, ovNo: "1",
     title: "Kjøretiden til K-LARGEST", source: SRC_OV1,
     text: ["Gitt en usortert tabell, A = ⟨a₁, a₂, …, aₙ⟩, hvor aᵢ > 0, ønsker vi å finne summen av de k største tallene i tabellen (1 ⩽ k ⩽ n). For å løse dette problemet har algoritmen K-LARGEST blitt laget:", "Hvilke uttrykk beskriver kjøretiden til K-LARGEST?"],
     code: ["K-Largest(A, k, n)", "1  let B[1:k] be a new array", "2  for i = 1 to k", "3    B[i] = 0", "4  for i = 1 to n", "5    if A[i] > B[1]", "6      B[1] = A[i]", "7      j = 2", "8      while j ≤ k and B[j−1] > B[j]", "9        exchange B[j−1] with B[j]", "10       j = j + 1", "11 sum = 0", "12 for i = 1 to k", "13   sum = sum + B[i]", "14 return sum"],
@@ -370,7 +370,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "Riktig: $O(n^2)$, $O(nk)$ og $\\Omega(n + k^2)$. Verste tilfelle er $O(nk)$, og beste tilfelle er $\\Omega(n + k^2)$."
   },
   {
-    id: "ov1-21", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 21, practice: true, ovNo: "1",
+    id: "ov1-21", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 21, practice: true, ovNo: "1",
     title: "Labyrintutforskning med CAN-ESCAPE", source: SRC_OV1,
     text: ["Gitt en labyrint uten sykler, slik som denne, ønsker vi å finne ut om det fra inngangen er mulig å komme seg til utgangen. Til dette er algoritmen CAN-ESCAPE laget. Den tar inn en labyrint, M, og en lokasjon, ℓ = (x, y, direction), der direction er retningen man skal gå fra lokasjonen (øst, vest, nord eller sør).", "Gitt at labyrinten har størrelse n × n, hva er den mest nøyaktige beskrivelsen du kan gi av kjøretiden til CAN-ESCAPE i verste tilfelle?", "Hjelpeprosedyrer: IS-GOAL(ℓ) returnerer TRUE hvis ℓ er utgangen, ellers FALSE. Kjøretid O(1). EXPLORE(M, ℓ) beveger seg fra ℓ i retningen ℓ.direction til et kryss, utgangen eller enden av en blindvei, og returnerer stedet. Kjøretid O(k), der k er antall ruter den går over. POSSIBLE-DIRECTIONS(M, ℓ) returnerer alle lovlige retninger fra ℓ, unntatt ℓ.direction. Kjøretid O(1).", "Merk: Labyrinten har ingen sykler. Derfor kan man ikke nå samme plass to ganger, så lenge man aldri går tilbake i retningen man kom fra."],
     code: ["Can-Escape(M, ℓ)", "1  let S be a new stack", "2  Push(S, ℓ)", "3  while not Stack-Empty(S)", "4    ℓ = Pop(S)", "5    ℓ_new = Explore(M, ℓ)", "6    if Is-Goal(ℓ_new)", "7      return True", "8    for direction in Possible-Directions(M, ℓ_new)", "9      let ℓ_copy be a new location", "10     ℓ_copy.x = ℓ_new.x", "11     ℓ_copy.y = ℓ_new.y", "12     ℓ_copy.direction = direction", "13     Push(S, ℓ_copy)", "14 return False"],
@@ -399,7 +399,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "$O(n^2)$. Det er høyst $n^2$ ruter, og hver rute besøkes høyst én gang."
   },
   {
-    id: "ov1-15", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 15, practice: true, ovNo: "1",
+    id: "ov1-15", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 15, practice: true, ovNo: "1",
     title: "Hvilke uttrykk passer på høyre side?", source: SRC_OV1,
     text: ["Betrakt ligningen Ω(n²) + Θ(n² lg n) = ?", "Hvilke av uttrykkene passer på høyre side?"],
     multi: true,
@@ -425,7 +425,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "Riktig: $O(n \\lg n) + \\Omega(n)$, $\\Omega(n^2 \\lg n)$, $\\Omega(n^2)$ og $\\Omega(1) + \\Theta(n^2 \\lg n)$. Feil: $\\Theta(n^2 \\lg n)$, $\\Omega(n^2 \\lg n) + \\Theta(n^3)$ og $O(n^4)$."
   },
   {
-    id: "ov1-16", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 16, practice: true, ovNo: "1",
+    id: "ov1-16", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 16, practice: true, ovNo: "1",
     title: "Hvilke uttrykk passer på høyre side?", source: SRC_OV1,
     text: ["Betrakt ligningen Θ(n²) + O(lg n) = ?", "Hvilke av uttrykkene passer på høyre side?"],
     multi: true,
@@ -451,7 +451,7 @@ export const EXAM_CARDS_PART_11 = [
     answer: "Riktig: $\\Theta(n^2) + O(n^3)$, $O(n!)$, $\\Theta(n^2)$ og $\\Omega(n)$. Feil: $O(\\lg n)$, $\\Theta(n^3) + O(n \\lg n)$ og $\\Theta(n^3)$."
   },
   {
-    id: "ov1-18", lecture: 1, theme: 5, year: 0, term: "Øving 1", oppg: 18, practice: true, ovNo: "1",
+    id: "ov1-18", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 18, practice: true, ovNo: "1",
     title: "Gjennomsnittlig kjøretid og asymptotisk notasjon", source: SRC_OV1,
     text: ["En algoritme har gjennomsnittlig kjøretid A(n).", "Hvilket utsagn stemmer om kjøretiden mer generelt?"],
     options: [
