@@ -122,7 +122,7 @@ export function SpGraph({ nodes, edges, W = 380, H = 250 }) {
             {n.ringU && <circle cx={n.x} cy={n.y} r={SP_R + 6} fill="none" stroke={SPC.u} strokeWidth="3" strokeDasharray="5 3" />}
             <circle cx={n.x} cy={n.y} r={SP_R} fill={st.fill} stroke={st.stroke} strokeWidth="2" />
             <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="800" style={{ fill: st.text }}>{n.id}</text>
-            {n.tag && <text x={n.x - SP_R - 6} y={n.y - 7} textAnchor="end" fontSize="13" fontWeight="800" fill={SPC.Q} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.tag}</text>}
+            {n.tag && <text x={n.tagTop ? n.x : n.x - SP_R - 6} y={n.tagTop ? n.y - SP_R - 24 : n.y - 7} textAnchor={n.tagTop ? "middle" : "end"} fontSize="16" fontWeight="900" fill={n.tagCol || SPC.Q} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.tag}</text>}
             {n.sub && (
               <text x={n.x} y={n.y - SP_R - 8} textAnchor="middle" fontSize="14" fontWeight="800" fill={SPC.d} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.sub}</text>
             )}
