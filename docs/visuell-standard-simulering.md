@@ -147,3 +147,17 @@ Dette er referansen for neste chat. Insertion-Sort, Binærsøk, Merge-Sort, Quic
 - Ingen etikett ligger utenfor sitt bånd, og ingen båndramme krysser en tallboks eller en markør.
 - Ingenting ligger utenfor figurens synlige flate.
 Kjør det for lys og mørk modus, og for Mac og iPad. Skriptet er midlertidig, og slettes før commit.
+
+## Erfaringer fra forelesning 4 (2026-11-29)
+
+Disse er gjeldende for alle kommende forelesninger. Se også `docs/tdt4120-pedagogisk-standard.md`.
+
+- **Kallstripen** (`CallHeader` i `lec4-felles.tsx`) står øverst i simuleringen, over figuren. Den har fem linjer: kall, input og parametere, variabler, idé og returnerer. Variabler i teksten skrives som `[[K:tekst]]` og får samme farge som i variabelpanelet. Kallstripen er kompakt: ingen figur eller seksjon ekstra.
+- **Variabelpanelet** viser navn, verdi og en kort forklaring (`desc`) der variabelen brukes.
+- **Mac-kodevinduets tittel** er algoritmens navn. Den gule linjen er steget som vises.
+- **Gule bokser:** `{{K:verdi}}` er en tallboks i variabelens farge, og `{{pK:verdi}}` er en indeks-pille. Formler i eq-linjen får automatisk farge for variablene, mens vanlig tekst bare får bokser der det er merket.
+- **Tallbokser og indeks** er de samme i figur, variabelpanel, formel og gul boks. Verdier er firkanter, indekser er piller.
+- **Like verdier** merkes med ′ (for eksempel 2′), slik at stabilitet kan vises.
+- **Beslutningstre:** ingen Mac-kodevindu. Hver node viser de tallene som sammenlignes, og den følgte stien er uthevet.
+- **Kontroll før commit** (i tillegg til punktene over): overlapp- og kuttkontroll for alle steg i lys og mørk modus, på 1180 × 820 og 1440 × 900. Kontrollen gjøres med et midlertidig skript, og det slettes før commit.
+

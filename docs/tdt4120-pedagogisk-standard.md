@@ -14,8 +14,9 @@ arbeidet ut fra denne filen og dokumentene den viser til. Les dem i denne rekkef
 |---|---|
 | 1 Algoritmer og kompleksitet | Ferdig og lokalt committet. Venter på Julies gjennomgang. Referansestandard. |
 | 2 | Ikke startet. Til slutt, etter 3–14. |
-| 3 Splitt og hersk | Revidert 2026-11-29: simuleringene er godkjent, rekursjonstrær og masterteorem er omarbeidet, pensumkontrollen er fullført (se `docs/tdt4120-pensumkontroll-forelesning-3.md`). Klar for Julies godkjenning. Forelesning 4 er ikke startet. |
-| 4–14 | Ikke startet. Skal gjøres i rekkefølge 4, 5 … 14. |
+| 3 Splitt og hersk | Revidert 2026-11-29: simuleringene er godkjent, rekursjonstrær og masterteorem er omarbeidet, pensumkontrollen er fullført (se `docs/tdt4120-pensumkontroll-forelesning-3.md`). Klar for Julies godkjenning. |
+| 4 Rangering i lineær tid | Ferdig for Julies gjennomgang 2026-11-29. Lokalt committet, ikke pushet. Kilder, øving 4 og eksamenskort er kontrollert (se `docs/tdt4120-pensumkontroll-forelesning-4.md`). |
+| 5–14 | Ikke startet. Tas i nye chatter, i rekkefølge 5, 6 … 14, etter standarden under. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -80,6 +81,123 @@ Julie bruker Kateter (`https://kateter.no/kurs/algdat`) samtidig som hun går gj
 
 - Quicksort-videoen viser etter den første partisjonen `3, 5, 4, 2, 6, 8, 7, 9`. Trinn for trinn etter pseudokoden i lysarkene gir `3, 5, 4, 2, 6, 7, 8, 9`. Dette må sjekkes før videoen anbefales for denne delen.
 - Kommentarfeltet spør om RQ har forventet kjøretid Θ eller O. Kateter bruker O. Pensum (CLRS 7.4.2) gir Θ(n lg n) forventet.
+
+## Fast struktur per tema: rett til sak, men forståelig
+
+Læremiddelet skal være eksamensrettet og kortfattet. Men kortfattet betyr ikke å utelate det en nybegynner trenger. Fjern det som ikke hjelper læringsmålet, ikke det som forklarer.
+
+**Kallstripen (`CallHeader`) i hver algoritmesimulering** skal svare på dette, med én linje per punkt:
+
+1. **Kallet**: algoritmen med konkrete parametere, for eksempel `RS(A, 1, 5, 4)`.
+2. **Input og parametere**: hva hver parameter betyr, med konkrete tall (for eksempel «i = 4 betyr det 4. minste tallet»).
+3. **Variablene**: hver variabel i variabelpanelet får en kort forklaring (`desc`), for eksempel «p: venstre grense».
+4. **Idé**: hovedideen i én setning.
+5. **Returnerer**: hva algoritmen returnerer eller endrer, med verdien.
+
+Begreper som brukes første gang, forklares der de står. For eksempel «pivot», «rang», «partisjon», «siffer», «bøtte», «lineær tid», «i forventning», «[0, 1)» og «lg».
+
+**Struktur**
+
+1. **Hva algoritmen gjør**: én setning før simuleringen, eller i kallstripen.
+2. **Hvorfor vi trenger den**: én kort setning, bare hvis det ikke er åpenbart fra punkt 1 eller simuleringen.
+3. **Hvordan den fungerer**: simuleringen. Ingen ekstra figur når en eksisterende simulering viser det samme.
+4. **Kjøretid og eksamen**: kjøretiden som målet krever, og eksamenskortene. Utledninger og detaljer ligger i sammenleggbare felt.
+
+**Regler**
+
+- Visualiseringer erstatter tekst. Tekst kommer i tillegg bare når figuren ikke kan vise det.
+- Ingen punktlister, definisjonsbokser, egne introduksjonsseksjoner eller gjentakelser av det som står i oversikten eller i en annen simulering.
+- Hver seksjon må svare ja på minst ett av dette: trengs det for målet, hjelper det å forstå algoritmen, hjelper det med eksamensoppgaver, er det forklart et annet sted?
+- Ikke innfør obligatoriske seksjoner for hvert tema.
+- Konkrete tall før generelle formler.
+- **Mac-kodevinduet** brukes bare når vi går gjennom pseudokode. Den gule linjen er steget som vises, og det skal være tydelig for leseren.
+
+**Nybegynnergjennomgang (før et tema godkjennes)**
+
+Gå gjennom temaet som om du ikke kan algoritmen fra før, og sjekk at du kan svare på:
+
+- Hvilket problem løser algoritmen?
+- Hvilke verdier og parametere gir jeg den?
+- Hva betyr de relevante variablene?
+- Hva returnerer eller endrer algoritmen?
+- Hva er hovedideen?
+- Hvordan henger simuleringen sammen med pseudokoden?
+- Hva må jeg kunne ifølge læringsmålene?
+
+## Oversiktsside og læringsmål (fast standard fra forelesning 4)
+
+Oversikten (`oversikt.tsx`, `LEC_OVERVIEW`) skal vise hva som forventes til eksamen. Den er bygd slik:
+
+1. **Læringsmålene fra pensumheftet.** Alle forelesningsspesifikke mål tas med (for forelesning 4: D1–D7). Z-målene gjelder alle forelesninger, og de nevnes med én linje.
+2. **Original ordlyd.** Teksten er kopiert fra pensumheftet, uten omformulering. Nummeret beholdes (D1, D2 …). Prioritetsmarkeringen (!) fra pensumheftet beholdes. Hvis pensumheftet har en merknad under et mål, tas den med under målet, slik som «Merk» for D7.
+3. **Lenke til temaet.** Hvert mål har en lenke til temaet der det undervises. Ett mål kan ha flere temaer.
+4. **Ingen dobbelt informasjon.** Oversikten viser ikke en egen begrepsliste eller definisjoner. Begrepene står i temaene, og målene er oversikten. Den gamle temaoversikten med begreper er erstattet.
+5. **Kompakt.** Oversikten har en kort ingress (én linje), tabellen med målene, pensumkapitlene i én linje, og en startknapp. Ingen lange forklaringer.
+
+Format i `LEC_OVERVIEW`: `goals: [{ code, prio?, text, tema: [temanummer], merk? }]`, `intro` og `note`. Forelesninger som ikke har `goals` bruker det gamle formatet. Forelesning 1, 2a, 2b, 3 og resten skal legges om etter samme mal når de tas opp igjen.
+
+## Undervisningsdybde
+
+Ordlyden i målet avgjør hvor grundig temaet skal gjennomgås. Det er forskjell på å **kjenne til** og å **forstå**.
+
+- **Kjenne til** (for eksempel Select, D7): algoritmen vises som figur og kort forklaring, og de faktiske kravene i målet står øverst. Pseudokoden, utledningen og detaljene legges i et sammenleggbart felt (`Eks`) med tittel som sier at det ikke er nødvendig å kunne.
+- **Forstå** (for eksempel Counting-Sort, D3): simuleringen og hovedargumentet vises. Utledninger og detaljer som målet ikke krever, ligger i sammenleggbart felt.
+- Tekst som gjentar en regel i målene, eller en eksamensoppgave som ikke trengs for målet, tas bort.
+- Før en endring spør du: står det i målet? Hvis ikke, skal det ikke være i hovedteksten.
+
+## Kvalitetssikring før godkjenning
+
+Kvalitetssikringen gjøres selvstendig, før en forelesning sendes til Julie. Julie skal ikke måtte finne pedagogiske mangler selv.
+
+Sjekk, med lysark, CLRS og pensumheftet som kilder:
+- at alle relevante mål er dekket, og at ingen mål mangler i oversikten,
+- at pseudokode er lik lysarkene linje for linje, og at CLRS er konsistent,
+- at kjøretider, utregninger og forklaringer er riktige,
+- at dybden samsvarer med ordlyden i målene,
+- at ingen stoff er lagt til uten grunn, og at ingen stoff er fjernet uten grunn.
+
+Gå gjennom hvert tema som en nybegynner, med temasiden åpen i nettleseren:
+- for hver algoritme: problemet, parametrene, hva variablene betyr, hva som returneres, hovedideen, sammenhengen mellom simuleringen og pseudokoden, og det som må kunne ifølge målene,
+- er hvert begrep forklart før det brukes første gang,
+- er det noe som kan kuttes, fordi det gjentas eller ikke trengs for målet,
+- stemmer kallstripen, variabelforklaringene og den gule boksen med hverandre og med figuren.
+
+Kvalitetssikringen dokumenteres i pensumkontrollen for forelesningen.
+
+## Erfaringer fra forelesning 4 (2026-11-29): gjelder alle kommende forelesninger
+
+Disse prinsippene skal følges fra første forsøk. De er resultatet av flere runder med tilbakemelding.
+
+**Oversikt og mål**
+- Oversiktssiden viser læringsmålene fra pensumheftet med original ordlyd, nummer, prioritet (!) og lenke til temaet.
+- Undervisningsdybden følger ordlyden i målet. «Kjenne til» gir figur og kort forklaring. «Forstå» gir simulering og hovedargumentet. Detaljer som målet ikke krever, ligger i sammenleggbare felt.
+
+**Kallstripen i hver algoritmesimulering**
+- Kallet med konkrete parametere, for eksempel `RS(A, 1, 5, 4)`. Variablene i kallet har samme farge som i variabelpanelet.
+- Input og hva parametrene betyr, med konkrete tall.
+- Hovedidé i én setning.
+- Returnerer: hva algoritmen returnerer eller endrer, med verdien.
+
+**Variabelpanelet**
+- Hver variabel har en kort forklaring der den brukes, for eksempel «p: venstre grense». Forklaringen står i panelet, ikke i en egen liste.
+
+**Mac-kodevinduet**
+- Tittelen er algoritmens navn, for eksempel `COUNTING-SORT(A, n, k)`, slik som i forelesning 1 og 3.
+- Den gule linjen markerer steget som vises.
+
+**Gule forklaringsbokser**
+- Tall i formler og forklaringer vises som tallbokser og indekspiller med samme farge som i figuren.
+- Like verdier markeres med ′, slik at stabilitet kan ses.
+
+**Statiske figurer**
+- En statisk figur brukes der pensum ikke krever simulering (for eksempel Select), eller der en figur viser det samme som en simulering. Det lages ikke en ekstra figur bare for å introdusere algoritmen.
+
+**Beslutningstre**
+- Et beslutningstre har ikke Mac-kodevindu. Hver node viser tallene som sammenlignes som fargede tallbokser, og den følgte stien er uthevet.
+
+**Farger for variablene i forelesning 4**
+- p brun, q turkis, r grønn, i blå, j oransje, k fuchsia, x rosa, key lilla, A turkis, B indigo, C oliven, d gul, n rosa.
+- Fargene er de samme i kallstripen, variabelpanelet, figuren, pseudokoden og de gule boksene.
 
 ## Eksempelvalg og gjennomgående regler for simuleringer
 
