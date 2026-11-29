@@ -100,15 +100,14 @@ export const LEC_OVERVIEW = {
     note: "Pensum: innledningen til del IV, kap. 14.1 og 14.3–14.4, appendiks E. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. ! markerer prioriterte mål i pensumheftet."
   },
   "7": {
-    intro: "Her ser vi på grådige algoritmer: vi tar alltid det som ser best ut akkurat nå, og angrer aldri. Det er raskt, men fungerer bare når vi kan bevise at det lokale valget er riktig.",
-    q: "Hvordan løser vi problemer ved å ta lokale valg?",
-    rows: [
-      ["Grådig algoritme", "Gjør det som ser best ut akkurat nå, og går videre med et mindre problem."],
-      ["Grådighetsegenskap", "Et grådig valg fører alltid til en optimal løsning."],
-      ["Aktivitetsutvelgelse", "Velg flest mulig aktiviteter som ikke overlapper, ved å ta den som slutter tidligst."],
-      ["Fraksjonell ryggsekk", "Ryggsekk der vi kan ta en brøkdel av en gjenstand. Den grådige regelen fungerer her."],
-      ["Huffman-koder", "Lager optimale prefikskoder basert på hvor ofte hvert tegn forekommer."]
-    ]
+    intro: "Her ser vi på grådige algoritmer: vi tar alltid det som ser best ut akkurat nå, og løser en mindre instans. Det er raskt, men fungerer bare når vi kan vise at det første valget er trygt.",
+    goals: [
+      { code: "G1", prio: true, tema: [1, 6], text: "Forstå designmetoden grådighet" },
+      { code: "G2", prio: true, tema: [1, 2, 3, 4, 5], text: "Forstå grådighetsegenskapen (the greedy-choice property)" },
+      { code: "G3", tema: [2, 3], text: "Forstå eksemplene aktivitetsutvelgelse og det kontinuerlige ryggsekkproblemet" },
+      { code: "G4", tema: [4], text: "Forstå Huffman og Huffman-koder" }
+    ],
+    note: "Pensum: kap. 15 i CLRS 4. utgave (innledning og 15.1–15.3). Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. ! markerer prioriterte mål i pensumheftet."
   },
   "8": {
     intro: "Her lærer vi å besøke alle nodene i en graf. Vi bruker bredde-først og dybde-først, og ser hvordan de kan brukes til å finne korteste vei uten vekter, og til å ordne noder etter avhengigheter.",
