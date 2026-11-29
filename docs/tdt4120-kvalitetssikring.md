@@ -2077,6 +2077,21 @@ Julies bestilling etter runde 3 er fulgt, med de begrensningene som står under 
 
 **Teknisk:** eslint på forelesning 10 og algoritmebanken er uten feil. `tsc -b` er uten feil. `npm test` gir 100/100. `vite build` bygger. Importsykluser er 0 (node-skript over 67 filer).
 
+## Status: forelesning 10, RELAX-simulering bygget om etter Insertion-Sort (2026-11-29, sendt til godkjenning)
+
+Julie bestilte at RELAX skal gjøres først, etter Insertion-Sort (forelesning 1), før prinsippene overføres til resten av simuleringene i forelesning 10. Bare RELAX er endret i denne runden. De andre simuleringene er ikke endret.
+
+- Ny fil \`forelesning-10/lec10-relax-sim.tsx\`. Den erstatter RELAX i \`lec10-sim.tsx\`, og den brukes av temaet og algoritmebanken.
+- Layout som Insertion-Sort: figur til venstre (graf øverst, deretter én rad per endring), knapper, pseudokode med fast høyde, variabelpanel og gul boks til høyre.
+- Gul boks: formelen står først, deretter innsatte verdier og svar, og til slutt én kort forklaring. Nodekopiene er små sirkler i samme farge som i grafen.
+- Variabelpanel: én linje per variabel (\`u = s\`, \`v = a\`, \`w = 5\`, \`u.d\`, \`v.d\`, \`v.π\`). Navn og verdi har samme farge, og tankestrek vises når verdien ikke er satt.
+- Farger: u sky, v indigo, d amber, π lilla, kantvekt mørk. Det samme gjelder i pseudokoden, grafen, tabellen, panelet og gul boks.
+- Eksempel: s → a (5), a → b (2), s → b (10). Kjøringen viser to oppdateringer (a og b), én kant som ikke oppdaterer, og oppsummering. Tolv steg.
+
+Kontrollert: alle tolv steg er sjekket på desktop med skjermbilde. Tablet (768 px) og mobil (375 px) har ingen horisontal overflow.
+
+Lint, tsc, \`npm test\` (100/100), \`vite build\` og importsykluser (0) er grønne.
+
 ## Status: forelesning 11 (korteste vei fra alle til alle)
 
 Kilder: pensumheftet 2026 (K1–K3, Z1–Z10, kap. 23.1–23.2), lysarkene `forelesn11_kort` (109 PDF-sider, alle sider gjennomgått som kontaktark, og pseudokodene kontrollert på bilde), og eksamenskortene for forelesning 11 (eksamen 2023 des., 2024 des., 2024 aug.). Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige, jf. instruksjonen.
