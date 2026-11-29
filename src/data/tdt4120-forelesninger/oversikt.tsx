@@ -227,7 +227,7 @@ export const LEC_MAP = {
   "7": [["Grådig algoritme", "Grådighetsegenskap"], ["Fraksjonell ryggsekk"], ["Aktivitetsutvelgelse"], ["Huffman-koder"], []],
   "8": [["Nabolister", "Nabomatrise"], ["Generell traversering", "Traverseringstre", "Prioritetskø"], ["BFS (bredde-først)", "Korteste vei uten vekter", "PRINT-PATH"], ["DFS (dybde-først)", "Tidsstempler d og f", "Kantklassifisering", "Bipartitt"], ["DAG", "Topologisk sortering"], ["SCC", "G^T"]],
   "9": [["Disjoint Sets"], ["Spenntre", "MST (minimalt spenntre)", "Snitt", "Lett kant", "Trygg kant", "Generic-MST"], ["Kruskal"], ["Prim"], [], []],
-  "10": [["Korteste vei", "Negativ sykel"], ["Relaksjon", "Korteste-vei-tre"], ["Bellman-Ford"], ["DAG-Shortest-Paths"], ["Dijkstra"], [], []],
+  "10": [["Korteste vei", "Negativ sykel", "Korteste-vei-tre", "PRINT-PATH"], ["RELAX", "DAG-Shortest-Paths", "Topologisk sortering", "DP-koblingen"], ["Bellman-Ford", "Negativ sykel som kan nås"], ["Dijkstra", "Prim og Dijkstra"], [], [], []],
   "11": [["Korteste vei mellom alle par", "Vektmatrise W", "Avstandsmatrise D"], ["i, j og k", "Tillatt mellomnode"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], ["Transitiv lukning"], [], []],
   "12": [["Flytnett", "Kilde og sluk", "Kapasitet"], ["Restkapasitet", "Restnett", "Forøkende sti"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching"], [], []],
   "13": [[], ["NP"], ["Polynomisk tid", "Pseudopolynomisk tid"], ["Polynomisk reduksjon"], ["P", "Co-NP", "NP-hard", "P = NP?"], [], ["NP-komplett"], []],

@@ -5,7 +5,9 @@ import { SimBellmanFord, SimDag, SimDijkFail, SimDijkstra, SimNegSykel, SimPathR
 import { SimRelax } from "./lec10-relax-sim";
 
 // ---------- Forelesning 10: Korteste vei fra én til alle ----------
-// Pensum: kap. 22.1–22.3 (Single-source shortest paths). Læringsmål J1–J11 og Z1–Z10.
+// Pensum: kap. 22.1–22.5 i CLRS (4. utg.) og pensumheftet. Læringsmål J1–J11 og Z1–Z10.
+// Temainndelingen følger foreleserens lysark: DAG-Shortest-Paths (tema 1), Bellman-Ford (tema 2) og Dijkstra (tema 3).
+// RELAX ligger under DAG-Shortest-Paths, fordi alle tre algoritmene bygger på den.
 // Pseudokodene er gjengitt som på lysarkene (forelesn10_kort): INITIALIZE-SINGLE-SOURCE og RELAX (trykt 133–135),
 // DAG-SHORTEST-PATHS (trykt 137–141), BELLMAN-FORD (trykt 206–210), DIJKSTRA (trykt 515–520). Sidetallene er de trykte på lysarkene.
 // PRINT-PATH står ikke på lysarkene for denne forelesningen. Vi bruker versjonen fra forelesning 8 (lysark 913–915).
@@ -23,10 +25,13 @@ function Fordyp({ tittel, children }) {
 export const LECTURE10 = {
   no: "10", title: "Korteste vei fra én til alle (ordinært eksamenspensum)", themes: [
     {
-      id: 1, title: "Negative vekter og sykler", C: function T10t1() {
+      id: 1, title: "Oversikt og nødvendige grunnbegreper", C: function T10t1() {
         return (
           <div>
-            <div className="rule"><div><b>Må kunne til eksamen:</b> {rt("RELAX og oppdatering av avstander (J6–J7). Bellman-Ford (J8). Dag-Shortest-Paths og koblingen til DP (J9–J10). Dijkstra med kjøretid (J11).")}</div><div><b>Må forstå:</b> {rt("hva en vei og en korteste vei er (J1–J2). Korteste enkle vei og negative sykler (J3). Korteste-vei-tre (J5).")}</div></div>
+            <div className="rule"><b>Må kunne til eksamen:</b> {rt("RELAX og oppdatering av avstander (J6–J7). Bellman-Ford (J8). DAG-Shortest-Paths og koblingen til DP (J9–J10). Dijkstra med kjøretid (J11).")}</div>
+            <div className="rule"><b>Må forstå:</b> {rt("hva en vei og en korteste vei er (J1–J2). Korteste enkle vei og negative sykler (J3). Korteste-vei-tre (J5).")}</div>
+            <h3>Problemet</h3>
+            <p>{rt("Gitt en rettet graf med vekter og en startnode $s$: finn korteste vei fra $s$ til alle andre noder. Vi holder et estimat $v.d$ for hver node. Vi vet at $s.d = 0$, og alle andre starter med $\\infty$. Hver gang vi finner en kortere vei, oppdaterer vi estimatet.")}</p>
             <h3>Begynn med disse fire ordene</h3>
             <table className="tab">
               <thead><tr><th>Ord</th><th>Betydning</th></tr></thead>
@@ -38,33 +43,43 @@ export const LECTURE10 = {
               </tbody>
             </table>
             <div className="rule"><b>Varianter (J1):</b> {rt("single-source (fra én node til alle, dette temaet), single-destination (fra alle til én), single-pair (fra én til én) og all-pairs (fra alle til alle, forelesning 11).")}</div>
-            <p>{rt("Anta at vi vil finne korteste vei fra $s$ til alle andre noder. Vi holder et estimat $v.d$ for hver node. Vi vet at $s.d = 0$, og alle andre starter med $\\infty$. Hver gang vi finner en kortere vei, oppdaterer vi estimatet.")}</p>
             <h3>Negative kanter er lov, men negative sykler gir ingen svar</h3>
             <SimNegSykel />
             <div className="rule"><b>Når finnes en korteste vei? (J3)</b> {rt("For en node $v$ gjelder tre tilfeller. (1) Hvis $v$ ikke kan nås fra $s$: $\\delta(s, v) = \\infty$. (2) Hvis en sti fra $s$ til $v$ går gjennom en negativ sykel: $\\delta(s, v) = -\\infty$. (3) Ellers er $\\delta(s, v)$ en endelig vekt, lik vekten av en korteste vei.")}</div>
-            <div className="rule"><b>Korteste enkle vei (J3).</b> {rt("En korteste enkel vei til $v$ finnes alltid, selv når det finnes negative sykler. I tilfelle (2) har $\\delta(s, v)$ ingen endelig verdi, men en korteste enkel vei til $v$ finnes likevel. Når negative sykler finnes, kan vi ikke finne den i polynomisk tid (med mindre P = NP).")}</div>
+            <div className="rule"><b>Korteste enkel vei (J3).</b> {rt("En korteste enkel vei til $v$ finnes alltid, selv når det finnes negative sykler. I tilfelle (2) har $\\delta(s, v)$ ingen endelig verdi, men en korteste enkel vei til $v$ finnes likevel. Når negative sykler finnes, kan vi ikke finne den i polynomisk tid (med mindre P = NP).")}</div>
             <div className="rule"><b>Færrest kanter er ikke alltid kortest.</b> {rt("Eksempel: $s \\to t$ har vekt 5 og 1 kant. $s \\to a \\to t$ har vekt $1 + 1 = 2$ og 2 kanter. Den korteste veien er $s \\to a \\to t$.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("en negativ sykel gjør bare noe galt for noder som kan nås fra $s$ via sykelen. Er sykelen ikke nåbar fra $s$, får nodene i den $d = \\infty$, og de påvirker ikke de andre nodene.")}</div>
             <div className="rule"><b>Reduksjon til lengste enkle vei (J4):</b> {rt("å gange alle vektene med $-1$ gjør en korteste vei til en lengste vei, og omvendt. Lengste enkel vei er NP-hardt, så det finnes ingen kjent effektiv algoritme. Derfor bruker vi ikke denne reduksjonen.")}</div>
+            <h3>Korteste-vei-tre (J5)</h3>
+            <p>{rt("$v.\\pi$ peker på forelderen til $v$. Pilene danner et tre fra $s$. Når alle estimatene er riktige, er $\\pi$-treet et korteste-vei-tre.")}</p>
+            <div className="rule"><b>Korteste-vei-tre og minimalt spenntre er ikke det samme.</b> {rt("Trekant: $s$–$a$ vekt 2, $s$–$b$ vekt 2, $a$–$b$ vekt 1. Korteste-vei-treet fra $s$ er $\\{sa, sb\\}$ med vekt 4. Det minimale spenntreet er $\\{ab, sa\\}$ med vekt 3. Spenntreet trenger ikke være fra $s$, og det minimerer ikke avstander fra $s$.")}</div>
+            <h3>Stien tilbake (PRINT-PATH)</h3>
+            <p>{rt("Med π-pilene kan vi skrive ut stien fra $s$ til $x$. Vi følger $\\pi$ bakover til $s$, og skriver ut nodene forfra. Pseudokoden står i algoritmebanken, og den er fra forelesning 8, lysark 913–915.")}</p>
+            <SimPathRebuild />
+            <Fordyp tittel="Fordyp: lemmaene om korteste veier (J7, CLRS kap. 22.5)">
+              <p>{rt("Disse egenskapene brukes i bevisene for alle tre algoritmene. Vi viser hovedidéen i hver.")}</p>
+              <ol>
+                <li>{rt("Trekantulikheten: $\\delta(s, v) \\le \\delta(s, u) + w(u, v)$ for hver kant $(u, v)$. Hvis $u$ ikke kan nås fra $s$, er høyre side $\\infty$. Ellers gir en korteste vei til $u$ etterfulgt av $(u, v)$ en vei til $v$, og da kan $\\delta(s, v)$ ikke være større.")}</li>
+                <li>{rt("Manglende sti: hvis $v$ ikke kan nås fra $s$, er $v.d = \\infty$ til enhver tid. $v.d$ blir bare endelig via en node $u$ med endelig $u.d$, og da kan $v$ nås fra $s$.")}</li>
+                <li>{rt("Konvergens: hvis $u.d = \\delta(s, u)$ før RELAX$(u, v)$, er $v.d = \\delta(s, v)$ etterpå. Verdien endrer seg ikke senere, fordi RELAX bare gjør $v.d$ mindre, og den kan ikke bli mindre enn $\\delta(s, v)$.")}</li>
+                <li>{rt("Stirelaksasjon: hvis $p = \\langle v_0, \\dots, v_k \\rangle$ er en korteste vei, og vi RELAX-er kantene $(v_0, v_1), \\dots, (v_{k-1}, v_k)$ i rekkefølge, blir $v_k.d = \\delta(s, v_k)$. Andre RELAX-operasjoner mellom disse gjør ingen skade, siden $d$ bare synker.")}</li>
+                <li>{rt("Forgjengersubgrafen: når ingen negativ sykel kan nås fra $s$, og vi har initialisert og kjørt RELAX, danner $\\pi$-pilene et tre med rot $s$. Når alle $d$-verdiene er riktige, er treet et korteste-vei-tre.")}</li>
+              </ol>
+            </Fordyp>
+            <div className="rule"><b>Huskeregel:</b> {rt("RELAX gjør ingenting annet enn å spørre: finnes det en bedre vei til $v$ via denne kanten? Hvis ja, ta den.")}</div>
           </div>
         );
       }
     },
     {
-      id: 2, title: "RELAX og korteste-vei-tre", C: function T10t2() {
+      id: 2, title: "DAG-Shortest-Paths", C: function T10t2() {
         return (
           <div>
             <h3>RELAX: én kant om gangen</h3>
             <p>{rt("RELAX sjekker én kant $u \\to v$. Er det kortere å komme til $v$ via $u$, oppdaterer vi $v.d$ og $v.\\pi$. Dette er hele byggeklossen i alle tre algoritmene.")}</p>
+            <PseudoBlock title="INITIALIZE-SINGLE-SOURCE(G, s)" lines={["for each vertex v ∈ V", "  v.d = ∞", "  v.π = NIL", "s.d = 0"]} />
             <SimRelax />
             <div className="rule"><b>Faktisk avstand og estimat.</b> {rt("$\\delta(s, v)$ er den faktiske korteste avstanden. $v.d$ er algoritmens estimat, og det kan være for stort. $v.d$ blir aldri mindre enn $\\delta(s, v)$, og til slutt er $v.d = \\delta(s, v)$.")}</div>
-            <h3>Initialisering</h3>
-            <PseudoBlock title="Initialize-Single-Source(G, s)" lines={["for each vertex v ∈ V", "  v.d = ∞", "  v.π = NIL", "s.d = 0"]} />
-            <div className="rule"><b>Egenskaper ved korteste veier (J7):</b> {rt("trekantulikheten $\\delta(s, v) \\le \\delta(s, u) + w(u, v)$. Estimatet er alltid en øvre grense: $v.d \\ge \\delta(s, v)$. Hvis det ikke finnes noen sti, er $v.d = \\infty$. Hvis $u.d$ er riktig, og kanten $(u, v)$ ligger på en korteste vei, blir $v.d$ riktig etter RELAX.")}</div>
-            <div className="rule"><b>Flere egenskaper (J7):</b> {rt("konvergens: når $v.d = \\delta(s, v)$, endrer den seg ikke igjen. Stikonvergens: hvis stien $s \\to \\dots \\to v$ er RELAX-et i rekkefølge, blir $v.d$ riktig. Forgjengersubgrafen er et korteste-vei-tre når alle $d$-verdier er riktige.")}</div>
-            <div className="rule"><b>Korteste-vei-treet (J5):</b> {rt("$v.\\pi$ peker på forelderen til $v$. Pilene danner et tre fra $s$. Når alle estimatene er riktige, er $\\pi$-treet et korteste-vei-tre.")}</div>
-            <div className="rule"><b>Korteste-vei-tre og minimalt spenntre er ikke det samme.</b> {rt("Trekant: $s$–$a$ vekt 2, $s$–$b$ vekt 2, $a$–$b$ vekt 1. Korteste-vei-treet fra $s$ er $\\{sa, sb\\}$ med vekt 4. Det minimale spenntreet er $\\{ab, sa\\}$ med vekt 3. Spenntreet trenger ikke være fra $s$, og det minimerer ikke avstander fra $s$.")}</div>
-            <div className="rule"><b>Huskeregel:</b> {rt("RELAX gjør ingenting annet enn å spørre: finnes det en bedre vei til $v$ via denne kanten? Hvis ja, ta den.")}</div>
             <Fordyp tittel="Fordyp: bevis for at estimatet er en øvre grense (Z4)">
               <p>{rt("Vi viser $v.d \\ge \\delta(s, v)$ for alle $v$ til enhver tid. Induksjon over RELAX-kallene.")}</p>
               <ol>
@@ -74,8 +89,40 @@ export const LECTURE10 = {
                 <li>{rt("Verdien $v.d$ kan bare bli mindre, og ulikheten holder etterpå også.")}</li>
               </ol>
             </Fordyp>
-            <h3>Hvordan finne veien tilbake?</h3>
-            <p>{rt("Når vi vil skrive ut selve stien, følger vi $\\pi$-pilene bakover fra $v$ til $s$. Det er kodet og vist i tema 6.")}</p>
+
+            <h3>Koblingen til dynamisk programmering (J10)</h3>
+            <p>{rt("Vi bygger algoritmen opp steg for steg, slik foreleseren gjør i lysarkene 30–57. Grafen er asyklisk, og vi lar grafen være sin egen delinstansgraf.")}</p>
+            <ol>
+              <li>{rt("Vi vil finne $\\delta(s, v)$ for alle noder $v$. Anta induktivt at vi har funnet $\\delta(s, u)$ for alle inn-naboer $u$ til $v$.")}</li>
+              <li>{rt("Den korteste veien til $v$ må komme via en av inn-naboene $u$. Derfor er $\\delta(s, v) = \\min\\{\\delta(s, u) + w(u, v)\\}$, minimum over alle inn-naboer $u$.")}</li>
+              <li>{rt("Vi lagrer svarene som $u.d$. Da er $v.d = \\min\\{u.d + w(u, v)\\}$, og kravet er at $u.d$ er riktig før vi bruker den.")}</li>
+              <li>{rt("Første forsøk på kode: sett $v.d = \\infty$, og gå gjennom alle kantene. Hver kant $(u, v)$ gir et mulig bedre tall for $v$.")}</li>
+            </ol>
+            <PseudoBlock title="Første forsøk (ikke riktig ennå)" lines={["for each vertex v", "  v.d = ∞", "for each edge (u, v) ∈ E", "  if v.d > u.d + w(u, v)", "    v.d = u.d + w(u, v)"]} />
+            <ol start={5}>
+              <li>{rt("Dette er riktig bare hvis $u.d$ er riktig når kanten $(u, v)$ sjekkes. Vi må derfor sikre en rekkefølge der $u.d$ beregnes før $v.d$.")}</li>
+              <li>{rt("En topologisk sortering gir akkurat det. Alle inn-kanter til $u$ kommer før $u$, så $u.d$ er ferdig før vi bruker den.")}</li>
+              <li>{rt("Grunntilfellet er $s.d = 0$. Induksjonen gir $\\delta(s, v) = v.d$ for alle $v$.")}</li>
+              <li>{rt("Vi husker valget som gir minimum. Hvis $v.\\pi = u$ settes når $v.d$ oppdateres, får vi et korteste-vei-tre.")}</li>
+            </ol>
+            <PseudoBlock title="DAG-Shortest-Paths(G, w, s)" lines={["topologically sort G", "s.d = 0", "s.π = NIL", "for each vertex v except s", "  v.d = ∞", "  v.π = NIL", "for each vertex u, in topological order", "  for each vertex v ∈ G.Adj[u]", "    RELAX(u, v, w)"]} />
+            <div className="rule"><b>Ut-kant-varianten.</b> {rt("Når $u$ er behandlet, sender vi $u.d$ videre langs ut-kantene med RELAX. Det er samme algoritme sett fra kanten, og det krever den samme topologiske rekkefølgen.")}</div>
+
+            <h3>Simulering</h3>
+            <SimDag />
+            <div className="rule"><b>Hvorfor er negative kanter lov i en DAG?</b> {rt("En DAG har ingen sykler, så det finnes ingen negativ sykel som kan gjøre veien uendelig kort. Hver sti fra $s$ følger den topologiske rekkefølgen, og hver kant blir sjekket etter at den har fått sitt riktige $u.d$.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("ut-kant-varianten er bare riktig når alle inn-kanter til $u$ er behandlet før $u$. Derfor krever DAG-Shortest-Paths en topologisk sortering.")}</div>
+            <Fordyp tittel="Fordyp: korrekthet for DAG-Shortest-Paths (Z4)">
+              <ol>
+                <li>{rt("Påstand: når $u$ behandles (linje 3–5), er $u.d = \\delta(s, u)$, og verdien endres ikke senere.")}</li>
+                <li>{rt("Hvis $u$ kommer før $s$ i den topologiske rekkefølgen, kan ikke $s$ nås fra $u$, og $\\delta(s, u) = \\infty$. Ingen kant kan gi $u$ en endelig verdi, så $u.d = \\infty$ er riktig.")}</li>
+                <li>{rt("Hvis $u = s$: $s.d = 0 = \\delta(s, s)$, fordi DAG-en ikke har sykler.")}</li>
+                <li>{rt("Ellers: en korteste vei til $u$ har en siste kant $(x, u)$. Siden $x$ kommer før $u$, er $x$ behandlet før $u$, og $x.d = \\delta(s, x)$ av induksjon. Da RELAX-es $(x, u)$ i $x$ sitt steg: $u.d \\le \\delta(s, x) + w(x, u) = \\delta(s, u)$. Sammen med $u.d \\ge \\delta(s, u)$ gir det likhet.")}</li>
+                <li>{rt("Hver kant RELAX-es én gang, etter at tallet sitt er riktig. Negative vekter er derfor ikke noe problem. Det er sykler som gjør det, og de finnes ikke i en DAG.")}</li>
+              </ol>
+            </Fordyp>
+            <h3>Kjøretid</h3>
+            <RuntimeDerivation title="DAG-Shortest-Paths" code={[["1", "topologically sort G"], ["2", "INITIALIZE-SINGLE-SOURCE(G, s)"], ["3", "for each u, in topsort order"], ["4", "  for each v ∈ G.Adj[u]"], ["5", "    RELAX(u, v, w)"]]} cols={["Antall ganger", "Kostnad"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink" }} rows={[{ line: "1", code: "topologisk sortering", counts: ["1", "$\\Theta(V + E)$"], why: "DFS, som i forelesning 8" }, { line: "2", code: "initialisering", counts: ["1", "$\\Theta(V)$"], why: "én gang per node" }, { line: "3–4", code: "for hver u, og hver v", counts: ["$|V|$, og $|E|$ totalt", "—"], why: "hver kant sjekkes én gang" }, { line: "5", code: "RELAX", counts: ["$|E|$", "$\\Theta(1)$"], why: "konstant arbeid per kant" }]} sums={["[[blue:$\\Theta(V + E)$]] + [[purple:$\\Theta(V)$]] + [[pink:$\\Theta(E)$]] = [[green:$\\Theta(V + E)$]]"]} result="$\\Theta(V + E)$. Det er raskere enn Bellman-Ford, fordi vi bare går gjennom kantene én gang." />
           </div>
         );
       }
@@ -101,37 +148,13 @@ export const LECTURE10 = {
             <h3>Kjøretid (J8)</h3>
             <RuntimeDerivation title="Bellman-Ford" code={[["1", "INITIALIZE-SINGLE-SOURCE(G, s)"], ["2", "for i = 1 to |V| − 1"], ["3", "  for each edge (u, v)"], ["4", "    RELAX(u, v, w)"], ["5", "for each edge (u, v)"], ["6", "  if v.d > u.d + w(u, v)"]]} cols={["Antall ganger", "Kostnad"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink", "6": "green" }} rows={[{ line: "1", code: "initialisering", counts: ["1", "$\\Theta(V)$"], why: "én gang, en node av gangen" }, { line: "2", code: "for i", counts: ["$|V| - 1$", "—"], why: "én runde per iterasjon" }, { line: "3", code: "for each edge", counts: ["$(|V| - 1) \\cdot |E|$", "—"], why: "alle kantene i hver runde" }, { line: "4", code: "RELAX", counts: ["$(|V| - 1) \\cdot |E|$", "$\\Theta(1)$"], why: "konstant arbeid per kant" }, { line: "5–6", code: "kontrollrunden", counts: ["$|E|$", "$\\Theta(1)$"], why: "én gang per kant" }]} sums={["[[blue:$\\Theta(V)$]] + [[orange:$(|V| - 1) \\cdot |E| \\cdot \\Theta(1)$]] + [[pink:$\\Theta(E)$]] = [[green:$\\Theta(V \\cdot E)$]]"]} result="$\\Theta(VE)$. Boka oppgir bare den øvre grensen $O(VE)$, og det er nok for analysen." />
             <div className="rule"><b>Huskeregel:</b> Bellman-Ford er $\\Theta(VE)$. Den tåler negative kanter, og oppdager negative sykler som kan nås fra $s$.</div>
-            <ExamSection ids={["e22d-10"]} />
+            <div className="rule"><b>Eksamensoppgaver:</b> {rt("de er samlet under «Relevante eksamensoppgaver».")}</div>
           </div>
         );
       }
     },
     {
-      id: 4, title: "DAG-Shortest-Paths", C: function T10t4() {
-        return (
-          <div>
-            <div className="rule"><b>Idé:</b> {rt("i en DAG kan vi sortere nodene topologisk. Da er alle inn-kanter til en node behandlet før noden selv. Vi trenger bare én gjennomgang.")}</div>
-            <SimDag />
-            <div className="rule"><b>Koblingen til dynamisk programmering (J10):</b> {rt("$v.d$ er minimum av $u.d + w(u, v)$ over alle inn-naboer $u$. Det er samme rekurrens som i forelesning 6, der delinstansene må løses i topologisk rekkefølge. Den første varianten tar minimum over inn-kanter, og den andre sender estimatet videre langs ut-kanter (RELAX).")}</div>
-            <div className="rule"><b>Hvorfor er negative kanter lov i en DAG?</b> {rt("En DAG har ingen sykler, så det finnes ingen negativ sykel som kan gjøre veien uendelig kort. Hver sti fra $s$ følger den topologiske rekkefølgen, og hver kant blir sjekket etter at den har fått sitt riktige $u.d$.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("ut-kant-varianten er bare riktig når alle inn-kanter til $u$ er behandlet før $u$. Derfor krever DAG-Shortest-Paths en topologisk sortering.")}</div>
-            <Fordyp tittel="Fordyp: korrekthet for DAG-Shortest-Paths (Z4)">
-              <ol>
-                <li>{rt("Påstand: når $u$ behandles (linje 3–5), er $u.d = \\delta(s, u)$, og verdien endres ikke senere.")}</li>
-                <li>{rt("Hvis $u$ kommer før $s$ i den topologiske rekkefølgen, kan ikke $s$ nås fra $u$, og $\\delta(s, u) = \\infty$. Ingen kant kan gi $u$ en endelig verdi, så $u.d = \\infty$ er riktig.")}</li>
-                <li>{rt("Hvis $u = s$: $s.d = 0 = \\delta(s, s)$, fordi DAG-en ikke har sykler.")}</li>
-                <li>{rt("Ellers: en korteste vei til $u$ har en siste kant $(x, u)$. Siden $x$ kommer før $u$, er $x$ behandlet før $u$, og $x.d = \\delta(s, x)$ av induksjon. Da RELAX-es $(x, u)$ i $x$ sitt steg: $u.d \\le \\delta(s, x) + w(x, u) = \\delta(s, u)$. Sammen med $u.d \\ge \\delta(s, u)$ gir det likhet.")}</li>
-                <li>{rt("Hver kant RELAX-es én gang, etter at tallet sitt er riktig. Negative vekter er derfor ikke noe problem. Det er sykler som gjør det, og de finnes ikke i en DAG.")}</li>
-              </ol>
-            </Fordyp>
-            <h3>Kjøretid</h3>
-            <RuntimeDerivation title="DAG-Shortest-Paths" code={[["1", "topologically sort G"], ["2", "INITIALIZE-SINGLE-SOURCE(G, s)"], ["3", "for each u, in topsort order"], ["4", "  for each v ∈ G.Adj[u]"], ["5", "    RELAX(u, v, w)"]]} cols={["Antall ganger", "Kostnad"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink" }} rows={[{ line: "1", code: "topologisk sortering", counts: ["1", "$\\Theta(V + E)$"], why: "DFS, som i forelesning 8" }, { line: "2", code: "initialisering", counts: ["1", "$\\Theta(V)$"], why: "én gang per node" }, { line: "3–4", code: "for hver u, og hver v", counts: ["$|V|$, og $|E|$ totalt", "—"], why: "hver kant sjekkes én gang" }, { line: "5", code: "RELAX", counts: ["$|E|$", "$\\Theta(1)$"], why: "konstant arbeid per kant" }]} sums={["[[blue:$\\Theta(V + E)$]] + [[purple:$\\Theta(V)$]] + [[pink:$\\Theta(E)$]] = [[green:$\\Theta(V + E)$]]"]} result="$\\Theta(V + E)$. Det er raskere enn Bellman-Ford, fordi vi bare går gjennom kantene én gang." />
-          </div>
-        );
-      }
-    },
-    {
-      id: 5, title: "Dijkstra", C: function T10t5() {
+      id: 4, title: "Dijkstras algoritme", C: function T10t4() {
         return (
           <div>
             <div className="rule"><b>Idé (J11):</b> {rt("ta alltid ut noden med lavest estimat $d$ fra $Q$. Den er ferdig, og vi kan sende estimatet videre langs ut-kantene. Når en node er i $S$, endrer ikke $d$ seg igjen.")}</div>
@@ -155,35 +178,26 @@ export const LECTURE10 = {
             <div className="warn"><b>Snubletråd:</b> {rt("Dijkstra krever at alle kantene har vekt $\\ge 0$. Med en negativ kant kan en node som allerede er i $S$ få en kortere vei senere.")}</div>
             <h3>Kjøretid (J11)</h3>
             <RuntimeDerivation title="Dijkstra med binær haug" code={[["1", "INITIALIZE-SINGLE-SOURCE(G, s)"], ["2–3", "S = ∅, Q = ∅"], ["4–5", "for each u: INSERT(Q, u)"], ["6", "while Q ≠ ∅"], ["7", "u = EXTRACT-MIN(Q)"], ["8", "S = S ∪ {u}"], ["9–10", "for each v: RELAX(u, v, w)"], ["11–12", "if RELAX decreased v.d: DECR-KEY"]]} cols={["Antall ganger", "Kostnad"]} lineColors={{ "1": "blue", "2–3": "purple", "4–5": "teal", "6": "orange", "7": "pink", "8": "green", "9–10": "amber", "11–12": "sky" }} rows={[{ line: "1", code: "initialisering", counts: ["1", "$\\Theta(V)$"], why: "én gang" }, { line: "4–5", code: "INSERT(Q, u)", counts: ["$|V|$", "$O(\\lg V)$"], why: "én innsetting per node" }, { line: "6–7", code: "EXTRACT-MIN", counts: ["$|V|$", "$O(\\lg V)$"], why: "én uttak per node" }, { line: "9–10", code: "RELAX", counts: ["$|E|$", "$\\Theta(1)$"], why: "én sjekk per kant" }, { line: "11–12", code: "DECR-KEY", counts: ["$\\le |E|$", "$O(\\lg V)$"], why: "høyst én nedjustering per kant" }]} sums={["[[teal:$|V| \\cdot O(\\lg V)$]] + [[pink:$|V| \\cdot O(\\lg V)$]] + [[sky:$|E| \\cdot O(\\lg V)$]] = [[green:$O((V + E) \\lg V) = O(E \\lg V)$]]"]} result="$O(E \\lg V)$ med binær haug, og $O(V \\lg V + E)$ med Fibonacci-haug. Mekanikken i Fibonacci-hauger trenger du ikke kunne. Det er bare kjøretiden du skal kjenne." />
-            <ExamSection ids={["e25d-11"]} />
+            <div className="rule"><b>Eksamensoppgaver:</b> {rt("de er samlet under «Relevante eksamensoppgaver».")}</div>
           </div>
         );
       }
     },
     {
-      id: 6, title: "Sti, sammenligning og feil", C: function T10t6() {
+      id: 5, title: "Relevante eksamensoppgaver", C: function T10t5() {
         return (
           <div>
-            <h3>Skriv ut stien</h3>
-            <p>{rt("Med π-pilene kan vi skrive ut stien fra $s$ til $x$. Vi følger $\\pi$ bakover til $s$, og skriver ut nodene forfra. Pseudokoden er fra forelesning 8, lysark 913–915.")}</p>
-            <SimPathRebuild />
-            <h3>Sammenligning</h3>
-            <table className="tab">
-              <thead><tr><th></th><th>Bellman-Ford</th><th>DAG-SP</th><th>Dijkstra</th></tr></thead>
-              <tbody>
-                <tr><td><b>Kanter kan være negative</b></td><td>Ja</td><td>Ja</td><td>Nei</td></tr>
-                <tr><td><b>Negative sykler</b></td><td>Oppdager negative sykler som kan nås fra s</td><td>Finnes ikke i en DAG</td><td>Ikke håndtert: gir feil svar med negative kanter</td></tr>
-                <tr><td><b>Krever</b></td><td>ingenting</td><td>DAG (topologisk sortering)</td><td>kanter ≥ 0</td></tr>
-                <tr><td><b>Kjøretid</b></td><td>{rt("$\\Theta(VE)$")}</td><td>{rt("$\\Theta(V + E)$")}</td><td>{rt("$O(E \\lg V)$")}</td></tr>
-              </tbody>
-            </table>
-            <div className="rule"><b>Når bruker vi hva?</b> {rt("DAG-SP når grafen er en DAG. Dijkstra når alle kantene er ikke-negative, og vi trenger raskt svar. Bellman-Ford når det kan finnes negative kanter, og vi vil vite om det finnes negative sykler.")}</div>
-            <h3>Vanlige feil på eksamen</h3>
-            <ul className="plain">
-              <li><b>Dijkstra med negative kanter:</b> {rt("feil, siden noder i $S$ ikke endrer $d$. Bruk Bellman-Ford.")}</li>
-              <li><b>Negativ sykel som ikke kan nås fra s:</b> {rt("nodene i sykelen får $d = \\infty$, og de påvirker ikke de andre nodene. Bellman-Ford returnerer TRUE, og $d$ er riktig for alle nodene som kan nås fra $s$.")}</li>
-              <li><b>Glem topologisk sortering:</b> {rt("DAG-SP må ha nodene i topologisk rekkefølge. Ellers er ikke $u.d$ riktig når vi bruker den.")}</li>
-            </ul>
+            <p>{rt("Oppgavene er fra tidligere eksamener og dekker Bellman-Ford og Dijkstra. Svar først, og se løsningen etterpå.")}</p>
+            <ExamSection ids={["e22d-10", "e25d-11"]} title="Eksamensoppgaver for forelesning 10" />
+          </div>
+        );
+      }
+    },
+    {
+      id: 6, title: "Relevante øvingsoppgaver", C: function T10t6() {
+        return (
+          <div>
+            <p>{rt("Det er ingen øvingsoppgaver registrert for forelesning 10 ennå.")}</p>
           </div>
         );
       }
@@ -209,6 +223,23 @@ export const LECTURE10 = {
                 <tr><td><b>Dijkstra</b></td><td>{rt("alle kanter ≥ 0")}</td><td>{rt("$O(E \\lg V)$ med binær haug")}</td></tr>
               </tbody>
             </table>
+            <h3>Sammenligning</h3>
+            <table className="tab">
+              <thead><tr><th></th><th>Bellman-Ford</th><th>DAG-SP</th><th>Dijkstra</th></tr></thead>
+              <tbody>
+                <tr><td><b>Kanter kan være negative</b></td><td>Ja</td><td>Ja</td><td>Nei</td></tr>
+                <tr><td><b>Negative sykler</b></td><td>Oppdager negative sykler som kan nås fra s</td><td>Finnes ikke i en DAG</td><td>Ikke håndtert: gir feil svar med negative kanter</td></tr>
+                <tr><td><b>Krever</b></td><td>ingenting</td><td>DAG (topologisk sortering)</td><td>kanter ≥ 0</td></tr>
+                <tr><td><b>Kjøretid</b></td><td>{rt("$\\Theta(VE)$")}</td><td>{rt("$\\Theta(V + E)$")}</td><td>{rt("$O(E \\lg V)$")}</td></tr>
+              </tbody>
+            </table>
+            <div className="rule"><b>Når bruker vi hva?</b> {rt("DAG-SP når grafen er en DAG. Dijkstra når alle kantene er ikke-negative, og vi trenger raskt svar. Bellman-Ford når det kan finnes negative kanter, og vi vil vite om det finnes negative sykler.")}</div>
+            <h3>Vanlige feil på eksamen</h3>
+            <ul className="plain">
+              <li><b>Dijkstra med negative kanter:</b> {rt("feil, siden noder i $S$ ikke endrer $d$. Bruk Bellman-Ford.")}</li>
+              <li><b>Negativ sykel som ikke kan nås fra s:</b> {rt("nodene i sykelen får $d = \\infty$, og de påvirker ikke de andre nodene. Bellman-Ford returnerer TRUE, og $d$ er riktig for alle nodene som kan nås fra $s$.")}</li>
+              <li><b>Glem topologisk sortering:</b> {rt("DAG-SP må ha nodene i topologisk rekkefølge. Ellers er ikke $u.d$ riktig når vi bruker den.")}</li>
+            </ul>
             <div className="rule"><b>Huskeregel:</b> {rt("jo færre forutsetninger, jo tregere algoritme. DAG er raskest, Dijkstra er rask, og Bellman-Ford tåler mest.")}</div>
           </div>
         );

@@ -123,7 +123,7 @@ export const EXAM_CARDS_PART_9 = [
     answer: "[[green:Lag en graf med regioner som noder og grenser som kanter. Finn minimalt snitt mellom slottet og utlandet med maks-flyt.]]"
   },
   {
-    id: "e22d-10", lecture: 10, theme: 3, year: 2022, term: "19. desember 2022", oppg: 10,
+    id: "e22d-10", lecture: 10, theme: 5, year: 2022, term: "19. desember 2022", oppg: 10,
     title: "Bellman-Ford med tidlig stopp", source: SRC_22D,
     text: ["Anta at du legger inn en sjekk i Bellman-Ford som avslutter algoritmen dersom ingen avstandsestimater endrer seg i løpet av en iterasjon. Hva blir den totale kjøretiden i beste tilfelle, om du antar at det finnes stier fra startnoden til alle andre? Forklar kort."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
