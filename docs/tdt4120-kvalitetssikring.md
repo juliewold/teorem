@@ -2752,3 +2752,32 @@ Julie har godkjent forelesning 5. Ingen endringer skal gjøres i forelesningen v
 5. Øvingsoppgaver for forelesning 10 finnes ikke. Det er ikke laget nye.
 
 *Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
+
+## Oppdatering: forelesning 10, nummerering, RELAX-kontroll og Z8–Z10 (2026-11-29, ikke godkjent ennå)
+
+**Nummerering og navigasjon (rettet etter Julies bestilling):**
+- Nummererte fagtemaer er: Tema 1 DAG-Shortest-Paths, Tema 2 Bellman-Ford og Tema 3 Dijkstras algoritme.
+- Oversikt og grunnbegreper vises på oversiktssiden (chip «Oversikt»), ikke som nummerert tema.
+- Relevante eksamensoppgaver, Relevante øvingsoppgaver og Eksamensrepetisjon er ikke nummererte. Overskriftene viser bare tittelen.
+- Interne lenker («Start med tema 1», «Forrige» og «Neste», temaoversikten og kortene) peker til riktig tema. Kontrollert i nettleseren for alle sidene.
+- Eksamenskortet `e22d-10` har tema 2, og `e25d-11` har tema 3. Begge vises i «Relevante eksamensoppgaver».
+- Ingen tidligere godkjente forelesninger (1–9) er endret. Den generelle kodingen for overskrifter og kapitler gjelder bare når temaet har `numbered: false`.
+
+**RELAX (ikke bygget om):**
+- Figuren er beholdt. Den følger CLRS figur 22.3 (4. utgave, s. 610): estimatet står inne i nodene, og kanten er med vekt 2. Eksempel A oppdaterer, og eksempel B oppdaterer ikke.
+- Eksempelverdiene er våre: u.d = 5, v.d = 10 i A, og u.d = 5, v.d = 6 i B. Verdiene i figuren kunne ikke leses sikkert fra tekstlaget, så de er ikke kontrollert mot tallene i boken. Strukturen er den samme.
+- Nettundersøkelse: VisuAlgo SSSP plasserer estimatene under nodene, og et forelesningsnotat fra UMD viser relax med estimatet ved noden. Vi følger CLRS, fordi estimatet står inne i noden og lett kan tegnes for hånd.
+- Farger er kontrollert i nettleseren (`getComputedStyle`). Den globale regelen `.fl-root svg text` ble overstyrt med inline stil.
+
+**Pensumdekning (oppdatert):**
+- J1–J11 er dekket i temaene og oversikten. J4 er tekst. J7 er en fordypningsboks med lemmaene fra CLRS 22.5. J10 er bygget opp fra lysark 30–57.
+- Z1–Z7 er dekket i temaene og algoritmebanken.
+- Z8 (minne): grafen som nabolister og d- og π-arrayer er forklart under oversikten.
+- Z9 og Z10 (input og output): forklart under oversikten.
+
+**Ikke gjort ennå:**
+1. Ingen av simuleringene for DAG-SP, Bellman-Ford og Dijkstra er endret i denne runden. De er kontrollert i runde 3 og 4.
+2. Øvingsoppgaver for forelesning 10 finnes ikke.
+3. Eksamensoppgaver og øvingsoppgaver er ikke gjennomgått, i tråd med instruksen.
+
+*Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
