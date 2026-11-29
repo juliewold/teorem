@@ -73,18 +73,16 @@ export const LEC_OVERVIEW = {
     note: "Pensum: kap. 8 (Sorting in linear time) og kap. 9 (Medians and order statistics). Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). ! markerer prioriterte mål i pensumheftet."
   },
   "5": {
-    intro: "Her lærer vi trær der hver node har en forelder, og hauger som er en effektiv måte å holde styr på det største elementet. Haugen er grunnlaget for prioritetskøer og Heapsort.",
-    q: "Hvordan organiserer vi data i et hierarki?",
-    rows: [
-      ["Rotfestet tre", "Et tre med en bestemt rotnode. Alle andre noder har én forelder."],
-      ["Max-Heap", "Hver forelder er minst like stor som barna sine."],
-      ["Min-Heap", "Hver forelder er minst like liten som barna sine."],
-      ["MAX-HEAPIFY", "Retter opp én node, slik at haugegenskapen gjelder igjen."],
-      ["BUILD-MAX-HEAP", "Lager en heap av en vilkårlig tabell, i Θ(n)."],
-      ["Heapsort", "Bygger en heap, og tar ut det største elementet én gang for hver plass."],
-      ["Prioritetskø", "Henter ut elementet med høyest prioritet."],
-      ["Binært søketre", "Elementene til venstre er mindre enn noden, og elementene til høyre er større."]
-    ]
+    intro: "Her ser vi på trær der hver node har en forelder, og på hauger, som gir raskt tilgang til det største elementet.",
+    goals: [
+      { code: "E1", prio: true, tema: [3, 4], text: "Forstå hvordan hauger fungerer, inkl. haugegenskapen (the heap property), og hvordan de kan brukes som prioritetskøer (Parent, Left, Right, Max-Heapify, Build-Max-Heap, Heapsort, Max-Heap-Insert, Max-Heap-Extract-Max, Max-Heap-Increase-Key, Max-Heap-Maximum. Også tilsvarende for min-heaps, f.eks. Build-Min-Heap og Min-Heap-Extract-Min.)" },
+      { code: "E2", tema: [5], text: "Forstå Heapsort" },
+      { code: "E3", tema: [1], text: "Forstå hvordan rotfaste trær kan implementeres med noder og pekere (inkl. med pekere til første barn og neste søsken).", merk: "∗ Kun på lysark, ikke i læreboka." },
+      { code: "E4", prio: true, tema: [2], text: "Forstå hvordan binære søketrær fungerer, inkl. binær-søketre-egenskapen (the binary-search-tree property) (Inorder-Tree-Walk, Tree-Search, Iterative-Tree-Search, Tree-Minimum, Tree-Maximum, Tree-Successor, Tree-Predecessor, Tree-Insert, Transplant, Tree-Delete).", merk: "Merk i pensumheftet: Det kreves ikke grundig forståelse av Transplant og Tree-Delete." },
+      { code: "E5", tema: [2], text: "Vite at forventet høyde for et tilfeldig binært søketre er Θ(lg n)" },
+      { code: "E6", tema: [2], text: "Vite at det finnes søketrær med garantert høyde på Θ(lg n)" }
+    ],
+    note: "Pensum: innledningene til del III og V, kap. 6 (Heapsort), kap. 10.3 og kap. 12. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). ! markerer prioriterte mål i pensumheftet."
   },
   "6": {
     intro: "Her ser vi på dynamisk programmering: vi løser delproblemer én gang, lagrer svaret, og bruker det når vi trenger det igjen. Det er nyttig når delproblemene overlapper.",
@@ -246,20 +244,19 @@ function GoalOverview({ o, L, base }) {
     <div>
       {o.intro && <p className="lead" style={{ marginTop: 6 }}>{o.intro}</p>}
       <h3>Læringsmål (pensumheftet 2026)</h3>
-      <div style={{ overflowX: "auto" }}>
-        <table className="tab">
-          <thead><tr><th style={{ width: 64 }}>Mål</th><th>Læringsmål</th><th>Tema</th></tr></thead>
-          <tbody>
-            {o.goals.map(g => (
-              <tr key={g.code}>
-                <td style={{ fontWeight: 800, whiteSpace: "nowrap" }}>{g.prio ? "! " : ""}{g.code}</td>
-                <td>{g.text}{g.merk && <div className="small muted" style={{ marginTop: 3 }}>{g.merk}</div>}</td>
-                <td style={{ whiteSpace: "nowrap" }}>{g.tema.map(t => <div key={t}><a href={base + "/" + t} style={{ fontWeight: 800, textDecoration: "none" }}>{t}. {titleOf(t)}</a></div>)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <table className="tab goals">
+        <colgroup><col style={{ width: "4.5rem" }} /><col /><col style={{ width: "11rem" }} /></colgroup>
+        <thead><tr><th>Mål</th><th>Læringsmål</th><th>Tema</th></tr></thead>
+        <tbody>
+          {o.goals.map(g => (
+            <tr key={g.code}>
+              <td style={{ fontWeight: 800, whiteSpace: "nowrap" }}>{g.prio ? "! " : ""}{g.code}</td>
+              <td>{g.text}{g.merk && <div className="small muted" style={{ marginTop: 3 }}>{g.merk}</div>}</td>
+              <td>{g.tema.map(t => <div key={t}><a href={base + "/" + t} style={{ fontWeight: 800, textDecoration: "none" }}>{t}. {titleOf(t)}</a></div>)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       {o.note && <p className="small muted" style={{ marginTop: 8 }}>{o.note}</p>}
       <a href={base + "/1"} className="navbtn next" style={{ marginTop: 10 }}>Start med tema 1 ▶</a>
     </div>

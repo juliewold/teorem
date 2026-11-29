@@ -557,3 +557,7 @@
 .fl-root .c-f8, .fl-root .var-name.c-f8 { color: #b45309; font-weight: 800; }
 .fl-root .c-pi8, .fl-root .var-name.c-pi8 { color: #7c3aed; font-weight: 800; }
 .fl-root .c-t8, .fl-root .var-name.c-t8 { color: #475569; font-weight: 800; }
+
+/* Læringsmål-tabellen: lange mål brytes over flere linjer, og ingen kolonne kuttes eller får horisontal scrolling. Gjelder alle forelesninger. */
+.fl-root table.tab.goals { display: table; overflow: visible; table-layout: fixed; width: 100%; }
+.fl-root table.tab.goals th, .fl-root table.tab.goals td { white-space: normal; word-break: normal; overflow-wrap: anywhere; vertical-align: top; }
