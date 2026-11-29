@@ -1,0 +1,147 @@
+// @ts-nocheck
+// Rekursjonstrær og masterteoremets tre tilfeller. Alt er tegnet med konkrete tall (n = 8 eller n = 5),
+// og fargene er de samme som i formlene: a (antall kall) blå, b (størrelse) rød, f(n) (kostnad) teal,
+// vannskillen n^(log_b a) fiolett, og summer per nivå og totalt grønne.
+import * as React from "react";
+import { rt, TeX } from "../shared/felles-komponenter";
+import { MK, mc } from "./lec3-splitt-og-hersk-farger";
+
+// Bygger nivåene. split(s) gir størrelsene på barna til et kall av størrelse s. f(s) er kostnaden for et kall.
+export function buildLevels(n, split, f) {
+  const levels = [];
+  let cur = [{ size: n, parent: -1 }];
+  while (cur.length) {
+    const lvl = cur.map(node => ({ size: node.size, parent: node.parent, cost: f(node.size) }));
+    levels.push(lvl);
+    const next = [];
+    cur.forEach((node, i) => {
+      split(node.size).forEach(s => next.push({ size: s, parent: i }));
+    });
+    cur = next;
+  }
+  return levels;
+}
+
+const BOX = 44;         // størrelsen på en boks
+const LH = 104;         // høyde per nivå
+const PAD_L = 74;       // plass til nivåetiketten til venstre
+const PAD_R = 78;       // plass til summen per nivå til høyre
+
+// Rekursjonstreet med konkrete tall. Under hver boks står kostnaden for ett kall.
+// Til høyre står summen per nivå, som stolpe og tall. Under treet står ett nummerert steg per nivå.
+export function RekTreeFig({ n, split, f, aName, width = 560 }) {
+  const levels = React.useMemo(() => buildLevels(n, split, f), [n]);
+  const W = width;
+  const innerW = W - PAD_L - PAD_R;
+  const H = levels.length * LH + 36;
+  const pos = (k, i) => PAD_L + ((i + 0.5) * innerW) / levels[k].length;
+  const sums = levels.map(l => l.reduce((s, x) => s + x.cost, 0));
+  const total = sums.reduce((s, x) => s + x, 0);
+  const maxSum = Math.max(...sums);
+  const ref = React.useRef(null);
+  const [S, setS] = React.useState(1);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setS(Math.min(1.2, Math.max(0.45, el.clientWidth / W))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [W]);
+  const edges = [];
+  levels.forEach((lvl, k) => {
+    if (k === 0) return;
+    lvl.forEach((node, i) => {
+      const x1 = pos(k - 1, node.parent), y1 = (k - 1) * LH + 14 + BOX + 16;
+      const x2 = pos(k, i), y2 = k * LH + 14;
+      const my = (y1 + y2) / 2;
+      edges.push(<path key={"e" + k + "-" + i} d={`M ${x1} ${y1} C ${x1} ${my}, ${x2} ${my}, ${x2} ${y2}`} fill="none" stroke="var(--muted)" strokeWidth="1.6" />);
+    });
+  });
+  const steps = levels.map((lvl, k) => {
+    const size = lvl[0].size, cost = lvl[0].cost, cnt = lvl.length;
+    return "Nivå " + k + ": $" + mc("a", String(cnt)) + "$ kall, størrelse $" + mc("b", String(size)) + "$, kostnad $" + mc("f", String(cost)) + "$ hver. Sum $" + mc("tot", String(sums[k])) + "$.";
+  });
+  return (
+    <div ref={ref} style={{ width: "100%", overflow: "hidden" }} aria-label="Rekursjonstre med konkrete tall">
+      <div style={{ width: W, height: H * S, position: "relative", margin: "0 auto" }}>
+        <div style={{ width: W, height: H, position: "absolute", left: 0, top: 0, transform: `scale(${S})`, transformOrigin: "top left" }}>
+          <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>{edges}</svg>
+          {levels.map((lvl, k) => (
+            <React.Fragment key={"lv" + k}>
+              <div style={{ position: "absolute", left: 0, top: k * LH + 14 + 6, width: PAD_L - 10, textAlign: "right", fontSize: 13, fontWeight: 800, color: "var(--fg)" }}>
+                nivå {k}
+                <div style={{ fontWeight: 700, fontSize: 12, color: MK.a }}>{lvl.length} kall</div>
+              </div>
+              {lvl.map((node, i) => {
+                const x = pos(k, i);
+                const leaf = node.size === 1;
+                return (
+                  <React.Fragment key={"n" + k + "-" + i}>
+                    <div style={{ position: "absolute", left: x - BOX / 2, top: k * LH + 14, width: BOX, height: BOX, boxSizing: "border-box", border: "3px solid " + MK.b, borderRadius: 9, background: leaf ? "var(--surface)" : "var(--surface)", color: MK.b, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 17 }}>{node.size}</div>
+                    <div style={{ position: "absolute", left: x - 28, width: 56, top: k * LH + 14 + BOX + 3, textAlign: "center", fontSize: 13, fontWeight: 800, color: MK.f, lineHeight: 1.1 }}>+{node.cost}</div>
+                  </React.Fragment>
+                );
+              })}
+              <div style={{ position: "absolute", left: W - PAD_R + 6, top: k * LH + 14 + 4, width: PAD_R - 8, fontSize: 15, fontWeight: 900, color: MK.tot, lineHeight: 1.1 }}>
+                Σ {sums[k]}
+                <div style={{ height: 8, marginTop: 4, borderRadius: 4, background: MK.tot, width: Math.max(4, (sums[k] / maxSum) * (PAD_R - 14)), opacity: 0.85 }} />
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+      <div style={{ marginTop: 8, fontWeight: 800, color: MK.tot }}>
+        {rt("Høyde: " + levels.length + " nivåer. Total: " + sums.join(" + ") + " = " + total + ".")}
+      </div>
+      <ol className="plain" style={{ marginTop: 6 }}>
+        {steps.map((s, k) => <li key={k}>{rt(s)}</li>)}
+      </ol>
+      <div className="small">{rt("Kall: $" + mc("a", aName) + "$. Størrelse: $" + mc("b", "n/b^i") + "$. Kostnad: $" + mc("f", "f(n/b^i)") + "$.")}</div>
+    </div>
+  );
+}
+
+// Tre tilfeller i masterteoremet, alle med n = 8. For hvert tilfelle sammenlignes f(n) med vannskillen
+// n^(log_b a), og kostnaden per nivå viser hvor arbeidet ligger. Det forklarer hvorfor tilfellet velges.
+const CASES = [
+  { t: "Tilfelle 1", head: "bunnen dominerer", a: 4, b: 2, fTex: "n", f: s => s, split: s => (s > 1 ? [s / 2, s / 2, s / 2, s / 2] : []), col: MK.t1, ans: "\\Theta(n^2)" },
+  { t: "Tilfelle 2", head: "like mye på hvert nivå", a: 2, b: 2, fTex: "n", f: s => s, split: s => (s > 1 ? [s / 2, s / 2] : []), col: MK.t2, ans: "\\Theta(n\\lg n)" },
+  { t: "Tilfelle 3", head: "toppen dominerer", a: 2, b: 2, fTex: "n^2", f: s => s * s, split: s => (s > 1 ? [s / 2, s / 2] : []), col: MK.t3, ans: "\\Theta(n^2)" }
+];
+
+export function MtCasesFig() {
+  const n = 8;
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 14, margin: "12px 0" }}>
+      {CASES.map((cs, idx) => {
+        const levels = buildLevels(n, cs.split, cs.f);
+        const sums = levels.map(l => l.reduce((s, x) => s + x.cost, 0));
+        const maxSum = Math.max(...sums);
+        const water = Math.pow(n, Math.log(cs.a) / Math.log(cs.b));
+        const fv = cs.f(n);
+        const case1 = fv < water, case3 = fv > water;
+        return (
+          <div key={idx} style={{ flex: "1 1 300px", minWidth: 280, border: "2px solid " + cs.col, borderRadius: 12, padding: 12, background: "var(--surface)", display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontWeight: 900, color: cs.col, fontSize: 16 }}>{cs.t}: {cs.head}</div>
+            <div style={{ fontSize: 16 }}>
+              <TeX s={"T(n) = " + mc("a", String(cs.a)) + "\\,T\\!\\left(\\frac{n}{" + mc("b", String(cs.b)) + "}\\right) + " + mc("f", cs.fTex)} />
+            </div>
+            <div><b>1.</b> {rt("Vannskillen: $" + mc("c", "n^{\\log_{" + cs.b + "} " + cs.a + "}") + " = " + mc("c", "8^{" + Math.round(Math.log(cs.a) / Math.log(cs.b) * 1000) / 1000 + "}") + " = " + mc("c", String(water)) + "$.")}</div>
+            <div><b>2.</b> {rt("Arbeidet utenfor kallene for $n = 8$: $" + mc("f", "f(8)") + " = " + fv + "$.")}</div>
+            <div><b>3.</b> {rt(fv + (case1 ? " < " : case3 ? " > " : " = ") + water + ": " + (case1 ? "f(n) er mindre, så bunnen dominerer." : case3 ? "f(n) er større, så toppen dominerer." : "f(n) er lik, så like mye hvert nivå.") + " Svar: $" + mc("tot", cs.ans) + "$.")}</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{rt("Kostnad per nivå:")}</div>
+            {levels.map((lvl, k) => (
+              <div key={k} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
+                <div style={{ width: 62, textAlign: "right", fontWeight: 800 }}>nivå {k}</div>
+                <div style={{ flex: 1, height: 14, borderRadius: 4, background: "var(--line)", overflow: "hidden" }}>
+                  <div style={{ width: (sums[k] / maxSum) * 100 + "%", height: "100%", background: MK.f }} />
+                </div>
+                <div style={{ width: 40, fontWeight: 900, color: MK.tot }}>{sums[k]}</div>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
