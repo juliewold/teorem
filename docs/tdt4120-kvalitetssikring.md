@@ -2848,3 +2848,32 @@ Denne rekkefølgen gjelder for alle forelesninger og alle simuleringer, og den o
 - **Gjenstående:** en visuell gjennomgang av Bellman-Ford- og Dijkstra-simuleringene steg for steg, en ny gjennomgang av algoritmebanken og eksamensrepetisjonen, og en ny pensumsjekk mot pensumheftet etter omleggingen.
 
 *Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
+
+## Status ved stopp: forelesning 10 (2026-11-29, ikke godkjent)
+
+Arbeidet stoppes her på forespørsel. Alle lokale commits, simuleringer, temasider, algoritmebanken og dette dokumentet er beholdt. Ingenting er pushet, mergeet eller publisert. Utviklingsserveren kjører på port 5180. Forelesning 11 er ikke påbegynt, og forelesning 1–9 er ikke endret.
+
+**Det som er gjort (lokale commits):**
+- Temastruktur etter foreleserens nummerering: Tema 1 DAG-Shortest-Paths, Tema 2 Bellman-Ford, Tema 3 Dijkstras algoritme. Oversikt, eksamensoppgaver, øvingsoppgaver og eksamensrepetisjon er ikke nummerert.
+- RELAX-simulering etter CLRS figur 22.3. Eksempelverdiene er 5, 9 og 2 (oppdatering) og 5, 6 og 2 (ingen oppdatering).
+- DAG-Shortest-Paths-simulering på CLRS figur 22.5-grafen (r, s, t, x, y, z). Sluttverdiene er verifisert.
+- Visuell DP-simulering på samme graf. Den viser inn-naboer, alternativer, minimum og π.
+- Bellman-Ford- og Dijkstra-simuleringer fra tidligere runder. Grafene er kontrollert mot CLRS figur 22.4 og 22.6.
+- Veikart-eksempel i oversikten, med s, a, b, t og minutter.
+- Layout: figur til venstre, kontroller, kode, tabell, variabler og gul boks til høyre. Legender er fjernet. Fargeforklaringer står i første steg.
+- Variabelpanel i formen `u = s`. d- og π-verdier i grafen har samme farger som i tabellen.
+- Tekst på temasidene er redusert, og gjentatt pseudokode er fjernet. Utledninger og bevis står i fordypningsbokser.
+- Algoritmebanken er rettet på Bellman-Ford-kjøretid, datastruktur for DAG-SP og ordvalg.
+
+**Restpunkter (ikke gjort):**
+1. **Desktop-layout** er ikke verifisert side om side. Nettleserpanelet er for smalt. Kontroller at grafen og høyre kolonne vises samtidig på 1280 px.
+2. **Visuell steg-for-steg-gjennomgang** av Bellman-Ford- og Dijkstra-simuleringene etter layoutendringen.
+3. **Pensumkontroll** mot pensumheftet (J1–J11, Z1–Z10) etter at teksten er redusert. Ingen nødvendig læringsmål må være borte.
+4. **Algoritmebanken** er ikke gjennomgått etter omleggingen.
+5. **Eksamensrepetisjonen** er ikke gjennomgått etter omleggingen.
+6. **Nettundersøkelse** for hver algoritme er ikke gjort på nytt. AlgoMonster-visualiseringene av algoritmene er ikke funnet. Lenker til AlgoMonster-lesson-sider ga 404.
+7. **Øvingsoppgaver** for forelesning 10 finnes ikke i dataene.
+8. **Eksamensoppgaver og øvingsoppgaver** er ikke gjennomgått, i tråd med instruksen.
+9. **Kvalitetsdokumentet** har flere eldre status-blokker for forelesning 10. De er ikke ryddet opp, og den nyeste er den siste i filen.
+
+*Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
