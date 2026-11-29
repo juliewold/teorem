@@ -126,19 +126,17 @@ export const LEC_OVERVIEW = {
     note: "Pensum: innledningen til del VI, kap. 20 i CLRS 4. utgave (Elementary graph algorithms) og appendiks F i pensumheftet. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. ! markerer prioriterte mål i pensumheftet."
   },
   "9": {
-    intro: "Her ser vi på hvordan vi kobler alle nodene i en vektet graf, med lavest mulig totalvekt. Det er et grådig problem, og to kjente algoritmer løser det: Kruskal og Prim.",
-    q: "Hvordan kobler vi alle noder billigst mulig?",
-    rows: [
-      ["Spenntre", "Et tre som inneholder alle nodene i grafen, og bruker |V| − 1 kanter."],
-      ["MST (minimalt spenntre)", "Spenntreet med minst mulig total vekt."],
-      ["Disjoint Sets", "Datastruktur som holder styr på hvilke noder som er i samme mengde."],
-      ["Snitt", "En deling av nodene i to mengder."],
-      ["Lett kant", "Kanten med lavest vekt som krysser et snitt."],
-      ["Trygg kant", "En kant vi kan legge til et delvis løst spenntre uten å miste optimalitet."],
-      ["Generic-MST", "Grunnidéen: legg til en trygg kant, til treet er ferdig."],
-      ["Kruskal", "Sorter kantene, og legg til de som ikke lager sykel."],
-      ["Prim", "Vokser ett tre, og legger til den letteste kanten ut fra treet."]
-    ]
+    intro: "Her ser vi på hvordan vi kobler alle nodene i en vektet graf billigst mulig. Det er et grådig problem: vi velger én kant om gangen, og bare trygge kanter er lov. Kruskal og Prim løser det, og begge bruker en datastruktur som gjør valget raskt.",
+    q: "Hvordan kobler vi alle noder med lavest mulig vektsum?",
+    goals: [
+      { code: "I1", tema: [3], text: "Forstå skog-implementasjonen av disjunkte mengder (Connected-Components, Same-Component, Make-Set, Union, Link, Find-Set)" },
+      { code: "I2", tema: [1, 2], text: "Vite hva spenntrær og minimale spenntrær er" },
+      { code: "I3", prio: true, tema: [2], text: "Forstå Generic-MST" },
+      { code: "I4", tema: [2], text: "Forstå når og hvorfor lette kanter er trygge kanter" },
+      { code: "I5", tema: [4, 6], text: "Forstå MST-Kruskal" },
+      { code: "I6", tema: [5, 6], text: "Forstå MST-Prim, inkl. kjøretid med Fibonacci-haug", merk: "Det forventes ikke at dere skal vite hvordan Fibonacci-hauger fungerer." }
+    ],
+    note: "Pensum: kap. 19 i CLRS 4. utgave (innledning, 19.1 og 19.3) og kap. 21 (Minimum spanning trees). Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. ! markerer prioriterte mål i pensumheftet."
   },
   "10": {
     intro: "Her ser vi på hvordan vi finner korteste vei fra én node til alle andre, i vektede grafer. Vi må være forsiktige med negative vekter, og derfor finnes det flere algoritmer.",
@@ -229,7 +227,7 @@ export const LEC_MAP = {
   "6": [["Delinstansgraf", "Optimal delstruktur", "Overlappende delinstanser"], ["Memorisering (top-down)", "Iterasjon (bottom-up)"], ["Stavkapping (Rod-Cutting)", "Rekonstruksjon"], ["LCS"], ["0-1 ryggsekk"], []],
   "7": [["Grådig algoritme", "Grådighetsegenskap"], ["Fraksjonell ryggsekk"], ["Aktivitetsutvelgelse"], ["Huffman-koder"], []],
   "8": [["Nabolister", "Nabomatrise"], ["Generell traversering", "Traverseringstre", "Prioritetskø"], ["BFS (bredde-først)", "Korteste vei uten vekter", "PRINT-PATH"], ["DFS (dybde-først)", "Tidsstempler d og f", "Kantklassifisering", "Bipartitt"], ["DAG", "Topologisk sortering"], ["SCC", "G^T"]],
-  "9": [["Disjoint Sets"], ["Spenntre", "MST (minimalt spenntre)", "Snitt", "Lett kant", "Trygg kant", "Generic-MST"], ["Kruskal"], ["Prim"], [], []],
+  "9": [["Spenntre", "MST (minimalt spenntre)", "Korteste-vei-tre"], ["Snitt", "Lett kant", "Trygg kant", "Generic-MST"], ["Disjoint Sets", "Rang", "Stikomprimering"], ["Kruskal"], ["Prim"], ["Kruskal og Prim"], []],
   "10": [["RELAX", "DAG-Shortest-Paths", "Topologisk sortering", "DP-koblingen"], ["Bellman-Ford", "Negativ sykel som kan nås"], ["Dijkstra", "Prim og Dijkstra"], [], [], []],
   "11": [["Korteste vei mellom alle par", "Vektmatrise W", "Avstandsmatrise D"], ["i, j og k", "Tillatt mellomnode"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], ["Transitiv lukning"], [], []],
   "12": [["Flytnett", "Kilde og sluk", "Kapasitet"], ["Restkapasitet", "Restnett", "Forøkende sti"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching"], [], []],
