@@ -1,212 +1,194 @@
 # Visuell standard for algoritmesimuleringer
 
-Referansen er Insertion-Sort i `src/data/tdt4120-forelesninger/forelesning-01/lec1-insertion-sim.tsx`.
-Standarden gjelder for alle senere simuleringer. Hver algoritme får likevel en visualisering som passer den.
-Bruk referansen, ikke kopier den rett av.
+Dette er den visuelle standarden for alle simuleringer i TDT4120-forelesningene. Pedagogiske regler står i
+`docs/tdt4120-pedagogisk-standard.md`.
 
-## Prinsipper
+**Referansen** er Insertion-Sort i forelesning 1 (tema 4), `forelesning-01/lec1-insertion-sim.tsx`. Den åpnes på den faktiske
+nettsiden før arbeidet starter. Standarden gjelder alle senere simuleringer. Hver algoritme får likevel en visualisering som
+passer den. Bruk referansen, ikke kopier den rett av.
 
-- **Store og tydelige figurer.** Bruk den tilgjengelige bredden. Figuren er full størrelse på brede skjermer.
-  Smale skjermer skaleres figuren ned, så ingenting kuttes (`InsFigur` i referansen gjør dette).
-- **Minimalt med tekst.** Figur først, deretter én kort forklaring. Tekst skal støtte figuren.
-- **Bevegelse i selve arrayet.** Vis elementene som flyttes, med én pil per flytting og et tydelig hull.
+Standarden er samlet fra forelesning 1–6. Erfaringer er merket med forelesningen de kommer fra, slik at det er lett å se hvor
+reglene kommer fra. Ny erfaring legges inn i riktig avsnitt.
+
+## 1. Prinsipper
+
+- **Store, tydelige figurer** som bruker tilgjengelig bredde. Smale skjermer skaleres ned, så ingenting kuttes (`FitFig`).
+  En figur får sin naturlige bredde nær det den viser. Et tre uten cache trenger ikke 700 px (F6: 520 px).
+- **Minimalt med tekst.** Figur først, deretter én kort forklaring.
+- **Bevegelse i selve arrayet** (F1): elementene som flyttes, med én pil per flytting og et tydelig hull.
 - **Dynamiske fyllfarger.** Fargen følger rollen i det aktuelle steget, og oppdateres i hvert steg.
-- **Mac-kodevindu.** Kode vises i et mørkt vindu med tre prikker og linjenumre. Aktiv linje er markert.
-- **Sammenheng.** Aktiv kodelinje, illustrasjon, variabelpanel og forklaring viser det samme steget.
-- **Lys og mørk modus.** Alt må fungere i begge, og mørke kodevinduer er mørke i begge.
+- **Sammenheng.** Aktiv kodelinje, figur, variabelpanel og gul boks viser samme steg.
+- **Lys og mørk modus.** Alt må fungere i begge. Bruk appens eget temaknapp. Kodevinduer er mørke i begge.
 
-## Tallbokser (`src/data/tdt4120-forelesninger/shared/felles-tallboks.tsx`)
+## 2. Layout
 
-Bruk den samme komponenten overalt: i illustrasjoner, variabelpaneler, utregninger og forklaringer.
+- **Hele simuleringen er synlig samtidig**: figur, pseudokode, variabelpanel og gul boks, på Mac 1440 × 900 og liggende iPad 1180 × 820.
+  Under 820 px skjermbredde legges delene under hverandre (F6).
+- **Figur til venstre** (bredere). Kodevindu, variabelpanel og gul boks til høyre. I forelesning 6 er dette `.sim6-grid` i
+  `forelesning-06/lec6-felles.tsx`: `minmax(0, 1.5fr)` og `minmax(300px, 1fr)`.
+- **Hele pseudokoden uten intern scrolling.** Ingen linjer fjernes eller forkortes. Lange linjer brytes, ikke kuttes (F5).
+- **Kontrollknapper** har korte navn: «Start», «Forrige», «Spill av» / «Pause», «Neste», «Siste». De står på én rad, med
+  en teller «Steg x/y» (F3, F6).
+- **Tabeller og trær skaleres ned på iPad med egen bredde**: viewBox, `maxWidth: 100%` og `height: auto`. Ikke bare CSS-skalering
+  av en for stor figur. Sjekk liggende iPad, ikke bare Mac. Ingen vannrett scrolling på 375 px (F6).
+- **Radavstand** i trær: avstanden mellom nivåer er minst slik at en markør ikke havner i forelderens ramme. Ved forelderrammer på
+  94 px brukes 140 px radavstand (F3).
 
-| Komponent | Bruk |
-|---|---|
-| `ValueBox` | Verdi (firkant med tykk ramme) eller indeks (`shape="index"`, avrundet piller). |
-| `IndexLabel` | Etikett og indeksverdi, for eksempel `i` og `2`. |
-| `TB_ROLE` | Farger per rolle: `key` lilla, `i` blå, `j` oransje, `sorted` grønn, `neutral` nøytral, `muted` for tomme plasser. |
+## 3. Kodevindu
 
-- **Verdier er firkanter.** Indekser er piller. Dermed forveksles aldri en indeks med en verdi i arrayet.
-- **Samme farge overalt.** `key` er lilla, `j` og elementet som sammenlignes er oransje, `i` er blå, og
-  ferdigsortert del er grønn. Fargene bruker forelesningens variabelfarger (`--purple`, `--orange`, `--blue`, `--green`).
-  De er justert for mørk modus.
-- **Tallene i tekst.** Skriv `{{key:1}}`, `{{i:2}}`, `{{j:1}}`, `{{Aact:3}}` (element som sammenlignes) eller `{{A:3}}`
-  (vanlig element) i tekstene. `rich()` i referansen gjør dem om til tallbokser. Variabelnavn skrives som farget tekst.
+- **Mac-kodevindu**: mørkt i begge moduser, tre prikker, linjenumre. Tittelen er algoritmens navn, for eksempel
+  `COUNTING-SORT(A, n, k)` (F1, F3).
+- **Den gule linjen er steget som vises.** Linjer som hører sammen, vises i samme steg, med flere aktive linjer (F5).
+- **Komponent:** `Mac5` fra `forelesning-05/lec5-mac.tsx` (F5, F6). Forelesning 1 og 3 bruker `MacKode` fra `lec1-mac-kode.tsx`.
+  Samme prinsipp, begge er mørke.
+- **Variabelfarger i koden** følger fargefilen for forelesningen (`VCODE`, `VCODE6`), slik at samme variabel har samme farge
+  som i variabelpanelet.
+- **Flere faser** (for eksempel fylling og utskrift) vises med alle linjer, og den gule linjen peker på riktig fase (F6).
+- **Mal og konkret algoritme:** Der en generell mal brukes (FUNC′), skrives den konkrete versjonen. Eq-linjen sier hvilken mal
+  den følger (F6).
 
-## Kodevindu (`lec1-mac-kode.tsx`)
+## 4. Farger
 
-- `MacKode` tar `lines`, `active` (aktive linjer), `next` (neste hopp med `ja`/`nei`) og `maxH`.
-- Vinduet er alltid mørkt. `WIN_VARS` setter lyse variabelfarger inne i vinduet.
-- Variabelnavn får sin farge fra `VAR_COLOR`. Nøkkelord vises i fet skrift.
+**Én farge per variabel.** Samme variabel har samme farge i pseudokoden, variabelpanelet, figuren, markørene, den gule boksen og
+algoritmeintroduksjonen. Fargene er delte `--v-*`-variabler (`shared/felles-farger.ts`), som også fungerer i mørk modus.
 
-## Mønster for animasjon
+Hver forelesning har en fargefil: `forelesning-03/lec3-splitt-og-hersk-farger.tsx` (`MK`, `mc()`), `forelesning-05/lec5-farger.tsx`
+(`VCOL`) og `forelesning-06/lec6-farger.tsx` (`VCOL6`). En ny variabel får en ledig farge fra `--v-*`, og legges inn i fargefilen.
 
-- Hvert element har nøkkelen sin verdi. Elementet beholder nøkkelen gjennom alle steg, så det glir ved endring av `left`.
-- Hullet har fast nøkkel, så det også glir.
-- Flytting vises med en bue fra kilde til mål, med teksten `flytt` over.
-- Rammer og markører har god luft rundt seg. Sjekk at ingen kuttes i noen steg (se under).
+### Variabelfarger på tvers av forelesninger
 
-## Kontroll før commit
+| Variabel | Farge | Brukt i | Variabel | Farge | Brukt i |
+|---|---|---|---|---|---|
+| `i` | blå | F1, F3, F5, F6 | `key`, `z` | lilla | F1, F5, F6 (cache) |
+| `j` | oransje (aktivt steg) | F1, F3, F6 | `c` | lilla | F6 (LCS-tabellen) |
+| `k` | fuchsia | F3, F4, F5 | `t` | fuchsia | F6 (kandidatverdi) |
+| `p` | brun | F4, F6 (priser) | `q` | turkis | F3, F4 (peker), F6 (beste så langt) |
+| `r` | grønn | F3, F4, F6 (tabellen) | `max` | turkis | F5 |
+| `s` | gul-amber | F6 (valgt første bit) | `m` | gul-amber | F5 |
+| `w` | gul | F6 (vekter) | `d` | gul | F4 |
+| `v` | cyan | F6 (verdier) | `l` | cyan | F5 |
+| `L` | cyan | F3 (venstre halvdel) | `R` | rose | F3 (høyre halvdel) |
+| `b` | himmelblå | F6 (pilene) | `n`, `W` | skiferblå | F5, F6 (kapasitet, lengde) |
+| `x` | rosa (pivot) | F3, F4, F5 | `X`, `x` | grønnturkis | F6 (tegnfølge) |
+| `Y`, `y` | indigo | F6 (tegnfølge) | `B` | indigo | F4 |
+| `A` | turkis | F4 | `A` | grønnturkis | F5 (tabell) |
+| `C`, `K` | oliven | F4, F6 (ryggsekktabellen) | `y` | brun | F5 (tegnet) |
 
-1. Gå gjennom alle steg, og kontroller at ingen piler, etiketter, rammer eller markører kuttes.
-2. Sjekk lys og mørk modus.
-3. Sjekk på Mac-bredde og iPad-bredde.
-4. Sjekk at aktiv kodelinje, illustrasjon og forklaring viser samme steg.
-5. Sjekk at tallene i tallbokser har samme farge i figur, panel, utregning og forklaring.
+Avvik som er kjent og ikke rettet: se nederst. Forelesning 4 har `n` rosa og `A` turkis, og forelesning 6 har `x` grønnturkis.
 
-## Erfaringer fra Binærsøk, Merge-Sort og Quicksort (2026-11-29)
+### Regler for farger
 
-Dette er den visuelle standarden for alle senere simuleringer. Den bygger på Insertion-Sort (referanse), Binærsøk, Merge-Sort, og Quicksort og Randomized-Quicksort.
+- **Rolle og farge.** Samme rolle har samme farge. En ny rolle får en ledig farge, og den dokumenteres.
+- **Farge styrer oppmerksomheten.** Sterke fyllfarger brukes bare på elementene og delarrayet som behandles i steget.
+  Tidligere og inaktive delarrayer dempes (opasitet ca. 0,42, F3) og beholdes i treet, slik at historikken er synlig.
+- **Ferdig** er grønt fyll, ikke bare grønn ramme (F3).
+- **Ikke undersøkt** er grått og stiplet (F3).
+- **Større enn x** er fiolett (`#7c3aed`) i quicksort (F3).
+- **Ikke bruk en farge bare fordi et element tidligere hadde en bestemt rolle** (F3).
+- **Like verdier** merkes med ′ (for eksempel 2′), slik at stabilitet kan vises (F4).
+- **Masterteoremet** (F3): a blå, b rød, f(n) teal, vannskillen fiolett. Samme i alle figurer og formler.
+- **Eksamenskortenes formler** (`xc`) bruker samme farger som figurene (`MK`) (F3).
 
-**Eksempel og figur**
-- Bruk det minste og enkleste eksemplet som viser alle viktige egenskaper. Fire elementer er ofte nok (Merge-Sort, Quicksort).
-- Prioriter store, tydelige tallbokser fremfor store datasett.
-- Behold trestrukturen der den viser algoritmens natur (Merge-Sort, Quicksort). Foreldrenoder og historikk beholdes, men tones ned.
-- Ikke vis tomme datastrukturer før de tas i bruk. L og R vises bare når de brukes.
+## 5. Figur: tallbokser, piler og trær
 
-**Farger styrer oppmerksomheten**
-- Sterke fyllfarger brukes bare på elementene og delarrayet som behandles i det aktuelle steget.
-- Tidligere og inaktive delarrayer blir nøytrale gråtoner (`idle`), men beholdes i treet.
-- Grønt fyll brukes på ferdigsorterte elementer, ikke bare grønne rammer.
-- Ikke bruk en farge bare fordi et element tidligere hadde en bestemt rolle.
+**Tallbokser og indekser** (`shared/felles-tallboks.tsx`): `ValueBox`, `IndexLabel`, `TB_ROLE`. Brukes overalt: figur,
+variabelpanel, utregning og gul boks.
 
-**Faste variabelfarger** (samme i kode, figur, variabelpanel og gul boks)
-- Indekser i delarrayet: p brun, q turkis, r grønn.
-- Indekser under flettingen og partisjonen: i blå, j oransje, k fuchsia.
-- Pivot: x rosa.
-- Halvdeler i Merge-Sort: L cyan, R rose.
-- Små elementer (≤ x) er blå fyll, store elementer (> x) er rosa fyll i Quicksort.
+- **Verdier er firkanter** (borderRadius 8, ca. 52–56 px). **Indekser er avrundede piller** under cellen.
+  Pekere (p, q, r, i, j, k) er piller over cellen, med en stilk ned til tallboksen (F3).
+- **Trenoder er runde** (sirkler). Arrayelementer er firkanter. Poster med flere pekerfelt er rektangulære (F5).
+- **Tall i tekst** (gule bokser og kallstripen) bruker samme farge og form som i figuren. Markupen varierer mellom
+  forelesningene: F3 bruker `[[bi:…]]`, F4 bruker `{{K:verdi}}` for tallbokser og `[[K:tekst]]` for variabler, og F6 bruker
+  `lt6` i `lec6-farger.tsx`. Ny forelesning velger én av disse og bruker den konsekvent.
+- **Absolutte indekser** vises under cellene, slik at det er tydelig hvor elementene står i hele arrayet (F3).
+- **Ikke vis tomme datastrukturer før de tas i bruk.** L og R i merge sort vises først når de brukes (F3).
 
-**Indekser og verdier**
-- Indekser vises som runde piller. Verdier vises som firkanter.
-- Pekere (p, q, r, i, j, k) står som piller over cellen, med en stilk ned til tallboksen.
-- Absolutte indekser vises under cellene, slik at det er tydelig hvor elementene står i hele arrayet.
-- Bytter vises med en bue under cellene, med etiketten «bytt».
+**Piler**
 
-**Pseudokode og forklaring**
-- Mac-kodevinduet beholdes. Hele pseudokoden vises samtidig med figuren, uten scrolling mellom dem. På iPad i liggende format og på Mac er figur og kode side om side. I portrett kommer kodevinduet under figuren, og figuren får full bredde.
-- Den gule boksen har en kort overskrift, fargekodet sammenligning eller utregning, resultatet, og én setning ved behov. Det som allerede vises i figuren eller variabelpanelet, gjentas ikke.
-- Variabelpanelet viser bare variablene som brukes i steget. Når to kall grupperes i ett steg, merkes verdiene med hvilket kall de tilhører.
+- Pilene går fra cellen som hentes, til cellen som beregnes, og peker alltid mot målcellen (F3, F6).
+- **Piler i mellomrommet.** En pil går i mellomrommet mellom rader og kolonner, ikke over tall. Diagonale piler knekkes,
+  og går ned i mellomrommet før de går inn i målet (F6).
+- **Pilen får farge etter valget**, for eksempel blå for `i` (F6).
+- **Rutenett:** celler har minst 20 px mellomrom, ellers er pilen for kort til å synes (F6).
+- **Bytt** (F1, F3): en bue under cellene med etiketten «bytt». Verdiene i bytte-pilene er firkanter med rollens farge før bytte.
+  Labelene ligger på hver sin side av midten. Et steg med to piler i samme celle kan skjule ett tall. Sjekk rekkefølgen i SVG-en (F3).
 
-**Steg**
-- Ett steg per sammenligning, der sammenligningen og flyttingen vises sammen. Unngå mikrosteg uten pedagogisk verdi.
-- Pseudokode, figur, variabelpanel og forklaring skal vise samme tilstand i alle steg.
+**Områder, etiketter og markører**
 
-**Ekstern kontroll**
-- Undersøk gode eksterne visualiseringer før du bygger. Studer de faktiske visualiseringene, ikke bare beskrivelser av dem.
-- Bruk dem som inspirasjon, ikke som fasit for valg av eksempel.
+- **Områder** vises med rammer og en kort etikett inne i rammen, for eksempel «≤ x», «> x» og «ikke sett». Ingen permanent
+  fargelegend hvis betydningen kan vises direkte (F3).
+- **Markører står aldri inni en ramme**, og rammen går ikke gjennom en markør eller en tallboks (F3).
+- **Etiketter ligger aldri oppå hverandre.** Radindekser vises én gang (F6).
+- **Stav:** pris og rest under samme stav har hver sin side av kuttet (F6).
+- **En etikett som er for lang for et ett-cellers bånd**, kortes ned, ikke flyttes utenfor båndet (F3).
+- **Mål, ikke gjett.** Et lite overlapp skyldes ofte en etikett som er for høy (F3).
+- **Verdier i trær** må ikke kollidere med andre elementer. Nederste verdier i rekursjonstreet kom inn i cache-boksen i F6.
 
----
+**Trær og stavkapping (F6)**
 
-## Felles standard etter godkjenning (2026-11-29)
+- **Stav:** staven vises som en linje med cm-ruter, og prisene vises hele tiden over figuren. Kandidatene vises i den gule boksen
+  med tall (F6).
+- **Løvnoder** står med 60 px avstand. Cache-boksen står til høyre, og ingen node eller tekst ligger under den (F6).
+- **Kall og oppslag** merkes med kallnummer øverst til venstre i treet (F6).
+- **Ikke besøkte noder** er stiplede (F6).
 
-Dette er referansen for neste chat. Insertion-Sort, Binærsøk, Merge-Sort, Quicksort og Randomized-Quicksort er godkjent. Designet skal ikke endres uten grunn. Kildene er `forelesning-01/lec1-insertion-sim.tsx`, `forelesning-03/lec3-bsok.tsx`, `lec3-msort.tsx`, `lec3-qsort.tsx`, og `lec3-rectree.tsx` for rekursjonstrær og masterteoremet.
+## 6. Statiske figurer
 
-**1. Én rolle, én farge.** Samme element har samme farge, ramme, fyll og tallfarge i hele steget: figur, pilene, variabelpanelet og den gule boksen. Fargene er faste:
-- i blå, j oransje, x (pivot) rosa, p brun, q turkis, r grønn, k fuchsia, L cyan, R rose.
-- Større enn x er fiolett (`#7c3aed`). Ferdig er grønt. Ikke undersøkt er grått og stiplet.
-- Et element som skifter rolle etter et bytte får ny farge, og teksten sier hvilken plass det står på nå.
+- **Begreper** som rot, løv, forelder, barn, deltre, dybde og høyde vises som små, statiske figurer ved siden av hverandre, med
+  samme lille tre i alle figurene. Hver figur fremhever ett begrep med tydelige farger og har én kort forklaring (F5).
+- **Ikke lag interaktive simuleringer av statiske begreper**, når en enkel figur forklarer dem bedre (F5).
+- **Pekere** vises med fargematchende piler fra feltet til noden det peker på. Pekere står i rektangulære poster (F5).
+  Forklar hva en peker er, og hva NIL betyr (F5).
+- **Første barn og neste søsken** står bare i lysarkene, og merkes slik i figuren (F5).
+- **Konkrete tall først:** rekursjonstreet tegnes for n = 8 eller n = 5, før den generelle formelen (F3).
+- **Nivåer:** hvert nivå har én numerert linje med antall kall, størrelse, kostnad og sum. Stolpene viser kostnaden per nivå (F3).
+- **Masterteoremet** vises som tre kort. Hvert kort viser vannskillen med tall, sammenligningen med f(n), og kostnaden per nivå (F3).
 
-**2. Figuren.**
-- Tallbokser er firkanter (`borderRadius` 8, 56 px). Indekser er piller under boksen. Pekere er piller over boksen, med en stilk ned.
-- Verdiene i bytte-pilene er firkantede bokser med samme farge som rollen de har før bytte.
-- Bytte-piler går fra cellen under indeksene. Pilen peker alltid mot målcellen. Labelene ligger på hver sin side av midten.
-- Områder vises med rammer og en kort etikett inne i rammen: «≤ x», «> x», «ikke sett». Ingen permanent fargelegend.
-- Markører står aldri inni en ramme. Rammen går ikke gjennom en markør eller en tallboks.
-- Tidligere rader dempes til 0,42 opasitet. Når ingen rad er aktiv, dempes alle unntatt resultatet.
+## 7. Gul forklaringsboks
 
-**3. Den gule boksen.**
-- To linjer: én eq-linje med sammenligningen eller utregningen, og én txt-linje med konklusjonen og handlingen.
-- Før og etter et bytte merkes eksplisitt: «Før bytt: …» og «Etter bytt: …».
-- Tallene i boksen bruker samme farge og form som i figuren: `[[bi:…]]`, `[[bj:…]]`, `[[bx:…]]`, `[[bb:…]]` (fiolett), `[[bg:…]]` (ferdig).
+- **To linjer:** én eq-linje med sammenligningen eller utregningen, og én txt-linje med konklusjonen eller handlingen (F3, F5).
+- **Ved bytte:** «Før bytt: …» og «Etter bytt: …» (F3).
+- **Tall og variabler** har samme farge og form som i figuren (F4).
+- **Ikke gjenta** det som allerede vises i figuren eller variabelpanelet (F3).
+- **Minimumshøyde:** boksen har fast minimumshøyde, og lengre tekst gir høyere kolonne. Stegnummeret og tellerne holdes på samme linje (F3).
 
-**4. Layout for Mac og liggende iPad.**
-- Hele simuleringen skal være synlig samtidig: figur, pseudokode, variabelpanel og forklaring. Det gjelder 1180×820 (iPad) og 1440×900 (Mac).
-- Radavstand er 140 px når en forelderramme er 94 px lang. Med mindre avstand havner markørene på neste nivå i forelderens ramme.
-- Figuren skaleres ned til 1,0, og den tar ikke mer plass enn den trenger. Lengre tekst i den gule boksen gir høyere kolonne, så holdes tellerne på samme linje som stegnummeret.
-- Kontrollknappene har korte navn («Start», «Forrige», «Spill av», «Neste», «Siste») og står på én rad.
+## 8. Variabelpanel
 
-**5. Rekursjonstrær og masterteoremet** (`lec3-rectree.tsx`).
-- Konkrete tall først: treet tegnes for n = 8 eller n = 5 før den generelle formelen.
-- Farger følger lysarket: a blå (antall kall), b rød (størrelse), f(n) teal (kostnad), vannskillen n^(log_b a) fiolett, og summer per nivå og totalt grønne.
-- Hvert nivå har én numerert linje med antall kall, størrelse, kostnad og sum. Stolpene viser kostnaden per nivå.
-- Masterteoremet vises som tre kort. Hvert kort viser vannskillen med tall, sammenligningen med f(n), og kostnaden per nivå. Det forklarer hvorfor tilfellet velges, uten lange avsnitt.
+- Viser **bare variablene som brukes i steget** (F3).
+- Hver variabel har navn, verdi og en kort forklaring der den brukes, for eksempel «p: venstre grense» (F4).
+- Når to kall grupperes i ett steg, merkes verdiene med hvilket kall de tilhører (F3).
 
-**6. Kontroll før godkjenning.**
-- Generatoren: kjør alle steg med `run-steps.mjs` og sjekk bånd (≤ x i små, > x i store), bytte-labelene mot verdiene i cellene før bytte, markører innenfor raden, og at resultatet er sortert.
-- Nettleseren, alle steg: et skript måler overlapp mellom tallbokser, indekser, markører, etiketter og båndrammer, og om noe er kuttet utenfor figuren. Det kjøres for lys og mørk modus, på Mac og iPad. Ett visuelt gjennomsyn med skjermbilder i tillegg, på liggende iPad.
-- Pseudokoden skal være den offisielle fra lysarkene (linjenumre og formuleringer), og den skal stemme med figuren i hvert steg.
+## 9. Steg
 
-**Erfaringer som ikke skal gjentas**
-- Et lite overlapp kan skyldes en etikett som er for høy. Mål heller enn å gjette.
-- En etikett som bare er for lang for et ett-cellers bånd, skal kortes ned, ikke flyttes utenfor båndet.
-- Bytte-labels mellom naboceller må ligge på hver sin side av midten, ellers overlapper de.
-- Et steg med to piler i samme celle kan skjule det ene tallet. Sjekk rekkefølgen i SVG-en.
+- **Ett steg per sammenligning**, der sammenligningen og flyttingen vises sammen. Ikke mikrosteg uten pedagogisk verdi (F1, F3).
+- **Linjer som hører sammen** vises i ett steg. Et steg kan ha flere aktive linjer (F5).
+- **Pseudokode, figur, variabelpanel og forklaring** viser samme tilstand i alle steg (F3, F5).
+- **Rekkefølgen i tidslinjen og i tabellen** er rekkefølgen i algoritmen. Den genereres fra algoritmen, ikke skrives for hånd (F6).
 
-**Automatisk overlappskontroll (forelesning 3).** Elementene i figuren merkes med `data-chk` (`cell`, `badge`, `marker`, `tag`, `arclabel`, `frame`). Et skript kjører alle steg, og sjekker tre ting:
-- Ingen to tallbokser, indekser, markører, etiketter eller bue-etiketter overlapper.
-- Ingen etikett ligger utenfor sitt bånd, og ingen båndramme krysser en tallboks eller en markør.
-- Ingenting ligger utenfor figurens synlige flate.
-Kjør det for lys og mørk modus, og for Mac og iPad. Skriptet er midlertidig, og slettes før commit.
+## 10. Kontroll før godkjenning
 
-## Erfaringer fra forelesning 4 (2026-11-29)
+Kontrollen gjøres for hvert steg i hver simulering, i lys og mørk modus, på Mac og liggende iPad.
 
-Disse er gjeldende for alle kommende forelesninger. Se også `docs/tdt4120-pedagogisk-standard.md`.
+1. **Generator.** Kjør alle steg og sjekk invariantene: bånd, bytteverdier, sortert resultat, DP-verdier og tilstand i treet (F3, F6).
+2. **Fargekontroll.** Teksten i pseudokoden, variabelpanelet, markørene og den gule boksen har samme farge som variabelen (F5).
+3. **Overlapp og kutting.** Et midlertidig skript i nettleseren måler overlapp og kutt for alle steg. Elementer merkes med `data-chk`
+   (`cell`, `badge`, `marker`, `tag`, `arclabel`, `frame`). Skriptet sjekker at ingen tallbokser, indekser, markører eller etiketter
+   overlapper, at ingen etikett ligger utenfor sitt bånd, og at ingenting ligger utenfor figurens synlige flate (F3, F6).
+   Kjøres for lys og mørk modus, på desktop og 375 px. Skriptet slettes før commit.
+4. **Visuell gjennomgang** på den faktiske nettsiden, alle steg, lys og mørk, Mac og liggende iPad, med skjermbilder av de
+   vanskeligste stegene (F5). Automatiske kontroller er ikke nok alene.
+5. **Faglig kontroll.** Pseudokodelinjen, variabelverdiene, figurens tilstand og den gule forklaringen stemmer i hvert steg (F5).
+6. **Konsoll, build, lint og tester** etter siste endring (F5).
+7. **Gjenstående kontroller** skrives i pensumkontrollen for forelesningen, ærlig og konkret.
 
-- **Kallstripen** (`CallHeader` i `lec4-felles.tsx`) står øverst i simuleringen, over figuren. Den har fem linjer: kall, input og parametere, variabler, idé og returnerer. Variabler i teksten skrives som `[[K:tekst]]` og får samme farge som i variabelpanelet. Kallstripen er kompakt: ingen figur eller seksjon ekstra.
-- **Variabelpanelet** viser navn, verdi og en kort forklaring (`desc`) der variabelen brukes.
-- **Mac-kodevinduets tittel** er algoritmens navn. Den gule linjen er steget som vises.
-- **Gule bokser:** `{{K:verdi}}` er en tallboks i variabelens farge, og `{{pK:verdi}}` er en indeks-pille. Formler i eq-linjen får automatisk farge for variablene, mens vanlig tekst bare får bokser der det er merket.
-- **Tallbokser og indeks** er de samme i figur, variabelpanel, formel og gul boks. Verdier er firkanter, indekser er piller.
-- **Like verdier** merkes med ′ (for eksempel 2′), slik at stabilitet kan vises.
-- **Beslutningstre:** ingen Mac-kodevindu. Hver node viser de tallene som sammenlignes, og den følgte stien er uthevet.
-- **Kontroll før commit** (i tillegg til punktene over): overlapp- og kuttkontroll for alle steg i lys og mørk modus, på 1180 × 820 og 1440 × 900. Kontrollen gjøres med et midlertidig skript, og det slettes før commit.
+## 11. Kjente visuelle avvik (per 2026-11-29)
 
-## Erfaringer fra forelesning 5 (2026-11-29): gjelder alle kommende forelesninger
+Disse er ikke rettet, fordi de krever et valg fra Julie eller en endring i godkjente forelesninger.
 
-- **Trenoder er runde** (sirkler). Arrayelementer er firkantede bokser. Indekser er avrundede piller. Poster som viser flere pekerfelt kan være rektangulære. Dette gjelder alle trær, også binære søketrær og hauger.
-- **Samme element har samme farger i tre og array:** fyll, rammefarge og tallfarge er identiske for samme element i figuren over.
-- **Pseudokoden vises uten scrolling**, og simuleringen med pseudokode og variabelpanel skal være synlig samtidig på liggende iPad (1180 × 820). Mål høyden av hele simuleringen etter at introduksjonen er flyttet ut.
-- **Linjer som hører sammen** vises i ett steg (flere aktive linjer i pseudokoden).
-- **Pekerfigurer** bruker fargematchende piler fra feltet til noden det peker på. Pekere står i rektangulære poster.
-- **Figurer for statiske begreper** er små og ved siden av hverandre, med samme tre i alle. Hver figur fremhever ett begrep.
-
-## Fargematching og visuell kontroll (forelesning 5, 2026-11-29): obligatorisk for alle kommende forelesninger
-
-**Referansen** er Insertion-Sort i forelesning 1 (tema 4), på den faktiske nettsiden. Der har `key` lilla farge i pseudokoden, variabelpanelet, figuren og den gule boksen, og `i` og `j` har sine egne farger i alle fire.
-
-**Én farge per variabel.** Variabelnavnet bestemmer fargen. Samme farge brukes i:
-- pseudokoden (kodevinduet),
-- variabelpanelet,
-- figuren (tallbokser, indekspiller og markører),
-- den gule forklaringsboksen, også overskriften, sammenligninger, utregninger og tallbokser,
-- algoritmeintroduksjonen på temasiden.
-
-Fargene er de delte variablene `--v-*` (`shared/felles-farger.ts`), slik at de også fungerer i mørk modus. Forelesning 5 har denne tabellen, i `forelesning-05/lec5-farger.tsx`:
-
-| Variabel | Farge | Variabel | Farge |
-|---|---|---|---|
-| `i` | blå | `key`, `z` | lilla |
-| `l` | cyan | `x` | rosa |
-| `r` | grønn | `y` | brun |
-| `m` | gul-amber | `n` | skiferblå |
-| `k` | fuchsia | `max` | turkis |
-
-Tilstander i figuren: bytt er oransje (`--v-j`), og ferdig sortert er grønn (`--green`).
-
-**Markører.** Når flere variabler peker på samme node eller plass, vises hver variabel med sin egen fargede markør, med navnet i variabelfargen. Indekser er piller, verdier er firkanter i tabellen og runde noder i treet.
-
-**Gul boks.** Alle tall og variabler i forklaringen bruker samme farge og form som i figuren. Forklaringen er kort: én linje med sammenligning eller utregning, og én linje med handling eller svar. Ikke gjenta det som allerede står i sammenligningen.
-
-**Steg.** Linjer som hører sammen i pseudokoden vises i samme steg. Ett steg viser nøyaktig det som skjer i figuren.
-
-**Kontroll før godkjenning, for hvert steg i hver simulering:**
-1. Automatisk fargekontroll: teksten i pseudokoden, variabelpanelet og markørene har samme farge som variabelen (lys og mørk modus).
-2. Automatisk overlapp- og kuttkontroll i figuren.
-3. Visuell kontroll i den faktiske nettsiden, i lys og mørk modus, på Mac-bredde og liggende iPad (1180 × 820), med skjermbilder av de vanskeligste stegene.
-4. Faglig kontroll: pseudokodelinjen, variabelverdiene, figurens tilstand og den gule forklaringen stemmer i hvert steg.
-5. Build, lint, tester og en ren konsollkontroll etter siste endring.
-
-Generator-kontroll og automatiske tester er nyttige, men erstatter ikke visuell kontroll i nettleseren.
-
-**Samlet fargestandard (variabler).** Se tabellen under «Fargematching og visuell kontroll (forelesning 5)». Den er den samme for alle forelesninger der variabelnavnene brukes. Ved nye variabler velges en farge fra de delte `--v-*`-variablene, og den dokumenteres i forelesningens farge-fil.
-
+- **`n`:** rosa i forelesning 4, skiferblå i forelesning 5 og 6. Forelesning 5 og 6 er konsekvente med hverandre.
+- **`x`:** rosa (pivot) i forelesning 3–5, grønnturkis i forelesning 6. Forelesning 6 bruker `x` for tegnet X[i] i LCS.
+- **`A`:** turkis i forelesning 4, grønnturkis i forelesning 5 og 6.
+- **Samme farge, to variabler i samme forelesning:** `c` (LCS-tabellen) og `key` (cache) er lilla i forelesning 6. Det er ikke et problem i samme steg, men bør følges opp hvis begge brukes der.
+- **Mac-komponent:** forelesning 1 og 3 bruker `MacKode`, forelesning 5 og 6 bruker `Mac5`.
+- **Forelesning 4:** kallstripen står inne i simuleringen. Forelesning 5 og 6 har den på temasiden.
+- **Markup:** tre ulike syntakser for tall i tekst (se punkt 5). Ny forelesning bruker én konsekvent.
