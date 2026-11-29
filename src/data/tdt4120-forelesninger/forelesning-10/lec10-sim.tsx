@@ -54,7 +54,7 @@ const LEG_EDGE = [
 
 // ---------- Hjelpere ----------
 export const spDt = v => (v === Infinity ? "∞" : String(v));
-const wS = w => (w < 0 ? "(−" + (-w) + ")" : String(w));
+const wS = w => (w < 0 ? "−" + (-w) : String(w));
 const dvOf = v => (v === Infinity ? "∞" : String(v));
 
 // Bygger figurens data for ett steg: noder med tilstand, ringer og estimater, og kanter med rolle.
@@ -433,7 +433,7 @@ export function SimBellmanFord() {
 // ---------- DAG-Shortest-Paths ----------
 export const DAG_POS = { r: { x: 30, y: 130 }, s: { x: 115, y: 55 }, t: { x: 115, y: 205 }, x: { x: 215, y: 55 }, y: { x: 245, y: 205 }, z: { x: 330, y: 130 } };
 // Grafen og vektene er fra CLRS figur 22.5 (4. utgave, s. 618). Kantene peker framover i den topologiske rekkefølgen.
-export const DAG_EDGES = [["r", "s", 5], ["r", "t", 3], ["s", "x", 6], ["s", "t", 2], ["t", "x", 7], ["t", "y", 4], ["t", "z", 2], ["x", "y", -1], ["x", "z", 1], ["y", "z", -2]];
+export const DAG_EDGES = [["r", "s", 5], ["r", "t", 3], ["s", "x", 6, 0.5, -1], ["s", "t", 2, 0.5, -1], ["t", "x", 7, 0.5, -1], ["t", "y", 4, 0.5, 1], ["t", "z", 2, 0.3, -1], ["x", "y", -1, 0.5, 1], ["x", "z", 1, 0.5, -1], ["y", "z", -2, 0.5, 1]];
 export const DAG_ORDER = ["r", "s", "t", "x", "y", "z"];
 export const DAG_NAMES = ["r", "s", "t", "x", "y", "z"];
 export const DAG_CODE = [
