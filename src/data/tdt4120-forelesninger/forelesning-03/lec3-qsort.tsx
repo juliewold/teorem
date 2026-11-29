@@ -1,0 +1,539 @@
+// @ts-nocheck
+// Quicksort og Randomized-Quicksort (forelesning 3).
+// Pseudokoden er den offisielle fra lysarkene (forelesn03_kort.pdf, s. 164–170 og 196–197) og CLRS 4. utg.
+// (QUICKSORT og PARTITION s. 183–184, RANDOMIZED-PARTITION og RANDOMIZED-QUICKSORT s. 192).
+// Treet: inputrad øverst (det opprinnelige arrayet), partisjonsrad under, og hver delarray-partisjon
+// under sin forelder. Delarrayene vises som egne partisjonsrader, slik at det ikke finnes duplikate rader.
+// Resultatraden står nederst. Tidligere rader dempes når de ikke er aktive.
+// Fargeregel: én rolle, én farge. i blå, j oransje, x rosa (pivot), > x fiolett, ferdig grønn,
+// ikke undersøkt grå stiplet. Samme farge brukes i tallboksene, buepilene, variabelpanelet og forklaringen.
+import * as React from "react";
+import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
+import { MacKode } from "../forelesning-01/lec1-mac-kode";
+import { useSteps } from "../shared/felles-algoritmefigurer";
+
+const A0 = [5, 2, 4, 3];
+const N = A0.length;
+const W = 440;
+// ROWH må være minst 140: foreldrens båndramme går ca. 94 px ned, og markørene på neste nivå starter 42 px over raden.
+const ROWH = 140;
+const TOP = 40;
+const CELL = 56;
+const CSP = 76;
+// Tilfeldige indekser for Randomized-Quicksort, i den rekkefølgen RANDOM kalles.
+// 3: pivot 4 byttes med A[r] og deler [2, 3 | 4 | 5]. 1: pivot 2 byttes med A[r] i [2, 3].
+const RANDOM_PICKS = [3, 1];
+
+// Én farge per rolle. Samme verdi i figur, forklaring og variabelpanel.
+const ROLE = {
+  i: "var(--v-i)",
+  j: "var(--v-j)",
+  x: "var(--v-n)",
+  p: "var(--v-p)",
+  q: "var(--v-q)",
+  r: "var(--v-r)",
+  big: "#7c3aed",
+  done: "var(--green)",
+  n: "var(--muted)"
+};
+const SOFT = {
+  i: "rgba(37,99,235,0.16)",
+  j: "rgba(234,88,12,0.18)",
+  x: "rgba(219,39,119,0.16)",
+  big: "rgba(124,58,237,0.13)",
+  done: "rgba(22,163,74,0.20)",
+  n: "transparent"
+};
+const BAND = {
+  small: { bg: "rgba(37,99,235,0.07)", border: ROLE.i, label: "≤ x", dash: false },
+  big: { bg: "rgba(124,58,237,0.07)", border: ROLE.big, label: "> x", dash: false },
+  unex: { bg: "transparent", border: ROLE.n, label: "ikke sett", dash: true }
+};
+
+// Generatoren. mode = "qs" eller "rq".
+export function qsSteps(mode) {
+  const rq = mode === "rq";
+  const out = [];
+  const nodes = {};
+  const arr = A0.slice();
+  let cmp = 0, swaps = 0, pickNo = 0;
+  let focus = null, kids = [], marks = [], vars = [], arcs = [];
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  const snap = o => {
+    const active = focus ? [focus, nodes[focus] ? nodes[focus].parent : null].concat(kids).filter(Boolean) : [];
+    out.push(Object.assign({
+      nodes: clone(nodes), focus, active, kids: kids.slice(), marks: marks.slice(), vars: vars.slice(),
+      arcs: clone(arcs), lines: [], eq: "", txt: "",
+      counters: [["Sammenligninger", cmp], ["Bytt", swaps]]
+    }, o));
+  };
+
+  // Inputraden for hele arrayet (kind "in") og partisjonsrader for delarrayene (kind "part").
+  const addInput = (id, start, len) => {
+    nodes[id] = { id, kind: "in", parent: null, row: 0, cx: W / 2, start, len,
+      cells: arr.slice(start - 1, start - 1 + len).map(v => ({ v, role: null })), bands: {} };
+  };
+  const addPart = (id, parentId, start, len, side) => {
+    const parent = nodes[parentId];
+    const row = parent.row + 1;
+    // Rotens partisjon ligger rett under inputen. Delarrayene ligger til venstre og høyre under forelderen.
+    const cx = parent.kind === "in" ? parent.cx : parent.cx + (side === "L" ? -1 : 1) * (W / Math.pow(2, row));
+    nodes[id] = { id, kind: "part", parent: parentId, row, cx, start, len,
+      cells: arr.slice(start - 1, start - 1 + len).map(v => ({ v, role: null })), bands: {} };
+  };
+
+  const rel = (id, abs) => abs - nodes[id].start;
+  // Roller settes per absolutt indeks. Verdiene hentes alltid fra det gjeldende arrayet.
+  const paint = (id, roles) => {
+    const nd = nodes[id];
+    nd.cells.forEach((c, t) => { c.v = arr[nd.start - 1 + t]; c.role = roles[nd.start + t] || null; });
+  };
+  const setMarks = (id, list) => { marks = list.map(([key, abs]) => ({ node: id, idx: rel(id, abs), key })); };
+  // En bytte-pil: verdien fra a går til b. lvl er høyden under cellene.
+  const mkArc = (node, a, b, label, key) => ({ node, a, b, label: String(label), key, lvl: a < b ? 8 : 25 });
+
+  function partition(pid, p, r, firstLines) {
+    const nd = nodes[pid];
+    const x = arr[r - 1];
+    let i = p - 1;
+    focus = pid; kids = []; arcs = [];
+    paint(pid, { [r]: "x" });
+    nd.bands = { unex: [p, r - 1] };
+    setMarks(pid, [["x", r], ["i", i]]);
+    vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["x", x, ROLE.x], ["i", i, ROLE.i]];
+    snap({
+      lines: firstLines,
+      eq: `x = A[r] = [[bx:${x}]]`,
+      txt: `Pivot er siste element. i = p − 1 = [[ii:${i}]], så ingen elementer er ≤ x ennå.`
+    });
+
+    for (let j = p; j <= r - 1; j++) {
+      const aj = arr[j - 1];
+      const le = aj <= x;
+      cmp++;
+      paint(pid, i >= p ? { [r]: "x", [i]: "i", [j]: "j" } : { [r]: "x", [j]: "j" });
+      nd.bands = {
+        small: i >= p ? [p, i] : null,
+        big: i + 1 <= j - 1 ? [i + 1, j - 1] : null,
+        unex: [j, r - 1]
+      };
+      setMarks(pid, [["x", r], ["i", i], ["j", j]]);
+      vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["x", x, ROLE.x], ["i", i, ROLE.i], ["j", j, ROLE.j]];
+      snap({
+        lines: ["P3", "P4"],
+        eq: `A[j] = [[bj:${aj}]] ≤ [[bx:${x}]]?   ${le ? "Ja" : "Nei"}`,
+        txt: le
+          ? `[[bj:${aj}]] er ≤ x, og hører til den lille delen.`
+          : `[[bj:${aj}]] er større enn x, og blir i den store delen.`
+      });
+      if (!le) continue;
+
+      i++;
+      if (i === j) {
+        paint(pid, { [r]: "x", [i]: "i" });
+        nd.bands = { small: [p, i], big: null, unex: j + 1 <= r - 1 ? [j + 1, r - 1] : null };
+        setMarks(pid, [["x", r], ["i", i], ["j", j]]);
+        vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["x", x, ROLE.x], ["i", i, ROLE.i], ["j", j, ROLE.j]];
+        snap({
+          lines: ["P5"],
+          eq: `i = i + 1 = [[ii:${i}]] = j`,
+          txt: `i og j er på samme plass. Ingen bytt.`
+        });
+        continue;
+      }
+
+      // Bytt: elementet på i er > x, og elementet på j er ≤ x. Pilene har fargen til rollen cellen har før bytten.
+      const vi = arr[i - 1], vj = aj;
+      paint(pid, { [r]: "x", [i]: "i", [j]: "j" });
+      nd.bands = {
+        small: i - 1 >= p ? [p, i - 1] : null,
+        big: [i, j - 1],
+        unex: [j, r - 1]
+      };
+      arcs = [mkArc(pid, i, j, vi, "i"), mkArc(pid, j, i, vj, "j")];
+      setMarks(pid, [["x", r], ["i", i], ["j", j]]);
+      vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["x", x, ROLE.x], ["i", i, ROLE.i], ["j", j, ROLE.j]];
+      snap({
+        lines: ["P5", "P6"],
+        eq: `Før bytt: A[${i}] og A[${j}]`,
+        txt: `[[bi:${vi}]] er > x, og flyttes til plass ${j}. [[bj:${vj}]] er ≤ x, og flyttes til plass ${i}.`
+      });
+      arr[i - 1] = vj; arr[j - 1] = vi; swaps++;
+      arcs = [];
+      paint(pid, { [r]: "x", [i]: "i" });
+      nd.bands = {
+        small: [p, i],
+        big: [i + 1, j],
+        unex: j + 1 <= r - 1 ? [j + 1, r - 1] : null
+      };
+      setMarks(pid, [["x", r], ["i", i], ["j", j]]);
+      snap({
+        lines: ["P6"],
+        eq: `Etter bytt: A[${i}] og A[${j}]`,
+        txt: `[[bi:${vj}]] står nå i den lille delen. [[bb:${vi}]] står på plass ${j}, i den store delen.`
+      });
+    }
+
+    // Pivot skal stå mellom de små og de store.
+    const q = i + 1;
+    paint(pid, { [r]: "x" });
+    nd.bands = {
+      small: i >= p ? [p, i] : null,
+      big: q <= r - 1 ? [q, r - 1] : null,
+      unex: null
+    };
+    setMarks(pid, [["x", r]]);
+    vars = [["p", p, ROLE.p], ["q", q, ROLE.q], ["r", r, ROLE.r], ["x", x, ROLE.x]];
+    if (q !== r) {
+      const vq = arr[q - 1];
+      arcs = [mkArc(pid, q, r, vq, "big"), mkArc(pid, r, q, x, "x")];
+      snap({
+        lines: ["P7"],
+        eq: `Før bytt: A[${q}] og A[r]`,
+        txt: `Pivot [[bx:${x}]] flyttes til plass [[iq:${q}]]. [[bb:${vq}]] flyttes bakerst.`
+      });
+      arr[q - 1] = x; arr[r - 1] = vq; swaps++;
+      arcs = [];
+    }
+    paint(pid, { [q]: "done" });
+    nd.bands = {
+      small: q - 1 >= p ? [p, q - 1] : null,
+      big: q + 1 <= r ? [q + 1, r] : null,
+      unex: null
+    };
+    setMarks(pid, [["q", q]]);
+    vars = [["p", p, ROLE.p], ["q", q, ROLE.q], ["r", r, ROLE.r]];
+    snap({
+      lines: ["P8"],
+      eq: `Pivot [[bg:${x}]] står på plass [[iq:${q}]]`,
+      txt: q !== r
+        ? `Alt til venstre er ≤ x, og alt til høyre er > x.`
+        : `Pivot står allerede på sin plass. Ingen bytt.`
+    });
+    return q;
+  }
+
+  // Randomized: en tilfeldig indeks velges, og elementet byttes med A[r] før PARTITION.
+  function randomPivot(pid, p, r) {
+    const pick = RANDOM_PICKS[pickNo++];
+    const nd = nodes[pid];
+    focus = pid; kids = []; arcs = [];
+    paint(pid, { [pick]: "i" });
+    nd.bands = {};
+    setMarks(pid, [["i", pick]]);
+    vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["i", pick, ROLE.i]];
+    snap({
+      lines: ["R2", "RP1"],
+      eq: `i = Random(p, r) = [[ii:${pick}]]`,
+      txt: `Tilfeldig indeks mellom [[ip:${p}]] og [[ir:${r}]]. Elementet der blir pivot.`
+    });
+    if (pick !== r) {
+      const vp = arr[pick - 1], vr = arr[r - 1];
+      arcs = [mkArc(pid, pick, r, vp, "x"), mkArc(pid, r, pick, vr, "n")];
+      snap({
+        lines: ["RP2"],
+        eq: `Før bytt: exchange A[r] and A[i]`,
+        txt: `[[bx:${vp}]] flyttes bakerst og blir pivot. [[bn:${vr}]] flyttes til plass ${pick}.`
+      });
+      arr[pick - 1] = vr; arr[r - 1] = vp; swaps++;
+      arcs = [];
+      paint(pid, { [r]: "x" });
+      snap({
+        lines: ["RP3"],
+        eq: `Etter bytt: pivot [[bx:${vp}]] er bakerst`,
+        txt: `Nå partisjoneres delarrayet med pivot bakerst, som i Quicksort.`
+      });
+    } else {
+      paint(pid, { [r]: "x" });
+      snap({
+        lines: ["RP2"],
+        eq: `i = r`,
+        txt: `Pivot [[bx:${arr[r - 1]}]] står allerede bakerst. Ingen bytt.`
+      });
+    }
+  }
+
+  // pid er partisjonsraden for delarrayet p..r. Den er allerede lagt til med uendrede verdier.
+  function sortCall(pid, p, r) {
+    const len = r - p + 1;
+    if (len <= 1) return;
+    focus = pid; kids = []; arcs = []; marks = [];
+    vars = [["p", p, ROLE.p], ["r", r, ROLE.r]];
+    snap({
+      lines: [rq ? "R1" : "QS1"],
+      eq: `p < r?   [[ip:${p}]] < [[ir:${r}]]  Ja`,
+      txt: `Delarrayet har ${len} elementer. Vi partisjonerer det.`
+    });
+    let q;
+    if (rq) {
+      randomPivot(pid, p, r);
+      q = partition(pid, p, r, ["RP3", "P1", "P2"]);
+    } else {
+      q = partition(pid, p, r, ["QS2", "P1", "P2"]);
+    }
+    const lenL = q - p, lenR = r - q;
+    if (lenL >= 2) addPart(pid + "L", pid, p, lenL, "L");
+    if (lenR >= 2) addPart(pid + "R", pid, q + 1, lenR, "R");
+    focus = pid; marks = []; arcs = [];
+    kids = [];
+    if (lenL >= 2) kids.push(pid + "L");
+    if (lenR >= 2) kids.push(pid + "R");
+    vars = [["q", q, ROLE.q]];
+    if (lenL >= 1) vars.push(["p", p, ROLE.p, "venstre"], ["r", q - 1, ROLE.r, "venstre"]);
+    if (lenR >= 1) vars.push(["p", q + 1, ROLE.p, "høyre"], ["r", r, ROLE.r, "høyre"]);
+    snap({
+      lines: rq ? ["R3", "R4"] : ["QS3", "QS4"],
+      eq: `q = [[iq:${q}]]`,
+      txt: `${lenL >= 2 ? `Venstre del, plass ${p} til ${q - 1}, sorteres under.` : lenL === 1 ? `Venstre: [[bg:${arr[p - 1]}]] er ferdig.` : "Venstre del er tom."} ${lenR >= 2 ? `Høyre del, plass ${q + 1} til ${r}, sorteres under.` : lenR === 1 ? `Høyre: [[bg:${arr[r - 1]}]] er ferdig.` : "Høyre del er tom."}`
+    });
+    kids = [];
+    if (lenL >= 2) sortCall(pid + "L", p, q - 1);
+    if (lenR >= 2) sortCall(pid + "R", q + 1, r);
+  }
+
+  addInput("in0", 1, N);
+  focus = null; kids = []; marks = []; vars = []; arcs = [];
+  snap({
+    lines: [],
+    eq: rq ? "Randomized-Quicksort på [5, 2, 4, 3]" : "Quicksort på [5, 2, 4, 3]",
+    txt: rq
+      ? "Pivot velges tilfeldig og flyttes bakerst. Partisjonen kjøres deretter som i Quicksort."
+      : "Pivot er siste element. Vi deler i små og store, og sorterer hver del."
+  });
+  addPart("in0P", "in0", 1, N, null);
+  sortCall("in0P", 1, N);
+  const maxRow = Math.max(...Object.values(nodes).map(n => n.row));
+  nodes.res = {
+    id: "res", kind: "res", parent: null, row: maxRow + 1, cx: W / 2, start: 1, len: N,
+    cells: arr.map(v => ({ v, role: "done" })), bands: {}
+  };
+  focus = null; kids = []; marks = []; vars = []; arcs = [];
+  snap({ lines: [], eq: "Sortert resultat", txt: `A = [[bg:${arr.join("]] [[bg:")}]]` });
+  return out;
+}
+
+export const QS_STEPS = qsSteps("qs");
+export const RQ_STEPS = qsSteps("rq");
+
+function cellStyle(role) {
+  const base = {
+    position: "absolute", width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 8,
+    display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 20,
+    background: "var(--surface)", border: "2px solid var(--line)", color: "var(--fg)"
+  };
+  if (role === "i") return { ...base, border: `3px solid ${ROLE.i}`, background: SOFT.i, color: ROLE.i };
+  if (role === "j") return { ...base, border: `3px solid ${ROLE.j}`, background: SOFT.j, color: ROLE.j };
+  if (role === "x") return { ...base, border: `3px solid ${ROLE.x}`, background: SOFT.x, color: ROLE.x };
+  if (role === "done") return { ...base, border: `3px solid ${ROLE.done}`, background: SOFT.done, color: ROLE.done };
+  return base;
+}
+
+const BOXTOK = { bi: ROLE.i, bj: ROLE.j, bx: ROLE.x, bb: ROLE.big, bg: ROLE.done, bn: ROLE.n };
+const BOXBG = { bi: SOFT.i, bj: SOFT.j, bx: SOFT.x, bb: SOFT.big, bg: SOFT.done, bn: "transparent" };
+
+// Rik tekst for den gule boksen. Samme tallboks og samme farge som i figuren.
+export function qsRich(s) {
+  if (typeof s !== "string") return s;
+  return s.split(/(\[\[[a-zA-Z]+:[^\]]*\]\])/g).map((t, k) => {
+    const m = t.match(/^\[\[([a-zA-Z]+):([^\]]*)\]\]$/);
+    if (!m) return <React.Fragment key={k}>{t}</React.Fragment>;
+    const kind = m[1], val = m[2];
+    if (/^i[a-z]$/.test(kind)) {
+      const L = kind[1];
+      const c = ROLE[L] || ROLE.n;
+      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 26, height: 22, padding: "0 8px", margin: "0 2px", borderRadius: 999, border: `2px solid ${c}`, background: SOFT[L] || "transparent", color: c, fontWeight: 800, fontSize: 14, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+    }
+    if (BOXTOK[kind]) {
+      const c = BOXTOK[kind];
+      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 28, padding: "0 6px", margin: "0 2px", borderRadius: 6, border: `2px solid ${c}`, background: BOXBG[kind], color: c, fontWeight: 900, fontSize: 15, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+    }
+    if (kind === "p" || kind === "q" || kind === "r") return <span key={k} style={{ color: ROLE[kind], fontWeight: 800 }}>{val}</span>;
+    return <span key={k}>{val}</span>;
+  });
+}
+
+// Tegningen. data-chk merker elementer som testes for overlapp og kutting.
+export function QsTree({ st }) {
+  const ref = React.useRef(null);
+  const [S, setS] = React.useState(1);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setS(Math.min(1, Math.max(0.4, el.clientWidth / W))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const nodes = st.nodes;
+  const list = Object.values(nodes);
+  const maxRow = list.length ? Math.max(...list.map(n => n.row)) : 0;
+  const H = TOP + maxRow * ROWH + CELL + 84;
+  const cellX = (node, idx) => node.cx + (idx - (node.len - 1) / 2) * CSP;
+  const cellY = node => TOP + node.row * ROWH;
+  // Aktive rader er sterke. Tidligere rader dempes. Når ingen rad er aktiv, står resultatet sterkt og resten dempet.
+  const opOf = node => {
+    if (st.active.length === 0) return node.kind === "res" || list.length === 1 ? 1 : 0.55;
+    return st.active.indexOf(node.id) >= 0 ? 1 : 0.42;
+  };
+
+  const arcEls = st.arcs.map((a, k) => {
+    const node = nodes[a.node];
+    if (!node) return null;
+    const cb = cellY(node) + CELL + 40;
+    const sg = a.a < a.b ? -1 : 1;
+    const sx = cellX(node, a.a - node.start) + sg * 6;
+    const ex = cellX(node, a.b - node.start) + sg * 6;
+    const ly = cb + a.lvl;
+    // Labelen står på sin egen side av midtpunktet, slik at to bytte-labels mellom naboceller ikke overlapper.
+    const mx = (sx + ex) / 2 + (sg < 0 ? -15 : 15);
+    const col = ROLE[a.key];
+    return (
+      <g key={"arc" + k}>
+        <path data-chk="arcpath" d={`M ${sx} ${cb} V ${ly} H ${ex} V ${cb + 4}`} fill="none" style={{ stroke: col }} strokeWidth="2.5" markerEnd={`url(#qs-m-${a.key})`} />
+        <rect data-chk="arclabel" x={mx - 11} y={ly - 8} width="22" height="16" rx="3" style={{ fill: "var(--surface)", stroke: col }} strokeWidth="2" />
+        <text x={mx} y={ly + 4} textAnchor="middle" fontSize="11" fontWeight="900" style={{ fill: col }}>{a.label}</text>
+      </g>
+    );
+  });
+
+  return (
+    <div ref={ref} data-chk="figure" aria-label="Quicksort: kalltre med inputrader, partisjonsrader og resultat" style={{ width: "100%", height: H * S, overflow: "hidden", display: "flex", justifyContent: "center" }}>
+      <div style={{ position: "relative", flex: "0 0 auto", width: W, height: H, transform: `scale(${S})`, transformOrigin: "top center" }}>
+        <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
+          <defs>
+            {["i", "j", "x", "big", "n"].map(k => (
+              <marker key={k} id={"qs-m-" + k} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse">
+                <path d="M0,0 L10,5 L0,10 z" style={{ fill: ROLE[k] }} />
+              </marker>
+            ))}
+          </defs>
+          {arcEls}
+        </svg>
+        {list.map(node => {
+          const op = opOf(node);
+          const top = cellY(node);
+          const bands = node.bands || {};
+          const frames = ["small", "big", "unex"].filter(k => bands[k]).map(k => {
+            const [a, b] = bands[k];
+            const L = cellX(node, a - node.start) - CELL / 2 - 6;
+            const R = cellX(node, b - node.start) + CELL / 2 + 6;
+            const meta = BAND[k];
+            return (
+              <React.Fragment key={node.id + k}>
+                <div data-chk="frame" style={{ position: "absolute", left: L, top: top - 14, width: R - L, height: CELL + 52, boxSizing: "border-box", borderRadius: 12, background: meta.bg, border: `2px ${meta.dash ? "dashed" : "solid"} ${meta.border}` }} />
+                <div data-chk="tag" style={{ position: "absolute", top: top + CELL + 18, lineHeight: "16px", ...(k === "unex" ? { left: R - 66, width: 58, textAlign: "right" } : { left: L + 8 }), fontSize: 10.5, fontWeight: 900, color: meta.border, whiteSpace: "nowrap" }}>{meta.label}</div>
+              </React.Fragment>
+            );
+          });
+          const badges = node.cells.map((_, t) => (
+            <div data-chk="badge" key={"b" + t} style={{ position: "absolute", left: cellX(node, t) - 14, top: top + CELL + 2, width: 28, height: 15, boxSizing: "border-box", borderRadius: 999, border: "1px solid var(--muted)", background: "var(--surface)", color: "var(--muted)", fontSize: 11, fontWeight: 800, lineHeight: "13px", textAlign: "center" }}>{node.start + t}</div>
+          ));
+          const cells = node.cells.map((c, t) => (
+            <div data-chk="cell" key={"c" + t} style={{ ...cellStyle(c.role), left: cellX(node, t) - CELL / 2, top }}>{c.v}</div>
+          ));
+          const mk = st.marks.filter(m => m.node === node.id);
+          const groups = {};
+          mk.forEach(m => { (groups[m.idx] = groups[m.idx] || []).push(m); });
+          const markerEls = Object.keys(groups).flatMap(idxKey => {
+            const group = groups[idxKey];
+            const idx = Number(idxKey);
+            // i = p − 1 ligger til venstre for raden, midt på cellene.
+            const margin = idx < 0;
+            const x0 = margin ? cellX(node, 0) - CELL / 2 - 22 : cellX(node, idx);
+            const yTop = margin ? top + CELL / 2 - 10 : top - 42;
+            return group.map((m, n) => {
+              const dx = margin ? 0 : (n - (group.length - 1) / 2) * 28;
+              const col = ROLE[m.key] || ROLE.n;
+              return (
+                <div data-chk="marker" key={node.id + "p" + idxKey + n} style={{ position: "absolute", left: x0 + dx - 13, top: yTop, width: 26, height: 20, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${col}`, background: SOFT[m.key] || "var(--surface)", color: col, fontWeight: 900, fontSize: 13, lineHeight: "16px", textAlign: "center" }}>{m.key}</div>
+              );
+            }).concat(margin ? [] : group.map((m, n) => {
+              const dx = (n - (group.length - 1) / 2) * 28;
+              const col = ROLE[m.key] || ROLE.n;
+              return <div data-chk="stem" key={node.id + "s" + idxKey + n} style={{ position: "absolute", left: x0 + dx - 1, top: top - 22, width: 2, height: 20, background: col }} />;
+            }));
+          });
+          return (
+            <div key={node.id} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, opacity: op, pointerEvents: "none" }}>
+              {frames}
+              {badges}
+              {cells}
+              {markerEls}
+              {node.kind === "res" && <div data-chk="label" style={{ position: "absolute", left: 0, top: top + CELL / 2 - 8, fontSize: 12, fontWeight: 800, color: "var(--green)" }}>resultat</div>}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function QsVars({ vars }) {
+  if (!vars || !vars.length) return <div style={{ marginTop: 8, minHeight: 40 }} />;
+  return (
+    <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 12px", alignItems: "center" }}>
+      {vars.map(([name, val, col, tag], k) => {
+        const isIdx = name === "p" || name === "q" || name === "r" || name === "i" || name === "j";
+        return (
+          <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            <span style={{ fontWeight: 900, fontSize: 16, color: col }}>{name}{tag ? <span style={{ fontSize: 10, fontWeight: 700, marginLeft: 2 }}>({tag})</span> : null}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 30 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: `2px solid ${col}`, color: col, background: SOFT[name] || "transparent", fontWeight: 800, fontSize: 15 }}>{val === null || val === undefined ? "–" : String(val)}</span>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+const QS_MAC_COL = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(--v-i)", j: "var(--v-j)", x: "var(--v-n)", A: "var(--v-A)" };
+const QS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a", "--v-n": "#f9a8d4", "--v-A": "#5ee0d2" };
+
+function QsSim({ steps, code, title }) {
+  const S = useSteps(steps.length);
+  const cur = Math.min(S.i, steps.length - 1);
+  const st = steps[cur];
+  const active = st.lines || [];
+  const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
+  return (
+    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
+      <style>{`
+        .qs-note { background: #fef3c7; color: #1c1917; border: 1px solid #f59e0b; }
+        @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qs-note { background: #3b2f12; color: #fef3c7; border-color: #b45309; } }
+        :root[data-theme="dark"] .qs-note { background: #3b2f12; color: #fef3c7; border-color: #b45309; }
+      `}</style>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
+        <div style={{ flex: "1 1 420px", minWidth: 0 }}>
+          <QsTree st={st} />
+        </div>
+        <div style={{ flex: "0 1 400px", minWidth: 300 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
+            <button onClick={S.reset} style={btn} title="Start på nytt">⏮ Start</button>
+            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
+            <button onClick={S.end} style={btn}>⏭ Siste</button>
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, fontSize: 13, marginTop: 4 }}>
+            <span>{st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 10 }}>{name} <b>{val}</b></span>)}</span>
+            <span className="counter">Steg {cur + 1}/{steps.length}</span>
+          </div>
+          <div style={{ marginTop: 6 }}>
+            <MacKode lines={code} active={active} next={[]} title={title} maxH={440} varColors={QS_MAC_COL} winVars={QS_WIN} codeFont="clamp(11px, 2.9vw, 14px)" />
+          </div>
+          <QsVars vars={st.vars} />
+          <div className="qs-note" data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box" }} aria-live="polite">
+            {st.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{qsRich(st.eq)}</div>}
+            {st.txt && <div style={{ fontSize: 15, marginTop: 6, lineHeight: 1.5 }}>{qsRich(st.txt)}</div>}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function SimQuick() {
+  return <QsSim steps={QS_STEPS} code={QS_CODE} title="QUICKSORT og PARTITION" />;
+}
+export function SimRandQuick() {
+  return <QsSim steps={RQ_STEPS} code={RQ_CODE} title="RANDOMIZED-QUICKSORT" />;
+}
