@@ -6,7 +6,7 @@ dokumentene den viser til. Les dem i denne rekkefølgen:
 1. Denne filen: prinsipper, struktur, kilder, rutiner og sjekkliste.
 2. `docs/visuell-standard-simulering.md`: visuelle regler, farger og teknisk kontroll.
 3. `docs/tdt4120-forelesninger.md`: filstruktur og teknisk gjeld.
-4. `docs/tdt4120-pensumkontroll-forelesning-6.md`: nyeste og mest komplette pensumkontroll. Eldre: forelesning 1, 3, 4 og 5.
+4. `docs/tdt4120-pensumkontroll-forelesning-8.md`: nyeste pensumkontroll, med godkjente avvik og eksamenskort som skal flyttes. Eldre: forelesning 1–7.
 
 Denne standarden gjelder alle forelesninger. Erfaringer fra forelesning 1–6 er samlet her, og merket med forelesningen de
 kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
@@ -22,7 +22,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 5 Rotfestede trestrukturer | Godkjent av Julie 2026-11-29. Pensumkontroll, gjenstående avvik og kontroller: `docs/tdt4120-pensumkontroll-forelesning-5.md`. |
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-29. Lokalt committet, ikke pushet. Gjenstående mindre avvik: `docs/tdt4120-pensumkontroll-forelesning-6.md`. |
 | 7 Grådige algoritmer | Godkjent av Julie 2026-11-29. Lokalt committet i små commits, ikke pushet. Gjenstående avvik og eksamenskort som flyttes: `docs/tdt4120-pensumkontroll-forelesning-7.md`. |
-| 8–14 | Ikke startet. Tas i nye chatter, i rekkefølge 8 … 14, etter standarden under. |
+| 8 Traversering av grafer | Godkjent av Julie 2026-11-29 med dokumenterte gjenstående avvik: `docs/tdt4120-pensumkontroll-forelesning-8.md`. Lokalt committet i små commits, ikke pushet. |
+| 9–14 | Ikke startet. Tas i nye chatter, i rekkefølge 9 … 14, etter standarden under. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -59,7 +60,9 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
    høyde og peker, vises som små figurer ved siden av hverandre. Simulering brukes der det skjer noe over tid (F4, F5).
 10. **Rekkefølgen i tidslinjen er rekkefølgen i algoritmen.** Et svar kan ikke slås opp før det er regnet ut og lagret.
     Kall, lagringer og oppslag genereres fra algoritmen (F6).
-11. **Eksamen og øvinger som støtte.** Oppgavene vises med løsning steg for steg. Oppgaver som tilhører senere forelesninger,
+11. **Figur først også for grafbegreper** (F8). En rettet og en urettet versjon av samme noder forklarer pilen uten definisjon.
+12. **Én felles graf for sammenlignbare algoritmer** (F8). BFS, DFS, H9, nabolister, nabomatrise og kantklassifisering bruker samme lille graf med fast plassering. Forskjellen mellom avstand (BFS) og tidspunkt (DFS) forklares i en tabell på samme graf.
+13. **Eksamen og øvinger som støtte.** Oppgavene vises med løsning steg for steg. Oppgaver som tilhører senere forelesninger,
     flyttes dit de hører hjemme. Kan en eksamensoppgave ikke løses med det som er undervist før, legges ett mønster inn i samme
     tema med ett eksempel (F6).
 
@@ -131,6 +134,7 @@ har `goals`, bruker det gamle formatet. Forelesning 1, 2a, 2b, 3 og resten skal 
   `e24a-9` i `eksamen/ekstra-eksamenskort.tsx` (forelesning 13), men vises i tema 6. Se avvik.
 - Fargeformler i kortene (`xc`) bruker samme farger som figurene (`MK`), slik at en formel og en figur får samme farge (F3).
 - Kort i `eksamen/` får `theme`-feltet oppdatert når temaene endres.
+- **Oppgaver med figur rendres før de legges inn** (F8). Et kort som ikke kan leses sikkert fra teksten, legges ikke inn før figuren er lest.
 
 ## Kildegjennomgang: krav før endring
 
@@ -189,7 +193,7 @@ lastes etter at siden er åpnet. Videoinnholdet er ikke lest. Det som er lest, e
 
 - **Undersøk, lag en kort plan, og arbeid selvstendig.** Julie vil ikke måtte finne pedagogiske, faglige eller visuelle feil selv.
   Oppdag og rett dem før du ber om godkjenning. Ikke stopp for å spørre om noe som kan avgjøres ut fra denne standarden.
-- **Én forelesning om gangen.** Ikke begynn på neste før den forrige er godkjent av Julie.
+- **Én forelesning om gangen.** Ikke begynn på neste før den forrige er godkjent av Julie. Prosessen står under «Arbeidsprosess fra forelesning 9».
 - **Ikke push, merge, publiser eller opprett pull request** uten eksplisitt godkjenning.
 - **Commit bare når Julie ber om det, og da i små, logiske enheter.** Commit-meldinger og branchnavn er på engelsk. Hver commit
   avsluttes med `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`.
@@ -205,8 +209,8 @@ Den faktiske nettsiden er hovedkilden for visuell kontroll. Automatiske tester o
 - Åpne den faktiske nettsiden før endring, og igjen etter hver vesentlige endring. Gå gjennom alle steg i alle simuleringer,
   alle temasider, Mac-bredde (1440 × 900) og liggende iPad (1180 × 820), og lys og mørk modus (appens eget temaknapp,
   ikke `colorScheme`, som ikke virker på appen).
-- Forelesningssidene krever innlogging (Supabase). Fremgangsmåten for å nå den faktiske nettsiden står under «Tilgang til den
-  faktiske nettsiden». Ikke logg inn for Julie, ikke lag testkontoer, og ikke endre autentisering eller sikkerhetsinnstillinger.
+- Forelesningssidene kan kreve innlogging (Supabase). I forelesning 8 åpnet siden uten innlogging. Hvis den sender til `/logg-inn`,
+  følg «Tilgang til den faktiske nettsiden». Ikke logg inn for Julie, ikke lag testkontoer, og ikke endre autentisering eller sikkerhetsinnstillinger.
   En midlertidig forhåndsvisning brukes bare hvis den faktiske siden ikke kan nås. Den skal da gjengi samme `ForelesningerApp`
   og `forelesninger.css`, og den slettes før commit.
 - Sjekk også smal panel og 375 px, og tabletbredde (768 px) i stående format.
@@ -247,6 +251,14 @@ Slik får du tilgang til forelesningene på den faktiske nettsiden. Fremgangsmå
   kommer etter den.
 - **Kjøretider.** Hver kjøretid har en synlig setning i temaet. Utledningen står i en sammenleggbar boks.
 
+## Erfaringer fra forelesning 8 (pedagogisk)
+
+- **Én felles graf** for BFS, DFS, H9, nabolister, nabomatrise og kantklassifisering (prinsipp 12). Den minste grafen som viser alle fire kanttyper, er A–E.
+- **Avstand mot tidspunkt**: BFS måler avstand i kanter, DFS måler tidspunkt. Forskjellen vises i en tabell med samme graf.
+- **Figur før definisjon**: rettet og urettet, DAG med klær, og de fire kanttypene vises før teorien. Topologisk sortering forklares før simuleringen.
+- **Eksamensnøkkel**: kantklassifisering har en regel for å kjenne typen igjen på eksamen (sjekk fargen til v).
+- **Eksamensoppgaver som ikke tester traversering** flyttes til forelesningen de hører hjemme i (e25d-20 til forelesning 13 eller 14, e20a-4 til forelesning 10). Oppgavekortet beholdes i kodebasen.
+
 ## Teknisk gjeld og fallgruver
 
 - Filene i `forelesning-01/` er `@ts-nocheck`. Nye filer er også `@ts-nocheck` inntil de typesettes.
@@ -254,6 +266,29 @@ Slik får du tilgang til forelesningene på den faktiske nettsiden. Fremgangsmå
 - Ruting: forelesning 1 har `/f1/<temanummer>`. Når temaer endres, endres også adressene.
 - Temanavigasjonen (`.themebar`) er en horisontal linje som kan sveipes på smale skjermer. Den skal beholdes.
 - `npm run lint` gir fire advarsler i forelesning 1 og 3 (`react-hooks/exhaustive-deps`). Ingen feil. Disse er eldre og er ikke endret.
+
+## Arbeidsprosess fra forelesning 9 (obligatorisk)
+
+Forelesning 8 brukte ti omarbeidingsrunder. Det var for ineffektivt. Fra forelesning 9 gjelder denne prosessen, i denne rekkefølgen:
+
+1. **Grundig kildegjennomgang**: pensumheftet, lysarkene (sidene rendres som bilder, ikke bare tekst), CLRS, øvinger med løsning og eksamener med løsning. Kilder først, slik det står under «Kildegjennomgang».
+2. **Undersøk relevante eksterne undervisningsressurser** (VisuAlgo, USFCA, Kateter, OpenDSA). Velg det som gir gode pedagogiske grep. Det er ikke nødvendig å undersøke alle.
+3. **Gjennomgå og forbedre én temaside.** Ikke implementer hele forelesningen først.
+4. **Åpne temasiden på den faktiske nettsiden** og se på skjermbildene selv. Vurder designet, pedagogikken og hvor lett innholdet er å forstå for en nybegynner. Sammenlign med godkjente forelesninger (1–7).
+5. **Kontroller** pedagogikk, pensumdekning, simuleringer og visuell standard. For simuleringer: flere mellomsteg, ikke bare start og slutt. Aktiv node, aktiv kodelinje, variabelpanel og gul forklaring skal vise samme tilstand.
+6. **Rett og bekreft** feilene på nettsiden før du går videre til neste tema.
+7. **Gjennomfør en samlet sluttkontroll** av forelesningen: lys og mørk modus, Mac og liggende iPad, konsoll, build, lint og tester.
+
+**Regler som gjelder hele veien:**
+- Ikke utsett den visuelle kvalitetssikringen til etterpå. Den er en del av hvert tema.
+- Mac-kodevinduet er mørkt i begge moduser, og det beholdes. Fargene kan være lysere eller mørkere nyanser av samme farge for kontrast, men de skal fortsatt se ut som samme farge.
+- En variabel skal ha samme farge i pseudokode, graf, tabell, kø, stakk, variabelpanel og gul boks.
+- Hver simulering og hvert tema har en kort introduksjon før figuren: hva problemet er, hva algoritmen gjør, hva figuren viser, hva algoritmen får som input, og hva den skal finne. En «Må kunne»-boks alene er ikke undervisning.
+- Ingen legender over simuleringene. Fargebetydningen forklares i stegene der den brukes.
+- Den gule forklaringsboksen står under variabelpanelet i høyre kolonne. Forklaringene er korte og gjentar ikke overskriften.
+- Dersom en simulering ikke har offisiell pseudokode, lag ikke en. Bruk plassen til en relevant datastruktur.
+- Oppgavefigurer vises som figurer, ikke som kantlister. Figurene gjenskapes med samme noder og kanter som originalen.
+- Commit lokalt i små, logiske commits når Julie ber om det. Ikke push, merge, publiser eller opprett PR uten eksplisitt godkjenning.
 
 ## Sjekkliste før en forelesning sendes til godkjenning
 

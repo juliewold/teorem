@@ -81,6 +81,12 @@ Avvik som er kjent og ikke rettet: se nederst. Forelesning 4 har `n` rosa og `A`
 (første tre i Huffman), `y` lime (andre tre), `z` rosa (ny node), `freq` brun (frekvens), `rest` turkis (ledig plass), `verdi` grønn.
 `x` er rose som i forelesning 3–5, og `n` er skiferblå som i forelesning 5 og 6.
 
+**Forelesning 8** (2026-11-29, `forelesning-08/lec8-farger.tsx`, `VCOL8`): `u` blå (`--v-i`), `v` cyan (`--v-L`), `Q` oliven (`--v-C`),
+`S` rose (`--v-R`), `d` oransje (`--v-j`), `f` fiolett (`--v-key`), `π` brun (`--v-p`), `time` fuchsia (`--v-k`), `s` grønnturkis
+(`--v-A`), `p` skiferblå (`--v-z`) og resultatlisten grønn (`--v-r`). Kodevinduet bruker de mørke variantene av samme tokens (`WIN8`),
+som i forelesning 7. Nodenes tilstand (hvit, grå, svart) er fyll på nodene, og er ikke en variabelfarge. Kantene klassifiseres med egne
+farger: trekant grønn, bakoverkant rød, forover-kant cyan, kryss-kant lime, og aktiv kant gul.
+
 ### Regler for farger
 
 - **Rolle og farge.** Samme rolle har samme farge. En ny rolle får en ledig farge, og den dokumenteres.
@@ -217,3 +223,22 @@ Disse er ikke rettet, fordi de krever et valg fra Julie eller en endring i godkj
 - **Temanavn i navigasjonen** holdes korte (under ca. 20 tegn). Lange navn ga høye rader i oversikten.
 - **Konsollen:** `createRoot`-advarsler kom fra den midlertidige forhåndsvisningen, ikke fra forelesningen. En ny fane er
   nødvendig for å lese konsollen rent.
+
+## 13. Erfaringer fra forelesning 8 (2026-11-29)
+
+- **Felles ramme `Sim8`** (`forelesning-08/lec8-felles.tsx`) følger `Sim7`. Figur til venstre. Høyre kolonne: knapper, Mac-kodevindu,
+  variabelpanel, og under den gul forklaringsboks. Tittelen står over rammen.
+- **Ingen legender over simuleringene.** Fargebetydningen forklares i stegene der den tas i bruk (for eksempel «Hvit betyr at noden ikke er oppdaget»).
+- **Variabler i tekst** får variabelfarge automatisk (`lt8` i `lec8-farger.tsx`): `u`, `v`, `Q`, `S`, `s`, `time`, `d[X]`, `f[X]` og `π[X]`.
+  Ord som inneholder bokstaven, for eksempel «vært», får ikke farge. Dette er grunnen til at overskrift og forklaring har riktig fargematching.
+- **Tabeller og køer** er firkanter og piller (`TabellBoks`, `Rekke8`). Køen har front og bakende merket, og stakken har bunn og topp merket.
+- **Piler, etiketter og verdier** skal ikke overlappe. Etiketter for d og f legges til venstre, høyre, over eller under noden, slik at de ikke
+  ligger på en pil. Halo rundt etiketter følger flatens bakgrunn (`var(--surface)`), slik at de er lesbare i mørk modus.
+- **Pseudokode:** bare de linjene som kjøres. Ved topologisk sortering og SCC vises `Topological-Sort` eller SCC-linjene pluss DFS-Visit,
+  siden DFS-Visit er den aktive koden under rekursjonen. Den ytre DFS(G)-løkken vises ikke, fordi den ikke er aktiv i disse simuleringene.
+- **Synkronisering:** etter at en node er ferdig, vises den ferdige noden i variabelpanelet og den gule boksen, og forelder settes først etter det.
+- **Prioritetskø (H9)** har ingen offisiell pseudokode. Høyre kolonne viser prioritetskøen som en liste i kodevinduets stil.
+- **Statiske figurer:** de fire kanttypene vises som små figurer med kantens farge. Intuisjonsfiguren for SCC viser en ring og én node utenfor.
+- **Oppgavefigurer** i kort vises med `figure`-feltet i kortet (`felles-komponenter.tsx`), med samme noder og kanter som originalen.
+- **Algoritmebanken:** lange pseudolinjer brytes (`pre-wrap`), og oppføringer kan bruke forelesningens variabelfarger (`pal`).
+
