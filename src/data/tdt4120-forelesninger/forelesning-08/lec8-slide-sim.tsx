@@ -1,101 +1,85 @@
 // @ts-nocheck
+// Forelesning 8: simuleringene for BFS, DFS, H9, topologisk sortering og SCC.
+// Alle bruker den samme grafen A–E der det går (BFS, DFS, H9), og den samme rammen som forelesning 7 (Sim8).
+// Pseudokodene er lysarkenes (forelesn08_kort). H9 har ingen offisiell pseudokode, og får derfor en prioritetskø i stedet.
 import * as React from "react";
-import { CodePanel } from "../shared/felles-simuleringer-clrs";
-import { Vars, rt } from "../shared/felles-komponenter";
+import { Sim8 } from "./lec8-felles";
+import { VCOL8, WIN8, TabellBoks, Rekke8 } from "./lec8-farger";
 
-// ---------- Forelesning 8: traversering. Pseudokodene er lysarkenes (forelesn08_kort) ----------
-// BFS: trykt 866–868 (PDF 189–212). DFS og DFS-Visit: trykt 352–354 (PDF 80–93).
-// Topological-Sort: trykt 521–525 (PDF 124–127). Strongly-Conn-Comp: trykt 572–575 (PDF 158–161).
-// Eksemplene er lysarkenes (SCC: lysark 161, topologisk sortering: lysark 130) og CLRS-grafene for BFS og DFS.
-
-// ---------- Farger ----------
-// Nodetilstand (hvit, grå, svart) er fyll på selve noden. Variabelfarger (u, v, d, f, π, Q, time) er de samme som i teksten.
-// Ytre ring: sky for u (noden vi behandler), indigo for v (naboen vi sjekker). Kanter: klassifisering, aldri rosa (rosa er n).
-export const C8 = {
-  u: "#0284c7", v: "#4f46e5", d: "#d97706", f: "#b45309", pi: "#7c3aed", Q: "#ea580c", time: "#475569", s: "#0f9488",
-  tree: "#2563eb", back: "#dc2626", fwd: "#0891b2", cross: "#65a30d", cur: "#f59e0b", plain: "#94a3b8", muted: "#64748b"
-};
+// Kantfarger for klassifisering. Variabelfargene er brukt til variablene, så kantene bruker egne farger.
+export const EDGE = { tree: "var(--v-r)", back: "#dc2626", fwd: "var(--v-q)", cross: "var(--v-y)", cur: "#facc15", plain: "#94a3b8" };
+export const KIND_NAME = { tree: "trekant", back: "bakoverkant", fwd: "forover-kant", cross: "kryss-kant" };
 const STATE = {
   w: { fill: "#ffffff", stroke: "#475569", text: "#0f172a" },
   g: { fill: "#9ca3af", stroke: "#374151", text: "#0f172a" },
   b: { fill: "#111827", stroke: "#111827", text: "#ffffff" }
 };
-const STATE_NAME = { w: "hvit: ikke oppdaget", g: "grå: oppdaget, ikke ferdig", b: "svart: ferdig" };
-const KIND_NAME = { tree: "trekant", back: "bakoverkant", fwd: "forover-kant", cross: "kryss-kant" };
-const KIND_TEXT = {
-  tree: (u, v) => `${v} er hvit, så vi går dit. Kanten ${u} → ${v} er en trekant, og den er en del av DFS-skogen.`,
-  back: (u, v) => `${v} er grå: den ligger på kallstakken, så ${v} er en forfar til ${u}. Kanten ${u} → ${v} er en bakoverkant, og den lager en sykel.`,
-  fwd: (u, v) => `${v} er svart, og d[${v}] > d[${u}]: ${v} er en etterkommer av ${u}. Kanten ${u} → ${v} er en forover-kant.`,
-  cross: (u, v) => `${v} er svart, og d[${v}] < d[${u}]: ${v} ble ferdig i en annen gren. Kanten ${u} → ${v} er en kryss-kant.`
-};
-// Grupperammer for ferdige komponenter i SCC. Ingen av fargene er rosa.
 const COMP_COL = ["#2563eb", "#16a34a", "#ca8a04", "#0891b2", "#ea580c", "#4d7c0f"];
-// Variabelnavn i pseudokoden får samme farge som i variabelpanelet og i teksten.
-const PAL = { u: "c-u8", v: "c-v8", Q: "c-q8", d: "c-d8", f: "c-f8", "π": "c-pi8", s: "c-s8", time: "c-t8" };
-const VV = (name, val, cls) => [name, val, null, null, cls];
+const VV = (name, val) => [name, val];
 const R = 22;
 
 // ---------- Tegning ----------
-// nodes: {id, x, y, label, state: "w"|"g"|"b", ringU, ringV, sub: [[tekst, farge], ...], tag, hl}
+// nodes: {id, x, y, label, state: "w"|"g"|"b", ringU, ringV, sub: [[tekst, nøkkel]], subAt, tag}
 // edges: {u, v, kind: "tree"|"back"|"fwd"|"cross"|"cur"|"plain"}
-// groups: [{pts: [{x, y}], color}] for ferdige komponenter
 export function Graph({ nodes, edges, W = 380, H = 280, directed = false, groups = [], radius }) {
   const Rr = radius || R;
   const P = {};
   nodes.forEach(n => { P[n.id] = n; });
   const has = new Set(edges.map(e => e.u + ">" + e.v));
-  const kinds = ["tree", "back", "fwd", "cross", "cur", "plain"];
+  const kinds = Object.keys(EDGE);
   const ends = (a, b, off) => {
     const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
     const ux = dx / L, uy = dy / L, nx = -uy * off, ny = ux * off;
-    // Pilen starter og slutter på kanten av sirkelen, med en liten avstand til sirkelen.
     return { x1: a.x + ux * (Rr + 2) + nx, y1: a.y + uy * (Rr + 2) + ny, x2: b.x - ux * (Rr + 3) + nx, y2: b.y - uy * (Rr + 3) + ny };
+  };
+  const subPos = n => {
+    const at = n.subAt || "right";
+    if (at === "left") return { x: n.x - Rr - 6, y: n.y - 7, anchor: "end" };
+    if (at === "below") return { x: n.x, y: n.y + Rr + 16, anchor: "middle" };
+    if (at === "above") return { x: n.x, y: n.y - Rr - 8, anchor: "middle" };
+    return { x: n.x + Rr + 6, y: n.y - 7, anchor: "start" };
   };
   return (
     <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: W, height: "auto", display: "block", margin: "0 auto", overflow: "visible" }} role="img" aria-label="Graf">
       <defs>
         {kinds.map(k => (
           <marker key={k} id={"a8-" + k} markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
-            <path d="M0,0 L11,5.5 L0,11 z" fill={C8[k] || C8.plain} />
+            <path d="M0,0 L11,5.5 L0,11 z" style={{ fill: EDGE[k] }} />
           </marker>
         ))}
       </defs>
       {groups.map((g, i) => {
         const xs = g.pts.map(p => p.x), ys = g.pts.map(p => p.y);
-        const pad = Rr + 9;
-        const padB = Rr + 26; // plass til d/f-tallene under nodene, så rammen ikke går gjennom dem
-        return (
-          <rect key={"g" + i} x={Math.min(...xs) - pad} y={Math.min(...ys) - pad} width={Math.max(...xs) - Math.min(...xs) + 2 * pad} height={Math.max(...ys) - Math.min(...ys) + pad + padB} rx="14" fill={g.color} fillOpacity="0.10" stroke={g.color} strokeWidth="2.5" strokeDasharray="6 4" />
-        );
+        const pad = Rr + 9, padB = Rr + 26;
+        return <rect key={"g" + i} x={Math.min(...xs) - pad} y={Math.min(...ys) - pad} width={Math.max(...xs) - Math.min(...xs) + 2 * pad} height={Math.max(...ys) - Math.min(...ys) + pad + padB} rx="14" fill={g.color} fillOpacity="0.10" stroke={g.color} strokeWidth="2" strokeDasharray="6 4" />;
       })}
       {edges.map((e, i) => {
         const a = P[e.u], b = P[e.v];
         if (!a || !b) return null;
         const k = e.kind || "plain";
-        const c = C8[k] || C8.plain;
         const w = k === "cur" ? 4.5 : k === "plain" ? 2 : 3;
         const mk = directed ? "url(#a8-" + k + ")" : undefined;
         if (e.u === e.v) {
-          return <path key={i} d={`M${a.x + 10},${a.y - Rr + 1} C${a.x + 56},${a.y - 40} ${a.x + 56},${a.y + 28} ${a.x + 10},${a.y + Rr - 1}`} fill="none" stroke={c} strokeWidth={w} markerEnd={mk} />;
+          return <path key={i} d={`M${a.x + 10},${a.y - Rr + 1} C${a.x + 56},${a.y - 40} ${a.x + 56},${a.y + 28} ${a.x + 10},${a.y + Rr - 1}`} fill="none" style={{ stroke: EDGE[k] }} strokeWidth={w} markerEnd={mk} />;
         }
         const off = directed && has.has(e.v + ">" + e.u) ? 7 : 0;
         const s = ends(a, b, off);
-        return <line key={i} x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={c} strokeWidth={w} markerEnd={mk} strokeLinecap="round" />;
+        return <line key={i} x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} style={{ stroke: EDGE[k] }} strokeWidth={w} markerEnd={mk} strokeLinecap="round" />;
       })}
       {nodes.map(n => {
         const st = STATE[n.state || "w"];
-        const fs = String(n.label).length > 2 ? 12 : 15;
+        const fs = String(n.label).length > 2 ? 12 : 16;
+        const sp = subPos(n);
         return (
           <g key={n.id}>
-            {n.ringV && <circle cx={n.x} cy={n.y} r={Rr + 11} fill="none" stroke={C8.v} strokeWidth="2.5" strokeDasharray="4 3" />}
-            {n.ringU && <circle cx={n.x} cy={n.y} r={Rr + 6} fill="none" stroke={C8.u} strokeWidth="3" strokeDasharray="5 3" />}
-            <circle cx={n.x} cy={n.y} r={Rr} fill={st.fill} stroke={n.hl ? C8.cur : st.stroke} strokeWidth={n.hl ? 3.5 : 2} />
-            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize={fs} fontWeight="800" fill={st.text} style={{ fill: st.text }}>{n.label}</text>
-            {n.tag && <text x={n.x} y={n.y - Rr - 9} textAnchor="middle" fontSize="12" fontWeight="800" fill={C8.s}>{n.tag}</text>}
+            {n.ringV && <circle cx={n.x} cy={n.y} r={Rr + 11} fill="none" strokeWidth="2.5" strokeDasharray="4 3" style={{ stroke: VCOL8.v }} />}
+            {n.ringU && <circle cx={n.x} cy={n.y} r={Rr + 6} fill="none" strokeWidth="3" strokeDasharray="5 3" style={{ stroke: VCOL8.u }} />}
+            <circle cx={n.x} cy={n.y} r={Rr} strokeWidth={2} style={{ fill: st.fill, stroke: st.stroke }} />
+            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize={fs} fontWeight="800" style={{ fill: st.text }}>{n.label}</text>
+            {n.tag && <text x={n.x} y={n.y - Rr - 9} textAnchor="middle" fontSize="12" fontWeight="800" style={{ fill: VCOL8.s }}>{n.tag}</text>}
             {n.sub && (
-              // d og f står til høyre for noden, på samme linje som sentrum. Kanter mellom noder i samme kolonne krysser ikke denne plassen.
-              <text x={n.x + Rr + 6} y={n.y - 7} textAnchor="start" fontSize="13" fontWeight="800" stroke="#ffffff" strokeWidth="4" paintOrder="stroke">
-                {n.sub.map((p, k) => <tspan key={k} fill={p[1]}>{p[0]}</tspan>)}
+              <text x={sp.x} y={sp.y} textAnchor={sp.anchor} fontSize="13" fontWeight="800" strokeWidth="4" paintOrder="stroke" style={{ stroke: "var(--surface)" }}>
+                {n.sub.map((p, k) => <tspan key={k} style={{ fill: VCOL8[p[1]] }}>{p[0]}</tspan>)}
               </text>
             )}
           </g>
@@ -105,106 +89,40 @@ export function Graph({ nodes, edges, W = 380, H = 280, directed = false, groups
   );
 }
 
-// Brikker for køen, kallstakken og listen.
-export function Chips({ title, items, color, empty }) {
+// ---------- Felles graf for BFS, DFS og H9 ----------
+// Én liten rettet graf: 5 noder og 7 kanter. Startnoden er A, som er s i pseudokoden.
+// Kantene viser alle fire kanttyper i DFS: trekant (A→B→C→D), bakoverkant (D→A), forover-kant (A→C) og kryss-kant (E→D).
+export const EX_V = ["A", "B", "C", "D", "E"];
+export const EX_ADJ = { A: ["B", "C", "E"], B: ["C"], C: ["D"], D: ["A"], E: ["D"] };
+export const EX_POS = { A: [70, 140], B: [230, 40], C: [400, 140], D: [230, 240], E: [70, 240] };
+export const EX_EDGES = [["A", "B"], ["A", "C"], ["A", "E"], ["B", "C"], ["C", "D"], ["D", "A"], ["E", "D"]];
+const EX_H = 300;
+const EX_W = 490;
+const EX_SUB = { A: "left", B: "right", C: "right", D: "below", E: "below" };
+
+// ---------- Ramme som er felles for alle simuleringene ----------
+function descOf(notes) { return notes; }
+function Lec8Sim({ title, steps, codeLines, figure, extra, extraH, aside, figW, figH, minYellow, maxScale }) {
   return (
-    <div style={{ margin: "6px 0", minHeight: 30 }}>
-      <div style={{ fontSize: 13, fontWeight: 700, color: "var(--muted)", marginBottom: 3 }}>{title}</div>
-      <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
-        {items && items.length ? items.map((x, i) => (
-          <span key={i} style={{ border: "2px solid " + (color || C8.muted), borderRadius: 8, padding: "1px 8px", fontWeight: 800 }}>{x}</span>
-        )) : <span className="muted small">{empty || "tom"}</span>}
-      </div>
-    </div>
+    <Sim8
+      title={title}
+      steps={steps}
+      code={codeLines}
+      macTitle={codeLines && codeLines[0] ? codeLines[0].t : "Pseudokode"}
+      noCode={!codeLines}
+      renderFigure={st => figure(st)}
+      extra={extra || null}
+      extraH={extraH || 0}
+      aside={aside}
+      figW={figW || 520}
+      figH={figH || 300}
+      maxScale={maxScale || 1.2}
+      minYellow={minYellow || 96}
+    />
   );
 }
 
-// Tabell over d, f og π. Radene har variabelfarge, og verdiene har samme farge som i grafen.
-export function DataTable({ ids, rows }) {
-  return (
-    <div style={{ overflowX: "auto" }}>
-      <table className="tab" style={{ fontSize: 13, marginTop: 2 }}>
-        <thead><tr><th></th>{ids.map(v => <th key={v}>{v}</th>)}</tr></thead>
-        <tbody>
-          {rows.map((r, k) => (
-            <tr key={k}>
-              <th style={{ color: r.colour }}>{r.label}</th>
-              {ids.map(v => <td key={v} style={{ textAlign: "center", color: r.colour, fontWeight: 800 }}>{r.get(v)}</td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-// ---------- Felles spiller: fast layout ----------
-// Venstre: figur, tabell og gul forklaringsboks. Høyre: navigasjon øverst, hele pseudokoden uten scrolling, variabelpanelet.
-function Lec8Sim({ title, steps, codeLines, figure, dataRow, legend, varNotes, minNote }) {
-  const [i, setI] = React.useState(0);
-  const n = steps.length;
-  const cur = Math.min(i, n - 1);
-  const st = steps[cur];
-  const active = st.line == null ? [] : Array.isArray(st.line) ? st.line : [st.line];
-  const go = k => setI(Math.max(0, Math.min(n - 1, k)));
-  const btn = { padding: "6px 10px", borderRadius: 10, border: "1px solid var(--line)", background: "var(--surface)", fontWeight: 700, cursor: "pointer", fontSize: 14 };
-  return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-        <b style={{ fontSize: 16 }}>{title}</b>
-        <span className="small muted">Steg {cur + 1}/{n}</span>
-      </div>
-      {st.phase && (
-        <div style={{ margin: "6px 0", padding: "4px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 800, fontSize: 14 }}>
-          Fase {st.phase.n} av {st.phase.total}: {st.phase.name}
-        </div>
-      )}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 12, alignItems: "start", marginTop: 6 }}>
-        <div style={{ minWidth: 0 }}>
-          <div className="small" style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 4 }}>
-            {legend.map((l, k) => (
-              <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <i style={{ display: "inline-block", width: 12, height: l.shape === "line" ? 4 : 12, borderRadius: l.shape === "dot" ? "50%" : 2, background: l.color, border: l.border ? "2px solid " + l.border : "none" }} />{l.text}
-              </span>
-            ))}
-          </div>
-          {figure(st)}
-          {dataRow && dataRow(st)}
-          <div style={{ marginTop: 6, padding: "9px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minNote || 96, fontSize: 15, lineHeight: 1.45 }}>
-            <div style={{ fontWeight: 800, fontSize: 16 }}>{rt(st.banner)}</div>
-            {st.what && <div style={{ marginTop: 3 }}>{rt(st.what)}</div>}
-            {st.why && <div style={{ marginTop: 3, color: "#78350f" }}>{rt(st.why)}</div>}
-          </div>
-        </div>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
-            <button style={btn} onClick={() => go(0)} disabled={cur === 0}>⏮ Start på nytt</button>
-            <button style={btn} onClick={() => go(cur - 1)} disabled={cur === 0}>◀ Forrige</button>
-            <button style={btn} onClick={() => go(cur + 1)} disabled={cur >= n - 1}>Neste ▶</button>
-            <button style={btn} onClick={() => go(n - 1)} disabled={cur >= n - 1}>⏭ Siste</button>
-          </div>
-          {codeLines ? <CodePanel lines={codeLines} active={active} next={[]} maxH="none" dense pal={PAL} /> : null}
-          <div style={{ marginTop: 6 }}>
-            <Vars items={st.vars || []} plain />
-            {varNotes && (
-              <div className="small muted" style={{ marginTop: 4, display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 10 }}>
-                {varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ---------- BFS (CLRS-grafen, ikke-rettet) ----------
-// CLRS 4. utg., figur 20.3 (ikke-rettet graf med 9 noder). Naboene er i samme rekkefølge som i figuren.
-export const BFS_V = ["r", "s", "t", "u", "v", "w", "x", "y", "z"];
-export const BFS_ADJ = { s: ["r", "u", "v"], r: ["s", "t", "w"], u: ["s", "t", "y"], v: ["s", "w", "y"], t: ["r", "u"], w: ["r", "v", "x", "z"], y: ["u", "v", "x"], x: ["w", "y", "z"], z: ["w", "x"] };
-// Plasseringene følger figuren, skalert til viewBox.
-export const BFS_POS = { w: [142, 40], x: [291, 40], r: [75, 139], v: [211, 139], z: [360, 139], s: [142, 212], t: [40, 265], u: [142, 300], y: [244, 265] };
-export const BFS_EDGES = [["r", "s"], ["r", "t"], ["r", "w"], ["s", "u"], ["s", "v"], ["t", "u"], ["u", "y"], ["v", "w"], ["v", "y"], ["w", "x"], ["w", "z"], ["x", "y"], ["x", "z"]];
+// ---------- BFS (pensum, appendiks F og lysark 189–212) ----------
 export const BFS_CODE = [
   { hdr: true, t: "BFS(G, s)" },
   { n: "1", ln: 1, t: "for each vertex u ∈ G.V − {s}" },
@@ -232,91 +150,84 @@ function bfsSteps() {
   const color = {}, d = {}, pi = {};
   const tree = new Set();
   let Q = [], u = null, v = null, cur = null;
-  const key = (a, b) => [a, b].sort().join("|");
   const snap = (line, banner, what, why) => {
     out.push({
       line, banner, what: what || "", why: why || "", phase: null,
-      vars: [VV("u", u || "–", "c-u8"), VV("v", v || "–", "c-v8"), VV("Q", Q.length ? Q.join(" ") : "∅", "c-q8")],
+      vars: [VV("u", u || "–"), VV("v", v || "–"), VV("Q", Q.length ? Q.join(" ") : "∅")],
       view: { color: { ...color }, d: { ...d }, pi: { ...pi }, Q: [...Q], u, v, cur, tree: new Set(tree) }
     });
   };
-  // Initialisering: ett steg for alle nodene u ≠ s (linje 1–4), så s (linje 5–7).
-  for (const x of BFS_V) if (x !== "s") { color[x] = "w"; d[x] = "∞"; pi[x] = "NIL"; }
-  snap(["1", "2", "3", "4"], "Alle noder u ≠ s er hvite, med d = ∞ og π = NIL", "Hvit betyr at noden ikke er oppdaget ennå.");
-  color.s = "g"; d.s = 0; pi.s = "NIL";
-  snap(["5", "6", "7"], "s blir grå: d[s] = 0 og π[s] = NIL", "s er oppdaget, og avstanden fra s til s er 0.");
-  Q = ["s"];
-  snap(["8", "9"], "Køen starter tom, og s legges inn: Q = s", "Køen er først inn, først ut. s er den eneste noden vi vet om.");
+  for (const x of EX_V) if (x !== "A") { color[x] = "w"; d[x] = "∞"; pi[x] = "NIL"; }
+  snap(["1", "2", "3", "4"], "Alle noder unntatt A er hvite", "Hvit betyr at noden ikke er oppdaget. d = ∞ betyr at vi ikke har nådd den.");
+  color.A = "g"; d.A = 0; pi.A = "NIL";
+  snap(["5", "6", "7"], "A blir grå: d[A] = 0", "Grå betyr oppdaget, men ikke ferdig. A er startnoden s.");
+  Q = ["A"];
+  snap(["8", "9"], "Q = A", "Køen er først inn, først ut. Bare A er i køen.");
   while (Q.length) {
     u = Q.shift(); v = null; cur = null;
-    snap(["10", "11"], `Q ≠ ∅: u = ${u} tas ut av køen`, `${u} er først i køen, så den ble oppdaget tidligst. Vi besøker ${u} nå.`);
-    for (const w of BFS_ADJ[u]) {
-      v = w; cur = key(u, w);
+    snap(["10", "11"], `u = ${u} tas ut først`, `${u} er først i køen, så den ble oppdaget først. Vi sjekker naboene.`);
+    for (const w of EX_ADJ[u]) {
+      v = w; cur = u + ">" + w;
       if (color[w] === "w") {
-        color[w] = "g"; d[w] = d[u] + 1; pi[w] = u; Q.push(w); tree.add(key(u, w));
-        snap(["12", "13", "14", "15", "16", "17"], `${w} er hvit: oppdag ${w}`, `${w} får d = ${d[w]} og π = ${u}, og legges bakerst i køen. ${d[w]} er ett steg mer enn d[${u}].`);
+        color[w] = "g"; d[w] = d[u] + 1; pi[w] = u; Q.push(w); tree.add(u + ">" + w);
+        snap(["12", "13", "14", "15", "16", "17"], `v = ${w} er hvit`, `d[${w}] = ${d[w]} og π[${w}] = ${u}. ${w} legges bakerst i køen.`);
       } else {
-        snap(["12", "13"], `${w} er ${color[w] === "g" ? "grå" : "svart"}, altså allerede oppdaget`, `Vi gjør ingenting med ${w}.`);
+        snap(["12", "13"], `v = ${w} er ${color[w] === "g" ? "grå" : "svart"}`, `Den er allerede oppdaget, så vi gjør ingenting.`);
       }
     }
     color[u] = "b"; v = null; cur = null;
-    snap(["18"], `${u} er ferdig: svart`, `Alle naboene til ${u} er sjekket.`);
+    snap(["18"], `u = ${u} er svart`, `Alle naboene til ${u} er sjekket. Svart betyr ferdig.`);
   }
   u = null; v = null; cur = null;
-  snap([], "Q = ∅: alle noder som kan nås fra s er besøkt", "d er nå lik korteste avstand fra s, og π peker mot forgjengeren. Stien til z: s → r → w → z.");
+  snap([], "Køen er tom", "d er antall kanter fra A. Til D: A → C → D, altså d[D] = 2.");
   return out;
 }
 export const BFS_STEPS = bfsSteps();
 
 function bfsFig(view) {
-  const nodes = BFS_V.map(x => ({
-    id: x, x: BFS_POS[x][0], y: BFS_POS[x][1], label: x,
+  const nodes = EX_V.map(x => ({
+    id: x, x: EX_POS[x][0], y: EX_POS[x][1], label: x,
     state: view.color[x] === "g" ? "g" : view.color[x] === "b" ? "b" : "w",
     ringU: view.u === x, ringV: view.v === x,
-    tag: x === "s" ? "start" : undefined,
-    sub: view.d[x] !== undefined ? [["d=" + view.d[x], C8.d]] : undefined
+    tag: x === "A" ? "start" : undefined,
+    subAt: EX_SUB[x],
+    sub: view.d[x] !== undefined ? [["d=" + view.d[x], "d"]] : undefined
   }));
-  const edges = BFS_EDGES.map(([a, b]) => {
-    const k = [a, b].sort().join("|");
+  const edges = EX_EDGES.map(([a, b]) => {
+    const k = a + ">" + b;
     const kind = view.cur === k ? "cur" : view.tree.has(k) ? "tree" : "plain";
     return { u: a, v: b, kind };
   });
-  return <Graph nodes={nodes} edges={edges} W={400} H={345} directed={false} />;
+  return <Graph nodes={nodes} edges={edges} W={EX_W} H={EX_H} directed />;
 }
 
-function bfsData(view) {
+function BfsExtra(st) {
+  const view = st.view;
   return (
-    <div>
-      <Chips title="Kø Q (først inn, først ut)" items={view.Q} color={C8.Q} empty="Q er tom" />
-      <DataTable ids={BFS_V} rows={[
-        { label: "d", colour: C8.d, get: x => (view.d[x] !== undefined ? view.d[x] : "∞") },
-        { label: "π", colour: C8.pi, get: x => (view.pi[x] !== undefined ? view.pi[x] : "–") }
+    <>
+      <Rekke8 tittel="Kø Q" items={view.Q} color={VCOL8.Q} tom="Q er tom" venstre="front →" hoyre="← bak" />
+      <TabellBoks ids={EX_V} rows={[
+        { label: "d", key: "d", get: x => (view.d[x] !== undefined ? view.d[x] : "∞") },
+        { label: "π", key: "pi", get: x => (view.pi[x] !== undefined ? view.pi[x] : "–") }
       ]} />
-    </div>
+    </>
   );
 }
 
 export function SimBFS() {
   return (
     <Lec8Sim
-      title="BFS: bredde-først-søk fra s (CLRS-grafen)"
+      title="BFS fra A: kø, d og π"
       steps={BFS_STEPS}
       codeLines={BFS_CODE}
-      legend={[{ color: STATE.w.fill, border: STATE.w.stroke, shape: "dot", text: STATE_NAME.w }, { color: STATE.g.fill, border: STATE.g.stroke, shape: "dot", text: STATE_NAME.g }, { color: STATE.b.fill, border: STATE.b.stroke, shape: "dot", text: STATE_NAME.b }, { color: C8.u, shape: "dot", text: "u: noden vi behandler" }, { color: C8.v, shape: "dot", text: "v: nabo vi sjekker" }, { color: C8.tree, shape: "line", text: "trekant (π)" }]}
       figure={st => bfsFig(st.view)}
-      dataRow={st => bfsData(st.view)}
-      varNotes={[["[[u8:u]]", "noden vi behandler nå"], ["[[v8:v]]", "nabo vi sjekker"], ["[[d8:d]]", "avstand fra s (antall kanter)"], ["[[pi8:π]]", "forgjenger i BFS-treet"]]}
+      extra={BfsExtra}
+      extraH={150}
     />
   );
 }
 
-// ---------- DFS (CLRS-grafen, rettet). Brukes også av topologisk sortering og SCC ----------
-export const DFS_V = ["u", "v", "w", "x", "y", "z"];
-export const DFS_ADJ = { u: ["v", "x"], v: ["y"], w: ["y", "z"], x: ["v"], y: ["x"], z: ["z"] };
-// Plasseringen følger CLRS 4. utg., figur 20.4: u, v, w øverst og x, y, z nederst.
-export const DFS_POS = { u: [60, 50], v: [200, 50], w: [340, 50], x: [60, 170], y: [200, 170], z: [340, 170] };
-export const DFS_EDGES = [["u", "v"], ["u", "x"], ["v", "y"], ["w", "y"], ["w", "z"], ["x", "v"], ["y", "x"], ["z", "z"]];
-
+// ---------- DFS (pensum, lysark 80–106) ----------
 export const DFS_CODE = [
   { hdr: true, t: "DFS(G)" },
   { n: "1", ln: 1, t: "for each vertex u ∈ G.V" },
@@ -356,7 +267,7 @@ function dfsEngine(o) {
     }
     X.out.push({
       line, banner, what: what || "", why: why || "", phase: X.phase,
-      vars: [VV("time", X.time, "c-t8"), VV("u", X.u || "–", "c-u8"), VV("v", X.v || "–", "c-v8")],
+      vars: [VV("time", X.time), VV("u", X.u || "–"), VV("v", X.v || "–")],
       view: {
         color: { ...X.color }, d: { ...X.d }, f: { ...X.f }, pi: { ...X.pi }, ek: { ...X.ek }, stack: [...X.stack],
         list: X.list ? [...X.list] : null, comp: { ...X.comp }, groups, u: X.u, v: X.v, edge: X.edge, gt: X.gt, topo: X.topo, V: X.V, order: o.order || null
@@ -367,58 +278,60 @@ function dfsEngine(o) {
   const visit = u => {
     X.time++; X.d[u] = X.time; X.color[u] = "g"; X.stack.push(u); X.u = u; X.v = null; X.edge = null;
     if (X.countComp) X.comp[u] = X.compNo;
-    snap(["V1", "V2", "V3"], `DFS-Visit(${u}): time = ${X.time}, d[${u}] = ${X.time}, og ${u} blir grå`, `${u} er oppdaget nå, men ikke ferdig. Den ligger nå på kallstakken.`);
+    snap(["V1", "V2", "V3"], `DFS-Visit(${u}): time = ${X.time}, d[${u}] = ${X.time}`, `${u} blir grå: oppdaget, men ikke ferdig.`);
     for (const v of X.ADJ[u]) {
       X.v = v; X.edge = u + ">" + v;
       if (X.color[v] === "w") {
         X.pi[v] = u; X.ek[X.edge] = "tree";
-        snap(["V4", "V5", "V6", "V7"], `Nabo ${v} er hvit: π[${v}] = ${u}, og DFS-Visit(${v}) kalles`, `Kanten ${u} → ${v} er en trekant. ${u} venter til DFS-Visit(${v}) er ferdig.`);
+        snap(["V4", "V5", "V6", "V7"], `v = ${v} er hvit: π[${v}] = ${u}`, `Vi går til ${v} med DFS-Visit(${v}). ${u} venter til den er ferdig.`);
         visit(v);
         X.u = u; X.v = v; X.edge = u + ">" + v;
       } else {
         const kind = X.color[v] === "g" ? "back" : X.d[v] > X.d[u] ? "fwd" : "cross";
         X.ek[X.edge] = kind;
-        snap(["V4", "V5"], `Nabo ${v}: ${v} er ${X.color[v] === "g" ? "grå" : "svart"}, altså ${KIND_NAME[kind]}`, KIND_TEXT[kind](u, v));
+        const hva = kind === "back" ? `${v} er grå, så den ligger på kallstakken` : kind === "fwd" ? `d[${v}] > d[${u}]: ${v} er besøkt via en annen gren` : `d[${v}] < d[${u}]: ${v} ble ferdig i en annen gren`;
+        snap(["V4", "V5"], `v = ${v} er ${X.color[v] === "g" ? "grå" : "svart"}: ${KIND_NAME[kind]}`, hva);
       }
     }
-    X.time++; X.f[u] = X.time; X.color[u] = "b"; X.stack.pop(); X.u = X.stack[X.stack.length - 1] || null; X.v = null; X.edge = null;
+    X.time++; X.f[u] = X.time; X.color[u] = "b"; X.stack.pop(); X.u = u; X.v = null; X.edge = null;
     if (X.topo) {
       X.list.unshift(u);
-      snap(["V8", "V9", "V10", "T2"], `${u} er ferdig: f[${u}] = ${X.time}. Sett ${u} først i listen`, `Listen er nå: ${X.list.join(" → ")}.`, "Noden som blir ferdig sist, kommer først i listen.");
+      snap(["V8", "V9", "V10", "T2"], `${u} er ferdig: f[${u}] = ${X.time}`, `${u} settes først i listen. Svart betyr ferdig.`);
     } else {
-      snap(["V8", "V9", "V10"], `${u} er ferdig: f[${u}] = ${X.time}, og ${u} blir svart`, `Alle naboene til ${u} er sjekket.`);
+      snap(["V8", "V9", "V10"], `${u} er ferdig: f[${u}] = ${X.time}`, `Svart betyr ferdig. Alle naboene til ${u} er sjekket.`);
     }
+    X.u = X.stack[X.stack.length - 1] || null;
   };
   // Den ytre løkken. Flere svarte noder etter hverandre slås sammen til ett steg.
   const outer = (list, startLines, skipLines) => {
     for (const u of list) {
       if (X.color[u] === "w") {
         if (X.countComp) X.compNo++;
-        snap(startLines, `${u} er hvit: DFS-Visit(${u})`, X.countComp ? "Hver DFS-Visit fra toppnivå i denne fasen blir én komponent." : `Vi starter en ny DFS-Visit fra ${u}.`);
+        snap(startLines, `${u} er hvit: DFS-Visit(${u})`, X.countComp ? "Hver DFS-Visit fra toppnivå i denne fasen blir én komponent." : `Ny DFS-Visit fra en hvit node.`);
         visit(u);
       } else if (X.lastSkip) {
         X.skipNames.push(u);
-        X.out[X.out.length - 1].banner = `${X.skipNames.join(", ")}: allerede svarte, hopp over`;
+        X.out[X.out.length - 1].banner = `${X.skipNames.join(", ")}: svarte, hopp over`;
       } else {
         X.skipNames = [u];
-        snap(skipLines, `${u} er svart: hopp over`, "Denne noden er allerede besøkt.");
+        snap(skipLines, `${u} er svart: hopp over`, "Den er allerede besøkt.");
         X.lastSkip = true;
       }
     }
   };
   const init = startLines => {
     for (const u of X.V) { X.color[u] = "w"; X.pi[u] = "NIL"; }
-    snap(startLines, "Alle noder er hvite, π = NIL, og time = 0", "Initialiseringen gjelder alle nodene. Klokken starter på null.");
+    snap(startLines, "Alle noder er hvite, og time = 0", "Hvit betyr ikke oppdaget. Klokken går opp ved hver start (d) og hver slutt (f).");
   };
   return { X, snap, init, outer, visit };
 }
 
 export const DFS_STEPS = (() => {
   const out = [];
-  const e = dfsEngine({ out, V: DFS_V, ADJ: DFS_ADJ });
+  const e = dfsEngine({ out, V: EX_V, ADJ: EX_ADJ });
   e.init(["1", "2", "3", "4"]);
-  e.outer(DFS_V, ["5", "6", "7"], ["5", "6"]);
-  e.snap([], "DFS(G) er ferdig: alle noder er svarte", `Tidsstemplene: ${DFS_V.map(x => `${x}[${e.X.d[x]}/${e.X.f[x]}]`).join(" ")}.`);
+  e.outer(EX_V, ["5", "6", "7"], ["5", "6"]);
+  e.snap([], "DFS er ferdig", "Alle noder er svarte. Tidspunktene står i tabellen under figuren.");
   return out;
 })();
 
@@ -427,12 +340,14 @@ function dfsFig(view, V, POS, EDGES, H, o = {}) {
   const edges = view.gt ? EDGES.map(([a, b]) => [b, a]) : EDGES;
   const nodes = V.map(x => {
     const sub = [];
-    if (view.d[x] !== undefined) sub.push(["d=" + view.d[x], C8.d]);
-    if (view.f[x] !== undefined) sub.push([(view.d[x] !== undefined ? "  " : "") + "f=" + view.f[x], C8.f]);
+    if (view.d[x] !== undefined) sub.push(["d=" + view.d[x], "d"]);
+    if (view.f[x] !== undefined) sub.push([(view.d[x] !== undefined ? " " : "") + "f=" + view.f[x], "f"]);
     return {
       id: x, x: POS[x][0], y: POS[x][1], label: x,
       state: view.color[x] === "g" ? "g" : view.color[x] === "b" ? "b" : "w",
-      ringU: view.u === x, ringV: view.v === x, sub: sub.length ? sub : undefined
+      ringU: view.u === x, ringV: view.v === x,
+      sub: sub.length && !o.noSub ? sub : undefined,
+      subAt: o.sub ? o.sub[x] : undefined
     };
   });
   const es = edges.map(([a, b]) => {
@@ -441,52 +356,40 @@ function dfsFig(view, V, POS, EDGES, H, o = {}) {
     return { u: a, v: b, kind };
   });
   const groups = (view.groups || []).map(g => ({ pts: g.members.map(x => ({ x: POS[x][0], y: POS[x][1] })), color: COMP_COL[g.k % COMP_COL.length] }));
-  return <Graph nodes={nodes} edges={es} W={380} H={H} directed groups={groups} radius={o.radius} />;
+  return <Graph nodes={nodes} edges={es} W={o.W || 380} H={H} directed groups={groups} radius={o.radius} />;
 }
 
-function dfsData(view, V) {
+function DfsExtra(st) {
+  const view = st.view;
   return (
-    <div>
-      <Chips title="Kallstakk (DFS-Visit-kall som er i gang)" items={view.stack} color={C8.muted} empty="tomt: ingen kall i gang" />
-      <DataTable ids={V} rows={[
-        { label: "d", colour: C8.d, get: x => (view.d[x] !== undefined ? view.d[x] : "–") },
-        { label: "f", colour: C8.f, get: x => (view.f[x] !== undefined ? view.f[x] : "–") },
-        { label: "π", colour: C8.pi, get: x => (view.pi[x] !== undefined ? view.pi[x] : "–") }
+    <>
+      <Rekke8 tittel="Kallstakk S" items={view.stack} color={VCOL8.S} tom="ingen kall i gang" venstre="bunn →" hoyre="← topp" />
+      <TabellBoks ids={EX_V} rows={[
+        { label: "d", key: "d", get: x => (view.d[x] !== undefined ? view.d[x] : "–") },
+        { label: "f", key: "f", get: x => (view.f[x] !== undefined ? view.f[x] : "–") },
+        { label: "π", key: "pi", get: x => (view.pi[x] !== undefined ? view.pi[x] : "–") }
       ]} />
-    </div>
+    </>
   );
 }
-
-const DFS_LEGEND = [
-  { color: STATE.w.fill, border: STATE.w.stroke, shape: "dot", text: STATE_NAME.w },
-  { color: STATE.g.fill, border: STATE.g.stroke, shape: "dot", text: STATE_NAME.g },
-  { color: STATE.b.fill, border: STATE.b.stroke, shape: "dot", text: STATE_NAME.b },
-  { color: C8.u, shape: "dot", text: "u: noden vi behandler" },
-  { color: C8.v, shape: "dot", text: "v: nabo vi sjekker" },
-  { color: C8.tree, shape: "line", text: "trekant" },
-  { color: C8.back, shape: "line", text: "bakoverkant" },
-  { color: C8.fwd, shape: "line", text: "forover-kant" },
-  { color: C8.cross, shape: "line", text: "kryss-kant" }
-];
 
 export function SimDFS() {
   return (
     <Lec8Sim
-      title="DFS: dybde-først-søk fra alle hvite noder (CLRS-grafen)"
+      title="DFS fra A: d, f og kantklassifisering"
       steps={DFS_STEPS}
       codeLines={DFS_CODE}
-      legend={DFS_LEGEND}
-      figure={st => dfsFig(st.view, DFS_V, DFS_POS, DFS_EDGES, 225)}
-      dataRow={st => dfsData(st.view, DFS_V)}
-      varNotes={[["[[t8:time]]", "klokken: øker ved hver start og slutt"], ["[[u8:u]]", "noden vi behandler"], ["[[v8:v]]", "nabo vi sjekker"], ["[[d8:d]], [[f8:f]]", "start- og sluttid"], ["[[pi8:π]]", "forgjenger i DFS-skogen"]]}
+      figure={st => dfsFig(st.view, EX_V, EX_POS, EX_EDGES, EX_H, { W: EX_W, sub: EX_SUB })}
+      extra={DfsExtra}
+      extraH={150}
     />
   );
 }
 
 // ---------- H9: traversering med vilkårlig prioritetskø (appendiks F) ----------
-// BFS med Q som prioritetskø: vi tar ut den node med lavest prioritet, ikke den eldste. Grafen er den samme som i BFS.
+// Samme graf og startnode som BFS. Køen tar ut lavest prioritet i stedet for den eldste noden.
 // Prioriteten er valgt her, og den er ikke en del av BFS. Hele grafen blir besøkt, uansett prioritet.
-const H9_PRI = { r: 5, s: 0, t: 6, u: 2, v: 4, w: 3, x: 7, y: 1, z: 8 };
+const H9_PRI = { A: 0, B: 3, C: 1, D: 4, E: 2 };
 function h9Steps() {
   const out = [];
   const color = {}, pq = [], order = {};
@@ -494,53 +397,73 @@ function h9Steps() {
   const snap = (banner, what, why) => {
     out.push({
       line: null, banner, what: what || "", why: why || "", phase: null,
-      vars: [VV("u", u || "–", "c-u8"), VV("Q", pq.length ? pq.map(x => x + ":" + H9_PRI[x]).join(" ") : "∅", "c-q8")],
+      vars: [VV("u", u || "–"), VV("Q", pq.length ? pq.map(x => x + ":" + H9_PRI[x]).join(" ") : "∅")],
       view: { color: { ...color }, pq: [...pq], order: { ...order }, u }
     });
   };
-  for (const x of BFS_V) color[x] = "w";
-  snap("Startnoden s legges i prioritetskøen", "Prioriteten er et tall per node. Lavest tall tas ut først. Her er prioriteten valgt, og den er ikke en del av BFS.", "Kø med vilkårlig prioritet gir en annen rekkefølge enn BFS, men alle noder som kan nås fra s blir besøkt.");
-  color.s = "g"; pq.push("s");
-  snap("s er grå og i køen", `Køen: s (prioritet ${H9_PRI.s}).`);
+  for (const x of EX_V) color[x] = "w";
+  snap("Startnoden A legges i prioritetskøen", "Lavest tall tas ut først. Tallene er valgt her, og de er ikke en del av BFS.", "Med en kø (FIFO) ville B tatt ut før C.");
+  color.A = "g"; pq.push("A");
+  snap("A er grå og i køen", `Køen har bare A, med p = ${H9_PRI.A}.`);
   while (pq.length) {
     pq.sort((a, b) => H9_PRI[a] - H9_PRI[b]);
     u = pq.shift(); k++; order[u] = k;
-    snap(`Ta ut u = ${u}, som har lavest prioritet (${H9_PRI[u]}) i køen`, `Vi besøker ${u} som nummer ${k}. Den som ble oppdaget først, er ikke nødvendigvis den som tas ut.`);
-    const newNodes = BFS_ADJ[u].filter(w => color[w] === "w");
+    snap(`u = ${u} tas ut: lavest prioritet (${H9_PRI[u]})`, `Det er ${k}. node vi besøker. Den som ble oppdaget først, er ikke nødvendigvis den som tas ut.`);
+    const newNodes = EX_ADJ[u].filter(w => color[w] === "w");
     for (const w of newNodes) { color[w] = "g"; pq.push(w); }
     color[u] = "b";
-    snap(newNodes.length ? `Naboene ${newNodes.join(", ")} er hvite: legg dem i køen` : `${u} har ingen nye naboer`, newNodes.length ? `${u} er ferdig: svart. Hver av naboene får prioritet, og blir lagt i køen.` : `${u} er ferdig: svart. Ingen nye noder blir lagt i køen.`);
+    snap(newNodes.length ? `Hvite naboer legges i køen: ${newNodes.join(", ")}` : `${u} har ingen nye naboer`, newNodes.length ? `${u} er svart. Hver nabo får sin prioritet, og tas ut etter den.` : `${u} er svart. Ingen nye noder å legge i køen.`);
   }
   u = null;
-  snap("Køen er tom: alle noder som kan nås fra s er besøkt", "Rekkefølgen er bestemt av prioritetene, ikke av avstanden fra s.", "Med binærhaug koster hver innsetting, uttak og prioritetsoppdatering O(lg V). Hver node settes inn og tas ut én gang, og hver kant kan gi én oppdatering, så totalt O(E lg V).");
+  snap("Køen er tom", `Rekkefølgen ble ${EX_V.filter(x => order[x]).sort((a, b) => order[a] - order[b]).join(" → ")}. Med FIFO ville den vært A → B → C → E → D.`, "Hver node settes inn og tas ut én gang. Med binærhaug koster hver operasjon O(lg V).");
   return out;
 }
 export const H9_STEPS = h9Steps();
 
 function h9Fig(view) {
-  const nodes = BFS_V.map(x => ({
-    id: x, x: BFS_POS[x][0], y: BFS_POS[x][1], label: x,
+  const nodes = EX_V.map(x => ({
+    id: x, x: EX_POS[x][0], y: EX_POS[x][1], label: x,
     state: view.color[x] === "g" ? "g" : view.color[x] === "b" ? "b" : "w",
     ringU: view.u === x,
-    sub: view.color[x] === "g" ? [["p=" + H9_PRI[x], C8.Q]] : view.color[x] === "b" ? [["#" + view.order[x], C8.muted]] : undefined,
-    tag: x === "s" ? "start" : undefined
+    subAt: EX_SUB[x],
+    sub: view.color[x] === "g" ? [["p=" + H9_PRI[x], "p"]] : view.color[x] === "b" ? [["#" + view.order[x], "p"]] : undefined,
+    tag: x === "A" ? "start" : undefined
   }));
-  const edges = BFS_EDGES.map(([a, b]) => ({ u: a, v: b, kind: "plain" }));
-  return <Graph nodes={nodes} edges={edges} W={400} H={345} directed={false} />;
+  const edges = EX_EDGES.map(([a, b]) => ({ u: a, v: b, kind: "plain" }));
+  return <Graph nodes={nodes} edges={edges} W={EX_W} H={EX_H} directed />;
+}
+
+// Prioritetskøen vises som en liste i kodevinduets stil. Det første elementet er det som tas ut neste.
+function PQWindow({ items }) {
+  return (
+    <div style={{ ...WIN8, borderRadius: 14, overflow: "hidden", background: "#1b1f2c", border: "1px solid #2c3245", color: "#e5e7eb" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "#2a3044", borderBottom: "1px solid #343b52" }}>
+        <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#ff5f57" }} />
+        <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#febc2e" }} />
+        <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#28c840" }} />
+        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 700, color: "#c9cfdd", marginRight: 44 }}>Prioritetskø Q</span>
+      </div>
+      <div style={{ padding: "6px 0", minHeight: 150 }}>
+        {items.length ? items.map((it, k) => (
+          <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "5px 12px", background: k === 0 ? "rgba(250, 204, 21, 0.22)" : "transparent", borderLeft: "4px solid " + (k === 0 ? "#facc15" : "transparent"), fontWeight: k === 0 ? 800 : 500 }}>
+            <span style={{ fontSize: 18, fontWeight: 900, minWidth: 28 }}>{it.x}</span>
+            <span style={{ color: VCOL8.p, fontWeight: 800 }}>p = {it.p}</span>
+            {k === 0 && <span style={{ marginLeft: "auto", color: "#facc15", fontSize: 13 }}>tas ut neste</span>}
+          </div>
+        )) : <div style={{ padding: "8px 12px", color: "#9ca3af" }}>Køen er tom</div>}
+      </div>
+    </div>
+  );
 }
 
 export function SimH9() {
   return (
     <Lec8Sim
-      title="H9: traversering med vilkårlig prioritetskø (grafen fra BFS)"
+      title="H9: prioritetskø i stedet for kø"
       steps={H9_STEPS}
       codeLines={null}
-      legend={[{ color: STATE.w.fill, border: STATE.w.stroke, shape: "dot", text: STATE_NAME.w }, { color: STATE.g.fill, border: STATE.g.stroke, shape: "dot", text: "grå: i køen, p = prioritet" }, { color: STATE.b.fill, border: STATE.b.stroke, shape: "dot", text: "svart: besøkt, #nr = rekkefølge" }, { color: C8.u, shape: "dot", text: "u: noden vi tar ut" }]}
       figure={st => h9Fig(st.view)}
-      dataRow={st => (
-        <Chips title="Prioritetskøen (lavest prioritet først)" items={st.view.pq.slice().sort((a, b) => H9_PRI[a] - H9_PRI[b]).map(x => x + " (p=" + H9_PRI[x] + ")")} color={C8.Q} empty="tom" />
-      )}
-      varNotes={[["[[u8:u]]", "noden vi tar ut av køen"], ["[[q8:Q]]", "prioritetskøen: lavest prioritet først"]]}
+      aside={st => <PQWindow items={st.view.pq.slice().sort((a, b) => H9_PRI[a] - H9_PRI[b]).map(x => ({ x, p: H9_PRI[x] }))} />}
     />
   );
 }
@@ -548,44 +471,49 @@ export function SimH9() {
 // ---------- Topologisk sortering (lysark 130) ----------
 export const TOPO_V = ["skjorte", "slips", "jakke", "belte", "klokke", "truse", "bukse", "sko", "sokker"];
 export const TOPO_ADJ = { skjorte: ["slips", "belte"], slips: ["jakke"], jakke: [], belte: ["jakke"], klokke: [], truse: ["bukse", "sko"], bukse: ["sko", "belte"], sko: [], sokker: ["sko"] };
-export const TOPO_POS = { skjorte: [50, 40], slips: [160, 40], jakke: [270, 40], belte: [160, 110], klokke: [270, 110], truse: [50, 180], bukse: [270, 180], sokker: [50, 250], sko: [160, 250] };
+export const TOPO_POS = { skjorte: [50, 60], slips: [160, 60], jakke: [270, 60], belte: [160, 130], klokke: [270, 130], truse: [50, 200], bukse: [270, 200], sokker: [50, 270], sko: [160, 270] };
+// Hvor d- og f-tallene står, slik at de ikke ligger på en pil.
+const TOPO_SUB = { skjorte: "above", slips: "above", jakke: "above", belte: "below", klokke: "right", truse: "above", bukse: "right", sokker: "above", sko: "below" };
 export const TOPO_EDGES = [["skjorte", "slips"], ["skjorte", "belte"], ["slips", "jakke"], ["belte", "jakke"], ["truse", "bukse"], ["truse", "sko"], ["bukse", "sko"], ["bukse", "belte"], ["sokker", "sko"]];
 export const TOPO_CODE = [
   { hdr: true, t: "Topological-Sort(G)" },
   { n: "T1", ln: 1, t: "call DFS(G) to compute v.f for each v" },
   { n: "T2", ln: 2, t: "as each is finished, insert in front of a list" },
   { n: "T3", ln: 3, t: "return the list of vertices" },
-  ...DFS_CODE
+  { hdr: true, t: "DFS-Visit(G, u)  (kalt av DFS(G))" },
+  ...DFS_CODE.slice(9)
 ];
 
 export const TOPO_STEPS = (() => {
   const out = [];
   const e = dfsEngine({ out, V: TOPO_V, ADJ: TOPO_ADJ, topo: true });
-  e.snap(["T1"], "Topological-Sort(G) kaller DFS(G)", "Vi trenger bare sluttidene f. Listen bygges mens DFS fullfører nodene.");
-  e.init(["1", "2", "3", "4"]);
-  e.outer(TOPO_V, ["5", "6", "7"], ["5", "6"]);
-  e.snap(["T3"], `Returner listen: ${e.X.list.join(" → ")}`, "Hver kant peker fra en node til en node lenger ut i listen. Det er en topologisk sortering.", "Sjekk: skjorte kommer før belte, og belte kommer før jakke.");
+  e.snap(["T1"], "Vi kjører DFS over alle noder", "Vi trenger bare sluttidene f. Listen bygges mens DFS fullfører nodene.");
+  e.init(["T1"]);
+  e.outer(TOPO_V, ["T1"], ["T1"]);
+  e.snap(["T3"], "Listen er ferdig", "Alle piler peker mot høyre i listen, for eksempel skjorte → belte.", "Den som ble ferdig sist, står først.");
   return out;
 })();
 
 function topoFig(view) {
-  return dfsFig(view, TOPO_V, TOPO_POS, TOPO_EDGES, 300, { radius: 25 });
+  return dfsFig(view, TOPO_V, TOPO_POS, TOPO_EDGES, 320, { radius: 25, sub: TOPO_SUB, W: 380 });
+}
+
+function TopoExtra(st) {
+  return <Rekke8 tittel="Resultatlisten: den sist ferdige først" items={st.view.list} color={VCOL8.list} tom="tom ennå" venstre="først →" />;
 }
 
 export function SimTopo() {
   return (
     <Lec8Sim
-      title="Topologisk sortering: DFS, og listen bygges fra fronten (lysark 130)"
+      title="Topologisk sortering: listen bygges fra venstre"
       steps={TOPO_STEPS}
       codeLines={TOPO_CODE}
-      legend={DFS_LEGEND.slice(0, 6)}
       figure={st => topoFig(st.view)}
-      dataRow={st => (
-        <div>
-          <Chips title="Listen (fremst er sist ferdig)" items={st.view.list} color={C8.f} empty="tom ennå" />
-        </div>
-      )}
-      varNotes={[["list", "den topologiske rekkefølgen, fremst først"], ["[[t8:time]]", "klokken i DFS"], ["[[u8:u]], [[v8:v]]", "node og nabo vi behandler"]]}
+      extra={TopoExtra}
+      extraH={80}
+      figW={520}
+      figH={300}
+      maxScale={1.5}
     />
   );
 }
@@ -606,67 +534,134 @@ export const SCC_CODE = [
   { n: "S2", ln: 2, t: "create G^T" },
   { n: "S3", ln: 3, t: "DFS(G^T) by decreasing u.f" },
   { n: "S4", ln: 4, t: "output DFS-trees as SCCs" },
-  ...DFS_CODE
+  { hdr: true, t: "DFS-Visit(G, u)  (kalt av DFS)" },
+  ...DFS_CODE.slice(9)
 ];
 
-const SCC_PHASES = ["DFS(G): finn sluttidene f", "Sorter nodene etter synkende f", "Transponer grafen: G^T", "DFS(G^T) i synkende f-rekkefølge", "Hvert DFS-tre er en sterk komponent"];
+const SCC_PHASES = ["DFS(G): finn sluttidene f", "Sorter nodene etter synkende f", "Snu alle kantene: G^T", "DFS(G^T) i synkende f-rekkefølge", "Hvert DFS-tre er en sterk komponent"];
 const phaseOf = n => ({ n, total: 5, name: SCC_PHASES[n - 1] });
 
 export const SCC_STEPS = (() => {
   const out = [];
-  // Fase 1: DFS(G) gir sluttidene f.
   const a = dfsEngine({ out, V: SCC_V, ADJ: SCC_ADJ, phase: phaseOf(1) });
-  a.snap(["S1"], "Strongly-Conn-Comp(G): kjør DFS(G) først", "Vi trenger sluttidene f. Kantene kan ha hvilken som helst retning.");
-  a.init(["1", "2", "3", "4"]);
-  a.outer(SCC_V, ["5", "6", "7"], ["5", "6"]);
+  a.snap(["S1"], "Kjør DFS(G) først", "Vi trenger sluttidene f. Kantretningen i G brukes ikke ennå.");
+  a.init(["S1"]);
+  a.outer(SCC_V, ["S1"], ["S1"]);
   const fAll = { ...a.X.f };
   const order = [...SCC_V].sort((p, q) => fAll[q] - fAll[p]);
-  // Fase 2: sorter etter synkende f.
-  out.push({ line: null, banner: "Sorter nodene etter synkende f", what: `Nodene med størst f er først: ${order.map(x => `${x} (${fAll[x]})`).join(", ")}.`, why: "Noden med størst f ligger i en komponent som ingen andre komponenter har kanter inn til.", phase: phaseOf(2), vars: [VV("u", "–", "c-u8"), VV("v", "–", "c-v8"), VV("time", "–", "c-t8")], view: { color: { ...a.X.color }, d: { ...a.X.d }, f: { ...fAll }, pi: { ...a.X.pi }, ek: { ...a.X.ek }, stack: [], list: null, groups: [], u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, order } });
-  // Fase 3: transponering. Kantene er de samme, bare med motsatt retning.
-  out.push({ line: "S2", banner: "G^T: alle kantene er snudd", what: "Hver kant u → v i G blir v → u i G^T. Nodene er de samme.", why: "Kantene i G^T: " + SCC_EDGES.map(([x, y]) => `${y}→${x}`).join(", ") + ".", phase: phaseOf(3), vars: [VV("u", "–", "c-u8"), VV("v", "–", "c-v8"), VV("time", "–", "c-t8")], view: { color: {}, d: { ...a.X.d }, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, order, mapping: SCC_EDGES.map(([x, y]) => `${y}→${x}`) } });
-  // Fase 4: DFS(G^T) i synkende f-rekkefølge. Hver toppnivå-DFS-Visit er én komponent.
+  out.push({ line: null, banner: "Sorter etter synkende f", what: `Størst f først: ${order.map(x => `${x} (${fAll[x]})`).join(", ")}.`, why: "", phase: phaseOf(2), vars: [VV("u", "–"), VV("v", "–")], view: { color: {}, d: { ...a.X.d }, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], order, u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, comp: {} } });
+  const mapping = SCC_EDGES.map(([x, y]) => `${y}→${x}`);
+  out.push({ line: "S2", banner: "Snu alle kantene: G^T", what: "Hver kant u → v blir v → u. Nodene er de samme.", why: "", phase: phaseOf(3), vars: [VV("u", "–"), VV("v", "–")], view: { color: {}, d: { ...a.X.d }, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], order, u: null, v: null, edge: null, gt: true, topo: false, V: SCC_V, comp: {}, mapping } });
   const b = dfsEngine({ out, V: order, ADJ: SCC_ADJ_T, gt: true, countComp: true, phase: phaseOf(4), order });
-  b.snap(["S3"], `DFS(G^T) starter i ${order[0]}, som har størst f`, `Startnodene er i synkende f-rekkefølge: ${order.join(", ")}.`);
-  b.init(["S3", "1", "2", "3", "4"]);
-  b.outer(order, ["S3", "5", "6", "7"], ["S3", "5", "6"]);
-  // Fase 5: hvert DFS-tre er en komponent.
+  b.snap(["S3"], `DFS(G^T) starter i ${order[0]}`, `${order[0]} har størst f. Herfra kommer vi ikke til andre komponenter i G^T.`);
+  b.init(["S3"]);
+  b.outer(order, ["S3"], ["S3"]);
   const comps = [];
   for (let k = 0; k <= b.X.compNo; k++) comps.push(SCC_V.filter(x => b.X.comp[x] === k));
-  out.push({ line: "S4", banner: "Ferdig: hvert DFS-tre fra toppnivå er én sterk komponent", what: `Komponentene er ${comps.map(c => "{" + c.join(", ") + "}").join(", ")}.`, why: "Hver node i en komponent kan nå hver annen node i komponenten, og komponentene er ikke koblet i begge retninger.", phase: phaseOf(5), vars: [VV("time", "–", "c-t8"), VV("u", "–", "c-u8"), VV("v", "–", "c-v8")], view: { color: { ...b.X.color }, d: { ...b.X.d }, f: { ...b.X.f }, pi: { ...b.X.pi }, ek: {}, stack: [], list: null, comp: { ...b.X.comp }, groups: comps.map((members, k) => ({ k, members })), u: null, v: null, edge: null, gt: true, topo: false, V: SCC_V, order } });
+  out.push({ line: "S4", banner: "Hvert DFS-tre er én komponent", what: `Komponentene er ${comps.map(c => "{" + c.join(", ") + "}").join(", ")}.`, why: "", phase: phaseOf(5), vars: [VV("time", "–"), VV("u", "–"), VV("v", "–")], view: { color: { ...b.X.color }, d: { ...b.X.d }, f: { ...b.X.f }, pi: { ...b.X.pi }, ek: { ...b.X.ek }, stack: [], list: null, groups: comps.map((c, k) => ({ k, members: c })), order, u: null, v: null, edge: null, gt: true, topo: false, V: SCC_V, comp: { ...b.X.comp } } });
   return out;
 })();
 
 function sccFig(view) {
-  // Fase 1–3: nodene viser bare f fra første DFS. Fase 4–5: d og f er fra DFS(G^T).
-  return dfsFig(view, SCC_V, SCC_POS, SCC_EDGES, 290);
+  return dfsFig(view, SCC_V, SCC_POS, SCC_EDGES, 290, { noSub: true, W: 380 });
 }
 
-function sccData(st) {
+function SccExtra(st) {
   const view = st.view;
   if (st.phase && st.phase.n === 2) {
-    return <Chips title="Nodene i synkende f-rekkefølge" items={view.order.map(x => `${x} (${view.f[x]})`)} color={C8.f} />;
+    return <Rekke8 tittel="Nodene i synkende f-rekkefølge" items={view.order.map(x => `${x} (${view.f[x]})`)} color={VCOL8.f} tom="" />;
   }
   if (st.phase && st.phase.n === 3) {
-    return <Chips title="Kantene i G^T (snudd)" items={view.mapping} color={C8.muted} />;
+    return <Rekke8 tittel="Kantene i G^T" items={view.mapping} color={VCOL8.s} tom="" />;
   }
-  if (st.phase && st.phase.n === 1) {
-    return <Chips title="d/f fra første DFS (G)" items={SCC_V.map(x => x + ": " + (view.d[x] !== undefined ? view.d[x] : "–") + "/" + (view.f[x] !== undefined ? view.f[x] : "–"))} color={C8.f} empty="ingen ennå" />;
-  }
-  return <Chips title="d/f i andre DFS (G^T)" items={SCC_V.map(x => x + ": " + (view.d[x] !== undefined ? view.d[x] : "–") + "/" + (view.f[x] !== undefined ? view.f[x] : "–"))} color={C8.f} empty="ingen ennå" />;
+  return (
+    <TabellBoks ids={SCC_V} rows={[
+      { label: "d", key: "d", get: x => (view.d[x] !== undefined ? view.d[x] : "–") },
+      { label: "f", key: "f", get: x => (view.f[x] !== undefined ? view.f[x] : "–") }
+    ]} />
+  );
 }
 
 export function SimSCC() {
   return (
     <Lec8Sim
-      title="Sterke komponenter: fem faser (lysark 161)"
+      title="Sterke komponenter: fem faser"
       steps={SCC_STEPS}
       codeLines={SCC_CODE}
-      legend={[...DFS_LEGEND.slice(0, 6), { color: C8.cur, shape: "line", text: "kant vi sjekker nå" }]}
       figure={st => sccFig(st.view)}
-      dataRow={st => sccData(st)}
-      varNotes={[["[[f8:f]]", "sluttid fra første DFS"], ["G^T", "grafen med alle kanter snudd"], ["komponent", "hvilken DFS-Visit fra toppnivå noden tilhører"], ["[[t8:time]]", "klokken i DFS(G^T)"]]}
-      minNote={110}
+      extra={SccExtra}
+      extraH={110}
     />
+  );
+}
+
+// ---------- Tre køer med de samme elementene: FIFO, LIFO og prioritetskø ----------
+// Statisk figur: elementene A, B, C settes inn i samme rekkefølge. Den som tas ut først, er bestemt av datastrukturen.
+const KO_PRI = { A: 3, B: 1, C: 2 };
+function KoBoks({ x, c, hl }) {
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 40, height: 40, borderRadius: 8, border: "2px solid " + c, background: hl ? "#fef3c7" : "var(--surface)", fontWeight: 900, fontSize: 18, color: hl ? "#1c1917" : "var(--fg)" }}>{x}</span>
+  );
+}
+function KoRad({ tittel, inn, ut, forklaring, c }) {
+  return (
+    <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 10px", display: "grid", gridTemplateColumns: "minmax(120px, 1fr) auto auto", gap: "6px 12px", alignItems: "center" }}>
+      <div>
+        <div style={{ fontWeight: 900, fontSize: 15, color: c }}>{tittel}</div>
+        <div style={{ fontSize: 13, color: "var(--muted)" }}>{forklaring}</div>
+      </div>
+      <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
+        <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700, marginRight: 2 }}>inn</span>
+        {inn.map(x => <KoBoks key={"i" + x} x={x} c={c} />)}
+      </div>
+      <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
+        <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700, marginRight: 2 }}>ut</span>
+        {ut.map((x, k) => <KoBoks key={"u" + k} x={x} c={c} hl={k === 0} />)}
+      </div>
+    </div>
+  );
+}
+export function TreKoer() {
+  const sorteringPri = Object.keys(KO_PRI).sort((a, b) => KO_PRI[a] - KO_PRI[b]);
+  return (
+    <div style={{ display: "grid", gap: 8, margin: "10px 0" }}>
+      <KoRad tittel="FIFO-kø (BFS)" c={VCOL8.Q} inn={["A", "B", "C"]} ut={["A", "B", "C"]} forklaring="først inn, først ut" />
+      <KoRad tittel="LIFO-stakk (DFS)" c={VCOL8.S} inn={["A", "B", "C"]} ut={["C", "B", "A"]} forklaring="sist inn, først ut" />
+      <KoRad tittel="Prioritetskø (H9)" c={VCOL8.p} inn={["A", "B", "C"]} ut={sorteringPri} forklaring="lavest prioritet ut: A = 3, B = 1, C = 2" />
+    </div>
+  );
+}
+
+// Eldre hjelpekomponenter som forelesning 10 bruker. Ikke brukt i forelesning 8.
+export function Chips({ title, items, color, empty, front, back }) {
+  return (
+    <div style={{ margin: "6px 0" }}>
+      <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>{title}</div>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minHeight: 40 }}>
+        {front && <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }}>{front}</span>}
+        {items && items.length ? items.map((x, i) => (
+          <span key={i} style={{ border: "2px solid " + (color || C8.muted), borderRadius: 8, padding: "4px 10px", fontWeight: 900, fontSize: 16, color: color || "var(--fg)", background: "var(--surface)", minWidth: 34, textAlign: "center" }}>{x}</span>
+        )) : <span style={{ color: "var(--muted)", fontSize: 14 }}>{empty || "tom"}</span>}
+        {back && <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }}>{back}</span>}
+      </div>
+    </div>
+  );
+}
+
+export function DataTable({ ids, rows }) {
+  return (
+    <div style={{ overflowX: "auto" }}>
+      <table className="tab" style={{ fontSize: 13, marginTop: 2 }}>
+        <thead><tr><th></th>{ids.map(v => <th key={v}>{v}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((r, k) => (
+            <tr key={k}>
+              <th style={{ color: r.colour }}>{r.label}</th>
+              {ids.map(v => <td key={v} style={{ textAlign: "center", color: r.colour, fontWeight: 800 }}>{r.get(v)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
