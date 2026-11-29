@@ -33,11 +33,11 @@ export const VAR_COLOR = {
 const KEYWORDS = new Set(["for", "to", "while", "and", "if", "else", "return", "do", "then", "or", "not"]);
 
 // Deler teksten i ord og tegn, og gir variabler sin farge og nøkkelord fet skrift.
-export function colorWin(text) {
+export function colorWin(text, map = VAR_COLOR) {
   const parts = String(text).match(/[A-Za-z_]+|\s+|[^A-Za-z_\s]/g) || [];
   return parts.map((p, k) => {
     if (KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "var(--fg)" }}>{p}</span>;
-    if (VAR_COLOR[p]) return <span key={k} style={{ color: VAR_COLOR[p], fontWeight: 800 }}>{p}</span>;
+    if (map[p]) return <span key={k} style={{ color: map[p], fontWeight: 800 }}>{p}</span>;
     return <span key={k}>{p}</span>;
   });
 }
@@ -45,7 +45,7 @@ export function colorWin(text) {
 const dot = color => ({ width: 12, height: 12, borderRadius: "50%", background: color, display: "inline-block", flex: "0 0 auto" });
 
 // lines: [{ n, ln, t, hdr? }]. active: linjenumre som utføres nå. next: [{ n, c: "ja" | "nei", tag }] for neste hopp.
-export function MacKode({ lines, active: activeIn, next: nextIn, title = "Pseudokode", maxH = 300 }) {
+export function MacKode({ lines, active: activeIn, next: nextIn, title = "Pseudokode", maxH = 300, varColors, winVars, codeFont = 15 }) {
   // null er tillatt (simuleringen sender null når steget ikke har neste hopp).
   const active = activeIn || [];
   const next = nextIn || [];
@@ -59,14 +59,14 @@ export function MacKode({ lines, active: activeIn, next: nextIn, title = "Pseudo
     box.scrollTop = Math.max(0, el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2);
   }, [actKey]);
   return (
-    <div style={{ ...WIN_VARS, borderRadius: 14, overflow: "hidden", background: "#1b1f2c", border: "1px solid #2c3245", color: "var(--fg)" }}>
+    <div style={{ ...WIN_VARS, ...(winVars || {}), borderRadius: 14, overflow: "hidden", background: "#1b1f2c", border: "1px solid #2c3245", color: "var(--fg)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "#2a3044", borderBottom: "1px solid #343b52" }}>
         <span style={dot("#ff5f57")} aria-hidden="true" />
         <span style={dot("#febc2e")} aria-hidden="true" />
         <span style={dot("#28c840")} aria-hidden="true" />
         <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 700, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
       </div>
-      <div ref={boxRef} style={{ maxHeight: maxH, overflow: "auto", padding: "6px 0", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 15 }}>
+      <div ref={boxRef} style={{ maxHeight: maxH, overflow: "auto", padding: "6px 0", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: codeFont }}>
         {lines.map((l, k) => {
           if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 800, color: "var(--muted)" }}>{l.t}</div>;
           const on = active.some(a => String(a) === String(l.n));
@@ -77,7 +77,7 @@ export function MacKode({ lines, active: activeIn, next: nextIn, title = "Pseudo
             <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 800 : 400, lineHeight: 1.6 }}>
               <div style={{ display: "flex" }}>
                 <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: "var(--muted)", userSelect: "none" }}>{l.ln !== undefined ? l.ln : l.n}</span>
-                <span style={{ whiteSpace: "pre" }}>{colorWin(l.t)}</span>
+                <span style={{ whiteSpace: "pre" }}>{colorWin(l.t, varColors || VAR_COLOR)}</span>
               </div>
               {nx && <div style={{ paddingLeft: 46, fontSize: 13, color: nx.c === "ja" ? "#86efac" : "#fca5a5" }}>→ {nx.tag || (nx.c === "ja" ? "sant" : "usant")}</div>}
             </div>
