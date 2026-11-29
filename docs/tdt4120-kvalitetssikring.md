@@ -2765,7 +2765,7 @@ Julie har godkjent forelesning 5. Ingen endringer skal gjøres i forelesningen v
 
 **RELAX (ikke bygget om):**
 - Figuren er beholdt. Den følger CLRS figur 22.3 (4. utgave, s. 610): estimatet står inne i nodene, og kanten er med vekt 2. Eksempel A oppdaterer, og eksempel B oppdaterer ikke.
-- Eksempelverdiene er våre: u.d = 5, v.d = 10 i A, og u.d = 5, v.d = 6 i B. Verdiene i figuren kunne ikke leses sikkert fra tekstlaget, så de er ikke kontrollert mot tallene i boken. Strukturen er den samme.
+- Eksempelverdiene er hentet fra CLRS figur 22.3 og er kontrollert visuelt i PDF-siden (4. utgave, s. 610): u.d = 5, v.d = 9 og w = 2 gir v.d = 7 (eksempel a). I eksempel b er u.d = 5 og v.d = 6, og v.d endres ikke (eksempel b).
 - Nettundersøkelse: VisuAlgo SSSP plasserer estimatene under nodene, og et forelesningsnotat fra UMD viser relax med estimatet ved noden. Vi følger CLRS, fordi estimatet står inne i noden og lett kan tegnes for hånd.
 - Farger er kontrollert i nettleseren (`getComputedStyle`). Den globale regelen `.fl-root svg text` ble overstyrt med inline stil.
 
@@ -2779,5 +2779,31 @@ Julie har godkjent forelesning 5. Ingen endringer skal gjøres i forelesningen v
 1. Ingen av simuleringene for DAG-SP, Bellman-Ford og Dijkstra er endret i denne runden. De er kontrollert i runde 3 og 4.
 2. Øvingsoppgaver for forelesning 10 finnes ikke.
 3. Eksamensoppgaver og øvingsoppgaver er ikke gjennomgått, i tråd med instruksen.
+
+*Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
+
+## Permanent overordnet krav: kildeprioritering for alle forelesninger
+
+Denne rekkefølgen gjelder for alle forelesninger og alle simuleringer, og den overstyrer øvrige designvalg:
+
+1. **Pensumheftet for 2026** bestemmer hva som skal læres. Hvert læringsmål (J-, Z- og andre mål) må dekkes, og innhold utenfor pensum tas ut.
+2. **Foreleserens lysark** bestemmer temainndeling, undervisningsrekkefølge, faglig fremstilling og illustrasjoner. Simuleringene skal følge foreleserens illustrasjoner og tegnemåte der det er mulig. Lysarkene leses visuelt, også figurene.
+3. **CLRS, 4. utgave** brukes til å supplere og kontrollere innholdet. Figurer og pseudokode leses i den faktiske PDF-siden, ikke fra tekstuttrekket. Egne eksempelverdier er tillatt, men de må være faglig korrekte, og de må ikke omtales som hentet fra boken.
+4. **Etablerte visualiseringer på nettet** undersøkes før en simulering lages eller endres. Den enkleste og mest intuitive fremstillingen velges.
+5. **Insertion-Sort** er referansen for pedagogikk: minst mulig tekst, fargekoding, tydelige variabler, alle mellomregninger, og korte forklaringer i den gule boksen.
+
+## Status: forelesning 10, kildekontroll og rettelser (2026-11-29, ikke godkjent ennå)
+
+**Visuell kontroll av CLRS-figurer (PDF-sider åpnet og lest):**
+- Figur 22.3 (RELAX), s. 610: eksempel a har u.d = 5, v.d = 9, w = 2, og v.d blir 7. Eksempel b har v.d = 6, og v.d endres ikke. RELAX-pseudokoden i boken er lik vår.
+- Figur 22.4 (Bellman-Ford), s. 613: grafen og vektene i simuleringen stemmer. Sluttverdiene er s 0, t 2, x 4, y 7, z −2. Pseudokoden (s. 612) er den samme som i simuleringen: linje 1–8.
+- Figur 22.5 (DAG-SP), s. 618: rettet. Simuleringen brukte en egen graf, men var merket som CLRS 22.5. Grafen er nå den samme som i figuren: r, s, t, x, y, z. Sluttverdiene er s 0, t 2, x 6, y 5, z 3, og r er ∞ fordi r ikke kan nås fra s. Kontrollert i nettleseren.
+- Figur 22.6 (Dijkstra), s. 621: grafen i simuleringen er lik figuren. Sluttverdiene er s 0, t 8, x 9, y 5, z 7.
+
+**Gjenstående før godkjenning:**
+- Nettundersøkelse for RELAX og for BF, DAG-SP og Dijkstra er ikke gjort på nytt i denne runden. Den sist dokumenterte undersøkelsen er fra runde 3 og 4.
+- Simuleringene er ikke gjennomgått steg for steg i denne runden. Verdiene er kontrollert, men ikke alle mellomsteg.
+- Temasidene, algoritmebankoppføringene og eksamensrepetisjonen er ikke lest på nytt i denne runden.
+- Øvingsoppgaver og eksamensoppgaver er ikke gjennomgått, i tråd med instruksen.
 
 *Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
