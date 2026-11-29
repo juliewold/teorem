@@ -2035,6 +2035,48 @@ Julies tilbakemelding etter runde 2 er fulgt. Forelesningen er ikke klar for god
 
 **Teknisk:** `eslint` på forelesning 10 og algoritmebanken gir ingen feil. `tsc -b` er uten feil. `npm test` gir 100/100. `vite build` bygger. Importsykluser er 0 (node-skript over 67 filer).
 
+## Status: forelesning 10, runde 4 (2026-11-29, ikke godkjent ennå)
+
+Julies bestilling etter runde 3 er fulgt, med de begrensningene som står under «Ikke gjort ennå».
+
+**Nettundersøkelse:**
+- *VisuAlgo SSSP, Bellman-Ford* (visualgo.net/en/sssp): kjørt fra vertex 0. Avstander skrives under nodene, nodene blir blå når de har fått et estimat, og trekanten (π-kantene) markeres i rødt. Pseudokoden har en markert linje. Visualiseringen samsvarer med vårt valg: avstand under node, forgjengerkant og aktiv linje.
+- *VisuAlgo SSSP, DP(s) (DAG-SP):* kjørt. Nodene behandles i topologisk rekkefølge, π-kantene er røde, øvrige kanter er grå, og den aktive kanten er mørk. Dette samsvarer med vår bruk av svart for behandlet node og gul for aktiv kant.
+- *USFCA Galles, Dijkstra* (kjørt i runde 3): tabellen med Known, Cost og Path samsvarer med S, d og π.
+- *USFCA Galles, Bellman-Ford:* lenken gir 404, og siden finnes ikke i indeksen over algoritmer. Ikke brukt.
+- Vi har ikke brukt Algorithm Visualizer. Det er ikke nødvendig, siden VisuAlgo dekker begge algoritmene.
+
+**Faglig kontroll:**
+- *Z4-bevis i fordypningsbokser (klassen `fl-fold`, som i forelesning 7 og 8):*
+  - Tema 2: estimatet er en øvre grense, $v.d \ge \delta(s, v)$, med induksjon over RELAX-kallene.
+  - Tema 3: korrekthet for Bellman-Ford. Lemma etter $i$ runder for alle noder med korteste vei på høyst $i$ kanter. Negativ sykel som kan nås fra $s$ gir FALSE, fordi summen rundt sykelen blir $0 \le \sum w < 0$. Ingen negativ sykel gir TRUE.
+  - Tema 4: korrekthet for DAG-SP ved topologisk rekkefølge. Her brukes ikke fortegnet på vektene.
+  - Tema 5: korrekthet for Dijkstra med invariant og motsigelse. Steget $\delta(s,y) \le \delta(s,u)$ bruker at kantene er ikke-negative. Det er her negative kanter bryter argumentet.
+- *Korteste enkle vei og negative sykler (J3):* tre tilfeller er skrevet presist. $\delta = \infty$ hvis $v$ ikke kan nås. $\delta = -\infty$ hvis en sti fra $s$ til $v$ går gjennom en negativ sykel. Ellers er $\delta$ endelig. Korteste enkle vei finnes alltid, men kan ikke finnes i polynomisk tid når negative sykler finnes (med mindre P = NP). Noder som ikke kan nås fra $s$, påvirkes ikke av en negativ sykel.
+- *Forutsetninger og kjøretider:* Bellman-Ford har ingen forutsetning om vektene, men d er riktig bare når ingen negativ sykel kan nås fra $s$. DAG-SP krever DAG. Dijkstra krever $w \ge 0$. Kjøretidene er Θ(VE), Θ(V + E) og O(E lg V) med binær haug, og O(V lg V + E) med Fibonacci-haug. Alle er kontrollert mot utledningene.
+- *Relaksasjon og farger:* relaksasjonsforklaringen viser nå hvor hvert tall kommer fra, for eksempel `v.d = ∞ > u.d + w = 0 + 5 = 5? Ja`. Variablene u, v, s, d, Q og S får samme farge i forklaringene som i grafen, variabelpanelet og pseudokoden.
+- *Dijkstra og Prim:* forskjellen er i nøkkelen. Prim bruker kantvekten $w(\pi(v), v)$, og Dijkstra bruker total vei $v.d = u.d + w(u, v)$. Begge bruker prioritetskø og samme kjøretid, men Prim finner et minimalt spenntre og Dijkstra et korteste-vei-tre.
+- *Dekningstabell:* J1–J11 er dekket. Z1–Z7 er dekket. Z4 er nå dekket i fordypningsboksene. Z8, Z9 og Z10 er dekket i algoritmebanken, men ikke som eget avsnitt på temasidene.
+
+**Visuelle rettelser (Dijkstra-grafen og alle simuleringer):**
+- Kantvekter er flyttet 22 enheter ut fra kantlinjen (tidligere 18). Kantvekten `7` for z → s er plassert på 35 % av kanten, på den siden som er fri. Kantvekten `3` for y → t er plassert på 30 % på motsatt side. Skriften er større (17 enheter), slik at tallene er lesbare.
+- Desktop: alle kantvekter står utenfor linjene. Den ene nære kontakten er tallet `3` ved `d=∞` for node y, med ca. 13 px avstand.
+- Pilspisser har samme farge som kanten, og markerings- og stiltekst er samme i alle simuleringer.
+- Den gule boksen har fast høyde 110 px.
+- Berørte steg er kontrollert på nytt etter endringene: Dijkstra steg 11, 13, 31 og 36 (etiketter og banner), negativ kant steg 22, RELAX steg 2.
+
+**Responsivt (kontrollert med sidepanel lukket):**
+- Nettbrett 768 px: ingen horisontal overflow. Figur til venstre, pseudokode til høyre.
+- Mobil 375 px: ingen overflow, elementer under hverandre, knapper synlige.
+
+**Ikke gjort ennå (blokkerer godkjenning):**
+- Kantvekten `3` ligger ca. 13 px fra `d=∞` for node y. Dette kan forbedres.
+- Responsiv kontroll er gjort bare på simuleringer, ikke på temasidene som helhet.
+- Temasidene er ikke lest på nytt etter denne runden, og det samme gjelder algoritmebanken og eksamensrepetisjonen. Bare sidene som berøres er gjennomgått.
+- Øving og eksamen er ikke gjennomgått. Det er riktig etter instruksen.
+
+**Teknisk:** eslint på forelesning 10 og algoritmebanken er uten feil. `tsc -b` er uten feil. `npm test` gir 100/100. `vite build` bygger. Importsykluser er 0 (node-skript over 67 filer).
+
 ## Status: forelesning 11 (korteste vei fra alle til alle)
 
 Kilder: pensumheftet 2026 (K1–K3, Z1–Z10, kap. 23.1–23.2), lysarkene `forelesn11_kort` (109 PDF-sider, alle sider gjennomgått som kontaktark, og pseudokodene kontrollert på bilde), og eksamenskortene for forelesning 11 (eksamen 2023 des., 2024 des., 2024 aug.). Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige, jf. instruksjonen.
