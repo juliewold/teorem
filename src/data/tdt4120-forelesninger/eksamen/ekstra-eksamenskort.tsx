@@ -146,52 +146,6 @@ export const EXAM_CARDS_PART_9 = [
     answer: "[[green:Θ(E).]] I beste tilfelle er to iterasjoner nok, og det blir Θ(V + E), som er Θ(E) når alle nodene kan nås."
   },
   {
-    id: "e25d-7", lecture: 9, theme: 1, year: 2025, term: "15. desember 2025", oppg: 7,
-    title: "Path compression i disjunkte mengder", source: SRC_25D,
-    text: ["I skog-implementasjonen av disjunkte mengder (disjoint-set forests), som brukt blant annet i Kruskal, hva skjer med foreldrepekerne når man bruker Find-Set?"],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
-    ownOptions: true,
-    options: [
-      { t: "Alle foreldrepekerne langs stien opp til roten peker direkte på roten etterpå (path compression).", ok: true },
-      { t: "Ingen pekere endres. Bare rangen øker.", ok: false },
-      { t: "Roten peker på den nye noden.", ok: false },
-      { t: "Alle nodene i mengden får rang 0.", ok: false }
-    ],
-    steps: [
-      "Find-Set går oppover fra noden til roten.",
-      "Alle nodene på stien får [[green:forelderpekeren sin endret til roten]]. Det er path compression.",
-      "Neste søk på en av disse nodene blir da kortere."
-    ],
-    thinking: ["Hva skjer med nodene på veien opp, og hvorfor blir neste søk raskere?"],
-    traps: [
-      { t: "Bare rangen øker", why: "Rang endres ved union, ikke ved find. Find-Set endrer pekerne på stien." }
-    ],
-    answer: "[[green:Alle foreldrepekerne langs stien opp til roten flyttes til å peke direkte på roten.]]"
-  },
-  {
-    id: "e26a-16", lecture: 9, theme: 4, year: 2026, term: "3. august 2026", oppg: 16,
-    title: "Prim med key + w i stedet for w", source: SRC_26A,
-    text: ["Visdal vil finne spenntrær i en sammenhengende, urettet graf med positive kantvekter. Han prøver å implementere Prims algoritme (MST-Prim), men der algoritmen sammenligner eller tilordner w(u, v), skriver han u.key + w(u, v) i stedet. Beskriv hva denne modifiserte algoritmen produserer. Utgjør mengden av kanter på formen (v, v.π) fortsatt et spenntre? Er det i så fall alltid et minimalt spenntre? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
-    ownOptions: true,
-    options: [
-      { t: "Det blir Dijkstra. Kantene (v, v.π) danner et spenntre, men ikke nødvendigvis et minimalt spenntre.", ok: true },
-      { t: "Det blir et minimalt spenntre, fordi key + w er det samme som w.", ok: false },
-      { t: "Det blir ikke et spenntre, fordi kantene danner en sykel.", ok: false },
-      { t: "Det blir Kruskal.", ok: false }
-    ],
-    steps: [
-      "Når vi bytter w(u, v) med u.key + w(u, v), får vi en prioritet som er summen av avstanden til treet og kanten. Det er [[green:Dijkstra]].",
-      "Kantene (v, v.π) danner et spenntre, fordi hver node får én forelder i treet og ingen sykler oppstår.",
-      "Men Dijkstra minimerer avstanden fra startnoden, ikke vekten av kantene. Treet er derfor [[green:ikke nødvendigvis et minimalt spenntre]]."
-    ],
-    thinking: ["Minimerer Prim summen av kantene, eller noe annet? Hva minimerer Dijkstra?"],
-    traps: [
-      { t: "Minimalt spenntre", why: "key + w er ikke det samme som w. Summen av avstander er ikke det samme som summen av kantevekter." }
-    ],
-    answer: "[[green:Det blir Dijkstra.]] Kantene (v, v.π) gir et spenntre, men ikke nødvendigvis et minimalt spenntre."
-  },
-  {
     id: "e24a-15", lecture: 11, theme: 5, year: 2024, term: "5. august 2024", oppg: 15,
     title: "Transitiv lukking som teller stier", source: SRC_24A,
     text: ["I Transitive-Closure angir tij om det finnes en sti fra i til j. Anta nå at den rettede grafen er asyklisk. Hvordan kan du endre algoritmen slik at tij blir antall stier fra i til j? Du kan eventuelt beskrive løsningen som en endring av Floyd-Warshall."],
