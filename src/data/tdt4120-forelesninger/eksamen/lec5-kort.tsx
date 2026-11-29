@@ -1,6 +1,6 @@
 // Migrert fra TDT4120-artifacten (03-lec5-kort.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
-import { SRC_22D, SRC_23A, SRC_23D, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_22D, SRC_23A, SRC_23D, SRC_24D, SRC_25A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 import { SRC_O4 } from "./lec4-kort";
 
 // Eksamenskort og øvingskort for forelesning 5 (rotfestede trær, hauger og binære søketrær).
@@ -12,6 +12,27 @@ export const SRC_23A_O = SRC_23A;
 export const SRC_23D_O = SRC_23D;
 
 export const EXAM_CARDS_PART_4 = [
+  {
+    id: "e25a-4", lecture: 5, theme: 2, year: 2025, term: "5. august 2025", oppg: 4,
+    title: "Kjøretid for søk i et tilfeldig bygget søketre", source: SRC_25A,
+    text: ["Om du bygger et binært søketre av n elementer, hva blir kjøretiden til søk i treet etterpå, i beste og verste tilfelle, og i gjennomsnitt? Forklar.", "Du kan anta at elementene er tallene 1 … n i en (uniformt) tilfeldig rekkefølge."],
+    note: "Flere svar kan være riktige. Alternativene er laget for denne siden, etter løsningsforslaget.",
+    ownOptions: true, multi: true,
+    options: [
+      { t: "Beste tilfelle er $\\Theta(1)$, fordi søket kan stoppe ved roten.", ok: true },
+      { t: "Verste tilfelle er $\\Theta(n)$, når treet er en kjede.", ok: true },
+      { t: "Gjennomsnitt er $\\Theta(\\lg n)$, fordi forventet høyde er $\\Theta(\\lg n)$.", ok: true },
+      { t: "Gjennomsnitt er $\\Theta(n)$, fordi halvparten av nodene ligger dypt.", ok: false }
+    ],
+    steps: [
+      "Beste tilfelle: søket kan slutte med det vi leter etter i roten, og det tar $\\Theta(1)$.",
+      "Verste tilfelle: treet kan bli en kjede, og søket kan gå gjennom alle $n$ nodene: $\\Theta(n)$.",
+      "Med tilfeldig rekkefølge er forventet høyde $\\Theta(\\lg n)$. De fleste nodene ligger på den dybden, så gjennomsnittet er [[green:$\\Theta(\\lg n)$]]."
+    ],
+    thinking: ["Hva avgjør hvor lang søkeveien blir: rekkefølgen av innsettingen, eller antall noder?"],
+    traps: [{ t: "Gjennomsnitt er Θ(n)", why: "Den verste rekkefølgen er en kjede. Tilfeldig rekkefølge gir et tre med høyde Θ(lg n) i forventning." }],
+    answer: "[[green:Beste tilfelle Θ(1), verste tilfelle Θ(n) og gjennomsnitt Θ(lg n)]]. Forventet høyde for et tilfeldig binært søketre er Θ(lg n)."
+  },
   {
     id: "e22d-8", lecture: 5, theme: 2, year: 2022, term: "19. desember 2022", oppg: 8,
     title: "Tree-Insert og Inorder-Tree-Walk", source: SRC_22D_O,
