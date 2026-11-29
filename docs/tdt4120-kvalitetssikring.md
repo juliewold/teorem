@@ -1939,6 +1939,29 @@ Kilder: pensumheftet 2026 (J1–J11, Z1–Z10, kap. 22.1–22.3), lysarkene `for
 - DAG-eksemplet og negativ-kant-eksemplet er egne eksempler, ikke fra lysarkene.
 - Eksamenskortene for forelesning 10 er ikke kontrollert mot løsningsforslagene i denne økten.
 
+## Status: forelesning 10, runde 2 (2026-11-29, ikke godkjent ennå)
+
+Denne runden er delvis. Forelesningen er ikke ferdig kvalitetssikret og er ikke klar for godkjenning.
+
+**Gjort i denne runden:**
+- *Faktafeil rettet:* setningen om korteste enkle vei og negative sykler i tema 1 er skrevet om. Tabellen i tema 6 og punktet om negativ sykel som ikke kan nås fra s er rettet. Kommentaren i koden bruker trykte sidetall (Dijkstra 515–520).
+- *Manglende begreper lagt inn:* korteste vei er ikke alltid veien med færrest kanter (tall: 5 mot 1 + 1), faktisk avstand δ mot estimat v.d, korteste-vei-tre mot minimalt spenntre (trekanten: 4 mot 3), hvorfor negative kanter er lov i en DAG, Dijkstra som grådig algoritme, og Dijkstra mot Prim (nøkkel: total vei mot kantvekt).
+- *Sim-tekst:* Bellman-Ford-intro sier nå at etter runde i er alle noder med korteste vei på høyst i kanter riktige. Dijkstra-eksemplet med negativ kant forklarer nå hva som går galt: a får ny d, men kanten a → t sjekkes ikke på nytt. Steg 22 viser «a.d = 0, men a er ikke i Q» i stedet for DECR-KEY på en node som ikke er i Q.
+- *Algoritmebanken:* Dijkstra, Bellman-Ford, DAG-Shortest-Paths, RELAX og PRINT-PATH har nå input/output, forutsetninger, datastrukturer, minnebruk, korrekthet og kjøretid. Bellman-Ford er Θ(VE), som på lysarkene.
+- *CLRS-referanser rettet:* i 4. utgave er 22.1 Bellman-Ford, 22.2 DAG-SP og 22.3 Dijkstra (verifisert i teksten). Figur 22.4 er Bellman-Ford, figur 22.5 DAG og figur 22.6 Dijkstra. Sim-titlene sier nå «CLRS figur 22.x».
+- *Pseudokode kontrollert mot lysarkene (bilde):* DIJKSTRA linje 1–12 (Decr-Key(Q, v, v.d) på linje 12), BELLMAN-FORD linje 1–8 og DAG-SP linje 1–5. Kodene i lec10-sim.tsx samsvarer med lysarkene.
+- *Teknisk kontroll:* eslint på forelesning 10 og algoritmebanken gir ingen feil. `tsc -b` er uten feil. `npm test` gir 100/100. Importsykluser er 0 (node-skript over 67 filer i forelesningsmappen).
+
+**Ikke gjort ennå (blokkerer godkjenning):**
+- Nettundersøkelse av VisuAlgo, USFCA Galles og Algorithm Visualizer er ikke gjennomført i denne runden. Ingen visualiseringer er dokumentert som studert her.
+- Visuell steg-for-steg-kontroll på desktop er gjort for ett steg (Dijkstra med negativ kant, steg 22). Resten av stegene i de sju temaene er ikke kontrollert på nytt etter endringene.
+- Responsiv kontroll (375 px og 768 px) er ikke gjort.
+- Layoutkravet (figur, pseudokode, variabelpanel og gul boks synlig samtidig på 1280 × 900) er ikke kontrollert visuelt i denne runden.
+- Fargeregelen for grafnoder er ikke samsvar med kravet for forelesning 8. Kravet sier grå for «oppdaget». GraphBoard viser oppdaget som gul, og gul er også brukt i godkjente grafsimuleringer. Den delte paletten skal ikke endres, så Julie må avgjøre hvilken regel forelesning 10 skal følge.
+- Eksempelet i tema 1 (5 mot 2), DAG-eksemplet og negativ-kant-eksemplet er egne eksempler, ikke fra lysarkene.
+- Øvingsoppgaver og eksamenskort i forelesning 10 er ikke gjennomgått mot løsningsforslag. Dette gjøres etter forelesning 14.
+- Full dekningskontroll mot J1–J11 og Z1–Z10 er ikke gjennomført på nytt. Dekningstabellen under «Status: forelesning 10» er ikke oppdatert for de nye begrepene.
+
 ## Status: forelesning 11 (korteste vei fra alle til alle)
 
 Kilder: pensumheftet 2026 (K1–K3, Z1–Z10, kap. 23.1–23.2), lysarkene `forelesn11_kort` (109 PDF-sider, alle sider gjennomgått som kontaktark, og pseudokodene kontrollert på bilde), og eksamenskortene for forelesning 11 (eksamen 2023 des., 2024 des., 2024 aug.). Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige, jf. instruksjonen.
