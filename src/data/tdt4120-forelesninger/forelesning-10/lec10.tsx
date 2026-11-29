@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
-import { SimBellmanFord, SimDag, SimDijkFail, SimDijkstra, SimNegSykel, SimPathRebuild } from "./lec10-sim";
+import { SimBellmanFord, SimDag, SimDijkFail, SimDijkstra, SimNegSykel, SimPathRebuild, SpGraph } from "./lec10-sim";
 import { SimRelax } from "./lec10-relax-sim";
 
 // ---------- Forelesning 10: Korteste vei fra én til alle ----------
@@ -31,6 +31,19 @@ function Oversikt10() {
             <div className="rule"><b>Må forstå:</b> {rt("hva en vei og en korteste vei er (J1–J2). Korteste enkle vei og negative sykler (J3). Korteste-vei-tre (J5).")}</div>
             <h3>Problemet</h3>
             <p>{rt("Gitt en rettet graf med vekter og en startnode $s$: finn korteste vei fra $s$ til alle andre noder. Vi holder et estimat $v.d$ for hver node. Vi vet at $s.d = 0$, og alle andre starter med $\\infty$. Hver gang vi finner en kortere vei, oppdaterer vi estimatet.")}</p>
+            <h3>Et praktisk eksempel: raskeste vei</h3>
+            <p>{rt("Du skal fra hjemme ($s$) til skolen ($t$). Kantene er gangveier, og tallene er minutter. Hvilken vei er raskest?")}</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+              <div style={{ flex: "1 1 300px", minWidth: 0 }}>
+                <SpGraph nodes={[{ id: "s", x: 40, y: 125 }, { id: "a", x: 150, y: 50 }, { id: "b", x: 130, y: 200 }, { id: "t", x: 300, y: 125 }]} edges={[{ u: "s", v: "a", w: 4 }, { u: "s", v: "b", w: 2 }, { u: "b", v: "a", w: 1 }, { u: "a", v: "t", w: 5 }, { u: "b", v: "t", w: 9 }]} />
+              </div>
+              <div style={{ flex: "0 1 220px", minWidth: 180 }}>
+                <div className="small"><b>s</b> = hjemme · <b>a</b> = bussholdeplass · <b>b</b> = kafé · <b>t</b> = skolen</div>
+                <div style={{ marginTop: 6, fontWeight: 800 }}>s → a → t: 4 + 5 = 9 min</div>
+                <div style={{ fontWeight: 800 }}>s → b → a → t: 2 + 1 + 5 = 8 min</div>
+                <div className="small" style={{ marginTop: 6 }}>{rt("Den raskeste veien har flere kanter, men kortere total vekt. Vi må derfor se på summen av vektene, ikke antall kanter.")}</div>
+              </div>
+            </div>
             <h3>Begynn med disse fire ordene</h3>
             <table className="tab">
               <thead><tr><th>Ord</th><th>Betydning</th></tr></thead>

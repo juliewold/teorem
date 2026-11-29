@@ -365,12 +365,12 @@ export const ALG_BANK = [
       props: ["Input: graf G, vekter w og startnode r. Output: forgjengere π, og kantene i treet", "Datastruktur: prioritetskø Q (binær haug) med key og π", "Minnebruk: $\\Theta(V)$ for Q, key og π", "Nøkkelen er én kants vekt, ikke en korteste avstand fra r"] }
   ] },
   { cat: "Korteste vei fra én node", items: [
-    { n: "Dijkstra", l: "10", d: "Korteste vei fra én node når alle kanter har ikke-negative vekter. Tar ut noden med lavest d fra Q, og slakker ut kantene fra den.", pseudo: () => DJ_CODE, simRef: () => SimDijkstra,
+    { n: "Dijkstra", l: "10", d: "Korteste vei fra én node når alle kanter har ikke-negative vekter. Tar ut noden med lavest d fra Q, og relakserer kantene fra den.", pseudo: () => DJ_CODE, simRef: () => SimDijkstra,
       pre: ["Alle kantvekter er ikke-negative: w(u, v) ≥ 0. Grafen kan være rettet eller urettet."],
       correctness: "Når u tas ut av Q, er u.d = δ(s, u). Grunnen er at alle andre noder i Q har d minst like stor, og kantene er ikke-negative, så ingen senere vei kan bli kortere.",
       props: ["Input: graf G, vekter w ≥ 0 og startnode s. Output: d og π for hver node", "Datastruktur: prioritetskø Q (binær haug) med d som nøkkel, og mengden S", "Minnebruk: $\\Theta(V + E)$ for graf, Q og d", "Grådig: velger alltid den lokalt billigste noden og låser den", "Feiler med negative kanter: en node i S kan få en kortere vei senere"] },
     { n: "Bellman-Ford", l: "10", d: "Korteste vei fra én node, også med negative kantvekter. Går gjennom alle kantene |V| − 1 ganger, og sjekker en ekstra runde for negative sykler.", pseudo: () => BF_CODE, simRef: () => SimBellmanFord,
-      runtime: "$\\Theta(VE)$. Fire linjer i pseudokoden gir den samme sumen: initialisering $\\Theta(V)$, og $(|V| - 1) \\cdot |E|$ RELAX-kall.",
+      runtime: "$\\Theta(VE)$. Linje 1 gir $\\Theta(V)$. Linje 2–4 gir $(|V| - 1) \\cdot |E|$ RELAX-kall. Linje 5–7 gir $\\Theta(E)$. Totalt $\\Theta(VE)$.",
       correctness: "Etter runde i har alle noder med korteste vei på høyst i kanter riktig d. Korteste enkle vei har høyst |V| − 1 kanter, så d er riktig etter |V| − 1 runder. Hvis kontrollrunden fortsatt kan RELAX-e en kant, finnes det en negativ sykel som kan nås fra s.",
       pre: ["Kantvektene kan være negative, men det må ikke finnes en negativ sykel som kan nås fra s."],
       props: ["Input: graf G, vekter w og startnode s. Output: d og π, eller FALSE hvis det finnes en negativ sykel som kan nås fra s", "Datastruktur: d og π for hver node, og kantlisten i fast rekkefølge", "Minnebruk: $\\Theta(V)$ for d og π", "Oppdager negative sykler som kan nås fra s", "Pensum: CLRS 22.1 (figur 22.4)"] },
@@ -378,7 +378,7 @@ export const ALG_BANK = [
       runtime: "$\\Theta(V + E)$: topologisk sortering $\\Theta(V + E)$, initialisering $\\Theta(V)$ og én RELAX per kant $\\Theta(E)$.",
       correctness: "Når u behandles, er alle inn-kanter til u allerede behandlet (topologisk rekkefølge). Derfor er u.d riktig når vi bruker den, og etter én gjennomgang er alle d riktige.",
       pre: ["Grafen må være en DAG. Ellers finnes ingen topologisk rekkefølge."],
-      props: ["Input: rettet asyklisk graf G, vekter w og startnode s. Output: d og π", "Datastruktur: topologisk rekkefølge (lenket liste), d og π", "Minnebruk: $\\Theta(V)$", "Negative kantvekter er tillatt, fordi det ikke finnes sykler", "Pensum: CLRS 22.2 og lysark 137–141"] },
+      props: ["Input: rettet asyklisk graf G, vekter w og startnode s. Output: d og π", "Datastruktur: topologisk rekkefølge (en liste over nodene), d og π", "Minnebruk: $\\Theta(V)$", "Negative kantvekter er tillatt, fordi det ikke finnes sykler", "Pensum: CLRS 22.2 og lysark 137–141"] },
     { n: "RELAX", l: "10", d: "Sjekker én kant u → v, og oppdaterer d[v] og π[v] hvis det finnes en kortere vei. Alle algoritmene bruker den.", pseudo: () => RELAX_CODE, simRef: () => SimRelax,
       runtime: "$\\Theta(1)$ per kant.",
       correctness: "Hvis v.d > u.d + w(u, v), finnes det en kortere vei til v via u, så det nye estimatet er en øvre grense. v.d kan bare bli mindre, aldri større.",
