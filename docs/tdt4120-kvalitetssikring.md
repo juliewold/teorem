@@ -75,6 +75,23 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
 
 **Kontroll før godkjenning:** Et tema er ferdig når en leser kan gå gjennom det raskt, forstå hovedinnholdet uten å åpne noen bokser, og når alle G/H/I/Z-mål fra pensumheftet fortsatt er dekket.
 
+## Permanent krav: foreleserens temainndeling (fra forelesning 10, 2026-11-29)
+
+Julie har gitt dette kravet. Det gjelder alle forelesninger, og det står her ordrett i kjernen:
+
+> Nettsiden skal følge foreleserens temainndeling og rekkefølge. Du skal ikke lage din egen temainndeling basert på hva du selv synes er passende. Nødvendige grunnbegreper og hjelpeprosedyrer, som RELAX, skal plasseres naturlig innenfor foreleserens struktur. Behold den etablerte overordnede navigasjonen: Oversikt → Temasider → Eksamensoppgaver → Øvingsoppgaver → Eksamensrepetisjon.
+
+**Kildeprioritering (alle forelesninger):**
+1. Pensumheftet bestemmer pensumdekningen (læringsmålene).
+2. Forelesningsslidene (`forelesnNN_kort.pdf`) bestemmer temainndelingen, undervisningsrekkefølgen og den offisielle pseudokoden.
+3. CLRS, 4. utgave, supplerer faglige forklaringer og eksempler.
+4. Etablerte algoritmevisualiseringer på nettet gir pedagogisk inspirasjon. Foreleserens egne simuleringer på lysarkene er referansen for hvordan grafer tegnes og markeres.
+
+**Før en forelesning endres:** les hele forelesningen visuelt (alle sider), kartlegg temainndelingen og læringsmålene per tema, og dokumenter etablerte visualiseringer som er studert. Dette gjøres før simuleringene bygges eller endres.
+
+**Restpunkt til sluttkontrollen (ikke påbegynt):**
+- Forelesning 1–9: kontroll av temainndelingen, undervisningsrekkefølgen og temaoverskriftene mot forelesningsslidene. Det som ikke følger slidene, skal omorganiseres etter godkjenning av Julie. Ingen av disse forelesningene endres før det.
+
 ## Godkjenningsstatus og restpunkter
 
 | Forelesning | Status |
