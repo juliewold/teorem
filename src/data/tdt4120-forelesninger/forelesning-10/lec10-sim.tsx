@@ -109,7 +109,7 @@ export function SpGraph({ nodes, edges, W = 380, H = 250, maxW = 380 }) {
           <g key={i}>
             <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={c} strokeWidth={lw} markerEnd={"url(#sp10-" + k + ")"} strokeLinecap="round" />
             {e.w !== undefined && (
-              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="800" fill={wNeg ? SPC.neg : "#0f172a"} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{wS(e.w)}</text>
+              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="800" style={{ fill: wNeg ? SPC.neg : "#0f172a" }} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{wS(e.w)}</text>
             )}
           </g>
         );
@@ -122,12 +122,12 @@ export function SpGraph({ nodes, edges, W = 380, H = 250, maxW = 380 }) {
             {n.ringU && <circle cx={n.x} cy={n.y} r={SP_R + 6} fill="none" stroke={SPC.u} strokeWidth="3" strokeDasharray="5 3" />}
             <circle cx={n.x} cy={n.y} r={SP_R} fill={st.fill} stroke={st.stroke} strokeWidth="2" />
             <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="800" style={{ fill: st.text }}>{n.id}</text>
-            {n.tag && <text x={n.tagTop ? n.x : n.x - SP_R - 6} y={n.tagTop ? n.y - SP_R - 24 : n.y - 7} textAnchor={n.tagTop ? "middle" : "end"} fontSize="16" fontWeight="900" fill={n.tagCol || SPC.Q} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.tag}</text>}
+            {n.tag && <text x={n.tagTop ? n.x : n.x - SP_R - 6} y={n.tagTop ? n.y - SP_R - 24 : n.y - 7} textAnchor={n.tagTop ? "middle" : "end"} fontSize="16" fontWeight="900" style={{ fill: n.tagCol || SPC.Q }} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.tag}</text>}
             {n.sub && (
-              <text x={n.x} y={n.y - SP_R - 8} textAnchor="middle" fontSize="14" fontWeight="800" fill={SPC.d} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.sub}</text>
+              <text x={n.x} y={n.y - SP_R - 8} textAnchor="middle" fontSize="14" fontWeight="800" style={{ fill: SPC.d }} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.sub}</text>
             )}
             {n.pi && (
-              <text x={n.x} y={n.y + SP_R + 15} textAnchor="middle" fontSize="14" fontWeight="800" fill={SPC.pi} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{"π=" + n.pi}</text>
+              <text x={n.x} y={n.y + SP_R + 15} textAnchor="middle" fontSize="14" fontWeight="800" style={{ fill: SPC.pi }} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{"π=" + n.pi}</text>
             )}
           </g>
         );
@@ -137,13 +137,16 @@ export function SpGraph({ nodes, edges, W = 380, H = 250, maxW = 380 }) {
 }
 
 // ---------- Felles spiller (samme layout som lec8-slide-sim) ----------
-export function SpSim({ title, steps, codeLines, figure, legend, varNotes }) {
+// Layout: figur i venstre kolonne, og kontroller, kode, tabell, variabler og gul boks i høyre kolonne.
+// Legender er fjernet. Fargenes betydning står i det første steget (intro).
+export function SpSim({ title, steps, codeLines, figure, varNotes, intro }) {
   const [i, setI] = React.useState(0);
   const n = steps.length;
   const cur = Math.min(i, n - 1);
   const st = steps[cur];
   const active = st.line == null ? [] : Array.isArray(st.line) ? st.line : [st.line];
   const go = k => setI(Math.max(0, Math.min(n - 1, k)));
+  const split = figure.length > 1;
   const btn = { padding: "6px 10px", borderRadius: 10, border: "1px solid var(--line)", background: "var(--surface)", fontWeight: 700, cursor: "pointer", fontSize: 14 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
@@ -151,17 +154,27 @@ export function SpSim({ title, steps, codeLines, figure, legend, varNotes }) {
         <b style={{ fontSize: 16 }}>{title}</b>
         <span className="small muted">Steg {cur + 1}/{n}</span>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 12, alignItems: "start", marginTop: 6 }}>
-        <div style={{ minWidth: 0 }}>
-          <div className="small" style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 4 }}>
-            {legend.map((l, k) => (
-              <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-                <i style={{ display: "inline-block", width: 12, height: l.shape === "line" ? 4 : 12, borderRadius: l.shape === "dot" ? "50%" : 2, background: l.color, border: l.border ? "2px solid " + l.border : "none" }} />{l.text}
-              </span>
-            ))}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", marginTop: 6 }}>
+        <div style={{ flex: "1 1 420px", minWidth: 0 }}>
+          {split ? figure(st, "graph") : figure(st)}
+        </div>
+        <div style={{ flex: "1 1 300px", minWidth: 280, maxWidth: 460 }}>
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
+            <button style={btn} onClick={() => go(0)} disabled={cur === 0}>⏮ Start på nytt</button>
+            <button style={btn} onClick={() => go(cur - 1)} disabled={cur === 0}>◀ Forrige</button>
+            <button style={btn} onClick={() => go(cur + 1)} disabled={cur >= n - 1}>Neste ▶</button>
+            <button style={btn} onClick={() => go(n - 1)} disabled={cur >= n - 1}>⏭ Siste</button>
           </div>
-          {figure(st)}
-          <div style={{ marginTop: 6, padding: "9px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 110, fontSize: 15, lineHeight: 1.45 }}>
+          {codeLines ? <CodePanel lines={codeLines} active={active} next={[]} maxH={230} dense pal={PAL} /> : null}
+          {split && <div style={{ marginTop: 6 }}>{figure(st, "table")}</div>}
+          <SpVars items={st.vars || []} />
+          {varNotes && (
+            <div className="small muted" style={{ marginTop: 4, display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 10 }}>
+              {varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}
+            </div>
+          )}
+          <div style={{ marginTop: 6, padding: "9px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 96, fontSize: 15, lineHeight: 1.45 }} aria-live="polite">
+            {cur === 0 && intro && <div className="small" style={{ marginBottom: 4 }}>{rt(colourVars(intro))}</div>}
             <div style={{ fontWeight: 800, fontSize: 16 }}>{rt(colourVars(st.banner))}</div>
             {st.cond && <div style={{ marginTop: 3, fontWeight: 700 }}>{rt(colourVars(st.cond))}</div>}
             {st.then && <div style={{ marginTop: 3 }}>{rt(colourVars(st.then))}</div>}
@@ -169,41 +182,42 @@ export function SpSim({ title, steps, codeLines, figure, legend, varNotes }) {
             {st.why && <div style={{ marginTop: 3, color: "#78350f" }}>{rt(colourVars(st.why))}</div>}
           </div>
         </div>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
-            <button style={btn} onClick={() => go(0)} disabled={cur === 0}>⏮ Start på nytt</button>
-            <button style={btn} onClick={() => go(cur - 1)} disabled={cur === 0}>◀ Forrige</button>
-            <button style={btn} onClick={() => go(cur + 1)} disabled={cur >= n - 1}>Neste ▶</button>
-            <button style={btn} onClick={() => go(n - 1)} disabled={cur >= n - 1}>⏭ Siste</button>
-          </div>
-          {codeLines ? <CodePanel lines={codeLines} active={active} next={[]} maxH="none" dense pal={PAL} /> : null}
-          <div style={{ marginTop: 6 }}>
-            <Vars items={st.vars || []} plain />
-            {varNotes && (
-              <div className="small muted" style={{ marginTop: 4, display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 10 }}>
-                {varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}
-              </div>
-            )}
-          </div>
-        </div>
       </div>
     </section>
   );
 }
 
-function SpFigure({ st, names, showQ, showHist, histLabel, big }) {
+// Variabelpanel i samme form som Insertion-Sort: én linje per variabel, navn = verdi, i variabelens farge.
+export function SpVars({ items }) {
+  return (
+    <div style={{ marginTop: 6, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10 }}>
+      {items.map((it, k) => {
+        const cls = it[4] || "";
+        const val = it[1] === null || it[1] === undefined ? "–" : String(it[1]);
+        return <div key={k} className={cls} style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.5, fontVariantNumeric: "tabular-nums" }}>{it[0]} = {val}</div>;
+      })}
+    </div>
+  );
+}
+
+// Figur og tabell. part = "graph" gir grafen, part = "table" gir tabellen og historikken. Uten part vises alt.
+function SpFigure({ st, names, showQ, showHist, histLabel, big, part }) {
   return (
     <div>
-      <SpGraph nodes={st.nodes} edges={st.edges} maxW={big ? 600 : 380} />
-      {showQ && <Chips title="Q (prioritetskø, minst d først)" items={st.Q} color={SPC.Q} empty="tom" />}
-      {st.tab && (
+      {(!part || part === "graph") && (
+        <div>
+          <SpGraph nodes={st.nodes} edges={st.edges} maxW={big ? 600 : 460} />
+          {showQ && <Chips title="Q (prioritetskø, minst d først)" items={st.Q} color={SPC.Q} empty="tom" />}
+        </div>
+      )}
+      {(!part || part === "table") && st.tab && (
         <DataTable ids={names} rows={[
           { label: "d / δ", colour: SPC.d, get: v => st.tab.d[names.indexOf(v)] },
           { label: "π", colour: SPC.pi, get: v => st.tab.pi[names.indexOf(v)] },
           { label: "Status", colour: "#0f172a", get: v => st.tab.st[names.indexOf(v)] }
         ]} />
       )}
-      {showHist && st.hist && (
+      {(!part || part === "table") && showHist && st.hist && (
         <table className="tab" style={{ fontSize: 13, marginTop: 4 }}>
           <thead><tr><th>{histLabel}</th>{names.map(n => <th key={n} style={{ textAlign: "center" }}><span style={{ color: SPC.d }}>d[{n}]</span></th>)}</tr></thead>
           <tbody>
@@ -325,9 +339,9 @@ export function dijkstraSteps(names, pos, edges, src, final) {
 export const DJ_STEPS = dijkstraSteps(SP_NAMES, SP_POS, SP_EDGES, "s");
 export function SimDijkstra() {
   return (
-    <SpSim title="Dijkstra: den neste noden er den med lavest d i Q (CLRS figur 22.6)" steps={DJ_STEPS} codeLines={DJ_CODE}
+    <SpSim title="Dijkstra: den neste noden er den med lavest d i Q (CLRS figur 22.6)" intro="Svart: ferdig, er i S. Grå: har estimat, er i Q. Hvit: d = ∞. Sky ring: u. Indigo ring: v. Gul kant: kanten vi sjekker nå. Lilla kant: forgjenger π." steps={DJ_STEPS} codeLines={DJ_CODE}
       legend={[...LEG_STATE, ...LEG_RING, ...LEG_EDGE]}
-      figure={st => <SpFigure st={st} names={SP_NAMES} showQ />}
+      figure={(st, part) => <SpFigure part={part} st={st} names={SP_NAMES} showQ />}
       varNotes={[["d", "beste estimat, eller δ når noden er svart"], ["π", "forelderen"], ["S", "ferdige noder"], ["Q", "prioritetskøen, minst d først"]]} />
   );
 }
@@ -343,9 +357,9 @@ export const DF_STEPS = dijkstraSteps(DF_NAMES, DF_POS, DF_EDGES, "s", {
 });
 export function SimDijkFail() {
   return (
-    <SpSim title="Dijkstra med negativ kant: a er ferdig, men får likevel en kortere vei" steps={DF_STEPS} codeLines={DJ_CODE}
+    <SpSim title="Dijkstra med negativ kant: a er ferdig, men får likevel en kortere vei" intro="Svart: ferdig, er i S. Grå: har estimat, er i Q. Hvit: d = ∞. Sky ring: u. Indigo ring: v. Gul kant: kanten vi sjekker nå. Lilla kant: forgjenger π." steps={DF_STEPS} codeLines={DJ_CODE}
       legend={[...LEG_STATE, ...LEG_RING, ...LEG_EDGE]}
-      figure={st => <SpFigure st={st} names={DF_NAMES} showQ />}
+      figure={(st, part) => <SpFigure part={part} st={st} names={DF_NAMES} showQ />}
       varNotes={[["d", "beste estimat, eller δ når noden er svart"], ["S", "ferdige noder"], ["Q", "prioritetskøen"]]} />
   );
 }
@@ -423,9 +437,9 @@ export function bellmanSteps() {
 export const BF_STEPS = bellmanSteps();
 export function SimBellmanFord() {
   return (
-    <SpSim title="Bellman-Ford: |V| − 1 runder med RELAX på alle kanter (CLRS figur 22.4)" steps={BF_STEPS} codeLines={BF_CODE}
+    <SpSim title="Bellman-Ford: |V| − 1 runder med RELAX på alle kanter (CLRS figur 22.4)" intro="Grå: har estimat. Hvit: d = ∞. Sky ring: u. Indigo ring: v. Gul kant: kanten vi sjekker nå. Lilla kant: forgjenger π." steps={BF_STEPS} codeLines={BF_CODE}
       legend={[LEG_STATE[0], LEG_STATE[1], ...LEG_RING, ...LEG_EDGE]}
-      figure={st => <SpFigure st={st} names={BF_NAMES} showHist histLabel="Etter" />}
+      figure={(st, part) => <SpFigure part={part} st={st} names={BF_NAMES} showHist histLabel="Etter" />}
       varNotes={[["i", "nummer på runden"], ["d", "beste estimat"]]} />
   );
 }
@@ -488,9 +502,9 @@ export function dagSteps() {
 export const DAG_STEPS = dagSteps();
 export function SimDag() {
   return (
-    <SpSim title="DAG-Shortest-Paths: topologisk sortering, deretter RELAX langs ut-kanter (CLRS figur 22.5)" steps={DAG_STEPS} codeLines={DAG_CODE}
+    <SpSim title="DAG-Shortest-Paths: topologisk sortering, deretter RELAX langs ut-kanter (CLRS figur 22.5)" intro="Grå: har estimat. Svart: ferdig. Sky ring: u. Indigo ring: v. Gul kant: kanten vi sjekker nå. Lilla kant: forgjenger π." steps={DAG_STEPS} codeLines={DAG_CODE}
       legend={[LEG_STATE[0], LEG_STATE[1], LEG_STATE[2], ...LEG_RING, ...LEG_EDGE]}
-      figure={st => <SpFigure st={st} names={DAG_NAMES} />}
+      figure={(st, part) => <SpFigure part={part} st={st} names={DAG_NAMES} />}
       varNotes={[["u", "noden vi sender estimatet fra"], ["v", "naboen vi sjekker"]]} />
   );
 }
@@ -520,7 +534,7 @@ export const NEG_STEPS = negRun();
 export const NEG_CODE = [];
 export function SimNegSykel() {
   return (
-    <SpSim title="Negativ sykel: korteste vei finnes ikke" steps={NEG_STEPS} codeLines={null}
+    <SpSim title="Negativ sykel: korteste vei finnes ikke" intro="Rød vekt: negativ kant. Gul kant: kanten vi går nå." steps={NEG_STEPS} codeLines={null}
       legend={[...LEG_RING.slice(0, 1), ...LEG_EDGE.slice(0, 1)]}
       figure={st => <SpGraph nodes={st.nodes} edges={st.edges} W={380} H={230} />}
       varNotes={[["vekt", "summen av kantene vi har gått så langt"]]} />
@@ -581,7 +595,7 @@ export const PATH_STEPS = (() => {
 
 export function SimPathRebuild() {
   return (
-    <SpSim title="Korteste vei ut fra π: følg forgjengerne bakover, og skriv ut forfra" steps={PATH_STEPS} codeLines={PATH_CODE}
+    <SpSim title="Korteste vei ut fra π: følg forgjengerne bakover, og skriv ut forfra" intro="Lilla kant: forgjenger π. Vi følger π bakover fra t." steps={PATH_STEPS} codeLines={PATH_CODE}
       legend={[LEG_STATE[2], ...LEG_RING.slice(0, 1), ...LEG_EDGE]}
       figure={st => <SpGraph nodes={st.nodes} edges={st.edges} />}
       varNotes={[["v", "noden vi ser på"], ["π", "forelderen i treet"]]} />
@@ -641,9 +655,9 @@ export function dpMinSteps() {
 export const DP_STEPS = dpMinSteps();
 export function SimDpMin() {
   return (
-    <SpSim title="DP på DAG: v.d er minimum av u.d + w(u, v) over inn-naboene u" steps={DP_STEPS}
+    <SpSim title="DP på DAG: v.d er minimum av u.d + w(u, v) over inn-naboene u" intro="Grå: har estimat. Svart: ferdig. Sky ring: u, en inn-nabo. Indigo ring: v, noden vi regner ut. Gul kant: kanten vi ser på nå." steps={DP_STEPS}
       legend={[LEG_STATE[0], LEG_STATE[1], LEG_STATE[2], ...LEG_RING, ...LEG_EDGE]}
-      figure={st => <SpFigure st={st} names={DAG_NAMES} big />}
+      figure={(st, part) => <SpFigure part={part} st={st} names={DAG_NAMES} big />}
       varNotes={[["u", "inn-nabo vi bruker nå"], ["v", "noden vi regner ut"]]} />
   );
 }
