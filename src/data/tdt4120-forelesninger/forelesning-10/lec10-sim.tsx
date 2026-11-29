@@ -223,10 +223,10 @@ export function spDijkstra(names, edges, src, opts) {
     for (const [v, w] of adj[u]) {
       const bedre = d[u] !== Infinity && d[u] + w < d[v];
       const forSent = inS[v];
-      snap({ line: ["9", "10"], cur: u, curEdge: u + "-" + v, banner: `RELAX(${u}, ${v}, ${w}): er ${dT(u)} + ${w} mindre enn ${dT(v)}?`, cond: `${v}.d > ${u}.d + ${w}? ${bedre ? "Ja" : "Nei"}`, then: bedre ? `${dT(u)} + ${w} = ${d[u] + w}, og ${d[u] + w} < ${dT(v)}.` : `${dT(u)} + ${w} = ${d[u] + w === Infinity ? "∞" : d[u] + w}, og det er ikke mindre enn ${dT(v)}.`, what: forSent ? `${v} er allerede i S, så d[${v}] er ferdig.` : "" });
+      snap({ line: ["9", "10"], cur: u, curEdge: u + "-" + v, banner: `RELAX(${u}, ${v}, ${w}): er ${dT(u)} + ${w} mindre enn ${dT(v)}?`, cond: `${v}.d > ${u}.d + ${w}? ${bedre ? "Ja" : "Nei"}`, then: bedre ? `${dT(u)} + ${w} = ${d[u] + w}, og ${d[u] + w} < ${dT(v)}.` : `${dT(u)} + ${w} = ${d[u] + w === Infinity ? "∞" : d[u] + w}, og det er ikke mindre enn ${dT(v)}.`, what: forSent ? `${v} er allerede i S. Dijkstra regner med at d[${v}] er riktig, men kanten gir en kortere vei.` : "" });
       if (bedre) {
         d[v] = d[u] + w; pi[v] = u;
-        snap({ line: ["11", "12"], cur: u, curEdge: u + "-" + v, banner: `${v}.d = ${d[v]}, DECR-KEY(Q, ${v}, ${d[v]})`, what: forSent ? `${v} er i S og er fjernet fra Q. Oppdateringen virker ikke der, og viser feilen med negative kanter.` : `${v} får ${u} som forelder, og prioriteten i Q blir ${d[v]}.`, why: forSent ? "Dijkstra antar at en node i S aldri endres igjen. Det gjelder bare uten negative kanter." : "Den nye, kortere veien er lagret i v.π." });
+        snap({ line: ["11", "12"], cur: u, curEdge: u + "-" + v, banner: forSent ? `${v}.d = ${d[v]}, men ${v} er ikke i Q` : `${v}.d = ${d[v]}, DECR-KEY(Q, ${v}, ${d[v]})`, what: forSent ? `${v} får ny d, men ${v} er ferdig og ligger ikke i Q. Kantene ut fra ${v} blir ikke sjekket på nytt, så feilen sprer seg ikke videre.` : `${v} får ${u} som forelder, og prioriteten i Q blir ${d[v]}.`, why: forSent ? "Dijkstra antar at en node i S aldri endres igjen. Det gjelder bare uten negative kanter." : "Den nye, kortere veien er lagret i v.π." });
       }
     }
   }
@@ -239,7 +239,7 @@ export function dijkstraTree(steps) { return steps[steps.length - 1].tree; }
 
 export function SimDijkstra() {
   return (
-    <AlgoPlayer fit title="Dijkstra: den neste noden er den med lavest d i Q (CLRS 22.6)" steps={DJ_STEPS} codeLines={DJ_CODE} legend={SP_LEG}
+    <AlgoPlayer fit title="Dijkstra: den neste noden er den med lavest d i Q (CLRS figur 22.6)" steps={DJ_STEPS} codeLines={DJ_CODE} legend={SP_LEG}
       intro={"Dijkstra tar alltid ut noden med lavest estimat fra Q. Den noden er ferdig, og vi slakker ut kantene fra den. Med ikke-negative kanter blir hver node ferdig første gang den tas ut."}
       varNotes={[["d", "beste estimat"], ["π", "forelderen"], ["S", "ferdige noder"], ["Q", "prioritetskøen, minst d først"]]}
       render={st => (
@@ -272,7 +272,7 @@ export function SimDijkFail() {
   );
 }
 
-// ---- Bellman-Ford (lysark 205–210). Grafen er CLRS 22.4. ----
+// ---- Bellman-Ford (lysark 205–210). Grafen er CLRS figur 22.4. ----
 export const BF_NODES = { s: [50, 50], t: [180, 50], y: [50, 180], x: [180, 200], z: [300, 130] };
 export const BF_EDGES = [["t", "x", 5], ["t", "y", 8], ["t", "z", -4], ["x", "t", -2], ["y", "x", -3], ["y", "z", 9], ["z", "x", 7], ["z", "s", 2], ["s", "t", 6], ["s", "y", 7]];
 export const BF_NAMES = ["s", "t", "x", "y", "z"];
@@ -329,8 +329,8 @@ export const BF_STEPS = bellmanFordSteps(BF_NAMES, BF_EDGES, "s");
 
 export function SimBellmanFord() {
   return (
-    <AlgoPlayer fit title="Bellman-Ford: |V| − 1 runder med RELAX på alle kanter (CLRS 22.4)" steps={BF_STEPS} codeLines={BF_CODE} legend={SP_LEG}
-      intro={"Bellman-Ford går gjennom alle kantene |V| − 1 ganger. Hver runde gjør minst én node ferdig. Med en ekstra runde sjekker vi om det finnes en negativ sykel."}
+    <AlgoPlayer fit title="Bellman-Ford: |V| − 1 runder med RELAX på alle kanter (CLRS figur 22.4)" steps={BF_STEPS} codeLines={BF_CODE} legend={SP_LEG}
+      intro={"Bellman-Ford går gjennom alle kantene |V| − 1 ganger. Etter runde i er alle noder med korteste vei på høyst i kanter riktige. Med en ekstra runde sjekker vi om det finnes en negativ sykel."}
       varNotes={[["i", "nummer på runden"], ["d", "beste estimat"]]}
       render={st => (
         <div>
