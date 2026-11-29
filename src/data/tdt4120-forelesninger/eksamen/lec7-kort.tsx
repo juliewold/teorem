@@ -8,10 +8,15 @@ import { SRC_23D, SRC_24A, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort
 // Svaralternativene er laget av meg (ownOptions eller tilsvarende). Kjøretider som ikke står i fasiten, er merket som analyse.
 
 export const SRC_O7 = { oppg: "Øving 7, INGInious (arkiv)", oppgUrl: "https://drive.google.com/file/d/1Kj6HfGppIc8jDov59sqYympJKU-yc9Cq/view", losn: "lf-07 (løsningsforslag til øving 7)" };
+// Eksamenssett 2017 aug., 2018 aug., 2018 des. og 2020 nov. har ingen Drive-lenke i arkivet, så kilden peker til emnesiden.
+const SRC_18A = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.aug.tdt4120.losn.no.pdf" };
+const SRC_20N = { oppg: "2020.nov.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2020.nov.tdt4120.losn.no.pdf" };
+const SRC_17A = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };
+const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.des.tdt4120.losn.no.pdf" };
 
 export const EXAM_CARDS_PART_6 = [
   {
-    id: "o7-4", lecture: 7, theme: 1, practice: true, multi: true, ovNo: "7", oppg: 4, year: 2026, term: "øving 7", support: false,
+    id: "o7-4", lecture: 7, theme: 5, practice: true, multi: true, ovNo: "7", oppg: 4, year: 2026, term: "øving 7", support: false,
     title: "Hvilke problemer kan løses grådig?", source: SRC_O7,
     text: ["Hvilke av problemene under kan løses med en grådig algoritme?"],
     note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
@@ -349,6 +354,218 @@ export const EXAM_CARDS_PART_6 = [
       { t: "Ja, hvis like lange", why: "Lengdene gjør ikke at valget av det siste rommet blir riktig. Det er rekkefølgen som er feil."}
     ],
     answer: "[[green:Nei.]] Med rom 4, 3 og 1 blir det tre rom, mens algoritmen bare finner to."
+  },
+  {
+    id: "o7-3", lecture: 7, theme: 1, practice: true, ovNo: "7", oppg: 3, year: 2026, term: "øving 7", support: false,
+    title: "Hva betyr grådighetsegenskapen?", source: SRC_O7,
+    text: ["Hva vil det si at et problem har grådighetsegenskapen (the greedy-choice property)?"],
+    ownOptions: true,
+    options: [
+      { t: "At vi kan sette sammen en globalt optimal løsning på problemet ved å gjøre lokalt optimale valg.", ok: false },
+      { t: "At det finnes en optimal løsning der første valg er grådig.", ok: true },
+      { t: "At det å velge det største/minste elementet alltid vil være optimalt.", ok: false },
+      { t: "At problemet er et optimeringsproblem.", ok: false },
+      { t: "At problemet er løselig uten å bruke dynamisk programmering.", ok: false }
+    ],
+    steps: [
+      "Grådighetsegenskapen sier at det første grådige valget er trygt: det finnes en optimal løsning som tar det med.",
+      "Det er lett å tro at den også sier at lokalt optimale valg gir en global løsning. Men det er konklusjonen vi får når vi også har optimal delstruktur. Grådighetsegenskapen alene gjelder bare det første valget.",
+      "Svaret er [[green:at det finnes en optimal løsning der første valg er grådig]]."
+    ],
+    thinking: ["Gjelder setningen alle valgene, eller bare det første?"],
+    traps: [
+      { t: "Lokalt optimale valg gir global løsning", why: "Det er riktig bare sammen med optimal delstruktur. Grådighetsegenskapen gjelder bare det første valget." }
+    ],
+    answer: "[[green:At det finnes en optimal løsning der første valg er grådig.]] Grådighetsegenskapen gjelder bare det første valget."
+  },
+  {
+    id: "o7-6", lecture: 7, theme: 3, practice: true, ovNo: "7", oppg: 6, year: 2026, term: "øving 7", support: false,
+    title: "Hvor mange aktiviteter velges?", source: SRC_O7,
+    text: ["Bruk tabellen fra forrige oppgave: aktivitet 1–8 med starttider 2, 2, 5, 10, 8, 1, 4, 5 og sluttider 3, 4, 8, 12, 16, 5, 7, 11. Hvor mange aktiviteter kan man maksimalt velge?"],
+    ownOptions: true,
+    options: [
+      { t: "3", ok: true },
+      { t: "4", ok: false },
+      { t: "2", ok: false },
+      { t: "1", ok: false }
+    ],
+    steps: [
+      "Sorter etter sluttid: a1, a2, a6, a7, a3, a8, a4, a5. Første valg er a1, som slutter kl. 3.",
+      "Den første aktiviteten etter kl. 3 er a7, som starter kl. 4 og slutter kl. 7. Den velges.",
+      "Etter kl. 7 er a4 den første som starter, kl. 10. a4 slutter kl. 12, og ingen aktivitet starter etter det. Svaret er [[green:3 aktiviteter]]: a1, a7 og a4. Algoritmen er optimal, så det er maksimalt."
+    ],
+    thinking: ["Hvilken aktivitet er den første i tabellen som starter etter at den siste valgte er ferdig?"],
+    traps: [
+      { t: "4", why: "Etter a4 (slutt kl. 12) starter ingen aktivitet. Det blir altså tre, ikke fire." }
+    ],
+    answer: "[[green:3.]] Den grådige algoritmen velger a1, a7 og a4, og den er optimal."
+  },
+  {
+    id: "o7-7", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 7, year: 2026, term: "øving 7", support: false,
+    title: "Aktivitetsutvelgelse med verdi", source: SRC_O7,
+    text: ["Et hotell leier ut en konferansehall. Hver aktivitet har en verdi, og målet er å maksimere summen av verdiene, ikke antall aktiviteter. Vil RECURSIVE-ACTIVITY-SELECTOR alltid finne en optimal løsning?"],
+    ownOptions: true,
+    options: [
+      { t: "Ja", ok: false },
+      { t: "Nei", ok: true }
+    ],
+    steps: [
+      "Algoritmen velger etter sluttid, ikke etter verdi. Den tar den aktiviteten som slutter tidligst, uansett hva den er verdt.",
+      "Et motseksempel: to aktiviteter med (start 1, slutt 4, verdi 3) og (start 2, slutt 5, verdi 5). De overlapper, så vi kan bare ta én.",
+      "Algoritmen tar den første, som slutter tidligst, med verdi 3. Den andre gir verdi 5. Svaret er [[green:nei]]."
+    ],
+    thinking: ["Hva må algoritmen se på for å maksimere verdi, og ikke antall?"],
+    traps: [
+      { t: "Ja", why: "Sluttid er riktig når vi teller antall. Når aktivitetene har verdi, kan en tidlig slutt gi lavere total verdi." }
+    ],
+    answer: "[[green:Nei.]] Et motseksempel er to overlappende aktiviteter, der den som slutter tidligst har lavest verdi."
+  },
+  {
+    id: "o7-15", lecture: 7, theme: 4, practice: true, multi: true, ovNo: "7", oppg: 15, year: 2026, term: "øving 7", support: false,
+    title: "Hva er sant om Huffman?", source: SRC_O7,
+    text: ["Hva er sant om Huffman-koding?"],
+    note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
+    options: [
+      { t: "To tegn som har samme frekvens vil alltid få like lang kode.", ok: false },
+      { t: "Et huffmantre vil alltid ha høyde Θ(lg n), der n er antall tegn.", ok: false },
+      { t: "Man er garantert at resultatet er en optimal prefiksfri kode.", ok: true },
+      { t: "Hvis et tegn har strengt større frekvens enn de andre tegnene til sammen, vil dette tegnet få en kode med lengde 1.", ok: true },
+      { t: "Et tegn vil aldri få en lengre kode enn et annet tegn med strengt lavere frekvens.", ok: true }
+    ],
+    steps: [
+      "Huffman gir en optimal prefiksfri kode. Det er hele poenget med algoritmen.",
+      "Et tegn med frekvens større enn summen av de andre, slås sammen sist, og blir et blad rett under roten. Kodelengden er 1.",
+      "Et tegn med høyere frekvens får aldri lengre kode enn et tegn med strengt lavere frekvens.",
+      "Likt frekvens gir ikke garantert lik lengde. Høyden kan også bli stor, opptil n − 1, og ikke Θ(lg n). Svaret er [[green:tre påstander]]."
+    ],
+    thinking: ["Hvilke påstander er egenskaper ved selve algoritmen, og hvilke er antagelser om høyden?"],
+    traps: [
+      { t: "Høyden er Θ(lg n)", why: "Treet kan bli skjevt. Med frekvenser som Fibonacci-tall blir høyden n − 1." }
+    ],
+    answer: "[[green:Riktig: optimal prefiksfri kode, tegn med frekvens større enn resten til sammen får lengde 1, og et tegn får aldri lengre kode enn et tegn med strengt lavere frekvens.]]"
+  },
+  {
+    id: "e17a-5", lecture: 7, theme: 4, year: 2017, term: "9. august 2017", oppg: 5,
+    title: "Huffman-kodeordet for b", source: SRC_17A,
+    text: [
+      "Du skal konstruere en Huffman-kode for tegnene a–d, med frekvenser: a 4, b 1, c 6, d 2. Hva blir kodeordet for b?",
+      "Merk: venstre barn plukkes ut først, og kanten til venstre barn får verdien 0."
+    ],
+    ownOptions: true,
+    options: [
+      { t: "100", ok: true },
+      { t: "011", ok: false },
+      { t: "001", ok: false },
+      { t: "101", ok: false }
+    ],
+    steps: [
+      "Slå sammen de to minste: b (1) og d (2) gir treet med frekvens 3.",
+      "Så slås treet 3 og a (4) sammen til 7. Til slutt slås c (6) og treet 7 sammen til roten, 13.",
+      "Roten: venstre barn er c (0), høyre barn er treet 7 (1). I treet 7: venstre er treet 3 (0), høyre er a (1). I treet 3: venstre er b (0), høyre er d (1). Kodeordet for b er [[green:1, 0, 0]]."
+    ],
+    thinking: ["Hvilke to trær slås sammen først?"],
+    traps: [
+      { t: "011", why: "Da har du byttet om 0 og 1 på kantene. Oppgaven sier at venstre kant gir 0." }
+    ],
+    answer: "[[green:100.]] Veien fra roten: høyre (1), venstre (0), venstre (0)."
+  },
+  {
+    id: "e18d-2", lecture: 7, theme: 4, year: 2018, term: "10. desember 2018", oppg: 2,
+    title: "Minste og største kodelengde i Huffman", source: SRC_18D,
+    text: ["I en Huffman-kode for et alfabet med n ≥ 1 tegn, hva er den minste og største lengden et kodeord for ett tegn kan ha?"],
+    note: "Merknad: n = 1 er et særtilfelle. Da får ett tegn en tom kode, og oppgaven er upresis. Svaret under gir full uttelling i fasiten.",
+    ownOptions: true,
+    options: [
+      { t: "1 og n − 1", ok: true },
+      { t: "0 og n − 1", ok: false },
+      { t: "1 og n", ok: false },
+      { t: "1 og lg n", ok: false }
+    ],
+    steps: [
+      "Hvert tegn er et blad, og kodeordet er stien fra roten ned til bladet.",
+      "Hvert kodeord har minst ett bit når det er mer enn ett tegn. Minste lengde er altså 1.",
+      "Største lengde er når treet blir en kjede. Da er det n − 1 kanter fra roten til det dypeste bladet. Svaret er [[green:1 og n − 1]]."
+    ],
+    thinking: ["Hvor dypt kan treet bli, når det har n blad?"],
+    traps: [
+      { t: "1 og lg n", why: "Det gjelder ikke i verste tilfelle. Et skjevt tre kan ha høyde n − 1." }
+    ],
+    answer: "[[green:1 og n − 1.]] For n > 1 har alle kodeord minst ett bit, og det lengste er n − 1 bit."
+  },
+  {
+    id: "e24d-8", lecture: 7, theme: 4, year: 2024, term: "9. desember 2024", oppg: 8,
+    title: "Hvilke trær er Huffman-trær?", source: SRC_24D,
+    text: [
+      "Du har frekvensene a = 8, b = 4, c = 2 og d = 4. Hvilke av trærne 1–5 i figur 1 er korrekte Huffman-trær for disse tegnene, med disse frekvensene?",
+      "Figur 1 står på side 3 i eksamenssettet. Trærne er: (1) d på dybde 1, c på dybde 2, a og b på dybde 3. (2) fire tegn alle på dybde 2. (3) a på dybde 1, b på dybde 2, c og d på dybde 3. (4) a på dybde 1, d på dybde 2, b og c på dybde 3. (5) d på dybde 1, a på dybde 2, b og c på dybde 3."
+    ],
+    note: "Svar som en liste av tall, for eksempel 1, 2, 3, 4, 5. Det er minst ett korrekt tre.",
+    ownOptions: true,
+    options: [
+      { t: "1, 2", ok: false },
+      { t: "3, 4", ok: true },
+      { t: "3", ok: false },
+      { t: "1, 3, 5", ok: false }
+    ],
+    steps: [
+      "Huffman slår alltid sammen de to laveste frekvensene først. Her er det c (2) og en av b eller d (4), og den siste slås sammen med a.",
+      "Tre 1 har a dypt (dybde 3), og a har høyest frekvens, så den skal stå grunt. Tre 2 er fast lengde, og det er ikke Huffman. Tre 5 har d grunt og a dypere, og det er også feil.",
+      "Trær 3 og 4 har a på dybde 1, og de to sjeldneste nederst. Svaret er [[green:3, 4]]."
+    ],
+    thinking: ["Hvilket tegn skal stå grunnest i et Huffman-tre, og hvilke to skal stå lengst ned?"],
+    traps: [
+      { t: "Tre 5", why: "Her står d (frekvens 4) grunnere enn a (frekvens 8). Det bryter med at høyest frekvens skal stå grunnest." }
+    ],
+    answer: "[[green:3, 4.]] Begge har a på dybde 1, og de to sjeldneste lengst nede."
+  },
+  {
+    id: "e18a-4", lecture: 7, theme: 1, year: 2018, term: "15. august 2018", oppg: 4,
+    title: "Grådighetsegenskapen er ikke nok", source: SRC_18A,
+    text: ["Om vi viser at grådighetsegenskapen (the greedy-choice property) holder, har vi likevel ikke vist at grådighet er korrekt. Forklar."],
+    ownOptions: true,
+    options: [
+      { t: "Feil: grådighetsegenskapen alene viser at grådighet er korrekt.", ok: false },
+      { t: "Riktig: vi må også vise optimal delstruktur, og bruke induksjon for å kunne velge grådig videre.", ok: true },
+      { t: "Feil: optimal delstruktur er ikke nødvendig for en grådig algoritme.", ok: false },
+      { t: "Riktig: grådighetsegenskapen gjelder for alle valg, ikke bare det første.", ok: false }
+    ],
+    steps: [
+      "Grådighetsegenskapen viser at vi kan gjøre ett grådig valg uten å miste muligheten til en optimal løsning.",
+      "Men den sier ikke at vi kan fortsette å velge grådig. For det trenger vi optimal delstruktur.",
+      "Vi må vise at etter det grådige valget sitter vi igjen med et problem av samme form, og bruke induksjon på dette. Svaret er [[green:optimal delstruktur, med induksjon]]."
+    ],
+    thinking: ["Gjelder grådighetsegenskapen bare det første valget, eller alle?"],
+    traps: [
+      { t: "Feil: grådighetsegenskapen alene viser korrekthet", why: "Den viser bare at det første valget er trygt. Korrekthet krever også at resten løses grådig." }
+    ],
+    answer: "[[green:Vi må også vise optimal delstruktur og bruke induksjon.]] Grådighetsegenskapen alene viser bare det første valget."
+  },
+  {
+    id: "e20n-1", lecture: 7, theme: 4, year: 2020, term: "november 2020", oppg: 1,
+    title: "Forklar Huffman med egne ord", source: SRC_20N,
+    text: ["Forklar Huffmans algoritme med egne ord. Det holder med en beskrivelse av hvilket problem den løser og hvilke trinn den utfører. Du trenger ikke forklare hvorfor den gir korrekt svar eller diskutere kjøretid."],
+    note: "Fritekst-oppgave. Kortet viser de elementene fasiten godtar, og stegene for en full forklaring.",
+    ownOptions: true,
+    multi: true,
+    options: [
+      { t: "Symboler vektes med frekvens, og det lages én node per symbol.", ok: true },
+      { t: "De to billigste nodene slås sammen gjentatte ganger, med vektsummen i roten.", ok: true },
+      { t: "Kantene til venstre og høyre barn merkes med 0 og 1.", ok: true },
+      { t: "Algoritmen bruker dynamisk programmering med en tabell over delproblemer.", ok: false },
+      { t: "Alle koder får samme lengde.", ok: false }
+    ],
+    steps: [
+      "Problemet: å kode tekst som binærstrenger med variabel lengde, slik at den forventede lengden er minst mulig.",
+      "Trinn 1: lag én node per symbol, vektet med frekvensen til symbolet.",
+      "Trinn 2: slå gjentatte ganger sammen de to billigste nodene. Den nye noden har vektsummen, og settes tilbake blant nodene.",
+      "Trinn 3: når det bare er én node igjen, er den roten. Merk kantene til venstre og høyre barn med 0 og 1. Kodeordet for et symbol er bitene fra roten ned til bladet.",
+      "Det er grådig, fordi vi alltid velger de to billigste nodene og aldri ser tilbake. Godt besvart også forklarer dekoding, eller at treet gir minimal forventet tegnlengde."
+    ],
+    thinking: ["Hvilke to noder velges i hvert trinn, og hvorfor?"],
+    traps: [
+      { t: "Dynamisk programmering", why: "Huffman er grådig. Den tar ett valg om gangen og lager ikke en tabell over delproblemer." }
+    ],
+    answer: "[[green:Symboler vektes med frekvens. De to billigste slås sammen gjentatte ganger, og kantene merkes 0 og 1.]]"
   },
 ];
 
