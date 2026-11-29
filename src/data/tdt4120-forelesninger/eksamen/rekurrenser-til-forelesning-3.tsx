@@ -28,7 +28,7 @@ export const REKURRENS_KORT_FOR_F3 = [
   {
     id: "e24a-14", lecture: 3, theme: 2, year: 2024, term: "5. august 2024", oppg: 14,
     title: "Rekurrens med eksponent", source: SRC_24A,
-    text: ["Løs følgende rekurrens:", "T(n) = T(n − 1) · 2^(2^n)  (n ≥ 1),   T(0) = 2", "Oppgi svaret eksakt, dvs. uten asymptotisk notasjon.", "Merk: i tekstfilen står faktoren som 2²ⁿ. Her leses den som 2^(2^n), som er det løsningsforslaget bruker."],
+    text: ["Løs følgende rekurrens:", "T(n) = T(n − 1) · 2^(2^n)  (n ≥ 1),   T(0) = 2", "Oppgi svaret eksakt, dvs. uten asymptotisk notasjon."],
     ownOptions: true,
     options: [{ t: "2^(2^(n+1) − 1)", ok: true }, { t: "2^($n^2$ + n + 1)", ok: false }, { t: "2^(2^n + 1)", ok: false }, { t: "2^(2n + 1) − 1", ok: false }],
     vis: { type: "table", head: ["n", "T(n) = 2^(eksponent)", "eksponent"], rows: [["0", "2", "1"], ["1", "2 · 2² = 2³", "3"], ["2", "2³ · 2⁴ = 2⁷", "7"], ["3", "2⁷ · 2⁸ = 2¹⁵", "15"]], hl: 2 },
@@ -41,7 +41,7 @@ export const REKURRENS_KORT_FOR_F3 = [
     ],
     thinking: ["Skriv ut de første verdiene og se hva eksponenten blir.", "Summen av toerpotenser er 2^(n+1) − 1. Det er samme mønster som i oppgave 13."],
     traps: [
-      { t: "2^($n^2$ + n + 1)", why: "Du har lest faktoren som 2^(2n) i stedet for 2^(2^n). Sjekk med n = 2: da gir feil formel T(2) = 2⁷, men T(3) blir feil." },
+      { t: "2^($n^2$ + n + 1)", why: "Du har lest faktoren som 2^(2n) i stedet for 2^(2^n). Formelen stemmer for n = 0, 1 og 2, men ikke for n = 3: den gir 2¹³, mens T(3) = 2¹⁵." },
       { t: "2^(2^n + 1)", why: "Dette gir T(0) = 2², ikke 2. Sjekk alltid grunntilfellet." },
       { t: "2^(2n + 1) − 1", why: "Dette er en annen summe. Her er eksponentene 2ⁱ, ikke i." }
     ],

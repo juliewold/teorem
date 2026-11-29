@@ -1,6 +1,14 @@
 // Migrert fra TDT4120-artifacten (01-lec3-eksamenskort.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
-import { SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_22D, SRC_23A, SRC_23D, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { MK } from "../forelesning-03/lec3-splitt-og-hersk-farger";
+
+// 2017 desember: oppgavetekst og løsning er lest fra PDF-ene. Lenken til oppgaven mangler, fordi den ikke er i Drive-listen.
+const SRC_19A = { oppg: "2019.aug.tdt4120.oppg.no.pdf", losn: "2019.aug.tdt4120.losn.no.pdf" };
+const SRC_21D = { oppg: "2021.des.tdt4120.oppg.no.pdf", losn: "2021.des.tdt4120.losn.no.pdf" };
+const SRC_17D = { oppg: "2017.des.tdt4120.oppg.no.pdf", losn: "2017.des.tdt4120.losn.no.pdf" };
+// 2021 august: oppgavetekst og løsning er lest fra PDF-ene.
+const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", losn: "2021.aug.tdt4120.losn.no.pdf" };
 
 // Eksamenskort for forelesning 3 (splitt og hersk). Oppgavetekst er hentet fra eksamensfilene og øving 3 på Google Disk.
 // multi: true betyr at flere svar kan være riktige (avkrysningsbokser).
@@ -8,7 +16,7 @@ import { SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 export const SRC_O3 = { oppg: "Øving 3, INGInious (arkiv)", oppgUrl: "https://drive.google.com/file/d/1E14SjWeQj8vDYzQggZ-XG2sneqe2SGJN/view", losn: "lf-03 (løsningsforslag til øving 3)" };
 
 // Farger i matematikken i løsningene: samme skjema som masterteoremet i forelesning 3
-export const XC_HEX = { a: "#0d9488", b: "#ea580c", f: "#db2777", c: "#7c3aed", d: "#ca8a04", k: "#92400e", e: "#64748b", g: "#0e7490", t1: "#2563eb", t2: "#b45309", t3: "#16a34a" };
+export const XC_HEX = { ...MK, t3: MK.tot };  // samme farger som figurene (lec3-splitt-og-hersk-farger)
 export const xc = (k, s) => "\\textcolor[rgb]{" + [1, 3, 5].map(i => (parseInt(XC_HEX[k].slice(i, i + 2), 16) / 255).toFixed(3)).join(",") + "}{" + s + "}";
 
 export const EXAM_CARDS_PART_2 = [
@@ -16,7 +24,7 @@ export const EXAM_CARDS_PART_2 = [
     id: "e26a-13", lecture: 3, theme: 6, year: 2026, term: "3. august 2026", oppg: 13,
     title: "Masterteoremet: T(n) = 3T(n/2) + n", source: SRC_26A,
     text: ["Løs rekurrensen T(n) = 3T(n/2) + n. Oppgi svaret i Θ-notasjon.", "Hint i oppgaven: log₂ 3 = 1.5496 …"],
-    note: "Hintet i eksamensoppgaven er feil: log₂ 3 ≈ 1.585. Kortet bruker riktig verdi. Svaralternativene er laget for denne siden, ikke hentet fra eksamen.",
+    note: "Rettelse: hintet i eksamensoppgaven er feil, og riktig verdi er log₂ 3 ≈ 1.585. Kortet bruker riktig verdi. Svaralternativene er laget for denne siden, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [{ t: "$\\Theta(n \\lg n)$", ok: false }, { t: "$\\Theta(n^{\\log_2 3})$", ok: true }, { t: "$\\Theta(n^2)$", ok: false }, { t: "$\\Theta(n^3)$", ok: false }],
     vis: { type: "table", head: ["Størrelse", "Verdi", "Forklaring"], rows: [["a", "3", "antall delinstanser"], ["b", "2", "størrelsen deles på 2"], ["log_b a", "log₂ 3 ≈ 1.585", "kritisk eksponent"], ["f(n)", "n", "n = O(n^{1.585−ε}) for ε ≈ 0.58"]], hl: 3 },
@@ -88,26 +96,6 @@ export const EXAM_CARDS_PART_2 = [
     answer: "[[green:$\\Theta(n^2)$]]. Randomisering hjelper ikke, siden alle elementene er like og partisjonen alltid blir helt ubalansert."
   },
   {
-    id: "e25d-iter14", lecture: 3, theme: 2, year: 2025, term: "15. desember 2025", oppg: 14,
-    title: "Eksakt løsning: T(n) = T(n − 1) + 2n − 1", source: SRC_25D,
-    text: ["Løs følgende rekurrens eksakt:", "T(n) = T(n − 1) + 2n − 1,  T(0) = 0", "Oppgi svaret uten asymptotisk notasjon. Forklar kort."],
-    ownOptions: true,
-    options: [{ t: "n", ok: false }, { t: "$n^2$", ok: true }, { t: "2$n^2$", ok: false }, { t: "$n^2$ + n", ok: false }],
-    steps: [
-      "Generell formel: $T(n) = T(n-1) + 2n - 1$, med $T(0) = 0$.",
-      "Verdier: $T(1) = T(0) + 2\\cdot 1 - 1 = 0 + 1 = 1$, $T(2) = T(1) + 2\\cdot 2 - 1 = 1 + 3 = 4$, $T(3) = T(2) + 5 = 9$.",
-      "Mønster: $0, 1, 4, 9$ er kvadrattall, så vi gjetter $T(n) = n^2$.",
-      "Utrulling: $T(n) = (2n-1) + T(n-1) = (2n-1) + (2(n-1)-1) + T(n-2) = \\ldots = (2n-1) + (2n-3) + \\ldots + 3 + 1 + T(0)$.",
-      "Summen av de $n$ første oddetallene: $1 + 3 + \\ldots + (2n-1) = n^2$, og $T(0) = 0$. Sjekk for $n = 3$: $5 + 3 + 1 = 9 = 3^2$.",
-      "Svar: $T(n) = n^2$.",
-    ],
-    thinking: ["Hver ekspansjon legger til et oddetall. Summen av de n første oddetallene er n²."],
-    traps: [
-      { t: "2$n^2$", why: "Det er lett å tro at 2n gir 2n². Men det er summen av (2k − 1), ikke av 2k." }
-    ],
-    answer: "[[green:T(n) = $n^2$]]. Dette er en eksakt løsning, fordi summen av de n første oddetallene er $n^2$."
-  },
-  {
     id: "e25d-15", lecture: 3, theme: 6, year: 2025, term: "15. desember 2025", oppg: 15,
     title: "Ligningssett: T(n) = 2S(n/2) + (n lg n)²", source: SRC_25D,
     text: ["Hva blir T(n), om du løser følgende rekursive ligningssett?", "T(n) = 2S(n/2) + (n lg n)²", "S(n) = 8T(n/2) + n²", "Oppgi svaret i Θ-notasjon. Forklar kort.", "Bruk vanlige antagelser for algoritmiske rekurrenser."],
@@ -156,6 +144,98 @@ export const EXAM_CARDS_PART_2 = [
       { t: "$\\Theta(√n \\lg n)$", why: "Man glemmer å legge til 1 i k + 1. Tilfelle 2 gir alltid et ekstra lg-ledd." }
     ],
     answer: "$" + xc("t3", "\\Theta(\\sqrt{n\\lg^3 n})") + "$, det vil si $\\Theta(n^{" + xc("c", "1/2") + "}\\lg^{" + xc("k", "1/2") + "+1} n)$. Tilfelle 2 med $" + xc("k", "k") + " = " + xc("k", "1/2") + "$."
+  },
+  {
+    id: "e23d-3b", lecture: 3, theme: 6, year: 2023, term: "12. desember 2023", oppg: 3,
+    title: "Masterteoremet: T(n) = 2T(n/4) + √n lg²n", source: SRC_23D,
+    text: ["Løs følgende rekurrens. Oppgi svaret i Θ-notasjon.", "T(n) = 2T(n/4) + √n lg²n"],
+    ownOptions: true,
+    options: [{ t: "$\\Theta(\\sqrt{n}\\lg^2 n)$", ok: false }, { t: "$\\Theta(\\sqrt{n}\\lg^3 n)$", ok: true }, { t: "$\\Theta(n\\lg^3 n)$", ok: false }, { t: "$\\Theta(\\sqrt{n}\\lg n)$", ok: false }],
+    steps: [
+      "Steg 1: Finn a, b, f(n), d og k. Standardformen først, deretter rekurrensen fra oppgaven.",
+      {m: "$T(n) = " + xc("a","a") + "\\,T\\!\\left(\\frac{n}{" + xc("b","b") + "}\\right) + " + xc("f","f(n)") + "$"},
+      {m: "$T(n) = " + xc("a","2") + "\\,T\\!\\left(\\frac{n}{" + xc("b","4") + "}\\right) + " + xc("f","\\sqrt{n}\\,\\lg^2 n") + "$"},
+      {m: "$" + xc("f","f(n)") + " = n^{" + xc("d","1/2") + "}\\,\\lg^{" + xc("k","2") + "} n$, så $" + xc("d","d") + " = " + xc("d","1/2") + "$ og $" + xc("k","k") + " = " + xc("k","2") + "$."},
+      "Steg 2: Regn ut c = log_b a. Regel: $b^c = a$, og $4 = 2^2$.",
+      {m: "$" + xc("c","c") + " = \\log_{" + xc("b","4") + "} " + xc("a","2") + "$, fordi $4^{" + xc("c","c") + "} = 2$"},
+      {m: "$2^{2" + xc("c","c") + "} = 2^1 \\quad\\Rightarrow\\quad " + xc("c","c") + " = \\frac{1}{2}$"},
+      "Steg 3: Sammenlign d og c. Her er d = c, så tilfelle 2. Betingelsen er f(n) = Θ(n^c lg^k n) med k ≥ 0.",
+      {m: "$" + xc("d","\\tfrac{1}{2}") + " = " + xc("c","\\tfrac{1}{2}") + "$, og $" + xc("k","2") + " \\ge 0$. Tilfelle 2."},
+      "Steg 4: Svar: T(n) = Θ(n^c lg^(k+1) n). Her er k + 1 = 3.",
+      {m: "$T(n) = \\Theta(n^{" + xc("c","1/2") + "}\\lg^{" + xc("k","2") + "+1} n) = \\Theta(\\sqrt{n}\\,\\lg^3 n)$"}
+    ],
+    thinking: ["Samme mønster som 2024 desember, men med lg². Da er k = 2, og svaret får lg³."],
+    traps: [
+      { t: "$\\Theta(\\sqrt{n}\\lg^2 n)$", why: "Du har glemt å legge til 1 i k + 1. Tilfelle 2 gir alltid ett ekstra lg." },
+      { t: "$\\Theta(n\\lg^3 n)$", why: "Du har regnet c som 1. Men c = log₄ 2 = 1/2, så f(n) og n^c passer ikke til n." }
+    ],
+    answer: "$" + xc("t3", "\\Theta(\\sqrt{n}\\lg^3 n)") + "$. Tilfelle 2 med $" + xc("c", "c = \\tfrac{1}{2}") + "$ og $" + xc("k", "k = 2") + "$."
+  },
+  {
+    id: "e22d-7", lecture: 3, theme: 6, year: 2022, term: "19. desember 2022", oppg: 7,
+    title: "Masterteoremet: T(n) = 4T(n/2) + n² lg n", source: SRC_22D,
+    text: ["Løs rekurrensen T(n) = 4T(n/2) + n² lg n. Uttrykk svaret med Θ-notasjon."],
+    ownOptions: true,
+    options: [{ t: "$\\Theta(n^2\\lg n)$", ok: false }, { t: "$\\Theta(n^2\\lg^2 n)$", ok: true }, { t: "$\\Theta(n^2\\lg^3 n)$", ok: false }, { t: "$\\Theta(n^3)$", ok: false }],
+    steps: [
+      "Steg 1: Finn a, b, f(n), d og k.",
+      {m: "$T(n) = " + xc("a","4") + "\\,T\\!\\left(\\frac{n}{" + xc("b","2") + "}\\right) + " + xc("f","n^2\\lg n") + "$, så $" + xc("a","a") + " = 4$, $" + xc("b","b") + " = 2$, og $" + xc("d","d") + " = 2$, $" + xc("k","k") + " = 1$."},
+      "Steg 2: Regn ut c = log_b a. Regel: $b^c = a$, og $2^2 = 4$.",
+      {m: "$" + xc("c","c") + " = \\log_{2} 4 = 2$, fordi $2^{" + xc("c","c") + "} = 4$"},
+      "Steg 3: Sammenlign d og c. Her er d = c = 2, så tilfelle 2 med k = 1 ≥ 0.",
+      "Steg 4: Svar: T(n) = Θ(n^c lg^(k+1) n) = Θ(n² lg² n).",
+      {m: "$T(n) = \\Theta(n^{" + xc("c","2") + "}\\lg^{" + xc("k","1") + "+1} n) = \\Theta(n^2\\lg^2 n)$"}
+    ],
+    thinking: ["Her er d = c. Da er tilfelle 2, og lg-faktoren øker med én."],
+    traps: [
+      { t: "$\\Theta(n^2\\lg n)$", why: "Du har glemt å legge til 1 i k + 1." },
+      { t: "$\\Theta(n^3)$", why: "Du har brukt a = 4 som eksponent i stedet for c = log₂ 4 = 2." }
+    ],
+    answer: "$" + xc("t3", "\\Theta(n^2\\lg^2 n)") + "$. Tilfelle 2 med $" + xc("c", "c = 2") + "$ og $" + xc("k", "k = 1") + "$."
+  },
+  {
+    id: "e17d-c", lecture: 3, theme: 6, year: 2017, term: "4. desember 2017", oppg: 2,
+    title: "Masterteoremet: T(n) = T(n/3) + lg n", source: SRC_17D,
+    text: ["Løs rekurrensen T(n) = T(n/3) + lg n. Skriv svaret med Θ-notasjon."],
+    ownOptions: true,
+    options: [{ t: "$\\Theta(\\lg n)$", ok: false }, { t: "$\\Theta(\\lg^2 n)$", ok: true }, { t: "$\\Theta(n)$", ok: false }, { t: "$\\Theta(1)$", ok: false }],
+    steps: [
+      "Steg 1: Finn a, b, f(n), d og k. Her er a = 1 og b = 3.",
+      {m: "$f(n) = \\lg n = n^{" + xc("d","0") + "}\\,\\lg^{" + xc("k","1") + "} n$, så $" + xc("d","d") + " = 0$ og $" + xc("k","k") + " = 1$."},
+      "Steg 2: Regn ut c = log_b a. Regel: $b^c = a$, og $3^0 = 1$.",
+      {m: "$" + xc("c","c") + " = \\log_{3} 1 = 0$"},
+      "Steg 3: Sammenlign d og c. Her er d = c = 0, så tilfelle 2 med k = 1 ≥ 0.",
+      "Steg 4: Svar: T(n) = Θ(n^c lg^(k+1) n) = Θ(n^0 lg² n).",
+      {m: "$T(n) = \\Theta(n^{" + xc("c","0") + "}\\lg^{" + xc("k","1") + "+1} n) = \\Theta(\\lg^2 n)$"}
+    ],
+    thinking: ["Når c = 0, er n^c = 1. Da er det bare lg-faktoren som gir svaret."],
+    traps: [
+      { t: "$\\Theta(\\lg n)$", why: "Du har glemt å legge til 1 i k + 1. Tilfelle 2 gir alltid ett ekstra lg." },
+      { t: "$\\Theta(n)$", why: "Du har tatt n^c som n. Men c = 0 gir n^0 = 1." }
+    ],
+    answer: "$" + xc("t3", "\\Theta(\\lg^2 n)") + "$. Tilfelle 2 med $" + xc("c", "c = 0") + "$ og $" + xc("k", "k = 1") + "$."
+  },
+  {
+    id: "e21a-6", lecture: 3, theme: 2, year: 2021, term: "10. august 2021", oppg: 6,
+    title: "Iterasjonsmetoden: T(n) = T(n−1) + n − ½", source: SRC_21A,
+    text: ["Løs rekurrensen eksakt med iterasjonsmetoden. Oppgi svaret uten asymptotisk notasjon.", "T(n) = T(n − 1) + n − ½,  (n ≥ 1),   T(0) = 0"],
+    ownOptions: true,
+    options: [{ t: "$\\frac{n^2}{2}$", ok: true }, { t: "$n^2$", ok: false }, { t: "$\\frac{n^2}{2} + n$", ok: false }, { t: "$\\frac{n(n-1)}{2}$", ok: false }],
+    steps: [
+      "Steg 1: Ekspander ett og ett ledd. Hver gang flytter vi n én plass ned.",
+      {m: "$T(n) = T(n-1) + n - \\tfrac{1}{2}$"},
+      {m: "$= T(n-2) + n + (n-1) - \\tfrac{2}{2}$"},
+      {m: "$= T(n-3) + n + (n-1) + (n-2) - \\tfrac{3}{2}$"},
+      "Steg 2: Etter i ekspansjoner er mønsteret: $T(n) = T(n-i) + (n + (n-1) + \\ldots + (n-i+1)) - \\tfrac{i}{2}$.",
+      "Steg 3: Sett $i = n$. Da er $T(n-n) = T(0) = 0$, og summen blir $1 + 2 + \\ldots + n = \\frac{n(n+1)}{2}$.",
+      {m: "$T(n) = \\frac{n(n+1)}{2} - \\frac{n}{2} = \\frac{n^2 + n - n}{2} = \\frac{n^2}{2}$"}
+    ],
+    thinking: ["Skriv ut de tre første ekspansjonene, og se hvilket ledd som kommer til. Summen er en Gauss-sum, og −½-leddene summerer til −i/2."],
+    traps: [
+      { t: "$n^2$", why: "Du har glemt halvparten i Gauss-summen. $1 + 2 + \\ldots + n = \\frac{n(n+1)}{2}$, ikke $n(n+1)$." },
+      { t: "$\\frac{n^2}{2} + n$", why: "Du har ikke trukket fra $-\\frac{n}{2}$ fra −½-leddene. Med $i = n$ blir de til $-\\frac{n}{2}$." }
+    ],
+    answer: "$T(n) = [[green:$\\frac{n^2}{2}$]]$. Summen $1 + \\ldots + n$ gir $\\frac{n(n+1)}{2}$, og −½-leddene gir $-\\frac{n}{2}$."
   },
   {
     id: "e24d-16", lecture: 3, theme: 5, year: 2024, term: "9. desember 2024", oppg: 16,
@@ -298,6 +378,68 @@ export const EXAM_CARDS_PART_2 = [
       { t: "Tilfelle 2", why: "Tilfelle 2 krever at f(n) og den kritiske funksjonen vokser likt, med en lg-faktor. Her vokser n³ mye raskere enn n^2.5." }
     ],
     answer: "Tilfelle 3, fordi $" + xc("f", "f(n)") + " = \\Theta(n^3)$ vokser raskere enn $n^{" + xc("c", "c") + "}$, der $" + xc("c", "c") + " = \\log_{" + xc("b", "4") + "} " + xc("a", "32") + " = " + xc("c", "5/2") + "$."
-  }
+  },
+  {
+    id: "e23a-12", lecture: 3, theme: 2, year: 2023, term: "august 2023", oppg: 12,
+    title: "Rekursjonstre der masterteoremet ikke gjelder", source: SRC_23A,
+    text: ["Løs følgende rekurrens:", "T(n) = 2T(n/2) + n / lg n", "Oppgi svaret med asymptotisk notasjon."],
+    note: "Merknad: oppgaven var ment for masterteoremet, men faller utenfor den varianten som brukes i pensum. Oppgaven ble tatt ut av sensur der det var til fordel for kandidaten. Løsningen under bruker rekursjonstreet.",
+    ownOptions: true,
+    options: [{ t: "$\\Theta(n)$", ok: false }, { t: "$\\Theta(n\\lg n)$", ok: false }, { t: "$\\Theta(n\\lg\\lg n)$", ok: true }, { t: "$\\Theta(n^2)$", ok: false }],
+    steps: [
+      "Steg 1: Sjekk masterteoremet. Her er $a = 2$, $b = 2$ og $c = \\log_2 2 = 1$. Vi sammenligner $f(n) = \\frac{n}{\\lg n}$ med $n^{c} = n$. Faktoren $\\frac{1}{\\lg n}$ gjør $f(n)$ mindre, men ikke med en potens av $n$. Derfor bruker vi rekursjonstreet.",
+      "Steg 2: Tegn treet for $n = 16$. Nivå 0: 1 kall, størrelse 16, kostnad $\\frac{16}{\\lg 16} = 4$.",
+      "Nivå 1: 2 kall, størrelse 8, kostnad $\\frac{8}{\\lg 8} = \\frac{8}{3}$ hver. Sum $\\frac{16}{3}$.",
+      "Nivå 2: 4 kall, størrelse 4, kostnad $\\frac{4}{\\lg 4} = 2$ hver. Sum 8.",
+      "Nivå 3: 8 kall, størrelse 2, kostnad $\\frac{2}{\\lg 2} = 2$ hver. Sum 16. Størrelse 2 er grunntilfellet, så vi stopper her.",
+      "Steg 3: Generell formel. Nivå $i$ har $2^i$ kall, størrelse $\\frac{n}{2^i}$ og kostnad $2^i \\cdot \\frac{n/2^i}{\\lg(n/2^i)} = \\frac{n}{\\lg n - i}$.",
+      "Steg 4: Summer over nivåene: $T(n) = n\\left(\\frac{1}{\\lg n} + \\frac{1}{\\lg n - 1} + \\ldots + \\frac{1}{2} + 1\\right)$. Summen er et harmonisk tall, $H_{\\lg n}$, og $H_k = \\Theta(\\lg k)$. Derfor er $T(n) = \\Theta(n\\lg\\lg n)$.",
+      "Kontroll med $n = 16$: $4 + \\frac{16}{3} + 8 + 16 \\approx 33{,}3$, og $16 \\cdot H_4 = 16 \\cdot \\frac{25}{12} \\approx 33{,}3$."
+    ],
+    thinking: ["Hva er kostnaden per nivå, og hvor mange nivåer er det?"],
+    traps: [
+      { t: "$\\Theta(n)$", why: "Det er tilfelle 2 med $k = -1$. Tilfelle 2 krever $k \\ge 0$, og her er $f(n) = \\frac{n}{\\lg n}$ mindre enn $n\\lg^{0} n$." }
+    ],
+    answer: "[[green:$\\Theta(n\\lg\\lg n)$]]. Kostnaden per nivå er $\\frac{n}{\\lg n - i}$, og summen av $\\frac{1}{j}$ opp til $\\lg n$ gir $\\lg\\lg n$."
+  },
+  {
+    id: "e21d-7", lecture: 3, theme: 2, year: 2021, term: "desember 2021", oppg: 7,
+    title: "Iterasjon med teleskopsum: T(n) = T(n−1) + lg(n/(n−1))", source: SRC_21D,
+    text: ["Løs følgende rekurrens eksakt, med iterasjonsmetoden:", "T(1) = 0", "T(n) = T(n−1) + lg n/(n−1)   (n > 1)", "Oppgi svaret uten bruk av asymptotisk notasjon. Vis fremgangsmåten, og verifiser løsningen med induksjon."],
+    note: "Rettelse/tolkning: oppgaven skriver lg n/(n−1). Fasiten tolker det som lg(n/(n−1)) = lg n − lg(n−1). Bare den tolkningen gir en teleskopsum, så den brukes her. Teksten over er den originale.",
+    ownOptions: true,
+    options: [{ t: "$T(n) = \\lg n$", ok: true }, { t: "$T(n) = n\\lg n$", ok: false }, { t: "$T(n) = n - 1$", ok: false }, { t: "$T(n) = \\lg^2 n$", ok: false }],
+    steps: [
+      "Steg 1: Skriv om leddet. $\\lg\\frac{n}{n-1} = \\lg n - \\lg(n-1)$, så $T(n) = T(n-1) + \\lg n - \\lg(n-1)$.",
+      "Steg 2: Ekspander ett steg til. $T(n-1) = T(n-2) + \\lg(n-1) - \\lg(n-2)$, og da forsvinner $\\lg(n-1)$: $T(n) = T(n-2) + \\lg n - \\lg(n-2)$.",
+      "Steg 3: Etter $i$ ekspansjoner: $T(n) = T(n-i) + \\lg n - \\lg(n-i)$.",
+      "Steg 4: Stopp når $n - i = 1$, altså $i = n - 1$. Da er $T(1) = 0$ og $\\lg 1 = 0$, så $T(n) = \\lg n$.",
+      "Steg 5: Induksjon. Grunntilfelle: $T(1) = 0 = \\lg 1$. Induksjonssteg: anta $T(n-1) = \\lg(n-1)$. Da er $T(n) = \\lg(n-1) + \\lg\\frac{n}{n-1} = \\lg n$."
+    ],
+    thinking: ["Skriv $\\lg\\frac{n}{n-1}$ som en forskjell. Hva forsvinner når du ekspanderer?"],
+    traps: [
+      { t: "$n\\lg n$", why: "Den summerer leddene uten å se at de forkorter seg mot hverandre. Teleskopsummen gir bare første og siste ledd." }
+    ],
+    answer: "[[green:$T(n) = \\lg n$]]. Teleskopsummen gir $\\lg n - \\lg 1 = \\lg n$."
+  },
+  {
+    id: "e19a-5", lecture: 3, theme: 3, year: 2019, term: "august 2019", oppg: 5,
+    title: "Kort beskrivelse av binærsøk (Bisect)", source: SRC_19A,
+    text: ["Gi en svært kort beskrivelse av hvordan binærsøk (Bisect) fungerer. Hva er kjøretiden?", "Du trenger ikke bruke kode eller pseudokode. En kort tekstlig forklaring er nok."],
+    note: "Velg kjøretiden. Forklaringen skal være kort og tekstlig.",
+    ownOptions: true,
+    options: [{ t: "$\\Theta(1)$", ok: false }, { t: "$\\Theta(\\lg n)$", ok: true }, { t: "$\\Theta(n)$", ok: false }, { t: "$\\Theta(n\\lg n)$", ok: false }],
+    steps: [
+      "Steg 1: Sjekk om $v$ er lik midterste element $A[q]$, der $q = \\lfloor\\frac{p+r}{2}\\rfloor$. Er den det, er vi ferdige.",
+      "Steg 2: Er $v$ mindre, søk i venstre halvdel. Er $v$ større, søk i høyre halvdel. Tabellen er sortert, så den andre halvdelen kan kastes.",
+      "Steg 3: Hver sammenligning halverer området. Etter $k$ runder er det igjen $\\frac{n}{2^k}$ tall.",
+      "Steg 4: Området har ett tall etter $k = \\lg n$ runder. Verste tilfelle er $\\Theta(\\lg n)$. Beste tilfelle er $\\Theta(1)$, når $v$ står midt i tabellen."
+    ],
+    thinking: ["Hvor mange ganger kan du halvere n før du har igjen ett tall?"],
+    traps: [
+      { t: "$\\Theta(n)$", why: "Det er lineært søk, der vi sjekker ett tall om gangen. Binærsøk sjekker ett tall per runde, og kaster halvparten av tabellen." }
+    ],
+    answer: "[[green:$\\Theta(\\lg n)$]] i verste tilfelle. Hver sammenligning halverer området."
+  },
 ];
 

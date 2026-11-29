@@ -1,7 +1,8 @@
 // @ts-nocheck: migrert og ikke typet ennå, som resten av eksamenskortene.
 // Øvingsoppgaver 3 (Splitt og hersk), med løsning fra løsningsforslaget lf-03. Vises i egen øvingsside i forelesning 3.
-// Oppgavene er omformulert fra INGInious-sandkassen, og løsningene er kontrollert mot lf-03 (oppgave 2–8, 12–19).
-// Oppgave 9 og 11 (kode) og oppgave 10 og 20 er utelatt: se docs/tdt4120-kvalitetssikring.md.
+// Oppgavene er omformulert fra INGInious-sandkassen. Alle kortene er kontrollert mot lf-03 (2026-11-29):
+// oppgave 2–8, 10, 12–19, 21 og 22. Oppgave 4, 12, 21 og 22 ligger i lec3-eksamenskort.tsx.
+// Utelatt: oppgave 9 og 11 (Python-kode), 20 (variabelskifte, ikke pensum), 23 og 24 (ingen offisiell fasit).
 import { SRC_O3, xc } from "./lec3-eksamenskort";
 
 export const OVING_KORT_FOR_F3 = [
@@ -278,5 +279,28 @@ export const OVING_KORT_FOR_F3 = [
       "$\\log_\\pi n = \\frac{\\lg n}{\\lg \\pi}$, og $\\lg \\pi$ er en konstant, så høyden er $\\Theta(\\lg n)$."
     ],
     answer: "[[green:Θ(lg n)]] er riktig. Høyden bestemmes av den grenen som krymper saktest."
+  },
+  {
+    id: "o3-20", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 20, year: 2026, term: "øving 3", support: false,
+    title: "Høyden på rekursjonstreet: T(n) = 4T(√n) + n³", source: SRC_O3,
+    text: ["La $T(n) = 4\\,T(\\lfloor\\sqrt{n}\\rfloor) + n^3$ være en algoritmisk rekurrens, der $T(2) = 1$. Hva er høyden på rekursjonstreet?"],
+    note: "Velg ett svar. Oppgaven kan løses uten variabelskifte, som ikke er pensum.",
+    options: [
+      { t: "$\\Theta(\\sqrt{n})$", ok: false },
+      { t: "$\\Theta(\\lg\\lg n)$", ok: true },
+      { t: "$\\Theta(n)$", ok: false },
+      { t: "$\\Theta(\\lg n)$", ok: false }
+    ],
+    steps: [
+      "Steg 1: Høyden er antall nivåer fra roten til grunntilfellet $T(2)$. Alle kall på samme nivå har samme størrelse, så det er nok å følge én gren.",
+      "Steg 2: Argumentet i hvert nivå er kvadratroten av argumentet over. Etter $k$ nivåer er argumentet $n^{1/2^k}$.",
+      "Steg 3: Grunntilfellet er nådd når argumentet er 2 eller mindre: $n^{1/2^k} \\le 2$. Ta lg på begge sider: $\\frac{\\lg n}{2^k} \\le 1$, altså $2^k \\ge \\lg n$, altså $k \\ge \\lg\\lg n$.",
+      "Steg 4: Høyden er $\\lg\\lg n$, altså $\\Theta(\\lg\\lg n)$."
+    ],
+    thinking: ["Hvor mange ganger må du ta kvadratroten før du kommer ned til 2?"],
+    traps: [
+      { t: "$\\Theta(\\sqrt{n})$", why: "Det er størrelsen på det første kallet, ikke høyden. Høyden er antall nivåer, og den synker mye saktere enn n." }
+    ],
+    answer: "[[green:$\\Theta(\\lg\\lg n)$]]. Kvadratroten halverer eksponenten i hvert nivå, så det tar $\\lg\\lg n$ nivåer før argumentet er 2."
   }
 ];
