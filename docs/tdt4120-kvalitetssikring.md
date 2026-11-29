@@ -2077,20 +2077,18 @@ Julies bestilling etter runde 3 er fulgt, med de begrensningene som står under 
 
 **Teknisk:** eslint på forelesning 10 og algoritmebanken er uten feil. `tsc -b` er uten feil. `npm test` gir 100/100. `vite build` bygger. Importsykluser er 0 (node-skript over 67 filer).
 
-## Status: forelesning 10, RELAX-simulering bygget om etter Insertion-Sort (2026-11-29, sendt til godkjenning)
+## Status: forelesning 10, RELAX-simulering (2026-11-29, sendt til godkjenning)
 
-Julie bestilte at RELAX skal gjøres først, etter Insertion-Sort (forelesning 1), før prinsippene overføres til resten av simuleringene i forelesning 10. Bare RELAX er endret i denne runden. De andre simuleringene er ikke endret.
+RELAX er bygget om på nytt etter Julies tilbakemelding. Insertion-Sort brukes for pedagogiske prinsipper, ikke for arrayillustrasjonen. Bare RELAX er endret. De andre simuleringene er ikke endret.
 
-- Ny fil \`forelesning-10/lec10-relax-sim.tsx\`. Den erstatter RELAX i \`lec10-sim.tsx\`, og den brukes av temaet og algoritmebanken.
-- Layout som Insertion-Sort: figur til venstre (graf øverst, deretter én rad per endring), knapper, pseudokode med fast høyde, variabelpanel og gul boks til høyre.
-- Gul boks: formelen står først, deretter innsatte verdier og svar, og til slutt én kort forklaring. Nodekopiene er små sirkler i samme farge som i grafen.
-- Variabelpanel: én linje per variabel (\`u = s\`, \`v = a\`, \`w = 5\`, \`u.d\`, \`v.d\`, \`v.π\`). Navn og verdi har samme farge, og tankestrek vises når verdien ikke er satt.
-- Farger: u sky, v indigo, d amber, π lilla, kantvekt mørk. Det samme gjelder i pseudokoden, grafen, tabellen, panelet og gul boks.
-- Eksempel: s → a (5), a → b (2), s → b (10). Kjøringen viser to oppdateringer (a og b), én kant som ikke oppdaterer, og oppsummering. Tolv steg.
+- Grafen er hovedillustrasjonen. Elementbokser, rader og historikk er fjernet.
+- Ett eksempel: a er 5, b er 10 og kanten a → b har vekt 2. Simuleringen følger de tre linjene i RELAX-pseudokoden: sammenligning (10 > 5 + 2, 10 > 7, Ja), oppdatering av avstand (b.d = 5 + 2 = 7), og oppdatering av forgjenger (b.π = a).
+- Ett eksempel uten oppdatering: s → b med vekt 10 (7 > 0 + 10, 7 > 10, Nei).
+- Grafen: u er merket sky og v indigo, d-verdiene er oransje, π er lilla, kanten som undersøkes er gul, og gammel og ny vei er tydelig (gammel π-kant grå, ny lilla).
+- Variabelpanelet: én linje per variabel, med en kort forklaring (noden vi kommer fra, noden vi undersøker, kantvekten, avstanden til u, gjeldende avstand til v, forgjengeren til v).
+- Kontrollert: alle seks steg er sjekket på desktop med skjermbilde. Nettbrett (768 px) og mobil (375 px) har ingen horisontal overflow.
 
-Kontrollert: alle tolv steg er sjekket på desktop med skjermbilde. Tablet (768 px) og mobil (375 px) har ingen horisontal overflow.
-
-Lint, tsc, \`npm test\` (100/100), \`vite build\` og importsykluser (0) er grønne.
+Lint, tsc, `npm test` (100/100), `vite build` og importsykluser (0) er grønne.
 
 ## Status: forelesning 11 (korteste vei fra alle til alle)
 
