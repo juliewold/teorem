@@ -362,8 +362,8 @@ export const BF_CODE = [
   { n: "4", ln: 4, t: "    RELAX(u, v, w)" },
   { n: "5", ln: 5, t: "for each edge (u, v) ∈ G.E" },
   { n: "6", ln: 6, t: "  if v.d > u.d + w(u, v)" },
-  { n: "7", ln: 7, t: "    return false" },
-  { n: "8", ln: 8, t: "return true" }
+  { n: "7", ln: 7, t: "    return FALSE" },
+  { n: "8", ln: 8, t: "return TRUE" }
 ];
 
 export function bellmanSteps() {
@@ -431,10 +431,11 @@ export function SimBellmanFord() {
 }
 
 // ---------- DAG-Shortest-Paths ----------
-export const DAG_POS = { s: { x: 40, y: 130 }, a: { x: 130, y: 50 }, b: { x: 130, y: 210 }, c: { x: 230, y: 130 }, e: { x: 320, y: 130 } };
-export const DAG_EDGES = [["s", "a", 2], ["s", "b", 6], ["a", "c", 1], ["a", "b", 3], ["b", "c", 2], ["b", "e", 4], ["c", "e", 1]];
-export const DAG_ORDER = ["s", "a", "b", "c", "e"];
-export const DAG_NAMES = ["s", "a", "b", "c", "e"];
+export const DAG_POS = { r: { x: 30, y: 130 }, s: { x: 115, y: 55 }, t: { x: 115, y: 205 }, x: { x: 215, y: 55 }, y: { x: 245, y: 205 }, z: { x: 330, y: 130 } };
+// Grafen og vektene er fra CLRS figur 22.5 (4. utgave, s. 618). Kantene peker framover i den topologiske rekkefølgen.
+export const DAG_EDGES = [["r", "s", 5], ["r", "t", 3], ["s", "x", 6], ["s", "t", 2], ["t", "x", 7], ["t", "y", 4], ["t", "z", 2], ["x", "y", -1], ["x", "z", 1], ["y", "z", -2]];
+export const DAG_ORDER = ["r", "s", "t", "x", "y", "z"];
+export const DAG_NAMES = ["r", "s", "t", "x", "y", "z"];
 export const DAG_CODE = [
   { hdr: true, t: "DAG-SHORTEST-PATHS(G, w, s)" },
   { n: "1", ln: 1, t: "topologically sort G" },
