@@ -18,8 +18,8 @@ export const BOX_GREEN_BG = "#dcfce7";
 // Variabler: farget tekst uten boks. Fargene følger rollen og er de samme i hele simuleringen.
 export const VAR3 = {
   p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(--v-i)", j: "var(--v-j)",
-  k: "var(--v-k)", key: "var(--v-key)", v: "var(--v-B)", x: "var(--v-B)", n: "var(--v-n)",
-  A: "var(--v-A)", L: "var(--v-L)", R: "var(--v-R)", m: "var(--v-m)", nx: "var(--v-B)",
+  k: "var(--v-k)", key: "var(--v-key)", v: "var(--v-B)", x: "var(--v-n)", n: "var(--v-n)",
+  A: "var(--v-A)", L: "var(--v-L)", R: "var(--v-R)", m: "var(--v-m)", nx: "var(--v-n)",
   cur: "var(--v-p)", ptr: "var(--v-q)", mov: "var(--v-R)"
 };
 

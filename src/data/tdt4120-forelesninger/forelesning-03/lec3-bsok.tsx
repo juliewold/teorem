@@ -1,0 +1,273 @@
+// @ts-nocheck
+// Binærsøk (forelesning 3), etter Insertion-Sort-standarden.
+// Én horisontal rad med tallboksene. Søkeområdet [p..r] er tydelig, og elementene utenfor dimmes.
+// Farger: p brun, q turkis, r grønn, v indigo, A[q] turkis (samme i figur, pseudokode, variabelpanel og gul boks).
+import * as React from "react";
+import { BS_A, BS_V, BS_CODE } from "../shared/felles-simuleringer-clrs";
+import { MacKode } from "../forelesning-01/lec1-mac-kode";
+import { useSteps } from "../shared/felles-algoritmefigurer";
+import { VAR3 } from "./lec3-layout";
+
+// Farger for variablene. I kodevinduet brukes lysere varianter, siden vinduet alltid er mørkt.
+export const BS_VARC = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", v: "var(--v-B)", A: "var(--v-A)" };
+// Lys fyllfarge for hver variabel, brukt i tallbokser, piller og variabelpanelet.
+export const BS_SOFT = { p: "rgba(146, 64, 14, 0.16)", q: "rgba(14, 116, 144, 0.16)", r: "rgba(22, 163, 74, 0.16)", v: "rgba(79, 70, 229, 0.16)", A: "rgba(15, 148, 136, 0.16)" };
+const BS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-B": "#a5b4fc", "--v-A": "#5ee0d2" };
+
+// Steg for steg. Hvert steg har p, r, q, found, og tekst som bruker de samme fargene som figuren.
+export function bsStepsB(A, v) {
+  const n = A.length, out = [];
+  let p = 1, r = n, q = null, cmp = 0, found = null;
+  const varsNow = () => {
+    const l = [["p", p, VAR3.p], ["r", r, VAR3.r]];
+    if (q !== null) { l.push(["q", q, VAR3.q]); l.push(["A[q]", A[q - 1], VAR3.A]); }
+    l.push(["v", v, VAR3.v]);
+    return l;
+  };
+  const push = o => out.push(Object.assign({
+    p, r, q, found, line: null, nxt: [], eq: "", txt: "", cond: "", vars: varsNow(),
+    counters: [["Sammenligninger", cmp]]
+  }, o));
+
+  push({ eq: `Vi leter etter [[v:v]] = [[vv:${v}]] i den sorterte tabellen.`, txt: `Hele tabellen er søkeområdet til å begynne med: plass [[ip:1]] til [[ir:${n}]].` });
+
+  for (;;) {
+    q = null;
+    if (p > r) {
+      push({ line: "8", eq: "return nil", txt: "Søkeområdet er tomt. Vi har sjekket alle plasser, så v står ikke i A.", cond: "" });
+      return out;
+    }
+    push({
+      line: "1", eq: `[[p:p]] ≤ [[r:r]]?   [[ip:${p}]] ≤ [[ir:${r}]]`,
+      txt: `Søkeområdet er plass [[ip:${p}]] til [[ir:${r}]]. Så lenge p ≤ r er det minst ett tall igjen.`,
+      cond: "Ja", nxt: [{ n: "2", c: "ja", tag: "sant → finn midten" }]
+    });
+    q = Math.floor((p + r) / 2);
+    push({
+      line: "2", eq: `[[q:q]] = ⌊([[p:p]] + [[r:r]]) / 2⌋ = ⌊([[ip:${p}]] + [[ir:${r}]]) / 2⌋ = [[iq:${q}]]`,
+      txt: `Midten er plass [[iq:${q}]]. Tallet der er [[vq:${A[q - 1]}]].`
+    });
+    cmp++;
+    const Aq = A[q - 1];
+    const eq = v === Aq;
+    push({
+      line: "3", eq: `[[v:v]] == A[[[q:q]]]?   [[vv:${v}]] == [[vq:${Aq}]]?`,
+      txt: eq ? `[[vq:${Aq}]] er [[vv:${v}]]. Vi har funnet v.` : `[[vq:${Aq}]] er ikke [[vv:${v}]]. Vi må lete videre.`,
+      cond: eq ? "Ja" : "Nei",
+      nxt: eq ? [{ n: "4", c: "ja", tag: "sant → return q" }] : [{ n: "5", c: "nei", tag: "usant → sjekk mindre eller større" }]
+    });
+    if (eq) {
+      found = q;
+      push({ line: "4", eq: `return [[q:q]] = ${q}`, txt: `v står på plass [[iq:${q}]].`, cond: "" });
+      return out;
+    }
+    const lt = v < Aq;
+    push({
+      line: "5", eq: `[[v:v]] < A[[[q:q]]]?   [[vv:${v}]] < [[vq:${Aq}]]?`,
+      txt: lt
+        ? `[[vv:${v}]] er mindre enn [[vq:${Aq}]]. Hvis v finnes, må den ligge til venstre for plass [[iq:${q}]].`
+        : `[[vv:${v}]] er større enn [[vq:${Aq}]]. Hvis v finnes, må den ligge til høyre for plass [[iq:${q}]].`,
+      cond: lt ? "Ja" : "Nei",
+      nxt: lt ? [{ n: "6", c: "ja", tag: "sant → søk til venstre" }] : [{ n: "7", c: "nei", tag: "usant → søk til høyre" }]
+    });
+    if (lt) {
+      const qOld = q, rOld = r;
+      r = q - 1; q = null;
+      push({
+        line: "6", eq: `BISECT(A, [[p:p]], [[q:${qOld}]] − 1, v): [[r:r]] = ${qOld} − 1 = ${r}`,
+        txt: `Plass [[iq:${qOld}]] til [[ir:${rOld}]] er ikke lenger i søkeområdet. Det er ${rOld - qOld + 1} plasser som fjernes.`
+      });
+    } else {
+      const qOld = q, pOld = p;
+      p = q + 1; q = null;
+      push({
+        line: "7", eq: `BISECT(A, [[q:${qOld}]] + 1, [[r:r]], v): [[p:p]] = ${qOld} + 1 = ${p}`,
+        txt: `Plass [[ip:${pOld}]] til [[iq:${qOld}]] er ikke lenger i søkeområdet. Det er ${qOld - pOld + 1} plasser som fjernes.`
+      });
+    }
+  }
+}
+
+export const BS_STEPS = bsStepsB(BS_A, BS_V);
+
+// Plassene i figuren
+const CELL = 84;   // størrelse på tallboksen
+const GAP = 14;    // luft mellom boksene
+const FIG_W = BS_A.length * CELL + (BS_A.length - 1) * GAP;   // 680
+
+// Tekst i forklaringen: [[p:…]] er farget variabeltekst, [[ip:…]] er indeks i variabelens farge, [[vv:…]] er verdi.
+function rb(s) {
+  if (typeof s !== "string") return s;
+  const parts = s.split(/(\[\[[a-z]+:[^\]]*\]\])/g);
+  return parts.map((t, k) => {
+    const m = t.match(/^\[\[([a-z]+):([^\]]*)\]\]$/);
+    if (!m) return <React.Fragment key={k}>{t}</React.Fragment>;
+    const kind = m[1], val = m[2];
+    if (kind === "p" || kind === "q" || kind === "r" || kind === "v") return <span key={k} style={{ color: BS_VARC[kind], fontWeight: 800 }}>{val}</span>;
+    if (kind === "ip" || kind === "iq" || kind === "ir") {
+      const col = BS_VARC[kind.slice(1)];
+      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 24, padding: "0 8px", margin: "0 2px", borderRadius: 999, border: "2px solid " + col, background: BS_SOFT[kind.slice(1)], color: col, fontWeight: 800, fontSize: 14, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+    }
+    // Verdier: firkanter
+    const st = kind === "vv" ? { border: "var(--v-B)", bg: BS_SOFT.v, fg: "var(--v-B)" }
+      : kind === "vq" ? { border: "var(--v-q)", bg: BS_SOFT.q, fg: "var(--v-q)" }
+      : kind === "vg" ? { border: "var(--green)", bg: "var(--green-soft)", fg: "var(--green)" }
+      : { border: "var(--fg)", bg: "var(--surface)", fg: "var(--fg)" };
+    return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 28, padding: "0 6px", margin: "0 2px", borderRadius: 6, border: "2px solid " + st.border, background: st.bg, color: st.fg, fontWeight: 900, fontSize: 15, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+  });
+}
+
+// Figuren: én rad. Søkeområdet er tydelig, og elementene utenfor dimmes. Pilen peker fra v til midten.
+export function BsFigure({ st, cur, A }) {
+  const n = A.length;
+  const ref = React.useRef(null);
+  const [S, setS] = React.useState(1);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setS(Math.min(1.2, Math.max(0.4, el.clientWidth / FIG_W))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const H = 240;
+  const CT = 84;   // y-posisjon til tallboksene
+  const x = k => k * (CELL + GAP);
+  const inRange = idx => st.p !== undefined && idx >= st.p && idx <= st.r && st.p <= st.r;
+  const showV = true;
+  const qIdx = st.q !== null && st.q !== undefined ? st.q : null;
+  const found = st.found !== null && st.found !== undefined ? st.found : null;
+  const pieces = [];
+  // Pil fra v til midten, når vi sammenligner
+  if (qIdx !== null && st.line === "3" || (qIdx !== null && st.line === "5")) {
+    const x1 = 62, y1 = 52, x2 = x(qIdx - 1) + CELL / 2, y2 = CT - 6;
+    pieces.push(<path key="arr" d={`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.min(y1, y2) - 10} ${x2} ${y2}`} fill="none" stroke="var(--v-B)" strokeWidth="3" markerEnd="url(#bs-arr)" />);
+  }
+  return (
+    <div ref={ref} style={{ width: "100%", height: H * S, overflow: "hidden" }} aria-label="Binærsøk: én rad med tall">
+      <div style={{ position: "relative", width: FIG_W, height: H, transform: `scale(${S})`, transformOrigin: "top left" }}>
+        <svg width={FIG_W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
+          <defs>
+            <marker id="bs-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--v-B)" />
+            </marker>
+          </defs>
+          {pieces}
+        </svg>
+        {/* Søkeverdien v som en farget tallboks */}
+        {showV && (
+          <div style={{ position: "absolute", left: 0, top: 0, display: "flex", alignItems: "center", gap: 10 }}>
+            <span style={{ fontWeight: 900, fontSize: 22, color: "var(--v-B)" }}>v</span>
+            <span style={{ width: 62, height: 50, boxSizing: "border-box", border: "3px solid var(--v-B)", borderRadius: 10, background: BS_SOFT.v, color: "var(--v-B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 24 }}>{BS_V}</span>
+            <span style={{ fontSize: 14, color: "var(--muted)" }}>søkeverdi</span>
+          </div>
+        )}
+        {/* Søkeområdet: en tynn bøyle over de aktive elementene */}
+        {st.p <= st.r && (
+          <div style={{ position: "absolute", left: x(st.p - 1) - 4, top: CT + CELL + 72, width: x(st.r - 1) + CELL - x(st.p - 1) + 8, height: 14, boxSizing: "border-box", borderLeft: "3px solid var(--muted)", borderRight: "3px solid var(--muted)", borderBottom: "3px solid var(--muted)", borderRadius: "0 0 10px 10px" }} />
+        )}
+        {A.map((val, k) => {
+          const idx = k + 1;
+          const inR = inRange(idx);
+          const isQ = qIdx === idx && found === null;
+          const isF = found === idx;
+          const base = { position: "absolute", left: x(k), top: CT, width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 30, transition: "all .35s ease" };
+          let style;
+          if (isF) style = { ...base, border: "4px solid var(--green)", background: "var(--green-soft)", color: "var(--green)" };
+          else if (isQ) style = { ...base, border: "4px solid var(--v-q)", background: "rgba(14,116,144,0.16)", color: "var(--v-q)" };
+          else if (inR) style = { ...base, border: "3px solid var(--fg)", background: "var(--surface)", color: "var(--fg)" };
+          else style = { ...base, border: "2px solid var(--line)", background: "transparent", color: "var(--muted)", opacity: 0.35 };
+          return <div key={"b" + k} style={style}>{val}</div>;
+        })}
+        {/* Indeksmarkører: avrundede piller under tallboksene */}
+        {A.map((_, k) => (
+          <div key={"ix" + k} style={{ position: "absolute", left: x(k) + CELL / 2 - 16, top: CT + CELL + 10, width: 32, height: 24, boxSizing: "border-box", borderRadius: 999, border: "2px solid var(--muted)", color: "var(--muted)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 800 }}>{k + 1}</div>
+        ))}
+        {/* p, q og r under indeksene, i sine egne farger */}
+        {A.map((_, k) => {
+          const idx = k + 1;
+          const tags = [];
+          if (st.p === idx && st.p <= st.r) tags.push(["p", VAR3.p]);
+          if (qIdx === idx) tags.push(["q", VAR3.q]);
+          if (st.r === idx && st.p <= st.r) tags.push(["r", VAR3.r]);
+          if (!tags.length) return null;
+          return (
+            <div key={"tg" + k} style={{ position: "absolute", left: Math.max(0, Math.min(FIG_W - 124, x(k) + CELL / 2 - 62)), width: 124, top: CT + CELL + 38, display: "flex", justifyContent: "center", gap: 4 }}>
+              {tags.map(([nm, col], j) => (
+                <span key={j} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 26, height: 26, padding: "0 6px", borderRadius: 7, border: "2px solid " + col, color: col, fontWeight: 900, fontSize: 16, background: "var(--surface)", boxSizing: "border-box" }}>{nm}</span>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// Den gule forklaringsboksen, med fargede tall (rb). Den har alltid lys bakgrunn, så tekst og farger er mørke i begge moduser.
+const YELLOW_VARS = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--v-B": "#4338ca", "--v-q": "#0e7490", "--v-p": "#92400e", "--v-r": "#15803d", "--v-A": "#0f766e", "--green": "#15803d", "--green-soft": "#dcfce7" };
+function ExplB({ st }) {
+  return (
+    <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 120, boxSizing: "border-box", color: "#1c1917", ...YELLOW_VARS }} aria-live="polite">
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.45 }}>{rb(st.eq)}</div>}
+      {st.txt && <div style={{ fontSize: 16, marginTop: 4, lineHeight: 1.5 }}>{rb(st.txt)}</div>}
+      {st.cond && <div style={{ fontSize: 15, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
+    </div>
+  );
+}
+
+// Variabelpanelet: samme farger som i figuren.
+function VarsB({ vars }) {
+  return (
+    <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 14px", alignItems: "center" }}>
+      {vars.map(([name, val, col], k) => {
+        const isIdx = name === "p" || name === "q" || name === "r";
+        const shown = val === null || val === undefined ? "–" : String(val);
+        return (
+          <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <span style={{ fontWeight: 900, fontSize: 16, color: col }}>{name}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 32 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col, background: BS_SOFT[name === "A[q]" ? "A" : name], fontWeight: 800, fontSize: 16 }}>{shown}</span>
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+export function SimBinary() {
+  const S = useSteps(BS_STEPS.length);
+  const cur = Math.min(S.i, BS_STEPS.length - 1);
+  const st = BS_STEPS[cur];
+  const active = st.line != null && st.line !== "" ? [String(st.line)] : [];
+  const btn = { minHeight: 32, padding: "4px 10px", fontSize: 14 };
+  return (
+    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 12, margin: "12px 0" }}>
+      <div style={{ display: "flex", justifyContent: "center", padding: "6px 0 4px" }}>
+        <div style={{ width: "100%", maxWidth: FIG_W + 40 }}>
+          <BsFigure st={st} cur={cur} A={BS_A} />
+        </div>
+      </div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
+        <div style={{ flex: "1 1 360px", minWidth: 0 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
+            <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
+            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={S.next} disabled={cur >= BS_STEPS.length - 1} style={btn}>Neste steg ▶</button>
+            <button onClick={S.end} style={btn}>⏭ Siste</button>
+            <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{BS_STEPS.length}</span>
+          </div>
+          <div style={{ marginTop: 8 }}>
+            <MacKode lines={BS_CODE} active={active} next={st.nxt} title="BISECT(A, p, r, v)" maxH={300} varColors={BS_VARC} winVars={BS_WIN} codeFont="clamp(11px, 3.1vw, 15px)" />
+          </div>
+        </div>
+        <div style={{ flex: "1 1 340px", minWidth: 290 }}>
+          <VarsB vars={st.vars} />
+          <ExplB st={st} />
+          <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
+            {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

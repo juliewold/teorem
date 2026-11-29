@@ -8,6 +8,9 @@
 import * as React from "react";
 import { BS_A, BS_V, BS_CODE, MS_CODE, MS_A } from "../shared/felles-simuleringer-clrs";
 import { SimFrame, VAR3, BOX_ORANGE, BOX_ORANGE_BG, BOX_GREEN, BOX_GREEN_BG, c, rich3 } from "./lec3-layout";
+import { MacFrame } from "./lec3-mac";
+import { SimBinary } from "./lec3-bsok";
+import { SimMergeNew } from "./lec3-msort";
 
 const ant = n => (n === 1 ? "element" : "elementer");
 
@@ -81,8 +84,8 @@ export function bsSteps(A, v) {
   }
 }
 
-const BS_CW = 56;   // avstand mellom plassene i figuren (px)
-const BS_RH = 74;   // høyde per runde (px). Hver runde får en rad, og radene blir stående.
+const BS_CW = 66;   // avstand mellom plassene i figuren (px)
+const BS_RH = 86;   // høyde per runde (px). Hver runde får en rad, og radene blir stående.
 const BS_TOP = 18;  // plass til indeksene over figuren
 
 // En runde starter der linje 1 testes. Raden for runden viser søkeområdet slik det er i starten av runden.
@@ -113,7 +116,7 @@ function BisectFig({ st, cur, A, rounds }) {
   const W = n * BS_CW;
   const started = rounds.filter(R => R.start <= cur).length;
   const H = BS_TOP + rounds.length * BS_RH;
-  const boxX = k => k * BS_CW + 8;
+  const boxX = k => k * BS_CW + 6;
   // Figuren skaleres ned på smale skjermer, så den ikke går utenfor kolonnen. På desktop er skaleringen 1.
   const wrap = React.useRef(null);
   const [S, setS] = React.useState(1);
@@ -122,7 +125,7 @@ function BisectFig({ st, cur, A, rounds }) {
     if (!el) return;
     const measure = () => {
       const avail = el.clientWidth;
-      const s = avail > 0 && avail < W ? avail / W : 1;
+      const s = avail > 0 ? Math.min(1.25, avail / W) : 1;
       setS(prev => (Math.abs(prev - s) > 0.001 ? s : prev));
     };
     measure();
@@ -133,16 +136,16 @@ function BisectFig({ st, cur, A, rounds }) {
   return (
     <div ref={wrap} style={{ width: "100%" }}>
     <div style={{ position: "relative", width: W, height: H, margin: "6px 0", zoom: S }} aria-label="Søkeintervallet i tabellen A, én rad per runde">
-      {A.map((_, k) => <div key={"ix" + k} style={{ position: "absolute", left: boxX(k), width: 40, top: 0, textAlign: "center", fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{k + 1}</div>)}
+      {A.map((_, k) => <div key={"ix" + k} style={{ position: "absolute", left: boxX(k), width: 52, top: 0, textAlign: "center", fontSize: 16, fontWeight: 800, color: "var(--muted)", borderRadius: 999, border: "2px solid var(--muted)", lineHeight: "20px", height: 20, boxSizing: "border-box" }}>{k + 1}</div>)}
       {rounds.map((R, m) => {
         const vis = m < started;
         const top = BS_TOP + m * BS_RH;
         const qShown = R.qIdx >= 0 && R.qIdx <= cur;
         const fnd = R.foundIdx >= 0 && R.foundIdx <= cur;
-        const segL = (R.p - 1) * BS_CW + 2, segR = (R.r - 1) * BS_CW + 54;
+        const segL = (R.p - 1) * BS_CW + 2, segR = (R.r - 1) * BS_CW + 58;
         return (
           <React.Fragment key={"rd" + m}>
-            <div style={{ position: "absolute", left: segL, width: segR - segL, top: top - 6, height: 52, boxSizing: "border-box", border: "1px solid var(--muted)", borderRadius: 10, opacity: vis ? 1 : 0 }} />
+            <div style={{ position: "absolute", left: segL, width: segR - segL, top: top - 6, height: 64, boxSizing: "border-box", border: "1px solid var(--muted)", borderRadius: 10, opacity: vis ? 1 : 0 }} />
             {A.map((val, k) => {
               const idx = k + 1;
               const inR = idx >= R.p && idx <= R.r;
@@ -151,7 +154,7 @@ function BisectFig({ st, cur, A, rounds }) {
               const col = isF ? BOX_GREEN : isC ? BOX_ORANGE : "var(--fg)";
               const bg = isF ? BOX_GREEN_BG : isC ? BOX_ORANGE_BG : "var(--surface)";
               return (
-                <div key={"bx" + k} data-box="1" style={{ position: "absolute", left: boxX(k), top, width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + col, borderRadius: 8, background: bg, color: col, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, opacity: !vis ? 0 : inR ? 1 : 0.3 }}>{val}</div>
+                <div key={"bx" + k} data-box="1" style={{ position: "absolute", left: boxX(k), top, width: 52, height: 52, boxSizing: "border-box", border: "2px solid " + col, borderRadius: 8, background: bg, color: col, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 20, opacity: !vis ? 0 : inR ? 1 : 0.3 }}>{val}</div>
               );
             })}
             {A.map((_, k) => {
@@ -162,7 +165,7 @@ function BisectFig({ st, cur, A, rounds }) {
               if (idx === R.r) names.push(["r", VAR3.r]);
               if (!vis || !names.length) return null;
               return (
-                <div key={"tg" + k} style={{ position: "absolute", left: boxX(k), width: 40, top: top + 46, textAlign: "center", fontSize: 14, fontWeight: 900, lineHeight: 1 }}>
+                <div key={"tg" + k} style={{ position: "absolute", left: boxX(k), width: 52, top: top + 58, textAlign: "center", fontSize: 17, fontWeight: 900, lineHeight: 1 }}>
                   {names.map(([nm, col], j) => <span key={j} style={{ color: col, marginLeft: j ? 3 : 0 }}>{nm}</span>)}
                 </div>
               );
@@ -176,18 +179,7 @@ function BisectFig({ st, cur, A, rounds }) {
 }
 
 export function SimBisect() {
-  const steps = React.useMemo(() => bsSteps(BS_A, BS_V), []);
-  const rounds = React.useMemo(() => bsRounds(steps), [steps]);
-  return (
-    <SimFrame
-      steps={steps}
-      codeLines={BS_CODE}
-      explUnder
-      explH={112}
-      varHelp={BS_VARHELP}
-      renderFigure={(st, cur) => <BisectFig st={st} cur={cur} A={BS_A} rounds={rounds} />}
-    />
-  );
+  return <SimBinary />;
 }
 
 // ---------- Merge-Sort ----------
@@ -196,10 +188,11 @@ export function SimBisect() {
 // Fletting går diagonalt ned igjen, til det sorterte arrayet nederst. L og R vises i et eget arbeidsområde under treet.
 // Farger: inaktive elementer er svarte. Aktivt L[i] er blått, aktivt R[j] er oransje. i og j er stiplede rammer,
 // k er lilla stiplet ramme rundt målplassen, og kopien har kildefargen under kopieringen.
-const MS_DW = 420;          // tegnebredde (px). Figuren skaleres ned hvis kolonnen er smalere.
+const MS_DW = 440;          // tegnebredde (px). Figuren skaleres ned hvis kolonnen er smalere.
 const MS_SP = 44;           // avstand mellom midtpunktene i samme array (px)
-const MS_ROW = 84;          // høyde per nivå (px)
-const MS_WS = 432;          // toppen av arbeidsområdet (px)
+const MS_ROW = 72;
+const MS_D = Math.round(Math.log2(MS_A.length));          // høyde per nivå (px)
+const MS_WS = (2 * MS_D + 1) * MS_ROW + 8;   // toppen av arbeidsområdet (under alle nivåene)
 const msRowTop = r => r * MS_ROW;
 const msSegCx = (d, b) => MS_DW * (b + 0.5) / Math.pow(2, d);
 const MS_STYLE = {
@@ -215,12 +208,14 @@ const MS_STYLE = {
 
 export function msRun() {
   const A0 = MS_A.slice(), n = A0.length;
+  const D = MS_D;
   const out = [], nodes = {}, edges = [];
   let ws = null;
   const arrVals = A0.slice();
   const V = {};
   let callNo = 0, cmp = 0, mov = 0;
-  const vlist = () => ["p", "q", "r", "k", "i", "j"].filter(k => V[k] !== undefined).map(k => [k, V[k], VAR3[k]]);
+  const vlist = () => ["p", "q", "r", "k", "i", "j"].filter(k => V[k] !== undefined).map(k => [k, V[k], VAR3[k]])
+    .concat(ws ? [["L", ws.L.cells.map(x => x.v).join(" "), VAR3.L], ["R", ws.R.cells.map(x => x.v).join(" "), VAR3.R]] : []);
   const snap = o => {
     out.push(Object.assign({
       nodes: JSON.parse(JSON.stringify(nodes)), edges: edges.map(e => Object.assign({}, e)),
@@ -231,13 +226,24 @@ export function msRun() {
   const K = id => `Kall ${id} · `;
   const val = x => (x === Infinity ? "∞" : String(x));
   const boxes = (vals, role) => vals.map(v => c(role || "b", v)).join(", ");
-  // Segmentet (p, r) har nivå d og posisjon b. Nivå 0 er hele tabellen, nivå 1 er halvdelene, nivå 2 er enkeltelementene.
-  const segOf = (p, r) => { const size = r - p + 1; return { d: Math.round(Math.log2(n / size)), b: (p - 1) / size }; };
+  // Segmentet (p, r) har nivå d (fra toppen) og posisjon b. Nivå 0 er hele tabellen, nivå D er enkeltelementene.
+  const segOf = (p, r) => { const size = r - p + 1; return { d: Math.round(Math.log2(n / size)), b: (p - 1) / size, size }; };
   function mkNode(id, row, d, b, start, vals, st) {
     nodes[id] = { id, row, cx: msSegCx(d, b), start, len: vals.length, cells: vals.map(v => ({ v, st: st || "b" })), frame: null };
   }
 
   mkNode("d0b0", 0, 0, 0, 1, A0);
+
+  // Deler segmentet (p, r) i to, og legger til de to halvdelene i treet (tegnet med de opprinnelige tallene).
+  function ensureSplit(p, r) {
+    const s = segOf(p, r);
+    const q = Math.floor((p + r) / 2);
+    const cL = segOf(p, q), cR = segOf(q + 1, r);
+    const idP = `d${s.d}b${s.b}`, idL = `d${cL.d}b${cL.b}`, idR = `d${cR.d}b${cR.b}`;
+    if (!nodes[idL]) mkNode(idL, cL.d, cL.d, cL.b, p, A0.slice(p - 1, q));
+    if (!nodes[idR]) mkNode(idR, cR.d, cR.d, cR.b, q + 1, A0.slice(q, r));
+    if (!edges.some(e => e.from === idP && e.to === idL)) edges.push({ from: idP, to: idL }, { from: idP, to: idR });
+  }
 
   function sortRange(p, r) {
     const id = ++callNo;
@@ -256,15 +262,7 @@ export function msRun() {
       return;
     }
     const q = Math.floor((p + r) / 2);
-    if (d === 0) {
-      mkNode("d1b0", 1, 1, 0, 1, A0.slice(0, 2));
-      mkNode("d1b1", 1, 1, 1, 3, A0.slice(2, 4));
-      edges.push({ from: "d0b0", to: "d1b0" }, { from: "d0b0", to: "d1b1" });
-    }
-    if (d === 1 && !nodes["d2b0"]) {
-      for (let k = 0; k < 4; k++) mkNode(`d2b${k}`, 2, 2, k, k + 1, [A0[k]]);
-      edges.push({ from: "d1b0", to: "d2b0" }, { from: "d1b0", to: "d2b1" }, { from: "d1b1", to: "d2b2" }, { from: "d1b1", to: "d2b3" });
-    }
+    ensureSplit(p, r);
     V.q = q;
     snap({
       line: "3", act: nid, eq: `${K(id)}${c("q", "q")} = ⌊(${c("p", "p")} + ${c("r", "r")})/2⌋`,
@@ -286,10 +284,12 @@ export function msRun() {
     const tid = `m${d}b${b}`;
     const lenL = q - p + 1, lenR = r - q;
     const Lv = arrVals.slice(p - 1, q), Rv = arrVals.slice(q, r);
-    const leftSrc = size === 2 ? `d2b${p - 1}` : "m1b0";
-    const rightSrc = size === 2 ? `d2b${q}` : "m1b1";
+    const cL = segOf(p, q), cR = segOf(q + 1, r);
+    // Kilden er enkeltelementet (nederst i treet) eller den sammenslåtte halvdelen over.
+    const srcOf = cc => (cc.size === 1 ? `d${cc.d}b${cc.b}` : `m${cc.d}b${cc.b}`);
+    const leftSrc = srcOf(cL), rightSrc = srcOf(cR);
     if (!nodes[tid]) {
-      nodes[tid] = { id: tid, row: 4 - d, cx: msSegCx(d, b), start: p, len: size, cells: Array.from({ length: size }, () => ({ v: null, st: "e" })), frame: null };
+      nodes[tid] = { id: tid, row: 2 * D - d, cx: msSegCx(d, b), start: p, len: size, cells: Array.from({ length: size }, () => ({ v: null, st: "e" })), frame: null };
       edges.push({ from: leftSrc, to: tid }, { from: rightSrc, to: tid });
     }
     const tgt = nodes[tid], srcL = nodes[leftSrc], srcR = nodes[rightSrc];
@@ -378,7 +378,7 @@ function MsFigure({ st }) {
   React.useEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === "undefined") return;
-    const upd = () => setS(Math.min(1, Math.max(0.5, el.clientWidth / MS_DW)));
+    const upd = () => setS(Math.min(1.3, Math.max(0.5, el.clientWidth / MS_DW)));
     upd();
     const ro = new ResizeObserver(upd);
     ro.observe(el);
@@ -390,12 +390,12 @@ function MsFigure({ st }) {
   const boxStyle = s => Object.assign({ position: "absolute", width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16 }, MS_STYLE[s] || MS_STYLE.b);
   const act = st.act ? nodes[st.act] : null;
   const pq = (st.vars || []).reduce((o, [name, v, col]) => (["p", "q", "r"].includes(name) ? Object.assign(o, { [name]: { v, col } }) : o), {});
-  const wsX = (side, idx) => (side === "L" ? 60 : 260) + idx * 44;
+  const wsX = (side, idx) => (side === "L" ? 10 : 230) + idx * 40;
   const arrows = [];
   edges.forEach((e, k) => {
     const a = nodes[e.from], b = nodes[e.to];
     if (!a || !b) return;
-    arrows.push({ x1: a.cx, y1: msRowTop(a.row) + 76, x2: b.cx, y2: msRowTop(b.row) + 12, color: "#64748b", key: "e" + k });
+    arrows.push({ x1: a.cx, y1: msRowTop(a.row) + 58, x2: b.cx, y2: msRowTop(b.row) + 12, color: "#64748b", key: "e" + k });
   });
   if (st.arrow) {
     const a = st.arrow, tn = nodes[a.to.node];
@@ -476,20 +476,20 @@ function MsFigure({ st }) {
                 const sty = isCmp ? (side === "L" ? MS_STYLE.i : MS_STYLE.j) : MS_STYLE.b;
                 return (
                   <React.Fragment key={t}>
-                    <div style={{ position: "absolute", left: x0 + t * 44, width: 40, top: MS_WS - 2, textAlign: "center", fontSize: 12, fontWeight: 800, color: "var(--muted)" }}>{t + 1}</div>
-                    <div style={Object.assign({}, boxStyle("b"), sty, { left: x0 + t * 44, top: MS_WS + 14 })}>{cl.v}</div>
+                    <div style={{ position: "absolute", left: x0 + t * 40, width: 40, top: MS_WS - 2, textAlign: "center", fontSize: 12, fontWeight: 800, color: "var(--muted)" }}>{t + 1}</div>
+                    <div style={Object.assign({}, boxStyle("b"), sty, { left: x0 + t * 40, top: MS_WS + 14 })}>{cl.v}</div>
                   </React.Fragment>
                 );
               })}
               {(() => {
                 const sentCmp = st.ws.cmp && w.ptr === len;
                 const sty = sentCmp ? (side === "L" ? MS_STYLE.i : MS_STYLE.j) : MS_STYLE.inf;
-                return <div style={Object.assign({}, boxStyle("inf"), sty, { left: x0 + len * 44, top: MS_WS + 14 })}>∞</div>;
+                return <div style={Object.assign({}, boxStyle("inf"), sty, { left: x0 + len * 40, top: MS_WS + 14 })}>∞</div>;
               })()}
               {w.ptr <= len && (
                 <React.Fragment>
-                  <div style={{ position: "absolute", left: x0 + w.ptr * 44 - 4, top: MS_WS + 10, width: 48, height: 48, boxSizing: "border-box", border: "2px dashed " + ptrCol, borderRadius: 10 }} />
-                  <div style={{ position: "absolute", left: x0 + w.ptr * 44, width: 40, top: MS_WS + 64, textAlign: "center", fontSize: 14, fontWeight: 900, color: ptrCol, lineHeight: 1 }}>{side === "L" ? "i" : "j"}</div>
+                  <div style={{ position: "absolute", left: x0 + w.ptr * 40 - 4, top: MS_WS + 10, width: 48, height: 48, boxSizing: "border-box", border: "2px dashed " + ptrCol, borderRadius: 10 }} />
+                  <div style={{ position: "absolute", left: x0 + w.ptr * 40, width: 40, top: MS_WS + 64, textAlign: "center", fontSize: 14, fontWeight: 900, color: ptrCol, lineHeight: 1 }}>{side === "L" ? "i" : "j"}</div>
                 </React.Fragment>
               )}
             </React.Fragment>
@@ -518,16 +518,5 @@ function msVarExtra(st) {
 }
 
 export function SimMerge() {
-  return (
-    <SimFrame
-      steps={MS_STEPS}
-      codeLines={MS_CODE}
-      pseudoMaxH="none"
-      explUnder
-      explH={112}
-      varHelp={MS_VARHELP}
-      varExtra={msVarExtra}
-      renderFigure={st => <MsFigure st={st} />}
-    />
-  );
+  return <SimMergeNew />;
 }
