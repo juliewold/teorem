@@ -134,7 +134,7 @@ export const LECTURE9 = {
               <div className="rule">{rt("Anta at A er del av et minimalt spenntre T, og at (u, v) er en lett kant over et snitt som respekterer A. Hvis (u, v) ikke er i T, har T en annen kant (x, y) over snittet. Bytt (x, y) med (u, v). Treet forblir et spenntre, og vekten blir ikke større, fordi (u, v) er lettest. Dermed er A ∪ {(u, v)} del av et minimalt spenntre.")}</div>
               <div className="rule"><b>Broeksempelet:</b> to byer på hver sin side av en elv. Elven er snittet. Den billigste broen over elven som ingen av de eksisterende broene krysser, er trygg.</div>
             </Fordyp>
-            <Fordyp tittel="Typiske spørsmål fra øving 9">
+            <Fordyp tittel="Flere påstander om spenntrær">
               <ul className="plain">
                 <li>Alle vekter ulike: {rt("da finnes ett minimalt spenntre.")} Like vekter kan gi flere.</li>
                 <li>{rt("En kant som er strengt lettest i hele grafen, er med i alle minimale spenntrær.")}</li>
@@ -151,7 +151,7 @@ export const LECTURE9 = {
       id: 3, title: "Kruskal", C: function T9t3() {
         return (
           <div>
-            <Maa kunne="utføre MST-Kruskal for hånd: sortere kantene, sjekke Find-Set(u) ≠ Find-Set(v), og slå sammen. Kjøretiden O(E lg E) = O(E lg V) (I5)." hvorfor="Dette er den vanligste oppgaven om spenntrær på eksamen." />
+            <Maa kunne="utføre MST-Kruskal for hånd: sortere kantene, sjekke Find-Set(u) ≠ Find-Set(v), og slå sammen. Kjøretiden O(E lg E) = O(E lg V) (I5)." hvorfor="Hver kant må sjekkes med Find-Set, og det er her skogen fra tema 1 brukes." />
             <div className="rule"><b>Idé:</b> ta alltid den letteste kanten som ikke lager en sykel. Det er grådig: vi ser bare på én kant om gangen.</div>
             <div className="rule"><b>Input:</b> sammenhengende, urettet graf G med vekter w. <b>Output:</b> kantene i et minimalt spenntre.</div>
             <SimKruskal />
@@ -266,7 +266,7 @@ export const LECTURE9 = {
             <h3>Fremgangsmåte</h3>
             <ul className="plain">
               <li><b>Kruskal:</b> {rt("sorter kantene. Gå gjennom dem fra letteste. Ta kanten hvis endene er i ulike mengder, og slå sammen. Stopp når det er $|V| - 1$ kanter.")}</li>
-              <li><b>Prim:</b> start i r, med key 0. Ta ut noden med lavest key fra Q. Oppdater naboene som fortsatt er i Q. Kanten (π, v) legges til treet.</li>
+              <li><b>Prim:</b> start i r, med key 0. Ta ut noden med lavest key fra Q. Oppdater naboene som fortsatt er i Q. Når v tas ut, legges kanten (π(v), v) til treet.</li>
             </ul>
             <h3>Eksamensfeller</h3>
             <ul className="plain">

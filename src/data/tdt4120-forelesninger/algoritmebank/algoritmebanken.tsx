@@ -57,7 +57,6 @@ export const TREE_MIN_CODE = [
   { n: 2, ln: 2, t: "  x = x.right", m: "" },
   { n: 3, ln: 3, t: "return x", m: "" }
 ];
-// Adresseformelen fra forelesningsslidene: a er startadressen, b er antall byte per element, s er startindeksen.
 export const GENMST_CODE = [
   { hdr: true, t: "Generic-MST(G, w)" },
   { n: "1", ln: 1, t: "A = ∅", m: "Tom kantmengde. A er kantene vi har valgt så langt." },
