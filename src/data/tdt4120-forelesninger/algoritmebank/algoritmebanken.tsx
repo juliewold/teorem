@@ -11,6 +11,8 @@ import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTS
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
+import { VCODE8 } from "../forelesning-08/lec8-farger";
+import { colorWin } from "../forelesning-01/lec1-mac-kode";
 import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild } from "../forelesning-10/lec10-sim";
 import { RELAX_CODE, SimRelax } from "../forelesning-10/lec10-relax-sim";
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } from "../forelesning-11/lec11-sim";
@@ -332,19 +334,19 @@ export const ALG_BANK = [
       props: ["Input: graf G. Output: mengdene, én per sammenhengende komponent", "Bruker Make-Set, Find-Set og Union", "Minnebruk: $\\Theta(V)$", "Same-Component er bare riktig etter CONNECTED-COMPONENTS", "Pensum: CLRS 19.1"] },
   ] },
   { cat: "Traversering i grafer", items: [
-    { n: "BFS (bredde-først-søk)", l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS,
+    { n: "BFS (bredde-først-søk)", pal: VCODE8, l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS,
       runtime: "$\\Theta(V + E)$. Hver node og kant behandles konstant mange ganger.",
       correctness: "Etter BFS er $v.d$ lik den korteste avstanden fra $s$ til $v$, målt i antall kanter, for alle noder $v$ som kan nås fra $s$.",
       props: ["Input: graf G og startnode s. Output: d og π for hver node", "Datastruktur: kø (først inn, først ut), farge og π", "Minnebruk: $\\Theta(V)$", "Forutsetning: kantene veier like mye (ingen vekter)", "Sti: Print-Path følger π bakover fra v"] },
-    { n: "DFS og DFS-Visit (dybde-først-søk)", l: "8", d: "Går så dypt som mulig før den går tilbake. Gir tidsstempler og kantklassifisering.", pseudo: () => DFS_CODE, simRef: () => SimDFS,
+    { n: "DFS og DFS-Visit (dybde-først-søk)", pal: VCODE8, l: "8", d: "Går så dypt som mulig før den går tilbake. Gir tidsstempler og kantklassifisering.", pseudo: () => DFS_CODE, simRef: () => SimDFS,
       runtime: "$\\Theta(V + E)$. Hver node får to tidsstempler, og hver kant sjekkes én gang.",
       correctness: "Parentesteoremet og hvit-sti-teoremet gjelder for d- og f-tidene. Hver kant klassifiseres som trekant, bakover, forover eller kryss.",
       props: ["Input: graf G. Output: d, f, π og kantklassifiseringen", "Datastruktur: kallstakk (rekursjon), eller stakk", "Minnebruk: $\\Theta(V)$ for kallstakken i verste tilfelle", "Forutsetning: ingen. Gjelder både rettede og urettede grafer"] },
-    { n: "Topological-Sort", l: "8", d: "Ordner noder i en rettet asyklisk graf slik at alle kanter peker fremover.", pseudo: TOPO_CODE, simRef: () => SimTopo,
+    { n: "Topological-Sort", pal: VCODE8, l: "8", d: "Ordner noder i en rettet asyklisk graf slik at alle kanter peker fremover.", pseudo: TOPO_CODE, simRef: () => SimTopo,
       runtime: "$\\Theta(V + E)$: én DFS, og å sette inn hver node først i en lenket liste koster $O(1)$.",
       correctness: "Gir en topologisk rekkefølge hvis og bare hvis G er en DAG. En bakoverkant betyr at det finnes en sykel, og da finnes ingen topologisk rekkefølge.",
       props: ["Input: rettet graf G. Output: listen med nodene i topologisk rekkefølge", "Datastruktur: lenket liste, og DFS-stakk", "Minnebruk: $\\Theta(V)$", "Forutsetning: G er en DAG", "Flere gyldige rekkefølger kan finnes"] },
-    { n: "Strongly-Connected-Components", l: "8", d: "Finner grupper av noder der alle kan nå hverandre i rettet graf.", pseudo: SCC_CODE, simRef: () => SimSCC,
+    { n: "Strongly-Connected-Components", pal: VCODE8, l: "8", d: "Finner grupper av noder der alle kan nå hverandre i rettet graf.", pseudo: SCC_CODE, simRef: () => SimSCC,
       runtime: "$\\Theta(V + E)$: to DFS, og å snu alle kantene koster $\\Theta(V + E)$.",
       correctness: "Hver DFS-Visit fra toppnivå i andre runde er én sterkt sammenhengende komponent, fordi noden med størst f ligger i en komponent uten innkanter fra andre komponenter.",
       props: ["Input: rettet graf G. Output: hver node merket med sin komponent", "Datastruktur: G, G^T og sluttidene f", "Minnebruk: $\\Theta(V + E)$ for G^T", "Komponentene kan sorteres topologisk"] }
@@ -615,9 +617,9 @@ export function AlgPseudo({ it }) {
           if (l.hdr) return <div key={k} style={{ fontWeight: 700, marginTop: k ? 6 : 0 }}>{colorPseudo(l.t)}</div>;
           n += 1;
           return (
-            <div key={k} style={{ whiteSpace: "pre", display: "flex" }}>
+            <div key={k} style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", display: "flex" }}>
               <span style={{ color: "var(--muted)", width: 28, flex: "0 0 28px", textAlign: "right", marginRight: 10 }}>{l.ln || n}</span>
-              <span>{colorPseudo(l.t)}</span>
+              <span>{it.pal ? colorWin(l.t, it.pal) : colorPseudo(l.t)}</span>
             </div>
           );
         })}
@@ -639,7 +641,7 @@ export function AlgBank() {
   const gridStyle = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(230px, 1fr))", gap: 14 };
   const card = (it, q) => (
     <a key={q} href={FL_BASE + "/alg/" + algSlug(it.n)} style={{ display: "block", border: "1px solid var(--line)", borderRadius: 12, background: "var(--card)", overflow: "hidden", textDecoration: "none", color: "inherit" }}>
-      {pseudoOf(it) ? <div style={thumbStyle}>{pseudoOf(it).slice(0, 9).map((l, k) => <div key={k} style={{ whiteSpace: "pre" }}>{colorPseudo(l.t)}</div>)}</div> : <div style={{ ...thumbStyle, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)", fontWeight: 700, fontSize: 14 }}>{it.n.split(" ")[0]}</div>}
+      {pseudoOf(it) ? <div style={thumbStyle}>{pseudoOf(it).slice(0, 9).map((l, k) => <div key={k} style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{it.pal ? colorWin(l.t, it.pal) : colorPseudo(l.t)}</div>)}</div> : <div style={{ ...thumbStyle, display: "flex", alignItems: "center", justifyContent: "center", color: "var(--muted)", fontWeight: 700, fontSize: 14 }}>{it.n.split(" ")[0]}</div>}
       <div style={{ padding: "10px 12px" }}>
         <div style={{ fontWeight: 700, color: "var(--purple)" }}>{it.n}</div>
         <div className="small muted" style={{ marginTop: 2 }}>Forelesning {it.l}</div>
