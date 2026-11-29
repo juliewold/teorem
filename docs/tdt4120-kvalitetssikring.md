@@ -2718,3 +2718,37 @@ Julie har godkjent forelesning 5. Ingen endringer skal gjøres i forelesningen v
 3. Øvingen (tema 6) og eksamenskortene er ikke gjennomgått, jf. instruksen.
 
 *Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren på port 5177 kjører fortsatt.
+
+## Status: forelesning 10, ny temastruktur og RELAX etter CLRS figur 22.3 (2026-11-29, ikke godkjent ennå)
+
+**Struktur (foreleserens temainndeling):**
+- Temasidene er: 1 Oversikt og nødvendige grunnbegreper, 2 DAG-Shortest-Paths (med RELAX), 3 Bellman-Ford, 4 Dijkstras algoritme, 5 Relevante eksamensoppgaver, 6 Relevante øvingsoppgaver, 7 Eksamensrepetisjon.
+- Sidenummeret vises som «Tema N» av appen, og temaet for DAG-Shortest-Paths har id 2. Den godkjente planen sa «Tema 1 – DAG-Shortest-Paths». Det er et avvik som Julie må avgjøre (se restpunkter).
+- PRINT-PATH har ingen eget tema. Simuleringen står under oversikten, og algoritmebanken har den fulle beskrivelsen.
+- Eksamensoppgavene for forelesning 10 er samlet i tema 5. Begge kortene (`e22d-10` og `e25d-11`) har `theme: 5` i eksamenskortene.
+- Øvingsoppgaver: det finnes ingen registrerte oppgaver for forelesning 10. Tema 6 sier det.
+- Eksamensrepetisjonen har sammenligningstabell og vanlige feil.
+
+**RELAX (ny versjon, etter CLRS figur 22.3):**
+- Figuren har to noder, u og v, med estimatene inne i nodene. Kanten som sjekkes, er gul. Navnene u og v står over nodene.
+- Eksempel A: u.d = 5, v.d = 10, w = 2. Steg 2 viser sjekken, steg 3 oppdaterer v.d til 7, og steg 4 setter v.π = u.
+- Eksempel B: u.d = 5, v.d = 6, w = 2. Steg 5 viser at 6 > 7 er usant, så ingen oppdatering.
+- Forklaringene bruker Insertion-Sort-prinsippene: én variabel per linje med «=», utregningene står i fargede linjer, og det er én gul forklaringsboks. Pseudokodelinjen markeres sammen med steget i figuren og forklaringen.
+- Farger i nettleseren er kontrollert med `getComputedStyle`: u er sky (rgb 2, 132, 199), v indigo (79, 70, 229), d oransje (217, 119, 6) og π lilla (124, 58, 237). Det globale fargeoppsettet er ikke endret.
+- Feilen som ble funnet: den globale regelen `.fl-root svg text { fill }` overstyrte fargeattributtene. Tekstfargene er nå satt inline.
+- Responsivt: 375 px gir ingen horisontal overflødighet. Knappene ligger innenfor bredden. Desktop 1280 × 900 viser figur, pseudokode, variabelpanel og gul boks samtidig.
+- Lenke for gjennomgang: http://localhost:5180/studienotater/#/fag/tdt4120/forelesninger/f10/2
+
+**Faglig innhold:**
+- Under DAG-Shortest-Paths er det lagt inn J10-oppbygningen fra lysark 30–57: rekurrensen, første forsøk, behovet for topologisk rekkefølge, grunntilfellet, og valget av forgjenger.
+- Under oversikten er J7 lagt inn som fordypningsboks med trekantulikheten, manglende sti, konvergens, stirelaksasjon og forgjengersubgrafen. Bevisene er korte og følger CLRS 22.5.
+- J4 står som tekst under oversikten. Z4-bevisene for RELAX, Bellman-Ford, DAG-SP og Dijkstra ligger i fordypningsbokser.
+
+**Ikke gjort ennå:**
+1. Avviket i temanummer: Julie må avgjøre om DAG-Shortest-Paths skal være «Tema 1» eller «Tema 2» i appens visning.
+2. Simuleringene for DAG-SP, Bellman-Ford, Dijkstra og PRINT-PATH er ikke endret, i tråd med instruksen om å vente på godkjenning av RELAX.
+3. Eksempel B har bare ett steg. Det er tilstrekkelig for «ingen oppdatering», men kan utvides hvis Julie ønsker det.
+4. Nettundersøkelse for RELAX er ikke gjort i denne runden. Den må gjøres før godkjenning. Det som er dokumentert under runde 4, gjelder andre algoritmer.
+5. Øvingsoppgaver for forelesning 10 finnes ikke. Det er ikke laget nye.
+
+*Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
