@@ -242,3 +242,20 @@ Disse er ikke rettet, fordi de krever et valg fra Julie eller en endring i godkj
 - **Oppgavefigurer** i kort vises med `figure`-feltet i kortet (`felles-komponenter.tsx`), med samme noder og kanter som originalen.
 - **Algoritmebanken:** lange pseudolinjer brytes (`pre-wrap`), og oppføringer kan bruke forelesningens variabelfarger (`pal`).
 
+## 14. Erfaringer fra forelesning 9 (2026-11-29)
+
+- **Felles ramme `Sim9`** (`forelesning-09/lec9-felles.tsx`) følger `Sim8`. Figur til venstre, og høyre kolonne med knapper,
+  Mac-kodevindu, variabelpanel og gul boks. Under 820 px legges delene under hverandre.
+- **Fargefil** `lec9-farger.tsx` (`VCOL9`, `WIN9`). Variablene har samme farge som i forelesning 8 der de er samme. `key` er fiolett,
+  `π` brun, `Q` oliven, `A` grønnturkis, `w` gull, `rank` rosa og `x.p` himmelblå.
+- **Komponentfarger** i grafen (`COMP9`) er ikke variabelfarger. De forklares i stegene der de brukes.
+- **Kanttilstand**: valgt grønn, vurderes gull, forkastet rød og stiplet, mulig neste cyan og stiplet.
+- **Rangetiketter** står til høyre for roten, og under de andre nodene. En linje fra en node til forelderen går ikke gjennom en etikett.
+- **Høyde 280 px** for figurene. Med 260 px ble etiketter under noder kuttet på 375 px.
+- **Etiketter i grafer** (`G9`, `lec9-felles.tsx`): kantvekter og node-tekst plasseres der de ikke ligger oppå en annen kant eller
+  node. Plasseringen velges ved å prøve flere posisjoner, og ta den med størst avstand til alt annet.
+- **Pekerforest** (`DSFig`): nodene ligger på en sirkel, slik at en peker mellom to noder aldri går gjennom en tredje. Rangetallet
+  velges blant fire posisjoner, med størst avstand til pekere og noder.
+- **Aktiv kant** (`cur`) skal vises i grafen i samme steg som teksten sier «gul kant». Det var en feil i Prim før sluttkontrollen.
+- **Bannere** skal ikke bruke et nodenavn som mengdenavn (se pedagogisk standard, forelesning 9).
+

@@ -23,7 +23,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-29. Lokalt committet, ikke pushet. Gjenstående mindre avvik: `docs/tdt4120-pensumkontroll-forelesning-6.md`. |
 | 7 Grådige algoritmer | Godkjent av Julie 2026-11-29. Lokalt committet i små commits, ikke pushet. Gjenstående avvik og eksamenskort som flyttes: `docs/tdt4120-pensumkontroll-forelesning-7.md`. |
 | 8 Traversering av grafer | Godkjent av Julie 2026-11-29 med dokumenterte gjenstående avvik: `docs/tdt4120-pensumkontroll-forelesning-8.md`. Lokalt committet i små commits, ikke pushet. |
-| 9–14 | Ikke startet. Tas i nye chatter, i rekkefølge 9 … 14, etter standarden under. |
+| 9 Minimale spenntrær | Godkjent av Julie 2026-11-29 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-9.md`. Lokalt committet i små commits, ikke pushet. |
+| 10–14 | Ikke startet. Tas i nye chatter, i rekkefølge 10 … 14, etter standarden under. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -318,3 +319,18 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Forelesning 1 og 3:** bruker `MacKode` (`lec1-mac-kode.tsx`), mens forelesning 5 og 6 bruker `Mac5` (`lec5-mac.tsx`). Samme prinsipp.
 - **Eksamenskort `e24a-9`:** ligger i `eksamen/ekstra-eksamenskort.tsx` under forelesning 13, men vises i tema 6. Kortet skal flyttes
   til forelesning 13 når den tas opp. Julie varsles.
+
+## Erfaringer fra forelesning 9 (pedagogisk)
+
+- **Problemet før algoritmene.** Spenntre, minimalt spenntre og korteste vei er tre ulike begreper. De vises i samme graf før
+  algoritmene. Total vekt og avstand mellom to noder skilles i en tabell: total vekt er summen av kantene i treet, avstand er
+  summen langs én sti.
+- **Ett eksempel gjennom forelesningen.** Den vektede grafen A–E brukes i Kruskal, Prim, Generic-MST og sammenligningen.
+- **Snitt før formel.** Generic-MST viser snittet som blå noder og stiplede kanter over det, og den letteste kanten er gul.
+- **Skogen forklarer valget.** Kruskal viser trærne under grafen. En forkastet kant er en kant mellom noder i samme tre.
+- **Navn som ikke krasjer med symboler.** Nodene heter A–E, og kantmengden i pseudokoden heter A. Bannere skrev «A = A ∪ {(A, B)}»,
+  som ble lest som én ting. Nå står det «Legg (A, B) til A». Velg bannerformuleringer som ikke bruker et nodenavn som mengdenavn.
+- **Sammenligning med figur.** Kruskal og Prim sammenlignes med to figurer med valgrekkefølge og vekt, ikke bare med en tabell.
+- **Rang er ikke høyde.** Rangen står ved nodene i skogen, og stikomprimering endrer pekerne, ikke rangene.
+- **Kontroll fortløpende.** Forelesning 9 fikk en grundig sluttkontroll, men mange feil lå i steg midt i simuleringen (pekere og
+  etiketter). Kontroller derfor hver temaside når den er ferdig, før neste tema.

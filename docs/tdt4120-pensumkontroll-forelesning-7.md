@@ -233,3 +233,7 @@ Julie godkjente ikke runde 1. Denne runden retter kildegjennomgangen, pedagogikk
 Julie skal varsles før kortene flyttes. Theme-feltene må oppdateres til den nye forelesningens temanummer.
 
 **Tilgang til den faktiske nettsiden:** beskrevet i [docs/tdt4120-pedagogisk-standard.md](tdt4120-pedagogisk-standard.md#tilgang-til-den-faktiske-nettsiden). Kort: start `studienotater` med preview, åpne `#/fag/tdt4120/forelesninger/f<N>` i den innebygde nettleseren, og be Julie logge inn én gang hvis økten mangler. Ingen midlertidig forhåndsvisning trengs.
+
+**Oppdatert 2026-11-29 (forelesning 9):** `e24d-12`, `e24a-2` og `e23d-10` er flyttet fra `eksamen/lec7-kort.tsx` til
+`eksamen/lec9-kort.tsx`. Kortene beholder temanumrene 2, 5 og 5 i forelesning 9. Se `docs/tdt4120-pensumkontroll-forelesning-9.md`.
+
