@@ -1,10 +1,12 @@
 // @ts-nocheck
 // Insertion-Sort (forelesning 1). Pseudokoden er identisk med lysarkene (slide 84–93 og 174–193).
-// Figuren er vertikal: hver endring i arrayet får en ny rad, og tidligere rader blir stående.
+// Figuren er horisontal: arrayet ligger på én rad, og elementene glir ett steg om gangen.
 // Markeringene (indeks, verdi, gruppe, pil) er forklart i docs/tdt4120-kvalitetssikring.md, «Visuelle prinsipper for simuleringer».
 import * as React from "react";
 import { Vars, rt } from "../shared/felles-komponenter";
-import { CodePanel, SimBare } from "../shared/felles-simuleringer-clrs";
+import { SimBare } from "../shared/felles-simuleringer-clrs";
+import { MacKode } from "./lec1-mac-kode";
+import { ValueBox, TB_ROLE } from "../shared/felles-tallboks";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 
 export const IN_A = [3, 1, 4, 2];
@@ -100,146 +102,133 @@ export const IN_STEPS = DATA.steps;
 export const IN_ROWS = DATA.rows;
 
 // ---------- Figuren ----------
-// Plass og verdi er tegnet hver for seg:
-//   Indeks (plass): tall over kolonnen i grått, og en stiplet ytre ramme i variabelens farge (i blå, j oransje) på den aktive raden.
-//   Verdi (element): heltrukket boks. Element i A er turkis, key er lilla.
-//   Gruppe: grønn ramme rundt den sorterte delen A[1 : s] på den aktive raden.
-//   Flytting: pil over den raden der flyttingen skjer.
-// Tidligere rader står stille, slik at utviklingen kan følges nedover.
-const CW = 64;      // bredde per kolonne (px). Gir kompakt figur som likevel er lett å lese.
-const ARROW = 20;
-const GROUP_PAD = 8;  // avstand fra elementboksene til den grønne grupperammen   // plass over en rad som har en flytting
-const CELL_H = 54;  // høyde per rad, uten pilsonen
+// Horisontal figur: arrayet ligger på én rad. Verdier er firkanter, indekser er piller.
+// Elementene har samme nøkkel (verdien) i alle steg, så de glir ett steg om gangen. Hullet er stiplet.
+const HC = 96;      // størrelse på en verdi-boks
+const HGAP = 12;    // luft mellom boksene
+const KEY_W = 150;  // plass til key til venstre
+const ROW_TOP = 90; // y-posisjonen til raden. Gir plass over raden til buen og teksten «flytt».
+const FIG_PAD = 16; // luft til høyre, så rammer og markører ikke kuttes
+const figW = n => KEY_W + n * (HC + HGAP) - HGAP + FIG_PAD;
 
-// Markup i forklaringene (gul boks, bildetekster, variabelpanel).
-// Variabler, indekser og deres verdier er farget tekst uten boks.
-// Bokser brukes bare for konkrete elementer i illustrasjonen: [[sq:3]] svart boks, [[sqkey:1]] lilla boks (key).
+// Markup i forklaringene: indekser (i, j) er piller, verdier er firkanter med samme farge som i figuren.
 function toRich(s) {
   if (typeof s !== "string") return s;
   return s
-    .replace(/\{\{i:([^}]+)\}\}/g, "[[blue:$1]]")
-    .replace(/\{\{j:([^}]+)\}\}/g, "[[orange:$1]]")
-    .replace(/\{\{key:([^}]+)\}\}/g, "[[sqkey:$1]]")
-    .replace(/\{\{Aact:([^}]+)\}\}/g, "[[sqo:$1]]")
-    .replace(/\{\{A:([^}]+)\}\}/g, "[[sq:$1]]")
+    .replace(/\{\{i:([^}]+)\}\}/g, "[[vbi:$1]]")
+    .replace(/\{\{j:([^}]+)\}\}/g, "[[vbj:$1]]")
+    .replace(/\{\{key:([^}]+)\}\}/g, "[[vbkey:$1]]")
+    .replace(/\{\{Aact:([^}]+)\}\}/g, "[[vbo:$1]]")
+    .replace(/\{\{A:([^}]+)\}\}/g, "[[vbn:$1]]")
     .replace(/(^|[^\w\]])A\[/g, "$1[[teal:A]][");
 }
 export function rich(s) {
-  const parts = toRich(s).split(/(\[\[(?:sqkey|sqo|sq):[^\]]+\]\])/);
+  const parts = toRich(s).split(/(\[\[vb(?:i|j|key|o|n|g):[^\]]+\]\])/);
   return parts.map((p, i) => {
-    const m = p.match(/^\[\[(sqkey|sqo|sq):([^\]]+)\]\]$/);
-    if (m) return <span key={i} className={"sqel" + (m[1] === "sqkey" ? " sqkey" : m[1] === "sqo" ? " sqo" : "")}>{m[2]}</span>;
-    return <React.Fragment key={i}>{rt(p)}</React.Fragment>;
+    const m = p.match(/^\[\[vb(i|j|key|o|n|g):([^\]]+)\]\]$/);
+    if (!m) return <React.Fragment key={i}>{rt(p)}</React.Fragment>;
+    const kind = m[1], val = m[2];
+    if (kind === "i") return <ValueBox key={i} role="i" shape="index" size={30} inline>{val}</ValueBox>;
+    if (kind === "j") return <ValueBox key={i} role="j" shape="index" size={30} inline>{val}</ValueBox>;
+    if (kind === "key") return <ValueBox key={i} role="key" size={30} inline>{val}</ValueBox>;
+    if (kind === "o") return <ValueBox key={i} role="j" size={30} inline>{val}</ValueBox>;
+    if (kind === "g") return <ValueBox key={i} role="sorted" size={30} inline>{val}</ValueBox>;
+    return <ValueBox key={i} role="neutral" size={30} inline>{val}</ValueBox>;
   });
 }
-// Variabelpanelet: navn og verdi i farge, uten bokser.
+
+// Variabelpanelet: kompakt og horisontalt. Samme bokser som i figuren.
 function InsVars({ st }) {
-  const line = (name, val, col) => <div style={{ fontSize: 16, fontWeight: 800, color: col }}>{name} = {val === null || val === undefined ? "–" : val}</div>;
+  const item = (label, role, val, asIndex) => (
+    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+      <span style={{ fontWeight: 800, fontSize: 16, color: TB_ROLE[role].fg }}>{label}</span>
+      <ValueBox role={role} shape={asIndex ? "index" : "square"} size={40}>{val === null || val === undefined ? "–" : val}</ValueBox>
+    </div>
+  );
   return (
-    <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10 }}>
-      {line("i", st.iPos, "var(--v-i)")}
-      {line("key", st.key, "var(--v-key)")}
-      {line("j", st.jPos, "var(--v-j)")}
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center", marginTop: 8, padding: "8px 12px", border: "1px solid var(--line)", borderRadius: 12 }}>
+      {item("key", "key", st.key, false)}
+      {item("i", "i", st.iPos, true)}
+      {item("j", "j", st.jPos, true)}
     </div>
   );
 }
 
+// Rollen til en verdi i arrayet, i det aktuelle steget.
+function cellRole(st, k) {
+  if (st.actPos === k + 1) return "j";            // elementet som sammenlignes eller flyttes
+  if (st.keyPos === k + 1) return "key";          // key som nettopp er satt inn
+  if (k + 1 <= st.sorted) return "sorted";        // ferdigsortert del
+  return "neutral";
+}
+
+function InsFigurRaw({ st, rows }) {
+  const n = IN_A.length;
+  const row = rows[st.row] || rows[0];
+  const cells = row.cells;
+  const left = x => KEY_W + x * (HC + HGAP);
+  const width = figW(n);
+  const mv = row.arrow;
+  const hasI = st.iPos !== null && st.iPos !== undefined;
+  const hasJ = st.jPos !== null && st.jPos !== undefined && st.jPos > 0;
+  const pos = x => ({ position: "absolute", top: ROW_TOP, left: x });
+  return (
+    <div aria-label="Arrayet på én rad" style={{ position: "relative", width, maxWidth: "100%", height: ROW_TOP + HC + 44 }}>
+      {/* key: elementet som er løftet ut, til venstre */}
+      <div style={{ position: "absolute", left: 0, top: 10, width: HC, textAlign: "center", fontSize: 18, fontWeight: 900, color: TB_ROLE.key.fg }}>key</div>
+      {row.key !== null && row.key !== undefined && <ValueBox role="key" size={HC} style={pos(0)}>{row.key}</ValueBox>}
+
+      {/* Ferdigsortert del A[1 : s] omsluttes av en grønn ramme */}
+      {st.sorted > 0 && <div style={{ position: "absolute", left: left(0) - 8, top: ROW_TOP - 8, width: st.sorted * (HC + HGAP) - HGAP + 16, height: HC + 16, boxSizing: "border-box", border: "4px solid var(--green)", borderRadius: 18, transition: "all .45s ease" }} />}
+
+      {/* i og j: stiplet blå ramme rundt plassen, og en pille over plassen */}
+      {hasI && <div style={{ position: "absolute", left: left(st.iPos - 1) - 6, top: ROW_TOP - 6, width: HC + 12, height: HC + 12, boxSizing: "border-box", border: "3px dashed var(--blue)", borderRadius: 16, transition: "left .45s ease" }} />}
+      {hasI && <div style={{ position: "absolute", left: left(st.iPos - 1), top: 8, width: HC, display: "flex", justifyContent: "center", transition: "left .45s ease" }}><ValueBox role="i" shape="index" size={40}>i</ValueBox></div>}
+      {hasJ && <div style={{ position: "absolute", left: left(st.jPos - 1), top: 8, width: HC, display: "flex", justifyContent: "center", transition: "left .45s ease" }}><ValueBox role="j" shape="index" size={40}>j</ValueBox></div>}
+
+      {/* Verdiene. Hullet er stiplet, og fylles blått når det er der i står. */}
+      {cells.map((v, k) => v === null
+        ? <ValueBox key="hull" role={st.iPos === k + 1 ? "i" : "muted"} dashed={st.iPos !== k + 1} size={HC} style={pos(left(k))} aria-label="tomt hull" />
+        : <ValueBox key={"e" + v} role={cellRole(st, k)} size={HC} style={pos(left(k))}>{v}</ValueBox>)}
+
+      {/* Flytting: en tydelig bue over raden, fra der elementet sto til der det går */}
+      {mv && (
+        <svg width={width} height={ROW_TOP} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }} aria-hidden="true">
+          <defs>
+            <marker id="ins-h-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0,0 L12,6 L0,12 z" fill="var(--fg)" />
+            </marker>
+          </defs>
+          <path d={`M ${left(mv.from - 1) + HC / 2} ${ROW_TOP - 10} Q ${(left(mv.from - 1) + left(mv.to - 1)) / 2 + HC / 2} ${ROW_TOP - 60} ${left(mv.to - 1) + HC / 2} ${ROW_TOP - 12}`} fill="none" stroke="var(--fg)" strokeWidth="5" strokeLinecap="round" markerEnd="url(#ins-h-arrow)" />
+          <text x={(left(mv.from - 1) + left(mv.to - 1)) / 2 + HC / 2} y={ROW_TOP - 66} textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--fg)">flytt</text>
+        </svg>
+      )}
+
+      {/* Indekser under raden: små grå tall, skilt fra verdiene som står i bokser */}
+      {Array.from({ length: n }, (_, k) => <div key={"ix" + k} style={{ position: "absolute", top: ROW_TOP + HC + 10, left: left(k), width: HC, textAlign: "center", fontSize: 20, fontWeight: 800, color: "var(--muted)" }}>{k + 1}</div>)}
+    </div>
+  );
+}
+
+// Skalerer figuren ned når kolonnen er smalere enn figuren, slik at ingenting kuttes. På brede skjermer er den full størrelse.
 export function InsFigur({ st, rows }) {
   const n = IN_A.length;
-  const cols = n + 1;
-  const W = cols * CW;
-  const rootRef = React.useRef(null);
-  const [geo, setGeo] = React.useState(null);
-  const [tick, setTick] = React.useState(0);
-  // Måler på nytt når figuren endrer størrelse, for eksempel når layouten går fra to kolonner til én.
-  React.useEffect(() => {
-    const el = rootRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => setTick(t => t + 1));
+  const natural = figW(n);
+  const naturalH = ROW_TOP + HC + 44;
+  const outerRef = React.useRef(null);
+  const [sc, setSc] = React.useState(1);
+  React.useLayoutEffect(() => {
+    const el = outerRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setSc(Math.min(1, el.clientWidth / natural)));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
-  const grid = { position: "relative", display: "grid", gridTemplateColumns: `repeat(${cols}, ${CW}px)`, height: CELL_H };
-  // Stiplet ytre ramme rundt plassen (48 × 48 px), sentrert på elementboksen (40 × 40 px).
-  const frame = col => ({ position: "absolute", left: "50%", marginLeft: -24, top: 2, width: 48, height: 48, boxSizing: "border-box", border: `2px dashed ${col}`, borderRadius: 10 });
-  const box = (fg, bg, dashed) => ({ position: "absolute", left: "50%", marginLeft: -20, top: 6, width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, border: dashed ? "2px dashed var(--muted)" : `2px solid ${fg}`, background: dashed ? "transparent" : bg, color: fg, fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" });
-  // Variabelmarkering (i, j) til høyre for den stiplede rammen, på linje med elementboksen.
-  const tag = col => ({ position: "absolute", left: "50%", marginLeft: 31, top: 18, fontSize: 13, fontWeight: 900, color: col, lineHeight: 1 });
-  // Grønn grupperamme og piler plasseres ut fra de faktiske elementboksenes posisjon i DOM, ikke fra faste koordinater.
-  // Målingen gjøres før maling (useLayoutEffect), og på nytt når steget endrer gruppe, indekser eller flytting.
-  React.useLayoutEffect(() => {
-    const root = rootRef.current;
-    const row = root && root.querySelector('[data-active="1"]');
-    if (!row) { setGeo(null); return; }
-    const rr = row.getBoundingClientRect();
-    const boxRect = k => {
-      const el = row.querySelector(`[data-cell="${k}"] [data-box]`);
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      return { l: r.left - rr.left, r: r.right - rr.left, t: r.top - rr.top, b: r.bottom - rr.top, cx: (r.left + r.right) / 2 - rr.left };
-    };
-    const g = { w: rr.width, h: rr.height, group: null, arrow: null };
-    if (st.sorted > 0) {
-      const a = boxRect(0), b = boxRect(st.sorted - 1);
-      if (a && b) g.group = { left: a.l - GROUP_PAD, top: a.t - GROUP_PAD, width: b.r - a.l + 2 * GROUP_PAD, height: a.b - a.t + 2 * GROUP_PAD };
-    }
-    const mv = rows[st.row] && rows[st.row].arrow;
-    if (mv) {
-      const f = boxRect(mv.from - 1), t = boxRect(mv.to - 1);
-      if (f && t) g.arrow = { x1: f.cx, y1: f.t - 4, x2: t.cx, y2: t.t - 4 };
-    }
-    setGeo(g);
-  }, [rows, tick, st.row, st.sorted, st.iPos, st.jPos, st.actPos, st.keyPos]);
+  }, [natural]);
   return (
-    <div ref={rootRef} aria-label="Utvikling av arrayet nedover" style={{ width: W, maxWidth: "100%" }}>
-      <div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, ${CW}px)`, fontSize: 13, fontWeight: 800, color: "var(--muted)", height: 20 }}>
-        <div style={{ textAlign: "center", color: "var(--v-key)" }}>key</div>
-        {Array.from({ length: n }, (_, k) => <div key={k} style={{ textAlign: "center" }}>{k + 1}</div>)}
+    <div ref={outerRef} style={{ width: "100%", height: naturalH * sc, display: "flex", justifyContent: "center", overflow: "hidden" }}>
+      <div style={{ flex: "0 0 auto", width: natural, transform: `scale(${sc})`, transformOrigin: "top center" }}>
+        <InsFigurRaw st={st} rows={rows} />
       </div>
-      {rows.map((r, idx) => {
-        const on = idx === st.row;
-        const s = on ? st.sorted : 0;
-        // Pilsonen reserveres bare for rader med flytting. Den er padding, ikke margin, så den ikke kollapser ut av raden.
-        const ar = r.arrow ? ARROW : 0;
-        return (
-          <div key={idx} data-active={on ? "1" : undefined} style={{ position: "relative", paddingTop: ar, visibility: idx <= st.row ? "visible" : "hidden" }}>
-            {on && geo && geo.arrow && (
-              <svg width={geo.w} height={geo.h} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }} aria-hidden="true">
-                <defs>
-                  <marker id="ins-arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-                    <path d="M0,0 L8,4 L0,8 z" fill="var(--fg)" />
-                  </marker>
-                </defs>
-                <path d={`M ${geo.arrow.x1} ${geo.arrow.y1} Q ${(geo.arrow.x1 + geo.arrow.x2) / 2} ${Math.min(geo.arrow.y1, geo.arrow.y2) - 14} ${geo.arrow.x2} ${geo.arrow.y2}`} fill="none" stroke="var(--fg)" strokeWidth="3" markerEnd="url(#ins-arrowhead)" />
-              </svg>
-            )}
-            {on && geo && geo.group && <div style={{ position: "absolute", left: geo.group.left, top: geo.group.top, width: geo.group.width, height: geo.group.height, boxSizing: "border-box", border: "3px solid var(--green)", borderRadius: 14, pointerEvents: "none" }} />}
-            <div style={grid}>
-              <div style={{ position: "relative" }}>
-                {r.key !== null && r.key !== undefined && <div style={box("var(--v-key)", "var(--purple-soft)")}>{r.key}</div>}
-              </div>
-              {r.cells.map((v, k) => {
-                const isI = on && st.iPos === k + 1;
-                const isJ = on && st.jPos !== null && st.jPos === k + 1;
-                const isKeyCell = on && st.keyPos === k + 1;
-                // Elementet algoritmen aktivt behandler (sammenligning og flytting) får farge. Resten er svart.
-                const isAct = on && st.actPos === k + 1;
-                return (
-                  <div key={k} data-cell={k} style={{ position: "relative" }}>
-                    {isI && <div style={frame("var(--v-i)")} />}
-                    {isJ && <div style={frame("var(--v-j)")} />}
-                    {v === null
-                      ? <div data-box="1" style={box("var(--muted)", "transparent", true)} />
-                      : <div data-box="1" style={isKeyCell ? box("var(--v-key)", "var(--purple-soft)") : isAct ? box("var(--v-j)", "var(--orange-soft)") : box("var(--fg)", "var(--surface)")}>{v}</div>}
-                    {isI && <div style={tag("var(--v-i)")}>i</div>}
-                    {isJ && <div style={tag("var(--v-j)")}>j</div>}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })}
     </div>
   );
 }
@@ -262,9 +251,9 @@ export function SimInsertion() {
         <b style={{ fontSize: 16 }}>Insertion-Sort: sett inn hvert element på riktig plass</b>
         <span className="counter">Steg {cur + 1}/{IN_STEPS.length}</span>
       </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "stretch", marginTop: 6 }}>
         {/* Venstre kolonne: kun den vertikale illustrasjonen, helt øverst */}
-        <div style={{ flex: "1 1 320px", minWidth: 0 }}>
+        <div style={{ flex: "1 1 360px", minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: "8px 0" }}>
           <InsFigur st={st} rows={IN_ROWS} />
         </div>
         {/* Høyre kolonne, ovenfra og ned: knapper, pseudokode, variabelpanel, gul forklaringsboks, tellere */}
@@ -277,7 +266,7 @@ export function SimInsertion() {
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
           <div style={{ marginTop: 8, height: CODE_H }}>
-            <CodePanel lines={IN_CODE} active={active} next={st.nxt} />
+            <MacKode lines={IN_CODE} active={active} next={st.nxt} title="Insertion-Sort" maxH={CODE_H - 44} />
           </div>
           <InsVars st={st} />
           <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: MIN_EXPL, boxSizing: "border-box" }} aria-live="polite">
