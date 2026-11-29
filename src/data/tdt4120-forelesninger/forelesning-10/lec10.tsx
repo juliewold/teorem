@@ -22,12 +22,11 @@ function Fordyp({ tittel, children }) {
   );
 }
 
-export const LECTURE10 = {
-  no: "10", title: "Korteste vei fra én til alle (ordinært eksamenspensum)", themes: [
-    {
-      id: 1, title: "Oversikt og nødvendige grunnbegreper", C: function T10t1() {
-        return (
+// Oversikt og grunnbegreper vises på oversiktssiden (ikke som nummerert tema).
+function Oversikt10() {
+  return (
           <div>
+            <h3>Oversikt og grunnbegreper</h3>
             <div className="rule"><b>Må kunne til eksamen:</b> {rt("RELAX og oppdatering av avstander (J6–J7). Bellman-Ford (J8). DAG-Shortest-Paths og koblingen til DP (J9–J10). Dijkstra med kjøretid (J11).")}</div>
             <div className="rule"><b>Må forstå:</b> {rt("hva en vei og en korteste vei er (J1–J2). Korteste enkle vei og negative sykler (J3). Korteste-vei-tre (J5).")}</div>
             <h3>Problemet</h3>
@@ -43,6 +42,9 @@ export const LECTURE10 = {
               </tbody>
             </table>
             <div className="rule"><b>Varianter (J1):</b> {rt("single-source (fra én node til alle, dette temaet), single-destination (fra alle til én), single-pair (fra én til én) og all-pairs (fra alle til alle, forelesning 11).")}</div>
+            <div className="rule"><b>Input (Z9):</b> {rt("en rettet graf $G = (V, E)$ med vektfunksjon $w$, og en startnode $s$. Kantene kan ha negative vekter. Hver algoritme har sine krav: DAG-Shortest-Paths krever en DAG, og Dijkstra krever at alle kantene er ikke-negative.")}</div>
+            <div className="rule"><b>Output (Z10):</b> {rt("for hver node $v$: estimatet $v.d$, som skal bli $\\delta(s, v)$, og forgjengeren $v.\\pi$, som gir et korteste-vei-tre. Et unntak er negative sykler, der outputen må si det (Bellman-Ford returnerer FALSE).")}</div>
+            <div className="rule"><b>Minne (Z8):</b> {rt("grafen lagres som nabolister, og bruker $\\Theta(V + E)$ plass. Hver node har $d$ og $\\pi$, altså $\\Theta(V)$ ekstra plass. Prioritetskøen i Dijkstra lagres som en binær haug i en array.")}</div>
             <h3>Negative kanter er lov, men negative sykler gir ingen svar</h3>
             <SimNegSykel />
             <div className="rule"><b>Når finnes en korteste vei? (J3)</b> {rt("For en node $v$ gjelder tre tilfeller. (1) Hvis $v$ ikke kan nås fra $s$: $\\delta(s, v) = \\infty$. (2) Hvis en sti fra $s$ til $v$ går gjennom en negativ sykel: $\\delta(s, v) = -\\infty$. (3) Ellers er $\\delta(s, v)$ en endelig vekt, lik vekten av en korteste vei.")}</div>
@@ -68,11 +70,13 @@ export const LECTURE10 = {
             </Fordyp>
             <div className="rule"><b>Huskeregel:</b> {rt("RELAX gjør ingenting annet enn å spørre: finnes det en bedre vei til $v$ via denne kanten? Hvis ja, ta den.")}</div>
           </div>
-        );
-      }
-    },
+  );
+}
+
+export const LECTURE10 = {
+  no: "10", title: "Korteste vei fra én til alle (ordinært eksamenspensum)", oversikt: Oversikt10, themes: [
     {
-      id: 2, title: "DAG-Shortest-Paths", C: function T10t2() {
+      id: 1, title: "DAG-Shortest-Paths", C: function T10t2() {
         return (
           <div>
             <h3>RELAX: én kant om gangen</h3>
@@ -128,7 +132,7 @@ export const LECTURE10 = {
       }
     },
     {
-      id: 3, title: "Bellman-Ford", C: function T10t3() {
+      id: 2, title: "Bellman-Ford", C: function T10t3() {
         return (
           <div>
             <div className="rule"><b>Idé (J8):</b> {rt("en korteste enkel vei har høyst $|V| - 1$ kanter. Etter runde $i$ har alle stier med høyst $i$ kanter fått riktig $d$. Derfor går vi gjennom alle kantene $|V| - 1$ ganger.")}</div>
@@ -154,7 +158,7 @@ export const LECTURE10 = {
       }
     },
     {
-      id: 4, title: "Dijkstras algoritme", C: function T10t4() {
+      id: 3, title: "Dijkstras algoritme", C: function T10t4() {
         return (
           <div>
             <div className="rule"><b>Idé (J11):</b> {rt("ta alltid ut noden med lavest estimat $d$ fra $Q$. Den er ferdig, og vi kan sende estimatet videre langs ut-kantene. Når en node er i $S$, endrer ikke $d$ seg igjen.")}</div>
@@ -184,7 +188,7 @@ export const LECTURE10 = {
       }
     },
     {
-      id: 5, title: "Relevante eksamensoppgaver", C: function T10t5() {
+      id: 4, title: "Relevante eksamensoppgaver", numbered: false, beskrivelse: "Oppgaver fra tidligere eksamen om Bellman-Ford og Dijkstra.", C: function T10t5() {
         return (
           <div>
             <p>{rt("Oppgavene er fra tidligere eksamener og dekker Bellman-Ford og Dijkstra. Svar først, og se løsningen etterpå.")}</p>
@@ -194,7 +198,7 @@ export const LECTURE10 = {
       }
     },
     {
-      id: 6, title: "Relevante øvingsoppgaver", C: function T10t6() {
+      id: 5, title: "Relevante øvingsoppgaver", numbered: false, beskrivelse: "Ingen øvingsoppgaver er registrert for forelesning 10 ennå.", C: function T10t6() {
         return (
           <div>
             <p>{rt("Det er ingen øvingsoppgaver registrert for forelesning 10 ennå.")}</p>
@@ -203,7 +207,7 @@ export const LECTURE10 = {
       }
     },
     {
-      id: 7, title: "Eksamensrepetisjon", C: function T10t7() {
+      id: 6, title: "Eksamensrepetisjon", numbered: false, beskrivelse: "Begreper, algoritmer, sammenligning og vanlige feil.", C: function T10t7() {
         const Kort = ({ c, children }) => <div style={{ border: "2px solid " + c, borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}>{children}</div>;
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
