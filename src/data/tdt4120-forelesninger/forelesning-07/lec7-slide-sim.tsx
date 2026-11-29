@@ -94,11 +94,11 @@ export function ActTimeline({ view }) {
           const selected = view.sel.includes(i), rejected = view.rej.includes(i) && view.cur !== i, current = view.cur === i;
           const col = current ? CL.cur : selected ? CL.ok : CL.idle;
           const style = rejected
-            ? { background: "#f1f5f9", border: "2px dashed #64748b" }
+            ? { background: "var(--surface)", border: "2px dashed #64748b", color: "var(--fg)" }
             : { background: col, border: `2px solid ${col}` };
           return (
-            <div key={"b" + i} style={{ position: "absolute", top: i * rowH + 3, left: pct(ACT_S[i]) + "%", width: pct(ACT_F[i] - ACT_S[i]) + "%", height: 18, boxSizing: "border-box", borderRadius: 6, ...style }}>
-              <span style={{ fontSize: 11, fontWeight: 800, paddingLeft: 4 }}>{ACT_S[i]}–{ACT_F[i]}</span>
+            <div key={"b" + i} style={{ position: "absolute", top: i * rowH + 3, left: pct(ACT_S[i]) + "%", width: pct(ACT_F[i] - ACT_S[i]) + "%", height: 20, boxSizing: "border-box", borderRadius: 6, display: "flex", alignItems: "center", overflow: "hidden", whiteSpace: "nowrap", ...style }}>
+              <span style={{ fontSize: 11, lineHeight: 1, fontWeight: 800, paddingLeft: 4 }}>{ACT_S[i]}–{ACT_F[i]}</span>
             </div>
           );
         })}
@@ -154,7 +154,7 @@ const HUFF_ROLE_COL = { x: "#7c3aed", y: "#65a30d", z: "#475569" };
 // Bladene står i fast rekkefølge (F | C D | A B E), slik at posisjonene er de samme i alle steg.
 // Hver node sentreres over bladene i sitt eget undertre. Høyden er én over det høyeste barnet, så treet bygges nedenfra.
 const HUFF_LEAF_SLOT = { F: 0, C: 1, D: 2, A: 3, B: 4, E: 5 };
-const HT = {};
+export const HT = {};
 HUFF_LETTERS.forEach((l, i) => { HT[l] = { f: HUFF_FREQ[i], kids: null, slot: HUFF_LEAF_SLOT[l], lo: HUFF_LEAF_SLOT[l], hi: HUFF_LEAF_SLOT[l], row: 0 }; });
 const htF = id => HT[id].f;
 
@@ -198,7 +198,7 @@ export function huffPath(target) {
 
 export function huffSteps() {
   const out = [];
-  const label = id => id + ":" + htF(id);
+  const label = id => id + " = " + htF(id);
   const chips = ids => ids.map(label).join("  ");
   const made = HUFF_LETTERS.slice(); // noder som finnes i treet nå (bladene finnes fra start)
   const snap = o => out.push({
@@ -242,7 +242,7 @@ export const HUFF_STEPS = huffSteps();
 
 // Figuren: treet, alltid på samme plass. Tegnene står under bladene.
 export function HuffFigure({ st }) {
-  const W = 480, H = 300, colX = s => 40 + s * 80, rowY = r => 252 - r * 56, R = 17;
+  const W = 480, H = 300, colX = s => 40 + s * 80, rowY = r => 250 - r * 56, R = 21;
   const made = st.made || [];
   const hi = st.hi || [];
   const roles = st.roles || {};
@@ -278,8 +278,8 @@ export function HuffFigure({ st }) {
         return (
           <g key={id}>
             <circle cx={cx} cy={cy} r={R} fill={fill} stroke={stroke} strokeWidth={active || isNew ? 3 : 2} strokeDasharray={isNew ? "5 4" : undefined} />
-            <text x={cx} y={cy + 5} textAnchor="middle" fontSize="14" fontWeight="800" style={{ fill: numCol }}>{d.f}</text>
-            {d.kids === null && <text x={cx} y={cy + R + 17} textAnchor="middle" fontSize="16" fontWeight="800" style={{ fill: "var(--fg)" }}>{id}</text>}
+            <text x={cx} y={cy + 6} textAnchor="middle" fontSize="17" fontWeight="800" style={{ fill: numCol }}>{d.f}</text>
+            {d.kids === null && <text x={cx} y={cy + R + 19} textAnchor="middle" fontSize="18" fontWeight="800" style={{ fill: "var(--fg)" }}>{id}</text>}
           </g>
         );
       })}
@@ -307,7 +307,7 @@ export function HuffExtra(st) {
           <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700, marginBottom: 4 }}>Prioritetskø Q (minst frekvens først)</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {queue.map(id => (
-              <span key={"q" + id} style={{ border: "2px solid " + (hi.includes(id) ? CL.cur : CL.idle), borderRadius: 10, padding: "2px 8px", fontWeight: 800, background: hi.includes(id) ? CL.cur + "33" : "transparent" }}>{id}:{htF(id)}</span>
+              <span key={"q" + id} style={{ border: "2px solid " + (hi.includes(id) ? CL.cur : CL.idle), borderRadius: 10, padding: "2px 8px", fontWeight: 800, background: hi.includes(id) ? CL.cur + "33" : "transparent" }}>{id} = {htF(id)}</span>
             ))}
           </div>
         </div>
