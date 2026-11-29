@@ -52,3 +52,98 @@ Bruk den samme komponenten overalt: i illustrasjoner, variabelpaneler, utregning
 3. Sjekk på Mac-bredde og iPad-bredde.
 4. Sjekk at aktiv kodelinje, illustrasjon og forklaring viser samme steg.
 5. Sjekk at tallene i tallbokser har samme farge i figur, panel, utregning og forklaring.
+
+## Erfaringer fra Binærsøk, Merge-Sort og Quicksort (2026-11-29)
+
+Dette er den visuelle standarden for alle senere simuleringer. Den bygger på Insertion-Sort (referanse), Binærsøk, Merge-Sort, og Quicksort og Randomized-Quicksort.
+
+**Eksempel og figur**
+- Bruk det minste og enkleste eksemplet som viser alle viktige egenskaper. Fire elementer er ofte nok (Merge-Sort, Quicksort).
+- Prioriter store, tydelige tallbokser fremfor store datasett.
+- Behold trestrukturen der den viser algoritmens natur (Merge-Sort, Quicksort). Foreldrenoder og historikk beholdes, men tones ned.
+- Ikke vis tomme datastrukturer før de tas i bruk. L og R vises bare når de brukes.
+
+**Farger styrer oppmerksomheten**
+- Sterke fyllfarger brukes bare på elementene og delarrayet som behandles i det aktuelle steget.
+- Tidligere og inaktive delarrayer blir nøytrale gråtoner (`idle`), men beholdes i treet.
+- Grønt fyll brukes på ferdigsorterte elementer, ikke bare grønne rammer.
+- Ikke bruk en farge bare fordi et element tidligere hadde en bestemt rolle.
+
+**Faste variabelfarger** (samme i kode, figur, variabelpanel og gul boks)
+- Indekser i delarrayet: p brun, q turkis, r grønn.
+- Indekser under flettingen og partisjonen: i blå, j oransje, k fuchsia.
+- Pivot: x rosa.
+- Halvdeler i Merge-Sort: L cyan, R rose.
+- Små elementer (≤ x) er blå fyll, store elementer (> x) er rosa fyll i Quicksort.
+
+**Indekser og verdier**
+- Indekser vises som runde piller. Verdier vises som firkanter.
+- Pekere (p, q, r, i, j, k) står som piller over cellen, med en stilk ned til tallboksen.
+- Absolutte indekser vises under cellene, slik at det er tydelig hvor elementene står i hele arrayet.
+- Bytter vises med en bue under cellene, med etiketten «bytt».
+
+**Pseudokode og forklaring**
+- Mac-kodevinduet beholdes. Hele pseudokoden vises samtidig med figuren, uten scrolling mellom dem. På iPad i liggende format og på Mac er figur og kode side om side. I portrett kommer kodevinduet under figuren, og figuren får full bredde.
+- Den gule boksen har en kort overskrift, fargekodet sammenligning eller utregning, resultatet, og én setning ved behov. Det som allerede vises i figuren eller variabelpanelet, gjentas ikke.
+- Variabelpanelet viser bare variablene som brukes i steget. Når to kall grupperes i ett steg, merkes verdiene med hvilket kall de tilhører.
+
+**Steg**
+- Ett steg per sammenligning, der sammenligningen og flyttingen vises sammen. Unngå mikrosteg uten pedagogisk verdi.
+- Pseudokode, figur, variabelpanel og forklaring skal vise samme tilstand i alle steg.
+
+**Ekstern kontroll**
+- Undersøk gode eksterne visualiseringer før du bygger. Studer de faktiske visualiseringene, ikke bare beskrivelser av dem.
+- Bruk dem som inspirasjon, ikke som fasit for valg av eksempel.
+
+---
+
+## Felles standard etter godkjenning (2026-11-29)
+
+Dette er referansen for neste chat. Insertion-Sort, Binærsøk, Merge-Sort, Quicksort og Randomized-Quicksort er godkjent. Designet skal ikke endres uten grunn. Kildene er `forelesning-01/lec1-insertion-sim.tsx`, `forelesning-03/lec3-bsok.tsx`, `lec3-msort.tsx`, `lec3-qsort.tsx`, og `lec3-rectree.tsx` for rekursjonstrær og masterteoremet.
+
+**1. Én rolle, én farge.** Samme element har samme farge, ramme, fyll og tallfarge i hele steget: figur, pilene, variabelpanelet og den gule boksen. Fargene er faste:
+- i blå, j oransje, x (pivot) rosa, p brun, q turkis, r grønn, k fuchsia, L cyan, R rose.
+- Større enn x er fiolett (`#7c3aed`). Ferdig er grønt. Ikke undersøkt er grått og stiplet.
+- Et element som skifter rolle etter et bytte får ny farge, og teksten sier hvilken plass det står på nå.
+
+**2. Figuren.**
+- Tallbokser er firkanter (`borderRadius` 8, 56 px). Indekser er piller under boksen. Pekere er piller over boksen, med en stilk ned.
+- Verdiene i bytte-pilene er firkantede bokser med samme farge som rollen de har før bytte.
+- Bytte-piler går fra cellen under indeksene. Pilen peker alltid mot målcellen. Labelene ligger på hver sin side av midten.
+- Områder vises med rammer og en kort etikett inne i rammen: «≤ x», «> x», «ikke sett». Ingen permanent fargelegend.
+- Markører står aldri inni en ramme. Rammen går ikke gjennom en markør eller en tallboks.
+- Tidligere rader dempes til 0,42 opasitet. Når ingen rad er aktiv, dempes alle unntatt resultatet.
+
+**3. Den gule boksen.**
+- To linjer: én eq-linje med sammenligningen eller utregningen, og én txt-linje med konklusjonen og handlingen.
+- Før og etter et bytte merkes eksplisitt: «Før bytt: …» og «Etter bytt: …».
+- Tallene i boksen bruker samme farge og form som i figuren: `[[bi:…]]`, `[[bj:…]]`, `[[bx:…]]`, `[[bb:…]]` (fiolett), `[[bg:…]]` (ferdig).
+
+**4. Layout for Mac og liggende iPad.**
+- Hele simuleringen skal være synlig samtidig: figur, pseudokode, variabelpanel og forklaring. Det gjelder 1180×820 (iPad) og 1440×900 (Mac).
+- Radavstand er 140 px når en forelderramme er 94 px lang. Med mindre avstand havner markørene på neste nivå i forelderens ramme.
+- Figuren skaleres ned til 1,0, og den tar ikke mer plass enn den trenger. Lengre tekst i den gule boksen gir høyere kolonne, så holdes tellerne på samme linje som stegnummeret.
+- Kontrollknappene har korte navn («Start», «Forrige», «Spill av», «Neste», «Siste») og står på én rad.
+
+**5. Rekursjonstrær og masterteoremet** (`lec3-rectree.tsx`).
+- Konkrete tall først: treet tegnes for n = 8 eller n = 5 før den generelle formelen.
+- Farger følger lysarket: a blå (antall kall), b rød (størrelse), f(n) teal (kostnad), vannskillen n^(log_b a) fiolett, og summer per nivå og totalt grønne.
+- Hvert nivå har én numerert linje med antall kall, størrelse, kostnad og sum. Stolpene viser kostnaden per nivå.
+- Masterteoremet vises som tre kort. Hvert kort viser vannskillen med tall, sammenligningen med f(n), og kostnaden per nivå. Det forklarer hvorfor tilfellet velges, uten lange avsnitt.
+
+**6. Kontroll før godkjenning.**
+- Generatoren: kjør alle steg med `run-steps.mjs` og sjekk bånd (≤ x i små, > x i store), bytte-labelene mot verdiene i cellene før bytte, markører innenfor raden, og at resultatet er sortert.
+- Nettleseren, alle steg: et skript måler overlapp mellom tallbokser, indekser, markører, etiketter og båndrammer, og om noe er kuttet utenfor figuren. Det kjøres for lys og mørk modus, på Mac og iPad. Ett visuelt gjennomsyn med skjermbilder i tillegg, på liggende iPad.
+- Pseudokoden skal være den offisielle fra lysarkene (linjenumre og formuleringer), og den skal stemme med figuren i hvert steg.
+
+**Erfaringer som ikke skal gjentas**
+- Et lite overlapp kan skyldes en etikett som er for høy. Mål heller enn å gjette.
+- En etikett som bare er for lang for et ett-cellers bånd, skal kortes ned, ikke flyttes utenfor båndet.
+- Bytte-labels mellom naboceller må ligge på hver sin side av midten, ellers overlapper de.
+- Et steg med to piler i samme celle kan skjule det ene tallet. Sjekk rekkefølgen i SVG-en.
+
+**Automatisk overlappskontroll (forelesning 3).** Elementene i figuren merkes med `data-chk` (`cell`, `badge`, `marker`, `tag`, `arclabel`, `frame`). Et skript kjører alle steg, og sjekker tre ting:
+- Ingen to tallbokser, indekser, markører, etiketter eller bue-etiketter overlapper.
+- Ingen etikett ligger utenfor sitt bånd, og ingen båndramme krysser en tallboks eller en markør.
+- Ingenting ligger utenfor figurens synlige flate.
+Kjør det for lys og mørk modus, og for Mac og iPad. Skriptet er midlertidig, og slettes før commit.
