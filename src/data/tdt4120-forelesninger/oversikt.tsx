@@ -112,14 +112,18 @@ export const LEC_OVERVIEW = {
   "8": {
     intro: "Her lærer vi å besøke alle nodene i en graf. Vi bruker bredde-først og dybde-først, og ser hvordan de kan brukes til å finne korteste vei uten vekter, og til å ordne noder etter avhengigheter.",
     q: "Hvordan besøker vi alle noder i en graf?",
-    rows: [
-      ["Grafrepresentasjoner", "Nabolister (plass Θ(V + E)) eller nabomatrise (plass Θ(V²))."],
-      ["Generell traversering", "Velg neste node fra en mengde. Kø gir BFS, stakk gir DFS, og prioritetskø gir Prim og Dijkstra."],
-      ["BFS (bredde-først)", "Besøker nodene nivå for nivå med en kø. Gir korteste vei uten vekter, og et traverseringstre."],
-      ["DFS (dybde-først)", "Går så dypt den kan, og tidsstempler d og f. Kanter klassifiseres som trekant, bakoverkant, forover-kant eller kryss-kant."],
-      ["Topologisk sortering", "Sorterer nodene i en DAG etter synkende f, slik at alle kanter peker fremover."],
-      ["Sterke komponenter", "To DFS, med snudd graf G^T. Gir maksimale grupper der alle nodene kan nå hverandre."]
-    ]
+    goals: [
+      { code: "H1", tema: [1], text: "Forstå hvordan grafer kan implementeres" },
+      { code: "H2", tema: [3], text: "Forstå BFS, også for å finne korteste vei uten vekter (Inkl. Print-Path)" },
+      { code: "H3", tema: [4], text: "Forstå DFS, parentesteoremet og hvit-sti-teoremet" },
+      { code: "H4", tema: [5], text: "Forstå hvordan DFS klassifiserer kanter" },
+      { code: "H5", tema: [6], text: "Forstå Topological-Sort" },
+      { code: "H6", tema: [7], text: "Forstå Strongly-Connected-Components" },
+      { code: "H7", tema: [4], text: "Forstå hvordan DFS kan implementeres med en stakk" },
+      { code: "H8", tema: [2, 3, 4], text: "Forstå hva traverseringstrær (som bredde-først- og dybde-først-trær) er" },
+      { code: "H9", prio: true, tema: [2], text: "Forstå traversering med vilkårlig prioritetskø" }
+    ],
+    note: "Pensum: innledningen til del VI, kap. 20 i CLRS 4. utgave (Elementary graph algorithms) og appendiks F i pensumheftet. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. ! markerer prioriterte mål i pensumheftet."
   },
   "9": {
     intro: "Her ser vi på hvordan vi kobler alle nodene i en vektet graf, med lavest mulig totalvekt. Det er et grådig problem, og to kjente algoritmer løser det: Kruskal og Prim.",
