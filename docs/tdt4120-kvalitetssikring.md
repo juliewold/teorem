@@ -1962,6 +1962,79 @@ Denne runden er delvis. Forelesningen er ikke ferdig kvalitetssikret og er ikke 
 - Øvingsoppgaver og eksamenskort i forelesning 10 er ikke gjennomgått mot løsningsforslag. Dette gjøres etter forelesning 14.
 - Full dekningskontroll mot J1–J11 og Z1–Z10 er ikke gjennomført på nytt. Dekningstabellen under «Status: forelesning 10» er ikke oppdatert for de nye begrepene.
 
+## Status: forelesning 10, runde 3 (2026-11-29, ikke godkjent ennå)
+
+Julies tilbakemelding etter runde 2 er fulgt. Forelesningen er ikke klar for godkjenning. Restpunktene står under «Ikke gjort ennå».
+
+**Nodetilstander og farger (følger godkjent lec8-slide-sim):**
+- Simuleringene bruker nå den godkjente spilleren og tegnemåten fra `lec8-slide-sim.tsx`: figur til venstre, navigasjon øverst til høyre, hele pseudokoden, variabelpanel og gul forklaringsboks.
+- Nodetilstand er algoritmens egen tilstand. Dijkstra: hvit = d = ∞, grå = har estimat d, svart = ferdig med δ. DAG-SP: grå = estimat, svart = behandlet. Bellman-Ford har ingen svarte noder, siden algoritmen ikke har et ferdig-skille.
+- Ytre ring: sky for u og indigo for v, samme farger som variabelpanelet og pseudokoden. Ingen av ringene endrer nodefargen.
+- Kanter: gul = kanten som sjekkes nå, lilla = forgjengerkant (π), grå = øvrige. Negativ kantvekt er rød.
+- d er amber, π er lilla, og kantvektene er mørke. Tallet er rødt bare når vekten er negativ.
+- Grå i denne forelesningen er samme grå som i lec8-slide-sim, som er godkjent. GraphBoard (gul for oppdaget) brukes ikke i forelesning 10.
+- Den globale paletten og godkjente simuleringer er ikke endret.
+
+**Dijkstra med negativ kant (moteksemplet), hele kjøringen:**
+- Alle 35 steg er gått gjennom på desktop (1280 × 900). Kjøringen viser: a tas ut med d = 2, b tas ut med d = 3, a får d = 0 som svart node og π = b, og kanten a → t blir ikke sjekket på nytt. t står derfor med d = 3, mens δ(s, t) = 1 via s → b → a → t.
+- Steg 28 viser «a.d = 0, men a er ikke i Q». Steg 29 viser «a er ikke i Q, så DECR-KEY kan ikke kjøres». Siste steg viser avviket og årsaken.
+
+**Visuell kontroll på desktop, med skjermbilde:**
+- *Dijkstra (CLRS figur 22.6):* alle 51 steg. Resultatet s 0, t 8, x 9, y 5, z 7 er riktig.
+- *Dijkstra med negativ kant:* alle 35 steg. Se over.
+- *RELAX:* alle 9 steg. Konkrete tall er satt inn i formelen v.d > u.d + w(u,v), og både oppdatering og ingen-oppdatering er vist.
+- *Negativ sykel:* alle 7 steg. Vekten er −2 per runde, og δ(s, b) = −∞.
+- *Bellman-Ford (CLRS figur 22.4):* alle 65 steg. Runde 1 gir t 6, y 7. Runde 2 gir x 4, z 2. Runde 3 gir t 2. Runde 4 gir z −2. Resultatet s 0, t 2, x 4, y 7, z −2 stemmer med CLRS. Kontrollrunden endrer ingenting, og return TRUE vises.
+- *DAG-Shortest-Paths:* alle 27 steg. Topologisk rekkefølge s, a, b, c, e. Resultatet s 0, a 2, b 5, c 3, e 4. DAG-steg 9, 21 og 24 er kontrollert på nytt.
+- *PRINT-PATH:* alle 8 steg. Stien s → y → t → x og utskriften stemmer.
+- Skjermbilder som ble tatt for tidlig og viste forrige steg, er tatt om eller kontrollert på nytt med ventetid. Steg 15, 26, 31 og 42 i Dijkstra er kontrollert på nytt.
+
+**Dijkstra og Prim:** Dijkstra og Prim er skilt i tema 5. Nøkkelen i Prim er kantvekten, og nøkkelen i Dijkstra er total vei d. Begge bruker prioritetskø, med samme kjøretid O(E lg V) med binær haug.
+
+**Faglig kontroll mot pensumheftet (J1–J11 og Z1–Z10):** Pensumheftet, side 21 og «Læringsmål for hver algoritme», er lest. J3 er rettet: korteste enkle vei finnes alltid, men kan ikke finnes i polynomisk tid når negative sykler finnes (med mindre P = NP). Det er et pensumfakta som manglet i runde 2.
+
+**Dekningstabell (oppdatert):**
+
+| Mål | Dekket i | Status |
+|---|---|---|
+| J1 Varianter | Tema 1 | Dekket |
+| J2 Struktur, δ og v.d | Tema 1 og 2 | Dekket |
+| J3 Korteste enkel vei og negative sykler | Tema 1 | Dekket, rettet denne runden |
+| J4 Reduksjon til lengste enkle vei | Tema 1 | Dekket (tekst) |
+| J5 Korteste-vei-tre | Tema 2 og 6 | Dekket, med PRINT-PATH |
+| J6 RELAX | Tema 2 | Dekket, med sim |
+| J7 Egenskaper | Tema 2 | Dekket i tekst. Konvergens og stikonvergens har ingen egen sim |
+| J8 Bellman-Ford | Tema 3 | Dekket, med sim og Θ(VE) |
+| J9 DAG-SP | Tema 4 | Dekket, med sim og Θ(V + E) |
+| J10 DAG-SP og DP | Tema 4 | Dekket i tekst |
+| J11 Dijkstra med Fibonacci-haug | Tema 5 | Dekket. Fibonacci-mekanikk er ikke pensum |
+| Z1 Definisjon | Tema 1 og algoritmebanken | Dekket |
+| Z2 Tilleggskrav | Tema 1 og algoritmebanken (forutsetninger) | Dekket |
+| Z3 Trinn for trinn | Alle sim | Dekket |
+| Z4 Korrekthetsbevis | Algoritmebanken (korrekthet) | Delvis. Formelle bevis er ikke lagt i fordypningsbokser |
+| Z5 Styrker og svakheter | Tema 6 | Dekket |
+| Z6 Kjøretider | Tema 3, 4, 5 | Dekket |
+| Z7 Prioritetskø og π-tabell | Sim og tabeller | Dekket |
+| Z8 Minnerepresentasjon | Algoritmebanken (minnebruk) | Delvis |
+| Z9 Input | Algoritmebanken | Dekket i banken. Ikke eget avsnitt på temasidene |
+| Z10 Output | Algoritmebanken | Dekket i banken. Ikke eget avsnitt på temasidene |
+
+**Nettundersøkelse (kun delvis, dokumentert):**
+- *VisuAlgo SSSP* (visualgo.net/en/sssp): siden lastes og viser grafen og menyen. Dijkstra-knappen åpnet en grafeditor i stedet for å kjøre algoritmen. Den interaktive kjøringen er ikke studert.
+- *USFCA Galles, Dijkstra* (cs.usfca.edu/~galles/visualization/Dijkstra.html): kjørt fra vertex 0. Tabellen har kolonnene Vertex, Known, Cost og Path, og cost-kolonnen markeres ved «Finding Cheapest Unknown Vertex». Dette samsvarer med Q, S, d og π i temaet.
+- *USFCA Galles, Bellman-Ford:* lenken gir 404. Ingen annen kilde er studert for Bellman-Ford i denne runden.
+- DAG-SP er ikke studert i nettleseren i denne runden.
+
+**Ikke gjort ennå (blokkerer godkjenning):**
+- Nettundersøkelsen er ufullstendig, se over. Bellman-Ford og DAG-SP er ikke sammenlignet med en ekstern visualisering.
+- Responsiv kontroll på 375 px (mobil) og 768 px (nettbrett), og kontroll med sidepanelet lukket, er ikke gjort.
+- Layoutkravet om at hele simuleringen er synlig samtidig på 1280 × 900 er bare delvis kontrollert. Kanttallene i CLRS-grafen i Dijkstra ligger tett, og noen av dem står nær linjer. Det bør vurderes.
+- Z4-bevisene er ikke lagt inn som fordypning i temasidene. Det gjenstår.
+- Temasidene og eksamensrepetisjonen er ikke gjennomgått etter endringene i simuleringene. Øving og eksamen er ikke gjennomgått, og det er riktig etter instruksen.
+- Algoritmebanken er endret for Dijkstra, Bellman-Ford, DAG-SP, RELAX og PRINT-PATH. Resten er ikke gjennomgått på nytt.
+
+**Teknisk:** `eslint` på forelesning 10 og algoritmebanken gir ingen feil. `tsc -b` er uten feil. `npm test` gir 100/100. `vite build` bygger. Importsykluser er 0 (node-skript over 67 filer).
+
 ## Status: forelesning 11 (korteste vei fra alle til alle)
 
 Kilder: pensumheftet 2026 (K1–K3, Z1–Z10, kap. 23.1–23.2), lysarkene `forelesn11_kort` (109 PDF-sider, alle sider gjennomgått som kontaktark, og pseudokodene kontrollert på bilde), og eksamenskortene for forelesning 11 (eksamen 2023 des., 2024 des., 2024 aug.). Øvings- og eksamensgjennomgangen er utsatt til alle 14 forelesningene er ferdige, jf. instruksjonen.
