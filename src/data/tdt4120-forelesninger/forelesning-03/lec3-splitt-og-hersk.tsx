@@ -6,7 +6,12 @@ import { CL } from "../shared/felles-algoritmefigurer";
 import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "./lec3-sim";
 import { SimFrame, BOX_GREEN, BOX_GREEN_BG, rich3, VAR3, c } from "./lec3-layout";
+import { MacFrame } from "./lec3-mac";
+import { SimQuick, SimRandQuick } from "./lec3-qsort";
 import { MstPseudo } from "../shared/felles-komponenter";
+import { RekTreeFig, MtCasesFig } from "./lec3-rectree";
+import { MK, mc, Ta, Tb, Tf, Tc, Td, Tk, Te, Tg } from "./lec3-splitt-og-hersk-farger";
+export { MK };
 export { Eks, MSol } from "../shared/felles-losning";
 import { Eks, MSol } from "../shared/felles-losning";
 
@@ -224,7 +229,7 @@ export function QtNode({ T, id, labelColor, label, active }) {
     </div>
   );
 }
-export const QT_STEPS = qtSteps([9, -3, 5, 2, 6, 8, -6, 1, 3]);
+export const QT_STEPS = qtSteps([3, 8, 7, 5, 9, 4, 2, 6]);
 // Skalerer treet ned, slik at det får plass i kolonnen uten vannrett rulling. Brukes av begge Quicksort-simuleringene.
 function TreeFit({ children }) {
   const outer = React.useRef(null), inner = React.useRef(null);
@@ -308,10 +313,13 @@ const QS_VARHELP = [
 ];
 
 export function QsTreeSim() {
+  return <SimQuick />;
+}
+function QsTreeSimOld() {
   const steps = React.useMemo(() => qtFrameSteps(QT_STEPS), []);
   const fin = steps[steps.length - 1];
   return (
-    <SimFrame
+    <MacFrame
       steps={steps}
       codeLines={QS_CODE}
       pseudoMaxH="none"
@@ -326,18 +334,21 @@ export function QsTreeSim() {
 // Randomized-Quicksort: samme tre, samme starttabell og samme fargeregler som QsTreeSim. Bare pivotvalget er tilfeldig.
 // Tallfølgen er fast, så simuleringen kan gjentas. Arbeidskopien vises over treet.
 export const QT_RAND_SEQ = [0.7, 0.2, 0.5, 0.9, 0.1, 0.4, 0.6, 0.3, 0.8, 0.05, 0.55, 0.25];
-export const QT_RAND_STEPS = (() => { let k = 0; return qtSteps([9, -3, 5, 2, 6, 8, -6, 1, 3], () => QT_RAND_SEQ[k++ % QT_RAND_SEQ.length]); })();
+export const QT_RAND_STEPS = (() => { let k = 0; return qtSteps([3, 8, 7, 5, 9, 4, 2, 6], () => QT_RAND_SEQ[k++ % QT_RAND_SEQ.length]); })();
 export function QsRandSim() {
+  return <SimRandQuick />;
+}
+function QsRandSimOld() {
   // Første kjøring bruker fast tallfølge, så figuren er den samme hver gang. "Ny tilfeldig kjøring" bruker Math.random.
   const [run, setRun] = React.useState(0);
-  const steps = React.useMemo(() => qtFrameSteps(run === 0 ? QT_RAND_STEPS : qtSteps([9, -3, 5, 2, 6, 8, -6, 1, 3], Math.random)), [run]);
+  const steps = React.useMemo(() => qtFrameSteps(run === 0 ? QT_RAND_STEPS : qtSteps([3, 8, 7, 5, 9, 4, 2, 6], Math.random)), [run]);
   const fin = steps[steps.length - 1];
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 6 }}>
         <button onClick={() => setRun(r => r + 1)} style={{ minHeight: 34 }}>Ny tilfeldig kjøring</button>
       </div>
-      <SimFrame
+      <MacFrame
         key={run}
         steps={steps}
         codeLines={RQ_CODE}
@@ -372,6 +383,70 @@ export function QsCase({ title, color, rows, note, formula }) {
     </div>
   );
 }
+// Forventet kjøretid for Randomized-Quicksort. Først intuisjonen med tall, deretter den formelle utledningen (CLRS 7.4.2).
+const FV_GREEN = "#16a34a", FV_GREEN_BG = "#dcfce7", FV_RED = "#dc2626", FV_RED_BG = "#fee2e2";
+const FV_STEPS = [
+  { h: "Antall sammenligninger som en sum", goal: "$X$, antall sammenligninger.", rows: [
+    { lab: "Gi elementene navnene $z_1 < z_2 < \\ldots < z_n$ etter størrelse. $X_{ij} = 1$ hvis $z_i$ og $z_j$ sammenlignes, ellers $0$.", m: "X = \\sum_{i<j} X_{ij}" },
+    { lab: "Forventet verdi: legg sammen forventningene. Det kalles linearitet.", m: "E[X] = \\sum_{i<j} \\Pr[X_{ij} = 1]" } ] },
+  { h: "Sannsynlighet for at to elementer sammenlignes", goal: "$\\Pr[X_{ij} = 1]$.", rows: [
+    { lab: "Mellom $z_i$ og $z_j$ (med begge med) ligger $j - i + 1$ elementer. Den første pivoten som velges blant dem, avgjør om $z_i$ og $z_j$ sammenlignes. Det skjer hvis pivoten er $z_i$ eller $z_j$.", m: "\\Pr[X_{ij} = 1] = \\frac{2}{j - i + 1}" } ] },
+  { h: "Summen over alle par", goal: "$E[X]$.", rows: [
+    { lab: "Sett inn sannsynlighetene. Par med avstand $k = j - i$ er $n - k$ stykker.", m: "E[X] = \\sum_{k=1}^{n-1} (n - k)\\,\\frac{2}{k + 1}" },
+    { lab: "Hvert ledd er høyst $\\frac{2n}{k+1}$, og $\\sum_{k} \\frac{1}{k+1} = H_n$ (harmonisk tall).", m: "E[X] \\le 2n\\,H_n" },
+    { lab: "$H_n = \\Theta(\\lg n)$, så forventet antall sammenligninger er $O(n\\lg n)$.", m: "E[X] = O(n\\lg n)" } ] },
+  { h: "Kontroll med n = 4", goal: "at utregningen stemmer med tall.", rows: [
+    { lab: "Avstand 1: $(1,2), (2,3), (3,4)$, hver gir $\\frac{2}{2} = 1$. Avstand 2: $(1,3), (2,4)$, hver gir $\\frac{2}{3}$. Avstand 3: $(1,4)$ gir $\\frac{2}{4}$.", m: "E[X] = 3 \\cdot 1 + 2 \\cdot \\tfrac{2}{3} + \\tfrac{2}{4} = 4{,}83" },
+    { lab: "Øvre grense: $2nH_n = 2 \\cdot 4 \\cdot (1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4}) \\approx 16{,}7$. Og $4{,}83 \\le 16{,}7$.", m: "4{,}83 \\le 16{,}7" } ],
+    res: "Forventet tid er $\\Theta(n\\lg n)$ for alle input, siden pivoten er tilfeldig." }
+];
+
+export function QsForventetFig() {
+  const seg = (v, col, bg, flex) => (
+    <div style={{ flex, minWidth: 0, height: 34, boxSizing: "border-box", border: "2px solid " + col, background: bg, color: col, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14 }}>{v}</div>
+  );
+  const row = (parts) => <div style={{ display: "flex", gap: 4, width: "100%" }}>{parts.map((p, i) => <React.Fragment key={i}>{p}</React.Fragment>)}</div>;
+  const card = { flex: "1 1 260px", minWidth: 240, border: "1px solid var(--line)", borderRadius: 12, padding: "10px 12px", background: "var(--surface)" };
+  const lab = { fontWeight: 800, fontSize: 15, marginBottom: 6 };
+  const note = { fontSize: 14, lineHeight: 1.4, marginTop: 8 };
+  return (
+    <div style={{ margin: "14px 0" }}>
+      <div style={{ fontWeight: 800, fontSize: 17, marginBottom: 6 }}>{rt("Intuisjon: hvorfor blir forventet tid $n\\lg n$?")}</div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+        <div style={card}>
+          <div style={lab}>1. Én pivot kan splitte på to måter</div>
+          <div className="small" style={{ marginBottom: 4 }}>n = 16. Tallene er størrelsene på de to delene.</div>
+          {row([seg(8, FV_GREEN, FV_GREEN_BG, 8), seg(8, FV_GREEN, FV_GREEN_BG, 8)])}
+          <div className="small" style={{ margin: "2px 0 8px" }}>Jevn: 8 og 8. Gir god fremdrift.</div>
+          {row([seg(1, FV_RED, FV_RED_BG, 1), seg(15, FV_RED, FV_RED_BG, 15)])}
+          <div className="small" style={{ margin: "2px 0 0" }}>Ujevn: 1 og 15. Gir liten fremdrift.</div>
+        </div>
+        <div style={card}>
+          <div style={lab}>2. Halvparten av valgene er gode</div>
+          <div className="small" style={{ marginBottom: 6 }}>Pivoten er tilfeldig. Den havner i den midterste halvdelen med sannsynlighet 1/2. Da er begge delene minst en fjerdedel av n.</div>
+          {row([seg("god", FV_GREEN, FV_GREEN_BG, 1), seg("dårlig", FV_RED, FV_RED_BG, 1), seg("god", FV_GREEN, FV_GREEN_BG, 1), seg("dårlig", FV_RED, FV_RED_BG, 1)])}
+          <div style={note}>{rt("En god splitt kutter størrelsen med en fast brøkdel. Da trenger vi ca. $2\\lg n$ splitt før delene er borte, i snitt.")}</div>
+        </div>
+        <div style={card}>
+          <div style={lab}>3. Hvert nivå koster n</div>
+          <div className="small" style={{ marginBottom: 6 }}>Jevne splitt: Σ = 16 på hvert nivå. Ujevne splitt gir flere nivåer, men hvert nivå koster fortsatt n.</div>
+          {[[16], [8, 8], [4, 4, 4, 4], [2, 2, 2, 2, 2, 2, 2, 2]].map((r, k) => (
+            <div key={k} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
+              <div style={{ display: "flex", gap: 3, flex: 1 }}>{r.map((v, t) => <React.Fragment key={t}>{seg(v, "var(--blue)", "var(--blue-soft)", v)}</React.Fragment>)}</div>
+              <span style={{ fontSize: 13, fontWeight: 800, minWidth: 40 }}>Σ = 16</span>
+            </div>
+          ))}
+          <div style={note}>{rt("Totalt: ca. $2\\lg n$ nivåer, og $n$ per nivå, altså $\\Theta(n\\lg n)$.")}</div>
+        </div>
+      </div>
+      <div className="rule" style={{ marginTop: 10 }}><b>Formelt (pensum, CLRS 7.4.2):</b> {rt("Vi sjekker hvert par av elementer for seg, og teller hvor mange ganger de sammenlignes. Det gir en formel uten at vi må følge alle splitt.")}</div>
+      <Eks tittel={"Forventet antall sammenligninger i Randomized-Quicksort"}>
+        <MSol steps={FV_STEPS} />
+      </Eks>
+    </div>
+  );
+}
+
 export function QsRuntimeFig() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 10, margin: "12px 0" }}>
@@ -417,13 +492,6 @@ export function Induksjon() {
 // ---------- Rekursjonstrær ----------
 // ---------- Masterteoremet: farger og fullstendige løsninger ----------
 // Fargeskjema for matematikken. Tall som erstatter en variabel får samme farge som variabelen.
-export const MK = { a: "#0d9488", b: "#ea580c", f: "#db2777", c: "#7c3aed", d: "#ca8a04", k: "#92400e", e: "#64748b", g: "#0e7490", t1: "#2563eb", t2: "#b45309", t3: "#16a34a" };
-// MathJax-farge i RGB (0 til 1), slik at \textcolor[rgb]{...} virker
-export const mcRgb = hex => [1, 3, 5].map(i => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3)).join(",");
-export const mc = (key, s) => "\\textcolor[rgb]{" + mcRgb(MK[key]) + "}{" + s + "}";
-export const Ta = s => mc("a", s), Tb = s => mc("b", s), Tf = s => mc("f", s), Tc = s => mc("c", s);
-export const Td = s => mc("d", s), Tk = s => mc("k", s), Te = s => mc("e", s), Tg = s => mc("g", s);
-
 export function MtMath({ lines }) {
   // Hver linje er en egen matematisk linje (ingen tykk bakgrunn)
   return <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>{lines.map((s, j) => <TeX key={j} block s={s} />)}</div>;
@@ -431,44 +499,6 @@ export function MtMath({ lines }) {
 
 // Fullstendig løsning: nummererte steg, alle synlige samtidig. Hvert steg viser hva vi skal finne,
 // den generelle formelen, formelen med verdiene satt inn, mellomregningen og resultatet.
-
-// Illustrasjonene for de tre tilfellene: hvert nivå i treet koster a^i · f(n/b^i).
-// Stolpene viser hvor kostnaden ligger, og det forklarer kjøretiden.
-export const MT_FIG = [
-  { kase: 1, a: 3, b: 2, d: 1, n: 8, why: "Kostnaden per nivå vokser nedover, så bunnen dominerer: $\\Theta(n^{" + Tc("c") + "})$." },
-  { kase: 2, a: 2, b: 2, d: 1, n: 8, why: "Hvert nivå koster like mye. Det er $\\lg n$ nivåer, så $\\Theta(n\\lg n)$." },
-  { kase: 3, a: 2, b: 2, d: 2, n: 8, why: "Kostnaden per nivå synker nedover, så toppen dominerer: $\\Theta(" + Tf("f(n)") + ")$." }
-];
-// Regneeksempel som kan åpnes og lukkes. Tittelen og oppgaven er synlige når den er lukket.
-// Hele løsningen vises samtidig når den åpnes, med formler, mellomregninger, figurer og farger.
-export function MtCaseFig({ fig }) {
-  const { kase, a, b, d, n } = fig;
-  const levels = Math.round(Math.log(n) / Math.log(b)) + 1;
-  const rows = [];
-  for (let i = 0; i < levels; i++) {
-    const fv = Math.pow(n / Math.pow(b, i), d);
-    rows.push({ i, fv, cost: Math.pow(a, i) * fv });
-  }
-  const maxC = Math.max(...rows.map(r => r.cost));
-  const colHex = kase === 1 ? MK.t1 : kase === 2 ? MK.t2 : MK.t3;
-  const intro = "T(n) = " + Ta(String(a)) + "\\,T\\!\\left(\\frac{n}{" + Tb(String(b)) + "}\\right) + " + Tf("n^{" + d + "}");
-  return (
-    <div className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      <div style={{ fontWeight: 800, color: colHex }}>{rt("Tilfelle " + kase + ": " + (kase === 1 ? "bunnen av treet dominerer" : kase === 2 ? "like mye på hvert nivå" : "toppen av treet dominerer"))}</div>
-      <TeX block s={intro} />
-      <div className="small">{rt("Nivå $i$ koster $" + Ta("a") + "^{i} \\cdot " + Tf("f(n/b^{i})") + "$. Her er $n = " + n + "$.")}</div>
-      {rows.map(r => (
-        <div key={r.i} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 230 }}><TeX s={Ta(String(a)) + "^{" + r.i + "} \\cdot " + Tf(String(r.fv)) + " = " + r.cost} /></div>
-          <div style={{ flex: 1, height: 14, background: "var(--line)", borderRadius: 4, overflow: "hidden" }}>
-            <div style={{ width: (r.cost / maxC) * 100 + "%", height: "100%", background: colHex }} />
-          </div>
-        </div>
-      ))}
-      <div>{rt(fig.why)}</div>
-    </div>
-  );
-}
 
 // Viser utregningen steg for steg: ett steg per linje.
 export function Steg({ lines, style }) {
@@ -578,42 +608,22 @@ export const LECTURE3 = {
             </table>
             <div className="small muted">{rt("Konstanten $1$ kan være 2 sammenligninger i stedet for 1. Det endrer ikke svaret i $\\Theta$-notasjon.")}</div>
 
-            <h3>3. Rekursjonstreet med konkrete tall</h3>
-            <div className="rule">
-              <b>Slik tegner du treet:</b><br />
-              {rt("1. Øverst står hele problemet, med størrelse $n$.")}<br />
-              {rt("2. Under hver boks tegner du kallene den lager, med størrelsen de får.")}<br />
-              {rt("3. Kostnaden for ett kall er arbeidet utenfor kallene. Kostnaden for et nivå er antall bokser · kostnad per boks.")}<br />
-              {rt("4. Legg sammen alle nivåene. Det gir totalkostnaden.")}
-            </div>
+            <h3>3. Rekursjonstreet: først konkrete tall</h3>
+            <div className="small">{rt("Tegn treet for ett konkret tall først. Mønsteret kommer frem, og så skriver vi den generelle formelen.")}</div>
 
-            <h4>{rt("a) Bisect: $T(n) = T(\\frac{n}{2}) + 1$, med $n = 8$")}</h4>
-            <Treg rows={[
-              { bokser: ["8"], kost: "kostnad $1$", label: "Nivå 1: ett kall med størrelse 8" },
-              { bokser: ["4"], kost: "kostnad $1$", label: "Nivå 2: ett kall med størrelse 4" },
-              { bokser: ["2"], kost: "kostnad $1$", label: "Nivå 3: ett kall med størrelse 2" },
-              { bokser: ["1"], kost: "kostnad $1$", label: "Nivå 4: grunntilfellet, størrelse 1" }
-            ]} total={"Sum: $1 + 1 + 1 + 1 = 4 = \\lg 8 + 1$"} />
-            <div className="small">{rt("Hvert nivå halverer størrelsen, så nivå $i$ har størrelse $n / 2^{i-1}$. Vi er ferdige når størrelsen er 1. Det gir $\\lg n + 1$ nivåer, og hvert koster 1. Derfor er $T(n) = \\lg n + 1 = \\Theta(\\lg n)$.")}</div>
+            <h4>{rt("a) Merge-Sort: $T(n) = 2\\,T(\\frac{n}{2}) + n$, med $n = 8$")}</h4>
+            <RekTreeFig n={8} split={s => (s > 1 ? [s / 2, s / 2] : [])} f={s => s} aName="2" />
 
-            <h4>{rt("b) Merge-Sort: $T(n) = 2\\,T(\\frac{n}{2}) + n$, med $n = 8$")}</h4>
-            <Treg rows={[
-              { bokser: ["8"], kost: "$1 \\cdot 8 = 8$", label: "Nivå 1: ett kall, størrelse 8. Flettingen koster $n = 8$" },
-              { bokser: ["4", "4"], kost: "$2 \\cdot 4 = 8$", label: "Nivå 2: to kall, størrelse 4 hver" },
-              { bokser: ["2", "2", "2", "2"], kost: "$4 \\cdot 2 = 8$", label: "Nivå 3: fire kall, størrelse 2 hver" },
-              { bokser: ["1", "1", "1", "1", "1", "1", "1", "1"], kost: "$8 \\cdot 1 = 8$", label: "Nivå 4: åtte grunntilfelle, størrelse 1" }
-            ]} total={"Sum: $8 + 8 + 8 + 8 = 32 = 8\\lg 8 + 8$"} />
-            <div className="small">{rt("Nivå $i$ har $2^{i}$ kall med størrelse $n / 2^{i}$. Kostnaden er $2^{i} \\cdot \\frac{n}{2^{i}} = n$ på hvert nivå. Det er $\\lg n + 1$ nivåer, så $T(n) = n\\lg n + n = \\Theta(n\\lg n)$.")}</div>
+            <h4>{rt("b) Bisect: $T(n) = T(\\frac{n}{2}) + 1$, med $n = 8$")}</h4>
+            <RekTreeFig n={8} split={s => (s > 1 ? [s / 2] : [])} f={() => 1} aName="1" />
 
             <h4>{rt("c) Quicksort i verste tilfelle: $T(n) = T(n - 1) + n$, med $n = 5$")}</h4>
-            <Treg rows={[
-              { bokser: ["5"], kost: "kostnad $5$", label: "Nivå 1: pivot havner ytterst, så det ene kallet har størrelse 4" },
-              { bokser: ["4"], kost: "kostnad $4$", label: "Nivå 2: kallet har størrelse 4. Pivot havner ytterst, så neste kall har størrelse 3" },
-              { bokser: ["3"], kost: "kostnad $3$", label: "Nivå 3: størrelse 2" },
-              { bokser: ["2"], kost: "kostnad $2$", label: "Nivå 4: størrelse 1" },
-              { bokser: ["1"], kost: "kostnad $1$", label: "Nivå 5: grunntilfellet" }
-            ]} total={"Sum: $5 + 4 + 3 + 2 + 1 = 15 = \\frac{5 \\cdot 6}{2}$"} />
-            <div className="small">{rt("Her er nivåene ikke like store. Treet er en kjede, der hvert nivå er 1 mindre. Summen blir $1 + 2 + \\ldots + n = \\frac{n(n+1)}{2} = \\Theta(n^2)$.")}</div>
+            <RekTreeFig n={5} split={s => (s > 1 ? [s - 1] : [])} f={s => s} aName="1" />
+            <div className="small">{rt("Her er nivåene ikke like store. Treet er en kjede, der hvert nivå er 1 mindre: $5 + 4 + 3 + 2 + 1 = 15 = \\frac{5 \\cdot 6}{2}$.")}</div>
+
+            <h4>{rt("Generell formel")}</h4>
+            <div className="rule">{rt("Nivå $i$ har $" + Ta("a") + "^{i}$ kall, hver med størrelse $\\frac{n}{" + Tb("b") + "^{i}}$ og kostnad $" + Tf("f") + "\\!\\left(\\frac{n}{" + Tb("b") + "^{i}}\\right)$. Kostnaden for hele nivået er $" + Ta("a") + "^{i}\\," + Tf("f") + "\\!\\left(\\frac{n}{" + Tb("b") + "^{i}}\\right)$. Høyden er $\\log_{" + Tb("b") + "} n + 1$ nivåer, og totalen er summen over nivåene.")}</div>
+            <div className="small">{rt("Merge-Sort: $\\lg 8 + 1 = 4$ nivåer med $8$ hver, så $T(8) = 4 \\cdot 8 = 32 = n\\lg n + n$.")}</div>
 
             <h3>4. Substitusjon: gjett, og bevis med induksjon</h3>
             <div className="small">{rt("Du gjetter svaret, for eksempel fra et rekursjonstre. Så setter du inn gjetningen i rekurrensen og viser at den holder. Vi antar at $n$ er en potens av 2, så $\\frac{n}{2}$ er et helt tall.")}</div>
@@ -649,11 +659,7 @@ export const LECTURE3 = {
                 { lab: "Andre innsetting: $T(\\frac{n}{2}) = T(\\frac{n}{4}) + 1$", m: "T(n) = T\\!\\left(\\frac{n}{4}\\right) + 2" },
                 { lab: "Etter $k$ innsettinger", m: "T(n) = T\\!\\left(\\frac{n}{2^{k}}\\right) + k" },
                 { lab: "Stopp når $\\frac{n}{2^k} = 1$, det vil si $k = \\lg n$", m: "T(n) = T(1) + \\lg n = \\lg n + 1" }
-              ], res: "$T(n) = \\lg n + 1 = \\Theta(\\lg n)$." },
-              { h: "Merge-Sort: $T(n) = 2\\,T(\\frac{n}{2}) + n$", goal: "$T(n)$.", rows: [
-                { lab: "Etter $k$ innsettinger, med $" + Ta("2") + "^{k}$ kall og kostnad $n$ per nivå", m: "T(n) = " + Ta("2") + "^{k}\\,T\\!\\left(\\frac{n}{" + Tb("2") + "^{k}}\\right) + k\\,n" },
-                { lab: "Stopp når $\\frac{n}{2^k} = 1$, det vil si $k = \\lg n$, og $2^{k} = n$", m: "T(n) = n\\,T(1) + n\\lg n = n + n\\lg n" }
-              ], res: "$T(n) = n\\lg n + n = \\Theta(n\\lg n)$." }
+              ], res: "$T(n) = \\lg n + 1 = \\Theta(\\lg n)$." }
             ]} />
 
             <h3>6. Hvilken metode skal jeg bruke?</h3>
@@ -667,7 +673,7 @@ export const LECTURE3 = {
               </tbody>
             </table>
 
-            <ExamSection ids={["e25d-14", "e24a-14", "e23d-3a", "e26a-14"]} />
+            <ExamSection ids={["e25d-14", "e24a-14", "e23d-3a", "e26a-14", "e21a-6", "e23a-12", "e21d-7"]} />
           </div>
         );
       }
@@ -687,6 +693,7 @@ export const LECTURE3 = {
               <li>{rt("Gjenta med halvdelen som er igjen. Stopp når tallet er funnet, eller området er tomt.")}</li>
             </ol>
             <div className="rule"><b>Hvorfor går det?</b> {rt("Listen er sortert, så vi kan kaste hele halvdelen uten å sjekke den.")}</div>
+            <div className="rule"><b>Korrekthet (induksjon over lengden på $A[p..r]$):</b> {rt("Er $p > r$, finnes ikke $v$ der, og vi svarer NIL. Ellers er $q$ midten. Er $v = A[q]$, svarer vi $q$. Er $v < A[q]$, kan $v$ bare ligge i $A[p..q-1]$, fordi $A$ er sortert. Ellers i $A[q+1..r]$. Det rekursive kallet er korrekt etter induksjonshypotesen.")}</div>
             <SimBisect />
             <h3>Iterativ versjon: Bisect′</h3>
             <p>{rt("Den samme ideen kan skrives uten rekursjon. Det er vanligvis raskere, fordi vi slipper kostnaden ved funksjonskall. Korrektheten og kjøretiden er de samme.")}</p>
@@ -713,7 +720,7 @@ export const LECTURE3 = {
             ]} />
             </Eks>
             <div className="rule"><b>Beste og verste tilfelle:</b> {rt("hvis $v$ står akkurat midt i tabellen, er det ett kall, så kjøretiden er $\\Theta(1)$. I verste tilfelle må vi halvere til ett tall er igjen, og da er kjøretiden $\\Theta(\\lg n)$.")}</div>
-            <ExamSection ids={[]} />
+            <ExamSection ids={["e19a-5"]} />
           </div>
         );
       }
@@ -725,21 +732,10 @@ export const LECTURE3 = {
             <div className="rule"><b>Å flette</b> {rt("betyr å slå sammen to sorterte lister til én sortert liste, ved å ta det minste av de to første tallene hele tiden.")}</div>
             <div className="rule"><b>Kjernen:</b> {rt("del i to på midten, sorter hver halvdel rekursivt, og flett de sorterte halvdelene til én.")}</div>
             <div className="rule"><b>Vaktpost:</b> {rt("$\\infty$ sist i $L$ og $R$ gjør at vi ikke trenger å sjekke om en halvdel er tom. Den største verdien i den andre halvdelen blir valgt til slutt, og $\\infty$ blir aldri valgt.")}</div>
+            <div className="rule"><b>Korrekthet (induksjon over lengden):</b> {rt("Er $p \\ge r$, er segmentet sortert. Ellers er $A[p..q]$ og $A[q+1..r]$ sortert etter induksjonshypotesen. MERGE skriver alltid det minste av de gjenværende elementene, og vaktpostene $\\infty$ gjør at en tom halvdel aldri blir valgt. Da er $A[p..r]$ sortert.")}</div>
+            <div className="rule"><b>Styrker og svakheter:</b> {rt("$\\Theta(n\\lg n)$ i alle tilfeller, også verste. Svakheten er at flettingen trenger en ekstra tabell på $n$ plasser, så den sorterer ikke på stedet.")}</div>
             <SimMerge />
-            <Eks tittel={"Utregning: T(n) = 2T(n/2) + Θ(n)"}>
-            <MSol steps={[
-              { h: "Rekurrensen", goal: "$T(n)$.", rows: [
-                { lab: "Generell formel: to kall på halvparten, og flettingen koster $\\Theta(n)$", m: "T(n) = 2\\,T\\!\\left(\\frac{n}{2}\\right) + \\Theta(n)" }
-              ]},
-              { h: "Kostnaden per nivå", goal: "kostnaden på ett nivå.", rows: [
-                { lab: "Nivå $i$ har $2^i$ bokser, og hver har størrelse $\\frac{n}{2^i}$", m: "2^i \\cdot \\frac{n}{2^i} = n" },
-                { lab: "Antall nivåer: $\\frac{n}{2^k} = 1$, så $k = \\lg n$. Nivåene går fra $0$ til $\\lg n$.", m: "\\lg n + 1 \\text{ nivåer}" }
-              ]},
-              { h: "Legg sammen nivåene", goal: "$T(n)$.", rows: [
-                { lab: "Utregning", m: "T(n) = n + n + \\ldots + n = n\\,(\\lg n + 1) = n\\lg n + n" }
-              ], res: "$T(n) = \\Theta(n\\lg n)$." }
-            ]} />
-            </Eks>
+            <div className="small">{rt("Rekurrensen og løsningen står i tema 2. Her ser vi hvor kostnaden kommer fra, linje for linje.")}</div>
             <Eks tittel={"Kjøretid for Merge-Sort, linje for linje"}>
             <RuntimeDerivation title="Merge-Sort" code={[["1", "if p ≥ r"], ["2", "return"], ["3", "q = ⌊(p + r)/2⌋"], ["4", "MERGE-SORT(A, p, q)"], ["5", "MERGE-SORT(A, q + 1, r)"], ["6", "MERGE(A, p, q, r)"]]} cols={["Generelt", "Med n = 4"]} rows={[{ line: "1", code: "if p ≥ r", counts: ["$2n - 1$", "7"], why: "hvert kall, også bunnkallene, sjekker linje 1" }, { line: "2", code: "return", counts: ["$n$", "4"], why: "bare bunnkallene, med ett element" }, { line: "3", code: "q = ⌊(p + r)/2⌋", counts: ["$n - 1$", "3"], why: "bare kall som deler" }, { line: "4", code: "MERGE-SORT(A, p, q)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling, venstre" }, { line: "5", code: "MERGE-SORT(A, q + 1, r)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling, høyre" }, { line: "6", code: "MERGE(A, p, q, r)", counts: ["$n \\lg n$", "8"], why: "flettingen koster $n$ per nivå, og det er $\\lg n$ nivåer" }]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "orange", "6": "pink" }} sums={["Totalt: [[blue:$(2n - 1)$]] + [[purple:$n$]] + [[teal:$(n - 1)$]] + [[orange:$2(n - 1)$]] + [[pink:$n \\lg n$]] = $n\\lg n + 6n - 4$", "Med $n = 4$: $7 + 4 + 3 + 6 + 8 = 28$. Flettingen: $4$ i roten og $2 + 2$ i de to kallene under, til sammen $8$."]} result="Θ(n lg n) i alle tilfeller, fordi flettingen dominerer." />
             </Eks>
@@ -758,6 +754,8 @@ export const LECTURE3 = {
             <h3>{rt("Randomized-Quicksort")}</h3>
             <div className="rule">{rt("Samme prosess, men pivot er et tilfeldig valgt tall i delen. Det valgte tallet bytes bakerst i en arbeidskopi, og så partisjonerer vi som vanlig.")}</div>
             <QsRandSim />
+<div className="rule"><b>Korrekthet (løkkeinvarianten i PARTITION):</b> {rt("Til enhver tid gjelder: $A[p..i] \\le x$, $A[i+1..j-1] > x$, og $A[r] = x$. Når løkken er ferdig, står pivot på plass $q = i + 1$, med alt til venstre $\\le x$ og alt til høyre $> x$. Quicksort sorterer så begge delene rekursivt, og da er $A[p..r]$ sortert. (CLRS 7.1, s. 184–185.)")}</div>
+            <div className="rule"><b>Styrker og svakheter:</b> {rt("Sorterer på stedet, og er ofte raskest i praksis. Svakheten er $\\Theta(n^2)$ i verste tilfelle, for eksempel på sortert input. Randomized-Quicksort gjør at det ikke finnes et fast verste input.")}</div>
             <h3>{rt("Kjøretid")}</h3>
             <Eks tittel={"Utregning: verste og typisk tilfelle"}>
             <MSol steps={[
@@ -773,6 +771,7 @@ export const LECTURE3 = {
             ]} />
             </Eks>
             <QsRuntimeFig />
+            <QsForventetFig />
             <ExamSection ids={["e26a-4", "e24d-16"]} />
           </div>
         );
@@ -788,7 +787,7 @@ export const LECTURE3 = {
         return (
           <div>
             <div className="rule"><b>Hva brukes det til?</b> {rt("Til å løse rekurrenser på formen $T(n) = a\\,T(n/b) + f(n)$: et problem deles i $a$ deler, hver $b$ ganger mindre, og $f(n)$ er arbeidet utenfor de rekursive kallene. Pensum: læringsmål C6.")}</div>
-            <div className="rule"><b>Når på eksamen?</b> {rt("Når rekurrensen står i oppgaven og har denne formen. Passer den ikke, må du først bruke substitusjon eller rekursjonstre (se e25d-15 nederst).")}</div>
+            <div className="rule"><b>Når på eksamen?</b> {rt("Når rekurrensen står i oppgaven og har denne formen. Passer den ikke, må du først bruke substitusjon eller rekursjonstre (tema 2).")}</div>
 
             <h3>1. Standardformen</h3>
             <MtMath lines={[STD, FG]} />
@@ -828,10 +827,9 @@ export const LECTURE3 = {
                 <tr><td>{<TeX s={mc("t3", "3")} />}</td><td>{<TeX s={Tf("f(n)") + " = \\Omega\\!\\left(n^{" + Tc("c") + "+" + Te("\\varepsilon") + "}\\right),\\quad " + Te("\\varepsilon") + " > 0,\\quad \\text{og regulariteten holder}"} />}</td><td>{<TeX s={"\\Theta\\!\\left(" + Tf("f(n)") + "\\right)"} />}</td></tr>
               </tbody>
             </table>
-            <MtCaseFig fig={MT_FIG[0]} />
-            <MtCaseFig fig={MT_FIG[1]} />
-            <MtCaseFig fig={MT_FIG[2]} />
-
+            <h3>3b. Hvorfor gir hvert tilfelle sitt svar?</h3>
+            <div className="small">{rt("Vannskillen $" + Tc("n^{\\log_b a}") + "$ er kostnaden for bunnen av treet. Sammenlign den med $" + Tf("f(n)") + "$, og les av hvor kostnaden per nivå ligger.")}</div>
+            <MtCasesFig />
             <h3>4. Den forenklede metoden med d og k</h3>
             <div className="rule">{rt("Du kan skrive $f(n) = n^{d}\\lg^{k} n$ bare når $f(n)$ er $\\Theta$ av en potens av $n$ ganget med en potens av $\\lg n$. Eksemplene under er slike. Dette gjelder ikke for $f(n) = 2^n$ eller $f(n) = n\\sin n$. Da bruker du de formelle betingelsene i tabellen direkte.")}</div>
             <div className="rule">{rt("Med $f(n) = \\Theta(n^{d}\\lg^{k} n)$ følger tilfellene av $d$ mot $c$: $d < c$ gir tilfelle 1, $d = c$ gir tilfelle 2 (med $k \\ge 0$), og $d > c$ gir tilfelle 3. Ved $d \\neq c$ kan du velge $\\varepsilon = \\frac{|c-d|}{2}$, slik at betingelsen med $\\varepsilon$ holder.")}</div>
@@ -960,34 +958,9 @@ export const LECTURE3 = {
             ]} />
             </Eks>
 
-<Eks tittel={"E. Bisect: $T(n) = T(n/2) + 1$"}>
-            <MSol steps={[
-              { h: "Finn a, b, f(n), d og k", goal: "$a$, $b$, $f(n)$, $d$ og $k$.", rows: [
-                { lab: "Generell formel", m: STD },
-                { lab: "Rekurrensen fra oppgaven", m: sub("1", "2", "", "1") },
-                { lab: "Les av verdiene", m: Ta("a") + " = " + Ta("1") + ",\\quad " + Tb("b") + " = " + Tb("2") + ",\\quad " + Tf("f(n)") + " = " + Tf("1") },
-                { lab: "Generell form, og innsatt: $1 = n^{0}\\lg^{0} n$", m: FG + " \\quad\\Rightarrow\\quad " + Tf("1") + " = n^{" + Td("0") + "}\\lg^{" + Tk("0") + "} n \\quad\\Rightarrow\\quad " + Td("d") + " = " + Td("0") + ",\\; " + Tk("k") + " = " + Tk("0") }
-              ]},
-              { h: "Regn ut c", goal: "$c$.", rows: [
-                { lab: "Generell formel", m: CG + ",\\qquad " + Tb("b") + "^{" + Tc("c") + "} = " + Ta("a") },
-                { lab: "Innsatt", m: Tc("c") + " = \\log_{" + Tb("2") + "} " + Ta("1") + ",\\qquad " + Tb("2") + "^{" + Tc("c") + "} = " + Ta("1") },
-                { lab: "Utregning: $2^0 = 1$", m: Tb("2") + "^{" + Tc("c") + "} = " + Tb("2") + "^{0} = " + Ta("1") + " \\quad\\Rightarrow\\quad " + Tc("c") + " = 0" }
-              ], res: "$c = 0$." },
-              { h: "Sammenlign d og c", goal: "tilfellet.", rows: [
-                { lab: "Innsatt", m: Td("0") + " = " + Tc("0") + " \\quad\\Rightarrow\\quad d = c" },
-                { lab: "Tilfelle 2 krever $f(n) = \\Theta(n^{c}\\lg^{k} n)$ med $k \\ge 0$. Her: $1 = \\Theta(n^{" + Tc("0") + "}\\lg^{" + Tk("0") + "} n)$, og $" + Tk("0") + " \\ge 0$.", m: Tf("1") + " = \\Theta\\!\\left(n^{" + Tc("0") + "}\\lg^{" + Tk("0") + "} n\\right)" }
-              ], res: "tilfelle 2, med $k = 0$." },
-              { h: "Svar", goal: "$T(n)$.", rows: [
-                { lab: "Svarformel for tilfelle 2", m: "T(n) = \\Theta\\!\\left(n^{" + Tc("c") + "}\\lg^{" + Tk("k") + "+1} n\\right)" },
-                { lab: "Innsatt", m: "T(n) = \\Theta\\!\\left(n^{" + Tc("0") + "}\\lg^{" + Tk("0") + "+1} n\\right)" },
-                { lab: "Utregning: $n^{0} = 1$ og $\\lg^{1} n = \\lg n$", m: "T(n) = \\Theta(\\lg n)" }
-              ], res: "$T(n) = \\Theta(\\lg n)$." }
-            ]} />
-            </Eks>
-
             <h3>7. Eksamensoppgaver</h3>
             <div className="small">{rt("Eksamen 2026 oppgir $\\log_2 3 \\approx 1{,}5496$ som hint. Riktig verdi er $\\log_2 3 \\approx 1{,}585$. Svaret $\\Theta(n^{\\log_2 3})$ gjelder.")}</div>
-            <ExamSection ids={["e26a-13", "e25d-15", "e24d-11"]} />
+            <ExamSection ids={["e26a-13", "e25d-15", "e24d-11", "e23d-3b", "e22d-7", "e17d-c"]} />
           </div>
         );
       }
@@ -999,7 +972,7 @@ export const LECTURE3 = {
             <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene under er fra øving 3 og hører til forelesning 3. Du øver på sorteringsbegrepene, Partition og Merge på konkrete tall, og på rekurrenser med masterteoremet, rekursjonstrær og substitusjon. Løsningene følger løsningsforslaget lf-03.")}</div>
             <div className="rule"><b>Slik jobber du:</b> {rt("Prøv først uten å se på svaret. Velg svaret, og les løsningen etterpå. Hvis du bruker masterteoremet, følg de fem stegene i tema 6.")}</div>
             <div className="warn"><b>Utelatt fra denne siden:</b> {rt("Kodeoppgavene 9 og 11 (Python), og oppgavene 20, 23 og 24. Oppgave 20 bruker variabelskifte, som ikke er i pensum.")}</div>
-            <ExamSection title="Øvingsoppgaver til forelesning 3" ids={["o3-2", "o3-3", "o3-4", "o3-5", "o3-6", "o3-7", "o3-8", "o3-10", "o3-12", "o3-13", "o3-14", "o3-15", "o3-16", "o3-17", "o3-18", "o3-19", "o3-21", "o3-22"]} />
+            <ExamSection title="Øvingsoppgaver til forelesning 3" ids={["o3-2", "o3-3", "o3-4", "o3-5", "o3-6", "o3-7", "o3-8", "o3-10", "o3-12", "o3-13", "o3-14", "o3-15", "o3-16", "o3-17", "o3-18", "o3-19", "o3-20", "o3-21", "o3-22"]} />
           </div>
         );
       }
