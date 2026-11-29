@@ -2807,3 +2807,26 @@ Denne rekkefølgen gjelder for alle forelesninger og alle simuleringer, og den o
 - Øvingsoppgaver og eksamensoppgaver er ikke gjennomgått, i tråd med instruksen.
 
 *Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
+
+## Permanent pedagogisk referanse (gjelder forelesning 10–14 og sluttkontrollen)
+
+**Rekkefølgen av kilder er uendret:** pensumheftet, foreleserens lysark (pseudokode og temainndeling), CLRS 4. utgave, deretter nettressurser for pedagogisk inspirasjon. Nettressurser erstatter ikke pensum eller pseudokode.
+
+**Pedagogiske referanser:**
+- **Foreleserens egne visualiseringer** (lysarkene) er utgangspunktet for figurer og simuleringer.
+- **Insertion-Sort** (forelesning 1) er referansen for fargekoding, variabelpanel, korte forklaringer og sammenheng mellom figur, kode og tekst.
+- **AlgoMonster** (algo.monster) er referansen for hvordan kode, variabler, datastrukturer og beregninger vises samtidig. Det er videoen «Learn Dynamic Programming with Animations – Full Course for Beginners», og den er studert i denne runden via skjermbilde.
+- **AlgoMaster** (algomaster.io/animations/dsa/dijkstra) er studert for Dijkstra. Den har en tydelig inndataboks, teller for steg, og én linje som forklarer hvert steg.
+- **VisuAlgo**, **USFCA Galles** og **Algorithm Visualizer** brukes til å søke etter etablerte visualiseringer for hver algoritme.
+
+**Observasjoner fra AlgoMonster-videoen (dynamisk programmering, min cost climbing stairs):**
+- Kodepanelet er mørkt, med syntaksfarger og en tydelig aktiv linje.
+- Variablene vises som bokser med sin verdi, og hver variabel har en egen farge. Den samme fargen brukes i figuren (`prev2`, `prev1`, `current`).
+- Indekser står i fargede sirkler under elementene, og de samme indeksene brukes i koden.
+- Tids- og minnekompleksitet står som etiketter på skjermen.
+
+**Hva vi bruker av dette:** farger som er konsekvente mellom figur, variabelpanel og kode; variabelverdier vist i figuren; én kort forklaring per steg; indekser og noder merket likt som i kode. Vi kopierer ikke mørkt design. Studienotaters lys- og mørk modus beholdes.
+
+**Praktiske eksempler:** der det gir pedagogisk mening, introduseres algoritmen med et enkelt problem, for eksempel steder koblet med veier der kantvektene er avstand eller kostnad. Den samme grafen brukes til pseudokoden og fremgangsmåten. Dette er ikke gjort ennå for forelesning 10.
+
+*Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
