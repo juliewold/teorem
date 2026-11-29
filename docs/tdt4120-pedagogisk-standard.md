@@ -21,7 +21,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 4 Rangering i lineær tid | Ferdig for Julies gjennomgang 2026-11-29. Lokalt committet, ikke pushet. Kilder, øving 4 og eksamenskort er kontrollert (se `docs/tdt4120-pensumkontroll-forelesning-4.md`). |
 | 5 Rotfestede trestrukturer | Godkjent av Julie 2026-11-29. Pensumkontroll, gjenstående avvik og kontroller: `docs/tdt4120-pensumkontroll-forelesning-5.md`. |
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-29. Lokalt committet, ikke pushet. Gjenstående mindre avvik: `docs/tdt4120-pensumkontroll-forelesning-6.md`. |
-| 7–14 | Ikke startet. Tas i nye chatter, i rekkefølge 7 … 14, etter standarden under. |
+| 7 Grådige algoritmer | Godkjent av Julie 2026-11-29. Lokalt committet i små commits, ikke pushet. Gjenstående avvik og eksamenskort som flyttes: `docs/tdt4120-pensumkontroll-forelesning-7.md`. |
+| 8–14 | Ikke startet. Tas i nye chatter, i rekkefølge 8 … 14, etter standarden under. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -204,13 +205,47 @@ Den faktiske nettsiden er hovedkilden for visuell kontroll. Automatiske tester o
 - Åpne den faktiske nettsiden før endring, og igjen etter hver vesentlige endring. Gå gjennom alle steg i alle simuleringer,
   alle temasider, Mac-bredde (1440 × 900) og liggende iPad (1180 × 820), og lys og mørk modus (appens eget temaknapp,
   ikke `colorScheme`, som ikke virker på appen).
-- Forelesningssidene krever innlogging. Ikke logg inn for Julie, og ikke lag testkontoer uten å spørre. Hvis siden ikke kan
-  åpnes, bruk en midlertidig forhåndsvisning med samme `ForelesningerApp` og `forelesninger.css`, og skriv i pensumkontrollen
-  at den er brukt. Forhåndsvisningen slettes før commit.
+- Forelesningssidene krever innlogging (Supabase). Fremgangsmåten for å nå den faktiske nettsiden står under «Tilgang til den
+  faktiske nettsiden». Ikke logg inn for Julie, ikke lag testkontoer, og ikke endre autentisering eller sikkerhetsinnstillinger.
+  En midlertidig forhåndsvisning brukes bare hvis den faktiske siden ikke kan nås. Den skal da gjengi samme `ForelesningerApp`
+  og `forelesninger.css`, og den slettes før commit.
 - Sjekk også smal panel og 375 px, og tabletbredde (768 px) i stående format.
 - Les konsollen. Den skal være ren.
+- Steg-for-steg-kontrollen (tekst som overlapper, tekst utenfor figuren, vannrett overflow) tar ca. 1 sekund per steg i panelet.
+  Kjør den som bakgrunnsjobb som lagrer resultatet i en variabel på siden, og les resultatet etterpå. En lang kommando
+  blir tidsavbrutt. Hash-endring i en åpen side re-rendrer ikke forelesningen, så last siden på nytt for hver rute (F7).
 - Automatisk overlapp- og kuttkontroll er et supplement. Det visuelle gjennomsynet er det som avgjør. Skriptet fant flere
   feil som ikke var synlige ved stikkprøver (F3, F6).
+
+## Tilgang til den faktiske nettsiden
+
+Slik får du tilgang til forelesningene på den faktiske nettsiden. Fremgangsmåten er testet i forelesning 7 (2026-11-29).
+
+1. Start utviklingsserveren med `preview_start` og navnet `studienotater` (definert i `.claude/launch.json`). Porten er 5180 hvis
+   den er ledig. Ellers velger verktøyet en annen port, som vises i starteresultatet. I forelesning 7 ble porten 5183.
+2. Åpne `http://localhost:<port>/studienotater/#/fag/tdt4120/forelesninger/f<N>` i den innebygde nettleseren. Temaene er
+   `…/f<N>/<temanummer>`, og oversikten er `…/f<N>` uten temanummer.
+3. Innlogging er en Supabase-økt som ligger i nettleserens lagring for den adressen. Den innebygde nettleseren har sin egen
+   lagring. Hvis siden sender til `/logg-inn`, må Julie logge inn én gang i den innebygde nettleseren, selv. Ikke skriv inn
+   passord eller kontoopplysninger for henne. Når økten er på plass, fungerer senere kontroller uten nye innlogginger.
+4. Hash-endring i en åpen side re-rendrer ikke forelesningen. Last siden på nytt med `location.reload()` etter hvert rutebytte.
+5. Mørk modus: bruk appens eget temaknapp (månesymbolet i topplinjen). Ikke `colorScheme`.
+6. Skjermbredder: `resize_window` med 1440 × 900 (Mac), 1180 × 820 (iPad liggende) eller 375 × 812 (telefon). Nullstill med
+   `preset: desktop` når du er ferdig.
+
+## Erfaringer fra forelesning 7 (pedagogisk)
+
+- **Motseksempel før bevis.** For en grådig regel vises et lite motseksempel før formelle bevis. Mynter 1, 3 og 4 for beløpet 6
+  er et eksempel som viser at det lokalt beste valget ikke alltid er det globalt beste.
+- **Bytteargumentet som figur.** Før det formelle beviset vises bytte-argumentet som tall og en figur. Det gjelder «a2 bytt mot a1»
+  i aktivitetsutvelgelse og «frekvens · dybde» i Huffman. Den formelle versjonen står i en sammenleggbar boks.
+- **Ett tre per tema.** Når en algoritme både bygger og dekoder, bruker dekodingen samme tre som byggingen. Ellers må studenten
+  holde styr på to trær. Dekodingssimuleringen i forelesning 7 bruker derfor Huffman-treet.
+- **Kildeprioritet ved avvik.** Når CLRS og lysarkene har ulike tall (aktivitetsutvelgelse, s8 = 7 i CLRS og 8 i lysarkene), beholdes
+  lysarkenes verdi. Avviket skrives i pensumkontrollen.
+- **Eksamenstrikset.** Hvert tema slutter med en kort linje som forklarer hvordan oppgaven kjennes igjen. Eksamenskortene
+  kommer etter den.
+- **Kjøretider.** Hver kjøretid har en synlig setning i temaet. Utledningen står i en sammenleggbar boks.
 
 ## Teknisk gjeld og fallgruver
 

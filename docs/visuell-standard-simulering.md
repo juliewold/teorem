@@ -76,6 +76,11 @@ Hver forelesning har en fargefil: `forelesning-03/lec3-splitt-og-hersk-farger.ts
 
 Avvik som er kjent og ikke rettet: se nederst. Forelesning 4 har `n` rosa og `A` turkis, og forelesning 6 har `x` grønnturkis.
 
+**Forelesning 7** (2026-11-29, `forelesning-07/lec7-farger.tsx`, `VCOL7`): `A` grønnturkis (valgte aktiviteter), `k` fuchsia,
+`m` gul-amber, `s` cyan (starttid), `f` indigo (sluttid), `i` blå, `n` skiferblå (antall tegn), `Q` oliven (køen), `x` rose
+(første tre i Huffman), `y` lime (andre tre), `z` rosa (ny node), `freq` brun (frekvens), `rest` turkis (ledig plass), `verdi` grønn.
+`x` er rose som i forelesning 3–5, og `n` er skiferblå som i forelesning 5 og 6.
+
 ### Regler for farger
 
 - **Rolle og farge.** Samme rolle har samme farge. En ny rolle får en ledig farge, og den dokumenteres.
@@ -192,3 +197,23 @@ Disse er ikke rettet, fordi de krever et valg fra Julie eller en endring i godkj
 - **Mac-komponent:** forelesning 1 og 3 bruker `MacKode`, forelesning 5 og 6 bruker `Mac5`.
 - **Forelesning 4:** kallstripen står inne i simuleringen. Forelesning 5 og 6 har den på temasiden.
 - **Markup:** tre ulike syntakser for tall i tekst (se punkt 5). Ny forelesning bruker én konsekvent.
+- **Forelesning 7:** fraksjonell ryggsekk har ingen Mac-kodevindu, fordi lysarkene ikke har pseudokode for den (2026-11-29).
+  Alle andre simuleringer i forelesning 7 bruker `Mac5` gjennom `Sim7` (`lec7-felles.tsx`).
+
+## 12. Erfaringer fra forelesning 7 (2026-11-29)
+
+- **Felles ramme `Sim7`** (`forelesning-07/lec7-felles.tsx`) følger forelesning 6: figur til venstre (skalert med `FitFig`),
+  Mac-kodevindu, variabelpanel og gul boks til høyre. Under 820 px legges delene under hverandre. Grunnoppsettet er ikke endret.
+  Det som er nytt, er at `F7Player` bare er en innpakning rundt `Sim7`, slik at simuleringsdataene kan brukes uendret.
+- **Statiske figurer har bakgrunn fra temaet.** Bakgrunner og tekst skal bruke `var(--surface)` og `var(--fg)`. Hardkodede lyse
+  farger ga ulesbar tekst i mørk modus (forkastede stolper i aktivitetsutvelgelse og tidslinjene i `lec7-figurer.tsx`).
+- **Forkastede elementer** vises med stiplet kant og samme bakgrunn og tekstfarge som resten. Det er ikke en egen grå farge.
+- **Variabelpanelet:** verdibokser som er lange lister, bryter over linjer og vokser i høyden. Faste høyder ga tekst utenfor
+  rammen (prioritetskøen Q i Huffman).
+- **Huffman:** løvnoder viser bokstaven. Indre noder viser summen av frekvensene, ikke de sammenslåtte bokstavene, slik at
+  «ABCDEF:90» blir «sum 90». Køen viser brikker på formen «BOKSTAV = frekvens».
+- **Fraksjonell ryggsekk:** sekken er et felles segment-bar på W kg. Tatt vekt er fargelagt, ledig kapasitet er stripet,
+  og en delvis gjenstand er stripet i sin egen farge. Gjenstandskortene viser v, w og v/w, og en rad viser sorteringen.
+- **Temanavn i navigasjonen** holdes korte (under ca. 20 tegn). Lange navn ga høye rader i oversikten.
+- **Konsollen:** `createRoot`-advarsler kom fra den midlertidige forhåndsvisningen, ikke fra forelesningen. En ny fane er
+  nødvendig for å lese konsollen rent.
