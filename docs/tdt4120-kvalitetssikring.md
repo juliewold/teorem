@@ -88,7 +88,7 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
 | 7 Grådige algoritmer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter til samlet sluttkontroll». Statuslogg: «Status: forelesning 7, pedagogisk kutt av tekst (2026-11-28)». |
 | 8 Traversering av grafer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter forelesning 8». Statuslogg: «Status: forelesning 8, runde 4». |
-| 9 Minimale spenntrær | Ikke godkjent. Klar for godkjenning med restpunkter. Statuslogg: «Status: forelesning 9, runde 3 (2026-11-29, klar for godkjenning med restpunkter)». |
+| 9 Minimale spenntrær | Godkjent av Julie 2026-11-29, med restpunkter. Restpunktene tas under sluttkontrollen etter forelesning 14. Statuslogg: «Status: forelesning 9, runde 3 (2026-11-29, godkjent med restpunkter)». |
 | 10–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
@@ -1676,7 +1676,9 @@ Valget: noder som sirkler, kø og kallstakk som bokser, og d/f ved hver node. De
 - `tsc -b`, `npm test` (100/100), `vite build` og `eslint .` (0 feil, 3 eksisterende advarsler).
 - Dev-serveren er startet på nytt på port 5180 etter tillatelse. Den gamle prosessen ble stoppet. Vite-cachen i `node_modules/.vite` er slettet, og den bygges på nytt.
 
-## Status: forelesning 9, runde 3 (2026-11-29, klar for godkjenning med restpunkter)
+## Status: forelesning 9, runde 3 (2026-11-29, godkjent med restpunkter)
+
+**Godkjent av Julie 2026-11-29.** Simuleringer og temasider er ikke endret etter godkjenningen. Restpunktene under er ikke blokkerende, og de tas under sluttkontrollen etter forelesning 14.
 
 Kilder: samme som runde 2 (pensumheftet 2026 for I1–I6 og Z1–Z10, lysarkene `forelesn09_kort`, og nettleserkontroll). Øvingsoppgaver og eksamensoppgaver er ikke gjennomgått, jf. instruksen.
 
