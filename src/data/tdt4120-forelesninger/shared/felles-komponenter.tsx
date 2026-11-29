@@ -306,6 +306,7 @@ export function MultiExamCard({ card }) {
       <div className="orig">
         <div className="orig-label">Original oppgavetekst</div>
         {card.text.map((p, k) => <p key={k}>{rt(p)}</p>)}
+        {card.figure && <div className="exam-fig" style={{ margin: "8px 0", maxWidth: 420 }}>{card.figure}</div>}
         {card.code && (
           <div className="pseudo" style={{ marginTop: 8 }}>
             {card.code.map((c, k) => <span className="ln" key={k}>{colorPseudo(c)}</span>)}
@@ -383,6 +384,7 @@ export function SingleExamCard({ card }) {
       <div className="orig">
         <div className="orig-label">Original oppgavetekst</div>
         {card.text.map((p, k) => <p key={k}>{rt(p)}</p>)}
+        {card.figure && <div className="exam-fig" style={{ margin: "8px 0", maxWidth: 420 }}>{card.figure}</div>}
         {card.code && (
           <div className="pseudo" style={{ marginTop: 8 }}>
             {card.code.map((c, k) => <span className="ln" key={k}>{colorPseudo(c)}</span>)}
