@@ -13,6 +13,7 @@ og ingen Babel-kompilering i nettleseren.
 | Sti | Innhold |
 |---|---|
 | `forelesning-01/` … `forelesning-14/` | Temaer, forklaringer, pseudokode og simuleringer for én forelesning. |
+| `shared/felles-tallboks.tsx` | Felles tallbokser (`ValueBox`, `IndexLabel`, `TB_ROLE`) for alle forelesninger. |
 | `forelesning-02a/`, `forelesning-02b/` | Forelesning 2a og 2b. Begge har støttestoff, se `lec2a.tsx` og `lec2b.tsx`. |
 | `shared/` | Felles komponenter og simulatorer. Brukes av flere forelesninger. |
 | `eksamen/` | Eksamenskort (`EXAM_CARDS_PART_*`). Kortene er delt etter kildefil, ikke etter forelesning. Feltet `lecture` sier hvilken forelesning kortet hører til. |
@@ -25,6 +26,18 @@ og ingen Babel-kompilering i nettleseren.
 
 Siden som vises er `src/pages/subjects/ForelesningerPage/ForelesningerPage.tsx`. Den lastes med `lazy`
 i `src/App.tsx`, så koden bare hentes når en forelesningsside åpnes.
+
+## Forelesning 1 som referanse
+
+Forelesning 1 er referansen for struktur, visuell standard og kildekontroll. Se:
+
+- `docs/tdt4120-pedagogisk-standard.md`: prinsipper, struktur, kildekrav og arbeidsrutiner.
+- `docs/visuell-standard-simulering.md`: visuell standard, tallbokser og kodevindu.
+- `docs/tdt4120-pensumkontroll-forelesning-1.md`: pensumkontroll med status per mål.
+
+Filene i `forelesning-01/`: `lec1-temaer.tsx` (temaer og rekkefølge), `lec1-insertion-sim.tsx` (referansesimuleringen),
+`lec1-mac-kode.tsx` (kodevindu), `lec1-kjoretid.tsx` (kjøretid), `lec1-asymptotikk.tsx` (asymptotisk notasjon),
+`lec1-intro.tsx` (brute force og induksjonsstigen).
 
 ## Hvordan jobbe med én forelesning
 
@@ -47,7 +60,7 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
   gjort om til hex-farger i `shared/felles-komponenter.tsx`.
 - **Overlapp med temasidene.** TDT4120 har også temasider i `src/data/curriculum/lessons/tdt4120/`. Innholdet
   overlapper delvis. Det er ikke samordnet.
-- **Eksamensinnhold delvis kontrollert.** Forelesning 1 er gjennomgått mot lysarkene. Eksamenskortene for 2023 og 2024
+- **Eksamensinnhold delvis kontrollert.** Forelesning 1 er kontrollert mot lysarkene, pensumet og alle kortene (se `docs/tdt4120-pensumkontroll-forelesning-1.md`). Eksamenskortene for 2023 og 2024
   er kontrollert mot løsningsforslagene. Kortene for 2022, 2025 og 2026 er ikke kontrollert (se `NOTES.md` i zip-pakken).
 
 ## Opphavsrett og publisering
