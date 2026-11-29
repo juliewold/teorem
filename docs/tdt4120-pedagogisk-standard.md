@@ -16,7 +16,8 @@ arbeidet ut fra denne filen og dokumentene den viser til. Les dem i denne rekkef
 | 2 | Ikke startet. Til slutt, etter 3–14. |
 | 3 Splitt og hersk | Revidert 2026-11-29: simuleringene er godkjent, rekursjonstrær og masterteorem er omarbeidet, pensumkontrollen er fullført (se `docs/tdt4120-pensumkontroll-forelesning-3.md`). Klar for Julies godkjenning. |
 | 4 Rangering i lineær tid | Ferdig for Julies gjennomgang 2026-11-29. Lokalt committet, ikke pushet. Kilder, øving 4 og eksamenskort er kontrollert (se `docs/tdt4120-pensumkontroll-forelesning-4.md`). |
-| 5–14 | Ikke startet. Tas i nye chatter, i rekkefølge 5, 6 … 14, etter standarden under. |
+| 5 Rotfestede trestrukturer | Godkjent av Julie 2026-11-29. Pensumkontroll, gjenstående avvik og kontroller: `docs/tdt4120-pensumkontroll-forelesning-5.md`. |
+| 6–14 | Ikke startet. Tas i nye chatter, i rekkefølge 6 … 14, etter standarden under. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -302,3 +303,78 @@ Bruk denne listen før en forelesning starter. Hvert punkt peker til der detalje
 - Eksamenskortenes fargeformler (`xc`) bruker samme farger som figurene (`MK`), slik at en formel og en figur får samme farge.
 - Automatisk overlappskontroll: elementene merkes med `data-chk`, og et skript tester overlapp, kutting og etiketter utenfor sitt bånd for hvert steg.
 - Lysarkets farger for masterteoremet (a blå, b rød, f(n) teal, vannskillen fiolett) brukes i alle figurer og formler.
+
+## Erfaringer fra forelesning 5 (2026-11-29): gjelder alle kommende forelesninger
+
+Dette er regler som skal følges fra første forsøk. Julie har bedt om at de ikke gjentas.
+
+**Oversikt og læringsmål**
+- Lange læringsmål brytes over flere linjer. Hele målet og lenken til temaet skal være synlig, uten horisontal scrolling eller avkuttet tekst. Tabellen har klassen `goals` (`forelesninger.css`).
+- Original ordlyd fra pensumheftet beholdes.
+
+**Statiske begreper: illustrasjoner, ikke simuleringer**
+- Begreper som rot, løv, forelder, barn, deltre, dybde og høyde vises som kompakte, statiske figurer ved siden av hverandre, med samme lille tre i alle figurene.
+- Hver figur fremhever ett begrep med tydelige farger, og har én kort forklaring. Ikke beskriv noder og kanter i tekst når figuren allerede viser dem.
+- Lag ikke interaktive simuleringer av statiske begreper, når en enkel illustrasjon forklarer dem bedre.
+
+**Algoritmeintroduksjon utenfor simuleringen**
+- Forklaringen står på temasiden, rett før simuleringen, og ikke i kallstripen inne i simuleringsboksen. Den skal kort si hva algoritmen gjør, hvorfor vi bruker den, hva input er, hva parameterne betyr, hva den returnerer og hva den endrer.
+- Skill mellom returnerer og endrer. TREE-INSERT endrer treet, men returnerer ikke et tre.
+- Variabelpanelet under pseudokoden viser fortsatt de aktuelle verdiene.
+
+**Pseudokode og layout**
+- Hele pseudokoden vises uten intern scrolling. Ingen linjer fjernes eller forkortes. Simuleringen, pseudokoden, variabelpanelet og den gule boksen skal være synlige samtidig på Mac og liggende iPad (1180 × 820).
+
+**Steg**
+- Linjer som hører sammen i pseudokoden vises i samme steg. Et steg kan ha flere aktive linjer. Ikke lag ett steg per linje når det gir mikrosteg uten pedagogisk verdi.
+
+**Minne og pekere (E3)**
+- Forklar at et tre lagres i minnet som noder med nøkkel og pekere, og vis sammenhengen med det tegnede treet med fargematchende piler. Forklar hva en peker er, og hva NIL betyr.
+- Første barn og neste søsken står bare i lysarkene, og merkes slik.
+
+**Nettleserkontroll er obligatorisk**
+- Åpne den faktiske nettsiden før endringer, og igjen etter hver vesentlige endring. Gå gjennom alle simuleringssteg, alle temasider, Mac og iPad, lys og mørk modus. En midlertidig forhåndsvisning er et supplement, ikke en erstatning.
+- Automatiske tester og overlappskontroll alene er ikke nok.
+
+## Visuell kontroll er obligatorisk (forelesning 5, 2026-11-29)
+
+Julie vil ikke måtte oppdage de samme visuelle feilene i hver forelesning. Derfor gjelder dette for alle kommende forelesninger:
+
+- Den faktiske nettsiden kontrolleres før og etter hver vesentlige endring, og alle steg i alle simuleringer gjennomgås i lys og mørk modus, på Mac og på liggende iPad. Det er ikke nok med en midlertidig forhåndsvisning eller automatiske tester.
+- Fargene følger den felles variabelfargestandarden i `docs/visuell-standard-simulering.md`. Samme variabel har samme farge i pseudokode, variabelpanel, figur, gul boks, markører og algoritmeintroduksjon.
+- Lange læringsmål brytes over flere linjer i oversikten, uten horisontal scrolling eller avkuttet tekst.
+- Algoritmeintroduksjonen står på temasiden før simuleringen. Den forklarer hva algoritmen gjør, hvorfor, input, parametre, hva den returnerer og hva den endrer. Simuleringen viser figur, pseudokode, variabelpanel og gul boks.
+- Statiske begreper vises som små, statiske figurer ved siden av hverandre, ikke som simuleringer.
+- Build, lint, tester og en ren konsollkontroll kjøres etter siste endring.
+
+## Samlet sjekkliste for kommende forelesninger (erfaringer fra forelesning 1, 3, 4 og 5)
+
+Denne listen samler reglene som er dokumentert over. Den erstatter ikke detaljene, men skal brukes før en forelesning sendes til godkjenning. Sjekkpunktene er obligatoriske.
+
+**Referanse og kilder**
+- Insertion-Sort (forelesning 1, tema 4) er fargereferansen. Den åpnes på den faktiske nettsiden før arbeidet starter.
+- Pensumheftet, lysarkene (sidene rendres, ikke bare tekst), CLRS, øvinger og eksamener med løsningsforslag sjekkes før endring.
+
+**Pedagogikk**
+- Full dekning av læringsmålene, på riktig undervisningsdybde: «kjenne til» gir figur og kort forklaring, «forstå» gir simulering og hovedargument.
+- Lange læringsmål brytes over flere linjer i oversikten. Ingen horisontal scrolling.
+- Statiske begreper (for eksempel trebegreper og pekere) vises som små, statiske figurer ved siden av hverandre. Ikke lag interaktive simuleringer av dem.
+- Algoritmeintroduksjonen står på temasiden før simuleringen, med konkrete verdier: hva algoritmen gjør, hvorfor den brukes, input, parametre, hva den returnerer og hva den endrer. Ikke gjenta det som står i simuleringen. Skriv for en nybegynner som ikke kjenner algoritmen fra før.
+- Korte forklaringer i den gule boksen: én linje med sammenligning eller utregning, og én linje med handling eller svar.
+
+**Visuelt**
+- Hver variabel har én farge, og den samme fargen brukes i pseudokoden, variabelpanelet, figuren, markørene, den gule boksen og introduksjonen (`docs/visuell-standard-simulering.md`).
+- Trenoder er runde. Arrayelementer er firkanter, og indekser er avrundede piller.
+- Hele pseudokoden vises uten intern scrolling. Lange linjer brytes, ikke kuttes.
+- Simuleringen, pseudokoden, variabelpanelet og den gule boksen skal være synlige samtidig på Mac og liggende iPad (1180 × 820).
+- Irrelevante elementer dempes. Aktive elementer har tydelig fyll, ramme og tallfarge.
+
+**Verifisering**
+- Den faktiske nettsiden undersøkes visuelt underveis i arbeidet, ikke bare ved slutten. Alle steg gjennomgås, i lys og mørk modus, på Mac og liggende iPad.
+- Automatiske sjekker (fargekontroll, overlapp, kutting, generator) er nyttige, men er ikke nok alene.
+- Build, lint, tester og en ren konsollkontroll kjøres etter siste endring.
+- Gjenstående kontroller og avvik skrives ærlig i pensumkontrollen for forelesningen.
+
+**Avvik fra denne listen i eldre forelesninger**
+- Forelesning 4 har kallstripe inne i simuleringen. Forelesning 5 flytter algoritmeintroduksjonen ut av simuleringen. Forelesning 4 er ikke endret i denne runden, og kan samordnes senere etter Julies valg.
+

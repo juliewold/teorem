@@ -161,3 +161,52 @@ Disse er gjeldende for alle kommende forelesninger. Se også `docs/tdt4120-pedag
 - **Beslutningstre:** ingen Mac-kodevindu. Hver node viser de tallene som sammenlignes, og den følgte stien er uthevet.
 - **Kontroll før commit** (i tillegg til punktene over): overlapp- og kuttkontroll for alle steg i lys og mørk modus, på 1180 × 820 og 1440 × 900. Kontrollen gjøres med et midlertidig skript, og det slettes før commit.
 
+## Erfaringer fra forelesning 5 (2026-11-29): gjelder alle kommende forelesninger
+
+- **Trenoder er runde** (sirkler). Arrayelementer er firkantede bokser. Indekser er avrundede piller. Poster som viser flere pekerfelt kan være rektangulære. Dette gjelder alle trær, også binære søketrær og hauger.
+- **Samme element har samme farger i tre og array:** fyll, rammefarge og tallfarge er identiske for samme element i figuren over.
+- **Pseudokoden vises uten scrolling**, og simuleringen med pseudokode og variabelpanel skal være synlig samtidig på liggende iPad (1180 × 820). Mål høyden av hele simuleringen etter at introduksjonen er flyttet ut.
+- **Linjer som hører sammen** vises i ett steg (flere aktive linjer i pseudokoden).
+- **Pekerfigurer** bruker fargematchende piler fra feltet til noden det peker på. Pekere står i rektangulære poster.
+- **Figurer for statiske begreper** er små og ved siden av hverandre, med samme tre i alle. Hver figur fremhever ett begrep.
+
+## Fargematching og visuell kontroll (forelesning 5, 2026-11-29): obligatorisk for alle kommende forelesninger
+
+**Referansen** er Insertion-Sort i forelesning 1 (tema 4), på den faktiske nettsiden. Der har `key` lilla farge i pseudokoden, variabelpanelet, figuren og den gule boksen, og `i` og `j` har sine egne farger i alle fire.
+
+**Én farge per variabel.** Variabelnavnet bestemmer fargen. Samme farge brukes i:
+- pseudokoden (kodevinduet),
+- variabelpanelet,
+- figuren (tallbokser, indekspiller og markører),
+- den gule forklaringsboksen, også overskriften, sammenligninger, utregninger og tallbokser,
+- algoritmeintroduksjonen på temasiden.
+
+Fargene er de delte variablene `--v-*` (`shared/felles-farger.ts`), slik at de også fungerer i mørk modus. Forelesning 5 har denne tabellen, i `forelesning-05/lec5-farger.tsx`:
+
+| Variabel | Farge | Variabel | Farge |
+|---|---|---|---|
+| `i` | blå | `key`, `z` | lilla |
+| `l` | cyan | `x` | rosa |
+| `r` | grønn | `y` | brun |
+| `m` | gul-amber | `n` | skiferblå |
+| `k` | fuchsia | `max` | turkis |
+
+Tilstander i figuren: bytt er oransje (`--v-j`), og ferdig sortert er grønn (`--green`).
+
+**Markører.** Når flere variabler peker på samme node eller plass, vises hver variabel med sin egen fargede markør, med navnet i variabelfargen. Indekser er piller, verdier er firkanter i tabellen og runde noder i treet.
+
+**Gul boks.** Alle tall og variabler i forklaringen bruker samme farge og form som i figuren. Forklaringen er kort: én linje med sammenligning eller utregning, og én linje med handling eller svar. Ikke gjenta det som allerede står i sammenligningen.
+
+**Steg.** Linjer som hører sammen i pseudokoden vises i samme steg. Ett steg viser nøyaktig det som skjer i figuren.
+
+**Kontroll før godkjenning, for hvert steg i hver simulering:**
+1. Automatisk fargekontroll: teksten i pseudokoden, variabelpanelet og markørene har samme farge som variabelen (lys og mørk modus).
+2. Automatisk overlapp- og kuttkontroll i figuren.
+3. Visuell kontroll i den faktiske nettsiden, i lys og mørk modus, på Mac-bredde og liggende iPad (1180 × 820), med skjermbilder av de vanskeligste stegene.
+4. Faglig kontroll: pseudokodelinjen, variabelverdiene, figurens tilstand og den gule forklaringen stemmer i hvert steg.
+5. Build, lint, tester og en ren konsollkontroll etter siste endring.
+
+Generator-kontroll og automatiske tester er nyttige, men erstatter ikke visuell kontroll i nettleseren.
+
+**Samlet fargestandard (variabler).** Se tabellen under «Fargematching og visuell kontroll (forelesning 5)». Den er den samme for alle forelesninger der variabelnavnene brukes. Ved nye variabler velges en farge fra de delte `--v-*`-variablene, og den dokumenteres i forelesningens farge-fil.
+
