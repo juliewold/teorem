@@ -1,21 +1,22 @@
 // @ts-nocheck
 import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter";
-import { PseudoBlock } from "../forelesning-02a/lec2a";
+import { Mac5 } from "../forelesning-05/lec5-mac";
 import { SimFraksjonell } from "./lec7-simuleringer";
 import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";
 import { SimDecode } from "./lec7-decode";
+import { CoinFig, ExchangeFig, ActCounterFig, HuffBytteFig } from "./lec7-figurer";
+import { VCODE7, WIN7 } from "./lec7-farger";
 
 // ---------- Forelesning 7: Grådige algoritmer ----------
-// Pensum: kap. 15 (innledning og 15.1–15.3). Læringsmål G1–G4 og Z1–Z10 (dekningstabellen står i kvalitetsdokumentet).
-// Eksamensoppgaven om antenner (e26a-19) er flyttet til eksamensmaterialet som gjennomgås etter forelesning 14. Den er ikke et G-mål.
-// Pseudokodene er gjengitt som på lysarkene (forelesn07_kort): Greedy-Activity-Selector (trykt 138–145),
-// Huffman (trykt 214–224) og Decode-PFC (trykt 149–157). Stabil matching (Gale–Shapley) er på lysarkene,
-// men ikke i F7-pensum, og er utelatt.
+// Pensum: kap. 15 i CLRS 4. utgave (innledning og 15.1–15.3). Læringsmål G1–G4 (pensumheftet, side 9).
+// Lysarkene (forelesn07_kort) styrer rekkefølgen og pseudokoden for Greedy-Activity-Selector, Rec-Act-Sel, Huffman og Decode-PFC.
+// Den fraksjonelle ryggsekken har ingen pseudokode på lysarkene. Stabil matching (Gale–Shapley) er ikke i G1–G4, og er utelatt.
+// Eksamensoppgaven om antenner (e26a-19) hører til eksamensmaterialet etter forelesning 14.
 //
-// Lesemål per tema: først «Må kunne» med hvorfor, så simuleringen og korte setninger.
-// Korrekthetsbevis, kjøretidsutledninger og mellomsteg ligger i sammenleggbare bokser («Fordyp»).
+// Prinsippet for hvert tema: først det eleven må kunne, og hvorfor. Så figur eller simulering. Så korte setninger
+// som forklarer hvorfor hvert valg er riktig. Bare formelle bevis og utledninger står i sammenleggbare bokser.
 
-// Sammenleggbar boks: innholdet er lukket til leseren åpner den.
+// Sammenleggbar boks: bare for utledninger og formelle bevis. Intuisjonen står alltid synlig.
 function Fordyp({ tittel, children }) {
   return (
     <details className="fl-fold">
@@ -35,131 +36,112 @@ function Maa({ kunne, hvorfor }) {
   );
 }
 
+// Eksamenstrikset for temaet: hvordan du kjenner igjen oppgaven.
+function Trikset({ children }) {
+  return <div className="rule"><b>Eksamenstrikset:</b> {rt(children)}</div>;
+}
+
+// Lysarkets pseudokode for Rec-Act-Sel (lysark 90–99). Vises i Mac-kodevindu, med hele koden synlig.
+const REC_ACT_CODE = [
+  { hdr: true, t: "Rec-Act-Sel(s, f, k, n)" },
+  { n: "1", ln: 1, t: "m = k + 1" },
+  { n: "2", ln: 2, t: "while m ≤ n and s[m] < f[k]" },
+  { n: "3", ln: 3, t: "  m = m + 1" },
+  { n: "4", ln: 4, t: "if m ≤ n" },
+  { n: "5", ln: 5, t: "  S = Rec-Act-Sel(s, f, m, n)" },
+  { n: "6", ln: 6, t: "  return {a_m} ∪ S" },
+  { n: "7", ln: 7, t: "else return ∅" }
+];
+
 export const LECTURE7 = {
   no: "7", title: "Grådige algoritmer", themes: [
     {
-      id: 1, title: "Grådighet: hva er det?", C: function T7t1() {
+      id: 1, title: "Grådig valg", C: function T7t1() {
         return (
           <div>
-            <Maa kunne="forklare hva grådig betyr, og de tre stegene i designmetoden. Skille grådighetsegenskapen fra optimal delstruktur." hvorfor="på eksamen må du begrunne at en grådig regel er riktig, og ikke bare bruke den." />
-            <div className="rule"><b>Grådig:</b> ta det valget som ser best ut akkurat nå, og løs en mindre instans av samme problem. Vi ser aldri tilbake.</div>
-            <h3>Designmetoden: tre steg</h3>
+            <Maa kunne="forklare hva et grådig valg er, og hvorfor det beste valget akkurat nå ikke alltid gir den beste løsningen totalt. Gjøre designmetoden i tre steg." hvorfor="G1 og G2. Alle de andre temaene bruker det samme resonnementet." />
+            <p>En grådig algoritme gjør <b>ett valg om gangen</b>. Den tar det som ser best ut akkurat nå, og løser det som er igjen som en mindre instans av samme problem. Den ser aldri tilbake.</p>
+            <p>Hvorfor går det ikke alltid bra? Se på mynter 1, 3 og 4, og beløpet 6:</p>
+            <CoinFig />
+            <p>Grådig tar 4 først, fordi det er størst. Så må vi ta 1 og 1, altså tre mynter. Men 3 og 3 gir også 6, med to mynter. <b>Det lokalt beste valget var ikke det globalt beste.</b> Den grådige regelen er bare riktig når vi kan bevise at valget aldri skader.</p>
+            <h3>Designmetoden i tre steg</h3>
             <ol className="plain">
-              <li>Formuler problemet slik at vi tar ett valg, og ett delproblem gjenstår.</li>
+              <li>Formuler problemet slik at vi gjør <b>ett valg</b>, og det blir ett mindre delproblem.</li>
               <li><b>Grådighetsegenskapen:</b> det finnes en optimal løsning som tar det grådige valget.</li>
               <li><b>Optimal delstruktur:</b> resten av en optimal løsning er optimal for delproblemet.</li>
             </ol>
-            <div className="warn"><b>Snubletråd:</b> grådighetsegenskapen alene gir ikke optimalitet. Du trenger også optimal delstruktur.</div>
-            <Fordyp tittel="Grådig eller dynamisk programmering?">
-              <div style={{ overflowX: "auto" }}><table className="tab">
-                <thead><tr><th></th><th><span style={{ color: "#2563eb" }}>Grådig</span></th><th><span style={{ color: "#7c3aed" }}>Dynamisk programmering</span></th></tr></thead>
-                <tbody>
-                  <tr><td><b>Valg</b></td><td>{rt("Ett valg, tatt med én gang")}</td><td>{rt("Prøv alle valg, og velg det beste")}</td></tr>
-                  <tr><td><b>Delinstanser</b></td><td>{rt("Løs én mindre instans")}</td><td>{rt("Løs alle delinstansene")}</td></tr>
-                  <tr><td><b>Tabell</b></td><td>{rt("Ingen")}</td><td>{rt("Ja, svarene lagres")}</td></tr>
-                </tbody>
-              </table></div>
-            </Fordyp>
-            <Fordyp tittel="To måter å begrunne et grådig valg">
-              <ul className="plain">
-                <li><b>Bytteargument</b> (lysark 62–67): ta en optimal løsning, og bytt inn det grådige valget uten å gjøre den dårligere.</li>
-                <li><b>Forsprang:</b> bygg den grådige løsningen og en annen løsning samtidig. Vis at den grådige aldri faller bak.</li>
-              </ul>
-            </Fordyp>
-            <ExamSection ids={["o7-4", "o7-2"]} />
+            <p>Steg 2 og 3 må begge være på plass. Grådighetsegenskapen alene sier bare at <i>det første</i> valget er trygt.</p>
+            <div className="warn"><b>Snubletråd:</b> grådighetsegenskapen gir ikke optimalitet alene. Du trenger også optimal delstruktur, slik at vi kan fortsette å velge grådig.</div>
+            <Trikset>Har oppgaven en tabell eller liste der du skal velge ut noe, og et valg som kan gjøres med én gang? Tenk grådig først. Prøv et lite motseksempel før du stoler på regelen (tema 5).</Trikset>
+            <ExamSection ids={["e18a-4", "o7-2", "o7-3"]} />
           </div>
         );
       }
     },
     {
-      id: 2, title: "Eksempel: ryggsekk", C: function T7t2() {
+      id: 2, title: "Fraksjonell ryggsekk", C: function T7t2() {
         return (
           <div>
-            <Maa kunne="gi den grådige regelen for fraksjonell ryggsekk, og forklare hvorfor den ikke virker for 0-1." hvorfor="ryggsekken er G3-eksempelet, og kontrasten viser når grådighet holder." />
-            <ul className="plain">
-              <li><b>Inn:</b> verdier $v_i$, vekter $w_i$ og kapasitet $W$.</li>
-              <li><b>Ut:</b> brøk $0 \le x_i \le 1$ per gjenstand, med $\sum w_i x_i \le W$ og $\sum v_i x_i$ størst mulig.</li>
-            </ul>
-            <div className="rule"><b>Grådig valg:</b> {rt("ta først gjenstanden med høyest verdi per kilo, $v_i / w_i$. Den siste tas som brøkdel.")}</div>
+            <Maa kunne="velge gjenstander etter verdi per kilo, ta en brøkdel av den siste, og fylle sekken helt ut." hvorfor="G3. Eksamen 2026 aug. 9 er akkurat denne oppgaven, og den er tydelig med tall." />
+            <p><b>Problemet:</b> en sekk har kapasitet $W$. Hver gjenstand har en verdi $v$ og en vekt $w$. Vi kan ta en brøkdel av en gjenstand. Målet er størst mulig samlet verdi.</p>
+            <p><b>Tenk deg et glass:</b> fyll det med dyreste drikke først. Når den dyreste er brukt opp, hell litt av den neste.</p>
             <SimFraksjonell />
-            <div className="rule"><b>Huskeregel:</b> {rt("kan vi dele gjenstander, er grådig etter kilopris optimal. Kan vi ikke dele, er den ikke det. 0-1 løses med dynamisk programmering i $\\Theta(nW)$.")}</div>
-            <Fordyp tittel="Eksempel: tre gjenstander og W = 50">
-              <div style={{ overflowX: "auto" }}><table className="tab">
-                <thead><tr><th>Gjenstand</th><th>Vekt</th><th>Verdi</th><th>Verdi per kilo</th></tr></thead>
-                <tbody>
-                  <tr><td>1</td><td>10</td><td>60</td><td>6</td></tr>
-                  <tr><td>2</td><td>20</td><td>100</td><td>5</td></tr>
-                  <tr><td>3</td><td>30</td><td>120</td><td>4</td></tr>
-                </tbody>
-              </table></div>
-              <ul className="plain">
-                <li>{rt("Fraksjonell: gjenstand 1 og 2 hele, vekt $30$, verdi $160$. Det er $20$ kg igjen, og $\\frac{20}{30} \\cdot 120 = 80$. Totalt $240$.")}</li>
-                <li>{rt("0-1: gjenstand 2 og 3 veier $50$ og gir $100 + 120 = 220$. Den grådige regelen gir $160$ her, så den feiler.")}</li>
-              </ul>
-            </Fordyp>
-            <Fordyp tittel="Korrekthet: bytteargument">
-              <p>{rt("La $A$ være en optimal løsning der gjenstand 1 (høyest kilopris) ikke er tatt fullt ut. Da finnes det en gjenstand $j$ med lavere kilopris som er med i $A$. Bytt $\\delta$ kilo av $j$ mot $\\delta$ kilo av gjenstand 1. Vekten er den samme, og verdien går ikke ned, fordi kiloprisen til gjenstand 1 er minst like høy. Altså finnes det en optimal løsning som tar gjenstand 1 fullt ut. Resten er en mindre instans av samme type.")}</p>
+            <h3>Hvorfor ta høyest verdi per kilo?</h3>
+            <p>Hvert kilo i sekken bør være så verdifullt som mulig. Hvis vi har et kilo av en gjenstand med lav verdi per kilo, kan vi bytte det mot et kilo av en med høyere verdi per kilo. Vekten er den samme, og verdien øker. Derfor tar vi først den med høyest verdi per kilo, og fyller opp til sekken er full.</p>
+            <div className="rule"><b>Slik løser du oppgaven:</b> {rt("1) regn ut $v/w$ for hver gjenstand. 2) sorter synkende. 3) ta hele gjenstander til neste ikke får plass. 4) ta brøkdelen av den siste, slik at sekken blir full.")}</div>
+            <Fordyp tittel="Korrekthet: bytteargument (formelt)">
+              <p>{rt("La $A$ være en optimal løsning der gjenstand $g$ med høyest $v/w$ ikke er tatt fullt ut. Da finnes en gjenstand $j$ med lavere $v/w$ som er med i $A$. Bytt $\\delta$ kilo av $j$ mot $\\delta$ kilo av $g$. Vekten er den samme, og verdien går ikke ned, fordi $v_g / w_g \\ge v_j / w_j$. Altså finnes det en optimal løsning som tar $g$ fullt ut. Resten er en mindre instans av samme type, og da gjelder optimal delstruktur.")}</p>
             </Fordyp>
             <p><b>Kjøretid:</b> {rt("$\\Theta(n \\lg n)$. Sorteringen er det dyreste steget, og grådigheten selv koster $\\Theta(n)$.")}</p>
             <Fordyp tittel="Slik finner du kjøretiden">
               <RuntimeDerivation title="fraksjonell ryggsekk" code={[["1", "sorter etter v[i] / w[i], synkende"], ["2", "rest = W"], ["3", "for hver gjenstand i sortert rekkefølge"], ["4", "  ta med min(w[i], rest) av gjenstand i"], ["5", "  rest = rest − min(w[i], rest)"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink" }} rows={[{ line: "1", code: "sorter etter kilopris", counts: ["$\\Theta(n \\lg n)$"], why: "sortering" }, { line: "2", code: "rest = W", counts: ["1"], why: "konstant" }, { line: "3", code: "for hver gjenstand", counts: ["$n$"], why: "én runde per gjenstand" }, { line: "4", code: "ta med så mye vi får plass til", counts: ["$n$"], why: "konstant arbeid" }, { line: "5", code: "rest = rest − …", counts: ["$n$"], why: "konstant arbeid" }]} sums={["[[blue:$\\Theta(n \\lg n)$]] + [[purple:$1$]] + [[teal:$n$]] + [[orange:$n$]] + [[pink:$n$]] = [[green:$\\Theta(n \\lg n)$]]"]} result="$\\Theta(n \\lg n)$." />
             </Fordyp>
+            <Trikset>Ordene «brøk», «del», «kontinuerlig» eller «fraksjonell» betyr grådig etter verdi per kilo. Hvis gjenstander ikke kan deles, er det DP (tema 5).</Trikset>
             <ExamSection ids={["e26a-9"]} />
           </div>
         );
       }
     },
     {
-      id: 3, title: "Eksempel: aktivitetsutvelgelse", C: function T7t3() {
+      id: 3, title: "Aktivitetsutvelgelse", C: function T7t3() {
         return (
           <div>
-            <Maa kunne="velge aktiviteten som slutter tidligst og ikke overlapper, og utføre algoritmen på et eksempel. Kjøretiden, og at input må være sortert etter sluttid." hvorfor="dette er G3-eksempelet, og det viser hvordan en god grådig regel ser ut." />
-            <div className="rule"><b>Grådig valg:</b> velg aktiviteten som slutter tidligst, og som ikke overlapper de valgte. Hopp over alle som starter før den er ferdig.</div>
-            <p>{rt("Input: starttider $s_i$ og sluttider $f_i$, sortert etter sluttid. Output: en størst mulig mengde ikke-overlappende aktiviteter.")}</p>
+            <Maa kunne="velge aktiviteten som slutter tidligst og ikke overlapper de valgte, følge algoritmen på en tabell, og forklare hvorfor input må være sortert etter sluttid." hvorfor="G3. Øving og eksamen gir en tabell med starttider og sluttider, og du må kjøre algoritmen på den." />
+            <p><b>Problemet:</b> ett rom, og mange aktiviteter som vil bruke det. Hver aktivitet har en starttid $s$ og en sluttid $f$. Vi vil velge flest mulig som ikke overlapper, altså der hver starter etter at den forrige er ferdig.</p>
             <SimActivitySelector />
-            <div className="rule"><b>Hvorfor sluttid, og ikke varighet?</b> Den som slutter tidligst etterlater mest tid til de andre. Regelen «ta den kortest» feiler (tema 5).</div>
-            <Fordyp tittel="Rekursiv versjon: Rec-Act-Sel (lysark 90–99)">
-              <p>{rt("Den velger den første lovlige aktiviteten etter $a_k$, og løser resten rekursivt. Den iterative versjonen over er en omskriving av denne.")}</p>
-              <PseudoBlock title="Rec-Act-Sel(s, f, k, n)" lines={["m = k + 1", "while m ≤ n and s[m] < f[k]", "  m = m + 1", "if m ≤ n", "  S = Rec-Act-Sel(s, f, m, n)", "  return {a_m} ∪ S", "else return ∅"]} />
-              <div style={{ overflowX: "auto" }}><table className="tab">
-                <thead><tr><th>Kall</th><th>Sjekker (s[m] &lt; f[k])</th><th>Velger</th></tr></thead>
-                <tbody>
-                  <tr><td>k = 0 (a0 med f = 0)</td><td>{rt("a1: $1 < 0$? nei")}</td><td>{rt("$a_1$")}</td></tr>
-                  <tr><td>k = 1 ($f = 4$)</td><td>{rt("a2: $3 < 4$? ja. a3: $0 < 4$? ja. a4: $5 < 4$? nei")}</td><td>{rt("$a_4$")}</td></tr>
-                  <tr><td>k = 4 ($f = 7$)</td><td>{rt("a5: $3<7$, a6: $5<7$, a7: $6<7$ ja. a8: $8<7$? nei")}</td><td>{rt("$a_8$")}</td></tr>
-                  <tr><td>k = 8 ($f = 11$)</td><td>{rt("a9: $8<11$, a10: $2<11$ ja. a11: $12<11$? nei")}</td><td>{rt("$a_{11}$")}</td></tr>
-                  <tr><td>k = 11</td><td>{rt("$m = 12 > n$, så else")}</td><td>{rt("$\\emptyset$")}</td></tr>
-                </tbody>
-              </table></div>
-              <p>{rt("Resultatet er $\\{a_1, a_4, a_8, a_{11}\\}$, samme som den iterative versjonen. Vi kaller med $k = 0$ og en fiktiv $a_0$ med $f[0] = 0$ (CLRS-konvensjonen, ikke på lysarkene).")}</p>
+            <h3>Hvorfor den som slutter tidligst?</h3>
+            <p>Den aktiviteten som slutter tidligst, etterlater mest tid til de andre. Når vi har valgt den, blir det bare aktiviteter som starter etter den som er igjen. Se tema 5 for hva som skjer hvis vi velger den korteste i stedet.</p>
+            <h3>Hvorfor er det riktig? (bytte)</h3>
+            <p>{rt("Anta en optimal løsning som ikke tar den første aktiviteten $a_1$. Bytt den første aktiviteten i løsningen med $a_1$. Siden $a_1$ slutter tidligst, overlapper den ikke noe som kommer etter. Løsningen har like mange aktiviteter, så den er fortsatt optimal.")}</p>
+            <ExchangeFig />
+            <Fordyp tittel="Den rekursive versjonen (lysark 90–99)">
+              <p>{rt("Rec-Act-Sel velger den første lovlige aktiviteten etter $a_k$, og løser resten rekursivt. Den iterative versjonen over er en omskriving av denne.")}</p>
+              <Mac5 lines={REC_ACT_CODE} active={[]} title="Rec-Act-Sel(s, f, k, n)" varColors={VCODE7} winVars={WIN7} codeFont="clamp(12px, 2.4vw, 15px)" />
             </Fordyp>
-            <Fordyp tittel="Korrekthet: grådighetsegenskapen">
-              <p>{rt("La $a_1$ være aktiviteten som slutter tidligst. Ta en optimal løsning $A$. Hvis $a_1 \\notin A$, bytt den første aktiviteten $b$ i $A$ med $a_1$. Siden $f_1 \\le f_b$, starter alle de andre i $A$ ved eller etter $f_b \\ge f_1$, og overlapper derfor ikke $a_1$. Antallet forblir det samme. Altså finnes det en optimal løsning som tar $a_1$.")}</p>
-            </Fordyp>
-            <Fordyp tittel="Korrekthet: optimal delstruktur">
-              <p>{rt("Når $a_1$ er valgt, står igjen de aktivitetene som starter etter $f_1$. Dette er en mindre instans. En optimal løsning for den, pluss $a_1$, er optimal for hele problemet.")}</p>
-            </Fordyp>
-            <p><b>Kjøretid:</b> {rt("$\\Theta(n)$ når aktivitetene er sortert, og $\\Theta(n \\lg n)$ med sortering. Forutsetningen er at input er sortert etter sluttid.")}</p>
+            <p><b>Kjøretid:</b> {rt("$\\Theta(n)$ når aktivitetene er sortert, og $\\Theta(n \\lg n)$ med sortering. Input må være sortert etter sluttid.")}</p>
             <Fordyp tittel="Slik finner du kjøretiden">
               <RuntimeDerivation title="aktivitetsutvelgelse" code={[["1", "A = {a1}"], ["2", "k = 1"], ["3", "for m = 2 to n"], ["4", "  if s[m] ≥ f[k]"], ["5", "    A = A ∪ {a_m}"], ["6", "    k = m"], ["7", "return A"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink", "6": "green", "7": "blue" }} rows={[{ line: "1", code: "A = {a1}", counts: ["1"], why: "konstant" }, { line: "2", code: "k = 1", counts: ["1"], why: "konstant" }, { line: "3", code: "for m = 2 to n", counts: ["$n - 1$"], why: "én runde per aktivitet" }, { line: "4", code: "if s[m] ≥ f[k]", counts: ["$n - 1$"], why: "én sjekk per runde" }, { line: "5", code: "A = A ∪ {a_m}", counts: ["$\\le n - 1$"], why: "høyst én gang per aktivitet" }, { line: "6", code: "k = m", counts: ["$\\le n - 1$"], why: "følger linje 5" }, { line: "7", code: "return A", counts: ["1"], why: "konstant" }]} sums={["[[teal:$n - 1$]] + [[orange:$n - 1$]] + [[pink:$\\le n - 1$]] + [[green:$\\le n - 1$]] = [[green:$\\Theta(n)$]] gitt sortering"]} result="$\\Theta(n)$ gitt sortering." />
             </Fordyp>
-            <ExamSection ids={["e23d-11", "o7-5"]} />
+            <Trikset>En tabell med starttider og sluttider, og et spørsmål om flest mulig som ikke overlapper. Sorter etter sluttid, først, og kjør algoritmen linje for linje.</Trikset>
+            <ExamSection ids={["e23d-11", "o7-5", "o7-6"]} />
           </div>
         );
       }
     },
     {
-      id: 4, title: "Eksempel: Huffman", C: function T7t4() {
+      id: 4, title: "Huffman-koder", C: function T7t4() {
         return (
           <div>
-            <Maa kunne="bygge en Huffman-kode ved å slå sammen de to minste trærne, dekode en bitstreng med kodetreet, og regne ut antall bit." hvorfor="G4 er Huffman-koding, og oppgaven er å lage koden og regne ut hvor mange bit den bruker." />
-            <div className="rule"><b>Prefiksfri kode:</b> ingen kode er begynnelsen på en annen, så vi kan dekode uten skilletegn. Venstre kant gir 0, høyre kant gir 1, og tegnene står i bladene. Koden for et tegn er stien fra roten.</div>
-            <h3>Dekoding</h3>
+            <Maa kunne="forklare hvorfor vanlige tegn bør ha korte koder, bygge Huffman-treet ved å slå sammen de to minste, lese av koder fra treet og dekode en bitstreng, og regne ut antall bit." hvorfor="G4. Oppgavene spør om koden for ett tegn, om dekoding, eller om antall bit i en fil." />
+            <p><b>Problemet:</b> vi vil kode tegn som bits. Med fast lengde trenger seks tegn tre bit hver. Men hvis E er mye vanligere enn Z, er det bedre å gi E en kort kode og Z en lang. Det kalles variabel lengde.</p>
+            <p><b>Prefiksfri kode:</b> ingen kode er begynnelsen på en annen. Da kan vi lese bitene uten skilletegn. Treet gjør dette synlig: <b>venstre kant er 0, høyre kant er 1</b>, og koden for et tegn er bitene fra roten ned til bladet.</p>
+            <h3>Dekoding: les koden fra treet</h3>
             <SimDecode />
-            <h3>Bygg treet</h3>
+            <h3>Bygg treet: slå sammen de to minste</h3>
+            <p>Grådig regel: de to sjeldneste tegnene (de to minste i køen) får lengst kode, så de slås sammen først under en ny node. Den nye noden har summen av frekvensene, og settes tilbake i køen som om den var ett tegn.</p>
             <SimHuffman />
             <h3>Hvor mange bit?</h3>
-            <div className="rule"><b>Slik finner du kodene:</b> gå fra roten ned til bladet, og les bitene du passerer. Kodelengden er dybden i treet.</div>
+            <p>Kodelengden er dybden i treet. Antall bit i en fil er summen av frekvens · kodelengde over alle tegn.</p>
             <div style={{ overflowX: "auto" }}><table className="tab">
               <thead><tr><th>Tegn</th><th>Frekvens</th><th>Kode</th><th>Kodelengde</th><th>Bit totalt</th></tr></thead>
               <tbody>
@@ -172,11 +154,14 @@ export const LECTURE7 = {
               </tbody>
             </table></div>
             <div className="math">{rt("$20 + 36 + 36 + 39 + 48 + 35 = 214$ bit")}</div>
-            <div className="rule"><b>Huskeregel:</b> {rt("antall bit er $\\sum (\\text{frekvens} \\cdot \\text{kodelengde})$, summert over alle tegn.")}</div>
-            <Fordyp tittel="Hvorfor er Huffman optimal? (lysark 269–281)">
+            <h3>Hvorfor er det riktig? Den vanlige skal stå grunt</h3>
+            <p>Anta at et tegn med høy frekvens står dypt, og et med lav frekvens står grunt. Da kan vi bytte dem. Kostnaden går da ned. Derfor står de to sjeldneste lengst nede, og de er søsken.</p>
+            <HuffBytteFig />
+            <p><b>Resten av treet er også riktig.</b> Når de to sjeldneste er slått sammen til ett tegn, står vi igjen med et mindre problem. Løser vi det riktig, og deler den nye noden opp igjen, får vi et optimalt tre for hele alfabetet. Det er optimal delstruktur, og den gir at den grådige regelen kan gjentas trinn for trinn.</p>
+            <Fordyp tittel="Formelle bevis (lysark 258–281)">
               <ul className="plain">
-                <li><b>Grådighetsegenskapen:</b> {rt("det finnes en optimal kode der de to sjeldneste tegnene $X$ og $Y$ står som søsken nederst. Hvis ikke, bytt dem med to tegn som står dypest. Kostnaden endrer seg med $(d_1 - d_3)(X.f - A.f)$ for hvert bytte, og den blir ikke større.")}</li>
-                <li><b>Optimal delstruktur:</b> {rt("behandle $X$ og $Y$ som ett tegn med frekvens $X.f + Y.f$. Løs det mindre problemet optimalt, og del opp igjen. Kostnaden for hele treet er da kostnaden for det mindre treet pluss $X.f + Y.f$, fordi $X$ og $Y$ blir ett nivå dypere.")}</li>
+                <li><b>Grådighetsegenskapen:</b> {rt("det finnes en optimal kode der de to sjeldneste tegnene $X$ og $Y$ står som søsken lengst nede. Hvis ikke, bytt dem med to tegn som står dypest. Kostnaden endrer seg med $(d_1 - d_3)(X.f - A.f)$ for hvert bytte, og den blir ikke større.")}</li>
+                <li><b>Optimal delstruktur:</b> {rt("behandle $X$ og $Y$ som ett tegn med frekvens $X.f + Y.f$. Løs det mindre problemet optimalt, og del opp igjen. Kostnaden for hele treet er da kostnaden for det mindre treet pluss $X.f + Y.f$.")}</li>
                 <li><b>Merk:</b> {rt("med bare ett tegn blir koden tom. Lengden må derfor lagres separat (lysark 281).")}</li>
               </ul>
             </Fordyp>
@@ -184,7 +169,8 @@ export const LECTURE7 = {
             <Fordyp tittel="Slik finner du kjøretiden">
               <RuntimeDerivation title="Huffman" code={[["1", "n = |C|"], ["2", "Q = C"], ["3", "for i = 1 to n − 1"], ["4", "  z = ny node"], ["5", "  x = Extract-Min(Q)"], ["6", "  y = Extract-Min(Q)"], ["7", "  z.left, z.right = x, y"], ["8", "  z.freq = x.freq + y.freq"], ["9", "  Insert(Q, z)"], ["10", "return Extract-Min(Q)"]]} cols={["Antall ganger", "Kostnad hver"]} lineColors={{ "2": "blue", "3": "purple", "4": "teal", "5": "orange", "6": "pink", "7": "green", "8": "green", "9": "orange", "10": "blue" }} rows={[{ line: "2", code: "Q = C (bygg heap)", counts: ["1", "$\\Theta(n)$"], why: "heapen bygges én gang" }, { line: "3", code: "for i = 1 to n − 1", counts: ["$n - 1$", "—"], why: "én runde per sammenslåing" }, { line: "4", code: "z = ny node", counts: ["$n - 1$", "konstant"], why: "én ny node per runde" }, { line: "5", code: "Extract-Min(Q)", counts: ["$n - 1$", "$\\Theta(\\lg n)$"], why: "heap-uttak" }, { line: "6", code: "Extract-Min(Q)", counts: ["$n - 1$", "$\\Theta(\\lg n)$"], why: "heap-uttak" }, { line: "9", code: "Insert(Q, z)", counts: ["$n - 1$", "$\\Theta(\\lg n)$"], why: "heap-innsetting" }]} sums={["[[blue:$\\Theta(n)$]] + [[purple:$(n - 1)$]] · ([[orange:$\\Theta(\\lg n)$]] + [[pink:$\\Theta(\\lg n)$]] + [[green:$\\Theta(\\lg n)$]]) = [[green:$\\Theta(n \\lg n)$]]"]} result="$\\Theta(n \\lg n)$. Hver runde bruker $\\Theta(\\lg n)$ på $Q$, og det er $n - 1$ runder." />
             </Fordyp>
-            <ExamSection ids={["e23d-4", "o7-13", "o7-14"]} />
+            <Trikset>Har oppgaven en frekvenstabell, spør den om kodeordet for ett tegn eller antall bit? Bygg treet med de to minste først, og les koden som bitene fra roten. Dekoding er det motsatte: følg bitene fra roten.</Trikset>
+            <ExamSection ids={["e20n-1", "e17a-5", "e18d-2", "e23d-4", "e24d-8", "o7-13", "o7-14", "o7-15"]} />
           </div>
         );
       }
@@ -193,44 +179,80 @@ export const LECTURE7 = {
       id: 5, title: "Når grådighet feiler", C: function T7t5() {
         return (
           <div>
-            <Maa kunne="finne et motseksempel som avviser en grådig regel." hvorfor="en regel som virker rimelig kan være feil. Ett motseksempel er nok til å avvise den." />
+            <Maa kunne="finne et lite motseksempel som viser at en grådig regel er feil, og avgjøre om en grådig regel er trygg." hvorfor="en regel som virker rimelig kan være feil. Ett motseksempel er nok til å avvise den, og det er det raskeste kontrollen." />
+            <p><b>Slik avgjør du om en grådig regel er riktig:</b></p>
+            <ol className="plain">
+              <li>Prøv først et <b>lite motseksempel</b> med 2–4 elementer. Finner du ett, er regelen feil.</li>
+              <li>Finner du ikke ett, må du vise to ting: <b>grådighetsegenskapen</b> (bytte eller forsprang) og <b>optimal delstruktur</b> (resten løses optimalt etter det første valget).</li>
+            </ol>
+            <h3>Kortest først feiler</h3>
+            <p>Regelen «ta den kortest aktiviteten» virker rimelig, men den feiler her:</p>
+            <ActCounterFig />
+            <p>Med «kortest først» velger vi M, og da får vi bare én aktivitet. Med «tidligst slutt» velger vi L og R, og da får vi to.</p>
+            <h3>0-1-ryggsekken: samme regel, annen oppgave</h3>
+            <p>{rt("Den grådige regelen fra tema 2 feiler når gjenstander ikke kan deles. Med kapasitet $W = 50$:")}</p>
             <div style={{ overflowX: "auto" }}><table className="tab">
-              <thead><tr><th>Aktivitet</th><th>Start</th><th>Slutt</th><th>Lengde</th></tr></thead>
+              <thead><tr><th>Gjenstand</th><th>Vekt</th><th>Verdi</th><th>Verdi per kilo</th></tr></thead>
               <tbody>
-                <tr><td>L</td><td>0</td><td>5</td><td>5</td></tr>
-                <tr><td>M</td><td>4</td><td>8</td><td>4</td></tr>
-                <tr><td>R</td><td>7</td><td>12</td><td>5</td></tr>
+                <tr><td>1</td><td>10</td><td>60</td><td>6</td></tr>
+                <tr><td>2</td><td>20</td><td>100</td><td>5</td></tr>
+                <tr><td>3</td><td>30</td><td>120</td><td>4</td></tr>
               </tbody>
             </table></div>
             <ul className="plain">
-              <li>{rt("«Kortest først»: M (lengde 4). Da overlapper både L og R, så vi får bare $1$.")}</li>
-              <li>{rt("Optimalt: L og R overlapper ikke, så vi får $2$.")}</li>
+              <li>{rt("Grådig etter verdi per kilo: gjenstand 1 og 2 gir vekt 30 og verdi 160. Gjenstand 3 får ikke plass, så vi får $160$.")}</li>
+              <li>{rt("Optimalt: gjenstand 2 og 3, med vekt 50 og verdi $100 + 120 = 220$.")}</li>
             </ul>
-            <div className="rule"><b>Huskeregel:</b> ett motseksempel avslører en feil regel. For å vise at en regel er riktig, trenger du bytteargument eller forsprang.</div>
-            <ExamSection ids={["o7-9"]} />
+            <p>Sekken kan ikke fylles helt ut når vi bare tar hele gjenstander, så den grådige regelen gir ikke optimalt. Her må vi sammenligne løsninger med og uten gjenstanden. Det er DP (tema 6).</p>
+            <Trikset>Ser du «hele gjenstander», «ja eller nei», eller «velg blant alle»? Lag et motseksempel før du bruker grådighet. Er motseksemplet et tall du kan regne ut, er regelen feil.</Trikset>
+            <ExamSection ids={["o7-4", "o7-7", "o7-9"]} />
           </div>
         );
       }
     },
     {
-      id: 6, title: "Øving 7", C: function T7t7Oving() {
+      id: 6, title: "Grådig eller DP?", C: function T7t6() {
+        return (
+          <div>
+            <Maa kunne="forklare forskjellen mellom å ta ett valg med en gang og å prøve alle valg og lagre svarene, og velge metode for en oppgave." hvorfor="valget avgjør om vi kan bruke en rask regel, eller må bygge en tabell. Forskjellen er et av de viktigste eksamenspoengene." />
+            <p>Begge metodene løser problemer ved å dele opp i delproblemer. Forskjellen er <b>når</b> vi velger.</p>
+            <div style={{ overflowX: "auto" }}><table className="tab">
+              <thead><tr><th></th><th><span style={{ color: "#2563eb" }}>Grådig</span></th><th><span style={{ color: "#7c3aed" }}>Dynamisk programmering</span></th></tr></thead>
+              <tbody>
+                <tr><td><b>Valg</b></td><td>{rt("Ett valg, tatt med én gang")}</td><td>{rt("Prøv alle valg, og velg det beste")}</td></tr>
+                <tr><td><b>Delinstanser</b></td><td>{rt("Løs én mindre instans")}</td><td>{rt("Løs alle delinstansene")}</td></tr>
+                <tr><td><b>Tabell</b></td><td>{rt("Ingen")}</td><td>{rt("Ja, svarene lagres")}</td></tr>
+                <tr><td><b>Når</b></td><td>{rt("Når grådighetsegenskapen og optimal delstruktur gjelder")}</td><td>{rt("Når optimal delstruktur og overlappende delinstanser gjelder")}</td></tr>
+              </tbody>
+            </table></div>
+            <h3>Samme problem, to metoder</h3>
+            <p>{rt("Fraksjonell ryggsekk er grådig: vi kan dele gjenstander, og valget er sikkert. 0-1-ryggsekk er DP: vi kan ikke dele, og hvert valg må sammenlignes med alternativet.")}</p>
+            <p>{rt("Aktivitetsutvelgelse er grådig, fordi det første valget alltid er trygt. Stavkutting fra forelesning 6 er DP, fordi en kutt-løsning kan bli best først når vi har prøvd flere kutt.")}</p>
+            <div className="rule"><b>Huskeregel:</b> {rt("kan du bevise at det første valget alltid er trygt? Da er det grådig, og det er raskere. Kan du ikke det, eller ser du at delinstansene gjentas med ulike valg? Da er det DP.")}</div>
+            <Trikset>Grådig er raskere, men bare når det er bevist. DP er tregere, men trygt. Skal du velge på eksamen, prøv grådig først, og bruk DP hvis motseksemplet finnes.</Trikset>
+          </div>
+        );
+      }
+    },
+    {
+      id: 7, title: "Øving 7", C: function T7t7Oving() {
         return (
           <div>
             <div className="rule"><b>Slik jobber du:</b> {rt("prøv først uten å se på svaret, og les løsningen etterpå. Oppgavene er fra øving 7 og hører til forelesning 7.")}</div>
-            <ExamSection title="Øvingsoppgaver til forelesning 7" ids={["o7-2", "o7-4", "o7-5", "o7-9", "o7-13", "o7-14"]} />
+            <ExamSection title="Øvingsoppgaver til forelesning 7" ids={["o7-2", "o7-3", "o7-4", "o7-5", "o7-6", "o7-7", "o7-9", "o7-13", "o7-14", "o7-15"]} />
           </div>
         );
       }
     },
     {
-      id: 7, title: "Eksamensrepetisjon", C: function T7t8() {
+      id: 8, title: "Eksamensrepetisjon", C: function T7t8() {
         const Kort = ({ c, children }) => <div style={{ border: "2px solid " + c, borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}>{children}</div>;
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <h3>Begrepene</h3>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 8 }}>
               <Kort c="#2563eb"><b style={{ color: "#2563eb" }}>Grådig valg</b><div className="small">{rt("Det beste lokale valget nå.")}</div></Kort>
-              <Kort c="#16a34a"><b style={{ color: "#16a34a" }}>Grådighetsegenskapen</b><div className="small">{rt("En optimal løsning starter med det grådige valget.")}</div></Kort>
+              <Kort c="#16a34a"><b style={{ color: "#16a34a" }}>Grådighetsegenskapen</b><div className="small">{rt("Det finnes en optimal løsning som tar det grådige valget.")}</div></Kort>
               <Kort c="#7c3aed"><b style={{ color: "#7c3aed" }}>Optimal delstruktur</b><div className="small">{rt("Resten er optimal for delinstansen.")}</div></Kort>
               <Kort c="#ea580c"><b style={{ color: "#ea580c" }}>Bytteargument</b><div className="small">{rt("Bytt inn det grådige valget i en optimal løsning.")}</div></Kort>
               <Kort c="#db2777"><b style={{ color: "#db2777" }}>Prefiksfri kode</b><div className="small">{rt("Ingen kode er begynnelsen på en annen.")}</div></Kort>
