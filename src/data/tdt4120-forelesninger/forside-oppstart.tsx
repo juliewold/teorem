@@ -146,12 +146,12 @@ export function LectureView({ lecKey, theme }) {
             <a key={t.id} href={base + "/" + t.id} className={"chip" + (k === idx ? " on" : "")}
               style={{ textDecoration: "none", border: "1px solid var(--line)", color: k === idx ? "#fff" : "var(--fg)", background: k === idx ? "var(--accent)" : "var(--surface)" }}
               aria-current={k === idx ? "page" : undefined}>
-              {t.id}. {t.title}
+              {t.numbered === false ? t.title : t.id + ". " + t.title}
             </a>
           ))}
         </div>
       </div>
-      <h2 style={{ marginTop: 18 }}>{cur ? `Tema ${cur.id}: ${cur.title}` : `Forelesning ${L.no}: ${L.title}`}</h2>
+      <h2 style={{ marginTop: 18 }}>{cur ? (cur.numbered === false ? cur.title : `Tema ${cur.id}: ${cur.title}`) : `Forelesning ${L.no}: ${L.title}`}</h2>
       <nav className="nav-bottom nav-top" aria-label="Bla mellom temaer">
         {prevHref
           ? <a href={prevHref} className="navbtn">◀ Forrige {idx === 0 ? "(oversikt)" : "tema"}</a>

@@ -144,13 +144,17 @@ export const LEC_OVERVIEW = {
     intro: "Her ser vi på hvordan vi finner korteste vei fra én node til alle andre, i vektede grafer. Vi må være forsiktige med negative vekter, og derfor finnes det flere algoritmer.",
     q: "Hvordan finner vi korteste vei fra én node?",
     rows: [
+      ["RELAX", "Sjekker én kant u → v, og oppdaterer v.d og v.π hvis det finnes en kortere vei."],
+      ["DAG-Shortest-Paths", "Finner korteste veier i en DAG ved å relaxe kantene i topologisk rekkefølge."],
+      ["Topologisk sortering", "En rekkefølge der alle kanter peker framover. Da er inn-kanter behandlet før noden."],
+      ["DP-koblingen", "Estimatet v.d er minimum av u.d + w(u, v) over inn-naboene u, slik i dynamisk programmering."],
+      ["Bellman-Ford", "Går gjennom alle kantene |V| − 1 ganger, og oppdager negative sykler som kan nås fra s."],
+      ["Negativ sykel som kan nås", "Da finnes ingen korteste vei til nodene etter sykelen, og Bellman-Ford svarer FALSE."],
+      ["Dijkstra", "Finner korteste veier når alle kantene er ikke-negative. Tar alltid ut noden med lavest estimat."],
+      ["Prim og Dijkstra", "Begge bruker en prioritetskø, men Prim velger én kant og Dijkstra velger total vei."],
       ["Korteste vei", "Stien med minst total vekt fra en node til en annen."],
       ["Korteste-vei-tre", "Et tre som representerer de korteste veiene fra startnoden."],
-      ["Negativ sykel", "En sykel der summen av vektene er negativ. Da finnes ingen korteste vei til nodene etter sykelen."],
-      ["Relaksjon", "Vi sjekker om det er kortere å komme til en node via en annen, og oppdaterer i så fall estimatet."],
-      ["Bellman-Ford", "Finner korteste veier med negative kanter, og oppdager negative sykler."],
-      ["DAG-Shortest-Paths", "Finner korteste veier i en DAG ved å relaxe kantene i topologisk rekkefølge."],
-      ["Dijkstra", "Finner korteste veier når alle kantene er ikke-negative. Tar alltid ut noden med lavest estimat."]
+      ["PRINT-PATH", "Skriver ut stien fra s til v ved å følge π-pilene bakover."]
     ]
   },
   "11": {
@@ -227,7 +231,7 @@ export const LEC_MAP = {
   "7": [["Grådig algoritme", "Grådighetsegenskap"], ["Fraksjonell ryggsekk"], ["Aktivitetsutvelgelse"], ["Huffman-koder"], []],
   "8": [["Nabolister", "Nabomatrise"], ["Generell traversering", "Traverseringstre", "Prioritetskø"], ["BFS (bredde-først)", "Korteste vei uten vekter", "PRINT-PATH"], ["DFS (dybde-først)", "Tidsstempler d og f", "Kantklassifisering", "Bipartitt"], ["DAG", "Topologisk sortering"], ["SCC", "G^T"]],
   "9": [["Disjoint Sets"], ["Spenntre", "MST (minimalt spenntre)", "Snitt", "Lett kant", "Trygg kant", "Generic-MST"], ["Kruskal"], ["Prim"], [], []],
-  "10": [["Korteste vei", "Negativ sykel", "Korteste-vei-tre", "PRINT-PATH"], ["RELAX", "DAG-Shortest-Paths", "Topologisk sortering", "DP-koblingen"], ["Bellman-Ford", "Negativ sykel som kan nås"], ["Dijkstra", "Prim og Dijkstra"], [], [], []],
+  "10": [["RELAX", "DAG-Shortest-Paths", "Topologisk sortering", "DP-koblingen"], ["Bellman-Ford", "Negativ sykel som kan nås"], ["Dijkstra", "Prim og Dijkstra"], [], [], []],
   "11": [["Korteste vei mellom alle par", "Vektmatrise W", "Avstandsmatrise D"], ["i, j og k", "Tillatt mellomnode"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], ["Transitiv lukning"], [], []],
   "12": [["Flytnett", "Kilde og sluk", "Kapasitet"], ["Restkapasitet", "Restnett", "Forøkende sti"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching"], [], []],
   "13": [[], ["NP"], ["Polynomisk tid", "Pseudopolynomisk tid"], ["Polynomisk reduksjon"], ["P", "Co-NP", "NP-hard", "P = NP?"], [], ["NP-komplett"], []],
@@ -241,6 +245,7 @@ export function OverviewPage({ lecKey, base }) {
   const o = LEC_OVERVIEW[lecKey];
   const L = getLectures()[lecKey];
   if (!o) return null;
+  const Oversikt = L.oversikt;
   const forklar = {};
   o.rows.forEach(r => { forklar[r[0]] = r[1]; });
   const map = LEC_MAP[lecKey] || [];
@@ -248,6 +253,7 @@ export function OverviewPage({ lecKey, base }) {
     <div>
       <p className="lead" style={{ marginTop: 6 }}>{o.intro}</p>
       <div className="rule"><b>Spørsmålet vi svarer på:</b> {o.q}</div>
+      {Oversikt && <Oversikt />}
       <h3>Temaene i forelesningen</h3>
       <div style={{ overflowX: "auto" }}>
         <table className="tab">
@@ -257,9 +263,9 @@ export function OverviewPage({ lecKey, base }) {
               const terms = map[i] || [];
               return (
                 <tr key={t.id} onClick={() => { window.location.hash = base + "/" + t.id; }} style={{ cursor: "pointer" }}>
-                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.id}. {t.title}</a></td>
+                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.numbered === false ? t.title : t.id + ". " + t.title}</a></td>
                   <td>
-                    {terms.length === 0 && <span className="muted small">Ingen nye begreper</span>}
+                    {terms.length === 0 && <span className="muted small">{t.beskrivelse || "Ingen nye begreper"}</span>}
                     {terms.map((term, k) => (
                       <div key={term} style={{ marginBottom: 4 }}>
                         <b className={OV_COLORS[(i + k) % OV_COLORS.length]}>{term}</b>{forklar[term] ? ": " + forklar[term] : ""}

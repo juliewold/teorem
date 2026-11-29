@@ -251,7 +251,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:2072 bit.]] B og E har kode med 2 bit, og de andre har 3 bit."
   },
   {
-    id: "e25d-11", lecture: 10, theme: 5, year: 2025, term: "15. desember 2025", oppg: 11,
+    id: "e25d-11", lecture: 10, theme: 3, year: 2025, term: "15. desember 2025", oppg: 11,
     title: "Dijkstra med negative kanter", source: SRC_25D,
     text: [
       "Hvorfor gir ikke Dijkstra nødvendigvis riktig svar dersom grafen inneholder kanter med negativ vekt? Forklar kort.",
