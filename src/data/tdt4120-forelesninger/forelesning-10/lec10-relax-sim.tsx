@@ -30,8 +30,8 @@ const DESC = {
 export function relaxSteps() {
   const steps = [];
   const val = x => (x === Infinity ? "∞" : String(x));
-  // Eksempel A: u.d = 5, v.d = 10, w = 2. Eksempel B: u.d = 5, v.d = 6, w = 2.
-  const A = { ud: 5, vd: 10, vp: "–", w: 2 };
+  // Eksempel A: u.d = 5, v.d = 9, w = 2 (som CLRS figur 22.3a). Eksempel B: u.d = 5, v.d = 6, w = 2.
+  const A = { ud: 5, vd: 9, vp: "–", w: 2 };
   const B = { ud: 5, vd: 6, vp: "–", w: 2 };
   let S = A;
   const push = o => steps.push(Object.assign({
@@ -47,15 +47,15 @@ export function relaxSteps() {
   // Eksempel A: betingelsen er oppfylt, og v oppdateres.
   push({
     cur: true, line: "1",
-    eq: `${c("d", "10")} > ${c("d", "5")} + 2\n${c("d", "10")} > ${c("d", "7")}`,
-    txt: "Veien via u gir 7, og 7 er mindre enn 10.",
+    eq: `${c("d", "9")} > ${c("d", "5")} + 2\n${c("d", "9")} > ${c("d", "7")}`,
+    txt: "Veien via u gir 7, og 7 er mindre enn 9.",
     cond: "Ja"
   });
   S = { ...S, vd: 7 };
   push({
     cur: true, line: "2",
     eq: `${c("indigo", "v")}.${c("d", "d")} = ${c("sky", "u")}.${c("d", "d")} + w(u,v) = 5 + 2 = ${c("d", "7")}`,
-    txt: "Avstanden til v oppdateres fra 10 til 7."
+    txt: "Avstanden til v oppdateres fra 9 til 7."
   });
   S = { ...S, vp: "u" };
   push({
