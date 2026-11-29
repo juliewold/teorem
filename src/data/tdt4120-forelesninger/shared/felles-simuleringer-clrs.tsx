@@ -221,7 +221,7 @@ export const BS_CODE = [
   { n: "2", ln: 2, t: "  q = ⌊(p + r)/2⌋", m: "Midtpunktet i segmentet A[p…r]." },
   { n: "3", ln: 3, t: "  if v == A[q]", m: "Er midtverdien lik v? Da er vi ferdige." },
   { n: "4", ln: 4, t: "    return q", m: "Fant v på plass q." },
-  { n: "5", ln: 5, t: "  else if v < A[q]", m: "v kan bare ligge til venstre for q." },
+  { n: "5", ln: 5, t: "  elseif v < A[q]", m: "v kan bare ligge til venstre for q." },
   { n: "6", ln: 6, t: "    return BISECT(A, p, q − 1, v)", m: "Fjern høyre halvdel og søk i venstre." },
   { n: "7", ln: 7, t: "  else return BISECT(A, q + 1, r, v)", m: "Fjern venstre halvdel og søk i høyre." },
   { n: "8", ln: 8, t: "return nil", m: "Tomt segment: v finnes ikke i A." }
@@ -234,7 +234,7 @@ export const FILL_OF = {};
 
 
 // ---------- Merge-Sort: MERGE-SORT og MERGE (CLRS) ----------
-export const MS_A = [4, 1, 3, 2];
+export const MS_A = [38, 27, 43, 10];
 export const MS_N = MS_A.length;
 // Pseudokoden er lik lysarkene: MERGE-SORT (s. 278–284) og MERGE med vaktposter (s. 191–198).
 // Samme tekst og linjenummer brukes i algoritmebanken.
@@ -266,8 +266,8 @@ export const PART_CODE = [
   { n: "P3", ln: 3, t: "for j = p to r − 1", m: "j går gjennom alle elementene unntatt pivot." },
   { n: "P4", ln: 4, t: "  if A[j] ≤ x", m: "Er A[j] mindre enn eller lik pivot?" },
   { n: "P5", ln: 5, t: "    i = i + 1", m: "Den lille delen blir ett element større." },
-  { n: "P6", ln: 6, t: "    bytt A[i] og A[j]", m: "Bytt A[j] inn i den lille delen. Hvis i = j, skjer ingenting synlig." },
-  { n: "P7", ln: 7, t: "bytt A[i + 1] og A[r]", m: "Sett pivot mellom den lille og den store delen." },
+  { n: "P6", ln: 6, t: "    exchange A[i] with A[j]", m: "Byt A[i] og A[j]: A[j] er ≤ x og kommer inn i den lille delen." },
+  { n: "P7", ln: 7, t: "exchange A[i + 1] with A[r]", m: "Sett pivot mellom den lille og den store delen." },
   { n: "P8", ln: 8, t: "return i + 1", m: "Returner pivots endelige plass." }
 ];
 export const QS_CODE = [
@@ -286,9 +286,9 @@ export const RQ_CODE = [
   { n: "R3", ln: 3, t: "  RANDOMIZED-QUICKSORT(A, p, q − 1)", m: "Sorter venstre del." },
   { n: "R4", ln: 4, t: "  RANDOMIZED-QUICKSORT(A, q + 1, r)", m: "Sorter høyre del." },
   { hdr: true, t: "RANDOMIZED-PARTITION(A, p, r)" },
-  { n: "RP1", ln: 1, t: "i = RANDOM(p, r)", m: "Velg en tilfeldig indeks i mellom p og r." },
-  { n: "RP2", ln: 2, t: "bytt A[r] og A[i]", m: "Flytt det valgte elementet bakerst, der pivot skal være." },
-  { n: "RP3", ln: 3, t: "return PARTITION(A, p, r)", m: "Nå er pivot bakerst. Vanlig PARTITION gjør resten." },
+  { n: "RP1", ln: 1, t: "i = Random(p, r)", m: "Velg en tilfeldig indeks i mellom p og r." },
+  { n: "RP2", ln: 2, t: "exchange A[r] and A[i]", m: "Flytt det valgte elementet bakerst, der pivot skal være." },
+  { n: "RP3", ln: 3, t: "return Partition(A, p, r)", m: "Nå er pivot bakerst. Vanlig PARTITION gjør resten." },
   { hdr: true, t: "PARTITION(A, p, r)" },
   ...PART_CODE.slice(1)
 ];
