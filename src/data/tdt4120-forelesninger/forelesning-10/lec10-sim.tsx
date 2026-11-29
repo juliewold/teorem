@@ -17,6 +17,19 @@ import { Vars, rt } from "../shared/felles-komponenter";
 import { Chips, DataTable } from "../forelesning-08/lec8-slide-sim";
 
 export const SPC = { u: "#0284c7", v: "#4f46e5", d: "#d97706", pi: "#7c3aed", cur: "#f59e0b", plain: "#94a3b8", neg: "#dc2626", Q: "#ea580c" };
+
+// Variablene i forklaringene får samme farge som i grafen, variabelpanelet og pseudokoden.
+// Bare enkeltbokstavene u, v, s, d, Q og S skrives om. Ord som «vekt» eller «blir» er ikke berørt.
+const VAR_COL = { u: "sky", v: "indigo", s: "teal", d: "d", Q: "orange", S: "green" };
+export function colourVars(t) {
+  if (typeof t !== "string") return t;
+  // Bokstaver som er del av et ord (også æ, ø, å) skal ikke endres, så ordet «så» beholdes.
+  return t.replace(/(^|[^\p{L}\p{N}_\[:$\\])([uvsdQS])(?![\p{L}\p{N}_\]])/gu, (m, pre, ch) => pre + "[[" + VAR_COL[ch] + ":" + ch + "]]");
+}
+// Relaksjonen skrives med kilden til hvert tall: v.d (estimatet til v), u.d og w.
+export function relaxCond(u, v, w, du, dv, sum, bedre) {
+  return `${v}.d = ${dvOf(dv)} > ${u}.d + w = ${dvOf(du)} + ${wS(w)} = ${dvOf(sum)}? ${bedre ? "Ja" : "Nei"}`;
+}
 const SPST = {
   w: { fill: "#ffffff", stroke: "#475569", text: "#0f172a" },
   g: { fill: "#9ca3af", stroke: "#374151", text: "#0f172a" },
@@ -51,7 +64,7 @@ function scene(names, pos, edges, d, pi, o) {
       id: n, x: pos[n].x, y: pos[n].y, state: o.state(n), ringU: o.U === n, ringV: o.V === n,
       sub: o.sub ? o.sub(n) : "d=" + dvOf(d[n]), pi: pi[n] || null, tag: o.tag ? o.tag(n) : null
     })),
-    edges: edges.map(([a, b, w]) => ({ u: a, v: b, w, kind: o.E === a + "-" + b ? "cur" : pi[b] === a ? "tree" : "plain" })),
+    edges: edges.map(([a, b, w, fr, side]) => ({ u: a, v: b, w, frac: fr, side: side || 1, kind: o.E === a + "-" + b ? "cur" : pi[b] === a ? "tree" : "plain" })),
     tab: { d: names.map(n => dvOf(d[n])), pi: names.map(n => pi[n] || "–"), st: names.map(n => (o.statusOf ? o.statusOf(n) : "–")) }
   };
 }
@@ -87,12 +100,16 @@ export function SpGraph({ nodes, edges, W = 380, H = 250 }) {
         const lw = k === "plain" ? 2 : 3.5;
         const wNeg = e.w < 0;
         // Vekten settes utenfor linjen, på den siden som gir mest plass.
-        const lx = s.mx + (-s.uy) * 12 * (off ? 1.4 : 1), ly = s.my + s.ux * 12 * (off ? 1.4 : 1);
+        // Vekten plasseres på linjen mellom nodene (andel frac), og settes ut til siden.
+        const f = e.frac ?? 0.5;
+        const bx = a.x + f * (b.x - a.x), by = a.y + f * (b.y - a.y);
+        const sd = (e.side || 1) * (off + (off ? 17 : 22));
+        const lx = bx + (-s.uy) * sd, ly = by + s.ux * sd;
         return (
           <g key={i}>
             <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={c} strokeWidth={lw} markerEnd={"url(#sp10-" + k + ")"} strokeLinecap="round" />
             {e.w !== undefined && (
-              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="800" fill={wNeg ? SPC.neg : "#0f172a"} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{wS(e.w)}</text>
+              <text x={lx} y={ly} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="800" fill={wNeg ? SPC.neg : "#0f172a"} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{wS(e.w)}</text>
             )}
           </g>
         );
@@ -104,13 +121,13 @@ export function SpGraph({ nodes, edges, W = 380, H = 250 }) {
             {n.ringV && <circle cx={n.x} cy={n.y} r={SP_R + 11} fill="none" stroke={SPC.v} strokeWidth="2.5" strokeDasharray="4 3" />}
             {n.ringU && <circle cx={n.x} cy={n.y} r={SP_R + 6} fill="none" stroke={SPC.u} strokeWidth="3" strokeDasharray="5 3" />}
             <circle cx={n.x} cy={n.y} r={SP_R} fill={st.fill} stroke={st.stroke} strokeWidth="2" />
-            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="15" fontWeight="800" style={{ fill: st.text }}>{n.id}</text>
+            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="800" style={{ fill: st.text }}>{n.id}</text>
             {n.tag && <text x={n.x - SP_R - 6} y={n.y - 7} textAnchor="end" fontSize="13" fontWeight="800" fill={SPC.Q} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.tag}</text>}
             {n.sub && (
-              <text x={n.x} y={n.y - SP_R - 8} textAnchor="middle" fontSize="13" fontWeight="800" fill={SPC.d} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.sub}</text>
+              <text x={n.x} y={n.y - SP_R - 8} textAnchor="middle" fontSize="14" fontWeight="800" fill={SPC.d} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{n.sub}</text>
             )}
             {n.pi && (
-              <text x={n.x} y={n.y + SP_R + 15} textAnchor="middle" fontSize="13" fontWeight="800" fill={SPC.pi} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{"π=" + n.pi}</text>
+              <text x={n.x} y={n.y + SP_R + 15} textAnchor="middle" fontSize="14" fontWeight="800" fill={SPC.pi} stroke="#ffffff" strokeWidth="4" paintOrder="stroke">{"π=" + n.pi}</text>
             )}
           </g>
         );
@@ -144,12 +161,12 @@ export function SpSim({ title, steps, codeLines, figure, legend, varNotes }) {
             ))}
           </div>
           {figure(st)}
-          <div style={{ marginTop: 6, padding: "9px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 124, fontSize: 15, lineHeight: 1.45 }}>
-            <div style={{ fontWeight: 800, fontSize: 16 }}>{rt(st.banner)}</div>
-            {st.cond && <div style={{ marginTop: 3, fontWeight: 700 }}>{rt(st.cond)}</div>}
-            {st.then && <div style={{ marginTop: 3 }}>{rt(st.then)}</div>}
-            {st.what && <div style={{ marginTop: 3 }}>{rt(st.what)}</div>}
-            {st.why && <div style={{ marginTop: 3, color: "#78350f" }}>{rt(st.why)}</div>}
+          <div style={{ marginTop: 6, padding: "9px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 110, fontSize: 15, lineHeight: 1.45 }}>
+            <div style={{ fontWeight: 800, fontSize: 16 }}>{rt(colourVars(st.banner))}</div>
+            {st.cond && <div style={{ marginTop: 3, fontWeight: 700 }}>{rt(colourVars(st.cond))}</div>}
+            {st.then && <div style={{ marginTop: 3 }}>{rt(colourVars(st.then))}</div>}
+            {st.what && <div style={{ marginTop: 3 }}>{rt(colourVars(st.what))}</div>}
+            {st.why && <div style={{ marginTop: 3, color: "#78350f" }}>{rt(colourVars(st.why))}</div>}
           </div>
         </div>
         <div style={{ minWidth: 0 }}>
@@ -223,22 +240,22 @@ export function relaxSteps() {
   push({ line: null, banner: "Start: s.d = 0, og alle andre har d = ∞", what: "d er vårt beste estimat. ∞ betyr at vi ikke har funnet en vei ennå.", why: "Vi vet bare at avstanden fra s til s er 0." });
   // Kant 1: s → u
   U = "s"; V = "u"; E = "s-u";
-  push({ line: "1", banner: "RELAX(s, u): er u.d > s.d + w(s, u)?", cond: "∞ > 0 + 5 = 5? Ja", then: "Ja: 5 er mindre enn ∞, så vi oppdaterer u." });
+  push({ line: "1", banner: "RELAX(s, u): er u.d > s.d + w(s, u)?", cond: relaxCond("s", "u", 5, 0, Infinity, 5, true), then: "Ja: 5 er mindre enn ∞, så vi oppdaterer u." });
   d.u = 5; pi.u = "s";
   push({ line: ["2", "3"], banner: "u.d = 5, og u.π = s", what: "Ny avstand til u er 0 + 5 = 5. Forgjengeren til u er s." });
   // Kant 2: s → v
   U = "s"; V = "v"; E = "s-v";
-  push({ line: "1", banner: "RELAX(s, v): er v.d > s.d + w(s, v)?", cond: "∞ > 0 + 10 = 10? Ja", then: "Ja: 10 er mindre enn ∞, så v får 10 med forgjenger s." });
+  push({ line: "1", banner: "RELAX(s, v): er v.d > s.d + w(s, v)?", cond: relaxCond("s", "v", 10, 0, Infinity, 10, true), then: "Ja: 10 er mindre enn ∞, så v får 10 med forgjenger s." });
   d.v = 10; pi.v = "s";
   push({ line: ["2", "3"], banner: "v.d = 10, og v.π = s", what: "Foreløpig er s → v den korteste veien vi kjenner til v." });
   // Kant 3: u → v
   U = "u"; V = "v"; E = "u-v";
-  push({ line: "1", banner: "RELAX(u, v): er v.d > u.d + w(u, v)?", cond: "10 > 5 + 2 = 7? Ja", then: "Ja: 7 er mindre enn 10, så v.d blir 7 og forgjengeren blir u." });
+  push({ line: "1", banner: "RELAX(u, v): er v.d > u.d + w(u, v)?", cond: relaxCond("u", "v", 2, 5, 10, 7, true), then: "Ja: 7 er mindre enn 10, så v.d blir 7 og forgjengeren blir u." });
   d.v = 7; pi.v = "u";
   push({ line: ["2", "3"], banner: "v.d = 7, og v.π = u", what: "Den gamle forgjengeren s er byttet ut med u. Kanten s → v er ikke lenger i treet." });
   // Kant 4: s → v igjen
   U = "s"; V = "v"; E = "s-v";
-  push({ line: "1", banner: "RELAX(s, v) igjen: er v.d > s.d + w(s, v)?", cond: "7 > 0 + 10 = 10? Nei", then: "Nei: 10 er ikke mindre enn 7. Ingen endring." });
+  push({ line: "1", banner: "RELAX(s, v) igjen: er v.d > s.d + w(s, v)?", cond: relaxCond("s", "v", 10, 0, 7, 10, false), then: "Nei: 10 er ikke mindre enn 7. Ingen endring." });
   U = null; V = null; E = null;
   push({ line: null, banner: "Oppsummert: d = 0, 5, 7 for s, u og v", what: "Veien s → u → v gir v.d = 7. π-pilene viser treet s → u → v.", why: "Kanten s → v med vekt 10 var riktig først, men ble erstattet av en kortere vei." });
   return out;
@@ -265,7 +282,7 @@ export const INIT_CODE = [
 // ---------- Dijkstra (CLRS figur 22.6) ----------
 export const SP_NAMES = ["s", "t", "x", "y", "z"];
 export const SP_POS = { s: { x: 45, y: 50 }, t: { x: 175, y: 45 }, x: { x: 325, y: 50 }, y: { x: 100, y: 190 }, z: { x: 270, y: 190 } };
-export const SP_EDGES = [["s", "t", 10], ["s", "y", 5], ["t", "x", 1], ["t", "y", 2], ["y", "t", 3], ["x", "z", 4], ["y", "x", 9], ["y", "z", 2], ["z", "s", 7], ["z", "x", 6]];
+export const SP_EDGES = [["s", "t", 10], ["s", "y", 5], ["t", "x", 1], ["t", "y", 2], ["y", "t", 3, 0.3, -1], ["x", "z", 4], ["y", "x", 9], ["y", "z", 2], ["z", "s", 7, 0.35, -1], ["z", "x", 6]];
 
 export const DJ_CODE = [
   { hdr: true, t: "DIJKSTRA(G, w, s)" },
@@ -335,7 +352,7 @@ export function dijkstraSteps(names, pos, edges, src, final) {
       const bedre = sum < d[v];
       push({
         line: "10", banner: `RELAX(${u}, ${v}): er ${v}.d > ${u}.d + w(${u}, ${v})?`,
-        cond: `${dvOf(d[v])} > ${dvOf(d[u])} + ${wS(w)} = ${dvOf(sum)}? ${bedre ? "Ja" : "Nei"}`,
+        cond: relaxCond(u, v, w, d[u], d[v], sum, bedre),
         then: bedre ? `Ja: ${v}.d blir ${sum}, og ${v}.π blir ${u}.` : `Nei: ${dvOf(sum)} er ikke mindre enn ${dvOf(d[v])}. Ingen endring.`
       });
       if (bedre) {
@@ -425,7 +442,7 @@ export function bellmanSteps() {
       const sum = d[u] + w, bedre = sum < d[v];
       push({
         line: ["3", "4"], banner: `RELAX(${u}, ${v}): er ${v}.d > ${u}.d + w(${u}, ${v})?`,
-        cond: `${dvOf(d[v])} > ${dvOf(d[u])} + ${wS(w)} = ${dvOf(sum)}? ${bedre ? "Ja" : "Nei"}`,
+        cond: relaxCond(u, v, w, d[u], d[v], sum, bedre),
         then: bedre ? `Ja: ${v}.d blir ${sum}, og ${v}.π blir ${u}.` : "Nei: ingen endring."
       });
       if (bedre) {
@@ -442,7 +459,7 @@ export function bellmanSteps() {
   for (const [u, v, w] of edges) {
     U = u; V = v; E = u + "-" + v;
     const sum = d[u] + w, bedre = sum < d[v];
-    push({ line: ["5", "6"], banner: `Sjekk ${u} → ${v}: er ${v}.d > ${u}.d + w(${u}, ${v})?`, cond: `${dvOf(d[v])} > ${dvOf(d[u])} + ${wS(w)} = ${dvOf(sum)}? ${bedre ? "Ja" : "Nei"}`, then: bedre ? "Ja: det finnes en negativ sykel som kan nås fra s." : "Nei: ingen endring." });
+    push({ line: ["5", "6"], banner: `Sjekk ${u} → ${v}: er ${v}.d > ${u}.d + w(${u}, ${v})?`, cond: relaxCond(u, v, w, d[u], d[v], sum, bedre), then: bedre ? "Ja: det finnes en negativ sykel som kan nås fra s." : "Nei: ingen endring." });
     if (bedre) { negativ = true; break; }
   }
   U = null; V = null; E = null;
@@ -502,7 +519,7 @@ export function dagSteps() {
       const sum = d[u] + w, bedre = sum < d[v];
       push({
         line: "4", banner: `RELAX(${u}, ${v}): er ${v}.d > ${u}.d + w(${u}, ${v})?`,
-        cond: `${dvOf(d[v])} > ${dvOf(d[u])} + ${wS(w)} = ${dvOf(sum)}? ${bedre ? "Ja" : "Nei"}`,
+        cond: relaxCond(u, v, w, d[u], d[v], sum, bedre),
         then: bedre ? `Ja: ${v}.d blir ${sum}, og ${v}.π blir ${u}.` : "Nei: ingen endring."
       });
       if (bedre) {
