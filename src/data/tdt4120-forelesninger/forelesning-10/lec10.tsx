@@ -1,7 +1,8 @@
 // @ts-nocheck
 import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
-import { SimBellmanFord, SimDag, SimDijkFail, SimDijkstra, SimNegSykel, SimPathRebuild, SimRelax } from "./lec10-sim";
+import { SimBellmanFord, SimDag, SimDijkFail, SimDijkstra, SimNegSykel, SimPathRebuild } from "./lec10-sim";
+import { SimRelax } from "./lec10-relax-sim";
 
 // ---------- Forelesning 10: Korteste vei fra én til alle ----------
 // Pensum: kap. 22.1–22.3 (Single-source shortest paths). Læringsmål J1–J11 og Z1–Z10.

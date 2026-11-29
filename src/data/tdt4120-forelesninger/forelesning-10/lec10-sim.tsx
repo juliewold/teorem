@@ -220,56 +220,6 @@ function SpFigure({ st, names, showQ, showHist, histLabel }) {
   );
 }
 
-// ---------- RELAX ----------
-export const RLX_POS = { s: { x: 50, y: 130 }, u: { x: 180, y: 50 }, v: { x: 300, y: 130 } };
-export const RLX_NAMES = ["s", "u", "v"];
-export const RLX_EDGES = [["s", "u", 5], ["u", "v", 2], ["s", "v", 10]];
-export const RELAX_CODE = [
-  { hdr: true, t: "RELAX(u, v, w)" },
-  { n: "1", ln: 1, t: "if v.d > u.d + w(u, v)" },
-  { n: "2", ln: 2, t: "  v.d = u.d + w(u, v)" },
-  { n: "3", ln: 3, t: "  v.π = u" }
-];
-
-export function relaxSteps() {
-  const out = [];
-  const d = { s: 0, u: Infinity, v: Infinity }, pi = { s: null, u: null, v: null };
-  let U = null, V = null, E = null;
-  const push = (o) => out.push(Object.assign(scene(RLX_NAMES, RLX_POS, RLX_EDGES, d, pi, { state: n => (d[n] !== Infinity ? "g" : "w"), U, V, E }), { vars: [["u", U || "–", null, null, "c-u8"], ["v", V || "–", null, null, "c-v8"], ["d", "", null, null, "c-d8"]] }, o));
-  const dvS = n => dvOf(d[n]);
-  push({ line: null, banner: "Start: s.d = 0, og alle andre har d = ∞", what: "d er vårt beste estimat. ∞ betyr at vi ikke har funnet en vei ennå.", why: "Vi vet bare at avstanden fra s til s er 0." });
-  // Kant 1: s → u
-  U = "s"; V = "u"; E = "s-u";
-  push({ line: "1", banner: "RELAX(s, u): er u.d > s.d + w(s, u)?", cond: relaxCond("s", "u", 5, 0, Infinity, 5, true), then: "Ja: 5 er mindre enn ∞, så vi oppdaterer u." });
-  d.u = 5; pi.u = "s";
-  push({ line: ["2", "3"], banner: "u.d = 5, og u.π = s", what: "Ny avstand til u er 0 + 5 = 5. Forgjengeren til u er s." });
-  // Kant 2: s → v
-  U = "s"; V = "v"; E = "s-v";
-  push({ line: "1", banner: "RELAX(s, v): er v.d > s.d + w(s, v)?", cond: relaxCond("s", "v", 10, 0, Infinity, 10, true), then: "Ja: 10 er mindre enn ∞, så v får 10 med forgjenger s." });
-  d.v = 10; pi.v = "s";
-  push({ line: ["2", "3"], banner: "v.d = 10, og v.π = s", what: "Foreløpig er s → v den korteste veien vi kjenner til v." });
-  // Kant 3: u → v
-  U = "u"; V = "v"; E = "u-v";
-  push({ line: "1", banner: "RELAX(u, v): er v.d > u.d + w(u, v)?", cond: relaxCond("u", "v", 2, 5, 10, 7, true), then: "Ja: 7 er mindre enn 10, så v.d blir 7 og forgjengeren blir u." });
-  d.v = 7; pi.v = "u";
-  push({ line: ["2", "3"], banner: "v.d = 7, og v.π = u", what: "Den gamle forgjengeren s er byttet ut med u. Kanten s → v er ikke lenger i treet." });
-  // Kant 4: s → v igjen
-  U = "s"; V = "v"; E = "s-v";
-  push({ line: "1", banner: "RELAX(s, v) igjen: er v.d > s.d + w(s, v)?", cond: relaxCond("s", "v", 10, 0, 7, 10, false), then: "Nei: 10 er ikke mindre enn 7. Ingen endring." });
-  U = null; V = null; E = null;
-  push({ line: null, banner: "Oppsummert: d = 0, 5, 7 for s, u og v", what: "Veien s → u → v gir v.d = 7. π-pilene viser treet s → u → v.", why: "Kanten s → v med vekt 10 var riktig først, men ble erstattet av en kortere vei." });
-  return out;
-}
-export const RLX_STEPS = relaxSteps();
-export function SimRelax() {
-  return (
-    <SpSim title="RELAX: én kant om gangen, med tallene" steps={RLX_STEPS} codeLines={RELAX_CODE}
-      legend={[...LEG_STATE.slice(0, 2), ...LEG_RING, ...LEG_EDGE]}
-      figure={st => <SpFigure st={st} names={RLX_NAMES} />}
-      varNotes={[["d", "beste estimat på avstanden fra s"], ["π", "forelderen i korteste-vei-treet"]]} />
-  );
-}
-
 // ---------- INITIALIZE-SINGLE-SOURCE ----------
 export const INIT_CODE = [
   { hdr: true, t: "INITIALIZE-SINGLE-SOURCE(G, s)" },
