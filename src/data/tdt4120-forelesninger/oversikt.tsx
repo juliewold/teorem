@@ -85,19 +85,19 @@ export const LEC_OVERVIEW = {
     note: "Pensum: innledningene til del III og V, kap. 6 (Heapsort), kap. 10.3 og kap. 12. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). ! markerer prioriterte mål i pensumheftet."
   },
   "6": {
-    intro: "Her ser vi på dynamisk programmering: vi løser delproblemer én gang, lagrer svaret, og bruker det når vi trenger det igjen. Det er nyttig når delproblemene overlapper.",
-    q: "Hvordan løser vi problemer med overlappende delproblemer?",
-    rows: [
-      ["Delinstansgraf", "Viser hvilke delproblemer som avhenger av hvilke."],
-      ["Optimal delstruktur", "Den beste løsningen består av de beste løsningene for delproblemene."],
-      ["Overlappende delinstanser", "Det samme delproblemet må løses flere ganger hvis vi ikke lagrer svaret."],
-      ["Memorisering (top-down)", "Rekursjon der vi lagrer svar underveis, og slår opp i stedet for å regne på nytt."],
-      ["Iterasjon (bottom-up)", "Vi fyller en tabell fra de minste delproblemene opp til det største."],
-      ["Rekonstruksjon", "Vi finner selve løsningen, ikke bare verdien, ved å følge valgene vi har lagret."],
-      ["Stavkapping (Rod-Cutting)", "Kutt en stav i biter slik at summen av prisene blir størst mulig."],
-      ["LCS", "Lengste felles delsekvens av to tekster."],
-      ["0-1 ryggsekk", "Velg gjenstander med størst verdi, uten at vekten går over en grense. Hver gjenstand kan bare tas én gang."]
-    ]
+    intro: "Her ser vi på dynamisk programmering: vi løser delproblemer én gang, lagrer svaret, og bruker det når vi trenger det igjen.",
+    goals: [
+      { code: "F1", prio: true, tema: [1], text: "Forstå ideen om en delinstansgraf" },
+      { code: "F2", prio: true, tema: [1, 9], text: "Forstå designmetoden dynamisk programmering" },
+      { code: "F3", prio: true, tema: [2], text: "Forstå løsning ved memoisering (top-down)" },
+      { code: "F4", tema: [3], text: "Forstå løsning ved iterasjon (bottom-up)" },
+      { code: "F5", tema: [4, 5, 6], text: "Forstå hvordan man rekonstruerer en løsning fra lagrede beslutninger" },
+      { code: "F6", tema: [1], text: "Forstå hva optimal delstruktur er" },
+      { code: "F7", tema: [1, 2], text: "Forstå hva overlappende delinstanser er" },
+      { code: "F8", tema: [2, 3, 4, 5], text: "Forstå eksemplene stavkapping og LCS" },
+      { code: "F9", tema: [6], text: "Forstå løsningen på det binære ryggsekkproblemet (Knapsack, Knapsack′)", merk: "Se appendiks E i pensumheftet." }
+    ],
+    note: "Pensum: innledningen til del IV, kap. 14.1 og 14.3–14.4, appendiks E. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. ! markerer prioriterte mål i pensumheftet."
   },
   "7": {
     intro: "Her ser vi på grådige algoritmer: vi tar alltid det som ser best ut akkurat nå, og angrer aldri. Det er raskt, men fungerer bare når vi kan bevise at det lokale valget er riktig.",

@@ -3,9 +3,16 @@
 import { SRC_22D, SRC_23A, SRC_23D, SRC_24D, SRC_25A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 
 // Eksamenskort for forelesning 6 (dynamisk programmering).
-// Oppgavetekst og fasit er hentet fra eksamenssettene 2022 des., 2023 aug. og des., 2024 aug. og des., 2025 aug. og des.,
-// og 2026 aug. Settene 2014–2021 og 2022 aug. finnes ikke i tilgjengelige filer.
+// Oppgavetekst og fasit er hentet fra eksamenssettene 2017 aug. og des., 2018 des., 2021 aug., 2022 des., 2023 aug. og des.,
+// 2024 aug. og des., 2025 aug. og des., og 2026 aug. Settene 2014–2015 finnes ikke i tilgjengelige filer.
+// Kortene er kontrollert mot løsningsforslagene (desember 2026, forelesning 6).
 // Svaralternativene er laget av meg (ownOptions). Kjøretider som ikke står i fasiten, er merket som egen analyse.
+
+// Kilder for eksamenssettene som er lagt til i forelesning 6 (løsningsforslag ligger i Algdat-mappen).
+export const SRC_17A = { oppg: "2017.aug.tdt4120.oppg.no.pdf", losn: "2017.aug.tdt4120.losn.no.pdf" };
+export const SRC_17D = { oppg: "2017.des.tdt4120.oppg.no.pdf", losn: "2017.des.tdt4120.losn.no.pdf" };
+export const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", losn: "2018.des.tdt4120.losn.no.pdf" };
+export const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", losn: "2021.aug.tdt4120.losn.no.pdf" };
 
 export const EXAM_CARDS_PART_5 = [
   {
@@ -324,6 +331,83 @@ export const EXAM_CARDS_PART_5 = [
       { t: "Glem ringen", why: "Bod 1 og bod n ligger ved siden av hverandre. Hvis vi glemmer det, kan løsningen bryte regelen." }
     ],
     answer: "[[green:Ta med bod 1 eller ikke, og velg maks av de to alternativene, som er kjeder.]] Kjøretiden er $\\Theta(n)$. Det er vår analyse, fasiten nevner ikke kjøretiden eksplisitt."
+  },
+  {
+    id: "e17a-4", lecture: 6, theme: 1, year: 2017, term: "august 2017", oppg: 4,
+    title: "Når passer dynamisk programmering?", source: SRC_17A,
+    text: ["Hvilke to egenskaper ved et problem ser vi etter for å avgjøre om vi vil bruke dynamisk programmering (DP)? Oppgi først egenskapen som er nødvendig for at DP skal være mer effektivt enn naturlige alternativer, og deretter egenskapen som er nødvendig for at DP skal gi korrekt svar."],
+    ownOptions: true,
+    options: [
+      { t: "Overlappende delproblemer, og optimal delstruktur.", ok: true },
+      { t: "Optimal delstruktur, og overlappende delproblemer.", ok: false },
+      { t: "Grådighetsegenskapen, og optimal delstruktur.", ok: false },
+      { t: "Delproblemene er uavhengige, og de er like store.", ok: false }
+    ],
+    steps: [
+      "Overlapp gjør at vi sparer arbeid: samme delproblem regnes ut én gang i stedet for mange ganger.",
+      "Optimal delstruktur gjør at delløsningene kan settes sammen til en korrekt løsning.",
+      "Svaret er [[green:overlappende delproblemer først, deretter optimal delstruktur]]."
+    ],
+    thinking: ["Hva gjør overlapp for effektiviteten, og hva gjør optimal delstruktur for korrektheten?"],
+    traps: [{ t: "Riktige egenskaper i feil rekkefølge", why: "Oppgaven gir noe uttelling for riktige egenskaper i feil rekkefølge, men rekkefølgen er spurt om." }],
+    answer: "[[green:Overlappende delproblemer (effektivitet), og optimal delstruktur (korrekthet).]]"
+  },
+  {
+    id: "e17d-1b", lecture: 6, theme: 1, year: 2017, term: "desember 2017", oppg: 1,
+    title: "Den andre nøkkelingrediensen", source: SRC_17D,
+    text: ["Oppgave 1b: Én nøkkelingrediens i dynamisk programmering er optimal substruktur. Hva er den andre?"],
+    ownOptions: true,
+    options: [
+      { t: "Overlappende delproblemer.", ok: true },
+      { t: "Grådighetsegenskapen.", ok: false },
+      { t: "Sykler i delinstansgrafen.", ok: false },
+      { t: "Splitt og hersk.", ok: false }
+    ],
+    steps: [
+      "Optimal substruktur gir korrekthet. Den andre ingrediensen gir effektivitet: delproblemene må overlappe, ellers er det ingenting å spare ved å lagre svarene.",
+      "Svaret er [[green:overlappende delproblemer]]."
+    ],
+    thinking: ["Hva må være sant, for at det er nyttig å lagre svarene?"],
+    traps: [{ t: "Grådighetsegenskapen", why: "Den hører til grådige algoritmer, ikke til DP." }],
+    answer: "[[green:Overlappende delproblemer.]]"
+  },
+  {
+    id: "e18d-8", lecture: 6, theme: 5, year: 2018, term: "10. desember 2018", oppg: 8,
+    title: "Kjøretiden til 0-1-ryggsekken", source: SRC_18D,
+    text: ["I 0-1-ryggsekkproblemet, anta at du har n gjenstander og en ryggsekk-kapasitet på m. Hva blir kjøretiden til pensumløsningen?"],
+    ownOptions: true,
+    options: [
+      { t: "Θ(nm)", ok: true },
+      { t: "Θ(n²m)", ok: false },
+      { t: "Θ(2ⁿ)", ok: false },
+      { t: "Θ(n lg m)", ok: false }
+    ],
+    steps: [
+      "Pensumløsningen fyller en tabell med n rader og m + 1 kolonner, med konstant arbeid per celle.",
+      "Det gir Θ(nm). Det er pseudopolynomisk, fordi m kan være eksponentielt stor i forhold til antall bit i inputen."
+    ],
+    thinking: ["Hvor mange celler er det i tabellen, og hvor mye arbeid gjøres per celle?"],
+    traps: [{ t: "Θ(n²m)", why: "Det er bare én løkke over gjenstandene. Den indre løkken går over kapasiteten, og gjør konstant arbeid per celle." }],
+    answer: "[[green:Θ(nm).]] Fasiten gir også full uttelling for O(nm) og Θ(nW)."
+  },
+  {
+    id: "e21a-4", lecture: 6, theme: 2, year: 2021, term: "august 2021", oppg: 4,
+    title: "Hva er memoisering?", source: SRC_21A,
+    text: ["Hva er memoisering, og hvorfor bruker vi det? Forklar med egne ord."],
+    ownOptions: true,
+    options: [
+      { t: "Man lagrer returverdien for hvert argument, og henter den fra lageret når funksjonen kalles igjen med samme argument.", ok: true },
+      { t: "Man komprimerer tabellene for å spare plass.", ok: false },
+      { t: "Man bruker rekursjon uten grunntilfelle.", ok: false },
+      { t: "Man sorterer delproblemene etter størrelse før de løses.", ok: false }
+    ],
+    steps: [
+      "Memoisering er caching av returverdier. Samme argumenter gir samme svar, så vi regner det ut bare første gang.",
+      "Overlappende delinstanser gir ellers dype rekursjonstrær med eksponentiell tid. Med cache kan tiden bli polynomisk."
+    ],
+    thinking: ["Hva skjer med kalltreet når samme argument kommer igjen?"],
+    traps: [{ t: "Komprimering", why: "Memoisering handler om å unngå å regne ut samme svar to ganger, ikke om å spare plass." }],
+    answer: "[[green:Lagring av svar, slik at samme kall med samme argumenter bare regnes ut én gang.]] Fasiten sier at det kan redusere tiden fra eksponentiell til polynomisk."
   }
 ];
 
@@ -565,5 +649,24 @@ export const OVING_KORT_FOR_F6 = [
     thinking: ["Kan to delveier i et enveisnett gjenbruke samme node?"],
     traps: [{ t: "Nei, ingen overlapp", why: "Delinstanser kan overlappe i et nettverk med flere veier mellom samme noder." }],
     answer: "[[green:Ja]]. Lf-06: enveiskjørte veier gir optimal delstruktur."
+  },
+  {
+    id: "o6-9", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 9, year: 2026, term: "øving 6", support: false,
+    title: "Hvilke varianter kan løses med DP?", source: SRC_O6,
+    text: ["Vi har fire varianter av stavkappingsproblemet: (1) fast kostnad per deling, (2) høyere kostnad for første kapp, (3) begrenset etterspørsel for hver stavlengde, og (4) tap av materiale ved hver deling. Hvilken variant kan ikke løses med DP på samme måte som stavkapping?"],
+    ownOptions: true,
+    options: [
+      { t: "Variant 3: begrenset etterspørsel. Delløsningene er ikke uavhengige, så optimal delstruktur holder ikke.", ok: true },
+      { t: "Variant 1: fast kostnad per deling. Kan løses med r_j = max(…, p_j), som i stavkapping.", ok: false },
+      { t: "Variant 4: tap av materiale. Kan løses med en rekurrens for lengden j − k.", ok: false },
+      { t: "Ingen av variantene kan løses med DP.", ok: false }
+    ],
+    steps: [
+      "Variant 1, 2 og 4 bruker samme oppskrift som stavkapping: lagre beste pris for hver lengde, og bruk dem til å bygge videre.",
+      "Variant 3 er vanskelig: to kortere staver kan trenge samme lengde, og da er ikke delløsningene uavhengige. Optimale delløsninger gir da ikke nødvendigvis en optimal løsning."
+    ],
+    thinking: ["Kan to optimale delløsninger brukes sammen, hvis de begge bruker samme lengde?"],
+    traps: [{ t: "Variant 4", why: "Tapet av materiale endrer bare lengdene som summerer til j − k, og DP fungerer fortsatt." }],
+    answer: "[[green:Variant 3, med begrenset etterspørsel.]] Lf-06, oppgave 9."
   }
 ];
