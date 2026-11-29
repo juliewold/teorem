@@ -2830,3 +2830,21 @@ Denne rekkefølgen gjelder for alle forelesninger og alle simuleringer, og den o
 **Praktiske eksempler:** der det gir pedagogisk mening, introduseres algoritmen med et enkelt problem, for eksempel steder koblet med veier der kantvektene er avstand eller kostnad. Den samme grafen brukes til pseudokoden og fremgangsmåten. Dette er ikke gjort ennå for forelesning 10.
 
 *Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.
+
+## Permanent krav: visuell undervisning er hovedprioriteten (alle forelesninger, også 11–14 og sluttkontrollen)
+
+- Illustrasjoner, simuleringer, fargekodede figurer og korte mellomregninger er hovedinnholdet. Tekst støtter figurene, ikke omvendt.
+- Hvert begrep og læringsmål vurderes først for en visuell forklaring. Tekst brukes bare der figuren ikke kan si det alene.
+- Pseudokode vises én gang per simulering, og er den offisielle fra lysarkene. Separate kodeblokker bare når de har et eget pedagogisk formål.
+- Lange utledninger, korrekthetsbevis og detaljer står i sammenleggbare fordypningsbokser. Kjøretidens resultat og en kort visuell begrunnelse står alltid synlig.
+- Pensumdekning er fortsatt absolutt. Tekst erstattes med bedre visuelle forklaringer, ikke fjernes.
+
+## Status: forelesning 10, visuell omlegging (2026-11-29, ikke godkjent ennå)
+
+- **DAG-Shortest-Paths:** tema 1 starter med en visuell DP-simulering på CLRS figur 22.5-grafen. Den viser for hver node inn-naboene, alternativene u.d + w(u, v), minimum og π. Deretter kommer RELAX-simuleringen og DAG-SP-simuleringen med offisiell pseudokode. De åtte nummererte tekstpunktene er fjernet.
+- **Gjentatt pseudokode** er fjernet fra temasidene. Den offisielle pseudokoden står i simuleringene.
+- **Kjøretid:** resultatet står synlig som én linje. Utledningene ligger i fordypningsboksene.
+- **Bellman-Ford og Dijkstra:** tekstblokker er redusert. Bevis og kjøretidsutledninger ligger i fordypningsbokser.
+- **Gjenstående:** en visuell gjennomgang av Bellman-Ford- og Dijkstra-simuleringene steg for steg, en ny gjennomgang av algoritmebanken og eksamensrepetisjonen, og en ny pensumsjekk mot pensumheftet etter omleggingen.
+
+*Status:* Ikke pushet, ikke merget og ikke publisert. Utviklingsserveren kjører på port 5180.

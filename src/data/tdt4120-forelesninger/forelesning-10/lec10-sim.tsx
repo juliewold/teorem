@@ -71,7 +71,7 @@ function scene(names, pos, edges, d, pi, o) {
 
 // ---------- Figur ----------
 // Samme tegnemåte som Graph i lec8-slide-sim: sirkler med fyll for tilstand, ytre ringer for u og v, og piler som stopper ved kanten.
-export function SpGraph({ nodes, edges, W = 380, H = 250 }) {
+export function SpGraph({ nodes, edges, W = 380, H = 250, maxW = 380 }) {
   const P = {};
   nodes.forEach(n => { P[n.id] = n; });
   const has = new Set(edges.map(e => e.u + ">" + e.v));
@@ -82,7 +82,7 @@ export function SpGraph({ nodes, edges, W = 380, H = 250 }) {
     return { x1: a.x + ux * (SP_R + 2) + nx, y1: a.y + uy * (SP_R + 2) + ny, x2: b.x - ux * (SP_R + 3) + nx, y2: b.y - uy * (SP_R + 3) + ny, mx: (a.x + b.x) / 2 + nx, my: (a.y + b.y) / 2 + ny, ux, uy };
   };
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: W, height: "auto", display: "block", margin: "0 auto", overflow: "visible" }} role="img" aria-label="Graf">
+    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: maxW, height: "auto", display: "block", margin: "0 auto", overflow: "visible" }} role="img" aria-label="Graf">
       <defs>
         {["tree", "cur", "plain"].map(k => (
           <marker key={k} id={"sp10-" + k} markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto">
@@ -191,10 +191,10 @@ export function SpSim({ title, steps, codeLines, figure, legend, varNotes }) {
   );
 }
 
-function SpFigure({ st, names, showQ, showHist, histLabel }) {
+function SpFigure({ st, names, showQ, showHist, histLabel, big }) {
   return (
     <div>
-      <SpGraph nodes={st.nodes} edges={st.edges} />
+      <SpGraph nodes={st.nodes} edges={st.edges} maxW={big ? 600 : 380} />
       {showQ && <Chips title="Q (prioritetskø, minst d først)" items={st.Q} color={SPC.Q} empty="tom" />}
       {st.tab && (
         <DataTable ids={names} rows={[
@@ -593,3 +593,57 @@ export const SP_PI = (() => {
   DJ_STEPS[DJ_STEPS.length - 1].edges.forEach(e => { if (e.kind === "tree") m[e.v] = e.u; });
   return m;
 })();
+
+// ---------- DP-visning av DAG-Shortest-Paths (samme graf som figur 22.5) ----------
+// Viser dynamisk programmering: for hver node v velges minimum av u.d + w(u, v) over inn-naboene u.
+// Ingen pseudokode her. Den offisielle pseudokoden står i SimDag.
+export function dpMinSteps() {
+  const names = DAG_NAMES, pos = DAG_POS, edges = DAG_EDGES;
+  const d = {}, pi = {}, done = {};
+  names.forEach(n => { d[n] = Infinity; pi[n] = null; done[n] = false; });
+  d.s = 0; done.s = true;
+  const out = [];
+  const push = (o) => {
+    const sc = scene(names, pos, edges, d, pi, {
+      state: n => (done[n] ? "b" : d[n] !== Infinity ? "g" : "w"),
+      sub: n => (done[n] ? "δ=" : "d=") + dvOf(d[n]),
+      U: o.U || null, V: o.V || null, E: o.E || null,
+      statusOf: n => (done[n] ? "ferdig" : d[n] !== Infinity ? "estimat" : "–")
+    });
+    out.push(Object.assign(sc, { banner: o.banner, what: o.what, why: o.why, vars: [["u", o.U || "–", null, null, "c-u8"], ["v", o.V || "–", null, null, "c-v8"]] }));
+  };
+  push({ banner: "Mål: δ(s, v) for alle noder", what: "Svart: avstanden er ferdig. Grå: vi har et estimat. Hvit: ukjent (∞)." });
+  push({ banner: "Start: s.d = 0", what: "Den tomme veien fra s til s har lengde 0." });
+  push({ V: "t", banner: "Hvorfor denne rekkefølgen?", what: "For å regne ut v.d må vi kjenne u.d for alle inn-naboene u. Topologisk rekkefølge gir det.", why: "Vi går derfor i rekkefølgen r, s, t, x, y, z." });
+  for (const v of DAG_ORDER) {
+    if (v === "s") continue;
+    const ins = edges.filter(e => e[1] === v);
+    if (ins.length === 0) {
+      d[v] = Infinity; done[v] = true;
+      push({ V: v, banner: `${v} har ingen inn-kanter`, what: `Ingen vei fra s til ${v}, så ${v}.d = ∞.` });
+      continue;
+    }
+    push({ V: v, banner: `Neste node: ${v}. Inn-naboer: ${ins.map(e => e[0]).join(", ")}`, what: "Vi har allerede avstanden til disse nodene." });
+    const cands = [];
+    for (const [u, , w] of ins) {
+      const sum = d[u] + w;
+      cands.push({ u, sum });
+      push({ U: u, V: v, E: u + "-" + v, banner: `${u}.d + w(${u}, ${v}) = ${dvOf(d[u])} + ${wS(w)} = ${dvOf(sum)}`, what: `Ett alternativ til ${v}: ${dvOf(sum)}.` });
+    }
+    const best = Math.min(...cands.map(c => c.sum));
+    const from = cands.find(c => c.sum === best).u;
+    d[v] = best; pi[v] = from; done[v] = true;
+    push({ V: v, banner: `Minimum: ${cands.map(c => dvOf(c.sum)).join(", ")} → ${dvOf(best)}`, what: `${v}.d = ${dvOf(best)}, og ${v}.π = ${from}. ${v} er ferdig.` });
+  }
+  push({ banner: "Alle avstandene er funnet", what: "Hver node ble regnet ut én gang, fordi alle inn-naboene var ferdige før den.", why: "Det er dynamisk programmering: delproblemene løses først, og svarene gjenbrukes." });
+  return out;
+}
+export const DP_STEPS = dpMinSteps();
+export function SimDpMin() {
+  return (
+    <SpSim title="DP på DAG: v.d er minimum av u.d + w(u, v) over inn-naboene u" steps={DP_STEPS}
+      legend={[LEG_STATE[0], LEG_STATE[1], LEG_STATE[2], ...LEG_RING, ...LEG_EDGE]}
+      figure={st => <SpFigure st={st} names={DAG_NAMES} big />}
+      varNotes={[["u", "inn-nabo vi bruker nå"], ["v", "noden vi regner ut"]]} />
+  );
+}
