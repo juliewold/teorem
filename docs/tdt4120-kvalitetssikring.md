@@ -88,7 +88,7 @@ Julie har gitt dette kravet. Det gjelder forelesning 7–14, sluttkontrollen av 
 | 6 Dynamisk programmering | Godkjent av Julie 2026-11-28. Restpunkter under «Status: forelesning 6, godkjent». |
 | 7 Grådige algoritmer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter til samlet sluttkontroll». Statuslogg: «Status: forelesning 7, pedagogisk kutt av tekst (2026-11-28)». |
 | 8 Traversering av grafer | Godkjent av Julie 2026-11-28. Restpunkter under «Restpunkter forelesning 8». Statuslogg: «Status: forelesning 8, runde 4». |
-| 9 Minimale spenntrær | Ikke godkjent. Statuslogg: «Status: forelesning 9, runde 2 (2026-11-28, klar for godkjenning med åpne punkter)». |
+| 9 Minimale spenntrær | Ikke godkjent. Klar for godkjenning med restpunkter. Statuslogg: «Status: forelesning 9, runde 3 (2026-11-29, klar for godkjenning med restpunkter)». |
 | 10–14 | Ikke godkjent. |
 
 **Restpunkter til samlet sluttkontroll** (ingen av dem blokkerer godkjenning av forelesningen de tilhører):
@@ -1676,7 +1676,37 @@ Valget: noder som sirkler, kø og kallstakk som bokser, og d/f ved hver node. De
 - `tsc -b`, `npm test` (100/100), `vite build` og `eslint .` (0 feil, 3 eksisterende advarsler).
 - Dev-serveren er startet på nytt på port 5180 etter tillatelse. Den gamle prosessen ble stoppet. Vite-cachen i `node_modules/.vite` er slettet, og den bygges på nytt.
 
-## Status: forelesning 9, runde 2 (2026-11-28, klar for godkjenning med åpne punkter)
+## Status: forelesning 9, runde 3 (2026-11-29, klar for godkjenning med restpunkter)
+
+Kilder: samme som runde 2 (pensumheftet 2026 for I1–I6 og Z1–Z10, lysarkene `forelesn09_kort`, og nettleserkontroll). Øvingsoppgaver og eksamensoppgaver er ikke gjennomgått, jf. instruksen.
+
+**Kontrollert i denne runden:**
+- *Algoritmebanken:* Disjunkte mengder, Connected-Components, Generic-MST, MST-Kruskal og MST-Prim er lest mot temaene. Kjøretidene: Make-Set Θ(1), Find-Set og Union amortisert O(α(n)), Connected-Components O(V + E·α(V)), Kruskal O(E lg E) = O(E lg V), og Prim O(E lg V) med binær haug, med O(E + V lg V) som Fibonacci-rad (I6).
+- *Kjøretider i tema 3 og 4:* utledningene er kontrollert linje for linje. Summen av gradtallene er Θ(E), og hver Decr-Key og Insert koster lg V med binær haug. Resultatene stemmer.
+- *Korrekthet:* Generic-MST-invarianten, snittargumentet for Kruskal (en lettere kant er behandlet før, og komponentene vokser bare), og snittargumentet for Prim (en lettere kant ville gitt lavere key og blitt tatt ut først). Ingen feil funnet.
+- *Tall:* spenntre med vekt 48 og minimalt med vekt 37 (begge 8 kanter), det alternative minimale treet (37), og trekanteksempelet (korteste-vei-tre 4 mot minimalt 3) er regnet på nytt.
+- *Regneeksemplene i tema 3 og 4* er regnet på nytt som del av temaene. Eksamensoppgavene selv er ikke gjennomgått.
+- *Tema 5 og repetisjonen (tema 6)* er lest i tekst etter endringene.
+- *Z1–Z10 og I1–I6:* dekningstabellen i runde 2 er stående. Ingen nye hull funnet i temaene.
+
+**Endringer i denne runden (tekst, ingen simuleringer endret):**
+- Tema 2: fordypningen «Typiske spørsmål fra øving 9» heter nå «Flere påstander om spenntrær». Innholdet er uendret. Tittelen refererte til øvingen, som ikke er gjennomgått.
+- Tema 3: begrunnelsen «den vanligste oppgaven om spenntrær på eksamen» er erstattet med en påstand som kan kontrolleres: hver kant sjekkes med Find-Set.
+- Tema 4 (repetisjon): «legges til treet» er presisert til «når v tas ut, legges kanten (π(v), v) til treet».
+- Algoritmebanken: en kommentar over `GENMST_CODE` om adresseformelen var feilplassert og er fjernet.
+
+**Verifisering:**
+- `tsc -b`, `npm run build` og `npm test` (100 av 100) er grønne. `eslint` på forelesning 9 og algoritmebanken gir ingen feil eller advarsler.
+- Nettleser på desktop (localhost:5180): repetisjonen (`f9/6`) og tema 2 (`f9/2`) rendrer, og det er ingen horisontal sideoverløp. Konsollen viser feil fra Supabase-innlogging (`ERR_INTERNET_DISCONNECTED`). De kommer fra nettverkskall til Supabase, ikke fra forelesningssidene.
+
+**Restpunkter til sluttkontrollen (ikke blokkerende for faglig godkjenning):**
+1. *Desktop med sidepanel lukket* (1280 × 900) er ikke kontrollert for forelesning 9-simuleringene.
+2. *Nettbrett (768) og mobil (375) for alle steg:* kontrollert på utvalgte steg. Nettbrett: Prim steg 1, disjunkte mengder steg 30, snitt steg 2. Mobil: Prim steg 1 og 21, Kruskal steg 29, snitt steg 4. Øvrige steg og temasider er ikke kontrollert.
+3. *Z1–Z10 mot lysarkene:* kontrollert mot pensumheftet, ikke punkt for punkt mot lysarkene.
+4. *Øving 9 og eksamensoppgaver:* ikke gjennomgått, jf. instruksen.
+5. *Tre lint-advarsler* i andre filer (`useLayoutEffect`, `useMemo`) er eksisterende og ikke rettet.
+
+## Status: forelesning 9, runde 2 (2026-11-28, erstattet av runde 3)
 
 Kilder: pensumheftet 2026 (læringsmål I1–I6 og Z1–Z10, lest fra tekstuttrekket av `pensumhefte.pdf`), lysarkene `forelesn09_kort` (pseudokode linje for linje mot bilde), og etablerte visualiseringer studert i nettleseren (se under). Øving 9 og eksamenskort er ikke gjennomgått, jf. instruksen.
 
