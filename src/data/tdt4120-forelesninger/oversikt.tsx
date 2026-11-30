@@ -21,16 +21,16 @@ export const LEC_OVERVIEW = {
     ]
   },
   "2a": {
-    intro: "Her ser vi på hvordan vi organiserer data i minnet, slik at vi kan legge til, finne og fjerne elementer raskt. Valget av datastruktur bestemmer hvor raskt algoritmene våre blir.",
-    q: "Hvordan organiserer vi data så det er effektivt?",
-    rows: [
-      ["Array", "En indeksert tabell med elementer der vi kan hoppe direkte til hver plass."],
-      ["Stakk (stack)", "Sist inn, først ut (LIFO). Som en stabel med tallerkener."],
-      ["Kø (queue)", "Først inn, først ut (FIFO). Som en kø i kassen."],
-      ["Lenket liste", "Elementer koblet sammen med pekere. Innsetting er billig, men søk er tregt."],
-      ["Hashtabell", "Bruker en funksjon til å finne plassen til et element direkte."],
-      ["Tabelldobling", "Når tabellen blir full, lager vi en dobbelt så stor og kopierer over. Det gir rask innsetting i gjennomsnitt."]
-    ]
+    intro: "Her ser vi på hvordan data ligger i minnet, og hvordan vi legger til, finner og fjerner elementer. Valget av datastruktur bestemmer hvor raskt algoritmene blir.",
+    q: "Hvilken datastruktur passer til operasjonene vi trenger?",
+    goals: [
+      { code: "B1", tema: [1, 2], text: "Forstå hvordan tabeller (arrays), matriser, stakker og køer fungerer" },
+      { code: "B2", tema: [3], text: "Forstå hvordan lenkede lister fungerer" },
+      { code: "B3", prio: true, tema: [4], text: "Forstå hvordan hashtabeller fungerer" },
+      { code: "B4", tema: [4], text: "Vite at man for statiske datasett kan ha worst-case O(1) for søk (såkalt perfekt hashing)" },
+      { code: "B5", tema: [5], text: "Forstå hvordan tabelldobling (array doubling) fungerer" }
+    ],
+    note: "Støttelitteratur: pensumheftet side 12 sier at stoffet ikke testes direkte, utover det som dekkes av andre temaer. B1–B5 er likevel læringsmål, og de er undervist her. Kilder: CLRS kap. 10, 11 til 11.3.1 og 16 (s. 460–463). Lysarkene forelesn02a_kort.pdf er kilden for pseudokoden. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v)."
   },
   "2b": {
     intro: "Her lærer du å skille mellom ulike typer problemer. Mange problemer kan gjøres om til andre problemer, og den ideen bruker vi senere til å vise hvor vanskelige de er.",
@@ -221,7 +221,7 @@ export const LEC_OVERVIEW = {
 // Hvilke begreper som hører til hvilket tema (rekkefølge som i temaene; tom liste betyr ingen nye begreper).
 export const LEC_MAP = {
   "1": [["Algoritme", "Problem", "Instans"], ["n", "Operasjon", "RAM-modellen"], ["Induksjon", "Løkkeinvariant"], ["Insertion-Sort", "Best-case, worst-case, average-case"], ["O", "Ω", "Θ", "o og ω"], [], []],
-  "2a": [["Array"], ["Stakk (stack)", "Kø (queue)"], ["Lenket liste"], ["Hashtabell"], ["Tabelldobling"], []],
+  "2a": [["Tabell", "Matrise", "Adresse"], ["Stakk (stack)", "Kø (queue)"], ["Lenket liste"], ["Hashtabell"], ["Tabelldobling", "Amortisert analyse"], [], []],
   "2b": [["Søkeproblem", "Beslutningsproblem", "Optimeringsproblem"], ["Reduksjon"], ["Dekomponering"], []],
   "3": [["Rekursjon", "Divide-and-Conquer"], ["Rekurrens", "Substitusjon", "Rekursjonstre"], ["Binærsøk (Bisect)"], ["Merge-Sort"], ["Quicksort", "Randomized-Quicksort"], ["Masterteoremet"], []],
   "5": [["Rotfestet tre"], ["Binært søketre"], ["Max-Heap", "Min-Heap", "MAX-HEAPIFY"], ["BUILD-MAX-HEAP", "Prioritetskø"], ["Heapsort"], []],
