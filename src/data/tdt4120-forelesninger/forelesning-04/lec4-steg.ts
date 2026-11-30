@@ -9,61 +9,61 @@
 
 export const CS_CODE = [
   { hdr: true, t: "COUNTING-SORT(A, n, k)" },
-  { n: "CS1", ln: 1, t: "new: B[1 : n], C[0 : k]", m: "Ny tabell B for resultatet, og ny teller-tabell C med én plass for hver verdi 0…k." },
-  { n: "CS2", ln: 2, t: "for i = 0 to k", m: "Gå gjennom alle mulige verdier." },
-  { n: "CS3", ln: 3, t: "  C[i] = 0", m: "Ingen elementer er talt ennå." },
-  { n: "CS4", ln: 4, t: "for j = 1 to n", m: "Gå gjennom alle elementene i A." },
-  { n: "CS5", ln: 5, t: "  C[A[j]] = C[A[j]] + 1", m: "Tell ett til for verdien A[j]." },
-  { n: "CS6", ln: 6, t: "for i = 1 to k", m: "Gjør tellerne om til akkumulerte summer." },
-  { n: "CS7", ln: 7, t: "  C[i] = C[i] + C[i − 1]", m: "C[i] blir antall elementer ≤ i. Det er siste plass for verdi i i B." },
-  { n: "CS8", ln: 8, t: "for j = n downto 1", m: "Gå baklengs gjennom A. Det gjør algoritmen stabil." },
-  { n: "CS9", ln: 9, t: "  B[C[A[j]]] = A[j]", m: "Legg A[j] på den siste ledige plassen for verdien sin." },
-  { n: "CS10", ln: 10, t: "  C[A[j]] = C[A[j]] − 1", m: "Neste element med samme verdi havner én plass lenger til venstre." },
-  { n: "CS11", ln: 11, t: "return B", m: "B er den sorterte tabellen." }
+  { n: "1", ln: 1, t: "new: B[1 : n], C[0 : k]", m: "Ny tabell B for resultatet, og ny teller-tabell C med én plass for hver verdi 0…k." },
+  { n: "2", ln: 2, t: "for i = 0 to k", m: "Gå gjennom alle mulige verdier." },
+  { n: "3", ln: 3, t: "  C[i] = 0", m: "Ingen elementer er talt ennå." },
+  { n: "4", ln: 4, t: "for j = 1 to n", m: "Gå gjennom alle elementene i A." },
+  { n: "5", ln: 5, t: "  C[A[j]] = C[A[j]] + 1", m: "Tell ett til for verdien A[j]." },
+  { n: "6", ln: 6, t: "for i = 1 to k", m: "Gjør tellerne om til akkumulerte summer." },
+  { n: "7", ln: 7, t: "  C[i] = C[i] + C[i − 1]", m: "C[i] blir antall elementer ≤ i. Det er siste plass for verdi i i B." },
+  { n: "8", ln: 8, t: "for j = n downto 1", m: "Gå baklengs gjennom A. Det gjør algoritmen stabil." },
+  { n: "9", ln: 9, t: "  B[C[A[j]]] = A[j]", m: "Legg A[j] på den siste ledige plassen for verdien sin." },
+  { n: "10", ln: 10, t: "  C[A[j]] = C[A[j]] − 1", m: "Neste element med samme verdi havner én plass lenger til venstre." },
+  { n: "11", ln: 11, t: "return B", m: "B er den sorterte tabellen." }
 ];
 
 export const RX_CODE = [
   { hdr: true, t: "RADIX-SORT(A, n, d)" },
-  { n: "RX1", ln: 1, t: "for i = 1 to d", m: "Gå gjennom sifrene, fra det minste (i = 1) til det største (i = d)." },
-  { n: "RX2", ln: 2, t: "  sort A[1 : n] on digit i", m: "Sorter hele tall etter siffer i. Sorteringen må være stabil." }
+  { n: "1", ln: 1, t: "for i = 1 to d", m: "Gå gjennom sifrene, fra det minste (i = 1) til det største (i = d)." },
+  { n: "2", ln: 2, t: "  sort A[1 : n] on digit i", m: "Sorter hele tall etter siffer i. Sorteringen må være stabil." }
 ];
 
 // Feilvariantene fra lysarkene (side 225 og 235): sorteringen går fra høyre, eller er ustabil.
 export const RX_CODE_FEIL = [
   { hdr: true, t: "RADIX-SORT (feil retning)" },
-  { n: "RX1", ln: 1, t: "for i = d downto 1", m: "Feil retning: starter med det viktigste sifferet." },
-  { n: "RX2", ln: 2, t: "  sort A[1 : n] on digit i", m: "Sorter hele tall etter siffer i." }
+  { n: "1", ln: 1, t: "for i = d downto 1", m: "Feil retning: starter med det viktigste sifferet." },
+  { n: "2", ln: 2, t: "  sort A[1 : n] on digit i", m: "Sorter hele tall etter siffer i." }
 ];
 export const RX_CODE_USTABIL = [
   { hdr: true, t: "RADIX-SORT (ustabil subrutine)" },
-  { n: "RX1", ln: 1, t: "for i = 1 to d", m: "Riktig retning." },
-  { n: "RX2", ln: 2, t: "  sort A on digit i (unstable)", m: "Subrutinen er ikke stabil." }
+  { n: "1", ln: 1, t: "for i = 1 to d", m: "Riktig retning." },
+  { n: "2", ln: 2, t: "  sort A on digit i (unstable)", m: "Subrutinen er ikke stabil." }
 ];
 
 export const BK_CODE = [
   { hdr: true, t: "BUCKET-SORT(A, n)" },
-  { n: "BK1", ln: 1, t: "new: B[0 : n − 1]", m: "n bøtter, nummerert fra 0." },
-  { n: "BK2", ln: 2, t: "for i = 0 to n − 1", m: "Gå gjennom alle bøttene." },
-  { n: "BK3", ln: 3, t: "  make B[i] an empty list", m: "Hver bøtte starter tom." },
-  { n: "BK4", ln: 4, t: "for i = 1 to n", m: "Gå gjennom alle elementene i A." },
-  { n: "BK5", ln: 5, t: "  add A[i] to B[⌊n · A[i]⌋]", m: "Bøtteindeksen regnes ut av verdien. Tallene er i [0, 1)." },
-  { n: "BK6", ln: 6, t: "for i = 0 to n − 1", m: "Gå gjennom bøttene én gang til." },
-  { n: "BK7", ln: 7, t: "  sort list B[i]", m: "Bruk Insertion-Sort. Forventet lengde for B[i] er O(1)." },
-  { n: "BK8", ln: 8, t: "concatenate B[0] … B[n − 1]", m: "Les ut bøttene i rekkefølge. Da er alt sortert." },
-  { n: "BK9", ln: 9, t: "return the resulting list", m: "Ferdig sortert liste." }
+  { n: "1", ln: 1, t: "new: B[0 : n − 1]", m: "n bøtter, nummerert fra 0." },
+  { n: "2", ln: 2, t: "for i = 0 to n − 1", m: "Gå gjennom alle bøttene." },
+  { n: "3", ln: 3, t: "  make B[i] an empty list", m: "Hver bøtte starter tom." },
+  { n: "4", ln: 4, t: "for i = 1 to n", m: "Gå gjennom alle elementene i A." },
+  { n: "5", ln: 5, t: "  add A[i] to B[⌊n · A[i]⌋]", m: "Bøtteindeksen regnes ut av verdien. Tallene er i [0, 1)." },
+  { n: "6", ln: 6, t: "for i = 0 to n − 1", m: "Gå gjennom bøttene én gang til." },
+  { n: "7", ln: 7, t: "  sort list B[i]", m: "Bruk Insertion-Sort. Forventet lengde for B[i] er O(1)." },
+  { n: "8", ln: 8, t: "concatenate B[0] … B[n − 1]", m: "Les ut bøttene i rekkefølge. Da er alt sortert." },
+  { n: "9", ln: 9, t: "return the resulting list", m: "Ferdig sortert liste." }
 ];
 
 export const RS_CODE = [
   { hdr: true, t: "RS(A, p, r, i)" },
-  { n: "RS1", ln: 1, t: "if p == r", m: "Bare ett element: det må være det vi leter etter." },
-  { n: "RS2", ln: 2, t: "  return A[p]", m: "" },
-  { n: "RS3", ln: 3, t: "q = Rand-Partition(A, p, r)", m: "Tilfeldig pivot, og delen rundt pivot. Samme som i Quicksort." },
-  { n: "RS4", ln: 4, t: "k = q − p + 1", m: "Pivots rang i delarrayet A[p : r]." },
-  { n: "RS5", ln: 5, t: "if i == k", m: "Pivot er det vi leter etter." },
-  { n: "RS6", ln: 6, t: "  return A[q]", m: "" },
-  { n: "RS7", ln: 7, t: "elseif i < k", m: "Det vi leter etter er minst pivot, så det er i venstre del." },
-  { n: "RS8", ln: 8, t: "  return RS(A, p, q − 1, i)", m: "Fortsett bare i venstre del. Høyre del forkastes." },
-  { n: "RS9", ln: 9, t: "else return RS(A, q + 1, r, i − k)", m: "Fortsett bare i høyre del. Rangen må trekkes fra med k elementer." }
+  { n: "1", ln: 1, t: "if p == r", m: "Bare ett element: det må være det vi leter etter." },
+  { n: "2", ln: 2, t: "  return A[p]", m: "" },
+  { n: "3", ln: 3, t: "q = Rand-Partition(A, p, r)", m: "Tilfeldig pivot, og delen rundt pivot. Samme som i Quicksort." },
+  { n: "4", ln: 4, t: "k = q − p + 1", m: "Pivots rang i delarrayet A[p : r]." },
+  { n: "5", ln: 5, t: "if i == k", m: "Pivot er det vi leter etter." },
+  { n: "6", ln: 6, t: "  return A[q]", m: "" },
+  { n: "7", ln: 7, t: "elseif i < k", m: "Det vi leter etter er minst pivot, så det er i venstre del." },
+  { n: "8", ln: 8, t: "  return RS(A, p, q − 1, i)", m: "Fortsett bare i venstre del. Høyre del forkastes." },
+  { n: "9", ln: 9, t: "else return RS(A, q + 1, r, i − k)", m: "Fortsett bare i høyre del. Rangen må trekkes fra med k elementer." }
 ];
 
 // ============ 1. Sorteringsgrensen: beslutningstre for n = 3 (statisk) ============
@@ -134,7 +134,8 @@ export function rsSteps(A0 = RS_A, i0 = RS_I, seeds = RS_SEEDS) {
     // Hvert kall: linje 1
     push({
       line: "1",
-      nxt: [{ n: "2", c: "ja", tag: "ja → return" }, { n: "3", c: "nei", tag: "nei → partisjonér" }],
+      // Bare den grenen som faktisk tas vises, slik som i Insertion-Sort (lysark 1): grønn ved sann, rød ved usann.
+      nxt: p === r ? [{ n: "2", c: "ja", tag: "sant → return" }] : [{ n: "3", c: "nei", tag: "usant → partisjonér" }],
       eq: `p == r?   ${p} == ${r}`,
       txt: p === r ? "Bare ett element igjen. Det må være det vi leter etter." : `Mer enn ett element. Vi fortsetter.`,
       cond: p === r ? "Ja" : "Nei",
@@ -232,16 +233,22 @@ export function rsSteps(A0 = RS_A, i0 = RS_I, seeds = RS_SEEDS) {
     });
     if (i < k) {
       push({
-        line: "8", nxt: [{ n: "8", c: "ja", tag: "i < k → venstre" }], eq: `i < k?   ${i} < ${k}`,
+        line: "7", nxt: [{ n: "8", c: "ja", tag: "ja → venstre" }], eq: `i < k?   ${i} < ${k}`,
         txt: `Det vi leter etter er mindre enn pivot. Vi fortsetter i venstre del A[${p} : ${q - 1}], og høyre del forkastes.`,
         cond: "Ja", vars: varsOf(p, r, i, q, k), counters: [["Kall", depth + 1]],
         fig: mk(p, r, i, { done: q, le: rangeOf(p, q - 1), gt: rangeOf(q + 1, r), drop: dropOf(p, r), dropSide: rangeOf(q + 1, r) })
       });
       return rec(p, q - 1, i, depth + 1);
     }
+    push({
+      line: "7", nxt: [{ n: "9", c: "nei", tag: "nei → else" }], eq: `i < k?   ${i} < ${k}`,
+      txt: `Nei. ${i} er større enn ${k}, så svaret ligger i høyre del.`,
+      cond: "Nei", vars: varsOf(p, r, i, q, k), counters: [["Kall", depth + 1]],
+      fig: mk(p, r, i, { done: q, le: rangeOf(p, q - 1), gt: rangeOf(q + 1, r), drop: dropOf(p, r) })
+    });
     const i2 = i - k;
     push({
-      line: "9", nxt: [{ n: "9", c: "nei", tag: "else → høyre" }], eq: `i − k = ${i} − ${k} = ${i2}`,
+      line: "9", nxt: [], eq: `i − k = ${i} − ${k} = ${i2}`,
       txt: `Pivot og de ${k} minste forkastes. Rangen går fra ${i} til ${i2} i høyre del A[${q + 1} : ${r}].`,
       cond: "", vars: varsOf(q + 1, r, i2, q, k), counters: [["Kall", depth + 1]],
       fig: mk(q + 1, r, i2, { done: q, le: rangeOf(p, q - 1), gt: rangeOf(q + 1, r), drop: dropOf(q + 1, r), dropSide: rangeOf(p, q - 1), rankFrom: i }),
@@ -421,13 +428,13 @@ export function rxSteps(variant = "riktig") {
     const digs = cur.map(v => digitOf(v, d));
     const tieVals = cur.filter(v => cur.some(w => w !== v && digitOf(w, d) === digitOf(v, d)));
     push({
-      line: variant === "feil_retning" ? "1" : "2", eq: `Sorter på ${dname[d]} (siffer ${d}):   ${cur.map((v, idx) => `${v}→${digs[idx]}`).join(",  ")}`,
+      line: "2", eq: `Sorter på ${dname[d]} (siffer ${d}):   ${cur.map((v, idx) => `${v}→${digs[idx]}`).join(",  ")}`,
       txt: tieVals.length ? `${tieVals.join(" og ")} har samme siffer. Stabil sortering beholder rekkefølgen mellom dem.` : `Alle tall har ulikt siffer her, så rekkefølgen er klar.`,
       vars: [["i", d, "i"]], counters: [["Siffer", d]],
       fig: { rowIn: cur.slice(), rowOut: null, digit: d, passLabel: `Siffer ${d}`, ties: tieVals.slice() }
     });
     push({
-      line: variant === "feil_retning" ? "1" : "2", eq: `Ny rekkefølge: ⟨${outArr.join(", ")}⟩`,
+      line: "2", eq: `Ny rekkefølge: ⟨${outArr.join(", ")}⟩`,
       txt: variant === "ustabil" && d === 2 ? "Ustabil sortering snudde rekkefølgen mellom like sifre. Det ble feil." : "Resultatet etter denne runden.",
       vars: [["i", d, "i"]], counters: [["Siffer", d]],
       fig: { rowIn: cur.slice(), rowOut: outArr.slice(), digit: d, passLabel: `Etter siffer ${d}`, ties: [] }
