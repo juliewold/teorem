@@ -108,10 +108,19 @@
   }
 }
 
-/* Empty cards: not clickable, muted, dashed border. Same layout as active cards. */
+/* Empty cards: muted, not clickable, dashed border, lock icon and tooltip on hover.
+   Selectors are more specific than the dark-theme rules in theme.css so both modes stay readable. */
 .subject-feature-card.subject-feature-card-empty {
-  cursor: default;
+  position: relative;
+
+  cursor: not-allowed;
   border-style: dashed;
+  background: color-mix(in srgb, var(--theme-surface, #ffffff) 93%, #000000);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .subject-feature-card.subject-feature-card-empty {
+  background: color-mix(in srgb, var(--theme-surface, #231e2e) 72%, #000000);
 }
 
 .subject-feature-card.subject-feature-card-empty:hover {
@@ -120,15 +129,30 @@
   box-shadow: none;
 }
 
-.subject-feature-card-empty .subject-feature-icon {
+.subject-feature-card.subject-feature-card-empty > .subject-feature-icon {
+  background: color-mix(in srgb, var(--theme-muted, #6b7280) 12%, transparent);
   color: var(--theme-muted, #6b7280);
 }
 
-.subject-feature-card-empty h3 {
+/* Scoped to the grid: theme.css sets dark headings with the same specificity as the card rules. */
+.subject-features-grid .subject-feature-card.subject-feature-card-empty > h3 {
   color: var(--theme-muted, #6b7280);
 }
 
-.subject-feature-empty-text {
+.subject-feature-card.subject-feature-card-empty > p {
+  color: var(--theme-muted, #6b7280);
+}
+
+.subject-feature-card.subject-feature-card-empty > .subject-feature-lock {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  color: var(--theme-muted, #6b7280);
+  opacity: 0.7;
+}
+
+.subject-feature-card.subject-feature-card-empty > .subject-feature-empty-text {
   margin-top: 2px;
 
   color: var(--theme-muted, #6b7280);
@@ -136,8 +160,40 @@
   font-weight: 600;
 }
 
+/* Tooltip: uses text and surface tokens, so it inverts correctly in dark mode. */
+.subject-feature-card.subject-feature-card-empty::after {
+  content: attr(data-tooltip);
+
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 10;
+
+  padding: 6px 10px;
+  border-radius: 8px;
+
+  background: var(--theme-text, #2b2438);
+  color: var(--theme-surface, #ffffff);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.subject-feature-card.subject-feature-card-empty:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 @media (max-width: 600px) {
-  .subject-feature-empty-text {
+  .subject-feature-card.subject-feature-card-empty > .subject-feature-empty-text {
     font-size: 0.84rem;
   }
 }
