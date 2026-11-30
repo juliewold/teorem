@@ -47,7 +47,7 @@ const SAME = ["§Same-Component(u, v)", "if Find-Set(u) == Find-Set(v)", "  retu
 const GENERIC = ["§Generic-MST(G, w)", "A = ∅", "while A does not form a spanning tree", "  find an edge (u, v) that is safe for A", "  A = A ∪ {(u, v)}", "return A"];
 
 export const LECTURE9 = {
-  no: "9", title: "Minimale spenntrær", themes: [
+  no: "9", title: "Minimale spenntrær (ordinært eksamenspensum)", themes: [
     {
       id: 1, title: "Spenntre og minimalt spenntre", C: function T9t1() {
         return (

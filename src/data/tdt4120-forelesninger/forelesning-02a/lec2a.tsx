@@ -322,7 +322,7 @@ export function D8() {
 }
 
 export const LECTURES_BLOCK_26 = {
-  "1": { no: "1", title: "Algoritmer og kompleksitet", themes: LECTURE1_THEMES },
+  "1": { no: "1", title: "Algoritmer og kompleksitet (ordinært eksamenspensum)", themes: LECTURE1_THEMES },
   "2a": {
     no: "2a", title: "Datastrukturer (støttestoff)", themes: [
       { id: 1, title: "Tabeller og matriser", C: D1 },

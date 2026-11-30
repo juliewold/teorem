@@ -7,7 +7,7 @@ import { SimIntro12 } from "./lec12-felles";
 import { rtc12 } from "./lec12-farger";
 
 export const LECTURE12 = {
-  no: "12", title: "Maksimal flyt", themes: [
+  no: "12", title: "Maksimal flyt (ordinært eksamenspensum)", themes: [
     {
       id: 1, title: "Flytnett og flyt", C: function T12t1() {
         return (

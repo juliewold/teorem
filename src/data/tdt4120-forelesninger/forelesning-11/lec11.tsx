@@ -36,7 +36,7 @@ function Maa({ kunne, hvorfor }) {
 const Td = ({ children, ...p }) => <td {...p}>{rtc11(typeof children === "string" ? children.replace(/\\\\/g, "\\") : children)}</td>;
 
 export const LECTURE11 = {
-  no: "11", title: "Korteste vei fra alle til alle", themes: [
+  no: "11", title: "Korteste vei fra alle til alle (ordinært eksamenspensum)", themes: [
     {
       id: 1, title: "Problemet og matrisene", C: function T11t1() {
         return (

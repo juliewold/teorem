@@ -54,7 +54,7 @@ const REC_ACT_CODE = [
 ];
 
 export const LECTURE7 = {
-  no: "7", title: "Grådige algoritmer", themes: [
+  no: "7", title: "Grådige algoritmer (ordinært eksamenspensum)", themes: [
     {
       id: 1, title: "Grådig valg", C: function T7t1() {
         return (

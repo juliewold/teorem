@@ -38,7 +38,7 @@ function Resultat({ children }) {
 }
 
 export const LECTURE10 = {
-  no: "10", title: "Korteste vei fra én til alle", themes: [
+  no: "10", title: "Korteste vei fra én til alle (ordinært eksamenspensum)", themes: [
     {
       id: 1, title: "Problemet og korteste-vei-tre", C: function T10t1() {
         return (
