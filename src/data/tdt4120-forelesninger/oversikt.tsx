@@ -157,14 +157,14 @@ export const LEC_OVERVIEW = {
     note: "Pensum: kap. 22 i CLRS 4. utgave (innledning og 22.1–22.3). Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. ! markerer prioriterte mål i pensumheftet."
   },
   "11": {
-    intro: "Her ser vi på korteste vei mellom alle par av noder. Vi kan kjøre Dijkstra fra hver node, men Floyd-Warshall er ofte enklere og raskere når grafen er tett.",
-    q: "Hvordan finner vi korteste vei mellom alle noder?",
-    rows: [
-      ["Avstandsmatrise", "En tabell der cella (i, j) er korteste avstand fra i til j."],
-      ["Forgjengermatrise", "En tabell som viser forgjengeren til hver node, slik at vi kan rekonstruere veien."],
-      ["Floyd-Warshall", "Dynamisk programmering: finner korteste vei mellom alle par, ved å legge til én mellomnode om gangen."],
-      ["Transitiv lukking", "En tabell som viser om det finnes en vei mellom hvert par av noder, uten å bry seg om lengden."]
-    ]
+    intro: "Her ser vi på korteste vei mellom alle par av noder. Vi kan kjøre Dijkstra fra hver node, men Floyd-Warshall er ofte enklere og tåler negative kanter.",
+    q: "Hvordan finner vi korteste vei mellom alle par av noder?",
+    goals: [
+      { code: "K1", tema: [4], text: "Forstå forgjengerstrukturen for alle-til-alle-varianten av korteste-vei-problemet (Print-All-Pairs-Shortest-Path)" },
+      { code: "K2", tema: [1, 2, 3, 6], text: "Forstå Floyd-Warshall" },
+      { code: "K3", tema: [5], text: "Forstå Transitive-Closure" }
+    ],
+    note: "Pensum: kap. 23 i CLRS 4. utgave (innledning og 23.2). Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. Matrisemultiplikasjon (23.1) og Johnsons algoritme (23.3) er ikke pensum."
   },
   "12": {
     intro: "Her ser vi på hvor mye vi kan sende gjennom et nettverk. Kantene har kapasiteter, og vi vil finne flyten med størst verdi fra kilden til sluket. Det er et av de viktigste verktøyene i algoritmefaget.",
