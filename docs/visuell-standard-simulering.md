@@ -353,3 +353,65 @@ løses med farge, ikke med bakgrunn. Ingen mellomtone i KaTeX kan nå 4,5:1 mot 
 - Kant mot node og ring: punkter langs kanten, unntatt endene, sjekket mot radius.
 
 Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet. En tekstboks-kontroll alene er ikke nok.
+
+## 19. Erfaringer fra forelesning 12 (2026-11-30): grafer, etiketter og kontroll
+
+- **Flytnett og restnett side om side.** Samme nodeplassering i begge paneler, og en tittel øverst i hvert panel. Med Mac-bredde står figuren til venstre, og kode, variabelpanel og gul boks står til høyre. Når simuleringen er smalere enn 1000 px, legges kode og forklaring under figuren, og under 640 px stables alt (`sim12-main` og `sim12-side`, med container queries). Under 375 px skaleres figuren mye, så etikettene blir små (en kjent begrensning).
+- **Tittelbåndet er reservert.** Øverst i hvert panel er det 26 px uten noder og etiketter (`TOP` i `lec12-felles.tsx`). En etikett over en node kolliderte ellers med tittelen.
+- **Etiketter velges, ikke fast.** `NetGroup12` prøver kandidatposisjoner langs kurven, til begge sider og i to avstander. Den velger posisjonen med størst avstand til alle kurver, alle noder, alle andre etiketter, tittelbåndet og panelkanten. For nodeetiketter gjelder det samme, og i tillegg ringen rundt den aktive noden (ring på R + 5).
+- **Antiparallelle buer.** To kanter i motsatt retning bøyes ±14 px. Etiketten følger kurven, og ikke en rett linje mellom nodene. Den rette linjen mellom to bøyde buer ga feil etiketter.
+- **Variabelfarger for maks-flyt** (`lec12-farger.tsx`): s turkis, t rosa, c skifer, f brun, cf grønn, D fuchsia (flaskehals `c_f(p)`, kapasitet `c(S, T)` i snittet og mengden S), d lime (avstand i BFS), Q fiolett (kø), og bakoverkant rød og stiplet. Blå brukes ikke i forelesningen. Turkis er bare kilden s. Oransje er bare forøkende sti (`o`).
+- **Forklaringen står i gul boks**, og den bruker de mørke variantene av variabelfargene (`YBOX12`). Matematikk har transparent bakgrunn (`.c12-math`).
+- **Overlappskontrollen** i nettleseren måler tekst mot tekst, tekst inne i node, kant over tekst og kant gjennom node, per steg. Den fant feil som ikke var synlige i stikkprøver: d-etiketter på en vertikal kant, og en etikett på en annen etikett.
+
+## 20. Kanter og markering av aktive kanter (gjelder alle simuleringer og figurer fra forelesning 12)
+
+**Regelen:** En kant er én linje. Når den blir aktiv, endres bare farge. Linjetykkelse, pilhode, posisjon og kurve endres ikke.
+
+- **Samme strek:** alle kanter og baner i en figur har samme strekbredde (`STROKE = 2.2` i `lec12-felles.tsx`). Det er ikke en egen tykk linje oppå kanten.
+- **Samme pilhode:** pilhodene er definert med `markerUnits="userSpaceOnUse"` og fast størrelse (10 × 10 brukerenheter). Når pilspissen var definert i forhold til strekbredden, ble den stor da kanten ble aktiv. Det er rettet.
+- **Ingen nye piler:** en aktiv kant er den eksisterende kanten med ny farge. Den tegnes ikke på nytt.
+- **Farger for kanttyper:** inaktiv flytkant er grå. Framover restkapasitet er grønn. Bakoverkant er rød og stiplet, og den beholder stiplingen når den blir aktiv. Aktiv sti (valgt forøkende sti) er oransje. Snittkanter har tekstfarge (svart i lys modus, hvit i mørk), slik at de ikke forveksles med flyt (fiolett) eller flaskehals (fuchsia). Oransje brukes ikke til andre variabler i forelesning 12.
+- **Flaskehalsen** (minste restkapasitet på stien) markeres med fuchsia tall, som `c_f(p)` i variabelpanelet.
+- **Eksamensforelesningen 2026** bruker også oransje for forøkende sti (lysbilde 441–443). Det er den samme valgen.
+- **Kontroll:** i nettleseren skal alle kanter i en simulering ha samme `stroke-width`, og alle pilhoder skal være 10 × 10 i `userSpaceOnUse`.
+
+## 21. Fargematching i gul boks, variabelpanel og fagtekst
+
+- **Samme farge som variabelpanelet.** Tekst i gul boks skrives med markup `{nøkkel:tekst}`, og `vt()` i `lec12-farger.tsx` gir samme variabelfarge (`YBOX12`, mørke varianter på gul bakgrunn). Eksempel: «Flaskehalsen er {D:1}», der `D` er fuchsia som `c_f(p)` i variabelpanelet.
+- **Kodevinduet følger samme regel.** `c_f(p)` i pseudokoden er fuchsia, som i variabelpanelet. `c_f(u, v)` er grønn, fordi det er restkapasitet.
+- **Matematikk i fagteksten** får variabelfargene med `\color{...}`, og de står i klassen `c12-math`, så formler har transparent bakgrunn. Dette gjelder `f`, `c`, `s`, `t` og `c_f`. Bokstavene i LaTeX-kommandoer (`\frac`, `\sum`, `\cdot`) røres ikke.
+- **Overskrift og forklaring skal bruke samme farge** som tallene i figuren. Hvis tallet er fuchsia i figuren, er tallet fuchsia i den gule boksen.
+
+## 22. Layout: kompakt, med graf, kode og forklaring samtidig
+
+- **Figuren til venstre** med begge panelene side om side. Kontrollknappene står øverst i høyre kolonne.
+- **Kodevinduet, variabelpanelet og den gule boksen til høyre** (`grid-template-columns: minmax(0,1fr) minmax(340px,420px)`, `sim12-main`). Det gir hele simuleringen på en Mac-skjerm uten scrolling.
+- **Under 1000 px simuleringsbredde** legges kodevinduet og forklaringen ved siden av hverandre under figuren. Under 640 px stables alt. Bruddpunktene er container queries på `sim12-box`, ikke viewport-bredder.
+- **Grafene skal ikke bli små.** Panelene skaleres med `FitFig`, med maks 1,2 ganger. Under 375 px blir figuren mindre enn en halv skjerm, og det er en kjent begrensning.
+
+## 23. Fargesystem for forelesning 12 (endelig, 2026-11-30)
+
+Én betydning per farge. Samme farge brukes i graf, pilhode, pseudokode, variabelpanel og gul boks.
+
+| Nøkkel | Betydning | Lys / mørk | Brukes i |
+|---|---|---|---|
+| `s` | kilden | teal `#0f766e` / `#5eead4` | nodeetikett og rand på s |
+| `t` | sluket | rosa `#db2777` / `#f9a8d4` | nodeetikett og rand på t |
+| `c` | kapasitet | skifer `#475569` / `#cbd5e1` | `c` i `f/c`, kapasitet i flytnett og matching |
+| `f` | flyt | fiolett `#6d28d9` / `#c4b5fd` | `f` i `f/c`, `|f|`, kodelinjer med `.f` |
+| `cf` | restkapasitet framover | grønn `#15803d` / `#86efac` | tall på framoverkanter i restnettet |
+| `back` | bakoverkant (↩) | rød, stiplet `#dc2626` / `#f87171` | bakoverkanter i restnettet |
+| `o` | forøkende sti `p` | oransje `#c2410c` / `#fb923c` | aktive kanter i begge paneler, pilhode, `p` i kode, `sti` i variabelpanel |
+| `D` | flaskehals `c_f(p)`, kapasitet `c(S, T)` i snittet, mengden `S` | fuchsia `#a21caf` / `#e879f9` | flaskehalstall, `c_f(p)` i kode og variabelpanel, `c(S, T)` og `S` i min-snitt-simuleringen og i tekst |
+| tekstfarge | snittkanter (kanter fra S til T) | `var(--fg)` | snittkantene i min-snitt-simuleringen |
+| `d` | avstand i BFS | lime `#4d7c0f` / `#bef264` | `d=` på nodene |
+| `Q` | kø i BFS | brun `#92400e` / `#d6a06a` | køen `Q` i variabelpanelet og tekst |
+| grå | inaktiv kant (ingen variabel) | `#64748b` / `#94a3b8` | kanter som ikke er aktive (`--c12-edge`) |
+
+**Regler.** Oransje er ikke brukt til flyt. Violett er flyt, og den er ikke brukt til andre betydninger. Blå brukes ikke. Teal er bare for s. Rød er bare for bakoverkanter. Ved aktivering endres kantens farge, ikke tykkelsen.
+
+**Erfaring:** Variablene (CSS-variabler `--c12-*`) ble bare skrevet første gang modulen ble lastet. Etter en hot reload stod en gammel palett igjen, og de nye nøklene (`o`) fikk ugyldig farge. Pilene ble svarte, og kantene ble usynlige i mørk modus. Variablene skrives nå på nytt ved hver innlasting, og alle farger har en reservefarge (`var(--c12-x, #hex)`). Testet: når `--c12-o` fjernes fra stilarket, faller aktiv kant tilbake til reservefargen `#ea580c` og forblir oransje. Ved ny innlasting er verdien `#fb923c` i mørk modus og `#c2410c` i lys modus.
+
+**Kontroll i nettleseren:** for hvert steg i hver simulering måles kontrasten mellom kantfargen og flatens bakgrunn (krav: minst 3:1), og det kontrolleres at pilhodet har samme farge som kanten. I forelesning 12 er minste kontrast 4,8:1 i lys modus og 5,9:1 i mørk modus.
+
