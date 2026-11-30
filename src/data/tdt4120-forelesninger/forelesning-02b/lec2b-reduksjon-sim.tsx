@@ -11,6 +11,7 @@ import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { SimBare } from "../shared/felles-simuleringer-clrs";
 import { useSteps } from "../shared/felles-algoritmefigurer";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 export const RED_N = 5;
 // Nabomatrise for G. Det er 7 kanter.
@@ -120,7 +121,7 @@ export function SimReduction() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
         {/* Venstre kolonne: kun figuren, helt øverst */}
         <div style={{ flex: "1 1 480px", minWidth: 0 }}>
-          <RedFigur st={st} />
+          <ReservertHoyde steg={RED_STEPS} st={st} vis={x => <RedFigur st={x} />} />
         </div>
         {/* Høyre kolonne, ovenfra og ned: knapper, variabler, gul forklaringsboks, tellere */}
         <div style={{ flex: "0 1 340px", minWidth: 280 }}>
@@ -131,17 +132,23 @@ export function SimReduction() {
             <button onClick={S.next} disabled={cur >= RED_STEPS.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10, fontSize: 15 }}>
-            <div><b style={{ color: "var(--v-k)" }}>k</b> = <b>{RED_K}</b></div>
-            <div><b style={{ color: "var(--v-key)" }}>S</b> = <b>{setTxt}</b></div>
-          </div>
-          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: 104, boxSizing: "border-box" }} aria-live="polite">
-            <div style={{ fontSize: 17, fontWeight: 800 }}>{st.eq}</div>
-            {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{st.txt}</div>}
-          </div>
-          <div className="counters" style={{ marginTop: 6, fontSize: 13, minHeight: 20 }}>
-            {(st.counters || []).map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b style={{ color: c[2] || "var(--fg)" }}>{c[1]}</b></span>)}
-          </div>
+          <ReservertHoyde steg={RED_STEPS} st={st} vis={x => (
+            <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10, fontSize: 15 }}>
+              <div><b style={{ color: "var(--v-k)" }}>k</b> = <b>{RED_K}</b></div>
+              <div><b style={{ color: "var(--v-key)" }}>S</b> = <b>{x.S && x.S.length ? "{" + x.S.join(", ") + "}" : "–"}</b></div>
+            </div>
+          )} />
+          <ReservertHoyde steg={RED_STEPS} st={st} vis={x => (
+            <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: 104, boxSizing: "border-box" }} aria-live="polite">
+            <div style={{ fontSize: 17, fontWeight: 800 }}>{x.eq}</div>
+            {!bare && x.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{x.txt}</div>}
+            </div>
+          )} />
+          <ReservertHoyde steg={RED_STEPS} st={st} vis={x => (
+            <div className="counters" style={{ marginTop: 6, fontSize: 13, minHeight: 20 }}>
+              {(x.counters || []).map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b style={{ color: c[2] || "var(--fg)" }}>{c[1]}</b></span>)}
+            </div>
+          )} />
         </div>
       </div>
     </section>

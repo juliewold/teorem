@@ -8,6 +8,7 @@ import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel8, YellowBox8, VCODE8, WIN8 } from "./lec8-farger";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, figH = 300, maxScale = 1.2, minYellow = 96, noCode = false, extra = null, extraH = 0, aside = null }) {
   const S = useSteps(steps.length);
@@ -26,7 +27,7 @@ export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, f
       <div className="sim8-grid" style={{ marginTop: 6 }}>
         <div style={{ minWidth: 0 }}>
           <FitFig w={figW} h={figH} maxScale={maxScale}>{renderFigure(st, cur)}</FitFig>
-          {extra && <div style={{ marginTop: 6 }}>{extra(st)}</div>}
+          {extra && <ReservertHoyde steg={steps} st={st} vis={s => <div style={{ marginTop: 6 }}>{extra(s)}</div>} />}
         </div>
         <div style={{ minWidth: 0 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
@@ -36,12 +37,12 @@ export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, f
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          {aside ? <div style={{ marginTop: 6 }}>{aside(st)}</div>
+          <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => aside ? <div style={{ marginTop: 6 }}>{aside(s)}</div>
             : (!noCode && code) ? <div style={{ marginTop: 6 }}>
-              <Mac5 lines={code} active={active} next={st.nxt} title={macTitle || "Pseudokode"} varColors={VCODE8} winVars={WIN8} codeFont="clamp(12px, 2.4vw, 15px)" />
-            </div> : null}
-          <VarsPanel8 vars={st.vars} />
-          <YellowBox8 eq={st.banner} txt={st.what} minH={minYellow} extra={st.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{st.why}</div> : null} />
+              <Mac5 lines={code} active={a} next={s.nxt} title={macTitle || "Pseudokode"} varColors={VCODE8} winVars={WIN8} codeFont="clamp(12px, 2.4vw, 15px)" />
+            </div> : null} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel8 vars={s.vars} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox8 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{s.why}</div> : null} />} />
         </div>
       </div>
     </section>

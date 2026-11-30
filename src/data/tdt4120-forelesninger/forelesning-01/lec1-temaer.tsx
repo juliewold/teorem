@@ -12,6 +12,7 @@ import { NFigur, TellSteg, EnLokkeFigur, ToLokkerFigur, KonstantFigur } from "./
 import { OgrensFigur, MengdeFigur, DefinisjonerTabell } from "./lec1-asymptotikk";
 import { BruteFigur, StigeFigur } from "./lec1-intro";
 import { AsymFig, AsymGrid } from "../shared/felles-asymptotisk-figur";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // ---------- Diagram og graf ----------
 // series: [{name, color, ys}] ; vlines: [{x, color, label}] ; band: {from, color}
@@ -112,11 +113,13 @@ export function KortVisning({ start, label, svar }) {
         <span className="counter">Steg {k}/{steps.length - 1}</span>
       </div>
       <ArrRow values={s.arr} sortedTo={s.sorted} />
-      <div style={{ padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, boxSizing: "border-box" }}>
-        <div style={{ fontWeight: 800 }}>{s.tekst}</div>
-        <div style={{ marginTop: 2 }}><span className="c-orange">Flytt: {s.flytt}</span> &nbsp; <span className="c-teal">Sjekk: {s.sjekk}</span></div>
-        {k === steps.length - 1 && <div style={{ marginTop: 2 }}><b>Kjøretid:</b> {svar}</div>}
-      </div>
+      <ReservertHoyde steg={steps} st={s} vis={x => (
+        <div style={{ padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, boxSizing: "border-box" }}>
+          <div style={{ fontWeight: 800 }}>{x.tekst}</div>
+          <div style={{ marginTop: 2 }}><span className="c-orange">Flytt: {x.flytt}</span> &nbsp; <span className="c-teal">Sjekk: {x.sjekk}</span></div>
+          {steps.indexOf(x) === steps.length - 1 && <div style={{ marginTop: 2 }}><b>Kjøretid:</b> {svar}</div>}
+        </div>
+      )} />
       <div className="row">
         <button onClick={() => setK(Math.max(0, k - 1))} disabled={k === 0}>◀ Forrige</button>
         <button onClick={() => setK(0)}>Start på nytt</button>

@@ -4,6 +4,7 @@
 import * as React from "react";
 import { MacKode } from "./lec1-mac-kode";
 import { rt } from "../shared/felles-komponenter";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 const box = (extra = {}) => ({
   border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)",
@@ -93,22 +94,24 @@ export function TellSteg() {
           <div style={{ padding: "8px 10px", borderRadius: 10, background: "var(--surface)", border: "1px solid var(--line)", minHeight: 52, fontSize: 17, fontWeight: 700 }} aria-live="polite">
             {e.txt}
           </div>
-          <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 4 }} aria-label="Operasjoner så langt">
-            {EV.slice(0, k + 1).map((h, idx) => (
-              <span key={idx} style={box({ width: 30, height: 30, fontSize: 13, borderColor: LINE_TILE[h.line], color: LINE_TILE[h.line], borderWidth: 2 })}>{h.line}</span>
-            ))}
-          </div>
+          <ReservertHoyde steg={EV} st={e} vis={s => (
+            <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 4 }} aria-label="Operasjoner så langt">
+              {EV.slice(0, EV.indexOf(s) + 1).map((h, idx) => (
+                <span key={idx} style={box({ width: 30, height: 30, fontSize: 13, borderColor: LINE_TILE[h.line], color: LINE_TILE[h.line], borderWidth: 2 })}>{h.line}</span>
+              ))}
+            </div>
+          )} />
           <div className="row" style={{ marginTop: 10, gap: 6, flexWrap: "wrap" }}>
             <button style={btn} onClick={() => setK(0)}>⏮ Start</button>
             <button style={btn} onClick={() => setK(Math.max(0, k - 1))} disabled={k === 0}>◀ Forrige</button>
             <button style={btn} onClick={() => setK(Math.min(EV.length - 1, k + 1))} disabled={last}>Neste ▶</button>
             <button style={btn} onClick={() => setK(EV.length - 1)}>⏭ Slutt</button>
           </div>
-          {last && (
+          <ReservertHoyde steg={EV} st={e} vis={s => (EV.indexOf(s) === EV.length - 1 ? (
             <p style={{ margin: "10px 0 0", fontWeight: 700 }}>
               {rt(`Totalt ${EV.length} operasjoner. Med $n = ${n}$ blir det $2n + 3 = ${2 * n + 3}$.`)}
             </p>
-          )}
+          ) : null)} />
         </div>
       </div>
     </section>

@@ -7,6 +7,7 @@ import * as React from "react";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { rich3, VAR3 } from "./lec3-layout";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // Indekser (p, q, r, i, j, k) vises som avrundede piller. Verdier vises som firkanter.
 const INDEX_NAMES = { p: 1, q: 1, r: 1, i: 1, j: 1, k: 1 };
@@ -55,7 +56,7 @@ export function MacFrame({ steps, codeLines, renderFigure, title = "Pseudokode",
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 380px", minWidth: 0 }}>
-          {renderFigure(st, cur)}
+          <ReservertHoyde steg={steps} st={st} vis={s => renderFigure(s, steps.indexOf(s))} />
         </div>
         <div style={{ flex: "0 1 370px", minWidth: 290 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
@@ -66,11 +67,13 @@ export function MacFrame({ steps, codeLines, renderFigure, title = "Pseudokode",
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
           <span className="counter" style={{ display: "block", textAlign: "right", fontSize: 14, marginTop: 4 }}>Steg {cur + 1}/{steps.length}</span>
-          <div style={{ marginTop: 6 }}>
-            <MacKode lines={codeLines} active={active} next={st.nxt} title={title} maxH={codeMaxH} />
-          </div>
-          <CompactVars vars={st.vars} />
-          <ExplYellow st={st} minH={minExpl} />
+          <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+            <div style={{ marginTop: 6 }}>
+              <MacKode lines={codeLines} active={a} next={s.nxt} title={title} maxH={codeMaxH} />
+            </div>
+          )} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <CompactVars vars={s.vars} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <ExplYellow st={s} minH={minExpl} />} />
           {st.counters && st.counters.length > 0 && (
             <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
               {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
