@@ -168,21 +168,22 @@ export const LEC_OVERVIEW = {
   },
   "12": {
     intro: "Her ser vi på hvor mye vi kan sende gjennom et nettverk. Kantene har kapasiteter, og vi vil finne flyten med størst verdi fra kilden til sluket. Det er et av de viktigste verktøyene i algoritmefaget.",
-    q: "Hvordan sender vi mest mulig gjennom et nettverk?",
-    rows: [
-      ["Flytnett", "En rettet graf med kapasiteter på kantene, en kilde og et sluk."],
-      ["Kilde og sluk", "Start- og sluttnoden for flyten."],
-      ["Kapasitet", "Den største flyten som kan gå langs en kant."],
-      ["Restkapasitet", "Hvor mye mer flyt som kan sendes langs en kant, gitt den flyten som allerede er der."],
-      ["Restnett", "Viser mulighetene for å endre flyten: framover og bakover."],
-      ["Forøkende sti", "En sti fra kilden til sluket i restnettet, som vi kan sende mer flyt langs."],
-      ["Minimalt snitt", "Et snitt mellom kilden og sluket med minst mulig kapasitet."],
-      ["Maks-flyt/min-snitt", "Maks-flyten er lik kapasiteten til det minimale snittet."],
-      ["Heltallsteoremet", "Hvis kapasitetene er heltall, finnes det en maks-flyt med heltall."],
-      ["Ford-Fulkerson", "Send flyt langs forøkende stier, til det ikke finnes flere."],
-      ["Edmonds-Karp", "Ford-Fulkerson der stien finnes med BFS, så den har færrest kanter."],
-      ["Bipartitt matching", "Finn flest mulige par mellom to grupper, der hver node bare brukes én gang."]
-    ]
+    goals: [
+      { code: "L1", tema: [1], text: "Kunne definere flytnett, flyt og maks-flyt-problemet" },
+      { code: "L2", tema: [1], text: "Kunne håndtere antiparallelle kanter og flere kilder og sluk" },
+      { code: "L3", prio: true, tema: [2], text: "Kunne definere restnettet til et flytnett med en gitt flyt" },
+      { code: "L4", tema: [2], text: "Forstå hvordan man kan oppheve (cancel) flyt" },
+      { code: "L5", tema: [2, 3], text: "Forstå hva en forøkende sti (augmenting path) er" },
+      { code: "L6", tema: [5], text: "Forstå hva snitt, snitt-kapasitet og minimalt snitt er" },
+      { code: "L7", prio: true, tema: [5], text: "Forstå maks-flyt/min-snitt-teoremet" },
+      { code: "L8", tema: [3], text: "Forstå Ford-Fulkerson-Method og Ford-Fulkerson" },
+      { code: "L9", tema: [4], text: "Forstå Edmonds-Karp-algoritmen (Ford-Fulkerson med BFS)" },
+      { code: "L10", tema: [5], text: "Forstå hvordan Ford-Fulkerson kan finne et minimalt snitt" },
+      { code: "L11", tema: [6], text: "Forstå hvordan maks-flyt kan finne en maksimum bipartitt matching" },
+      { code: "L12", prio: true, tema: [3], text: "Forstå heltallsteoremet (integrality theorem)" },
+      { code: "L13", prio: true, tema: [6], text: "Være i stand til å konstruere reduksjoner til maks-flyt-problemet" }
+    ],
+    note: "Pensum: kap. 24 i CLRS 4. utgave (hele kapitlet: 24.1, 24.2 og 24.3). Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). Dualitet og primal–dual-metoden, Hopcroft-Karp og baseball-eliminasjon er ikke pensum, og er ikke undervist her."
   },
   "13": {
     intro: "Her lærer vi å vurdere hvor vanskelige problemer er. Vi skiller mellom problemer som kan løses raskt, og problemer der vi bare kan sjekke et svar raskt. Mange vanlige problemer ligger i den siste gruppen.",
@@ -231,7 +232,7 @@ export const LEC_MAP = {
   "9": [["Spenntre", "MST (minimalt spenntre)", "Korteste-vei-tre"], ["Snitt", "Lett kant", "Trygg kant", "Generic-MST"], ["Disjoint Sets", "Rang", "Stikomprimering"], ["Kruskal"], ["Prim"], ["Kruskal og Prim"], []],
   "10": [["RELAX", "DAG-Shortest-Paths", "Topologisk sortering", "DP-koblingen"], ["Bellman-Ford", "Negativ sykel som kan nås"], ["Dijkstra", "Prim og Dijkstra"], [], [], []],
   "11": [["Korteste vei mellom alle par", "Vektmatrise W", "Avstandsmatrise D"], ["i, j og k", "Tillatt mellomnode"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], ["Transitiv lukning"], [], []],
-  "12": [["Flytnett", "Kilde og sluk", "Kapasitet"], ["Restkapasitet", "Restnett", "Forøkende sti"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching"], [], []],
+  "12": [["Flytnett", "Kilde og sluk", "Kapasitet", "Antiparallelle kanter"], ["Restkapasitet", "Restnett", "Forøkende sti", "Bakoverkant"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching", "Reduksjon til flyt"], ["Kjøretid", "Korrekthet"], [], []],
   "13": [[], ["NP"], ["Polynomisk tid", "Pseudopolynomisk tid"], ["Polynomisk reduksjon"], ["P", "Co-NP", "NP-hard", "P = NP?"], [], ["NP-komplett"], []],
   "14": [["NP-komplette problemer", "Bevisoppskrift"], ["CIRCUIT-SAT", "SAT"], ["3-CNF-SAT"], ["CLIQUE"], ["VERTEX-COVER"], ["HAM-CYCLE", "TSP"], ["SUBSET-SUM", "Binært ryggsekkproblem", "Lengste enkle vei"], ["Reduksjonskjeden"], ["Eksamensrepetisjon"]]
 };
