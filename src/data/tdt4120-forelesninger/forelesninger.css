@@ -5,7 +5,7 @@
 .fl-root img {max-width:100%}
 .fl-root [hidden]:not([hidden=until-found i]) {display:none!important}
 .fl-root {
-  --bg: #fbfbfe; --surface: #ffffff; --fg: #1e2233; --muted: #5d6478; --line: #e3e6ef;
+  --bg: var(--app-background); --surface: var(--app-surface); --fg: var(--app-text); --muted: var(--app-muted); --line: var(--app-border);
   --accent: #4f46e5; --accent-soft: #eef0ff;
   --blue: #2563eb; --blue-soft: #e4edff;
   --purple: #7c3aed; --purple-soft: #f0e9ff;
@@ -20,7 +20,7 @@
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) .fl-root {
-    --bg: #12141d; --surface: #1b1f2c; --fg: #eef0f8; --muted: #aab1c4; --line: #2c3245;
+    --bg: var(--app-background); --surface: var(--app-surface); --fg: var(--app-text); --muted: var(--app-muted); --line: var(--app-border);
     --accent: #a5b4fc; --accent-soft: #252a4a;
     --blue: #7fb0ff; --blue-soft: #1d2d4f; --purple: #c4a7ff; --purple-soft: #2c2350;
     --teal: #5ee0d2; --teal-soft: #133c39; --orange: #ffb07a; --orange-soft: #472a17;
@@ -31,7 +31,7 @@
 
 }
 :root[data-theme="dark"] .fl-root {
-  --bg: #12141d; --surface: #1b1f2c; --fg: #eef0f8; --muted: #aab1c4; --line: #2c3245;
+  --bg: var(--app-background); --surface: var(--app-surface); --fg: var(--app-text); --muted: var(--app-muted); --line: var(--app-border);
   --accent: #a5b4fc; --accent-soft: #252a4a;
   --blue: #7fb0ff; --blue-soft: #1d2d4f; --purple: #c4a7ff; --purple-soft: #2c2350;
   --teal: #5ee0d2; --teal-soft: #133c39; --orange: #ffb07a; --orange-soft: #472a17;
@@ -42,7 +42,6 @@
 .fl-root * { box-sizing: border-box; }
 .fl-root { margin: 0; background: var(--bg); color: var(--fg);
   font: 17px/1.7 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 0 48px; }
 .fl-root h1, .fl-root h2, .fl-root h3 { line-height: 1.25; text-wrap: balance; }
 .fl-root h1 { font-size: 1.9rem; margin: 0.4em 0 0.2em; }
@@ -61,13 +60,14 @@
 .fl-root .muted { color: var(--muted); }
 .fl-root .small { font-size: 0.9rem; }
 /* Bredden følger innholdsområdet i Studienotater (som endrer seg når sidepanelet er åpent), ikke vinduet. */
-.fl-root .wrap { width: 100%; max-width: 1900px; margin: 0 auto; }
+.fl-root .wrap { width: 100%; max-width: 100%; margin: 0 auto; }
 .fl-root .text-col { max-width: 920px; }
-.fl-root .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+.fl-root .topbar { position: sticky; top: var(--app-topbar-height, 77px); z-index: 5; background: var(--bg);
   border-bottom: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .fl-root .topbar .brand { font-weight: 700; text-decoration: none; color: var(--fg); margin-right: auto; }
 .fl-root .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
 .fl-root .nav-links button { min-height: 36px; padding: 6px 12px; }
+@media (max-width: 600px) { .fl-root .topbar { top: 65px; } }
 .fl-root .c-blue { color: var(--blue); font-weight: 700; }
 .fl-root .c-purple { color: var(--purple); font-weight: 700; }
 .fl-root .c-teal { color: var(--teal); font-weight: 700; }

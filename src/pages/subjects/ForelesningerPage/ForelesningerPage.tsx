@@ -1,4 +1,4 @@
-import { Navigate, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { ForelesningerApp } from "../../../data/tdt4120-forelesninger/forside-oppstart";
 import "../../../data/tdt4120-forelesninger/forelesninger.css";
 
@@ -13,8 +13,14 @@ export const ForelesningerPage = () => {
 
   const path = pathname.startsWith(LECTURE_BASE) ? pathname.slice(LECTURE_BASE.length) : "";
   return (
-    <div className="fl-root">
-      <ForelesningerApp path={path} />
+    <div className="page-container">
+      <Link to={`/fag/${subjectId}`} className="back-link">
+        ← Tilbake til fagsiden
+      </Link>
+
+      <div className="fl-root">
+        <ForelesningerApp path={path} />
+      </div>
     </div>
   );
 };
