@@ -4,7 +4,7 @@ import * as React from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { AsymFig } from "./felles-asymptotisk-figur";
-import { getExamCards, getLectures } from "./registry-hook";
+import { getExamCards } from "./registry-hook";
 
 // ---------- Felles komponenter ----------
 // Fargekoder for variabler og begreper (brukes overalt):
@@ -364,10 +364,10 @@ export function MultiExamCard({ card }) {
 }
 
 // Eksamenskortet kan åpnes og lukkes. Tittel og kilde vises når det er lukket.
-export function ExamCard({ card }) {
+export function ExamCard({ card, open = false }) {
   const tag = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + card.oppg;
   return (
-    <details className="exam-fold">
+    <details className="exam-fold" open={open}>
       <summary><span className="tag">{tag}</span><span>{rt(card.title)}</span></summary>
       {card.multi ? <MultiExamCard card={card} /> : <SingleExamCard card={card} />}
     </details>
@@ -446,59 +446,6 @@ export function ExamSection({ ids, title }) {
   );
 }
 
-export function ExamBank() {
-  const all = getExamCards() || [];
-  const [lec, setLec] = React.useState("alle");
-  const [theme, setTheme] = React.useState("alle");
-  const [year, setYear] = React.useState("alle");
-  const [idx, setIdx] = React.useState(0);
-  const LECS = getLectures() || {};
-  const THEMES = Object.keys(LECS).flatMap(k => LECS[k].themes.map(t => ({ key: k + "-" + t.id, lec: k, id: t.id, title: t.title })));
-  const years = Array.from(new Set(all.map(c => c.year))).sort((a, b) => b - a);
-  const list = all.filter(c =>
-    (lec === "alle" || String(c.lecture) === lec) &&
-    (theme === "alle" || (String(c.lecture) + "-" + String(c.theme)) === theme) &&
-    (year === "alle" || String(c.year) === year));
-  const cur = list[Math.min(idx, Math.max(0, list.length - 1))];
-  const setFilter = (fn) => { fn(); setIdx(0); };
-  return (
-    <div>
-      <h1>Eksamensbanken</h1>
-      <p className="lead">Alle eksamenskortene samlet. Det er de samme kortene som ligger i undervisningen. Vis én oppgave om gangen.</p>
-      <div className="bank-filter">
-        <label>Forelesning
-          <select value={lec} onChange={e => setFilter(() => setLec(e.target.value))}>
-            <option value="alle">Alle tilgjengelige</option>
-            {Object.keys(LECS).map(k => <option key={k} value={k}>Forelesning {LECS[k].no}: {LECS[k].title}</option>)}
-          </select>
-        </label>
-        <label>Tema
-          <select value={theme} onChange={e => setFilter(() => setTheme(e.target.value))}>
-            <option value="alle">Alle temaer</option>
-            {THEMES.map(t => <option key={t.key} value={t.key}>Forelesning {t.lec}, tema {t.id}: {t.title}</option>)}
-          </select>
-        </label>
-        <label>Eksamenssett
-          <select value={year} onChange={e => setFilter(() => setYear(e.target.value))}>
-            <option value="alle">Alle sett</option>
-            {years.map(y => <option key={y} value={String(y)}>{y}</option>)}
-          </select>
-        </label>
-      </div>
-      {list.length === 0 && <p className="card">Ingen oppgaver passer til valget.</p>}
-      {cur && (
-        <>
-          <div className="row" style={{ justifyContent: "space-between", margin: "10px 0" }}>
-            <button onClick={() => setIdx(i => Math.max(0, i - 1))} disabled={idx === 0}>◀ Forrige oppgave</button>
-            <span className="counter">Oppgave {idx + 1} av {list.length}</span>
-            <button onClick={() => setIdx(i => Math.min(list.length - 1, i + 1))} disabled={idx >= list.length - 1}>Neste oppgave ▶</button>
-          </div>
-          <ExamCard key={cur.id} card={cur} />
-        </>
-      )}
-    </div>
-  );
-}
 
 
 // Pseudokode-blokk uten nummerering (brukes i forelesning 3 og 9). Flyttet hit fra forelesning 9 for å bryte importsyklusen.

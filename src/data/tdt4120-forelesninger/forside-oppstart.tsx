@@ -3,7 +3,9 @@
 import * as React from "react";
 import { FL_BASE } from "./routes";
 import { getLectures } from "./registry";
-import { ExamBank, mathifyRoot } from "./shared/felles-komponenter";
+import { mathifyRoot } from "./shared/felles-komponenter";
+import { ExamBank } from "./eksamen/eksamensbank";
+import { PensumOppsummering } from "./pensumoppsummering";
 import { OverviewPage } from "./oversikt";
 import { AlgBank, AlgPage } from "./algoritmebank/algoritmebanken";
 

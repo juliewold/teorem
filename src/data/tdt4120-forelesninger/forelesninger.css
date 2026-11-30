@@ -629,6 +629,24 @@ table.c11-tab { width: 100%; }
 .fl-root .alg-pseudo-nr { color: var(--muted); width: 28px; flex: 0 0 28px; text-align: right; margin-right: 10px; }
 .fl-root .alg-kjoretid td { vertical-align: top; }
 .fl-root .alg-eksamen { margin-top: 18px; }
+/* Eksamensbanken: oversikt med grupper etter forelesning, og én oppgave om gangen. Gjenbruker algkat- og alg-filter-stilen. */
+.fl-root .exbank-visning { display: flex; gap: 6px; margin: 10px 0 0; }
+.fl-root .exbank-visning button { flex: 1 1 0; min-height: 40px; }
+.fl-root .exbank-valgt { font-weight: 800; border-color: var(--fg) !important; }
+.fl-root .exbank-liste { list-style: none; margin: 0; padding: 0 10px 8px; }
+.fl-root .exbank-liste li + li { border-top: 1px solid var(--line); }
+.fl-root .exbank-rad { width: 100%; display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; text-align: left; background: transparent; border: 0; border-radius: 8px; padding: 8px 6px; color: var(--fg); font: inherit; }
+.fl-root .exbank-rad:hover:not(:disabled) { border-color: transparent; background: var(--accent-soft); }
+.fl-root .exbank-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fl-root .exbank-aar { font-weight: 800; color: var(--fg); }
+.fl-root .exbank-tittel { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.fl-root .exbank-tema { font-size: 0.82rem; color: var(--muted); }
+.fl-root .exbank .alg-filter select { flex: 1 1 180px; min-width: 0; max-width: 100%; }
+.fl-root .exbank-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+@media (max-width: 640px) {
+  .fl-root .exbank-rad { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .fl-root .exbank-tema { order: 3; }
+}
 .fl-root .alg-eksamen summary { cursor: pointer; font-weight: 700; }
 /* Detaljsiden: forklaring til venstre og kjøretid til høyre når innholdet er minst 700 px bredt, simuleringen i full bredde under. */
 .fl-root .algside { container-type: inline-size; }
