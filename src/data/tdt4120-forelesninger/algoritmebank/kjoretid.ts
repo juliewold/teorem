@@ -1,0 +1,285 @@
+// Kjøretider for Algoritmebanken, kontrollert mot pensumheftet 2026 (læringsmål D, E, F, I, J, K, L, M, N og Z6),
+// og mot tabellene og utregningene i forelesningene 1–14.
+//
+// Terminologi og notasjon som i undervisningen:
+//   Beste / Gjennomsnittlig / Verste  – tre tilfeller for deterministiske algoritmer (forelesning 1, 3, 4, 5).
+//   Gjennomsnittlig                   – snitt over tilfeldig input (forelesning 1).
+//   Forventet                         – snitt over algoritmens egne tilfeldige valg, eller hashing med uniform hashing.
+//   Amortisert                        – snitt over en følge av operasjoner (forelesning 2a, 9).
+//   Alle tilfeller                    – samme kjøretid i alle tilfeller.
+//   Θ brukes der undervisningen bruker Θ. O brukes der undervisningen bruker O (for eksempel heap-operasjoner og
+//   union-find), og O(VE) (Bellman-Ford er Θ(VE) når alle noder kan nås).
+//
+// Rader: [tilfelle, kjøretid, hvorfor]. Fargen settes etter tilfellet, se FARGE nedenfor.
+// Problemer uten kjent polynomisk algoritme får ingen kunstig kjøretid: der står «Ingen kjent polynomisk».
+
+const RANG: Record<string, number> = { "Beste": 1, "Alle tilfeller": 2, "Forventet": 3, "Gjennomsnittlig": 3, "Amortisert": 4, "Verste": 5 };
+const FARGE: Record<string, string> = { "Beste": "green", "Alle tilfeller": "blue", "Forventet": "teal", "Gjennomsnittlig": "purple", "Amortisert": "orange", "Verste": "red" };
+
+const KT: Record<string, string[][]> = {
+  "Insertion-Sort": [
+    ["Beste", "$\\Theta(n)$", "allerede sortert: hvert kort sjekkes én gang"],
+    ["Gjennomsnittlig", "$\\Theta(n^2)$", "tilfeldig rekkefølge: hvert kort flyttes i snitt forbi halvparten av kortene foran"],
+    ["Verste", "$\\Theta(n^2)$", "omvendt sortert: hvert kort flyttes forbi alle foran"]],
+  "Merge-Sort": [
+    ["Alle tilfeller", "$\\Theta(n \\lg n)$", "$\\lg n$ nivåer i rekursjonstreet, og hvert nivå koster $\\Theta(n)$"]],
+  "Quicksort": [
+    ["Beste", "$\\Theta(n \\lg n)$", "pivoten deler tabellen omtrent likt, så det er $\\lg n$ nivåer"],
+    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "for tilfeldig input deler pivoten ofte nok til å gi $\\lg n$ nivåer"],
+    ["Verste", "$\\Theta(n^2)$", "sortert input med siste element som pivot: $n$ nivåer"]],
+  "Randomized-Quicksort": [
+    ["Forventet", "$\\Theta(n \\lg n)$", "for alle input, fordi pivoten velges tilfeldig"],
+    ["Verste", "$\\Theta(n^2)$", "svært lite sannsynlig, fordi tilfeldige valg gir god deling"]],
+  "Heapsort": [
+    ["Beste", "$O(n)$", "alle elementene er like, så MAX-HEAPIFY bytter ingenting"],
+    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "BUILD-MAX-HEAP er $\\Theta(n)$, og $n - 1$ uttak koster $O(\\lg n)$ hver"],
+    ["Verste", "$\\Theta(n \\lg n)$", "samme som gjennomsnittlig"]],
+  "Counting-Sort": [
+    ["Alle tilfeller", "$\\Theta(n + k)$", "$\\Theta(n)$ når $k$ er konstant. Sammenligner ikke, så den slipper $\\Omega(n \\lg n)$."]],
+  "Radix-Sort": [
+    ["Alle tilfeller", "$\\Theta(d(n + k))$", "$\\Theta(n)$ når $d$ og $k$ er konstanter"]],
+  "Bucket-Sort": [
+    ["Gjennomsnittlig", "$\\Theta(n)$", "tallene er uniformt fordelt i $[0, 1)$, så hver bøtte får få tall"],
+    ["Verste", "$\\Theta(n^2)$", "alle tallene havner i samme bøtte"]],
+  "Binærsøk (Bisect)": [
+    ["Beste", "$\\Theta(1)$", "tallet står midt i tabellen"],
+    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "$T(n) = T(n/2) + \\Theta(1)$: området halveres i hvert steg"],
+    ["Verste", "$\\Theta(\\lg n)$", "samme som gjennomsnittlig"]],
+  "Randomized-Select": [
+    ["Forventet", "$\\Theta(n)$", "for alle input, fordi pivoten velges tilfeldig"],
+    ["Verste", "$\\Theta(n^2)$", "pivoten er alltid den minste eller største"]],
+  "Select": [
+    ["Alle tilfeller", "$\\Theta(n)$", "median av medianene gir en pivot som deler tabellen grovt sett i to"]],
+  "Tree-Search (iterativ og rekursiv)": [
+    ["Beste", "$\\Theta(1)$", "nøkkelen står i roten"],
+    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "tilfeldig input gir forventet høyde $\\Theta(\\lg n)$"],
+    ["Verste", "$\\Theta(n)$", "sortert innsetting gir en liste, med høyde $n$"]],
+  "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": [
+    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "følger én sti ned, eller opp til en forelder"],
+    ["Verste", "$\\Theta(n)$", "ubalansert tre med høyde $n$"]],
+  "INORDER-TREE-WALK": [
+    ["Alle tilfeller", "$\\Theta(n)$", "hver node besøkes én gang, og hvert tomt barn gir ett NIL-kall"]],
+  "Tree-Insert": [
+    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "følger én sti fra roten til en løvnode"],
+    ["Verste", "$\\Theta(n)$", "ubalansert tre med høyde $n$"]],
+  "Tree-Delete og Transplant": [
+    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "det eneste som tar tid er TREE-MINIMUM, som følger én sti ned"],
+    ["Verste", "$\\Theta(n)$", "ubalansert tre med høyde $n$"]],
+  "Stakk: PUSH og POP": [
+    ["Alle tilfeller", "$\\Theta(1)$", "ingen løkke, fast antall steg"]],
+  "Kø: ENQUEUE og DEQUEUE": [
+    ["Alle tilfeller", "$\\Theta(1)$", "ingen løkke, fast antall steg"]],
+  "Lenket liste: LIST-PREPEND og LIST-INSERT": [
+    ["Alle tilfeller", "$\\Theta(1)$", "endrer et fast antall pekere"]],
+  "Lenket liste: LIST-SEARCH og LIST-DELETE": [
+    ["LIST-SEARCH", "$\\Theta(n)$", "går node for node"],
+    ["LIST-DELETE, dobbel", "$\\Theta(1)$", "har pekeren $x$ og $x.prev$"],
+    ["LIST-DELETE, enkel", "$\\Theta(n)$", "må finne forrige node"]],
+  "Hashtabell med kjeding: CHAINED-HASH-INSERT": [
+    ["Forventet", "$O(1 + \\alpha)$", "$\\alpha = n/m$, med uniform hashing"],
+    ["Verste", "$\\Theta(n)$", "alle nøkler i samme bøtte"]],
+  "Perfekt hashing": [
+    ["Verste", "$O(1)$", "for et fast sett nøkler: to oppslag"]],
+  "Tabell og matrise: adressering": [
+    ["Alle tilfeller", "$\\Theta(1)$", "én formel for adressen"]],
+  "Direkte adressering": [
+    ["Alle tilfeller", "$\\Theta(1)$", "ett oppslag i tabellen"]],
+  "Tabelldobling: TABLE-INSERT": [
+    ["Amortisert", "$\\Theta(1)$", "per innsetting, over en følge av innsettinger"],
+    ["Verste", "$\\Theta(n)$", "innsettingen som dobler tabellen kopierer alle elementene"]],
+  "MULTIPOP (aggregert analyse)": [
+    ["Amortisert", "$\\Theta(1)$", "hvert element fjernes høyst én gang"]],
+  "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": [
+    ["Alle tilfeller", "$O(\\lg n)$", "en sti fra et blad til roten, eller fra roten til et blad"],
+    ["Maksimum", "$\\Theta(1)$", "toppen er største element"]],
+  "MAX-HEAPIFY": [
+    ["Beste", "$\\Theta(1)$", "heapegenskapen holder allerede"],
+    ["Verste", "$O(\\lg n)$", "elementet kan synke fra roten til et blad"]],
+  "BUILD-MAX-HEAP": [
+    ["Alle tilfeller", "$\\Theta(n)$", "de fleste nodene står lavt og er billige å fikse"]],
+  "Disjunkte mengder: Make-Set, Find-Set og Union": [
+    ["Make-Set", "$\\Theta(1)$", "setter opp én ny mengde"],
+    ["Amortisert", "$O(\\alpha(n))$", "for Find-Set og Union, med pekerkomprimering og union etter rang"]],
+  "Connected-Components og Same-Component": [
+    ["Alle tilfeller", "$O(V + E \\cdot \\alpha(V))$", "ett Make-Set per node, og én Find-Set per kant"]],
+  "BFS (bredde-først-søk)": [
+    ["Alle tilfeller", "$\\Theta(V + E)$", "hver node og kant behandles konstant mange ganger"]],
+  "DFS og DFS-Visit (dybde-først-søk)": [
+    ["Alle tilfeller", "$\\Theta(V + E)$", "hver node får to tidsstempler, og hver kant sjekkes én gang"]],
+  "Topological-Sort": [
+    ["Alle tilfeller", "$\\Theta(V + E)$", "DFS, pluss å legge til hver node først i en lenket liste"]],
+  "Strongly-Connected-Components": [
+    ["Alle tilfeller", "$\\Theta(V + E)$", "to DFS, og kantene snus én gang"]],
+  "Generell graftraversering (prioritetskø)": [
+    ["Med binær haug", "$O(E \\lg V)$", "hver node settes inn og tas ut én gang, og hver kant gir én prioritetsoppdatering"]],
+  "Generic-MST": [
+    ["Ingen egen kjøretid", "Se Kruskal og Prim", "generisk metode: kjøretiden avhenger av hvordan de trygge kantene finnes"]],
+  "MST-Kruskal": [
+    ["Alle tilfeller", "$O(E \\lg E)$", "sorteringen dominerer. Siden $\\lg E = O(\\lg V)$, er dette $O(E \\lg V)$."]],
+  "MST-Prim": [
+    ["Binær haug", "$O(E \\lg V)$", "én EXTRACT-MIN per node og én DECREASE-KEY per kant"],
+    ["Fibonacci-haug", "$O(E + V \\lg V)$", "pensum I6. Mekanikken i haugen trengs ikke."]],
+  "Dijkstra": [
+    ["Binær haug", "$O(E \\lg V)$", "én EXTRACT-MIN per node og én DECREASE-KEY per kant"],
+    ["Fibonacci-haug", "$O(E + V \\lg V)$", "pensum J11. Mekanikken i haugen trengs ikke."]],
+  "Bellman-Ford": [
+    ["Alle tilfeller", "$\\Theta(VE)$", "$V - 1$ runder over alle kanter, pluss én kontrollrunde. Forutsetter at alle noder kan nås fra $s$."]],
+  "DAG-Shortest-Paths": [
+    ["Alle tilfeller", "$\\Theta(V + E)$", "topologisk sortering, og én RELAX per kant"]],
+  "RELAX": [
+    ["Alle tilfeller", "$\\Theta(1)$", "konstant arbeid per kant"]],
+  "PRINT-PATH (sti fra π)": [
+    ["Alle tilfeller", "$O(V)$", "stien har høyst $V$ noder"]],
+  "Floyd-Warshall": [
+    ["Alle tilfeller", "$\\Theta(n^3)$", "tre nøstede løkker. Plass $\\Theta(n^2)$."]],
+  "PRINT-ALL-PAIRS-SHORTEST-PATH": [
+    ["Alle tilfeller", "$O(n)$", "høyst $n$ noder på stien"]],
+  "Transitive-Closure": [
+    ["Alle tilfeller", "$\\Theta(n^3)$", "samme struktur som Floyd-Warshall"]],
+  "Ford-Fulkerson-Method og Ford-Fulkerson": [
+    ["Heltallskapasiteter", "$O(E \\cdot |f^*|)$", "$f^*$ er maks-flyten"]],
+  "Edmonds-Karp": [
+    ["Alle tilfeller", "$O(VE^2)$", "høyst $O(VE)$ forøkende stier, og hver BFS koster $O(E)$"]],
+  "Restnett og forøkende sti": [
+    ["Alle tilfeller", "$\\Theta(V + E)$", "hver kant gir høyst to restkanter"]],
+  "Minimalt snitt (maks-flyt/min-snitt)": [
+    ["Etter maks-flyt", "$\\Theta(V + E)$", "én BFS i restnettet"]],
+  "Bipartitt matching med maks-flyt": [
+    ["Alle tilfeller", "$O(VE)$", "Ford-Fulkerson med $|f^*| \\le V$ og kapasitet 1 på alle kanter"]],
+  "Stavkapping, rekursiv (CUT-ROD)": [
+    ["Alle tilfeller", "$\\Theta(2^n)$", "hvert kall gjør opptil $n$ nye kall"]],
+  "Stavkapping med memoisering (FUNC′)": [
+    ["Alle tilfeller", "$\\Theta(n^2)$", "hver av de $n$ delinstansene regnes ut én gang, med en løkke på opptil $n$ steg"]],
+  "Stavkapping (Rod-Cutting)": [
+    ["Alle tilfeller", "$\\Theta(n^2)$", "to nøstede løkker"]],
+  "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": [
+    ["Alle tilfeller", "$O(n)$", "hvert steg trekker minst én enhet fra $n$"]],
+  "LCS-Length (lengste felles delsekvens)": [
+    ["Alle tilfeller", "$\\Theta(mn)$", "tabell med $m \\cdot n$ celler"]],
+  "PRINT-LCS": [
+    ["Alle tilfeller", "$O(m + n)$", "hvert kall går ett steg mot øverst til venstre"]],
+  "0-1 ryggsekk (Knapsack)": [
+    ["Alle tilfeller", "$\\Theta(nW)$", "pseudopolynomisk: ikke polynomisk i input-størrelsen når $W$ er skrevet i binær"]],
+  "Aktivitetsutvelgelse": [
+    ["Med sortering", "$\\Theta(n \\lg n)$", "sorteringen etter sluttid dominerer"],
+    ["Etter sortering", "$\\Theta(n)$", "hver aktivitet sjekkes én gang"]],
+  "Fraksjonell ryggsekk (kontinuerlig)": [
+    ["Alle tilfeller", "$\\Theta(n \\lg n)$", "sorteringen etter kilopris dominerer"]],
+  "Huffman-koding": [
+    ["Alle tilfeller", "$\\Theta(n \\lg n)$", "$n - 1$ sammenslåinger, og hver tar $O(\\lg n)$ i prioritetskøen"]],
+  "Decode-PFC": [
+    ["Alle tilfeller", "$\\Theta(n)$", "$n$ er antall bit i den kodede teksten, og hver bit leses én gang"]],
+  "Reduksjoner (Karp, Cook og Levin)": [
+    ["Ikke en algoritme", "Ingen kjøretid", "en reduksjon må være polynomisk, og det er det som gjør beviset gyldig"]],
+  "CIRCUIT-SAT": [
+    ["Ingen kjent polynomisk", "NP-komplett", ""]],
+  "Søk vha. beslutning (FIND-PATH)": [
+    ["Antall kall", "$\\Theta(V)$", "beslutningen kalles én gang per mulig lengde $k$"],
+    ["Med polynomisk beslutning", "$\\Theta(V) \\cdot T_{\\text{beslutning}}$", "tiden for beslutningen ganger antall kall"]],
+  "VERIFY-SHORT-PATH": [
+    ["Sjekke sertifikatet", "$O(n)$", "$n$ er antall noder i stien. Sjekken går kant for kant."]],
+  "CLIQUE (klikk)": [
+    ["Ingen kjent polynomisk", "NP-komplett", ""],
+    ["Sjekke sertifikatet", "$\\binom{k}{2}$ kantoppslag", "en klikk med $k$ noder har $\\binom{k}{2}$ kanter"]],
+  "SUBSET-SUM": [
+    ["Ingen kjent polynomisk", "NP-komplett", ""],
+    ["Tabell (pseudopolynomisk)", "$O(nt)$", "$t$ er summen vi leter etter"]],
+  "VERTEX-COVER": [
+    ["Ingen kjent polynomisk", "NP-komplett", ""],
+    ["Sjekke sertifikatet", "polynomisk", "$k$ noder og $|E|$ kanter"]],
+  "HAM-CYCLE": [
+    ["Ingen kjent polynomisk", "NP-komplett", ""],
+    ["Sjekke sertifikatet", "polynomisk", "rekkefølgen av nodene sjekkes kant for kant"]],
+  "SAT": [
+    ["Ingen kjent polynomisk", "NP-komplett", ""],
+    ["Sjekke sertifikatet", "polynomisk", "tilordningen evalueres"]],
+  "3-CNF-SAT": [
+    ["Ingen kjent polynomisk", "NP-komplett", ""],
+    ["Sjekke sertifikatet", "polynomisk", "tilordningen evalueres"]],
+  "TSP": [
+    ["Ingen kjent polynomisk", "NP-komplett", ""],
+    ["Sjekke sertifikatet", "polynomisk", "rundturen summeres"]],
+  "Binært ryggsekkproblem": [
+    ["Ingen kjent polynomisk", "NP-hardt", ""],
+    ["Tabell (pseudopolynomisk)", "$\\Theta(nW)$", "ikke polynomisk når $W$ er skrevet i binær"]],
+  "Lengste enkle vei": [
+    ["Ingen kjent polynomisk", "NP-hardt", "korteste vei er derimot polynomisk"]]
+};
+
+// Variabler i kjøretidsuttrykkene. Vises under tabellen på detaljsiden.
+export const VARIABLER = {
+  "Insertion-Sort": "$n$ = antall elementer",
+  "Merge-Sort": "$n$ = antall elementer",
+  "Quicksort": "$n$ = antall elementer",
+  "Randomized-Quicksort": "$n$ = antall elementer",
+  "Heapsort": "$n$ = antall elementer",
+  "Counting-Sort": "$n$ = antall elementer, $k$ = største verdi",
+  "Radix-Sort": "$n$ = antall tall, $d$ = antall siffer, $k$ = verdier per siffer",
+  "Bucket-Sort": "$n$ = antall tall i $[0, 1)$",
+  "Binærsøk (Bisect)": "$n$ = antall elementer",
+  "Randomized-Select": "$n$ = antall elementer",
+  "Select": "$n$ = antall elementer",
+  "Tree-Search (iterativ og rekursiv)": "$h$ = høyden på treet, og $h = \\Theta(\\lg n)$ for et tilfeldig tre med $n$ noder",
+  "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": "$h$ = høyden på treet",
+  "INORDER-TREE-WALK": "$n$ = antall noder",
+  "Tree-Insert": "$h$ = høyden på treet",
+  "Tree-Delete og Transplant": "$h$ = høyden på treet",
+  "Hashtabell med kjeding: CHAINED-HASH-INSERT": "$n$ = antall nøkler, $m$ = antall bøtter, $\\alpha = n/m$",
+  "Tabelldobling: TABLE-INSERT": "$n$ = antall innsettinger",
+  "MULTIPOP (aggregert analyse)": "$s$ = antall elementer som fjernes",
+  "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": "$n$ = antall elementer i heapen",
+  "MAX-HEAPIFY": "$n$ = antall elementer i heapen",
+  "BUILD-MAX-HEAP": "$n$ = antall elementer",
+  "Disjunkte mengder: Make-Set, Find-Set og Union": "$n$ = antall elementer. $\\alpha$ vokser så sakte at den er under 5 for alle praktiske $n$",
+  "Connected-Components og Same-Component": "$V$ = antall noder, $E$ = antall kanter",
+  "Generell graftraversering (prioritetskø)": "$V$ = antall noder, $E$ = antall kanter",
+  "BFS (bredde-først-søk)": "$V$ = antall noder, $E$ = antall kanter",
+  "DFS og DFS-Visit (dybde-først-søk)": "$V$ = antall noder, $E$ = antall kanter",
+  "Topological-Sort": "$V$ = antall noder, $E$ = antall kanter",
+  "Strongly-Connected-Components": "$V$ = antall noder, $E$ = antall kanter",
+  "MST-Kruskal": "$E$ = antall kanter, $V$ = antall noder",
+  "MST-Prim": "$V$ = antall noder, $E$ = antall kanter",
+  "Dijkstra": "$V$ = antall noder, $E$ = antall kanter",
+  "Bellman-Ford": "$V$ = antall noder, $E$ = antall kanter",
+  "DAG-Shortest-Paths": "$V$ = antall noder, $E$ = antall kanter",
+  "PRINT-PATH (sti fra π)": "$V$ = antall noder",
+  "Floyd-Warshall": "$n$ = antall noder",
+  "PRINT-ALL-PAIRS-SHORTEST-PATH": "$n$ = antall noder",
+  "Transitive-Closure": "$n$ = antall noder",
+  "Ford-Fulkerson-Method og Ford-Fulkerson": "$E$ = antall kanter, $f^*$ = maks-flyten",
+  "Edmonds-Karp": "$V$ = antall noder, $E$ = antall kanter",
+  "Restnett og forøkende sti": "$V$ = antall noder, $E$ = antall kanter",
+  "Minimalt snitt (maks-flyt/min-snitt)": "$V$ = antall noder, $E$ = antall kanter",
+  "Bipartitt matching med maks-flyt": "$V$ = antall noder, $E$ = antall kanter",
+  "Stavkapping, rekursiv (CUT-ROD)": "$n$ = lengden på stangen",
+  "Stavkapping med memoisering (FUNC′)": "$n$ = lengden på stangen",
+  "Stavkapping (Rod-Cutting)": "$n$ = lengden på stangen",
+  "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": "$n$ = lengden på stangen",
+  "LCS-Length (lengste felles delsekvens)": "$m$, $n$ = lengdene på de to sekvensene",
+  "PRINT-LCS": "$m$, $n$ = lengdene på de to sekvensene",
+  "0-1 ryggsekk (Knapsack)": "$n$ = antall gjenstander, $W$ = kapasiteten",
+  "Aktivitetsutvelgelse": "$n$ = antall aktiviteter",
+  "Fraksjonell ryggsekk (kontinuerlig)": "$n$ = antall gjenstander",
+  "Huffman-koding": "$n$ = antall tegn",
+  "Decode-PFC": "$n$ = antall bit i den kodede teksten",
+  "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $w$ = største vekt, $k$ = lengden vi leter etter",
+  "VERIFY-SHORT-PATH": "$n$ = antall noder i stien",
+  "CLIQUE (klikk)": "$k$ = størrelsen på klikken",
+  "SUBSET-SUM": "$n$ = antall tall, $t$ = summen vi leter etter",
+  "VERTEX-COVER": "$k$ = størrelsen på dekket, $|E|$ = antall kanter",
+  "Lenket liste: LIST-SEARCH og LIST-DELETE": "$n$ = antall noder i listen",
+  "HAM-CYCLE": "$n$ = antall noder",
+  "SAT": "$n$ = antall variabler, $m$ = antall ledd",
+  "3-CNF-SAT": "$n$ = antall variabler, $m$ = antall ledd",
+  "TSP": "$n$ = antall noder",
+  "Lengste enkle vei": "$n$ = antall noder",
+  "Binært ryggsekkproblem": "$n$ = antall gjenstander, $W$ = kapasiteten"
+};
+
+// Kjøretidsradene for én oppføring, i fast rekkefølge og med fast farge per tilfelle, både på forsiden og detaljsiden.
+export function kjoretidRader(navn: string) {
+  const rader = KT[navn] || [];
+  return rader
+    .map(([tilfelle, formel, hvorfor]: string[]) => ({ tilfelle, formel, hvorfor, farge: FARGE[tilfelle] || "red" }))
+    .sort((a: { tilfelle: string }, b: { tilfelle: string }) => (RANG[a.tilfelle] || 6) - (RANG[b.tilfelle] || 6));
+}
