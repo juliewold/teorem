@@ -9,6 +9,7 @@ import {
   ClipboardList,
   ListChecks,
   ChevronRight,
+  Lock,
 } from "lucide-react";
 
 type SubjectFeatureCardProps = {
@@ -55,7 +56,12 @@ export const SubjectFeatureCard = ({
   };
   if (isEmpty) {
     return (
-      <div className="subject-feature-card subject-feature-card-empty">
+      <div
+        className="subject-feature-card subject-feature-card-empty"
+        data-tooltip="Dette området har ikke innhold ennå"
+      >
+        <Lock className="subject-feature-lock" size={14} aria-hidden="true" />
+
         <div className="subject-feature-icon">{getIcon()}</div>
 
         <h3>{title}</h3>
