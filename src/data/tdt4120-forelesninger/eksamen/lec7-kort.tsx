@@ -183,7 +183,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:2072 bit.]] B og E har kode med 2 bit, og de andre har 3 bit."
   },
   {
-    id: "e26a-19", lecture: 7, theme: 0, later: "Gjennomgås etter forelesning 14", year: 2026, term: "3. august 2026", oppg: 19,
+    id: "e26a-19", lecture: 7, theme: 1, year: 2026, term: "3. august 2026", oppg: 19,
     title: "Antenner i en tunnel", source: SRC_26A,
     text: [
       "I en m meter lang tunnel finnes det n monteringspunkter, x1, x2, …, xn meter fra inngangen. Du skal velge ut k av disse der det skal monteres antenner. Den minste avstanden mellom to antenner skal være så stor som mulig.",

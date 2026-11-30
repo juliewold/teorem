@@ -11,7 +11,7 @@ import { VCODE7, WIN7 } from "./lec7-farger";
 // Pensum: kap. 15 i CLRS 4. utgave (innledning og 15.1–15.3). Læringsmål G1–G4 (pensumheftet, side 9).
 // Lysarkene (forelesn07_kort) styrer rekkefølgen og pseudokoden for Greedy-Activity-Selector, Rec-Act-Sel, Huffman og Decode-PFC.
 // Den fraksjonelle ryggsekken har ingen pseudokode på lysarkene. Stabil matching (Gale–Shapley) er ikke i G1–G4, og er utelatt.
-// Eksamensoppgaven om antenner (e26a-19) hører til eksamensmaterialet etter forelesning 14.
+// Eksamensoppgaven om antenner (e26a-19) ligger under tema 1 (grådig valg): den grådige sjekken er det som skal forstås.
 //
 // Prinsippet for hvert tema: først det eleven må kunne, og hvorfor. Så figur eller simulering. Så korte setninger
 // som forklarer hvorfor hvert valg er riktig. Bare formelle bevis og utledninger står i sammenleggbare bokser.
@@ -73,7 +73,7 @@ export const LECTURE7 = {
             <p>Steg 2 og 3 må begge være på plass. Grådighetsegenskapen alene sier bare at <i>det første</i> valget er trygt.</p>
             <div className="warn"><b>Snubletråd:</b> grådighetsegenskapen gir ikke optimalitet alene. Du trenger også optimal delstruktur, slik at vi kan fortsette å velge grådig.</div>
             <Trikset>Har oppgaven en tabell eller liste der du skal velge ut noe, og et valg som kan gjøres med én gang? Tenk grådig først. Prøv et lite motseksempel før du stoler på regelen (tema 5).</Trikset>
-            <ExamSection ids={["e18a-4", "o7-2", "o7-3"]} />
+            <ExamSection ids={["e18a-4", "e26a-19", "o7-2", "o7-3"]} />
           </div>
         );
       }
