@@ -28,7 +28,7 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 11 Korteste vei fra alle til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-11.md`. Lokalt committet i små commits, ikke pushet. |
 | 12 Maksimal flyt | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-12.md`. Lokalt committet i små commits, ikke pushet. |
 | 13 NP-kompletthet | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-13.md`. Lokalt committet i små commits, ikke pushet. |
-| 14 | Ikke startet. Tas i ny chat. |
+| 14 NP-komplette problemer | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-14.md`. Lokalt committet i små commits, ikke pushet. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -404,3 +404,13 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - Eksamenskort som krever et mønster (for eksempel «hva kan vi konkludere av en reduksjon») har alternativer som tester nettopp den feilslutningen.
 - Oppgavenumre bekreftes ved å rendere oppgavesiden. Tekst og løsning passer ikke alltid til nummeret i filen. Flytkortet i forelesning 12 hadde id `e17a-10`, men det er oppgave 9 (2017 aug.).
 - Tidligere forelesninger endres bare etter konkret tillatelse. Ved forelesning 13 ble to rettelser gjort: `e17a-9` i forelesning 12, og `e24a-9` fjernet fra forelesning 6. Begge er dokumentert i pensumkontrollen for den forelesningen.
+
+## Erfaringer fra forelesning 14 (pedagogisk og visuelt, 2026-11-30)
+
+- **Samme sju steg for hver reduksjon.** Start, instans, konstruksjon, ny instans, ja ⇔ ja, polynomisk tid og konklusjon. Retningen (fra kjent NPC til nytt problem) står i steg 1 og 7, og det er kontrollert i hver reduksjon (`N14Red` i `forelesning-14/lec14.tsx`).
+- **Eksempler fra lysarkene, ikke egne.** CLIQUE-eksemplet (lysark 70), SAT-eksemplet (lysark 30) og SUBSET-SUM-tabellen (lysark 137) er hentet fra lysarkene. Tabellen er kontrollert for hånd: de valgte radene gir sum t i hver kolonne.
+- **Sykel, sti og Hamilton-sykel i samme graf.** Tre små figurer på samme graf som forelesning 13 viser forskjellen. Det er en egen figur, fordi begrepene er lette å forveksle.
+- **Oransje er bare NP-hard.** Samme betydning i alle figurer. Ugyldig er rød, og valgt eller gyldig er grønn.
+- **Kontrast i mørk modus.** Globale farger som er lysere i mørk modus (`--orange`) blir for svak på hvitt, og hvit tekst på lyst fyll blir for svak i mørk modus. Lokale farger for tekst i figurer ligger under `.n14-root`, og nodene har faste fyllfarger med hvit tekst. Reduksjonsfargen er `--amber`, som er lesbar i begge modusene.
+- **Figurtekst skal være innenfor viewBox.** En etikett («forelesning 13») og en bildetekst i widgeten gikk utenfor viewBox i første utkast. Kontrollen i nettleseren fant dem, og de ble kortet ned.
+
