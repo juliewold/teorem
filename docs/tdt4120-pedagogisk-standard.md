@@ -26,7 +26,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 9 Minimale spenntrær | Godkjent av Julie 2026-11-29 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-9.md`. Lokalt committet i små commits, ikke pushet. |
 | 10 Korteste vei fra én til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-10.md`. Lokalt committet i små commits, ikke pushet. |
 | 11 Korteste vei fra alle til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-11.md`. Lokalt committet i små commits, ikke pushet. |
-| 12–14 | Ikke startet. Tas i nye chatter, i rekkefølge 12 … 14, etter standarden under. |
+| 12 Maksimal flyt | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-12.md`. Lokalt committet i små commits, ikke pushet. |
+| 13–14 | Ikke startet. Tas i nye chatter, i rekkefølge 13 og 14, etter standarden under. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -362,3 +363,14 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Matematik uten bakgrunnsbokser.** Formler i fagteksten har transparent bakgrunn. En mellomtone kan ikke ha nok kontrast mot både hvit og mørk bakgrunn, så variabelfargen byttes med tema (CSS, se visuell standard, avsnitt 18). Lyse bokser rundt formler er ikke en løsning.
 - **Tabeller bryter lange celler.** Den generelle regelen `white-space: nowrap` gjør at tabeller går utenfor skjermen på iPad. Forelesning 11 bruker `.c11-tab`.
 - **Overlapp i grafer, steg for steg.** Ved et steg-for-steg-skript ble tallene på de stiplede veiene funnet overlappende med vektene i grafen. Tallene står derfor i matrisen og variabelpanelet, ikke ved veiene.
+
+## Erfaringer fra forelesning 12 (pedagogisk og teknisk)
+
+- **Kilder først, og læringsmålene er original ordlyd.** Pensumheftet sier hele kap. 24, og det står i oversikten. Lysarkene, øving og eksamener er kontrollert mot løsningsforslagene. Eksamensforelesningen er ikke brukt som fasit.
+- **Ett lite nettverk for sammenligning.** Nettverk A (fire noder) brukes i Ford-Fulkerson-simuleringen. Med uheldige stier gir det 4 runder, og med BFS gir det 2 runder. Maks-flyten er 4 i begge. Edmonds-Karp-simuleringen bruker CLRS 24.1 (nettverk B, 3 stier, maks-flyt 23), og den er den største simuleringen.
+- **Bakoverkanten må vises som en nødvendighet.** Den uheldige stien s → b → a → t bruker bakoverkanten b → a. Den vises i både flytnett og restnett, og den tegnes som en stiplet rød kant med ↩.
+- **Flytnett og restnett side om side**, med samme nodeplassering. Med Mac-bredde står figuren til venstre, og kode, variabelpanel og gul boks til høyre. Smale skjermer stabler delene (container queries, se visuell standard, avsnitt 22).
+- **Algoritmen gir steget.** Flyt, restkapasitet, flaskehals, snitt og matching beregnes i `lec12-algoritmer.ts`, og testes i Node før UI-en.
+- **Øvings- og eksamensfigurer tegnes på nytt** med samme noder og tall. Figurene er kontrollert mot PDF-sidene (rasterisert med PDFKit og sips).
+- **Begrepsfarger for maks-flyt:** s turkis, t rosa, kapasitet skifer, flyt fiolett, restkapasitet grønn, flaskehals fuchsia, avstand lime, kø brun, forøkende sti oransje og bakoverkant rød og stiplet. Se visuell standard, avsnitt 19 og 23.
+- **Visuelle erfaringer som gjelder videre:** kantmarkering (aktive kanter endrer bare farge, avsnitt 20), pilhoder med fast størrelse (avsnitt 20), fargematching mellom gul boks, variabelpanel og fagtekst (avsnitt 21), kontrast på minst 3:1 i alle steg (avsnitt 23), og CSS-variabler som skrives på nytt ved hot reload (avsnitt 23).
