@@ -1,5 +1,6 @@
 import { ConceptReviewPage } from "./pages/admin/ConceptReviewPage/ConceptReviewPage";
 import { CurriculumLayout } from "./components/subjects/CurriculumLayout/CurriculumLayout";
+import { LegacyTemaRedirect } from "./components/subjects/LegacyTemaRedirect/LegacyTemaRedirect";
 import { CurriculumOverviewPage } from "./pages/subjects/curriculum/CurriculumOverviewPage";
 import { CurriculumUnitPage } from "./pages/subjects/curriculum/CurriculumUnitPage";
 import { FormulaCollectionPage } from "./pages/subjects/curriculum/FormulaCollectionPage";
@@ -134,7 +135,7 @@ function App() {
           }
         />
 
-        <Route path="/fag/:subjectId/tema" element={<ProtectedRoute><CurriculumLayout /></ProtectedRoute>}>
+        <Route path="/fag/:subjectId/tema" element={<ProtectedRoute><LegacyTemaRedirect><CurriculumLayout /></LegacyTemaRedirect></ProtectedRoute>}>
           <Route index element={<CurriculumOverviewPage />} />
           <Route path="pensum/:unitId" element={<CurriculumUnitPage />} />
           <Route path="formler" element={<FormulaCollectionPage />} />
