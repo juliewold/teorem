@@ -320,10 +320,10 @@ export const EXAM_CARDS_LEC12_MISSING = [
     answer: "[[green:Nei. Stien ⟨s, x, y, q, v, w, t⟩ har flaskehals 3 på (v, w).]]"
   },
   {
-    id: "e17a-10", lecture: 12, theme: 5, year: 2017, term: "9. august 2017", oppg: 10,
+    id: "e17a-9", lecture: 12, theme: 5, year: 2017, term: "9. august 2017", oppg: 9,
     title: "Restnettet bestemmer minimalt snitt", source: SRC_17A2, figure: <FigEksamen2017 />,
     text: ["Figur 2 viser flytnettverket G, med kilde s, sluk t og flyt f. Er flyten maksimal? Svar ja eller nei.", "Hvis ja, oppgi også mengden av noder som kan nås (dvs. som det finnes stier til) fra s i G_f. Hvis nei, oppgi også nodene i en flytforøkende sti (augmenting path), i rekkefølge."],
-    note: "Figuren er merket «oppgave 9» i oppgavesettet, men spørsmålet er nummerert 10. Figuren er gjenskapt med samme tall. Svaralternativene er laget for kortet.",
+    note: "Oppgave 9 i oppgavesettet 2017 aug. (Rettet fra 10: oppgave 10 er «P ⊆ co-NP», som er kort e17a-10 i forelesning 13.) Figuren er gjenskapt med samme tall. Svaralternativene er laget for kortet.",
     ownOptions: true,
     options: [
       { t: "Ja. Mengden av noder som kan nås fra s i G_f er {s, u, v, w, q, x, y}.", ok: true },

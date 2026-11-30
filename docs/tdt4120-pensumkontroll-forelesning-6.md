@@ -212,3 +212,7 @@ Julie godkjente forelesning 6 etter sluttkontrollen. Dette er det som ikke er ko
 - `npm run lint`: 0 feil. Fire advarsler, alle i forelesning 1 og 3. Ingen advarsler i forelesning 6.
 - `TDT4120-pakke-til-studienotater.zip` i rotmappen er ikke en del av endringene, og er ikke committet. Julie bør avgjøre om den skal beholdes.
 
+## Rettelse 2026-11-30 (forelesning 13-runden)
+
+- Kortet `e24a-9` (2024 aug. 9, binær ryggsekk) er fjernet fra tema 6. Oppgaven hører til forelesning 13 og vises der (tema 1). Det er gjort etter Julies tillatelse. Ingen annen endring i forelesning 6.
+

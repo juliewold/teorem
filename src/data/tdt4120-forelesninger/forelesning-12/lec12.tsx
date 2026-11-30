@@ -114,7 +114,7 @@ export const LECTURE12 = {
               <li>{rtc12("Ford-Fulkerson finner dermed også et minimalt snitt (L10): det er nodene som kan nås fra $s$ i det siste restnettet.")}</li>
             </ul>
             <div className="warn"><b>Snubletråd:</b> {rtc12("kapasiteten teller bare kanter fra $S$ til $T$. En kant fra $T$ til $S$ teller ikke med i kapasiteten, men flyt der må være null for at snittet skal være minimalt.")}</div>
-            <ExamSection ids={["e22d-20", "e17d-5b", "e17a-10"]} title="Eksamensoppgaver: snitt" />
+            <ExamSection ids={["e22d-20", "e17d-5b", "e17a-9"]} title="Eksamensoppgaver: snitt" />
           </div>
         );
       }

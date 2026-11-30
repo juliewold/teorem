@@ -121,7 +121,7 @@ export const LECTURE6 = {
             <p>Hvis W er skrevet i entallssystem, er input-størrelsen Ω(W), og da er Θ(nW) polynomisk. Med binære tall er det ikke polynomisk. Det er poenget.</p>
             <p>Tabellen har n · (W + 1) celler, så kjøretiden er Θ(nW). Det er polynomisk i W, men W er ett tall som bare trenger lg W bit. Derfor er det ikke polynomisk i størrelsen på inputen.</p>
             <BitsFig />
-            <ExamSection ids={["e22d-19", "e23d-9", "e18d-8", "e24a-9"]} />
+            <ExamSection ids={["e22d-19", "e23d-9", "e18d-8"]} />
           </div>
         );
       }

@@ -123,3 +123,8 @@ Kortfilene er `eksamen/lec12-kort.tsx` (nye og øving) og `eksamen/ekstra-eksame
 - `forelesninger.css`: fargeklasser for forelesning 12 i fagtekst (`c-*12`), og KaTeX-regler (`.c12-math`).
 - `registry.ts`: registrerer de nye kortene.
 - `docs/visuell-standard-simulering.md` (avsnitt 19–23) og `docs/tdt4120-pedagogisk-standard.md`: erfaringer og status.
+
+## Rettelse 2026-11-30 (forelesning 13-runden)
+
+- Kortet `e17a-10` er rettet til `e17a-9` og `oppg: 9`. Teksten er oppgave 9 i oppgavesettet 2017 aug. (flytspørsmålet). Oppgave 10 er «P ⊆ co-NP», som er `e17a-10` i forelesning 13. `lec12.tsx` peker nå på `e17a-9`. Ingen annen endring i forelesning 12.
+
