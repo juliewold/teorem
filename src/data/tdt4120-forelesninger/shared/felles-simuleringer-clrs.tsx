@@ -33,9 +33,9 @@ export function CodePanel({ lines, active, next, maxH = 380, dense = false, wrap
         const nxBg = nx ? (nx.c === "ja" ? "#dcfce7" : "#fee2e2") : "transparent";
         const nxTag = nx ? (nx.tag || (nx.c === "ja" ? "sant → denne" : "usant → denne")) : "";
         return (
-          <div key={k} data-active={on ? "1" : undefined} style={{ padding: "1px 10px", whiteSpace: wrap ? "pre-wrap" : "pre", fontFamily: "ui-monospace, Menlo, monospace", background: on ? "#fde68a" : nxBg, fontWeight: on || nx ? 800 : 400, color: "var(--fg)", lineHeight: dense ? 1.3 : 1.5, borderLeft: nx ? "4px solid " + (nx.c === "ja" ? "var(--green)" : "var(--red)") : "4px solid transparent" }}>
+          <div key={k} data-active={on ? "1" : undefined} style={{ padding: "1px 10px", whiteSpace: wrap ? "pre-wrap" : "pre", fontFamily: "ui-monospace, Menlo, monospace", background: on ? "#fde68a" : nxBg, fontWeight: on || nx ? 800 : 400, color: on || nx ? "#1c1917" : "var(--fg)", lineHeight: dense ? 1.3 : 1.5, borderLeft: nx ? "4px solid " + (nx.c === "ja" ? "var(--green)" : "var(--red)") : "4px solid transparent" }}>
             <span style={{ display: "inline-block", width: 26, color: "var(--muted)" }}>{l.ln || ""}</span>{colorPseudo(l.t, pal)}
-            {nx && <span style={{ display: "block", fontSize: 13, paddingLeft: 26, color: nx.c === "ja" ? "var(--green)" : "var(--red)" }}>→ {nxTag}</span>}
+            {nx && <span style={{ display: "block", fontSize: 13, paddingLeft: 26, color: nx.c === "ja" ? "#14532d" : "#7f1d1d" }}>→ {nxTag}</span>}
           </div>
         );
       })}
