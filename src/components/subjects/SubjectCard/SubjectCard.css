@@ -222,3 +222,44 @@
   --subject-soft: #f3f4f6;
   border-left-color: var(--subject-accent);
 }
+
+/* Unavailable subjects: muted like unavailable feature cards, lock icon, no hover effect. */
+.subject-card.subject-card-unavailable {
+  cursor: not-allowed;
+  background: color-mix(in srgb, var(--theme-surface, #ffffff) 93%, #000000);
+  border-left-color: var(--theme-border, #d1d5db);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .subject-card.subject-card-unavailable {
+  background: color-mix(in srgb, var(--theme-surface, #231e2e) 72%, #000000);
+}
+
+.subject-card.subject-card-unavailable:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.subject-card.subject-card-unavailable .subject-card-icon {
+  background: color-mix(in srgb, var(--theme-muted, #6b7280) 12%, transparent);
+  color: var(--theme-muted, #6b7280);
+}
+
+.subject-card.subject-card-unavailable .subject-code,
+.subject-card.subject-card-unavailable .subject-year {
+  color: var(--theme-muted, #6b7280);
+}
+
+.subject-card.subject-card-unavailable h3 {
+  color: var(--theme-muted, #6b7280);
+}
+
+.subject-card.subject-card-unavailable > .subject-card-lock {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  color: var(--theme-muted, #6b7280);
+  opacity: 0.7;
+}

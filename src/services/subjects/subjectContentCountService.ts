@@ -1,0 +1,39 @@
+import { supabase } from "../../lib/supabase";
+
+export type SubjectContentCounts = {
+  topics: number;
+  flashcards: number;
+  exams: number;
+  studyTopics: number;
+  books: number;
+};
+
+type CountedTable = "topics" | "flashcards" | "exams" | "study_topics" | "books";
+
+// Head-only counts: the same subject filter as the destination pages, without loading rows.
+async function countBySubject(table: CountedTable, subjectId: string) {
+  const { count, error } = await supabase
+    .from(table)
+    .select("*", { count: "exact", head: true })
+    .eq("subject_id", subjectId);
+
+  if (error) {
+    throw error;
+  }
+
+  return count ?? 0;
+}
+
+export async function getSubjectContentCounts(
+  subjectId: string,
+): Promise<SubjectContentCounts> {
+  const [topics, flashcards, exams, studyTopics, books] = await Promise.all([
+    countBySubject("topics", subjectId),
+    countBySubject("flashcards", subjectId),
+    countBySubject("exams", subjectId),
+    countBySubject("study_topics", subjectId),
+    countBySubject("books", subjectId),
+  ]);
+
+  return { topics, flashcards, exams, studyTopics, books };
+}

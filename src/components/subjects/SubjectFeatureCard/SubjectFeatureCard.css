@@ -107,3 +107,61 @@
     font-size: 0.84rem;
   }
 }
+
+/* Empty cards: muted, not clickable, dashed border and lock icon.
+   Selectors are more specific than the dark-theme rules in theme.css so both modes stay readable. */
+.subject-feature-card.subject-feature-card-empty {
+  position: relative;
+
+  cursor: not-allowed;
+  border-style: dashed;
+  background: color-mix(in srgb, var(--theme-surface, #ffffff) 93%, #000000);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .subject-feature-card.subject-feature-card-empty {
+  background: color-mix(in srgb, var(--theme-surface, #231e2e) 72%, #000000);
+}
+
+.subject-feature-card.subject-feature-card-empty:hover {
+  transform: none;
+  border-color: var(--theme-border, #ece7f5);
+  box-shadow: none;
+}
+
+.subject-feature-card.subject-feature-card-empty > .subject-feature-icon {
+  background: color-mix(in srgb, var(--theme-muted, #6b7280) 12%, transparent);
+  color: var(--theme-muted, #6b7280);
+}
+
+/* Scoped to the grid: theme.css sets dark headings with the same specificity as the card rules. */
+.subject-features-grid .subject-feature-card.subject-feature-card-empty > h3 {
+  color: var(--theme-muted, #6b7280);
+}
+
+.subject-feature-card.subject-feature-card-empty > p {
+  color: var(--theme-muted, #6b7280);
+}
+
+.subject-feature-card.subject-feature-card-empty > .subject-feature-lock {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+
+  color: var(--theme-muted, #6b7280);
+  opacity: 0.7;
+}
+
+.subject-feature-card.subject-feature-card-empty > .subject-feature-empty-text {
+  margin-top: 2px;
+
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .subject-feature-card.subject-feature-card-empty > .subject-feature-empty-text {
+    font-size: 0.84rem;
+  }
+}

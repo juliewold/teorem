@@ -3,8 +3,12 @@ import "./SemesterStartPage.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { Lock } from "lucide-react";
+
 import { subjects } from "../../../data/subjects";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
+import { useSubjectAvailability } from "../../../hooks/useSubjectAvailability";
+import { renderSubjectIcon } from "../../../components/subjects/SubjectCard/subjectIcon";
 
 export const SemesterStartPage = () => {
   const navigate = useNavigate();
@@ -25,6 +29,15 @@ export const SemesterStartPage = () => {
   const filteredSubjects = subjects.filter(
     (subject) => subject.year === selectedYear,
   );
+
+  // Checked once for all static subjects, so switching year does not query again.
+  const { isChecked, isAvailable } = useSubjectAvailability(
+    subjects.map((subject) => subject.id),
+  );
+
+  // Empty subjects can be unchecked if already chosen, but not chosen again.
+  const canSelect = (subjectId: string) =>
+    isSelected(subjectId) || isAvailable(subjectId);
 
   const allSubjects = [
     ...subjects.map((subject) => ({
@@ -67,11 +80,19 @@ export const SemesterStartPage = () => {
     setCustomName("");
   };
 
+  const handleToggleSubject = (subjectId: string) => {
+    if (!canSelect(subjectId)) {
+      return;
+    }
+
+    toggleSubject(subjectId);
+  };
+
   const handleFinishSemesterSetup = () => {
     navigate("/");
   };
 
-  if (isLoadingSemesterSubjects) {
+  if (isLoadingSemesterSubjects || !isChecked) {
     return (
       <main className="page-container">
         <LoadingPlaceholder label="Laster semesterfag..." />
@@ -110,20 +131,45 @@ export const SemesterStartPage = () => {
       <section className="semester-card">
         <h2>Velg fag</h2>
 
-        <div className="semester-subject-list">
-          {filteredSubjects.map((subject) => (
-            <label key={subject.id} className="semester-subject-item">
-              <input
-                type="checkbox"
-                checked={isSelected(subject.id)}
-                onChange={() => toggleSubject(subject.id)}
-              />
+        <div className="semester-pick-grid">
+          {filteredSubjects.map((subject) => {
+            const selected = isSelected(subject.id);
+            const isEmpty = !isAvailable(subject.id);
+            const isLocked = isEmpty && !selected;
 
-              <span>
-                <strong>{subject.code}</strong> {subject.name}
-              </span>
-            </label>
-          ))}
+            return (
+              <label
+                key={subject.id}
+                className={`subject-card subject-card-${subject.color} semester-pick-card${isEmpty ? " subject-card-unavailable" : ""}${isLocked ? " is-locked" : ""}`}
+              >
+                {isLocked && (
+                  <Lock className="subject-card-lock" size={16} aria-hidden="true" />
+                )}
+
+                <div className="subject-card-icon">
+                  {renderSubjectIcon(subject.icon)}
+                </div>
+
+                <p className="subject-code">{subject.code}</p>
+
+                <h3>{subject.name}</h3>
+
+                <div className="semester-pick-footer">
+                  <span className="semester-pick-status">
+                    {isEmpty ? "Ikke innhold ennå" : ""}
+                  </span>
+
+                  <input
+                    type="checkbox"
+                    checked={selected}
+                    disabled={!canSelect(subject.id)}
+                    onChange={() => handleToggleSubject(subject.id)}
+                    aria-label={`Velg ${subject.code}`}
+                  />
+                </div>
+              </label>
+            );
+          })}
         </div>
       </section>
 

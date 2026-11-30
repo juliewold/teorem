@@ -9,18 +9,23 @@ import {
   ClipboardList,
   ListChecks,
   ChevronRight,
+  Lock,
 } from "lucide-react";
 
 type SubjectFeatureCardProps = {
   title: string;
   description: string;
   link: string;
+  isEmpty?: boolean;
+  emptyText?: string;
 };
 
 export const SubjectFeatureCard = ({
   title,
   description,
   link,
+  isEmpty = false,
+  emptyText = "Ikke tilgjengelig ennå",
 }: SubjectFeatureCardProps) => {
   const getIcon = () => {
     switch (title) {
@@ -49,6 +54,22 @@ export const SubjectFeatureCard = ({
         return <BookOpen size={24} />;
     }
   };
+  if (isEmpty) {
+    return (
+      <div className="subject-feature-card subject-feature-card-empty">
+        <Lock className="subject-feature-lock" size={14} aria-hidden="true" />
+
+        <div className="subject-feature-icon">{getIcon()}</div>
+
+        <h3>{title}</h3>
+
+        <p>{description}</p>
+
+        <span className="subject-feature-empty-text">{emptyText}</span>
+      </div>
+    );
+  }
+
   return (
     <Link to={link} className="subject-feature-card">
       <div className="subject-feature-icon">{getIcon()}</div>
