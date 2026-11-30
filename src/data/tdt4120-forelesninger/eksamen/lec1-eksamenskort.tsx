@@ -10,6 +10,8 @@ export const SRC_24D = { oppg: "2024.des.tdt4120.oppg.no.pdf", oppgUrl: "https:/
 export const SRC_25A = { oppg: "2025.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1fN1qucb63sGdNauY4KfT9suDi0pAZabI/view", losn: "2025.aug.tdt4120.losn.no.pdf" };
 export const SRC_25D = { oppg: "2025.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1x3s3EHlpQDm97VCeDgCJsc9VUGlBfAZe/view", losn: "2025.des.tdt4120.losn.no.pdf" };
 export const SRC_26A = { oppg: "2026.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1C94UA40bj_4G8SGG5aja1o5Ek5rJoxHt/view", losn: "2026.aug.tdt4120.losn.no.pdf" };
+export const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", losn: "2016.des.tdt4120.losn.no.pdf" };
+export const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", losn: "2018.des.tdt4120.losn.no.pdf" };
 export const SRC_22D = { oppg: "2022.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1EOBWEAebhwgVwYWaDrDIPnUpEG3OYq44/view", losn: "2022.des.tdt4120.losn.no.pdf" };
 
 export const EXAM_CARDS_PART_1 = [
@@ -498,6 +500,7 @@ export const EXAM_CARDS_PART_1 = [
   {
     id: "e24d-3", lecture: "2a", support: true, theme: 4, year: 2024, term: "9. desember 2024", oppg: 3,
     title: "En dårlig hashfunksjon", source: SRC_24D,
+    note: "Oppgaveteksten står som 2k, men løsningsforslaget bruker 2^k (log₂ m-argumentet). Kortet bruker 2^k.",
     text: ["Hvordan vurderer du følgende hashfunksjon? Forklar kort.", "h(k) = min{m, 2^k}", "Her er k et positivt heltall og m er størrelsen på hashtabellen."],
     ownOptions: true,
     options: [
@@ -566,7 +569,113 @@ export const EXAM_CARDS_PART_1 = [
     answer: "Den amortiserte kjøretiden til Table-Insert er [[green:$\\Theta(1)$]], fordi totalkostnaden for n innsettinger er $\\Theta(n)$."
   },
   {
-    id: "o2a-7", lecture: "2a", theme: 2, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 7,
+    id: "e16d-4", lecture: "2a", support: true, theme: 2, year: 2016, term: "17. desember 2016", oppg: 4,
+    title: "Pop og Push på en tabell", source: SRC_16D,
+    text: ["La tabellen S[1 . . 10] være ⟨50, 70, 45, 15, 72, 41, 61, 22, 26, 64⟩ og la S.top = 5. Utfør så følgende utsagn, i rekkefølge:", "1  x = Pop(S)", "2  y = Pop(S)", "3  Push(S, x)", "4  Push(S, y)", "Hva er innholdet i tabellen S nå? Det spørres om hele tabellen, ikke bare stakken."],
+    note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget.",
+    ownOptions: true,
+    options: [
+      { t: "⟨50, 70, 45, 72, 15, 41, 61, 22, 26, 64⟩", ok: true },
+      { t: "⟨50, 70, 45, 15, 72, 41, 61, 22, 26, 64⟩", ok: false },
+      { t: "⟨50, 70, 45, 15, 41, 72, 61, 22, 26, 64⟩", ok: false },
+      { t: "⟨64, 26, 22, 61, 41, 72, 15, 45, 70, 50⟩", ok: false }
+    ],
+    vis: { type: "table", head: ["Steg", "S.top", "x", "y", "S[4]", "S[5]"], rows: [["Start", "5", "–", "–", "15", "72"], ["1. x = Pop(S)", "4", "72", "–", "15", "72"], ["2. y = Pop(S)", "3", "72", "15", "15", "72"], ["3. Push(S, x)", "4", "72", "15", "72", "72"], ["4. Push(S, y)", "5", "72", "15", "72", "15"]], hl: 4 },
+    steps: [
+      "Stakken er S[1 … S.top] = ⟨50, 70, 45, 15, 72⟩. Øverste element er 72 på plass 5.",
+      "Pop gir x = 72 og setter S.top = 4. Tabellen endres ikke.",
+      "Pop gir y = 15 og setter S.top = 3. Også her endres tabellen ikke.",
+      "Push(S, x) setter S.top = 4 og skriver 72 på plass 4. Der sto 15 før.",
+      "Push(S, y) setter S.top = 5 og skriver 15 på plass 5. Der sto 72 før.",
+      "$S = ⟨50, 70, 45, 72, 15, 41, 61, 22, 26, 64⟩$. Elementene på plass 4 og 5 har byttet plass."
+    ],
+    thinking: ["Spør: endrer Pop tabellen, eller bare S.top? Og hvilken plass skriver Push til?"],
+    traps: [
+      { t: "⟨50, 70, 45, 15, 72, 41, 61, 22, 26, 64⟩", why: "Du har tenkt at Pop og Push ikke endrer tabellen. Push skriver over plassen rett over S.top." },
+      { t: "⟨50, 70, 45, 15, 41, 72, 61, 22, 26, 64⟩", why: "Du har byttet plass 5 og 6. Det tyder på at du tror stakken vokser nedover mot plass 1. Den vokser oppover, mot høyere indekser." },
+      { t: "⟨64, 26, 22, 61, 41, 72, 15, 45, 70, 50⟩", why: "Du har snudd hele tabellen. Bare plassene rundt S.top endres." }
+    ],
+    answer: "[[green:⟨50, 70, 45, 72, 15, 41, 61, 22, 26, 64⟩]]. Pop endrer bare S.top. Push skriver over plassen over toppen."
+  },
+  {
+    id: "e18d-11", lecture: "2a", support: true, theme: 2, year: 2018, term: "10. desember 2018", oppg: 11,
+    title: "Finn head og tail i en full kø", source: SRC_18D,
+    text: ["Din venn Gløgsund har satt inn n ulike tall i stigende rekkefølge i en FIFO-kø Q, implementert som en tabell. Køen er full, så tabellen inneholder kun elementene hun har satt inn. Elementene utgjør enten ett stigende segment, ⟨x1, …, xn⟩, eller to stigende segmenter, ⟨xk, …, xn, x1, …, xk−1⟩, der xi < xi+1 for i = 1 … n−1.", "Gløgsund har glemt hvor køen starter og slutter, altså Q.head og Q.tail. Beskriv en algoritme som finner dem så effektivt som mulig. Hva blir kjøretiden?"],
+    note: "Eksempeltabellen er laget for kortet. Figurene i eksamensoppgaven er ikke gjengitt. Fasit er fra løsningsforslaget: binærsøk etter splittpunktet, Θ(lg n).",
+    ownOptions: true,
+    options: [
+      { t: "Lineært søk gjennom tabellen til vi finner det minste elementet. Θ(n).", ok: false },
+      { t: "Binærsøk etter splittpunktet, der xi > xi+1. Θ(lg n).", ok: true },
+      { t: "Sorter tabellen først, og les av head og tail. Θ(n lg n).", ok: false },
+      { t: "Sammenlign alle par av elementer. Θ(n²).", ok: false }
+    ],
+    vis: { type: "table", head: ["Plass", "1", "2", "3", "4", "5", "6", "7"], rows: [["Ett stigende segment", "1", "2", "3", "4", "5", "6", "7"], ["To segmenter, head på plass 5", "4", "5", "6", "7", "1", "2", "3"]], hl: 1 },
+    steps: [
+      "Hvis elementene står i ett stigende segment, er head = 1 og tail = n. Da finnes det ingen splitt.",
+      "Ellers finnes det ett sted der verdien synker: xi > xi+1. Der går køen fra slutten til starten, og det er splittpunktet.",
+      "Velg et intervall ⟨xi, …, xj⟩ der xi > xj. Splittpunktet ligger i det. Ta midten xm, og sjekk hvilken halvdel som har xi > xm.",
+      "Fortsett i den halvdelen som inneholder splittpunktet. Hver test halverer intervallet, så det tar Θ(lg n) tid."
+    ],
+    thinking: ["Spør: hvor i tabellen synker verdien? Et tall som er mindre enn tallet før det, markerer splittpunktet."],
+    traps: [
+      { t: "Lineært søk, Θ(n)", why: "Det gir riktig svar, men det er ikke så effektivt som oppgaven ber om. Binærsøk utnytter at tabellen er delvis sortert." },
+      { t: "Sorter først, Θ(n lg n)", why: "Det trengs ingen full sortering for å finne splittpunktet." },
+      { t: "Sammenlign alle par, Θ(n²)", why: "Det er unødvendig tregt. Ett splittpunkt er nok." }
+    ],
+    answer: "Bruk [[green:binærsøk etter splittpunktet]], der xi > xi+1. Kjøretiden er [[green:Θ(lg n)]]."
+  },
+  {
+    id: "o2a-5", lecture: "2a", theme: 6, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 5,
+    title: "Radvis lagring av en matrise", source: { oppg: "Øving 2a (INGInious, arkivert)", oppgUrl: "https://drive.google.com/file/d/1ciOWzqT78H1JXmuChFm7GFTod4lFRwqU/view", losn: "lf-2a.pdf (lysark med kommentarer til øvingen)" },
+    text: ["Vi har en matrise som vist under. Vi lagrer matrisen radvis (row-major) i en tabell. Hvordan vil tabellen se ut?"],
+    vis: { type: "table", head: ["Matrise", "Kolonne 1", "Kolonne 2", "Kolonne 3"], rows: [["Rad 1", "9", "4", "17"], ["Rad 2", "32", "39", "67"], ["Rad 3", "1", "8", "15"]], hl: 0 },
+    ownOptions: true,
+    options: [
+      { t: "⟨9, 4, 17, 32, 39, 67, 1, 8, 15⟩", ok: true },
+      { t: "⟨9, 32, 1, 4, 39, 8, 17, 67, 15⟩", ok: false },
+      { t: "⟨17, 4, 9, 67, 39, 32, 15, 8, 1⟩", ok: false },
+      { t: "⟨1, 32, 9, 8, 39, 4, 15, 67, 17⟩", ok: false }
+    ],
+    steps: [
+      "Radvis betyr at vi legger rad 1 først, så rad 2 og så rad 3, etter hverandre.",
+      "Rad 1 er 9, 4, 17. Rad 2 er 32, 39, 67. Rad 3 er 1, 8, 15.",
+      "$⟨9, 4, 17, 32, 39, 67, 1, 8, 15⟩$"
+    ],
+    thinking: ["Spør: hvilken rad kommer først i tabellen? Les hele raden før du går videre til neste."],
+    traps: [
+      { t: "⟨9, 32, 1, 4, 39, 8, 17, 67, 15⟩", why: "Dette er kolonnevis lagring. Kolonne 1 kommer først." },
+      { t: "⟨17, 4, 9, 67, 39, 32, 15, 8, 1⟩", why: "Du har snudd radene, eller lest dem baklengs." },
+      { t: "⟨1, 32, 9, 8, 39, 4, 15, 67, 17⟩", why: "Blandet rekkefølge. Radvis betyr at hver rad ligger samlet." }
+    ],
+    answer: "[[green:⟨9, 4, 17, 32, 39, 67, 1, 8, 15⟩]]. Hver rad ligger etter hverandre."
+  },
+  {
+    id: "o2a-6", lecture: "2a", theme: 6, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 6,
+    title: "Kolonnevis lagring av en matrise", source: { oppg: "Øving 2a (INGInious, arkivert)", oppgUrl: "https://drive.google.com/file/d/1ciOWzqT78H1JXmuChFm7GFTod4lFRwqU/view", losn: "lf-2a.pdf (lysark med kommentarer til øvingen)" },
+    text: ["Vi har den samme matrisen som i forrige oppgave. Vi lagrer matrisen kolonnevis (column-major) i en tabell. Hvordan vil tabellen se ut?"],
+    vis: { type: "table", head: ["Matrise", "Kolonne 1", "Kolonne 2", "Kolonne 3"], rows: [["Rad 1", "9", "4", "17"], ["Rad 2", "32", "39", "67"], ["Rad 3", "1", "8", "15"]], hl: 0 },
+    ownOptions: true,
+    options: [
+      { t: "⟨9, 32, 1, 4, 39, 8, 17, 67, 15⟩", ok: true },
+      { t: "⟨9, 4, 17, 32, 39, 67, 1, 8, 15⟩", ok: false },
+      { t: "⟨1, 32, 9, 8, 39, 4, 15, 67, 17⟩", ok: false },
+      { t: "⟨17, 4, 9, 67, 39, 32, 15, 8, 1⟩", ok: false }
+    ],
+    steps: [
+      "Kolonnevis betyr at vi legger kolonne 1 først, så kolonne 2 og så kolonne 3.",
+      "Kolonne 1 er 9, 32, 1. Kolonne 2 er 4, 39, 8. Kolonne 3 er 17, 67, 15.",
+      "$⟨9, 32, 1, 4, 39, 8, 17, 67, 15⟩$"
+    ],
+    thinking: ["Spør: hvilken kolonne kommer først? Les ned kolonnen, ikke over raden."],
+    traps: [
+      { t: "⟨9, 4, 17, 32, 39, 67, 1, 8, 15⟩", why: "Dette er radvis lagring. Rad 1 kommer først." },
+      { t: "⟨1, 32, 9, 8, 39, 4, 15, 67, 17⟩", why: "Tallene står ikke i kolonnene. Kolonnevis lagring legger hele kolonne 1 først." },
+      { t: "⟨17, 4, 9, 67, 39, 32, 15, 8, 1⟩", why: "Du har snudd rekkefølgen av kolonnene." }
+    ],
+    answer: "[[green:⟨9, 32, 1, 4, 39, 8, 17, 67, 15⟩]]. Hver kolonne ligger etter hverandre."
+  },
+  {
+    id: "o2a-7", lecture: "2a", theme: 6, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 7,
     title: "PUSH på en stakk", source: { oppg: "Øving 2a (INGInious, arkivert)", oppgUrl: "https://drive.google.com/file/d/1ciOWzqT78H1JXmuChFm7GFTod4lFRwqU/view", losn: "lf-2a.pdf (lysark med kommentarer til øvingen)" },
     text: ["Anta at du har en stakk S = ⟨12, 21, 20, 30, 39, 26, 7⟩, der elementet helt til høyre, 7, er toppen av stakken.", "Hvordan vil innholdet i stakken se ut etter PUSH(S, 2), gitt at det er plass til flere elementer?"],
     ownOptions: true,
@@ -590,7 +699,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "[[green:⟨12, 21, 20, 30, 39, 26, 7, 2⟩]]. 2 ligger øverst."
   },
   {
-    id: "o2a-9", lecture: "2a", theme: 3, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 9,
+    id: "o2a-9", lecture: "2a", theme: 6, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 9,
     title: "DEQUEUE på en kø", source: { oppg: "Øving 2a (INGInious, arkivert)", oppgUrl: "https://drive.google.com/file/d/1ciOWzqT78H1JXmuChFm7GFTod4lFRwqU/view", losn: "lf-2a.pdf (lysark med kommentarer til øvingen)" },
     text: ["Anta at du har en kø Q = ⟨35, 28, 7, 6, 40, 2⟩, der elementet helt til høyre, 2, er hodet (head) i køen.", "Hvordan vil innholdet i køen se ut etter DEQUEUE(Q)?"],
     ownOptions: true,
@@ -615,7 +724,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "[[green:⟨35, 28, 7, 6, 40⟩]]. Elementet ved head, 2, er fjernet."
   },
   {
-    id: "o2a-13", lecture: "2a", theme: 4, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 13,
+    id: "o2a-13", lecture: "2a", theme: 6, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 13,
     title: "Sletting i lenket liste", source: { oppg: "Øving 2a (INGInious, arkivert)", oppgUrl: "https://drive.google.com/file/d/1ciOWzqT78H1JXmuChFm7GFTod4lFRwqU/view", losn: "lf-2a.pdf (lysark med kommentarer til øvingen)" },
     text: ["Vi skal slette et element fra en lenket liste. Hva blir kjøretiden i verste tilfelle om vi har en peker til elementet vi skal slette?"],
     ownOptions: true,
@@ -639,7 +748,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "[[green:$\\mathcal{O}(n)$ for en enkel-lenket liste og $\\mathcal{O}(1)$ for en dobbel-lenket liste]], fordi den dobbel-lenkede har prev-peker."
   },
   {
-    id: "o2a-14", lecture: "2a", theme: 5, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 14,
+    id: "o2a-14", lecture: "2a", theme: 6, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 14,
     title: "Nøkkel og hash", source: { oppg: "Øving 2a (INGInious, arkivert)", oppgUrl: "https://drive.google.com/file/d/1ciOWzqT78H1JXmuChFm7GFTod4lFRwqU/view", losn: "lf-2a.pdf (lysark med kommentarer til øvingen)" },
     text: ["Du får oppgitt at x.key = m og h(m) = j, der h er en hashfunksjon. Da er ..."],
     ownOptions: true,
@@ -663,7 +772,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "[[green:x er elementet, m er nøkkelen og j er hashverdien]]."
   },
   {
-    id: "o2a-16", lecture: "2a", theme: 5, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 16,
+    id: "o2a-16", lecture: "2a", theme: 6, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 16,
     title: "Hva er en god hashfunksjon?", source: { oppg: "Øving 2a (INGInious, arkivert)", oppgUrl: "https://drive.google.com/file/d/1ciOWzqT78H1JXmuChFm7GFTod4lFRwqU/view", losn: "lf-2a.pdf (lysark med kommentarer til øvingen)" },
     text: ["Hvis en hashfunksjon sies å være en god hashfunksjon for en hashtabell, betyr dette at ..."],
     ownOptions: true,
@@ -684,7 +793,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "[[green:En god hashfunksjon fordeler nøklene omtrentlig uniformt over hashtabellen.]]"
   },
   {
-    id: "o2a-21", lecture: "2a", theme: 7, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 21,
+    id: "o2a-21", lecture: "2a", theme: 6, support: true, practice: true, year: 2026, term: "Øving 2a", oppg: 21,
     title: "Hvorfor amortisert analyse?", source: { oppg: "Øving 2a (INGInious, arkivert)", oppgUrl: "https://drive.google.com/file/d/1ciOWzqT78H1JXmuChFm7GFTod4lFRwqU/view", losn: "lf-2a.pdf (lysark med kommentarer til øvingen)" },
     text: ["Hvorfor er amortisert analyse i mange tilfeller bedre enn å beregne kjøretiden i verste tilfelle?"],
     ownOptions: true,
