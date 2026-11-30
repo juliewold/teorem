@@ -713,3 +713,18 @@ table.c11-tab { width: 100%; }
 .fl-root .pensum-topp { position: fixed; right: 16px; bottom: 16px; z-index: 5; min-height: 40px; padding: 6px 14px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); }
 /* Repetisjonene er gjenbrukt uten endring. Brede tabeller og formler scroller i sin egen boks, ikke på hele siden. */
 .fl-root .pensum-innhold-del { max-width: 100%; overflow-x: auto; }
+
+/* Læringsmål fra pensumheftet: felles komponent på temasidene (shared/laeringsmal-boks.tsx). Kompakt, uten bakgrunnsfarge eller gradient. */
+.fl-root .lm-boks { border: 1px solid var(--line); border-left: 4px solid var(--lm, var(--muted)); border-radius: 10px; background: var(--surface); padding: 8px 12px; margin: 10px 0 14px; font-size: 0.95rem; line-height: 1.45; }
+.fl-root .lm-label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+.fl-root .lm-label svg { color: var(--lm, var(--muted)); flex: none; }
+.fl-root .lm-liste { list-style: none; margin: 4px 0 0; padding: 0; }
+.fl-root .lm-post { display: grid; grid-template-columns: auto auto 1fr; column-gap: 8px; align-items: baseline; padding: 4px 0; border-top: 1px solid var(--line); }
+.fl-root .lm-post:first-child { border-top: 0; }
+.fl-root .lm-kode { font-weight: 800; color: var(--fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fl-root .lm-prio { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--fg); font-weight: 900; font-size: 0.8rem; line-height: 1; }
+.fl-root .lm-tekst { color: var(--fg); }
+.fl-root .lm-merk { grid-column: 3; color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+.fl-root .lm-post:not(:has(.lm-prio)) { grid-template-columns: auto 1fr; }
+.fl-root .lm-post:not(:has(.lm-prio)) .lm-tekst { grid-column: 2; }
+.fl-root .lm-post:not(:has(.lm-prio)) .lm-merk { grid-column: 2; }

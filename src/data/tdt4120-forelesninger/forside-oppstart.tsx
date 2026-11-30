@@ -7,6 +7,7 @@ import { mathifyRoot } from "./shared/felles-komponenter";
 import { ExamBank } from "./eksamen/eksamensbank";
 import { PensumOppsummering } from "./pensumoppsummering";
 import { OverviewPage } from "./oversikt";
+import { LaeringsmalForTema } from "./shared/laeringsmal-boks";
 import { AlgBank, AlgPage } from "./algoritmebank/algoritmebanken";
 
 // ---------- Forside, forelesning og oppstart ----------
@@ -210,6 +211,7 @@ export function LectureView({ lecKey, theme }) {
       </nav>
       {cur ? (
         <div key={lecKey + "-" + idx} className="lec-body">
+          {cur.title !== "Eksamensrepetisjon" && <LaeringsmalForTema lecKey={lecKey} temaId={cur.id} />}
           <Comp />
         </div>
       ) : <OverviewPage lecKey={lecKey} base={base} />}
