@@ -90,7 +90,8 @@
 .fl-root .pseudo .v-w { color: #0891b2; font-weight: 800; }
 .fl-root .pseudo .v-pi { color: #0284c7; font-weight: 800; }
 .fl-root .chip-c { display: inline-block; border-radius: 8px; padding: 1px 8px; font-weight: 700; }
-.fl-root .why { background: linear-gradient(90deg, var(--blue-soft), var(--purple-soft) 50%, var(--pink-soft)); border-radius: 14px; padding: 14px 18px; margin: 14px 0; }
+/* «Hvorfor trenger du dette?»: nøytral bakgrunn som de øvrige kortene. Den fargede overskriften beholdes. */
+.fl-root .why { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 14px 0; }
 .fl-root .why strong { color: var(--purple); }
 .fl-root .rule { border-left: 6px solid var(--teal); background: var(--teal-soft); border-radius: 10px; padding: 10px 14px; margin: 12px 0; }
 .fl-root .rule b { color: var(--teal); }
