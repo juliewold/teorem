@@ -29,7 +29,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 12 Maksimal flyt | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-12.md`. Lokalt committet i små commits, ikke pushet. |
 | 13 NP-kompletthet | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-13.md`. Lokalt committet i små commits, ikke pushet. |
 | 14 NP-komplette problemer | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-14.md`. Lokalt committet i små commits, ikke pushet. |
-| 2a og 2b | Ikke startet. Gjøres etter 14. |
+| 2a Datastrukturer (støttestoff) | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-2a.md`. Lokalt committet i små commits, ikke pushet. |
+| 2b | Ikke startet. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
 
@@ -414,3 +415,12 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Kontrast i mørk modus.** Globale farger som er lysere i mørk modus (`--orange`) blir for svak på hvitt, og hvit tekst på lyst fyll blir for svak i mørk modus. Lokale farger for tekst i figurer ligger under `.n14-root`, og nodene har faste fyllfarger med hvit tekst. Reduksjonsfargen er `--amber`, som er lesbar i begge modusene.
 - **Figurtekst skal være innenfor viewBox.** En etikett («forelesning 13») og en bildetekst i widgeten gikk utenfor viewBox i første utkast. Kontrollen i nettleseren fant dem, og de ble kortet ned.
 
+## Erfaringer fra forelesning 2a (pedagogisk og visuelt, 2026-11-30)
+
+- **Lysarkets pseudokode er fasiten, også for `if` og `NIL`.** Tekstutrekket fra PDF-en mistet `if` i flere linjer. Sidene ble rendret som bilder for å sjekke det (LIST-PREPEND, LIST-INSERT og TABLE-INSERT).
+- **Innsetting og sletting er to simuleringer.** Innsetting etter en kjent node (LIST-INSERT) og sletting med en peker til noden viser at vi har pekeren. Søk etter nøkkel må komme først, og det er Θ(n).
+- **Søket i sletting er en del av forklaringen.** Søket finner pekeren til x, og så slettes x i Θ(1). Uten søket er sletting Θ(n) i enkelt lenket liste.
+- **Kostnaden per innsetting vises i tabelldoblingen.** Tallene 1, 2, 3, 1, 5, 1, 1, 1, 9 summerer til 24. Summene kommer etterpå.
+- **Verstefall, amortisert og gjennomsnitt skilles i en tabell.** Samme innsetting kan være Θ(n) i verstefall og Θ(1) amortisert.
+- **Eksamenskort som bruker en tabell i fritekst.** Kortene viser tabellen før og etter hvert steg, slik at en tabell med indekser kan følges.
+- **Mørk modus.** Den gule forklaringsboksen og den aktive kodelinjen trenger egne farger i mørk modus, fordi lys tekst på lys gul bakgrunn ikke er lesbar.
