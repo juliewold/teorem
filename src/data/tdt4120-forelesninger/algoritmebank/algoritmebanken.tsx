@@ -12,6 +12,8 @@ import { IN_CODE, SimInsertion } from "../forelesning-01/lec1-insertion-sim";
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
+import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim";
+import { SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
 import { VCODE8 } from "../forelesning-08/lec8-farger";
@@ -128,8 +130,8 @@ export const ALG_BANK = [
     { n: "Randomized-Select", l: "4", d: "Finner det k-te minste elementet ved å dele tabellen rundt en tilfeldig pivot.", sim: SimRandSelect, pseudo: RS_CODE, },
     { n: "Select", l: "4", d: "Finner det k-te minste elementet i lineær tid i verste tilfelle.", },
     { n: "Tree-Search (iterativ og rekursiv)", l: "5", d: "Søker etter en nøkkel i et binært søketre ved å gå til venstre eller høyre. Den iterative versjonen bruker en løkke, og den rekursive kaller seg selv på deltreet.", sim: SimBSTSearch, pseudo: TS_CODE, },
-    { n: "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor", l: "5", d: "Finner minste og største nøkkel, og nøkkelen som kommer rett etter (Successor) eller rett før (Predecessor) i et binært søketre.", pseudo: TREE_MIN_CODE, },
-    { n: "INORDER-TREE-WALK", l: "5", d: "Skriver ut nøklene i et binært søketre i sortert rekkefølge.", pseudo: INORDER_CODE, },
+    { n: "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor", l: "5", sim: SimTreeSucc, d: "Finner minste og største nøkkel, og nøkkelen som kommer rett etter (Successor) eller rett før (Predecessor) i et binært søketre.", pseudo: TREE_MIN_CODE, },
+    { n: "INORDER-TREE-WALK", l: "5", d: "Skriver ut nøklene i et binært søketre i sortert rekkefølge.", sim: SimInorder, pseudo: INORDER_CODE, },
     { n: "Tree-Insert", l: "5", d: "Setter inn nøkler i et binært søketre og bevarer søketre-egenskapen.", sim: SimBSTInsert, pseudo: TI_CODE, },
     { n: "Tree-Delete og Transplant", l: "5", d: "Fjerner en node fra et binært søketre. Søketre-egenskapen bevares ved at noden erstattes av et barn, eller av etterfølgeren når den har to barn.", pseudo: TD_CODE, }
   ] },
@@ -148,7 +150,7 @@ export const ALG_BANK = [
     { n: "MAX-HEAPIFY", l: "5", d: "Flytter en node nedover i heapen til heapegenskapen holder igjen.", sim: SimMaxHeapify, pseudo: HEAPIFY_CODE, },
     { n: "BUILD-MAX-HEAP", l: "5", d: "Gjør en vilkårlig tabell om til en maks-heap ved å kalle MAX-HEAPIFY fra midten og bakover.", sim: SimBuildHeap, pseudo: BUILD_CODE, },
     { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS, },
-    { n: "Connected-Components og Same-Component", l: "9", d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen nodene i hver kant. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: slideCode("Connected-Components(G)", CC_LINES), },
+    { n: "Connected-Components og Same-Component", l: "9", sim: SimConnComp, d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen nodene i hver kant. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: slideCode("Connected-Components(G)", CC_LINES), },
   ] },
   { cat: "Traversering i grafer", items: [
     { n: "BFS (bredde-først-søk)", pal: VCODE8, l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS, },

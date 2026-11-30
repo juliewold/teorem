@@ -9,6 +9,7 @@ import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { VCODE9, WIN9 } from "./lec9-farger";
 import { SimDisjoint, DSKomprimering, SimGeneric, SimKruskal, SimPrim, SpenntreFig, KortVsMinFig, SammenlignFig } from "./lec9-sim";
+import { SimConnComp } from "./lec9-conncomp-sim";
 import { SimIntro } from "./lec9-felles";
 
 // Sammenleggbar boks: innholdet er lukket til leseren åpner den.
@@ -42,8 +43,6 @@ function MacStatisk({ tittel, linjer }) {
   );
 }
 
-const CONN = ["§Connected-Components(G)", "for each vertex v ∈ G.V", "  Make-Set(v)", "for each edge (u, v) ∈ G.E", "  if Find-Set(u) ≠ Find-Set(v)", "    Union(u, v)"];
-const SAME = ["§Same-Component(u, v)", "if Find-Set(u) == Find-Set(v)", "  return true", "else return false"];
 const GENERIC = ["§Generic-MST(G, w)", "A = ∅", "while A does not form a spanning tree", "  find an edge (u, v) that is safe for A", "  A = A ∪ {(u, v)}", "return A"];
 
 export const LECTURE9 = {
@@ -124,8 +123,7 @@ export const LECTURE9 = {
             <DSKomprimering />
             <h3>Connected-Components: finn komponentene</h3>
             <div className="rule">{rt("Connected-Components gjør hver node til en egen mengde. Så unionerer den to mengder for hver kant som binder sammen to ulike mengder. Når den er ferdig, er hver mengde en komponent i grafen.")}</div>
-            <MacStatisk tittel="Connected-Components(G)" linjer={CONN} />
-            <MacStatisk tittel="Same-Component(u, v)" linjer={SAME} />
+            <SimConnComp />
             <div className="warn"><b>Snubletråd:</b> {rt("Same-Component gir riktig svar bare etter Connected-Components.")}</div>
             <Fordyp tittel="Kjøretid og hvorfor skogen er rask">
               <div className="rule">{rt("Med union etter rang og stikomprimering er hver operasjon amortisert $O(\\alpha(n))$. $\\alpha$ vokser så sakte at den er under 5 for alle praktiske $n$ (lysarkene: $\\alpha(n) \\le 4$ for $n \\le 16\\,512$).")}</div>

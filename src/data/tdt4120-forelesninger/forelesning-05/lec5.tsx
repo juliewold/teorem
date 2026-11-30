@@ -7,6 +7,7 @@
 import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
 import { lt } from "./lec5-farger";
 import { SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimHeight, SimMaxHeapify, SimPriorityQueue } from "./lec5-simuleringer";
+import { SimInorder, SimTreeSucc } from "./lec5-gjennomgang-sim";
 import { TreeConcepts, PointerRepresentation, FirstChildNextSibling } from "./lec5-trebegreper";
 import { Eks, MSol } from "../forelesning-03/lec3-splitt-og-hersk";
 
@@ -76,6 +77,10 @@ export const LECTURE5 = {
             <div className="rule"><b>Tree-Minimum:</b> {rt("gå til venstre så lenge det finnes et venstre barn. <b>Tree-Maximum</b> er det samme til høyre.")}</div>
             <div className="rule"><b>Tree-Successor:</b> {rt("har noden et høyre deltre, er svaret minimum i det deltreet. Ellers går vi opp til vi kommer fra et venstre barn. <b>Tree-Predecessor</b> er speilbildet. Alle er $O(h)$.")}</div>
             <div className="rule"><b>Inorder-Tree-Walk:</b> {rt("besøker venstre deltre, deretter noden, og så høyre deltre. Nøklene kommer ut i sortert rekkefølge i $\\Theta(n)$.")}</div>
+            <h3>Inorder-Tree-Walk: skriv ut i sortert rekkefølge</h3>
+            <SimInorder />
+            <h3>Tree-Minimum og Tree-Successor</h3>
+            <SimTreeSucc />
             <Eks tittel={"Transplant og Tree-Delete (trenger ikke forståelse i detalj)"}>
               <p>{rt("Tree-Delete har tre tilfeller: noden har ingen barn, ett barn, eller to barn. Ved to barn erstattes noden av sin etterfølger. Transplant flytter et deltre én plass opp. Sletting tar $O(h)$.")}</p>
             </Eks>
