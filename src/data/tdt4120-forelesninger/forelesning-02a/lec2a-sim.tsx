@@ -85,7 +85,7 @@ function DsPlayer({ title, steps, code, figH, figW, figure, minExpl, uid }) {
   const st = steps[cur];
   const active = st.line ? [st.line] : [];
   const btn = { minHeight: 30, padding: "4px 9px", fontSize: 14 };
-  const codeH = Math.min(380, code.length * 21 + 36);
+  const codeH = code.length * 26 + 60;
   return (
     <section data-sim="1" data-uid={uid} style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
@@ -106,11 +106,11 @@ function DsPlayer({ title, steps, code, figH, figW, figure, minExpl, uid }) {
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          <div style={{ marginTop: 8, height: codeH }}>
-            <CodePanel lines={code} active={active} next={st.nxt} />
+          <div className="lec2a-code" style={{ marginTop: 8, height: codeH }}>
+            <CodePanel lines={code} active={active} next={st.nxt} maxH={codeH} />
           </div>
           <VarsPanel items={st.vars} />
-          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
+          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", color: "#1c1917", minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
             <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(st.eq)}</div>
             {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(st.txt)}</div>}
             {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {st.cond}</div>}
@@ -259,7 +259,7 @@ function QueueFig({ st }) {
         const cells = rowCells(r);
         const on = r === st.row;
         return (
-          <React.Fragment key={r}>
+          <div key={r} style={{ position: "absolute", left: 0, top: 0, opacity: on ? 1 : 0.42 }}>
             {cells.map((v, i) => {
               const kind = on && st.over[i] ? st.over[i] : (v === null ? "empty" : "plain");
               return <Box key={i} x={qX(i)} y={qY(r)} v={v} kind={kind} />;
@@ -272,7 +272,7 @@ function QueueFig({ st }) {
                   <Tag x={qX(st.head - 1)} y={qY(r) + 46} color={C.ptr}>head</Tag>
                   <Tag x={qX(st.tail - 1)} y={qY(r) + 46} color={C.ptr}>tail</Tag>
                 </>)}
-          </React.Fragment>
+          </div>
         );
       })}
       {st.ret !== undefined && st.ret !== null && <Box x={qX(QN) + 12} y={qY(st.row)} v={st.ret} kind="out" />}
@@ -342,18 +342,28 @@ export function SimQueueV() {
 }
 
 // ---------- 3. Dobbeltlenket liste (lysark 110–173) ----------
-export const LI_CODE_V = [
-  { hdr: true, t: "LIST-SEARCH(L, k)" },
-  { n: "LS1", ln: 1, t: "x = L.head" },
-  { n: "LS2", ln: 2, t: "while x ≠ NIL and x.key ≠ k" },
-  { n: "LS3", ln: 3, t: "  x = x.next" },
-  { n: "LS4", ln: 4, t: "return x" },
+// To simuleringer: innsetting (LIST-PREPEND og LIST-INSERT), og søk og sletting (LIST-SEARCH og LIST-DELETE).
+// Søket i sletting viser at vi har en peker til x etter søket. Da er sletting O(1).
+export const LI_INS_CODE_V = [
   { hdr: true, t: "LIST-PREPEND(L, x)" },
   { n: "LP1", ln: 1, t: "x.next = L.head" },
   { n: "LP2", ln: 2, t: "x.prev = NIL" },
   { n: "LP3", ln: 3, t: "if L.head ≠ NIL" },
   { n: "LP4", ln: 4, t: "  L.head.prev = x" },
   { n: "LP5", ln: 5, t: "L.head = x" },
+  { hdr: true, t: "LIST-INSERT(x, y)" },
+  { n: "LI1", ln: 1, t: "x.next = y.next" },
+  { n: "LI2", ln: 2, t: "x.prev = y" },
+  { n: "LI3", ln: 3, t: "if y.next ≠ NIL" },
+  { n: "LI4", ln: 4, t: "  y.next.prev = x" },
+  { n: "LI5", ln: 5, t: "y.next = x" }
+];
+export const LI_SD_CODE_V = [
+  { hdr: true, t: "LIST-SEARCH(L, k)" },
+  { n: "LS1", ln: 1, t: "x = L.head" },
+  { n: "LS2", ln: 2, t: "while x ≠ NIL and x.key ≠ k" },
+  { n: "LS3", ln: 3, t: "  x = x.next" },
+  { n: "LS4", ln: 4, t: "return x" },
   { hdr: true, t: "LIST-DELETE(L, x)" },
   { n: "LD1", ln: 1, t: "if x.prev ≠ NIL" },
   { n: "LD2", ln: 2, t: "  x.prev.next = x.next" },
@@ -361,16 +371,17 @@ export const LI_CODE_V = [
   { n: "LD4", ln: 4, t: "if x.next ≠ NIL" },
   { n: "LD5", ln: 5, t: "  x.next.prev = x.prev" }
 ];
-const LF = { LX: 66, PX: 64, RY0: 30, RH: 96, RL: 5, W: 330 };
+export const LI_CODE_V = LI_SD_CODE_V;
+const LF = { LX: 66, PX: 64, RY0: 30, RH: 104, W: 330 };
 const lX = k => LF.LX + k * LF.PX;
 
+// Figuren viser alle listene fra start til nå, øverst til nederst. Den aktive raden er den siste.
+// Hode-merket står over noden head peker på. x-merket står over x. Når x ikke er i listen ennå, står den til høyre.
 function ListFig({ st }) {
-  const H = LF.RY0 + LF.RL * LF.RH;
   return (
     <>
-      {Array.from({ length: LF.RL }, (_, r) => {
+      {st.rows.map((keys, r) => {
         if (r > st.row) return null;
-        const keys = st.rows[r];
         const on = r === st.row;
         const top = LF.RY0 + r * LF.RH;
         const by = top + 36; // y for boksens øverste kant
@@ -384,53 +395,110 @@ function ListFig({ st }) {
           if (b.dir === "up") items.push({ d: `M ${x1} ${by - 4} Q ${(x1 + x2) / 2} ${by - 44} ${x2} ${by - 4}` });
           else items.push({ d: `M ${x1} ${by + 44} Q ${(x1 + x2) / 2} ${by + 84} ${x2} ${by + 44}` });
         });
+        const hasX = on && st.xIdx >= 0 && st.xIdx < keys.length;
+        const extraX = on && st.extra !== undefined ? keys.length : -1;
         return (
-          <React.Fragment key={r}>
+          <div key={r} style={{ position: "absolute", left: 0, top: 0, opacity: on ? 1 : 0.42 }}>
             {keys.map((v, k) => {
               const kind = on && st.kinds[k] ? st.kinds[k] : "plain";
               return <Box key={k} x={lX(k)} y={by} v={v} kind={kind} />;
             })}
+            {extraX >= 0 && <Box x={lX(extraX)} y={by} v={st.extra} kind="key" />}
+            {extraX >= 0 && <Tag x={lX(extraX) + 4} y={by + 46} color={C.key}>x</Tag>}
             {on && st.out !== undefined && <Box x={lX(keys.length)} y={by} v={st.out} kind="out" />}
-            {on && st.xIdx >= 0 && st.xIdx < keys.length && <Frame x={lX(st.xIdx)} y={by} color={C.key} />}
-            {on && st.xIdx >= 0 && st.xIdx < keys.length && <Tag x={lX(st.xIdx) + 14} y={by - 22} color={C.key}>x</Tag>}
+            {hasX && <Frame x={lX(st.xIdx)} y={by} color={C.key} />}
+            {hasX && <Tag x={lX(st.xIdx) + 4} y={by + 46} color={C.key}>x</Tag>}
+            {on && st.yIdx >= 0 && st.yIdx < keys.length && <Frame x={lX(st.yIdx)} y={by} color={C.ptr} />}
+            {on && st.yIdx >= 0 && st.yIdx < keys.length && <Tag x={lX(st.yIdx) + 4} y={by + 46} color={C.ptr}>y</Tag>}
             {on && keys.length === 0 && <Tag x={lX(0) + 6} y={by + 12} color="var(--muted)">NIL</Tag>}
-            {on && st.head >= 0 && keys.length > 0 && <Tag x={0} y={by + 12} color={C.ptr}>head</Tag>}
-            <Arrows w={LF.W} h={H} id={"li-arr-" + r} items={items} />
-          </React.Fragment>
+            {on && st.head >= 0 && st.head < keys.length && <Tag x={lX(st.head)} y={by - 22} color={C.ptr}>head</Tag>}
+            <Arrows w={LF.W} h={LF.RY0 + 6 * LF.RH} id={"li-arr-" + r} items={items} />
+          </div>
         );
       })}
     </>
   );
 }
 
-function listRun() {
+// Innsetting: L får 7, 4 og 9 først. Så settes 16 inn etter 4 med LIST-INSERT.
+function listInsRun() {
   const out = [];
   let cur = [];
-  let cmp = 0;
   const rows = [[]];
   const snap = o => {
-    const s = { rows: rows.map(r => r.slice()), row: rows.length - 1, kinds: {}, xIdx: -1, head: cur.length ? 0 : -1, prevSkip: false, bridges: [], out: undefined, xv: null, kv: null, line: null, eq: "", txt: "", cond: null, nxt: null, ...o };
+    const s = {
+      rows: rows.map(r => r.slice()), row: rows.length - 1, kinds: {}, xIdx: -1, yIdx: -1, head: cur.length ? 0 : -1,
+      prevSkip: false, bridges: [], out: undefined, extra: undefined, xv: null, line: null, eq: "", txt: "", cond: null, nxt: null, ...o
+    };
+    const actRow = s.rows[s.row];
+    const headKey = s.head >= 0 && s.head < actRow.length ? actRow[s.head] : "NIL";
+    const xKey = s.xv !== null ? s.xv : (s.xIdx >= 0 && s.xIdx < actRow.length ? actRow[s.xIdx] : null);
+    s.vars = [["L.head", headKey, C.ptr], ["x", xKey, C.key], ["y", s.yv === undefined ? null : s.yv, C.ptr]];
+    s.counters = [["Noder", cur.length + (s.extra !== undefined ? 1 : 0)], ["Pekere endret", s.ptrs || 0]];
+    out.push(s);
+  };
+  const prepend = x => {
+    const old = cur.slice();
+    cur = [x, ...old];
+    rows.push(cur.slice());
+    snap({ line: "LP1", kinds: { 0: "key" }, head: old.length ? 1 : -1, prevSkip: true, xv: x, eq: "x.next = L.head",
+      txt: old.length ? `[[vkey:x]] = ${x} peker på den gamle første noden, ${old[0]}.` : `[[vkey:x]] = ${x}. Listen er tom, så x.next er NIL.` });
+    snap({ line: "LP2", kinds: { 0: "key" }, head: old.length ? 1 : -1, prevSkip: true, xv: x, eq: "x.prev = NIL", txt: `${x} er første node, så den har ingen forgjenger.` });
+    snap({ line: "LP3", kinds: { 0: "key" }, head: old.length ? 1 : -1, prevSkip: true, xv: x, eq: "if L.head ≠ NIL", cond: old.length ? "Ja" : "Nei",
+      nxt: old.length ? [{ n: "LP4", c: "ja", tag: "sant → oppdater gammel første" }] : [{ n: "LP5", c: "nei", tag: "usant → L.head = x" }],
+      txt: old.length ? `Listen har en gammel første node, ${old[0]}.` : "Det finnes ingen gammel første node å oppdatere." });
+    if (old.length) snap({ line: "LP4", kinds: { 0: "key" }, head: 1, prevSkip: false, xv: x, eq: "L.head.prev = x", txt: `Den gamle første noden, ${old[0]}, får ${x} som forgjenger.` });
+    snap({ line: "LP5", kinds: { 0: "key" }, head: 0, prevSkip: false, xv: x, eq: "L.head = x", txt: `L.head peker nå på ${x}, som er den nye første noden.` });
+  };
+  // x er ikke i listen ennå. Den står til høyre, og pilene viser pekerne som settes.
+  const insertAfter = (y, x) => {
+    const p = cur.indexOf(y);
+    const n = cur.length;
+    const nextKey = p + 1 < n ? cur[p + 1] : null;
+    const base = { head: 0, xIdx: -1, yIdx: p, extra: x, xv: x, yv: y, kinds: {} };
+    snap({ ...base, line: "LI1", bridges: nextKey !== null ? [{ from: n, to: p + 1, dir: "down" }] : [],
+      eq: "x.next = y.next", txt: nextKey !== null ? `${x}.next får ${nextKey}, som var etter ${y}. Pekeren er ny, og ${y} endres ikke ennå.` : `${x}.next får NIL, fordi ${y} er siste node.` });
+    snap({ ...base, line: "LI2", bridges: [{ from: n, to: p, dir: "up" }], ptrs: 1,
+      eq: "x.prev = y", txt: `${x} peker bakover på ${y}.` });
+    snap({ ...base, line: "LI3", cond: nextKey !== null ? "Ja" : "Nei", ptrs: 2,
+      nxt: nextKey !== null ? [{ n: "LI4", c: "ja", tag: "sant → oppdater etterfølger" }] : [{ n: "LI5", c: "nei", tag: "usant → y.next = x" }],
+      eq: "if y.next ≠ NIL", txt: nextKey !== null ? `${y} har en etterfølger, ${nextKey}.` : `${y} er siste node. Det finnes ingen etterfølger å oppdatere.` });
+    if (nextKey !== null) snap({ ...base, line: "LI4", bridges: [{ from: p + 1, to: n, dir: "up" }], ptrs: 3,
+      eq: "y.next.prev = x", txt: `${nextKey} får ${x} som forgjenger.` });
+    cur = [...cur.slice(0, p + 1), x, ...cur.slice(p + 1)];
+    rows.push(cur.slice());
+    snap({ line: "LI5", head: 0, kinds: { [p + 1]: "key" }, yIdx: p, yv: `${y}`, xIdx: p + 1, xv: x, ptrs: 4,
+      eq: `${y}.next = ${x}`, txt: `${y} peker nå på ${x}, og ${x} er mellom ${y} og ${nextKey !== null ? nextKey : "NIL"}. Fire pekere er endret.` });
+  };
+  snap({ line: null, head: -1, eq: "L.head = NIL", txt: "Listen er tom. NIL betyr at det ikke finnes noen node." });
+  prepend(7); prepend(4); prepend(9);
+  insertAfter(4, 16);
+  return out;
+}
+export const LI_INS_STEPS_V = listInsRun();
+export function SimListInsV() {
+  const maxRows = Math.max(...LI_INS_STEPS_V.map(s => s.rows.length));
+  return <DsPlayer uid="liste-ins" title="Dobbeltlenket liste: LIST-PREPEND og LIST-INSERT" steps={LI_INS_STEPS_V} code={LI_INS_CODE_V} figW={LF.W} figH={LF.RY0 + maxRows * LF.RH + 10} minExpl={110}
+    figure={st => <ListFig st={st} />} />;
+}
+
+// Søk og sletting: start med listen fra innsettingen. Vi søker etter 16, og sletter noden vi fant.
+function listSdRun() {
+  const out = [];
+  let cur = [9, 4, 16, 7];
+  let cmp = 0;
+  const rows = [cur.slice()];
+  const snap = o => {
+    const s = {
+      rows: rows.map(r => r.slice()), row: rows.length - 1, kinds: {}, xIdx: -1, yIdx: -1, head: cur.length ? 0 : -1,
+      prevSkip: false, bridges: [], out: undefined, extra: undefined, xv: null, kv: null, line: null, eq: "", txt: "", cond: null, nxt: null, ...o
+    };
     const actRow = s.rows[s.row];
     const xKey = s.xv !== null ? s.xv : (s.xIdx >= 0 && s.xIdx < actRow.length ? actRow[s.xIdx] : null);
     const headKey = s.head >= 0 && s.head < actRow.length ? actRow[s.head] : "NIL";
     s.vars = [["L.head", headKey, C.ptr], ["x", xKey, C.key], ["k", s.kv, C.k]];
     s.counters = [["Noder", actRow.length], ["Sammenligninger", cmp]];
     out.push(s);
-  };
-  const prepend = x => {
-    const old = cur.slice();
-    const list = [x, ...old];
-    cur = list;
-    rows.push(list.slice());
-    const hd = old.length ? 1 : -1;
-    snap({ line: "LP1", kinds: { 0: "key" }, head: hd, prevSkip: true, xv: x, eq: "x.next = L.head",
-      txt: old.length ? `[[vkey:x]] = ${x} peker på den gamle første noden, ${old[0]}.` : `[[vkey:x]] = ${x}. Listen er tom, så x.next er NIL.` });
-    snap({ line: "LP2", kinds: { 0: "key" }, head: hd, prevSkip: true, xv: x, eq: "x.prev = NIL", txt: `${x} er første node, så den har ingen forgjenger.` });
-    snap({ line: "LP3", kinds: { 0: "key" }, head: hd, prevSkip: true, xv: x, eq: "if L.head ≠ NIL", cond: old.length ? "Ja" : "Nei",
-      nxt: old.length ? [{ n: "LP4", c: "ja", tag: "sant → oppdater gammel første" }] : [{ n: "LP5", c: "nei", tag: "usant → L.head = x" }],
-      txt: old.length ? `Listen har en gammel første node, ${old[0]}.` : "Det finnes ingen gammel første node å oppdatere." });
-    if (old.length) snap({ line: "LP4", kinds: { 0: "key" }, head: 1, prevSkip: false, xv: x, eq: "L.head.prev = x", txt: `Den gamle første noden, ${old[0]}, får ${x} som forgjenger.` });
-    snap({ line: "LP5", kinds: { 0: "key" }, head: 0, prevSkip: false, xv: x, eq: "L.head = x", txt: `L.head peker nå på ${x}, som er den nye første noden.` });
   };
   const search = k => {
     snap({ line: "LS1", kv: k, head: 0, xIdx: 0, eq: "x = L.head", txt: `Vi leter etter ${k}. Vi starter på den første noden, ${cur[0]}.` });
@@ -442,46 +510,46 @@ function listRun() {
         nxt: cont ? [{ n: "LS3", c: "ja", tag: "sant → gå til neste" }] : [{ n: "LS4", c: "nei", tag: "usant → return x" }],
         eq: "while x ≠ NIL and x.key ≠ k", txt: cont ? `${key} er ikke ${k}. Vi går videre til neste node.` : `${key} er ${k}. Vi har funnet nøkkelen.` });
       if (!cont) {
-        snap({ line: "LS4", kv: k, head: 0, xIdx: p, kinds: { [p]: "key" }, eq: "return x", txt: `Vi returnerer noden ${key}. Det tok ${p + 1} sammenligninger.` });
-        return;
+        snap({ line: "LS4", kv: k, head: 0, xIdx: p, kinds: { [p]: "key" }, eq: "return x", txt: `Vi returnerer noden ${key}. Det tok ${p + 1} sammenligninger. Nå har vi en peker til x.` });
+        return p;
       }
       snap({ line: "LS3", kv: k, head: 0, xIdx: p + 1 < cur.length ? p + 1 : -1, eq: "x = x.next", txt: "Pekeren følger neste-pekeren til neste node." });
     }
-    snap({ line: "LS2", kv: k, head: 0, xIdx: -1, cond: "Nei", nxt: [{ n: "LS4", c: "nei", tag: "usant → return x" }], eq: "x ≠ NIL?", txt: "Vi er forbi slutten av listen, og fant ikke nøkkelen." });
-    snap({ line: "LS4", kv: k, head: 0, xIdx: -1, eq: "return NIL", txt: "Søket gir NIL." });
+    snap({ line: "LS4", kv: k, head: 0, xIdx: -1, eq: "return NIL", txt: "Vi er forbi slutten av listen, og fant ikke nøkkelen." });
+    return -1;
   };
-  const del = k => {
-    const p = cur.indexOf(k);
+  const del = p => {
+    const x = cur[p];
     const prev = p > 0 ? cur[p - 1] : null;
     const next = p < cur.length - 1 ? cur[p + 1] : null;
-    snap({ line: "LD1", kv: k, head: 0, xIdx: p, kinds: { [p]: "out" }, cond: prev !== null ? "Ja" : "Nei",
+    snap({ line: "LD1", kv: x, head: 0, xIdx: p, kinds: { [p]: "out" }, cond: prev !== null ? "Ja" : "Nei",
       nxt: prev !== null ? [{ n: "LD2", c: "ja", tag: "sant → forbi x" }] : [{ n: "LD3", c: "nei", tag: "usant → head forbi x" }],
-      eq: "if x.prev ≠ NIL", txt: prev !== null ? `${k} har en forgjenger, ${prev}.` : `${k} er først i listen.` });
+      eq: "if x.prev ≠ NIL", txt: prev !== null ? `Vi har x, og ${x} har en forgjenger, ${prev}. Vi trenger ingen søk for å finne den.` : `${x} er først i listen.` });
     if (prev !== null) {
-      snap({ line: "LD2", kv: k, head: 0, xIdx: p, kinds: { [p]: "out" }, bridges: next !== null ? [{ from: p - 1, to: p + 1, dir: "up" }] : [],
-        eq: "x.prev.next = x.next", txt: next !== null ? `${prev} peker forbi ${k}, direkte til ${next}.` : `${prev} peker ikke lenger på ${k}.` });
+      snap({ line: "LD2", kv: x, head: 0, xIdx: p, kinds: { [p]: "out" }, bridges: next !== null ? [{ from: p - 1, to: p + 1, dir: "up" }] : [],
+        eq: "x.prev.next = x.next", txt: next !== null ? `${prev} peker forbi ${x}, direkte til ${next}.` : `${prev} peker ikke lenger på ${x}.` });
     } else {
-      snap({ line: "LD3", kv: k, head: 0, xIdx: p, kinds: { [p]: "out" }, eq: "L.head = x.next", txt: `Head flyttes forbi ${k}, til ${next !== null ? next : "NIL"}.` });
+      snap({ line: "LD3", kv: x, head: 0, xIdx: p, kinds: { [p]: "out" }, eq: "L.head = x.next", txt: `Head flyttes forbi ${x}, til ${next !== null ? next : "NIL"}.` });
     }
-    snap({ line: "LD4", kv: k, head: 0, xIdx: p, kinds: { [p]: "out" }, bridges: prev !== null && next !== null ? [{ from: p - 1, to: p + 1, dir: "up" }] : [], cond: next !== null ? "Ja" : "Nei",
-      nxt: next !== null ? [{ n: "LD5", c: "ja", tag: "sant → tilbake til forgjenger" }] : [], eq: "if x.next ≠ NIL", txt: next !== null ? `${k} har en etterfølger, ${next}.` : `${k} er siste node, så det finnes ingen etterfølger.` });
+    snap({ line: "LD4", kv: x, head: 0, xIdx: p, kinds: { [p]: "out" }, bridges: prev !== null && next !== null ? [{ from: p - 1, to: p + 1, dir: "up" }] : [], cond: next !== null ? "Ja" : "Nei",
+      nxt: next !== null ? [{ n: "LD5", c: "ja", tag: "sant → tilbake til forgjenger" }] : [], eq: "if x.next ≠ NIL", txt: next !== null ? `${x} har en etterfølger, ${next}.` : `${x} er siste node, så det finnes ingen etterfølger.` });
     if (next !== null) {
-      snap({ line: "LD5", kv: k, head: 0, xIdx: p, kinds: { [p]: "out" }, bridges: [...(prev !== null ? [{ from: p - 1, to: p + 1, dir: "up" }] : []), { from: p + 1, to: p - 1, dir: "down" }],
-        eq: "x.next.prev = x.prev", txt: `${next} peker tilbake på ${prev !== null ? prev : "NIL"}. ${k} er ute av listen.` });
+      snap({ line: "LD5", kv: x, head: 0, xIdx: p, kinds: { [p]: "out" }, bridges: [...(prev !== null ? [{ from: p - 1, to: p + 1, dir: "up" }] : []), { from: p + 1, to: p - 1, dir: "down" }],
+        eq: "x.next.prev = x.prev", txt: `${next} peker tilbake på ${prev !== null ? prev : "NIL"}. ${x} er ute av listen.` });
     }
-    cur = cur.filter(v => v !== k);
+    cur = cur.filter((_, i) => i !== p);
     rows.push(cur.slice());
-    snap({ line: "LD5", kv: k, head: cur.length ? 0 : -1, out: k, eq: `${k} er fjernet`, txt: `Ingen noder peker på ${k} lenger. Det er bare pekerne som er endret.` });
+    snap({ line: "LD5", kv: x, head: cur.length ? 0 : -1, out: x, eq: `${x} er fjernet`, txt: `Ingen noder peker på ${x} lenger. Det er bare pekerne som er endret.` });
   };
-  snap({ line: null, head: -1, eq: "L.head = NIL", txt: "Listen er tom. NIL betyr at det ikke finnes noen node." });
-  prepend(7); prepend(4); prepend(9);
-  search(4);
-  del(4);
+  snap({ line: null, head: 0, eq: "L = ⟨9, 4, 16, 7⟩", txt: "Listen fra forrige simulering. Vi søker etter 16 og sletter noden vi fant." });
+  const p = search(16);
+  if (p >= 0) del(p);
   return out;
 }
-export const LI_STEPS_V = listRun();
+export const LI_SD_STEPS_V = listSdRun();
 export function SimListV() {
-  return <DsPlayer uid="liste" title="Dobbeltlenket liste: LIST-PREPEND, LIST-SEARCH og LIST-DELETE" steps={LI_STEPS_V} code={LI_CODE_V} figW={LF.W} figH={LF.RY0 + LF.RL * LF.RH + 10} minExpl={110}
+  const maxRows = Math.max(...LI_SD_STEPS_V.map(s => s.rows.length));
+  return <DsPlayer uid="liste" title="Dobbeltlenket liste: LIST-SEARCH og LIST-DELETE" steps={LI_SD_STEPS_V} code={LI_SD_CODE_V} figW={LF.W} figH={LF.RY0 + maxRows * LF.RH + 10} minExpl={110}
     figure={st => <ListFig st={st} />} />;
 }
 
@@ -635,15 +703,16 @@ function DynFig({ st }) {
 
 function dynRun() {
   const out = [];
-  let size = 0, num = 0, copies = 0, A = null, B = null, ops = 0;
+  let size = 0, num = 0, copies = 0, A = null, B = null, ops = 0, curCost = 0;
   const snap = o => {
     const s = { A: A ? A.slice() : null, B: B ? B.slice() : null, Akind: {}, Bkind: {}, copyArrows: false, xv: null, line: null, eq: "", txt: "", cond: null, nxt: null, ...o };
     s.vars = [["T.size", size, C.m], ["T.num", num, C.m], ["x", s.xv, C.key]];
-    s.counters = [["Kopieringer totalt", copies]];
+    s.counters = [["Kostnad denne innsettingen", curCost], ["Kopieringer totalt", copies]];
     out.push(s);
   };
   const insert = x => {
     ops++;
+    curCost = 1;
     snap({ line: "TI1", xv: x, cond: size === 0 ? "Ja" : "Nei",
       nxt: size === 0 ? [{ n: "TI2", c: "ja", tag: "sant → lag tabell med 1 plass" }] : [{ n: "TI4", c: "nei", tag: "usant → sjekk om full" }],
       eq: "if T.size == 0", txt: size === 0 ? "Tabellen har ingen plass ennå." : "Tabellen har allerede plass." });
@@ -664,6 +733,7 @@ function dynRun() {
       const bk = {};
       for (let i = 0; i < num; i++) { B[i] = A[i]; bk[i] = "out"; }
       copies += num;
+      curCost += num;
       snap({ line: "TI6", xv: x, eq: "copy T.table into A", txt: `${num} ${num === 1 ? "element kopieres" : "elementer kopieres"}. Dette er den dyre delen.`, Bkind: bk, copyArrows: true });
       A = null;
       snap({ line: "TI7", xv: x, eq: "free T.table", txt: "Den gamle tabellen er ikke i bruk lenger.", Bkind: bk });

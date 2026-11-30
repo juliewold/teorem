@@ -4,7 +4,7 @@ import { LVL } from "./levels";
 import * as React from "react";
 import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE, SimBare } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "../forelesning-03/lec3-sim";
-import { DY_CODE_V, HA_CODE_V, LI_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
+import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
 import { IN_CODE, SimInsertion } from "../forelesning-01/lec1-insertion-sim";
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
@@ -290,7 +290,9 @@ export const ALG_BANK = [
       runtime: "ENQUEUE og DEQUEUE tar O(1).",
       correctness: "Head peker alltid på det eldste elementet og tail på neste ledige plass. Når de når slutten, hopper de til plass 1, så ingen plass blir brukt to ganger.",
       props: ["FIFO: først inn, først ut", "Sirkulær tabell med head og tail"] },
-    { n: "Lenket liste: LIST-PREPEND, LIST-SEARCH og LIST-DELETE", l: "2a", d: "Lenket liste der hver node har en nøkkel og peker til neste.", sim: SimListV, pseudo: LI_CODE_V,
+    { n: "Lenket liste: LIST-PREPEND og LIST-INSERT", l: "2a", d: "Innsetting først, eller etter en node vi allerede har en peker til. Pekerne endres i en bestemt rekkefølge.", sim: SimListInsV, pseudo: LI_INS_CODE_V,
+      runtime: "LIST-PREPEND O(1). LIST-INSERT O(1) når vi har y." },
+    { n: "Lenket liste: LIST-SEARCH og LIST-DELETE", l: "2a", d: "Søk etter nøkkelen, og sletting av noden vi har en peker til.", sim: SimListV, pseudo: LI_CODE_V,
       runtime: "LIST-PREPEND O(1). LIST-SEARCH O(n). LIST-DELETE O(1) i dobbel-lenket liste, O(n) i enkel-lenket liste.",
       correctness: "LIST-PREPEND setter x først og peker på gammel head. LIST-SEARCH følger pekerne til nøkkelen finnes eller listen er slutt. LIST-DELETE oppdaterer pekerne rundt x.",
       props: ["Innsetting først og sletting med peker er raskt", "Søk må gå gjennom listen"] },
