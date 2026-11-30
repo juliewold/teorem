@@ -577,3 +577,15 @@
 /* Forelesning 11: tabeller bryter lange celler over linjer, i stedet for å gå utenfor tabellen. */
 table.c11-tab { width: 100%; }
 .fl-root table.tab.c11-tab td, .fl-root table.tab.c11-tab th { white-space: normal; vertical-align: top; }
+
+/* Forelesning 12 (maksimal flyt): variabelfarger i fagtekst, fra forelesning-12/lec12-farger.tsx (--c12-*). */
+.c-s12 { color: var(--c12-s) !important; font-weight: 800; }
+.c-t12 { color: var(--c12-t) !important; font-weight: 800; }
+.c-c12 { color: var(--c12-c) !important; font-weight: 800; }
+.c-f12 { color: var(--c12-f) !important; font-weight: 800; }
+.c-cf12 { color: var(--c12-cf) !important; font-weight: 800; }
+.c-D12 { color: var(--c12-D) !important; font-weight: 800; }
+.c-d12 { color: var(--c12-d) !important; font-weight: 800; }
+.c-Q12 { color: var(--c12-Q) !important; font-weight: 800; }
+.c-back12 { color: var(--c12-back) !important; font-weight: 800; }
+.c12-math .katex { background: none; }
