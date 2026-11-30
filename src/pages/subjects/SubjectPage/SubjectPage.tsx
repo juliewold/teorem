@@ -11,6 +11,9 @@ import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { generateTopicsForSubject } from "../../../services/concepts/knowledgeBaseService";
 import { RatingStars } from "../../../components/common/RatingStars/RatingStars";
+import { useSubjectContentCounts } from "../../../hooks/useSubjectContentCounts";
+import { getCurriculumConfig } from "../../../data/curriculum";
+import { practiceQuestions } from "../../../data/practiceQuestions";
 
 const INITIAL_VISIBLE_TOPICS = 4;
 
@@ -38,6 +41,30 @@ export const SubjectPage = () => {
 
   const { subjectProgress, isLoading, errorMessage } =
     useSubjectProgress(subjectId, structureRevision);
+
+  const contentCounts = useSubjectContentCounts(subjectId, structureRevision);
+
+  // A card is only marked empty when its check has finished. Unknown counts keep the card active.
+  const isResourceCountKnown = !isLoading && !errorMessage;
+
+  const isEmptyCard = {
+    topics:
+      contentCounts !== null &&
+      contentCounts.topics === 0 &&
+      !getCurriculumConfig(subjectId ?? ""),
+    notes: isResourceCountKnown && subjectProgress.noteTotal === 0,
+    pdfs: isResourceCountKnown && subjectProgress.pdfTotal === 0,
+    videos: isResourceCountKnown && subjectProgress.videoTotal === 0,
+    flashcards: contentCounts !== null && contentCounts.flashcards === 0,
+    exams: contentCounts !== null && contentCounts.exams === 0,
+    practice: !practiceQuestions.some(
+      (question) => question.subjectId === subjectId,
+    ),
+    studyPlan:
+      contentCounts !== null &&
+      contentCounts.studyTopics === 0 &&
+      contentCounts.books === 0,
+  };
 
   const visibleTopics = subjectProgress.topicProgress.slice(
     0,
@@ -220,7 +247,13 @@ export const SubjectPage = () => {
       </section>
 
       <div className="subject-features-grid">
-        <SubjectFeatureCard title="Temaer" description="Utforsk temaer, undertemaer og begreper" link={`/fag/${subject.id}/tema`} />
+        <SubjectFeatureCard
+          title="Temaer"
+          description="Utforsk temaer, undertemaer og begreper"
+          link={`/fag/${subject.id}/tema`}
+          isEmpty={isEmptyCard.topics}
+          emptyText="Ingen temaer ennå"
+        />
         {subject.id === "tdt4120" && (
           <SubjectFeatureCard
             title="Forelesninger"
@@ -232,42 +265,56 @@ export const SubjectPage = () => {
           title="Notater"
           description="Les fagnotater og sammendrag"
           link={`/fag/${subject.id}/notater`}
+          isEmpty={isEmptyCard.notes}
+          emptyText="Ingen notater ennå"
         />
 
         <SubjectFeatureCard
           title="Forelesningsnotater"
           description="Forelesninger, presentasjoner og pensum"
           link={`/fag/${subject.id}/pdfs`}
+          isEmpty={isEmptyCard.pdfs}
+          emptyText="Ingen forelesningsnotater ennå"
         />
 
         <SubjectFeatureCard
           title="Flashcards"
           description="Repeter med flashcards"
           link={`/fag/${subject.id}/flashcards`}
+          isEmpty={isEmptyCard.flashcards}
+          emptyText="Ingen flashcards ennå"
         />
 
         <SubjectFeatureCard
           title="Videoer"
           description="Se forelesninger og videoer"
           link={`/fag/${subject.id}/videoer`}
+          isEmpty={isEmptyCard.videos}
+          emptyText="Ingen videoer ennå"
         />
 
         <SubjectFeatureCard
           title="Tidligere eksamener"
           description="Øv med tidligere eksamener"
           link={`/fag/${subject.id}/eksamen`}
+          isEmpty={isEmptyCard.exams}
+          emptyText="Ingen eksamener ennå"
         />
 
         <SubjectFeatureCard
           title="Oppgaver"
           description="Øv med flervalg og tallsvar"
           link={`/fag/${subject.id}/oppgaver`}
+          isEmpty={isEmptyCard.practice}
+          emptyText="Ingen oppgaver ennå"
         />
 
         <SubjectFeatureCard
           title="Pensum"
           description="Følg pensum og fremdrift"
           link={`/fag/${subject.id}/studieplan`}
+          isEmpty={isEmptyCard.studyPlan}
+          emptyText="Ingen pensum ennå"
         />
       </div>
 
