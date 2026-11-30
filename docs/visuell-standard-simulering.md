@@ -259,3 +259,65 @@ Disse er ikke rettet, fordi de krever et valg fra Julie eller en endring i godkj
 - **Aktiv kant** (`cur`) skal vises i grafen i samme steg som teksten sier «gul kant». Det var en feil i Prim før sluttkontrollen.
 - **Bannere** skal ikke bruke et nodenavn som mengdenavn (se pedagogisk standard, forelesning 9).
 
+## 15. Erfaringer fra forelesning 10 (2026-11-29): etiketter og kontroll
+
+- **Etiketter plasseres etter poeng, ikke fast.** `G10` i `forelesning-10/lec10-graf.tsx` prøver flere posisjoner for hver vektetikett (langs kanten, på begge sider, to avstander) og for d- og π-etiketter (over, høyre, venstre, under, og fire diagonaler). Den beste er den med størst avstand til kanter, noder, ringer og andre etiketter. Fast forskyvning ga etiketter oppå piler.
+- **Antiparallelle kanter forskyves likt.** To kanter u → v og v → u forskyves med samme avstand (8 px) i sin egen normal. Forskyvning med ulikt fortegn ga to linjer oppå hverandre.
+- **Ringer er reservert plass.** Ringen rundt u og v er større enn noden (r + 7 og r + 12). Etiketter holdes utenfor den største ringen, ellers dekkes d og π av markørene.
+- **Kjør overlappkontrollen per steg.** Et skript i nettleseren går gjennom alle steg. Det måler tekst mot tekst (bounding box), tekst mot kant (sampling av linjen i 19 punkter), og tekst mot node (rektangel mot sirkel). Kontrollen fant flere feil som ikke var synlige i stikkprøver: d-etiketter oppå piler, vektetikett 2 inntil node y, og to antiparallelle linjer oppå hverandre. Skriptet ligger ikke i repoet. Mønsteret er beskrevet her, så det kan gjenskapes.
+- **Figurer med ulik størrelse.** Grafer som er bredere enn 340 px, sendes med sin egen `W` og `H` (graf A og C: 370 × 290). `Sim10` har figurhøyde 310 px, slik at bunnetiketter ikke kuttes.
+
+
+## 16. Visuell kvalitetssikring etter forelesning 10 (2026-11-30)
+
+Dette skulle vært oppdaget ved visuell kontroll, ikke av Julie. Overlappkontrollen er et supplement. Den finner ikke kontrastfeil, tekst som går utenfor bokser, eller uklare farger.
+
+- **Statiske figurer kontrolleres også** for kontrast, tekst utenfor bokser og lesbarhet, i både lys og mørk modus. Bokser og tekst skal bruke `var(--surface)`, `var(--fg)` og `var(--muted)`. Pastellfarger som bakgrunn gir usynlig tekst i mørk modus.
+- **Figurer skal bruke bredden.** Statiske figurer fyller opptil 600 px, og grafer skal ikke være mindre enn tekstene i dem. Brukes `maxWidth` på grafen, blir den for liten.
+- **Variabelfarger følger variabelen, ikke nodenavnet.** `u.d` og `v.d` er d (oransje), `v.π` er π (gull), og `w(u,v)` er w (grønn). Samme regel gjelder i pseudokode, variabelpanel, sammenligningsbokser, gul boks og KaTeX-tekst (`colourMath` i `lec10-farger.tsx`).
+- **Gul boks har egne mørke varianter.** Tokenene er lyse i mørk modus og gir svak kontrast på gul bakgrunn. Den gule boksen bruker derfor `YBOX10` med mørkere verdier.
+- **Gammel og ny verdi vises med pil.** Når en kant gir en forbedring, viser variabelpanelet `7 → 6`, grafen viser ny verdi, og den gule boksen forklarer det. Ingen av dem skal vise en annen verdi uten forklaring.
+- **Prioritetskø er sortert etter d, minst først.** Øverste element er markert, og det er tydelig at det ikke er en FIFO-kø.
+- **Rå LaTeX er ikke tillatt i fagtekst.** Tekst i tabeller og lister skal gå gjennom `rt`/`rtc`. Lange celler skal kunne brytes over linjer.
+- **Forklaringer er korte.** Figurtekst, forklaringsboks og huskeregel skal ikke gjenta hverandre.
+- **Kontroll i nettleseren** gjøres i lys og mørk modus, på Mac-bredde (1440 × 900) og liggende iPad (1180 × 820), side for side, med konsollen ren etter omstart.
+
+## 17. Variabelfarger skal være visuelt forskjellige (gjelder alle forelesninger, fra forelesning 10)
+
+Det er ikke nok at variablene har forskjellige tokens. Man skal kunne skille dem visuelt uten å lese navnet. Hver variabel har sin egen tonefamilie, og ingen to variabler i samme simulering ligner på hverandre.
+
+**Regler**
+- **Blå og turkis brukes ikke samtidig** som variabelfarger. De er for like.
+- **Hver variabel får en egen tonefamilie** (se tabellen under). En ny variabel får en familie som ikke er i bruk.
+- **Oransje og brun ligner på hverandre.** Brun brukes bare for en variabel som ikke er i samme simulering som oransje, eller for en variabel som er mørkere enn den oransje.
+- **Gull og gul ligner på hverandre.** Gul brukes som aktiv kodelinje og aktiv node. Aktiv kant er tekstfarge og tykk strek, ikke gul, slik at den ikke forveksles med π-kanter (gull).
+- **Kontrast mot bakgrunnen** skal være minst 4,5:1 for tekst, både i lys modus (hvit bakgrunn), mørk modus og i det mørke Mac-kodevinduet. Fargene i tabellen under er målt mot hvit og mørk bakgrunn.
+- **Matematikk (KaTeX) kan ikke bruke CSS-variabler**, og mellomtonene der har lav kontrast mot hvit (d 2,8:1, w 2,3:1, u 3,7:1). Det er et kjent avvik i forelesning 10. Fra forelesning 11 skal KaTeX-farger vurderes mot kontrastkravet før bruk.
+- **Fra forelesning 11** brukes tydelig forskjellige variabelfarger fra starten av. Blå og turkis brukes ikke samtidig i samme simulering.
+- **Den gule forklaringsboksen** har lys bakgrunn i begge moduser, så fargene der er mørke varianter av samme tokens (`YBOX10` i forelesning 10).
+- **Matematikk (KaTeX)** kan ikke bruke CSS-variabler. Der brukes mellomtoner som er lesbare på både lys og mørk bakgrunn.
+- **Farger skal være konsekvente** i graf, pseudokode, variabelpanel, tabeller, datastrukturer, matematikk og forklaringer.
+- **Tilstander i grafen** er ikke variabelfarger. Hvit, grå og svart er nodestatus. Aktiv kant er tekstfarge og tykk strek. Forelderkanter (π) har π-fargen.
+
+**Palett for forelesning 10** (`lec10-farger.tsx`, lys / mørk)
+
+| Variabel | Familie | Lys | Mørk |
+|---|---|---|---|
+| u (noden vi behandler) | blå | #2563eb | #7fb0ff |
+| v (den andre noden) | fiolett | #7c3aed | #c4b5fd |
+| s (startnode) | skifer | #475569 | #cbd5e1 |
+| d (avstandsestimat, også u.d + w) | oransje | #c2410c | #fb923c |
+| w (kantvekt) | grønn | #15803d | #86efac |
+| π (forelder) | gull | #a16207 | #fde68a |
+| Q (prioritetskø) | rosa | #db2777 | #f9a8d4 |
+| S (ferdige noder) | brun | #78350f | #c08457 |
+| key (Prim, bare Prim-figurer) | turkis | #0f766e | #5eead4 |
+
+Negative vekter er røde (#dc2626), og er ikke variabelfarger. Aktiv kant er tekstfarge (`var(--fg)`) og tykk.
+
+Ved lys bakgrunn (den gule boksen) brukes mørke varianter for kontrast, for eksempel oransje `#c2410c` og gull `#854d0e`. Brun er alltid mørkere enn oransje. Gull (π) skal skilles fra gul markering av aktiv linje og aktiv node: sjekk dette i begge moduser. I lys modus er brun S (`#78350f`) og oransje d (`#c2410c`) fortsatt nær hverandre. De skilles av form (brikker mot tall) og merking, og dette er et kjent avvik i forelesning 10.
+
+**Kontroll som skal gjøres i hver forelesning**
+1. Sjekk at ingen to variabler i samme simulering ligger nær hverandre i fargerom (blå/turkis, oransje/brun, gull/gul).
+2. Sjekk kontrast i lys modus, mørk modus, Mac-kodevinduet og den gule boksen.
+3. Sjekk at variabelnavnene i panel, pseudokode, graf og forklaring har samme farge.

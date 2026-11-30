@@ -6,7 +6,7 @@ dokumentene den viser til. Les dem i denne rekkefølgen:
 1. Denne filen: prinsipper, struktur, kilder, rutiner og sjekkliste.
 2. `docs/visuell-standard-simulering.md`: visuelle regler, farger og teknisk kontroll.
 3. `docs/tdt4120-forelesninger.md`: filstruktur og teknisk gjeld.
-4. `docs/tdt4120-pensumkontroll-forelesning-8.md`: nyeste pensumkontroll, med godkjente avvik og eksamenskort som skal flyttes. Eldre: forelesning 1–7.
+4. `docs/tdt4120-pensumkontroll-forelesning-10.md`: nyeste pensumkontroll, med godkjente avvik. Eldre: forelesning 1–9.
 
 Denne standarden gjelder alle forelesninger. Erfaringer fra forelesning 1–6 er samlet her, og merket med forelesningen de
 kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
@@ -24,7 +24,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 7 Grådige algoritmer | Godkjent av Julie 2026-11-29. Lokalt committet i små commits, ikke pushet. Gjenstående avvik og eksamenskort som flyttes: `docs/tdt4120-pensumkontroll-forelesning-7.md`. |
 | 8 Traversering av grafer | Godkjent av Julie 2026-11-29 med dokumenterte gjenstående avvik: `docs/tdt4120-pensumkontroll-forelesning-8.md`. Lokalt committet i små commits, ikke pushet. |
 | 9 Minimale spenntrær | Godkjent av Julie 2026-11-29 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-9.md`. Lokalt committet i små commits, ikke pushet. |
-| 10–14 | Ikke startet. Tas i nye chatter, i rekkefølge 10 … 14, etter standarden under. |
+| 10 Korteste vei fra én til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-10.md`. Lokalt committet i små commits, ikke pushet. |
+| 11–14 | Ikke startet. Tas i nye chatter, i rekkefølge 11 … 14, etter standarden under. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -302,8 +303,8 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 5. **Eksempel.** Det minste eksemplet som viser alt, med ett felles eksempel gjennom forelesningen.
 6. **Pseudokode.** Lysarkets versjon linje for linje. Avvik fra CLRS er merket.
 7. **Statiske begreper** er små figurer, ikke simuleringer.
-8. **Visuelt.** Følger `docs/visuell-standard-simulering.md`: farger, figur, gul boks og layout på Mac og iPad.
-9. **Faglig kontroll per steg.** Pseudokodelinjen, variabelverdiene, figuren og den gule boksen stemmer med hverandre.
+8. **Visuelt.** Følger `docs/visuell-standard-simulering.md`: figur, gul boks og layout på Mac og iPad. Variabelfarger er tydelig forskjellige, uten blå og turkis samtidig, og har kontrast mot hvit og mørk bakgrunn (avsnitt 17).
+9. **Faglig kontroll per steg.** Pseudokodelinjen, variabelverdiene, figuren, køen og den gule boksen viser samme tilstand. Der en verdi endres, vises gammel → ny i panelet.
 10. **Eksamen.** Kortene er løst mot løsningsforslaget. Oppgaver som krever et mønster som ikke er undervist, får en setning med eksempel.
 11. **Nettleser.** Alle steg, lys og mørk modus, Mac og liggende iPad, og ren konsoll.
 12. **Automatiske kontroller** (generator, overlapp, kutting, farger). Supplement, ikke erstatning.
@@ -334,3 +335,19 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Rang er ikke høyde.** Rangen står ved nodene i skogen, og stikomprimering endrer pekerne, ikke rangene.
 - **Kontroll fortløpende.** Forelesning 9 fikk en grundig sluttkontroll, men mange feil lå i steg midt i simuleringen (pekere og
   etiketter). Kontroller derfor hver temaside når den er ferdig, før neste tema.
+
+## Erfaringer fra forelesning 10 (pedagogisk og teknisk)
+
+- **Tidslinjen genereres fra algoritmen.** `lec10-algoritmer.ts` har rene funksjoner for RELAX, Bellman-Ford, DAG-SP og Dijkstra. De er testet i Node mot beregninger for hånd før UI-en ble bygget. Det gjør det lettere å sjekke at pseudokode, d, π og den gule boksen viser samme steg.
+- **Graf A og C.** Graf A og C er identiske med CLRS figur 22.4 og 22.6, og det er verifisert visuelt etter rendring. DAG-SP bruker lysark 170-grafen med seks noder, som er nummerert i topologisk rekkefølge.
+- **Ett eksempel der ingenting endres.** RELAX-simuleringen relakserer samme kant to ganger: første gang oppdateres d, andre gang ikke. Det viser at det å sjekke en kant som ikke hjelper, er trygt.
+- **Negative kanter må synes.** Vekter under null vises i rødt, både i figuren og i teksten. Dijkstra på graf A viser z.d = 2 som feil svar. Den gule boksen forklarer hvorfor.
+- **Etiketter er plassert etter poeng, ikke fast.** Se `docs/visuell-standard-simulering.md`, avsnitt 15.
+- **Eksamenskort som tilhører forelesning 10, flyttes hit.** `e25d-11`, `e22d-10` og `e20a-4` ble flyttet fra andre filer. Det er dokumentert i pensumkontrollen.
+- **Fargematching følger variabelen.** Samme variabel har samme farge i graf, pseudokode, panel, kø, tabeller, KaTeX og den gule boksen. Fargene står i `lec10-farger.tsx`, og regelen er i `docs/visuell-standard-simulering.md`, avsnitt 17.
+- **Variabler som er aktive samtidig skal skilles.** Blå og turkis er for like, og ble byttet ut med blå og fiolett. Oransje og brun, og gull og gul, ligner også. Det er sjekket i lys og mørk modus.
+- **Kontrast er en del av pedagogikken.** En lysere oransje for å skille den fra brun ga 3,6:1 mot hvit, under kravet på 4,5:1, og ble satt tilbake til 5,2:1. Hver farge må måles mot både lys og mørk bakgrunn, og den gule boksen trenger egne mørke varianter.
+- **Synkronisering mellom panel og graf.** Panelet viste ∞ mens grafen viste en verdi, og RELAX-panelet viste 7 mens grafen viste 6. Nå viser panelet gammel → ny verdi, og grafen viser ny verdi.
+- **Kø og neste element må være tydelige.** En kø som ser ut som FIFO, men er sortert etter d, forvirrer. Køen sorteres nå etter d, og neste element markeres.
+- **Visuell kontroll i nettleseren er det som avgjør.** Overlappkontrollen fant bare deler av feilene. Kontrast, tekst utenfor bokser og uklare farger ble funnet ved å se på siden i lys og mørk modus, på Mac og iPad.
+
