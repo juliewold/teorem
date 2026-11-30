@@ -1,0 +1,44 @@
+// @ts-nocheck
+// Felles ramme for simuleringene i forelesning 6, etter forelesning 5 og Insertion-Sort (forelesning 1).
+// Venstre: figuren, skalert så den får plass (ingenting kuttes). Høyre: knapper, Mac-kodevindu med hele pseudokoden
+// uten intern scrolling, variabelpanel med korte forklaringer, og gul forklaringsboks.
+// Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
+import * as React from "react";
+import { Mac5 } from "../forelesning-05/lec5-mac";
+import { useSteps } from "../shared/felles-algoritmefigurer";
+import { FitFig } from "../forelesning-04/lec4-felles";
+import { VarsPanel6, YellowBox6, VCODE6, WIN6 } from "./lec6-farger";
+
+export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420, maxScale = 1.2, minYellow = 96, desc = null, noCode = false, footer = null }) {
+  const S = useSteps(steps.length);
+  const cur = Math.min(S.i, steps.length - 1);
+  const st = steps[cur];
+  const active = Array.isArray(st.line) ? st.line.map(String) : st.line != null && st.line !== "" ? [String(st.line)] : [];
+  const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
+  return (
+    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
+      <style>{`.sim6-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:14px;align-items:start}@media (max-width:820px){.sim6-grid{grid-template-columns:minmax(0,1fr)}}`}</style>
+      <div className="sim6-grid">
+        <div style={{ minWidth: 0 }}>
+          <FitFig w={figW} h={figH} maxScale={maxScale}>{renderFigure(st, cur)}</FitFig>
+        </div>
+        <div style={{ minWidth: 0 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
+            <button onClick={S.reset} style={btn}>⏮ Start</button>
+            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
+            <button onClick={S.end} style={btn}>⏭ Siste</button>
+            <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
+          </div>
+          {!noCode && code && <div style={{ marginTop: 6 }}>
+            <Mac5 lines={code} active={active} next={st.nxt} title={title} varColors={VCODE6} winVars={WIN6} codeFont="clamp(12px, 2.4vw, 15px)" />
+          </div>}
+          <VarsPanel6 vars={st.vars} desc={desc} />
+          <YellowBox6 st={st} minH={minYellow} />
+          {footer}
+        </div>
+      </div>
+    </section>
+  );
+}

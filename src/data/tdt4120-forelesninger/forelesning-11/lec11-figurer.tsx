@@ -1,0 +1,64 @@
+// @ts-nocheck
+// Forelesning 11: statiske figurer. Begreper vises som figurer, ikke som simuleringer (visuell standard, avsnitt 6).
+// Alle grafene bruker samme nodeplassering som simuleringene (FW_LAYOUT), slik at nodene står på samme sted.
+import * as React from "react";
+import { GraphSvg11, MatrixSvg11, FW_LAYOUT, FW_CURVED, FW_LABELS, FW_LABELS_W, scalePos } from "./lec11-felles";
+import { VCOL11, EDGE11 } from "./lec11-farger";
+import { FW_EDGES, weightMatrix } from "./lec11-algoritmer";
+
+// Vektmatrisen W ved siden av grafen. Diagonalen er 0, ∞ er manglende kant, og negative vekter er røde.
+export function GrafMatrisFig() {
+  const W = weightMatrix(5, FW_EDGES);
+  const P = scalePos(FW_LAYOUT, 0.9, -71, -34);
+  return (
+    <svg viewBox="0 0 600 200" width={600} height={200} style={{ maxWidth: "100%", height: "auto", display: "block" }} role="img" aria-label="Graf og vektmatrisen W">
+      <GraphSvg11 id="gm" W={370} H={200} nodes={P} edges={FW_EDGES} roles={{}} curved={{ "4-1": 189 }} labelOpts={FW_LABELS_W} />
+      <MatrixSvg11 M={W} n={5} x0={380} y0={24} title="W" cell={34} />
+    </svg>
+  );
+}
+
+// Den korteste veien fra 1 til 2 går via 5, 4 og 3. Den direkte kanten 1 → 2 er 3, men den korteste avstanden er 1.
+export function StiFig() {
+  const path = [[1, 5], [5, 4], [4, 3], [3, 2]].map(([u, v]) => ({ from: u, to: v, color: VCOL11.d, dash: false, bend: 0, marker: "d", width: 4 }));
+  return (
+    <svg viewBox="0 0 560 270" width={560} height={270} style={{ maxWidth: "100%", height: "auto", display: "block" }} role="img" aria-label="Korteste vei fra 1 til 2 er 1 → 5 → 4 → 3 → 2">
+      <GraphSvg11 id="sti" W={560} H={270} nodes={FW_LAYOUT} edges={FW_EDGES} arcs={path} roles={{}} curved={FW_CURVED} labelOpts={FW_LABELS} />
+    </svg>
+  );
+}
+
+// Negativ sykel: 1 → 2 har vekt 1, og 2 → 1 har vekt −3. Sykelen har vekt −2.
+// Etter første runde (k = 1) er d_22 = min(0, d_21 + d_12) = −2. En negativ verdi på diagonalen viser en negativ sykel.
+export function NegSyklusFig() {
+  const edges = [[1, 2, 1], [2, 1, -3]];
+  const W = weightMatrix(2, edges);
+  // D(1): bare d_22 endres, fordi d_22 = min(d_22, d_21 + d_12) = min(0, −3 + 1) = −2. Resten er som i W.
+  const D1 = [[0, 0, 0], [0, 0, 1], [0, -3, -2]];
+  return (
+    <svg viewBox="0 0 600 200" width={600} height={200} style={{ maxWidth: "100%", height: "auto", display: "block" }} role="img" aria-label="Negativ sykel med diagonal −2">
+      <GraphSvg11 id="neg" W={300} H={200} nodes={{ 1: [70, 100], 2: [210, 100] }} hideEdges roles={{}}
+        arcs={[
+          { from: 1, to: 2, color: VCOL11.w, bend: 22, dash: false, marker: "w", label: "1", lx: 0, ly: 26 },
+          { from: 2, to: 1, color: VCOL11.neg, bend: 22, dash: false, marker: "neg", label: "−3", lx: 0, ly: -22 }
+        ]} />
+      <MatrixSvg11 M={W} n={2} x0={300} y0={50} title="W" cell={44} />
+      <MatrixSvg11 M={D1} n={2} x0={440} y0={50} title="D(1)" cell={44} />
+    </svg>
+  );
+}
+
+// i, j og k: to valg for d_ij(k). Enten bruker den korteste veien ikke k, eller den går via k.
+export function KFig() {
+  const nodes = { i: [80, 135], k: [240, 80], j: [400, 135] };
+  const arcs = [
+    { from: "i", to: "j", color: VCOL11.j, bend: -32, marker: "j", dash: true, label: "uten k", ly: 20 },
+    { from: "i", to: "k", color: VCOL11.k, bend: 0, marker: "k", dash: false, label: "til k", lx: -10, ly: -8 },
+    { from: "k", to: "j", color: VCOL11.k, bend: 0, marker: "k", dash: false, label: "fra k", lx: 14, ly: -8 }
+  ];
+  return (
+    <svg viewBox="0 0 600 220" width={600} height={220} style={{ maxWidth: "100%", height: "auto", display: "block" }} role="img" aria-label="Korteste vei enten uten k eller via k">
+      <GraphSvg11 id="kf" W={600} H={220} nodes={nodes} edges={[]} arcs={arcs} roles={{ i: [["i", VCOL11.i]], j: [["j", VCOL11.j]], k: [["k", VCOL11.k]] }} />
+    </svg>
+  );
+}

@@ -9,6 +9,8 @@ import { NotesLayout } from "./components/notes/NotesLayout/NotesLayout";
 import { LoginPage } from "./pages/auth/LoginPage/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage/RegisterPage";
 import { HashRouter, Routes, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { LoadingPlaceholder } from "./components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { ThemeProvider } from "./context/ThemeProvider";
 import { SemesterSubjectsProvider } from "./context/SemesterSubjectsProvider";
 import { Navbar } from "./components/layout/Navbar/Navbar";
@@ -65,6 +67,11 @@ import { ConceptPage } from "./pages/concepts/ConceptPage/ConceptPage";
 import { TopicPage } from "./pages/subjects/TopicPage/TopicPage";
 import { SubtopicPage } from "./pages/subjects/SubtopicPage/SubtopicPage";
 import { AdminConceptsPage } from "./pages/admin/AdminConceptsPage/AdminConceptsPage";
+
+// The lecture material is large, so its code is loaded only when a lecture page is opened.
+const ForelesningerPage = lazy(() =>
+  import("./pages/subjects/ForelesningerPage/ForelesningerPage").then(module => ({ default: module.ForelesningerPage }))
+);
 
 function App() {
   return (
@@ -136,6 +143,17 @@ function App() {
           <Route path=":topicId" element={<TopicPage />} />
           <Route path=":topicId/undertema/:subtopicId" element={<SubtopicPage />} />
         </Route>
+
+        <Route
+          path="/fag/:subjectId/forelesninger/*"
+          element={
+            <ProtectedRoute>
+              <Suspense fallback={<LoadingPlaceholder label="Laster forelesninger…" />}>
+                <ForelesningerPage />
+              </Suspense>
+            </ProtectedRoute>
+          }
+        />
 
         <Route path="/fag/:subjectId/notater" element={<ProtectedRoute><NotesLayout /></ProtectedRoute>}>
           <Route index element={<NotesPage />} />

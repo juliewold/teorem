@@ -1,0 +1,243 @@
+// @ts-nocheck
+// Felles ramme for simuleringene i forelesning 4, etter Insertion-Sort (forelesning 1) og forelesning 3.
+// Venstre: figuren, skalert så den får plass i kolonnen (ingenting kuttes).
+// Høyre: knapper, mørkt Mac-kodevindu med original pseudokode, variabelpanel, gul forklaringsboks og tellere.
+// Variabelfargene er faste i hele forelesningen (V4), og de brukes i figur, variabelpanel, utregninger og forklaring.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
+import * as React from "react";
+import { MacKode } from "../forelesning-01/lec1-mac-kode";
+import { useSteps } from "../shared/felles-algoritmefigurer";
+
+// Fargene i siden (lys og mørk modus, via CSS-variablene i forelesninger.css).
+export const V4 = {
+  p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(--v-i)", j: "var(--v-j)", k: "var(--v-k)",
+  x: "var(--v-n)", n: "var(--v-n)", key: "var(--v-key)", A: "var(--v-A)", B: "var(--v-B)", C: "var(--v-C)",
+  d: "var(--v-d)", L: "var(--v-L)", R: "var(--v-R)",
+  bøtte: "var(--v-B)", g: "var(--green)", o: "var(--orange)", b: "var(--fg)"
+};
+// Lysere varianter for den mørke kodevinduet (alltid mørkt, også i lys modus).
+export const WIN4 = {
+  "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a",
+  "--v-k": "#e879f9", "--v-n": "#ff8dc2", "--v-key": "#c4a7ff", "--v-A": "#5ee0d2", "--v-B": "#a5b4fc",
+  "--v-C": "#a3e635", "--v-d": "#facc15", "--v-L": "#67d4f7", "--v-R": "#ff9fb8"
+};
+export const CODE_COL = {
+  p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(--v-i)", j: "var(--v-j)", k: "var(--v-k)",
+  x: "var(--v-n)", A: "var(--v-A)", B: "var(--v-B)", C: "var(--v-C)", n: "var(--v-n)", key: "var(--v-key)",
+  d: "var(--v-d)", L: "var(--v-L)", R: "var(--v-R)"
+};
+export const INDEX_KEYS = { p: 1, q: 1, r: 1, i: 1, j: 1, k: 1, d: 1 };
+
+// Lyse fyllfarger (samme rolle som i Quicksort): ≤ x blå, > x fiolett, ferdig grønn, pivot rosa.
+export const FILL = {
+  le: { bg: "rgba(37, 99, 235, 0.16)", bd: "#2563eb" },
+  gt: { bg: "rgba(124, 58, 237, 0.16)", bd: "#7c3aed" },
+  done: { bg: "rgba(22, 163, 74, 0.18)", bd: "#16a34a" },
+  pivot: { bg: "rgba(219, 39, 119, 0.16)", bd: "#db2777" },
+  idle: { bg: "transparent", bd: "#94a3b8" },
+  drop: { bg: "rgba(148, 163, 184, 0.10)", bd: "#94a3b8" },
+  pl: { bg: "rgba(14, 116, 144, 0.16)", bd: "#0e7490" }
+};
+
+// Markup i de gule boksene: {{K:verdi}} er en firkantet tallboks i farge K, og {{pK:verdi}} er en indeks-pille.
+// Samme bokser og piller som i figuren og variabelpanelet (som i Insertion-Sort).
+const MARK_RE = /\{\{(p?)([A-Za-z]+):([^}]*)\}\}/g;
+const TXT_RE = /\[\[([A-Za-z]+):([^\]]*)\]\]/g;
+function markBox(isPill, key, val, idx) {
+  const col = V4[key] || "var(--fg)";
+  return (
+    <span key={"m" + idx} style={{
+      display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
+      minWidth: isPill ? 26 : 30, height: isPill ? 24 : 28, padding: "0 6px", margin: "0 3px", verticalAlign: "middle",
+      borderRadius: isPill ? 999 : 6, border: "2px solid " + col, background: "#ffffff", color: col,
+      fontWeight: 800, fontSize: isPill ? 14 : 16, lineHeight: 1, fontVariantNumeric: "tabular-nums"
+    }}>{val}</span>
+  );
+}
+// Deler teksten i markup og vanlig tekst. Vanlig tekst kan få automatisk farge for variabelnavn (formler).
+function richParts(s, autoColour) {
+  const out = [];
+  let last = 0, m, idx = 0;
+  MARK_RE.lastIndex = 0;
+  while ((m = MARK_RE.exec(s))) {
+    if (m.index > last) out.push(...colourText(s.slice(last, m.index), autoColour, idx));
+    out.push(markBox(m[1] === "p", m[2], m[3], idx++));
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) out.push(...colourText(s.slice(last), autoColour, idx));
+  return out;
+}
+// [[K:tekst]] er fargede variabler i tekst (for eksempel kallstripen), med samme farge som variabelpanelet.
+function colourText(t, autoColour, base) {
+  const out = [];
+  let last = 0, m, idx = 0;
+  TXT_RE.lastIndex = 0;
+  while ((m = TXT_RE.exec(t))) {
+    if (m.index > last) out.push(...plainPart(t.slice(last, m.index), autoColour, base + "t" + idx));
+    out.push(<span key={"c" + base + idx++} style={{ color: V4[m[1]] || "var(--fg)", fontWeight: 800 }}>{m[2]}</span>);
+    last = m.index + m[0].length;
+  }
+  if (last < t.length) out.push(...plainPart(t.slice(last), autoColour, base + "t" + idx));
+  return out;
+}
+function plainPart(t, autoColour, base) {
+  if (!autoColour) return [t];
+  const re = /(A|B|C)\[[^\]]*\]|\b(p|q|r|i|j|k|x|n|d|key)\b/g;
+  const out = [];
+  let last = 0, m, idx = 0;
+  while ((m = re.exec(t))) {
+    if (m.index > last) out.push(t.slice(last, m.index));
+    const name = m[1] ? m[1] : m[2];
+    out.push(<span key={"e" + base + "-" + idx++} style={{ color: V4[name], fontWeight: 800 }}>{m[0]}</span>);
+    last = m.index + m[0].length;
+  }
+  if (last < t.length) out.push(t.slice(last));
+  return out;
+}
+// Formler (eq): markup og automatisk farge for variabler. Tekst (txt): bare markup, så norske ord ikke farges.
+export function autoEq(s) { return typeof s === "string" ? richParts(s, true) : s; }
+export function richTxt(s) { return typeof s === "string" ? richParts(s, false) : s; }
+
+// Gul boks: fast mørk tekst i begge moduser.
+const YELLOW_VARS = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e" };
+
+// Variabelpanelet: navn og verdi i farge. Indekser står som piller, verdier som firkanter.
+// Kallstripen: hva algoritmen tar inn, hva variablene betyr, hovedideen, og hva den returnerer.
+// Står øverst i simuleringen, med samme tallbokser som i figuren.
+export function CallHeader({ call, rows = [], idea, returns }) {
+  return (
+    <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 12px", marginBottom: 10, background: "var(--surface)" }}>
+      <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontWeight: 800, fontSize: 15 }}>{richTxt(call)}</div>
+      {rows.map((r, k) => <div key={k} style={{ fontSize: 14, lineHeight: 1.45, marginTop: 3 }}>{richTxt(r)}</div>)}
+      {idea && <div style={{ fontSize: 14, lineHeight: 1.45, marginTop: 4 }}><b>Idé:</b> {idea}</div>}
+      {returns && <div style={{ fontSize: 15, marginTop: 5, fontWeight: 800, color: "#15803d" }}>Returnerer: {returns}</div>}
+    </div>
+  );
+}
+
+export function VarsPanel({ vars, desc }) {
+  if (!vars || !vars.length) return <div style={{ marginTop: 8, minHeight: 36 }} />;
+  return (
+    <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 14px", alignItems: "center" }}>
+      {vars.map(([name, val, key], k) => {
+        const col = V4[key] || V4[name] || "var(--fg)";
+        const idx = INDEX_KEYS[key] || INDEX_KEYS[name];
+        return (
+          <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <span style={{ fontWeight: 900, fontSize: 15, color: col }}>{name}</span>
+            <span style={{
+              display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
+              minWidth: idx ? 30 : 38, height: idx ? 26 : 34, padding: "0 8px",
+              borderRadius: idx ? 999 : 8, border: "2px solid " + col, color: col,
+              background: "var(--surface)", fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums"
+            }}>{val === null || val === undefined ? "–" : String(val)}</span>
+            {desc && desc[name] && <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }}>{desc[name]}</span>}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+// Den gule forklaringsboksen: én formel-linje (eq), én tekst-linje (txt), og et svar (cond).
+export function YellowBox({ st, minH = 96 }) {
+  return (
+    <div aria-live="polite" style={{ ...YELLOW_VARS, marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{autoEq(st.eq)}</div>}
+      {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{richTxt(st.txt)}</div>}
+      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
+    </div>
+  );
+}
+
+// Figuren skaleres så hele bredden brukes, og så den ikke kuttes. Maks 1,25 på brede skjermer.
+export function FitFig({ w, h, maxScale = 1.25, children }) {
+  const ref = React.useRef(null);
+  const [S, setS] = React.useState(1);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setS(Math.min(maxScale, Math.max(0.35, el.clientWidth / w))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [w, maxScale]);
+  return (
+    <div ref={ref} style={{ width: "100%", height: h * S, position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: w, height: h, transform: `scale(${S})`, transformOrigin: "top left" }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// Firkantet verdiboks (verdi) og avrundet indeks-pille, med farge for rollen.
+export function Sq({ x, y, w = 56, h = 56, col, bg, bd, text, bold = true, fs, dashed = false, opacity = 1, style, label }) {
+  const fsz = fs || Math.round(Math.min(w, h) * 0.42);
+  return (
+    <div style={{
+      position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box",
+      display: "flex", alignItems: "center", justifyContent: "center",
+      borderRadius: 8, border: `3px ${dashed ? "dashed" : "solid"} ${bd || "var(--fg)"}`,
+      background: bg || "var(--surface)", color: col || "var(--fg)", fontWeight: bold ? 900 : 700,
+      fontSize: fsz, fontVariantNumeric: "tabular-nums", opacity,
+      transition: "left .45s ease, top .45s ease, background .2s, border-color .2s, opacity .2s", ...style
+    }}>{text}{label}</div>
+  );
+}
+export function Pill({ x, y, w = 34, h = 26, col, text, bg, opacity = 1, fs = 14 }) {
+  return (
+    <div style={{
+      position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box",
+      display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 999,
+      border: `2px solid ${col || "var(--fg)"}`, background: bg || "var(--surface)", color: col || "var(--fg)",
+      fontWeight: 800, fontSize: fs, fontVariantNumeric: "tabular-nums", opacity,
+      transition: "left .45s ease, top .45s ease"
+    }}>{text}</div>
+  );
+}
+export function Tag({ x, y, text, col, fs = 13, w, align = "center", opacity = 1 }) {
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: w || 120, transform: align === "center" ? "translateX(-50%)" : undefined, textAlign: "center", color: col || "var(--muted)", fontSize: fs, fontWeight: 800, whiteSpace: "nowrap", opacity }}>{text}</div>
+  );
+}
+
+// Felles ramme for en simulering.
+export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360, maxScale = 1.25, minYellow = 96, codeMaxH = 300, varColors = CODE_COL, winVars = WIN4, noCode = false, header = null, desc = null }) {
+  const S = useSteps(steps.length);
+  const cur = Math.min(S.i, steps.length - 1);
+  const st = steps[cur];
+  const active = st.line != null && st.line !== "" ? [String(st.line)] : [];
+  const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
+  return (
+    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
+      {header}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
+        <div style={{ flex: "1 1 340px", minWidth: 0 }}>
+          <FitFig w={figW} h={figH} maxScale={maxScale}>{renderFigure(st, cur)}</FitFig>
+        </div>
+        <div style={{ flex: "0 1 380px", minWidth: 300 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
+            <button onClick={S.reset} style={btn}>⏮ Start</button>
+            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
+            <button onClick={S.end} style={btn}>⏭ Siste</button>
+            <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
+          </div>
+          {!noCode && (
+            <div style={{ marginTop: 6 }}>
+              <MacKode lines={code} active={active} next={st.nxt} title={title} maxH={codeMaxH} varColors={varColors} winVars={winVars} codeFont="clamp(11px, 3vw, 15px)" />
+            </div>
+          )}
+          <VarsPanel vars={st.vars} desc={desc} />
+          <YellowBox st={st} minH={minYellow} />
+          {st.counters && st.counters.length > 0 && (
+            <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
+              {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
