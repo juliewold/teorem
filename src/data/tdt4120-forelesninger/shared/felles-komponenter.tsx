@@ -278,10 +278,18 @@ export function SolutionBlock({ card }) {
       {card.fig && <AsymFig {...card.fig} />}
       <h4>Steg for steg</h4>
       <Steps steps={card.steps} />
-      <h4>Slik tenker du</h4>
-      <ul className="plain">{card.thinking.map((t, k) => <li key={k}>{rt(t)}</li>)}</ul>
-      <h4>Misforståelser bak de gale svarene</h4>
-      <ul className="plain">{card.traps.map((t, k) => <li key={k}><span className="c-red">{rt(t.t)}:</span> {rt(t.why)}</li>)}</ul>
+      {card.thinking && card.thinking.length > 0 && (
+        <>
+          <h4>Slik tenker du</h4>
+          <ul className="plain">{card.thinking.map((t, k) => <li key={k}>{rt(t)}</li>)}</ul>
+        </>
+      )}
+      {card.traps && card.traps.length > 0 && (
+        <>
+          <h4>Misforståelser bak de gale svarene</h4>
+          <ul className="plain">{card.traps.map((t, k) => <li key={k}><span className="c-red">{rt(t.t)}:</span> {rt(t.why)}</li>)}</ul>
+        </>
+      )}
       <h4>Slik kunne du skrevet på eksamen</h4>
       <div className="answer">{rt(card.answer)}</div>
     </div>
