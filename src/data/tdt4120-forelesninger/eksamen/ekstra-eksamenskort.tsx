@@ -1,6 +1,7 @@
 // Migrert fra TDT4120-artifacten (08-ekstra-eksamenskort.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { SRC_22D, SRC_23A, SRC_23D, SRC_24A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { FigEksamen2023, FigEksamen2025 } from "../forelesning-12/lec12-oppgavefigurer";
 
 // Ekstra eksamenskort fra løsningsforslagene 2022 des., 2024 aug., 2025 des. og 2026 aug.
 // Oppgavetekst og fasit er hentet fra Drive. Svaralternativene er laget for kortet (ikke fra eksamen).
@@ -268,8 +269,8 @@ export const EXAM_CARDS_PART_10 = [
   },
   {
     id: "e23d-6", lecture: 12, theme: 4, year: 2023, term: "12. desember 2023", oppg: 6,
-    title: "Edmonds-Karp på et nett med gitt flyt", source: SRC_23D,
-    text: ["Hvilke forøkende stier vil Edmonds-Karp finne i flytnettet i figur 2? Utfør Edmonds-Karp uten å starte fra null flyt, altså fra flyten som er gitt i figuren. Oppgi stiene som sekvenser av noder, én sti per linje, i den rekkefølgen de finnes.", "Kilden er 4 og sluket er 6. Flyt/kapasitet per kant: 4→1 7/7, 4→5 1/3, 4→7 2/5, 4→8 3/3, 1→2 5/9, 1→5 2/8, 2→3 5/5, 3→5 2/9, 3→6 3/6, 5→6 5/5, 7→8 2/4, 8→6 2/2, 8→9 3/5, 9→6 3/7."],
+    title: "Edmonds-Karp på et nett med gitt flyt", source: SRC_23D, figure: <FigEksamen2023 />,
+    text: ["Hvilke forøkende stier vil Edmonds-Karp finne i flytnettet i figur 2? Utfør Edmonds-Karp uten å starte fra null flyt, altså fra flyten som er gitt i figuren. Oppgi stiene som sekvenser av noder, én sti per linje, i den rekkefølgen de finnes.", "Kilden er 4 og sluket er 6. Flyt/kapasitet står på kantene i figur 2."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
@@ -292,8 +293,8 @@ export const EXAM_CARDS_PART_10 = [
   },
   {
     id: "e25d-17", lecture: 12, theme: 4, year: 2025, term: "15. desember 2025", oppg: 17,
-    title: "Én iterasjon av Edmonds-Karp", source: SRC_25D,
-    text: ["Figur 2 viser et flytnett med flyt. Utfør én iterasjon av Edmonds-Karp for å finne en forøkende sti. Oppgi nodene i den resulterende stien, i rekkefølge. Forklar kort.", "Flyt/kapasitet i figuren (det som trengs for svaret): s→1 2/2, s→2 0/2, s→3 1/1, s→4 1/1, 1→5 2/2, 5→2 1/1, 2→6 1/3, 6→3 0/2, 3→7 1/3, 4→8 1/3, 5→t 1/2, 6→t 1/1, 7→t 1/2, 8→t 1/3. Kantene som ikke er nevnt, påvirker ikke svaret."],
+    title: "Én iterasjon av Edmonds-Karp", source: SRC_25D, figure: <FigEksamen2025 />,
+    text: ["Figur 2 viser et flytnett med flyt. Utfør én iterasjon av Edmonds-Karp for å finne en forøkende sti. Oppgi nodene i den resulterende stien, i rekkefølge. Forklar kort.", "Flyt/kapasitet står på kantene i figur 2."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
