@@ -29,14 +29,7 @@ export const COURSE_LECTURES = [
 ];
 
 // Grupperingen og fargene er den eneste informasjonen som lever her. Temanavn og lenker hentes fra getLectures().
-const LECTURE_GROUPS = [
-  { name: "Grunnleggende", color: "var(--blue)", nos: ["1"] },
-  { name: "Sortering, søk og trær", color: "var(--teal)", nos: ["3", "4", "5"] },
-  { name: "Designmetoder", color: "var(--purple)", nos: ["6", "7"] },
-  { name: "Grafalgoritmer", color: "var(--orange)", nos: ["8", "9", "10", "11", "12"] },
-  { name: "NP-kompletthet", color: "var(--red)", nos: ["13", "14"] }
-];
-const SUPPORT_NOS = ["2a", "2b"];
+import { LECTURE_GROUPS, SUPPORT_NOS } from "./forelesning-grupper";
 const OPEN_KEY = "tdt4120-forside-apne-temalister";
 
 // Åpne temalister huskes i nettleseren. Det er bare en bekvemmelighet, så feil i lagringen skal ikke stoppe siden.
@@ -137,6 +130,17 @@ export function Home() {
             <span className="fl-quick-desc">Tidligere eksamensoppgaver</span>
           </span>
         </a>
+        <a href={FL_BASE + "/pensum"}>
+          <span className="fl-quick-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" /><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4" />
+            </svg>
+          </span>
+          <span>
+            <span className="fl-quick-title">Pensumoppsummering</span>
+            <span className="fl-quick-desc">Alle eksamensrepetisjonene på én side</span>
+          </span>
+        </a>
       </nav>
 
       {LECTURE_GROUPS.map(g => (
@@ -218,6 +222,7 @@ export function ForelesningerApp({ path }: { path: string }) {
   const parts = path.split("/").filter(Boolean);
   let page;
   if (parts[0] === "bank") page = <ExamBank />;
+  else if (parts[0] === "pensum") page = <PensumOppsummering />;
   else if (parts[0] === "alg" && parts[1]) page = <AlgPage key={parts[1]} slug={parts[1]} />;
   else if (parts[0] === "alg") page = <AlgBank />;
   else if (parts[0] === "f1") page = <LectureView key="1" lecKey="1" theme={parts[1] === undefined ? 0 : (Number(parts[1]) || 0)} />;
@@ -243,7 +248,7 @@ export function ForelesningerApp({ path }: { path: string }) {
       style={{ minHeight: 36, padding: "6px 12px", ...(active ? { background: "var(--blue)", color: "#fff", borderColor: "var(--blue)", fontWeight: 700 } : {}) }}>{label}</a>
   );
   const backTo = top === "alg" && parts[1] ? [FL_BASE + "/alg", "Algoritmebanken"]
-    : (top === "alg" || top === "bank" || lecNo) ? [FL_BASE + "/", "forsiden"] : null;
+    : (top === "alg" || top === "bank" || top === "pensum" || lecNo) ? [FL_BASE + "/", "forsiden"] : null;
   return (
     <div className="wrap">
       <header className="topbar">
@@ -252,6 +257,7 @@ export function ForelesningerApp({ path }: { path: string }) {
           {navItem(FL_BASE + "/", "Forside", top === "")}
           {navItem(FL_BASE + "/alg", "Algoritmebanken", top === "alg")}
           {navItem(FL_BASE + "/bank", "Eksamensbanken", top === "bank")}
+          {navItem(FL_BASE + "/pensum", "Pensumoppsummering", top === "pensum")}
           {lecNo && navItem(FL_BASE + "/" + top, "Forelesning " + lecNo, true)}
         </nav>
       </header>
