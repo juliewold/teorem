@@ -2,8 +2,10 @@ import "./YearPage.css";
 
 import { Link, useParams } from "react-router-dom";
 
+import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
 import { subjects } from "../../../data/subjects";
+import { useSubjectAvailability } from "../../../hooks/useSubjectAvailability";
 
 export const YearPage = () => {
   const { year } = useParams();
@@ -12,6 +14,10 @@ export const YearPage = () => {
 
   const yearSubjects = subjects.filter(
     (subject) => subject.year === yearNumber,
+  );
+
+  const { isChecked, isAvailable } = useSubjectAvailability(
+    yearSubjects.map((subject) => subject.id),
   );
 
   return (
@@ -24,18 +30,23 @@ export const YearPage = () => {
 
       <h1>{yearNumber}. år</h1>
 
-      <div className="year-subjects-grid">
-        {yearSubjects.map((subject) => (
-          <SubjectCard
-            key={subject.id}
-            id={subject.id}
-            code={subject.code}
-            name={subject.name}
-            color={subject.color}
-            icon={subject.icon}
-          />
-        ))}
-      </div>
+      {isChecked ? (
+        <div className="year-subjects-grid">
+          {yearSubjects.map((subject) => (
+            <SubjectCard
+              key={subject.id}
+              id={subject.id}
+              code={subject.code}
+              name={subject.name}
+              color={subject.color}
+              icon={subject.icon}
+              isEmpty={!isAvailable(subject.id)}
+            />
+          ))}
+        </div>
+      ) : (
+        <LoadingPlaceholder label="Laster fag..." />
+      )}
     </main>
   );
 };

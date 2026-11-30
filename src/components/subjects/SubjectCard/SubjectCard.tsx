@@ -1,22 +1,7 @@
 import "./SubjectCard.css";
 import { Link } from "react-router-dom";
-import {
-  Binary,
-  Blocks,
-  BookOpen,
-  Braces,
-  ChartNoAxesColumnIncreasing,
-  CircuitBoard,
-  Code2,
-  Cpu,
-  Database,
-  FunctionSquare,
-  MousePointer2,
-  Network,
-  Sigma,
-  Terminal,
-  Wifi,
-} from "lucide-react";
+import { Lock } from "lucide-react";
+import { renderSubjectIcon } from "./subjectIcon";
 
 type SubjectCardProps = {
   id: string;
@@ -26,46 +11,7 @@ type SubjectCardProps = {
   color?: string;
   icon?: string;
   to?: string;
-};
-
-const renderSubjectIcon = (icon: string | undefined) => {
-  const size = 22;
-  const strokeWidth = 2;
-
-  switch (icon) {
-    case "code":
-      return <Code2 size={size} strokeWidth={strokeWidth} />;
-    case "sigma":
-      return <Sigma size={size} strokeWidth={strokeWidth} />;
-    case "binary":
-      return <Binary size={size} strokeWidth={strokeWidth} />;
-    case "book-open":
-      return <BookOpen size={size} strokeWidth={strokeWidth} />;
-    case "braces":
-      return <Braces size={size} strokeWidth={strokeWidth} />;
-    case "mouse-pointer":
-      return <MousePointer2 size={size} strokeWidth={strokeWidth} />;
-    case "function-square":
-      return <FunctionSquare size={size} strokeWidth={strokeWidth} />;
-    case "circuit-board":
-      return <CircuitBoard size={size} strokeWidth={strokeWidth} />;
-    case "network":
-      return <Network size={size} strokeWidth={strokeWidth} />;
-    case "cpu":
-      return <Cpu size={size} strokeWidth={strokeWidth} />;
-    case "chart":
-      return <ChartNoAxesColumnIncreasing size={size} strokeWidth={strokeWidth} />;
-    case "blocks":
-      return <Blocks size={size} strokeWidth={strokeWidth} />;
-    case "database":
-      return <Database size={size} strokeWidth={strokeWidth} />;
-    case "terminal":
-      return <Terminal size={size} strokeWidth={strokeWidth} />;
-    case "wifi":
-      return <Wifi size={size} strokeWidth={strokeWidth} />;
-    default:
-      return <BookOpen size={size} strokeWidth={strokeWidth} />;
-  }
+  isEmpty?: boolean;
 };
 
 export const SubjectCard = ({
@@ -76,12 +22,10 @@ export const SubjectCard = ({
   color = "default",
   icon,
   to,
+  isEmpty = false,
 }: SubjectCardProps) => {
-  return (
-    <Link
-      to={to ?? `/fag/${id}`}
-      className={`subject-card subject-card-${color}`}
-    >
+  const content = (
+    <>
       <div className="subject-card-icon">
         {renderSubjectIcon(icon)}
       </div>
@@ -91,6 +35,26 @@ export const SubjectCard = ({
       <h3>{name}</h3>
 
       {year && <p className="subject-year">{year}. år</p>}
+    </>
+  );
+
+  // Empty subjects are shown muted and are not links, so they cannot be opened.
+  if (isEmpty) {
+    return (
+      <div className={`subject-card subject-card-${color} subject-card-unavailable`}>
+        <Lock className="subject-card-lock" size={16} aria-hidden="true" />
+
+        {content}
+      </div>
+    );
+  }
+
+  return (
+    <Link
+      to={to ?? `/fag/${id}`}
+      className={`subject-card subject-card-${color}`}
+    >
+      {content}
     </Link>
   );
 };
