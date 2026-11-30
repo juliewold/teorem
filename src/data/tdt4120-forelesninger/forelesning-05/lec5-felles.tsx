@@ -7,6 +7,7 @@ import { Mac5 } from "./lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel5, YellowBox5, VCODE, WIN5 } from "./lec5-farger";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400, maxScale = 1.25, minYellow = 96, desc = null, varColors = VCODE, winVars = WIN5, noCode = false }) {
   const S = useSteps(steps.length);
@@ -29,11 +30,13 @@ export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400,
             <button onClick={S.end} style={btn}>⏭ Siste</button>
             <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
           </div>
-          {!noCode && <div style={{ marginTop: 6 }}>
-            <Mac5 lines={code} active={active} next={st.nxt} title={title} varColors={varColors} winVars={winVars} codeFont="clamp(12px, 2.4vw, 15px)" />
-          </div>}
-          <VarsPanel5 vars={st.vars} desc={desc} />
-          <YellowBox5 st={st} minH={minYellow} />
+          {!noCode && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+            <div style={{ marginTop: 6 }}>
+              <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={varColors} winVars={winVars} codeFont="clamp(12px, 2.4vw, 15px)" />
+            </div>
+          )} />}
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel5 vars={s.vars} desc={desc} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox5 st={s} minH={minYellow} />} />
           {st.counters && st.counters.length > 0 && (
             <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
               {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}

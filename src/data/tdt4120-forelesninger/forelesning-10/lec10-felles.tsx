@@ -6,6 +6,7 @@ import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel10, YellowBox10, VCODE10, WIN10, EDGE10, STATE10, lt10, VCOL10 } from "./lec10-farger";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 export { G10, R10, dd, wt } from "./lec10-graf";
 
@@ -44,7 +45,7 @@ export function Sim10({ steps, code, title, macTitle, figure, figW = 380, figH =
       <div className="sim10-grid" style={{ marginTop: 6 }}>
         <div style={{ minWidth: 0 }}>
           <FitFig w={figW} h={figH} maxScale={maxScale}>{figure(st, cur)}</FitFig>
-          {extra && <div style={{ marginTop: 6 }}>{extra(st, cur)}</div>}
+          {extra && <ReservertHoyde steg={steps} st={st} vis={s => <div style={{ marginTop: 6 }}>{extra(s, steps.indexOf(s))}</div>} />}
         </div>
         <div style={{ minWidth: 0 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
@@ -64,8 +65,8 @@ export function Sim10({ steps, code, title, macTitle, figure, figW = 380, figH =
           {code && <div style={{ marginTop: 6 }}>
             <Mac5 lines={code} active={active} next={[]} title={macTitle || "Pseudokode"} varColors={VCODE10} winVars={WIN10} codeFont="clamp(12px, 2.4vw, 15px)" />
           </div>}
-          <VarsPanel10 vars={st.vars} />
-          <YellowBox10 eq={st.banner} txt={st.what} minH={minYellow} extra={st.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt10(st.why)}</div> : null} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel10 vars={s.vars} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox10 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt10(s.why)}</div> : null} />} />
         </div>
       </div>
     </section>

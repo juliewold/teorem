@@ -11,6 +11,7 @@ import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 import { CodePanel, SimBare } from "../shared/felles-simuleringer-clrs";
 import { useSteps } from "../shared/felles-algoritmefigurer";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 const C = { ptr: "var(--v-ptr)", key: "var(--v-key)", k: "var(--v-k)", m: "var(--v-m)", A: "var(--v-A)" };
 const BOX = 40;
@@ -110,12 +111,14 @@ function DsPlayer({ title, steps, code, figH, figW, figure, minExpl, uid }) {
           <div className="lec2a-code" style={{ marginTop: 8, height: codeH }}>
             <CodePanel lines={code} active={active} next={st.nxt} maxH={codeH} />
           </div>
-          <VarsPanel items={st.vars} />
-          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
-            <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(st.eq)}</div>
-            {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(st.txt)}</div>}
-            {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {st.cond}</div>}
-          </div>
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel items={s.vars} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => (
+            <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
+              <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(s.eq)}</div>
+              {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
+              {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {s.cond}</div>}
+            </div>
+          )} />
           <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             {st.counters.map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b>{c[1]}</b></span>)}
           </div>

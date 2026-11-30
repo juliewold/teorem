@@ -6,6 +6,7 @@ import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel9, YellowBox9, VCODE9, WIN9, EDGE9, COMP9, lt9 } from "./lec9-farger";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // Den lille vektede grafen som brukes gjennom hele forelesningen (Kruskal, Prim, snitt og sammenligning).
 // 5 noder, 7 kanter, alle vekter ulike. Minimalt spenntre har kantene AB, BC, CD, DE, med vekt 2 + 3 + 4 + 7 = 16.
@@ -148,11 +149,13 @@ export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, f
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          {code && <div style={{ marginTop: 6 }}>
-            <Mac5 lines={code} active={active} next={st.nxt} title={macTitle || "Pseudokode"} varColors={VCODE9} winVars={WIN9} codeFont="clamp(12px, 2.4vw, 15px)" />
-          </div>}
-          <VarsPanel9 vars={st.vars} />
-          <YellowBox9 eq={st.banner} txt={st.what} minH={minYellow} extra={st.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt9(st.why)}</div> : null} />
+          {code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+            <div style={{ marginTop: 6 }}>
+              <Mac5 lines={code} active={a} next={s.nxt} title={macTitle || "Pseudokode"} varColors={VCODE9} winVars={WIN9} codeFont="clamp(12px, 2.4vw, 15px)" />
+            </div>
+          )} />}
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel9 vars={s.vars} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox9 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt9(s.why)}</div> : null} />} />
         </div>
       </div>
     </section>

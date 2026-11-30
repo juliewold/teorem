@@ -7,6 +7,7 @@ import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // Fargene i siden (lys og mørk modus, via CSS-variablene i forelesninger.css).
 export const V4 = {
@@ -225,17 +226,19 @@ export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360,
             <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
           </div>
           {!noCode && (
-            <div style={{ marginTop: 6 }}>
-              <MacKode lines={code} active={active} next={st.nxt} title={title} maxH={codeMaxH} varColors={varColors} winVars={winVars} codeFont="clamp(11px, 3vw, 15px)" />
-            </div>
+            <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+              <div style={{ marginTop: 6 }}>
+                <MacKode lines={code} active={a} next={s.nxt} title={title} maxH={codeMaxH} varColors={varColors} winVars={winVars} codeFont="clamp(11px, 3vw, 15px)" />
+              </div>
+            )} />
           )}
-          <VarsPanel vars={st.vars} desc={desc} />
-          <YellowBox st={st} minH={minYellow} />
-          {st.counters && st.counters.length > 0 && (
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel vars={s.vars} desc={desc} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox st={s} minH={minYellow} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => (s.counters && s.counters.length > 0 ? (
             <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
-              {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
+              {s.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
             </div>
-          )}
+          ) : null)} />
         </div>
       </div>
     </section>

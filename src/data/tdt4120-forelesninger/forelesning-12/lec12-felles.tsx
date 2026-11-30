@@ -10,6 +10,7 @@ import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel12, YellowBox12, VCOL12, WIN12, EDGE12, rtc12, vt } from "./lec12-farger";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // ---------- Nodeplasseringer (fast i hver simulering) ----------
 // Tittelbåndet øverst er TOP piksler, slik at tittelen aldri kolliderer med noder eller etiketter.
@@ -290,8 +291,8 @@ export function Sim12({ steps, code, title, macTitle, figure, figW = 700, figH =
           <div className="sim12-ctl">{controls}</div>
           {mac && <div className="sim12-code">{mac}</div>}
           <div className="sim12-info">
-            <VarsPanel12 vars={st.vars} />
-            <YellowBox12 eq={vt(st.banner)} txt={vt(st.what)} minH={minYellow} />
+            <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel12 vars={s.vars} />} />
+            <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox12 eq={vt(s.banner)} txt={vt(s.what)} minH={minYellow} />} />
           </div>
         </div>
       </div>

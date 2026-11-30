@@ -5,6 +5,7 @@ import { Vars, colorPseudo, rt } from "./felles-komponenter";
 import { AlgoBoard, colX, spanX, useSteps } from "./felles-algoritmeboard";
 import { CL } from "./felles-farger";
 import { VizLegend } from "./felles-algoritmevisualisering";
+import { ReservertHoyde } from "./felles-stabil-hoyde";
 
 // ---------- Algoritmesimuleringer med original pseudokode (CLRS / pensum) ----------
 // Hver simulering følger pseudokoden linje for linje. Den aktive linjen markeres,
@@ -130,7 +131,7 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
   const st = steps[list[cur]];
   const active = st.line == null ? [] : Array.isArray(st.line) ? st.line : [st.line];
   const ln = codeLines && active.length ? codeLines.find(l => !l.hdr && String(l.n) === String(active[0])) : null;
-  const bannerEl = (
+  const bannerFor = (st) => (
           <div style={{ minHeight: fit ? 0 : 100, display: "flex", flexDirection: "column", justifyContent: "center", margin: fit ? "0 0 6px" : "0 0 8px" }}>
             {!fit && st.cond && /(Ja|Nei)\s*$/.test(st.cond) ? (() => {
               const ans = st.cond.match(/(Ja|Nei)\s*$/)[1];
@@ -150,7 +151,7 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
             )}
           </div>
   );
-  const varsEl = (
+  const varsFor = (st) => (
     <React.Fragment>
           <Vars items={st.vars || []} plain={varsPlain} />
           {!bare && varNotes && (fit ? <details open={varsOpen} style={{ marginTop: 4 }}><summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 13 }}>Variabler</summary><div className="small muted" style={{ marginTop: 4, ...(varNotesCols ? { display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 10 } : {}) }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div></details> : <div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div>)}
@@ -188,9 +189,9 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
       {!bare && !fit && start && <div style={{ margin: "6px 0", padding: "6px 8px", border: "1px dashed var(--line)", borderRadius: 10 }}><div className="small" style={{ fontWeight: 800, marginBottom: 4 }}>Eksempel: utgangspunktet før vi starter</div>{start}</div>}
       <div className={fit ? "algofit-body" : undefined} style={fit ? { display: "flex", flexWrap: "nowrap", gap: 12, alignItems: "stretch", marginTop: 6, flex: "1 1 auto", minHeight: 0 } : { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-start", marginTop: 6 }}>
         <div style={{ flex: fit ? "3 1 0" : "3 1 340px", minWidth: 0, position: "relative", ...(fit ? { display: "flex", flexDirection: "column", minHeight: 0 } : {}) }}>
-          {!bannerBelow && bannerEl}          <div style={fit && !varsInFig ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column" } : fit ? { flexShrink: 0 } : { minHeight: minH }}>{render(st)}</div>
-          {varsInFig && varsEl}
-          {bannerBelow && bannerEl}
+          {!bannerBelow && <ReservertHoyde steg={steps} st={st} vis={s => bannerFor(s)} />}          <div style={fit && !varsInFig ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column" } : fit ? { flexShrink: 0 } : { minHeight: minH }}>{render(st)}</div>
+          {varsInFig && <ReservertHoyde steg={steps} st={st} vis={s => varsFor(s)} />}
+          {bannerBelow && <ReservertHoyde steg={steps} st={st} vis={s => bannerFor(s)} />}
           {!btnsRight && btnsEl}
           {/* Skjult måling av alle steg, så kontrollene under ikke hopper når høyden endrer seg. */}
           <div ref={measRef} aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: 0, height: 0, overflow: "hidden", visibility: "hidden", pointerEvents: "none" }}>
@@ -199,9 +200,9 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
         </div>
         <div style={{ flex: fit ? "2 1 0" : "2 1 260px", minWidth: 0, ...(fit ? { overflowY: "auto", minHeight: 0 } : {}) }}>
           {btnsRight && btnsEl}
-          {codeLines && <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={codeMaxH} wrap={wrap} dense={dense} pal={pseudoPal} />}
+          {codeLines && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => <CodePanel lines={codeLines} active={a} next={s.nxt} maxH={codeMaxH} wrap={wrap} dense={dense} pal={pseudoPal} />} />}
           {!fit && !bare && (st.lexp || ln) && <div style={{ margin: "6px 0", padding: "4px 8px", borderLeft: "4px solid var(--amber)", background: "var(--amber-soft)", fontSize: 13 }}><b>Linje {ln ? ln.ln : active[0]}:</b> {rt(st.lexp || ln.m)}</div>}
-          {!varsInFig && varsEl}
+          {!varsInFig && <ReservertHoyde steg={steps} st={st} vis={s => varsFor(s)} />}
         </div>
       </div>
       {!fit && <div style={{ fontSize: 17, marginTop: 8, lineHeight: 1.5, minHeight: 80 }}>

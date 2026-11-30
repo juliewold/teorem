@@ -7,6 +7,7 @@ import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel11, YellowBox11, VCODE11, WIN11, VCOL11, EDGE11, CELL11, fmt, rtc11 } from "./lec11-farger";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // ---------- Nodeplasseringer (stabile i hele forelesningen) ----------
 // Grafen for Floyd-Warshall (lysark s. 407) er tegnet uten kryssende kanter. Den er 560 × 270.
@@ -191,8 +192,8 @@ export function Sim11({ steps, code, title, macTitle, figure, figW = 560, figH =
           {code && <div style={{ marginTop: 6 }}>
             <Mac11 lines={code} active={active} title={macTitle || "Pseudokode"} codeFont="clamp(12px, 2.4vw, 15px)" />
           </div>}
-          <VarsPanel11 vars={st.vars} />
-          <YellowBox11 eq={st.banner} txt={st.what} minH={minYellow} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel11 vars={s.vars} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox11 eq={s.banner} txt={s.what} minH={minYellow} />} />
         </div>
       </div>
     </section>

@@ -11,6 +11,7 @@ import * as React from "react";
 import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 const A0 = [5, 2, 4, 3];
 const N = A0.length;
@@ -503,7 +504,7 @@ function QsSim({ steps, code, title }) {
       `}</style>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 420px", minWidth: 0 }}>
-          <QsTree st={st} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <QsTree st={s} />} />
         </div>
         <div style={{ flex: "0 1 400px", minWidth: 300 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
@@ -520,11 +521,13 @@ function QsSim({ steps, code, title }) {
           <div style={{ marginTop: 6 }}>
             <MacKode lines={code} active={active} next={[]} title={title} maxH={440} varColors={QS_MAC_COL} winVars={QS_WIN} codeFont="clamp(11px, 2.9vw, 14px)" />
           </div>
-          <QsVars vars={st.vars} />
-          <div className="qs-note" data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box" }} aria-live="polite">
-            {st.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{qsRich(st.eq)}</div>}
-            {st.txt && <div style={{ fontSize: 15, marginTop: 6, lineHeight: 1.5 }}>{qsRich(st.txt)}</div>}
-          </div>
+          <ReservertHoyde steg={steps} st={st} vis={s => <QsVars vars={s.vars} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => (
+            <div className="qs-note" data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box" }} aria-live="polite">
+              {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{qsRich(s.eq)}</div>}
+              {s.txt && <div style={{ fontSize: 15, marginTop: 6, lineHeight: 1.5 }}>{qsRich(s.txt)}</div>}
+            </div>
+          )} />
         </div>
       </div>
     </section>

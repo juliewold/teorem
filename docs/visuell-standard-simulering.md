@@ -33,6 +33,8 @@ reglene kommer fra. Ny erfaring legges inn i riktig avsnitt.
   av en for stor figur. Sjekk liggende iPad, ikke bare Mac. Ingen vannrett scrolling på 375 px (F6).
 - **Radavstand** i trær: avstanden mellom nivåer er minst slik at en markør ikke havner i forelderens ramme. Ved forelderrammer på
   94 px brukes 140 px radavstand (F3).
+- **Stabil høyde under avspilling.** Figur, variabelpanel, gul boks, kodevindu og banner reserverer høyden til sitt største
+  steg. Se punkt 26.
 
 ## 3. Kodevindu
 
@@ -458,3 +460,19 @@ er aktiv (`#fde68a`) eller er et neste steg (grønn `#dcfce7` eller rød `#fee2e
 
 **Kontroll.** For hver ny simulering: åpne den i mørk og lys modus, og kontroller at teksten i gul boks og i aktiv
 kodelinje er mørk på lys bakgrunn. Kontroller også at teksten i kodevinduet er lys på mørk bakgrunn.
+
+## 26. Stabil høyde i simuleringer (2026-12-01)
+
+Gjelder alle simuleringer, også i Algoritmebanken og pensumoppsummeringen. Layouten skal ikke hoppe når man trykker «Neste»
+eller spiller av. Løsningen er felles, og skal brukes i stedet for å justere hver simulering for seg.
+
+- **Felles komponent:** `ReservertHoyde` i `shared/felles-stabil-hoyde.tsx`. Den tar `steg` (alle stegene), `st` (steget som
+  vises nå) og `vis(s, aktiv)` (tegner feltet for ett steg). Komponenten måler feltet for alle stegene i en skjult kopi med samme
+  bredde, og gir feltet den høyeste høyden. Målingen gjøres på nytt ved hvert steg, ved endret skjermbredde og når skriftene er lastet.
+- **Hva som reserveres:** figuren, variabelpanelet, den gule forklaringsboksen, kodevinduet (kun linjer med `next`-annotasjon påvirker
+  høyden), banner, tellere og tekstbokser som endrer lengde. Knappene står øverst eller på fast plass, så de flytter seg ikke.
+- **Bruk:** Pakk feltet i `ReservertHoyde`, og la `vis` bare avhenge av steget og faste props. Målingen tegnes én gang per
+  steg-liste (`React.memo`), så `vis` må ikke endre seg under avspilling. Bruk `aktiv` for linjehighlight. Den påvirker ikke høyden.
+- **Ikke gjør:** ikke en fast høyde på alle simuleringene (det gir tomme felt), og ikke kutt innhold eller lag nye interne scrollområder.
+- **Kontroll:** for hver ny simulering, mål høyden til seksjonen over alle stegene i nettleseren. Den skal være lik i alle steg
+  (CUT-ROD i forelesning 6 er referansen). Kontroller også i liggende iPad 1180 × 820 at knappene står stille og at det ikke er vannrett scrolling.

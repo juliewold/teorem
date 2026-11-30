@@ -8,6 +8,7 @@ import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 import { CodePanel } from "../shared/felles-simuleringer-clrs";
 import { useSteps } from "../shared/felles-algoritmefigurer";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // Elementboksene: svart er standard. Oransje og grønn brukes bare når elementet aktivt behandles eller er ferdig.
 export const BOX_BLACK = "var(--fg)";
@@ -124,8 +125,7 @@ export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, cod
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 300px", minWidth: 0 }}>
-          {renderFigure(st, cur)}
-          {explUnder && <ExplBox st={st} explH={explH} />}
+          <ReservertHoyde steg={steps} st={st} vis={s => <>{renderFigure(s, steps.indexOf(s))}{explUnder && <ExplBox st={s} explH={explH} />}</>} />
         </div>
         <div style={{ flex: "0 1 380px", minWidth: 300 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
@@ -137,10 +137,10 @@ export function SimFrame({ steps, codeLines, renderFigure, explH = MIN_EXPL, cod
             <span className="counter" style={{ marginLeft: "auto" }}>Steg {cur + 1}/{steps.length}</span>
           </div>
           <div style={{ marginTop: 8 }}>
-            <CodePanel lines={codeLines} active={active} next={st.nxt} maxH={pseudoMaxH} dense={explUnder} />
+            <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => <CodePanel lines={codeLines} active={a} next={s.nxt} maxH={pseudoMaxH} dense={explUnder} />} />
           </div>
-          {varHelp ? <VarHelp items={varHelp} st={st} extra={varExtra ? varExtra(st) : null} rowH={explUnder ? 50 : 52} /> : <VarPanel vars={st.vars} inline={inlineVars} />}
-          {!explUnder && <ExplBox st={st} explH={explH} />}
+          <ReservertHoyde steg={steps} st={st} vis={s => varHelp ? <VarHelp items={varHelp} st={s} extra={varExtra ? varExtra(s) : null} rowH={explUnder ? 50 : 52} /> : <VarPanel vars={s.vars} inline={inlineVars} />} />
+          {!explUnder && <ReservertHoyde steg={steps} st={st} vis={s => <ExplBox st={s} explH={explH} />} />}
           {counters}
         </div>
       </div>

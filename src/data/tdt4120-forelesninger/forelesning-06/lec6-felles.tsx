@@ -8,6 +8,7 @@ import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel6, YellowBox6, VCODE6, WIN6 } from "./lec6-farger";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420, maxScale = 1.2, minYellow = 96, desc = null, noCode = false, footer = null }) {
   const S = useSteps(steps.length);
@@ -31,11 +32,13 @@ export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420,
             <button onClick={S.end} style={btn}>⏭ Siste</button>
             <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
           </div>
-          {!noCode && code && <div style={{ marginTop: 6 }}>
-            <Mac5 lines={code} active={active} next={st.nxt} title={title} varColors={VCODE6} winVars={WIN6} codeFont="clamp(12px, 2.4vw, 15px)" />
-          </div>}
-          <VarsPanel6 vars={st.vars} desc={desc} />
-          <YellowBox6 st={st} minH={minYellow} />
+          {!noCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+            <div style={{ marginTop: 6 }}>
+              <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={VCODE6} winVars={WIN6} codeFont="clamp(12px, 2.4vw, 15px)" />
+            </div>
+          )} />}
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel6 vars={s.vars} desc={desc} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox6 st={s} minH={minYellow} />} />
           {footer}
         </div>
       </div>

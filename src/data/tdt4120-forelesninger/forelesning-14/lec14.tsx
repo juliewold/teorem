@@ -9,6 +9,7 @@ import * as React from "react";
 import { SRC_23A, SRC_23D, SRC_25A, SRC_26A } from "../eksamen/lec1-eksamenskort";
 import { ExamSection, rt } from "../shared/felles-komponenter";
 import { N13_EDGES, N13_NODES } from "../forelesning-13/lec13";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // Kilde for 2016 des. (oppgave 20 er bekreftet ved å rendere oppgavesiden, side 7 av 8.)
 const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", losn: "2016.des.tdt4120.losn.no.pdf" };
@@ -263,12 +264,16 @@ export function N14Red({ navn, rows }) {
 export function N14Stepper({ steps, render, label }) {
   const [i, setI] = React.useState(0);
   const n = steps.length;
+  // Hvert steg med sin indeks, så figuren og teksten kan måles på forhånd (stabil høyde).
+  const items = React.useMemo(() => steps.map((s, k) => ({ s, k })), [steps]);
   const btn = { padding: "6px 12px", borderRadius: 8, border: "1px solid var(--line)", background: "var(--surface)", color: "var(--fg)", fontWeight: 700, cursor: "pointer" };
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: 12, margin: "10px 0", background: "var(--surface)" }}>
       <div className="small muted">{label + " · steg " + (i + 1) + " av " + n}</div>
-      <div style={{ margin: "6px 0" }}>{render(i)}</div>
-      <p style={{ margin: "6px 0", minHeight: 40 }}>{rt(steps[i])}</p>
+      <div style={{ margin: "6px 0" }}>
+        <ReservertHoyde steg={items} st={items[i]} vis={x => render(x.k)} />
+      </div>
+      <ReservertHoyde steg={items} st={items[i]} vis={x => <p style={{ margin: "6px 0", minHeight: 40 }}>{rt(x.s)}</p>} />
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <button style={btn} disabled={i === 0} onClick={() => setI(Math.max(0, i - 1))}>← Forrige</button>
         <button style={btn} disabled={i === n - 1} onClick={() => setI(Math.min(n - 1, i + 1))}>Neste →</button>

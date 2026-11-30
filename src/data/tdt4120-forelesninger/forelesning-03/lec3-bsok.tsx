@@ -8,6 +8,7 @@ import { BS_A, BS_V, BS_CODE } from "../shared/felles-simuleringer-clrs";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { VAR3 } from "./lec3-layout";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // Farger for variablene. I kodevinduet brukes lysere varianter, siden vinduet alltid er mørkt.
 export const BS_VARC = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", v: "var(--v-B)", A: "var(--v-A)" };
@@ -125,7 +126,10 @@ export function BsFigure({ st, cur, A }) {
   const [S, setS] = React.useState(1);
   React.useLayoutEffect(() => {
     const el = ref.current;
-    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    if (!el) return undefined;
+    // Skalaen settes med én gang etter første layout, så figuren ikke endrer høyde etter at den er vist.
+    setS(Math.min(1.2, Math.max(0.4, el.clientWidth / FIG_W)));
+    if (typeof ResizeObserver === "undefined") return undefined;
     const ro = new ResizeObserver(() => setS(Math.min(1.2, Math.max(0.4, el.clientWidth / FIG_W))));
     ro.observe(el);
     return () => ro.disconnect();
@@ -244,7 +248,7 @@ export function SimBinary() {
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 12, margin: "12px 0" }}>
       <div style={{ display: "flex", justifyContent: "center", padding: "6px 0 4px" }}>
         <div style={{ width: "100%", maxWidth: FIG_W + 40 }}>
-          <BsFigure st={st} cur={cur} A={BS_A} />
+          <ReservertHoyde steg={BS_STEPS} st={st} vis={x => <BsFigure st={x} cur={BS_STEPS.indexOf(x)} A={BS_A} />} />
         </div>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
@@ -257,13 +261,15 @@ export function SimBinary() {
             <button onClick={S.end} style={btn}>⏭ Siste</button>
             <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{BS_STEPS.length}</span>
           </div>
-          <div style={{ marginTop: 8 }}>
-            <MacKode lines={BS_CODE} active={active} next={st.nxt} title="BISECT(A, p, r, v)" maxH={300} varColors={BS_VARC} winVars={BS_WIN} codeFont="clamp(11px, 3.1vw, 15px)" />
-          </div>
+          <ReservertHoyde steg={BS_STEPS} st={st} aktiv={active} vis={(s, a) => (
+            <div style={{ marginTop: 8 }}>
+              <MacKode lines={BS_CODE} active={a} next={s.nxt} title="BISECT(A, p, r, v)" maxH={300} varColors={BS_VARC} winVars={BS_WIN} codeFont="clamp(11px, 3.1vw, 15px)" />
+            </div>
+          )} />
         </div>
         <div style={{ flex: "1 1 340px", minWidth: 290 }}>
-          <VarsB vars={st.vars} />
-          <ExplB st={st} />
+          <ReservertHoyde steg={BS_STEPS} st={st} vis={s => <VarsB vars={s.vars} />} />
+          <ReservertHoyde steg={BS_STEPS} st={st} vis={s => <ExplB st={s} />} />
           <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
           </div>

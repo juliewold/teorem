@@ -10,6 +10,7 @@ import { NET_A, NET_B, NET_BIP, zeroFlow, key, runFlow, residualArcs, flowValue,
 import { POS_A, POS_B, POS_ONE, POS_BIP, POS_BIPFLOW, PW, PH, PairSvg12, SingleSvg12, NetGroup12, Sim12, Mac12 } from "./lec12-felles";
 import { VCOL12 } from "./lec12-farger";
 import { rt } from "../shared/felles-komponenter";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 const NET_ONE = { name: "rør", nodes: ["u", "v"], edges: [["u", "v", 5]] };
 
@@ -396,16 +397,16 @@ export function SimSteps({ steps, render }) {
   const st = steps[Math.min(i, steps.length - 1)];
   return (
     <div>
-      <div className="banner" aria-live="polite" style={{ padding: "6px 12px", fontSize: 18, fontWeight: 700, margin: "6px 0" }}>{rt(st.banner)}</div>
-      {render(st)}
+      <ReservertHoyde steg={steps} st={st} vis={x => <div className="banner" aria-live="polite" style={{ padding: "6px 12px", fontSize: 18, fontWeight: 700, margin: "6px 0" }}>{rt(x.banner)}</div>} />
+      <ReservertHoyde steg={steps} st={st} vis={x => render(x)} />
       <div className="row" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
         <button onClick={() => setI(0)} style={{ minHeight: 34 }}>⏮ Start på nytt</button>
         <button onClick={() => setI(Math.max(0, i - 1))} disabled={i === 0} style={{ minHeight: 34 }}>◀ Forrige steg</button>
         <button onClick={() => setI(Math.min(steps.length - 1, i + 1))} disabled={i >= steps.length - 1} style={{ minHeight: 34 }}>Neste steg ▶</button>
         <span className="counter">Steg {Math.min(i, steps.length - 1) + 1}/{steps.length}</span>
       </div>
-      <div className="rule" style={{ marginTop: 6, fontSize: 14 }}><b>Hvorfor:</b> {rt(st.why)}</div>
-      <div className="small" style={{ marginTop: 4 }}>{rt(st.what)}</div>
+      <ReservertHoyde steg={steps} st={st} vis={x => <div className="rule" style={{ marginTop: 6, fontSize: 14 }}><b>Hvorfor:</b> {rt(x.why)}</div>} />
+      <ReservertHoyde steg={steps} st={st} vis={x => <div className="small" style={{ marginTop: 4 }}>{rt(x.what)}</div>} />
     </div>
   );
 }

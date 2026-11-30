@@ -13,6 +13,7 @@ import * as React from "react";
 import { MS_A, MS_CODE } from "../shared/felles-simuleringer-clrs";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
+import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 const A0 = MS_A.slice();
 const N = A0.length;
@@ -406,7 +407,7 @@ export function SimMergeNew() {
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 420px", minWidth: 0 }}>
-          <MsTree st={st} />
+          <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsTree st={s} />} />
         </div>
         <div style={{ flex: "0 1 360px", minWidth: 300 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
@@ -420,13 +421,15 @@ export function SimMergeNew() {
           <div style={{ marginTop: 6 }}>
             <MacKode lines={MS_CODE} active={active} next={[]} title="MERGE-SORT og MERGE" maxH={420} varColors={MS_CODE_COL} winVars={MS_WIN} codeFont="clamp(11px, 2.9vw, 14px)" />
           </div>
-          <MsVars vars={st.vars} />
-          <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 110, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
-            {st.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{msRich(st.eq)}</div>}
-            {st.txt && <div style={{ fontSize: 16, marginTop: 6, lineHeight: 1.5 }}>{msRich(st.txt)}</div>}
-            {st.note && <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45, opacity: 0.9 }}>{msRich(st.note)}</div>}
-            {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
-          </div>
+          <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsVars vars={s.vars} />} />
+          <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => (
+            <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 110, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
+              {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{msRich(s.eq)}</div>}
+              {s.txt && <div style={{ fontSize: 16, marginTop: 6, lineHeight: 1.5 }}>{msRich(s.txt)}</div>}
+              {s.note && <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45, opacity: 0.9 }}>{msRich(s.note)}</div>}
+              {s.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {s.cond}</div>}
+            </div>
+          )} />
           <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
           </div>
