@@ -436,3 +436,25 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 - Etiketter er plassert med eksplisitte koordinater. En etikett som ligger på en stiplet linje, flyttes inn i formen eller ut av den.
 - SVG-tekst kontrolleres i nettleseren mot viewBox (`getBBox()`), mot annen tekst, og mot bakgrunnsrektangelet. Former skal ligge innenfor rektangelet.
 - Lange tekster kortes ned, slik at de ikke går utenfor boksen.
+
+## 25. Delt løsning for gul forklaringsboks og aktiv kodelinje (2026-11-30)
+
+Gjelder alle simuleringer, også når de vises i Algoritmebanken. Årsaken er at lyse bakgrunner fikk lys tekst i mørk
+modus. Løsningen er delt styling, ikke spesialløsninger per simulering.
+
+**Gul forklaringsbokser.** Bruk `GUL_BOKS` fra `src/data/tdt4120-forelesninger/shared/felles-gul-boks.ts`:
+
+```tsx
+<div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, minHeight: MIN_EXPL, boxSizing: "border-box", ...GUL_BOKS }}>
+```
+
+- Bakgrunnen er `#fef3c7` i begge moduser, og teksten er `#1c1917`. Ikke bruk `var(--fg)` i gule bokser: i mørk modus blir teksten nesten hvit.
+- Boksen skal ikke ha egen tekstfarge i tillegg. Da blir den fra `GUL_BOKS` overstyrt.
+
+**Aktiv kodelinje og neste steg.** `CodePanel` i `shared/felles-simuleringer-clrs.tsx` setter teksten til `#1c1917` når en linje
+er aktiv (`#fde68a`) eller er et neste steg (grønn `#dcfce7` eller rød `#fee2e2`). Forklaringen under linjen bruker `#14532d` og `#7f1d1d`.
+
+**Kodevinduet** (`MacKode`) har mørk bakgrunn i begge moduser, og aktiv linje er gul med lys tekst. Det er riktig og skal ikke endres.
+
+**Kontroll.** For hver ny simulering: åpne den i mørk og lys modus, og kontroller at teksten i gul boks og i aktiv
+kodelinje er mørk på lys bakgrunn. Kontroller også at teksten i kodevinduet er lys på mørk bakgrunn.
