@@ -365,29 +365,6 @@ export const EXAM_CARDS_PART_8 = [
     answer: "[[green:0 1 1 1 1]] Raden for node 1: kolonnene 2, 3, 4 og 5 er 1."
   },
   {
-    id: "e20a-4", lecture: 10, later: "Gjennomgås i forelesning 10 (korteste vei med vekter)", year: 2020, term: "august 2020", oppg: 4,
-    title: "BFS på vektede grafer ved å dele kanter", source: { oppg: "2020.aug.tdt4120.oppg.no.pdf", losn: "2020.aug.tdt4120.losn.no.pdf" },
-    text: ["Lurvik vil finne korteste vei i en vektet, rettet graf med positive heltallsvekter. Han erstatter hver kant (u, v) med vekt k med en sti ⟨u, x1, …, xk−1, v⟩ med k kanter, og kjører BFS. Hvilke fordeler og ulemper har metoden? Diskuter slektskap med algoritmer i pensum."],
-    note: "Kortet tar med hovedpoenget fra løsningsforslaget: ulempen er kjøretiden. Svaralternativene er laget for kortet. Diskusjonen om maksimal flyt med heltallskapasiteter er ikke med her.",
-    ownOptions: true,
-    options: [
-      { t: "Metoden er enkel, men kjøretiden kan bli eksponentiell i størrelsen på vektene, fordi grafen kan få eksponentielt mange noder.", ok: true },
-      { t: "Metoden er raskere enn Dijkstra, fordi BFS alltid er lineær.", ok: false },
-      { t: "Metoden fungerer bare når alle kantvektene er like.", ok: false },
-      { t: "Metoden gir feil svar hvis grafen har sykler.", ok: false }
-    ],
-    steps: [
-      "Kanten (u, v) med vekt k blir en sti med k kanter. Da kan BFS brukes, fordi alle kantene nå veier like mye.",
-      "Vekten er et tall, så størrelsen på input er lg k. Men vi lager k − 1 nye noder per kant.",
-      "Med store vekter blir grafen eksponentielt større enn input. Derfor er kjøretiden eksponentiell i inputstørrelsen."
-    ],
-    thinking: ["Hvor mange biter trengs for å skrive ned vekten k, og hvor mange noder må vi lage?"],
-    traps: [
-      { t: "Raskere enn Dijkstra", why: "BFS er lineær, men den nye grafen er ikke liten. Dijkstra kjører i O((V + E) lg V) på den opprinnelige grafen." }
-    ],
-    answer: "[[green:Enkel, men eksponentiell kjøretid i størrelsen på vektene.]] Dijkstra (forelesning 10) løser problemet uten å lage nye noder."
-  },
-  {
     id: "o8-7", lecture: 8, theme: 2, practice: true, multi: false, ovNo: "8", oppg: 7, year: 2026, term: "øving 8", support: false,
     title: "Prioritetskøer i BFS og DFS", source: SRC_O8,
     text: ["Hvilke typer prioritetskøer bruker vi i BFS og i DFS til å holde styr på rekkefølgen vi skal besøke nodene i?"],

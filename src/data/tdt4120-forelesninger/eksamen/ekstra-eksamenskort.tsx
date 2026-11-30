@@ -123,29 +123,6 @@ export const EXAM_CARDS_PART_9 = [
     answer: "[[green:Lag en graf med regioner som noder og grenser som kanter. Finn minimalt snitt mellom slottet og utlandet med maks-flyt.]]"
   },
   {
-    id: "e22d-10", lecture: 10, theme: 2, year: 2022, term: "19. desember 2022", oppg: 10,
-    title: "Bellman-Ford med tidlig stopp", source: SRC_22D,
-    text: ["Anta at du legger inn en sjekk i Bellman-Ford som avslutter algoritmen dersom ingen avstandsestimater endrer seg i løpet av en iterasjon. Hva blir den totale kjøretiden i beste tilfelle, om du antar at det finnes stier fra startnoden til alle andre? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
-    ownOptions: true,
-    options: [
-      { t: "Θ(E). To iterasjoner er nok i beste tilfelle: den første setter avstandene, og den andre finner ingen endring. Da blir kjøretiden Θ(V + E), som er Θ(E) når alle nodene kan nås.", ok: true },
-      { t: "Θ(VE), som i den vanlige versjonen.", ok: false },
-      { t: "Θ(V), fordi det er én iterasjon per node.", ok: false },
-      { t: "Θ(E lg V), som for Dijkstra.", ok: false }
-    ],
-    steps: [
-      "Hver iterasjon relaxer alle kantene én gang, så én iterasjon koster Θ(E).",
-      "Første iterasjon setter avstandene riktig. Andre iterasjon endrer ingenting, og da stopper algoritmen. Det blir to iterasjoner, og det er fortsatt Θ(E).",
-      "Initialiseringen koster Θ(V), så totalt blir det Θ(V + E). [[green:Siden alle nodene kan nås, er E ≥ V − 1, så det blir Θ(E).]]"
-    ],
-    thinking: ["Hvor mange iterasjoner trenger vi i beste tilfelle, og hvor mye koster én iterasjon?"],
-    traps: [
-      { t: "Θ(VE)", why: "Det er verste tilfelle uten tidlig stopp, med |V| − 1 iterasjoner. I beste tilfelle er det to iterasjoner." }
-    ],
-    answer: "[[green:Θ(E).]] I beste tilfelle er to iterasjoner nok, og det blir Θ(V + E), som er Θ(E) når alle nodene kan nås."
-  },
-  {
     id: "e24a-15", lecture: 11, theme: 5, year: 2024, term: "5. august 2024", oppg: 15,
     title: "Transitiv lukking som teller stier", source: SRC_24A,
     text: ["I Transitive-Closure angir tij om det finnes en sti fra i til j. Anta nå at den rettede grafen er asyklisk. Hvordan kan du endre algoritmen slik at tij blir antall stier fra i til j? Du kan eventuelt beskrive løsningen som en endring av Floyd-Warshall."],

@@ -183,31 +183,6 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:2072 bit.]] B og E har kode med 2 bit, og de andre har 3 bit."
   },
   {
-    id: "e25d-11", lecture: 10, theme: 3, year: 2025, term: "15. desember 2025", oppg: 11,
-    title: "Dijkstra med negative kanter", source: SRC_25D,
-    text: [
-      "Hvorfor gir ikke Dijkstra nødvendigvis riktig svar dersom grafen inneholder kanter med negativ vekt? Forklar kort.",
-      "Her må forklaringen være mer presis enn at «valgene algoritmen gjør blir gale». Hvorfor blir de gale?"
-    ],
-    ownOptions: true,
-    options: [
-      { t: "Dijkstra antar at en node med lavest avstandsestimat ikke kan få lavere estimat senere, og en negativ kant kan bryte dette.", ok: true },
-      { t: "Dijkstra kan ikke håndtere noder med flere naboer.", ok: false },
-      { t: "Køen blir feil når kanter har negativ vekt, og det gjør at noder ikke blir besøkt.", ok: false },
-      { t: "Dijkstra blir alltid for treg med negative kanter.", ok: false }
-    ],
-    steps: [
-      "Dijkstra tar ut noden med lavest avstandsestimat, og antar at estimatet da er riktig.",
-      "Det er riktig bare hvis alle kantene er ikke-negative. Da kan ingen annen vei til noden bli kortere senere.",
-      "Med en negativ kant kan en node u besøkt senere gi v et lavere estimat enn den v allerede har. Den valgte noden var derfor ikke riktig. Svaret er [[green:lavest estimat antas å være riktig, og en negativ kant kan senere gi lavere estimat]]."
-    ],
-    thinking: ["Hva må være sant om en node når den tas ut av køen?"],
-    traps: [
-      { t: "Køen blir feil", why: "Køen gjør akkurat det den skal. Feilen ligger i antagelsen om at den første utvelgelsen er endelig." }
-    ],
-    answer: "[[green:Dijkstra antar at en node med lavest estimat er ferdig. En negativ kant kan senere gi en lavere verdi.]]"
-  },
-  {
     id: "e26a-19", lecture: 7, theme: 0, later: "Gjennomgås etter forelesning 14", year: 2026, term: "3. august 2026", oppg: 19,
     title: "Antenner i en tunnel", source: SRC_26A,
     text: [
