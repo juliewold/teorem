@@ -3,7 +3,7 @@
 import { LVL } from "./levels";
 import { kjoretidRader, VARIABLER } from "./kjoretid";
 import { HV } from "./hvordan";
-import { Forhandsvisning } from "./forhandsvisning";
+import { Forhandsvisning, harForhandsvisning } from "./forhandsvisning";
 import * as React from "react";
 import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "../forelesning-03/lec3-sim";
@@ -146,7 +146,7 @@ export const ALG_BANK = [
     { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1). Pensum har ingen pseudokode for den, så forklaringen står i forelesningen." },
     { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDynV, pseudo: DY_CODE_V, },
     { n: "MULTIPOP (aggregert analyse)", l: "2a", d: "Fjerner de $k$ øverste elementene fra en stakk, eller alle hvis det er færre.", pseudo: MULTIPOP_CODE, },
-    { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5", d: "Setter inn og henter ut det største elementet i en maks-haug.", sim: SimPriorityQueue, pseudo: PQ_CODE, },
+    { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5", d: "Setter inn og henter ut det største elementet i en maks-haug. Min-haug (Build-Min-Heap, Min-Heap-Extract-Min) gjør det samme med omvendt ulikhet.", sim: SimPriorityQueue, pseudo: PQ_CODE, },
     { n: "MAX-HEAPIFY", l: "5", d: "Flytter en node nedover i heapen til heapegenskapen holder igjen.", sim: SimMaxHeapify, pseudo: HEAPIFY_CODE, },
     { n: "BUILD-MAX-HEAP", l: "5", d: "Gjør en vilkårlig tabell om til en maks-heap ved å kalle MAX-HEAPIFY fra midten og bakover.", sim: SimBuildHeap, pseudo: BUILD_CODE, },
     { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS, },
@@ -470,9 +470,14 @@ export function AlgPage({ slug }) {
           )}
         </div>
       </div>
-      <h2>{Sim ? "Simulering" : pseudo ? "Pseudokode" : "Figur"}</h2>
+      <h2>{Sim ? "Simulering" : pseudo ? (harForhandsvisning(it.n) ? "Figur og pseudokode" : "Pseudokode") : "Figur"}</h2>
       <div className="algside-sim">
-        {Sim ? <Sim /> : pseudo ? <AlgPseudo it={it} /> : <div className="algside-fig"><Forhandsvisning name={it.n} /></div>}
+        {Sim ? <Sim /> : (
+          <>
+            {pseudo && harForhandsvisning(it.n) && <div className="algside-fig"><Forhandsvisning name={it.n} /></div>}
+            {pseudo ? <AlgPseudo it={it} /> : <div className="algside-fig"><Forhandsvisning name={it.n} /></div>}
+          </>
+        )}
       </div>
       <p className="small"><b>Tilhørende forelesning:</b> <a href={FL_BASE + "/f" + it.l}>Forelesning {it.l}: {LEC_TITLE[it.l]}</a></p>
       {cards.length > 0 && (
