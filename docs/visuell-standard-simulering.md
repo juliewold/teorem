@@ -415,3 +415,24 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 
 **Kontroll i nettleseren:** for hvert steg i hver simulering måles kontrasten mellom kantfargen og flatens bakgrunn (krav: minst 3:1), og det kontrolleres at pilhodet har samme farge som kanten. I forelesning 12 er minste kontrast 4,8:1 i lys modus og 5,9:1 i mørk modus.
 
+## 24. Erfaringer fra forelesning 13 (2026-11-30): statiske figurer for NP
+
+**Mengder og klasser**
+- Klassene har egne farger i alle figurer og tekster: P grønn, NP blå, co-NP fiolett, NP-hard oransje, NPC rosa. Blå og turkis brukes ikke i samme figur.
+- En skjæring tegnes med `clipPath` på den ene formen. Da er området nøyaktig det som skal vises, og ikke en tilfeldig overlapp (NPC = NP ∩ NP-hard).
+- Der noe skal ligge utenfor en mengde, tegnes det utenfor den stiplede grensen, aldri som et hull inni.
+- For P = NP er de trivielle språkene i et eget område utenfor NP-hard, og ikke i NPC.
+
+**Fargematching og kontrast**
+- Tekst i felt med farget fyll er `var(--fg)`, og fargen står i kanten og i punktene. Rosa og grønn tekst på tintet fyll ga for lav kontrast.
+- Bokser bruker `var(--surface)` med farget kant. Pastellbakgrunn med farget tekst ga under 4,5:1.
+- Det er kontrollert i lys og mørk modus.
+
+**Layout**
+- Statiske figurer skaleres til bredden av temaet (`maxWidth: 600`), ikke med en høydegrense. Høydegrensen ga figurer på ca. 400 px.
+- Pilhodene har `markerUnits="userSpaceOnUse"` og fast størrelse, som i forelesning 12.
+
+**Kontroll**
+- Etiketter er plassert med eksplisitte koordinater. En etikett som ligger på en stiplet linje, flyttes inn i formen eller ut av den.
+- SVG-tekst kontrolleres i nettleseren mot viewBox (`getBBox()`), mot annen tekst, og mot bakgrunnsrektangelet. Former skal ligge innenfor rektangelet.
+- Lange tekster kortes ned, slik at de ikke går utenfor boksen.

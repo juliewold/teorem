@@ -27,7 +27,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 10 Korteste vei fra én til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-10.md`. Lokalt committet i små commits, ikke pushet. |
 | 11 Korteste vei fra alle til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-11.md`. Lokalt committet i små commits, ikke pushet. |
 | 12 Maksimal flyt | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-12.md`. Lokalt committet i små commits, ikke pushet. |
-| 13–14 | Ikke startet. Tas i nye chatter, i rekkefølge 13 og 14, etter standarden under. |
+| 13 NP-kompletthet | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-13.md`. Lokalt committet i små commits, ikke pushet. |
+| 14 | Ikke startet. Tas i ny chat. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -374,3 +375,32 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Øvings- og eksamensfigurer tegnes på nytt** med samme noder og tall. Figurene er kontrollert mot PDF-sidene (rasterisert med PDFKit og sips).
 - **Begrepsfarger for maks-flyt:** s turkis, t rosa, kapasitet skifer, flyt fiolett, restkapasitet grønn, flaskehals fuchsia, avstand lime, kø brun, forøkende sti oransje og bakoverkant rød og stiplet. Se visuell standard, avsnitt 19 og 23.
 - **Visuelle erfaringer som gjelder videre:** kantmarkering (aktive kanter endrer bare farge, avsnitt 20), pilhoder med fast størrelse (avsnitt 20), fargematching mellom gul boks, variabelpanel og fagtekst (avsnitt 21), kontrast på minst 3:1 i alle steg (avsnitt 23), og CSS-variabler som skrives på nytt ved hot reload (avsnitt 23).
+
+## Erfaringer fra forelesning 13 (pedagogisk)
+
+**Faglig korrekte mengdediagrammer**
+- Mengdediagrammer må stemme med definisjonene. NPC er nøyaktig skjæringen av NP og NP-hard. Figuren tegnes med klippsti, ikke med to tilfeldig overlappende former.
+- P = NP-tilfellet må være presist. Alle ikke-trivielle språk i P er NP-komplette, og ∅ og Σ* er unntakene (CLRS øvelse 34.3-6). De ligger i et eget område utenfor NP-hard, ikke inne i den stiplede grensen.
+- Ingen av scenariene er bevist. Teksten under figuren sier det.
+- Det er ett eksempel per påstand. «NP er ikke ikke-polynomisk» vises med 2-SAT, som er i P og derfor i NP. «NP-hard er ikke nødvendigvis i NP» vises med stopp-problemet.
+- Optimering og beslutning skilles i teksten. MAX-CLIQUE er optimeringsproblemet, og CLIQUE er beslutningsproblemet som ligger i NPC-figuren.
+
+**Reduksjonsretning**
+- `A ≤P B` gjør B minst like vanskelig som A. Det er ikke omvendt.
+- Pilen går fra det kjente vanskelige problemet til det nye. Den vises med farge: riktig vei er grønn, og feil vei er rød stiplet.
+- Reduksjonsfiguren viser at ja-svar og nei-svar bevares, og at algoritmen for B gir svaret for A. Den påstår ikke mer enn det.
+- Skattekistene fra lysarkene (sidene 17–23) er første tekst i tema 5, før pilen.
+
+**Fargematching**
+- En klasse har én farge i alle figurer og tekster: P grønn, NP blå, co-NP fiolett, NP-hard oransje, NPC rosa. Blå og turkis brukes ikke i samme figur.
+- Teksten i felt med farget fyll er i forgrunnsfarge, slik at den er lesbar i begge moduser. Farget brukes i kanten og i punktene.
+
+**Overlapp og kontroll**
+- Overlapp og kanter kontrolleres i nettleseren per tema: tekst mot tekst, tekst utenfor figurens viewBox, og former utenfor bakgrunnsrektangelet.
+- Funnene som ga mest rettelser var etiketter som lå på en stiplet linje, og tekst som gikk utenfor boksen.
+
+**Eksempler og kort**
+- Lysarkets graf fra side 69 brukes i sertifikat-figuren, verifikasjonssimuleringen og HAM-CYCLE-reduksjonen. Det er ett eksempel gjennom forelesningen.
+- Eksamenskort som krever et mønster (for eksempel «hva kan vi konkludere av en reduksjon») har alternativer som tester nettopp den feilslutningen.
+- Oppgavenumre bekreftes ved å rendere oppgavesiden. Tekst og løsning passer ikke alltid til nummeret i filen. Flytkortet i forelesning 12 hadde id `e17a-10`, men det er oppgave 9 (2017 aug.).
+- Tidligere forelesninger endres bare etter konkret tillatelse. Ved forelesning 13 ble to rettelser gjort: `e17a-9` i forelesning 12, og `e24a-9` fjernet fra forelesning 6. Begge er dokumentert i pensumkontrollen for den forelesningen.
