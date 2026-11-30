@@ -2,6 +2,7 @@
 // Binærsøk (forelesning 3), etter Insertion-Sort-standarden.
 // Én horisontal rad med tallboksene. Søkeområdet [p..r] er tydelig, og elementene utenfor dimmes.
 // Farger: p brun, q turkis, r grønn, v indigo, A[q] turkis (samme i figur, pseudokode, variabelpanel og gul boks).
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { BS_A, BS_V, BS_CODE } from "../shared/felles-simuleringer-clrs";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
@@ -207,7 +208,7 @@ export function BsFigure({ st, cur, A }) {
 const YELLOW_VARS = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--v-B": "#4338ca", "--v-q": "#0e7490", "--v-p": "#92400e", "--v-r": "#15803d", "--v-A": "#0f766e", "--green": "#15803d", "--green-soft": "#dcfce7" };
 function ExplB({ st }) {
   return (
-    <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 120, boxSizing: "border-box", color: "#1c1917", ...YELLOW_VARS }} aria-live="polite">
+    <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 120, boxSizing: "border-box", color: "#1c1917", ...YELLOW_VARS }} aria-live="polite">
       {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.45 }}>{rb(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 16, marginTop: 4, lineHeight: 1.5 }}>{rb(st.txt)}</div>}
       {st.cond && <div style={{ fontSize: 15, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}

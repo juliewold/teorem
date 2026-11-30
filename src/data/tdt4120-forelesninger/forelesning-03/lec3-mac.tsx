@@ -2,6 +2,7 @@
 // Felles simuleringsramme for forelesning 3, etter Insertion-Sort (forelesning 1).
 // Venstre: illustrasjonen (tre, tabell eller rekursjonstre), så stor som kolonnen tillater.
 // Høyre: knapper, mørkt Mac-kodevindu med aktiv linje, kompakt variabelpanel med farget tekst, gul forklaringsboks, tellere.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -36,7 +37,7 @@ export function CompactVars({ vars }) {
 // Den gule forklaringsboksen, med fargede tallbokser (rich3).
 export function ExplYellow({ st, minH = 110 }) {
   return (
-    <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minH, boxSizing: "border-box" }} aria-live="polite">
+    <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box" }} aria-live="polite">
       {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.35 }}>{rich3(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{rich3(st.txt)}</div>}
       {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {rich3(st.cond)}</div>}

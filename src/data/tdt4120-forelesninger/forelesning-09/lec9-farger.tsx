@@ -2,6 +2,7 @@
 // Forelesning 9: én fargestandard for variablene, brukt i pseudokode, variabelpanel, figur, tabell, kø og gul boks.
 // Fargene er de delte tokenene --v-* (forelesninger.css). Samme variabel har samme farge overalt.
 // Komponentfarger (hvilken mengde en node tilhører) er ikke variabelfarger. De er egne farger i grafen, og forklares i stegene.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 
 export const VCOL9 = {
@@ -99,7 +100,7 @@ export function VarsPanel9({ vars }) {
 // Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Fargene følger variablene.
 export function YellowBox9({ eq, txt, minH = 96, extra = null }) {
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
       {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{lt9(eq)}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt9(txt)}</div>}
       {extra}

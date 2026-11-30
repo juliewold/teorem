@@ -7,6 +7,7 @@
 //   oransje = ikke brukt i denne figuren,
 //   grønn = klikk i G′ (svaret ja fra CLIQUE),
 //   stiplet svart = par uten kant i G.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { SimBare } from "../shared/felles-simuleringer-clrs";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -134,7 +135,7 @@ export function SimReduction() {
             <div><b style={{ color: "var(--v-k)" }}>k</b> = <b>{RED_K}</b></div>
             <div><b style={{ color: "var(--v-key)" }}>S</b> = <b>{setTxt}</b></div>
           </div>
-          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 104, boxSizing: "border-box" }} aria-live="polite">
+          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: 104, boxSizing: "border-box" }} aria-live="polite">
             <div style={{ fontSize: 17, fontWeight: 800 }}>{st.eq}</div>
             {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{st.txt}</div>}
           </div>

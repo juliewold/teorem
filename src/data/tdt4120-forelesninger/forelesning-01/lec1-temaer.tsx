@@ -1,6 +1,7 @@
 // Migrert fra TDT4120-artifacten (24-lec1-temaer.jsx). Se docs/tdt4120-forelesninger.md.
 // Temaene følger lysarkene: problem, telle steg, induksjon, Insertion-Sort, asymptotisk notasjon, øving og repetisjon.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { ExamSection, RuntimeDerivation, TemaPlan, Why, rt } from "../shared/felles-komponenter";
 import { StaticArr, VizLegend, insertionSteps } from "../shared/felles-algoritmevisualisering";
@@ -111,7 +112,7 @@ export function KortVisning({ start, label, svar }) {
         <span className="counter">Steg {k}/{steps.length - 1}</span>
       </div>
       <ArrRow values={s.arr} sortedTo={s.sorted} />
-      <div style={{ padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", boxSizing: "border-box" }}>
+      <div style={{ padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, boxSizing: "border-box" }}>
         <div style={{ fontWeight: 800 }}>{s.tekst}</div>
         <div style={{ marginTop: 2 }}><span className="c-orange">Flytt: {s.flytt}</span> &nbsp; <span className="c-teal">Sjekk: {s.sjekk}</span></div>
         {k === steps.length - 1 && <div style={{ marginTop: 2 }}><b>Kjøretid:</b> {svar}</div>}

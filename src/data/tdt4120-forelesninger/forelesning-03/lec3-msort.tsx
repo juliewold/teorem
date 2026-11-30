@@ -8,6 +8,7 @@
 //   sammenlignede elementer får fargen til pekeren som peker på dem
 //   ferdig skrevne elementer får grønt fyll, og ferdige delarrayer også
 // Indekser vises som runde piller over elementene. Verdier vises som firkanter.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { MS_A, MS_CODE } from "../shared/felles-simuleringer-clrs";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
@@ -420,7 +421,7 @@ export function SimMergeNew() {
             <MacKode lines={MS_CODE} active={active} next={[]} title="MERGE-SORT og MERGE" maxH={420} varColors={MS_CODE_COL} winVars={MS_WIN} codeFont="clamp(11px, 2.9vw, 14px)" />
           </div>
           <MsVars vars={st.vars} />
-          <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: 110, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
+          <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 110, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
             {st.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{msRich(st.eq)}</div>}
             {st.txt && <div style={{ fontSize: 16, marginTop: 6, lineHeight: 1.5 }}>{msRich(st.txt)}</div>}
             {st.note && <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45, opacity: 0.9 }}>{msRich(st.note)}</div>}

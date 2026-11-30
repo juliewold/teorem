@@ -3,6 +3,7 @@
 // Venstre: figuren, skalert så den får plass i kolonnen (ingenting kuttes).
 // Høyre: knapper, mørkt Mac-kodevindu med original pseudokode, variabelpanel, gul forklaringsboks og tellere.
 // Variabelfargene er faste i hele forelesningen (V4), og de brukes i figur, variabelpanel, utregninger og forklaring.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -141,7 +142,7 @@ export function VarsPanel({ vars, desc }) {
 // Den gule forklaringsboksen: én formel-linje (eq), én tekst-linje (txt), og et svar (cond).
 export function YellowBox({ st, minH = 96 }) {
   return (
-    <div aria-live="polite" style={{ ...YELLOW_VARS, marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div aria-live="polite" style={{ ...YELLOW_VARS, marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
       {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{autoEq(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{richTxt(st.txt)}</div>}
       {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}

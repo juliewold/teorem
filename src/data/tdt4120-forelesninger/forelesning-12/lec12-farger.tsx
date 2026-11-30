@@ -9,6 +9,7 @@
 //   f  fiolett (flyt)           cf grønn (restkapasitet)   D  fuchsia (flaskehals c_f(p), c(S, T), mengden S)
 //   d  lime (avstand i BFS)     Q  brun (kø)               back rød, stiplet (bakoverkant ↩)
 //   o  oransje (forøkende sti, aktiv kant med vanlig strek)
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 
@@ -80,7 +81,7 @@ export function VarsPanel12({ vars }) {
 // Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Begge kan være JSX.
 export function YellowBox12({ eq, txt, minH = 96 }) {
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
       {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{eq}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{txt}</div>}
     </div>

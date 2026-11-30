@@ -2,6 +2,7 @@
 // Forelesning 8: én fargestandard for variablene, brukt i pseudokode, variabelpanel, figur, tabeller, kø/stakk og gul boks.
 // Fargene er de delte tokenene --v-* (forelesninger.css), slik de er i forelesning 1–7. Samme variabel har samme farge overalt.
 // Nodenes tilstand (hvit, grå, svart) er fyll på nodene, og er ikke en variabelfarge.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 
 export const VCOL8 = {
@@ -93,7 +94,7 @@ export function VarsPanel8({ vars }) {
 // Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Fargene følger variablene.
 export function YellowBox8({ eq, txt, minH = 96, extra = null }) {
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
       {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{lt8(eq)}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt8(txt)}</div>}
       {extra}

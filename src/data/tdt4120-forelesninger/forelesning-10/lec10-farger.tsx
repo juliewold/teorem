@@ -7,6 +7,7 @@
 //  - blå og turkis (cyan/teal) brukes ikke samtidig som variabelfarger
 //  - hver variabel har sin egen tonefamilie: blå, fiolett, skifer, oransje, grønn, gull, rosa, brun, turkis
 //  - oransje og brun, og gull og brun, ligner hverandre. Brun er mørkest, oransje er klarest.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 
@@ -124,7 +125,7 @@ export function VarsPanel10({ vars }) {
 // Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Farger fra YBOX10 for kontrast.
 export function YellowBox10({ eq, txt, minH = 96, extra = null }) {
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
       {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{lt10(eq, YBOX10)}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt10(txt, YBOX10)}</div>}
       {extra}

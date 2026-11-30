@@ -2,6 +2,7 @@
 // Forelesning 7: én fargestandard for variablene, brukt i pseudokode, variabelpanel, figur, gul boks og tekst.
 // Fargene er de delte variablene --v-* (shared/felles-farger.ts). Variabelnavnet bestemmer fargen, også på tvers av simuleringene.
 // Samme variabel har samme farge i hele forelesningen. Tabellen i docs/visuell-standard-simulering.md er utvidet for F7.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 
 export const VCOL7 = {
@@ -93,7 +94,7 @@ export function VarsPanel7({ vars, desc }) {
 // Den gule forklaringsboksen: overskrift (eq) med formel og tallbokser, og en kort forklaring (txt).
 export function YellowBox7({ eq, txt, minH = 96, extra = null }) {
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
       {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{lt7(eq)}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt7(txt)}</div>}
       {extra}

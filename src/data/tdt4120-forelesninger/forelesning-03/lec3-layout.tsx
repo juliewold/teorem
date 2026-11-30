@@ -3,6 +3,7 @@
 // Standard: venstre kolonne er illustrasjonen, høyre kolonne har knapper, pseudokode, variabelpanel, gul forklaringsboks og tellere.
 // explUnder: den gule forklaringsboksen ligger under illustrasjonen i venstre kolonne (brukes for Merge-Sort).
 // Elementboksene er 40 × 40 px i figuren og 26 × 26 px i den gule boksen, med samme farge og ramme.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 import { CodePanel } from "../shared/felles-simuleringer-clrs";
@@ -96,7 +97,7 @@ const MIN_EXPL = 134;   // den gule boksen har fast minimumshøyde, så den ikke
 // Den gule forklaringsboksen. Høyden er fast (explH), så boksen ikke flytter seg mellom stegene.
 function ExplBox({ st, explH }) {
   return (
-    <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: explH, boxSizing: "border-box" }} aria-live="polite">
+    <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: explH, boxSizing: "border-box" }} aria-live="polite">
       {st.eq && <div style={{ fontSize: 17, fontWeight: 800 }}>{rich3(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich3(st.txt)}</div>}
       {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {rich3(st.cond)}</div>}

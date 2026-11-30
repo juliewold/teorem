@@ -2,6 +2,7 @@
 // Forelesning 5: én fargestandard for variablene, brukt i pseudokode, variabelpanel, figur, gul boks og tekst.
 // Fargene er de delte variabelfargene fra shared/felles-farger.ts (--v-*), slik at de også fungerer i mørk modus.
 // Variabelnavnet bestemmer fargen, uansett hvor det vises. Samme variabel har alltid samme farge i forelesningen.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 
 // Variabel -> farge. Samme som i forelesning 1 (i blå, key lilla, j oransje) der de samme navnene brukes.
@@ -102,7 +103,7 @@ export function VarsPanel5({ vars, desc }) {
 // Den gule forklaringsboksen: overskrift (eq) med formel og tallbokser, og en kort forklaring (txt).
 export function YellowBox5({ st, minH = 96 }) {
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
       {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{lt(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt(st.txt)}</div>}
       {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}

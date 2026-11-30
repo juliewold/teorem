@@ -6,6 +6,7 @@
 // lister s. 110–173, hashtabell s. 233–235 og tabelldobling s. 273–282 (trykte sidetall).
 // Farger: x og nøkler er lilla, elementer som flyttes eller tas ut er oransje, pekere er himmelblå,
 // størrelser er gule. Variabelfargene er de samme som i pseudokoden (PSEUDO_TOK og PSEUDO_COL).
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 import { CodePanel, SimBare } from "../shared/felles-simuleringer-clrs";
@@ -110,7 +111,7 @@ function DsPlayer({ title, steps, code, figH, figW, figure, minExpl, uid }) {
             <CodePanel lines={code} active={active} next={st.nxt} maxH={codeH} />
           </div>
           <VarsPanel items={st.vars} />
-          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", color: "#1c1917", minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
+          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
             <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(st.eq)}</div>
             {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(st.txt)}</div>}
             {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {st.cond}</div>}

@@ -2,6 +2,7 @@
 // Insertion-Sort (forelesning 1). Pseudokoden er identisk med lysarkene (slide 84–93 og 174–193).
 // Figuren er horisontal: arrayet ligger på én rad, og elementene glir ett steg om gangen.
 // Markeringene (indeks, verdi, gruppe, pil) er forklart i docs/tdt4120-kvalitetssikring.md, «Visuelle prinsipper for simuleringer».
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { Vars, rt } from "../shared/felles-komponenter";
 import { SimBare } from "../shared/felles-simuleringer-clrs";
@@ -269,7 +270,7 @@ export function SimInsertion() {
             <MacKode lines={IN_CODE} active={active} next={st.nxt} title="Insertion-Sort" maxH={CODE_H - 44} />
           </div>
           <InsVars st={st} />
-          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: MIN_EXPL, boxSizing: "border-box" }} aria-live="polite">
+          <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: MIN_EXPL, boxSizing: "border-box" }} aria-live="polite">
             <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(st.eq)}</div>
             {!bare && st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(st.txt)}</div>}
             {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {st.cond}</div>}

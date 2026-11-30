@@ -11,6 +11,7 @@
 //   π  rosa         (forgjengermatrisen Π)
 //   t  lime         (transitiv lukning, 0 og 1)
 // Negative vekter og negative avstander er røde. Det er ikke en variabel.
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 
@@ -156,7 +157,7 @@ export function VarsPanel11({ vars }) {
 // Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Begge kan være JSX.
 export function YellowBox11({ eq, txt, minH = 96, extra = null }) {
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, background: "#fef3c7", border: "1px solid #f59e0b", minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
       {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{eq}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{txt}</div>}
       {extra}
