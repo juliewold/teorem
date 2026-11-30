@@ -180,3 +180,61 @@
     width: 100%;
   }
 }
+
+/* Subject picker: same subject cards as the class-year pages, with a checkbox in the footer. */
+.semester-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.semester-pick-card {
+  cursor: pointer;
+  min-height: 170px;
+}
+
+.semester-pick-card.subject-card-unavailable:not(.is-locked) {
+  cursor: pointer;
+}
+
+.semester-pick-card.is-locked {
+  cursor: not-allowed;
+}
+
+.semester-pick-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.semester-pick-status {
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.semester-pick-footer input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.semester-pick-footer input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .semester-pick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .semester-pick-grid {
+    grid-template-columns: 1fr;
+  }
+}
