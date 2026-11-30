@@ -204,21 +204,17 @@ export const LEC_OVERVIEW = {
     note: "Pensum: kap. 34 i CLRS 4. utgave (34.1–34.3), og appendiks E i pensumheftet (ryggsekk). Appendiks B.2 er støttelitteratur. Lysarkene forelesn13.pdf er kilden for pseudokodene. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). Læringsmålene er original ordlyd fra pensumheftet 2026. Øving 13 står i tema 9."
   },
   "14": {
-    intro: "Her ser vi på de NP-komplette problemene som er kjent, og hvordan vi viser at et nytt problem er NP-komplett. Det gjør vi ved å redusere et kjent NP-komplett problem til det nye.",
-    q: "Hvordan løser vi problemer som er vanskelige?",
-    rows: [
-      ["NP-hardhetsbevis", "Vi reduserer et kjent NP-hardt problem til det nye problemet, og viser at det er i NP."],
-      ["CIRCUIT-SAT", "Finnes det en inngang som gir 1 ut fra en logisk krets?"],
-      ["SAT", "Kan en logisk formel gjøres sann?"],
-      ["3-CNF-SAT", "SAT der hvert ledd har tre literaler."],
-      ["CLIQUE", "Finnes det en komplett delgraf av størrelse k?"],
-      ["VERTEX-COVER", "Finnes det k noder som dekker alle kantene?"],
-      ["HAM-CYCLE", "Finnes det en sykel som besøker hver node nøyaktig én gang?"],
-      ["TSP", "Finnes det en rundtur med total vekt innenfor en grense?"],
-      ["SUBSET-SUM", "Finnes det en delmengde med en bestemt sum?"],
-      ["Binært ryggsekkproblem", "Finnes et valg med verdi minst k og vekt høyst W? NP-hardt."],
-      ["Lengste enkle vei", "Finnes en enkel vei med minst k kanter? NP-hardt."]
-    ]
+    intro: "Her ser vi på de NP-komplette problemene som pensum krever, og hvordan vi viser at et nytt problem er NP-komplett. Det gjør vi ved å redusere et kjent NP-komplett problem til det nye, og bevare svaret begge veier.",
+    q: "Hvordan viser vi at et problem er like vanskelig som de vanskeligste?",
+    goals: [
+      { code: "N1", prio: true, tema: [1, 8], text: "Forstå hvordan NP-kompletthet kan bevises ved én reduksjon" },
+      { code: "N2", prio: true, tema: [2, 3, 4, 5, 6, 7], text: "Kjenne de NP-komplette problemene CIRCUIT-SAT, SAT, 3-CNF-SAT, CLIQUE, VERTEX-COVER, HAM-CYCLE, TSP og SUBSET-SUM" },
+      { code: "N3", tema: [2, 3, 4, 5, 6, 7], text: "Forstå NP-kompletthetsbevisene for disse problemene", merk: "Det kreves ikke grundig forståelse av de ulike NP-kompletthetsbevisene." },
+      { code: "N4", tema: [7], text: "Forstå at det binære ryggsekkproblemet er NP-hardt" },
+      { code: "N5", tema: [7], text: "Forstå at lengste-enkle-vei-problemet er NP-hardt" },
+      { code: "N6", tema: [1, 8], text: "Kjenne generelle reduksjonsstrategier og kunne konstruere enkle bevis for NP-hardhet og NP-kompletthet" }
+    ],
+    note: "Pensum: kap. 34.4 og 34.5 i CLRS 4. utgave. Lysarkene forelesn14.pdf er kilden. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v)."
   }
 };
 
@@ -237,7 +233,7 @@ export const LEC_MAP = {
   "11": [["Korteste vei mellom alle par", "Vektmatrise W", "Avstandsmatrise D"], ["i, j og k", "Tillatt mellomnode"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], ["Transitiv lukning"], [], []],
   "12": [["Flytnett", "Kilde og sluk", "Kapasitet", "Antiparallelle kanter"], ["Restkapasitet", "Restnett", "Forøkende sti", "Bakoverkant"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching", "Reduksjon til flyt"], ["Kjøretid", "Korrekthet"], [], []],
   "13": [[], ["NP"], ["Polynomisk tid", "Pseudopolynomisk tid"], ["Polynomisk reduksjon"], ["P", "Co-NP", "NP-hard", "P = NP?"], [], ["NP-komplett"], []],
-  "14": [["NP-komplette problemer", "Bevisoppskrift"], ["CIRCUIT-SAT", "SAT"], ["3-CNF-SAT"], ["CLIQUE"], ["VERTEX-COVER"], ["HAM-CYCLE", "TSP"], ["SUBSET-SUM", "Binært ryggsekkproblem", "Lengste enkle vei"], ["Reduksjonskjeden"], ["Eksamensrepetisjon"]]
+  "14": [["Bevisoppskriften", "Reduksjon"], ["CIRCUIT-SAT", "SAT"], ["3-CNF-SAT"], ["CLIQUE"], ["VERTEX-COVER", "Uavhengig mengde"], ["HAM-CYCLE", "TSP"], ["SUBSET-SUM", "Binært ryggsekkproblem", "Lengste enkle vei"], ["Reduksjonskjeden"], ["Eksamensrepetisjon"]]
 };
 
 export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", "c-green", "c-amber", "c-sky"];
