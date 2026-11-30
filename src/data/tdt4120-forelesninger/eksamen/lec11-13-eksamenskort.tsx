@@ -12,7 +12,8 @@ export const EXAM_CARDS_PART_7 = [
     title: "Floyd-Warshall for de m korteste stiene", source: SRC_24D,
     text: [
       "Hvordan vil du modifisere Floyd-Warshall for å finne de m korteste stiene mellom alle par med noder, heller enn bare den korteste? Du kan anta at m er en liten konstant.",
-      "Det holder at du finner lengdene til de m korteste stiene. Du trenger altså ikke finne de faktiske stiene."
+      "Det holder at du finner lengdene til de m korteste stiene. Du trenger altså ikke finne de faktiske stiene.",
+      "Merk: Det er ikke snakk om m stier med samme minimale lengde. Vi er ute etter de m første når stiene sorteres etter lengde."
     ],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Oppgavetekst og løsningsforslag er hentet fra eksamen 9. desember 2024.",
     ownOptions: true,
@@ -95,7 +96,7 @@ export const EXAM_CARDS_PART_7 = [
     title: "Odde sykler i en rettet graf", source: SRC_23D,
     text: [
       "Konstruer og beskriv en algoritme som avgjør om en rettet graf har en odd sykel, altså en sykel med et oddetall kanter.",
-      "Hint: Det kan være nyttig å se på stier. Du trenger ikke begrense deg til enkle stier og sykler."
+      "Hint 1: Det kan være nyttig å se på stier. Hint 2: Du trenger ikke begrense deg til enkle stier og sykler. Hint 3: Finnes en odde sti fra i til j? Hva med en der antall kanter er et partall?"
     ],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,

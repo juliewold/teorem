@@ -123,29 +123,6 @@ export const EXAM_CARDS_PART_9 = [
     answer: "[[green:Lag en graf med regioner som noder og grenser som kanter. Finn minimalt snitt mellom slottet og utlandet med maks-flyt.]]"
   },
   {
-    id: "e24a-15", lecture: 11, theme: 5, year: 2024, term: "5. august 2024", oppg: 15,
-    title: "Transitiv lukking som teller stier", source: SRC_24A,
-    text: ["I Transitive-Closure angir tij om det finnes en sti fra i til j. Anta nå at den rettede grafen er asyklisk. Hvordan kan du endre algoritmen slik at tij blir antall stier fra i til j? Du kan eventuelt beskrive løsningen som en endring av Floyd-Warshall."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
-    ownOptions: true,
-    options: [
-      { t: "I iterasjon k: t[i][j] = t[i][j] + t[i][k] · t[k][j]. Stiene som går via k blir tik · tkj.", ok: true },
-      { t: "Bruk Floyd-Warshall med min og +, som gir antall stier.", ok: false },
-      { t: "Bytt ∨ med ∧ og ∧ med ∨, så teller den stiene.", ok: false },
-      { t: "Det går ikke å telle stier med transitiv lukking.", ok: false }
-    ],
-    steps: [
-      "Når vi får lov til å gå via k, teller vi først alle stier som ikke går via k: det er t[i][j].",
-      "Deretter teller vi alle stier som går via k: én sti fra i til k og én fra k til j. Det gir t[i][k] · t[k][j].",
-      "Siden grafen er asyklisk, deler disse stiene ingen noder, så antallet kombinasjoner blir [[green:t[i][k] · t[k][j] kombinasjoner]]."
-    ],
-    thinking: ["Hvor mange kombinasjoner av en sti fra i til k og en sti fra k til j finnes?"],
-    traps: [
-      { t: "Floyd-Warshall med min", why: "min og + gir korteste vei, ikke antall stier." }
-    ],
-    answer: "[[green:Oppdater t[i][j] til t[i][j] + t[i][k] · t[k][j] i hver iterasjon.]] Grafen er asyklisk, så stiene via k er disjunkte."
-  },
-  {
     id: "e26a-11", lecture: 12, theme: 3, year: 2026, term: "3. august 2026", oppg: 11,
     title: "Heltall i flyt og maks-flyt", source: SRC_26A,
     text: ["Gløgsund, Klokland og Flinckenhagen diskuterer flyt. De er enige om at i et flytnett med heltallskapasiteter vil den største mulige flytverdien være et heltall. Men Gløgsund mener også at flyten i alle kantene da må være heltall. Klokland mener at det stemmer for løsninger funnet med Ford-Fulkerson, men at det kan finnes andre optimale løsninger der noen av kantene ikke har heltallsflyt. Flinckenhagen mener også at det kan finnes optimale løsninger med ikke-heltallige kanter, men at Ford-Fulkerson også kan ende opp med noen av disse. Hvem har rett? Gi en kort, intuitiv forklaring."],
