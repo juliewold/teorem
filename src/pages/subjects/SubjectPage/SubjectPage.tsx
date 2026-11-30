@@ -135,16 +135,12 @@ export const SubjectPage = () => {
     );
   }
 
-  // Same order as before; empty cards are moved last by sortEmptyLast.
+  // Subjects with the lecture module show it first and replace the old tema page.
+  // Empty cards are moved last by sortEmptyLast.
+  const hasLectureModule = hasStaticLectures(subject.id);
+
   const featureCards = [
-    {
-      title: "Temaer",
-      description: "Utforsk temaer, undertemaer og begreper",
-      link: `/fag/${subject.id}/tema`,
-      isEmpty: isEmptyCard.topics,
-      emptyText: "Ingen temaer ennå",
-    },
-    ...(hasStaticLectures(subject.id)
+    ...(hasLectureModule
       ? [
           {
             title: "Forelesninger",
@@ -154,7 +150,15 @@ export const SubjectPage = () => {
             emptyText: "",
           },
         ]
-      : []),
+      : [
+          {
+            title: "Temaer",
+            description: "Utforsk temaer, undertemaer og begreper",
+            link: `/fag/${subject.id}/tema`,
+            isEmpty: isEmptyCard.topics,
+            emptyText: "Ingen temaer ennå",
+          },
+        ]),
     {
       title: "Notater",
       description: "Les fagnotater og sammendrag",
