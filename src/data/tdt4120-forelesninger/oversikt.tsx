@@ -9,16 +9,18 @@ export const LEC_OVERVIEW = {
   "1": {
     intro: "Algoritmer er oppskrifter. Vi vil vite hvor raskt de blir når input blir større, og at de alltid gir riktig svar.",
     q: "Hvordan måler vi hvor rask en algoritme er?",
-    rows: [
-      ["Algoritme", "En oppskrift som alltid gir riktig svar."],
-      ["n", "Størrelsen på input."],
-      ["O", "Øvre grense: vokser ikke raskere enn g(n)."],
-      ["Ω", "Nedre grense: vokser minst like raskt som g(n)."],
-      ["Θ", "Begge grensene: vokser like raskt som g(n)."],
-      ["Induksjon", "Vis at det gjelder for det minste tilfellet, og at hvert steg følger av det forrige."],
-      ["Løkkeinvariant", "En påstand som er sann før hver runde i en løkke."],
-      ["Insertion-Sort", "Setter inn ett og ett tall på riktig plass."]
-    ]
+    showQ: true,
+    goals: [
+      { code: "A1", tema: [3, 4], text: "Forstå bokas pseudokode-konvensjoner" },
+      { code: "A2", tema: [1, 2], text: "Kjenne egenskapene til random-access machine-modellen (RAM)" },
+      { code: "A3", tema: [1], text: "Kunne definere problem, instans og problemstørrelse" },
+      { code: "A4", prio: true, tema: [5], text: "Kunne definere og bruke asymptotisk notasjon, O, Ω, Θ, o og ω" },
+      { code: "A5", prio: true, tema: [4], text: "Kunne definere best-case, average-case og worst-case" },
+      { code: "A6", prio: true, tema: [4, 5], text: "Forstå at alle av O, Ω, Θ, o og ω kan beskrive best-, worst- og average-case" },
+      { code: "A7", prio: true, tema: [3], text: "Forstå løkkeinvarianter og induksjon" },
+      { code: "A8", tema: [4], text: "Forstå Insertion-Sort" }
+    ],
+    note: "Ordinært eksamenspensum. Pensum: innledningen til del I, kap. 1, kap. 2.1–2.2, kap. 3.1–3.2 og innledningen til kap. 25. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v)."
   },
   "2a": {
     intro: "Her ser vi på hvordan data ligger i minnet, og hvordan vi legger til, finner og fjerner elementer. Valget av datastruktur bestemmer hvor raskt algoritmene blir.",
@@ -35,29 +37,27 @@ export const LEC_OVERVIEW = {
   "2b": {
     intro: "Her lærer du å skille mellom ulike typer problemer. Mange problemer kan gjøres om til andre problemer, og den ideen bruker vi senere til å vise hvor vanskelige de er.",
     q: "Hvordan beskriver vi problemer, og sammenligner dem?",
-    rows: [
-      ["Søkeproblem", "Finn en gyldig løsning, hvis den finnes."],
-      ["Beslutningsproblem", "Et ja/nei-spørsmål, for eksempel: finnes det en løsning med egenskap X?"],
-      ["Optimeringsproblem", "Finn den beste løsningen av alle gyldige løsninger."],
-      ["Reduksjon", "Vi oversetter et problem til et annet, slik at svaret på det ene gir svaret på det andre."],
-      ["Dekomponering", "Del problemet i mindre delinstanser, løs dem, og sett sammen delsvarene."]
-    ]
+    showQ: true,
+    goals: [
+      { code: "B6", tema: [1], text: "Forstå definisjonene av søkeproblemer, beslutningsproblemer og optimeringsproblemer" },
+      { code: "B7", tema: [2], text: "Forstå ulike typer reduksjoner (Turing, Cook, Levin og Karp), og forholdet mellom dem" }
+    ],
+    note: "Støttelitteratur: appendiks B.1 i pensumheftet. Disse læringsmålene vil ikke bli testet direkte på eksamen, ut over det som dekkes av andre temaer. Forelesningen støtter også A7, C1 og M6, som er undervist i forelesning 1, 3 og 13. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v)."
   },
   "3": {
     intro: "Her ser vi på splitt og hersk: vi deler et problem i mindre deler, løser delene, og setter sammen svaret. Vi bruker rekurrenser til å beskrive kjøretiden, og lærer metoder for å løse dem.",
     q: "Hvordan løser vi problemer ved å dele dem opp?",
-    rows: [
-      ["Rekursjon", "En prosedyre som kaller seg selv på et mindre problem."],
-      ["Divide-and-Conquer", "Del problemet, løs delene hver for seg, og kombiner svarene."],
-      ["Rekurrens", "En likning som beskriver kjøretiden ved hjelp av kjøretiden til mindre instanser."],
-      ["Substitusjon", "Gjett på en løsning, og bevis den med induksjon."],
-      ["Rekursjonstre", "Et tre som viser hvor mye arbeid hvert kall gjør, og summen av alt arbeidet."],
-      ["Masterteoremet", "En regel for å løse rekurrenser av en bestemt form."],
-      ["Binærsøk (Bisect)", "Søk i en sortert tabell ved å halvere området hver gang."],
-      ["Merge-Sort", "Del tabellen i to, sorter hver del, og flett dem sammen."],
-      ["Quicksort", "Del tabellen rundt et pivotelement, og sorter hver side."],
-      ["Randomized-Quicksort", "Quicksort der pivotelementet velges tilfeldig, slik at verste tilfelle er sjelden."]
-    ]
+    showQ: true,
+    goals: [
+      { code: "C1", prio: true, tema: [1], text: "Forstå rekursiv dekomponering og induksjon over delinstanser" },
+      { code: "C2", prio: true, tema: [1], text: "Forstå designmetoden divide-and-conquer (splitt og hersk)" },
+      { code: "C3", tema: [3], text: "Forstå Bisect og Bisect′(se appendiks D i dette heftet)" },
+      { code: "C4", tema: [4], text: "Forstå Merge-Sort" },
+      { code: "C5", tema: [5], text: "Forstå Quicksort og Randomized-Quicksort" },
+      { code: "C6", prio: true, tema: [2, 6], text: "Kunne løse rekurrenser med substitusjon, rekursjonstrær og masterteoremet" },
+      { code: "C7", prio: true, tema: [2], text: "Kunne løse rekurrenser med iterasjonsmetoden (se appendiks C i dette heftet)" }
+    ],
+    note: "Ordinært eksamenspensum. Pensum: innledningen til del II, kap. 2.3, kap. 4 (innledning og 4.3–4.5), kap. 7, og appendiks C og D i pensumheftet. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v)."
   },
   "4": {
     intro: "Hvor raskt kan vi sortere, og når kan vi slå sammenligningsgrensen n lg n?",
@@ -245,6 +245,7 @@ function GoalOverview({ o, L, base }) {
   return (
     <div>
       {o.intro && <p className="lead" style={{ marginTop: 6 }}>{o.intro}</p>}
+      {o.showQ && o.q && <div className="rule"><b>Spørsmålet vi svarer på:</b> {o.q}</div>}
       <h3>Læringsmål (pensumheftet 2026)</h3>
       <table className="tab goals">
         <colgroup><col style={{ width: "4.5rem" }} /><col /><col style={{ width: "11rem" }} /></colgroup>
