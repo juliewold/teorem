@@ -1,0 +1,82 @@
+import { supabase } from "../../lib/supabase";
+import { getCurriculumConfig } from "../../data/curriculum";
+import { practiceQuestions } from "../../data/practiceQuestions";
+
+// Subjects whose lecture content is bundled in the app, not stored in the database.
+const STATIC_LECTURE_SUBJECT_IDS: readonly string[] = ["tdt4120"];
+
+export const hasStaticLectures = (subjectId: string) =>
+  STATIC_LECTURE_SUBJECT_IDS.includes(subjectId);
+
+export const hasCurriculumContent = (subjectId: string) =>
+  getCurriculumConfig(subjectId) !== undefined;
+
+export const hasPracticeQuestions = (subjectId: string) =>
+  practiceQuestions.some((question) => question.subjectId === subjectId);
+
+export const hasStaticSubjectContent = (subjectId: string) =>
+  hasStaticLectures(subjectId) ||
+  hasCurriculumContent(subjectId) ||
+  hasPracticeQuestions(subjectId);
+
+// The tables behind the subject page categories: Tema, Notater, Forelesningsnotater,
+// Videoer, Flashcards, Tidligere eksamener and Pensum.
+const CONTENT_TABLES = [
+  "topics",
+  "notes",
+  "pdfs",
+  "videos",
+  "flashcards",
+  "exams",
+  "study_topics",
+  "books",
+] as const;
+
+/**
+ * Returns the subject ids that have database content, using one request per table
+ * for all subjects together. Returns null if any request fails, so a failed check
+ * is never read as "empty".
+ */
+export async function getSubjectIdsWithDatabaseContent(
+  subjectIds: string[],
+): Promise<Set<string> | null> {
+  if (subjectIds.length === 0) {
+    return new Set();
+  }
+
+  const results = await Promise.allSettled(
+    CONTENT_TABLES.map((table) =>
+      supabase.from(table).select("subject_id").in("subject_id", subjectIds),
+    ),
+  );
+
+  const found = new Set<string>();
+
+  for (const result of results) {
+    if (result.status === "rejected" || result.value.error) {
+      return null;
+    }
+
+    for (const row of result.value.data ?? []) {
+      found.add(row.subject_id);
+    }
+  }
+
+  return found;
+}
+
+/**
+ * A subject is available unless the database check finished and found nothing,
+ * and the subject has no static content. Unfinished or failed checks keep it available.
+ */
+export const isSubjectAvailable = (
+  subjectId: string,
+  databaseSubjectIds: Set<string> | null,
+) =>
+  databaseSubjectIds === null ||
+  databaseSubjectIds.has(subjectId) ||
+  hasStaticSubjectContent(subjectId);
+
+/** Stable sort that moves empty items after available ones, keeping their order within each group. */
+export const sortEmptyLast = <T extends { isEmpty: boolean }>(items: T[]) =>
+  [...items].sort((first, second) => Number(first.isEmpty) - Number(second.isEmpty));
