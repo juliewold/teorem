@@ -23,7 +23,7 @@
   "src/components/progress/StatsCard/StatsCard.css": "3051d2b8dfde28a36010a01d5f0ae615f54705b361f19818eb5ccdf3cc0f6274",
   "src/components/progress/SyllabusTracker/SyllabusTracker.css": "d3c574154b35a72a279a25bac672a5dd274a8a73504b5af0e3068468d36b9738",
   "src/components/search/GlobalSearch/GlobalSearch.css": "1e165d795cb31954131cdfc31c4447beeef85b10d59064a057d4ca4c6d080eee",
-  "src/components/subjects/SubjectFeatureCard/SubjectFeatureCard.css": "eb8386aecc3ecf1c722fbf32c8e2eb4ad2a0e71f2d1d5e49d4c159598c336605",
+  "src/components/subjects/SubjectFeatureCard/SubjectFeatureCard.css": "f33c6771a18f602e54587e740360404836f12f01e8f12fcccbe07bd4bd47212a",
   "src/components/subjects/YearCard/YearCard.css": "f04e63dea3a2eed5eefbc78f140cd40fb7fd04ba5fb38100c8ac9162ca1b2c63",
   "src/pages/AboutPage/AboutPage.css": "675d22474ca086ffdccc263e8699deb7b124e2349d45d883c89a193d0f047c8e",
   "src/pages/CalendarPage/CalendarPage.css": "5fd3b634d2bafdedb88324ae4ca3aac747647ace6a341c71df7ee8e13a53d945",

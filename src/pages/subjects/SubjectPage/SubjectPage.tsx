@@ -12,8 +12,12 @@ import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { generateTopicsForSubject } from "../../../services/concepts/knowledgeBaseService";
 import { RatingStars } from "../../../components/common/RatingStars/RatingStars";
 import { useSubjectContentCounts } from "../../../hooks/useSubjectContentCounts";
-import { getCurriculumConfig } from "../../../data/curriculum";
-import { practiceQuestions } from "../../../data/practiceQuestions";
+import {
+  hasCurriculumContent,
+  hasPracticeQuestions,
+  hasStaticLectures,
+  sortEmptyLast,
+} from "../../../services/subjects/subjectContent";
 
 const INITIAL_VISIBLE_TOPICS = 4;
 
@@ -51,15 +55,13 @@ export const SubjectPage = () => {
     topics:
       contentCounts !== null &&
       contentCounts.topics === 0 &&
-      !getCurriculumConfig(subjectId ?? ""),
+      !hasCurriculumContent(subject?.id ?? ""),
     notes: isResourceCountKnown && subjectProgress.noteTotal === 0,
     pdfs: isResourceCountKnown && subjectProgress.pdfTotal === 0,
     videos: isResourceCountKnown && subjectProgress.videoTotal === 0,
     flashcards: contentCounts !== null && contentCounts.flashcards === 0,
     exams: contentCounts !== null && contentCounts.exams === 0,
-    practice: !practiceQuestions.some(
-      (question) => question.subjectId === subjectId,
-    ),
+    practice: !hasPracticeQuestions(subject?.id ?? ""),
     studyPlan:
       contentCounts !== null &&
       contentCounts.studyTopics === 0 &&
@@ -132,6 +134,77 @@ export const SubjectPage = () => {
       </main>
     );
   }
+
+  // Same order as before; empty cards are moved last by sortEmptyLast.
+  const featureCards = [
+    {
+      title: "Temaer",
+      description: "Utforsk temaer, undertemaer og begreper",
+      link: `/fag/${subject.id}/tema`,
+      isEmpty: isEmptyCard.topics,
+      emptyText: "Ingen temaer ennå",
+    },
+    ...(hasStaticLectures(subject.id)
+      ? [
+          {
+            title: "Forelesninger",
+            description: "Forelesninger, simuleringer, algoritmebanken og eksamensoppgaver",
+            link: `/fag/${subject.id}/forelesninger`,
+            isEmpty: false,
+            emptyText: "",
+          },
+        ]
+      : []),
+    {
+      title: "Notater",
+      description: "Les fagnotater og sammendrag",
+      link: `/fag/${subject.id}/notater`,
+      isEmpty: isEmptyCard.notes,
+      emptyText: "Ingen notater ennå",
+    },
+    {
+      title: "Forelesningsnotater",
+      description: "Forelesninger, presentasjoner og pensum",
+      link: `/fag/${subject.id}/pdfs`,
+      isEmpty: isEmptyCard.pdfs,
+      emptyText: "Ingen forelesningsnotater ennå",
+    },
+    {
+      title: "Flashcards",
+      description: "Repeter med flashcards",
+      link: `/fag/${subject.id}/flashcards`,
+      isEmpty: isEmptyCard.flashcards,
+      emptyText: "Ingen flashcards ennå",
+    },
+    {
+      title: "Videoer",
+      description: "Se forelesninger og videoer",
+      link: `/fag/${subject.id}/videoer`,
+      isEmpty: isEmptyCard.videos,
+      emptyText: "Ingen videoer ennå",
+    },
+    {
+      title: "Tidligere eksamener",
+      description: "Øv med tidligere eksamener",
+      link: `/fag/${subject.id}/eksamen`,
+      isEmpty: isEmptyCard.exams,
+      emptyText: "Ingen eksamener ennå",
+    },
+    {
+      title: "Oppgaver",
+      description: "Øv med flervalg og tallsvar",
+      link: `/fag/${subject.id}/oppgaver`,
+      isEmpty: isEmptyCard.practice,
+      emptyText: "Ingen oppgaver ennå",
+    },
+    {
+      title: "Pensum",
+      description: "Følg pensum og fremdrift",
+      link: `/fag/${subject.id}/studieplan`,
+      isEmpty: isEmptyCard.studyPlan,
+      emptyText: "Ingen pensum ennå",
+    },
+  ];
 
   return (
     <main className="subject-page site-container">
@@ -247,75 +320,16 @@ export const SubjectPage = () => {
       </section>
 
       <div className="subject-features-grid">
-        <SubjectFeatureCard
-          title="Temaer"
-          description="Utforsk temaer, undertemaer og begreper"
-          link={`/fag/${subject.id}/tema`}
-          isEmpty={isEmptyCard.topics}
-          emptyText="Ingen temaer ennå"
-        />
-        {subject.id === "tdt4120" && (
+        {sortEmptyLast(featureCards).map((card) => (
           <SubjectFeatureCard
-            title="Forelesninger"
-            description="Forelesninger, simuleringer, algoritmebanken og eksamensoppgaver"
-            link={`/fag/${subject.id}/forelesninger`}
+            key={card.title}
+            title={card.title}
+            description={card.description}
+            link={card.link}
+            isEmpty={card.isEmpty}
+            emptyText={card.emptyText}
           />
-        )}
-        <SubjectFeatureCard
-          title="Notater"
-          description="Les fagnotater og sammendrag"
-          link={`/fag/${subject.id}/notater`}
-          isEmpty={isEmptyCard.notes}
-          emptyText="Ingen notater ennå"
-        />
-
-        <SubjectFeatureCard
-          title="Forelesningsnotater"
-          description="Forelesninger, presentasjoner og pensum"
-          link={`/fag/${subject.id}/pdfs`}
-          isEmpty={isEmptyCard.pdfs}
-          emptyText="Ingen forelesningsnotater ennå"
-        />
-
-        <SubjectFeatureCard
-          title="Flashcards"
-          description="Repeter med flashcards"
-          link={`/fag/${subject.id}/flashcards`}
-          isEmpty={isEmptyCard.flashcards}
-          emptyText="Ingen flashcards ennå"
-        />
-
-        <SubjectFeatureCard
-          title="Videoer"
-          description="Se forelesninger og videoer"
-          link={`/fag/${subject.id}/videoer`}
-          isEmpty={isEmptyCard.videos}
-          emptyText="Ingen videoer ennå"
-        />
-
-        <SubjectFeatureCard
-          title="Tidligere eksamener"
-          description="Øv med tidligere eksamener"
-          link={`/fag/${subject.id}/eksamen`}
-          isEmpty={isEmptyCard.exams}
-          emptyText="Ingen eksamener ennå"
-        />
-
-        <SubjectFeatureCard
-          title="Oppgaver"
-          description="Øv med flervalg og tallsvar"
-          link={`/fag/${subject.id}/oppgaver`}
-          isEmpty={isEmptyCard.practice}
-          emptyText="Ingen oppgaver ennå"
-        />
-
-        <SubjectFeatureCard
-          title="Pensum"
-          description="Følg pensum og fremdrift"
-          link={`/fag/${subject.id}/studieplan`}
-          isEmpty={isEmptyCard.studyPlan}
-          emptyText="Ingen pensum ennå"
-        />
+        ))}
       </div>
 
       {!isLoading &&

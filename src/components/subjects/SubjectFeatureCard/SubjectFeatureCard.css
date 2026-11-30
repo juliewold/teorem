@@ -108,7 +108,7 @@
   }
 }
 
-/* Empty cards: muted, not clickable, dashed border, lock icon and tooltip on hover.
+/* Empty cards: muted, not clickable, dashed border and lock icon.
    Selectors are more specific than the dark-theme rules in theme.css so both modes stay readable. */
 .subject-feature-card.subject-feature-card-empty {
   position: relative;
@@ -158,38 +158,6 @@
   color: var(--theme-muted, #6b7280);
   font-size: 0.86rem;
   font-weight: 600;
-}
-
-/* Tooltip: uses text and surface tokens, so it inverts correctly in dark mode. */
-.subject-feature-card.subject-feature-card-empty::after {
-  content: attr(data-tooltip);
-
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  z-index: 10;
-
-  padding: 6px 10px;
-  border-radius: 8px;
-
-  background: var(--theme-text, #2b2438);
-  color: var(--theme-surface, #ffffff);
-  font-size: 0.8rem;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, 4px);
-  transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
-}
-
-.subject-feature-card.subject-feature-card-empty:hover::after {
-  opacity: 1;
-  transform: translate(-50%, 0);
 }
 
 @media (max-width: 600px) {
