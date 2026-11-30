@@ -19,103 +19,144 @@ export const COURSE_LECTURES = [
   { no: "7", title: "Grådighet", route: FL_BASE + "/f7", ready: true },
   { no: "8", title: "Traversering av grafer", route: FL_BASE + "/f8", ready: true },
   { no: "9", title: "Minimale spenntrær", route: FL_BASE + "/f9", ready: true },
-  { no: "10", title: "Korteste vei fra én node", route: FL_BASE + "/f10", ready: true },
+  { no: "10", title: "Korteste vei fra én til alle", route: FL_BASE + "/f10", ready: true },
   { no: "11", title: "Korteste vei mellom alle par", route: FL_BASE + "/f11", ready: true },
   { no: "12", title: "Maksimal flyt", route: FL_BASE + "/f12", ready: true },
   { no: "13", title: "NP-kompletthet", route: FL_BASE + "/f13", ready: true },
   { no: "14", title: "NP-komplette problemer", route: FL_BASE + "/f14", ready: true }
 ];
 
-export function Home() {
-  const card = { background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 16, padding: "14px 16px", boxShadow: "0 4px 16px rgba(30,34,51,0.06)" };
-  const Btn = ({ href, children, primary }) => (
-    <a href={href} style={primary
-      ? { background: "#fff", color: "#1e2233", borderRadius: 12, padding: "11px 18px", textDecoration: "none", fontWeight: 700, minHeight: 44, display: "inline-flex", alignItems: "center" }
-      : { border: "2px solid #fff", borderRadius: 12, padding: "11px 18px", textDecoration: "none", color: "#fff", fontWeight: 700, minHeight: 44, display: "inline-flex", alignItems: "center", background: "rgba(255,255,255,0.12)" }}>{children}</a>
-  );
-  const concepts = [
-    ["Algoritme", "En fast oppskrift som løser et problem.", "var(--blue-soft)", "var(--blue)"],
-    ["Datastruktur", "Måten vi legger data i minnet på: stakk, kø og tabeller.", "var(--purple-soft)", "var(--purple)"],
-    ["Bevis", "At svaret er riktig, og at det er raskt nok.", "var(--green-soft)", "var(--green)"]
-  ];
-  const goals = [
-    ["Analysere kjøretid og korrekthet", "Finne hvor mange steg en algoritme bruker, med O, Ω og Θ, og bevise at den gir riktig svar.", "var(--blue)", "var(--blue-soft)"],
-    ["Sortering", "Insertion-Sort, Merge-Sort, Quicksort og Heapsort, og grensen n lg n for sammenligningsbasert sortering.", "var(--teal)", "var(--teal-soft)"],
-    ["Designmetoder", "Splitt og hersk, dynamisk programmering og grådighet, og hvordan du løser rekurrenser.", "var(--purple)", "var(--purple-soft)"],
-    ["Datastrukturer", "Tabeller, stakk, kø, lenkede lister, hashtabeller, søketrær og hauger.", "var(--green)", "var(--green-soft)"],
-    ["Grafer", "Traversering, minimale spenntrær, korteste veier og maksimal flyt.", "var(--orange)", "var(--orange-soft)"],
-    ["NP-kompletthet", "Hvorfor noen problemer ikke har kjente raske løsninger, og hvordan vi viser det med reduksjoner.", "var(--red)", "var(--red-soft)"]
-  ];
-  const themes = [
-    { name: "Grunnlag", color: "var(--blue)", nos: ["1", "2a", "2b"] },
-    { name: "Designmetoder", color: "var(--purple)", nos: ["3", "6", "7"] },
-    { name: "Sortering og datastrukturer", color: "var(--teal)", nos: ["4", "5"] },
-    { name: "Grafer", color: "var(--orange)", nos: ["8", "9", "10", "11", "12"] },
-    { name: "Hardhet", color: "var(--red)", nos: ["13", "14"] }
-  ];
-  const byNo = Object.fromEntries(COURSE_LECTURES.map(l => [l.no, l]));
-  const colorOf = {};
-  themes.forEach(t => t.nos.forEach(no => { colorOf[no] = t.color; }));
-  const lecLink = (l, color) => l.ready
-    ? <a key={l.no} href={l.route} style={{ display: "flex", alignItems: "center", gap: 10, background: "var(--surface)", color: "var(--fg)", border: "1px solid var(--line)", borderLeft: `6px solid ${color}`, borderRadius: 10, padding: "10px 12px", textDecoration: "none", minHeight: 48, marginTop: 8 }}><b style={{ color, minWidth: 34 }}>F{l.no}</b><span style={{ flex: 1, fontWeight: 600 }}>{l.title}</span><span style={{ color, fontWeight: 800, whiteSpace: "nowrap" }}>Åpne →</span></a>
-    : <div key={l.no} style={{ display: "flex", alignItems: "center", gap: 10, color: "var(--muted)", border: "1px dashed var(--line)", borderRadius: 10, padding: "10px 12px", marginTop: 8 }}><b style={{ minWidth: 34 }}>F{l.no}</b><span style={{ flex: 1 }}>{l.title}</span><span className="small">Kommer senere</span></div>;
+// Grupperingen og fargene er den eneste informasjonen som lever her. Temanavn og lenker hentes fra getLectures().
+const LECTURE_GROUPS = [
+  { name: "Grunnleggende", color: "var(--blue)", nos: ["1"] },
+  { name: "Sortering, søk og trær", color: "var(--teal)", nos: ["3", "4", "5"] },
+  { name: "Designmetoder", color: "var(--purple)", nos: ["6", "7"] },
+  { name: "Grafalgoritmer", color: "var(--orange)", nos: ["8", "9", "10", "11", "12"] },
+  { name: "NP-kompletthet", color: "var(--red)", nos: ["13", "14"] }
+];
+const SUPPORT_NOS = ["2a", "2b"];
+const OPEN_KEY = "tdt4120-forside-apne-temalister";
+
+// Åpne temalister huskes i nettleseren. Det er bare en bekvemmelighet, så feil i lagringen skal ikke stoppe siden.
+function readOpenList() {
+  try {
+    const list = JSON.parse(window.localStorage.getItem(OPEN_KEY) || "[]");
+    return Array.isArray(list) ? list.filter(x => typeof x === "string") : [];
+  } catch (e) {
+    return [];
+  }
+}
+function writeOpenList(list) {
+  try {
+    window.localStorage.setItem(OPEN_KEY, JSON.stringify(list));
+  } catch (e) {
+    // Ignorer: siden fungerer uten lagring.
+  }
+}
+
+function ChevronIcon() {
   return (
-    <div>
-      <div style={{ ...card, marginTop: 6, padding: "22px 20px" }}>
-        <div className="small muted" style={{ fontWeight: 700, letterSpacing: ".06em", textTransform: "uppercase" }}>TDT4120 · NTNU · høst 2026</div>
-        <h1 style={{ margin: "4px 0 8px" }}>Algoritmer og datastrukturer</h1>
-        <p className="lead" style={{ margin: "0 0 14px" }}>Faget handler om å finne, bygge og analysere algoritmer: hvor raskt de er, hvorfor de gir riktig svar, og hvilke datastrukturer de bruker.</p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10 }}>
-          {concepts.map(([t, d, soft, c]) => (
-            <div key={t} style={{ color: "var(--fg)", background: soft, borderRadius: 14, padding: "12px 14px", borderTop: `5px solid ${c}` }}>
-              <b style={{ color: c, fontSize: 17 }}>{t}</b>
-              <div style={{ fontSize: 15, marginTop: 4 }}>{d}</div>
-            </div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
+function LectureCard({ lec, color, open, onToggle }) {
+  const data = getLectures()[lec.no];
+  const themes = (data && data.themes) || [];
+  const base = FL_BASE + "/f" + lec.no;
+  const listId = "fl-themes-" + lec.no;
+  return (
+    <article className="fl-lec" style={{ "--c": color }}>
+      <div className="fl-lec-head">
+        <a className="fl-lec-main" href={base}>
+          <span className="fl-lec-no">F{lec.no}</span>
+          <span className="fl-lec-name">{lec.title}</span>
+        </a>
+        {themes.length > 0 && (
+          <button type="button" className="fl-lec-toggle" aria-expanded={open} aria-controls={listId}
+            aria-label={`Vis temaer i F${lec.no}: ${lec.title}`} onClick={onToggle}>
+            <ChevronIcon />
+          </button>
+        )}
+      </div>
+      {open && themes.length > 0 && (
+        <ul id={listId} className="fl-themes">
+          <li><a href={base}>Oversikt og læringsmål</a></li>
+          {themes.map(t => (
+            <li key={t.id}>
+              <a href={base + "/" + t.id}>{t.numbered === false ? t.title : t.id + ". " + t.title}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  );
+}
+
+export function Home() {
+  const lecByNo = Object.fromEntries(COURSE_LECTURES.map(l => [l.no, l]));
+  const [openList, setOpenList] = React.useState(readOpenList);
+  const toggle = no => {
+    const next = openList.includes(no) ? openList.filter(x => x !== no) : [...openList, no];
+    setOpenList(next);
+    writeOpenList(next);
+  };
+  return (
+    <div className="fl-home">
+      <header className="fl-home-head">
+        <div className="fl-home-eyebrow">TDT4120 · NTNU · høst 2026</div>
+        <h1>Algoritmer og datastrukturer</h1>
+        <div className="fl-home-exam">Eksamen 9. desember 2026</div>
+      </header>
+
+      <nav className="fl-quick" aria-label="Hurtigtilgang">
+        <a href={FL_BASE + "/alg"}>
+          <span className="fl-quick-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="12" cy="18" r="2.5" />
+              <path d="M8 7.5l3 8.5M16 7.5l-3 8.5M8.5 6h7" />
+            </svg>
+          </span>
+          <span>
+            <span className="fl-quick-title">Algoritmebanken</span>
+            <span className="fl-quick-desc">Algoritmer, kjøretider og simuleringer</span>
+          </span>
+        </a>
+        <a href={FL_BASE + "/bank"}>
+          <span className="fl-quick-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4h6v3H9zM9 12h6M9 16h4" />
+            </svg>
+          </span>
+          <span>
+            <span className="fl-quick-title">Eksamensbanken</span>
+            <span className="fl-quick-desc">Tidligere eksamensoppgaver</span>
+          </span>
+        </a>
+      </nav>
+
+      {LECTURE_GROUPS.map(g => (
+        <section key={g.name} className="fl-group" style={{ "--c": g.color }}>
+          <h2>{g.name}</h2>
+          <div className="fl-grid">
+            {g.nos.map(no => lecByNo[no] && (
+              <LectureCard key={no} lec={lecByNo[no]} color={g.color} open={openList.includes(no)} onToggle={() => toggle(no)} />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <section className="fl-group is-support" style={{ "--c": "var(--muted)" }}>
+        <h2>Støttelitteratur</h2>
+        <p className="fl-support-note">Ikke ordinært eksamenspensum. Stoffet støtter de andre forelesningene.</p>
+        <div className="fl-grid">
+          {SUPPORT_NOS.map(no => lecByNo[no] && (
+            <LectureCard key={no} lec={lecByNo[no]} color="var(--muted)" open={openList.includes(no)} onToggle={() => toggle(no)} />
           ))}
         </div>
-      </div>
-
-      <div style={{ ...card, marginTop: 18, padding: "18px 18px" }}>
-        <h2 style={{ marginTop: 0 }}>Hvorfor lærer vi dette?</h2>
-        <p>Samme problem kan løses på veldig ulike måter. Med én million tall kan én metode bruke ca. 10<sup>12</sup> steg, mens en bedre bruker ca. 2 · 10<sup>7</sup>.</p>
-        <div style={{ display: "grid", gap: 8 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "150px 1fr", alignItems: "center", gap: 10 }}>
-            <b>n² (dårlig)</b>
-            <div style={{ background: "var(--line)", borderRadius: 999, height: 26, overflow: "hidden" }}>
-              <div style={{ width: "100%", height: "100%", background: "var(--red)", color: "#fff", fontWeight: 800, textAlign: "right", paddingRight: 10, lineHeight: "26px", borderRadius: 999 }}>10<sup>12</sup> steg</div>
-            </div>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "150px 1fr", alignItems: "center", gap: 10 }}>
-            <b>n lg n (bedre)</b>
-            <div style={{ background: "var(--line)", borderRadius: 999, height: 26, overflow: "hidden" }}>
-              <div style={{ width: "2%", minWidth: 80, height: "100%", background: "var(--green)", color: "#fff", fontWeight: 800, textAlign: "center", lineHeight: "26px", borderRadius: 999 }}>2·10<sup>7</sup></div>
-            </div>
-          </div>
-        </div>
-        <p className="small muted" style={{ marginBottom: 0 }}>Valget av algoritme betyr mer enn raskere maskiner. Derfor analyserer vi algoritmer før vi koder dem.</p>
-      </div>
-
-      <div style={{ ...card, marginTop: 18, padding: "18px 18px" }}>
-        <h2 style={{ marginTop: 0 }}>Forelesningene i rekkefølge</h2>
-        <p className="small muted" style={{ marginTop: 0 }}>Les i rekkefølge, fra F1 til F14. Trykk på en forelesning for å åpne den. Fargen viser hvilket tema den hører til. F2a og F2b er støttestoff. De øvrige er ordinært eksamenspensum.</p>
-        <div style={{ display: "grid", gap: 8 }}>
-          {COURSE_LECTURES.map(l => lecLink(l, colorOf[l.no] || "var(--muted)"))}
-        </div>
-      </div>
-
-      <h2 style={{ marginTop: 26 }}>Hva skal du lære?</h2>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12 }}>
-        {goals.map(([t, d, c, soft], k) => (
-          <div key={t} style={{ ...card, borderTop: `6px solid ${c}`, background: soft }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ display: "inline-grid", placeItems: "center", width: 30, height: 30, borderRadius: "50%", background: c, color: "#fff", fontWeight: 800 }}>{k + 1}</span>
-              <b style={{ color: c, fontSize: 17 }}>{t}</b>
-            </div>
-            <p style={{ margin: "8px 0 0", color: "var(--fg)" }}>{d}</p>
-          </div>
-        ))}
-      </div>
-
+      </section>
     </div>
   );
 }
