@@ -728,3 +728,34 @@ table.c11-tab { width: 100%; }
 .fl-root .lm-post:not(:has(.lm-prio)) { grid-template-columns: auto 1fr; }
 .fl-root .lm-post:not(:has(.lm-prio)) .lm-tekst { grid-column: 2; }
 .fl-root .lm-post:not(:has(.lm-prio)) .lm-merk { grid-column: 2; }
+
+/* Pensumoppsummering: sammenleggbare forelesninger og læringsmål (pensumoppsummering.tsx). Nøytrale bakgrunner. */
+.fl-root .pens-knapper { display: flex; gap: 8px; margin: 6px 0 10px; }
+.fl-root .pens-knapp { min-height: 38px; padding: 6px 12px; border-radius: 999px; font-weight: 700; }
+.fl-root .pens-seksjon { border-top: 4px solid var(--c); margin: 14px 0 0; padding-top: 6px; scroll-margin-top: 64px; }
+.fl-root .pens-seksjon-hode { margin: 0; border: 0; padding: 0; }
+.fl-root .pens-toggle { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; text-align: left; background: transparent; border: 0; padding: 10px 2px; color: var(--fg); font-size: 1.2rem; }
+.fl-root .pens-toggle:hover { background: transparent; text-decoration: underline; }
+.fl-root .pens-pil { color: var(--c); font-size: 1rem; width: 1em; flex: none; }
+.fl-root .pens-nr { color: var(--c); font-weight: 800; font-size: 0.85em; }
+.fl-root .pens-tittel { font-weight: 800; }
+.fl-root .pens-antall { margin-left: auto; color: var(--muted); font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+.fl-root .pens-innhold { padding: 4px 0 8px; }
+.fl-root .pens-ingress { color: var(--muted); font-size: 0.92rem; margin: 2px 0 8px; }
+.fl-root .pens-undergruppe + .pens-undergruppe { margin-top: 10px; }
+.fl-root .pens-undertittel { font-size: 0.95rem; color: var(--muted); margin: 8px 0 4px; }
+.fl-root .pens-kort { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; margin: 10px 0; }
+.fl-root .pens-kort-hode { margin: 0; padding: 9px 12px; border: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; display: flex; align-items: flex-start; gap: 8px; border-bottom: 1px dashed var(--line); }
+.fl-root .pens-kode { font-weight: 800; color: var(--c); white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 2.6em; }
+.fl-root .pens-prio { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; border: 1.5px solid var(--fg); font-weight: 900; font-size: 0.8rem; line-height: 1; margin-top: 2px; }
+.fl-root .pens-ordlyd { flex: 1 1 auto; min-width: 0; }
+.fl-root .pens-kort-innhold { padding: 8px 12px 12px 12px; }
+.fl-root .pens-merk { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+.fl-root .pens-etikett { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 2px; }
+.fl-root .pens-forklaring { margin: 0 0 10px; padding-left: 10px; border-left: 2px solid var(--line); }
+.fl-root .pens-forklaring p { margin: 0; line-height: 1.55; }
+.fl-root .pens-figur { margin: 10px 0; }
+.fl-root .pens-figur-boks { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--bg); }
+.fl-root .pens-tema-lenke { display: inline-block; margin-top: 4px; font-weight: 700; font-size: 0.9rem; color: var(--c); text-decoration: none; }
+.fl-root .pens-tema-lenke:hover { text-decoration: underline; }
+.fl-root .pens-stotte-hode { margin: 14px 0 4px; }
