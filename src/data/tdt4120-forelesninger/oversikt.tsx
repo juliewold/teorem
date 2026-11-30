@@ -186,19 +186,22 @@ export const LEC_OVERVIEW = {
     note: "Pensum: kap. 24 i CLRS 4. utgave (hele kapitlet: 24.1, 24.2 og 24.3). Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). Dualitet og primal–dual-metoden, Hopcroft-Karp og baseball-eliminasjon er ikke pensum, og er ikke undervist her."
   },
   "13": {
-    intro: "Her lærer vi å vurdere hvor vanskelige problemer er. Vi skiller mellom problemer som kan løses raskt, og problemer der vi bare kan sjekke et svar raskt. Mange vanlige problemer ligger i den siste gruppen.",
-    q: "Hvordan vurderer vi om et problem er vanskelig?",
-    rows: [
-      ["Polynomisk tid", "Kjøretiden er begrenset av et polynom i input-størrelsen."],
-      ["Pseudopolynomisk tid", "Polynomisk i tallverdiene, men ikke i antall bits. Kalles pseudopolynomisk."],
-      ["P", "Beslutningsproblemer som kan løses i polynomisk tid."],
-      ["NP", "Ja-svar kan verifiseres i polynomisk tid, med et bevis (sertifikat)."],
-      ["Co-NP", "Komplementet til et problem i NP. Nei-svar kan verifiseres raskt."],
-      ["NP-hard", "Minst like vanskelig som alle problemer i NP."],
-      ["NP-komplett", "Både NP-hard og i NP."],
-      ["Polynomisk reduksjon", "Vi oversetter et problem til et annet i polynomisk tid, slik at svaret blir det samme."],
-      ["P = NP?", "Det åpne spørsmålet. Den konvensjonelle hypotesen er at P ≠ NP."]
-    ]
+    intro: "Her lærer vi å vurdere hvor vanskelige problemer er. Vi skiller mellom problemer som kan løses raskt, og problemer der vi bare kan sjekke et ja-svar raskt. Mange vanlige problemer ligger i den siste gruppen.",
+    goals: [
+      { code: "M1", tema: [1], text: "Forstå koding (encoding) av en instans" },
+      { code: "M2", tema: [1], text: "Forstå hvorfor løsningen på det binære ryggsekkproblemet ikke er polynomisk" },
+      { code: "M3", tema: [1], text: "Forstå forskjellen på konkrete og abstrakte problemer" },
+      { code: "M4", tema: [1, 3], text: "Forstå representasjonen av beslutningsproblemer som formelle språk" },
+      { code: "M5", tema: [4], text: "Forstå definisjonen av klassene P, NP og co-NP" },
+      { code: "M6", tema: [5], text: "Forstå redusibilitets-relasjonen som relativ vanskegrad" },
+      { code: "M7", prio: true, tema: [6, 8], text: "Forstå definisjonen av NP-hardhet og NP-kompletthet" },
+      { code: "M8", tema: [2, 6], text: "Forstå forholdet mellom NP-hardhet/NP-kompletthet og ulike problemtyper (søkeproblemer, beslutningsproblemer og optimeringsproblemer)" },
+      { code: "M9", tema: [6], text: "Forstå den konvensjonelle hypotesen om forholdet mellom P, NP og NPC" },
+      { code: "M10", tema: [2], text: "Forstå reduksjon begge veier mellom optimering og terskling" },
+      { code: "M11", tema: [2, 8], text: "Forstå reduksjon begge veier mellom søk og beslutning" },
+      { code: "M12", tema: [7], text: "Forstå beviset for at CIRCUIT-SAT er NP-komplett", merk: "Det kreves ikke grundig forståelse av NP-kompletthetsbeviset." }
+    ],
+    note: "Pensum: kap. 34 i CLRS 4. utgave (34.1–34.3), og appendiks E i pensumheftet (ryggsekk). Appendiks B.2 er støttelitteratur. Lysarkene forelesn13.pdf er kilden for pseudokodene. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). Læringsmålene er original ordlyd fra pensumheftet 2026. Øving 13 står i tema 9."
   },
   "14": {
     intro: "Her ser vi på de NP-komplette problemene som er kjent, og hvordan vi viser at et nytt problem er NP-komplett. Det gjør vi ved å redusere et kjent NP-komplett problem til det nye.",
