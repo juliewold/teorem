@@ -139,21 +139,22 @@ export const LEC_OVERVIEW = {
     note: "Pensum: kap. 19 i CLRS 4. utgave (innledning, 19.1 og 19.3) og kap. 21 (Minimum spanning trees). Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. ! markerer prioriterte mål i pensumheftet."
   },
   "10": {
-    intro: "Her ser vi på hvordan vi finner korteste vei fra én node til alle andre, i vektede grafer. Vi må være forsiktige med negative vekter, og derfor finnes det flere algoritmer.",
-    q: "Hvordan finner vi korteste vei fra én node?",
-    rows: [
-      ["RELAX", "Sjekker én kant u → v, og oppdaterer v.d og v.π hvis det finnes en kortere vei."],
-      ["DAG-Shortest-Paths", "Finner korteste veier i en DAG ved å relaxe kantene i topologisk rekkefølge."],
-      ["Topologisk sortering", "En rekkefølge der alle kanter peker framover. Da er inn-kanter behandlet før noden."],
-      ["DP-koblingen", "Estimatet v.d er minimum av u.d + w(u, v) over inn-naboene u, slik i dynamisk programmering."],
-      ["Bellman-Ford", "Går gjennom alle kantene |V| − 1 ganger, og oppdager negative sykler som kan nås fra s."],
-      ["Negativ sykel som kan nås", "Da finnes ingen korteste vei til nodene etter sykelen, og Bellman-Ford svarer FALSE."],
-      ["Dijkstra", "Finner korteste veier når alle kantene er ikke-negative. Tar alltid ut noden med lavest estimat."],
-      ["Prim og Dijkstra", "Begge bruker en prioritetskø, men Prim velger én kant og Dijkstra velger total vei."],
-      ["Korteste vei", "Stien med minst total vekt fra en node til en annen."],
-      ["Korteste-vei-tre", "Et tre som representerer de korteste veiene fra startnoden."],
-      ["PRINT-PATH", "Skriver ut stien fra s til v ved å følge π-pilene bakover."]
-    ]
+    intro: "Her ser vi på hvordan vi finner korteste vei fra én node til alle andre, i vektede grafer. Vi må være forsiktige med negative kanter, og derfor finnes det flere algoritmer. Vi bruker det samme prinsippet i alle tilfellene: RELAX.",
+    q: "Hvordan finner vi korteste vei fra én node til alle andre?",
+    goals: [
+      { code: "J1", tema: [1], text: "Forstå ulike varianter av korteste-vei- eller korteste-sti-problemet (Single-source, single-destination, single-pair, all-pairs)" },
+      { code: "J2", tema: [1], text: "Forstå strukturen til korteste-vei-problemet" },
+      { code: "J3", tema: [1], text: "Forstå at korteste enkel vei (simple path) kan eksistere selv om en negativ sykel hindrer at korteste vei gjør det" },
+      { code: "J4", tema: [1], text: "Forstå reduksjoner mellom korteste enkel vei og lengste enkel vei" },
+      { code: "J5", tema: [1, 6], text: "Forstå hvordan man kan representere et korteste-vei-tre" },
+      { code: "J6", prio: true, tema: [2], text: "Forstå kant-oppdatering (edge relaxation) og Relax" },
+      { code: "J7", tema: [2], text: "Forstå ulike egenskaper ved korteste veier og oppdatering (Triangle inequality, upper-bound property, no-path property, convergence property, path-relaxation property, predecessor-subgraph property)" },
+      { code: "J8", tema: [3], text: "Forstå Bellman-Ford" },
+      { code: "J9", tema: [4], text: "Forstå Dag-Shortest-Paths" },
+      { code: "J10", prio: true, tema: [4], text: "Forstå kobling mellom Dag-Shortest-Paths og dynamisk programmering" },
+      { code: "J11", tema: [5, 6], text: "Forstå Dijkstra, inkl. kjøretid med Fibonacci-haug", merk: "Det forventes ikke at dere skal vite hvordan Fibonacci-hauger fungerer." }
+    ],
+    note: "Pensum: kap. 22 i CLRS 4. utgave (innledning og 22.1–22.3). Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v), med Z4 prioritert. ! markerer prioriterte mål i pensumheftet."
   },
   "11": {
     intro: "Her ser vi på korteste vei mellom alle par av noder. Vi kan kjøre Dijkstra fra hver node, men Floyd-Warshall er ofte enklere og raskere når grafen er tett.",
