@@ -321,3 +321,35 @@ Ved lys bakgrunn (den gule boksen) brukes mørke varianter for kontrast, for eks
 1. Sjekk at ingen to variabler i samme simulering ligger nær hverandre i fargerom (blå/turkis, oransje/brun, gull/gul).
 2. Sjekk kontrast i lys modus, mørk modus, Mac-kodevinduet og den gule boksen.
 3. Sjekk at variabelnavnene i panel, pseudokode, graf og forklaring har samme farge.
+
+## 18. Standard fra forelesning 11 (gjelder kommende forelesninger)
+
+**Matematik i fagteksten har transparent bakgrunn.** Ingen lyse eller mørke bokser rundt formler, tall eller variabler. Kontrasten
+løses med farge, ikke med bakgrunn. Ingen mellomtone i KaTeX kan nå 4,5:1 mot både hvit og mørk bakgrunn, så fargen må byttes med tema.
+
+**Tematilpassede KaTeX-farger, slik det er gjort i forelesning 11:**
+
+1. Lag en fargefil (`lecN-farger.tsx`) med lys og mørk variant for hver variabel, og CSS-tokens (`--cN-*`) for de to modusene.
+2. Bruk en fast mellomtone i KaTeX for hver variabel, for eksempel `\color{#15803d}{d}`. Mellomtonene er definert i `MATHN` i fargefila.
+3. KaTeX skriver fargen som `style="color: rgb(…)"`. Legg en CSS-regel i `forelesninger.css` for hver farge, med attributtvelger og `!important`:
+   `.cN-math .katex [style*="rgb(21, 128, 61)"] { color: var(--cN-d) !important; }`. Gjør `.katex` transparent.
+4. Pakk fagteksten i `<span className="cN-math">`. Ingen `\colorbox`: KaTeX feiler på det i matematikkmodus i denne versjonen.
+5. Kontroller i begge moduser at formelen er lesbar, og at KaTeX-feil er null (`.katex-error`).
+
+**Grafsimuleringer og statiske grafer:**
+
+- **Fast nodeplassering** for hele forelesningen. Tegn grafen uten kryssende kanter der det er mulig (K5 minus en kant er planar).
+- **Roller som ringer**, ikke tekst: i, j og k er fargede ringer rundt nodene.
+- **Relevante veier** er stiplede overlegg oppå vanlige kanter, og de har aldri tall. Verdiene står i matrisen og variabelpanelet.
+- **Virtuelle veier** (som i→k, der det ikke finnes kant) bøyes automatisk, med `routeBend`. Buen skal ikke gå gjennom noder, ringer, markører eller vektetiketter.
+- **Vektetiketter** plasseres per kant (`labelOpts`), og ligger ikke på en kant eller en bue. Statiske figurer kan ha egne sider.
+- **Kodevinduet** fargeleg variabler også med indeks (d_ij, π_ij), med `Mac11`-komponenten. `colorWin` gjenkjenner ikke `d_ij`.
+
+**Overlappkontroll som standard** (kjøres i nettleseren på alle steg, lys og mørk modus, og på alle statiske grafer):
+
+- Tekst mot tekst: bounding-box-overlapp.
+- Tekst mot kant: punkter langs hver `path` og `line` (`getPointAtLength`, transformert med `getScreenCTM`), sjekket mot tekstens bounding box.
+- Tekst mot node: avstand fra nodens sentrum til tekstboksen mot radius.
+- Kant mot node og ring: punkter langs kanten, unntatt endene, sjekket mot radius.
+
+Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet. En tekstboks-kontroll alene er ikke nok.

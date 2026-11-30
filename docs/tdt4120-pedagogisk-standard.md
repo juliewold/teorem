@@ -25,7 +25,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 8 Traversering av grafer | Godkjent av Julie 2026-11-29 med dokumenterte gjenstående avvik: `docs/tdt4120-pensumkontroll-forelesning-8.md`. Lokalt committet i små commits, ikke pushet. |
 | 9 Minimale spenntrær | Godkjent av Julie 2026-11-29 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-9.md`. Lokalt committet i små commits, ikke pushet. |
 | 10 Korteste vei fra én til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-10.md`. Lokalt committet i små commits, ikke pushet. |
-| 11–14 | Ikke startet. Tas i nye chatter, i rekkefølge 11 … 14, etter standarden under. |
+| 11 Korteste vei fra alle til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-11.md`. Lokalt committet i små commits, ikke pushet. |
+| 12–14 | Ikke startet. Tas i nye chatter, i rekkefølge 12 … 14, etter standarden under. |
 | 2a og 2b | Ikke startet. Gjøres etter 14. |
 
 **Ikke begynn på neste forelesning før den forrige er eksplisitt godkjent av Julie.**
@@ -351,3 +352,13 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Kø og neste element må være tydelige.** En kø som ser ut som FIFO, men er sortert etter d, forvirrer. Køen sorteres nå etter d, og neste element markeres.
 - **Visuell kontroll i nettleseren er det som avgjør.** Overlappkontrollen fant bare deler av feilene. Kontrast, tekst utenfor bokser og uklare farger ble funnet ved å se på siden i lys og mørk modus, på Mac og iPad.
 
+
+## Erfaringer fra forelesning 11 (pedagogisk og teknisk)
+
+- **Pensum før algoritmer.** Pensumheftet sier «Innledning og 23.2», så matrisemultiplikasjon (23.1) og Johnsons algoritme (23.3) er ikke pensum. Kapittelhenvisningen i forelesningen var feil, og er rettet. Det skal kontrolleres mot pensumheftet før en algoritme tas med.
+- **Ett eksempel med alle nødvendige egenskaper.** Floyd-Warshall bruker lysarkets fem-nodegraf med to negative kanter. Det gir en kort vei som går gjennom tre mellomnoder, og som bare er tillatt når k = 5. Det viser hvorfor d₁₂ endres først i siste runde.
+- **Figur, matrise og tall i samme steg.** Hver sammenligning viser i, j og k, den gamle verdien, verdien via k, og om den oppdateres. Det er samme tilstand i matrisen, variabelpanelet og den gule boksen.
+- **Hopp mellom k-runder.** Floyd-Warshall har 125 steg. Knappene «Forrige k-runde» og «Neste k-runde» gir tilgang til hver runde uten hundrevis av klikk.
+- **Matematik uten bakgrunnsbokser.** Formler i fagteksten har transparent bakgrunn. En mellomtone kan ikke ha nok kontrast mot både hvit og mørk bakgrunn, så variabelfargen byttes med tema (CSS, se visuell standard, avsnitt 18). Lyse bokser rundt formler er ikke en løsning.
+- **Tabeller bryter lange celler.** Den generelle regelen `white-space: nowrap` gjør at tabeller går utenfor skjermen på iPad. Forelesning 11 bruker `.c11-tab`.
+- **Overlapp i grafer, steg for steg.** Ved et steg-for-steg-skript ble tallene på de stiplede veiene funnet overlappende med vektene i grafen. Tallene står derfor i matrisen og variabelpanelet, ikke ved veiene.
