@@ -107,3 +107,37 @@
     font-size: 0.84rem;
   }
 }
+
+/* Empty cards: not clickable, muted, dashed border. Same layout as active cards. */
+.subject-feature-card.subject-feature-card-empty {
+  cursor: default;
+  border-style: dashed;
+}
+
+.subject-feature-card.subject-feature-card-empty:hover {
+  transform: none;
+  border-color: var(--theme-border, #ece7f5);
+  box-shadow: none;
+}
+
+.subject-feature-card-empty .subject-feature-icon {
+  color: var(--theme-muted, #6b7280);
+}
+
+.subject-feature-card-empty h3 {
+  color: var(--theme-muted, #6b7280);
+}
+
+.subject-feature-empty-text {
+  margin-top: 2px;
+
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .subject-feature-empty-text {
+    font-size: 0.84rem;
+  }
+}
