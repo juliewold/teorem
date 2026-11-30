@@ -1,3 +1,4 @@
+import { N13K33Fig } from "../forelesning-13/lec13-figurer";
 // Migrert fra TDT4120-artifacten (07-lec8-14-eksamenskort.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import { SRC_24A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
@@ -106,8 +107,8 @@ export const EXAM_CARDS_PART_8 = [
     answer: "[[green:Antallet kan gå fra n ned til 1, men også falle mindre, eller være uendret.]] Det avhenger av om den nye kanten lukker en sykel."
   },
   {
-    id: "e25d-20", lecture: 13, later: "Vurderes på nytt i forelesning 13 eller 14 (NP-status). Flyttet ut av forelesning 8", theme: 4, year: 2025, term: "15. desember 2025", oppg: 20,
-    title: "Grafhomomorfi til K3,3", source: SRC_25D,
+    id: "e25d-20", lecture: 13, theme: 6, year: 2025, term: "15. desember 2025", oppg: 20,
+    title: "Grafhomomorfi til K3,3", source: SRC_25D, figure: <N13K33Fig />,
     text: ["For to grafer G og H er en grafhomomorfi f: G → H en funksjon fra G.V til H.V som bevarer naboskap: hvis (u, v) er en kant i G, så er (f(u), f(v)) en kant i H. Det er NP-komplett generelt å avgøre om en homomorfi finnes.", "Anta at H alltid er K3,3. Input er nå bare G, og vi skal avgjøre om det finnes en homomorfi f: G → K3,3. Enten vis at denne begrensede versjonen fortsatt er NP-komplett, eller vis hvordan problemet kan løses i polynomisk tid. Kan du trekke generelle konklusjoner? Forklar."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
