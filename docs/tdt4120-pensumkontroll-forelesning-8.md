@@ -1,5 +1,7 @@
 # Pensumkontroll: forelesning 8 (Traversering av grafer)
 
+> **Oppdatert 2026-11-29 (forelesning 10):** `e20a-4` er flyttet fra `eksamen/lec8-14-eksamenskort.tsx` til `eksamen/lec10-kort.tsx`, under tema 6 (Sammenligning). Se `docs/tdt4120-pensumkontroll-forelesning-10.md`.
+
 **Status: godkjent av Julie 2026-11-29, med de gjenstående avvikene under.** Lokalt committet i små commits. Ikke pushet, merget eller publisert.
 Arbeidsprosessen som ble brukt, er beskrevet i `docs/tdt4120-pedagogisk-standard.md` under «Arbeidsprosess fra forelesning 9».
 

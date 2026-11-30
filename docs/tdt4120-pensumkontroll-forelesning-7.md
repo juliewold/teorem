@@ -1,5 +1,7 @@
 # Pensumkontroll: forelesning 7 (Grådige algoritmer)
 
+> **Oppdatert 2026-11-29 (forelesning 10):** `e25d-11` er flyttet fra `eksamen/lec7-kort.tsx` til `eksamen/lec10-kort.tsx`, under tema 5 (Dijkstra). Se `docs/tdt4120-pensumkontroll-forelesning-10.md`.
+
 Kontrollen er gjort 2026-11-29. Den følger `docs/tdt4120-pensumkontroll-forelesning-6.md` og `docs/tdt4120-pedagogisk-standard.md`.
 **Status: godkjent av Julie 2026-11-29. Lokalt committet i små commits, ikke pushet, merget eller publisert.** Avsluttende oversikt over gjenstående avvik og kortflytting står nederst i dokumentet.
 
