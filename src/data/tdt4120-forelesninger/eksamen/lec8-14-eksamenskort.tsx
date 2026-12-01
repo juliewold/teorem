@@ -749,7 +749,7 @@ export const EXAM_CARDS_PART_8 = [
     answer: "[[green:5 sterke komponenter: {A, B, F, G}, {C}, {D}, {E} og {H}.]]"
   },
   {
-    id: "e24a-8", lecture: 14, theme: 7, year: 2024, term: "5. august 2024", oppg: 8,
+    id: "e24a-8", lecture: 14, theme: 6, year: 2024, term: "5. august 2024", oppg: 8,
     title: "Lengste enkle vei", source: SRC_24A,
     text: ["Du ønsker å finne lengste enkle vei fra node s til node t i en vektet graf. Hvordan kan du gjøre det? Er det tilfeller der metoden ikke vil fungere? Forklar kort."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
