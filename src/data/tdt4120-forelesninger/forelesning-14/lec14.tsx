@@ -9,6 +9,7 @@ import * as React from "react";
 import { SRC_23A, SRC_23D, SRC_25A, SRC_26A } from "../eksamen/lec1-eksamenskort";
 import { ExamSection, rt } from "../shared/felles-komponenter";
 import { N13_EDGES, N13_NODES } from "../forelesning-13/lec13";
+import { N13CookFig } from "../forelesning-13/lec13-figurer";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // Kilde for 2016 des. (oppgave 20 er bekreftet ved å rendere oppgavesiden, side 7 av 8.)
@@ -28,7 +29,7 @@ const K = {
 // Eksamenskort for forelesning 14. Oppgavetekst og fasit er fra løsningsforslagene. Svaralternativene er laget for kortet.
 export const EXAM_CARDS_PART_12 = [
   {
-    id: "e19n-17", lecture: 14, theme: 6, year: 2019, term: "november 2019", oppg: 17,
+    id: "e19n-17", lecture: 14, theme: 7, year: 2019, term: "november 2019", oppg: 17,
     title: "Gløgsund: minimalt spenntre med vekt ≤ k via TSP", source: SRC_19N,
     text: [
       "Din venn Gløgsund vil vite om en graf har et minimalt spenntre med vekt mindre eller lik k, og mener hun har klart å redusere problemet i polynomisk tid til handelsreiseproblemet (TSP). Din andre venn Klokland klarer ikke helt å følge beviset hennes, men mener det umulig kan stemme. Tror du det er mulig? Forklar kort."
@@ -55,7 +56,7 @@ export const EXAM_CARDS_PART_12 = [
     answer: "[[green:Ja, det er mulig.]] Alt i NP reduserer til TSP, så reduksjonen finnes. Men den viser ikke at spenntreproblemet er vanskelig."
   },
   {
-    id: "e23d-9a", lecture: 14, theme: 7, year: 2023, term: "12. desember 2023", oppg: 9,
+    id: "e23d-9a", lecture: 14, theme: 8, year: 2023, term: "12. desember 2023", oppg: 9,
     title: "Spilleliste: vis at problemet er vanskelig", source: SRC_23D,
     text: [
       "Du skal lage en spilleliste som er nøyaktig t sekunder lang. Du har n sanger å velge mellom. Du kan anta at alle sangene varer et helt antall sekunder.",
@@ -168,7 +169,7 @@ export const EXAM_CARDS_PART_12 = [
     answer: "[[green:Reduser fra VERTEX-COVER: én ny node w per kant (u, v), koblet til u og v. Bytt ut w med u eller v. Dermed er DOMINATING-SET NP-komplett.]]"
   },
   {
-    id: "e23a-18", lecture: 14, theme: 2, year: 2023, term: "10. august 2023", oppg: 18,
+    id: "e23a-18", lecture: 14, theme: 1, year: 2023, term: "10. august 2023", oppg: 18,
     title: "Hva er input til kretsen i Cook-Levin?", source: SRC_23A,
     text: [
       "I beviset for at CIRCUIT-SAT er NP-komplett konstrueres en logisk krets som simulerer en datamaskin som utfører en verifikasjonsalgoritme. Hva er input for denne kretsen? Her trenger du ikke beskrive konstante «inputs», bare dem man står fritt til å sette til 0 eller 1 for å løse oppfyllbarhetsproblemet. Du kan svare svært kort."
@@ -193,7 +194,7 @@ export const EXAM_CARDS_PART_12 = [
     answer: "[[green:Sertifikatet y.]] x er innbakt i kretsen, og y er den frie inngangen."
   },
   {
-    id: "e25a-7", lecture: 14, theme: 6, year: 2025, term: "5. august 2025", oppg: 7,
+    id: "e25a-7", lecture: 14, theme: 7, year: 2025, term: "5. august 2025", oppg: 7,
     title: "Euklidsk TSP der noder kan besøkes flere ganger", source: SRC_25A,
     text: [
       "Gløgsund spiller et spill der hun skal utforske et sett med landsbyer. Hun mener det er omtrent som handelsreiseproblemet (TSP), men det er to forskjeller: 1. nodene er punkter i planet, og kostnaden er avstanden i rett linje. 2. Hun kan besøke en node flere ganger.",
@@ -292,7 +293,7 @@ export function N14Graph({ nodes, edges, hi, he, lab, w, h, ew, sw }) {
       {edges.map((e, i) => {
         const p = nodes[e[0]], q = nodes[e[1]];
         const c = E[key(e[0], e[1])];
-        return <line key={"e" + i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={c || "var(--line)"} strokeWidth={c ? 4 : 2} strokeDasharray={ew && ew[i] === "dash" ? "5 4" : undefined} />;
+        return <line key={"e" + i} x1={N14Kant(p, q, 17).x1} y1={N14Kant(p, q, 17).y1} x2={N14Kant(p, q, 17).x2} y2={N14Kant(p, q, 17).y2} stroke={c || "var(--line)"} strokeWidth={c ? 4 : 2} strokeDasharray={ew && ew[i] === "dash" ? "5 4" : undefined} />;
       })}
       {Object.keys(nodes).map(id => {
         const p = nodes[id];
@@ -311,7 +312,7 @@ export function N14Graph({ nodes, edges, hi, he, lab, w, h, ew, sw }) {
 // ---------- Eksempelgrafen fra lysark 83–87 (CLIQUE og VERTEX-COVER) ----------
 // G har 6 noder og 10 kanter. En klikk med 4 noder er {1, 2, 4, 5}. Komplementet Ḡ har 5 kanter.
 // Et nodedekke med 2 noder i Ḡ er {3, 6}. Komplementet av klikken er den uavhengige mengden i Ḡ.
-export const N14_P = { "4": [40, 25], "5": [125, 25], "3": [24, 85], "6": [146, 85], "2": [40, 145], "1": [125, 145] };
+export const N14_P = { "4": [40, 25], "5": [125, 25], "3": [20, 95], "6": [146, 85], "2": [40, 145], "1": [125, 145] };
 export const N14_G = [["4", "5"], ["4", "3"], ["4", "2"], ["4", "1"], ["5", "1"], ["5", "2"], ["3", "6"], ["3", "1"], ["6", "2"], ["2", "1"]];
 export const N14_GBAR = [["1", "6"], ["2", "3"], ["3", "5"], ["4", "6"], ["5", "6"]];
 export const N14_CLIQUE_G = ["1", "2", "4", "5"];
@@ -400,74 +401,71 @@ export function N14ChainFig() {
   );
 }
 
+// ---------- Hjelp: linjer som starter og slutter ved kanten av nodene ----------
+// Linjer går ikke over bokstavene i nodene. Radien er den samme som nodene i figuren (r).
+function N14Kant(p, q, r) {
+  const dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy);
+  return { x1: p[0] + dx / d * r, y1: p[1] + dy / d * r, x2: q[0] - dx / d * r, y2: q[1] - dy / d * r };
+}
+
 // ---------- CIRCUIT-SAT og SAT ----------
-// Krets for CIRCUIT-SAT. Den er et lite eksempel: y = (x1 ∨ x2) ∧ ¬x3.
-export function N14SmallCircuitFig({ hi }) {
-  const H = hi || {};
-  const wire = { stroke: "#64748b", strokeWidth: 2, fill: "none" };
-  const gate = (x, y, w, h, t, key) => (
-    <g key={key}>
-      <rect x={x} y={y} width={w} height={h} rx="8" style={{ fill: "var(--surface)", stroke: H[key] || "var(--fg)", strokeWidth: 2.5 }} />
-      <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{t}</text>
+// Krets for CIRCUIT-SAT (lysark 32–40). Eksempel: y = (x1 ∨ x2) ∧ ¬x3.
+// Figuren bygges steg for steg: signalene får navn, hver port blir en likhet, og til slutt kreves y = 1.
+export const N14_CIRC_STEPS = [
+  "Kretsen $y = (x_1 \\vee x_2) \\wedge \\neg x_3$. Spørsmålet: finnes en inngang der utgangen $y$ blir $1$?",
+  "Signalene får navn: $x_1$, $x_2$, $x_3$, og de indre signalene $g_1$ og $g_2$. Hver port skal bli en sammenheng mellom signalene.",
+  "OR-porten gir likheten $g_1 \\leftrightarrow (x_1 \\vee x_2)$. Den blir ett lite ledd i formelen.",
+  "NOT-porten gir $g_2 \\leftrightarrow \\neg x_3$.",
+  "AND-porten gir $y \\leftrightarrow (g_1 \\wedge g_2)$. Hver port gir bare et konstant antall ledd.",
+  "Vi krever at utgangen er $1$: legg til leddet $y$. Da er $\\varphi$ sann nøyaktig når kretsen gir $1$ ut."
+];
+
+function N14SmallCircuitFig({ step }) {
+  const gra = "#64748b";
+  const wire = (on, col) => ({ stroke: on ? col : gra, strokeWidth: on ? 4 : 2, fill: "none" });
+  const gate = (x, y, w, h, t, on, col) => (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx="8" style={{ fill: "var(--surface)", stroke: on ? col : "var(--fg)", strokeWidth: on ? 4 : 2.5 }} />
+      <text data-role="label" x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{t}</text>
     </g>
   );
-  const sig = (x, y, t, key) => (
-    <g key={key}>
-      <circle cx={x} cy={y} r="15" style={{ fill: "var(--surface)", stroke: H[key] || "var(--fg)", strokeWidth: 2.5 }} />
-      <text x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>{t}</text>
+  const sig = (x, y, t) => (
+    <g>
+      <circle cx={x} cy={y} r="15" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2.5 }} />
+      <text data-role="label" x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>{t}</text>
     </g>
   );
+  const eq = (y, t, on, col) => (on ? <text data-role="label" x="180" y={y} textAnchor="middle" style={{ fill: col || "var(--fg)", fontSize: 13, fontWeight: 700 }}>{t}</text> : null);
   return (
-    <svg viewBox="0 0 360 180" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Krets med OR, NOT og AND">
-      {sig(24, 40, "x1", "x1")}
-      {sig(24, 100, "x2", "x2")}
-      {sig(24, 150, "x3", "x3")}
-      {gate(110, 30, 60, 40, "OR", "g1")}
-      {gate(110, 124, 60, 36, "NOT", "g2")}
-      {gate(220, 70, 60, 40, "AND", "y")}
-      <path d="M39,40 H110" style={wire} />
-      <path d="M39,100 H100 V60 H110" style={wire} />
-      <path d="M39,150 H110" style={wire} />
-      <path d="M170,50 H190 V80 H220" style={wire} />
-      <path d="M170,142 H195 V108 H220" style={wire} />
-      <path d="M280,90 H330" style={{ stroke: K.ok, strokeWidth: 3, fill: "none" }} />
-      <text x="338" y="95" style={{ fill: K.ok, fontSize: 14, fontWeight: 800 }}>y</text>
-      <text x="140" y="22" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>g1</text>
-      <text x="140" y="172" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>g2</text>
+    <svg viewBox="0 0 360 260" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Krets med OR, NOT og AND. Signalene får navn, og hver port blir en likhet.">
+      {sig(24, 40, "x1")}
+      {sig(24, 100, "x2")}
+      {sig(24, 150, "x3")}
+      {gate(110, 30, 60, 40, "OR", step === 2, NODE.ok)}
+      {gate(110, 124, 60, 36, "NOT", step === 3, NODE.ok)}
+      {gate(220, 70, 60, 40, "AND", step === 4, NODE.npc)}
+      <path data-role="line" d="M39,40 H110" style={wire(false)} />
+      <path data-role="line" d="M39,100 H100 V60 H110" style={wire(false)} />
+      <path data-role="line" d="M39,150 H110" style={wire(false)} />
+      <path data-role="line" d="M170,50 H190 V80 H220" style={wire(false)} />
+      <path data-role="line" d="M170,142 H195 V108 H220" style={wire(false)} />
+      <path data-role="line" d="M280,90 H330" style={wire(step === 5, NODE.ok)} />
+      <text data-role="label" x="338" y="95" style={{ fill: step === 5 ? NODE.ok : "var(--fg)", fontSize: 14, fontWeight: 800 }}>y</text>
+      {step >= 1 && <text data-role="label" x="180" y="42" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}>g1</text>}
+      {step >= 1 && <text data-role="label" x="182" y="134" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}>g2</text>}
+      {eq(200, "g1 ↔ x1 ∨ x2", step >= 2)}
+      {eq(218, "g2 ↔ ¬x3", step >= 3)}
+      {eq(236, "y ↔ g1 ∧ g2", step >= 4)}
+      {eq(254, "y = 1: kretsen gir 1 ut", step >= 5, NODE.ok)}
     </svg>
   );
 }
 
-// Trinn for CIRCUIT-SAT → SAT. Hvert signal blir en variabel, og hver port blir ett ledd.
-export const N14_CIRC_STEPS = [
-  "Kretsen $y = (x_1 \\vee x_2) \\wedge \\neg x_3$. Spørsmålet: finnes en inngang der utgangen $y$ blir $1$?",
-  "Gi hvert signal sin egen variabel: $x_1, x_2, x_3, g_1, g_2$ og $y$. Hver port er nå en sammenheng mellom variablene.",
-  "Hver port blir ett lite ledd: $g_1 \\leftrightarrow (x_1 \\vee x_2)$, $g_2 \\leftrightarrow \\neg x_3$ og $y \\leftrightarrow (g_1 \\wedge g_2)$.",
-  "Krev at utgangen er $1$: legg til leddet $y$. Da er $\\varphi = y \\wedge (g_1 \\leftrightarrow (x_1 \\vee x_2)) \\wedge (g_2 \\leftrightarrow \\neg x_3) \\wedge (y \\leftrightarrow (g_1 \\wedge g_2))$.",
-  "$\\varphi$ er sann nøyaktig når kretsen gir $1$ ut. Hver port gir bare et konstant antall ledd, så reduksjonen er polynomisk."
-];
-
 export function N14CircuitStepper() {
-  const formulas = [
-    <span key="a">{rt("$y = (x_1 \\vee x_2) \\wedge \\neg x_3$")}</span>,
-    <span key="b">{rt("variablene: $x_1, x_2, x_3, g_1, g_2, y$")}</span>,
-    <span key="c">{rt("$g_1 \\leftrightarrow (x_1 \\vee x_2)$, $g_2 \\leftrightarrow \\neg x_3$, $y \\leftrightarrow (g_1 \\wedge g_2)$")}</span>,
-    <span key="d">{rt("$\\varphi = y \\wedge (g_1 \\leftrightarrow (x_1 \\vee x_2)) \\wedge (g_2 \\leftrightarrow \\neg x_3) \\wedge (y \\leftrightarrow (g_1 \\wedge g_2))$")}</span>,
-    <span key="e">{rt("$\\varphi$ er sann nøyaktig når kretsen gir $1$ ut")}</span>
-  ];
-  const hi = [{}, { x1: K.ok, x2: K.ok, x3: K.ok }, { g1: K.nph, g2: K.nph }, { y: K.npc }, { y: K.ok }];
-  return (
-    <N14Stepper label="CIRCUIT-SAT → SAT" steps={N14_CIRC_STEPS} render={(i) => (
-      <div>
-        <N14SmallCircuitFig hi={hi[i]} />
-        <div className="small" style={{ marginTop: 4, textAlign: "center" }}>{formulas[i]}</div>
-      </div>
-    )} />
-  );
+  return <N14Stepper label="CIRCUIT-SAT → SAT" steps={N14_CIRC_STEPS} render={(i) => <N14SmallCircuitFig step={i} />} />;
 }
 
 // ---------- SAT og 3-CNF-SAT ----------
-// Tre små figurer for AND, OR og NOT, med sannhetsverdier. Brukes før CNF-definisjonen.
 export function N14LogicFig() {
   const cell = { textAlign: "center", padding: "2px 8px", fontWeight: 700 };
   const cellV = (v) => ({ ...cell, color: v === 1 ? K.ok : K.bad });
@@ -488,25 +486,68 @@ export function N14LogicFig() {
   );
 }
 
-// Eksempelet fra lysark 30: φ = ((x1 → x2) ∨ ¬((¬x1 ↔ x3) ∨ x4)) ∧ ¬x2.
+// Syntakstreet for φ = ((x1 → x2) ∨ ¬((¬x1 ↔ x3) ∨ x4)) ∧ ¬x2 (lysark 30 og 47–60).
+// Hver indre node får en variabel y1 … y6. Likhetene legges til på høyre side, én gruppe per steg.
+const SAT_NODER = {
+  y1: { x: 150, y: 28, op: "∧" }, y2: { x: 90, y: 88, op: "∨" }, y3: { x: 40, y: 148, op: "→" },
+  y4: { x: 160, y: 148, op: "¬" }, y5: { x: 160, y: 208, op: "∨" }, y6: { x: 110, y: 268, op: "↔" }
+};
+const SAT_BLAD = {
+  "¬x2": { x: 215, y: 88 }, x1: { x: 20, y: 208 }, x2: { x: 60, y: 208 }, x4: { x: 210, y: 268 },
+  "¬x1": { x: 80, y: 320 }, x3: { x: 140, y: 320 }
+};
+const SAT_KANTER = [["y1", "y2"], ["y1", "¬x2"], ["y2", "y3"], ["y2", "y4"], ["y3", "x1"], ["y3", "x2"], ["y4", "y5"], ["y5", "y6"], ["y5", "x4"], ["y6", "¬x1"], ["y6", "x3"]];
+const SAT_LIKHETER = [
+  { y: 40, t: "y1 ↔ y2 ∧ ¬x2", gruppe: 2 }, { y: 62, t: "y2 ↔ y3 ∨ y4", gruppe: 2 },
+  { y: 104, t: "y3 ↔ x1 → x2", gruppe: 3 }, { y: 126, t: "y4 ↔ ¬y5", gruppe: 3 },
+  { y: 168, t: "y5 ↔ y6 ∨ x4", gruppe: 4 }, { y: 190, t: "y6 ↔ ¬x1 ↔ x3", gruppe: 4 }
+];
+const SAT_GRUPPE = { y1: 2, y2: 2, y3: 3, y4: 3, y5: 4, y6: 4 };
+
+function N14SatTreeFig({ step }) {
+  const pos = (id) => SAT_NODER[id] || SAT_BLAD[id];
+  const ferdig = (id) => SAT_GRUPPE[id] !== undefined && SAT_GRUPPE[id] <= step;
+  return (
+    <svg viewBox="0 0 360 340" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Syntakstreet for formelen, med en variabel per indre node og likheter for hver node">
+      {SAT_KANTER.map(([a, b], i) => {
+        const e = N14Kant([pos(a).x, pos(a).y], [pos(b).x, pos(b).y], 16);
+        return <line key={"k" + i} data-role="line" x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} style={{ stroke: "#64748b", strokeWidth: 2 }} />;
+      })}
+      {Object.keys(SAT_NODER).map(id => {
+        const n = SAT_NODER[id];
+        const on = ferdig(id);
+        return (
+          <g key={id}>
+            <circle cx={n.x} cy={n.y} r="15" style={{ fill: "var(--surface)", stroke: on ? NODE.ok : "var(--fg)", strokeWidth: on ? 4 : 2 }} />
+            <text data-role="label" x={n.x} y={n.y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 800 }}>{n.op}</text>
+            {step >= 1 && <text data-role="label" x={n.x + 20} y={n.y + 4} style={{ fill: on ? NODE.ok : "var(--fg)", fontSize: 13, fontWeight: 800 }}>{id}</text>}
+          </g>
+        );
+      })}
+      {Object.keys(SAT_BLAD).map(id => {
+        const b = SAT_BLAD[id];
+        return (
+          <g key={id}>
+            <circle cx={b.x} cy={b.y} r="16" style={{ fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 1.5 }} />
+            <text data-role="label" x={b.x} y={b.y + 4} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11, fontWeight: 700 }}>{id}</text>
+          </g>
+        );
+      })}
+      {SAT_LIKHETER.map((l, i) => (step >= l.gruppe ? <text key={i} data-role="label" x="268" y={l.y} style={{ fill: NODE.ok, fontSize: 11, fontWeight: 700 }}>{l.t}</text> : null))}
+    </svg>
+  );
+}
+
 export const N14_SAT_STEPS = [
-  "Formelen φ = ((x1 → x2) ∨ ¬((¬x1 ↔ x3) ∨ x4)) ∧ ¬x2 er ikke i CNF, fordi ∨ og ¬ ligger innpakket rundt andre ledd.",
-  "Syntakstreet: gi hver delformel en ny variabel y1 … y6. Da blir φ′ en konjunksjon av likheter: y1 ∧ (y1 ↔ (y2 ∧ ¬x2)) ∧ (y2 ↔ (y3 ∨ y4)) ∧ (y3 ↔ (x1 → x2)) ∧ (y4 ↔ ¬y5) ∧ (y5 ↔ (y6 ∨ x4)) ∧ (y6 ↔ (¬x1 ↔ x3)).",
-  "CNF: hver likhet har høyst tre variabler, så vi skriver den som CNF med sannhetstabell. Hver likhet får da et lite antall ledd.",
-  "3-CNF: ledd med færre enn tre literaler får en ekstra variabel p, og vi bruker to ledd: (a ∨ b) blir (a ∨ b ∨ p) ∧ (a ∨ b ∨ ¬p). Da er φ‴ i 3-CNF, og den er sann nøyaktig når φ er sann."
+  "φ = ((x1 → x2) ∨ ¬((¬x1 ↔ x3) ∨ x4)) ∧ ¬x2 er ikke i CNF, fordi ∨ og ¬ ligger innpakket rundt andre ledd. Figuren viser syntakstreet.",
+  "Hver indre node får en ny variabel y1 … y6. Da kan φ skrives som en konjunksjon av likheter.",
+  "Rot og ∨-noden: y1 ↔ (y2 ∧ ¬x2) og y2 ↔ (y3 ∨ y4). De grønne nodene er ferdige.",
+  "Implikasjonen og negasjonen: y3 ↔ (x1 → x2) og y4 ↔ ¬y5.",
+  "De siste: y5 ↔ (y6 ∨ x4) og y6 ↔ (¬x1 ↔ x3). Hver likhet har høyst tre variabler, og kan skrives som CNF med sannhetstabell."
 ];
 
 export function N14SatStepper() {
-  return (
-    <N14Stepper label="SAT → 3-CNF-SAT" steps={N14_SAT_STEPS} render={(i) => (
-      <div className="small" style={{ fontSize: 14, lineHeight: 1.6, textAlign: "center" }}>
-        {i === 0 && rt("$\\varphi = ((x_1 \\to x_2) \\vee \\neg((\\neg x_1 \\leftrightarrow x_3) \\vee x_4)) \\wedge \\neg x_2$")}
-        {i === 1 && rt("$y_1 \\wedge (y_1 \\leftrightarrow (y_2 \\wedge \\neg x_2)) \\wedge (y_2 \\leftrightarrow (y_3 \\vee y_4)) \\wedge (y_3 \\leftrightarrow (x_1 \\to x_2)) \\wedge (y_4 \\leftrightarrow \\neg y_5) \\wedge (y_5 \\leftrightarrow (y_6 \\vee x_4)) \\wedge (y_6 \\leftrightarrow (\\neg x_1 \\leftrightarrow x_3))$")}
-        {i === 2 && rt("Hver likhet blir CNF med sannhetstabell, og hver likhet har høyst $3$ variabler.")}
-        {i === 3 && rt("$(a \\vee b) \\to (a \\vee b \\vee p) \\wedge (a \\vee b \\vee \\neg p)$, der $p$ er en ny variabel")}
-      </div>
-    )} />
-  );
+  return <N14Stepper label="SAT → 3-CNF-SAT" steps={N14_SAT_STEPS} render={(i) => <N14SatTreeFig step={i} />} />;
 }
 
 export function N14ThreeCnfFig() {
@@ -522,10 +563,11 @@ export function N14ThreeCnfFig() {
 
 // ---------- 3-CNF-SAT → CLIQUE ----------
 // Eksempelet fra lysark 70: φ = (x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ x2 ∨ x3) ∧ (x1 ∨ x2 ∨ x3).
+// Plasseringen er valgt slik at ingen kant går over en annen node.
 export const N14_LIT = [
-  { id: "A1", t: "x1", c: 0, p: [60, 40] }, { id: "A2", t: "¬x2", c: 0, p: [60, 110] }, { id: "A3", t: "¬x3", c: 0, p: [60, 180] },
-  { id: "B1", t: "¬x1", c: 1, p: [180, 40] }, { id: "B2", t: "x2", c: 1, p: [180, 110] }, { id: "B3", t: "x3", c: 1, p: [180, 180] },
-  { id: "C1", t: "x1", c: 2, p: [300, 40] }, { id: "C2", t: "x2", c: 2, p: [300, 110] }, { id: "C3", t: "x3", c: 2, p: [300, 180] }
+  { id: "A1", t: "x1", c: 0, p: [60, 40] }, { id: "A2", t: "¬x2", c: 0, p: [60, 80] }, { id: "A3", t: "¬x3", c: 0, p: [60, 120] },
+  { id: "B1", t: "¬x1", c: 1, p: [180, 40] }, { id: "B2", t: "x2", c: 1, p: [180, 160] }, { id: "B3", t: "x3", c: 1, p: [180, 200] },
+  { id: "C1", t: "x1", c: 2, p: [300, 80] }, { id: "C2", t: "x2", c: 2, p: [300, 120] }, { id: "C3", t: "x3", c: 2, p: [300, 160] }
 ];
 // Kant mellom literaler i ulike ledd, unntatt motsatte literaler (x og ¬x).
 export const N14_LIT_EDGES = (() => {
@@ -543,93 +585,28 @@ export const N14_LIT_EDGES = (() => {
 // Klikken med k = 3 noder: ¬x2 (ledd 1), x3 (ledd 2) og x3 (ledd 3). Den gir x2 = 0 og x3 = 1, og x1 er fri.
 export const N14_LIT_CLIQUE = ["A2", "B3", "C3"];
 
-export const N14_CLIQUE_STEPS = [
-  "Formelen φ = (x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ x2 ∨ x3) ∧ (x1 ∨ x2 ∨ x3). Den har k = 3 ledd, så vi leter etter en klikk med 3 noder.",
-  "Lag én node for hver literal, og grupper dem etter ledd. Det blir 9 noder. Ingen kanter innen samme ledd.",
-  "Legg til kanter mellom literaler i ulike ledd, unntatt motsatte literaler som x1 og ¬x1. En klikk kan da bare velge literaler som kan være sanne samtidig.",
-  "En klikk med 3 noder: ¬x2, x3 og x3. Den gir x2 = 0 og x3 = 1, og da er alle ledd sanne. Omvendt: en tilordning som gjør φ sann, gir én sann literal per ledd, og de danner en klikk."
-];
-
-export function N14CliqueStepper() {
+function N14CliqueFig({ step }) {
+  const P = Object.fromEntries(N14_LIT.map(v => [v.id, v.p]));
+  const gruppe = (e) => N14_LIT.find(v => v.id === e[0]).c + N14_LIT.find(v => v.id === e[1]).c;
+  // Kanter vises ledd for ledd: 1–2 (sum 1), 1–3 (sum 2), 2–3 (sum 3).
+  const synlige = N14_LIT_EDGES.filter(e => step >= 2 + (gruppe(e) === 1 ? 0 : gruppe(e) === 2 ? 1 : 2));
+  const klikkKant = (e) => N14_LIT_CLIQUE.includes(e[0]) && N14_LIT_CLIQUE.includes(e[1]);
   return (
-    <N14Stepper label="3-CNF-SAT → CLIQUE" steps={N14_CLIQUE_STEPS} render={(i) => (
-      <div>
-        <N14Graph
-          nodes={Object.fromEntries(N14_LIT.map(v => [v.id, v.p]))}
-          edges={i >= 2 ? N14_LIT_EDGES : []}
-          lab={Object.fromEntries(N14_LIT.map(v => [v.id, v.t]))}
-          hi={i === 3 ? Object.fromEntries(N14_LIT_CLIQUE.map(v => [v, K.ok])) : {}}
-          he={i === 3 ? { "A2|B3": K.ok, "A2|C3": K.ok, "B3|C3": K.ok } : {}}
-          w={360} h={210}
-        />
-        <div className="small muted" style={{ display: "flex", justifyContent: "space-around", maxWidth: 380, margin: "0 auto" }}>
-          <span>ledd 1</span><span>ledd 2</span><span>ledd 3</span>
-        </div>
-      </div>
-    )} />
-  );
-}
-
-// ---------- CLIQUE → VERTEX-COVER ----------
-export const N14_VC_STEPS = [
-  "G har en klikk med k = 4 noder: {1, 2, 4, 5}. Alle de 6 parene er kanter i G.",
-  "Ḡ er komplementet: den har en kant der G ikke har det. Klikken i G er uavhengig i Ḡ, altså ingen kanter mellom dem i Ḡ.",
-  "Da utgjør de andre nodene, {3, 6}, et nodedekke i Ḡ: hver kant i Ḡ må ha et endepunkt utenfor den uavhengige mengden.",
-  "Generelt: G har en k-klikk hvis og bare hvis Ḡ har et nodedekke med |V| − k noder. Her er |V| − k = 6 − 4 = 2."
-];
-
-export function N14VcStepper() {
-  return (
-    <N14Stepper label="CLIQUE → VERTEX-COVER" steps={N14_VC_STEPS} render={(i) => (
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
-        <div style={{ textAlign: "center" }}>
-          <div className="small muted">G</div>
-          <N14CliqueVcFig mode="G" />
-        </div>
-        <div style={{ textAlign: "center" }}>
-          <div className="small muted">Ḡ</div>
-          <N14CliqueVcFig mode="GBAR" />
-        </div>
-      </div>
-    )} />
-  );
-}
-
-// ---------- VERTEX-COVER → HAM-CYCLE (idé) ----------
-// Lysark 94–119. Hver kant uv blir en widget. En hamiltonsykel må gå gjennom widgeten, og den kan bare gjøre det
-// på tre måter: via u-siden (vi velger u), via v-siden (vi velger v), eller via begge sider (vi velger begge).
-// Figuren og den skriftlige forklaringen er et forenklet bilde av konstruksjonen. CLRS 34.5.3 har den fulle versjonen.
-export const N14_HAM_STEPS = [
-  "Vi reduserer fra VERTEX-COVER: har G et nodedekke med k noder? Her er svaret ja, med {3, 6} i Ḡ.",
-  "En widget for hver kant uv. Hamiltonsykelen må gå gjennom widgeten. Den kan gjøre det via u-siden (velg u), via v-siden (velg v) eller via begge sider (velg begge).",
-  "Hver node v får en liste med widgetene til kantene ut av v. Listen kobles i kjede, slik at sykelen kan gå gjennom hele listen. Da er alle kantene til v dekket.",
-  "k selektornoder må besøkes av sykelen. Hver selektor velger én liste, og de valgte nodene blir et nodedekke.",
-  "Ja ⇔ ja: en hamiltonsykel gir et nodedekke, og et nodedekke gir en hamiltonsykel. Konstruksjonen er polynomisk."
-];
-
-function N14WidgetFig({ step }) {
-  const panels = [
-    { t: "via u-siden", chosen: ["u"], left: true, right: false },
-    { t: "via begge", chosen: ["u", "v"], left: true, right: true },
-    { t: "via v-siden", chosen: ["v"], left: false, right: true }
-  ];
-  const hl = (on) => ({ stroke: on ? NODE.ok : "#64748b", strokeWidth: on ? 4 : 2, fill: "none" });
-  return (
-    <svg viewBox="0 0 360 200" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Widgeten dekket på tre måter: via u, begge eller v">
-      {panels.map((p, i) => {
-        const cx = 60 + i * 120;
+    <svg viewBox="0 0 360 255" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Graf med én node per literal i formelen, og kanter mellom literaler i ulike ledd">
+      {step >= 1 && [["ledd 1", 60], ["ledd 2", 180], ["ledd 3", 300]].map(([t, x]) => (
+        <text key={t} data-role="label" x={x} y="245" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}>{t}</text>
+      ))}
+      {synlige.map((e, i) => {
+        const k = N14Kant(P[e[0]], P[e[1]], 17);
+        const on = step >= 5 && klikkKant(e);
+        return <line key={"e" + i} data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={{ stroke: on ? NODE.ok : "#64748b", strokeWidth: on ? 4 : 1.6 }} />;
+      })}
+      {step >= 1 && N14_LIT.map(v => {
+        const on = step >= 5 && N14_LIT_CLIQUE.includes(v.id);
         return (
-          <g key={i}>
-            <rect x={cx - 28} y="30" width="56" height="50" rx="8" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-            <text x={cx} y="60" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>uv</text>
-            <path d={"M" + (cx - 18) + ",8 V30 M" + (cx - 18) + ",80 V98"} style={hl(p.left)} />
-            <path d={"M" + (cx + 18) + ",8 V30 M" + (cx + 18) + ",80 V98"} style={hl(p.right)} />
-            <circle cx={cx - 14} cy="125" r="11" style={{ fill: p.chosen.includes("u") ? NODE.ok : "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.5 }} />
-            <text x={cx - 14} y="129" textAnchor="middle" style={{ fill: p.chosen.includes("u") ? "#ffffff" : "var(--fg)", fontSize: 11, fontWeight: 800 }}>u</text>
-            <circle cx={cx + 14} cy="125" r="11" style={{ fill: p.chosen.includes("v") ? NODE.ok : "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.5 }} />
-            <text x={cx + 14} y="129" textAnchor="middle" style={{ fill: p.chosen.includes("v") ? "#ffffff" : "var(--fg)", fontSize: 11, fontWeight: 800 }}>v</text>
-            <text x={cx} y="162" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>{p.t}</text>
-            <text x={cx} y="182" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{"velger " + p.chosen.join(" og ")}</text>
+          <g key={v.id}>
+            <circle cx={v.p[0]} cy={v.p[1]} r="17" style={{ fill: on ? NODE.ok : "var(--surface)", stroke: on ? NODE.ok : "var(--fg)", strokeWidth: 2 }} />
+            <text data-role="label" x={v.p[0]} y={v.p[1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : "var(--fg)", fontSize: 12, fontWeight: 800 }}>{v.t}</text>
           </g>
         );
       })}
@@ -637,49 +614,147 @@ function N14WidgetFig({ step }) {
   );
 }
 
-function N14HamWidget({ mode }) {
-  const wire = { stroke: "#64748b", strokeWidth: 2, fill: "none" };
-  const on = { stroke: NODE.ok, strokeWidth: 4, fill: "none" };
+export const N14_CLIQUE_STEPS = [
+  "Formelen φ = (x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ x2 ∨ x3) ∧ (x1 ∨ x2 ∨ x3). Den har k = 3 ledd, så vi leter etter en klikk med 3 noder.",
+  "Én node per literal, gruppert etter ledd. Det blir 9 noder. Ingen kanter ennå.",
+  "Kanter mellom ledd 1 og ledd 2, unntatt motsatte literaler som x1 og ¬x1.",
+  "Kanter mellom ledd 1 og ledd 3.",
+  "Kanter mellom ledd 2 og ledd 3. Motsatte literaler, for eksempel x2 og ¬x2, får ingen kant mellom seg.",
+  "En klikk med 3 noder: ¬x2, x3 og x3, én fra hvert ledd. Den gir x2 = 0 og x3 = 1, og da er alle ledd sanne."
+];
+
+export function N14CliqueStepper() {
+  return <N14Stepper label="3-CNF-SAT → CLIQUE" steps={N14_CLIQUE_STEPS} render={(i) => <N14CliqueFig step={i} />} />;
+}
+
+// ---------- CLIQUE → VERTEX-COVER ----------
+// Grafen G fra lysark 83–87. Klikken {1, 2, 4, 5} blir uavhengig i komplementet Ḡ, og {3, 6} blir nodedekket der.
+function N14VcFig({ step }) {
+  const P = Object.fromEntries(Object.keys(N14_P).map(k => [k, k === "3" ? [20, 95] : N14_P[k]]));
+  const klikk = (e) => N14_CLIQUE_G.includes(e[0]) && N14_CLIQUE_G.includes(e[1]);
+  const dekker = (e) => N14_COVER.includes(e[0]) || N14_COVER.includes(e[1]);
+  const kant = (p, q, col, w, op) => {
+    const k = N14Kant(P[p], P[q], 17);
+    return <line data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={{ stroke: col, strokeWidth: w, opacity: op }} />;
+  };
   return (
-    <svg viewBox="0 0 360 180" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Nabolister og selektorer for VERTEX-COVER-reduksjonen">
-      {mode === "lists" && (
-        <g>
-          {[0, 1, 2].map(i => (
-            <rect key={i} x={40 + i * 100} y="40" width="60" height="50" rx="8" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-          ))}
-          <text x="70" y="70" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>uv</text>
-          <text x="170" y="70" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>vx</text>
-          <text x="270" y="70" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>xw</text>
-          <path d="M100,65 H110 M200,65 H210" style={on} />
-          <text x="180" y="120" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>nabolisten til x: sykelen går gjennom alle widgetene</text>
-        </g>
-      )}
-      {mode === "selectors" && (
-        <g>
-          <circle cx="90" cy="50" r="18" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2.5 }} />
-          <text x="90" y="55" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>1</text>
-          <circle cx="270" cy="50" r="18" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2.5 }} />
-          <text x="270" y="55" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>2</text>
-          <rect x="60" y="100" width="240" height="40" rx="8" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-          <text x="180" y="125" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>listen til én valgt node</text>
-          <path d="M90,68 V100 M270,68 V100" style={on} />
-        </g>
-      )}
+    <svg viewBox="0 0 175 175" width="100%" style={{ display: "block", maxWidth: 260, margin: "0 auto" }} role="img" aria-label="Graf G med klikken 1, 2, 4 og 5, og komplementet Ḡ der nodene 3 og 6 dekker alle kantene">
+      {step <= 1 && N14_G.map((e, i) => <g key={"g" + i}>{kant(e[0], e[1], step === 1 && klikk(e) ? NODE.ok : "#94a3b8", step === 1 && klikk(e) ? 4 : 1.6, 1)}</g>)}
+      {step === 2 || step === 3 ? N14_G.map((e, i) => <g key={"gf" + i}>{kant(e[0], e[1], "var(--line)", 1.2, 0.5)}</g>) : null}
+      {step >= 2 && N14_GBAR.map((e, i) => <g key={"b" + i}>{kant(e[0], e[1], step >= 3 ? NODE.npc : NODE.amber, 2.5, 1)}</g>)}
+      {Object.keys(P).map(id => {
+        const green = step >= 1 && N14_CLIQUE_G.includes(id);
+        const pink = step >= 3 && N14_COVER.includes(id);
+        const fill = pink ? NODE.npc : green ? NODE.ok : "var(--surface)";
+        const txt = fill === "var(--surface)" ? "var(--fg)" : "#ffffff";
+        return (
+          <g key={id}>
+            <circle cx={P[id][0]} cy={P[id][1]} r="17" style={{ fill, stroke: "var(--fg)", strokeWidth: 2 }} />
+            <text data-role="label" x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: txt, fontSize: 13, fontWeight: 800 }}>{id}</text>
+          </g>
+        );
+      })}
     </svg>
   );
 }
 
-export function N14HamStepper() {
+export const N14_VC_STEPS = [
+  "G har 6 noder og 10 kanter. Den har en klikk med k = 4 noder, {1, 2, 4, 5}.",
+  "Klikken er markert i grønt. Alle de 6 parene i klikken er kanter i G.",
+  "Komplementet Ḡ har en kant der G ikke har det. Vi tegner Ḡ i oransje, og G blir svak.",
+  "Klikken er en uavhengig mengde i Ḡ: ingen kanter mellom 1, 2, 4 og 5. Nodene 3 og 6 dekker alle kantene i Ḡ, så de er et nodedekke.",
+  "Bare Ḡ: nodedekket {3, 6} har |V| − k = 6 − 4 = 2 noder. G har en 4-klikk akkurat når Ḡ har et nodedekke med 2 noder."
+];
+
+export function N14VcStepper() {
+  return <N14Stepper label="CLIQUE → VERTEX-COVER" steps={N14_VC_STEPS} render={(i) => <N14VcFig step={i} />} />;
+}
+
+// ---------- VERTEX-COVER → HAM-CYCLE: widgeter, nabolister og selektorer (lysark 94–115) ----------
+// Lysark 96–98: widgeten har tre måter å bli gjennomgått på. Lysark 104–113: nabolisten for x og selektorene.
+// Figuren er et forenklet bilde av lysark 94–115. CLRS 34.5.3 har den fulle konstruksjonen.
+export const N14_VCHAM_STEPS = [
+  "En widget for kanten uv. Hamiltonsykelen må gå gjennom widgeten. Den har en side mot u og en side mot v.",
+  "Sykelen kan gå via u-siden. Da velger vi u.",
+  "Sykelen kan gå via v-siden. Da velger vi v.",
+  "Sykelen kan gå via begge sider. Da velger vi både u og v.",
+  "Nabolisten for x: widgeten xu er den første i listen. Listen består av widgetene til kantene ut av x.",
+  "Vi kobler vx etter xu. Den siste innretningen i listen kobles til den første i neste.",
+  "Så kobler vi xw etter vx. Nå går sykelen gjennom hele listen.",
+  "Selektorene 1 og 2 kobles til første og siste widget i listen. Selektor i representerer den i-ende noden i nodedekket.",
+  "Sykelen velger x ved å gå gjennom listen mellom selektorene 1 og 2. Da dekkes kantene xu, xv og xw.",
+  "Ja ⇔ ja: en hamiltonsykel velger én naboliste per selektor, og det gir et nodedekke med k noder. Konstruksjonen er polynomisk."
+];
+
+// Widgeten for kanten uv: steg 0 viser bare widgeten. Steg 1–3 viser én av de tre måtene å gå gjennom den.
+function N14WidgetFig({ step }) {
+  const viaU = step === 1 || step === 3;
+  const viaV = step === 2 || step === 3;
+  const linje = (on) => ({ stroke: on ? NODE.ok : "#64748b", strokeWidth: on ? 5 : 2, fill: "none" });
+  const tekst = step === 0 ? "widgeten uv" : step === 1 ? "velger u" : step === 2 ? "velger v" : "velger u og v";
   return (
-    <N14Stepper label="VERTEX-COVER → HAM-CYCLE (idé)" steps={N14_HAM_STEPS} render={(i) => (
-      <div>
-        {i === 0 && <N14CliqueVcFig mode="GBAR" />}
-        {i === 1 && <N14WidgetFig />}
-        {i === 2 && <N14HamWidget mode="lists" />}
-        {i === 3 && <N14HamWidget mode="selectors" />}
-        {i === 4 && <N14CliqueVcFig mode="GBAR" />}
-      </div>
-    )} />
+    <svg viewBox="0 0 360 170" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Widgeten for kanten uv, gjennomgått via u, via v eller via begge sider">
+      <rect x="115" y="45" width="130" height="50" rx="10" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
+      <text data-role="label" x="180" y="75" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 800 }}>uv</text>
+      <line data-role="line" x1="135" y1="27" x2="135" y2="45" style={linje(viaU)} />
+      <line data-role="line" x1="135" y1="95" x2="135" y2="120" style={linje(viaU)} />
+      <line data-role="line" x1="225" y1="27" x2="225" y2="45" style={linje(viaV)} />
+      <line data-role="line" x1="225" y1="95" x2="225" y2="120" style={linje(viaV)} />
+      <text data-role="label" x="135" y="17" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>u</text>
+      <text data-role="label" x="225" y="17" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>v</text>
+      <text data-role="label" x="180" y="152" textAnchor="middle" style={{ fill: step === 0 ? "var(--muted)" : NODE.ok, fontSize: 13, fontWeight: 700 }}>{tekst}</text>
+    </svg>
+  );
+}
+
+// Nabolisten og selektorene. Steg 4–9 bygger listen og velger x, én del om gangen.
+function N14VcHamFig({ step }) {
+  const antall = Math.min(3, step - 3);
+  const sel = step >= 7;
+  const trav = step >= 8;
+  const res = step >= 9;
+  const linje = { stroke: "#64748b", strokeWidth: 2, fill: "none" };
+  const gronn = { stroke: NODE.ok, strokeWidth: 5, fill: "none" };
+  const P = { x: [70, 110], u: [70, 40], v: [26, 170], w: [114, 170] };
+  const W = { xu: [186, 150], vx: [240, 150], xw: [294, 150] };
+  const ord = ["xu", "vx", "xw"];
+  const kanter = [["x", "u"], ["x", "v"], ["x", "w"]];
+  return (
+    <svg viewBox="0 0 360 225" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Nabolisten for x med widgetene xu, vx og xw og to selektornoder, 1 og 2">
+      <text data-role="label" x="70" y="212" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>graf G</text>
+      {kanter.map(([a, b], i) => {
+        const k = N14Kant(P[a], P[b], 12);
+        return <line key={"k" + i} data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={res ? gronn : linje} />;
+      })}
+      {Object.keys(P).map(id => (
+        <g key={id}>
+          <circle cx={P[id][0]} cy={P[id][1]} r="12" style={{ fill: id === "x" && res ? NODE.ok : "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
+          <text data-role="label" x={P[id][0]} y={P[id][1] + 4} textAnchor="middle" style={{ fill: id === "x" && res ? "#ffffff" : "var(--fg)", fontSize: 12, fontWeight: 800 }}>{id}</text>
+        </g>
+      ))}
+      {step >= 4 && <text data-role="label" x="270" y="212" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>naboliste for x</text>}
+      {[0, 1].map(i => (step >= 5 + i && antall >= i + 2 ? <line key={"l" + i} data-role="line" x1={W[ord[i]][0] + 40} y1="165" x2={W[ord[i + 1]][0]} y2="165" style={trav ? gronn : linje} /> : null))}
+      {ord.map((t, i) => (antall > i ? (
+        <g key={t}>
+          <rect x={W[t][0]} y={W[t][1]} width="40" height="30" rx="6" style={{ fill: "var(--surface)", stroke: trav ? NODE.ok : "var(--fg)", strokeWidth: 2 }} />
+          <text data-role="label" x={W[t][0] + 20} y={W[t][1] + 20} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>{t}</text>
+        </g>
+      ) : null))}
+      {sel && <line data-role="line" x1="206" y1="50" x2="206" y2="150" style={trav ? gronn : linje} />}
+      {sel && <line data-role="line" x1="314" y1="50" x2="314" y2="150" style={trav ? gronn : linje} />}
+      {sel && [["1", 206], ["2", 314]].map(([t, x]) => (
+        <g key={"s" + t}>
+          <circle cx={x} cy="36" r="14" style={{ fill: "var(--surface)", stroke: trav ? NODE.ok : "var(--fg)", strokeWidth: 2.5 }} />
+          <text data-role="label" x={x} y="41" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{t}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function N14VcHamStepper() {
+  return (
+    <N14Stepper label="VERTEX-COVER → HAM-CYCLE (idé)" steps={N14_VCHAM_STEPS} render={(i) => (i <= 3 ? <N14WidgetFig step={i} /> : <N14VcHamFig step={i} />)} />
   );
 }
 
@@ -716,26 +791,64 @@ export function N14CycleCompareFig() {
 // ---------- HAM-CYCLE → TSP ----------
 export const N14_TSP_STEPS = [
   "G fra forelesning 13 har en hamiltonsykel 1–2–4–5–7–6–3–1. Spørsmålet er om den finnes.",
-  "TSP-instans: komplett graf der kanter i G har kostnad 0 (grønne), og andre kanter har kostnad 1 (stiplede). Vi setter k = 0.",
-  "Hamiltonsykelen i G gir en rundtur der hver kant har kostnad 0. Total kostnad er 0, så 0 ≤ k.",
+  "Kantene i G får kostnad 0. De er markert i grønt.",
+  "Alle andre par av noder får kostnad 1. De legges til som stiplede buer.",
+  "Hamiltonsykelen i G gir en rundtur der hver kant har kostnad 0. Rundturen er markert i tykt grønt.",
   "Omvendt: en rundtur med kostnad 0 bruker bare kanter i G. Den besøker hver node én gang, så det er en hamiltonsykel i G."
 ];
 
-export function N14TspStepper() {
+// Buen for en kant med kostnad 1: av de to sidene og tre bøyene velges den som holder seg lengst fra andre noder.
+function N14TspBue(N, a, b) {
+  const k = N14Kant(N[a], N[b], 17);
+  const dx = k.x2 - k.x1, dy = k.y2 - k.y1, len = Math.hypot(dx, dy);
+  const mx = (k.x1 + k.x2) / 2, my = (k.y1 + k.y2) / 2;
+  let best = null;
+  for (const s of [1, -1]) for (const f of [0.12, 0.2, 0.28]) {
+    const cx = mx + (-dy / len) * f * len * s * 2, cy = my + (dx / len) * f * len * s * 2;
+    let klarest = Infinity;
+    for (let t = 0.05; t <= 0.951; t += 0.05) {
+      const x = (1 - t) * (1 - t) * k.x1 + 2 * (1 - t) * t * cx + t * t * k.x2;
+      const y = (1 - t) * (1 - t) * k.y1 + 2 * (1 - t) * t * cy + t * t * k.y2;
+      for (const id of Object.keys(N)) { if (id === a || id === b) continue; klarest = Math.min(klarest, Math.hypot(N[id][0] - x, N[id][1] - y)); }
+    }
+    if (!best || klarest > best.klarest) best = { klarest, cx, cy };
+  }
+  return { k, cx: best.cx, cy: best.cy };
+}
+
+function N14TspFig({ step }) {
   const N = N13_NODES;
-  const allPairs = [];
-  for (const a of Object.keys(N)) for (const b of Object.keys(N)) if (a < b) allPairs.push([a, b]);
-  const isG = (a, b) => N13_EDGES.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+  const key = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
+  const Gset = new Set(N13_EDGES.map(([a, b]) => key(a, b)));
+  const Sykel = new Set(HAM_CYCLE);
+  const alle = [];
+  for (const a of Object.keys(N)) for (const b of Object.keys(N)) if (a < b && !Gset.has(key(a, b))) alle.push([a, b]);
   return (
-    <N14Stepper label="HAM-CYCLE → TSP" steps={N14_TSP_STEPS} render={(i) => {
-      const edges = i === 0 ? N13_EDGES : allPairs;
-      const ew = i === 0 ? undefined : allPairs.map(([a, b]) => (isG(a, b) ? undefined : "dash"));
-      const he = {};
-      if (i >= 1) N13_EDGES.forEach(([a, b]) => { he[a < b ? a + "|" + b : b + "|" + a] = K.ok; });
-      if (i === 2) HAM_CYCLE.forEach(k => { he[k] = K.ok; });
-      return <N14Graph nodes={N13_NODES} edges={edges} he={he} ew={ew} w={360} h={250} />;
-    }} />
+    <svg viewBox="0 0 330 260" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Komplett graf med kostnad 0 for kantene i G og kostnad 1 for de andre parene">
+      {step === 2 && alle.map(([a, b], i) => {
+        const bue = N14TspBue(N, a, b);
+        return <path key={"c" + i} data-role="line" d={"M" + bue.k.x1 + "," + bue.k.y1 + " Q" + bue.cx + "," + bue.cy + " " + bue.k.x2 + "," + bue.k.y2} style={{ stroke: "var(--muted)", strokeWidth: 1.5, strokeDasharray: "5 4", fill: "none" }} />;
+      })}
+      {N13_EDGES.map(([a, b], i) => {
+        const k = N14Kant(N[a], N[b], 17);
+        const sykel = step >= 3 && Sykel.has(key(a, b));
+        if (step === 4 && !sykel) return null;
+        const col = step >= 1 ? NODE.ok : "#94a3b8";
+        return <line key={"g" + i} data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={{ stroke: sykel ? NODE.ok : col, strokeWidth: sykel ? 5 : step >= 1 ? 3 : 1.6, opacity: step >= 3 && !sykel ? 0.35 : 1 }} />;
+      })}
+      {Object.keys(N).map(id => (
+        <g key={id}>
+          <circle cx={N[id][0]} cy={N[id][1]} r="17" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
+          <text data-role="label" x={N[id][0]} y={N[id][1] + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{id}</text>
+        </g>
+      ))}
+      {step === 4 && <text data-role="label" x="165" y="18" textAnchor="middle" style={{ fill: NODE.ok, fontSize: 13, fontWeight: 800 }}>total kostnad 0 ≤ k = 0</text>}
+    </svg>
   );
+}
+
+export function N14TspStepper() {
+  return <N14Stepper label="HAM-CYCLE → TSP" steps={N14_TSP_STEPS} render={(i) => <N14TspFig step={i} />} />;
 }
 
 // ---------- 3-CNF-SAT → SUBSET-SUM ----------
@@ -817,16 +930,125 @@ function withN14(C) {
   };
 }
 
+// ---------- 3-CNF-SAT → SUBSET-SUM: tabellen bygges steg for steg (lysark 137–148) ----------
+export const SS_STEG = [
+  "Formelen har fire ledd over $x_1$, $x_2$ og $x_3$. Spørsmålet er om den kan være sann. Vi bygger en tabell med tall, der en delmengde med sum $t$ svarer til en tilordning.",
+  "En rad per literal: $x_i$ og $\\neg x_i$. Raden har $1$ i variabelens kolonne. Det gir én sannhetsverdi per variabel.",
+  "En kolonne per ledd, (4) til (7). Literalen får $1$ i kolonnen for hvert ledd den står i.",
+  "Slakk: to tall per ledd, $1$ og $2$. Sammen med de sanne literalene fyller de opp leddsifferet til $4$ i målet.",
+  "Målet $t$: $1$ på variabelsifrene og $4$ på leddsifrene.",
+  "Velg én literal per variabel: $x_1 = 1$, $x_2 = 0$ og $x_3 = 1$. De valgte radene er grønne.",
+  "Summen av de valgte radene er lik $t$ i hver kolonne. Da finnes en tilordning som gjør $\\varphi$ sann."
+];
+
+function N14SubsetBuild({ step }) {
+  // Tallene vises etter hvert som de kommer til. Cellene finnes fra steg 0, så tabellen ikke hopper.
+  const vis = (r, j) => (r < 6 ? (j < 3 ? step >= 1 : step >= 2) : step >= 3);
+  const valgt = SS_ROWS.filter(r => r.sel);
+  const sum = SS_T.map((_, j) => valgt.reduce((a, r) => a + r.v[j], 0));
+  return (
+    <div style={{ overflowX: "auto" }}>
+      <table className="tab" style={{ width: "auto", margin: "0 auto", fontSize: 13 }}>
+        <thead>
+          <tr>
+            <th></th>
+            {["x1", "x2", "x3"].map(h => <th key={h} className="c-orange" style={{ textAlign: "center" }}>{h}</th>)}
+            {["(4)", "(5)", "(6)", "(7)"].map(h => <th key={h} style={{ textAlign: "center", color: "var(--blue)" }}>{h}</th>)}
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {SS_ROWS.map((row, r) => {
+            const on = row.sel && step >= 5;
+            return (
+              <tr key={r} style={{ background: on ? "var(--green-soft)" : "transparent" }}>
+                <td className={row.n.startsWith("slakk") ? "c-orange" : undefined} style={{ whiteSpace: "nowrap", fontSize: 12 }}>{row.n}</td>
+                {row.v.map((v, j) => (
+                  <td key={j} style={{ textAlign: "center", fontWeight: 800, minWidth: 22, opacity: vis(r, j) ? 1 : 0, color: v ? "inherit" : "var(--muted)" }}>{v}</td>
+                ))}
+                <td style={{ textAlign: "center", color: K.ok, fontWeight: 800, minWidth: 18 }}>{on ? "✓" : ""}</td>
+              </tr>
+            );
+          })}
+          <tr>
+            <td style={{ fontWeight: 800 }}>t</td>
+            {SS_T.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 800, opacity: step >= 4 ? 1 : 0 }}>{v}</td>)}
+            <td />
+          </tr>
+          <tr>
+            <td style={{ fontSize: 12 }}>sum av valgte</td>
+            {sum.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 800, opacity: step >= 6 ? 1 : 0, color: v === SS_T[j] ? K.ok : K.bad }}>{v}</td>)}
+            <td />
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function N14SubsetStepper() {
+  return (
+    <N14Stepper label="3-CNF-SAT → SUBSET-SUM" steps={SS_STEG} render={(i) => (
+      <div>
+        <N14SubsetBuild step={i} />
+        <div className="small muted" style={{ textAlign: "center", marginTop: 6 }}>{rt("$\\varphi = (x_1 \\vee \\neg x_2 \\vee \\neg x_3) \\wedge (\\neg x_1 \\vee \\neg x_2 \\vee \\neg x_3) \\wedge (\\neg x_1 \\vee \\neg x_2 \\vee x_3) \\wedge (x_1 \\vee x_2 \\vee x_3)$")}</div>
+      </div>
+    )} />
+  );
+}
+
+// ---------- Metoden for NP-kompletthet (lysark 8–13) ----------
+export const METODE_STEG = [
+  "Hvordan viser vi at et problem $L$ er NP-komplett? Vi starter med et problem $L$ vi vil klassifisere.",
+  "Steg 1: vis at $L \\in NP$. Et sertifikat for ja-svar skal kunne sjekkes i polynomisk tid.",
+  "Steg 2: velg et kjent NP-komplett språk $L'$. Det er det vi reduserer fra.",
+  "Steg 3: beskriv en algoritme som beregner $f$. Den oversetter hver instans $x$ av $L'$ til en instans $f(x)$ av $L$.",
+  "Steg 4: vis at $x \\in L'$ hvis og bare hvis $f(x) \\in L$, for alle $x$. Da er $L' \\leq_P L$.",
+  "Steg 5: vis at $f$ kjører i polynomisk tid. Da er $L$ NP-hard, og med steg 1 er $L$ NP-komplett."
+];
+
+function N14MetodeFig({ step }) {
+  const ny = step >= 1, kjent = step >= 2, f = step >= 3, ekv = step >= 4, poly = step >= 5;
+  return (
+    <svg viewBox="0 0 360 180" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Reduksjon fra det kjente NP-komplette språket L' til det nye språket L">
+      <defs>
+        <marker id="n14mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" style={{ fill: K.red }} /></marker>
+      </defs>
+      {kjent && <rect x="16" y="50" width="120" height="50" rx="10" style={{ fill: "var(--pink-soft)", stroke: "var(--pink)", strokeWidth: 2.5 }} />}
+      {kjent && <text data-role="label" x="76" y="81" textAnchor="middle" style={{ fill: "var(--pink)", fontSize: 18, fontWeight: 800 }}>{"L′"}</text>}
+      {kjent && <text data-role="label" x="76" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>NP-komplett</text>}
+      <rect x="224" y="50" width="120" height="50" rx="10" style={{ fill: "var(--surface)", stroke: ny ? "var(--fg)" : "var(--muted)", strokeWidth: 2.5, strokeDasharray: ny ? "none" : "5 4" }} />
+      <text data-role="label" x="284" y="81" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 800 }}>{"L"}</text>
+      {ny && <text data-role="label" x="284" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>{"i NP ✓"}</text>}
+      {f && <line data-role="arrow" x1="140" y1="75" x2="220" y2="75" style={{ stroke: K.red, strokeWidth: 3 }} markerEnd="url(#n14mf)" />}
+      {f && <text data-role="label" x="180" y="66" textAnchor="middle" style={{ fill: K.red, fontSize: 14, fontWeight: 800 }}>{"f"}</text>}
+      {ekv && <text data-role="label" x="180" y="146" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>{"x ∈ L′ ⇔ f(x) ∈ L"}</text>}
+      {poly && <text data-role="label" x="180" y="166" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>{"f kjører i polynomisk tid"}</text>}
+    </svg>
+  );
+}
+
+export function N14MethodStepper() {
+  return <N14Stepper label="Bevisoppskriften" steps={METODE_STEG} render={(i) => <N14MetodeFig step={i} />} />;
+}
+
 // ---------- Kapitlene ----------
 export const LECTURE14 = {
   no: "14", title: "NP-komplette problemer (ordinært eksamenspensum)", themes: [
     {
-      id: 1, title: "Oversikt og bevisoppskriften", C: function T14t1() {
+      id: 1, title: "CIRCUIT-SAT", C: function T14t1() {
         return (
           <div>
             <N14Legend />
-            <h3>Hva vi skal vise</h3>
-            <p>{rt("Forelesning 13 viste at CIRCUIT-SAT er NP-komplett. Nå viser vi at andre problemer er NP-komplette ved å [[amber:redusere]] fra et problem vi allerede vet er NP-komplett. Hver reduksjon bevarer svaret begge veier.")}</p>
+            <p>{rt("Forelesning 13 viste at alt i NP reduserer til CIRCUIT-SAT (Cook-Levin). Nå viser vi at andre problemer er NP-komplette ved å redusere videre fra et problem vi allerede vet er NP-komplett. Hver reduksjon bevarer svaret begge veier.")}</p>
+            <h3>Repetisjon: slik viser vi NP-kompletthet</h3>
+            <N14MethodStepper />
+            <div className="rule"><b>Retningen:</b> {rt("$L' \\leq_P L$ betyr at vi reduserer fra det kjente $L'$ til det nye $L$. Derfor viser vi at $L$ er NP-hard.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("om vi vil vise at $X$ er vanskelig, må vi redusere til $X$ fra noe vi vet er vanskelig. En reduksjon fra det nye problemet sier ingenting om hardheten til det.")}</div>
+            <h3>CIRCUIT-SAT</h3>
+            <div className="rule"><b>CIRCUIT-SAT:</b> {rt("instans: en krets med logiske porter og én utgang. Spørsmål: kan utgangen bli $1$? Sertifikatet er innverdiene, og vi sjekker dem ved å simulere kretsen.")}</div>
+            <p>{rt("Alt i NP kan simuleres med en krets. Sertifikatet blir innverdiene, og kretsen gir $1$ ut hvis og bare hvis verifikasjonsalgoritmen sier ja. Det er Cook-Levin-ideen fra forelesning 13.")}</p>
+            <N13CookFig />
             <N14Table head={["Problem", "Spørsmål", "Sertifikat"]} rows={[
               ["[[pink:CIRCUIT-SAT]]", "Kan utverdien bli $1$?", "innverdiene"],
               ["[[pink:SAT]]", "Kan formelen være sann?", "sannhetsverdiene"],
@@ -839,36 +1061,17 @@ export const LECTURE14 = {
               ["[[orange:Binært ryggsekkproblem]] (N4)", "Finnes et valg med verdi $\\geq k$ og vekt $\\leq W$?", "valget"],
               ["[[orange:Lengste enkle vei]] (N5)", "Finnes en enkel sti med minst $k$ kanter?", "stien"]
             ]} />
-            <h3>Beslutning og optimering</h3>
-            <p>{rt("En reduksjon gjelder beslutningsproblemer, altså ja/nei-spørsmål. Optimeringsproblemer, som «finn den største klikken», er ikke språk. De er ikke NP-komplette i seg selv. Vi bruker beslutningsversjonen: «finnes det en klikk med minst $k$ noder?».")}</p>
-            <h3>Hva pensum krever</h3>
-            <div className="rule">
-              <b>N1 (prioritert):</b> {rt("Forstå hvordan NP-kompletthet kan bevises ved én reduksjon.")}<br />
-              <b>N2 (prioritert):</b> {rt("Kjenne de NP-komplette problemene CIRCUIT-SAT, SAT, 3-CNF-SAT, CLIQUE, VERTEX-COVER, HAM-CYCLE, TSP og SUBSET-SUM.")}<br />
-              <b>N3:</b> {rt("Forstå NP-kompletthetsbevisene for disse problemene.")}<br />
-              <b>N4:</b> {rt("Forstå at det binære ryggsekkproblemet er NP-hardt.")}<br />
-              <b>N5:</b> {rt("Forstå at lengste-enkle-vei-problemet er NP-hardt.")}<br />
-              <b>N6:</b> {rt("Kjenne generelle reduksjonsstrategier og kunne konstruere enkle bevis for NP-hardhet og NP-kompletthet.")}
-            </div>
-            <p className="small muted">{rt("Pensumheftet: «Det kreves ikke grundig forståelse av de ulike NP-kompletthetsbevisene.» Det viktigste er å forstå problemene og å se eksempler på reduksjoner.")}</p>
+            <div className="rule"><b>Beslutning og optimering:</b> {rt("en reduksjon gjelder beslutningsproblemer, altså ja/nei-spørsmål. Optimeringsproblemer, som «finn den største klikken», er ikke språk. Vi bruker beslutningsversjonen: «finnes det en klikk med minst $k$ noder?».")}</div>
             <h3>Reduksjonskartet</h3>
             <p className="small muted">{rt("Hver pil er én reduksjon fra det kjente problemet til det nye. Tallene er lysarkene.")}</p>
             <N14ChainFig />
-            <h3>Bevisoppskriften (lysark 8–13)</h3>
-            <ol className="plain">
-              <li><b>Vis at L ∈ NP.</b> {rt("Finn et [[green:sertifikat]] som kan sjekkes i polynomisk tid.")}</li>
-              <li><b>Velg et kjent NP-komplett språk</b> {rt("$L'$.")}</li>
-              <li><b>Lag en polynomisk algoritme</b> {rt("som beregner $f$, og oversetter instanser av $L'$ til instanser av $L$.")}</li>
-              <li><b>Vis at svaret bevares:</b> {rt("$x \\in L'$ hvis og bare hvis $f(x) \\in L$, for alle $x$.")}</li>
-            </ol>
-            <div className="rule"><b>Retningen:</b> {rt("$L' \\leq_P L$ betyr at vi reduserer fra det kjente $L'$ til det nye $L$. Derfor viser vi at $L$ er NP-hard.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("om vi vil vise at $X$ er vanskelig, må vi redusere til $X$ fra noe vi vet er vanskelig. En reduksjon fra det nye problemet sier ingenting om hardheten til det.")}</div>
+            <ExamSection ids={["e23a-18"]} title="Eksamensoppgave: input til kretsen i Cook-Levin" />
           </div>
         );
       }
     },
     {
-      id: 2, title: "CIRCUIT-SAT og SAT", C: function T14t2() {
+      id: 2, title: "SAT", C: function T14t2() {
         return (
           <div>
             <N14Legend />
@@ -890,7 +1093,6 @@ export const LECTURE14 = {
               "SAT er NP-hard. Den er i NP, fordi tilordningen er et sertifikat, så SAT er NP-komplett."
             ]} />
             <div className="warn"><b>Snubletråd:</b> {rt("en direkte oversettelse fra krets til formel kan bli eksponentielt stor, fordi en delkrets kan brukes mange ganger. Derfor gir vi hver port en egen variabel (lysark 32–40).")}</div>
-            <ExamSection ids={["e23a-18"]} />
           </div>
         );
       }
@@ -976,7 +1178,7 @@ export const LECTURE14 = {
       }
     },
     {
-      id: 6, title: "HAM-CYCLE og TSP", C: function T14t6() {
+      id: 6, title: "HAM-CYCLE", C: function T14t6() {
         return (
           <div>
             <N14Legend />
@@ -984,10 +1186,9 @@ export const LECTURE14 = {
             <p className="small muted">{rt("Samme graf som forelesning 13. En hamiltonsykel besøker hver node én gang og kommer tilbake til start. En sti stopper uten å komme tilbake.")}</p>
             <N14CycleCompareFig />
             <div className="rule"><b>HAM-CYCLE:</b> {rt("instans: en urettet graf. Spørsmål: finnes en sykel som besøker hver node nøyaktig én gang?")}</div>
-            <div className="rule"><b>TSP:</b> {rt("instans: en komplett vektet graf og $k$. Spørsmål: finnes en rundtur som besøker hver node én gang, med total kostnad $\\leq k$?")}</div>
-            <div className="rule"><b>Sertifikat:</b> {rt("for begge er det en rekkefølge av nodene. For HAM-CYCLE sjekker vi at etterfølgende noder, også siste og første, er naboer. For TSP summerer vi kostnadene.")}</div>
-            <h3>Reduksjon: VERTEX-COVER ≤ HAM-CYCLE (idé)</h3>
-            <N14HamStepper />
+            <div className="rule"><b>Sertifikat:</b> {rt("en rekkefølge av nodene. Vi sjekker at etterfølgende noder, også siste og første, er naboer. Dermed er HAM-CYCLE i NP.")}</div>
+            <h3>Reduksjon: VERTEX-COVER ≤ HAM-CYCLE</h3>
+            <N14VcHamStepper />
             <N14Red navn="VERTEX-COVER ≤ HAM-CYCLE (idé)" rows={[
               "VERTEX-COVER: en graf $G$ og et tall $k$.",
               "Grafen $G$ med målet $k$.",
@@ -997,6 +1198,30 @@ export const LECTURE14 = {
               "Antall widgeter er lik antall kanter, og listene og selektorene er lineære i størrelsen på $G$.",
               "HAM-CYCLE er NP-komplett: i NP, og VERTEX-COVER reduserer til det. Den fulle konstruksjonen (12 noder per kant) står i CLRS 34.5.3."
             ]} />
+            <h3>Videre: lengste enkle vei (N5)</h3>
+            <p>{rt("Forelesningen fortsetter fra HAM-CYCLE: vi reduserer videre til lengste enkle vei (lysark 120).")}</p>
+            <N14Red navn="HAM-CYCLE ≤ LONG-PATH (N5)" rows={[
+              "HAM-CYCLE: en graf $G$ med $n$ noder.",
+              "Grafen $G$ fra forelesning 13.",
+              "Vi kopierer node 1 til en ny node $1'$ med de samme naboene. Vi spør om det finnes en enkel sti fra 1 til $1'$ med minst $n$ kanter.",
+              "Grafen $G'$ med én ekstra node, og målet $k = n$.",
+              "Ja ⇒: en hamiltonsykel $1 \\to \\dots \\to 1$ i $G$ blir en sti $1 \\to \\dots \\to 1'$ med $n$ kanter. Ja ⇐: stien besøker alle de $n$ nodene i $G$ én gang, og siste kant går til en nabo av 1, så vi kan lukke sykelen.",
+              "Én ekstra node og de samme kantene, så reduksjonen er lineær.",
+              "LONG-PATH er NP-hard (N5). Den er også i NP, så den er NP-komplett."
+            ]} />
+            <ExamSection title="Eksamensoppgaver: HAM-CYCLE og lengste enkle vei" ids={["e23a-8", "e26a-20", "e24a-8"]} />
+          </div>
+        );
+      }
+    },
+    {
+      id: 7, title: "TSP", C: function T14t7() {
+        return (
+          <div>
+            <N14Legend />
+            <h3>Rundtur med kostnad</h3>
+            <div className="rule"><b>TSP:</b> {rt("instans: en komplett vektet graf og $k$. Spørsmål: finnes en rundtur som besøker hver node én gang, med total kostnad $\\leq k$?")}</div>
+            <div className="rule"><b>Sertifikat:</b> {rt("en rekkefølge av nodene. Vi summerer kostnadene langs rundturen. Dermed er TSP i NP.")}</div>
             <h3>Reduksjon: HAM-CYCLE ≤ TSP</h3>
             <N14TspStepper />
             <N14Red navn="HAM-CYCLE ≤ TSP" rows={[
@@ -1009,13 +1234,14 @@ export const LECTURE14 = {
               "TSP er NP-komplett: i NP, og HAM-CYCLE reduserer til det."
             ]} />
             <div className="warn"><b>Snubletråd:</b> {rt("TSP i reduksjonen er en komplett graf, så vi må legge til kanter med kostnad $1$. Ellers finnes ikke rundturen.")}</div>
-            <ExamSection title="Eksamensoppgaver: HAM-CYCLE og TSP" ids={["e19n-17", "e25a-7", "e23a-8", "e26a-20"]} />
+            <p className="small muted">{rt("Lysark 129: det er ukjent om euklidsk TSP (punkter i planet) er i NP. Det er uavklart om vi kan sjekke en sum av kvadratrøtter mot en grense i polynomisk tid.")}</p>
+            <ExamSection title="Eksamensoppgaver: TSP" ids={["e19n-17", "e25a-7"]} />
           </div>
         );
       }
     },
     {
-      id: 7, title: "SUBSET-SUM og NP-harde problemer", C: function T14t7() {
+      id: 8, title: "SUBSET-SUM", C: function T14t8() {
         return (
           <div>
             <N14Legend />
@@ -1027,8 +1253,7 @@ export const LECTURE14 = {
             <p>{rt("Vi antar to enkle ting om formelen (lysark 133–135): ingen ledd inneholder både $x$ og $\\neg x$, og hver variabel står i minst ett ledd.")}</p>
             <div className="rule"><b>Tallene:</b> {rt("hver literal har ett tall. Tallet har et siffer per variabel, og et siffer per ledd. Tallet for $x_i$ har $1$ i sifferet til $x_i$, og $1$ i sifferet til hvert ledd der $x_i$ står. Tallet for $\\neg x_i$ gjør det samme med $\\neg x_i$.")}</div>
             <div className="rule"><b>Slakk:</b> {rt("hvert ledd har to slakktall, med verdiene $1$ og $2$. Sifferet for leddet i målet er $4$. Hvert ledd kan da få $1$, $2$ eller $3$ fra slakken, i tillegg til de sanne literalene.")}</div>
-            <p>{rt("Tabellen under er konstruert for formelen $(x_1 \\vee \\neg x_2 \\vee \\neg x_3) \\wedge (\\neg x_1 \\vee \\neg x_2 \\vee \\neg x_3) \\wedge (\\neg x_1 \\vee \\neg x_2 \\vee x_3) \\wedge (x_1 \\vee x_2 \\vee x_3)$. De valgte radene svarer til tilordningen $x_1 = 1$, $x_2 = 0$, $x_3 = 1$.")}</p>
-            <N14SubsetTable />
+            <N14SubsetStepper />
             <N14Red navn="3-CNF-SAT ≤ SUBSET-SUM" rows={[
               "3-CNF-SAT: en formel med variabler $x_1, \\ldots, x_n$ og ledd $C_1, \\ldots, C_k$.",
               "Formelen over, med $n = 3$ og $k = 4$ (variabler i kolonner, ledd i kolonnene (4)–(7)).",
@@ -1039,7 +1264,7 @@ export const LECTURE14 = {
               "SUBSET-SUM er NP-komplett: i NP, og 3-CNF-SAT reduserer til det."
             ]} />
             <div className="warn"><b>Snubletråd:</b> {rt("tallene blir store, og for at reduksjonen skal fungere må vi kunne håndtere dem. Lysark 149 peker på dette: tallene har polynomisk mange siffer, og det er ikke konstant størrelse i RAM-modellen.")}</div>
-            <h3>Reduksjon: SUBSET-SUM ≤ binært ryggsekkproblem (N4)</h3>
+            <h3>Reduksjon videre: SUBSET-SUM ≤ binært ryggsekkproblem (N4)</h3>
             <N14Red navn="SUBSET-SUM ≤ binært ryggsekkproblem" rows={[
               "SUBSET-SUM: tallene $a_1, \\ldots, a_n$ og målet $t$.",
               "Tallene og målet fra eksempelet: $S = \\{1, 2, 4, 7, 9\\}$, $t = 12$.",
@@ -1051,28 +1276,20 @@ export const LECTURE14 = {
             ]} />
             <div className="rule"><b>Konsekvens:</b> {rt("SUBSET-SUM har også en pseudopolynomisk løsning med tid $O(nt)$ (dynamisk programmering, forelesning 6). Den er ikke polynomisk, fordi $t$ kan være eksponentielt stor i antall bits.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("binært ryggsekkproblem har en tabellløsning med tid $\\Theta(nW)$. Det er ikke polynomisk, fordi $W$ kan være eksponentielt stor i antall bits (forelesning 13).")}</div>
-            <N14Red navn="HAM-CYCLE ≤ LONG-PATH (N5)" rows={[
-              "HAM-CYCLE: en graf $G$ med $n$ noder.",
-              "Grafen $G$ fra forelesning 13.",
-              "Vi kopierer node 1 til en ny node $1'$ med de samme naboene. Vi spør om det finnes en enkel sti fra 1 til $1'$ med minst $n$ kanter.",
-              "Grafen $G'$ med én ekstra node, og målet $k = n$.",
-              "Ja ⇒: en hamiltonsykel $1 \\to \\dots \\to 1$ i $G$ blir en sti $1 \\to \\dots \\to 1'$ med $n$ kanter. Ja ⇐: stien besøker alle de $n$ nodene i $G$ én gang, og siste kant går til en nabo av 1, så vi kan lukke sykelen.",
-              "Én ekstra node og de samme kantene, så reduksjonen er lineær.",
-              "LONG-PATH er NP-hard (N5). Den er også i NP, så den er NP-komplett."
-            ]} />
-            <ExamSection title="Eksamensoppgaver: SUBSET-SUM og spillelister" ids={["e23d-9a", "e24a-8"]} />
+            <p className="small muted">{rt("Lysark 150–152: reduksjonen kan også gå videre til heltallsprogrammering (MIP). Det kan ofte løses effektivt i praksis, men det er ikke pensum i detalj.")}</p>
+            <ExamSection title="Eksamensoppgave: spilleliste og SUBSET-SUM" ids={["e23d-9a"]} />
           </div>
         );
       }
     },
     {
-      id: 8, title: "Reduksjonskjeden", C: function T14t8() {
+      id: 9, title: "Eksamensrepetisjon", C: function T14t9() {
         return (
           <div>
             <N14Legend />
             <h3>Hva må du kunne?</h3>
             <N14Table head={["Kategori", "Innhold"]} rows={[
-              ["[[green:Må kunne til eksamen]]", "bevisoppskriften i fire steg (N1, N6). Listen over de NP-komplette problemene (N2). Retningen i hver reduksjon. Knapsack og lengste enkle vei er NP-harde (N4, N5)."],
+              ["[[green:Må kunne til eksamen]]", "bevisoppskriften i fem steg (N1, N6). Listen over de NP-komplette problemene (N2). Retningen i hver reduksjon. Knapsack og lengste enkle vei er NP-harde (N4, N5)."],
               ["[[pink:Må forstå]]", "ideen i hver reduksjon: hvilke ledd, noder, kanter eller tall som svarer til hva i det andre problemet, og hvorfor svaret bevares begge veier."],
               ["[[orange:Trenger ikke i detalj]]", "gadgetene i VERTEX-COVER → HAM-CYCLE (lysark 94–119), MIP-kommentaren (lysark 152) og de fulle detaljene i NP-kompletthetsbevisene."]
             ]} />
@@ -1088,20 +1305,7 @@ export const LECTURE14 = {
               ["SUBSET-SUM", "binært ryggsekkproblem", "verdi lik vekt"],
               ["HAM-CYCLE", "lengste enkle vei", "dupliser én node (forelesning 13)"]
             ]} />
-            <h3>Hvordan reduksjonene henger sammen</h3>
-            <p>{rt("En pil er en reduksjon. Hvis du kjenner én pil, kjenner du både hva som er vanskelig og hva som er lett å bevise.")}</p>
-            <N14ChainFig />
-            <div className="rule"><b>Retning:</b> {rt("hver pil går fra et kjent NPC-problem til et nytt. Kjeden viser at alle problemene er like vanskelige.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("reduksjoner viser bare at problemene er like vanskelige. De sier ingenting om hvor raskt en løsning finnes. Hvis én av dem løses i polynomisk tid, er alle det.")}</div>
-          </div>
-        );
-      }
-    },
-    {
-      id: 9, title: "Eksamensrepetisjon", C: function T14t10() {
-        return (
-          <div>
-            <N14Legend />
+            <h3>Problemene i én tabell</h3>
             <N14Table head={["Problem", "Sertifikat", "Reduser fra", "Husk"]} rows={[
               ["[[pink:CIRCUIT-SAT]]", "innverdier", "alt i NP (Cook-Levin)", "første NPC"],
               ["[[pink:SAT]]", "sanne verdier", "CIRCUIT-SAT", "ett ledd per port"],
@@ -1114,8 +1318,10 @@ export const LECTURE14 = {
               ["[[orange:Binært ryggsekkproblem]]", "valg", "SUBSET-SUM", "verdi = vekt"],
               ["[[orange:Lengste enkle vei]]", "sti", "HAM-CYCLE", "dupliser én node (forelesning 13)"]
             ]} />
+            <div className="rule"><b>Retning:</b> {rt("hver pil går fra et kjent NPC-problem til et nytt. Kjeden viser at alle problemene er like vanskelige.")}</div>
             <div className="rule"><b>Huskeregel:</b> reduser fra det vanskelige problemet, og sjekk ja og nei i begge retninger.</div>
             <div className="warn"><b>Eksamensfeller:</b> {rt("retningen (reduser fra kjent NPC). Klikk i $G$ gir nodedekke med $|V| - k$, ikke $k$. NP-harde problemer trenger ikke være i NP. $P = NP$ er åpent. Pseudopolynomisk er ikke polynomisk.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("reduksjoner viser bare at problemene er like vanskelige. De sier ingenting om hvor raskt en løsning finnes. Hvis én av dem løses i polynomisk tid, er alle det.")}</div>
           </div>
         );
       }

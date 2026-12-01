@@ -476,3 +476,32 @@ eller spiller av. Løsningen er felles, og skal brukes i stedet for å justere h
 - **Ikke gjør:** ikke en fast høyde på alle simuleringene (det gir tomme felt), og ikke kutt innhold eller lag nye interne scrollområder.
 - **Kontroll:** for hver ny simulering, mål høyden til seksjonen over alle stegene i nettleseren. Den skal være lik i alle steg
   (CUT-ROD i forelesning 6 er referansen). Kontroller også i liggende iPad 1180 × 820 at knappene står stille og at det ikke er vannrett scrolling.
+## 27. Overlapp, kutt og fargekontroll (2026-12-01)
+
+Gjelder alle nye og endrede figurer og animasjoner, og alle figurer som er rørt. Kontrollen gjøres før en forelesning sendes til godkjenning.
+
+- **Ingen tekst skal overlappe** figurer, piler, nøkler, kistelokk, noder eller bokser. Tekst mot tekst er ikke nok. Tekst må også sjekkes mot linjer og skjæringer.
+- **Ingen elementer skal kuttes.** Alt må ligge innenfor `viewBox`, også under rotasjon av lokk eller bevegelse.
+- **Stabile posisjoner.** Figuren har fast `viewBox`, og samme elementer i alle steg. Feltene reserveres med `ReservertHoyde` (avsnitt 26). Høyden skal være den samme i alle steg.
+- **Farger samsvarer.** Det en farge betyr i figuren, skal være den samme fargen i forklaringen og i gule bokser. Bruk variablene fra `forelesninger.css`.
+- **Lys og mørk modus.** Kontrolleres i nettleseren i begge moduser, steg for steg.
+- **Automatisk geometrikontroll.** Elementene merkes med `data-role`: `label` (tekst), `line` (linje eller bane), `arrow` (pil),
+  `lid` (lokk), `key` (nøkkel), `band` (intervall), `node` (node) og `box` (boks). I nettleseren sjekkes hvert steg for:
+  - tekst over linjer, piler, lokk, nøkler og intervaller (sampling langs `getPointAtLength` og transformert `getScreenCTM`),
+  - tekst mot tekst (overlapp av `getBoundingClientRect`),
+  - noder over bokser eller tekst,
+  - elementer utenfor svgens rektangel.
+  Kontrollen må også testes ved å flytte et element inn i en overlapp og sjekke at den blir rapportert.
+- **Visuell kontroll.** I tillegg til den automatiske kontrollen skal hvert steg vises i nettleseren, også der kontrollen er ren. Automatisk kontroll finner bare elementer som har en rolle. En node over en boks blir bare funnet når både noden og boksen er merket (`node` og `box`).
+
+## 28. Steg-for-steg-figurer viser utviklingen (2026-12-02)
+
+Gjelder alle steg-for-steg-figurer, både nye og gjenbrukte. En figur som bare endrer farge eller tekst mellom stegene er ikke godkjent, selv om høyden er stabil og ingenting overlapper.
+
+- **Konstruksjonen vokser.** Hvert steg viser den faktiske utviklingen i konstruksjonen eller reduksjonen. Elementer kommer til (noder, kanter, widgeter, tall, linjer), endres (kostnad, farge, retning) eller markeres og dempes når det er relevant for steget.
+- **Ikke vis det ferdige resultatet i første steg.** Startsteget viser utgangspunktet. Ferdig konstruksjon vises først når forklaringen kommer til den.
+- **Tilstanden samsvarer med teksten.** Det som står i forklaringen («klikken er markert i grønt», «Ḡ tegnes i oransje», «G blir svak») skal være synlig i figuren i det samme steget. Farger brukes med samme betydning i figur og tekst.
+- **Følg foreleserens sekvens.** Bruk lysarkene visuelt. Når foreleseren bygger noe bit for bit, bygges det bit for bit i Studienotater, med samme rekkefølge.
+- **Stabile posisjoner.** Elementene har faste posisjoner gjennom hele sekvensen, og høyden er lik i alle steg (avsnitt 26). Elementer som ikke finnes ennå, skjules med `opacity` eller tilsvarende, slik at layouten ikke hopper.
+- **Kontroll før godkjenning.** Hvert steg kontrolleres visuelt i nettleseren, i lys og mørk modus. I tillegg kjøres den automatiske geometrikontrollen (avsnitt 27). Visuell kontroll skal bekrefte at figuren viser det steget teksten beskriver, ikke bare at den ser riktig ut.
+- **Eksempel.** CLIQUE → VERTEX-COVER i forelesning 14: steg 1 viser G, steg 2 viser klikken i grønt, steg 3 viser Ḡ i oransje mens G dempes, steg 4 viser nodedekket i rosa, steg 5 viser bare Ḡ. Tidligere var alle steg den samme figuren med ulik tekst, og det ble rettet.

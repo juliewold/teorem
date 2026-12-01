@@ -27,8 +27,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 10 Korteste vei fra én til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-10.md`. Lokalt committet i små commits, ikke pushet. |
 | 11 Korteste vei fra alle til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-11.md`. Lokalt committet i små commits, ikke pushet. |
 | 12 Maksimal flyt | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-12.md`. Lokalt committet i små commits, ikke pushet. |
-| 13 NP-kompletthet | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-13.md`. Lokalt committet i små commits, ikke pushet. |
-| 14 NP-komplette problemer | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-14.md`. Lokalt committet i små commits, ikke pushet. |
+| 13 NP-kompletthet | Godkjent av Julie 2026-12-01 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-13.md`. |
+| 14 NP-komplette problemer | Godkjent av Julie 2026-12-02 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-14.md`. |
 | 2a Datastrukturer (støttestoff) | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-2a.md`. Lokalt committet i små commits, ikke pushet. |
 | 2b | Ikke startet. |
 
@@ -71,6 +71,32 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 13. **Eksamen og øvinger som støtte.** Oppgavene vises med løsning steg for steg. Oppgaver som tilhører senere forelesninger,
     flyttes dit de hører hjemme. Kan en eksamensoppgave ikke løses med det som er undervist før, legges ett mønster inn i samme
     tema med ett eksempel (F6).
+
+## Faste krav for alle forelesninger (2026-12-01)
+
+Disse kravene gjelder alle forelesningene, også de som ikke er startet. Ved kontroll av en forelesning skal de sjekkes først.
+
+1. **Foreleserens inndeling bestemmer strukturen.** Temanavnene og rekkefølgen i de lysarkene foreleseren bruker i
+   forelesningen (PDF-ens oversikt i starten, ofte side 5 eller tilsvarende). Pensumheftet endrer ikke rekkefølgen.
+   Kilden er den renderte PDF-en. Tekstuttrekk alene er ikke nok.
+2. **Pensumheftet bestemmer faglig dekning og prioriteringer.** Læringsmålene (M-, N- eller tilsvarende koder), prioriteringen
+   «!» og «Merk»-tekstene hentes fra pensumheftet. Det som ikke står i pensumheftet, tas ikke med som pensum.
+3. **Læringsmålboksene viser hvilke mål som dekkes på hver temaside.** Boksen står øverst på temasiden, og viser alle målene
+   som dekkes i temaet. Ett mål kan stå under flere temaer. Mappingen ligger i én felles datakilde (`laeringsmal.ts`).
+4. **Foreleserens analogier og illustrasjoner skal gjenbrukes eller gjenskapes.** Det gjelder skattekister, universalnøkkel,
+   figurer og tabeller som brukes for å forklare en idé. Det er ikke pynt, og de skal ikke fjernes ved omorganisering.
+5. **Animerte forklaringer i lysarkene skal gjenskapes som steg-for-steg-animasjoner** når de er relevante for pensumforståelsen.
+   Ett lysbildesett som viser en prosess, for eksempel en graf som forandrer seg, eller en sekvens av nøkler og bokser, er en
+   animasjon. Gjenskapingen skal følge lysarkets rekkefølge og bruke lysarkene visuelt. Det er ikke nok å lese teksten.
+   Et lysark som viser en sluttilstand, og som ikke forklarer en prosess, trenger ikke animasjon.
+6. **Alle nye figurer og animasjoner kontrolleres visuelt for overlapp.** Kontrollen er beskrevet i
+   `docs/visuell-standard-simulering.md`, avsnitt 27.
+7. **Pensumoppsummeringen er organisert etter læringsmål.** Den skal fortsatt være det. Forelesningsnotatene under hvert mål
+
+8. **Steg-for-steg-figurer viser utviklingen.** Hvert steg viser det som faktisk skjer i konstruksjonen eller reduksjonen. Elementer kommer til, endres eller dempes, og den ferdige konstruksjonen vises ikke i første steg. Tilstanden samsvarer med forklaringen, og hvert steg kontrolleres visuelt i lys og mørk modus, i tillegg til den automatiske kontrollen (visuell standard, avsnitt 28).
+   følger foreleserens egen inndeling, og det er ikke en egen oppsummering per tema.
+
+Dette er standarden for de øvrige forelesningene når de kontrolleres senere. Forelesning 13 er bygd etter den.
 
 ## Undervisningsdybde
 
@@ -390,7 +416,7 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - `A ≤P B` gjør B minst like vanskelig som A. Det er ikke omvendt.
 - Pilen går fra det kjente vanskelige problemet til det nye. Den vises med farge: riktig vei er grønn, og feil vei er rød stiplet.
 - Reduksjonsfiguren viser at ja-svar og nei-svar bevares, og at algoritmen for B gir svaret for A. Den påstår ikke mer enn det.
-- Skattekistene fra lysarkene (sidene 17–23) er første tekst i tema 5, før pilen.
+- Skattekistene fra lysarkene (sidene 17–23) er første animasjon i tema 1, før pilen. Animasjonene for matching (sidene 74–83), universalnøkkelen (sidene 120–125 og 156–165) og binærsøk (sidene 172–176) er steg-for-steg-animasjoner, og kontrolleres for overlapp i begge modusene.
 
 **Fargematching**
 - En klasse har én farge i alle figurer og tekster: P grønn, NP blå, co-NP fiolett, NP-hard oransje, NPC rosa. Blå og turkis brukes ikke i samme figur.
@@ -414,6 +440,8 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Oransje er bare NP-hard.** Samme betydning i alle figurer. Ugyldig er rød, og valgt eller gyldig er grønn.
 - **Kontrast i mørk modus.** Globale farger som er lysere i mørk modus (`--orange`) blir for svak på hvitt, og hvit tekst på lyst fyll blir for svak i mørk modus. Lokale farger for tekst i figurer ligger under `.n14-root`, og nodene har faste fyllfarger med hvit tekst. Reduksjonsfargen er `--amber`, som er lesbar i begge modusene.
 - **Figurtekst skal være innenfor viewBox.** En etikett («forelesning 13») og en bildetekst i widgeten gikk utenfor viewBox i første utkast. Kontrollen i nettleseren fant dem, og de ble kortet ned.
+- **Linjer fra kant til kant.** Kanter i grafer tegnes fra kanten av nodesirkelen, ikke fra midten. Ellers går linjen over bokstaven i noden, og kontrollen melder tekst over linje.
+- **Steg fra lysarkene.** Bevisoppskriften (lysark 8–13), widgeten med nabolister og selektorer (lysark 104–113) og tabellen for SUBSET-SUM (lysark 137–148) er gjort om til steg-for-steg-figurer. Tabellen har alle cellene fra steg 1, så den ikke hopper.
 
 ## Erfaringer fra forelesning 2a (pedagogisk og visuelt, 2026-11-30)
 
