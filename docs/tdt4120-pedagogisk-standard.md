@@ -21,7 +21,7 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 4 Rangering i lineær tid | Ferdig for Julies gjennomgang 2026-11-29. Lokalt committet, ikke pushet. Kilder, øving 4 og eksamenskort er kontrollert (se `docs/tdt4120-pensumkontroll-forelesning-4.md`). |
 | 5 Rotfestede trestrukturer | Godkjent av Julie 2026-11-29. Pensumkontroll, gjenstående avvik og kontroller: `docs/tdt4120-pensumkontroll-forelesning-5.md`. |
 | 6 Dynamisk programmering | Godkjent av Julie 2026-12-02 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-6.md`. |
-| 7 Grådige algoritmer | Godkjent av Julie 2026-11-29. Lokalt committet i små commits, ikke pushet. Gjenstående avvik og eksamenskort som flyttes: `docs/tdt4120-pensumkontroll-forelesning-7.md`. |
+| 7 Grådige algoritmer | Godkjent av Julie 2026-12-02 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-7.md`. |
 | 8 Traversering av grafer | Godkjent av Julie 2026-11-29 med dokumenterte gjenstående avvik: `docs/tdt4120-pensumkontroll-forelesning-8.md`. Lokalt committet i små commits, ikke pushet. |
 | 9 Minimale spenntrær | Godkjent av Julie 2026-11-29 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-9.md`. Lokalt committet i små commits, ikke pushet. |
 | 10 Korteste vei fra én til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-10.md`. Lokalt committet i små commits, ikke pushet. |
