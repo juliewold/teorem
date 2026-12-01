@@ -89,7 +89,7 @@ export const LEC_MAP = {
   "2b": [["Søkeproblem", "Beslutningsproblem", "Optimeringsproblem"], ["Reduksjon"], ["Dekomponering"], []],
   "3": [["Rekursjon", "Divide-and-Conquer"], ["Rekurrens", "Substitusjon", "Rekursjonstre"], ["Binærsøk (Bisect)"], ["Merge-Sort"], ["Quicksort", "Randomized-Quicksort"], ["Masterteoremet"], []],
   "5": [["Rotfestet tre"], ["Binært søketre"], ["Max-Heap", "Min-Heap", "MAX-HEAPIFY"], ["BUILD-MAX-HEAP", "Prioritetskø"], ["Heapsort"], []],
-  "6": [["Delinstansgraf", "Optimal delstruktur", "Overlappende delinstanser"], ["Memorisering (top-down)", "Iterasjon (bottom-up)"], ["Stavkapping (Rod-Cutting)", "Rekonstruksjon"], ["LCS"], ["0-1 ryggsekk"], []],
+  "6": [["Avhengighetsgraf", "Optimal delstruktur"], ["Delinstansgraf (stav)", "Stavkapping (Rod-Cutting)", "Overlappende delinstanser", "Memorisering (top-down)", "Iterasjon (bottom-up)", "Rekonstruksjon"], ["Dynamisk programmering", "Delinstansgraf (trapp)", "Designmetoden", "Gjenkjenning"], ["LCS", "Rekonstruksjon"], ["0-1 ryggsekk", "Inkluder og ekskluder", "Kjøretid, bit"], [], []],
   "7": [["Grådig algoritme", "Grådighetsegenskap"], ["Fraksjonell ryggsekk"], ["Aktivitetsutvelgelse"], ["Huffman-koder"], []],
   "8": [["Nabolister", "Nabomatrise"], ["Generell traversering", "Traverseringstre", "Prioritetskø"], ["BFS (bredde-først)", "Korteste vei uten vekter", "PRINT-PATH"], ["DFS (dybde-først)", "Tidsstempler d og f", "Kantklassifisering", "Bipartitt"], ["DAG", "Topologisk sortering"], ["SCC", "G^T"]],
   "9": [["Spenntre", "MST (minimalt spenntre)", "Korteste-vei-tre"], ["Snitt", "Lett kant", "Trygg kant", "Generic-MST"], ["Disjoint Sets", "Rang", "Stikomprimering"], ["Kruskal"], ["Prim"], ["Kruskal og Prim"], []],
