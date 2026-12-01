@@ -55,7 +55,6 @@
 
 .logged-out-home.site-container {
   --landing-lavender: #efe6fa;
-  max-width: 1120px;
   margin-block: 0;
   padding-block: 28px 64px;
 }

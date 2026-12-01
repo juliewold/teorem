@@ -30,7 +30,7 @@ export const LoginPage = () => {
       return;
     }
 
-    const from = location.state?.from ?? "/";
+    const from = location.state?.from ?? "/din-side";
 
     navigate(from, { replace: true });
   };

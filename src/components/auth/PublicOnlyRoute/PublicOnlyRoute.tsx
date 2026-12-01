@@ -21,7 +21,7 @@ export const PublicOnlyRoute = ({ children }: PublicOnlyRouteProps) => {
   }
 
   if (user) {
-    return <Navigate to={state?.from ?? "/"} replace />;
+    return <Navigate to={state?.from ?? "/din-side"} replace />;
   }
 
   return children;

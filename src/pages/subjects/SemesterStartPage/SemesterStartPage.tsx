@@ -27,7 +27,7 @@ export const SemesterStartPage = () => {
 
   const finish = () => {
     completeSubjectSetup();
-    navigate(state?.from ?? "/", { replace: true });
+    navigate(state?.from ?? "/din-side", { replace: true });
   };
 
   return (

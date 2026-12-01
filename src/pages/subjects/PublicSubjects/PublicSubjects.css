@@ -1,5 +1,4 @@
 .public-subject-catalog.site-container, .public-subject-overview.site-container {
-  max-width: 1120px;
   padding-block: clamp(28px, 5vw, 60px);
   color: var(--app-text);
 }
@@ -45,3 +44,8 @@
 @media (min-width: 360px) and (max-width: 480px) {
   .catalog-subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.subject-description { max-width: 64ch; color: var(--app-muted); line-height: 1.6; }
+.subject-save { margin-top: 16px; }
+.subject-save button:disabled { opacity: .6; cursor: default; }
+.catalog-subject-grid .subject-card-empty-text { margin: 10px 0 0; color: var(--app-muted); font-size: .875rem; }

@@ -1,13 +1,7 @@
 import "./HomePage.css";
 import "../../subjects/curriculum/lecture/LecturePlayer.css";
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AuthContext } from "../../../context/AuthContext/AuthContext";
-import { ProtectedRoute } from "../../../components/auth/ProtectedRoute/ProtectedRoute";
-import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
-import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
-import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
-import { subjects } from "../../../data/subjects";
 import { InsertionSortView } from "../../subjects/curriculum/lecture/animations/InsertionSortView";
 import { traceInsertionSort } from "../../subjects/curriculum/lecture/animations/insertionSort";
 import notePreviewOne from "../../../assets/notat.png";
@@ -30,7 +24,7 @@ const SortingPreview = () => {
   );
 };
 
-const PublicHome = () => (
+export const HomePage = () => (
   <main className="logged-out-home site-container">
     <section className="logged-out-hero">
       <div>
@@ -51,39 +45,9 @@ const PublicHome = () => (
     <section className="home-example">
       <div>
         <h2>Se hvordan en algoritme jobber</h2>
-        <p>Her kan du prøve ett eksempel fra Algoritmer og datastrukturer. I Teorem kan du lese notater, jobbe med interaktive forklaringer og øve til eksamen. Innholdet varierer fra fag til fag.</p>
+        <p>Teorem samler fagnotater, interaktive forklaringer og eksamensøving, så du kan finne fagstoff og følge fremdriften på ett sted. Her kan du prøve et eksempel fra Algoritmer og datastrukturer.</p>
       </div>
       <SortingPreview />
     </section>
   </main>
 );
-
-const MySubjects = () => {
-  const { semesterSubjects, semesterSubjectsError } = useSemesterSubjects();
-
-  return (
-    <main className="site-container my-subjects">
-      <header className="my-subjects-header">
-        <h1>Mine fag</h1>
-        <Link className="logged-out-primary-button" to="/semesterstart">Velg fag</Link>
-      </header>
-      {semesterSubjectsError && <p role="alert">{semesterSubjectsError}</p>}
-      {!semesterSubjects.length && !semesterSubjectsError && <p>Velg fagene du vil samle her.</p>}
-      {semesterSubjects.length > 0 && <div className="my-subjects-grid">
-        {semesterSubjects.map(saved => {
-          const subject = subjects.find(item => item.id === saved.subjectId);
-          return <SubjectCard key={saved.subjectId} id={saved.subjectId}
-            code={saved.customCode ?? subject?.code ?? saved.subjectId.toUpperCase()}
-            name={saved.customName ?? subject?.name ?? saved.subjectId}
-            color={subject?.color} icon={subject?.icon} />;
-        })}
-      </div>}
-    </main>
-  );
-};
-
-export const HomePage = () => {
-  const { user, isLoading } = useContext(AuthContext);
-  if (isLoading) return <LoadingPlaceholder label="Laster forsiden…" />;
-  return user ? <ProtectedRoute><MySubjects /></ProtectedRoute> : <PublicHome />;
-};

@@ -6,6 +6,7 @@ import { Link, useParams } from "react-router-dom";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
 import { subjects } from "../../../data/subjects";
+import { SubjectMaterialOverview } from "../../../components/subjects/SubjectMaterialOverview/SubjectMaterialOverview";
 import { SubjectFeatureCard } from "../../../components/subjects/SubjectFeatureCard/SubjectFeatureCard";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
@@ -27,7 +28,7 @@ type SubjectSection = "oversikt" | "pensum" | "ressurser" | "oving";
 export const SubjectPage = ({ section = "oversikt" }: { section?: SubjectSection }) => {
   const { subjectId } = useParams();
 
-  const { semesterSubjects } = useSemesterSubjects();
+  const { semesterSubjects, semesterSubjectsError, addSubject } = useSemesterSubjects();
   const { isAdmin } = useContext(AuthContext);
 
   const [isGeneratingKnowledgeBase, setIsGeneratingKnowledgeBase] =
@@ -41,6 +42,8 @@ export const SubjectPage = ({ section = "oversikt" }: { section?: SubjectSection
     INITIAL_VISIBLE_TOPICS,
   );
 
+  const [addingId, setAddingId] = useState<string>();
+  const [addErrorId, setAddErrorId] = useState<string>();
   const [structureRevision, setStructureRevision] = useState(0);
 
   const subject = subjects.find(
@@ -235,15 +238,31 @@ export const SubjectPage = ({ section = "oversikt" }: { section?: SubjectSection
 
   return (
     <main className="subject-page site-container">
-      <Link to="/" className="back-link">
-        Mine fag
-      </Link>
+      <Link to="/fag" className="back-link">Alle fag</Link>
 
-      <p className="subject-page-label">Fag</p>
+      <header className="public-subject-heading">
+        <p className="page-label">{code}</p>
+        <h1>{name}</h1>
+        {subject && <p className="subject-description">{subject.description}</p>}
+      </header>
+      {subject && <div className="subject-save">
+        {saved ? <Link to="/din-side">Lagt til i Mine fag</Link> : (
+          <button className="logged-out-primary-button" type="button" disabled={addingId === subjectId || Boolean(semesterSubjectsError)}
+            onClick={async () => {
+              setAddingId(subjectId);
+              setAddErrorId(undefined);
+              const success = await addSubject(subjectId);
+              if (!success) setAddErrorId(subjectId);
+              setAddingId(undefined);
+            }}>
+            {addingId === subjectId ? "Legger til fag…" : "Legg til i Mine fag"}
+          </button>
+        )}
+        {semesterSubjectsError && <p role="alert">{semesterSubjectsError}</p>}
+        {addErrorId === subjectId && <p role="alert">Kunne ikke legge til faget. Prøv igjen.</p>}
+      </div>}
 
-      <h1>{code}</h1>
-
-      <p className="subject-page-name">{name}</p>
+      <SubjectMaterialOverview key={subjectId} subjectId={subjectId} signedIn />
 
       {isAdmin && (
         <section className="subject-knowledge-base">

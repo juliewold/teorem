@@ -1,19 +1,43 @@
 import { useContext, useEffect, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
-import { BookOpen, Lock, Search } from "lucide-react";
+import { Lock, Search } from "lucide-react";
 import { ProtectedRoute } from "../../../components/auth/ProtectedRoute/ProtectedRoute";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { searchSubjects, subjects } from "../../../data/subjects";
-import { getPublicSubjectMaterials } from "../../../services/subjects/publicSubjectMaterials";
+import { SubjectMaterialOverview } from "../../../components/subjects/SubjectMaterialOverview/SubjectMaterialOverview";
+import { hasStaticSubjectContent } from "../../../services/subjects/subjectContent";
+import { getPublicCatalogAvailability } from "../../../services/subjects/publicSubjectMaterials";
 import { SubjectPage } from "../SubjectPage/SubjectPage";
 import "./PublicSubjects.css";
+
+const catalogIds = subjects.map(subject => subject.id);
 
 export function PublicSubjectCatalog() {
   const [params, setParams] = useSearchParams();
   const query = params.get("sok") ?? "";
-  const matches = searchSubjects(query);
+  const { user, isLoading } = useContext(AuthContext);
+  const signedIn = Boolean(user);
+  const [checked, setChecked] = useState<{
+    signedIn: boolean;
+    result: Awaited<ReturnType<typeof getPublicCatalogAvailability>>;
+  }>();
+
+  useEffect(() => {
+    if (isLoading) return;
+    const request = new AbortController();
+    void getPublicCatalogAvailability(catalogIds, signedIn, request.signal).then(result => {
+      if (!request.signal.aborted) setChecked({ signedIn, result });
+    });
+    return () => request.abort();
+  }, [signedIn, isLoading]);
+
+  const availability = checked?.signedIn === signedIn ? checked.result : undefined;
+  const matches = searchSubjects(query).map(subject => ({
+    subject,
+    rank: hasStaticSubjectContent(subject.id) || availability?.found.has(subject.id) ? 0 : availability?.complete ? 2 : 1,
+  })).sort((first, second) => first.rank - second.rank);
 
   return (
     <main className="public-subject-catalog site-container">
@@ -29,9 +53,13 @@ export function PublicSubjectCatalog() {
             setParams(value ? { sok: value } : {}, { replace: true });
           }} />
       </div>
+      {availability && !availability.complete && matches.some(({ rank }) => rank === 1) && (
+        <p>Innholdsstatus er foreløpig ukjent for noen fag.</p>
+      )}
       <div className="catalog-subject-grid">
-        {matches.map(subject => <SubjectCard key={subject.id} id={subject.id} code={subject.code}
-          name={subject.name} color={subject.color} icon={subject.icon} />)}
+        {matches.map(({ subject, rank }) => <SubjectCard key={subject.id} id={subject.id} code={subject.code}
+          name={subject.name} color={subject.color} icon={subject.icon}
+          isEmpty={rank === 2} emptyText="Ikke tilgjengelig ennå" />)}
       </div>
       {!matches.length && <p role="status">Ingen fag matcher søket.</p>}
     </main>
@@ -56,15 +84,6 @@ export function SubjectEntryPage() {
 
 function PublicSubjectOverview({ subject }: { subject: (typeof subjects)[number] }) {
   const { pathname } = useLocation();
-  const [materials, setMaterials] = useState<Awaited<ReturnType<typeof getPublicSubjectMaterials>>>();
-
-  useEffect(() => {
-    const request = new AbortController();
-    void getPublicSubjectMaterials(subject.id, request.signal).then(result => {
-      if (!request.signal.aborted) setMaterials(result);
-    });
-    return () => request.abort();
-  }, [subject.id]);
 
   return (
     <main className="public-subject-overview site-container">
@@ -72,16 +91,9 @@ function PublicSubjectOverview({ subject }: { subject: (typeof subjects)[number]
       <header className="public-subject-heading">
         <p className="page-label">{subject.code}</p>
         <h1>{subject.name}</h1>
+        <p className="subject-description">{subject.description}</p>
       </header>
-      <section className="subject-material-panel">
-        <h2>Studiemateriale i faget</h2>
-        {!materials && <LoadingPlaceholder label="Sjekker studiematerialet…" />}
-        {materials && materials.types.length > 0 && (
-          <ul>{materials.types.map(type => <li key={type}><BookOpen size={17} aria-hidden="true" />{type}</li>)}</ul>
-        )}
-        {materials?.complete && materials.types.length === 0 && <p>Det er ikke lagt til studiemateriale for dette faget ennå.</p>}
-        {materials && !materials.complete && <p>Den fullstendige innholdsoversikten er tilgjengelig etter innlogging.</p>}
-      </section>
+      <SubjectMaterialOverview subjectId={subject.id} />
       <div className="subject-material-login">
         <p><Lock size={16} aria-hidden="true" /> Logg inn for å åpne studiematerialet.</p>
         <Link to="/logg-inn" state={{ from: pathname }} className="logged-out-primary-button">Logg inn til faget</Link>

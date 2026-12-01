@@ -12,6 +12,7 @@ type SubjectCardProps = {
   icon?: string;
   to?: string;
   isEmpty?: boolean;
+  emptyText?: string;
 };
 
 export const SubjectCard = ({
@@ -23,6 +24,7 @@ export const SubjectCard = ({
   icon,
   to,
   isEmpty = false,
+  emptyText,
 }: SubjectCardProps) => {
   const content = (
     <>
@@ -45,6 +47,7 @@ export const SubjectCard = ({
         <Lock className="subject-card-lock" size={16} aria-hidden="true" />
 
         {content}
+        {emptyText && <p className="subject-card-empty-text">{emptyText}</p>}
       </div>
     );
   }

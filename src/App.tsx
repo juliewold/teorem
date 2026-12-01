@@ -9,7 +9,7 @@ import { ConceptGlossaryPage } from "./pages/subjects/curriculum/ConceptGlossary
 import { NotesLayout } from "./components/notes/NotesLayout/NotesLayout";
 import { LoginPage } from "./pages/auth/LoginPage/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage/RegisterPage";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Navigate, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import { LoadingPlaceholder } from "./components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { ThemeProvider } from "./context/ThemeProvider";
@@ -39,7 +39,7 @@ import { StudyPlanPage } from "./pages/study/StudyPlanPage/StudyPlanPage";
 import { BookProgressPage } from "./pages/study/BookProgressPage/BookProgressPage";
 import { ProgrammingPage } from "./pages/programming/ProgrammingPage/ProgrammingPage";
 import { ProgrammingTopicPage } from "./pages/programming/ProgrammingTopicPage/ProgrammingTopicPage";
-import { AboutPage } from "./pages/AboutPage/AboutPage";
+import { MySubjectsPage } from "./pages/subjects/MySubjectsPage/MySubjectsPage";
 import { FavoritesPage } from "./pages/FavoritesPage/FavoritesPage";
 import { ExamViewerPage } from "./pages/exams/ExamViewerPage/ExamViewerPage";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute/ProtectedRoute";
@@ -125,7 +125,8 @@ function App() {
         />
         <Route path="/oppdater-passord" element={<UpdatePasswordPage />} />
         <Route path="/" element={<HomePage />} />
-        <Route path="/AboutPage" element={<AboutPage />} />
+        <Route path="/AboutPage" element={<Navigate to="/" replace />} />
+        <Route path="/din-side" element={<ProtectedRoute><MySubjectsPage /></ProtectedRoute>} />
         <Route path="/personvern" element={<PrivacyPage />} />
         <Route path="/vilkar" element={<TermsPage />} />
 

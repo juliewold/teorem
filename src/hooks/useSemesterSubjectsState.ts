@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { AuthContext } from "../context/AuthContext/AuthContext";
 import {
   addSemesterSubject,
@@ -18,6 +18,7 @@ export const useSemesterSubjectsState = () => {
     error?: string;
   }>();
   const [completedFor, setCompletedFor] = useState<string>();
+  const pendingAdds = useRef(new Map<string, Promise<boolean>>());
 
   useEffect(() => {
     if (!userId) return;
@@ -54,23 +55,46 @@ export const useSemesterSubjectsState = () => {
     }
   }
 
-  const toggleSubject = async (subjectId: string) => {
-    if (!userId || !current || current.error) return false;
+  const addSubject = (subjectId: string): Promise<boolean> => {
+    if (!userId || !current || current.error) return Promise.resolve(false);
+    if (isSelected(subjectId)) return Promise.resolve(true);
 
-    try {
-      const selected = isSelected(subjectId);
-      const added = selected ? null : await addSemesterSubject(userId, subjectId);
-      if (selected) await removeSemesterSubject(userId, subjectId);
+    const key = JSON.stringify([userId, subjectId]);
+    const pending = pendingAdds.current.get(key);
+    if (pending) return pending;
+
+    const request = addSemesterSubject(userId, subjectId).then(added => {
       setSnapshot(previous => {
-        if (!previous || previous.userId !== userId) return previous;
-        const subjects = added
-          ? [...previous.subjects, added]
-          : previous.subjects.filter(subject => subject.subjectId !== subjectId);
-        return { userId, subjects };
+        if (previous?.userId !== userId || previous.subjects.some(subject => subject.subjectId === subjectId)) {
+          return previous;
+        }
+        return { userId, subjects: [...previous.subjects, added] };
       });
       return true;
+    }).catch(error => {
+      console.error("Kunne ikke legge til fag:", error);
+      return false;
+    }).finally(() => {
+      pendingAdds.current.delete(key);
+    });
+
+    pendingAdds.current.set(key, request);
+    return request;
+  };
+
+  const toggleSubject = async (subjectId: string) => {
+    if (!userId || !current || current.error) return false;
+    if (!isSelected(subjectId)) return addSubject(subjectId);
+
+    try {
+      await removeSemesterSubject(userId, subjectId);
+      setSnapshot(previous => previous?.userId === userId ? {
+        userId,
+        subjects: previous.subjects.filter(subject => subject.subjectId !== subjectId),
+      } : previous);
+      return true;
     } catch (error) {
-      console.error("Kunne ikke oppdatere semesterfag:", error);
+      console.error("Kunne ikke fjerne fag:", error);
       return false;
     }
   };
@@ -82,6 +106,7 @@ export const useSemesterSubjectsState = () => {
     needsSubjectSetup: Boolean(current && !current.error && !semesterSubjects.length && !setupCompleted),
     completeSubjectSetup,
     isSelected,
+    addSubject,
     toggleSubject,
   };
 };
