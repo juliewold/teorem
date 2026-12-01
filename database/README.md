@@ -284,3 +284,9 @@ identifier. Content, descriptions, storage paths and user data are excluded.
 Existing registered-user read policies still apply to study content. Verify the
 study buckets are private as described in PRIVATE_STORAGE_ROLLOUT.md before
 publishing. This migration does not change storage configuration.
+
+Apply `20261201_public_subject_status.sql` after the metadata migration.
+The catalogue status function returns only an existence flag per requested
+subject, using the same shared tables as the signed-in catalogue. Use
+`tests/public-subject-metadata.sql` to check the status, title review and
+anonymous read restrictions together in a disposable database.

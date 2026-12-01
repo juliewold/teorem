@@ -36,7 +36,7 @@ export function PublicSubjectCatalog() {
   const availability = checked?.signedIn === signedIn ? checked.result : undefined;
   const matches = searchSubjects(query).map(subject => ({
     subject,
-    rank: hasStaticSubjectContent(subject.id) || availability?.found.has(subject.id) ? 0 : availability?.complete ? 2 : 1,
+    rank: hasStaticSubjectContent(subject.id) || availability?.found.has(subject.id) ? 0 : availability?.empty.has(subject.id) ? 2 : 1,
   })).sort((first, second) => first.rank - second.rank);
 
   return (
@@ -53,7 +53,7 @@ export function PublicSubjectCatalog() {
             setParams(value ? { sok: value } : {}, { replace: true });
           }} />
       </div>
-      {availability && !availability.complete && matches.some(({ rank }) => rank === 1) && (
+      {availability && matches.some(({ rank }) => rank === 1) && (
         <p>Innholdsstatus er foreløpig ukjent for noen fag.</p>
       )}
       <div className="catalog-subject-grid">

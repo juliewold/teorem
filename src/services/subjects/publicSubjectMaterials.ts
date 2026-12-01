@@ -50,13 +50,30 @@ export async function getPublicSubjectMaterials(subjectId: string, signal: Abort
 
 
 export async function getPublicCatalogAvailability(subjectIds: string[], signedIn: boolean, signal: AbortSignal) {
-  const rpc = signedIn ? "public_subject_catalog" : "public_listed_subjects";
-  const { data, error } = await supabase.rpc(rpc, { p_subject_ids: subjectIds }).abortSignal(signal);
+  const found = new Set<string>();
+  const empty = new Set<string>();
+  const { data, error } = await supabase.rpc("public_subject_status", { p_subject_ids: subjectIds }).abortSignal(signal);
   if (!error) {
-    return { found: new Set<string>((data ?? []).map((row: { subject_id: string }) => row.subject_id)), complete: signedIn };
+    const requested = new Set(subjectIds);
+    for (const row of data ?? []) {
+      if (!requested.has(row.subject_id)) continue;
+      if (row.has_content === true) found.add(row.subject_id);
+      if (row.has_content === false) empty.add(row.subject_id);
+    }
+    return { found, empty };
   }
 
-  if (signal.aborted || !signedIn) return { found: new Set<string>(), complete: false };
-  const result = await getDatabaseSubjectAvailability(subjectIds);
-  return { found: result.found, complete: signedIn && result.complete };
+  if (signal.aborted) return { found, empty };
+  if (signedIn) {
+    const result = await getDatabaseSubjectAvailability(subjectIds);
+    return {
+      found: result.found,
+      empty: new Set(result.complete ? subjectIds.filter(id => !result.found.has(id)) : []),
+    };
+  }
+
+  // Published titles verify presence. Their absence never verifies emptiness.
+  const listed = await supabase.rpc("public_listed_subjects", { p_subject_ids: subjectIds }).abortSignal(signal);
+  for (const row of listed.data ?? []) found.add(row.subject_id);
+  return { found, empty };
 }

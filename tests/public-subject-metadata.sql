@@ -53,6 +53,7 @@ INSERT INTO profiles VALUES (1,'user-data-secret');
 \i database/migrations/20261201_public_subject_materials.sql
 \i database/migrations/20261201_public_subject_materials_catalog.sql
 \i database/migrations/20261201_public_subject_metadata.sql
+\i database/migrations/20261201_public_subject_status.sql
 
 SET ROLE anon;
 DO $$ BEGIN
@@ -89,6 +90,11 @@ BEGIN
   END IF;
   IF (SELECT array_agg(subject_id) FROM public_listed_subjects(ARRAY['tma4412','tdt4120']))
      IS DISTINCT FROM ARRAY['tma4412'] THEN RAISE EXCEPTION 'Invalid catalogue metadata'; END IF;
+  IF (SELECT jsonb_object_agg(subject_id, has_content)
+      FROM public_subject_status(ARRAY['tma4412','ttm4100','ttm4100','tdt4120']))
+     IS DISTINCT FROM '{"tma4412":true,"ttm4100":false,"tdt4120":true}'::jsonb THEN
+    RAISE EXCEPTION 'Public catalogue status did not match the underlying material';
+  END IF;
   IF EXISTS (SELECT content FROM public.notes) OR EXISTS (SELECT file_path FROM public.pdfs)
      OR EXISTS (SELECT answer FROM public.flashcards) THEN RAISE EXCEPTION 'Anonymous received protected content'; END IF;
   IF has_table_privilege('public.published_subject_metadata','INSERT')
@@ -103,6 +109,11 @@ SET ROLE authenticated;
 SET test.uid='11111111-1111-4111-8111-111111111111';
 SET test.jwt='{"is_anonymous":true}';
 DO $$ BEGIN
+  IF (SELECT jsonb_object_agg(subject_id, has_content)
+      FROM public_subject_status(ARRAY['tma4412','ttm4100','ttm4100','tdt4120']))
+     IS DISTINCT FROM '{"tma4412":true,"ttm4100":false,"tdt4120":true}'::jsonb THEN
+    RAISE EXCEPTION 'Public catalogue status did not match the underlying material';
+  END IF;
   IF EXISTS (SELECT content FROM public.notes) OR EXISTS (SELECT 1 FROM public_subject_materials('tma4412')) THEN
     RAISE EXCEPTION 'Anonymous auth account read study rows';
   END IF;
