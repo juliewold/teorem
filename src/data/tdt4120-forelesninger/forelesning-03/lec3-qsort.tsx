@@ -519,7 +519,7 @@ function QsSim({ steps, code, title }) {
             <span className="counter">Steg {cur + 1}/{steps.length}</span>
           </div>
           <div style={{ marginTop: 6 }}>
-            <MacKode lines={code} active={active} next={[]} title={title} maxH={440} varColors={QS_MAC_COL} winVars={QS_WIN} codeFont="clamp(11px, 2.9vw, 14px)" />
+            <MacKode lines={code} active={active} next={[]} title={title} maxH={440} varColors={QS_MAC_COL} winVars={QS_WIN} codeFont="clamp(11px, 2.4vw, 13px)" lineH={1.4} />
           </div>
           <ReservertHoyde steg={steps} st={st} vis={s => <QsVars vars={s.vars} />} />
           <ReservertHoyde steg={steps} st={st} vis={s => (
