@@ -1,6 +1,6 @@
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { useContext, type ReactNode } from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 
 type PublicOnlyRouteProps = {
@@ -9,6 +9,8 @@ type PublicOnlyRouteProps = {
 
 export const PublicOnlyRoute = ({ children }: PublicOnlyRouteProps) => {
   const { user, isLoading } = useContext(AuthContext);
+
+  const { state } = useLocation();
 
   if (isLoading) {
     return (
@@ -19,7 +21,7 @@ export const PublicOnlyRoute = ({ children }: PublicOnlyRouteProps) => {
   }
 
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={state?.from ?? "/"} replace />;
   }
 
   return children;

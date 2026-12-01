@@ -2,7 +2,7 @@ import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlace
 import "./Navbar.css";
 import { useContext, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
-import { BookOpen, CalendarDays, ChevronDown, FileText, GraduationCap, House, Layers, Moon, PanelLeft, Search, Sun, Video, X } from "lucide-react";
+import { BookOpen, CalendarDays, ChevronDown, House, Moon, PanelLeft, Search, Sun, X } from "lucide-react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { supabase } from "../../../lib/supabase";
 import { GlobalSearch } from "../../search/GlobalSearch/GlobalSearch";
@@ -12,12 +12,8 @@ import { subjects } from "../../../data/subjects";
 import "../../subjects/SemesterSubjects/SemesterSubjects.css";
 
 const mainLinks = [
-  { to: "/", label: "Hjem", icon: House },
-  { to: "/fagplan", label: "Fagplan", icon: GraduationCap },
-  { to: "/notater", label: "Notater", icon: BookOpen },
-  { to: "/flashcards", label: "Flashcards", icon: Layers },
-  { to: "/videoer", label: "Videoer", icon: Video },
-  { to: "/pdfs", label: "Forelesningsnotater", icon: FileText },
+  { to: "/", label: "Mine fag", icon: House },
+  { to: "/fagplan", label: "Fagplan", icon: CalendarDays },
 ];
 
 const SidebarContent = ({ onNavigate }: { onNavigate: () => void }) => {
@@ -38,11 +34,14 @@ const SidebarContent = ({ onNavigate }: { onNavigate: () => void }) => {
         return <NavLink key={subject.subjectId} to={`/fag/${subject.subjectId}`} onClick={onNavigate} className={`app-sidebar-link sidebar-subject semester-subject-${regular?.color ?? "default"}`}>
           <span className="semester-subject-indicator" /><span><strong>{code}</strong><small>{name}</small></span>
         </NavLink>;
-      }) : <Link className="sidebar-hint" to={user ? "/semesterstart" : "/logg-inn"} onClick={onNavigate}>{user ? "Velg fag for semesteret →" : "Logg inn for å se dine fag →"}</Link>}
+      }) : <Link className="sidebar-hint" to={user ? "/semesterstart" : "/logg-inn"} onClick={onNavigate}>{user ? "Velg fag" : "Logg inn for å se dine fag →"}</Link>}
     </section>
     <nav aria-label="Flere sider" className="sidebar-sections">
       <details><summary>Mine studier <ChevronDown size={16} /></summary>
         {link("/semesterstart", "Semesterstart")}{link("/klassetrinn", "Klassetrinn")}{link("/programmering", "Programmering")}{user && link("/FavoritesPage", "Favoritter")}
+      </details>
+      <details><summary>Alle studieressurser <ChevronDown size={16} /></summary>
+        {link("/notater", "Notater")}{link("/flashcards", "Flashcards")}{link("/videoer", "Videoer")}{link("/pdfs", "Forelesningsnotater")}
       </details>
       <details><summary>Planlegging <ChevronDown size={16} /></summary>
         {link("/kalender", "Kalender")}{link("/eksamen", "Eksamensnedtelling")}
@@ -111,14 +110,14 @@ export const Navbar = () => {
 
   return <>
     <a href="#app-content" className="app-skip-link" onClick={event => { event.preventDefault(); document.getElementById("app-content")?.focus(); }}>Hopp til innhold</a>
-    <aside className="app-sidebar"><SidebarContent onNavigate={closeMenus} /></aside>
+    {user && <><aside className="app-sidebar"><SidebarContent onNavigate={closeMenus} /></aside>
     <dialog ref={drawer} className="app-nav-drawer" aria-label="Navigasjon" onClick={event => { if (event.target === event.currentTarget) drawer.current?.close(); }}>
       <div className="app-drawer-content"><button className="app-icon-button drawer-close" aria-label="Lukk navigasjon" onClick={() => drawer.current?.close()}><X size={20} /></button><SidebarContent onNavigate={closeMenus} /></div>
-    </dialog>
-    <header className="app-topbar">
+    </dialog></>}
+    <header className={user ? "app-topbar" : "app-topbar public-topbar"}>
       <div className="app-topbar-inner">
-        <button className="app-icon-button sidebar-toggle" aria-label="Åpne navigasjon" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}><PanelLeft size={21} /></button>
-        <div className="app-search"><Search size={18} aria-hidden="true" /><GlobalSearch onNavigate={closeMenus} /></div>
+        {user ? <><button className="app-icon-button sidebar-toggle" aria-label="Åpne navigasjon" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}><PanelLeft size={21} /></button>
+        <div className="app-search"><Search size={18} aria-hidden="true" /><GlobalSearch onNavigate={closeMenus} /></div></> : <Link to="/" className="app-brand"><span className="app-brand-mark"><BookOpen size={21} /></span>Teorem</Link>}
         <div className="app-topbar-actions">
           <button className="app-icon-button" aria-label={dark ? "Bruk lyst tema" : "Bruk mørkt tema"} aria-pressed={dark} onClick={toggleTheme}>{dark ? <Sun size={20} /> : <Moon size={20} />}</button>
           {isLoading ? <span>Laster…</span> : user ? <details className="app-account" ref={account}>

@@ -7,6 +7,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 
 import { subjects } from "../../../data/subjects";
 import { SubjectFeatureCard } from "../../../components/subjects/SubjectFeatureCard/SubjectFeatureCard";
+import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { generateTopicsForSubject } from "../../../services/concepts/knowledgeBaseService";
@@ -21,9 +22,12 @@ import {
 
 const INITIAL_VISIBLE_TOPICS = 4;
 
-export const SubjectPage = () => {
+type SubjectSection = "oversikt" | "pensum" | "ressurser" | "oving";
+
+export const SubjectPage = ({ section = "oversikt" }: { section?: SubjectSection }) => {
   const { subjectId } = useParams();
 
+  const { semesterSubjects } = useSemesterSubjects();
   const { isAdmin } = useContext(AuthContext);
 
   const [isGeneratingKnowledgeBase, setIsGeneratingKnowledgeBase] =
@@ -60,7 +64,6 @@ export const SubjectPage = () => {
     pdfs: isResourceCountKnown && subjectProgress.pdfTotal === 0,
     videos: isResourceCountKnown && subjectProgress.videoTotal === 0,
     flashcards: contentCounts !== null && contentCounts.flashcards === 0,
-    exams: contentCounts !== null && contentCounts.exams === 0,
     practice: !hasPracticeQuestions(subject?.id ?? ""),
     studyPlan:
       contentCounts !== null &&
@@ -127,7 +130,11 @@ export const SubjectPage = () => {
     }
   };
 
-  if (!subject) {
+  const saved = semesterSubjects.find(item => item.subjectId === subjectId);
+  const code = saved?.customCode ?? subject?.code;
+  const name = saved?.customName ?? subject?.name;
+
+  if (!subjectId || !code || !name) {
     return (
       <main className="subject-page site-container">
         <h1>Fant ikke faget</h1>
@@ -137,90 +144,106 @@ export const SubjectPage = () => {
 
   // Subjects with the lecture module show it first and replace the old tema page.
   // Empty cards are moved last by sortEmptyLast.
-  const hasLectureModule = hasStaticLectures(subject.id);
+  const hasLectureModule = hasStaticLectures(subjectId);
 
   const featureCards = [
     ...(hasLectureModule
       ? [
           {
             title: "Forelesninger",
+            section: "pensum",
             description: "Forelesninger, simuleringer, algoritmebanken og eksamensoppgaver",
-            link: `/fag/${subject.id}/forelesninger`,
+            link: `/fag/${subjectId}/forelesninger`,
             isEmpty: false,
             emptyText: "",
           },
         ]
       : [
           {
-            title: "Temaer",
+            title: "Temaer og begreper",
+            section: "pensum",
             description: "Utforsk temaer, undertemaer og begreper",
-            link: `/fag/${subject.id}/tema`,
+            link: `/fag/${subjectId}/tema`,
             isEmpty: isEmptyCard.topics,
             emptyText: "Ingen temaer ennå",
           },
         ]),
     {
       title: "Notater",
+      section: "ressurser",
       description: "Les fagnotater og sammendrag",
-      link: `/fag/${subject.id}/notater`,
+      link: `/fag/${subjectId}/notater`,
       isEmpty: isEmptyCard.notes,
       emptyText: "Ingen notater ennå",
     },
     {
       title: "Forelesningsnotater",
+      section: "ressurser",
       description: "Forelesninger, presentasjoner og pensum",
-      link: `/fag/${subject.id}/pdfs`,
+      link: `/fag/${subjectId}/pdfs`,
       isEmpty: isEmptyCard.pdfs,
       emptyText: "Ingen forelesningsnotater ennå",
     },
     {
       title: "Flashcards",
+      section: "oving",
       description: "Repeter med flashcards",
-      link: `/fag/${subject.id}/flashcards`,
+      link: `/fag/${subjectId}/flashcards`,
       isEmpty: isEmptyCard.flashcards,
       emptyText: "Ingen flashcards ennå",
     },
     {
       title: "Videoer",
+      section: "ressurser",
       description: "Se forelesninger og videoer",
-      link: `/fag/${subject.id}/videoer`,
+      link: `/fag/${subjectId}/videoer`,
       isEmpty: isEmptyCard.videos,
       emptyText: "Ingen videoer ennå",
     },
     {
-      title: "Tidligere eksamener",
-      description: "Øv med tidligere eksamener",
-      link: `/fag/${subject.id}/eksamen`,
-      isEmpty: isEmptyCard.exams,
-      emptyText: "Ingen eksamener ennå",
-    },
-    {
       title: "Oppgaver",
+      section: "oving",
       description: "Øv med flervalg og tallsvar",
-      link: `/fag/${subject.id}/oppgaver`,
+      link: `/fag/${subjectId}/oppgaver`,
       isEmpty: isEmptyCard.practice,
       emptyText: "Ingen oppgaver ennå",
     },
     {
-      title: "Pensum",
+      title: "Studieplan og bøker",
+      section: "pensum",
       description: "Følg pensum og fremdrift",
-      link: `/fag/${subject.id}/studieplan`,
+      link: `/fag/${subjectId}/studieplan`,
       isEmpty: isEmptyCard.studyPlan,
       emptyText: "Ingen pensum ennå",
     },
   ];
 
+  if (section !== "oversikt") {
+    const title = { pensum: "Pensum", ressurser: "Ressurser", oving: "Øving" }[section];
+    return (
+      <main className="subject-page site-container">
+        <p className="subject-page-label">{code} · {name}</p>
+        <h1>{title}</h1>
+        <div className="subject-features-grid">
+          {sortEmptyLast(featureCards.filter(card => card.section === section)).map(card => (
+            <SubjectFeatureCard key={card.title} {...card} />
+          ))}
+        </div>
+      </main>
+    );
+  }
+
   return (
     <main className="subject-page site-container">
       <Link to="/" className="back-link">
-        ← Tilbake til forsiden
+        Mine fag
       </Link>
 
       <p className="subject-page-label">Fag</p>
 
-      <h1>{subject.code}</h1>
+      <h1>{code}</h1>
 
-      <p className="subject-page-name">{subject.name}</p>
+      <p className="subject-page-name">{name}</p>
 
       {isAdmin && (
         <section className="subject-knowledge-base">
@@ -322,19 +345,6 @@ export const SubjectPage = () => {
           </>
         )}
       </section>
-
-      <div className="subject-features-grid">
-        {sortEmptyLast(featureCards).map((card) => (
-          <SubjectFeatureCard
-            key={card.title}
-            title={card.title}
-            description={card.description}
-            link={card.link}
-            isEmpty={card.isEmpty}
-            emptyText={card.emptyText}
-          />
-        ))}
-      </div>
 
       {!isLoading &&
         !errorMessage &&

@@ -22,13 +22,18 @@
 .curriculum-unit-title { flex: 1; min-width: 0; }
 .curriculum-unit-check { flex: none; margin-top: 2px; color: #16a34a; }
 .curriculum-content { min-width: 0; }
-.curriculum-toggle { display: none; }
+.curriculum-toggle { margin: 0 0 8px; font: inherit; font-size: .9rem; border: 1px solid var(--app-border); border-radius: 8px; padding: 7px 12px; background: var(--app-surface); color: var(--app-accent); cursor: pointer; }
+.curriculum-navigation:not(.is-open) { display: none; }
+@media (min-width: 901px) {
+  .curriculum-layout.is-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .curriculum-layout.is-collapsed .curriculum-sidebar { position: static; height: auto; padding: 12px var(--site-gutter); border-right: 0; border-bottom: 1px solid var(--app-border); }
+  .curriculum-layout.is-collapsed .curriculum-sidebar-header { display: none; }
+}
 [data-theme="dark"] .curriculum-unit-check { color: #86dc9c; }
 @media (max-width: 900px) {
   .curriculum-layout { grid-template-columns: minmax(0, 1fr); }
   .curriculum-sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--app-border, #e6dfed); padding: 14px var(--site-gutter); }
   .curriculum-sidebar-header { padding: 0; }
-  .curriculum-toggle { display: block; margin-top: 12px; font: inherit; font-size: .9rem; border: 1px solid var(--app-border, #e6dfed); border-radius: 8px; padding: 7px 12px; background: var(--app-surface, #fff); color: var(--app-accent, #7c3aed); cursor: pointer; }
-  .curriculum-navigation { display: none; }
-  .curriculum-navigation.is-open { display: block; margin-top: 8px; max-height: 60dvh; overflow-y: auto; }
+
+  .curriculum-navigation.is-open { max-height: 60dvh; overflow-y: auto; }
 }

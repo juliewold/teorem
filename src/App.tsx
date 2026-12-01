@@ -17,6 +17,7 @@ import { SemesterSubjectsProvider } from "./context/SemesterSubjectsProvider";
 import { Navbar } from "./components/layout/Navbar/Navbar";
 import { KeepScrollPosition } from "./components/layout/KeepScrollPosition/KeepScrollPosition";
 import { HomePage } from "./pages/home/HomePage/HomePage";
+import { SubjectNavigation } from "./components/subjects/SubjectNavigation/SubjectNavigation";
 import { SubjectPage } from "./pages/subjects/SubjectPage/SubjectPage";
 import { NotesPage } from "./pages/notes/NotesPage/NotesPage";
 import { NotePage } from "./pages/notes/NotePage/NotePage";
@@ -83,6 +84,7 @@ function App() {
       <Navbar />
 
       <div className="app-workspace" id="app-content" tabIndex={-1}>
+      <SubjectNavigation />
       <div className="app-page">
       <Routes>
         <Route
@@ -134,6 +136,10 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        <Route path="/fag/:subjectId/pensum" element={<ProtectedRoute><SubjectPage section="pensum" /></ProtectedRoute>} />
+        <Route path="/fag/:subjectId/ressurser" element={<ProtectedRoute><SubjectPage section="ressurser" /></ProtectedRoute>} />
+        <Route path="/fag/:subjectId/oving" element={<ProtectedRoute><SubjectPage section="oving" /></ProtectedRoute>} />
 
         <Route path="/fag/:subjectId/tema" element={<ProtectedRoute><LegacyTemaRedirect><CurriculumLayout /></LegacyTemaRedirect></ProtectedRoute>}>
           <Route index element={<CurriculumOverviewPage />} />

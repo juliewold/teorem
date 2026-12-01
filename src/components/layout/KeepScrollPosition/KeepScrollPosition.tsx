@@ -35,6 +35,13 @@ export const KeepScrollPosition = () => {
   const { pathname, search, hash } = useLocation();
   const key = `${pathname}${search}${hash}`;
   const restoringRef = useRef(false);
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    if (pathname === previousPath.current) return;
+    previousPath.current = pathname;
+    if (!hash) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash]);
   // Read once, on the first render, before anything else can change the saved value.
   const [initialTarget] = useState(() => {
     if (!isReloadOrBackForward()) return 0;

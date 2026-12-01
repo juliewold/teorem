@@ -128,3 +128,11 @@ export const subjects = [
     icon: "wifi",
   },
 ];
+
+export function searchSubjects(query: string) {
+  const terms = query.trim().toLocaleLowerCase("nb-NO").split(/\s+/);
+  return subjects.filter(({ code, name }) => {
+    const searchable = `${code} ${name}`.toLocaleLowerCase("nb-NO");
+    return terms.every(term => searchable.includes(term));
+  });
+}

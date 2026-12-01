@@ -7,124 +7,81 @@ import {
   type SemesterSubject,
 } from "../services/subjects/semesterSubjectsService";
 
+const setupKey = (userId: string) => `teorem:subject-setup:${userId}`;
+
 export const useSemesterSubjectsState = () => {
   const { user } = useContext(AuthContext);
-
-  const [semesterSubjects, setSemesterSubjects] = useState<SemesterSubject[]>(
-    [],
-  );
-  const [isLoadingSemesterSubjects, setIsLoadingSemesterSubjects] =
-    useState(true);
+  const userId = user?.id;
+  const [snapshot, setSnapshot] = useState<{
+    userId: string;
+    subjects: SemesterSubject[];
+    error?: string;
+  }>();
+  const [completedFor, setCompletedFor] = useState<string>();
 
   useEffect(() => {
+    if (!userId) return;
     let cancelled = false;
-    const loadSemesterSubjects = async () => {
-      setIsLoadingSemesterSubjects(true);
-      if (!user) {
-        setSemesterSubjects([]);
-        setIsLoadingSemesterSubjects(false);
-        return;
-      }
-
-      try {
-        const loadedSubjects = await getSemesterSubjects(user.id);
-        if (!cancelled) setSemesterSubjects(loadedSubjects);
-      } catch (error) {
-        console.error("Kunne ikke hente semesterfag:", error);
-      } finally {
-        if (!cancelled) setIsLoadingSemesterSubjects(false);
-      }
-    };
-
-    loadSemesterSubjects();
+    getSemesterSubjects(userId).then(subjects => {
+      if (!cancelled) setSnapshot({ userId, subjects });
+    }).catch(error => {
+      console.error("Kunne ikke hente semesterfag:", error);
+      if (!cancelled) setSnapshot({ userId, subjects: [], error: "Kunne ikke hente fagene dine." });
+    });
     return () => { cancelled = true; };
-  }, [user]);
+  }, [userId]);
 
-  const isSelected = (subjectId: string) => {
-    return semesterSubjects.some(
-      (subject) => subject.subjectId === subjectId,
-    );
+  const current = snapshot?.userId === userId ? snapshot : undefined;
+  const semesterSubjects = current?.subjects ?? [];
+  const isSelected = (subjectId: string) => semesterSubjects.some(subject => subject.subjectId === subjectId);
+
+  const completeSubjectSetup = () => {
+    if (!userId) return;
+    setCompletedFor(userId);
+    try {
+      localStorage.setItem(setupKey(userId), "done");
+    } catch {
+      // The in-memory choice also works when browser storage is disabled.
+    }
   };
+
+  let setupCompleted = completedFor === userId;
+  if (userId && !setupCompleted) {
+    try {
+      setupCompleted = localStorage.getItem(setupKey(userId)) === "done";
+    } catch {
+      // Browser storage can be disabled.
+    }
+  }
 
   const toggleSubject = async (subjectId: string) => {
-    if (!user) {
-      return;
-    }
-
-    const existingSubject = semesterSubjects.find(
-      (subject) => subject.subjectId === subjectId,
-    );
+    if (!userId || !current || current.error) return false;
 
     try {
-      if (existingSubject) {
-        await removeSemesterSubject(user.id, subjectId);
-
-        setSemesterSubjects((currentSubjects) =>
-          currentSubjects.filter(
-            (subject) => subject.subjectId !== subjectId,
-          ),
-        );
-
-        return;
-      }
-
-      await addSemesterSubject(user.id, subjectId);
-
-      const loadedSubjects = await getSemesterSubjects(user.id);
-      setSemesterSubjects(loadedSubjects);
+      const selected = isSelected(subjectId);
+      const added = selected ? null : await addSemesterSubject(userId, subjectId);
+      if (selected) await removeSemesterSubject(userId, subjectId);
+      setSnapshot(previous => {
+        if (!previous || previous.userId !== userId) return previous;
+        const subjects = added
+          ? [...previous.subjects, added]
+          : previous.subjects.filter(subject => subject.subjectId !== subjectId);
+        return { userId, subjects };
+      });
+      return true;
     } catch (error) {
       console.error("Kunne ikke oppdatere semesterfag:", error);
-    }
-  };
-
-  const addCustomSubject = async (
-    subjectId: string,
-    customCode: string,
-    customName: string,
-  ) => {
-    if (!user) {
-      return;
-    }
-
-    try {
-      await addSemesterSubject(
-        user.id,
-        subjectId,
-        customCode,
-        customName,
-      );
-
-      const loadedSubjects = await getSemesterSubjects(user.id);
-      setSemesterSubjects(loadedSubjects);
-    } catch (error) {
-      console.error("Kunne ikke legge til eget fag:", error);
-    }
-  };
-
-  const removeCustomSubject = async (subjectId: string) => {
-    if (!user) {
-      return;
-    }
-
-    try {
-      await removeSemesterSubject(user.id, subjectId);
-
-      setSemesterSubjects((currentSubjects) =>
-        currentSubjects.filter(
-          (subject) => subject.subjectId !== subjectId,
-        ),
-      );
-    } catch (error) {
-      console.error("Kunne ikke fjerne eget fag:", error);
+      return false;
     }
   };
 
   return {
     semesterSubjects,
-    isLoadingSemesterSubjects,
+    isLoadingSemesterSubjects: Boolean(userId && !current),
+    semesterSubjectsError: current?.error,
+    needsSubjectSetup: Boolean(current && !current.error && !semesterSubjects.length && !setupCompleted),
+    completeSubjectSetup,
     isSelected,
     toggleSubject,
-    addCustomSubject,
-    removeCustomSubject,
   };
 };

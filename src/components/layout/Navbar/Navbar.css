@@ -76,3 +76,6 @@
   .app-search .search-results { position: fixed; left: 10px; right: 10px; top: 62px; max-height: calc(100dvh - 80px); }
 }
 @media print { .app-skip-link { display: none; } }
+
+.public-topbar, .public-topbar + .app-workspace { margin-left: 0; }
+.public-topbar .app-brand { margin: 0; }

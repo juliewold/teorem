@@ -18,7 +18,7 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
   const { topicId, subtopicId, unitId } = useParams();
   const [workspace, setWorkspace] = useState<CurriculumWorkspace | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [outlineOpen, setOutlineOpen] = useState(() => window.matchMedia("(min-width: 901px)").matches);
   const progress = useCurriculumProgress(subjectId);
   const subject = subjects.find(item => item.id === subjectId);
 
@@ -35,11 +35,11 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
   const units = workspace?.units ?? [];
   const activeUnit = unitId ? units.find(unit => unit.id === unitId) : findUnitForTopic(units, topicId, subtopicId);
   const completedCount = units.filter(unit => progress.completed.has(unit.id)).length;
-  const close = () => setMobileOpen(false);
+  const close = () => { if (window.matchMedia("(max-width: 900px)").matches) setOutlineOpen(false); };
   const base = `/fag/${subjectId}/tema`;
   const context: CurriculumContext = { subjectId, workspace, isLoading: !workspace && !errorMessage, errorMessage, progress };
 
-  return <div className="curriculum-layout">
+  return <div className={outlineOpen ? "curriculum-layout" : "curriculum-layout is-collapsed"}>
     <aside className="curriculum-sidebar">
       <header className="curriculum-sidebar-header">
         <Link className="curriculum-back" to={`/fag/${subjectId}`}><ChevronLeft size={15} aria-hidden="true" />{subject?.code ?? subjectId.toUpperCase()}</Link>
@@ -51,10 +51,10 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
           <span className="curriculum-progress-count">{workspace ? `${completedCount}/${units.length}` : "\u00a0"}</span>
         </div>
       </header>
-      <button className="curriculum-toggle" aria-expanded={mobileOpen} aria-controls="curriculum-navigation" onClick={() => setMobileOpen(!mobileOpen)}>
-        {mobileOpen ? "Skjul pensummeny" : "Vis pensummeny"}
+      <button className="curriculum-toggle" aria-expanded={outlineOpen} aria-controls="curriculum-navigation" onClick={() => setOutlineOpen(!outlineOpen)}>
+        {outlineOpen ? "Skjul innholdsliste" : "Vis innholdsliste"}
       </button>
-      <nav id="curriculum-navigation" aria-label="Pensum" className={mobileOpen ? "curriculum-navigation is-open" : "curriculum-navigation"}>
+      <nav id="curriculum-navigation" aria-label="Pensum" className={outlineOpen ? "curriculum-navigation is-open" : "curriculum-navigation"}>
         <ul>
           <li><NavLink end to={base} onClick={close} className="curriculum-tool"><LayoutGrid size={17} aria-hidden="true" />Oversikt</NavLink></li>
         </ul>
