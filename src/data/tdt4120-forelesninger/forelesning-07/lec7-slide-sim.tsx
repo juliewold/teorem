@@ -3,13 +3,15 @@ import "./lec7.css";
 import * as React from "react";
 import { CL } from "../shared/felles-algoritmefigurer";
 import { F7Player } from "./lec7-player";
+import { VCOL7 } from "./lec7-farger";
 import { rt } from "../shared/felles-komponenter";
 
 // ---------- Forelesning 7: simuleringer med pseudokoden fra lysarkene ----------
 // GREEDY-ACTIVITY-SELECTOR: lysark trykt 138–145 (PDF 100–107). Pseudokoden er gjengitt linje for linje.
 //   Figuren følger lysark 98 (aktivitetene som bokser på en felles tidslinje). Data er som lysark 98 (CLRS 15.1).
 // HUFFMAN: lysark trykt 214–225 (PDF 123–134). Frekvensene A=5, B=9, C=12, D=13, E=16, F=35 er fra lysark 225.
-//   Treet tegnes med sirkelnoder og tegn under bladene, slik lysarkene gjør (s. 225). Treet er det samme som lysark 258.
+//   Treet tegnes med sirkelnoder og tegn under bladene, slik lysarkene gjør (s. 225). Eksemplet er forenklet til fire tegn
+//   (A = 5, B = 9, C = 12, D = 35), slik at hele algoritmen og treet får plass på skjermen. Eksamenskortene bruker sine egne tall.
 //
 // Fargene: hver variabel har én farge i pseudokoden (pseudoPal), i variabelpanelet (klasse), i formler og i den gule boksen
 // ([[vX:…]]). Tallet på en aktiv node får variabelens farge. Den aktive markeringen er en ring.
@@ -32,13 +34,13 @@ export const ACT_CODE = [
   { n: "7", ln: 7, t: "return A", m: "Den grådige løsningen er ferdig." }
 ];
 // Variabelfarger i pseudokoden. Samme farger som i variabelpanelet og den gule boksen.
-export const ACT_PAL = { A: "v-A", k: "v-k", m: "v-m", "s[m]": "v-s", "f[k]": "v-f" };
+export const ACT_PAL = { A: "v-A", k: "v-k", m: "v-m", "s[m]": "v-p", "f[k]": "v-key" };
 export const ACT_VARS = [
   { name: "A", cls: "v-A", note: "valgte aktiviteter så langt" },
   { name: "k", cls: "v-k", note: "siste valgte aktivitet" },
   { name: "m", cls: "v-m", note: "aktiviteten vi vurderer nå" },
-  { name: "s[m]", cls: "v-s", note: "starttiden til a_m" },
-  { name: "f[k]", cls: "v-f", note: "sluttiden til a_k (siste valgte)" }
+  { name: "s[m]", cls: "v-p", note: "starttiden til a_m" },
+  { name: "f[k]", cls: "v-key", note: "sluttiden til a_k (siste valgte)" }
 ];
 
 export function actSteps() {
@@ -122,8 +124,8 @@ export function SimActivitySelector() {
 }
 
 // ---- HUFFMAN (lysark trykt 214–225) ----
-export const HUFF_LETTERS = ["A", "B", "C", "D", "E", "F"];
-export const HUFF_FREQ = [5, 9, 12, 13, 16, 35];
+export const HUFF_LETTERS = ["A", "B", "C", "D"];
+export const HUFF_FREQ = [5, 9, 12, 35];
 export const HUFF_CODE = [
   { hdr: true, t: "Huffman(C)" },
   { n: "1", ln: 1, t: "n = |C|", m: "Antall tegn." },
@@ -138,22 +140,22 @@ export const HUFF_CODE = [
   { n: "10", ln: 10, t: "return Extract-Min(Q)", m: "Til slutt har vi bare én node i Q: roten i treet." }
 ];
 // Variabelfarger i pseudokoden. x, y og z er de samme som i figuren, panelet og den gule boksen.
-export const HUFF_PAL = { n: "v-n", i: "v-i", Q: "v-Q", x: "v-x", y: "v-y", z: "v-z" };
+export const HUFF_PAL = { n: "v-z", i: "v-i", Q: "v-key", x: "v-R", y: "v-y", z: "v-j", freq: "v-p" };
 export const HUFF_VARS = [
   { name: "n", cls: "v-n", note: "antall tegn" },
   { name: "i", cls: "v-i", note: "nummer på sammenslåingen" },
-  { name: "Q", cls: "v-Q", note: "prioritetskø: trærne som ikke er slått sammen" },
-  { name: "x", cls: "v-x", note: "minste tre i køen (venstre barn)" },
-  { name: "y", cls: "v-y", note: "nest minste tre (høyre barn)" },
-  { name: "z", cls: "v-z", note: "ny node som slår sammen x og y" },
-  { name: "z.freq", cls: "v-z", note: "frekvensen til z: x.freq + y.freq" }
+  { name: "Q", cls: "v-key", note: "køen: trærne som ikke er tatt ut ennå" },
+  { name: "x", cls: "v-R", note: "tatt ut: minste tre (venstre barn)" },
+  { name: "y", cls: "v-y", note: "tatt ut: nest minste tre (høyre barn)" },
+  { name: "z", cls: "v-j", note: "ny node som slår sammen x og y" },
+  { name: "z.freq", cls: "v-j", note: "frekvensen til z: x.freq + y.freq" }
 ];
 // Tallfargen til en aktiv node er variabelens farge. Ringen markerer at den er aktiv.
-const HUFF_ROLE_COL = { x: "#7c3aed", y: "#65a30d", z: "#475569" };
+const HUFF_ROLE_COL = { x: VCOL7.x, y: VCOL7.y, z: VCOL7.z };
 
 // Bladene står i fast rekkefølge (F | C D | A B E), slik at posisjonene er de samme i alle steg.
 // Hver node sentreres over bladene i sitt eget undertre. Høyden er én over det høyeste barnet, så treet bygges nedenfra.
-const HUFF_LEAF_SLOT = { F: 0, C: 1, D: 2, A: 3, B: 4, E: 5 };
+const HUFF_LEAF_SLOT = { C: 0, A: 1, B: 2, D: 3 };
 export const HT = {};
 HUFF_LETTERS.forEach((l, i) => { HT[l] = { f: HUFF_FREQ[i], kids: null, slot: HUFF_LEAF_SLOT[l], lo: HUFF_LEAF_SLOT[l], hi: HUFF_LEAF_SLOT[l], row: 0 }; });
 const htF = id => HT[id].f;
@@ -162,7 +164,7 @@ const htF = id => HT[id].f;
 export function huffMerges() {
   let Q = HUFF_LETTERS.slice();
   const merges = [];
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= HUFF_LETTERS.length - 1; i++) {
     Q.sort((a, b) => htF(a) - htF(b));
     const qBefore = Q.slice();
     const x = Q[0], y = Q[1];
@@ -210,28 +212,28 @@ export function huffSteps() {
   const q0 = HUFF_LETTERS.slice().sort((a, b) => htF(a) - htF(b));
 
   snap({ line: null, banner: "Vi vil gi hvert tegn en kode, slik at teksten blir kortest mulig", what: "Kodelengden til et tegn er dybden i treet. Alle tegnene skal få hver sin kode.", formula: "Bit totalt = Σ (frekvens · kodelengde)", queue: [] });
-  snap({ line: "1", banner: `[[vn:n]] = 6: seks tegn, altså seks løvnoder`, what: "Frekvensene: A = 5, B = 9, C = 12, D = 13, E = 16, F = 35.", vars: [["n", 6]], queue: [] });
-  snap({ line: "2", banner: `${Q_} = C: alle tegn legges i køen`, what: "Køen er sortert etter frekvens. Det minste står først.", vars: [["Q", chips(q0), "v-Q"]], queue: q0 });
+  snap({ line: "1", banner: `[[vn:n]] = 4: fire tegn, altså fire løvnoder`, what: "Frekvensene: A = 5, B = 9, C = 12, D = 35.", vars: [["n", 4]], queue: [] });
+  snap({ line: "2", banner: `${Q_} = C: alle tegn legges i køen`, what: "Køen er sortert etter frekvens. Det minste står først.", vars: [["Q", chips(q0), "v-key"]], queue: q0 });
 
   for (const m of HUFF_MERGES) {
     const { i, x, y, z, f, qBefore, qMid, qAfter } = m;
-    snap({ line: ["3", "4"], banner: `${I_} = ${i}: ny node ${Z_}`, what: `Dette er sammenslåing ${i} av 5. Vi skal lage en ny node z.`, vars: [["i", i], ["Q", chips(qBefore), "v-Q"]], queue: qBefore });
-    snap({ line: "5", banner: `${X_} = Extract-Min(${Q_}) = ${label(x)}`, what: `${label(x)} har den minste frekvensen i køen. Det blir x.`, vars: [["x", label(x)], ["Q", chips(qBefore), "v-Q"]], queue: qBefore, hi: [x], roles: { [x]: "x" } });
-    snap({ line: "6", banner: `${Y_} = Extract-Min(${Q_}) = ${label(y)}`, what: `${label(y)} er nest minst. Det blir y.`, vars: [["x", label(x)], ["y", label(y)], ["Q", chips(qBefore.filter(id => id !== x)), "v-Q"]], queue: qBefore.filter(id => id !== x), hi: [x, y], roles: { [x]: "x", [y]: "y" } });
+    snap({ line: ["3", "4"], banner: `${I_} = ${i}: ny node ${Z_}`, what: `Dette er sammenslåing ${i} av ${HUFF_LETTERS.length - 1}. Vi skal lage en ny node z.`, vars: [["i", i], ["Q", chips(qBefore), "v-key"]], queue: qBefore });
+    snap({ line: "5", banner: `${X_} = Extract-Min(${Q_}) = ${label(x)}`, what: `${label(x)} har den minste frekvensen i køen. Den tas ut, og blir x.`, vars: [["x", label(x)], ["Q", chips(qBefore.filter(id => id !== x)), "v-key"]], queue: qBefore.filter(id => id !== x), hi: [x], roles: { [x]: "x" } });
+    snap({ line: "6", banner: `${Y_} = Extract-Min(${Q_}) = ${label(y)}`, what: `${label(y)} er nest minst. Den tas ut, og blir y.`, vars: [["x", label(x)], ["y", label(y)], ["Q", chips(qMid), "v-key"]], queue: qMid, hi: [y], roles: { [x]: "x", [y]: "y" } });
     made.push(z);
     snap({ line: ["7", "8"], banner: `${Z_}: ${x} blir venstre barn (0), ${y} høyre barn (1)`, what: `Frekvensen til ${Z_} er ${htF(x)} + ${htF(y)} = ${f}.`, formula: `[[vz:z.freq]] = ${htF(x)} + ${htF(y)} = ${f}`, vars: [["x", label(x)], ["y", label(y)], ["z.freq", f, "v-z"]], queue: qMid, zid: z, roles: { [x]: "x", [y]: "y", [z]: "z" } });
-    snap({ line: "9", banner: `Insert(${Q_}, ${Z_}): ${label(z)} settes tilbake i køen`, what: `Køen er nå: ${chips(qAfter)}`, vars: [["Q", chips(qAfter), "v-Q"]], queue: qAfter });
+    snap({ line: "9", banner: `Insert(${Q_}, ${Z_}): ${label(z)} settes tilbake i køen`, what: `Køen er nå: ${chips(qAfter)}`, vars: [["Q", chips(qAfter), "v-key"]], queue: qAfter });
   }
 
-  snap({ line: "10", banner: `Return Extract-Min(${Q_}): ${HUFF_ROOT} er roten`, what: "Det er bare ett tre igjen i køen. Roten har frekvens 90, som er summen av alle tegnene.", queue: [HUFF_ROOT], hi: [HUFF_ROOT] });
+  snap({ line: "10", banner: `Return Extract-Min(${Q_}): ${HUFF_ROOT} er roten`, what: "Det er bare ett tre igjen i køen. Roten har frekvens 61, som er summen av alle tegnene.", queue: [HUFF_ROOT], hi: [HUFF_ROOT] });
 
-  for (const L of ["F", "C", "A"]) {
+  for (const L of ["D", "C", "A"]) {
     const { path, bits } = huffPath(L);
     snap({ line: null, banner: `Kode for ${L}: ${bits}`, what: `Gå fra roten ned til ${L}. Venstre kant gir 0, høyre kant gir 1. Koden er bitene du passerer: ${bits.split("").join(" → ")}.`, path, queue: [] });
   }
 
   const codeRows = HUFF_LETTERS.map(L => { const { bits } = huffPath(L); return { L, bits, f: htF(L) }; });
-  snap({ line: null, banner: "Alle kodene", what: "F = 0 er et blad, og alle andre koder starter med 1. Ingen kode er begynnelsen på en annen, så vi kan lese teksten uten skilletegn.", table: { cols: ["Tegn", "Frekvens", "Kode", "Kodelengde"], rows: codeRows.map(r => [r.L, r.f, r.bits, r.bits.length]) } });
+  snap({ line: null, banner: "Alle kodene", what: "D = 1 er et blad, og alle andre koder starter med 0. Ingen kode er begynnelsen på en annen, så vi kan lese teksten uten skilletegn.", table: { cols: ["Tegn", "Frekvens", "Kode", "Kodelengde"], rows: codeRows.map(r => [r.L, r.f, r.bits, r.bits.length]) } });
   snap({ line: null, banner: "Kostnad: frekvens · kodelengde for hvert tegn", what: "Hvert tegn bidrar med frekvensen ganger antall bit i koden.", formula: "Bit totalt = Σ (frekvens · kodelengde)" });
   snap({ line: null, banner: "Sett inn tallene for hvert tegn", what: "Vi regner ut ett produkt per tegn, og legger dem sammen til slutt.", table: { cols: ["Tegn", "Frekvens", "Kodelengde", "Bit"], rows: codeRows.map(r => [r.L, r.f, r.bits.length, `${r.f} · ${r.bits.length} = ${r.f * r.bits.length}`]) } });
   const total = codeRows.reduce((s, r) => s + r.f * r.bits.length, 0);
@@ -242,7 +244,7 @@ export const HUFF_STEPS = huffSteps();
 
 // Figuren: treet, alltid på samme plass. Tegnene står under bladene.
 export function HuffFigure({ st }) {
-  const W = 480, H = 300, colX = s => 40 + s * 80, rowY = r => 250 - r * 56, R = 21;
+  const W = 480, H = 252, colX = s => 40 + s * 80, rowY = r => 200 - r * 50, R = 21;
   const made = st.made || [];
   const hi = st.hi || [];
   const roles = st.roles || {};
@@ -265,7 +267,7 @@ export function HuffFigure({ st }) {
     });
   });
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ height: 262, width: "auto", maxWidth: "100%", display: "block", margin: "0 auto" }} role="img" aria-label="Huffman-treet">
+    <svg viewBox={`0 0 ${W} ${H}`} style={{ height: 240, width: "auto", maxWidth: "100%", display: "block", margin: "0 auto" }} role="img" aria-label="Huffman-treet">
       {edges}
       {made.map(id => {
         const d = HT[id];
@@ -275,8 +277,10 @@ export function HuffFigure({ st }) {
         const stroke = active ? CL.cur : isNew ? HUFF_ROLE_COL.z : inQueue ? CL.idle : "var(--fg)";
         const fill = active ? CL.cur + "33" : "var(--surface)";
         const numCol = role ? HUFF_ROLE_COL[role] : "var(--fg)";
+        // Trær som er slått sammen, og som ikke er aktive nå, dempes. Det er inaktive elementer.
+        const dim = !inQueue && !active && !isNew && !role;
         return (
-          <g key={id}>
+          <g key={id} opacity={dim ? 0.4 : 1}>
             <circle cx={cx} cy={cy} r={R} fill={fill} stroke={stroke} strokeWidth={active || isNew ? 3 : 2} strokeDasharray={isNew ? "5 4" : undefined} />
             <text x={cx} y={cy + 6} textAnchor="middle" fontSize="17" fontWeight="800" style={{ fill: numCol }}>{d.f}</text>
             {d.kids === null && <text x={cx} y={cy + R + 19} textAnchor="middle" fontSize="18" fontWeight="800" style={{ fill: "var(--fg)" }}>{id}</text>}
@@ -294,14 +298,19 @@ export function HuffExtra(st) {
   return (
     <div>
       {st.formula && <div style={{ textAlign: "center", fontSize: 17, fontWeight: 800, margin: "2px 0 6px" }}>{rt(st.formula)}</div>}
-      {st.table && (
-        <div style={{ overflowX: "auto", margin: "0 0 4px" }}>
-          <table className="tab" style={{ margin: "0 auto" }}>
-            <thead><tr>{st.table.cols.map(c => <th key={c}>{c}</th>)}</tr></thead>
-            <tbody>{st.table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} style={{ fontWeight: j === 0 ? 800 : 400 }}>{c}</td>)}</tr>)}</tbody>
-          </table>
-        </div>
-      )}
+      {st.table && (() => {
+        // Tabellen snus til én rad per egenskap og én kolonne per tegn, så den blir lav og bred (kompakt layout).
+        const kolonner = ["", ...st.table.rows.map(r => r[0])];
+        const rader = st.table.cols.slice(1).map((c, j) => [c, ...st.table.rows.map(r => r[j + 1])]);
+        return (
+          <div style={{ overflowX: "auto", margin: "0 0 4px" }}>
+            <table className="tab" style={{ margin: "0 auto", fontSize: 13 }}>
+              <thead><tr>{kolonner.map((c, k) => <th key={k}>{c}</th>)}</tr></thead>
+              <tbody>{rader.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} style={{ fontWeight: j === 0 ? 800 : 400, padding: "1px 6px" }}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        );
+      })()}
       {!st.table && queue.length > 0 && (
         <div>
           <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700, marginBottom: 4 }}>Prioritetskø Q (minst frekvens først)</div>
@@ -321,6 +330,6 @@ export function SimHuffman() {
     <F7Player title="Huffman: slå sammen de to minste trærne (CLRS 15.3)" steps={HUFF_STEPS} codeLines={HUFF_CODE} pseudoPal={HUFF_PAL}
       varDefs={HUFF_VARS}
       intro={"Huffman bygger treet nedenfra: vi slår sammen de to minste trærne. Sjeldne tegn havner dypt, og får lange koder."}
-      render={st => <HuffFigure st={st} />} extra={HuffExtra} figH={272} extraH={196} explH={90} />
+      render={st => <HuffFigure st={st} />} extra={HuffExtra} figH={240} extraH={170} explH={90} />
   );
 }

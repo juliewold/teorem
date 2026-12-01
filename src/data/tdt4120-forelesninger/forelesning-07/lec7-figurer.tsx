@@ -118,19 +118,87 @@ export function HuffBytteFig() {
     <div style={frame} role="img" aria-label="Den vanlige bokstaven skal stå grunt, og den sjeldne dypt">
       <div style={{ ...rowLbl, marginBottom: 6 }}>Samme tegn, to plasseringer. Kostnad = frekvens · dybde, summert.</div>
       <div style={{ marginBottom: 10 }}>
-        <div style={{ ...rowLbl, color: "#16a34a" }}>Riktig: F (35) grunt, A (5) dypt</div>
+        <div style={{ ...rowLbl, color: "#16a34a" }}>Riktig: D (35) grunt, A (5) dypt</div>
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
-          <Nivaa tegn="F" dybde={1} col="#16a34a" /><Nivaa tegn="A" dybde={4} col="#16a34a" />
-          <span style={{ fontWeight: 900, fontSize: 16 }}>35 · 1 + 5 · 4 = 55</span>
+          <Nivaa tegn="D" dybde={1} col="#16a34a" /><Nivaa tegn="A" dybde={3} col="#16a34a" />
+          <span style={{ fontWeight: 900, fontSize: 16 }}>35 · 1 + 5 · 3 = 50</span>
         </div>
       </div>
       <div>
-        <div style={{ ...rowLbl, color: "#dc2626" }}>Byttet: A (5) grunt, F (35) dypt</div>
+        <div style={{ ...rowLbl, color: "#dc2626" }}>Byttet: A (5) grunt, D (35) dypt</div>
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
-          <Nivaa tegn="A" dybde={1} col="#dc2626" /><Nivaa tegn="F" dybde={4} col="#dc2626" />
-          <span style={{ fontWeight: 900, fontSize: 16 }}>5 · 1 + 35 · 4 = 145</span>
+          <Nivaa tegn="A" dybde={1} col="#dc2626" /><Nivaa tegn="D" dybde={3} col="#dc2626" />
+          <span style={{ fontWeight: 900, fontSize: 16 }}>5 · 1 + 35 · 3 = 110</span>
         </div>
       </div>
     </div>
+  );
+}
+
+// Huffman: problemet før algoritmen. Fire tegn med ulik frekvens. Fast lengde gir 2 bit per tegn: 61 · 2 = 122 bit.
+// Variabel lengde gir kort kode til de vanlige tegnene: 101 bit. Bredden på hver del er antall bit (frekvens · kodelengde).
+export function HuffProblemFig() {
+  const tegn = [["A", 5, 3], ["B", 9, 3], ["C", 12, 2], ["D", 35, 1]];
+  const fast = tegn.map(([t, f]) => [t, f, 2]);
+  const x0 = 40, scale = 4;
+  const deler = (liste) => {
+    let x = x0;
+    return liste.map(([t, f, l]) => {
+      const w = f * l * scale;
+      const el = (
+        <g key={t}>
+          <rect x={x} y={0} width={w} height={44} style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.6 }} />
+          <text x={x + w / 2} y={28} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>{t}</text>
+        </g>
+      );
+      x += w;
+      return el;
+    });
+  };
+  return (
+    <svg viewBox="0 0 680 230" width="680" height="230" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Fast og variabel kodelengde for fire tegn med ulik frekvens">
+      <text x="20" y="24" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Frekvens: A 5, B 9, C 12, D 35. Totalt 61 tegn.</text>
+      <text x="20" y="74" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Fast lengde: 2 bit per tegn = 122 bit</text>
+      <g transform="translate(0,84)">{deler(fast)}</g>
+      <text x="20" y="160" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Variabel lengde: D får 1 bit, og de sjeldne får lange koder = 101 bit</text>
+      <g transform="translate(0,170)">{deler(tegn)}</g>
+      <text x="20" y="226" style={{ fontSize: 15, fontWeight: 700, fill: "var(--muted)" }}>Hver rute har bredde = frekvens · kodelengde. Den vanlige D blir kort, og det sparer mest.</text>
+    </svg>
+  );
+}
+
+// Antenner (eksamen 2026 aug., oppgave 19): k antenner på punkter langs en tunnel, med størst mulig minste avstand d.
+// Test for en gitt d: velg første punkt, og deretter første punkt som er minst d lenger fram. Figuren viser d = 3 og d = 4.
+export function AntenneFig() {
+  const punkter = [1, 2, 4, 6, 7, 9];
+  const k = 3, m = 10;
+  const x0 = 60, sc = 56;
+  const xOf = (v) => x0 + v * sc;
+  const grådig = (d) => {
+    const valgt = [punkter[0]];
+    for (const p of punkter.slice(1)) if (p - valgt[valgt.length - 1] >= d) valgt.push(p);
+    return valgt;
+  };
+  const rader = [3, 4].map(d => ({ d, valgt: grådig(d), ok: grådig(d).length >= k }));
+  return (
+    <svg viewBox="0 0 680 230" width="680" height="230" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Grådig test av antenneplasseringer for d = 3 og d = 4 med k = 3">
+      <text x="20" y="24" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Tunnelen er {m} m lang. Vi vil ha k = {k} antenner.</text>
+      {rader.map((r, j) => {
+        const y = 80 + j * 72;
+        return (
+          <g key={r.d}>
+            <text x="20" y={y + 4} style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>d = {r.d}</text>
+            <line x1={xOf(0)} y1={y} x2={xOf(m)} y2={y} style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
+            {punkter.map(p => {
+              const on = r.valgt.includes(p);
+              return <circle key={p} cx={xOf(p)} cy={y} r={9} style={{ fill: on ? "var(--surface)" : "transparent", stroke: on ? "var(--fg)" : "var(--muted)", strokeWidth: on ? 3 : 1.6, strokeDasharray: on ? undefined : "4 3" }} />;
+            })}
+            {punkter.map(p => <text key={"t" + p} x={xOf(p)} y={y + 28} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{p}</text>)}
+            <text x={xOf(m) + 12} y={y + 5} style={{ fontSize: 15, fontWeight: 800, fill: r.ok ? "var(--fg)" : "#b91c1c" }}>{r.valgt.length} antenner: {r.ok ? "ok" : "for få"}</text>
+          </g>
+        );
+      })}
+      <text x="20" y="218" style={{ fontSize: 15, fontWeight: 700, fill: "var(--muted)" }}>Største d som fungerer er 3. Binærsøk over d finner den.</text>
+    </svg>
   );
 }

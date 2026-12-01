@@ -1,6 +1,6 @@
 // @ts-nocheck
 // Decode-PFC (lysark 149–158, pseudokoden er lysarkets). Samme tre som bygges i Huffman-simuleringen, slik at det bare
-// finnes ett tre i temaet. Bitstrengen er koden for BADE: B = 1101, A = 1100, D = 101, E = 111.
+// finnes ett tre i temaet. Bitstrengen er koden for DACB: D = 1, A = 010, C = 00, B = 011.
 import * as React from "react";
 import { F7Player } from "./lec7-player";
 import { HT, HUFF_ROOT, huffPath, HuffFigure } from "./lec7-slide-sim";
@@ -17,7 +17,7 @@ export const DECODE_CODE = [
   { n: "8", ln: 8, t: "    x = T.root" }
 ];
 
-export const DECODE_BITS = "11011100101111"; // BADE
+export const DECODE_BITS = "101000011"; // DACB
 
 const ALLE = Object.keys(HT);
 // Bladene viser tegnet, og indre noder viser summen av frekvensene under dem.
@@ -103,7 +103,7 @@ export function SimDecode() {
   return (
     <F7Player title="Decode-PFC: les bitene fra roten, og skriv ut tegnet når du er ved et blad"
       steps={DECODE_STEPS} codeLines={DECODE_CODE} varDefs={DECODE_VARS}
-      intro={"Bitstrengen 11011100101111 er koden for BADE. Den følger treet fra Huffman-simuleringen under."}
+      intro={"Bitstrengen 101000011 er koden for DACB. Den følger treet fra Huffman-simuleringen over."}
       render={st => <HuffFigure st={st} />}
       extra={st => <div style={{ fontSize: 17, fontWeight: 800, textAlign: "center" }}>Melding: {st.melding || "–"}</div>}
       extraH={34} figH={300} explH={96} />
