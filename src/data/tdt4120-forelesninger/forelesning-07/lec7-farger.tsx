@@ -6,39 +6,40 @@ import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 
 export const VCOL7 = {
-  A: "var(--v-A)",     // valgte aktiviteter (grønnturkis)
-  k: "var(--v-k)",     // siste valgte aktivitet (fuchsia)
-  m: "var(--v-m)",     // aktiviteten vi vurderer nå (gul-amber)
-  s: "var(--v-L)",     // starttid s[m] (cyan)
-  f: "var(--v-B)",     // sluttid f[k] / f (indigo)
-  i: "var(--v-i)",     // nummer på sammenslåingen (blå)
-  n: "var(--v-z)",     // antall tegn (skiferblå)
-  Q: "var(--v-C)",     // prioritetskø Q (oliven)
-  x: "var(--v-R)",     // første tre i køen, venstre barn (rose)
-  y: "var(--v-y)",     // andre tre i køen, høyre barn (lime)
-  z: "var(--v-n)",     // ny node z (rosa)
-  freq: "var(--v-p)",  // frekvens (brun)
-  v: "var(--v-L)",     // verdi v[i] (cyan)
-  w: "var(--v-d)",     // vekt w[i] (gul)
-  W: "var(--v-z)",     // kapasitet (skiferblå)
-  rest: "var(--v-q)",  // gjenværende kapasitet (turkis)
-  c: "var(--v-key)",   // beste verdi så langt (lilla)
-  C: "var(--v-d)",     // bitstrengen C (gul, samme som C[i]). Tegnmengden C i Huffman står bare i koden
-  T: "var(--v-ptr)",   // kodetreet T (himmelblå)
-  bits: "var(--v-d)",  // bitstrengen C[i] (gul)
-  "C[i]": "var(--v-d)", // biten vi leser nå (gul, samme som bitstrengen)
-  tegn: "var(--v-r)",  // tegn som er skrevet ut (grønn, samme som ch)
-  brøk: "var(--v-q)",  // brøkdelen av en gjenstand som tas (turkis, samme som rest)
-  verdi: "var(--v-r)", // samlet verdi i ryggsekken (grønn)
-  ch: "var(--v-r)",    // tegnet som skrives ut (grønn)
+  // Hver variabel har sin egen fargefamilie, og ingen to i samme simulering er like. Blå og turkis brukes ikke samtidig.
+  // Samme farge i pseudokoden, variabelpanelet, figuren og teksten. Gul/amber er ikke en variabelfarge: den er for aktive steg.
+  A: "var(--v-A)",       // valgte aktiviteter (grønnturkis)
+  k: "var(--v-k)",       // siste valgte aktivitet (fuchsia)
+  m: "var(--v-m)",       // aktiviteten vi vurderer nå (gul-amber)
+  s: "var(--v-p)",       // starttid s[m] (brun)
+  "s[m]": "var(--v-p)",  // samme variabel som s
+  f: "var(--v-key)",     // sluttid f[k] (lilla)
+  "f[k]": "var(--v-key)",// samme variabel som f
+  i: "var(--v-i)",       // nummer på sammenslåingen (blå)
+  n: "var(--v-z)",       // antall tegn (skiferblå)
+  Q: "var(--v-key)",     // prioritetskøen Q (lilla)
+  x: "var(--v-R)",       // minste tre i køen, venstre barn (rose)
+  y: "var(--v-y)",       // nest minste tre, høyre barn (lime)
+  z: "var(--v-j)",       // ny node z (oransje)
+  "z.freq": "var(--v-j)",// frekvensen til z, samme variabel som z
+  freq: "var(--v-p)",    // frekvens (brun)
+  v: "var(--v-n)",       // verdi v[i] (rosa)
+  w: "var(--v-p)",       // vekt w[i] (brun)
+  W: "var(--v-z)",       // kapasitet (skiferblå)
+  rest: "var(--v-q)",    // gjenværende kapasitet (turkis)
+  c: "var(--v-key)",     // beste verdi så langt (lilla)
+  C: "var(--v-q)",       // bitstrengen C (turkis)
+  T: "var(--v-n)",       // kodetreet T (rosa)
+  bits: "var(--v-q)",    // bitstrengen C[i] (turkis)
+  "C[i]": "var(--v-q)",  // biten vi leser nå (turkis, samme som bitstrengen)
+  tegn: "var(--v-r)",    // tegn som er skrevet ut (grønn)
+  brøk: "var(--v-q)",    // brøkdelen av en gjenstand som tas (turkis, samme som rest)
+  verdi: "var(--v-r)",   // samlet verdi i ryggsekken (grønn)
+  ch: "var(--v-r)",      // tegnet som skrives ut (grønn)
 };
 
 // Pseudokode: samme farge som variabelpanelet.
-export const VCODE7 = {
-  A: VCOL7.A, k: VCOL7.k, m: VCOL7.m, s: VCOL7.s, f: VCOL7.f, i: VCOL7.i, n: VCOL7.n, Q: VCOL7.Q,
-  x: VCOL7.x, y: VCOL7.y, z: VCOL7.z, freq: VCOL7.freq, v: VCOL7.v, w: VCOL7.w, W: VCOL7.W, rest: VCOL7.rest,
-  c: VCOL7.c, C: VCOL7.C, T: VCOL7.T, bits: VCOL7.bits, ch: VCOL7.ch, "T.root": VCOL7.T,
-};
+export const VCODE7 = { ...VCOL7 };
 
 // Mørkt kodevindu: lysere varianter, slik at fargene er lesbare på mørk bakgrunn i begge moduser.
 export const WIN7 = {
@@ -94,7 +95,7 @@ export function VarsPanel7({ vars, desc }) {
 // Den gule forklaringsboksen: overskrift (eq) med formel og tallbokser, og en kort forklaring (txt).
 export function YellowBox7({ eq, txt, minH = 96, extra = null }) {
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div className="y7-box" aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
       {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{lt7(eq)}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt7(txt)}</div>}
       {extra}
