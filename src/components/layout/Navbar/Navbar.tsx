@@ -108,22 +108,32 @@ export const Navbar = () => {
   const handleSignOut = async () => { await signOut(); setUsername(""); closeMenus(); navigate("/logg-inn"); };
   const displayName = username || user?.email?.split("@")[0] || "Profil";
 
+  const publicHome = !user && !isLoading && pathname === "/";
+
   return <>
     <a href="#app-content" className="app-skip-link" onClick={event => { event.preventDefault(); document.getElementById("app-content")?.focus(); }}>Hopp til innhold</a>
     {user && <><aside className="app-sidebar"><SidebarContent onNavigate={closeMenus} /></aside>
     <dialog ref={drawer} className="app-nav-drawer" aria-label="Navigasjon" onClick={event => { if (event.target === event.currentTarget) drawer.current?.close(); }}>
       <div className="app-drawer-content"><button className="app-icon-button drawer-close" aria-label="Lukk navigasjon" onClick={() => drawer.current?.close()}><X size={20} /></button><SidebarContent onNavigate={closeMenus} /></div>
     </dialog></>}
-    <header className={user ? "app-topbar" : "app-topbar public-topbar"}>
+    <header className={user ? "app-topbar" : `app-topbar public-topbar${publicHome ? " landing-topbar" : ""}`}>
       <div className="app-topbar-inner">
         {user ? <><button className="app-icon-button sidebar-toggle" aria-label="Åpne navigasjon" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}><PanelLeft size={21} /></button>
-        <div className="app-search"><Search size={18} aria-hidden="true" /><GlobalSearch onNavigate={closeMenus} /></div></> : <Link to="/" className="app-brand"><span className="app-brand-mark"><BookOpen size={21} /></span>Teorem</Link>}
+        <div className="app-search"><Search size={18} aria-hidden="true" /><GlobalSearch onNavigate={closeMenus} /></div></> : <Link to="/" className="app-brand" onClick={publicHome ? () => window.scrollTo(0, 0) : undefined}><span className="app-brand-mark"><BookOpen size={21} /></span>Teorem</Link>}
+        {publicHome && <nav className="landing-nav" aria-label="På forsiden">
+          <Link to={{ pathname: "/", hash: "#finn-fag" }}>Finn fag</Link>
+          <Link to={{ pathname: "/", hash: "#slik-fungerer-det" }}>Slik fungerer det</Link>
+          <Link to={{ pathname: "/", hash: "#om-teorem" }}>Om Teorem</Link>
+        </nav>}
         <div className="app-topbar-actions">
-          <button className="app-icon-button" aria-label={dark ? "Bruk lyst tema" : "Bruk mørkt tema"} aria-pressed={dark} onClick={toggleTheme}>{dark ? <Sun size={20} /> : <Moon size={20} />}</button>
+          {!publicHome && <button className="app-icon-button" aria-label={dark ? "Bruk lyst tema" : "Bruk mørkt tema"} aria-pressed={dark} onClick={toggleTheme}>{dark ? <Sun size={20} /> : <Moon size={20} />}</button>}
           {isLoading ? <span>Laster…</span> : user ? <details className="app-account" ref={account}>
             <summary><span className="app-avatar">{displayName.slice(0, 1).toUpperCase()}</span><span className="account-name">{displayName}</span><ChevronDown size={14} /></summary>
             <div className="app-account-menu"><p>{user.email}</p><Link to="/profil" onClick={closeMenus}>Min profil</Link><Link to="/FavoritesPage" onClick={closeMenus}>Favoritter</Link><Link to="/innstillinger" onClick={closeMenus}>Innstillinger</Link><button onClick={handleSignOut}>Logg ut</button></div>
-          </details> : <Link className="app-login" to="/logg-inn">Logg inn</Link>}
+          </details> : <>
+            <Link className="app-login" to="/logg-inn">Logg inn</Link>
+            {publicHome && <Link className="landing-signup" to="/registrer">Opprett konto</Link>}
+          </>}
         </div>
       </div>
     </header>

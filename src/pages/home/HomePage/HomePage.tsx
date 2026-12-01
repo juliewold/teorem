@@ -1,6 +1,6 @@
 import "./HomePage.css";
-import { useContext, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useContext, useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { ProtectedRoute } from "../../../components/auth/ProtectedRoute/ProtectedRoute";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
@@ -10,56 +10,130 @@ import { searchSubjects, subjects } from "../../../data/subjects";
 import notePreviewOne from "../../../assets/notat.png";
 import notePreviewTwo from "../../../assets/notat-2.png";
 
-const examples = [
-  ["Notater", "Bruk håndskrevne utregninger og fagnotater når du repeterer."],
-  ["Interaktive forklaringer", "Se hvordan en algoritme sorterer en liste, steg for steg."],
-  ["Eksamensøving", "Prøv en oppgave fra en tidligere eksamen og sammenlign med løsningen."],
-  ["Fremdrift", "Marker ressurser som fullført og se hva du har igjen i faget."],
+const featuredSubjects = ["tdt4120", "tma4412", "tdt4100", "tdt4109"].flatMap(id =>
+  subjects.filter(subject => subject.id === id),
+);
+
+const sortingSteps = [
+  { values: [6, 2, 4, 8], active: [0, 1], label: "Sammenlign 6 og 2." },
+  { values: [2, 6, 4, 8], active: [1, 2], label: "Bytt 6 og 2. Sammenlign så 6 og 4." },
+  { values: [2, 4, 6, 8], active: [2, 3], label: "Bytt 6 og 4. Sjekk at 6 og 8 står riktig." },
 ];
+
+const SortingPreview = () => {
+  const [step, setStep] = useState(0);
+  const current = sortingSteps[step];
+  const finished = step === sortingSteps.length - 1;
+
+  return (
+    <div className="sorting-preview">
+      <p className="preview-label">Boblesortering</p>
+      <ol aria-label="Tall i listen" className="sorting-bars">
+        {current.values.map((value, index) => (
+          <li key={value} className={current.active.includes(index) ? "is-active" : undefined}
+            style={{ height: `${28 + value * 10}px` }}>{value}</li>
+        ))}
+      </ol>
+      <div className="sorting-controls">
+        <p aria-live="polite">{current.label}</p>
+        <button className="logged-out-secondary-button" onClick={() => setStep(finished ? 0 : step + 1)}>
+          {finished ? "Start på nytt" : "Neste steg"}
+        </button>
+      </div>
+    </div>
+  );
+};
+
+const FlashcardPreview = () => {
+  const [showAnswer, setShowAnswer] = useState(false);
+  return (
+    <div className="flashcard-preview">
+      <p className="preview-label">Flashcard · Algoritmer</p>
+      <p className="flashcard-prompt" aria-live="polite">
+        {showAnswer ? "Den finner korteste vei fra én startnode i en graf med ikke-negative kantvekter." : "Hva finner Dijkstras algoritme?"}
+      </p>
+      <button className="logged-out-secondary-button" onClick={() => setShowAnswer(value => !value)}>
+        {showAnswer ? "Vis spørsmål" : "Vis svar"}
+      </button>
+    </div>
+  );
+};
 
 const PublicHome = () => {
   const [query, setQuery] = useState("");
   const search = useRef<HTMLInputElement>(null);
-  const matches = searchSubjects(query);
+  const { hash, key } = useLocation();
+  const matches = query.trim() ? searchSubjects(query) : featuredSubjects;
+
+  useEffect(() => {
+    if (hash === "#finn-fag") search.current?.focus({ preventScroll: true });
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, key]);
 
   return (
     <main className="logged-out-home site-container">
       <section className="logged-out-hero">
         <div className="logged-out-hero-content">
-          <h1>Studer fag for fag</h1>
+          <h1>Finn faget ditt.<br />Kom i gang.</h1>
           <p className="logged-out-hero-description">
             Finn notater, forklaringer og eksamensoppgaver for fagene du tar.
           </p>
           <div className="logged-out-hero-actions">
-            <button className="logged-out-primary-button" onClick={() => search.current?.focus()}>Finn fag</button>
-            <Link to="/logg-inn" className="logged-out-secondary-button">Logg inn</Link>
+            <Link to={{ pathname: "/", hash: "#finn-fag" }} className="logged-out-primary-button">Finn fag</Link>
+            <Link to={{ pathname: "/", hash: "#slik-fungerer-det" }} className="logged-out-secondary-button">Se hvordan det fungerer</Link>
           </div>
         </div>
         <div className="logged-out-note-preview">
-          <img src={notePreviewTwo} alt="Håndskrevet notat fra Teorem" className="logged-out-note-image logged-out-note-image-back" />
-          <img src={notePreviewOne} alt="Håndskrevet notat fra Teorem" className="logged-out-note-image logged-out-note-image-front" />
+          <img src={notePreviewTwo} alt="Håndskrevet studienotat fra Teorem" className="logged-out-note-image logged-out-note-image-back" width="794" height="1123" />
+          <img src={notePreviewOne} alt="En annen side fra de håndskrevne studienotatene" className="logged-out-note-image logged-out-note-image-front" width="2380" height="3368" />
         </div>
       </section>
 
-      <section className="teorem-home-section">
+      <section id="finn-fag" className="public-subjects teorem-home-section">
         <h2><label htmlFor="public-subject-search">Finn fag</label></h2>
         <input ref={search} id="public-subject-search" className="subject-search-input" type="search"
           placeholder="Søk på fagkode eller fagnavn" value={query} onChange={event => setQuery(event.target.value)} />
-        {query.trim() && (matches.length ? (
-          <ul className="public-subject-results">
-            {matches.map(subject => <li key={subject.id}><Link to={`/fag/${subject.id}`}>{subject.code} · {subject.name}</Link></li>)}
-          </ul>
-        ) : <p role="status">Ingen fag matcher søket.</p>)}
+        {matches.length ? (
+          <div className="public-subject-results">
+            {matches.map(subject => <SubjectCard key={subject.id} id={subject.id} code={subject.code}
+              name={subject.name} color={subject.color} icon={subject.icon} />)}
+          </div>
+        ) : <p role="status">Ingen fag matcher søket.</p>}
       </section>
 
-      <section className="teorem-home-section">
+      <section id="slik-fungerer-det" className="teorem-home-section home-examples">
         <h2>Slik fungerer Teorem</h2>
-        <div className="logged-out-features">
-          {examples.map(([title, description]) => <article className="logged-out-feature" key={title}><h3>{title}</h3><p>{description}</p></article>)}
-        </div>
+        <section className="home-example">
+          <div>
+            <h3>Forstå pensum</h3>
+            <p>Les fagnotatene og prøv interaktive forklaringer. Her kan du følge boblesortering steg for steg.</p>
+          </div>
+          <SortingPreview />
+        </section>
+        <section className="home-example home-example-reverse">
+          <div>
+            <h3>Øv til eksamen</h3>
+            <p>Test hva du husker med flashcards, eller jobb deg gjennom tidligere eksamensoppgaver.</p>
+          </div>
+          <FlashcardPreview />
+        </section>
+        <section className="home-example">
+          <div>
+            <h3>Hold oversikt</h3>
+            <p>Samle fagene du tar i Mine fag. Inne i hvert fag kan du følge fremdriften din.</p>
+          </div>
+          <div className="my-subjects-preview" aria-label="Eksempel på Mine fag">
+            <p className="preview-label">Mine fag</p>
+            <div className="my-subjects-preview-grid">
+              {featuredSubjects.slice(0, 2).map(subject => (
+                <div key={subject.id}><strong>{subject.code}</strong><span>{subject.name}</span></div>
+              ))}
+            </div>
+          </div>
+        </section>
       </section>
 
-      <section className="teorem-home-section">
+      <section id="om-teorem" className="teorem-home-section">
         <h2>Om Teorem</h2>
         <p>Teorem samler studienotater, fagstoff og øving på ett sted, så du kan finne tilbake til det du jobber med.</p>
         <Link to="/AboutPage">Les mer om Teorem</Link>

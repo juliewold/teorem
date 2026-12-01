@@ -79,3 +79,42 @@
 
 .public-topbar, .public-topbar + .app-workspace { margin-left: 0; }
 .public-topbar .app-brand { margin: 0; }
+
+.landing-topbar .app-topbar-inner { max-width: 1120px; min-height: 68px; column-gap: clamp(16px, 3vw, 40px); }
+.landing-nav { display: flex; gap: clamp(12px, 2vw, 28px); }
+.landing-nav a, .landing-topbar .app-login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--app-text);
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.landing-nav a:hover, .landing-topbar .app-login:hover { text-decoration: underline; }
+.landing-signup {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  background: #7542c9;
+  color: white;
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.landing-signup:hover { background: #6533b7; }
+.landing-topbar .app-topbar-actions { gap: clamp(9px, 2vw, 22px); }
+
+@media (max-width: 720px) {
+  .landing-topbar .app-topbar-inner { flex-wrap: wrap; row-gap: 0; padding-top: 6px; }
+  .landing-nav { order: 1; width: 100%; justify-content: space-between; }
+  .landing-nav a { min-height: 40px; }
+}
+
+@media (max-width: 345px) {
+  .landing-signup { padding-inline: 9px; }
+  .landing-topbar .app-brand { gap: 5px; }
+}
