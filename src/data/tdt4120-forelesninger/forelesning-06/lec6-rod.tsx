@@ -105,7 +105,7 @@ function byggTre() {
     const nd = nodes[id];
     if (nd.kids.length === 0) { nd.x = 30 + leaf * 62; leaf++; }
     else { nd.kids.forEach(place); nd.x = nd.kids.reduce((a, k) => a + nodes[k].x, 0) / nd.kids.length; }
-    nd.y = 46 + nd.depth * 56;
+    nd.y = 40 + nd.depth * 50;
   };
   place(0);
   return nodes;
@@ -235,7 +235,7 @@ function TreFig({ st }) {
   const cache = st.mode === "memo" ? st.cache : null;
   const W = st.mode === "memo" ? 700 : 520;
   return (
-    <svg viewBox={`0 0 ${W} 470`} width={W} height="470" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Kalltreet for CUT-ROD">
+    <svg viewBox={`0 0 ${W} 420`} width={W} height="420" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Kalltreet for CUT-ROD">
       <ArrowDefs />
       {EDGES.map(([a, b], k) => {
         const off = st.skipped.includes(b) || st.tree[b] === undefined;
@@ -270,7 +270,7 @@ function TreFig({ st }) {
           ))}
         </g>
       )}
-      <Stav n={st.stav.n} i={st.stav.i} rest={st.stav.rest} t={st.stav.t} best={st.stav.best} rv={st.stav.rv} y={392} />
+      <Stav n={st.stav.n} i={st.stav.i} rest={st.stav.rest} t={st.stav.t} best={st.stav.best} rv={st.stav.rv} y={334} />
     </svg>
   );
 }
@@ -311,12 +311,12 @@ function buSteg() {
 const BU = buSteg();
 
 function BuFig({ st }) {
-  const left = 52, pitch = 118, sz = 62, top = 100;
+  const left = 52, pitch = 118, sz = 62, top = 84;
   const xOf = (k) => left + k * pitch;
   const isPrint = st.phase === "print";
   const sa = st.stav || {};
   return (
-    <svg viewBox="0 0 700 470" width="700" height="470" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Bottom-up for stavkapping">
+    <svg viewBox="0 0 700 340" width="700" height="340" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Bottom-up for stavkapping">
       <ArrowDefs />
       <text x={left} y={24} style={{ fontSize: 15, fontWeight: 900, fill: MUTED }}>r[j] = beste pris for en stav på j cm</text>
       {[0, 1, 2, 3, 4].map(k => {
@@ -335,9 +335,9 @@ function BuFig({ st }) {
       {!isPrint && st.src !== null && st.src !== undefined && (
         <path d={`M${xOf(st.src) + sz / 2},${top - 4} Q${(xOf(st.src) + xOf(st.cur)) / 2 + sz / 2},${top - 60} ${xOf(st.cur) + sz / 2},${top - 4}`} style={{ fill: "none", stroke: CUTCOL, strokeWidth: 3 }} markerEnd={`url(#ah6-i)`} />
       )}
-      {!isPrint && sa.n > 0 && <Stav n={sa.n} i={sa.i} rest={sa.rest} t={sa.t} best={sa.best} rv={sa.rv} y={318} unit={Math.min(58, Math.floor(480 / Math.max(sa.n, 1)))} x0={40} />}
-      {isPrint && <text x={40} y={300} style={{ fontSize: 18, fontWeight: 900, fill: FG }}>Utskrift: {st.bits.length ? st.bits.map(b => `${b} cm`).join(" + ") : "–"}</text>}
-      {isPrint && <text x={40} y={330} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>{st.bits.length ? `Til sammen ${st.bits.reduce((a, b) => a + P[b], 0)} kr` : ""}</text>}
+      {!isPrint && sa.n > 0 && <Stav n={sa.n} i={sa.i} rest={sa.rest} t={sa.t} best={sa.best} rv={sa.rv} y={248} unit={Math.min(58, Math.floor(480 / Math.max(sa.n, 1)))} x0={40} />}
+      {isPrint && <text x={40} y={236} style={{ fontSize: 18, fontWeight: 900, fill: FG }}>Utskrift: {st.bits.length ? st.bits.map(b => `${b} cm`).join(" + ") : "–"}</text>}
+      {isPrint && <text x={40} y={266} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>{st.bits.length ? `Til sammen ${st.bits.reduce((a, b) => a + P[b], 0)} kr` : ""}</text>}
     </svg>
   );
 }
@@ -355,7 +355,7 @@ function RecMemoSim() {
         <button onClick={() => setMode("memo")} style={btn(mode === "memo")}>Med lagring (cache)</button>
       </div>
       <Sim6 key={mode} steps={steps} code={code} title={mode === "rec" ? "CUT-ROD(p, n)" : "CUT-ROD(p, n) med cache"} renderFigure={(st) => <TreFig st={st} />}
-        figW={mode === "memo" ? 700 : 520} figH={470} maxScale={1.4} minYellow={96} desc={DESC} />
+        figW={mode === "memo" ? 700 : 520} figH={420} maxScale={1.4} minYellow={96} desc={DESC} />
     </div>
   );
 }
@@ -368,13 +368,13 @@ export function SimRodMemo() {
 }
 export function SimRodBottomUp() {
   return (
-    <Sim6 steps={BU} code={BU_PRINT_CODE} title="BOTTOM-UP-CUT-ROD(p, n) og utskrift" renderFigure={(st) => <BuFig st={st} />}
-      figW={700} figH={470} maxScale={1.15} minYellow={96} desc={DESC} />
+    <Sim6 steps={BU.filter(s => s.phase === "bu")} code={BU_CODE} title="BOTTOM-UP-CUT-ROD(p, n)" renderFigure={(st) => <BuFig st={st} />}
+      figW={700} figH={340} maxScale={1.15} minYellow={96} desc={DESC} />
   );
 }
 export function SimRodPrint() {
   return (
     <Sim6 steps={BU.filter(s => s.phase === "print")} code={PRINT_CODE} title="PRINT-CUT-ROD-SOLUTION(p, n)" renderFigure={(st) => <BuFig st={st} />}
-      figW={700} figH={470} maxScale={1.15} minYellow={96} desc={DESC} />
+      figW={700} figH={340} maxScale={1.15} minYellow={96} desc={DESC} />
   );
 }
