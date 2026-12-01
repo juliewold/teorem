@@ -91,7 +91,7 @@
   font-weight: 600;
   text-decoration: none;
 }
-.landing-nav a:hover, .landing-topbar .app-login:hover { text-decoration: underline; }
+.landing-nav a:hover, .landing-nav a.active, .landing-topbar .app-login:hover { text-decoration: underline; }
 .landing-signup {
   display: inline-flex;
   align-items: center;
@@ -108,7 +108,7 @@
 .landing-signup:hover { background: #6533b7; }
 .landing-topbar .app-topbar-actions { gap: clamp(9px, 2vw, 22px); }
 
-@media (max-width: 720px) {
+@media (max-width: 530px) {
   .landing-topbar .app-topbar-inner { flex-wrap: wrap; row-gap: 0; padding-top: 6px; }
   .landing-nav { order: 1; width: 100%; justify-content: space-between; }
   .landing-nav a { min-height: 40px; }

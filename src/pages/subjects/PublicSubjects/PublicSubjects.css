@@ -1,0 +1,47 @@
+.public-subject-catalog.site-container, .public-subject-overview.site-container {
+  max-width: 1120px;
+  padding-block: clamp(28px, 5vw, 60px);
+  color: var(--app-text);
+}
+
+.public-subject-catalog h1, .public-subject-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+.public-subject-catalog > p { margin: 12px 0 24px; color: var(--app-muted); }
+.public-subject-catalog > label { display: block; margin-bottom: 8px; font-weight: 650; }
+.catalog-search { position: relative; max-width: 520px; }
+.catalog-search svg { position: absolute; inset: 50% auto auto 14px; transform: translateY(-50%); color: var(--app-muted); pointer-events: none; }
+.catalog-search .subject-search-input { width: 100%; padding-left: 42px; }
+.catalog-subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr)); gap: 12px; margin-top: 20px; }
+.catalog-subject-grid .subject-card { min-height: 128px; padding: 14px; border-radius: 14px; }
+.catalog-subject-grid .subject-card-icon { width: 32px; height: 32px; margin-bottom: 8px; border-radius: 9px; }
+.catalog-subject-grid .subject-card-icon svg { width: 18px; height: 18px; }
+.catalog-subject-grid .subject-code { margin-bottom: 4px; }
+.catalog-subject-grid h3 { font-size: 1rem; overflow-wrap: anywhere; }
+
+.catalog-back { color: var(--app-accent); font-weight: 650; }
+.public-subject-heading { margin-top: 26px; }
+.public-subject-heading .page-label { margin: 0 0 6px; }
+.subject-material-panel {
+  max-width: 680px;
+  margin-top: 24px;
+  padding: clamp(16px, 4vw, 28px);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 18px;
+}
+
+.subject-material-panel h2 { margin: 0; font-size: 1.25rem; }
+.subject-material-panel ul { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+.subject-material-panel li, .subject-material-login p { display: flex; align-items: baseline; gap: 8px; }
+.subject-material-panel li svg, .subject-material-login svg { flex: none; align-self: center; color: var(--app-accent); }
+.subject-material-panel p, .subject-material-login p { color: var(--app-muted); }
+.subject-material-login { margin-top: 24px; }
+
+@media (min-width: 360px) and (max-width: 480px) {
+  .catalog-subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

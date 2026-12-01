@@ -18,6 +18,7 @@ import { Navbar } from "./components/layout/Navbar/Navbar";
 import { KeepScrollPosition } from "./components/layout/KeepScrollPosition/KeepScrollPosition";
 import { HomePage } from "./pages/home/HomePage/HomePage";
 import { SubjectNavigation } from "./components/subjects/SubjectNavigation/SubjectNavigation";
+import { PublicSubjectCatalog, SubjectEntryPage } from "./pages/subjects/PublicSubjects/PublicSubjects";
 import { SubjectPage } from "./pages/subjects/SubjectPage/SubjectPage";
 import { NotesPage } from "./pages/notes/NotesPage/NotesPage";
 import { NotePage } from "./pages/notes/NotePage/NotePage";
@@ -128,14 +129,8 @@ function App() {
         <Route path="/personvern" element={<PrivacyPage />} />
         <Route path="/vilkar" element={<TermsPage />} />
 
-        <Route
-          path="/fag/:subjectId"
-          element={
-            <ProtectedRoute>
-              <SubjectPage />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/fag" element={<PublicSubjectCatalog />} />
+        <Route path="/fag/:subjectId" element={<SubjectEntryPage />} />
 
         <Route path="/fag/:subjectId/pensum" element={<ProtectedRoute><SubjectPage section="pensum" /></ProtectedRoute>} />
         <Route path="/fag/:subjectId/ressurser" element={<ProtectedRoute><SubjectPage section="ressurser" /></ProtectedRoute>} />
