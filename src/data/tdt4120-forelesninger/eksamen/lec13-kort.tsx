@@ -15,7 +15,7 @@ const SRC_O13 = { oppg: "Øving 13, INGInious (arkiv)", oppgUrl: "https://algdat
 // ---------- Eksamenskort som er nye i forelesning 13 ----------
 export const EXAM_CARDS_LEC13_NEW = [
   {
-    id: "e22a-8", lecture: 13, theme: 3, year: 2022, term: "august 2022", oppg: 8,
+    id: "e22a-8", lecture: 13, theme: 2, year: 2022, term: "august 2022", oppg: 8,
     title: "Hva er et sertifikat?", source: SRC_22A13,
     text: ["Hva er sertifikater, og hvilken rolle spiller de i definisjonene til NP og co-NP?"],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Løsningsforslaget godtar en kort forklaring, så lenge hovedpoenget kommer frem.",
@@ -38,7 +38,7 @@ export const EXAM_CARDS_LEC13_NEW = [
     answer: "[[green:Et sertifikat er et bevis på at svaret er ja (NP) eller nei (co-NP), som verifiseres i polynomisk tid.]]"
   },
   {
-    id: "e21a-9", lecture: 13, theme: 5, year: 2021, term: "august 2021", oppg: 9,
+    id: "e21a-9", lecture: 13, theme: 1, year: 2021, term: "august 2021", oppg: 9,
     title: "Lurviks reduksjon: hvilken vei?", source: SRC_21A13,
     text: [
       "Din venn Lurvik synes reduksjoner er litt forvirrende. Slik han forstår det, kan man redusere fra et problem B til et annet problem A, slik at man bare trenger løse A og så er man ferdig. Dersom man alt har en løsning på A, så er man altså i mål. Han mener det da virker som om A er enklere enn B, siden det ellers ikke er noe poeng i å redusere til A. Det vil si, det er ikke noe poeng i å redusere til noe som er vanskeligere enn det man startet med. Og siden A ikke er vanskeligere enn B, må det være slik at om A er vanskelig, så er B også vanskelig.",
@@ -64,7 +64,7 @@ export const EXAM_CARDS_LEC13_NEW = [
     answer: "[[green:Lurvik har riktig intuisjon om retningen, men feil konklusjon. Hvis B ≤P A, er A minst like vanskelig som B.]]"
   },
   {
-    id: "e24a-ab", lecture: 13, theme: 5, year: 2024, term: "5. august 2024", oppg: 18,
+    id: "e24a-ab", lecture: 13, theme: 1, year: 2024, term: "5. august 2024", oppg: 18,
     title: "Lurviks reduksjoner A til B og B til A", source: SRC_24A,
     text: [
       "Din venn Lurvik studerer to beslutningsproblemer, A og B, der han har en eksponentiell algoritme for A og en polynomisk algoritme for B. Han har vist at A ikke kan løses raskere enn eksponentielt.",
@@ -92,7 +92,7 @@ export const EXAM_CARDS_LEC13_NEW = [
     answer: "[[green:f må være eksponentiell. Om g vet vi ikke noe ut fra det Lurvik har vist.]]"
   },
   {
-    id: "e23a-6", lecture: 13, theme: 6, year: 2023, term: "august 2023", oppg: 6,
+    id: "e23a-6", lecture: 13, theme: 3, year: 2023, term: "august 2023", oppg: 6,
     title: "Konsekvensen av en polynomisk NPC-løser", source: SRC_23A13,
     text: ["Hva er konsekvensen av å finne en polynomisk algoritme for et problem i NPC?"],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
@@ -115,7 +115,7 @@ export const EXAM_CARDS_LEC13_NEW = [
     answer: "[[green:P = NP.]] Alle problemer i NP kan da løses i polynomisk tid."
   },
   {
-    id: "e19a-gl", lecture: 13, theme: 4, year: 2019, term: "august 2019", oppg: 14,
+    id: "e19a-gl", lecture: 13, theme: 2, year: 2019, term: "august 2019", oppg: 14,
     title: "Verifikasjon av komplementet til HAM-CYCLE", source: SRC_19A13,
     text: ["Din venn Gløgsund mener hun har funnet en verifikasjonsalgoritme med polynomisk kjøretid for komplementet til HAM-CYCLE. Om hun har rett, hvilke konsekvenser har det for forholdet mellom klassene P, NP og co-NP? Forklar."],
     note: "Oppgavenummer 14 er bekreftet i oppgavesettet 2019 aug. Svaralternativene er laget for kortet.",
@@ -138,7 +138,7 @@ export const EXAM_CARDS_LEC13_NEW = [
     answer: "[[green:NP = co-NP.]] Vi kan ikke konkludere noe spesielt om P."
   },
   {
-    id: "e18a-5", lecture: 13, theme: 8, year: 2018, term: "august 2018", oppg: 5,
+    id: "e18a-5", lecture: 13, theme: 3, year: 2018, term: "august 2018", oppg: 5,
     title: "NP-komplett ved én reduksjon", source: SRC_18A13,
     text: ["Betrakt følgende utsagn (der reduksjonene antas å ta polynomisk tid):", "(i) Et problem B i NP er NP-komplett dersom alle problemer i NP kan reduseres til B.", "(ii) For A, B ∈ NP, der A er NP-komplett: Dersom vi kan redusere fra A til B så er B NP-komplett.", "Forklar kort hvorfor (ii) følger av (i)."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
@@ -161,7 +161,7 @@ export const EXAM_CARDS_LEC13_NEW = [
     answer: "[[green:Fordi reduksjon er transitiv. Alle problemer i NP reduserer til A, og A reduserer til B.]]"
   },
   {
-    id: "e17a-10", lecture: 13, theme: 4, year: 2017, term: "9. august 2017", oppg: 10,
+    id: "e17a-10", lecture: 13, theme: 2, year: 2017, term: "9. august 2017", oppg: 10,
     title: "Stemmer det at P ⊆ co-NP?", source: SRC_17A13,
     text: ["Stemmer det at P ⊆ co-NP? Forklar svært kort."],
     note: "Oppgavenummer 10 er bekreftet i oppgavesettet 2017 aug. Oppgave 9 er flytspørsmålet i forelesning 12 (e17a-9). Svaralternativene er laget for kortet.",
@@ -186,8 +186,9 @@ export const EXAM_CARDS_LEC13_NEW = [
 ];
 
 // ---------- Øving 13 (INGInious). Flervalgsspørsmål som er kortet. Løsning fra lf-13. ----------
+const OVING_TEMA = { 2: 3, 3: 3, 4: 3, 5: 1, 6: 4, 7: 1, 9: 1, 12: 3, 14: 2, 15: 1, 16: 4, 17: 4, 18: 2, 19: 2, 20: 3, 21: 3 };
 const ov = (oppg, title, text, options, answer, steps, extra = {}) => ({
-  id: "ov13-" + oppg, lecture: 13, theme: 9, practice: true, multi: options.filter(o => o.ok).length > 1, ovNo: "13", oppg, year: 2026, term: "øving 13", support: false,
+  id: "ov13-" + oppg, lecture: 13, theme: OVING_TEMA[oppg], practice: true, multi: options.filter(o => o.ok).length > 1, ovNo: "13", oppg, year: 2026, term: "øving 13", support: false,
   title, source: SRC_O13, text, note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget (lf-13).",
   options, steps, thinking: [], traps: [], answer, ...extra
 });
@@ -267,7 +268,7 @@ export const OVING_KORT_FOR_F13 = [
     "Når W er eksponentiell i w, er n · W eksponentiell i input-størrelsen."
   ]),
   {
-    id: "ov13-12", lecture: 13, theme: 9, practice: true, multi: false, ovNo: "13", oppg: 12, year: 2026, term: "øving 13", support: false,
+    id: "ov13-12", lecture: 13, theme: 3, practice: true, multi: false, ovNo: "13", oppg: 12, year: 2026, term: "øving 13", support: false,
     title: "Stavkapping med etterspørsel er NP-hardt", source: SRC_O13,
     text: [
       "STAVKAPPING MED ETTERSPØRSEL. Input: en stavlengde n, og tre sekvenser med positive heltall: lengder ℓ1…ℓk, priser p1…pk og etterspørsler e1…ek. Alle lengdene er unike. Output: en sekvens s1…sm med positive heltall der Σ sj = n, som maksimerer Σi pi · min{ei, ni}, der ni er antall tall i sekvensen som er lik ℓi.",

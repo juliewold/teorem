@@ -147,7 +147,7 @@ export const EXAM_CARDS_PART_9 = [
     answer: "[[green:Klokland har rett.]] Ford-Fulkerson gir heltallige kanter, men andre optimale flyter kan ha ikke-heltallige kanter."
   },
   {
-    id: "e26a-12", lecture: 13, theme: 6, year: 2026, term: "3. august 2026", oppg: 12,
+    id: "e26a-12", lecture: 13, theme: 3, year: 2026, term: "3. august 2026", oppg: 12,
     title: "NP-hard og NP-komplett", source: SRC_26A,
     text: ["Hva er forskjellen mellom NP-hardhet og NP-kompletthet? Forklar kort. Du kan anta at det her bare er snakk om beslutningsproblemer."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",

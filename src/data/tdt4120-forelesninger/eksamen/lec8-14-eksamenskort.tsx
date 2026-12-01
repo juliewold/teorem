@@ -107,7 +107,7 @@ export const EXAM_CARDS_PART_8 = [
     answer: "[[green:Antallet kan gå fra n ned til 1, men også falle mindre, eller være uendret.]] Det avhenger av om den nye kanten lukker en sykel."
   },
   {
-    id: "e25d-20", lecture: 13, theme: 6, year: 2025, term: "15. desember 2025", oppg: 20,
+    id: "e25d-20", lecture: 13, theme: 3, year: 2025, term: "15. desember 2025", oppg: 20,
     title: "Grafhomomorfi til K3,3", source: SRC_25D, figure: <N13K33Fig />,
     text: ["For to grafer G og H er en grafhomomorfi f: G → H en funksjon fra G.V til H.V som bevarer naboskap: hvis (u, v) er en kant i G, så er (f(u), f(v)) en kant i H. Det er NP-komplett generelt å avgøre om en homomorfi finnes.", "Anta at H alltid er K3,3. Input er nå bare G, og vi skal avgjøre om det finnes en homomorfi f: G → K3,3. Enten vis at denne begrensede versjonen fortsatt er NP-komplett, eller vis hvordan problemet kan løses i polynomisk tid. Kan du trekke generelle konklusjoner? Forklar."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
