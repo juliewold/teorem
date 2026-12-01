@@ -50,7 +50,7 @@ export const SettingsPage = () => {
         // Unmount authenticated views and clear in-memory personal state.
         window.location.replace(`${import.meta.env.BASE_URL}#/logg-inn?accountDeleted=1`);
       } else {
-        setError("Kontoen er slettet, men nettleserdata kunne ikke tømmes helt. Lukk alle Studienotater-faner og slett nettsteddata i nettleseren.");
+        setError("Kontoen er slettet, men nettleserdata kunne ikke tømmes helt. Lukk alle Teorem-faner og slett nettsteddata i nettleseren.");
       }
     } catch (problem) {
       setError(problem instanceof Error ? problem.message : "Slettingen kunne ikke bekreftes. Kontakt ansvarlig.");

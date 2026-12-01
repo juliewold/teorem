@@ -12,14 +12,14 @@ export const PrivacyPage = () => {
       <h1>Personvernerklæring</h1>
 
       <p className="page-description">
-        Her forklarer vi hvilke personopplysninger Studienotater behandler, hvorfor, og hvilke rettigheter du har.
+        Her forklarer vi hvilke personopplysninger Teorem behandler, hvorfor, og hvilke rettigheter du har.
         Sist oppdatert: 18. november 2026.
       </p>
 
       <section className="privacy-section">
         <h2>Hvem er ansvarlig?</h2>
         <p>
-          Studienotater er et personlig studieprosjekt drevet av Julie Wold. Ansvarlig for behandlingen av
+          Teorem er et personlig studieprosjekt drevet av Julie Wold. Ansvarlig for behandlingen av
           personopplysninger er Julie Wold.
         </p>
         <p>
@@ -71,7 +71,7 @@ export const PrivacyPage = () => {
         <ul>
           <li>
             <strong>Levere tjenesten</strong> (kontoen, lagring av fremdrift og favoritter, innlogging): nødvendig for
-            å oppfylle avtalen om bruk av Studienotater (GDPR art. 6 nr. 1 bokstav b).
+            å oppfylle avtalen om bruk av Teorem (GDPR art. 6 nr. 1 bokstav b).
           </li>
           <li>
             <strong>Drift og sikkerhet</strong> (tekniske logger, beskyttelse mot misbruk): berettiget interesse i å
