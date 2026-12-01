@@ -505,3 +505,15 @@ Gjelder alle steg-for-steg-figurer, både nye og gjenbrukte. En figur som bare e
 - **Stabile posisjoner.** Elementene har faste posisjoner gjennom hele sekvensen, og høyden er lik i alle steg (avsnitt 26). Elementer som ikke finnes ennå, skjules med `opacity` eller tilsvarende, slik at layouten ikke hopper.
 - **Kontroll før godkjenning.** Hvert steg kontrolleres visuelt i nettleseren, i lys og mørk modus. I tillegg kjøres den automatiske geometrikontrollen (avsnitt 27). Visuell kontroll skal bekrefte at figuren viser det steget teksten beskriver, ikke bare at den ser riktig ut.
 - **Eksempel.** CLIQUE → VERTEX-COVER i forelesning 14: steg 1 viser G, steg 2 viser klikken i grønt, steg 3 viser Ḡ i oransje mens G dempes, steg 4 viser nodedekket i rosa, steg 5 viser bare Ḡ. Tidligere var alle steg den samme figuren med ulik tekst, og det ble rettet.
+
+## 29. Kompakt layout og relevant pseudokode (2026-12-02)
+
+Gjelder alle simuleringer, også i Algoritmebanken, og alle nye forelesninger. Julie skal kunne se hele simuleringen samtidig.
+
+- **To kolonner på Mac og iPad.** Figuren til venstre, med navigasjonsknappene under den og den gule forklaringsboksen. Til høyre pseudokoden og variabelpanelet. Under 820 px skjermbredde legges delene under hverandre. Rammen er `Sim6` i `forelesning-06/lec6-felles.tsx`.
+- **Høyde.** Målet er at en simulering er under ca. 600 px høy i den kolonnen som er høyest, på Mac 1440 × 900 og liggende iPad 1180 × 820. Ved større høyde skal figuren gjøres mindre, eller eksemplet mindre (pedagogisk standard, punkt 1 og 2).
+- **Kode.** Kodevinduet bruker `lineHeight` 1.35 og skrifttype 13 px. Bare pseudokoden for algoritmen som kjøres, vises. Det er ikke lov å kutte linjer (avsnitt 2).
+- **Figur.** Figurer skaleres ned til kolonnen, men ikke opp over sin naturlige størrelse. Tekst i figuren skal være lesbar etter skalering.
+- **Stabil høyde.** `ReservertHoyde` brukes for figur, kode, variabelpanel og gul boks, slik at høyden er den samme i alle steg (avsnitt 26).
+- **Kontroll.** Høyden måles for alle steg i nettleseren, på Mac 1440 × 900 og iPad 1180 × 820. Sjekk også at det ikke er vannrett scrolling.
+
