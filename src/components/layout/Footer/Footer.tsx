@@ -4,7 +4,7 @@ export const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-content">
-        <h3>Studienotater</h3>
+        <h3>Teorem</h3>
 
         <p>
           Notater, forelesninger, flashcards og eksamensressurser samlet på ett

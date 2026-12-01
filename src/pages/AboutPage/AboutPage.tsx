@@ -40,7 +40,7 @@ export function AboutPage() {
         <span className="about-label">OM NETTSIDEN</span>
         <h1>Alt til studiene samlet på ett sted</h1>
         <p>
-          Studienotater gjør det enklere å finne faginnhold, holde oversikt over
+          Teorem gjør det enklere å finne faginnhold, holde oversikt over
           progresjonen og planlegge studiehverdagen.
         </p>
       </header>
@@ -74,7 +74,7 @@ export function AboutPage() {
         <h2>Nettsiden er under utvikling</h2>
 
         <p>
-          Studienotater utvikles kontinuerlig, og nye fag, notater og funksjoner
+          Teorem utvikles kontinuerlig, og nye fag, notater og funksjoner
           legges til etter hvert.
         </p>
       </section>

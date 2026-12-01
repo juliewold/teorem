@@ -8,20 +8,20 @@ export const TermsPage = () => {
       <h1>Vilkår for bruk</h1>
 
       <p className="page-description">
-        Disse vilkårene gjelder når du bruker Studienotater. Sist oppdatert: 18. november 2026.
+        Disse vilkårene gjelder når du bruker Teorem. Sist oppdatert: 18. november 2026.
       </p>
 
       <section className="terms-section">
         <h2>Formålet med tjenesten</h2>
         <p>
-          Studienotater er laget for personlig studiebruk. Du får bruke innholdet til egen læring.
+          Teorem er laget for personlig studiebruk. Du får bruke innholdet til egen læring.
         </p>
       </section>
 
       <section className="terms-section">
         <h2>Innhold og deling</h2>
         <p>
-          Pensum, oppgaver, eksamensmateriale og andre delte filer i Studienotater tilhører avsenderen. Du kan ikke dele,
+          Pensum, oppgaver, eksamensmateriale og andre delte filer i Teorem tilhører avsenderen. Du kan ikke dele,
           selge eller publisere dem videre uten avtale med ansvarlig.
         </p>
       </section>

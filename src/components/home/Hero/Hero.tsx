@@ -5,7 +5,7 @@ export const Hero = () => {
   return (
     <section className="hero">
       <div className="hero-card">
-        <h1>Studienotater for datateknologi</h1>
+        <h1>Teorem for datateknologi</h1>
 
         <p className="hero-text">
           Les fagnotater, se forelesningsnotater, øv med flashcards og forbered

@@ -25,7 +25,7 @@ const SidebarContent = ({ onNavigate }: { onNavigate: () => void }) => {
   const { semesterSubjects, isLoadingSemesterSubjects } = useSemesterSubjects();
   const link = (to: string, label: string) => <NavLink key={to} to={to} onClick={onNavigate} className="app-sidebar-link">{label}</NavLink>;
   return <>
-    <Link to="/" className="app-brand" onClick={onNavigate}><span className="app-brand-mark"><BookOpen size={21} /></span>Studienotater</Link>
+    <Link to="/" className="app-brand" onClick={onNavigate}><span className="app-brand-mark"><BookOpen size={21} /></span>Teorem</Link>
     <nav aria-label="Hovednavigasjon" className="sidebar-main">
       {mainLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end={to === "/"} onClick={onNavigate} className="app-sidebar-link"><Icon size={18} />{label}</NavLink>)}
     </nav>

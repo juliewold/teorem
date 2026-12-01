@@ -68,7 +68,7 @@ export function downloadAccountExport(data: AccountExport) {
   const link = document.createElement("a");
   const date = data.exportedAt.slice(0, 10);
   link.href = url;
-  link.download = `studienotater-mine-data-${date}.json`;
+  link.download = `teorem-mine-data-${date}.json`;
   document.body.appendChild(link);
   link.click();
   link.remove();
