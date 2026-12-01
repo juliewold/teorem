@@ -114,7 +114,7 @@ export const LAERINGSMAL_PER_FORELESNING: Record<string, Laeringsmal[]> = {
   ],
   "7": [
   { kode: "G1", tekst: "Forstå designmetoden grådighet", prio: true, temaer: [1, 6] },
-  { kode: "G2", tekst: "Forstå grådighetsegenskapen (the greedy-choice property)", prio: true, temaer: [1, 2, 3, 4, 5] },
+  { kode: "G2", tekst: "Forstå grådighetsegenskapen (the greedy-choice property)", prio: true, temaer: [1, 2, 3, 4] },
   { kode: "G3", tekst: "Forstå eksemplene aktivitetsutvelgelse og det kontinuerlige ryggsekkproblemet", temaer: [2, 3] },
   { kode: "G4", tekst: "Forstå Huffman og Huffman-koder", temaer: [4] },
   ],
