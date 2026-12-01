@@ -17,7 +17,7 @@ export const MySubjectsPage = () => {
       {semesterSubjects.length > 0 && <div className="my-subjects-grid">
         {semesterSubjects.map(saved => {
           const subject = subjects.find(item => item.id === saved.subjectId);
-          return <SubjectCard key={saved.subjectId} id={saved.subjectId}
+          return <SubjectCard key={saved.subjectId} id={saved.subjectId} to={`/fag/${encodeURIComponent(saved.subjectId)}?fra=din-side`}
             code={saved.customCode ?? subject?.code ?? saved.subjectId.toUpperCase()}
             name={saved.customName ?? subject?.name ?? saved.subjectId}
             color={subject?.color} icon={subject?.icon} />;

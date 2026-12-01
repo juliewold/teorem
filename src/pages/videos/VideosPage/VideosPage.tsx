@@ -54,7 +54,8 @@ export const VideosPage = () => {
   const [errorMessage, setErrorMessage] = useState("");
   // The chosen topic lives in the URL (?tema=...), so a refresh or the browser back button keeps it.
   const [searchParams, setSearchParams] = useSearchParams();
-  const selectedTopic = searchParams.get("tema");
+  const selectedVideoId = searchParams.get("video");
+  const selectedTopic = searchParams.get("tema") ?? videos.find(video => video.id === selectedVideoId)?.topic ?? null;
   const setSelectedTopic = (topic: string | null) => {
     setSearchParams(topic ? { tema: topic } : {});
   };

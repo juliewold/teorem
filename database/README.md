@@ -261,3 +261,26 @@ transaction fails and rolls back.
 
 Deleting an exam or a note removes only its link row. The note content and the
 notes in Notater are kept. Unlinking a sub-task deletes only the link.
+
+## Public subject metadata
+
+Apply `20261201_public_subject_metadata.sql` after the two public subject
+availability migrations in a test database first. The preflight requires RLS
+on the existing study tables and aborts if a table lacks it. It adds a title-only RPC and a
+review list. Use a trusted database role to add a row to
+`public.published_subject_metadata` with subject, kind, source ID and approved
+title (and slug for notes and books) for each
+reviewed shared item. For example, list the IDs of the shared note and its
+folders separately. Delete a review row to take the metadata out of the public
+list. A changed title or slug needs renewed approval. A note moved to another
+subject requires separate review there. For flashcards, review the group title
+using the topic ID as the source ID and `flashcard_topic` as the kind, alongside
+the corresponding `topic` review. Questions and answers stay under existing access.
+
+Review existing rows before listing them. The migration cannot infer which
+titles are ready for public display and does not publish any by default. The RPC
+returns a title, type, internal route identifier and optional reviewed parent
+identifier. Content, descriptions, storage paths and user data are excluded.
+Existing registered-user read policies still apply to study content. Verify the
+study buckets are private as described in PRIVATE_STORAGE_ROLLOUT.md before
+publishing. This migration does not change storage configuration.

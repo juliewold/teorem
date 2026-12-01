@@ -58,7 +58,7 @@ const SidebarContent = ({ onNavigate }: { onNavigate: () => void }) => {
 
 export const Navbar = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const subjectEntry = useMatch("/fag/:subjectId");
   const { user, isLoading, signOut } = useContext(AuthContext);
   const [username, setUsername] = useState("");
@@ -126,7 +126,7 @@ export const Navbar = () => {
             <summary><span className="app-avatar">{displayName.slice(0, 1).toUpperCase()}</span><span className="account-name">{displayName}</span><ChevronDown size={14} /></summary>
             <div className="app-account-menu"><p>{user.email}</p><Link to="/profil" onClick={closeMenus}>Min profil</Link><Link to="/FavoritesPage" onClick={closeMenus}>Favoritter</Link><Link to="/innstillinger" onClick={closeMenus}>Innstillinger</Link><button onClick={handleSignOut}>Logg ut</button></div>
           </details> : <>
-            <Link className="app-login" to="/logg-inn" state={subjectEntry ? { from: pathname } : undefined}>Logg inn</Link>
+            <Link className="app-login" to="/logg-inn" state={subjectEntry ? { from: pathname + search } : undefined}>Logg inn</Link>
             <Link className="landing-signup" to="/registrer">Opprett konto</Link>
           </>}
         </div>

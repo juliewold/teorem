@@ -238,8 +238,6 @@ export const SubjectPage = ({ section = "oversikt" }: { section?: SubjectSection
 
   return (
     <main className="subject-page site-container">
-      <Link to="/fag" className="back-link">Alle fag</Link>
-
       <header className="public-subject-heading">
         <p className="page-label">{code}</p>
         <h1>{name}</h1>

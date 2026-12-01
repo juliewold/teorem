@@ -6,9 +6,9 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { searchSubjects, subjects } from "../../../data/subjects";
-import { SubjectMaterialOverview } from "../../../components/subjects/SubjectMaterialOverview/SubjectMaterialOverview";
 import { hasStaticSubjectContent } from "../../../services/subjects/subjectContent";
 import { getPublicCatalogAvailability } from "../../../services/subjects/publicSubjectMaterials";
+import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
 import { SubjectPage } from "../SubjectPage/SubjectPage";
 import "./PublicSubjects.css";
 
@@ -59,6 +59,7 @@ export function PublicSubjectCatalog() {
       <div className="catalog-subject-grid">
         {matches.map(({ subject, rank }) => <SubjectCard key={subject.id} id={subject.id} code={subject.code}
           name={subject.name} color={subject.color} icon={subject.icon}
+          to={withSubjectOrigin(`/fag/${subject.id}`, new URLSearchParams({ fagsok: query }).toString())}
           isEmpty={rank === 2} emptyText="Ikke tilgjengelig ennå" />)}
       </div>
       {!matches.length && <p role="status">Ingen fag matcher søket.</p>}
@@ -83,20 +84,20 @@ export function SubjectEntryPage() {
 }
 
 function PublicSubjectOverview({ subject }: { subject: (typeof subjects)[number] }) {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   return (
     <main className="public-subject-overview site-container">
-      <Link to="/fag" className="catalog-back">Alle fag</Link>
       <header className="public-subject-heading">
         <p className="page-label">{subject.code}</p>
         <h1>{subject.name}</h1>
         <p className="subject-description">{subject.description}</p>
       </header>
-      <SubjectMaterialOverview subjectId={subject.id} />
+      <p>Bruk fagfanene for å bla i temaer og publiserte titler.</p>
+      <Link to={withSubjectOrigin(`${pathname}/ressurser`, search)} className="catalog-back">Se ressurser</Link>
       <div className="subject-material-login">
         <p><Lock size={16} aria-hidden="true" /> Logg inn for å åpne studiematerialet.</p>
-        <Link to="/logg-inn" state={{ from: pathname }} className="logged-out-primary-button">Logg inn til faget</Link>
+        <Link to="/logg-inn" state={{ from: pathname + search }} className="logged-out-primary-button">Logg inn til faget</Link>
       </div>
     </main>
   );

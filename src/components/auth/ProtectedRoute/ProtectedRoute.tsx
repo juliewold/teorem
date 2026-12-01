@@ -25,11 +25,15 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   }
 
   if (!user) {
+    const noteList = /^\/fag\/[^/]+\/notater\/[^/]+$/.test(location.pathname)
+      ? location.pathname.slice(0, location.pathname.lastIndexOf("/")) + location.search
+      : undefined;
+    const backTo = location.state?.loginBackTo ?? noteList;
     return (
       <Navigate
         to="/logg-inn"
         replace
-        state={{ from: destination }}
+        state={{ from: destination, backTo, backWithHistory: Boolean(location.state?.loginBackTo), backLabel: noteList ? "Tilbake til notatlista" : "Tilbake til lista" }}
       />
     );
   }

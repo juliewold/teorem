@@ -38,6 +38,14 @@ export const LoginPage = () => {
   return (
     <AuthLayout label="Velkommen tilbake" title="Logg inn">
       {new URLSearchParams(location.search).get("accountDeleted") === "1" && <p role="status">Kontoen er slettet. Takk for at du brukte Teorem.</p>}
+      {location.state?.backTo && (
+        <Link className="back-link" to={location.state.backTo} replace onClick={event => {
+          if (location.state.backWithHistory && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            event.preventDefault();
+            navigate(-1);
+          }
+        }}>← {location.state.backLabel}</Link>
+      )}
       <form className="auth-form" onSubmit={handleSubmit}>
         <label htmlFor="email">E-post</label>
         <input

@@ -50,12 +50,13 @@ export async function getPublicSubjectMaterials(subjectId: string, signal: Abort
 
 
 export async function getPublicCatalogAvailability(subjectIds: string[], signedIn: boolean, signal: AbortSignal) {
-  const { data, error } = await supabase.rpc("public_subject_catalog", { p_subject_ids: subjectIds }).abortSignal(signal);
+  const rpc = signedIn ? "public_subject_catalog" : "public_listed_subjects";
+  const { data, error } = await supabase.rpc(rpc, { p_subject_ids: subjectIds }).abortSignal(signal);
   if (!error) {
-    return { found: new Set<string>((data ?? []).map((row: { subject_id: string }) => row.subject_id)), complete: true };
+    return { found: new Set<string>((data ?? []).map((row: { subject_id: string }) => row.subject_id)), complete: signedIn };
   }
 
-  if (signal.aborted) return { found: new Set<string>(), complete: false };
+  if (signal.aborted || !signedIn) return { found: new Set<string>(), complete: false };
   const result = await getDatabaseSubjectAvailability(subjectIds);
   return { found: result.found, complete: signedIn && result.complete };
 }

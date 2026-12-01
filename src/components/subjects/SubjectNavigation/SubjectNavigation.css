@@ -3,14 +3,14 @@
   border-bottom: 1px solid var(--app-border);
 }
 
-.subject-navigation > div {
+.subject-navigation > nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0 clamp(4px, 2vw, 24px);
   margin-block: 0;
 }
 
-.subject-navigation a {
+.subject-navigation nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -21,12 +21,12 @@
   text-decoration: none;
 }
 
-.subject-navigation a:hover,
-.subject-navigation a[aria-current] {
+.subject-navigation nav a:hover,
+.subject-navigation nav a[aria-current] {
   color: var(--app-accent);
 }
 
-.subject-navigation a[aria-current] {
+.subject-navigation nav a[aria-current] {
   border-bottom-color: currentColor;
   font-weight: 700;
 }
@@ -35,3 +35,6 @@
   width: 100%;
   margin-block: 8px;
 }
+
+.subject-navigation-return { margin-block: 0; padding-block: 10px 2px; }
+.subject-navigation-return a { color: var(--app-accent); font-weight: 650; font-size: .9rem; }
