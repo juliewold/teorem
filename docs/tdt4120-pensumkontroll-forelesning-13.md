@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 13 (NP-kompletthet)
 
-**Status: godkjent av Julie 2026-12-01 med dokumenterte avvik.** Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet). Lokalt committet i små commits, ikke pushet. Forelesning 14 er ikke startet.
+**Status: godkjent av Julie 2026-12-01 med dokumenterte avvik.** Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet).
 
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 24).
 
