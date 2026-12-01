@@ -5,6 +5,38 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Studienotater</title>
+    <script>
+      (() => {
+        const { origin, pathname, search, hash } = window.location;
+        const legacyPaths = ["/studienotater/", "/studienotater/index.html"];
+        if (origin !== "https://juliewold.github.io" || !legacyPaths.includes(pathname)) {
+          return;
+        }
+
+        // Supabase callbacks can put credentials after a query or a second hash.
+        const authParameters = [
+          "access_token",
+          "refresh_token",
+          "provider_token",
+          "provider_refresh_token",
+          "token",
+          "token_hash",
+          "code",
+          "error",
+          "error_code",
+          "error_description",
+        ];
+        const parameters = [search, ...hash.split(/[?#]/)].map(
+          (part) => new URLSearchParams(part),
+        );
+        if (parameters.some((params) => authParameters.some((name) => params.has(name)))) {
+          return;
+        }
+
+        const route = hash.startsWith("#/") ? hash : "";
+        window.location.replace("https://teorem.no/" + route);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
