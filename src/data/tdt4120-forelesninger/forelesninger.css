@@ -759,3 +759,7 @@ table.c11-tab { width: 100%; }
 .fl-root .pens-tema-lenke { display: inline-block; margin-top: 4px; font-weight: 700; font-size: 0.9rem; color: var(--c); text-decoration: none; }
 .fl-root .pens-tema-lenke:hover { text-decoration: underline; }
 .fl-root .pens-stotte-hode { margin: 14px 0 4px; }
+
+/* Tabeller i forelesning 3 (tema 2 og 6): cellene brytes over flere linjer, slik at tabellen får plass på Mac og iPad. */
+.fl-root table.tab.rek3 { display: table; overflow: visible; width: 100%; }
+.fl-root table.tab.rek3 th, .fl-root table.tab.rek3 td { white-space: normal; vertical-align: top; }
