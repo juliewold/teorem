@@ -27,8 +27,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 10 Korteste vei fra én til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-10.md`. Lokalt committet i små commits, ikke pushet. |
 | 11 Korteste vei fra alle til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-11.md`. Lokalt committet i små commits, ikke pushet. |
 | 12 Maksimal flyt | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-12.md`. Lokalt committet i små commits, ikke pushet. |
-| 13 NP-kompletthet | Godkjent av Julie 2026-12-01 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-13.md`. Lokalt committet i små commits, ikke pushet. |
-| 14 NP-komplette problemer | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-14.md`. Lokalt committet i små commits, ikke pushet. |
+| 13 NP-kompletthet | Godkjent av Julie 2026-12-01 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-13.md`. |
+| 14 NP-komplette problemer | Godkjent av Julie 2026-12-02 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-14.md`. |
 | 2a Datastrukturer (støttestoff) | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-2a.md`. Lokalt committet i små commits, ikke pushet. |
 | 2b | Ikke startet. |
 
@@ -92,6 +92,8 @@ Disse kravene gjelder alle forelesningene, også de som ikke er startet. Ved kon
 6. **Alle nye figurer og animasjoner kontrolleres visuelt for overlapp.** Kontrollen er beskrevet i
    `docs/visuell-standard-simulering.md`, avsnitt 27.
 7. **Pensumoppsummeringen er organisert etter læringsmål.** Den skal fortsatt være det. Forelesningsnotatene under hvert mål
+
+8. **Steg-for-steg-figurer viser utviklingen.** Hvert steg viser det som faktisk skjer i konstruksjonen eller reduksjonen. Elementer kommer til, endres eller dempes, og den ferdige konstruksjonen vises ikke i første steg. Tilstanden samsvarer med forklaringen, og hvert steg kontrolleres visuelt i lys og mørk modus, i tillegg til den automatiske kontrollen (visuell standard, avsnitt 28).
    følger foreleserens egen inndeling, og det er ikke en egen oppsummering per tema.
 
 Dette er standarden for de øvrige forelesningene når de kontrolleres senere. Forelesning 13 er bygd etter den.
@@ -438,6 +440,8 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Oransje er bare NP-hard.** Samme betydning i alle figurer. Ugyldig er rød, og valgt eller gyldig er grønn.
 - **Kontrast i mørk modus.** Globale farger som er lysere i mørk modus (`--orange`) blir for svak på hvitt, og hvit tekst på lyst fyll blir for svak i mørk modus. Lokale farger for tekst i figurer ligger under `.n14-root`, og nodene har faste fyllfarger med hvit tekst. Reduksjonsfargen er `--amber`, som er lesbar i begge modusene.
 - **Figurtekst skal være innenfor viewBox.** En etikett («forelesning 13») og en bildetekst i widgeten gikk utenfor viewBox i første utkast. Kontrollen i nettleseren fant dem, og de ble kortet ned.
+- **Linjer fra kant til kant.** Kanter i grafer tegnes fra kanten av nodesirkelen, ikke fra midten. Ellers går linjen over bokstaven i noden, og kontrollen melder tekst over linje.
+- **Steg fra lysarkene.** Bevisoppskriften (lysark 8–13), widgeten med nabolister og selektorer (lysark 104–113) og tabellen for SUBSET-SUM (lysark 137–148) er gjort om til steg-for-steg-figurer. Tabellen har alle cellene fra steg 1, så den ikke hopper.
 
 ## Erfaringer fra forelesning 2a (pedagogisk og visuelt, 2026-11-30)
 
