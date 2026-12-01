@@ -476,3 +476,20 @@ eller spiller av. Løsningen er felles, og skal brukes i stedet for å justere h
 - **Ikke gjør:** ikke en fast høyde på alle simuleringene (det gir tomme felt), og ikke kutt innhold eller lag nye interne scrollområder.
 - **Kontroll:** for hver ny simulering, mål høyden til seksjonen over alle stegene i nettleseren. Den skal være lik i alle steg
   (CUT-ROD i forelesning 6 er referansen). Kontroller også i liggende iPad 1180 × 820 at knappene står stille og at det ikke er vannrett scrolling.
+## 27. Overlapp, kutt og fargekontroll (2026-12-01)
+
+Gjelder alle nye og endrede figurer og animasjoner, og alle figurer som er rørt. Kontrollen gjøres før en forelesning sendes til godkjenning.
+
+- **Ingen tekst skal overlappe** figurer, piler, nøkler, kistelokk, noder eller bokser. Tekst mot tekst er ikke nok. Tekst må også sjekkes mot linjer og skjæringer.
+- **Ingen elementer skal kuttes.** Alt må ligge innenfor `viewBox`, også under rotasjon av lokk eller bevegelse.
+- **Stabile posisjoner.** Figuren har fast `viewBox`, og samme elementer i alle steg. Feltene reserveres med `ReservertHoyde` (avsnitt 26). Høyden skal være den samme i alle steg.
+- **Farger samsvarer.** Det en farge betyr i figuren, skal være den samme fargen i forklaringen og i gule bokser. Bruk variablene fra `forelesninger.css`.
+- **Lys og mørk modus.** Kontrolleres i nettleseren i begge moduser, steg for steg.
+- **Automatisk geometrikontroll.** Elementene merkes med `data-role`: `label` (tekst), `line` (linje eller bane), `arrow` (pil),
+  `lid` (lokk), `key` (nøkkel), `band` (intervall), `node` (node) og `box` (boks). I nettleseren sjekkes hvert steg for:
+  - tekst over linjer, piler, lokk, nøkler og intervaller (sampling langs `getPointAtLength` og transformert `getScreenCTM`),
+  - tekst mot tekst (overlapp av `getBoundingClientRect`),
+  - noder over bokser eller tekst,
+  - elementer utenfor svgens rektangel.
+  Kontrollen må også testes ved å flytte et element inn i en overlapp og sjekke at den blir rapportert.
+- **Visuell kontroll.** I tillegg til den automatiske kontrollen skal hvert steg vises i nettleseren, også der kontrollen er ren. Automatisk kontroll finner bare elementer som har en rolle. En node over en boks blir bare funnet når både noden og boksen er merket (`node` og `box`).
