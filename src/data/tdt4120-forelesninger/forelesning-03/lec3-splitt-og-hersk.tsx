@@ -1,4 +1,4 @@
-// Migrert fra TDT4120-artifacten (22-lec3-splitt-og-hersk.jsx). Se docs/tdt4120-forelesninger.md.
+// Migrert fra TDT4120-artifacten (22-lec3-splitt-og-hersk.jsx). Tema 2 og 6 ligger i lec3-rekurrenser.tsx. Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import * as React from "react";
 import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
@@ -11,6 +11,7 @@ import { SimQuick, SimRandQuick } from "./lec3-qsort";
 import { MstPseudo } from "../shared/felles-komponenter";
 import { RekTreeFig, MtCasesFig } from "./lec3-rectree";
 import { MK, mc, Ta, Tb, Tf, Tc, Td, Tk, Te, Tg } from "./lec3-splitt-og-hersk-farger";
+import { T3Rekurrenser, T3MasterUtvidet } from "./lec3-tema2-6";
 export { MK };
 export { Eks, MSol } from "../shared/felles-losning";
 import { Eks, MSol } from "../shared/felles-losning";
@@ -451,7 +452,7 @@ export function QsRuntimeFig() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 10, margin: "12px 0" }}>
       <QsCase title="Beste tilfelle" color="#16a34a" rows={[[15], [7, 7], [3, 3, 3, 3], [1, 1, 1, 1, 1, 1, 1, 1]]}
-        note="Pivot deler i to omtrent like store deler. Hver deling halverer størrelsen, så det er lg n nivåer, og hvert nivå koster Θ(n)." formula={"$\\Theta(n \\lg n)$"} />
+        note="Pivot deler i to omtrent like store deler. Hver deling halverer størrelsen, så det er lg n nivåer, og hvert nivå koster $\Theta(n)$." formula={"$\\Theta(n \\lg n)$"} />
       <QsCase title="Gjennomsnittlig" color="#16a34a" rows={[[8], [3, 4], [1, 1, 1, 2]]}
         note="Tilfeldig pivot deler ofte ganske jevnt. Forventet tid er som i beste tilfelle." formula={"$\\Theta(n \\lg n)$"} />
       <QsCase title="Verste tilfelle" color="#dc2626" rows={[[8], [7], [6], [5], [4], [3], [2], [1]]}
@@ -577,106 +578,15 @@ export const LECTURE3 = {
             <div className="rule"><b>Rekurrens:</b> {rt("en oppskrift for $T(n)$ med $T$ for mindre problemer, for eksempel $T(n) = 2\\,T(\\frac{n}{2}) + n$.")}</div>
             <div className="rule"><b>Det vi må vise:</b> {rt("at vi kan dele i mindre instanser, og at vi kan kombinere de antatt korrekte delløsningene til en korrekt løsning. Delinstansene er uavhengige og overlapper ikke, men det kan være flere enn to.")}</div>
             <div className="rule"><b>Samme som induksjon:</b> {rt("vi reduserer til mindre instanser helt til vi treffer grunntilfellet. Så løser vi grunntilfellet, og bygger oppover igjen.")}</div>
+            <div className="rule"><b>Hva problemet er:</b> {rt("å finne en løsning for en stor instans ved å løse mindre instanser av samme type. Hvorfor metoden: den deler arbeidet, og gir ofte raskere algoritmer, som Merge-Sort med $\\Theta(n\\lg n)$ mot $\\Theta(n^2)$.")}</div>
+            <div className="rule"><b>Hvordan vet jeg at jeg er ferdig?</b> {rt("Når grunntilfellet er løst, og delløsningene kombineres til en løsning for hele instansen. I tema 2 er det en rekurrens du kan løse; i tema 3 til 5 er det en algoritme du kan kjøre og bevise korrekt.")}</div>
             <div className="rule"><b>Flere delinstanser:</b> {rt("vi kan også dele i flere delinstanser, ikke bare to. Antall delinstanser er $a$, og hver er $1/b$ av størrelsen.")}</div>
           </div>
         );
       }
     },
     {
-            id: 2, title: "Rekurrenser", C: function T3t2() {
-        return (
-          <div>
-            <h3>1. Hva er en rekurrens?</h3>
-            <div className="rule">{rt("En rekurrens er en formel for hvor mye arbeid $T(n)$ en rekursiv algoritme gjør på et problem med $n$ tall. Den bruker $T$ for de mindre kallene, og den trenger et grunntilfelle, for eksempel $T(1) = 1$.")}</div>
-            <div className="rule"><b>Algoritmisk rekurrens:</b> {rt("grunntilfellet har konstant størrelse, og rekursjonen stopper etter et endelig antall kall. Det antar vi når ikke annet er sagt.")}</div>
-            <div className="rule"><b>Mål:</b> {rt("Gå fra en rekurrens til et enkelt svar, for eksempel $\\Theta(n\\lg n)$. Det gjør vi med rekursjonstre, substitusjon eller iterasjon. Masterteoremet (tema 6) er en fjerde snarvei for en bestemt form.")}</div>
-
-            <h3>2. Slik setter du opp rekurrensen fra koden</h3>
-            <div className="small">{rt("Se på én kjøring av algoritmen, og svar på tre spørsmål. Svarene går rett inn i formelen.")}</div>
-            <ol className="plain">
-              <li>{rt("Hvor mange rekursive kall gjøres? Det er $" + Ta("a") + "$.")}</li>
-              <li>{rt("Hvor store er kallene? Hvert kall har størrelse " + "$\\frac{n}{" + Tb("b") + "}$" + ", eller $n - 1$ hvis algoritmen bare tar ett element bort.")}</li>
-              <li>{rt("Hva koster arbeidet utenfor kallene? Det er $" + Tf("f(n)") + "$. Konstant arbeid skriver vi som $\\Theta(1)$.")}</li>
-            </ol>
-            <table className="tab">
-              <thead><tr><th>Algoritme</th><th>Kall</th><th>Størrelse</th><th>Arbeid utenfor kallene</th><th>Rekurrens</th></tr></thead>
-              <tbody>
-                <tr><td><b>Bisect</b></td><td>{rt("1")}</td><td>{rt("$\\frac{n}{2}$")}</td><td>{rt("konstant, $1$")}</td><td>{rt("$T(n) = T(\\frac{n}{2}) + 1$")}</td></tr>
-                <tr><td><b>Merge-Sort</b></td><td>{rt("2")}</td><td>{rt("$\\frac{n}{2}$ hver")}</td><td>{rt("flettingen, $n$")}</td><td>{rt("$T(n) = 2\\,T(\\frac{n}{2}) + n$")}</td></tr>
-                <tr><td><b>Quicksort</b>, verste</td><td>{rt("1, den andre er tom")}</td><td>{rt("$n - 1$ (pivot ytterst)")}</td><td>{rt("partisjonen, $n$")}</td><td>{rt("$T(n) = T(n - 1) + n$")}</td></tr>
-              </tbody>
-            </table>
-            <div className="small muted">{rt("Konstanten $1$ kan være 2 sammenligninger i stedet for 1. Det endrer ikke svaret i $\\Theta$-notasjon.")}</div>
-
-            <h3>3. Rekursjonstreet: først konkrete tall</h3>
-            <div className="small">{rt("Tegn treet for ett konkret tall først. Mønsteret kommer frem, og så skriver vi den generelle formelen.")}</div>
-
-            <h4>{rt("a) Merge-Sort: $T(n) = 2\\,T(\\frac{n}{2}) + n$, med $n = 8$")}</h4>
-            <RekTreeFig n={8} split={s => (s > 1 ? [s / 2, s / 2] : [])} f={s => s} aName="2" />
-
-            <h4>{rt("b) Bisect: $T(n) = T(\\frac{n}{2}) + 1$, med $n = 8$")}</h4>
-            <RekTreeFig n={8} split={s => (s > 1 ? [s / 2] : [])} f={() => 1} aName="1" />
-
-            <h4>{rt("c) Quicksort i verste tilfelle: $T(n) = T(n - 1) + n$, med $n = 5$")}</h4>
-            <RekTreeFig n={5} split={s => (s > 1 ? [s - 1] : [])} f={s => s} aName="1" />
-            <div className="small">{rt("Her er nivåene ikke like store. Treet er en kjede, der hvert nivå er 1 mindre: $5 + 4 + 3 + 2 + 1 = 15 = \\frac{5 \\cdot 6}{2}$.")}</div>
-
-            <h4>{rt("Generell formel")}</h4>
-            <div className="rule">{rt("Nivå $i$ har $" + Ta("a") + "^{i}$ kall, hver med størrelse $\\frac{n}{" + Tb("b") + "^{i}}$ og kostnad $" + Tf("f") + "\\!\\left(\\frac{n}{" + Tb("b") + "^{i}}\\right)$. Kostnaden for hele nivået er $" + Ta("a") + "^{i}\\," + Tf("f") + "\\!\\left(\\frac{n}{" + Tb("b") + "^{i}}\\right)$. Høyden er $\\log_{" + Tb("b") + "} n + 1$ nivåer, og totalen er summen over nivåene.")}</div>
-            <div className="small">{rt("Merge-Sort: $\\lg 8 + 1 = 4$ nivåer med $8$ hver, så $T(8) = 4 \\cdot 8 = 32 = n\\lg n + n$.")}</div>
-
-            <h3>4. Substitusjon: gjett, og bevis med induksjon</h3>
-            <div className="small">{rt("Du gjetter svaret, for eksempel fra et rekursjonstre. Så setter du inn gjetningen i rekurrensen og viser at den holder. Vi antar at $n$ er en potens av 2, så $\\frac{n}{2}$ er et helt tall.")}</div>
-            <MSol steps={[
-              { h: "Gjett løsningen", goal: "$T(n)$ for Merge-Sort.", rows: [
-                { lab: "Fra treet med $n = 8$ fikk vi $32 = 8\\lg 8 + 8$. Gjetning:", m: "T(n) = n\\lg n + n" }
-              ]},
-              { h: "Induksjonshypotese", goal: "at gjetningen holder for alle mindre tall.", rows: [
-                { lab: "Anta at $T(k) = k\\lg k + k$ for alle $k < n$. Vi bruker det for $k = \\frac{n}{2}$.", m: "T\\!\\left(\\frac{n}{2}\\right) = \\frac{n}{2}\\lg\\frac{n}{2} + \\frac{n}{2}" }
-              ]},
-              { h: "Sett inn i rekurrensen", goal: "$T(n)$.", rows: [
-                { lab: "Rekurrensen: $T(n) = 2\\,T(\\frac{n}{2}) + n$", m: "T(n) = 2\\!\\left(\\frac{n}{2}\\lg\\frac{n}{2} + \\frac{n}{2}\\right) + n" }
-              ]},
-              { h: "Forenkle", goal: "at vi får gjetningen tilbake.", rows: [
-                { lab: "Bruk $\\lg\\frac{n}{2} = \\lg n - 1$", m: "T(n) = n(\\lg n - 1) + n + n" },
-                { lab: "Regn ut", m: "T(n) = n\\lg n - n + 2n = n\\lg n + n" }
-              ], res: "gjetningen holder for store $n$." },
-              { h: "Grunntilfellet", goal: "at det stemmer for $n = 1$.", rows: [
-                { lab: "$T(1) = 1$, og $1\\lg 1 + 1 = 0 + 1 = 1$", m: "T(1) = 1 = 1\\lg 1 + 1" }
-              ], res: "$T(n) = n\\lg n + n = \\Theta(n\\lg n)$." }
-            ]} />
-            <div className="rule"><b>To korte eksempler:</b><br />
-              {rt("$T(n) = T(\\frac{n}{2}) + 1$ med gjetning $\\lg n + 1$: $T(\\frac{n}{2}) = \\lg n - 1 + 1 = \\lg n$, så $T(n) = \\lg n + 1$. Grunntilfellet: $T(1) = 1$.")}<br />
-              {rt("$T(n) = T(n - 1) + n$ med gjetning $\\frac{n(n+1)}{2}$: $T(n) = \\frac{(n-1)n}{2} + n = \\frac{n^2 + n}{2}$. Grunntilfellet: $T(1) = 1$.")}
-            </div>
-            <div className="warn"><b>Fallgruve:</b>{rt("Vær forsiktig med $\\Theta$ og $O$ i induksjonssteget. Hvis du bare skriver $T(n-1) = \\Theta(1)$, og så regner $\\Theta(1) + 1 = \\Theta(1)$, har du ikke vist noe. Bruk en konkret formel, og sjekk grunntilfellet.")}</div>
-
-            <h3>5. Iterasjon: sett inn igjen og igjen</h3>
-            <div className="small">{rt("Iterasjon er å sette rekurrensen inn i seg selv, til argumentet er lik grunntilfellet. Det er samme metode som å regne ut noen få trinn for hånd, men generelt.")}</div>
-            <MSol steps={[
-              { h: "Bisect: $T(n) = T(\\frac{n}{2}) + 1$", goal: "$T(n)$.", rows: [
-                { lab: "Første innsetting", m: "T(n) = T\\!\\left(\\frac{n}{2}\\right) + 1" },
-                { lab: "Andre innsetting: $T(\\frac{n}{2}) = T(\\frac{n}{4}) + 1$", m: "T(n) = T\\!\\left(\\frac{n}{4}\\right) + 2" },
-                { lab: "Etter $k$ innsettinger", m: "T(n) = T\\!\\left(\\frac{n}{2^{k}}\\right) + k" },
-                { lab: "Stopp når $\\frac{n}{2^k} = 1$, det vil si $k = \\lg n$", m: "T(n) = T(1) + \\lg n = \\lg n + 1" }
-              ], res: "$T(n) = \\lg n + 1 = \\Theta(\\lg n)$." }
-            ]} />
-
-            <h3>6. Hvilken metode skal jeg bruke?</h3>
-            <table className="tab">
-              <thead><tr><th>Metode</th><th>Bruk den når</th><th>Hva du må gjøre</th></tr></thead>
-              <tbody>
-                <tr><td><b>Rekursjonstre</b></td><td>{rt("du vil se mønsteret, eller gjette svaret.")}</td><td>{rt("Finn kostnaden per nivå og antall nivåer, og summer.")}</td></tr>
-                <tr><td><b>Substitusjon</b></td><td>{rt("du har en gjetning og vil bevise den.")}</td><td>{rt("Anta hypotesen, sett inn, forenkle, sjekk grunntilfellet.")}</td></tr>
-                <tr><td><b>Iterasjon</b></td><td>{rt("du vil regne ut en lukket formel direkte.")}</td><td>{rt("Sett inn til argumentet er $1$, og tell.")}</td></tr>
-                <tr><td><b>Masterteoremet</b></td><td>{rt("rekurrensen har formen $a\\,T(n/b) + f(n)$.")}</td><td>{rt("Følg de fire stegene i tema 6.")}</td></tr>
-              </tbody>
-            </table>
-
-            <ExamSection ids={["e25d-14", "e24a-14", "e23d-3a", "e26a-14", "e21a-6", "e23a-12", "e21d-7"]} />
-          </div>
-        );
-      }
+      id: 2, title: "Rekurrenser", C: T3Rekurrenser
     },
     {
       id: 3, title: "Binærsøk", C: function T3t3() {
@@ -693,7 +603,7 @@ export const LECTURE3 = {
               <li>{rt("Gjenta med halvdelen som er igjen. Stopp når tallet er funnet, eller området er tomt.")}</li>
             </ol>
             <div className="rule"><b>Hvorfor går det?</b> {rt("Listen er sortert, så vi kan kaste hele halvdelen uten å sjekke den.")}</div>
-            <div className="rule"><b>Korrekthet (induksjon over lengden på $A[p..r]$):</b> {rt("Er $p > r$, finnes ikke $v$ der, og vi svarer NIL. Ellers er $q$ midten. Er $v = A[q]$, svarer vi $q$. Er $v < A[q]$, kan $v$ bare ligge i $A[p..q-1]$, fordi $A$ er sortert. Ellers i $A[q+1..r]$. Det rekursive kallet er korrekt etter induksjonshypotesen.")}</div>
+            <div className="rule"><b>{rt("Korrekthet (induksjon over lengden på $A[p..r]$):")}</b> {rt("Er $p > r$, finnes ikke $v$ der, og vi svarer NIL. Ellers er $q$ midten. Er $v = A[q]$, svarer vi $q$. Er $v < A[q]$, kan $v$ bare ligge i $A[p..q-1]$, fordi $A$ er sortert. Ellers i $A[q+1..r]$. Det rekursive kallet er korrekt etter induksjonshypotesen.")}</div>
             <SimBisect />
             <h3>Iterativ versjon: Bisect′</h3>
             <p>{rt("Den samme ideen kan skrives uten rekursjon. Det er vanligvis raskere, fordi vi slipper kostnaden ved funksjonskall. Korrektheten og kjøretiden er de samme.")}</p>
@@ -718,6 +628,7 @@ export const LECTURE3 = {
                 { lab: "Utregning", m: "T(n) = \\Theta(\\lg n)" }
               ], res: "$T(n) = \\Theta(\\lg n)$." }
             ]} />
+            <div className="small">{rt("Hvorfor er vi ferdige: vi har regnet ut antall runder for $n = 7$, og $\\lg n$ gjelder for alle $n$, fordi området halveres hver runde.")}</div>
             </Eks>
             <div className="rule"><b>Beste og verste tilfelle:</b> {rt("hvis $v$ står akkurat midt i tabellen, er det ett kall, så kjøretiden er $\\Theta(1)$. I verste tilfelle må vi halvere til ett tall er igjen, og da er kjøretiden $\\Theta(\\lg n)$.")}</div>
             <ExamSection ids={["e19a-5"]} />
@@ -731,13 +642,13 @@ export const LECTURE3 = {
           <div>
             <div className="rule"><b>Å flette</b> {rt("betyr å slå sammen to sorterte lister til én sortert liste, ved å ta det minste av de to første tallene hele tiden.")}</div>
             <div className="rule"><b>Kjernen:</b> {rt("del i to på midten, sorter hver halvdel rekursivt, og flett de sorterte halvdelene til én.")}</div>
-            <div className="rule"><b>Vaktpost:</b> {rt("$\\infty$ sist i $L$ og $R$ gjør at vi ikke trenger å sjekke om en halvdel er tom. Den største verdien i den andre halvdelen blir valgt til slutt, og $\\infty$ blir aldri valgt.")}</div>
+            <div className="rule"><b>Vaktpost:</b> {rt("$\\infty$ sist i $L$ og $R$ gjør at vi ikke trenger å sjekke om en halvdel er tom. Når den ene halvdelen er tom, står $\\infty$ øverst, så den andre halvdelen velges. $\\infty$ blir aldri valgt før alle tallene er brukt.")}</div>
             <div className="rule"><b>Korrekthet (induksjon over lengden):</b> {rt("Er $p \\ge r$, er segmentet sortert. Ellers er $A[p..q]$ og $A[q+1..r]$ sortert etter induksjonshypotesen. MERGE skriver alltid det minste av de gjenværende elementene, og vaktpostene $\\infty$ gjør at en tom halvdel aldri blir valgt. Da er $A[p..r]$ sortert.")}</div>
             <div className="rule"><b>Styrker og svakheter:</b> {rt("$\\Theta(n\\lg n)$ i alle tilfeller, også verste. Svakheten er at flettingen trenger en ekstra tabell på $n$ plasser, så den sorterer ikke på stedet.")}</div>
             <SimMerge />
             <div className="small">{rt("Rekurrensen og løsningen står i tema 2. Her ser vi hvor kostnaden kommer fra, linje for linje.")}</div>
             <Eks tittel={"Kjøretid for Merge-Sort, linje for linje"}>
-            <RuntimeDerivation title="Merge-Sort" code={[["1", "if p ≥ r"], ["2", "return"], ["3", "q = ⌊(p + r)/2⌋"], ["4", "MERGE-SORT(A, p, q)"], ["5", "MERGE-SORT(A, q + 1, r)"], ["6", "MERGE(A, p, q, r)"]]} cols={["Generelt", "Med n = 4"]} rows={[{ line: "1", code: "if p ≥ r", counts: ["$2n - 1$", "7"], why: "hvert kall, også bunnkallene, sjekker linje 1" }, { line: "2", code: "return", counts: ["$n$", "4"], why: "bare bunnkallene, med ett element" }, { line: "3", code: "q = ⌊(p + r)/2⌋", counts: ["$n - 1$", "3"], why: "bare kall som deler" }, { line: "4", code: "MERGE-SORT(A, p, q)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling, venstre" }, { line: "5", code: "MERGE-SORT(A, q + 1, r)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling, høyre" }, { line: "6", code: "MERGE(A, p, q, r)", counts: ["$n \\lg n$", "8"], why: "flettingen koster $n$ per nivå, og det er $\\lg n$ nivåer" }]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "orange", "6": "pink" }} sums={["Totalt: [[blue:$(2n - 1)$]] + [[purple:$n$]] + [[teal:$(n - 1)$]] + [[orange:$2(n - 1)$]] + [[pink:$n \\lg n$]] = $n\\lg n + 6n - 4$", "Med $n = 4$: $7 + 4 + 3 + 6 + 8 = 28$. Flettingen: $4$ i roten og $2 + 2$ i de to kallene under, til sammen $8$."]} result="Θ(n lg n) i alle tilfeller, fordi flettingen dominerer." />
+            <RuntimeDerivation title="Merge-Sort" code={[["1", "if p ≥ r"], ["2", "return"], ["3", "q = ⌊(p + r)/2⌋"], ["4", "MERGE-SORT(A, p, q)"], ["5", "MERGE-SORT(A, q + 1, r)"], ["6", "MERGE(A, p, q, r)"]]} cols={["Generelt", "Med n = 4"]} rows={[{ line: "1", code: "if p ≥ r", counts: ["$2n - 1$", "7"], why: "hvert kall, også bunnkallene, sjekker linje 1" }, { line: "2", code: "return", counts: ["$n$", "4"], why: "bare bunnkallene, med ett element" }, { line: "3", code: "q = ⌊(p + r)/2⌋", counts: ["$n - 1$", "3"], why: "bare kall som deler" }, { line: "4", code: "MERGE-SORT(A, p, q)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling, venstre" }, { line: "5", code: "MERGE-SORT(A, q + 1, r)", counts: ["$n - 1$", "3"], why: "ett kall for hver deling, høyre" }, { line: "6", code: "MERGE(A, p, q, r)", counts: ["$n \\lg n$", "8"], why: "flettingen koster $n$ per nivå, og det er $\\lg n$ nivåer" }]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "orange", "6": "pink" }} sums={["Totalt: [[blue:$(2n - 1)$]] + [[purple:$n$]] + [[teal:$(n - 1)$]] + [[orange:$2(n - 1)$]] + [[pink:$n \\lg n$]] = $n\\lg n + 6n - 4$", "Med $n = 4$: $7 + 4 + 3 + 6 + 8 = 28$. Flettingen: $4$ i roten og $2 + 2$ i de to kallene under, til sammen $8$."]} result="$\Theta(n \lg n)$ i alle tilfeller, fordi flettingen dominerer." />
             </Eks>
           </div>
         );
@@ -756,6 +667,7 @@ export const LECTURE3 = {
             <QsRandSim />
 <div className="rule"><b>Korrekthet (løkkeinvarianten i PARTITION):</b> {rt("Til enhver tid gjelder: $A[p..i] \\le x$, $A[i+1..j-1] > x$, og $A[r] = x$. Når løkken er ferdig, står pivot på plass $q = i + 1$, med alt til venstre $\\le x$ og alt til høyre $> x$. Quicksort sorterer så begge delene rekursivt, og da er $A[p..r]$ sortert. (CLRS 7.1, s. 184–185.)")}</div>
             <div className="rule"><b>Styrker og svakheter:</b> {rt("Sorterer på stedet, og er ofte raskest i praksis. Svakheten er $\\Theta(n^2)$ i verste tilfelle, for eksempel på sortert input. Randomized-Quicksort gjør at det ikke finnes et fast verste input.")}</div>
+            <div className="rule"><b>Like elementer:</b> {rt("Hvis alle tallene er like, er ingen av dem større enn pivoten. Da setter partisjonen alle i venstre del, og pivoten står til slutt bakerst. Delene blir $n - 1$ og $0$, uansett hvilket tall som er pivot. Randomisering hjelper derfor ikke: alle valg gir samme deling, så verste tilfelle $\\Theta(n^2)$ er fortsatt mulig.")}</div>
             <h3>{rt("Kjøretid")}</h3>
             <Eks tittel={"Utregning: verste og typisk tilfelle"}>
             <MSol steps={[
@@ -769,6 +681,7 @@ export const LECTURE3 = {
                 { lab: "Samme utregning som Merge-Sort (tema 4)", m: "T(n) = \\Theta(n\\lg n)" }
               ], res: "$\\Theta(n\\lg n)$ typisk." }
             ]} />
+            <div className="small">{rt("Hvorfor er vi ferdige: begge rekurrensene er løst, og summen er gitt for både verste og typisk tilfelle.")}</div>
             </Eks>
             <QsRuntimeFig />
             <QsForventetFig />
@@ -871,6 +784,7 @@ export const LECTURE3 = {
                 { lab: "Utregning: $\\lg^{1} n = \\lg n$", m: "T(n) = \\Theta(n\\lg n)" }
               ], res: "$T(n) = \\Theta(n\\lg n)$." }
             ]} />
+            <div className="small">{rt("Hvorfor er vi ferdige: $T$ står ikke lenger på høyre side, og $d = c$ med $k = 0 \\ge 0$ gir tilfelle 2.")}</div>
             </Eks>
 
             <Eks tittel={"B. Eksamen 2026: $T(n) = 3\\,T(n/2) + n$"}>
@@ -897,6 +811,7 @@ export const LECTURE3 = {
                 { lab: "Innsatt", m: "T(n) = \\Theta\\!\\left(n^{" + Tc("\\lg 3") + "}\\right) \\approx \\Theta\\!\\left(n^{" + Tc("1{,}585") + "}\\right)" }
               ], res: "$T(n) = \\Theta(n^{\\lg 3})$." }
             ]} />
+            <div className="small">{rt("Hvorfor er vi ferdige: $d < c$ gir tilfelle 1, og $\\varepsilon = 0{,}5$ gir $f(n) = O(n^{1{,}085})$, som oppfyller kravet.")}</div>
             </Eks>
 
             <Eks tittel={"C. Øving 3, oppgave 12: $T(n) = 32\\,T(n/4) + 3n^3 + 7n$"}>
@@ -930,6 +845,7 @@ export const LECTURE3 = {
                 { lab: "Utregning: lavere ledd fjernes", m: "T(n) = \\Theta(n^3)" }
               ], res: "$T(n) = \\Theta(n^3)$." }
             ]} />
+            <div className="small">{rt("Hvorfor er vi ferdige: regulariteten er bekreftet med $\\gamma = 0{,}6$ for $n \\ge 14$, og da gjelder tilfelle 3.")}</div>
             </Eks>
 
                                     <Eks tittel={"D. Eksamen 2024 (desember), oppgave 11: $T(n) = 2\\,T(n/4) + \\sqrt{n\\lg n}$"}>
@@ -956,9 +872,11 @@ export const LECTURE3 = {
                 { lab: "Utregning: $\\frac{1}{2} + 1 = \\frac{3}{2}$, og $n^{1/2}\\lg^{3/2} n = \\sqrt{n\\lg^3 n}$", m: "T(n) = \\Theta\\!\\left(n^{1/2}\\lg^{3/2} n\\right) = \\Theta\\!\\left(\\sqrt{n\\lg^3 n}\\right)" }
               ], res: "$T(n) = \\Theta(\\sqrt{n\\lg^3 n})$." }
             ]} />
+            <div className="small">{rt("Hvorfor er vi ferdige: $d = c$ gir tilfelle 2 med $k = \\frac{1}{2} \\ge 0$, og det gir det endelige svaret.")}</div>
             </Eks>
 
-            <h3>7. Eksamensoppgaver</h3>
+            <T3MasterUtvidet />
+            <h3>8. Eksamensoppgaver</h3>
             <div className="small">{rt("Eksamen 2026 oppgir $\\log_2 3 \\approx 1{,}5496$ som hint. Riktig verdi er $\\log_2 3 \\approx 1{,}585$. Svaret $\\Theta(n^{\\log_2 3})$ gjelder.")}</div>
             <ExamSection ids={["e26a-13", "e25d-15", "e24d-11", "e23d-3b", "e22d-7", "e17d-c"]} />
           </div>
