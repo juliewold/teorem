@@ -7,7 +7,7 @@ import { VCODE, WIN5 } from "./lec5-farger";
 
 const dot = color => ({ width: 12, height: 12, borderRadius: "50%", background: color, display: "inline-block", flex: "0 0 auto" });
 
-export function Mac5({ lines, active: activeIn, next: nextIn, title = "Pseudokode", varColors = VCODE, winVars = WIN5, codeFont = 15 }) {
+export function Mac5({ lines, active: activeIn, next: nextIn, title = "Pseudokode", varColors = VCODE, winVars = WIN5, codeFont = 15, lineHeight = 1.6 }) {
   const active = (activeIn || []).map(String);
   const next = nextIn || [];
   return (
@@ -26,7 +26,7 @@ export function Mac5({ lines, active: activeIn, next: nextIn, title = "Pseudokod
           const bg = on ? "rgba(250, 204, 21, 0.22)" : nx ? (nx.c === "ja" ? "rgba(34, 197, 94, 0.18)" : "rgba(248, 113, 113, 0.18)") : "transparent";
           const edge = on ? "#facc15" : nx ? (nx.c === "ja" ? "#22c55e" : "#f87171") : "transparent";
           return (
-            <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 800 : 400, lineHeight: 1.6 }}>
+            <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 800 : 400, lineHeight }}>
               <div style={{ display: "flex", alignItems: "flex-start" }}>
                 <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: "var(--muted)", userSelect: "none" }}>{l.ln !== undefined ? l.ln : l.n}</span>
                 <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", paddingRight: 10 }}>{colorWin(l.t, varColors)}</span>

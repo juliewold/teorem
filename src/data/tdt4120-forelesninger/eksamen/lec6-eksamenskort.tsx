@@ -39,7 +39,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:Fordi man ikke har overlappende delinstanser.]] Hver delinstans løses høyst én gang, så det er ingenting å spare ved å lagre svarene."
   },
   {
-    id: "e23a-15", lecture: 6, theme: 2, year: 2023, term: "10. august 2023", oppg: 15,
+    id: "e23a-15", lecture: 6, theme: 3, year: 2023, term: "10. august 2023", oppg: 15,
     title: "Permutasjoner med memoisering", source: SRC_23A,
     text: [
       "Algoritme 2 finner antall mulige permutasjoner av elementene i mengden S, rekursivt. Hva taler for og imot bruk av memoisering for å optimere den? Du kan f.eks. bruke en hashtabell med mengder som nøkler.",
@@ -66,7 +66,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:For: delinstansene overlapper, og memoisering løser hver én gang.]] [[green:Mot: det finnes $2^n$ delmengder, så tabellen kan bli eksponentielt stor.]]"
   },
   {
-    id: "e23a-16", lecture: 6, theme: 2, year: 2023, term: "10. august 2023", oppg: 16,
+    id: "e23a-16", lecture: 6, theme: 3, year: 2023, term: "10. august 2023", oppg: 16,
     title: "Rekursiv avstand i en graf", source: SRC_23A,
     text: [
       "Beskriv hvordan du kan bruke rekursjon til å finne avstanden fra startnoden s til en gitt node v i en vektet, rettet graf.",
@@ -93,7 +93,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:For hver inn-nabo u: finn d(s, u) rekursivt, legg til w(u, v), og velg minimum.]] Grunntilfellet er d(s, s) = 0, og kjøretiden er eksponentiell."
   },
   {
-    id: "e26a-10", lecture: 6, theme: 3, year: 2026, term: "3. august 2026", oppg: 10,
+    id: "e26a-10", lecture: 6, theme: 2, year: 2026, term: "3. august 2026", oppg: 10,
     title: "Stavkapping: hente ut biter", source: SRC_26A,
     text: [
       "Du har løst stavkappingsproblemet (rod cutting), og ender med følgende:",
@@ -226,7 +226,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:0-1-ryggsekk med vekt = verdi = sangens lengde og kapasitet t.]] Verdien lik t betyr at spillelisten finnes."
   },
   {
-    id: "e23a-19", lecture: 6, theme: 6, year: 2023, term: "10. august 2023", oppg: 19,
+    id: "e23a-19", lecture: 6, theme: 3, year: 2023, term: "10. august 2023", oppg: 19,
     title: "Dele tekst i gyldige ord", source: SRC_23A,
     text: [
       "Din venn Gløgsund har klart å slette alle mellomrom og all tegnsetting i en avhandling. Hun vil splitte teksten opp i enkeltord. Det du har å hjelpe deg med er en liste med gyldige ord, og en oversikt over ord som aldri forekommer ved siden av hverandre. Beskriv en algoritme som løser problemet."
@@ -253,7 +253,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:Prøv hvert gyldige første ord, løs resten med memoisering, og hopp over ord som ikke kan stå ved siden av det forrige.]] Det ligner stavkapping, men naboregelen må med."
   },
   {
-    id: "e25d-19", lecture: 6, theme: 6, year: 2025, term: "15. desember 2025", oppg: 19,
+    id: "e25d-19", lecture: 6, theme: 3, year: 2025, term: "15. desember 2025", oppg: 19,
     title: "Splitt av streng med minst kopiering", source: SRC_25D,
     text: [
       "Du utvikler et kodebibliotek for tekstprosessering, og skal implementere funksjonen split(s, x), som deler strengen s ved alle forekomster av tegnet x. Du kan finne indeksene til x i s med en løkke. For en gitt indeks kan du dele strengen i to mindre strenger, som er kopier av hver sin halvdel. Om strengen du deler inneholder n tegn, må du kopiere n − 1 tegn.",
@@ -306,7 +306,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:Som stavkapping: for hver i, minimum av prefiksverdi og maksimin for resten, og velg i som gir størst verdi.]] Det er dynamisk programmering, med min i stedet for sum."
   },
   {
-    id: "e26a-18", lecture: 6, theme: 6, year: 2026, term: "3. august 2026", oppg: 18,
+    id: "e26a-18", lecture: 6, theme: 3, year: 2026, term: "3. august 2026", oppg: 18,
     title: "Boder på en ring", source: SRC_26A,
     text: [
       "Flinckenhagen vil leie et sett med utsalgsboder på Martnan (et årlig marked på torget i Trondheim). Bodene ligger i en ring rundt torget. Bod i gir en forventet profitt pᵢ ≥ 0, for i = 1…n. Reglene forbyr henne å leie to boder ved siden av hverandre. Bod 1 og bod n ligger også ved siden av hverandre.",
@@ -333,7 +333,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:Ta med bod 1 eller ikke, og velg maks av de to alternativene, som er kjeder.]] Kjøretiden er $\\Theta(n)$. Det er vår analyse, fasiten nevner ikke kjøretiden eksplisitt."
   },
   {
-    id: "e17a-4", lecture: 6, theme: 1, year: 2017, term: "august 2017", oppg: 4,
+    id: "e17a-4", lecture: 6, theme: 3, year: 2017, term: "august 2017", oppg: 4,
     title: "Når passer dynamisk programmering?", source: SRC_17A,
     text: ["Hvilke to egenskaper ved et problem ser vi etter for å avgjøre om vi vil bruke dynamisk programmering (DP)? Oppgi først egenskapen som er nødvendig for at DP skal være mer effektivt enn naturlige alternativer, og deretter egenskapen som er nødvendig for at DP skal gi korrekt svar."],
     ownOptions: true,
@@ -353,7 +353,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:Overlappende delproblemer (effektivitet), og optimal delstruktur (korrekthet).]]"
   },
   {
-    id: "e17d-1b", lecture: 6, theme: 1, year: 2017, term: "desember 2017", oppg: 1,
+    id: "e17d-1b", lecture: 6, theme: 3, year: 2017, term: "desember 2017", oppg: 1,
     title: "Den andre nøkkelingrediensen", source: SRC_17D,
     text: ["Oppgave 1b: Én nøkkelingrediens i dynamisk programmering er optimal substruktur. Hva er den andre?"],
     ownOptions: true,
@@ -391,7 +391,7 @@ export const EXAM_CARDS_PART_5 = [
     answer: "[[green:Θ(nm).]] Fasiten gir også full uttelling for O(nm) og Θ(nW)."
   },
   {
-    id: "e21a-4", lecture: 6, theme: 2, year: 2021, term: "august 2021", oppg: 4,
+    id: "e21a-4", lecture: 6, theme: 3, year: 2021, term: "august 2021", oppg: 4,
     title: "Hva er memoisering?", source: SRC_21A,
     text: ["Hva er memoisering, og hvorfor bruker vi det? Forklar med egne ord."],
     ownOptions: true,
@@ -417,7 +417,7 @@ export const SRC_O6 = { oppg: "Øving 6, INGInious (arkiv)", oppgUrl: "https://a
 
 export const OVING_KORT_FOR_F6 = [
   {
-    id: "o6-2", lecture: 6, theme: 7, practice: true, multi: true, ovNo: "6", oppg: 2, year: 2026, term: "øving 6", support: false,
+    id: "o6-2", lecture: 6, theme: 6, practice: true, multi: true, ovNo: "6", oppg: 2, year: 2026, term: "øving 6", support: false,
     title: "Egenskaper som gjør DP nyttig", source: SRC_O6,
     text: ["Hvilke egenskaper må et problem ha for at det skal gi mening å bruke dynamisk programmering til å løse problemet?"],
     note: "Flere svar kan være riktige.",
@@ -438,7 +438,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:Optimal delstruktur og overlappende delinstanser.]] Lf-06 sier det samme."
   },
   {
-    id: "o6-3", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 3, year: 2026, term: "øving 6", support: false,
+    id: "o6-3", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 3, year: 2026, term: "øving 6", support: false,
     title: "Hva er optimal delstruktur?", source: SRC_O6,
     text: ["Hva vil det si at et problem har optimal delstruktur?"],
     options: [
@@ -456,7 +456,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:En optimal løsning kan konstrueres fra optimale løsninger på delinstansene.]] CLRS s. 382."
   },
   {
-    id: "o6-4", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 4, year: 2026, term: "øving 6", support: false,
+    id: "o6-4", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 4, year: 2026, term: "øving 6", support: false,
     title: "Hva er overlappende delinstanser?", source: SRC_O6,
     text: ["Hva vil det si at et problem har overlappende delinstanser?"],
     options: [
@@ -473,7 +473,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:Flere oppdelinger av problemet inneholder noen av de samme delinstansene.]] CLRS s. 387."
   },
   {
-    id: "o6-5", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 5, year: 2026, term: "øving 6", support: false,
+    id: "o6-5", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 5, year: 2026, term: "øving 6", support: false,
     title: "Stavkapping: r7 for en gitt pris", source: SRC_O6,
     text: ["La n = 7 og p = ⟨1, 4, 3, 6, 8, 5, 9⟩ være en instans av stavkappingsproblemet. Hva blir den maksimale inntekten r7?"],
     options: [
@@ -489,7 +489,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:13]] (biter 2, 2, 2, 1). Lf-06 bruker samme rekurrens."
   },
   {
-    id: "o6-6", lecture: 6, theme: 7, practice: true, multi: true, ovNo: "6", oppg: 6, year: 2026, term: "øving 6", support: false,
+    id: "o6-6", lecture: 6, theme: 6, practice: true, multi: true, ovNo: "6", oppg: 6, year: 2026, term: "øving 6", support: false,
     title: "Stavkapping: hvilke oppdelinger kan ikke være optimale?", source: SRC_O6,
     text: ["For en gitt instans av stavkappingsproblemet finnes det kun én optimal løsning når n = 6. Denne løsningen deler staven i en del av lengde 2 og en av lengde 4. Uten å vite noe mer om prisene, hvilke oppdelinger kan garantert ikke være løsninger når n = 8?"],
     note: "Flere svar kan være riktige.",
@@ -511,7 +511,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:4 staver av lengde 2, 2 staver av lengde 2 og 1 stav av lengde 4, 2 staver av lengde 3 og 1 stav av lengde 2, og 8 staver av lengde 1.]] Lf-06."
   },
   {
-    id: "o6-8", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 8, year: 2026, term: "øving 6", support: false,
+    id: "o6-8", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 8, year: 2026, term: "øving 6", support: false,
     title: "Stavkapping med kostnad per deling", source: SRC_O6,
     text: ["I stavkappingsproblemet antas det at vi kan dele staven uten kostnad. Anta i stedet at hver deling koster k. La k = 2, n = 7 og p = ⟨1, 4, 3, 6, 8, 5, 9⟩. Hva blir r7?"],
     options: [
@@ -527,7 +527,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:10]]. Lf-06 gir samme svar."
   },
   {
-    id: "o6-10", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 10, year: 2026, term: "øving 6", support: false,
+    id: "o6-10", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 10, year: 2026, term: "øving 6", support: false,
     title: "Fordeler med memoisering", source: SRC_O6,
     text: ["Hvilke fordeler får man hvis man bruker memoisering over iterasjon i dynamisk programmering (top-down over bottom-up)?"],
     options: [
@@ -542,7 +542,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:Man kan potensielt ende opp med å løse færre delinstanser.]] CLRS s. 368."
   },
   {
-    id: "o6-11", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 11, year: 2026, term: "øving 6", support: false,
+    id: "o6-11", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 11, year: 2026, term: "øving 6", support: false,
     title: "Fordeler med iterasjon", source: SRC_O6,
     text: ["Hvilke fordeler får man hvis man bruker iterasjon over memoisering i dynamisk programmering (bottom-up over top-down)?"],
     options: [
@@ -557,7 +557,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:Man må generelt utføre mindre ekstra arbeid.]]"
   },
   {
-    id: "o6-12", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 12, year: 2026, term: "øving 6", support: false,
+    id: "o6-12", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 12, year: 2026, term: "øving 6", support: false,
     title: "Quicksort og memoisering", source: SRC_O6,
     text: ["Quicksort bygger på splitt-og-hersk, og deler derfor en instans opp i delinstanser som løses hver for seg. Kan vi bruke memoisering i quicksort for å oppnå en bedre tidskompleksitet?"],
     options: [
@@ -573,7 +573,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:Nei, fordi dekomponeringen ikke har overlappende delinstanser.]]"
   },
   {
-    id: "o6-13", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 13, year: 2026, term: "øving 6", support: false,
+    id: "o6-13", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 13, year: 2026, term: "øving 6", support: false,
     title: "Antall stier i et rutenett", source: SRC_O6,
     text: ["I et rutenett starter man i (1, 1) og skal til (i, j). Man kan bare gå ett steg ned eller ett steg mot høyre. La f(i, j) være antall unike stier fra (1, 1) til (i, j). Da er f(1, 2) = 1 og f(3, 3) = 6. Hva er f(2, 3)?"],
     options: [
@@ -589,7 +589,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:3]]. Formelen er f(i, j) = f(i − 1, j) + f(i, j − 1)."
   },
   {
-    id: "o6-14", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 14, year: 2026, term: "øving 6", support: false,
+    id: "o6-14", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 14, year: 2026, term: "øving 6", support: false,
     title: "Rutenett med blokkerte ruter", source: SRC_O6,
     text: ["Samme rutenett som i forrige oppgave, men nå med blokkerte ruter som ikke kan passeres. Ruter som er blokkert er (2, 3), (2, 5), (3, 6), (4, 2) og (5, 4), i et rutenett på 7 × 7. Hva blir f(5, 7)?"],
     note: "Blokkeringene er lest av figuren i øvingen.",
@@ -606,7 +606,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:35]]."
   },
   {
-    id: "o6-17", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 17, year: 2026, term: "øving 6", support: false,
+    id: "o6-17", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 17, year: 2026, term: "øving 6", support: false,
     title: "Segmentering av en sekvens", source: SRC_O6,
     text: ["Gir det mening å bruke dynamisk programmering på segmentering, der hver delinstans er et sammenhengende segment av A, og du vil dele A i segmenter som summerer til tallene i B?"],
     options: [
@@ -621,7 +621,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:Ja]]. Tabellen T[i] forteller om de første i tallene kan segmenteres."
   },
   {
-    id: "o6-18", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 18, year: 2026, term: "øving 6", support: false,
+    id: "o6-18", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 18, year: 2026, term: "øving 6", support: false,
     title: "Lengste vei uten gjentatte veistrekninger", source: SRC_O6,
     text: ["Navigasjonssystemet AlgNav finner den lengste veien mellom A og B uten å bruke samme veistrekning to ganger. Gir det mening å bruke dynamisk programmering når hver delinstans er den lengste veien mellom to steder X og Y?"],
     options: [
@@ -636,7 +636,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:Nei, denne oppdelingen i delinstanser har ikke optimal delstruktur.]] CLRS s. 385."
   },
   {
-    id: "o6-19", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 19, year: 2026, term: "øving 6", support: false,
+    id: "o6-19", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 19, year: 2026, term: "øving 6", support: false,
     title: "Lengste vei i et enveisnett", source: SRC_O6,
     text: ["AlgNav skal finne lengste vei fra A til B uten å bruke samme veistrekning to ganger, men nå bare i et veisystem der alle veistrekningene er enveiskjørte, og det ikke er mulig å komme tilbake til der man startet uten å kjøre feil vei. Gir det mening å bruke dynamisk programmering når hver delinstans er den lengste veien mellom to steder X og Y?"],
     options: [
@@ -651,7 +651,7 @@ export const OVING_KORT_FOR_F6 = [
     answer: "[[green:Ja]]. Lf-06: enveiskjørte veier gir optimal delstruktur."
   },
   {
-    id: "o6-9", lecture: 6, theme: 7, practice: true, ovNo: "6", oppg: 9, year: 2026, term: "øving 6", support: false,
+    id: "o6-9", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 9, year: 2026, term: "øving 6", support: false,
     title: "Hvilke varianter kan løses med DP?", source: SRC_O6,
     text: ["Vi har fire varianter av stavkappingsproblemet: (1) fast kostnad per deling, (2) høyere kostnad for første kapp, (3) begrenset etterspørsel for hver stavlengde, og (4) tap av materiale ved hver deling. Hvilken variant kan ikke løses med DP på samme måte som stavkapping?"],
     ownOptions: true,

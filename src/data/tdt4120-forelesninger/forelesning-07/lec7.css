@@ -2,43 +2,43 @@
    Variabelnavn som ikke har klasse i den globale paletten (s[m], f[k], Q, y, z, rest, verdi) får egen farge her.
    Samme farge brukes i pseudokode (pseudoPal), variabelpanel (klasse), figur (tallfarge) og gul boks ([[vX:…]]). */
 
-.fl-root .v-s, .fl-root .pseudo .v-s { color: #0369a1; font-weight: 800; }
-.fl-root .v-f, .fl-root .pseudo .v-f { color: #047857; font-weight: 800; }
-.fl-root .v-Q, .fl-root .pseudo .v-Q { color: #ea580c; font-weight: 800; }
+.fl-root .v-s, .fl-root .pseudo .v-s { color: #92400e; font-weight: 800; }
+.fl-root .v-f, .fl-root .pseudo .v-f { color: #7c3aed; font-weight: 800; }
+.fl-root .v-Q, .fl-root .pseudo .v-Q { color: #7c3aed; font-weight: 800; }
 .fl-root .v-y, .fl-root .pseudo .v-y { color: #65a30d; font-weight: 800; }
-.fl-root .v-z, .fl-root .pseudo .v-z { color: #475569; font-weight: 800; }
+.fl-root .v-z, .fl-root .pseudo .v-z { color: #ea580c; font-weight: 800; }
 
-.fl-root .var-name.v-s { color: #0369a1; }
-.fl-root .var-name.v-f { color: #047857; }
-.fl-root .var-name.v-Q { color: #ea580c; }
+.fl-root .var-name.v-s { color: #92400e; }
+.fl-root .var-name.v-f { color: #7c3aed; }
+.fl-root .var-name.v-Q { color: #7c3aed; }
 .fl-root .var-name.v-y { color: #65a30d; }
-.fl-root .var-name.v-z { color: #475569; }
+.fl-root .var-name.v-z { color: #ea580c; }
 
 /* Farger i den gule forklaringsboksen: [[vX:…]] i teksten. */
-.fl-root .c-vk { color: #b45309; font-weight: 800; }
+.fl-root .c-vk { color: #a21caf; font-weight: 800; }
 .fl-root .c-vm { color: #a16207; font-weight: 800; }
 .fl-root .c-vA { color: #0f9488; font-weight: 800; }
-.fl-root .c-vs { color: #0369a1; font-weight: 800; }
-.fl-root .c-vf { color: #047857; font-weight: 800; }
-.fl-root .c-vx { color: #7c3aed; font-weight: 800; }
+.fl-root .c-vs { color: #92400e; font-weight: 800; }
+.fl-root .c-vf { color: #7c3aed; font-weight: 800; }
+.fl-root .c-vx { color: #be123c; font-weight: 800; }
 .fl-root .c-vy { color: #65a30d; font-weight: 800; }
-.fl-root .c-vz { color: #475569; font-weight: 800; }
-.fl-root .c-vQ { color: #ea580c; font-weight: 800; }
+.fl-root .c-vz { color: #ea580c; font-weight: 800; }
+.fl-root .c-vQ { color: #7c3aed; font-weight: 800; }
 .fl-root .c-vn { color: #db2777; font-weight: 800; }
 .fl-root .c-vi { color: #2563eb; font-weight: 800; }
 .fl-root .c-vp { color: #92400e; font-weight: 800; }
-.fl-root .c-vB { color: #4f46e5; font-weight: 800; }
+.fl-root .c-vB { color: #7c3aed; font-weight: 800; }
 
-.fl-root .v-rest, .fl-root .pseudo .v-rest { color: #92400e; font-weight: 800; }
-.fl-root .v-verdi, .fl-root .pseudo .v-verdi { color: #4f46e5; font-weight: 800; }
-.fl-root .var-name.v-rest { color: #92400e; }
-.fl-root .var-name.v-verdi { color: #4f46e5; }
-.fl-root .c-vrest { color: #92400e; font-weight: 800; }
-.fl-root .c-vverdi { color: #4f46e5; font-weight: 800; }
+.fl-root .v-rest, .fl-root .pseudo .v-rest { color: #0e7490; font-weight: 800; }
+.fl-root .v-verdi, .fl-root .pseudo .v-verdi { color: #16a34a; font-weight: 800; }
+.fl-root .var-name.v-rest { color: #0e7490; }
+.fl-root .var-name.v-verdi { color: #16a34a; }
+.fl-root .c-vrest { color: #0e7490; font-weight: 800; }
+.fl-root .c-vverdi { color: #16a34a; font-weight: 800; }
 
 /* C[i] (bit i i den kodede teksten) i Decode-PFC: samme farge i pseudokode, panel og utskrift. */
-.fl-root .v-C, .fl-root .pseudo .v-C { color: #4d7c0f; font-weight: 800; }
-.fl-root .var-name.v-C { color: #4d7c0f; }
+.fl-root .v-C, .fl-root .pseudo .v-C { color: #0e7490; font-weight: 800; }
+.fl-root .var-name.v-C { color: #0e7490; }
 
 /* Sammenleggbare fordypninger: bevis, kjøretid og mellomsteg. Lukket som standard, så temasiden er kort. */
 .fl-root .fl-fold { margin: 10px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
@@ -47,3 +47,10 @@
 .fl-root .fl-fold > summary::after { content: "Åpne ▸"; margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 600; }
 .fl-root .fl-fold[open] > summary::after { content: "Lukk ▾"; }
 .fl-root .fl-fold > .fl-fold-body { padding: 2px 12px 12px; }
+
+/* Den gule forklaringsboksen har lys bakgrunn i begge moduser. Variabelfargene er derfor de mørke variantene. */
+.y7-box {
+  --v-A: #0f766e; --v-B: #4338ca; --v-i: #1d4ed8; --v-key: #6d28d9; --v-R: #be123c; --v-y: #4d7c0f;
+  --v-z: #334155; --v-p: #92400e; --v-q: #0e7490; --v-L: #0e7490; --v-r: #15803d; --v-k: #a21caf;
+  --v-m: #a16207; --v-ptr: #0369a1; --v-C: #4d7c0f; --v-d: #b45309; --v-n: #be185d; --v-j: #c2410c;
+}

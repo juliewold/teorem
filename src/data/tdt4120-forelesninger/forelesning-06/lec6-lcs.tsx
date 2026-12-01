@@ -6,8 +6,9 @@ import * as React from "react";
 import { Sim6 } from "./lec6-felles";
 import { VCOL6 } from "./lec6-farger";
 
-export const X = "ABCB".split("");
-export const Y = "BDCB".split("");
+// Lite eksempel: X = abc og Y = acb. LCS er «ac» eller «ab», med lengde 2. Tabellen er 4 × 4.
+export const X = "abc".split("");
+export const Y = "acb".split("");
 const M = X.length, NN = Y.length;
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
@@ -120,7 +121,7 @@ const PRINT = utskriftSteg();
 
 // Rutenettet. Pilene går fra cellen som hentes til cellen som beregnes.
 function Rutenett({ known, cur, src, arrow, path, printed }) {
-  const s = 54, pitch = 76, left = 150, top = 92;
+  const s = 50, pitch = 64, left = 110, top = 100;
   const xOf = (c) => left + c * pitch;
   const yOf = (r) => top + r * pitch;
   const col = (r, c) => {
@@ -143,7 +144,7 @@ function Rutenett({ known, cur, src, arrow, path, printed }) {
   }
   const gx = (r, c) => [xOf(c) + s / 2, yOf(r) + s / 2];
   return (
-    <svg viewBox="0 0 560 480" width="560" height="480" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="LCS-tabell">
+    <svg viewBox={`0 0 ${left + NN * pitch + s + 40} ${top + M * pitch + s + 56}`} width={left + NN * pitch + s + 40} height={top + M * pitch + s + 56} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="LCS-tabell">
       <defs>
         {["c", "i", "j"].map(k => (
           <marker key={k} id={"lcs-" + k} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -156,7 +157,7 @@ function Rutenett({ known, cur, src, arrow, path, printed }) {
       {Y.map((t, c) => (
         <text key={"yc" + c} x={xOf(c + 1) + s / 2} y={top - 14} textAnchor="middle" style={{ fontSize: 18, fontWeight: 900, fill: VCOL6.Y }}>{t}</text>
       ))}
-      {[0, 1, 2, 3, 4].map(c => (
+      {Array.from({ length: NN + 1 }, (_, c) => c).map(c => (
         <text key={"jc" + c} x={xOf(c) + s / 2} y={top - 44} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.j }}>{c}</text>
       ))}
       {X.map((t, r) => (
@@ -164,7 +165,7 @@ function Rutenett({ known, cur, src, arrow, path, printed }) {
           <text x={left - 62} y={yOf(r + 1) + s / 2 + 6} textAnchor="middle" style={{ fontSize: 18, fontWeight: 900, fill: VCOL6.X }}>{t}</text>
         </g>
       ))}
-      {[0, 1, 2, 3, 4].map(r => (
+      {Array.from({ length: M + 1 }, (_, r) => r).map(r => (
         <text key={"ir" + r} x={left - 30} y={yOf(r) + s / 2 + 6} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.i }}>{r}</text>
       ))}
       {arrows.map((a, k) => {
@@ -174,7 +175,7 @@ function Rutenett({ known, cur, src, arrow, path, printed }) {
         const ex = x2 - (dx / L) * (s / 2 + 6), ey = y2 - (dy / L) * (s / 2 + 6);
         return <line key={"a" + k} x1={sx} y1={sy} x2={ex} y2={ey} style={{ stroke: a.c, strokeWidth: 3 }} markerEnd={`url(#lcs-${a.c === VCOL6.c ? "c" : a.c === VCOL6.i ? "i" : "j"})`} />;
       })}
-      {[0, 1, 2, 3, 4].map(r => [0, 1, 2, 3, 4].map(c => {
+      {Array.from({ length: M + 1 }, (_, r) => r).map(r => Array.from({ length: NN + 1 }, (_, c) => c).map(c => {
         const st = col(r, c);
         const v = C[r][c];
         const show = st.isKnown || st.isCur;
@@ -188,24 +189,23 @@ function Rutenett({ known, cur, src, arrow, path, printed }) {
         );
       }))}
       {printed && (
-        <text x={40} y={468} style={{ fontSize: 20, fontWeight: 900, fill: VCOL6.x }}>Skrevet ut: {printed.length ? printed.join("") : "–"}</text>
+        <text x={40} y={top + M * pitch + s + 40} style={{ fontSize: 20, fontWeight: 900, fill: VCOL6.x }}>Skrevet ut: {printed.length ? printed.join("") : "–"}</text>
       )}
     </svg>
   );
 }
 
 export function SimLCSLength() {
-  const steps = FILL.concat(PRINT);
   return (
-    <Sim6 steps={steps} code={LCS_COMBINED_CODE} title="LCS-LENGTH og PRINT-LCS" renderFigure={(st) => <Rutenett known={st.known || null} cur={st.cur} src={st.src || []} arrow={st.arrow} path={st.path || []} printed={st.printed} />}
-      figW={560} figH={480} maxScale={1.15} minYellow={96} desc={LCS_DESC} />
+    <Sim6 steps={FILL} code={LCS_CODE} title="LCS-LENGTH(X, Y, m, n)" renderFigure={(st) => <Rutenett known={st.known || null} cur={st.cur} src={st.src || []} arrow={st.arrow} path={st.path || []} printed={st.printed} />}
+      figW={390} figH={420} maxScale={1.15} minYellow={96} desc={LCS_DESC} />
   );
 }
 
 export function SimPrintLCS() {
   return (
     <Sim6 steps={PRINT} code={LCS_PRINT_CODE} title="PRINT-LCS(b, X, i, j)" renderFigure={(st) => <Rutenett known={null} cur={st.cur} src={[]} arrow={st.arrow} path={st.path || []} printed={st.printed} />}
-      figW={560} figH={480} maxScale={1.15} minYellow={96} desc={LCS_DESC} />
+      figW={390} figH={420} maxScale={1.15} minYellow={96} desc={LCS_DESC} />
   );
 }
 

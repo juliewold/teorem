@@ -20,8 +20,8 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 3 Splitt og hersk | Revidert 2026-11-29: simuleringene er godkjent, rekursjonstrær og masterteorem er omarbeidet, pensumkontrollen er fullført (se `docs/tdt4120-pensumkontroll-forelesning-3.md`). Klar for Julies godkjenning. |
 | 4 Rangering i lineær tid | Ferdig for Julies gjennomgang 2026-11-29. Lokalt committet, ikke pushet. Kilder, øving 4 og eksamenskort er kontrollert (se `docs/tdt4120-pensumkontroll-forelesning-4.md`). |
 | 5 Rotfestede trestrukturer | Godkjent av Julie 2026-11-29. Pensumkontroll, gjenstående avvik og kontroller: `docs/tdt4120-pensumkontroll-forelesning-5.md`. |
-| 6 Dynamisk programmering | Godkjent av Julie 2026-11-29. Lokalt committet, ikke pushet. Gjenstående mindre avvik: `docs/tdt4120-pensumkontroll-forelesning-6.md`. |
-| 7 Grådige algoritmer | Godkjent av Julie 2026-11-29. Lokalt committet i små commits, ikke pushet. Gjenstående avvik og eksamenskort som flyttes: `docs/tdt4120-pensumkontroll-forelesning-7.md`. |
+| 6 Dynamisk programmering | Godkjent av Julie 2026-12-02 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-6.md`. |
+| 7 Grådige algoritmer | Godkjent av Julie 2026-12-02 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-7.md`. |
 | 8 Traversering av grafer | Godkjent av Julie 2026-11-29 med dokumenterte gjenstående avvik: `docs/tdt4120-pensumkontroll-forelesning-8.md`. Lokalt committet i små commits, ikke pushet. |
 | 9 Minimale spenntrær | Godkjent av Julie 2026-11-29 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-9.md`. Lokalt committet i små commits, ikke pushet. |
 | 10 Korteste vei fra én til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-10.md`. Lokalt committet i små commits, ikke pushet. |
@@ -97,6 +97,16 @@ Disse kravene gjelder alle forelesningene, også de som ikke er startet. Ved kon
    følger foreleserens egen inndeling, og det er ikke en egen oppsummering per tema.
 
 Dette er standarden for de øvrige forelesningene når de kontrolleres senere. Forelesning 13 er bygd etter den.
+
+## Små eksempler og kompakte simuleringer (2026-12-02)
+
+Gjelder alle forelesninger, også de som ikke er startet. Forståelse er viktigere enn å bruke foreleserens eksempler.
+
+1. **Lite eksempel først.** Velg det minste eksemplet som viser algoritmen, for eksempel ABC og ACB i LCS (tabell 4 × 4) i stedet for fotfeste og tresteg (tabell 9 × 8, 123 steg). Foreleserens lengre eksempel kan vises som en egen statisk illustrasjon, eller som en kort animasjon, når det hjelper forståelsen.
+2. **Færre steg.** En simulering skal ikke ha flere steg enn det som trengs for å forstå algoritmen. Tabeller med mange like celler gjøres mindre, og det er et sjekkpunkt om en simulering kan gjøres mindre uten å miste pedagogisk verdi.
+3. **Én algoritme per simulering.** Vis bare pseudokoden for algoritmen som faktisk kjøres. LCS-LENGTH og PRINT-LCS vises i hver sin simulering, og ikke samtidig.
+4. **Alt synlig samtidig.** Figur, pseudokode, variabler, forklaring og navigasjonsknapper skal kunne ses samtidig på Mac (1440 × 900) og liggende iPad (1180 × 820), uten å scrolle opp og ned mellom dem (visuell standard, avsnitt 29).
+5. **Tekst skal være lesbar.** Kompakt betyr ikke liten tekst. Kodeteksten er minst 13 px.
 
 ## Undervisningsdybde
 

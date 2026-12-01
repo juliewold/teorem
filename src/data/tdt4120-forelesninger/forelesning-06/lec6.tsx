@@ -1,15 +1,16 @@
 // @ts-nocheck
-// Forelesning 6: Dynamisk programmering (ordinært eksamenspensum). Omarbeidet etter standarden i
-// docs/tdt4120-pedagogisk-standard.md. Pensumkontroll: docs/tdt4120-pensumkontroll-forelesning-6.md.
-// Pensum: innledningen til del IV, kap. 14.1 og 14.3–14.4, appendiks E (0-1 ryggsekk).
-// Læringsmål F1–F9 og Z1–Z10 (pensumheftet s. 8). Algoritmeintroduksjonen står på temasiden, før simuleringen.
+// Forelesning 6: Dynamisk programmering (ordinært eksamenspensum). Temainndelingen følger lysarkene
+// (forelesn06_kort.pdf, side 4): 1 Mer om dekomponering, 2 Stavkapping, 3 Dyn. prog.: hva er det?, 4 LCS, 5 Ryggsekk.
+// Temaene 6 og 7 er øving 6 og eksamensrepetisjon. Standarden: docs/tdt4120-pedagogisk-standard.md.
+// Pensumkontroll: docs/tdt4120-pensumkontroll-forelesning-6.md. Læringsmål F1–F9 og Z1–Z10 (pensumheftet s. 8).
 import { ExamSection, rt } from "../shared/felles-komponenter";
 import { lt6 } from "./lec6-farger";
-import { BitsFig } from "./lec6-figurer";
+import { BitsFig, DelinstansFig } from "./lec6-figurer";
 import { TrappFire, DelGraf, RekursjonOgLager, BottomUpRegning, KortesteVei } from "./lec6-intro";
-import { SimRodRecursion, SimRodBottomUp } from "./lec6-rod";
-import { SimLCSLength } from "./lec6-lcs";
-import { SimKnapsackFill } from "./lec6-ryggsekk";
+import { StavValgFig, AvhengighetFig, RyggsekkProblemFig, SimOptDel, SimLCSProblem, SimLCSValg } from "./lec6-problem";
+import { SimRodRecursion, SimRodBottomUp, SimRodPrint } from "./lec6-rod";
+import { SimLCSLength, SimPrintLCS } from "./lec6-lcs";
+import { SimKnapsackFill, SimKnapsackTrace, SimKnapsackValg } from "./lec6-ryggsekk";
 
 // Algoritmeintroduksjonen: vanlig tekst før simuleringen, med konkrete verdier og samme fargekoding som i simuleringen.
 function AlgIntro({ hva, hvorfor, input, parametre, returnerer, endrer }) {
@@ -28,10 +29,72 @@ function AlgIntro({ hva, hvorfor, input, parametre, returnerer, endrer }) {
 export const LECTURE6 = {
   no: "6", title: "Dynamisk programmering (ordinært eksamenspensum)", themes: [
     {
-      id: 1, title: "Hva er dynamisk programmering?", C: function T6t1() {
+      id: 1, title: "Mer om dekomponering", C: function T6t1() {
         return (
           <div>
-            <p><b>Dynamisk programmering</b> er å løse de mindre delproblemene først, lagre svarene, og bruke dem igjen. Vi forklarer det med en trapp: hvor mange måter kan vi gå opp n trinn på, med steg på 1 eller 2 trinn?</p>
+            <p>Dynamisk programmering bygger på dekomponering: et problem deles i mindre delproblemer av samme type. Delproblemene kan bruke hverandre, og det er poenget med metoden.</p>
+            <h3>Avhengighetene må ha en start</h3>
+            <p>Pilene viser hvilke delproblemer et svar bruker. Kjeden til venstre ender i et grunntilfelle, så vi kan regne nedenfra. Sykelen til høyre har ingen start. Der vil en rekursiv løsning aldri stoppe, og en iterativ løsning har ikke noe sted å begynne.</p>
+            <AvhengighetFig />
+            <h3>Optimal delstruktur (F6)</h3>
+            <p>Den korteste veien fra 1 til 4 går innom 2. Da består den av den korteste veien fra 1 til 2 og den korteste veien fra 2 til 4. Det er <b>optimal delstruktur</b>: den beste løsningen består av de beste delløsningene. Vi finner de optimale delløsningene først, og setter dem sammen til slutt.</p>
+            <KortesteVei />
+            <h3>Når gjelder det ikke?</h3>
+            <p>Lengste enkle vei har ikke optimal delstruktur. Den lengste veien fra 1 til 2 kan gå innom både 3 og 4, og da kan den ikke settes sammen med den lengste veien fra 2 til 4. Derfor finnes det ingen kjent effektiv algoritme for lengste enkle vei. Mer om dette i forelesning 13.</p>
+            <SimOptDel />
+            <ExamSection ids={["e22d-3"]} />
+          </div>
+        );
+      }
+    },
+    {
+      id: 2, title: "Stavkapping", C: function T6t2() {
+        return (
+          <div>
+            <h3>Problemet</h3>
+            <p>En stav på 4 cm kan kuttes i biter. Hver lengde har en pris, som vist i figuren. Vi vil ha størst mulig totalpris. Første bit kan være 1, 2, 3 eller 4 cm, og resten er en kortere stav: samme problem, bare mindre.</p>
+            <StavValgFig />
+            <h3>Delinstansene</h3>
+            <p>Hver lengde gir en delinstans. Pilene går fra en delinstans til de den bruker. Delinstansen for 4 cm bruker delinstansene for 3, 2, 1 og 0 cm.</p>
+            <DelinstansFig />
+            <h3>Rekursjon og memoisering (F3)</h3>
+            <AlgIntro
+              hva="CUT-ROD finner den største prisen for en stav av lengde n ved å prøve alle første kutt, og løse resten rekursivt."
+              hvorfor="Det er den direkte formuleringen av problemet. Den viser også hvorfor vi trenger lagring."
+              input="Prisene p[1..n] og lengden n."
+              parametre="p: prisene. n: lengden vi har igjen, 4 cm til å begynne med."
+              returnerer="Den største totalprisen q for staven."
+              endrer="Ingenting uten lagring. Med lagring legges hvert svar i cachen."
+            />
+            <p>Simuleringen viser begge varianter. Bytt mellom «uten lagring» og «med lagring». Samme tall og samme kode.</p>
+            <SimRodRecursion />
+            <p>Uten lagring kalles samme lengde flere ganger. Med lagring regnes hvert svar ut én gang, og resten slås opp i cachen. Fire utregninger og tre oppslag gir samme pris, 10.</p>
+            <h3>Bottom-up: verdien (F4)</h3>
+            <AlgIntro
+              hva="BOTTOM-UP-CUT-ROD fyller tabellen r fra lengde 0 til n, og bruker bare svar som allerede er regnet ut."
+              hvorfor="Ingen rekursjon, og hvert svar regnes ut bare én gang."
+              input="Prisene p[1..n] og den totale lengden n."
+              parametre="p: prisene. n: den totale lengden, 4 cm."
+              returnerer="Verdien r[n], og tabellen s som brukes i rekonstruksjonen."
+              endrer="Tabellene r og s."
+            />
+            <p>Bottom-up fyller tabellen r fra venstre. <b>r[j]</b> er beste pris for j cm. Hver celle bruker bare celler til venstre, og de er ferdige.</p>
+            <SimRodBottomUp />
+            <p>r[4] = 10 kommer fra kandidaten i = 2: p[2] + r[2] = 5 + 5. Tabellen gir verdien, men ikke bitene. Det hentes ut i neste avsnitt.</p>
+            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(n^2)$. Den indre løkken går $j$ ganger for hver $j$.")}</div>
+            <h3>Hent ut bitene (F5)</h3>
+            <p>Tabellen r gir prisen, men ikke bitene. Derfor lagrer vi også <b>s[j]</b>: første bit i beste kutt av j cm. Vi starter med 4 cm, og følger s: s[4] = 2, så tar vi av 2 cm og er igjen med 2 cm. Så er s[2] = 2, og da er vi ferdige. Bitene er 2 cm og 2 cm, til sammen 10 kr.</p>
+            <SimRodPrint />
+            <ExamSection ids={["e26a-10"]} />
+          </div>
+        );
+      }
+    },
+    {
+      id: 3, title: "Dyn. prog.: hva er det?", C: function T6t3() {
+        return (
+          <div>
+            <p>Stavkapping er ett eksempel. Trappen viser ideen på en enklere måte: hvor mange måter kan vi gå opp n trinn på, med steg på 1 eller 2 trinn?</p>
             <h3>Veiene opp trappen</h3>
             <p>Grunntilfellene er f(0) = 1 (stå på bakken) og f(1) = 1. Trinn 2 har to veier: 1 + 1 og 2. Trinn 4 har fem veier. Hver vei ender med ett steg fra trinn 3 (blå) eller et hopp fra trinn 2 (oransje).</p>
             <TrappFire />
@@ -47,78 +110,77 @@ export const LECTURE6 = {
             <h3>Bottom-up: fyll tabellen fra venstre (F4)</h3>
             <p>Bottom-up starter med grunntilfellene og regner ut hver verdi fra de to foregående. Ingen rekursjon.</p>
             <BottomUpRegning />
-            <h3>Optimal delstruktur (F6)</h3>
-            <p>Den korteste veien fra 1 til 4 bruker den korteste veien fra 1 til 2, og den korteste veien fra 2 til 4. Det er <b>optimal delstruktur</b>. Eksemplet er fra pensum (lysark 25–29).</p>
-            <KortesteVei />
+            <h3>Designmetoden (F2)</h3>
+            <ol className="plain">
+              <li>{rt("Karakteriser strukturen i en optimal løsning, og vis at den har optimal delstruktur.")}</li>
+              <li>{rt("Definer rekurrensen med delinstansene.")}</li>
+              <li>{rt("Beregn verdien, bottom-up eller memoisert.")}</li>
+              <li>{rt("Konstruer en optimal løsning fra det du har lagret.")}</li>
+              <li>{rt("Regn ut kjøretiden: antall celler ganger arbeid per celle.")}</li>
+            </ol>
             <h3>Kjenne igjen DP på eksamen</h3>
             <p>Ja på tre spørsmål: kan problemet deles i mindre av samme type? Kan svaret skrives med svarene for de mindre? Dukker de samme mindre problemene opp flere ganger? Ord som «antall måter», «størst» eller «minst» er vanlige tegn.</p>
-            <ExamSection ids={["e17a-4", "e17d-1b", "e21a-4"]} />
+            <p><b>Tre mønstre:</b> Ved segmentering (ord i en tekst) er delproblemet et suffiks, og vi prøver alle ord som kan stå først. Ved ring (boder) tar vi med første bod eller ikke, og løser resten som en kjede. Ved splitting har delproblemet to indekser, et intervall [i, j], og vi prøver alle splittpunkter k og tar det beste.</p>
+            <ExamSection ids={["e17a-4", "e17d-1b", "e21a-4", "e23a-15", "e23a-16", "e25a-12", "e23a-19", "e25d-19", "e26a-18"]} />
           </div>
         );
       }
     },
     {
-      id: 2, title: "Rekursjon og memoisering (stavkapping)", C: function T6t2() {
+      id: 4, title: "LCS: lengste felles delsekvens", C: function T6t4() {
         return (
           <div>
-            <h3>Stavkapping</h3>
-            <p>En stav på 4 cm kan kuttes i biter. Hver lengde har en pris, som vist øverst. Vi vil ha størst mulig totalpris. Første bit kan være 1, 2, 3 eller 4 cm, og resten er en kortere stav: samme problem, mindre.</p>
-            <p>Simuleringen viser begge varianter. Bytt mellom «uten lagring» og «med lagring». Samme tall og samme kode.</p>
-            <SimRodRecursion />
-            <p>Uten lagring kalles samme lengde flere ganger. Med lagring regnes hvert svar ut én gang, og resten slås opp i cachen. Fire utregninger og tre oppslag gir samme pris, 10.</p>
-            <ExamSection ids={["e23a-15", "e23a-16"]} />
-          </div>
-        );
-      }
-    },
-    {
-      id: 3, title: "Bottom-up: verdien", C: function T6t3() {
-        return (
-          <div>
-            <p>Bottom-up fyller tabellen r fra venstre. <b>r[j]</b> er beste pris for j cm. Hver celle bruker bare celler til venstre, og de er ferdige.</p>
-            <SimRodBottomUp />
-            <p>r[4] = 10 kommer fra kandidaten i = 2: p[2] + r[2] = 5 + 5. Tabellen gir verdien, men ikke bitene. Det er tema 4.</p>
-            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(n^2)$. Den indre løkken går $j$ ganger for hver $j$.")}</div>
-          </div>
-        );
-      }
-    },
-    {
-      id: 4, title: "Løsningen: hent ut bitene", C: function T6t4() {
-        return (
-          <div>
-            <p>Tabellen r gir prisen, men ikke bitene. Derfor lagrer vi også <b>s[j]</b>: første bit i beste kutt av j cm.</p>
-            <p>Utskriften er de siste stegene i simuleringen i tema 3. Vi starter med 4 cm, og følger s: s[4] = 2, så tar vi av 2 cm og er igjen med 2 cm. Så er s[2] = 2, og da er vi ferdige. Bitene er 2 cm og 2 cm, til sammen 10 kr.</p>
-            <ExamSection ids={["e26a-10", "e25a-12"]} />
-          </div>
-        );
-      }
-    },
-    {
-      id: 5, title: "LCS: lengste felles delsekvens", C: function T6t5() {
-        return (
-          <div>
-            <p>En <b>delsekvens</b> er tegn fra en tekst i samme rekkefølge, men ikke nødvendigvis etter hverandre. Vi vil finne den lengste som finnes i begge tekstene. Eksemplet: X = ABCB og Y = BDCB.</p>
+            <h3>Problemet</h3>
+            <p>En <b>delsekvens</b> er tegn fra en tekst i samme rekkefølge, men ikke nødvendigvis etter hverandre. Vi vil finne den lengste som finnes i begge tekstene.</p>
+            <p>Lysarkene viser et lengre eksempel: fotfeste og tresteg. LCS er «teste», og alignmentet viser hvilke tegn som står på samme plass.</p>
+            <SimLCSProblem />
+            <p>Vi bruker et mindre eksempel videre: X = abc og Y = acb.</p>
+            <h3>Rekurrensen</h3>
             <p>c(i, j) er lengden på LCS av de første i tegnene i X og de første j tegnene i Y. Er de siste tegnene like, legger vi til ett. Ellers tar vi det beste av å droppe ett av dem.</p>
+            <SimLCSValg />
+            <h3>Tabellen (F8)</h3>
+            <AlgIntro
+              hva="LCS-LENGTH fyller tabellen c, og b viser hvilken vei vi kom fra."
+              hvorfor="Den finner den lengste felles delsekvensen, og den tar bare tid proporsjonal med m · n."
+              input="To tekster X og Y, med lengdene m og n."
+              parametre="X = abc (m = 3) og Y = acb (n = 3). i og j er rad og kolonne i tabellen."
+              returnerer="Lengden av LCS, som står i c[m, n] = 2."
+              endrer="Tabellene c og b. PRINT-LCS endrer ikke tabellene, den skriver ut tegnene."
+            />
             <SimLCSLength />
             <h3>Hent ut løsningen (F5)</h3>
-            <p>Vi starter nederst til høyre og følger pilene. ↖ betyr at tegnet er med. ↑ og ← betyr at vi dropper et tegn.</p>
+            <p>Vi starter nederst til høyre og følger pilene. ↖ betyr at tegnet er med. ↑ og ← betyr at vi dropper et tegn. Utskriften til slutt er «ac».</p>
+            <SimPrintLCS />
             <ExamSection ids={["e25d-5", "e24d-20"]} />
           </div>
         );
       }
     },
     {
-      id: 6, title: "0-1 ryggsekk", C: function T6t6() {
+      id: 5, title: "0-1 ryggsekk", C: function T6t5() {
         return (
           <div>
-            <p>Tre gjenstander har vekt og verdi. Ryggsekken tåler 5. Hver gjenstand tas én gang, eller ikke. Hva er størst verdi?</p>
-            <p>K(i, j) er beste verdi med de i første gjenstandene og kapasitet j. Hvis gjenstand i er for tung, er K(i, j) = K(i−1, j). Ellers velger vi det beste av å la den ligge og å ta den.</p>
+            <h3>Problemet</h3>
+            <p>Tre gjenstander har vekt og verdi. Ryggsekken tåler 5. Hver gjenstand tas én gang, eller ikke. Hva er største verdi? Den største verdien er ikke alltid gyldig: vekten må holde seg innenfor 5.</p>
+            <RyggsekkProblemFig />
+            <h3>Å ta med eller ikke</h3>
+            <p>Vi ser på én gjenstand om gangen. Om vi tar den med, øker verdien, men kapasiteten synker. Vi sitter igjen med to delproblemer: med gjenstanden, og uten den.</p>
+            <AlgIntro
+              hva="KNAPSACK′ fyller tabellen K for de i første gjenstandene og kapasitet j."
+              hvorfor="Hver celle bruker bare celler over seg, og hver delinstans regnes ut én gang."
+              input="Gjenstandene med vekter w og verdier v, og kapasiteten W = 5."
+              parametre="n: antall gjenstander (3). W: kapasiteten (5)."
+              returnerer="K[n, W], største verdi: 7."
+              endrer="Tabellen K. FIND-ITEMS endrer ingenting, den leser K og velger gjenstander."
+            />
+            <SimKnapsackValg />
+            <h3>Tabellen (F9)</h3>
+            <p>Gjenstand 3 blir liggende, fordi 7 er bedre enn 5. Slik fylles hele tabellen K, rad for rad, og til slutt henter vi ut gjenstandene: gjenstand i er med hvis K[i, j] ≠ K[i − 1, j].</p>
             <SimKnapsackFill />
             <h3>Hent ut gjenstandene (F5)</h3>
-            <p>Gjenstand i er med hvis K(i, j) ≠ K(i−1, j). Da går vi videre med kapasiteten j − wᵢ.</p>
+            <p>Vi starter nederst til høyre og følger K. Hvis K[i, j] ≠ K[i − 1, j], er gjenstand i med, og vi går videre til kapasitet j − wᵢ.</p>
+            <SimKnapsackTrace />
             <h3>Kjøretid (F9)</h3>
-            <p>Hvis W er skrevet i entallssystem, er input-størrelsen Ω(W), og da er Θ(nW) polynomisk. Med binære tall er det ikke polynomisk. Det er poenget.</p>
             <p>Tabellen har n · (W + 1) celler, så kjøretiden er Θ(nW). Det er polynomisk i W, men W er ett tall som bare trenger lg W bit. Derfor er det ikke polynomisk i størrelsen på inputen.</p>
             <BitsFig />
             <ExamSection ids={["e22d-19", "e23d-9", "e18d-8"]} />
@@ -127,18 +189,7 @@ export const LECTURE6 = {
       }
     },
     {
-      id: 7, title: "Andre DP-problemer", C: function T6t7() {
-        return (
-          <div>
-            <p>De samme trinnene brukes på nye problemer. Prøv først selv, og les svaret etterpå.</p>
-            <p><b>Tre mønstre:</b> Ved segmentering (ord i en tekst) er delproblemet et suffiks, og vi prøver alle ord som kan stå først. Ved ring (boder) tar vi med første bod eller ikke, og løser resten som en kjede. Ved splitting har delproblemet to indekser, et intervall [i, j], og vi prøver alle splittpunkter k og tar det beste.</p>
-            <ExamSection ids={["e23a-19", "e25d-19", "e26a-18", "e25a-12"]} />
-          </div>
-        );
-      }
-    },
-    {
-      id: 8, title: "Øving 6", C: function T6t8() {
+      id: 6, title: "Øving 6", C: function T6t6() {
         return (
           <div>
             <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene er fra øving 6, og hører til forelesning 6. Løsningene følger lf-06.")}</div>
@@ -149,7 +200,7 @@ export const LECTURE6 = {
       }
     },
     {
-      id: 9, title: "Eksamensrepetisjon", C: function T6t9() {
+      id: 7, title: "Eksamensrepetisjon", C: function T6t7() {
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <h3>Begrepene</h3>

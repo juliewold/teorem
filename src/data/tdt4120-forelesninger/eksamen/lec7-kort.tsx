@@ -40,7 +40,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:Det kontinuerlige ryggsekkproblemet og aktivitetsutvelgelse.]] Stavkutting, 0-1-ryggsekk og LCS krever dynamisk programmering."
   },
   {
-    id: "o7-2", lecture: 7, theme: 1, practice: true, multi: true, ovNo: "7", oppg: 2, year: 2026, term: "øving 7", support: false,
+    id: "o7-2", lecture: 7, theme: 5, practice: true, multi: true, ovNo: "7", oppg: 2, year: 2026, term: "øving 7", support: false,
     title: "Egenskaper for grådige algoritmer", source: SRC_O7,
     text: ["Hvilke egenskaper trenger vi for at et problem kan løses av en grådig algoritme?"],
     note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
@@ -88,7 +88,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:Reduser til aktivitetsutvelgelse og velg grådig etter sluttid.]] Det gir flest konserter uten kollisjon, og dermed færrest avlysninger."
   },
   {
-    id: "o7-5", lecture: 7, theme: 3, practice: true, ovNo: "7", oppg: 5, year: 2026, term: "øving 7", support: false,
+    id: "o7-5", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 5, year: 2026, term: "øving 7", support: false,
     title: "Aktivitetsutvelgelse med RECURSIVE-ACTIVITY-SELECTOR", source: SRC_O7,
     text: [
       "Du ønsker å velge ut så mange aktiviteter som mulig fra åtte aktiviteter uten at de overlapper. Starttidene er s = 2, 2, 5, 10, 8, 1, 4, 5, og sluttidene er f = 3, 4, 8, 12, 16, 5, 7, 11.",
@@ -138,7 +138,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:4 siffer.]] Koden for e har lengde 4, fordi e ligger på dybde 4 i Huffman-treet."
   },
   {
-    id: "o7-13", lecture: 7, theme: 4, practice: true, ovNo: "7", oppg: 13, year: 2026, term: "øving 7", support: false,
+    id: "o7-13", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 13, year: 2026, term: "øving 7", support: false,
     title: "Huffman-koden for C", source: SRC_O7,
     text: ["Du har en tekstfil som kun bruker bokstavene A, B, C og D, med frekvenser A = 2, B = 2, C = 5 og D = 10. Hva blir koden for C når du bruker Huffman?"],
     ownOptions: true,
@@ -160,7 +160,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:01]]. C ligger i venstre barn av roten, og der er det høyre barnet med kode 1."
   },
   {
-    id: "o7-14", lecture: 7, theme: 4, practice: true, ovNo: "7", oppg: 14, year: 2026, term: "øving 7", support: false,
+    id: "o7-14", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 14, year: 2026, term: "øving 7", support: false,
     title: "Lengden på en Huffman-kodet fil", source: SRC_O7,
     text: ["Du har en tekstfil som bruker bokstavene A til F, med frekvenser A = 86, B = 253, C = 127, D = 53, E = 210 og F = 116. Hva blir lengden på den huffmankodede filen i bit?"],
     ownOptions: true,
@@ -237,7 +237,7 @@ export const EXAM_CARDS_PART_6 = [
     id: "o7-9", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 9, year: 2026, term: "øving 7", support: false,
     title: "Vasking av hotellrom", source: SRC_O7,
     text: [
-      "Hotellet vil vaske så mange rom som mulig mens gjestene er ute. Hver gjest er ute til en seneste sluttid, og hvert rom tar en viss tid å vaske. Én ansatt. Algoritmen er: sorter etter tidsfrist synkende, og sett hvert rom inn på det seneste ledige tidsintervallet før fristen.",
+      "Hotellet vil vaske så mange rom som mulig mens gjestene er ute. Hver gjest er ute til en seneste sluttid, og hvert rom tar en viss tid å vaske. Én ansatt. Hver aktivitet har en tidsfrist (seneste sluttid) og en varighet. Algoritmen er: sorter etter tidsfrist synkende, og sett hvert rom inn på det seneste ledige tidsintervallet før fristen.",
       "Vil denne algoritmen garantert finne optimal løsning?"
     ],
     ownOptions: true,
@@ -258,7 +258,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:Nei.]] Med rom 4, 3 og 1 blir det tre rom, mens algoritmen bare finner to."
   },
   {
-    id: "o7-3", lecture: 7, theme: 1, practice: true, ovNo: "7", oppg: 3, year: 2026, term: "øving 7", support: false,
+    id: "o7-3", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 3, year: 2026, term: "øving 7", support: false,
     title: "Hva betyr grådighetsegenskapen?", source: SRC_O7,
     text: ["Hva vil det si at et problem har grådighetsegenskapen (the greedy-choice property)?"],
     ownOptions: true,
@@ -281,7 +281,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:At det finnes en optimal løsning der første valg er grådig.]] Grådighetsegenskapen gjelder bare det første valget."
   },
   {
-    id: "o7-6", lecture: 7, theme: 3, practice: true, ovNo: "7", oppg: 6, year: 2026, term: "øving 7", support: false,
+    id: "o7-6", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 6, year: 2026, term: "øving 7", support: false,
     title: "Hvor mange aktiviteter velges?", source: SRC_O7,
     text: ["Bruk tabellen fra forrige oppgave: aktivitet 1–8 med starttider 2, 2, 5, 10, 8, 1, 4, 5 og sluttider 3, 4, 8, 12, 16, 5, 7, 11. Hvor mange aktiviteter kan man maksimalt velge?"],
     ownOptions: true,
@@ -305,7 +305,7 @@ export const EXAM_CARDS_PART_6 = [
   {
     id: "o7-7", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 7, year: 2026, term: "øving 7", support: false,
     title: "Aktivitetsutvelgelse med verdi", source: SRC_O7,
-    text: ["Et hotell leier ut en konferansehall. Hver aktivitet har en verdi, og målet er å maksimere summen av verdiene, ikke antall aktiviteter. Vil RECURSIVE-ACTIVITY-SELECTOR alltid finne en optimal løsning?"],
+    text: ["Et hotell leier ut en konferansehall. Hver aktivitet har en verdi, og målet er å maksimere summen av verdiene, ikke antall aktiviteter. Vil RECURSIVE-ACTIVITY-SELECTOR alltid finne en optimal løsning på dette problemet, uten at algoritmen endres?"],
     ownOptions: true,
     options: [
       { t: "Ja", ok: false },
@@ -323,7 +323,7 @@ export const EXAM_CARDS_PART_6 = [
     answer: "[[green:Nei.]] Et motseksempel er to overlappende aktiviteter, der den som slutter tidligst har lavest verdi."
   },
   {
-    id: "o7-15", lecture: 7, theme: 4, practice: true, multi: true, ovNo: "7", oppg: 15, year: 2026, term: "øving 7", support: false,
+    id: "o7-15", lecture: 7, theme: 5, practice: true, multi: true, ovNo: "7", oppg: 15, year: 2026, term: "øving 7", support: false,
     title: "Hva er sant om Huffman?", source: SRC_O7,
     text: ["Hva er sant om Huffman-koding?"],
     note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
