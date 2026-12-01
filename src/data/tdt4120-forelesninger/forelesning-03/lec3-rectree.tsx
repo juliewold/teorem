@@ -29,7 +29,9 @@ const PAD_R = 78;       // plass til summen per nivå til høyre
 
 // Rekursjonstreet med konkrete tall. Under hver boks står kostnaden for ett kall.
 // Til høyre står summen per nivå, som stolpe og tall. Under treet står ett nummerert steg per nivå.
-export function RekTreeFig({ n, split, f, aName, width = 560 }) {
+// sizeTex og costTex sier hvordan størrelsen og kostnaden til et kall på nivå i ser ut. Standard er halvering (n/b^i).
+// Quicksort i verste tilfelle har størrelse n − i, og der må figuren si det.
+export function RekTreeFig({ n, split, f, aName, sizeTex = "n/b^i", costTex = "f(n/b^i)", width = 560 }) {
   const levels = React.useMemo(() => buildLevels(n, split, f), [n]);
   const W = width;
   const innerW = W - PAD_L - PAD_R;
@@ -96,7 +98,7 @@ export function RekTreeFig({ n, split, f, aName, width = 560 }) {
       <ol className="plain" style={{ marginTop: 6 }}>
         {steps.map((s, k) => <li key={k}>{rt(s)}</li>)}
       </ol>
-      <div className="small">{rt("Kall: $" + mc("a", aName) + "$. Størrelse: $" + mc("b", "n/b^i") + "$. Kostnad: $" + mc("f", "f(n/b^i)") + "$.")}</div>
+      <div className="small">{rt("Kall: $" + mc("a", aName) + "$. Størrelse på nivå i: $" + mc("b", sizeTex) + "$. Kostnad per kall: $" + mc("f", costTex) + "$.")}</div>
     </div>
   );
 }
