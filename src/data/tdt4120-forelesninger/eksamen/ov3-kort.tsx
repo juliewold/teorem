@@ -101,9 +101,9 @@ export const OVING_KORT_FOR_F3 = [
     steps: [
       "A stigende: pivot er det største elementet, så den ene delen er tom. Partition flytter ingenting, og vi kaller på n − 1 elementer.",
       "B synkende: pivot er det minste elementet, og den andre delen er tom. Partition flytter det bakerste elementet først, og vi kaller på n − 1 elementer igjen.",
-      "I begge tilfeller er T(n) = T(n − 1) + Θ(n), og dette løses til $\\Theta(n^2)$ med Gauss-summen $1 + 2 + \\ldots + n = \\frac{n(n+1)}{2}$."
+      "I begge tilfeller er T(n) = T(n − 1) + $\\Theta(n)$, og dette løses til $\\Theta(n^2)$ med Gauss-summen $1 + 2 + \\ldots + n = \\frac{n(n+1)}{2}$."
     ],
-    answer: "[[green:Begge har Θ(n²).]] Pivot havner ytterst, så den ene delen blir tom hver gang."
+    answer: "[[green:Begge har $\\Theta(n^2)$.]] Pivot havner ytterst, så den ene delen blir tom hver gang."
   },
   {
     id: "o3-7", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 7, year: 2026, term: "øving 3", support: false,
@@ -120,8 +120,8 @@ export const OVING_KORT_FOR_F3 = [
     steps: [
       "Quicksort bytter bare plass på elementene i tabellen, og holder bare konstant mange ekstra variabler utenfor tabellen.",
       "Merge-Sort lager nye tabeller L og R for hvert kall, og trenger derfor lineært med ekstra plass. Den sorterer ikke på stedet.",
-      "Quicksort blir Θ(n²) i verste tilfelle, for eksempel på en sortert tabell, der pivot havner ytterst.",
-      "Merge-Sort deler alltid på midten, så den er Θ(n lg n) uansett input."
+      "Quicksort blir $\\Theta(n^2)$ i verste tilfelle, for eksempel på en sortert tabell, der pivot havner ytterst.",
+      "Merge-Sort deler alltid på midten, så den er $\\Theta(n \\lg n)$ uansett input."
     ],
     answer: "[[green:Riktige: første og tredje utsagn.]]"
   },
@@ -141,7 +141,7 @@ export const OVING_KORT_FOR_F3 = [
       "Verste tilfelle er fortsatt $\\Theta(n^2)$. Det skjer hvis den tilfeldige pivoten er det bakerste elementet hver gang på en sortert tabell.",
       "Sannsynligheten for det er liten, og forventet kjøretid er $\\Theta(n\\lg n)$."
     ],
-    answer: "[[green:Det første alternativet.]] Verste tilfelle er fortsatt Θ(n²), men det er ikke typisk."
+    answer: "[[green:Det første alternativet.]] Verste tilfelle er fortsatt $\\Theta(n^2)$, men det er ikke typisk."
   },
   {
     id: "o3-13", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 13, year: 2026, term: "øving 3", support: false,
@@ -160,7 +160,7 @@ export const OVING_KORT_FOR_F3 = [
       "Steg 3: $d = 3 = c$, så tilfelle 2 med $k = 0$.",
       { m: "$T(n) = \\Theta(n^{" + xc("c", "3") + "}\\lg^{" + xc("k", "0") + " + 1} n) = \\Theta(n^3 \\lg n)$" }
     ],
-    answer: "[[green:Θ(n³ lg n)]] er riktig. Med $64 = 4^3$ er $c = d$, og det gir tilfelle 2."
+    answer: "[[green:$\\Theta(n^3 \\lg n)$]] er riktig. Med $64 = 4^3$ er $c = d$, og det gir tilfelle 2."
   },
   {
     id: "o3-14", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 14, year: 2026, term: "øving 3", support: false,
@@ -179,7 +179,7 @@ export const OVING_KORT_FOR_F3 = [
       "Steg 3: $d = \\frac{1}{2} = c$, så tilfelle 2 med $k = 1$.",
       { m: "$T(n) = \\Theta(n^{" + xc("c", "1/2") + "}\\lg^{" + xc("k", "1") + " + 1} n) = \\Theta(\\sqrt{n}\\lg^2 n)$" }
     ],
-    answer: "[[green:Θ(√n lg² n)]] er riktig. Tilfelle 2 gir ett ekstra lg-ledd."
+    answer: "[[green:$\\Theta(\\sqrt{n} \\lg^2 n)$]] er riktig. Tilfelle 2 gir ett ekstra lg-ledd."
   },
   {
     id: "o3-15", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 15, year: 2026, term: "øving 3", support: false,
@@ -198,7 +198,7 @@ export const OVING_KORT_FOR_F3 = [
       "Her er $a = 2$, $b = 3$, $f(n) = \\sqrt{n}$, $c = \\log_3 2 \\approx 0{,}63$ og $d = \\frac{1}{2}$.",
       "Siden $d < c$, er det tilfelle 1, og $T_1(n) = \\Theta(n^{\\log_3 2})$."
     ],
-    answer: "[[green:Θ(n^{log₃ 2})]] er riktig. Summen av de to rekursive kallene dominerer."
+    answer: "[[green:$\\Theta(n^{\\log_3 2})$]] er riktig. Summen av de to rekursive kallene dominerer."
   },
   {
     id: "o3-16", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 16, year: 2026, term: "øving 3", support: false,
@@ -216,7 +216,7 @@ export const OVING_KORT_FOR_F3 = [
       "Vi må utvide rekurrensen $k$ ganger før $n \\le 42$. Det krever $k = \\lceil \\frac{n-1}{42} \\rceil$ utvidelser.",
       "Hver utvidelse koster $\\Theta(1)$, så $T(n) = \\Theta(k) = \\Theta(n)$."
     ],
-    answer: "[[green:Θ(n).]] Å trekke fra en konstant gir lineær, ikke logaritmisk, kjøretid."
+    answer: "[[green:$\\Theta(n)$.]] Å trekke fra en konstant gir lineær, ikke logaritmisk, kjøretid."
   },
   {
     id: "o3-17", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 17, year: 2026, term: "øving 3", support: false,
@@ -236,7 +236,7 @@ export const OVING_KORT_FOR_F3 = [
       "Her er $c = \\log_6 36 = 2 = d$, så tilfelle 2 med $k = 0$.",
       "Derfor er $T(n) = \\Theta(n^2\\lg n)$."
     ],
-    answer: "[[green:Θ(n² lg n)]] er riktig. Arbeidet per nivå er likt, og det er lg n nivåer."
+    answer: "[[green:$\\Theta(n^2 \\lg n)$]] er riktig. Arbeidet per nivå er likt, og det er lg n nivåer."
   },
   {
     id: "o3-18", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 18, year: 2026, term: "øving 3", support: false,
@@ -257,7 +257,7 @@ export const OVING_KORT_FOR_F3 = [
       "Dette er $\\le c\\,n^2\\lg n$ når $c \\ge \\frac{1}{36}$.",
       "Grunntilfellet: $T(1) = \\frac{1}{36}$, men $c\\cdot 1^2\\lg 1 = 0$. Så $n = 1$ duger ikke. Velg en stor $n_0$ som grunntilfelle, og sjekk de små verdiene direkte."
     ],
-    answer: "[[green:Θ(n² lg n)]] er riktig. Gjetningen må sjekkes med substitusjon, og grunntilfellet må velges riktig."
+    answer: "[[green:$\\Theta(n^2 \\lg n)$]] er riktig. Gjetningen må sjekkes med substitusjon, og grunntilfellet må velges riktig."
   },
   {
     id: "o3-19", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 19, year: 2026, term: "øving 3", support: false,
@@ -278,7 +278,7 @@ export const OVING_KORT_FOR_F3 = [
       "Etter $k$ nivåer er argumentet $n/\\pi^k$. Grunntilfellet er nådd når $n/\\pi^k = 1$, så $k = \\log_\\pi n$.",
       "$\\log_\\pi n = \\frac{\\lg n}{\\lg \\pi}$, og $\\lg \\pi$ er en konstant, så høyden er $\\Theta(\\lg n)$."
     ],
-    answer: "[[green:Θ(lg n)]] er riktig. Høyden bestemmes av den grenen som krymper saktest."
+    answer: "[[green:$\\Theta(\\lg n)$]] er riktig. Høyden bestemmes av den grenen som krymper saktest."
   },
   {
     id: "o3-20", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 20, year: 2026, term: "øving 3", support: false,
