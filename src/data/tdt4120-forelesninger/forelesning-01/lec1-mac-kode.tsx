@@ -45,7 +45,7 @@ export function colorWin(text, map = VAR_COLOR) {
 const dot = color => ({ width: 12, height: 12, borderRadius: "50%", background: color, display: "inline-block", flex: "0 0 auto" });
 
 // lines: [{ n, ln, t, hdr? }]. active: linjenumre som utføres nå. next: [{ n, c: "ja" | "nei", tag }] for neste hopp.
-export function MacKode({ lines, active: activeIn, next: nextIn, title = "Pseudokode", maxH = 300, varColors, winVars, codeFont = 15 }) {
+export function MacKode({ lines, active: activeIn, next: nextIn, title = "Pseudokode", maxH = 300, varColors, winVars, codeFont = 15, lineH = 1.6 }) {
   // null er tillatt (simuleringen sender null når steget ikke har neste hopp).
   const active = activeIn || [];
   const next = nextIn || [];
@@ -74,7 +74,7 @@ export function MacKode({ lines, active: activeIn, next: nextIn, title = "Pseudo
           const bg = on ? "rgba(250, 204, 21, 0.22)" : nx ? (nx.c === "ja" ? "rgba(34, 197, 94, 0.18)" : "rgba(248, 113, 113, 0.18)") : "transparent";
           const edge = on ? "#facc15" : nx ? (nx.c === "ja" ? "#22c55e" : "#f87171") : "transparent";
           return (
-            <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 800 : 400, lineHeight: 1.6 }}>
+            <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 800 : 400, lineHeight: lineH }}>
               <div style={{ display: "flex" }}>
                 <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: "var(--muted)", userSelect: "none" }}>{l.ln !== undefined ? l.ln : l.n}</span>
                 <span style={{ whiteSpace: "pre" }}>{colorWin(l.t, varColors || VAR_COLOR)}</span>

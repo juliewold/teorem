@@ -23,7 +23,7 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "e26a-13", lecture: 3, theme: 6, year: 2026, term: "3. august 2026", oppg: 13,
     title: "Masterteoremet: T(n) = 3T(n/2) + n", source: SRC_26A,
-    text: ["Løs rekurrensen T(n) = 3T(n/2) + n. Oppgi svaret i Θ-notasjon.", "Hint i oppgaven: log₂ 3 = 1.5496 …"],
+    text: ["Løs rekurrensen T(n) = 3T(n/2) + n. Oppgi svaret i $\\Theta$-notasjon.", "Hint i oppgaven: log₂ 3 = 1.5496 …"],
     note: "Rettelse: hintet i eksamensoppgaven er feil, og riktig verdi er log₂ 3 ≈ 1.585. Kortet bruker riktig verdi. Svaralternativene er laget for denne siden, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [{ t: "$\\Theta(n \\lg n)$", ok: false }, { t: "$\\Theta(n^{\\log_2 3})$", ok: true }, { t: "$\\Theta(n^2)$", ok: false }, { t: "$\\Theta(n^3)$", ok: false }],
@@ -34,7 +34,7 @@ export const EXAM_CARDS_PART_2 = [
       {m: "$T(n) = " + xc("a","3") + "\\,T\\!\\left(\\frac{n}{" + xc("b","2") + "}\\right) + " + xc("f","n") + "$"},
       "Verdiene leses av: $" + xc("a","a") + " = " + xc("a","3") + "$, $" + xc("b","b") + " = " + xc("b","2") + "$, $" + xc("f","f(n)") + " = " + xc("f","n") + "$.",
       {m: "$" + xc("f","f(n)") + " = n^{" + xc("d","d") + "}\\,\\lg^{" + xc("k","k") + "} n = n^{" + xc("d","1") + "}\\,\\lg^{" + xc("k","0") + "} n$, så $" + xc("d","d") + " = " + xc("d","1") + "$ og $" + xc("k","k") + " = " + xc("k","0") + "$."},
-      "Steg 2: Regn ut c = log_b a. Regel: $b^c = a$.",
+      "Steg 2: Regn ut $c = \\log_b a$. Regel: $b^c = a$.",
       {m: "$" + xc("c","c") + " = \\log_{" + xc("b","2") + "} " + xc("a","3") + " = \\frac{\\lg " + xc("a","3") + "}{\\lg " + xc("b","2") + "}$"},
       "Regel: $\\lg 2 = 1$, fordi $2^1 = 2$.",
       {m: "$" + xc("c","c") + " = \\frac{\\lg " + xc("a","3") + "}{1} = \\lg " + xc("a","3") + " \\approx " + xc("c","1{,}585") + "$"},
@@ -56,7 +56,7 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "e26a-14", lecture: 3, theme: 2, year: 2026, term: "3. august 2026", oppg: 14,
     title: "Rekursjonstre: T(n) = T(n/5) + T(4n/5) + n", source: SRC_26A,
-    text: ["Løs rekurrensen T(n) = T(n/5) + T(4n/5) + n.", "Bruk et rekursjonstre og gi en kort, overordnet forklaring på hvordan treet gir både en øvre og nedre grense. Oppgi svaret i Θ-notasjon.", "Du trenger ikke tegne opp selve treet."],
+    text: ["Løs rekurrensen T(n) = T(n/5) + T(4n/5) + n.", "Bruk et rekursjonstre og gi en kort, overordnet forklaring på hvordan treet gir både en øvre og nedre grense. Oppgi svaret i $\\Theta$-notasjon.", "Du trenger ikke tegne opp selve treet."],
     ownOptions: true,
     options: [{ t: "$\\Theta(n)$", ok: false }, { t: "$\\Theta(n \\lg n)$", ok: true }, { t: "$\\Theta(n^2)$", ok: false }, { t: "$\\Theta(\\lg n)$", ok: false }],
     steps: [
@@ -79,7 +79,7 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "e26a-4", lecture: 3, theme: 5, year: 2026, term: "3. august 2026", oppg: 4,
     title: "Quicksort på like elementer", source: SRC_26A,
-    text: ["Om du utfører Quicksort (som beskrevet i læreboka) på en tabell der alle n elementer er like, hva blir kjøretiden, i Θ-notasjon?", "Hjelper det å bruke den randomiserte utgaven, Randomized-Quicksort? Forklar kort."],
+    text: ["Om du utfører Quicksort (som beskrevet i læreboka) på en tabell der alle n elementer er like, hva blir kjøretiden, i $\\Theta$-notasjon?", "Hjelper det å bruke den randomiserte utgaven, Randomized-Quicksort? Forklar kort."],
     ownOptions: true,
     options: [{ t: "$\\Theta(n \\lg n)$, og randomisering hjelper", ok: false }, { t: "$\\Theta(n^2)$, og randomisering hjelper ikke", ok: true }, { t: "$\\Theta(n)$, og randomisering hjelper ikke", ok: false }, { t: "$\\Theta(n^2)$, og randomisering hjelper", ok: false }],
     code: ["Partition(A, p, r)", "1  x = A[r]", "2  i = p − 1", "3  for j = p to r − 1", "4    if A[j] ≤ x", "5      i = i + 1", "6      exchange A[i] with A[j]", "7  exchange A[i + 1] with A[r]", "8  return i + 1"],
@@ -98,7 +98,7 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "e25d-15", lecture: 3, theme: 6, year: 2025, term: "15. desember 2025", oppg: 15,
     title: "Ligningssett: T(n) = 2S(n/2) + (n lg n)²", source: SRC_25D,
-    text: ["Hva blir T(n), om du løser følgende rekursive ligningssett?", "T(n) = 2S(n/2) + (n lg n)²", "S(n) = 8T(n/2) + n²", "Oppgi svaret i Θ-notasjon. Forklar kort.", "Bruk vanlige antagelser for algoritmiske rekurrenser."],
+    text: ["Hva blir T(n), om du løser følgende rekursive ligningssett?", "T(n) = 2S(n/2) + (n lg n)²", "S(n) = 8T(n/2) + n²", "Oppgi svaret i $\\Theta$-notasjon. Forklar kort.", "Bruk vanlige antagelser for algoritmiske rekurrenser."],
     ownOptions: true,
     options: [{ t: "$\\Theta(n^2 \\lg^2 n)$", ok: false }, { t: "$\\Theta(n^2 \\lg^3 n)$", ok: true }, { t: "$\\Theta(n^3)$", ok: false }, { t: "$\\Theta(n \\lg^3 n)$", ok: false }],
     steps: [
@@ -107,7 +107,7 @@ export const EXAM_CARDS_PART_2 = [
       {m: "$T(n) = " + xc("a","16") + "\\,T(\\frac{n}{" + xc("b","4") + "}) + " + xc("f","f(n)") + "$, med $" + xc("f","f(n)") + " = \\frac{n^2}{2} + n^2\\lg^2 n$"},
       "Steg 2: Finn d og k. For $n \\ge 2$ er $\\frac{n^2}{2} \\le n^2\\lg^2 n$, så $" + xc("f","f(n)") + " = \\Theta(n^2\\lg^2 n)$.",
       {m: "$" + xc("f","f(n)") + " = n^{" + xc("d","2") + "}\\lg^{" + xc("k","2") + "} n$, altså $" + xc("d","d") + " = " + xc("d","2") + "$ og $" + xc("k","k") + " = " + xc("k","2") + "$."},
-      "Steg 3: Regn ut c = log_b a. Regel: $b^c = a$.",
+      "Steg 3: Regn ut $c = \\log_b a$. Regel: $b^c = a$.",
       {m: "$" + xc("c","c") + " = \\log_{" + xc("b","4") + "} " + xc("a","16") + "$, fordi $4^{" + xc("c","2") + "} = 16$, så $" + xc("c","c") + " = " + xc("c","2") + "$."},
       "Steg 4: Sammenlign d og c. Her er $d = c$, så tilfelle 2 med $k = 2 \\ge 0$.",
       "Steg 5: Svar: $T(n) = \\Theta(n^{c}\\lg^{k+1} n)$.",
@@ -122,7 +122,7 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "e24d-11", lecture: 3, theme: 6, year: 2024, term: "9. desember 2024", oppg: 11,
     title: "Masterteoremet: T(n) = 2T(n/4) + √(n lg n)", source: SRC_24D,
-    text: ["Løs rekurrensen T(n) = 2T(n/4) + √(n lg n). Oppgi svaret i Θ-notasjon.", "Husk at √x = x^{1/2} og √(xy) = √x · √y."],
+    text: ["Løs rekurrensen T(n) = 2T(n/4) + √(n lg n). Oppgi svaret i $\\Theta$-notasjon.", "Husk at $\\sqrt{x} = x^{1/2}$ og $\\sqrt{xy} = \\sqrt{x} \\cdot \\sqrt{y}$."],
     ownOptions: true,
     options: [{ t: "$\\Theta(√n \\lg n)$", ok: false }, { t: "$\\Theta(√n \\lg^{3/2} n)$", ok: true }, { t: "$\\Theta(n \\lg n)$", ok: false }, { t: "$\\Theta(√n \\lg^2 n)$", ok: false }],
     steps: [
@@ -131,7 +131,7 @@ export const EXAM_CARDS_PART_2 = [
       {m: "$T(n) = " + xc("a","2") + "\\,T\\!\\left(\\frac{n}{" + xc("b","4") + "}\\right) + " + xc("f","\\sqrt{n\\lg n}") + "$"},
       "Regler: $\\sqrt{xy} = \\sqrt{x}\\sqrt{y}$ og $\\sqrt{x} = x^{1/2}$.",
       {m: "$" + xc("f","f(n)") + " = \\sqrt{n}\\cdot\\sqrt{\\lg n} = n^{" + xc("d","1/2") + "}\\,\\lg^{" + xc("k","1/2") + "} n$, så $" + xc("d","d") + " = " + xc("d","1/2") + "$ og $" + xc("k","k") + " = " + xc("k","1/2") + "$."},
-      "Steg 2: Regn ut c = log_b a. Regel: $b^c = a$, og $4 = 2^2$.",
+      "Steg 2: Regn ut $c = \\log_b a$. Regel: $b^c = a$, og $4 = 2^2$.",
       {m: "$" + xc("c","c") + " = \\log_{" + xc("b","4") + "} " + xc("a","2") + "$, fordi $(2^2)^{" + xc("c","c") + "} = 2$"},
       {m: "$2^{2" + xc("c","c") + "} = 2^1 \\quad\\Rightarrow\\quad 2" + xc("c","c") + " = 1 \\quad\\Rightarrow\\quad " + xc("c","c") + " = \\frac{1}{2}$"},
       "Steg 3: Sammenlign d og c. Her er $d = c$, så tilfelle 2. Betingelsen: $f(n) = \\Theta(n^{c}\\lg^{k} n)$ med $k \\ge 0$.",
@@ -148,7 +148,7 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "e23d-3b", lecture: 3, theme: 6, year: 2023, term: "12. desember 2023", oppg: 3,
     title: "Masterteoremet: T(n) = 2T(n/4) + √n lg²n", source: SRC_23D,
-    text: ["Løs følgende rekurrens. Oppgi svaret i Θ-notasjon.", "T(n) = 2T(n/4) + √n lg²n"],
+    text: ["Løs følgende rekurrens. Oppgi svaret i $\\Theta$-notasjon.", "T(n) = 2T(n/4) + √n lg²n"],
     ownOptions: true,
     options: [{ t: "$\\Theta(\\sqrt{n}\\lg^2 n)$", ok: false }, { t: "$\\Theta(\\sqrt{n}\\lg^3 n)$", ok: true }, { t: "$\\Theta(n\\lg^3 n)$", ok: false }, { t: "$\\Theta(\\sqrt{n}\\lg n)$", ok: false }],
     steps: [
@@ -156,12 +156,12 @@ export const EXAM_CARDS_PART_2 = [
       {m: "$T(n) = " + xc("a","a") + "\\,T\\!\\left(\\frac{n}{" + xc("b","b") + "}\\right) + " + xc("f","f(n)") + "$"},
       {m: "$T(n) = " + xc("a","2") + "\\,T\\!\\left(\\frac{n}{" + xc("b","4") + "}\\right) + " + xc("f","\\sqrt{n}\\,\\lg^2 n") + "$"},
       {m: "$" + xc("f","f(n)") + " = n^{" + xc("d","1/2") + "}\\,\\lg^{" + xc("k","2") + "} n$, så $" + xc("d","d") + " = " + xc("d","1/2") + "$ og $" + xc("k","k") + " = " + xc("k","2") + "$."},
-      "Steg 2: Regn ut c = log_b a. Regel: $b^c = a$, og $4 = 2^2$.",
+      "Steg 2: Regn ut $c = \\log_b a$. Regel: $b^c = a$, og $4 = 2^2$.",
       {m: "$" + xc("c","c") + " = \\log_{" + xc("b","4") + "} " + xc("a","2") + "$, fordi $4^{" + xc("c","c") + "} = 2$"},
       {m: "$2^{2" + xc("c","c") + "} = 2^1 \\quad\\Rightarrow\\quad " + xc("c","c") + " = \\frac{1}{2}$"},
-      "Steg 3: Sammenlign d og c. Her er d = c, så tilfelle 2. Betingelsen er f(n) = Θ(n^c lg^k n) med k ≥ 0.",
+      "Steg 3: Sammenlign d og c. Her er d = c, så tilfelle 2. Betingelsen er f(n) = $\\Theta(n^c lg^k n)$ med k ≥ 0.",
       {m: "$" + xc("d","\\tfrac{1}{2}") + " = " + xc("c","\\tfrac{1}{2}") + "$, og $" + xc("k","2") + " \\ge 0$. Tilfelle 2."},
-      "Steg 4: Svar: T(n) = Θ(n^c lg^(k+1) n). Her er k + 1 = 3.",
+      "Steg 4: Svar: $T(n) = \\Theta(n^c \\lg^{k+1} n)$. Her er $k + 1 = 3$.",
       {m: "$T(n) = \\Theta(n^{" + xc("c","1/2") + "}\\lg^{" + xc("k","2") + "+1} n) = \\Theta(\\sqrt{n}\\,\\lg^3 n)$"}
     ],
     thinking: ["Samme mønster som 2024 desember, men med lg². Da er k = 2, og svaret får lg³."],
@@ -174,16 +174,16 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "e22d-7", lecture: 3, theme: 6, year: 2022, term: "19. desember 2022", oppg: 7,
     title: "Masterteoremet: T(n) = 4T(n/2) + n² lg n", source: SRC_22D,
-    text: ["Løs rekurrensen T(n) = 4T(n/2) + n² lg n. Uttrykk svaret med Θ-notasjon."],
+    text: ["Løs rekurrensen T(n) = 4T(n/2) + n² lg n. Uttrykk svaret med $\\Theta$-notasjon."],
     ownOptions: true,
     options: [{ t: "$\\Theta(n^2\\lg n)$", ok: false }, { t: "$\\Theta(n^2\\lg^2 n)$", ok: true }, { t: "$\\Theta(n^2\\lg^3 n)$", ok: false }, { t: "$\\Theta(n^3)$", ok: false }],
     steps: [
       "Steg 1: Finn a, b, f(n), d og k.",
       {m: "$T(n) = " + xc("a","4") + "\\,T\\!\\left(\\frac{n}{" + xc("b","2") + "}\\right) + " + xc("f","n^2\\lg n") + "$, så $" + xc("a","a") + " = 4$, $" + xc("b","b") + " = 2$, og $" + xc("d","d") + " = 2$, $" + xc("k","k") + " = 1$."},
-      "Steg 2: Regn ut c = log_b a. Regel: $b^c = a$, og $2^2 = 4$.",
+      "Steg 2: Regn ut $c = \\log_b a$. Regel: $b^c = a$, og $2^2 = 4$.",
       {m: "$" + xc("c","c") + " = \\log_{2} 4 = 2$, fordi $2^{" + xc("c","c") + "} = 4$"},
       "Steg 3: Sammenlign d og c. Her er d = c = 2, så tilfelle 2 med k = 1 ≥ 0.",
-      "Steg 4: Svar: T(n) = Θ(n^c lg^(k+1) n) = Θ(n² lg² n).",
+      "Steg 4: Svar: $T(n) = \\Theta(n^c \\lg^{k+1} n) = \\Theta(n^2 \\lg^2 n)$.",
       {m: "$T(n) = \\Theta(n^{" + xc("c","2") + "}\\lg^{" + xc("k","1") + "+1} n) = \\Theta(n^2\\lg^2 n)$"}
     ],
     thinking: ["Her er d = c. Da er tilfelle 2, og lg-faktoren øker med én."],
@@ -196,16 +196,16 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "e17d-c", lecture: 3, theme: 6, year: 2017, term: "4. desember 2017", oppg: 2,
     title: "Masterteoremet: T(n) = T(n/3) + lg n", source: SRC_17D,
-    text: ["Løs rekurrensen T(n) = T(n/3) + lg n. Skriv svaret med Θ-notasjon."],
+    text: ["Løs rekurrensen T(n) = T(n/3) + lg n. Skriv svaret med $\\Theta$-notasjon."],
     ownOptions: true,
     options: [{ t: "$\\Theta(\\lg n)$", ok: false }, { t: "$\\Theta(\\lg^2 n)$", ok: true }, { t: "$\\Theta(n)$", ok: false }, { t: "$\\Theta(1)$", ok: false }],
     steps: [
       "Steg 1: Finn a, b, f(n), d og k. Her er a = 1 og b = 3.",
       {m: "$f(n) = \\lg n = n^{" + xc("d","0") + "}\\,\\lg^{" + xc("k","1") + "} n$, så $" + xc("d","d") + " = 0$ og $" + xc("k","k") + " = 1$."},
-      "Steg 2: Regn ut c = log_b a. Regel: $b^c = a$, og $3^0 = 1$.",
+      "Steg 2: Regn ut $c = \\log_b a$. Regel: $b^c = a$, og $3^0 = 1$.",
       {m: "$" + xc("c","c") + " = \\log_{3} 1 = 0$"},
       "Steg 3: Sammenlign d og c. Her er d = c = 0, så tilfelle 2 med k = 1 ≥ 0.",
-      "Steg 4: Svar: T(n) = Θ(n^c lg^(k+1) n) = Θ(n^0 lg² n).",
+      "Steg 4: Svar: $T(n) = \\Theta(n^c \\lg^{k+1} n) = \\Theta(n^0 \\lg^2 n)$.",
       {m: "$T(n) = \\Theta(n^{" + xc("c","0") + "}\\lg^{" + xc("k","1") + "+1} n) = \\Theta(\\lg^2 n)$"}
     ],
     thinking: ["Når c = 0, er n^c = 1. Da er det bare lg-faktoren som gir svaret."],
@@ -257,15 +257,15 @@ export const EXAM_CARDS_PART_2 = [
     ],
     thinking: ["Hvilken prosedyre får dårlig kjøretid av hvilken rekkefølge? Quicksort og Insertion-Sort lider av sortert eller omvendt input."],
     traps: [
-      { t: "Insertion-Sort først", why: "Insertion-Sort på en usortert tabell er Θ(n²). Den skal kjøres etter at tabellen er nesten sortert." },
-      { t: "Reverse først", why: "Da blir Quicksort kjørt på en omvendt sortert tabell, og den får Θ(n²)." }
+      { t: "Insertion-Sort først", why: "Insertion-Sort på en usortert tabell er $\\Theta(n^2)$. Den skal kjøres etter at tabellen er nesten sortert." },
+      { t: "Reverse først", why: "Da blir Quicksort kjørt på en omvendt sortert tabell, og den får $\\Theta(n^2)$." }
     ],
     answer: "[[green:Quicksort, Insertion-Sort, Reverse, Merge-Sort]] og [[green:Quicksort, Reverse, Merge-Sort, Insertion-Sort]] er begge riktige."
   },
   {
     id: "o3-4", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 4, year: 2026, term: "øving 3", support: false,
     title: "Partition: hva er garantert?", source: SRC_O3,
-    text: ["Hvilke av utsagnene er sanne om å kjøre PARTITION(A, 1, n), der n er lengden til A?", "A[1] ≤ A[n] etter Partition.", "A er sortert etter Partition, uansett hvordan A ser ut før.", "Hvis A er sortert før Partition, er kjøretiden Θ(n²).", "A forblir uendret hvis A[n] er strengt større enn alle andre elementer før Partition."],
+    text: ["Hvilke av utsagnene er sanne om å kjøre PARTITION(A, 1, n), der n er lengden til A?", "A[1] ≤ A[n] etter Partition.", "A er sortert etter Partition, uansett hvordan A ser ut før.", "Hvis A er sortert før Partition, er kjøretiden $\\Theta(n^2)$.", "A forblir uendret hvis A[n] er strengt større enn alle andre elementer før Partition."],
     note: "Flere utsagn kan være sanne. Velg alle du mener er sanne, og trykk Sjekk svar.",
     multi: true,
     options: [
@@ -289,8 +289,8 @@ export const EXAM_CARDS_PART_2 = [
   },
   {
     id: "o3-21", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 21, year: 2026, term: "øving 3", support: false,
-    title: "Rekurrens med ulikhet: T(n) ≥ 7T(n/4) + Θ(n lg n)", source: SRC_O3,
-    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩾ 7T(n/4) + Θ(n lg n). Hva stemmer om T(n)?", "Velg alle som stemmer."],
+    title: "Rekurrens med ulikhet: T(n) ≥ 7T(n/4) + $\\Theta(n \\lg n)$", source: SRC_O3,
+    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩾ 7T(n/4) + $\\Theta(n \\lg n)$. Hva stemmer om T(n)?", "Velg alle som stemmer."],
     note: "Flere svar kan være riktige. Med ulikhet gir masterteoremet bare en nedre grense.",
     multi: true,
     options: [
@@ -303,7 +303,7 @@ export const EXAM_CARDS_PART_2 = [
     steps: [
       "Steg 1: Ulikheten $T(n) \\ge 7T(n/4) + \\Theta(n\\lg n)$ gir en nedre grense. Vi bruker likheten $S(n) = 7S(n/4) + n\\lg n$, og $T(n) \\ge S(n)$ gir $T(n) = \\Omega(S(n))$.",
       {m: "$" + xc("a","a") + " = " + xc("a","7") + "$, $" + xc("b","b") + " = " + xc("b","4") + "$, $" + xc("f","f(n)") + " = n\\lg n = n^{" + xc("d","1") + "}\\lg^{" + xc("k","1") + "} n$"},
-      "Steg 2: Regn ut c = log_b a. Regel: $\\lg 4 = 2$, fordi $2^2 = 4$.",
+      "Steg 2: Regn ut $c = \\log_b a$. Regel: $\\lg 4 = 2$, fordi $2^2 = 4$.",
       {m: "$" + xc("c","c") + " = \\log_{" + xc("b","4") + "} " + xc("a","7") + " = \\frac{\\lg " + xc("a","7") + "}{\\lg " + xc("b","4") + "} = \\frac{\\lg 7}{2} \\approx " + xc("c","1{,}404") + "$"},
       "Steg 3: Sammenlign d og c. Her er $d = 1 < c \\approx 1{,}404$, så tilfelle 1.",
       "Betingelsen: $f(n) = O(n^{c-\\varepsilon})$. Velg $\\varepsilon = 0{,}2$. Da er $c - \\varepsilon \\approx 1{,}204 > 1$, og $n\\lg n = O(n^{1{,}204})$.",
@@ -319,7 +319,7 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "o3-22", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 22, year: 2026, term: "øving 3", support: false,
     title: "To ulikheter: T ≤ 3T(n/4) og T ≥ 2T(n/3)", source: SRC_O3,
-    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩽ 3T(n/4) + Θ(n lg n) og T(n) ⩾ 2T(n/3) + O(n).", "Hva stemmer om T(n)? Velg alle som stemmer."],
+    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩽ 3T(n/4) + $\\Theta(n \\lg n)$ og T(n) ⩾ 2T(n/3) + O(n).", "Hva stemmer om T(n)? Velg alle som stemmer."],
     note: "Flere svar kan være riktige. Den første ulikheten gir en øvre grense, og den andre en nedre grense.",
     multi: true,
     options: [
@@ -332,13 +332,13 @@ export const EXAM_CARDS_PART_2 = [
     steps: [
       "Steg 1: Øvre grense, $T(n) \\le 3T(n/4) + \\Theta(n\\lg n)$. Finn a, b, f(n), d og k.",
       {m: "$" + xc("a","a") + " = " + xc("a","3") + "$, $" + xc("b","b") + " = " + xc("b","4") + "$, $" + xc("f","f(n)") + " = n\\lg n = n^{" + xc("d","1") + "}\\lg^{" + xc("k","1") + "} n$"},
-      "Steg 2: Regn ut c = log_b a. Regel: $\\lg 4 = 2$.",
+      "Steg 2: Regn ut $c = \\log_b a$. Regel: $\\lg 4 = 2$.",
       {m: "$" + xc("c","c") + " = \\log_{" + xc("b","4") + "} " + xc("a","3") + " = \\frac{\\lg 3}{2} \\approx " + xc("c","0{,}792") + "$"},
       "Steg 3: Sammenlign d og c. Her er $d = 1 > c \\approx 0{,}792$, så tilfelle 3. Velg $\\varepsilon = 0{,}1$: $c + \\varepsilon \\approx 0{,}892 \\le 1 = d$, så $f(n) = \\Omega(n^{c+\\varepsilon})$.",
       "Steg 4: Regularitet. $" + xc("a","3") + "\\,f(n/4) = 3\\cdot\\tfrac{n}{4}\\lg\\tfrac{n}{4} = \\tfrac{3}{4}\\,n(\\lg n - 2) \\le " + xc("g","\\tfrac{3}{4}") + "\\,n\\lg n$, med " + xc("g","\\gamma") + " = " + xc("g","3/4") + " < 1.",
       "Steg 5: Svar for øvre grense: $T(n) = O(n\\lg n)$, fordi $\\le$ gir bare en øvre grense.",
       "Nedre grense, $T(n) \\ge 2T(n/3) + O(n)$. Vi bruker $f(n) = 0$ som nedre grense: $T(n) \\ge 2T(n/3)$.",
-      {m: "$" + xc("a","2") + ",\; " + xc("b","3") + ",\; " + xc("c","c") + " = \\log_{" + xc("b","3") + "} " + xc("a","2") + " = \\frac{\\lg 2}{\\lg 3} \\approx " + xc("c","0{,}631") + "$"},
+      {m: "$" + xc("a","2") + ",\\; " + xc("b","3") + ",\\; " + xc("c","c") + " = \\log_{" + xc("b","3") + "} " + xc("a","2") + " = \\frac{\\lg 2}{\\lg 3} \\approx " + xc("c","0{,}631") + "$"},
       "Med $f = 0 = O(n^{c-\\varepsilon})$ er tilfelle 1, så $S(n) = \\Theta(n^{c})$ og $T(n) = \\Omega(n^{c})$.",
       {m: "$T(n) = \\Omega(n^{" + xc("c","\\log_3 2") + "})$"}
     ],
@@ -360,7 +360,7 @@ export const EXAM_CARDS_PART_2 = [
       {m: "$T(n) = " + xc("a","32") + "\\,T\\!\\left(\\frac{n}{" + xc("b","4") + "}\\right) + " + xc("f","3n^3 + 7n") + "$"},
       "Lavere ledd teller ikke: for $n \\ge 1$ er $3n^3 \\le 3n^3 + 7n \\le 10n^3$, så $" + xc("f","f(n)") + " = \\Theta(n^3)$.",
       {m: "$" + xc("f","f(n)") + " = \\Theta(n^{" + xc("d","3") + "})$, altså $" + xc("d","d") + " = " + xc("d","3") + "$ og $" + xc("k","k") + " = " + xc("k","0") + "$."},
-      "Steg 2: Regn ut c = log_b a. Regel: $(2^2)^x = 2^{2x}$.",
+      "Steg 2: Regn ut $c = \\log_b a$. Regel: $(2^2)^x = 2^{2x}$.",
       {m: "$" + xc("c","c") + " = \\log_{" + xc("b","4") + "} " + xc("a","32") + "$, der $4^{" + xc("c","c") + "} = " + xc("a","32") + "$"},
       {m: "$(2^2)^{" + xc("c","c") + "} = 2^{2" + xc("c","c") + "} = 2^5 \\quad\\Rightarrow\\quad 2" + xc("c","c") + " = 5 \\quad\\Rightarrow\\quad " + xc("c","c") + " = \\frac{5}{2}$"},
       "Steg 3: Sammenlign d og c. Her er $d > c$, så tilfelle 3. Betingelsen: $f(n) = \\Omega(n^{c+\\varepsilon})$ med $\\varepsilon > 0$. Velg $\\varepsilon = 0{,}5$.",
@@ -404,9 +404,9 @@ export const EXAM_CARDS_PART_2 = [
   },
   {
     id: "e21d-7", lecture: 3, theme: 2, year: 2021, term: "desember 2021", oppg: 7,
-    title: "Iterasjon med teleskopsum: T(n) = T(n−1) + lg(n/(n−1))", source: SRC_21D,
+    title: "Iterasjon med teleskopsum: $T(n) = T(n-1) + \\lg\\frac{n}{n-1}$", source: SRC_21D,
     text: ["Løs følgende rekurrens eksakt, med iterasjonsmetoden:", "T(1) = 0", "T(n) = T(n−1) + lg n/(n−1)   (n > 1)", "Oppgi svaret uten bruk av asymptotisk notasjon. Vis fremgangsmåten, og verifiser løsningen med induksjon."],
-    note: "Rettelse/tolkning: oppgaven skriver lg n/(n−1). Fasiten tolker det som lg(n/(n−1)) = lg n − lg(n−1). Bare den tolkningen gir en teleskopsum, så den brukes her. Teksten over er den originale.",
+    note: "Rettelse/tolkning: oppgaven skriver $\\lg n/(n-1)$. Fasiten tolker det som $\\lg\\frac{n}{n-1} = \\lg n - \\lg(n-1)$. Bare den tolkningen gir en teleskopsum, så den brukes her. Teksten over er den originale.",
     ownOptions: true,
     options: [{ t: "$T(n) = \\lg n$", ok: true }, { t: "$T(n) = n\\lg n$", ok: false }, { t: "$T(n) = n - 1$", ok: false }, { t: "$T(n) = \\lg^2 n$", ok: false }],
     steps: [
