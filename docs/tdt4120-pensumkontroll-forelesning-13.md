@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 13 (NP-kompletthet)
 
-**Status: godkjent av Julie 2026-11-30 med dokumenterte avvik.** Lokalt committet i små commits, ikke pushet. Forelesning 14 er ikke startet.
+**Status: godkjent av Julie 2026-12-01 med dokumenterte avvik.** Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet). Lokalt committet i små commits, ikke pushet. Forelesning 14 er ikke startet.
 
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 24).
 
@@ -12,6 +12,7 @@ Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarde
 - **Eksamensforelesningen 2026** (student, bare bilder): sidene 500–514 er rendret og sett. Lysbildet «Skisse under antakelsen P ≠ NP» (side 510) tegner NPC som skjæringen av NP og NP-hard. Side 508 har Karp-reduksjonen med «x er en ja-instans ⇔ f(x) er en ja-instans». Side 514 er læringsmål N1–N6 for forelesning 14.
 - **Tidligere eksamener med løsningsforslag**: oppgavenumrene er kontrollert ved å rendere oppgavesiden. 2017 aug. side 4 (flyt er oppgave 9, P ⊆ co-NP er oppgave 10). 2024 aug. side 3 (Lurvik er oppgave 18). 2019 aug. side 3 (Gløgsund er oppgave 14). 2025 des. side 5 (K3,3, oppgave 20).
 - **Øving 13** (INGInious og `lf-13.pdf`): alle 22 spørsmål er lest.
+- **Lysark-PDF for inndelingen** (lokal fil `3.semester/Algdat/forelesn13.pdf`, 242 sider): side 5 er foreleserens egen inndeling: 1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet. Tekstlagene for alle sidene er lest med PDFKit. Inndelingen er rekkefølgen i Studienotater.
 
 ## Mengdediagrammene
 
@@ -24,6 +25,19 @@ Figuren `N13Scenarier` (`forelesning-13/lec13-figurer.tsx`) er tegnet med eksakt
 - **CLIQUE** (beslutning) er et punkt i NPC. **MAX-CLIQUE** (optimering) er ikke et språk, og står ikke i figuren.
 - **co-NP** står i tabellen og i teksten, men ikke som område i figuren.
 
+## Struktur etter forelesnings-PDF-en
+
+Temanavnene og rekkefølgen er foreleserens egen inndeling (PDF side 5). Pensumheftet bestemmer hva som må dekkes, og de tre seksjonene under er det som er lagt inn i hvert tema.
+
+| Tema | PDF-seksjon (lysarkets sider) | Innhold |
+|---|---|---|
+| 1. Reduksjon | 1. Reduksjon (5–84) | Skattekistene (animasjon), reduksjonsflyt, beslutning fra optimering (HAS-SHORT-PATH), HAM-CYCLE til LONG-PATH (animasjon), matching til hamiltonsykel (animasjon). Til slutt: input, koding og ryggsekk (pensum, ikke i lysarkenes innhold) |
+| 2. Verifikasjon | 2. Verifikasjon (85–118) | NP og co-NP, sertifikat, VERIFY-SHORT/LONG-PATH (animasjon), formelt språk, tabell for P, NP og co-NP |
+| 3. Kompletthet | 3. Kompletthet (119–165) | Universalnøkkel (animasjon), NP-hard og NPC, scenarier for P og NP, Karp-reduksjonen mot det tomme språket, fast fremgangsmåte for NPC-bevis, LONG-PATH som eksempel, hva vi vet og ikke vet |
+| 4. Nyansering | 4. Nyansering (167–188) | Relasjoner og vitnerelasjon, søk, beslutning og optimering, terskling, søk med beslutning (FIND-PATH), binærsøk på verdiområdet (animasjon), FNP, faktorisering, MAX-CLIQUE mot CLIQUE |
+| 5. Oppfyllbarhet | 5. Oppfyllbarhet (189–241) | CIRCUIT-SAT, CIRCUIT-SAT i NP, Cook-Levin-ideen |
+| 6. Eksamensrepetisjon | ikke i PDF | Oppsummering av begreper, klasser, fremgangsmåte og eksamensfeller. Ikke en del av lysarkene |
+
 ## Pensumdekning
 
 | Mål | Innhold (original ordlyd, pensumheftet) | Tema | Hvordan det undervises |
@@ -31,38 +45,43 @@ Figuren `N13Scenarier` (`forelesning-13/lec13-figurer.tsx`) er tegnet med eksakt
 | M1 | Forstå koding (encoding) av en instans | 1 | Nabomatrisen som 9 bits |
 | M2 | Forstå hvorfor løsningen på det binære ryggsekkproblemet ikke er polynomisk | 1 | W i bits, Θ(nW) |
 | M3 | Forstå forskjellen på konkrete og abstrakte problemer | 1 | Regler og eksempel: graf (abstrakt) og nabomatrise (konkret) |
-| M4 | Forstå representasjonen av beslutningsproblemer som formelle språk | 1, 3 | L = {x: svar ja}, x ∈ L |
-| M5 | Forstå definisjonen av klassene P, NP og co-NP | 4 | Tabell med eksempler, og regler |
-| M6 | Forstå redusibilitets-relasjonen som relativ vanskegrad | 5 | Skattekistene, pilretningen, reduksjonsfigur |
-| M7 ! | Forstå definisjonen av NP-hardhet og NP-kompletthet | 6, 8 | Definisjoner, figur og fire steg |
-| M8 | Forstå forholdet mellom NP-hardhet/NP-kompletthet og ulike problemtyper | 2, 6 | Søk, beslutning, optimering, og MAX-CLIQUE mot CLIQUE |
-| M9 | Forstå den konvensjonelle hypotesen om forholdet mellom P, NP og NPC | 6 | Hypotesen er P ≠ NP, ikke bevist. To scenarier |
-| M10 | Forstå reduksjon begge veier mellom optimering og terskling | 2 | Terskling og binærsøk |
-| M11 | Forstå reduksjon begge veier mellom søk og beslutning | 2, 8 | FIND-PATH-variantene, og fire steg |
-| M12 | Forstå beviset for at CIRCUIT-SAT er NP-komplett | 7 | Krets og Cook-Levin-ideen. Ikke detaljene, som målet krever |
+| M4 | Forstå representasjonen av beslutningsproblemer som formelle språk | 1, 2 | Beslutningsproblemet i tema 1, formelt språk i tema 2: L = {x: svar ja}, x ∈ L |
+| M5 | Forstå definisjonen av klassene P, NP og co-NP | 2 | Tabell med eksempler, og regler |
+| M6 | Forstå redusibilitets-relasjonen som relativ vanskegrad | 1 | Skattekistene (animasjon), pilretningen, reduksjonsfigur |
+| M7 ! | Forstå definisjonen av NP-hardhet og NP-kompletthet | 3 | Universalnøkkel (animasjon), definisjoner, figur og fire steg |
+| M8 | Forstå forholdet mellom NP-hardhet/NP-kompletthet og ulike problemtyper | 4 | Søk, beslutning, optimering, og MAX-CLIQUE mot CLIQUE |
+| M9 | Forstå den konvensjonelle hypotesen om forholdet mellom P, NP og NPC | 3 | Hypotesen er P ≠ NP, ikke bevist. To scenarier |
+| M10 | Forstå reduksjon begge veier mellom optimering og terskling | 4 | Terskling og binærsøk |
+| M11 | Forstå reduksjon begge veier mellom søk og beslutning | 4 | FIND-PATH-variantene, og fire steg |
+| M12 | Forstå beviset for at CIRCUIT-SAT er NP-komplett | 5 | Krets og Cook-Levin-ideen. Ikke detaljene, som målet krever |
 
 **Dybde.** M5–M10 er gjennomgått med definisjon og figur. M12 er gjennomgått med ideen, ikke detaljene, slik målet krever.
 
-**Ikke med i forelesning 13:** NP-kompletthetsbevisene for SAT, 3-CNF-SAT, CLIQUE, VERTEX-COVER, HAM-CYCLE, TSP og SUBSET-SUM (N1–N6, forelesning 14). HAM-CYCLE-reduksjonen i tema 5 og 8 brukes som eksempel på metoden.
+**Ikke med i forelesning 13:** NP-kompletthetsbevisene for SAT, 3-CNF-SAT, CLIQUE, VERTEX-COVER, HAM-CYCLE, TSP og SUBSET-SUM (N1–N6, forelesning 14). HAM-CYCLE-reduksjonen i tema 1 og 3 brukes som eksempel på metoden.
 
 ## Eksamenskort og øvingskort
 
 | Kort | Oppgave (kontrollert) | Tema | Kontroll |
 |---|---|---|---|
 | `e24a-9` | 2024 aug. 9: binær ryggsekk | 1 | Mot losn |
-| `e22a-8` | 2022 aug. 8: sertifikater | 3 | Mot losn |
-| `o2b-4` | Øving 2b, spørsmål 4: verifisering mot søk | 3 | Støttekort fra forelesning 2b |
-| `e19a-gl` | 2019 aug. 14: komplementet til HAM-CYCLE | 4 | Mot losn. Oppgavenummer 14 bekreftet |
-| `e17a-10` | 2017 aug. 10: P ⊆ co-NP | 4 | Mot losn. Oppgavenummer 10 bekreftet |
-| `e21a-9` | 2021 aug. 9: Lurvik og reduksjonsretningen | 5 | Mot losn |
-| `e24a-ab` | 2024 aug. 18: Lurviks reduksjoner A til B og B til A | 5 | Mot losn. Oppgavenummer 18 bekreftet |
-| `e24d-13` | 2024 des. 13: Lurvik og SUBSET-SUM | 5 | Mot losn |
-| `e25d-20` | 2025 des. 20: grafhomomorfi til K3,3 | 6 | Mot losn: bipartitt gir polynomisk. Figuren er kontrollert mot originalen |
-| `e26a-12` | 2026 aug. 12: NP-hardhet og NP-kompletthet | 6 | Tekst mot eksamen, løsning mot losn |
-| `e23a-6` | 2023 aug. 6: konsekvensen av polynomisk NPC-løser | 6 | Mot losn: P = NP |
-| `e18a-5` | 2018 aug. 5: (ii) følger av (i) | 8 | Mot losn: transitivitet |
-| `ov13-2` … `ov13-21` | Øving 13, flervalgsspørsmål 2–7, 9, 14–21 | 9 | Mot lf-13 |
-| `ov13-12` | Øving 13, spørsmål 12: stavkapping er NP-hardt | 9 | Mot lf-13. Svaralternativene er laget for kortet |
+| `e21a-9` | 2021 aug. 9: Lurvik og reduksjonsretningen | 1 | Mot losn |
+| `e24a-ab` | 2024 aug. 18: Lurviks reduksjoner A til B og B til A | 1 | Mot losn. Oppgavenummer 18 bekreftet |
+| `e24d-13` | 2024 des. 13: Lurvik og SUBSET-SUM | 1 | Mot losn |
+| `e22a-8` | 2022 aug. 8: sertifikater | 2 | Mot losn |
+| `o2b-4` | Øving 2b, spørsmål 4: verifisering mot søk | 2 | Støttekort fra forelesning 2b |
+| `e19a-gl` | 2019 aug. 14: komplementet til HAM-CYCLE | 2 | Mot losn. Oppgavenummer 14 bekreftet |
+| `e17a-10` | 2017 aug. 10: P ⊆ co-NP | 2 | Mot losn. Oppgavenummer 10 bekreftet |
+| `e25d-20` | 2025 des. 20: grafhomomorfi til K3,3 | 3 | Mot losn: bipartitt gir polynomisk. Figuren er kontrollert mot originalen |
+| `e26a-12` | 2026 aug. 12: NP-hardhet og NP-kompletthet | 3 | Tekst mot eksamen, løsning mot losn |
+| `e23a-6` | 2023 aug. 6: konsekvensen av polynomisk NPC-løser | 3 | Mot losn: P = NP |
+| `e18a-5` | 2018 aug. 5: (ii) følger av (i) | 3 | Mot losn: transitivitet |
+| `ov13-2`, `ov13-3`, `ov13-4` | Øving 13, grunnleggende NPC | 3 | Mot lf-13 |
+| `ov13-5`, `ov13-7`, `ov13-9` | Øving 13: konkrete og abstrakte problemer, koding, ryggsekk | 1 | Mot lf-13 |
+| `ov13-14`, `ov13-18`, `ov13-19` | Øving 13: klasser, P og NP | 2 | Mot lf-13 |
+| `ov13-15` | Øving 13: NP-reduksjon og NP-hardt | 1 | Mot lf-13 |
+| `ov13-6`, `ov13-16`, `ov13-17` | Øving 13: optimering, terskling og søk | 4 | Mot lf-13 |
+| `ov13-12` | Øving 13, spørsmål 12: stavkapping er NP-hardt | 3 | Mot lf-13. Svaralternativene er laget for kortet |
+| `ov13-20`, `ov13-21` | Øving 13: NP-hardt og NPC | 3 | Mot lf-13 |
 
 **Svaralternativer er laget for kortet** der eksamensoppgaven er fritekst. Dette er merket på hvert kort.
 
@@ -92,12 +111,18 @@ Disse er gjort etter konkret tillatelse, og er dokumentert i pensumkontrollen fo
 10. **Mørk modus** er sjekket på temaene 1, 2, 3, 5, 6 og 8 (figurer og tabeller). Ikke alle steg i alle temaer.
 11. **Algoritmebanken:** oppføringene for forelesning 13 er gjennomgått i tekst. CIRCUIT-SAT og listen er sett visuelt. De øvrige er ikke sett som skjermbilder.
 12. **Øving 13:** spørsmålene 1, 8, 10, 11, 13 og 22 har ikke kort (se over).
+13. **Nye animasjoner:** skattekistene (tema 1, lysark 17–23), matching til hamiltonsykel (tema 1, lysark 74–83), universalnøkkelen (tema 3, lysark 120–125 og 156–165) og binærsøk på verdiområdet (tema 4, lysark 172–176). Lysarkene viser dem som en rekke lysbilder eller kode. Animasjonene følger samme rekkefølge og samme tekst som lysarkene, og er laget for Studienotater. De er ikke kopier av lysarkbildene. Matching-gadgeten er en forenklet gjengivelse: rader, stubber og matching-kantene følger lysarkene, men stubbenes nøyaktige kobling er ikke tegnet som i lysarkene.
+14. **Maks-flyt til matching** (lysark 34–38) er ikke animert her. Det er allerede dekket i forelesning 12 (L11 og L13).
+15. **Lysark 172 og 175** er punktlister, og er tatt inn i teksten og i animasjonen. Lysark 173–174 og 176 er pseudokode, som er vist i temaet.
+16. **Eksamensrepetisjon** (tema 6) er ikke en del av lysarkene. Den er plassert etter de fem temaene i PDF-en, og er merket som oppsummering.
 
 ## Kontroller
 
 - **Build:** `npm run build` passerer.
 - **Lint:** `npm run lint` gir 0 feil og 4 kjente advarsler i forelesning 1 og 3.
-- **Tester:** `npm test` gir 100 av 100.
+- **Tester:** `npm test` gir 113 av 113.
+- **Kort:** de 28 kortene vises under de nye temaene: 8 under tema 1, 7 under tema 2, 10 under tema 3, 3 under tema 4 og ingen under tema 5. Kortene i forelesning 13 er de samme som før.
+- **Nettleser:** temaene 1–6 lastes uten feil. Hvert tema har sin læringsmålboks. Alle fire animasjonene er kontrollert automatisk på alle steg, i lys og mørk modus. Visuelt er alle steg sjekket i lys modus, og utvalgte steg i mørk modus. Høyden er lik i alle steg, med 1 px avrunding i HAM-CYCLE-simuleringen som ikke er endret. Automatisk geometrikontroll (tekst mot linjer, piler, lokk, nøkler og intervaller, tekst mot tekst, noder mot bokser og utenfor svgen) er ren på alle steg. Kontrollen er testet ved å flytte inn overlapp og sjekke at den blir rapportert. Noder og bokser har egne roller i kontrollen, slik at en node over en boks blir funnet.
 - **Nettleser, Mac (1440 × 900):** temaene 1–10 er lastet med full sideinnlasting. Begge mengdediagrammene er sett i lys og mørk modus.
 - **Nettleser, liggende iPad (1180 × 820):** temaene 5 og 6 er kontrollert. Ingen vannrett overflyt.
 - **Nettleser, 375 px:** temaene 3, 5 og 8 er kontrollert. Ingen overflyt.
