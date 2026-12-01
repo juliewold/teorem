@@ -17,7 +17,7 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 |---|---|
 | 1 Algoritmer og kompleksitet | Ferdig og lokalt committet. Venter på Julies gjennomgang. Referansestandard. |
 | 2 | Ikke startet. Til slutt, etter 3–14. |
-| 3 Splitt og hersk | Revidert 2026-11-29: simuleringene er godkjent, rekursjonstrær og masterteorem er omarbeidet, pensumkontrollen er fullført (se `docs/tdt4120-pensumkontroll-forelesning-3.md`). Klar for Julies godkjenning. |
+| 3 Splitt og hersk | Godkjent av Julie 2026-12-01 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-3.md`. Lysark 96–243 og eksamen 2017 er ikke kontrollert. |
 | 4 Rangering i lineær tid | Ferdig for Julies gjennomgang 2026-11-29. Lokalt committet, ikke pushet. Kilder, øving 4 og eksamenskort er kontrollert (se `docs/tdt4120-pensumkontroll-forelesning-4.md`). |
 | 5 Rotfestede trestrukturer | Godkjent av Julie 2026-11-29. Pensumkontroll, gjenstående avvik og kontroller: `docs/tdt4120-pensumkontroll-forelesning-5.md`. |
 | 6 Dynamisk programmering | Godkjent av Julie 2026-12-02 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-6.md`. |
@@ -95,6 +95,8 @@ Disse kravene gjelder alle forelesningene, også de som ikke er startet. Ved kon
 
 8. **Steg-for-steg-figurer viser utviklingen.** Hvert steg viser det som faktisk skjer i konstruksjonen eller reduksjonen. Elementer kommer til, endres eller dempes, og den ferdige konstruksjonen vises ikke i første steg. Tilstanden samsvarer med forklaringen, og hvert steg kontrolleres visuelt i lys og mørk modus, i tillegg til den automatiske kontrollen (visuell standard, avsnitt 28).
    følger foreleserens egen inndeling, og det er ikke en egen oppsummering per tema.
+
+9. **Gjennomregnede eksempler har fem deler** (2026-12-01). Hvert eksempel har oppgaven, hva vi skal finne, fullstendig steg-for-steg-løsning med alle mellomregninger, et tydelig markert endelig svar, og en kort forklaring på hvorfor vi er ferdige. Rekursjonstrær viser hele overgangen fra konkrete tall til generell formel: kall per nivå, størrelse, kostnad per kall og per nivå, antall nivåer, blader, total og generell formel. Formler brukes bare under forutsetningene de gjelder for (`n/b^i` gjelder ikke når delene har størrelse `n − 1`).
 
 Dette er standarden for de øvrige forelesningene når de kontrolleres senere. Forelesning 13 er bygd etter den.
 
@@ -462,3 +464,11 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Verstefall, amortisert og gjennomsnitt skilles i en tabell.** Samme innsetting kan være Θ(n) i verstefall og Θ(1) amortisert.
 - **Eksamenskort som bruker en tabell i fritekst.** Kortene viser tabellen før og etter hvert steg, slik at en tabell med indekser kan følges.
 - **Mørk modus.** Den gule forklaringsboksen og den aktive kodelinjen trenger egne farger i mørk modus, fordi lys tekst på lys gul bakgrunn ikke er lesbar.
+
+## Erfaringer fra forelesning 3 (pedagogisk, 2026-12-01)
+
+- **Konkrete tall før formelen, i tre nivåer.** Samme rekurrens vises som konkret verdi (T(4) = 4), eksakt formel (T(n) = n) og asymptotisk kjøretid (Θ(n)). Det er forskjellen elever ofte ikke ser.
+- **Gjennomregnet overgang i rekursjonstreet.** En nivåtabell med én rad per nivå gjør mønsteret synlig. Den generelle formelen kommer etterpå, og den gjelder bare under riktig forutsetning.
+- **Feilslutning vises med lysarkets eksempel.** «Gitt T(n−1) = O(1), da er T(n) = O(1)» er feil, fordi konstanten vokser. Riktig bevis velger en konkret konstant.
+- **Ulike delproblemer krever tre verktøy.** Rekursjonstre, substitusjon med en konstant `c`, og masterteoremets begrensninger står i samme tema, med ett eksempel hver.
+- **Ligningssett løses ved innsetting først.** Når to rekurrenser henger sammen, settes den ene inn i den andre før masterteoremet brukes.
