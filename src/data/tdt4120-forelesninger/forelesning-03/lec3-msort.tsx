@@ -180,11 +180,11 @@ export function msStepsNew() {
       arrow = { side: takeL ? "L" : "R", idx: takeL ? i - 1 : j - 1, to: kpos, node: mp, color: takeL ? COL.L : COL.R };
       snap({
         lines: takeL ? ["M2", "M3", "M4", "M5"] : ["M2", "M3", "M6", "M7"],
-        eq: "L[i] ≤ R[j]?",
+        eq: "[[L:L]][[[i:i]]] ≤ [[R:R]][[[j:j]]]?",
         txt: `[[bi:${shownL}]] ≤ [[bj:${shownR}]]   ${takeL ? "Ja" : "Nei"}`,
         note: takeL
-          ? `Flytt [[bL:${v}]] til plass [[ik:${k}]] i A. Pekeren i går fra [[ii:${fromIdx}]] til [[ii:${i + 1}]].`
-          : `Flytt [[bR:${v}]] til plass [[ik:${k}]] i A. Pekeren j går fra [[ij:${fromIdx}]] til [[ij:${j + 1}]].`
+          ? `Flytt [[bL:${v}]] til plass [[ik:${k}]] i A. Pekeren [[i:i]] går fra [[ii:${fromIdx}]] til [[ii:${i + 1}]].`
+          : `Flytt [[bR:${v}]] til plass [[ik:${k}]] i A. Pekeren [[j:j]] går fra [[ij:${fromIdx}]] til [[ij:${j + 1}]].`
       });
       arrow = null;
     }
