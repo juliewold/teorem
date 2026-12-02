@@ -148,28 +148,6 @@ function PensumListe({ direkteSeksjon }: { direkteSeksjon?: string }) {
         <button type="button" onClick={lukkAlle}>Lukk alle</button>
       </div>
 
-      <Seksjon id="pensum-overordnede" nr="X" tittel="Overordnede læringsmål" undertittel="Gjelder hele emnet, ikke en bestemt forelesning."
-        antall={OVERORDNEDE_MAL.length} farge={NOYTRAL} aapen={aapneSeksjoner.has("pensum-overordnede")} onToggle={() => toggleSeksjon("pensum-overordnede")}>
-        {GRUPPER_OVERORDNET.map(g => (
-          <div key={g} className="pens-undergruppe">
-            <h4 className="pens-undertittel">{g}</h4>
-            {malListe(OVERORDNEDE_MAL.filter(m => m.gruppe === g))}
-          </div>
-        ))}
-      </Seksjon>
-
-      <Seksjon id="pensum-generelle" nr="Z" tittel="Gjelder alle algoritmer, datastrukturer og problemer (Z1–Z10)"
-        undertittel="Disse gjelder hver forelesning (side v i pensumheftet), og forklares her én gang. Z1–Z6 gjelder algoritmer, Z7–Z8 datastrukturer og Z9–Z10 problemer."
-        antall={GENERELLE_MAL.length} farge={NOYTRAL} aapen={aapneSeksjoner.has("pensum-generelle")} onToggle={() => toggleSeksjon("pensum-generelle")}>
-        {malListe(GENERELLE_MAL)}
-      </Seksjon>
-
-      <Seksjon id="pensum-forkunnskaper" nr="Y" tittel="Forkunnskaper (Y1–Y12)"
-        undertittel="Anbefalt bakgrunn. Disse antas i hovedsak kjent, og er mest selvstudium. De spørres sjelden direkte på eksamen. Y6 er prioritert."
-        antall={FORKUNNSKAPER.length} farge={NOYTRAL} aapen={aapneSeksjoner.has("pensum-forkunnskaper")} onToggle={() => toggleSeksjon("pensum-forkunnskaper")}>
-        {malListe(FORKUNNSKAPER)}
-      </Seksjon>
-
       {HOVED.map(k => forelesning(k, false))}
 
       {STOTTE.length > 0 && (
@@ -179,6 +157,32 @@ function PensumListe({ direkteSeksjon }: { direkteSeksjon?: string }) {
           {STOTTE.map(k => forelesning(k, true))}
         </section>
       )}
+
+      <section aria-labelledby="pensum-generelle-overskrift">
+        <h2 id="pensum-generelle-overskrift">Generelle læringsmål</h2>
+
+        <Seksjon id="pensum-overordnede" nr="X" tittel="Overordnede læringsmål" undertittel="Gjelder hele emnet, ikke en bestemt forelesning."
+          antall={OVERORDNEDE_MAL.length} farge={NOYTRAL} aapen={aapneSeksjoner.has("pensum-overordnede")} onToggle={() => toggleSeksjon("pensum-overordnede")}>
+          {GRUPPER_OVERORDNET.map(g => (
+            <div key={g} className="pens-undergruppe">
+              <h4 className="pens-undertittel">{g}</h4>
+              {malListe(OVERORDNEDE_MAL.filter(m => m.gruppe === g))}
+            </div>
+          ))}
+        </Seksjon>
+
+        <Seksjon id="pensum-generelle" nr="Z" tittel="Gjelder alle algoritmer, datastrukturer og problemer (Z1–Z10)"
+          undertittel="Disse gjelder hver forelesning (side v i pensumheftet), og forklares her én gang. Z1–Z6 gjelder algoritmer, Z7–Z8 datastrukturer og Z9–Z10 problemer."
+          antall={GENERELLE_MAL.length} farge={NOYTRAL} aapen={aapneSeksjoner.has("pensum-generelle")} onToggle={() => toggleSeksjon("pensum-generelle")}>
+          {malListe(GENERELLE_MAL)}
+        </Seksjon>
+
+        <Seksjon id="pensum-forkunnskaper" nr="Y" tittel="Forkunnskaper (Y1–Y12)"
+          undertittel="Anbefalt bakgrunn. Disse antas i hovedsak kjent, og er mest selvstudium. De spørres sjelden direkte på eksamen. Y6 er prioritert."
+          antall={FORKUNNSKAPER.length} farge={NOYTRAL} aapen={aapneSeksjoner.has("pensum-forkunnskaper")} onToggle={() => toggleSeksjon("pensum-forkunnskaper")}>
+          {malListe(FORKUNNSKAPER)}
+        </Seksjon>
+      </section>
 
       <button type="button" className="pensum-topp" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>↑ Til toppen</button>
     </div>
