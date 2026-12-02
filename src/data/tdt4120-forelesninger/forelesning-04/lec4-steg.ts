@@ -5,6 +5,12 @@
 // og fig (tilstanden til figuren i steget).
 // Pseudokoden er lysarkets (forelesn04_kort.pdf). Navn og linjenumre er de samme som på lysarkene.
 
+// Markup i den gule boksen, slik som i Insertion-Sort (forelesning 1): {{K:v}} er en verdi-firkant i farge K,
+// {{pK:v}} er en indeks-pille i farge K. Som i variabelpanelet er p, q, r, i, j og k piller, og x, n og key er firkanter.
+// Farger: b nøytral, g grønn (på sin plass), x rosa (pivot), i blå (lav del), key lilla (høy del), j oransje (flyttes).
+const ix = (k, v) => `{{p${k}:${v}}}`;
+const vb = (k, v) => `{{${k}:${v}}}`;
+
 // ============ Kodelinjer (lysarkene, sider 41, 129, 141, 157–162) ============
 
 export const CS_CODE = [
@@ -136,7 +142,7 @@ export function rsSteps(A0 = RS_A, i0 = RS_I, seeds = RS_SEEDS) {
       line: "1",
       // Bare den grenen som faktisk tas vises, slik som i Insertion-Sort (lysark 1): grønn ved sann, rød ved usann.
       nxt: p === r ? [{ n: "2", c: "ja", tag: "sant → return" }] : [{ n: "3", c: "nei", tag: "usant → partisjonér" }],
-      eq: `p == r?   ${p} == ${r}`,
+      eq: `${ix('p', p)} == ${ix('r', r)}?`,
       txt: p === r ? "Bare ett element igjen. Det må være det vi leter etter." : `Mer enn ett element. Vi fortsetter.`,
       cond: p === r ? "Ja" : "Nei",
       vars: varsOf(p, r, i, null, null),
@@ -145,8 +151,8 @@ export function rsSteps(A0 = RS_A, i0 = RS_I, seeds = RS_SEEDS) {
     });
     if (p === r) {
       push({
-        line: "2", eq: `return A[${p}] = ${A[p - 1]}`,
-        txt: `Det ${i}. minste elementet er ${A[p - 1]}.`,
+        line: "2", eq: `return A[${ix('p', p)}] = ${vb('g', A[p - 1])}`,
+        txt: `Det ${ix('i', i)}. minste elementet er ${vb('g', A[p - 1])}.`,
         vars: varsOf(p, r, i, null, null), counters: [["Kall", depth + 1]],
         fig: mk(p, r, i, { done: p, drop: dropOf(p, r) })
       });
@@ -156,16 +162,16 @@ export function rsSteps(A0 = RS_A, i0 = RS_I, seeds = RS_SEEDS) {
     // Rand-Partition: velg tilfeldig indeks, bytt med A[r], partisjoner
     const pick = seeds[seedPos++];
     push({
-      line: "3", eq: `Random(${p}, ${r}) = ${pick}   ⇒   pivot = A[${pick}] = ${A[pick - 1]}`,
-      txt: `Det tilfeldige valget er indeks ${pick}. Pivot skal stå på plass r før partisjonen.`,
+      line: "3", eq: `Random(${ix('p', p)}, ${ix('r', r)}) = ${ix('x', pick)}   ⇒   pivot = A[${ix('x', pick)}] = ${vb('x', A[pick - 1])}`,
+      txt: `Det tilfeldige valget er indeks ${ix('x', pick)}. Pivot skal stå på plass ${ix('r', r)} før partisjonen.`,
       vars: varsOf(p, r, i, null, null, [["x", A[pick - 1], "x"]]), counters: [["Kall", depth + 1]],
       fig: mk(p, r, i, { pivot: pick, drop: dropOf(p, r) })
     });
     if (pick !== r) {
       [A[pick - 1], A[r - 1]] = [A[r - 1], A[pick - 1]];
       push({
-        line: "3", eq: `bytt A[${r}] med A[${pick}]`,
-        txt: `Pivot ${A[r - 1]} står nå på plass ${r}. Partisjonen er den samme som i Quicksort.`,
+        line: "3", eq: `bytt A[${ix('r', r)}] med A[${ix('x', pick)}]`,
+        txt: `Pivot ${vb('x', A[r - 1])} står nå på plass ${ix('r', r)}. Partisjonen er den samme som i Quicksort.`,
         vars: varsOf(p, r, i, null, null, [["x", A[r - 1], "x"]]), counters: [["Kall", depth + 1]],
         fig: mk(p, r, i, { pivot: r, swap: [pick, r], drop: dropOf(p, r) })
       });
@@ -176,8 +182,8 @@ export function rsSteps(A0 = RS_A, i0 = RS_I, seeds = RS_SEEDS) {
     for (let j = p; j <= r - 1; j++) {
       const yes = A[j - 1] <= x;
       push({
-        line: "3", eq: `A[${j}] ≤ x?   ${A[j - 1]} ≤ ${x}`,
-        txt: yes ? `Ja. ${A[j - 1]} hører til den lave delen.` : `Nei. ${A[j - 1]} er større enn pivot, og blir værende til høyre.`,
+        line: "3", eq: `A[${ix('j', j)}] = ${vb('j', A[j - 1])} ≤ ${vb('x', x)}?`,
+        txt: yes ? `Ja. ${vb('j', A[j - 1])} hører til den lave delen.` : `Nei. ${vb('j', A[j - 1])} er større enn pivot, og blir værende til høyre.`,
         cond: yes ? "Ja" : "Nei",
         vars: varsOf(p, r, i, null, null, [["x", x, "x"], ["j", j, "j"]]), counters: [["Kall", depth + 1]],
         fig: mk(p, r, i, { pivot: r, j, le: rangeOf(p, ip), gt: rangeOf(ip + 1, j - 1), drop: dropOf(p, r) })
@@ -187,8 +193,8 @@ export function rsSteps(A0 = RS_A, i0 = RS_I, seeds = RS_SEEDS) {
         if (ip !== j) {
           [A[ip - 1], A[j - 1]] = [A[j - 1], A[ip - 1]];
           push({
-            line: "3", eq: `bytt A[${ip}] med A[${j}]`,
-            txt: `Den lave delen vokser. ${A[ip - 1]} flyttes til venstre.`,
+            line: "3", eq: `bytt A[${ix('b', ip)}] med A[${ix('j', j)}]`,
+            txt: `Den lave delen vokser. ${vb('i', A[ip - 1])} flyttes til venstre.`,
             vars: varsOf(p, r, i, null, null, [["x", x, "x"], ["j", j, "j"]]), counters: [["Kall", depth + 1]],
             fig: mk(p, r, i, { pivot: r, j, swap: [ip, j], le: rangeOf(p, ip), gt: rangeOf(ip + 1, j), drop: dropOf(p, r) })
           });
@@ -200,56 +206,56 @@ export function rsSteps(A0 = RS_A, i0 = RS_I, seeds = RS_SEEDS) {
     if (q !== r) {
       [A[q - 1], A[r - 1]] = [A[r - 1], A[q - 1]];
       push({
-        line: "3", eq: `bytt A[${q}] med A[${r}]`,
-        txt: `Pivot ${x} står på sin endelige plass ${q}. Alle til venstre er mindre, og alle til høyre er større.`,
+        line: "3", eq: `bytt A[${ix('q', q)}] med A[${ix('r', r)}]`,
+        txt: `Pivot ${vb('g', x)} står på sin endelige plass ${ix('q', q)}. Alle til venstre er mindre, og alle til høyre er større.`,
         vars: varsOf(p, r, i, q, null, [["x", x, "x"]]), counters: [["Kall", depth + 1]],
         fig: mk(p, r, i, { done: q, swap: [q, r], le: rangeOf(p, q - 1), gt: rangeOf(q + 1, r), drop: dropOf(p, r) })
       });
     }
     const k = q - p + 1;
     push({
-      line: "4", eq: `k = q − p + 1 = ${q} − ${p} + 1 = ${k}`,
-      txt: `Pivot er det ${k}. minste i A[${p} : ${r}].`,
+      line: "4", eq: `${ix('k', k)} = ${ix('q', q)} − ${ix('p', p)} + 1`,
+      txt: `Pivot er det ${ix('k', k)}. minste i A[${ix('p', p)} : ${ix('r', r)}].`,
       vars: varsOf(p, r, i, q, k), counters: [["Kall", depth + 1]],
       fig: mk(p, r, i, { done: q, le: rangeOf(p, q - 1), gt: rangeOf(q + 1, r), drop: dropOf(p, r) })
     });
     if (i === k) {
       push({
-        line: "5", nxt: [{ n: "6", c: "ja", tag: "ja → return" }], eq: `i == k?   ${i} == ${k}`,
+        line: "5", nxt: [{ n: "6", c: "ja", tag: "ja → return" }], eq: `${ix('i', i)} == ${ix('k', k)}?`,
         txt: `Pivot er det vi leter etter.`, cond: "Ja", vars: varsOf(p, r, i, q, k), counters: [["Kall", depth + 1]],
         fig: mk(p, r, i, { done: q, drop: dropOf(p, r) })
       });
       push({
-        line: "6", eq: `return A[${q}] = ${A[q - 1]}`, txt: `Svaret er ${A[q - 1]}.`,
+        line: "6", eq: `return A[${ix('q', q)}] = ${vb('g', A[q - 1])}`, txt: `Svaret er ${vb('g', A[q - 1])}.`,
         vars: varsOf(p, r, i, q, k), counters: [["Kall", depth + 1]],
         fig: mk(p, r, i, { done: q, drop: dropOf(p, r) })
       });
       return A[q - 1];
     }
     push({
-      line: "5", nxt: [{ n: "7", c: "nei", tag: "nei → sjekk venstre" }], eq: `i == k?   ${i} == ${k}`,
-      txt: `Nei. ${i} er ikke ${k}.`, cond: "Nei", vars: varsOf(p, r, i, q, k), counters: [["Kall", depth + 1]],
+      line: "5", nxt: [{ n: "7", c: "nei", tag: "nei → sjekk venstre" }], eq: `${ix('i', i)} == ${ix('k', k)}?`,
+      txt: `Nei. ${ix('i', i)} er ikke ${ix('k', k)}.`, cond: "Nei", vars: varsOf(p, r, i, q, k), counters: [["Kall", depth + 1]],
       fig: mk(p, r, i, { done: q, le: rangeOf(p, q - 1), gt: rangeOf(q + 1, r), drop: dropOf(p, r) })
     });
     if (i < k) {
       push({
-        line: "7", nxt: [{ n: "8", c: "ja", tag: "ja → venstre" }], eq: `i < k?   ${i} < ${k}`,
-        txt: `Det vi leter etter er mindre enn pivot. Vi fortsetter i venstre del A[${p} : ${q - 1}], og høyre del forkastes.`,
+        line: "7", nxt: [{ n: "8", c: "ja", tag: "ja → venstre" }], eq: `${ix('i', i)} < ${ix('k', k)}?`,
+        txt: `Det vi leter etter er mindre enn pivot. Vi fortsetter i venstre del A[${ix('p', p)} : ${ix('r', q - 1)}], og høyre del forkastes.`,
         cond: "Ja", vars: varsOf(p, r, i, q, k), counters: [["Kall", depth + 1]],
         fig: mk(p, r, i, { done: q, le: rangeOf(p, q - 1), gt: rangeOf(q + 1, r), drop: dropOf(p, r), dropSide: rangeOf(q + 1, r) })
       });
       return rec(p, q - 1, i, depth + 1);
     }
     push({
-      line: "7", nxt: [{ n: "9", c: "nei", tag: "nei → else" }], eq: `i < k?   ${i} < ${k}`,
-      txt: `Nei. ${i} er større enn ${k}, så svaret ligger i høyre del.`,
+      line: "7", nxt: [{ n: "9", c: "nei", tag: "nei → else" }], eq: `${ix('i', i)} < ${ix('k', k)}?`,
+      txt: `Nei. ${ix('i', i)} er større enn ${ix('k', k)}, så svaret ligger i høyre del.`,
       cond: "Nei", vars: varsOf(p, r, i, q, k), counters: [["Kall", depth + 1]],
       fig: mk(p, r, i, { done: q, le: rangeOf(p, q - 1), gt: rangeOf(q + 1, r), drop: dropOf(p, r) })
     });
     const i2 = i - k;
     push({
-      line: "9", nxt: [], eq: `i − k = ${i} − ${k} = ${i2}`,
-      txt: `Pivot og de ${k} minste forkastes. Rangen går fra ${i} til ${i2} i høyre del A[${q + 1} : ${r}].`,
+      line: "9", nxt: [], eq: `${ix('i', i)} − ${ix('k', k)} = ${ix('i', i2)}`,
+      txt: `Pivot og de ${ix('k', k)} minste forkastes. Rangen går fra ${ix('i', i)} til ${ix('i', i2)} i høyre del A[${ix('p', q + 1)} : ${ix('r', r)}].`,
       cond: "", vars: varsOf(q + 1, r, i2, q, k), counters: [["Kall", depth + 1]],
       fig: mk(q + 1, r, i2, { done: q, le: rangeOf(p, q - 1), gt: rangeOf(q + 1, r), drop: dropOf(q + 1, r), dropSide: rangeOf(p, q - 1), rankFrom: i }),
     });
@@ -269,12 +275,24 @@ export function rsSteps(A0 = RS_A, i0 = RS_I, seeds = RS_SEEDS) {
   }
 
   push({
-    line: null, eq: `RS(A, 1, ${A.length}, ${i0}):   finn det ${i0}. minste tallet`,
+    line: null, eq: `RS(A, ${ix('p', 1)}, ${ix('r', A.length)}, ${ix('i', i0)}):   finn det ${ix('i', i0)}. minste tallet`,
     txt: `Vi søker i hele arrayet. Svaret blir det tallet vi returnerer.`,
     vars: [["p", 1, "p"], ["r", A.length, "r"], ["i", i0, "i"]], counters: [["Kall", 1]],
     fig: mk(1, A.length, i0, {})
   });
   const result = rec(1, A.length, i0, 0);
+  // Siste steg: Ferdig. Det algoritmen skulle finne er rang i0 i hele A. Den lokale rangen i siste delarray kan være en annen.
+  const last = out[out.length - 1];
+  const lokal = last.vars.find(v => v[0] === "i")[1];
+  // Figuren viser hele arrayet, med svaret grønt, og ingen pekere (p og r gjelder bare det siste delarrayet).
+  const svarPos = A.indexOf(result) + 1;
+  Object.assign(last, {
+    final: true,
+    eq: `Det ${ix('i', i0)}. minste tallet er ${vb('g', result)}`,
+    txt: lokal === i0 ? `Svaret er ${vb('g', result)}.` : `I siste delarray var den lokale rangen ${ix('i', lokal)}. Svaret gjelder hele A, så det er ${vb('g', result)} som returneres.`,
+    vars: [["i", i0, "i"]],
+    fig: mk(undefined, undefined, i0, { done: svarPos })
+  });
   out.result = result;
   return out;
 }
@@ -306,8 +324,8 @@ export function csSteps(A0 = CS_A, k = CS_K) {
   const vars = (extra) => [["n", n, "n"], ["k", k, "k"], ...(extra || [])];
 
   push({
-    line: "1", eq: `C[0 : ${k}] = 0,   B[1 : ${n}] er tom`,
-    txt: "Vi lager en teller-tabell C med en plass for hver verdi 0 til k, og en tom tabell B for resultatet.",
+    line: "1", eq: `C[${ix('C', 0)} : ${ix('C', k)}] = ${vb('C', 0)},   B[${ix('B', 1)} : ${ix('B', n)}] er tom`,
+    txt: `Vi lager en teller-tabell C med en plass for hver verdi ${vb('C', 0)} til ${ix('k', k)}, og en tom tabell B for resultatet.`,
     vars: vars(), counters: [],
     fig: fig({ phase: "start" })
   });
@@ -316,7 +334,7 @@ export function csSteps(A0 = CS_A, k = CS_K) {
     C[v] = 0;
   }
   push({
-    line: "3", eq: `C[0 : ${k}] = 0`, txt: "Alle tellerne starter på null.",
+    line: "3", eq: `C[${ix('C', 0)} : ${ix('C', k)}] = ${vb('C', 0)}`, txt: "Alle tellerne starter på null.",
     vars: vars(), counters: [], fig: fig({ phase: "init" })
   });
 
@@ -361,15 +379,16 @@ export function csSteps(A0 = CS_A, k = CS_K) {
     placed.push(j);
     push({
       line: "10", eq: `C[A[{{pj:${j}}}]] = C[{{pC:${v}}}] = {{C:${C[v] + 1}}} − 1 = {{C:${C[v]}}}`,
-      txt: `Neste plass for verdi {{A:${v}}} er nå {{pB:${C[v]}}}. Den brukes av neste ${v} som plasseres.`,
+      txt: `Neste plass for verdi {{A:${v}}} er nå {{pB:${C[v]}}}. Den brukes av neste {{A:${v}}} som plasseres.`,
       vars: vars([["j", j, "j"], ["A[j]", v, "A"], ["C[A[j]]", C[v], "C"]]), counters: [["Plassert", placed.length]],
       fig: fig({ phase: "dec", jA: j, cIdx: v, pos, bActive: null, cArrow: true, ci: v })
     });
   }
 
   push({
-    line: "11", eq: "return B", txt: "B er sortert, og like verdier står i samme rekkefølge som i A.",
-    vars: [], counters: [["Plassert", n]],
+    line: "11", final: true, eq: `B = ⟨${B.map(x => vb('g', x.v + (x.mark || ''))).join(", ")}⟩`,
+    txt: "Algoritmen har sortert A. Hver verdi ble plassert én gang, og like verdier står i samme rekkefølge som i A.",
+    vars: vars(), counters: [["Plassert", n]],
     fig: fig({ phase: "done", done: true, jA: null, cIdx: null, pos: null, bActive: null, cArrow: false, ci: null })
   });
   return out;
@@ -415,7 +434,7 @@ export function rxSteps(variant = "riktig") {
   const dname = { 1: "enere", 2: "tiere", 3: "hundrere" };
 
   push({
-    line: "1", eq: `A = ⟨${A.join(", ")}⟩`,
+    line: "1", eq: `A = ⟨${A.map(v => vb('b', v)).join(", ")}⟩`,
     txt: variant === "feil_retning" ? "Feil variant: vi sorterer fra venstre siffer mot høyre." : "Vi sorterer etter ett siffer om gangen, fra det minste.",
     vars: [["n", A.length, "n"], ["d", 3, "d"]], counters: [],
     fig: { rowIn: A.slice(), rowOut: null, digit: null, passLabel: "Start", ties: [] }
@@ -428,13 +447,13 @@ export function rxSteps(variant = "riktig") {
     const digs = cur.map(v => digitOf(v, d));
     const tieVals = cur.filter(v => cur.some(w => w !== v && digitOf(w, d) === digitOf(v, d)));
     push({
-      line: "2", eq: `Sorter på ${dname[d]} (siffer ${d}):   ${cur.map((v, idx) => `${v}→${digs[idx]}`).join(",  ")}`,
-      txt: tieVals.length ? `${tieVals.join(" og ")} har samme siffer. Stabil sortering beholder rekkefølgen mellom dem.` : `Alle tall har ulikt siffer her, så rekkefølgen er klar.`,
+      line: "1", eq: `Sorter på ${dname[d]} (siffer ${ix('i', d)}):   ${cur.map((v, idx) => `${vb('b', v)}→${vb('i', digs[idx])}`).join(",  ")}`,
+      txt: tieVals.length ? `${tieVals.map(v => vb('b', v)).join(" og ")} har samme siffer. Stabil sortering beholder rekkefølgen mellom dem.` : `Alle tall har ulikt siffer her, så rekkefølgen er klar.`,
       vars: [["i", d, "i"]], counters: [["Siffer", d]],
       fig: { rowIn: cur.slice(), rowOut: null, digit: d, passLabel: `Siffer ${d}`, ties: tieVals.slice() }
     });
     push({
-      line: "2", eq: `Ny rekkefølge: ⟨${outArr.join(", ")}⟩`,
+      line: "2", eq: `Ny rekkefølge: ⟨${outArr.map(v => vb('b', v)).join(", ")}⟩`,
       txt: variant === "ustabil" && d === 2 ? "Ustabil sortering snudde rekkefølgen mellom like sifre. Det ble feil." : "Resultatet etter denne runden.",
       vars: [["i", d, "i"]], counters: [["Siffer", d]],
       fig: { rowIn: cur.slice(), rowOut: outArr.slice(), digit: d, passLabel: `Etter siffer ${d}`, ties: [] }
@@ -444,11 +463,13 @@ export function rxSteps(variant = "riktig") {
 
   const sortedOK = cur.every((v, idx, arr) => idx === 0 || arr[idx - 1] <= v);
   push({
-    line: null, eq: `Resultat: ⟨${cur.join(", ")}⟩`,
-    txt: variant === "riktig" ? "Sortert. Stabiliteten gjorde at 451 og 457 er i riktig rekkefølge." : sortedOK ? "Denne varianten ga riktig resultat for dette eksemplet." : "Feil: tabellen er ikke sortert.",
+    line: null, eq: `Resultat: ⟨${cur.map(v => vb(sortedOK ? 'g' : 'b', v)).join(", ")}⟩`,
+    txt: variant === "riktig" ? `Algoritmen har sortert etter alle tre siffer. Stabiliteten gjorde at ${vb('b', 451)} og ${vb('b', 457)} er i riktig rekkefølge.` : sortedOK ? "Denne varianten ga riktig resultat for dette eksemplet." : "Algoritmen har ikke sortert tallene, så svaret er feil.",
     vars: [], counters: [],
     fig: { rowIn: cur.slice(), rowOut: cur.slice(), digit: null, passLabel: "Resultat", ties: [], sorted: sortedOK }
   });
+  // Siste steg er Ferdig. Den aktive linjen er den siste sorteringen, som før.
+  Object.assign(out[out.length - 1], { final: true, line: "2" });
   out.result = cur;
   return out;
 }
@@ -471,7 +492,7 @@ export function bkSteps(A0 = BK_A) {
   const snapB = () => B.map(b => b.slice());
   const vars = (extra) => [["n", n, "n"], ...(extra || [])];
   push({
-    line: "1", eq: `B[0 : ${n - 1}] = tomme lister`, txt: `Vi lager ${n} bøtter, og hver dekker en del av intervallet [0, 1).`,
+    line: "1", eq: `B[${ix('B', 0)} : ${ix('B', n - 1)}] = tomme lister`, txt: `Vi lager ${vb('n', n)} bøtter, og hver dekker en del av intervallet [${vb('b', 0)}, ${vb('b', 1)}).`,
     vars: vars(), counters: [], fig: { input: A.slice(), inputDone: [], B: snapB(), moving: null, sorting: null, outDone: 0 }
   });
   const inputDone = [];
@@ -481,8 +502,8 @@ export function bkSteps(A0 = BK_A) {
     B[b].push(v);
     inputDone.push(i);
     push({
-      line: "5", eq: `⌊n · A[${i}]⌋ = ⌊${n} · ${f2(v)}⌋ = ⌊${+(n * v).toFixed(2)}⌋ = ${b}`,
-      txt: `${f2(v)} legges i bøtte ${b}.`,
+      line: "5", eq: `⌊${vb('n', n)} · A[${ix('i', i)}]⌋ = ⌊${vb('n', n)} · ${vb('i', f2(v))}⌋ = ⌊${vb('b', +(n * v).toFixed(2))}⌋ = ${ix('B', b)}`,
+      txt: `${vb('i', f2(v))} legges i bøtte ${ix('B', b)}.`,
       vars: vars([["i", i, "i"], ["A[i]", f2(v), "A"], ["bøtte", b, "B"]]), counters: [["Fordelt", i]],
       fig: { input: A.slice(), inputDone: inputDone.slice(), B: snapB(), moving: { i, v, b }, sorting: null, outDone: 0 }
     });
@@ -501,8 +522,8 @@ export function bkSteps(A0 = BK_A) {
         arr[s + 1] = arr[s];
         s--;
         push({
-          line: "7", eq: `key = ${f2(key)}:   ${f2(arr[s + 2])} > ${f2(key)}, så ${f2(arr[s + 2])} flyttes til høyre`,
-          txt: `Bøtte ${b} sorteres. ${f2(key)} skal stå foran ${f2(arr[s + 2])}.`,
+          line: "7", eq: `key = ${vb('key', f2(key))}:   ${vb('j', f2(arr[s + 2]))} > ${vb('key', f2(key))}, så ${vb('j', f2(arr[s + 2]))} flyttes til høyre`,
+          txt: `Bøtte ${ix('i', b)} sorteres. ${vb('key', f2(key))} skal stå foran ${vb('j', f2(arr[s + 2]))}.`,
           vars: vars([["i", b, "i"], ["key", f2(key), "key"]]), counters: [["Bøtte", b]],
           fig: { input: A.slice(), inputDone, B: snapB(), moving: null, sorting: { b, key, list: arr.slice(), moved: s + 2 }, outDone: 0 }
         });
@@ -510,8 +531,8 @@ export function bkSteps(A0 = BK_A) {
       arr[s + 1] = key;
       B[b] = arr.slice();
       push({
-        line: "7", eq: `key = ${f2(key)} settes inn på plass ${s + 2} i bøtte ${b}`,
-        txt: `Bøtte ${b} er nå ⟨${arr.map(f2).join(", ")}⟩.`,
+        line: "7", eq: `key = ${vb('key', f2(key))} settes inn på plass ${ix('b', s + 2)} i bøtte ${ix('i', b)}`,
+        txt: `Bøtte ${ix('i', b)} er nå ⟨${arr.map(v => vb('b', f2(v))).join(", ")}⟩.`,
         vars: vars([["i", b, "i"], ["key", f2(key), "key"]]), counters: [["Bøtte", b]],
         fig: { input: A.slice(), inputDone, B: snapB(), moving: null, sorting: { b, key, list: arr.slice(), moved: null }, outDone: 0 }
       });
@@ -522,16 +543,16 @@ export function bkSteps(A0 = BK_A) {
   for (let b = 0; b < n; b++) {
     result.push(...B[b]);
     push({
-      line: "8", eq: B[b].length ? `B[${b}] = ⟨${B[b].map(f2).join(", ")}⟩   legges til` : `B[${b}] er tom`,
-      txt: B[b].length ? `Vi legger til bøtte ${b} i resultatet.` : `Ingen verdier i bøtte ${b}.`,
+      line: "8", eq: B[b].length ? `B[${ix('B', b)}] = ⟨${B[b].map(v => vb('b', f2(v))).join(", ")}⟩   legges til` : `B[${ix('B', b)}] er tom`,
+      txt: B[b].length ? `Vi legger til bøtte ${ix('B', b)} i resultatet.` : `Ingen verdier i bøtte ${ix('B', b)}.`,
       vars: vars([["bøtte", b, "B"]]), counters: [["Bøtter lest", b + 1]],
       fig: { input: A.slice(), inputDone, B: snapB(), moving: null, sorting: null, outDone: result.length, result: result.slice() }
     });
   }
   push({
-    line: "9", eq: `Resultat: ⟨${result.map(f2).join(", ")}⟩`,
-    txt: "Alle bøttene er lest i rekkefølge, så tabellen er sortert.",
-    vars: [], counters: [],
+    line: "9", final: true, eq: `Resultat: ⟨${result.map(v => vb('g', f2(v))).join(", ")}⟩`,
+    txt: `Bøttene er lest ut i rekkefølge, og alle ${vb('b', n)} tallene er sortert.`,
+    vars: vars(), counters: [],
     fig: { input: A.slice(), inputDone, B: snapB(), moving: null, sorting: null, outDone: result.length, result: result.slice(), done: true }
   });
   out.result = result;

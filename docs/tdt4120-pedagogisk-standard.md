@@ -486,3 +486,11 @@ Bruk denne listen. Den erstatter tidligere sjekklister for forelesning 1, 3, 4, 
 - **Feilslutning vises med lysarkets eksempel.** «Gitt T(n−1) = O(1), da er T(n) = O(1)» er feil, fordi konstanten vokser. Riktig bevis velger en konkret konstant.
 - **Ulike delproblemer krever tre verktøy.** Rekursjonstre, substitusjon med en konstant `c`, og masterteoremets begrensninger står i samme tema, med ett eksempel hver.
 - **Ligningssett løses ved innsetting først.** Når to rekurrenser henger sammen, settes den ene inn i den andre før masterteoremet brukes.
+
+## Avslutning av algoritmen (fra 2026-12-02, gjelder alle forelesninger)
+
+- Det siste steget sier tydelig at algoritmen er ferdig («Ferdig!»), og hva den har funnet, sortert, beregnet eller returnert.
+- Svaret markeres i grønt der det er relevant. Den siste aktive kodelinjen og sluttilstanden vises.
+- Det som algoritmen skulle finne (for eksempel «det 4. minste tallet») skilles fra lokale variabler som har endret seg underveis
+  (for eksempel lokal rang 2 i et delarray). Forklaringen sier hvilken som gjelder.
+- Standarden er beskrevet i `docs/visuell-standard-simulering.md`, avsnitt 31.
