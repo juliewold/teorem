@@ -5,16 +5,16 @@
 export const MK = {
   a: "#2563eb",   // antall kall (a)
   b: "#dc2626",   // størrelsen på delinstansen (b)
-  f: "#0d9488",   // arbeid utenfor kallene, f(n)
+  f: "#0f766e",   // arbeid utenfor kallene, f(n) (mørkere teal for kontrast mot hvit og tintet bakgrunn)
   c: "#7c3aed",   // vannskillen n^(log_b a) og eksponenten c
-  d: "#ca8a04",   // eksponenten d i f(n) = n^d
+  d: "#a16207",   // eksponenten d i f(n) = n^d (mørkere gul for kontrast)
   k: "#92400e",   // eksponenten k i lg-leddet
   e: "#64748b",   // epsilon
   g: "#0e7490",   // gamma (regularitet)
-  tot: "#16a34a", // summer per nivå og totalt
-  t1: "#0891b2",  // tilfelle 1: bunnen dominerer
-  t2: "#d97706",  // tilfelle 2: like mye på hvert nivå
-  t3: "#e11d48"   // tilfelle 3: toppen dominerer
+  tot: "#15803d", // summer per nivå og totalt (mørkere grønn for kontrast)
+  t1: "#0e7490",  // tilfelle 1: bunnen dominerer
+  t2: "#b45309",  // tilfelle 2: like mye på hvert nivå
+  t3: "#be123c"   // tilfelle 3: toppen dominerer
 };
 // MathJax-farge i RGB (0 til 1), slik at \textcolor[rgb]{...} virker
 export const mcRgb = hex => [1, 3, 5].map(i => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3)).join(",");
