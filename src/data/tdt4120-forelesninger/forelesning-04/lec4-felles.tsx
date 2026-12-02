@@ -45,12 +45,12 @@ export const FILL = {
 const MARK_RE = /\{\{(p?)([A-Za-z]+):([^}]*)\}\}/g;
 const TXT_RE = /\[\[([A-Za-z]+):([^\]]*)\]\]/g;
 function markBox(isPill, key, val, idx) {
-  const col = V4[key] || "var(--fg)";
+  const ch = chip(key);
   return (
     <span key={"m" + idx} style={{
       display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
       minWidth: isPill ? 26 : 30, height: isPill ? 24 : 28, padding: "0 6px", margin: "0 3px", verticalAlign: "middle",
-      borderRadius: isPill ? 999 : 6, border: "2px solid " + col, background: "#ffffff", color: col,
+      borderRadius: isPill ? 999 : 6, border: "2px solid " + ch.border, background: ch.background, color: ch.color,
       fontWeight: 800, fontSize: isPill ? 14 : 16, lineHeight: 1, fontVariantNumeric: "tabular-nums"
     }}>{val}</span>
   );
@@ -99,8 +99,32 @@ function plainPart(t, autoColour, base) {
 export function autoEq(s) { return typeof s === "string" ? richParts(s, true) : s; }
 export function richTxt(s) { return typeof s === "string" ? richParts(s, false) : s; }
 
-// Gul boks: fast mørk tekst i begge moduser.
-const YELLOW_VARS = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e" };
+// Brikker: verdier (firkanter) og indekser (piller) har samme farge og stil i figur, variabelpanel og gul boks.
+// Fargene er de mørke variantene fra den gule boksen (kontrast minst 4,5:1 mot lys bakgrunn). Brikkene er ugjennomsiktige
+// og lyse i begge moduser, så de ser likt ut uansett tema. Én farge per variabel, ingen egne varianter.
+export const CHIP_C = {
+  p: "#92400e", q: "#0e7490", r: "#15803d", i: "#1d4ed8", j: "#c2410c", k: "#86198f",
+  x: "#be185d", n: "#be185d", key: "#6d28d9", g: "#15803d", A: "#0f766e", B: "#4338ca", C: "#3f6212",
+  d: "#b45309", L: "#0e7490", R: "#be123c", b: "#1c1917"
+};
+// Blanding mot hvitt, så bakgrunnen er ugjennomsiktig (en gjennomsiktig farge ville blitt mørk i mørk modus).
+function mixWhite(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = s => Math.round(((n >> s) & 255) * a + 255 * (1 - a));
+  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
+}
+// Stil for en brikke med rollen key. Nøytral (b) er hvit med grå kant.
+export function chip(key) {
+  const c = CHIP_C[key] || CHIP_C.b;
+  if (!CHIP_C[key] || key === "b") return { color: CHIP_C.b, border: "#78716c", background: "#ffffff" };
+  return { color: c, border: c, background: mixWhite(c, 0.14) };
+}
+
+// Gul boks: fast mørk tekst i begge moduser. Variablene får brikkefargene, så teksten har samme farge som figuren.
+const YELLOW_VARS = {
+  "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e",
+  ...Object.fromEntries(Object.entries(CHIP_C).map(([k, v]) => ["--v-" + k, v]))
+};
 
 // Variabelpanelet: navn og verdi i farge. Indekser står som piller, verdier som firkanter.
 // Kallstripen: hva algoritmen tar inn, hva variablene betyr, hovedideen, og hva den returnerer.
@@ -121,16 +145,16 @@ export function VarsPanel({ vars, desc }) {
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 14px", alignItems: "center" }}>
       {vars.map(([name, val, key], k) => {
-        const col = V4[key] || V4[name] || "var(--fg)";
+        const ch = chip(CHIP_C[key] ? key : name);
         const idx = INDEX_KEYS[key] || INDEX_KEYS[name];
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: col }}>{name}</span>
+            <span style={{ fontWeight: 900, fontSize: 15, color: ch.color }}>{name}</span>
             <span style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
               minWidth: idx ? 30 : 38, height: idx ? 26 : 34, padding: "0 8px",
-              borderRadius: idx ? 999 : 8, border: "2px solid " + col, color: col,
-              background: "var(--surface)", fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums"
+              borderRadius: idx ? 999 : 8, border: "2px solid " + ch.border, color: ch.color,
+              background: ch.background, fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums"
             }}>{val === null || val === undefined ? "–" : String(val)}</span>
             {desc && desc[name] && <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }}>{desc[name]}</span>}
           </span>
@@ -141,10 +165,10 @@ export function VarsPanel({ vars, desc }) {
 }
 
 // Den gule forklaringsboksen: én formel-linje (eq), én tekst-linje (txt), og et svar (cond).
-export function YellowBox({ st, minH = 96 }) {
+export function YellowBox({ st }) {
   return (
-    <div aria-live="polite" style={{ ...YELLOW_VARS, marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{autoEq(st.eq)}</div>}
+    <div aria-live="polite" style={{ ...YELLOW_VARS, marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, boxSizing: "border-box", color: "#1c1917" }}>
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{autoEq(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{richTxt(st.txt)}</div>}
       {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
     </div>
@@ -172,25 +196,28 @@ export function FitFig({ w, h, maxScale = 1.25, children }) {
 }
 
 // Firkantet verdiboks (verdi) og avrundet indeks-pille, med farge for rollen.
-export function Sq({ x, y, w = 56, h = 56, col, bg, bd, text, bold = true, fs, dashed = false, opacity = 1, style, label }) {
+// role (for eksempel "i") gir brikkens farge, samme som i den gule boksen. Uten role brukes col, bg og bd.
+export function Sq({ x, y, w = 56, h = 56, role, col, bg, bd, text, bold = true, fs, dashed = false, opacity = 1, style, label }) {
   const fsz = fs || Math.round(Math.min(w, h) * 0.42);
+  const ch = role ? chip(role) : null;
   return (
     <div style={{
       position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box",
       display: "flex", alignItems: "center", justifyContent: "center",
-      borderRadius: 8, border: `3px ${dashed ? "dashed" : "solid"} ${bd || "var(--fg)"}`,
-      background: bg || "var(--surface)", color: col || "var(--fg)", fontWeight: bold ? 900 : 700,
+      borderRadius: 8, border: `3px ${dashed ? "dashed" : "solid"} ${ch ? ch.border : bd || "var(--fg)"}`,
+      background: ch ? ch.background : bg || "var(--surface)", color: ch ? ch.color : col || "var(--fg)", fontWeight: bold ? 900 : 700,
       fontSize: fsz, fontVariantNumeric: "tabular-nums", opacity,
       transition: "left .45s ease, top .45s ease, background .2s, border-color .2s, opacity .2s", ...style
     }}>{text}{label}</div>
   );
 }
-export function Pill({ x, y, w = 34, h = 26, col, text, bg, opacity = 1, fs = 14 }) {
+export function Pill({ x, y, w = 34, h = 26, role, col, text, bg, opacity = 1, fs = 14 }) {
+  const ch = role ? chip(role) : null;
   return (
     <div style={{
       position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box",
       display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 999,
-      border: `2px solid ${col || "var(--fg)"}`, background: bg || "var(--surface)", color: col || "var(--fg)",
+      border: `2px solid ${ch ? ch.border : col || "var(--fg)"}`, background: ch ? ch.background : bg || "var(--surface)", color: ch ? ch.color : col || "var(--fg)",
       fontWeight: 800, fontSize: fs, fontVariantNumeric: "tabular-nums", opacity,
       transition: "left .45s ease, top .45s ease"
     }}>{text}</div>
@@ -203,7 +230,7 @@ export function Tag({ x, y, text, col, fs = 13, w, align = "center", opacity = 1
 }
 
 // Felles ramme for en simulering.
-export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360, maxScale = 1.25, minYellow = 96, codeMaxH = 300, varColors = CODE_COL, winVars = WIN4, noCode = false, header = null, desc = null }) {
+export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360, maxScale = 1.25, codeMaxH = 300, varColors = CODE_COL, winVars = WIN4, noCode = false, header = null, desc = null }) {
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -232,13 +259,18 @@ export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360,
               </div>
             )} />
           )}
-          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel vars={s.vars} desc={desc} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox st={s} minH={minYellow} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => (s.counters && s.counters.length > 0 ? (
-            <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
-              {s.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
+          {/* Variabelpanel, gul boks og tellere står i samme reserverte felt, så det ikke blir tomrom mellom dem. */}
+          <ReservertHoyde steg={steps} st={st} vis={s => (
+            <div>
+              <VarsPanel vars={s.vars} desc={desc} />
+              <YellowBox st={s} />
+              {s.counters && s.counters.length > 0 && (
+                <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
+                  {s.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
+                </div>
+              )}
             </div>
-          ) : null)} />
+          )} />
         </div>
       </div>
     </section>

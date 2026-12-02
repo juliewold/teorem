@@ -2,7 +2,7 @@
 // Figurene for forelesning 4. Hver figur har fast størrelse i piksler og skaleres av FitFig (lec4-felles).
 // Tallene og rollene kommer fra steg-filen (lec4-steg.ts), slik at figur, variabelpanel og gul boks viser samme steg.
 import * as React from "react";
-import { V4, FILL, Sq, Pill, Tag, FitFig } from "./lec4-felles";
+import { V4, FILL, Sq, Pill, Tag, FitFig, chip } from "./lec4-felles";
 import { LB_NODES, LB_LEAVES, LB_TABLE, LB_A } from "./lec4-steg";
 
 const A_COL = V4.A, B_COL = V4.B, C_COL = V4.C;
@@ -139,14 +139,8 @@ export function RsFig({ st }) {
     if ((f.gt || []).includes(pos)) return "gt";
     return "idle";
   };
-  const roleStyle = {
-    done: { bg: FILL.done.bg, bd: "#16a34a", col: "#15803d" },
-    pivot: { bg: FILL.pivot.bg, bd: "#db2777", col: "#be185d" },
-    j: { bg: "rgba(234, 88, 12, 0.18)", bd: "#ea580c", col: "#c2410c" },
-    le: { bg: FILL.le.bg, bd: "#2563eb", col: "#1d4ed8" },
-    gt: { bg: FILL.gt.bg, bd: "#7c3aed", col: "#6d28d9" },
-    idle: { bg: "transparent", bd: "#94a3b8", col: "var(--muted)" }
-  };
+  // Rollene i figuren er brikkene fra lec4-felles: grønn = på sin plass, rosa = pivot, oransje = j, blå = ≤ x, lilla = > x.
+  const ROLE_KEY = { done: "g", pivot: "x", j: "j", le: "i", gt: "key" };
   const isDropped = pos => pos !== f.done && (drop.includes(pos) || dropSide.includes(pos));
   const swap = f.swap;
   const cx = pos => RS_X(pos) + 28;
@@ -154,10 +148,10 @@ export function RsFig({ st }) {
     <div style={{ position: "absolute", left: 0, top: 0, width: 700, height: 300 }}>
       {/* i-rangen til venstre */}
       <Tag x={0} y={22} text="Søker etter" col="var(--muted)" fs={13} w={120} align="left" />
-      <Pill x={22} y={58} w={72} h={34} col={V4.i} text={"i = " + (f.i !== undefined ? f.i : "")} fs={15} />
+      <Pill x={22} y={58} w={72} h={34} role="i" text={"i = " + (f.i !== undefined ? f.i : "")} fs={15} />
       {/* p og r over cellene */}
-      {p !== undefined && <Pill x={RS_X(p) + 4} y={44} w={48} h={26} col={V4.p} text={"p"} fs={14} />}
-      {r !== undefined && <Pill x={RS_X(r) + 4} y={44} w={48} h={26} col={V4.r} text={"r"} fs={14} />}
+      {p !== undefined && <Pill x={RS_X(p) + 4} y={44} w={48} h={26} role="p" text={"p"} fs={14} />}
+      {r !== undefined && <Pill x={RS_X(r) + 4} y={44} w={48} h={26} role="r" text={"r"} fs={14} />}
       {p !== undefined && <Tag x={RS_X(p) + 28} y={18} text={"p = " + p} col={V4.p} fs={13} />}
       {/* området p..r som en ramme */}
       {p !== undefined && r !== undefined && (
@@ -167,15 +161,18 @@ export function RsFig({ st }) {
         const pos = idx + 1;
         const role = cellRole(pos);
         const dropped = isDropped(pos);
-        const rs = roleStyle[role];
+        const key = ROLE_KEY[role];
+        const look = dropped ? { bg: "transparent", bd: "#94a3b8", col: "#94a3b8" } : key ? { role: key } : { bg: "transparent", bd: "#94a3b8", col: "var(--muted)" };
         return (
-          <Sq key={"c" + pos} x={RS_X(pos)} y={88} w={56} h={56} bg={rs.bg} bd={dropped ? "#94a3b8" : rs.bd} col={dropped ? "#94a3b8" : rs.col} text={v} dashed={dropped} opacity={dropped ? 0.45 : 1} />
+          <Sq key={"c" + pos} x={RS_X(pos)} y={88} w={56} h={56} {...look} text={v} dashed={dropped} opacity={dropped ? 0.45 : 1} />
         );
       })}
       {arr.map((v, idx) => {
         const pos = idx + 1;
         const dropped = isDropped(pos);
-        return <Pill key={"ip" + pos} x={RS_X(pos) + 11} y={152} w={34} h={26} col={dropped ? "#94a3b8" : "var(--fg)"} text={pos} fs={14} opacity={dropped ? 0.5 : 1} />;
+        // Indeksen under en celle har samme farge som pekeren eller rollen som står der, slik som i den gule boksen.
+        const pr = pos === r ? "r" : pos === p ? "p" : pos === f.pivot ? "x" : pos === f.j ? "j" : "b";
+        return <Pill key={"ip" + pos} x={RS_X(pos) + 11} y={152} w={34} h={26} role={dropped ? undefined : pr} col={dropped ? "#94a3b8" : undefined} text={pos} fs={14} opacity={dropped ? 0.5 : 1} />;
       })}
       {dropSide.length > 0 && <Tag x={RS_X(dropSide[0]) + 28 + (dropSide.length - 1) * 52} y={194} text="forkastet" col="#64748b" fs={13} w={160} />}
       {swap && (
@@ -192,13 +189,6 @@ export function RsFig({ st }) {
       {f.pivot !== undefined && f.pivot !== null && f.j === undefined && (
         <Tag x={RS_X(f.pivot) + 28} y={230} text="pivot" col="#be185d" fs={13} w={80} />
       )}
-      <div style={{ position: "absolute", left: 0, top: 268, width: 700, display: "flex", gap: 14, flexWrap: "wrap", fontSize: 13, fontWeight: 700, color: "var(--muted)" }}>
-        <span><span style={{ color: "#1d4ed8" }}>■</span> ≤ x</span>
-        <span><span style={{ color: "#6d28d9" }}>■</span> &gt; x</span>
-        <span><span style={{ color: "#be185d" }}>■</span> pivot x</span>
-        <span><span style={{ color: "#15803d" }}>■</span> på sin plass</span>
-        <span>grå, stiplet: forkastet</span>
-      </div>
     </div>
   );
 }
@@ -223,45 +213,31 @@ export function CsFig({ st }) {
       {A.map((v, k) => {
         const jj = k + 1;
         const act = jj === j;
-        return <Pill key={"pa" + k} x={CS_XA(jj) + 11} y={0} w={34} h={26} col={act ? V4.j : "var(--muted)"} text={jj} fs={14} />;
+        return <Pill key={"pa" + k} x={CS_XA(jj) + 11} y={0} w={34} h={26} role={act ? "j" : "b"} text={jj} fs={14} />;
       })}
       {A.map((v, k) => {
         const jj = k + 1;
         const act = jj === j;
-        const done = f.phase === "place" || f.phase === "dec" ? false : false;
-        return (
-          <Sq key={"a" + k} x={CS_XA(jj)} y={34} w={56} h={56}
-            bg={act ? "rgba(234, 88, 12, 0.18)" : "rgba(15, 148, 136, 0.10)"} bd={act ? V4.j : A_COL}
-            col={act ? "#c2410c" : A_COL} text={v + (mark[k] || "")} />
-        );
+        return <Sq key={"a" + k} x={CS_XA(jj)} y={34} w={56} h={56} role={act ? "j" : "A"} text={v + (mark[k] || "")} />;
       })}
       {/* C */}
-      {C.map((v, cc) => {
-        const act = cc === c;
-        return (
-          <Sq key={"c" + cc} x={CS_XC(cc)} y={134} w={56} h={56}
-            bg={act ? "rgba(77, 124, 15, 0.22)" : "rgba(77, 124, 15, 0.08)"} bd={act ? C_COL : "#84a04f"}
-            col={act ? C_COL : "var(--fg)"} text={v} />
-        );
-      })}
+      {C.map((v, cc) => <Sq key={"c" + cc} x={CS_XC(cc)} y={134} w={56} h={56} role="C" text={v} />)}
       {C.map((v, cc) => (
-        <Pill key={"pc" + cc} x={CS_XC(cc) + 11} y={196} w={34} h={26} col={cc === c ? C_COL : "var(--muted)"} text={cc} fs={14} />
+        <Pill key={"pc" + cc} x={CS_XC(cc) + 11} y={196} w={34} h={26} role={cc === c ? "C" : "b"} text={cc} fs={14} />
       ))}
-      {/* B */}
+      {/* B: tomme plasser er stiplede, fylte er B-farge, og grønne når algoritmen er ferdig */}
       {B.map((item, k) => {
         const p1 = k + 1;
         const act = p1 === bAct;
         const filled = item !== null;
+        const look = !filled ? { bg: "transparent", bd: "#94a3b8", col: "#94a3b8" } : { role: f.done ? "g" : act ? "j" : "B" };
         return (
-          <Sq key={"b" + k} x={CS_XB(p1)} y={252} w={56} h={56}
-            bg={act ? "rgba(79, 70, 229, 0.25)" : filled ? "rgba(79, 70, 229, 0.10)" : "transparent"}
-            bd={act ? B_COL : filled ? "#6366f1" : "#94a3b8"}
-            dashed={!filled} col={filled ? B_COL : "#94a3b8"}
+          <Sq key={"b" + k} x={CS_XB(p1)} y={252} w={56} h={56} {...look} dashed={!filled}
             text={filled ? item.v + (item.mark || "") : ""} />
         );
       })}
       {B.map((item, k) => (
-        <Pill key={"pb" + k} x={CS_XB(k + 1) + 11} y={316} w={34} h={26} col={k + 1 === bAct ? B_COL : "var(--muted)"} text={k + 1} fs={14} />
+        <Pill key={"pb" + k} x={CS_XB(k + 1) + 11} y={316} w={34} h={26} role={k + 1 === bAct ? "B" : "b"} text={k + 1} fs={14} />
       ))}
       {/* Oppslag: A[j] peker på C[A[j]] */}
       {lookup && (
@@ -286,19 +262,20 @@ export function CsFig({ st }) {
 
 const RX_X = k => 120 + k * 150;
 
-function RxNumber({ v, x, y, digit, ties, tiedOn, dim }) {
+function RxNumber({ v, x, y, digit, ties, tiedOn, dim, final }) {
+  const box = final ? chip("g") : chip("b");
   const s = String(v).padStart(3, "0");
   const w = 130, h = 56;
   // sifrene: hundrere (venstre), tiere, enere (høyre)
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box", opacity: dim ? 0.45 : 1, transition: "left .45s ease, top .45s ease, opacity .2s" }}>
       <div style={{ position: "absolute", left: -6, top: -6, width: w + 12, height: h + 12, boxSizing: "border-box", borderRadius: 14, border: tiedOn ? "2px dashed #0891b2" : "2px solid transparent" }} />
-      <div style={{ position: "absolute", inset: 0, borderRadius: 10, border: "3px solid var(--fg)", background: "var(--surface)", display: "flex", alignItems: "center", justifyContent: "center", gap: 4, boxSizing: "border-box" }}>
+      <div style={{ position: "absolute", inset: 0, borderRadius: 10, border: `3px solid ${box.border}`, background: box.background, display: "flex", alignItems: "center", justifyContent: "center", gap: 4, boxSizing: "border-box" }}>
         {[0, 1, 2].map(t => {
           const dPos = 3 - t; // 3 = hundrere, 1 = enere
           const act = digit === dPos;
           return (
-            <span key={t} style={{ width: 34, height: 40, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 6, border: act ? "3px solid " + V4.d : "1px solid transparent", background: act ? "rgba(202, 138, 4, 0.28)" : "transparent", color: act ? "var(--fg)" : "var(--muted)", fontWeight: 900, fontSize: 24, fontVariantNumeric: "tabular-nums" }}>{s[t]}</span>
+            <span key={t} style={{ width: 34, height: 40, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 6, border: act ? "3px solid " + chip("i").border : "1px solid transparent", background: act ? chip("i").background : "transparent", color: act ? "var(--fg)" : "var(--muted)", fontWeight: 900, fontSize: 24, fontVariantNumeric: "tabular-nums" }}>{s[t]}</span>
           );
         })}
       </div>
@@ -338,12 +315,8 @@ export function RxFig({ st }) {
       )}
       {rowOut && <Tag x={0} y={yOut + 14} text="Etter" col="var(--muted)" fs={13} align="left" w={60} />}
       {rowOut && rowOut.map((v, k) => (
-        <RxNumber key={"out" + v} v={v} x={RX_X(k)} y={yOut} digit={digit} tiedOn={false} ties={[]} dim={false} />
+        <RxNumber key={"out" + v} v={v} x={RX_X(k)} y={yOut} digit={digit} tiedOn={false} ties={[]} dim={false} final={!!f.sorted} />
       ))}
-      <div style={{ position: "absolute", left: 0, top: 250, width: 700, display: "flex", gap: 14, flexWrap: "wrap", fontSize: 13, fontWeight: 700, color: "var(--muted)" }}>
-        <span><span style={{ color: V4.d }}>■</span> aktivt siffer</span>
-        <span><span style={{ color: "#0891b2" }}>- -</span> like siffer: stabilitet</span>
-      </div>
     </div>
   );
 }
@@ -369,28 +342,27 @@ export function BkFig({ st }) {
         const act = mv && mv.i === k + 1;
         const gone = inputDone.includes(k + 1);
         return (
-          <Sq key={"ia" + k} x={BK_XIN(k)} y={20} w={76} h={46} bg={act ? "rgba(234, 88, 12, 0.18)" : "rgba(15, 148, 136, 0.10)"} bd={act ? V4.j : A_COL} col={act ? "#c2410c" : A_COL} fs={17} text={f2(v)} opacity={gone && !act ? 0.4 : 1} />
+          <Sq key={"ia" + k} x={BK_XIN(k)} y={20} w={76} h={46} role={act ? "i" : "A"} fs={17} text={f2(v)} opacity={gone && !act ? 0.4 : 1} />
         );
       })}
       {input.map((v, k) => (
-        <Pill key={"ipa" + k} x={BK_XIN(k) + 21} y={74} w={34} h={24} col={mv && mv.i === k + 1 ? V4.j : "var(--muted)"} text={k + 1} fs={13} />
+        <Pill key={"ipa" + k} x={BK_XIN(k) + 21} y={74} w={34} h={24} role={mv && mv.i === k + 1 ? "i" : "b"} text={k + 1} fs={13} />
       ))}
       {/* bøtter */}
       {B.map((list, b) => {
         const act = mv && mv.b === b;
         const sb = sort && sort.b === b;
         return (
-          <div key={"bk" + b} style={{ position: "absolute", left: BK_XB(b), top: 140, width: 100, height: 226, boxSizing: "border-box", border: "2px dashed " + (act || sb ? B_COL : "#94a3b8"), borderRadius: 12, background: act || sb ? "rgba(79, 70, 229, 0.06)" : "transparent" }}>
+          <div key={"bk" + b} style={{ position: "absolute", left: BK_XB(b), top: 140, width: 100, height: 226, boxSizing: "border-box", border: "2px dashed " + (act || sb ? (sb ? V4.i : B_COL) : "#94a3b8"), borderRadius: 12, background: act || sb ? "rgba(79, 70, 229, 0.06)" : "transparent" }}>
             {list.map((v, t) => {
               const isKey = sb && sort.key === v;
               const isMoved = sb && sort.moved !== null && sort.moved !== undefined && sort.list[sort.moved] === v && v !== sort.key;
               return (
                 <Sq key={"bv" + b + "-" + t + "-" + v} x={20} y={12 + t * 44} w={60} h={36} fs={15}
-                  bg={isKey ? "rgba(124, 58, 237, 0.20)" : isMoved ? "rgba(234, 88, 12, 0.18)" : "rgba(15, 148, 136, 0.10)"}
-                  bd={isKey ? V4.key : isMoved ? V4.j : A_COL} col={isKey ? "#6d28d9" : isMoved ? "#c2410c" : A_COL} text={f2(v)} />
+                  role={isKey ? "key" : isMoved ? "j" : "A"} text={f2(v)} />
               );
             })}
-            <Pill x={33} y={198} w={34} h={24} col={act || sb ? B_COL : "var(--muted)"} text={b} fs={13} />
+            <Pill x={33} y={198} w={34} h={24} role={sb ? "i" : act ? "B" : "b"} text={b} fs={13} />
           </div>
         );
       })}
@@ -398,16 +370,16 @@ export function BkFig({ st }) {
       {/* resultat */}
       <Tag x={0} y={380} text="Resultat" col="var(--fg)" fs={14} align="left" w={100} />
       {result.map((v, k) => (
-        <Sq key={"ro" + k} x={110 + k * 110} y={364} w={76} h={46} bg="rgba(22, 163, 74, 0.16)" bd="#16a34a" col="#15803d" fs={17} text={f2(v)} />
+        <Sq key={"ro" + k} x={110 + k * 110} y={364} w={76} h={46} role="g" fs={17} text={f2(v)} />
       ))}
       {mv && (
         <svg width={700} height={420} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
           <defs>
             <marker id="bk-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
-              <path d="M0,0 L10,5 L0,10 z" fill={V4.j} />
+              <path d="M0,0 L10,5 L0,10 z" fill={V4.i} />
             </marker>
           </defs>
-          <line x1={BK_XIN(mv.i - 1) + 38} y1={70} x2={BK_XB(mv.b) + 50} y2={140} stroke={V4.j} strokeWidth="3" markerEnd="url(#bk-arr)" />
+          <line x1={BK_XIN(mv.i - 1) + 38} y1={70} x2={BK_XB(mv.b) + 50} y2={140} stroke={V4.i} strokeWidth="3" markerEnd="url(#bk-arr)" />
         </svg>
       )}
     </div>
@@ -423,11 +395,11 @@ export function SelectFig() {
   const lo = [1, 2, 3, 4, 5, 6, 7];
   const hi = [9, 10, 11, 12, 13, 14, 15];
   const box = (v, key, extra = {}) => (
-    <span key={key} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, boxSizing: "border-box", borderRadius: 8, border: "3px solid " + (extra.bd || "var(--fg)"), background: extra.bg || "var(--surface)", color: extra.col || "var(--fg)", fontWeight: 900, fontSize: 18, fontVariantNumeric: "tabular-nums" }}>{v}</span>
+    <span key={key} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, boxSizing: "border-box", borderRadius: 8, border: "3px solid " + (extra.role ? chip(extra.role).border : extra.bd || "var(--fg)"), background: extra.role ? chip(extra.role).background : extra.bg || "var(--surface)", color: extra.role ? chip(extra.role).color : extra.col || "var(--fg)", fontWeight: 900, fontSize: 18, fontVariantNumeric: "tabular-nums" }}>{v}</span>
   );
   const gBox = (g, gi) => (
     <div key={"g" + gi} style={{ border: "2px dashed #16a34a", borderRadius: 12, padding: 6, display: "flex", gap: 6 }}>
-      {g.map((v, k) => box(v, k, v === meds[gi] ? { bd: "#ea580c", bg: "rgba(234, 88, 12, 0.18)", col: "#c2410c" } : {}))}
+      {g.map((v, k) => box(v, k, v === meds[gi] ? { role: "j" } : {}))}
     </div>
   );
   const sec = (title, body, arrow) => (
@@ -441,16 +413,16 @@ export function SelectFig() {
     <div style={{ padding: 6 }}>
       {sec("1. Del i grupper på fem tall", <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>{groups.map(gBox)}</div>, true)}
       {sec("2. Finn medianen i hver gruppe (oransje)", <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-        {meds.map((m, k) => box(m, k, { bd: "#ea580c", bg: "rgba(234, 88, 12, 0.18)", col: "#c2410c" }))}
+        {meds.map((m, k) => box(m, k, { role: "j" }))}
       </div>, true)}
       {sec("3. Medianen av medianene er pivot (rosa)", <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-        {box(pivot, "piv", { bd: "#db2777", bg: "rgba(219, 39, 119, 0.18)", col: "#be185d" })}
+        {box(pivot, "piv", { role: "x" })}
         <span style={{ fontSize: 14, fontWeight: 700, color: "var(--muted)" }}>median av {meds.join(", ")}</span>
       </div>, true)}
       {sec("4. Del rundt pivot: ≤ x til venstre, > x til høyre", <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-        <span style={{ border: "2px solid #2563eb", borderRadius: 10, padding: 6, display: "flex", gap: 5 }}>{lo.map((v, k) => box(v, "l" + k, { bd: "#2563eb", bg: FILL.le.bg, col: "#1d4ed8" }))}</span>
-        {box(pivot, "pp", { bd: "#16a34a", bg: FILL.done.bg, col: "#15803d" })}
-        <span style={{ border: "2px solid #7c3aed", borderRadius: 10, padding: 6, display: "flex", gap: 5 }}>{hi.map((v, k) => box(v, "h" + k, { bd: "#7c3aed", bg: FILL.gt.bg, col: "#6d28d9" }))}</span>
+        <span style={{ border: "2px solid #2563eb", borderRadius: 10, padding: 6, display: "flex", gap: 5 }}>{lo.map((v, k) => box(v, "l" + k, { role: "i" }))}</span>
+        {box(pivot, "pp", { role: "g" })}
+        <span style={{ border: "2px solid #7c3aed", borderRadius: 10, padding: 6, display: "flex", gap: 5 }}>{hi.map((v, k) => box(v, "h" + k, { role: "key" }))}</span>
       </div>)}
       <div style={{ marginTop: 10, fontSize: 14, color: "var(--muted)", fontWeight: 700 }}>
         Pivot har rang 8 av 15. Vi trenger bare den siden som inneholder det vi leter etter.

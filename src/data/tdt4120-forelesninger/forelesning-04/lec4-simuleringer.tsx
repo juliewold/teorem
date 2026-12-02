@@ -25,7 +25,7 @@ const RS_HEADER = (
 );
 const RS_DESC = { p: "venstre grense", r: "høyre grense", i: "rang vi vil ha", q: "pivotens plass", k: "pivotens rang i A[p..r]", x: "pivot", j: "løper over A[p..r]" };
 export function SimRandSelect() {
-  return <Sim4 key="rs" steps={RS_STEPS} code={RS_CODE} title="RS(A, p, r, i)" header={RS_HEADER} desc={RS_DESC} renderFigure={(st) => <RsFig st={st} />} figW={700} figH={300} maxScale={1.25} minYellow={110} codeMaxH={260} />;
+  return <Sim4 key="rs" steps={RS_STEPS} code={RS_CODE} title="RS(A, p, r, i)" header={RS_HEADER} desc={RS_DESC} renderFigure={(st) => <RsFig st={st} />} figW={700} figH={262} maxScale={1.25} codeMaxH={260} />;
 }
 
 // 3. Counting-Sort
@@ -43,7 +43,7 @@ const CS_HEADER = (
 );
 const CS_DESC = { n: "antall tall", k: "største verdi", j: "posisjon i A", C: "teller", B: "resultat" };
 export function SimCounting() {
-  return <Sim4 key="cs" steps={CS_STEPS} code={CS_CODE} title="COUNTING-SORT(A, n, k)" header={CS_HEADER} desc={CS_DESC} renderFigure={(st) => <CsFig st={st} />} figW={700} figH={370} maxScale={1.2} minYellow={110} codeMaxH={300} />;
+  return <Sim4 key="cs" steps={CS_STEPS} code={CS_CODE} title="COUNTING-SORT(A, n, k)" header={CS_HEADER} desc={CS_DESC} renderFigure={(st) => <CsFig st={st} />} figW={700} figH={350} maxScale={1.2} codeMaxH={300} />;
 }
 
 // 4. Radix-Sort: riktig variant, og de to feilvariantene fra lysarkene
@@ -75,7 +75,7 @@ export function SimRadix() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0 0" }}>
         {RX_VARIANTS.map(x => <button key={x.id} onClick={() => setV(x.id)} style={btn(x.id === v)}>{x.label}</button>)}
       </div>
-      <Sim4 key={cur.id} steps={cur.steps} code={cur.code} title={cur.title} header={cur.header} desc={RX_DESC} renderFigure={(st) => <RxFig st={st} />} figW={700} figH={290} maxScale={1.25} minYellow={96} codeMaxH={150} />
+      <Sim4 key={cur.id} steps={cur.steps} code={cur.code} title={cur.title} header={cur.header} desc={RX_DESC} renderFigure={(st) => <RxFig st={st} />} figW={700} figH={290} maxScale={1.25} codeMaxH={150} />
     </div>
   );
 }
@@ -95,5 +95,5 @@ const BK_HEADER = (
 );
 const BK_DESC = { n: "antall bøtter", i: "element nummer i", b: "bøttenummer", key: "tall som settes inn" };
 export function SimBucket() {
-  return <Sim4 key="bk" steps={BK_STEPS} code={BK_CODE} title="BUCKET-SORT(A, n)" header={BK_HEADER} desc={BK_DESC} renderFigure={(st) => <BkFig st={st} />} figW={700} figH={420} maxScale={1.2} minYellow={110} codeMaxH={300} />;
+  return <Sim4 key="bk" steps={BK_STEPS} code={BK_CODE} title="BUCKET-SORT(A, n)" header={BK_HEADER} desc={BK_DESC} renderFigure={(st) => <BkFig st={st} />} figW={700} figH={420} maxScale={1.2} codeMaxH={300} />;
 }
