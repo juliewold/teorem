@@ -83,7 +83,10 @@ function colourText(t, autoColour, base) {
 }
 function plainPart(t, autoColour, base) {
   if (!autoColour) return [t];
-  const re = /(A|B|C)\[[^\]]*\]|\b(p|q|r|i|j|k|x|n|d|key)\b/g;
+  // Bare variabler i matematiske uttrykk farges. En bokstav er en variabel bare når den står alene som symbol, ved siden av
+  // operator, parentes, komma eller kolon, ikke når den er del av et ord. (JS sitt \b ser ikke æ, ø og å, så «på» og «i bøtte»
+  // ga feil farge med \b. Derfor brukes lookbehind og lookahead med \p{L} og \p{N}.)
+  const re = /(A|B|C)\[[^\]]*\]|(?<=^|[\s=<>≤≥+\-−·⇒\[(,])(p|q|r|i|j|k|x|n|d|key)(?![\p{L}\p{N}])(?=\s*(?:[=<>≤≥+\-−·⇒\])\-,?:]|$))/gu;
   const out = [];
   let last = 0, m, idx = 0;
   while ((m = re.exec(t))) {
