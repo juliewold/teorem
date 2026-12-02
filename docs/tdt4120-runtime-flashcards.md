@@ -11,6 +11,24 @@ gjelder kjøretidene de angitte verifikatorene eller tabellmetoden. Generic-MST
 overlater arbeidet med å finne trygge kanter til implementasjonen. De konkrete
 variantene er dekket under Kruskal og Prim.
 
+## Innlegging i Supabase
+
+[Importfilen](../database/migrations/20261202_tdt4120_runtime_flashcards.sql)
+legger inn 157 rader i den eksisterende `flashcards`-tabellen. Den bruker
+`subtopic_id` på samme måte som flashcard-administrasjonen i Teorem.
+Oppslaget er avgrenset til eksisterende undertemaer i TDT4120. I dagens
+fagstruktur får 131 kort en undertemakobling.
+
+De 26 øvrige kortene er tilgjengelige i «Hele faget». Dette gjelder de to
+Bucket-Sort-kortene og kortene fra forelesning 11–14, som mangler en passende
+plassering i Supabase. Forelesningsoversikten nedenfor viser hvor de hører til.
+
+Innleggingen kjøres som én transaksjon. Gjentatt kjøring hopper over
+eksisterende TDT4120-kort med samme slug eller kort-ID. Dermed beholdes
+kort-ID-er, innhold og brukervurderinger. Importen krever ingen
+skjemaendring. En godkjent kjøring mot den delte Supabase-databasen gjør
+kortene tilgjengelige for brukere med tilgang til faget.
+
 ## 1. Algoritmer og kompleksitet (3 kort)
 
 | Algoritme eller operasjon | Tilfelle og forutsetning | Fasit |

@@ -111,7 +111,6 @@ export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: Practice
 
   // Multiple-choice cards are answered, not flipped. Other cards flip between question and answer.
   const isMultipleChoice = flashcard.multipleChoice;
-  const isLectureCard = flashcard.subjectId === "tdt4120" && flashcard.topicId.startsWith("forelesning-");
   const hasChosen = selectedIndex !== null;
   const wasCorrect = hasChosen && selectedIndex === correctIndex;
   // Multiple-choice explanations are shown inside the feedback box instead.
@@ -136,11 +135,7 @@ export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: Practice
         {shownFigure && <FlashcardFigure key={shownFigure} path={shownFigure} />}
 
         {isMultipleChoice && (
-          <div
-            className={`flashcard-choices${isLectureCard ? " flashcard-choices--two-columns" : ""}`}
-            role="group"
-            aria-label="Svaralternativer"
-          >
+          <div className="flashcard-choices" role="group" aria-label="Svaralternativer">
             {options.map((option, index) => {
               const stateClass =
                 selectedIndex === null

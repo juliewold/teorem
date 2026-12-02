@@ -1,4 +1,3 @@
-import { COURSE_LECTURES } from "../../data/tdt4120-forelesninger/lectureIndex";
 import { supabase } from "../../lib/supabase";
 
 export type DatabaseFlashcard = {
@@ -69,8 +68,6 @@ type FlashcardRow = {
   answer_image_path: string | null;
   explanation: string | null;
   figure_key?: string | null;
-  lecture_number?: string | null;
-  algorithm_name?: string | null;
   multiple_choice: boolean;
   distractors: string[] | null;
   created_at: string;
@@ -82,22 +79,16 @@ type FlashcardRow = {
 };
 
 function toDatabaseFlashcard(flashcard: FlashcardRow): DatabaseFlashcard {
-  const algorithm = flashcard.algorithm_name ?? "";
-  const lecture = flashcard.subject_id === "tdt4120" && algorithm
-    ? COURSE_LECTURES.find(({ no }) => no === flashcard.lecture_number)
-    : undefined;
-  const lectureNumber = lecture?.no.replace(/^\d(?!\d)/, "0$&");
-
   return {
     id: flashcard.id,
     subjectId: flashcard.subject_id,
     noteId: flashcard.note_id ?? null,
 
-    topicId: lecture ? `forelesning-${lectureNumber}` : flashcard.subtopics?.topics?.id ?? "",
-    topicName: lecture ? `${lectureNumber} · ${lecture.title}` : flashcard.subtopics?.topics?.name ?? "",
+    topicId: flashcard.subtopics?.topics?.id ?? "",
+    topicName: flashcard.subtopics?.topics?.name ?? "",
 
-    subtopicId: lecture ? algorithm : flashcard.subtopics?.id ?? "",
-    subtopicName: lecture ? algorithm : flashcard.subtopics?.name ?? "",
+    subtopicId: flashcard.subtopics?.id ?? "",
+    subtopicName: flashcard.subtopics?.name ?? "",
 
     slug: flashcard.slug,
     question: flashcard.question,
