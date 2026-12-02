@@ -1,61 +1,113 @@
 // @ts-nocheck
-// Forelesning 5: én fargestandard for variablene, brukt i pseudokode, variabelpanel, figur, gul boks og tekst.
-// Fargene er de delte variabelfargene fra shared/felles-farger.ts (--v-*), slik at de også fungerer i mørk modus.
-// Variabelnavnet bestemmer fargen, uansett hvor det vises. Samme variabel har alltid samme farge i forelesningen.
+// Forelesning 5: én fargestandard for variablene, brukt i figur, pseudokode, variabelpanel, tabell og gul boks.
+// Brikkene (verdibokser og indekspiller) er like overalt: samme tekstfarge, kantfarge, bakgrunn og form. Bare størrelsen kan variere.
+// Hver rolle har én brikke (chip5). Fargene er mørke varianter som gir minst 4,5:1 mot lys bakgrunn, og brikkene er
+// ugjennomsiktige i både lys og mørk modus. Blå og turkis brukes ikke i samme simulering.
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 
-// Variabel -> farge. Samme som i forelesning 1 (i blå, key lilla, j oransje) der de samme navnene brukes.
-export const VCOL = {
-  i: "var(--v-i)",        // plassen vi jobber med (blå)
-  l: "var(--v-L)",        // venstre barn (cyan)
-  r: "var(--v-r)",        // høyre barn (grønn)
-  m: "var(--v-m)",        // det største av i, l og r (gul-amber)
-  k: "var(--v-k)",        // nøkkel vi leter etter, eller lagret verdi (fuchsia)
-  key: "var(--v-key)",    // ny verdi som settes inn (lilla)
-  z: "var(--v-key)",      // ny node i binært søketre (lilla, samme som key)
-  x: "var(--v-n)",        // noden vi står på nå (rosa)
-  y: "var(--v-p)",        // forelderen til x (brun)
-  n: "var(--v-z)",        // kapasitet / antall elementer (skiferblå)
-  max: "var(--v-q)",      // det største elementet som hentes ut (turkis)
-  A: "var(--v-A)",        // tabellen A (grønnturkis)
-  ptr: "var(--v-ptr)",    // sti fra roten, og pekere (himmelblå)
-  ok: "var(--green)",     // ferdig sortert (grønn)
-  bytt: "var(--v-j)"      // bytte og flytt (oransje)
+// Rolle -> brikkefarge. Variabler har egen farge. «ok» er et ferdig resultat, «bytt» er et element som flyttes,
+// «dim» er et fjernet element utenfor heapen, og «t» er et vanlig tall uten variabel.
+export const CHIP5 = {
+  i: "#1d4ed8",      // plassen vi jobber med (blå)
+  l: "#7c3aed",      // venstre barn (fiolett)
+  r: "#15803d",      // høyre barn (grønn)
+  m: "#a16207",      // det største av i, l og r (gull)
+  k: "#86198f",      // nøkkel vi leter etter, eller lagret verdi (fuchsia)
+  key: "#6d28d9",    // ny verdi som settes inn (lilla)
+  z: "#6d28d9",      // ny node i binært søketre (lilla, samme som key)
+  x: "#be185d",      // noden vi står på, eller den nye noden i heapen (rosa)
+  y: "#92400e",      // forelderen til x (brun)
+  n: "#475569",      // kapasitet (skiferblå)
+  max: "#be123c",    // det største elementet som hentes ut (rødrosa)
+  "A.size": "#0f766e", // antall plasser i tabellen A (grønnturkis)
+  ptr: "#0369a1",    // sti fra roten (himmelblå)
+  ok: "#15803d",     // ferdig, sortert eller funnet (grønn)
+  bytt: "#c2410c",   // bytte og flytt (oransje)
+  dim: "#64748b"     // fjernet element utenfor heapen (grå, stiplet)
 };
 // Variabler som er indekser vises som piller, og verdier som firkanter.
 export const INDEKS = { i: true, l: true, r: true, m: true };
 
-// Pseudokoden: samme farge som variabelpanelet.
-export const VCODE = { i: VCOL.i, l: VCOL.l, r: VCOL.r, m: VCOL.m, k: VCOL.k, key: VCOL.key, z: VCOL.z, x: VCOL.x, y: VCOL.y, n: VCOL.n, max: VCOL.max, A: VCOL.A };
-
-// Mørk kodevindu: lysere varianter er allerede i --v-* for mørk modus. WIN5 setter de samme variablene inne i vinduet.
+// Mørke varianter for kodevinduet (alltid mørkt). Samme farge som brikken, bare lysere.
 export const WIN5 = {
-  "--v-i": "#7fb0ff", "--v-L": "#67d4f7", "--v-r": "#7ee69b", "--v-m": "#facc15", "--v-k": "#e879f9", "--v-key": "#c4a7ff",
-  "--v-n": "#ff8dc2", "--v-p": "#e0b07a", "--v-z": "#cbd5e1", "--v-q": "#67e8f9", "--v-A": "#5ee0d2", "--v-j": "#ffb07a"
+  "--w-i": "#93c5fd", "--w-l": "#c4b5fd", "--w-r": "#86efac", "--w-m": "#facc15", "--w-k": "#f0abfc",
+  "--w-key": "#c4a7ff", "--w-z": "#c4a7ff", "--w-x": "#f9a8d4", "--w-y": "#d6a06a", "--w-n": "#cbd5e1",
+  "--w-max": "#fda4af", "--w-A": "#5eead4", "--w-ptr": "#7dd3fc", "--w-bytt": "#fdba74", "--w-ok": "#86efac"
+};
+// Pseudokoden: samme variabel, samme farge (lys variant i det mørke vinduet).
+export const VCODE = {
+  i: "var(--w-i)", l: "var(--w-l)", r: "var(--w-r)", m: "var(--w-m)", k: "var(--w-k)", key: "var(--w-key)",
+  z: "var(--w-z)", x: "var(--w-x)", y: "var(--w-y)", n: "var(--w-n)", max: "var(--w-max)", A: "var(--w-A)"
 };
 
-// Fyll for en rolle i figuren: lys farge som gjør tallet og rammen lesbare.
-export function fyll(name, alpha = 16) {
-  const c = VCOL[name];
-  if (!c) return "var(--surface)";
-  return `color-mix(in srgb, ${c} ${alpha}%, transparent)`;
+// Brikkefarger som strenger (for SVG-kanter og tekst).
+export const VCOL = CHIP5;
+
+// Nøytral brikke (rollen «t», et tall uten variabel): hvit med grå kant, så den ser lik ut i begge moduser.
+const NOYTRAL = { color: "#1c1917", border: "#78716c", background: "#ffffff" };
+
+// Blanding mot hvitt, så bakgrunnen er ugjennomsiktig.
+function mixWhite(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = s => Math.round(((n >> s) & 255) * a + 255 * (1 - a));
+  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
 }
 
-// Tallboks med variabelfarge, som i forelesning 4: {{navn:verdi}} er en verdi, {{pnavn:verdi}} er en indeks-pille.
+// Stil for en brikke med rollen name.
+export function chip5(name) {
+  const c = CHIP5[name];
+  if (!c) return NOYTRAL;
+  return { color: c, border: c, background: mixWhite(c, 0.14) };
+}
+
+// Indekser i heapen: i, l, r, m og y. Prioriteten gjelder når flere variabler peker på samme plass.
+export const IDX_PRIO = ["m", "l", "r", "i", "y"];
+
+// Rollen til en plass i figuren, i et steg. c = { fill, at, sorted, size }.
+// Tilstand (bytt, ok) først, deretter ferdig sortert område, fjernede elementer, verdi-variabel, og til slutt indeks.
+// En plass utenfor heapen uten variabel er «dim» (stiplet grå). Har den en variabel, beholder den variabelens farge.
+export function cellRole(p, c = {}) {
+  const st = (c.fill || {})[p];
+  if (st) return st;
+  if (c.sorted !== null && c.sorted !== undefined && p >= c.sorted) return "ok";
+  const names = Object.keys(c.at || {}).filter(k => c.at[k] === p);
+  const verdi = names.filter(n => !IDX_PRIO.includes(n));
+  if (verdi.length) return verdi[0];
+  const idx = IDX_PRIO.filter(n => names.includes(n));
+  if (idx.length) return idx[0];
+  return c.size !== undefined && p > c.size ? "dim" : "t";
+}
+// Rollen til indeksen under en plass. Den følger tilstanden, og ellers den indeksvariabelen som peker dit.
+export function pillRole(p, c = {}) {
+  const st = (c.fill || {})[p];
+  if (st) return st;
+  if (c.sorted !== null && c.sorted !== undefined && p >= c.sorted) return "ok";
+  const names = Object.keys(c.at || {}).filter(k => c.at[k] === p);
+  const idx = IDX_PRIO.filter(n => names.includes(n));
+  if (idx.length) return idx[0];
+  return c.size !== undefined && p > c.size ? "dim" : "t";
+}
+
+// Bakgrunnen til en brikke (for figurer med tilstand).
+export function fyll(name) {
+  return chip5(name).background;
+}
+
+// Tallboks med variabelfarge: {{navn:verdi}} er en verdi (firkant), {{pnavn:verdi}} er en indeks (pille).
 function box(pill, name, val, idx) {
-  const col = VCOL[name] || "var(--fg)";
+  const ch = chip5(name);
   return (
-    <span key={"b" + idx} style={{
+    <span key={"b" + idx} data-chip={name} style={{
       display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
       minWidth: pill ? 26 : 30, height: pill ? 24 : 28, padding: "0 6px", margin: "0 3px", verticalAlign: "middle",
-      borderRadius: pill ? 999 : 6, border: "2px solid " + col, background: "var(--surface)", color: col,
+      borderRadius: pill ? 999 : 6, border: "2px solid " + ch.border, background: ch.background, color: ch.color,
       fontWeight: 800, fontSize: pill ? 14 : 16, lineHeight: 1, fontVariantNumeric: "tabular-nums"
     }}>{val}</span>
   );
 }
 
-// Tekst med markup. [[navn:tekst]] er fargede ord (for eksempel variabelnavn i kallstripen), {{navn:verdi}} er tallbokser.
+// Tekst med markup. [[navn:tekst]] er variabelnavn i variabelfarge, {{navn:verdi}} er brikker.
 const MARK = /\{\{(p?)([A-Za-z]+):([^}]*)\}\}|\[\[([A-Za-z]+):([^\]]*)\]\]/g;
 export function lt(s) {
   if (typeof s !== "string") return s;
@@ -67,7 +119,7 @@ export function lt(s) {
     if (m[2] !== undefined) {
       out.push(box(m[1] === "p" && m[2] !== "p", m[2], m[3], idx++));
     } else {
-      out.push(<span key={"c" + idx++} style={{ color: VCOL[m[4]] || "var(--fg)", fontWeight: 800 }}>{m[5]}</span>);
+      out.push(<span key={"c" + idx++} data-chip={m[4]} style={{ color: chip5(m[4]).color, fontWeight: 800 }}>{m[5]}</span>);
     }
     last = m.index + m[0].length;
   }
@@ -75,22 +127,23 @@ export function lt(s) {
   return out;
 }
 
-// Variabelpanelet: navn og verdi i variabelfarge. Indekser er piller, verdier er firkanter.
+// Variabelpanelet: navn og verdi med brikkens farge og form. Rolle (tredje felt) overstyrer navnet, for eksempel «ok» for resultat.
+// Fjerde felt (true/false) sier om verdien er en indeks (pille) eller en verdi (firkant).
 export function VarsPanel5({ vars, desc }) {
   if (!vars || !vars.length) return <div style={{ marginTop: 8, minHeight: 36 }} />;
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 14px", alignItems: "center" }}>
-      {vars.map(([name, val], k) => {
-        const col = VCOL[name] || "var(--fg)";
-        const idx = INDEKS[name];
+      {vars.map(([name, val, role, isIdx], k) => {
+        const ch = chip5(role || name);
+        const idx = isIdx !== undefined ? isIdx : INDEKS[name];
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: col }}>{name}</span>
-            <span style={{
+            <span style={{ fontWeight: 900, fontSize: 15, color: ch.color }}>{name}</span>
+            <span data-chip={role || name} style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
               minWidth: idx ? 30 : 38, height: idx ? 26 : 34, padding: "0 8px",
-              borderRadius: idx ? 999 : 8, border: "2px solid " + col, color: col,
-              background: "var(--surface)", fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums"
+              borderRadius: idx ? 999 : 8, border: "2px solid " + ch.border, color: ch.color,
+              background: ch.background, fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums"
             }}>{val === null || val === undefined ? "–" : String(val)}</span>
             {desc && desc[name] && <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }}>{desc[name]}</span>}
           </span>
@@ -100,11 +153,11 @@ export function VarsPanel5({ vars, desc }) {
   );
 }
 
-// Den gule forklaringsboksen: overskrift (eq) med formel og tallbokser, og en kort forklaring (txt).
+// Den gule forklaringsboksen: «Ferdig!» i siste steg, én formel-linje (eq), én tekst-linje (txt), og et svar (cond).
 export function YellowBox5({ st, minH = 96 }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{lt(st.eq)}</div>}
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{lt(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt(st.txt)}</div>}
       {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
     </div>
