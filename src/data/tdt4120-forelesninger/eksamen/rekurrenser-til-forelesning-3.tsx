@@ -28,10 +28,10 @@ export const REKURRENS_KORT_FOR_F3 = [
   {
     id: "e24a-14", lecture: 3, theme: 2, year: 2024, term: "5. august 2024", oppg: 14,
     title: "Rekurrens med eksponent", source: SRC_24A,
-    text: ["Løs følgende rekurrens:", "T(n) = T(n − 1) · 2^(2^n)  (n ≥ 1),   T(0) = 2", "Oppgi svaret eksakt, dvs. uten asymptotisk notasjon."],
+    text: ["Løs følgende rekurrens:", "$T(n) = T(n-1) \\cdot 2^{2^n}$  (n ≥ 1),   $T(0) = 2$", "Oppgi svaret eksakt, dvs. uten asymptotisk notasjon."],
     ownOptions: true,
-    options: [{ t: "2^(2^(n+1) − 1)", ok: true }, { t: "2^($n^2$ + n + 1)", ok: false }, { t: "2^(2^n + 1)", ok: false }, { t: "2^(2n + 1) − 1", ok: false }],
-    vis: { type: "table", head: ["n", "T(n) = 2^(eksponent)", "eksponent"], rows: [["0", "2", "1"], ["1", "2 · 2² = 2³", "3"], ["2", "2³ · 2⁴ = 2⁷", "7"], ["3", "2⁷ · 2⁸ = 2¹⁵", "15"]], hl: 2 },
+    options: [{ t: "$2^{2^{n+1} - 1}$", ok: true }, { t: "$2^{n^2 + n + 1}$", ok: false }, { t: "$2^{2^n + 1}$", ok: false }, { t: "$2^{2n + 1} - 1$", ok: false }],
+    vis: { type: "table", head: ["n", "$T(n) = 2^{\\text{eksponent}}$", "eksponent"], rows: [["0", "$2$", "1"], ["1", "$2 \\cdot 2^2 = 2^3$", "3"], ["2", "$2^3 \\cdot 2^4 = 2^7$", "7"], ["3", "$2^7 \\cdot 2^8 = 2^{15}$", "15"]], hl: 2 },
     steps: [
       "Setter inn én gang: $T(n) = T(n-1) \\cdot 2^{2^n}$.",
       "Setter inn én gang til: $T(n) = T(n-2) \\cdot 2^{2^{n-1}} \\cdot 2^{2^n}$.",
@@ -39,13 +39,13 @@ export const REKURRENS_KORT_FOR_F3 = [
       "Summen av toerpotenser: $2^1 + \\ldots + 2^n = 2^{n+1} - 2$. Eksponenten blir $2^{n+1} - 1$.",
       "Svar: $T(n) = 2^{2^{n+1} - 1}$."
     ],
-    thinking: ["Skriv ut de første verdiene og se hva eksponenten blir.", "Summen av toerpotenser er 2^(n+1) − 1. Det er samme mønster som i oppgave 13."],
+    thinking: ["Skriv ut de første verdiene og se hva eksponenten blir.", "Summen av toerpotenser er $2^{n+1} - 1$. Det er samme mønster som i oppgave 13."],
     traps: [
-      { t: "2^($n^2$ + n + 1)", why: "Du har lest faktoren som 2^(2n) i stedet for 2^(2^n). Formelen stemmer for n = 0, 1 og 2, men ikke for n = 3: den gir 2¹³, mens T(3) = 2¹⁵." },
-      { t: "2^(2^n + 1)", why: "Dette gir T(0) = 2², ikke 2. Sjekk alltid grunntilfellet." },
-      { t: "2^(2n + 1) − 1", why: "Dette er en annen summe. Her er eksponentene 2ⁱ, ikke i." }
+      { t: "$2^{n^2 + n + 1}$", why: "Du har lest faktoren som 2^(2n) i stedet for 2^(2^n). Formelen stemmer for n = 0, 1 og 2, men ikke for n = 3: den gir 2¹³, mens T(3) = 2¹⁵." },
+      { t: "$2^{2^n + 1}$", why: "Dette gir T(0) = 2², ikke 2. Sjekk alltid grunntilfellet." },
+      { t: "$2^{2n + 1} - 1$", why: "Dette er en annen summe. Her er eksponentene $2^i$, ikke $i$." }
     ],
-    answer: "T(n) = [[green:2^($2^(n+1)$ − 1)]]. Eksponenten er summen 1 + 2 + 4 + … + $2^n$, som er $2^(n+1)$ − 1."
+    answer: "[[green:$T(n) = 2^{2^{n+1} - 1}$]]. Eksponenten er summen $1 + 2 + 4 + \\ldots + 2^n$, som er $2^{n+1} - 1$."
   },
   {
     id: "e23d-3a", lecture: 3, theme: 2, year: 2023, term: "12. desember 2023", oppg: 3,

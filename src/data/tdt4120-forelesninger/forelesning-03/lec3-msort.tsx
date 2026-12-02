@@ -402,14 +402,14 @@ export function SimMergeNew() {
   const cur = Math.min(S.i, MS_STEPS_NEW.length - 1);
   const st = MS_STEPS_NEW[cur];
   const active = st.lines || [];
-  const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
+  const btn = { minHeight: 30, padding: "4px 7px", fontSize: 13 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
-        <div style={{ flex: "1 1 420px", minWidth: 0 }}>
+        <div style={{ flex: "1 1 380px", minWidth: 0 }}>
           <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsTree st={s} />} />
         </div>
-        <div style={{ flex: "0 1 360px", minWidth: 300 }}>
+        <div style={{ flex: "0 1 440px", minWidth: 300 }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
@@ -419,11 +419,11 @@ export function SimMergeNew() {
           </div>
           <span className="counter" style={{ display: "block", textAlign: "right", fontSize: 13, marginTop: 2 }}>Steg {cur + 1}/{MS_STEPS_NEW.length}</span>
           <div style={{ marginTop: 6 }}>
-            <MacKode lines={MS_CODE} active={active} next={[]} title="MERGE-SORT og MERGE" maxH={420} varColors={MS_CODE_COL} winVars={MS_WIN} codeFont="clamp(11px, 2.9vw, 14px)" />
+            <MacKode lines={MS_CODE} active={active} next={[]} title="MERGE-SORT og MERGE" maxH={420} varColors={MS_CODE_COL} winVars={MS_WIN} codeFont="clamp(11px, 2.4vw, 13px)" lineH={1.4} />
           </div>
           <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsVars vars={s.vars} />} />
           <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => (
-            <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 110, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
+            <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 96, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
               {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{msRich(s.eq)}</div>}
               {s.txt && <div style={{ fontSize: 16, marginTop: 6, lineHeight: 1.5 }}>{msRich(s.txt)}</div>}
               {s.note && <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45, opacity: 0.9 }}>{msRich(s.note)}</div>}
