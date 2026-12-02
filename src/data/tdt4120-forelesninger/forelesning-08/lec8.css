@@ -1,0 +1,24 @@
+/* Forelesning 8: sammenleggbare fordypninger, og fargede ord på sidens bakgrunn.
+   Variabelfargene ligger ikke her: de er rollene i lec8-farger.tsx (chip8), slik at figur, kode, panel og gul boks samsvarer.
+   Verdiene under må holdes i synk med CHIP8 og WIN8 i lec8-farger.tsx. */
+.fl-root .fl-fold { margin: 10px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.fl-root .fl-fold > summary { cursor: pointer; list-style: none; padding: 9px 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.fl-root .fl-fold > summary::-webkit-details-marker { display: none; }
+.fl-root .fl-fold > summary::after { content: "Åpne ▸"; margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 600; }
+.fl-root .fl-fold[open] > summary::after { content: "Lukk ▾"; }
+.fl-root .fl-fold > .fl-fold-body { padding: 2px 12px 12px; }
+
+:root {
+  --t8-u: #1d4ed8; --t8-v: #0e7490; --t8-Q: #4d7c0f; --t8-S: #be185d; --t8-d: #c2410c; --t8-f: #6d28d9;
+  --t8-pi: #92400e; --t8-time: #a21caf; --t8-s: #0f766e; --t8-p: #a16207; --t8-list: #4338ca;
+  --t8-ok: #166534; --t8-bad: #b91c1c; --t8-dim: #64748b;
+  --t8-tree: #16a34a; --t8-back: #dc2626; --t8-fwd: #8b5cf6; --t8-cross: #a16207;
+  --t8-k1: #4338ca; --t8-k2: #4d7c0f; --t8-k3: #0f766e; --t8-k4: #be185d; --t8-k5: #92400e; --t8-k6: #475569;
+}
+:root[data-theme="dark"] {
+  --t8-u: #93c5fd; --t8-v: #67e8f9; --t8-Q: #bef264; --t8-S: #f9a8d4; --t8-d: #fdba74; --t8-f: #c4b5fd;
+  --t8-pi: #e0b07a; --t8-time: #f0abfc; --t8-s: #5eead4; --t8-p: #facc15; --t8-list: #a5b4fc;
+  --t8-ok: #86efac; --t8-bad: #fca5a5; --t8-dim: #94a3b8;
+  --t8-tree: #4ade80; --t8-back: #f87171; --t8-fwd: #c4b5fd; --t8-cross: #facc15;
+  --t8-k1: #a5b4fc; --t8-k2: #bef264; --t8-k3: #5eead4; --t8-k4: #f9a8d4; --t8-k5: #e0b07a; --t8-k6: #cbd5e1;
+}
