@@ -4,7 +4,7 @@
 // gangen kanten s → b relakseres, og kanten a → c.
 import * as React from "react";
 import { Sim10, G10, dd, wt } from "./lec10-felles";
-import { VCOL10, lt10 } from "./lec10-farger";
+import { VCOL10, nd10, dK10, wK10, vd10, vpi10, ok10, bad10 } from "./lec10-farger";
 import { GRAPH_R, RELAX_ORDER, traceRelax } from "./lec10-algoritmer";
 
 // Pseudokode for RELAX (lysark 84–86). Linje 1 er sammenligningen, linje 2 og 3 er oppdateringen.
@@ -16,7 +16,7 @@ export const RELAX_CODE = [
 ];
 
 // Sammenligningen i tre bokser: gammel d[v], ny mulig verdi d[u] + w, og domen. Fargene er variablenes tokens:
-// d er oransje, w er grønn, u er blå og v er fiolett. Ingen andre farger.
+// d er oransje, w er fuchsia, u er blå og v er fiolett. Sann er grønn, og falsk er rød.
 function Compare({ u, v, du, w, sum, dv, updated }) {
   const box = (tittel, innhold, farge) => (
     <div style={{ border: "2px solid " + farge, borderRadius: 10, padding: "6px 10px", background: "var(--surface)", textAlign: "center", flex: "1 1 200px" }}>
@@ -34,16 +34,22 @@ function Compare({ u, v, du, w, sum, dv, updated }) {
       <span style={{ color: dCol }}>{dd(sum)}</span>
     </span>
   );
+  const sann = updated ? "#166534" : "#b91c1c";
   const dom = updated
-    ? <span><span style={{ color: dCol }}>{dd(sum)}</span> &lt; <span style={{ color: dCol }}>{dd(dv)}</span>: oppdater</span>
-    : <span><span style={{ color: dCol }}>{dd(sum)}</span> ≥ <span style={{ color: dCol }}>{dd(dv)}</span>: ingen endring</span>;
+    ? <span><span style={{ color: dCol }}>{dd(dv)}</span> &gt; <span style={{ color: dCol }}>{dd(sum)}</span>: <span style={{ color: sann }}>sann, oppdater</span></span>
+    : <span><span style={{ color: dCol }}>{dd(dv)}</span> &gt; <span style={{ color: dCol }}>{dd(sum)}</span>: <span style={{ color: sann }}>falsk, ingen endring</span></span>;
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", marginTop: 8 }}>
       {box("gammel " + v + ".d", <span style={{ color: dCol }}>{dd(dv)}</span>, dCol)}
       {box("ny mulig " + v + ".d = " + u + ".d + w", ny, dCol)}
-      {box("sammenligning", dom, "var(--fg)")}
+      {box("sammenligning", dom, sann)}
     </div>
   );
+}
+
+// Teksten for én RELAX-sammenligning. Nodenavn er nøytrale brikker, og d og w har sin farge.
+function relaxEq(u, v, w, du, dv, sum, updated) {
+  return `${vd10(v)} = ${dK10(dv)} > ${dK10(du)} + ${wK10(w)} = ${dK10(sum)}?  ${updated ? ok10("Ja") : bad10("Nei")}`;
 }
 
 function relaxSteps() {
@@ -52,24 +58,28 @@ function relaxSteps() {
     if (!f.u) {
       return {
         phase: "Start", line: [], vars: [["s.d", 0], ["a.d", "∞"], ["b.d", "∞"], ["c.d", "∞"]],
-        banner: "Start: s.d = 0, alle andre d = ∞", what: "Ingen node har forelder ennå, så alle π er tomme. Nå relakseres kantene i rekkefølge.",
+        banner: `Start: ${vd10("s")} = ${dK10(0)}, alle andre ${dK10(Infinity)}`, what: "Ingen node har forelder ennå, så alle [[π:π]] er tomme. Nå relakseres kantene i rekkefølge.",
         f, why: "∞ betyr at vi ikke har funnet noen vei til noden ennå. Da er enhver vei kortere."
       };
     }
     const { u, v, w, du, dv, sum, updated } = f;
+    const last = k === F.length - 1;
     const first = k === 1;
-    const eqLine = `${v}.d = ${dd(dv)} > ${u}.d + w(${u},${v}) = ${dd(du)} + ${wt(w)} = ${dd(sum)}?  ${updated ? "Ja" : "Nei"}`;
+    const eq = relaxEq(u, v, w, du, dv, sum, updated);
     return {
       phase: "Relaksering av (" + u + ", " + v + ")",
       line: updated ? [1, 2, 3] : [1],
       vars: [["u", u], ["v", v], [u + ".d", dd(du)], [v + ".d", updated ? dd(dv) + " → " + dd(sum) : dd(dv)], ["w(u,v)", wt(w)]],
-      banner: eqLine,
-      what: updated
-        ? `Ja: den nye veien til ${v} er kortere. ${v}.d blir ${dd(sum)}, og ${v}.π blir ${u}.`
-        : `Nei: ${v} har allerede en vei på ${dd(dv)}, og ${dd(sum)} er ikke kortere. Ingenting endres.`,
+      banner: last ? `Endelige avstander: ${vd10("a")} = ${dK10(4)}, ${vd10("b")} = ${dK10(6)}, ${vd10("c")} = ${dK10(9)}` : eq,
+      what: last
+        ? `Hver node har nå sin korteste avstand fra ${nd10("s")}. [[π:π]]-pilene viser korteste-vei-treet: ${nd10("s")} → ${nd10("a")} → ${nd10("b")} → ${nd10("c")}, og ${nd10("c")} nås via ${nd10("b")}.`
+        : updated
+          ? `Ja: den nye veien til ${nd10(v)} er kortere. ${vd10(v)} blir ${dK10(sum)}, og ${vpi10(v)} blir ${nd10(u)}.`
+          : `Nei: ${nd10(v)} har allerede en vei på ${dK10(dv)}, og ${dK10(sum)} er ikke kortere. Ingenting endres.`,
       why: first ? "Første gang en node får et estimat, er ∞ alltid større enn den nye veien." : (!updated && k === 4 ? "Å sjekke en kant som ikke hjelper, tar tid, men skader ikke. Det er derfor vi kan relaksere alle kantene uten å vite hvilke som er riktige." : null),
       f,
-      cmp: { u, v, du, w, sum, dv, updated }
+      cmp: { u, v, du, w, sum, dv, updated },
+      final: last
     };
   });
 }
