@@ -26,15 +26,15 @@
 }
 
 .flashcard-feedback-correct {
-  background: #dff5e7;
+  background: var(--theme-success-surface, #dff5e7);
   border-color: rgba(46, 158, 91, 0.35);
-  color: #1f5f3b;
+  color: var(--theme-success-text, #1f5f3b);
 }
 
 .flashcard-feedback-wrong {
-  background: #fde7e4;
+  background: var(--theme-danger-surface, #fde7e4);
   border-color: rgba(201, 71, 63, 0.35);
-  color: #7a2e28;
+  color: var(--theme-danger-text, #7a2e28);
 }
 
 .flashcard-feedback-title {
@@ -103,18 +103,25 @@
   text-align: left;
 }
 
+.flashcard-choice:enabled:hover {
+  background: var(--theme-soft, #faf5ff);
+  border-color: var(--theme-accent, #8b5cf6);
+}
+
 .flashcard-choice:disabled {
   cursor: default;
 }
 
 .flashcard-choice-correct {
-  border-color: #2e9e5b;
-  background: rgba(46, 158, 91, 0.14);
+  border-color: var(--theme-success-text, #2e9e5b);
+  background: var(--theme-success-surface, #dff5e7);
+  color: var(--theme-success-text, #1f5f3b);
 }
 
 .flashcard-choice-wrong {
-  border-color: #c9473f;
-  background: rgba(201, 71, 63, 0.12);
+  border-color: var(--theme-danger-text, #c9473f);
+  background: var(--theme-danger-surface, #fde7e4);
+  color: var(--theme-danger-text, #7a2e28);
 }
 
 .flashcard-rating {
@@ -142,49 +149,50 @@
 }
 
 .flashcard-rating-red {
-  background: #f8cfca;
-  color: #7a2e28;
+  background: var(--theme-danger-surface, #f8cfca);
+  color: var(--theme-danger-text, #7a2e28);
 }
 
 .flashcard-rating-yellow {
-  background: #fbeab0;
-  color: #6e5300;
+  background: var(--theme-warning-surface, #fbeab0);
+  color: var(--theme-warning-text, #6e5300);
 }
 
 .flashcard-rating-green {
-  background: #c8ecd5;
-  color: #1f5f3b;
+  background: var(--theme-success-surface, #c8ecd5);
+  color: var(--theme-success-text, #1f5f3b);
+}
+
+.flashcard-rating-button:enabled:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 
 .flashcard-rating-current {
-  border-color: rgba(36, 32, 42, 0.45);
+  border-color: currentColor;
 }
 
-.flashcard-practice-card.flashcard-card-red {
-  background: #fde7e4;
+/* The card surface reads one value in both themes, including after a theme switch. */
+.flashcard-card-red {
+  --flashcard-card-background: var(--flashcard-dark-red, #fde7e4);
 }
 
-.flashcard-practice-card.flashcard-card-yellow {
-  background: #fdf4d3;
+.flashcard-card-yellow {
+  --flashcard-card-background: var(--flashcard-dark-yellow, #fdf4d3);
 }
 
-.flashcard-practice-card.flashcard-card-green {
-  background: #dff5e7;
+.flashcard-card-green {
+  --flashcard-card-background: var(--flashcard-dark-green, #dff5e7);
 }
 
-.flashcard-practice-card.flashcard-card-red,
-.flashcard-practice-card.flashcard-card-yellow,
-.flashcard-practice-card.flashcard-card-green {
-  color: #24202a;
+:root[data-theme="dark"] {
+  --flashcard-dark-red: #512e39;
+  --flashcard-dark-yellow: #463b28;
+  --flashcard-dark-green: #294437;
 }
 
-.flashcard-practice-card.flashcard-card-red h2,
-.flashcard-practice-card.flashcard-card-yellow h2,
-.flashcard-practice-card.flashcard-card-green h2,
-.flashcard-practice-card.flashcard-card-red .flashcard-label,
-.flashcard-practice-card.flashcard-card-yellow .flashcard-label,
-.flashcard-practice-card.flashcard-card-green .flashcard-label {
-  color: #24202a;
+/* The shared dark card rule otherwise paints every -card class with the neutral surface. */
+[data-theme="dark"] .flashcard-practice-card:is(.flashcard-card-red, .flashcard-card-yellow, .flashcard-card-green) {
+  background: var(--flashcard-card-background);
 }
 
 .flashcard-learning-aids {

@@ -1,0 +1,85 @@
+.flashcard-session-dialog {
+  width: min(calc(100% - 2rem), 31rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow: auto;
+  color: var(--theme-text, #28232d);
+}
+
+.flashcard-session-dialog::backdrop {
+  background: rgb(26 20 31 / 45%);
+}
+
+.flashcard-session-dialog .folder-modal-label {
+  color: var(--theme-accent, #8564a8);
+}
+
+.flashcard-session-dialog fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+  border: 0;
+}
+
+.flashcard-session-dialog legend {
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+
+.flashcard-session-priorities {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.flashcard-session-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--theme-border, #e7deef);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.flashcard-session-option small {
+  display: block;
+  color: var(--theme-muted, #645b6d);
+}
+
+.flashcard-session-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.flashcard-session-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.flashcard-session-chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.flashcard-session-chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--theme-border, #e7deef);
+  border-radius: 999px;
+}
+
+.flashcard-session-option:has(:checked),
+.flashcard-session-chip input:checked + span {
+  border-color: var(--theme-accent, #7352a5);
+  background: var(--theme-soft, #f5effc);
+}
+
+.flashcard-session-chip input:focus-visible + span {
+  outline: 2px solid var(--theme-accent, #7352a5);
+  outline-offset: 2px;
+}

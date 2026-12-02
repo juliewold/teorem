@@ -7,9 +7,11 @@ export type DatabaseFlashcard = {
 
   topicId: string;
   topicName: string;
+  topicOrder?: number;
 
   subtopicId: string;
   subtopicName: string;
+  subtopicOrder?: number;
 
   slug: string;
   question: string;
@@ -48,9 +50,11 @@ const flashcardSelect = `
     id,
     name,
     topic_id,
+    sort_order,
     topics (
       id,
-      name
+      name,
+      sort_order
     )
   )
 `;
@@ -74,7 +78,8 @@ type FlashcardRow = {
   subtopics: {
     id: string;
     name: string;
-    topics: { id: string; name: string } | null;
+    sort_order: number | null;
+    topics: { id: string; name: string; sort_order: number | null } | null;
   } | null;
 };
 
@@ -86,9 +91,11 @@ function toDatabaseFlashcard(flashcard: FlashcardRow): DatabaseFlashcard {
 
     topicId: flashcard.subtopics?.topics?.id ?? "",
     topicName: flashcard.subtopics?.topics?.name ?? "",
+    topicOrder: flashcard.subtopics?.topics?.sort_order ?? undefined,
 
     subtopicId: flashcard.subtopics?.id ?? "",
     subtopicName: flashcard.subtopics?.name ?? "",
+    subtopicOrder: flashcard.subtopics?.sort_order ?? undefined,
 
     slug: flashcard.slug,
     question: flashcard.question,
