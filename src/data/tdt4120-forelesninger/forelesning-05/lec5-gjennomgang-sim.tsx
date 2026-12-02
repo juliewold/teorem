@@ -110,7 +110,7 @@ function inorderSteps() {
 
   push({ line: null, eq: `INORDER-TREE-WALK(${ROOT})`, txt: "Vi starter i roten. Rekkefølgen er venstre deltre, noden, og så høyre deltre.", vars: [["x", ROOT, "x"]], counters: [["Skrevet ut", 0]], fig: figOf(ROOT) });
   walk(ROOT, []);
-  push({ line: null, eq: "Utskrift: 1, 2, 3, 4, 5, 6, 7", txt: "Nøklene kommer ut i sortert rekkefølge. Det kommer av at venstre barn alltid er mindre og høyre barn alltid er større.", vars: [], counters: [["Skrevet ut", printed.length]], fig: figOf(null, { label: "Utskrift: " + printed.join(", ") }) });
+  push({ line: null, final: true, eq: `Utskrift: ⟨${printed.map(v => `{{ok:${v}}}`).join(", ")}⟩`, txt: "Nøklene kommer ut i sortert rekkefølge. Det kommer av at venstre barn alltid er mindre og høyre barn alltid er større.", vars: [], counters: [["Skrevet ut", printed.length]], fig: figOf(null, { label: "Utskrift: " + printed.join(", ") }) });
   return out;
 }
 export const IW_STEPS = inorderSteps();
@@ -134,7 +134,7 @@ function minSteps() {
     const l = L(x);
     if (l === null) {
       push({ line: "1", nxt: [{ n: "3", c: "nei", tag: "nei → return" }], eq: `x.left ≠ NIL?   x.left = NIL`, txt: `${x} har ingen venstre barn. Den er minst i deltreet.`, cond: "Nei", vars: [["x", x, "x"]], fig: { x, path: path.slice(), result: x } });
-      push({ line: "3", eq: `return x = ${x}`, txt: `Minste nøkkel er ${x}.`, vars: [["x", x, "x"]], fig: { x, path: path.slice(), result: x, label: `Minste nøkkel: ${x}` } });
+      push({ line: "3", final: true, eq: `return {{ok:${x}}}`, txt: `Minste nøkkel er {{ok:${x}}}.`, vars: [["x", x, "x"], ["resultat", x, "ok"]], fig: { x, path: path.slice(), result: x, label: `Minste nøkkel: ${x}` } });
       break;
     }
     push({ line: "1", nxt: [{ n: "2", c: "ja", tag: "sant → gå til venstre" }], eq: `x.left ≠ NIL?   x.left = ${l}`, txt: `${x} har et venstre barn, ${l}. Det er mindre, så vi går dit.`, cond: "Ja", vars: [["x", x, "x"]], fig: { x, path: path.slice() } });
@@ -161,7 +161,7 @@ function succSteps() {
     y = PARENT[y] === undefined ? null : PARENT[y];
     push({ line: "6", eq: `y = y.p = ${y === null ? "NIL" : y}`, txt: y === null ? "Vi er i roten, og det finnes ingen forelder." : `Forelderen til ${x} er ${y}.`, vars: [["x", x, "x"], ["y", y, "y"]], fig: { x, y, path: path.slice() } });
   }
-  push({ line: "7", eq: `return y = ${y === null ? "NIL" : y}`, txt: y === null ? `${x0} er den største nøkkelen, så det finnes ingen etterfølger.` : `Etterfølgeren til ${x0} er ${y}. Sjekk: ${x0} < ${y}, og ingen nøkkel mellom dem.`, vars: [["y", y, "y"]], fig: { x: null, y, path: path.slice(), result: y, label: y === null ? "Ingen etterfølger" : `Etterfølger av ${x0}: ${y}` } });
+  push({ line: "7", final: true, eq: `return ${y === null ? "NIL" : `{{ok:${y}}}`}`, txt: y === null ? `{{x:${x0}}} er den største nøkkelen, så det finnes ingen etterfølger.` : `Etterfølgeren til {{x:${x0}}} er {{ok:${y}}}. Ingen nøkkel ligger mellom dem.`, vars: [["x", x0, "x"], ...(y === null ? [] : [["resultat", y, "ok"]])], fig: { x: null, y, path: path.slice(), result: y, label: y === null ? "Ingen etterfølger" : `Etterfølger av ${x0}: ${y}` } });
   return out;
 }
 

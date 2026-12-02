@@ -124,7 +124,8 @@ export function bstInsertSteps(keys) {
     }
   });
   cur = keys.length;
-  add({ line: null, eq: "Ferdig", txt: `Treet er et binært søketre. Inorder-gjennomgang gir nøklene i sortert rekkefølge.`, vars: [] }, {});
+  // Sluttsteget: hele treet er grønt, og nøklene leses i sortert rekkefølge.
+  add({ line: null, final: true, eq: "Innsettingen er ferdig", txt: `Alle ${keys.length} nøkler er satt inn som blad i et binært søketre. Hele treet er grønt.`, vars: [] }, { done: true });
   return out;
 }
 export const BSTI_STEPS = bstInsertSteps(BST_KEYS);
@@ -149,7 +150,11 @@ export function bstSearchSteps(k) {
     add({ line: goLeft ? "3" : "4", eq: `[[x:x]] = ${x === null ? "NIL" : x}`, txt: x === null ? `Vi er ute av treet, så [[k:k]] finnes ikke.` : `Vi går til {{x:${x}}}.`, vars: vars() }, { x: x });
   }
   if (x !== null) path.push(x);
-  add({ line: "5", eq: x === null ? "return NIL" : `return [[x:x]] = ${x}`, cond: x === null ? "" : "Funnet", txt: x === null ? `[[k:k]] finnes ikke i treet.` : `Vi fant [[k:k]] ved å gå ned i treet, ett nivå om gangen.`, vars: vars() }, { x, found: x });
+  // Sluttsteget skiller søkenøkkelen k (fuchsia), pekeren x og resultatet (grønt).
+  const res = x === null ? "NIL" : x;
+  add({ line: "5", final: true, eq: x === null ? "return NIL" : `return {{ok:${x}}}`, cond: x === null ? "" : "Funnet",
+    txt: x === null ? `{{k:${k}}} finnes ikke i treet. Søket endte i NIL.` : `Søkenøkkelen {{k:${k}}} finnes i noden {{ok:${x}}}. Søket returnerer den.`,
+    vars: [["k", k], ["x", res], ...(x === null ? [] : [["resultat", x, "ok"]])] }, { x, found: x });
   return out;
 }
 export const BSTS_HIT_STEPS = bstSearchSteps(4);
