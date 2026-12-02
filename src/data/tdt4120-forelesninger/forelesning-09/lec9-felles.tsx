@@ -7,7 +7,7 @@ import * as React from "react";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
-import { VarsPanel9, YellowBox9, VCODE9, WIN9, EDGE9, COMP9, lt9 } from "./lec9-farger";
+import { VarsPanel9, YellowBox9, VCODE9, WIN9, EDGE9, COMP9, CHIP9, Pill9, tint9, lt9 } from "./lec9-farger";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // Den lille vektede grafen som brukes gjennom hele forelesningen (Kruskal, Prim, snitt og sammenligning).
@@ -66,15 +66,22 @@ export function G9({ nodes, edges, W = 340, H = 280, R = 20, labels = true, cutP
   const subAt = {};
   nodes.forEach(n => {
     if (!n.sub) return;
-    const wdt = 7.2 * String(n.sub).length, half = wdt / 2;
+    const wdt = 7.6 * String(n.sub).length, half = wdt / 2 + 4;
     const cands = [
       { anchor: "middle", x: n.x, y: n.y + R + 20, cx: n.x, cy: n.y + R + 15 },
       { anchor: "middle", x: n.x, y: n.y - R - 10, cx: n.x, cy: n.y - R - 15 },
       { anchor: "start", x: n.x + R + 6, y: n.y + 4, cx: n.x + R + 6 + half, cy: n.y + 1 },
       { anchor: "end", x: n.x - R - 6, y: n.y + 4, cx: n.x - R - 6 - half, cy: n.y + 1 }
     ];
-    let pick = cands[0], pickScore = -1;
+    // Etiketten må ligge helt innenfor figuren.
+    const inside = c => {
+      const l = c.anchor === "start" ? c.x : c.anchor === "end" ? c.x - 2 * half : c.x - half;
+      const r = c.anchor === "start" ? c.x + 2 * half : c.anchor === "end" ? c.x : c.x + half;
+      return l >= 2 && r <= W - 2 && c.y - 10 >= 2 && c.y + 10 <= H - 2;
+    };
+    let pick = cands[0], pickScore = -1e9;
     for (const c of cands) {
+      if (!inside(c)) continue;
       let score = 1e9;
       geo.forEach(g => { if (g) score = Math.min(score, segDist(c.cx, c.cy, g.a, g.b) - half * 0.3); });
       if (score > pickScore) { pickScore = score; pick = c; }
@@ -83,29 +90,28 @@ export function G9({ nodes, edges, W = 340, H = 280, R = 20, labels = true, cutP
     subAt[n.id] = pick;
   });
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: W, height: "auto", display: "block", margin: "0 auto", overflow: "visible" }} role="img" aria-label="Graf">
+    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: W, height: "auto", display: "block", margin: "0 auto", overflow: "hidden" }} role="img" aria-label="Graf">
       {geo.map((g, i) => {
         if (!g) return null;
         const e = g.e;
         const s = sty[e.kind || "plain"];
         const x1 = g.a.x + g.ux * (R + 2), y1 = g.a.y + g.uy * (R + 2), x2 = g.b.x - g.ux * (R + 2), y2 = g.b.y - g.uy * (R + 2);
-        const lp = labelAt[i];
-        return (
-          <g key={i}>
-            <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: s.stroke }} strokeWidth={s.width} strokeDasharray={s.dash || undefined} strokeLinecap="round" />
-            {labels && e.w !== undefined && lp && (
-              <text x={lp.x} y={lp.y} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="900" style={{ fill: "var(--fg)", paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>{e.w}</text>
-            )}
-          </g>
-        );
+        return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: s.stroke }} strokeWidth={s.width} strokeDasharray={s.dash || undefined} strokeLinecap="round" />;
+      })}
+      {labels && geo.map((g, i) => {
+        if (!g || g.e.w === undefined || !labelAt[i]) return null;
+        return <Pill9 key={"w" + i} x={labelAt[i].x} y={labelAt[i].y} text={g.e.w} col={CHIP9.w} />;
       })}
       {cutPath && <path d={cutPath} fill="none" strokeWidth="2.5" strokeDasharray="8 6" style={{ stroke: "var(--fg)" }} />}
       {nodes.map(n => (
         <g key={n.id}>
           {n.ring && <circle cx={n.x} cy={n.y} r={R + 6} fill="none" strokeWidth="3" strokeDasharray="5 3" style={{ stroke: n.ring }} />}
-          <circle cx={n.x} cy={n.y} r={R} strokeWidth={2.5} style={{ fill: n.fill ? n.fill : "var(--surface)", fillOpacity: n.fill ? 0.28 : 1, stroke: n.stroke || (n.fill || "var(--fg)") }} strokeDasharray={n.dashed ? "4 3" : undefined} />
-          {(n.label === undefined || n.label !== "") && <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="900" style={{ fill: "var(--fg)" }}>{n.label !== undefined ? n.label : n.id}</text>}
-          {n.sub && subAt[n.id] && <text x={subAt[n.id].x} y={subAt[n.id].y} textAnchor={subAt[n.id].anchor} fontSize="13" fontWeight="800" style={{ fill: n.subCol || "var(--fg)", paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 3 }}>{n.sub}</text>}
+          {/* Nøytrale noder er uten fyll og får fargen fra teksten. Rollenoder har lys tint i rollens farge. */}
+          <circle cx={n.x} cy={n.y} r={R} strokeWidth={2.5} style={{ fill: n.fill ? tint9(n.fill) : "none", stroke: n.stroke || (n.fill ? n.fill : "var(--fg)") }} strokeDasharray={n.dashed ? "4 3" : undefined} />
+          {(n.label === undefined || n.label !== "") && <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="900" style={{ fill: n.fill ? n.fill : "var(--fg)" }}>{n.label !== undefined ? n.label : n.id}</text>}
+          {n.sub && subAt[n.id] && (n.subCol
+            ? <Pill9 x={subAt[n.id].x} y={subAt[n.id].y} anchor={subAt[n.id].anchor} text={n.sub} col={n.subCol} fs={12} />
+            : <text x={subAt[n.id].x} y={subAt[n.id].y} textAnchor={subAt[n.id].anchor} fontSize="13" fontWeight="800" style={{ fill: "var(--fg)" }}>{n.sub}</text>)}
         </g>
       ))}
     </svg>
@@ -158,7 +164,7 @@ export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, f
             </div>
           )} />}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel9 vars={s.vars} />} />
-          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox9 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt9(s.why)}</div> : null} />} />}
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox9 eq={s.banner} txt={s.what} final={!!s.final} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt9(s.why)}</div> : null} />} />}
         </div>
       </div>
     </section>
@@ -166,4 +172,5 @@ export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, f
 }
 
 // Mappe fra en node til komponentfargen sin (indeks etter minste bokstav i mengden).
-export function compColor(idx) { return COMP9[idx % COMP9.length]; }
+// Returnerer {c, t}: mørk kant og lys fylling. Ensomme noder får ingen komponentfarge.
+export function compColor(idx) { return COMP9[idx % COMP9.length].c; }
