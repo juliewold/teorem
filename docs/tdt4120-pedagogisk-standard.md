@@ -97,6 +97,7 @@ Disse kravene gjelder alle forelesningene, også de som ikke er startet. Ved kon
    følger foreleserens egen inndeling, og det er ikke en egen oppsummering per tema.
 
 9. **Gjennomregnede eksempler har fem deler** (2026-12-01). Hvert eksempel har oppgaven, hva vi skal finne, fullstendig steg-for-steg-løsning med alle mellomregninger, et tydelig markert endelig svar, og en kort forklaring på hvorfor vi er ferdige. Rekursjonstrær viser hele overgangen fra konkrete tall til generell formel: kall per nivå, størrelse, kostnad per kall og per nivå, antall nivåer, blader, total og generell formel. Formler brukes bare under forutsetningene de gjelder for (`n/b^i` gjelder ikke når delene har størrelse `n − 1`).
+10. **Lengre gjennomregnede eksempler er sammenleggbare** (2026-12-02). Et gjennomregnet eksempel med flere steg vises i et sammenleggbart felt (`Eks`, lukket som standard). Tittelen viser rekurrensen eller oppgaven, slik at man vet hva som skal åpnes. Figuren som hører til eksemplet, oppgaven, alle steg, mellomregninger, forklaringer og det endelige svaret ligger inne i feltet, og ingenting fjernes. Generell teori, metodeforklaringer, læringsmål og sentrale undervisningssimuleringer er synlige uten å åpne noe. Flere eksempler kan være åpne samtidig. Sammenleggbare felt skal ikke ligge inni hverandre. Eksamenskort og øvingskort har allerede egen sammenleggbar form og skal ikke pakkes inn på nytt.
 
 Dette er standarden for de øvrige forelesningene når de kontrolleres senere. Forelesning 13 er bygd etter den.
 
