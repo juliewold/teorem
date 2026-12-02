@@ -1,7 +1,8 @@
 // @ts-nocheck
-import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter";
+import { ExamSection, RuntimeDerivation } from "../shared/felles-komponenter";
 import { Mac5 } from "../forelesning-05/lec5-mac";
-import { VCODE8, WIN8, TabellBoks, lt8 } from "./lec8-farger";
+import { VCODE8, WIN8, TabellBoks, rt8 as rt } from "./lec8-farger";
+import "./lec8.css";
 import { Graph, SimBFS, SimDFS, SimTopo, SimSCC, SimH9, TreKoer, EDGE, EX_V, EX_ADJ, EX_POS, EX_EDGES } from "./lec8-slide-sim";
 
 // ---------- Forelesning 8: Traversering av grafer ----------
@@ -151,8 +152,8 @@ export const LECTURE8 = {
           <div>
             <Maa kunne="forklare at BFS, DFS og prioritetskø bare skiller seg i hvilken node som tas ut av Q." hvorfor="samme prosedyre gir Prim og Dijkstra senere i kurset." />
             <div className="rule"><b>Hvorfor traverserer vi?</b> {rt("for å besøke alle noder vi kan nå fra en startnode, uten å gå i ring. Vi vet bare om startnoden i starten, og finner resten ved å følge kantene.")}</div>
-            <div className="rule"><b>Idé:</b> {rt("hold en mengde [[q8:$Q$]] med noder som er oppdaget, men ikke behandlet. Ta ut én, sjekk naboene, og legg til de nye.")}</div>
-            <div className="rule"><b>Traverseringstre (H8):</b> {rt("kantene vi går gjennom første gang vi oppdager en node, altså [[pi8:$\\pi$]]-pekerne, danner et tre. BFS gir ett tre fra startnoden. DFS gir en skog, fordi den starter på nytt i hver hvite node.")}</div>
+            <div className="rule"><b>Idé:</b> {rt("hold en mengde [[Q:$Q$]] med noder som er oppdaget, men ikke behandlet. Ta ut én, sjekk naboene, og legg til de nye.")}</div>
+            <div className="rule"><b>Traverseringstre (H8):</b> {rt("kantene vi går gjennom første gang vi oppdager en node, altså [[pi:$\\pi$]]-pekerne, danner et tre. BFS gir ett tre fra startnoden. DFS gir en skog, fordi den starter på nytt i hver hvite node.")}</div>
             <TreKoer />
             <h3>Vilkårlig prioritetskø (H9)</h3>
             <div className="rule"><b>Intuisjon:</b> {rt("en venteliste. BFS slipper inn den som kom først, DFS den som kom sist. Her slipper vi inn den med lavest tall.")}</div>
@@ -171,20 +172,20 @@ export const LECTURE8 = {
           <div>
             <Maa kunne="kjøre BFS for hånd, og bruke d og π til å finne korteste vei i antall kanter." hvorfor="BFS er den enkleste måten å finne korteste vei i en graf uten vekter." />
             <SimBFS />
-            <div className="rule"><b>Korteste vei:</b> {rt("[[d8:$d$]] er antall kanter fra [[v8:$A$]]. Følg π bakover: $\\pi[D] = C$ og $\\pi[C] = A$, så stien er $A \\to C \\to D$.")}</div>
+            <div className="rule"><b>Korteste vei:</b> {rt("[[d:$d$]] er antall kanter fra [[v:$A$]]. Følg π bakover: $\\pi[D] = C$ og $\\pi[C] = A$, så stien er $A \\to C \\to D$.")}</div>
             <h3>Skriv ut stien (PRINT-PATH)</h3>
             <MacStatisk tittel="Print-Path(G, s, v)" linjer={["if v == s", "  print s", "elseif v.π == nil", "  print “no path from” s “to” v", "else Print-Path(G, s, v.π)", "  print v"]} />
             <div className="warn"><b>Viktig:</b> {rt("BFS gir korteste vei bare når alle kantene veier like mye. Med ulike vekter må vi bruke Dijkstra (forelesning 10).")}</div>
             <Fordyp tittel="Hvorfor er d lik korteste avstand?">
               <ol className="plain">
                 <li>{rt("Køen har $d$-verdier i ikke-synkende rekkefølge, og forskjellen mellom første og siste er høyst 1.")}</li>
-                <li>{rt("Når [[v8:$v$]] oppdages fra [[u8:$u$]], settes $v.d = u.d + 1$.")}</li>
+                <li>{rt("Når [[v:$v$]] oppdages fra [[u:$u$]], settes $v.d = u.d + 1$.")}</li>
                 <li>{rt("Derfor er $d[v]$ lik korteste avstand for alle $v$ (CLRS 20.2).")}</li>
               </ol>
             </Fordyp>
             <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(V + E)$: hver node og hver kant behandles konstant mange ganger.")}</div>
             <Fordyp tittel="Utledning av kjøretiden">
-              <RuntimeDerivation title="BFS" code={[["1–4", "for each u ≠ s: hvit, d = ∞, π = NIL"], ["10", "while Q ≠ ∅"], ["11", "u = Dequeue(Q)"], ["12", "for each v ∈ G.Adj[u]"], ["13–17", "if v hvit: oppdag, Enqueue"], ["18", "u.color = black"]]} cols={["Antall ganger"]} lineColors={{ "1–4": "blue", "10": "purple", "11": "teal", "12": "orange", "13–17": "pink", "18": "green" }} rows={[{ line: "1–4", code: "initialisering", counts: ["$|V| - 1$"], why: "én gang per node" }, { line: "10", code: "while Q ≠ ∅", counts: ["$|V| + 1$"], why: "én test per node som køes, pluss én som stopper" }, { line: "11", code: "Dequeue(Q)", counts: ["$|V|$"], why: "hver node køes og tas ut høyst én gang" }, { line: "12", code: "for each v ∈ G.Adj[u]", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "13–17", code: "if v hvit: oppdag", counts: ["$\\Theta(E)$"], why: "én test per kant. Oppdagelsen skjer høyst $|V|$ ganger" }, { line: "18", code: "u.color = black", counts: ["$|V|$"], why: "én gang per node" }]} sums={["[[u8:$(|V| - 1)$]] + [[purple:$(|V| + 1)$]] + [[teal:$|V|$]] + [[orange:$\\Theta(E)$]] + [[pink:$\\Theta(E)$]] + [[green:$|V|$]] = [[green:$\\Theta(V + E)$]]"]} result="$\\Theta(V + E)$." />
+              <RuntimeDerivation title="BFS" code={[["1–4", "for each u ≠ s: hvit, d = ∞, π = NIL"], ["10", "while Q ≠ ∅"], ["11", "u = Dequeue(Q)"], ["12", "for each v ∈ G.Adj[u]"], ["13–17", "if v hvit: oppdag, Enqueue"], ["18", "u.color = black"]]} cols={["Antall ganger"]} lineColors={{ "1–4": "blue", "10": "purple", "11": "teal", "12": "orange", "13–17": "pink", "18": "green" }} rows={[{ line: "1–4", code: "initialisering", counts: ["$|V| - 1$"], why: "én gang per node" }, { line: "10", code: "while Q ≠ ∅", counts: ["$|V| + 1$"], why: "én test per node som køes, pluss én som stopper" }, { line: "11", code: "Dequeue(Q)", counts: ["$|V|$"], why: "hver node køes og tas ut høyst én gang" }, { line: "12", code: "for each v ∈ G.Adj[u]", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "13–17", code: "if v hvit: oppdag", counts: ["$\\Theta(E)$"], why: "én test per kant. Oppdagelsen skjer høyst $|V|$ ganger" }, { line: "18", code: "u.color = black", counts: ["$|V|$"], why: "én gang per node" }]} sums={["[[blue:$(|V| - 1)$]] + [[purple:$(|V| + 1)$]] + [[teal:$|V|$]] + [[orange:$\\Theta(E)$]] + [[pink:$\\Theta(E)$]] + [[green:$|V|$]] = [[green:$\\Theta(V + E)$]]"]} result="$\\Theta(V + E)$." />
             </Fordyp>
             <div style={{ overflowX: "auto" }}><ExamSection ids={["e24a-7", "e26a-1", "e17d-1a", "o8-12", "o8-15", "o8-5"]} /></div>
           </div>
@@ -207,11 +208,11 @@ export const LECTURE8 = {
             <div className="rule"><b>Parentesteoremet:</b> {rt("intervallene fra d til f er enten inne i hverandre eller helt atskilt. B (2 til 7) og C (3 til 6) ligger inne i A (1 til 10), så C er etterkommer av B.")}</div>
             <div className="rule"><b>DFS med stakk:</b> {rt("DFS kan også gjøres med en LIFO-stakk i stedet for rekursjon. Kallstakken gjør det samme (pensumheftet, appendiks F).")}</div>
             <Fordyp tittel="Hvit-sti-teoremet">
-              <p>{rt("[[v8:$v$]] er en etterkommer av [[u8:$u$]] i DFS-treet hvis og bare hvis det ved tidspunktet $d[u]$ finnes en sti fra [[u8:$u$]] til [[v8:$v$]] som bare består av hvite noder.")}</p>
+              <p>{rt("[[v:$v$]] er en etterkommer av [[u:$u$]] i DFS-treet hvis og bare hvis det ved tidspunktet $d[u]$ finnes en sti fra [[u:$u$]] til [[v:$v$]] som bare består av hvite noder.")}</p>
             </Fordyp>
             <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(V + E)$: hver node får to tidsstempler, og hver kant sjekkes én gang.")}</div>
             <Fordyp tittel="Utledning av kjøretiden">
-              <RuntimeDerivation title="DFS" code={[["1–3", "for each u: hvit, π = nil"], ["4", "time = 0"], ["5–7", "for each u: if hvit, DFS-Visit(G, u)"], ["V1–V3", "time = time + 1, u.d = time, u.color = gray"], ["V4–V7", "for each v ∈ G.Adj[u], if hvit: DFS-Visit"], ["V8–V10", "time = time + 1, u.f = time, u.color = black"]]} cols={["Antall ganger"]} lineColors={{ "1–3": "blue", "4": "purple", "5–7": "teal", "V1–V3": "orange", "V4–V7": "pink", "V8–V10": "green" }} rows={[{ line: "1–3", code: "init", counts: ["$|V|$"], why: "én gang per node" }, { line: "4", code: "time = 0", counts: ["1"], why: "kjøres én gang" }, { line: "5–7", code: "hovedløkken", counts: ["$|V|$"], why: "én test per node" }, { line: "V1–V3", code: "start på u", counts: ["$|V|$"], why: "DFS-Visit kalles én gang per node" }, { line: "V4–V7", code: "naboløkken", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "V8–V10", code: "slutt på u", counts: ["$|V|$"], why: "én gang per node" }]} sums={["[[u8:$|V|$]] + [[purple:$1$]] + [[teal:$|V|$]] + [[orange:$|V|$]] + [[pink:$\\Theta(E)$]] + [[green:$|V|$]] = [[green:$\\Theta(V + E)$]]"]} result="$\\Theta(V + E)$." />
+              <RuntimeDerivation title="DFS" code={[["1–3", "for each u: hvit, π = nil"], ["4", "time = 0"], ["5–7", "for each u: if hvit, DFS-Visit(G, u)"], ["V1–V3", "time = time + 1, u.d = time, u.color = gray"], ["V4–V7", "for each v ∈ G.Adj[u], if hvit: DFS-Visit"], ["V8–V10", "time = time + 1, u.f = time, u.color = black"]]} cols={["Antall ganger"]} lineColors={{ "1–3": "blue", "4": "purple", "5–7": "teal", "V1–V3": "orange", "V4–V7": "pink", "V8–V10": "green" }} rows={[{ line: "1–3", code: "init", counts: ["$|V|$"], why: "én gang per node" }, { line: "4", code: "time = 0", counts: ["1"], why: "kjøres én gang" }, { line: "5–7", code: "hovedløkken", counts: ["$|V|$"], why: "én test per node" }, { line: "V1–V3", code: "start på u", counts: ["$|V|$"], why: "DFS-Visit kalles én gang per node" }, { line: "V4–V7", code: "naboløkken", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "V8–V10", code: "slutt på u", counts: ["$|V|$"], why: "én gang per node" }]} sums={["[[blue:$|V|$]] + [[purple:$1$]] + [[teal:$|V|$]] + [[orange:$|V|$]] + [[pink:$\\Theta(E)$]] + [[green:$|V|$]] = [[green:$\\Theta(V + E)$]]"]} result="$\\Theta(V + E)$." />
             </Fordyp>
             <div style={{ overflowX: "auto" }}><ExamSection ids={["e16d-2", "e24d-6", "o8-14", "o8-16"]} /></div>
           </div>
@@ -223,12 +224,12 @@ export const LECTURE8 = {
         return (
           <div>
             <Maa kunne="klassifisere en kant i DFS som trekant, bakoverkant, forover-kant eller kryss-kant." hvorfor="bare bakoverkanter lager sykler, så kantklassifisering avgjør om grafen er en DAG." />
-            <p>{rt("Når DFS sjekker kanten $u \\to v$, avgjør fargen til [[v8:$v$]] typen. Fargene er de samme som i simuleringen på tema 4.")}</p>
+            <p>{rt("Når DFS sjekker kanten $u \\to v$, avgjør fargen til [[v:$v$]] typen. Fargene er de samme som i simuleringen på tema 4.")}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 10 }}>
-              <KantEksempel kind="tree" vState="w" vTekst="d = –" forklaring={["Trekant", "[[v8:$v$]] er hvit. Vi går dit, og kanten blir en del av DFS-skogen."]} />
-              <KantEksempel kind="back" vState="g" vTekst="grå" forklaring={["Bakoverkant", "[[v8:$v$]] er grå, altså på kallstakken. Kanten lager en sykel."]} />
-              <KantEksempel kind="fwd" vState="b" vTekst="d[v] > d[u]" forklaring={["Forover-kant", "[[v8:$v$]] er svart, og $d[v] > d[u]$. Den er besøkt via en annen gren."]} />
-              <KantEksempel kind="cross" vState="b" vTekst="d[v] < d[u]" forklaring={["Kryss-kant", "[[v8:$v$]] er svart, og $d[v] < d[u]$. Den ble ferdig i en tidligere gren."]} />
+              <KantEksempel kind="tree" vState="w" vTekst="d = –" forklaring={["Trekant", "[[v:$v$]] er hvit. Vi går dit, og kanten blir en del av DFS-skogen."]} />
+              <KantEksempel kind="back" vState="g" vTekst="grå" forklaring={["Bakoverkant", "[[v:$v$]] er grå, altså på kallstakken. Kanten lager en sykel."]} />
+              <KantEksempel kind="fwd" vState="b" vTekst="d[v] > d[u]" forklaring={["Forover-kant", "[[v:$v$]] er svart, og $d[v] > d[u]$. Den er besøkt via en annen gren."]} />
+              <KantEksempel kind="cross" vState="b" vTekst="d[v] < d[u]" forklaring={["Kryss-kant", "[[v:$v$]] er svart, og $d[v] < d[u]$. Den ble ferdig i en tidligere gren."]} />
             </div>
             <div className="rule"><b>Slik kjenner du dem igjen på eksamen:</b> {rt("hvit = trekant. Grå = bakoverkant (sykel). Svart: sammenlign $d$.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("en graf er en DAG akkurat når DFS ikke finner noen bakoverkanter.")}</div>

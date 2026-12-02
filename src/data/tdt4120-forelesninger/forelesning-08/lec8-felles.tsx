@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Felles ramme for simuleringene i forelesning 8, etter forelesning 7 (Sim7).
+// Felles ramme for simuleringene i forelesning 8, etter forelesning 7 (Sim7). Høyre kolonne leser samme brikker som figuren.
 // Venstre: figuren, skalert så den får plass, og under den køen, stakken eller tabellen.
 // Høyre: knapper, Mac-kodevindu med original pseudokode (eller en datastruktur der det ikke finnes pseudokode),
 // variabelpanel, og under den den gule forklaringsboksen.
@@ -50,7 +50,7 @@ export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, f
             )} />
           )}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel8 vars={s.vars} />} />
-          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox8 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{s.why}</div> : null} />} />}
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox8 st={s} minH={minYellow} />} />}
         </div>
       </div>
     </section>
