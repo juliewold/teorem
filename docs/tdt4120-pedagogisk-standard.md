@@ -85,6 +85,14 @@ Gjelder alle fremtidige gjennomganger. Forelesning 6 er referansen for dynamisk 
 7. **Lengre gjennomregnede eksempler er sammenleggbare** (`Eks`). Tittelen sier hva som regnes ut, og figuren ligger inne i feltet.
 8. **Dynamisk programmering.** Hvert tema der det er relevant skal ha tilstand, grunntilfelle, rekurrens, rekkefølge og svar. Kjøretiden står i en synlig setning.
 
+## Krav fra forelesning 9 (gjelder alle forelesninger, 2026-12-02)
+
+Visuelle krav står i `docs/visuell-standard-simulering.md`, avsnitt 36. Det pedagogiske er dette:
+
+1. **Trær tegnes med roten øverst**, og barna under foreldrene. Retningen fra barn til forelder er da synlig før pilene forklares.
+2. **Forklaringen står i steget.** En egen fargelegende brukes ikke når steget allerede sier hva fargen betyr.
+3. **Nodenavn og variabelnavn skilles.** Bokstaven A som node og A som kantmengde er ulike ting, og figur og tekst skal vise hvilken som er som.
+
 ## Faste krav for alle forelesninger (2026-12-01)
 
 Disse kravene gjelder alle forelesningene, også de som ikke er startet. Ved kontroll av en forelesning skal de sjekkes først.
