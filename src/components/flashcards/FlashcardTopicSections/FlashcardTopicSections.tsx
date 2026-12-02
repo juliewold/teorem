@@ -70,7 +70,14 @@ export const FlashcardTopicSections = ({ subjectId, groups, progress, statusFilt
     return <LoadingPlaceholder label="Laster temaer..." />;
   }
 
-  if (topics.length === 0) {
+  const lectureTopics = subjectId === "tdt4120"
+    ? groups.flatMap(({ topicId, topicName }) =>
+        topicId.startsWith("forelesning-") ? [{ id: topicId, name: topicName }] : [],
+      )
+    : [];
+  const visibleTopics = [...topics, ...lectureTopics];
+
+  if (visibleTopics.length === 0) {
     return errorMessage ? <p className="flashcards-error">{errorMessage}</p> : null;
   }
 
@@ -78,7 +85,7 @@ export const FlashcardTopicSections = ({ subjectId, groups, progress, statusFilt
     <div className="flashcard-topic-list">
       {errorMessage && <p className="flashcards-error">{errorMessage}</p>}
 
-      {topics.map((topic) => {
+      {visibleTopics.map((topic) => {
         const group = groups.find((item) => item.topicId === topic.id);
         const allCards = group?.subtopics.flatMap((subtopic) => subtopic.flashcards) ?? [];
         const cards = filterFlashcardsByStatus(allCards, progress, statusFilter);

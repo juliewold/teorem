@@ -55,8 +55,9 @@ export const TopicFlashcardsPage = () => {
 
         if (!isCurrent) return;
 
-        setTopicName(topics.find((topic) => topic.id === topicId)?.name ?? "");
-        setFlashcards(subjectCards.filter((flashcard) => flashcard.topicId === topicId));
+        const topicCards = subjectCards.filter((flashcard) => flashcard.topicId === topicId);
+        setTopicName(topics.find((topic) => topic.id === topicId)?.name ?? topicCards[0]?.topicName ?? "");
+        setFlashcards(topicCards);
       } catch (error) {
         console.error("Kunne ikke hente flashcards:", error);
 
