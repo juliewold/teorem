@@ -4,7 +4,7 @@ import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
 import "./ForgotPasswordPage.css";
 
-export const ForgotPasswordPage = () => {
+export const ForgotPasswordPage = ({ onLogin }: { onLogin?: () => void }) => {
   const [email, setEmail] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -64,7 +64,7 @@ export const ForgotPasswordPage = () => {
       </form>
 
       <p className="auth-switch">
-        <Link to="/logg-inn">← Tilbake til innlogging</Link>
+        {onLogin ? <button className="auth-link-button" type="button" onClick={onLogin}>← Tilbake til innlogging</button> : <Link to="/logg-inn">← Tilbake til innlogging</Link>}
       </p>
     </AuthLayout>
   );

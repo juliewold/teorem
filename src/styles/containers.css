@@ -1,5 +1,5 @@
-/* One outer measure for the navbar, page shells and Home dashboard sections.
-   Inner reading columns, forms and cards retain their own comfortable widths. */
+/* Shared outer measure for navigation, content, and footer.
+   Reading columns and specialised panels can keep their own inner measure. */
 :root {
   --site-max-width: 1280px;
   --site-gutter: 24px;
@@ -11,10 +11,6 @@
   max-width: var(--site-max-width);
   margin-inline: auto;
   min-width: 0;
-}
-
-.site-container,
-.page-container {
   padding-inline: 0;
 }
 
@@ -26,4 +22,14 @@
 }
 @media (max-width: 420px) {
   :root { --site-gutter: 8px; }
+}
+
+/* Workspaces take their outer gutters once. Their grid gap separates columns,
+   and inner reading widths can still be narrower than the workspace. */
+.site-workspace {
+  column-gap: var(--site-gutter);
+}
+
+.site-workspace-content > :is(.site-container, .page-container) {
+  width: 100%;
 }

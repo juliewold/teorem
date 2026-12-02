@@ -7,7 +7,7 @@ import { SortableFolders } from "../../../components/notes/SortableFolders/Sorta
 import "./NotesPage.css";
 import { StructuredNotes } from "./StructuredNotes";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { Heart, Plus, Sparkles, X } from "lucide-react";
 
 import { subjects } from "../../../data/subjects";
@@ -535,9 +535,6 @@ export const NotesPage = () => {
 
   return (
     <main className="notes-page site-container">
-      <Link to={`/fag/${subject.id}`} className="back-link">
-        ← Tilbake til faget
-      </Link>
 
       <div className="notes-header">
         <div>

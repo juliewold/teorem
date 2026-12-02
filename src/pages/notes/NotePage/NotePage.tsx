@@ -1,3 +1,4 @@
+import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./NotePage.css";
 import { useContext, useEffect, useState } from "react";
@@ -29,6 +30,7 @@ export const NotePage = () => {
 
   const [isLoadingNote, setIsLoadingNote] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+  useRememberLearning(subjectId, !isLoadingNote && note?.slug === noteId ? note?.title : undefined);
 
   const subject = subjects.find(
     (currentSubject) => currentSubject.id === subjectId,
@@ -84,9 +86,6 @@ export const NotePage = () => {
   if (!subject || !note) {
     return (
       <main className="note-page site-container">
-        <Link to={`/fag/${subjectId}/notater`} className="back-link">
-          ← Tilbake til notater
-        </Link>
 
         <h1>Fant ikke notatet</h1>
 
@@ -95,19 +94,10 @@ export const NotePage = () => {
     );
   }
 
-  const backUrl = note.folderId
-    ? `/fag/${subject.id}/notater/mappe/${note.folderId}`
-    : `/fag/${subject.id}/notater`;
-
   const resourceId = `note-${subject.id}-database-${note.slug}`;
 
   return (
     <main className="note-page site-container">
-      <div className="note-page-topbar">
-        <Link to={backUrl} className="back-link">
-          ← Tilbake
-        </Link>
-      </div>
       <nav
         className="note-navigation note-navigation-sticky"
         aria-label="Navigasjon mellom notater"

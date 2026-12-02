@@ -1,3 +1,4 @@
+import { useSubjectBackOverride } from "../../subjects/SubjectNavigation/SubjectBackContext";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { folderToneClass } from "../../../services/notes/noteFolderOrder";
 import "../FolderCard/folderColors.css";
@@ -65,6 +66,10 @@ const SubjectNotesLayout = ({ subjectId }: { subjectId: string }) => {
 
   const currentNote = data.notes.find(note => note.slug === noteMatch?.params.noteId);
   const currentFolder = folderMatch?.params.folderId ?? currentNote?.folderId;
+  const backFolder = folderMatch
+    ? data.folders.find(folder => folder.id === folderMatch.params.folderId)?.parentId
+    : currentNote?.folderId;
+  useSubjectBackOverride(backFolder ? `${base}/mappe/${encodeURIComponent(backFolder)}` : undefined, "Mappe");
   const go = async (event: MouseEvent<HTMLAnchorElement>, to: string, folderId?: string | null) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -112,9 +117,9 @@ const SubjectNotesLayout = ({ subjectId }: { subjectId: string }) => {
     {navigationMessage && <p className="notes-outline-status" role="status">{navigationMessage}</p>}
   </>;
 
-  return <div className={`notes-workspace${collapsed ? " notes-workspace-collapsed" : ""}`}>
+  return <div className={`site-container site-workspace notes-workspace${collapsed ? " notes-workspace-collapsed" : ""}`}>
     <aside className="notes-outline-desktop" aria-label="Notatnavigasjon"><button className="notes-outline-toggle" aria-label={collapsed ? "Vis notatsidebar" : "Skjul notatsidebar"} aria-expanded={!collapsed} onClick={() => setCollapsed(value => !value)}>{collapsed ? <PanelLeftOpen size={19} /> : <PanelLeftClose size={19} />}{!collapsed && <span>Notater</span>}</button>{!collapsed && outline}</aside>
-    <div className="notes-workspace-content"><button className="notes-outline-mobile-toggle" onClick={() => drawer.current?.showModal()} aria-haspopup="dialog"><PanelLeftOpen size={18} />Mapper og notater</button><Outlet context={{ ...data, loadNote }} /></div>
+    <div className="notes-workspace-content site-workspace-content"><button className="notes-outline-mobile-toggle" onClick={() => drawer.current?.showModal()} aria-haspopup="dialog"><PanelLeftOpen size={18} />Mapper og notater</button><Outlet context={{ ...data, loadNote }} /></div>
     <dialog ref={drawer} className="notes-outline-drawer" aria-label="Mapper og notater"><button className="notes-outline-toggle" aria-label="Lukk notatsidebar" onClick={() => drawer.current?.close()}><X size={20} />Lukk</button>{outline}</dialog>
   </div>;
 };

@@ -1,3 +1,4 @@
+import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { usePrivateStorageUrl } from "../../../hooks/usePrivateStorageUrl";
 import "./PdfViewerPage.css";
@@ -68,6 +69,7 @@ export const PdfViewerPage = () => {
 
   const [errorMessage, setErrorMessage] = useState("");
   const [lectureSlot, setLectureSlot] = useState<LectureSlot | null>(null);
+  useRememberLearning(subjectId, !isLoadingPdf && pdf?.id === pdfId ? pdf?.title : undefined);
 
   const subject = subjects.find(
     (currentSubject) => currentSubject.id === subjectId,
@@ -200,9 +202,6 @@ export const PdfViewerPage = () => {
   if (!pdf || errorMessage) {
     return (
       <main className="page-container">
-        <Link to={`/fag/${subjectId}/pdfs`} className="back-link">
-          ← Tilbake til PDF-er
-        </Link>
 
         <h1>Fant ikke PDF-en</h1>
 
@@ -218,9 +217,6 @@ export const PdfViewerPage = () => {
 
   return (
     <main className="page-container">
-      <Link to={`/fag/${subjectId}/pdfs`} className="back-link">
-        ← Tilbake til PDF-er
-      </Link>
 
       {lecture && (lecture.previous || lecture.next) && (
         <nav className="pdf-lecture-navigation" aria-label="Navigasjon mellom forelesninger">

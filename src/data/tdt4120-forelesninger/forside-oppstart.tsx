@@ -10,24 +10,10 @@ import { OverviewPage } from "./oversikt";
 import { LaeringsmalForTema } from "./shared/laeringsmal-boks";
 import { AlgBank, AlgPage } from "./algoritmebank/algoritmebanken";
 
+import { COURSE_LECTURES } from "./lectureIndex";
+export { COURSE_LECTURES } from "./lectureIndex";
+
 // ---------- Forside, forelesning og oppstart ----------
-export const COURSE_LECTURES = [
-  { no: "1", title: "Algoritmer og kompleksitet", route: FL_BASE + "/f1", ready: true },
-  { no: "2a", title: "Datastrukturer", route: FL_BASE + "/f2a", ready: true },
-  { no: "2b", title: "Problemer og reduksjoner", route: FL_BASE + "/f2b", ready: true },
-  { no: "3", title: "Splitt og hersk", route: FL_BASE + "/f3", ready: true },
-  { no: "4", title: "Rangering i lineær tid", route: FL_BASE + "/f4", ready: true },
-  { no: "5", title: "Rotfaste trestrukturer", route: FL_BASE + "/f5", ready: true },
-  { no: "6", title: "Dynamisk programmering", route: FL_BASE + "/f6", ready: true },
-  { no: "7", title: "Grådighet", route: FL_BASE + "/f7", ready: true },
-  { no: "8", title: "Traversering av grafer", route: FL_BASE + "/f8", ready: true },
-  { no: "9", title: "Minimale spenntrær", route: FL_BASE + "/f9", ready: true },
-  { no: "10", title: "Korteste vei fra én til alle", route: FL_BASE + "/f10", ready: true },
-  { no: "11", title: "Korteste vei mellom alle par", route: FL_BASE + "/f11", ready: true },
-  { no: "12", title: "Maksimal flyt", route: FL_BASE + "/f12", ready: true },
-  { no: "13", title: "NP-kompletthet", route: FL_BASE + "/f13", ready: true },
-  { no: "14", title: "NP-komplette problemer", route: FL_BASE + "/f14", ready: true }
-];
 
 // Grupperingen og fargene er den eneste informasjonen som lever her. Temanavn og lenker hentes fra getLectures().
 import { LECTURE_GROUPS, SUPPORT_NOS } from "./forelesning-grupper";
@@ -104,7 +90,6 @@ export function Home() {
       <header className="fl-home-head">
         <div className="fl-home-eyebrow">TDT4120 · NTNU · høst 2026</div>
         <h1>Algoritmer og datastrukturer</h1>
-        <div className="fl-home-exam">Eksamen 9. desember 2026</div>
       </header>
 
       <nav className="fl-quick" aria-label="Hurtigtilgang">
@@ -182,7 +167,7 @@ export function LectureView({ lecKey, theme }) {
   const nextHref = idx + 1 < T.length ? base + "/" + T[idx + 1].id : null;
   return (
     <div>
-      <p className="muted small" style={{ margin: "8px 0 0" }}><a href={FL_BASE + "/"}>Forelesningsoversikt</a> · Forelesning {L.no}: {L.title}</p>
+      <p className="muted small" style={{ margin: "8px 0 0" }}>Forelesning {L.no}: {L.title}</p>
       <div className="themebar">
         <div className="chips" role="navigation" aria-label={"Temaer i forelesning " + L.no}>
           <a href={base} className={"chip" + (idx === -1 ? " on" : "")}
@@ -204,7 +189,6 @@ export function LectureView({ lecKey, theme }) {
         {prevHref
           ? <a href={prevHref} className="navbtn">◀ Forrige {idx === 0 ? "(oversikt)" : "tema"}</a>
           : <span />}
-        <a href={FL_BASE + "/"} className="navbtn">Forelesningsoversikt</a>
         {nextHref
           ? <a href={nextHref} className="navbtn next">Neste {idx === -1 ? "tema" : "tema"} ▶</a>
           : <span />}
@@ -243,32 +227,5 @@ export function ForelesningerApp({ path }: { path: string }) {
   else if (parts[0] === "f13") page = <LectureView key="13" lecKey="13" theme={parts[1] === undefined ? 0 : (Number(parts[1]) || 0)} />;
   else if (parts[0] === "f14") page = <LectureView key="14" lecKey="14" theme={parts[1] === undefined ? 0 : (Number(parts[1]) || 0)} />;
   else page = <Home />;
-  const top = parts[0] || "";
-  const lecNo = { f1: "1", f2a: "2a", f2b: "2b", f3: "3", f4: "4", f5: "5", f6: "6", f7: "7", f8: "8", f9: "9", f10: "10", f11: "11", f12: "12", f13: "13", f14: "14" }[top];
-  const navItem = (href, label, active) => (
-    <a key={href} href={href} className="navbtn" aria-current={active ? "page" : undefined}
-      style={{ minHeight: 36, padding: "6px 12px", ...(active ? { background: "var(--blue)", color: "#fff", borderColor: "var(--blue)", fontWeight: 700 } : {}) }}>{label}</a>
-  );
-  const backTo = top === "alg" && parts[1] ? [FL_BASE + "/alg", "Algoritmebanken"]
-    : (top === "alg" || top === "bank" || top === "pensum" || lecNo) ? [FL_BASE + "/", "forsiden"] : null;
-  return (
-    <div className="wrap">
-      <header className="topbar">
-        <a className="brand" href={FL_BASE + "/"}>TDT4120 · Algoritmer og datastrukturer</a>
-        <nav className="nav-links" aria-label="Hovedmeny">
-          {navItem(FL_BASE + "/", "Forside", top === "")}
-          {navItem(FL_BASE + "/alg", "Algoritmebanken", top === "alg")}
-          {navItem(FL_BASE + "/bank", "Eksamensbanken", top === "bank")}
-          {navItem(FL_BASE + "/pensum", "Pensumoppsummering", top === "pensum")}
-          {lecNo && navItem(FL_BASE + "/" + top, "Forelesning " + lecNo, true)}
-        </nav>
-      </header>
-      <main>
-        {backTo && <a href={backTo[0]} className="navbtn" style={{ marginTop: 10 }}>← Tilbake til {backTo[1]}</a>}
-        {page}
-      </main>
-    </div>
-  );
+  return <div className="wrap"><main>{page}</main></div>;
 }
-
-

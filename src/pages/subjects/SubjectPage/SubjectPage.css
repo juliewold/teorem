@@ -638,3 +638,86 @@
     padding: 12px 14px;
   }
 }
+
+/* Reserve the scrollbar on both subject tabs, including the shorter tab. */
+html:has(.subject-page-tabs) { scrollbar-gutter: stable; }
+
+.subject-page-tabs { margin-block: 20px 48px; }
+.subject-page-tabs .public-subject-heading { margin-top: 0; }
+.subject-page-tabs .subject-description { margin-block: 8px 0; }
+.subject-page-tabs .subject-save { margin-top: 12px; }
+.subject-page-tabs .subject-save .logged-out-primary-button { min-height: 40px; gap: 6px; }
+
+.subject-content-section { margin-top: 18px; }
+.subject-content-section h2 { margin: 0 0 9px; font-size: 1.2rem; }
+.subject-content-section .subject-features-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 0;
+  gap: 12px;
+}
+.subject-content-section .subject-feature-card {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  min-block-size: 10.75rem;
+  box-sizing: border-box;
+  gap: 9px;
+  padding: 13px 16px;
+}
+.subject-content-section .subject-feature-card > :is(.subject-feature-link, .subject-feature-lock) {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+}
+.subject-content-section .subject-feature-copy {
+  grid-template-rows: auto 1fr auto;
+  align-self: stretch;
+}
+.subject-content-section .subject-feature-count { grid-row: 3; align-self: end; }
+
+.subject-study-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.subject-study-overview > .subject-progress-card { margin: 0; padding: 15px 16px; }
+.subject-study-overview > .subject-feature-card { align-items: center; padding: 15px 16px; }
+.subject-study-overview .subject-progress-summary p { margin: 0; }
+.subject-study-overview .subject-progress-categories { gap: 6px; }
+.subject-study-overview .subject-progress-category { padding: 7px 8px; }
+.subject-study-overview .subject-progress-summary { align-items: center; }
+.subject-page-tabs .subject-topic-progress { margin-top: 16px; padding: 15px 16px; }
+.subject-page-tabs .subject-topic-progress-header { margin-bottom: 10px; }
+.subject-page-tabs .subject-topic-progress-header > p { color: var(--theme-accent, #7950c6); }
+.subject-page-tabs .subject-topic-progress-item { padding: 10px 12px; }
+.subject-page-tabs .subject-topic-progress-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.subject-page-tabs .subject-topic-progress-bar { background: var(--theme-soft, #e9e2f5); }
+.subject-exam-progress > h2 { margin: 0; font-size: 1.2rem; }
+
+@media (max-width: 950px) {
+  .subject-study-overview .subject-progress-category { align-items: start; flex-direction: column; gap: 3px; }
+}
+@media (max-width: 950px) {
+  .subject-content-section .subject-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .subject-study-overview { grid-template-columns: 1fr; }
+  .subject-study-overview .subject-progress-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .subject-content-section .subject-features-grid,
+  .subject-page-tabs .subject-topic-progress-list { grid-template-columns: 1fr; }
+  .subject-content-section .subject-feature-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 1fr;
+    min-block-size: 7.25rem;
+  }
+  .subject-content-section .subject-feature-card > :is(.subject-feature-link, .subject-feature-lock) { position: static; }
+}
+
+.subject-page-tabs :is(.subject-progress-fill, .subject-topic-progress-fill) {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--theme-accent, #7c3aed);
+}

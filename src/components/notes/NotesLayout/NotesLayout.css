@@ -34,7 +34,7 @@
 @media (max-width: 900px) {
   .notes-workspace,.notes-workspace-collapsed { grid-template-columns: minmax(0,1fr); }
   .notes-outline-desktop { display: none; }
-  .notes-outline-mobile-toggle { display: flex; margin: 12px var(--site-gutter) 0; }
+  .notes-outline-mobile-toggle { display: flex; margin: 12px 0 0; }
 }
 /* The note's own outline follows the available content width, not the viewport. */
 @container (max-width: 900px) {

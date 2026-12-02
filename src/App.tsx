@@ -1,3 +1,8 @@
+import { SubjectBackProvider } from "./components/subjects/SubjectNavigation/SubjectBackContext";
+import { RegistrationReturn } from "./components/auth/RegistrationReturn";
+import { AdminSubjectsPage } from "./pages/admin/AdminPage/AdminSubjectsPage";
+import { SubjectPublicationGate } from "./components/subjects/SubjectPublicationGate/SubjectPublicationGate";
+import { ContentAccess } from "./components/auth/ContentAccess/ContentAccess";
 import { ConceptReviewPage } from "./pages/admin/ConceptReviewPage/ConceptReviewPage";
 import { CurriculumLayout } from "./components/subjects/CurriculumLayout/CurriculumLayout";
 import { LegacyTemaRedirect } from "./components/subjects/LegacyTemaRedirect/LegacyTemaRedirect";
@@ -9,7 +14,7 @@ import { ConceptGlossaryPage } from "./pages/subjects/curriculum/ConceptGlossary
 import { NotesLayout } from "./components/notes/NotesLayout/NotesLayout";
 import { LoginPage } from "./pages/auth/LoginPage/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage/RegisterPage";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Navigate, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import { LoadingPlaceholder } from "./components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { ThemeProvider } from "./context/ThemeProvider";
@@ -17,6 +22,8 @@ import { SemesterSubjectsProvider } from "./context/SemesterSubjectsProvider";
 import { Navbar } from "./components/layout/Navbar/Navbar";
 import { KeepScrollPosition } from "./components/layout/KeepScrollPosition/KeepScrollPosition";
 import { HomePage } from "./pages/home/HomePage/HomePage";
+import { SubjectNavigation } from "./components/subjects/SubjectNavigation/SubjectNavigation";
+import { PublicSubjectCatalog } from "./pages/subjects/PublicSubjects/PublicSubjects";
 import { SubjectPage } from "./pages/subjects/SubjectPage/SubjectPage";
 import { NotesPage } from "./pages/notes/NotesPage/NotesPage";
 import { NotePage } from "./pages/notes/NotePage/NotePage";
@@ -37,7 +44,7 @@ import { StudyPlanPage } from "./pages/study/StudyPlanPage/StudyPlanPage";
 import { BookProgressPage } from "./pages/study/BookProgressPage/BookProgressPage";
 import { ProgrammingPage } from "./pages/programming/ProgrammingPage/ProgrammingPage";
 import { ProgrammingTopicPage } from "./pages/programming/ProgrammingTopicPage/ProgrammingTopicPage";
-import { AboutPage } from "./pages/AboutPage/AboutPage";
+import { MySubjectsPage } from "./pages/subjects/MySubjectsPage/MySubjectsPage";
 import { FavoritesPage } from "./pages/FavoritesPage/FavoritesPage";
 import { ExamViewerPage } from "./pages/exams/ExamViewerPage/ExamViewerPage";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute/ProtectedRoute";
@@ -51,6 +58,7 @@ import { SettingsPage } from "./pages/SettingsPage/SettingsPage";
 import { PrivacyPage } from "./pages/PrivacyPage/PrivacyPage";
 import { Footer } from "./components/layout/Footer/Footer";
 import { TermsPage } from "./pages/TermsPage/TermsPage";
+import { KnowledgeBasePage } from "./pages/admin/AdminPage/KnowledgeBasePage";
 import { AdminPage } from "./pages/admin/AdminPage/AdminPage";
 import { AdminRoute } from "./components/auth/AdminRoute/AdminRoute";
 import { AdminPdfsPage } from "./pages/admin/AdminPdfsPage/AdminPdfsPage";
@@ -79,12 +87,18 @@ function App() {
     <ThemeProvider>
     <SemesterSubjectsProvider>
     <HashRouter>
+      <ContentAccess>
       <KeepScrollPosition />
       <Navbar />
 
       <div className="app-workspace" id="app-content" tabIndex={-1}>
+      <SubjectPublicationGate>
+      <SubjectBackProvider>
+      <SubjectNavigation />
       <div className="app-page">
       <Routes>
+        <Route path="/admin/fag" element={<AdminRoute><AdminSubjectsPage /></AdminRoute>} />
+        <Route path="/admin/kunnskapsbase" element={<AdminRoute><KnowledgeBasePage /></AdminRoute>} />
         <Route
           path="/logg-inn"
           element={
@@ -121,19 +135,21 @@ function App() {
           }
         />
         <Route path="/oppdater-passord" element={<UpdatePasswordPage />} />
-        <Route path="/" element={<HomePage />} />
-        <Route path="/AboutPage" element={<AboutPage />} />
+        <Route path="/" element={<RegistrationReturn><HomePage /></RegistrationReturn>} />
+        <Route path="/AboutPage" element={<Navigate to="/" replace />} />
+        <Route path="/din-side" element={<Navigate to="/min-side" replace />} />
+        <Route path="/min-side" element={<ProtectedRoute><MySubjectsPage /></ProtectedRoute>} />
+        <Route path="/min-side/fag" element={<ProtectedRoute><SemesterStartPage edit /></ProtectedRoute>} />
         <Route path="/personvern" element={<PrivacyPage />} />
         <Route path="/vilkar" element={<TermsPage />} />
 
-        <Route
-          path="/fag/:subjectId"
-          element={
-            <ProtectedRoute>
-              <SubjectPage />
-            </ProtectedRoute>
-          }
-        />
+        <Route path="/fag" element={<PublicSubjectCatalog />} />
+        <Route path="/fag/:subjectId" element={<SubjectPage />} />
+        <Route path="/fag/:subjectId/fremdrift" element={<SubjectPage progress />} />
+
+        <Route path="/fag/:subjectId/pensum" element={<SubjectPage section="laer-pensum" />} />
+        <Route path="/fag/:subjectId/ressurser" element={<SubjectPage section="studiemateriale" />} />
+        <Route path="/fag/:subjectId/oving" element={<SubjectPage section="oving" />} />
 
         <Route path="/fag/:subjectId/tema" element={<ProtectedRoute><LegacyTemaRedirect><CurriculumLayout /></LegacyTemaRedirect></ProtectedRoute>}>
           <Route index element={<CurriculumOverviewPage />} />
@@ -497,8 +513,11 @@ function App() {
         />
       </Routes>
       </div>
+      </SubjectBackProvider>
+      </SubjectPublicationGate>
       <Footer />
       </div>
+    </ContentAccess>
     </HashRouter>
     </SemesterSubjectsProvider>
     </ThemeProvider>

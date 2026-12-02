@@ -1,0 +1,13 @@
+.site-heading-page.site-container { padding-block: 36px; }
+.site-page-heading { margin: 0 0 24px; }
+.site-page-heading h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.site-page-heading p {
+  margin: 12px 0 0;
+  color: var(--app-muted);
+  line-height: 1.5;
+}

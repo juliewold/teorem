@@ -1,6 +1,7 @@
 import "./SubjectCard.css";
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Lock } from "lucide-react";
+import { Check, Lock } from "lucide-react";
 import { renderSubjectIcon } from "./subjectIcon";
 
 type SubjectCardProps = {
@@ -12,6 +13,9 @@ type SubjectCardProps = {
   icon?: string;
   to?: string;
   isEmpty?: boolean;
+  emptyText?: string;
+  footer?: ReactNode;
+  selection?: { selected: boolean; onToggle: () => void; disabled: boolean };
 };
 
 export const SubjectCard = ({
@@ -23,6 +27,9 @@ export const SubjectCard = ({
   icon,
   to,
   isEmpty = false,
+  emptyText,
+  footer,
+  selection,
 }: SubjectCardProps) => {
   const content = (
     <>
@@ -38,6 +45,14 @@ export const SubjectCard = ({
     </>
   );
 
+  if (selection) {
+    return <button type="button" className={`subject-card subject-card-${color} subject-selection-card`}
+      aria-pressed={selection.selected} onClick={selection.onToggle} disabled={selection.disabled}>
+      {content}
+      {selection.selected && <Check className="subject-selection-check" size={20} aria-hidden="true" />}
+    </button>;
+  }
+
   // Empty subjects are shown muted and are not links, so they cannot be opened.
   if (isEmpty) {
     return (
@@ -45,6 +60,17 @@ export const SubjectCard = ({
         <Lock className="subject-card-lock" size={16} aria-hidden="true" />
 
         {content}
+        {emptyText && <p className="subject-card-empty-text">{emptyText}</p>}
+        {footer}
+      </div>
+    );
+  }
+
+  if (footer) {
+    return (
+      <div className={`subject-card subject-card-${color}`}>
+        <Link className="admin-subject-link" to={to ?? `/fag/${id}`}>{content}</Link>
+        {footer}
       </div>
     );
   }

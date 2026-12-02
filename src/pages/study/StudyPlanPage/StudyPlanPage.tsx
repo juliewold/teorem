@@ -39,9 +39,6 @@ export const StudyPlanPage = () => {
   if (errorMessage) {
     return (
       <main className="page-container">
-        <Link to={`/fag/${subjectId}`} className="back-link">
-          ← Tilbake til faget
-        </Link>
 
         <h1>Kunne ikke hente studieplanen</h1>
 
@@ -52,9 +49,6 @@ export const StudyPlanPage = () => {
 
   return (
     <main className="page-container">
-      <Link to={`/fag/${subjectId}`} className="back-link">
-        ← Tilbake til faget
-      </Link>
 
       <p className="page-label">Studieplan</p>
 

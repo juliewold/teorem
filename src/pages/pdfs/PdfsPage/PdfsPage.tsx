@@ -94,9 +94,6 @@ export const PdfsPage = () => {
 
   return (
     <main className="page-container">
-      <Link to={`/fag/${subjectId}`} className="back-link">
-        ← Tilbake til faget
-      </Link>
 
       <p className="page-label">PDF-er</p>
 

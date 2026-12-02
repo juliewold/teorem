@@ -261,3 +261,30 @@ transaction fails and rolls back.
 
 Deleting an exam or a note removes only its link row. The note content and the
 notes in Notater are kept. Unlinking a sub-task deletes only the link.
+
+## Manual subject publication
+
+`migrations/20261202_subject_publications.sql` was applied to the production
+Supabase project on 2 December 2026. Do not rerun it against production.
+For a fresh database, apply it after the existing administrator-role migration
+(`20261013_note_folder_admin.sql`), which supplies
+`public.can_manage_note_folders()`.
+
+The migration creates only `public.subject_publications`. Its public rows contain
+`subject_id` and `is_published`. RLS permits authenticated administrators to
+insert or update statuses. Catalogue readers have SELECT only through the
+anonymous role, and ordinary signed-in users cannot write statuses. The
+migration does not seed status rows or modify learning resources, storage
+permissions, or user data.
+
+Manage statuses in Teorem under **Administrer fag**. The first visit as an
+administrator fills any missing statuses based on legacy availability and
+leaves previously saved choices intact. Unpublishing changes only the status
+row. It does not remove subject selections or progress. Publication governs
+catalogue and in-app routes, while existing API and storage permissions remain
+in place. Paid access will require server-side entitlement checks and moving
+protected material out of public browser bundles.
+
+Run `psql -d <disposable-database> -f tests/subject-publications.sql` from the
+repository root with the Supabase roles present. The fixture checks public
+reads, administrator writes, and rejection of non-administrator writes.

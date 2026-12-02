@@ -1,8 +1,9 @@
+import { conceptFromSubject } from "../../../services/subjects/conceptSubjectSource";
 import { PrivateNoteHtml } from "../../notes/PrivateNoteHtml";
 import { useConceptContentSession } from "../../../hooks/useConceptContentSession";
 import "./ConceptPopover.css";
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import type { Concept } from "../../../data/concepts/types";
 import {
@@ -22,6 +23,7 @@ export const ConceptPopover = ({
   top,
   onClose,
 }: ConceptPopoverProps) => {
+  const { pathname, search } = useLocation();
   const session = useConceptContentSession();
   const [isExplanationOpen, setIsExplanationOpen] = useState(false);
   const [conceptContent, setConceptContent] = useState<ConceptContentSource[]>(
@@ -141,7 +143,7 @@ export const ConceptPopover = ({
           </div>
         )}
       <Link
-        to={`/concepts/${concept.slug}`}
+        to={conceptFromSubject(concept.slug, pathname, search)}
         className="concept-popover-page-link"
       >
         Åpne konseptside →

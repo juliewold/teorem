@@ -1,0 +1,46 @@
+import { subjectOrigin, withSubjectOrigin } from "./subjectOrigin";
+
+export type SubjectParent = { to: string; label: string };
+
+export function subjectParent(subjectId: string, rest: string, search: string): SubjectParent {
+  const base = `/fag/${encodeURIComponent(subjectId)}`;
+  const parts = rest.split("/").filter(Boolean);
+  const [section, item, detail, view, task] = parts;
+  const parent = (path: string, label: string) => ({ to: withSubjectOrigin(base + path, search), label });
+
+  if (!section || ["fremdrift", "pensum", "ressurser", "oving"].includes(section)) {
+    const origin = subjectOrigin(search);
+    return { to: origin.to, label: origin.params.fra === "din-side" ? "Min side" : "Fag" };
+  }
+
+  switch (section) {
+    case "notater": if (item) return parent("/notater", "Notater"); break;
+    case "pdfs": if (item) return parent("/pdfs", "Forelesningsnotater"); break;
+    case "flashcards": if (item) return parent("/flashcards", "Flashcards"); break;
+    case "tema":
+      if (detail && detail !== "undertema") return parent("/tema", "Pensumgjennomgang");
+      if (detail === "undertema") return parent(`/tema/${item}`, "Tema");
+      if (item) return parent("/tema", "Pensumgjennomgang");
+      break;
+    case "forelesninger":
+      if (item === "alg" && detail) return parent("/forelesninger/alg", "Algoritmebanken");
+      if (/^f\d+[ab]?$/.test(item ?? "") && detail && detail !== "0") {
+        return parent(`/forelesninger/${item}`, "Forelesning");
+      }
+      if (item) return parent("/forelesninger", "Forelesningsoversikt");
+      break;
+    case "videoer": {
+      const params = new URLSearchParams(search);
+      if (params.has("tema") || params.has("video")) return parent("/videoer", "Videoer");
+      break;
+    }
+    case "eksamen":
+      if (task) return parent(`/eksamen/${item}/${detail}/${view}`, "Eksamen");
+      if (item) return parent("/eksamen", "Eksamensoversikt");
+      break;
+    case "studieplan": return parent("/fremdrift", "Studieplan");
+    case "bok": return parent("/studieplan", "Studieplan og bøker");
+  }
+
+  return parent("", "Fagsiden");
+}

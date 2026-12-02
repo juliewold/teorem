@@ -1,3 +1,4 @@
+import { conceptFromSubject, conceptSubjectSource } from "../../../services/subjects/conceptSubjectSource";
 import { useConceptContentSession } from "../../../hooks/useConceptContentSession";
 import "./ConceptPage.css";
 import "katex/dist/katex.min.css";
@@ -6,7 +7,7 @@ import { StructuredConceptContent } from "../../../components/concepts/Structure
 import { MathText } from "../../../components/common/MathText/MathText";
 
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation } from "react-router-dom";
 
 import type { Concept } from "../../../data/concepts/types";
 
@@ -25,6 +26,7 @@ export const ConceptPage = () => {
 };
 
 const ConceptDetails = ({ slug }: { slug: string | undefined }) => {
+  const { pathname, search } = useLocation();
   const session = useConceptContentSession();
   const [concept, setConcept] = useState<Concept | undefined>();
   const [isConceptLoading, setIsConceptLoading] = useState(true);
@@ -118,9 +120,9 @@ const ConceptDetails = ({ slug }: { slug: string | undefined }) => {
 
   return (
     <main className="concept-page learning-page site-container">
-      <Link to="/" className="back-link">
+      {!conceptSubjectSource(search) && <Link to="/" className="back-link">
         ← Tilbake
-      </Link>
+      </Link>}
 
       <header className="concept-page-header">
         <p className="learning-label">Begrep</p><h1>{concept.name}</h1>
@@ -157,7 +159,7 @@ const ConceptDetails = ({ slug }: { slug: string | undefined }) => {
             {relatedConcepts.map((relatedConcept) => (
               <Link
                 key={relatedConcept.id}
-                to={`/concepts/${relatedConcept.slug}`}
+                to={conceptFromSubject(relatedConcept.slug, pathname, search)}
                 className="concept-page-related-link"
               >
                 {relatedConcept.name}

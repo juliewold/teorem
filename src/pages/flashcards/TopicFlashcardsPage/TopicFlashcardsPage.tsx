@@ -3,7 +3,7 @@ import "../FlashcardsPage/FlashcardFigure.css";
 import "./TopicFlashcardsPage.css";
 
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import { PracticeCard } from "../../../components/flashcards/FlashcardPractice/FlashcardPractice";
 import { FlashcardProgressBar } from "../../../components/flashcards/FlashcardProgressBar/FlashcardProgressBar";
@@ -134,9 +134,6 @@ export const TopicFlashcardsPage = () => {
 
   return (
     <main className="page-container">
-      <Link to={`/fag/${subjectId}/flashcards`} className="back-link">
-        ← Tilbake til faget
-      </Link>
 
       <p className="page-label">Tema</p>
 

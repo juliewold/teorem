@@ -28,21 +28,21 @@ export async function getSemesterSubjects(userId: string) {
 export async function addSemesterSubject(
   userId: string,
   subjectId: string,
-  customCode?: string,
-  customName?: string,
 ) {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("semester_subjects")
-    .insert({
-      user_id: userId,
-      subject_id: subjectId,
-      custom_code: customCode ?? null,
-      custom_name: customName ?? null,
-    });
+    .insert({ user_id: userId, subject_id: subjectId })
+    .select()
+    .single();
 
-  if (error) {
-    throw error;
-  }
+  if (error) throw error;
+
+  return {
+    id: data.id,
+    subjectId: data.subject_id,
+    customCode: data.custom_code,
+    customName: data.custom_name,
+  };
 }
 
 export async function removeSemesterSubject(

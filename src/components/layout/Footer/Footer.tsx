@@ -3,7 +3,7 @@ import "./Footer.css";
 export const Footer = () => {
   return (
     <footer className="footer">
-      <div className="footer-content">
+      <div className="footer-content site-container">
         <h3>Teorem</h3>
 
         <p>

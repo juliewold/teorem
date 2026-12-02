@@ -2,11 +2,6 @@
   padding-top: 0.75rem;
 }
 
-.exam-back-link {
-  display: inline-block;
-  margin-bottom: 0.5rem;
-}
-
 .exam-page-header {
   display: flex;
   flex-wrap: wrap;

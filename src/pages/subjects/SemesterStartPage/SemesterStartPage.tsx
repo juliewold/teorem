@@ -1,254 +1,108 @@
-import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./SemesterStartPage.css";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-
-import { Lock } from "lucide-react";
-
-import { subjects } from "../../../data/subjects";
+import { useEffect, useState } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { searchSubjects, subjects } from "../../../data/subjects";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
-import { useSubjectAvailability } from "../../../hooks/useSubjectAvailability";
-import { renderSubjectIcon } from "../../../components/subjects/SubjectCard/subjectIcon";
+import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
+import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
+import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 
-export const SemesterStartPage = () => {
+const subjectIds = subjects.map(subject => subject.id);
+
+export const SemesterStartPage = ({ edit = false }: { edit?: boolean }) => {
+  const { semesterSubjects, isLoadingSemesterSubjects, needsSubjectSetup } = useSemesterSubjects();
+  if (isLoadingSemesterSubjects) return <LoadingPlaceholder label="Laster fagene dine…" />;
+  return <SubjectPicker edit={edit} initial={edit ? semesterSubjects.map(item => item.subjectId) : []}
+    allowed={edit || needsSubjectSetup} />;
+};
+
+function SubjectPicker({ edit, initial, allowed }: { edit: boolean; initial: string[]; allowed: boolean }) {
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const [canEnter] = useState(allowed);
+  const [originalSelection] = useState(initial);
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(() => new Set(initial));
+  const [publications, setPublications] = useState<Map<string, boolean>>();
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const { semesterSubjects, addSubject, removeSubject, completeSubjectSetup } = useSemesterSubjects();
 
-  const [selectedYear, setSelectedYear] = useState(1);
-  const [customCode, setCustomCode] = useState("");
-  const [customName, setCustomName] = useState("");
+  useEffect(() => {
+    const request = new AbortController();
+    void getSubjectPublications(subjectIds, request.signal).then(rows => {
+      if (!request.signal.aborted) {
+        if (rows) setPublications(rows);
+        else setLoadFailed(true);
+      }
+    }).catch(() => { if (!request.signal.aborted) setLoadFailed(true); });
+    return () => request.abort();
+  }, []);
 
-  const {
-    semesterSubjects,
-    isLoadingSemesterSubjects,
-    isSelected,
-    toggleSubject,
-    addCustomSubject,
-    removeCustomSubject,
-  } = useSemesterSubjects();
+  const matches = searchSubjects(query).filter(subject => publications?.get(subject.id) === true || originalSelection.includes(subject.id));
+  const legacy = semesterSubjects.filter(item => !subjectIds.includes(item.subjectId));
+  const toggle = (id: string) => setSelected(previous => {
+    const next = new Set(previous);
+    if (next.has(id)) next.delete(id);
+    else if (publications?.get(id) === true || originalSelection.includes(id)) next.add(id);
+    return next;
+  });
 
-  const filteredSubjects = subjects.filter(
-    (subject) => subject.year === selectedYear,
-  );
-
-  // Checked once for all static subjects, so switching year does not query again.
-  const { isChecked, isAvailable } = useSubjectAvailability(
-    subjects.map((subject) => subject.id),
-  );
-
-  // Empty subjects can be unchecked if already chosen, but not chosen again.
-  const canSelect = (subjectId: string) =>
-    isSelected(subjectId) || isAvailable(subjectId);
-
-  const allSubjects = [
-    ...subjects.map((subject) => ({
-      id: subject.id,
-      code: subject.code,
-      name: subject.name,
-    })),
-    ...semesterSubjects
-      .filter(
-        (subject) => subject.customCode !== null && subject.customName !== null,
-      )
-      .map((subject) => ({
-        id: subject.subjectId,
-        code: subject.customCode ?? "",
-        name: subject.customName ?? "",
-      })),
-  ];
-
-  const selectedSubjectIds = semesterSubjects.map(
-    (subject) => subject.subjectId,
-  );
-
-  const handleAddCustomSubject = async () => {
-    const trimmedCode = customCode.trim();
-    const trimmedName = customName.trim();
-
-    if (!trimmedCode || !trimmedName) {
-      return;
+  async function finish(skip = false) {
+    setSaving(true);
+    setSaveError("");
+    try {
+      if (edit && !(await completeSubjectSetup())) throw new Error();
+      if (!skip) {
+        const current = new Set(semesterSubjects.map(item => item.subjectId));
+        for (const id of selected) {
+          if (!current.has(id) && !(await addSubject(id))) throw new Error();
+        }
+        for (const id of current) {
+          if (!selected.has(id) && !(await removeSubject(id))) throw new Error();
+        }
+      }
+      if (!edit && !(await completeSubjectSetup())) throw new Error();
+      navigate(edit ? "/min-side" : state?.from ?? "/min-side", { replace: !edit });
+    } catch {
+      setSaveError("Kunne ikke lagre fagvalget. Prøv igjen.");
+      setSaving(false);
     }
-
-    const subjectId = trimmedCode.toLowerCase().replace(/\s+/g, "-");
-
-    if (isSelected(subjectId)) {
-      return;
-    }
-
-    await addCustomSubject(subjectId, trimmedCode.toUpperCase(), trimmedName);
-
-    setCustomCode("");
-    setCustomName("");
-  };
-
-  const handleToggleSubject = (subjectId: string) => {
-    if (!canSelect(subjectId)) {
-      return;
-    }
-
-    toggleSubject(subjectId);
-  };
-
-  const handleFinishSemesterSetup = () => {
-    navigate("/");
-  };
-
-  if (isLoadingSemesterSubjects || !isChecked) {
-    return (
-      <main className="page-container">
-        <LoadingPlaceholder label="Laster semesterfag..." />
-      </main>
-    );
   }
 
-  return (
-    <main className="page-container">
-      <p className="page-label">Semesterstart</p>
+  if (!canEnter) return <Navigate to={state?.from ?? "/min-side"} replace />;
 
-      <h1>Sett opp semesteret ditt</h1>
-
-      <p>
-        Velg klassetrinn og fagene du tar dette semesteret. Du kan også legge
-        til egne fag som ikke ligger i listen.
-      </p>
-
-      <section className="semester-card">
-        <h2>Velg klassetrinn</h2>
-
-        <div className="year-buttons">
-          {[1, 2, 3, 4, 5].map((year) => (
-            <button
-              key={year}
-              type="button"
-              className={selectedYear === year ? "active-year" : ""}
-              onClick={() => setSelectedYear(year)}
-            >
-              {year}. år
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <section className="semester-card">
-        <h2>Velg fag</h2>
-
-        <div className="semester-pick-grid">
-          {filteredSubjects.map((subject) => {
-            const selected = isSelected(subject.id);
-            const isEmpty = !isAvailable(subject.id);
-            const isLocked = isEmpty && !selected;
-
-            return (
-              <label
-                key={subject.id}
-                className={`subject-card subject-card-${subject.color} semester-pick-card${isEmpty ? " subject-card-unavailable" : ""}${isLocked ? " is-locked" : ""}`}
-              >
-                {isLocked && (
-                  <Lock className="subject-card-lock" size={16} aria-hidden="true" />
-                )}
-
-                <div className="subject-card-icon">
-                  {renderSubjectIcon(subject.icon)}
-                </div>
-
-                <p className="subject-code">{subject.code}</p>
-
-                <h3>{subject.name}</h3>
-
-                <div className="semester-pick-footer">
-                  <span className="semester-pick-status">
-                    {isEmpty ? "Ikke innhold ennå" : ""}
-                  </span>
-
-                  <input
-                    type="checkbox"
-                    checked={selected}
-                    disabled={!canSelect(subject.id)}
-                    onChange={() => handleToggleSubject(subject.id)}
-                    aria-label={`Velg ${subject.code}`}
-                  />
-                </div>
-              </label>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="semester-card">
-        <h2>Legg til eget fag</h2>
-
-        <div className="custom-subject-form">
-          <input
-            type="text"
-            placeholder="Fagkode, f.eks. TDT4120"
-            value={customCode}
-            onChange={(event) => setCustomCode(event.target.value)}
-          />
-
-          <input
-            type="text"
-            placeholder="Fagnavn"
-            value={customName}
-            onChange={(event) => setCustomName(event.target.value)}
-          />
-
-          <button type="button" onClick={handleAddCustomSubject}>
-            Legg til fag
-          </button>
-        </div>
-      </section>
-
-      <section className="semester-card">
-        <h2>Mine fag dette semesteret</h2>
-
-        {selectedSubjectIds.length === 0 ? (
-          <p>Ingen fag valgt enda.</p>
-        ) : (
-          <ul>
-            {selectedSubjectIds.map((subjectId) => {
-              const subject = allSubjects.find((item) => item.id === subjectId);
-
-              const semesterSubject = semesterSubjects.find(
-                (item) => item.subjectId === subjectId,
-              );
-
-              const isCustom =
-                semesterSubject?.customCode !== null &&
-                semesterSubject?.customName !== null;
-
-              return (
-                <li key={subjectId} className="selected-subject-item">
-                  <span>
-                    {subject?.code} – {subject?.name}
-                  </span>
-
-                  {isCustom && (
-                    <button
-                      type="button"
-                      onClick={() => removeCustomSubject(subjectId)}
-                      className="remove-subject-button"
-                    >
-                      Fjern
-                    </button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-
-      <div className="semester-finish">
-        <p className="semester-finish-info">Valgene dine lagres automatisk.</p>
-
-        <button
-          type="button"
-          className="semester-finish-button"
-          onClick={handleFinishSemesterSetup}
-          disabled={selectedSubjectIds.length === 0}
-        >
-          Fullfør semesteroppsett →
-        </button>
+  return <main className="site-container subject-picker">
+    <header>
+      {!edit && <p className="page-label">Velkommen til Teorem!</p>}
+      <h1>{edit ? "Legg til fag" : "Hvilke fag tar du?"}</h1>
+      <p className="page-description">Velg fagene du ønsker å jobbe med. Du kan alltid legge til eller fjerne fag senere.</p>
+    </header>
+    <label htmlFor="picker-subject-search">Søk etter fag</label>
+    <input id="picker-subject-search" className="subject-search-input" type="search"
+      placeholder="Søk på fagkode eller fagnavn" value={query} onChange={event => setQuery(event.target.value)} />
+    {!publications && !loadFailed && <LoadingPlaceholder label="Laster fag…" />}
+    {loadFailed && <p role="alert">Kunne ikke hente publiserte fag.</p>}
+    {publications && <>
+      {!matches.length && <p role="status">Ingen fag matcher søket.</p>}
+      <div className="subject-choice-grid">
+        {matches.map(subject => <SubjectCard key={subject.id} {...subject} year={undefined}
+          selection={{ selected: selected.has(subject.id), disabled: saving, onToggle: () => toggle(subject.id) }} />)}
+        {legacy.filter(item => `${item.customCode ?? ""} ${item.customName ?? item.subjectId}`.toLocaleLowerCase("nb").includes(query.toLocaleLowerCase("nb")))
+          .map(item => <SubjectCard key={item.subjectId} id={item.subjectId} code={item.customCode ?? item.subjectId} name={item.customName ?? item.subjectId}
+            selection={{ selected: selected.has(item.subjectId), disabled: saving, onToggle: () => toggle(item.subjectId) }} />)}
       </div>
-    </main>
-  );
-};
+    </>}
+    {saveError && <p role="alert">{saveError}</p>}
+    <div className="subject-choice-actions">
+      <span role="status">{selected.size} {selected.size === 1 ? "valgt fag" : "valgte fag"}</span>
+      <div>
+        {edit ? <Link to="/min-side" className="logged-out-secondary-button" onClick={event => { if (saving) event.preventDefault(); }}>Avbryt</Link>
+          : <button type="button" className="logged-out-secondary-button" disabled={saving} onClick={() => void finish(true)}>Velg senere</button>}
+        <button type="button" className="logged-out-primary-button" disabled={saving || !publications || (!edit && !selected.size)}
+          onClick={() => void finish()}>{saving ? "Lagrer …" : edit ? "Lagre fagvalg" : "Kom i gang"}</button>
+      </div>
+    </div>
+  </main>;
+}

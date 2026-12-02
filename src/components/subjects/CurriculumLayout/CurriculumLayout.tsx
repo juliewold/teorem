@@ -1,7 +1,7 @@
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useParams } from "react-router-dom";
-import { BookOpen, Check, ChevronLeft, LayoutGrid, Pi, Sigma } from "lucide-react";
+import { NavLink, Outlet, useParams } from "react-router-dom";
+import { BookOpen, Check, LayoutGrid, Pi, Sigma } from "lucide-react";
 import { subjects } from "../../../data/subjects";
 import { useCurriculumProgress } from "../../../hooks/useCurriculumProgress";
 import { loadCurriculumWorkspace, type CurriculumWorkspace } from "../../../services/subjects/curriculumWorkspaceService";
@@ -18,7 +18,7 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
   const { topicId, subtopicId, unitId } = useParams();
   const [workspace, setWorkspace] = useState<CurriculumWorkspace | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [outlineOpen, setOutlineOpen] = useState(() => window.matchMedia("(min-width: 901px)").matches);
   const progress = useCurriculumProgress(subjectId);
   const subject = subjects.find(item => item.id === subjectId);
 
@@ -35,14 +35,13 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
   const units = workspace?.units ?? [];
   const activeUnit = unitId ? units.find(unit => unit.id === unitId) : findUnitForTopic(units, topicId, subtopicId);
   const completedCount = units.filter(unit => progress.completed.has(unit.id)).length;
-  const close = () => setMobileOpen(false);
+  const close = () => { if (window.matchMedia("(max-width: 900px)").matches) setOutlineOpen(false); };
   const base = `/fag/${subjectId}/tema`;
   const context: CurriculumContext = { subjectId, workspace, isLoading: !workspace && !errorMessage, errorMessage, progress };
 
-  return <div className="curriculum-layout">
+  return <div className={`site-container site-workspace curriculum-layout${outlineOpen ? "" : " is-collapsed"}`}>
     <aside className="curriculum-sidebar">
       <header className="curriculum-sidebar-header">
-        <Link className="curriculum-back" to={`/fag/${subjectId}`}><ChevronLeft size={15} aria-hidden="true" />{subject?.code ?? subjectId.toUpperCase()}</Link>
         <h2>{subject?.name ?? "Pensum"}</h2>
         {/* Keep the row while the structure loads, so the menu does not change height when the count appears. */}
         <div className="curriculum-progress" aria-label={workspace ? `${completedCount} av ${units.length} temaer gjennomgått` : undefined} aria-hidden={workspace ? undefined : true}>
@@ -51,10 +50,10 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
           <span className="curriculum-progress-count">{workspace ? `${completedCount}/${units.length}` : "\u00a0"}</span>
         </div>
       </header>
-      <button className="curriculum-toggle" aria-expanded={mobileOpen} aria-controls="curriculum-navigation" onClick={() => setMobileOpen(!mobileOpen)}>
-        {mobileOpen ? "Skjul pensummeny" : "Vis pensummeny"}
+      <button className="curriculum-toggle" aria-expanded={outlineOpen} aria-controls="curriculum-navigation" onClick={() => setOutlineOpen(!outlineOpen)}>
+        {outlineOpen ? "Skjul innholdsliste" : "Vis innholdsliste"}
       </button>
-      <nav id="curriculum-navigation" aria-label="Pensum" className={mobileOpen ? "curriculum-navigation is-open" : "curriculum-navigation"}>
+      <nav id="curriculum-navigation" aria-label="Pensum" className={outlineOpen ? "curriculum-navigation is-open" : "curriculum-navigation"}>
         <ul>
           <li><NavLink end to={base} onClick={close} className="curriculum-tool"><LayoutGrid size={17} aria-hidden="true" />Oversikt</NavLink></li>
         </ul>
@@ -84,6 +83,6 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
           </div>)}
       </nav>
     </aside>
-    <div className="curriculum-content"><Outlet context={context} /></div>
+    <div className="curriculum-content site-workspace-content"><Outlet context={context} /></div>
   </div>;
 }

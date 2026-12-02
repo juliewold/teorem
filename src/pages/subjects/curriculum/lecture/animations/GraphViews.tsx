@@ -4,7 +4,8 @@ import { bellmanFordEdges, bellmanFordNodes, clothesGraph, clothesPositions, dag
 import { AlgorithmLayout, GraphCanvas, type GraphEdge, type GraphNode } from "./graphCanvas";
 import { traceBfs } from "./bfs";
 import { kindName, traceDfs } from "./dfs";
-import { traceDijkstra } from "./dijkstra";
+import { StablePreviewSize } from "./StablePreviewSize";
+import { traceDijkstra, type DijkstraFrame } from "./dijkstra";
 import { traceBellmanFord } from "./bellmanFord";
 import { traceTopo } from "./topo";
 import { traceScc } from "./scc";
@@ -78,16 +79,24 @@ export function TopoView({ block, step }: AnimationViewProps) {
   </AlgorithmLayout>;
 }
 
-export function DijkstraView({ block, step }: AnimationViewProps) {
+function renderDijkstraVariables(frame: DijkstraFrame) {
+  const open = shortestPathNodes.filter(node => !frame.done.includes(node));
+  return <div className="lp-anim-vars" aria-live="off">
+    <span className="is-key">S = {"{"}{frame.done.join(", ")}{"}"}</span>
+    <span>Q = {"{"}{open.join(", ")}{"}"}</span>
+  </div>;
+}
+
+export function DijkstraView({ block, step, stableLayout = false }: AnimationViewProps & { stableLayout?: boolean }) {
   const frames = useMemo(() => traceDijkstra(), []);
+  const sizes = useMemo(() => stableLayout ? { variables: frames.map(renderDijkstraVariables), captions: frames.map(item => item.caption) } : null, [frames, stableLayout]);
   const frame = frames[Math.min(step, frames.length - 1)];
   const nodes = shortestPathNodes;
   const edges = shortestPathEdges.map(([a, b, w]): GraphEdge => ({
     from: a, to: b, weight: w,
     tone: same(frame.edge, a, b) ? "active" : frame.pi[b] === a ? "tree" : "plain",
   }));
-  const open = nodes.filter(v => !frame.done.includes(v));
-  return <AlgorithmLayout block={block} line={frame.line} caption={frame.caption}>
+  return <AlgorithmLayout block={block} line={frame.line} caption={frame.caption} captionAlternatives={sizes?.captions}>
     <GraphCanvas at={shortestPathPositions} label="Dijkstra på eksempelgrafen" edges={edges} nodes={nodes.map((v): GraphNode => ({
       id: v,
       tone: frame.current === v ? "current" : frame.done.includes(v) ? "black" : frame.d[v] < Infinity ? "gray" : "white",
@@ -100,10 +109,9 @@ export function DijkstraView({ block, step }: AnimationViewProps) {
         {nodes.map(v => <td key={v} className={frame.lowered && frame.edge?.[1] === v ? "is-changed" : undefined}>{show(frame.d[v])}</td>)}
       </tr></tbody>
     </table>
-    <div className="lp-anim-vars" aria-live="off">
-      <span className="is-key">S = {"{"}{frame.done.join(", ")}{"}"}</span>
-      <span>Q = {"{"}{open.join(", ")}{"}"}</span>
-    </div>
+    {sizes ? <StablePreviewSize alternatives={sizes.variables}>
+      {renderDijkstraVariables(frame)}
+    </StablePreviewSize> : renderDijkstraVariables(frame)}
   </AlgorithmLayout>;
 }
 

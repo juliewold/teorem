@@ -1,7 +1,9 @@
+import { conceptFromSubject } from "../../../services/subjects/conceptSubjectSource";
+import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./TopicPage.css";
 import "../../../components/notes/NoteEditor/NoteEditor.css";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useContext, useEffect, useState, type ReactNode } from "react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { MathText } from "../../../components/common/MathText/MathText";
@@ -16,7 +18,9 @@ export const TopicPage = () => {
 
 function TopicDetails({ subjectId, topicId }: { subjectId?: string; topicId?: string }) {
   const { isAdmin } = useContext(AuthContext);
+  const { pathname, search } = useLocation();
   const [data, setData] = useState<LearningData | null>(null);
+  useRememberLearning(subjectId, data?.topic.name);
   const [error, setError] = useState("");
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
@@ -42,10 +46,9 @@ function TopicDetails({ subjectId, topicId }: { subjectId?: string; topicId?: st
   }
   const orderedConcepts = data ? [...new Map(data.concepts.map(concept => [concept.id, concept])).values()] : [];
   const conceptLinks = (concepts: LearningData["concepts"]) => <ul className="topic-concept-list">{concepts.map(concept => <li key={concept.id}>
-    <Link to={`/concepts/${concept.slug}`}><MathText>{concept.name}</MathText></Link>
+    <Link to={conceptFromSubject(concept.slug, pathname, search)}><MathText>{concept.name}</MathText></Link>
   </li>)}</ul>;
   return <main className="topic-page topic-learning learning-page site-container">
-    <Link to={`/fag/${subjectId}`} className="back-link">← Tilbake til faget</Link>
     {error ? <p role="alert">{error}</p> : !data ? <LoadingPlaceholder label="Laster tema..." /> : <>
       <header><p className="learning-label">Tema</p><h1>{data.topic.name}</h1>
         {data.introductionError && <p role="alert">{data.introductionError}</p>}

@@ -1,3 +1,4 @@
+import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -26,6 +27,7 @@ export function CurriculumUnitPage() {
 
 function UnitDetails({ unit }: { unit: CurriculumUnit }) {
   const { subjectId, workspace, progress } = useCurriculum();
+  useRememberLearning(subjectId, unit.title);
   const data = workspace!;
   const linkedNotes = useMemo(() => currentNotesForUnit(unit, data.notes, data.noteLinks), [unit, data]);
   const lectureNotes = lectureNotesForUnit(unit, data.pdfs);
