@@ -451,9 +451,9 @@ export function QsForventetFig() {
 export function QsRuntimeFig() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 10, margin: "12px 0" }}>
-      <QsCase title="Beste tilfelle" color="#16a34a" rows={[[15], [7, 7], [3, 3, 3, 3], [1, 1, 1, 1, 1, 1, 1, 1]]}
+      <QsCase title="Beste tilfelle" color="#15803d" rows={[[15], [7, 7], [3, 3, 3, 3], [1, 1, 1, 1, 1, 1, 1, 1]]}
         note="Pivot deler i to omtrent like store deler. Hver deling halverer størrelsen, så det er lg n nivåer, og hvert nivå koster $\Theta(n)$." formula={"$\\Theta(n \\lg n)$"} />
-      <QsCase title="Gjennomsnittlig" color="#16a34a" rows={[[8], [3, 4], [1, 1, 1, 2]]}
+      <QsCase title="Gjennomsnittlig" color="#15803d" rows={[[8], [3, 4], [1, 1, 1, 2]]}
         note="Tilfeldig pivot deler ofte ganske jevnt. Forventet tid er som i beste tilfelle." formula={"$\\Theta(n \\lg n)$"} />
       <QsCase title="Verste tilfelle" color="#dc2626" rows={[[8], [7], [6], [5], [4], [3], [2], [1]]}
         note="Pivot er alltid minst eller størst, så den ene delen er tom. Med tilfeldig pivot er dette sjeldent." formula={"$n + (n-1) + \\ldots + 1 = \\Theta(n^2)$"} />
