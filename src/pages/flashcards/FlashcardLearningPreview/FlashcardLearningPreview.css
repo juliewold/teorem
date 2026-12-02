@@ -1,0 +1,78 @@
+.flashcard-learning-preview .fl-root {
+  background: transparent;
+  text-align: left;
+}
+
+.flashcard-learning-preview .fl-root [data-sim] {
+  margin-bottom: 0 !important;
+}
+
+.runtime-explanation {
+  margin-top: 0.75rem;
+  min-width: 0;
+}
+
+.runtime-explanation h3 {
+  margin: 0 0 0.5rem;
+}
+
+.runtime-explanation figure {
+  margin: 0;
+}
+
+.runtime-example {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.runtime-example span {
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border-radius: 0.4rem;
+  font-weight: 700;
+}
+
+.runtime-example .runtime-pivot {
+  border: 2px solid #db2777;
+  background: var(--theme-warning-surface);
+}
+
+.runtime-explanation ol {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.runtime-explanation li {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(5rem, auto) 1fr;
+  gap: 0.2rem 0.7rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+}
+
+.runtime-lines {
+  color: var(--theme-accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.runtime-cost {
+  grid-column: 2;
+}
+
+.runtime-result {
+  overflow-x: auto;
+  margin-bottom: 0;
+  font-weight: 800;
+}

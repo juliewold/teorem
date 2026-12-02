@@ -2,12 +2,13 @@ import "./FlashcardPractice.css";
 
 import { useState, type KeyboardEvent, type MouseEvent } from "react";
 
-import { useFlashcardRating } from "../../../hooks/useFlashcardRating";
+import { useFlashcardRating, type PersistFlashcardRating } from "../../../hooks/useFlashcardRating";
 import { usePrivateStorageUrl } from "../../../hooks/usePrivateStorageUrl";
 import type { FlashcardLevel, FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import { MathText } from "../../common/MathText/MathText";
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
+import { LearningAidControls, type FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
 import { FlashcardPlot } from "../FlashcardPlot/FlashcardPlot";
 
 const levelOrder: FlashcardLevel[] = ["red", "yellow", "green"];
@@ -77,10 +78,11 @@ type PracticeCardProps = {
   progress: FlashcardProgress | undefined;
   isSaving: boolean;
   onRate: (level: FlashcardLevel) => void;
+  learningAids?: FlashcardLearningAids;
 };
 
 /** One card. Its state (side, chosen option) resets because the parent gives each card its own key. */
-export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: PracticeCardProps) => {
+export const PracticeCard = ({ flashcard, progress, isSaving, onRate, learningAids }: PracticeCardProps) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [options] = useState(() =>
@@ -134,8 +136,10 @@ export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: Practice
 
         {shownFigure && <FlashcardFigure key={shownFigure} path={shownFigure} />}
 
+        {isMultipleChoice && learningAids && <LearningAidControls aids={learningAids} answered={hasChosen} />}
+
         {isMultipleChoice && (
-          <div className="flashcard-choices" role="group" aria-label="Svaralternativer">
+          <div className={`flashcard-choices${learningAids ? " flashcard-choices--learning" : ""}`} role="group" aria-label="Svaralternativer">
             {options.map((option, index) => {
               const stateClass =
                 selectedIndex === null
@@ -166,11 +170,11 @@ export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: Practice
         <div className={`flashcard-feedback ${wasCorrect ? "flashcard-feedback-correct" : "flashcard-feedback-wrong"}`}>
           <div className="flashcard-feedback-title">{wasCorrect ? "Riktig!" : "Ikke helt riktig"}</div>
 
-          {flashcard.explanation && (
+          {learningAids?.explanation ?? (flashcard.explanation && (
             <div className="flashcard-feedback-explanation">
               <FlashcardExplanation text={flashcard.explanation} />
             </div>
-          )}
+          ))}
         </div>
       )}
 
@@ -207,6 +211,8 @@ type FlashcardPracticeProps = {
   progress: Map<string, FlashcardProgress>;
   onProgressChange: (flashcardId: string, next: FlashcardProgress | null) => void;
   onExit: () => void;
+  learningAids?: Readonly<Record<string, FlashcardLearningAids>>;
+  persistRating?: PersistFlashcardRating;
 };
 
 export const FlashcardPractice = ({
@@ -215,9 +221,11 @@ export const FlashcardPractice = ({
   progress,
   onProgressChange,
   onExit,
+  learningAids,
+  persistRating,
 }: FlashcardPracticeProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const { rate, isSaving, errorMessage } = useFlashcardRating(progress, onProgressChange);
+  const { rate, isSaving, errorMessage } = useFlashcardRating(progress, onProgressChange, persistRating);
 
   const currentFlashcard = flashcards[currentIndex];
   const isFirstCard = currentIndex === 0;
@@ -257,6 +265,7 @@ export const FlashcardPractice = ({
       <PracticeCard
         key={currentFlashcard.id}
         flashcard={currentFlashcard}
+        learningAids={learningAids?.[currentFlashcard.id]}
         progress={progress.get(currentFlashcard.id)}
         isSaving={isSaving}
         onRate={(level) => rate(currentFlashcard.id, level)}

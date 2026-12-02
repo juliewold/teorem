@@ -8,7 +8,7 @@
 // Fargeregel: én rolle, én farge. i blå, j oransje, x rosa (pivot), > x fiolett, ferdig grønn,
 // ikke undersøkt grå stiplet. Samme farge brukes i tallboksene, buepilene, variabelpanelet og forklaringen.
 import * as React from "react";
-import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
+import { PART_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -304,6 +304,10 @@ export function qsSteps(mode) {
       : "Pivot er siste element. Vi deler i små og store, og sorterer hver del."
   });
   addPart("in0P", "in0", 1, N, null);
+  if (mode === "partition") {
+    partition("in0P", 1, N, ["P1", "P2"]);
+    return out.slice(1);
+  }
   sortCall("in0P", 1, N);
   const maxRow = Math.max(...Object.values(nodes).map(n => n.row));
   nodes.res = {
@@ -494,7 +498,21 @@ function QsVars({ vars }) {
 const QS_MAC_COL = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(--v-i)", j: "var(--v-j)", x: "var(--v-n)", A: "var(--v-A)" };
 const QS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a", "--v-n": "#f9a8d4", "--v-A": "#5ee0d2" };
 
-function QsSim({ steps, code, title }) {
+function QuickCode({ code, title, active = [] }) {
+  return <MacKode lines={code} active={active} next={[]} title={title} maxH={440} varColors={QS_MAC_COL} winVars={QS_WIN} codeFont="clamp(11px, 2.4vw, 13px)" lineH={1.4} />;
+}
+
+export function PartitionCode({ active = [] }: { active?: string[] }) {
+  return <QuickCode code={PART_CODE} title="PARTITION" active={active} />;
+}
+
+const PARTITION_STEPS = qsSteps("partition");
+
+export function SimPartition({ showCode = true }: { showCode?: boolean } = {}) {
+  return <QsSim steps={PARTITION_STEPS} code={PART_CODE} title="PARTITION" showCode={showCode} />;
+}
+
+function QsSim({ steps, code, title, showCode = true }) {
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -506,7 +524,7 @@ function QsSim({ steps, code, title }) {
         <div style={{ flex: "1 1 420px", minWidth: 0 }}>
           <ReservertHoyde steg={steps} st={st} vis={s => <QsTree st={s} />} />
         </div>
-        <div style={{ flex: "0 1 400px", minWidth: 300 }}>
+        <div style={{ flex: "0 1 400px", minWidth: "min(100%, 300px)" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
             <button onClick={S.reset} style={btn} title="Start på nytt">⏮ Start</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
@@ -518,9 +536,11 @@ function QsSim({ steps, code, title }) {
             <span>{st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 10 }}>{name} <b>{val}</b></span>)}</span>
             <span className="counter">Steg {cur + 1}/{steps.length}</span>
           </div>
-          <div style={{ marginTop: 6 }}>
-            <MacKode lines={code} active={active} next={[]} title={title} maxH={440} varColors={QS_MAC_COL} winVars={QS_WIN} codeFont="clamp(11px, 2.4vw, 13px)" lineH={1.4} />
-          </div>
+          {showCode && (
+            <div style={{ marginTop: 6 }}>
+              <QuickCode code={code} active={active} title={title} />
+            </div>
+          )}
           <ReservertHoyde steg={steps} st={st} vis={s => <QsVars vars={s.vars} />} />
           <ReservertHoyde steg={steps} st={st} vis={s => (
             <div data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box", ...GUL_BOKS, color: "#1c1917", ...QS_YELLOW }} aria-live="polite">
