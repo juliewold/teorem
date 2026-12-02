@@ -72,6 +72,19 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
     flyttes dit de hører hjemme. Kan en eksamensoppgave ikke løses med det som er undervist før, legges ett mønster inn i samme
     tema med ett eksempel (F6).
 
+## Krav fra forelesning 6 (godkjent 2026-12-02)
+
+Gjelder alle fremtidige gjennomganger. Forelesning 6 er referansen for dynamisk programmering. Insertion-Sort i forelesning 1, tema 4, er referansen for layout og markup (`docs/visuell-standard-simulering.md`, avsnitt 30).
+
+1. **Figurer først, tekst som supplement.** Begreper og prosesser vises i figur og simulering. Teksten forklarer det figuren ikke kan vise.
+2. **Full pensumdekning uten unødvendig tekst.** Hvert læringsmål dekkes. Gjentakelser, lange avsnitt og innledninger som bare gjentar figuren, fjernes.
+3. **Kompakt algoritmeintroduksjon.** Tre linjer: hva algoritmen gjør og hvorfor, input og parametre, og returnerer og endrer. Konkrete verdier.
+4. **Gul forklaringsboks er kort.** Én linje med beregningen (med verdier), og én linje med hva som skjer nå, hvorfor, og resultatet.
+5. **Konsekvente fargekoder.** Samme variabel, element eller valg har samme farge i figur, pseudokode, variabelpanel, tabell, gul boks og matematikk. Det brukes ikke flere farger enn nødvendig.
+6. **Verdier og indekser.** Verdier i gul boks og beregninger er firkanter i variabelens farge. Indekser er piller. Dette gjelder også i tekst som viser en verdi fra simuleringen.
+7. **Lengre gjennomregnede eksempler er sammenleggbare** (`Eks`). Tittelen sier hva som regnes ut, og figuren ligger inne i feltet.
+8. **Dynamisk programmering.** Hvert tema der det er relevant skal ha tilstand, grunntilfelle, rekurrens, rekkefølge og svar. Kjøretiden står i en synlig setning.
+
 ## Faste krav for alle forelesninger (2026-12-01)
 
 Disse kravene gjelder alle forelesningene, også de som ikke er startet. Ved kontroll av en forelesning skal de sjekkes først.
