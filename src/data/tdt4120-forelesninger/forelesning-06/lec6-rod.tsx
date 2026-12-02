@@ -343,28 +343,31 @@ function BuFig({ st }) {
 }
 
 // ---------- Simuleringene ----------
-function RecMemoSim() {
-  const [mode, setMode] = React.useState("rec");
+function RecMemoSim({ example }: { example?: "rec" | "memo" } = {}) {
+  const [selected, setMode] = React.useState("rec");
+  const mode = example ?? selected;
   const steps = mode === "rec" ? REC_STEG : MEMO_STEG;
   const code = mode === "rec" ? REC_CODE : MEMO_CODE;
   const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 800 : 600 });
   return (
     <div>
-      <div style={{ display: "flex", gap: 6, margin: "8px 0 0", flexWrap: "wrap" }}>
-        <button onClick={() => setMode("rec")} style={btn(mode === "rec")}>Uten lagring</button>
-        <button onClick={() => setMode("memo")} style={btn(mode === "memo")}>Med lagring (cache)</button>
-      </div>
+      {!example && (
+        <div style={{ display: "flex", gap: 6, margin: "8px 0 0", flexWrap: "wrap" }}>
+          <button onClick={() => setMode("rec")} style={btn(mode === "rec")}>Uten lagring</button>
+          <button onClick={() => setMode("memo")} style={btn(mode === "memo")}>Med lagring (cache)</button>
+        </div>
+      )}
       <Sim6 key={mode} steps={steps} code={code} title={mode === "rec" ? "CUT-ROD(p, n)" : "CUT-ROD(p, n) med cache"} renderFigure={(st) => <TreFig st={st} />}
         figW={mode === "memo" ? 700 : 520} figH={420} maxScale={1.4} minYellow={96} desc={DESC} />
     </div>
   );
 }
 
-export function SimRodRecursion() {
-  return <RecMemoSim />;
+export function SimRodRecursion({ fixed = false }: { fixed?: boolean } = {}) {
+  return <RecMemoSim example={fixed ? "rec" : undefined} />;
 }
-export function SimRodMemo() {
-  return <RecMemoSim />;
+export function SimRodMemo({ fixed = false }: { fixed?: boolean } = {}) {
+  return <RecMemoSim example={fixed ? "memo" : undefined} />;
 }
 export function SimRodBottomUp() {
   return (

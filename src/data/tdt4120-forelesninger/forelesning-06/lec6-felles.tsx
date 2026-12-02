@@ -2,6 +2,8 @@
 // Felles ramme for simuleringene i forelesning 6, etter Insertion-Sort (forelesning 1, tema 4).
 // Figuren til venstre. Til høyre: knapper, pseudokode (bare den som kjøres), variabelpanel og gul forklaringsboks.
 // Under 820 px skjermbredde legges delene under hverandre. Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -10,6 +12,7 @@ import { VarsPanel6, YellowBox6, VCODE6, WIN6 } from "./lec6-farger";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420, maxScale = 1.2, minYellow = 80, desc = null, noCode = false, footer = null }) {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -32,11 +35,11 @@ export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420,
             <button onClick={S.end} style={btn}>⏭ Siste</button>
             <span className="counter" style={{ marginLeft: "auto", fontSize: 13 }}>Steg {cur + 1}/{steps.length}</span>
           </div>
-          {!noCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+          {showCode && !noCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
             <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={VCODE6} winVars={WIN6} codeFont="13px" lineHeight={1.35} />
           )} />}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel6 vars={s.vars} desc={desc} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox6 st={s} minH={minYellow} />} />
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox6 st={s} minH={minYellow} />} />}
         </div>
       </div>
     </section>

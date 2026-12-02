@@ -22,6 +22,8 @@ import { Eks, MSol } from "../shared/felles-losning";
 
 export const C3 = { pivot: "#f97316", i: "#a855f7", j: "#3b82f6", done: "#22c55e", cur: "#f59e0b", mov: "#ec4899", grey: "#cbd5e1", write: "#14b8a6" };
 
+export const BISECT_ITERATIVE_LINES = ["BISECT′(A, p, r, v)", "  while p ≤ r", "    q = ⌊(p + r)/2⌋", "    if v == A[q]", "      return q", "    else if v < A[q]", "      r = q − 1", "    else p = q + 1", "  return nil"];
+
 export function addLab(obj, idx, s, n) {
   if (idx < 0 || idx >= n) return;
   obj[idx] = obj[idx] ? obj[idx] + "," + s : s;
@@ -607,7 +609,7 @@ export const LECTURE3 = {
             <SimBisect />
             <h3>Iterativ versjon: Bisect′</h3>
             <p>{rt("Den samme ideen kan skrives uten rekursjon. Det er vanligvis raskere, fordi vi slipper kostnaden ved funksjonskall. Korrektheten og kjøretiden er de samme.")}</p>
-            <MstPseudo lines={["BISECT′(A, p, r, v)", "  while p ≤ r", "    q = ⌊(p + r)/2⌋", "    if v == A[q]", "      return q", "    else if v < A[q]", "      r = q − 1", "    else p = q + 1", "  return nil"]} />
+            <MstPseudo lines={BISECT_ITERATIVE_LINES} />
             <Eks tittel={"Utregning: hvor mange steg bruker Bisect?"}>
             <MSol steps={[
               { h: "Rekurrensen", goal: "antall steg $T(n)$.", rows: [

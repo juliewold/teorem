@@ -31,10 +31,7 @@ export function LearningAidControls({ aids, answered }: {
         )}
         {Simulation && (
           <button type="button" className="flashcard-secondary-button" aria-expanded={showSimulation}
-            aria-controls={simulationId} onClick={() => {
-              if (!showSimulation && Pseudocode) setShowCode(true);
-              setShowSimulation(!showSimulation);
-            }}>
+            aria-controls={simulationId} onClick={() => setShowSimulation(!showSimulation)}>
             <Play size={16} aria-hidden="true" /> {showSimulation ? "Skjul simulering" : "Vis simulering"}
           </button>
         )}
@@ -47,7 +44,7 @@ export function LearningAidControls({ aids, answered }: {
       )}
       {Simulation && (
         <div className="flashcard-learning-aid-panel" id={simulationId} hidden={!showSimulation}>
-          {showSimulation && <Simulation showCode={showCode || !Pseudocode} />}
+          {showSimulation && <Simulation showCode={showCode} />}
         </div>
       )}
     </div>

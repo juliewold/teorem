@@ -5,7 +5,7 @@
 import * as React from "react";
 import { Sim5 } from "./lec5-felles";
 import {
-  HEAPIFY_CODE, BUILD_CODE, HEAPSORT_CODE, PQ_CODE, PQ_INS_CODE, PQ_EXT_CODE, MH_STEPS, HB_STEPS, HS_STEPS, PQ_INS_STEPS, PQ_EXT_STEPS
+  HEAPIFY_CODE, BUILD_CODE, HEAPSORT_CODE, PQ_CODE, PQ_INS_CODE, PQ_EXT_CODE, heapifyExample, heapsortExample, MH_STEPS, HB_STEPS, HS_STEPS, PQ_INS_STEPS, PQ_EXT_STEPS
 } from "./lec5-heap-steg";
 import { TI_CODE, TS_CODE, BSTI_STEPS, BSTS_HIT_STEPS, BSTS_MISS_STEPS, HT_SORTED, HT_BALANCED, BST_SHAPE } from "./lec5-bst-steg";
 import { HeapFig, BstFig, HeightFig } from "./lec5-figurer";
@@ -15,9 +15,10 @@ export { HEAPIFY_CODE, BUILD_CODE, HEAPSORT_CODE, PQ_CODE, TI_CODE, TS_CODE };
 // ---- Heap: MAX-HEAPIFY, BUILD-MAX-HEAP, HEAPSORT og prioritetskø ----
 const HEAP_DESC = { i: "plassen vi jobber med", l: "venstre barn: plass 2i", r: "høyre barn: plass 2i + 1", m: "det største av i, l og r", "A.size": "antall plasser i heapen", n: "kapasitet", k: "lagret verdi", key: "ny verdi som settes inn", max: "det største elementet", x: "noden vi setter inn", y: "forelderen til x" };
 
-export function SimMaxHeapify() {
+const HEAPIFY_BEST_STEPS = heapifyExample([9, 7, 6, 4, 5]);
+export function SimMaxHeapify({ best = false }: { best?: boolean } = {}) {
   return (
-    <Sim5 key="mh" steps={MH_STEPS} code={HEAPIFY_CODE} title="MAX-HEAPIFY(A, i)" minYellow={120} figW={700} figH={440} maxScale={1.2}
+    <Sim5 key="mh" steps={best ? HEAPIFY_BEST_STEPS : MH_STEPS} code={HEAPIFY_CODE} title="MAX-HEAPIFY(A, i)" minYellow={120} figW={700} figH={440} maxScale={1.2}
       desc={HEAP_DESC}
       
       renderFigure={(st) => <HeapFig st={st} />} />
@@ -33,9 +34,10 @@ export function SimBuildHeap() {
   );
 }
 
-export function SimHeapsort() {
+const HEAPSORT_BEST_STEPS = heapsortExample([4, 4, 4, 4, 4]);
+export function SimHeapsort({ best = false }: { best?: boolean } = {}) {
   return (
-    <Sim5 key="hs" steps={HS_STEPS} code={[...HEAPSORT_CODE, ...HEAPIFY_CODE]} title="HEAPSORT(A, n)" minYellow={120} figW={700} figH={440} maxScale={1.2}
+    <Sim5 key="hs" steps={best ? HEAPSORT_BEST_STEPS : HS_STEPS} code={[...HEAPSORT_CODE, ...HEAPIFY_CODE]} title="HEAPSORT(A, n)" minYellow={120} figW={700} figH={440} maxScale={1.2}
       desc={HEAP_DESC}
       
       renderFigure={(st) => <HeapFig st={st} />} />

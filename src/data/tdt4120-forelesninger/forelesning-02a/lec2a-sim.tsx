@@ -6,6 +6,8 @@
 // lister s. 110–173, hashtabell s. 233–235 og tabelldobling s. 273–282 (trykte sidetall).
 // Farger: x og nøkler er lilla, elementer som flyttes eller tas ut er oransje, pekere er himmelblå,
 // størrelser er gule. Variabelfargene er de samme som i pseudokoden (PSEUDO_TOK og PSEUDO_COL).
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
@@ -82,6 +84,7 @@ function VarsPanel({ items }) {
 // Spilleren: samme struktur som Insertion-Sort. Figuren har fast høyde og ligger til venstre.
 function DsPlayer({ title, steps, code, figH, figW, figure, minExpl, uid }) {
   const bare = React.useContext(SimBare);
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -100,7 +103,7 @@ function DsPlayer({ title, steps, code, figH, figW, figure, minExpl, uid }) {
           <div style={{ width: figW, height: figH, position: "relative", maxWidth: "100%" }}>{figure(st)}</div>
         </div>
         {/* Høyre kolonne, ovenfra og ned: knapper, pseudokode, variabelpanel, gul forklaringsboks, tellere */}
-        <div style={{ flex: "0 1 340px", minWidth: 280 }}>
+        <div style={{ flex: "0 1 340px", minWidth: "min(100%, 280px)" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
@@ -108,17 +111,21 @@ function DsPlayer({ title, steps, code, figH, figW, figure, minExpl, uid }) {
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          <div className="lec2a-code" style={{ marginTop: 8, height: codeH }}>
-            <CodePanel lines={code} active={active} next={st.nxt} maxH={codeH} />
-          </div>
-          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel items={s.vars} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => (
-            <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
-              <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(s.eq)}</div>
-              {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
-              {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {s.cond}</div>}
+          {showCode && (
+            <div className="lec2a-code" style={{ marginTop: 8, height: codeH }}>
+              <CodePanel lines={code} active={active} next={st.nxt} maxH={codeH} />
             </div>
-          )} />
+          )}
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel items={s.vars} />} />
+          {showExplanation && (
+            <ReservertHoyde steg={steps} st={st} vis={s => (
+              <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
+                <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(s.eq)}</div>
+                {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
+                {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {s.cond}</div>}
+              </div>
+            )} />
+          )}
           <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             {st.counters.map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b>{c[1]}</b></span>)}
           </div>

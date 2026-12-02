@@ -1,56 +1,28 @@
 import { useContext, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { FlashcardPractice } from "../../../components/flashcards/FlashcardPractice/FlashcardPractice";
 import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
 import { MathText } from "../../../components/common/MathText/MathText";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
-import { InsertionCode, SimInsertion } from "../../../data/tdt4120-forelesninger/forelesning-01/lec1-insertion-sim";
-import { PartitionCode, SimPartition } from "../../../data/tdt4120-forelesninger/forelesning-03/lec3-qsort";
+import { COURSE_LECTURES } from "../../../data/tdt4120-forelesninger/lectureIndex";
+import { runtimeCards } from "./runtimeCards";
+import { runtimeLearningAids } from "./runtimeAids";
 import type { FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import "../../../data/tdt4120-forelesninger/forelesninger.css";
 import "./FlashcardLearningPreview.css";
 
-const cards = [
-  {
-    id: "insertion-best",
-    question: "Hva er kjøretiden til Insertion-Sort i beste tilfelle?",
-    answer: String.raw`$\Theta(n)$`,
-    distractors: [String.raw`$\Theta(1)$`, String.raw`$\Theta(n\lg n)$`, String.raw`$\Theta(n^2)$`],
-  },
-  {
-    id: "insertion-worst",
-    question: "Hva er kjøretiden til Insertion-Sort i verste tilfelle?",
-    answer: String.raw`$\Theta(n^2)$`,
-    distractors: [String.raw`$\Theta(n)$`, String.raw`$\Theta(n\lg n)$`, String.raw`$\Theta(\lg n)$`],
-  },
-  {
-    id: "partition",
-    question: "Hva er kjøretiden til Partition på en deltabell med $n$ elementer?",
-    answer: String.raw`$\Theta(n)$`,
-    distractors: [String.raw`$\Theta(1)$`, String.raw`$\Theta(\lg n)$`, String.raw`$\Theta(n\lg n)$`],
-  },
-].map<DatabaseFlashcard>((card) => ({
-  ...card, slug: card.id, subjectId: "tdt4120", multipleChoice: true,
+const cards = runtimeCards.map<DatabaseFlashcard>(({ id, slug, question, answer, distractors }) => ({
+  id, slug, question, answer, distractors: [...distractors], subjectId: "tdt4120", multipleChoice: true,
   topicId: "", topicName: "", subtopicId: "", subtopicName: "",
   questionImagePath: null, answerImagePath: null, examTask: null,
   explanation: null, figureKey: null, createdAt: "",
 }));
 
-function SortedInsertion({ showCode }: { showCode: boolean }) {
-  return <div className="fl-root"><SimInsertion order="ascending" showCode={showCode} /></div>;
-}
-function PartitionSimulation({ showCode }: { showCode: boolean }) {
-  return <div className="fl-root"><SimPartition showCode={showCode} /></div>;
-}
-function ReverseInsertion({ showCode }: { showCode: boolean }) {
-  return <div className="fl-root"><SimInsertion order="descending" showCode={showCode} /></div>;
-}
-
 type DerivationStep = { lines: string; text: string; cost: string };
 
 function RuntimeExplanation({ example, pivot = false, caption, steps, result }: {
-  example: number[];
+  example: (string | number)[];
   pivot?: boolean;
   caption: string;
   steps: DerivationStep[];
@@ -62,7 +34,7 @@ function RuntimeExplanation({ example, pivot = false, caption, steps, result }: 
       <figure>
         <div className="runtime-example">
           {example.map((value, index) => (
-            <span key={value} className={pivot && index === example.length - 1 ? "runtime-pivot" : undefined}>
+            <span key={`${index}-${value}`} className={pivot && index === example.length - 1 ? "runtime-pivot" : undefined}>
               {value}
             </span>
           ))}
@@ -83,12 +55,8 @@ function RuntimeExplanation({ example, pivot = false, caption, steps, result }: 
   );
 }
 
-const aids: Readonly<Record<string, FlashcardLearningAids>> = {
-  "insertion-best": {
-    Pseudocode: InsertionCode,
-    Simulation: SortedInsertion,
-    analysisLines: ["1", "4"],
-    explanation: <RuntimeExplanation example={[1, 2, 3, 4]}
+const prototypeExplanations: Record<string, FlashcardLearningAids["explanation"]> = {
+  "insertion-best": <RuntimeExplanation example={[1, 2, 3, 4]}
       caption="Sortert input. For eksempel er 2 allerede større enn 1."
       steps={[
         { lines: "Linje 1", text: "Tell rundene fra $i=2$ til $n$.", cost: "$n-1$ runder" },
@@ -96,12 +64,7 @@ const aids: Readonly<Record<string, FlashcardLearningAids>> = {
         { lines: "Linje 2–3, 7", text: "Resten av hver runde gjør et fast antall operasjoner.", cost: String.raw`$\Theta(1)$ per runde` },
       ]}
       result={String.raw`$(n-1)\cdot\Theta(1)=\Theta(n)$`} />,
-  },
-  "insertion-worst": {
-    Pseudocode: InsertionCode,
-    Simulation: ReverseInsertion,
-    analysisLines: ["4", "5", "6"],
-    explanation: <RuntimeExplanation example={[4, 3, 2, 1]}
+  "insertion-worst": <RuntimeExplanation example={[4, 3, 2, 1]}
       caption="Omvendt sortert input. 3 flytter forbi 4. Deretter må 2 flytte forbi begge."
       steps={[
         { lines: "Linje 1", text: "Ved runde $i$ har nøkkelen $i-1$ elementer foran seg.", cost: "$n-1$ runder" },
@@ -109,12 +72,7 @@ const aids: Readonly<Record<string, FlashcardLearningAids>> = {
         { lines: "Linje 2–3, 7", text: "Hver flytting koster konstant tid. Oppsett og innsetting bidrar med lineær tid totalt.", cost: String.raw`$1+2+\cdots+(n-1)$` },
       ]}
       result={String.raw`$1+2+\cdots+(n-1)=\frac{n(n-1)}2\quad\Rightarrow\quad\Theta(n^2)$`} />,
-  },
-  partition: {
-    Pseudocode: PartitionCode,
-    Simulation: PartitionSimulation,
-    analysisLines: ["P3", "P4", "P7"],
-    explanation: <RuntimeExplanation example={[5, 2, 4, 3]} pivot
+  partition: <RuntimeExplanation example={[5, 2, 4, 3]} pivot
       caption="Pivot er 3. De tre rutene før pivot sjekkes én gang hver."
       steps={[
         { lines: "Linje 1–2", text: "Les pivot i siste rute og initialiser grensen $i$.", cost: String.raw`$\Theta(1)$` },
@@ -122,13 +80,42 @@ const aids: Readonly<Record<string, FlashcardLearningAids>> = {
         { lines: "Linje 7–8", text: "Gjør det avsluttende byttet og returner pivots plass.", cost: String.raw`$\Theta(1)$` },
       ]}
       result={String.raw`$\Theta(1)+(n-1)\cdot\Theta(1)+\Theta(1)=\Theta(n)$`} />,
-  },
 };
+
+const aids = Object.fromEntries(runtimeCards.map(({ id, slug, answer, example, caption, steps, work }) => {
+  const learningAids = runtimeLearningAids(slug);
+  const [first, second] = steps;
+  return [
+    id,
+    {
+      ...learningAids,
+      explanation: prototypeExplanations[slug.slice("runtime-".length)] ?? (
+        <RuntimeExplanation
+          example={example.split(" → ")}
+          caption={caption}
+          steps={[
+            { lines: "Steg 1", text: first, cost: "" },
+            { lines: learningAids?.analysisLabel ?? "Steg 2", text: second, cost: work },
+          ]}
+          result={answer}
+        />
+      ),
+    },
+  ];
+}));
+
+const lectures = COURSE_LECTURES.map(({ no, title }) => ({
+  no, title, cards: cards.filter((_, index) => runtimeCards[index].lecture === no),
+}));
 
 export default function FlashcardLearningPreview() {
   const { user } = useContext(AuthContext);
+  const [search, setSearch] = useSearchParams();
+  const selected = search.get("ov");
+  const cardMatch = cards.find(card => card.slug === selected);
+  const selection = selected === "alle" ? cards
+    : cardMatch ? [cardMatch] : lectures.find(lecture => lecture.no === selected)?.cards;
   const storageKey = `teorem-learning-preview:${user?.id}`;
-  const [practising, setPractising] = useState(true);
   const [progress, setProgress] = useState(() => {
     try {
       return new Map<string, FlashcardProgress>(JSON.parse(localStorage.getItem(storageKey) ?? "[]"));
@@ -137,12 +124,38 @@ export default function FlashcardLearningPreview() {
     }
   });
 
-  if (!practising) {
+  function select(id: string | null) {
+    const next = new URLSearchParams(search);
+    if (id) next.set("ov", id);
+    else next.delete("ov");
+    setSearch(next);
+  }
+
+  if (!selection) {
     return (
       <main className="page-container">
-        <h1>Kjøretider · lokal prototype</h1>
-        <button type="button" className="flashcard-primary-button" onClick={() => setPractising(true)}>Start øving</button>
-        <p><Link to="/fag/tdt4120/flashcards">Til fagets flashcards</Link></p>
+        <p className="page-label">Flashcards · lokal forhåndsvisning</p>
+        <h1>Kjøretider i TDT4120</h1>
+        <p className="page-description">Vurderinger i denne forhåndsvisningen lagres i nettleseren.</p>
+        <button type="button" className="flashcard-primary-button" onClick={() => select("alle")}>Øv på alle {cards.length} kort</button>
+        <div className="runtime-lecture-list">
+          {lectures.map(({ no, title, cards: lectureCards }) => (
+            <details key={no}>
+              <summary>{no}. {title} · {lectureCards.length} kort</summary>
+              <button type="button" className="flashcard-secondary-button" onClick={() => select(no)}>Øv på forelesning {no}</button>
+              <ul>
+                {lectureCards.map(card => (
+                  <li key={card.id}>
+                    <button type="button" className="flashcard-secondary-button" onClick={() => select(card.slug)}>
+                      <MathText>{card.question}</MathText>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+        <p><Link to="/fag/tdt4120/flashcards">Til fagets vanlige flashcards</Link></p>
       </main>
     );
   }
@@ -150,8 +163,9 @@ export default function FlashcardLearningPreview() {
   return (
     <div className="flashcard-learning-preview">
       <FlashcardPractice
-        title="Kjøretider · lokal prototype"
-        flashcards={cards}
+        key={selected}
+        title="Kjøretider · lokal forhåndsvisning"
+        flashcards={selection}
         learningAids={aids}
         progress={progress}
         persistRating={async (id, rating) => {
@@ -166,7 +180,7 @@ export default function FlashcardLearningPreview() {
           else next.delete(id);
           return next;
         })}
-        onExit={() => setPractising(false)}
+        onExit={() => select(null)}
       />
     </div>
   );

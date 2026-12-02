@@ -5,6 +5,7 @@
 // Fargeregler (visuell standard, avsnitt 20): en kant er alltid én sti med samme strek og pilhode. Den endrer bare
 // farge når den blir aktiv. Valgt sti er oransje. Flaskehalsen er fuchsia i etiketten. Tekst i gul boks bruker de
 // samme fargene som variabelpanelet, via markup {nøkkel:tekst}.
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { NET_A, NET_B, NET_BIP, zeroFlow, key, runFlow, residualArcs, flowValue, reachable, cutOf, netFlowAcross, bipartiteToFlow, matchingFrom } from "./lec12-algoritmer";
 import { POS_A, POS_B, POS_ONE, POS_BIP, POS_BIPFLOW, PW, PH, PairSvg12, SingleSvg12, NetGroup12, Sim12, Mac12 } from "./lec12-felles";
@@ -392,12 +393,13 @@ export function SimBipMatch() {
 export { NET_A, NET_B, NET_BIP };
 
 // Enkel stegvisning for figurer som ikke har pseudokode. Brukes av forelesning 13 (NP-kompletthet).
-export function SimSteps({ steps, render }) {
+export function SimSteps({ steps, render, renderCode }) {
+  const { showCode, showExplanation } = React.useContext(SimulationPresentation);
   const [i, setI] = React.useState(0);
   const st = steps[Math.min(i, steps.length - 1)];
   return (
     <div>
-      <ReservertHoyde steg={steps} st={st} vis={x => <div className="banner" aria-live="polite" style={{ padding: "6px 12px", fontSize: 18, fontWeight: 700, margin: "6px 0" }}>{rt(x.banner)}</div>} />
+      {showExplanation && <ReservertHoyde steg={steps} st={st} vis={x => <div className="banner" aria-live="polite" style={{ padding: "6px 12px", fontSize: 18, fontWeight: 700, margin: "6px 0" }}>{rt(x.banner)}</div>} />}
       <ReservertHoyde steg={steps} st={st} vis={x => render(x)} />
       <div className="row" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
         <button onClick={() => setI(0)} style={{ minHeight: 34 }}>⏮ Start på nytt</button>
@@ -405,8 +407,9 @@ export function SimSteps({ steps, render }) {
         <button onClick={() => setI(Math.min(steps.length - 1, i + 1))} disabled={i >= steps.length - 1} style={{ minHeight: 34 }}>Neste steg ▶</button>
         <span className="counter">Steg {Math.min(i, steps.length - 1) + 1}/{steps.length}</span>
       </div>
-      <ReservertHoyde steg={steps} st={st} vis={x => <div className="rule" style={{ marginTop: 6, fontSize: 14 }}><b>Hvorfor:</b> {rt(x.why)}</div>} />
-      <ReservertHoyde steg={steps} st={st} vis={x => <div className="small" style={{ marginTop: 4 }}>{rt(x.what)}</div>} />
+      {showCode && renderCode?.(st, i)}
+      {showExplanation && <ReservertHoyde steg={steps} st={st} vis={x => <div className="rule" style={{ marginTop: 6, fontSize: 14 }}><b>Hvorfor:</b> {rt(x.why)}</div>} />}
+      {showExplanation && <ReservertHoyde steg={steps} st={st} vis={x => <div className="small" style={{ marginTop: 4 }}>{rt(x.what)}</div>} />}
     </div>
   );
 }

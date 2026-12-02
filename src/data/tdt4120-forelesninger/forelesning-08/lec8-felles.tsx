@@ -3,6 +3,8 @@
 // Venstre: figuren, skalert så den får plass, og under den køen, stakken eller tabellen.
 // Høyre: knapper, Mac-kodevindu med original pseudokode (eller en datastruktur der det ikke finnes pseudokode),
 // variabelpanel, og under den den gule forklaringsboksen.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -11,6 +13,7 @@ import { VarsPanel8, YellowBox8, VCODE8, WIN8 } from "./lec8-farger";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, figH = 300, maxScale = 1.2, minYellow = 96, noCode = false, extra = null, extraH = 0, aside = null }) {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -37,12 +40,17 @@ export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, f
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => aside ? <div style={{ marginTop: 6 }}>{aside(s)}</div>
-            : (!noCode && code) ? <div style={{ marginTop: 6 }}>
-              <Mac5 lines={code} active={a} next={s.nxt} title={macTitle || "Pseudokode"} varColors={VCODE8} winVars={WIN8} codeFont="clamp(12px, 2.4vw, 15px)" />
-            </div> : null} />
+          {(aside || (showCode && !noCode && code)) && (
+            <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+              <div style={{ marginTop: 6 }}>
+                {aside ? aside(s) : (
+                  <Mac5 lines={code} active={a} next={s.nxt} title={macTitle || "Pseudokode"} varColors={VCODE8} winVars={WIN8} codeFont="clamp(12px, 2.4vw, 15px)" />
+                )}
+              </div>
+            )} />
+          )}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel8 vars={s.vars} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox8 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{s.why}</div> : null} />} />
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox8 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{s.why}</div> : null} />} />}
         </div>
       </div>
     </section>

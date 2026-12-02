@@ -165,11 +165,11 @@ export function heapifyRun(S, i, out, ctx) {
 
 // ---- MAX-HEAPIFY: A = ⟨2, 9, 3, 6, 5⟩, kall MAX-HEAPIFY(A, 1). Bare plass 1 bryter heapegenskapen. ----
 export const MH_VALUES = [2, 9, 3, 6, 5];
-export const MH_STEPS = (() => {
-  const S = mkState(MH_VALUES), out = [], ctx = { swaps: 0 };
+export function heapifyExample(values = MH_VALUES) {
+  const S = mkState(values), out = [], ctx = { swaps: 0 };
   const o = { at: { i: 1, l: 2, r: 3 } };
   push(out, S, { line: null, at: o.at, eq: `A = ${AR(S, o)}`,
-    txt: `[[i:i]] = 1 har ${V(S, 1, o, 2)}, som er mindre enn barna ${V(S, 2, o, 9)} og ${V(S, 3, o, 3)}. Resten er allerede heaper.`,
+    txt: values === MH_VALUES ? `[[i:i]] = 1 har ${V(S, 1, o, 2)}, som er mindre enn barna ${V(S, 2, o, 9)} og ${V(S, 3, o, 3)}. Resten er allerede heaper.` : "Sjekk roten og barna.",
     vars: [["i", 1], ["A.size", S.size]] });
   heapifyRun(S, 1, out, ctx);
   const okS = okAll(S);
@@ -177,7 +177,8 @@ export const MH_STEPS = (() => {
     txt: `Heapegenskapen gjelder nå overalt. Det største, ${V(S, 1, { fill: okS }, S.val[S.ids[0]])}, står på toppen.`, vars: [["A.size", S.size]] });
   out.forEach(s => { s.counters = [["Bytt", ctx.swaps]]; });
   return out;
-})();
+}
+export const MH_STEPS = heapifyExample();
 
 // ---- BUILD-MAX-HEAP: A = ⟨4, 1, 3, 14, 7⟩ ----
 export const HB_VALUES = [4, 1, 3, 14, 7];
@@ -200,10 +201,10 @@ export const HB_STEPS = (() => {
 
 // ---- HEAPSORT: starter fra maks-heapen ⟨14, 7, 3, 1, 4⟩ som BUILD-MAX-HEAP ga over ----
 export const HS_VALUES = [14, 7, 3, 1, 4];
-export const HS_STEPS = (() => {
-  const S = mkState(HS_VALUES), out = [], ctx = { swaps: 0 };
+export function heapsortExample(values = HS_VALUES) {
+  const S = mkState(values), out = [], ctx = { swaps: 0 };
   const o0 = { at: { max: 1 } };
-  push(out, S, { line: "H1", at: o0.at, eq: `A = ${AR(S, o0)}`, txt: `Tabellen er en maks-heap, slik BUILD-MAX-HEAP lagde den. Det største, ${V(S, 1, o0, 14)}, står på toppen.`, vars: [["A.size", S.size]] });
+  push(out, S, { line: "H1", at: o0.at, eq: `A = ${AR(S, o0)}`, txt: `Tabellen er en maks-heap, slik BUILD-MAX-HEAP lagde den. Det største, ${V(S, 1, o0, values[0])}, står på toppen.`, vars: [["A.size", S.size]] });
   for (let i = S.n; i >= 2; i--) {
     const mx = S.val[S.ids[0]];
     const o = { at: { max: 1, i }, fill: { 1: "bytt", [i]: "bytt" } };
@@ -225,7 +226,8 @@ export const HS_STEPS = (() => {
     txt: `Hele tabellen er sortert stigende. Det største, ${V(S, S.n, oF, S.val[S.ids[S.n - 1]])}, står bakerst.`, vars: [["A.size", S.size]] });
   out.forEach(s => { s.counters = s.counters && s.counters.length ? s.counters : []; });
   return out;
-})();
+}
+export const HS_STEPS = heapsortExample();
 
 // ---- MAX-HEAP-INSERT og HEAP-EXTRACT-MAX: heapen ⟨9, 4, 7, 2, 1⟩, vi setter inn 8 og henter ut det største ----
 export const PQ_START = [9, 4, 7, 2, 1];

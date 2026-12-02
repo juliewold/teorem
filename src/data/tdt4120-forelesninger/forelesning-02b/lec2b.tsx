@@ -11,6 +11,10 @@ import { PseudoBlock } from "../forelesning-02a/lec2a";
 // pensumheftet (appendiks B.1), og øving 2b med spørsmål 9 (INDEPENDENT-SET → CLIQUE).
 
 // Interaktiv: klassifiser et problem
+export const IS_SORTED_LINES = ["for i = 1 to n − 1", "  if A[i] > A[i + 1]", "    return FALSE", "return TRUE"];
+
+export const SORTS_LINES = ["for i = 1 to n − 1", "  if A[π[i]] > A[π[i + 1]]", "    return FALSE", "return TRUE"];
+
 export const PT_ITEMS = [
   { q: "Gitt et delvis utfylt sudokubrett: finnes det en gyldig fullføring?", a: "Et beslutningsproblem", why: "Svaret er bare ja eller nei. Det sier ikke hvordan fullføringen ser ut." },
   { q: "Gitt et delvis utfylt sudokubrett: finn en gyldig fullføring hvis den finnes.", a: "Et søkeproblem", why: "Svaret er en løsning, altså selve fullføringen. Hvis den ikke finnes, er svaret ingenting." },
@@ -155,8 +159,8 @@ export const LECTURE_ENTRY_2B = {
             <div className="rule"><b>Huskeregel:</b> {rt("å sjekke en løsning er ofte raskt. Å finne den er ofte vanskelig.")}</div>
 
             <h3>Eksempel: Is-Sorted og Sorts</h3>
-            <PseudoBlock title="IS-SORTED(A, n)" lines={["for i = 1 to n − 1", "  if A[i] > A[i + 1]", "    return FALSE", "return TRUE"]} />
-            <PseudoBlock title="SORTS(A, π, n)" lines={["for i = 1 to n − 1", "  if A[π[i]] > A[π[i + 1]]", "    return FALSE", "return TRUE"]} />
+            <PseudoBlock title="IS-SORTED(A, n)" lines={IS_SORTED_LINES} />
+            <PseudoBlock title="SORTS(A, π, n)" lines={SORTS_LINES} />
             <div className="rule">{rt("Begge er lineære. Å finne permutasjonen π krever Ω(n lg n) i verste fall (forelesning 4).")}</div>
 
             <h3>Eksempel: CLIQUE</h3>

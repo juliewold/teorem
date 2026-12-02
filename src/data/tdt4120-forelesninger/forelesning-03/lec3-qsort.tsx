@@ -15,7 +15,6 @@ import { useSteps } from "../shared/felles-algoritmefigurer";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 const A0 = [5, 2, 4, 3];
-const N = A0.length;
 const W = 440;
 // ROWH må være minst 140: foreldrens båndramme går ca. 94 px ned, og markørene på neste nivå starter 42 px over raden.
 const ROWH = 140;
@@ -53,11 +52,12 @@ const BAND = {
 };
 
 // Generatoren. mode = "qs" eller "rq".
-export function qsSteps(mode) {
+export function qsSteps(mode, input = A0, picks = RANDOM_PICKS) {
+  const N = input.length;
   const rq = mode === "rq";
   const out = [];
   const nodes = {};
-  const arr = A0.slice();
+  const arr = input.slice();
   let cmp = 0, swaps = 0, pickNo = 0;
   let focus = null, kids = [], marks = [], vars = [], arcs = [];
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -218,7 +218,7 @@ export function qsSteps(mode) {
 
   // Randomized: en tilfeldig indeks velges, og elementet byttes med A[r] før PARTITION.
   function randomPivot(pid, p, r) {
-    const pick = RANDOM_PICKS[pickNo++];
+    const pick = picks[pickNo++];
     const nd = nodes[pid];
     focus = pid; kids = []; arcs = [];
     paint(pid, { [pick]: "i" });
@@ -295,10 +295,16 @@ export function qsSteps(mode) {
   }
 
   addInput("in0", 1, N);
+  if (mode === "randomized-partition") {
+    addPart("in0P", "in0", 1, N, null);
+    randomPivot("in0P", 1, N);
+    partition("in0P", 1, N, ["RP3", "P1", "P2"]);
+    return out;
+  }
   focus = null; kids = []; marks = []; vars = []; arcs = [];
   snap({
     lines: [],
-    eq: rq ? "Randomized-Quicksort på [5, 2, 4, 3]" : "Quicksort på [5, 2, 4, 3]",
+    eq: `${rq ? "Randomized-Quicksort" : "Quicksort"} på [${input.join(", ")}]`,
     txt: rq
       ? "Pivot velges tilfeldig og flyttes bakerst. Partisjonen kjøres deretter som i Quicksort."
       : "Pivot er siste element. Vi deler i små og store, og sorterer hver del."
@@ -508,11 +514,14 @@ export function PartitionCode({ active = [] }: { active?: string[] }) {
 
 const PARTITION_STEPS = qsSteps("partition");
 
-export function SimPartition({ showCode = true }: { showCode?: boolean } = {}) {
-  return <QsSim steps={PARTITION_STEPS} code={PART_CODE} title="PARTITION" showCode={showCode} />;
+export function SimPartition({ showCode = true, showExplanation = true }: {
+  showCode?: boolean;
+  showExplanation?: boolean;
+} = {}) {
+  return <QsSim steps={PARTITION_STEPS} code={PART_CODE} title="PARTITION" showCode={showCode} showExplanation={showExplanation} />;
 }
 
-function QsSim({ steps, code, title, showCode = true }) {
+function QsSim({ steps, code, title, showCode = true, showExplanation = true }) {
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -542,12 +551,14 @@ function QsSim({ steps, code, title, showCode = true }) {
             </div>
           )}
           <ReservertHoyde steg={steps} st={st} vis={s => <QsVars vars={s.vars} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => (
-            <div data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box", ...GUL_BOKS, color: "#1c1917", ...QS_YELLOW }} aria-live="polite">
-              {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{qsRich(s.eq)}</div>}
-              {s.txt && <div style={{ fontSize: 15, marginTop: 6, lineHeight: 1.5 }}>{qsRich(s.txt)}</div>}
-            </div>
-          )} />
+          {showExplanation && (
+            <ReservertHoyde steg={steps} st={st} vis={s => (
+              <div data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box", ...GUL_BOKS, color: "#1c1917", ...QS_YELLOW }} aria-live="polite">
+                {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{qsRich(s.eq)}</div>}
+                {s.txt && <div style={{ fontSize: 15, marginTop: 6, lineHeight: 1.5 }}>{qsRich(s.txt)}</div>}
+              </div>
+            )} />
+          )}
         </div>
       </div>
     </section>
@@ -559,4 +570,30 @@ export function SimQuick() {
 }
 export function SimRandQuick() {
   return <QsSim steps={RQ_STEPS} code={RQ_CODE} title="RANDOMIZED-QUICKSORT" />;
+}
+
+const QUICK_BEST_STEPS = qsSteps("qs", [1, 3, 2, 6, 5, 7, 4]);
+const QUICK_WORST_STEPS = qsSteps("qs", [1, 2, 3, 4, 5]);
+const RANDOM_WORST_STEPS = qsSteps("rq", [1, 2, 3, 4, 5], [5, 4, 3, 2]);
+export const RANDOM_PART_CODE = RQ_CODE.slice(RQ_CODE.findIndex(line => line.t.startsWith("RANDOMIZED-PARTITION(")));
+const RANDOM_PART_STEPS = qsSteps("randomized-partition");
+
+export function SimQuickExample({ example, showCode, showExplanation }: {
+  example: "best" | "worst" | "average" | "random-worst" | "random-expected" | "random-partition";
+  showCode: boolean;
+  showExplanation: boolean;
+}) {
+  const steps = {
+    best: QUICK_BEST_STEPS,
+    worst: QUICK_WORST_STEPS,
+    average: QS_STEPS,
+    "random-worst": RANDOM_WORST_STEPS,
+    "random-expected": RQ_STEPS,
+    "random-partition": RANDOM_PART_STEPS,
+  }[example];
+  const random = example.startsWith("random-");
+  const partitionOnly = example === "random-partition";
+  const code = partitionOnly ? RANDOM_PART_CODE : random ? RQ_CODE : QS_CODE;
+  const title = partitionOnly ? "RANDOMIZED-PARTITION" : random ? "RANDOMIZED-QUICKSORT" : "QUICKSORT og PARTITION";
+  return <QsSim steps={steps} code={code} title={title} showCode={showCode} showExplanation={showExplanation} />;
 }

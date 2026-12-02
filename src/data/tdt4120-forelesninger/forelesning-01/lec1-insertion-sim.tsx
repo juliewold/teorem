@@ -244,9 +244,10 @@ export function InsertionCode({ active = [], next = [], maxH = 300 }: { active?:
   return <MacKode lines={IN_CODE} active={active} next={next} title="Insertion-Sort" maxH={maxH} />;
 }
 
-export function SimInsertion({ order, showCode = true }: {
+export function SimInsertion({ order, showCode = true, showExplanation = true }: {
   order?: "ascending" | "descending";
   showCode?: boolean;
+  showExplanation?: boolean;
 } = {}) {
   const data = React.useMemo(() => {
     if (!order) return DATA;
@@ -286,13 +287,15 @@ export function SimInsertion({ order, showCode = true }: {
             </div>
           )}
           <ReservertHoyde steg={steps} st={st} vis={s => <InsVars st={s} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => (
-            <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: MIN_EXPL, boxSizing: "border-box" }} aria-live="polite">
-              <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(s.eq)}</div>
-              {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
-              {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {s.cond}</div>}
-            </div>
-          )} />
+          {showExplanation && (
+            <ReservertHoyde steg={steps} st={st} vis={s => (
+              <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: MIN_EXPL, boxSizing: "border-box" }} aria-live="polite">
+                <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(s.eq)}</div>
+                {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
+                {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {s.cond}</div>}
+              </div>
+            )} />
+          )}
           <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             <span style={{ marginRight: 10 }}>Sammenligninger <b>{st.cmp}</b></span>
             <span>Flytt <b>{st.mov}</b></span>
