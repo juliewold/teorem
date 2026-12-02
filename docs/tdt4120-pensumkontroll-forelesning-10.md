@@ -1,7 +1,9 @@
 # Pensumkontroll: forelesning 10 (Korteste vei fra én til alle)
 
 **Status: godkjent av Julie 2026-11-30 med de dokumenterte avvikene nederst.**
-Lokalt committet i små commits. Ikke pushet, ikke merget, ikke publisert.
+
+**Visuell kvalitetssikring 2026-12-02:** gul boks bruker markup og rollefarger, sluttstegene viser endelige avstander, og vekter er oliven (`w`). Se `docs/visuell-standard-simulering.md`, avsnitt 37, for kontroller og gjenstående avvik.
+Pushet i branchen `fix/tdt4120-lecture-10-colour-consistency` som PR. Ikke merget.
 
 Standarden for arbeidet står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md`.
 
@@ -99,10 +101,11 @@ Figurene i de tre siste kortene er gjenskapt med samme noder, kanter og vekter (
 
 - **Overlapp og kutting i simuleringene** (automatisk, i nettleseren): alle steg i alle simuleringene er kontrollert for tekst mot tekst, kant mot tekst, og node mot tekst. Ingen funn i RELAX (7 steg), Bellman-Ford graf A (52), Bellman-Ford graf B (10), DAG-SP (19), Dijkstra graf C (19) og Dijkstra graf FAIL (12). Kontrollen sjekker ikke variabelpanelet eller kodevinduet.
 - **Overlapp i statiske figurer** (automatisk): SVG-ene på temaene 1, 4 og 6 og RELAX-siden. Ingen funn.
-- **Visuell kontroll i nettleseren, siste runde 2026-11-30:**
-  - Dijkstra (tema 5): mørk og lys modus, og liggende iPad (1180 × 820) uten vannrett overflow.
-  - RELAX (tema 2): lys modus, steg 3, med u blå og v fiolett.
-  - Tidligere runder: Bellman-Ford og DAG-SP i mørk modus, Mac-layout (1440 × 900), beslutningstre og øvingskort i lys og mørk modus, og 375 px for Bellman-Ford.
+- **Visuell kontroll i nettleseren 2026-12-02** (lys og mørk modus, 1180 × 820):
+  - Bellman-Ford (tema 3): steg 17 (mørk modus) og sluttsteget (lys og mørk). Gul boks, variabelpanel og figur har samme farger for u, v, d og w.
+  - RELAX (tema 2): steg 4 (mørk og lys modus).
+  - Dijkstra (tema 5): steg 7 (lys modus).
+  - DAG-SP (tema 4): steg 10 og sluttsteg (lys og mørk modus). Etikettene `d=6` og `π=d` er flyttet.
 - **Kontrast** (målt): alle variabelfarger i lys modus er minst 4,5:1 mot hvit (lavest er Q, 4,6:1). Mørke varianter er minst 5,7:1 mot mørk bakgrunn `#0f172a`. Matematikk (KaTeX) er unntatt, se avvik.
 - **Faglig kontroll per steg**: pseudokodelinjen, d, π, variabelpanelet og den gule boksen kommer fra samme tilstand. Stikkprøver i nettleseren: Bellman-Ford runde 2 (x = 4, z = 2) og Dijkstra graf FAIL (c = 3, riktig 2).
 - **Build, lint og tester:** `npm run lint` gir 0 feil og 4 advarsler, alle i forelesning 1 og 3 og kjente. `npm test` gir 100 av 100. `npm run build` passerer.
