@@ -530,3 +530,37 @@ Gjelder alle nye og endrede simuleringer. Insertion-Sort i forelesning 1, tema 4
 - **Kun relevant pseudokode.** Bare linjene som kjøres vises. Ingen linjer kuttes.
 - **Sammenleggbare eksempler.** Lengre gjennomregnede eksempler ligger i `Eks` med tittel som sier hva som regnes ut (`Eks` i `shared/felles-losning.tsx`).
 - **Kontroll.** Hvert steg kontrolleres i nettleseren i lys og mørk modus, med fargematching mellom figur, pseudokode, panel og gul boks. Overlapp og kutting kontrolleres automatisk og visuelt.
+
+## 31. Identiske brikker og tydelig avslutning (gjelder alle forelesninger, fra 2026-12-02)
+
+**Brikker er identiske overalt.** Verdibokser (firkanter) og indekspiller har samme tekstfarge, kantfarge, fyllfarge og form i
+figur, variabelpanel og gul forklaringsboks. Bare størrelsen kan variere. Brikkene skal gjenbrukes, ikke lages som egne varianter.
+
+- Gjenbruk en felles palett per forelesning. Forelesning 4 bruker `CHIP_C` og `chip(rolle)` i `forelesning-04/lec4-felles.tsx`.
+  `Sq` og `Pill` tar `role`, og `VarsPanel`, `markBox` (gul boks) og figuren bruker samme `chip`.
+- Brikkene er ugjennomsiktige og lyse i både lys og mørk modus, slik at de ser like ut uansett tema. Fargene er de mørke
+  variantene fra gul boks, med kontrast minst 4,5:1 mot lys bakgrunn.
+- Indeksen under en celle har samme farge som pekeren eller rollen som står der (for eksempel rosa for pivot).
+- Nøytrale elementer er hvite med grå kant (`b`).
+
+**Fargekoding bare for variabler og uttrykk.** Automatisk farging av variabelnavn i formler (`autoEq` i `lec4-felles.tsx`)
+gjelder bare bokstaver som står alene som symbol, ved siden av operator, parentes, komma, kolon eller linjeskille. Bokstaver
+som er del av et ord, farges aldri. Eksempel: `p` i «Sorter på enere» og `i` i «settes inn … i bøtte» skal være vanlig tekst.
+Rotårsaken var at `\b` i JavaScript ikke regner æ, ø og å som bokstaver, så «på» ga et treff på `p`. Regex må bruke
+`\p{L}` og `\p{N}` med flagget `u`. Kontroll: søk etter enkeltbokstaver med farge i alle gule bokser (`div[aria-live]`) i
+hele forelesningen, og sjekk at ingen står inni ord.
+
+**Tydelig avslutning.** Det siste steget i hver simulering:
+
+- har `final: true`, slik at den gule boksen viser «Ferdig!» først i første linje,
+- markerer det endelige resultatet i grønt, der det er relevant (`done` i figuren, `g` i brikkene),
+- forklarer kort hva algoritmen fant, sorterte, beregnet eller returnerte,
+- beholder siste aktive kodelinje og korrekt sluttilstand i figuren,
+- skiller mellom det algoritmen skulle finne opprinnelig og lokale variabler som har endret seg. Variabelpanelet viser det
+  opprinnelige svaret (for eksempel `i = 4`), og forklaringen sier eksplisitt at den lokale verdien var noe annet (for eksempel
+  «I siste delarray var den lokale rangen 2»).
+
+Eksempel fra Randomized-Select: «Ferdig! Det 4. minste tallet er 4».
+
+**Kontroll.** Sjekk det siste steget i lys og mørk modus, og sjekk at brikkene i figur, variabelpanel og gul boks har samme
+farge og form. Ved avvik er det brikkene som skal rettes, ikke fargene i den ene delen.
