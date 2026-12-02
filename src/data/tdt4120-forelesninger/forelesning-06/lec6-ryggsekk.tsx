@@ -5,7 +5,6 @@
 import * as React from "react";
 import { Sim6 } from "./lec6-felles";
 import { VCOL6 } from "./lec6-farger";
-import { ArrowDefs, mk } from "./lec6-figurer";
 
 export const KW = [2, 3, 4];
 export const KV = [3, 4, 5];
@@ -71,12 +70,12 @@ function fyllSteg() {
     for (let j = 0; j <= KCAP; j++) {
       const x = K[i - 1][j];
       if (j < wi) {
-        out.push({ known: { ...known }, cur: [i, j], xs: [i - 1, j], ys: null, taken: [], line: 8, vars: [["i", i], ["j", j], ["x", x], ["w", wi]], eq: `j = ${j} < w${i} = ${wi}: K(${i},${j}) = x = ${x}`, txt: `Gjenstand ${i} får ikke plass, så verdien er den samme som uten den.` });
+        out.push({ known: { ...known }, cur: [i, j], xs: [i - 1, j], ys: null, taken: [], line: 8, vars: [["i", i], ["j", j], ["x", x], ["w", wi]], eq: `{{j:${j}}} < {{w:${wi}}}: [[K:K]]({{pi:${i}}},{{pj:${j}}}) = {{x:${x}}}`, txt: `Gjenstand ${i} får ikke plass, så verdien er den samme som uten den.` });
       } else {
         const y = K[i - 1][j - wi] + vi;
         out.push({ known: { ...known }, cur: [i, j], xs: [i - 1, j], ys: [i - 1, j - wi], taken: [], line: 10, vars: [["i", i], ["j", j], ["x", x], ["y", y], ["w", wi], ["v", vi]],
-          eq: `y = K(${i - 1},${j - wi}) + v = ${K[i - 1][j - wi]} + ${vi} = ${y}, x = ${x}, så K = max = ${Math.max(x, y)}`,
-          txt: y > x ? `Med gjenstand ${i} blir verdien ${y}. Det er større, så vi tar den.` : `Uten gjenstand ${i} er verdien ${x}. Det er minst like bra, så vi lar den ligge.` });
+          eq: `{{y:${y}}} = {{K:${K[i - 1][j - wi]}}} + {{v:${vi}}}, og {{x:${x}}}: [[K:K]] = {{K:${Math.max(x, y)}}}`,
+          txt: y > x ? `Med gjenstand ${i} blir verdien {{y:${y}}}. Det er større enn {{x:${x}}}, så vi tar den.` : `Uten gjenstand ${i} er verdien {{x:${x}}}. Det er minst like bra, så vi lar den ligge.` });
       }
       known[i + "," + j] = true;
     }
@@ -89,15 +88,15 @@ function hentSteg() {
   let i = n, j = KCAP;
   const taken = [];
   const path = [];
-  out.push({ known: null, cur: [i, j], xs: null, ys: null, path: [], taken: [], line: "t1", vars: [["i", i], ["j", j]], eq: `Start: K(${i},${j}) = ${K[i][j]}`, txt: "Vi starter nederst til høyre, og går mot øverst til venstre." });
+  out.push({ known: null, cur: [i, j], xs: null, ys: null, path: [], taken: [], line: "t1", vars: [["i", i], ["j", j]], eq: `Start: [[K:K]]({{pi:${i}}},{{pj:${j}}}) = {{K:${K[i][j]}}}`, txt: "Vi starter nederst til høyre, og går mot øverst til venstre." });
   while (i > 0) {
     path.push([i, j]);
     if (K[i][j] !== K[i - 1][j]) {
       taken.unshift(i);
-      out.push({ known: null, cur: [i, j], xs: null, ys: null, path: [...path], taken: [...taken], line: "t4", vars: [["i", i], ["j", j], ["w", KW[i - 1]]], eq: `K(${i},${j}) = ${K[i][j]} ≠ ${K[i - 1][j]} = K(${i - 1},${j}): gjenstand ${i} er med`, txt: `Vi går videre til kapasitet ${j - KW[i - 1]} = ${j} − ${KW[i - 1]}.` });
+      out.push({ known: null, cur: [i, j], xs: null, ys: null, path: [...path], taken: [...taken], line: "t4", vars: [["i", i], ["j", j], ["w", KW[i - 1]]], eq: `[[K:K]]({{pi:${i}}},{{pj:${j}}}) = {{K:${K[i][j]}}} ≠ {{K:${K[i - 1][j]}}}: gjenstand {{pi:${i}}} er med`, txt: `Vi går videre til kapasitet ${j - KW[i - 1]} = ${j} − ${KW[i - 1]}.` });
       j = j - KW[i - 1];
     } else {
-      out.push({ known: null, cur: [i, j], xs: null, ys: null, path: [...path], taken: [...taken], line: "t3", vars: [["i", i], ["j", j]], eq: `K(${i},${j}) = ${K[i][j]} = K(${i - 1},${j}): gjenstand ${i} er ikke med`, txt: `Verdien er den samme uten gjenstand ${i}, så den lar vi ligge.` });
+      out.push({ known: null, cur: [i, j], xs: null, ys: null, path: [...path], taken: [...taken], line: "t3", vars: [["i", i], ["j", j]], eq: `[[K:K]]({{pi:${i}}},{{pj:${j}}}) = {{K:${K[i][j]}}} = {{K:${K[i - 1][j]}}}: gjenstand {{pi:${i}}} er ikke med`, txt: `Verdien er den samme uten gjenstand ${i}, så den lar vi ligge.` });
     }
     i = i - 1;
   }
@@ -185,74 +184,6 @@ export function SimKnapsackTrace() {
   return (
     <Sim6 steps={HENT} code={KN_TRACE_CODE} title="FIND-ITEMS(K, w, n, W)" renderFigure={(st) => <Tabell known={null} cur={st.cur} xs={null} ys={null} path={st.path || []} taken={st.taken || []} />}
       figW={600} figH={420} maxScale={1.15} minYellow={96} desc={KN_DESC} />
-  );
-}
-
-// Valget for én gjenstand, steg for steg. Eksempel: gjenstand 3 (w = 4, v = 5) og kapasitet 5, med K-tabellen over.
-// Figuren vokser: først gjenstanden, så ekskluder-grenen, så inkluder-grenen, så det beste valget.
-// Siste steg viser at en for tung gjenstand bare gir én gren.
-const VALG_STEG = [
-  { line: 6, vars: [["i", 3], ["j", 5], ["w", 4], ["v", 5]], eq: "Vi vurderer gjenstand 3 med kapasitet j = 5", txt: "Gjenstand 3 har vekt 4 og verdi 5. Vi kan ta den med, eller la den ligge.", s: 0 },
-  { line: 6, vars: [["i", 3], ["j", 5], ["x", 7]], eq: "x = K(2, 5) = 7", txt: "Ekskluder: uten gjenstand 3 får vi 7 med gjenstand 1 og 2 (vekt 2 + 3 = 5).", s: 1 },
-  { line: 9, vars: [["i", 3], ["j", 5], ["w", 4], ["v", 5], ["y", 5]], eq: "y = K(2, 5 − 4) + 5 = K(2, 1) + 5 = 0 + 5 = 5", txt: "Inkluder: kapasiteten blir 5 − 4 = 1, og der får vi ingen gjenstander. Verdien blir 5.", s: 2 },
-  { line: 10, vars: [["i", 3], ["j", 5], ["x", 7], ["y", 5]], eq: "K(3, 5) = max(x, y) = max(7, 5) = 7", txt: "7 er bedre enn 5, så vi lar gjenstand 3 ligge.", s: 3 },
-  { line: 7, vars: [["i", 3], ["j", 2], ["w", 4]], eq: "j = 2 < w3 = 4: K(3, 2) = x = K(2, 2) = 3", txt: "Gjenstand 3 er for tung for kapasitet 2. Da finnes det ingen inkluder-gren.", s: 4 }
-];
-
-function ValgFig({ st }) {
-  const s = st.s;
-  const tung = s === 4;
-  const showL = s >= 1, showR = s >= 2, showRes = s >= 3;
-  const L = [40, 120, 260, 84], R = [380, 120, 260, 84], RES = [180, 232, 320, 50];
-  const topC = [340, 72];
-  const lC = [L[0] + L[2] / 2, L[1]], rC = [R[0] + R[2] / 2, R[1]];
-  const edge = (a, b, col, dash, op) => (
-    <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} style={{ stroke: col, strokeWidth: 2.4, strokeDasharray: dash ? "6 5" : undefined, opacity: op }} markerEnd={mk("grey")} />
-  );
-  return (
-    <svg viewBox="0 0 680 300" width="680" height="300" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Valg for gjenstand 3 med kapasitet 5: ekskluder eller inkluder">
-      <ArrowDefs />
-      <rect x="190" y="14" width="300" height="50" rx="12" style={{ fill: SURF, stroke: VCOL6.i, strokeWidth: 2.4 }} />
-      <text x="340" y="36" textAnchor="middle" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>
-        <tspan style={{ fill: VCOL6.i }}>gjenstand i = 3</tspan>
-        <tspan style={{ fill: FG }}>, </tspan>
-        <tspan style={{ fill: VCOL6.w }}>w = 4</tspan>
-        <tspan style={{ fill: FG }}>, </tspan>
-        <tspan style={{ fill: VCOL6.v }}>v = 5</tspan>
-      </text>
-      <text x="340" y="56" textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: VCOL6.j }}>{tung ? "kapasitet j = 2" : "kapasitet j = 5"}</text>
-      {showL && edge(topC, lC, s === 3 ? VCOL6.j : "#64748b", false, 1)}
-      {showR && edge(topC, rC, NEI, tung, 1)}
-      {showRes && edge([L[0] + L[2] / 2, L[1] + L[3]], [RES[0] + 120, RES[1]], s === 3 ? VCOL6.j : "#64748b", false, s === 3 ? 1 : 0.4)}
-      {showRes && showR && !tung && edge([R[0] + R[2] / 2, R[1] + R[3]], [RES[0] + RES[2] - 120, RES[1]], "#64748b", false, s === 3 ? 0.4 : 1)}
-      {showL && (
-        <g style={{ opacity: 1 }}>
-          <rect x={L[0]} y={L[1]} width={L[2]} height={L[3]} rx={12} style={{ fill: SURF, stroke: s === 3 ? VCOL6.j : FG, strokeWidth: s === 3 ? 3.2 : 2.2 }} />
-          <text x={L[0] + 16} y={L[1] + 30} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Ekskluder 3</text>
-          <text x={L[0] + 16} y={L[1] + 62} style={{ fontSize: 20, fontWeight: 800, fill: VCOL6.K }}>{tung ? "K(2, 2) = 3" : "K(2, 5) = 7"}</text>
-        </g>
-      )}
-      {(showR || tung) && (
-        <g style={{ opacity: s === 3 ? 0.45 : 1 }}>
-          <rect x={R[0]} y={R[1]} width={R[2]} height={R[3]} rx={12} style={{ fill: SURF, stroke: tung ? NEI : FG, strokeWidth: 2.2, strokeDasharray: tung ? "7 5" : undefined }} />
-          <text x={R[0] + 16} y={R[1] + 30} style={{ fontSize: 17, fontWeight: 800, fill: tung ? NEI : FG }}>{tung ? "Inkluder 3: ikke mulig" : "Inkluder 3"}</text>
-          <text x={R[0] + 16} y={R[1] + 62} style={{ fontSize: 19, fontWeight: 800, fill: tung ? NEI : VCOL6.K }}>{tung ? "w = 4 > j = 2" : "K(2, 1) + 5 = 0 + 5 = 5"}</text>
-        </g>
-      )}
-      {showRes && (
-        <g>
-          <rect x={RES[0]} y={RES[1]} width={RES[2]} height={RES[3]} rx={12} style={{ fill: SURF, stroke: VCOL6.K, strokeWidth: 2.6 }} />
-          <text x={RES[0] + RES[2] / 2} y={RES[1] + 32} textAnchor="middle" style={{ fontSize: 19, fontWeight: 800, fill: VCOL6.K }}>{tung ? "K(3, 2) = 3" : "K(3, 5) = max(7, 5) = 7"}</text>
-        </g>
-      )}
-    </svg>
-  );
-}
-
-export function SimKnapsackValg() {
-  return (
-    <Sim6 steps={VALG_STEG} code={KN_CODE} title="KNAPSACK′: valg for én gjenstand" renderFigure={(st) => <ValgFig st={st} />}
-      figW={680} figH={300} maxScale={1.15} minYellow={96} desc={KN_DESC} />
   );
 }
 

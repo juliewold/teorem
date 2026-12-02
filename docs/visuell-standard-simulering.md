@@ -517,3 +517,16 @@ Gjelder alle simuleringer, også i Algoritmebanken, og alle nye forelesninger. J
 - **Stabil høyde.** `ReservertHoyde` brukes for figur, kode, variabelpanel og gul boks, slik at høyden er den samme i alle steg (avsnitt 26).
 - **Kontroll.** Høyden måles for alle steg i nettleseren, på Mac 1440 × 900 og iPad 1180 × 820. Sjekk også at det ikke er vannrett scrolling.
 
+
+## 30. Standard fra forelesning 6 (godkjent 2026-12-02)
+
+Gjelder alle nye og endrede simuleringer. Insertion-Sort i forelesning 1, tema 4, er referansen. Den åpnes i nettleseren før arbeidet starter, og den endres ikke.
+
+- **Layout.** Figur og tabell til venstre. Knapper, pseudokode, variabelpanel og gul forklaringsboks til høyre (`Sim6` i `forelesning-06/lec6-felles.tsx`). Under 820 px skjermbredde legges delene under hverandre. Hele simuleringen skal få plass på Mac 1440 × 900 og liggende iPad 1180 × 820 uten scrolling, og høyden skal være stabil (avsnitt 26).
+- **Verdibokser og indekspiller.** Verdier er firkanter, indekser er piller. Samme form i figur, tabell, variabelpanel, gul boks og tekst. Markup: `{{navn:verdi}}` for verdi, `{{pnavn:verdi}}` for indeks, og `[[navn:tekst]]` for fargede variabelnavn.
+- **Fargekoder.** Samme variabel har samme farge i figur, pseudokode, variabelpanel, tabell, gul boks og matematikk. Gjenbruk etablerte farger fra `lec6-farger.tsx` (`VCOL6`). Inaktive elementer og historikk dempes. Grønt brukes for ferdige eller bekreftede resultater.
+- **Gul forklaringsboks.** Én eq-linje med beregningen med konkrete verdier, og én txt-linje med hva som skjer, hvorfor, og resultatet. Forklaringen samsvarer med aktiv kodelinje, figur og variabelverdier i samme steg.
+- **Figur først.** Hvert steg viser faktisk utvikling i figuren (elementer kommer til, endres eller dempes). Tabellen fylles rad for rad, og den som regnes ut nå, er markert.
+- **Kun relevant pseudokode.** Bare linjene som kjøres vises. Ingen linjer kuttes.
+- **Sammenleggbare eksempler.** Lengre gjennomregnede eksempler ligger i `Eks` med tittel som sier hva som regnes ut (`Eks` i `shared/felles-losning.tsx`).
+- **Kontroll.** Hvert steg kontrolleres i nettleseren i lys og mørk modus, med fargematching mellom figur, pseudokode, panel og gul boks. Overlapp og kutting kontrolleres automatisk og visuelt.
