@@ -21,39 +21,6 @@ function Kant({ a, b, R = 22, col = "#64748b", dashed = false, marker = "grey" }
   );
 }
 
-// Stavkapping: stav 4 cm, og alle mulige første kutt med prisen for biten og resten.
-export function StavValgFig() {
-  const P = [0, 1, 5, 8, 9];
-  const x0 = 170, unit = 120, rowH = 54, y0 = 104, bh = 38;
-  return (
-    <svg viewBox="0 0 680 350" width="680" height="350" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Stav på 4 cm med alle mulige første kutt og prisene for hver lengde">
-      <text x="20" y="30" style={{ fontSize: 18, fontWeight: 800, fill: FG }}>Stav på 4 cm. Prisen for en bit:</text>
-      {[1, 2, 3, 4].map(k => (
-        <g key={"p" + k}>
-          <text x={x0 + (k - 1) * unit + unit / 2} y={62} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{k} cm = {P[k]} kr</text>
-        </g>
-      ))}
-      {[1, 2, 3, 4].map(i => {
-        const y = y0 + (i - 1) * rowH;
-        return (
-          <g key={i}>
-            <text x="20" y={y + 25} style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.i }}>i = {i}</text>
-            <rect x={x0} y={y} width={i * unit} height={bh} rx={8} style={{ fill: `color-mix(in srgb, ${VCOL6.p} 26%, transparent)`, stroke: VCOL6.p, strokeWidth: 2.4 }} />
-            <text x={x0 + (i * unit) / 2} y={y + 25} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{P[i]} kr</text>
-            {i < 4 && (
-              <g>
-                <rect x={x0 + i * unit} y={y} width={(4 - i) * unit} height={bh} rx={8} style={{ fill: SURF, stroke: VCOL6.n, strokeWidth: 2.4, strokeDasharray: "7 5" }} />
-                <text x={x0 + i * unit + ((4 - i) * unit) / 2} y={y + 25} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: VCOL6.n }}>rest {4 - i} cm</text>
-              </g>
-            )}
-          </g>
-        );
-      })}
-      <text x="20" y="330" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Vi prøver alle første kutt. Resten, n − i cm, må kuttes optimalt.</text>
-    </svg>
-  );
-}
-
 // Dynamisk programmering krever at avhengighetene ikke går i sirkel.
 export function AvhengighetFig() {
   const kjede = [[50, 110], [120, 110], [190, 110], [260, 110]];
@@ -149,42 +116,6 @@ export function SimLCSProblem() {
 }
 const X_ORD = "fotfeste";
 const Y_ORD = "tresteg";
-
-// Valget i rekurrensen, steg for steg. Like siste tegn: legg til 1. Ulike: ta beste av å droppe ett av dem.
-// Tallene er fra tabellen: c(5, 6) = 3 for marmo og dameko, c(7, 7) = 4, c(8, 6) = 5 og c(8, 7) = 5.
-const VALG_LCS = [
-  { s: 0, ord: ["abc", "bc"], eq: "Siste tegn: c og c. De er like", txt: "Da tar vi med c i delsekvensen, og løser resten: ab og b.", val: "" },
-  { s: 1, ord: ["abc", "bc"], eq: "c(3, 2) = c(2, 1) + 1 = 1 + 1 = 2", txt: "Vi legger til 1. LCS av ab og b er «b», på 1 tegn.", val: "c(3, 2) = 2" },
-  { s: 2, ord: ["abc", "acb"], eq: "Siste tegn: c og b. De er ulike", txt: "Begge kan ikke være med. Vi prøver å droppe ett av dem, og tar det beste.", val: "" },
-  { s: 3, ord: ["abc", "acb"], eq: "Dropp c i X: c(2, 3) = 2", txt: "LCS av ab og acb er «ab», på 2 tegn.", val: "c(2, 3) = 2" },
-  { s: 4, ord: ["abc", "acb"], eq: "Dropp b i Y: c(3, 2) = 2", txt: "LCS av abc og ac er «ac», på 2 tegn.", val: "c(3, 2) = 2" },
-  { s: 5, ord: ["abc", "acb"], eq: "c(3, 3) = max(2, 2) = 2", txt: "Vi tar det beste: 2. Hver celle i tabellen er ett slikt valg.", val: "c(3, 3) = 2" },
-];
-export function SimLCSValg() {
-  return (
-    <Sim6 noCode steps={VALG_LCS.map(x => ({ ...x, vars: [] }))} title="LCS: valget i en celle" figW={420} figH={180} maxScale={1.15} minYellow={80}
-      renderFigure={(st) => {
-        const s = st.s;
-        const [A, B] = st.ord;
-        const aCols = RAD(A.length), bCols = RAD(B.length);
-        const xSiste = A.length - 1, ySiste = B.length - 1;
-        // Marmor-eksemplet: siste r er like. Fotfeste-eksemplet: e og g er ulike, og vi dropper e i X eller g i Y.
-        const like = s <= 1;
-        const xDim = s === 3 ? [xSiste] : [];
-        const yDim = s === 4 ? [ySiste] : [];
-        const markX = like || s === 2 ? [xSiste] : [];
-        const markY = like || s === 2 ? [ySiste] : [];
-        const yTop = 26, yBunn = 96;
-        return (
-          <svg viewBox="0 0 420 180" width="420" height="180" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Valget i rekurrensen for LCS">
-            <TegnRad ord={A} cols={aCols} markert={markX} dimmet={xDim} y={yTop} />
-            <TegnRad ord={B} cols={bCols} markert={markY} dimmet={yDim} y={yBunn} />
-            <text x="40" y="166" style={{ fontSize: 20, fontWeight: 800, fill: VCOL6.c }}>{st.val || " "}</text>
-          </svg>
-        );
-      }} />
-  );
-}
 
 // Ryggsekk: tre gjenstander, og alle mulige valg. Det beste valget er ikke alltid gyldig.
 const GJENSTANDER = [{ n: 1, w: 2, v: 3 }, { n: 2, w: 3, v: 4 }, { n: 3, w: 4, v: 5 }];
