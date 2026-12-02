@@ -630,3 +630,31 @@ function ufargede(yb) {
 ```
 
 Kontrollen er gjort for forelesning 7 (2026-12-02). Den skal gjøres på nytt for hver ny forelesning, før godkjenning.
+
+## 34. Erfaringer fra forelesning 8 (2026-12-02)
+
+- **Én rollepalett.** Forelesning 8 bruker `CHIP8` i `forelesning-08/lec8-farger.tsx`, med brikkene `chip8(rolle)`, `box8`, `VarsPanel8`, `YellowBox8`, `TabellBoks` og `Rekke8`. Figur, pseudokode, variabelpanel, tabeller, køer og gul boks leser samme farger. Tidligere var det egne variabelfarger (`--v-*`) for lec8.
+- **Kanter.** Kanttypene (`tree`, `back`, `fwd`, `cross`) og aktiv kant (`cur`) har egne roller og samme strek i alle figurer (avsnitt 20). Bakoverkant er rød og stiplet. Grønn er trekant, og oransje er aktiv kant.
+- **Ord med bokstav.** Variabler, verdier og nodenavn i gul boks er firkanter eller farget tekst. Nodenavn er nøytrale firkanter (`{{t:A}}`). `i` og `å` er vanlige ord og er akseptert.
+- **Prosa.** `rt8` i `lec8-farger.tsx` farger `[[rolle:…]]` med rollens farge, også i tekst utenfor simuleringene. Tidligere ble `[[u8:…]]`-markup ikke farget (klasse uten CSS).
+- **Ferdig-steg.** Alle simuleringer slutter med `final: true`, og gul boks viser «Ferdig!» først. Det endelige resultatet står i tekst og i figur.
+- **Figurer.** Sterke komponenter markeres med en halo rundt hver node, ikke med rektangler, fordi komponentene ikke er rektangulære og rektanglene overlappet. Nodetekst står lenger fra ringen.
+
+**Kontroll.** Automatisk kontroll for alle steg i BFS, DFS, H9, topologisk sortering og SCC: ingen ufargede bokstaver eller tall i gul boks, ingen rest av markup, og samme rolle har samme tekstfarge i hele steget. Visuell kontroll i nettleseren i lys og mørk modus for sluttsteg, tidlige og midtre steg.
+
+**Rettet etter visuell gjennomgang (samme dag).** Automatisk kontroll fanger ikke farger i SVG, i pseudokode, i nodetilstand eller i feil rolle. Derfor ble disse rettet etter å ha sett stegene i nettleseren:
+- Ytre løkke i DFS: variabelen `u` settes før hvert steg, slik at variabelpanelet viser samme node som teksten. Nodene i «svarte, hopp over» er nøytrale brikker, ikke `u`.
+- SCC: nodene beholder fasens tilstand i fase 2 og 3, i stedet for å bli hvite. Komponentene vises med fylte halo, ikke stiplet ring, så de ikke ser ut som `u`-ringen. Komponentfargene er `k1`–`k4` og er ikke lik variabelfargene.
+- Aktiv kant er guloransje (`cur`), skilt fra rød bakoverkant og falske sammenligninger. Kryss-kant er gulbrun (`cross`).
+
+**Siste rettelse (samme dag).**
+- **Prioritet i H9.** `p` er samme brikke (`chip8('p')`) i grafen (etikett under noden), i prioritetskøen og i gul boks.
+- **Nodetilstand og variabelroller.** Hvit, grå og svart er fyll og kant på selve noden. Variabelrollene vises som ring (`u`, `v`), som tekst under noden (`d`, `f`, `p`, `#`), og som kanter. Ingen variabelrolle brukes som nodefyll.
+- **Pilhoder i eksamenskort.** Hver graf har egne id-er for pilhodene. Like id-er gjorde at pilene forsvant i kort der flere grafer lå på samme side. Øving 8, spørsmål 17 og 5 er kontrollert etter endringen, og alle `marker-end` peker nå på en finnes definisjon.
+
+**Gjenstående avvik.**
+- Ikke alle steg i BFS, DFS, H9, topologisk sortering og SCC er visuelt kontrollert. Det er gjort stikkprøver, og automatisk kontroll er kjørt på alle steg i BFS, DFS og H9.
+- `d` (oransje) og aktiv kant (`cur`, guloransje) ligger nær hverandre i fargen. De forekommer i samme figur i BFS, men er ikke sammenblandet.
+- `p` og kryss-kant (`cross`) er begge gulbrune. De forekommer ikke i samme simulering.
+- Eksamenskort som ikke er nevnt over, er ikke visuelt kontrollert etter endringen i `Graph`.
+- Repository-wide ESLint har feil i andre filer (ikke forelesning 8).
