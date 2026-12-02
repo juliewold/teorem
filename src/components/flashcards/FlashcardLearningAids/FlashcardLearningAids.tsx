@@ -8,9 +8,10 @@ export type FlashcardLearningAids = {
   analysisLines?: string[];
 };
 
-export function LearningAidControls({ aids, answered }: {
+export function LearningAidControls({ aids, answered, children }: {
   aids: FlashcardLearningAids;
   answered: boolean;
+  children: ReactNode;
 }) {
   const codeId = useId();
   const simulationId = useId();
@@ -18,7 +19,7 @@ export function LearningAidControls({ aids, answered }: {
   const [showSimulation, setShowSimulation] = useState(false);
   const { Pseudocode, Simulation } = aids;
 
-  if (!Pseudocode && !Simulation) return null;
+  if (!Pseudocode && !Simulation) return children;
 
   return (
     <div className="flashcard-learning-aids">
@@ -36,6 +37,8 @@ export function LearningAidControls({ aids, answered }: {
           </button>
         )}
       </div>
+
+      {children}
 
       {Pseudocode && (
         <div className="flashcard-learning-aid-panel" id={codeId} hidden={!showCode || showSimulation}>

@@ -7,12 +7,6 @@ import {
   type FlashcardProgress,
 } from "../services/study/flashcardProgressService";
 
-export type PersistFlashcardRating = (flashcardId: string, next: FlashcardProgress | null) => Promise<void>;
-
-const persistFlashcardRating: PersistFlashcardRating = (id, next) =>
-  next ? setFlashcardLevel(id, next.level, next.previousLevel === "none" ? null : next.previousLevel)
-    : clearFlashcardLevel(id);
-
 /**
  * Saves a rating for one card. Pressing the chosen rating again removes the choice,
  * so the card is not rated. The caller keeps the progress map up to date.
@@ -20,7 +14,6 @@ const persistFlashcardRating: PersistFlashcardRating = (id, next) =>
 export const useFlashcardRating = (
   progress: Map<string, FlashcardProgress>,
   onProgressChange: (flashcardId: string, next: FlashcardProgress | null) => void,
-  persist = persistFlashcardRating,
 ) => {
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -32,11 +25,18 @@ export const useFlashcardRating = (
     setErrorMessage("");
 
     try {
-      const next: FlashcardProgress | null = currentLevel === level
-        ? null
-        : { level, previousLevel: currentLevel ?? "none" };
-      await persist(flashcardId, next);
-      onProgressChange(flashcardId, next);
+      if (currentLevel === level) {
+        await clearFlashcardLevel(flashcardId);
+
+        onProgressChange(flashcardId, null);
+      } else {
+        await setFlashcardLevel(flashcardId, level, currentLevel);
+
+        onProgressChange(flashcardId, {
+          level,
+          previousLevel: currentLevel ?? "none",
+        });
+      }
     } catch (error) {
       console.error("Kunne ikke lagre vurderingen:", error);
       setErrorMessage("Kunne ikke lagre. Prøv igjen.");

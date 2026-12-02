@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
+import type { FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
 import { ALG_BANK, pseudoOf, simOf } from "../../../data/tdt4120-forelesninger/algoritmebank/algoritmebanken";
 import { InsertionCode, SimInsertion } from "../../../data/tdt4120-forelesninger/forelesning-01/lec1-insertion-sim";
 import { MacKode } from "../../../data/tdt4120-forelesninger/forelesning-01/lec1-mac-kode";

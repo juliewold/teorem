@@ -1,11 +1,11 @@
-// The card identities match the existing TDT4120 import. Preview ratings stay in the browser.
+// Learning content keyed by the existing Supabase card identities.
 type RuntimeCard = {
   lecture: string;
   id: string;
   slug: string;
   question: string;
   answer: string;
-  distractors: string[];
+  originalExplanation: string;
   example: string;
   caption: string;
   steps: [string, string];
@@ -21,7 +21,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-insertion-best",
     question: "Hva er kjøretiden til Insertion-Sort i beste tilfelle?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "I en sortert tabell stopper indre løkke straks.",
     example: "1 → 2 → 3 → 4",
     caption: "Start med sortert input. Når nøkkelen er 2, feiler testen $1>2$ med én gang.",
     steps: [
@@ -36,7 +36,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-insertion-average",
     question: "Hva er kjøretiden til Insertion-Sort i gjennomsnitt for en uniformt tilfeldig permutasjon?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^3)$"],
+    originalExplanation: "En konstant andel av alle elementpar er i feil rekkefølge i forventning.",
     example: "3 → 1 → 4 → 2",
     caption: "I eksemplet ligger 3 foran 1 og 2, og 4 foran 2. Dette er tre inversjoner.",
     steps: [
@@ -51,7 +51,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-insertion-worst",
     question: "Hva er kjøretiden til Insertion-Sort i verste tilfelle?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n\\lg n)$", "$\\Theta(\\lg n)$"],
+    originalExplanation: "I en omvendt sortert tabell flyttes hvert element forbi alle som står foran.",
     example: "4 → 3 → 2 → 1",
     caption: "3 passerer 4, 2 passerer to nøkler og 1 passerer tre.",
     steps: [
@@ -68,7 +68,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-array-access",
     question: "Hva er kjøretiden til Array access ved oppslag på en kjent indeks?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Indeksen gir adressen direkte.",
     example: "A[3] → én celle",
     caption: "Tenk på å lese den fjerde plassen direkte fra startadressen.",
     steps: [
@@ -83,7 +83,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-push",
     question: "Hva er kjøretiden til Push på en tabellbasert stakk med ledig plass?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Skriv på toppen og oppdater toppindeksen.",
     example: "topp 2 → topp 3",
     caption: "En ledig plass ligger rett over den gamle toppen.",
     steps: [
@@ -98,7 +98,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-pop",
     question: "Hva er kjøretiden til Pop på en ikke-tom tabellbasert stakk?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Les toppen og oppdater toppindeksen.",
     example: "topp 3 → topp 2",
     caption: "Toppen peker direkte på elementet som skal ut.",
     steps: [
@@ -113,7 +113,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-enqueue",
     question: "Hva er kjøretiden til Enqueue i en sirkulær tabellkø med ledig plass?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Bare haleindeksen og én celle oppdateres.",
     example: "hale 3 → celle 0",
     caption: "I en sirkulær kø med fire plasser går indeksen rundt etter siste celle.",
     steps: [
@@ -128,7 +128,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dequeue",
     question: "Hva er kjøretiden til Dequeue i en ikke-tom sirkulær tabellkø?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Les første element og flytt hodeindeksen.",
     example: "hode 2 → hode 3",
     caption: "Elementet som skal ut, ligger på den kjente hodeindeksen.",
     steps: [
@@ -143,7 +143,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-list-search",
     question: "Hva er kjøretiden til List-Search i verste tilfelle i en usortert lenket liste?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Søket kan måtte sjekke hver node.",
     example: "4 → 9 → 6 → NIL",
     caption: "Søk etter 6, eller etter en nøkkel som mangler.",
     steps: [
@@ -158,7 +158,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-list-prepend",
     question: "Hva er kjøretiden til List-Prepend i en lenket liste med peker til hodet?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Bare et fast antall pekere endres.",
     example: "x → gammel først",
     caption: "Har listen startpeker til 4, skal ny node 2 bli den første.",
     steps: [
@@ -173,7 +173,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-list-insert",
     question: "Hva er kjøretiden til List-Insert etter en gitt node i en dobbeltlenket liste?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Nabopekerne kan oppdateres direkte.",
     example: "a ↔ x ↔ b",
     caption: "Sett x rett etter den gitte noden a.",
     steps: [
@@ -188,7 +188,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-list-delete-double",
     question: "Hva er kjøretiden til List-Delete i en dobbeltlenket liste når noden er gitt?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Begge naboene finnes via pekerne til noden.",
     example: "a ↔ x ↔ b → a ↔ b",
     caption: "Referansen til x gir begge naboene direkte.",
     steps: [
@@ -203,7 +203,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-list-delete-single",
     question: "Hva er kjøretiden til List-Delete i verste tilfelle i en enkeltlenket liste når noden er gitt og forgjengeren må finnes?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Listen kan måtte traverseres for å finne forgjengeren.",
     example: "a → b → x",
     caption: "Hvis x er sist, må b finnes fra hodet.",
     steps: [
@@ -218,7 +218,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-direct-address-search",
     question: "Hva er kjøretiden til Direct-Address-Search med direkte adressering?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Nøkkelen er selve tabellindeksen.",
     example: "nøkkel 4 → celle 4",
     caption: "Nøkkel 4 brukes som indeks.",
     steps: [
@@ -233,7 +233,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-direct-address-insert",
     question: "Hva er kjøretiden til Direct-Address-Insert med direkte adressering?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Elementet skrives på indeksen gitt av nøkkelen.",
     example: "nøkkel 4 → skriv i celle 4",
     caption: "Innsetting av nøkkel 4 trenger ingen søking.",
     steps: [
@@ -248,7 +248,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-direct-address-delete",
     question: "Hva er kjøretiden til Direct-Address-Delete med direkte adressering?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Én plass i tabellen tømmes.",
     example: "celle 4 → NIL",
     caption: "Nøkkelen 4 identifiserer cellen som skal tømmes.",
     steps: [
@@ -263,7 +263,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-hash-insert",
     question: "Hva er kjøretiden til Chained-Hash-Insert når hashfunksjonen tar konstant tid og elementet settes først uten duplikatsjekk?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Bøtten finnes direkte og innsetting først tar konstant tid.",
     example: "h(x) → x → gammel kjede",
     caption: "Selv en lang kjede kan få ny første node direkte.",
     steps: [
@@ -278,7 +278,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-hash-search-expected",
     question: "Hva er kjøretiden til Chained-Hash-Search i forventning med uniform hashing og lastfaktor $\\alpha=n/m$?",
     answer: "$\\Theta(1+\\alpha)$",
-    distractors: ["$\\Theta(1+\\lg(1+\\alpha))$", "$\\Theta(n+\\alpha)$", "$\\Theta(n\\alpha)$"],
+    originalExplanation: "Oppslaget bruker konstant tid pluss arbeid proporsjonalt med forventet kjedelengde.",
     example: "8 nøkler → 4 bøtter",
     caption: "Med uniform hashing er forventet kjedelengde 2 når $n=8,m=4$.",
     steps: [
@@ -293,7 +293,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-hash-search-worst",
     question: "Hva er kjøretiden til Chained-Hash-Search i verste tilfelle med konstant tid for hashfunksjonen?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Alle nøklene kan ligge i én kjede.",
     example: "én bøtte → a → b → c",
     caption: "Alle nøklene kolliderer. Søk etter c eller en nøkkel som mangler.",
     steps: [
@@ -308,7 +308,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-hash-delete",
     question: "Hva er kjøretiden til Chained-Hash-Delete når elementet er gitt, kjeden er dobbeltlenket og hashfunksjonen tar konstant tid?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Nabopekerne gir direkte sletting.",
     example: "bøtte → a ↔ x ↔ b",
     caption: "Noden x er gitt, og kjeden er dobbeltlenket.",
     steps: [
@@ -323,7 +323,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-perfect-hash",
     question: "Hva er den strammeste oppgitte øvre grensen for kjøretiden til Perfect hashing for oppslag i verste tilfelle med et ferdig oppsett for et statisk nøkkelsett?",
     answer: "$O(1)$",
-    distractors: ["$O(\\lg n)$", "$O(n)$", "$O(n\\lg n)$"],
+    originalExplanation: "To hashoppslag holder for å finne riktig celle.",
     example: "h₁(x) → tabell → h₂(x)",
     caption: "Første funksjon velger en sekundærtabell, andre funksjon cellen.",
     steps: [
@@ -338,7 +338,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-table-insert-amortized",
     question: "Hva er kjøretiden til Table-Insert amortisert per innsetting når tabellen dobles ved behov?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Den totale kopieringen over mange innsettinger er lineær.",
     example: "kopier 1 → 2 → 4 → 8",
     caption: "Ved dobling fra kapasitet 8 kopieres åtte elementer.",
     steps: [
@@ -353,7 +353,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-table-insert-worst",
     question: "Hva er kjøretiden til Table-Insert for en innsetting som dobler en full tabell med $n$ elementer?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Alle de gamle elementene må kopieres.",
     example: "full kapasitet n → ny 2n",
     caption: "En tabell med fire elementer kopierer fire ved neste innsetting.",
     steps: [
@@ -368,7 +368,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-multipop",
     question: "Hva er kjøretiden til Multipop for en stakk med $s$ elementer når opptil $k$ elementer fjernes?",
     answer: "$\\Theta(1+\\min(k,s))$",
-    distractors: ["$\\Theta(1+k+s)$", "$\\Theta(1+ks)$", "$\\Theta(1+\\lg(1+\\min(k,s)))$"],
+    originalExplanation: "Hver pop koster konstant tid, og løkka stopper når stakken er tom.",
     example: "s = 3 → k = 5 → 3 uttak",
     caption: "Tre elementer kan fjernes, selv om fem er ønsket.",
     steps: [
@@ -383,7 +383,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-stack-amortized",
     question: "Hva er den strammeste oppgitte øvre grensen for kjøretiden til Multipop amortisert per operasjon i en sekvens med Push, Pop og Multipop fra tom stakk?",
     answer: "$O(1)$",
-    distractors: ["$O(\\lg n)$", "$O(n)$", "$O(n\\lg n)$"],
+    originalExplanation: "Hvert element kan bare fjernes én gang per innsetting.",
     example: "Push → Push → Multipop(2)",
     caption: "De to poppene kan belastes de to tidligere innsettingene.",
     steps: [
@@ -398,7 +398,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-stack-empty",
     question: "Hva er kjøretiden til Stack-Empty på en tabellbasert stakk?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Sjekken leser bare toppindeksen.",
     example: "topp = 0 → tom",
     caption: "En tom tabellbasert stakk kjennes igjen på toppindeksen.",
     steps: [
@@ -413,7 +413,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-rolling-hash",
     question: "Hva er kjøretiden til Rolling-Hash på en streng med $n$ tegn når moduloregning tar konstant tid?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Hashverdien oppdateres én gang per tegn.",
     example: "A → B → C",
     caption: "Når de første tegnene er behandlet, trengs bare hashverdien så langt.",
     steps: [
@@ -430,7 +430,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-is-sorted-best",
     question: "Hva er kjøretiden til Is-Sorted i beste tilfelle for en tabell med $n$ elementer?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Første nabopar kan være i feil rekkefølge.",
     example: "4 > 2 → stopp",
     caption: "Første nabopar er allerede i feil rekkefølge.",
     steps: [
@@ -445,7 +445,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-is-sorted-worst",
     question: "Hva er kjøretiden til Is-Sorted i verste tilfelle for en tabell med $n$ elementer?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Alle nabopar sjekkes hvis tabellen allerede er sortert.",
     example: "1 ≤ 2 ≤ 3 ≤ 4",
     caption: "Sortert input inneholder ingen synkende nabopar.",
     steps: [
@@ -460,7 +460,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-sorts",
     question: "Hva er kjøretiden til Sorts i verste tilfelle for å sjekke om en gitt permutasjon sorterer en tabell med $n$ elementer?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Alle nabopar må sjekkes i den permuterte rekkefølgen.",
     example: "A = [3,1,2] → 1,2,3",
     caption: "En gitt permutasjon av posisjonene 2, 3, 1 presenterer tabellen sortert.",
     steps: [
@@ -477,7 +477,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bisect",
     question: "Hva er kjøretiden til Bisect i verste tilfelle på en sortert tabell med $n$ elementer?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Søkeintervallet halveres for hvert steg.",
     example: "16 → 8 → 4 → 2 → 1",
     caption: "Et fraværende mål kan tvinge søket helt til intervallet er tomt.",
     steps: [
@@ -492,7 +492,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bisect-prime",
     question: "Hva er kjøretiden til Bisect′ i verste tilfelle på en sortert tabell med $n$ elementer?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Også varianten halverer søkeintervallet.",
     example: "16 → 8 → 4 → 2 → 1",
     caption: "Et mål utenfor tabellen gjør at løkka fortsetter til grensene krysser.",
     steps: [
@@ -507,7 +507,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-merge",
     question: "Hva er kjøretiden til Merge når de to sorterte deltabellene har $n$ elementer til sammen?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Alle elementene behandles én gang.",
     example: "1, 4 + 2, 3 → 1, 2, 3, 4",
     caption: "Begge deltabellene er allerede sortert.",
     steps: [
@@ -522,7 +522,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-merge-sort",
     question: "Hva er kjøretiden til Merge-Sort på $n$ elementer med fletting i lineær tid?",
     answer: "$\\Theta(n\\lg n)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Hvert av de logaritmisk mange nivåene koster lineær tid.",
     example: "8 → 4+4 → 2+2+2+2",
     caption: "Med åtte elementer har tre nivåer fletting.",
     steps: [
@@ -537,7 +537,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-partition",
     question: "Hva er kjøretiden til Partition på en deltabell med $n$ elementer?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Skanningen sammenligner hvert element med pivoten.",
     example: "5 → 2 → 4 → 3",
     caption: "Den siste ruten er pivoten. De tre rutene foran sjekkes én gang hver.",
     steps: [
@@ -552,7 +552,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-quicksort-best",
     question: "Hva er kjøretiden til Quicksort i beste tilfelle?",
     answer: "$\\Theta(n\\lg n)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Balanserte delinger gir logaritmisk mange nivåer med lineært arbeid.",
     example: "7 → 3 + 3 → 1 + 1 + 1 + 1",
     caption: "Medianpivot ved hvert kall gir jevn deling.",
     steps: [
@@ -567,7 +567,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-quicksort-average",
     question: "Hva er kjøretiden til Quicksort i gjennomsnitt over uniforme permutasjoner av ulike elementer?",
     answer: "$\\Theta(n\\lg n)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n^2)$", "$\\Theta(\\lg n)$"],
+    originalExplanation: "De mange delingene som fordeler elementene godt gir denne forventningen.",
     example: "rang i → … → rang j",
     caption: "I en uniform permutasjon er den første pivoten i et rangintervall uniform.",
     steps: [
@@ -582,7 +582,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-quicksort-worst",
     question: "Hva er kjøretiden til Quicksort i verste tilfelle?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n\\lg n)$", "$\\Theta(n)$", "$\\Theta(\\lg n)$"],
+    originalExplanation: "Hvis pivoten alltid er minst eller størst, krymper problemet med bare ett element.",
     example: "8 → 7 → 6 → … → 1",
     caption: "Sorter stigende når siste element velges som pivot.",
     steps: [
@@ -597,7 +597,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-randomized-partition",
     question: "Hva er kjøretiden til Randomized-Partition på en deltabell med $n$ elementer?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Å velge pivot tar konstant tid, deretter skannes deltabellen.",
     example: "velg indeks → bytt → partition",
     caption: "Velg for eksempel rute 2 og bytt den med siste rute.",
     steps: [
@@ -612,7 +612,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-randomized-quicksort-expected",
     question: "Hva er kjøretiden til Randomized-Quicksort i forventning med ulike nøkler og uniformt tilfeldig pivot?",
     answer: "$\\Theta(n\\lg n)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n^2)$", "$\\Theta(\\lg n)$"],
+    originalExplanation: "Tilfeldige pivoter gir forventet logaritmisk antall sammenligninger per element.",
     example: "rang i → … → rang j",
     caption: "Med ulike nøkler ligger $j-i+1$ kandidater i rangintervallet.",
     steps: [
@@ -627,7 +627,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-randomized-quicksort-worst",
     question: "Hva er kjøretiden til Randomized-Quicksort i verste tilfelle over pivotvalgene?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n\\lg n)$", "$\\Theta(n)$", "$\\Theta(\\lg n)$"],
+    originalExplanation: "Selv tilfeldige pivotvalg kan gi bare ett element på den ene siden, steg etter steg.",
     example: "velg minst → velg minst → …",
     caption: "Tilfeldige valg kan treffe den minste nøkkelen ved hvert kall.",
     steps: [
@@ -642,7 +642,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bisect-best",
     question: "Hva er kjøretiden til Bisect i beste tilfelle på en ikke-tom sortert tabell?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Verdien kan ligge i midten av søkeintervallet.",
     example: "1 → 3 → 5",
     caption: "Søk etter 3, som ligger i midten.",
     steps: [
@@ -657,7 +657,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bisect-prime-best",
     question: "Hva er kjøretiden til Bisect′ i beste tilfelle på en ikke-tom sortert tabell?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Første iterasjon kan finne verdien.",
     example: "1 → 3 → 5",
     caption: "Søk etter midtverdien 3.",
     steps: [
@@ -674,7 +674,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-comparison-sort-lower",
     question: "Hva er den skarpe nedre grensen for sammenligningssortering i verste tilfelle med $n$ ulike nøkler?",
     answer: "$\\Omega(n\\lg n)$",
-    distractors: ["$\\Omega(n^2)$", "$\\Omega(n^3)$", "$\\Omega(2^n)$"],
+    originalExplanation: "Beslutningstreet trenger minst $n!$ blader.",
     example: "3 nøkler → 6 mulige rekkefølger",
     caption: "Med ulike nøkler må sammenligningene skille alle permutasjonene.",
     steps: [
@@ -689,7 +689,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-counting-sort",
     question: "Hva er kjøretiden til Counting-Sort på $n$ heltall i intervallet $0,\\ldots,k$?",
     answer: "$\\Theta(n+k)$",
-    distractors: ["$\\Theta(n\\lg n)$", "$\\Theta(nk)$", "$\\Theta(n+k^2)$"],
+    originalExplanation: "Algoritmen går gjennom både input og telletabellen.",
     example: "A: 2, 0, 1 → C: 1, 1, 1",
     caption: "Når største verdi er 2, har telletabellen tre celler.",
     steps: [
@@ -704,7 +704,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-radix-sort",
     question: "Hva er kjøretiden til Radix-Sort med $d$ sifre og Counting-Sort på hvert siffer med $k$ mulige verdier?",
     answer: "$\\Theta(d(n+k))$",
-    distractors: ["$\\Theta(n+dk)$", "$\\Theta(dnk)$", "$\\Theta(dn\\lg n)$"],
+    originalExplanation: "Hvert siffer krever én full Counting-Sort.",
     example: "enere → tiere → hundrere",
     caption: "For tre sifre sorterer du hele listen tre ganger.",
     steps: [
@@ -719,7 +719,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bucket-sort-average",
     question: "Hva er kjøretiden til Bucket-Sort i gjennomsnitt når $n$ tall trekkes uavhengig og uniformt fra $[0,1)$ og fordeles i $n$ bøtter?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Summen av de kvadrerte bøttestørrelsene er lineær i forventning.",
     example: "0,17 → 0,39 → 0,72",
     caption: "Under uavhengig uniform trekking er kollisjonssannsynligheten $1/n$ per par.",
     steps: [
@@ -734,7 +734,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bucket-sort-worst",
     question: "Hva er kjøretiden til Bucket-Sort i verste tilfelle med Insertion-Sort i hver bøtte?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n\\lg n)$", "$\\Theta(\\lg n)$"],
+    originalExplanation: "Alle elementene kan havne i samme bøtte i omvendt rekkefølge.",
     example: "0,19 → 0,18 → 0,17",
     caption: "Velg fallende tall innenfor samme bøtteintervall.",
     steps: [
@@ -749,7 +749,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-randomized-select-expected",
     question: "Hva er kjøretiden til Randomized-Select i forventning med ulike nøkler og uniformt tilfeldig pivot?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Bare én av delene følges videre, og størrelsene avtar geometrisk i forventning.",
     example: "8 → 4 → 2",
     caption: "Et pivotvalg i midtre halvdel reduserer videre søk til høyst tre firedeler.",
     steps: [
@@ -764,7 +764,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-randomized-select-worst",
     question: "Hva er kjøretiden til Randomized-Select i verste tilfelle over input og pivotvalg?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n\\lg n)$", "$\\Theta(\\lg n)$"],
+    originalExplanation: "Den valgte delen kan krympe med bare ett element per kall.",
     example: "8 → 7 → 6 → …",
     caption: "Søk etter maksimum mens pivoten alltid blir minstenøkkelen.",
     steps: [
@@ -779,7 +779,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-select",
     question: "Hva er kjøretiden til Select i verste tilfelle med median av medianer i femmergrupper?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Pivoten gjør at en konstant andel kan forkastes.",
     example: "femmere → medianer → pivot",
     caption: "Sorter hver femmergruppe i konstant tid, og finn medianen av gruppemedianene.",
     steps: [
@@ -794,7 +794,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-select-smallest",
     question: "Hva er kjøretiden til Select for å finne de $k$ minste av $n$ ulike nøkler i usortert rekkefølge, med ett gjennomløp etter utvelgelsen?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Finn den $k$-te minste og skann tabellen én gang.",
     example: "rang 3 → behold tre nøkler",
     caption: "Finn den tredje minste verdien i et usortert eksempel.",
     steps: [
@@ -809,7 +809,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-partition-around",
     question: "Hva er kjøretiden til Partition-Around på en tabell med $n$ elementer når en pivotverdi fra tabellen er oppgitt?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Selv om pivoten finnes raskt, skanner Partition hele tabellen.",
     example: "finn x → flytt bakerst → skann",
     caption: "Hvis pivotverdien x står på rute 2, byttes den først bakerst.",
     steps: [
@@ -826,7 +826,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-parent",
     question: "Hva er kjøretiden til Parent i en tabellrepresentert binær haug?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Foreldrens indeks regnes direkte fra barnets indeks.",
     example: "i = 7 → 3",
     caption: "I en 1-indeksert haug ligger forelderen til rute 7 på rute 3.",
     steps: [
@@ -841,7 +841,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-left",
     question: "Hva er kjøretiden til Left i en tabellrepresentert binær haug?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Venstre barns indeks regnes ut direkte.",
     example: "i = 3 → 6",
     caption: "Venstre barn av posisjon 3 står på posisjon 6 hvis det finnes.",
     steps: [
@@ -856,7 +856,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-right",
     question: "Hva er kjøretiden til Right i en tabellrepresentert binær haug?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Høyre barns indeks regnes ut direkte.",
     example: "i = 3 → 7",
     caption: "Høyre barn av posisjon 3 står på posisjon 7 hvis det finnes.",
     steps: [
@@ -871,7 +871,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-max-heapify-best",
     question: "Hva er kjøretiden til Max-Heapify i beste tilfelle?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Når haugegenskapen holder, trengs ingen bytter.",
     example: "9 over 7 og 6",
     caption: "Roten er allerede minst like stor som barna.",
     steps: [
@@ -886,7 +886,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-max-heapify-worst",
     question: "Hva er kjøretiden til Max-Heapify i verste tilfelle fra roten av en binær maks-haug med $n$ noder?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Et element kan synke helt til nederste nivå.",
     example: "1 → 9 → 7 → blad",
     caption: "Plasser en nøkkel mindre enn alle andre i roten.",
     steps: [
@@ -901,7 +901,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-min-heapify",
     question: "Hva er kjøretiden til Min-Heapify i verste tilfelle fra roten av en binær min-haug med $n$ noder?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Reparasjonen kan følge en sti fra rot til blad.",
     example: "9 → 1 → 2 → blad",
     caption: "Sett største nøkkel i roten av min-haugen.",
     steps: [
@@ -916,7 +916,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-build-max-heap",
     question: "Hva er kjøretiden til Build-Max-Heap med bunn-opp-bygging fra $n$ elementer?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "De fleste nodene er nær bunnen og tar kort tid å reparere.",
     example: "blader → foreldre → rot",
     caption: "Halvparten av nodene ligger omtrent i bunnen og trenger ingen nedstigning.",
     steps: [
@@ -931,7 +931,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-build-min-heap",
     question: "Hva er kjøretiden til Build-Min-Heap med bunn-opp-bygging fra $n$ elementer?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Summen av nodehøydene er lineær.",
     example: "blader → minste barn → rot",
     caption: "En forelder rett over bladene kan synke høyst ett nivå.",
     steps: [
@@ -946,7 +946,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-heap-sort-best",
     question: "Hva er kjøretiden til Heapsort i beste tilfelle når like nøkler er tillatt?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Med bare like nøkler stopper hver Max-Heapify straks.",
     example: "4 → 4 → 4 → 4",
     caption: "Med like nøkler holder haugegenskapen etter hvert uttak.",
     steps: [
@@ -961,7 +961,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-heap-sort-worst",
     question: "Hva er kjøretiden til Heapsort i verste tilfelle?",
     answer: "$\\Theta(n\\lg n)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Mange uttak må reparere haugen langs en logaritmisk lang sti.",
     example: "bygg haug → ta ut → reparer",
     caption: "Et uttak flytter siste nøkkel til roten, der den kan synke til bunnen.",
     steps: [
@@ -976,7 +976,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-heap-sort-average",
     question: "Hva er kjøretiden til Heapsort i gjennomsnitt over uniforme permutasjoner av ulike nøkler?",
     answer: "$\\Theta(n\\lg n)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Den gjennomsnittlige nedre grensen for sammenligningssortering møter verstegrensen her.",
     example: "n! rekkefølger → beslutningstre",
     caption: "Tenk på alle permutasjoner av ulike nøkler som like sannsynlige.",
     steps: [
@@ -991,7 +991,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-max-heap-maximum",
     question: "Hva er kjøretiden til Max-Heap-Maximum i en ikke-tom binær maks-haug?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Den største nøkkelen ligger i roten.",
     example: "rot 9 → returner 9",
     caption: "Roten ligger først i tabellen.",
     steps: [
@@ -1006,7 +1006,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-min-heap-minimum",
     question: "Hva er kjøretiden til Min-Heap-Minimum i en ikke-tom binær min-haug?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Den minste nøkkelen ligger i roten.",
     example: "rot 1 → returner 1",
     caption: "Den første cellen inneholder rotens nøkkel.",
     steps: [
@@ -1021,7 +1021,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-max-heap-insert",
     question: "Hva er kjøretiden til Max-Heap-Insert i verste tilfelle i en binær maks-haug med ledig plass?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Den nye nøkkelen kan stige helt til roten.",
     example: "ny 12 → forelder → rot",
     caption: "Sett en ny største nøkkel på ledig plass nederst.",
     steps: [
@@ -1036,7 +1036,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-min-heap-insert",
     question: "Hva er kjøretiden til Min-Heap-Insert i verste tilfelle i en binær min-haug med ledig plass?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Den nye nøkkelen kan stige helt til roten.",
     example: "ny 0 → forelder → rot",
     caption: "Sett ny minste nøkkel på ledig plass nederst.",
     steps: [
@@ -1051,7 +1051,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-max-heap-extract",
     question: "Hva er kjøretiden til Max-Heap-Extract-Max i verste tilfelle i en binær maks-haug?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Erstatningen i roten kan synke til et blad.",
     example: "størst ut → siste til rot → synk",
     caption: "Fjern roten og erstatt den med siste nøkkel.",
     steps: [
@@ -1066,7 +1066,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-min-heap-extract",
     question: "Hva er kjøretiden til Min-Heap-Extract-Min i verste tilfelle i en binær min-haug?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Erstatningen i roten kan synke til et blad.",
     example: "minst ut → siste til rot → synk",
     caption: "En stor erstatning kan måtte flyttes ned til et blad.",
     steps: [
@@ -1081,7 +1081,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-max-heap-increase",
     question: "Hva er kjøretiden til Max-Heap-Increase-Key i verste tilfelle i en binær maks-haug?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Den økte nøkkelen kan stige helt til roten.",
     example: "blad 2 → 12 → rot",
     caption: "Øk et blads nøkkel til mer enn rotens.",
     steps: [
@@ -1096,7 +1096,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-min-heap-decrease",
     question: "Hva er kjøretiden til Min-Heap-Decrease-Key i verste tilfelle i en binær min-haug?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Den reduserte nøkkelen kan stige helt til roten.",
     example: "blad 9 → 0 → rot",
     caption: "Senk en nøkkel nederst til mindre enn alle forfedrene.",
     steps: [
@@ -1111,7 +1111,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-inorder-tree-walk",
     question: "Hva er kjøretiden til Inorder-Tree-Walk på et binært tre med $n$ noder?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Hver node besøkes én gang.",
     example: "venstre → node → høyre",
     caption: "Et tre med tre noder skriver ut venstre blad, rot og høyre blad.",
     steps: [
@@ -1126,7 +1126,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-tree-search-best",
     question: "Hva er kjøretiden til Tree-Search i beste tilfelle i et binært søketre?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Den søkte nøkkelen står i roten.",
     example: "rot 8 → treff",
     caption: "Søk etter 8 når 8 er roten.",
     steps: [
@@ -1141,7 +1141,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-tree-search-worst",
     question: "Hva er kjøretiden til Tree-Search i verste tilfelle i et binært søketre med $n$ noder?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Et ubalansert tre kan være én lang kjede.",
     example: "1 → 2 → 3 → 4",
     caption: "Stigende innsetting kan gi et tre som bare har høyrebarn.",
     steps: [
@@ -1156,7 +1156,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-iterative-tree-search",
     question: "Hva er kjøretiden til Iterative-Tree-Search i verste tilfelle i et binært søketre med høyde $h$?",
     answer: "$\\Theta(h+1)$",
-    distractors: ["$\\Theta(\\lg(h+1))$", "$\\Theta(2^h)$", "$\\Theta((h+1)^2)$"],
+    originalExplanation: "Løkka følger én sti som kan gå helt ned til nivå $h$.",
     example: "rot → … → nivå h",
     caption: "Søk etter en nøkkel på dypeste nivå.",
     steps: [
@@ -1171,7 +1171,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-tree-minimum",
     question: "Hva er kjøretiden til Tree-Minimum i verste tilfelle i et binært søketre med høyde $h$, fra roten?",
     answer: "$\\Theta(h+1)$",
-    distractors: ["$\\Theta(\\lg(h+1))$", "$\\Theta(2^h)$", "$\\Theta((h+1)^2)$"],
+    originalExplanation: "Stien med bare venstrekanter kan gå helt til bunnen.",
     example: "8 → venstre 4 → venstre 2",
     caption: "Den minste nøkkelen ligger i den venstre enden.",
     steps: [
@@ -1186,7 +1186,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-tree-maximum",
     question: "Hva er kjøretiden til Tree-Maximum i verste tilfelle i et binært søketre med høyde $h$, fra roten?",
     answer: "$\\Theta(h+1)$",
-    distractors: ["$\\Theta(\\lg(h+1))$", "$\\Theta(2^h)$", "$\\Theta((h+1)^2)$"],
+    originalExplanation: "Stien med bare høyrekanter kan gå helt til bunnen.",
     example: "2 → høyre 4 → høyre 8",
     caption: "Maksimum ligger lengst til høyre.",
     steps: [
@@ -1201,7 +1201,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-tree-successor",
     question: "Hva er kjøretiden til Tree-Successor i verste tilfelle i et binært søketre med høyde $h$?",
     answer: "$\\Theta(h+1)$",
-    distractors: ["$\\Theta(\\lg(h+1))$", "$\\Theta(2^h)$", "$\\Theta((h+1)^2)$"],
+    originalExplanation: "Foreldrepekerne eller venstrestien i høyre subtre kan måtte følges helt ut.",
     example: "node → høyre → venstre …",
     caption: "Hvis høyre subtre finnes, søk etter minimum der. Ellers gå opp til første relevante forfader.",
     steps: [
@@ -1216,7 +1216,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-tree-predecessor",
     question: "Hva er kjøretiden til Tree-Predecessor i verste tilfelle i et binært søketre med høyde $h$?",
     answer: "$\\Theta(h+1)$",
-    distractors: ["$\\Theta(\\lg(h+1))$", "$\\Theta(2^h)$", "$\\Theta((h+1)^2)$"],
+    originalExplanation: "Algoritmen kan måtte gå langt oppover eller nedover langs én sti.",
     example: "node → venstre → høyre …",
     caption: "Hvis venstre subtre finnes, velg maksimum der. Ellers gå opp til første forfader der noden er i høyre subtre.",
     steps: [
@@ -1231,7 +1231,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-tree-insert",
     question: "Hva er kjøretiden til Tree-Insert i verste tilfelle i et binært søketre med høyde $h$?",
     answer: "$\\Theta(h+1)$",
-    distractors: ["$\\Theta(\\lg(h+1))$", "$\\Theta(2^h)$", "$\\Theta((h+1)^2)$"],
+    originalExplanation: "Innsettingsplassen kan ligge under den dypeste noden.",
     example: "rot → … → blad → ny node",
     caption: "En nøkkel større enn alle i en høyrekjede må inn nederst.",
     steps: [
@@ -1246,7 +1246,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-transplant",
     question: "Hva er kjøretiden til Transplant i et binært søketre med foreldrepekere når begge nodereferansene er gitt?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Et fast antall pekere kobles om.",
     example: "forelder → x ⇒ forelder → y",
     caption: "Bytt ut subtreet med rot x med det gitte subtreet y.",
     steps: [
@@ -1261,7 +1261,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-tree-delete",
     question: "Hva er kjøretiden til Tree-Delete i verste tilfelle med en gitt node i et binært søketre med høyde $h$?",
     answer: "$\\Theta(h+1)$",
-    distractors: ["$\\Theta(\\lg(h+1))$", "$\\Theta(2^h)$", "$\\Theta((h+1)^2)$"],
+    originalExplanation: "Å finne etterfølgeren kan kreve en hel sti i høyre subtre.",
     example: "x med to barn → finn etterfølger → koble om",
     caption: "For en gitt node med to barn kan etterfølgeren ligge langt nede i høyre subtre.",
     steps: [
@@ -1276,7 +1276,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-random-bst-search",
     question: "Hva er kjøretiden til Tree-Search i forventning for søk etter en uniformt valgt lagret nøkkel i et binært søketre bygget fra en uniform permutasjon?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "En tilfeldig lagret nøkkel har forventet logaritmisk dybde.",
     example: "tilfeldig nøkkel → tilfeldig forfadersti",
     caption: "For en målnøkkel og en potensiell forfader avgjør hvem i rangintervallet som ble satt inn først.",
     steps: [
@@ -1291,7 +1291,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-heap-selection-sort",
     question: "Hva er kjøretiden til Heap-Selection-Sort i verste tilfelle med binær maks-haug og separat resultattabell?",
     answer: "$\\Theta(n\\lg n)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Byggingen tar lineær tid, og uttakene kan til sammen koste logaritmisk tid per element.",
     example: "bygg maks-haug → n uttak → resultat",
     caption: "Den separate resultatlisten får ett element fra hvert uttak.",
     steps: [
@@ -1306,7 +1306,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-tree-insert-expected",
     question: "Hva er forventet kjøretid for siste Tree-Insert når $n$ ulike nøkler settes inn i et tomt binært søketre i uniformt tilfeldig rekkefølge?",
     answer: "$\\Theta(\\lg n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Den siste nøkkelen har forventet logaritmisk dybde.",
     example: "sett inn n−1 → plasser siste nøkkel",
     caption: "Den siste nøkkelen i en uniform permutasjon har uniform rang.",
     steps: [
@@ -1323,7 +1323,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-cut-rod",
     question: "Hva er kjøretiden til Cut-Rod uten memoisering for en stav av lengde $n$?",
     answer: "$\\Theta(2^n)$",
-    distractors: ["$\\Theta(n^2)$", "$\\Theta(n\\lg n)$", "$\\Theta(n!)$"],
+    originalExplanation: "Hver mulig første dellengde utløser et nytt rekursivt kall.",
     example: "lengde 4 → 3, 2, 1, 0",
     caption: "Et kall for 4 prøver alle mulige første lengder og kaller seg selv på hver rest.",
     steps: [
@@ -1338,7 +1338,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-memoized-cut-rod",
     question: "Hva er kjøretiden til Memoized-Cut-Rod for en stav av lengde $n$?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n\\lg n)$", "$\\Theta(2^n)$"],
+    originalExplanation: "Hver lengde beregnes én gang og prøver alle mulige første kutt.",
     example: "4 → 3 → 2 → 1 → 0",
     caption: "Resultatet for lengde 2 kan gjenbrukes av både 3 og 4.",
     steps: [
@@ -1353,7 +1353,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bottom-up-cut-rod",
     question: "Hva er kjøretiden til Bottom-Up-Cut-Rod for en stav av lengde $n$?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n\\lg n)$", "$\\Theta(2^n)$"],
+    originalExplanation: "Summen av antall første kutt for alle lengder er kvadratisk.",
     example: "0 → 1 → 2 → 3",
     caption: "For lengde 3 prøves første kutt på 1, 2 og 3.",
     steps: [
@@ -1368,7 +1368,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-extended-bottom-up-cut-rod",
     question: "Hva er kjøretiden til Extended-Bottom-Up-Cut-Rod for en stav av lengde $n$?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n\\lg n)$", "$\\Theta(2^n)$"],
+    originalExplanation: "Å lagre det beste første kuttet endrer ikke antall kandidater som prøves.",
     example: "maks verdi → lagre første kutt",
     caption: "Når lengde 3 får en bedre kandidat, lagres både verdien og første kutt.",
     steps: [
@@ -1383,7 +1383,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-print-cut-rod-solution",
     question: "Hva er kjøretiden til Print-Cut-Rod-Solution inkludert Extended-Bottom-Up-Cut-Rod for en stav av lengde $n$?",
     answer: "$\\Theta(n^2)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n\\lg n)$", "$\\Theta(2^n)$"],
+    originalExplanation: "Den kvadratiske tabellberegningen dominerer utskriften.",
     example: "bygg to tabeller → skriv ut kutt",
     caption: "Før utskrift må beste første kutt for hver lengde være beregnet.",
     steps: [
@@ -1398,7 +1398,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-rod-reconstruction",
     question: "Hva er kjøretiden til Print-Cut-Rod-Solution i verste tilfelle for bare utskriftsfasen, når kuttene for en stav av lengde $n$ er beregnet?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Det kan være $n$ biter som må skrives ut.",
     example: "n = 4 → 3 → 2 → 1 → 0",
     caption: "Med enhetsbiter gir det lagrede kuttet alltid 1.",
     steps: [
@@ -1413,7 +1413,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-lcs-length",
     question: "Hva er kjøretiden til LCS-Length for sekvenser med lengde $m$ og $n$?",
     answer: "$\\Theta(mn)$",
-    distractors: ["$\\Theta(m+n)$", "$\\Theta((m+n)\\lg(m+n))$", "$\\Theta(2^{m+n})$"],
+    originalExplanation: "Algoritmen fyller én celle per par av posisjoner.",
     example: "3 tegn × 4 tegn → 12 celler",
     caption: "En celle per par av prefikslengder fylles, med egne basisrader.",
     steps: [
@@ -1428,7 +1428,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-print-lcs",
     question: "Hva er kjøretiden til Print-LCS som øvre grense for rekonstruksjon fra en ferdig tabell for lengder $m$ og $n$?",
     answer: "$O(m+n)$",
-    distractors: ["$O(1)$", "$O(\\lg(m+n))$", "$O(\\min(m,n))$"],
+    originalExplanation: "Hvert steg reduserer minst én av de to indeksene.",
     example: "← eller ↑ eller ↖",
     caption: "Start nede til høyre i en ferdig tabell.",
     steps: [
@@ -1443,7 +1443,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-knapsack-recursive",
     question: "Hva er kjøretiden til Knapsack i verste tilfelle uten memoisering med $n$ gjenstander og kapasitet til alle?",
     answer: "$\\Theta(2^n)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(n^2)$", "$\\Theta(n!)$"],
+    originalExplanation: "For hver gjenstand prøves både å ta den med og å utelate den.",
     example: "ta med ↙ ↘ utelat",
     caption: "Hvis alle gjenstandene får plass, er begge grenene mulige helt ned.",
     steps: [
@@ -1458,7 +1458,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-knapsack-memoized",
     question: "Hva er kjøretiden til Knapsack som øvre grense med memoisering, $n$ gjenstander og positiv heltallskapasitet $W$?",
     answer: "$O(nW)$",
-    distractors: ["$O(n+W)$", "$O(n\\lg W)$", "$O(W\\lg n)$"],
+    originalExplanation: "Hvert par av gjenstandsindeks og gjenværende kapasitet beregnes høyst én gang.",
     example: "tilstand = (indeks, ledig kapasitet)",
     caption: "To beslutningsstier kan nå samme par og dermed dele svaret.",
     steps: [
@@ -1473,7 +1473,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-knapsack-bottom-up",
     question: "Hva er kjøretiden til Knapsack′ for $n$ gjenstander og positiv heltallskapasitet $W$?",
     answer: "$\\Theta(nW)$",
-    distractors: ["$\\Theta(n+W)$", "$\\Theta(n\\lg W)$", "$\\Theta(2^n)$"],
+    originalExplanation: "Tabellen fylles for alle gjenstander og alle kapasiteter opp til $W$.",
     example: "gjenstander × 0…W",
     caption: "Med tre gjenstander og kapasitet 4 fylles 15 indre celler, pluss basisraden.",
     steps: [
@@ -1490,7 +1490,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-recursive-activity-selector",
     question: "Hva er kjøretiden til Rec-Act-Sel i verste tilfelle når de $n$ aktivitetene allerede er sortert etter sluttid?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Indeksen går bare fremover gjennom aktivitetslisten.",
     example: "sjekk → hopp over → velg → fortsett",
     caption: "En aktivitet som starter før siste sluttid, hoppes over.",
     steps: [
@@ -1505,7 +1505,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-greedy-activity-selector",
     question: "Hva er kjøretiden til Greedy-Activity-Selector når de $n$ aktivitetene allerede er sortert etter sluttid?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Én gjennomgang sjekker hver aktivitet.",
     example: "sluttider 2 → 4 → 7",
     caption: "Når aktivitetene er sortert, sammenlignes hver start med sist valgte slutt.",
     steps: [
@@ -1520,7 +1520,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-activity-sort",
     question: "Hva er kjøretiden til Greedy-Activity-Selector inkludert sortering med Merge-Sort etter sluttid for $n$ aktiviteter?",
     answer: "$\\Theta(n\\lg n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Merge-Sort dominerer det lineære utvalget.",
     example: "sorter på slutt → velg",
     caption: "Rekkefølgen 7, 2, 4 må først bli 2, 4, 7.",
     steps: [
@@ -1535,7 +1535,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-fractional-knapsack",
     question: "Hva er kjøretiden til Fractional knapsack for $n$ gjenstander når de først sorteres etter verdi per vektenhet med Merge-Sort?",
     answer: "$\\Theta(n\\lg n)$",
-    distractors: ["$\\Theta(n)$", "$\\Theta(\\lg n)$", "$\\Theta(nW)$"],
+    originalExplanation: "Etter sorteringen holder det med én gjennomgang.",
     example: "verdi/vekt 5 → 3 → 2",
     caption: "Fyll med den beste enhetsverdien først, eventuelt med en brøkdel av siste gjenstand.",
     steps: [
@@ -1550,7 +1550,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-huffman",
     question: "Hva er kjøretiden til Huffman som øvre grense for $n$ symboler med en binær min-haug?",
     answer: "$O(n\\lg n)$",
-    distractors: ["$O(1)$", "$O(\\lg n)$", "$O(n)$"],
+    originalExplanation: "Det gjøres lineært mange uttak og innsettinger i haugen.",
     example: "2 + 3 → 5 → legg tilbake",
     caption: "Tre små frekvenser blir til ett tre etter to sammenslåinger.",
     steps: [
@@ -1565,7 +1565,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-decode-pfc",
     question: "Hva er kjøretiden til Decode-PFC når kodestrengen har $n$ biter og kodetreet er gitt?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Hver bit gir én overgang i kodetreet.",
     example: "1 → 0 → blad → rot",
     caption: "Fra roten velger hver bit ett barn. Ved blad sendes ett symbol ut.",
     steps: [
@@ -1582,7 +1582,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-adjacency-list-edge",
     question: "Hva er kjøretiden til Adjacency list i verste tilfelle for å sjekke om en utkant fra $u$ finnes ved å skanne listen til $u$?",
     answer: "$\\Theta(1+\\deg^+(u))$",
-    distractors: ["$\\Theta(1+\\lg(1+\\deg^+(u)))$", "$\\Theta((1+\\deg^+(u))^2)$", "$\\Theta(2^{\\deg^+(u)})$"],
+    originalExplanation: "Alle utkantene fra $u$ kan måtte sjekkes.",
     example: "Adj[u] = [a,b,c]",
     caption: "Hvis v er sist eller mangler, ser skanningen alle utkantene fra u.",
     steps: [
@@ -1597,7 +1597,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-adjacency-matrix-edge",
     question: "Hva er kjøretiden til Adjacency matrix for å sjekke én kant når begge nodeindeksene er kjent?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg V)$", "$\\Theta(V)$", "$\\Theta(E)$"],
+    originalExplanation: "Kanten finnes ved oppslag i én celle.",
     example: "rad u × kolonne v",
     caption: "Matriseadressen til kanten $(u,v)$ er bestemt av de to indeksene.",
     steps: [
@@ -1612,7 +1612,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bfs-list",
     question: "Hva er kjøretiden til BFS i verste tilfelle med nabolister?",
     answer: "$\\Theta(V+E)$",
-    distractors: ["$\\Theta(V^2)$", "$\\Theta(VE)$", "$\\Theta(V\\lg V+E)$"],
+    originalExplanation: "Alle noder initialiseres, og hver kant kan bli undersøkt.",
     example: "kø: s → a → b",
     caption: "En sammenhengende graf kan få BFS til å besøke alt.",
     steps: [
@@ -1627,7 +1627,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bfs-matrix",
     question: "Hva er kjøretiden til BFS i verste tilfelle med nabomatrise?",
     answer: "$\\Theta(V^2)$",
-    distractors: ["$\\Theta(V)$", "$\\Theta(V\\lg V)$", "$\\Theta(V^3)$"],
+    originalExplanation: "For hver nådd node skannes en hel matriserad.",
     example: "V rader × V kolonner",
     caption: "Fra s kan alle noder nås i verste fall.",
     steps: [
@@ -1642,7 +1642,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dfs-list",
     question: "Hva er kjøretiden til DFS med nabolister?",
     answer: "$\\Theta(V+E)$",
-    distractors: ["$\\Theta(V^2)$", "$\\Theta(VE)$", "$\\Theta(V\\lg V+E)$"],
+    originalExplanation: "DFS starter en ny traversering ved hver fortsatt ubesøkte node og skanner hver naboliste én gang.",
     example: "start → følg kant → gå tilbake",
     caption: "Når ett tre er ferdig, finner den ytre løkka neste ubesøkte rot.",
     steps: [
@@ -1657,7 +1657,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dfs-matrix",
     question: "Hva er kjøretiden til DFS med nabomatrise?",
     answer: "$\\Theta(V^2)$",
-    distractors: ["$\\Theta(V)$", "$\\Theta(V\\lg V)$", "$\\Theta(V^3)$"],
+    originalExplanation: "Hver node krever skanning av én rad.",
     example: "én node → skann én rad",
     caption: "DFS kan få nye røtter til alle noder er besøkt.",
     steps: [
@@ -1672,7 +1672,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dfs-visit",
     question: "Hva er kjøretiden til DFS-Visit med nabolister når alle de $V$ nodene nås i dette kallet og ingen var besøkt på forhånd?",
     answer: "$\\Theta(V+E)$",
-    distractors: ["$\\Theta(V^2)$", "$\\Theta(VE)$", "$\\Theta(V\\lg V+E)$"],
+    originalExplanation: "Alle noder og alle nabolister inngår i dette ene kallet.",
     example: "én rot → alle noder",
     caption: "Med alle $V$ noder nye og nåbare, danner kallet ett DFS-tre.",
     steps: [
@@ -1687,7 +1687,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-print-path",
     question: "Hva er kjøretiden til Print-Path som øvre grense med $V$ noder og ferdige forgjengerpekere fra BFS?",
     answer: "$O(V)$",
-    distractors: ["$O(1)$", "$O(\\lg V)$", "$O(\\sqrt V)$"],
+    originalExplanation: "En enkel sti har høyst $V$ noder.",
     example: "s → a → b → t",
     caption: "Følg t sin forgjenger bakover. Skriv ut på vei tilbake fra rekursjon.",
     steps: [
@@ -1702,7 +1702,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-topological-sort",
     question: "Hva er kjøretiden til Topological-Sort med DFS på en rettet asyklisk graf med nabolister?",
     answer: "$\\Theta(V+E)$",
-    distractors: ["$\\Theta(V^2)$", "$\\Theta(VE)$", "$\\Theta(V\\lg V+E)$"],
+    originalExplanation: "Hver node settes først i resultatlista når DFS er ferdig med den.",
     example: "DFS ferdig med v → legg v først",
     caption: "I en DAG kan resultatlista bygges når nodene avsluttes.",
     steps: [
@@ -1717,7 +1717,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-strongly-connected-components",
     question: "Hva er kjøretiden til Strongly-Conn-Comp med nabolister?",
     answer: "$\\Theta(V+E)$",
-    distractors: ["$\\Theta(V^2)$", "$\\Theta(VE)$", "$\\Theta(V\\lg V+E)$"],
+    originalExplanation: "To DFS-kjøringer og transponering tar hver lineær tid.",
     example: "DFS → snu alle kanter → DFS",
     caption: "Den første DFS-en gir rekkefølge etter sluttid. Den andre finner komponentene.",
     steps: [
@@ -1732,7 +1732,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-graph-traversal-heap",
     question: "Hva er kjøretiden til Graph traversal som øvre grense med nabolister og binær haug, med høyst én prioritetsoppdatering per kant?",
     answer: "$O((V+E)\\lg V)$",
-    distractors: ["$O(V+E)$", "$O(\\lg V)$", "$O(V+\\lg E)$"],
+    originalExplanation: "Hver node kan tas ut én gang, og hver kant kan gi én haugoppdatering.",
     example: "node ut → skann kanter → oppdater nøkkel",
     caption: "En node kan tas ut én gang. En kant kan utløse én prioritetsendring.",
     steps: [
@@ -1749,7 +1749,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-make-set",
     question: "Hva er kjøretiden til Make-Set i en skog for disjunkte mengder med union etter rang?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Et nytt element peker til seg selv og får rang null.",
     example: "x → x med rang 0",
     caption: "En mengde med bare x trenger én rot.",
     steps: [
@@ -1764,7 +1764,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-link",
     question: "Hva er kjøretiden til Link med union etter rang når de to røttene er gitt?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n)$", "$\\Theta(n\\lg n)$"],
+    originalExplanation: "Bare én rotpeker og eventuelt én rang endres.",
     example: "rot a + rot b → én rot",
     caption: "Røttene er gitt. Pek den lavere rangen mot den høyere.",
     steps: [
@@ -1779,7 +1779,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-find-set-amortized",
     question: "Hva er den strammeste oppgitte øvre grensen for kjøretiden til Find-Set amortisert med union etter rang og pekerkomprimering og $n$ elementer?",
     answer: "$O(\\alpha(n))$",
-    distractors: ["$O(1)$", "$O(\\lg n)$", "$O(n)$"],
+    originalExplanation: "Rang og pekerkomprimering holder de samlede stisøkene svært korte.",
     example: "x → a → b → rot ⇒ x → rot",
     caption: "Første oppslag kan gå flere kanter, men komprimeringen forkorter senere oppslag.",
     steps: [
@@ -1794,7 +1794,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-union-amortized",
     question: "Hva er den strammeste oppgitte øvre grensen for kjøretiden til Union amortisert med union etter rang og pekerkomprimering og $n$ elementer?",
     answer: "$O(\\alpha(n))$",
-    distractors: ["$O(1)$", "$O(\\lg n)$", "$O(n)$"],
+    originalExplanation: "To Find-Set-kall etterfølges av én Link i konstant tid.",
     example: "x → rot x, y → rot y → Link",
     caption: "Foren to mengder ved å finne én rot fra hver side.",
     steps: [
@@ -1809,7 +1809,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-find-set-worst",
     question: "Hva er kjøretiden til Find-Set som øvre grense for ett enkelt kall med union etter rang, uten å bruke et amortisert argument?",
     answer: "$O(\\lg n)$",
-    distractors: ["$O(1)$", "$O(\\lg\\lg n)$", "$O(1/n)$"],
+    originalExplanation: "Et tre med en gitt rang krever minst eksponentielt mange noder i rangen.",
     example: "rang 0 → rang 1 → … → rot",
     caption: "Rangene øker på hver foreldrepekekant.",
     steps: [
@@ -1824,7 +1824,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-same-component",
     question: "Hva er den strammeste oppgitte øvre grensen for kjøretiden til Same-Component amortisert med ferdig union-find-skog, union etter rang og pekerkomprimering?",
     answer: "$O(\\alpha(V))$",
-    distractors: ["$O(1)$", "$O(\\lg V)$", "$O(V)$"],
+    originalExplanation: "To Find-Set-kall avgjør om røttene er like.",
     example: "rot x = rot y?",
     caption: "Hent representanten for hver av de to nodene.",
     steps: [
@@ -1839,7 +1839,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-connected-components",
     question: "Hva er kjøretiden til Connected-Components som øvre grense med kantliste, union etter rang og pekerkomprimering?",
     answer: "$O(V+E\\alpha(V))$",
-    distractors: ["$O(V)$", "$O(E)$", "$O(\\lg V+\\lg(E+1))$"],
+    originalExplanation: "Alle noder initialiseres, og hver kant gir et konstant antall union-find-operasjoner.",
     example: "Make-Set for alle → Union ved hver kant",
     caption: "Med fire noder opprettes fire enkeltmengder, selv hvis en node er isolert.",
     steps: [
@@ -1854,7 +1854,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-kruskal",
     question: "Hva er kjøretiden til MST-Kruskal som øvre grense på en sammenhengende graf med sammenligningssortering i $O(E\\lg E)$ og union-find med rang og pekerkomprimering?",
     answer: "$O(E\\lg E)$",
-    distractors: ["$O(E)$", "$O(\\lg E)$", "$O(\\sqrt E)$"],
+    originalExplanation: "Sorteringen av kantene dominerer union-find-arbeidet.",
     example: "lette kanter først → hopp over sykler",
     caption: "En kant tas med når endepunktene ennå har ulike representanter.",
     steps: [
@@ -1869,7 +1869,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-prim-binary",
     question: "Hva er kjøretiden til MST-Prim som øvre grense med binær haug og nabolister i en sammenhengende graf?",
     answer: "$O(E\\lg V)$",
-    distractors: ["$O(E)$", "$O(V)$", "$O(\\lg V)$"],
+    originalExplanation: "Hver kant kan gi én logaritmisk nøkkelreduksjon.",
     example: "ta letteste nøkkel → oppdater nabo",
     caption: "Et uttak for hver node og høyst én nøkkelreduksjon per kant.",
     steps: [
@@ -1884,7 +1884,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-prim-fibonacci",
     question: "Hva er kjøretiden til MST-Prim som øvre grense med Fibonacci-haug og nabolister?",
     answer: "$O(E+V\\lg V)$",
-    distractors: ["$O(E+V)$", "$O(V+\\lg(E+1))$", "$O(E+\\lg V)$"],
+    originalExplanation: "Nøkkelreduksjon er amortisert konstant, mens nodeuttak koster amortisert logaritmisk tid.",
     example: "V uttak + opptil E nøkkelreduksjoner",
     caption: "Tell antall operasjoner før du setter inn kostnad per operasjon.",
     steps: [
@@ -1899,7 +1899,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-prim-matrix",
     question: "Hva er kjøretiden til MST-Prim med nabomatrise og lineært søk etter neste node i en sammenhengende graf?",
     answer: "$\\Theta(V^2)$",
-    distractors: ["$\\Theta(V+E)$", "$\\Theta(E\\lg V)$", "$\\Theta(V^3)$"],
+    originalExplanation: "Hver av de $V$ rundene skanner både en matriserad og de gjenværende nøklene.",
     example: "velg node → les matriserad",
     caption: "Når én node tas inn i treet, må $V$ potensielle naboer vurderes.",
     steps: [
@@ -1916,7 +1916,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-init-single-source",
     question: "Hva er kjøretiden til Initialize-Single-Source når grafen har $V$ noder?",
     answer: "$\\Theta(V)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg V)$", "$\\Theta(V^2)$"],
+    originalExplanation: "Avstand og forgjenger initialiseres for hver node.",
     example: "d: ∞, ∞, ∞ → d[s] = 0",
     caption: "Alle noder får standardverdier for avstand og forgjenger.",
     steps: [
@@ -1931,7 +1931,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-relax",
     question: "Hva er kjøretiden til Relax for én kant med direkte oppslag av vekt og avstander?",
     answer: "$\\Theta(1)$",
-    distractors: ["$\\Theta(\\lg V)$", "$\\Theta(V)$", "$\\Theta(E)$"],
+    originalExplanation: "Én kandidat beregnes og sammenlignes med dagens avstand.",
     example: "d[u] = 4 → +2 → forslag 6",
     caption: "Med $d[v]=9$ forbedres avstanden til 6.",
     steps: [
@@ -1946,7 +1946,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bellman-ford",
     question: "Hva er kjøretiden til Bellman-Ford som øvre grense med kantliste og $E\\ge 1$?",
     answer: "$O(VE)$",
-    distractors: ["$O(V+E)$", "$O(V\\lg V+E)$", "$O(\\lg V+\\lg(E+1))$"],
+    originalExplanation: "Inntil $V-1$ runder går gjennom alle kantene.",
     example: "kantliste → runde 1 → … → runde V−1",
     caption: "Hver full runde sjekker alle $E$ kanter.",
     steps: [
@@ -1961,7 +1961,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dag-shortest-paths",
     question: "Hva er kjøretiden til Dag-Shortest-Paths med nabolister?",
     answer: "$\\Theta(V+E)$",
-    distractors: ["$\\Theta(V^2)$", "$\\Theta(VE)$", "$\\Theta(V\\lg V+E)$"],
+    originalExplanation: "Topologisk sortering følges av ett Relax-kall per kant.",
     example: "topologisk orden → relax utkanter",
     caption: "Når en node behandles, er alle forgjengerne allerede behandlet.",
     steps: [
@@ -1976,7 +1976,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dijkstra-array",
     question: "Hva er kjøretiden til Dijkstra i verste tilfelle med nabolister og lineært søk etter minste avstand blant gjenværende noder?",
     answer: "$\\Theta(V^2+E)$",
-    distractors: ["$\\Theta(V+E)$", "$\\Theta(E\\lg V)$", "$\\Theta(V^3+E)$"],
+    originalExplanation: "De gjentatte lineære søkene summeres til kvadratisk tid.",
     example: "søk blant V → blant V−1 → …",
     caption: "Finn minste avstand ved å skanne de gjenværende nodene.",
     steps: [
@@ -1991,7 +1991,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dijkstra-binary",
     question: "Hva er kjøretiden til Dijkstra som øvre grense med nabolister og en binær haug som initialt inneholder alle nodene?",
     answer: "$O((V+E)\\lg V)$",
-    distractors: ["$O(V+E)$", "$O(\\lg V)$", "$O(V+\\lg E)$"],
+    originalExplanation: "Hver node tas ut, og hver kant kan gi én nøkkelreduksjon.",
     example: "binær haug: V uttak + høyst E endringer",
     caption: "Haugen inneholder alle nodene fra start, også noder som kan være utilgjengelige.",
     steps: [
@@ -2006,7 +2006,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dijkstra-fibonacci",
     question: "Hva er kjøretiden til Dijkstra som øvre grense med nabolister og Fibonacci-haug?",
     answer: "$O(E+V\\lg V)$",
-    distractors: ["$O(V+E)$", "$O(V+\\lg(E+1))$", "$O(E+\\lg V)$"],
+    originalExplanation: "Uttakene koster amortisert logaritmisk tid, og nøkkelreduksjonene amortisert konstant tid.",
     example: "Fibonacci-haug: uttak dyrere enn endring",
     caption: "Tell samme antall uttak og kantoppdateringer som for binær haug.",
     steps: [
@@ -2021,7 +2021,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dijkstra-binary-reachable",
     question: "Hva er kjøretiden til Dijkstra som øvre grense med binær haug og nabolister når alle noder kan nås fra start og $V\\ge 2$?",
     answer: "$O(E\\lg V)$",
-    distractors: ["$O(E)$", "$O(V)$", "$O(\\lg V)$"],
+    originalExplanation: "Da er $E\ge V-1$, så kantleddet dekker også kostnaden for nodeuttak.",
     example: "s → nå alle V noder",
     caption: "For å nå $V-1$ andre noder trengs minst $V-1$ kanter.",
     steps: [
@@ -2038,7 +2038,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-all-pairs-bfs",
     question: "Hva er kjøretiden til BFS fra hver av $V$ noder i en uvektet, sammenhengende graf med nabolister?",
     answer: "$\\Theta(V(V+E))$",
-    distractors: ["$\\Theta(V+E)$", "$\\Theta(V^2\\lg V+VE)$", "$\\Theta(V^2E)$"],
+    originalExplanation: "Hvert av de $V$ kallene tar lineær tid i grafstørrelsen.",
     example: "start a → start b → start c",
     caption: "Kjør én BFS for hver mulig kilde.",
     steps: [
@@ -2053,7 +2053,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-floyd-warshall",
     question: "Hva er kjøretiden til Floyd-Warshall med en $n\\times n$ avstandsmatrise?",
     answer: "$\\Theta(n^3)$",
-    distractors: ["$\\Theta(n^2)$", "$\\Theta(n^2\\lg n)$", "$\\Theta(2^n)$"],
+    originalExplanation: "Hver mulig mellomnode prøves for hvert ordnet nodepar.",
     example: "mellomnode k × fra i × til j",
     caption: "Ved $n=3$ prøves 27 kombinasjoner.",
     steps: [
@@ -2068,7 +2068,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-transitive-closure",
     question: "Hva er kjøretiden til Transitive-Closure med boolsk matrise og $n$ noder?",
     answer: "$\\Theta(n^3)$",
-    distractors: ["$\\Theta(n^2)$", "$\\Theta(n^2\\lg n)$", "$\\Theta(2^n)$"],
+    originalExplanation: "For hvert nodepar prøves alle mulige mellomnoder.",
     example: "k × i × j → sann/usann",
     caption: "For hvert ordnede nodepar testes om forbindelsen via k finnes.",
     steps: [
@@ -2083,7 +2083,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-print-all-pairs",
     question: "Hva er kjøretiden til Print-All-Pairs-Shortest-Path i verste tilfelle med $n$ noder og ferdig forgjengermatrise?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Alle $n$ nodene kan ligge på stien som skrives ut.",
     example: "a → b → c → d",
     caption: "I en graf som er én sti kan utskriften inneholde alle nodene.",
     steps: [
@@ -2100,7 +2100,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-residual-network",
     question: "Hva er kjøretiden til Residual network for å bygge restnettets nabolister fra et flytnett med $V$ noder og $E$ kanter?",
     answer: "$\\Theta(V+E)$",
-    distractors: ["$\\Theta(V^2)$", "$\\Theta(VE)$", "$\\Theta(E\\lg V+V)$"],
+    originalExplanation: "Hver originalkant gir høyst to restkanter.",
     example: "u → v blir u → v og v → u",
     caption: "Med kapasitet 5 og flyt 2 kan restkantene ha kapasitet 3 og 2.",
     steps: [
@@ -2115,7 +2115,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-augmenting-path",
     question: "Hva er kjøretiden til BFS i verste tilfelle for å finne én forøkende sti i restnettet med nabolister?",
     answer: "$\\Theta(V+E)$",
-    distractors: ["$\\Theta(V^2)$", "$\\Theta(VE)$", "$\\Theta(E\\lg V+V)$"],
+    originalExplanation: "BFS initialiserer nodene og kan måtte skanne hele restnettet.",
     example: "BFS i restnettet: s → … → t",
     caption: "Hvis t ligger sist i BFS eller er utilgjengelig, kan hele nettet skannes.",
     steps: [
@@ -2130,7 +2130,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-ford-fulkerson",
     question: "Hva er kjøretiden til Ford-Fulkerson som øvre grense når kapasitetene er heltall, $V=O(E)$ og $\\lvert f^*\\rvert\\ge 1$ er maksimal flyt?",
     answer: "$O(E\\cdot \\lvert f^*\\rvert)$",
-    distractors: ["$O(E)$", "$O(E+\\lg(1+\\lvert f^*\\rvert))$", "$O(\\lvert f^*\\rvert)$"],
+    originalExplanation: "Hver runde tar lineær tid og øker flyten med minst én.",
     example: "finn sti → oppdater flyt → gjenta",
     caption: "Hvis minste restkapasitet langs stien er 1, øker flytverdien med 1.",
     steps: [
@@ -2145,7 +2145,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-edmonds-karp",
     question: "Hva er kjøretiden til Edmonds-Karp som øvre grense med nabolister når $V=O(E)$?",
     answer: "$O(VE^2)$",
-    distractors: ["$O(V+E)$", "$O(E\\lg V)$", "$O(V)$"],
+    originalExplanation: "Høyst $O(VE)$ forøkninger krever ett lineært stisøk hver.",
     example: "korteste reststi → én mettet kant",
     caption: "Når samme rettede kant mettes igjen, må avstanden til enden ha økt etter omvendt bruk.",
     steps: [
@@ -2160,7 +2160,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-min-cut",
     question: "Hva er kjøretiden til Minimum cut i verste tilfelle for å finne nodesidene fra et ferdig restnett med maksimal flyt og nabolister?",
     answer: "$\\Theta(V+E)$",
-    distractors: ["$\\Theta(V^2)$", "$\\Theta(VE)$", "$\\Theta(V+E\\lg V)$"],
+    originalExplanation: "Nodene som kan nås fra kilden, utgjør den ene siden.",
     example: "s når a og b → resten på t-siden",
     caption: "Ved maksimal flyt finnes ingen reststi fra s til t.",
     steps: [
@@ -2175,7 +2175,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-bipartite-matching",
     question: "Hva er kjøretiden til Maximum bipartite matching som øvre grense med Ford-Fulkerson på det vanlige enhetskapasitetsnettet med $V$ noder og $E$ kanter etter reduksjonen?",
     answer: "$O(VE)$",
-    distractors: ["$O(V+E)$", "$O(E\\lg V)$", "$O(V\\lg(E+1))$"],
+    originalExplanation: "Hver forøkning gir én ny match, og det kan være høyst $V$ av dem.",
     example: "s → venstre → høyre → t",
     caption: "Enhetskapasitet gir ett ekstra matchet par per vellykket forøkning.",
     steps: [
@@ -2190,7 +2190,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-ford-fulkerson-rational",
     question: "Hva er kjøretiden til Ford-Fulkerson som øvre grense med rasjonale kapasiteter, $V=O(E)$ og positiv maksimal flyt $\\lvert f^*\\rvert$, når $D$ er en fellesnevner?",
     answer: "$O(ED\\lvert f^*\\rvert)$",
-    distractors: ["$O(E\\lvert f^*\\rvert)$", "$O(ED)$", "$O(D\\lvert f^*\\rvert)$"],
+    originalExplanation: "Ganger vi kapasitetene med $D$, får vi heltall og maksimal flyt $D\lvert f^*\rvert$.",
     example: "1/2, 2/3 → gang med 6 → 3, 4",
     caption: "Skaler alle kapasitetene med en fellesnevner $D$.",
     steps: [
@@ -2207,7 +2207,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-short-path",
     question: "Hva er kjøretiden til Verify-Short-Path i verste tilfelle for et sertifikat med $n$ noder og konstant tid per kantoppslag?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Hvert nabopar i sertifikatet sjekkes.",
     example: "s → a → b → t",
     caption: "En påstått kort vei med fire noder har tre nabokanter.",
     steps: [
@@ -2222,7 +2222,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-find-shortest-path",
     question: "Hva er kjøretiden til Find-Shortest-Path som øvre grense for lineært terskelsøk med $V$ noder når hvert Find-Path-kall tar $T(V,E)\\ge 1$ tid?",
     answer: "$O(VT(V,E))$",
-    distractors: ["$O(T(V,E))$", "$O((\\lg V)T(V,E))$", "$O(V)$"],
+    originalExplanation: "Opptil $V$ terskler prøves, med ett kall per terskel.",
     example: "terskel 0 → 1 → 2 → …",
     caption: "Hvis første mulige vei har lengde 3, må de tre lavere tersklene prøves først.",
     steps: [
@@ -2237,7 +2237,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-long-path",
     question: "Hva er kjøretiden til Verify-Long-Path i verste tilfelle for et sertifikat med $n$ noder og konstant tid per kantoppslag?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(1)$", "$\\Theta(\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Hvert nabopar i sertifikatet sjekkes.",
     example: "s → a → b → t",
     caption: "Et sertifikat med fire noder må ha minst terskelens antall kanter.",
     steps: [
@@ -2252,7 +2252,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-weighted-threshold-search",
     question: "Hva er den strammeste oppgitte øvre grensen for kjøretiden til Find-Shortest-Weighted-Path for antall terskelsøk, med positiv heltallsvekt $w(p)$ som øvre grense?",
     answer: "$O(\\lg(1+w(p)))$",
-    distractors: ["$O(1)$", "$O(w(p))$", "$O(w(p)\\lg(1+w(p)))$"],
+    originalExplanation: "Hvert steg halverer intervallet av mulige vekter.",
     example: "0…31 → halvpart → … → én terskel",
     caption: "Med heltallsterskler kan man halvere intervallet etter hvert svar.",
     steps: [
@@ -2269,7 +2269,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-clique",
     question: "Hva er kjøretiden til CLIQUE i verste tilfelle for å sjekke kantene i et sertifikat med $k$ ulike noder og en nabomatrise?",
     answer: "$\\Theta(k^2)$",
-    distractors: ["$\\Theta(k)$", "$\\Theta(k\\lg k)$", "$\\Theta(k^3)$"],
+    originalExplanation: "Hvert av de $\binom{k}{2}$ nodeparene sjekkes.",
     example: "a–b, a–c, b–c",
     caption: "Tre sertifikatnoder gir tre uordnede par å sjekke.",
     steps: [
@@ -2284,7 +2284,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-vertex-cover",
     question: "Hva er kjøretiden til VERTEX-COVER i verste tilfelle for å sjekke alle kantene i en kantliste mot en ferdig markering av valgte noder?",
     answer: "$\\Theta(1+E)$",
-    distractors: ["$\\Theta(1+\\lg(1+E))$", "$\\Theta((1+E)^2)$", "$\\Theta(2^E)$"],
+    originalExplanation: "Hver kant sjekkes for minst ett markert endepunkt.",
     example: "kant (u,v) → markert u eller v?",
     caption: "Markeringen av valgte noder er allerede klar.",
     steps: [
@@ -2299,7 +2299,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-ham-cycle",
     question: "Hva er kjøretiden til HAM-CYCLE i verste tilfelle for å sjekke en rundtur med $V$ noder, nabomatrise og en boolsk tabell for besøk?",
     answer: "$\\Theta(V)$",
-    distractors: ["$\\Theta(\\lg V)$", "$\\Theta(V\\lg V)$", "$\\Theta(V^2)$"],
+    originalExplanation: "Kontroller hver node og hver kant langs rundturen én gang.",
     example: "a → b → c → a",
     caption: "Hver node skal finnes én gang, og siste kant skal gå tilbake til start.",
     steps: [
@@ -2314,7 +2314,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-tsp",
     question: "Hva er kjøretiden til TSP i verste tilfelle for å kontrollere en oppgitt rundtur med $V$ noder, vektmatrise og en boolsk tabell for besøk?",
     answer: "$\\Theta(V)$",
-    distractors: ["$\\Theta(\\lg V)$", "$\\Theta(V\\lg V)$", "$\\Theta(V^2)$"],
+    originalExplanation: "Hver node sjekkes, og hver etappe legges til i summen.",
     example: "2 + 6 + 3 → 11",
     caption: "Tre etapper med slike vekter gir en samlet distanse på 11.",
     steps: [
@@ -2329,7 +2329,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-circuit-sat",
     question: "Hva er kjøretiden til CIRCUIT-SAT i verste tilfelle for å evaluere en tilordning i en krets med $n$ porter med konstant antall innganger, gitt i topologisk rekkefølge?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "Hver port evalueres med allerede beregnede innganger.",
     example: "innganger → AND → NOT → utgang",
     caption: "Evaluer AND før NOT når NOT bruker resultatet fra AND.",
     steps: [
@@ -2344,7 +2344,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-sat",
     question: "Hva er kjøretiden til SAT i verste tilfelle for å evaluere en gitt tilordning i et formeltre med $n$ noder og konstant antall barn per node?",
     answer: "$\\Theta(n)$",
-    distractors: ["$\\Theta(\\lg n)$", "$\\Theta(n\\lg n)$", "$\\Theta(n^2)$"],
+    originalExplanation: "En gjennomgang fra bladene opp evaluerer hver node én gang.",
     example: "X ∧ ¬Y",
     caption: "Evaluer X og Y med den gitte tilordningen. Evaluer så negasjonen og konjunksjonen.",
     steps: [
@@ -2359,7 +2359,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-3cnf-sat",
     question: "Hva er kjøretiden til 3-CNF-SAT i verste tilfelle for å sjekke en gitt tilordning mot $m$ klausuler med tre literaler hver?",
     answer: "$\\Theta(m)$",
-    distractors: ["$\\Theta(\\lg m)$", "$\\Theta(m\\lg m)$", "$\\Theta(m^2)$"],
+    originalExplanation: "Hver klausul trenger høyst tre oppslag.",
     example: "klausul 1 ∧ klausul 2 ∧ …",
     caption: "En klausul med tre literaler sjekkes med høyst tre oppslag.",
     steps: [
@@ -2374,7 +2374,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-subset-sum",
     question: "Hva er kjøretiden til SUBSET-SUM for å summere et sertifikat med $k$ oppgitte, gyldige indekser når hver addisjon tar konstant tid?",
     answer: "$\\Theta(k)$",
-    distractors: ["$\\Theta(\\lg k)$", "$\\Theta(k\\lg k)$", "$\\Theta(k^2)$"],
+    originalExplanation: "Ett tall legges til per indeks.",
     example: "indeksene 2, 5, 7 → én sum",
     caption: "Start fra 0 og les én verdi for hver av de gyldige indeksene.",
     steps: [
@@ -2389,7 +2389,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-subset-sum-table",
     question: "Hva er kjøretiden til SUBSET-SUM for tabellmetoden når input har $n$ ikke-negative heltall og positivt mål $t$?",
     answer: "$\\Theta(nt)$",
-    distractors: ["$\\Theta(n+t)$", "$\\Theta(n\\lg t)$", "$\\Theta(2^n)$"],
+    originalExplanation: "Tabellen behandler hver kombinasjon av et prefiks og en sum opp til $t$.",
     example: "prefikser 0…n × mål 0…t",
     caption: "Med tre tall og mål 5 undersøker algoritmen seks mulige delsummer per rad.",
     steps: [

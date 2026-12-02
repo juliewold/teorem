@@ -1,7 +1,7 @@
 # Læringshjelp for TDT4120
 
-Alle 157 kortene i den lokale forhåndsvisningen har samme kort-ID som i
-Supabase. Hvert kort har en utregning som åpnes etter at et svar er valgt.
+De 157 kortene lastes fra Supabase i den vanlige flashcard-visningen. De har
+en faglig utregning som åpnes etter at et svar er valgt.
 Eksempelspor for gjennomsnitt og forventning viser én kjøring. Utregningen
 etterpå forklarer hvilke input eller tilfeldige valg forventningen gjelder.
 
@@ -30,6 +30,18 @@ uforandret kort-ID følger det eksisterende kortsettet. Støttestoffet i 2a og
 | 13 | 4 | 4 | 1 | 4 |
 | 14 | 9 | 0 | 0 | 9 |
 | **Totalt** | **157** | **110** | **74** | **157** |
+
+## Integrasjon og administrasjon
+
+Læringshjelpen kobles til kortets eksisterende ID. Supabase leverer
+kortinnhold og progresjon via de vanlige tjenestene. Funksjonen krever ingen
+migrering, ny policy eller oppdatering av kortene i databasen.
+
+Admin → Flashcards redigerer kortene som før. Endringer i spørsmål eller
+fasit skjuler den tilhørende læringshjelpen for å unngå en utdatert
+utregning. En endret forklaring i Supabase brukes foran den visuelle
+forklaringen. Selve koblingene til pseudokode og simulering vedlikeholdes i
+kode per kort-ID.
 
 ## Dekning per forelesning
 

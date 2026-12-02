@@ -78,10 +78,6 @@ import { SubtopicPage } from "./pages/subjects/SubtopicPage/SubtopicPage";
 import { AdminConceptsPage } from "./pages/admin/AdminConceptsPage/AdminConceptsPage";
 
 // The lecture material is large, so its code is loaded only when a lecture page is opened.
-const FlashcardLearningPreview = import.meta.env.DEV
-  ? lazy(() => import("./pages/flashcards/FlashcardLearningPreview/FlashcardLearningPreview"))
-  : null;
-
 const ForelesningerPage = lazy(() =>
   import("./pages/subjects/ForelesningerPage/ForelesningerPage").then(module => ({ default: module.ForelesningerPage }))
 );
@@ -190,16 +186,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-
-        {FlashcardLearningPreview && (
-          <Route path="/fag/tdt4120/flashcards/laringshjelp" element={
-            <ProtectedRoute>
-              <Suspense fallback={<LoadingPlaceholder label="Laster læringshjelp…" />}>
-                <FlashcardLearningPreview />
-              </Suspense>
-            </ProtectedRoute>
-          } />
-        )}
 
         <Route
           path="/fag/:subjectId/flashcards/:topicId"
