@@ -14,8 +14,8 @@
 
 | Tema | Innhold |
 |---|---|
-| 1 Grådighet: hva er det? | Problemet (mynter), grådig valg, designmetoden, slik konstruerer du en grådig algoritme, motseksempler (mynter, verdi, tidsfrist, 0-1-ryggsekk) |
-| 2 Fraksjonell ryggsekk | Drinkproblemet (animasjon), problemet og løsningen, bytteargumentet |
+| 1 Grådighet: hva er det? | Problemet (mynter), grådig valg, designmetoden, slik konstruerer du en grådig algoritme, motseksempler (mynter, verdi, tidsfrist, 0-1-ryggsekken) |
+| 2 Fraksjonell ryggsekk | Drinkproblemet (simulering med flasker og glass), problemet og løsningen, bytteargumentet |
 | 3 Aktivitetsutvelgelse | Problemet, Greedy-Activity-Selector, bytteargumentet, Rec-Act-Sel, antenner: grådig test og binærsøk |
 | 4 Huffman-koder | Problemet (fast og variabel kodelengde), Decode-PFC, bygging av treet, bit, bevis |
 | 5 Øving 7 | Oppgavene fra øving 7 |
@@ -29,14 +29,14 @@ Stabil matching (Gale–Shapley) er ikke med. Det er ikke i G1–G4, og pensumhe
 |---|---|---|---|
 | G1 ! | Forstå designmetoden grådighet | Dekket | Tema 1: designmetoden og fremgangsmåten i seks steg. Tema 6 |
 | G2 ! | Forstå grådighetsegenskapen (the greedy-choice property) | Dekket | Tema 1: snubletråden og motseksemplene. Tema 2: bytte. Tema 3: bytte mot a1. Tema 4: Huffman-korrekthet |
-| G3 | Forstå eksemplene aktivitetsutvelgelse og det kontinuerlige ryggsekkproblemet | Dekket | Tema 2 (drinkproblemet og simuleringen). Tema 3 (simulering og bytte) |
+| G3 | Forstå eksemplene aktivitetsutvelgelse og det kontinuerlige ryggsekkproblemet | Dekket | Tema 2 (drinkproblemet og fraksjonell ryggsekk med simulering). Tema 3 (simulering og bytte) |
 | G4 | Forstå Huffman og Huffman-koder | Dekket | Tema 4: problemet, Decode-PFC, bygging, bit og beviset i sammenleggbar boks |
 
 **Overordnede og generelle mål.** Z1–Z10 gjelder hver algoritme: input og output er skrevet i hver simulering, og pseudokoden er lysarkenes. Z4 (korrekthet) er dekket av bytte- og forsprangsargumentene og beviset for Huffman.
 
 - X4 (analysere korrekthet og effektivitet): dekket av kjøretidene og bevisene.
 - X5 (formulere problemer): dekket av designmetoden og av omskrivingen til ja/nei-spørsmål i tema 1 og 3.
-- X6 (konstruere nye effektive algoritmer, !): «Slik konstruerer du en grådig algoritme» i tema 1 er ny. Den gir fem steg, med motseksempel og bytte. Antennene i tema 3 viser en konstruksjon fra ende til ende: ja/nei-test, grådig sjekk og binærsøk, med kjøretid Θ(n lg m). Studenten skal kunne bruke samme mønster på en ny oppgave.
+- X6 (konstruere nye effektive algoritmer, !): «Slik konstruerer du en grådig algoritme» i tema 1 gir fem steg, med motseksempel og bytte. Antennene i tema 3 viser en konstruksjon fra ende til ende: ja/nei-test, grådig sjekk og binærsøk, med kjøretid Θ(n lg m). Studenten skal kunne bruke samme mønster på en ny oppgave.
 - X7 og X8: øvingene og eksamenskortene.
 
 **Eksamenskort (`eksamen/lec7-kort.tsx`) og øvingskort**
@@ -54,26 +54,33 @@ Stabil matching (Gale–Shapley) er ikke med. Det er ikke i G1–G4, og pensumhe
 | `o7-9` | Vasking av hotellrom | 5 (øving) | Kontrollert mot øving 7, oppgave 9 og `lf-07`. Svaret er nei, med motseksemplet (8, 3), (11, 8), (7, 2), (4, 3) og optimum ⟨4, 3, 1⟩. Mønsteret er i tema 1 («Tidsfrist») |
 | `o7-13`, `o7-14`, `o7-15` | Huffman | 5 (øving) | Dekket av tema 4 |
 
-Kortene er ikke flyttet i denne runden.
+**Implementasjon**
 
-**Endringer i denne runden**
-- Huffman-simuleringen bruker fire tegn (A 5, B 9, C 12, D 35). Algoritmen har tre sammenslåinger, og treet og kø-visningen passer på én skjerm. Eksamenskortene beholder sine egne tall.
-- Decode-PFC bruker bitstrengen for DACB, som følger samme tre.
-- Problemfiguren for Huffman bruker de fire tegnene: fast lengde 122 bit, variabel lengde 101 bit.
-- Fargene er samlet i én palett (`VCOL7`). Hver variabel har sin egen fargefamilie. Blå og turkis brukes ikke i samme simulering. Gul er bare for aktivt steg.
-- Pseudokode, variabelpanel, figur og gul forklaring bruker samme farge for samme variabel. Legacy-klassene i `lec7.css` er oppdatert til samme palett, og den gule boksen har mørke varianter av variabelfargene.
-- Huffman: `Extract-Min` viser køen etter uttaket, og de utdratte nodene vises i x- og y-rollen. Sammenslåtte noder dempes.
-- Nye tekster: motseksempler med verdi og tidsfrist (samme tall som øvingen), «Slik konstruerer du en grådig algoritme», og antenneseksjonen med figur.
+- Simuleringene bruker én rollepalett (`CHIP7` i `forelesning-07/lec7-farger.tsx`). Figur, pseudokode, variabelpanel, tabell og gul boks leser fargene fra samme sted. Ord direkte på sidens bakgrunn bruker `--t7-*`-variabler, som er lysere i mørk modus.
+- Layouten følger Insertion-Sort: figur og knapper til venstre, og pseudokode, variabelpanel og gul boks til høyre. Simuleringer uten pseudokode (drink og fraksjonell ryggsekk) har samme høyre kolonne, med variabelpanel, gul boks og en liten tabell der det trengs.
+- Alle simuleringer har et sluttsteg med «Ferdig!» i gul boks, grønt endelig resultat og siste utførte kodelinje.
+- Drinkproblemet viser faktiske liter i flaskene, som tømmes etter hvert som glasset fylles. Fraksjonell ryggsekk viser sekken og gjenstandene på samme kilo-skala, hel gjenstand som ensfarget og brøkdelen stripet. Decode-PFC viser bitstrengen som en rad med brikker, og kanten som følges, noden vi kommer til og tegnet som skrives ut i samme steg.
+- Huffman bruker fire tegn (A 5, B 9, C 12, D 35), slik at algoritmen og treet får plass på én skjerm. Eksamenskortene beholder sine egne tall.
+- Decode-PFC bruker bitstrengen for DACB (101000011), som følger samme tre som Huffman-simuleringen.
+- Gul forklaringsboks: alle variabler, verdier, indekser og gjenstander har rollefarge. Sanne sammenligninger er grønne og falske røde. Kontrollmetoden er beskrevet i den visuelle standarden, avsnitt 33.
 
 **Avvik**
-- Fraksjonell ryggsekk har ingen Mac-kodevindu, fordi lysarkene ikke har pseudokode for den.
-- Gale–Shapley er ikke med, og det er riktig etter pensumheftet.
-- Mørk modus er kontrollert for Huffman, Decode-PFC og aktivitetsutvelgelse (overlapp og høyde i alle steg, og visuelt for Huffman og Decode-PFC). Drinkproblemet og fraksjonell ryggsekk er ikke kontrollert i mørk modus etter fargeendringene.
-- 375 px er ikke kontrollert.
-- CLRS 15.1 og 15.3 er ikke lest i detalj.
-- Konsollen: feilmeldinger i nettleseren etter siste endring kan ikke skilles fra gamle hot-reload-meldinger. Simuleringene rendres uten feil, og det er ingen nye feil i Huffman og Decode-PFC.
 
-**Kontroll (nettleser, Mac 1440 × 900)**
-- Overlapp og kutting: ingen funn i alle steg i drinkproblemet, fraksjonell ryggsekk, aktivitetsutvelgelse, Decode-PFC og Huffman.
-- Høyder, stabile i alle steg: drinkproblemet 512 px, fraksjonell ryggsekk 590 px, aktivitetsutvelgelse 567 px, Decode-PFC 553 px, Huffman 623 px.
-- `npm run build`, `npm run lint` (0 feil, de samme fire advarslene som før, i forelesning 1 og 3) og `npm test` (113 av 113) er grønne etter siste endring.
+- Drinkproblemet og fraksjonell ryggsekk har ingen pseudokode, fordi lysarkene ikke har pseudokode for dem.
+- Gale–Shapley er ikke med, og det er riktig etter pensumheftet.
+- Huffman-simuleringen bruker fire tegn i stedet for lysarkenes seks (A–F). Det er en forenkling for å få algoritmen og treet på én skjerm.
+- Aktivitetsutvelgelse bruker lysarkets data: starttiden til a8 er 8 i lysarkene, mens CLRS 15.1 har 7. Lysarkets verdi er valgt, og avviket er kjent.
+- CLRS 15.1 og 15.3 er ikke lest i detalj.
+- De statiske figurene (mynter, bytteargument, tidslinjer, antenner) er ikke simuleringer, og de bruker ikke rollepaletten fullt ut.
+- Enheter (l, kr, kg) i den gule boksen er vanlig tekst, ikke fargekodet.
+
+**Kontroll (nettleser, Mac 1440 × 900, lys og mørk modus, siste versjon)**
+
+- Overlapp, kutt og vannrett scrolling: ingen funn i noen av stegene.
+- Rollefarger: ingen konflikter mellom figur, pseudokode, variabelpanel, tabell og gul boks i noen av stegene.
+- Gul boks, lest som tekst: ingen variabler, verdier eller indekser står som vanlig tekst. Det som gjenstår er enheter og ordet «i».
+- Høyder, stabile i alle steg: drinkproblemet 459 px, fraksjonell ryggsekk 458 px, aktivitetsutvelgelse 551 px, Decode-PFC 525 px, Huffman 612 px.
+- Liggende iPad (1180 px) og stående telefon (375 px), siste versjon: ingen overlapp, ingen kutt, ingen vannrett scrolling og ingen rollefargekonflikter på alle tre sidene. Høyder i iPad-visning: drinkproblemet 423 px, fraksjonell ryggsekk 444 px, aktivitetsutvelgelse 551 px, Decode-PFC 565 px, Huffman 612 px.
+- `npm test`: 113 av 113 grønne.
+- `npm run build`: grønn.
+- `npm run lint`: 10 feil og 4 advarsler, alle i filer utenfor forelesning 7. Feilene er i `src/components/auth/ContentAccess/ContentAccess.tsx`, `src/components/subjects/SubjectNavigation/SubjectBackContext.tsx` og `src/components/subjects/SubjectNavigation/SubjectNavigation.tsx`. Advarslene er i `forelesning-01/lec1-temaer.tsx` (2) og `forelesning-03/lec3-rectree.tsx` og `lec3-splitt-og-hersk.tsx` (1 hver). Forelesning 7 har ingen lint-feil.
