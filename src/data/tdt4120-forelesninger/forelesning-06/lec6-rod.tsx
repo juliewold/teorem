@@ -161,21 +161,21 @@ function lagSteg(memo) {
       out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: [], skipped: [], cache: { ...cache }, active: e.id,
         stav: { n: e.n, i: null, rest: null, t: null, best: null, rv: null },
         line: e.n === 0 ? (memo ? 3 : 1) : (memo ? 5 : 3), vars: [["n", e.n]],
-        eq: e.n === 0 ? "n = 0: ingen stav igjen" : `CUT-ROD(p, ${e.n}) kalles`,
-        txt: e.n === 0 ? "Grunntilfelle: returnerer 0." : `Staven er ${e.n} cm. Vi prøver kutt i = 1, 2, … , ${e.n}.` });
+        eq: e.n === 0 ? "n = 0: ingen stav igjen" : `CUT-ROD(p, {{n:${e.n}}}) kalles`,
+        txt: e.n === 0 ? "Grunntilfelle: returnerer 0." : `Staven er {{n:${e.n}}} cm. Vi prøver kutt {{i:1}} til {{i:${e.n}}}.` });
     } else if (e.type === "hit") {
       states[e.id] = "hit";
       vals[e.id] = e.v;
       out.push({ mode: "memo", tree: { ...states }, vals: { ...vals }, hitIds: hitIds.filter(x => Object.keys(states).map(Number).includes(x)), skipped: [], cache: { ...cache }, active: e.id,
         stav: { n: e.n, i: null, rest: null, t: null, best: null, rv: null },
         line: 1, vars: [["n", e.n], ["q", e.v]],
-        eq: `n = ${e.n} er i cachen`, txt: `Vi bruker det lagrede svaret: ${e.v} kr. Ingen nye kall under denne noden.` });
+        eq: `{{n:${e.n}}} er i cachen`, txt: `Det lagrede svaret er {{q:${e.v}}} kr. Ingen nye kall.` });
     } else if (e.type === "cand") {
       out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: [], skipped: [], cache: { ...cache }, active: e.id,
         stav: { n: e.n, i: e.i, rest: e.n - e.i, t: e.t, best: null, rv: e.rv },
         line: 5, vars: [["n", e.n], ["i", e.i], ["t", e.t], ["q", e.q]],
-        eq: `i = ${e.i}: t = p[${e.i}] + r = ${P[e.i]} + ${e.rv} = ${e.t}`,
-        txt: `Kuttet ${e.i} cm gir ${P[e.i]} kr. Resten, ${e.n - e.i} cm, er verdt ${e.rv} kr. Beste så langt: ${e.q} kr.` });
+        eq: `{{i:${e.i}}}: {{t:${e.t}}} = {{p:${P[e.i]}}} + {{r:${e.rv}}}`,
+        txt: `Kutt {{i:${e.i}}} cm gir {{p:${P[e.i]}}} kr. Resten er verdt {{r:${e.rv}}} kr. Beste til nå: {{q:${e.q}}} kr.` });
     } else if (e.type === "ret") {
       states[e.id] = "done";
       vals[e.id] = e.v;
@@ -186,15 +186,15 @@ function lagSteg(memo) {
         out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: [], skipped: [], cache: { ...cache }, active: e.id,
           stav: { n: e.n, i: e.best, rest: e.n - e.best, t: e.v, best: e.best, rv: null },
           line: memo ? 10 : 7, vars: [["n", e.n], ["q", e.v]],
-          eq: `q = ${e.v}: beste kutt er ${e.best} cm`,
-          txt: `Vi returnerer ${e.v} kr. Kuttet ${e.best} cm gir den beste prisen.` });
+          eq: `{{q:${e.v}}}: beste kutt er {{i:${e.best}}} cm`,
+          txt: `Returnerer {{q:${e.v}}} kr. Kutt {{i:${e.best}}} cm gir den beste prisen.` });
       }
     }
   });
   out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: memo ? hitIds : [], skipped: memo ? skipped : [], cache: { ...cache }, active: 0,
     stav: { n: N, i: 2, rest: 2, t: 10, best: 2, rv: 5 }, line: memo ? 10 : 7, vars: [["n", N], ["q", 10]],
     eq: memo ? `${Object.keys(cache).length} utregninger, ${hitIds.length} oppslag` : `${TREE.length} kall`,
-    txt: memo ? "Hvert delproblem regnes ut én gang. De stiplede nodene ble aldri besøkt." : "Svaret for en stav på 4 cm er 10 kr: kutt 2 cm og 2 cm, og 5 + 5 = 10." });
+    txt: memo ? "Hvert delproblem regnes ut én gang. De stiplede nodene ble aldri besøkt." : "Svaret er {{q:10}} kr: kutt {{i:2}} cm og {{i:2}} cm, med {{p:5}} + {{p:5}} = {{q:10}}." });
   return out;
 }
 const REC_STEG = lagSteg(false);
@@ -283,29 +283,29 @@ function buSteg() {
   out.push({ phase: "bu", r: [...r], s: [...sArr], cur: null, src: null, stav: { n: 0, i: null }, line: 2, vars: [], eq: "r[0] = 0", txt: "En stav på 0 cm er verdt 0 kr." });
   for (let j = 1; j <= N; j++) {
     let q = -Infinity, arg = 0;
-    out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: null }, line: 4, vars: [["j", j], ["q", "−∞"]], eq: `j = ${j}: vi regner ut r[${j}]`, txt: `Staven er ${j} cm. Vi prøver alle kutt i = 1 til ${j}.` });
+    out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: null }, line: 4, vars: [["j", j], ["q", "−∞"]], eq: `[[j:j]] = {{j:${j}}}: vi regner ut r[{{j:${j}}}]`, txt: `Staven er {{j:${j}}} cm. Vi prøver alle kutt {{i:1}} til {{i:${j}}}.` });
     for (let i = 1; i <= j; i++) {
       const t = P[i] + r[j - i];
       if (t > q) { q = t; arg = i; }
       out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: j - i, stav: { n: j, i, rest: j - i, rv: r[j - i], t }, line: 6, vars: [["j", j], ["i", i], ["t", t], ["q", q]],
-        eq: `i = ${i}: t = p[${i}] + r[${j - i}] = ${P[i]} + ${r[j - i]} = ${t}`,
-        txt: `Kuttet ${i} cm gir ${P[i]} kr, og resten ${j - i} cm er verdt ${r[j - i]} kr. Beste så langt: ${q} kr.` });
+        eq: `{{i:${i}}}: {{t:${t}}} = {{p:${P[i]}}} + {{r:${r[j - i]}}}`,
+        txt: `Kutt {{i:${i}}} cm gir {{p:${P[i]}}} kr. Resten er verdt {{r:${r[j - i]}}} kr. Beste til nå: {{q:${q}}} kr.` });
     }
     r[j] = q; sArr[j] = arg;
     out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: arg, rest: j - arg, rv: r[j - arg], t: q, best: arg }, line: 7, vars: [["j", j], ["q", q], ["i", arg]],
-      eq: `r[${j}] = ${q}, s[${j}] = ${arg}`, txt: `Beste første kutt for ${j} cm er ${arg} cm. Verdien står nå i tabellen.` });
+      eq: `[[r:r]][{{j:${j}}}] = {{r:${q}}}, [[s:s]][{{j:${j}}}] = {{s:${arg}}}`, txt: `Beste første kutt for {{j:${j}}} cm er {{i:${arg}}} cm.` });
   }
   const bits = [];
   let n = N;
-  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [], n, line: "p1", vars: [["n", n]], eq: `Utskrift: n = ${n}`, txt: "Vi henter ut bitene med s, fra hele staven." });
+  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [], n, line: "p1", vars: [["n", n]], eq: `Utskrift: {{n:${n}}}`, txt: "Vi henter ut bitene med s, fra hele staven." });
   while (n > 0) {
     const b = sArr[n];
     bits.push(b);
-    out.push({ phase: "print", r: [...r], s: [...sArr], cur: n, bits: [...bits], n, line: "p2", vars: [["n", n], ["s", b]], eq: `s[${n}] = ${b}`, txt: `Første bit er ${b} cm. Den skrives ut.` });
+    out.push({ phase: "print", r: [...r], s: [...sArr], cur: n, bits: [...bits], n, line: "p2", vars: [["n", n], ["s", b]], eq: `[[s:s]][{{n:${n}}}] = {{s:${b}}}`, txt: `Første bit er {{s:${b}}} cm. Den skrives ut.` });
     n = n - b;
-    out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n, line: "p3", vars: [["n", n]], eq: `n = ${n + b} − ${b} = ${n}`, txt: n > 0 ? `Igjen er ${n} cm.` : "Ingen rest. Ferdig." });
+    out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n, line: "p3", vars: [["n", n]], eq: `{{n:${n + b}}} − {{s:${b}}} = {{n:${n}}}`, txt: n > 0 ? `Igjen er ${n} cm.` : "Ingen rest. Ferdig." });
   }
-  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n: 0, line: null, vars: [], eq: `${bits.join(" + ")} cm gir ${r[N]} kr`, txt: `Prisene er ${bits.map(b => P[b]).join(" + ")} = ${r[N]} kr.` });
+  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n: 0, line: null, vars: [], eq: `${bits.join(" + ")} cm: {{r:${r[N]}}} kr`, txt: `Prisene er ${bits.map(b => P[b]).join(" + ")} = ${r[N]} kr.` });
   return out;
 }
 const BU = buSteg();

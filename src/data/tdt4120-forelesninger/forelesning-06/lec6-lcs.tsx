@@ -69,24 +69,24 @@ function fyllSteg() {
   const out = [];
   const known = {};
   for (let i = 0; i <= M; i++) for (let j = 0; j <= NN; j++) if (i === 0 || j === 0) known[i + "," + j] = true;
-  out.push({ known: { ...known }, cur: null, src: [], arrow: null, path: [], printed: null, line: 3, vars: [], eq: "Rad 0 og kolonne 0 er 0", txt: "Et tomt prefiks gir ingen felles tegn." });
+  out.push({ known: { ...known }, cur: null, src: [], arrow: null, path: [], printed: null, line: 3, vars: [], eq: "Rad 0 og kolonne 0 er {{c:0}}", txt: "Et tomt prefiks gir ingen felles tegn." });
   for (let i = 1; i <= M; i++) for (let j = 1; j <= NN; j++) {
     const xl = X[i - 1], yl = Y[j - 1], v = C[i][j], ar = B[i][j];
     let src, eq, txt, line;
     if (ar === "↖") {
       src = [[i - 1, j - 1]];
       line = 9;
-      eq = `${xl} = ${yl}: c(${i},${j}) = c(${i - 1},${j - 1}) + 1 = ${C[i - 1][j - 1]} + 1 = ${v}`;
-      txt = `Like tegn. Vi legger til ett og henter svaret fra c(${i - 1},${j - 1}).`;
+      eq = `{{X:${xl}}} = {{Y:${yl}}}: [[c:c]]({{pi:${i}}},{{pj:${j}}}) = {{c:${C[i - 1][j - 1]}}} + 1 = {{c:${v}}}`;
+      txt = `Like tegn. Legg til 1 til svaret diagonalt oppe til venstre.`;
     } else {
       src = [[i - 1, j], [i, j - 1]];
       line = ar === "↑" ? 12 : 14;
-      eq = `${xl} ≠ ${yl}: c(${i},${j}) = max(${C[i - 1][j]}, ${C[i][j - 1]}) = ${v}`;
+      eq = `{{X:${xl}}} ≠ {{Y:${yl}}}: [[c:c]] = max({{c:${C[i - 1][j]}}}, {{c:${C[i][j - 1]}}}) = {{c:${v}}}`;
       txt = ar === "↑" ? `Over er størst, så pilen ↑ peker opp.` : `Til venstre er størst eller like, så pilen ← peker til venstre.`;
     }
     out.push({ known: { ...known }, cur: [i, j], src, arrow: ar, path: [], printed: null, line, vars: [["i", i], ["j", j], ["x", xl], ["y", yl], ["c", v]], eq, txt });
     known[i + "," + j] = true;
-    out.push({ known: { ...known }, cur: null, src: [], arrow: null, path: [], printed: null, line: ar === "↖" ? 10 : ar === "↑" ? 13 : 15, vars: [["i", i], ["j", j], ["c", v]], eq: `c(${i},${j}) = ${v}, pil ${ar}`, txt: `Vi lagrer verdien og pilen i tabellen.` });
+    out.push({ known: { ...known }, cur: null, src: [], arrow: null, path: [], printed: null, line: ar === "↖" ? 10 : ar === "↑" ? 13 : 15, vars: [["i", i], ["j", j], ["c", v]], eq: `[[c:c]]({{pi:${i}}},{{pj:${j}}}) = {{c:${v}}}, pil ${ar}`, txt: `Vi lagrer verdien og pilen i tabellen.` });
   }
   return out;
 }
@@ -96,23 +96,23 @@ function utskriftSteg() {
   let i = M, j = NN;
   const printed = [];
   const path = [];
-  out.push({ known: null, cur: [i, j], src: [], arrow: null, path: [], printed: [], line: "p1", vars: [["i", i], ["j", j]], eq: `Start nederst til høyre: c(${i},${j}) = ${C[i][j]}`, txt: "Vi følger pilene tilbake. Hvert ↖ gir ett tegn i svaret." });
+  out.push({ known: null, cur: [i, j], src: [], arrow: null, path: [], printed: [], line: "p1", vars: [["i", i], ["j", j]], eq: `Start nederst til høyre: {{c:${C[i][j]}}}`, txt: "Vi følger pilene tilbake. Hvert ↖ gir ett tegn i svaret." });
   while (i > 0 && j > 0) {
     const ar = B[i][j];
     path.push([i, j, ar]);
     if (ar === "↖") {
       printed.unshift(X[i - 1]);
-      out.push({ known: null, cur: [i, j], src: [], arrow: ar, path: [...path], printed: [...printed], line: "p5", vars: [["i", i], ["j", j], ["x", X[i - 1]]], eq: `b(${i},${j}) = ↖: skriv ut ${X[i - 1]}`, txt: `${X[i - 1]} er med i svaret. Vi går til (${i - 1},${j - 1}).` });
+      out.push({ known: null, cur: [i, j], src: [], arrow: ar, path: [...path], printed: [...printed], line: "p5", vars: [["i", i], ["j", j], ["x", X[i - 1]]], eq: `{{X:${X[i - 1]}}} med, skriv ut`, txt: `${X[i - 1]} er med i svaret. Vi går til (${i - 1},${j - 1}).` });
       i--; j--;
     } else if (ar === "↑") {
-      out.push({ known: null, cur: [i, j], src: [], arrow: ar, path: [...path], printed: [...printed], line: "p7", vars: [["i", i], ["j", j]], eq: `b(${i},${j}) = ↑`, txt: `${X[i - 1]} droppes. Vi går opp til (${i - 1},${j}).` });
+      out.push({ known: null, cur: [i, j], src: [], arrow: ar, path: [...path], printed: [...printed], line: "p7", vars: [["i", i], ["j", j]], eq: `Pil ↑: dropp {{X:${X[i - 1]}}}`, txt: `${X[i - 1]} droppes. Vi går opp til (${i - 1},${j}).` });
       i--;
     } else {
-      out.push({ known: null, cur: [i, j], src: [], arrow: ar, path: [...path], printed: [...printed], line: "p8", vars: [["i", i], ["j", j]], eq: `b(${i},${j}) = ←`, txt: `${Y[j - 1]} droppes. Vi går til venstre til (${i},${j - 1}).` });
+      out.push({ known: null, cur: [i, j], src: [], arrow: ar, path: [...path], printed: [...printed], line: "p8", vars: [["i", i], ["j", j]], eq: `Pil ←: dropp {{Y:${Y[j - 1]}}}`, txt: `${Y[j - 1]} droppes. Vi går til venstre til (${i},${j - 1}).` });
       j--;
     }
   }
-  out.push({ known: null, cur: null, src: [], arrow: null, path: [...path], printed: [...printed], line: "p2", vars: [], eq: `Løsning: ${printed.join("")}, lengde ${printed.length}`, txt: `Tegnene står i riktig rekkefølge. Svaret er ${printed.join("")}.` });
+  out.push({ known: null, cur: null, src: [], arrow: null, path: [...path], printed: [...printed], line: "p2", vars: [], eq: `Løsning: {{c:${printed.length}}} tegn: ${printed.join("")}`, txt: `Tegnene står i riktig rekkefølge. Svaret er ${printed.join("")}.` });
   return out;
 }
 
