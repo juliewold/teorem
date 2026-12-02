@@ -5,6 +5,13 @@ import * as React from "react";
 import { WIN_VARS, colorWin } from "../forelesning-01/lec1-mac-kode";
 import { VCODE, WIN5 } from "./lec5-farger";
 
+// Farger variabler i kodelinjen, men ikke tekst i anførselstegn (for eksempel feilmeldinger som «key» i en streng).
+function colorCode(text, map) {
+  return String(text).split(/("[^"]*")/).map((seg, k) => (seg.length >= 2 && seg[0] === '"' && seg[seg.length - 1] === '"')
+    ? <span key={k}>{seg}</span>
+    : <React.Fragment key={k}>{colorWin(seg, map)}</React.Fragment>);
+}
+
 const dot = color => ({ width: 12, height: 12, borderRadius: "50%", background: color, display: "inline-block", flex: "0 0 auto" });
 
 export function Mac5({ lines, active: activeIn, next: nextIn, title = "Pseudokode", varColors = VCODE, winVars = WIN5, codeFont = 15, lineHeight = 1.6 }) {
@@ -29,7 +36,7 @@ export function Mac5({ lines, active: activeIn, next: nextIn, title = "Pseudokod
             <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 800 : 400, lineHeight }}>
               <div style={{ display: "flex", alignItems: "flex-start" }}>
                 <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: "var(--muted)", userSelect: "none" }}>{l.ln !== undefined ? l.ln : l.n}</span>
-                <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", paddingRight: 10 }}>{colorWin(l.t, varColors)}</span>
+                <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", paddingRight: 10 }}>{colorCode(l.t, varColors)}</span>
               </div>
               {nx && <div style={{ paddingLeft: 46, fontSize: 13, color: nx.c === "ja" ? "#86efac" : "#fca5a5" }}>→ {nx.tag || (nx.c === "ja" ? "sant" : "usant")}</div>}
             </div>

@@ -85,62 +85,9 @@ Kontrollen er gjort 2026-11-29, etter omarbeidingen av forelesning 5. Den følge
 - Balanserte søketrær (AVL og rød-svarte) gjennomgås ikke, fordi pensum bare krever E6 som setning.
 - BST-figuren plasserer nodene etter inorder-rekkefølge. Root står derfor ikke midt i bildet. Det er et valg for å vise at nøklene er sortert.
 
-## Oppdatering etter gjennomgang 2 (2026-11-29)
+## Status (2026-12-02)
 
-Julie gjennomgikk siden i nettleseren, og fant flere problemer. Disse er rettet i denne runden.
-
-**Endret**
-- **Oversikt:** Lange læringsmål brytes over flere linjer. Tabellen har klassen `goals`, og er kontrollert på 1440 px og 375 px uten horisontal scrolling.
-- **Tema 1:** Trebegreper er erstattet av sju statiske figurer (rot, forelder og barn, løv, intern node, deltre, dybde og høyde) med samme lille tre. Ingen simulering.
-- **Pekere (E3):** Ny figur som viser sammenhengen mellom det tegnede treet og postene med nøkkel og pekere, med fargematchende piler og forklaring av NIL. Første barn og neste søsken er med som lysark-stoff.
-- **Runde noder:** Trenoder er sirkler i heap-treet, BST og høydefiguren. Arrayelementer er firkanter, og indekser er piller.
-- **Algoritmeintro:** Teksten om hva algoritmen gjør, hvorfor, input, parametre, returnerer og endrer står på temasiden før simuleringen. Kallstripen i simuleringen er fjernet.
-- **Pseudokode:** Hele koden vises uten intern scrolling. Simuleringen er under 820 px høy på 1180 × 820.
-- **Steggrupper:** MAX-HEAPIFY, BUILD-MAX-HEAP, TREE-INSERT og HEAPSORT grupperer linjer som hører sammen. TREE-INSERT er nå 29 steg, mot 50 før.
-- **Plassering i BST:** Hver forelder står midt over barna sine. Løvene står i inorder-rekkefølge.
-
-**Feil som er rettet**
-- `$i$` og lignende ble vist som rå tekst i heap-introduksjonen og i Tree-Delete-notatet.
-- Enkelte læringsmål ble kuttet i oversikten.
-- Heapsort-linjen i tabellen i eksamensrepetisjonen sa Θ(n) i beste tilfelle, og er rettet til O(n) med unntak for like elementer.
-
-**Kontroll i nettleseren**
-- Actual nettside (`http://localhost:5182/studienotater/#/fag/tdt4120/forelesninger/f5`) er åpnet før endringer og etter hver endring.
-- Alle simuleringssteg er gjennomgått med automatisk overlapp- og kuttkontroll. Ingen funnet.
-- Temasidene er kontrollert på 1440 × 900 og 1180 × 820. Temasidene 1 og 2 og oversikten er også kontrollert på 375 px: ingen horisontal scrolling for hele siden. Utregningstabellene i sammenleggbare felt har fortsatt egen scrollbar på mobil, som før.
-- Konsollen viste ved siste sjekk bare gamle feilmeldinger fra en tidligere modulfeil. Ny sjekk etter fullstendig innlasting er ikke gjort.
-
-**Ikke gjort**
-- Kateter er fortsatt ikke undersøkt for forelesning 5.
-
-## Oppdatering etter visuell kvalitetssikring (2026-11-29)
-
-**Fargematching**
-- Hver variabel har én farge, som er den samme i pseudokoden, variabelpanelet, figuren, markørene, den gule boksen og algoritmeintroduksjonen. Tabellen står i `docs/visuell-standard-simulering.md`.
-- Rettet: `x` var rosa i pseudokoden, lilla i panelet og turkis i figuren. Nå er den rosa overalt.
-- Rettet: `m` i BUILD-MAX-HEAP var hvit i pseudokoden. Nå er den gul-amber overalt.
-- Når to variabler peker på samme plass eller node, vises begge som egne markører. Indekser i treet står som piller ved siden av noden.
-
-**Gul boks**
-- Tallene i forklaringene er tallbokser i variabelens farge. Forklaringene er korte, og sammenligninger og utregninger viser konkrete verdier.
-
-**Overlapp og kutting**
-- Pekerfiguren i tema 1 er tegnet på nytt. Overskriftene står inne i postene, og teksten under figuren har plass.
-- Automatisk overlapp- og kuttkontroll er kjørt for alle steg i alle simuleringer i forelesning 5. Ingen overlapp eller kutting ble funnet.
-- Automatisk fargekontroll er kjørt for alle steg. Ingen avvik ble funnet mellom pseudokode, variabelpanel og figur.
-
-**Kode og layout**
-- Pseudokodevinduet bryter lange linjer i stedet for å kutte dem. Høyre kolonne er bredere (440 px).
-- Alle simuleringer er under 820 px høye på liggende iPad (1180 × 820).
-- Simuleringene er gjennomgått i den faktiske nettsiden, i lys og mørk modus.
-
-**Kontroll**
-- `npm run build`, `npm test` (100/100) og `eslint` for forelesning 5 er kjørt. Konsollkontroll i nettleseren, med alle steg i temaene 2–5 gjennomgått: ingen feil. Serverlogg: ingen feil. Tema 1 (statiske figurer) er lastet uten feil.
-- Ikke gjort: Kateter er fortsatt ikke undersøkt for forelesning 5.
-
-## Status og gjenstående avvik (2026-11-29)
-
-**Status: godkjent av Julie 2026-11-29.**
+**Status: godkjent av Julie 2026-12-02 med dokumenterte avvik.**
 
 **Læringsmål: dekning og undervisningsdybde**
 - E1 (haug, MAX-HEAPIFY, BUILD-MAX-HEAP, prioritetskø): dekket med simuleringer. Min-heap nevnes i tekst. Build-Min-Heap og Min-Heap-Extract-Min er ikke simulert.
@@ -152,13 +99,20 @@ Julie gjennomgikk siden i nettleseren, og fant flere problemer. Disse er rettet 
 - Z1–Z10: Z1, Z2, Z9 og Z10 er dekket i tekst og innganger og utganger. Z3 og Z6 er dekket med simuleringer og kjøretider. Z4 er dekket for Heapsort og BST-innsetting. Z5 er dekket for Heapsort. Z8 er dekket med pekerfiguren.
 - X4 (korrekthet og effektivitet): dekket.
 
-**Gjenstående kontroller og avvik**
+**Visuelt (2026-12-02)**
+- Fargekontroll per steg i alle simuleringer og varianter i nettleseren. Samme rolle har samme tekst-, kant- og bakgrunnsfarge i figur, variabelpanel og gul boks.
+- Sluttsteget i hver simulering viser «Ferdig!», resultatet i grønt, siste aktive kodelinje og korrekt sluttilstand. Returnert verdi i heap-uttaket vises i egen boks.
+- Bytt-oransje brukes i figur og forklaring. Variabelpanelet beholder variabelens egen rollefarge.
+- Høyden er stabil i alle steg. Ved 1440 × 900 er simuleringene 665–740 px høye. Det er over målet på ca. 600 px, og er godkjent slik.
+- Konsollen er ren i nettleseren.
+
+**Gjenstående avvik**
+- `bytt` (oransje) og `y` (brun) brukes i samme steg i prioritetskøen. Avviket er kjent fra forelesning 10.
+- Trenoder er runde, mens verdibokser i tekst er firkanter. Dette følger standarden for trær.
+- Overlappskriptet er ikke kjørt i denne runden. Overlapp er vurdert visuelt på utvalgte steg.
 - Kateter er ikke undersøkt for forelesning 5. Ingen videolenke er lagt inn.
-- Visuell kontroll: alle steg er kontrollert automatisk for farger, overlapp og kutting. Skjermbilder er tatt av et utvalg steg, ikke alle. Lys og mørk modus er ikke automatisk kontrollert for alle steg; mørk modus er sjekket visuelt på utvalgte steg og figurer.
 - Eksterne visualiseringer: VisuAlgo heap og USFCA Galles HeapSort er åpnet. Oakland-demoen, en BST-visualiserer og OpenDSA-øvelsen er funnet, men ikke åpnet. AlgoMonster ga ingen treff.
 - Eksamen: 2025 aug. oppg. 4 er lagt inn. De andre eksamenskortene er kontrollert mot løsningsforslagene.
 - Øvinger: øving 4 oppgave 22 (`o4-22`) ligger fortsatt i filen med forelesning 5, men vises ikke i temaene. Den hører til sorteringsgrensen i forelesning 4, og bør flyttes der etter Julies valg. Øving 5 oppgave 16, 17, 20, 23 og 24–27 er utelatt av grunnene som står over.
-- Oversikten: læringsmåltabellen er endret i delt stil (`forelesninger.css`). Forelesning 4 får samme layout, men innholdet er uendret.
 - Forelesning 4 har kallstripe inne i simuleringen, mens forelesning 5 har algoritmeintroduksjonen utenfor. Forelesning 4 er ikke endret, og kan samordnes senere.
 - Pensumkontrollen for forelesning 1, 3 og 4 er ikke gjort på nytt i denne runden.
-

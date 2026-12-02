@@ -94,7 +94,7 @@ const HT_STEPS = [
   { line: null, eq: "Høyde = lengste vei fra roten", txt: "To søketrær med samme 5 nøkler. Venstre: satt inn i sortert rekkefølge. Høyre: satt inn i balansert rekkefølge.", vars: [], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: false, pathA: [], pathB: [] } },
   { line: null, eq: "h = 4", txt: "Venstre tre er en kjede. Den lengste veien går gjennom alle nodene, med 4 kanter. Søk kan ta 5 steg.", vars: [["h", 4, "k"]], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: true, pathA: [1, 2, 3, 4, 5], pathB: [] } },
   { line: null, eq: "h = 2", txt: "Høyre tre har lengste vei 3 → 1 → 2, med 2 kanter. Søk tar høyst 3 steg.", vars: [["h", 2, "k"]], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: true, pathA: [1, 2, 3, 4, 5], pathB: [3, 1, 2] } },
-  { line: null, eq: "Θ(n) mot Θ(lg n)", txt: "Søk tar Θ(h). Sortert innsetting gir Θ(n). Et balansert tre gir Θ(lg n), og tilfeldig innsetting gir også Θ(lg n) forventet.", vars: [], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: true, pathA: [1, 2, 3, 4, 5], pathB: [3, 1, 2] } }
+  { line: null, final: true, eq: "Θ(h) for søk", txt: "Søk tar Θ(h). Sortert innsetting gir Θ(n), og balansert innsetting gir Θ(lg n).", vars: [], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: true, pathA: [1, 2, 3, 4, 5], pathB: [3, 1, 2] } }
 ];
 export function SimHeight() {
   return (

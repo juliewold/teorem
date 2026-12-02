@@ -13,7 +13,12 @@ export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400,
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
-  const active = Array.isArray(st.line) ? st.line.map(String) : st.line != null && st.line !== "" ? [String(st.line)] : [];
+  // Siste steg («Ferdig!») har ingen egen kodelinje. Da står den siste aktive linjen fortsatt markert.
+  let lin = st.line;
+  if (st.final) for (let j = cur; (lin === null || lin === undefined || lin === "") && j > 0; j--) lin = steps[j - 1].line;
+  let active = Array.isArray(lin) ? lin.map(String) : lin != null && lin !== "" ? [String(lin)] : [];
+  // Sluttsteget markerer bare én linje: den siste som ble utført.
+  if (st.final && active.length > 1) active = [active[active.length - 1]];
   const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
@@ -32,11 +37,16 @@ export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400,
           </div>
           {!noCode && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
             <div style={{ marginTop: 6 }}>
-              <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={varColors} winVars={winVars} codeFont="clamp(12px, 2.4vw, 15px)" />
+              <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={varColors} winVars={winVars} codeFont={13} lineHeight={1.35} />
             </div>
           )} />}
-          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel5 vars={s.vars} desc={desc} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox5 st={s} minH={minYellow} />} />
+          {/* Variabelpanelet og den gule boksen står i samme reserverte felt, så det ikke blir tomrom mellom dem. */}
+          <ReservertHoyde steg={steps} st={st} vis={s => (
+            <div>
+              <VarsPanel5 vars={s.vars} desc={desc} />
+              <YellowBox5 st={s} minH={minYellow} />
+            </div>
+          )} />
           {st.counters && st.counters.length > 0 && (
             <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
               {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
