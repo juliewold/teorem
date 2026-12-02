@@ -4,7 +4,7 @@
 // Pseudokodene er lysarkenes (forelesn09_kort), linje for linje.
 import * as React from "react";
 import { Sim9, G9, EX_V, EX_POS, EX_E, EX_W, EX_ADJ, EX_SORTED, MST_VEKT, compColor } from "./lec9-felles";
-import { VCOL9, EDGE9, COMP9, TabellBox9, Rekke9, lt9 } from "./lec9-farger";
+import { VCOL9, VT9, CHIP9, EDGE9, COMP9, Pill9, tint9, TabellBox9, Rekke9, lt9 } from "./lec9-farger";
 
 const INF = "∞";
 const kd = k => (k === Infinity || k === undefined || k === null ? "∞" : k);
@@ -12,47 +12,63 @@ const sumW = edges => edges.reduce((s, [a, b]) => s + EX_W(a, b), 0);
 const setStr = arr => (arr.length ? "{" + arr.join(", ") + "}" : "∅");
 
 // ---------- Disjunkte mengder: skog med foreldrepekere ----------
-// Faste plasser for nodene. Pekerne er linjer fra en node til forelderen, og roten har ingen linje.
-const DS_POS = { A: [84, 100], B: [170, 38], C: [256, 100], D: [226, 196], E: [114, 196] };
+// Roten står øverst, og barna ligger under foreldrene. Hver node har fast kolonne (x), så den bare flytter seg
+// vertikalt når forelderen endres. Stikomprimering flytter A opp fra nivå 2 til nivå 1 (pilen blir kortere).
+const DS_COL = { A: 40, B: 105, C: 170, D: 235, E: 300 };
 const DS_V = ["A", "B", "C", "D", "E"];
+const DS_TOP = 62, DS_STEP = 70;
+export function dsPos(p) {
+  const depth = x => { let d = 0, y = x; while (p[y] !== undefined && p[y] !== y) { y = p[y]; d++; } return d; };
+  const P = {};
+  DS_V.forEach(x => { P[x] = [DS_COL[x], DS_TOP + DS_STEP * depth(x)]; });
+  return P;
+}
 
 // p: forelder per node. rank: rang per node. act: noden vi jobber med. path: noder på Find-Set-stien.
-// changed: pekere som nettopp ble endret (grønn). Roten får en lilla ring.
-export function DSFig({ p, rank, act = null, path = [], changed = [], W = 340, H = 262 }) {
+// changed: pekere som nettopp ble endret (grønn). Roten får en grå stiplet ring.
+export function DSFig({ p, rank, act = null, actCol = VT9.u, path = [], changed = [], W = 340, H = 262 }) {
+  const POS = dsPos(p);
   const isRoot = x => p[x] === x;
-  // Rangetallet legges der det ikke ligger oppå en peker eller en annen node.
   const segD = (px, py, a, b) => {
     const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1;
     const t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / L2));
     return Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy));
   };
+  // Rangetallet legges der det ikke ligger oppå en peker, en node, en annen rangetikett eller utenfor figuren.
   const rl = {};
+  const placed = [];
+  const hit = (b, px, py, pad) => px > b.l - pad && px < b.r + pad && py > b.t - pad && py < b.b + pad;
   DS_V.forEach(x => {
     if (!rank || rank[x] === undefined) return;
-    const [cx0, cy0] = DS_POS[x];
+    const [cx0, cy0] = POS[x];
     const wdt = 7.4 * (`rank ${rank[x]}`).length;
     const cands = [
-      { anchor: "start", x: cx0 + 36, y: cy0 + 5, mx: cx0 + 36 + wdt / 2, my: cy0 },
-      { anchor: "middle", x: cx0, y: cy0 + 46, mx: cx0, my: cy0 + 42 },
-      { anchor: "end", x: cx0 - 36, y: cy0 + 5, mx: cx0 - 36 - wdt / 2, my: cy0 },
-      { anchor: "middle", x: cx0, y: cy0 - 34, mx: cx0, my: cy0 - 36 }
+      { anchor: "start", x: cx0 + 28, y: cy0 + 5, mx: cx0 + 28 + wdt / 2, my: cy0, l: cx0 + 28, r: cx0 + 28 + wdt },
+      { anchor: "end", x: cx0 - 28, y: cy0 + 5, mx: cx0 - 28 - wdt / 2, my: cy0, l: cx0 - 28 - wdt, r: cx0 - 28 },
+      { anchor: "middle", x: cx0, y: cy0 + 44, mx: cx0, my: cy0 + 40, l: cx0 - wdt / 2, r: cx0 + wdt / 2 },
+      { anchor: "middle", x: cx0, y: cy0 - 32, mx: cx0, my: cy0 - 36, l: cx0 - wdt / 2, r: cx0 + wdt / 2 }
     ];
-    let pick = cands[0], best = -1;
+    let pick = null, best = -1e9;
     for (const c of cands) {
+      const b = { l: c.l, r: c.r, t: c.my - 8, b: c.my + 8 };
+      if (b.l < 3 || b.r > W - 3 || b.t < 4 || b.b > H - 4) continue;
+      if (DS_V.some(y => hit(b, POS[y][0], POS[y][1], 30))) continue;
+      if (placed.some(q => !(b.r < q.l - 3 || b.l > q.r + 3 || b.b < q.t - 3 || b.t > q.b + 3))) continue;
       let score = 1e9;
       DS_V.forEach(y => {
-        if (p[y] !== y) score = Math.min(score, segD(c.mx, c.my, DS_POS[y], DS_POS[p[y]]));
-        if (y !== x) score = Math.min(score, Math.hypot(c.mx - DS_POS[y][0], c.my - DS_POS[y][1]) - 34);
+        if (p[y] !== y && p[y] !== undefined) [[b.l, b.t], [b.r, b.t], [b.l, b.b], [b.r, b.b], [c.mx, c.my]].forEach(([qx, qy]) => { score = Math.min(score, segD(qx, qy, POS[y], POS[p[y]])); });
       });
-      if (score > best) { best = score; pick = c; }
+      if (score > best) { best = score; pick = { ...c, b }; }
     }
+    if (!pick) pick = cands[0];
+    if (pick.b) placed.push(pick.b);
     rl[x] = pick;
   });
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: W, height: "auto", display: "block", margin: "0 auto", overflow: "visible" }} role="img" aria-label="Disjunkte mengder som skog">
+    <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: W, height: "auto", display: "block", margin: "0 auto", overflow: "hidden" }} role="img" aria-label="Disjunkte mengder som skog">
       <defs>
         <marker id="ds9-arr" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--v-ptr)" }} />
+          <path d="M0,0 L10,5 L0,10 z" style={{ fill: VT9.p }} />
         </marker>
         <marker id="ds9-arr-ok" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
           <path d="M0,0 L10,5 L0,10 z" fill="#16a34a" />
@@ -60,23 +76,24 @@ export function DSFig({ p, rank, act = null, path = [], changed = [], W = 340, H
       </defs>
       {DS_V.map(x => {
         if (isRoot(x)) return null;
-        const [ax, ay] = DS_POS[x], [bx, by] = DS_POS[p[x]];
+        const [ax, ay] = POS[x], [bx, by] = POS[p[x]];
         const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1;
         const ux = dx / L, uy = dy / L;
         const ok = changed.includes(x);
-        return <line key={"p" + x} x1={ax + ux * 22} y1={ay + uy * 22} x2={bx - ux * 24} y2={by - uy * 24} stroke={ok ? "#16a34a" : "var(--v-ptr)"} strokeWidth={ok ? 4 : 2.5} markerEnd={ok ? "url(#ds9-arr-ok)" : "url(#ds9-arr)"} />;
+        return <line key={"p" + x} x1={ax + ux * 23} y1={ay + uy * 23} x2={bx - ux * 25} y2={by - uy * 25} stroke={ok ? "#16a34a" : VT9.p} strokeWidth={ok ? 4 : 2.5} markerEnd={ok ? "url(#ds9-arr-ok)" : "url(#ds9-arr)"} />;
       })}
       {DS_V.map(x => {
-        const [cx, cy] = DS_POS[x];
+        const [cx, cy] = POS[x];
         const rootRing = isRoot(x);
         const onPath = path.includes(x);
         return (
           <g key={x}>
-            {rootRing && <circle cx={cx} cy={cy} r={28} fill="none" strokeWidth="3" strokeDasharray="5 3" style={{ stroke: VCOL9.key }} />}
-            {act === x && <circle cx={cx} cy={cy} r={33} fill="none" strokeWidth="3" style={{ stroke: VCOL9.u }} />}
-            <circle cx={cx} cy={cy} r={22} strokeWidth={2.5} style={{ fill: onPath ? "#bfdbfe" : "var(--surface)", stroke: "var(--fg)" }} />
-            <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="900" style={{ fill: "var(--fg)" }}>{x}</text>
-            {rank && rank[x] !== undefined && rl[x] && <text x={rl[x].x} y={rl[x].y} textAnchor={rl[x].anchor} fontSize="13" fontWeight="800" style={{ fill: VCOL9.rank }}>rank {rank[x]}</text>}
+            {rootRing && <circle cx={cx} cy={cy} r={29} fill="none" strokeWidth="2.5" strokeDasharray="5 3" style={{ stroke: "var(--muted)" }} />}
+            {act === x && <circle cx={cx} cy={cy} r={34} fill="none" strokeWidth="3" style={{ stroke: actCol }} />}
+            {/* Nodene er nøytrale (uten fyll). Den aktive stien får rollen p sin tint. */}
+            <circle cx={cx} cy={cy} r={22} strokeWidth={2.5} style={{ fill: onPath ? tint9(CHIP9.p) : "none", stroke: onPath ? CHIP9.p : "var(--fg)" }} />
+            <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="900" style={{ fill: onPath ? CHIP9.p : "var(--fg)" }}>{x}</text>
+            {rank && rank[x] !== undefined && rl[x] && <Pill9 x={rl[x].x} y={rl[x].y} anchor={rl[x].anchor} text={`rank ${rank[x]}`} col={CHIP9.rank} fs={12} />}
           </g>
         );
       })}
@@ -148,8 +165,8 @@ function dsSteps() {
   push({ line: ["L1", "L2"], act: "E", changed: ["E"], banner: "Link(D, E): E.p = D", what: "Rangen til D (2) er større enn rangen til E (0), så E.p = D. Rangen til D endres ikke.", why: "Høy rang gir et lavt tre under seg. Det er poenget med union etter rang.", vars: [["x", "D"], ["y", "E"], ["rank", "2 > 0"]], phase: "Union" });
 
   // 7. Same-Component(A, E): begge har roten D
-  push({ line: ["S1"], act: "A", banner: "Same-Component(A, E)", what: "Find-Set(A) = D og Find-Set(E) = D. Samme rot.", why: "Like representanter betyr at A og E er i samme mengde.", vars: [["u", "A"], ["v", "E"], ["Find-Set", "D = D"]], phase: "Same-Component" });
-  push({ line: ["S2"], act: "A", banner: "Same-Component(A, E) = true", what: "A og E er i samme mengde, altså samme komponent.", why: "Kruskal bruker akkurat denne sjekken for å unngå sykler.", vars: [["u", "A"], ["v", "E"], ["returnerer", "true"]], phase: "Same-Component" });
+  push({ line: ["S1"], act: "A", banner: "Same-Component(A, E): [[ok:D = D]]", what: "Find-Set(A) = D og Find-Set(E) = D. Samme rot.", why: "Like representanter betyr at A og E er i samme mengde.", vars: [["u", "A"], ["v", "E"], ["Find-Set", "D = D"]], phase: "Same-Component" });
+  push({ line: ["S2"], act: "A", banner: "Same-Component(A, E) = [[ok:true]]", what: "A og E er i samme mengde, altså samme komponent.", why: "Kruskal bruker akkurat denne sjekken for å unngå sykler.", vars: [["u", "A"], ["v", "E"], ["returnerer", "true"]], phase: "Same-Component", final: true });
   return out.map(s => ({
     ...s, nxt: [], vars: s.vars || [],
     line: s.line
@@ -164,7 +181,7 @@ export function SimDisjoint() {
       macTitle="Skog-implementasjonen"
       steps={steps}
       code={DS_CODE}
-      renderFigure={st => <DSFig p={st.p} rank={st.rank} act={st.act} path={st.path || []} changed={st.changed || []} />}
+      renderFigure={st => <DSFig p={st.p} rank={st.rank} act={st.act} actCol={(st.vars || []).some(([n]) => n === "u") ? VT9.u : VT9.x} path={st.path || []} changed={st.changed || []} />}
       minYellow={110}
     />
   );
@@ -204,24 +221,25 @@ function genSteps() {
     { S: ["A", "B", "C", "D"], cross: [["D", "E"], ["C", "E"]], pick: ["D", "E"], last: true }
   ];
   let Aset = [];
-  out.push({ line: "1", st: { S: [], A: [], w: 0 }, banner: "A = ∅", what: "Vi har ingen kanter ennå. A skal bli en del av et minimalt spenntre.", why: "Generic-MST utvider A med én trygg kant om gangen.", vars: [["A", "∅"]], nxt: [] });
+  out.push({ line: "1", st: { S: [], A: [], w: 0 }, banner: "[[A:A]] = ∅", what: "Vi har ingen kanter ennå. [[A:A]] skal bli en del av et minimalt spenntre.", why: "Generic-MST utvider [[A:A]] med én trygg kant om gangen.", vars: [["A", "∅"]], nxt: [] });
   ITER.forEach((it, k) => {
-    out.push({ line: "2", st: { S: [], A: [...Aset] }, banner: "Er A et spenntre ennå?", what: `A har ${Aset.length} kant${Aset.length === 1 ? "" : "er"}. Et spenntre på 5 noder har 4.`, why: "Vi fortsetter så lenge A ikke er et spenntre.", vars: [["A", setStr(Aset)], ["|A|", Aset.length]], nxt: [] });
-    out.push({ line: "3", st: { S: it.S, A: [...Aset], cross: it.cross, cur: null }, banner: `Snitt: S = ${setStr(it.S)}`, what: `Blå noder er i S. Stiplede kanter krysser snittet: ${it.cross.map(([a, b]) => a + b).join(", ")}. Ingen kant i A krysser snittet, så snittet respekterer A.`, why: "Den letteste av disse er trygg.", vars: [["S", setStr(it.S)], ["A", setStr(Aset)]], nxt: [] });
+    out.push({ line: "2", st: { S: [], A: [...Aset] }, banner: "Er [[A:A]] et spenntre ennå?", what: `[[A:A]] har ${Aset.length} kant${Aset.length === 1 ? "" : "er"}. Et spenntre på 5 noder har 4.`, why: "Vi fortsetter så lenge A ikke er et spenntre.", vars: [["A", setStr(Aset)], ["|A|", Aset.length]], nxt: [] });
+    out.push({ line: "3", st: { S: it.S, A: [...Aset], cross: it.cross, cur: null }, banner: `Snitt: [[S:S]] = ${setStr(it.S)}`, what: `Lilla noder er i [[S:S]]. Stiplede kanter krysser snittet: ${it.cross.map(([a, b]) => a + b).join(", ")}. Ingen kant i [[A:A]] krysser snittet, så snittet respekterer [[A:A]].`, why: "Den letteste av disse er trygg.", vars: [["S", setStr(it.S)], ["A", setStr(Aset)]], nxt: [] });
     const [a, b] = it.pick;
     const wpick = EX_W(a, b);
-    out.push({ line: "3", st: { S: it.S, A: [...Aset], cross: it.cross, cur: it.pick }, banner: `Lett kant over snittet: ${a}${b} (w = ${wpick})`, what: `Gul kant: ${a}${b} er den letteste over snittet, så den er trygg.`, why: "Trygg betyr at den kan legges til A uten at A slutter å være en del av et minimalt spenntre.", vars: [["u", a], ["v", b], ["w", wpick], ["S", setStr(it.S)]], nxt: [] });
+    out.push({ line: "3", st: { S: it.S, A: [...Aset], cross: it.cross, cur: it.pick }, banner: `Lett kant over snittet: ${a}${b} (w = [[w:${wpick}]])`, what: `Gul kant: ${a}${b} er den letteste over snittet, så den er trygg.`, why: "Trygg betyr at den kan legges til A uten at A slutter å være en del av et minimalt spenntre.", vars: [["u", a], ["v", b], ["w", wpick], ["S", setStr(it.S)]], nxt: [] });
     Aset = [...Aset, a + b];
-    out.push({ line: "4", st: { S: it.S, A: [...Aset], cross: [], cur: null, added: a + b }, banner: `Legg (${a}, ${b}) til A`, what: `Nå har A ${Aset.length} kant${Aset.length === 1 ? "" : "er"}.`, why: it.last ? "Nå er det 4 kanter og 5 noder. A er et spenntre." : "Vi gjentar med et større snitt.", vars: [["A", setStr(Aset)], ["w(A)", sumW(Aset.map(s => [s[0], s[1]]))]], nxt: [] });
+    out.push({ line: "4", st: { S: it.S, A: [...Aset], cross: [], cur: null, added: a + b }, banner: `Legg (${a}, ${b}) til [[A:A]]`, what: `Nå har [[A:A]] ${Aset.length} kant${Aset.length === 1 ? "" : "er"}.`, why: it.last ? "Nå er det 4 kanter og 5 noder. A er et spenntre." : "Vi gjentar med et større snitt.", vars: [["A", setStr(Aset)], ["w(A)", sumW(Aset.map(s => [s[0], s[1]]))]], nxt: [] });
   });
-  out.push({ line: "5", st: { S: EX_V, A: [...Aset] }, banner: "Returner A", what: `A er et minimalt spenntre med vekt ${sumW(Aset.map(s => [s[0], s[1]]))}.`, why: "Generic-MST er ikke en konkret algoritme. Kruskal og Prim er to måter å velge den trygge kanten på.", vars: [["w(A)", sumW(Aset.map(s => [s[0], s[1]]))]], nxt: [] });
+  const vekt = sumW(Aset.map(s => [s[0], s[1]]));
+  out.push({ line: "5", st: { S: EX_V, A: [...Aset] }, banner: `[[A:A]] er et minimalt spenntre med vekt [[ok:${vekt}]]`, what: `Alle 5 noder er med, og [[A:A]] har 4 kanter.`, why: "Generic-MST er ikke en konkret algoritme. Kruskal og Prim er to måter å velge den trygge kanten på.", vars: [["w(A)", vekt]], nxt: [], final: true });
   return out;
 }
 
 function genFig(st) {
   const inS = new Set(st.st.S);
   const tree = new Set(st.st.A);
-  const nodes = EX_V.map(id => ({ id, x: EX_POS[id][0], y: EX_POS[id][1], fill: inS.has(id) ? COMP9[0] : undefined, stroke: inS.has(id) ? COMP9[0] : undefined }));
+  const nodes = EX_V.map(id => ({ id, x: EX_POS[id][0], y: EX_POS[id][1], fill: inS.has(id) ? COMP9[0].c : undefined, stroke: inS.has(id) ? COMP9[0].c : undefined }));
   const edges = EX_E.map(([u, v, w]) => {
     const key = u + v;
     const inA = tree.has(key);
@@ -235,7 +253,7 @@ function genFig(st) {
 
 export function SimGeneric() {
   const steps = React.useMemo(() => genSteps(), []);
-  const norm = steps.map(s => ({ line: s.line, banner: s.banner, what: s.what, why: s.why, vars: s.vars, nxt: [], st: s.st }));
+  const norm = steps.map(s => ({ line: s.line, banner: s.banner, what: s.what, why: s.why, vars: s.vars, nxt: [], st: s.st, final: !!s.final }));
   return (
     <Sim9
       title="Generic-MST: velg en trygg kant over et snitt, én om gangen"
@@ -279,7 +297,7 @@ function kruskalSteps() {
   };
   let Aset = [];
   let wsum = 0;
-  out.push({ line: ["1", "2", "3"], phase: "Fase 1: forberedelse", banner: "Start: hver node er sin egen mengde", what: "A er tom. Hver node er sin egen mengde, og skogen har fem trær med én node hver.", why: "Make-Set på hver node. Skogen er det vi bruker til å sjekke sykler.", vars: [["A", "∅"]], comp: compFrom(), forest: forest(), state: {} });
+  out.push({ line: ["1", "2", "3"], phase: "Fase 1: forberedelse", banner: "Start: hver node er sin egen mengde", what: "[[A:A]] er tom. Hver node er sin egen mengde, og skogen har fem trær med én node hver.", why: "Make-Set på hver node. Skogen er det vi bruker til å sjekke sykler.", vars: [["A", "∅"]], comp: compFrom(), forest: forest(), state: {} });
   out.push({ line: ["4", "5"], phase: "Fase 1: forberedelse", banner: "Sorter kantene etter vekt", what: "Kantene står nå i stigende rekkefølge. Kruskal går gjennom listen fra den letteste.", why: "Den letteste kanten som ikke lager en sykel, er alltid trygg.", vars: [["A", "∅"]], comp: compFrom(), forest: forest(), state: { sorted: true } });
   // Kantene går i sortert rekkefølge. Tilstanden (valgt, hoppet over, vurderes nå) følger med i hvert steg.
   const kanter = EX_SORTED.map(([u, v, w]) => ({ u, v, w, key: u + v }));
@@ -287,13 +305,14 @@ function kruskalSteps() {
   kanter.forEach(e => {
     const ru = find(e.u), rv = find(e.v);
     const same = ru === rv;
-    const st = () => { const m = {}; kanter.forEach(x => { m[x.key] = result[x.key] || "plain"; }); m[e.key] = "cur"; return m; };
+    // Kanten som vurderes er gul i sjekk-steget. Etter at den er lagt til, er den grønn.
+    const st = (vurderes = true) => { const m = {}; kanter.forEach(x => { m[x.key] = result[x.key] || "plain"; }); if (vurderes) m[e.key] = "cur"; return m; };
     out.push({
       line: ["6", "7"], phase: "Fase 2: kantene i rekkefølge", kant: e.key, st: st(),
-      banner: `Kant ${e.key} (vekt ${e.w}): ${same ? "samme rot" : "ulike røtter"}`,
+      banner: `Kant ${e.key} (vekt [[w:${e.w}]]): ${same ? `[[bad:Find-Set(${e.u}) ≠ Find-Set(${e.v}) er usann]]` : `[[ok:Find-Set(${e.u}) ≠ Find-Set(${e.v}) er sann]]`}`,
       what: same
-        ? `Find-Set(${e.u}) = ${ru} og Find-Set(${e.v}) = ${rv}. ${e.u} og ${e.v} er allerede i samme tre, så kanten ville lage en sykel. Den blir rød og hoppes over.`
-        : `Find-Set(${e.u}) = ${ru} og Find-Set(${e.v}) = ${rv}. Det er ulike trær, så kanten lager ingen sykel. Den er gul til den legges til.`,
+        ? `Find-Set(${e.u}) = ${ru} og Find-Set(${e.v}) = ${rv}. ${e.u} og ${e.v} er allerede i samme tre, så kanten ville lage en sykel. Kanten hoppes over.`
+        : `Find-Set(${e.u}) = ${ru} og Find-Set(${e.v}) = ${rv}. Ulike trær, så kanten lager ingen sykel. Den er gul til den legges til.`,
       why: same ? "Hoppet over: ingen ny kobling." : "Den letteste kanten som ikke lager en sykel, legges til.",
       vars: [["u", e.u], ["v", e.v], ["Find-Set(u)", ru], ["Find-Set(v)", rv], ["w", e.w], ["w(A)", wsum]],
       comp: compFrom(), forest: forest(), vis: "check"
@@ -304,10 +323,10 @@ function kruskalSteps() {
       wsum += e.w;
       const child = link(e.u, e.v);
       out.push({
-        line: ["8", "9"], phase: "Fase 2: kantene i rekkefølge", kant: e.key, st: st(),
-        banner: `Legg (${e.u}, ${e.v}) til A`,
+        line: ["8", "9"], phase: "Fase 2: kantene i rekkefølge", kant: e.key, st: st(false),
+        banner: `Legg (${e.u}, ${e.v}) til [[A:A]]`,
         what: `Kanten blir grønn. Union(${e.u}, ${e.v}) binder trærne sammen: roten ${child} peker på den andre roten.`,
-        why: `Nå har A ${Aset.length} kant${Aset.length === 1 ? "" : "er"}. Vekten er ${wsum}.`,
+        why: `Nå har [[A:A]] ${Aset.length} kant${Aset.length === 1 ? "" : "er"}. Vekten er [[w:${wsum}]].`,
         vars: [["u", e.u], ["v", e.v], ["w", e.w], ["A", setStr(Aset)], ["w(A)", wsum]],
         comp: compFrom(), forest: forest([child]), vis: "add"
       });
@@ -315,7 +334,7 @@ function kruskalSteps() {
       result[e.key] = "rej";
     }
   });
-  out.push({ line: ["10"], phase: "Fase 2: kantene i rekkefølge", kant: null, st: Object.fromEntries(kanter.map(x => [x.key, result[x.key] || "plain"])), banner: `Returner A: vekt ${wsum}`, what: `A har ${Aset.length} kanter, og det er |V| − 1 = 4. Skogen er ett tre.`, why: `Kruskal har valgt AB, BC, CD og DE: 2 + 3 + 4 + 7 = ${wsum}.`, vars: [["A", setStr(Aset)], ["w(A)", wsum]], comp: compFrom(), forest: forest(), vis: "end" });
+  out.push({ line: ["10"], phase: "Fase 2: kantene i rekkefølge", kant: null, st: Object.fromEntries(kanter.map(x => [x.key, result[x.key] || "plain"])), banner: `[[A:A]] er et minimalt spenntre med vekt [[ok:${wsum}]]`, what: `[[A:A]] har ${Aset.length} kanter, én mindre enn antall noder. Skogen er ett tre.`, why: `Kruskal har valgt AB, BC, CD og DE: 2 + 3 + 4 + 7 = ${wsum}.`, vars: [["A", setStr(Aset)], ["w(A)", wsum]], comp: compFrom(), forest: forest(), vis: "end", final: true });
   return out;
 }
 
@@ -336,9 +355,13 @@ export function SimKruskal() {
 
 function KruskalFig({ st }) {
   const comp = st.comp || {};
+  // Ensomme noder er nøytrale. Noder i samme mengde (minst to) får samme komponentfarge.
+  const size = {};
+  EX_V.forEach(id => { size[comp[id]] = (size[comp[id]] || 0) + 1; });
   const nodes = EX_V.map(id => {
     const idx = comp[id] !== undefined ? comp[id] : EX_V.indexOf(id);
-    return { id, x: EX_POS[id][0], y: EX_POS[id][1], fill: compColor(idx), stroke: compColor(idx), ring: st.vis === "check" && st.kant && (st.kant[0] === id || st.kant[1] === id) ? VCOL9.u : undefined };
+    const col = size[idx] > 1 ? compColor(idx) : undefined;
+    return { id, x: EX_POS[id][0], y: EX_POS[id][1], fill: col, stroke: col, ring: st.vis === "check" && st.kant && (st.kant[0] === id || st.kant[1] === id) ? VT9.u : undefined };
   });
   const edges = EX_SORTED.map(([u, v, w]) => {
     const k = (st.st && st.st[u + v]) || "plain";
@@ -356,9 +379,11 @@ function KruskalListe({ st }) {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
         {EX_SORTED.map(([u, v, w]) => {
           const k = s[u + v] || "plain";
-          const col = k === "tree" ? EDGE9.tree : k === "rej" ? EDGE9.rej : k === "cur" ? "#b45309" : "#64748b";
+          // Samme kantfarge som i figuren. Gul kant (vurderes) har mørk tekst, slik at den er lesbar i begge moduser.
+          const col = k === "tree" ? EDGE9.tree : k === "rej" ? EDGE9.rej : k === "cur" ? EDGE9.cur : EDGE9.plain;
+          const txt = k === "cur" ? "#78350f" : k === "plain" ? "var(--muted)" : col;
           return (
-            <span key={u + v} style={{ border: "2px solid " + col, borderRadius: 999, padding: "3px 10px", fontWeight: 900, fontSize: 14, color: col, background: k === "cur" ? "#fef3c7" : "var(--surface)", textDecoration: k === "rej" ? "line-through" : "none", whiteSpace: "nowrap" }}>{u}{v} = {w}</span>
+            <span key={u + v} style={{ border: "2px solid " + col, borderRadius: 999, padding: "3px 10px", fontWeight: 900, fontSize: 14, color: txt, background: k === "cur" ? "#fef3c7" : "var(--surface)", textDecoration: k === "rej" ? "line-through" : "none", whiteSpace: "nowrap" }}>{u}{v} = {w}</span>
           );
         })}
       </div>
@@ -411,15 +436,15 @@ function primSteps() {
         continue;
       }
       if (w < key[v]) {
-        out.push({ line: ["10", "11"], phase: "Løkken", banner: `w(${pick}, ${v}) = ${w} < key(${v}) = ${kd(key[v])}`, what: `Gul kant: ${ek(pick, v)} er kanten vi vurderer. Den er bedre enn den vi har, så vi oppdaterer ${v}.`, why: "Vi oppdaterer key og π for v.", vars: [["u", pick], ["v", v], ["w(u, v)", w], ["key", kd(key[v])]], ...snap(), cur: [pick, v], q: qStr() });
+        out.push({ line: ["10", "11"], phase: "Løkken", banner: `Sjekk: ${w} < key(${v}) = ${kd(key[v])} er [[ok:sann]]`, what: `Gul kant: ${ek(pick, v)} er kanten vi vurderer. Den er bedre enn den vi har, så vi oppdaterer ${v}.`, why: "Vi oppdaterer key og π for v.", vars: [["u", pick], ["v", v], ["w(u, v)", w], ["key", kd(key[v])]], ...snap(), cur: [pick, v], q: qStr() });
         pi[v] = pick; key[v] = w;
         out.push({ line: ["12", "13", "14"], phase: "Løkken", banner: `${v}.π = ${pick}, ${v}.key = ${w}`, what: `Decr-Key flytter ${v} opp i køen, fordi key er mindre nå.`, why: "Når en node får lavere key, kan den bli den neste som tas ut.", vars: [["u", pick], ["v", v], ["key", w], ["π", pick]], ...snap(), cur: [pick, v], q: qStr(), changed: v });
       } else {
-        out.push({ line: ["10", "11"], phase: "Løkken", banner: `${w} er ikke mindre enn key(${v}) = ${kd(key[v])}`, what: `Vi har allerede en kant til ${v} som er like lett eller lettere. Ingen endring.`, why: "Prim beholder alltid den letteste kanten fra treet til hver node i Q.", vars: [["u", pick], ["v", v], ["w(u, v)", w], ["key", key[v]]], ...snap(), cur: [pick, v], q: qStr() });
+        out.push({ line: ["10", "11"], phase: "Løkken", banner: `Sjekk: ${w} < key(${v}) = ${kd(key[v])} er [[bad:usann]]`, what: `Vi har allerede en kant til ${v} som er like lett eller lettere. Ingen endring.`, why: "Prim beholder alltid den letteste kanten fra treet til hver node i Q.", vars: [["u", pick], ["v", v], ["w(u, v)", w], ["key", key[v]]], ...snap(), cur: [pick, v], q: qStr() });
       }
     }
   }
-  out.push({ line: ["8"], phase: "Løkken", banner: "Q er tom: treet er ferdig", what: "Alle 5 nodene er tatt ut, og treet har 4 kanter.", why: "Kantene er AB, BC, CD og DE, med vekt 2 + 3 + 4 + 7 = 16.", vars: [["Q", "∅"], ["w(T)", MST_VEKT]], ...snap(), q: [], end: true });
+  out.push({ line: ["8"], phase: "Løkken", banner: `Treet er ferdig: vekt [[ok:${MST_VEKT}]]`, what: "Alle 5 nodene er tatt ut, og treet har 4 kanter. Q er tom.", why: "Kantene er AB, BC, CD og DE, med vekt 2 + 3 + 4 + 7 = 16.", vars: [["Q", "∅"], ["w(T)", MST_VEKT]], ...snap(), q: [], end: true, final: true });
   return out;
 }
 
@@ -447,9 +472,9 @@ function PrimFig({ st }) {
     const subTxt = inT ? "i treet" : `key ${kd(k)}`;
     return {
       id, x: EX_POS[id][0], y: EX_POS[id][1],
-      fill: inT ? "#16a34a" : undefined, stroke: st.u === id ? VCOL9.u : inT ? "#16a34a" : "var(--fg)",
-      ring: st.u === id ? VCOL9.u : undefined,
-      sub: subTxt, subCol: inT ? "#15803d" : (st.changed === id ? "#16a34a" : VCOL9.key)
+      fill: inT ? "#166534" : undefined, stroke: st.u === id ? VT9.u : inT ? "#166534" : "var(--fg)",
+      ring: st.u === id ? VT9.u : undefined,
+      sub: subTxt, subCol: inT ? "#166534" : (st.changed === id ? "#166534" : VCOL9.key)
     };
   });
   const edges = [];
@@ -471,7 +496,7 @@ function PrimExtra({ st }) {
   const key = st.key || {}, pi = st.pi || {};
   return (
     <div>
-      <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4, color: VCOL9.Q }}>Q (sortert etter key)</div>
+      <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4, color: VT9.Q }}>Q (sortert etter key)</div>
       <Rekke9 tittel="" items={st.q || []} color={VCOL9.Q} tom="tom" />
       <TabellBox9 ids={ids} rows={[
         { label: "key", key: "key", get: v => kd(key[v]), hot: v => st.changed === v },
@@ -520,7 +545,7 @@ export function SammenlignFig() {
         <div className="small muted" style={{ textAlign: "center" }}>{lt9("MST-Kruskal: tallet er rekkefølge · vekt. ✗ betyr hoppet over, fordi den lager en sykel.")}</div>
       </div>
       <div>
-        <G9 nodes={nodes.map(n => (n.id === "A" ? { ...n, fill: "#16a34a", stroke: "#16a34a" } : n))} edges={kant(PR)} W={340} H={280} />
+        <G9 nodes={nodes.map(n => (n.id === "A" ? { ...n, ring: VT9.r } : n))} edges={kant(PR)} W={340} H={280} />
         <div className="small muted" style={{ textAlign: "center" }}>{lt9("MST-Prim fra A: tallet er rekkefølge · vekt. Kanter uten tall er ikke valgt. A er startnoden.")}</div>
       </div>
     </div>

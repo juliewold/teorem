@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 9 (Minimale spenntrær)
 
-**Status: godkjent av Julie 2026-11-29, med de dokumenterte avvikene under.** Lokalt committet i små commits. Ikke pushet, merget eller publisert.
+**Status: godkjent av Julie 2026-12-02, med de dokumenterte avvikene under.**
 Arbeidsprosessen står i `docs/tdt4120-pedagogisk-standard.md`.
 
 ## Kilder
@@ -59,11 +59,12 @@ Kortfilen er `src/data/tdt4120-forelesninger/eksamen/lec9-kort.tsx`, registrert 
 
 ## Kontroller
 
-- **Visuell sluttkontroll** på nettsiden: Kruskal (14 steg), Prim (29 steg), Generic-MST (18 steg) og Disjunkte mengder (14 steg), i lys og
-  mørk modus, på Mac (1440 px) og liggende iPad (1180 px). Oversikten, alle åtte temaene, oppgavekortene og Algoritmebanken for
-  Disjunkte mengder, Kruskal og Prim er sjekket.
-- **Automatisk overlappkontroll** (tekst mot tekst, tekst mot node, tekst utenfor figuren): ingen funn i simuleringene og de statiske figurene.
-- **Build, lint og tester:** passerer. 100 tester.
+- **Visuell kontroll i nettleseren** på Mac-bredde (1440 px), i lys og mørk modus: Disjunkte mengder (14 steg), Connected-Components (22 steg),
+  Generic-MST (18 steg), Kruskal (14 steg) og Prim (29 steg), og de statiske figurene på temasidene 1, 3 og 6.
+- **Automatisk kontroll** for alle steg, i begge moduser: overskrift og «Ferdig!», markup-rester, tall og bokstaver uten rolle i gul boks,
+  kontrast mot faktisk bakgrunn, tekst utenfor figuren, tekst mot tekst og kant mot node eller tekst. Ingen funn etter rettingene,
+  bortsett fra ordet «i».
+- **Build, typecheck, lint og tester:** passerer. 118 tester.
 
 ## Avvik som er dokumentert
 
@@ -71,16 +72,15 @@ Kortfilen er `src/data/tdt4120-forelesninger/eksamen/lec9-kort.tsx`, registrert 
 - **Kateter-videoene** er ikke gjennomgått.
 - **CLRS** øvinger og bevis i kap. 19 og 21 er ikke lest.
 - **Eksamensforelesningen** er sett som bilder for MST-delen. Ikke alle lysbilder er lest.
-- **Mørk modus på iPad og 375 px** er ikke sjekket for alle steg.
-- **Tekst oppå kanter** er vurdert visuelt, ikke automatisk.
+- **Liggende iPad (1180 px) og 375 px** er ikke kontrollert visuelt.
+- **Eksamenskort og øvingsfigurer i tema 7** bruker samme figurkomponent, men er ikke kontrollert etter endringen.
 - **Kode- og tekstoppgaver i øving 9** (9, 10, 13, 14, 15, 19, 20) er ikke med som kort. Oppgave 11 har en kodevariant som bare finnes som bilde.
 - **Lysark**: ikke alle animasjonsmellomsteg er sett.
 
 ## Erfaringer for kommende forelesninger
 
 - **Sjekk hver temaside når den er ferdig**, ikke bare på slutten. Mange feil lå i steg midt i simuleringen.
-- **Unngå nodenavn som ligner mengdenavn.** Når nodene heter A–E og pseudokoden bruker A som kantmengde, bruk bannere som «Legg (A, B) til A».
-- **Pekerforest:** plasser nodene på en sirkel. Da går aldri en peker gjennom en tredje node.
-- **Etiketter** (vekter, rang, key) plasseres etter et søk: den posisjonen som er lengst fra andre kanter og noder vinner.
-  Etiketter på aktive noder skal ikke røre ringen rundt noden.
+- **Nodenavn er ikke variabler.** Nodene A–E vises som nøytrale brikker. Kantsettet A skrives som `[[A:A]]` i gul boks.
+- **Trær og disjunkte mengder tegnes med roten øverst** og barna under foreldrene (visuell standard, avsnitt 36).
+- **Etiketter** (vekter, rang, key) er brikker i rollens farge, og plasseres så de ikke krysser kanter eller noder.
 - **Total vekt og avstand** skilles i en tabell, og figurtekstene bruker ordene «total vekt» og «avstand» konsekvent.

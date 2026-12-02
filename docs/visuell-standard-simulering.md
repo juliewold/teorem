@@ -658,3 +658,31 @@ Kontrollen er gjort for forelesning 7 (2026-12-02). Den skal gjøres på nytt fo
 - `p` og kryss-kant (`cross`) er begge gulbrune. De forekommer ikke i samme simulering.
 - Eksamenskort som ikke er nevnt over, er ikke visuelt kontrollert etter endringen i `Graph`.
 - Repository-wide ESLint har feil i andre filer (ikke forelesning 8).
+
+## 35. Erfaringer fra forelesning 9 (2026-12-02)
+
+- **Trær med roten øverst.** Disjunkte mengder og Kruskal-skogen tegnes med roten øverst og barna under forelderen. Hver node har fast x-posisjon, og y-posisjonen følger dybden, så en node bare flytter seg vertikalt. Stikomprimering vises som at A flytter opp fra nivå 2 til nivå 1. Pilen peker mot forelderen. Rangetiketten legges der den ikke krysser en peker, en node eller en annen etikett.
+- **Nøytrale noder** er uten fyll, med kant og tekst i `var(--fg)`, og tilpasser seg lys og mørk modus.
+- **Rollenoder og etiketter** (ekstra etiketter og vekter også) er brikker: lys tint av rollefargen (`tint9`), rollens kant og rollefargen som tekst (`Pill9`). Det er samme oppbygning som verdibokser i forelesning 5.
+- **Nodenavn** A–E er nøytrale brikker i gul boks og får ikke variabelfarge. Kantsettet A skrives eksplisitt som `[[A:A]]`.
+- **Tall i gul boks** får rollefarge fra konteksten: rang etter «rang», key etter «key», og vekt i summer og mot key. Andre tall er nøytral tekst.
+- **Fargene forklares i steget**, ikke i en legende.
+- **Sluttsteg.** Alle simuleringer har `final: true` og «Ferdig!» først i gul boks. Sluttresultatet er grønt (`[[ok:…]]`). Sanne sammenligninger er grønne, og falske er røde (`[[bad:…]]`).
+
+**Gjenstående avvik.**
+- Lilla komponentfarge (`COMP9`) og fiolett `key` ligger nær hverandre. Komponentene er ikke variabler, men farge alene skiller dem ikke.
+- Liggende iPad (1180 × 820) og telefon er ikke kontrollert visuelt. Nettleserpanelet er 800 px bredt, så visuell kontroll er gjort på lav oppløsning.
+- Eksamenskort og øvingsfigurer i tema 7 bruker samme `G9`-figur, men er ikke visuelt kontrollert etter endringen.
+- Prim har ingen falsk sammenligning i denne grafen. Rødt for falsk sammenligning er kontrollert i kode, ikke i en simulering.
+
+## 36. Krav for alle forelesninger (fra forelesning 9, 2026-12-02)
+
+Disse kravene gjelder alle nye og endrede figurer og simuleringer.
+
+1. **Figurbakgrunner er transparente** eller følger gjeldende tema. Ingen figur har en fast lys bakgrunn, og ingen figur tvinger lys modus.
+2. **Nøytrale noder tilpasser seg lys og mørk modus.** De har ingen fyll, og kant og tekst bruker `var(--fg)`.
+3. **Kontrast kontrolleres mot elementets faktiske bakgrunn.** Det er fyllet på brikken eller tinten under teksten, eller bakgrunnen til simuleringen i den modusen som vises. Ikke en antatt hvit bakgrunn. Kontrollen er minst 4,5:1.
+4. **Roten står øverst** i visualiseringer av rotfestede trær og disjunkte mengder. Barna ligger under foreldrene, også etter stikomprimering. Pilene peker mot forelderen.
+5. **Nodenavn farges ikke automatisk** som variabler med samme navn. Variabelen skrives eksplisitt, for eksempel `[[A:A]]`.
+6. **Rollefarger** er de samme i figur, pseudokode, variabelpanel, tabell og gul boks. Tall og etiketter med rolle (rang, key, vekt) får rollens farge.
+7. **Kontroll i nettleseren** i lys og mørk modus: overskrift, «Ferdig!», markup-rester, ufargede tall og bokstaver i gul boks, kontrast mot faktisk bakgrunn, tekst utenfor figuren, tekst mot tekst og kant mot node eller tekst. Den automatiske kontrollen er et supplement til det visuelle.

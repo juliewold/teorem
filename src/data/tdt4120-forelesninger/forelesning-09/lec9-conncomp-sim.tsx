@@ -6,6 +6,7 @@
 import * as React from "react";
 import { Sim9 } from "./lec9-felles";
 import { DSFig } from "./lec9-sim";
+import { VT9 } from "./lec9-farger";
 
 const V = ["A", "B", "C", "D", "E"];
 const EDGES = [["A", "B"], ["C", "B"], ["D", "E"], ["A", "C"]];
@@ -54,7 +55,7 @@ function ccSteps() {
     push({
       line: "CC4", act: u, path: stiOf(u).concat(stiOf(v).filter(x => !stiOf(u).includes(x))),
       nxt: same ? [{ n: "CC3", c: "nei", tag: "usant → neste kant" }] : [{ n: "CC5", c: "ja", tag: "sant → union" }],
-      eq: `Find-Set(${u}) ≠ Find-Set(${v})?   ${ru} ≠ ${rv}`,
+      eq: `Find-Set(${u}) ≠ Find-Set(${v})?  ${same ? `[[bad:${ru} = ${rv}]]` : `[[ok:${ru} ≠ ${rv}]]`}`,
       txt: same ? `${u} og ${v} har samme representant, ${ru}. De er allerede i samme komponent, så kanten gir ingenting nytt.` : `${u} er i mengden til ${ru}, og ${v} er i mengden til ${rv}. Ulike representanter, så vi slår dem sammen.`,
       cond: same ? "Nei" : "Ja", phase: "Union",
       vars: [["Find-Set(u)", ru], ["Find-Set(v)", rv]], counters: [["Kanter", k + 1]]
@@ -72,25 +73,27 @@ function ccSteps() {
 
   // Komponentene er ferdige. Same-Component sjekker to par: én i samme komponent, og én i ulike.
   push({ line: null, eq: "Komponentene er ferdige", txt: "Tre noder i én komponent og to i en annen. Nodene som har samme rot, er i samme komponent.", phase: "Ferdig", vars: [], counters: [] });
-  [["A", "C"], ["A", "D"]].forEach(([u, v]) => {
+  [["A", "C"], ["A", "D"]].forEach(([u, v], pair) => {
     const ru = root(u), rv = root(v);
     const eq = ru === rv;
     push({
       line: "S1", act: u, path: stiOf(u),
       nxt: eq ? [{ n: "S2", c: "ja", tag: "sant → return true" }] : [{ n: "S3", c: "nei", tag: "usant → return false" }],
-      eq: `Same-Component(${u}, ${v}):   ${ru} == ${rv}?`,
+      eq: `Same-Component(${u}, ${v}):  ${eq ? `[[ok:${ru} == ${rv}]]` : `[[bad:${ru} == ${rv}]]`}`,
       txt: eq ? `${u} og ${v} har samme representant, så de er i samme komponent.` : `${u} og ${v} har ulike representanter, så de er i ulike komponenter.`,
       cond: eq ? "Ja" : "Nei", phase: "Same-Component",
       vars: [["u", u], ["v", v], ["Find-Set(u)", ru], ["Find-Set(v)", rv]], counters: []
     });
     push({
       line: eq ? "S2" : "S3", act: u,
-      eq: eq ? "return true" : "return false",
+      eq: eq ? "return [[ok:true]]" : "return [[bad:false]]",
+      final: pair === 1,
       txt: eq ? `Svaret er ja: ${u} og ${v} er i samme komponent.` : `Svaret er nei: ${u} og ${v} er i ulike komponenter.`,
       phase: "Same-Component", vars: [["u", u], ["v", v]], counters: []
     });
   });
-  return out;
+  // Feltene som Sim9 leser: banner (overskrift) og what (forklaring).
+  return out.map(s => ({ ...s, banner: s.eq, what: s.txt }));
 }
 
 export function SimConnComp() {
@@ -101,7 +104,7 @@ export function SimConnComp() {
       macTitle="Connected-Components(G)"
       steps={steps}
       code={CC_CODE}
-      renderFigure={st => <DSFig p={st.p} rank={st.rank} act={st.act} path={st.path || []} changed={st.changed || []} />}
+      renderFigure={st => <DSFig p={st.p} rank={st.rank} act={st.act} actCol={st.phase === "Make-Set" ? VT9.v : VT9.u} path={st.path || []} changed={st.changed || []} />}
       minYellow={110}
     />
   );
