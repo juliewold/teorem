@@ -74,8 +74,8 @@ export const LECTURE5 = {
             <RuntimeDerivation title="ITERATIVE-TREE-SEARCH(x, k)" code={[["1", "while x ≠ NIL and k ≠ x.key"], ["2", "  if k < x.key"], ["3", "    x = x.left"], ["4", "  else x = x.right"], ["5", "return x"]]} cols={["Antall ganger (verste tilfelle)"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "teal", "5": "orange" }} rows={[{ line: "1", code: "while x ≠ NIL and k ≠ x.key", counts: ["$h + 2$"], why: "én test per nivå i søkeveien, pluss én test som stopper" }, { line: "2", code: "if k < x.key", counts: ["$h + 1$"], why: "én gang per nivå" }, { line: "3", code: "x = x.left", counts: ["høyst $h + 1$"], why: "bare når søket går til venstre" }, { line: "4", code: "else x = x.right", counts: ["høyst $h + 1$"], why: "bare når søket går til høyre. For hvert nivå kjøres én av linjene 3 og 4" }, { line: "5", code: "return x", counts: ["1"], why: "kjøres én gang" }]} sums={["[[blue:$(h + 2)$]] + [[purple:$(h + 1)$]] + [[teal:$(h + 1)$]] (linje 3 og 4 til sammen) + [[orange:$1$]] = [[green:$O(h)$]]"]} result="$O(h)$. Hvert steg går ett nivå ned, og søket kan ikke gå dypere enn høyden." />
             </Eks>
             <h3>Minimum, maksimum og neste nøkkel</h3>
-            <div className="rule"><b>Tree-Minimum:</b> {rt("gå til venstre så lenge det finnes et venstre barn. <b>Tree-Maximum</b> er det samme til høyre.")}</div>
-            <div className="rule"><b>Tree-Successor:</b> {rt("har noden et høyre deltre, er svaret minimum i det deltreet. Ellers går vi opp til vi kommer fra et venstre barn. <b>Tree-Predecessor</b> er speilbildet. Alle er $O(h)$.")}</div>
+            <div className="rule"><b>Tree-Minimum:</b> {rt("gå til venstre så lenge det finnes et venstre barn. Tree-Maximum er det samme til høyre.")}</div>
+            <div className="rule"><b>Tree-Successor:</b> {rt("har noden et høyre deltre, er svaret minimum i det deltreet. Ellers går vi opp til vi kommer fra et venstre barn. Tree-Predecessor er speilbildet. Alle er $O(h)$.")}</div>
             <div className="rule"><b>Inorder-Tree-Walk:</b> {rt("besøker venstre deltre, deretter noden, og så høyre deltre. Nøklene kommer ut i sortert rekkefølge i $\\Theta(n)$.")}</div>
             <h3>Inorder-Tree-Walk: skriv ut i sortert rekkefølge</h3>
             <SimInorder />
@@ -165,7 +165,7 @@ export const LECTURE5 = {
               endrer="Heapen A. Insert legger til x og lar det stige opp. Extract-Max fjerner det største og reparerer heapen."
             />
             <SimPriorityQueue />
-            <div className="rule"><b>Heap-Maximum</b> {rt("leser A[1]: $\\Theta(1)$. <b>Extract-Max</b>, <b>Increase-Key</b> og <b>Insert</b> er $O(\\lg n)$, fordi elementet flyttes langs én vei i treet.")}</div>
+            <div className="rule"><b>Heap-Maximum</b> {rt("leser A[1]: $\\Theta(1)$. Extract-Max, Increase-Key og Insert er $O(\\lg n)$, fordi elementet flyttes langs én vei i treet.")}</div>
             <div className="rule"><b>Min-heap</b> {rt("er speilvendt: forelderen er minst. Build-Min-Heap og Min-Heap-Extract-Min fungerer likt.")}</div>
             <ExamSection title="Eksamensoppgaver: heap som prioritetskø" ids={["e22d-11", "e24d-5", "e25d-1"]} />
           </div>
