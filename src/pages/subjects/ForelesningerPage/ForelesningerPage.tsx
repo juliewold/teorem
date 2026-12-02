@@ -19,7 +19,7 @@ export const ForelesningerPage = () => {
   return (
     <div className="page-container">
 
-      <div className="fl-root">
+      <div className={lecture ? `fl-root fl-lec-${lecture.no}` : "fl-root"}>
         <ForelesningerApp path={path} />
       </div>
     </div>
