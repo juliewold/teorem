@@ -1,46 +1,6 @@
-/* Forelesning 7: lokale variabelklasser. Egen fil, så den globale paletten i forelesninger.css ikke endres.
-   Variabelnavn som ikke har klasse i den globale paletten (s[m], f[k], Q, y, z, rest, verdi) får egen farge her.
-   Samme farge brukes i pseudokode (pseudoPal), variabelpanel (klasse), figur (tallfarge) og gul boks ([[vX:…]]). */
+/* Forelesning 7: sammenleggbare fordypninger (bevis, kjøretid og mellomsteg). Lukket som standard, så temasiden er kort.
+   Variabelfargene ligger ikke her: de er rollene i lec7-farger.tsx (chip7), slik at figur, kode, panel og gul boks samsvarer. */
 
-.fl-root .v-s, .fl-root .pseudo .v-s { color: #92400e; font-weight: 800; }
-.fl-root .v-f, .fl-root .pseudo .v-f { color: #7c3aed; font-weight: 800; }
-.fl-root .v-Q, .fl-root .pseudo .v-Q { color: #7c3aed; font-weight: 800; }
-.fl-root .v-y, .fl-root .pseudo .v-y { color: #65a30d; font-weight: 800; }
-.fl-root .v-z, .fl-root .pseudo .v-z { color: #ea580c; font-weight: 800; }
-
-.fl-root .var-name.v-s { color: #92400e; }
-.fl-root .var-name.v-f { color: #7c3aed; }
-.fl-root .var-name.v-Q { color: #7c3aed; }
-.fl-root .var-name.v-y { color: #65a30d; }
-.fl-root .var-name.v-z { color: #ea580c; }
-
-/* Farger i den gule forklaringsboksen: [[vX:…]] i teksten. */
-.fl-root .c-vk { color: #a21caf; font-weight: 800; }
-.fl-root .c-vm { color: #a16207; font-weight: 800; }
-.fl-root .c-vA { color: #0f9488; font-weight: 800; }
-.fl-root .c-vs { color: #92400e; font-weight: 800; }
-.fl-root .c-vf { color: #7c3aed; font-weight: 800; }
-.fl-root .c-vx { color: #be123c; font-weight: 800; }
-.fl-root .c-vy { color: #65a30d; font-weight: 800; }
-.fl-root .c-vz { color: #ea580c; font-weight: 800; }
-.fl-root .c-vQ { color: #7c3aed; font-weight: 800; }
-.fl-root .c-vn { color: #db2777; font-weight: 800; }
-.fl-root .c-vi { color: #2563eb; font-weight: 800; }
-.fl-root .c-vp { color: #92400e; font-weight: 800; }
-.fl-root .c-vB { color: #7c3aed; font-weight: 800; }
-
-.fl-root .v-rest, .fl-root .pseudo .v-rest { color: #0e7490; font-weight: 800; }
-.fl-root .v-verdi, .fl-root .pseudo .v-verdi { color: #16a34a; font-weight: 800; }
-.fl-root .var-name.v-rest { color: #0e7490; }
-.fl-root .var-name.v-verdi { color: #16a34a; }
-.fl-root .c-vrest { color: #0e7490; font-weight: 800; }
-.fl-root .c-vverdi { color: #16a34a; font-weight: 800; }
-
-/* C[i] (bit i i den kodede teksten) i Decode-PFC: samme farge i pseudokode, panel og utskrift. */
-.fl-root .v-C, .fl-root .pseudo .v-C { color: #0e7490; font-weight: 800; }
-.fl-root .var-name.v-C { color: #0e7490; }
-
-/* Sammenleggbare fordypninger: bevis, kjøretid og mellomsteg. Lukket som standard, så temasiden er kort. */
 .fl-root .fl-fold { margin: 10px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
 .fl-root .fl-fold > summary { cursor: pointer; list-style: none; padding: 9px 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .fl-root .fl-fold > summary::-webkit-details-marker { display: none; }
@@ -48,9 +8,18 @@
 .fl-root .fl-fold[open] > summary::after { content: "Lukk ▾"; }
 .fl-root .fl-fold > .fl-fold-body { padding: 2px 12px 12px; }
 
-/* Den gule forklaringsboksen har lys bakgrunn i begge moduser. Variabelfargene er derfor de mørke variantene. */
-.y7-box {
-  --v-A: #0f766e; --v-B: #4338ca; --v-i: #1d4ed8; --v-key: #6d28d9; --v-R: #be123c; --v-y: #4d7c0f;
-  --v-z: #334155; --v-p: #92400e; --v-q: #0e7490; --v-L: #0e7490; --v-r: #15803d; --v-k: #a21caf;
-  --v-m: #a16207; --v-ptr: #0369a1; --v-C: #4d7c0f; --v-d: #b45309; --v-n: #be185d; --v-j: #c2410c;
+/* Fargede ord på sidens bakgrunn (variabelnavn i panelet, bokstaver under bladene, drinkpriser). Lys modus bruker brikkefargen,
+   mørk modus en lysere variant, slik at teksten har god kontrast. Den gule boksen og brikkene har egen lys bakgrunn, og bruker
+   chip7 (lec7-farger.tsx). Verdiene her må holdes i synk med CHIP7 og WIN7. */
+:root {
+  --t7-i: #1d4ed8; --t7-m: #a16207; --t7-k: #86198f; --t7-A: #0f766e; --t7-s: #92400e; --t7-f: #6d28d9;
+  --t7-n: #0e7490; --t7-Q: #475569; --t7-x: #be185d; --t7-y: #4d7c0f; --t7-z: #c2410c; --t7-C: #0369a1;
+  --t7-tegn: #4338ca; --t7-W: #475569; --t7-rest: #475569; --t7-verdi: #9f1239; --t7-g1: #0f766e;
+  --t7-g2: #a16207; --t7-g3: #6d28d9; --t7-ok: #166534; --t7-dim: #64748b; --t7-bad: #b91c1c;
+}
+:root[data-theme="dark"] {
+  --t7-i: #93c5fd; --t7-m: #facc15; --t7-k: #f0abfc; --t7-A: #5eead4; --t7-s: #e0b07a; --t7-f: #c4b5fd;
+  --t7-n: #67e8f9; --t7-Q: #cbd5e1; --t7-x: #f9a8d4; --t7-y: #bef264; --t7-z: #fdba74; --t7-C: #7dd3fc;
+  --t7-tegn: #a5b4fc; --t7-W: #cbd5e1; --t7-rest: #cbd5e1; --t7-verdi: #fda4af; --t7-g1: #5eead4;
+  --t7-g2: #facc15; --t7-g3: #c4b5fd; --t7-ok: #86efac; --t7-dim: #94a3b8; --t7-bad: #fca5a5;
 }
