@@ -2021,7 +2021,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-dijkstra-binary-reachable",
     question: "Hva er kjøretiden til Dijkstra som øvre grense med binær haug og nabolister når alle noder kan nås fra start og $V\\ge 2$?",
     answer: "$O(E\\lg V)$",
-    originalExplanation: "Da er $E\ge V-1$, så kantleddet dekker også kostnaden for nodeuttak.",
+    originalExplanation: "Da er $E\\ge V-1$, så kantleddet dekker også kostnaden for nodeuttak.",
     example: "s → nå alle V noder",
     caption: "For å nå $V-1$ andre noder trengs minst $V-1$ kanter.",
     steps: [
@@ -2190,7 +2190,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-ford-fulkerson-rational",
     question: "Hva er kjøretiden til Ford-Fulkerson som øvre grense med rasjonale kapasiteter, $V=O(E)$ og positiv maksimal flyt $\\lvert f^*\\rvert$, når $D$ er en fellesnevner?",
     answer: "$O(ED\\lvert f^*\\rvert)$",
-    originalExplanation: "Ganger vi kapasitetene med $D$, får vi heltall og maksimal flyt $D\lvert f^*\rvert$.",
+    originalExplanation: "Ganger vi kapasitetene med $D$, får vi heltall og maksimal flyt $D\\lvert f^*\\rvert$.",
     example: "1/2, 2/3 → gang med 6 → 3, 4",
     caption: "Skaler alle kapasitetene med en fellesnevner $D$.",
     steps: [
@@ -2269,7 +2269,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-verify-clique",
     question: "Hva er kjøretiden til CLIQUE i verste tilfelle for å sjekke kantene i et sertifikat med $k$ ulike noder og en nabomatrise?",
     answer: "$\\Theta(k^2)$",
-    originalExplanation: "Hvert av de $\binom{k}{2}$ nodeparene sjekkes.",
+    originalExplanation: "Hvert av de $\\binom{k}{2}$ nodeparene sjekkes.",
     example: "a–b, a–c, b–c",
     caption: "Tre sertifikatnoder gir tre uordnede par å sjekke.",
     steps: [
