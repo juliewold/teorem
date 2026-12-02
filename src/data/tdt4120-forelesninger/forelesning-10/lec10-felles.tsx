@@ -69,7 +69,7 @@ export function Sim10({ steps, code, title, macTitle, figure, figW = 380, figH =
             <Mac5 lines={code} active={active} next={[]} title={macTitle || "Pseudokode"} varColors={VCODE10} winVars={WIN10} codeFont="clamp(12px, 2.4vw, 15px)" />
           </div>}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel10 vars={s.vars} />} />
-          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox10 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt10(s.why)}</div> : null} />} />}
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox10 eq={s.banner} txt={s.what} minH={minYellow} final={steps.indexOf(s) === steps.length - 1} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt10(s.why)}</div> : null} />} />}
         </div>
       </div>
     </section>

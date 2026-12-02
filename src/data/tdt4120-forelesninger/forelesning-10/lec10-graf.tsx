@@ -41,7 +41,7 @@ function placeWeights(nodes, geo, r, labelBoxes = []) {
           let s = 1e9;
           geo.forEach((g, j) => { if (!g) return; s = Math.min(s, segDist(px, py, g.x1, g.y1, g.x2, g.y2) - (j === i ? 12 : 9)); });
           nodes.forEach(n => { s = Math.min(s, Math.hypot(px - n.x, py - n.y) - (r + 16)); });
-          labelBoxes.forEach(b => { if (px > b.l - 10 && px < b.r + 10 && py > b.t - 10 && py < b.b + 10) s = Math.min(s, -50); });
+          labelBoxes.forEach(b => { if (px > b.l - 26 && px < b.r + 26 && py > b.t - 26 && py < b.b + 26) s = Math.min(s, -50); });
           placed.forEach(p => { s = Math.min(s, Math.max(Math.abs(px - p.x), Math.abs(py - p.y)) - 18); });
           s -= dist * 0.05 + Math.abs(t - 0.5) * 2;
           if (s > bestScore) { bestScore = s; best = { x: px, y: py }; }
@@ -67,7 +67,7 @@ function placeNodeLabels(nodes, geo, weights, W, H, r, fs = 14) {
     }
     return false;
   });
-  const wHit = bx => weights.some(p => p && p.x > bx.l - 10 && p.x < bx.r + 10 && p.y > bx.t - 10 && p.y < bx.b + 10);
+  const wHit = bx => weights.some(p => p && p.x > bx.l - 28 && p.x < bx.r + 28 && p.y > bx.t - 28 && p.y < bx.b + 28);
   const nodeHit = (bx, self) => nodes.some(m => {
     if (m.id === self.id) return false;
     const nx = Math.max(bx.l, Math.min(m.x, bx.r)), ny = Math.max(bx.t, Math.min(m.y, bx.b));
@@ -127,8 +127,13 @@ export function G10({ nodes, edges, W = 340, H = 270, showD = true, showPi = tru
     return { e, x1, y1, x2, y2, nx, ny };
   });
   // Nodeetiketter plasseres først. Vektetikettene unngår deretter boksene deres.
-  const labels = (showD || showPi) ? placeNodeLabels(nodes, geo, [], W, H, r) : {};
-  const weights = placeWeights(nodes, geo, r, labels.__boxes || []);
+  // To runder: først etiketter og vekter uten hverandre, så etiketter som unngår vektene, og til slutt vekter som unngår etikettene.
+  let labels = (showD || showPi) ? placeNodeLabels(nodes, geo, [], W, H, r) : {};
+  let weights = placeWeights(nodes, geo, r, labels.__boxes || []);
+  if (showD || showPi) {
+    labels = placeNodeLabels(nodes, geo, weights, W, H, r);
+    weights = placeWeights(nodes, geo, r, labels.__boxes || []);
+  }
   const sty = {
     cur: { stroke: EDGE10.cur, width: 5.5, dash: null, marker: "cur" },
     tree: { stroke: EDGE10.tree, width: 4, dash: null, marker: "tree" },

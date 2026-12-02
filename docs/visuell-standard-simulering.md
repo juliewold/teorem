@@ -313,7 +313,7 @@ Det er ikke nok at variablene har forskjellige tokens. Man skal kunne skille dem
 | v (den andre noden) | fiolett | #7c3aed | #c4b5fd |
 | s (startnode) | skifer | #475569 | #cbd5e1 |
 | d (avstandsestimat, også u.d + w) | oransje | #c2410c | #fb923c |
-| w (kantvekt) | grønn | #15803d | #86efac |
+| w (kantvekt) | oliven | #4d7c0f | #bef264 |
 | π (forelder) | gull | #a16207 | #fde68a |
 | Q (prioritetskø) | rosa | #db2777 | #f9a8d4 |
 | S (ferdige noder) | brun | #78350f | #c08457 |
@@ -686,3 +686,32 @@ Disse kravene gjelder alle nye og endrede figurer og simuleringer.
 5. **Nodenavn farges ikke automatisk** som variabler med samme navn. Variabelen skrives eksplisitt, for eksempel `[[A:A]]`.
 6. **Rollefarger** er de samme i figur, pseudokode, variabelpanel, tabell og gul boks. Tall og etiketter med rolle (rang, key, vekt) får rollens farge.
 7. **Kontroll i nettleseren** i lys og mørk modus: overskrift, «Ferdig!», markup-rester, ufargede tall og bokstaver i gul boks, kontrast mot faktisk bakgrunn, tekst utenfor figuren, tekst mot tekst og kant mot node eller tekst. Den automatiske kontrollen er et supplement til det visuelle.
+
+## 37. Erfaringer fra forelesning 10 (2026-12-02)
+
+- **Gul boks med markup, ikke bare automatisk farging.** `lt10` i `forelesning-10/lec10-farger.tsx` leser `[[nøkkel:tekst]]`
+  (farget tekst), `{{t:navn}}` (nodenavn som nøytral brikke) og `{{nøkkel:tekst}}` (variabelbrikke). Enkeltbokstaver u, v, d, w, π, Q
+  og S i ren tekst farges automatisk. `s` farges ikke automatisk, fordi `s` også er et nodenavn. Hjelperne `dK10`, `wK10`, `vd10`, `vpi10`,
+  `nd10`, `ok10` og `bad10` bygger markup for d-verdier, vekter, `n.d`, `n.π`, nodenavn, sann og falsk.
+- **Nodenavn er aldri variabler.** I forelesning 10 er `d` et nodenavn i DAG-grafen, og `s` er nodenavn i alle grafene. Nodene skrives som
+  `{{t:…}}` i gul boks og i sluttekstene, og variabelen `d` skrives som `[[d:d]]` eller `n.d`.
+- **Grønn er bare for sann og bekreftet.** Vekter (w) er oliven, ikke grønne, slik at «Ja» og «sann» ikke forveksles med kantvekter. Oliven er valgt bort fra fiolett v og oransje d.
+  Falsk og tap er rød (`[[bad:…]]`).
+- **Sluttsteg.** Alle simuleringer har `final` på siste steg, og gul boks viser «Ferdig!» først. Sluttstegene gir de endelige avstandene
+  (`dist10`): graf A (t = 2, x = 4, y = 7, z = −2), DAG (b = 2, c = 6, d = 5, e = 3) og graf C (t = 8, x = 9, y = 5, z = 7).
+- **RELAX.** Sammenligningen er skrevet som `v.d = dv > du + w = sum? Ja/Nei`, med tallene i sine farger. Sammenligningsboksen viser
+  `dv > sum`: sann og oppdater i grønt, falsk og ingen endring i rødt.
+
+**Kontroll (2026-12-02).** Automatisk tekstkontroll (`ufargede`, avsnitt 33) er kjørt på alle steg i RELAX, Bellman-Ford (graf A og
+graf B), DAG og Dijkstra (graf C og graf FAIL). Den fant ingen ufargede variabler, bare standardord som «i» og «og», tall i henvisninger
+(«forelesning 8»), og `Nøkkelen i Q` og «er allerede i». Ingen markup-rester. Visuell kontroll i nettleseren er gjort i lys og mørk modus
+for RELAX (steg 4), Dijkstra (steg 7), DAG (steg 10, sluttsteg og etiketter) og Bellman-Ford (steg 17 og sluttsteg).
+
+**Gjenstående avvik.**
+- Ikke alle steg er sett visuelt. Automatisk kontroll er kjørt på alle, og visuell kontroll er gjort på stikkprøver.
+- Liggende iPad og telefon er ikke kontrollert visuelt.
+- `w` (oliven) og «ja»-grønn (`#166534`) ligger nær hverandre i fargen. Vekter og «ja» står i ulike posisjoner i teksten, men det er et avvik.
+- Prioritetskøen Q (rosa) og komponentene i Prim-figurene er ikke kontrollert etter endringen.
+- PRINT-PATH er ikke i lysarkene for forelesning 10, og er merket som avvik i pensumkontrollen.
+- Etikettene i DAG-figuren er flyttet, slik at `d=6` og `π=d` ikke står oppå hverandre. `π=d` står fortsatt nær vekten `−1` i sluttsteget.
+- Den statiske topologifiguren (tema 4) har fem noder (a, s, b, c, d), mens DAG-simuleringen har seks (e også). Figuren er en generell illustrasjon, og er ikke endret.

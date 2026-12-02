@@ -5,7 +5,7 @@
 // Alle steg genereres av algoritmene i lec10-algoritmer.ts, slik at tidslinjen er rekkefølgen i algoritmen.
 import * as React from "react";
 import { Sim10, G10, SimIntro10, dd, wt } from "./lec10-felles";
-import { VCOL10, lt10 } from "./lec10-farger";
+import { VCOL10, nd10, dK10, wK10, vd10, vpi10, ok10, bad10 } from "./lec10-farger";
 import { GRAPH_A, BF_ORDER_A, GRAPH_DAG, GRAPH_NEG, BF_ORDER_NEG, GRAPH_DJ, GRAPH_FAIL, traceBF, traceDAG, traceDijkstra, wOf } from "./lec10-algoritmer";
 
 // ---------- Pseudokode (lysarkene) ----------
@@ -76,9 +76,14 @@ function graphFig(G, f, uid, opt = {}) {
   return <G10 nodes={nodes} edges={edges} W={G.W || 340} H={G.H || 270} uid={uid} />;
 }
 
-// Tekst for en RELAX-sammenligning, med variablene i sin farge (lt10 gjør det).
+// Endelige avstander fra s, én gang per node. Brukes i sluttsteget, slik at resultatet står i den gule boksen.
+function dist10(G, d) {
+  return G.V.filter(n => n !== "s").map(n => nd10(n) + " = " + dK10(d[n])).join(", ");
+}
+
+// Tekst for en RELAX-sammenligning, med variablene i sin farge og nodenavn som nøytrale brikker (lec10-farger).
 function relaxEq(u, v, w, du, dv, sum, updated) {
-  return `${v}.d = ${dd(dv)} > ${u}.d + w(${u},${v}) = ${dd(du)} + ${wt(w)} = ${dd(sum)}?  ${updated ? "Ja" : "Nei"}`;
+  return `${vd10(v)} = ${dK10(dv)} > ${dK10(du)} + ${wK10(w)} = ${dK10(sum)}?  ${updated ? ok10("Ja") : bad10("Nei")}`;
 }
 
 // Radene med topologisk rekkefølge og køer. Brukes under figuren, og viser hvilken node som behandles.
@@ -101,31 +106,33 @@ function markRounds(steps) {
 
 function bfSteps(G, order) {
   const F = traceBF(G, order, "s");
-  return markRounds(F.map(f => {
+  const N = F.length;
+  return markRounds(F.map((f, k) => {
+    const last = k === N - 1;
     if (f.line.includes(1) && f.phase === "Initialisering") {
-      return { phase: f.phase, line: [1], vars: [["s.d", 0]], banner: "Initialize-Single-Source", what: "s.d = 0, og alle andre d = ∞. Ingen node har forelder ennå.", f };
+      return { phase: f.phase, line: [1], vars: [["s.d", 0]], banner: "Initialize-Single-Source", what: `${vd10("s")} = ${dK10(0)}, og alle andre har ${dK10(Infinity)}. Ingen node har forelder ennå.`, f };
     }
     if (f.result === true) {
-      return { phase: f.phase, line: [8], vars: [], banner: "return true", what: "Ingen kant kan forbedres. Alle d er korteste avstander, og grafen har ingen negativ sykel som kan nås fra s.", f };
+      return { phase: f.phase, line: [8], vars: [], banner: "return true", what: `Ingen kant kan forbedres, så alle [[d:d]] er korteste avstander fra ${nd10("s")}: ${dist10(G, f.d)}. Det finnes ingen negativ sykel som kan nås fra ${nd10("s")}.`, f, final: true };
     }
     if (f.result === false) {
-      return { phase: f.phase, line: [7], vars: [[f.u + ".d", dd(f.du)], [f.v + ".d", f.updated ? dd(f.dv) + " → " + dd(f.sum) : dd(f.dv)]], banner: "return false", what: "Kanten (" + f.u + ", " + f.v + ") kan fortsatt forbedres. Da finnes en negativ sykel som kan nås fra s.", f };
+      return { phase: f.phase, line: [7], vars: [[f.u + ".d", dd(f.du)], [f.v + ".d", f.updated ? dd(f.dv) + " → " + dd(f.sum) : dd(f.dv)]], banner: "return false", what: `Kanten (${nd10(f.u)}, ${nd10(f.v)}) kan fortsatt forbedres. Da finnes en negativ sykel som kan nås fra ${nd10("s")}.`, f, final: true };
     }
     if (f.check) {
       return {
         phase: f.phase, line: f.line, f,
         vars: [[f.u + ".d", dd(f.du)], [f.v + ".d", f.updated ? dd(f.dv) + " → " + dd(f.sum) : dd(f.dv)], ["w(" + f.u + "," + f.v + ")", wt(f.w)]],
-        banner: `Kontroll: ${f.v}.d = ${dd(f.dv)} > ${f.u}.d + w = ${dd(f.du)} + ${wt(f.w)} = ${dd(f.sum)}?  ${f.updated ? "Ja" : "Nei"}`,
+        banner: "Kontroll: " + relaxEq(f.u, f.v, f.w, f.du, f.dv, f.sum, f.updated),
         what: f.updated ? "Ja: fortsatt en kortere vei. Da må det finnes en negativ sykel." : "Nei: ingen endring på denne kanten.",
         f2: true
       };
     }
-    const why = f.updated && f.v === "z" && f.pass === 4 ? "z får sitt riktige estimat først i runde 4: veien s → y → x → t → z har fire kanter." : (f.updated && f.v === "x" && f.pass === 2 ? "x får riktig verdi i runde 2: veien s → y → x har to kanter." : null);
+    const why = f.updated && f.v === "z" && f.pass === 4 ? `${nd10("z")} får sitt riktige estimat først i runde 4: veien ${nd10("s")} → ${nd10("y")} → ${nd10("x")} → ${nd10("t")} → ${nd10("z")} har fire kanter.` : (f.updated && f.v === "x" && f.pass === 2 ? `${nd10("x")} får riktig verdi i runde 2: veien ${nd10("s")} → ${nd10("y")} → ${nd10("x")} har to kanter.` : null);
     return {
       phase: f.phase, line: f.line, f,
       vars: [["i", f.pass], ["u", f.u], ["v", f.v], ["w(u,v)", wt(f.w)], [f.u + ".d", dd(f.du)], [f.v + ".d", f.updated ? dd(f.dv) + " → " + dd(f.sum) : dd(f.dv)]],
       banner: relaxEq(f.u, f.v, f.w, f.du, f.dv, f.sum, f.updated),
-      what: f.updated ? `${f.v}.d blir ${dd(f.sum)}, og ${f.v}.π blir ${f.u}.` : `Ingen endring: ${f.v}.d er allerede ${dd(f.dv)}.`,
+      what: f.updated ? `${vd10(f.v)} blir ${dK10(f.sum)}, og ${vpi10(f.v)} blir ${nd10(f.u)}.` : `Ingen endring: ${vd10(f.v)} er allerede ${dK10(f.dv)}.`,
       why
     };
   }));
@@ -170,20 +177,20 @@ function dagSteps() {
       return { phase: "Topologisk sortering", line: [1], topo: f.topo, f, banner: "Topologisk sortering", what: "Hver kant peker framover i rekkefølgen. Da er alle inn-kanter til en node behandlet før noden selv. Samme sortering som i forelesning 8." };
     }
     if (f.phase === "Initialisering") {
-      return { phase: "Initialisering", line: [2], topo: f.topo, done: [], f, banner: "Initialize-Single-Source", what: "s.d = 0, alle andre d = ∞." };
+      return { phase: "Initialisering", line: [2], topo: f.topo, done: [], f, banner: "Initialize-Single-Source", what: `${vd10("s")} = ${dK10(0)}, og alle andre har ${dK10(Infinity)}.` };
     }
     if (f.phase === "Ferdig") {
-      return { phase: "Ferdig", line: [], topo: f.topo, done: f.done, f, banner: "Ferdig", what: "Alle nodene er behandlet én gang. Resultatet er korteste avstand fra s til hver node, og π-pilene viser veien tilbake." };
+      return { phase: "Ferdig", line: [], topo: f.topo, done: f.done, f, banner: "Alle nodene er behandlet", what: `Hver node ble behandlet én gang, i topologisk rekkefølge. [[d:d]]-verdiene er korteste avstander fra ${nd10("s")}, og [[π:π]]-pilene viser veien tilbake. Avstandene er ${dist10(GRAPH_DAG, f.d)}.`, final: true };
     }
     if (f.u && f.v === undefined) {
-      return { phase: f.phase, line: [3], topo: f.topo, done: f.done, u: f.u, f, banner: `Behandle ${f.u}: ${f.u}.d er riktig nå`, what: `Alle inn-kanter til ${f.u} er behandlet før ${f.u}. Derfor er ${f.u}.d riktig, og nå relakseres ut-kantene fra ${f.u}.` };
+      return { phase: f.phase, line: [3], topo: f.topo, done: f.done, u: f.u, f, banner: `Behandle ${nd10(f.u)}: ${vd10(f.u)} er riktig nå`, what: `Alle inn-kanter til ${nd10(f.u)} er behandlet før ${nd10(f.u)}. Derfor er ${vd10(f.u)} riktig, og nå relakseres ut-kantene fra ${nd10(f.u)}.` };
     }
     const why = f.updated && f.w < 0 ? "Negativ kant: den nye veien er kortere, og det er ikke noe problem. I en DAG behandles hver node én gang, etter at alle inn-kantene er behandlet." : null;
     return {
       phase: f.phase, line: [4, 5], topo: f.topo, done: f.done, u: f.u, v: f.v, f,
       vars: [["u", f.u], ["v", f.v], ["w(u,v)", wt(f.w)], [f.u + ".d", dd(f.du)], [f.v + ".d", f.updated ? dd(f.dv) + " → " + dd(f.sum) : dd(f.dv)]],
       banner: relaxEq(f.u, f.v, f.w, f.du, f.dv, f.sum, f.updated),
-      what: f.updated ? `${f.v}.d blir ${dd(f.sum)}, og ${f.v}.π blir ${f.u}.` : `Ingen endring på ${f.v}.`,
+      what: f.updated ? `${vd10(f.v)} blir ${dK10(f.sum)}, og ${vpi10(f.v)} blir ${nd10(f.u)}.` : `Ingen endring på ${nd10(f.v)}.`,
       why
     };
   });
@@ -225,18 +232,18 @@ function djSteps(G, neg) {
   const F = traceDijkstra(G, "s");
   return F.map(f => {
     if (f.phase === "Initialisering") {
-      return { phase: "Initialisering", line: f.line, Q: f.Q, S: [], f, banner: f.banner, what: f.line.includes(1) ? "s.d = 0, alle andre d = ∞. Alle nodene legges i Q." : "S er tom. Q har alle nodene, og nøkkelen er d." };
+      return { phase: "Initialisering", line: f.line, Q: f.Q, S: [], f, banner: f.banner, what: f.line.includes(1) ? `${vd10("s")} = ${dK10(0)}, og alle andre har ${dK10(Infinity)}. Alle nodene legges i Q.` : "S er tom. Q har alle nodene, og nøkkelen er d." };
     }
     if (f.extract) {
       const what = neg
-        ? `${f.u} tas ut av Q og legges i S. Vi antar at d[${f.u}] er riktig nå, men med negative kanter kan en senere kant gi en lavere verdi.`
-        : `${f.u} tas ut av Q og legges i S. Ingen kant kan senere gi ${f.u} en lavere verdi, fordi kantene ikke er negative.`;
-      return { phase: f.phase, line: [6, 7, 8], Q: f.Q, S: f.S, f, u: f.u, banner: `Extract-Min: ${f.u} har lavest d i Q (${dd(f.d[f.u])})`, what };
+        ? `${nd10(f.u)} tas ut av Q og legges i S. Vi antar at ${vd10(f.u)} er riktig nå, men med negative kanter kan en senere kant gi en lavere verdi.`
+        : `${nd10(f.u)} tas ut av Q og legges i S. Ingen kant kan senere gi ${nd10(f.u)} en lavere verdi, fordi kantene ikke er negative.`;
+      return { phase: f.phase, line: [6, 7, 8], Q: f.Q, S: f.S, f, u: f.u, banner: `Extract-Min: ${nd10(f.u)} har lavest d i Q (${dK10(f.d[f.u])})`, what };
     }
     if (f.phase === "Ferdig") {
-      return { phase: "Ferdig", line: [], Q: [], S: f.S, f, banner: "Q er tom", what: "Alle nodene er i S. d er de korteste avstandene, og π-pilene danner det korteste-vei-treet." };
+      return { phase: "Ferdig", line: [], Q: [], S: f.S, f, banner: "Q er tom", what: `Alle nodene er i S. Endelige avstander fra ${nd10("s")}: ${dist10(G, f.d)}. [[π:π]]-pilene danner det korteste-vei-treet.`, final: true };
     }
-    const note = f.updated ? (f.inQ ? "Nøkkelen i Q oppdateres (Decr-Key)." : `${f.v} er allerede i S. d endres, men ${f.v} blir ikke behandlet på nytt.`) : "Ingen endring.";
+    const note = f.updated ? (f.inQ ? "Nøkkelen i Q oppdateres (Decr-Key)." : `${nd10(f.v)} er allerede i S. d endres, men ${nd10(f.v)} blir ikke behandlet på nytt.`) : "Ingen endring.";
     return {
       phase: f.phase, line: f.line, Q: f.Q, S: f.S, u: f.u, v: f.v, f,
       vars: [["u", f.u], ["v", f.v], ["w(u,v)", wt(f.w)], [f.u + ".d", dd(f.du)], [f.v + ".d", f.updated ? dd(f.dv) + " → " + dd(f.sum) : dd(f.dv)]],
@@ -284,7 +291,7 @@ export function SimDijkFail() {
     <Sim10
       title="Dijkstra med en negativ kant"
       macTitle="Dijkstra"
-      steps={steps.map((s, k) => (k === steps.length - 1 ? { ...s, banner: "Ferdig: c.d = 3, men riktig verdi er 2", what: "b ble ferdig med d = 2, og c fikk 3 fra b. Så kom kanten a → b (−2) og ga b verdien 1. Men b var allerede i S, og c ble ikke oppdatert på nytt." } : s))}
+      steps={steps.map((s, k) => (k === steps.length - 1 ? { ...s, banner: `Feil svar: ${vd10("c")} = ${dK10(3)}, men riktig verdi er ${dK10(2)}`, what: `${nd10("b")} ble ferdig med ${vd10("b")} = ${dK10(2)}, og ${nd10("c")} fikk ${dK10(3)} fra ${nd10("b")}. Så kom kanten ${nd10("a")} → ${nd10("b")} (${wK10(-2)}) og ga ${nd10("b")} verdien ${dK10(1)}. Men ${nd10("b")} var allerede i S, og ${nd10("c")} ble ikke oppdatert på nytt.` } : s))}
       code={DJ_CODE}
       figure={(st) => graphFig(GRAPH_FAIL, st.f, "djf10", { noCur: !st.u || st.v === undefined })}
       extra={(st) => <DjQS st={st} />}
@@ -303,15 +310,15 @@ function pathSteps() {
   const step = (banner, what, line, vis, extraWhy) => out.push({ phase: "PRINT-PATH(s, x)", line, banner, what, vars: [["v", vis.v], ["v.π", vis.pi]], f, path: [...print], vis, why: extraWhy || null });
   const rec = (v, depth) => {
     const pv = pi[v];
-    if (v === "s") { print.push("s"); step("v == s", "Stien begynner i s. Vi skriver ut s.", [1, 2], { v, pi: pi[v] }); return; }
-    if (pv === null) { step("v.π == NIL", "Ingen sti fra s til " + v + ".", [3, 4], { v, pi: pv }); return; }
-    step("Kall: PRINT-PATH(s, " + pv + ")", "Vi går til forelderen " + pv + " først, fordi stien skrives fra s.", [5], { v, pi: pv });
+    if (v === "s") { print.push("s"); step("v == s", `Stien begynner i ${nd10("s")}. Vi skriver ut ${nd10("s")}.`, [1, 2], { v, pi: pi[v] }); return; }
+    if (pv === null) { step("v.π == NIL", `Ingen sti fra ${nd10("s")} til ${nd10(v)}.`, [3, 4], { v, pi: pv }); return; }
+    step(`Kall: PRINT-PATH(s, ${pv})`, `Vi går til forelderen ${nd10(pv)} først, fordi stien skrives fra ${nd10("s")}.`, [5], { v, pi: pv });
     rec(pv, depth + 1);
     print.push(v);
-    step("print " + v, "Stien så langt er skrevet ut. Neste node er " + v + ".", [6], { v, pi: pv });
+    step(`print ${v}`, `Stien så langt er skrevet ut. Neste node er ${nd10(v)}.`, [6], { v, pi: pv });
   };
   rec("x", 0);
-  step("Ferdig", "Stien er s → y → t → x. Vekten er 5 + 3 + 1 = 9, som er d(x).", [], { v: "x", pi: pi.x });
+  step("Stien er ferdig", `Stien er ${nd10("s")} → ${nd10("y")} → ${nd10("t")} → ${nd10("x")}. Vekten er 5 + 3 + 1 = ${dK10(9)}, som er ${vd10("x")}.`, [], { v: "x", pi: pi.x }, null);
   return out;
 }
 
