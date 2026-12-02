@@ -5,21 +5,25 @@
 // en forklaring på hvorfor vi er ferdige (`Gjennomregnet`).
 import * as React from "react";
 import { rt, TeX, ExamSection } from "../shared/felles-komponenter";
-import { MSol } from "../shared/felles-losning";
+import { MSol, Eks } from "../shared/felles-losning";
 import { RekTreeFig } from "./lec3-rectree";
 import { MK, mc } from "./lec3-splitt-og-hersk-farger";
 
-// Felles mal for gjennomregnede eksempler: oppgave, hva vi skal finne, steg for steg, markert svar, og hvorfor vi er ferdige.
-export function Gjennomregnet({ oppgave, finn, steg, svar, ferdig }) {
+// Felles mal for gjennomregnede eksempler. Eksemplet er sammenleggbart (`Eks`, lukket som standard), og tittelen viser
+// rekurrensen eller oppgaven før det åpnes. Figur, oppgave, steg, mellomregninger, forklaringer og endelig svar ligger inne i eksemplet.
+export function Gjennomregnet({ tittel, oppgave, finn, steg, svar, ferdig, figur }) {
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 12, margin: "12px 0" }}>
-      <div className="rule"><b>Oppgaven:</b> {rt(oppgave)}</div>
-      <div className="rule"><b>Vi skal finne:</b> {rt(finn)}</div>
-      <MSol steps={steg.map((st, i) => (i === steg.length - 1 && typeof st === "object" ? { ...st, res: undefined } : st))} />
-      <div style={{ border: "3px solid " + MK.tot, borderRadius: 10, padding: "8px 12px", background: "var(--surface)", fontWeight: 800 }}>
-        {rt("Endelig svar: " + svar)}
-      </div>
-      <div className="small">{rt("Hvorfor er vi ferdige: " + ferdig)}</div>
+    <div style={{ margin: "12px 0" }}>
+      <Eks tittel={tittel}>
+        <div className="rule"><b>Oppgaven:</b> {rt(oppgave)}</div>
+        <div className="rule"><b>Vi skal finne:</b> {rt(finn)}</div>
+        {figur}
+        <MSol steps={steg.map((st, i) => (i === steg.length - 1 && typeof st === "object" ? { ...st, res: undefined } : st))} />
+        <div style={{ border: "3px solid " + MK.tot, borderRadius: 10, padding: "8px 12px", background: "var(--surface)", fontWeight: 800 }}>
+          {rt("Endelig svar: " + svar)}
+        </div>
+        <div className="small">{rt("Hvorfor er vi ferdige: " + ferdig)}</div>
+      </Eks>
     </div>
   );
 }
@@ -130,8 +134,9 @@ export function T3Rekurrenser() {
       <h3>9. Metode 1: rekursjonstre</h3>
       <div className="small">{rt("Først konkrete tall, så den generelle formelen. Ett nivå er alle kallene som kjøres samtidig.")}</div>
 
-      <RekTreeFig n={5} split={s => (s > 1 ? [s - 1] : [])} f={() => 1} aName="1" sizeTex="n − i" costTex="1" />
       <Gjennomregnet
+        figur={<RekTreeFig n={5} split={s => (s > 1 ? [s - 1] : [])} f={() => 1} aName="1" sizeTex="n − i" costTex="1" />}
+        tittel="Utregning: rekursjonstre for $T(n) = T(n-1) + 1$, med $n = 5$"
         oppgave="$T(n) = T(n-1) + 1$, med $T(1) = 1$. Tegn treet for $n = 5$."
         finn="kostnaden per nivå, antall nivåer og total kostnad, og så den generelle formelen."
         steg={[
@@ -153,6 +158,7 @@ export function T3Rekurrenser() {
       />
 
       <Gjennomregnet
+        tittel="Utregning: Quicksort i verste tilfelle, $T(n) = T(n-1) + n$, med $n = 5$"
         oppgave="Quicksort i verste tilfelle: $T(n) = T(n-1) + n$, med $T(1) = 1$. Tegn treet for $n = 5$."
         finn="kostnaden per nivå, og den eksakte summen for alle $n$."
         steg={[
@@ -170,16 +176,20 @@ export function T3Rekurrenser() {
         ferdig="Summen er over alle $n$ nivåer, og Gauss-summen gir den eksakte formelen. Den har ingen $T$ igjen."
       />
 
-      <h4>{rt("Merge-Sort: $T(n) = 2\\,T(n/2) + n$, med $n = 8$")}</h4>
-      <RekTreeFig n={8} split={s => (s > 1 ? [s / 2, s / 2] : [])} f={s => s} aName="2" />
-      <div className="small">{rt("Nivå 0 har ett kall, nivå 1 har to kall, og så videre. Lag en tabell med én rad per nivå, slik at du ser mønsteret:")}</div>
-      <NivaTabell rows={[
-        ["0", "1", "8", "8", "8"],
-        ["1", "2", "4", "4", "8"],
-        ["2", "4", "2", "2", "8"],
-        ["3 (bladene)", "8", "1", "1", "8"]
-      ]} />
       <Gjennomregnet
+        figur={
+          <>
+            <RekTreeFig n={8} split={s => (s > 1 ? [s / 2, s / 2] : [])} f={s => s} aName="2" />
+            <div className="small">{rt("Nivå 0 har ett kall, nivå 1 har to kall, og så videre. Lag en tabell med én rad per nivå, slik at du ser mønsteret:")}</div>
+            <NivaTabell rows={[
+              ["0", "1", "8", "8", "8"],
+              ["1", "2", "4", "4", "8"],
+              ["2", "4", "2", "2", "8"],
+              ["3 (bladene)", "8", "1", "1", "8"]
+            ]} />
+          </>
+        }
+        tittel="Utregning: Merge-Sort, $T(n) = 2\,T(n/2) + n$, med $n = 8$"
         oppgave="$T(n) = 2\,T(n/2) + n$, med $T(1) = 1$, og $n = 2^k$."
         finn="kostnaden per nivå, antall nivåer, total kostnad, og så den generelle formelen."
         steg={[
@@ -201,9 +211,9 @@ export function T3Rekurrenser() {
         ferdig="Vi har summert alle nivåene, med bladene med, og de lg n + 1 nivåene dekker hele treet. Formelen stemmer med $n = 8$."
       />
 
-      <h4>{rt("Bisect: $T(n) = T(n/2) + 1$, med $n = 8$")}</h4>
-      <RekTreeFig n={8} split={s => (s > 1 ? [s / 2] : [])} f={() => 1} aName="1" />
       <Gjennomregnet
+        figur={<RekTreeFig n={8} split={s => (s > 1 ? [s / 2] : [])} f={() => 1} aName="1" />}
+        tittel="Utregning: Bisect, $T(n) = T(n/2) + 1$, med $n = 8$"
         oppgave="$T(n) = T(\frac{n}{2}) + 1$, med $T(1) = 1$, og $n = 2^k$."
         finn="antall nivåer, kostnad per nivå, og den eksakte formelen."
         steg={[
@@ -229,6 +239,7 @@ export function T3Rekurrenser() {
       <div className="small">{rt("Iterasjon er samme idé som rekursjonstreet, men du jobber direkte på ligningen: sett rekurrensen inn i seg selv, og tell hvor mange ganger du gjorde det. Pensum er appendiks C.")}</div>
 
       <Gjennomregnet
+        tittel="Utregning: iterasjon for $T(n) = T(n-1) + 1$, med $T(0) = 0$"
         oppgave="$T(n) = T(n-1) + 1$, med $T(0) = 0$."
         finn="en formel for $T(n)$ uten $T$ på høyre side."
         steg={[
@@ -247,6 +258,7 @@ export function T3Rekurrenser() {
       />
 
       <Gjennomregnet
+        tittel="Utregning: iterasjon for Bisect, $T(n) = T(n/2) + 1$, med $n = 2^k$"
         oppgave="Bisect: $T(n) = T(\frac{n}{2}) + 1$, med $T(1) = 1$ og $n = 2^k$."
         finn="en formel for $T(n)$, og hvor mange ekspansjoner som trengs."
         steg={[
@@ -264,6 +276,7 @@ export function T3Rekurrenser() {
       />
 
       <Gjennomregnet
+        tittel="Utregning: iterasjon for $T(n) = T(n-1) + 2n - 1$, med $T(0) = 0$"
         oppgave="$T(n) = T(n-1) + 2n - 1$, med $T(0) = 0$."
         finn="den eksakte formelen. Bruk konkrete tall først."
         steg={[
@@ -284,6 +297,7 @@ export function T3Rekurrenser() {
       <div className="rule"><b>Teleskopsum:</b> {rt("Hvis leddet er $g(n) - g(n-1)$, forkorter summen seg. For $T(n) = T(n-1) + n^2 - (n-1)^2$ er $T(n) = T(0) + n^2 - 0^2 = n^2$, fordi alle midtleddene går mot null. Samme idé gjelder for logaritmer: $\\lg\\frac{n}{n-1} = \\lg n - \\lg(n-1)$.")}</div>
 
       <Gjennomregnet
+        tittel="Utregning: multiplikativ rekurrens, $T(n) = T(n-1)\cdot 2^{2^n}$, med $T(0) = 2$"
         oppgave="Multiplikativ rekurrens: $T(n) = T(n-1)\cdot 2^{2^n}$, med $T(0) = 2$."
         finn="en eksakt formel for $T(n)$. Skriv $T(n) = 2^{e(n)}$, og finn en formel for eksponenten $e(n)$."
         steg={[
@@ -306,6 +320,7 @@ export function T3Rekurrenser() {
       <h4>{rt("Kvadratrot i argumentet: høyden på rekursjonstreet")}</h4>
       <div className="small">{rt("Her spør oppgaven ikke etter summen, bare etter hvor mange nivåer treet har. Kvadratroten halverer eksponenten: $\\sqrt{n} = n^{1/2}$, og $\\sqrt{n^{1/2}} = n^{1/4}$. Vi må altså finne hvor mange ganger vi må ta kvadratroten før vi når grunntilfellet.")}</div>
       <Gjennomregnet
+        tittel="Utregning: høyden på rekursjonstreet, $T(n) = 4\,T(\sqrt{n}) + n^3$, med $T(2) = 1$"
         oppgave="$T(n) = 4\,T(\sqrt{n}) + n^3$, med $T(2) = 1$. Hva er høyden på rekursjonstreet?"
         finn="antall nivåer, altså hvor mange ganger vi kan ta kvadratroten før argumentet er $2$ eller mindre."
         steg={[
@@ -330,6 +345,7 @@ export function T3Rekurrenser() {
       <div className="small">{rt("Substitusjon er induksjon. Du gjetter svaret, og viser at gjetningen holder for alle $n$. Gjetningen kan komme fra et rekursjonstre.")}</div>
 
       <Gjennomregnet
+        tittel="Utregning: substitusjon for $T(n) = T(n-1) + 1$, med gjetningen $T(n) = n$"
         oppgave="$T(n) = T(n-1) + 1$, med $T(1) = 1$. Gjetning: $T(n) = n$."
         finn="at gjetningen holder for alle $n \ge 1$, ved induksjon."
         steg={[
@@ -346,6 +362,7 @@ export function T3Rekurrenser() {
       />
 
       <Gjennomregnet
+        tittel="Utregning: substitusjon for Merge-Sort, $T(n) = 2\,T(n/2) + n$, med gjetningen $T(n) = n\lg n + n$"
         oppgave="Merge-Sort: $T(n) = 2\,T(n/2) + n$, med $T(1) = 1$ og $n = 2^k$. Gjetning: $T(n) = n\lg n + n$."
         finn="at gjetningen holder for alle $n$ som er potenser av 2."
         steg={[
@@ -370,6 +387,7 @@ export function T3Rekurrenser() {
       <h4>{rt("Asymptotisk bevis med induksjon: $T(n) = O(n\\lg n)$")}</h4>
       <div className="small">{rt("Noen ganger vil vi ikke ha en eksakt formel, bare en øvre grense. Da velger vi en konstant $c$, og viser $T(n) \\le c\\,n\\lg n$. Konstanten gjør at vi slipper å regne eksakt, men $c$ må være den samme i hypotesen og i induksjonssteget.")}</div>
       <Gjennomregnet
+        tittel="Utregning: øvre grense med konstanten $c$, $T(n) = 2\,T(n/2) + n$"
         oppgave="$T(n) = 2\,T(n/2) + n$, med $T(1) = 1$ og $n = 2^k$. Vis at $T(n) \le c\,n\lg n$ for en konstant $c$."
         finn="en konstant $c$, og et bevis med induksjon for alle $n \ge 2$."
         steg={[
@@ -408,6 +426,7 @@ export function T3Rekurrenser() {
         <TeX block s={"T(n) = T\\!\\left(\\frac{n}{5}\\right) + T\\!\\left(\\frac{4n}{5}\\right) + n"} />
       </div>
       <Gjennomregnet
+        tittel="Utregning: ulike delproblemstørrelser, $T(n) = T(n/5) + T(4n/5) + n$"
         oppgave="$T(n) = T(\frac{n}{5}) + T(\frac{4n}{5}) + n$. Tegn de første nivåene for $n = 25$, og finn kostnaden per nivå."
         finn="kostnaden per nivå, dybden til bladene, og $\Theta$-svaret."
         steg={[
@@ -434,6 +453,7 @@ export function T3Rekurrenser() {
 
       <h4>{rt("Substitusjon for ulike delproblemer: $T(n) = O(n\\lg n)$")}</h4>
       <Gjennomregnet
+        tittel="Utregning: substitusjon for ulike delproblemer, $T(n) = T(n/5) + T(4n/5) + n$"
         oppgave="$T(n) = T(\frac{n}{5}) + T(\frac{4n}{5}) + n$. Vis at $T(n) \le c\,n\lg n$ for en konstant $c$."
         finn="en konstant $c$ som gjør at induksjonssteget holder."
         steg={[
@@ -476,6 +496,7 @@ export function T3MasterUtvidet() {
 
       <h4>{rt("Ett eksempel der masterteoremet feiler: $T(n) = 2\\,T(n/2) + n/\\lg n$")}</h4>
       <Gjennomregnet
+        tittel="Utregning: masterteoremet på $T(n) = 2\,T(n/2) + n/\lg n$"
         oppgave="$T(n) = 2\,T(\frac{n}{2}) + \frac{n}{\lg n}$, med $n = 2^k$. Kan masterteoremet brukes?"
         finn="om masterteoremet gjelder, og i så fall $\Theta$-svaret. Hvis ikke, bruk rekursjonstreet."
         steg={[
@@ -497,6 +518,7 @@ export function T3MasterUtvidet() {
 
       <h4>{rt("Ligningssett: $T(n) = 2\\,S(n/2) + (n\\lg n)^2$ og $S(n) = 8\\,T(n/2) + n^2$")}</h4>
       <Gjennomregnet
+        tittel="Utregning: ligningssett, $T(n) = 2\,S(n/2) + (n\lg n)^2$ og $S(n) = 8\,T(n/2) + n^2$"
         oppgave="$T(n) = 2\,S(\frac{n}{2}) + (n\lg n)^2$ og $S(n) = 8\,T(\frac{n}{2}) + n^2$. Oppgi $T(n)$ i $\Theta$-notasjon."
         finn="$T(n)$, med én rekurrens og masterteoremet."
         steg={[
@@ -521,6 +543,7 @@ export function T3MasterUtvidet() {
       <h3>8. Ulikheter i rekurrensen: øvre og nedre grense</h3>
       <div className="rule">{rt("Med $\\le$ i rekurrensen får du en øvre grense, $O$. Med $\\ge$ får du en nedre grense, $\\Omega$. Bare når du har begge, og de stemmer med hverandre, får du $\\Theta$.")}</div>
       <Gjennomregnet
+        tittel="Utregning: nedre grense, $T(n) \ge 7\,T(n/4) + \Theta(n\lg n)$"
         oppgave="$T(n) \ge 7\,T(\frac{n}{4}) + \Theta(n\lg n)$. Hva kan vi si om $T(n)$?"
         finn="en nedre grense for $T(n)$, og om vi kan få $O$ eller $\Theta$."
         steg={[
@@ -541,6 +564,7 @@ export function T3MasterUtvidet() {
         ferdig="Ulikheten gir bare en nedre grense, så vi kan ikke bevise $O$. Hvis oppgaven bare spør etter en nedre grense, er begge svarene riktige."
       />
       <Gjennomregnet
+        tittel="Utregning: øvre grense, $T(n) \le 3\,T(n/4) + \Theta(n\lg n)$"
         oppgave="$T(n) \le 3\,T(\frac{n}{4}) + \Theta(n\lg n)$. Hva kan vi si om $T(n)$ i $O$-notasjon?"
         finn="en øvre grense for $T(n)$."
         steg={[
@@ -561,6 +585,7 @@ export function T3MasterUtvidet() {
       />
 
       <Gjennomregnet
+        tittel="Utregning: nedre grense, $T(n) \ge 2\,T(n/3) + O(n)$"
         oppgave="$T(n) \ge 2\,T(\frac{n}{3}) + O(n)$. Leddet $O(n)$ er kjøretid, så det er aldri negativt. Hva kan vi si om $T(n)$?"
         finn="en nedre grense for $T(n)$."
         steg={[
