@@ -78,10 +78,13 @@ Hver forelesning har en fargefil: `forelesning-03/lec3-splitt-og-hersk-farger.ts
 
 Avvik som er kjent og ikke rettet: se nederst. Forelesning 4 har `n` rosa og `A` turkis, og forelesning 6 har `x` grønnturkis.
 
-**Forelesning 7** (2026-11-29, `forelesning-07/lec7-farger.tsx`, `VCOL7`): `A` grønnturkis (valgte aktiviteter), `k` fuchsia,
-`m` gul-amber, `s` cyan (starttid), `f` indigo (sluttid), `i` blå, `n` skiferblå (antall tegn), `Q` oliven (køen), `x` rose
-(første tre i Huffman), `y` lime (andre tre), `z` rosa (ny node), `freq` brun (frekvens), `rest` turkis (ledig plass), `verdi` grønn.
-`x` er rose som i forelesning 3–5, og `n` er skiferblå som i forelesning 5 og 6.
+**Forelesning 7** (`forelesning-07/lec7-farger.tsx`, `CHIP7`): samme oppbygning som forelesning 5 (avsnitt 32).
+Hver rolle har én brikke (`chip7`), og figur, pseudokode, variabelpanel og gul boks leser fra samme palett. Roller: `i` blå,
+`m` gull (aktiv aktivitet), `k` fuchsia, `A` grønnturkis (valgte aktiviteter), `s` brun (`s[m]`), `f` lilla (`f[k]`), `n` cyan,
+`Q` skiferblå (køen), `x` rosa (venstre barn, og noden vi står på i decode), `y` lime (høyre barn), `z` oransje (ny node og
+`z.freq`), `C` himmelblå (bit i bitstrengen), `tegn` indigo, `g1`–`g3` (gjenstander og flasker), `verdi` rødrosa, `ok` grønn
+(endelig resultat), `bad` rød (falsk sammenligning eller tap) og `dim` grå (inaktivt). Ord direkte på sidens bakgrunn (variabelnavn i panelet, bokstaver under bladene,
+drinkpriser) bruker `--t7-*` i `lec7.css`, som er lysere i mørk modus. Den gule boksen og brikkene har egen lys bakgrunn.
 
 **Forelesning 8** (2026-11-29, `forelesning-08/lec8-farger.tsx`, `VCOL8`): `u` blå (`--v-i`), `v` cyan (`--v-L`), `Q` oliven (`--v-C`),
 `S` rose (`--v-R`), `d` oransje (`--v-j`), `f` fiolett (`--v-key`), `π` brun (`--v-p`), `time` fuchsia (`--v-k`), `s` grønnturkis
@@ -193,6 +196,7 @@ Kontrollen gjøres for hvert steg i hver simulering, i lys og mørk modus, på M
 5. **Faglig kontroll.** Pseudokodelinjen, variabelverdiene, figurens tilstand og den gule forklaringen stemmer i hvert steg (F5).
 6. **Konsoll, build, lint og tester** etter siste endring (F5).
 7. **Gjenstående kontroller** skrives i pensumkontrollen for forelesningen, ærlig og konkret.
+8. **Gul forklaringsboks.** Hver tekst er rollefarget der den skal være, og kontrollen i avsnitt 33 er gjort for hvert steg.
 
 ## 11. Kjente visuelle avvik (per 2026-11-29)
 
@@ -578,3 +582,51 @@ Fargene i figur, variabelpanel og gul boks kan ikke avvike hvis alle tre leser f
 - **Bytt beholder sin farge i figur og tekst.** Variabelpanelet viser variabelens egen farge.
 - **Kontroll.** For hvert steg: samme rolle har samme tekst-, kant- og bakgrunnsfarge i figur, variabelpanel og gul boks. Kontrollen leser den innebygde stilen (`style.color`, `style.border`, `style.background`) på alle elementer med `data-chip`, og ikke den beregnede stilen. Beregnet stil er midt i en overgang på 0,2 s og gir falske avvik.
 - **Sluttsteg.** Gul boks har «Ferdig!» (`final: true`), en eneste aktiv kodelinje (den siste som ble utført), og det endelige resultatet i grønt.
+
+## 33. Gul forklaringsboks (gjelder alle forelesninger)
+
+Den gule boksen skal bruke samme rollefarger som figuren, pseudokoden, tabellen og variabelpanelet. Fargene i boksen er ikke
+pynt: de gjør det mulig å se hva som står i hvert steg.
+
+- **Alt som er en variabel, verdi, indeks, gjenstand, flaske eller bokstav har rollefarge.** Verdier og indekser er brikker
+  (`{{rolle:verdi}}` og `{{pRolle:indeks}}`), og fargede navn og ord er `[[rolle:tekst]]`. Brikkene er identiske med figur og
+  variabelpanel. Overskrift, beregning og forklaring har farge.
+- **Sanne sammenligninger og bekreftede resultater er grønne** (`[[ok:…]]`). Falske sammenligninger og tap er røde (`[[bad:…]]`).
+- **Ord uten rolle er vanlig tekst.** Enheter (l, kr, kg) og vanlige ord skal ikke fargekodes.
+- **Korte forklaringer.** En overskrift, én beregning og én setning om hva som skjer. Gjenta ikke en beregning som allerede står i
+  figuren eller overskriften.
+- **Mørk modus.** Ord direkte på sidens bakgrunn bruker `--t7-*`-variabler (lysere i mørk modus). Boksen har lys bakgrunn i begge
+  moduser, og bruker brikkefargene direkte.
+
+**Kontrollmetode (gjøres for hvert steg i alle simuleringer, i lys og mørk modus).** Automatisk kontroll av brikkene er ikke nok:
+den finner ikke en variabel som står som vanlig svart tekst. Derfor leses den synlige teksten i boksen.
+
+1. Gå gjennom alle steg, og for hvert steg: finn den gule boksen (`[aria-live="polite"]`) og gå gjennom alle tekstnoder i den.
+2. Hopp over en tekstnode som ligger inne i et element med `data-chip` eller med inline farge.
+3. Samle resten som har siffer eller enkeltbokstaver. Regexen må bruke `\p{L}`, ellers blir æ, ø og å feilaktig behandlet som
+   ordgrenser.
+4. Gå gjennom listen for hånd. Enheter, vanlige ord som «i», og funksjonsnavn i kodesteg er akseptable. Alt annet skal ha rollefarge.
+   Sjekk også at ingen `[[`- eller `{{`-rester er synlige.
+
+```js
+// Kjernen i kontrollen: ufargede fragmenter i den gule boksen, for ett steg.
+function ufargede(yb) {
+  const funn = [];
+  const tw = document.createTreeWalker(yb, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = tw.nextNode())) {
+    const t = n.textContent.trim();
+    if (!t) continue;
+    let el = n.parentElement, farget = false;
+    while (el && el !== yb) {
+      if (el.hasAttribute('data-chip') || el.style.color) { farget = true; break; }
+      el = el.parentElement;
+    }
+    if (!farget && /\d|(?<!\p{L})\p{L}(?!\p{L})/u.test(t)) funn.push(t);
+  }
+  return funn;
+}
+// Bruk: for hver seksjon med data-sim: klikk «Start», og for hvert steg «Neste» og kall ufargede(yb).
+```
+
+Kontrollen er gjort for forelesning 7 (2026-12-02). Den skal gjøres på nytt for hver ny forelesning, før godkjenning.
