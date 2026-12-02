@@ -1,88 +1,171 @@
 // @ts-nocheck
-// Forelesning 8: én fargestandard for variablene, brukt i pseudokode, variabelpanel, figur, tabeller, kø/stakk og gul boks.
-// Fargene er de delte tokenene --v-* (forelesninger.css), slik de er i forelesning 1–7. Samme variabel har samme farge overalt.
-// Nodenes tilstand (hvit, grå, svart) er fyll på nodene, og er ikke en variabelfarge.
+// Forelesning 8: én rollepalett for hele forelesningen, etter samme prinsipp som forelesning 7 (visuell standard, avsnitt 31–33).
+// Hver rolle har én brikke (chip8). Brikken gir tekstfarge, kantfarge og bakgrunn, og brukes likt i figur, pseudokode,
+// variabelpanel, tabeller, kø/stakk og gul boks. Brikkene er ugjennomsiktige og like i lys og mørk modus.
+// Kantene i grafen bruker de samme rollene for kanttyper (tree, back, fwd, cross) og aktiv kant (cur), slik at forklaringen
+// og figuren bruker samme farge.
 import { GUL_BOKS } from "../shared/felles-gul-boks";
+import { rt, mathSplit } from "../shared/felles-tekst";
 import * as React from "react";
+import "./lec8.css";
 
-export const VCOL8 = {
-  u: "var(--v-i)",      // noden vi behandler (blå)
-  v: "var(--v-L)",      // nabo vi sjekker (cyan)
-  Q: "var(--v-C)",      // køen Q (oliven)
-  S: "var(--v-R)",      // stakken S, kallstakken (rose)
-  d: "var(--v-j)",      // d: avstand (BFS) eller starttid (DFS) (oransje)
-  f: "var(--v-key)",    // f: sluttid (fiolett)
-  pi: "var(--v-p)",     // π: forgjenger (brun)
-  time: "var(--v-k)",   // time: klokken (fuchsia)
-  s: "var(--v-A)",      // s: startnoden (grønnturkis)
-  p: "var(--v-z)",      // p: prioritet (skiferblå)
-  list: "var(--v-r)"    // resultatlisten i topologisk sortering (grønn)
+// Rolle -> farge. Variabler, verdier, kanttyper og komponenter har hver sin farge.
+// ok er bekreftet sant eller ferdig resultat (grønn), bad er falsk eller tap (rød), dim er inaktiv, t er nøytral (node og tall uten variabel).
+export const CHIP8 = {
+  u: "#1d4ed8",      // noden vi behandler nå (blå)
+  v: "#0e7490",      // nabo vi sjekker (cyan)
+  Q: "#4d7c0f",      // køen Q, front til bak (oliven)
+  S: "#be185d",      // stakken S, kallstakken (rosa)
+  d: "#c2410c",      // d: avstand i BFS, starttid i DFS (oransje)
+  f: "#6d28d9",      // f: sluttid i DFS (lilla)
+  pi: "#92400e",     // π: forgjenger (brun)
+  time: "#a21caf",   // time: klokken i DFS (fuchsia)
+  s: "#0f766e",      // s: startnoden (grønnturkis)
+  p: "#a16207",      // p: prioritet i H9 (gull)
+  list: "#4338ca",   // resultatlisten i topologisk sortering og rekkefølgen i H9 (indigo)
+  ok: "#166534",     // sann sammenligning, og endelig resultat (grønn)
+  bad: "#b91c1c",    // falsk sammenligning (rød)
+  dim: "#64748b",    // inaktiv eller fjernet (grå)
+  t: "#1c1917",      // nøytral: node, tall uten variabel (hvit med grå kant)
+  tree: "#16a34a",   // trekant: kanten vi går gjennom første gang (grønn)
+  back: "#dc2626",   // bakoverkant: sykel (rød, stiplet i grafen)
+  fwd: "#8b5cf6",    // forover-kant (fiolett)
+  cross: "#a16207",  // kryss-kant (gulbrun)
+  cur: "#d97706",    // kanten vi undersøker nå (guloransje, skilles fra rød bakoverkant og falsk)
+  k1: "#4338ca", k2: "#4d7c0f", k3: "#0f766e", k4: "#be185d", k5: "#92400e", k6: "#475569" // sterke komponenter (egne farger, ikke brukt til variabler)
 };
 
-// Pseudokode: samme farge som variabelpanelet.
-export const VCODE8 = { ...VCOL8, "π": VCOL8.pi };
-
-// Mørkt kodevindu: lysere varianter av de samme tokenene, lesbare i begge moduser.
+// Mørke varianter i kodevinduet (alltid mørkt). Samme rolle, bare lysere.
 export const WIN8 = {
-  "--v-i": "#7fb0ff", "--v-L": "#67d4f7", "--v-C": "#a3e635", "--v-R": "#ff9fb8", "--v-j": "#ffb07a",
-  "--v-key": "#c4a7ff", "--v-k": "#e879f9", "--v-A": "#5ee0d2", "--v-p": "#e0b07a", "--v-z": "#cbd5e1", "--v-r": "#7ee69b"
+  "--w-u": "#93c5fd", "--w-v": "#67e8f9", "--w-Q": "#bef264", "--w-S": "#f9a8d4", "--w-d": "#fdba74",
+  "--w-f": "#c4b5fd", "--w-pi": "#e0b07a", "--w-time": "#f0abfc", "--w-s": "#5eead4", "--w-p": "#facc15",
+  "--w-list": "#a5b4fc", "--w-ok": "#86efac", "--w-bad": "#fca5a5", "--w-dim": "#94a3b8", "--w-t": "#e5e7eb",
+  "--w-tree": "#4ade80", "--w-back": "#f87171", "--w-fwd": "#c4b5fd", "--w-cross": "#facc15", "--w-cur": "#fcd34d",
+  "--w-k1": "#a5b4fc", "--w-k2": "#bef264", "--w-k3": "#5eead4", "--w-k4": "#f9a8d4", "--w-k5": "#e0b07a", "--w-k6": "#cbd5e1"
 };
+// Pseudokode: samme rolle, samme farge (lys variant i det mørke vinduet). "π" i kode er samme rolle som pi.
+export const VCODE8 = {
+  u: "var(--w-u)", v: "var(--w-v)", Q: "var(--w-Q)", S: "var(--w-S)", d: "var(--w-d)", f: "var(--w-f)",
+  pi: "var(--w-pi)", "π": "var(--w-pi)", time: "var(--w-time)", s: "var(--w-s)", p: "var(--w-p)", list: "var(--w-list)"
+};
+// Eldre navn som andre filer bruker.
+export const VCOL8 = CHIP8;
 
-// Gjenkjenner variabler i ren tekst, slik at de får riktig farge uten markering.
-// Regler: d[X], f[X], π[X], time, u, v, Q, S, s, og u.d / v.d / u.f / v.f / u.π / v.π.
+// Blanding mot hvitt, så bakgrunnen er ugjennomsiktig og lik i begge moduser.
+export function mixWhite(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = s => Math.round(((n >> s) & 255) * a + 255 * (1 - a));
+  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
+}
+
+// Nøytral brikke (rolle t): hvit med grå kant.
+const NOYTRAL = { color: "#1c1917", border: "#78716c", background: "#ffffff" };
+
+// Stilen til en brikke med rollen name. Brukes direkte i inline style, så samme rolle gir samme stil overalt.
+export function chip8(name) {
+  const c = CHIP8[name];
+  if (!c || name === "t") return NOYTRAL;
+  return { color: c, border: c, background: mixWhite(c, 0.14) };
+}
+
+// Tekstfarge for ord direkte på sidens bakgrunn. Bruker CSS-variablene i lec8.css, som er lysere i mørk modus.
+export function txt8(name) {
+  return CHIP8[name] && name !== "t" ? `var(--t8-${name})` : "var(--fg)";
+}
+
+// Verdi som firkant ({{rolle:verdi}}). Samme form og farge som i figur, tabell, variabelpanel og gul boks.
+export function box8(name, val, key) {
+  const ch = chip8(name);
+  return (
+    <span key={key} data-chip={name} style={{
+      display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
+      minWidth: 30, height: 28, padding: "0 6px", margin: "0 3px", verticalAlign: "middle",
+      borderRadius: 6, border: "2px solid " + ch.border, background: ch.background, color: ch.color,
+      fontWeight: 800, fontSize: 16, lineHeight: 1, fontVariantNumeric: "tabular-nums"
+    }}>{val}</span>
+  );
+}
+
+// Variabler i ren tekst får sin rolle automatisk: u, v, Q, S, s, time, d[X], f[X], π[X] og u.d / v.d / u.f / v.f / u.π / v.π.
+// Ord som inneholder bokstaven (for eksempel «vært» eller «på»), får aldri farge.
 const LB = "(?<![A-Za-zÆØÅæøåπ])", RB = "(?![A-Za-zÆØÅæøåπ])";
 const AUTO8 = new RegExp(LB + "(u\\.d|v\\.d|d\\[[^\\]]+\\]|u\\.f|v\\.f|f\\[[^\\]]+\\]|u\\.π|v\\.π|π\\[[^\\]]+\\]|time|u|v|Q|S|s)" + RB, "g");
-function autoKey(t) {
+export function autoRole(t) {
   if (/^(u\.d|v\.d|d\[)/.test(t)) return "d";
   if (/^(u\.f|v\.f|f\[)/.test(t)) return "f";
   if (/^(u\.π|v\.π|π\[)/.test(t)) return "pi";
   return t;
 }
-// Tekst med [[nøkkel:tekst]] (eksplisitt) og automatisk fargelegging av variabler i ren tekst.
-const MARK8 = /\[\[([A-Za-zπ]+):([^\]]*)\]\]/g;
-function auto(s, prefix) {
+function auto(s, prefix, paper) {
   const out = [];
   let last = 0, m, k = 0;
   AUTO8.lastIndex = 0;
   while ((m = AUTO8.exec(s))) {
     if (m.index > last) out.push(s.slice(last, m.index));
-    const key = autoKey(m[0]);
-    out.push(<span key={prefix + "a" + k++} style={{ color: VCOL8[key] || "var(--fg)", fontWeight: 800 }}>{m[0]}</span>);
+    const role = autoRole(m[0]);
+    out.push(<span key={prefix + "a" + k++} data-chip={role} style={{ color: paper ? txt8(role) : chip8(role).color, fontWeight: 800 }}>{m[0]}</span>);
     last = m.index + m[0].length;
   }
   if (last < s.length) out.push(s.slice(last));
   return out;
 }
-export function lt8(s) {
+
+// Markup i simuleringene: {{rolle:verdi}} er en firkant, [[rolle:tekst]] er farget tekst (sann = ok, falsk = bad).
+const MARK8 = /\{\{(\w+):([^}]*)\}\}|\[\[(\w+):([^\]]*)\]\]/g;
+export function lt8(s, paper = false) {
   if (typeof s !== "string") return s;
   const out = [];
   let last = 0, m, idx = 0;
   MARK8.lastIndex = 0;
   while ((m = MARK8.exec(s))) {
-    if (m.index > last) out.push(...auto(s.slice(last, m.index), "p" + idx));
-    const key = m[1] === "π" ? "pi" : m[1];
-    out.push(<span key={"c" + idx++} style={{ color: VCOL8[key] || "var(--fg)", fontWeight: 800 }}>{m[2]}</span>);
+    if (m.index > last) out.push(...auto(s.slice(last, m.index), "p" + idx, paper));
+    if (m[1] !== undefined) {
+      out.push(box8(m[1], m[2], "b" + idx));
+    } else {
+      out.push(<span key={"c" + idx} data-chip={m[3]} style={{ color: paper ? txt8(m[3]) : chip8(m[3]).color, fontWeight: 800 }}>{m[4]}</span>);
+    }
+    idx++;
     last = m.index + m[0].length;
   }
-  if (last < s.length) out.push(...auto(s.slice(last), "t" + idx));
+  if (last < s.length) out.push(...auto(s.slice(last), "t" + idx, paper));
   return out;
 }
 
-// Variabelpanelet: navn og verdi i variabelfarge. Ingen forklaringstekst her; den står i gul boks.
+// Rik tekst på sidens bakgrunn (forklaringer i fordypninger, og teksten rundt simuleringene).
+// [[rolle:tekst]] får rollens farge, med formler (\$...\$) inni. Resten er vanlig rt-tekst.
+export function rt8(s) {
+  if (typeof s !== "string") return s;
+  const toks = s.split(/(\[\[\w+:[^\]]+\]\])/);
+  const out = [];
+  toks.forEach((t, i) => {
+    if (!t) return;
+    const cm = t.match(/^\[\[(\w+):([^\]]+)\]\]$/);
+    if (cm) {
+      out.push(<span key={"c" + i} data-chip={cm[1]} style={{ color: txt8(cm[1]), fontWeight: 800 }}>{mathSplit(cm[2], "c" + i)}</span>);
+      return;
+    }
+    out.push(<React.Fragment key={"t" + i}>{rt(t)}</React.Fragment>);
+  });
+  return out;
+}
+
+// Variabelpanelet: navn i rollens farge, og verdi som brikke. Ingen forklaringstekst her; den står i gul boks.
+// vars: [navn, verdi] eller [navn, verdi, rolle]. Rollen er navnet hvis den ikke er oppgitt.
 export function VarsPanel8({ vars }) {
   if (!vars || !vars.length) return <div style={{ marginTop: 8, minHeight: 36 }} />;
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 14px", alignItems: "center" }}>
-      {vars.map(([name, val], k) => {
-        const col = VCOL8[name] || "var(--fg)";
+      {vars.map(([name, val, role], k) => {
+        const r = role || autoRole(name);
+        const ch = chip8(r);
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: col }}>{name}</span>
-            <span style={{
+            <span style={{ fontWeight: 900, fontSize: 15, color: txt8(r) }}>{name}</span>
+            <span data-chip={r} style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
               minWidth: 34, minHeight: 30, maxWidth: "100%", padding: "3px 8px", lineHeight: 1.35, textAlign: "center",
-              borderRadius: 8, border: "2px solid " + col, color: col,
-              background: "var(--surface)", fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums", whiteSpace: "normal"
+              borderRadius: 8, border: "2px solid " + ch.border, color: ch.color, background: ch.background,
+              fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums", whiteSpace: "normal"
             }}>{val === null || val === undefined ? "–" : String(val)}</span>
           </span>
         );
@@ -91,45 +174,50 @@ export function VarsPanel8({ vars }) {
   );
 }
 
-// Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Fargene følger variablene.
-export function YellowBox8({ eq, txt, minH = 96, extra = null }) {
+// Den gule forklaringsboksen: banner (overskrift med beregning), what (én kort forklaring).
+// final: siste steg, som starter med «Ferdig!» i grønt.
+export function YellowBox8({ st, minH = 96 }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{lt8(eq)}</div>}
-      {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt8(txt)}</div>}
-      {extra}
+      {st.banner && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{lt8(st.banner)}</div>}
+      {st.what && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt8(st.what)}</div>}
     </div>
   );
 }
 
-// Tabell med verdier som firkanter og indekser som piller. Radene har variabelens farge.
+// Tabell med verdier som firkanter, i rollens farge. Radene er variabler (d, f, π). Kolonnene er noder, og de er nøytrale.
+// rows: [{label, role, get(node)}]
 export function TabellBoks({ ids, rows }) {
   const cols = `auto repeat(${ids.length}, minmax(36px, 1fr))`;
   return (
     <div style={{ display: "grid", gridTemplateColumns: cols, gap: 5, alignItems: "center", margin: "6px 0", maxWidth: "100%", overflowX: "auto" }}>
       <span />
-      {ids.map(v => <span key={"h" + v} style={{ textAlign: "center", fontWeight: 800, fontSize: 14, borderRadius: 999, background: "var(--line)", padding: "2px 6px" }}>{v}</span>)}
+      {ids.map(v => <span key={"h" + v} style={{ textAlign: "center", fontWeight: 800, fontSize: 14, borderRadius: 999, border: "1px solid #78716c", padding: "1px 6px", background: "#ffffff", color: "#1c1917" }}>{v}</span>)}
       {rows.map((r, k) => (
         <React.Fragment key={"r" + k}>
-          <span style={{ fontWeight: 900, fontSize: 15, color: VCOL8[r.key] || "var(--fg)", paddingRight: 4 }}>{r.label}</span>
-          {ids.map(v => (
-            <span key={r.label + v} style={{ border: "2px solid " + (VCOL8[r.key] || "var(--fg)"), borderRadius: 8, minHeight: 30, display: "flex", alignItems: "center", justifyContent: "center", color: VCOL8[r.key] || "var(--fg)", fontWeight: 800, fontSize: 15, background: "var(--surface)", fontVariantNumeric: "tabular-nums" }}>{r.get(v)}</span>
-          ))}
+          <span style={{ fontWeight: 900, fontSize: 15, color: txt8(r.role), paddingRight: 4 }}>{r.label}</span>
+          {ids.map(v => {
+            const ch = chip8(r.role);
+            return (
+              <span key={r.label + v} data-chip={r.role} style={{ border: "2px solid " + ch.border, borderRadius: 8, minHeight: 30, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", color: ch.color, background: ch.background, fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums" }}>{r.get(v)}</span>
+            );
+          })}
         </React.Fragment>
       ))}
     </div>
   );
 }
 
-// Kø eller stakk som rekke av firkanter. Front og bakende (eller topp) er merket med tekst.
-export function Rekke8({ tittel, items, color, tom, venstre, hoyre }) {
+// Kø eller stakk som rekke av firkanter i rollens farge. Front og bak (eller bunn og topp) er merket med tekst.
+export function Rekke8({ tittel, items, role, tom, venstre, hoyre }) {
+  const ch = chip8(role);
   return (
     <div style={{ margin: "6px 0" }}>
-      <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>{tittel}</div>
+      <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4, color: txt8(role) }}>{tittel}</div>
       <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minHeight: 42 }}>
         {venstre && <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>{venstre}</span>}
         {items && items.length ? items.map((x, i) => (
-          <span key={i} style={{ border: "2px solid " + color, borderRadius: 8, padding: "4px 10px", fontWeight: 900, fontSize: 16, color, background: "var(--surface)", minWidth: 36, textAlign: "center" }}>{x}</span>
+          <span key={i} data-chip={role} style={{ border: "2px solid " + ch.border, borderRadius: 8, padding: "4px 10px", fontWeight: 900, fontSize: 16, color: ch.color, background: ch.background, minWidth: 36, textAlign: "center" }}>{x}</span>
         )) : <span style={{ color: "var(--muted)", fontSize: 14 }}>{tom || "tom"}</span>}
         {hoyre && <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>{hoyre}</span>}
       </div>
