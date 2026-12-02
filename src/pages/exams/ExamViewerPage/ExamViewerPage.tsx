@@ -1,3 +1,4 @@
+import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./ExamViewerPage.css";
 import { useCallback, useContext, useEffect, useMemo, useState, type ChangeEvent } from "react";
@@ -218,6 +219,7 @@ export const ExamViewerPage = () => {
   const [exam, setExam] = useState<DatabaseExam | null>(null);
   const [isLoadingExam, setIsLoadingExam] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+  useRememberLearning(subjectId, !isLoadingExam && exam?.id === examId ? exam?.title : undefined);
 
   const [links, setLinks] = useState<ExamTaskNoteLink[]>([]);
   const [linksError, setLinksError] = useState("");
@@ -324,9 +326,6 @@ export const ExamViewerPage = () => {
   if (errorMessage || !exam || !subjectId || !source) {
     return (
       <main className="page-container">
-        <Link to={`/fag/${subjectId}/eksamen`} className="back-link">
-          ← Tilbake til eksamener
-        </Link>
 
         <h1>Fant ikke eksamenen</h1>
 
@@ -357,9 +356,6 @@ export const ExamViewerPage = () => {
 
   return (
     <main className="page-container exam-viewer-page">
-      <Link to={`/fag/${subjectId}/eksamen`} className="back-link exam-back-link">
-        ← Tilbake til eksamener
-      </Link>
 
       <header className="exam-page-header">
         <div className="exam-page-heading">

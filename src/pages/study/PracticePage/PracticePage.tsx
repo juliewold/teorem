@@ -1,10 +1,11 @@
+import { useSubjectBackOverride } from "../../../components/subjects/SubjectNavigation/SubjectBackContext";
 import "./PracticePage.css";
 import "./styles/PracticeSetup.css";
 import "./styles/PracticeSession.css";
 import "./styles/PracticeResult.css";
 import "./styles/PracticeProgress.css";
-import { Link, useParams } from "react-router-dom";
-import { useContext, useEffect, useMemo, useState } from "react";
+import { useParams } from "react-router-dom";
+import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import {
   BookOpen,
@@ -582,7 +583,7 @@ export const PracticePage = () => {
     setIsAnswerChecked(false);
   };
 
-  const handleRestart = () => {
+  const handleRestart = useCallback(() => {
     setStage("setup");
     setSessionQuestions([]);
     setSessionAnswers([]);
@@ -594,7 +595,8 @@ export const PracticePage = () => {
     setIsAnswerChecked(false);
     setCorrectAnswers(0);
     setExpandedResultQuestions(new Set());
-  };
+  }, []);
+  useSubjectBackOverride(stage !== "setup" && subjectId ? `/fag/${subjectId}/oppgaver` : undefined, "Oppgaver", handleRestart);
 
   const toggleResultQuestion = (questionId: string) => {
     setExpandedResultQuestions((currentExpandedQuestions) => {
@@ -734,9 +736,6 @@ export const PracticePage = () => {
 
     return (
       <main className="practice-page site-container">
-        <Link to={`/fag/${subjectId}`} className="back-link">
-          ← Tilbake til faget
-        </Link>
 
         <section className="question-section">
           <div className="question-header">
@@ -933,9 +932,6 @@ export const PracticePage = () => {
 
     return (
       <main className="practice-page site-container">
-        <Link to={`/fag/${subjectId}`} className="back-link">
-          ← Tilbake til faget
-        </Link>
 
         <section className="result-section">
           <div className="result-heading">
@@ -1154,9 +1150,6 @@ export const PracticePage = () => {
 
   return (
     <main className="practice-page site-container">
-      <Link to={`/fag/${subjectId}`} className="back-link">
-        ← Tilbake til faget
-      </Link>
 
       <section className="practice-hero">
         <div className="practice-hero-icon">

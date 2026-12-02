@@ -1,5 +1,5 @@
 import { useEffect, useState, type SyntheticEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
 import { isUsernameAvailable } from "../../../services/auth/usernameAvailabilityService";
@@ -17,7 +17,8 @@ type UsernameStatus = "idle" | "checking" | "available" | "taken" | "unknown";
 
 const hintClass = (ok: boolean) => (ok ? "auth-hint auth-hint-ok" : "auth-hint auth-hint-bad");
 
-export const RegisterPage = () => {
+export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: () => void; onSuccess?: () => void; destination?: string }) => {
+  const { state } = useLocation();
   const [username, setUsername] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -76,13 +77,15 @@ export const RegisterPage = () => {
 
     setIsLoading(true);
 
-    const { error } = await supabase.auth.signUp({
+    const { error, data } = await supabase.auth.signUp({
       email: email.trim(),
       password,
       options: {
         data: {
           username: normalizedUsername,
           full_name: fullName.trim(),
+          teorem_registration_pending: true,
+          teorem_registration_destination: destination ?? state?.from ?? null,
         },
       },
     });
@@ -109,6 +112,8 @@ export const RegisterPage = () => {
       setIsLoading(false);
       return;
     }
+
+    if (data.session && onSuccess) { onSuccess(); return; }
 
     setSuccessMessage(
       "Kontoen ble opprettet. Du kan nå logge inn.",
@@ -225,7 +230,7 @@ export const RegisterPage = () => {
 
       <p className="auth-switch">
         Har du allerede en konto?{" "}
-        <Link to="/logg-inn">Logg inn</Link>
+        {onLogin ? <button className="auth-link-button" type="button" onClick={onLogin}>Logg inn</button> : <Link to="/logg-inn" state={state}>Logg inn</Link>}
       </p>
     </AuthLayout>
   );

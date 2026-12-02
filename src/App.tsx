@@ -1,3 +1,8 @@
+import { SubjectBackProvider } from "./components/subjects/SubjectNavigation/SubjectBackContext";
+import { RegistrationReturn } from "./components/auth/RegistrationReturn";
+import { AdminSubjectsPage } from "./pages/admin/AdminPage/AdminSubjectsPage";
+import { SubjectPublicationGate } from "./components/subjects/SubjectPublicationGate/SubjectPublicationGate";
+import { ContentAccess } from "./components/auth/ContentAccess/ContentAccess";
 import { ConceptReviewPage } from "./pages/admin/ConceptReviewPage/ConceptReviewPage";
 import { CurriculumLayout } from "./components/subjects/CurriculumLayout/CurriculumLayout";
 import { LegacyTemaRedirect } from "./components/subjects/LegacyTemaRedirect/LegacyTemaRedirect";
@@ -18,8 +23,7 @@ import { Navbar } from "./components/layout/Navbar/Navbar";
 import { KeepScrollPosition } from "./components/layout/KeepScrollPosition/KeepScrollPosition";
 import { HomePage } from "./pages/home/HomePage/HomePage";
 import { SubjectNavigation } from "./components/subjects/SubjectNavigation/SubjectNavigation";
-import { PublicMaterialList, PublicSubjectSection, SubjectBrowseGate, SubjectNotesGate, SubjectTopicsGate } from "./pages/subjects/PublicSubjects/PublicSubjectBrowser";
-import { PublicSubjectCatalog, SubjectEntryPage } from "./pages/subjects/PublicSubjects/PublicSubjects";
+import { PublicSubjectCatalog } from "./pages/subjects/PublicSubjects/PublicSubjects";
 import { SubjectPage } from "./pages/subjects/SubjectPage/SubjectPage";
 import { NotesPage } from "./pages/notes/NotesPage/NotesPage";
 import { NotePage } from "./pages/notes/NotePage/NotePage";
@@ -54,6 +58,7 @@ import { SettingsPage } from "./pages/SettingsPage/SettingsPage";
 import { PrivacyPage } from "./pages/PrivacyPage/PrivacyPage";
 import { Footer } from "./components/layout/Footer/Footer";
 import { TermsPage } from "./pages/TermsPage/TermsPage";
+import { KnowledgeBasePage } from "./pages/admin/AdminPage/KnowledgeBasePage";
 import { AdminPage } from "./pages/admin/AdminPage/AdminPage";
 import { AdminRoute } from "./components/auth/AdminRoute/AdminRoute";
 import { AdminPdfsPage } from "./pages/admin/AdminPdfsPage/AdminPdfsPage";
@@ -82,13 +87,18 @@ function App() {
     <ThemeProvider>
     <SemesterSubjectsProvider>
     <HashRouter>
+      <ContentAccess>
       <KeepScrollPosition />
       <Navbar />
 
       <div className="app-workspace" id="app-content" tabIndex={-1}>
+      <SubjectPublicationGate>
+      <SubjectBackProvider>
       <SubjectNavigation />
       <div className="app-page">
       <Routes>
+        <Route path="/admin/fag" element={<AdminRoute><AdminSubjectsPage /></AdminRoute>} />
+        <Route path="/admin/kunnskapsbase" element={<AdminRoute><KnowledgeBasePage /></AdminRoute>} />
         <Route
           path="/logg-inn"
           element={
@@ -125,20 +135,23 @@ function App() {
           }
         />
         <Route path="/oppdater-passord" element={<UpdatePasswordPage />} />
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<RegistrationReturn><HomePage /></RegistrationReturn>} />
         <Route path="/AboutPage" element={<Navigate to="/" replace />} />
-        <Route path="/din-side" element={<ProtectedRoute><MySubjectsPage /></ProtectedRoute>} />
+        <Route path="/din-side" element={<Navigate to="/min-side" replace />} />
+        <Route path="/min-side" element={<ProtectedRoute><MySubjectsPage /></ProtectedRoute>} />
+        <Route path="/min-side/fag" element={<ProtectedRoute><SemesterStartPage edit /></ProtectedRoute>} />
         <Route path="/personvern" element={<PrivacyPage />} />
         <Route path="/vilkar" element={<TermsPage />} />
 
         <Route path="/fag" element={<PublicSubjectCatalog />} />
-        <Route path="/fag/:subjectId" element={<SubjectEntryPage />} />
+        <Route path="/fag/:subjectId" element={<SubjectPage />} />
+        <Route path="/fag/:subjectId/fremdrift" element={<SubjectPage progress />} />
 
-        <Route path="/fag/:subjectId/pensum" element={<SubjectBrowseGate preview={<PublicSubjectSection section="pensum" />}><SubjectPage section="pensum" /></SubjectBrowseGate>} />
-        <Route path="/fag/:subjectId/ressurser" element={<SubjectBrowseGate preview={<PublicSubjectSection section="ressurser" />}><SubjectPage section="ressurser" /></SubjectBrowseGate>} />
-        <Route path="/fag/:subjectId/oving" element={<SubjectBrowseGate preview={<PublicSubjectSection section="oving" />}><SubjectPage section="oving" /></SubjectBrowseGate>} />
+        <Route path="/fag/:subjectId/pensum" element={<SubjectPage section="laer-pensum" />} />
+        <Route path="/fag/:subjectId/ressurser" element={<SubjectPage section="studiemateriale" />} />
+        <Route path="/fag/:subjectId/oving" element={<SubjectPage section="oving" />} />
 
-        <Route path="/fag/:subjectId/tema" element={<SubjectTopicsGate><LegacyTemaRedirect><CurriculumLayout /></LegacyTemaRedirect></SubjectTopicsGate>}>
+        <Route path="/fag/:subjectId/tema" element={<ProtectedRoute><LegacyTemaRedirect><CurriculumLayout /></LegacyTemaRedirect></ProtectedRoute>}>
           <Route index element={<CurriculumOverviewPage />} />
           <Route path="pensum/:unitId" element={<CurriculumUnitPage />} />
           <Route path="formler" element={<FormulaCollectionPage />} />
@@ -159,7 +172,7 @@ function App() {
           }
         />
 
-        <Route path="/fag/:subjectId/notater" element={<SubjectNotesGate><NotesLayout /></SubjectNotesGate>}>
+        <Route path="/fag/:subjectId/notater" element={<ProtectedRoute><NotesLayout /></ProtectedRoute>}>
           <Route index element={<NotesPage />} />
           <Route path="mappe/:folderId" element={<FolderPage />} />
           <Route path=":noteId" element={<NotePage />} />
@@ -168,9 +181,9 @@ function App() {
         <Route
           path="/fag/:subjectId/flashcards"
           element={
-            <SubjectBrowseGate preview={<PublicMaterialList list="flashcards" />}>
+            <ProtectedRoute>
               <FlashcardsPage />
-            </SubjectBrowseGate>
+            </ProtectedRoute>
           }
         />
 
@@ -195,18 +208,18 @@ function App() {
         <Route
           path="/fag/:subjectId/videoer"
           element={
-            <SubjectBrowseGate preview={<PublicMaterialList list="videos" />}>
+            <ProtectedRoute>
               <VideosPage />
-            </SubjectBrowseGate>
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/fag/:subjectId/eksamen"
           element={
-            <SubjectBrowseGate preview={<PublicMaterialList list="exams" />}>
+            <ProtectedRoute>
               <ExamsPage />
-            </SubjectBrowseGate>
+            </ProtectedRoute>
           }
         />
 
@@ -240,9 +253,9 @@ function App() {
         <Route
           path="/fag/:subjectId/pdfs"
           element={
-            <SubjectBrowseGate preview={<PublicMaterialList list="pdfs" />}>
+            <ProtectedRoute>
               <PdfsPage />
-            </SubjectBrowseGate>
+            </ProtectedRoute>
           }
         />
 
@@ -312,9 +325,9 @@ function App() {
         <Route
           path="/fag/:subjectId/studieplan"
           element={
-            <SubjectBrowseGate preview={<PublicMaterialList list="books" />}>
+            <ProtectedRoute>
               <StudyPlanPage />
-            </SubjectBrowseGate>
+            </ProtectedRoute>
           }
         />
 
@@ -500,8 +513,11 @@ function App() {
         />
       </Routes>
       </div>
+      </SubjectBackProvider>
+      </SubjectPublicationGate>
       <Footer />
       </div>
+    </ContentAccess>
     </HashRouter>
     </SemesterSubjectsProvider>
     </ThemeProvider>

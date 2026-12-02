@@ -1,5 +1,5 @@
 import "./SubjectFeatureCard.css";
-import { Link } from "react-router-dom";
+import { ContentLink } from "../../auth/ContentAccess/ContentAccess";
 import {
   BookOpen,
   Brain,
@@ -17,7 +17,7 @@ type SubjectFeatureCardProps = {
   description: string;
   link: string;
   isEmpty?: boolean;
-  emptyText?: string;
+  summary?: string;
 };
 
 export const SubjectFeatureCard = ({
@@ -25,7 +25,7 @@ export const SubjectFeatureCard = ({
   description,
   link,
   isEmpty = false,
-  emptyText = "Ikke tilgjengelig ennå",
+  summary,
 }: SubjectFeatureCardProps) => {
   const getIcon = () => {
     switch (title) {
@@ -47,6 +47,8 @@ export const SubjectFeatureCard = ({
       case "Forelesningsnotater":
         return <FileText size={24} />;
 
+      case "Studieplan og bøker":
+      case "Pensumgjennomgang":
       case "Pensum":
         return <ClipboardList size={24} />;
 
@@ -54,34 +56,20 @@ export const SubjectFeatureCard = ({
         return <BookOpen size={24} />;
     }
   };
-  if (isEmpty) {
-    return (
-      <div className="subject-feature-card subject-feature-card-empty">
-        <Lock className="subject-feature-lock" size={14} aria-hidden="true" />
-
-        <div className="subject-feature-icon">{getIcon()}</div>
-
-        <h3>{title}</h3>
-
-        <p>{description}</p>
-
-        <span className="subject-feature-empty-text">{emptyText}</span>
-      </div>
-    );
-  }
-
-  return (
-    <Link to={link} className="subject-feature-card">
-      <div className="subject-feature-icon">{getIcon()}</div>
-
+  const content = <>
+    <div className="subject-feature-icon">{getIcon()}</div>
+    <div className="subject-feature-copy">
       <h3>{title}</h3>
-
       <p>{description}</p>
+      {summary && <span className="subject-feature-count">{summary}</span>}
+    </div>
+  </>;
 
-      <span className="subject-feature-link">
-        Åpne
-        <ChevronRight size={18} />
-      </span>
-    </Link>
-  );
+  const appearance = isEmpty ? "subject-feature-card subject-feature-card-empty" : "subject-feature-card";
+  const indicator = isEmpty
+    ? <Lock className="subject-feature-lock" size={14} aria-hidden="true" />
+    : <ChevronRight className="subject-feature-link" size={18} aria-hidden="true" />;
+  return isEmpty
+    ? <div className={appearance}>{content}{indicator}</div>
+    : <ContentLink to={link} className={appearance}>{content}{indicator}</ContentLink>;
 };

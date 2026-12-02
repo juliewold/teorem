@@ -1,3 +1,4 @@
+import { contentAccessFallback } from "../../../services/subjects/contentAccessFallback";
 import { useContext, type ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
@@ -25,17 +26,8 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   }
 
   if (!user) {
-    const noteList = /^\/fag\/[^/]+\/notater\/[^/]+$/.test(location.pathname)
-      ? location.pathname.slice(0, location.pathname.lastIndexOf("/")) + location.search
-      : undefined;
-    const backTo = location.state?.loginBackTo ?? noteList;
-    return (
-      <Navigate
-        to="/logg-inn"
-        replace
-        state={{ from: destination, backTo, backWithHistory: Boolean(location.state?.loginBackTo), backLabel: noteList ? "Tilbake til notatlista" : "Tilbake til lista" }}
-      />
-    );
+    const backTo = contentAccessFallback(location.pathname, location.search);
+    return <Navigate to={backTo} replace state={{ contentAccess: destination }} />;
   }
 
   if (needsSubjectSetup && location.pathname !== "/semesterstart") {

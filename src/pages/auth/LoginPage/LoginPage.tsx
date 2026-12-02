@@ -1,10 +1,11 @@
+import { registrationDestination } from "../../../services/auth/registrationDestination";
 import { useState, type SyntheticEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
 import "./LoginPage.css";
 
-export const LoginPage = () => {
+export const LoginPage = ({ onSuccess, onRegister, onReset }: { onSuccess?: () => void; onRegister?: () => void; onReset?: () => void }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -19,7 +20,7 @@ export const LoginPage = () => {
     setErrorMessage("");
     setIsLoading(true);
 
-    const { error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     });
@@ -30,22 +31,15 @@ export const LoginPage = () => {
       return;
     }
 
-    const from = location.state?.from ?? "/din-side";
+    const from = location.state?.from ?? registrationDestination(data.user?.user_metadata) ?? "/min-side";
 
-    navigate(from, { replace: true });
+    if (onSuccess) onSuccess();
+    else navigate(from, { replace: true });
   };
 
   return (
     <AuthLayout label="Velkommen tilbake" title="Logg inn">
-      {new URLSearchParams(location.search).get("accountDeleted") === "1" && <p role="status">Kontoen er slettet. Takk for at du brukte Teorem.</p>}
-      {location.state?.backTo && (
-        <Link className="back-link" to={location.state.backTo} replace onClick={event => {
-          if (location.state.backWithHistory && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-            event.preventDefault();
-            navigate(-1);
-          }
-        }}>← {location.state.backLabel}</Link>
-      )}
+      {!onSuccess && new URLSearchParams(location.search).get("accountDeleted") === "1" && <p role="status">Kontoen er slettet. Takk for at du brukte Teorem.</p>}
       <form className="auth-form" onSubmit={handleSubmit}>
         <label htmlFor="email">E-post</label>
         <input
@@ -69,9 +63,9 @@ export const LoginPage = () => {
           required
         />
 
-        <Link to="/glemt-passord" className="forgot-password-link">
+        {onReset ? <button className="auth-link-button forgot-password-link" type="button" onClick={onReset}>Glemt passord?</button> : <Link to="/glemt-passord" className="forgot-password-link">
           Glemt passord?
-        </Link>
+        </Link>}
 
         {errorMessage && (
           <p className="auth-message auth-message-error">{errorMessage}</p>
@@ -82,7 +76,7 @@ export const LoginPage = () => {
         </button>
       </form>
       <p className="auth-switch">
-        Har du ikke en konto? <Link to="/registrer">Registrer deg</Link>
+        Har du ikke en konto? {onRegister ? <button className="auth-link-button" type="button" onClick={onRegister}>Registrer deg</button> : <Link to="/registrer" state={location.state}>Registrer deg</Link>}
       </p>
     </AuthLayout>
   );

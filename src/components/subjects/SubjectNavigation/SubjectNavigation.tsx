@@ -1,18 +1,21 @@
+import { conceptSubjectSource } from "../../../services/subjects/conceptSubjectSource";
+import { subjectParent } from "../../../services/subjects/subjectParent";
+import { useRegisteredSubjectBack } from "./SubjectBackContext";
+import { ArrowLeft } from "lucide-react";
+import { ContentLink } from "../../auth/ContentAccess/ContentAccess";
 import { useContext, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
-import { Link, useLocation, useMatch, useNavigate, useNavigationType } from "react-router-dom";
+import { Link, useLocation, useMatch, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { prepareNotesNavigation } from "../../../services/notes/notesNavigationEvents";
-import { subjectOrigin, withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
+import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
 import "./SubjectNavigation.css";
 
 const sections = [
-  { label: "Oversikt", path: "", matches: [""] },
-  { label: "Pensum", path: "pensum", matches: ["pensum", "tema", "forelesninger", "studieplan", "bok"] },
-  { label: "Ressurser", path: "ressurser", matches: ["ressurser", "notater", "pdfs", "videoer"] },
-  { label: "Øving", path: "oving", matches: ["oving", "flashcards", "oppgaver"] },
-  { label: "Eksamen", path: "eksamen", matches: ["eksamen"] },
+  { label: "Faginnhold", path: "" },
+  { label: "Studieplan", path: "fremdrift" },
 ];
+const progressRoutes = ["fremdrift", "studieplan", "bok"];
 
 export const SubjectNavigation = () => {
   const { user, isLoading } = useContext(AuthContext);
@@ -20,29 +23,35 @@ export const SubjectNavigation = () => {
   const match = useMatch("/fag/:subjectId/*");
   const { pathname, search, hash, state } = useLocation();
   const navigate = useNavigate();
-  const navigationType = useNavigationType();
+  const registeredBack = useRegisteredSubjectBack();
   const previous = useRef<{ subjectId?: string; search: string }>(undefined);
   const pendingNavigation = useRef(false);
   const [saveErrorRoute, setSaveErrorRoute] = useState("");
-  const subjectId = match?.params.subjectId;
+  const conceptSource = pathname.startsWith("/concepts/") ? conceptSubjectSource(search) : undefined;
+  const isConcept = Boolean(conceptSource);
+  const subjectId = match?.params.subjectId ?? conceptSource?.subjectId;
   const explicitOrigin = new URLSearchParams(search).has("fra");
-  const inheritedSearch = navigationType !== "POP" && subjectId && previous.current?.subjectId === subjectId
+  const inheritedSearch = subjectId && previous.current?.subjectId === subjectId
     ? previous.current.search
     : "";
-  const originSearch = explicitOrigin ? search : inheritedSearch;
+  const originSearch = conceptSource?.search ?? (explicitOrigin ? search : inheritedSearch);
 
   useLayoutEffect(() => {
     previous.current = { subjectId, search: originSearch };
-    if (subjectId && !explicitOrigin && originSearch) {
+    if (!isConcept && subjectId && !explicitOrigin && originSearch) {
       navigate(withSubjectOrigin(pathname + search + hash, originSearch), { replace: true, state });
     }
-  }, [subjectId, explicitOrigin, originSearch, pathname, search, hash, state, navigate]);
+  }, [subjectId, explicitOrigin, originSearch, pathname, search, hash, state, navigate, isConcept]);
 
   if (isLoading || (user && (needsSubjectSetup || isLoadingSemesterSubjects)) || !subjectId) return null;
 
-  const current = match.params["*"]?.split("/")[0] ?? "";
+  const current = match?.params["*"]?.split("/")[0] ?? "";
   const base = `/fag/${encodeURIComponent(subjectId)}`;
-  const origin = subjectOrigin(originSearch);
+  const backSearch = explicitOrigin ? search : new URL(withSubjectOrigin(pathname + search, originSearch), "https://teorem.invalid").search;
+  const back = registeredBack
+    ? { ...registeredBack, to: withSubjectOrigin(registeredBack.to, originSearch) }
+    : conceptSource ? { to: conceptSource.to, label: conceptSource.to.includes("/notater/") ? "Notat" : "Fagressurs" }
+    : subjectParent(subjectId, match?.params["*"] ?? "", backSearch);
 
   const changeSection = async (event: MouseEvent<HTMLAnchorElement>, to: string) => {
     if (!user || current !== "notater" || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -63,14 +72,22 @@ export const SubjectNavigation = () => {
 
   return (
     <div className="subject-navigation">
-      <div className="site-container subject-navigation-return">
-        <Link to={origin.to} onClick={event => void changeSection(event, origin.to)}>← {origin.label}</Link>
-      </div>
       <nav className="site-container" aria-label="Fagnavigasjon">
-        {sections.map(({ label, path, matches }) => {
+        <Link className="subject-navigation-return" to={back.to} onClick={event => {
+          if (registeredBack?.onBack && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            event.preventDefault();
+            registeredBack.onBack();
+          } else void changeSection(event, back.to);
+        }}>
+          <ArrowLeft size={17} aria-hidden="true" />
+          {back.label}
+        </Link>
+        <span className="subject-navigation-divider" aria-hidden="true" />
+        {sections.map(({ label, path }) => {
           const target = path ? `${base}/${path}` : base;
           const to = withSubjectOrigin(target, originSearch);
-          return <Link key={label} to={to} onClick={event => void changeSection(event, to)} aria-current={pathname === target ? "page" : matches.includes(current) ? "location" : undefined}>{label}</Link>;
+          const TabLink = path === "fremdrift" ? ContentLink : Link;
+          return <TabLink key={label} to={to} onClick={event => void changeSection(event, to)} aria-current={pathname === target ? "page" : (path === "fremdrift" ? progressRoutes.includes(current) : !progressRoutes.includes(current)) ? "location" : undefined}>{label}</TabLink>;
         })}
         {saveErrorRoute === pathname && <p role="alert">Notatet kunne ikke lagres. Rett feilen før du bytter side.</p>}
       </nav>

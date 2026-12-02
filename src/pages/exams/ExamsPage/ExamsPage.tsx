@@ -91,9 +91,6 @@ export const ExamsPage = () => {
 
   return (
     <main className="page-container">
-      <Link to={`/fag/${subjectId}`} className="back-link">
-        ← Tilbake til faget
-      </Link>
 
       <p className="page-label">Eksamen</p>
 

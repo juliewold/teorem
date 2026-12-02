@@ -262,31 +262,29 @@ transaction fails and rolls back.
 Deleting an exam or a note removes only its link row. The note content and the
 notes in Notater are kept. Unlinking a sub-task deletes only the link.
 
-## Public subject metadata
+## Manual subject publication
 
-Apply `20261201_public_subject_metadata.sql` after the two public subject
-availability migrations in a test database first. The preflight requires RLS
-on the existing study tables and aborts if a table lacks it. It adds a title-only RPC and a
-review list. Use a trusted database role to add a row to
-`public.published_subject_metadata` with subject, kind, source ID and approved
-title (and slug for notes and books) for each
-reviewed shared item. For example, list the IDs of the shared note and its
-folders separately. Delete a review row to take the metadata out of the public
-list. A changed title or slug needs renewed approval. A note moved to another
-subject requires separate review there. For flashcards, review the group title
-using the topic ID as the source ID and `flashcard_topic` as the kind, alongside
-the corresponding `topic` review. Questions and answers stay under existing access.
+`migrations/20261202_subject_publications.sql` was applied to the production
+Supabase project on 2 December 2026. Do not rerun it against production.
+For a fresh database, apply it after the existing administrator-role migration
+(`20261013_note_folder_admin.sql`), which supplies
+`public.can_manage_note_folders()`.
 
-Review existing rows before listing them. The migration cannot infer which
-titles are ready for public display and does not publish any by default. The RPC
-returns a title, type, internal route identifier and optional reviewed parent
-identifier. Content, descriptions, storage paths and user data are excluded.
-Existing registered-user read policies still apply to study content. Verify the
-study buckets are private as described in PRIVATE_STORAGE_ROLLOUT.md before
-publishing. This migration does not change storage configuration.
+The migration creates only `public.subject_publications`. Its public rows contain
+`subject_id` and `is_published`. RLS permits authenticated administrators to
+insert or update statuses. Catalogue readers have SELECT only through the
+anonymous role, and ordinary signed-in users cannot write statuses. The
+migration does not seed status rows or modify learning resources, storage
+permissions, or user data.
 
-Apply `20261201_public_subject_status.sql` after the metadata migration.
-The catalogue status function returns only an existence flag per requested
-subject, using the same shared tables as the signed-in catalogue. Use
-`tests/public-subject-metadata.sql` to check the status, title review and
-anonymous read restrictions together in a disposable database.
+Manage statuses in Teorem under **Administrer fag**. The first visit as an
+administrator fills any missing statuses based on legacy availability and
+leaves previously saved choices intact. Unpublishing changes only the status
+row. It does not remove subject selections or progress. Publication governs
+catalogue and in-app routes, while existing API and storage permissions remain
+in place. Paid access will require server-side entitlement checks and moving
+protected material out of public browser bundles.
+
+Run `psql -d <disposable-database> -f tests/subject-publications.sql` from the
+repository root with the Supabase roles present. The fixture checks public
+reads, administrator writes, and rejection of non-administrator writes.

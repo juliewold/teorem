@@ -1,3 +1,5 @@
+import { supabase } from "../lib/supabase";
+import { getSubjectPublications } from "../services/subjects/subjectPublications";
 import { useContext, useEffect, useRef, useState } from "react";
 import { AuthContext } from "../context/AuthContext/AuthContext";
 import {
@@ -36,23 +38,23 @@ export const useSemesterSubjectsState = () => {
   const semesterSubjects = current?.subjects ?? [];
   const isSelected = (subjectId: string) => semesterSubjects.some(subject => subject.subjectId === subjectId);
 
-  const completeSubjectSetup = () => {
-    if (!userId) return;
-    setCompletedFor(userId);
-    try {
-      localStorage.setItem(setupKey(userId), "done");
-    } catch {
-      // The in-memory choice also works when browser storage is disabled.
+  const accountSetupCompleted = user?.user_metadata?.teorem_subject_setup_completed === true;
+  const completeSubjectSetup = async () => {
+    if (!userId) return false;
+    if (!accountSetupCompleted) {
+      const { error } = await supabase.auth.updateUser({
+        data: { teorem_subject_setup_completed: true, teorem_registration_pending: false, teorem_registration_destination: null },
+      });
+      if (error) return false;
     }
+    setCompletedFor(userId);
+    try { localStorage.setItem(setupKey(userId), "done"); } catch { /* The account flag is durable. */ }
+    return true;
   };
 
-  let setupCompleted = completedFor === userId;
+  let setupCompleted = accountSetupCompleted || completedFor === userId;
   if (userId && !setupCompleted) {
-    try {
-      setupCompleted = localStorage.getItem(setupKey(userId)) === "done";
-    } catch {
-      // Browser storage can be disabled.
-    }
+    try { setupCompleted = localStorage.getItem(setupKey(userId)) === "done"; } catch { /* Storage may be disabled. */ }
   }
 
   const addSubject = (subjectId: string): Promise<boolean> => {
@@ -63,7 +65,12 @@ export const useSemesterSubjectsState = () => {
     const pending = pendingAdds.current.get(key);
     if (pending) return pending;
 
-    const request = addSemesterSubject(userId, subjectId).then(added => {
+    const request = (async () => {
+      const publications = await getSubjectPublications([subjectId], new AbortController().signal);
+      if (publications?.get(subjectId) !== true) return null;
+      return addSemesterSubject(userId, subjectId);
+    })().then(added => {
+      if (!added) return false;
       setSnapshot(previous => {
         if (previous?.userId !== userId || previous.subjects.some(subject => subject.subjectId === subjectId)) {
           return previous;
@@ -82,9 +89,10 @@ export const useSemesterSubjectsState = () => {
     return request;
   };
 
-  const toggleSubject = async (subjectId: string) => {
+  const removeSubject = async (subjectId: string) => {
     if (!userId || !current || current.error) return false;
-    if (!isSelected(subjectId)) return addSubject(subjectId);
+    if (!isSelected(subjectId)) return true;
+    if (semesterSubjects.length === 1 && !accountSetupCompleted && !(await completeSubjectSetup())) return false;
 
     try {
       await removeSemesterSubject(userId, subjectId);
@@ -103,10 +111,11 @@ export const useSemesterSubjectsState = () => {
     semesterSubjects,
     isLoadingSemesterSubjects: Boolean(userId && !current),
     semesterSubjectsError: current?.error,
-    needsSubjectSetup: Boolean(current && !current.error && !semesterSubjects.length && !setupCompleted),
+    needsSubjectSetup: Boolean(current && !current.error && (!semesterSubjects.length || user?.user_metadata?.teorem_registration_pending === true) && !setupCompleted),
     completeSubjectSetup,
     isSelected,
     addSubject,
-    toggleSubject,
+    removeSubject,
+    toggleSubject: (subjectId: string) => isSelected(subjectId) ? removeSubject(subjectId) : addSubject(subjectId),
   };
 };

@@ -1,3 +1,5 @@
+import { Search } from "lucide-react";
+import "../../../styles/searchField.css";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./AllFlashcardsPage.css";
 import { useEffect, useMemo, useState } from "react";
@@ -75,15 +77,11 @@ export const AllFlashcardsPage = () => {
 
       <p>Velg et fag for å starte repetisjon.</p>
 
-      <input
-        className="notes-search"
-        type="search"
-        placeholder="Søk etter fag..."
-        value={searchTerm}
-        onChange={(event) =>
-          setSearchTerm(event.target.value)
-        }
-      />
+      <div className="site-search-field flashcards-subject-search">
+        <Search size={18} aria-hidden="true" />
+        <input type="search" aria-label="Søk etter fag" placeholder="Søk etter fag..."
+          value={searchTerm} onChange={event => setSearchTerm(event.target.value)} />
+      </div>
 
       {isLoadingFlashcards && <LoadingPlaceholder label="Laster flashcards..." />}
 

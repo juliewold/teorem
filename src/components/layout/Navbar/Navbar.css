@@ -35,10 +35,8 @@
 .sidebar-sections .app-sidebar-link { padding-left: 22px; font-size: .8rem; }
 .sidebar-footer { display: flex; align-items: center; gap: 8px; margin: 25px 12px 0; color: var(--app-muted); font-size: .7rem; }
 .app-topbar { position: sticky; top: 0; z-index: 50; background: var(--app-surface); border-bottom: 1px solid var(--app-border); }
-.app-topbar-inner { width: min(var(--site-max-width), calc(100% - 2 * var(--site-gutter))); margin-inline: auto; display: flex; align-items: center; gap: 16px; min-height: 76px; }
+.app-topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 76px; }
 .app-search { position: relative; flex: 1; max-width: 560px; }
-.app-search > svg { position: absolute; z-index: 1; left: 14px; top: 50%; transform: translateY(-50%); color: var(--app-muted); pointer-events: none; }
-.app-search .global-search input { padding: 11px 14px 11px 42px; border-radius: 12px; background: var(--app-background); color: var(--app-text); font-size: .85rem; border-color: var(--app-border); }
 .app-topbar-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
 .app-icon-button { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--app-muted); cursor: pointer; }
 .app-icon-button:hover { background: var(--app-soft); color: var(--app-accent); }
@@ -62,8 +60,6 @@
   .app-topbar-inner { gap: 6px; min-height: 64px; }
   .app-topbar-actions { gap: 3px; }
   .account-name, .app-account summary > svg { display: none; }
-  .app-search .global-search input { font-size: 16px; padding-left: 34px; }
-  .app-search > svg { left: 10px; width: 16px; }
   .app-icon-button { width: 34px; }
   .app-search .search-results { position: fixed; left: 10px; right: 10px; top: 62px; max-height: calc(100dvh - 80px); }
 }

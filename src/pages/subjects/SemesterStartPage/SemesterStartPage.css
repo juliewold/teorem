@@ -1,62 +1,28 @@
-.subject-picker {
-  max-width: 760px;
-  padding-block: 32px;
-}
-
-.subject-picker h1 { margin-top: 0; }
-
-.semester-card {
-  margin-block: 16px;
-  padding: clamp(16px, 4vw, 28px);
-  border: 1px solid var(--app-border);
-  border-radius: 18px;
-  background: var(--app-surface);
-}
-
-.semester-card h2 { margin: 0 0 12px; font-size: 1.2rem; }
-
-.subject-search-input {
-  width: min(100%, 520px);
-  scroll-margin-top: 100px;
-  padding: 12px 14px;
-  border: 1px solid var(--app-border);
-  border-radius: 12px;
-  background: var(--app-surface);
-  color: var(--app-text);
+.subject-picker { padding-block: clamp(1.75rem, 5vw, 3.5rem); }
+.subject-picker h1 { margin: 0; }
+.subject-picker > label { display: block; font-weight: 650; margin-bottom: .5rem; }
+.subject-picker > .subject-search-input {
+  width: min(100%, 34rem);
+  min-height: 44px;
+  padding: .65rem .85rem;
+  border: 1px solid var(--theme-border, #e1d8ee);
+  border-radius: .75rem;
+  background: var(--theme-surface, #fff);
+  color: inherit;
   font: inherit;
 }
-
-.subject-search-input:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 2px; }
-.subject-picker-results, .selected-subjects { list-style: none; padding: 0; margin: 12px 0 0; }
-
-.subject-picker-results li + li,
-.selected-subjects li + li { border-top: 1px solid var(--app-border); }
-
-.subject-picker-results label, .selected-subjects li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  padding-block: 8px;
+.subject-picker > .subject-search-input:focus-visible { outline: 2px solid var(--theme-accent, #7c3aed); outline-offset: 2px; }
+.subject-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  grid-auto-rows: 1fr;
+  gap: .8rem;
+  margin-block: 1.25rem;
 }
-
-.subject-picker-results label { cursor: pointer; }
-.subject-picker-results input { width: 18px; height: 18px; flex: none; accent-color: var(--app-accent); }
-.subject-picker-results small { display: block; color: var(--app-muted); }
-.selected-subjects li { justify-content: space-between; }
-.semester-finish { display: flex; flex-wrap: wrap; gap: 12px; }
-
-.semester-finish button, .selected-subjects button {
-  min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--app-border);
-  background: var(--app-surface);
-  color: var(--app-text);
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.semester-finish .semester-finish-button { background: #7542c9; color: white; border-color: #7542c9; }
-.semester-finish button:disabled, .selected-subjects button:disabled { opacity: .5; cursor: default; }
+.subject-selection-card { text-align: left; font: inherit; cursor: pointer; padding: 1rem; min-height: 9rem; }
+.subject-selection-card[aria-pressed="true"] { outline: 2px solid var(--theme-accent, #7c3aed); outline-offset: -2px; }
+.subject-selection-card:focus-visible { outline: 3px solid var(--theme-accent, #7c3aed); outline-offset: 2px; }
+.subject-selection-check { position: absolute; top: 1rem; right: 1rem; color: var(--theme-accent, #7c3aed); }
+.subject-choice-actions, .subject-choice-actions > div { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.subject-choice-actions { justify-content: space-between; margin-top: 1.5rem; }
+.subject-choice-actions button:disabled { opacity: .55; cursor: default; }

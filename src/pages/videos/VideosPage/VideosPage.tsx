@@ -1,7 +1,8 @@
+import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./VideosPage.css";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import cookieImage from "../../../assets/cookie.png";
 import {
   getVideosBySubject,
@@ -55,6 +56,7 @@ export const VideosPage = () => {
   // The chosen topic lives in the URL (?tema=...), so a refresh or the browser back button keeps it.
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedVideoId = searchParams.get("video");
+  useRememberLearning(subjectId, videos.find(video => video.id === selectedVideoId)?.title);
   const selectedTopic = searchParams.get("tema") ?? videos.find(video => video.id === selectedVideoId)?.topic ?? null;
   const setSelectedTopic = (topic: string | null) => {
     setSearchParams(topic ? { tema: topic } : {});
@@ -205,20 +207,6 @@ export const VideosPage = () => {
             </div>
           </div>
         </div>
-      )}
-
-      {selectedTopic === null ? (
-        <Link to={`/fag/${subjectId}`} className="back-link">
-          ← Tilbake til faget
-        </Link>
-      ) : (
-        <button
-          type="button"
-          className="back-link topic-back"
-          onClick={() => setSelectedTopic(null)}
-        >
-          ← Alle temaer
-        </button>
       )}
 
       <p className="page-label">Videoer</p>

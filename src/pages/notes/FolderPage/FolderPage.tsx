@@ -4,7 +4,7 @@ import { SortableNotes } from "../../../components/notes/SortableNotes/SortableN
 import "./FolderPage.css";
 import "../NotesPage/NotesPage.css";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { FolderPlus, Plus } from "lucide-react";
 
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
@@ -298,9 +298,6 @@ export const FolderPage = () => {
   if (error && !folder) {
     return (
       <main className="page-container">
-        <Link to={`/fag/${subjectId}/notater`} className="back-link">
-          ← Tilbake
-        </Link>
 
         <p>{error}</p>
       </main>
@@ -313,9 +310,6 @@ export const FolderPage = () => {
 
   return (
     <main className="page-container">
-      <Link to={`/fag/${subjectId}/notater`} className="back-link">
-        ← Tilbake til notater
-      </Link>
 
       <FolderBreadcrumbs
         subjectId={subjectId!}

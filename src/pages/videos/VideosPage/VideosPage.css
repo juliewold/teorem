@@ -92,16 +92,6 @@
   color: var(--tile-dark, #c4a0ff);
 }
 
-.topic-back {
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
 .video-card {
   background: var(--theme-surface, white);
   border: none;

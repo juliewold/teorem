@@ -48,7 +48,6 @@
 .fl-root h2 { font-size: 1.45rem; margin: 0.2em 0 0.4em; }
 .fl-root h3 { font-size: 1.25rem; margin: 1.5em 0 0.5em; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
 .fl-root .rule > b:first-child { display: block; font-size: 1.02rem; margin-bottom: 4px; }
-.fl-root .nav-bottom.nav-top { display: none !important; }
 .fl-root p { margin: 0.5em 0; max-width: 68ch; }
 .fl-root a { color: var(--accent); }
 .fl-root button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--fg);
@@ -62,12 +61,6 @@
 /* Bredden følger innholdsområdet i Studienotater (som endrer seg når sidepanelet er åpent), ikke vinduet. */
 .fl-root .wrap { width: 100%; max-width: 100%; margin: 0 auto; }
 .fl-root .text-col { max-width: 920px; }
-.fl-root .topbar { position: sticky; top: var(--app-topbar-height, 77px); z-index: 5; background: var(--bg);
-  border-bottom: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.fl-root .topbar .brand { font-weight: 700; text-decoration: none; color: var(--fg); margin-right: auto; }
-.fl-root .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
-.fl-root .nav-links button { min-height: 36px; padding: 6px 12px; }
-@media (max-width: 600px) { .fl-root .topbar { top: 65px; } }
 .fl-root .c-blue { color: var(--blue); font-weight: 700; }
 .fl-root .c-purple { color: var(--purple); font-weight: 700; }
 .fl-root .c-teal { color: var(--teal); font-weight: 700; }
@@ -102,13 +95,12 @@
 .fl-root .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
 .fl-root .chip { border-radius: 999px; padding: 6px 12px; min-height: 36px; font-size: 0.95rem; text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--surface); display: inline-flex; align-items: center; }
 .fl-root .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
-.fl-root .themebar { position: sticky; top: 58px; background: var(--bg); padding-bottom: 6px; z-index: 4; }
+.fl-root .themebar { position: sticky; top: var(--app-topbar-height, 77px); background: var(--bg); padding-bottom: 6px; z-index: 4; }
 .fl-root .themebar .chip { white-space: nowrap; }
 .fl-root .themebar .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
 .fl-root .tex-block { display: block; max-width: 100%; overflow-x: auto; }
-/* Smale skjermer: figurer og kodepanel under hverandre, og temalinjen følger med i dokumentet. */
+/* La temaknappene brytes over flere rader på smale skjermer. */
 @media (max-width: 640px) {
-  .fl-root .themebar { position: static; }
   .fl-root .themebar .chips { flex-wrap: wrap; overflow-x: visible; }
 }
 @media (max-width: 1100px) {
@@ -263,8 +255,6 @@
 @media (max-width: 680px) {
 .fl-root .explain { grid-template-columns: 1fr; }
  }
-.fl-root .topbar { padding: 8px 0; }
-.fl-root .themebar { top: 50px; }
 .fl-root .viz-wrap { padding: 10px 14px 12px; margin: 10px 0 14px; }
 .fl-root .viz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .fl-root .viz-head .viz-title { font-size: 1.15rem; }
@@ -664,7 +654,6 @@ table.c11-tab { width: 100%; }
 .fl-root .fl-home-head { margin: 8px 0 14px; }
 .fl-root .fl-home-eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .fl-root .fl-home-head h1 { font-size: 1.6rem; margin: 2px 0 0; }
-.fl-root .fl-home-exam { font-size: 0.95rem; color: var(--muted); }
 
 .fl-root .fl-quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 10px; }
 .fl-root .fl-quick a { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); text-decoration: none; }

@@ -224,8 +224,9 @@
 }
 
 /* Unavailable subjects: muted like unavailable feature cards, lock icon, no hover effect. */
+:is(.subject-card-unavailable, .subject-feature-card-empty) { cursor: not-allowed; }
+
 .subject-card.subject-card-unavailable {
-  cursor: not-allowed;
   background: color-mix(in srgb, var(--theme-surface, #ffffff) 93%, #000000);
   border-left-color: var(--theme-border, #d1d5db);
   border-style: dashed;

@@ -40,7 +40,7 @@ const CONTENT_TABLES = [
 export async function getDatabaseSubjectAvailability(subjectIds: string[]) {
   const results = await Promise.allSettled(
     CONTENT_TABLES.map(table =>
-      supabase.from(table).select("subject_id").in("subject_id", subjectIds),
+      supabase.from(table).select("subject_id", { count: "exact" }).in("subject_id", subjectIds),
     ),
   );
   const found = new Set<string>();
@@ -51,7 +51,9 @@ export async function getDatabaseSubjectAvailability(subjectIds: string[]) {
       continue;
     }
 
-    for (const row of result.value.data ?? []) found.add(row.subject_id);
+    const rows = result.value.data ?? [];
+    if (typeof result.value.count === "number" && result.value.count > rows.length) complete = false;
+    for (const row of rows) found.add(row.subject_id);
   }
   return { found, complete };
 }

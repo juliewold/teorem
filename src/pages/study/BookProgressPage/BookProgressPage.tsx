@@ -2,7 +2,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import "./BookProgressPage.css";
 
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import { useBookProgress } from "../../../hooks/useBookProgress";
 import { useBookTaskProgress } from "../../../hooks/useBookTaskProgress";
@@ -122,9 +122,6 @@ export const BookProgressPage = () => {
   if (!book) {
     return (
       <main className="page-container">
-        <Link to={subjectId ? `/fag/${subjectId}` : "/"} className="back-link">
-          ← Tilbake
-        </Link>
 
         <h1>Fant ikke bok</h1>
 
@@ -151,9 +148,6 @@ export const BookProgressPage = () => {
 
   return (
     <main className="page-container book-progress-page">
-      <Link to={`/fag/${subjectId}/studieplan`} className="back-link">
-        ← Tilbake til studieplan
-      </Link>
 
       <header>
         <p className="page-label">Bok</p>

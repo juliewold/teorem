@@ -1,3 +1,4 @@
+import { ProtectedRoute } from "../ProtectedRoute/ProtectedRoute";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { useContext, type ReactNode } from "react";
 import { Navigate } from "react-router-dom";
@@ -18,13 +19,9 @@ export const AdminRoute = ({ children }: AdminRouteProps) => {
     );
   }
 
-  if (!user) {
-    return <Navigate to="/logg-inn" replace />;
-  }
-
-  if (!isAdmin) {
+  if (user && !isAdmin) {
     return <Navigate to="/" replace />;
   }
 
-  return children;
+  return user ? children : <ProtectedRoute>{children}</ProtectedRoute>;
 };

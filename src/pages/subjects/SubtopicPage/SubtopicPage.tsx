@@ -1,8 +1,10 @@
+import { conceptFromSubject } from "../../../services/subjects/conceptSubjectSource";
+import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { groupSubtopicContent } from "./subtopicPresentation";
 import "./SubtopicPage.css";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { loadTopicLearning } from "../../../services/subjects/topicLearningService";
 import { StructuredConceptContent } from "../../../components/concepts/StructuredConceptContent/StructuredConceptContent";
 import { MathText } from "../../../components/common/MathText/MathText";
@@ -14,7 +16,9 @@ export const SubtopicPage = () => {
 };
 function SubtopicDetails({ subjectId, topicId, subtopicId }: { subjectId: string; topicId: string; subtopicId: string }) {
   const [data, setData] = useState<Content | null>(null);
+  const { pathname, search } = useLocation();
   const [error, setError] = useState("");
+  useRememberLearning(subjectId, data?.subtopics[0]?.name);
   useEffect(() => {
     let cancelled = false;
     loadTopicLearning(subjectId, topicId, subtopicId).then(result => {
@@ -27,7 +31,6 @@ function SubtopicDetails({ subjectId, topicId, subtopicId }: { subjectId: string
   const sourced = data.concepts.filter(concept => data.content.some(block => block.conceptId === concept.id));
   const fallback = data.concepts.filter(concept => !sourced.some(item => item.id === concept.id));
   return <main className="subtopic-page learning-page site-container">
-    <Link to={`/fag/${subjectId}/tema/${topicId}`} className="back-link">← {data.topic.name}</Link>
     <header><p className="learning-label">Undertema</p><h1>{data.subtopics[0].name}</h1></header>
     {sections.length > 1 && <nav className="subtopic-sections-nav" aria-label="På denne siden">
       <span>På denne siden</span>
@@ -49,7 +52,7 @@ function SubtopicDetails({ subjectId, topicId, subtopicId }: { subjectId: string
         </header>
         <StructuredConceptContent sources={false} content={section.content} />
         {related.length > 0 && <nav className="subtopic-concept-links" aria-label={`Begrepssider: ${section.title}`}>
-          <span>Utforsk begrepene</span><ul>{related.map(concept => <li key={concept.id}><Link to={`/concepts/${concept.slug}`}>{concept.name}</Link></li>)}</ul>
+          <span>Utforsk begrepene</span><ul>{related.map(concept => <li key={concept.id}><Link to={conceptFromSubject(concept.slug, pathname, search)}>{concept.name}</Link></li>)}</ul>
         </nav>}
       </section>;
     })}
@@ -57,7 +60,7 @@ function SubtopicDetails({ subjectId, topicId, subtopicId }: { subjectId: string
       {fallback.length > 0 && <details className="learning-fallback" open={sourced.length === 0 && data.sourceContent.length === 0}>
         <summary>Flere begreper · korte forklaringer ({fallback.length})</summary>
         {fallback.map(concept => <article key={concept.id}>
-          <h3><Link to={`/concepts/${concept.slug}`}>{concept.name}</Link></h3>
+          <h3><Link to={conceptFromSubject(concept.slug, pathname, search)}>{concept.name}</Link></h3>
           <p><MathText>{concept.shortDefinition || concept.explanation || "Ingen forklaring ennå."}</MathText></p>
         </article>)}
       </details>}

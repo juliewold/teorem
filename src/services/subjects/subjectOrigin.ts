@@ -1,7 +1,7 @@
 export function subjectOrigin(search: string) {
   const params = new URLSearchParams(search);
   if (params.get("fra") === "din-side") {
-    return { to: "/din-side", label: "Tilbake til Din side", params: { fra: "din-side" } };
+    return { to: "/min-side", label: "Tilbake til Min side", params: { fra: "din-side" } };
   }
 
   const query = params.get("fagsok");

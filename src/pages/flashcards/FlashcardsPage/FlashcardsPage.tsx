@@ -11,7 +11,7 @@ import {
   type FlashcardStatusFilter,
 } from "../../../services/study/flashcardProgressStats";
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import {
   getFlashcardProgress,
@@ -250,9 +250,6 @@ export const FlashcardsPage = () => {
 
   return (
     <main className="page-container">
-      <Link to={`/fag/${subjectId}`} className="back-link">
-        ← Tilbake til faget
-      </Link>
 
       <p className="page-label">Flashcards</p>
 

@@ -1,7 +1,7 @@
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet, useParams } from "react-router-dom";
-import { BookOpen, Check, ChevronLeft, LayoutGrid, Pi, Sigma } from "lucide-react";
+import { NavLink, Outlet, useParams } from "react-router-dom";
+import { BookOpen, Check, LayoutGrid, Pi, Sigma } from "lucide-react";
 import { subjects } from "../../../data/subjects";
 import { useCurriculumProgress } from "../../../hooks/useCurriculumProgress";
 import { loadCurriculumWorkspace, type CurriculumWorkspace } from "../../../services/subjects/curriculumWorkspaceService";
@@ -39,10 +39,9 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
   const base = `/fag/${subjectId}/tema`;
   const context: CurriculumContext = { subjectId, workspace, isLoading: !workspace && !errorMessage, errorMessage, progress };
 
-  return <div className={outlineOpen ? "curriculum-layout" : "curriculum-layout is-collapsed"}>
+  return <div className={`site-container site-workspace curriculum-layout${outlineOpen ? "" : " is-collapsed"}`}>
     <aside className="curriculum-sidebar">
       <header className="curriculum-sidebar-header">
-        <Link className="curriculum-back" to={`/fag/${subjectId}`}><ChevronLeft size={15} aria-hidden="true" />{subject?.code ?? subjectId.toUpperCase()}</Link>
         <h2>{subject?.name ?? "Pensum"}</h2>
         {/* Keep the row while the structure loads, so the menu does not change height when the count appears. */}
         <div className="curriculum-progress" aria-label={workspace ? `${completedCount} av ${units.length} temaer gjennomgått` : undefined} aria-hidden={workspace ? undefined : true}>
@@ -84,6 +83,6 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
           </div>)}
       </nav>
     </aside>
-    <div className="curriculum-content"><Outlet context={context} /></div>
+    <div className="curriculum-content site-workspace-content"><Outlet context={context} /></div>
   </div>;
 }

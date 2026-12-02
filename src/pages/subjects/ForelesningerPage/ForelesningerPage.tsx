@@ -1,4 +1,6 @@
-import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { COURSE_LECTURES } from "../../../data/tdt4120-forelesninger/lectureIndex";
+import { useRememberLearning } from "../../../hooks/useRecentLearning";
+import { Navigate, useLocation, useParams } from "react-router-dom";
 import { ForelesningerApp } from "../../../data/tdt4120-forelesninger/forside-oppstart";
 import "../../../data/tdt4120-forelesninger/forelesninger.css";
 
@@ -9,14 +11,13 @@ export const ForelesningerPage = () => {
   const { subjectId } = useParams();
   const { pathname } = useLocation();
 
+  const path = pathname.startsWith(LECTURE_BASE) ? pathname.slice(LECTURE_BASE.length) : "";
+  const lecture = COURSE_LECTURES.find(item => item.ready && `f${item.no}` === path.split("/")[1]);
+  useRememberLearning(subjectId, lecture?.title);
   if (subjectId !== "tdt4120") return <Navigate to={`/fag/${subjectId}`} replace />;
 
-  const path = pathname.startsWith(LECTURE_BASE) ? pathname.slice(LECTURE_BASE.length) : "";
   return (
     <div className="page-container">
-      <Link to={`/fag/${subjectId}`} className="back-link">
-        ← Tilbake til fagsiden
-      </Link>
 
       <div className="fl-root">
         <ForelesningerApp path={path} />

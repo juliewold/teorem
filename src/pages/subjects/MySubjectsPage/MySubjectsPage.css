@@ -1,0 +1,43 @@
+.personal-home h2 { margin: 0; }
+.personal-home-empty p, .recent-learning p { color: var(--theme-muted, #655c73); }
+.personal-home .my-subjects-header { margin-bottom: 1rem; }
+.personal-home .personal-subject-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  grid-auto-rows: 1fr;
+}
+.personal-subject-card { position: relative; display: flex; min-width: 0; }
+.personal-subject-card > .subject-card { width: 100%; min-height: 12rem; padding: 1.125rem; overflow-wrap: anywhere; }
+.personal-subject-card .subject-card:hover { transform: none; }
+.personal-subject-card > .subject-card.subject-card-unavailable { border-left-color: var(--theme-muted, #a4a0ad); }
+.personal-subject-card > .subject-card.subject-card-unavailable > .subject-card-lock { right: 3.125rem; }
+.personal-subject-card .admin-subject-link { padding-right: 2rem; }
+.personal-subject-progress { min-height: 2.85rem; margin-top: auto; padding-top: .85rem; }
+.personal-subject-progress span { display: flex; justify-content: space-between; gap: .5rem; font-size: .85rem; }
+.personal-subject-progress progress { display: block; width: 100%; height: .45rem; margin-top: .45rem; accent-color: var(--theme-accent, #7c3aed); }
+.personal-subject-menu { position: absolute; top: .75rem; right: .75rem; }
+.personal-subject-menu[open] { z-index: 2; }
+.personal-subject-menu summary {
+  display: grid; place-items: center; width: 2.35rem; height: 2.35rem; list-style: none;
+  cursor: pointer; border-radius: .65rem; color: var(--theme-accent, #6d42b1);
+}
+.personal-subject-menu summary::-webkit-details-marker { display: none; }
+.personal-subject-menu summary:hover { background: var(--theme-soft, #f1eafb); }
+.personal-subject-menu > div {
+  position: absolute; top: 100%; right: 0; width: max-content; max-width: 14rem;
+  padding: .35rem; border: 1px solid var(--theme-border, #e9dff3); border-radius: .75rem;
+  background: var(--theme-surface, white); box-shadow: 0 12px 26px #24113324;
+}
+.personal-subject-menu :is(a, button) {
+  display: block; width: 100%; padding: .55rem .65rem; border: 0; border-radius: .4rem;
+  color: inherit; text-decoration: none; text-align: left; font: inherit; font-size: .875rem;
+  background: transparent; cursor: pointer;
+}
+.personal-subject-menu :is(a, button):hover { background: var(--theme-soft, #f1eafb); }
+.personal-subject-menu p { margin: .4rem; font-size: .875rem; }
+.personal-home-empty, .recent-learning {
+  padding: 1.25rem; border: 1px solid var(--theme-border, #e9dff3);
+  border-radius: 1rem; background: var(--theme-surface, #fff);
+}
+.personal-home-empty h3 { margin: 0; }
+.recent-learning { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.recent-learning p { margin: .4rem 0; }
