@@ -9,6 +9,7 @@
 // ikke undersøkt grå stiplet. Samme farge brukes i tallboksene, buepilene, variabelpanelet og forklaringen.
 import * as React from "react";
 import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
@@ -105,8 +106,8 @@ export function qsSteps(mode) {
     vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["x", x, ROLE.x], ["i", i, ROLE.i]];
     snap({
       lines: firstLines,
-      eq: `x = A[r] = [[bx:${x}]]`,
-      txt: `Pivot er siste element. i = p − 1 = [[ii:${i}]], så ingen elementer er ≤ x ennå.`
+      eq: `[[x:x]] = A[[[r:r]]] = [[bx:${x}]]`,
+      txt: `Pivot er siste element. [[i:i]] = [[p:p]] − 1 = [[ii:${i}]], så ingen elementer er ≤ [[x:x]] ennå.`
     });
 
     for (let j = p; j <= r - 1; j++) {
@@ -123,10 +124,10 @@ export function qsSteps(mode) {
       vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["x", x, ROLE.x], ["i", i, ROLE.i], ["j", j, ROLE.j]];
       snap({
         lines: ["P3", "P4"],
-        eq: `A[j] = [[bj:${aj}]] ≤ [[bx:${x}]]?   ${le ? "Ja" : "Nei"}`,
+        eq: `A[[[j:j]]] = [[bj:${aj}]] ≤ [[bx:${x}]]?   ${le ? "Ja" : "Nei"}`,
         txt: le
-          ? `[[bj:${aj}]] er ≤ x, og hører til den lille delen.`
-          : `[[bj:${aj}]] er større enn x, og blir i den store delen.`
+          ? `[[bj:${aj}]] er ≤ [[x:x]], og hører til den lille delen.`
+          : `[[bj:${aj}]] er større enn [[x:x]], og blir i den store delen.`
       });
       if (!le) continue;
 
@@ -138,8 +139,8 @@ export function qsSteps(mode) {
         vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["x", x, ROLE.x], ["i", i, ROLE.i], ["j", j, ROLE.j]];
         snap({
           lines: ["P5"],
-          eq: `i = i + 1 = [[ii:${i}]] = j`,
-          txt: `i og j er på samme plass. Ingen bytt.`
+          eq: `[[i:i]] = [[i:i]] + 1 = [[ii:${i}]] = [[j:j]]`,
+          txt: `[[i:i]] og [[j:j]] er på samme plass. Ingen bytt.`
         });
         continue;
       }
@@ -157,8 +158,8 @@ export function qsSteps(mode) {
       vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["x", x, ROLE.x], ["i", i, ROLE.i], ["j", j, ROLE.j]];
       snap({
         lines: ["P5", "P6"],
-        eq: `Før bytt: A[${i}] og A[${j}]`,
-        txt: `[[bi:${vi}]] er > x, og flyttes til plass ${j}. [[bj:${vj}]] er ≤ x, og flyttes til plass ${i}.`
+        eq: `Før bytt: A[[[ii:${i}]]] og A[[[ij:${j}]]]`,
+        txt: `[[bi:${vi}]] er > [[x:x]], og flyttes til plass [[ij:${j}]]. [[bj:${vj}]] er ≤ [[x:x]], og flyttes til plass [[ii:${i}]].`
       });
       arr[i - 1] = vj; arr[j - 1] = vi; swaps++;
       arcs = [];
@@ -171,8 +172,8 @@ export function qsSteps(mode) {
       setMarks(pid, [["x", r], ["i", i], ["j", j]]);
       snap({
         lines: ["P6"],
-        eq: `Etter bytt: A[${i}] og A[${j}]`,
-        txt: `[[bi:${vj}]] står nå i den lille delen. [[bb:${vi}]] står på plass ${j}, i den store delen.`
+        eq: `Etter bytt: A[[[ii:${i}]]] og A[[[ij:${j}]]]`,
+        txt: `[[bi:${vj}]] står nå i den lille delen. [[bb:${vi}]] står på plass [[ij:${j}]], i den store delen.`
       });
     }
 
@@ -191,7 +192,7 @@ export function qsSteps(mode) {
       arcs = [mkArc(pid, q, r, vq, "big"), mkArc(pid, r, q, x, "x")];
       snap({
         lines: ["P7"],
-        eq: `Før bytt: A[${q}] og A[r]`,
+        eq: `Før bytt: A[[[iq:${q}]]] og A[[[r:r]]]`,
         txt: `Pivot [[bx:${x}]] flyttes til plass [[iq:${q}]]. [[bb:${vq}]] flyttes bakerst.`
       });
       arr[q - 1] = x; arr[r - 1] = vq; swaps++;
@@ -226,7 +227,7 @@ export function qsSteps(mode) {
     vars = [["p", p, ROLE.p], ["r", r, ROLE.r], ["i", pick, ROLE.i]];
     snap({
       lines: ["R2", "RP1"],
-      eq: `i = Random(p, r) = [[ii:${pick}]]`,
+      eq: `[[i:i]] = Random([[p:p]], [[r:r]]) = [[ii:${pick}]]`,
       txt: `Tilfeldig indeks mellom [[ip:${p}]] og [[ir:${r}]]. Elementet der blir pivot.`
     });
     if (pick !== r) {
@@ -234,8 +235,8 @@ export function qsSteps(mode) {
       arcs = [mkArc(pid, pick, r, vp, "x"), mkArc(pid, r, pick, vr, "n")];
       snap({
         lines: ["RP2"],
-        eq: `Før bytt: exchange A[r] and A[i]`,
-        txt: `[[bx:${vp}]] flyttes bakerst og blir pivot. [[bn:${vr}]] flyttes til plass ${pick}.`
+        eq: `Før bytt: exchange A[[[r:r]]] and A[[[i:i]]]`,
+        txt: `[[bx:${vp}]] flyttes bakerst og blir pivot. [[bn:${vr}]] flyttes til plass [[ii:${pick}]].`
       });
       arr[pick - 1] = vr; arr[r - 1] = vp; swaps++;
       arcs = [];
@@ -249,7 +250,7 @@ export function qsSteps(mode) {
       paint(pid, { [r]: "x" });
       snap({
         lines: ["RP2"],
-        eq: `i = r`,
+        eq: `[[i:i]] = [[r:r]]`,
         txt: `Pivot [[bx:${arr[r - 1]}]] står allerede bakerst. Ingen bytt.`
       });
     }
@@ -263,7 +264,7 @@ export function qsSteps(mode) {
     vars = [["p", p, ROLE.p], ["r", r, ROLE.r]];
     snap({
       lines: [rq ? "R1" : "QS1"],
-      eq: `p < r?   [[ip:${p}]] < [[ir:${r}]]  Ja`,
+      eq: `[[p:p]] < [[r:r]]?   [[ip:${p}]] < [[ir:${r}]]  Ja`,
       txt: `Delarrayet har ${len} elementer. Vi partisjonerer det.`
     });
     let q;
@@ -285,7 +286,7 @@ export function qsSteps(mode) {
     if (lenR >= 1) vars.push(["p", q + 1, ROLE.p, "høyre"], ["r", r, ROLE.r, "høyre"]);
     snap({
       lines: rq ? ["R3", "R4"] : ["QS3", "QS4"],
-      eq: `q = [[iq:${q}]]`,
+      eq: `[[q:q]] = [[iq:${q}]]`,
       txt: `${lenL >= 2 ? `Venstre del, plass ${p} til ${q - 1}, sorteres under.` : lenL === 1 ? `Venstre: [[bg:${arr[p - 1]}]] er ferdig.` : "Venstre del er tom."} ${lenR >= 2 ? `Høyre del, plass ${q + 1} til ${r}, sorteres under.` : lenR === 1 ? `Høyre: [[bg:${arr[r - 1]}]] er ferdig.` : "Høyre del er tom."}`
     });
     kids = [];
@@ -332,6 +333,10 @@ function cellStyle(role) {
 
 const BOXTOK = { bi: ROLE.i, bj: ROLE.j, bx: ROLE.x, bb: ROLE.big, bg: ROLE.done, bn: ROLE.n };
 const BOXBG = { bi: SOFT.i, bj: SOFT.j, bx: SOFT.x, bb: SOFT.big, bg: SOFT.done, bn: "transparent" };
+// Den gule boksen har lys bakgrunn i begge moduser. Variablene får mørke varianter her, slik at kontrasten er minst 4,5:1.
+const QS_YELLOW = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--v-i": "#1d4ed8", "--v-j": "#c2410c", "--v-n": "#be185d", "--v-p": "#92400e", "--v-q": "#0e7490", "--v-r": "#15803d", "--green": "#15803d", "--green-soft": "#dcfce7" };
+// Variabelnavn i teksten får samme farge som rollen i figuren, for eksempel [[x:x]] eller [[j:j]].
+const VAR_TXT = { p: ROLE.p, q: ROLE.q, r: ROLE.r, i: ROLE.i, j: ROLE.j, x: ROLE.x };
 
 // Rik tekst for den gule boksen. Samme tallboks og samme farge som i figuren.
 export function qsRich(s) {
@@ -349,7 +354,7 @@ export function qsRich(s) {
       const c = BOXTOK[kind];
       return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 28, padding: "0 6px", margin: "0 2px", borderRadius: 6, border: `2px solid ${c}`, background: BOXBG[kind], color: c, fontWeight: 900, fontSize: 15, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
     }
-    if (kind === "p" || kind === "q" || kind === "r") return <span key={k} style={{ color: ROLE[kind], fontWeight: 800 }}>{val}</span>;
+    if (VAR_TXT[kind]) return <span key={k} style={{ color: VAR_TXT[kind], fontWeight: 800 }}>{val}</span>;
     return <span key={k}>{val}</span>;
   });
 }
@@ -497,11 +502,6 @@ function QsSim({ steps, code, title }) {
   const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <style>{`
-        .qs-note { background: #fef3c7; color: #1c1917; border: 1px solid #f59e0b; }
-        @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qs-note { background: #3b2f12; color: #fef3c7; border-color: #b45309; } }
-        :root[data-theme="dark"] .qs-note { background: #3b2f12; color: #fef3c7; border-color: #b45309; }
-      `}</style>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 420px", minWidth: 0 }}>
           <ReservertHoyde steg={steps} st={st} vis={s => <QsTree st={s} />} />
@@ -523,7 +523,7 @@ function QsSim({ steps, code, title }) {
           </div>
           <ReservertHoyde steg={steps} st={st} vis={s => <QsVars vars={s.vars} />} />
           <ReservertHoyde steg={steps} st={st} vis={s => (
-            <div className="qs-note" data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box" }} aria-live="polite">
+            <div data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box", ...GUL_BOKS, color: "#1c1917", ...QS_YELLOW }} aria-live="polite">
               {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{qsRich(s.eq)}</div>}
               {s.txt && <div style={{ fontSize: 15, marginTop: 6, lineHeight: 1.5 }}>{qsRich(s.txt)}</div>}
             </div>
