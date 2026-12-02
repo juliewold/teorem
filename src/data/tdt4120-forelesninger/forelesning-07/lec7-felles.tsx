@@ -3,6 +3,8 @@
 // Venstre: figuren, knappene og eventuell reservert tekst under figuren. Høyre: pseudokode, variabelpanel og gul boks.
 // Simuleringer uten pseudokode har samme høyre kolonne, med variabelpanel og gul boks, og eventuelt en liten tabell.
 // Under 820 px skjermbredde legges delene under hverandre.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -13,6 +15,7 @@ import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 import { rt } from "../shared/felles-komponenter";
 
 export function Sim7({ steps, code, title, renderFigure, figW = 520, figH = 300, minYellow = 96, desc = null, noCode = false, extra = null, extraH = 0, intro = null, side = null, sideH = 0 }) {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -43,12 +46,12 @@ export function Sim7({ steps, code, title, renderFigure, figW = 520, figH = 300,
           </div>
         </div>
         <div className="sim7-right">
-          {!noCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+          {showCode && !noCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
             <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={VCODE7} winVars={WIN7} codeFont="13px" lineHeight={1.35} />
           )} />}
           {side && sideH > 0 && <ReservertHoyde steg={steps} st={st} vis={s => <div style={{ minHeight: sideH }}>{side(s)}</div>} />}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel7 vars={s.vars} desc={desc} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox7 st={s} minH={minYellow} />} />
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox7 st={s} minH={minYellow} />} />}
           {st.counters && <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             {st.counters.map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b>{c[1]}</b></span>)}
           </div>}

@@ -5,6 +5,8 @@
 //
 // Kanter: hver kant er én sti med fast strekbredde og fast pilhode. Når en kant blir aktiv, endres bare fargen
 // (visuell standard, avsnitt 20). Pilhodene har fast størrelse i brukerenheter, slik at de ikke vokser med strek.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -249,6 +251,7 @@ export function SimIntro12({ problem, input, resultat }) {
 // steps: [{ lines, phase, roundStart, vars: [[navn, verdi, nøkkel]], banner, what }]. figure(st, cur) gir SVG.
 // Figuren står til venstre, med kontrollknappene under. Kodevindu, variabelpanel og gul boks står til høyre.
 export function Sim12({ steps, code, title, macTitle, figure, figW = 700, figH = 240, maxScale = 1.2, minYellow = 96, roundLabel = "runde" }) {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -274,7 +277,7 @@ export function Sim12({ steps, code, title, macTitle, figure, figW = 700, figH =
       )}
     </div>
   );
-  const mac = code ? <Mac12 lines={code} active={active} title={macTitle || "Pseudokode"} codeFont="clamp(12px, 2.2vw, 14px)" /> : null;
+  const mac = showCode && code ? <Mac12 lines={code} active={active} title={macTitle || "Pseudokode"} codeFont="clamp(12px, 2.2vw, 14px)" /> : null;
   return (
     <section data-sim="1" className="sim12-box" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
       <style>{`.sim12-box{container-type:inline-size}.sim12-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:14px;align-items:start}.sim12-side{display:flex;flex-direction:column;gap:8px;min-width:0}.sim12-ctl,.sim12-code,.sim12-info{min-width:0}@container (max-width:1000px){.sim12-main{grid-template-columns:minmax(0,1fr)}.sim12-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ctl code" "info code";gap:14px}.sim12-nocode{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctl" "info"}.sim12-ctl{grid-area:ctl}.sim12-info{grid-area:info}.sim12-code{grid-area:code}}@container (max-width:640px){.sim12-side{display:flex;flex-direction:column}}`}</style>
@@ -292,7 +295,7 @@ export function Sim12({ steps, code, title, macTitle, figure, figW = 700, figH =
           {mac && <div className="sim12-code">{mac}</div>}
           <div className="sim12-info">
             <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel12 vars={s.vars} />} />
-            <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox12 eq={vt(s.banner)} txt={vt(s.what)} minH={minYellow} />} />
+            {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox12 eq={vt(s.banner)} txt={vt(s.what)} minH={minYellow} />} />}
           </div>
         </div>
       </div>

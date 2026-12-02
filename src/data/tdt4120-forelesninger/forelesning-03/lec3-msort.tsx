@@ -8,6 +8,8 @@
 //   sammenlignede elementer får fargen til pekeren som peker på dem
 //   ferdig skrevne elementer får grønt fyll, og ferdige delarrayer også
 // Indekser vises som runde piller over elementene. Verdier vises som firkanter.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { MS_A, MS_CODE } from "../shared/felles-simuleringer-clrs";
@@ -398,6 +400,7 @@ export function MsTree({ st }) {
 
 // Layout: figur til venstre; kodevindu, variabelpanel og gul forklaringsboks til høyre.
 export function SimMergeNew() {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(MS_STEPS_NEW.length);
   const cur = Math.min(S.i, MS_STEPS_NEW.length - 1);
   const st = MS_STEPS_NEW[cur];
@@ -409,7 +412,7 @@ export function SimMergeNew() {
         <div style={{ flex: "1 1 380px", minWidth: 0 }}>
           <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsTree st={s} />} />
         </div>
-        <div style={{ flex: "0 1 440px", minWidth: 300 }}>
+        <div style={{ flex: "0 1 440px", minWidth: "min(100%, 300px)" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
@@ -418,18 +421,22 @@ export function SimMergeNew() {
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
           <span className="counter" style={{ display: "block", textAlign: "right", fontSize: 13, marginTop: 2 }}>Steg {cur + 1}/{MS_STEPS_NEW.length}</span>
-          <div style={{ marginTop: 6 }}>
-            <MacKode lines={MS_CODE} active={active} next={[]} title="MERGE-SORT og MERGE" maxH={420} varColors={MS_CODE_COL} winVars={MS_WIN} codeFont="clamp(11px, 2.4vw, 13px)" lineH={1.4} />
-          </div>
-          <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsVars vars={s.vars} />} />
-          <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => (
-            <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 96, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
-              {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{msRich(s.eq)}</div>}
-              {s.txt && <div style={{ fontSize: 16, marginTop: 6, lineHeight: 1.5 }}>{msRich(s.txt)}</div>}
-              {s.note && <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45, opacity: 0.9 }}>{msRich(s.note)}</div>}
-              {s.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {s.cond}</div>}
+          {showCode && (
+            <div style={{ marginTop: 6 }}>
+              <MacKode lines={MS_CODE} active={active} next={[]} title="MERGE-SORT og MERGE" maxH={420} varColors={MS_CODE_COL} winVars={MS_WIN} codeFont="clamp(11px, 2.4vw, 13px)" lineH={1.4} />
             </div>
-          )} />
+          )}
+          <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsVars vars={s.vars} />} />
+          {showExplanation && (
+            <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => (
+              <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 96, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
+                {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{msRich(s.eq)}</div>}
+                {s.txt && <div style={{ fontSize: 16, marginTop: 6, lineHeight: 1.5 }}>{msRich(s.txt)}</div>}
+                {s.note && <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45, opacity: 0.9 }}>{msRich(s.note)}</div>}
+                {s.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {s.cond}</div>}
+              </div>
+            )} />
+          )}
           <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
           </div>

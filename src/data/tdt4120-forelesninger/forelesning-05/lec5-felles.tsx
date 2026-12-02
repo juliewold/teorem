@@ -2,6 +2,8 @@
 // Felles ramme for simuleringene i forelesning 5. Figuren er til venstre, og pseudokoden, variabelpanelet
 // og den gule forklaringsboksen er til høyre. Algoritmeintroduksjonen står på temasiden, ikke i simuleringen.
 // Pseudokodevinduet viser hele koden uten intern scrolling. Ett steg kan markere flere linjer samtidig.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { Mac5 } from "./lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -10,6 +12,7 @@ import { VarsPanel5, YellowBox5, VCODE, WIN5 } from "./lec5-farger";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400, maxScale = 1.25, minYellow = 96, desc = null, varColors = VCODE, winVars = WIN5, noCode = false }) {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -35,7 +38,7 @@ export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400,
             <button onClick={S.end} style={btn}>⏭ Siste</button>
             <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
           </div>
-          {!noCode && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+          {showCode && !noCode && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
             <div style={{ marginTop: 6 }}>
               <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={varColors} winVars={winVars} codeFont={13} lineHeight={1.35} />
             </div>
@@ -44,7 +47,7 @@ export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400,
           <ReservertHoyde steg={steps} st={st} vis={s => (
             <div>
               <VarsPanel5 vars={s.vars} desc={desc} />
-              <YellowBox5 st={s} minH={minYellow} />
+              {showExplanation && <YellowBox5 st={s} minH={minYellow} />}
             </div>
           )} />
           {st.counters && st.counters.length > 0 && (

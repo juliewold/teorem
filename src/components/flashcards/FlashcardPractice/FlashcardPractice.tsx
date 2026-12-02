@@ -1,13 +1,15 @@
 import "./FlashcardPractice.css";
 
-import { useState, type KeyboardEvent, type MouseEvent } from "react";
+import { lazy, Suspense, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 
 import { useFlashcardRating } from "../../../hooks/useFlashcardRating";
 import { usePrivateStorageUrl } from "../../../hooks/usePrivateStorageUrl";
 import type { FlashcardLevel, FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
+import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { MathText } from "../../common/MathText/MathText";
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
+import { LearningAidControls, type FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
 import { FlashcardPlot } from "../FlashcardPlot/FlashcardPlot";
 
 const levelOrder: FlashcardLevel[] = ["red", "yellow", "green"];
@@ -72,15 +74,17 @@ export const FlashcardFigure = ({ path }: { path: string }) => {
   return null;
 };
 
-type PracticeCardProps = {
+export type PracticeCardProps = {
   flashcard: DatabaseFlashcard;
   progress: FlashcardProgress | undefined;
   isSaving: boolean;
   onRate: (level: FlashcardLevel) => void;
+  learningAids?: FlashcardLearningAids;
+  navigation?: ReactNode;
 };
 
 /** One card. Its state (side, chosen option) resets because the parent gives each card its own key. */
-export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: PracticeCardProps) => {
+export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learningAids, navigation }: PracticeCardProps) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [options] = useState(() =>
@@ -116,10 +120,22 @@ export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: Practice
   // Multiple-choice explanations are shown inside the feedback box instead.
   const showExplanation = !isMultipleChoice && isFlipped && Boolean(flashcard.explanation);
 
+  const feedback = isMultipleChoice && hasChosen && (
+    <div className={`flashcard-feedback ${wasCorrect ? "flashcard-feedback-correct" : "flashcard-feedback-wrong"}`}>
+      <div className="flashcard-feedback-title">{wasCorrect ? "Riktig!" : "Ikke helt riktig"}</div>
+
+      {learningAids?.explanation ?? (flashcard.explanation && (
+        <div className="flashcard-feedback-explanation">
+          <FlashcardExplanation text={flashcard.explanation} />
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <>
       <div
-        className={`flashcard-practice-card ${progress ? `flashcard-card-${progress.level}` : ""}`}
+        className={`flashcard-practice-card${learningAids ? " flashcard-practice-card--learning" : ""} ${progress ? `flashcard-card-${progress.level}` : ""}`}
         role={isMultipleChoice ? undefined : "button"}
         tabIndex={isMultipleChoice ? undefined : 0}
         aria-pressed={isMultipleChoice ? undefined : isFlipped}
@@ -135,7 +151,7 @@ export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: Practice
         {shownFigure && <FlashcardFigure key={shownFigure} path={shownFigure} />}
 
         {isMultipleChoice && (
-          <div className="flashcard-choices" role="group" aria-label="Svaralternativer">
+          <div className={`flashcard-choices${learningAids ? " flashcard-choices--learning" : ""}`} role="group" aria-label="Svaralternativer">
             {options.map((option, index) => {
               const stateClass =
                 selectedIndex === null
@@ -162,17 +178,7 @@ export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: Practice
         )}
       </div>
 
-      {isMultipleChoice && hasChosen && (
-        <div className={`flashcard-feedback ${wasCorrect ? "flashcard-feedback-correct" : "flashcard-feedback-wrong"}`}>
-          <div className="flashcard-feedback-title">{wasCorrect ? "Riktig!" : "Ikke helt riktig"}</div>
-
-          {flashcard.explanation && (
-            <div className="flashcard-feedback-explanation">
-              <FlashcardExplanation text={flashcard.explanation} />
-            </div>
-          )}
-        </div>
-      )}
+      {!learningAids && feedback}
 
       {showExplanation && (
         <div className="flashcard-explanation">
@@ -196,9 +202,33 @@ export const PracticeCard = ({ flashcard, progress, isSaving, onRate }: Practice
           </button>
         ))}
       </div>
+
+      {navigation}
+      {learningAids && (
+        <LearningAidControls aids={learningAids} answered={hasChosen}>
+          {feedback}
+        </LearningAidControls>
+      )}
     </>
   );
 };
+
+function isRuntimeCard(card: DatabaseFlashcard) {
+  return card.subjectId === "tdt4120" && card.multipleChoice && card.slug.startsWith("runtime-");
+}
+
+const Tdt4120LearningCard = lazy(() => import("../Tdt4120LearningAids/Tdt4120LearningCard"));
+
+export function PracticeCard(props: PracticeCardProps) {
+  if (!isRuntimeCard(props.flashcard)) {
+    return <PracticeCardBody {...props} />;
+  }
+  return (
+    <Suspense fallback={<LoadingPlaceholder label="Laster kort…" />}>
+      <Tdt4120LearningCard {...props} />
+    </Suspense>
+  );
+}
 
 type FlashcardPracticeProps = {
   title: string;
@@ -226,6 +256,34 @@ export const FlashcardPractice = ({
   if (!currentFlashcard) {
     return null;
   }
+
+  const hasRuntimeLayout = isRuntimeCard(currentFlashcard);
+  const navigation = (
+    <div className={`flashcard-practice-navigation${hasRuntimeLayout ? " flashcard-practice-navigation--learning" : ""}`}>
+      <button
+        type="button"
+        className="flashcard-secondary-button"
+        onClick={() => setCurrentIndex((index) => Math.max(index - 1, 0))}
+        disabled={isFirstCard}
+      >
+        ← Forrige
+      </button>
+
+      {isLastCard ? (
+        <button type="button" className="flashcard-primary-button" onClick={onExit}>
+          Fullfør øving
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="flashcard-primary-button"
+          onClick={() => setCurrentIndex((index) => Math.min(index + 1, flashcards.length - 1))}
+        >
+          Neste →
+        </button>
+      )}
+    </div>
+  );
 
   return (
     <main className="page-container">
@@ -257,35 +315,12 @@ export const FlashcardPractice = ({
       <PracticeCard
         key={currentFlashcard.id}
         flashcard={currentFlashcard}
+        navigation={navigation}
         progress={progress.get(currentFlashcard.id)}
         isSaving={isSaving}
         onRate={(level) => rate(currentFlashcard.id, level)}
       />
 
-      <div className="flashcard-practice-navigation">
-        <button
-          type="button"
-          className="flashcard-secondary-button"
-          onClick={() => setCurrentIndex((index) => Math.max(index - 1, 0))}
-          disabled={isFirstCard}
-        >
-          ← Forrige
-        </button>
-
-        {isLastCard ? (
-          <button type="button" className="flashcard-primary-button" onClick={onExit}>
-            Fullfør øving
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="flashcard-primary-button"
-            onClick={() => setCurrentIndex((index) => Math.min(index + 1, flashcards.length - 1))}
-          >
-            Neste →
-          </button>
-        )}
-      </div>
     </main>
   );
 };

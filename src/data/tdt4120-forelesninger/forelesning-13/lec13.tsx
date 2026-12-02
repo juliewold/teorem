@@ -4,6 +4,7 @@
 // Læringsmål M1–M12 står i oversikten (oversikt.tsx). Lysarkene forelesn13.pdf er kilden for pseudokodene og for figuren av grafen på side 69.
 // Kilden mangler for HAS-LONG-PATH: lysarkene viser den som grå blokk (side 70), og vi har ingen kode for den.
 // Derfor behandler vi den som en svart boks. Vi bruker bare at den svarer riktig.
+import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { ExamSection, rt } from "../shared/felles-komponenter";
 import { GraphBoard } from "../forelesning-08/lec8-tegning";
 import { SimSteps } from "../forelesning-12/lec12-sim";
@@ -109,12 +110,20 @@ export const N13_VERIFY_STEPS = [
   { banner: "Linje 7: return FALSE", what: "Sertifikatet er ugyldig. Det betyr ikke at det ikke finnes noen sti, bare at dette forslaget ikke er en sti med høyst 4 kanter.", why: "Å verifisere sier noe om sertifikatet. Svaret på spørsmålet krever et gyldig sertifikat for ja.", edges: N13_EDGES, state: { "1": "b", "7": "b", "6": "g" }, tree: ["1-2"], cur: null }
 ];
 
-export function N13VerifySim() {
+export function N13VerifySim({ validOnly = false }: { validOnly?: boolean } = {}) {
+  const steps = validOnly ? N13_VERIFY_STEPS.slice(0, 8) : N13_VERIFY_STEPS;
+  const lines = N13_VERIFY_SHORT.map((t, index) => ({ n: String(index + 1), ln: index + 1, t }));
+  const highlight = ["", "1", "3", "6", "6", "6", "6", "8"];
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
       <b style={{ fontSize: 16 }}>Verifisere et sertifikat for korteste sti</b>
       <div className="small muted">Samme graf som i lysarkene (side 69). Grønne kanter er sjekket og godkjent.</div>
-      <SimSteps steps={N13_VERIFY_STEPS} render={st => <GraphBoard nodes={N13_NODES} edges={st.edges} state={st.state} tree={st.tree} curEdge={st.cur} h={250} />} />
+      <SimSteps steps={steps}
+        render={st => <GraphBoard nodes={N13_NODES} edges={st.edges} state={st.state} tree={st.tree} curEdge={st.cur} h={250} />}
+        renderCode={validOnly ? (_step, index) => (
+          <MacKode lines={lines} active={highlight[index] ? [highlight[index]] : []}
+            title="VERIFY-SHORT-PATH(G, u, v, k; p, n)" codeFont={13} />
+        ) : undefined} />
     </section>
   );
 }

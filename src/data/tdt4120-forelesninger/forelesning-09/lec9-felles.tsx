@@ -1,6 +1,8 @@
 // @ts-nocheck
 // Forelesning 9: felles ramme og grafkomponent. Samme oppbygning som Sim8 i forelesning 8:
 // figur til venstre, og høyre kolonne med knapper, Mac-kodevindu, variabelpanel og gul forklaringsboks.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -123,6 +125,7 @@ export function SimIntro({ problem, input, resultat }) {
 
 // Felles ramme for simuleringene i forelesning 9.
 export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, figH = 280, maxScale = 1.2, minYellow = 96, extra = null, extraH = 0 }) {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -149,13 +152,13 @@ export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, f
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          {code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+          {showCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
             <div style={{ marginTop: 6 }}>
               <Mac5 lines={code} active={a} next={s.nxt} title={macTitle || "Pseudokode"} varColors={VCODE9} winVars={WIN9} codeFont="clamp(12px, 2.4vw, 15px)" />
             </div>
           )} />}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel9 vars={s.vars} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox9 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt9(s.why)}</div> : null} />} />
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox9 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt9(s.why)}</div> : null} />} />}
         </div>
       </div>
     </section>

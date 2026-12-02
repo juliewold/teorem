@@ -2,6 +2,8 @@
 // Binærsøk (forelesning 3), etter Insertion-Sort-standarden.
 // Én horisontal rad med tallboksene. Søkeområdet [p..r] er tydelig, og elementene utenfor dimmes.
 // Farger: p brun, q turkis, r grønn, v indigo, A[q] turkis (samme i figur, pseudokode, variabelpanel og gul boks).
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { BS_A, BS_V, BS_CODE } from "../shared/felles-simuleringer-clrs";
@@ -238,17 +240,23 @@ function VarsB({ vars }) {
   );
 }
 
-export function SimBinary() {
-  const S = useSteps(BS_STEPS.length);
-  const cur = Math.min(S.i, BS_STEPS.length - 1);
-  const st = BS_STEPS[cur];
+export function SimBinary({ example }: { example?: "first" | "last" } = {}) {
+  const steps = React.useMemo(() => {
+    if (!example) return BS_STEPS;
+    const target = example === "first" ? BS_A[Math.floor((BS_A.length - 1) / 2)] : BS_A.at(-1);
+    return bsStepsB(BS_A, target);
+  }, [example]);
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
+  const S = useSteps(steps.length);
+  const cur = Math.min(S.i, steps.length - 1);
+  const st = steps[cur];
   const active = st.line != null && st.line !== "" ? [String(st.line)] : [];
   const btn = { minHeight: 32, padding: "4px 10px", fontSize: 14 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 12, margin: "12px 0" }}>
       <div style={{ display: "flex", justifyContent: "center", padding: "6px 0 4px" }}>
         <div style={{ width: "100%", maxWidth: FIG_W + 40 }}>
-          <ReservertHoyde steg={BS_STEPS} st={st} vis={x => <BsFigure st={x} cur={BS_STEPS.indexOf(x)} A={BS_A} />} />
+          <ReservertHoyde steg={steps} st={st} vis={x => <BsFigure st={x} cur={steps.indexOf(x)} A={BS_A} />} />
         </div>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
@@ -257,19 +265,21 @@ export function SimBinary() {
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
             <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
-            <button onClick={S.next} disabled={cur >= BS_STEPS.length - 1} style={btn}>Neste steg ▶</button>
+            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
-            <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{BS_STEPS.length}</span>
+            <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
           </div>
-          <ReservertHoyde steg={BS_STEPS} st={st} aktiv={active} vis={(s, a) => (
-            <div style={{ marginTop: 8 }}>
-              <MacKode lines={BS_CODE} active={a} next={s.nxt} title="BISECT(A, p, r, v)" maxH={300} varColors={BS_VARC} winVars={BS_WIN} codeFont="clamp(11px, 3.1vw, 15px)" />
-            </div>
-          )} />
+          {showCode && (
+            <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
+              <div style={{ marginTop: 8 }}>
+                <MacKode lines={BS_CODE} active={a} next={s.nxt} title="BISECT(A, p, r, v)" maxH={300} varColors={BS_VARC} winVars={BS_WIN} codeFont="clamp(11px, 3.1vw, 15px)" />
+              </div>
+            )} />
+          )}
         </div>
-        <div style={{ flex: "1 1 340px", minWidth: 290 }}>
-          <ReservertHoyde steg={BS_STEPS} st={st} vis={s => <VarsB vars={s.vars} />} />
-          <ReservertHoyde steg={BS_STEPS} st={st} vis={s => <ExplB st={s} />} />
+        <div style={{ flex: "1 1 340px", minWidth: "min(100%, 290px)" }}>
+          <ReservertHoyde steg={steps} st={st} vis={s => <VarsB vars={s.vars} />} />
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <ExplB st={s} />} />}
           <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
           </div>

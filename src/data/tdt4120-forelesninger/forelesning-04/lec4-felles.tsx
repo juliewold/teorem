@@ -3,6 +3,8 @@
 // Venstre: figuren, skalert så den får plass i kolonnen (ingenting kuttes).
 // Høyre: knapper, mørkt Mac-kodevindu med original pseudokode, variabelpanel, gul forklaringsboks og tellere.
 // Variabelfargene er faste i hele forelesningen (V4), og de brukes i figur, variabelpanel, utregninger og forklaring.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { MacKode } from "../forelesning-01/lec1-mac-kode";
@@ -234,6 +236,7 @@ export function Tag({ x, y, text, col, fs = 13, w, align = "center", opacity = 1
 
 // Felles ramme for en simulering.
 export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360, maxScale = 1.25, codeMaxH = 300, varColors = CODE_COL, winVars = WIN4, noCode = false, header = null, desc = null }) {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -241,7 +244,7 @@ export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360,
   const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      {header}
+      {showExplanation && header}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 340px", minWidth: 0 }}>
           <FitFig w={figW} h={figH} maxScale={maxScale}>{renderFigure(st, cur)}</FitFig>
@@ -255,7 +258,7 @@ export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360,
             <button onClick={S.end} style={btn}>⏭ Siste</button>
             <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
           </div>
-          {!noCode && (
+          {showCode && !noCode && (
             <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
               <div style={{ marginTop: 6 }}>
                 <MacKode lines={code} active={a} next={s.nxt} title={title} maxH={codeMaxH} varColors={varColors} winVars={winVars} codeFont="clamp(11px, 3vw, 15px)" />
@@ -266,7 +269,7 @@ export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360,
           <ReservertHoyde steg={steps} st={st} vis={s => (
             <div>
               <VarsPanel vars={s.vars} desc={desc} />
-              <YellowBox st={s} />
+              {showExplanation && <YellowBox st={s} />}
               {s.counters && s.counters.length > 0 && (
                 <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
                   {s.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}

@@ -1,6 +1,8 @@
 // @ts-nocheck
 // Forelesning 10: felles ramme og grafkomponent. Samme oppbygging som Sim9 i forelesning 9:
 // figur til venstre, og høyre kolonne med knapper, Mac-kodevindu, variabelpanel og gul forklaringsboks.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -24,6 +26,7 @@ export function SimIntro10({ problem, input, resultat }) {
 // Felles ramme for simuleringene i forelesning 10.
 // steps: [{ line, phase, banner, what, vars: [[navn, verdi]] }]. figure(st) returnerer SVG for steget.
 export function Sim10({ steps, code, title, macTitle, figure, figW = 380, figH = 310, maxScale = 1.2, minYellow = 90, lineFor = null, extra = null }) {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -62,11 +65,11 @@ export function Sim10({ steps, code, title, macTitle, figure, figW = 380, figH =
               <span className="small muted">Runde-hopp går til første steg i neste runde.</span>
             </div>
           )}
-          {code && <div style={{ marginTop: 6 }}>
+          {showCode && code && <div style={{ marginTop: 6 }}>
             <Mac5 lines={code} active={active} next={[]} title={macTitle || "Pseudokode"} varColors={VCODE10} winVars={WIN10} codeFont="clamp(12px, 2.4vw, 15px)" />
           </div>}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel10 vars={s.vars} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox10 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt10(s.why)}</div> : null} />} />
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox10 eq={s.banner} txt={s.what} minH={minYellow} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt10(s.why)}</div> : null} />} />}
         </div>
       </div>
     </section>

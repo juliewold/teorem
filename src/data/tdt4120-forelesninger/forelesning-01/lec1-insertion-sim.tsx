@@ -240,44 +240,62 @@ const MIN_EXPL = 134;
 // Pseudokodepanelet har fast høyde (den lengste versjonen med «→»-hint).
 const CODE_H = 264;
 
-export function SimInsertion() {
+export function InsertionCode({ active = [], next = [], maxH = 300 }: { active?: string[]; next?: unknown[]; maxH?: number }) {
+  return <MacKode lines={IN_CODE} active={active} next={next} title="Insertion-Sort" maxH={maxH} />;
+}
+
+export function SimInsertion({ order, showCode = true, showExplanation = true }: {
+  order?: "ascending" | "descending";
+  showCode?: boolean;
+  showExplanation?: boolean;
+} = {}) {
+  const data = React.useMemo(() => {
+    if (!order) return DATA;
+    const values = IN_A.toSorted((a, b) => order === "ascending" ? a - b : b - a);
+    return insertionSim(values);
+  }, [order]);
+  const { steps, rows } = data;
   const bare = React.useContext(SimBare);
-  const S = useSteps(IN_STEPS.length);
-  const cur = Math.min(S.i, IN_STEPS.length - 1);
-  const st = IN_STEPS[cur];
+  const S = useSteps(steps.length);
+  const cur = Math.min(S.i, steps.length - 1);
+  const st = steps[cur];
   const active = st.line ? [st.line] : [];
   const btn = { minHeight: 30, padding: "4px 9px", fontSize: 14 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
         <b style={{ fontSize: 16 }}>Insertion-Sort: sett inn hvert element på riktig plass</b>
-        <span className="counter">Steg {cur + 1}/{IN_STEPS.length}</span>
+        <span className="counter">Steg {cur + 1}/{steps.length}</span>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "stretch", marginTop: 6 }}>
         {/* Venstre kolonne: kun den vertikale illustrasjonen, helt øverst */}
         <div style={{ flex: "1 1 360px", minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: "8px 0" }}>
-          <InsFigur st={st} rows={IN_ROWS} />
+          <InsFigur st={st} rows={rows} />
         </div>
         {/* Høyre kolonne, ovenfra og ned: knapper, pseudokode, variabelpanel, gul forklaringsboks, tellere */}
-        <div style={{ flex: "0 1 340px", minWidth: 280 }}>
+        <div style={{ flex: "0 1 340px", minWidth: "min(100%, 280px)" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
             <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
-            <button onClick={S.next} disabled={cur >= IN_STEPS.length - 1} style={btn}>Neste steg ▶</button>
+            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          <div style={{ marginTop: 8, height: CODE_H }}>
-            <MacKode lines={IN_CODE} active={active} next={st.nxt} title="Insertion-Sort" maxH={CODE_H - 44} />
-          </div>
-          <ReservertHoyde steg={IN_STEPS} st={st} vis={s => <InsVars st={s} />} />
-          <ReservertHoyde steg={IN_STEPS} st={st} vis={s => (
-            <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: MIN_EXPL, boxSizing: "border-box" }} aria-live="polite">
-              <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(s.eq)}</div>
-              {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
-              {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {s.cond}</div>}
+          {showCode && (
+            <div style={{ marginTop: 8, height: CODE_H }}>
+              <InsertionCode active={active} next={st.nxt} maxH={CODE_H - 44} />
             </div>
-          )} />
+          )}
+          <ReservertHoyde steg={steps} st={st} vis={s => <InsVars st={s} />} />
+          {showExplanation && (
+            <ReservertHoyde steg={steps} st={st} vis={s => (
+              <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: MIN_EXPL, boxSizing: "border-box" }} aria-live="polite">
+                <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(s.eq)}</div>
+                {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
+                {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {s.cond}</div>}
+              </div>
+            )} />
+          )}
           <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             <span style={{ marginRight: 10 }}>Sammenligninger <b>{st.cmp}</b></span>
             <span>Flytt <b>{st.mov}</b></span>

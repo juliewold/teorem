@@ -169,15 +169,18 @@ const MS_VARIANTS = [
   { id: "min", label: "Tree-Minimum fra roten", steps: minSteps(), code: TMIN_CODE, title: "TREE-MINIMUM(x)" },
   { id: "suc", label: "Tree-Successor av 3", steps: succSteps(), code: TSUC_CODE, title: "TREE-SUCCESSOR(x)" }
 ];
-export function SimTreeSucc() {
-  const [v, setV] = React.useState("min");
+export function SimTreeSucc({ example }: { example?: "min" | "suc" } = {}) {
+  const [selected, setV] = React.useState("min");
+  const v = example ?? selected;
   const cur = MS_VARIANTS.find(x => x.id === v) || MS_VARIANTS[0];
   const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 800 : 600, borderColor: on ? "var(--fg)" : undefined });
   return (
     <div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0 0" }}>
-        {MS_VARIANTS.map(x => <button key={x.id} onClick={() => setV(x.id)} style={btn(x.id === v)}>{x.label}</button>)}
-      </div>
+      {!example && (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0 0" }}>
+          {MS_VARIANTS.map(x => <button key={x.id} onClick={() => setV(x.id)} style={btn(x.id === v)}>{x.label}</button>)}
+        </div>
+      )}
       <Sim5 key={cur.id} steps={cur.steps} code={cur.code} title={cur.title} minYellow={110} figW={700} figH={290} maxScale={1.25}
         desc={{ x: "noden vi står på nå", y: "forelderen til x" }}
         renderFigure={(st) => <TreeFig st={st} />} />

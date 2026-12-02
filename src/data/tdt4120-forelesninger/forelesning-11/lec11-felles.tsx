@@ -2,6 +2,8 @@
 // Forelesning 11: felles ramme, graf, matrise og kodevindu. Samme oppbygging som Sim10 i forelesning 10:
 // figur til venstre, og høyre kolonne med knapper, Mac-kodevindu, variabelpanel og gul forklaringsboks.
 // Under 820 px skjermbredde legges delene under hverandre.
+import { useContext } from "react";
+import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
@@ -154,6 +156,7 @@ export function Mac11({ lines, active: activeIn = [], title = "Pseudokode", code
 // Felles ramme for simuleringene i forelesning 11.
 // steps: [{ lines, phase, roundStart, vars: [[navn, verdi, nøkkel]], banner, what }]. figure(st, cur) gir SVG.
 export function Sim11({ steps, code, title, macTitle, figure, figW = 560, figH = 490, maxScale = 1.1, minYellow = 96, lineFor = null, roundLabel = "k" }) {
+  const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
@@ -189,11 +192,11 @@ export function Sim11({ steps, code, title, macTitle, figure, figW = 560, figH =
               <button onClick={() => S.go(nextRound)} disabled={nextRound === null} style={btn}>Neste {roundLabel}-runde ⤻</button>
             </div>
           )}
-          {code && <div style={{ marginTop: 6 }}>
+          {showCode && code && <div style={{ marginTop: 6 }}>
             <Mac11 lines={code} active={active} title={macTitle || "Pseudokode"} codeFont="clamp(12px, 2.4vw, 15px)" />
           </div>}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel11 vars={s.vars} />} />
-          <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox11 eq={s.banner} txt={s.what} minH={minYellow} />} />
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox11 eq={s.banner} txt={s.what} minH={minYellow} />} />}
         </div>
       </div>
     </section>

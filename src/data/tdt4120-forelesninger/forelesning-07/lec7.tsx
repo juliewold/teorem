@@ -45,7 +45,7 @@ function Trikset({ children }) {
 }
 
 // Lysarkets pseudokode for Rec-Act-Sel (lysark 90–99). Vises i Mac-kodevindu, med hele koden synlig.
-const REC_ACT_CODE = [
+export const REC_ACT_CODE = [
   { hdr: true, t: "Rec-Act-Sel(s, f, k, n)" },
   { n: "1", ln: 1, t: "m = k + 1" },
   { n: "2", ln: 2, t: "while m ≤ n and s[m] < f[k]" },

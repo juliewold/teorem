@@ -5,7 +5,7 @@ import * as React from "react";
 import { Sim4, CallHeader } from "./lec4-felles";
 import { RsFig, CsFig, RxFig, BkFig } from "./lec4-figurer";
 import {
-  RS_STEPS, RS_CODE, CS_STEPS, CS_CODE, RX_STEPS, RX_STEPS_FEIL, RX_STEPS_USTABIL, RX_CODE, RX_CODE_FEIL, RX_CODE_USTABIL, BK_STEPS, BK_CODE
+  RS_STEPS, RS_CODE, rsSteps, bkSteps, CS_STEPS, CS_CODE, RX_STEPS, RX_STEPS_FEIL, RX_STEPS_USTABIL, RX_CODE, RX_CODE_FEIL, RX_CODE_USTABIL, BK_STEPS, BK_CODE
 } from "./lec4-steg";
 
 export { CS_CODE, RX_CODE, BK_CODE, RS_CODE };
@@ -24,8 +24,9 @@ const RS_HEADER = (
   />
 );
 const RS_DESC = { p: "venstre grense", r: "høyre grense", i: "rang vi vil ha", q: "pivotens plass", k: "pivotens rang i A[p..r]", x: "pivot", j: "løper over A[p..r]" };
-export function SimRandSelect() {
-  return <Sim4 key="rs" steps={RS_STEPS} code={RS_CODE} title="RS(A, p, r, i)" header={RS_HEADER} desc={RS_DESC} renderFigure={(st) => <RsFig st={st} />} figW={700} figH={262} maxScale={1.25} codeMaxH={260} />;
+const RS_WORST_STEPS = rsSteps([1, 2, 3, 4, 5], 5, [1, 2, 3, 4]);
+export function SimRandSelect({ worst = false }: { worst?: boolean } = {}) {
+  return <Sim4 key="rs" steps={worst ? RS_WORST_STEPS : RS_STEPS} code={RS_CODE} title="RS(A, p, r, i)" header={worst ? null : RS_HEADER} desc={RS_DESC} renderFigure={(st) => <RsFig st={st} />} figW={700} figH={262} maxScale={1.25} codeMaxH={260} />;
 }
 
 // 3. Counting-Sort
@@ -94,6 +95,7 @@ const BK_HEADER = (
   />
 );
 const BK_DESC = { n: "antall bøtter", i: "element nummer i", b: "bøttenummer", key: "tall som settes inn" };
-export function SimBucket() {
-  return <Sim4 key="bk" steps={BK_STEPS} code={BK_CODE} title="BUCKET-SORT(A, n)" header={BK_HEADER} desc={BK_DESC} renderFigure={(st) => <BkFig st={st} />} figW={700} figH={420} maxScale={1.2} codeMaxH={300} />;
+const BK_WORST_STEPS = bkSteps([0.19, 0.18, 0.17, 0.16, 0.15]);
+export function SimBucket({ worst = false }: { worst?: boolean } = {}) {
+  return <Sim4 key="bk" steps={worst ? BK_WORST_STEPS : BK_STEPS} code={BK_CODE} title="BUCKET-SORT(A, n)" header={worst ? null : BK_HEADER} desc={BK_DESC} renderFigure={(st) => <BkFig st={st} />} figW={700} figH={420} maxScale={1.2} codeMaxH={300} />;
 }
