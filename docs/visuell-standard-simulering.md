@@ -564,3 +564,17 @@ Eksempel fra Randomized-Select: «Ferdig! Det 4. minste tallet er 4».
 
 **Kontroll.** Sjekk det siste steget i lys og mørk modus, og sjekk at brikkene i figur, variabelpanel og gul boks har samme
 farge og form. Ved avvik er det brikkene som skal rettes, ikke fargene i den ene delen.
+
+## 32. Felles rollefunksjon (anbefalt for alle nye simuleringer, fra forelesning 5, 2026-12-02)
+
+Fargene i figur, variabelpanel og gul boks kan ikke avvike hvis alle tre leser fra samme sted. Dette er implementert i forelesning 5 (`lec5-farger.tsx`) og er anbefalt for alle nye og endrede simuleringer.
+
+- **Én palett per forelesning.** Hver rolle har én farge (`CHIP5`). Brikken (`chip5(rolle)`) gir tekst, kant og bakgrunn. Variabelpanelet, verdibokser i gul boks og figurens firkanter og piller bruker samme brikke.
+- **Rolle i stedet for farge.** Figuren, teksten og variabelpanelet sender roller, ikke fargekoder. Tilstander (`bytt`, `ok`), fjernede elementer (`dim`), tall uten variabel (`t`) og variabler er roller i samme palett.
+- **Én funksjon for plassene.** `cellRole(p, c)` og `pillRole(p, c)` avgjør rollen til en plass og til indeksen under den. Figuren, teksten og arrayene i den gule boksen bruker de samme funksjonene. Da kan en verdi i teksten ikke få en annen farge enn plassen den viser.
+- **Prioritet.** Tilstand (`bytt`, `ok`) først, deretter sortert område, deretter en verdi-variabel (for eksempel `x` eller `max`), deretter en indeks (`m`, `l`, `r`, `i`, `y`), og til slutt nøytral (`t`) eller fjernet (`dim`). Indeksen under en plass følger den indeksvariabelen som peker dit, og ikke verdien.
+- **Verdi, indeks og node.** Verdier er firkanter (`{{rolle:verdi}}`), indekser er piller (`{{prolle:indeks}}`), og trenoder er runde. Variabelnavn i tekst er `[[rolle:tekst]]`.
+- **Resultat.** Sluttsteget markerer resultatet med `ok` i figur, variabelpanel og gul boks. Returnert verdi vises i egen boks til høyre for figuren (`fig.ret`), slik at den ikke forveksles med heapen.
+- **Bytt beholder sin farge i figur og tekst.** Variabelpanelet viser variabelens egen farge.
+- **Kontroll.** For hvert steg: samme rolle har samme tekst-, kant- og bakgrunnsfarge i figur, variabelpanel og gul boks. Kontrollen leser den innebygde stilen (`style.color`, `style.border`, `style.background`) på alle elementer med `data-chip`, og ikke den beregnede stilen. Beregnet stil er midt i en overgang på 0,2 s og gir falske avvik.
+- **Sluttsteg.** Gul boks har «Ferdig!» (`final: true`), en eneste aktiv kodelinje (den siste som ble utført), og det endelige resultatet i grønt.
