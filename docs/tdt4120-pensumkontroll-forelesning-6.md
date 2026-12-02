@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 6 (Dynamisk programmering)
 
-Godkjent av Julie 2026-12-02 med dokumenterte avvik. Gjenstående avvik står under «Avvik ved godkjenning».
+**Status:** Godkjent av Julie 2026-12-02 med dokumenterte avvik (nedenfor).
 
 **Kilder, i prioritert rekkefølge**
 
@@ -61,15 +61,21 @@ Kortet `e24a-9` (2024 aug. 9) hører til forelesning 13. Det vises ikke i forele
 - Ryggsekkeksemplet (vekter 2, 3, 4, verdier 3, 4, 5, W = 5) er ikke fra lysarkene. Lysarkene bruker symboler.
 - Trappen i tema 3 er ikke fra lysarkene. Den er beholdt som intuisjon for overlapp og memoisering.
 - Z4 (korrekthetsbevis) er tekst, uten egen figur.
-- Mørk modus og 375 px er ikke kontrollert for alle steg etter siste layoutendring. Høyder og overlapp er kontrollert.
 - Øvrige lysark (blant annet 25–26, 28, 30 og de øvrige sidene av LCS) er ikke sett som bilder. De er lest som tekst.
+- «Tre mønstre» i tema 3 (segmentering, ring, splitting) er ikke kontrollert mot pensumheftet eller lysarkene. Avsnittet er beholdt til Julie avgjør.
 - `src/data/curriculum/lessons/tdt4120/06.ts` og `figures06.tsx` er ikke synkronisert. Filene lastes bare av de gamle tema-sidene under `/tema`, som sendes til forelesningene for tdt4120. Filene er ikke slettet.
 - Kateter, VisuAlgo og AlgoMonster er ikke brukt som kilde. Støttelitteraturen 2a og 2b er ikke brukt.
 - `TDT4120-pakke-til-studienotater.zip` i rotmappen er ikke en del av læremiddelet.
 
-**Kontroll**
+**Gjenstående visuelle kontroller**
 
-- `npm run build`, `npm run lint` og `npm test` (113 av 113) er grønne etter siste endring.
-- Nettleser, Mac 1440 × 900 og iPad 1180 × 820: høyden er stabil i alle steg. Overlapp og kutting er sjekket for alle steg i stavkapping, LCS og ryggsekk.
-- Høyder (hele simuleringen): stavkapping, kalltreet 576 (Mac) og 546 (iPad). Bottom-up 462 og 402. Utskrift 462 og 391. Ryggsekk, valg 434 og 445. Fyll og utvelging 576 og 494. LCS, alignment 369 og 404. LCS, valg 320 og 364. LCS, fyll og utskrift 576 og 576. Optimal delstruktur 490 (iPad).
+- Ikke alle steg er sett i nettleseren. Stavkapping steg 3 og 6, ryggsekk steg 4 og 5, og LCS steg 3 og 4 er sett i lys modus.
+- Mørk modus er ikke sjekket for alle steg. Høyder og overlapp er ikke målt med skript på Mac 1440 × 900 og iPad 1180 × 820 etter siste layoutendring.
+- Optimal delstruktur, overlappende delproblemer og gjenbruk av løsninger har figurer, men er ikke gjennomgått visuelt i siste runde.
+- Konsollen viser én `400`-feil ved lasting av temasiden. Årsaken er ikke undersøkt.
+
+**Kontroll (siste kjøring)**
+
+- `npm run build` og `npm test` (113 av 113) er grønne etter siste endring.
+- Lint for `forelesning-06` er rent. Hele repoet har 10 feil og 4 advarsler i filer utenfor forelesning 6 (`ContentAccess`, `SubjectBackContext`, `SubjectNavigation`, samt eldre advarsler i forelesning 1 og 3). Disse er ikke rettet.
 - Lenker: Pensumoppsummeringen («Undervist i tema N») gir gyldige temaer. Eksamensbanken viser kortene under riktig tema (6-1 til 6-7). Algoritmebanken lenker til forelesning 6.
