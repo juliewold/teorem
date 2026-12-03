@@ -150,25 +150,20 @@ export const LECTURE12 = {
         return (
           <div>
             <Derivation12 title="EDMONDS-KARP" code={[["1–2", "f = 0 på alle kanter"], ["3", "while BFS finner sti p i G_f"], ["4", "c_f(p) = min over p"], ["5–8", "for each edge in p: øk eller reduser f"]]} cols={["Antall ganger", "Kostnad per gang", "Total kostnad"]} lineColors={{ "1–2": "blue", "3": "purple", "4": "teal", "5–8": "orange" }} rows={[
-                { line: "1–2", code: "f = 0", counts: ["$|E|$", "$O(1)$", "$O(E)$"], why: "én gang per kant, og hver tilordning koster konstant tid" },
-                { line: "3", code: "while BFS finner sti", counts: ["$O(VE)$", "$O(V + E)$", "$O(VE) \\cdot O(V + E)$"], why: "Edmonds-Karp har høyst $O(VE)$ forøkende stier, og hver BFS koster $O(V + E)$" },
-                { line: "4", code: "c_f(p) = min", counts: ["$O(VE)$", "$O(E)$", "$O(VE) \\cdot O(E)$"], why: "én gang per forøkende sti. Min ser på alle kantene i stien, og en sti har høyst $|E|$ kanter" },
-                { line: "5–8", code: "øk eller reduser f", counts: ["$O(VE)$", "$O(E)$", "$O(VE) \\cdot O(E)$"], why: "én gang per forøkende sti. Hver kant i stien oppdateres i konstant tid, og stien har høyst $|E|$ kanter" }
+                { line: "1–2", code: "f = 0", counts: ["$|E|$", "$O(1)$", "$O(E)$"], why: "én gang per kant" },
+                { line: "3", code: "while BFS finner sti", counts: ["$O(VE)$", "$O(V + E)$", "$O(VE) \\cdot O(V + E)$"], why: "høyst $O(VE)$ forøkende stier, og hver BFS koster $O(V + E)$" },
+                { line: "4", code: "c_f(p) = min", counts: ["$O(VE)$", "$O(E)$", "$O(VE) \\cdot O(E)$"], why: "én gang per sti, og stien har høyst $|E|$ kanter" },
+                { line: "5–8", code: "øk eller reduser f", counts: ["$O(VE)$", "$O(E)$", "$O(VE) \\cdot O(E)$"], why: "én gang per sti, og stien har høyst $|E|$ kanter" }
               ]}
               sums={[
-                "Steg 1. Legg sammen de fire totalkostnadene fra tabellen:",
-                "[[blue:$O(E)$]] + [[purple:$O(VE) \\cdot O(V + E)$]] + [[teal:$O(VE) \\cdot O(E)$]] + [[orange:$O(VE) \\cdot O(E)$]]",
-                "Steg 2. Forenkle $V + E$. Vi ser bare på den relevante delen av nettverket: nodene som kan nås fra $s$ og som kan nå $t$. Hver av dem, unntatt $s$, har minst én kant inn, så $V - 1 \\le E$. Da er $V + E \\le 2E$, og $O(V + E) = O(E)$.",
+                "Steg 1. Forenkle $V + E$. Bare nodene som kan nås fra $s$ og som kan nå $t$ er med. Hver av dem, unntatt $s$, har minst én kant inn, så $V - 1 \\le E$. Da er $V + E \\le 2E + 1$, og $O(V + E) = O(E)$. Summen blir:",
                 "[[blue:$O(E)$]] + [[purple:$O(VE) \\cdot O(E)$]] + [[teal:$O(VE) \\cdot O(E)$]] + [[orange:$O(VE) \\cdot O(E)$]]",
-                "Steg 3. Nå har de tre store leddene samme form. Vi skriver hvert av dem som $O(VE) \\cdot O(E) = O(VE^2)$:",
+                "Steg 2. Hvert av de tre store leddene er $O(VE) \\cdot O(E) = O(VE^2)$:",
                 "[[blue:$O(E)$]] + [[purple:$O(VE^2)$]] + [[teal:$O(VE^2)$]] + [[orange:$O(VE^2)$]]",
-                "Steg 4. Legg sammen. Det er tre ledd av $O(VE^2)$ og ett ledd av $O(E)$:",
-                "$O(E) + O(VE^2) + O(VE^2) + O(VE^2)$",
-                "Steg 5. Fjern de mindre leddene. Siden $V \\ge 1$ og $E \\ge 1$, er $E \\le VE^2$. Dermed er $O(E) \\subseteq O(VE^2)$, og leddet kan fjernes uten å endre den øvre grensen. Konstanter tas ikke med i $O$-notasjonen, så tre ledd av $O(VE^2)$ er fortsatt $O(VE^2)$:",
-                "$O(VE^2) + O(VE^2) + O(VE^2) = O(VE^2)$"
+                "Steg 3. Siden $V, E \\ge 1$ er $E \\le VE^2$, så det blå leddet $O(E)$ fjernes. Tre ledd av $O(VE^2)$ er fortsatt $O(VE^2)$:",
+                "[[purple:$O(VE^2)$]] + [[teal:$O(VE^2)$]] + [[orange:$O(VE^2)$]] = $O(VE^2)$"
               ]}
-              result="$O(VE^2)$. Dette er den kjente grensen for Edmonds-Karp. Du må kjenne resultatet, og ikke beviset."
-            />
+              result="$O(VE^2)$. Dette er den kjente grensen for Edmonds-Karp. Du må kjenne resultatet, og ikke beviset." />
             <table className="tab">
               <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Merknad</th></tr></thead>
               <tbody>
