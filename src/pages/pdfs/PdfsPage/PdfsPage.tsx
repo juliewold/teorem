@@ -29,6 +29,19 @@ const categories = [
   },
 ];
 
+function groupByFolder(pdfs: DatabasePdf[], field: "topicId" | "subtopicId") {
+  const folders = new Map<string, DatabasePdf[]>();
+  for (const pdf of pdfs) {
+    const id = pdf[field];
+    if (!id) continue;
+
+    const folder = folders.get(id);
+    if (folder) folder.push(pdf);
+    else folders.set(id, [pdf]);
+  }
+  return folders;
+}
+
 export const PdfsPage = () => {
   const { subjectId } = useParams();
 
@@ -92,6 +105,84 @@ export const PdfsPage = () => {
     };
   }, [subjectId]);
 
+  const renderPdfCard = (pdf: DatabasePdf) => {
+    const resourceId = `pdf-${subjectId}-database-${pdf.id}`;
+
+    const favoriteId = `${subjectId}-database-${pdf.id}`;
+
+    const pdfUrl = `/fag/${subjectId}/pdfs/${pdf.id}`;
+
+    const { completed, rating } = getProgress(
+      resourceId,
+      "resource",
+    );
+
+    const favorite = isFavorite(favoriteId, "pdf");
+
+    const lecture = lectures.get(pdf.id);
+
+    return (
+      <article className="pdf-card-wrapper" key={pdf.id}>
+        <Link to={pdfUrl} className="pdf-card">
+          <span className="pdf-icon">📄</span>
+
+          <div className="pdf-card-content">
+            {lecture?.title ? (
+              <>
+                <span className="pdf-lecture-number">
+                  {lectureNumberLabel(lecture.number)}
+                </span>
+
+                <h3>{lecture.title}</h3>
+
+                {pdfTitleAddsToTopic(pdf.title, lecture.title) && <span className="pdf-card-file">{pdf.title}</span>}
+              </>
+            ) : (
+              <h3>{pdf.title}</h3>
+            )}
+
+            <div className="pdf-progress-preview">
+              <span>{completed ? "✓ Lest" : "Ikke lest"}</span>
+
+              <RatingStars value={rating} className="pdf-rating" />
+            </div>
+          </div>
+        </Link>
+
+        <button
+          type="button"
+          className={`favorite-button ${
+            favorite ? "is-favorite" : ""
+          }`}
+          aria-label={
+            favorite
+              ? "Fjern fra favoritter"
+              : "Legg til i favoritter"
+          }
+          disabled={isLoadingFavorites}
+          onClick={() =>
+            toggleFavorite({
+              id: favoriteId,
+              title: pdf.title,
+              subject: subjectId?.toUpperCase(),
+              type: "pdf",
+              url: pdfUrl,
+            })
+          }
+        >
+          <Heart
+            size={22}
+            fill={favorite ? "currentColor" : "transparent"}
+            strokeWidth={2}
+          />
+        </button>
+      </article>
+    );
+  };
+
+  const renderPdfGrid = (items: DatabasePdf[]) =>
+    items.length > 0 && <div className="pdf-grid">{items.map(renderPdfCard)}</div>;
+
   return (
     <main className="page-container">
 
@@ -124,82 +215,19 @@ export const PdfsPage = () => {
             <section key={category.id} className="pdf-category-section">
               <h2>{category.title}</h2>
 
-              <div className="pdf-grid">
-                {categoryPdfs.map((pdf) => {
-                  const resourceId = `pdf-${subjectId}-database-${pdf.id}`;
-
-                  const favoriteId = `${subjectId}-database-${pdf.id}`;
-
-                  const pdfUrl = `/fag/${subjectId}/pdfs/${pdf.id}`;
-
-                  const { completed, rating } = getProgress(
-                    resourceId,
-                    "resource",
-                  );
-
-                  const favorite = isFavorite(favoriteId, "pdf");
-
-                  const lecture = lectures.get(pdf.id);
-
-                  return (
-                    <article className="pdf-card-wrapper" key={pdf.id}>
-                      <Link to={pdfUrl} className="pdf-card">
-                        <span className="pdf-icon">📄</span>
-
-                        <div className="pdf-card-content">
-                          {lecture?.title ? (
-                            <>
-                              <span className="pdf-lecture-number">
-                                {lectureNumberLabel(lecture.number)}
-                              </span>
-
-                              <h3>{lecture.title}</h3>
-
-                              {pdfTitleAddsToTopic(pdf.title, lecture.title) && <span className="pdf-card-file">{pdf.title}</span>}
-                            </>
-                          ) : (
-                            <h3>{pdf.title}</h3>
-                          )}
-
-                          <div className="pdf-progress-preview">
-                            <span>{completed ? "✓ Lest" : "Ikke lest"}</span>
-
-                            <RatingStars value={rating} className="pdf-rating" />
-                          </div>
-                        </div>
-                      </Link>
-
-                      <button
-                        type="button"
-                        className={`favorite-button ${
-                          favorite ? "is-favorite" : ""
-                        }`}
-                        aria-label={
-                          favorite
-                            ? "Fjern fra favoritter"
-                            : "Legg til i favoritter"
-                        }
-                        disabled={isLoadingFavorites}
-                        onClick={() =>
-                          toggleFavorite({
-                            id: favoriteId,
-                            title: pdf.title,
-                            subject: subjectId?.toUpperCase(),
-                            type: "pdf",
-                            url: pdfUrl,
-                          })
-                        }
-                      >
-                        <Heart
-                          size={22}
-                          fill={favorite ? "currentColor" : "transparent"}
-                          strokeWidth={2}
-                        />
-                      </button>
-                    </article>
-                  );
-                })}
-              </div>
+              {renderPdfGrid(categoryPdfs.filter((pdf) => !pdf.topicId))}
+              {Array.from(groupByFolder(categoryPdfs, "topicId"), ([topicId, topicPdfs]) => (
+                <section key={topicId} className="pdf-folder">
+                  <h3>{topicPdfs[0].topicName ?? "Tema"}</h3>
+                  {renderPdfGrid(topicPdfs.filter((pdf) => !pdf.subtopicId))}
+                  {Array.from(groupByFolder(topicPdfs, "subtopicId"), ([subtopicId, subtopicPdfs]) => (
+                    <section key={subtopicId} className="pdf-folder">
+                      <h4>{subtopicPdfs[0].subtopicName ?? "Undertema"}</h4>
+                      {renderPdfGrid(subtopicPdfs)}
+                    </section>
+                  ))}
+                </section>
+              ))}
             </section>
           );
         })}

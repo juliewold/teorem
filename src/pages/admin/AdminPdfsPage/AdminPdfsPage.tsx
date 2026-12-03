@@ -62,7 +62,7 @@ export const AdminPdfsPage = () => {
     setSubtopicId,
 
     handleSubmit,
-    handlePdfSubtopicChange,
+    handlePdfPlacementChange,
     handleDelete,
 
     editingPdfId,
@@ -98,7 +98,7 @@ export const AdminPdfsPage = () => {
       <h1>Administrer PDF-er</h1>
 
       <p className="page-description">
-        Last opp PDF-er og knytt dem til riktig fag, kategori og undertema.
+        Last opp PDF-er og knytt dem til fag og kategori. Tema og undertema er valgfritt.
       </p>
 
       <section className="admin-pdf-card">
@@ -129,15 +129,8 @@ export const AdminPdfsPage = () => {
             value={topicId}
             onChange={(event) => handleTopicChange(event.target.value)}
             disabled={!subjectId || isLoadingStructure}
-            required
           >
-            <option value="">
-              {!subjectId
-                ? "Velg fag først"
-                : availableTopics.length === 0
-                  ? "Ingen temaer i faget"
-                  : "Velg tema"}
-            </option>
+            <option value="">Ingen tema</option>
 
             {availableTopics.map((topic) => (
               <option key={topic.id} value={topic.id}>
@@ -153,15 +146,8 @@ export const AdminPdfsPage = () => {
             value={subtopicId}
             onChange={(event) => setSubtopicId(event.target.value)}
             disabled={!topicId || isLoadingStructure}
-            required
           >
-            <option value="">
-              {!topicId
-                ? "Velg tema først"
-                : availableSubtopics.length === 0
-                  ? "Ingen undertemaer"
-                  : "Velg undertema"}
-            </option>
+            <option value="">Ingen undertema</option>
 
             {availableSubtopics.map((subtopic) => (
               <option key={subtopic.id} value={subtopic.id}>
@@ -267,6 +253,10 @@ export const AdminPdfsPage = () => {
                       (topic) => topic.subjectId === pdf.subjectId,
                     );
 
+                    const pdfSubtopics = subtopics.filter(
+                      (subtopic) => subtopic.topicId === pdf.topicId,
+                    );
+
                     return (
                       <article key={pdf.id} className="uploaded-pdf-item">
                         <div className="uploaded-pdf-information">
@@ -340,47 +330,34 @@ export const AdminPdfsPage = () => {
 
                         <div className="uploaded-pdf-controls">
                           <div className="uploaded-pdf-subtopic-field">
-                            <label htmlFor={`pdf-subtopic-${pdf.id}`}>
-                              Endre undertema
-                            </label>
+                            <label htmlFor={`pdf-topic-${pdf.id}`}>Endre tema</label>
+                            <select
+                              id={`pdf-topic-${pdf.id}`}
+                              value={pdf.topicId ?? ""}
+                              disabled={updatingPdfId !== null || deletingPdfId === pdf.id}
+                              onChange={(event) =>
+                                handlePdfPlacementChange(pdf.id, event.target.value, "")
+                              }
+                            >
+                              <option value="">Ingen tema</option>
+                              {pdfTopics.map((topic) => (
+                                <option key={topic.id} value={topic.id}>{topic.name}</option>
+                              ))}
+                            </select>
 
+                            <label htmlFor={`pdf-subtopic-${pdf.id}`}>Endre undertema</label>
                             <select
                               id={`pdf-subtopic-${pdf.id}`}
                               value={pdf.subtopicId ?? ""}
-                              disabled={updatingPdfId === pdf.id}
+                              disabled={!pdf.topicId || updatingPdfId !== null || deletingPdfId === pdf.id}
                               onChange={(event) =>
-                                handlePdfSubtopicChange(
-                                  pdf.id,
-                                  event.target.value,
-                                )
+                                handlePdfPlacementChange(pdf.id, pdf.topicId ?? "", event.target.value)
                               }
                             >
-                              <option value="">
-                                Ikke koblet til undertema
-                              </option>
-
-                              {pdfTopics.map((topic) => {
-                                const topicSubtopics = subtopics.filter(
-                                  (subtopic) => subtopic.topicId === topic.id,
-                                );
-
-                                if (topicSubtopics.length === 0) {
-                                  return null;
-                                }
-
-                                return (
-                                  <optgroup key={topic.id} label={topic.name}>
-                                    {topicSubtopics.map((subtopic) => (
-                                      <option
-                                        key={subtopic.id}
-                                        value={subtopic.id}
-                                      >
-                                        {subtopic.name}
-                                      </option>
-                                    ))}
-                                  </optgroup>
-                                );
-                              })}
+                              <option value="">Ingen undertema</option>
+                              {pdfSubtopics.map((subtopic) => (
+                                <option key={subtopic.id} value={subtopic.id}>{subtopic.name}</option>
+                              ))}
                             </select>
 
                             {updatingPdfId === pdf.id && (

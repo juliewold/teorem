@@ -13,7 +13,8 @@ import { supabase } from "../../lib/supabase";
 import {
   deletePdf,
   getAllPdfs,
-  updatePdfSubtopic,
+  pdfPlacementColumns,
+  updatePdfPlacement,
   updatePdfTitle,
   type DatabasePdf,
 } from "../../services/media/pdfsService";
@@ -152,13 +153,11 @@ export const useAdminPdfs = () => {
 
     if (
       !subjectId ||
-      !topicId ||
-      !subtopicId ||
       !title.trim() ||
       !category ||
       !pdfFile
     ) {
-      setErrorMessage("Fyll ut alle feltene før du laster opp PDF-en.");
+      setErrorMessage("Velg fag og kategori, skriv inn en tittel og legg ved en PDF-fil.");
 
       return;
     }
@@ -185,7 +184,7 @@ export const useAdminPdfs = () => {
 
       const { error: databaseError } = await supabase.from("pdfs").insert({
         subject_id: subjectId,
-        subtopic_id: subtopicId,
+        ...pdfPlacementColumns(topicId, subtopicId),
         title: title.trim(),
         category,
         file_path: filePath,
@@ -220,8 +219,9 @@ export const useAdminPdfs = () => {
     }
   };
 
-  const handlePdfSubtopicChange = async (
+  const handlePdfPlacementChange = async (
     pdfId: string,
+    nextTopicId: string,
     nextSubtopicId: string,
   ) => {
     setUpdatingPdfId(pdfId);
@@ -229,19 +229,16 @@ export const useAdminPdfs = () => {
     setSuccessMessage("");
 
     try {
-      await updatePdfSubtopic(pdfId, nextSubtopicId || null);
-
-      await refreshUploadedPdfs();
-
-      setSuccessMessage(
-        nextSubtopicId
-          ? "Temakoblingen ble oppdatert."
-          : "Temakoblingen ble fjernet.",
+      const updatedPdf = await updatePdfPlacement(pdfId, nextTopicId, nextSubtopicId);
+      setUploadedPdfs((currentPdfs) =>
+        currentPdfs.map((pdf) => pdf.id === updatedPdf.id ? updatedPdf : pdf),
       );
-    } catch (error) {
-      console.error("Kunne ikke oppdatere PDF-ens undertema:", error);
 
-      setErrorMessage("Kunne ikke oppdatere temakoblingen.");
+      setSuccessMessage("PDF-ens plassering ble oppdatert.");
+    } catch (error) {
+      console.error("Kunne ikke oppdatere PDF-ens plassering:", error);
+
+      setErrorMessage("Kunne ikke oppdatere PDF-ens plassering.");
     } finally {
       setUpdatingPdfId(null);
     }
@@ -362,7 +359,7 @@ export const useAdminPdfs = () => {
     setSubtopicId,
 
     handleSubmit,
-    handlePdfSubtopicChange,
+    handlePdfPlacementChange,
     handleDelete,
 
     editingPdfId,

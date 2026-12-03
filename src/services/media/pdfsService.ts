@@ -18,11 +18,9 @@ export type DatabasePdf = {
 type TopicRelation = {
   id: string;
   name: string;
-  subject_id: string;
 };
 
 type SubtopicRelation = {
-  id: string;
   name: string;
   topic_id: string;
   topics: TopicRelation | TopicRelation[] | null;
@@ -35,6 +33,8 @@ type PdfRow = {
   category: string;
   file_path: string;
   created_at: string;
+  topic_id: string | null;
+  direct_topic: TopicRelation | TopicRelation[] | null;
   subtopic_id: string | null;
   subtopics: SubtopicRelation | SubtopicRelation[] | null;
   summary_note_id: string | null;
@@ -47,16 +47,16 @@ const pdfSelect = `
   category,
   file_path,
   created_at,
+  topic_id,
+  direct_topic:topics!pdfs_topic_subject_fkey (id, name),
   subtopic_id,
   summary_note_id,
   subtopics (
-    id,
     name,
     topic_id,
     topics (
       id,
-      name,
-      subject_id
+      name
     )
   )
 `;
@@ -72,7 +72,7 @@ const getFirstRelation = <T>(relation: T | T[] | null): T | null => {
 const mapPdf = (pdf: PdfRow): DatabasePdf => {
   const subtopic = getFirstRelation(pdf.subtopics);
 
-  const topic = subtopic ? getFirstRelation(subtopic.topics) : null;
+  const topic = subtopic ? getFirstRelation(subtopic.topics) : getFirstRelation(pdf.direct_topic);
 
   return {
     id: pdf.id,
@@ -82,9 +82,9 @@ const mapPdf = (pdf: PdfRow): DatabasePdf => {
     filePath: pdf.file_path,
     createdAt: pdf.created_at,
 
-    subtopicId: subtopic?.id ?? null,
+    subtopicId: pdf.subtopic_id,
     subtopicName: subtopic?.name ?? null,
-    topicId: topic?.id ?? null,
+    topicId: subtopic?.topic_id ?? pdf.topic_id,
     topicName: topic?.name ?? null,
     summaryNoteId: pdf.summary_note_id,
   };
@@ -137,20 +137,30 @@ export async function getPdfById(pdfId: string): Promise<DatabasePdf | null> {
   return mapPdf(data as PdfRow);
 }
 
-export async function updatePdfSubtopic(
+export function pdfPlacementColumns(topicId: string, subtopicId: string) {
+  return {
+    topic_id: subtopicId ? null : topicId || null,
+    subtopic_id: subtopicId || null,
+  };
+}
+
+export async function updatePdfPlacement(
   pdfId: string,
-  subtopicId: string | null,
-) {
-  const { error } = await supabase
+  topicId: string,
+  subtopicId: string,
+): Promise<DatabasePdf> {
+  const { data, error } = await supabase
     .from("pdfs")
-    .update({
-      subtopic_id: subtopicId,
-    })
-    .eq("id", pdfId);
+    .update(pdfPlacementColumns(topicId, subtopicId))
+    .eq("id", pdfId)
+    .select(pdfSelect)
+    .single();
 
   if (error) {
     throw error;
   }
+
+  return mapPdf(data as PdfRow);
 }
 
 export async function updatePdfTitle(pdfId: string, title: string) {

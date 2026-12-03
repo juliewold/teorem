@@ -122,3 +122,10 @@
 .favorite-button.is-favorite {
   color: #9a67d2;
 }
+.pdf-folder {
+  margin-top: 1.5rem;
+}
+
+.pdf-folder .pdf-folder {
+  margin-inline-start: 1rem;
+}
