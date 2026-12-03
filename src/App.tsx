@@ -1,5 +1,6 @@
 import { SubjectBackProvider } from "./components/subjects/SubjectNavigation/SubjectBackContext";
 import { RegistrationReturn } from "./components/auth/RegistrationReturn";
+import { AdminSubjectFeaturesPage } from "./pages/admin/AdminPage/AdminSubjectFeaturesPage";
 import { AdminSubjectsPage } from "./pages/admin/AdminPage/AdminSubjectsPage";
 import { SubjectPublicationGate } from "./components/subjects/SubjectPublicationGate/SubjectPublicationGate";
 import { ContentAccess } from "./components/auth/ContentAccess/ContentAccess";
@@ -97,6 +98,7 @@ function App() {
       <SubjectNavigation />
       <div className="app-page">
       <Routes>
+        <Route path="/admin/fag/:subjectId" element={<AdminRoute><AdminSubjectFeaturesPage /></AdminRoute>} />
         <Route path="/admin/fag" element={<AdminRoute><AdminSubjectsPage /></AdminRoute>} />
         <Route path="/admin/kunnskapsbase" element={<AdminRoute><KnowledgeBasePage /></AdminRoute>} />
         <Route

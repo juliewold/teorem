@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
+import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
 import { searchSubjects, subjects } from "../../../data/subjects";
 import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
@@ -12,6 +13,7 @@ import "../../../styles/searchField.css";
 const catalogIds = subjects.map(subject => subject.id);
 
 export function PublicSubjectCatalog() {
+  const { isAdmin } = useContext(AuthContext);
   const [params, setParams] = useSearchParams();
   const query = params.get("sok") ?? "";
   const [availability, setAvailability] = useState<Map<string, boolean> | null>();
@@ -49,7 +51,7 @@ export function PublicSubjectCatalog() {
         {matches.map(({ subject, published }) => <SubjectCard key={subject.id} id={subject.id} code={subject.code}
           name={subject.name} color={subject.color} icon={subject.icon}
           to={withSubjectOrigin(`/fag/${subject.id}`, new URLSearchParams({ fagsok: query }).toString())}
-          isEmpty={published !== true} emptyText={availability && published !== true ? "Under utvikling" : undefined} />)}
+          isEmpty={!isAdmin && published !== true} emptyText={!isAdmin && availability && published !== true ? "Under utvikling" : undefined} />)}
       </div>
       {!matches.length && <p role="status">Ingen fag matcher søket.</p>}
     </main>

@@ -24,3 +24,19 @@ export async function initializeSubjectPublications(publications: ReadonlyMap<st
     .upsert(rows, { onConflict: "subject_id", ignoreDuplicates: true }).abortSignal(signal);
   if (error) throw error;
 }
+
+export async function getFeaturePublications(subjectId: string, signal: AbortSignal) {
+  const { data, error } = await supabase.from("subject_feature_publications")
+    .select("feature_id,is_published").eq("subject_id", subjectId).abortSignal(signal);
+  if (error) throw error;
+  return new Map(data.map(row => [row.feature_id as string, row.is_published as boolean]));
+}
+
+export async function setFeaturePublication(subjectId: string, featureId: string, isPublished: boolean) {
+  const { error } = await supabase.from("subject_feature_publications").upsert({
+    subject_id: subjectId,
+    feature_id: featureId,
+    is_published: isPublished,
+  }, { onConflict: "subject_id,feature_id" });
+  if (error) throw error;
+}

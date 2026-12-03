@@ -14,6 +14,8 @@ import { COURSE_LECTURES } from "../../../data/tdt4120-forelesninger/lectureInde
 import { practiceQuestions } from "../../../data/practiceQuestions";
 import { getSubjectFeatureCounts } from "../../../services/subjects/subjectContentCountService";
 import { hasStaticLectures } from "../../../services/subjects/subjectContent";
+import { getSubjectFeatures } from "../../../data/subjectFeatures";
+import { useFeaturePublications } from "../../../hooks/useFeaturePublications";
 import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
 import { SubjectProgress } from "./SubjectProgress";
 
@@ -28,6 +30,8 @@ export function SubjectPage({ progress = false, section }: { progress?: boolean;
 }
 
 function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId: string; progress: boolean; section?: Section; signedIn: boolean }) {
+  const { isAdmin } = useContext(AuthContext);
+  const publications = useFeaturePublications(progress ? "" : subjectId);
   const { pathname, search } = useLocation();
   const { semesterSubjects, semesterSubjectsError, addSubject } = useSemesterSubjects();
   const [saving, setSaving] = useState(false);
@@ -60,31 +64,25 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const units = getCurriculumConfig(subjectId)?.units;
   const curriculumCount = lectures ? COURSE_LECTURES.filter(lecture => lecture.ready).length : (count("topics") || units?.length || count("topics"));
   const practice = practiceQuestions.filter(item => item.subjectId === subjectId).length;
-  const materials = [
-    { title: "Pensumgjennomgang", description: lectures
-      ? "Forstå pensum steg for steg med figurer, forklaringer og interaktive simuleringer."
-      : "Utforsk publiserte temaer og undertemaer i faget.", path: lectures ? "forelesninger" : "tema",
-      total: curriculumCount, summary: quantity(curriculumCount, lectures ? "forelesning" : "tema", lectures ? "forelesninger" : "temaer") },
-    { title: "Notater", description: "Les fagnotater og sammendrag.", path: "notater",
-      total: count("notes"), summary: quantity(count("notes"), "notat", "notater") },
-    { title: "Forelesningsnotater", description: "Finn forelesningsnotater og presentasjoner.", path: "pdfs",
-      total: count("pdfs"), summary: quantity(count("pdfs"), "forelesningsnotat", "forelesningsnotater") },
-    { title: "Videoer", description: "Finn videoer til fagets temaer.", path: "videoer",
-      total: count("videos"), summary: quantity(count("videos"), "video", "videoer") },
-  ];
-  const practiceFeatures = [
-    { title: "Oppgaver", description: "Øv med flervalg og tallsvar.", path: "oppgaver",
-      total: practice, summary: quantity(practice, "øvingsoppgave", "øvingsoppgaver") },
-    { title: "Flashcards", description: "Repeter begreper med flashcards.", path: "flashcards",
-      total: count("flashcards"), summary: quantity(count("flashcards"), "flashcard", "flashcards") },
-    { title: "Tidligere eksamener", description: "Finn tidligere eksamener og se oppgaveoversikten.", path: "eksamen",
-      total: count("exams"), summary: quantity(count("exams"), "eksamen", "eksamener") },
-  ];
-
+  const summaries = {
+    curriculum: quantity(curriculumCount, lectures ? "forelesning" : "tema", lectures ? "forelesninger" : "temaer"),
+    notes: quantity(count("notes"), "notat", "notater"),
+    pdfs: quantity(count("pdfs"), "forelesningsnotat", "forelesningsnotater"),
+    videos: quantity(count("videos"), "video", "videoer"),
+    practice: quantity(practice, "øvingsoppgave", "øvingsoppgaver"),
+    flashcards: quantity(count("flashcards"), "flashcard", "flashcards"),
+    exams: quantity(count("exams"), "eksamen", "eksamener"),
+    study: undefined,
+    algorithm_bank: undefined,
+    exam_bank: undefined,
+  };
+  const features = getSubjectFeatures(subjectId).map(feature => ({
+    ...feature, published: publications?.get(feature.id) === true,
+  }));
   const groups = [
-    { id: "studiemateriale", title: "Studiemateriale", features: materials.filter(feature => feature.total !== 0) },
-    { id: "oving", title: "Øving og eksamensforberedelser", features: practiceFeatures.filter(feature => feature.total !== 0) },
-    { id: "under-utvikling", title: "Under utvikling", features: [...materials, ...practiceFeatures].filter(feature => feature.total === 0) },
+    { id: "studiemateriale", title: "Studiemateriale", features: features.filter(feature => feature.published && feature.group === "studiemateriale") },
+    { id: "oving", title: "Øving og eksamensforberedelser", features: features.filter(feature => feature.published && feature.group === "oving") },
+    { id: "under-utvikling", title: "Under utvikling", features: features.filter(feature => !feature.published) },
   ];
 
   return <main className="subject-page site-container subject-page-tabs">
@@ -108,13 +106,15 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
         {signedIn && (semesterSubjectsError || saveError) && <p role="alert">{semesterSubjectsError || "Kunne ikke lagre fagvalget. Prøv igjen."}</p>}
       </div>}
 
-      {groups.filter(group => group.features.length > 0).map(({ id, title, features }) => (
+      {publications === undefined && <LoadingPlaceholder label="Laster publiseringsstatus…" />}
+      {publications === null && <p role="alert">Kunne ikke hente publiseringsstatus.</p>}
+      {(publications !== undefined || isAdmin) && groups.filter(group => group.features.length > 0).map(({ id, title, features }) => (
         <section key={id} id={id} className="subject-content-section">
           <h2>{title}</h2>
           <div className="subject-features-grid">
             {features.map(feature => <SubjectFeatureCard key={feature.path} title={feature.title}
-              description={feature.description} link={link(feature.path)} summary={feature.summary}
-              isEmpty={feature.total === 0} />)}
+              description={feature.description} link={link(feature.path)} summary={summaries[feature.id]}
+              icon={feature.icon} isEmpty={!feature.published} canOpenUnpublished={isAdmin} />)}
           </div>
         </section>
       ))}

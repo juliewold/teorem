@@ -79,3 +79,12 @@
   text-decoration: underline;
   cursor: pointer;
 }
+
+.admin-content-link {
+  width: fit-content;
+  margin: 0;
+}
+
+.subject-feature-card.admin-feature-card {
+  grid-template-columns: auto minmax(0, 1fr);
+}
