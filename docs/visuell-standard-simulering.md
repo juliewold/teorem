@@ -760,3 +760,18 @@ for RELAX (steg 4), Dijkstra (steg 7), DAG (steg 10, sluttsteg og etiketter) og 
 - **Kontroll.** Gå gjennom hele siden, ikke bare én del. Sjekk at samme symbol har samme farge i kode, tabell, utregning, resultat og eksamenskort, i lys og mørk modus.
 
 **Kjent avvik.** Tett flytnett i matching (tema 6, runde 2–3): etiketter ligger nær kanter og noder.
+
+## 40. Forelesning 13: simuleringer etter Insertion-Sort-oppsettet (2026-12-03)
+
+- **Ett oppsett for alle simuleringer.** `Sim13` i `forelesning-13/lec13-sim.tsx` gir samme layout som Insertion-Sort: figur til venstre,
+  og til høyre knapper, pseudokode, variabelpanel, ja/nei-markering og gul forklaringsboks. Stegtelleren står i tittelen.
+- **Gul boks med to linjer.** `eq` er beregningen eller sammenligningen med verdier. `txt` er hva som skjer og hvorfor.
+- **Ja og nei.** Sann sammenligning er grønn («Ja, sant»), og falsk er rød («Nei, falsk»). Det gjelder både figur og gul boks.
+- **Ferdig.** Siste steg har `final: true`, og gul boks viser «✓ Ferdig!» først, i grønt.
+- **Én rollepalett.** `ROLLE13` i `forelesning-13/lec13-farger.tsx` gir én farge per variabel. Brikkene (`Box13`) og teksten
+  (`[[rolle:tekst]]`, `{{rolle:verdi}}`) leser fra samme palett. Figur, kode, variabelpanel og gul boks bruker dem likt.
+- **Tallinjen for binærsøk.** lo er cyan, hi er gul-brun, k er fuchsia og p er oransje. Den samme fargen står i kode, variabelpanel,
+  figur og gul boks. Rød brukes bare for nei, og grønn bare for ja og ferdig.
+- **Grafer.** Sjekkede kanter er grønne, kanten som sjekkes nå er blå, og en feil kant er rød og stiplet. Den buer utenom nodene,
+  så den ikke ser ut som en kant som går gjennom en node.
+- **Kontroll.** Alle steg er kontrollert i nettleseren, i lys og mørk modus. Overlapp og kutt er sjekket automatisk.

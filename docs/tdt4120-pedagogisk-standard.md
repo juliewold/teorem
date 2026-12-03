@@ -27,7 +27,7 @@ kommer fra. Ny erfaring legges inn i riktig avsnitt, ikke i en ny dato-seksjon.
 | 10 Korteste vei fra én til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-10.md`. Lokalt committet i små commits, ikke pushet. |
 | 11 Korteste vei fra alle til alle | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-11.md`. Lokalt committet i små commits, ikke pushet. |
 | 12 Maksimal flyt | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-12.md`. Lokalt committet i små commits, ikke pushet. |
-| 13 NP-kompletthet | Godkjent av Julie 2026-12-01 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-13.md`. |
+| 13 NP-kompletthet | Godkjent av Julie 2026-12-03 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-13.md`. |
 | 14 NP-komplette problemer | Godkjent av Julie 2026-12-02 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-14.md`. |
 | 2a Datastrukturer (støttestoff) | Godkjent av Julie 2026-11-30 med dokumenterte avvik: `docs/tdt4120-pensumkontroll-forelesning-2a.md`. Lokalt committet i små commits, ikke pushet. |
 | 2b | Ikke startet. |

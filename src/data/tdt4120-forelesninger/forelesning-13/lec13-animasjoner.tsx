@@ -2,22 +2,21 @@
 // Animasjonene følger foreleserens lysark steg for steg:
 //   skattekistene (lysark 17–23), universalnøkkelen (lysark 120–125 og 156–165),
 //   matching til hamiltonsykel (lysark 74–83) og terskling med binærsøk (lysark 172–176).
-// Farger er hentet fra paletten i forelesninger.css (--pink, --amber, --blue, --green, --red, --purple, --teal, --orange, --muted, --fg, --surface),
-// slik at både lys og mørk modus fungerer.
-// Hvert figur har fast viewBox og samme elementer i alle steg, så høyden er stabil. Elementer med data-role brukes av den geometriske kontrollen:
-//   label = tekst, line = linje eller bane, arrow = pil, lid = kistelokk, key = nøkkel, band = intervall.
-import { SimSteps } from "../forelesning-12/lec12-sim";
+// Alle bruker samme oppsett som Insertion-Sort (Sim13 i lec13-sim.tsx). Rollefarger står i lec13-farger.tsx.
+// Elementer med data-role brukes av den geometriske kontrollen: label = tekst, line = linje eller bane, arrow = pil, lid = kistelokk, key = nøkkel, band = intervall.
+import { Sim13, TallLinje13 } from "./lec13-sim";
+import { ROLLE13, pageCol } from "./lec13-farger";
 
 // ====================================================================
 // 1. Skattekistene (lysark 17–23)
 // ====================================================================
 const KISTE_STEG = [
-  { banner: "To skattekister, A og B, er låst", what: "Vi vet ikke hvor vanskelig det er å åpne dem. Vi vil likevel si noe om hvor vanskelige de er i forhold til hverandre.", why: "Vi sammenligner problemene i stedet for å løse dem hver for seg.", a: false, b: false, nokkel: null, pil: false, topp: "" },
-  { banner: "Anta at nøkkelen til A ligger inne i B", what: "B inneholder nøkkelen til A. Da er det nok å kunne åpne B.", why: "Dette er en reduksjon: vi reduserer «åpne A» til «åpne B».", a: false, b: false, nokkel: "B", pil: true, topp: "B inneholder nøkkelen til A" },
-  { banner: "Kan det være vanskeligere å åpne A enn B?", what: "Nei! Vi åpner B og tar ut nøkkelen. Med den kan vi åpne A.", why: "Om vi kan åpne B, kan vi naturligvis åpne A.", a: false, b: true, nokkel: "midt", pil: false, topp: "Om vi kan åpne B, kan vi åpne A" },
-  { banner: "Nøkkelen åpner A", what: "Med nøkkelen fra B åpner vi A.", why: "B gir oss det vi trenger for å åpne A.", a: true, b: true, nokkel: "A", pil: false, topp: "" },
-  { banner: "Vi har redusert «åpne A» til «åpne B»", what: "En algoritme for å åpne B gir en algoritme for å åpne A.", why: "Det er det en reduksjon betyr: A reduseres til B.", a: true, b: true, nokkel: null, pil: false, topp: "Åpne A ≤P åpne B" },
-  { banner: "Da gir det ingen mening å si at A er vanskeligere enn B", what: "Vi har vist at A ikke kan være vanskeligere enn B.", why: "Retningen er alt: reduksjonen går fra A til B.", a: true, b: true, nokkel: null, pil: false, topp: "A er ikke vanskeligere enn B" },
+  { eq: "To låste kister, A og B", txt: "Vi vet ikke hvor vanskelig det er å åpne dem. Vi sammenligner dem i stedet for å løse dem hver for seg.", a: false, b: false, nokkel: null, pil: false, topp: "" },
+  { eq: "Nøkkelen til A ligger inne i B", txt: "[[A:A]] ≤P [[B:B]]: å åpne B er nok til å åpne A. Dette er en reduksjon.", a: false, b: false, nokkel: "B", pil: true, topp: "B inneholder nøkkelen til A" },
+  { eq: "Å åpne B gir nøkkelen til A", txt: "Om vi kan åpne B, tar vi ut nøkkelen. Da kan vi naturligvis åpne A.", a: false, b: true, nokkel: "midt", pil: false, topp: "Om vi kan åpne B, kan vi åpne A" },
+  { eq: "Nøkkelen åpner A", txt: "Med nøkkelen fra B åpner vi A. En algoritme for B gir dermed en algoritme for A.", a: true, b: true, nokkel: "A", pil: false, topp: "" },
+  { eq: "«Åpne A» reduseres til «åpne B»", txt: "Retningen er alt: A ≤P B. Derfor er A ikke vanskeligere enn B.", a: true, b: true, nokkel: null, pil: false, topp: "Åpne A ≤P åpne B" },
+  { eq: "Ferdig! A er ikke vanskeligere enn B", txt: "Reduksjonen går fra A til B. Den sier ingenting om den andre veien.", a: true, b: true, nokkel: null, pil: false, topp: "A er ikke vanskeligere enn B", final: true },
 ];
 
 function N13KisteFig({ st }) {
@@ -46,8 +45,8 @@ function N13KisteFig({ st }) {
           <marker id="n13kp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--fg)" /></marker>
         </defs>
         <text data-role="label" x="180" y="24" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>{st.topp}</text>
-        {kiste(20, "A", "var(--pink)", st.a)}
-        {kiste(230, "B", "var(--amber)", st.b)}
+        {kiste(20, "A", pageCol("A"), st.a)}
+        {kiste(230, "B", pageCol("B"), st.b)}
         {st.pil && <line data-role="arrow" x1="226" y1="130" x2="138" y2="130" style={{ stroke: "var(--fg)", strokeWidth: 2, strokeDasharray: "6 4" }} markerEnd="url(#n13kp)" />}
         {pos && nokkel(pos[0], pos[1])}
       </svg>
@@ -56,25 +55,19 @@ function N13KisteFig({ st }) {
 }
 
 export function N13KisteSim() {
-  return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <b style={{ fontSize: 16 }}>Skattekistene: å åpne B gir nøkkelen til A</b>
-      <div className="small muted">Analogien fra forelesningen: å åpne B gir nøkkelen til A, så A er ikke vanskeligere enn B.</div>
-      <SimSteps steps={KISTE_STEG} render={st => <N13KisteFig st={st} />} />
-    </section>
-  );
+  return <Sim13 title="Skattekistene: å åpne B gir nøkkelen til A" steps={KISTE_STEG} render={st => <N13KisteFig st={st} />} />;
 }
 
 // ====================================================================
 // 2. Universalnøkkelen (lysark 120–125 og 156–165)
 // ====================================================================
 const UNIVERSAL_STEG = [
-  { banner: "Vi har et univers av problemer", what: "Alle problemer i NP er bokser med lås. Vi kan ikke åpne dem alle hver for seg.", why: "Vi vil finne ett problem som er minst like vanskelig som alle de andre i NP.", s: 0 },
-  { banner: "C er en universalnøkkel", what: "Nøkkelen i C åpner alle X i NP: X ≤P C for alle X. Vi kjenner C som et NP-komplett problem.", why: "Da er C minst like vanskelig som alt i NP.", s: 1 },
-  { banner: "Finn en ny kandidat D", what: "Vi vil vise at D er NP-komplett. Vi finner en reduksjon C ≤P D.", why: "Vi reduserer fra det kjente problemet C til D, ikke omvendt.", s: 2 },
-  { banner: "Å åpne D gir oss nøkkelen fra C", what: "Om vi kan åpne D, får vi nøkkelen fra C. Den åpner alle X.", why: "Så X ≤P C ≤P D for alle X i NP. Nøkkelen i D er da også universell.", s: 3 },
-  { banner: "Nøkkelen i D er også universell", what: "Smitten går fra C til D. D er NP-hard.", why: "Hvis D også er i NP, er D NP-komplett.", s: 4 },
-  { banner: "Derfor: reduser fra et NPC-problem til D", what: "For å vise at et problem er NP-komplett: vis at det er i NP, og reduser fra et kjent NPC-problem til det.", why: "Vi trenger ikke vise reduksjonen fra alle X i NP. Kjeden gjør det.", s: 5 },
+  { eq: "Et univers av problemer i NP", txt: "Alle X i NP er bokser med lås. Vi kan ikke åpne dem alle hver for seg, så vi trenger én nøkkel.", s: 0 },
+  { eq: "C er en universalnøkkel", txt: "Nøkkelen i C åpner alle X i NP: X ≤P C for alle X. Vi kjenner C som et NP-komplett problem.", s: 1 },
+  { eq: "Finn en ny kandidat D", txt: "Vi vil vise at D er NP-komplett. Vi finner en reduksjon C ≤P D, og reduserer fra det kjente problemet C til D.", s: 2 },
+  { eq: "Å åpne D gir nøkkelen fra C", txt: "Så X ≤P C ≤P D for alle X i NP. Nøkkelen i D er også universell.", s: 3 },
+  { eq: "D er NP-hard", txt: "Smitten går fra C til D. Hvis D også er i NP, er D NP-komplett.", s: 4 },
+  { eq: "Ferdig! D er NP-komplett når D er i NP", txt: "Vis at D er i NP, og reduser fra C til D. Vi trenger ikke vise alle X, fordi kjeden gjør det.", s: 5, final: true },
 ];
 
 function N13UniversalFig({ st }) {
@@ -123,21 +116,15 @@ function N13UniversalFig({ st }) {
             {s >= 4 && <text data-role="label" x="310" y="162" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 12, fontWeight: 800 }}>NP-hard</text>}
           </g>
         )}
-        {s >= 5 && <rect data-role="box" x="14" y="200" width="332" height="30" rx="10" style={{ fill: "var(--surface)", stroke: "var(--line)", strokeWidth: 1.5 }} />}
-        {s >= 5 && <text data-role="label" x="180" y="220" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>Vis D i NP, og reduser fra C til D</text>}
+        {s >= 5 && <rect data-role="box" x="14" y="200" width="332" height="30" rx="10" style={{ fill: "var(--surface)", stroke: "var(--green)", strokeWidth: 1.5 }} />}
+        {s >= 5 && <text data-role="label" x="180" y="220" textAnchor="middle" style={{ fill: "var(--green)", fontSize: 12, fontWeight: 800 }}>Ferdig: D er NP-komplett, når D er i NP</text>}
       </svg>
     </figure>
   );
 }
 
 export function N13UniversalSim() {
-  return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <b style={{ fontSize: 16 }}>Universalnøkkelen: én reduksjon smitter videre</b>
-      <div className="small muted">Analogien fra forelesningen. Hver X er et problem i NP, og C er en universalnøkkel.</div>
-      <SimSteps steps={UNIVERSAL_STEG} render={st => <N13UniversalFig st={st} />} />
-    </section>
-  );
+  return <Sim13 title="Universalnøkkelen: én reduksjon smitter videre" steps={UNIVERSAL_STEG} render={st => <N13UniversalFig st={st} />} />;
 }
 
 // ====================================================================
@@ -147,15 +134,16 @@ export function N13UniversalSim() {
 const MATCH_KANTER = [[1, 1], [1, 2], [2, 1], [2, 2], [2, 3], [3, 2], [3, 6], [4, 3], [4, 4], [4, 5], [4, 6], [5, 5], [6, 1], [6, 5]];
 // Den perfekte matchingen som vises på lysark 82: venstre hjørne -> høyre hjørne.
 const MATCH_M = { 1: 2, 2: 3, 3: 6, 4: 4, 5: 5, 6: 1 };
-const MATCH_FARGE = ["var(--amber)", "var(--orange)", "var(--red)", "var(--pink)", "var(--purple)", "var(--teal)"];
+// Hvert venstre hjørne har sin egen rolle (m1–m6). Ingen av dem er rød eller grønn, fordi de betyr ja/nei.
+const MATCH_FARGE = [1, 2, 3, 4, 5, 6].map(i => pageCol("m" + i));
 
 const MATCH_STEG = [
-  { banner: "Vi ønsker oss en perfekt matching", what: "Hvert venstre hjørne skal paires med ett høyre hjørne. Kantene er de tillatte parene.", why: "Dette er MATCH-problemet. Vi viser at det kan reduseres til HAM-CYCLE.", lvl: 0 },
-  { banner: "Hvert hjørne får sin egen rad", what: "Hvert hjørne får en kjede av små noder. Kjedene danner rader.", why: "Radene gjør at en hamiltonsykel må innom alle hjørnene.", lvl: 1 },
-  { banner: "Kanter som forsvinner ut den ene siden, kommer inn på den andre", what: "De stiplede linjene er kantene som går ut til venstre og kommer inn til høyre.", why: "Slik lukkes ringen i den nye grafen. Reduksjonen er polynomisk.", lvl: 2 },
-  { banner: "Hamiltonsykel her ⇔ perfekt matching opprinnelig", what: "Hamiltonsykelen går gjennom alle radene. Den hopper mellom venstre og høyre bare over matching-kanter (den tykke grå linjen).", why: "Derfor finnes en hamiltonsykel akkurat når det finnes en perfekt matching i grafen.", lvl: 3 },
-  { banner: "Den perfekte matchingen farger de høyre hjørnene", what: "L1–R2, L2–R3, L3–R6, L4–R4, L5–R5 og L6–R1. Hvert høyre hjørne får fargen til venstre hjørne det er matchet med.", why: "Dermed er matchingen synlig i den opprinnelige grafen.", lvl: 4 },
-  { banner: "MATCH er ikke vanskeligere enn HAM-CYCLE", what: "Vi har redusert fra MATCH til HAM-CYCLE i polynomisk tid.", why: "Dette er motsatt retning av reduksjonen vi så tidligere: her reduserer vi fra det enkle problemet til det vanskelige.", lvl: 5 },
+  { eq: "MATCH: finnes en perfekt matching?", txt: "Hvert venstre hjørne (L) skal paires med ett høyre hjørne (R). Kantene er de tillatte parene.", lvl: 0 },
+  { eq: "Hvert hjørne får en egen rad", txt: "Hvert hjørne blir en kjede av små noder. Radene gjør at hamiltonsykelen må innom alle hjørnene.", lvl: 1 },
+  { eq: "Kanter som går ut til venstre, kommer inn til høyre", txt: "De stiplede linjene lukker ringen i den nye grafen. Reduksjonen er polynomisk.", lvl: 2 },
+  { eq: "Hamiltonsykel ⇔ perfekt matching", txt: "Sykelen går gjennom alle radene, og hopper bare over matching-kantene (den tykke grå linjen).", lvl: 3 },
+  { eq: "L1–R2, L2–R3, L3–R6, L4–R4, L5–R5, L6–R1", txt: "Hvert høyre hjørne får fargen til venstre hjørne det er matchet med.", lvl: 4 },
+  { eq: "Ferdig! MATCH ≤P HAM-CYCLE", txt: "Reduksjonen er polynomisk og bevarer svaret. MATCH er derfor ikke vanskeligere enn HAM-CYCLE.", lvl: 5, final: true },
 ];
 
 function N13MatchFig({ st }) {
@@ -214,58 +202,58 @@ function N13MatchFig({ st }) {
 }
 
 export function N13MatchSim() {
-  return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <b style={{ fontSize: 16 }}>Matching til hamiltonsykel</b>
-      <div className="small muted">Forenklet gjengivelse av lysarkenes gadget. Farge på venstre hjørne går igjen på kantene, og høyre hjørne får fargen til matchingen.</div>
-      <SimSteps steps={MATCH_STEG} render={st => <N13MatchFig st={st} />} />
-    </section>
-  );
+  return <Sim13 title="Matching til hamiltonsykel" steps={MATCH_STEG} render={st => <N13MatchFig st={st} />} />;
 }
 
 // ====================================================================
-// 4. Terskling og binærsøk (lysark 172–176)
+// 4. Terskling og binærsøk (lysark 172–176). Pseudokoden er FIND-SHORTEST-WEIGHTED-PATH.
 // ====================================================================
 // Eksempel: den korteste stien har vekt 7. Vi starter med p, som har vekt 20.
-// lo og hi er verdiområdet etter hvert steg. k = ⌊(lo + hi)/2⌋. Ja: hi = k. Nei: lo = k + 1 (lysark 176).
-const TERSK_STEG = [
-  { banner: "Binærsøk på vekten", what: "Vi vet ikke hva den korteste stien er. Vi vet at en sti med vekt 20 finnes, så svaret er mellom 0 og 20.", why: "Hvert ja/nei-spørsmål halverer verdiområdet. Derfor trenger vi bare lg av verdiområdet antall spørsmål.", lo: 0, hi: 20, k: null, svar: "", res: "Vi starter med en sti med vekt 20" },
-  { banner: "k = 10: finnes det en sti med vekt ≤ 10?", what: "Ja. Den korteste stien har vekt høyst 10.", why: "Ja-svar: øvre grense flyttes ned til k.", lo: 0, hi: 10, k: 10, svar: "ja", res: "Ja: hi = k = 10" },
-  { banner: "k = 5: finnes det en sti med vekt ≤ 5?", what: "Nei. Da er den korteste stien større enn 5.", why: "Nei-svar: nedre grense flyttes opp til k + 1.", lo: 6, hi: 10, k: 5, svar: "nei", res: "Nei: lo = k + 1 = 6" },
-  { banner: "k = 8: finnes det en sti med vekt ≤ 8?", what: "Ja. Intervallet blir [6, 8].", why: "Vi fortsetter å halvere.", lo: 6, hi: 8, k: 8, svar: "ja", res: "Ja: hi = k = 8" },
-  { banner: "k = 7: finnes det en sti med vekt ≤ 7?", what: "Ja. Intervallet blir [6, 7].", why: "Nå er intervallet smalt nok til at neste spørsmål avgjør svaret.", lo: 6, hi: 7, k: 7, svar: "ja", res: "Ja: hi = k = 7" },
-  { banner: "k = 6: finnes det en sti med vekt ≤ 6?", what: "Nei. Da er lo = 7.", why: "Nå er lo = hi, og løkken stopper.", lo: 7, hi: 7, k: 6, svar: "nei", res: "Nei: lo = k + 1 = 7" },
-  { banner: "Svaret er 7", what: "Den korteste stien har vekt 7. Binærsøk brukte 5 spørsmål. Lineært søk (lysark 174) prøver k = 0, 1, 2, … til 7, altså 8 spørsmål.", why: "Med binærsøk vokser antall spørsmål med lg av verdiområdet, og det fungerer også for store verdier (lysark 175).", lo: 7, hi: 7, k: null, svar: "", res: "lo = hi = 7: korteste vekt er 7" },
+// Ja: hi = k. Nei: lo = k + 1. k = ⌊(lo + hi)/2⌋ (lysark 176).
+const TERSK_KODE = [
+  { n: "1", ln: 1, t: "let p be some path s ⇝ t" },
+  { n: "2", ln: 2, t: "lo, hi = 0, w(p)" },
+  { n: "3", ln: 3, t: "while lo < hi" },
+  { n: "4", ln: 4, t: "  k = ⌊(lo + hi)/2⌋" },
+  { n: "5", ln: 5, t: "  // TODO: Find a path q with w(q) ≤ k" },
+  { n: "6", ln: 6, t: "  if q ≠ NIL" },
+  { n: "7", ln: 7, t: "    p, hi = q, k" },
+  { n: "8", ln: 8, t: "    else lo = k + 1" },
+  { n: "9", ln: 9, t: "return p" }
 ];
 
-function N13TersklingFig({ st }) {
-  const X = v => 30 + v * 15;
-  const yAks = 118;
-  const farge = st.svar === "ja" ? "var(--green)" : st.svar === "nei" ? "var(--red)" : "var(--fg)";
-  return (
-    <figure style={{ margin: "8px 0" }}>
-      <svg viewBox="0 0 360 200" width="100%" style={{ display: "block", maxWidth: 600, margin: "0 auto" }} role="img" aria-label="Binærsøk på verdiområdet 0 til 20. Den korteste stien har vekt 7.">
-        <text data-role="label" x="180" y="26" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>{"lo = " + st.lo + ",  hi = " + st.hi}</text>
-        {st.k !== null && <text data-role="label" x={X(st.k)} y="56" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 14, fontWeight: 800 }}>{"k = " + st.k}</text>}
-        {st.k !== null && <line data-role="line" x1={X(st.k)} y1="64" x2={X(st.k)} y2={yAks} style={{ stroke: "var(--amber)", strokeWidth: 2, strokeDasharray: "5 4" }} />}
-        <line data-role="line" x1="30" y1={yAks} x2="330" y2={yAks} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
-        <rect data-role="band" x={X(st.lo)} y={yAks - 10} width={X(st.hi) - X(st.lo)} height="20" rx="6" style={{ fill: "var(--blue)", opacity: 0.3 }} />
-        {st.lo === 7 && st.hi === 7 && <circle cx={X(7)} cy={yAks} r={6} style={{ fill: "var(--green)" }} />}
-        {[0, 5, 10, 15, 20].map(v => (
-          <text key={v} data-role="label" x={X(v)} y="142" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{v}</text>
-        ))}
-        <text data-role="label" x="180" y="178" textAnchor="middle" style={{ fill: farge, fontSize: 14, fontWeight: 700 }}>{st.res}</text>
-      </svg>
-    </figure>
-  );
-}
+// Variablene i panelet: lo, hi, k og p. k vises først når den er regnet ut.
+const tv = (lo, hi, k, p) => [
+  { n: "lo", role: "lo", v: lo },
+  { n: "hi", role: "hi", v: hi },
+  { n: "k", role: "k", v: k === null ? "–" : k },
+  { n: "p", role: "p", v: p === null ? "–" : "vekt " + p, wide: true }
+];
+
+const TERSK_STEG = [
+  { line: "2", eq: "lo, hi = 0, w(p) = 0, 20", txt: "Den korteste stien har vekt mellom [[lo:0]] og [[hi:20]]. Vi har en sti [[p:p]] med vekt 20.", vars: tv(0, 20, null, 20), lo: 0, hi: 20, k: null, p: 20, svar: null },
+  { line: ["3", "4"], q: "lo < hi?", cond: "Ja", eq: "0 < 20: Ja. [[k:k]] = ⌊(0 + 20)/2⌋ = {{k:10}}", txt: "Vi spør: finnes det en sti med vekt ≤ [[k:10]]?", vars: tv(0, 20, 10, 20), lo: 0, hi: 20, k: 10, p: 20, svar: null },
+  { line: ["6", "7"], q: "Finnes q med w(q) ≤ 10?", cond: "Ja", eq: "Ja, q har vekt 7. [[hi:hi]] = [[k:k]] = 10", txt: "Øvre grense flyttes ned til [[k:k]]. Stien [[p:p]] har nå vekt 7.", vars: tv(0, 10, 10, 7), lo: 0, hi: 10, k: 10, p: 7, svar: "Ja" },
+  { line: ["3", "4"], q: "lo < hi?", cond: "Ja", eq: "0 < 10: Ja. [[k:k]] = ⌊(0 + 10)/2⌋ = {{k:5}}", txt: "Vi spør: finnes det en sti med vekt ≤ [[k:5]]?", vars: tv(0, 10, 5, 7), lo: 0, hi: 10, k: 5, p: 7, svar: null },
+  { line: ["6", "8"], q: "Finnes q med w(q) ≤ 5?", cond: "Nei", eq: "Nei. [[lo:lo]] = [[k:k]] + 1 = {{lo:6}}", txt: "Den korteste stien er større enn 5, så nedre grense flyttes opp.", vars: tv(6, 10, 5, 7), lo: 6, hi: 10, k: 5, p: 7, svar: "Nei" },
+  { line: ["3", "4"], q: "lo < hi?", cond: "Ja", eq: "6 < 10: Ja. [[k:k]] = ⌊(6 + 10)/2⌋ = {{k:8}}", txt: "Vi spør: finnes det en sti med vekt ≤ [[k:8]]?", vars: tv(6, 10, 8, 7), lo: 6, hi: 10, k: 8, p: 7, svar: null },
+  { line: ["6", "7"], q: "Finnes q med w(q) ≤ 8?", cond: "Ja", eq: "Ja, q har vekt 7. [[hi:hi]] = [[k:k]] = 8", txt: "Øvre grense flyttes ned til [[k:k]].", vars: tv(6, 8, 8, 7), lo: 6, hi: 8, k: 8, p: 7, svar: "Ja" },
+  { line: ["3", "4"], q: "lo < hi?", cond: "Ja", eq: "6 < 8: Ja. [[k:k]] = ⌊(6 + 8)/2⌋ = {{k:7}}", txt: "Vi spør: finnes det en sti med vekt ≤ [[k:7]]?", vars: tv(6, 8, 7, 7), lo: 6, hi: 8, k: 7, p: 7, svar: null },
+  { line: ["6", "7"], q: "Finnes q med w(q) ≤ 7?", cond: "Ja", eq: "Ja, q har vekt 7. [[hi:hi]] = [[k:k]] = 7", txt: "Intervallet er [6, 7]. Nå avgjør neste spørsmål svaret.", vars: tv(6, 7, 7, 7), lo: 6, hi: 7, k: 7, p: 7, svar: "Ja" },
+  { line: ["3", "4"], q: "lo < hi?", cond: "Ja", eq: "6 < 7: Ja. [[k:k]] = ⌊(6 + 7)/2⌋ = {{k:6}}", txt: "Vi spør: finnes det en sti med vekt ≤ [[k:6]]?", vars: tv(6, 7, 6, 7), lo: 6, hi: 7, k: 6, p: 7, svar: null },
+  { line: ["6", "8"], q: "Finnes q med w(q) ≤ 6?", cond: "Nei", eq: "Nei. [[lo:lo]] = [[k:k]] + 1 = {{lo:7}}", txt: "Nå er [[lo:lo]] = [[hi:hi]], og intervallet er ferdig.", vars: tv(7, 7, 6, 7), lo: 7, hi: 7, k: 6, p: 7, svar: "Nei" },
+  { line: "3", q: "lo < hi?", cond: "Nei", eq: "7 < 7: Nei. Løkken stopper", txt: "Svaret ligger mellom [[lo:7]] og [[hi:7]], altså er det 7.", vars: tv(7, 7, null, 7), lo: 7, hi: 7, k: null, p: 7, svar: null },
+  { line: "9", eq: "Ferdig! return p: korteste vekt er 7", txt: "Binærsøk brukte 5 spørsmål (k = 10, 5, 8, 7, 6). Lineært søk ville brukt 8 (k = 0, 1, …, 7).", vars: tv(7, 7, null, 7), lo: 7, hi: 7, k: null, p: 7, svar: null, ferdig: true, final: true }
+];
 
 export function N13TersklingSim() {
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <b style={{ fontSize: 16 }}>Optimering vha. terskling: binærsøk</b>
-      <div className="small muted">Eksempel: den korteste stien har vekt 7. Hvert ja/nei-spørsmål gjelder terskelen k.</div>
-      <SimSteps steps={TERSK_STEG} render={st => <N13TersklingFig st={st} />} />
-    </section>
+    <Sim13
+      title="Optimering vha. terskling: binærsøk"
+      steps={TERSK_STEG}
+      codeLines={TERSK_KODE}
+      codeTitle="FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t)"
+      render={st => <TallLinje13 lo={st.lo} hi={st.hi} k={st.k} p={st.p} svar={st.svar} ferdig={!!st.ferdig} aria={"Binærsøk på verdiområdet 0 til 20. lo er " + st.lo + ", hi er " + st.hi + "."} />}
+    />
   );
 }

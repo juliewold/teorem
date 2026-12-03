@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 13 (NP-kompletthet)
 
-**Status: godkjent av Julie 2026-12-01 med dokumenterte avvik.** Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet).
+**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik.** Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet).
 
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 24).
 
@@ -129,3 +129,14 @@ Disse er gjort etter konkret tillatelse, og er dokumentert i pensumkontrollen fo
 - **Overlapp og kanter i figurene:** i nettleseren per tema, med tekst mot tekst, tekst utenfor viewBox og former utenfor bakgrunnsrektangelet. Siste kjøring er ren for temaene 2, 3, 5, 6, 7 og 8.
 - **Konsoll:** ingen feil på forelesningssidene eller Algoritmebanken.
 - **Faglig:** definisjoner, reduksjonsretninger og P = NP-utsagnet er kontrollert mot CLRS og lysark. Oppgavenumrene er kontrollert mot oppgavesidene.
+
+## Visuell kontroll av simuleringene (2026-12-03)
+
+Simuleringene bruker `Sim13` med Insertion-Sort-oppsettet (visuell standard, avsnitt 40). Rollefargene står i `lec13-farger.tsx`.
+
+- **Farger:** lo, hi, k og p har faste farger i figur, kode, variabelpanel og gul boks. Grønt betyr ja og ferdig, og rødt betyr nei. Matching bruker ikke rødt eller grønt.
+- **Ferdig:** alle simuleringer slutter med «✓ Ferdig!» og sluttresultatet.
+- **Feil kant:** kanten (2, 6) i VERIFY-SHORT-PATH buer utenom node 4.
+- **HAM-CYCLE:** node 1' vises bare der den finnes, og er borte i det endelige steget.
+- **Kontroll:** alle steg i alle simuleringer er kjørt i nettleseren uten SVG-overlapp eller kutt. Utvalgte steg er sjekket visuelt i lys og mørk modus.
+- **Avvik som gjenstår:** matchingsfiguren er en forenklet gjengivelse av lysarkenes gadget. Figurer og tabeller utenom simuleringene er ikke endret.

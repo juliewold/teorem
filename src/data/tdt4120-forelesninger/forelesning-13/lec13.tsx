@@ -10,6 +10,7 @@ import { GraphBoard } from "../forelesning-08/lec8-tegning";
 import { SimSteps } from "../forelesning-12/lec12-sim";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { N13KisteSim, N13UniversalSim, N13MatchSim, N13TersklingSim } from "./lec13-animasjoner";
+import { Sim13, Graf13 } from "./lec13-sim";
 import {
   N13_NODES, N13_EDGES, N13_HAM_NODES, N13_HAM_ALL,
   N13TypesFig, N13CertFig, N13EncodingFig, N13BitsFig, N13Scenarier, N13ReduksjonFlyt, N13RetningFig,
@@ -96,55 +97,107 @@ export function N13Legend() {
   );
 }
 
-// Simulering 1: VERIFY-SHORT-PATH på G fra lysarkene, med u = 1, v = 7 og k = 4.
-export const N13_VERIFY_STEPS = [
-  { banner: "Spørsmål: finnes det en sti fra 1 til 7 med høyst 4 kanter?", what: "Vi får et forslag p = (1, 2, 4, 5, 7). Det er et sertifikat, og vi må sjekke at det holder.", why: "Å sjekke et gitt forslag er enklere enn å lete etter en sti selv.", edges: N13_EDGES, state: {}, tree: [], cur: null },
-  { banner: "Linje 1: n − 1 > k? Her er n − 1 = 4 og k = 4", what: "Stien har 5 noder, altså 4 kanter. Den er ikke for lang, så vi går videre.", why: "Lengdesjekken er bare én sammenligning.", edges: N13_EDGES, state: { "1": "b", "7": "b" }, tree: [], cur: null },
-  { banner: "Linje 3: p[1] = u og p[n] = v", what: "Stien starter i 1 og slutter i 7.", why: "En sti må starte og slutte der vi ber om.", edges: N13_EDGES, state: { "1": "b", "7": "b" }, tree: [], cur: null },
-  { banner: "Linje 6, i = 1: (1, 2) ∈ G.E", what: "1–2 er en kant.", why: "Hvert par i stien må være en kant i G.", edges: N13_EDGES, state: { "1": "b", "7": "b" }, tree: [], cur: "1-2" },
-  { banner: "Linje 6, i = 2: (2, 4) ∈ G.E", what: "2–4 er en kant.", why: "Vi sjekker ett par om gangen.", edges: N13_EDGES, state: { "1": "b", "7": "b" }, tree: ["1-2"], cur: "2-4" },
-  { banner: "Linje 6, i = 3: (4, 5) ∈ G.E", what: "4–5 er en kant.", why: "Det er n − 1 = 4 slike sjekker totalt.", edges: N13_EDGES, state: { "1": "b", "7": "b" }, tree: ["1-2", "2-4"], cur: "4-5" },
-  { banner: "Linje 6, i = 4: (5, 7) ∈ G.E", what: "5–7 er en kant. Alle parene er kanter.", why: "Ingen linje ga FALSE, så vi kommer til linje 8.", edges: N13_EDGES, state: { "1": "b", "7": "b" }, tree: ["1-2", "2-4", "4-5"], cur: "5-7" },
-  { banner: "Linje 8: return TRUE. Sertifikatet holder.", what: "Det tok bare 4 kantsjekker. Vi lette ikke etter stien selv.", why: "Ja-svaret kan dermed sjekkes raskt med sertifikatet.", edges: N13_EDGES, state: { "1": "b", "7": "b" }, tree: ["1-2", "2-4", "4-5", "5-7"], cur: null },
-  { banner: "Ugyldig sertifikat: p = (1, 2, 6, 7)", what: "Stien har 3 kanter, så lengden er lov. Men (2, 6) er ikke en kant, og vi kommer til linje 7.", why: "Ett manglende par er nok til å forkaste sertifikatet.", edges: N13_EDGES, state: { "1": "b", "7": "b", "6": "g" }, tree: ["1-2"], cur: "2-6" },
-  { banner: "Linje 7: return FALSE", what: "Sertifikatet er ugyldig. Det betyr ikke at det ikke finnes noen sti, bare at dette forslaget ikke er en sti med høyst 4 kanter.", why: "Å verifisere sier noe om sertifikatet. Svaret på spørsmålet krever et gyldig sertifikat for ja.", edges: N13_EDGES, state: { "1": "b", "7": "b", "6": "g" }, tree: ["1-2"], cur: null }
+// ---------- Simuleringer: VERIFY-SHORT-PATH og HAM-CYCLE til LONG-PATH ----------
+// Alle simuleringer i forelesningen bruker Sim13 (samme oppsett som Insertion-Sort). Rollene står i lec13-farger.tsx.
+
+// Par av noder som kant, uavhengig av rekkefølge.
+const pairKey = (a, b) => [String(a), String(b)].sort().join("-");
+
+// Kantene i figuren. Kanter som hører til stien, får sin egen stil. Øvrige kanter er grå.
+// extra: kanter som bare finnes i G' (lime). sti: [a, b] i rekkefølge, med stil ok, cur, bad, cert eller cycle.
+function kantListe({ extra = [], sti = [], stil = "cert" }) {
+  const sk = new Set(sti.map(([a, b]) => pairKey(a, b)));
+  const ut = [];
+  for (const [a, b] of N13_EDGES) if (!sk.has(pairKey(a, b))) ut.push([a, b, "base"]);
+  for (const [a, b, s] of extra) if (!sk.has(pairKey(a, b))) ut.push([a, b, s]);
+  for (const [a, b, s] of sti) ut.push([a, b, s || stil]);
+  return ut;
+}
+
+// Stien p = (p1, ..., pn) og kantene som sjekkes. ok: antall kanter som er godkjent. cur: kanten som sjekkes nå.
+// fail: kanten som er feil (ikke i G). Kanter i stien som er godkjent, er grønne. Kanten som sjekkes, er blå.
+function verEdges(path, ok, cur, fail = -1) {
+  const stil = j => (j === fail ? "bad" : j === cur ? "cur" : j < ok ? "ok" : "cert");
+  const sti = path.slice(0, -1).map((a, j) => [a, path[j + 1], stil(j)]);
+  return kantListe({ sti });
+}
+
+// Variabler i VERIFY-SHORT-PATH. Verdier er brikker i rollens farge.
+const verVars = ({ n, k, p, i = null }) => [
+  { n: "u", role: "u", v: 1 },
+  { n: "v", role: "v", v: 7 },
+  { n: "k", role: "k", v: k },
+  { n: "n", role: "n", v: n },
+  { n: "i", role: "i", v: i === null ? "–" : i, idx: true },
+  { n: "p", role: "p", v: p, wide: true }
 ];
 
+const VER_KODE = N13_VERIFY_SHORT.map((t, i) => ({ n: String(i + 1), ln: i + 1, t }));
+const VER_P = "(1, 2, 4, 5, 7)";
+const VER_UGYLDIG = "(1, 2, 6, 7)";
+
+const VER_STEG = [
+  { eq: "Spørsmål: finnes det en sti fra 1 til 7 med høyst 4 kanter?", txt: "Vi får et forslag [[p:p]] = (1, 2, 4, 5, 7). Å sjekke et forslag er raskere enn å lete etter stien selv.", vars: verVars({ n: 5, k: 4, p: VER_P }), edges: verEdges([1, 2, 4, 5, 7], 0, -1) },
+  { line: "1", q: "n − 1 > k?", cond: "Nei", eq: "[[n:n]] − 1 = 4 > [[k:k]] = 4? Nei", txt: "Stien har 4 kanter, ikke flere enn k. Vi går videre.", vars: verVars({ n: 5, k: 4, p: VER_P }), edges: verEdges([1, 2, 4, 5, 7], 0, -1) },
+  { line: "3", q: "p[1] = u og p[n] = v?", cond: "Ja", eq: "[[p:p]][1] = {{u:1}} og [[p:p]][n] = {{v:7}}", txt: "Stien starter i 1 og slutter i 7.", vars: verVars({ n: 5, k: 4, p: VER_P }), edges: verEdges([1, 2, 4, 5, 7], 0, -1) },
+  { line: ["5", "6"], q: "(p[1], p[2]) ∈ G.E?", cond: "Ja", eq: "[[i:i]] = 1: (1, 2) ∈ G.E? Ja", txt: "1–2 er en kant, så den blir grønn.", vars: verVars({ n: 5, k: 4, p: VER_P, i: 1 }), edges: verEdges([1, 2, 4, 5, 7], 0, 0) },
+  { line: ["5", "6"], q: "(p[2], p[3]) ∈ G.E?", cond: "Ja", eq: "[[i:i]] = 2: (2, 4) ∈ G.E? Ja", txt: "2–4 er en kant.", vars: verVars({ n: 5, k: 4, p: VER_P, i: 2 }), edges: verEdges([1, 2, 4, 5, 7], 1, 1) },
+  { line: ["5", "6"], q: "(p[3], p[4]) ∈ G.E?", cond: "Ja", eq: "[[i:i]] = 3: (4, 5) ∈ G.E? Ja", txt: "4–5 er en kant.", vars: verVars({ n: 5, k: 4, p: VER_P, i: 3 }), edges: verEdges([1, 2, 4, 5, 7], 2, 2) },
+  { line: ["5", "6"], q: "(p[4], p[5]) ∈ G.E?", cond: "Ja", eq: "[[i:i]] = 4: (5, 7) ∈ G.E? Ja", txt: "5–7 er en kant. Alle parene er kanter.", vars: verVars({ n: 5, k: 4, p: VER_P, i: 4 }), edges: verEdges([1, 2, 4, 5, 7], 3, 3) },
+  { line: "8", eq: "Ferdig! return TRUE: sertifikatet holder", txt: "Det tok 4 kantsjekker. Ja-svaret kan sjekkes raskt, uten å lete etter stien.", vars: verVars({ n: 5, k: 4, p: VER_P }), edges: verEdges([1, 2, 4, 5, 7], 4, -1), final: true },
+  // Ugyldig sertifikat: lengden er lov, men (2, 6) er ikke en kant.
+  { eq: "Nytt forslag: p = (1, 2, 6, 7)", txt: "Stien har 3 kanter, så lengden er lov. Vi sjekker kantene.", vars: verVars({ n: 4, k: 4, p: VER_UGYLDIG }), edges: verEdges([1, 2, 6, 7], 0, -1) },
+  { line: "1", q: "n − 1 > k?", cond: "Nei", eq: "[[n:n]] − 1 = 3 > [[k:k]] = 4? Nei", txt: "Lengden er lov. Vi går videre.", vars: verVars({ n: 4, k: 4, p: VER_UGYLDIG }), edges: verEdges([1, 2, 6, 7], 0, -1) },
+  { line: "3", q: "p[1] = u og p[n] = v?", cond: "Ja", eq: "[[p:p]][1] = {{u:1}} og [[p:p]][n] = {{v:7}}", txt: "Start og slutt stemmer.", vars: verVars({ n: 4, k: 4, p: VER_UGYLDIG }), edges: verEdges([1, 2, 6, 7], 0, -1) },
+  { line: ["5", "6"], q: "(p[1], p[2]) ∈ G.E?", cond: "Ja", eq: "[[i:i]] = 1: (1, 2) ∈ G.E? Ja", txt: "1–2 er en kant.", vars: verVars({ n: 4, k: 4, p: VER_UGYLDIG, i: 1 }), edges: verEdges([1, 2, 6, 7], 0, 0) },
+  { line: ["5", "6"], q: "(p[2], p[3]) ∈ G.E?", cond: "Nei", eq: "[[i:i]] = 2: (2, 6) ∈ G.E? Nei", txt: "2–6 er ikke en kant i G. Ett manglende par er nok til å forkaste sertifikatet.", vars: verVars({ n: 4, k: 4, p: VER_UGYLDIG, i: 2 }), edges: verEdges([1, 2, 6, 7], 1, 1, 1) },
+  { line: "7", eq: "Ferdig! return FALSE: sertifikatet er ugyldig", txt: "Det betyr ikke at det ikke finnes en sti. Dette forslaget er bare ikke en gyldig sti med høyst 4 kanter.", vars: verVars({ n: 4, k: 4, p: VER_UGYLDIG }), edges: verEdges([1, 2, 6, 7], 1, -1, 1), final: true }
+];
+
+// Simulering 1: VERIFY-SHORT-PATH på G fra lysarkene, med u = 1, v = 7 og k = 4.
 export function N13VerifySim({ validOnly = false }: { validOnly?: boolean } = {}) {
-  const steps = validOnly ? N13_VERIFY_STEPS.slice(0, 8) : N13_VERIFY_STEPS;
-  const lines = N13_VERIFY_SHORT.map((t, index) => ({ n: String(index + 1), ln: index + 1, t }));
-  const highlight = ["", "1", "3", "6", "6", "6", "6", "8"];
+  const steps = validOnly ? VER_STEG.slice(0, 8) : VER_STEG;
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <b style={{ fontSize: 16 }}>Verifisere et sertifikat for korteste sti</b>
-      <div className="small muted">Samme graf som i lysarkene (side 69). Grønne kanter er sjekket og godkjent.</div>
-      <SimSteps steps={steps}
-        render={st => <GraphBoard nodes={N13_NODES} edges={st.edges} state={st.state} tree={st.tree} curEdge={st.cur} h={250} />}
-        renderCode={validOnly ? (_step, index) => (
-          <MacKode lines={lines} active={highlight[index] ? [highlight[index]] : []}
-            title="VERIFY-SHORT-PATH(G, u, v, k; p, n)" codeFont={13} />
-        ) : undefined} />
-    </section>
+    <Sim13
+      title="Verifisere et sertifikat for korteste sti"
+      steps={steps}
+      codeLines={VER_KODE}
+      codeTitle="VERIFY-SHORT-PATH(G, u, v, k; p, n)"
+      render={st => <Graf13 nodes={N13_NODES} edges={st.edges} nodeRole={{ "1": "u", "7": "v" }} aria="Graf G med sertifikatet markert. Grønne kanter er sjekket og godkjent." />}
+    />
   );
 }
 
-// Simulering 2: HAS-HAM-CYCLE reduserer til HAS-LONG-PATH. Kopien 1' kobles til naboene til 1.
-export const N13_HAM_STEPS = [
-  { banner: "Har G en hamiltonsykel?", what: "G har 7 noder. En hamiltonsykel besøker hver node nøyaktig én gang og kommer tilbake til start.", why: "Vi reduserer HAM-CYCLE til LONG-PATH i stedet for å lete etter syklusen direkte.", edges: N13_EDGES, state: {}, tree: [] },
-  { banner: "Linje 1: velg u = 1", what: "Vi kan velge hvilken som helst node. Node 1 er nabo til 2 og 3.", why: "u er stedet der vi åpner syklusen.", edges: N13_EDGES, state: { "1": "b" }, tree: [] },
-  { banner: "Linje 2–4: ny node u' = 1' med kanter til 2 og 3", what: "1' får kantene til de samme naboene som 1 har, altså 2 og 3.", why: "En lang sti fra 1 til 1' må da gå gjennom alle nodene før den kommer tilbake.", edges: N13_HAM_ALL, state: { "1": "b", "1'": "g" }, tree: [] },
-  { banner: "Linje 5: k = |G.V| − 1 = 8 − 1 = 7", what: "Etter linje 2 har grafen 8 noder, altså én mer enn G. Derfor blir k = 7.", why: "Vi ber om en sti med 7 kanter, som besøker alle de 8 nodene.", edges: N13_HAM_ALL, state: { "1": "b", "1'": "g" }, tree: [] },
-  { banner: "Linje 6: HAS-LONG-PATH gir ja, med stien 1 → 2 → 4 → 5 → 7 → 6 → 3 → 1'", what: "HAS-LONG-PATH er en svart boks her: vi vet ikke hvordan den fungerer. Vi bruker bare at den svarer riktig.", why: "Svaret er ja, så det finnes en lang sti med 7 kanter.", edges: N13_HAM_ALL, state: { "1": "b", "1'": "b" }, tree: ["1-2", "2-4", "4-5", "5-7", "7-6", "6-3", "3-1'"] },
-  { banner: "Fjern 1' og sett 1 på slutten: 1 → 2 → 4 → 5 → 7 → 6 → 3 → 1 er en hamiltonsykel i G", what: "Stien i G' blir til en sykel i G. Det er G sin hamiltonsykel.", why: "Dermed er HAM-CYCLE ≤P LONG-PATH: hvis LONG-PATH er polynomisk, er HAM-CYCLE det også.", edges: N13_EDGES, state: {}, tree: ["1-2", "2-4", "4-5", "5-7", "7-6", "6-3", "3-1"] }
+// Simulering 2: HAM-CYCLE reduseres til HAS-LONG-PATH. Kopien 1' kobles til naboene til 1.
+const HAM_KODE = N13_HAM_REDUCTION.map((t, i) => ({ n: String(i + 1), ln: i + 1, t }));
+const HAM_VARS = ({ u = false, up = false, k = null, p = null }) => [
+  { n: "u", role: "u", v: u ? 1 : "–" },
+  { n: "u′", role: "up", v: up ? "1′" : "–" },
+  { n: "k", role: "k", v: k === null ? "–" : k },
+  { n: "p", role: "p", v: p === null ? "–" : p, wide: true }
+];
+const HAM_ADD = [["1'", "2", "add"], ["1'", "3", "add"]];
+const HAM_SYKEL = [[1, 2], [2, 4], [4, 5], [5, 7], [7, 6], [6, 3], [3, 1]];
+const HAM_STI = [[1, 2], [2, 4], [4, 5], [5, 7], [7, 6], [6, 3], [3, "1'"]];
+
+const HAM_STEG = [
+  { eq: "Har G en hamiltonsykel?", txt: "G har 7 noder. En hamiltonsykel besøker hver node én gang og kommer tilbake til start.", vars: HAM_VARS({}), edges: kantListe({}), nodes: N13_NODES, roles: {} },
+  { line: "1", eq: "[[u:u]] = 1", txt: "Vi kan velge hvilken node som helst. Vi velger 1, som er nabo med 2 og 3.", vars: HAM_VARS({ u: true }), edges: kantListe({}), nodes: N13_NODES, roles: { "1": "u" } },
+  { line: ["2", "3", "4"], eq: "[[up:u′]] = 1′, med kanter til 2 og 3", txt: "1′ får de samme naboene som 1. Den nye grafen G′ har 8 noder.", vars: HAM_VARS({ u: true, up: true }), edges: kantListe({ extra: HAM_ADD }), nodes: N13_HAM_NODES, roles: { "1": "u", "1'": "up" } },
+  { line: "5", eq: "[[k:k]] = |G.V| − 1 = 8 − 1 = 7", txt: "En sti med 7 kanter må besøke alle de 8 nodene i G′.", vars: HAM_VARS({ u: true, up: true, k: 7 }), edges: kantListe({ extra: HAM_ADD }), nodes: N13_HAM_NODES, roles: { "1": "u", "1'": "up" } },
+  { line: "6", q: "HAS-LONG-PATH(G′, 1, 1′, 7)?", cond: "Ja", eq: "Ja: en sti med 7 kanter fra 1 til 1′", txt: "HAS-LONG-PATH er en svart boks her. Vi bruker bare at den svarer riktig.", vars: HAM_VARS({ u: true, up: true, k: 7, p: "7 kanter" }), edges: kantListe({ extra: HAM_ADD, sti: HAM_STI, stil: "cert" }), nodes: N13_HAM_NODES, roles: { "1": "u", "1'": "up" } },
+  { eq: "Ferdig! Fjern 1′ og lukk sykelen i 1", txt: "1 → 2 → 4 → 5 → 7 → 6 → 3 → 1 er en hamiltonsykel i G. Derfor er HAM-CYCLE ≤P LONG-PATH.", vars: HAM_VARS({ u: true, k: 7, p: "sykel i G" }), edges: kantListe({ sti: HAM_SYKEL, stil: "cycle" }), nodes: N13_NODES, roles: { "1": "u", "7": "v" }, final: true }
 ];
 
 export function N13HamSim() {
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <b style={{ fontSize: 16 }}>Reduksjon: HAM-CYCLE til LONG-PATH</b>
-      <div className="small muted">Samme graf som i lysarkene (side 69). Den lange stien har k = 7 kanter.</div>
-      <SimSteps steps={N13_HAM_STEPS} render={st => <GraphBoard nodes={N13_HAM_NODES} edges={st.edges} state={st.state} tree={st.tree} h={250} />} />
-    </section>
+    <Sim13
+      title="Reduksjon: HAM-CYCLE til LONG-PATH"
+      steps={HAM_STEG}
+      codeLines={HAM_KODE}
+      codeTitle="HAS-HAM-CYCLE(G)"
+      render={st => <Graf13 nodes={st.nodes} edges={st.edges} nodeRole={st.roles} aria="Graf G med ny node 1′ i G′, og hamiltonsykelen i G." />}
+    />
   );
 }
 
