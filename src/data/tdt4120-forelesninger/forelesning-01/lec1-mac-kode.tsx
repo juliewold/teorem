@@ -76,7 +76,7 @@ export function MacKode({ lines, active: activeIn, next: nextIn, title = "Pseudo
           return (
             <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 800 : 400, lineHeight: lineH }}>
               <div style={{ display: "flex" }}>
-                <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: "var(--muted)", userSelect: "none" }}>{l.ln !== undefined ? l.ln : l.n}</span>
+                <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: on ? "#e5e7eb" : "#8b93a7", userSelect: "none" }}>{l.ln !== undefined ? l.ln : l.n}</span>
                 <span style={{ whiteSpace: "pre" }}>{colorWin(l.t, varColors || VAR_COLOR)}</span>
               </div>
               {nx && <div style={{ paddingLeft: 46, fontSize: 13, color: nx.c === "ja" ? "#86efac" : "#fca5a5" }}>→ {nx.tag || (nx.c === "ja" ? "sant" : "usant")}</div>}

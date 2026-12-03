@@ -20,8 +20,8 @@ export const V4 = {
 };
 // Lysere varianter for den mørke kodevinduet (alltid mørkt, også i lys modus).
 export const WIN4 = {
-  "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a",
-  "--v-k": "#e879f9", "--v-n": "#ff8dc2", "--v-key": "#c4a7ff", "--v-A": "#5ee0d2", "--v-B": "#a5b4fc",
+  "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#9cc6ff", "--v-j": "#ffb07a",
+  "--v-k": "#f0a6fb", "--v-n": "#ffa6cf", "--v-key": "#c4a7ff", "--v-A": "#5ee0d2", "--v-B": "#a5b4fc",
   "--v-C": "#a3e635", "--v-d": "#facc15", "--v-L": "#67d4f7", "--v-R": "#ff9fb8"
 };
 export const CODE_COL = {
@@ -108,9 +108,9 @@ export function richTxt(s) { return typeof s === "string" ? richParts(s, false) 
 // Fargene er de mørke variantene fra den gule boksen (kontrast minst 4,5:1 mot lys bakgrunn). Brikkene er ugjennomsiktige
 // og lyse i begge moduser, så de ser likt ut uansett tema. Én farge per variabel, ingen egne varianter.
 export const CHIP_C = {
-  p: "#92400e", q: "#0e7490", r: "#15803d", i: "#1d4ed8", j: "#c2410c", k: "#86198f",
-  x: "#be185d", n: "#be185d", key: "#6d28d9", g: "#15803d", A: "#0f766e", B: "#4338ca", C: "#3f6212",
-  d: "#b45309", L: "#0e7490", R: "#be123c", b: "#1c1917"
+  p: "#92400e", q: "#0e7490", r: "#166534", i: "#1d4ed8", j: "#a83a0a", k: "#86198f",
+  x: "#be185d", n: "#be185d", key: "#6d28d9", g: "#166534", A: "#0f766e", B: "#4338ca", C: "#3f6212",
+  d: "#a04a07", L: "#0e7490", R: "#be123c", b: "#1c1917"
 };
 // Blanding mot hvitt, så bakgrunnen er ugjennomsiktig (en gjennomsiktig farge ville blitt mørk i mørk modus).
 function mixWhite(hex, a) {
@@ -140,7 +140,7 @@ export function CallHeader({ call, rows = [], idea, returns }) {
       <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontWeight: 800, fontSize: 15 }}>{richTxt(call)}</div>
       {rows.map((r, k) => <div key={k} style={{ fontSize: 14, lineHeight: 1.45, marginTop: 3 }}>{richTxt(r)}</div>)}
       {idea && <div style={{ fontSize: 14, lineHeight: 1.45, marginTop: 4 }}><b>Idé:</b> {idea}</div>}
-      {returns && <div style={{ fontSize: 15, marginTop: 5, fontWeight: 800, color: "#15803d" }}>Returnerer: {returns}</div>}
+      {returns && <div style={{ fontSize: 15, marginTop: 5, fontWeight: 800, color: "var(--green)" }}>Returnerer: {returns}</div>}
     </div>
   );
 }
@@ -154,7 +154,7 @@ export function VarsPanel({ vars, desc }) {
         const idx = INDEX_KEYS[key] || INDEX_KEYS[name];
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: ch.color }}>{name}</span>
+            <span style={{ fontWeight: 900, fontSize: 15, color: V4[CHIP_C[key] ? key : name] || "var(--fg)" }}>{name}</span>
             <span style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
               minWidth: idx ? 30 : 38, height: idx ? 26 : 34, padding: "0 8px",

@@ -65,7 +65,7 @@ export function LbFig({ st }) {
       edges.push(
         <g key={id + k} opacity={dim ? 0.28 : 1}>
           <line x1={x1} y1={y1 + LB_NH / 2} x2={x2} y2={y2 - (LB_NODES[to].kind === "leaf" ? LB_LH / 2 : LB_NH / 2)} stroke={taken ? "#ea580c" : "var(--muted)"} strokeWidth={taken ? 4 : 2} />
-          <text x={(x1 + x2) / 2 + (k === "yes" ? -16 : 16)} y={(y1 + y2) / 2 + 6} fontSize="14" fontWeight="800" fill={taken ? "#ea580c" : "var(--muted)"} textAnchor="middle">{lab}</text>
+          <text x={(x1 + x2) / 2 + (k === "yes" ? -16 : 16)} y={(y1 + y2) / 2 + 6} fontSize="14" fontWeight="800" fill={taken ? "var(--fg)" : "var(--muted)"} textAnchor="middle">{lab}</text>
         </g>
       );
     });
@@ -81,13 +81,13 @@ export function LbFig({ st }) {
       return (
         <div key={id} style={{ position: "absolute", left: x - LB_LW / 2, top: y - LB_LH / 2, width: LB_LW, height: LB_LH, boxSizing: "border-box", opacity: dim, borderRadius: 10, border: "3px solid " + (isNow ? "#16a34a" : "#86efac"), background: isNow ? "rgba(22,163,74,0.22)" : "rgba(22,163,74,0.08)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2 }}>
           <span style={{ fontSize: 15, fontWeight: 900, color: "var(--fg)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{isNow ? sorted.join(", ") : nd.order.join(" ")}</span>
-          {isNow && <span style={{ fontSize: 12, fontWeight: 800, color: "#15803d" }}>svar</span>}
+          {isNow && <span style={{ fontSize: 12, fontWeight: 800, color: "var(--fg)" }}>svar</span>}
         </div>
       );
     }
     const on = onPath(id);
     const va = A[nd.a - 1], vb = A[nd.b - 1];
-    const hl = on ? { bg: "rgba(234, 88, 12, 0.18)", bd: "#ea580c", col: "#c2410c" } : { bg: "var(--surface)", bd: "#94a3b8", col: "var(--fg)" };
+    const hl = on ? { bg: "rgba(234, 88, 12, 0.18)", bd: "#ea580c", col: "var(--fg)" } : { bg: "var(--surface)", bd: "#94a3b8", col: "var(--fg)" };
     return (
       <div key={id} style={{ position: "absolute", left: x - LB_NW / 2, top: y - LB_NH / 2, width: LB_NW, height: LB_NH, boxSizing: "border-box", opacity: dim, borderRadius: 12, border: "2px solid " + hl.bd, background: on ? "rgba(250, 204, 21, 0.14)" : "var(--surface)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, transition: "opacity .2s" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -275,7 +275,7 @@ function RxNumber({ v, x, y, digit, ties, tiedOn, dim, final }) {
           const dPos = 3 - t; // 3 = hundrere, 1 = enere
           const act = digit === dPos;
           return (
-            <span key={t} style={{ width: 34, height: 40, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 6, border: act ? "3px solid " + chip("i").border : "1px solid transparent", background: act ? chip("i").background : "transparent", color: act ? "var(--fg)" : "var(--muted)", fontWeight: 900, fontSize: 24, fontVariantNumeric: "tabular-nums" }}>{s[t]}</span>
+            <span key={t} style={{ width: 34, height: 40, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 6, border: act ? "3px solid " + chip("i").border : "1px solid transparent", background: act ? chip("i").background : "transparent", color: act ? chip("i").color : "#57534e", fontWeight: 900, fontSize: 24, fontVariantNumeric: "tabular-nums" }}>{s[t]}</span>
           );
         })}
       </div>
@@ -425,7 +425,7 @@ export function SelectFig() {
         <span style={{ border: "2px solid #7c3aed", borderRadius: 10, padding: 6, display: "flex", gap: 5 }}>{hi.map((v, k) => box(v, "h" + k, { role: "key" }))}</span>
       </div>)}
       <div style={{ marginTop: 10, fontSize: 14, color: "var(--muted)", fontWeight: 700 }}>
-        Pivot har rang 8 av 15. Vi trenger bare den siden som inneholder det vi leter etter.
+        Pivot har rang 8 av 15, og vi leter etter det 8. minste. Pivot er altså svaret. Ellers fortsetter vi bare i den siden som inneholder det vi leter etter.
       </div>
     </div>
   );

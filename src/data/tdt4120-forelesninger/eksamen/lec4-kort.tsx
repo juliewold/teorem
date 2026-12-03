@@ -1,6 +1,8 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { SRC_22D, SRC_23D, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_16D, SRC_22D, SRC_23D, SRC_24A, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+
+const SRC_20A = { oppg: "2020.aug.tdt4120.oppg.no.pdf", losn: "2020.aug.tdt4120.losn.no.pdf" };
 
 // Eksamenskort og øvingskort for forelesning 4 (lineær tid og seleksjon).
 // Oppgavetekst og fasit er hentet fra eksamensfilene og øving 4 (INGInious + løsningsforslag lf-04).
@@ -237,5 +239,65 @@ export const EXAM_CARDS_PART_3 = [
     thinking: ["Del algoritmen i to faser, og regn ut kostnaden for hver."],
     traps: [{ t: "$\\Theta(n)$", why: "Fase 2 sorterer de k minste, og det koster mer enn Θ(n) når k er stor." }],
     answer: "[[green:$\\Theta(n + k\\lg k)$]]. Fase 1 koster Θ(n), og fase 2 sorterer de k minste med Randomized-Quicksort, Θ(k lg k)."
+  },
+  {
+    id: "e16d-8", lecture: 4, theme: 6, year: 2016, term: "17. desember 2016", oppg: 8,
+    title: "Forventet kjøretid for hvert kall til Insertion-Sort i Bucket-Sort", source: SRC_16D,
+    text: ["Om man bruker Bucket-Sort på n uavhengige, uniformt fordelte tall i [0, 1), får man kjøretid O(n). Underveis kalles Insertion-Sort flere ganger. Hva er den forventede kjøretiden til hvert enkelt av disse kallene, uttrykt som funksjon av n (input-størrelsen til Bucket-Sort)?"],
+    ownOptions: true,
+    options: [
+      { t: "$\\mathcal{O}(1)$", ok: true },
+      { t: "$\\mathcal{O}(n)$", ok: false },
+      { t: "$\\mathcal{O}(n^2)$", ok: false },
+      { t: "$\\mathcal{O}(\\lg n)$", ok: false }
+    ],
+    steps: [
+      "Hver av de n bøttene får i forventning ett tall, fordi n tall fordeles på n bøtter: $E[n_i] = 1$.",
+      "Insertion-Sort på en bøtte med $k$ tall koster $\\mathcal{O}(k^2)$. Forventet kostnad er $E[n_i^2] = 2 - \\frac{1}{n}$, altså $\\mathcal{O}(1)$.",
+      "Hvert kall er altså konstant i forventning. De n kallene gir til sammen $\\mathcal{O}(n)$, som er kjøretiden for hele Bucket-Sort."
+    ],
+    thinking: ["Hvor mange tall ender det i én bøtte i forventning, når n tall fordeles på n bøtter?"],
+    traps: [{ t: "$\\mathcal{O}(n)$", why: "Det er hele Bucket-Sort, ikke ett kall. Hvert kall sorterer en liten bøtte." }],
+    answer: "[[green:$\\mathcal{O}(1)$ i forventning.]] De n kallene gir til sammen $\\mathcal{O}(n)$."
+  },
+  {
+    id: "e20a-1", lecture: 4, theme: 3, year: 2020, term: "august 2020", oppg: 1,
+    title: "De k største tallene: hvilken metode gir O(n)?", source: SRC_20A,
+    text: ["Du har en tabell med n heltall og skal finne de k største tallene. Hvilken av disse løsningene gir O(n) kjøretid?"],
+    ownOptions: true,
+    options: [
+      { t: "Sorter tabellen med Merge-Sort, og velg de k siste elementene. Kjøretid $\\mathcal{O}(n\\lg n)$.", ok: false },
+      { t: "Bruk Select med parameter $n - k + 1$, og velg de k elementene til høyre for det. Kjøretid $\\mathcal{O}(n)$.", ok: true },
+      { t: "Hold k kandidater, og bytt ut den minste for hver verdi $x$. Kjøretid $\\mathcal{O}(kn)$.", ok: false },
+      { t: "Bruk en min-haug med k elementer. Kjøretid $\\mathcal{O}(n\\lg k)$.", ok: false }
+    ],
+    steps: [
+      "Select finner det $(n - k + 1)$-te minste i $\\mathcal{O}(n)$.",
+      "Da ligger de $k$ største til høyre for det, og vi kan velge dem ut uten å sortere.",
+      "Det gir $\\mathcal{O}(n)$ totalt. Sortering koster $\\mathcal{O}(n\\lg n)$, og min-haugen koster $\\mathcal{O}(n\\lg k)$."
+    ],
+    thinking: ["Hvilken løsning bruker bare én lineær utvelgelse, i stedet for å sortere?"],
+    traps: [{ t: "Min-haug", why: "Den er raskere enn sortering når k er liten, men den er ikke lineær." }],
+    answer: "[[green:Select med $n - k + 1$, og de k største til høyre for det.]] Det gir $\\mathcal{O}(n)$."
+  },
+  {
+    id: "e24a-3", lecture: 4, theme: 4, year: 2024, term: "5. august 2024", oppg: 3,
+    title: "Hva skjer om Counting-Sort går forover i stedet for baklengs?", source: SRC_24A,
+    text: ["En av løkkene i Counting-Sort går fra n ned til 1 (for j = n downto 1). Hva er konsekvensen av å skifte retning på løkka til for j = 1 to n? Ingen forklaring kreves."],
+    ownOptions: true,
+    options: [
+      { t: "Sorteringen blir ustabil.", ok: true },
+      { t: "Kjøretiden øker til $\\mathcal{O}(n^2)$.", ok: false },
+      { t: "Algoritmen blir feil, og tallene blir ikke sortert.", ok: false },
+      { t: "Ingenting endres.", ok: false }
+    ],
+    steps: [
+      "Når løkka går forover, havner den første av to like verdier sist i B, i stedet for den siste.",
+      "Tallene blir fortsatt sortert, men like verdier bytter rekkefølge. Det er ustabilt.",
+      "Kjøretiden er den samme, $\\Theta(n + k)$, fordi løkka fortsatt går én gang over A."
+    ],
+    thinking: ["Hva må være sant om rekkefølgen av like verdier, og hva styrer hvilken av dem som havner sist i B?"],
+    traps: [{ t: "Algoritmen blir feil", why: "Tallene blir sortert. Det som går tapt, er rekkefølgen mellom like verdier." }],
+    answer: "[[green:Sorteringen blir ustabil.]] Kjøretiden og sorteringen av verdiene er uendret."
   }
 ];
