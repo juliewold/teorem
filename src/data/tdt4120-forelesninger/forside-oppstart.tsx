@@ -1,6 +1,7 @@
 // Migrert fra TDT4120-artifacten (49-forside-oppstart.jsx). Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
 import * as React from "react";
+import { useLocation } from "react-router-dom";
 import { FL_BASE } from "./routes";
 import { getLectures } from "./registry";
 import { mathifyRoot } from "./shared/felles-komponenter";
@@ -153,23 +154,67 @@ export function Home() {
   );
 }
 
+const readyLectures = COURSE_LECTURES.filter(lecture => lecture.ready);
+
+function LectureStep({ href, direction }: { href?: string; direction: "previous" | "next" }) {
+  const previous = direction === "previous";
+  const label = previous ? "Forrige" : "Neste";
+  const className = "navbtn lecture-step lecture-step-" + direction;
+  const contents = (
+    <>
+      {previous && <span aria-hidden="true">←</span>}
+      <span>{label}<span className="lecture-step-word"> forelesning</span></span>
+      {!previous && <span aria-hidden="true">→</span>}
+    </>
+  );
+  return href
+    ? <a className={className} href={href} aria-label={label + " forelesning"}>{contents}</a>
+    : <button type="button" className={className} disabled aria-label={label + " forelesning"}>{contents}</button>;
+}
+
 export function LectureView({ lecKey, theme }) {
   const L = getLectures()[lecKey];
   const T = L.themes;
+  const { search } = useLocation();
+  const lectureIndex = readyLectures.findIndex(lecture => lecture.no === lecKey);
+  const previousLecture = readyLectures[lectureIndex - 1];
+  const nextLecture = readyLectures[lectureIndex + 1];
+  const themeLinks = React.useRef<HTMLDivElement>(null);
   const base = FL_BASE + "/f" + lecKey;
   // theme 0 er oversiktssiden (første side); 1 og oppover er temaene.
   const idx = theme >= 1 ? Math.min(theme, T.length) - 1 : -1;
   const cur = idx >= 0 ? T[idx] : null;
   const Comp = cur ? cur.C : null;
-  React.useEffect(() => { window.scrollTo(0, 0); }, [idx, lecKey]);
+  React.useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    const links = themeLinks.current;
+    const active = links?.querySelector<HTMLAnchorElement>('[aria-current="page"]');
+    if (!links || !active) return;
+    const revealActive = () => {
+      const left = active.offsetLeft;
+      const right = left + active.offsetWidth;
+      if (left < links.scrollLeft || right > links.scrollLeft + links.clientWidth) {
+        links.scrollLeft = left - 4;
+      }
+    };
+    revealActive();
+    const observer = new ResizeObserver(revealActive);
+    observer.observe(links);
+    return () => observer.disconnect();
+  }, [idx, lecKey]);
   React.useEffect(() => { mathifyRoot(document.querySelector(".lec-body")); }, [idx, lecKey]);
   const prevHref = idx > 0 ? base + "/" + T[idx - 1].id : idx === 0 ? base : null;
   const nextHref = idx + 1 < T.length ? base + "/" + T[idx + 1].id : null;
   return (
     <div>
-      <p className="muted small" style={{ margin: "8px 0 0" }}>Forelesning {L.no}: {L.title}</p>
       <div className="themebar">
-        <div className="chips" role="navigation" aria-label={"Temaer i forelesning " + L.no}>
+        <nav className="lecture-nav" aria-label="Bla mellom forelesninger">
+          <LectureStep href={previousLecture && previousLecture.route + search} direction="previous" />
+          <h2>Forelesning {L.no}: {L.title}</h2>
+          <LectureStep href={nextLecture && nextLecture.route + search} direction="next" />
+        </nav>
+        <div ref={themeLinks} className="chips" role="navigation" aria-label={"Temaer i forelesning " + L.no}>
           <a href={base} className={"chip" + (idx === -1 ? " on" : "")}
             style={{ textDecoration: "none", border: "1px solid var(--line)", color: idx === -1 ? "#fff" : "var(--fg)", background: idx === -1 ? "var(--accent)" : "var(--surface)" }}
             aria-current={idx === -1 ? "page" : undefined}>
@@ -184,7 +229,7 @@ export function LectureView({ lecKey, theme }) {
           ))}
         </div>
       </div>
-      <h2 style={{ marginTop: 18 }}>{cur ? (cur.numbered === false ? cur.title : `Tema ${cur.id}: ${cur.title}`) : `Forelesning ${L.no}: ${L.title}`}</h2>
+      {cur && <h2 style={{ marginTop: 18 }}>{cur.numbered === false ? cur.title : `Tema ${cur.id}: ${cur.title}`}</h2>}
       <nav className="nav-bottom nav-top" aria-label="Bla mellom temaer">
         {prevHref
           ? <a href={prevHref} className="navbtn">◀ Forrige {idx === 0 ? "(oversikt)" : "tema"}</a>
