@@ -5,6 +5,7 @@ import { getSubjectPublications, initializeSubjectPublications, setSubjectPublic
 import { getSubjectCatalogAvailability } from "../../../services/subjects/subjectCatalogAvailability";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
+import { PublicationSwitch } from "./PublicationSwitch";
 import "./AdminPage.css";
 import "./AdminSubjectsPage.css";
 
@@ -82,13 +83,9 @@ export function AdminSubjectsPage() {
         const error = errors.get(subject.id);
         return <SubjectCard key={subject.id} {...subject} year={undefined} footer={
           <div className="admin-subject-controls">
-            <button className="admin-publication-switch" type="button" role="switch"
-              aria-label={`Publiser ${subject.code}`} aria-checked={published} aria-disabled={saving}
-              onClick={() => void save(subject.id, !published)}>
-              <span className="admin-publication-track" aria-hidden="true" />
-              <span>{published ? "Publisert" : "Under utvikling"}</span>
-            </button>
-            <p className="admin-subject-feedback" role={error ? "alert" : "status"}>{error ?? (saving ? "Lagrer …" : "")}</p>
+            <PublicationSwitch label={subject.code} published={published} saving={saving}
+              error={error} onChange={() => void save(subject.id, !published)} />
+            <Link className="back-link admin-content-link" to={`/admin/fag/${subject.id}`}>Administrer faginnhold →</Link>
           </div>
         } />;
       })}

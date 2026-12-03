@@ -1,6 +1,6 @@
 import { contentAccessFallback } from "../../../services/subjects/contentAccessFallback";
 import { useContext, type ReactNode } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation, useMatch } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 
@@ -11,13 +11,15 @@ type ProtectedRouteProps = {
 };
 
 export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
-  const { user, isLoading } = useContext(AuthContext);
+  const { user, isAdmin, isLoading } = useContext(AuthContext);
   const location = useLocation();
 
   const { isLoadingSemesterSubjects, needsSubjectSetup } = useSemesterSubjects();
+  const subjectPreview = useMatch("/fag/:subjectId/*");
+  const bypassSetup = isAdmin && Boolean(subjectPreview);
   const destination = location.pathname + location.search + location.hash;
 
-  if (isLoading || (user && isLoadingSemesterSubjects)) {
+  if (isLoading || (user && !bypassSetup && isLoadingSemesterSubjects)) {
     return (
       <main className="page-container">
         <LoadingPlaceholder label="Sjekker innlogging…" height={320} />
@@ -30,7 +32,7 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     return <Navigate to={backTo} replace state={{ contentAccess: destination }} />;
   }
 
-  if (needsSubjectSetup && location.pathname !== "/semesterstart") {
+  if (!bypassSetup && needsSubjectSetup && location.pathname !== "/semesterstart") {
     return <Navigate to="/semesterstart" replace state={{ from: destination }} />;
   }
 

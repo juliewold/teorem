@@ -288,3 +288,80 @@ protected material out of public browser bundles.
 Run `psql -d <disposable-database> -f tests/subject-publications.sql` from the
 repository root with the Supabase roles present. The fixture checks public
 reads, administrator writes, and rejection of non-administrator writes.
+
+## Publiseringsstatus per fagfunksjon
+
+`20261203_subject_feature_publications.sql` forutsetter
+`20261202_subject_publications.sql` og den eksisterende adminfunksjonen
+`public.can_manage_note_folders()`. Migreringen oppretter
+`public.subject_feature_publications` med nøkkel på fag og funksjon. Anonyme og
+innloggede kan lese status, og bare administratorer kan sette den. Migreringen
+tar et engangsgrunnlag fra funksjonene med innhold og fra statiske funksjoner
+som allerede har materiale. Manglende status betyr «Under utvikling».
+Etterpå bestemmer bryteren status uavhengig av innholdsmengden.
+
+Migreringen skriver bare til den nye tabellen. Den endrer verken rader, tilganger
+eller regler for eksisterende tabeller, inkludert fagstatus, innhold, flashcards,
+brukerprofiler, fagvalg, favoritter og progresjon. Fagstatus og funksjonsstatus er
+uavhengige. Det ordinære fagområdet og fagets undersider krever at begge nivåer
+er åpne, med administratorunntak og gjeldende krav om innlogging.
+
+### Produksjonsgrunnlag kontrollert 3. desember 2026
+
+Fagstatus ble lest fra produksjons-API-et. Samletellingene fra de åtte
+innholdstabellene ble sjekket i Supabase SQL Editor med `SELECT`, både som
+databaseeier og med en vanlig autentisert brukeridentitet i en skrivebeskyttet
+transaksjon. Tellingene samsvarte for alle fag. Produksjon har adminfunksjonen,
+og statustabellen ble opprettet i produksjon 3. desember 2026.
+
+| Fag | Hel fagstatus | Funksjoner med publisert startstatus |
+| --- | --- | --- |
+| EXPH0300 | Under utvikling | — |
+| IT1901 | Under utvikling | Pensumgjennomgang, Notater, Forelesningsnotater |
+| TDT4100 | Under utvikling | — |
+| TDT4109 | Under utvikling | — |
+| TDT4120 | Publisert | Pensumgjennomgang, Notater, Videoer, Flashcards, Algoritmebanken, Eksamensbanken |
+| TDT4140 | Under utvikling | — |
+| TDT4145 | Under utvikling | — |
+| TDT4160 | Publisert | Pensumgjennomgang, Notater, Flashcards, Studieplan og bøker |
+| TDT4180 | Under utvikling | Forelesningsnotater |
+| TDT4186 | Under utvikling | — |
+| TMA4240 | Publisert | Pensumgjennomgang, Notater, Forelesningsnotater, Videoer, Flashcards, Tidligere eksamener |
+| TMA4400 | Publisert | Forelesningsnotater |
+| TMA4412 | Publisert | Pensumgjennomgang, Notater, Forelesningsnotater, Videoer, Oppgaver, Tidligere eksamener, Studieplan og bøker |
+| TMA4422 | Publisert | Forelesningsnotater, Tidligere eksamener |
+| TTM4100 | Under utvikling | — |
+| TTT4203 | Publisert | Forelesningsnotater |
+
+IT1901 og TDT4180 beholder hele faget stengt for vanlige brukere. De får
+startstatus for eksisterende materiale slik at en senere fagpublisering bruker
+samme innholdsgrunnlag. Studieplan og bøker, Algoritmebanken og Eksamensbanken
+får egne kort der det er relevant. Eksisterende innhold der var tilgjengelig
+via undersider tidligere.
+
+Ved produksjonskjøringen samsvarte radantall og kontrollsummer før og etter
+for 28 eksisterende tabeller. Alle 16 fag beholdt fagstatusen, og de 31
+publiserte funksjonsradene samsvarte med matrisen. Ikke kjør migreringen på nytt
+i produksjon. Kjør SQL-regresjonstesten i en tom lokal database med
+`psql -d <tom-lokal-database> -f tests/subject-feature-publications.sql`.
+
+### Lokal forhåndsvisning
+
+For manuell forhåndsvisning, bruk ekte Supabase-innhold med vanlig innlogging
+via en lokal proxy som tillater innholdslesing og signering av eksisterende
+filer, og sperrer innholdsskriving til produksjon. Legg testendringer av
+publiseringsstatus i lokal lagring. Hold proxy, lokale testdata og
+forhåndsvisningskonfigurasjon utenfor produksjonsbygget. Bruk disponibel
+testdatabase til automatiske tester som trenger skrivetilgang.
+
+### Ressurser som kan hentes utenom fagrutene
+
+| Ressurs | Tilgang med dagens regler |
+| --- | --- |
+| Statiske forelesninger, simuleringer, pensumoppsummeringer, Algoritmebanken, Eksamensbanken og Oppgaver | JavaScript og andre offentlige byggeartefakter kan hentes direkte uten innlogging. |
+| Forelesningslyd | Publiserte lydfiler serveres direkte fra `/lecture-audio/`. |
+| Databaseinnhold | Notater, forelesningsnotater, videoer, flashcards, eksamener, studieplaner, bøker, temaer og tilknyttede data følger eksisterende Supabase-grants og RLS. Statusbryterne sperrer fagrutene. Direkte API-lesing og andre innganger, som globale samlesider, søk, begreper og progresjonsvisning, følger dagens tilgang til radene. |
+| PDF-er, eksamensfiler og bilder fra Supabase Storage | Produksjonsbøttene `pdfs` og `note-images` er private. Innloggede brukere kan fortsatt få signerte lenker etter eksisterende lagringspolicy. Signerte lenker kan brukes fram til utløp. |
+| Eksterne videoer, bilder og dokumenter | Direkte tilgang avgjøres av tjenesten som eier ressursen, også etter at funksjonen er skjult på Teorem. |
+
+Serverstyrt publiseringskontroll for disse ressursene hører til den separate oppgaven før betaling.

@@ -1,5 +1,7 @@
 import "./YearPage.css";
 
+import { useContext } from "react";
+import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { Link, useParams } from "react-router-dom";
 
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
@@ -8,6 +10,7 @@ import { subjects } from "../../../data/subjects";
 import { useSubjectAvailability } from "../../../hooks/useSubjectAvailability";
 
 export const YearPage = () => {
+  const { isAdmin } = useContext(AuthContext);
   const { year } = useParams();
 
   const yearNumber = Number(year);
@@ -30,7 +33,7 @@ export const YearPage = () => {
 
       <h1>{yearNumber}. år</h1>
 
-      {isChecked ? (
+      {(isAdmin || isChecked) ? (
         <div className="year-subjects-grid">
           {yearSubjects.map((subject) => (
             <SubjectCard
@@ -40,7 +43,7 @@ export const YearPage = () => {
               name={subject.name}
               color={subject.color}
               icon={subject.icon}
-              isEmpty={!isAvailable(subject.id)}
+              isEmpty={!isAdmin && !isAvailable(subject.id)}
             />
           ))}
         </div>

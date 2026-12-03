@@ -10,6 +10,7 @@ import {
   ListChecks,
   ChevronRight,
   Lock,
+  type LucideIcon,
 } from "lucide-react";
 
 type SubjectFeatureCardProps = {
@@ -18,6 +19,8 @@ type SubjectFeatureCardProps = {
   link: string;
   isEmpty?: boolean;
   summary?: string;
+  icon?: LucideIcon;
+  canOpenUnpublished?: boolean;
 };
 
 export const SubjectFeatureCard = ({
@@ -26,6 +29,8 @@ export const SubjectFeatureCard = ({
   link,
   isEmpty = false,
   summary,
+  icon: Icon,
+  canOpenUnpublished = false,
 }: SubjectFeatureCardProps) => {
   const getIcon = () => {
     switch (title) {
@@ -57,7 +62,7 @@ export const SubjectFeatureCard = ({
     }
   };
   const content = <>
-    <div className="subject-feature-icon">{getIcon()}</div>
+    <div className="subject-feature-icon">{Icon ? <Icon size={24} /> : getIcon()}</div>
     <div className="subject-feature-copy">
       <h3>{title}</h3>
       <p>{description}</p>
@@ -66,10 +71,11 @@ export const SubjectFeatureCard = ({
   </>;
 
   const appearance = isEmpty ? "subject-feature-card subject-feature-card-empty" : "subject-feature-card";
-  const indicator = isEmpty
+  const locked = isEmpty && !canOpenUnpublished;
+  const indicator = locked
     ? <Lock className="subject-feature-lock" size={14} aria-hidden="true" />
     : <ChevronRight className="subject-feature-link" size={18} aria-hidden="true" />;
-  return isEmpty
+  return locked
     ? <div className={appearance}>{content}{indicator}</div>
     : <ContentLink to={link} className={appearance}>{content}{indicator}</ContentLink>;
 };
