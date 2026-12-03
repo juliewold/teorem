@@ -1,4 +1,4 @@
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 // Rekurrensoppgaver fra eksamen, flyttet fra forelesning 1 til forelesning 3 (tema 2, Rekurrenser).
 // Registrert i registry.ts (getExamCards). Vises i tema 2 (Rekurrenser) i forelesning 3.
 import { SRC_23D, SRC_24A, SRC_25D } from "./lec1-eksamenskort";

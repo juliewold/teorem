@@ -80,14 +80,10 @@ Kontrollen er gjort 2026-11-29, etter omarbeidingen av forelesning 5. Den følge
 
 **Åpent**
 
-- Kateter er ikke undersøkt for forelesning 5. Ingen videolenke er lagt inn.
-- Eksterne visualiseringer: VisuAlgo (binær heap) og USFCA Galles (HeapSort) er åpnet i nettleseren. Oakland-demoen, en BST-visualiserer og OpenDSA-øvelsen er funnet, men ikke åpnet. AlgoMonster ga ingen treff.
 - Balanserte søketrær (AVL og rød-svarte) gjennomgås ikke, fordi pensum bare krever E6 som setning.
 - BST-figuren plasserer nodene etter inorder-rekkefølge. Root står derfor ikke midt i bildet. Det er et valg for å vise at nøklene er sortert.
 
 ## Status (2026-12-02)
-
-**Status: godkjent av Julie 2026-12-02 med dokumenterte avvik.**
 
 **Læringsmål: dekning og undervisningsdybde**
 - E1 (haug, MAX-HEAPIFY, BUILD-MAX-HEAP, prioritetskø): dekket med simuleringer. Min-heap nevnes i tekst. Build-Min-Heap og Min-Heap-Extract-Min er ikke simulert.
@@ -110,9 +106,7 @@ Kontrollen er gjort 2026-11-29, etter omarbeidingen av forelesning 5. Den følge
 - `bytt` (oransje) og `y` (brun) brukes i samme steg i prioritetskøen. Avviket er kjent fra forelesning 10.
 - Trenoder er runde, mens verdibokser i tekst er firkanter. Dette følger standarden for trær.
 - Overlappskriptet er ikke kjørt i denne runden. Overlapp er vurdert visuelt på utvalgte steg.
-- Kateter er ikke undersøkt for forelesning 5. Ingen videolenke er lagt inn.
-- Eksterne visualiseringer: VisuAlgo heap og USFCA Galles HeapSort er åpnet. Oakland-demoen, en BST-visualiserer og OpenDSA-øvelsen er funnet, men ikke åpnet. AlgoMonster ga ingen treff.
 - Eksamen: 2025 aug. oppg. 4 er lagt inn. De andre eksamenskortene er kontrollert mot løsningsforslagene.
-- Øvinger: øving 4 oppgave 22 (`o4-22`) ligger fortsatt i filen med forelesning 5, men vises ikke i temaene. Den hører til sorteringsgrensen i forelesning 4, og bør flyttes der etter Julies valg. Øving 5 oppgave 16, 17, 20, 23 og 24–27 er utelatt av grunnene som står over.
+- Øvinger: øving 4 oppgave 22 (`o4-22`) ligger fortsatt i filen med forelesning 5, men vises ikke i temaene. Den hører til sorteringsgrensen i forelesning 4, og kan plasseres der ved neste gjennomgang. Øving 5 oppgave 16, 17, 20, 23 og 24–27 er utelatt av grunnene som står over.
 - Forelesning 4 har kallstripe inne i simuleringen, mens forelesning 5 har algoritmeintroduksjonen utenfor. Forelesning 4 er ikke endret, og kan samordnes senere.
 - Pensumkontrollen for forelesning 1, 3 og 4 er ikke gjort på nytt i denne runden.

@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 3 (Splitt og hersk)
 
-Status 2026-12-01: godkjent av Julie med de dokumenterte avvikene nedenfor. Kontrollen supplerer `docs/tdt4120-kvalitetssikring.md`.
+Kontrollen supplerer `docs/tdt4120-kvalitetssikring.md`.
 
 **Kilder**
 
@@ -72,7 +72,7 @@ Mørk modus er kontrollert for Randomized-Quicksort og for tema 2 og 6. Ikke for
 
 ## 5. Avvik og gjenstående arbeid
 
-Dette er det som ikke er gjort, og det Julie må vite før hun bruker forelesningen til eksamen.
+Oversikten angir begrensningene i pensumkontrollen.
 
 1. **Lysark 96–243 er ikke lest.** Drive har bare lysark 1–95. Lysarkene for masterteoremet (s. 204–243) er derfor ikke sjekket mot læremiddelet. Tema 6 bygger på pensumheftet, lysark 1–95 og løsningsforslagene.
 2. **Eksamen 2017 (`e17d-c`) er ikke sjekket mot originaloppgaven.**
@@ -102,4 +102,5 @@ Dette er det som ikke er gjort, og det Julie må vite før hun bruker forelesnin
 - `npx eslint` på forelesningsmappene: 0 feil. Advarsler er eldre og ligger i filer utenfor denne endringen.
 - `npm test`: 113 av 113.
 - `npx vite build`: bygger.
-- Nettleser, lokal side på `http://localhost:5180/studienotater/`: ingen konsollfeil på tema 2–7. Skript kontrollerer at alle formler rendres uten `.katex-error` og uten rå LaTeX-tekst utenfor KaTeX.
+
+Nettleserkontrollen av tema 2–7 omfattet konsollfeil, `.katex-error` og rå LaTeX utenfor KaTeX.

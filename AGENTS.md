@@ -5,3 +5,6 @@
 - Use Conventional Commits for commit messages.
 - Keep the user interface in Norwegian.
 - Always create a dedicated branch for changes. Never merge without approval.
+- Store private work notes, personal instructions, chat exports, and unpublished reference material outside the Git checkout. Keep repository documentation focused on reproducible project work and neutral source attribution.
+- Keep credentials in ignored local environment files or an approved secrets store. Use placeholders in tracked examples.
+- Before staging, review new and changed files for private details, personal paths, internal inspiration notes, and secrets. Inspect attachment contents and metadata as well as text. Keep sensitive details out of commits, pull requests, and their descriptions.

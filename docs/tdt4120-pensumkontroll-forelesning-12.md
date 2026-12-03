@@ -1,7 +1,5 @@
 # Pensumkontroll: forelesning 12 (Maksimal flyt)
 
-**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik** (se «Avvik og gjenstående»). Endringene er committet og pushet som PR, og den er ikke merget.
-
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 19–23 gjelder denne forelesningen, særlig kantmarkering, pilhoder, kontrast, fargematching og CSS-variabler ved hot reload).
 
 ## Kilder
@@ -10,7 +8,6 @@ Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarde
 - **CLRS 4. utgave, kap. 24**: 24.1 (flytnett, Lucky Puck-eksemplet som er nettverk B, og definisjonene), 24.2 (Ford-Fulkerson, lemma 24.7, theorem 24.8 for Edmonds-Karp) og 24.3 (lemma 24.9 og korollar 24.11 for matching) er lest som tekst. Theorem 24.6 (max-flow min-cut), lemma 24.4, korollar 24.5 og theorem 24.10 (heltallsteoremet) er lest og kontrollert mot lysarkene og løsningsforslagene. Figurene i CLRS er ikke sett som bilder.
 - **Lysark `forelesn12_kort.pdf`** (239 sider): all tekst er lest. Sidene 148 (restnett) og 175 (Ford-Fulkerson-pseudokode og restnett) er sett som bilder. Sidene 29, 34, 39, 56, 66, 152, 179, 193 og 205 er rendret, men ikke gjennomgått i detalj. Lysarkets pseudokode for Ford-Fulkerson (sidene 159–173) er brukt uendret.
 - **Eksamensforelesningen 2026** (bare bilder): lysbildene 433–443 er rendret og sett. De viser læringsmålene L1–L13 (433), flytnett og restnett side om side (436, 438, 441, 443) og forøkende sti i oransje. Resten av lysbildene for forelesning 12 er ikke gjennomgått.
-- **Eksterne visualiseringer**: VisuAlgo (max flow, introduksjonen og menyen) og TUM Ford-Fulkerson-applet (flytgrafen, forklaring og pseudokode) er åpnet i nettleseren. TUM-appleten viser den valgte stien som et tykt grått bånd bak kantene, og den viser ikke restnettet side om side. Galles, OpenDSA og Kateter er ikke undersøkt.
 - **Øving 12** (INGInious, tekst og figurer): alle flervalgsoppgavene er lest. Figurene i oppgave 6, 12 og 13 er sett som bilder og gjenskapt. Løsningsforslaget (lf-12) er lest som tekst, og figuren i oppgave 20 er sett som bilde.
 - **Tidligere eksamener**: relevante oppgaver er søkt opp i alle eksamenssett 2016–2026. Figurene i 2016 des. 15, 2017 aug. 10, 2021 des. 8, 2024 des. 7 og 2018 aug. er sett som bilder og gjenskapt.
 
@@ -105,7 +102,6 @@ Kortfilene er `eksamen/lec12-kort.tsx` (nye og øving) og `eksamen/ekstra-eksame
 1. **CLRS-figurer** er ikke sett som bilder. Teksten i kap. 24 er lest for definisjoner og teoremer.
 2. **Lysarkenes figurer** er sett bare for sidene 148 og 175. De andre sidene er rendret, men ikke gjennomgått.
 3. **Eksamensforelesningen** er gjennomgått for lysbildene 433–443. Resten av eksamensforelesningen for forelesning 12 er ikke gjennomgått.
-4. **Eksterne visualiseringer**: VisuAlgo og TUM-appleten er undersøkt, men ikke fullt ut. Galles, OpenDSA og Kateter er ikke undersøkt.
 5. **Eksamens- og øvingsoppgaver som ikke er med**: 2017 des. 5a (tegning uten fasit), øving 12 oppgave 17 og 21.
 6. **Pseudokode for Edmonds-Karp** finnes ikke i lysarkene, og det er ikke laget egen pseudokode.
 7. **Små figurer.** Under 375 px skaleres de to-panels figurene til ca. 0,5, og etikettene blir små. Eksamensfigurene som er 340 px brede har også små etiketter, for eksempel «3/5» i e24d-7. Figurene er ikke gjort større i denne runden.
@@ -146,4 +142,3 @@ Rollefarger, brikker, utregninger og symbolbruk følger visuell standard, avsnit
 - **Visuell kontroll** er gjort på hovedelementene og stikkprøver, ikke på alle steg og alle eksamenskort. Liggende iPad og 375 px er målt, ikke fotografert.
 - **Eksamens- og øvingsfigurer** er kontrollert automatisk for kutt og overlapp, men ikke visuelt.
 - **Pensum.** Premisset om at bare kjøretiden må kjennes er ikke riktig. Læringsmål Z6 krever at utregningen forstås. Utregningen i tema 7 er derfor beholdt, men kortet: tre mellomsteg, og tabellen har antall ganger, kostnad per gang og total kostnad. Ulikheten er `V − 1 ≤ E`, som gir `V + E ≤ 2E + 1`. Konklusjonen `O(V + E) = O(E)` er uendret.
-

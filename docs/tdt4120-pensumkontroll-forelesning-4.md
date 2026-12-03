@@ -86,11 +86,7 @@ Kontrollen er gjort 2026-11-29, etter at forelesning 4 er omarbeidet. Den følge
 - Mac-kodevinduene har algoritmenavnet som tittel, slik som i forelesning 1 og 3.
 - Kallstripen bruker samme farger for variablene som resten av simuleringen.
 - Mørk modus er kontrollert for alle simuleringene med overlapp- og kuttkontroll. Ingen overlapp eller kutt ble funnet.
-- Forelesning 4 er committet lokalt, i flere små commits. Ingenting er pushet, merget eller publisert.
 
 **Åpent**
 
-- Kateter: sidene for sortering i lineær tid lastes i Chrome, men undersøkelsesdelen og videoene for de enkelte algoritmene ble ikke funnet. Det brukes ikke som kilde i denne runden.
-- Visualgo sin Counting-Sort er ikke stabil. Den brukes ikke som mal.
 - Berkeley-demoen for Radix-Sort krever CalNet-innlogging, og den er ikke åpnet.
-- Galles-visualiseringene for Counting og Radix er JavaScript-baserte, og de ble bare vurdert som layoutinspirasjon.

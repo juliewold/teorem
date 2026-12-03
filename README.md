@@ -1,230 +1,86 @@
 # Teorem
 
-Teorem is a web application for organizing study material, notes, learning resources, and progress in one place.
+Teorem is a Norwegian-language learning platform for university courses. It
+brings course material, linked notes, exam practice, flashcards, and study
+progress into one workspace.
 
-The project is primarily developed for university studies and provides a structured way to organize subjects, topics, notes, concepts, exams, and other study resources.
+[Open Teorem](https://teorem.no/)
 
 ## Features
 
-Teorem includes functionality for:
+- Organize courses by semester and browse topics, lecture material, and resources.
+- Write structured notes with mathematical notation, code blocks, and links to
+  related concepts.
+- Study with flashcards, past exam questions, interactive algorithm
+  demonstrations, and lecture audio.
+- Track personal progress, plan study sessions, and save favorites.
 
-- Organizing subjects by semester and study year
-- Creating and reading structured study notes
-- Organizing content by topics and subtopics
-- Linking concepts directly inside notes
-- Viewing definitions, theorems, examples, and related concepts
-- Tracking progress through subjects and course content
-- Managing exam-related content and tasks
-- Working with flashcards and practice questions
-- Viewing PDFs and other study resources
-- Organizing educational videos and programming material
-- Searching across study content
-- Marking and accessing favorite content
-- Managing study content through admin pages
-- User authentication and user-specific data
+## Architecture
 
-## Tech Stack
+| Area | Location | Responsibility |
+| --- | --- | --- |
+| Web application | `src/` | React and TypeScript UI, Vite build, routes, and data access |
+| Learning material | `src/data/`, `public/lecture-audio/` | Course content, simulations, and audio assets |
+| Data and authentication | `database/`, `supabase/` | Supabase migrations, operational guides, and Edge Functions |
+| AI-assisted features | `backend/` | Django endpoints for supported note and concept workflows |
+| Verification | `tests/` | Node tests, browser fixtures, and isolated SQL and Supabase tests |
 
-The application is built with:
+The note editor uses Tiptap and KaTeX. Supabase provides authentication,
+PostgreSQL, and Storage. The web application is deployed to GitHub Pages by
+the workflow in `.github/workflows/deploy.yml`.
 
-- **React** – user interface
-- **TypeScript** – type-safe application development
-- **Vite** – development server and build tool
-- **React Router** – client-side routing
-- **Supabase** – authentication and database
-- **Tiptap** – rich-text note editor
-- **KaTeX** – mathematical notation
-- **Lowlight** – syntax highlighting
-- **Lucide React** – icons
-- **CSS** – styling and responsive layout
-- **GitHub Pages** – deployment
+## Local development
 
-## Project Structure
+Use Node.js 22.15 or newer and npm. From the repository root:
 
-The main application code is located in `src/`.
-
-```text
-src/
-├── assets/          # Images and other static assets
-├── components/      # Reusable UI components
-├── context/         # React context providers
-├── data/            # Static application data
-├── hooks/           # Custom React hooks
-├── lib/             # Library configuration
-├── pages/           # Application pages
-├── services/        # Data access and application services
-├── styles/          # Shared styles
-├── types/           # Shared TypeScript types
-└── utils/           # Utility functions
+```sh
+npm ci
 ```
 
-### Components
+Create an ignored `.env.local` for a development Supabase project:
 
-Components are grouped by functionality:
-
-```text
-components/
-├── auth/            # Authentication and protected routes
-├── common/          # Shared components
-├── concepts/        # Concept linking and concept UI
-├── exams/           # Exam-related components
-├── home/            # Home page components
-├── layout/          # Navigation and page layout
-├── lesson/          # Lesson components
-├── media/           # Media-related components
-├── notes/           # Note viewing and editing
-├── progress/        # Study progress tracking
-├── search/          # Search functionality
-└── subjects/        # Subject-related components
+```dotenv
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-publishable-key
 ```
 
-### Pages
+Vite exposes `VITE_*` values to the browser. Use the project's publishable
+(or legacy anon) key and keep privileged credentials on the server. See the
+[database guide](database/README.md) for setup and migrations.
 
-Pages represent the main routes and views of the application.
-
-The application currently contains pages for areas such as:
-
-- Home
-- Subjects
-- Notes
-- Concepts
-- Exams
-- Flashcards
-- PDFs
-- Videos
-- Programming
-- Calendar
-- Favorites
-- Profile
-- Settings
-- Admin tools
-
-### Services
-
-The `services/` directory separates data access and application logic from the UI.
-
-Services are currently organized around:
-
-```text
-services/
-├── concepts/
-├── exams/
-├── media/
-├── notes/
-├── practice/
-├── progress/
-├── search/
-├── study/
-└── subjects/
-```
-
-## Getting Started
-
-### Prerequisites
-
-Make sure you have Node.js and npm installed.
-
-You can verify the installation with:
-
-```bash
-node --version
-npm --version
-```
-
-### Installation
-
-Clone the repository and enter the project directory:
-
-```bash
-git clone https://github.com/juliewold/teorem.git
-cd teorem
-```
-
-Install the dependencies:
-
-```bash
-npm install
-```
-
-## Environment Variables
-
-The project uses Supabase for authentication and data storage.
-
-Create a `.env` file in the project root with the following variables:
-
-```env
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
-These values can be found in the Supabase project configuration.
-
-The `.env` file should not be committed to Git.
-
-## Running Locally
-
-Start the development server:
-
-```bash
+```sh
 npm run dev
 ```
 
-Vite will start a local development server and display the local URL in the terminal.
+Open the root URL printed by Vite. The application uses hash routes and the
+ordinary sign-in flow.
 
-## Available Scripts
+The Django backend is needed for AI-assisted workflows. Its dependencies
+are in `backend/requirements.txt`. See the
+[backend authentication guide](backend/AI_AUTH.md) for configuration and
+local verification.
 
-### Development
+## Verification
 
-```bash
-npm run dev
-```
-
-Starts the Vite development server.
-
-### Build
-
-```bash
+```sh
+npm test
 npm run build
-```
-
-Runs the TypeScript build and creates a production build using Vite.
-
-### Lint
-
-```bash
 npm run lint
 ```
 
-Runs ESLint across the project.
+For Django tests, install the backend dependencies in a Python virtual
+environment, then run:
 
-### Preview
-
-```bash
-npm run preview
+```sh
+cd backend
+python manage.py test ai concepts
 ```
 
-Locally previews the production build.
+See the [test guide](tests/README.md) for browser fixtures and isolated
+database tests. `npm run preview` serves the production build locally.
 
-### Deploy
+## Contributing
 
-```bash
-npm run deploy
-```
-
-Builds the application and deploys the contents of `dist/` using `gh-pages`.
-
-## Deployment
-
-The application is configured for deployment with GitHub Pages.
-
-Before deployment, the `predeploy` script automatically runs:
-
-```bash
-npm run build
-```
-
-The generated `dist/` directory is then deployed using `gh-pages`.
-
-## Development Status
-
-Teorem is under active development. Features, application structure, and data handling may change as the project continues to evolve.
+Read [AGENTS.md](AGENTS.md) for repository conventions. For updates to
+course material, consult the [TDT4120 module overview](docs/tdt4120-forelesninger.md)
+and its [pedagogical standard](docs/tdt4120-pedagogisk-standard.md).

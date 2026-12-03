@@ -1,4 +1,4 @@
-// Generert: samler eksamenskort og forelesninger i samme rekkefølge som i artifacten.
+// Register for eksamenskort og forelesninger.
 import { setRegistryProvider } from "./shared/registry-hook";
 import { EXAM_CARDS_PART_1 } from "./eksamen/lec1-eksamenskort";
 import { EXAM_CARDS_PART_2 } from "./eksamen/lec3-eksamenskort";

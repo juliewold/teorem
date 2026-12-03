@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (00-lec1-eksamenskort.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 // Eksamenskort for forelesning 1. Oppgavetekst er hentet fra eksamensfilene på Google Disk.
 // ownOptions: true betyr at svaralternativene er laget av meg (ikke fra eksamen).
 // Markup i tekst: [[farge:tekst]] gir farget tekst. Farger: blue, purple, teal, orange, pink, green, red.

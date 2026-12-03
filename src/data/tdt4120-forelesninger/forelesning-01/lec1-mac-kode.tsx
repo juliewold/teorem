@@ -1,6 +1,6 @@
 // @ts-nocheck
 // Mac-inspirert kodevindu for forelesning 1. Ny fil.
-// Vinduet er alltid mørkt (også i lys modus), som kodeblokkene i AlgoMonster-skjermbildene.
+// Kodevinduet har mørk bakgrunn i begge temaer.
 // Variabelfargene er de samme som i resten av forelesningen: i blå, j oransje, key lilla, A turkis, sum gul, n rosa.
 import * as React from "react";
 

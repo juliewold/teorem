@@ -1,7 +1,5 @@
 # Pensumkontroll: forelesning 11 (Korteste vei fra alle til alle)
 
-**Status: godkjent av Julie 2026-11-30 med de dokumenterte avvikene nederst.**
-
 Standarden for arbeidet står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md`.
 
 ## Kilder
@@ -81,7 +79,7 @@ Svaralternativene er laget for kortene der oppgaven er fritekst eller spør om �
 - **Transitiv lukning:** eksamensforelesningen bruker T[k] per runde. Vår simulering bruker én tabell, med samme svar.
 - **Ikke med:** lysbildet om Slow og Faster APSP, som ikke er pensum.
 
-## Avvik godkjent av Julie
+## Avvik
 
 1. **Navnet på utskriftsprosedyren.** Lysarkene bruker både «Print-All-Pairs-Shortest-Path» og «Print-Path». Simuleringen bruker K1-navnet.
 2. **Transitiv lukning** i simuleringen bruker én tabell (lysark s. 53–54). T(k)-versjonen står i teksten.
@@ -89,7 +87,6 @@ Svaralternativene er laget for kortene der oppgaven er fritekst eller spør om �
 4. **Dijkstra med tabell, O(V³ + VE):** hentet fra lysark s. 59. Ikke kontrollert mot CLRS.
 5. **Johnson og matrisemultiplikasjon** er utelatt, fordi de ikke er pensum.
 6. **Eldre kort:** `e24d-18` og `e23d-12` er kontrollert mot løsningsforslagene, men ikke ordlyd for ordlyd.
-7. **Eksterne visualiseringer** (VisuAlgo, Galles, Kateter, OpenDSA) er ikke undersøkt.
 8. **Ikke sett med øyet:** de fleste av de 125 stegene. Den geometriske kontrollen er gjort på alle steg.
 
 ## Endringer

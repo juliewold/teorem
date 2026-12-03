@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 13 (NP-kompletthet)
 
-**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik.** Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet).
+Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet).
 
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 24).
 
@@ -12,7 +12,7 @@ Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarde
 - **Eksamensforelesningen 2026** (student, bare bilder): sidene 500–514 er rendret og sett. Lysbildet «Skisse under antakelsen P ≠ NP» (side 510) tegner NPC som skjæringen av NP og NP-hard. Side 508 har Karp-reduksjonen med «x er en ja-instans ⇔ f(x) er en ja-instans». Side 514 er læringsmål N1–N6 for forelesning 14.
 - **Tidligere eksamener med løsningsforslag**: oppgavenumrene er kontrollert ved å rendere oppgavesiden. 2017 aug. side 4 (flyt er oppgave 9, P ⊆ co-NP er oppgave 10). 2024 aug. side 3 (Lurvik er oppgave 18). 2019 aug. side 3 (Gløgsund er oppgave 14). 2025 des. side 5 (K3,3, oppgave 20).
 - **Øving 13** (INGInious og `lf-13.pdf`): alle 22 spørsmål er lest.
-- **Lysark-PDF for inndelingen** (lokal fil `3.semester/Algdat/forelesn13.pdf`, 242 sider): side 5 er foreleserens egen inndeling: 1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet. Tekstlagene for alle sidene er lest med PDFKit. Inndelingen er rekkefølgen i Teorem.
+- **Lysark-PDF for inndelingen** (`forelesn13.pdf`, 242 sider): side 5 er foreleserens egen inndeling: 1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet. Tekstlagene for alle sidene er lest med PDFKit. Inndelingen er rekkefølgen i Teorem.
 
 ## Mengdediagrammene
 
@@ -102,7 +102,6 @@ Disse er gjort etter konkret tillatelse, og er dokumentert i pensumkontrollen fo
 1. **Lysark:** bare sidene 17, 21, 133, 145, 153 og 186 er sett som bilder. Resten er lest som tekst.
 2. **CLRS-figurer** i kapittel 34 er ikke sett som bilder. Definisjonene og øvelsene er lest som tekst.
 3. **Eksamensforelesningen:** bare sidene 500–514 er sett. Resten av forelesningen er ikke gjennomgått.
-4. **Eksterne visualiseringer** (VisuAlgo, OpenDSA, Kateter) er ikke undersøkt.
 5. **Lysarkets nummerering av læringsmål** (M1–M11) er annerledes enn pensumheftets. Pensumheftet er brukt.
 6. **co-NP og NP-mellomproblemer** er ikke tegnet i mengdediagrammene. Co-NP står i tabellen og i teksten. NP-mellomproblemer er bare nevnt, fordi det ikke finnes et konkret eksempel.
 7. **Lysarkets VERIFY-SHORT-PATH** bruker u = 3, v = 8, k = 3. Simuleringen bruker grafen fra side 69 med u = 1, v = 7, k = 4.

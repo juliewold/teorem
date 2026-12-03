@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (49-forside-oppstart.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { useLocation } from "react-router-dom";
 import { FL_BASE } from "./routes";

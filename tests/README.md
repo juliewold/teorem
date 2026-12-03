@@ -445,7 +445,7 @@ Manuelt: sett markøren i en LaTeX-kodeblokk og velg Formelblokk/Formel i tekst.
 Bruk `tests/callout-selection.html?manual` for manuell prøve: marker innhold, åpne Innholdsbokser, velg type, og bruk Cmd+Z. Markeringen skal flyttes én gang og formatering/formler skal beholdes.
 
 ### Theme consistency
-See `tests/theme-audit.md`. Run `node tests/theme-light-regression.mjs` to verify all migrated styles preserve original light colors/layout. Open `tests/theme-consistency.html`, click **Kjør kontrasttester**, and switch between the five representative views and themes. Uses isolated data-free previews; no Supabase writes.
+Run `node tests/theme-light-regression.mjs` to verify all migrated styles preserve original light colors/layout. Open `tests/theme-consistency.html`, click **Kjør kontrasttester**, and switch between the five representative views and themes. Uses isolated data-free previews; no Supabase writes.
 
 ## Import av studienotater
 
@@ -473,7 +473,7 @@ LaTeX-kilde kan ikke rekonstrueres. DOCX med Word-ligninger/andre elementer som
 konvertereren ikke støtter avvises med melding; bruk HTML med LaTeX-kilde.
 Mammoth bevarer semantisk dokumentstruktur, ikke Words sideoppsett.
 
-Kopiering fra ChatGPT varierer med nettleser og kopieringsmåte: utklippstavlen
+Kopiering fra eksterne kilder varierer med nettleser og kopieringsmåte: utklippstavlen
 kan inneholde bare tekst eller midlertidige/autentiserte bilde-URL-er, uten
 selve bildene. Disse URL-ene lastes ikke automatisk ned. Selvstendig HTML med
 innebygde bilder og LaTeX-kilde er den mest presise importmetoden; DOCX med

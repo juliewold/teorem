@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (23-algoritmebanken.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import { LVL } from "./levels";
 import { kjoretidRader, VARIABLER } from "./kjoretid";
 import { HV } from "./hvordan";

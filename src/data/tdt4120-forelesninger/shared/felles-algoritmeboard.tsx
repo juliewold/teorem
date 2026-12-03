@@ -1,4 +1,4 @@
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 // Plassering av elementer og klammer (colX, spanX), spiller-tilstand (useSteps) og AlgoBoard.
 // Flyttet hit fra felles-algoritmefigurer.tsx for å bryte importsyklusen med felles-simuleringer-clrs.tsx.
 import * as React from "react";

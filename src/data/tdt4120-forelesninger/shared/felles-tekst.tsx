@@ -1,4 +1,4 @@
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 // Rik tekst og formler (VB, TeX, rt). Flyttet hit fra felles-komponenter.tsx for å bryte importsykluser:
 // felles-asymptotisk-figur bruker rt, og felles-komponenter bruker AsymFig. Denne filen importerer ingenting fra shared.
 import * as React from "react";

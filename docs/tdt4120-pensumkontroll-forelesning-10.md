@@ -1,9 +1,6 @@
 # Pensumkontroll: forelesning 10 (Korteste vei fra én til alle)
 
-**Status: godkjent av Julie 2026-11-30 med de dokumenterte avvikene nederst.**
-
 **Visuell kvalitetssikring 2026-12-02:** gul boks bruker markup og rollefarger, sluttstegene viser endelige avstander, og vekter er oliven (`w`). Se `docs/visuell-standard-simulering.md`, avsnitt 37, for kontroller og gjenstående avvik.
-Pushet i branchen `fix/tdt4120-lecture-10-colour-consistency` som PR. Ikke merget.
 
 Standarden for arbeidet står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md`.
 
@@ -17,7 +14,6 @@ Standarden for arbeidet står i `docs/tdt4120-pedagogisk-standard.md`. Den visue
 - **CLRS 4. utgave**: figur 22.4 (Bellman-Ford) og 22.6 (Dijkstra) er rendret og sett. CLRS 22.1–22.5 er lest som tekst.
 - **Øving 10** med løsningsforslag (`lf-10.pdf`) og INGInious-oppgaven. Alle flervalgsoppgaver er lest mot løsningsforslaget. Refleksjonsoppgave 1 er ikke med. Oppgave 14 og 15 er kodeoppgaver, og er ikke med som kort.
 - **Tidligere eksamener 2016–2026** med løsningsforslag. Alle korte-vei-oppgaver er søkt opp, og kortene er kontrollert mot løsningsforslaget.
-- **Eksterne visualiseringer**: VisuAlgo (`/en/sssp`) og Galles' Dijkstra er åpnet. Stegene er ikke gjennomgått. OpenDSA og Kateter er ikke åpnet.
 
 ## Pensumdekning
 
@@ -118,7 +114,7 @@ Figurene i de tre siste kortene er gjenskapt med samme noder, kanter og vekter (
 - `registry.ts`: registrerer de nye kortene.
 - `oversikt.tsx`: forelesning 10 er gått over til målformatet med original ordlyd og lenker.
 
-## Avvik godkjent av Julie
+## Avvik
 
 Disse er ikke rettet. De er dokumentert, og de står for seg selv i denne forelesningen.
 
@@ -128,7 +124,6 @@ Disse er ikke rettet. De er dokumentert, og de står for seg selv i denne forele
 4. **Bellman-Ford-grafen er CLRS 22.4 (fem noder), ikke lysark 113/215 (seks noder).** Pseudokoden er den samme. Grafen er valgt fordi den er verifisert mot CLRS, og den viser negative kanter og en sti med fire kanter.
 5. **Kjøretiden for Bellman-Ford er Θ(VE)** der alle nodene kan nås. CLRS skriver O(VE).
 6. **Fibonacci-hauger er nevnt, ikke utledet.** Det forventes ikke at dere kan dem (J11).
-7. **Kateter og OpenDSA er ikke sett.** VisuAlgo og Galles er bare åpnet, ikke gjennomgått steg for steg.
 8. **Ikke vurderte oppgaver:** 2022 aug. 5, 2024 des. 190 og 2024 aug. 13.
 9. **Figurene til eksamenskortene er gjenskapt**, ikke kopiert fra eksamenssettet. De er ikke sammenlignet visuelt med originalen.
 10. **Algoritmebanken:** de fem oppføringene er åpnet, og stegtallene er kontrollert (RELAX 7, Bellman-Ford 52, DAG-SP 19, Dijkstra 19, PRINT-PATH 8). Den visuelle gjennomgangen av hver oppføring etter siste fargeendring er ikke gjort.

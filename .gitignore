@@ -33,3 +33,15 @@ __pycache__/
 # Local project handover
 /OVERLEVERING.md
 supabase/.temp/
+
+# Private notes, handovers, exports, and local credentials
+.env.*
+!.env.example
+/.private/
+/private-work/
+/work-notes/
+/chat-exports/
+/Teorem-private-work/
+*.local.md
+*.pem
+*.key

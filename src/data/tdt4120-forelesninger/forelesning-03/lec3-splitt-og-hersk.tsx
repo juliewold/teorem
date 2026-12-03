@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (22-lec3-splitt-og-hersk.jsx). Tema 2 og 6 ligger i lec3-rekurrenser.tsx. Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Tema 2 og 6 ligger i lec3-rekurrenser.tsx. Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
 import { CL } from "../shared/felles-algoritmefigurer";

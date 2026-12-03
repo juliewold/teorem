@@ -1,7 +1,5 @@
 # Pensumkontroll: forelesning 2a (Datastrukturer, støttestoff)
 
-**Status: godkjent av Julie 2026-11-30 med dokumenterte avvik.** Lokalt committet i små commits, ikke pushet. Forelesning 2b er ikke startet.
-
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md`.
 
 ## Struktur
@@ -21,7 +19,7 @@ Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarde
 - **Lysark `forelesn02a_kort.pdf`** (201 sider). Teksten er hentet med PDFKit. Sidene 94 (LIST-PREPEND), 102 (LIST-INSERT) og 188 (TABLE-INSERT) er rendret og sett som bilder. Pseudokoden i simuleringene er riktig. `if` og `NIL` forsvant bare i tekstuttrekket. Resten av lysarkene er kontrollert som tekst, ikke som bilder.
 - **Øving 2a.** INGInious-oppgavene (sandkasse) og løsningsforslaget `2a.pdf`. Oppgave 2–8 i løsningsforslaget er lest. Oppgave 5 og 6 (matriser) er brukt i nye øvingskort.
 - **Tidligere eksamener.** Alle 40 PDF-ene er tekstutrukket og søkt etter stakk, kø, hash, lenkede lister, dynamisk tabell og matrise. Kortene er kontrollert mot løsningsforslagene som er lest (se tabellen under).
-- **Ikke kontrollert i denne runden:** CLRS 4. utgave (sidene 460–463, 10.1, 11.1–11.3 og 17.4), VisuAlgo, OpenDSA og Kateter. Det skal gjøres før godkjenning.
+- **Ikke kontrollert:** CLRS, 4. utgave (s. 460–463, avsnitt 10.1, 11.1–11.3 og 17.4).
 
 ## Dekning av B1–B5
 

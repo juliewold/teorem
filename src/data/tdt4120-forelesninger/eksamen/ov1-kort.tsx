@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (09-ov1-kort.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 // ---------- Øving 1 som kort i samme format som eksamenskortene ----------
 // Oppgavene er fra øving 1 (INGInious). Fasit er fra løsningsforslaget lf-01 på Drive.
 // practice: true betyr at kortet er øving, ikke eksamen.

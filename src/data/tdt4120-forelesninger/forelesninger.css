@@ -1,4 +1,4 @@
-/* Generert fra TDT4120-artifactens styles.css. Alle regler er under .fl-root. */
+/* Stilreglene for forelesningsmodulen ligger under .fl-root. */
 .fl-root {color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .fl-root {scroll-padding-top:env(safe-area-inset-top,0px)}
 .fl-root {margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
