@@ -1,92 +1,84 @@
 # Pensumkontroll: forelesning 4 (Rangering i lineær tid)
 
-Kontrollen er gjort 2026-11-29, etter at forelesning 4 er omarbeidet. Den følger `docs/tdt4120-pensumkontroll-forelesning-1.md` og `docs/tdt4120-pensumkontroll-forelesning-3.md`.
+**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik (nederst).** Kontrollen følger `docs/tdt4120-pensumkontroll-forelesning-1.md` og `docs/tdt4120-pensumkontroll-forelesning-3.md`.
 
-**Kilder, i prioritert rekkefølge**
+## Kilder
 
-- Pensumheftet 2026: forelesning 4 (side 15 i heftet), læringsmål D1–D7 og Z1–Z10.
-- Lysark `forelesn04_kort.pdf`. Sidene 41, 98, 111, 129, 141 og 157 er rendret som bilder og sjekket mot pseudokoden. Andre sider er lest som tekst.
-- CLRS 4. utgave: kap. 8.1–8.4 (s. 207–220) og kap. 9.1–9.3 (s. 221–239). Brukt til å sjekke pseudokode og begreper. Teorem 8.1, 8.2, 8.3 og Lemma 8.3 er lest.
-- Øving 4 med løsningsforslag `lf-04.pdf`: alle 16 kort i `ov4-kort.tsx` og `lec4-kort.tsx` er kontrollert mot løsningen.
-- Eksamener med løsningsforslag: 2022 des. 15, 2023 des. 8, 2024 des. 2 og 10, 2025 des. 3, 2026 aug. 7. Alle seks kort er kontrollert.
-- Eksamensforelesningen (student) er ikke brukt som fasit.
+- **Pensumheftet 2026:** D1–D7 og Z1–Z10 (side v).
+- **Lysark `forelesn04_kort.pdf`:** alle 167 sider lest som tekst. Lokal kopi i `3.semester/Algdat`.
+- **CLRS 4. utgave:** lokal PDF. Kap. 8.1–8.4 (PDF-sider 227–248), kap. 9.1–9.3 (PDF-sider 249–262). Drive-kopien gir bare et utdrag til app. A, så den ble ikke brukt.
+- **Øving 4 med løsningsforslag `lf-04.pdf`:** alle oppgaver. Kortene i `ov4-kort.tsx` og `lec4-kort.tsx` er kontrollert mot løsningen.
+- **Eksamener 2016–2026 med løsningsforslag (lokale PDF-er):** alle oppgaver er søkt etter lecture 4-stoff. De relevante er lest, og dekningen står under.
 
-**Pensumstatus**
+## Pensumdekning
 
 | Mål | Status | Hvor |
 |---|---|---|
-| D1 Sorteringsgrensen | Dekket | Tema 1: beslutningstre for n = 3 med konkret input ⟨4, 9, 2⟩, og tabell for n!, lg n! og n lg n |
-| D2 Stabilitet | Dekket | Tema 1 (definisjon), tema 4 og tema 5 (stabilitet visuelt) |
-| D3 Counting-Sort | Dekket | Tema 4: A, C og B med identitetsmarkører (2′, 0′) |
-| D4 Radix-Sort | Dekket | Tema 5: aktivt siffer i tallboksen, og feilvariantene fra lysarkene (side 225 og 235) |
-| D5 Bucket-Sort | Dekket | Tema 6: bøtteindeks ⌊n · A[i]⌋, insertion-sort i bøtter, sammenslåing |
-| D6 Randomized-Select | Dekket | Tema 2: én side videre, rangen oppdateres (i − k) |
-| D7 Select | Dekket, statisk | Tema 3: grupper på fem, medianer og median av medianer. Ingen steg-for-steg-simulering, slik lysarket gjør. Pensum krever ikke grundig forståelse |
-| Z1–Z10 | Dekket | Tema 8 og oppgavene i hvert tema |
+| Z1 Problemdefinisjon | Dekket | Tema 1: «Problemet» |
+| Z2 Tilleggskrav | Dekket | Tema 4 (heltall i lite område), tema 5 (siffer, stabil subrutine), tema 6 (uniform i [0, 1)) |
+| Z3 Steg for steg | Dekket | Simuleringer for alle algoritmene |
+| Z4 Korrekthet | Dekket | Counting: stabilitet. Radix: stabilitet gjennom sifrene. Bucket: bøttene er i rekkefølge. RS og Select: én side videre. Nedre grense: beslutningstre |
+| Z5 Styrker og svakheter | Dekket | Counting krever lite k, Radix krever stabil subrutine, Bucket krever uniform input, RS har Θ(n²) i verste tilfelle |
+| Z6 Kjøretid forklart | Dekket | Utregning for Counting, Radix, Bucket og RS. Select er ikke utledet, fordi pensum ikke krever det |
+| Z9 og Z10 | Dekket | Input og returverdi i hver kallstripe |
+| D1 Sorteringsgrensen | Dekket | Beslutningstre for ⟨4, 9, 2⟩. Utdyping: n! ≥ (n/2)^(n/2) gir Ω(n lg n) uten Stirling |
+| D2 Stabilitet | Dekket | Tema 1 (eksempel), tema 4 og 5 |
+| D3 Counting-Sort | Dekket | Tema 4: kjøretid, stabilitet og retningen i løkken |
+| D4 Radix-Sort | Dekket | Tema 5: stabil subrutine forklart gjennom sifrene. Feilvariantene fra lysarkene vises |
+| D5 Bucket-Sort | Dekket | Tema 6: forventet Θ(n) utledet med E[nᵢ] = 1 og E[nᵢ²] = 2 − 1/n (CLRS 8.4, likning 8.3) |
+| D6 Randomized-Select | Dekket | Tema 2: intuisjon (midterste halvdel gir høyst ¾) og forventningsanalyse ved substitusjon |
+| D7 Select | Dekket, statisk | Tema 3: grupper på fem, median av medianer, og de k minste (Select på det k-te, deretter Partition-Around). Ingen simulering, som i lysarkene |
 
-**Pseudokode**
+## Eksamen og øving
 
-- Counting-Sort, Radix-Sort og Bucket-Sort følger lysarkene linje for linje. Bucket-Sort har linje 8 og 9 fra side 162 i lysarket.
-- Randomized-Select følger lysark side 41: `RS(A, p, r, i)`, `Rand-Partition`, `k = q − p + 1`, og `RS(A, q + 1, r, i − k)`.
-- Lysarket bruker `Rand-Sel` på side 31–33 og `RS` på side 41–53. Koden bruker `RS`, og avviket står her.
-- Select er gjengitt med lysarkets linjer 12–18 (side 109). Linjene 1–11 vises ikke i lysarkene, og simuleringen er statisk.
-- Beslutningstreet har ingen pseudokode i lysarkene. Kodevinduet viser reglene for treet.
+| Oppgave | Dekning |
+|---|---|
+| 2016 des. 8, forventet kjøretid til hvert kall til Insertion-Sort i bøttene | Kort `e16d-8` (tema 6) |
+| 2017 des. 1c, RS i verste tilfelle | Dekket i tema 2 |
+| 2017 des. 1d, rekkefølge i Radix-Sort | Dekket i tema 5 |
+| 2019 aug. 6 %4, stabilitet og løkkeretning i Counting-Sort | Dekket av `o4-10` (samme svar) og `e24a-3` |
+| 2020 aug. 1, de k største tallene | Kort `e20a-1` (tema 3) |
+| 2021 des. 1, definisjon av stabil sortering | Dekket av `o4-2` (samme spørsmål) |
+| 2022 des. 15, Lurviks Randomized-Select | Kort `e22d-15` |
+| 2023 aug. 5 %5, krav til input til Counting-Sort | Dekket i tema 4 |
+| 2023 des. 5c, k i Counting-Sort | Dekket i tema 4 |
+| 2023 des. 8, RS som finner de k minste | Kort `e23d-8` |
+| 2024 aug. 3, løkke fra n ned til 1 | Kort `e24a-3` (tema 4) |
+| 2024 des. 2, antagelser til Bucket-Sort | Kort `e24d-2` |
+| 2024 des. 10, nedre grense | Kort `e24d-10` |
+| 2025 des. 3, Counting-Sort mot Merge-Sort | Kort `e25d-3` |
+| 2026 aug. 7, Radix-Sort etter andre runde | Kort `e26a-7` |
+| 2020 nov. 4 og 2024 aug. 20 | Hører til andre forelesninger (trær og splitt og hersk) |
 
-**Kontroll av kortene**
+**Duplikatsjekk.** Fem eksamensoppgaver manglet kort. Tre er lagt til. To ble ikke lagt til, fordi spørsmålene allerede finnes: 2019 aug. 6 %4 er dekket av `o4-10`, og 2021 des. 1 er dekket av `o4-2`. Eksamensbanken har ingen kort med de samme ID-ene.
 
-- Øving 4: alle 16 kort stemmer med `lf-04`. Oppgave 11, 17, 19 (Python) og 21–23 (datastrukturer og CLRS uten løsning) er utelatt, med begrunnelse i kortfilen.
-- Eksamenskort: `e26a-7`, `e25d-3`, `e24d-2`, `e24d-10`, `e22d-15` og `e23d-8` stemmer med løsningene. Ingen tekst er endret.
+Øving 4: alle kort stemmer med `lf-04`. Oppgave 11, 17 og 19 (Python) og 21–23 (datastrukturer og CLRS uten løsning) er utelatt, med begrunnelse i kortfilen.
 
-**Endringer i denne runden**
+## Simuleringer
 
-- Forelesning 4 er bygget på nytt med fem simuleringer: beslutningstre, Randomized-Select, Counting-Sort, Radix-Sort og Bucket-Sort. Select er en statisk figur.
-- Teksten i tema 1 sa at hver sammenligning halverer mulighetene. Det er rettet: ett ja/nei-spørsmål deler mulighetene i to, men delene kan være ulike.
-- Randomized-Select bruker fem elementer: ⟨5, 2, 4, 1, 3⟩, i = 4. Tre kall viser at rangen går fra 4 til 2, og fra 2 til 2 i venstre del. Den andre siden forkastes og vises grå.
-- Radix-Sort bruker ⟨457, 329, 451, 839⟩. 451 og 457 har samme to første siffer, så stabiliteten må være på plass for å få riktig rekkefølge.
-- Simuleringene er kontrollert med en generator som kjører alle steg, og med en nettleserkontroll for overlapp og kutting på 1180 × 820 (lys modus) og 1440 × 900 (mørk modus). Overlapp i Radix-Sort var overgangsanimasjoner, og de forsvant med animasjonen av.
+- **Randomized-Select** (`RS(A, 1, 5, 4)`): sporet for hånd. Pivotene 2, 4 og 3 gir rang 4 → 2 → 2, og svaret er 4. Verste tilfelle (`[1..5]`, i = 5) gir fem kall og svaret 5.
+- **Counting-Sort:** utdata ⟨0, 0′, 1, 2, 2′, 3⟩, og tellingene stemmer.
+- **Radix-Sort:** riktig ⟨329, 451, 457, 839⟩. Feil retning ⟨451, 457, 329, 839⟩. Ustabil subrutine ⟨329, 457, 451, 839⟩. Alle regnet for hånd.
+- **Bucket-Sort:** utdata stemmer. Verste tilfelle (alle tall i én bøtte) stemmer.
+- **Beslutningstreet for ⟨4, 9, 2⟩:** alle seks løv er konsistente med sammenligningene.
 
-**Oversikt og undervisningsdybde (runde 2)**
+## Endringer i denne godkjenningsrunden
 
-- Oversiktssiden har nå læringsmålene D1–D7 med original ordlyd, nummer, prioritet (! på D1 og D4), og lenke til temaet. Den gamle begrepslisten er fjernet for forelesning 4. Dette er den nye standarden, beskrevet i `docs/tdt4120-pedagogisk-standard.md`.
-- Skrivemåten i pensumheftet er beholdt. Det betyr «lgn» i D1, som står i pensumheftet.
-- Select (D7): den tekniske utdypingen er tatt bort fra hovedteksten. Pseudokoden ligger i et sammenleggbart felt, og den rekursive utregningen av kjøretiden er fjernet. Pensum krever bare at Select finner det i-te minste i O(n), og at den kan brukes til de k minste elementene.
-- Teksten «Må kunne til eksamen» i tema 1 er fjernet, fordi målene nå står på oversikten.
-- Randomized-Select og de andre algoritmene har fortsatt utledningene i sammenleggbare felt (`Utregning: …`).
-- Counting-Sort: formlene i de gule boksene bruker tallbokser og indekspiller, slik som i Insertion-Sort. Fargene er de samme som i figuren og variabelpanelet.
-- Visuell kontroll i lys og mørk modus: overlappskontroll for alle steg i alle fem simuleringene, på 1180 × 820 og 1440 × 900. Ingen overlapp eller kutting ble funnet.
+- **Tema 1:** problemdefinisjon (Z1). Utdyping av Ω(n lg n) uten Stirling. Stabil/ustabil-eksempelet har fått mørk bakgrunn og tekstfarger som matcher figuren.
+- **Tema 2:** intuisjon og riktig forventningsanalyse. Den forenklede T(n) = T(n/2) + n er merket som idealisering. Verste tilfelle-advarselen viste rå `$`, og er rettet.
+- **Tema 3:** de k minste er forklart. Figurteksten er rettet der i er lik pivotens rang. Kort `e20a-1` er lagt til.
+- **Tema 4:** forover-løkke gir ustabil sortering. Kort `e24a-3` er lagt til.
+- **Tema 5:** stabilitet forklart gjennom sifrene (Z4).
+- **Tema 6:** korrekthet (bøttene er i rekkefølge), utledning av forventet Θ(n), og kort `e16d-8`.
+- **Tema 8:** overskriftene for Beste, Gjennomsnittlig og Verste bruker variablene.
+- **Kontrast i mørk modus:** målt med skript for temaene 1–8. Brikkefargene for grønn og oransje er mørkere. Variabelnavnene i variabelpanelet og linjenummeret i kodevinduet er rettet.
+- **Delte filer:** `forelesninger.css` har fått `--on-accent`, slik at aktive temaknapper har mørk tekst i mørk modus. Lysmodus-tokenene `--v-r`, `--v-d`, `--v-A` og `--teal` er mørkere, for at teksten skal nå 4,5:1. Fargetonene er beholdt.
 
-**Pedagogisk runde 3 (hva, hvorfor, hvordan)**
+## Dokumenterte avvik
 
-- Hvert tema starter med en statisk figur som viser hva algoritmen løser: konkret input, spørsmål og output. Eksempelet for Randomized-Select er ⟨5, 2, 4, 1, 3⟩ og «det fjerde minste», med svar 4. Figurene ligger i `lec4-intro.tsx`.
-- Beslutningstreet har ikke lenger kodevindu. Hver node viser de to tallene som sammenlignes, grenen som følges, og rekkefølgen i løvet.
-- Teksten er kortet ned. Punktlister og definisjonslister er fjernet, og begrepene forklares i figurene. Tabellen over variablene i Counting-Sort er fjernet, fordi variablene vises i variabelpanelet.
-- «Må kunne til eksamen»-blokken i tema 1 er fjernet, fordi målene står på oversikten. Select-teksten gjentar ikke lenger målet.
-- Counting-Sort har tallbokser og indekspiller i de gule forklaringene, slik som i Insertion-Sort.
-- Overlappskontroll er kjørt på nytt i lys og mørk modus for beslutningstreet og Randomized-Select. Ingen overlapp ble funnet.
-
-**Trimming (runde 4)**
-
-- Figurene for «hva» er fjernet. Hvert tema starter nå med én konkret setning før simuleringen.
-- Sorteringsgrensen er et statisk beslutningstre for ⟨4, 9, 2⟩, og simuleringen er fjernet. Figuren viser de to tallene i hver node, den følgte stien og løvet 2, 4, 9. Teksten viser 3! = 6, to sammenligninger gir 4 utfall, og tre gir 8 ≥ 6. Tabellen over n!, lg n! og n lg n er i en sammenleggbar utdyping.
-- Randomized-Select har én simulering, Treg-figuren for halvering og den sammenleggbare utregningen. Den dobbelte utregningen er fjernet.
-- Select har én setning, den statiske figuren og den sammenleggbare pseudokoden.
-- Radix-Sort, Bucket-Sort og Counting-Sort har én setning og simuleringen, samt sammenleggbar kjøretid og eksamen. Stabilitet er én setning.
-- Eksamensrepetisjonen har tabellen over algoritmene og formlene. Fremgangsmåter er fjernet, fordi de gjentok simuleringene.
-- Øving 4 har én setning om hva som er utelatt.
-
-**Nybegynnergjennomgang (runde 5)**
-
-- Hver algoritmesimulering har nå en kallstrip med kallet, parametere, variabler, hovedidé og returverdi. Variabelpanelet forklarer hver variabel der den brukes.
-- Randomized-Select har et oppsettssteg: RS(A, 1, 5, 4), og svaret 4 vises før partisjonen starter.
-- Begreper som brukes første gang, forklares der de står: pivot, rang, partisjon, siffer, bøtte, lineær tid, i forventning, [0, 1), lg og Ω.
-- Pseudokodevinduet har tittelen «gul linje er steget», slik at det er tydelig hvordan simuleringen henger sammen med pseudokoden.
-
-**Avslutning (runde 6)**
-
-- Mac-kodevinduene har algoritmenavnet som tittel, slik som i forelesning 1 og 3.
-- Kallstripen bruker samme farger for variablene som resten av simuleringen.
-- Mørk modus er kontrollert for alle simuleringene med overlapp- og kuttkontroll. Ingen overlapp eller kutt ble funnet.
-
-**Åpent**
-
-- Berkeley-demoen for Radix-Sort krever CalNet-innlogging, og den er ikke åpnet.
+1. **Select er en statisk figur**, uten steg-for-steg-simulering. Lysarkene har heller ingen simulering av Select (lysark s. 111).
+2. **Lysmodus i andre forelesninger:** etter token-endringen er det fortsatt kontrastavvik i forelesning 7 (grått `--muted` på teal-bakgrunn, og grønn `#16a34a` i Best/Gjennomsnittlig) og forelesning 10 (olivengrønn `w`, gull `π`). Disse fargene er ikke delte tokens, og er ikke rettet her.
+3. **Lysmodus i forelesning 4:** tabellen i tema 8 har «Beste» i `--green` (4,43:1 på lys bakgrunn).
+4. **Mobil (375 px) er ikke kontrollert** i denne godkjenningsrunden.
+5. **Berkeley-demoen** for Radix-Sort krever CalNet-innlogging, og er ikke åpnet.
+6. **Lysarkets sider 92–167** er lest som tekst, uten visuell kontroll av hver side.
