@@ -1,6 +1,6 @@
 # TMA4240: indeks over «Tabeller og formler i statistikk» (Akademika)
 
-Intern arbeidsindeks. Den brukes til å knytte formelbokoppslag til temasidene i Studienotater. Ingen formelbokinnhold er kopiert her: formlene står som korte faktaforklaringer og presise henvisninger. Hele boka skal ikke publiseres.
+Intern arbeidsindeks. Den brukes til å knytte formelbokoppslag til temasidene i Teorem. Ingen formelbokinnhold er kopiert her: formlene står som korte faktaforklaringer og presise henvisninger. Hele boka skal ikke publiseres.
 
 **Sidetall:** PDF-sidene i de fire delfilene er merket med det trykte sidetallet i bunnen. Sidetallet er kontrollert visuelt for alle 39 sider (rendret med PDFKit og lest som bilde). Filen `s30-39` har side 30 to ganger. Begge er samme side.
 

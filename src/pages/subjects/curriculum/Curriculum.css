@@ -1,4 +1,4 @@
-/* Curriculum workspace: Studienotater tokens, layout inspired by a reading compendium. */
+/* Curriculum workspace: Teorem tokens, layout inspired by a reading compendium. */
 .curriculum-page.site-container { max-width: 900px; margin-inline: auto; padding-block: 32px 72px; color: var(--app-text, #29252f); line-height: 1.65; overflow-wrap: anywhere; }
 .curriculum-page-header { padding-bottom: 18px; border-bottom: 1px solid var(--app-border, #e6dfed); }
 .curriculum-label, .curriculum-section-label { margin: 0 0 6px; font-size: .76rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--app-accent, #7c3aed); }

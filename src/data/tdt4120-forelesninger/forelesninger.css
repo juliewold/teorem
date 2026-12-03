@@ -58,7 +58,7 @@
 .fl-root :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .fl-root .muted { color: var(--muted); }
 .fl-root .small { font-size: 0.9rem; }
-/* Bredden følger innholdsområdet i Studienotater (som endrer seg når sidepanelet er åpent), ikke vinduet. */
+/* Bredden følger innholdsområdet i Teorem (som endrer seg når sidepanelet er åpent), ikke vinduet. */
 .fl-root .wrap { width: 100%; max-width: 100%; margin: 0 auto; }
 .fl-root .text-col { max-width: 920px; }
 .fl-root .c-blue { color: var(--blue); font-weight: 700; }

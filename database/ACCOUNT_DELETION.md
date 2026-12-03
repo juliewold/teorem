@@ -229,9 +229,9 @@ does not add FKs or reclassify existing rows.
    key instead. These override the injected legacy defaults; store the secret
    only in the Edge Function secrets manager. The handler sends modern secret
    keys in `apikey`, not as Bearer JWTs.
-5. Configure `ACCOUNT_DELETION_ORIGINS=https://juliewold.github.io` (origins only,
-   no `/studienotater/` path). For local isolated testing use
-   `http://localhost:5173`; `ACCOUNT_DELETION_ALLOW_LOCAL=true` permits HTTP only
+5. Configure `ACCOUNT_DELETION_ORIGINS=https://teorem.no` (origins only, with no path).
+   For local isolated testing use `http://localhost:5173`.
+   `ACCOUNT_DELETION_ALLOW_LOCAL=true` permits HTTP only
    to local Supabase hosts (`localhost`, `127.0.0.1`, `kong`,
    `host.docker.internal`). **Do not enable this local flag in production.**
 6. The checked-in `supabase/config.toml` sets `verify_jwt=false` for this function
@@ -365,7 +365,7 @@ old personal rows without evaluating the deletion request.
 Verified with Supabase CLI **2.122.0**, the experimental **native runtime** on
 macOS Apple silicon, real local PostgreSQL 17.11, Auth, Storage, REST and Edge
 Runtime. Docker is not required for this supported native setup. All services
-used a fresh `/tmp/studienotater-account-integration-*` project/data directory,
+used a fresh `/tmp/teorem-account-integration-*` project/data directory,
 locally generated keys and a stripped environment. No production `.env`, keys,
 accounts, schema dump or database connection were used. No remote deployment
 was performed. The minimal application schema is synthetic, not proof of
@@ -432,9 +432,9 @@ a fresh stack for each run.
 Then run these modes in order, replacing the path with the printed test root:
 
 ```sh
-node tests/account-deletion.integration.mjs /tmp/studienotater-account-integration-<id> verify-ui
-node tests/account-deletion.integration.mjs /tmp/studienotater-account-integration-<id> verify-auth
-node tests/account-deletion.integration.mjs /tmp/studienotater-account-integration-<id> verify-rollback-auth
+node tests/account-deletion.integration.mjs /tmp/teorem-account-integration-<id> verify-ui
+node tests/account-deletion.integration.mjs /tmp/teorem-account-integration-<id> verify-auth
+node tests/account-deletion.integration.mjs /tmp/teorem-account-integration-<id> verify-rollback-auth
 ```
 
 `verify-ui` compares against the baseline saved by `run`. `verify-auth` performs
@@ -462,7 +462,7 @@ concrete schema incompatibility is identified.
   both users, shared note content and Storage are unchanged and no pending guard
   rows remain. The successful case verifies classified note attribution is
   cleared while note content and the other user's data remain intact.
-- Vite `/studienotater/tests/account-deletion.html`: mocked UI tests. Outbound
+- Vite `/tests/account-deletion.html`: mocked UI tests. Outbound
   fetches are blocked; no real accounts or files are modified.
 - `npm run build`, scoped ESLint, existing private Storage and AI token regressions.
 
@@ -477,7 +477,7 @@ Sources: [Supabase user data/deletion](https://supabase.com/docs/guides/auth/man
 Local flag checks: `node --experimental-vm-modules tests/account-deletion-flag.mjs`.
 For isolated enabled UI interaction tests only, start Vite with
 `VITE_ACCOUNT_DELETION_ENABLED=true npm run dev` and open
-`/studienotater/tests/account-deletion.html`. The local integration runner sets
+`/tests/account-deletion.html`. The local integration runner sets
 this flag only in its temporary frontend environment. Neither command changes
 GitHub variables or production flags. For a local enabled production build,
 use `VITE_ACCOUNT_DELETION_ENABLED=true npm run build`; this does not deploy it.

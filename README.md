@@ -1,12 +1,12 @@
-# Studienotater
+# Teorem
 
-Studienotater is a web application for organizing study material, notes, learning resources, and progress in one place.
+Teorem is a web application for organizing study material, notes, learning resources, and progress in one place.
 
 The project is primarily developed for university studies and provides a structured way to organize subjects, topics, notes, concepts, exams, and other study resources.
 
 ## Features
 
-Studienotater includes functionality for:
+Teorem includes functionality for:
 
 - Organizing subjects by semester and study year
 - Creating and reading structured study notes
@@ -136,8 +136,8 @@ npm --version
 Clone the repository and enter the project directory:
 
 ```bash
-git clone <repository-url>
-cd studienotater
+git clone https://github.com/juliewold/teorem.git
+cd teorem
 ```
 
 Install the dependencies:
@@ -227,4 +227,4 @@ The generated `dist/` directory is then deployed using `gh-pages`.
 
 ## Development Status
 
-Studienotater is under active development. Features, application structure, and data handling may change as the project continues to evolve.
+Teorem is under active development. Features, application structure, and data handling may change as the project continues to evolve.

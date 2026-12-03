@@ -1,6 +1,6 @@
 # TMA4240 Statistikk: intern pensumdekning
 
-Intern oversikt som kobler pensum, emnematrise og øvinger til de 11 temasidene i Studienotater (Supabase-topics for `tma4240`). Kilder: NTNU-wikiens pensumside og emnematrise (hentet 10.11.2026), STACK-forsøksgjennomgang 1–13 og skriftlige innleveringer 1–6 (lokale PDF-er).
+Intern oversikt som kobler pensum, emnematrise og øvinger til de 11 temasidene i Teorem (Supabase-topics for `tma4240`). Kilder: NTNU-wikiens pensumside og emnematrise (hentet 10.11.2026), STACK-forsøksgjennomgang 1–13 og skriftlige innleveringer 1–6 (lokale PDF-er).
 
 Ingen formelbokinnhold er gjengitt her. Formelbokhenvisninger skal kontrolleres mot den fysiske boka.
 
@@ -47,7 +47,7 @@ Tema-ID-ene er Supabase-topics for `tma4240`. Rekkefølgen under er emnematrisen
 | 10 | Hypotesetesting | `998f5ead-0534-41d2-953a-c694535ec22b` | Kap 10.1–10.4, 10.5 (delvis), 10.6, 10.7 (delvis), 10.8, 10.10 (delvis), 16.1, E 3.1–3.4, 4.2 | 43–44 | Hypoteser og testobservator; Type I/II; P-verdi; Valg av testobservator; KI og tosidig test; Teststyrke; Hypotesetest og valg av n; Fortegnstesten; To-utvalg permutasjonstest | ES 10–11, Skr. 5 |
 | 11 | Enkel lineær regresjon | `b58edd9e-9b6d-40a7-a4e3-a0b47ed63683` | Kap 11.1–11.6, 11.10 (fra residualplott) | 45–46 | MK-metoden; SME; Egenskaper til estimatorene; Residualer og residualplott; Inferens; Prediksjon | ES 12–13, Skr. 6 |
 
-Stokastisk simulering har ingen eget tema i emnematrisen (ingen temaside), men er et eget tema i Studienotater. Behold det.
+Stokastisk simulering har ingen eget tema i emnematrisen (ingen temaside), men er et eget tema i Teorem. Behold det.
 
 ## 3. Gap og tvetydigheter
 

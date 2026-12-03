@@ -456,9 +456,9 @@ Forelesning 1, 2a, 2b, 3 og 4 er godkjent av Julie. Forelesning 5 starter i en n
 9. Dokumentasjon: status, godkjenning og restpunkter oppdateres i dette dokumentet.
 
 **Tekniske forutsetninger:**
-- Fast utviklingsserver: port **5180** (`.claude/launch.json` bruker samme port). Base er `/studienotater/`, for eksempel `http://localhost:5180/studienotater/#/fag/tdt4120/forelesninger/f7/0`.
-- Start serveren med `npx vite --port 5180 --strictPort --host 127.0.0.1` i prosjektmappen, eller bruk launch-konfigurasjonen «studienotater».
-- Nye Claude-chatter skal først sjekke om serveren svarer (`curl -sI http://localhost:5180/studienotater/`) og gjenbruke den. Ikke start en ny server på annen port. Port 5177 og 5176 er utgått.
+- Fast utviklingsserver: port **5180** (`.claude/launch.json` bruker samme port). Base er `/`, for eksempel `http://localhost:5180/#/fag/tdt4120/forelesninger/f7/0`.
+- Start serveren med `npx vite --port 5180 --strictPort --host 127.0.0.1` i prosjektmappen, eller bruk launch-konfigurasjonen «teorem».
+- Nye Claude-chatter skal først sjekke om serveren svarer (`curl -sI http://localhost:5180/`) og gjenbruke den. Ikke start en ny server på annen port. Port 5177 og 5176 er utgått.
 - Kvalitetskontroll: `npx eslint src/data/tdt4120-forelesninger/...` (0 feil). `npm test` (100 tester).
 - Pensumtekst: `scripts/tdt4120/pdfdump.swift` kompileres til scratchpad (`swiftc -O scripts/tdt4120/pdfdump.swift -o <scratchpad>/pdfdump`). Pensumheftet og lysarkene ligger lokalt i `/Users/juliewold/3.semester/Algdat/` (`pensumhefte.pdf`, `forelesnNN_kort.pdf`).
 - Kjente delte komponenter: `AsymFig` (`shared/felles-asymptotisk-figur.tsx`) brukes også av eksamenskort i andre forelesninger. Endringer der må ta hensyn til dem.
@@ -2737,7 +2737,7 @@ Julie har godkjent forelesning 5. Ingen endringer skal gjøres i forelesningen v
 - Farger i nettleseren er kontrollert med `getComputedStyle`: u er sky (rgb 2, 132, 199), v indigo (79, 70, 229), d oransje (217, 119, 6) og π lilla (124, 58, 237). Det globale fargeoppsettet er ikke endret.
 - Feilen som ble funnet: den globale regelen `.fl-root svg text { fill }` overstyrte fargeattributtene. Tekstfargene er nå satt inline.
 - Responsivt: 375 px gir ingen horisontal overflødighet. Knappene ligger innenfor bredden. Desktop 1280 × 900 viser figur, pseudokode, variabelpanel og gul boks samtidig.
-- Lenke for gjennomgang: http://localhost:5180/studienotater/#/fag/tdt4120/forelesninger/f10/2
+- Lenke for gjennomgang: http://localhost:5180/#/fag/tdt4120/forelesninger/f10/2
 
 **Faglig innhold:**
 - Under DAG-Shortest-Paths er det lagt inn J10-oppbygningen fra lysark 30–57: rekurrensen, første forsøk, behovet for topologisk rekkefølge, grunntilfellet, og valget av forgjenger.
@@ -2825,7 +2825,7 @@ Denne rekkefølgen gjelder for alle forelesninger og alle simuleringer, og den o
 - Indekser står i fargede sirkler under elementene, og de samme indeksene brukes i koden.
 - Tids- og minnekompleksitet står som etiketter på skjermen.
 
-**Hva vi bruker av dette:** farger som er konsekvente mellom figur, variabelpanel og kode; variabelverdier vist i figuren; én kort forklaring per steg; indekser og noder merket likt som i kode. Vi kopierer ikke mørkt design. Studienotaters lys- og mørk modus beholdes.
+**Hva vi bruker av dette:** farger som er konsekvente mellom figur, variabelpanel og kode; variabelverdier vist i figuren; én kort forklaring per steg; indekser og noder merket likt som i kode. Vi kopierer ikke mørkt design. Teorems lys- og mørk modus beholdes.
 
 **Praktiske eksempler:** der det gir pedagogisk mening, introduseres algoritmen med et enkelt problem, for eksempel steder koblet med veier der kantvektene er avstand eller kostnad. Den samme grafen brukes til pseudokoden og fremgangsmåten. Dette er ikke gjort ennå for forelesning 10.
 

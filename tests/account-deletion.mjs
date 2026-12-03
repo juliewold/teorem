@@ -15,7 +15,26 @@ async function load(path, globals={}, dependencies={}) {
  await mod.evaluate();return mod.namespace;
 }
 const {createDeleteAccountHandler}=await load('supabase/functions/delete-account/handler.ts');
-const config={url:'https://project.invalid',publicKey:'public-test-key',secretKey:'server-only-test-secret',enabled:true,origins:['https://juliewold.github.io']};
+async function preflightStatus(origin, configuredOrigins) {
+ let serve;
+ await load('supabase/functions/delete-account/index.ts', {
+  Deno: {
+   env: {get: name => name === 'ACCOUNT_DELETION_ORIGINS' ? configuredOrigins : undefined},
+   serve: handler => { serve = handler; },
+  },
+ }, {'./handler.ts': {createDeleteAccountHandler: config => createDeleteAccountHandler(config, async () => {
+  assert.fail('CORS preflight must not contact Supabase');
+ })}});
+ const response = await serve(new Request('https://edge.invalid/delete-account', {
+  method: 'OPTIONS', headers: {Origin: origin},
+ }));
+ return response.status;
+}
+assert.equal(await preflightStatus('https://teorem.no'),204);
+assert.equal(await preflightStatus('https://juliewold.github.io'),403);
+assert.equal(await preflightStatus('https://override.invalid','https://override.invalid'),204);
+assert.equal(await preflightStatus('https://teorem.no','https://override.invalid'),403);
+const config={url:'https://project.invalid',publicKey:'public-test-key',secretKey:'server-only-test-secret',enabled:true,origins:['https://teorem.no']};
 let calls=[];let authStatus=200;let user={id,is_anonymous:false};let rpcStatus=204;let rpcMessage='unknown';let deleteStatus=200;let throwDelete=false;let absenceStatus=404;let absenceBody={code:'user_not_found'};let throwAbsence=false;
 const transport=async(url,init)=>{
  calls.push({url,init});assert.equal(init.redirect,'error');assert.ok(init.signal);

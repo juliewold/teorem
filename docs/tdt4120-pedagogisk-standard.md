@@ -1,6 +1,6 @@
 # TDT4120: pedagogisk standard, struktur og arbeidsrutiner
 
-Denne filen er grunnlaget for TDT4120-forelesningene i Studienotater. En ny chat skal kunne fortsette ut fra denne filen og
+Denne filen er grunnlaget for TDT4120-forelesningene i Teorem. En ny chat skal kunne fortsette ut fra denne filen og
 dokumentene den viser til. Les dem i denne rekkefølgen:
 
 1. Denne filen: prinsipper, struktur, kilder, rutiner og sjekkliste.
@@ -224,7 +224,7 @@ Dokumenter kontrollen i `docs/`. Pensumkontrollen skal ikke ligge i selve lærem
 
 ## Kateter: valgfri inspirasjon
 
-Julie bruker Kateter (`https://kateter.no/kurs/algdat`) samtidig som hun går gjennom Studienotater. Kateter er laget av studenter.
+Julie bruker Kateter (`https://kateter.no/kurs/algdat`) samtidig som hun går gjennom Teorem. Kateter er laget av studenter.
 Det er ikke en offisiell faglig kilde, og den er ikke pensumliste eller fasit.
 
 - Velg eksempler, tall og utregninger fra Kateter der det er hensiktsmessig, slik at Julie kan følge video og simulering med
@@ -291,9 +291,9 @@ Den faktiske nettsiden er hovedkilden for visuell kontroll. Automatiske tester o
 
 Slik får du tilgang til forelesningene på den faktiske nettsiden. Fremgangsmåten er testet i forelesning 7 (2026-11-29).
 
-1. Start utviklingsserveren med `preview_start` og navnet `studienotater` (definert i `.claude/launch.json`). Porten er 5180 hvis
+1. Start utviklingsserveren med `preview_start` og navnet `teorem` (definert i `.claude/launch.json`). Porten er 5180 hvis
    den er ledig. Ellers velger verktøyet en annen port, som vises i starteresultatet. I forelesning 7 ble porten 5183.
-2. Åpne `http://localhost:<port>/studienotater/#/fag/tdt4120/forelesninger/f<N>` i den innebygde nettleseren. Temaene er
+2. Åpne `http://localhost:<port>/#/fag/tdt4120/forelesninger/f<N>` i den innebygde nettleseren. Temaene er
    `…/f<N>/<temanummer>`, og oversikten er `…/f<N>` uten temanummer.
 3. Innlogging er en Supabase-økt som ligger i nettleserens lagring for den adressen. Den innebygde nettleseren har sin egen
    lagring. Hvis siden sender til `/logg-inn`, må Julie logge inn én gang i den innebygde nettleseren, selv. Ikke skriv inn

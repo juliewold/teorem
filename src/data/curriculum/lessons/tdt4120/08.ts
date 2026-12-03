@@ -5,7 +5,7 @@ const drive = (label: string, id: string) => ({ label, url: `https://drive.googl
 
 // Based on the pensum booklet (lecture 8, goals H1–H9, and appendix F), the lecture slides, CLRS chapter 20 and the
 // introduction to part VI, exercise 8 with its solution, and the exams from December 2023 to August 2026 (with
-// solutions). The existing lecture 8 note in Studienotater is still empty, so it could not be used as support.
+// solutions). The existing lecture 8 note in Teorem is still empty, so it could not be used as support.
 export const lesson: Lesson = {
   subjectId: "tdt4120",
   unitId: "08",

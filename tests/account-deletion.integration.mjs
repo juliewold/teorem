@@ -1,6 +1,6 @@
 // Real local services only. Never reads .env, connects to a linked project or
 // accepts a remote URL. CLI status must belong to a fresh /tmp integration root.
-// node tests/account-deletion.integration.mjs /tmp/studienotater-account-integration-... setup|run|verify-ui
+// node tests/account-deletion.integration.mjs /tmp/teorem-account-integration-... setup|run|verify-ui
 import assert from 'node:assert/strict';
 import { readFile, writeFile, realpath } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -14,7 +14,7 @@ process.on('uncaughtException',error=>{
 });
 
 const root=await realpath(process.argv[2] ?? '');
-assert.match(root,/^\/(?:private\/)?tmp\/studienotater-account-integration-[^/]+$/);
+assert.match(root,/^\/(?:private\/)?tmp\/teorem-account-integration-[^/]+$/);
 const status=JSON.parse(await readFile(path.join(root,'connection.json'),'utf8'));
 assert.equal(await realpath(status.identity.project_root),root);
 assert.equal(status.runtime,'native');

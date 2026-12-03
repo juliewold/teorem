@@ -1,7 +1,7 @@
 # TDT4120 forelesninger (integrert fra artifacten)
 
 Forelesningene, simuleringene, algoritmebanken og eksamenskortene for TDT4120 ligger i
-Studienotater under `/fag/tdt4120/forelesninger`. Lenken finnes på fagsiden («Forelesninger»).
+Teorem under `/fag/tdt4120/forelesninger`. Lenken finnes på fagsiden («Forelesninger»).
 Innholdet er flyttet fra den gamle Claude-artifacten (`TDT4120-pakke-til-studienotater.zip`, mappen `site/js`).
 Artifacten er ikke endret.
 
@@ -46,7 +46,7 @@ Filene i `forelesning-01/`: `lec1-temaer.tsx` (temaer og rekkefølge), `lec1-ins
 2. Simuleringene ligger i samme mappe eller i `shared/`. Gjenbrukte simuleringer skal ligge i `shared/`.
 3. Eksamenskortene for forelesningen finnes i `eksamen/`. Søk etter `lecture: NN` i filen.
 4. Algoritmebanken kan vise simuleringer fra forelesningene. Importer dem fra mappen for forelesningen.
-5. Kjør `npm run dev` og åpne `/studienotater/#/fag/tdt4120/forelesninger/fNN` for å kontrollere endringen.
+5. Kjør `npm run dev` og åpne `/#/fag/tdt4120/forelesninger/fNN` for å kontrollere endringen.
 
 Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke skriv `#/f3/2` direkte.
 

@@ -101,8 +101,8 @@ cleanup or rollback is included in this change.
   uses synthetic Storage/auth tables and deliberately permissive legacy policies.
   Tests reader/admin/anonymous rights, moving into a protected bucket, preserving
   unrelated buckets, idempotency and unchanged bucket visibility/object rows.
-- Start Vite and open `/studienotater/tests/private-storage.html` (mocked Storage
-  and Data API) and `/studienotater/tests/note-import.html`.
+- Start Vite and open `/tests/private-storage.html` (mocked Storage
+  and Data API) and `/tests/note-import.html`.
 - `npm run build`; existing backend and frontend AI regressions.
 
 Real Supabase signing/upload behavior with these policies and the final private

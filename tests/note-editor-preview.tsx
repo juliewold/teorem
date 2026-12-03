@@ -43,7 +43,7 @@ window.fetch = async (input, options) => {
 export function Preview() {
   const [note, setNote] = useState(initialNote);
   return <>
-    <nav className="navbar"><a className="logo"><span className="logo-mark"/><span>Studienotater</span></a><span>Fag · Profil</span></nav>
+    <nav className="navbar"><a className="logo"><span className="logo-mark"/><span>Teorem</span></a><span>Fag · Profil</span></nav>
     <main className="note-page">
       <label><input type="checkbox" onChange={event => { failSave = event.target.checked; }}/> Simuler lagringsfeil</label>
       <EditableNote note={note} subjectCode="TMA4240" isAdmin onNoteUpdated={setNote}/>
