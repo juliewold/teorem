@@ -216,13 +216,13 @@ export function LectureView({ lecKey, theme }) {
         </nav>
         <div ref={themeLinks} className="chips" role="navigation" aria-label={"Temaer i forelesning " + L.no}>
           <a href={base} className={"chip" + (idx === -1 ? " on" : "")}
-            style={{ textDecoration: "none", border: "1px solid var(--line)", color: idx === -1 ? "#fff" : "var(--fg)", background: idx === -1 ? "var(--accent)" : "var(--surface)" }}
+            style={{ textDecoration: "none", border: "1px solid var(--line)", color: idx === -1 ? "var(--on-accent)" : "var(--fg)", background: idx === -1 ? "var(--accent)" : "var(--surface)" }}
             aria-current={idx === -1 ? "page" : undefined}>
             Oversikt
           </a>
           {T.map((t, k) => (
             <a key={t.id} href={base + "/" + t.id} className={"chip" + (k === idx ? " on" : "")}
-              style={{ textDecoration: "none", border: "1px solid var(--line)", color: k === idx ? "#fff" : "var(--fg)", background: k === idx ? "var(--accent)" : "var(--surface)" }}
+              style={{ textDecoration: "none", border: "1px solid var(--line)", color: k === idx ? "var(--on-accent)" : "var(--fg)", background: k === idx ? "var(--accent)" : "var(--surface)" }}
               aria-current={k === idx ? "page" : undefined}>
               {t.numbered === false ? t.title : t.id + ". " + t.title}
             </a>
