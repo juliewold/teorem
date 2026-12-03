@@ -139,6 +139,7 @@ export const LECTURE4 = {
               <PseudoBlock title="Select(A, p, r, i)" lines={SELECT_LINES} />
               <div className="small muted">{rt("Partition-Around(A, p, r, x) er PARTITION med en gitt pivot x: x flyttes bakerst, og så partisjoneres som vanlig. CLRS utelater pseudokoden, fordi den ligner på PARTITION.")}</div>
             </Eks>
+            <ExamSection ids={["e20a-1"]} />
           </div>
         );
       }
@@ -154,7 +155,7 @@ export const LECTURE4 = {
             <Eks tittel={"Utregning: kjøretid for Counting-Sort, linje for linje"}>
             <RuntimeDerivation title="Counting-Sort" code={[["1", "new: B[1 : n], C[0 : k]"], ["2", "for i = 0 to k"], ["3", "  C[i] = 0"], ["4", "for j = 1 to n"], ["5", "  C[A[j]] = C[A[j]] + 1"], ["6", "for i = 1 to k"], ["7", "  C[i] = C[i] + C[i − 1]"], ["8", "for j = n downto 1"], ["9", "  B[C[A[j]]] = A[j]"], ["10", "  C[A[j]] = C[A[j]] − 1"]]} cols={["Antall ganger"]} lineColors={{ "3": "blue", "5": "purple", "7": "teal", "9": "orange", "10": "pink" }} rows={[{ line: "3", code: "C[i] = 0", counts: ["$k + 1$"], why: "én gang for hver verdi 0…k" }, { line: "5", code: "C[A[j]] = C[A[j]] + 1", counts: ["$n$"], why: "én gang per tall i A" }, { line: "7", code: "C[i] = C[i] + C[i − 1]", counts: ["$k$"], why: "én gang for hver verdi 1…k" }, { line: "9", code: "B[C[A[j]]] = A[j]", counts: ["$n$"], why: "én gang per tall i A" }, { line: "10", code: "C[A[j]] = C[A[j]] − 1", counts: ["$n$"], why: "én gang per tall i A" }]} sums={["[[blue:$(k + 1)$]] + [[purple:$n$]] + [[teal:$k$]] + [[orange:$n$]] + [[pink:$n$]] = [[green:$3n + 2k + 1$]] = [[green:$\\Theta(n + k)$]]"]} result="$\\Theta(n + k)$. Når $k$ er en konstant, er det $\\Theta(n)$. Når $k$ er mye større enn $n$, er det $\\Theta(k)$." />
             </Eks>
-            <ExamSection ids={["e25d-3"]} />
+            <ExamSection ids={["e25d-3", "e24a-3"]} />
           </div>
         );
       }
@@ -193,7 +194,7 @@ export const LECTURE4 = {
               <div className="rule">{rt("Insertion-Sort på bøtte $i$ koster $\\Theta(n_i^2)$. Antall $n_i$ er binomisk med varians $1 - \\frac{1}{n}$, så $E[n_i^2] = \\operatorname{Var}(n_i) + E[n_i]^2 = 2 - \\frac{1}{n}$.")}</div>
               <div className="rule">{rt("Forventet totalkostnad blir $\\sum_{i=0}^{n-1} E[\\Theta(n_i^2)] = n \\cdot \\Theta\\!\\left(2 - \\frac{1}{n}\\right) = \\Theta(n)$. Hvert kall til Insertion-Sort koster derfor $O(1)$ i forventning, med en bøtte på i snitt ett tall (eksamen des. 2016, oppg. 8).")}</div>
             </Eks>
-            <ExamSection ids={["e24d-2"]} />
+            <ExamSection ids={["e24d-2", "e16d-8"]} />
           </div>
         );
       }
