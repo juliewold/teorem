@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 14 (NP-komplette problemer)
 
-**Status: godkjent av Julie 2026-12-02 med dokumenterte avvik.** Temaene følger foreleserens inndeling i lysarkene.
+**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik.** Temaene følger foreleserens inndeling i lysarkene.
 
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 24 og 27).
 
@@ -113,6 +113,30 @@ Alle kort har oppgavetekst, figur der oppgaven har figur, svaralternativer, steg
 
 **Beholdt i forelesning 7, etter Julies avgjørelse.** Hovedmetoden er grådig algoritme med binærsøk. Den kan refereres fra terskling (M10) i forelesning 13. Fasiten er kontrollert mot løsningsforslaget (binærsøk over d, og grådig test for d, Θ(n lg m)).
 
+## Visuell og pedagogisk standard (2026-12-03)
+
+Simuleringene bruker Sim13-oppsettet fra forelesning 13: figur til venstre, og knapper, ja/nei og gul boks til høyre. Hvert steg har en beregning (`eq`) og en forklaring (`txt`). Siste steg har «✓ Ferdig!». Ja-svar vises som grønn «Ja, sant» over den gule boksen. Stegtelleren står i tittelen.
+
+**Farger.** Fargene følger forelesning 13 (`ROLLE13`) og er utvidet med én rolle (`f`):
+- rosa (A): kjent NP-komplett problem, startinstansen vi reduserer fra
+- gul-brun (B): nytt problem, målinstansen vi bygger
+- blå (i): variabler og literaler
+- fiolett (m3): hjelpevariabler og syntaksnoder
+- oransje (p): slakk
+- fuchsia (k): ledd
+- skifer (n): parametere, som k, t og |V|
+- grønn (ok): valgt, sann, gyldig, ja og ferdig
+- rød (bad): falsk, nei og ugyldig
+- amber (f): reduksjonsfunksjonen, samme farge som reduksjonspilene
+
+Hver variabel i formler og tekst i den gule boksen har samme farge som i figuren. Fargereglene ligger i `R14_*` i `lec14.tsx`, én liste per simulering. Den gule boksen bruker de lyse fargene, og figuren bruker de mørke i mørk modus. Symboler som ikke er variabler, er ufarget: `φ` (formelens navn) og `NP` (klassenavnet).
+
+**Tilstand har forrang over rolle i figuren.** Valgte noder og rader er grønne. Der den siste formelen viser de valgte variablene, er de også grønne (`eqRules`).
+
+**Eksempler.** Hver reduksjon bruker ett eksempel gjennom hele stegene: kretsen i CIRCUIT-SAT → SAT, syntakstreet i SAT → 3-CNF-SAT, grafen i CLIQUE → VERTEX-COVER, stjernen G med senter x og k = 1 i VERTEX-COVER → HAM-CYCLE, og tabellen i 3-CNF-SAT → SUBSET-SUM. Den gule boksen er det eneste stedet der likheter står. De er ikke gjentatt i figuren.
+
+**Kontroll.** Teksten i den gule boksen, «Ferdig!», overlapp og høyde er sjekket programmatisk i alle steg i alle åtte simuleringene. Fargene er sjekket visuelt i lys og mørk modus på den faktiske siden. Horisontal overflow er sjekket på 1180 px for temaene 1, 2, 6 og 8.
+
 ## Gjenstående avvik
 
 1. **Øving 14 finnes ikke i kildene.** Den er ikke laget, og det finnes ingen plassholder i læremiddelet.
@@ -120,25 +144,24 @@ Alle kort har oppgavetekst, figur der oppgaven har figur, svaralternativer, steg
 3. **Lysark 97–103, 105–106, 108–110 og 114–119** er lest som tekst, ikke sett som bilder.
 4. **Lysark 133–135, 149 og 150–152** er lest som tekst. Figurene for disse er ikke tegnet, bortsett fra tabellen.
 5. **Eksterne visualiseringer** (VisuAlgo, OpenDSA, Kateter) er ikke undersøkt.
-6. **Den faktiske nettsiden** krever innlogging. Kontrollen er gjort i en lokal forhåndsvisning av samme side. Julie bør se den faktiske siden etter innlogging.
-7. **Bredde og kontrast:** telefon (375 px), liggende iPad (1180 px) og kontrastmålinger er ikke gjort på nytt i denne runden. Fargene i de nye figurene er de samme variablene som før, og kontrasten ble målt i forrige runde.
+6. **Telefonbredde (375 px)** er ikke kontrollert.
+7. **Kontrast i mørk modus** for de fargede teksterne i den gule boksen er ikke målt med verktøy. Den er kontrollert visuelt.
 
 ## Kontroller
 
-- **Typecheck, build:** `tsc -b` og `npm run build` passerer.
-- **Lint:** `npm run lint` gir 0 feil og 4 advarsler, de samme som før (forelesning 1 og 3, `react-hooks/exhaustive-deps`).
-- **Tester:** `npm test` gir 113 av 113.
+- **Build:** `npm run build` passerer.
+- **Lint:** `eslint` på `lec14.tsx` gir 0 feil.
+- **Tester:** `npm test` gir 122 av 122.
 - **Steg-for-steg-figurer (visuell standard, avsnitt 28):**
   - Hver figur viser den faktiske utviklingen. Tilstanden i hvert steg er kontrollert mot forklaringen:
     - CIRCUIT-SAT → SAT: signalene får navn, OR, NOT og AND får hver sin likhet, og til slutt kreves y = 1.
     - SAT → 3-CNF-SAT: syntakstreet får variablene y1–y6, og likhetene kommer til node for node.
     - 3-CNF-SAT → CLIQUE: nodene kommer til ledd for ledd, kantene kommer til mellom ledd 1–2, 1–3 og 2–3, og klikken markeres til slutt.
-    - CLIQUE → VERTEX-COVER: G, klikken i grønt, Ḡ i oransje mens G dempes, nodedekket {3, 6} i rosa, og til slutt bare Ḡ.
+    - CLIQUE → VERTEX-COVER: G, klikken i grønt, Ḡ i gul-brun mens G dempes, nodedekket {3, 6} i gul-brun, og til slutt bare Ḡ.
     - VERTEX-COVER → HAM-CYCLE: widgeten på tre måter, nabolisten bygges widget for widget, selektorene kobles til, og sykelen velger x.
     - HAM-CYCLE → TSP: kantene i G får kostnad 0, de andre parene kommer til som buer med kostnad 1, og til slutt står bare hamiltonsykelen igjen.
     - Bevisoppskriften og SUBSET-SUM-tabellen er steg-for-steg-figurer som også bygges opp.
   - Ingen figur viser den ferdige konstruksjonen i første steg.
-- **Automatisk geometrikontroll:** alle steg i alle SVG-steppere er kontrollert i nettleseren, i lys modus og i mørk modus. Kontrollen er ren.
-- **Høyde:** høyden er lik i alle steg for hver stepper.
+- **Høyde:** høyden er lik i alle steg for hver stepper, med unntak av 1 px i VERTEX-COVER → HAM-CYCLE.
 - **Pensumoppsummeringen:** N1–N6 vises med riktige temaer, og figurene for lysarkene vises.
 - **Lenker:** temaene, forelesningsoversikten og pensumoppsummeringen fungerer.
