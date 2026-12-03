@@ -148,7 +148,7 @@ export const LECTURE9 = {
             <Fordyp tittel="Hvorfor er Kruskal korrekt?">
               <div className="rule">{rt("La $(u, v)$ være kanten som legges til, og la $S$ være treet som inneholder $u$. Da er $S$ en komponent av [[vA:$A$]], og snittet $(S, V - S)$ respekterer [[vA:$A$]]. Anta at en lettere kant $(x, y)$ krysser snittet. Den ble behandlet før $(u, v)$. Ble den lagt til, er den i [[vA:$A$]], og da kan den ikke krysse snittet. Ble den hoppet over, lå $x$ og $y$ i samme tre, og da kan den ikke krysse snittet heller. Motsigelse: $(u, v)$ er en lett kant over snittet, altså trygg.")}</div>
             </Fordyp>
-            <ExamSection ids={["e16d-14", "e19a-6", "e24d-5"]} title="Oppgaver som bruker Kruskal" />
+            <ExamSection lecture="9" ids={["e16d-14", "e19a-6", "e24d-5"]} title="Oppgaver som bruker Kruskal" />
           </div>
         );
       }

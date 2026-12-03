@@ -52,8 +52,8 @@ export function filterFlashcardsByStatus(
 
 /** How many cards are rated red, yellow or green, and how many have no rating yet. */
 export function countFlashcardLevels(
-  flashcards: DatabaseFlashcard[],
-  progress: Map<string, FlashcardProgress>,
+  flashcards: readonly { id: string }[],
+  progress: ReadonlyMap<string, Pick<FlashcardProgress, "level">>,
 ): FlashcardLevelCounts {
   const counts: FlashcardLevelCounts = { total: flashcards.length, red: 0, yellow: 0, green: 0, unrated: 0 };
 

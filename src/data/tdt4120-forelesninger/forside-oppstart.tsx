@@ -207,7 +207,7 @@ export function LectureView({ lecKey, theme }) {
 export function ForelesningerApp({ path }: { path: string }) {
   const parts = path.split("/").filter(Boolean);
   let page;
-  if (parts[0] === "bank") page = <ExamBank />;
+  if (parts[0] === "bank") page = <ExamBank parts={parts.slice(1)} />;
   else if (parts[0] === "pensum") page = <PensumOppsummering />;
   else if (parts[0] === "alg" && parts[1]) page = <AlgPage key={parts[1]} slug={parts[1]} />;
   else if (parts[0] === "alg") page = <AlgBank />;
