@@ -553,17 +553,9 @@
 .fl-root table.tab.goals { display: table; overflow: visible; table-layout: fixed; width: 100%; }
 .fl-root table.tab.goals th, .fl-root table.tab.goals td { white-space: normal; word-break: normal; overflow-wrap: anywhere; vertical-align: top; }
 
-/* Forelesning 11: formler med variabelfarger. Ingen bakgrunn bak formler. KaTeX setter fargen som fast hex-verdi,
-   og den byttes her mot tematokenet for variabelen, slik at den er lesbar i både lys og mørk modus.
-   KaTeX skriver fargen som rgb(…), og verdiene må stemme med MATH11 i lec11-farger.tsx. */
+/* Forelesning 11: formler med variabelfarger. Ingen bakgrunn bak formler. KaTeX får fargen som fast hex-verdi
+   fra MATH11 i lec11-farger.tsx (én kilde for rollefargene), og formelen står på en lys flate i begge moduser. */
 .c11-math .katex { background: none; }
-.c11-math .katex [style*="rgb(29, 78, 216)"] { color: var(--c11-i) !important; }
-.c11-math .katex [style*="rgb(194, 65, 12)"] { color: var(--c11-j) !important; }
-.c11-math .katex [style*="rgb(162, 28, 175)"] { color: var(--c11-k) !important; }
-.c11-math .katex [style*="rgb(21, 128, 61)"] { color: var(--c11-d) !important; }
-.c11-math .katex [style*="rgb(51, 65, 85)"] { color: var(--c11-w) !important; }
-.c11-math .katex [style*="rgb(190, 24, 93)"] { color: var(--c11-pi) !important; }
-.c11-math .katex [style*="rgb(77, 124, 15)"] { color: var(--c11-t) !important; }
 
 /* Forelesning 11: tabeller bryter lange celler over linjer, i stedet for å gå utenfor tabellen. */
 table.c11-tab { width: 100%; }

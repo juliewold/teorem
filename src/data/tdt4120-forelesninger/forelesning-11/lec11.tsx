@@ -1,7 +1,7 @@
 // @ts-nocheck
 import * as React from "react";
 import { ExamSection } from "../shared/felles-komponenter";
-import { rtc11 } from "./lec11-farger";
+import { rtc11, VCOL11 } from "./lec11-farger";
 import { SimFloyd, SimFwPath, SimTransClosure } from "./lec11-sim";
 import { GrafMatrisFig, StiFig, NegSyklusFig, KFig } from "./lec11-figurer";
 import { SimIntro11 } from "./lec11-felles";
@@ -54,7 +54,7 @@ export const LECTURE11 = {
             <p>{rtc11("Samme graf gjennom forelesningen (lysark s. 407). Til venstre grafen, til høyre vektmatrisen $W$.")}</p>
             <GrafMatrisFig />
             <ul className="plain">
-              <li><b>Rad {"i"} og kolonne {"j"}</b> er nodene. {rtc11("Cellen $(i, j)$ er vekten på kanten $i \\to j$.")}</li>
+              <li><b>Rad <span style={{ color: VCOL11.i }}>i</span> og kolonne <span style={{ color: VCOL11.j }}>j</span></b> er nodene. {rtc11("Cellen $(i, j)$ er vekten på kanten $i \\to j$.")}</li>
               <li><b>Diagonalen er 0.</b> {rtc11("En node er null unna seg selv, uten kant.")}</li>
               <li><b>∞ betyr ingen kant.</b></li>
               <li><b>Negative tall er røde.</b> {rtc11("Det går bra så lenge det ikke finnes negative sykler.")}</li>
@@ -78,7 +78,7 @@ export const LECTURE11 = {
             <h3>Når blir 1 → 2 riktig?</h3>
             <p>{rtc11("Den korteste veien $1 \\to 5 \\to 4 \\to 3 \\to 2$ har mellomnodene 5, 4 og 3. Derfor blir $d_{12}$ riktig først når $k = 5$:")}</p>
             <table className="tab c11-tab" style={{ maxWidth: 520 }}>
-              <thead><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+              <thead><tr><th style={{ color: VCOL11.k }}>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
               <tbody>
                 <tr><td>{rtc11("$d_{12}^{(k)}$")}</td><Td>3</Td><Td>3</Td><Td>3</Td><Td>3</Td><Td>3</Td><td style={{ color: "var(--c11-d)", fontWeight: 900 }}>1</td></tr>
                 <tr><td>Tillatte mellomnoder</td><Td>ingen</Td><Td>1</Td><Td>1, 2</Td><Td>1, 2, 3</Td><Td>1, 2, 3, 4</Td><Td>1, 2, 3, 4, 5</Td></tr>

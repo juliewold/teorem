@@ -100,4 +100,32 @@ Svaralternativene er laget for kortene der oppgaven er fritekst eller spør om �
 - `eksamen/ekstra-eksamenskort.tsx`: fjernet `e24a-15`, som er flyttet.
 - `registry.ts`: registrerer kortene.
 - `oversikt.tsx`: forelesning 11 er i målformatet med original ordlyd.
-- `forelesninger.css`: tematilpassede KaTeX-farger uten bakgrunn (`.c11-math`), og tabeller som bryter lange celler (`.c11-tab`).
+- `forelesninger.css`: formler uten bakgrunn (`.c11-math`), og tabeller som bryter lange celler (`.c11-tab`).
+
+## Visuell kontroll
+
+**Gjort:**
+- **Gul boks, alle steg.** Forklaringsteksten er lest for alle steg i Floyd-Warshall (126), utskrift (15) og transitiv lukning (126).
+  Automatisk fargekontroll etter visuell standard, avsnitt 33, finner ingen ufargede variabler, indekser eller tall, og ingen
+  markup-rester. Kontrollen er kjørt i lys og mørk modus.
+- **Brikker.** Verdier er firkanter og indekser er piller. Brikkene er like i variabelpanel og gul boks, og samme tint, kant og
+  tekst gjelder i lys og mørk modus.
+- **Én kilde for rollefarger.** `ROLLE11` i `lec11-farger.tsx` er eneste liste over rollefarger. SVG, KaTeX, pseudokode, brikker og
+  gul boks leser derfra. En gammel CSS-regel som oversatte KaTeX-farger er fjernet.
+- **Palett.** i blå, j rosa, k violett, d grønn, π brungull, t lime, w skifer og negative tall rød. Hver rolle har én farge i formler,
+  subskript, SVG og brikker. Automatisk kontroll i nettleseren bekrefter dette.
+- **Kanter.** Markerte kanter og relevante veier har samme strek, pilspiss og plassering som vanlige kanter. Bare fargen endres.
+- **Sluttsteg.** «Ferdig!» står først i gul boks. Floyd-Warshall gir D og Π med d₁₂ = 1 og π₁₂ = 3, og diagonalen er 0.
+  Utskriften er 1 5 4 3 2. T* er ferdig.
+- **Ja og nei.** Sann sammenligning er grønn (`#166534`), og falsk er rød (`#b91c1c`).
+- **Statiske figurer.** W-figuren, i/j/k-figuren, stifiguren og den negative sykelen er sjekket i nettleseren. Ingen av dem er kuttet.
+- **Den vanlige forelesningssiden** (port 5180) er sjekket i lys og mørk modus for tema 1 til 5, inkludert sluttsteg og
+  steg 17 i Floyd-Warshall, steg 30 i transitiv lukning og utskrift.
+
+**Avvik som gjenstår:**
+- Kodevinduet er mørkt i begge moduser, og bruker lysere varianter av rollene. Det er et bevisst unntak for kontrast.
+- Grønn «ja» (`#166534`) og grønn d (`#15803d`) ligger nær hverandre i fargen.
+- Lime for t ligger nær grønn for d. De forekommer ikke i samme simulering.
+- Aktive matrisecellene har stiplet kant. Det er ikke en kant, så det er ikke endret.
+- Liggende iPad og telefon er ikke kontrollert, etter avtale.
+- Pensumkontroll er ikke gjort på nytt, etter avtale.

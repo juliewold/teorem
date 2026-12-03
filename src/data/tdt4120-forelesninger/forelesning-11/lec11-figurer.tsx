@@ -9,11 +9,15 @@ import { FW_EDGES, weightMatrix } from "./lec11-algoritmer";
 // Vektmatrisen W ved siden av grafen. Diagonalen er 0, ∞ er manglende kant, og negative vekter er røde.
 export function GrafMatrisFig() {
   const W = weightMatrix(5, FW_EDGES);
-  const P = scalePos(FW_LAYOUT, 0.9, -71, -34);
+  // Grafen er skalert ned, og matrisen står til høyre. Hele figuren er innenfor viewBox (ingenting kuttes).
+  const P = scalePos(FW_LAYOUT, 0.75, -37, 0);
+  // Rad-indeksene er i (blå) og kolonne-indeksene er j (brun), slik forklaringsteksten sier.
+  const rowRole = { 1: [VCOL11.i], 2: [VCOL11.i], 3: [VCOL11.i], 4: [VCOL11.i], 5: [VCOL11.i] };
+  const colRole = { 1: [VCOL11.j], 2: [VCOL11.j], 3: [VCOL11.j], 4: [VCOL11.j], 5: [VCOL11.j] };
   return (
-    <svg viewBox="0 0 600 200" width={600} height={200} style={{ maxWidth: "100%", height: "auto", display: "block" }} role="img" aria-label="Graf og vektmatrisen W">
-      <GraphSvg11 id="gm" W={370} H={200} nodes={P} edges={FW_EDGES} roles={{}} curved={{ "4-1": 189 }} labelOpts={FW_LABELS_W} />
-      <MatrixSvg11 M={W} n={5} x0={380} y0={24} title="W" cell={34} />
+    <svg viewBox="0 0 600 236" width={600} height={236} style={{ maxWidth: "100%", height: "auto", display: "block" }} role="img" aria-label="Graf og vektmatrisen W">
+      <GraphSvg11 id="gm" W={370} H={236} nodes={P} edges={FW_EDGES} roles={{}} curved={{ "4-1": 150 }} labelOpts={FW_LABELS_W} />
+      <MatrixSvg11 M={W} n={5} x0={380} y0={20} title="W" cell={34} rowRole={rowRole} colRole={colRole} />
     </svg>
   );
 }
