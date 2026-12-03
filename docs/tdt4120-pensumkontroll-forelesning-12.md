@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 12 (Maksimal flyt)
 
-**Status: godkjent av Julie 2026-11-30 med dokumenterte avvik** (se «Avvik og gjenstående»). Lokalt committet i små commits, ikke pushet.
+**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik** (se «Avvik og gjenstående»). Endringene er committet og pushet som PR, og den er ikke merget.
 
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 19–23 gjelder denne forelesningen, særlig kantmarkering, pilhoder, kontrast, fargematching og CSS-variabler ved hot reload).
 
@@ -123,8 +123,27 @@ Kortfilene er `eksamen/lec12-kort.tsx` (nye og øving) og `eksamen/ekstra-eksame
 - `forelesninger.css`: fargeklasser for forelesning 12 i fagtekst (`c-*12`), og KaTeX-regler (`.c12-math`).
 - `registry.ts`: registrerer de nye kortene.
 - `docs/visuell-standard-simulering.md` (avsnitt 19–23) og `docs/tdt4120-pedagogisk-standard.md`: erfaringer og status.
+- **Kort 2026-11-30:** Kortet `e17a-10` er rettet til `e17a-9` og `oppg: 9`. Teksten er oppgave 9 i oppgavesettet 2017 aug. (flytspørsmålet). Oppgave 10 er «P ⊆ co-NP», som er `e17a-10` i forelesning 13. `lec12.tsx` peker nå på `e17a-9`. Ingen annen endring i forelesning 12.
 
-## Rettelse 2026-11-30 (forelesning 13-runden)
+## Visuell gjennomgang 2026-12-03 (sluttstatus)
 
-- Kortet `e17a-10` er rettet til `e17a-9` og `oppg: 9`. Teksten er oppgave 9 i oppgavesettet 2017 aug. (flytspørsmålet). Oppgave 10 er «P ⊆ co-NP», som er `e17a-10` i forelesning 13. `lec12.tsx` peker nå på `e17a-9`. Ingen annen endring i forelesning 12.
+Rollefarger, brikker, utregninger og symbolbruk følger visuell standard, avsnitt 39.
+
+**Kontrollert**
+- **Simuleringer, alle steg.** Automatisk i nettleseren: overlapp mellom tekst, linjer over tekst, farger i gul boks og markup-rester. Alle seks simuleringene er rene.
+- **Visuelt, lys og mørk modus.** Ford-Fulkerson (steg 3 og sluttsteg), matching (runde 3), Edmonds-Karp, formlene i tema 1 og utregningen i tema 7.
+- **Høyde stabil i alle steg på 1440 × 900:** tema 1 542 px, tema 2 389, tema 3 747, tema 4 460, tema 5 542, tema 6 389.
+- **Tema 7.** Kode, tabell, utregning og resultat har samme symbolbruk og samme gruppefarger. Pensumheftet (læringsmål Z6) krever at kjøretidsutregningen forstås, så mellomstegene er beholdt.
+- **Kode.** `npm test` 118 av 118. ESLint og build passerer. `lec12-algoritmer.ts` har alle kontroller i orden.
+
+## Avvik etter visuell gjennomgang 2026-12-03
+
+- **Ford-Fulkerson-simuleringen er ca. 747 px høy** ved 1440 px, mot målet på ca. 600 px (avsnitt 29). Kodevinduet, gul boks og variabelpanelet gjør den høy.
+- **«Ferdig!» er ikke grønt.** Grønn er restkapasitet.
+- **Tett flytnett i matching** (tema 6, runde 2–3). Etikettene ligger nær kanter og noder. Ingen etikett er skjult av en annen, og ingen linje går gjennom en etikett.
+- **Gruppefargene** (blå, lilla, turkis og oransje) i utregningen er ikke rollefarger. De er beholdt for å koble linjer, tabell og utregning.
+- **Prosa under tema 7** (Korrekthet og Forskjeller) bruker den mørke varianten av rollefargene på mørk side.
+- **Visuell kontroll** er gjort på hovedelementene og stikkprøver, ikke på alle steg og alle eksamenskort. Liggende iPad og 375 px er målt, ikke fotografert.
+- **Eksamens- og øvingsfigurer** er kontrollert automatisk for kutt og overlapp, men ikke visuelt.
+- **Pensum.** Premisset om at bare kjøretiden må kjennes er ikke riktig. Læringsmål Z6 krever at utregningen forstås, så de fem mellomstegene er ikke fjernet.
 
