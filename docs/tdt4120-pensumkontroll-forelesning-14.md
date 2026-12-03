@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 14 (NP-komplette problemer)
 
-**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik.** Temaene følger foreleserens inndeling i lysarkene.
+Temaene følger foreleserens inndeling i lysarkene.
 
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 24 og 27).
 
@@ -24,10 +24,10 @@ Forelesningen har ingen øving 14. Øving 1–13 er de eneste øvingene i kilden
 
 - **Pensumheftet 2026, forelesning 14** (side 16): CLRS 34.4 og 34.5, og læringsmål N1–N6. N1 og N2 er prioritert (!). Merknaden er: «Det kreves ikke grundig forståelse av de ulike NP-kompletthetsbevisene.»
 - **CLRS 4. utgave:** 34.5.3 (HAM-CYCLE, side 1086–1088), 34.5.4 (TSP, side 1091–1092) og 34.5.5 (SUBSET-SUM, figur 34.19 på side 1093). CLRS-konstruksjonen for HAM-CYCLE har 12 noder per kant. Widgeten i lysarkene er en forenkling av den.
-- **Lysark `forelesn14.pdf`** (153 sider, lokal fil i `3.semester/Algdat`): side 6 gir inndelingen i åtte problemer. Sidene 8–13 (bevisoppskriften), 16–28, 30–40, 41–60, 62–72, 74–87, 89–119, 122–128 og 131–152 er lest som tekst. Sett som bilder: 11, 30, 70, 96, 104, 107, 111, 112, 113, 137, 140 og 143.
+- **Lysark `forelesn14.pdf`** (153 sider): side 6 gir inndelingen i åtte problemer. Sidene 8–13 (bevisoppskriften), 16–28, 30–40, 41–60, 62–72, 74–87, 89–119, 122–128 og 131–152 er lest som tekst. Sett som bilder: 11, 30, 70, 96, 104, 107, 111, 112, 113, 137, 140 og 143.
 - **Studentens eksamensforelesning** (`Eksamensforelesning.pdf`, bare bilder): sidene 508 (Karp-reduksjon: x ∈ A ⇔ f(x) ∈ B, pil fra A til B) og 514 (N1–N6) er sett. Teksten samsvarer med pensumheftet.
 - **Tidligere eksamener med løsningsforslag:** kortene er kontrollert mot løsningsforslagene. Oppgavenumrene er bekreftet ved å rendere oppgavesidene for 2016 des. 20, 2023 aug. 18 og 2019 nov. 17, og ved å lese oppgavetekst for 2023 aug. 8, 2024 aug. 8 og 11, 2025 aug. 7 og 2023 des. 9. Oppgave 20 i 2026 aug. er lest i løsningsforslaget.
-- **Ikke brukt:** Øving 14 og `lf-14`, fordi de ikke finnes i Algdat-mappen. Eksterne visualiseringer (VisuAlgo, OpenDSA, Kateter) er ikke undersøkt.
+- Øving 14 og tilhørende løsningsforslag inngår ikke i denne kontrollen.
 
 ## Problemer i pensum
 
@@ -111,7 +111,7 @@ Alle kort har oppgavetekst, figur der oppgaven har figur, svaralternativer, steg
 
 ## e26a-19 (antenner i en tunnel)
 
-**Beholdt i forelesning 7, etter Julies avgjørelse.** Hovedmetoden er grådig algoritme med binærsøk. Den kan refereres fra terskling (M10) i forelesning 13. Fasiten er kontrollert mot løsningsforslaget (binærsøk over d, og grådig test for d, Θ(n lg m)).
+**Beholdt i forelesning 7.** Hovedmetoden er grådig algoritme med binærsøk. Den kan refereres fra terskling (M10) i forelesning 13. Fasiten er kontrollert mot løsningsforslaget (binærsøk over d, og grådig test for d, Θ(n lg m)).
 
 ## Visuell og pedagogisk standard (2026-12-03)
 
@@ -143,7 +143,6 @@ Hver variabel i formler og tekst i den gule boksen har samme farge som i figuren
 2. **VERTEX-COVER → HAM-CYCLE** er vist som widgetens tre måter, nabolister og selektorer, ikke som CLRS-konstruksjonen med 12 noder per kant. Figuren er forenklet.
 3. **Lysark 97–103, 105–106, 108–110 og 114–119** er lest som tekst, ikke sett som bilder.
 4. **Lysark 133–135, 149 og 150–152** er lest som tekst. Figurene for disse er ikke tegnet, bortsett fra tabellen.
-5. **Eksterne visualiseringer** (VisuAlgo, OpenDSA, Kateter) er ikke undersøkt.
 6. **Telefonbredde (375 px)** er ikke kontrollert.
 7. **Kontrast i mørk modus** for de fargede teksterne i den gule boksen er ikke målt med verktøy. Den er kontrollert visuelt.
 

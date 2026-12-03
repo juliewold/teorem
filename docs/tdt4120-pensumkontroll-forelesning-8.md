@@ -2,7 +2,6 @@
 
 > **Oppdatert 2026-11-29 (forelesning 10):** `e20a-4` er flyttet fra `eksamen/lec8-14-eksamenskort.tsx` til `eksamen/lec10-kort.tsx`, under tema 6 (Sammenligning). Se `docs/tdt4120-pensumkontroll-forelesning-10.md`.
 
-**Status: godkjent av Julie 2026-11-29, med de gjenstående avvikene under.** Lokalt committet i små commits. Ikke pushet, merget eller publisert.
 Arbeidsprosessen som ble brukt, er beskrevet i `docs/tdt4120-pedagogisk-standard.md` under «Arbeidsprosess fra forelesning 9».
 
 ## Kilder
@@ -13,7 +12,6 @@ Arbeidsprosessen som ble brukt, er beskrevet i `docs/tdt4120-pedagogisk-standard
 - **Øving 8** med løsningsforslag `lf-08.pdf`.
 - **Eksamener 2016–2026** med løsningsforslag: søkt etter traverseringsoppgaver, og kontrollert mot løsningsforslagene.
 - **Eksamensforelesningen (student)**: sidene 296–328 er sett. Grafdelen bruker den felles grafen A–E.
-- **Nettsider** åpnet: VisuAlgo (`graphds`, og DFS-steg i `dfsbfs`), USFCA/Galles DFS, Kateter «Traversering av grafer». OpenDSA og AlgoMonster er ikke åpnet.
 
 ## Pensumstatus
 
@@ -40,7 +38,6 @@ Arbeidsprosessen som ble brukt, er beskrevet i `docs/tdt4120-pedagogisk-standard
 - **Øving 8 oppgave 2 og 3** har ikke kort. Oppgave 3 har en motsigelse: figuren har 8 kanter, og det avkryssede alternativet i løsningsforslaget har 7. Ingen av alternativene i INGInious passer med figuren. Feilen ligger i den offisielle oppgaven eller fasiten.
 - **Øving 8 oppgave 1, 6, 9, 21, 22, 25, 26 og 27** har ikke kort: refleksjon, kodeoppgaver, anvendelser og diskusjoner. Det er dekket av tema 2, 3, 6 og 8, og det gir ikke ekstra eksamensrelevant læring.
 - **Algoritmebanken**: de andre oppføringene er ikke gjennomgått, siden de ikke er en del av forelesning 8. Forhåndsvisningen i kortene viser bare de første ni linjene. Det er en fast layout.
-- **VisuAlgo** for BFS, topologisk sortering og SCC er ikke gått gjennom steg for steg. OpenDSA og AlgoMonster er ikke åpnet.
 - **CLRS kap. 20**: øvingene og bevisene er ikke lest i detalj.
 - **Lysark**: de fleste av de 226 ikke-rendrede sidene er animasjonsmellomsteg.
 - **Mellomsteg**: ikke alle steg i alle simuleringer er gått gjennom. Stikkprøver er gjort i BFS, DFS, H9, topologisk sortering og SCC.

@@ -1,6 +1,6 @@
 # Tester av begrepskoblinger
 
-Start `npm run dev` og åpne `/studienotater/tests/callout-concept-linking.html`
+Start `npm run dev` og åpne `/tests/callout-concept-linking.html`
 på adressen Vite oppgir. Siden kjører mot den faktiske TypeScript-tjenesten med
 nettleserens DOMParser og viser antall beståtte tester. Ingen database eller
 AI-tjeneste kalles. Testfilen er ikke inngangspunkt i produksjonsbygget.
@@ -15,7 +15,7 @@ HTML og JSON ikke kan sammenlignes sikkert.
 
 ## Generering og feiltilstander
 
-Åpne `/studienotater/tests/knowledge-base.html` med Vite. Testene bruker
+Åpne `/tests/knowledge-base.html` med Vite. Testene bruker
 simulerte API-svar og kontrollerer blant annet AI-feil før lagring, bevaring av
 manuelle koblinger og forklaringer, feil under lagring, avgrensing til ett notat
 og navngitte bokser som AI-en utelater.
@@ -49,7 +49,7 @@ fagstruktur skjer før begrepsanalysen og er ikke del av samme transaksjon.
 
 ## Validering av generert struktur
 
-`/studienotater/tests/subject-structure.html` tester eksisterende struktur som
+`/tests/subject-structure.html` tester eksisterende struktur som
 AI-kontekst, beskyttelse av plasserte/manuelt koblede notater, ett RPC-kall,
 samtidige plasseringer, API-/lagringsfeil og tomt notatutvalg. Kjør også
 `knowledge-base.html` og `concept-deduplication.html` for begrepsregresjoner.
@@ -88,7 +88,7 @@ alle notater ugyldige, vanlige skippede notater og andre 502/503-feil.
 
 ## Semantisk deduplisering
 
-Åpne `/studienotater/tests/concept-deduplication.html` med Vite. Testene bruker
+Åpne `/tests/concept-deduplication.html` med Vite. Testene bruker
 simulerte AI- og databasesvar og dekker normalisert navnegjenbruk, oversettelser,
 separate begreper, callout-kobling, bevaring og kontekst mellom notater.
 De verifiserer integrasjonskontrakten, ikke modellens faktiske treffsikkerhet.
@@ -177,7 +177,7 @@ loading, summary design, editing, or save behavior is changed by this fix.
 
 ## Appnavigasjon og forside
 
-Åpne `/studienotater/tests/app-layout.html` med Vite. Alle nettverkskall
+Åpne `/tests/app-layout.html` med Vite. Alle nettverkskall
 avskjæres; fagvalg og utlogging påvirker bare testvisningen.
 
 - Kontroller hovedlenkene og de tre sammenleggbare seksjonene.
@@ -192,7 +192,7 @@ avskjæres; fagvalg og utlogging påvirker bare testvisningen.
 
 ## Mørke flater
 
-Åpne `/studienotater/tests/dark-surfaces.html` med Vite. Testvisningen bruker
+Åpne `/tests/dark-surfaces.html` med Vite. Testvisningen bruker
 samme CSS og notat-/fagkort som appen, uten nettverkskall til studiedata.
 Bytt mellom lyst og mørkt tema og kontroller notatkort, tema/undertema,
 progresjonsbokser, underordnede kort og søkefelt. Kontroller også hover,
@@ -201,7 +201,7 @@ Størrelser og plassering skal være identiske i begge temaer.
 
 ## Subject notes sidebar
 
-Open `/studienotater/tests/notes-sidebar.html` with the Vite dev server. This uses
+Open `/tests/notes-sidebar.html` with the Vite dev server. This uses
 local in-memory fixtures; reads and saves never reach the backend.
 
 Check folder expansion (including empty folders), current folder/note highlights,
@@ -246,10 +246,10 @@ No new Supabase migration is required beyond the existing completion RPC.
 
 ## Folder colors and ordering
 
-- Open `/studienotater/tests/folder-order-unit.html` on localhost (without a
+- Open `/tests/folder-order-unit.html` on localhost (without a
   signed-in Supabase session): six checks cover shared sorting, stable colors,
   appending new folders, loading saved order, RPC scope and save failure events.
-- Open `/studienotater/tests/folder-order.html`: an isolated App fixture mocks
+- Open `/tests/folder-order.html`: an isolated App fixture mocks
   every request and persists mock order only in sessionStorage. Drag a card by
   its handle; compare sidebar and cards, then refresh. Colors must stay with
   folders. Focus a handle and press an arrow key to test keyboard reordering.
@@ -260,10 +260,10 @@ No new Supabase migration is required beyond the existing completion RPC.
 
 ## Shared folder permissions
 
-- `/studienotater/tests/folder-admin.html` checks the actual FolderCard and
+- `/tests/folder-admin.html` checks the actual FolderCard and
   SortableFolders components under both roles: reader links/colors remain, menus
   and drag controls appear only for admins (even with enabled=true).
-- `/studienotater/tests/folder-order.html?role=user` renders the complete reader
+- `/tests/folder-order.html?role=user` renders the complete reader
   view with mock data. Verify no create/rename/delete/reorder controls, then open
   a folder. Without the query parameter the fixture uses admin permissions.
 - `psql -d <empty_disposable_database> -f tests/folder-admin.sql` needs local
@@ -274,9 +274,9 @@ No new Supabase migration is required beyond the existing completion RPC.
 
 ## Shared note permissions
 
-- `/studienotater/tests/note-admin.html` checks actual note cards for each role:
+- `/tests/note-admin.html` checks actual note cards for each role:
   admin-only menu, preserved read links, favorites and read-state display.
-- In `/studienotater/tests/folder-order.html?role=user`, open a folder and note:
+- In `/tests/folder-order.html?role=user`, open a folder and note:
   no creation/edit/move/delete controls should appear. Reading and the personal
   favorite/read-state controls remain. This fixture never writes real data.
 - Run `tests/shared-note-admin.sql` only in an empty disposable PostgreSQL database
@@ -287,10 +287,10 @@ No new Supabase migration is required beyond the existing completion RPC.
 
 ## Persistent note order
 
-- `/studienotater/tests/note-order-unit.html`: six automated service tests cover
+- `/tests/note-order-unit.html`: six automated service tests cover
   stored positions, cross-folder Previous/Next sequence, unfiled last, orphan
   fallback, scoped RPC payloads and failed-save notifications.
-- `/studienotater/tests/note-order.html`: full App mock fixture, order retained in
+- `/tests/note-order.html`: full App mock fixture, order retained in
   test-only sessionStorage. Reorder notes in Uke 1 and Uten mappe with handles or
   arrow keys, refresh, compare card/sidebar order, and follow Next from the last
   note in Uke 1 through Uke 2 into Uten mappe. Add `?role=user` to check read-only
@@ -300,14 +300,14 @@ No new Supabase migration is required beyond the existing completion RPC.
   of groups, scope/duplicate/stale lists, partial-RLS rollback, admin-only RPC and
   direct writes, migration reruns, and append-on-create/move. Never run the test
   fixture in Supabase. The deployment SQL is in database/migrations instead.
-- `/studienotater/tests/note-order-drag.html` dispatches synthetic pointer events
+- `/tests/note-order-drag.html` dispatches synthetic pointer events
   through the actual SortableNotes component, performs real DOM hit testing and
   verifies one correctly scoped save. Native pointer capture is stubbed because
   synthetic events do not create a native active pointer.
 
 ## Temasider
 
-Åpne `/studienotater/tests/topic-learning.html` med Vite. Tolv tester kontrollerer
+Åpne `/tests/topic-learning.html` med Vite. Tolv tester kontrollerer
 primær-/ekstrakoblinger, avgrensing, duplikater, uttrekk av eksempelbokser og
 formler (inkludert nøstet matematikk), kildebevaring, introduksjonslagring og
 manglende migrering. Siden bruker kun simulerte nettverkskall. Bytt mellom
@@ -349,7 +349,7 @@ lenger ha en egen Undertemaer-seksjon. Fagsiden har et Temaer-ressurskort som
 
 ## Strukturert innhold i kunnskapsbasen
 
-Åpne `/studienotater/tests/structured-content.html`. Testen bruker simulerte
+Åpne `/tests/structured-content.html`. Testen bruker simulerte
 Supabase-svar og faktisk notatrenderer. Den verifiserer fem innholdstyper,
 bevaring av LaTeX/tabeller/lister, kildehenvisninger, nøstede bokser og
 filtrering av et forelesningsnotat som inneholder flere undertemaer/temaer.
@@ -412,7 +412,7 @@ uten gjentatt notattittel eller tomme formel-/metodeseksjoner.
 
 ### Skrivebeskyttet begrepsgjennomgang
 
-Åpne `/studienotater/tests/concept-review.html`. Testene kontrollerer ordrette forslag, bevaring av engelske kildetermer, tvetydighet, manglende kilder, uendrede objekter/koblinger, paginert lesing, admin-tilgang og at UI-et ikke har skrivehandlinger. Nettverket er mocket og avviser skrivekall.
+Åpne `/tests/concept-review.html`. Testene kontrollerer ordrette forslag, bevaring av engelske kildetermer, tvetydighet, manglende kilder, uendrede objekter/koblinger, paginert lesing, admin-tilgang og at UI-et ikke har skrivehandlinger. Nettverket er mocket og avviser skrivekall.
 
 I appen: Administrer konsepter → «Gjennomgå begreper mot kilder» (`/admin/concepts/review`). Søk etter navn/fag, åpne et begrep og sammenlign førtekst, forslag og original kildeboks. «Alle begreper» inkluderer også begreper uten påviste avvik og uten kilde. Forslag er konservative utdrag, ikke en automatisk semantisk vurdering eller sikker identifikasjon av AI-generert tekst. Ingen LLM-kall, databaseendringer eller migreringer inngår.
 
@@ -424,8 +424,8 @@ Gjennomgangen har nå enkeltvise Behold/Rediger/Slett-handlinger. Tidligere omta
 
 Sletting krever inntasting av navnet. DB-triggeren avviser sletting når notatenes HTML/JSON/radinnhold inneholder ID eller begreps-URL, eller andre FK-referanser fortsatt finnes. Dette er konservativt og kan blokkere også en ren omtale av ID/URL. Bare `concept_subtopics` ryddes automatisk, atomisk med slettingen. Notater og tema-/undertemastruktur endres aldri. «Behold» gjelder inneværende gjennomgang og skriver ingen data. En vellykket endring laster kildeanalysen på nytt; feil beholder utkastet.
 
-- `/studienotater/tests/concept-review-actions.html`: 11 UI/service-tester med mock-RPC, ingen ekte skriving.
-- `/studienotater/tests/concept-review.html`: kilde/status- og tilgangsregresjoner.
+- `/tests/concept-review-actions.html`: 11 UI/service-tester med mock-RPC, ingen ekte skriving.
+- `/tests/concept-review.html`: kilde/status- og tilgangsregresjoner.
 - `tests/concept-review-actions.sql`: kjør kun i en tom, disponibel lokal PostgreSQL-database. Tester migration/RLS/RPC, vanlig bruker, anonym bruker, bevarte ID-er/slug/koblinger, konflikt, ugyldig tekst, navnekollisjon, blokkering av notatreferanser/andre FK-er og atomisk opprydding. Skal ikke kjøres mot produksjon.
 
 #### Lazy lasting i gjennomgangen
@@ -436,7 +436,7 @@ Kildestatus kan ikke kjennes før analyse uten en ny databaseindeks. Uåpnede be
 
 ### Redigering og konvertering av matematikk
 
-Åpne `/studienotater/tests/math-editing.html`: tester bruker ekte TipTap-editor med de eksisterende matematikknodene. Dekker kodeblokk → blokk/inline, blokk ↔ inline, erstatning uten duplikater, tekst rundt inline-formler, bevaring av LaTeX inkludert whitespace, begrepskoblinger, HTML-rundtur, undo/redo, utdatert dialog og klikkredigering i faktisk NoteEditor.
+Åpne `/tests/math-editing.html`: tester bruker ekte TipTap-editor med de eksisterende matematikknodene. Dekker kodeblokk → blokk/inline, blokk ↔ inline, erstatning uten duplikater, tekst rundt inline-formler, bevaring av LaTeX inkludert whitespace, begrepskoblinger, HTML-rundtur, undo/redo, utdatert dialog og klikkredigering i faktisk NoteEditor.
 
 Manuelt: sett markøren i en LaTeX-kodeblokk og velg Formelblokk/Formel i tekst. Dialogen viser originalkilden; «Bruk endring» erstatter hele kodeblokken. Klikk en formel for å redigere kilden. Lukk dialogen og bruk motsatt matteknapp for å konvertere valgt formel. Kontroller Angre/Gjør om og last notatet på nytt. Shift+Enter gir linjeskift i kildefeltet; Enter bekrefter som før. Ingen LaTeX blir generert eller trimmet.
 
@@ -445,11 +445,11 @@ Manuelt: sett markøren i en LaTeX-kodeblokk og velg Formelblokk/Formel i tekst.
 Bruk `tests/callout-selection.html?manual` for manuell prøve: marker innhold, åpne Innholdsbokser, velg type, og bruk Cmd+Z. Markeringen skal flyttes én gang og formatering/formler skal beholdes.
 
 ### Theme consistency
-See `tests/theme-audit.md`. Run `node tests/theme-light-regression.mjs` to verify all migrated styles preserve original light colors/layout. Open `tests/theme-consistency.html`, click **Kjør kontrasttester**, and switch between the five representative views and themes. Uses isolated data-free previews; no Supabase writes.
+Run `node tests/theme-light-regression.mjs` to verify all migrated styles preserve original light colors/layout. Open `tests/theme-consistency.html`, click **Kjør kontrasttester**, and switch between the five representative views and themes. Uses isolated data-free previews; no Supabase writes.
 
 ## Import av studienotater
 
-Åpne `/studienotater/tests/note-import.html` med Vite. Testene kjører ekte
+Åpne `/tests/note-import.html` med Vite. Testene kjører ekte
 TipTap og NoteEditor-innliming/filinput med simulert Storage-opplasting.
 De dekker flere bilder i riktig rekkefølge, DOCX med innebygde bilder,
 HTML → lagring → gjenåpning, dokumentstruktur, LaTeX, undo og avbrudd ved feil.
@@ -473,7 +473,7 @@ LaTeX-kilde kan ikke rekonstrueres. DOCX med Word-ligninger/andre elementer som
 konvertereren ikke støtter avvises med melding; bruk HTML med LaTeX-kilde.
 Mammoth bevarer semantisk dokumentstruktur, ikke Words sideoppsett.
 
-Kopiering fra ChatGPT varierer med nettleser og kopieringsmåte: utklippstavlen
+Kopiering fra eksterne kilder varierer med nettleser og kopieringsmåte: utklippstavlen
 kan inneholde bare tekst eller midlertidige/autentiserte bilde-URL-er, uten
 selve bildene. Disse URL-ene lastes ikke automatisk ned. Selvstendig HTML med
 innebygde bilder og LaTeX-kilde er den mest presise importmetoden; DOCX med
@@ -592,7 +592,7 @@ node --experimental-strip-types --test tests/study-plan-egress.test.mjs tests/ho
 
 Nye tester med ekte DOMParser: start en isolert Vite-testserver med
 `VITE_SUPABASE_URL=https://concept-tests.invalid VITE_SUPABASE_ANON_KEY=mock-key npm run dev -- --port 5177 --strictPort`,
-og åpne `/studienotater/tests/concept-content-egress.html`. Testen erstatter
+og åpne `/tests/concept-content-egress.html`. Testen erstatter
 Supabase-grensen og avviser skriveroperasjoner og live fetch. Den bruker ikke
 produksjonsdata. Testserverens mock-URL er kun til tester, ikke vanlig bruk av appen.
 
@@ -694,7 +694,7 @@ AI-generering og at ikke-administrator ikke får redigerings-/forslagskall.
 
 ## Temaside og pensumverktøy
 
-`/studienotater/tests/curriculum-workspace.html` tester pensuminndelingen fra
+`/tests/curriculum-workspace.html` tester pensuminndelingen fra
 `src/data/curriculum/`, de kvalitetssikrede læringsnotatene i
 `src/data/curriculum/lessons/` (all LaTeX må kunne rendres, figurene står i
 avsnittene, navngitte formler går til formelsamlingen), formelsamling, symboler,

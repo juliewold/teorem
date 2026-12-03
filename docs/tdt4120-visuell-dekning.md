@@ -104,6 +104,5 @@ Oversikten gjelder alle 76 oppføringer i Algoritmebanken. Nivå og type følger
 
 ## Åpne punkter
 
-- **H7, DFS med stakk** (pensum: «Forstå hvordan DFS kan implementeres med en stakk»): forklaringen står i forelesning 8, og det finnes en statisk LIFO-figur. Det finnes ingen egen steg-for-steg-simulering av stakk-DFS. Dette bør avgjøres av Julie.
 - **X1–X3 og Y1–Y12**: Ikke egne eksamensmål. Y er forkunnskaper som pensumheftet antar, og de brukes i undervisningen der de trengs (logaritmer, potenser, ⌈⌉ og ⌊⌋, forventning). Ingen nye sider er laget.
 - **TODO i pseudokoden** i forelesning 2b (lysark 54–57) og 13 (lysark 173–176): tilsiktet. Det er en del av reduksjonsfremstillingen i lysarkene, og den er beholdt.

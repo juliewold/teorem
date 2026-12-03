@@ -1,4 +1,4 @@
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 // Løsningsvisning (MSol) og sammenleggbar boks (Eks) for bevis og eksamensløsninger.
 // Flyttet hit fra forelesning-03/lec3-splitt-og-hersk.tsx for å bryte importsyklusen mellom forelesning 3 og 9.
 import * as React from "react";

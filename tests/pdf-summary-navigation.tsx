@@ -18,7 +18,7 @@ const note = {
 export function PdfSummaryNavigationPreview() {
   const [open, setOpen] = useState(false);
   return <>
-    <nav className="navbar"><span>Studienotater</span></nav>
+    <nav className="navbar"><span>Teorem</span></nav>
     <main style={{ maxWidth: 1100, margin: '24px auto', padding: 16 }}>
       <button onClick={() => setOpen(true)}>Åpne PDF-oppsummering</button>
       <ReadOnlyNote content={content}/>

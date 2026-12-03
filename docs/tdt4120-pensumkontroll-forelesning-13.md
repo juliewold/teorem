@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 13 (NP-kompletthet)
 
-**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik.** Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet).
+Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet).
 
 Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 24).
 
@@ -12,7 +12,7 @@ Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarde
 - **Eksamensforelesningen 2026** (student, bare bilder): sidene 500–514 er rendret og sett. Lysbildet «Skisse under antakelsen P ≠ NP» (side 510) tegner NPC som skjæringen av NP og NP-hard. Side 508 har Karp-reduksjonen med «x er en ja-instans ⇔ f(x) er en ja-instans». Side 514 er læringsmål N1–N6 for forelesning 14.
 - **Tidligere eksamener med løsningsforslag**: oppgavenumrene er kontrollert ved å rendere oppgavesiden. 2017 aug. side 4 (flyt er oppgave 9, P ⊆ co-NP er oppgave 10). 2024 aug. side 3 (Lurvik er oppgave 18). 2019 aug. side 3 (Gløgsund er oppgave 14). 2025 des. side 5 (K3,3, oppgave 20).
 - **Øving 13** (INGInious og `lf-13.pdf`): alle 22 spørsmål er lest.
-- **Lysark-PDF for inndelingen** (lokal fil `3.semester/Algdat/forelesn13.pdf`, 242 sider): side 5 er foreleserens egen inndeling: 1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet. Tekstlagene for alle sidene er lest med PDFKit. Inndelingen er rekkefølgen i Studienotater.
+- **Lysark-PDF for inndelingen** (`forelesn13.pdf`, 242 sider): side 5 er foreleserens egen inndeling: 1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet. Tekstlagene for alle sidene er lest med PDFKit. Inndelingen er rekkefølgen i Teorem.
 
 ## Mengdediagrammene
 
@@ -102,7 +102,6 @@ Disse er gjort etter konkret tillatelse, og er dokumentert i pensumkontrollen fo
 1. **Lysark:** bare sidene 17, 21, 133, 145, 153 og 186 er sett som bilder. Resten er lest som tekst.
 2. **CLRS-figurer** i kapittel 34 er ikke sett som bilder. Definisjonene og øvelsene er lest som tekst.
 3. **Eksamensforelesningen:** bare sidene 500–514 er sett. Resten av forelesningen er ikke gjennomgått.
-4. **Eksterne visualiseringer** (VisuAlgo, OpenDSA, Kateter) er ikke undersøkt.
 5. **Lysarkets nummerering av læringsmål** (M1–M11) er annerledes enn pensumheftets. Pensumheftet er brukt.
 6. **co-NP og NP-mellomproblemer** er ikke tegnet i mengdediagrammene. Co-NP står i tabellen og i teksten. NP-mellomproblemer er bare nevnt, fordi det ikke finnes et konkret eksempel.
 7. **Lysarkets VERIFY-SHORT-PATH** bruker u = 3, v = 8, k = 3. Simuleringen bruker grafen fra side 69 med u = 1, v = 7, k = 4.
@@ -111,7 +110,7 @@ Disse er gjort etter konkret tillatelse, og er dokumentert i pensumkontrollen fo
 10. **Mørk modus** er sjekket på temaene 1, 2, 3, 5, 6 og 8 (figurer og tabeller). Ikke alle steg i alle temaer.
 11. **Algoritmebanken:** oppføringene for forelesning 13 er gjennomgått i tekst. CIRCUIT-SAT og listen er sett visuelt. De øvrige er ikke sett som skjermbilder.
 12. **Øving 13:** spørsmålene 1, 8, 10, 11, 13 og 22 har ikke kort (se over).
-13. **Nye animasjoner:** skattekistene (tema 1, lysark 17–23), matching til hamiltonsykel (tema 1, lysark 74–83), universalnøkkelen (tema 3, lysark 120–125 og 156–165) og binærsøk på verdiområdet (tema 4, lysark 172–176). Lysarkene viser dem som en rekke lysbilder eller kode. Animasjonene følger samme rekkefølge og samme tekst som lysarkene, og er laget for Studienotater. De er ikke kopier av lysarkbildene. Matching-gadgeten er en forenklet gjengivelse: rader, stubber og matching-kantene følger lysarkene, men stubbenes nøyaktige kobling er ikke tegnet som i lysarkene.
+13. **Nye animasjoner:** skattekistene (tema 1, lysark 17–23), matching til hamiltonsykel (tema 1, lysark 74–83), universalnøkkelen (tema 3, lysark 120–125 og 156–165) og binærsøk på verdiområdet (tema 4, lysark 172–176). Lysarkene viser dem som en rekke lysbilder eller kode. Animasjonene følger samme rekkefølge og samme tekst som lysarkene, og er laget for Teorem. De er ikke kopier av lysarkbildene. Matching-gadgeten er en forenklet gjengivelse: rader, stubber og matching-kantene følger lysarkene, men stubbenes nøyaktige kobling er ikke tegnet som i lysarkene.
 14. **Maks-flyt til matching** (lysark 34–38) er ikke animert her. Det er allerede dekket i forelesning 12 (L11 og L13).
 15. **Lysark 172 og 175** er punktlister, og er tatt inn i teksten og i animasjonen. Lysark 173–174 og 176 er pseudokode, som er vist i temaet.
 16. **Eksamensrepetisjon** (tema 6) er ikke en del av lysarkene. Den er plassert etter de fem temaene i PDF-en, og er merket som oppsummering.

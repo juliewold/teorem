@@ -1,4 +1,4 @@
-/* Generert fra TDT4120-artifactens styles.css. Alle regler er under .fl-root. */
+/* Stilreglene for forelesningsmodulen ligger under .fl-root. */
 .fl-root {color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .fl-root {scroll-padding-top:env(safe-area-inset-top,0px)}
 .fl-root {margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
@@ -58,7 +58,7 @@
 .fl-root :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .fl-root .muted { color: var(--muted); }
 .fl-root .small { font-size: 0.9rem; }
-/* Bredden følger innholdsområdet i Studienotater (som endrer seg når sidepanelet er åpent), ikke vinduet. */
+/* Bredden følger innholdsområdet i Teorem (som endrer seg når sidepanelet er åpent), ikke vinduet. */
 .fl-root .wrap { width: 100%; max-width: 100%; margin: 0 auto; }
 .fl-root .text-col { max-width: 920px; }
 .fl-root .c-blue { color: var(--blue); font-weight: 700; }

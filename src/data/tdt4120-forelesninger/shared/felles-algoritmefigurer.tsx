@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (14-felles-algoritmefigurer.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { AlgoPlayer } from "./felles-simuleringer-clrs";
 import { VB } from "./felles-komponenter";

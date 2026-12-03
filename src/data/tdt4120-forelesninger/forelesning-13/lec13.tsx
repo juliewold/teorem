@@ -1,4 +1,4 @@
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 // ---------- Forelesning 13: NP-kompletthet ----------
 // Pensum: CLRS kap. 34.1–34.3 (P, NP, co-NP, reduksjoner, NP-kompletthet, CIRCUIT-SAT), pensumheftet appendiks B.2 (støtte) og appendiks E (ryggsekk).
 // Læringsmål M1–M12 står i oversikten (oversikt.tsx). Lysarkene forelesn13.pdf er kilden for pseudokodene og for figuren av grafen på side 69.

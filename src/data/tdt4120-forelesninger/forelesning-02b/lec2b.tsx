@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (27-lec2b.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { ExamSection, Why, rt } from "../shared/felles-komponenter";
 import { SimReduction } from "./lec2b-reduksjon-sim";

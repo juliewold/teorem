@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (25-lec1-ov1-steg.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import { ExamSection, TemaPlan, rt } from "../shared/felles-komponenter";
 
 // Øving 1 (forelesning 1): beviset for Dual-Sort med løkkeinvariant (øving 1, spørsmål 10),

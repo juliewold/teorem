@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (28-lec4.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import { CL } from "../shared/felles-algoritmefigurer";
 import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
 import { Eks, MSol, Treg } from "../forelesning-03/lec3-splitt-og-hersk";

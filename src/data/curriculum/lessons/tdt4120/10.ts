@@ -5,7 +5,7 @@ const drive = (label: string, id: string) => ({ label, url: `https://drive.googl
 
 // Based on the pensum booklet (lecture 10, goals J1–J11, chapter 22 innledning og 22.1–22.3), the lecture slides, exercise 10
 // and the exams from August 2023 to August 2026 (with solutions). Older tasks are taken from exercise 10, which refers to
-// exams from 2015–2021. CLRS chapter 22 is used for the proofs. The existing lecture 10 note in Studienotater was not used as support.
+// exams from 2015–2021. CLRS chapter 22 is used for the proofs. The existing lecture 10 note in Teorem was not used as support.
 export const lesson: Lesson = {
   subjectId: "tdt4120",
   unitId: "10",

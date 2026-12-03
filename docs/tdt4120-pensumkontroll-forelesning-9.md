@@ -1,6 +1,5 @@
 # Pensumkontroll: forelesning 9 (Minimale spenntrær)
 
-**Status: godkjent av Julie 2026-12-02, med de dokumenterte avvikene under.**
 Arbeidsprosessen står i `docs/tdt4120-pedagogisk-standard.md`.
 
 ## Kilder
@@ -13,12 +12,6 @@ Arbeidsprosessen står i `docs/tdt4120-pedagogisk-standard.md`.
   «Alle kanter: 9», men figuren har fem kanter. Ikke brukt som fasit.
 - **Øving 9** (`lf-09.pdf` og INGInious-oppgaven): flervalgsoppgavene er lest, og figurene i oppgave 7, 16 og 18 er gjenskapt.
 - **Eksamener 2016–2026** med løsningsforslag: MST-, Kruskal-, Prim- og Find-Set-oppgavene er søkt opp. Datoene er hentet fra sidefoten.
-- **Nettsider**:
-  - **VisuAlgo** (`/en/mst`): fungerer. Bare de første slidene er sett.
-  - **Galles Prim**: fungerer. Tabellen Vertex / Known / Cost / Path tilsvarer key og π. Stegene er ikke gjennomgått.
-  - **Galles Kruskal**: ikke åpnet.
-  - **Kateter**: fungerer. Videoene er ikke gjennomgått, og Kateter er ikke brukt som kilde.
-  - **OpenDSA**: feilmelding. Ikke brukt.
 
 ## Temarekkefølge
 
@@ -68,8 +61,6 @@ Kortfilen er `src/data/tdt4120-forelesninger/eksamen/lec9-kort.tsx`, registrert 
 
 ## Avvik som er dokumentert
 
-- **VisuAlgo og Galles** er ikke gjennomgått steg for steg. Galles Kruskal er ikke åpnet. OpenDSA kunne ikke åpnes.
-- **Kateter-videoene** er ikke gjennomgått.
 - **CLRS** øvinger og bevis i kap. 19 og 21 er ikke lest.
 - **Eksamensforelesningen** er sett som bilder for MST-delen. Ikke alle lysbilder er lest.
 - **Liggende iPad (1180 px) og 375 px** er ikke kontrollert visuelt.

@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (05-lec7-kort.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_23D, SRC_24A, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 
 // Eksamens- og øvingskort for forelesning 7 (grådige algoritmer).

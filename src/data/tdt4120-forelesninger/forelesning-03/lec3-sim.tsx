@@ -183,7 +183,7 @@ export function SimBisect() {
 }
 
 // ---------- Merge-Sort ----------
-// Klassisk trestruktur (som i UCR og VisuAlgo): arrayet står samlet øverst, og hvert delarray deler seg
+// Klassisk trestruktur: arrayet står samlet øverst, og hvert delarray deler seg
 // diagonalt ned i to. Tallene i samme array ligger tett, og avstanden er mellom delarrayene.
 // Fletting går diagonalt ned igjen, til det sorterte arrayet nederst. L og R vises i et eget arbeidsområde under treet.
 // Farger: inaktive elementer er svarte. Aktivt L[i] er blått, aktivt R[j] er oransje. i og j er stiplede rammer,

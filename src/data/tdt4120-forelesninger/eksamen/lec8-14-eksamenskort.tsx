@@ -1,6 +1,6 @@
 import { N13K33Fig } from "../forelesning-13/lec13-figurer";
-// Migrert fra TDT4120-artifacten (07-lec8-14-eksamenskort.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_24A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 import { OppgDAG, OppgBFS, OppgSCC, OppgSti, OppgUrettet, OppgPuslespill } from "../forelesning-08/lec8-oppgavefigurer";
 

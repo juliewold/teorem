@@ -1,6 +1,6 @@
-// Migrert fra TDT4120-artifacten (24-lec1-temaer.jsx). Se docs/tdt4120-forelesninger.md.
+// Se docs/tdt4120-forelesninger.md.
 // Temaene følger lysarkene: problem, telle steg, induksjon, Insertion-Sort, asymptotisk notasjon, øving og repetisjon.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { ExamSection, RuntimeDerivation, TemaPlan, Why, rt } from "../shared/felles-komponenter";

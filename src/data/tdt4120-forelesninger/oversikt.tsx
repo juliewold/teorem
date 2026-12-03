@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (48-oversikt.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import { getLectures } from "./registry";
 import { LAERINGSMAL_PER_FORELESNING } from "./laeringsmal";
 import { FL_BASE } from "./routes";

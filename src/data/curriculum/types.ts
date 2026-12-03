@@ -15,7 +15,7 @@ export type CurriculumUnitConfig = {
   /** External material, e.g. the course's Google Drive folders. */
   lectureSlides?: CurriculumLink;
   exercises?: CurriculumLink[];
-  /** Number used to recognise "Forelesning N" / "Øving N" titles in Studienotater. */
+  /** Number used to recognise "Forelesning N" / "Øving N" titles in Teorem. */
   resourceNumber?: string;
 };
 

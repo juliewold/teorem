@@ -1,7 +1,5 @@
 # Pensumkontroll: forelesning 6 (Dynamisk programmering)
 
-**Status:** Godkjent av Julie 2026-12-02 med dokumenterte avvik (nedenfor).
-
 **Kilder, i prioritert rekkefølge**
 
 - Pensumheftet 2026: forelesning 6 (side 8), læringsmål F1–F9 og Z1–Z10, appendiks E (0-1 ryggsekk).
@@ -62,10 +60,9 @@ Kortet `e24a-9` (2024 aug. 9) hører til forelesning 13. Det vises ikke i forele
 - Trappen i tema 3 er ikke fra lysarkene. Den er beholdt som intuisjon for overlapp og memoisering.
 - Z4 (korrekthetsbevis) er tekst, uten egen figur.
 - Øvrige lysark (blant annet 25–26, 28, 30 og de øvrige sidene av LCS) er ikke sett som bilder. De er lest som tekst.
-- «Tre mønstre» i tema 3 (segmentering, ring, splitting) er ikke kontrollert mot pensumheftet eller lysarkene. Avsnittet er beholdt til Julie avgjør.
+- «Tre mønstre» i tema 3 (segmentering, ring, splitting) er ikke kontrollert mot pensumheftet eller lysarkene.
 - `src/data/curriculum/lessons/tdt4120/06.ts` og `figures06.tsx` er ikke synkronisert. Filene lastes bare av de gamle tema-sidene under `/tema`, som sendes til forelesningene for tdt4120. Filene er ikke slettet.
-- Kateter, VisuAlgo og AlgoMonster er ikke brukt som kilde. Støttelitteraturen 2a og 2b er ikke brukt.
-- `TDT4120-pakke-til-studienotater.zip` i rotmappen er ikke en del av læremiddelet.
+- Støttelitteraturen til forelesning 2a og 2b inngår ikke i denne kontrollen.
 
 **Gjenstående visuelle kontroller**
 

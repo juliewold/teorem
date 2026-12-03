@@ -5,7 +5,7 @@ const drive = (label: string, id: string) => ({ label, url: `https://drive.googl
 
 // Based on the pensum booklet (lecture 9, goals I1–I6, chapters 19.1, 19.3 and 21), the lecture slides, CLRS chapter 21 and
 // exercise 9 with its solution, and the exams from December 2023 to August 2026 (with solutions). Earlier exams are
-// used as referenced in the solution to exercise 9. The existing lecture 9 note in Studienotater was not used as support.
+// used as referenced in the solution to exercise 9. The existing lecture 9 note in Teorem was not used as support.
 export const lesson: Lesson = {
   subjectId: "tdt4120",
   unitId: "09",

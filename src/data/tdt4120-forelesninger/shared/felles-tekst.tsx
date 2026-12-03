@@ -1,4 +1,4 @@
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 // Rik tekst og formler (VB, TeX, rt). Flyttet hit fra felles-komponenter.tsx for å bryte importsykluser:
 // felles-asymptotisk-figur bruker rt, og felles-komponenter bruker AsymFig. Denne filen importerer ingenting fra shared.
 import * as React from "react";
@@ -18,7 +18,7 @@ export function VB(props) {
 // Rik tekst. [[farge:tekst]] gir farget tekst. {{rolle:verdi}} gir en verdiboks.
 // Eksempel: {{cmp:5}} > {{key:4}} → Flytt {{moved:5}} mot høyre
 // Matematikk: $...$ i tekst blir LaTeX (MathJax). TeX brukes der formelen står direkte i JSX.
-// KaTeX (samme som resten av Studienotater). Ugyldig TeX vises som vanlig tekst i stedet for å krasje.
+// KaTeX (samme som resten av Teorem). Ugyldig TeX vises som vanlig tekst i stedet for å krasje.
 export function katexInto(el, tex, displayMode) {
   // MathJax accepts \textcolor[rgb]{r,g,b} with values 0 to 1. KaTeX needs a hex colour.
   const hex = tex.replace(/\\textcolor\[rgb\]\{([\d.]+),([\d.]+),([\d.]+)\}/g, (_m, r, g, b) =>

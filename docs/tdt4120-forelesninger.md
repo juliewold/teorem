@@ -1,9 +1,7 @@
-# TDT4120 forelesninger (integrert fra artifacten)
+# TDT4120 forelesninger
 
 Forelesningene, simuleringene, algoritmebanken og eksamenskortene for TDT4120 ligger i
-Studienotater under `/fag/tdt4120/forelesninger`. Lenken finnes på fagsiden («Forelesninger»).
-Innholdet er flyttet fra den gamle Claude-artifacten (`TDT4120-pakke-til-studienotater.zip`, mappen `site/js`).
-Artifacten er ikke endret.
+Teorem under `/fag/tdt4120/forelesninger`. Lenken finnes på fagsiden («Forelesninger»).
 
 ## Filstruktur
 
@@ -22,7 +20,7 @@ og ingen Babel-kompilering i nettleseren.
 | `forside-oppstart.tsx` | Ruting internt i læremiddelet, forside, forelesningsvisning og topplinje. |
 | `registry.ts` | Samler eksamenskortene (`getExamCards()`) og forelesningene (`getLectures()`). |
 | `routes.ts` | Basisadressen (`FL_BASE`) som alle interne lenker bruker. |
-| `forelesninger.css` | Stiler fra artifacten. Alle regler ligger under `.fl-root`, så de ikke påvirker resten av appen. |
+| `forelesninger.css` | Forelesningsmodulens stiler. Alle regler ligger under `.fl-root`, så de ikke påvirker resten av appen. |
 
 Siden som vises er `src/pages/subjects/ForelesningerPage/ForelesningerPage.tsx`. Den lastes med `lazy`
 i `src/App.tsx`, så koden bare hentes når en forelesningsside åpnes.
@@ -46,25 +44,23 @@ Filene i `forelesning-01/`: `lec1-temaer.tsx` (temaer og rekkefølge), `lec1-ins
 2. Simuleringene ligger i samme mappe eller i `shared/`. Gjenbrukte simuleringer skal ligge i `shared/`.
 3. Eksamenskortene for forelesningen finnes i `eksamen/`. Søk etter `lecture: NN` i filen.
 4. Algoritmebanken kan vise simuleringer fra forelesningene. Importer dem fra mappen for forelesningen.
-5. Kjør `npm run dev` og åpne `/studienotater/#/fag/tdt4120/forelesninger/fNN` for å kontrollere endringen.
+5. Kjør `npm run dev` og åpne `/#/fag/tdt4120/forelesninger/fNN` for å kontrollere endringen.
 
 Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke skriv `#/f3/2` direkte.
 
-## Teknisk gjeld (ikke løst i denne omgangen)
+## Teknisk gjeld
 
 - **Ikke typet.** Filene har `// @ts-nocheck`. Fjern det fil for fil når en forelesning typesettes.
 - **Store filer.** `shared/felles-simuleringer-clrs.tsx` og flere forelesninger er over 1000 linjer. Del dem
   i mindre komponenter når en forelesning skal kvalitetssikres.
 - **Lint.** Noen React- og stilregler er slått av for `src/data/tdt4120-forelesninger/**` i `eslint.config.js`.
-- **Matematikk.** Artifacten brukte MathJax. Her brukes KaTeX, som resten av appen. `\textcolor[rgb]{…}` er
+- **Matematikk.** Forelesningsmodulen bruker KaTeX. `\textcolor[rgb]{…}` er
   gjort om til hex-farger i `shared/felles-komponenter.tsx`.
 - **Overlapp med temasidene.** TDT4120 har også temasider i `src/data/curriculum/lessons/tdt4120/`. Innholdet
   overlapper delvis. Det er ikke samordnet.
-- **Eksamensinnhold delvis kontrollert.** Forelesning 1 er kontrollert mot lysarkene, pensumet og alle kortene (se `docs/tdt4120-pensumkontroll-forelesning-1.md`). Eksamenskortene for 2023 og 2024
-  er kontrollert mot løsningsforslagene. Kortene for 2022, 2025 og 2026 er ikke kontrollert (se `NOTES.md` i zip-pakken).
-
+- **Eksamensinnhold delvis kontrollert.** Forelesning 1 er kontrollert mot lysarkene, pensumet og alle kortene (se `docs/tdt4120-pensumkontroll-forelesning-1.md`). Eksamenskortene for 2023 og 2024 er kontrollert mot løsningsforslagene. Kortene for 2022, 2025 og 2026 er ikke kontrollert i denne gjennomgangen.
 ## Opphavsrett og publisering
 
 Materialet inneholder eksamensoppgaver, løsningsforslag og figurer fra NTNU. Bygget legger all kode, også
 innholdet, i statiske JavaScript-filer. Innlogging i appen skjuler derfor ikke innholdet hvis appen publiseres
-på GitHub Pages. Det må avklares før materialet kommer til `main`.
+på GitHub Pages. Avklar publiseringsrettigheter før nytt kildemateriale legges til.

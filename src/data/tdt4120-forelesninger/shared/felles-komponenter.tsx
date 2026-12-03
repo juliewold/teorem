@@ -1,5 +1,5 @@
-// Migrert fra TDT4120-artifacten (10-felles-komponenter.jsx). Se docs/tdt4120-forelesninger.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";

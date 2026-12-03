@@ -130,7 +130,7 @@ async function synthesize(text, neighbours, phrases) {
     const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="nb-NO"><voice name="${voice}"><prosody rate="-4%">${body}</prosody></voice></speak>`;
     return request(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
       method: "POST", body: ssml,
-      headers: { "Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "studienotater" },
+      headers: { "Ocp-Apim-Subscription-Key": key, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3", "User-Agent": "teorem" },
     });
   }
   const key = env.ELEVENLABS_API_KEY;

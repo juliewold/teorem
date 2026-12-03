@@ -23,7 +23,7 @@ def main():
     parser.add_argument("--keep-running", action="store_true", help="Keep the synthetic stack/frontend for browser tests")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parent.parent
-    root = Path(tempfile.mkdtemp(prefix="studienotater-account-integration-", dir="/tmp"))
+    root = Path(tempfile.mkdtemp(prefix="teorem-account-integration-", dir="/tmp"))
     env = {key: value for key, value in os.environ.items() if key in (
         "PATH", "HOME", "USER", "LOGNAME", "TMPDIR", "LANG", "LC_ALL", "SHELL"
     )}
@@ -36,7 +36,7 @@ stack = true
 [functions.delete-account]
 verify_jwt = false
 [auth]
-site_url = "http://127.0.0.1:5189/studienotater/"
+site_url = "http://127.0.0.1:5189/"
 [auth.email]
 enable_confirmations = false
 ''')
@@ -77,7 +77,7 @@ enable_confirmations = false
             # from the actual repo. The child inherits no VITE/cloud credentials.
             config.write_text("import react from " + json.dumps(str(repo / "node_modules/@vitejs/plugin-react/dist/index.js")) +
                               ";\nexport default {root:" + json.dumps(str(repo)) +
-                              ',base:"/studienotater/",envDir:' + json.dumps(str(frontend_env)) +
+                              ',envDir:' + json.dumps(str(frontend_env)) +
                               ',plugins:[react()],server:{host:"127.0.0.1",port:5189,strictPort:true}};\n')
             with (root / "frontend.log").open("w") as log:
                 frontend = subprocess.Popen(["node", "node_modules/vite/bin/vite.js", "--config", str(config)],
@@ -88,7 +88,7 @@ enable_confirmations = false
                 if frontend.poll() is not None:
                     raise RuntimeError("Isolated frontend failed to start")
                 try:
-                    with urllib.request.urlopen("http://127.0.0.1:5189/studienotater/tests/account-deletion.integration.html", timeout=1) as response:
+                    with urllib.request.urlopen("http://127.0.0.1:5189/tests/account-deletion.integration.html", timeout=1) as response:
                         if response.status == 200:
                             break
                 except (OSError, urllib.error.URLError):
@@ -96,7 +96,7 @@ enable_confirmations = false
                 time.sleep(0.25)
             else:
                 raise RuntimeError("Isolated frontend did not become ready")
-            print("Browser acceptance URL: http://127.0.0.1:5189/studienotater/tests/account-deletion.integration.html#/logg-inn")
+            print("Browser acceptance URL: http://127.0.0.1:5189/tests/account-deletion.integration.html#/logg-inn")
         ready = True
         print("Synthetic-only test directory:", root)
     finally:

@@ -1,4 +1,4 @@
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 // ---------- Forelesning 14: NP-komplette problemer (ordinært eksamenspensum) ----------
 // Pensum: CLRS kap. 34.4 og 34.5, og læringsmål N1–N6 i pensumheftet 2026 (side 16).
 // Lysarkene forelesn14.pdf (153 sider) er kilden. Figurene for 3-CNF-SAT → CLIQUE (lysark 70), SAT (lysark 30)

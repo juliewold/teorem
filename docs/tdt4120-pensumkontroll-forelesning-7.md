@@ -1,7 +1,5 @@
 # Pensumkontroll: forelesning 7 (Grådige algoritmer)
 
-**Status: godkjent av Julie 2026-12-02 med dokumenterte avvik.**
-
 **Kilder, i prioritert rekkefølge**
 
 - Pensumheftet 2026, forelesning 7 (side 9): læringsmål G1–G4, pensum kap. 15 i CLRS 4. utgave (innledning og 15.1–15.3). Overordnede mål X1–X8 og læringsmål for hver algoritme Z1–Z10 (side ii–v).

@@ -1,5 +1,5 @@
-// Forelesning 2a: Datastrukturer (støttestoff). Migrert fra TDT4120-artifacten, og omarbeidet etter docs/tdt4120-pedagogisk-standard.md.
-// @ts-nocheck: migrert fra artifacten og ikke typet ennå. Fjernes når filen typesettes.
+// Forelesning 2a: Datastrukturer (støttestoff). Følger docs/tdt4120-pedagogisk-standard.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { ExamSection, RuntimeDerivation, VB, Why, rt } from "../shared/felles-komponenter";
 import { StaticArr } from "../shared/felles-algoritmevisualisering";
