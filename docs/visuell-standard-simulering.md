@@ -715,3 +715,23 @@ for RELAX (steg 4), Dijkstra (steg 7), DAG (steg 10, sluttsteg og etiketter) og 
 - PRINT-PATH er ikke i lysarkene for forelesning 10, og er merket som avvik i pensumkontrollen.
 - Etikettene i DAG-figuren er flyttet, slik at `d=6` og `π=d` ikke står oppå hverandre. `π=d` står fortsatt nær vekten `−1` i sluttsteget.
 - Den statiske topologifiguren (tema 4) har fem noder (a, s, b, c, d), mens DAG-simuleringen har seks (e også). Figuren er en generell illustrasjon, og er ikke endret.
+
+## 38. Én kilde for rollefarger, og kanter som bare endrer farge (gjelder alle forelesninger, fra forelesning 11, 2026-12-03)
+
+- **Én felles kilde.** Alle rollefarger i en forelesning står i én liste i fargefilen (`ROLLE11` i `forelesning-11/lec11-farger.tsx`
+  er mønsteret). Hver rolle har en lys variant (lys flate: gul boks, brikker, KaTeX) og en mørk variant (mørk flate: figur og matrise i
+  mørk modus). Figur, matrise, variabelpanel, pseudokode, brikker, gul boks og KaTeX skal lese fra den listen, og ingen steder skal ha
+  egne hex-verdier for en rolle.
+- **KaTeX får fargen som fast hex-verdi** fra samme liste. Ingen CSS-regler skal oversette KaTeX-farger ved å matche på `rgb(…)`-verdier.
+  En slik regel blir stående med gamle verdier når paletten endres, og det ga gul j i formler i forelesning 11.
+- **Ulike roller skal være tydelig forskjellige.** Sjekk minst i, j, k, d og π i både lys og mørk modus. Rød er forbeholdt negative
+  tall, og den må ikke ligne på en annen rolle. Oransje ligner for mye på rød, og er ikke brukt for roller i forelesning 11.
+- **Kodevinduet er mørkt i begge moduser.** Der brukes de lysere variantene av samme roller. Det er et unntak, fordi kontrasten
+  mot en mørk flate krever det.
+- **Markerte kanter endrer bare farge.** En kant eller relevant vei som markeres skal ha samme tykkelse, samme pilspiss, samme form
+  (stiplet eller ikke), samme størrelse og samme plassering som en vanlig kant. Bare fargen endres. Kantene i forelesning 11 bruker
+  `EDGE_W` i `lec11-felles.tsx`.
+- **Kontroll på den vanlige forelesningssiden.** Fargematching sjekkes i nettleseren, i lys og mørk modus, og ikke bare med
+  automatiske tester. Automatisk kontroll kan lese den faktiske fargen på hver rolle i formler, subskript, SVG og brikker, og avdekke
+  en rolle som har to farger.
+- **Indekser i subskript** får sin egen rollefarge. For eksempel er i i d₄₂ blå, og 2 er rosa.
