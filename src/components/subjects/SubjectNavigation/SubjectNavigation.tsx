@@ -53,6 +53,8 @@ export const SubjectNavigation = () => {
     : conceptSource ? { to: conceptSource.to, label: conceptSource.to.includes("/notater/") ? "Notat" : "Fagressurs" }
     : subjectParent(subjectId, match?.params["*"] ?? "", backSearch);
 
+  const returningToAlgorithmBank = subjectId === "tdt4120" && back.label === "Algoritmebanken";
+
   const changeSection = async (event: MouseEvent<HTMLAnchorElement>, to: string) => {
     if (!user || current !== "notater" || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -73,7 +75,7 @@ export const SubjectNavigation = () => {
   return (
     <div className="subject-navigation">
       <nav className="site-container" aria-label="Fagnavigasjon">
-        <Link className="subject-navigation-return" to={back.to} onClick={event => {
+        <Link className="subject-navigation-return" to={returningToAlgorithmBank ? back.to + hash : back.to} state={returningToAlgorithmBank ? state : undefined} onClick={event => {
           if (registeredBack?.onBack && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
             event.preventDefault();
             registeredBack.onBack();

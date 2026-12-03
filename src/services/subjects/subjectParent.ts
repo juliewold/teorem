@@ -23,7 +23,9 @@ export function subjectParent(subjectId: string, rest: string, search: string): 
       if (item) return parent("/tema", "Pensumgjennomgang");
       break;
     case "forelesninger":
-      if (item === "alg" && detail) return parent("/forelesninger/alg", "Algoritmebanken");
+      if (subjectId === "tdt4120" && item === "alg" && detail) {
+        return { to: base + "/forelesninger/alg" + search, label: "Algoritmebanken" };
+      }
       if (/^f\d+[ab]?$/.test(item ?? "") && detail && detail !== "0") {
         return parent(`/forelesninger/${item}`, "Forelesning");
       }

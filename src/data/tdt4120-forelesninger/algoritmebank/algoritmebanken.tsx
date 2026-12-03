@@ -5,6 +5,8 @@ import { kjoretidRader, VARIABLER } from "./kjoretid";
 import { HV } from "./hvordan";
 import { Forhandsvisning, harForhandsvisning } from "./forhandsvisning";
 import * as React from "react";
+import { ChevronDown } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "../forelesning-03/lec3-sim";
 import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
@@ -315,7 +317,77 @@ export function AlgPseudo({ it }) {
   );
 }
 
-export const ALG_ALL = ALG_BANK.flatMap(c => c.items.map(it => Object.assign({ cat: c.cat, slug: algSlug(it.n) }, it)));
+export const ALG_ALL = ALG_BANK.flatMap(c => c.items.map(it => ({ ...it, cat: c.cat, slug: algSlug(it.n) })));
+
+const STOTTE = "Støttestoff";
+const ALG_GROUPS = [
+  ...ALG_BANK.map(({ cat }) => ({
+    cat,
+    items: ALG_ALL.filter(it => it.cat === cat && metaOf(it).lvl !== "stotte"),
+  })),
+  { cat: STOTTE, items: ALG_ALL.filter(it => metaOf(it).lvl === "stotte") },
+].filter(group => group.items.length > 0);
+const ALG_NAV_ORDER = ALG_GROUPS.flatMap(group => group.items.map((it, index) => ({ it, group, index })));
+const BANK_PATH = FL_BASE.slice(1) + "/alg";
+
+function useAlgorithmRoute() {
+  const { search, hash, state } = useLocation();
+  const to = (slug?: string) => ({
+    pathname: slug ? BANK_PATH + "/" + slug : BANK_PATH,
+    search,
+    hash,
+  });
+  return { to, state };
+}
+
+function AlgorithmStep({ item, next = false, bottom = false }) {
+  const { to, state } = useAlgorithmRoute();
+  const direction = next ? "Neste algoritme" : "Forrige algoritme";
+  const arrow = <span aria-hidden="true">{next ? "→" : "←"}</span>;
+  const className = "navbtn alg-step" + (next ? " alg-step-next" : "");
+  const content = bottom ? (
+    <>
+      <span className="alg-step-label">{!next && arrow}{direction}{next && arrow}</span>
+      {item && <strong>{item.n}</strong>}
+    </>
+  ) : (
+    <>{!next && arrow}<span className="alg-step-name">{item?.n ?? direction}</span>{next && arrow}</>
+  );
+
+  return item ? (
+    <Link to={to(item.slug)} state={state} className={className} title={item.n} aria-label={direction + ": " + item.n}>
+      {content}
+    </Link>
+  ) : (
+    <button className={className} type="button" disabled aria-label={direction}>{content}</button>
+  );
+}
+
+function AlgorithmPicker({ entry }) {
+  const navigate = useNavigate();
+  const { to, state } = useAlgorithmRoute();
+  const { it, group, index } = entry;
+
+  return (
+    <div className="alg-picker">
+      <div className="alg-picker-control">
+        <select aria-label="Bytt algoritme" aria-describedby="alg-position" title={it.n} value={it.slug}
+          onChange={event => navigate(to(event.target.value), { state })}>
+          {ALG_GROUPS.map(({ cat, items }) => (
+            <optgroup key={cat} label={cat}>
+              {items.map(item => <option key={item.slug} value={item.slug}>{item.n}</option>)}
+            </optgroup>
+          ))}
+        </select>
+        <ChevronDown size={15} aria-hidden="true" />
+      </div>
+      <div id="alg-position" className="alg-position">{group.cat} · {index + 1} av {group.items.length} algoritmer</div>
+      <div className="alg-position-markers" aria-hidden="true">
+        {group.items.map((item, i) => <span key={item.slug} className={i === index ? "is-current" : undefined} />)}
+      </div>
+    </div>
+  );
+}
 
 // Kjøretid på forsiden: de samme radene som på detaljsiden, uten forklaringen.
 function KortKjoretid({ n }) {
@@ -331,8 +403,9 @@ function KortKjoretid({ n }) {
 
 function AlgKort({ it }) {
   const m = metaOf(it);
+  const { to, state } = useAlgorithmRoute();
   return (
-    <a className="algkort" href={FL_BASE + "/alg/" + algSlug(it.n)} aria-label={it.n + ", forelesning " + it.l + ", " + NIVA_TEKST[m.lvl]}>
+    <Link className="algkort" to={to(it.slug)} state={state} aria-label={it.n + ", forelesning " + it.l + ", " + NIVA_TEKST[m.lvl]}>
       <div className="algkort-fig"><Forhandsvisning name={it.n} /></div>
       <div className="algkort-navn">{it.n}</div>
       <KortKjoretid n={it.n} />
@@ -340,16 +413,28 @@ function AlgKort({ it }) {
         <span>Forelesning {it.l} · {typeOf(it)}</span>
         <LvlBadge lvl={m.lvl} />
       </div>
-    </a>
+    </Link>
   );
 }
 
 // Forsiden: kategoriene kan åpnes og lukkes. Søk og filtre gjelder også lukkede kategorier.
+// The overview unmounts on detail routes. Keep its last view for the lifetime of this tab's app.
+let bankView = { q: "", niva: "alle", lec: "alle", apne: {}, top: 0 };
+
 export function AlgBank() {
-  const [q, setQ] = React.useState("");
-  const [niva, setNiva] = React.useState("alle");
-  const [lec, setLec] = React.useState("alle");
-  const [apne, setApne] = React.useState({});
+  const [q, setQ] = React.useState(bankView.q);
+  const [niva, setNiva] = React.useState(bankView.niva);
+  const [lec, setLec] = React.useState(bankView.lec);
+  const [apne, setApne] = React.useState(bankView.apne);
+  React.useEffect(() => {
+    // Restore after the app's route scroll reset and after the expanded cards are rendered.
+    window.scrollTo({ top: bankView.top, behavior: "instant" });
+  }, []);
+  React.useLayoutEffect(() => {
+    return () => {
+      bankView = { q, niva, lec, apne, top: window.scrollY };
+    };
+  }, [q, niva, lec, apne]);
   const ql = q.trim().toLowerCase();
   const passer = it => {
     const m = metaOf(it);
@@ -358,15 +443,14 @@ export function AlgBank() {
     if (ql && !(it.n + " " + it.cat + " " + m.kw.join(" ")).toLowerCase().includes(ql)) return false;
     return true;
   };
-  const pensum = ALG_BANK
-    .map(c => ({ cat: c.cat, items: c.items.filter(it => metaOf(it).lvl !== "stotte" && passer(it)) }))
-    .filter(c => c.items.length > 0);
-  const stotte = ALG_ALL.filter(it => metaOf(it).lvl === "stotte" && passer(it));
-  const alle = ALG_ALL.filter(it => metaOf(it).lvl !== "stotte");
+  const visibleGroups = ALG_GROUPS.map(({ cat, items }) => ({ cat, items: items.filter(passer) }));
+  const pensum = visibleGroups.filter(c => c.cat !== STOTTE && c.items.length > 0);
+  const stotte = visibleGroups.find(c => c.cat === STOTTE)?.items ?? [];
+  const antallPensum = ALG_ALL.length - (ALG_GROUPS.find(c => c.cat === STOTTE)?.items.length ?? 0);
   const synlige = pensum.reduce((s, c) => s + c.items.length, 0) + stotte.length;
   const erApen = key => (ql ? true : !!apne[key]);
   const veksle = key => setApne(a => ({ ...a, [key]: !a[key] }));
-  const alleKeys = [...ALG_BANK.map(c => c.cat), "Støttestoff"];
+  const alleKeys = ALG_GROUPS.map(c => c.cat);
   return (
     <div className="algbank">
       <h1>Algoritmebanken</h1>
@@ -386,7 +470,7 @@ export function AlgBank() {
         <button type="button" onClick={() => setApne(Object.fromEntries(alleKeys.map(k => [k, true])))}>Åpne alle</button>
         <button type="button" onClick={() => setApne({})}>Lukk alle</button>
       </div>
-      <p className="small muted alg-teller">Viser {synlige} av {ALG_ALL.length} oppføringer · {alle.length} pensumalgoritmer</p>
+      <p className="small muted alg-teller">Viser {synlige} av {ALG_ALL.length} oppføringer · {antallPensum} pensumalgoritmer</p>
       {pensum.map(c => (
         <section key={c.cat} className="algkat">
           <button type="button" className="algkat-hode" aria-expanded={erApen(c.cat)} onClick={() => veksle(c.cat)}>
@@ -399,12 +483,12 @@ export function AlgBank() {
       ))}
       {stotte.length > 0 && (
         <section className="algkat algkat-stotte">
-          <button type="button" className="algkat-hode" aria-expanded={erApen("Støttestoff")} onClick={() => veksle("Støttestoff")}>
-            <span className="algkat-pil" aria-hidden="true">{erApen("Støttestoff") ? "▾" : "▸"}</span>
+          <button type="button" className="algkat-hode" aria-expanded={erApen(STOTTE)} onClick={() => veksle(STOTTE)}>
+            <span className="algkat-pil" aria-hidden="true">{erApen(STOTTE) ? "▾" : "▸"}</span>
             <span className="algkat-navn">Støttestoff: ikke eksamenspensum</span>
             <span className="algkat-antall">{stotte.length} algoritmer</span>
           </button>
-          {erApen("Støttestoff") && (
+          {erApen(STOTTE) && (
             <>
               <p className="small muted alg-merk">Støttelitteraturen i pensumheftet forklarer datastrukturene og reduksjonene som pensumalgoritmene bruker. Den testes ikke direkte.</p>
               <div className="algkat-rutenett">{stotte.map(it => <AlgKort key={it.n} it={it} />)}</div>
@@ -420,16 +504,21 @@ export function AlgBank() {
 // Egen side for én algoritme. Overskrift og forklaring står til venstre, kjøretid til høyre, og simuleringen
 // under i full bredde. På smale skjermer stables kolonnene.
 export function AlgPage({ slug }) {
-  const it = ALG_ALL.find(x => x.slug === slug);
-  React.useEffect(() => { window.scrollTo(0, 0); }, [slug]);
-  if (!it) {
+  const index = ALG_NAV_ORDER.findIndex(entry => entry.it.slug === slug);
+  const entry = ALG_NAV_ORDER[index];
+  const { to, state } = useAlgorithmRoute();
+  React.useLayoutEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [slug]);
+  if (!entry) {
     return (
       <div>
         <p>Fant ikke algoritmen.</p>
-        <a className="navbtn" href={FL_BASE + "/alg"}>◀ Algoritmebanken</a>
+        <Link className="navbtn" to={to()} state={state}>◀ Algoritmebanken</Link>
       </div>
     );
   }
+  const { it } = entry;
+  const previous = ALG_NAV_ORDER[index - 1]?.it;
+  const next = ALG_NAV_ORDER[index + 1]?.it;
   const meta = metaOf(it);
   const Sim = simOf(it);
   const pseudo = pseudoOf(it);
@@ -439,6 +528,11 @@ export function AlgPage({ slug }) {
   const cards = (getExamCards() || []).filter(c => examMatches(c, meta.kw));
   return (
     <div className="algside">
+      <nav className="alg-nav-top" aria-label="Bla i Algoritmebanken">
+        <AlgorithmStep item={previous} />
+        <AlgorithmPicker entry={entry} />
+        <AlgorithmStep item={next} next />
+      </nav>
       <p className="muted small" style={{ margin: "8px 0 0" }}>Forelesning {it.l}: {LEC_TITLE[it.l]} · {typeOf(it)} · <LvlBadge lvl={meta.lvl} /></p>
       <h1>{it.n}</h1>
       <div className="algside-topp">
@@ -486,6 +580,10 @@ export function AlgPage({ slug }) {
           {cards.map(c => <ExamCard key={c.id} card={c} />)}
         </details>
       )}
+      <nav className="alg-nav-bottom" aria-label="Forrige og neste algoritme">
+        <AlgorithmStep item={previous} bottom />
+        <AlgorithmStep item={next} next bottom />
+      </nav>
     </div>
   );
 }
