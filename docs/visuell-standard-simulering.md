@@ -775,3 +775,15 @@ for RELAX (steg 4), Dijkstra (steg 7), DAG (steg 10, sluttsteg og etiketter) og 
 - **Grafer.** Sjekkede kanter er grønne, kanten som sjekkes nå er blå, og en feil kant er rød og stiplet. Den buer utenom nodene,
   så den ikke ser ut som en kant som går gjennom en node.
 - **Kontroll.** Alle steg er kontrollert i nettleseren, i lys og mørk modus. Overlapp og kutt er sjekket automatisk.
+
+## 41. Forelesning 14: reduksjoner i Sim13-oppsettet (2026-12-03)
+
+- **Reduksjoner er simuleringer.** Hver reduksjon bruker samme oppsett som `Sim13` i forelesning 13: figur til venstre, og knapper, ja/nei og gul boks til høyre. Det gjelder også bevisoppskriften og widgetene i VERTEX-COVER → HAM-CYCLE.
+- **Variabler i den gule boksen har figurens farge.** Hver variabel i formel og tekst får rollen den har i figuren, via en fargeregel per simulering (`R14_*` i `lec14.tsx`). Den gule boksen bruker de lyse variantene, og figuren de mørke i mørk modus. Symboler som ikke er variabler, er ufarget (for eksempel φ og NP).
+- **Tilstand har forrang over rolle i figuren.** Valgte noder og rader er grønne. Når den siste formelen viser de valgte variablene, bruker den samme grønne farge (`eqRules`).
+- **Ett eksempel gjennom hele reduksjonen.** Figuren viser én instans som omformes steg for steg. Eksemplene er kretsen, stjernen med k = 1 og tabellen for SUBSET-SUM.
+- **Ja-svar til slutt.** Siste steg har et spørsmål med grønn «Ja, sant» og «✓ Ferdig!», og det endelige resultatet står i den gule boksen.
+- **Ingen legende over figuren.** Fargebetydningen står i steget der den brukes.
+- **Ikke gjenta i figur og gul boks.** Likheter står i den gule boksen, ikke i figuren.
+- **Reduksjonsfunksjonen `f`** har en egen farge (amber), den samme som pilene.
+- **Avvik.** VERTEX-COVER → HAM-CYCLE er en forenkling av CLRS-konstruksjonen. Det står i pensumkontrollen for forelesning 14.
