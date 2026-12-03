@@ -1,133 +1,163 @@
 // @ts-nocheck
-// Forelesning 12: én fargestandard for variablene (docs/visuell-standard-simulering.md, avsnitt 17–18).
-// Samme variabel har samme farge i flytnett, restnett, pseudokode, variabelpanel, kø og gul boks.
+// Forelesning 12: én fargestandard og én visuell standard for rollene (visuell standard, avsnitt 17, 23, 38, 40 og 41).
+// Hver rolle har ÉN farge (c), og den brukes overalt: figur, kanter, pilhoder, variabelpanel, pseudokode, gul boks og KaTeX.
+// Verdier, tall og variabler er ren farget tekst, uten bokser. Noder er sirkler (rollenoder har tint, nøytrale noder
+// følger temaet). Mørk side bruker de lysere variantene (dark) der bakgrunnen er mørk. Gul boks er alltid lys.
 // Blå brukes ikke i denne forelesningen. Turkis er bare kilden s. Oransje er bare forøkende sti (o).
-// Fargene er CSS-variabler (--c12-*) med lys og mørk variant, og følger appens temaknapp. Kodevinduet er mørkt i begge.
-//
-// Variabler:
-//   s  turkis (kilden)          t  rosa (sluket)           c  skifer (kapasitet)
-//   f  fiolett (flyt)           cf grønn (restkapasitet)   D  fuchsia (flaskehals c_f(p), c(S, T), mengden S)
-//   d  lime (avstand i BFS)     Q  brun (kø)               back rød, stiplet (bakoverkant ↩)
-//   o  oransje (forøkende sti, aktiv kant med vanlig strek)
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 
-const C12 = {
-  s: { light: "#0f766e", dark: "#5eead4" },
-  t: { light: "#db2777", dark: "#f9a8d4" },
-  c: { light: "#475569", dark: "#cbd5e1" },
-  f: { light: "#6d28d9", dark: "#c4b5fd" },
-  cf: { light: "#15803d", dark: "#86efac" },
-  D: { light: "#a21caf", dark: "#e879f9" },
-  d: { light: "#4d7c0f", dark: "#bef264" },
-  Q: { light: "#92400e", dark: "#d6a06a" },
-  back: { light: "#dc2626", dark: "#f87171" },
-  o: { light: "#c2410c", dark: "#fb923c" },
-  edge: { light: "#64748b", dark: "#94a3b8" }
+// Én kilde for rollefargene. c: tekst, kant, strek og pilhode (samme i lys og mørk modus).
+// bg: brikkens lyse bakgrunn (lik i begge moduser). dark: tematilpasset variant for formler og ren tekst på mørk side.
+export const ROLLE12 = {
+  s:    { c: "#0f766e", bg: "#ccfbf1", dark: "#5eead4" },  // turkis: kilden s
+  t:    { c: "#be185d", bg: "#fce7f3", dark: "#f9a8d4" },  // rosa: sluket t
+  c:    { c: "#526277", bg: "#e2e8f0", dark: "#cbd5e1" },  // skifer: kapasitet c
+  f:    { c: "#7c3aed", bg: "#ede9fe", dark: "#c4b5fd" },  // fiolett: flyt f og matchede kanter
+  cf:   { c: "#15803d", bg: "#dcfce7", dark: "#86efac" },  // grønn: restkapasitet c_f
+  D:    { c: "#a21caf", bg: "#fae8ff", dark: "#e879f9" },  // fuchsia: flaskehals c_f(p), c(S, T), mengden S
+  d:    { c: "#4d7c0f", bg: "#ecfccb", dark: "#bef264" },  // lime: avstand d i BFS
+  Q:    { c: "#92400e", bg: "#f5ebe0", dark: "#d6a06a" },  // brun: køen Q
+  back: { c: "#b91c1c", bg: "#fee2e2", dark: "#f87171" },  // rød, stiplet: bakoverkant ↩
+  o:    { c: "#c2410c", bg: "#ffedd5", dark: "#fb923c" },  // oransje: forøkende sti p
+  edge: { c: "#64748b", bg: "#f1f5f9", dark: "#94a3b8" }   // grå: inaktiv kant (ingen variabel)
 };
 
-// Variablene skrives på nytt hver gang modulen kjøres (også ved hot reload). Hvis de bare ble skrevet første gang,
-// ble en gammel palett uten nye nøkler stående, og da fikk pilene ugyldig farge (svart i mørk modus).
+// Variablene skrives på nytt hver gang modulen kjøres (også ved hot reload). --c12-* brukes til ren fagtekst,
+// der lys og mørk side har ulike varianter. Brikker og figurer bruker c direkte.
 function writeC12Vars() {
   if (typeof document === "undefined") return;
   let st = document.getElementById("c12-farger");
   if (!st) { st = document.createElement("style"); st.id = "c12-farger"; document.head.appendChild(st); }
-  const light = Object.entries(C12).map(([k, c]) => `--c12-${k}: ${c.light};`).join(" ");
-  const dark = Object.entries(C12).map(([k, c]) => `--c12-${k}: ${c.dark};`).join(" ");
+  const light = Object.entries(ROLLE12).map(([k, r]) => `--c12-${k}: ${r.c};`).join(" ");
+  const dark = Object.entries(ROLLE12).map(([k, r]) => `--c12-${k}: ${r.dark};`).join(" ");
   st.textContent = `:root, :root:not([data-theme="dark"]) { ${light} }\n[data-theme="dark"] { ${dark} }`;
 }
 writeC12Vars();
 
-// Farger som CSS-variabler (følger lys og mørk modus).
-export const VCOL12 = Object.fromEntries(Object.keys(C12).map(k => [k, `var(--c12-${k}, ${C12[k].light})`]));
+// Rollefargen (samme hex i alle moduser) for SVG, brikker, pseudokode og gul boks.
+export const VCOL12 = Object.fromEntries(Object.keys(ROLLE12).map(k => [k, ROLLE12[k].c]));
 
-// Mørkt kodevindu: de lyse variantene av samme tokens.
-export const WIN12 = Object.fromEntries(Object.keys(C12).map(k => ["--c12-" + k, C12[k].dark]));
+// ---------- Visuell representasjon ----------
+// Verdier, tall og variabler er ren farget tekst (rollefargen), uten bokser og uten hvit kontur.
+// Brikker (sirkler) brukes bare for noder, fordi formen hjelper med å se hvilke noder som er med.
+// Farge: lys side bruker c, mørk side (kodevindu og mørk modus) bruker dark. Dette er samme rolle i begge moduser.
+export function roleCol(k, mode = "light") {
+  const r = ROLLE12[k];
+  if (!r) return "var(--fg)";
+  return mode === "dark" ? r.dark : r.c;
+}
+// Farge på lys eller mørk side: CSS-variabelen --c12-k (lys = c, mørk = dark). Brukes der bakgrunnen følger temaet.
+export function pageCol(k) {
+  return ROLLE12[k] ? "var(--c12-" + k + ")" : "var(--fg)";
+}
+// Verdi: ren farget tekst. Samme stil i variabelpanel, gul boks og figurtekst.
+export function valStyle(k) {
+  return { color: ROLLE12[k] ? ROLLE12[k].c : "var(--fg)", fontWeight: 800, fontVariantNumeric: "tabular-nums" };
+}
+// Node: sirkel. s og t har rollens tint og kant. Nøytrale noder er transparente med tekstfarge fra temaet,
+// slik at de tilpasser seg lys og mørk modus. I gul boks er siden alltid lys, og da brukes mørk tekst.
+export const NODE_D = 26;
+export function nodeStyle(k, inBox = false) {
+  const base = { display: "inline-flex", alignItems: "center", justifyContent: "center", width: NODE_D, height: NODE_D, borderRadius: "50%", boxSizing: "border-box", fontWeight: 800, fontSize: 14, verticalAlign: "middle", lineHeight: 1 };
+  const r = ROLLE12[k];
+  if (r) return { ...base, color: r.c, background: r.bg, border: "2px solid " + r.c };
+  if (inBox) return { ...base, color: "#1c1917", background: "transparent", border: "2px solid #1c1917" };
+  return { ...base, color: "var(--fg)", background: "transparent", border: "2px solid var(--fg)" };
+}
+// Verdi som tekst i figur (SVG). Tall er rollefarget tekst, uten boks.
+export function isValTok(tk) {
+  return !!tk.c && !!ROLLE12[tk.c] && /^(↩)?[+\-−]?\d+$/.test(tk.t);
+}
 
-// Den gule forklaringsboksen har lys bakgrunn i begge moduser. Her brukes mørke varianter, med kontrast mot #fef3c7.
-export const YBOX12 = { s: "#0f766e", t: "#be185d", c: "#334155", f: "#6d28d9", cf: "#166534", D: "#a21caf", d: "#3f6212", Q: "#92400e", back: "#b91c1c", o: "#9a3412" };
-
-// Mellomtoner i KaTeX (KaTeX kan ikke bruke CSS-variabler). Kontrast mot hvit er minst 4,5:1 der det er mulig.
-export const MATH12 = { s: "#0f766e", t: "#be185d", c: "#334155", f: "#6d28d9", cf: "#15803d", D: "#a21caf", d: "#4d7c0f", Q: "#92400e", back: "#b91c1c", o: "#c2410c" };
-
-// Kantfarger og grafelementer. Vanlige kanter er nøytrale. Bakoverkanter er røde og stiplede. Aktiv sti er oransje med vanlig strek. Noder er hvite med svart kant, og nodestatus (for eksempel S-siden i snittet) er en ramme.
-export const EDGE12 = { plain: "#94a3b8", path: "var(--fg)", fill: "var(--surface)" };
-
-// Variabelpanel og gul forklaringsboks. Samme oppbygging som i forelesning 11.
+// Variabelpanel og gul forklaringsboks. Navn og verdi er ren farget tekst.
 // vars: [[navn (tekst), verdi (tekst), farge-nøkkel]]
 export function VarsPanel12({ vars }) {
   if (!vars || !vars.length) return <div style={{ marginTop: 8, minHeight: 36 }} />;
   return (
-    <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 14px", alignItems: "center" }}>
-      {vars.map(([name, val, key], k) => {
-        const col = VCOL12[key] || "var(--fg)";
-        return (
-          <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: col }}>{name}</span>
-            <span style={{
-              display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
-              minWidth: 34, minHeight: 30, maxWidth: "100%", padding: "3px 8px", lineHeight: 1.35, textAlign: "center",
-              borderRadius: 8, border: "2px solid " + col, color: col,
-              background: "var(--surface)", fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums", whiteSpace: "normal"
-            }}>{val}</span>
-          </span>
-        );
-      })}
+    <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 16px", alignItems: "center" }}>
+      {vars.map(([name, val, key], k) => (
+        <span key={k} style={{ display: "inline-flex", alignItems: "baseline", gap: 6 }}>
+          <span style={{ fontWeight: 900, fontSize: 15, color: pageCol(key) }}>{name}</span>
+          <span style={{ fontSize: 16, fontWeight: 800, color: pageCol(key), fontVariantNumeric: "tabular-nums" }}>{val}</span>
+        </span>
+      ))}
     </div>
   );
 }
 
 // Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Begge kan være JSX.
-export function YellowBox12({ eq, txt, minH = 96 }) {
+// final: siste steg. «Ferdig!» står først i overskriften. Grønt er ikke brukt, fordi grønn er restkapasitet (cf).
+export function YellowBox12({ eq, txt, minH = 96, final = false }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{eq}</div>}
+      {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{final && <span style={{ color: "#1c1917", fontWeight: 900, marginRight: 8 }}>✓ Ferdig!</span>}{eq}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{txt}</div>}
     </div>
   );
 }
 
-// Matematikk i fagteksten: transparent bakgrunn, og fargen følger tema. Hver formel som bruker en variabelfarge,
-// skriver \color{#hex}{x}. Klassen c12-math setter regler for hver farge i begge moduser (se injeksjonen under).
-// Matematikk i fagteksten får variabelfargene (MATH12). Kun $...$ farges. Fargen settes med \color, og KaTeX
-// gir transparent bakgrunn. Tegn som ikke er variabler, rører vi ikke. c_f er restkapasitet (grønn).
-export function colourMath12(t) {
+// ---------- Formler ----------
+// Formler har transparent bakgrunn. Fargen følger temaet: lys variant på lys side, mørk variant på mørk side
+// (begge fra ROLLE12). KaTeX kan ikke bruke CSS-variabler, så fargen settes som hex, og formelen skrives på nytt
+// når temaet byttes (se RtcMath12).
+export function colourMath12(t, mode = "light") {
   if (typeof t !== "string") return t;
+  const col = (k) => (mode === "dark" ? ROLLE12[k].dark : ROLLE12[k].c);
   return t.replace(/\$([^$]+)\$/g, (m, inner) => {
     let x = inner.split("c_f").join("@@CF@@");
-    x = x.replace(/(?<![\\A-Za-z0-9_{])([fcst])(?![A-Za-z])/g, (c) => "\\color{" + MATH12[c] + "}{" + c + "}");
-    x = x.split("@@CF@@").join("\\color{" + MATH12.cf + "}{c_f}");
+    x = x.replace(/(?<![\\A-Za-z0-9_{])([fcstS])(?![A-Za-z])/g, (c) => {
+      const key = c === "S" ? "D" : c;
+      return "\\color{" + col(key) + "}{" + c + "}";
+    });
+    x = x.split("@@CF@@").join("\\color{" + col("cf") + "}{c_f}");
     return "$" + x + "$";
   });
 }
-// Tekst med fargede variabler i gul boks, overskrift og forklaring. Markup: {k:tekst}, der k er en nøkkel i YBOX12.
-// Fargen følger variabelpanelet: samme nøkkel gir samme farge.
+function themeMode() {
+  if (typeof document === "undefined") return "light";
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+// Lytter på temaknappen, slik at formlene får riktig variant uten å laste siden på nytt.
+function useThemeMode() {
+  const [mode, setMode] = React.useState(themeMode);
+  React.useEffect(() => {
+    const obs = new MutationObserver(() => setMode(themeMode()));
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => obs.disconnect();
+  }, []);
+  return mode;
+}
+function RtcMath12({ t }) {
+  const mode = useThemeMode();
+  return <span className="c12-math">{rt(colourMath12(t, mode))}</span>;
+}
+// Fagtekst med formler. Formlene har transparent bakgrunn (klassen c12-math i forelesninger.css).
+// mode "light" gir alltid den lyse varianten (brukes på lyse kort). Ellers følger formelen temaet.
+export function rtc12(t, mode) {
+  if (mode === "light") return <span className="c12-math">{rt(colourMath12(t, "light"))}</span>;
+  return <RtcMath12 t={t} />;
+}
+
+// ---------- Gul boks: markup ----------
+// Markup i gul boks, overskrift og forklaring: {k:tekst}, der k er en rolle.
+//   {f:2}, {c:5}, {D:1}: verdi, som firkant (samme som i variabelpanelet).
+//   {s:s}, {t:t}: rollenode, som sirkel (samme som i figuren).
+//   {nd:a}: nøytral node, som hvit sirkel med mørk kant (samme som i figuren).
+//   {f:flyt}: ord og uttrykk, bare rollefargen som tekst.
 export function vt(s) {
   if (typeof s !== "string") return s;
   const parts = s.split(/\{(\w+):([^}]*)\}/);
   const out = [];
   for (let i = 0; i < parts.length; i++) {
     if (i % 3 === 0) { if (parts[i]) out.push(<React.Fragment key={"p" + i}>{parts[i]}</React.Fragment>); }
-    else if (i % 3 === 1) { const k = parts[i], txt = parts[i + 1]; out.push(<span key={"v" + i} style={{ color: YBOX12[k] || "#1c1917", fontWeight: 800 }}>{txt}</span>); }
+    else if (i % 3 === 1) {
+      const k = parts[i], txt = parts[i + 1], key = "v" + i;
+      if (k === "nd") { out.push(<span key={key} style={nodeStyle(null, true)}>{txt}</span>); continue; }
+      if ((k === "s" || k === "t") && txt === k) { out.push(<span key={key} style={nodeStyle(k, true)}>{txt}</span>); continue; }
+      out.push(<span key={key} style={{ color: roleCol(k), fontWeight: 800 }}>{txt}</span>);
+    }
   }
   return out;
 }
-export function rtc12(t) {
-  return <span className="c12-math">{rt(colourMath12(t))}</span>;
-}
-
-// Regler som gjør KaTeX-fargene lesbare i mørk modus. KaTeX skriver \color{#hex} som rgb(r, g, b), og hver regel
-// bytter til variabelen med samme navn (lys og mørk).
-function hexToRgb(hex) {
-  const n = parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255].join(", ");
-}
-function writeC12Math() {
-  if (typeof document === "undefined") return;
-  let st = document.getElementById("c12-math");
-  if (!st) { st = document.createElement("style"); st.id = "c12-math"; document.head.appendChild(st); }
-  const rules = Object.keys(MATH12).map(k => `.c12-math .katex [style*="rgb(${hexToRgb(MATH12[k])})"] { color: var(--c12-${k}, ${MATH12[k]}) !important; }`).join("\n");
-  st.textContent = `.c12-math .katex { background: none; }\n${rules}`;
-}
-writeC12Math();
