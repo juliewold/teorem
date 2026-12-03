@@ -9,7 +9,8 @@ export const SRC_24A = { oppg: "2024.aug.tdt4120.oppg.no.pdf", oppgUrl: "https:/
 export const SRC_24D = { oppg: "2024.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1Mh9F4CxoY9d62xixuo2T_KIIr7FDdmvn/view", losn: "2024.des.tdt4120.losn.no.pdf" };
 export const SRC_25A = { oppg: "2025.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1fN1qucb63sGdNauY4KfT9suDi0pAZabI/view", losn: "2025.aug.tdt4120.losn.no.pdf" };
 export const SRC_25D = { oppg: "2025.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1x3s3EHlpQDm97VCeDgCJsc9VUGlBfAZe/view", losn: "2025.des.tdt4120.losn.no.pdf" };
-export const SRC_26A = { oppg: "2026.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1C94UA40bj_4G8SGG5aja1o5Ek5rJoxHt/view", losn: "2026.aug.tdt4120.losn.no.pdf" };
+// The NTNU paper ends with this question. The bank still checks that each preceding number is represented.
+export const SRC_26A = { finalQuestionId: "e26a-20", oppg: "2026.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1C94UA40bj_4G8SGG5aja1o5Ek5rJoxHt/view", losn: "2026.aug.tdt4120.losn.no.pdf" };
 export const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", losn: "2016.des.tdt4120.losn.no.pdf" };
 export const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", losn: "2018.des.tdt4120.losn.no.pdf" };
 export const SRC_22D = { oppg: "2022.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1EOBWEAebhwgVwYWaDrDIPnUpEG3OYq44/view", losn: "2022.des.tdt4120.losn.no.pdf" };

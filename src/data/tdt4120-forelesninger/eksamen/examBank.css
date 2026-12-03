@@ -1,0 +1,174 @@
+.fl-root .exbank { container-type: inline-size; }
+
+.fl-root .exam-bank-back {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 650;
+  margin-bottom: 0.35rem;
+}
+
+.fl-root .exam-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fl-root .exam-bank-entrances { margin-block: 18px; }
+
+.fl-root .exam-bank-entrance,
+.fl-root .exam-bank-set {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+}
+
+.fl-root .exam-bank-entrance {
+  grid-template-rows: auto auto 1fr auto auto;
+  padding: clamp(14px, 3vw, 26px);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.fl-root .exam-bank-entrance:hover { border-color: var(--purple); }
+.fl-root .exam-bank-entrance :is(h2, p) { margin: 0; }
+
+.fl-root .exbank .fl-quick-icon,
+.fl-root .exbank .exam-bank-action {
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-color: var(--purple-soft);
+  font-weight: 650;
+}
+
+.fl-root .exbank .exam-bank-action:hover { border-color: var(--purple); }
+.fl-root .exam-bank-year { margin-block: 18px; }
+.fl-root .exam-bank-year h2 { font-size: 1.1rem; }
+.fl-root .exam-bank-coverage { color: var(--amber); }
+
+.fl-root .exam-bank-mastery {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  line-height: 1.25;
+}
+
+.fl-root .exam-bank-bar { width: 100%; }
+.fl-root .exam-bank-bar .flashcard-progress-bar-stack { height: 6px; margin: 0; }
+.fl-root .exam-bank-bar .flashcard-progress-bar-stack > span { transition: none; }
+.fl-root .exam-bank-legend {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  gap: 4px 14px;
+  list-style: none;
+}
+
+.fl-root .exam-bank-legend li { display: flex; align-items: center; gap: 6px; }
+.fl-root .exam-bank-legend li span { width: 10px; height: 10px; border-radius: 50%; }
+.fl-root .exam-bank-legend .flashcard-progress-segment-unrated { background: var(--theme-border, #e4dfeb); }
+
+.fl-root .exam-bank-lecture .algkat-hode {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(7rem, auto) auto;
+  line-height: 1.35;
+}
+
+.fl-root .exam-bank-lecture .algkat-navn small { font-weight: 400; }
+.fl-root .exam-bank-lecture .algkat-hode[aria-expanded="true"] .exam-bank-chevron { transform: rotate(180deg); }
+.fl-root .exam-bank-topics { padding: 0 12px 10px; }
+.fl-root .exam-bank-topics ul { padding: 0; margin: 8px 0 0; list-style: none; }
+.fl-root .exam-bank-topics li + li { border-top: 1px solid var(--line); }
+.fl-root .exam-bank-topics li > :is(a, div) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5rem, auto) 1rem;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--fg);
+  text-decoration: none;
+}
+.fl-root .exam-bank-topics a:hover { background: var(--purple-soft); }
+.fl-root .exam-bank-topics li > div { color: var(--muted); }
+
+.fl-root .exam-bank-dialog .folder-modal-close { padding: 4px; min-height: 36px; }
+.fl-root .exam-bank-dialog .folder-modal-submit:enabled {
+  color: var(--purple);
+  background: var(--purple-soft);
+  border-color: var(--purple);
+}
+
+.fl-root .exam-bank-rating:where(:not(.exam-bank-toolbar *)) button.flashcard-rating-red {
+  background: var(--theme-danger-surface, #f8cfca);
+  color: var(--theme-danger-text, #7a2e28);
+}
+.fl-root .exam-bank-rating:where(:not(.exam-bank-toolbar *)) button.flashcard-rating-yellow {
+  background: var(--theme-warning-surface, #fbeab0);
+  color: var(--theme-warning-text, #6e5300);
+}
+.fl-root .exam-bank-rating:where(:not(.exam-bank-toolbar *)) button.flashcard-rating-green {
+  background: var(--theme-success-surface, #c8ecd5);
+  color: var(--theme-success-text, #1f5f3b);
+}
+.fl-root .exam-bank-rating:where(:not(.exam-bank-toolbar *)) .flashcard-rating-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-width: 2px;
+}
+
+.fl-root .exam-bank-rating:where(:not(.exam-bank-toolbar *)) .flashcard-rating-button svg { flex: none; }
+.fl-root .exam-bank-rating:where(:not(.exam-bank-toolbar *)) button.flashcard-rating-current { border-color: currentColor; }
+
+.fl-root .exam-bank-toolbar {
+  position: sticky;
+  top: var(--app-topbar-height, 77px);
+  z-index: 4;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.fl-root .exam-bank-toolbar .alg-nav-top {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  margin: 0;
+}
+
+.fl-root .exam-bank-toolbar .alg-picker { grid-area: auto; }
+.fl-root .exam-bank-toolbar .alg-step { width: auto; }
+.fl-root .exam-bank-toolbar .flashcard-rating { gap: 6px; margin-top: 6px; }
+
+.fl-root .exam-bank-task-content :is([id], a, button, input, summary, [tabindex]) {
+  scroll-margin-top: calc(var(--app-topbar-height, 77px) + var(--exam-bank-toolbar-height, 116px) + 8px);
+}
+
+.fl-root .card.exam.exam-bank-task-card {
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  background: var(--flashcard-card-background, var(--theme-surface, #ffffff));
+}
+
+[data-theme="dark"] .fl-root .card.exam.exam-bank-task-card {
+  border-color: var(--app-border);
+}
+
+@media (max-width: 590px) {
+  .fl-root .exam-bank-grid { grid-template-columns: 1fr; }
+  .fl-root .exam-bank-lecture .algkat-hode {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 5px 8px;
+  }
+  .fl-root .exam-bank-lecture .algkat-hode .exam-bank-mastery { grid-area: 2 / 2; }
+  .fl-root .exam-bank-lecture .exam-bank-chevron { grid-area: 1 / 3; }
+  .fl-root .exam-bank-lecture .algkat-navn small { display: block; }
+}
+
+.fl-root .exam-bank-set-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 0.9rem;
+}

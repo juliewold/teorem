@@ -4,6 +4,8 @@ import * as React from "react";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { AsymFig } from "./felles-asymptotisk-figur";
+import { examQuestionNumber } from "../eksamen/examBankData";
+import { ExamBankRating } from "../eksamen/examBankProgress";
 import { getExamCards } from "./registry-hook";
 
 // ---------- Felles komponenter ----------
@@ -297,15 +299,16 @@ export function SolutionBlock({ card }) {
 }
 
 // Kort med flere riktige svar: avkrysningsbokser, og svaret vises etter "Sjekk svar".
-export function MultiExamCard({ card }) {
+export function MultiExamCard({ card, standalone = false, className = "" }) {
   const [sel, setSel] = React.useState({});
   const [checked, setChecked] = React.useState(false);
+  const [showSolution, setShowSolution] = React.useState(false);
   const allOk = card.options.every((o, k) => !!sel[k] === !!o.ok);
   const src = card.source;
   return (
-    <article className="card exam" id={card.id}>
+    <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
       <div className="exam-head">
-        <span className="tag">{card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + card.oppg}</span>
+        <span className="tag">{card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
         {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
         {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "var(--green)" }}>Øving, ikke eksamen</span>}
         <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + card.theme}</span>
@@ -354,36 +357,46 @@ export function MultiExamCard({ card }) {
             {allOk ? "Riktig! Alle svarene stemmer." : "Ikke helt. Grønne svar er riktige. Røde er valgt, men feil."}
           </div>
           <SolutionBlock card={card} />
+          {!standalone && <ExamBankRating card={card} />}
           <div className="row" style={{ marginTop: 14 }}>
-            <button onClick={() => { setSel({}); setChecked(false); }}>Nullstill og prøv igjen</button>
+            <button onClick={() => { setSel({}); setChecked(false); setShowSolution(false); }}>Nullstill og prøv igjen</button>
           </div>
         </div>
       )}
+      {standalone && !checked && (
+        <button type="button" aria-expanded={showSolution} onClick={() => setShowSolution(value => !value)}>
+          {showSolution ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
+        </button>
+      )}
+      {!checked && showSolution && <SolutionBlock card={card} />}
     </article>
   );
 }
 
 // Eksamenskortet kan åpnes og lukkes. Tittel og kilde vises når det er lukket.
-export function ExamCard({ card, open = false }) {
-  const tag = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + card.oppg;
+export function ExamCard({ card, open = false, standalone = false, className = "" }) {
+  const content = card.multi ? <MultiExamCard card={card} standalone={standalone} className={className} /> : <SingleExamCard card={card} standalone={standalone} className={className} />;
+  if (standalone) return content;
+  const tag = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card);
   return (
     <details className="exam-fold" open={open}>
       <summary><span className="tag">{tag}</span><span>{rt(card.title)}</span></summary>
-      {card.multi ? <MultiExamCard card={card} /> : <SingleExamCard card={card} />}
+      {content}
     </details>
   );
 }
 
-export function SingleExamCard({ card }) {
+export function SingleExamCard({ card, standalone = false, className = "" }) {
   const [pick, setPick] = React.useState(null);
+  const [showSolution, setShowSolution] = React.useState(false);
   const right = card.options.findIndex(o => o.ok);
   const done = pick !== null;
   const ok = pick === right;
   const src = card.source;
   return (
-    <article className="card exam" id={card.id}>
+    <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
       <div className="exam-head">
-        <span className="tag">{card.practice ? "Øving " + (card.ovNo || "2a") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + card.oppg}</span>
+        <span className="tag">{card.practice ? "Øving " + (card.ovNo || "2a") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
         {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
         {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "var(--green)" }}>Øving, ikke eksamen</span>}
         <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + card.theme}</span>
@@ -423,19 +436,26 @@ export function SingleExamCard({ card }) {
           </div>
           {!ok && <p className="small">Du valgte: <span className="c-red">{rt(card.options[pick].t)}</span></p>}
           <SolutionBlock card={card} />
+          {!standalone && <ExamBankRating card={card} />}
           <div className="row" style={{ marginTop: 14 }}>
-            <button onClick={() => setPick(null)}>Nullstill og prøv igjen</button>
+            <button onClick={() => { setPick(null); setShowSolution(false); }}>Nullstill og prøv igjen</button>
           </div>
         </div>
       )}
+      {standalone && !done && (
+        <button type="button" aria-expanded={showSolution} onClick={() => setShowSolution(value => !value)}>
+          {showSolution ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
+        </button>
+      )}
+      {!done && showSolution && <SolutionBlock card={card} />}
     </article>
   );
 }
 
 // Viser eksamenskort i et tema. Samme kort gjenbrukes i eksamensbanken.
-export function ExamSection({ ids, title }) {
+export function ExamSection({ ids, title, lecture }) {
   const all = getExamCards() || [];
-  const cards = ids.map(id => all.find(c => c.id === id)).filter(Boolean);
+  const cards = ids.map(id => all.find(c => c.id === id && (lecture == null || String(c.lecture) === String(lecture)))).filter(Boolean);
   if (!cards.length) return null;
   return (
     <section aria-label="Eksamensoppgaver">
