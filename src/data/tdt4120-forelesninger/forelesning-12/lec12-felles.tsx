@@ -11,7 +11,8 @@ import * as React from "react";
 import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
-import { VarsPanel12, YellowBox12, VCOL12, WIN12, EDGE12, rtc12, vt } from "./lec12-farger";
+import { VarsPanel12, YellowBox12, VCOL12, ROLLE12, rtc12, vt, pageCol, isValTok } from "./lec12-farger";
+import { rt } from "../shared/felles-komponenter";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 // ---------- Nodeplasseringer (fast i hver simulering) ----------
@@ -35,14 +36,16 @@ const BEND = 14;
 export const STROKE = 2.2;
 
 // Kanttyper: hver type har én farge, og pilhodet får samme farge. Oransje er bare for valgt sti.
-export const KIND_COL = { flow: "var(--c12-edge, #64748b)", active: "var(--c12-o, #ea580c)", cut: "var(--fg, #0f172a)", cf: "var(--c12-cf, #15803d)", back: "var(--c12-back, #dc2626)" };
-const KIND_MK = { flow: "n", active: "o", cut: "k", cf: "g", back: "r" };
-
-// Fargen på en token (tekst i grafen og i fagtekst).
-function tokenFill(c) {
-  if (!c) return "var(--fg)";
-  return VCOL12[c] || "var(--fg)";
-}
+// Kantfarger er rollefargen (samme hex i alle moduser). Aktiv kant er oransje med samme strek som andre kanter.
+export const KIND_COL = {
+  flow: ROLLE12.edge.c,
+  active: ROLLE12.o.c,
+  cut: "var(--fg)",
+  cf: ROLLE12.cf.c,
+  back: ROLLE12.back.c,
+  match: ROLLE12.f.c
+};
+const KIND_MK = { flow: "n", active: "o", cut: "k", cf: "g", back: "r", match: "f" };
 
 // Avstand fra et punkt til et linjestykke.
 function segDist(px, py, ax, ay, bx, by) {
@@ -53,10 +56,28 @@ function segDist(px, py, ax, ay, bx, by) {
   return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
 }
 
+// Etiketter i grafen er ren farget tekst (rollefargen, med mørk variant på mørk side), uten bokser og uten hvit kontur.
+// Brikker (sirkler) brukes bare for noder. Visuell standard, avsnitt 41.
+const CH_W = 9.6; // anslag: bredde per tegn ved 15 px fet skrift, brukt til plassering
+function tokW(tk) { return tk.t.length * CH_W; }
+export function tokensWidth(tokens) { return (tokens || []).reduce((a, tk) => a + tokW(tk), 0); }
+// Tegner en etikett sentrert på (cx, cy). Tall og tekst har rollefargen. Skjuler ikke linjer: etiketten ligger på skjermen
+// der kanten ikke går, og kanten tegnes først.
+function renderTokens(tokens, cx, cy, key) {
+  let x = cx - tokensWidth(tokens) / 2;
+  const out = [];
+  tokens.forEach((tk, i) => {
+    const w = tokW(tk);
+    out.push(<text key={key + "t" + i} x={x} y={cy + 5.5} fontSize="15" fontWeight="800" style={{ fill: tk.c && ROLLE12[tk.c] ? pageCol(tk.c) : "var(--fg)" }}>{tk.t}</text>);
+    x += w;
+  });
+  return out;
+}
+
 // Tegner ett panel i en gruppe. Items er kanter: { from, to, tokens: [{t, c}], kind, dash, side }.
-// kind velger farge og pilhode: flow (grå), active (oransje, valgt sti), cut (fuchsia, snitt), cf (grønn), back (rød).
-// Antiparallelle kanter bøyes fra hverandre. Etiketter velges blant kandidatposisjoner: den med størst avstand til
-// kurver, noder, andre etiketter og tittelbåndet vinner (samme regel som overlappskontrollen).
+// kind velger farge og pilhode: flow (grå), active (oransje, valgt sti), cut (snitt, tekstfarge), cf (grønn), back (rød),
+// match (fiolett, matchet kant). Antiparallelle kanter bøyes fra hverandre. Etiketter velges blant kandidatposisjoner:
+// den med størst avstand til kurver, noder, andre etiketter og tittelbåndet vinner (samme regel som overlappskontrollen).
 export function NetGroup12({ id, ox = 0, oy = 0, pos, items = [], nodes = {}, title, titleTokens = null, w = PW, h = PH }) {
   const P = (n) => [pos[n][0] + ox, pos[n][1] + oy + TOP];
   const keys = new Set(items.map(it => it.from + ">" + it.to));
@@ -65,7 +86,6 @@ export function NetGroup12({ id, ox = 0, oy = 0, pos, items = [], nodes = {}, ti
       <path d="M0,0 L10,5 L0,10 z" style={{ fill: color }} />
     </marker>
   );
-  const halo = { paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4, strokeLinejoin: "round" };
   const geo = items.map(it => {
     const a = P(it.from), b = P(it.to);
     const dx = b[0] - a[0], dy = b[1] - a[1];
@@ -81,91 +101,96 @@ export function NetGroup12({ id, ox = 0, oy = 0, pos, items = [], nodes = {}, ti
   });
   const nodeNames = Object.keys(pos);
   const polyDist = (px, py, pts) => { let best = Infinity; for (let k = 0; k + 1 < pts.length; k++) best = Math.min(best, segDist(px, py, pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1])); return best; };
-  const placed = [];
-  const scoreAt = (lx, ly) => {
+  const placed = []; // [x, y, halvbredde] for etiketter som er plassert
+  // half er halvparten av etikettens bredde: en brikke skal ikke krysse en kant, en node eller en annen etikett.
+  const scoreAt = (lx, ly, half) => {
     let best = Infinity;
-    geo.forEach(g => { best = Math.min(best, polyDist(lx, ly, g.pts) - 6); });
-    placed.forEach(([px, py]) => { best = Math.min(best, Math.hypot(lx - px, ly - py) - 24); });
-    nodeNames.forEach(k => { const [x, y] = P(k); best = Math.min(best, Math.hypot(lx - x, ly - y) - R - 4); });
-    best = Math.min(best, lx - ox - 14, ox + w - lx - 14, ly - oy - 34, h + oy - ly - 4);
+    geo.forEach(g => { best = Math.min(best, polyDist(lx, ly, g.pts) - half - 2); });
+    placed.forEach(([px, py, ph]) => { best = Math.min(best, Math.hypot(lx - px, ly - py) - half - ph); });
+    nodeNames.forEach(k => { const [x, y] = P(k); best = Math.min(best, Math.hypot(lx - x, ly - y) - R - 4 - half); });
+    best = Math.min(best, lx - ox - half - 2, ox + w - lx - half - 2, ly - oy - 42, h + oy - ly - 14);
     return best;
   };
-  const els = [];
+  // Rekkefølge: alle kanter først, så etiketter (verdier og tekst), så noder. En etikett skal aldri skjules av en kant.
+  const paths = [], labels = [], nodeEls = [];
   items.forEach((it, n) => {
     const g = geo[n];
     const kind = it.kind || "flow";
     const col = KIND_COL[kind];
     const mk = KIND_MK[kind];
-    els.push(<path key={n + "p"} d={g.d} fill="none" style={{ stroke: col, strokeWidth: STROKE }} strokeDasharray={it.dash || undefined} markerEnd={`url(#${id}-${mk})`} />);
+    paths.push(<path key={n + "p"} d={g.d} fill="none" style={{ stroke: col, strokeWidth: STROKE }} strokeDasharray={it.dash || undefined} markerEnd={`url(#${id}-${mk})`} />);
     if (it.tokens && it.tokens.length) {
+      const half = tokensWidth(it.tokens) / 2 + 3;
       let best = null;
-      [0.5, 0.38, 0.62, 0.28, 0.72].forEach((tt, ti) => [1, -1].forEach(sd => [14, 22, 30].forEach(off => {
+      [0.5, 0.38, 0.62, 0.28, 0.72, 0.2, 0.8].forEach((tt, ti) => [1, -1].forEach(sd => [14, 22, 30, 40, 52].forEach(off => {
         const [mx, my] = g.at(tt);
         const px = mx + g.nx * sd * off, py = my + g.ny * sd * off;
-        const sc = scoreAt(px, py) - ti * 0.5 - (it.side && it.side !== sd ? 0.8 : 0);
+        const sc = scoreAt(px, py, half) - ti * 0.5 - (it.side && it.side !== sd ? 0.8 : 0);
         if (best === null || sc > best.sc) best = { sc, px, py };
       })));
-      placed.push([best.px, best.py]);
-      els.push(
-        <text key={n + "t"} x={best.px} y={best.py + 5} textAnchor="middle" fontSize="15" fontWeight="800" style={{ ...halo }}>
-          {it.tokens.map((tk, k) => <tspan key={k} style={{ fill: tokenFill(tk.c) }}>{tk.t}</tspan>)}
-        </text>
-      );
+      placed.push([best.px, best.py, half]);
+      labels.push(...renderTokens(it.tokens, best.px, best.py, n + "e"));
     }
   });
   nodeNames.forEach(name => {
     const [x, y] = P(name);
     const st = nodes[name] || {};
     const ring = st.ring;
-    if (ring) els.push(<circle key={"ring" + name} cx={x} cy={y} r={R + 5} style={{ fill: "none", stroke: ring, strokeWidth: 2.6 }} />);
-    els.push(<circle key={"c" + name} cx={x} cy={y} r={R} style={{ fill: st.fill || "var(--surface)", stroke: st.stroke || "var(--fg)", strokeWidth: name === "s" || name === "t" ? 2.6 : 1.6 }} />);
-    els.push(<text key={"t" + name} x={x} y={y + 5.5} textAnchor="middle" fontSize="16" fontWeight="800" style={{ fill: st.textColor || (name === "s" ? VCOL12.s : name === "t" ? VCOL12.t : "var(--fg)") }}>{name}</text>);
+    if (ring) nodeEls.push(<circle key={"ring" + name} cx={x} cy={y} r={R + 5} style={{ fill: "none", stroke: ring, strokeWidth: 2.6 }} />);
+    // s og t er sirkler med rollens brikke (samme som i gul boks). Andre noder er nøytrale: hvite med mørk kant, i begge moduser.
+    const role = name === "s" || name === "t" ? name : null;
+    const brikke = role ? ROLLE12[role] : null;
+    // Rollenoder er brikker med rollens tint. Nøytrale noder følger temaet: bakgrunn og kant i tekstfarge.
+    const fillDef = brikke ? brikke.bg : "var(--surface)";
+    const lineDef = brikke ? brikke.c : "var(--fg)";
+    nodeEls.push(<circle key={"c" + name} cx={x} cy={y} r={R} style={{ fill: st.fill || fillDef, stroke: st.stroke || lineDef, strokeWidth: role ? 2.6 : 1.6 }} />);
+    nodeEls.push(<text key={"t" + name} x={x} y={y + 5.5} textAnchor="middle" fontSize="16" fontWeight="800" style={{ fill: st.textColor || lineDef }}>{name}</text>);
     if (st.label) {
       const lab = st.label;
+      const half = tokensWidth(lab.tokens) / 2 + 3;
       let lx, ly;
       if (lab.dx === undefined && lab.dy === undefined) {
-        const cands = [[0, -28], [0, 30], [36, -12], [-36, -12], [36, 14], [-36, 14], [0, -44], [0, 44]];
+        const cands = [[0, -28], [0, 30], [36, -12], [-36, -12], [36, 14], [-36, 14], [0, -44], [0, 44], [48, -4], [-48, -4], [50, -24], [-50, -24], [50, 22], [-50, 22], [0, -56], [0, 58]];
         let best = null;
         cands.forEach(([dx, dy], k) => {
           const px = x + dx, py = y + dy;
           let sc = Infinity;
-          geo.forEach(g => { sc = Math.min(sc, polyDist(px, py, g.pts) - 14); });
+          geo.forEach(g => { sc = Math.min(sc, polyDist(px, py, g.pts) - half - 4); });
           nodeNames.forEach(o => { if (o !== name) { const [ox2, oy2] = P(o); sc = Math.min(sc, Math.hypot(px - ox2, py - oy2) - R - 16); } });
-          sc = Math.min(sc, Math.hypot(px - x, py - y) - (st.ring ? R + 5 : R) - 12);
+          sc = Math.min(sc, Math.hypot(px - x, py - y) - (st.ring ? R + 5 : R) - 12 - half);
           sc = Math.min(sc, py - oy - 36);
-          sc = Math.min(sc, px - ox - 24, ox + w - px - 24, py - 14, h + oy - py - 6);
-          placed.forEach(([qx, qy]) => { sc = Math.min(sc, Math.hypot(px - qx, py - qy) - 24); });
+          sc = Math.min(sc, px - ox - half - 4, ox + w - px - half - 4, py - 14, h + oy - py - 6);
+          placed.forEach(([qx, qy, qh]) => { sc = Math.min(sc, Math.hypot(px - qx, py - qy) - half - qh); });
           const score = sc - k * 0.01;
           if (best === null || score > best.score) best = { score, px, py };
         });
-        lx = best.px; ly = best.py + 5;
-        placed.push([best.px, best.py]);
+        lx = best.px; ly = best.py;
+        placed.push([best.px, best.py, half]);
       } else {
-        lx = x + (lab.dx || 0); ly = y + (lab.dy ?? -28);
+        lx = x + (lab.dx || 0); ly = y + (lab.dy ?? -28) - 5;
       }
-      els.push(
-        <text key={"l" + name} x={lx} y={ly} textAnchor="middle" fontSize="14" fontWeight="800" style={{ ...halo }}>
-          {lab.tokens.map((tk, k) => <tspan key={k} style={{ fill: tokenFill(tk.c) }}>{tk.t}</tspan>)}
-        </text>
-      );
+      labels.push(...renderTokens(lab.tokens, lx, ly, "l" + name));
     }
   });
   const tx = ox + 4, ty = oy + 17;
   return (
     <g>
       <defs>
-        {marker("n", "var(--c12-edge, #64748b)")}
-        {marker("o", "var(--c12-o, #ea580c)")}
-        {marker("k", "var(--fg, #0f172a)")}
-        {marker("g", "var(--c12-cf, #15803d)")}
-        {marker("r", "var(--c12-back, #dc2626)")}
+        {marker("n", KIND_COL.flow)}
+        {marker("o", KIND_COL.active)}
+        {marker("k", KIND_COL.cut)}
+        {marker("g", KIND_COL.cf)}
+        {marker("r", KIND_COL.back)}
+        {marker("f", KIND_COL.match)}
       </defs>
       {title && (
         <text x={tx} y={ty} fontSize="14" fontWeight="800" style={{ fill: "var(--fg)" }}>
-          {titleTokens ? titleTokens.map((tk, k) => <tspan key={k} style={{ fill: tokenFill(tk.c) }}>{tk.t}</tspan>) : title}
+          {titleTokens ? titleTokens.map((tk, k) => <tspan key={k} style={{ fill: tk.c ? "var(--c12-" + tk.c + ")" : "var(--fg)" }}>{tk.t}</tspan>) : title}
         </text>
       )}
-      {els}
+      {paths}
+      {labels}
+      {nodeEls}
     </g>
   );
 }
@@ -195,15 +220,19 @@ export function SingleSvg12({ id, pos, title, titleTokens, items, nodes }) {
 
 // ---------- Kodevindu (Mac) ----------
 const CODE_KEYWORDS = new Set(["if", "else", "for", "to", "return", "while", "each", "in", "then", "or", "and", "do", "with"]);
-const CODE_MAP = { s: "var(--c12-s)", t: "var(--c12-t)", c: "var(--c12-c)", f: "var(--c12-f)", p: "var(--c12-o)", cf: "var(--c12-cf)", D: "var(--c12-D)", d: "var(--c12-d)", Q: "var(--c12-Q)", back: "var(--c12-back)" };
+// Rolle i koden: samme brikke som i variabelpanelet (p er forøkende sti o).
+const CODE_KEY = { s: "s", t: "t", c: "c", f: "f", p: "o", cf: "cf", D: "D", d: "d", Q: "Q", back: "back" };
+// Kodevinduet er alltid mørkt, så rollen bruker den mørke varianten. Ren farget tekst, uten boks.
+// Kodefarger i kodevinduet (alltid mørkt): de mørke variantene av rollene, og lys tekst.
+const codeChip = (k) => ({ color: ROLLE12[k].dark, fontWeight: 800 });
 export function colorCode12(text) {
-  // c_f(p) er flaskehalsen (fuchsia, som i variabelpanelet). c_f(u, v) er restkapasiteten (grønn).
-  const parts = String(text).match(/c_f\(p\)|c_f|[A-Za-z]+|\s+|[^A-Za-z\s]/g) || [];
+  // c_f(p) er flaskehalsen (fuchsia, som i variabelpanelet). c_f(u, v) er restkapasiteten (grønn). G_f er ikke flyt.
+  const parts = String(text).match(/c_f\(p\)|c_f|G_f|[A-Za-z]+|\s+|[^A-Za-z\s]/g) || [];
   return parts.map((p, k) => {
     if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "#e2e8f0" }}>{p}</span>;
-    if (p === "c_f(p)") return <span key={k} style={{ color: CODE_MAP.D, fontWeight: 800 }}>{p}</span>;
-    if (p === "c_f") return <span key={k} style={{ color: CODE_MAP.cf, fontWeight: 800 }}>{p}</span>;
-    if (CODE_MAP[p]) return <span key={k} style={{ color: CODE_MAP[p], fontWeight: 800 }}>{p}</span>;
+    if (p === "c_f(p)") return <span key={k} style={codeChip("D")}>{p}</span>;
+    if (p === "c_f") return <span key={k} style={codeChip("cf")}>{p}</span>;
+    if (CODE_KEY[p]) return <span key={k} style={codeChip(CODE_KEY[p])}>{p}</span>;
     return <span key={k}>{p}</span>;
   });
 }
@@ -211,7 +240,7 @@ const dot = (color) => ({ width: 12, height: 12, borderRadius: "50%", background
 export function Mac12({ lines, active: activeIn = [], title = "Pseudokode", codeFont = 15 }) {
   const active = activeIn.map(String);
   return (
-    <div style={{ ...WIN_VARS, ...WIN12, borderRadius: 14, overflow: "hidden", background: "#1b1f2c", border: "1px solid #2c3245", color: "#e2e8f0" }}>
+    <div style={{ ...WIN_VARS, borderRadius: 14, overflow: "hidden", background: "#1b1f2c", border: "1px solid #2c3245", color: "#e2e8f0" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "#2a3044", borderBottom: "1px solid #343b52" }}>
         <span style={dot("#ff5f57")} aria-hidden="true" />
         <span style={dot("#febc2e")} aria-hidden="true" />
@@ -295,7 +324,7 @@ export function Sim12({ steps, code, title, macTitle, figure, figW = 700, figH =
           {mac && <div className="sim12-code">{mac}</div>}
           <div className="sim12-info">
             <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel12 vars={s.vars} />} />
-            {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox12 eq={vt(s.banner)} txt={vt(s.what)} minH={minYellow} />} />}
+            {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox12 eq={vt(s.banner)} txt={vt(s.what)} minH={minYellow} final={steps.indexOf(s) === steps.length - 1} />} />}
           </div>
         </div>
       </div>
@@ -306,4 +335,49 @@ export function Sim12({ steps, code, title, macTitle, figure, figW = 700, figH =
 // Tall i tekst: [[f:…]] er flyt, [[c:…]] er kapasitet, osv. (klassene c-<navn> finnes i forelesninger.css).
 export function fmtFlow(f, c) {
   return <><span style={{ color: VCOL12.f, fontWeight: 800 }}>{f}</span><span style={{ color: "var(--fg)", fontWeight: 800 }}>/</span><span style={{ color: VCOL12.c, fontWeight: 800 }}>{c}</span></>;
+}
+
+// Utregning av kjøretid (tema 7). Samme oppsett som tidligere (kodeboks, tabell, utregning og resultat), med
+// fargekoding mellom kodelinjer, tabell og utregning (lineColors). Symbolene får rollefargen som CSS-variabel,
+// slik at de følger lys og mørk modus. Bare hele symboler farges, slik at p i «på» ikke farges.
+const DERIV_SYM = { f: "f", p: "o", "c_f(p)": "D", c_f: "cf" };
+const DERIV_KW = new Set(["for", "while", "each", "in", "to", "if", "else", "return"]);
+export function colorDerivation12(text) {
+  const parts = String(text).match(/c_f\(p\)|c_f|[\p{L}\p{N}_]+|\s+|[^\p{L}\p{N}_\s]/gu) || [];
+  return parts.map((p, k) => {
+    if (DERIV_KW.has(p)) return <span key={k} className="pk">{p}</span>;
+    if (DERIV_SYM[p]) return <span key={k} style={{ color: "var(--c12-" + DERIV_SYM[p] + ")", fontWeight: 800 }}>{p}</span>;
+    return <span key={k}>{p}</span>;
+  });
+}
+export function Derivation12({ title, code, cols, rows, sums, result, lineColors }) {
+  const lc = (k) => (lineColors && lineColors[String(k)] ? "c-" + lineColors[String(k)] : "");
+  // Gruppefargen settes direkte (ikke bare som klasse), for linjenumrene i kodeboksen overstyrer .pseudo .num.
+  const gc = (k) => (lineColors && lineColors[String(k)] ? "var(--" + lineColors[String(k)] + ")" : undefined);
+  return (
+    <div style={{ border: "2px solid var(--line)", borderRadius: 14, padding: "10px 12px", margin: "12px 0", background: "var(--card)", fontSize: 15, lineHeight: 1.5 }}>
+      <b style={{ fontSize: 16 }}>Slik finner du kjøretiden: {title}</b>
+      <div className="pseudo" style={{ margin: "8px 0" }}>
+        {code.map((l, k) => (
+          <span key={k} className="ln"><span className={"num " + lc(l[0])} style={{ fontWeight: 800, marginRight: 10, color: gc(l[0]) }}>{l[0]}</span>{colorDerivation12(l[1])}</span>
+        ))}
+      </div>
+      <div style={{ overflowX: "auto" }}>
+      <table className="tab" style={{ fontSize: 14 }}>
+        <thead><tr><th>Linje</th><th>Kode</th>{cols.map((c, k) => <th key={k}>{c}</th>)}<th>Hvorfor</th></tr></thead>
+        <tbody>
+          {rows.map((r, k) => (
+            <tr key={k}>
+              <td><b className={lc(r.line)} style={{ color: gc(r.line) }}>{r.line}</b></td><td style={{ whiteSpace: "pre" }}>{colorDerivation12(r.code)}</td>
+              {r.counts.map((c, j) => <td key={j}><span className={lc(r.line)} style={{ fontWeight: 800, color: gc(r.line) }}>{rt(c)}</span></td>)}
+              <td>{rt(r.why)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      </div>
+      {sums && sums.map((t, k) => (t.startsWith("Steg") ? <div key={k} style={{ marginTop: 10 }}>{rt(t)}</div> : <div key={k} className="math" style={{ marginTop: 6 }}>{rt(t)}</div>))}
+      <div className="rule" style={{ marginTop: 8 }}><b>Resultat:</b> {rt(result)}</div>
+    </div>
+  );
 }

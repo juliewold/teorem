@@ -89,7 +89,7 @@ export const EXAM_CARDS_LEC12_NEW = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Ford-Fulkerson er pseudopolynomisk fordi kjøretiden avhenger av verdien |f*|. Lurviks argument er feil, og reduksjonen går den gale veien.", ok: true },
+      { t: "Ford-Fulkerson er pseudopolynomisk fordi kjøretiden avhenger av verdien [[f12:$|f^*|$]]. Lurviks argument er feil, og reduksjonen går den gale veien.", ok: true },
       { t: "Lurvik har rett: maks-flyt er NP-hardt, siden hyperflyt er NP-hardt.", ok: false },
       { t: "Pseudopolynomisk betyr at kjøretiden er polynomisk i antall bits, så Ford-Fulkerson er polynomisk.", ok: false },
       { t: "Beckenbach har vist at maks-flyt er NP-hardt, fordi 3D-matching kan reduseres til maks-flyt.", ok: false }
@@ -99,7 +99,7 @@ export const EXAM_CARDS_LEC12_NEW = [
       "Hvis maks-flyt var NP-hardt, ville det gitt P = NP, og det er ikke bevist.",
       "Lurvik og Beckenbach reduserer i feil retning. Vi må redusere fra kjent NP-hardt problem til maks-flyt for å vise at maks-flyt er vanskelig."
     ],
-    thinking: ["Hva måler kjøretiden: størrelsen på input i bits, eller tallet |f*|?"],
+    thinking: ["Hva måler kjøretiden: størrelsen på input i bits, eller tallet [[f12:$|f^*|$]]?"],
     traps: [
       { t: "Pseudopolynomisk = polynomisk", why: "Pseudopolynomisk betyr polynomisk i verdien av et tall, ikke i antall bits. Det er derfor den er eksponentiell i input-størrelsen." }
     ],
@@ -248,25 +248,25 @@ export const OVING_KORT_FOR_F12 = [
     { t: "Ford-Fulkerson er en implementasjon av Edmonds-Karp som bruker BFS for å finne forøkende stier.", ok: false }
   ], [
     "Ford-Fulkerson velger forøkende stier fritt. Edmonds-Karp er den versjonen der stien velges med BFS.",
-    "DFS gir ingen garanti for antall runder, slik at kjøretiden kan avhenge av |f*|."
+    "DFS gir ingen garanti for antall runder, slik at kjøretiden kan avhenge av [[f12:$|f^*|$]]."
   ], "[[green:Edmonds-Karp er Ford-Fulkerson der stien finnes med BFS.]]"),
 
   ov("o12-15", 15, "Kjøretiden til Ford-Fulkerson", ["Hva stemmer om kjøretiden til Ford-Fulkerson? Velg alle som stemmer."], [
-    { t: "Fordi vi måler kjøretid basert på inputstørrelse, og tallet |f*| kan lagres med c·lg |f*| bits, hvor c er konstant, er kjøretiden eksponentiell.", ok: true },
-    { t: "Ford-Fulkerson har polynomisk kjøretid som funksjon av |f*|.", ok: true },
+    { t: "Fordi vi måler kjøretid basert på inputstørrelse, og tallet [[f12:$|f^*|$]] kan lagres med c·lg [[f12:$|f^*|$]] bits, hvor c er konstant, er kjøretiden eksponentiell.", ok: true },
+    { t: "Ford-Fulkerson har polynomisk kjøretid som funksjon av [[f12:$|f^*|$]].", ok: true },
     { t: "Lurespørsmål! Ford-Fulkerson er ikke en algoritme, og kan derfor ikke ha en kjøretid.", ok: false },
     { t: "Ford-Fulkerson får dårlig kjøretid siden den finner den korteste forøkende stien, som gir bare én flytenhet per runde.", ok: false }
   ], [
-    "Kjøretid måles i input-størrelse. Tallet |f*| tar bare lg |f*| bits, så kjøretiden er eksponentiell i bits, men polynomisk i verdien |f*|.",
+    "Kjøretid måles i input-størrelse. Tallet [[f12:$|f^*|$]] tar bare lg [[f12:$|f^*|$]] bits, så kjøretiden er eksponentiell i bits, men polynomisk i verdien [[f12:$|f^*|$]].",
     "Ford-Fulkerson er en metode. Men vi kan beskrive kjøretiden ved å anslå hvor mange runder den tar.",
     "Ford-Fulkerson finner ikke nødvendigvis den korteste stien. Det er BFS i Edmonds-Karp som gir den."
-  ], "[[green:Kjøretiden er eksponentiell i antall bits, men polynomisk i |f*|.]]", { multi: true }),
+  ], "[[green:Kjøretiden er eksponentiell i antall bits, men polynomisk i ]][[f12:$|f^*|$]][[green:.]]", { multi: true }),
 
   ovFri("o12-16", 16, "Bevis for Edmonds-Karp", ["Hvorfor gir BFS-valget en garanti for kjøretiden? Skisser et bevis for kjøretiden til Edmonds-Karp. Øvingen rettes ikke automatisk, så svaret er trening."], [
     { t: "Avstanden fra s til hver node i restnettet synker aldri. En kant kan være flaskehals O(V) ganger, så det er O(VE) runder. Hver runde koster O(E), og totalt O(VE²).", ok: true },
-    { t: "Hver runde sender én enhet flyt, så det er |f*| runder. Det gir O(E · |f*|).", ok: false },
+    { t: "Hver runde sender én enhet flyt, så det er [[f12:$|f^*|$]] runder. Det gir O(E · [[f12:$|f^*|$]]).", ok: false },
     { t: "BFS finner maks-flyt direkte, så det er bare én runde.", ok: false },
-    { t: "BFS-varianten har samme kjøretid som DFS-varianten, O(E · |f*|).", ok: false }
+    { t: "BFS-varianten har samme kjøretid som DFS-varianten, O(E · [[f12:$|f^*|$]]).", ok: false }
   ], [
     "Avstander i restnettet synker aldri når vi bruker BFS. Det kan vises ved at en kant bare kan være flaskehals O(V) ganger.",
     "Det gir O(VE) forøkende stier. Hver BFS koster O(E), så totalkostnaden er O(VE²).",

@@ -1,18 +1,48 @@
 // @ts-nocheck
 // Forelesning 12: oppgavefigurer. Figurene er gjenskapt med samme noder, kanter og tall som i oppgavene
 // (eksamen 2023 des. figur 2, eksamen 2025 des. figur 2, og øving 12 oppgave 6, 12 og 13). Flyt/kapasitet står på
-// hver kant som f/c. Figurene er statiske, og fargene følger variabelfargene (pedagogisk standard, prinsipp 9).
+// hver kant som f/c. Figurene er statiske, og fargene følger ROLLE12 (visuell standard, avsnitt 38).
+//
+// Høyden settes av nodeplasseringen: nederste node, radius og etikett skal ligge innenfor viewBox (ingen kutting, avsnitt 27).
 import * as React from "react";
-import { NetGroup12, PW, PH } from "./lec12-felles";
+import { NetGroup12, TOP } from "./lec12-felles";
 import { NET_A } from "./lec12-algoritmer";
 
+// Plass under nederste node til etikett og tekst. Radius er 17, og etiketter ligger inntil 44 px under og over noden.
+const NODE_PAD = 56;
+
 // Flyt/kapasitet-kanter: [fra, til, flyt, kapasitet].
-function flowEdges(list) {
+function flowItems(list) {
   return list.map(([u, v, f, c]) => ({
     from: u, to: v,
     tokens: [{ t: String(f), c: "f" }, { t: "/", c: null }, { t: String(c), c: "c" }]
   }));
 }
+
+// Figur med noder og kanter. W og H er minimum; høyden økes om nodene trenger det.
+function NetSvg({ id, pos, items, W, H, nodes = {} }) {
+  const H2 = Math.max(H, Math.max(...Object.values(pos).map(p => p[1])) + TOP + NODE_PAD);
+  return (
+    <svg viewBox={`0 0 ${W} ${H2}`} width={W} height={H2} role="img" style={{ display: "block", maxWidth: "100%", height: "auto" }}>
+      <NetGroup12 id={id} pos={pos} items={items} nodes={nodes} w={W} h={H2} />
+    </svg>
+  );
+}
+
+// Flyt/kapasitet-figurer (f/c på hver kant).
+function FlowSvg({ id, pos, edges, W, H, nodes = {} }) {
+  return <NetSvg id={id} pos={pos} items={flowItems(edges)} W={W} H={H} nodes={nodes} />;
+}
+
+// Kapasitetsfigurer: bare kapasiteten står på kanten.
+function CapSvg({ id, pos, edges, W, H, nodes = {} }) {
+  const items = edges.map(([u, v, c]) => ({ from: u, to: v, tokens: [{ t: String(c), c: null }] }));
+  return <NetSvg id={id} pos={pos} items={items} W={W} H={H} nodes={nodes} />;
+}
+
+// s og t får brikkene sine fra NetGroup12 (samme som i simuleringene), så de ikke trenger egne verdier.
+const S_NODE = {};
+const T_NODE = {};
 
 // Eksamen 2023 des. figur 2 (9 noder). Oppgaven: s er 4 og t er 6.
 const POS_E23 = { 1: [40, 40], 2: [170, 40], 3: [300, 40], 4: [40, 150], 5: [170, 150], 6: [300, 150], 7: [40, 260], 8: [170, 260], 9: [300, 260] };
@@ -46,49 +76,29 @@ const OV13 = [
   ["v1", "t", 4, 4], ["v4", "t", 2, 8]
 ];
 
-function toItems(list) {
-  return list.map(([u, v, f, c]) => ({
-    from: u, to: v,
-    tokens: [{ t: String(f), c: "f" }, { t: "/", c: null }, { t: String(c), c: "c" }]
-  }));
-}
-
-function FigSvg({ id, pos, edges, W, H, nodes = {}, capOnly = false }) {
-  const items = capOnly ? edges.map(([u, v, f, c]) => ({ from: u, to: v, tokens: [{ t: String(c), c: null }] })) : toItems(edges);
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" style={{ display: "block", maxWidth: "100%", height: "auto" }}>
-      <NetGroup12 id={id} pos={pos} items={items} nodes={nodes} />
-    </svg>
-  );
-}
-
 export function FigEksamen2023() {
   return (
     <div>
-      <FigSvg id="fe23" pos={POS_E23} edges={E23} W={340} H={300} nodes={{ 4: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, 6: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} />
+      <FlowSvg id="fe23" pos={POS_E23} edges={E23} W={340} H={300} nodes={{ 4: S_NODE, 6: T_NODE }} />
       <p className="small muted" style={{ margin: "4px 0 0" }}>Node 4 er s, og node 6 er t. Tallene er flyt/kapasitet.</p>
     </div>
   );
 }
 
 export function FigEksamen2025() {
-  return (
-    <div>
-      <FigSvg id="fe25" pos={POS_E25} edges={E25} W={380} H={270} nodes={{ s: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, t: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} />
-    </div>
-  );
+  return <FlowSvg id="fe25" pos={POS_E25} edges={E25} W={380} H={270} nodes={{ s: S_NODE, t: T_NODE }} />;
 }
 
 export function FigOving6() {
-  return <FigSvg id="fo6" pos={POS_OV} edges={OV6} W={PW} H={PH} nodes={{ s: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, t: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} />;
+  return <FlowSvg id="fo6" pos={POS_OV} edges={OV6} W={340} H={246} nodes={{ s: S_NODE, t: T_NODE }} />;
 }
 
 export function FigOving12() {
-  return <FigSvg id="fo12" pos={POS_OV} edges={OV12} W={PW} H={PH} nodes={{ s: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, t: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} />;
+  return <FlowSvg id="fo12" pos={POS_OV} edges={OV12} W={340} H={246} nodes={{ s: S_NODE, t: T_NODE }} />;
 }
 
 export function FigOving13() {
-  return <FigSvg id="fo13" pos={POS_OV13} edges={OV13} W={PW} H={PH} nodes={{ s: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, t: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} />;
+  return <FlowSvg id="fo13" pos={POS_OV13} edges={OV13} W={340} H={246} nodes={{ s: S_NODE, t: T_NODE }} />;
 }
 
 // Kun brukt for å sikre at figurene typesjekkes sammen med resten av forelesningen.
@@ -102,7 +112,7 @@ const E16 = [
   ["q", "t", 7, 7], ["s", "x", 4, 9], ["x", "y", 4, 8], ["q", "y", 6, 8], ["y", "z", 10, 10], ["z", "t", 10, 12]
 ];
 export function FigEksamen2016() {
-  return <FigSvg id="fe16" pos={POS_E16} edges={E16} W={380} H={280} nodes={{ s: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, t: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} />;
+  return <FlowSvg id="fe16" pos={POS_E16} edges={E16} W={380} H={280} nodes={{ s: S_NODE, t: T_NODE }} />;
 }
 
 // 2017 aug. 10 (figuren er merket «oppgave 9» i oppgavesettet, spørsmålet er nummerert 10).
@@ -112,7 +122,7 @@ const E17 = [
   ["q", "y", 1, 2], ["x", "y", 5, 9], ["y", "z", 6, 6], ["z", "t", 6, 10], ["v", "q", 5, 5], ["w", "t", 2, 2]
 ];
 export function FigEksamen2017() {
-  return <FigSvg id="fe17" pos={POS_E17} edges={E17} W={380} H={280} nodes={{ s: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, t: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} />;
+  return <FlowSvg id="fe17" pos={POS_E17} edges={E17} W={380} H={280} nodes={{ s: S_NODE, t: T_NODE }} />;
 }
 
 // 2021 des. 8: nettverket med kapasitet på hver kant (s = 1, t = 8). Figuren viser kapasiteter, ikke flyt.
@@ -121,13 +131,13 @@ const E21 = [
   [1, 2, 2], [1, 5, 4], [2, 3, 1], [3, 4, 3], [4, 8, 3], [5, 2, 1], [5, 3, 1], [5, 6, 3], [6, 3, 3], [6, 7, 1], [3, 7, 1], [7, 4, 1], [7, 8, 2]
 ];
 export function FigEksamen2021() {
-  return <FigSvg id="fe21" pos={POS_E21} edges={E21.map(([u, v, c]) => [u, v, null, c])} W={400} H={240} nodes={{ 1: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, 8: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} capOnly />;
+  return <CapSvg id="fe21" pos={POS_E21} edges={E21} W={400} H={240} nodes={{ 1: S_NODE, 8: T_NODE }} />;
 }
 
 // 2024 des. 7: én kant v → u med flyt 3 og kapasitet 5.
 const POS_E24 = { u: [80, 60], v: [260, 60] };
 export function FigEksamen2024() {
-  return <FigSvg id="fe24" pos={POS_E24} edges={[["v", "u", 3, 5]]} W={340} H={120} />;
+  return <FlowSvg id="fe24" pos={POS_E24} edges={[["v", "u", 3, 5]]} W={340} H={120} />;
 }
 
 // 2018 aug. (k-orientering): reduksjonen. Kilden s sender en enhet til hver kant-node e, som sender den videre til en
@@ -141,7 +151,7 @@ export function FigKOrient() {
     { from: "u", to: "t", tokens: [{ t: "k(u)", c: null }] },
     { from: "v", to: "t", tokens: [{ t: "k(v)", c: null }] }
   ];
-  return <svg viewBox="0 0 380 240" width={380} height={240} role="img" style={{ display: "block", maxWidth: "100%", height: "auto" }}><NetGroup12 id="fk" pos={POS_K} items={items} nodes={{ s: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, t: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} /></svg>;
+  return <NetSvg id="fk" pos={POS_K} items={items} W={380} H={240} nodes={{ s: S_NODE, t: T_NODE }} />;
 }
 
 // Øving 12, oppgave 20: flytnettet for proporsjonal fordeling (to personer, tre gjenstander, to kategorier).
@@ -151,6 +161,5 @@ const O20 = [
   ["i3", "c22", 1], ["c11", "a1", 2], ["c12", "a2", 2], ["c21", "a1", 1], ["c22", "a2", 1], ["a1", "t", 1], ["a2", "t", 2]
 ];
 export function FigOving20() {
-  const items = O20.map(([u, v, c]) => ({ from: u, to: v, tokens: [{ t: String(c), c: null }] }));
-  return <svg viewBox="0 0 380 280" width={380} height={280} role="img" style={{ display: "block", maxWidth: "100%", height: "auto" }}><NetGroup12 id="fo20" pos={POS_O20} items={items} nodes={{ s: { textColor: "var(--c12-s)", stroke: "var(--c12-s)" }, t: { textColor: "var(--c12-t)", stroke: "var(--c12-t)" } }} /></svg>;
+  return <CapSvg id="fo20" pos={POS_O20} edges={O20} W={380} H={280} nodes={{ s: S_NODE, t: T_NODE }} />;
 }

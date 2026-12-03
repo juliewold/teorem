@@ -735,3 +735,28 @@ for RELAX (steg 4), Dijkstra (steg 7), DAG (steg 10, sluttsteg og etiketter) og 
   automatiske tester. Automatisk kontroll kan lese den faktiske fargen på hver rolle i formler, subskript, SVG og brikker, og avdekke
   en rolle som har to farger.
 - **Indekser i subskript** får sin egen rollefarge. For eksempel er i i d₄₂ blå, og 2 er rosa.
+
+## 39. Rollefarger, brikker og utregninger (gjelder alle forelesninger, fra forelesning 12)
+
+**Farger**
+- **Én farge per rolle.** Hver rolle har én hex (`c`) i `ROLLE12` (`lec12-farger.tsx`). Den brukes til tekst, kant, strek og pilhode i figur, variabelpanel, pseudokode og gul boks.
+- **Mørk side.** Tekst på mørk side og kodevinduet bruker `dark` i samme `ROLLE12` (CSS-variabelen `--c12-*`). Det er den eneste forskjellen mellom moduser for rollene. Gule bokser bruker ingen egne varianter.
+- **Formler.** Transparente, med fargen `c` på lys side og `dark` på mørk side. Formelen skrives på nytt når temaet byttes. Ingen formel har lys eller hvit bakgrunn i mørk modus.
+- **Kontrast.** Tekst skal være lesbar på sin bakgrunn i begge moduser. Der én farge ikke kan nå 4,5:1 på både lys og mørk side, brukes den mørke varianten på mørk side.
+- **Ingen hvite bakgrunner i mørk modus**, verken på kort, tabeller, formler eller figurer.
+
+**Visuell representasjon**
+- **Verdier er ren farget tekst.** Tall, flyt, kapasitet, restkapasitet og variabler er rollefarget tekst, uten boks, bakgrunn eller hvit kontur. Det gjelder figur, variabelpanel og gul boks, og etiketter på kanter.
+- **Noder er sirkler.** Rollenoder (for eksempel s og t) har rollens tint og kant. Nøytrale noder tilpasser seg temaet, med bakgrunn og kant i tekstfarge. I gul boks, som alltid er lys, er nøytrale noder transparente med mørk kant.
+- **Boks eller brikke brukes bare der den gjør steget lettere å forstå.** Ikke som standard for alle verdier.
+- **Ingen hvit halo rundt tekst.** Etiketter skal ikke krysse kanter eller noder.
+
+**Symboler i kode, tabell og utregning**
+- **Samme symbol, samme farge og form** overalt på siden. For forelesning 12: `f` flyt (fiolett), `p` forøkende sti (oransje), `c_f(p)` flaskehals (fuchsia), `c_f` restkapasitet (grønn). `G_f` er vanlig tekst, fordi `f` der er restnettet.
+- **Bare hele symboler farges.** Bokstaver inne i ord farges aldri, for eksempel `p` i «på».
+- **Gruppefarger for linjer.** Linjenumrene i kodevinduet, tabellradene og leddene i utregningen har samme gruppefarge (`lineColors`).
+- **Samme notasjon overalt.** Asymptotiske uttrykk skrives likt i kode, tabell, utregning og resultat, for eksempel `O(VE^2)`.
+- **Utregninger.** Utregningen vises i korte mellomsteg, fordi pensum krever at kjøretidsutregningen forstås (pensumheftet, læringsmål Z6). Tabellen har antall ganger, kostnad per gang og total kostnad, og gruppefargene går gjennom alle stegene.
+- **Kontroll.** Gå gjennom hele siden, ikke bare én del. Sjekk at samme symbol har samme farge i kode, tabell, utregning, resultat og eksamenskort, i lys og mørk modus.
+
+**Kjent avvik.** Tett flytnett i matching (tema 6, runde 2–3): etiketter ligger nær kanter og noder.
