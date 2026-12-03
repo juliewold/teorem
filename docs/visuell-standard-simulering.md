@@ -756,7 +756,7 @@ for RELAX (steg 4), Dijkstra (steg 7), DAG (steg 10, sluttsteg og etiketter) og 
 - **Bare hele symboler farges.** Bokstaver inne i ord farges aldri, for eksempel `p` i «på».
 - **Gruppefarger for linjer.** Linjenumrene i kodevinduet, tabellradene og leddene i utregningen har samme gruppefarge (`lineColors`).
 - **Samme notasjon overalt.** Asymptotiske uttrykk skrives likt i kode, tabell, utregning og resultat, for eksempel `O(VE^2)`.
-- **Utregninger.** Mellomstegene vises, fordi pensum krever at kjøretidsutregningen forstås (pensumheftet, læringsmål Z6).
+- **Utregninger.** Utregningen vises i korte mellomsteg, fordi pensum krever at kjøretidsutregningen forstås (pensumheftet, læringsmål Z6). Tabellen har antall ganger, kostnad per gang og total kostnad, og gruppefargene går gjennom alle stegene.
 - **Kontroll.** Gå gjennom hele siden, ikke bare én del. Sjekk at samme symbol har samme farge i kode, tabell, utregning, resultat og eksamenskort, i lys og mørk modus.
 
 **Kjent avvik.** Tett flytnett i matching (tema 6, runde 2–3): etiketter ligger nær kanter og noder.

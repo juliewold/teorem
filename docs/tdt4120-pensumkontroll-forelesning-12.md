@@ -145,5 +145,5 @@ Rollefarger, brikker, utregninger og symbolbruk følger visuell standard, avsnit
 - **Prosa under tema 7** (Korrekthet og Forskjeller) bruker den mørke varianten av rollefargene på mørk side.
 - **Visuell kontroll** er gjort på hovedelementene og stikkprøver, ikke på alle steg og alle eksamenskort. Liggende iPad og 375 px er målt, ikke fotografert.
 - **Eksamens- og øvingsfigurer** er kontrollert automatisk for kutt og overlapp, men ikke visuelt.
-- **Pensum.** Premisset om at bare kjøretiden må kjennes er ikke riktig. Læringsmål Z6 krever at utregningen forstås, så de fem mellomstegene er ikke fjernet.
+- **Pensum.** Premisset om at bare kjøretiden må kjennes er ikke riktig. Læringsmål Z6 krever at utregningen forstås. Utregningen i tema 7 er derfor beholdt, men kortet: tre mellomsteg, og tabellen har antall ganger, kostnad per gang og total kostnad. Ulikheten er `V − 1 ≤ E`, som gir `V + E ≤ 2E + 1`. Konklusjonen `O(V + E) = O(E)` er uendret.
 
