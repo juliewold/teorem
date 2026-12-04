@@ -66,7 +66,7 @@ export function fmtNum(v) {
 }
 
 // ---------- Hjelpere for steg-for-steg-figurene ----------
-// Steg-for-steg-figur for Insertion-Sort: viser raden etter hvert steg, med antall flytt og sjekk.
+// Steg-for-steg-figur for Insertion-Sort: viser raden etter hvert steg, med antall flytt og while-tester.
 export function kortSteg(start) {
   const arr = start.slice();
   let flytt = 0, sjekk = 0;
@@ -116,7 +116,7 @@ export function KortVisning({ start, label, svar }) {
       <ReservertHoyde steg={steps} st={s} vis={x => (
         <div style={{ padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, boxSizing: "border-box" }}>
           <div style={{ fontWeight: 800 }}>{x.tekst}</div>
-          <div style={{ marginTop: 2 }}><span className="c-orange">Flytt: {x.flytt}</span> &nbsp; <span className="c-teal">Sjekk: {x.sjekk}</span></div>
+          <div style={{ marginTop: 2 }}><span className="c-orange">Flytt: {x.flytt}</span> &nbsp; <span className="c-teal">While-tester: {x.sjekk}</span></div>
           {steps.indexOf(x) === steps.length - 1 && <div style={{ marginTop: 2 }}><b>Kjøretid:</b> {svar}</div>}
         </div>
       )} />
@@ -207,7 +207,9 @@ export function T1() {
         <div className="box" style={{ borderColor: "var(--green)", background: "var(--green-soft)" }}>Output<br /><span className="small">1, 2, 3, 4, 5, 6</span></div>
       </div>
       <ul className="plain">
-        <li><b className="c-blue">Problem:</b> den generelle oppgaven, «sorter tall».</li>
+        <li><b className="c-blue">Problem:</b> en relasjon som sier hvilket output som er riktig for hvert input. Her: «sorter tall».</li>
+        <li><b className="c-purple">Input:</b> en tabell A[1 : n] med n elementer som kan sammenlignes med ≤. Ingen andre antagelser om input.</li>
+        <li><b className="c-teal">Output:</b> en sortert permutasjon av input. Her 1, 2, 3, 4, 5, 6.</li>
         <li><b className="c-purple">Instans:</b> ett konkret input, her 5, 2, 4, 6, 1, 3.</li>
         <li><b className="c-pink">n:</b> størrelsen på input. Her er {rt("$n = 6$")}.</li>
       </ul>
@@ -215,6 +217,7 @@ export function T1() {
       <h3>Hvorfor ikke bare prøve alle?</h3>
       <BruteFigur />
       <p>{rt("Med $n = 20$ tall finnes over $2 \\cdot 10^{18}$ rekkefølger. Sortering er også en god modell for algoritmisk tenking, og den brukes i andre algoritmer, for eksempel Kruskal.")}</p>
+      <div className="rule"><b>Matching:</b> en mengde kanter der ingen to kanter deler endepunkt, for eksempel å pare organdonorer med mottakere (forelesning 12).</div>
     </div>
   );
 }
@@ -294,6 +297,12 @@ export function T2() {
           {NOTASJON.map((r, k) => <tr key={k}><td style={{ color: r[2], fontWeight: 800 }}>{r[0]}</td><td>{r[1]}</td></tr>)}
         </tbody>
       </table>
+      <ul className="plain small">
+        <li>Innrykk viser blokkene. Det finnes ingen <b>end</b>.</li>
+        <li>{rt("Tabeller starter på indeks 1. $A[i : j]$ tar med begge ender, og er tom hvis $i > j$.")}</li>
+        <li>{rt("Løkketelleren lever videre etter løkka: etter «for i = 2 to n» er $i = n + 1$.")}</li>
+        <li>{rt("«and» kortslutter: $A[j]$ leses bare hvis $j > 0$, så $A[0]$ aldri leses.")}</li>
+      </ul>
     </div>
   );
 }
@@ -306,13 +315,13 @@ export function Tema4() {
       <h3>Simulering</h3>
       <SimInsertion />
       <h3>Verste tilfelle: snudd</h3>
-      <KortVisning start={[4, 3, 2, 1]} label="Verste: helt snudd" svar="Flytt 6 og sjekk 9, altså Θ(n²)." />
+      <KortVisning start={[4, 3, 2, 1]} label="Verste: helt snudd" svar="Flytt 6 og 9 while-tester, altså Θ(n²)." />
       <h3>Beste, verste og gjennomsnitt</h3>
       <T9 P={false} />
       <h3>Hvorfor er verste tilfelle Ω(n²)?</h3>
       <N3Figur />
       <h3>Tell arbeidet linje for linje</h3>
-      <RuntimeDerivation title="Insertion-Sort" code={[]} cols={["Beste (sortert)", "Verste (snudd)"]} rows={[{ line: "1", code: "for i = 2 to n", counts: ["$n$", "$n$"], why: "i = 2, 3, …, n, pluss én gang til når løkken stopper" }, { line: "2", code: "key = A[i]", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "3", code: "j = i − 1", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "4", code: "while j > 0 and A[j] > key", counts: ["$n - 1$", "$\\frac{n(n+1)}{2} - 1$"], why: "beste: én sjekk per kort. Verste: flytt + 1 sjekk per kort (9 for n = 4)" }, { line: "5", code: "A[j + 1] = A[j]", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "beste: ingen flytt. Verste: kort nr. i flyttes i − 1 ganger" }, { line: "6", code: "j = j − 1", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "én gang per flytt" }, { line: "7", code: "A[j + 1] = key", counts: ["$n - 1$", "$n - 1$"], why: "én gang per kort" }]} lineColors={{ "1": "blue", "2": "purple", "3": "orange", "4": "teal", "5": "pink", "6": "green", "7": "amber" }} sums={["Beste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(n - 1)$]] + [[amber:$(n - 1)$]] $= 5n - 4$. Største ledd: $n$. Svar: [[green:$\\Theta(n)$]]", "Verste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(\\frac{n(n+1)}{2} - 1)$]] + [[pink:$\\frac{n(n-1)}{2}$]] + [[green:$\\frac{n(n-1)}{2}$]] + [[amber:$(n - 1)$]] $= \\frac{3n^2 + 7n - 8}{2}$. Største ledd: $n^2$. Svar: [[green:$\\Theta(n^2)$]]"]} result="Vi tar det største leddet og dropper resten. Beste: $\Theta(n)$. Verste: $\Theta(n^2)$." />
+      <RuntimeDerivation title="Insertion-Sort" code={[]} cols={["Beste (sortert)", "Verste (snudd)"]} rows={[{ line: "1", code: "for i = 2 to n", counts: ["$n$", "$n$"], why: "i = 2, 3, …, n, pluss én gang til når løkken stopper" }, { line: "2", code: "key = A[i]", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "3", code: "j = i − 1", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "4", code: "while j > 0 and A[j] > key", counts: ["$n - 1$", "$\\frac{n(n+1)}{2} - 1$"], why: "beste: én while-test per kort. Verste: én per flytt, pluss én til som stopper løkka (9 for n = 4)" }, { line: "5", code: "A[j + 1] = A[j]", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "beste: ingen flytt. Verste: kort nr. i flyttes i − 1 ganger" }, { line: "6", code: "j = j − 1", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "én gang per flytt" }, { line: "7", code: "A[j + 1] = key", counts: ["$n - 1$", "$n - 1$"], why: "én gang per kort" }]} lineColors={{ "1": "blue", "2": "purple", "3": "orange", "4": "teal", "5": "pink", "6": "green", "7": "amber" }} sums={["Beste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(n - 1)$]] + [[amber:$(n - 1)$]] $= 5n - 4$. Største ledd: $n$. Svar: [[green:$\\Theta(n)$]]", "Verste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(\\frac{n(n+1)}{2} - 1)$]] + [[pink:$\\frac{n(n-1)}{2}$]] + [[green:$\\frac{n(n-1)}{2}$]] + [[amber:$(n - 1)$]] $= \\frac{3n^2 + 7n - 8}{2}$. Største ledd: $n^2$. Svar: [[green:$\\Theta(n^2)$]]"]} result="Vi tar det største leddet og dropper resten. Beste: $\Theta(n)$. Verste: $\Theta(n^2)$." />
       <h3>Egenskaper (Z2 og Z5)</h3>
       <ul className="plain">
         <li><b>Tilleggskrav:</b> ingen. Tallene må bare kunne sammenlignes med {rt("$>$")}.</li>
@@ -344,11 +353,12 @@ export function T9({ P = true } = {}) {
             <div key={k} className="card" style={{ borderTop: "6px solid var(--line)" }}>
               <b>{c.name}</b>
               <ArrRow values={c.a} />
-              <p className="small">Sammenligninger <b>{last.cmp}</b> · Flytt <b>{last.mov}</b></p>
+              <p className="small">Sammenligninger A[j] &gt; key <b>{last.cmp}</b> · While-tester <b>{last.wt}</b> · Flytt <b>{last.mov}</b></p>
             </div>
           );
         })}
       </div>
+      <p className="small">Sammenligningene teller bare når j &gt; 0. While-testene teller også testen som stopper når j = 0, og da leses ikke A[j]. I verste tilfelle blir derfor while-testene flere enn sammenligningene.</p>
       <table className="tab">
         <thead><tr><th>Tilfelle</th><th>Antall flytt</th><th>Kjøretid</th></tr></thead>
         <tbody>
@@ -357,6 +367,7 @@ export function T9({ P = true } = {}) {
           <tr><td className="c-purple">Gjennomsnitt</td><td>{rt("$\\frac{n(n-1)}{4}$")}</td><td className="c-purple">{rt("$\\Theta(n^2)$")}</td></tr>
         </tbody>
       </table>
+      <p className="small">{rt("Beste og verste: $\\min$ og $\\max$ av $T(I)$ over alle input $I$ av størrelse $n$. Gjennomsnitt: $E[T(I)]$ over en gitt fordeling av input.")}</p>
       <div className="rule"><b>Husk:</b> O og Ω kan settes på alle tre tilfellene. Beste, verste og gjennomsnitt er bare typer input.</div>
       <p><b>Vanligvis bruker vi worst-case.</b> Den gir en garanti: algoritmen blir aldri verre enn dette. Average-case krever en antagelse om hvordan input er fordelt.</p>
       <ExamSection ids={["e25a-5", "e23d-1a", "e24a-4", "e25d-4", "e26a-2"]} />
@@ -439,6 +450,7 @@ export function Tema5() {
 
       <h3>Oppsummering: de formelle definisjonene</h3>
       <DefinisjonerTabell />
+      <div className="rule"><b>Egenskaper:</b> {rt("transitivitet gjelder for alle fem. Refleksivitet for $O$, $\\Omega$ og $\\Theta$. Symmetri bare for $\\Theta$. Transponering: $f = O(g)$ hvis og bare hvis $g = \\Omega(f)$, og $f = o(g)$ hvis og bare hvis $g = \\omega(f)$. Ikke alle funksjoner kan sammenlignes.")}</div>
     </div>
   );
 }

@@ -501,8 +501,18 @@ export function AlgBank() {
   );
 }
 
-// Egen side for én algoritme. Overskrift og forklaring står til venstre, kjøretid til høyre, og simuleringen
-// under i full bredde. På smale skjermer stables kolonnene.
+// Sammenleggbar seksjon for de faglige forklaringene under simuleringen. Åpen bare der det er angitt.
+function AlgSeksjon({ tittel, apen = false, children }) {
+  return (
+    <details className="alg-seksjon" open={apen}>
+      <summary>{tittel}</summary>
+      <div className="alg-seksjon-innhold">{children}</div>
+    </details>
+  );
+}
+
+// Egen side for én algoritme. Rekkefølge: navn og kort forklaring, simulering (eller pseudokode), kompakt kjøretid,
+// og deretter de faglige forklaringene i sammenleggbare seksjoner.
 export function AlgPage({ slug }) {
   const index = ALG_NAV_ORDER.findIndex(entry => entry.it.slug === slug);
   const entry = ALG_NAV_ORDER[index];
@@ -524,6 +534,7 @@ export function AlgPage({ slug }) {
   const pseudo = pseudoOf(it);
   const rader = kjoretidRader(it.n);
   const forut = (HV[it.n] && HV[it.n].f) || [];
+  const hv = HV[it.n] || {};
   const variabel = VARIABLER[it.n];
   const cards = (getExamCards() || []).filter(c => examMatches(c, meta.kw));
   return (
@@ -535,35 +546,7 @@ export function AlgPage({ slug }) {
       </nav>
       <p className="muted small" style={{ margin: "8px 0 0" }}>Forelesning {it.l}: {LEC_TITLE[it.l]} · {typeOf(it)} · <LvlBadge lvl={meta.lvl} /></p>
       <h1>{it.n}</h1>
-      <div className="algside-topp">
-        <div className="algside-venstre">
-          <h2>Hva gjør algoritmen?</h2>
-          <p>{rt(it.d)}</p>
-          <h2>Hvordan fungerer den?</h2>
-          <p>{rt((HV[it.n] && HV[it.n].h) || "")}</p>
-        </div>
-        <div className="algside-hoyre">
-          <h2>Kjøretid</h2>
-          {rader.length > 0 ? (
-            <table className="tab alg-kjoretid">
-              <thead><tr><th>Tilfelle</th><th>Kjøretid</th><th>Hvorfor</th></tr></thead>
-              <tbody>
-                {rader.map((r, k) => (
-                  <tr key={k}>
-                    <td><span className={"c-" + r.farge}>{r.tilfelle}</span></td>
-                    <td><b>{rt(r.formel)}</b></td>
-                    <td>{rt(r.hvorfor || "")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : <p className="muted">Ingen kjøretid: dette er ikke en algoritme.</p>}
-          {variabel && <p className="small"><b>Variabler:</b> {rt(variabel)}</p>}
-          {forut.length > 0 && (
-            <p className="small"><b>Forutsetninger:</b> {forut.map((f, k) => <span key={k}>{k ? " · " : ""}{rt(f)}</span>)}</p>
-          )}
-        </div>
-      </div>
+      <p className="alg-kort">{rt(it.d)}</p>
       <h2>{Sim ? "Simulering" : pseudo ? (harForhandsvisning(it.n) ? "Figur og pseudokode" : "Pseudokode") : "Figur"}</h2>
       <div className="algside-sim">
         {Sim ? <Sim /> : (
@@ -573,6 +556,44 @@ export function AlgPage({ slug }) {
           </>
         )}
       </div>
+      <div className="alg-kompakt">
+        <h2>Kjøretid</h2>
+        {rader.length > 0 ? (
+          <table className="tab alg-kjoretid">
+            <thead><tr><th>Tilfelle</th><th>Kjøretid</th></tr></thead>
+            <tbody>
+              {rader.map((r, k) => (
+                <tr key={k}>
+                  <td><span className={"c-" + r.farge}>{r.tilfelle}</span></td>
+                  <td><b>{rt(r.formel)}</b></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : <p className="muted">Ingen kjøretid: dette er ikke en algoritme.</p>}
+        {variabel && <p className="small"><b>Variabler:</b> {rt(variabel)}</p>}
+      </div>
+      {(hv.h || hv.p || forut.length > 0 || hv.k || rader.length > 0 || hv.s) && <h2>Faglige forklaringer</h2>}
+      {hv.h && <AlgSeksjon tittel="Hvordan fungerer den?" apen><p>{rt(hv.h)}</p></AlgSeksjon>}
+      {(hv.p || forut.length > 0) && (
+        <AlgSeksjon tittel="Problem og forutsetninger">
+          {hv.p && <p><b>Problem:</b> {rt(hv.p)}</p>}
+          {forut.length > 0 && <p><b>Forutsetninger:</b> {forut.map((f, k) => <span key={k}>{k ? " · " : ""}{rt(f)}</span>)}</p>}
+        </AlgSeksjon>
+      )}
+      {hv.k && <AlgSeksjon tittel="Hvorfor er den riktig?"><p>{rt(hv.k)}</p></AlgSeksjon>}
+      {rader.length > 0 && (
+        <AlgSeksjon tittel="Hvorfor har den kjøretiden?">
+          <ul className="plain small">
+            {rader.map((r, k) => <li key={k}><b className={"c-" + r.farge}>{r.tilfelle}:</b> {rt(r.hvorfor || "")}</li>)}
+          </ul>
+        </AlgSeksjon>
+      )}
+      {hv.s && (
+        <AlgSeksjon tittel="Styrker og svakheter">
+          <ul className="plain small">{hv.s.map((s, k) => <li key={k}>{rt(s)}</li>)}</ul>
+        </AlgSeksjon>
+      )}
       <p className="small"><b>Tilhørende forelesning:</b> <a href={FL_BASE + "/f" + it.l}>Forelesning {it.l}: {LEC_TITLE[it.l]}</a></p>
       {cards.length > 0 && (
         <details className="alg-eksamen">

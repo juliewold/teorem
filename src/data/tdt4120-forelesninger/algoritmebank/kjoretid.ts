@@ -18,9 +18,9 @@ const FARGE: Record<string, string> = { "Beste": "green", "Alle tilfeller": "blu
 
 const KT: Record<string, string[][]> = {
   "Insertion-Sort": [
-    ["Beste", "$\\Theta(n)$", "allerede sortert: hvert kort sjekkes én gang"],
-    ["Gjennomsnittlig", "$\\Theta(n^2)$", "tilfeldig rekkefølge: hvert kort flyttes i snitt forbi halvparten av kortene foran"],
-    ["Verste", "$\\Theta(n^2)$", "omvendt sortert: hvert kort flyttes forbi alle foran"]],
+    ["Beste", "$\\Theta(n)$", "allerede sortert: hvert kort gir én while-test, som er usann med én gang, og ingen flytt"],
+    ["Gjennomsnittlig", "$\\Theta(n^2)$", "tilfeldig rekkefølge: halvparten av parene står i feil rekkefølge, så i snitt $\\frac{n(n-1)}{4}$ flytt"],
+    ["Verste", "$\\Theta(n^2)$", "omvendt sortert: kort nr. $i$ flyttes forbi $i - 1$ kort, og $1 + 2 + \\cdots + (n - 1) = \\frac{n(n-1)}{2}$ flytt"]],
   "Merge-Sort": [
     ["Alle tilfeller", "$\\Theta(n \\lg n)$", "$\\lg n$ nivåer i rekursjonstreet, og hvert nivå koster $\\Theta(n)$"]],
   "Quicksort": [
