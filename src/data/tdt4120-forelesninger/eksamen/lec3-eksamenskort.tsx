@@ -320,16 +320,16 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "o3-22", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 22, year: 2026, term: "øving 3", support: false,
     title: "To ulikheter: T ≤ 3T(n/4) og T ≥ 2T(n/3)", source: SRC_O3,
-    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩽ 3 ⋅ T(n/4) + $\\Theta(n \\lg n)$ og T(n) ⩾ 2 ⋅ T(n/3) + O(n). Hva stemmer om T(n)?"],
+    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩽ 3 ⋅ T(n/4) + $\\Theta(n \\lg n)$ og T(n) ⩾ 2 ⋅ T(n/3) + O(√n). Hva stemmer om T(n)?"],
     note: "Flere svar kan være riktige. Den første ulikheten gir en øvre grense, og den andre en nedre grense.",
     multi: true,
     options: [
-      { t: "T(n) = $\\Theta(n \\lg n)$", ok: false },
-      { t: "T(n) = $\\Omega(n^{\\log_3 2})$", ok: true },
-      { t: "T(n) = $\\mathcal{O}(n \\lg n)$", ok: true },
-      { t: "T(n) = $\\Theta(n^{\\log_3 2})$", ok: false },
-      { t: "T(n) = $\\mathcal{O}(n^{\\log_3 2})$", ok: false },
-      { t: "T(n) = $\\Omega(n \\lg n)$", ok: false }
+      { t: "$\\Theta(n^{\\log_3 2})$", ok: false },
+      { t: "$\\Omega(n \\lg n)$", ok: false },
+      { t: "$\\Omega(n^{\\log_3 2})$", ok: true },
+      { t: "$\\mathcal{O}(n^{\\log_3 2})$", ok: false },
+      { t: "$\\Theta(n \\lg n)$", ok: false },
+      { t: "$\\mathcal{O}(n \\lg n)$", ok: true }
     ],
     steps: [
       "Steg 1: Øvre grense, $T(n) \\le 3T(n/4) + \\Theta(n\\lg n)$. Finn a, b, f(n), d og k.",
@@ -339,7 +339,7 @@ export const EXAM_CARDS_PART_2 = [
       "Steg 3: Sammenlign d og c. Her er $d = 1 > c \\approx 0{,}792$, så tilfelle 3. Velg $\\varepsilon = 0{,}1$: $c + \\varepsilon \\approx 0{,}892 \\le 1 = d$, så $f(n) = \\Omega(n^{c+\\varepsilon})$.",
       "Steg 4: Regularitet. $" + xc("a","3") + "\\,f(n/4) = 3\\cdot\\tfrac{n}{4}\\lg\\tfrac{n}{4} = \\tfrac{3}{4}\\,n(\\lg n - 2) \\le " + xc("g","\\tfrac{3}{4}") + "\\,n\\lg n$, med " + xc("g","\\gamma") + " = " + xc("g","3/4") + " < 1.",
       "Steg 5: Svar for øvre grense: $T(n) = O(n\\lg n)$, fordi $\\le$ gir bare en øvre grense.",
-      "Nedre grense, $T(n) \\ge 2T(n/3) + O(n)$. Vi bruker $f(n) = 0$ som nedre grense: $T(n) \\ge 2T(n/3)$.",
+      "Nedre grense, $T(n) \\ge 2T(n/3) + O(\\sqrt{n})$. Vi bruker $f(n) = 0$ som nedre grense: $T(n) \\ge 2T(n/3)$.",
       {m: "$" + xc("a","2") + ",\\; " + xc("b","3") + ",\\; " + xc("c","c") + " = \\log_{" + xc("b","3") + "} " + xc("a","2") + " = \\frac{\\lg 2}{\\lg 3} \\approx " + xc("c","0{,}631") + "$"},
       "Med $f = 0 = O(n^{c-\\varepsilon})$ er tilfelle 1, så $S(n) = \\Theta(n^{c})$ og $T(n) = \\Omega(n^{c})$.",
       {m: "$T(n) = \\Omega(n^{" + xc("c","\\log_3 2") + "})$"}
@@ -355,7 +355,7 @@ export const EXAM_CARDS_PART_2 = [
     title: "Masterteoremet: T(n) = 32T(n/4) + 3n³ + 7n", source: SRC_O3,
     text: ["La T(n) = 32 · T(n/4) + 3n³ + 7n være en algoritmisk rekurrens. Hvilket tilfelle tilhører rekurrensen når du benytter masterteoremet?"],
     ownOptions: true,
-    options: [{ t: "Tilfelle 1", ok: false }, { t: "Tilfelle 2", ok: false }, { t: "Tilfelle 3", ok: true }, { t: "Ingen av dem", ok: false }],
+    options: [{ t: "Tilfelle 2", ok: false }, { t: "Tilfelle 1", ok: false }, { t: "Ingen av dem", ok: false }, { t: "Tilfelle 3", ok: true }],
     steps: [
       "Steg 1: Finn a, b, f(n), d og k. Standardformen rett over, og rekurrensen fra oppgaven under.",
       {m: "$T(n) = " + xc("a","a") + "\\,T\\!\\left(\\frac{n}{" + xc("b","b") + "}\\right) + " + xc("f","f(n)") + "$"},
