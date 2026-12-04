@@ -920,10 +920,10 @@ export const runtimeCards: readonly RuntimeCard[] = [
     example: "blader → foreldre → rot",
     caption: "Halvparten av nodene ligger omtrent i bunnen og trenger ingen nedstigning.",
     steps: [
-      "Tell arbeid etter høyde: høyst omtrent $n/2^{h+1}$ noder ved høyde $h$.",
+      "Tell arbeid etter høyde: høyst $\\lceil n/2^{h+1}\\rceil$ noder ved høyde $h$.",
       "Reparasjon koster høyst $O(1+h)$ per node, og løkka besøker lineært mange foreldre.",
     ],
-    work: "$n\\sum_{h\\ge 0}(h+1)/2^{h+1}$",
+    work: "$O\\!\\left(n\\sum_{h\\ge 1} h/2^h + (\\lg n)^2\\right)=O(n)$",
   },
   {
     lecture: "5",

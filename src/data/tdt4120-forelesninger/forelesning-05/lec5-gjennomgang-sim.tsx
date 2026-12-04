@@ -184,6 +184,13 @@ export function SimTreeSucc({ example }: { example?: "min" | "suc" } = {}) {
       <Sim5 key={cur.id} steps={cur.steps} code={cur.code} title={cur.title} minYellow={110} figW={700} figH={290} maxScale={1.25}
         desc={{ x: "noden vi står på nå", y: "forelderen til x" }}
         renderFigure={(st) => <TreeFig st={st} />} />
+      {!example && (
+        <details>
+          <summary>Prøv maksimum og forgjenger på samme tre</summary>
+          <p>Tree-Maximum fra roten følger høyre barn: 4 → 6 → 7. Node 7 har ikke høyre barn, så svaret er 7.</p>
+          <p>Tree-Predecessor fra 5 har intet venstre deltre. Gå opp fra 5 til 6 (fra venstre), og videre til 4 (fra høyre). Svaret er 4.</p>
+        </details>
+      )}
     </div>
   );
 }

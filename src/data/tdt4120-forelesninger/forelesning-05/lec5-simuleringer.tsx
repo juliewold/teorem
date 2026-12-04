@@ -3,6 +3,7 @@
 // Ramme: lec5-felles.tsx (Sim5). Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
 // Filen eksporterer navnene algoritmebanken bruker (BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, TI_CODE, TS_CODE).
 import * as React from "react";
+import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Sim5 } from "./lec5-felles";
 import {
   HEAPIFY_CODE, BUILD_CODE, HEAPSORT_CODE, PQ_CODE, PQ_INS_CODE, PQ_EXT_CODE, heapifyExample, heapsortExample, MH_STEPS, HB_STEPS, HS_STEPS, PQ_INS_STEPS, PQ_EXT_STEPS
@@ -74,6 +75,15 @@ const BSTS_VARIANTS = [
   { id: "treff", label: "Søk etter 4 (finnes)", steps: BSTS_HIT_STEPS, title: "ITERATIVE-TREE-SEARCH(T.root, 4)", ret: "4 finnes. Søket går 5 → 3 → 4." },
   { id: "bom", label: "Søk etter 6 (finnes ikke)", steps: BSTS_MISS_STEPS, title: "ITERATIVE-TREE-SEARCH(T.root, 6)", ret: "6 finnes ikke. Søket ender i NIL." }
 ];
+// Forelesningslysarkene, Tree-Search (s. 109).
+const RECURSIVE_TREE_SEARCH = [
+  "if x == NIL or x.key == k",
+  "  return x",
+  "if k < x.key",
+  "  return TREE-SEARCH(x.left, k)",
+  "else return TREE-SEARCH(x.right, k)",
+];
+
 export function SimBSTSearch() {
   const [v, setV] = React.useState("treff");
   const cur = BSTS_VARIANTS.find(x => x.id === v) || BSTS_VARIANTS[0];
@@ -87,6 +97,10 @@ export function SimBSTSearch() {
         desc={BST_DESC}
         
         renderFigure={(st) => <BstFig st={st} />} />
+      <details>
+        <summary>Rekursiv Tree-Search</summary>
+        <PseudoBlock title="TREE-SEARCH(x, k)" lines={RECURSIVE_TREE_SEARCH} />
+      </details>
     </div>
   );
 }
@@ -96,7 +110,7 @@ const HT_STEPS = [
   { line: null, eq: "Høyde = lengste vei fra roten", txt: "To søketrær med samme 5 nøkler. Venstre: satt inn i sortert rekkefølge. Høyre: satt inn i balansert rekkefølge.", vars: [], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: false, pathA: [], pathB: [] } },
   { line: null, eq: "h = 4", txt: "Venstre tre er en kjede. Den lengste veien går gjennom alle nodene, med 4 kanter. Søk kan ta 5 steg.", vars: [["h", 4, "k"]], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: true, pathA: [1, 2, 3, 4, 5], pathB: [] } },
   { line: null, eq: "h = 2", txt: "Høyre tre har lengste vei 3 → 1 → 2, med 2 kanter. Søk tar høyst 3 steg.", vars: [["h", 2, "k"]], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: true, pathA: [1, 2, 3, 4, 5], pathB: [3, 1, 2] } },
-  { line: null, final: true, eq: "Θ(h) for søk", txt: "Søk tar Θ(h). Sortert innsetting gir Θ(n), og balansert innsetting gir Θ(lg n).", vars: [], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: true, pathA: [1, 2, 3, 4, 5], pathB: [3, 1, 2] } }
+  { line: null, final: true, eq: "Høyst h + 1 noder", txt: "Et søk kan stoppe allerede ved roten. Lengste søkevei er lineær i et kjedeformet tre og logaritmisk i et balansert tre.", vars: [], counters: [], fig: { A: HT_SORTED, B: HT_BALANCED, showPath: true, pathA: [1, 2, 3, 4, 5], pathB: [3, 1, 2] } }
 ];
 export function SimHeight() {
   return (
