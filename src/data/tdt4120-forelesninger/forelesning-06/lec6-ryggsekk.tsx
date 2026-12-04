@@ -15,6 +15,17 @@ const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
 const NEI = "#dc2626";
 
+// Pensumheftet, appendiks E.
+export const KN_RECURSIVE_LINES = [
+  "if n == 0",
+  "  return 0",
+  "x = Knapsack(n − 1, W)",
+  "if w_n > W",
+  "  return x",
+  "else y = Knapsack(n − 1, W − w_n) + v_n",
+  "return max(x, y)",
+];
+
 export const KN_CODE = [
   { hdr: true, t: "KNAPSACK′(n, W)" },
   { n: "1", ln: 1, t: "let K[0 : n, 0 : W] be a new array" },
@@ -26,7 +37,8 @@ export const KN_CODE = [
   { n: "7", ln: 7, t: "    if j < w_i" },
   { n: "8", ln: 8, t: "      K[i, j] = x" },
   { n: "9", ln: 9, t: "    else y = K[i − 1, j − w_i] + v_i" },
-  { n: "10", ln: 10, t: "      K[i, j] = max(x, y)" }
+  { n: "10", ln: 10, t: "      K[i, j] = max(x, y)" },
+  { n: "11", ln: 11, t: "return K[n, W]" }
 ];
 
 export const KN_TRACE_CODE = [
@@ -80,6 +92,7 @@ function fyllSteg() {
       known[i + "," + j] = true;
     }
   }
+  out.push({ known: { ...known }, cur: [n, KCAP], xs: null, ys: null, taken: [], line: 11, vars: [["W", KCAP]], eq: `K[${n}, ${KCAP}] = ${K[n][KCAP]}`, txt: "Nederste høyre celle gir den optimale totalverdien." });
   return out;
 }
 

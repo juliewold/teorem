@@ -184,13 +184,67 @@ export const HV = {
   "Restnett og forøkende sti": { h: "For hver kant (u, v) med kapasitet c og flyt f lager vi en forover-kant med restkapasitet c − f og en bakover-kant med kapasitet f.", f: [] },
   "Minimalt snitt (maks-flyt/min-snitt)": { h: "Når ingen forøkende sti finnes, er snittet (S, V − S) der S er nodene som kan nås fra s i restnettet, et minimalt snitt.", f: ["Gjelder etter at maks-flyten er funnet."] },
   "Bipartitt matching med maks-flyt": { h: "Legger til en kilde s med kanter til venstresiden, og en sluk t med kanter fra høyresiden. Alle kantene har kapasitet 1. Maks-flyten gir antall par i den maksimale matchingen.", f: ["Heltallsteoremet gir heltallsflyt, og dermed en matching."] },
-  "Stavkapping, rekursiv (CUT-ROD)": { h: "Prøver alle måter å kutte første bit av på, og kaller seg selv på resten. Maksimum av alle valgene er svaret.", f: ["Samme delinstans regnes ut flere ganger."] },
-  "Stavkapping med memoisering (FUNC′)": { h: "Samme rekursjon, men hvert svar for en lengde lagres i en tabell første gang det regnes ut. Neste kall for samme lengde slås opp i stedet.", f: [] },
-  "Stavkapping (Rod-Cutting)": { h: "Fyller tabellen r[0…n] fra venstre: r[j] er maks av $p_i + r[j - i]$ for alle første bit $i$. Svaret er r[n].", f: ["Prisene $p_i$ er gitt for hver lengde."] },
-  "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": { h: "Følger valgene s fra lengden n: første bit er s[n], og så fortsetter vi med $n - s[n]$ til vi når 0.", f: ["Tabellen s er fylt ut av Rod-Cutting."] },
-  "LCS-Length (lengste felles delsekvens)": { h: "$c[i, j]$ er lengden av LCS for prefiksene av X og Y. Like tegn gir diagonal +1. Ellers tar vi det beste av å droppe ett tegn. Pilene lagres i b.", f: [] },
-  "PRINT-LCS": { h: "Starter nederst til høyre og følger pilene. Diagonal betyr at tegnet er med, og opp eller venstre betyr at vi dropper ett tegn.", f: ["Tabellen b er fylt ut av LCS-Length."] },
-  "0-1 ryggsekk (Knapsack)": { h: "$K[i, j]$ er beste verdi med gjenstand 1…i og kapasitet j. Gjenstand i er med hvis den gir bedre verdi. Svaret er $K[n, W]$.", f: ["Hver gjenstand kan bare velges en gang."] },
+  "Stavkapping, rekursiv (CUT-ROD)": {
+    p: "Gitt heltallslengden $n$ og pris $p[i]$ for hver lengde $1$ til $n$, finn maksimal salgsverdi for biter som til sammen har lengde $n$.",
+    h: "En tom stav gir 0. Prøv hver første bit $i$, også hele staven. Legg sammen $p[i]$ og resultatet for resten $n-i$.",
+    k: "Enhver oppdeling har en første bit. Når den er valgt, må resten være optimalt delt: ellers kunne vi byttet resten mot en mer lønnsom oppdeling. Maksimum over alle første biter finner derfor optimal verdi.",
+    f: ["Prisene er faste og summeres uten kuttekostnad."],
+    s: ["Beregner samme lengde flere ganger. Lengde 2 nås for eksempel fra 4 både direkte og via 3. Memoisering deler svarene."]
+  },
+  "Stavkapping med memoisering (FUNC′)": {
+    p: "Gitt prisene $p[1:n]$ og en stav på $n$, returner den største samlede prisen for en full oppdeling av staven.",
+    h: "Bruk samme rekurrens som CUT-ROD. Slå opp lengden før løkka. Beregn og lagre maksimum ved bom. Lengde 0 returnerer 0.",
+    k: "Alle rekursive kall har mindre lengde. Et svar lagres først etter at alle første biter er vurdert, så et oppslag gir samme optimale verdi som rekursjonen.",
+    f: ["Bruk en tom cache for hver pristabell. Nøkkelen er gjenværende lengde, og en tabell gir konstant oppslagstid."],
+    s: ["Beregner bare delinstanser som nås. I stavkapping nås alle lengder. Bruker $O(n)$ til lagring og rekursjonsstakk."]
+  },
+  "Stavkapping (Rod-Cutting)": {
+    p: "Gitt $n$ og priser $p[1:n]$, returner størst mulig verdi $r[n]$ for biter med samlet lengde $n$.",
+    h: "Start med $r[0]=0$. For lengde $j$ prøver den indre løkka første bit $i=1,\\ldots,j$ og maksimerer $p[i]+r[j-i]$. Eksempel: når $r[2]=5$, gir første bit 2 ved lengde 4 verdien $5+5=10$.",
+    k: "En optimal oppdeling med første bit $i$ må ha en optimal rest. Når løkka kommer til $j$, er alle $r[j-i]$ allerede optimale. Etter maksimum er også $r[j]$ optimal.",
+    f: ["Heltallslengder og additive priser uten kuttekostnad."],
+    s: ["Bruker $\\Theta(n)$ tabellplass uten rekursjonsstakk. For å hente bitene lagrer den utvidede varianten også en første bit $s[j]$ som oppnår maksimum."]
+  },
+  "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": {
+    p: "Gitt priser og lengde $n$, skriv ut én optimal oppdeling. Utskriftsløkken bruker $s$ fra Extended-Bottom-Up-Cut-Rod.",
+    h: "I den utvidede varianten lagres $i$ i $s[j]$ når $p[i]+r[j-i]$ forbedrer maksimum. Start på $j=n$, skriv $s[j]$ og gå til $j-s[j]$. I eksemplet er stien $4\\to2\\to0$, altså bitene 2 og 2.",
+    k: "$s[j]$ velger en bit som oppnår $r[j]=p[s[j]]+r[j-s[j]]$. Hvert steg bevarer optimal verdi for resten, og lengden går ned til 0.",
+    f: ["Tabellen $s$ må være beregnet for de samme prisene. Ved lik verdi holder det å lagre ett optimalt valg."],
+    s: ["Den ferdige beslutningstabellen lar oss hente ut bitene uten å prøve alle kuttene på nytt."]
+  },
+  "LCS-Length (lengste felles delsekvens)": {
+    p: "Gitt sekvenser $X[1:m]$ og $Y[1:n]$, finn lengden av deres lengste felles delsekvens. Tabellen $c$ lagrer lengdene og $b$ valgene for utskrift.",
+    h: "$c[i,j]$ gjelder de to prefiksene. Sett rad og kolonne 0 til 0. Ved like slutt-tegn bruk $c[i-1,j-1]+1$. Ellers ta maksimum av cellen over og til venstre. Fyll radvis slik at alle tre naboene er klare.",
+    k: "Med lik slutt kan en optimal løsning ende med det felles tegnet. Resten må da være optimal for de to kortere prefiksene. Med ulik slutt må minst ett slutt-tegn utelates, så vi prøver begge mulige restproblemer.",
+    f: ["Tegn skal stå i samme rekkefølge i begge sekvenser. Mellomrom mellom valgte posisjoner er tillatt."],
+    s: ["Eksempel: for abc og acb gir $c[3,3]=\\max(2,2)=2$. Begge piler er gyldige ved lik verdi. Beslutningstabellen gir én løsning og bruker $\\Theta(mn)$ plass for ikke-tomme sekvenser."]
+  },
+  "PRINT-LCS": {
+    p: "Gitt $X$, en ferdig piltabell $b$ og prefikslengdene $i,j$, skriv ut én LCS for prefiksene i opprinnelig rekkefølge.",
+    h: "Start ved $b[m,n]$ for hele problemet. Opp eller venstre forkorter ett prefiks. Diagonal forkorter begge og skriver tegnet etter det rekursive kallet. Stopp ved rad eller kolonne 0.",
+    k: "Opp og venstre bevarer den optimale lengden. Diagonal lagrer et felles slutt-tegn, og utskrift etter rekursjonen setter det etter de tidligere tegnene.",
+    f: ["Pilene må være beregnet for de samme sekvensene, med et optimalt valg i hver celle."],
+    s: ["Henter én optimal sekvens fra tabellen uten å fylle den på nytt. Ulike valg ved lik verdi kan gi ulike optimale sekvenser."]
+  },
+  "0-1 ryggsekk (Knapsack)": {
+    p: "Gitt $n$ gjenstander med positive heltallsvekter og verdier, og positiv heltallskapasitet $W$, finn maksimal verdi for en delmengde med totalvekt høyst $W$. Knapsack′ returnerer verdien $K[n,W]$.",
+    h: "$K[i,j]$ er beste verdi med de $i$ første og kapasitet $j$. Rad 0 er null. Uten gjenstand $i$ bruker du $K[i-1,j]$. Hvis den får plass, prøv også $v_i+K[i-1,j-w_i]$. Fyll radvis og behold maksimum.",
+    k: "Enhver løsning tar med gjenstand $i$ eller utelater den. I begge tilfeller må resten være optimal for gjenværende kapasitet. Begge oppslag bruker forrige rad, så en gjenstand kan bare brukes én gang.",
+    s: ["I eksemplet gir $K[2,5]=\\max(3,4+3)=7$; gjenstandene 1 og 2 får plass sammen.", "Bruker $\\Theta(nW)$ tabellplass for å gjøre alle delinstanser tilgjengelige. Tiden er pseudopolynomisk fordi $W$ kan være eksponentiell i sin bitlengde."]
+  },
+  "Knapsack (rekursiv)": {
+    p: "Gitt positive heltallsvekter og verdier og kapasitet $W$, returner maksimal verdi for de $i$ første gjenstandene innenfor kapasiteten.",
+    h: "Uten gjenstander er verdien 0. Prøv å utelate den siste. Hvis den får plass, prøv også å ta den med, trekk vekten fra kapasiteten og legg verdien til svaret for resten.",
+    k: "Ta med og utelat dekker alle lovlige valg. Begge rekursive kall fjerner den siste gjenstanden fra videre vurdering, og en bedre rest ville gitt en bedre total.",
+    s: ["Når flere valg når samme par $(i,j)$ kan svaret lagres. Memoisering beregner bare nådde par. Knapsack′ fyller hele tabellen."]
+  },
+  "Hent ut gjenstandene (0-1 ryggsekk)": {
+    p: "Gitt en ferdig optimal verditabell $K$, vektene og kapasiteten, finn en delmengde som oppnår $K[n,W]$.",
+    h: "Start ved $(n,W)$. Ved lik verdi som i cellen over kan gjenstanden utelates. Ellers ta den, trekk vekten fra kapasiteten og gå til forrige rad. I figuren går vi $(3,5)\\to(2,5)\\to(1,2)\\to(0,0)$.",
+    k: "Ved lik verdi finnes en optimal løsning uten gjenstanden. Ved ulik verdi er med-valget bedre, og resten har verdien i den gjenværende kapasiteten på forrige rad.",
+    f: ["Tabellen må være fylt for de samme gjenstandene og kapasiteten."],
+    s: ["Bruker den ferdige verditabellen direkte. Ved likhet velger den én optimal delmengde ved å utelate gjenstanden."]
+  },
   "Aktivitetsutvelgelse": { h: "Sorterer aktivitetene etter sluttid og velger den første som starter etter den sist valgte. Den rekursive versjonen gjør det samme ved å kalle seg selv på resten.", f: ["Aktivitetene er sortert etter sluttid, eller sorteres først."] },
   "Fraksjonell ryggsekk (kontinuerlig)": { h: "Sorterer gjenstandene etter verdi per kilo, og tar mest mulig av den beste først. Den siste gjenstanden tas som en brøkdel som fyller sekken.", f: ["Gjenstander kan deles."] },
   "Huffman-koding": { h: "Starter med ett tre per tegn. Slår sammen de to med lavest frekvens til et nytt tre, til det bare er ett tre igjen. Venstre kant gir 0, og høyre kant gir 1.", f: ["Prioritetskø (min-haug) over trærne."] },

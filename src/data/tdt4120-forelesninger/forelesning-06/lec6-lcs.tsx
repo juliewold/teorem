@@ -30,7 +30,8 @@ export const LCS_CODE = [
   { n: "12", ln: 12, t: "      c[i, j] = c[i−1, j]" },
   { n: "13", ln: 13, t: "      b[i, j] = ↑" },
   { n: "14", ln: 14, t: "    else c[i, j] = c[i, j−1]" },
-  { n: "15", ln: 15, t: "      b[i, j] = ←" }
+  { n: "15", ln: 15, t: "      b[i, j] = ←" },
+  { n: "16", ln: 16, t: "return c and b" }
 ];
 
 export const LCS_PRINT_CODE = [
@@ -88,6 +89,7 @@ function fyllSteg() {
     known[i + "," + j] = true;
     out.push({ known: { ...known }, cur: null, src: [], arrow: null, path: [], printed: null, line: ar === "↖" ? 10 : ar === "↑" ? 13 : 15, vars: [["i", i], ["j", j], ["c", v]], eq: `[[c:c]]({{pi:${i}}},{{pj:${j}}}) = {{c:${v}}}, pil ${ar}`, txt: `Vi lagrer verdien og pilen i tabellen.` });
   }
+  out.push({ known: { ...known }, cur: [M, NN], src: [], arrow: null, path: [], printed: null, line: 16, vars: [], eq: "return c and b", txt: "c gir lengden, og b lagrer pilene som brukes i Print-LCS." });
   return out;
 }
 
