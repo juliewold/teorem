@@ -20,6 +20,7 @@ import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim"
 import { SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
+import { GrafNabo, PRINT_BFS_LINES } from "../forelesning-08/lec8";
 import { VCODE8 } from "../forelesning-08/lec8-farger";
 import { colorWin } from "../forelesning-01/lec1-mac-kode";
 import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild } from "../forelesning-10/lec10-sim";
@@ -159,7 +160,9 @@ export const ALG_BANK = [
     { n: "Connected-Components og Same-Component", l: "9", sim: SimConnComp, d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen nodene i hver kant. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: slideCode("Connected-Components(G)", CC_LINES), },
   ] },
   { cat: "Traversering i grafer", items: [
+    { n: "Grafrepresentasjoner", l: "8", d: "Samme graf lagret som nabolister og nabomatrise.", figur: GrafNabo },
     { n: "BFS (bredde-først-søk)", pal: VCODE8, l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS, },
+    { n: "Print-Path (BFS)", l: "8", d: "Skriver en korteste sti i antall kanter fra BFS-treet.", pseudo: slideCode("Print-Path(G, s, v)", PRINT_BFS_LINES) },
     { n: "DFS og DFS-Visit (dybde-først-søk)", pal: VCODE8, l: "8", d: "Går så dypt som mulig før den går tilbake. Gir tidsstempler og kantklassifisering.", pseudo: () => DFS_CODE, simRef: () => SimDFS, },
     { n: "Generell graftraversering (prioritetskø)", l: "8", d: "Traverserer en graf med en vilkårlig prioritetskø. Noden med lavest prioritet tas ut først. BFS og DFS er spesialtilfeller.", sim: SimH9, },
     { n: "Topological-Sort", pal: VCODE8, l: "8", d: "Ordner noder i en rettet asyklisk graf slik at alle kanter peker fremover.", pseudo: TOPO_CODE, simRef: () => SimTopo, },
@@ -281,8 +284,8 @@ export const LEC_TITLE = {
 const TYPE_NAVN = { algoritme: "Algoritme", hjelp: "Hjelpeprosedyre", datastruktur: "Datastruktur", problem: "Teoretisk problem", reduksjon: "Reduksjon" };
 const TYPE = {};
 const type = (t, navn) => navn.forEach(n => { TYPE[n] = t; });
-type("hjelp", ["RELAX", "PRINT-PATH (sti fra π)", "PRINT-ALL-PAIRS-SHORTEST-PATH", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", "PRINT-LCS", "MAX-HEAPIFY", "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor"]);
-type("datastruktur", ["Rotfestede trær", "Stakk: PUSH og POP", "Kø: ENQUEUE og DEQUEUE", "Lenket liste: LIST-PREPEND og LIST-INSERT", "Lenket liste: LIST-SEARCH og LIST-DELETE", "Hashtabell med kjeding: CHAINED-HASH-INSERT", "Perfekt hashing", "Tabell og matrise: adressering", "Direkte adressering", "Tabelldobling: TABLE-INSERT", "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", "Disjunkte mengder: Make-Set, Find-Set og Union", "MULTIPOP (aggregert analyse)"]);
+type("hjelp", ["Print-Path (BFS)", "RELAX", "PRINT-PATH (sti fra π)", "PRINT-ALL-PAIRS-SHORTEST-PATH", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", "PRINT-LCS", "MAX-HEAPIFY", "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor"]);
+type("datastruktur", ["Grafrepresentasjoner", "Rotfestede trær", "Stakk: PUSH og POP", "Kø: ENQUEUE og DEQUEUE", "Lenket liste: LIST-PREPEND og LIST-INSERT", "Lenket liste: LIST-SEARCH og LIST-DELETE", "Hashtabell med kjeding: CHAINED-HASH-INSERT", "Perfekt hashing", "Tabell og matrise: adressering", "Direkte adressering", "Tabelldobling: TABLE-INSERT", "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", "Disjunkte mengder: Make-Set, Find-Set og Union", "MULTIPOP (aggregert analyse)"]);
 type("problem", ["CIRCUIT-SAT", "CLIQUE (klikk)", "SUBSET-SUM", "VERTEX-COVER", "HAM-CYCLE", "SAT", "3-CNF-SAT", "TSP", "Binært ryggsekkproblem", "Lengste enkle vei"]);
 type("reduksjon", ["Reduksjoner (Karp, Cook og Levin)"]);
 export function typeOf(it) { return TYPE_NAVN[TYPE[it.n] || "algoritme"]; }
