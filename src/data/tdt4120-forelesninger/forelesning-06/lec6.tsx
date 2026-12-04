@@ -4,6 +4,7 @@
 // Temaene 6 og 7 er øving 6 og eksamensrepetisjon. Standarden: docs/tdt4120-pedagogisk-standard.md.
 // Pensumkontroll: docs/tdt4120-pensumkontroll-forelesning-6.md. Læringsmål F1–F9 og Z1–Z10 (pensumheftet s. 8).
 import { ExamSection, rt } from "../shared/felles-komponenter";
+import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Eks } from "../shared/felles-losning";
 import { lt6 } from "./lec6-farger";
 import { BitsFig, DelinstansFig } from "./lec6-figurer";
@@ -12,7 +13,7 @@ import { AvhengighetFig, RyggsekkProblemFig, SimOptDel, SimLCSProblem } from "./
 import { SimStavValg, SimLCSValg, SimKnapsackValg } from "./lec6-valg";
 import { SimRodRecursion, SimRodBottomUp, SimRodPrint } from "./lec6-rod";
 import { SimLCSLength, SimPrintLCS } from "./lec6-lcs";
-import { SimKnapsackFill, SimKnapsackTrace } from "./lec6-ryggsekk";
+import { KN_RECURSIVE_LINES, SimKnapsackFill, SimKnapsackTrace } from "./lec6-ryggsekk";
 
 // Algoritmeintroduksjonen: kort, med konkrete verdier. Samme farger som i simuleringen.
 function AlgIntro({ hva, hvorfor, input, parametre, returnerer, endrer }) {
@@ -38,7 +39,7 @@ export const LECTURE6 = {
             <p>Den korteste veien fra 1 til 4 går innom 2. Den består av den korteste veien 1 → 2 og 2 → 4. Den beste løsningen settes sammen av de beste delløsningene.</p>
             <KortesteVei />
             <h3>Når gjelder det ikke?</h3>
-            <p>Lengste enkle vei: den lengste veien 1 → 2 kan gå innom 3 og 4, og da kan den ikke settes sammen med den lengste veien 2 → 4. Derfor finnes ingen kjent effektiv algoritme. Se forelesning 13.</p>
+            <p>Lengste enkle vei: den lengste veien 1 → 2 kan gå innom 3 og 4, og da kan den ikke settes sammen med den lengste veien 2 → 4. Dermed kan vi ikke bruke bare endepunktene som tilstand: vi må også vite hvilke noder veien allerede har brukt.</p>
             <SimOptDel />
             <ExamSection ids={["e22d-3"]} />
           </div>
@@ -78,7 +79,7 @@ export const LECTURE6 = {
             </Eks>
             <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(n^2)$. Den indre løkken går $j$ ganger for hver $j$.")}</div>
             <h3>Hent ut bitene (F5)</h3>
-            <p>Tabellen gir prisen. Med s[j] (første bit i beste kutt) henter vi bitene ut.</p>
+            <p>Når et kutt gir ny beste pris, lagrer vi også lengden på første bit i s[j]. For 4 cm gir 2 + 2 verdien 5 + 5 = 10. Les s[4] = 2, og les så s[2] = 2 for resten.</p>
             <Eks tittel="Utskrift av bitene for stav 4 cm">
               <SimRodPrint />
             </Eks>
@@ -101,7 +102,7 @@ export const LECTURE6 = {
               <li><b>Tilstand:</b> f(n) er antall veier opp til trinn n.</li>
               <li><b>Grunntilfelle:</b> f(0) = 1 og f(1) = 1.</li>
               <li><b>Rekkefølge:</b> n = 2, 3, 4 … Hver f(n) bruker bare de to foregående.</li>
-              <li><b>Svar:</b> f(n). Kjøretiden er Θ(n) når vi teller additionene.</li>
+              <li><b>Svar:</b> f(n). Kjøretiden er Θ(n) når vi teller addisjonene.</li>
             </ol>
             <h3>Delproblem (F1)</h3>
             <DelGraf />
@@ -118,7 +119,7 @@ export const LECTURE6 = {
               <li>{rt("Definer rekurrensen med delinstansene.")}</li>
               <li>{rt("Beregn verdien, bottom-up eller memoisert.")}</li>
               <li>{rt("Konstruer en optimal løsning fra det du har lagret.")}</li>
-              <li>{rt("Regn ut kjøretiden: antall celler ganger arbeid per celle.")}</li>
+              <li>{rt("Regn ut kjøretiden: summer arbeidet per delinstans og ta med kostnaden for å bygge løsningen.")}</li>
             </ol>
             <h3>Kjenne igjen DP på eksamen</h3>
             <p>Kan problemet deles i mindre av samme type? Kan svaret skrives med svarene for de mindre? Dukker de samme mindre problemene opp flere ganger? Ord som «antall måter», «størst» eller «minst» er vanlige tegn.</p>
@@ -142,6 +143,7 @@ export const LECTURE6 = {
             <ol className="plain">
               <li><b>Tilstand:</b> c[i, j] er LCS-lengden for prefiksene X[1..i] og Y[1..j].</li>
               <li><b>Grunntilfelle:</b> c[0, j] = 0 og c[i, 0] = 0.</li>
+              <li><b>Rekurrens:</b> Ved likt siste tegn legger vi 1 til diagonalcellen. Ellers må minst ett slutt-tegn utelates, så vi tar maksimum av cellen over og til venstre. For abc og acb gir siste celle maks(2, 2) = 2.</li>
               <li><b>Rekkefølge:</b> rad for rad, i = 1 til m, og innen raden j = 1 til n.</li>
               <li><b>Svar:</b> c[m, n]. Kjøretiden er Θ(mn).</li>
             </ol>
@@ -151,8 +153,8 @@ export const LECTURE6 = {
               hvorfor="Den finner LCS i tid proporsjonal med m · n."
               input="To tekster X og Y, med lengdene m = 3 og n = 3."
               parametre="i og j er rad og kolonne."
-              returnerer="Lengden c[m, n] = 2."
-              endrer="Tabellene c og b."
+              returnerer="Tabellene c og b. Lengden står i c[m, n] = 2."
+              endrer="Ingen av inputsekvensene."
             />
             <Eks tittel="LCS-LENGTH for abc og acb, steg for steg">
               <SimLCSLength />
@@ -171,7 +173,7 @@ export const LECTURE6 = {
         return (
           <div>
             <h3>Problemet</h3>
-            <p>Tre gjenstander har vekt og verdi. Ryggsekken tåler 5. Hver gjenstand tas én gang, eller ikke. Vi vil ha størst mulig verdi, men total vekt må være høyst 5.</p>
+            <p>Tre gjenstander har positive heltall som vekt og verdi. Ryggsekken tåler 5. Hver gjenstand tas én gang, eller ikke. Vi vil ha størst mulig verdi, men total vekt må være høyst 5.</p>
             <RyggsekkProblemFig />
             <h3>Å ta med eller ikke</h3>
             <SimKnapsackValg />
@@ -181,17 +183,22 @@ export const LECTURE6 = {
               <li><b>Rekurrens:</b> hvis w<sub>i</sub> &gt; j, er K[i, j] = K[i − 1, j]. Ellers er K[i, j] størst av K[i − 1, j] og v<sub>i</sub> + K[i − 1, j − w<sub>i</sub>].</li>
               <li><b>Rekkefølge:</b> rad for rad, i = 1 til n, og innen raden j = 0 til W. Svaret er K[n, W].</li>
             </ol>
+            <p>For de to første gjenstandene med kapasitet 5 gir «utelat» verdien 3. «Ta med» gir verdi 4 og kapasitet 2 til den første gjenstanden, altså 4 + 3 = 7. Begge valgene går til forrige rad.</p>
+            <Eks tittel="Knapsack, den rekursive varianten">
+              <PseudoBlock title="KNAPSACK(n, W)" lines={KN_RECURSIVE_LINES} />
+              <p>Med plass til alle gjenstandene får hvert valg to grener. Memoisering lagrer svaret per par av gjenstandsindeks og kapasitet. Knapsack′ fyller hele tabellen i stedet.</p>
+            </Eks>
             <h3>Tabellen (F9)</h3>
             <Eks tittel="Fyll tabellen K for ryggsekken">
               <SimKnapsackFill />
             </Eks>
             <h3>Hent ut gjenstandene (F5)</h3>
-            <p>Gjenstand i er med hvis K[i, j] ≠ K[i − 1, j]. Vi går videre til kapasitet j − w<sub>i</sub>.</p>
+            <p>Ved lik verdi som i cellen over kan vi utelate gjenstanden og beholde kapasiteten. Ellers tar vi gjenstand i og går til kapasitet j − w<sub>i</sub>. I begge tilfeller går vi én rad opp.</p>
             <Eks tittel="Hent ut gjenstandene fra K">
               <SimKnapsackTrace />
             </Eks>
             <h3>Kjøretid (F9)</h3>
-            <p>Tabellen har n · (W + 1) celler, så kjøretiden er Θ(nW). Det er polynomisk i tallet W, men W kan skrives med lg W bit. Derfor kalles det pseudopolynomisk.</p>
+            <p>Etter basisraden fyller vi n · (W + 1) celler. Med konstant arbeid per celle og positiv W tar det Θ(nW). W kan vokse eksponentielt med bitlengden sin, så kjøretiden kalles pseudopolynomisk.</p>
             <BitsFig />
             <ExamSection ids={["e22d-19", "e23d-9", "e18d-8"]} />
           </div>
@@ -229,25 +236,26 @@ export const LECTURE6 = {
             <table className="tab">
               <thead><tr><th>Problem</th><th>Kjøretid</th><th>Celle</th></tr></thead>
               <tbody>
-                <tr><td><b>Stavkapping</b></td><td>{rt("$\\Theta(n^2)$")}</td><td>{rt("$r[j] = \\max_i(p_i + r[j - i])$")}</td></tr>
+                <tr><td><b>Stavkapping, med lagring</b></td><td>{rt("$\\Theta(n^2)$")}</td><td>{rt("$r[j] = \\max_i(p_i + r[j - i])$")}</td></tr>
                 <tr><td><b>LCS-LENGTH</b></td><td>{rt("$\\Theta(mn)$")}</td><td>{rt("$c[i, j]$: prefiks av X og Y")}</td></tr>
-                <tr><td><b>0-1 ryggsekk</b></td><td>{rt("$\\Theta(nW)$")}</td><td>{rt("$K[i, j]$: de $i$ første gjenstandene og kapasitet $j$")}</td></tr>
+                <tr><td><b>Knapsack′</b></td><td>{rt("$\\Theta(nW)$")}</td><td>{rt("$K[i, j]$: de $i$ første gjenstandene og kapasitet $j$")}</td></tr>
               </tbody>
             </table>
             <div className="small muted">{rt("$\\Theta(nW)$ er pseudopolynomisk. Ryggsekkproblemet er NP-hardt.")}</div>
+            <p>{rt("Med ferdige tabeller: stavbiter med $s$ i $O(n)$, LCS med pilene i $O(m+n)$ og gjenstander fra $K$ i $\\Theta(n)$.")}</p>
             <h3>Fremgangsmåten</h3>
             <ol className="plain">
               <li>{rt("Karakteriser strukturen i en optimal løsning.")}</li>
               <li>{rt("Definer rekurrensen med delinstansene.")}</li>
               <li>{rt("Beregn verdien, bottom-up eller memoisert.")}</li>
               <li>{rt("Konstruer en optimal løsning fra det du har lagret.")}</li>
-              <li>{rt("Regn ut kjøretiden: antall celler ganger arbeid per celle.")}</li>
+              <li>{rt("Regn ut kjøretiden: summer arbeidet per delinstans og ta med kostnaden for å bygge løsningen.")}</li>
             </ol>
             <h3>Feller</h3>
             <div className="small" style={{ lineHeight: 1.9 }}>
-              <div>{rt("Lengste enkle vei har ikke optimal delstruktur, så DP-oppskriften gjelder ikke for den.")}</div>
+              <div>{rt("For lengste enkle vei er endepunktene alene ikke nok: delløsningene kan bruke de samme nodene.")}</div>
               <div>{rt("LCS handler om delsekvenser, ikke delstrenger.")}</div>
-              <div>{rt("Splitt og hersk har ingen overlappende delinstanser, så memoisering gir ingen gevinst.")}</div>
+              <div>{rt("Memoisering sparer arbeid når flere grener når samme delinstans.")}</div>
             </div>
           </div>
         );

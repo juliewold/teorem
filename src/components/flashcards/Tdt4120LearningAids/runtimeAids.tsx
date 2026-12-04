@@ -185,6 +185,7 @@ fromBank("bottom-up-cut-rod", "Stavkapping (Rod-Cutting)", { showSimulation: tru
 fromBank("print-cut-rod-solution rod-reconstruction", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)");
 fromBank("lcs-length", "LCS-Length (lengste felles delsekvens)", { showSimulation: true });
 fromBank("print-lcs", "PRINT-LCS", { showSimulation: true });
+fromBank("knapsack-recursive knapsack-memoized", "Knapsack (rekursiv)");
 fromBank("knapsack-bottom-up", "0-1 ryggsekk (Knapsack)", { showSimulation: true });
 fromBank("greedy-activity-selector", "Aktivitetsutvelgelse", { showSimulation: true });
 fromBank("activity-sort", "Aktivitetsutvelgelse");

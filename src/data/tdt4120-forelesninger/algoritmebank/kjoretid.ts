@@ -164,19 +164,28 @@ const KT: Record<string, string[][]> = {
   "Bipartitt matching med maks-flyt": [
     ["Alle tilfeller", "$O(VE)$", "Ford-Fulkerson med $|f^*| \\le V$ og kapasitet 1 på alle kanter"]],
   "Stavkapping, rekursiv (CUT-ROD)": [
-    ["Alle tilfeller", "$\\Theta(2^n)$", "hvert kall gjør opptil $n$ nye kall"]],
+    ["Alle tilfeller", "$\\Theta(2^n)$", "Antall kall er $C(0)=1$ og $C(n)=1+\\sum_{j=0}^{n-1}C(j)=2C(n-1)$. Hver løkkerunde gir én kant i kalltreet, så totalt arbeid er proporsjonalt med antall kall."]],
   "Stavkapping med memoisering (FUNC′)": [
-    ["Alle tilfeller", "$\\Theta(n^2)$", "hver av de $n$ delinstansene regnes ut én gang, med en løkke på opptil $n$ steg"]],
+    ["Alle tilfeller", "$\\Theta(n^2)$", "Første beregning av lengde $j$ prøver $j$ biter. Alle lengder nås, så vi får $1+2+\\cdots+n=n(n+1)/2$ kandidater, inkludert cache-oppslag."]],
   "Stavkapping (Rod-Cutting)": [
-    ["Alle tilfeller", "$\\Theta(n^2)$", "to nøstede løkker"]],
+    ["Alle tilfeller", "$\\Theta(n^2)$", "Lengde $j$ prøver $j$ kandidater med konstant tid per oppslag. Summen er $n(n+1)/2$."]],
   "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": [
-    ["Alle tilfeller", "$O(n)$", "hvert steg trekker minst én enhet fra $n$"]],
+    ["Hele prosedyren", "$\\Theta(n^2)$", "Beregningen av verdier og valg prøver $n(n+1)/2$ første biter."],
+    ["Bare utskrift", "$O(n)$", "Én iterasjon per bit. Øvre grense nås hvis alle bitene har lengde 1."]],
   "LCS-Length (lengste felles delsekvens)": [
-    ["Alle tilfeller", "$\\Theta(mn)$", "tabell med $m \\cdot n$ celler"]],
+    ["Alle tilfeller", "$\\Theta(mn)$", "Konstant arbeid per indre celle, pluss $m+n+1$ grunntilfeller. $\\Theta(mn)$ for positive lengder."]],
   "PRINT-LCS": [
     ["Alle tilfeller", "$O(m + n)$", "hvert kall går ett steg mot øverst til venstre"]],
+  "Knapsack (rekursiv)": [
+    ["Verste", "$\\Theta(2^n)$", "Hvis alle får plass, gir hvert valg to kall helt ned til tomt utvalg. Treet har $2^n$ blader og konstant arbeid per node."],
+    ["Med memoisering", "$O(nW)$", "Høyst $(n+1)(W+1)$ tilstander for positiv $W$, med høyst to valg per tilstand og konstante oppslag. Noen tilstander nås aldri."],
+  ],
   "0-1 ryggsekk (Knapsack)": [
-    ["Alle tilfeller", "$\\Theta(nW)$", "pseudopolynomisk: ikke polynomisk i input-størrelsen når $W$ er skrevet i binær"]],
+    ["Alle tilfeller", "$\\Theta(nW)$", "For positive $n,W$ dominerer de $n(W+1)$ cellene med to eller færre oppslag per celle. Analysen teller tabelloperasjoner med konstant kostnad."],
+  ],
+  "Hent ut gjenstandene (0-1 ryggsekk)": [
+    ["Med ferdig tabell", "$\\Theta(n)$", "Sjekker én gjenstand per rad fra $n$ ned til 1."],
+  ],
   "Aktivitetsutvelgelse": [
     ["Med sortering", "$\\Theta(n \\lg n)$", "sorteringen etter sluttid dominerer"],
     ["Etter sortering", "$\\Theta(n)$", "hver aktivitet sjekkes én gang"]],

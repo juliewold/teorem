@@ -6,6 +6,7 @@
 // Staven er tegnet som én bar med like cm. Et kutt deler baren i to, og regnestykket står under.
 // Pseudokoden er lysarkenes: CUT-ROD (lysark 54–57), FUNC′ (344–347) brukt på CUT-ROD, BOTTOM-UP-CUT-ROD (298–302).
 import * as React from "react";
+import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Sim6 } from "./lec6-felles";
 import { VCOL6 } from "./lec6-farger";
 import { ArrowDefs } from "./lec6-figurer";
@@ -33,14 +34,14 @@ export const REC_CODE = [
 // FUNC′ (lysark 344–347): sjekk cache først, regn ut hvis den mangler, lagre, og returner.
 // FUNC er CUT-ROD her. Grunntilfellet n = 0 returneres uten å lagres.
 export const MEMO_CODE = [
-  { hdr: true, t: "CUT-ROD(p, n), med cache (FUNC′)" },
+  { hdr: true, t: "CUT-ROD′(p, n)" },
   { n: "1", ln: 1, t: "if n in cache" },
   { n: "2", ln: 2, t: "  return cache[n]" },
   { n: "3", ln: 3, t: "if n == 0" },
   { n: "4", ln: 4, t: "  return 0" },
   { n: "5", ln: 5, t: "q = −∞" },
   { n: "6", ln: 6, t: "for i = 1 to n" },
-  { n: "7", ln: 7, t: "  t = p[i] + CUT-ROD(p, n − i)" },
+  { n: "7", ln: 7, t: "  t = p[i] + CUT-ROD′(p, n − i)" },
   { n: "8", ln: 8, t: "  q = max{q, t}" },
   { n: "9", ln: 9, t: "cache[n] = q" },
   { n: "10", ln: 10, t: "return q" }
@@ -56,11 +57,25 @@ export const BU_CODE = [
   { n: "7", ln: 7, t: "  r[j] = q" },
   { n: "8", ln: 8, t: "return r[n]" }
 ];
+const EXTENDED_LINES = [
+  "let r[0 : n] and s[1 : n] be new arrays",
+  "r[0] = 0",
+  "for j = 1 to n",
+  "  q = −∞",
+  "  for i = 1 to j",
+  "    if q < p[i] + r[j − i]",
+  "      q = p[i] + r[j − i]",
+  "      s[j] = i",
+  "  r[j] = q",
+  "return r and s",
+];
+
 export const PRINT_CODE = [
   { hdr: true, t: "PRINT-CUT-ROD-SOLUTION(p, n)" },
-  { n: "p1", ln: 1, t: "while n > 0" },
-  { n: "p2", ln: 2, t: "  print s[n]" },
-  { n: "p3", ln: 3, t: "  n = n − s[n]" }
+  { n: "p0", ln: 1, t: "(r, s) = EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" },
+  { n: "p1", ln: 2, t: "while n > 0" },
+  { n: "p2", ln: 3, t: "  print s[n]" },
+  { n: "p3", ln: 4, t: "  n = n − s[n]" }
 ];
 // Bottom-up og utskrift vises i samme kodevindu: først BOTTOM-UP, så PRINT. Linjene i PRINT har id-er med p.
 const BU_PRINT_CODE = [...BU_CODE, ...PRINT_CODE];
@@ -293,11 +308,12 @@ function buSteg() {
     }
     r[j] = q; sArr[j] = arg;
     out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: arg, rest: j - arg, rv: r[j - arg], t: q, best: arg }, line: 7, vars: [["j", j], ["q", q], ["i", arg]],
-      eq: `[[r:r]][{{j:${j}}}] = {{r:${q}}}, [[s:s]][{{j:${j}}}] = {{s:${arg}}}`, txt: `Beste første kutt for {{j:${j}}} cm er {{i:${arg}}} cm.` });
+      eq: `[[r:r]][{{j:${j}}}] = {{r:${q}}}`, txt: `Vi lagrer den beste prisen for {{j:${j}}} cm: {{r:${q}}} kr.` });
   }
+  out.push({ phase: "bu", r: [...r], cur: N, src: null, stav: { n: N, i: sArr[N], best: sArr[N] }, line: 8, vars: [["n", N]], eq: `return r[${N}] = ${r[N]}`, txt: "Returner den beste prisen for hele staven." });
   const bits = [];
   let n = N;
-  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [], n, line: "p1", vars: [["n", n]], eq: `Utskrift: {{n:${n}}}`, txt: "Vi henter ut bitene med s, fra hele staven." });
+  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [], n, line: "p0", vars: [["n", n]], eq: `Utskrift: {{n:${n}}}`, txt: "Tabellene r og s er beregnet. Vi bruker s til å hente ut bitene fra hele staven." });
   while (n > 0) {
     const b = sArr[n];
     bits.push(b);
@@ -377,7 +393,13 @@ export function SimRodBottomUp() {
 }
 export function SimRodPrint() {
   return (
-    <Sim6 steps={BU.filter(s => s.phase === "print")} code={PRINT_CODE} title="PRINT-CUT-ROD-SOLUTION(p, n)" renderFigure={(st) => <BuFig st={st} />}
-      figW={700} figH={340} maxScale={1.15} minYellow={96} desc={DESC} />
+    <div>
+      <Sim6 steps={BU.filter(s => s.phase === "print")} code={PRINT_CODE} title="PRINT-CUT-ROD-SOLUTION(p, n)" renderFigure={(st) => <BuFig st={st} />}
+        figW={700} figH={340} maxScale={1.15} minYellow={96} desc={DESC} />
+      <details>
+        <summary>Hvordan bygges tabellen s?</summary>
+        <PseudoBlock title="EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" lines={EXTENDED_LINES} />
+      </details>
+    </div>
   );
 }

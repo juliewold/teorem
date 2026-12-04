@@ -1327,7 +1327,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     example: "lengde 4 → 3, 2, 1, 0",
     caption: "Et kall for 4 prøver alle mulige første lengder og kaller seg selv på hver rest.",
     steps: [
-      "Et kall på $n$ gjør like mange underkall som alle kortere lengder til sammen.",
+      "Et kall for lengde $n$ gjør ett direkte kall for hver restlengde fra 0 til $n-1$.",
       "Teller du kall, får du $C(n)=1+\\sum_{i=0}^{n-1}C(i)$, altså dobling fra lengde til lengde. Total lokal løkkekostnad følger samme størrelsesorden.",
     ],
     work: "$C(n)=2C(n-1)$",
@@ -1418,7 +1418,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     caption: "En celle per par av prefikslengder fylles, med egne basisrader.",
     steps: [
       "Hver indre celle leser høyst et fast antall naboer og sammenligner to tegn.",
-      "Tell de $mn$ indre cellene. For positive lengder dominerer de kantene.",
+      "For positive lengder dominerer de $mn$ indre cellene. Med et tomt prefiks består arbeidet av å initialisere rad og kolonne.",
     ],
     work: "$mn\\cdot\\Theta(1)$",
   },
