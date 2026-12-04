@@ -32,7 +32,7 @@ export const LECTURE5 = {
       id: 1, title: "Trær", C: function T5t1() {
         return (
           <div>
-            <p>Et rotfast tre har én rot, og hver node har én forelder. Figurene viser begrepene på samme lille tre. Hver figur fremhever ett begrep.</p>
+            <p>Et rotfast tre har én rot, og hver annen node har én forelder. Figurene viser begrepene på samme lille tre. Hver figur fremhever ett begrep.</p>
             <TreeConcepts />
             <h3>Representasjon med pekere (E3)</h3>
             <p>Et tre lagres i minnet som noder. Hver node er en post med en nøkkel og pekere. En <b>peker</b> er adressen til en annen node. <b>NIL</b> betyr at pekeren ikke peker på noe, for eksempel når noden ikke har et venstre barn.</p>
@@ -48,7 +48,7 @@ export const LECTURE5 = {
       id: 2, title: "Binære søketrær", C: function T5t2() {
         return (
           <div>
-            <p>I et binært søketre er alle nøkler i venstre deltre mindre enn noden, og alle i høyre deltre er større. Det gjelder for alle deltrær.</p>
+            <p>I et binært søketre er alle nøkler i venstre deltre høyst like store som nodens nøkkel, og alle i høyre deltre minst like store. Det gjelder for alle deltrær.</p>
             <h3>Innsetting</h3>
             <AlgIntro
               hva="Setter inn en ny node z i et binært søketre, slik at søketre-egenskapen fortsatt gjelder."
@@ -82,13 +82,13 @@ export const LECTURE5 = {
             <h3>Tree-Minimum og Tree-Successor</h3>
             <SimTreeSucc />
             <Eks tittel={"Transplant og Tree-Delete (trenger ikke forståelse i detalj)"}>
-              <p>{rt("Tree-Delete har tre tilfeller: noden har ingen barn, ett barn, eller to barn. Ved to barn erstattes noden av sin etterfølger. Transplant flytter et deltre én plass opp. Sletting tar $O(h)$.")}</p>
+              <p>{rt("Tree-Delete har tre tilfeller: noden har ingen barn, ett barn, eller to barn. Ved to barn erstattes noden av sin etterfølger. Transplant kobler et erstatningsdeltre eller NIL til den gamle forelderen, eller oppdaterer rotpekeren. Sletting tar $O(h)$.")}</p>
             </Eks>
             <ExamSection ids={["e22d-8", "e24d-4", "e25a-4"]} />
             <h3>Høyde</h3>
             <p>Høyden er lengste vei fra roten ned til et løv. Den bestemmer hvor lang en søkevei kan bli. Figuren sammenligner to trær med de samme fem nøklene.</p>
             <SimHeight />
-            <div className="rule"><b>Forventet høyde:</b> {rt("et tilfeldig binært søketre har forventet høyde $\\Theta(\\lg n)$, så søk tar $\\Theta(\\lg n)$ i forventning.")}</div>
+            <div className="rule"><b>Forventet høyde:</b> {rt("En uniformt tilfeldig innsettingsrekkefølge av ulike nøkler gir forventet høyde $\\Theta(\\lg n)$. Søk følger høyst én sti og tar derfor forventet $O(\\lg n)$.")}</div>
             <div className="rule"><b>Garantert høyde:</b> {rt("det finnes søketrær som alltid har høyde $\\Theta(\\lg n)$, for eksempel AVL- og rød-svarte trær. De er ikke gjennomgått her.")}</div>
           </div>
         );
@@ -98,7 +98,7 @@ export const LECTURE5 = {
       id: 3, title: "Hauger", C: function T5t3() {
         return (
           <div>
-            <p>{rt("En maks-heap er et binærtre der hver forelder er minst like stor som barna sine. Den lagres i en tabell, slik at treet ikke trenger pekere: roten er plass 1, og barna til plass $i$ står på $2i$ og $2i + 1$.")}</p>
+            <p>{rt("En maks-heap er et binærtre der hver forelder er minst like stor som barna sine. Den lagres i en tabell, slik at treet ikke trenger pekere: roten er plass 1, forelderen til $i>1$ står på $\\lfloor i/2\\rfloor$, og barna står på $2i$ og $2i + 1$ når indeksene er innenfor haugstørrelsen.")}</p>
             <AlgIntro
               hva="Reparerer én forelder når bare den bryter heapegenskapen: forelderen er mindre enn et av barna."
               hvorfor="Alle heap-algoritmene bygger på denne operasjonen."
@@ -111,17 +111,17 @@ export const LECTURE5 = {
             <Eks tittel={"Utregning: MAX-HEAPIFY bruker O(lg n), linje for linje"}>
             <MSol steps={[
               { h: "Antall nivåer", goal: "$h$.", rows: [
-                { lab: "Et kall flytter elementet én plass ned, og heapen har høyde $h$", m: "h = \\lfloor \\lg n \\rfloor" }
+                { lab: "Et kall kan flytte elementet ett nivå ned. Haugen har høyde $h$", m: "h = \\lfloor \\lg n \\rfloor" }
               ]},
               { h: "Arbeid per nivå", goal: "$T(\\text{ett kall})$.", rows: [
                 { lab: "Sammenlign elementet med to barn, og bytt én gang hvis det trengs", m: "T_{\\text{nivå}} = \\Theta(1)" }
               ]},
               { h: "Sum", goal: "$T(n)$.", rows: [
-                { lab: "Det blir høyst ett kall per nivå, så vi har $h + 1$ nivåer", m: "T(n) = (h + 1) \\cdot \\Theta(1) = O(\\lg n)" }
+                { lab: "Det blir høyst ett kall per nivå, så vi besøker høyst $h + 1$ nivåer", m: "T(n) = O(h + 1) = O(\\lg n)" }
               ], res: "MAX-HEAPIFY er $O(\\lg n)$ i verste tilfelle." }
             ]} />
             </Eks>
-            <div className="rule"><b>Haugegenskapen gjelder ikke mellom søsken.</b> {rt("To barn kan være begge mindre enn forelderen, uten at den ene er mindre enn den andre. En heap er derfor ikke et søketre.")}</div>
+            <div className="rule"><b>Haugegenskapen gjelder mellom foreldre og barn.</b> {rt("To barn kan være begge mindre enn forelderen, uten at den ene er mindre enn den andre. En heap er derfor ikke et søketre.")}</div>
             <ExamSection ids={["e23d-1e", "e26a-15"]} />
           </div>
         );
@@ -144,20 +144,21 @@ export const LECTURE5 = {
             <Eks tittel={"Utregning: BUILD-MAX-HEAP er Θ(n), ikke Θ(n lg n)"}>
             <MSol steps={[
               { h: "Antall noder med høyde $h$", goal: "$N_h$.", rows: [
-                { lab: "Halvparten av nodene er løv (høyde 0), en fjerdedel har høyde 1, og så videre", m: "N_h \\le \\frac{n}{2^{h+1}}" }
+                { lab: "Omtrent halvparten av nodene er løv, omtrent en fjerdedel har høyde 1, og så videre", m: "N_h \\le \\left\\lceil \\frac{n}{2^{h+1}} \\right\\rceil" }
               ]},
               { h: "Arbeid per node", goal: "$T_h$.", rows: [
                 { lab: "En node med høyde $h$ kan synke høyst $h$ nivåer i MAX-HEAPIFY", m: "T_h = O(h)" }
               ]},
               { h: "Summen", goal: "$T(n)$.", rows: [
-                { lab: "Summer over alle høyder $h$", m: "T(n) \\le \\sum_{h=0}^{\\lfloor \\lg n \\rfloor} \\frac{n}{2^{h+1}} \\cdot O(h) = O\\!\\left(n \\sum_{h=0}^{\\infty} \\frac{h}{2^{h}}\\right)" },
-                { lab: "Rekken $\\sum_{h\\ge 0} h/2^h$ er konstant, lik 2", m: "T(n) = O(n) = \\Theta(n)" }
+                { lab: "Summer over de indre nodenes høyder. Avrunding gir høyst $O((\\lg n)^2)$ ekstra arbeid.", m: "T(n) = O\\!\\left(n \\sum_{h=1}^{\\infty} \\frac{h}{2^h} + (\\lg n)^2\\right) = O(n)" },
+                { lab: "Rekken er lik 2. Løkka utfører dessuten minst ett steg for hver av de indre nodene.", m: "T(n) = \\Omega(\\lfloor n/2\\rfloor) \\quad\\Rightarrow\\quad T(n) = \\Theta(n)" }
               ], res: "Build-Max-Heap er $\\Theta(n)$." }
             ]} />
             </Eks>
+            <div className="rule">{rt("Med gjentatt Max-Heap-Insert kan hver ny nøkkel stige til roten, for eksempel ved stigende input. Det gir $\\Theta(n\\lg n)$ i verste tilfelle.")}</div>
             <h3>Prioritetskø</h3>
             <AlgIntro
-              hva="En prioritetskø henter ut elementet med høyest prioritet, og kan sette inn nye elementer. En maks-heap er en prioritetskø."
+              hva="En prioritetskø henter ut elementet med høyest prioritet, og kan sette inn nye elementer. En maks-haug kan implementere en prioritetskø."
               hvorfor="Den brukes når vi alltid vil jobbe med det viktigste elementet som er igjen."
               input="Heapen A = ⟨9, 4, 7, 2, 1⟩ med kapasitet n = 6. Vi setter inn [[key:8]], og henter så ut det største."
               parametre="[[n:n]] er kapasiteten. [[key:x]] er elementet som settes inn. [[max:max]] er elementet vi henter ut."
@@ -165,8 +166,8 @@ export const LECTURE5 = {
               endrer="Heapen A. Insert legger til x og lar det stige opp. Extract-Max fjerner det største og reparerer heapen."
             />
             <SimPriorityQueue />
-            <div className="rule"><b>Heap-Maximum</b> {rt("leser A[1]: $\\Theta(1)$. Extract-Max, Increase-Key og Insert er $O(\\lg n)$, fordi elementet flyttes langs én vei i treet.")}</div>
-            <div className="rule"><b>Min-heap</b> {rt("er speilvendt: forelderen er minst. Build-Min-Heap og Min-Heap-Extract-Min fungerer likt.")}</div>
+            <div className="rule"><b>Heap-Maximum</b> {rt("leser A[1]: $\\Theta(1)$. Extract-Max, Increase-Key og Insert er $O(\\lg n)$, fordi elementet flyttes langs én vei i treet. Insert krever ledig plass, og Increase-Key krever at indeksen er kjent eller kan slås opp i konstant tid.")}</div>
+            <div className="rule"><b>Min-heap</b> {rt("har foreldre med nøkkel høyst lik barnas. Minimum leser roten. Extract-Min synker mot minste barn, Decrease-Key stiger ved behov, og Insert bruker Decrease-Key. Build-Min-Heap reparerer nedenfra.")}</div>
             <ExamSection title="Eksamensoppgaver: heap som prioritetskø" ids={["e22d-11", "e24d-5", "e25d-1"]} />
           </div>
         );
@@ -179,7 +180,7 @@ export const LECTURE5 = {
             <p>Heapsort bygger en maks-heap, og henter ut det største elementet én gang for hver plass. Heapen blir mindre for hver runde, og den sorterte delen vokser bakerst i tabellen.</p>
             <AlgIntro
               hva="Sorterer tabellen ved å hente ut det største elementet én gang for hver plass, bakfra."
-              hvorfor="Den sorterer i Θ(n lg n) og trenger ingen hjelpetabell."
+              hvorfor="Den bruker O(n lg n) tid og trenger ingen hjelpetabell."
               input="Tabellen A med n tall. Her er maks-heapen ⟨14, 7, 3, 1, 4⟩ fra BUILD-MAX-HEAP, med n = 5."
               parametre="[[n:n]] er lengden. [[n:A.size]] er antall plasser som fortsatt er i heapen. [[i:i]] er plassen det største hentes til."
               returnerer="Ingenting."
@@ -187,9 +188,9 @@ export const LECTURE5 = {
             />
             <SimHeapsort />
             <div className="rule"><b>Korrekthet:</b> {rt("etter hver runde er $A[i : n]$ de $n - i + 1$ største elementene, sortert. Heapen er $A[1 : i - 1]$. Når heapen har ett element, er hele tabellen sortert.")}</div>
-            <div className="rule"><b>Kjøretid:</b> {rt("BUILD-MAX-HEAP er $\\Theta(n)$, og de $n - 1$ kallene til MAX-HEAPIFY er $O(\\lg n)$ hver. Heapsort er $\\Theta(n \\lg n)$ i verste tilfelle.")}</div>
-            <div className="rule"><b>Unntak:</b> {rt("er alle elementene like, gjør MAX-HEAPIFY ingen rekursive kall. Da er Heapsort $O(n)$ (øving 5, oppg. 10).")}</div>
-            <div className="rule"><b>In-place:</b> {rt("sorteringen bruker bare tabellen selv. Heapsort er ikke stabil.")}</div>
+            <div className="rule"><b>Kjøretid:</b> {rt("BUILD-MAX-HEAP er $\\Theta(n)$, og de $n - 1$ kallene til MAX-HEAPIFY er $O(\\lg n)$ hver. Det gir $O(n\\lg n)$. Sammenligningstreet gir $\\Omega(n\\lg n)$ i verste tilfelle og i snitt over uniforme permutasjoner av ulike nøkler. Begge tidene er da $\\Theta(n\\lg n)$.")}</div>
+            <div className="rule"><b>Beste tilfelle:</b> {rt("er alle elementene like, gjør MAX-HEAPIFY ingen rekursive kall. Da tar hver runde konstant tid. Løkka har $n-1$ runder, så beste tilfelle er $\\Theta(n)$ når like nøkler er tillatt.")}</div>
+            <div className="rule"><b>In-place:</b> {rt("sorteringen trenger ingen hjelpetabell. Rekursiv Max-Heapify kan bruke $O(\\lg n)$ stakkplass. Byttene kan endre rekkefølgen til like nøkler.")}</div>
             <ExamSection ids={["e23a-13"]} />
           </div>
         );
@@ -217,12 +218,13 @@ export const LECTURE5 = {
               <tbody>
                 <tr><td><b>MAX-HEAPIFY</b></td><td>{T("\\Theta(1)")}</td><td>{T("O(\\lg n)")}</td><td>{T("O(\\lg n)")}</td></tr>
                 <tr><td><b>BUILD-MAX-HEAP</b></td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td></tr>
-                <tr><td><b>HEAPSORT</b></td><td>{T("O(n)^*")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td></tr>
+                <tr><td><b>HEAPSORT</b></td><td>{T("\\Theta(n)^*")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td></tr>
                 <tr><td><b>MAX-HEAP-INSERT og EXTRACT-MAX</b></td><td>{T("O(\\lg n)")}</td><td>{T("O(\\lg n)")}</td><td>{T("O(\\lg n)")}</td></tr>
-                <tr><td><b>TREE-SEARCH, TREE-INSERT (BST)</b></td><td>{T("\\Theta(1)")}</td><td>{T("\\Theta(\\lg n)")}</td><td>{T("\\Theta(n)")}</td></tr>
+                <tr><td><b>TREE-SEARCH (BST)</b></td><td>{T("\\Theta(1)")}</td><td>{T("O(\\lg n)")}</td><td>{T("\\Theta(n)")}</td></tr>
                 <tr><td><b>Inorder-Tree-Walk</b></td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td></tr>
               </tbody>
             </table></div>
+            <p className="small">{rt("BST-søkets snittgrense forutsetter uniformt tilfeldig innsetting av ulike nøkler. Tree-Insert følger også én sti, med $O(h+1)$ tid i et tre med høyde $h$.")}</p>
             <h3>Formler</h3>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center" }}>
               {T("\\text{forelder}(i) = \\lfloor i/2 \\rfloor,\\quad \\text{venstre} = 2i,\\quad \\text{høyre} = 2i + 1")}
@@ -232,8 +234,8 @@ export const LECTURE5 = {
             <div className="small" style={{ lineHeight: 1.9 }}>
               <div>En heap er ikke et binært søketre. I en heap kan begge barna være mindre enn roten.</div>
               <div>{rt("BUILD-MAX-HEAP er $\\Theta(n)$, ikke $\\Theta(n \\lg n)$.")}</div>
-              <div>{rt("Sortert innsetting i et binært søketre gir høyde $n - 1$, altså $\\Theta(n)$ per søk.")}</div>
-              <div>Heapsort er in-place, men ikke stabil. *O(n) gjelder bare når alle elementene er like.</div>
+              <div>{rt("Sortert innsetting i et binært søketre gir høyde $n - 1$, så et søk kan ta $\\Theta(n)$.")}</div>
+              <div>* For Heapsort gjelder bestegrensen når like nøkler er tillatt. Snittet gjelder uniforme permutasjoner av ulike nøkler.</div>
             </div>
           </div>
         );

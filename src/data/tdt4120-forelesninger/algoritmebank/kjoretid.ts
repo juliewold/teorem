@@ -31,9 +31,10 @@ const KT: Record<string, string[][]> = {
     ["Forventet", "$\\Theta(n \\lg n)$", "for alle input, fordi pivoten velges tilfeldig. To elementer sammenlignes høyst én gang, og forventet antall sammenligninger er $\\sum_{k} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$"],
     ["Verste", "$\\Theta(n^2)$", "fortsatt mulig, men svært lite sannsynlig: tilfeldige valg må gi ubalanserte deler hele tiden"]],
   "Heapsort": [
-    ["Beste", "$O(n)$", "alle elementene er like, så MAX-HEAPIFY bytter ingenting"],
-    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "BUILD-MAX-HEAP er $\\Theta(n)$, og $n - 1$ uttak koster $O(\\lg n)$ hver"],
-    ["Verste", "$\\Theta(n \\lg n)$", "samme som gjennomsnittlig"]],
+    ["Beste", "$\\Theta(n)$", "Når like nøkler er tillatt: med alle nøkler like tar hvert av de $n-1$ uttakene konstant tid. Selve løkka gir en lineær nedre grense."],
+    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "Over uniforme permutasjoner av ulike nøkler gir sammenligningstreet nedre grense $\\Omega(n\\lg n)$ i snitt."],
+    ["Verste", "$\\Theta(n \\lg n)$", "Bygging tar $\\Theta(n)$ og $n-1$ reparasjoner tar høyst $O(\\lg n)$ hver. Sammenligningsgrensen gir $\\Omega(n\\lg n)$."],
+  ],
   "Counting-Sort": [
     ["Alle tilfeller", "$\\Theta(n + k)$", "Nullstilling og summering går over $k+1$ tellere. Telling og plassering går hver over $n$ elementer."],
   ],
@@ -57,21 +58,26 @@ const KT: Record<string, string[][]> = {
   "Select": [
     ["Verste", "$\\Theta(n)$", "Medianen av medianene garanterer at en fast andel kan forkastes. Detaljene i analysen er utenfor D7."],
   ],
+  "Rotfestede trær": [
+    ["Forelder / første barn / neste søsken", "$\\Theta(1)$", "Les ett felt i noden når representasjonen har den aktuelle pekeren."],
+    ["Besøk alle barna", "$\\Theta(d+1)$", "Følg neste søsken for hvert av de $d$ barna, og stopp ved NIL."],
+  ],
   "Tree-Search (iterativ og rekursiv)": [
-    ["Beste", "$\\Theta(1)$", "nøkkelen står i roten"],
-    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "tilfeldig input gir forventet høyde $\\Theta(\\lg n)$"],
-    ["Verste", "$\\Theta(n)$", "sortert innsetting gir en liste, med høyde $n$"]],
+    ["Beste", "$\\Theta(1)$", "Nøkkelen står i roten."],
+    ["Verste", "$O(h+1)$", "Én sti på høyst $h+1$ noder. Dette kan bli $\\Theta(n)$ i et skjevt tre. Ved uniformt tilfeldig innsettingsrekkefølge av ulike nøkler er forventet høyde $\\Theta(\\lg n)$, som gir en forventet øvre grense for søk."],
+  ],
   "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": [
-    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "følger én sti ned, eller opp til en forelder"],
-    ["Verste", "$\\Theta(n)$", "ubalansert tre med høyde $n$"]],
+    ["Verste", "$O(h+1)$", "Følger én sti ned eller opp. I et skjevt tre kan en slik sti inneholde alle $n$ noder."],
+  ],
   "INORDER-TREE-WALK": [
     ["Alle tilfeller", "$\\Theta(n)$", "hver node besøkes én gang, og hvert tomt barn gir ett NIL-kall"]],
   "Tree-Insert": [
-    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "følger én sti fra roten til en løvnode"],
-    ["Verste", "$\\Theta(n)$", "ubalansert tre med høyde $n$"]],
+    ["Verste", "$O(h+1)$", "Søker etter NIL langs én sti, og oppdaterer et fast antall pekere. Sortert innsetting av ulike nøkler kan gi $\\Theta(n)$ for neste innsetting."],
+  ],
   "Tree-Delete og Transplant": [
-    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "det eneste som tar tid er TREE-MINIMUM, som følger én sti ned"],
-    ["Verste", "$\\Theta(n)$", "ubalansert tre med høyde $n$"]],
+    ["Tree-Delete", "$O(h+1)$", "Kan måtte finne etterfølgeren langs en sti."],
+    ["Transplant", "$\\Theta(1)$", "Kobler om et fast antall pekere."],
+  ],
   "Stakk: PUSH og POP": [
     ["Alle tilfeller", "$\\Theta(1)$", "ingen løkke, fast antall steg"]],
   "Kø: ENQUEUE og DEQUEUE": [
@@ -97,13 +103,17 @@ const KT: Record<string, string[][]> = {
   "MULTIPOP (aggregert analyse)": [
     ["Amortisert", "$\\Theta(1)$", "hvert element fjernes høyst én gang"]],
   "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": [
-    ["Alle tilfeller", "$O(\\lg n)$", "en sti fra et blad til roten, eller fra roten til et blad"],
-    ["Maksimum", "$\\Theta(1)$", "toppen er største element"]],
+    ["Maksimum", "$\\Theta(1)$", "Leser roten."],
+    ["Insert / Increase-Key", "$O(\\lg n)$", "Med ledig kapasitet for Insert og kjent indeks for Increase-Key. Nøkkelen kan stige ett nivå per bytte."],
+    ["Extract-Max", "$O(\\lg n)$", "En reparasjon fra roten. Min-variantene har de samme grensene."],
+  ],
   "MAX-HEAPIFY": [
-    ["Beste", "$\\Theta(1)$", "heapegenskapen holder allerede"],
-    ["Verste", "$O(\\lg n)$", "elementet kan synke fra roten til et blad"]],
+    ["Beste", "$\\Theta(1)$", "Ordenen holder allerede ved $i$."],
+    ["Verste", "$\\Theta(\\lg n)$", "Fra roten kan nøkkelen synke til et blad. Konstant arbeid per nivå, og haugens høyde er $\\lfloor \\lg n\\rfloor$."],
+  ],
   "BUILD-MAX-HEAP": [
-    ["Alle tilfeller", "$\\Theta(n)$", "de fleste nodene står lavt og er billige å fikse"]],
+    ["Alle tilfeller", "$\\Theta(n)$", "Det er høyst $\\lceil n/2^{h+1}\\rceil$ noder med høyde $h$. Arbeidet per indre node er $O(h)$, og $\\sum_{h\\ge 1} h/2^h=2$. Avrundingen legger til høyst $O((\\lg n)^2)$. Løkka kaller Heapify på $\\lfloor n/2\\rfloor$ noder, som også gir $\\Omega(n)$."],
+  ],
   "Disjunkte mengder: Make-Set, Find-Set og Union": [
     ["Make-Set", "$\\Theta(1)$", "setter opp én ny mengde"],
     ["Amortisert", "$O(\\alpha(n))$", "for Find-Set og Union, med pekerkomprimering og union etter rang"]],
@@ -226,7 +236,7 @@ export const VARIABLER = {
   "Binærsøk (Bisect)": "$n$ = antall elementer",
   "Randomized-Select": "$n$ = antall elementer",
   "Select": "$n$ = antall elementer",
-  "Tree-Search (iterativ og rekursiv)": "$h$ = høyden på treet, og $h = \\Theta(\\lg n)$ for et tilfeldig tre med $n$ noder",
+  "Tree-Search (iterativ og rekursiv)": "$h$ = høyden målt i kanter",
   "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": "$h$ = høyden på treet",
   "INORDER-TREE-WALK": "$n$ = antall noder",
   "Tree-Insert": "$h$ = høyden på treet",

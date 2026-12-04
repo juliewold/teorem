@@ -15,6 +15,7 @@ import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
 import { SELECT_LINES } from "../forelesning-04/lec4";
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
+import { FirstChildNextSibling } from "../forelesning-05/lec5-trebegreper";
 import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim";
 import { SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
@@ -149,6 +150,7 @@ export const ALG_BANK = [
     { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1). Pensum har ingen pseudokode for den, så forklaringen står i forelesningen." },
     { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDynV, pseudo: DY_CODE_V, },
     { n: "MULTIPOP (aggregert analyse)", l: "2a", d: "Fjerner de $k$ øverste elementene fra en stakk, eller alle hvis det er færre.", pseudo: MULTIPOP_CODE, },
+    { n: "Rotfestede trær", l: "5", d: "Representerer foreldre, barn og søsken med pekere.", figur: FirstChildNextSibling },
     { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5", d: "Setter inn og henter ut det største elementet i en maks-haug. Min-haug (Build-Min-Heap, Min-Heap-Extract-Min) gjør det samme med omvendt ulikhet.", sim: SimPriorityQueue, pseudo: PQ_CODE, },
     { n: "MAX-HEAPIFY", l: "5", d: "Flytter en node nedover i heapen til heapegenskapen holder igjen.", sim: SimMaxHeapify, pseudo: HEAPIFY_CODE, },
     { n: "BUILD-MAX-HEAP", l: "5", d: "Gjør en vilkårlig tabell om til en maks-heap ved å kalle MAX-HEAPIFY fra midten og bakover.", sim: SimBuildHeap, pseudo: BUILD_CODE, },
@@ -276,7 +278,7 @@ const TYPE_NAVN = { algoritme: "Algoritme", hjelp: "Hjelpeprosedyre", datastrukt
 const TYPE = {};
 const type = (t, navn) => navn.forEach(n => { TYPE[n] = t; });
 type("hjelp", ["RELAX", "PRINT-PATH (sti fra π)", "PRINT-ALL-PAIRS-SHORTEST-PATH", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", "PRINT-LCS", "MAX-HEAPIFY", "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor"]);
-type("datastruktur", ["Stakk: PUSH og POP", "Kø: ENQUEUE og DEQUEUE", "Lenket liste: LIST-PREPEND og LIST-INSERT", "Lenket liste: LIST-SEARCH og LIST-DELETE", "Hashtabell med kjeding: CHAINED-HASH-INSERT", "Perfekt hashing", "Tabell og matrise: adressering", "Direkte adressering", "Tabelldobling: TABLE-INSERT", "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", "Disjunkte mengder: Make-Set, Find-Set og Union", "MULTIPOP (aggregert analyse)"]);
+type("datastruktur", ["Rotfestede trær", "Stakk: PUSH og POP", "Kø: ENQUEUE og DEQUEUE", "Lenket liste: LIST-PREPEND og LIST-INSERT", "Lenket liste: LIST-SEARCH og LIST-DELETE", "Hashtabell med kjeding: CHAINED-HASH-INSERT", "Perfekt hashing", "Tabell og matrise: adressering", "Direkte adressering", "Tabelldobling: TABLE-INSERT", "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", "Disjunkte mengder: Make-Set, Find-Set og Union", "MULTIPOP (aggregert analyse)"]);
 type("problem", ["CIRCUIT-SAT", "CLIQUE (klikk)", "SUBSET-SUM", "VERTEX-COVER", "HAM-CYCLE", "SAT", "3-CNF-SAT", "TSP", "Binært ryggsekkproblem", "Lengste enkle vei"]);
 type("reduksjon", ["Reduksjoner (Karp, Cook og Levin)"]);
 export function typeOf(it) { return TYPE_NAVN[TYPE[it.n] || "algoritme"]; }
@@ -532,6 +534,7 @@ export function AlgPage({ slug }) {
   const next = ALG_NAV_ORDER[index + 1]?.it;
   const meta = metaOf(it);
   const Sim = simOf(it);
+  const Figur = it.figur;
   const pseudo = pseudoOf(it);
   const rader = kjoretidRader(it.n);
   const forut = (HV[it.n] && HV[it.n].f) || [];
@@ -553,7 +556,7 @@ export function AlgPage({ slug }) {
         {Sim ? <Sim /> : (
           <>
             {pseudo && harForhandsvisning(it.n) && <div className="algside-fig"><Forhandsvisning name={it.n} /></div>}
-            {pseudo ? <AlgPseudo it={it} /> : <div className="algside-fig"><Forhandsvisning name={it.n} /></div>}
+            {pseudo ? <AlgPseudo it={it} /> : <div className="algside-fig">{Figur ? <Figur /> : <Forhandsvisning name={it.n} />}</div>}
           </>
         )}
       </div>

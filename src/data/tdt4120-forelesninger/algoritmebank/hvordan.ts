@@ -46,7 +46,12 @@ export const HV = {
     ],
     f: ["Forventningen gjelder for alle input, fordi pivoten er tilfeldig."]
   },
-  "Heapsort": { h: "Bygger en maks-heap av hele tabellen, bytter den største (roten) bakerst, og reparerer heapen av de gjenværende elementene med MAX-HEAPIFY. Prosessen gjentas.", f: ["Tabellen har n tall uten krav til rekkefølge."] },
+  "Heapsort": {
+    p: "Gitt en tabell med $n$ sammenlignbare elementer, ordne de samme elementene stigende i tabellen.",
+    h: "Bygg en maks-haug. Bytt roten med siste aktive plass, krymp haugen og reparer roten. Gjenta til én aktiv plass gjenstår.",
+    k: "Før hver runde er prefikset en maks-haug, og suffikset inneholder de største nøklene sortert. Roten er størst blant de aktive og flyttes rett foran suffikset. Max-Heapify gjenoppretter haugen. Til slutt står den minste igjen først.",
+    s: ["Ingen hjelpetabell. Rekursiv Max-Heapify kan bruke $O(\\lg n)$ stakkplass.", "Ustabil fordi bytter kan snu rekkefølgen mellom like nøkler."]
+  },
   "Counting-Sort": {
     p: "Gitt $A[1 : n]$ med heltallsnøkler i $0, \\ldots, k$, returner en ny tabell $B$ med de samme elementene i stigende nøkkelrekkefølge.",
     h: "Tell forekomstene i $C$. Summer tellingene fra venstre. Les så $A$ fra høyre og legg hvert element på plassen $C[v]$ for nøkkelen $v$. Trekk 1 fra $C[v]$ etter hver plassering.",
@@ -90,11 +95,42 @@ export const HV = {
     h: "Medianen av medianene i femmergrupper gir en pivot som gjør at en fast andel kan forkastes. Pensum krever at du kjenner ideen og garantien om lineær tid.",
     s: ["Finn de $k$ minste usortert: finn terskelen med Select på rang $k$. Behold alle verdier under terskelen og fyll opp til $k$ med verdier lik terskelen. Ett ekstra gjennomløp gir fortsatt $O(n)$ i verste tilfelle."]
   },
-  "Tree-Search (iterativ og rekursiv)": { h: "Starter i roten og går til venstre hvis nøkkelen er mindre, og til høyre hvis den er større. Den iterative versjonen bruker en løkke, og den rekursive kaller seg selv på deltreet.", f: ["Treet er et binært søketre."] },
-  "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": { h: "Tree-Minimum følger venstre barn til bunnen, og Tree-Maximum følger høyre. Tree-Successor går til minimum i høyre deltre hvis det finnes, og ellers opp til første forelder der vi kommer fra venstre. Predecessor er speilbildet.", f: ["Treet er et binært søketre."] },
-  "INORDER-TREE-WALK": { h: "Besøker venstre deltre, deretter noden, og til slutt høyre deltre. Rekursjonen gir nøklene i sortert rekkefølge.", f: ["Treet er et binært søketre. Uten den egenskapen er utskriften ikke sortert."] },
-  "Tree-Insert": { h: "Følger søkeveien fra roten til en tom plass, og setter den nye noden inn der som løvnode. Forelderpekeren settes til den siste noden vi besøkte.", f: ["Treet er et binært søketre."] },
-  "Tree-Delete og Transplant": { h: "Har noden ingen barn eller ett barn, tar barnet dens plass. Har den to barn, erstattes den av etterfølgeren, og TRANSPLANT flytter pekerne.", f: ["Treet er et binært søketre."] },
+  "Rotfestede trær": {
+    h: "T.root peker til roten. I et binærtre har hver node feltene left, right og p. I et tre med vilkårlig antall barn peker left-child til første barn og right-sibling til neste søsken. NIL markerer at en peker mangler.",
+    p: "Gitt en node, finn forelderen eller gå gjennom barna. Med foreldrepeker leses forelderen direkte. Barna enumereres fra første barn ved å følge neste søsken til NIL.",
+    s: ["Første barn og neste søsken gir fast antall pekere per node uansett antall barn. Å hente barn nummer $j$ krever opptil $j$ pekeroppslag."]
+  },
+  "Tree-Search (iterativ og rekursiv)": {
+    p: "Gitt roten $x$ til et binært søketre og en nøkkel $k$, returner en peker til en node med nøkkel $k$, eller NIL.",
+    h: "Sammenlign $k$ med nøkkelen i noden. Gå til venstre for mindre og høyre for større. Stopp ved treff eller NIL. Bruk en løkke eller rekursjon.",
+    k: "Hvis $k$ finnes, ligger den i deltreet vi søker i. Søketre-egenskapen utelukker det andre deltreet ved hvert steg.",
+    f: ["I minnet har treet en rotpeker, og hver node har key, left, right og p. NIL markerer en manglende peker.", "Alle nøkler i venstre deltre er høyst nodens nøkkel, og alle i høyre deltre er minst like store."],
+    s: ["Iterativt søk bruker konstant ekstra plass. Rekursivt søk kan bruke én stakkramme per besøkt nivå.", "Søk følger treets høyde. Sortert innsetting av ulike nøkler kan gi en kjede. Balanserte søketrær kan garantere logaritmisk høyde."]
+  },
+  "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": {
+    p: "Gitt en node $x$ i et binært søketre, returner minimum eller maksimum i deltreet, eller noden rett etter eller før $x$ i inorder. Hvis ingen nabo finnes, returner NIL.",
+    h: "Minimum følger venstre barn så lenge det finnes, maksimum høyre. Successor tar minimum i høyre deltre hvis det finnes. Ellers følger den foreldrepekere til den først kommer opp fra et venstre barn. Predecessor bytter høyre og venstre.",
+    k: "Inorder besøker venstre deltre, noden og høyre deltre. Etter noden kommer derfor først venstre ytterkant av høyre deltre. Uten høyre deltre er det den første ubesøkte forfaren. Forgjengeren følger den omvendte rekkefølgen.",
+    f: ["Inputnoden er forskjellig fra NIL. Søk oppover bruker foreldrepekere."],
+    s: ["Finner nærmeste nabo i inorder ved å følge én sti. En haug gir rask tilgang til ekstremverdien, men har ingen tilsvarende søketreorden."]
+  },
+  "INORDER-TREE-WALK": {
+    p: "Gitt roten til et binært tre, skriv ut én nøkkel per node i inorder. For et binært søketre kommer nøklene i ikke-avtakende rekkefølge.",
+    h: "Stopp ved NIL. Besøk venstre deltre, skriv ut nodens nøkkel, og besøk høyre deltre.",
+    k: "NIL gir tom utskrift. Ved induksjon er begge delutskriftene sortert. Søketre-egenskapen plasserer venstre utskrift før nøkkelen og høyre utskrift etter den.",
+    s: ["Gjennomløpet bruker $O(h+1)$ stakkplass ved rekursjon. Søketre-egenskapen gir sortert utskrift uten en egen sortering."]
+  },
+  "Tree-Insert": {
+    p: "Gitt et binært søketre $T$ og en ny node $z$ uten barn, koble inn $z$ med søketre-egenskapen bevart. Prosedyren endrer $T$ og returnerer ingen verdi.",
+    h: "Følg søkeveien fra roten til NIL. Mindre går til venstre, like eller større til høyre. Koble $z$ til siste besøkte node, eller gjør $z$ til rot hvis $T$ var tomt.",
+    k: "Hvert veivalg oppfyller nøkkelkravet fra noden vi passerte. På NIL-plassen oppfyller det nye bladet derfor kravene fra alle forfedrene.",
+    s: ["Krever bare én søkevei og noen få pekeroppdateringer. Gjentatt innsetting kan gi stor høyde hvis treet ikke balanseres."]
+  },
+  "Tree-Delete og Transplant": {
+    p: "Tree-Delete får et søketre og en peker til noden som skal bort. Transplant erstatter deltreet ved en node med et gitt deltre eller NIL. Begge endrer pekerne i treet.",
+    h: "Ved null eller ett barn overtar barnet eller NIL plassen. Med to barn overtar etterfølgeren. Transplant kobler erstatningen til den gamle forelderen eller oppdaterer rotpekeren.",
+    f: ["Kjenn hovedideen. E4 krever ikke detaljert forståelse av disse to prosedyrene."]
+  },
   "Stakk: PUSH og POP": { h: "Toppen er enden av tabellen. PUSH legger til på toppen, og POP fjerner fra toppen.", f: [] },
   "Kø: ENQUEUE og DEQUEUE": { h: "En sirkulær tabell med head og tail. ENQUEUE legger til bakerst, og DEQUEUE tar fra forrest.", f: [] },
   "Lenket liste: LIST-PREPEND og LIST-INSERT": { h: "Nye noder settes inn ved å endre pekerne. Ved innsetting etter y peker den nye noden til y.next, og y.next peker til den nye noden.", f: [] },
@@ -105,9 +141,26 @@ export const HV = {
   "Direkte adressering": { h: "Nøkkelen er indeksen i tabellen: T[k] er elementet med nøkkel k. Ingen kollisjoner, fordi hver nøkkel har sin egen plass.", f: ["Nøklene er små heltall fra et kjent område."] },
   "Tabelldobling: TABLE-INSERT": { h: "Tabellen dobles når den er full, og alle elementene kopieres over. Det er dyrt når det skjer, men sjelden nok til at gjennomsnittet blir lavt.", f: ["Bare innsetting, uten sletting."] },
   "MULTIPOP (aggregert analyse)": { h: "Fjerner inntil k elementer fra toppen av stakken ved å kalle POP gjentatte ganger til stakken er tom eller k er nådd.", f: ["Brukes til å vise aggregert analyse."] },
-  "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": { h: "En maks-heap lagret i en tabell, der toppen er største element. INSERT legger til bakerst og lar noden stige opp (MAX-HEAP-INCREASE-KEY). EXTRACT-MAX tar roten og reparerer med MAX-HEAPIFY.", f: ["Heapegenskapen gjelder før operasjonen starter.", "Komplett binærtre lagret i tabell."] },
-  "MAX-HEAPIFY": { h: "Sammenligner A[i] med barna. Er et barn større, bytter vi med det største, og fortsetter nedover der bytte skjedde.", f: ["Deltrærne under i er maks-heaper."] },
-  "BUILD-MAX-HEAP": { h: "Kaller MAX-HEAPIFY på hver node fra midten og bakover til roten. Når vi når roten, er hele tabellen en maks-heap.", f: ["Tabellen har n elementer uten krav til rekkefølge."] },
+  "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": {
+    p: "En prioritetskø lagrer elementer med nøkler. Maximum leser største element, Extract-Max fjerner og returnerer det, Insert legger inn et element, og Increase-Key øker nøkkelen til et kjent element.",
+    h: "Roten ligger i $A[1]$, aktive elementer i $A[1:A.heap-size]$. For indeks $i>1$ er forelder $\\lfloor i/2\\rfloor$. Barna ligger på $2i$ og $2i+1$ hvis indeksene er aktive. Hver forelder har minst like stor nøkkel som barna.",
+    k: "Insert legger til sist og bruker Increase-Key. Etter en økning kan bare kanten til forelderen bryte ordenen, så elementet stiger. Extract-Max flytter siste aktive element til roten, krymper haugen og reparerer med Max-Heapify. Maximum leser bare roten.",
+    f: ["Maximum og Extract-Max krever en ikke-tom haug. Insert krever ledig kapasitet. Increase-Key forutsetter kjent tabellindeks eller et indeksoppslag i konstant tid, og en nøkkel som er minst like stor som før."],
+    s: ["En min-haug snur sammenligningene. Minimum leser roten, Extract-Min flytter siste element til roten og synker mot minste barn. Decrease-Key stiger ved behov, Insert bruker Decrease-Key, og Build-Min-Heap reparerer nedenfra.", "Gir rask tilgang til ekstremverdien. Søsken har ingen sorteringskrav, og søk etter en vilkårlig nøkkel kan kreve å se på hele haugen."]
+  },
+  "MAX-HEAPIFY": {
+    p: "Gitt en tabellrepresentert haug og en aktiv indeks $i$, gjør deltreet ved $i$ om til en maks-haug med de samme elementene. Prosedyren endrer tabellen.",
+    h: "Sammenlign noden med barna som finnes. Hvis et barn er større, bytt med det største og fortsett der den gamle verdien havnet.",
+    k: "Etter byttet er den nye forelderen minst like stor som begge barna. Det eneste mulige bruddet er nå ved verdien som sank. Fortsett til den stopper eller når et blad.",
+    f: ["Begge barnas deltrær må allerede være maks-hauger."],
+    s: ["Reparerer bare én sti med konstant arbeid per nivå. I Min-Heapify bytter vi med det minste barnet ved brudd."]
+  },
+  "BUILD-MAX-HEAP": {
+    p: "Gitt en vilkårlig tabell $A[1:n]$, omorganiser de samme elementene til en maks-haug og sett haugstørrelsen til $n$.",
+    h: "Bladene står etter $\\lfloor n/2\\rfloor$. Kjør Max-Heapify fra $\\lfloor n/2\\rfloor$ ned til 1.",
+    k: "Før hver runde er alle deltrær med rotindeks større enn $i$ maks-hauger. Begge barna har større indeks, så Max-Heapify kan reparere $i$. Til slutt er roten reparert.",
+    s: ["Bygger i $\\Theta(n)$ nedenfra. Ved gjentatt Insert kan hver ny nøkkel stige helt til roten, totalt $\\Theta(n\\lg n)$ i verste tilfelle."]
+  },
   "Disjunkte mengder: Make-Set, Find-Set og Union": { h: "Hver mengde er et tre med en representant i roten. Find-Set følger foreldrepekerne til roten og komprimerer stien. Union kobler roten til den mindre rangerte under den andre.", f: ["Make-Set(x) er kalt for hvert element før Find-Set eller Union bruker x."] },
   "Connected-Components og Same-Component": { h: "Starter med én mengde per node. For hver kant (u, v) slår vi sammen mengdene til u og v hvis de er ulike. Til slutt er hver mengde én sammenhengende komponent.", f: ["Grafen kan være usammenhengende.", GRAF] },
   "BFS (bredde-først-søk)": { h: "Starter i s og besøker naboene først, lag for lag. En kø holder orden på hvilke noder som venter. Avstanden $d$ øker med 1 for hvert lag.", f: [GRAF, "Alle kanter har lik vekt."] },
