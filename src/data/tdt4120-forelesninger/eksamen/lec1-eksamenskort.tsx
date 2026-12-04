@@ -106,7 +106,7 @@ export const EXAM_CARDS_PART_1 = [
     text: ["Lurvik og Smartnes har en heftig diskusjon. Smartnes mener man kan ha en algoritme med ulik asymptotisk kjøretid i beste og verste tilfelle, der den gjennomsnittlige kjøretiden likevel er lik én av de to. Lurvik mener dette er umulig, siden gjennomsnittet y av x og z alltid vil ligge imellom dem, altså x < y < z.", "Bruk et eksempel fra pensum for å vise at Smartnes har rett. Forklar kort hvorfor det er mulig."],
     note: "Svaralternativene er laget for denne siden, ikke hentet fra eksamen. Spørsmålet ber om en algoritme fra pensum.",
     ownOptions: true,
-    options: [{ t: "Insertion-Sort", ok: true }, { t: "Merge-Sort", ok: false }, { t: "Heapsort", ok: false }, { t: "Counting-Sort", ok: false }],
+    options: [{ t: "Insertion-Sort", ok: true }, { t: "Merge-Sort", ok: false }, { t: "Build-Max-Heap", ok: false }, { t: "Counting-Sort", ok: false }],
     vis: { type: "bars", items: [
       { label: "Beste: 0 flytt (n − 1 = 7 sammenligninger)", value: 0, color: "var(--teal)" },
       { label: "Gjennomsnitt: n(n−1)/4", value: 14, color: "var(--purple)" },
@@ -116,15 +116,16 @@ export const EXAM_CARDS_PART_1 = [
       "Insertion-Sort har beste tilfelle [[teal:$\\Theta(n)$]], verste tilfelle [[orange:$\\Theta(n^2)$]] og gjennomsnitt [[purple:$\\Theta(n^2)$]].",
       "Beste og verste tilfelle er ulike ([[teal:n]] og [[orange:$n^2$]]). Gjennomsnittet er lik verste tilfelle.",
       "Gjennomsnittlig antall flytt er ca. [[purple:n(n−1)/4]]. Verste tilfelle er [[orange:n(n−1)/2]]. Begge er $\\Theta(n^2)$, men konstantene er ulike.",
-      "Smartnes har derfor rett: gjennomsnittet er lik ett av ytterpunktene uten at de to ytterpunktene er like."
+      "Smartnes har derfor rett: gjennomsnittet er lik ett av ytterpunktene uten at de to ytterpunktene er like.",
+      "Heapsort kan også brukes. Anta at input med sannsynlighet 1/2 har bare like nøkler, og ellers er en uniform permutasjon av ulike nøkler. Da er beste tid $\\Theta(n)$, mens både snittet og verste tid er $\\Theta(n\\lg n)$."
     ],
     thinking: [
       "Finn en algoritme der beste og verste tilfelle er ulike. Da må du sjekke om gjennomsnittet er lik ett av dem.",
-      "Merge-Sort, Heapsort og Counting-Sort har samme kjøretid i alle tilfeller. De fungerer ikke som eksempel."
+      "Merge-Sort, Build-Max-Heap og Counting-Sort har samme asymptotiske kjøretid i beste og verste tilfelle for faste størrelsesparametre."
     ],
     traps: [
       { t: "Merge-Sort", why: "Merge-Sort har Θ(n lg n) i alle tilfeller. Beste og verste er like, så det finnes ingen forskjell å vise." },
-      { t: "Heapsort", why: "Heapsort har Θ(n lg n) i alle tilfeller. Beste og verste er like." },
+      { t: "Build-Max-Heap", why: "Build-Max-Heap tar Θ(n) både i beste og verste tilfelle." },
       { t: "Counting-Sort", why: "Counting-Sort har Θ(n + k) i alle tilfeller. Beste og verste er like." }
     ],
     answer: "Insertion-Sort: [[teal:$\\Theta(n)$]] beste, [[orange:$\\Theta(n^2)$]] verste, [[purple:$\\Theta(n^2)$]] gjennomsnitt. Gjennomsnittet er lik verste tilfelle, fordi Θ ikke viser konstantene."

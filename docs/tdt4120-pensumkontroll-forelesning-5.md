@@ -38,7 +38,7 @@ Kontrollen er gjort 2026-11-29, etter omarbeidingen av forelesning 5. Den følge
 
 **Feil som er funnet og rettet i denne runden**
 
-- Heapsort-teksten sa at beste tilfelle er Θ(n). Øving 5, oppgave 10 gir O(n) når alle elementene er like, men Θ(n lg n) ellers. Teksten er rettet: Θ(n lg n) i verste tilfelle, med unntaket for like elementer.
+- Heapsort har beste kjøretid Θ(n) når like nøkler er tillatt, og dette oppnås for eksempel når alle er like (øving 5, oppgave 10). Verste kjøretid er Θ(n lg n), og det samme gjelder snittet over uniforme permutasjoner av ulike nøkler.
 - Teksten om Heapsort i tabellen i eksamensrepetisjonen ble rettet på samme måte.
 - Prioritetskøsimuleringen lot det hentede elementet stå to ganger i tabellen. Uttaket flytter nå elementet ut av heapen, slik at hver id bare finnes én gang.
 - Pekerfiguren hadde feil plassering og kuttet bokser. Den er tegnet på nytt.
