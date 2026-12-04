@@ -16,14 +16,50 @@ export const HV = {
     ],
     f: ["Ingen tilleggskrav. Tallene må bare kunne sammenlignes med $>$."]
   },
-  "Merge-Sort": { h: "Deler tabellen i to like halvdeler, sorterer hver halvdel rekursivt, og fletter de to sorterte halvdelene sammen. Flettingen velger alltid det minste av de to hodene.", f: ["Stabil: like verdier beholder rekkefølgen.", "Ikke på plass: bruker hjelpetabeller."] },
-  "Quicksort": { h: "Velger en pivot, og PARTITION flytter mindre elementer til venstre og større til høyre. Pivoten står da på sin endelige plass, og de to delene sorteres rekursivt.", f: ["Ikke stabil.", "For tilfeldig input deler pivoten ofte godt nok."] },
-  "Randomized-Quicksort": { h: "Samme som Quicksort, men pivoten velges tilfeldig i hver runde. Da kan ingen fast input gi dårlig deling hele tiden.", f: ["Forventningen gjelder for alle input, fordi pivoten er tilfeldig."] },
+  "Merge-Sort": {
+    p: "Input er en tabell $A[1 : n]$ med $n$ tall som kan sammenlignes med $\\le$. Output er de samme tallene i stigende rekkefølge.",
+    h: "Deler tabellen i to like halvdeler, sorterer hver halvdel rekursivt, og fletter de to sorterte halvdelene sammen. Flettingen velger alltid det minste av de to hodene.",
+    k: "Induksjon over lengden. Ett element er sortert fra start. Er de to halvdelene sortert, gir MERGE en sortert tabell, fordi den alltid tar det minste av de gjenværende elementene.",
+    s: [
+      "Styrke: $\\Theta(n\\lg n)$ i alle tilfeller, og stabil.",
+      "Svakhet: bruker $\\Theta(n)$ ekstra plass, mens Quicksort sorterer på plass."
+    ],
+    f: ["Stabil: like verdier beholder rekkefølgen.", "Ikke på plass: bruker hjelpetabeller."]
+  },
+  "Quicksort": {
+    p: "Input er en tabell $A[1 : n]$ med tall som kan sammenlignes med $\\le$. Output er de samme tallene i stigende rekkefølge.",
+    h: "Velger en pivot, og PARTITION flytter mindre elementer til venstre og større til høyre. Pivoten står da på sin endelige plass, og de to delene sorteres rekursivt.",
+    k: "PARTITION plasserer pivoten på sin endelige plass, med mindre elementer til venstre og større til høyre. Er begge delene sortert, er hele tabellen sortert. Ett element eller en tom del er sortert fra start.",
+    s: [
+      "Styrke: sorterer på plass, og er ofte raskere i praksis enn Merge-Sort.",
+      "Svakhet: $\\Theta(n^2)$ i verste tilfelle, for eksempel på sortert input med siste element som pivot."
+    ],
+    f: ["Ikke stabil.", "For tilfeldig input deler pivoten ofte godt nok."]
+  },
+  "Randomized-Quicksort": {
+    p: "Samme input og output som Quicksort.",
+    h: "Samme som Quicksort, men pivoten velges tilfeldig i hver runde. Da kan ingen fast input gi dårlig deling hele tiden.",
+    k: "Samme korrekthet som Quicksort. Den tilfeldige pivoten endrer bare hvilken pivot vi velger, ikke resultatet.",
+    s: [
+      "Styrke: forventet $\\Theta(n\\lg n)$ for alle input, fordi ingen input er spesielt ille.",
+      "Svakhet: verste tilfelle er $\\Theta(n^2)$, men det er svært lite sannsynlig."
+    ],
+    f: ["Forventningen gjelder for alle input, fordi pivoten er tilfeldig."]
+  },
   "Heapsort": { h: "Bygger en maks-heap av hele tabellen, bytter den største (roten) bakerst, og reparerer heapen av de gjenværende elementene med MAX-HEAPIFY. Prosessen gjentas.", f: ["Tabellen har n tall uten krav til rekkefølge."] },
   "Counting-Sort": { h: "Teller hvor mange ganger hver verdi forekommer, og finner posisjonen til hver verdi ved å summere tellingene. Elementene skrives baklengs til utdata, og det gir stabilitet.", f: ["Verdiene er heltall i et kjent, lite område 0 til k."] },
   "Radix-Sort": { h: "Sorterer tallene siffer for siffer, fra minst til mest signifikant siffer, med en stabil sortering i hvert steg. Når alle siffer er sortert, er tabellen sortert.", f: ["Subrutinen må være stabil, ellers feiler algoritmen."] },
   "Bucket-Sort": { h: "Fordeler tallene i bøtter etter verdi, sorterer hver bøtte (for eksempel med insertion-sort), og setter bøttene sammen i rekkefølge.", f: ["Tallene er uniformt fordelt i $[0, 1)$. Det er forutsetningen for forventet lineær tid."] },
-  "Binærsøk (Bisect)": { h: "Sammenligner midtelementet med v og fjerner den halvdelen der v ikke kan være. Gjentas til v er funnet, eller området er tomt.", f: ["Tabellen er sortert."] },
+  "Binærsøk (Bisect)": {
+    p: "Input er en sortert tabell $A[1 : n]$ og et tall $v$. Output er en indeks $q$ med $A[q] = v$, eller NIL hvis $v$ ikke finnes.",
+    h: "Sammenligner midtelementet med v og fjerner den halvdelen der v ikke kan være. Gjentas til v er funnet, eller området er tomt.",
+    k: "Hvis $v$ finnes, ligger den i $A[p : r]$. Initialisering: hele tabellen. Vedlikehold: vi fjerner bare en halvdel der $v$ ikke kan være. Terminering: er $p > r$, er området tomt, så $v$ finnes ikke.",
+    s: [
+      "Styrke: $\\Theta(\\lg n)$ i verste tilfelle, mye raskere enn lineært søk på store tabeller.",
+      "Svakhet: tabellen må være sortert. Hvis ikke, må vi sortere først, og det koster $\\Theta(n\\lg n)$ med Merge-Sort."
+    ],
+    f: ["Tabellen er sortert."]
+  },
   "Randomized-Select": { h: "Velger en tilfeldig pivot og partisjonerer som i Quicksort. Pivoten gir rangen til elementet, og vi går bare inn i den siden der det k-te minste ligger.", f: ["Tabellen trenger ikke å være sortert."] },
   "Select": { h: "Deler tabellen i grupper på 5, finner medianen i hver gruppe, og bruker medianen av disse som pivot. Det gir alltid en pivot som deler tabellen grovt sett i to.", f: ["Pensum: kjenn hovedideen og kjøretiden. Virkemåten i detalj trenger du ikke."] },
   "Tree-Search (iterativ og rekursiv)": { h: "Starter i roten og går til venstre hvis nøkkelen er mindre, og til høyre hvis den er større. Den iterative versjonen bruker en løkke, og den rekursive kaller seg selv på deltreet.", f: ["Treet er et binært søketre."] },

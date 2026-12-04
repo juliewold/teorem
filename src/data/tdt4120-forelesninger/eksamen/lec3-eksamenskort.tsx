@@ -265,21 +265,21 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "o3-4", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 4, year: 2026, term: "øving 3", support: false,
     title: "Partition: hva er garantert?", source: SRC_O3,
-    text: ["Hvilke av utsagnene er sanne om å kjøre PARTITION(A, 1, n), der n er lengden til A?", "A[1] ≤ A[n] etter Partition.", "A er sortert etter Partition, uansett hvordan A ser ut før.", "Hvis A er sortert før Partition, er kjøretiden $\\Theta(n^2)$.", "A forblir uendret hvis A[n] er strengt større enn alle andre elementer før Partition."],
+    text: ["Hvilke av utsagnene er sant om å kjøre PARTITION(A,1,n) der n er lengden til A?", "Etter vi har kjørt PARTITION, er vi garantert at A[1] ⩽ A[n].", "A vil være sortert etter å ha kjørt PARTITION uansett hvordan A ser ut før vi kjører metoden.", "Hvis A er sortert før vi kaller PARTITION, vil kjøretiden til funksjonskallet være Θ(n²).", "A vil forbli uforandret dersom A[n] er ekte større enn alle de andre elementene i A før vi kjører PARTITION."],
     note: "Flere utsagn kan være sanne. Velg alle du mener er sanne, og trykk Sjekk svar.",
     multi: true,
     options: [
-      { t: "A[1] ≤ A[n] etter Partition", ok: true },
-      { t: "A er sortert etter Partition, uansett input", ok: false },
-      { t: "Hvis A er sortert, er kjøretiden $\\Theta(n^2)$", ok: false },
-      { t: "A forblir uendret hvis A[n] er størst", ok: true }
+      { t: "Etter vi har kjørt PARTITION, er vi garantert at A[1] ⩽ A[n].", ok: true },
+      { t: "A vil være sortert etter å ha kjørt PARTITION uansett hvordan A ser ut før vi kjører metoden.", ok: false },
+      { t: "Hvis A er sortert før vi kaller PARTITION, vil kjøretiden til funksjonskallet være Θ(n²).", ok: false },
+      { t: "A vil forbli uforandret dersom A[n] er ekte større enn alle de andre elementene i A før vi kjører PARTITION.", ok: true }
     ],
     steps: [
       "Partition deler tabellen i tre deler: mindre enn pivot, pivot, og større enn pivot.",
       "[[green:$A[1] \\le A[n]$]] er sant: $A[1]$ ligger i første del, og $A[n]$ i siste del.",
       "[[red:A er ikke sortert]]: Partition deler bare i to deler, og sorterer ikke innad.",
       "[[red:Partition er lineær]]: løkken går gjennom hvert element én gang, uansett input.",
-      "[[green:A[n] er størst]]: da er alle andre mindre enn pivot, så ingenting bytter plass.",
+      "[[green:A[n] er størst]]: alle andre er mindre enn pivot, så hvert $A[j] \\le x$ gir et bytte med seg selv. Det avsluttende byttet bytter pivot med seg selv. Ingenting endres.",
     ],
     thinking: ["Partition flytter ikke noe unødvendig. Hva er pivot, og hvor havner den?"],
     traps: [
@@ -290,7 +290,7 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "o3-21", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 21, year: 2026, term: "øving 3", support: false,
     title: "Rekurrens med ulikhet: T(n) ≥ 7T(n/4) + $\\Theta(n \\lg n)$", source: SRC_O3,
-    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩾ 7T(n/4) + $\\Theta(n \\lg n)$. Hva stemmer om T(n)?", "Velg alle som stemmer."],
+    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩾ 7 ⋅ T(n/4) + $\\Theta(n \\lg n)$. Hva stemmer om T(n)?"],
     note: "Flere svar kan være riktige. Med ulikhet gir masterteoremet bare en nedre grense.",
     multi: true,
     options: [
@@ -298,7 +298,8 @@ export const EXAM_CARDS_PART_2 = [
       { t: "T(n) = $\\mathcal{O}(n^{\\log_4 7})$", ok: false },
       { t: "T(n) = $\\Theta(n^{\\log_4 7})$", ok: false },
       { t: "T(n) = $\\Omega(n \\lg n)$", ok: true },
-      { t: "T(n) = $\\mathcal{O}(n \\lg n)$", ok: false }
+      { t: "T(n) = $\\mathcal{O}(n \\lg n)$", ok: false },
+      { t: "T(n) = $\\Theta(n \\lg n)$", ok: false }
     ],
     steps: [
       "Steg 1: Ulikheten $T(n) \\ge 7T(n/4) + \\Theta(n\\lg n)$ gir en nedre grense. Vi bruker likheten $S(n) = 7S(n/4) + n\\lg n$, og $T(n) \\ge S(n)$ gir $T(n) = \\Omega(S(n))$.",
@@ -319,15 +320,16 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "o3-22", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 22, year: 2026, term: "øving 3", support: false,
     title: "To ulikheter: T ≤ 3T(n/4) og T ≥ 2T(n/3)", source: SRC_O3,
-    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩽ 3T(n/4) + $\\Theta(n \\lg n)$ og T(n) ⩾ 2T(n/3) + O(n).", "Hva stemmer om T(n)? Velg alle som stemmer."],
+    text: ["La T(n) være en algoritmisk rekurrens, slik at T(n) ⩽ 3 ⋅ T(n/4) + $\\Theta(n \\lg n)$ og T(n) ⩾ 2 ⋅ T(n/3) + O(√n). Hva stemmer om T(n)?"],
     note: "Flere svar kan være riktige. Den første ulikheten gir en øvre grense, og den andre en nedre grense.",
     multi: true,
     options: [
-      { t: "T(n) = $\\Omega(n^{\\log_3 2})$", ok: true },
-      { t: "T(n) = $\\mathcal{O}(n \\lg n)$", ok: true },
-      { t: "T(n) = $\\Theta(n^{\\log_3 2})$", ok: false },
-      { t: "T(n) = $\\mathcal{O}(n^{\\log_3 2})$", ok: false },
-      { t: "T(n) = $\\Omega(n \\lg n)$", ok: false }
+      { t: "$\\Theta(n^{\\log_3 2})$", ok: false },
+      { t: "$\\Omega(n \\lg n)$", ok: false },
+      { t: "$\\Omega(n^{\\log_3 2})$", ok: true },
+      { t: "$\\mathcal{O}(n^{\\log_3 2})$", ok: false },
+      { t: "$\\Theta(n \\lg n)$", ok: false },
+      { t: "$\\mathcal{O}(n \\lg n)$", ok: true }
     ],
     steps: [
       "Steg 1: Øvre grense, $T(n) \\le 3T(n/4) + \\Theta(n\\lg n)$. Finn a, b, f(n), d og k.",
@@ -337,7 +339,7 @@ export const EXAM_CARDS_PART_2 = [
       "Steg 3: Sammenlign d og c. Her er $d = 1 > c \\approx 0{,}792$, så tilfelle 3. Velg $\\varepsilon = 0{,}1$: $c + \\varepsilon \\approx 0{,}892 \\le 1 = d$, så $f(n) = \\Omega(n^{c+\\varepsilon})$.",
       "Steg 4: Regularitet. $" + xc("a","3") + "\\,f(n/4) = 3\\cdot\\tfrac{n}{4}\\lg\\tfrac{n}{4} = \\tfrac{3}{4}\\,n(\\lg n - 2) \\le " + xc("g","\\tfrac{3}{4}") + "\\,n\\lg n$, med " + xc("g","\\gamma") + " = " + xc("g","3/4") + " < 1.",
       "Steg 5: Svar for øvre grense: $T(n) = O(n\\lg n)$, fordi $\\le$ gir bare en øvre grense.",
-      "Nedre grense, $T(n) \\ge 2T(n/3) + O(n)$. Vi bruker $f(n) = 0$ som nedre grense: $T(n) \\ge 2T(n/3)$.",
+      "Nedre grense, $T(n) \\ge 2T(n/3) + O(\\sqrt{n})$. Vi bruker $f(n) = 0$ som nedre grense: $T(n) \\ge 2T(n/3)$.",
       {m: "$" + xc("a","2") + ",\\; " + xc("b","3") + ",\\; " + xc("c","c") + " = \\log_{" + xc("b","3") + "} " + xc("a","2") + " = \\frac{\\lg 2}{\\lg 3} \\approx " + xc("c","0{,}631") + "$"},
       "Med $f = 0 = O(n^{c-\\varepsilon})$ er tilfelle 1, så $S(n) = \\Theta(n^{c})$ og $T(n) = \\Omega(n^{c})$.",
       {m: "$T(n) = \\Omega(n^{" + xc("c","\\log_3 2") + "})$"}
@@ -351,9 +353,9 @@ export const EXAM_CARDS_PART_2 = [
   {
     id: "o3-12", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 12, year: 2026, term: "øving 3", support: false,
     title: "Masterteoremet: T(n) = 32T(n/4) + 3n³ + 7n", source: SRC_O3,
-    text: ["La T(n) = 32 · T(n/4) + 3n³ + 7n være en algoritmisk rekurrens. Hvilket tilfelle tilhører rekurrensen når du bruker masterteoremet?"],
+    text: ["La T(n) = 32 · T(n/4) + 3n³ + 7n være en algoritmisk rekurrens. Hvilket tilfelle tilhører rekurrensen når du benytter masterteoremet?"],
     ownOptions: true,
-    options: [{ t: "Tilfelle 1", ok: false }, { t: "Tilfelle 2", ok: false }, { t: "Tilfelle 3", ok: true }, { t: "Ingen av dem", ok: false }],
+    options: [{ t: "Tilfelle 2", ok: false }, { t: "Tilfelle 1", ok: false }, { t: "Ingen av dem", ok: false }, { t: "Tilfelle 3", ok: true }],
     steps: [
       "Steg 1: Finn a, b, f(n), d og k. Standardformen rett over, og rekurrensen fra oppgaven under.",
       {m: "$T(n) = " + xc("a","a") + "\\,T\\!\\left(\\frac{n}{" + xc("b","b") + "}\\right) + " + xc("f","f(n)") + "$"},

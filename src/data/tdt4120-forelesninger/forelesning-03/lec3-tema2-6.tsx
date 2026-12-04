@@ -482,7 +482,7 @@ export function T3Rekurrenser() {
 export function T3MasterUtvidet() {
   return (
     <div>
-      <h3>7. Når kan ikke masterteoremet brukes?</h3>
+      <h3>15. Når kan ikke masterteoremet brukes?</h3>
       <div className="small">{rt("Masterteoremet krever $T(n) = a\\,T(n/b) + f(n)$, like store delinstanser, og $f(n)$ må være $\\Theta(n^{d}\\lg^{k} n)$. Hvis én av disse tingene mangler, må du bruke en annen metode.")}</div>
       <table className="tab rek3">
         <thead><tr><th>Rekurrens</th><th>Hvorfor masterteoremet ikke gjelder</th><th>Metode</th></tr></thead>
@@ -540,7 +540,7 @@ export function T3MasterUtvidet() {
 
       <div className="warn"><b>Fallgruve:</b> {rt("Ikke skriv $f(n)$ sitt eget svar. $\\Theta(n^2\\lg^2 n)$ er $f(n)$, ikke $T(n)$. Tilfelle 2 øker lg-potensen med én.")}</div>
 
-      <h3>8. Ulikheter i rekurrensen: øvre og nedre grense</h3>
+      <h3>16. Ulikheter i rekurrensen: øvre og nedre grense</h3>
       <div className="rule">{rt("Med $\\le$ i rekurrensen får du en øvre grense, $O$. Med $\\ge$ får du en nedre grense, $\\Omega$. Bare når du har begge, og de stemmer med hverandre, får du $\\Theta$.")}</div>
       <Gjennomregnet
         tittel="Utregning: nedre grense, $T(n) \ge 7\,T(n/4) + \Theta(n\lg n)$"
