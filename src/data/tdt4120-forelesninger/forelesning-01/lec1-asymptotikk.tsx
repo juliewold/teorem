@@ -145,8 +145,8 @@ export function DefinisjonerTabell() {
     { sym: "O(g)", def: "$f(n) \\in O(g(n))$ hvis det finnes $c > 0$ og $n_0$ slik at $0 \\le f(n) \\le c\\,g(n)$ for alle $n \\ge n_0$.", say: "øvre grense, opp til en konstant" },
     { sym: "\\Omega(g)", def: "$f(n) \\in \\Omega(g(n))$ hvis det finnes $c > 0$ og $n_0$ slik at $0 \\le c\\,g(n) \\le f(n)$ for alle $n \\ge n_0$.", say: "nedre grense, opp til en konstant" },
     { sym: "\\Theta(g)", def: "$f(n) \\in \\Theta(g(n))$ hvis det finnes $c_1, c_2 > 0$ og $n_0$ slik at $c_1 g(n) \\le f(n) \\le c_2 g(n)$ for alle $n \\ge n_0$.", say: "både øvre og nedre grense" },
-    { sym: "o(g)", def: "$f(n) \\in o(g(n))$ hvis det for **alle** $c > 0$ finnes $n_0$ slik at $0 \\le f(n) < c\\,g(n)$ for alle $n \\ge n_0$.", say: "øvre grense som ikke er stram" },
-    { sym: "\\omega(g)", def: "$f(n) \\in \\omega(g(n))$ hvis det for **alle** $c > 0$ finnes $n_0$ slik at $0 \\le c\\,g(n) < f(n)$ for alle $n \\ge n_0$.", say: "nedre grense som ikke er stram" }
+    { sym: "o(g)", def: "$f(n) \\in o(g(n))$ hvis det for alle $c > 0$ finnes $n_0$ slik at $0 \\le f(n) < c\\,g(n)$ for alle $n \\ge n_0$.", say: "øvre grense som ikke er stram" },
+    { sym: "\\omega(g)", def: "$f(n) \\in \\omega(g(n))$ hvis det for alle $c > 0$ finnes $n_0$ slik at $0 \\le c\\,g(n) < f(n)$ for alle $n \\ge n_0$.", say: "nedre grense som ikke er stram" }
   ];
   return (
     <div>
