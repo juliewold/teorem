@@ -47,9 +47,27 @@ export const HV = {
     f: ["Forventningen gjelder for alle input, fordi pivoten er tilfeldig."]
   },
   "Heapsort": { h: "Bygger en maks-heap av hele tabellen, bytter den største (roten) bakerst, og reparerer heapen av de gjenværende elementene med MAX-HEAPIFY. Prosessen gjentas.", f: ["Tabellen har n tall uten krav til rekkefølge."] },
-  "Counting-Sort": { h: "Teller hvor mange ganger hver verdi forekommer, og finner posisjonen til hver verdi ved å summere tellingene. Elementene skrives baklengs til utdata, og det gir stabilitet.", f: ["Verdiene er heltall i et kjent, lite område 0 til k."] },
-  "Radix-Sort": { h: "Sorterer tallene siffer for siffer, fra minst til mest signifikant siffer, med en stabil sortering i hvert steg. Når alle siffer er sortert, er tabellen sortert.", f: ["Subrutinen må være stabil, ellers feiler algoritmen."] },
-  "Bucket-Sort": { h: "Fordeler tallene i bøtter etter verdi, sorterer hver bøtte (for eksempel med insertion-sort), og setter bøttene sammen i rekkefølge.", f: ["Tallene er uniformt fordelt i $[0, 1)$. Det er forutsetningen for forventet lineær tid."] },
+  "Counting-Sort": {
+    p: "Gitt $A[1 : n]$ med heltallsnøkler i $0, \\ldots, k$, returner en ny tabell $B$ med de samme elementene i stigende nøkkelrekkefølge.",
+    h: "Tell forekomstene i $C$. Summer tellingene fra venstre. Les så $A$ fra høyre og legg hvert element på plassen $C[v]$ for nøkkelen $v$. Trekk 1 fra $C[v]$ etter hver plassering.",
+    k: "Etter summeringen er $C[v]$ antallet nøkler $\\le v$. Det avgrenser én blokk per nøkkel i $B$. Under plasseringen peker $C[v]$ på siste ledige plass i blokken så lenge det gjenstår en $v$. Vi fyller bakfra, så like nøkler beholder rekkefølgen.",
+    f: ["$k$ er en kjent øvre grense."],
+    s: ["Lineær når $k = O(n)$. Telletabellen trenger $k+1$ plasser, så en stor øvre grense gjør metoden dyr.", "Direkte oppslag i $C$ gir mer informasjon enn en sammenligning. Et binært sammenligningstre må ha minst $n!$ blader for ulike nøkler. Med høyst $2^h$ blader ved høyde $h$ får vi $h \\ge \\lg(n!) = \\Theta(n\\lg n)$ i verste tilfelle."]
+  },
+  "Radix-Sort": {
+    p: "Gitt $n$ nøkler med $d$ siffer, ordne de samme elementene i stigende nøkkelrekkefølge i $A$.",
+    h: "Sorter hele tabellen på enerne, så tierne og videre til mest signifikante siffer.",
+    k: "Etter pass $i$ er tabellen sortert på de $i$ minst signifikante sifrene. Neste pass ordner ulike nye siffer. For like nye siffer bevarer stabiliteten rekkefølgen fra de tidligere passene. Etter $d$ pass er hele nøkkelen sortert.",
+    f: ["Sifrene må kunne leses i samme posisjoner, med ledende nuller ved behov.", "Hvert pass bruker stabil sortering."],
+    s: ["Counting-Sort per siffer gir små telletabeller selv for store hele nøkler.", "Mange siffer krever mange pass over tabellen."]
+  },
+  "Bucket-Sort": {
+    p: "Gitt $n$ tall i $[0,1)$, returner en liste med de samme tallene i stigende rekkefølge.",
+    h: "Lag $n$ tomme lister. Legg $x$ i liste $B[\\lfloor nx\\rfloor]$. Sorter hver liste med Insertion-Sort, og les dem ut fra $B[0]$ til $B[n-1]$.",
+    k: "Bøtte $b$ inneholder bare tall i $[b/n,(b+1)/n)$. Tall i en tidligere bøtte er mindre, og sorteringen ordner hvert intervall for seg.",
+    f: ["Korrekt for alle verdier i $[0,1)$.", "Uavhengig, uniform trekking gir forventet lineær tid."],
+    s: ["Store bøtter gjør Insertion-Sort dyr. Bevar innsettingsrekkefølgen i hver bøtte og bruk en stabil subrutine hvis resultatet skal være stabilt."]
+  },
   "Binærsøk (Bisect)": {
     p: "Input er en sortert tabell $A[1 : n]$ og et tall $v$. Output er en indeks $q$ med $A[q] = v$, eller NIL hvis $v$ ikke finnes.",
     h: "Sammenligner midtelementet med v og fjerner den halvdelen der v ikke kan være. Gjentas til v er funnet, eller området er tomt.",
@@ -60,8 +78,18 @@ export const HV = {
     ],
     f: ["Tabellen er sortert."]
   },
-  "Randomized-Select": { h: "Velger en tilfeldig pivot og partisjonerer som i Quicksort. Pivoten gir rangen til elementet, og vi går bare inn i den siden der det k-te minste ligger.", f: ["Tabellen trenger ikke å være sortert."] },
-  "Select": { h: "Deler tabellen i grupper på 5, finner medianen i hver gruppe, og bruker medianen av disse som pivot. Det gir alltid en pivot som deler tabellen grovt sett i to.", f: ["Pensum: kjenn hovedideen og kjøretiden. Virkemåten i detalj trenger du ikke."] },
+  "Randomized-Select": {
+    p: "Gitt $A[p:r]$ og $1 \\le i \\le r-p+1$, returner verdien som ville stått på plass $i$ i den sorterte deltabellen.",
+    h: "Velg en uniformt tilfeldig pivot og partisjoner. Med pivot på indeks $q$ er rangen $k=q-p+1$. Returner pivoten ved $i=k$. Fortsett til venstre med $i$ ved $i<k$, eller til høyre med $i-k$ ved $i>k$.",
+    k: "Én verdi igjen gir svaret direkte. Etter partisjonering ligger de $k$ minste verdiene til og med pivoten. Derfor kan vi forkaste høyre del ved $i<k$. Ved $i>k$ forkaster vi de første $k$ og trekker $k$ fra rangen. Hvert kall bevarer svaret og søker i et mindre område.",
+    f: ["Analysen av forventet lineær tid forutsetter ulike nøkler med denne partisjoneringen."],
+    s: ["Én del undersøkes videre, så vi sparer arbeidet med full sortering.", "Uheldige pivoter kan gi kvadratisk tid. Select gir en lineær garanti."]
+  },
+  "Select": {
+    p: "Gitt en deltabell og en gyldig rang $i$, returner den $i$-te minste verdien.",
+    h: "Medianen av medianene i femmergrupper gir en pivot som gjør at en fast andel kan forkastes. Pensum krever at du kjenner ideen og garantien om lineær tid.",
+    s: ["Finn de $k$ minste usortert: finn terskelen med Select på rang $k$. Behold alle verdier under terskelen og fyll opp til $k$ med verdier lik terskelen. Ett ekstra gjennomløp gir fortsatt $O(n)$ i verste tilfelle."]
+  },
   "Tree-Search (iterativ og rekursiv)": { h: "Starter i roten og går til venstre hvis nøkkelen er mindre, og til høyre hvis den er større. Den iterative versjonen bruker en løkke, og den rekursive kaller seg selv på deltreet.", f: ["Treet er et binært søketre."] },
   "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": { h: "Tree-Minimum følger venstre barn til bunnen, og Tree-Maximum følger høyre. Tree-Successor går til minimum i høyre deltre hvis det finnes, og ellers opp til første forelder der vi kommer fra venstre. Predecessor er speilbildet.", f: ["Treet er et binært søketre."] },
   "INORDER-TREE-WALK": { h: "Besøker venstre deltre, deretter noden, og til slutt høyre deltre. Rekursjonen gir nøklene i sortert rekkefølge.", f: ["Treet er et binært søketre. Uten den egenskapen er utskriften ikke sortert."] },

@@ -35,21 +35,28 @@ const KT: Record<string, string[][]> = {
     ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "BUILD-MAX-HEAP er $\\Theta(n)$, og $n - 1$ uttak koster $O(\\lg n)$ hver"],
     ["Verste", "$\\Theta(n \\lg n)$", "samme som gjennomsnittlig"]],
   "Counting-Sort": [
-    ["Alle tilfeller", "$\\Theta(n + k)$", "$\\Theta(n)$ når $k$ er konstant. Sammenligner ikke, så den slipper $\\Omega(n \\lg n)$."]],
+    ["Alle tilfeller", "$\\Theta(n + k)$", "Nullstilling og summering går over $k+1$ tellere. Telling og plassering går hver over $n$ elementer."],
+  ],
   "Radix-Sort": [
-    ["Alle tilfeller", "$\\Theta(d(n + k))$", "$\\Theta(n)$ når $d$ og $k$ er konstanter"]],
+    ["Alle tilfeller", "$\\Theta(d(n + k))$", "$d$ pass med Counting-Sort, hvert med kostnad $\\Theta(n+k)$. Lineær for konstant $d$ og $k=O(n)$."],
+  ],
   "Bucket-Sort": [
-    ["Gjennomsnittlig", "$\\Theta(n)$", "tallene er uniformt fordelt i $[0, 1)$, så hver bøtte får få tall"],
-    ["Verste", "$\\Theta(n^2)$", "alle tallene havner i samme bøtte"]],
+    ["Beste", "$\\Theta(n)$", "Én verdi per bøtte gir trivielle sorteringer. Fordeling og samling tar lineær tid."],
+    ["Gjennomsnittlig", "$\\Theta(n)$", "En bøtte med $b$ tall koster $O(1+b^2)$ å sortere. Hvert av de $\\binom n2$ parene deler bøtte med sannsynlighet $1/n$, så $E[\\sum b^2]=n+2\\binom n2/n=2n-1$. Fordeling og samling tar $\\Theta(n)$."],
+    ["Verste", "$\\Theta(n^2)$", "Alle tall kan havne i samme bøtte i omvendt rekkefølge. Insertion-Sort der bruker $\\Theta(n^2)$."],
+  ],
   "Binærsøk (Bisect)": [
     ["Beste", "$\\Theta(1)$", "tallet står midt i tabellen"],
     ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "$T(n) = T(n/2) + \\Theta(1)$: området halveres i hvert steg"],
     ["Verste", "$\\Theta(\\lg n)$", "samme som gjennomsnittlig"]],
   "Randomized-Select": [
-    ["Forventet", "$\\Theta(n)$", "for alle input, fordi pivoten velges tilfeldig"],
-    ["Verste", "$\\Theta(n^2)$", "pivoten er alltid den minste eller største"]],
+    ["Beste", "$\\Theta(n)$", "Pivoten kan treffe rangen direkte etter én partisjonering."],
+    ["Forventet", "$\\Theta(n)$", "Med sannsynlighet minst $1/2$ etterlater pivoten høyst $3/4$ av området. Det tar i snitt høyst to forsøk per slik reduksjon. Lineært arbeid per deltabell gir en geometrisk sum $O(n)$, og første partisjonering tar $\\Theta(n)$."],
+    ["Verste", "$\\Theta(n^2)$", "Ved søk etter maksimum kan pivoten alltid være minimum. Partisjonering over størrelsene $n,n-1,\\ldots,2$ gir kvadratisk tid."],
+  ],
   "Select": [
-    ["Alle tilfeller", "$\\Theta(n)$", "median av medianene gir en pivot som deler tabellen grovt sett i to"]],
+    ["Verste", "$\\Theta(n)$", "Medianen av medianene garanterer at en fast andel kan forkastes. Detaljene i analysen er utenfor D7."],
+  ],
   "Tree-Search (iterativ og rekursiv)": [
     ["Beste", "$\\Theta(1)$", "nøkkelen står i roten"],
     ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "tilfeldig input gir forventet høyde $\\Theta(\\lg n)$"],

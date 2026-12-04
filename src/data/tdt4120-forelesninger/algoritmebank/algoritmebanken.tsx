@@ -13,6 +13,7 @@ import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, Sim
 import { IN_CODE, SimInsertion } from "../forelesning-01/lec1-insertion-sim";
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
+import { SELECT_LINES } from "../forelesning-04/lec4";
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
 import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim";
 import { SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
@@ -130,7 +131,7 @@ export const ALG_BANK = [
   { cat: "Søk, seleksjon og binære søketrær", items: [
     { n: "Binærsøk (Bisect)", l: "3", d: "Halverer søkeområdet i en sortert tabell til tallet er funnet.", sim: SimBisect, pseudo: BS_CODE, },
     { n: "Randomized-Select", l: "4", d: "Finner det k-te minste elementet ved å dele tabellen rundt en tilfeldig pivot.", sim: SimRandSelect, pseudo: RS_CODE, },
-    { n: "Select", l: "4", d: "Finner det k-te minste elementet i lineær tid i verste tilfelle.", },
+    { n: "Select", l: "4", d: "Finner det k-te minste elementet i lineær tid i verste tilfelle.", pseudo: slideCode("Select(A, p, r, i)", SELECT_LINES), },
     { n: "Tree-Search (iterativ og rekursiv)", l: "5", d: "Søker etter en nøkkel i et binært søketre ved å gå til venstre eller høyre. Den iterative versjonen bruker en løkke, og den rekursive kaller seg selv på deltreet.", sim: SimBSTSearch, pseudo: TS_CODE, },
     { n: "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor", l: "5", sim: SimTreeSucc, d: "Finner minste og største nøkkel, og nøkkelen som kommer rett etter (Successor) eller rett før (Predecessor) i et binært søketre.", pseudo: TREE_MIN_CODE, },
     { n: "INORDER-TREE-WALK", l: "5", d: "Skriver ut nøklene i et binært søketre i sortert rekkefølge.", sim: SimInorder, pseudo: INORDER_CODE, },
