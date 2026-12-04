@@ -1,6 +1,7 @@
 // @ts-nocheck: migrert og ikke typet ennå, som resten av eksamenskortene.
-// Øvingsoppgaver 3 (Splitt og hersk), med oppgavetekst og alternativer fra INGInious-sandkassen (arkivert, 28.10.2026)
-// og fasit fra løsningsforslaget lf-03. Vises i egen øvingsside i forelesning 3.
+// Øvingsoppgaver 3 (Splitt og hersk), med oppgavetekst, kodeblokker og alternativer lest visuelt fra
+// INGInious-PDF-en for sandkassen (arkivert, 28.10.2026), og fasit fra løsningsforslaget lf-03.
+// Vises i egen øvingsside i forelesning 3.
 // Oppgave 2–3, 5–8, 10 og 13–20 ligger her. Oppgave 4, 12, 21 og 22 ligger i lec3-eksamenskort.tsx.
 // Oppgave 9 og 11 er Python-kodeoppgaver som testes i INGInious, og er ikke med her.
 // Oppgave 23 har ingen offisiell fasit, og oppgave 24 er ekstraoppgaver.
@@ -14,10 +15,10 @@ export const OVING_KORT_FOR_F3 = [
     note: "Flere svar kan være riktige.",
     multi: true,
     options: [
-      { t: "A₁", ok: false },
-      { t: "A₂", ok: true },
       { t: "A₃", ok: true },
-      { t: "A₄", ok: false }
+      { t: "A₁", ok: false },
+      { t: "A₄", ok: false },
+      { t: "A₂", ok: true }
     ],
     steps: [
       "Substitusjon for en nedre grense: vi må vise at $T(n') \\ge c\\,n'^3$ følger av hypotesen. Uttrykket må være minst $c\\,n'^3$.",
@@ -35,7 +36,8 @@ export const OVING_KORT_FOR_F3 = [
   {
     id: "o3-2", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 2, year: 2026, term: "øving 3", support: false,
     title: "Sorteringsalgoritmer: hvilken funksjon er byttet ut?", source: SRC_O3,
-    text: ["Hvilken funksjon er byttet ut med UNKNOWN her?", "Kodeblokken i oppgaven er ikke med i kortet. Den står i INGInious-oppgaven."],
+    text: ["Hvilken funksjon er byttet ut med UNKNOWN her?"],
+    code: ["QUICKSORT(A, p, r)", "1  if p < r", "2    q = UNKNOWN(A, p, r)", "3    QUICKSORT(A, p, q − 1)", "4    QUICKSORT(A, q + 1, r)"],
     note: "Velg ett svar.",
     options: [
       { t: "PARTITION", ok: true },
@@ -44,11 +46,12 @@ export const OVING_KORT_FOR_F3 = [
       { t: "INSERTION-SORT", ok: false }
     ],
     steps: [
-      "Kodeblokken er der Quicksort kaller en prosedyre som deler tabellen rundt et splittelement.",
-      "Den prosedyren er PARTITION. Se CLRS s. 183 for pseudokoden til Quicksort."
+      "Quicksort deler tabellen i to deler rundt et element q, og kaller seg selv på hver del.",
+      "Funksjonen som gjør denne delingen er PARTITION. Den flytter tall mindre enn eller lik pivot til venstre, og større tall til høyre, og returnerer posisjonen til pivot.",
+      "QUICKSORT kan ikke være svaret, fordi den er funksjonen som kaller UNKNOWN. MERGE og INSERTION-SORT deler ikke tabellen rundt et element."
     ],
     thinking: ["Hvilken prosedyre plasserer splittelementet på sin endelige plass?"],
-    answer: "[[green:PARTITION.]] Se CLRS s. 183 for pseudokoden til Quicksort."
+    answer: "[[green:PARTITION.]] Se pseudokoden til Quicksort i CLRS."
   },
   {
     id: "o3-3", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 3, year: 2026, term: "øving 3", support: false,
@@ -57,8 +60,8 @@ export const OVING_KORT_FOR_F3 = [
     note: "Velg ett svar.",
     options: [
       { t: "MERGE-SORT gjør sorteringsarbeidet før det rekursive kallet, mens QUICKSORT gjør det etterpå.", ok: false },
-      { t: "QUICKSORT gjør sorteringsarbeidet før det rekursive kallet, mens MERGE-SORT gjør det etterpå.", ok: true },
       { t: "Begge algoritmene gjør sorteringsarbeidet etter det rekursive kallet.", ok: false },
+      { t: "QUICKSORT gjør sorteringsarbeidet før det rekursive kallet, mens MERGE-SORT gjør det etterpå.", ok: true },
       { t: "Begge algoritmene gjør sorteringsarbeidet før det rekursive kallet.", ok: false }
     ],
     steps: [
@@ -110,7 +113,8 @@ export const OVING_KORT_FOR_F3 = [
     id: "o3-7", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 7, year: 2026, term: "øving 3", support: false,
     title: "Quicksort og Merge-Sort: hvilke alternativ er korrekt?", source: SRC_O3,
     text: ["Hvilke alternativ under er korrekt?", "Det finnes mange varianter av MERGE-SORT og QUICKSORT. Bruk beskrivelsen av algoritmene fra pensum/CLRS."],
-    note: "Velg ett svar.",
+    note: "Krysser av ett eller flere alternativ.",
+    multi: true,
     options: [
       { t: "QUICKSORT sorterer på stedet (in place).", ok: true },
       { t: "QUICKSORT har en kjøretid på $\\Theta(n\\lg n)$ i verste tilfelle.", ok: false },
@@ -129,7 +133,8 @@ export const OVING_KORT_FOR_F3 = [
     id: "o3-8", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 8, year: 2026, term: "øving 3", support: false,
     title: "Randomized-Quicksort: hvilke utsagn stemmer?", source: SRC_O3,
     text: ["Hvilke av følgende utsagn om RANDOMIZED-QUICKSORT stemmer?"],
-    note: "Velg ett svar.",
+    note: "Krysser av ett eller flere alternativ.",
+    multi: true,
     options: [
       { t: "Splittelementet (pivot) velges alltid som midterste element for å få en jevn partisjon.", ok: false },
       { t: "RANDOMIZED-QUICKSORT har en kjøretid på $O(n\\lg n)$ i verste tilfelle.", ok: false },
@@ -187,7 +192,8 @@ export const OVING_KORT_FOR_F3 = [
   {
     id: "o3-15", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 15, year: 2026, term: "øving 3", support: false,
     title: "Function-A og Function-B: kjøretid", source: SRC_O3,
-    text: ["Kodeblokken for FUNCTION-A og FUNCTION-B er ikke med i kortet. Kortet bruker rekurrensene fra løsningsforslaget: $T_1(n) = T_1(n/3) + T_2(n) + \\Theta(\\sqrt{n})$ og $T_2(n) = T_1(n/3) + \\Theta(\\sqrt{n})$.", "Hva blir kjøretiden til FUNCTION-A, som funksjon av $n$?"],
+    text: ["Funksjonen FUNCTION-C under har kjøretid $\\Theta(\\sqrt{n})$. Hva blir kjøretiden til funksjonen FUNCTION-A, som funksjon av $n$?"],
+    code: ["FUNCTION-A(n)", "1  FUNCTION-C(n)", "2  if n > 1", "3    FUNCTION-A(n/3)", "4    FUNCTION-B(n)", " ", "FUNCTION-B(n)", "1  FUNCTION-C(n)", "2  if n > 1", "3    FUNCTION-A(n/3)"],
     note: "Velg ett svar.",
     options: [
       { t: "$\\Theta(\\lg n)$", ok: false },
@@ -197,50 +203,54 @@ export const OVING_KORT_FOR_F3 = [
       { t: "$\\Theta(n^2)$", ok: false }
     ],
     steps: [
-      "Sett $T_2(n)$ inn i $T_1(n)$: $T_1(n) = T_1(n/3) + T_1(n/3) + \\Theta(\\sqrt{n}) + \\Theta(\\sqrt{n})$.",
-      "Det gir $T_1(n) = 2\\,T_1(n/3) + \\Theta(\\sqrt{n})$.",
-      "Her er $a = 2$, $b = 3$, $f(n) = \\sqrt{n}$, $c = \\log_3 2 \\approx 0{,}63$ og $d = \\frac{1}{2}$.",
-      "Siden $d < c$, er det tilfelle 1, og $T_1(n) = \\Theta(n^{\\log_3 2})$."
+      "FUNCTION-B gjør arbeid $\\Theta(\\sqrt{n})$ og ett kall på $n/3$, så $T_B(n) = T_A(n/3) + \\Theta(\\sqrt{n})$.",
+      "FUNCTION-A kaller FUNCTION-C(n), FUNCTION-A(n/3) og FUNCTION-B(n). Når vi setter inn for B, får vi to kall på $n/3$: $T_A(n) = 2\\,T_A(n/3) + \\Theta(\\sqrt{n})$.",
+      "Her er $a = 2$, $b = 3$ og $f(n) = \\sqrt{n}$. Da er $c = \\log_3 2 \\approx 0{,}63$ og $d = \\frac{1}{2}$.",
+      "Siden $d < c$, er det tilfelle 1, så $T_A(n) = \\Theta(n^{\\log_3 2})$."
     ],
-    answer: "[[green:$\\Theta(n^{\\log_3 2})$]] er riktig. De rekursive kallene dominerer, fordi $\\sqrt{n}$ vokser saktere enn $n^{\\log_3 2}$."
+    answer: "[[green:$\\Theta(n^{\\log_3 2})$]] er riktig. De to kallene på $n/3$ gir mest arbeid, og $\\sqrt{n}$ vokser saktere."
   },
   {
     id: "o3-16", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 16, year: 2026, term: "øving 3", support: false,
     title: "Kjøretid for FUNCTION-D", source: SRC_O3,
-    text: ["Kodeblokken for FUNCTION-D er ikke med i kortet. Kortet bruker rekurrensen fra løsningsforslaget: $T(n) = T(n - 42) + \\Theta(1)$ for $n > 42$, og $T(n) = \\Theta(1)$ ellers.", "Hva blir kjøretiden til FUNCTION-D, som funksjon av $n$?"],
+    text: ["Hva blir kjøretiden til funksjonen FUNCTION-D, som funksjon av $n$?"],
+    code: ["FUNCTION-D(n)", "1  if n > 42", "2    FUNCTION-D(n − 42)", "3    FUNCTION-D(42)"],
     note: "Velg ett svar.",
     options: [
       { t: "$\\Theta(\\lg n)$", ok: false },
       { t: "$\\Theta(1)$", ok: false },
-      { t: "Den vil aldri stoppe.", ok: false },
+      { t: "Den vil aldri stoppe", ok: false },
       { t: "$\\Theta(n)$", ok: true },
       { t: "$\\Theta(n\\lg n)$", ok: false }
     ],
     steps: [
-      "Masterteoremet gjelder ikke, fordi argumentet synker med en konstant (42), og ikke med en faktor.",
-      "Vi må utvide rekurrensen $k$ ganger før $n \\le 42$. Det krever $k = \\lceil \\frac{n-1}{42} \\rceil$ utvidelser.",
-      "Hver utvidelse koster $\\Theta(1)$, så $T(n) = \\Theta(k) = \\Theta(n)$."
+      "Hvert kall med $n > 42$ gjør ett nytt kall med $n - 42$. Kallet med 42 stopper med en gang, fordi 42 ikke er større enn 42.",
+      "Masterteoremet gjelder ikke her, fordi argumentet synker med en konstant (42), og ikke med en faktor.",
+      "Hvert steg koster konstant tid, og det tar omtrent $n/42$ steg før $n \\le 42$. Derfor er kjøretiden $\\Theta(n)$.",
+      "Funksjonen stopper, fordi argumentet synker med 42 for hvert kall."
     ],
-    answer: "[[green:$\\Theta(n)$.]] Å trekke fra en konstant gir lineær, ikke logaritmisk, kjøretid."
+    answer: "[[green:$\\Theta(n)$.]] Å trekke fra en konstant gir lineær kjøretid, ikke logaritmisk."
   },
   {
     id: "o3-17", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 17, year: 2026, term: "øving 3", support: false,
     title: "Dobbel løkke og 36 kall", source: SRC_O3,
-    text: ["FUNCTION-E gjør først en dobbel løkke, der den skriver ut en linje per par. Hvis $n > 1$, kaller den så seg selv 36 ganger på $n/6$. Anta at PRINT tar konstant tid.", "Hva blir kjøretiden til FUNCTION-E, som funksjon av $n$?"],
-    note: "Velg ett svar. Ett av alternativene i originalen er ikke lesbart i kilden, og er utelatt.",
+    text: ["Hva blir kjøretiden til funksjonen FUNCTION-E, som funksjon av $n$? Anta at PRINT tar konstant tid."],
+    code: ["FUNCTION-E(n)", "1  for i = 1 to n", "2    for j = i + 1 to n", "3      PRINT(“Algdat ruler!”)", "4  if n > 1", "5    for i = 1 to 36", "6      FUNCTION-E(n/6)"],
+    note: "Velg ett svar.",
     options: [
       { t: "$\\Theta(n)$", ok: false },
       { t: "$\\Theta(n\\lg n)$", ok: false },
       { t: "$\\Theta(1)$", ok: false },
       { t: "$\\Theta(\\lg n)$", ok: false },
-      { t: "$\\Theta(n^2)$", ok: false },
+      { t: "$\\Theta(\\sqrt[5]{n^6}\\lg n)$", ok: false },
       { t: "$\\Theta(n^2\\lg n)$", ok: true },
+      { t: "$\\Theta(n^2)$", ok: false },
       { t: "$\\Theta(n^3)$", ok: false }
     ],
     steps: [
-      "Den dobbelte løkken gjør $\\sum_{i=1}^{n}(n - i) = \\frac{n(n-1)}{2} = \\Theta(n^2)$ arbeid.",
-      "Rekurrensen er $T(n) = 36\\,T(n/6) + \\Theta(n^2)$.",
-      "Her er $c = \\log_6 36 = 2 = d$, så tilfelle 2 med $k = 0$.",
+      "Den doble løkken gjør én PRINT for hvert par $i < j$, altså $\\frac{n(n-1)}{2} = \\Theta(n^2)$ arbeid.",
+      "Hvis $n > 1$, kaller funksjonen seg selv 36 ganger på $n/6$. Rekurrensen er $T(n) = 36\\,T(n/6) + \\Theta(n^2)$.",
+      "Her er $c = \\log_6 36 = 2$ og $d = 2$. Da er $c = d$, så tilfelle 2 med $k = 0$.",
       "Derfor er $T(n) = \\Theta(n^2\\lg n)$."
     ],
     answer: "[[green:$\\Theta(n^2 \\lg n)$]] er riktig. Arbeidet per nivå er likt, og det er lg n nivåer."
@@ -248,7 +258,8 @@ export const OVING_KORT_FOR_F3 = [
   {
     id: "o3-18", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 18, year: 2026, term: "øving 3", support: false,
     title: "Fire kall på nesten halve størrelsen", source: SRC_O3,
-    text: ["Denne oppgaven er vanskelig. Fortvil ikke om du ikke får den til.", "FUNCTION-G utfører $k^2$ operasjoner når den kalles med argumentet $k$. Kodeblokken for FUNCTION-F er ikke med i kortet. FUNCTION-F kaller først FUNCTION-G($n/6$), og kaller seg selv fire ganger på $n/2$, $n/2 - 1$, $n/2 - 2$ og $n/2 - 3$ når $n > 1$.", "Hva blir kjøretiden til FUNCTION-F, som funksjon av $n$?"],
+    text: ["Denne oppgaven er vanskelig. Fortvil ikke om du ikke får den til.", "Funksjonen FUNCTION-G under utfører $k^2$ operasjoner når den kalles med argument $k$. Hva blir kjøretiden til funksjonen FUNCTION-F, som funksjon av $n$?"],
+    code: ["FUNCTION-F(n)", "1  FUNCTION-G(n/6)", "2  if n > 1", "3    FUNCTION-F(n/2)", "4    FUNCTION-F(n/2 − 1)", "5    FUNCTION-F(n/2 − 2)", "6    FUNCTION-F(n/2 − 3)"],
     note: "Velg ett svar. Oppgaven er vanskelig.",
     options: [
       { t: "$\\Theta(\\lg n)$", ok: false },
@@ -258,13 +269,12 @@ export const OVING_KORT_FOR_F3 = [
       { t: "$\\Theta(n^2\\lg n)$", ok: true }
     ],
     steps: [
-      "Arbeidet utenfor kallene er $(n/6)^2 = \\frac{n^2}{36} = \\Theta(n^2)$.",
-      "Den nøyaktige rekurrensen er vanskelig å løse. Vi forenkler den til $T'(n) = 4\\,T'(n/2) + n^2$, som har $c = 2 = d$. Masterteoremet gir $T'(n) = \\Theta(n^2\\lg n)$, så vi gjetter $T(n) = \\Theta(n^2\\lg n)$.",
-      "Øvre grense med substitusjon: anta $T(m) \\le c\\,m^2\\lg m$ for $m < n$. Da er $T(n) \\le 4c\\,(n/2)^2\\lg(n/2) + \\frac{n^2}{36} = c\\,n^2\\lg n - c\\,n^2 + \\frac{n^2}{36}$.",
-      "Dette er $\\le c\\,n^2\\lg n$ når $c \\ge \\frac{1}{36}$.",
-      "Grunntilfellet: $T(1) = \\frac{1}{36}$, men $c\\cdot 1^2\\lg 1 = 0$. Så $n = 1$ duger ikke. Velg en stor $n_0$ som grunntilfelle, og sjekk de små verdiene direkte."
+      "Hvert kall til FUNCTION-F gjør et kall til FUNCTION-G($n/6$), som koster $(n/6)^2 = \\frac{n^2}{36} = \\Theta(n^2)$.",
+      "FUNCTION-F kaller seg selv fire ganger på omtrent $n/2$. For enkelhets skyld regner vi alle fire kallene som $n/2$. Rekurrensen blir da $T(n) = 4\\,T(n/2) + \\Theta(n^2)$.",
+      "Her er $a = 4$, $b = 2$, $c = \\log_2 4 = 2$ og $d = 2$. Da er $c = d$, så tilfelle 2 med $k = 0$.",
+      "Arbeidet er $\\Theta(n^2)$ på hvert nivå, og det er $\\Theta(\\lg n)$ nivåer. Derfor er $T(n) = \\Theta(n^2\\lg n)$."
     ],
-    answer: "[[green:$\\Theta(n^2 \\lg n)$]] er riktig. Gjetningen må sjekkes med substitusjon, og grunntilfellet må velges riktig."
+    answer: "[[green:$\\Theta(n^2 \\lg n)$]] er riktig. Arbeidet er likt på hvert nivå, og det er lg n nivåer."
   },
   {
     id: "o3-19", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 19, year: 2026, term: "øving 3", support: false,
