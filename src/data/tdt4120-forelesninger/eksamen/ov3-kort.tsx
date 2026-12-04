@@ -1,16 +1,17 @@
 // @ts-nocheck: migrert og ikke typet ennå, som resten av eksamenskortene.
-// Øvingsoppgaver 3 (Splitt og hersk), med løsning fra løsningsforslaget lf-03. Vises i egen øvingsside i forelesning 3.
-// Oppgavene er omformulert fra INGInious-sandkassen. Alle kortene er kontrollert mot lf-03 (2026-11-29):
-// oppgave 2–8, 10, 12–19, 21 og 22. Oppgave 4, 12, 21 og 22 ligger i lec3-eksamenskort.tsx.
-// Utelatt: oppgave 9 og 11 (Python-kode), 20 (variabelskifte, ikke pensum), 23 og 24 (ingen offisiell fasit).
+// Øvingsoppgaver 3 (Splitt og hersk), med oppgavetekst og alternativer fra INGInious-sandkassen (arkivert, 28.10.2026)
+// og fasit fra løsningsforslaget lf-03. Vises i egen øvingsside i forelesning 3.
+// Oppgave 2–3, 5–8, 10 og 13–20 ligger her. Oppgave 4, 12, 21 og 22 ligger i lec3-eksamenskort.tsx.
+// Oppgave 9 og 11 er Python-kodeoppgaver som testes i INGInious, og er ikke med her.
+// Oppgave 23 har ingen offisiell fasit, og oppgave 24 er ekstraoppgaver.
 import { SRC_O3, xc } from "./lec3-eksamenskort";
 
 export const OVING_KORT_FOR_F3 = [
   {
     id: "o3-10", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 10, year: 2026, term: "øving 3", support: false,
-    title: "Substitusjon: hvilke nedre grenser holder?", source: SRC_O3,
-    text: ["Fire algoritmer, A₁ til A₄, har kjøretid T₁(n) til T₄(n). Du vil bevise at kjøretiden er $\\Omega(n^3)$ med substitusjonsmetoden, og antar den induktive hypotesen $T_i(n) \\ge c\\,n^3$ for alle $i$.", "Etter å ha gjennomført substitusjonen for hver algoritme får du disse uttrykkene for $T_i(n')$:", "$T_1(n') \\ge c\\,n'^3 - 5n'^2$,  $T_2(n') \\ge c\\,n'^4 + 5n'^2$,  $T_3(n') \\ge c\\,n'^3 + n'$,  $T_4(n') \\ge c\\,n'^3 - 1$.", "Hvilke av algoritmene har du bevist at har kjøretid $\\Omega(n^3)$? Anta at grunntilfellene stemmer."],
-    note: "Flere svar kan være riktige. Velg alle du mener er bevist.",
+    title: "Substitusjonsmetoden: hvilke algoritmer er Ω(n³)?", source: SRC_O3,
+    text: ["Du har fire algoritmer, A₁, A₂, A₃ og A₄, som hver har kjøretid bestemt av funksjonene T₁(n), T₂(n), T₃(n) og T₄(n). Du ønsker å teste om kjøretiden til hver av de fire algoritmene er $\\Omega(n^3)$ ved hjelp av substitusjonsmetoden. Du forutsetter for hver av dem at den induktive hypotesen $T_i(n) \\ge c \\cdot n^3$ stemmer.", "Etter å ha gjennomført substitusjonsmetoden for hver av funksjonene får du resultatene:", "$T_1(n) \\ge c \\cdot n^3 - 5n^2$", "$T_2(n) \\ge c \\cdot n^4 + 5n^2$", "$T_3(n) \\ge c \\cdot n^3 + n$", "$T_4(n) \\ge c \\cdot n^3 - 1$", "Hvilke av algoritmene har du greid å bevise at har kjøretid $\\Omega(n^3)$? Anta at grunntilfellene i den matematiske induksjonen også stemmer."],
+    note: "Flere svar kan være riktige.",
     multi: true,
     options: [
       { t: "A₁", ok: false },
@@ -33,72 +34,72 @@ export const OVING_KORT_FOR_F3 = [
   },
   {
     id: "o3-2", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 2, year: 2026, term: "øving 3", support: false,
-    title: "Hva heter prosedyren som deler tabellen?", source: SRC_O3,
-    text: ["Hva kalles prosedyren som deler tabellen rundt et splittelement i Quicksort?"],
+    title: "Sorteringsalgoritmer: hvilken funksjon er byttet ut?", source: SRC_O3,
+    text: ["Hvilken funksjon er byttet ut med UNKNOWN her?", "Kodeblokken i oppgaven er ikke med i kortet. Den står i INGInious-oppgaven."],
     note: "Velg ett svar.",
     options: [
-      { t: "Partition", ok: true },
-      { t: "Merge", ok: false },
-      { t: "Bisect", ok: false },
-      { t: "Heapify", ok: false }
+      { t: "PARTITION", ok: true },
+      { t: "MERGE", ok: false },
+      { t: "QUICKSORT", ok: false },
+      { t: "INSERTION-SORT", ok: false }
     ],
     steps: [
-      "Partition flytter tall mindre enn splittelementet til venstre, og tall større til høyre.",
-      "Quicksort bruker Partition, og kaller seg selv på de to delene.",
-      "Merge brukes i Merge-Sort. Bisect er binærsøk, og Heapify hører til Heapsort, som er et annet tema."
+      "Kodeblokken er der Quicksort kaller en prosedyre som deler tabellen rundt et splittelement.",
+      "Den prosedyren er PARTITION. Se CLRS s. 183 for pseudokoden til Quicksort."
     ],
-    thinking: ["Hvilken prosedyre bryr seg om verdiene, og plasserer et tall på sin endelige plass?"],
-    answer: "[[green:Partition.]] Quicksort er bygget rundt denne prosedyren."
+    thinking: ["Hvilken prosedyre plasserer splittelementet på sin endelige plass?"],
+    answer: "[[green:PARTITION.]] Se CLRS s. 183 for pseudokoden til Quicksort."
   },
   {
     id: "o3-3", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 3, year: 2026, term: "øving 3", support: false,
-    title: "Når gjøres sorteringsarbeidet?", source: SRC_O3,
-    text: ["Hvilken setning om rekkefølgen i Quicksort og Merge-Sort er riktig?"],
+    title: "Quicksort og Merge-Sort: når gjøres sorteringsarbeidet?", source: SRC_O3,
+    text: ["Denne oppgaven handler om QUICKSORT og MERGE-SORT. Med «sorteringsarbeid» menes her den faktiske flyttingen av tall som en sorteringsalgoritme gjør. Hvilket av følgende alternativ er sant?"],
     note: "Velg ett svar.",
     options: [
-      { t: "Quicksort gjør sorteringsarbeidet før de rekursive kallene, mens Merge-Sort gjør det etter.", ok: true },
-      { t: "Quicksort gjør sorteringsarbeidet etter de rekursive kallene, mens Merge-Sort gjør det før.", ok: false },
-      { t: "Begge gjør sorteringsarbeidet før de rekursive kallene.", ok: false },
-      { t: "Begge gjør sorteringsarbeidet etter de rekursive kallene.", ok: false }
+      { t: "MERGE-SORT gjør sorteringsarbeidet før det rekursive kallet, mens QUICKSORT gjør det etterpå.", ok: false },
+      { t: "QUICKSORT gjør sorteringsarbeidet før det rekursive kallet, mens MERGE-SORT gjør det etterpå.", ok: true },
+      { t: "Begge algoritmene gjør sorteringsarbeidet etter det rekursive kallet.", ok: false },
+      { t: "Begge algoritmene gjør sorteringsarbeidet før det rekursive kallet.", ok: false }
     ],
     steps: [
       "Quicksort kaller PARTITION først. Etter den er hvert tall på riktig side av pivot, og så kaller den seg selv på delene.",
       "Merge-Sort kaller seg selv på halvdelene først, og flettingen kommer etterpå.",
       "Det er derfor Quicksort gjør jobben i forveien, og Merge-Sort gjør den i etterkant."
     ],
-    answer: "[[green:Det første alternativet.]] Partition sorterer i forveien, og flettingen sorterer i etterkant."
+    answer: "[[green:Quicksort gjør sorteringsarbeidet før det rekursive kallet, mens Merge-Sort gjør det etterpå.]]"
   },
   {
     id: "o3-5", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 5, year: 2026, term: "øving 3", support: false,
     title: "MERGE på et konkret eksempel", source: SRC_O3,
-    text: ["Tabellen er A = ⟨1, 8, 3, 4, 1, 2, 7, 6, 8⟩. Hva blir A etter MERGE(A, 3, 4, 7)?", "Venstre del er A[3..4] = ⟨3, 4⟩, og høyre del er A[5..7] = ⟨1, 2, 7⟩."],
+    text: ["La A = ⟨1, 8, 3, 4, 1, 2, 7, 6, 8⟩. Hva er A etter å ha kjørt MERGE(A, 3, 4, 7)?"],
     note: "Velg ett svar.",
     options: [
+      { t: "⟨1, 8, 3, 1, 2, 4, 7, 6, 8⟩", ok: false },
       { t: "⟨1, 8, 1, 2, 3, 4, 7, 6, 8⟩", ok: true },
-      { t: "⟨1, 8, 3, 4, 1, 2, 7, 6, 8⟩", ok: false },
-      { t: "⟨1, 8, 1, 2, 7, 3, 4, 6, 8⟩", ok: false },
-      { t: "⟨1, 2, 3, 4, 7, 8, 1, 6, 8⟩", ok: false }
+      { t: "⟨1, 8, 1, 2, 3, 4, 6, 7, 8⟩", ok: false },
+      { t: "⟨1, 1, 2, 3, 4, 6, 7, 8, 8⟩", ok: false }
     ],
     steps: [
       "Flett ⟨3, 4⟩ og ⟨1, 2, 7⟩ til ⟨1, 2, 3, 4, 7⟩.",
       "Skriv resultatet tilbake til A fra plass p = 3, det vil si A[3..7].",
       "Plassene A[1..2] og A[8..9] er uendret, altså ⟨1, 8⟩ først og ⟨6, 8⟩ sist."
     ],
-    traps: [{ t: "⟨1, 8, 3, 4, 1, 2, 7, 6, 8⟩", why: "Det er A før flettingen. MERGE skriver resultatet tilbake til A." }],
-    answer: "[[green:Det første alternativet.]] MERGE endrer bare A[p..r]."
+    traps: [{ t: "⟨1, 8, 3, 1, 2, 4, 7, 6, 8⟩", why: "Her er tallene 3 og 4 flyttet, men ikke flettet med 1, 2 og 7 i riktig rekkefølge." }],
+    answer: "[[green:⟨1, 8, 1, 2, 3, 4, 7, 6, 8⟩.]] MERGE endrer bare A[p..r]."
   },
   {
     id: "o3-6", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 6, year: 2026, term: "øving 3", support: false,
-    title: "Quicksort på sortert tabell", source: SRC_O3,
-    text: ["Vi kjører QUICKSORT(A, 1, n), der pivot alltid er siste element i segmentet. A er sortert stigende i tabell A, og sortert synkende i tabell B. Hva er kjøretiden?"],
+    title: "Quicksort på sortert og synkende tabell", source: SRC_O3,
+    text: ["La A være en tabell sortert i stigende rekkefølge, og B en tabell sortert i synkende rekkefølge. Hvilken påstand stemmer da om kjøretiden til QUICKSORT?"],
     note: "Velg ett svar.",
     options: [
-      { t: "Begge har kjøretid $\\Theta(n^2)$", ok: true },
-      { t: "Begge har kjøretid $\\Theta(n\\lg n)$", ok: false },
-      { t: "Bare A har kjøretid $\\Theta(n^2)$", ok: false },
-      { t: "Bare B har kjøretid $\\Theta(n^2)$", ok: false }
+      { t: "Begge har kjøretid $\\Theta(n^2)$.", ok: true },
+      { t: "Begge har kjøretid $\\Theta(n\\lg n)$.", ok: false },
+      { t: "Kjøretiden for A er $\\Theta(n^2)$, og for B er kjøretiden $\\Theta(n\\lg n)$.", ok: false },
+      { t: "Kjøretiden for B er $\\Theta(n^2)$, og for A er kjøretiden $\\Theta(n\\lg n)$.", ok: false }
     ],
     steps: [
+      "Quicksort i pensum (CLRS) velger det siste elementet som pivot.",
       "A stigende: pivot er det største elementet, så den ene delen er tom. Partition flytter ingenting, og vi kaller på n − 1 elementer.",
       "B synkende: pivot er det minste elementet, og den andre delen er tom. Partition flytter det bakerste elementet først, og vi kaller på n − 1 elementer igjen.",
       "I begge tilfeller er T(n) = T(n − 1) + $\\Theta(n)$, og dette løses til $\\Theta(n^2)$ med Gauss-summen $1 + 2 + \\ldots + n = \\frac{n(n+1)}{2}$."
@@ -107,52 +108,52 @@ export const OVING_KORT_FOR_F3 = [
   },
   {
     id: "o3-7", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 7, year: 2026, term: "øving 3", support: false,
-    title: "På stedet, og verste tilfelle", source: SRC_O3,
-    text: ["Hvilke utsagn er sanne?"],
-    note: "Flere svar kan være riktige. Velg alle du mener er sanne.",
-    multi: true,
+    title: "Quicksort og Merge-Sort: hvilke alternativ er korrekt?", source: SRC_O3,
+    text: ["Hvilke alternativ under er korrekt?", "Det finnes mange varianter av MERGE-SORT og QUICKSORT. Bruk beskrivelsen av algoritmene fra pensum/CLRS."],
+    note: "Velg ett svar.",
     options: [
-      { t: "Quicksort sorterer på stedet (in place)", ok: true },
-      { t: "Merge-Sort sorterer på stedet", ok: false },
-      { t: "Quicksort har kjøretid $\\Theta(n^2)$ i verste tilfelle", ok: true },
-      { t: "Merge-Sort kan få kjøretid $\\Theta(n^2)$ i verste tilfelle", ok: false }
+      { t: "QUICKSORT sorterer på stedet (in place).", ok: true },
+      { t: "QUICKSORT har en kjøretid på $\\Theta(n\\lg n)$ i verste tilfelle.", ok: false },
+      { t: "MERGE-SORT sorterer på stedet (in place).", ok: false },
+      { t: "MERGE-SORT kan få $\\Theta(n^2)$ kjøretid hvis tabellen allerede er sortert.", ok: false }
     ],
     steps: [
       "Quicksort bytter bare plass på elementene i tabellen, og holder bare konstant mange ekstra variabler utenfor tabellen.",
-      "Merge-Sort lager nye tabeller L og R for hvert kall, og trenger derfor lineært med ekstra plass. Den sorterer ikke på stedet.",
-      "Quicksort blir $\\Theta(n^2)$ i verste tilfelle, for eksempel på en sortert tabell, der pivot havner ytterst.",
-      "Merge-Sort deler alltid på midten, så den er $\\Theta(n \\lg n)$ uansett input."
+      "Quicksort har $\\Theta(n^2)$ i verste tilfelle, for eksempel på en sortert tabell der pivot havner ytterst. Derfor er $\\Theta(n\\lg n)$ feil som verste tilfelle.",
+      "Merge-Sort lager nye tabeller for hvert kall, og trenger derfor lineært med ekstra plass. Den sorterer ikke på stedet.",
+      "Merge-Sort kan aldri få $\\Theta(n^2)$, uansett input. Kjøretiden er alltid $\\Theta(n\\lg n)$."
     ],
-    answer: "[[green:Riktige: første og tredje utsagn.]]"
+    answer: "[[green:QUICKSORT sorterer på stedet (in place).]]"
   },
   {
     id: "o3-8", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 8, year: 2026, term: "øving 3", support: false,
-    title: "Randomized-Quicksort på sortert tabell", source: SRC_O3,
-    text: ["Er det riktig at en sortert tabell ikke alltid gir kjøretid $\\Theta(n^2)$ med Randomized-Quicksort?"],
+    title: "Randomized-Quicksort: hvilke utsagn stemmer?", source: SRC_O3,
+    text: ["Hvilke av følgende utsagn om RANDOMIZED-QUICKSORT stemmer?"],
     note: "Velg ett svar.",
     options: [
-      { t: "Ja. Pivot velges tilfeldig, så sortert input gir ikke alltid $\\Theta(n^2)$.", ok: true },
-      { t: "Nei. Sortert input gir alltid $\\Theta(n^2)$.", ok: false },
-      { t: "Ja, men bare hvis n er en potens av 2.", ok: false },
-      { t: "Nei. Randomized-Quicksort er alltid $\\Theta(n\\lg n)$.", ok: false }
+      { t: "Splittelementet (pivot) velges alltid som midterste element for å få en jevn partisjon.", ok: false },
+      { t: "RANDOMIZED-QUICKSORT har en kjøretid på $O(n\\lg n)$ i verste tilfelle.", ok: false },
+      { t: "En sortert tabell vil ikke alltid ha kjøretid $\\Theta(n^2)$.", ok: true },
+      { t: "Når vi har valgt splittelement (pivot), bytter det plass med det første elementet i tabellen.", ok: false }
     ],
     steps: [
-      "Pivot er et tilfeldig valgt element, og ikke alltid det minste eller største. Derfor blir delingene ofte omtrent like.",
-      "Verste tilfelle er fortsatt $\\Theta(n^2)$. Det skjer hvis den tilfeldige pivoten er det bakerste elementet hver gang på en sortert tabell.",
-      "Sannsynligheten for det er liten, og forventet kjøretid er $\\Theta(n\\lg n)$."
+      "Pivot er et tilfeldig valgt element, og ikke alltid det midterste. Derfor blir delingene ofte omtrent like.",
+      "Verste tilfelle er fortsatt $\\Theta(n^2)$, så $O(n\\lg n)$ i verste tilfelle er feil. Det skjer hvis den tilfeldige pivoten er det bakerste elementet hver gang på en sortert tabell.",
+      "Pivot bytter med det bakerste elementet, ikke det første.",
+      "Sannsynligheten for verste tilfelle er liten, og forventet kjøretid er $\\Theta(n\\lg n)$."
     ],
-    answer: "[[green:Det første alternativet.]] Verste tilfelle er fortsatt $\\Theta(n^2)$, men det er ikke typisk."
+    answer: "[[green:En sortert tabell vil ikke alltid ha kjøretid $\\Theta(n^2)$.]] Verste tilfelle er fortsatt $\\Theta(n^2)$, men det er ikke typisk."
   },
   {
     id: "o3-13", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 13, year: 2026, term: "øving 3", support: false,
     title: "Masterteoremet: T(n) = 64T(n/4) + 3n³ + 7n", source: SRC_O3,
-    text: ["Løs rekurrensen $T(n) = 64\\,T(n/4) + 3n^3 + 7n$. Oppgi svaret i $\\Theta$-notasjon."],
+    text: ["La $T(n) = 64 \\cdot T(n/4) + 3n^3 + 7n$ være en algoritmisk rekurrens. Hva blir $T(n)$?"],
     note: "Velg ett svar.",
     options: [
+      { t: "$\\Theta(n^3\\lg n)$", ok: true },
       { t: "$\\Theta(n^3)$", ok: false },
-      { t: "$\\Theta(n^3 \\lg n)$", ok: true },
       { t: "$\\Theta(n^4)$", ok: false },
-      { t: "$\\Theta(n^{2{,}5})$", ok: false }
+      { t: "$\\Theta(n^4\\lg n)$", ok: false }
     ],
     steps: [
       { m: "$" + xc("a", "a") + " = " + xc("a", "64") + "$, $" + xc("b", "b") + " = " + xc("b", "4") + "$, $" + xc("f", "f(n)") + " = 3n^3 + 7n = \\Theta(n^{" + xc("d", "3") + "})$, så $" + xc("k", "k") + " = 0$" },
@@ -165,13 +166,15 @@ export const OVING_KORT_FOR_F3 = [
   {
     id: "o3-14", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 14, year: 2026, term: "øving 3", support: false,
     title: "Masterteoremet med √n lg n", source: SRC_O3,
-    text: ["Løs rekurrensen $T(n) = 3\\,T(n/9) + \\sqrt{n}\\lg n$. Oppgi svaret i $\\Theta$-notasjon."],
+    text: ["Denne oppgaven er basert på en eksamensoppgave.", "La $T(n) = 3 \\cdot T(n/9) + \\Theta(\\sqrt{n}\\lg n)$ være en algoritmisk rekurrens. Hva blir $T(n)$?"],
     note: "Velg ett svar.",
     options: [
+      { t: "$\\Theta(n\\lg^2 n)$", ok: false },
+      { t: "$\\Theta(\\lg^2 n)$", ok: false },
       { t: "$\\Theta(\\sqrt{n}\\lg n)$", ok: false },
       { t: "$\\Theta(\\sqrt{n}\\lg^2 n)$", ok: true },
-      { t: "$\\Theta(\\sqrt{n})$", ok: false },
-      { t: "$\\Theta(n\\lg^2 n)$", ok: false }
+      { t: "$\\Theta(\\lg n)$", ok: false },
+      { t: "$\\Theta(n\\lg n)$", ok: false }
     ],
     steps: [
       { m: "$" + xc("a", "a") + " = " + xc("a", "3") + "$, $" + xc("b", "b") + " = " + xc("b", "9") + "$, $" + xc("f", "f(n)") + " = n^{" + xc("d", "1/2") + "}\\lg^{" + xc("k", "1") + "} n$" },
@@ -183,14 +186,15 @@ export const OVING_KORT_FOR_F3 = [
   },
   {
     id: "o3-15", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 15, year: 2026, term: "øving 3", support: false,
-    title: "Function-A og Function-B", source: SRC_O3,
-    text: ["To funksjoner kaller hverandre. Rekurrensene er $T_1(n) = T_1(n/3) + T_2(n) + \\Theta(\\sqrt{n})$ og $T_2(n) = T_1(n/3) + \\Theta(\\sqrt{n})$.", "Hva er $T_1(n)$ i $\\Theta$-notasjon?"],
+    title: "Function-A og Function-B: kjøretid", source: SRC_O3,
+    text: ["Kodeblokken for FUNCTION-A og FUNCTION-B er ikke med i kortet. Kortet bruker rekurrensene fra løsningsforslaget: $T_1(n) = T_1(n/3) + T_2(n) + \\Theta(\\sqrt{n})$ og $T_2(n) = T_1(n/3) + \\Theta(\\sqrt{n})$.", "Hva blir kjøretiden til FUNCTION-A, som funksjon av $n$?"],
     note: "Velg ett svar.",
     options: [
+      { t: "$\\Theta(\\lg n)$", ok: false },
       { t: "$\\Theta(n^{\\log_3 2})$", ok: true },
-      { t: "$\\Theta(\\sqrt{n}\\lg n)$", ok: false },
       { t: "$\\Theta(n\\lg n)$", ok: false },
-      { t: "$\\Theta(n)$", ok: false }
+      { t: "$\\Theta(n)$", ok: false },
+      { t: "$\\Theta(n^2)$", ok: false }
     ],
     steps: [
       "Sett $T_2(n)$ inn i $T_1(n)$: $T_1(n) = T_1(n/3) + T_1(n/3) + \\Theta(\\sqrt{n}) + \\Theta(\\sqrt{n})$.",
@@ -198,18 +202,19 @@ export const OVING_KORT_FOR_F3 = [
       "Her er $a = 2$, $b = 3$, $f(n) = \\sqrt{n}$, $c = \\log_3 2 \\approx 0{,}63$ og $d = \\frac{1}{2}$.",
       "Siden $d < c$, er det tilfelle 1, og $T_1(n) = \\Theta(n^{\\log_3 2})$."
     ],
-    answer: "[[green:$\\Theta(n^{\\log_3 2})$]] er riktig. Summen av de to rekursive kallene dominerer."
+    answer: "[[green:$\\Theta(n^{\\log_3 2})$]] er riktig. De rekursive kallene dominerer, fordi $\\sqrt{n}$ vokser saktere enn $n^{\\log_3 2}$."
   },
   {
     id: "o3-16", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 16, year: 2026, term: "øving 3", support: false,
-    title: "Trekk fra 42 hver gang", source: SRC_O3,
-    text: ["La $T(n) = T(n - 42) + \\Theta(1)$ for $n > 42$, og $T(n) = \\Theta(1)$ ellers. Hva er $T(n)$ i $\\Theta$-notasjon?"],
+    title: "Kjøretid for FUNCTION-D", source: SRC_O3,
+    text: ["Kodeblokken for FUNCTION-D er ikke med i kortet. Kortet bruker rekurrensen fra løsningsforslaget: $T(n) = T(n - 42) + \\Theta(1)$ for $n > 42$, og $T(n) = \\Theta(1)$ ellers.", "Hva blir kjøretiden til FUNCTION-D, som funksjon av $n$?"],
     note: "Velg ett svar.",
     options: [
-      { t: "$\\Theta(1)$", ok: false },
       { t: "$\\Theta(\\lg n)$", ok: false },
+      { t: "$\\Theta(1)$", ok: false },
+      { t: "Den vil aldri stoppe.", ok: false },
       { t: "$\\Theta(n)$", ok: true },
-      { t: "$\\Theta(n^2)$", ok: false }
+      { t: "$\\Theta(n\\lg n)$", ok: false }
     ],
     steps: [
       "Masterteoremet gjelder ikke, fordi argumentet synker med en konstant (42), og ikke med en faktor.",
@@ -221,11 +226,13 @@ export const OVING_KORT_FOR_F3 = [
   {
     id: "o3-17", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 17, year: 2026, term: "øving 3", support: false,
     title: "Dobbel løkke og 36 kall", source: SRC_O3,
-    text: ["FUNCTION-E(n) gjør først en dobbel løkke: for i = 1 til n, og for j = i + 1 til n, der den skriver ut en linje. Hvis n > 1, kaller den så seg selv 36 ganger på n/6. Hva er kjøretiden?"],
-    note: "Velg ett svar.",
+    text: ["FUNCTION-E gjør først en dobbel løkke, der den skriver ut en linje per par. Hvis $n > 1$, kaller den så seg selv 36 ganger på $n/6$. Anta at PRINT tar konstant tid.", "Hva blir kjøretiden til FUNCTION-E, som funksjon av $n$?"],
+    note: "Velg ett svar. Ett av alternativene i originalen er ikke lesbart i kilden, og er utelatt.",
     options: [
       { t: "$\\Theta(n)$", ok: false },
       { t: "$\\Theta(n\\lg n)$", ok: false },
+      { t: "$\\Theta(1)$", ok: false },
+      { t: "$\\Theta(\\lg n)$", ok: false },
       { t: "$\\Theta(n^2)$", ok: false },
       { t: "$\\Theta(n^2\\lg n)$", ok: true },
       { t: "$\\Theta(n^3)$", ok: false }
@@ -241,7 +248,7 @@ export const OVING_KORT_FOR_F3 = [
   {
     id: "o3-18", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 18, year: 2026, term: "øving 3", support: false,
     title: "Fire kall på nesten halve størrelsen", source: SRC_O3,
-    text: ["FUNCTION-F(n) kaller først FUNCTION-G(n/6), som bruker $k^2$ operasjoner med argumentet $k$. Hvis $n > 1$, kaller den seg selv fire ganger, på $n/2$, $n/2 - 1$, $n/2 - 2$ og $n/2 - 3$. Hva er kjøretiden?"],
+    text: ["Denne oppgaven er vanskelig. Fortvil ikke om du ikke får den til.", "FUNCTION-G utfører $k^2$ operasjoner når den kalles med argumentet $k$. Kodeblokken for FUNCTION-F er ikke med i kortet. FUNCTION-F kaller først FUNCTION-G($n/6$), og kaller seg selv fire ganger på $n/2$, $n/2 - 1$, $n/2 - 2$ og $n/2 - 3$ når $n > 1$.", "Hva blir kjøretiden til FUNCTION-F, som funksjon av $n$?"],
     note: "Velg ett svar. Oppgaven er vanskelig.",
     options: [
       { t: "$\\Theta(\\lg n)$", ok: false },
@@ -262,7 +269,7 @@ export const OVING_KORT_FOR_F3 = [
   {
     id: "o3-19", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 19, year: 2026, term: "øving 3", support: false,
     title: "Høyden på rekursjonstreet", source: SRC_O3,
-    text: ["$T(n) = T(n/10) + T(n/5) + T(n/\\pi) + n^3$, med $T(1) = 1$. Hva er høyden på rekursjonstreet?"],
+    text: ["La $T(n) = T(n/10) + T(n/5) + T(n/\\pi) + n^3$ være en algoritmisk rekurrens, der $T(1) = 1$. Hva er høyden på rekursjonstreet?"],
     note: "Velg ett svar.",
     options: [
       { t: "$\\Theta(n)$", ok: false },
@@ -284,7 +291,7 @@ export const OVING_KORT_FOR_F3 = [
     id: "o3-20", lecture: 3, theme: 7, practice: true, ovNo: "3", oppg: 20, year: 2026, term: "øving 3", support: false,
     title: "Høyden på rekursjonstreet: T(n) = 4T(√n) + n³", source: SRC_O3,
     text: ["La $T(n) = 4\\,T(\\lfloor\\sqrt{n}\\rfloor) + n^3$ være en algoritmisk rekurrens, der $T(2) = 1$. Hva er høyden på rekursjonstreet?"],
-    note: "Velg ett svar. Oppgaven kan løses uten variabelskifte, som ikke er pensum.",
+    note: "Velg ett svar. Løsningsforslaget bruker variabelskifte, som ikke er pensum. Kortet bruker en løsning uten variabelskifte.",
     options: [
       { t: "$\\Theta(\\sqrt{n})$", ok: false },
       { t: "$\\Theta(\\lg\\lg n)$", ok: true },
