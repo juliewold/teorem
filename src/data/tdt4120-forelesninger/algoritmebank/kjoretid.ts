@@ -116,9 +116,11 @@ const KT: Record<string, string[][]> = {
   ],
   "Disjunkte mengder: Make-Set, Find-Set og Union": [
     ["Make-Set", "$\\Theta(1)$", "setter opp én ny mengde"],
-    ["Amortisert", "$O(\\alpha(n))$", "for Find-Set og Union, med pekerkomprimering og union etter rang"]],
+    ["Link", "$\\Theta(1)$", "Sammenligner rangene til to røtter og endrer én peker og eventuelt ett rangfelt."],
+    ["Amortisert", "$O(\\alpha(n))$", "Find-Set følger foreldre. Union gjør to Find-Set og én Link. Med begge heuristikkene koster en sekvens på $m$ operasjoner $O(m\\alpha(n))$"]],
   "Connected-Components og Same-Component": [
-    ["Alle tilfeller", "$O(V + E \\cdot \\alpha(V))$", "ett Make-Set per node, og én Find-Set per kant"]],
+    ["Alle tilfeller", "$O(V + E \\cdot \\alpha(V))$", "Ett Make-Set per node, to Find-Set per kant og høyst én Union per kant"],
+    ["Same-Component, amortisert", "$O(\\alpha(V))$", "To Find-Set etterfulgt av én sammenligning"]],
   "Grafrepresentasjoner": [
     ["Kantoppslag, liste", "$O(1+\\deg^+(u))$", "Skann utgående naboer til treff eller slutten av lista. For urettet graf brukes vanlig grad."],
     ["Kantoppslag, matrise", "$\\Theta(1)$", "Les cellen $[u,v]$ direkte."],
@@ -149,10 +151,11 @@ const KT: Record<string, string[][]> = {
   "Generic-MST": [
     ["Ingen egen kjøretid", "Se Kruskal og Prim", "generisk metode: kjøretiden avhenger av hvordan de trygge kantene finnes"]],
   "MST-Kruskal": [
-    ["Alle tilfeller", "$O(E \\lg E)$", "sorteringen dominerer. Siden $\\lg E = O(\\lg V)$, er dette $O(E \\lg V)$."]],
+    ["Alle tilfeller", "$O(E \\lg E)$", "Sortering i $O(E\\lg E)$, deretter $O(V+E\\alpha(V))$ for skogen. Sammenheng gir $V\\le E+1$. For en enkel graf gir $E=O(V^2)$ også grensen $O(E\\lg V)$."]],
   "MST-Prim": [
-    ["Binær haug", "$O(E \\lg V)$", "én EXTRACT-MIN per node og én DECREASE-KEY per kant"],
-    ["Fibonacci-haug", "$O(E + V \\lg V)$", "pensum I6. Mekanikken i haugen trengs ikke."]],
+    ["Binær haug", "$O(E \\lg V)$", "Med nabolister: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$. Sammenheng gir $V\\le E+1$."],
+    ["Fibonacci-haug", "$O(E + V \\lg V)$", "Med nabolister: $V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."],
+    ["Nabomatrise", "$\\Theta(V^2)$", "Hver av $V$ runder søker lineært etter minste nøkkel og leser én matriserad."]],
   "Dijkstra": [
     ["Binær haug", "$O(E \\lg V)$", "én EXTRACT-MIN per node og én DECREASE-KEY per kant"],
     ["Fibonacci-haug", "$O(E + V \\lg V)$", "pensum J11. Mekanikken i haugen trengs ikke."]],

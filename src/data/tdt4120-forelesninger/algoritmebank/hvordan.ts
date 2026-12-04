@@ -161,8 +161,20 @@ export const HV = {
     k: "Før hver runde er alle deltrær med rotindeks større enn $i$ maks-hauger. Begge barna har større indeks, så Max-Heapify kan reparere $i$. Til slutt er roten reparert.",
     s: ["Bygger i $\\Theta(n)$ nedenfra. Ved gjentatt Insert kan hver ny nøkkel stige helt til roten, totalt $\\Theta(n\\lg n)$ i verste tilfelle."]
   },
-  "Disjunkte mengder: Make-Set, Find-Set og Union": { h: "Hver mengde er et tre med en representant i roten. Find-Set følger foreldrepekerne til roten og komprimerer stien. Union kobler roten til den mindre rangerte under den andre.", f: ["Make-Set(x) er kalt for hvert element før Find-Set eller Union bruker x."] },
-  "Connected-Components og Same-Component": { h: "Starter med én mengde per node. For hver kant (u, v) slår vi sammen mengdene til u og v hvis de er ulike. Til slutt er hver mengde én sammenhengende komponent.", f: ["Grafen kan være usammenhengende.", GRAF] },
+  "Disjunkte mengder: Make-Set, Find-Set og Union": {
+    p: "Vedlikehold en partisjon av elementer. Find-Set(x) returnerer representanten for mengden som inneholder x. Union(x, y) slår sammen mengdene.",
+    h: "Hvert element lagrer en peker p til forelderen og et heltall rank. Make-Set setter x.p = x og x.rank = 0. Find-Set følger p til roten og lar alle på stien peke direkte dit på returen. Union finner begge røttene, så Link kobler lavere rang under høyere rang. Ved lik rang økes rangen til den nye roten med én.",
+    k: "To elementer er i samme mengde akkurat når de når samme rot. Stikomprimering beholder roten. Link mellom ulike røtter kobler akkurat de to trærne uten å lage en sykel.",
+    f: ["Make-Set brukes på et nytt element. Kall Link på ulike røtter. Hvis røttene allerede er like, kan Union hoppes over."],
+    s: ["Bruker én peker og ett rangfelt per element. Stikomprimering forkorter senere søk. Strukturen støtter sammenslåing, men har ingen operasjon for å dele en mengde."]
+  },
+  "Connected-Components og Same-Component": {
+    p: "Gitt en urettet graf, bygg en skog som representerer komponentene. Same-Component(u, v) svarer om det finnes en sti mellom u og v.",
+    h: "Start med én mengde per node. For hver kant, slå sammen endenes mengder hvis røttene er ulike. Med A–B og B–C får A, B og C samme rot, mens en isolert D beholder sin egen rot.",
+    k: "Etter hver behandlet kant svarer mengdene til komponentene i grafen med kantene vi har sett: en kant mellom to komponenter slår dem sammen, mens en kant innenfor én komponent ikke endrer noe.",
+    f: ["Grafen kan være usammenhengende. Same-Component bruker skogen etter at alle relevante kanter er behandlet."],
+    s: ["Kan behandle kantene i vilkårlig rekkefølge og svare på nye forespørsler etter hvert som kanter legges til. Fjerning av en kant kan kreve at komponentene bygges på nytt."]
+  },
   "Grafrepresentasjoner": {
     p: "Representer en graf med $V$ noder og $E$ kanter. For en node $u$ skal vi kunne teste om $u\\to v$ finnes og finne alle utgående naboer.",
     h: "En tabell med $V$ plasser peker til én naboliste per node. Hver listeoppføring lagrer mål og peker til neste oppføring. Nabomatrisen er en $V$ ganger $V$ tabell der celle $[u,v]$ lik 1 når kanten finnes. For urettede kanter lagres begge retninger, og matrisen er symmetrisk.",
@@ -211,9 +223,27 @@ export const HV = {
     f: ["Merk ved innsetting for å unngå duplikater i denne varianten. Prioriteringsregelen avgjør rekkefølgen, og eventuelle nøkkeloppdateringer kommer i tillegg."],
     s: ["FIFO gir BFS-lag. En LIFO-kø der alle naboene legges inn samtidig gir en annen rekkefølge enn rekursiv DFS i noen grafer. For eksakt DFS, behold hver nodes neste nabo på stakken. Dijkstra og Prim legger til egne regler for å oppdatere prioriteter."]
   },
-  "Generic-MST": { h: "Holder en mengde A av kanter som alltid er en del av et minimalt spenntre. Hvert steg legger til en trygg kant, altså en lett kant over et snitt som respekterer A.", f: ["Grafen G er sammenhengende, urettet og har vekter w."] },
-  "MST-Kruskal": { h: "Sorterer kantene etter vekt og legger til den letteste som ikke lager en sykel. Sykelsjekken gjøres med Find-Set i en disjunkt-mengde-skog.", f: ["Grafen er sammenhengende. Ellers gir Kruskal en skog, ikke et spenntre.", "Sorteringen er sammenligningsbasert."] },
-  "MST-Prim": { h: "Vokser ett tre fra startnoden r. Hver node har en nøkkel: den letteste kanten til treet. Q er en prioritetskø, og EXTRACT-MIN tar ut noden med lettest kant.", f: [GRAF, HEAP, "Grafen er sammenhengende."] },
+  "Generic-MST": {
+    p: "Gitt en sammenhengende, urettet, vektet graf, finn et tre som dekker alle nodene og har minst mulig sum av kantvekter.",
+    h: "Start med $A=\\varnothing$. Et snitt deler nodene i to. Det respekterer $A$ hvis ingen valgt kant krysser det. Velg en kant med minst vekt blant dem som krysser snittet. Fortsett til $A$ har $|V|-1$ kanter.",
+    k: "Invarianten er at et MST $T$ inneholder $A$. Hvis den lette kanten $uv$ ikke er i $T$, lager den en sykel med stien fra $u$ til $v$ i $T$. Stien må krysse snittet, så den har en kant $xy$ utenfor $A$. Fjern $xy$ fra sykelen. Vi har fortsatt et spenntre som inneholder $A$ og $uv$, med vekt høyst den til $T$.",
+    f: ["En trygg kant er en kant som kan legges til $A$ slik at resultatet fortsatt er del av et MST. Snittregelen gir en måte å finne en slik kant. Ved lik vekt er alle de letteste kantene over snittet trygge."],
+    s: ["Gir et korrekthetsargument for både Kruskal og Prim. Den konkrete fremgangsmåten og kjøretiden avhenger av hvordan den trygge kanten velges."]
+  },
+  "MST-Kruskal": {
+    p: "Gitt en sammenhengende, urettet, vektet graf, returner kantene i et minimalt spenntre.",
+    h: "Sorter alle kantene i ikke-synkende vekt. Start med én mengde per node. For hver kant $uv$, sammenlign røttene. Er de ulike, ta kanten og slå sammen mengdene. Er de like, hopp over kanten.",
+    k: "Mengdene er komponentene dannet av valgte kanter. Når $uv$ velges, respekterer snittet rundt komponenten til $u$ de valgte kantene. En lettere kant over snittet ville blitt behandlet før. Den kunne ikke ha blitt valgt eller forkastet da: endene ligger fremdeles i ulike komponenter. Dermed er $uv$ lett over snittet og trygg.",
+    f: ["Vekter kan være like eller negative. På en usammenhengende graf gir algoritmen en minimal spennskog."],
+    s: ["Kantlisten og en disjunkt-mengde-skog holder orden på flere deltrær samtidig. Til forskjell fra Prim må kantene sorteres, med mindre de allerede er i riktig rekkefølge."]
+  },
+  "MST-Prim": {
+    p: "Gitt en sammenhengende, urettet, vektet graf med startnode $r$, returner foreldrepekerne til et minimalt spenntre.",
+    h: "Alle noder starter i køen $Q$, med nøkkel $\\infty$ og forelder NIL. Sett nøkkelen til $r$ lik 0. Ta ut minste nøkkel. Gå gjennom naboene som fortsatt er i $Q$. Hvis kanten fra den nye noden veier mindre enn naboens nøkkel, oppdater nøkkel og forelder.",
+    k: "Etter hver naboskann er nøkkelen til en node utenfor treet vekten av dens letteste kant inn til treet, eller $\\infty$. Minste nøkkel gir derfor en lett kant over snittet mellom treet og resten. Snittet respekterer de valgte kantene, som alle ligger inne i treet.",
+    f: ["Kantvektene trenger ikke være forskjellige eller positive. Roten har forelder NIL, så den legger ikke en kant til treet."],
+    s: ["Vokser ett tre om gangen uten å sortere alle kanter. Binærhaug for nabolister og lineært søk med nabomatrise har ulike kostnader. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
+  },
   "Dijkstra": { h: "Tar ut noden med lavest estimat $d$ fra Q, og relakserer alle kanter ut fra den. Når en node er tatt ut, er avstanden riktig.", f: [GRAF, HEAP, "Alle kantvekter er ikke-negative."] },
   "Bellman-Ford": { h: "Relakserer alle kanter $V - 1$ ganger. Etter det er alle korteste veier riktige, så en ekstra runde avslører om en negativ sykel kan nås fra s.", f: ["Negative kanter er lov, men en negativ sykel som kan nås fra s gir FALSE.", "Alle noder kan nås fra s, slik at kjøretiden blir $\\Theta(VE)$."] },
   "DAG-Shortest-Paths": { h: "Sorterer nodene topologisk og relakserer kantene ut fra hver node i den rekkefølgen. Hver kant behandles én gang.", f: ["Grafen er en DAG."] },

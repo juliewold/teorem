@@ -85,14 +85,14 @@ export const LECTURE9 = {
             <div className="rule"><b>Snitt:</b> {rt("en deling av nodene i $S$ og $V - S$. En kant krysser snittet hvis endene er på hver sin side.")}</div>
             <div className="rule"><b>Lett kant:</b> {rt("den letteste kanten som krysser snittet.")}</div>
             <div className="rule"><b>Snittet respekterer [[vA:$A$]]:</b> {rt("ingen kant i [[vA:$A$]] krysser snittet.")}</div>
-            <div className="rule"><b>Trygg kant:</b> {rt("en lett kant over et snitt som respekterer [[vA:$A$]]. Den kan legges til [[vA:$A$]], og [[vA:$A$]] er fortsatt en del av et minimalt spenntre.")}</div>
+            <div className="rule"><b>Trygg kant:</b> {rt("en kant som kan legges til slik at [[vA:$A$]] fortsatt er del av et minimalt spenntre. En lett kant over et snitt som respekterer [[vA:$A$]] er trygg.")}</div>
             <h3>Generic-MST</h3>
             <div className="rule">{rt("Generic-MST er ikke en konkret algoritme. Den sier at vi skal finne en trygg kant og legge den til, til [[vA:$A$]] er et spenntre.")}</div>
             <MacStatisk tittel="Generic-MST(G, w)" linjer={GENERIC} />
             <SimGeneric />
             <div className="warn"><b>Snubletråd:</b> {rt("kanten må være lett over et snitt som respekterer [[vA:$A$]]. Å være lettest i hele grafen er ikke nok.")}</div>
             <Fordyp tittel="Hvorfor er en lett kant over et respektert snitt trygg?">
-              <div className="rule">{rt("Anta at [[vA:$A$]] er en del av et minimalt spenntre $T$, og at $(u, v)$ er en lett kant over et snitt som respekterer [[vA:$A$]]. Hvis $(u, v) \\notin T$, har $T$ en annen kant $(x, y)$ over snittet. Bytt $(x, y)$ med $(u, v)$. Treet er fortsatt et spenntre, og vekten blir ikke større, fordi $(u, v)$ er lettest. Dermed er $A \\cup \\{(u, v)\\}$ en del av et minimalt spenntre.")}</div>
+              <div className="rule">{rt("Anta at [[vA:$A$]] er en del av et minimalt spenntre $T$, og at $(u, v)$ er en lett kant over et snitt som respekterer [[vA:$A$]]. Hvis $(u, v) \\notin T$, danner den en sykel med stien fra $u$ til $v$ i $T$. Stien krysser snittet i en kant $(x, y)$ som ikke er i $A$. Fjern den kanten fra sykelen. Treet er fortsatt et spenntre, og vekten blir ikke større, fordi $(u, v)$ er lettest. Dermed er $A \\cup \\{(u, v)\\}$ en del av et minimalt spenntre.")}</div>
             </Fordyp>
             <ExamSection ids={["e24d-12", "e21d-3", "e19n-5"]} />
           </div>
@@ -105,7 +105,7 @@ export const LECTURE9 = {
           <div>
             <Maa kunne="Make-Set, Find-Set og Union i skog-implementasjonen. Forklare hvorfor Find-Set(u) ≠ Find-Set(v) betyr at kanten (u, v) ikke lager en sykel, og hva rang og stikomprimering gjør (I1)." hvorfor="Kruskal må raskt vite om to noder allerede er koblet sammen. Det er det disjunkte mengder gjør." />
             <SimIntro problem="Holde styr på hvilke noder som allerede er koblet sammen, uten å lete gjennom hele treet hver gang." input="Noder uten kanter. Operasjonene er Make-Set(x), Union(x, y) og Find-Set(x)." resultat="Find-Set(x) gir roten til treet der x ligger. Noder med samme rot er i samme mengde." />
-            <div className="rule">{rt("Hver mengde er et tre, og roten er representanten. Pekerne går oppover, fra barnet til forelderen. Roten peker på seg selv.")}</div>
+            <div className="rule">{rt("Hver mengde er et tre, og roten er representanten. Hvert element lagrer en forelderpeker og et rangfelt. Pekerne går oppover, og roten peker på seg selv. Link sammenligner rangene til to ulike røtter.")}</div>
             <table className="tab">
               <thead><tr><th>Operasjon</th><th>Gjør</th><th>Kjøretid</th></tr></thead>
               <tbody>
@@ -124,7 +124,7 @@ export const LECTURE9 = {
             <h3>Connected-Components: finn komponentene</h3>
             <div className="rule">{rt("Connected-Components gjør hver node til en egen mengde. Så unionerer den to mengder for hver kant som binder sammen to ulike mengder. Når den er ferdig, er hver mengde en komponent i grafen.")}</div>
             <SimConnComp />
-            <div className="warn"><b>Snubletråd:</b> {rt("Same-Component gir riktig svar bare etter Connected-Components.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("Underveis svarer Same-Component for kantene som er behandlet. Etter siste kant svarer den for hele grafen.")}</div>
             <Fordyp tittel="Kjøretid og hvorfor skogen er rask">
               <div className="rule">{rt("Med union etter rang og stikomprimering er hver operasjon amortisert $O(\\alpha(n))$. $\\alpha$ vokser så sakte at den er under 5 for alle praktiske $n$ (lysarkene: $\\alpha(n) \\le 4$ for $n \\le 16\\,512$).")}</div>
             </Fordyp>
@@ -142,8 +142,8 @@ export const LECTURE9 = {
             <div className="rule"><b>Idé:</b> {rt("gå gjennom kantene fra den letteste. Ta kanten hvis den binder sammen to ulike trær. Hopp over den hvis den lager en sykel.")}</div>
             <SimKruskal />
             <Fordyp tittel="Kjøretid for MST-Kruskal">
-              <div className="rule">{rt("Sorteringen dominerer: $\\Theta(E \\lg E)$. Med $|E| < |V|^2$ er $\\lg E < 2 \\lg V$, så $O(E \\lg E) = O(E \\lg V)$. Find-Set og Union er $O(E \\cdot \\alpha(V))$, og det er mindre.")}</div>
-              <RuntimeDerivation title="MST-Kruskal" code={[["1", "A = ∅"], ["2–3", "for each v: Make-Set(v)"], ["4–5", "sorter kantene"], ["6", "for each edge (u, v)"], ["7", "if Find-Set(u) ≠ Find-Set(v)"], ["8–9", "A = A ∪ {(u, v)}, Union(u, v)"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2–3": "purple", "4–5": "teal", "6": "orange", "7": "pink", "8–9": "green" }} rows={[{ line: "1", code: "A = ∅", counts: ["1"], why: "kjøres én gang" }, { line: "2–3", code: "Make-Set(v)", counts: ["$|V|$"], why: "én gang per node" }, { line: "4–5", code: "sorter", counts: ["$\\Theta(E \\lg E)$"], why: "det dyreste steget" }, { line: "6", code: "for each edge", counts: ["$|E|$"], why: "én runde per kant" }, { line: "7", code: "Find-Set(u) ≠ Find-Set(v)", counts: ["$2|E|$"], why: "to Find-Set per kant" }, { line: "8–9", code: "legg til og slå sammen", counts: ["$|V| - 1$"], why: "A får $|V| - 1$ kanter" }]} sums={["[[purple:$|V|$]] + [[teal:$\\Theta(E \\lg E)$]] + [[pink:$O(E \\cdot \\alpha(V))$]] = $O(E \\lg E)$"]} result="$O(E \\lg E) = O(E \\lg V)$." />
+              <div className="rule">{rt("Med sammenligningssortering i $O(E\\lg E)$ koster hele algoritmen $O(V+E\\lg E+E\\alpha(V))$. I en sammenhengende, enkel graf gir $V-1\\le E=O(V^2)$ grensen $O(E\\lg V)$.")}</div>
+              <RuntimeDerivation title="MST-Kruskal" code={[["1", "A = ∅"], ["2–3", "for each v: Make-Set(v)"], ["4–5", "sorter kantene"], ["6", "for each edge (u, v)"], ["7", "if Find-Set(u) ≠ Find-Set(v)"], ["8–9", "A = A ∪ {(u, v)}, Union(u, v)"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2–3": "purple", "4–5": "teal", "6": "orange", "7": "pink", "8–9": "green" }} rows={[{ line: "1", code: "A = ∅", counts: ["1"], why: "kjøres én gang" }, { line: "2–3", code: "Make-Set(v)", counts: ["$|V|$"], why: "én gang per node" }, { line: "4–5", code: "sorter", counts: ["$O(E \\lg E)$"], why: "det dyreste steget" }, { line: "6", code: "for each edge", counts: ["$|E|$"], why: "én runde per kant" }, { line: "7", code: "Find-Set(u) ≠ Find-Set(v)", counts: ["$2|E|$"], why: "to Find-Set per kant" }, { line: "8–9", code: "legg til og slå sammen", counts: ["$|V| - 1$"], why: "A får $|V| - 1$ kanter" }]} sums={["[[purple:$|V|$]] + [[teal:$O(E \\lg E)$]] + [[pink:$O(E \\cdot \\alpha(V))$]] = $O(E \\lg E)$"]} result={"$O(E \\lg E) = O(E \\lg V)$."} />
             </Fordyp>
             <Fordyp tittel="Hvorfor er Kruskal korrekt?">
               <div className="rule">{rt("La $(u, v)$ være kanten som legges til, og la $S$ være treet som inneholder $u$. Da er $S$ en komponent av [[vA:$A$]], og snittet $(S, V - S)$ respekterer [[vA:$A$]]. Anta at en lettere kant $(x, y)$ krysser snittet. Den ble behandlet før $(u, v)$. Ble den lagt til, er den i [[vA:$A$]], og da kan den ikke krysse snittet. Ble den hoppet over, lå $x$ og $y$ i samme tre, og da kan den ikke krysse snittet heller. Motsigelse: $(u, v)$ er en lett kant over snittet, altså trygg.")}</div>
@@ -164,13 +164,14 @@ export const LECTURE9 = {
             <div className="rule"><b>Tre tall som ikke må forveksles:</b> {rt("[[vm:$w(u, v)$]] er vekten på én kant. [[vkey:$v.\\mathit{key}$]] er den letteste kanten fra treet til $v$. Totalvekten er summen av alle kantene i treet.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("Prim beregner ikke korteste vei fra startnoden. Den velger den letteste kanten ut fra treet.")}</div>
             <Fordyp tittel="Kjøretid for MST-Prim med binær haug">
-              <RuntimeDerivation title="MST-Prim med binær haug" code={[["1–4", "key = ∞, π = NIL, r.key = 0"], ["5–7", "Q = ∅, og Insert(Q, u) for alle u"], ["8", "while Q ≠ ∅"], ["9", "u = Extract-Min(Q)"], ["10", "for each v ∈ G.Adj[u]"], ["11", "if v ∈ Q and w(u, v) < v.key"], ["12–14", "v.π = u, v.key = w(u, v), Decr-Key"]]} cols={["Antall ganger"]} lineColors={{ "1–4": "blue", "5–7": "teal", "8": "orange", "9": "pink", "10": "green", "11": "amber", "12–14": "sky" }} rows={[{ line: "1–4", code: "init", counts: ["$|V|$"], why: "én gang per node" }, { line: "5–7", code: "Insert(Q, u)", counts: ["$|V|$"], why: "hver innsetting koster $\\lg V$" }, { line: "8", code: "while Q ≠ ∅", counts: ["$|V| + 1$"], why: "én test per uttak" }, { line: "9", code: "Extract-Min(Q)", counts: ["$|V|$"], why: "hver koster $\\lg V$" }, { line: "10–11", code: "naboløkken", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "12–14", code: "Decr-Key", counts: ["$O(E)$"], why: "høyst én nedjustering per kant, hver $\\lg V$" }]} sums={["[[pink:$\\Theta(V \\lg V)$]] + [[green:$\\Theta(E)$]] + [[sky:$O(E \\lg V)$]] = $O(E \\lg V)$"]} result="$O(E \\lg V)$ med binærhaug. Med Fibonacci-haug: $O(E + V \\lg V)$. Mekanikken i Fibonacci-hauger trenger du ikke kunne." />
+              <RuntimeDerivation title="MST-Prim med binær haug" code={[["1–4", "key = ∞, π = NIL, r.key = 0"], ["5–7", "Q = ∅, og Insert(Q, u) for alle u"], ["8", "while Q ≠ ∅"], ["9", "u = Extract-Min(Q)"], ["10", "for each v ∈ G.Adj[u]"], ["11", "if v ∈ Q and w(u, v) < v.key"], ["12–14", "v.π = u, v.key = w(u, v), Decr-Key"]]} cols={["Antall ganger"]} lineColors={{ "1–4": "blue", "5–7": "teal", "8": "orange", "9": "pink", "10": "green", "11": "amber", "12–14": "sky" }} rows={[{ line: "1–4", code: "init", counts: ["$|V|$"], why: "én gang per node" }, { line: "5–7", code: "Insert(Q, u)", counts: ["$|V|$"], why: "hver innsetting koster høyst $O(\\lg V)$" }, { line: "8", code: "while Q ≠ ∅", counts: ["$|V| + 1$"], why: "én test per uttak" }, { line: "9", code: "Extract-Min(Q)", counts: ["$|V|$"], why: "hver koster høyst $O(\\lg V)$" }, { line: "10–11", code: "naboløkken", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "12–14", code: "Decr-Key", counts: ["$O(E)$"], why: "høyst én nedjustering per kant, hver i $O(\\lg V)$" }]} sums={["[[pink:$O(V \\lg V)$]] + [[green:$\\Theta(E)$]] + [[sky:$O(E \\lg V)$]] = $O(E \\lg V)$"]} result={"$O(E \\lg V)$ med binærhaug. Med Fibonacci-haug: $O(E + V \\lg V)$. Mekanikken i Fibonacci-hauger trenger du ikke kunne."} />
             </Fordyp>
             <Fordyp tittel="Hvorfor er Prim korrekt?">
               <div className="rule">{rt("La $S$ være treet, og $u$ noden som tas ut. Kanten $(\\pi(u), u)$ krysser snittet $(S, V - S)$. Den er en lett kant over snittet: en lettere kant $(x, y)$ med $x \\in S$ og $y \\notin S$ ville gitt $y$ en lavere key enn $key(u)$, og $y$ ville blitt tatt ut før $u$. Snittet respekterer [[vA:$A$]], siden [[vA:$A$]] ikke har kanter over $S$. Dermed er $(\\pi(u), u)$ trygg.")}</div>
             </Fordyp>
+            <div className="rule">{rt("Med nabomatrise og lineært valg av neste node tar Prim $\\Theta(V^2)$: hver av $V$ runder skanner nøklene og én matriserad.")}</div>
             <Fordyp tittel="Fibonacci-haug gir O(E + V lg V) (pensum I6)">
-              <div className="rule">{rt("Med en Fibonacci-haug blir Decr-Key amortisert $O(1)$, og Extract-Min $O(\\lg V)$. Summen blir $V \\cdot O(\\lg V) + E \\cdot O(1) = O(E + V \\lg V)$. Mekanikken i Fibonacci-hauger trenger du ikke kunne.")}</div>
+              <div className="rule">{rt("Med en Fibonacci-haug blir Decr-Key amortisert $O(1)$, og Extract-Min amortisert $O(\\lg V)$. Summen blir $V \\cdot O(\\lg V) + E \\cdot O(1) = O(E + V \\lg V)$. Mekanikken i Fibonacci-hauger trenger du ikke kunne.")}</div>
             </Fordyp>
             <ExamSection ids={["e26a-16", "e17a-6", "e22a-4"]} />
           </div>
@@ -194,7 +195,7 @@ export const LECTURE9 = {
                 <tr><td><b>Passer best</b></td><td>kanter gitt som en liste</td><td>oppgaver der en startnode er gitt</td></tr>
               </tbody>
             </table>
-            <div className="warn"><b>Snubletråd:</b> Prim dekker bare komponenten til startnoden. I en usammenhengende graf gir Kruskal en minimal spennskog.</div>
+            <div className="warn"><b>Snubletråd:</b> Kruskal gir en minimal spennskog. Prims tre fra startnoden dekker bare dens komponent. I pseudokoden som tømmer hele køen, starter et uttak med uendelig nøkkel og NIL-forelder et nytt tre.</div>
             <ExamSection ids={["e24a-2", "e23d-10"]} />
           </div>
         );
@@ -222,19 +223,20 @@ export const LECTURE9 = {
                 <tr><td><b>Spenntre</b></td><td>{rt("alle nodene, koblet sammen uten sykler. Har alltid $|V| - 1$ kanter.")}</td></tr>
                 <tr><td><b>Snitt</b></td><td>{rt("deling av nodene i $S$ og $V - S$. En kant krysser snittet hvis endene er på hver sin side.")}</td></tr>
                 <tr><td><b>Lett kant</b></td><td>den letteste kanten som krysser et snitt</td></tr>
-                <tr><td><b>Trygg kant</b></td><td>{rt("lett kant over et snitt som respekterer [[vA:$A$]]. Den kan legges til [[vA:$A$]].")}</td></tr>
+                <tr><td><b>Trygg kant</b></td><td>{rt("kant som kan legges til uten å hindre at [[vA:$A$]] kan utvides til et minimalt spenntre.")}</td></tr>
                 <tr><td><b>Rot</b></td><td>noden som peker på seg selv i skogen, og som Find-Set gir</td></tr>
               </tbody>
             </table>
             <h3>Fremgangsmåte</h3>
             <ul className="plain">
               <li><b>Kruskal:</b> {rt("sorter kantene. Gå gjennom dem fra letteste. Ta kanten hvis endene er i ulike trær, og slå sammen. Stopp når det er $|V| - 1$ kanter.")}</li>
-              <li><b>Prim:</b> {rt("start i r, med key 0. Ta ut noden med lavest key fra Q. Oppdater naboene som fortsatt er i Q. Når v tas ut, legges kanten (π(v), v) til treet.")}</li>
+              <li><b>Prim:</b> {rt("start i r, med key 0. Ta ut noden med lavest key fra Q. Oppdater naboene som fortsatt er i Q. Når v tas ut og har en forelder, legges kanten (π(v), v) til treet.")}</li>
             </ul>
+            <p>{rt("På en sammenhengende, enkel graf tar Kruskal $O(E\\lg V)$ med sammenligningssortering. Prim tar $O(E\\lg V)$ med binærhaug og nabolister, $O(E+V\\lg V)$ med Fibonacci-haug og nabolister, eller $\\Theta(V^2)$ med nabomatrise og lineært valg.")}</p>
             <h3>Eksamensfeller</h3>
             <ul className="plain">
               <li><b>Lett er ikke alltid trygg:</b> {rt("snittet må respektere [[vA:$A$]].")}</li>
-              <li><b>Prim på usammenhengende graf:</b> Prim dekker bare startnodens komponent. Kruskal gir en skog.</li>
+              <li><b>Prim på usammenhengende graf:</b> Kruskal gir en skog. Prims tre fra startnoden dekker dens komponent. Med full kø starter et uttak med uendelig nøkkel et nytt tre.</li>
               <li><b>Rang er ikke høyde:</b> rang er bare en øvre grense for høyden.</li>
               <li><b>Maksimalt tre:</b> bytt fortegn på vektene, eller sorter synkende.</li>
               <li><b>Nøkkel er ikke total vekt:</b> key(v) er én kant, og total vekt er summen av alle kantene i treet.</li>
