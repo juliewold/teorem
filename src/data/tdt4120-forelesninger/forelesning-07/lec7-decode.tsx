@@ -198,7 +198,7 @@ export function SimDecode() {
   return (
     <Sim7 title="Decode-PFC: les bitene fra roten, og skriv ut tegnet når du er ved et blad"
       steps={DECODE_STEPS} code={DECODE_CODE} figW={455} figH={306} minYellow={96}
-      intro={"Bitstrengen 101000011 er koden for DACB. Den følger treet fra Huffman-simuleringen over."}
+      intro={"Bitstrengen 101000011 er koden for DACB. Figuren viser koden og treet som hører sammen."}
       desc={desc}
       renderFigure={st => <DecodeFig st={st} />} />
   );

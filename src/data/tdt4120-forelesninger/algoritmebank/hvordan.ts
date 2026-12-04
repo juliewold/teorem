@@ -245,10 +245,41 @@ export const HV = {
     f: ["Tabellen må være fylt for de samme gjenstandene og kapasiteten."],
     s: ["Bruker den ferdige verditabellen direkte. Ved likhet velger den én optimal delmengde ved å utelate gjenstanden."]
   },
-  "Aktivitetsutvelgelse": { h: "Sorterer aktivitetene etter sluttid og velger den første som starter etter den sist valgte. Den rekursive versjonen gjør det samme ved å kalle seg selv på resten.", f: ["Aktivitetene er sortert etter sluttid, eller sorteres først."] },
-  "Fraksjonell ryggsekk (kontinuerlig)": { h: "Sorterer gjenstandene etter verdi per kilo, og tar mest mulig av den beste først. Den siste gjenstanden tas som en brøkdel som fyller sekken.", f: ["Gjenstander kan deles."] },
-  "Huffman-koding": { h: "Starter med ett tre per tegn. Slår sammen de to med lavest frekvens til et nytt tre, til det bare er ett tre igjen. Venstre kant gir 0, og høyre kant gir 1.", f: ["Prioritetskø (min-haug) over trærne."] },
-  "Decode-PFC": { h: "Starter i roten og leser én bit av gangen: 0 går til venstre og 1 til høyre. Når vi når et blad, skrives tegnet ut, og vi starter igjen fra roten.", f: ["Prefiksfri kode, som Huffman gir."] },
+  "Aktivitetsutvelgelse": {
+    p: "Gitt $n$ intervaller $[s_i,f_i)$, velg en delmengde med flest mulig aktiviteter uten overlapp. En aktivitet kan starte idet den forrige slutter.",
+    h: "Start med tidligste slutt. Skann de øvrige i stigende sluttid. Ta en aktivitet når $s_i$ er minst sluttiden til den sist valgte.",
+    k: "Bytt første aktivitet i en optimal plan med den som slutter tidligst. De andre kan fortsatt starte som før, og antallet er uendret. Resten må være optimal blant intervallene som starter etter valget, ellers kunne vi byttet ut resten med en større plan.",
+    f: ["Bruk $s_i<f_i$, sorter etter sluttid, og håndter tom liste separat før den iterative pseudokoden velger aktivitet 1."],
+    s: ["En lineær skanning etter sortering. Regelen maksimerer antall, og kan feile hvis aktivitetene har ulik verdi."]
+  },
+  "Rec-Act-Sel": {
+    p: "Gitt aktivitetsintervaller sortert etter sluttid, returner flest mulig kompatible aktiviteter som kan følge etter $a_k$.",
+    h: "Start ved $k+1$. Hopp over aktiviteter med $s_m<f_k$. Ta den første som får plass og kall rekursivt med $k=m$. Uten en kandidat returneres tom mengde. For hele problemet start med en fiktiv aktivitet som slutter før alle starter. I forelesningseksemplet velges $a_1$, så $a_4$ som starter etter $f_1=4$, og deretter $a_8$ og $a_{11}$.",
+    k: "Tidligste lovlige slutt kan erstatte første aktivitet i en optimal restplan. Ingen av de senere aktivitetene mister plassen. En bedre løsning for den nye resten ville også forbedret hele planen.",
+    f: ["Bruk $s_i<f_i$ og append eller konstanttids innsetting i resultatet."],
+    s: ["Samme valg som den iterative varianten. Rekursjonen kan bruke lineær stakkplass."]
+  },
+  "Fraksjonell ryggsekk (kontinuerlig)": {
+    p: "Gitt kapasitet $W$ og gjenstander med verdi $v_i$ og vekt $w_i$, velg en andel $x_i$ mellom 0 og 1 av hver. Maksimer $\\sum_i x_i v_i$ med $\\sum_i x_i w_i\\le W$.",
+    h: "Sorter etter synkende $v_i/w_i$. Ta så mye som får plass av hver, og stopp når sekken er full eller alle er brukt.",
+    k: "Målet for første gjenstand er $\\min(w_i,W)$ kilo. En optimal løsning kan fylle eventuell ledig plass med mer av den. Mangler det fortsatt noe, bytt like mye vekt fra senere gjenstander. Verdien går ikke ned. Når valget er fast, må gjenværende kapasitet brukes optimalt.",
+    f: ["Positive vekter, ikke-negative verdier og kapasitet. Deling bevarer verdi per kilo."],
+    s: ["En skanning etter sortering. Med hele gjenstander kan regelen velge vekt 10 og 20 (verdi 160) ved kapasitet 50, selv om vekt 20 og 30 gir 220. Verdiene er henholdsvis 60, 100 og 120. 0-1-varianten kan bruke dynamisk programmering for heltallsvekter."]
+  },
+  "Huffman-koding": {
+    p: "Gitt et ikke-tomt alfabet med symbolfrekvenser, bygg et binært prefikskodetre som minimerer $\\sum_c f(c)d(c)$. Hvert blad er ett symbol, og $d(c)$ er bladets dybde.",
+    h: "Legg ett blad per symbol i en min-haug. Ta ut to trær med lavest frekvens, koble dem som barn av en ny node, og sett den tilbake med summen av frekvensene. Gjenta til én rot gjenstår. Les koder fra rot til blad med venstre 0 og høyre 1.",
+    k: "Et optimalt tre kan være fullt: en node med bare ett barn kan trekkes sammen. Et dypeste blad har da et søsken på samme dybde. Bytt inn de to sjeldneste på disse plassene. Hvert bytte gir den sjeldnere større dybde og øker ikke kostnaden. Slå sammen paret til ett symbol. Å utvide paret igjen legger alltid til summen av frekvensene, så et billigere tre for resten ville gitt et billigere helt tre.",
+    f: ["Bruk ikke-negative frekvenser. Ved lik vekt kan flere trær være optimale. For ett symbol gir treet tomt kodeord, så antallet symboler i meldingen må være kjent separat."],
+    s: ["Siden symboler bare ligger i blader, er ingen kode prefiks til en annen. Optimaliteten gjelder binære prefikskoder for de gitte frekvensene."]
+  },
+  "Decode-PFC": {
+    p: "Gitt et binært prefikskodetre og en gyldig sekvens av kodeord som biter, skriv ut symbolene i samme rekkefølge.",
+    h: "Les én bit. Følg venstre peker ved 0, høyre ved 1. Skriv symbolet når du når et blad, og gå tilbake til roten.",
+    k: "Siden kodeordene er bladstier, kan et kodeord aldri være starten på et annet. Hvert nådd blad avslutter derfor nøyaktig ett kodeord.",
+    f: ["Bitstrengen må være gyldig og bruke samme tre som ved koding. Med tomt kodeord for et alfabet med ett symbol brukes den separat lagrede meldingslengden."],
+    s: ["Kan dekode fortløpende med én nodepeker. Treet må være tilgjengelig for dekoderen."]
+  },
   "Reduksjoner (Karp, Cook og Levin)": { h: "Oversetter en instans av X til en instans av Y, slik at svaret blir det samme. Da kan vi bruke en løser for Y til å løse X.", f: ["Reduksjonen er polynomisk."] },
   "CIRCUIT-SAT": { h: "Spørsmålet er om det finnes en tilordning av inngangene som gir 1 på utgangen. Alle problemer i NP kan reduseres til det.", f: [] },
   "Søk vha. beslutning (FIND-PATH)": { h: "Bruker et beslutningsproblem til å finne en løsning. Vi bygger stien én node eller én lengde av gangen, og sjekker hvert valg med beslutningen. Binærsøk over vekter gjør det raskere.", f: ["Beslutningsproblemet må kunne løses i polynomisk tid."] },

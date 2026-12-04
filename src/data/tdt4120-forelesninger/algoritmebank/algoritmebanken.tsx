@@ -29,6 +29,7 @@ import { FF_CODE, SimBipMatch, SimEdmondsKarp, SimFF, SimMinCut, SimResidual } f
 import { BU_CODE, MEMO_CODE as ROD_MEMO_CODE, PRINT_CODE as ROD_PRINT_CODE, REC_CODE as ROD_RC_CODE, SimRodBottomUp, SimRodMemo, SimRodPrint, SimRodRecursion } from "../forelesning-06/lec6-rod";
 import { LCS_CODE, LCS_PRINT_CODE, SimLCSLength, SimPrintLCS } from "../forelesning-06/lec6-lcs";
 import { KN_CODE, KN_RECURSIVE_LINES, KN_TRACE_CODE, SimKnapsackFill, SimKnapsackTrace } from "../forelesning-06/lec6-ryggsekk";
+import { REC_ACT_CODE } from "../forelesning-07/lec7";
 import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../forelesning-07/lec7-slide-sim";
 import { SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
 import { SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
@@ -201,8 +202,9 @@ export const ALG_BANK = [
   ] },
   { cat: "Grådige algoritmer", items: [
     { n: "Aktivitetsutvelgelse", l: "7", d: "Velger flest mulig aktiviteter som ikke overlapper, ved alltid å ta den som slutter tidligst.", sim: SimActivitySelector, pseudo: ACT_CODE, },
+    { n: "Rec-Act-Sel", l: "7", d: "Finner tidligste lovlige aktivitet og løser resten rekursivt.", pseudo: REC_ACT_CODE },
     { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7", d: "Tar gjenstander etter kilopris, og en brøkdel av den siste, slik at sekken fylles best mulig.", sim: SimFraksjonell, },
-    { n: "Huffman-koding", l: "7", d: "Bygger et binært kodetre der sjeldne tegn får lengre koder, ved å slå sammen de to minste trærne.", sim: SimHuffman, pseudo: HUFF_CODE, },
+    { n: "Huffman-koding", l: "7", d: "Bygger et optimalt binært prefikskodetre ved å slå sammen de to letteste trærne.", sim: SimHuffman, pseudo: HUFF_CODE, },
     { n: "Decode-PFC", l: "7", d: "Leser den kodede teksten bit for bit fra roten: venstre ved 0, høyre ved 1. Når vi når et blad, skriver vi ut tegnet og starter på nytt fra roten.", sim: SimDecode, pseudo: slideCode("Decode-PFC(T, C, n)", DECODE_PFC_LINES), },
   ] },
   { cat: "NP-kompletthet og reduksjoner", items: [

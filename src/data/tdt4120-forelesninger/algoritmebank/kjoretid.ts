@@ -187,14 +187,21 @@ const KT: Record<string, string[][]> = {
     ["Med ferdig tabell", "$\\Theta(n)$", "Sjekker én gjenstand per rad fra $n$ ned til 1."],
   ],
   "Aktivitetsutvelgelse": [
-    ["Med sortering", "$\\Theta(n \\lg n)$", "sorteringen etter sluttid dominerer"],
-    ["Etter sortering", "$\\Theta(n)$", "hver aktivitet sjekkes én gang"]],
+    ["Med flettesortering", "$\\Theta(n \\lg n)$", "Flettesortering etter sluttid dominerer $\\Theta(n)$ for utvalget."],
+    ["Etter sortering", "$\\Theta(n)$", "$n-1$ kompatibilitetstester og høyst én konstanttids innsetting per aktivitet."],
+  ],
+  "Rec-Act-Sel": [
+    ["Verste, sortert input", "$\\Theta(n)$", "Hvert kall fortsetter ved neste indeks. Samlet sjekkes høyst $n$ aktiviteter, og en full gjennomgang kan kreves."],
+  ],
   "Fraksjonell ryggsekk (kontinuerlig)": [
-    ["Alle tilfeller", "$\\Theta(n \\lg n)$", "sorteringen etter kilopris dominerer"]],
+    ["Med flettesortering", "$\\Theta(n \\lg n)$", "Beregn $n$ forholdstall, sorter dem med flettesortering og gå gjennom listen på høyst $O(n)$ tid."],
+  ],
   "Huffman-koding": [
-    ["Alle tilfeller", "$\\Theta(n \\lg n)$", "$n - 1$ sammenslåinger, og hver tar $O(\\lg n)$ i prioritetskøen"]],
+    ["Øvre grense", "$O(n \\lg n)$", "Bygg min-haugen i $\\Theta(n)$. Hver av de $n-1$ sammenslåingene gjør to uttak og én innsetting, hver i høyst $O(\\lg n)$."],
+  ],
   "Decode-PFC": [
-    ["Alle tilfeller", "$\\Theta(n)$", "$n$ er antall bit i den kodede teksten, og hver bit leses én gang"]],
+    ["Med gitt tre", "$\\Theta(n)$", "For en gyldig bitstreng med ikke-tomme kodeord: én peker per bit og høyst én utskrift per bit."],
+  ],
   "Reduksjoner (Karp, Cook og Levin)": [
     ["Ikke en algoritme", "Ingen kjøretid", "en reduksjon må være polynomisk, og det er det som gjør beviset gyldig"]],
   "CIRCUIT-SAT": [
@@ -286,7 +293,7 @@ export const VARIABLER = {
   "0-1 ryggsekk (Knapsack)": "$n$ = antall gjenstander, $W$ = kapasiteten",
   "Aktivitetsutvelgelse": "$n$ = antall aktiviteter",
   "Fraksjonell ryggsekk (kontinuerlig)": "$n$ = antall gjenstander",
-  "Huffman-koding": "$n$ = antall tegn",
+  "Huffman-koding": "$n$ = antall ulike symboler i alfabetet",
   "Decode-PFC": "$n$ = antall bit i den kodede teksten",
   "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $w$ = største vekt, $k$ = lengden vi leter etter",
   "VERIFY-SHORT-PATH": "$n$ = antall noder i stien",

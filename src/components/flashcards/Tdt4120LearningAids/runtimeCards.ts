@@ -1495,7 +1495,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     caption: "En aktivitet som starter før siste sluttid, hoppes over.",
     steps: [
       "Hvert kall starter etter sist vurderte aktivitet. Indeksen går bare fremover.",
-      "Summer skanningene over alle kall: hver aktivitet undersøkes høyst én gang.",
+      "Summer skanningene over alle kall. Hver aktivitet undersøkes høyst én gang, og hvert valgt element kan settes foran i resultatlista i konstant tid.",
     ],
     work: "$O(n)$ samlet, med $\\Omega(n)$ i verste fall",
   },
