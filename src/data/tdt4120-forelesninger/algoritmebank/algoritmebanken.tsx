@@ -177,6 +177,7 @@ export const ALG_BANK = [
     { n: "Dijkstra", l: "10", d: "Korteste vei fra én node når alle kanter har ikke-negative vekter. Tar ut noden med lavest d fra Q, og relakserer kantene fra den.", pseudo: () => DJ_CODE, simRef: () => SimDijkstra, },
     { n: "Bellman-Ford", l: "10", d: "Korteste vei fra én node, også med negative kantvekter. Går gjennom alle kantene |V| − 1 ganger, og sjekker en ekstra runde for negative sykler.", pseudo: () => BF_CODE, simRef: () => SimBellmanFord, },
     { n: "DAG-Shortest-Paths", l: "10", d: "Korteste vei i en rettet asyklisk graf, ved å gå gjennom noder i topologisk rekkefølge. Hver kant behandles bare én gang.", pseudo: () => DAG_CODE, simRef: () => SimDag, },
+    { n: "Initialize-Single-Source", l: "10", d: "Setter startverdiene for avstander og forgjengere.", pseudo: slideCode("Initialize-Single-Source(G, s)", ["for each vertex v ∈ G.V", "  v.d = ∞", "  v.π = NIL", "s.d = 0"]) },
     { n: "RELAX", l: "10", d: "Sjekker én kant u → v, og oppdaterer d[v] og π[v] hvis det finnes en kortere vei. Alle algoritmene bruker den.", pseudo: () => RELAX_CODE, simRef: () => SimRelax, },
     { n: "PRINT-PATH (sti fra π)", l: "10", d: "Skriver ut korteste vei fra s til v ved å følge forgjengerne π bakover, og snu rekkefølgen.", pseudo: () => PATH_CODE, simRef: () => SimPathRebuild, }
   ] },
@@ -284,7 +285,7 @@ export const LEC_TITLE = {
 const TYPE_NAVN = { algoritme: "Algoritme", hjelp: "Hjelpeprosedyre", datastruktur: "Datastruktur", problem: "Teoretisk problem", reduksjon: "Reduksjon" };
 const TYPE = {};
 const type = (t, navn) => navn.forEach(n => { TYPE[n] = t; });
-type("hjelp", ["Print-Path (BFS)", "RELAX", "PRINT-PATH (sti fra π)", "PRINT-ALL-PAIRS-SHORTEST-PATH", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", "PRINT-LCS", "MAX-HEAPIFY", "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor"]);
+type("hjelp", ["Initialize-Single-Source", "Print-Path (BFS)", "RELAX", "PRINT-PATH (sti fra π)", "PRINT-ALL-PAIRS-SHORTEST-PATH", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", "PRINT-LCS", "MAX-HEAPIFY", "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor"]);
 type("datastruktur", ["Grafrepresentasjoner", "Rotfestede trær", "Stakk: PUSH og POP", "Kø: ENQUEUE og DEQUEUE", "Lenket liste: LIST-PREPEND og LIST-INSERT", "Lenket liste: LIST-SEARCH og LIST-DELETE", "Hashtabell med kjeding: CHAINED-HASH-INSERT", "Perfekt hashing", "Tabell og matrise: adressering", "Direkte adressering", "Tabelldobling: TABLE-INSERT", "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", "Disjunkte mengder: Make-Set, Find-Set og Union", "MULTIPOP (aggregert analyse)"]);
 type("problem", ["CIRCUIT-SAT", "CLIQUE (klikk)", "SUBSET-SUM", "VERTEX-COVER", "HAM-CYCLE", "SAT", "3-CNF-SAT", "TSP", "Binært ryggsekkproblem", "Lengste enkle vei"]);
 type("reduksjon", ["Reduksjoner (Karp, Cook og Levin)"]);

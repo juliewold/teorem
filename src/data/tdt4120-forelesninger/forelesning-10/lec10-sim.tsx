@@ -232,7 +232,7 @@ function djSteps(G, neg) {
   const F = traceDijkstra(G, "s");
   return F.map(f => {
     if (f.phase === "Initialisering") {
-      return { phase: "Initialisering", line: f.line, Q: f.Q, S: [], f, banner: f.banner, what: f.line.includes(1) ? `${vd10("s")} = ${dK10(0)}, og alle andre har ${dK10(Infinity)}. Alle nodene legges i Q.` : "S er tom. Q har alle nodene, og nøkkelen er d." };
+      return { phase: "Initialisering", line: f.line, Q: f.Q, S: [], f, banner: f.banner, what: f.line.includes(1) ? `${vd10("s")} = ${dK10(0)}, og alle andre har ${dK10(Infinity)}.` : f.line.includes(3) ? "Opprett tomme S og Q." : "Alle nodene legges i Q med d som nøkkel." };
     }
     if (f.extract) {
       const what = neg

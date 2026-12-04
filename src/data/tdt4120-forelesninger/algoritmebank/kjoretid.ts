@@ -157,12 +157,17 @@ const KT: Record<string, string[][]> = {
     ["Fibonacci-haug", "$O(E + V \\lg V)$", "Med nabolister: $V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."],
     ["Nabomatrise", "$\\Theta(V^2)$", "Hver av $V$ runder søker lineært etter minste nøkkel og leser én matriserad."]],
   "Dijkstra": [
-    ["Binær haug", "$O(E \\lg V)$", "én EXTRACT-MIN per node og én DECREASE-KEY per kant"],
-    ["Fibonacci-haug", "$O(E + V \\lg V)$", "pensum J11. Mekanikken i haugen trengs ikke."]],
+    ["Binær haug", "$O((V+E)\\lg V)$", "Med nabolister og alle noder i køen: $V$ uttak og høyst $E$ reduksjoner i $O(\\lg V)$ hver. Hvis alle noder nås, forenkles grensen til $O(E\\lg V)$."],
+    ["Fibonacci-haug", "$O(E+V\\lg V)$", "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ reduksjoner i amortisert $O(1)$."],
+    ["Lineært valg", "$\\Theta(V^2+E)$", "Med nabolister skanner hvert av $V$ uttak gjenværende nøkler, og kantene skannes én gang. Med nabomatrise tar det $\\Theta(V^2)$."],
+  ],
   "Bellman-Ford": [
-    ["Alle tilfeller", "$\\Theta(VE)$", "$V - 1$ runder over alle kanter, pluss én kontrollrunde. Forutsetter at alle noder kan nås fra $s$."]],
+    ["Faste runder", "$\\Theta(V+VE)$", "Initialiser $V$ noder, kjør $V-1$ runder over kantlista og opptil én kontrollrunde. For $E\\ge1$ er dette $\\Theta(VE)$."],
+  ],
   "DAG-Shortest-Paths": [
     ["Alle tilfeller", "$\\Theta(V + E)$", "topologisk sortering, og én RELAX per kant"]],
+  "Initialize-Single-Source": [
+    ["Alle tilfeller", "$\\Theta(V)$", "To felt initialiseres per node, før kildens avstand settes til 0."]],
   "RELAX": [
     ["Alle tilfeller", "$\\Theta(1)$", "konstant arbeid per kant"]],
   "PRINT-PATH (sti fra π)": [
