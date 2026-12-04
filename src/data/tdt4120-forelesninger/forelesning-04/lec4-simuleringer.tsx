@@ -35,14 +35,14 @@ const CS_HEADER = (
     call="COUNTING-SORT(A, [[n:6]], [[k:3]])"
     rows={[
       "Input [[A:A]] = [2, 0, 2, 3, 0, 1]: [[n:n = 6]] tall med verdier fra 0 til [[k:k = 3]].",
-      "[[C:C]][v] teller hvor mange ganger v finnes. Til slutt er [[C:C]][v] antall tall ≤ v.",
+      "[[C:C]][v] teller hvor mange ganger v finnes. Etter summeringen er [[C:C]][v] antall tall ≤ v.",
       "′ merker like verdier, så vi ser hvilken som kom først i A.",
     ]}
     idea="Tell hvor mange av hver verdi som finnes, legg sammen tallene i C, og plasser hvert tall i B baklengs."
     returns="B = ⟨0, 0′, 1, 2, 2′, 3⟩"
   />
 );
-const CS_DESC = { n: "antall tall", k: "største verdi", j: "posisjon i A", C: "teller", B: "resultat" };
+const CS_DESC = { n: "antall tall", k: "øvre grense", j: "posisjon i A", C: "teller", B: "resultat" };
 export function SimCounting() {
   return <Sim4 key="cs" steps={CS_STEPS} code={CS_CODE} title="COUNTING-SORT(A, n, k)" header={CS_HEADER} desc={CS_DESC} renderFigure={(st) => <CsFig st={st} />} figW={700} figH={350} maxScale={1.2} codeMaxH={300} />;
 }
@@ -88,7 +88,7 @@ const BK_HEADER = (
     rows={[
       "Input [[A:A]] = [0.78, 0.17, 0.39, 0.26, 0.72]: [[n:n = 5]] tall i intervallet [0, 1).",
       "[[B:B]][0] … [[B:B]][4] er bøtter. Hver bøtte dekker et område på 0,2.",
-      "Uniform: tallene er spredt jevnt, så hver bøtte får få tall.",
+      "Med uavhengige, uniforme trekk får hver bøtte i snitt ett tall.",
     ]}
     idea="Fordel tallene i bøtter etter verdi, sorter hver bøtte, og les ut bøttene i rekkefølge."
     returns="⟨0.17, 0.26, 0.39, 0.72, 0.78⟩"

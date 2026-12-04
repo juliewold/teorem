@@ -179,12 +179,12 @@ const P = {
   ),
   "Select": () => (
     <Svg label="Select: grupper på fem og median av medianer">
-      {[[3, 7, 1, 9, 4], [8, 2, 6, 5, 0], [11, 13, 10, 12, 14]].map((g, gi) => (
+      {[[1, 3, 4, 7, 9], [0, 2, 5, 6, 8], [10, 11, 12, 13, 14]].map((g, gi) => (
         <g key={gi}>
           {g.map((v, i) => <Box key={i} x={8 + gi * 62} y={6 + i * 18} s={18} v={v} c={v === 4 || v === 5 || v === 12 ? (v === 5 ? C.hl : C.a) : undefined} />)}
         </g>
       ))}
-      <Tx x={160} y={40} t="blå: medianer" c={C.a} size={9} />
+      <Tx x={160} y={40} t="gruppemedianer" c={C.a} size={9} />
       <Tx x={160} y={72} t="pivot = 5" c={C.hl} size={10} w={700} />
       <Tx x={160} y={92} t="kjøretid O(n)" c={C.mu} size={9} />
     </Svg>

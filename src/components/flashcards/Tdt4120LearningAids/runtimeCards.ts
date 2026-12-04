@@ -781,12 +781,12 @@ export const runtimeCards: readonly RuntimeCard[] = [
     answer: "$\\Theta(n)$",
     originalExplanation: "Pivoten gjør at en konstant andel kan forkastes.",
     example: "femmere → medianer → pivot",
-    caption: "Sorter hver femmergruppe i konstant tid, og finn medianen av gruppemedianene.",
+    caption: "Medianen av gruppemedianene blir pivot.",
     steps: [
-      "Omtrent tre tideler av nøklene ligger på hver side av pivoten.",
-      "Rekursjonen bruker omtrent $n/5$ for pivotvalg og høyst $7n/10+O(1)$ videre. Summen av andelene er under 1.",
+      "Pivoten garanterer at en fast andel kan forkastes, også i verste tilfelle.",
+      "D7 krever at du kjenner den lineære garantien og kan bruke den til å finne de $k$ minste.",
     ],
-    work: "$T(n/5)+T(7n/10+O(1))+\\Theta(n)$",
+    work: "Verste tilfelle: $\\Theta(n)$",
   },
   {
     lecture: "4",

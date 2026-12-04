@@ -267,18 +267,18 @@ export const EXAM_CARDS_PART_3 = [
     ownOptions: true,
     options: [
       { t: "Sorter tabellen med Merge-Sort, og velg de k siste elementene. Kjøretid $\\mathcal{O}(n\\lg n)$.", ok: false },
-      { t: "Bruk Select med parameter $n - k + 1$, og velg de k elementene til høyre for det. Kjøretid $\\mathcal{O}(n)$.", ok: true },
+      { t: "Bruk Select med parameter $n - k + 1$, og velg de k siste elementene. Kjøretid $\\mathcal{O}(n)$.", ok: true },
       { t: "Hold k kandidater, og bytt ut den minste for hver verdi $x$. Kjøretid $\\mathcal{O}(kn)$.", ok: false },
       { t: "Bruk en min-haug med k elementer. Kjøretid $\\mathcal{O}(n\\lg k)$.", ok: false }
     ],
     steps: [
       "Select finner det $(n - k + 1)$-te minste i $\\mathcal{O}(n)$.",
-      "Da ligger de $k$ største til høyre for det, og vi kan velge dem ut uten å sortere.",
+      "Løsningsforslaget tar de $k$ siste. Med ulike verdier består de av rang $n-k+1$ og de $k-1$ større verdiene.",
       "Det gir $\\mathcal{O}(n)$ totalt. Sortering koster $\\mathcal{O}(n\\lg n)$, og min-haugen koster $\\mathcal{O}(n\\lg k)$."
     ],
     thinking: ["Hvilken løsning bruker bare én lineær utvelgelse, i stedet for å sortere?"],
     traps: [{ t: "Min-haug", why: "Den er raskere enn sortering når k er liten, men den er ikke lineær." }],
-    answer: "[[green:Select med $n - k + 1$, og de k største til høyre for det.]] Det gir $\\mathcal{O}(n)$."
+    answer: "[[green:Select med $n - k + 1$, og de k siste elementene.]] Det gir $\\mathcal{O}(n)$."
   },
   {
     id: "e24a-3", lecture: 4, theme: 4, year: 2024, term: "5. august 2024", oppg: 3,
