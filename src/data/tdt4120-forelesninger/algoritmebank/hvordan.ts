@@ -1,8 +1,6 @@
 // «Hvordan fungerer den?» og forutsetninger for hver oppføring i Algoritmebanken.
 // h = hovedideen (kort). f = forutsetninger som kjøretiden og korrektheten krever.
 // p = problemet (input og output), k = korrekthet, s = styrker og svakheter. p, k og s vises bare når de finnes.
-const GRAF = "Grafen er lagret med nabolister, så plass er $\\Theta(V + E)$.";
-const HEAP = "Prioritetskøen er en binær haug, med mindre noe annet står i kjøretiden.";
 export const HV = {
   "Insertion-Sort": {
     p: "Input er en tabell $A[1 : n]$ med $n$ elementer som kan sammenlignes med $\\le$. Output er de samme elementene i sortert rekkefølge.",
@@ -244,11 +242,42 @@ export const HV = {
     f: ["Kantvektene trenger ikke være forskjellige eller positive. Roten har forelder NIL, så den legger ikke en kant til treet."],
     s: ["Vokser ett tre om gangen uten å sortere alle kanter. Binærhaug for nabolister og lineært søk med nabomatrise har ulike kostnader. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
   },
-  "Dijkstra": { h: "Tar ut noden med lavest estimat $d$ fra Q, og relakserer alle kanter ut fra den. Når en node er tatt ut, er avstanden riktig.", f: [GRAF, HEAP, "Alle kantvekter er ikke-negative."] },
-  "Bellman-Ford": { h: "Relakserer alle kanter $V - 1$ ganger. Etter det er alle korteste veier riktige, så en ekstra runde avslører om en negativ sykel kan nås fra s.", f: ["Negative kanter er lov, men en negativ sykel som kan nås fra s gir FALSE.", "Alle noder kan nås fra s, slik at kjøretiden blir $\\Theta(VE)$."] },
-  "DAG-Shortest-Paths": { h: "Sorterer nodene topologisk og relakserer kantene ut fra hver node i den rekkefølgen. Hver kant behandles én gang.", f: ["Grafen er en DAG."] },
-  "RELAX": { h: "Sjekker om veien til v blir kortere via u. Hvis den blir det, oppdateres $d[v]$ og $\\pi[v]$.", f: [] },
-  "PRINT-PATH (sti fra π)": { h: "Følger π-pekerne fra v tilbake til s, og skriver ut nodene i omvendt rekkefølge.", f: ["π er satt av en korteste-vei-algoritme."] },
+  "Dijkstra": {
+    p: "Gitt en vektet graf, en kilde $s$ og ikke-negative kantvekter, finn avstandene fra $s$ og forgjengerne i et korteste-vei-tre.",
+    h: "Initialiser avstandene. Ta ut minste $d$ fra køen, og kjør Relax på alle utkanter. Hvis en nøkkel synker, oppdater køen. Gjenta til køen er tom.",
+    k: "Tenk at $u$ er første uttak med feil avstand. På en korteste sti til $u$ er første node utenfor den ferdige mengden $y$. Forgjengeren til $y$ er ferdig og har allerede gitt $y$ rett avstand. Fordi resten av stien har ikke-negativ vekt, er $d[y]\\le\\delta(s,u)<d[u]$. Da skulle køen tatt $y$ først.",
+    s: ["Negative kanter bryter argumentet. Med $s\\to b$ på 2, $s\\to a$ på 3, $a\\to b$ på −2 og $b\\to c$ på 1 blir $b$ behandlet for tidlig. $c$ får 3, men riktig avstand er 2. En DAG kan bruke topologisk rekkefølge i stedet for kø."]
+  },
+  "Bellman-Ford": {
+    p: "Gitt en rettet, vektet graf og kilde $s$, returner FALSE ved en nåbar negativ sykel. Ellers returner TRUE med avstander og forgjengere.",
+    h: "Initialiser og relakser alle kanter i $V-1$ runder. Test deretter alle kanter for en mulig forbedring. En runde uten endringer kan brukes til tidlig stopp i en implementasjon.",
+    k: "Etter runde $i$ er avstanden riktig for noder med en korteste sti på høyst $i$ kanter: forgjengeren på en slik sti var riktig før runden. Uten nåbar negativ sykel holder $V-1$ kanter. På en nåbar negativ sykel er alle estimatene endelige. Hvis ingen kant kan forbedres, gir summen av ulikhetene $0\\le w(\\text{sykel})<0$, en motsigelse.",
+    s: ["Tåler negative vekter og oppdager nåbare negative sykler. Den oppgitte prosedyren bruker flere gjennomganger og returnerer et boolsk svar ved sykel, uten å klassifisere alle berørte noder."]
+  },
+  "DAG-Shortest-Paths": {
+    p: "Gitt en rettet asyklisk graf med vekter og kilde $s$, finn alle avstander fra $s$ og forgjengerne. Unåbare noder har $d=\\infty$.",
+    h: "Sorter topologisk. Initialiser og skann nodene i sortert rekkefølge. Relakser utkantene til noden du står ved. Eksempel: $s\\to a$ med 3 og $a\\to b$ med −2 gir $d[a]=3$, så $d[b]=1$.",
+    k: "Når en node behandles, er alle inn-naboene allerede behandlet. Siste kant på en korteste sti er derfor relaksert fra et riktig estimat. Dette er bottom-up DP: behold minimum fra innkantene, med $d[s]=0$ og $\\infty$ der ingen vei finnes.",
+    s: ["Én gjennomgang etter topologisk sortering, også med negative vekter. Krever en DAG."]
+  },
+  "Initialize-Single-Source": {
+    p: "Gitt en graf og en kilde $s$ i grafen, klargjør avstand og forgjenger for hver node.",
+    h: "Sett alle $d$ til $\\infty$ og alle $\\pi$ til NIL. Sett deretter $d[s]=0$. Med kilde A og noder A, B og C blir $d=(0,\\infty,\\infty)$.",
+    k: "Den tomme stien til $s$ har vekt 0. For alle andre noder kjenner vi foreløpig ingen sti. Ingen forgjenger er valgt ennå.",
+    s: ["Samme starttilstand for alle tre algoritmene. Avstandene til andre noder beregnes ved Relax."]
+  },
+  "RELAX": {
+    p: "Gitt en kant $u\\to v$, vekt og estimater fra samme kilde, oppdater $d[v]$ og forgjengeren dersom veien via $u$ er kortere.",
+    h: "Hvis $d[u]=3$, kanten veier 2 og $d[v]=8$, sett $d[v]=5$ og $\\pi[v]=u$. Ved lik eller høyere kandidat beholdes begge feltene. En unåbar avsender med $d[u]=\\infty$ gir ingen forbedring.",
+    k: "Trekantulikheten sier $\\delta(s,v)\\le\\delta(s,u)+w(u,v)$. Estimatene er øvre grenser fordi hver endelig verdi kommer fra en faktisk rute. En unåbar node forblir på $\\infty$. Konvergens: på siste kant av en korteste sti gir riktig $d[u]$ riktig $d[v]$. Derfor virker stirelaksering langs korteste sti i rekkefølge, også med andre kall mellom. Når alle estimatene er riktige og ingen negativ sykel nås, danner forgjengerne et korteste-vei-tre på nåbare noder.",
+    s: ["Konstant arbeid for én kant. Rekkefølgen til Relax-kallene avgjør når hele løsningen er ferdig."]
+  },
+  "PRINT-PATH (sti fra π)": {
+    p: "Gitt en kilde $s$, et mål $v$ og en ferdig forgjengerstruktur fra $s$, skriv ut én korteste sti eller meld at den mangler.",
+    h: "Følg forgjengerne til roten og skriv ut nodene på returen, slik at kilden kommer først. NIL ved et mål ulikt $s$ betyr at det ikke finnes en sti.",
+    k: "I korteste-vei-treet går hver peker ett steg nærmere roten. Returen fra rekursjonen skriver ut nodene i motsatt rekkefølge av oppslagene.",
+    s: ["Bruker bare én sti, men forutsetter en gyldig forgjengerstruktur. Rekursjonen bruker plass proporsjonalt med antallet noder på stien."]
+  },
   "Floyd-Warshall": { h: "Tar med én mellomnode k av gangen. Hvis veien i → k → j er kortere enn i → j, oppdateres $d_{ij}$. Etter siste k er alle avstandene riktige.", f: ["Ingen negative sykler."] },
   "PRINT-ALL-PAIRS-SHORTEST-PATH": { h: "Følger forgjengermatrisen π fra j bakover mot i, og skriver ut stien.", f: ["π er satt av Floyd-Warshall."] },
   "Transitive-Closure": { h: "Som Floyd-Warshall, men med 1 og 0 i stedet for avstander. En 1 settes når det finnes en vei via k.", f: [] },

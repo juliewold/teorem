@@ -93,7 +93,7 @@ export function traceRelax(G, order, s) {
   order.forEach(([u, v]) => {
     const w = wOf(G, u, v);
     const r = relax(st, u, v, w);
-    F.push(frame(st, { line: [1, 2, 3], u, v, w, ...r, phase: null }));
+    F.push(frame(st, { line: r.updated ? [1, 2, 3] : [1], u, v, w, ...r, phase: null }));
   });
   return F;
 }
@@ -164,10 +164,11 @@ export function traceDAG(G, s) {
 // 8 S = S ∪ {u}, 9 for each v ∈ Adj[u], 10 Relax(u, v, w), 11 if Relax decreased v.d, 12 Decr-Key(Q, v, v.d).
 export function traceDijkstra(G, s) {
   const st = initState(G, s);
-  const Q = [...G.V];
+  const Q = [];
   const S = [];
   const F = [frame(st, { line: [1], phase: "Initialisering", Q: [...Q], S: [], banner: "Initialize-Single-Source" })];
   F.push(frame(st, { line: [2, 3], phase: "Initialisering", Q: [...Q], S: [], banner: "S = ∅ og Q = ∅" }));
+  Q.push(...G.V);
   F.push(frame(st, { line: [4, 5], phase: "Initialisering", Q: [...Q], S: [], banner: "Insert(Q, u) for alle noder" }));
   while (Q.length) {
     // Extract-Min: lavest d i Q. Ved lik d vinner noden som står først i listen.
