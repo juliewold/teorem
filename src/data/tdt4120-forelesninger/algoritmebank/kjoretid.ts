@@ -25,11 +25,11 @@ const KT: Record<string, string[][]> = {
     ["Alle tilfeller", "$\\Theta(n \\lg n)$", "$\\lg n$ nivåer i rekursjonstreet, og hvert nivå koster $\\Theta(n)$"]],
   "Quicksort": [
     ["Beste", "$\\Theta(n \\lg n)$", "pivoten deler tabellen omtrent likt, så det er $\\lg n$ nivåer"],
-    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "for tilfeldig input deler pivoten ofte nok til å gi $\\lg n$ nivåer"],
+    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "for tilfeldig input er forventet antall sammenligninger $\\sum_{k} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$, samme utregning som Randomized-Quicksort"],
     ["Verste", "$\\Theta(n^2)$", "sortert input med siste element som pivot: $n$ nivåer"]],
   "Randomized-Quicksort": [
-    ["Forventet", "$\\Theta(n \\lg n)$", "for alle input, fordi pivoten velges tilfeldig"],
-    ["Verste", "$\\Theta(n^2)$", "svært lite sannsynlig, fordi tilfeldige valg gir god deling"]],
+    ["Forventet", "$\\Theta(n \\lg n)$", "for alle input, fordi pivoten velges tilfeldig. To elementer sammenlignes høyst én gang, og forventet antall sammenligninger er $\\sum_{k} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$"],
+    ["Verste", "$\\Theta(n^2)$", "fortsatt mulig, men svært lite sannsynlig: tilfeldige valg må gi ubalanserte deler hele tiden"]],
   "Heapsort": [
     ["Beste", "$O(n)$", "alle elementene er like, så MAX-HEAPIFY bytter ingenting"],
     ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "BUILD-MAX-HEAP er $\\Theta(n)$, og $n - 1$ uttak koster $O(\\lg n)$ hver"],

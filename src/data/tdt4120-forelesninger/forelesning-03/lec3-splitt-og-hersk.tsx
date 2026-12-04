@@ -7,7 +7,7 @@ import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "./lec3-sim";
 import { SimFrame, BOX_GREEN, BOX_GREEN_BG, rich3, VAR3, c } from "./lec3-layout";
 import { MacFrame } from "./lec3-mac";
-import { SimQuick, SimRandQuick } from "./lec3-qsort";
+import { SimPartition, SimQuick, SimRandQuick } from "./lec3-qsort";
 import { MstPseudo } from "../shared/felles-komponenter";
 import { RekTreeFig, MtCasesFig } from "./lec3-rectree";
 import { MK, mc, Ta, Tb, Tf, Tc, Td, Tk, Te, Tg } from "./lec3-splitt-og-hersk-farger";
@@ -396,8 +396,9 @@ const FV_STEPS = [
     { lab: "Mellom $z_i$ og $z_j$ (med begge med) ligger $j - i + 1$ elementer. Den første pivoten som velges blant dem, avgjør om $z_i$ og $z_j$ sammenlignes. Det skjer hvis pivoten er $z_i$ eller $z_j$.", m: "\\Pr[X_{ij} = 1] = \\frac{2}{j - i + 1}" } ] },
   { h: "Summen over alle par", goal: "$E[X]$.", rows: [
     { lab: "Sett inn sannsynlighetene. Par med avstand $k = j - i$ er $n - k$ stykker.", m: "E[X] = \\sum_{k=1}^{n-1} (n - k)\\,\\frac{2}{k + 1}" },
-    { lab: "Hvert ledd er høyst $\\frac{2n}{k+1}$, og $\\sum_{k} \\frac{1}{k+1} = H_n$ (harmonisk tall).", m: "E[X] \\le 2n\\,H_n" },
-    { lab: "$H_n = \\Theta(\\lg n)$, så forventet antall sammenligninger er $O(n\\lg n)$.", m: "E[X] = O(n\\lg n)" } ] },
+    { lab: "Hvert ledd er høyst $\\frac{2n}{k+1}$, og $\\sum_{k=1}^{n-1} \\frac{1}{k+1} = H_n - 1 \\le H_n$ (harmonisk tall).", m: "E[X] \\le 2n\\,H_n" },
+    { lab: "$H_n = \\Theta(\\lg n)$, så forventet antall sammenligninger er $O(n\\lg n)$.", m: "E[X] = O(n\\lg n)" },
+    { lab: "Nedre grense: for $k \\le n/2$ er $n - k \\ge n/2$, så hvert ledd er minst $\\frac{n}{k+1}$. Summen over disse gir $\\Omega(n\\lg n)$.", m: "E[X] = \\Omega(n\\lg n)" } ] },
   { h: "Kontroll med n = 4", goal: "at utregningen stemmer med tall.", rows: [
     { lab: "Avstand 1: $(1,2), (2,3), (3,4)$, hver gir $\\frac{2}{2} = 1$. Avstand 2: $(1,3), (2,4)$, hver gir $\\frac{2}{3}$. Avstand 3: $(1,4)$ gir $\\frac{2}{4}$.", m: "E[X] = 3 \\cdot 1 + 2 \\cdot \\tfrac{2}{3} + \\tfrac{2}{4} = 4{,}83" },
     { lab: "Øvre grense: $2nH_n = 2 \\cdot 4 \\cdot (1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4}) \\approx 16{,}7$. Og $4{,}83 \\le 16{,}7$.", m: "4{,}83 \\le 16{,}7" } ],
@@ -428,7 +429,7 @@ export function QsForventetFig() {
           <div style={lab}>2. Halvparten av valgene er gode</div>
           <div className="small" style={{ marginBottom: 6 }}>Pivoten er tilfeldig. Den havner i den midterste halvdelen med sannsynlighet 1/2. Da er begge delene minst en fjerdedel av n.</div>
           {row([seg("god", FV_GREEN, FV_GREEN_BG, 1), seg("dårlig", FV_RED, FV_RED_BG, 1), seg("god", FV_GREEN, FV_GREEN_BG, 1), seg("dårlig", FV_RED, FV_RED_BG, 1)])}
-          <div style={note}>{rt("En god splitt kutter størrelsen med en fast brøkdel. Da trenger vi ca. $2\\lg n$ splitt før delene er borte, i snitt.")}</div>
+          <div style={note}>{rt("En god splitt kutter størrelsen med en fast brøkdel. Da er det $O(\\lg n)$ nivåer i forventning, fordi hver god splitt krymper størrelsen med en fast brøkdel.")}</div>
         </div>
         <div style={card}>
           <div style={lab}>3. Hvert nivå koster n</div>
@@ -439,7 +440,7 @@ export function QsForventetFig() {
               <span style={{ fontSize: 13, fontWeight: 800, minWidth: 40 }}>Σ = 16</span>
             </div>
           ))}
-          <div style={note}>{rt("Totalt: ca. $2\\lg n$ nivåer, og $n$ per nivå, altså $\\Theta(n\\lg n)$.")}</div>
+          <div style={note}>{rt("Totalt: $O(\\lg n)$ nivåer i forventning, og $n$ per nivå, altså $\\Theta(n\\lg n)$ forventet tid.")}</div>
         </div>
       </div>
       <div className="rule" style={{ marginTop: 10 }}><b>Formelt (pensum, CLRS 7.4.2):</b> {rt("Vi sjekker hvert par av elementer for seg, og teller hvor mange ganger de sammenlignes. Det gir en formel uten at vi må følge alle splitt.")}</div>
@@ -597,6 +598,8 @@ export const LECTURE3 = {
             <h3>Oppgaven</h3>
             <div className="rule">{rt("Vi har en sortert liste: $\\langle 2, 5, 8, 12, 16, 23, 38 \\rangle$. Finn plassen til 38.")}</div>
             <div className="rule"><b>Poenget:</b> {rt("Vi leter etter et bestemt tall, og vet ikke hvor det står. Fordi tabellen er sortert, kan vi lete smartere enn å sjekke ett og ett tall.")}</div>
+            <div className="rule"><b>Input og output:</b> {rt("En sortert tabell $A$ og et tall $v$. Output er plassen til $v$, eller NIL hvis $v$ ikke finnes.")}</div>
+            <div className="rule"><b>Tilleggskrav:</b> {rt("$A$ må være sortert. Uten det fungerer ikke halveringen.")}</div>
             <h3>Slik gjør vi det</h3>
             <ol className="plain">
               <li>{rich3("Finn midten: $q = \\lfloor \\frac{p + r}{2} \\rfloor$. [[p:p]] er første plass og [[r:r]] siste. Vi runder ned.")}</li>
@@ -606,6 +609,7 @@ export const LECTURE3 = {
             </ol>
             <div className="rule"><b>Hvorfor går det?</b> {rt("Listen er sortert, så vi kan kaste hele halvdelen uten å sjekke den.")}</div>
             <div className="rule"><b>{rt("Korrekthet (induksjon over lengden på $A[p..r]$):")}</b> {rt("Er $p > r$, finnes ikke $v$ der, og vi svarer NIL. Ellers er $q$ midten. Er $v = A[q]$, svarer vi $q$. Er $v < A[q]$, kan $v$ bare ligge i $A[p..q-1]$, fordi $A$ er sortert. Ellers i $A[q+1..r]$. Det rekursive kallet er korrekt etter induksjonshypotesen.")}</div>
+            <div className="rule"><b>Styrker og svakheter:</b> {rt("$\\Theta(\\lg n)$ i verste tilfelle, mye raskere enn lineært søk på store tabeller. Svakheten er at tabellen må være sortert. Hvis ikke, må vi sortere først, og det koster $\\Theta(n\\lg n)$ med Merge-Sort.")}</div>
             <SimBisect />
             <h3>Iterativ versjon: Bisect′</h3>
             <p>{rt("Den samme ideen kan skrives uten rekursjon. Det er vanligvis raskere, fordi vi slipper kostnaden ved funksjonskall. Korrektheten og kjøretiden er de samme.")}</p>
@@ -645,6 +649,10 @@ export const LECTURE3 = {
             <div className="rule"><b>Å flette</b> {rt("betyr å slå sammen to sorterte lister til én sortert liste, ved å ta det minste av de to første tallene hele tiden.")}</div>
             <div className="rule"><b>Kjernen:</b> {rt("del i to på midten, sorter hver halvdel rekursivt, og flett de sorterte halvdelene til én.")}</div>
             <div className="rule"><b>Vaktpost:</b> {rt("$\\infty$ sist i $L$ og $R$ gjør at vi ikke trenger å sjekke om en halvdel er tom. Når den ene halvdelen er tom, står $\\infty$ øverst, så den andre halvdelen velges. $\\infty$ blir aldri valgt før alle tallene er brukt.")}</div>
+            <div className="rule"><b>Input og output (Merge-Sort):</b> {rt("En tabell $A[p..r]$ med tall som kan sammenlignes. Output er de samme tallene i stigende rekkefølge. Ingen tilleggskrav.")}</div>
+            <div className="rule"><b>MERGE, input og tilleggskrav:</b> {rt("$A[p..q]$ og $A[q+1..r]$ må være sortert hver for seg. Output er $A[p..r]$ sortert.")}</div>
+            <div className="rule"><b>Løkkeinvariant i MERGE:</b> {rt("Ved starten av hver runde inneholder $A[p..k-1]$ de $k - p$ minste tallene, sortert. Hver runde setter den minste av de to hodene inn på plass $k$, så invarianten holder. Når løkken er ferdig, er hele $A[p..r]$ sortert.")}</div>
+            <div className="rule"><b>Kjøretid for MERGE:</b> {rt("$\\Theta(n)$. Hvert tall kopieres til en hjelpetabell én gang, og skrives tilbake én gang. Løkken gjør konstant arbeid per tall.")}</div>
             <div className="rule"><b>Korrekthet (induksjon over lengden):</b> {rt("Er $p \\ge r$, er segmentet sortert. Ellers er $A[p..q]$ og $A[q+1..r]$ sortert etter induksjonshypotesen. MERGE skriver alltid det minste av de gjenværende elementene, og vaktpostene $\\infty$ gjør at en tom halvdel aldri blir valgt. Da er $A[p..r]$ sortert.")}</div>
             <div className="rule"><b>Styrker og svakheter:</b> {rt("$\\Theta(n\\lg n)$ i alle tilfeller, også verste. Svakheten er at flettingen trenger en ekstra tabell på $n$ plasser, så den sorterer ikke på stedet.")}</div>
             <SimMerge />
@@ -660,30 +668,35 @@ export const LECTURE3 = {
       id: 5, title: "Quicksort", C: function T3t5() {
         return (
           <div>
+            <div className="rule"><b>Input og output:</b> {rt("En tabell $A[p..r]$ med tall som kan sammenlignes. Output er $A[p..r]$ sortert stigende. Ingen tilleggskrav.")}</div>
+            <div className="rule"><b>PARTITION, input og output:</b> {rt("Input er $A[p..r]$. Output er den samme tabellen med pivot på plass $q$, mindre tall til venstre og større til høyre.")}</div>
+            <div className="rule"><b>PARTITION, kjøretid:</b> {rt("$\\Theta(n)$. Løkken går gjennom de $n - 1$ andre tallene én gang, og hver runde koster konstant tid.")}</div>
+            <SimPartition />
+
             <div className="rule"><b>Kjernen:</b> {rt("del i to deler: små tall til venstre, store tall til høyre. Sorter så hver del på samme måte.")}</div>
             <div className="rule"><b>Variablene:</b> {rich3("[[x:x]] er pivot, tallet helt til høyre. [[i:i]] er grensen for den lille delen. [[j:j]] leser gjennom delen. [[q:q]] er pivotens endelige plass.")}</div>
             <h3>{rt("Quicksort")}</h3>
             <QsTreeSim />
             <h3>{rt("Randomized-Quicksort")}</h3>
-            <div className="rule">{rt("Samme prosess, men pivot er et tilfeldig valgt tall i delen. Det valgte tallet bytes bakerst i en arbeidskopi, og så partisjonerer vi som vanlig.")}</div>
+            <div className="rule">{rt("Samme prosess, men pivot er et tilfeldig valgt tall i delen. Det valgte tallet bytes bakerst i en arbeidskopi, og så partisjonerer vi som vanlig. Korrekthet er den samme som for Quicksort, fordi pivot står på sin plass etter partisjonen, og resten av argumentet er uendret.")}</div>
             <QsRandSim />
 <div className="rule"><b>Korrekthet (løkkeinvarianten i PARTITION):</b> {rt("Til enhver tid gjelder: $A[p..i] \\le x$, $A[i+1..j-1] > x$, og $A[r] = x$. Når løkken er ferdig, står pivot på plass $q = i + 1$, med alt til venstre $\\le x$ og alt til høyre $> x$. Quicksort sorterer så begge delene rekursivt, og da er $A[p..r]$ sortert. (CLRS 7.1, s. 184–185.)")}</div>
             <div className="rule"><b>Styrker og svakheter:</b> {rt("Sorterer på stedet, og er ofte raskest i praksis. Svakheten er $\\Theta(n^2)$ i verste tilfelle, for eksempel på sortert input. Randomized-Quicksort gjør at det ikke finnes et fast verste input.")}</div>
             <div className="rule"><b>Like elementer:</b> {rt("Hvis alle tallene er like, er ingen av dem større enn pivoten. Da setter partisjonen alle i venstre del, og pivoten står til slutt bakerst. Delene blir $n - 1$ og $0$, uansett hvilket tall som er pivot. Randomisering hjelper derfor ikke: alle valg gir samme deling, så verste tilfelle $\\Theta(n^2)$ er fortsatt mulig.")}</div>
             <h3>{rt("Kjøretid")}</h3>
-            <Eks tittel={"Utregning: verste og typisk tilfelle"}>
+            <Eks tittel={"Utregning: verste og beste tilfelle"}>
             <MSol steps={[
               { h: "Verste tilfelle: én del er tom", goal: "$T(n)$.", rows: [
                 { lab: "Rekurrensen: pivot gir delene $n-1$ og $0$, og delingen koster $n$", m: "T(n) = T(n-1) + n,\\qquad T(0) = 0" },
                 { lab: "Utrulling: $T(n) = n + (n-1) + (n-2) + \\ldots + 1$", m: "T(n) = n + (n-1) + \\ldots + 1 + T(0)" },
                 { lab: "Gauss-summen: $1 + 2 + \\ldots + n = \\frac{n(n+1)}{2}$. Sjekk for $n = 4$: $4 \\cdot 5 / 2 = 10 = 4 + 3 + 2 + 1$", m: "T(n) = \\frac{n(n+1)}{2} = \\Theta(n^2)" }
               ], res: "$\\Theta(n^2)$ i verste tilfelle." },
-              { h: "Typisk tilfelle: pivot deler omtrent likt", goal: "$T(n)$.", rows: [
+              { h: "Beste tilfelle: pivot deler omtrent likt", goal: "$T(n)$.", rows: [
                 { lab: "Rekurrensen, med to deler på $\\frac{n}{2}$", m: "T(n) = 2\\,T\\!\\left(\\frac{n}{2}\\right) + \\Theta(n)" },
                 { lab: "Samme utregning som Merge-Sort (tema 4)", m: "T(n) = \\Theta(n\\lg n)" }
-              ], res: "$\\Theta(n\\lg n)$ typisk." }
+              ], res: "$\\Theta(n\\lg n)$ i beste tilfelle." }
             ]} />
-            <div className="small">{rt("Hvorfor er vi ferdige: begge rekurrensene er løst, og summen er gitt for både verste og typisk tilfelle.")}</div>
+            <div className="small">{rt("Hvorfor er vi ferdige: begge rekurrensene er løst, og summen er gitt for både verste og beste tilfelle.")}</div>
             </Eks>
             <QsRuntimeFig />
             <QsForventetFig />
@@ -891,7 +904,7 @@ export const LECTURE3 = {
           <div>
             <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene under er fra øving 3 og hører til forelesning 3. Du øver på sorteringsbegrepene, Partition og Merge på konkrete tall, og på rekurrenser med masterteoremet, rekursjonstrær og substitusjon. Løsningene følger løsningsforslaget lf-03.")}</div>
             <div className="rule"><b>Slik jobber du:</b> {rt("Prøv først uten å se på svaret. Velg svaret, og les løsningen etterpå. Hvis du bruker masterteoremet, følg de fem stegene i tema 6.")}</div>
-            <div className="warn"><b>Utelatt fra denne siden:</b> {rt("Kodeoppgavene 9 og 11 (Python), og oppgavene 20, 23 og 24. Oppgave 20 bruker variabelskifte, som ikke er i pensum.")}</div>
+            <div className="warn"><b>Utelatt fra denne siden:</b> {rt("Kodeoppgavene 9 og 11 (Python), som testes i INGInious, og oppgavene 23 og 24. Oppgave 20 er med. Løsningsforslaget bruker variabelskifte, som ikke er pensum, så kortet bruker en løsning uten det.")}</div>
             <ExamSection title="Øvingsoppgaver til forelesning 3" ids={["o3-2", "o3-3", "o3-4", "o3-5", "o3-6", "o3-7", "o3-8", "o3-10", "o3-12", "o3-13", "o3-14", "o3-15", "o3-16", "o3-17", "o3-18", "o3-19", "o3-20", "o3-21", "o3-22"]} />
           </div>
         );
