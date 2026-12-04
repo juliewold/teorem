@@ -3,14 +3,14 @@ import { ActivityFigure, ExchangeFigure, GaleShapleyFigure, GreedyVsDpFigure, Hu
 
 const drive = (label: string, id: string) => ({ label, url: `https://drive.google.com/file/d/${id}/view`, kind: "drive" as const });
 
-// Based on the pensum booklet (lecture 7, goals G1–G4), the lecture slides (which also cover Gale-Shapley),
+// Based on the pensum booklet (lecture 7, goals G1–G4), the lecture slides,
 // CLRS chapter 15 (introduction and 15.1–15.3) and 25.2, exercise 7 with its solution, the exams from December 2023,
 // December 2024, August 2025 and August 2026 (with solutions), and the existing lecture 7 note.
 export const lesson: Lesson = {
   subjectId: "tdt4120",
   unitId: "07",
   reviewed: "2026-11-03",
-  summary: "En **grådig algoritme** bygger løsningen gjennom en serie **bindende valg**, og hvert valg tas lokalt: den gjør det som ser best ut her og nå, uten å angre. Der dynamisk programmering løser alle delinstansene **før** den velger, velger grådighet **først** og løser bare den ene delinstansen som står igjen. Algoritmene er ofte enkle. Det vanskelige er å vise at de gir rett svar. Det krever **grådighetsegenskapen** (det finnes en optimal løsning som starter med det grådige valget) og **optimal delstruktur** (resten må løses optimalt). Pensumeksemplene er det kontinuerlige ryggsekkproblemet, aktivitetsutvelgelse og Huffman-koder. Lysarkene tar også med Gale–Shapley for stabil matching.",
+  summary: "En **grådig algoritme** bygger løsningen gjennom en serie **bindende valg**, og hvert valg tas lokalt: den gjør det som ser best ut her og nå, uten å angre. Der dynamisk programmering løser alle delinstansene **før** den velger, velger grådighet **først** og løser bare den ene delinstansen som står igjen. Algoritmene er ofte enkle. Det vanskelige er å vise at de gir rett svar. Det krever **grådighetsegenskapen** (det finnes en optimal løsning som starter med det grådige valget) og **optimal delstruktur** (resten må løses optimalt). Pensumeksemplene er det kontinuerlige ryggsekkproblemet, aktivitetsutvelgelse og Huffman-koder.",
   overview: [
     "**Designmetoden (G1, !):** gjør et grådig valg $c$, krymp instansen til **én** delinstans $y$, løs $y$ (grådig, rekursivt) og kombiner. Ingen tabell, ingen angring. Grunntilfellet må også håndteres.",
     "**Grådighetsegenskapen (G2, !):** det finnes en optimal løsning der **første** valg er det grådige. Den sier bare at det første valget er trygt, ikke at vi kan fortsette grådig. Det følger først når vi også har **optimal delstruktur** (ukens snubletråd).",
@@ -19,7 +19,6 @@ export const lesson: Lesson = {
     "**Aktivitetsutvelgelse (G3):** velg alltid den kompatible aktiviteten som **slutter først**. Greedy-Activity-Selector tar $\\Theta(n)$ når aktivitetene er sortert etter sluttid, ellers $\\Theta(n \\lg n)$. Med vekter på aktivitetene virker det ikke lenger.",
     "**Huffman (G4):** prefiksfri kode med variabel lengde. Slå alltid sammen de **to minst hyppige** deltrærne. $n - 1$ sammenslåinger med en min-prioritetskø: $O(n \\lg n)$. Kostnaden $B(T) = \\sum_c c.\\mathit{freq} \\cdot d_T(c)$ er lik summen av de interne nodene.",
     "**Huffman er optimal:** de to sjeldneste kan alltid ligge som søsken nederst (lemma 15.2, utveksling), og å slå dem sammen til ett tegn gir et mindre problem av samme type (lemma 15.3, optimal delstruktur).",
-    "**Gale–Shapley (lysarkene, CLRS 25.2):** hver ledig kvinne frir til neste mann på listen sin, og en mann bytter bare hvis han får en han liker bedre. Maks $n^2$ frierier, og resultatet er alltid en **stabil** matching, uten blokkerende par.",
     "**Når virker det ikke?** Myntveksling med myntene 1, 15, 30, 45, 50, 60 og 100, binær ryggsekk og vektet aktivitetsutvelgelse er klassiske moteksempler. Ett moteksempel er nok til å vise at en grådig algoritme er feil.",
   ],
   keyFormulas: [
@@ -27,7 +26,7 @@ export const lesson: Lesson = {
     { latex: "a_m \\in S_k \\text{ med minst } f_m \\text{ er med i en optimal løsning for } S_k", label: "Aktivitetsutvelgelse: det grådige valget (CLRS teorem 15.1)" },
     { latex: "B(T) = \\sum_{c \\in C} c.\\mathit{freq} \\cdot d_T(c)", label: "Kostnaden til et kodetre (antall bit)" },
     { latex: "B(T) = B(T') + x.\\mathit{freq} + y.\\mathit{freq}", label: "Huffman: optimal delstruktur (lemma 15.3)" },
-    { latex: "\\Theta(n \\lg n), \\qquad \\Theta(n) \\text{ sortert}, \\qquad O(n \\lg n), \\qquad O(n^2)", label: "Ryggsekk, aktivitetsutvelgelse, Huffman og Gale–Shapley" },
+    { latex: "\\Theta(n \\lg n), \\qquad \\Theta(n) \\text{ sortert}, \\qquad O(n \\lg n)", label: "Ryggsekk, aktivitetsutvelgelse og Huffman" },
   ],
   goals: [
     "Forstå designmetoden grådighet **(G1, !)**",
@@ -263,9 +262,9 @@ export const lesson: Lesson = {
     },
     {
       id: "gale-shapley",
-      title: "Gale–Shapley: stabil matching",
+      title: "Tilleggsstoff utenfor eksamenspensum: Gale–Shapley",
       blocks: [
-        { type: "box", variant: "definition", title: "Stabil matching (lysarkene, CLRS 25.2)", blocks: [
+        { type: "box", variant: "definition", title: "Stabil matching (CLRS 25.2)", blocks: [
           { type: "text", text: "Vi har $n$ kvinner og $n$ menn, og hver person rangerer alle på den andre siden. En **perfekt matching** parer alle. Et **blokkerende par** er en kvinne $w$ og en mann $m$ som ikke er paret med hverandre, men som **begge** heller vil ha hverandre enn partnerne sine. En matching er **stabil** hvis den ikke har noen blokkerende par. Allerede med to par kan en matching være ustabil: hvis A og B helst vil ha hverandre, men er paret med C og D (eksamen august 2025, oppgave 2)." },
         ] },
         { type: "pseudocode", title: "Gale-Shapley(men, women, rankings)", lines: [
@@ -352,7 +351,6 @@ export const lesson: Lesson = {
           { question: "Hvordan regner du raskt ut antall bit i en Huffman-kodet fil?", answer: "Summer frekvensene i alle de **interne nodene**, altså alle summene fra sammenslåingene. Det er lik $B(T) = \\sum c.\\mathit{freq} \\cdot d_T(c)$." },
           { question: "Hvorfor må en optimal prefiksfri kode være et fullt binærtre?", answer: "Har en intern node bare ett barn, kan vi fjerne noden og flytte deltreet opp. Da blir alle kodene under kortere, og koden er fortsatt prefiksfri." },
           { question: "Er det grådig å alltid ta største mynt for myntene 1, 15, 30, 45, 50, 60 og 100?", answer: "Nei. Beløpet 95 gir grådig $60 + 30 + 5 \\cdot 1$ (7 mynter), men $50 + 45$ (2 mynter) er optimalt." },
-          { question: "Hvorfor gir Gale–Shapley alltid en stabil matching?", answer: "Hvis $w$ og $m$ blokkerte, ville $w$ ha fridd til $m$ før sin endelige partner. Da avslo eller forlot $m$ henne for en han liker bedre, og en manns partnere blir bare bedre. Han foretrekker altså sin partner over $w$: selvmotsigelse." },
           { question: "Hvordan finner du den største minsteavstanden når du skal plassere $k$ antenner (eksamen august 2026)?", answer: "Lag en grådig test for «minst $d$ mellom antennene»: ta første punkt, og deretter hvert punkt minst $d$ fra forrige. Binærsøk deretter på $d$. $\\Theta(n \\lg m)$." },
         ] },
       ],
