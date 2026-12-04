@@ -207,7 +207,9 @@ export function T1() {
         <div className="box" style={{ borderColor: "var(--green)", background: "var(--green-soft)" }}>Output<br /><span className="small">1, 2, 3, 4, 5, 6</span></div>
       </div>
       <ul className="plain">
-        <li><b className="c-blue">Problem:</b> den generelle oppgaven, «sorter tall».</li>
+        <li><b className="c-blue">Problem:</b> en relasjon som sier hvilket output som er riktig for hvert input. Her: «sorter tall».</li>
+        <li><b className="c-purple">Input:</b> en tabell A[1 : n] med n elementer som kan sammenlignes med ≤. Ingen andre antagelser om input.</li>
+        <li><b className="c-teal">Output:</b> en sortert permutasjon av input. Her 1, 2, 3, 4, 5, 6.</li>
         <li><b className="c-purple">Instans:</b> ett konkret input, her 5, 2, 4, 6, 1, 3.</li>
         <li><b className="c-pink">n:</b> størrelsen på input. Her er {rt("$n = 6$")}.</li>
       </ul>
@@ -215,6 +217,7 @@ export function T1() {
       <h3>Hvorfor ikke bare prøve alle?</h3>
       <BruteFigur />
       <p>{rt("Med $n = 20$ tall finnes over $2 \\cdot 10^{18}$ rekkefølger. Sortering er også en god modell for algoritmisk tenking, og den brukes i andre algoritmer, for eksempel Kruskal.")}</p>
+      <div className="rule"><b>Matching:</b> en mengde kanter der ingen to kanter deler endepunkt, for eksempel å pare organdonorer med mottakere (forelesning 12).</div>
     </div>
   );
 }
@@ -294,6 +297,12 @@ export function T2() {
           {NOTASJON.map((r, k) => <tr key={k}><td style={{ color: r[2], fontWeight: 800 }}>{r[0]}</td><td>{r[1]}</td></tr>)}
         </tbody>
       </table>
+      <ul className="plain small">
+        <li>Innrykk viser blokkene. Det finnes ingen <b>end</b>.</li>
+        <li>{rt("Tabeller starter på indeks 1. $A[i : j]$ tar med begge ender, og er tom hvis $i > j$.")}</li>
+        <li>{rt("Løkketelleren lever videre etter løkka: etter «for i = 2 to n» er $i = n + 1$.")}</li>
+        <li>{rt("«and» kortslutter: $A[j]$ leses bare hvis $j > 0$, så $A[0]$ aldri leses.")}</li>
+      </ul>
     </div>
   );
 }
@@ -357,6 +366,7 @@ export function T9({ P = true } = {}) {
           <tr><td className="c-purple">Gjennomsnitt</td><td>{rt("$\\frac{n(n-1)}{4}$")}</td><td className="c-purple">{rt("$\\Theta(n^2)$")}</td></tr>
         </tbody>
       </table>
+      <p className="small">{rt("Beste og verste: $\\min$ og $\\max$ av $T(I)$ over alle input $I$ av størrelse $n$. Gjennomsnitt: $E[T(I)]$ over en gitt fordeling av input.")}</p>
       <div className="rule"><b>Husk:</b> O og Ω kan settes på alle tre tilfellene. Beste, verste og gjennomsnitt er bare typer input.</div>
       <p><b>Vanligvis bruker vi worst-case.</b> Den gir en garanti: algoritmen blir aldri verre enn dette. Average-case krever en antagelse om hvordan input er fordelt.</p>
       <ExamSection ids={["e25a-5", "e23d-1a", "e24a-4", "e25d-4", "e26a-2"]} />
@@ -439,6 +449,7 @@ export function Tema5() {
 
       <h3>Oppsummering: de formelle definisjonene</h3>
       <DefinisjonerTabell />
+      <div className="rule"><b>Egenskaper:</b> {rt("transitivitet gjelder for alle fem. Refleksivitet for $O$, $\\Omega$ og $\\Theta$. Symmetri bare for $\\Theta$. Transponering: $f = O(g)$ hvis og bare hvis $g = \\Omega(f)$, og $f = o(g)$ hvis og bare hvis $g = \\omega(f)$. Ikke alle funksjoner kan sammenlignes.")}</div>
     </div>
   );
 }
