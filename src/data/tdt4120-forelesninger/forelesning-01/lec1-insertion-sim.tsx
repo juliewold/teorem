@@ -33,9 +33,9 @@ export function insertionSim(A0) {
   const c = A0.slice();
   const rows = [];
   const steps = [];
-  let key = null, iPos = null, jPos = null, sorted = 1, cmp = 0, mov = 0;
+  let key = null, iPos = null, jPos = null, sorted = 1, cmp = 0, wt = 0, mov = 0;
   const addRow = (caption, extra) => rows.push(Object.assign({ cells: c.slice(), key, keyPos: null, arrow: null, caption }, extra || {}));
-  const push = o => steps.push(Object.assign({ row: rows.length - 1, key, iPos, jPos, sorted, cmp, mov, line: null, eq: "", txt: "", cond: null, nxt: null }, o));
+  const push = o => steps.push(Object.assign({ row: rows.length - 1, key, iPos, jPos, sorted, cmp, wt, mov, line: null, eq: "", txt: "", cond: null, nxt: null }, o));
 
   addRow("Start: det opprinnelige arrayet");
   push({ eq: "Første element er alltid sortert", txt: `{{A:${c[0]}}} står alene, så den sorterte delen er bare plass 1. Den grønne rammen viser den sorterte delen.` });
@@ -53,8 +53,9 @@ export function insertionSim(A0) {
     push({ line: "3", eq: `[[orange:j]] = [[blue:i]] − 1 = {{i:${i}}} − 1 = {{j:${jPos}}}`, txt: `[[orange:j]] starter på plassen rett til venstre for [[blue:i]], altså plass {{j:${jPos}}}.` });
 
     while (true) {
+      wt++; // while-testen i linje 4 evalueres én gang per gjennomgang, også den som stopper når j = 0
       const ac = jPos > 0 ? c[jPos - 1] : null;
-      if (jPos > 0) cmp++;
+      if (jPos > 0) cmp++; // A[j] leses, og sammenlignes med key, bare når j > 0
       const gt = jPos > 0 && ac > key;
       let txt;
       if (jPos === 0) txt = `Det finnes ingen plass til venstre. {{key:${key}}} settes inn først i tabellen.`;
@@ -297,9 +298,11 @@ export function SimInsertion({ order, showCode = true, showExplanation = true }:
             )} />
           )}
           <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
-            <span style={{ marginRight: 10 }}>Sammenligninger <b>{st.cmp}</b></span>
+            <span style={{ marginRight: 10 }}>Sammenligninger A[j] &gt; key <b>{st.cmp}</b></span>
+            <span style={{ marginRight: 10 }}>While-tester (linje 4) <b>{st.wt}</b></span>
             <span>Flytt <b>{st.mov}</b></span>
           </div>
+          {!bare && <p className="small muted" style={{ margin: "2px 0 0" }}>Sammenligningene teller bare når j &gt; 0. While-testene teller også testen som stopper når j = 0, og da leses ikke A[j].</p>}
         </div>
       </div>
     </section>

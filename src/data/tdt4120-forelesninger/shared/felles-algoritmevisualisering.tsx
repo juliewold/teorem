@@ -7,7 +7,7 @@ import { Pseudo, StepControls, Vars, rt, useStepper } from "./felles-komponenter
 // En generator (for eksempel insertionSteps) returnerer en liste med steg.
 // Hvert steg beskriver tilstanden: slots (elementer per plass, null = ledig plass),
 // lift (element som er løftet ut), sorted (antall sorterte plasser fra venstre),
-// roles (rolle per element), ptr (i og j), arcs (piler), banner, vars, cond, what, why, simple, cmp og mov.
+// roles (rolle per element), ptr (i og j), arcs (piler), banner, vars, cond, what, why, simple, cmp (sammenligninger A[i] > key), wt (while-tester) og mov.
 
 export const VZ_P = 88;   // avstand mellom plasser
 export const VZ_S = 72;   // størrelse på et element
@@ -124,14 +124,14 @@ export function insertionSteps(values) {
   const n = values.length;
   const vals = values.slice();
   const slots = values.map((_, k) => k); // id = opprinnelig plass, verdi = vals[id]
-  let lift = null, sorted = 1, cmp = 0, mov = 0;
+  let lift = null, sorted = 1, cmp = 0, wt = 0, mov = 0;
   const steps = [];
   const V = id => vals[id];
   const snap = (o) => {
     steps.push(Object.assign({
       slots: slots.slice(), lift: lift ? Object.assign({}, lift) : null, sorted, roles: {},
       ptr: { i: null, j: null }, arcs: [], banner: null, vars: [], line: null, cond: "",
-      what: "", why: "", simple: "", cmp, mov, vals
+      what: "", why: "", simple: "", cmp, wt, mov, vals
     }, o));
   };
   // Variabler i riktig rekkefølge: j, key, i
@@ -169,6 +169,7 @@ export function insertionSteps(values) {
       why: "Vi sammenligner med de sorterte tallene fra høyre mot venstre, til vi finner riktig plass."
     });
     for (;;) {
+      wt++; // hver gjennomgang evaluerer while-testen i linje 4 én gang
       if (i > 0) {
         const aid = slots[i - 1];
         const a = V(aid);

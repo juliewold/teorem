@@ -47,7 +47,7 @@ const detailedExplanations: Record<string, FlashcardLearningAids["explanation"]>
       caption="Sortert input. For eksempel er 2 allerede større enn 1."
       steps={[
         { lines: "Linje 1", text: "Tell rundene fra $i=2$ til $n$.", cost: "$n-1$ runder" },
-        { lines: "Linje 4–6", text: "Hver nøkkel er minst like stor som naboen til venstre. Første sjekk stopper løkka.", cost: "$0$ flytt" },
+        { lines: "Linje 4–6", text: "Hver nøkkel er minst like stor som naboen til venstre. Første while-test er usann, og løkka stopper.", cost: "$0$ flytt" },
         { lines: "Linje 2–3, 7", text: "Resten av hver runde gjør et fast antall operasjoner.", cost: String.raw`$\Theta(1)$ per runde` },
       ]}
       result={String.raw`$(n-1)\cdot\Theta(1)=\Theta(n)$`} />,
