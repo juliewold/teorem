@@ -163,11 +163,54 @@ export const HV = {
   },
   "Disjunkte mengder: Make-Set, Find-Set og Union": { h: "Hver mengde er et tre med en representant i roten. Find-Set følger foreldrepekerne til roten og komprimerer stien. Union kobler roten til den mindre rangerte under den andre.", f: ["Make-Set(x) er kalt for hvert element før Find-Set eller Union bruker x."] },
   "Connected-Components og Same-Component": { h: "Starter med én mengde per node. For hver kant (u, v) slår vi sammen mengdene til u og v hvis de er ulike. Til slutt er hver mengde én sammenhengende komponent.", f: ["Grafen kan være usammenhengende.", GRAF] },
-  "BFS (bredde-først-søk)": { h: "Starter i s og besøker naboene først, lag for lag. En kø holder orden på hvilke noder som venter. Avstanden $d$ øker med 1 for hvert lag.", f: [GRAF, "Alle kanter har lik vekt."] },
-  "DFS og DFS-Visit (dybde-først-søk)": { h: "Går så dypt det går før den går tilbake. Hver node får tidsstempler $d$ og $f$, og kantene klassifiseres underveis som trekant, bakover, forover eller kryss.", f: [GRAF] },
-  "Topological-Sort": { h: "Kjører DFS, og legger hver node først i en lenket liste når den er ferdig. Listen er en topologisk rekkefølge.", f: ["G er en rettet asyklisk graf (DAG).", GRAF] },
-  "Strongly-Connected-Components": { h: "Kjører DFS på G og finner sluttidene $f$. Kjører så DFS på transponert graf $G^T$ i synkende rekkefølge av $f$. Hvert tre i den andre DFS-en er én sterkt sammenhengende komponent.", f: [GRAF, "Transponeringen $G^T$ bruker like mye plass som $G$."] },
-  "Generell graftraversering (prioritetskø)": { h: "Starter i s og legger naboene i køen med en prioritet. Tar ut noden med lavest prioritet og legger til de hvite naboene med sine prioriteter. BFS er køen der den eldste noden tas ut, og DFS er stakken.", f: [GRAF, HEAP] },
+  "Grafrepresentasjoner": {
+    p: "Representer en graf med $V$ noder og $E$ kanter. For en node $u$ skal vi kunne teste om $u\\to v$ finnes og finne alle utgående naboer.",
+    h: "En tabell med $V$ plasser peker til én naboliste per node. Hver listeoppføring lagrer mål og peker til neste oppføring. Nabomatrisen er en $V$ ganger $V$ tabell der celle $[u,v]$ lik 1 når kanten finnes. For urettede kanter lagres begge retninger, og matrisen er symmetrisk.",
+    k: "Hver kant lagres ved kilden i nabolista eller i matrisecellen for riktig kilde og mål. I figuren kan $A\\to C$ dermed leses i lista til A eller i rad A, kolonne C.",
+    s: ["Nabolister bruker $\\Theta(V+E)$ plass og leser bare faktiske naboer. Nabomatriser bruker $\\Theta(V^2)$ plass og gir direkte kantoppslag. Ved vekter kan listeoppføringen eller cellen også lagre vekten, med en egen verdi for manglende kant."]
+  },
+  "Print-Path (BFS)": {
+    p: "Gitt $s$, mål $v$ og BFS-pekere fra $s$, skriv ut én korteste sti fra $s$ til $v$, eller meld at den mangler.",
+    h: "Ved $v=s$ skriv startnoden. Ved NIL-forgjenger utenfor roten finnes ingen sti. Ellers følg $\\pi[v]$ rekursivt, og skriv $v$ på returen. Eksempel: følg D → C → A og skriv A → C → D.",
+    k: "Hver forgjenger langs BFS-treet reduserer avstanden med 1. Rekursjonen når derfor roten og skriver nodene i riktig rekkefølge.",
+    f: ["Forgjengerne må være ferdig beregnet fra samme startnode."],
+    s: ["Bruker bare forgjengerstien og ingen ny traversering. Rekursjonen bruker én stakkramme per node på stien."]
+  },
+  "BFS (bredde-først-søk)": {
+    p: "Gitt en graf og startnode $s$, finn alle nåbare noder og minste antall kanter $d[v]$ fra $s$. Sett avstanden til $\\infty$ for unåbare noder. Forgjengerne $\\pi$ gir et bredde-først-tre.",
+    h: "Sett $d[s]=0$ og legg $s$ i FIFO-køen. Når $u$ tas ut, merk hver hvit nabo $v$ grå, sett $d[v]=d[u]+1$ og $\\pi[v]=u$, og legg $v$ bakerst. Etter nabolista blir $u$ svart.",
+    k: "Køen behandler lag i økende avstand. Et oppdaget $v$ har en konkret sti på $d[v]$ kanter. Hadde en kortere sti eksistert, ville dens nest siste node blitt behandlet tidligere og oppdaget $v$ før.",
+    f: ["Gjelder korteste vei målt i antall kanter. FIFO og merking ved innsetting gjør at hver node legges i kø én gang."],
+    s: ["Gir korteste veier uten vekter. Med ulike kantvekter kan færrest kanter gi større sum av vekter. BFS fra én kilde gjennomsøker bare den nåbare delen."]
+  },
+  "DFS og DFS-Visit (dybde-først-søk)": {
+    p: "Gitt en rettet eller urettet graf, bygg en DFS-skog og oppdagelses- og sluttider. DFS-Visit fra én hvit rot bygger ett tre over noder den kan nå gjennom hvite noder.",
+    h: "DFS starter et kall for hver fortsatt hvit node. DFS-Visit setter $d[u]$ når $u$ blir grå, følger én hvit nabo om gangen og setter $f[u]$ når alle naboene er sjekket. Forelder $\\pi$ settes bare ved første oppdagelse.",
+    k: "Grå noder er på den aktive kallstakken. En etterkommer åpnes og lukkes mens forfaren venter, så intervallene er nøstet. Andre kall gir disjunkte intervaller. En hvit sti ved $d[u]$ blir utforsket før $u$ fullføres; omvendt gir trekantene til en etterkommer en slik sti, med $u$ unntatt når den allerede er blitt grå.",
+    f: ["I en rettet graf: hvit nabo gir trekant, grå gir bakoverkant, og svart gir foroverkant når naboen er en etterkommer, ellers krysskant. En urettet kant klassifiseres én gang og er enten tre- eller bakoverkant."],
+    s: ["Gir tidsstempler og en skog, men ingen garanti om korteste sti. Med eksplisitt stakk lagrer hver ramme noden og neste nabo. Legg en hvit nabo på toppen og sett oppdagelsestid. Når toppen har sjekket alle naboene, sett sluttid og ta den av. Fortsett fra neste nabo i rammen under."]
+  },
+  "Topological-Sort": {
+    p: "Gitt en rettet asyklisk graf, returner alle nodene i en rekkefølge der $u$ står før $v$ for hver kant $u\\to v$.",
+    h: "Kjør DFS fra alle hvite røtter. Legg noden fremst i lista når den blir svart. Ved håndregning: skriv nodene når de avsluttes, og les listen baklengs.",
+    k: "Når DFS sjekker $u\\to v$, er $v$ enten hvit og blir ferdig før vi vender tilbake til $u$, eller svart og allerede ferdig. Grå ville gitt en sykel. Derfor er $f[u]>f[v]$ for hver kant.",
+    f: ["Grafen må være en DAG. Den viste prosedyren forutsetter dette. En bakoverkant kan brukes til å avvise en syklisk graf."],
+    s: ["DFS gir rekkefølgen uten å sortere sluttidene separat. Flere løsninger kan være riktige, avhengig av rot- og naborekkefølge."]
+  },
+  "Strongly-Connected-Components": {
+    p: "Gitt en rettet graf, del nodene i maksimale grupper der alle par kan nå hverandre begge veier.",
+    h: "Kjør DFS på $G$ og skriv nodene ved avslutning. Snu alle kanter. Start DFS på den snudde grafen med røttene i omvendt sluttidsrekkefølge. Hver gang du starter på en hvit rot, markerer det nye treet én komponent.",
+    k: "For en kant fra komponent $C$ til en annen $D$ er største sluttid i $C$ større enn i $D$: oppdages $C$ først kan DFS nå og fullføre $D$, mens $D$ ellers fullføres før $C$ oppdages. Neste rot ligger derfor i en komponent uten innkanter fra ubesøkte komponenter i $G$. Etter snuing har den ingen slike utkanter, og hele dens egen komponent er fortsatt nåbar.",
+    f: ["Bruk sluttidene fra første pass til rotvalg i andre pass. Hold nodene adskilt fra komponentene: en enkeltnode kan være en komponent uten en sykel."],
+    s: ["To lineære DFS-pass med nabolister. Å bygge den snudde grafen krever $\\Theta(V+E)$ ekstra plass."]
+  },
+  "Generell graftraversering (prioritetskø)": {
+    p: "Gitt $G$, en startnode $s$ og en prioritetsregel, besøk alle noder som kan nås fra $s$. Første oppdagelse kan lagre en forgjenger og gi et traverseringstre.",
+    h: "Merk $s$ oppdaget og legg den i køen. Ta ut neste etter prioritet, undersøk naboene og merk og legg inn nye noder. Fortsett til køen er tom.",
+    k: "Bare nåbare noder legges i kø. Hvis en nåbar node skulle mangle ved slutt, måtte en sti til den krysse en kant fra en behandlet node til en uoppdaget node. Den kanten ble undersøkt, så det kan ikke skje.",
+    f: ["Merk ved innsetting for å unngå duplikater i denne varianten. Prioriteringsregelen avgjør rekkefølgen, og eventuelle nøkkeloppdateringer kommer i tillegg."],
+    s: ["FIFO gir BFS-lag. En LIFO-kø der alle naboene legges inn samtidig gir en annen rekkefølge enn rekursiv DFS i noen grafer. For eksakt DFS, behold hver nodes neste nabo på stakken. Dijkstra og Prim legger til egne regler for å oppdatere prioriteter."]
+  },
   "Generic-MST": { h: "Holder en mengde A av kanter som alltid er en del av et minimalt spenntre. Hvert steg legger til en trygg kant, altså en lett kant over et snitt som respekterer A.", f: ["Grafen G er sammenhengende, urettet og har vekter w."] },
   "MST-Kruskal": { h: "Sorterer kantene etter vekt og legger til den letteste som ikke lager en sykel. Sykelsjekken gjøres med Find-Set i en disjunkt-mengde-skog.", f: ["Grafen er sammenhengende. Ellers gir Kruskal en skog, ikke et spenntre.", "Sorteringen er sammenligningsbasert."] },
   "MST-Prim": { h: "Vokser ett tre fra startnoden r. Hver node har en nøkkel: den letteste kanten til treet. Q er en prioritetskø, og EXTRACT-MIN tar ut noden med lettest kant.", f: [GRAF, HEAP, "Grafen er sammenhengende."] },

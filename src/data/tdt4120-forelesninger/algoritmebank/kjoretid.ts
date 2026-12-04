@@ -119,16 +119,33 @@ const KT: Record<string, string[][]> = {
     ["Amortisert", "$O(\\alpha(n))$", "for Find-Set og Union, med pekerkomprimering og union etter rang"]],
   "Connected-Components og Same-Component": [
     ["Alle tilfeller", "$O(V + E \\cdot \\alpha(V))$", "ett Make-Set per node, og én Find-Set per kant"]],
+  "Grafrepresentasjoner": [
+    ["Kantoppslag, liste", "$O(1+\\deg^+(u))$", "Skann utgående naboer til treff eller slutten av lista. For urettet graf brukes vanlig grad."],
+    ["Kantoppslag, matrise", "$\\Theta(1)$", "Les cellen $[u,v]$ direkte."],
+    ["Naboer, liste", "$\\Theta(1+\\deg^+(u))$", "Les lista til $u$. En tom liste sjekkes i konstant tid."],
+    ["Naboer, matrise", "$\\Theta(V)$", "Skann alle $V$ celler i raden til $u$."],
+  ],
   "BFS (bredde-først-søk)": [
-    ["Alle tilfeller", "$\\Theta(V + E)$", "hver node og kant behandles konstant mange ganger"]],
+    ["Nabolister, verste", "$\\Theta(V+E)$", "Initialiser alle $V$ noder, og skann bare listene til nådde noder. Når alle nås, leses $E$ oppføringer i rettet graf eller $2E$ i urettet graf."],
+    ["Nabomatrise, verste", "$\\Theta(V^2)$", "Hver nådd node krever en hel rad med $V$ oppslag. I verste fall nås alle."],
+  ],
+  "Print-Path (BFS)": [
+    ["Med ferdig BFS-tre", "$O(V)$", "Én rekursjon per node på stien. Ingen sti gir konstant tid, og en sti kan ha opptil $V$ noder."],
+  ],
   "DFS og DFS-Visit (dybde-først-søk)": [
-    ["Alle tilfeller", "$\\Theta(V + E)$", "hver node får to tidsstempler, og hver kant sjekkes én gang"]],
+    ["DFS, nabolister", "$\\Theta(V+E)$", "Ytre løkke sikrer at alle noder besøkes. Totalt én skanning av alle nabolister, med én oppføring per rettet kant og to per urettet kant."],
+    ["DFS, nabomatrise", "$\\Theta(V^2)$", "Hver av de $V$ nodene krever $V$ cellesjekker i sin rad."],
+    ["DFS-Visit", "$O(V+E)$", "Med nabolister er arbeidet i ett kall proporsjonalt med antall noder det oppdager pluss lengden av listene deres."],
+  ],
   "Topological-Sort": [
-    ["Alle tilfeller", "$\\Theta(V + E)$", "DFS, pluss å legge til hver node først i en lenket liste"]],
+    ["Med nabolister", "$\\Theta(V+E)$", "DFS pluss $V$ innsettinger fremst i en lenket liste, hver i konstant tid."],
+  ],
   "Strongly-Connected-Components": [
-    ["Alle tilfeller", "$\\Theta(V + E)$", "to DFS, og kantene snus én gang"]],
+    ["Med nabolister", "$\\Theta(V+E)$", "To DFS-pass og én transponering. Legg hver ferdig node fremst ved første pass, så rotordenen fås uten separat sortering."],
+  ],
   "Generell graftraversering (prioritetskø)": [
-    ["Med binær haug", "$O(E \\lg V)$", "hver node settes inn og tas ut én gang, og hver kant gir én prioritetsoppdatering"]],
+    ["Med binær haug", "$O((V+E)\\lg V)$", "Høyst $V$ innsettinger og uttak. Med høyst én nøkkeloppdatering per kant er det høyst $E$ ekstra haugoperasjoner. Skanning og initialisering tar i tillegg $O(V+E)$."],
+  ],
   "Generic-MST": [
     ["Ingen egen kjøretid", "Se Kruskal og Prim", "generisk metode: kjøretiden avhenger av hvordan de trygge kantene finnes"]],
   "MST-Kruskal": [

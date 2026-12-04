@@ -305,13 +305,14 @@ function dfsEngine(o) {
         const hva = kind === "back"
           ? `${B("v", v)} ligger fortsatt på kallstakken, så kanten lager en sykel.`
           : kind === "fwd"
-            ? `d[${v}] = ${B("d", X.d[v])} > d[${u}] = ${B("d", X.d[u])}: ${B("v", v)} er besøkt via en annen gren.`
+            ? `d[${v}] = ${B("d", X.d[v])} > d[${u}] = ${B("d", X.d[u])}: ${B("v", v)} er en ferdig etterkommer.`
             : `d[${v}] = ${B("d", X.d[v])} < d[${u}] = ${B("d", X.d[u])}: ${B("v", v)} ble ferdig i en annen gren.`;
         const tilstand = X.color[v] === "g" ? "grå" : "svart";
         snap(["V4", "V5"], `v = ${B("v", v)} er ${BAD("ikke hvit")}: [[${kind}:${KIND_NAME[kind]}]]`, `${B("v", v)} er ${tilstand}. ${hva}`);
       }
     }
     X.time++; X.f[u] = X.time; X.color[u] = "b"; X.stack.pop(); X.u = u; X.v = null; X.edge = null;
+    o.finishOrder?.push(u);
     if (X.topo) {
       X.list.unshift(u);
       snap(["V8", "V9", "V10", "T2"], `${B("u", u)} er ferdig: f[${u}] = ${B("f", X.time)}`, `${B("list", u)} settes først i listen. Svart betyr ferdig.`);
@@ -568,18 +569,19 @@ export const SCC_CODE = [
   ...DFS_CODE.slice(9)
 ];
 
-const SCC_PHASES = ["DFS(G): finn sluttidene f", "Sorter nodene etter synkende f", "Snu alle kantene: G^T", "DFS(G^T) i synkende f-rekkefølge", "Hvert DFS-tre er en sterk komponent"];
+const SCC_PHASES = ["DFS(G): finn sluttidene f", "Les sluttidene baklengs", "Snu alle kantene: G^T", "DFS(G^T) i synkende f-rekkefølge", "Hvert DFS-tre er en sterk komponent"];
 const phaseOf = n => ({ n, total: 5, name: SCC_PHASES[n - 1] });
 
 export const SCC_STEPS = (() => {
   const out = [];
-  const a = dfsEngine({ out, V: SCC_V, ADJ: SCC_ADJ, phase: phaseOf(1) });
-  a.snap(["S1"], "Kjør DFS({{t:G}}) først", "Vi trenger sluttidene [[f:f]]. Kantretningen i {{t:G}} brukes ikke ennå.");
+  const finishOrder = [];
+  const a = dfsEngine({ out, V: SCC_V, ADJ: SCC_ADJ, phase: phaseOf(1), finishOrder });
+  a.snap(["S1"], "Kjør DFS({{t:G}}) først", "Noter hver node når den får sluttid [[f:f]]. I første DFS følger vi pilene i {{t:G}}.");
   a.init(["S1"]);
   a.outer(SCC_V, ["S1"], ["S1"]);
   const fAll = { ...a.X.f };
-  const order = [...SCC_V].sort((p, q) => fAll[q] - fAll[p]);
-  out.push({ line: null, banner: "Sorter nodene etter synkende [[f:f]]", what: `Størst [[f:f]] først: ${order.map(x => `${B("t", x)} (${B("f", fAll[x])})`).join(" ")}.`, final: false, phase: phaseOf(2), vars: [["u", "–"], ["v", "–"]], view: { color: { ...a.X.color }, d: { ...a.X.d }, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], order, u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, comp: {} } });
+  const order = finishOrder.reverse();
+  out.push({ line: null, banner: "Les ferdiglisten baklengs", what: `Størst [[f:f]] først: ${order.map(x => `${B("t", x)} (${B("f", fAll[x])})`).join(" ")}.`, final: false, phase: phaseOf(2), vars: [["u", "–"], ["v", "–"]], view: { color: { ...a.X.color }, d: { ...a.X.d }, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], order, u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, comp: {} } });
   const mapping = SCC_EDGES.map(([x, y]) => `${y}→${x}`);
   out.push({ line: "S2", banner: "Snu alle kantene: {{t:G^T}}", what: "Hver kant [[u:u]] → [[v:v]] blir [[v:v]] → [[u:u]]. Nodene er de samme.", final: false, phase: phaseOf(3), vars: [["u", "–"], ["v", "–"]], view: { color: { ...a.X.color }, d: { ...a.X.d }, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], order, u: null, v: null, edge: null, gt: true, topo: false, V: SCC_V, comp: {}, mapping } });
   const b = dfsEngine({ out, V: order, ADJ: SCC_ADJ_T, gt: true, countComp: true, phase: phaseOf(4), order });
