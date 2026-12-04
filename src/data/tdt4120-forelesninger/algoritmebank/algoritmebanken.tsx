@@ -524,6 +524,7 @@ export function AlgPage({ slug }) {
   const pseudo = pseudoOf(it);
   const rader = kjoretidRader(it.n);
   const forut = (HV[it.n] && HV[it.n].f) || [];
+  const hv = HV[it.n] || {};
   const variabel = VARIABLER[it.n];
   const cards = (getExamCards() || []).filter(c => examMatches(c, meta.kw));
   return (
@@ -539,8 +540,11 @@ export function AlgPage({ slug }) {
         <div className="algside-venstre">
           <h2>Hva gjør algoritmen?</h2>
           <p>{rt(it.d)}</p>
+          {hv.p && <p className="small"><b>Problem:</b> {rt(hv.p)}</p>}
           <h2>Hvordan fungerer den?</h2>
-          <p>{rt((HV[it.n] && HV[it.n].h) || "")}</p>
+          <p>{rt(hv.h || "")}</p>
+          {hv.k && (<><h2>Hvorfor er den riktig?</h2><p>{rt(hv.k)}</p></>)}
+          {hv.s && (<><h2>Styrker og svakheter</h2><ul className="plain small">{hv.s.map((s, k) => <li key={k}>{rt(s)}</li>)}</ul></>)}
         </div>
         <div className="algside-hoyre">
           <h2>Kjøretid</h2>

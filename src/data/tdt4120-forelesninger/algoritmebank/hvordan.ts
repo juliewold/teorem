@@ -1,9 +1,21 @@
 // «Hvordan fungerer den?» og forutsetninger for hver oppføring i Algoritmebanken.
 // h = hovedideen (kort). f = forutsetninger som kjøretiden og korrektheten krever.
+// p = problemet (input og output), k = korrekthet, s = styrker og svakheter. p, k og s vises bare når de finnes.
 const GRAF = "Grafen er lagret med nabolister, så plass er $\\Theta(V + E)$.";
 const HEAP = "Prioritetskøen er en binær haug, med mindre noe annet står i kjøretiden.";
 export const HV = {
-  "Insertion-Sort": { h: "Tar ett element av gangen og setter det inn på riktig plass i den sorterte delen til venstre. Større elementer flyttes ett hakk til høyre for å gi plass.", f: [] },
+  "Insertion-Sort": {
+    p: "Input er en tabell $A[1 : n]$ med $n$ elementer som kan sammenlignes med $\\le$. Output er de samme elementene i sortert rekkefølge.",
+    h: "Tar ett element av gangen og setter det inn på riktig plass i den sorterte delen til venstre. Større elementer flyttes ett hakk til høyre for å gi plass.",
+    k: "Løkkeinvarianten er at $A[1 : i - 1]$ er sortert før hver runde. Initialisering: $A[1 : 1]$ er sortert fra start. Vedlikehold: innsettingen gjør $A[1 : i]$ sortert. Terminering: løkka stopper med $i = n + 1$, så hele tabellen er sortert.",
+    s: [
+      "Stabil: ja, fordi linje 4 bruker strengt $>$.",
+      "På plass: bare $O(1)$ ekstra plass, til $i$, $j$ og key.",
+      "Styrke: god på små tabeller, og $\\Theta(n)$ når tabellen allerede er sortert.",
+      "Svakhet: $\\Theta(n^2)$ i gjennomsnitt og verste tilfelle."
+    ],
+    f: ["Ingen tilleggskrav. Tallene må bare kunne sammenlignes med $>$."]
+  },
   "Merge-Sort": { h: "Deler tabellen i to like halvdeler, sorterer hver halvdel rekursivt, og fletter de to sorterte halvdelene sammen. Flettingen velger alltid det minste av de to hodene.", f: ["Stabil: like verdier beholder rekkefølgen.", "Ikke på plass: bruker hjelpetabeller."] },
   "Quicksort": { h: "Velger en pivot, og PARTITION flytter mindre elementer til venstre og større til høyre. Pivoten står da på sin endelige plass, og de to delene sorteres rekursivt.", f: ["Ikke stabil.", "For tilfeldig input deler pivoten ofte godt nok."] },
   "Randomized-Quicksort": { h: "Samme som Quicksort, men pivoten velges tilfeldig i hver runde. Da kan ingen fast input gi dårlig deling hele tiden.", f: ["Forventningen gjelder for alle input, fordi pivoten er tilfeldig."] },
