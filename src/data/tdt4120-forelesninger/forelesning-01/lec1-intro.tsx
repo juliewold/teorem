@@ -36,7 +36,7 @@ export function BruteFigur() {
         </div>
       ))}
       <p style={{ margin: "8px 0 0", fontWeight: 700 }}>
-        Å doble <span style={{ color: "var(--pink)" }}>n</span> fra 4 til 8 gir Ford-Fulkerson omtrent dobbelt så mange operasjoner. Brute force går fra 24 til 40 320.
+        I de to viste nettverkene bruker Ford–Fulkerson 36 og 70 operasjoner. Ved uttømmende søk har vi henholdsvis 24 og 40 320 mulige paringer å sjekke.
       </p>
     </section>
   );

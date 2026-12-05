@@ -372,27 +372,15 @@ export const LECTURE13 = {
             <N13TypesFig />
             <div className="rule"><b>Terskling:</b> {rt("optimering blir til beslutning ved å spørre: finnes det en løsning med verdi minst $k$ (maksimering), eller høyst $k$ (minimering)?")}</div>
             <div className="rule"><b>Terskling vha. optimering:</b> {rt("løs optimeringsproblemet, og sjekk om den beste løsningen er god nok.")}</div>
-            <div className="rule"><b>Optimering vha. terskling:</b> {rt("prøv flere terskler. For heltallsverdier mellom $L$ og $U$ finner binærsøk optimal verdi med $O(\\lg(U-L+1)+1)$ spørsmål. Hvis selve løsningen ønskes, bruk søk ved den optimale terskelen.")}</div>
+            <div className="rule"><b>Optimering vha. terskling:</b> {rt("prøv flere terskler. For heltallsverdier mellom $L$ og $U$ finner binærsøk optimal verdi med $O(\\lg(U-L+1)+1)$ spørsmål. Ved polynomisk bitlengde for grensene og polynomisk kostnad per spørsmål får vi optimal verdi i polynomisk tid. Skal vi også finne en optimal løsning, må vi kunne konstruere et vitne ved den optimale terskelen.")}</div>
             <h3>Optimering vha. terskling: binærsøk på verdiområdet</h3>
             <N13TersklingSim />
             <div className="warn"><b>Snubletråd:</b> {rt("NP-definisjonen gjelder beslutningsproblemer. Vi bruker tersklingsproblemet når vi snakker om NP-kompletthet for et optimeringsproblem.")}</div>
             <h3>Søk vha. beslutning</h3>
-            <p>{rt("Bygg løsningen ett steg om gangen. For hvert steg prøver vi hvert valg, og spør beslutningsproblemet om den delvise løsningen kan fullføres.")}</p>
-            <PseudoBlock title="FIND-PATH(G, s, t, k) (lysark 173)" lines={N13_FIND_PATH_K} />
-            <PseudoBlock title="FIND-SHORTEST-PATH(G, s, t) (lysark 174)" lines={N13_FIND_SHORTEST} />
-            <p className="small muted">{rt("FIND-SHORTEST-PATH prøver $k = 0, 1, \\ldots, |G.V| - 1$. Det er polynomisk mange forsøk, fordi verdiene er antall kanter. Lysark 175: binærsøk i verdiområdet er raskere, og fungerer også når verdiområdet er eksponentielt stort.")}</p>
-            <PseudoBlock title="FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t) (lysark 176)" lines={N13_FIND_WEIGHTED} />
-            <PseudoBlock title="FIND-PATH(G, s, t) (lysark 178)" lines={N13_FIND_PATH_REC} />
-            <p className="small muted">{rt("Skissen trenger en stopp ved målet og må fjerne brukte noder fra neste delproblem. Ellers kan den gå i ring. Ved vektsøk i intervallet fra 0 forutsetter vi ikke-negative heltallsvekter og en kjent sti som øvre grense.")}</p>
-            <h3>Søk og beslutning er like vanskelige for NP-komplette problemer</h3>
-            <p>{rt("For en NP-komplett beslutning kan vi finne løsningen med beslutningsproblemet: prøv hvert valg, og sjekk om den delvise løsningen kan fullføres.")}</p>
-            <ol className="plain">
-              <li>{rt("Er dette en løsning? Det blir polynomisk.")}</li>
-              <li>{rt("Kan den delvise løsningen fullføres slik? Bruk samme verifikasjonsalgoritme.")}</li>
-              <li>{rt("Kan den delvise løsningen fullføres? Det er altså i NP.")}</li>
-              <li>{rt("Søket kan dermed reduseres til beslutningsproblemet.")}</li>
-            </ol>
-            <div className="rule"><b>Søkeproblemer i NP:</b> {rt("et søkeproblem er NP-hardt hvis beslutningsproblemet er NP-hardt. Det tilsvarer at beslutningsproblemet er NP-komplett. Her bruker vi polynomisk mange beslutningskall.")}</div>
+            <p>{rt("Bygg løsningen ett steg om gangen. For hvert steg prøver vi mulige neste valg og spør om det aktuelle prefikset kan fullføres. Fullføringsspørsmålet må kunne løses med beslutningsproblemet for at dette skal gi en reduksjon.")}</p>
+            <p>{rt("Eksempel: Finn en enkel sti fra $s$ til $t$ ved å prøve en nabo $v$ av $s$. Spør om $v$ kan nå $t$ i grafen uten $s$. Hvis svaret er ja, bruk kanten til $v$ og gjenta i den mindre grafen. Stopp ved $t$. Å fjerne brukte noder hindrer at vi går i ring.")}</p>
+            <h3>Fra søk til et NP-komplett beslutningsproblem</h3>
+            <p>{rt("Anta at det tilhørende beslutningsproblemet er NP-komplett, og at vi søker et sertifikat med polynomisk lengde og polynomisk verifikasjon. Spør om det finnes et gyldig sertifikat med et gitt prefiks. Det spørsmålet ligger i NP: gjett resten av sertifikatet og verifiser det. Dermed kan vi redusere spørsmålet til det opprinnelige beslutningsproblemet og bygge sertifikatet én bit om gangen med polynomisk mange spørsmål.")}</p>
             <div className="warn"><b>Faktorisering:</b> {rt("beslutningsproblemet «finnes en faktorisering?» er i P, men vi har ingen polynomisk løsning for søkeproblemet. Om faktorisering var NP-hardt, ville $P = NP$. Det er ikke kjent, og vi tror ikke at det gjelder.")}</div>
             <h3>Optimering og beslutning: MAX-CLIQUE og CLIQUE</h3>
             <div className="rule"><b>Optimering og beslutning:</b> {rt("MAX-CLIQUE (finn den største klikken) er et [[amber:optimeringsproblem]]. CLIQUE (finnes det en klikk med minst $k$ noder?) er [[pink:beslutningsproblemet]]. Det er CLIQUE som er NP-komplett og ligger i figuren.")}</div>

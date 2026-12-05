@@ -226,7 +226,7 @@ export const LECTURE8 = {
       id: 5, title: "Kantklassifisering", C: function T8t5() {
         return (
           <div>
-            <Maa kunne="klassifisere en kant i DFS som trekant, bakoverkant, forover-kant eller kryss-kant." hvorfor="bare bakoverkanter lager sykler, så kantklassifisering avgjør om grafen er en DAG." />
+            <Maa kunne="klassifisere en kant i DFS som trekant, bakoverkant, forover-kant eller kryss-kant." hvorfor="en rettet graf har en sykel akkurat når DFS finner en bakoverkant." />
             <p>{rt("Når DFS sjekker kanten $u \\to v$, avgjør fargen til [[v:$v$]] typen. Fargene er de samme som i simuleringen på tema 4.")}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 10 }}>
               <KantEksempel kind="tree" vState="w" vTekst="d = –" forklaring={["Trekant", "[[v:$v$]] er hvit. Vi går dit, og kanten blir en del av DFS-skogen."]} />
@@ -234,8 +234,8 @@ export const LECTURE8 = {
               <KantEksempel kind="fwd" vState="b" vTekst="d[v] > d[u]" forklaring={["Forover-kant", "[[v:$v$]] er svart, og $d[v] > d[u]$. Den er en ferdig etterkommer av $u$."]} />
               <KantEksempel kind="cross" vState="b" vTekst="d[v] < d[u]" forklaring={["Kryss-kant", "[[v:$v$]] er svart, og $d[v] < d[u]$. Den ble ferdig i en tidligere gren."]} />
             </div>
-            <div className="rule"><b>Slik kjenner du dem igjen på eksamen:</b> {rt("hvit = trekant. Grå = bakoverkant, også for en løkke $u \\to u$. Svart: sammenlign $d$. I en urettet graf teller hver kant bare én gang, så den motsatte oppføringen av en trekant klassifiseres ikke på nytt.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("en graf er en DAG akkurat når DFS ikke finner noen bakoverkanter.")}</div>
+            <div className="rule"><b>Slik kjenner du dem igjen på eksamen:</b> {rt("hvit = trekant. Grå = bakoverkant, også for en løkke $u \\to u$. Svart: sammenlign $d$. I en urettet graf klassifiseres hver kant første gang den undersøkes. Da finnes bare trekanter og bakoverkanter. Den motsatte forekomsten av en trekant blir derfor ikke en bakoverkant.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("en rettet graf er en DAG akkurat når DFS ikke finner noen bakoverkanter.")}</div>
             <div style={{ overflowX: "auto" }}><ExamSection ids={["e18d-10", "o8-23", "o8-24"]} /></div>
           </div>
         );

@@ -299,6 +299,7 @@ export function T2() {
       </table>
       <ul className="plain small">
         <li>Innrykk viser blokkene. Det finnes ingen <b>end</b>.</li>
+        <li>{rt("Et prosedyrekall kopierer parameterverdiene. For en tabell eller et objekt kopieres pekeren, så prosedyren kan endre innholdet som kalleren ser. Å tilordne en ny peker til den lokale parameteren endrer bare den lokale variabelen.")}</li>
         <li>{rt("Tabeller starter på indeks 1. $A[i : j]$ tar med begge ender, og er tom hvis $i > j$.")}</li>
         <li>{rt("Løkketelleren lever videre etter løkka: etter «for i = 2 to n» er $i = n + 1$.")}</li>
         <li>{rt("«and» kortslutter: $A[j]$ leses bare hvis $j > 0$, så $A[0]$ aldri leses.")}</li>

@@ -30,7 +30,7 @@ export const LECTURE12 = {
             <h3>To spesialtilfeller</h3>
             <ul className="plain">
               <li><b>Antiparallelle kanter</b> {rtc12("($u \\to v$ og $v \\to u$): sett inn en ny node $v'$ på den ene kanten, med samme kapasitet på de to nye kantene.")}</li>
-              <li><b>Flere kilder eller sluk:</b> {rtc12("legg til en superkilde og et supersluk. Kantene til dem får kapasitet $\\infty$, eller kapasiteten til kilden.")}</li>
+              <li><b>Flere kilder eller sluk:</b> {rtc12("legg en kant fra superkilden til hver opprinnelige kilde, og fra hvert opprinnelige sluk til supersluket. Bruk den eventuelle grensen for hvor mye kilden kan levere eller sluket kan ta imot. Uten en slik grense kan du bruke $\\infty$.")}</li>
             </ul>
             <ExamSection ids={["e24a-12", "e23a-14"]} title="Eksamensoppgaver: flytnett og antiparallelle kanter" />
           </div>
