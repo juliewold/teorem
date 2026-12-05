@@ -1,6 +1,9 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
+import { AuthContext } from "../../context/AuthContext/AuthContext";
+import { LectureTopicProgress, LectureTopicLink } from "../../components/progress/LectureTopicProgress/LectureTopicProgress";
+import { useLectureTopicProgress } from "../../components/progress/LectureTopicProgress/useLectureTopicProgress";
 import { useLocation } from "react-router-dom";
 import { FL_BASE } from "./routes";
 import { getLectures } from "./registry";
@@ -173,6 +176,12 @@ function LectureStep({ href, direction }: { href?: string; direction: "previous"
 }
 
 export function LectureView({ lecKey, theme }) {
+  const { user } = React.useContext(AuthContext);
+  return <LectureWithProgress key={user?.id} userId={user?.id} lecKey={lecKey} theme={theme} />;
+}
+
+function LectureWithProgress({ userId, lecKey, theme }) {
+  const topicProgress = useLectureTopicProgress(userId, lecKey);
   const L = getLectures()[lecKey];
   const T = L.themes;
   const { search } = useLocation();
@@ -222,11 +231,10 @@ export function LectureView({ lecKey, theme }) {
             Oversikt
           </a>
           {T.map((t, k) => (
-            <a key={t.id} href={base + "/" + t.id} className={"chip" + (k === idx ? " on" : "")}
-              style={{ textDecoration: "none", border: "1px solid var(--line)", color: k === idx ? "var(--on-accent)" : "var(--fg)", background: k === idx ? "var(--accent)" : "var(--surface)" }}
-              aria-current={k === idx ? "page" : undefined}>
+            <LectureTopicLink key={t.id} href={base + "/" + t.id} className="chip"
+              active={k === idx} progress={topicProgress.get(t.id)}>
               {t.numbered === false ? t.title : t.id + ". " + t.title}
-            </a>
+            </LectureTopicLink>
           ))}
         </div>
       </div>
@@ -241,10 +249,14 @@ export function LectureView({ lecKey, theme }) {
       </nav>
       {cur ? (
         <div key={lecKey + "-" + idx} className="lec-body">
+          <LectureTopicProgress progress={topicProgress.get(cur.id)} ready={topicProgress.ready}
+            savingCompleted={topicProgress.isSaving(cur.id, "completed")}
+            savingRating={topicProgress.isSaving(cur.id, "rating")} error={topicProgress.error}
+            onChange={change => void topicProgress.change(cur.id, change)} />
           {cur.title !== "Eksamensrepetisjon" && <LaeringsmalForTema lecKey={lecKey} temaId={cur.id} />}
           <Comp />
         </div>
-      ) : <OverviewPage lecKey={lecKey} base={base} />}
+      ) : <OverviewPage lecKey={lecKey} base={base} getProgress={topicProgress.get} error={topicProgress.error} />}
     </div>
   );
 }
