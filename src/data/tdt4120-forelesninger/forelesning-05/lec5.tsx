@@ -75,15 +75,13 @@ export const LECTURE5 = {
             </Eks>
             <h3>Minimum, maksimum og neste nøkkel</h3>
             <div className="rule"><b>Tree-Minimum:</b> {rt("gå til venstre så lenge det finnes et venstre barn. Tree-Maximum er det samme til høyre.")}</div>
-            <div className="rule"><b>Tree-Successor:</b> {rt("har noden et høyre deltre, er svaret minimum i det deltreet. Ellers går vi opp til vi kommer fra et venstre barn. Tree-Predecessor er speilbildet. Alle er $O(h)$.")}</div>
+            <div className="rule"><b>Tree-Successor:</b> {rt("har noden et høyre deltre, er svaret minimum i det deltreet. Ellers går vi opp til vi kommer fra et venstre barn. Kommer vi helt til roten uten et slikt steg, finnes ingen etterfølger. Tree-Predecessor er speilbildet. Alle er $O(h)$.")}</div>
             <div className="rule"><b>Inorder-Tree-Walk:</b> {rt("besøker venstre deltre, deretter noden, og så høyre deltre. Nøklene kommer ut i sortert rekkefølge i $\\Theta(n)$.")}</div>
             <h3>Inorder-Tree-Walk: skriv ut i sortert rekkefølge</h3>
             <SimInorder />
             <h3>Tree-Minimum og Tree-Successor</h3>
             <SimTreeSucc />
-            <Eks tittel={"Transplant og Tree-Delete (trenger ikke forståelse i detalj)"}>
-              <p>{rt("Tree-Delete har tre tilfeller: noden har ingen barn, ett barn, eller to barn. Ved to barn erstattes noden av sin etterfølger. Transplant kobler et erstatningsdeltre eller NIL til den gamle forelderen, eller oppdaterer rotpekeren. Sletting tar $O(h)$.")}</p>
-            </Eks>
+            <div className="rule"><b>Kjenn hovedideen:</b> Tree-Delete fjerner en node og bevarer søketreegenskapen. Transplant erstatter ett deltre med et annet ved å koble om pekere.</div>
             <ExamSection ids={["e22d-8", "e24d-4", "e25a-4"]} />
             <h3>Høyde</h3>
             <p>Høyden er lengste vei fra roten ned til et løv. Den bestemmer hvor lang en søkevei kan bli. Figuren sammenligner to trær med de samme fem nøklene.</p>

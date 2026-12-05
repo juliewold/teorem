@@ -1277,7 +1277,7 @@ export const LECTURE14 = {
         return (
           <div>
             <h3>Rundtur med kostnad</h3>
-            <div className="rule"><b>TSP:</b> {rt("instans: en komplett vektet graf og $k$. Spørsmål: finnes en rundtur som besøker hver node én gang, med total kostnad $\\leq k$?")}</div>
+            <div className="rule"><b>TSP:</b> {rt("instans: en komplett graf med heltallige kantkostnader og terskel $k$. Spørsmål: finnes en rundtur som besøker hver node én gang før den går tilbake til start, med total kostnad $\\leq k$?")}</div>
             <div className="rule"><b>Sertifikat:</b> {rt("en rekkefølge av nodene. Vi summerer kostnadene langs rundturen. Dermed er TSP i NP.")}</div>
             <h3>Reduksjon: HAM-CYCLE ≤ TSP</h3>
             <N14TspStepper />
@@ -1327,12 +1327,10 @@ export const LECTURE14 = {
               "Verdi lik vekt for hver gjenstand: $v_i = w_i = a_i$. Kapasitet $W = t$, og verdimål $k = t$.",
               "Gjenstander med $v_i = w_i = a_i$, kapasitet $W = 12$ og verdimål $k = 12$.",
               "Ja ⇒: en delmengde med sum $t$ gir et valg med vekt $t$ og verdi $t$. Ja ⇐: et valg med vekt $\\leq t$ og verdi $\\geq t$ har vekt og verdi lik $t$, altså delsum $t$.",
-              "Lineær i antall tall.",
+              "Polynomisk i bitlengden. Vi kopierer de binærkodede tallene til vekter, verdier og grenser.",
               "Det binære ryggsekkproblemet er NP-hardt (N4)."
             ]} />
-            <div className="rule"><b>Konsekvens:</b> {rt("Tabellmetoden for SUBSET-SUM fyller én rad per tall og én kolonne per sum opp til $t$. Med $n$ ikke-negative heltall og positivt mål $t$ tar det $\\Theta(nt)$. Det er pseudopolynomisk, fordi $t$ kan være eksponentielt stor i bitlengden.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("tabellmetoden for binær ryggsekk tar $\\Theta(nW)$ for $n$ gjenstander og positiv heltallskapasitet $W$. Tiden er pseudopolynomisk fordi $W$ kan være eksponentielt stor i bitlengden.")}</div>
-            <p className="small muted">{rt("Lysark 150–152: reduksjonen kan også gå videre til heltallsprogrammering (MIP). Det kan ofte løses effektivt i praksis, men det er ikke pensum i detalj.")}</p>
             <ExamSection title="Eksamensoppgave: spilleliste og SUBSET-SUM" ids={["e23d-9a"]} />
           </div>
         );
@@ -1346,7 +1344,7 @@ export const LECTURE14 = {
             <N14Table head={["Kategori", "Innhold"]} rows={[
               ["[[green:Må kunne til eksamen]]", "bevisoppskriften i fem steg (N1, N6). Listen over de NP-komplette problemene (N2). Retningen i hver reduksjon. Knapsack og lengste enkle vei er NP-harde (N4, N5)."],
               ["[[pink:Må forstå]]", "ideen i hver reduksjon: hvilke ledd, noder, kanter eller tall som svarer til hva i det andre problemet, og hvorfor svaret bevares begge veier."],
-              ["[[orange:Trenger ikke i detalj]]", "gadgetene i VERTEX-COVER → HAM-CYCLE (lysark 94–119), MIP-kommentaren (lysark 152) og de fulle detaljene i NP-kompletthetsbevisene."]
+              ["[[orange:Trenger ikke i detalj]]", "den interne konstruksjonen av hver gadget og de fulle NP-kompletthetsbevisene."]
             ]} />
             <h3>Reduksjonene i én tabell</h3>
             <N14Table head={["Fra (kjent)", "Til (nytt)", "Konstruksjon i ett ord"]} rows={[

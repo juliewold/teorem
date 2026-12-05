@@ -131,14 +131,8 @@ export const LECTURE4 = {
       id: 3, title: "Select (median av medianer)", C: function T4t3() {
         return (
           <div>
-            <div className="rule"><b>Hva:</b> {rt("Finn det $i$-te minste i $\\mathcal{O}(n)$, også i verste tilfelle. $\\mathcal{O}(n)$ betyr lineær tid: tiden vokser omtrent like mye som antall tall $n$.")}</div>
-            <div className="rule"><b>{rt("De $k$ minste:")}</b> {rt("finn det $k$-te minste med Select, og del rundt det med Partition-Around. Med ulike nøkler er pivoten og alt til venstre de $k$ minste. Med like nøkler kan du sammenligne par av nøkkel og opprinnelig indeks. Det gir ulike ranger og bevarer den lineære kjøretiden med konstante sammenligninger.")}</div>
-            <CallHeader call="SELECT(A, 1, 15, 8)" rows={["Input A = 15 tall. i = 8 betyr at vi vil ha det 8. minste tallet.", "Gruppe: fem tall. Median: midttallet i en sortert gruppe. Medianen av medianene er pivot.", "Partisjon rundt pivot, og så fortsetter vi på én side, som i Randomized-Select."]} idea="En pivot som er median av medianene deler tallene grovt likt, også i verste tilfelle." returns="8, det 8. minste tallet" />
+            <div className="rule"><b>Kjenn til (D7):</b> {rt("Select finner det $i$-te minste av $n$ elementer i $O(n)$ tid i verste tilfelle. Det velger pivot deterministisk som medianen av gruppemedianene, slik at delproblemet etter partisjonering blir mindre med en fast andel.")}</div>
             <SelectFig />
-            <Eks tittel={"Utdyping: pseudokode for Select (ikke nødvendig å kunne)"}>
-              <PseudoBlock title="Select(A, p, r, i)" lines={SELECT_LINES} />
-              <div className="small muted">{rt("Partition-Around(A, p, r, x) er PARTITION med en gitt pivot x: x flyttes bakerst, og så partisjoneres som vanlig. CLRS utelater pseudokoden, fordi den ligner på PARTITION.")}</div>
-            </Eks>
             <ExamSection ids={["e20a-1"]} />
           </div>
         );
@@ -218,24 +212,22 @@ export const LECTURE4 = {
             <h3>Algoritmer</h3>
             <div style={{ overflowX: "auto", maxWidth: "100%" }}>
             <table className="tab">
-              <thead><tr><th>Algoritme</th><th><span style={{ color: "var(--green)" }}>Beste</span></th><th><span style={{ color: "var(--purple)" }}>Gjennomsnittlig</span></th><th><span style={{ color: "var(--red)" }}>Verste</span></th><th>Stabil</th></tr></thead>
+              <thead><tr><th>Algoritme</th><th><span style={{ color: "var(--green)" }}>Beste</span></th><th><span style={{ color: "var(--purple)" }}>Snitt / forventet</span></th><th><span style={{ color: "var(--red)" }}>Verste</span></th><th>Stabil</th></tr></thead>
               <tbody>
-                <tr><td><b>Sammenligning (nedre grense)</b></td><td>{T("\\Omega(n)")}</td><td>{T("\\Omega(n\\lg n)")}</td><td>{T("\\Omega(n\\lg n)")}</td><td>–</td></tr>
+                <tr><td><b>Sammenligning (nedre grense)</b></td><td>–</td><td>–</td><td>{T("\\Omega(n\\lg n)")}</td><td>–</td></tr>
                 <tr><td><b>Counting-Sort</b></td><td>{T("\\Theta(n+k)")}</td><td>{T("\\Theta(n+k)")}</td><td>{T("\\Theta(n+k)")}</td><td>ja</td></tr>
                 <tr><td><b>Radix-Sort</b></td><td>{T("\\Theta(d(n+k))")}</td><td>{T("\\Theta(d(n+k))")}</td><td>{T("\\Theta(d(n+k))")}</td><td>ja*</td></tr>
                 <tr><td><b>Bucket-Sort</b></td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n^2)")}</td><td>ja*</td></tr>
                 <tr><td><b>Quicksort</b></td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n^2)")}</td><td>nei</td></tr>
                 <tr><td><b>Randomized-Select</b></td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n^2)")}</td><td>–</td></tr>
-                <tr><td><b>Select</b></td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>–</td></tr>
               </tbody>
             </table>
             </div>
-            <div className="small muted">* Stabil subrutine. Bucket-Sort må også bevare inputrekkefølgen ved fordeling. For Bucket-Sort er snittet over uavhengig, uniform input, og for Randomized-Select er forventningen over pivotvalg med ulike nøkler.</div>
+            <div className="small muted">* Stabil subrutine. Bucket-Sort må også bevare inputrekkefølgen ved fordeling. For Bucket-Sort er snittet over uavhengig, uniform input, og for Randomized-Select er forventningen over pivotvalg med ulike nøkler. Quicksort-raden forutsetter ulike nøkler og uniformt tilfeldig rekkefølge for snittet.</div>
 
             <h3>Formler</h3>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center" }}>
               {T("2^{T_w(n)} \\ge n! \\;\\Rightarrow\\; T_w(n) \\ge \\lg n! = \\Omega(n\\lg n)")}
-              <span>Ved eksakt halvering {T("T(n) = T\\!\\left(\\tfrac{n}{2}\\right) + n \\;\\Rightarrow\\; T(n) = 2n - 1")}</span>
               <span>Select i verste tilfelle {T("O(n)")}</span>
             </div>
 
