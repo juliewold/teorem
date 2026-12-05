@@ -1316,6 +1316,32 @@ export const runtimeCards: readonly RuntimeCard[] = [
     work: "$\\sum_{d=1}^{n-1}1/d$",
   },
 
+  {
+    lecture: "5",
+    id: "8e5fcf8b-4c16-4876-273f-efeebdc7de16",
+    slug: "runtime-bst-height-search",
+    question: "Hva er forventet kjøretid for det dyreste Tree-Search-søket i et binært søketre bygget ved å sette inn $n$ ulike nøkler i uniformt tilfeldig rekkefølge?",
+    answer: "$\\Theta(\\lg n)$",
+    originalExplanation: "Kostnaden for det dyreste søket i et gitt tre følger høyden. Tilfeldig innsettingsrekkefølge gir forventet logaritmisk høyde.",
+    example: "kjede eller forgrenet tre",
+    caption: "Søk etter en nøkkel på maksdypet.",
+    steps: ["For et tre med høyde $h$ kan et søk besøke $h+1$ noder.", "Forventningen tas over trærne. Et balansert søketre kan garantere $O(\\lg n)$ for alle søk, mens et vilkårlig tre kan bli en kjede."],
+    work: "$\\mathbb{E}[\\Theta(h+1)]=\\Theta(\\lg n)$",
+  },
+
+  {
+    lecture: "5",
+    id: "7030f187-8fc8-9e71-191e-fc6e9416715c",
+    slug: "runtime-rooted-tree-children",
+    question: "Hva er kjøretiden for å besøke alle $d$ barna til en node med pekere til første barn og neste søsken, med konstant arbeid per barn?",
+    answer: "$\\Theta(d+1)$",
+    originalExplanation: "Les pekeren til første barn og følg deretter én søskenpeker per barn frem til NIL.",
+    example: "første barn B → C → D → NIL",
+    caption: "Besøk B, C og D i søskenrekkefølge.",
+    steps: ["Første barn nås med ett oppslag, også når noden er et blad.", "Etter hvert besøk leser du neste søsken. Ingen andre nivåer besøkes."],
+    work: "$\\Theta(1)+d\\cdot\\Theta(1)$",
+  },
+
   // Forelesning 6
   {
     lecture: "6",
@@ -1473,7 +1499,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     slug: "runtime-knapsack-bottom-up",
     question: "Hva er kjøretiden til Knapsack′ for $n$ gjenstander og ikke-negative heltallsvekter og positiv heltallskapasitet $W$?",
     answer: "$\\Theta(nW)$",
-    originalExplanation: "Tabellen fylles for alle gjenstander og alle kapasiteter opp til $W$.",
+    originalExplanation: "Tabellen fylles for alle gjenstander og alle kapasiteter opp til $W$. Kjøretiden er pseudopolynomisk fordi $W$ er kapasitetsverdien, som kan være eksponentiell i bitlengden $\\lg W$.",
     example: "gjenstander × 0…W",
     caption: "Med tre gjenstander og kapasitet 4 fylles 15 indre celler, pluss basisraden.",
     steps: [
@@ -1481,6 +1507,19 @@ export const runtimeCards: readonly RuntimeCard[] = [
       "Hver celle beregnes fra høyst to oppslag på forrige rad.",
     ],
     work: "$n(W+1)\\cdot\\Theta(1)$",
+  },
+
+  {
+    lecture: "6",
+    id: "9cfb0c0b-fa6b-bedb-45c1-559aee0062d5",
+    slug: "runtime-knapsack-reconstruct",
+    question: "Hva er kjøretiden for å hente ut én optimal delmengde av $n$ gjenstander fra en ferdig Knapsack′-tabell med konstant tid per oppslag?",
+    answer: "$\\Theta(n)$",
+    originalExplanation: "Gå baklengs én rad per gjenstand. Sammenlign verdien med raden over for å avgjøre om gjenstanden skal tas med.",
+    example: "rad n → … → rad 0",
+    caption: "Følg én sti oppover i den ferdige verditabellen.",
+    steps: ["Sammenlign verdien med cellen rett over. Ved likhet kan gjenstanden utelates.", "Når gjenstanden tas med, reduseres også kapasiteten med vekten. Uansett går du én rad opp."],
+    work: "$n\\cdot\\Theta(1)$",
   },
 
   // Forelesning 7
@@ -1730,7 +1769,7 @@ export const runtimeCards: readonly RuntimeCard[] = [
     lecture: "8",
     id: "c993910c-44f3-cbe5-c91d-7d432ccc46d4",
     slug: "runtime-graph-traversal-heap",
-    question: "Hva er den strammeste oppgitte øvre grensen for kjøretiden til Graph traversal med nabolister og binær haug, med høyst én prioritetsoppdatering per kant?",
+    question: "Hva er den strammeste oppgitte øvre grensen for kjøretiden til graftraversering med nabolister, $V\\ge 2$ noder og $E$ kanter, når hver node tas ut høyst én gang og høyst én prioritetsoppdatering per kant bruker en direkte indeks i den binære haugen?",
     answer: "$O((V+E)\\lg V)$",
     originalExplanation: "Hver node kan tas ut én gang, og hver kant kan gi én haugoppdatering.",
     example: "node ut → skann kanter → oppdater nøkkel",
@@ -1740,6 +1779,32 @@ export const runtimeCards: readonly RuntimeCard[] = [
       "Binær haug gir logaritmisk arbeid per operasjon. Skanning kommer i tillegg.",
     ],
     work: "$O((V+E)\\lg V+V+E)$",
+  },
+
+  {
+    lecture: "8",
+    id: "01503a39-62f9-02d2-c929-17d5ecb9ec1c",
+    slug: "runtime-dfs-stack",
+    question: "Hva er kjøretiden for full DFS med nabolister og en eksplisitt stakk som lagrer neste nabo i hver ramme? Grafen har $V$ noder og $E$ kanter.",
+    answer: "$\\Theta(V+E)$",
+    originalExplanation: "Én ramme legges inn og tas ut per node. Hver naboliste skannes én gang fordi hver ramme husker hvor søket skal fortsette.",
+    example: "A → B, gå tilbake til neste nabo av A",
+    caption: "Rammen til A blir liggende under rammen til B.",
+    steps: ["Den ytre løkka starter et nytt søk fra hver fortsatt ubesøkte node.", "Hver stakkoperasjon og hvert steg til neste nabo tar konstant tid."],
+    work: "$\\Theta(V)+\\Theta(E)$",
+  },
+
+  {
+    lecture: "8",
+    id: "2b4fe149-4243-58b8-317a-965e8ecc7c69",
+    slug: "runtime-bfs-list-best",
+    question: "Hva er kjøretiden til BFS fra én startnode i beste tilfelle med nabolister, når alle de $V$ nodene initialiseres før traverseringen?",
+    answer: "$\\Theta(V)$",
+    originalExplanation: "Initialisering besøker alle nodene. Hvis startnoden er isolert, ser BFS ingen kanter og gjør bare konstant arbeid etter initialiseringen.",
+    example: "isolert startnode s",
+    caption: "Startnoden står alene, mens resten av grafen kan ha kanter.",
+    steps: ["Initialiser avstand, forgjenger og besøksstatus for hele grafen.", "Med tom naboliste ved start er køen tom etter ett uttak."],
+    work: "$\\Theta(V)+\\Theta(1)$",
   },
 
   // Forelesning 9
@@ -2188,9 +2253,9 @@ export const runtimeCards: readonly RuntimeCard[] = [
     lecture: "12",
     id: "4daedb11-0246-954f-e6e2-4f123d0a2caf",
     slug: "runtime-ford-fulkerson-rational",
-    question: "Hva er kjøretiden til Ford-Fulkerson som øvre grense med rasjonale kapasiteter, $V=O(E)$ og positiv maksimal flyt $\\lvert f^*\\rvert$, når $D$ er en fellesnevner?",
+    question: "Hva er den strammeste oppgitte øvre grensen for Ford-Fulkerson med rasjonale kapasiteter, $V=O(E)$, positiv maksimal flyt $\\lvert f^*\\rvert$ og positiv heltallsfellesnevner $D$, når aritmetikk tar konstant tid?",
     answer: "$O(ED\\lvert f^*\\rvert)$",
-    originalExplanation: "Ganger vi kapasitetene med $D$, får vi heltall og maksimal flyt $D\\lvert f^*\\rvert$.",
+    originalExplanation: "Skalering med $D$ gir heltallskapasiteter og maksimal flyt $D\\lvert f^*\\rvert$. Hver runde tar $O(E)$ tid og øker den skalerte flyten med minst én.",
     example: "1/2, 2/3 → gang med 6 → 3, 4",
     caption: "Skaler alle kapasitetene med en fellesnevner $D$.",
     steps: [
@@ -2387,13 +2452,13 @@ export const runtimeCards: readonly RuntimeCard[] = [
     lecture: "14",
     id: "dfbca807-922c-f355-e888-a9c30bb61d14",
     slug: "runtime-subset-sum-table",
-    question: "Hva er kjøretiden til SUBSET-SUM for tabellmetoden når input har $n$ ikke-negative heltall og positivt mål $t$?",
+    question: "Hva er kjøretiden for SUBSET-SUM via tabellvarianten Knapsack′ med $n$ ikke-negative heltall og positivt heltallsmål $t$, med konstant tid per tabellcelle?",
     answer: "$\\Theta(nt)$",
-    originalExplanation: "Tabellen behandler hver kombinasjon av et prefiks og en sum opp til $t$.",
+    originalExplanation: "La hvert tall være både vekt og verdi, og sett kapasiteten til $t$. Svaret er ja hvis maksimal verdi er $t$. Tabellen har $n(t+1)$ celler utenom basisraden, så kjøretiden er pseudopolynomisk.",
     example: "prefikser 0…n × mål 0…t",
     caption: "Med tre tall og mål 5 undersøker algoritmen seks mulige delsummer per rad.",
     steps: [
-      "En celle leser forrige rad med og eventuelt uten det siste tallet.",
+      "Bruk hvert tall som både vekt og verdi. Sammenlign optimal verdi ved kapasitet $t$ med $t$.",
       "Hver av de $n(t+1)$ indre cellene bruker konstant tid. Dette regnes i verdien av t, som kan være mye større enn bitlengden.",
     ],
     work: "$n(t+1)\\cdot\\Theta(1)$",

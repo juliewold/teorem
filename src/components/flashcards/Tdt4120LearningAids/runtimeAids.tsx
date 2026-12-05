@@ -11,6 +11,7 @@ import { BISECT_ITERATIVE_LINES } from "../../../data/tdt4120-forelesninger/fore
 import { SELECT_LINES } from "../../../data/tdt4120-forelesninger/forelesning-04/lec4";
 import { SimBucket, SimRandSelect } from "../../../data/tdt4120-forelesninger/forelesning-04/lec4-simuleringer";
 import { REC_ACT_CODE } from "../../../data/tdt4120-forelesninger/forelesning-07/lec7";
+import { FirstChildNextSibling } from "../../../data/tdt4120-forelesninger/forelesning-05/lec5-trebegreper";
 import { SimTreeSucc } from "../../../data/tdt4120-forelesninger/forelesning-05/lec5-gjennomgang-sim";
 import { SimHeapsort, SimMaxHeapify } from "../../../data/tdt4120-forelesninger/forelesning-05/lec5-simuleringer";
 import { SimRodMemo, SimRodRecursion } from "../../../data/tdt4120-forelesninger/forelesning-06/lec6-rod";
@@ -213,17 +214,71 @@ set("knapsack-memoized", {
   analysisLines: ["1", "9"],
 });
 fromBank("knapsack-bottom-up", "0-1 ryggsekk (Knapsack)", { showSimulation: true });
+fromBank("subset-sum-table", "0-1 ryggsekk (Knapsack)", {
+  showSimulation: true,
+  simulationNote: "For SUBSET-SUM bruker du samme tabellalgoritme med vekt lik verdi for hvert tall og kapasitet lik målet.",
+});
+fromBank("knapsack-reconstruct", "Hent ut gjenstandene (0-1 ryggsekk)", {
+  showSimulation: true,
+  active: ["t2", "t3", "t6"],
+});
 fromBank("greedy-activity-selector", "Aktivitetsutvelgelse", { showSimulation: true });
 fromBank("activity-sort", "Aktivitetsutvelgelse");
 set("recursive-activity-selector", { Pseudocode: codeWindow(REC_ACT_CODE), analysisLines: ["1", "2", "5"] });
 fromBank("huffman", "Huffman-koding", { showSimulation: true });
 fromBank("decode-pfc", "Decode-PFC", { showSimulation: true });
 
+fromBank("bst-height-search", "Tree-Search (iterativ og rekursiv)", {
+  procedure: "ITERATIVE-TREE-SEARCH",
+  showSimulation: true,
+  simulationNote: "Simuleringen viser ett søk. Forventningen i analysen gjelder høyden over tilfeldig bygde trær.",
+});
+set("rooted-tree-children", {
+  Pseudocode: codeWindow(slideCode("Visit-Children(u)", [
+    "v = u.left-child",
+    "while v ≠ NIL",
+    "    besøk v",
+    "    v = v.right-sibling",
+  ])),
+  Simulation: simulation(FirstChildNextSibling),
+  analysisLines: ["1", "2", "4"],
+});
+
 // 8, 9 og 10 · Traversering, spenntrær og korteste veier
-fromBank("bfs-list all-pairs-bfs", "BFS (bredde-først-søk)", { showSimulation: true });
+const bfs = "BFS (bredde-først-søk)";
+fromBank("bfs-list", bfs, { showSimulation: true });
+fromBank("bfs-list-best", bfs);
+fromBank("all-pairs-bfs", bfs, {
+  showSimulation: true,
+  simulationNote: "Simuleringen viser ett BFS-kall. Algoritmen kjører dette én gang fra hver node.",
+});
+set("all-pairs-bfs", {
+  ...aids.get("runtime-all-pairs-bfs"),
+  Pseudocode: codeWindow(slideCode("All-Pairs-BFS(G)", [
+    "for hver node s ∈ G.V",
+    "    kjør BFS(G, s) og lagre avstandene fra s",
+  ])),
+  analysisLines: ["1", "2"],
+  analysisLabel: "Linje 1–2",
+});
 const dfs = "DFS og DFS-Visit (dybde-først-søk)";
 fromBank("dfs-list", dfs, { showSimulation: true });
 fromBank("dfs-visit", dfs, { procedure: "DFS-Visit", showSimulation: true });
+set("dfs-stack", {
+  Pseudocode: codeWindow(slideCode("DFS-Stack(G)", [
+    "marker alle noder som ubesøkt",
+    "for hver fortsatt ubesøkt node s",
+    "    marker s og legg (s, første nabo) på stakken",
+    "    while stakken ikke er tom",
+    "        les rammen øverst",
+    "        if rammen har en nabo v igjen",
+    "            flytt rammens peker til neste nabo",
+    "            if v er ubesøkt",
+    "                marker v og legg (v, første nabo) på stakken",
+    "        else fjern rammen fra stakken",
+  ])),
+  analysisLines: ["2", "7", "9", "10"],
+});
 fromBank("print-path", "PRINT-PATH (sti fra π)", { showSimulation: true });
 fromBank("topological-sort", "Topological-Sort", { showSimulation: true });
 fromBank("strongly-connected-components", "Strongly-Connected-Components", { showSimulation: true });
@@ -254,7 +309,11 @@ fromBank("print-all-pairs", "PRINT-ALL-PAIRS-SHORTEST-PATH", { showSimulation: t
 fromBank("residual-network", "Restnett og forøkende sti", { showSimulation: true });
 fromBank("ford-fulkerson", "Ford-Fulkerson-Method og Ford-Fulkerson", { showSimulation: true });
 fromBank("ford-fulkerson-rational", "Ford-Fulkerson-Method og Ford-Fulkerson");
-fromBank("edmonds-karp augmenting-path", "Edmonds-Karp", { showSimulation: true });
+fromBank("edmonds-karp", "Edmonds-Karp", { showSimulation: true });
+fromBank("augmenting-path", bfs, {
+  simulationNote: "Simuleringen viser BFS. For å finne én forøkende sti kjøres det på restkantene med positiv restkapasitet.",
+  showSimulation: true,
+});
 fromBank("min-cut", "Minimalt snitt (maks-flyt/min-snitt)", { showSimulation: true });
 fromBank("bipartite-matching", "Bipartitt matching med maks-flyt", { showSimulation: true });
 
