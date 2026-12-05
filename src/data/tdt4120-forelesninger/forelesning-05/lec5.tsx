@@ -216,15 +216,15 @@ export const LECTURE5 = {
             <div style={{ overflowX: "auto" }}><table className="tab" style={{ minWidth: 520 }}>
               <thead><tr><th>Algoritme</th><th>Beste</th><th>Gjennomsnittlig</th><th>Verste</th></tr></thead>
               <tbody>
-                <tr><td><b>MAX-HEAPIFY</b></td><td>{T("\\Theta(1)")}</td><td>{T("O(\\lg n)")}</td><td>{T("O(\\lg n)")}</td></tr>
+                <tr><td><b>MAX-HEAPIFY</b></td><td>{T("\\Theta(1)")}</td><td>—</td><td>{T("\\Theta(\\lg n)")}</td></tr>
                 <tr><td><b>BUILD-MAX-HEAP</b></td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td></tr>
                 <tr><td><b>HEAPSORT</b></td><td>{T("\\Theta(n)^*")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td></tr>
-                <tr><td><b>MAX-HEAP-INSERT og EXTRACT-MAX</b></td><td>{T("O(\\lg n)")}</td><td>{T("O(\\lg n)")}</td><td>{T("O(\\lg n)")}</td></tr>
-                <tr><td><b>TREE-SEARCH (BST)</b></td><td>{T("\\Theta(1)")}</td><td>{T("O(\\lg n)")}</td><td>{T("\\Theta(n)")}</td></tr>
+                <tr><td><b>MAX-HEAP-INSERT og EXTRACT-MAX</b></td><td>{T("\\Theta(1)")}</td><td>—</td><td>{T("\\Theta(\\lg n)")}</td></tr>
+                <tr><td><b>TREE-SEARCH (BST)</b></td><td>{T("\\Theta(1)")}</td><td>{T("\\Theta(\\lg n)")}</td><td>{T("\\Theta(n)")}</td></tr>
                 <tr><td><b>Inorder-Tree-Walk</b></td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td><td>{T("\\Theta(n)")}</td></tr>
               </tbody>
             </table></div>
-            <p className="small">{rt("BST-søkets snittgrense forutsetter uniformt tilfeldig innsetting av ulike nøkler. Tree-Insert følger også én sti, med $O(h+1)$ tid i et tre med høyde $h$.")}</p>
+            <p className="small">{rt("Snittet for BST-søk forutsetter både uniformt tilfeldig innsetting av ulike nøkler og en uniformt valgt lagret nøkkel. Snittet for Heapsort gjelder uniforme permutasjoner av ulike nøkler. *Beste tilfelle for Heapsort tillater like nøkler. Innsetting i haugen forutsetter ledig kapasitet. Tree-Insert følger også én sti, med $O(h)$ tid i et tre med høyde $h$.")}</p>
             <h3>Formler</h3>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center" }}>
               {T("\\text{forelder}(i) = \\lfloor i/2 \\rfloor,\\quad \\text{venstre} = 2i,\\quad \\text{høyre} = 2i + 1")}

@@ -136,10 +136,10 @@ export const lesson: Lesson = {
         ] },
         { type: "text", text: "Med **kjeding** inneholder hver plass en lenket liste med alle elementene som hasher dit. Nye elementer settes først i lista." },
         { type: "figure", component: HashChainingFigure, caption: "Nøklene 5, 28, 19, 15, 20, 33, 12, 17 og 10 satt inn med $h(k) = k \\bmod 9$. Kollisjoner er vanlige selv når $\\alpha = 1$." },
-        { type: "formula", latex: "\\alpha = \\frac{n}{m} \\qquad E[\\text{søk}] = \\Theta(1 + \\alpha)", name: "Lastfaktor og forventet søk med kjeding", caption: "Under antagelsen om uniform hashing. Med $m = \\Theta(n)$ blir $\\alpha = O(1)$." },
+        { type: "formula", latex: "\\alpha = \\frac{n}{m} \\qquad E[\\text{søk}] = \\Theta(1 + \\alpha)", name: "Lastfaktor og forventet søk med kjeding", caption: "For uniform hashing med konstant hashkostnad. Ved vellykket søk velges en lagret nøkkel uniformt. Med $m = \\Theta(n)$ blir $\\alpha = O(1)$." },
         { type: "table", head: ["Operasjon (kjeding)", "Kjøretid"], rows: [
           ["Insert", "$\\Theta(1)$ (List-Prepend, uten duplikatsjekk)"],
-          ["Delete", "$\\Theta(1)$ med peker til noden"],
+          ["Delete", "$\\Theta(1)$ med gitt node og dobbeltlenket kjede"],
           ["Search", "forventet $\\Theta(1 + \\alpha)$, verste tilfelle $\\Theta(n)$"],
         ] },
         { type: "box", variant: "definition", title: "Perfekt hashing (B4)", blocks: [

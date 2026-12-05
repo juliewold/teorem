@@ -96,7 +96,7 @@ export const LECTURE4 = {
           <div>
             <div className="rule"><b>Hva:</b> {rt("Finn det $i$-te minste elementet uten å sortere hele arrayet.")}</div>
             <SimRandSelect />
-            <div className="rule"><b>Hvorfor:</b> {rt("Vi går bare inn i én side av pivot, ikke begge, og det gjør algoritmen raskere enn å sortere. Hver runde koster lineær tid i størrelsen på deltabellen. «I forventning» betyr i gjennomsnitt over pivotvalgene, og da blir den samlede kostnaden $\\Theta(n)$.")}</div>
+            <div className="rule"><b>Hvorfor:</b> {rt("Vi går bare inn i én side av pivot, ikke begge, og det gjør algoritmen raskere enn å sortere. Hver runde koster lineær tid i størrelsen på deltabellen. «I forventning» betyr i gjennomsnitt over pivotvalgene, og med ulike nøkler og uniformt pivotvalg blir den samlede kostnaden $\\Theta(n)$.")}</div>
             <Treg rows={[
               { bokser: ["8"], kost: "kostnad $8$", label: "Nivå 1: alle 8 tall deles, og pivot er ett av dem" },
               { bokser: ["4"], kost: "kostnad $4$", label: "Nivå 2: området er halvert" },
@@ -113,7 +113,7 @@ export const LECTURE4 = {
               { h: "Summen", goal: "$T(n)$.", rows: [
                 { lab: "Halvering gir en geometrisk rekke: $1 + \\frac{1}{2} + \\frac{1}{4} + \\cdots$", m: "T(n) = n\\left(1 + \\frac{1}{2} + \\frac{1}{4} + \\cdots\\right) < 2n" },
                 { lab: "Eksakt, med $n = 2^k$: $n + \\frac{n}{2} + \\cdots + 1 = 2n - 1$", m: "T(n) = 2n - 1" }
-              ], res: "$T(n) = 2n - 1 = \\Theta(n)$ i forventning." }
+              ], res: "$T(n) = 2n - 1 = \\Theta(n)$ i modellen med halvering hver gang." }
             ]} />
             </Eks>
             <div className="rule"><b>Intuisjon:</b> {rt("hvis pivot havner i midterste halvdel (omtrent halvparten av gangene), blir området høyst $\\frac{3}{4}$ så stort. Området krymper altså raskt nok til at totalen blir lineær.")}</div>
@@ -121,7 +121,7 @@ export const LECTURE4 = {
               <div className="rule">{rt("Anta ulike nøkler. En pivot som etterlater høyst $3/4$ av området, har sannsynlighet minst $1/2$. Det tar i snitt høyst to forsøk før vi får en slik reduksjon, med mindre vi finner svaret før det.")}</div>
               <div className="rule">{rt("Mellom to slike reduksjoner koster hvert forsøk høyst lineær tid i størrelsen ved starten av perioden. Derfor er forventet totalarbeid $O(n+(3/4)n+(3/4)^2n+\\cdots)=O(n)$. Første partisjonering alene tar $\\Theta(n)$.")}</div>
             </Eks>
-            <div className="warn"><b>Verste tilfelle:</b> {rt("ved søk etter maksimum og minimum som pivot hver gang krymper området med ett tall per kall. Da er det $\\Theta(n^2)$.")}</div>
+            <div className="warn"><b>Verste tilfelle:</b> {rt("ved søk etter maksimum og minimum som pivot hver gang krymper området med ett tall per kall. Da er det $\\Theta(n^2)$. Med bare like nøkler kan søk etter minimum ta denne tiden uansett pivotvalg.")}</div>
             <ExamSection ids={["e22d-15", "e23d-8"]} />
           </div>
         );
@@ -132,7 +132,7 @@ export const LECTURE4 = {
         return (
           <div>
             <div className="rule"><b>Hva:</b> {rt("Finn det $i$-te minste i $\\mathcal{O}(n)$, også i verste tilfelle. $\\mathcal{O}(n)$ betyr lineær tid: tiden vokser omtrent like mye som antall tall $n$.")}</div>
-            <div className="rule"><b>{rt("De $k$ minste:")}</b> {rt("finn det $k$-te minste med Select, og del rundt det med Partition-Around. Med ulike nøkler er pivoten og alt til venstre de $k$ minste. Ved like nøkler kan du i stedet ta alle under terskelen og fylle opp til $k$ med verdier lik terskelen. Det koster $\\mathcal{O}(n)$, siden både Select og delingen er lineære.")}</div>
+            <div className="rule"><b>{rt("De $k$ minste:")}</b> {rt("finn det $k$-te minste med Select, og del rundt det med Partition-Around. Med ulike nøkler er pivoten og alt til venstre de $k$ minste. Med like nøkler kan du sammenligne par av nøkkel og opprinnelig indeks. Det gir ulike ranger og bevarer den lineære kjøretiden med konstante sammenligninger.")}</div>
             <CallHeader call="SELECT(A, 1, 15, 8)" rows={["Input A = 15 tall. i = 8 betyr at vi vil ha det 8. minste tallet.", "Gruppe: fem tall. Median: midttallet i en sortert gruppe. Medianen av medianene er pivot.", "Partisjon rundt pivot, og så fortsetter vi på én side, som i Randomized-Select."]} idea="En pivot som er median av medianene deler tallene grovt likt, også i verste tilfelle." returns="8, det 8. minste tallet" />
             <SelectFig />
             <Eks tittel={"Utdyping: pseudokode for Select (ikke nødvendig å kunne)"}>

@@ -231,8 +231,8 @@ export const EXAM_CARDS_PART_3 = [
       { t: "$\\Theta(n\\lg k)$", ok: false }
     ],
     steps: [
-      "Algoritmen sorterer de k minste elementene, så de havner i A[1 : k]. Den ligner Randomized-Select, men fortsetter bare inn i den delen som inneholder de k minste.",
-      "Fase 1 (q ≥ k): den oppfører seg som Randomized-Select. Hver runde koster Θ(n), og området halveres i forventning. Kostnad: Θ(n).",
+      "Algoritmen sorterer de k minste elementene, så de havner i A[1 : k]. Den behandler venstre del og fortsetter til høyre når q < k.",
+      "Fase 1 (q ≥ k): den oppfører seg som Randomized-Select. Med oppgavens antakelse om midtpivot halveres området i hver runde. Summen av partisjoneringskostnadene er Θ(n).",
       "Fase 2 (q < k): da er de k minste i A[1 : r], og r er mindre enn 2k. Det sorteres med Randomized-Quicksort, som koster Θ(k lg k).",
       "Til sammen: $\\Theta(n) + \\Theta(k\\lg k) = \\Theta(n + k\\lg k)$."
     ],

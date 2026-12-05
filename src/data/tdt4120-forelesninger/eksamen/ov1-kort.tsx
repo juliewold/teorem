@@ -157,20 +157,20 @@ export const EXAM_CARDS_PART_11 = [
       { t: "$O(n^2)$", ok: true }
     ],
     steps: [
-      "Beste tilfelle (sortert input): $\\Omega(n)$. Hver node sjekkes minst én gang.",
-      "Verste tilfelle (omvendt sortert): $\\Theta(n^2)$. Da flyttes nesten alle par.",
+      "Beste tilfelle (sortert input): $\\Theta(n)$. Den ytre løkka gjør konstant arbeid per element etter det første.",
+      "Verste tilfelle (omvendt sortert): $\\Theta(n^2)$. Hver nøkkel må passere alle tidligere nøkler.",
       "Uten antagelser om input er kjøretiden $O(n^2)$ og $\\Omega(n)$. Det beste svaret blant alternativene er $O(n^2)$.",
       "$\\Omega(n^2)$ er feil, fordi beste tilfelle er bare $n$ steg."
     ],
     thinking: [
       "Tenk først på sortert input, og så på omvendt sortert input.",
-      "$O$ gir en øvre grense for alle input. Det er svaret når vi ikke vet hvilket input som kommer."
+      "Her spør oppgaven etter en øvre grense som gjelder for alle inndata. Bruk verste tilfelle for å finne den."
     ],
     traps: [
       { t: "$\\Theta(n)$", why: "Det er bare riktig for beste tilfelle. Verste tilfelle er kvadratisk." },
       { t: "$\\Omega(n^2)$", why: "Ω er en nedre grense. Beste tilfelle er bare lineært, så $\\Omega(n^2)$ holder ikke." }
     ],
-    answer: "$O(n^2)$. Insertion-Sort er $\\Omega(n)$ i beste tilfelle og $O(n^2)$ i verste tilfelle, så $O(n^2)$ gjelder for alle input."
+    answer: "$O(n^2)$. Verste tilfelle tar $\\Theta(n^2)$, så den øvre grensen $O(n^2)$ gjelder for alle inndata."
   },
   {
     id: "ov1-9", lecture: 1, theme: 6, year: 0, term: "Øving 1", oppg: 9, practice: true, ovNo: "1",
@@ -467,7 +467,7 @@ export const EXAM_CARDS_PART_11 = [
       "Gjennomsnittet er ikke en grense for alle input.",
       "Verste tilfelle er minst like stort som gjennomsnittet. Beste tilfelle er høyst like stort.",
       "Derfor kan kjøretiden ikke bindes direkte av $O(A(n))$ eller $\\Omega(A(n))$.",
-      "Riktig beskrivelse er $O(\\Omega(A(n)))$ og $\\Omega(O(A(n)))$, og det står ikke blant alternativene."
+      "Hvis $B(n)$ og $W(n)$ er tidene i beste og verste tilfelle, har vi $B(n)\\le A(n)\\le W(n)$. Dermed er $B(n)=O(A(n))$ og $W(n)=\\Omega(A(n))$."
     ],
     thinking: ["Gjennomsnitt er ett tilfelle blant mange. Det sier ikke noe sikkert om alle input."],
     traps: [

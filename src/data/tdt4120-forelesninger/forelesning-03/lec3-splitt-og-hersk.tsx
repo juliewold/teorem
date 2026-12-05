@@ -402,7 +402,7 @@ const FV_STEPS = [
   { h: "Kontroll med n = 4", goal: "at utregningen stemmer med tall.", rows: [
     { lab: "Avstand 1: $(1,2), (2,3), (3,4)$, hver gir $\\frac{2}{2} = 1$. Avstand 2: $(1,3), (2,4)$, hver gir $\\frac{2}{3}$. Avstand 3: $(1,4)$ gir $\\frac{2}{4}$.", m: "E[X] = 3 \\cdot 1 + 2 \\cdot \\tfrac{2}{3} + \\tfrac{2}{4} = 4{,}83" },
     { lab: "Øvre grense: $2nH_n = 2 \\cdot 4 \\cdot (1 + \\frac{1}{2} + \\frac{1}{3} + \\frac{1}{4}) \\approx 16{,}7$. Og $4{,}83 \\le 16{,}7$.", m: "4{,}83 \\le 16{,}7" } ],
-    res: "Forventet tid er $\\Theta(n\\lg n)$ for alle input, siden pivoten er tilfeldig." }
+    res: "Forventet tid er $\\Theta(n\\lg n)$ for tabeller med ulike nøkler og uniformt tilfeldig pivot." }
 ];
 
 export function QsForventetFig() {
@@ -687,7 +687,7 @@ export const LECTURE3 = {
             <div className="rule">{rt("Samme prosess, men pivot er et tilfeldig valgt tall i delen. Det valgte tallet bytes bakerst i en arbeidskopi, og så partisjonerer vi som vanlig. Korrekthet er den samme som for Quicksort, fordi pivot står på sin plass etter partisjonen, og resten av argumentet er uendret.")}</div>
             <QsRandSim />
 <div className="rule"><b>Korrekthet (løkkeinvarianten i PARTITION):</b> {rt("Til enhver tid gjelder: $A[p..i] \\le x$, $A[i+1..j-1] > x$, og $A[r] = x$. Når løkken er ferdig, står pivot på plass $q = i + 1$, med alt til venstre $\\le x$ og alt til høyre $> x$. Quicksort sorterer så begge delene rekursivt, og da er $A[p..r]$ sortert. (CLRS 7.1, s. 184–185.)")}</div>
-            <div className="rule"><b>Styrker og svakheter:</b> {rt("Begge sorterer på stedet, og er ofte raskest i praksis. Vanlig Quicksort har et fast verste input, for eksempel sortert input, som gir $\\Theta(n^2)$ hver gang. Randomized-Quicksort har ikke noe fast verste input, og forventet tid er $\\Theta(n\\lg n)$ for alle input. Svakheten er at verste tilfelle $\\Theta(n^2)$ fortsatt er mulig, men svært lite sannsynlig.")}</div>
+            <div className="rule"><b>Styrker og svakheter:</b> {rt("Begge sorterer på stedet, og er ofte raskest i praksis. Vanlig Quicksort har et fast verste input, for eksempel sortert input, som gir $\\Theta(n^2)$ hver gang. Med ulike nøkler har Randomized-Quicksort forventet tid $\\Theta(n\\lg n)$. Uheldige pivotvalg kan fortsatt gi $\\Theta(n^2)$.")}</div>
             <div className="rule"><b>Like elementer:</b> {rt("Hvis alle tallene er like, er ingen av dem større enn pivoten. Da setter partisjonen alle i venstre del, og pivoten står til slutt bakerst. Delene blir $n - 1$ og $0$, uansett hvilket tall som er pivot. Randomisering hjelper derfor ikke: alle valg gir samme deling, så verste tilfelle $\\Theta(n^2)$ er fortsatt mulig.")}</div>
             <h3>{rt("Kjøretid")}</h3>
             <Eks tittel={"Utregning: verste og beste tilfelle"}>
@@ -935,12 +935,12 @@ export const LECTURE3 = {
 
             <h3>Algoritmer</h3>
             <table className="tab">
-              <thead><tr><th>Algoritme</th><th><span style={{ color: "#16a34a" }}>Beste</span></th><th><span style={{ color: "#7c3aed" }}>Gjennomsnittlig</span></th><th><span style={{ color: "#dc2626" }}>Verste</span></th></tr></thead>
+              <thead><tr><th>Algoritme</th><th><span style={{ color: "#16a34a" }}>Beste</span></th><th><span style={{ color: "#7c3aed" }}>Gjennomsnittlig / forventet</span></th><th><span style={{ color: "#dc2626" }}>Verste</span></th></tr></thead>
               <tbody>
                 <tr><td><b>Bisect</b></td><td>{T("\\Theta(1)")}</td><td>{T("\\Theta(\\lg n)")}</td><td>{T("\\Theta(\\lg n)")}</td></tr>
                 <tr><td><b>Merge-Sort</b></td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td></tr>
                 <tr><td><b>Quicksort</b></td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n^2)")}</td></tr>
-                <tr><td><b>Randomized-Quicksort</b></td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n^2)")}</td></tr>
+                <tr><td><b>Randomized-Quicksort</b></td><td>{T("\\Theta(n\\lg n)")}</td><td>{T("\\Theta(n\\lg n)")} (forventet med ulike nøkler)</td><td>{T("\\Theta(n^2)")}</td></tr>
               </tbody>
             </table>
 
@@ -989,7 +989,7 @@ export const LECTURE3 = {
                 <tr><td><b>Bisect</b></td><td>{rt("sortert tabell $A$ og verdi $v$. Output: plassen til $v$, eller NIL")}</td><td>{rt("$A$ må være sortert")}</td><td>{rt("hver sammenligning halverer intervallet, og $v$ er i det som er igjen hvis den finnes")}</td><td>{rt("$\\Theta(\\lg n)$ verste tilfelle, men krever sortert input")}</td></tr>
                 <tr><td><b>Merge-Sort</b></td><td>{rt("tabell $A$ med $n$ tall. Output: $A$ sortert stigende")}</td><td>ingen</td><td>{rt("flettingen tar alltid det minste av de gjenværende, så etter flettingen er delen sortert")}</td><td>{rt("stabil, $\\Theta(n\\lg n)$ alltid, men trenger $\\Theta(n)$ hjelpeplass")}</td></tr>
                 <tr><td><b>Quicksort</b></td><td>{rt("tabell $A$ med $n$ tall. Output: $A$ sortert stigende")}</td><td>ingen</td><td>{rt("etter partisjonen står pivot på sin endelige plass, med mindre til venstre og større til høyre")}</td><td>{rt("in-place, ikke stabil, raskt i praksis, men $\\Theta(n^2)$ verste tilfelle")}</td></tr>
-                <tr><td><b>Randomized-Quicksort</b></td><td>{rt("samme som Quicksort")}</td><td>{rt("ingen, men pivot velges tilfeldig")}</td><td>{rt("samme som Quicksort")}</td><td>{rt("forventet $\\Theta(n\\lg n)$ for alle input, men verste tilfelle $\\Theta(n^2)$ er fortsatt mulig")}</td></tr>
+                <tr><td><b>Randomized-Quicksort</b></td><td>{rt("samme som Quicksort")}</td><td>{rt("uniformt tilfeldig pivot, ulike nøkler for forventningsgrensen")}</td><td>{rt("samme som Quicksort")}</td><td>{rt("forventet $\\Theta(n\\lg n)$ med ulike nøkler. Med bare like nøkler tar alle kjøringer $\\Theta(n^2)$")}</td></tr>
               </tbody>
             </table>
 
