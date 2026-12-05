@@ -81,7 +81,9 @@ export const FlashcardTopicSections = ({ subjectId, groups, progress, lectureGro
       )?.topicId,
       allCards: flashcards,
     })),
-    ...topicRows.filter(({ allCards }) => allCards.length === 0 || allCards.some(({ id }) => !lectureCardIds.has(id))),
+    ...topicRows.filter(({ allCards }) =>
+      (subjectId !== "tdt4120" && allCards.length === 0) || allCards.some(({ id }) => !lectureCardIds.has(id)),
+    ),
   ];
 
   if (isLoading && rows.length === 0) {

@@ -11,6 +11,7 @@ import { BISECT_ITERATIVE_LINES } from "../../../data/tdt4120-forelesninger/fore
 import { SELECT_LINES } from "../../../data/tdt4120-forelesninger/forelesning-04/lec4";
 import { SimBucket, SimRandSelect } from "../../../data/tdt4120-forelesninger/forelesning-04/lec4-simuleringer";
 import { REC_ACT_CODE } from "../../../data/tdt4120-forelesninger/forelesning-07/lec7";
+import { FirstChildNextSibling } from "../../../data/tdt4120-forelesninger/forelesning-05/lec5-trebegreper";
 import { SimTreeSucc } from "../../../data/tdt4120-forelesninger/forelesning-05/lec5-gjennomgang-sim";
 import { SimHeapsort, SimMaxHeapify } from "../../../data/tdt4120-forelesninger/forelesning-05/lec5-simuleringer";
 import { SimRodMemo, SimRodRecursion } from "../../../data/tdt4120-forelesninger/forelesning-06/lec6-rod";
@@ -45,10 +46,10 @@ function procedure(lines: readonly Line[], name?: string) {
   return lines.slice(start, end === -1 ? undefined : end);
 }
 
-function simulation(Component: ComponentType): Simulation {
+function simulation(Component: ComponentType, note?: string): Simulation {
   return function EmbeddedLectureSimulation({ showCode }) {
     return <SimulationPresentation.Provider value={{ showCode, showExplanation: false }}>
-      <div className="fl-root"><Component /></div>
+      <div className="fl-root">{note && <p>{note}</p>}<Component /></div>
     </SimulationPresentation.Provider>;
   };
 }
@@ -66,6 +67,7 @@ function set(slugs: string, value: Aids) {
 function fromBank(slugs: string, name: string, options: {
   procedure?: string;
   showSimulation?: boolean;
+  simulationNote?: string;
   example?: ComponentType;
   active?: string[];
 } = {}) {
@@ -83,7 +85,7 @@ function fromBank(slugs: string, name: string, options: {
 
   set(slugs, {
     Pseudocode: selected?.length ? codeWindow(selected) : undefined,
-    Simulation: Component ? simulation(Component) : undefined,
+    Simulation: Component ? simulation(Component, options.simulationNote) : undefined,
     analysisLines: active,
     analysisLabel: lineNumbers.length ? `Linje ${lineNumbers.join(", ")}` : undefined,
   });
@@ -155,7 +157,17 @@ fromBank("bucket-sort-average", "Bucket-Sort", { showSimulation: true });
 fromBank("bucket-sort-worst", "Bucket-Sort", { example: () => <SimBucket worst /> });
 fromBank("randomized-select-expected", "Randomized-Select", { showSimulation: true });
 fromBank("randomized-select-worst", "Randomized-Select", { example: () => <SimRandSelect worst /> });
-set("select select-smallest", { Pseudocode: codeWindow(slideCode("Select(A, p, r, i)", SELECT_LINES)), analysisLines: ["10", "12", "13", "18", "19"] });
+set("select", { Pseudocode: codeWindow(slideCode("Select(A, p, r, i)", SELECT_LINES)), analysisLines: ["10", "12", "13", "18", "19"] });
+
+set("select-smallest", {
+  Pseudocode: codeWindow(slideCode("K-SMALLEST(A, n, k)", [
+    "t = Select(A, 1, n, k)",
+    "for i = 1 to n",
+    "  if A[i] ≤ t",
+    "    output A[i]",
+  ])),
+  analysisLines: ["1", "2"],
+});
 
 // 5 · Rotfaste trestrukturer
 fromBank("max-heapify-best", "MAX-HEAPIFY", { example: () => <SimMaxHeapify best /> });
@@ -185,19 +197,88 @@ fromBank("bottom-up-cut-rod", "Stavkapping (Rod-Cutting)", { showSimulation: tru
 fromBank("print-cut-rod-solution rod-reconstruction", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)");
 fromBank("lcs-length", "LCS-Length (lengste felles delsekvens)", { showSimulation: true });
 fromBank("print-lcs", "PRINT-LCS", { showSimulation: true });
-fromBank("knapsack-recursive knapsack-memoized", "Knapsack (rekursiv)");
+fromBank("knapsack-recursive", "Knapsack (rekursiv)");
+set("knapsack-memoized", {
+  Pseudocode: codeWindow(slideCode("MEMO-KNAPSACK(i, j)", [
+    "if (i, j) in cache",
+    "  return cache[i, j]",
+    "if i == 0",
+    "  result = 0",
+    "else",
+    "  result = Memo-Knapsack(i − 1, j)",
+    "  if w[i] ≤ j",
+    "    result = max(result, Memo-Knapsack(i − 1, j − w[i]) + v[i])",
+    "cache[i, j] = result",
+    "return result",
+  ])),
+  analysisLines: ["1", "9"],
+});
 fromBank("knapsack-bottom-up", "0-1 ryggsekk (Knapsack)", { showSimulation: true });
+fromBank("subset-sum-table", "0-1 ryggsekk (Knapsack)", {
+  showSimulation: true,
+  simulationNote: "For SUBSET-SUM bruker du samme tabellalgoritme med vekt lik verdi for hvert tall og kapasitet lik målet.",
+});
+fromBank("knapsack-reconstruct", "Hent ut gjenstandene (0-1 ryggsekk)", {
+  showSimulation: true,
+  active: ["t2", "t3", "t6"],
+});
 fromBank("greedy-activity-selector", "Aktivitetsutvelgelse", { showSimulation: true });
 fromBank("activity-sort", "Aktivitetsutvelgelse");
 set("recursive-activity-selector", { Pseudocode: codeWindow(REC_ACT_CODE), analysisLines: ["1", "2", "5"] });
 fromBank("huffman", "Huffman-koding", { showSimulation: true });
 fromBank("decode-pfc", "Decode-PFC", { showSimulation: true });
 
+fromBank("bst-height-search", "Tree-Search (iterativ og rekursiv)", {
+  procedure: "ITERATIVE-TREE-SEARCH",
+  showSimulation: true,
+  simulationNote: "Simuleringen viser ett søk. Forventningen i analysen gjelder høyden over tilfeldig bygde trær.",
+});
+set("rooted-tree-children", {
+  Pseudocode: codeWindow(slideCode("Visit-Children(u)", [
+    "v = u.left-child",
+    "while v ≠ NIL",
+    "    besøk v",
+    "    v = v.right-sibling",
+  ])),
+  Simulation: simulation(FirstChildNextSibling),
+  analysisLines: ["1", "2", "4"],
+});
+
 // 8, 9 og 10 · Traversering, spenntrær og korteste veier
-fromBank("bfs-list all-pairs-bfs", "BFS (bredde-først-søk)", { showSimulation: true });
+const bfs = "BFS (bredde-først-søk)";
+fromBank("bfs-list", bfs, { showSimulation: true });
+fromBank("bfs-list-best", bfs);
+fromBank("all-pairs-bfs", bfs, {
+  showSimulation: true,
+  simulationNote: "Simuleringen viser ett BFS-kall. Algoritmen kjører dette én gang fra hver node.",
+});
+set("all-pairs-bfs", {
+  ...aids.get("runtime-all-pairs-bfs"),
+  Pseudocode: codeWindow(slideCode("All-Pairs-BFS(G)", [
+    "for hver node s ∈ G.V",
+    "    kjør BFS(G, s) og lagre avstandene fra s",
+  ])),
+  analysisLines: ["1", "2"],
+  analysisLabel: "Linje 1–2",
+});
 const dfs = "DFS og DFS-Visit (dybde-først-søk)";
 fromBank("dfs-list", dfs, { showSimulation: true });
 fromBank("dfs-visit", dfs, { procedure: "DFS-Visit", showSimulation: true });
+set("dfs-stack", {
+  Pseudocode: codeWindow(slideCode("DFS-Stack(G)", [
+    "marker alle noder som ubesøkt",
+    "for hver fortsatt ubesøkt node s",
+    "    marker s og legg (s, første nabo) på stakken",
+    "    while stakken ikke er tom",
+    "        les rammen øverst",
+    "        if rammen har en nabo v igjen",
+    "            flytt rammens peker til neste nabo",
+    "            if v er ubesøkt",
+    "                marker v og legg (v, første nabo) på stakken",
+    "        else fjern rammen fra stakken",
+  ])),
+  analysisLines: ["2", "7", "9", "10"],
+});
 fromBank("print-path", "PRINT-PATH (sti fra π)", { showSimulation: true });
 fromBank("topological-sort", "Topological-Sort", { showSimulation: true });
 fromBank("strongly-connected-components", "Strongly-Connected-Components", { showSimulation: true });
@@ -215,7 +296,10 @@ fromBank("prim-fibonacci", "MST-Prim");
 fromBank("relax", "RELAX", { showSimulation: true });
 fromBank("bellman-ford", "Bellman-Ford", { showSimulation: true });
 fromBank("dag-shortest-paths", "DAG-Shortest-Paths", { showSimulation: true });
-fromBank("dijkstra-binary dijkstra-binary-reachable", "Dijkstra", { showSimulation: true });
+fromBank("dijkstra-binary dijkstra-binary-reachable", "Dijkstra", {
+  showSimulation: true,
+  simulationNote: "Eksemplet viser uttaksrekkefølgen og relaksjonene. Køen er vist i sortert rekkefølge uten haugsteg.",
+});
 fromBank("dijkstra-fibonacci", "Dijkstra");
 
 // 11 og 12 · Matrisealgoritmer og maks-flyt
@@ -225,13 +309,27 @@ fromBank("print-all-pairs", "PRINT-ALL-PAIRS-SHORTEST-PATH", { showSimulation: t
 fromBank("residual-network", "Restnett og forøkende sti", { showSimulation: true });
 fromBank("ford-fulkerson", "Ford-Fulkerson-Method og Ford-Fulkerson", { showSimulation: true });
 fromBank("ford-fulkerson-rational", "Ford-Fulkerson-Method og Ford-Fulkerson");
-fromBank("edmonds-karp augmenting-path", "Edmonds-Karp", { showSimulation: true });
+fromBank("edmonds-karp", "Edmonds-Karp", { showSimulation: true });
+fromBank("augmenting-path", bfs, {
+  simulationNote: "Simuleringen viser BFS. For å finne én forøkende sti kjøres det på restkantene med positiv restkapasitet.",
+  showSimulation: true,
+});
 fromBank("min-cut", "Minimalt snitt (maks-flyt/min-snitt)", { showSimulation: true });
 fromBank("bipartite-matching", "Bipartitt matching med maks-flyt", { showSimulation: true });
 
 // 13 og 14 · Verifikasjon og terskelsøk
 fromBank("verify-short-path", "VERIFY-SHORT-PATH", { example: () => <N13VerifySim validOnly />, active: ["5", "6"] });
-set("verify-long-path", { Pseudocode: codeWindow(slideCode("VERIFY-LONG-PATH(G, u, v, k; p, n)", N13_VERIFY_LONG)), analysisLines: ["5", "6"] });
+set("verify-long-path", {
+  Pseudocode: codeWindow([
+    ...slideCode("VERIFY-LONG-PATH(G, u, v, k; p, n)", N13_VERIFY_LONG),
+    { hdr: true, t: "Tillegg for enkel sti: kjør denne sjekken før lysarkkoden" },
+    { n: "S1", t: "seen = ∅" },
+    { n: "S2", t: "for i = 1 to n" },
+    { n: "S3", t: "  if p[i] in seen: return FALSE" },
+    { n: "S4", t: "  add p[i] to seen" },
+  ]),
+  analysisLines: ["5", "6", "S2", "S3"],
+});
 fromBank("find-shortest-path", "Søk vha. beslutning (FIND-PATH)", { procedure: "FIND-SHORTEST-PATH", active: ["1", "2"] });
 fromBank("weighted-threshold-search", "Søk vha. beslutning (FIND-PATH)", { procedure: "FIND-SHORTEST-WEIGHTED-PATH" });
 

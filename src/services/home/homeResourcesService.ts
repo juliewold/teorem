@@ -1,3 +1,4 @@
+import { activeTdt4120CardIds } from "../../data/flashcards/tdt4120StudyPlan";
 import { supabase } from "../../lib/supabase";
 import { getVideosBySubject, type DatabaseVideo } from "../media/videosService";
 
@@ -40,9 +41,11 @@ async function getHomePdfs(subjectId: string): Promise<HomePdfMetadata[]> {
 }
 
 async function countWeeklyFlashcards(subjectId: string, weekStart: string): Promise<number> {
-  const { count, error } = await supabase.from("flashcards")
+  const query = supabase.from("flashcards")
     .select("id", { count: "exact", head: true })
     .eq("subject_id", subjectId).gte("created_at", weekStart);
+  if (subjectId === "tdt4120") query.in("id", activeTdt4120CardIds);
+  const { count, error } = await query;
   if (error) throw error;
   return count ?? 0;
 }

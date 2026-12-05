@@ -17,9 +17,9 @@ const { runtimeCards } = await load("src/components/flashcards/Tdt4120LearningAi
 const cards = runtimeStudyPlan.map(([id], rank) => ({ id, rank }));
 const rank = (card) => card.rank;
 
-test("all 157 study-plan entries identify distinct cards and cover all lectures", () => {
-  assert.equal(cards.length, 157);
-  assert.equal(new Set(cards.map(({ id }) => id)).size, 157);
+test("all 162 study-plan entries identify distinct cards and cover all lectures", () => {
+  assert.equal(cards.length, 162);
+  assert.equal(new Set(cards.map(({ id }) => id)).size, 162);
   assert.equal(new Set(runtimeStudyPlan.map(([, lecture]) => lecture)).size, 15);
   const lectures = new Map(runtimeCards.map(({ id, lecture }) => [id, lecture]));
   for (const [id, lecture] of runtimeStudyPlan) assert.equal(lectures.get(id), lecture);
@@ -29,7 +29,7 @@ test("each order obeys each length and removes duplicate IDs", () => {
   for (const order of ["practice", "random", "curriculum"]) {
     for (const length of [10, 20, 30, "all"]) {
       const session = orderFlashcardsForPractice([...cards, cards[0]], new Map(), length, order, rank);
-      assert.equal(session.length, length === "all" ? 157 : length);
+      assert.equal(session.length, length === "all" ? 162 : length);
       assert.equal(new Set(session.map(({ id }) => id)).size, session.length);
       if (order === "curriculum") assert.deepEqual(session, cards.slice(0, session.length));
     }

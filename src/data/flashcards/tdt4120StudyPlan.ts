@@ -94,6 +94,8 @@ export const runtimeStudyPlan = [
   ["17935a68-ca58-5123-f37c-510b7817da76", "5", "extended"], // random-bst-search
   ["3694138f-9391-2048-8738-7a49546701c0", "5", "advanced"], // heap-selection-sort
   ["f83b79e7-c518-8d43-4a4b-8418a61596cc", "5", "advanced"], // tree-insert-expected
+  ["8e5fcf8b-4c16-4876-273f-efeebdc7de16", "5", "extended"], // bst-height-search
+  ["7030f187-8fc8-9e71-191e-fc6e9416715c", "5", "extended"], // rooted-tree-children
   // Forelesning 6
   ["05bea944-2571-0bb5-2603-8f3af03a6898", "6", "core"], // cut-rod
   ["049714a6-6004-6536-56b3-743eaf883d8e", "6", "core"], // memoized-cut-rod
@@ -106,6 +108,7 @@ export const runtimeStudyPlan = [
   ["37dfec85-c0ce-360f-a153-0dd2c7b9c620", "6", "core"], // knapsack-recursive
   ["5a30c18d-c350-7d38-ca53-d479a3a79a58", "6", "extended"], // knapsack-memoized
   ["528509d8-318e-bb7c-320e-451d7b786329", "6", "core"], // knapsack-bottom-up
+  ["9cfb0c0b-fa6b-bedb-45c1-559aee0062d5", "6", "extended"], // knapsack-reconstruct
   // Forelesning 7
   ["f431aef9-74cc-f216-64ee-c9a1a1764bd7", "7", "extended"], // recursive-activity-selector
   ["acf8a97c-3f7c-a731-e5ec-7674b2e87656", "7", "core"], // greedy-activity-selector
@@ -125,6 +128,8 @@ export const runtimeStudyPlan = [
   ["df3ffee5-0bcb-665f-00c9-94f0ee1c90f5", "8", "core"], // topological-sort
   ["71185ebd-6706-d969-13c5-3b99ae7c2e81", "8", "core"], // strongly-connected-components
   ["c993910c-44f3-cbe5-c91d-7d432ccc46d4", "8", "extended"], // graph-traversal-heap
+  ["01503a39-62f9-02d2-c929-17d5ecb9ec1c", "8", "extended"], // dfs-stack
+  ["2b4fe149-4243-58b8-317a-965e8ecc7c69", "8", "extended"], // bfs-list-best
   // Forelesning 9
   ["cccda9b9-a843-4473-ebe6-4ffe306b88e6", "9", "extended"], // make-set
   ["e27dc102-2084-584c-8743-84611e819c6e", "9", "advanced"], // link
@@ -176,8 +181,29 @@ export const runtimeStudyPlan = [
   ["dfbca807-922c-f355-e888-a9c30bb61d14", "14", "core"], // subset-sum-table
 ] as const satisfies readonly (readonly [string, string, FlashcardPriority])[];
 
+// The 2026 practice set keeps the legacy card IDs and ratings in the database.
+const outsideCurriculum = new Set<string>([
+  "d23c93bd-d14d-3a55-90dc-6af57659152e", // verify-clique
+  "a7299bbe-3452-2703-9584-d8a37870943c", // verify-vertex-cover
+  "0f2e9df3-2f6a-47ed-d160-f31d6f2b7fab", // verify-ham-cycle
+  "ab95b2f3-f8f0-8f0f-75ec-6e7dc1d77f2e", // verify-tsp
+  "2467ec18-221d-80fa-fd17-deb61f152e26", // verify-circuit-sat
+  "c8f563b5-c693-4815-d5ca-402d91f1e699", // verify-sat
+  "e18e2595-b12f-cc70-625c-3f0058250e77", // verify-3cnf-sat
+  "a1889472-5251-3459-8d1e-dbbf70384d72", // verify-subset-sum
+]);
+
+export const activeTdt4120CardIds = runtimeStudyPlan
+  .filter(([id, lecture]) => lecture !== "2a" && lecture !== "2b" && !outsideCurriculum.has(id))
+  .map(([id]): string => id);
+
+const activeIds = new Set(activeTdt4120CardIds);
+export function isActiveFlashcard(subjectId: string, cardId: string): boolean {
+  return subjectId !== "tdt4120" || activeIds.has(cardId);
+}
+
 export const runtimeStudyMetadata = new Map(
-  runtimeStudyPlan.map(([id, lecture, priority], rank) => [
-    id as string, { lecture, priority, rank },
-  ]),
+  runtimeStudyPlan.flatMap(([id, lecture, priority], rank) =>
+    activeIds.has(id) ? [[id as string, { lecture, priority, rank }] as const] : [],
+  ),
 );

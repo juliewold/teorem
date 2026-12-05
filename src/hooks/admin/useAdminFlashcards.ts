@@ -175,7 +175,7 @@ export const useAdminFlashcards = () => {
 
   // State is only set inside promise callbacks, so the mount effect can call this safely.
   const loadUploadedFlashcards = useCallback((isCurrent: () => boolean = () => true) =>
-    Promise.all(subjects.map((subject) => getFlashcardsBySubject(subject.id)))
+    Promise.all(subjects.map((subject) => getFlashcardsBySubject(subject.id, { includeInactive: true })))
       .then((flashcardsBySubject) => {
         const allUploadedFlashcards = flashcardsBySubject
           .flat()

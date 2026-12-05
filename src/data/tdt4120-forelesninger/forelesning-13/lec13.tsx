@@ -268,6 +268,7 @@ export const LECTURE13 = {
             <p>{rt("En verifikasjonsalgoritme tar inn instansen og et [[blue:sertifikat]], og svarer ja eller nei. Sertifikatet har polynomisk lengde. En ja-instans har minst ett sertifikat som godtas. For en nei-instans må alle forslag avvises.")}</p>
             <PseudoBlock title="VERIFY-SHORT-PATH(G, u, v, k; p, n) (lysark 89 og 115)" lines={N13_VERIFY_SHORT} />
             <PseudoBlock title="VERIFY-LONG-PATH(G, u, v, k; p, n) (lysark 115)" lines={N13_VERIFY_LONG} />
+            <p>{rt("For lengste enkle vei må verifikatoren også avvise gjentatte noder. Lysarket viser bare kontrollen av kanter, endepunkter og lengde.")}</p>
             <div className="warn">{rt("For LONG-PATH må stien være enkel. Utvid sjekken i lysarket med å avvise gjentatte noder, for eksempel med en tabell over hvilke noder som er sett. En lang rute med gjentakelser er ikke et gyldig sertifikat.")}</div>
             <p>{rt("Det er like lett å verifisere en lang sti som en kort sti. De fleste problemer av praktisk betydning er av denne typen.")}</p>
             <ExamSection ids={["e22a-8", "o2b-4"]} title="Eksamensoppgaver: sertifikater og verifisering" />
