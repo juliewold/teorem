@@ -232,10 +232,11 @@ const KT: Record<string, string[][]> = {
   "CIRCUIT-SAT": [
     ["Ingen kjent polynomisk", "NP-komplett", ""]],
   "Søk vha. beslutning (FIND-PATH)": [
-    ["Antall kall", "$\\Theta(V)$", "beslutningen kalles én gang per mulig lengde $k$"],
-    ["Med polynomisk beslutning", "$\\Theta(V) \\cdot T_{\\text{beslutning}}$", "tiden for beslutningen ganger antall kall"]],
+    ["Lineært terskelsøk", "$O(V\\cdot T)$", "Opptil $V$ terskler med ett Find-Path-kall i tid $T$ per terskel."],
+    ["Binærsøk på heltallsvekter", "$O(\\lg(1+U))$ kall", "Med ikke-negative heltallsvekter og positiv øvre grense $U$ halveres intervallet for hvert kall."],
+  ],
   "VERIFY-SHORT-PATH": [
-    ["Sjekke sertifikatet", "$O(n)$", "$n$ er antall noder i stien. Sjekken går kant for kant."]],
+    ["Verste fall", "$\\Theta(n)$", "$n-1$ kantoppslag når sertifikatet består alle testene, med konstant tid per oppslag."]],
   "CLIQUE (klikk)": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
     ["Sjekke sertifikatet", "$\\binom{k}{2}$ kantoppslag", "en klikk med $k$ noder har $\\binom{k}{2}$ kanter"]],
@@ -320,7 +321,7 @@ export const VARIABLER = {
   "Fraksjonell ryggsekk (kontinuerlig)": "$n$ = antall gjenstander",
   "Huffman-koding": "$n$ = antall ulike symboler i alfabetet",
   "Decode-PFC": "$n$ = antall bit i den kodede teksten",
-  "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $w$ = største vekt, $k$ = lengden vi leter etter",
+  "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $T$ = tid per Find-Path-kall, $U$ = øvre grense for stivekten",
   "VERIFY-SHORT-PATH": "$n$ = antall noder i stien",
   "CLIQUE (klikk)": "$k$ = størrelsen på klikken",
   "SUBSET-SUM": "$n$ = antall tall, $t$ = summen vi leter etter",
