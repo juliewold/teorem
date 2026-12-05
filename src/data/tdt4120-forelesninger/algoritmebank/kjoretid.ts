@@ -242,13 +242,13 @@ const KT: Record<string, string[][]> = {
     ["Sjekke sertifikatet", "$\\binom{k}{2}$ kantoppslag", "en klikk med $k$ noder har $\\binom{k}{2}$ kanter"]],
   "SUBSET-SUM": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
-    ["Tabell (pseudopolynomisk)", "$O(nt)$", "$t$ er summen vi leter etter"]],
+    ["Tabell (pseudopolynomisk)", "$O(nt)$", "Ikke-negative heltall og positivt mål $t$. Én rad per tall og én kolonne per sum til $t$."]],
   "VERTEX-COVER": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
-    ["Sjekke sertifikatet", "polynomisk", "$k$ noder og $|E|$ kanter"]],
+    ["Sjekke sertifikatet", "polynomisk", "Skann kantlista i $\\Theta(1+E)$ tid etter at de valgte nodene er markert."]],
   "HAM-CYCLE": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
-    ["Sjekke sertifikatet", "polynomisk", "rekkefølgen av nodene sjekkes kant for kant"]],
+    ["Sjekke sertifikatet", "polynomisk", "$\\Theta(V)$ med nabomatrise og en tabell for besøkte noder."]],
   "SAT": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
     ["Sjekke sertifikatet", "polynomisk", "tilordningen evalueres"]],
@@ -257,7 +257,7 @@ const KT: Record<string, string[][]> = {
     ["Sjekke sertifikatet", "polynomisk", "tilordningen evalueres"]],
   "TSP": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
-    ["Sjekke sertifikatet", "polynomisk", "rundturen summeres"]],
+    ["Sjekke sertifikatet", "polynomisk", "$\\Theta(V)$ oppslag og addisjoner med vektmatrise, inkludert returkanten. Heltallsaritmetikken tar polynomisk tid i bitlengden."]],
   "Binært ryggsekkproblem": [
     ["Ingen kjent polynomisk", "NP-hardt", ""],
     ["Tabell (pseudopolynomisk)", "$\\Theta(nW)$", "ikke polynomisk når $W$ er skrevet i binær"]],

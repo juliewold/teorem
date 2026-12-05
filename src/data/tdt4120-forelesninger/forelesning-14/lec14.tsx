@@ -507,7 +507,7 @@ export const N14_SAT_STEPS = [
   { eq: "$y_1 \\leftrightarrow (y_2 \\wedge \\neg x_2)$ og $y_2 \\leftrightarrow (y_3 \\vee y_4)$", txt: "Roten og ∨-noden. De grønne nodene er ferdige." },
   { eq: "$y_3 \\leftrightarrow (x_1 \\to x_2)$ og $y_4 \\leftrightarrow \\neg y_5$", txt: "Implikasjonen og negasjonen. Nå har vi fire av de seks likhetene." },
   { eq: "$y_5 \\leftrightarrow (y_6 \\vee x_4)$ og $y_6 \\leftrightarrow (\\neg x_1 \\leftrightarrow x_3)$", txt: "De siste to likhetene. Hver har høyst tre variabler." },
-  { eq: "Hver likhet blir CNF med sannhetstabell", txt: "Eksempel: $y_1 \\leftrightarrow (y_2 \\wedge \\neg x_2)$ gir $(\\neg y_1 \\vee y_2)$, $(\\neg y_1 \\vee \\neg x_2)$ og $(y_1 \\vee \\neg y_2 \\vee x_2)$. Ledd med to literaler får en hjelpevariabel $p$, som kan være både $0$ og $1$. Da er $\\varphi'$ i 3-CNF, og $\\varphi$ er sann nøyaktig når $\\varphi'$ er sann.", final: true }
+  { eq: "Hver likhet blir CNF med sannhetstabell", txt: "Eksempel: $y_1 \\leftrightarrow (y_2 \\wedge \\neg x_2)$ gir $(\\neg y_1 \\vee y_2)$, $(\\neg y_1 \\vee \\neg x_2)$ og $(y_1 \\vee \\neg y_2 \\vee x_2)$. Erstatt hvert toklausulledd $L$ med $(L\\vee p)\\wedge(L\\vee\\neg p)$. Krev også $y_1=1$: en enhetsklausul $y_1$ kan utvides med to nye variabler og alle fire fortegnsvalg. Da er den nye formelen tilfredsstillbar akkurat når den gamle er det.", final: true }
 ];
 
 export function N14SatStepper() {
@@ -1226,7 +1226,7 @@ export const LECTURE14 = {
               "Grafen $G$ med klikken $\\{1, 2, 4, 5\\}$ for $k = 4$.",
               "Komplementgrafen $\\bar{G}$: der $G$ har en kant, har $\\bar{G}$ ingen, og omvendt. Vi setter $k' = |V| - k$.",
               "Grafen $\\bar{G}$ og målet $k' = 2$.",
-              "Ja ⇒: en klikk i $G$ er en uavhengig mengde i $\\bar{G}$, og nodene utenfor den dekker alle kantene i $\\bar{G}$. Ja ⇐: samme argument i motsatt retning.",
+              "Ja ⇒: en klikk i $G$ er en uavhengig mengde i $\\bar{G}$, og nodene utenfor den dekker alle kantene i $\\bar{G}$. Ja ⇐: nodene utenfor et dekk med høyst $|V|-k$ noder er minst $k$ uavhengige noder i komplementet. De er parvis naboer i $G$.",
               "Komplementet bygges på $O(|V|^2)$ tid.",
               "VERTEX-COVER er NP-komplett: i NP, og CLIQUE reduserer til det."
             ]} />
@@ -1244,13 +1244,13 @@ export const LECTURE14 = {
             <p className="small muted">{rt("Samme graf som forelesning 13. En hamiltonsykel besøker hver node én gang og kommer tilbake til start. En sti stopper uten å komme tilbake.")}</p>
             <N14CycleCompareFig />
             <div className="rule"><b>HAM-CYCLE:</b> {rt("instans: en urettet graf. Spørsmål: finnes en sykel som besøker hver node nøyaktig én gang?")}</div>
-            <div className="rule"><b>Sertifikat:</b> {rt("en rekkefølge av nodene. Vi sjekker at etterfølgende noder, også siste og første, er naboer. Dermed er HAM-CYCLE i NP.")}</div>
+            <div className="rule"><b>Sertifikat:</b> {rt("en rekkefølge av nodene. Vi sjekker at hver node forekommer én gang og at etterfølgende noder, også siste og første, er naboer. Dermed er HAM-CYCLE i NP.")}</div>
             <h3>Reduksjon: VERTEX-COVER ≤ HAM-CYCLE</h3>
             <N14VcHamStepper />
             <N14Red navn="VERTEX-COVER ≤ HAM-CYCLE (idé)" rows={[
               "VERTEX-COVER: en graf $G$ og et tall $k$.",
               "Grafen $G$ med målet $k$.",
-              "En widget per kant, med tre måter å gå gjennom den på. En liste per node, av widgetene til kantene ut av noden. $k$ selektornoder.",
+              "En widget per kant, med tre måter å gå gjennom den på. En liste per node, av widgetene til kantene ut av noden. $k$ selektornoder, med $k$ avgrenset av antallet noder.",
               "Grafen $G'$ som består av widgetene, listene og selektorene.",
               "Ja ⇒: et nodedekke med $k$ noder gir en sykel som går gjennom listene til de valgte nodene, og dekker alle widgetene. Ja ⇐: en hamiltonsykel velger én av de tre måtene i hver widget, og det gir et nodedekke med $k$ noder.",
               "Antall widgeter er lik antall kanter, og listene og selektorene er lineære i størrelsen på $G$.",
@@ -1264,7 +1264,7 @@ export const LECTURE14 = {
               "Vi kopierer node 1 til en ny node $1'$ med de samme naboene. Vi spør om det finnes en enkel sti fra 1 til $1'$ med minst $n$ kanter.",
               "Grafen $G'$ med én ekstra node, og målet $k = n$.",
               "Ja ⇒: en hamiltonsykel $1 \\to \\dots \\to 1$ i $G$ blir en sti $1 \\to \\dots \\to 1'$ med $n$ kanter. Ja ⇐: stien besøker alle de $n$ nodene i $G$ én gang, og siste kant går til en nabo av 1, så vi kan lukke sykelen.",
-              "Én ekstra node og de samme kantene, så reduksjonen er lineær.",
+              "Kopier grafen og legg til én kant per nabo av den dupliserte noden. Det tar lineær tid med kantliste.",
               "LONG-PATH er NP-hard (N5). Den er også i NP, så den er NP-komplett."
             ]} />
             <ExamSection title="Eksamensoppgaver: HAM-CYCLE og lengste enkle vei" ids={["e23a-8", "e26a-20", "e24a-8"]} />
@@ -1302,9 +1302,9 @@ export const LECTURE14 = {
         return (
           <div>
             <h3>Et konkret eksempel først</h3>
-            <div className="rule"><b>SUBSET-SUM:</b> {rt("instans: tall $a_1, \\ldots, a_n$ og et mål $t$. Spørsmål: finnes en delmengde med sum $t$?")}</div>
+            <div className="rule"><b>SUBSET-SUM:</b> {rt("instans: en liste med ikke-negative heltall $a_1, \\ldots, a_n$ og et mål $t$. Spørsmål: finnes en delmengde med sum $t$?")}</div>
             <p className="small muted">{rt("Eksempel: $S = \\{1, 2, 4, 7, 9\\}$ og $t = 12$. Svaret er ja, for $1 + 2 + 9 = 12$.")}</p>
-            <div className="rule"><b>Sertifikat:</b> {rt("delmengden. Vi summerer tallene i polynomisk tid. Dermed er SUBSET-SUM i NP.")}</div>
+            <div className="rule"><b>Sertifikat:</b> {rt("indeksene til de valgte tallene. Sjekk at de er gyldige og ulike, og summer tallene i polynomisk tid. Dermed er SUBSET-SUM i NP.")}</div>
             <h3>Reduksjon: 3-CNF-SAT ≤ SUBSET-SUM</h3>
             <p>{rt("Vi antar to enkle ting om formelen (lysark 133–135): ingen ledd inneholder både $x$ og $\\neg x$, og hver variabel står i minst ett ledd.")}</p>
             <div className="rule"><b>Tallene:</b> {rt("hver literal har ett tall. Tallet har et siffer per variabel, og et siffer per ledd. Tallet for $x_i$ har $1$ i sifferet til $x_i$, og $1$ i sifferet til hvert ledd der $x_i$ står. Tallet for $\\neg x_i$ gjør det samme med $\\neg x_i$.")}</div>
@@ -1316,7 +1316,7 @@ export const LECTURE14 = {
               "To tall per variabel ($x_i$ og $\\neg x_i$), og to slakktall per ledd. Målet har $1$ på variabelsifrene og $4$ på leddsifrene.",
               "Mengden $S$ med tallene og målet $t = 1114444$.",
               "Ja ⇒: velg $x_i$ eller $\\neg x_i$ etter tilordningen, og slakk for å fylle opp til 4. Det går hvis minst én literal er sann i hvert ledd. Ja ⇐: sifferet for hver variabel tvinger én av $x_i$ og $\\neg x_i$, og hvert ledd tvinger minst én sann literal.",
-              "Tallene har $n + k$ siffer, og det er $2n + 2k$ tall. Det er polynomisk, men tallene er store.",
+              "Hver kolonne har sum under 10 selv om alle tall velges, så ingen mente blander kolonnene. Det er $2n+2k$ tall med $n+k$ sifre hver. Det er polynomisk, men tallene er store.",
               "SUBSET-SUM er NP-komplett: i NP, og 3-CNF-SAT reduserer til det."
             ]} />
             <div className="warn"><b>Snubletråd:</b> {rt("tallene blir store, og for at reduksjonen skal fungere må vi kunne håndtere dem. Lysark 149 peker på dette: tallene har polynomisk mange siffer, og det er ikke konstant størrelse i RAM-modellen.")}</div>
@@ -1376,7 +1376,7 @@ export const LECTURE14 = {
             <div className="rule"><b>Retning:</b> {rt("hver pil går fra et kjent NPC-problem til et nytt. Kjeden viser at alle problemene er like vanskelige.")}</div>
             <div className="rule"><b>Huskeregel:</b> reduser fra det vanskelige problemet, og sjekk ja og nei i begge retninger.</div>
             <div className="warn"><b>Eksamensfeller:</b> {rt("retningen (reduser fra kjent NPC). Klikk i $G$ gir nodedekke med $|V| - k$, ikke $k$. NP-harde problemer trenger ikke være i NP. $P = NP$ er åpent. Pseudopolynomisk er ikke polynomisk.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("reduksjoner viser bare at problemene er like vanskelige. De sier ingenting om hvor raskt en løsning finnes. Hvis én av dem løses i polynomisk tid, er alle det.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("$A\\le_P B$ betyr at en polynomisk løsning for $B$ gir en polynomisk løsning for $A$. For å slutte motsatt vei trenger vi en reduksjon fra $B$ til $A$. En polynomisk løsning for ett NP-komplett problem gir $P=NP$.")}</div>
           </div>
         );
       }
