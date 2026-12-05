@@ -426,9 +426,22 @@ export const HV = {
     s: ["Kan dekode fortløpende med én nodepeker. Treet må være tilgjengelig for dekoderen."]
   },
   "Reduksjoner (Karp, Cook og Levin)": { h: "Oversetter en instans av X til en instans av Y, slik at svaret blir det samme. Da kan vi bruke en løser for Y til å løse X.", f: ["Reduksjonen er polynomisk."] },
-  "CIRCUIT-SAT": { h: "Spørsmålet er om det finnes en tilordning av inngangene som gir 1 på utgangen. Alle problemer i NP kan reduseres til det.", f: [] },
-  "Søk vha. beslutning (FIND-PATH)": { h: "Bruker et beslutningsproblem til å finne en løsning. Vi bygger stien én node eller én lengde av gangen, og sjekker hvert valg med beslutningen. Binærsøk over vekter gjør det raskere.", f: ["Beslutningsproblemet må kunne løses i polynomisk tid."] },
-  "VERIFY-SHORT-PATH": { h: "Får et sertifikat (stien) og sjekker det: startnode, sluttnode, lengde og at hvert par etter hverandre er en kant. Er alt riktig, er svaret ja.", f: ["Dette er definisjonen av at et problem er i NP."] },
+  "CIRCUIT-SAT": {
+    p: "Input er en kodet boolsk krets uten sykler, med innganger og én utgang. Svar ja akkurat når en tilordning av inngangsbitene gjør utgangen lik 1.",
+    h: "For en foreslått tilordning, evaluer portene i avhengighetsrekkefølge. For kretsen $x\\land\\neg y$ er $(x,y)=(1,0)$ et ja-sertifikat.",
+    k: "Dette gir medlemskap i NP. For NP-hardhet, ta en polynomisk verifikator for et vilkårlig NP-språk. Bygg en krets for beregningen i polynomisk tid, med instansen fast og sertifikatbitene frie. Kretsen kan gi 1 akkurat når verifikatoren godtar et sertifikat."
+  },
+  "Søk vha. beslutning (FIND-PATH)": {
+    p: "Gitt graf, start og mål, finn en sti eller meld at det ikke finnes noen. Terskelvarianten spør om det finnes en sti innenfor en gitt lengde.",
+    h: "En funnet sti svarer ja på tilhørende beslutningsspørsmål. For å bygge en sti fra beslutning, velg en nabo som fortsatt kan nå målet, og fjern nodene som allerede er brukt. Stopp ved målet. For korteste uvektede sti kan tersklene $0,\\ldots,V-1$ prøves.",
+    k: "Et positivt fullføringssvar bevarer muligheten til å nå målet etter neste valg. Fjerning av brukte noder hindrer gjentakelser. For begrenset lengde må fullføringsspørsmålet også bruke gjenværende budsjett.",
+    f: ["Lysarkenes TODO-linjer er skisser. En polynomisk reduksjon teller kall og eget arbeid, selv når beslutningsprosedyren ikke er kjent å være polynomisk."]
+  },
+  "VERIFY-SHORT-PATH": {
+    p: "Gitt en graf, noder $u,v$, en grense $k$ og et ikke-tomt sertifikat med $n$ noder, avgjør om det beskriver en rute fra $u$ til $v$ med høyst $k$ kanter.",
+    h: "Sjekk $n-1\\le k$, riktig start og slutt, og at hvert nabopar er en kant. Eksempel: $u,a,v$ gir to kantoppslag.",
+    k: "Hvis alle testene lykkes, finnes en rute innenfor grensen. Eventuelle sykler kan fjernes uten å øke antall kanter. Et avvist sertifikat forkaster bare det forslaget."
+  },
   "CLIQUE (klikk)": { h: "Ser etter k noder der alle parene er koblet med kant. Sertifikatet er selve klikken, og den kan sjekkes raskt.", f: [] },
   "SUBSET-SUM": { h: "Ser etter en delmengde som gir summen t. En tabell over mulige summer løser det i $O(nt)$, men det er ikke polynomisk i antall bit.", f: [] },
   "VERTEX-COVER": { h: "Ser etter k noder som dekker alle kantene, det vil si at hver kant har minst ett endepunkt i settet.", f: [] },

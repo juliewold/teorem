@@ -2241,8 +2241,8 @@ export const runtimeCards: readonly RuntimeCard[] = [
     example: "s → a → b → t",
     caption: "Et sertifikat med fire noder må ha minst terskelens antall kanter.",
     steps: [
-      "Sjekk endepunktene og lengdekravet.",
-      "For et sertifikat som passerer, må alle $n-1$ nabopar slås opp.",
+      "Sjekk endepunktene og lengdekravet. For LONG-PATH må du også avvise gjentatte noder.",
+      "Alle $n-1$ nabopar slås opp. Med konstant oppslagstid i et sett kan du samtidig sjekke om noden er sett før.",
     ],
     work: "$1+(n-1)\\cdot\\Theta(1)$",
   },
