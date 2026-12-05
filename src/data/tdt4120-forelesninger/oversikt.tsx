@@ -1,5 +1,6 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
+import { LectureTopicLink } from "../../components/progress/LectureTopicProgress/LectureTopicProgress";
 import { getLectures } from "./registry";
 import { LAERINGSMAL_PER_FORELESNING } from "./laeringsmal";
 import { FL_BASE } from "./routes";
@@ -104,13 +105,23 @@ export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", 
 
 // Standard for oversiktssiden (fra forelesning 4): læringsmålene fra pensumheftet, med original ordlyd, nummer og
 // prioritet (!), og en lenke til temaet der målet undervises. Temaoversikten er ikke gjentatt.
-function GoalOverview({ o, L, base, lecKey }) {
+function GoalOverview({ o, L, base, lecKey, getProgress, error }) {
   const titleOf = id => { const t = L.themes.find(x => x.id === id); return t ? t.title : ""; };
   const goals = LAERINGSMAL_PER_FORELESNING[lecKey] || [];
   return (
     <div>
       {o.intro && <p className="lead" style={{ marginTop: 6 }}>{o.intro}</p>}
       {o.showQ && o.q && <div className="rule"><b>Spørsmålet vi svarer på:</b> {o.q}</div>}
+      <h3>Temaene i forelesningen</h3>
+      {error && <p className="lecture-progress-error" role="alert">{error}</p>}
+      <div className="lecture-topic-cards">
+        {L.themes.map(topic => (
+          <LectureTopicLink key={topic.id} href={base + "/" + topic.id} className="lecture-topic-card"
+            progress={getProgress(topic.id)}>
+            {topic.numbered === false ? topic.title : topic.id + ". " + topic.title}
+          </LectureTopicLink>
+        ))}
+      </div>
       <h3>Læringsmål (pensumheftet 2026)</h3>
       <table className="tab goals">
         <colgroup><col style={{ width: "4.5rem" }} /><col /><col style={{ width: "11rem" }} /></colgroup>
@@ -133,11 +144,11 @@ function GoalOverview({ o, L, base, lecKey }) {
 }
 
 // Oversikten er temaene: hver rad er et tema, og begrepene i temaet står under. Hele raden kan klikkes.
-export function OverviewPage({ lecKey, base }) {
+export function OverviewPage({ lecKey, base, getProgress, error }) {
   const o = LEC_OVERVIEW[lecKey];
   const L = getLectures()[lecKey];
   if (!o) return null;
-  if (LAERINGSMAL_PER_FORELESNING[lecKey]) return <GoalOverview o={o} L={L} base={base} lecKey={lecKey} />;
+  if (LAERINGSMAL_PER_FORELESNING[lecKey]) return <GoalOverview o={o} L={L} base={base} lecKey={lecKey} getProgress={getProgress} error={error} />;
   const Oversikt = L.oversikt;
   const forklar = {};
   o.rows.forEach(r => { forklar[r[0]] = r[1]; });
