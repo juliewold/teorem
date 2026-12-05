@@ -368,7 +368,7 @@ export function T9({ P = true } = {}) {
         </tbody>
       </table>
       <p className="small">{rt("Beste og verste: $\\min$ og $\\max$ av $T(I)$ over alle input $I$ av størrelse $n$. Gjennomsnitt: $E[T(I)]$ over en gitt fordeling av input.")}</p>
-      <div className="rule"><b>Husk:</b> O og Ω kan settes på alle tre tilfellene. Beste, verste og gjennomsnitt er bare typer input.</div>
+      <div className="rule"><b>Husk:</b> O og Ω kan settes på alle tre tilfellene. Beste og verste tilfelle er minimum og maksimum over inndata av en gitt størrelse. Gjennomsnittet krever en sannsynlighetsfordeling over disse inndataene.</div>
       <p><b>Vanligvis bruker vi worst-case.</b> Den gir en garanti: algoritmen blir aldri verre enn dette. Average-case krever en antagelse om hvordan input er fordelt.</p>
       <ExamSection ids={["e25a-5", "e23d-1a", "e24a-4", "e25d-4", "e26a-2"]} />
     </div>
@@ -473,7 +473,7 @@ export function T11({ P = true } = {}) {
           <tr><td><b className="c-teal">Problem, instans, n</b></td><td>Problemet er oppgaven. Instansen er ett konkret input. n er størrelsen på input.</td></tr>
           <tr><td><b className="c-purple">{rt("$O$, $\\Omega$, $\\Theta$")}</b></td><td>Øvre, nedre og stram grense. Θ krever at både øvre og nedre grense gjelder.</td></tr>
           <tr><td><b className="c-pink">{rt("$o$, $\\omega$")}</b></td><td>Streng grense: må gjelde for alle {rt("$c > 0$")}</td></tr>
-          <tr><td><b className="c-green">Beste / verste / gjennomsnitt</b></td><td>Typer input av samme størrelse. Verste tilfelle brukes vanligvis.</td></tr>
+          <tr><td><b className="c-green">Beste / verste / gjennomsnitt</b></td><td>Minimum, maksimum og gjennomsnitt over inndata av samme størrelse.</td></tr>
           <tr><td><b className="c-orange">Løkkeinvariant</b></td><td>Påstand som er sann før hver runde. Tre steg: initialisering, vedlikehold, terminering.</td></tr>
           <tr><td><b className="c-amber">Induksjon</b></td><td>Grunntilfelle {rt("$P(0)$")}, og induksjonssteg: anta {rt("$P(n-1)$")}, vis {rt("$P(n)$")}.</td></tr>
         </tbody>
@@ -488,7 +488,7 @@ export function T11({ P = true } = {}) {
           <tr><td className="c-purple">Gjennomsnitt</td><td>{rt("$\\frac{n(n-1)}{4}$")}</td><td className="c-purple">{rt("$\\Theta(n^2)$")}</td></tr>
         </tbody>
       </table>
-      <p className="small muted">Ω og O for alle tre tilfellene: beste Ω(n) og O(n). Verste og gjennomsnitt Ω(n²) og O(n²). Input ukjent: Ω(n) og O(n²).</p>
+      <p className="small muted">Ω og O for alle tre tilfellene: beste Ω(n) og O(n). Verste og gjennomsnitt Ω(n²) og O(n²), med uniforme permutasjoner av ulike nøkler for gjennomsnittet. For alle inndata: Ω(n) og O(n²).</p>
 
       <h3>Vekst og regler</h3>
       <div className="warn">{rt("$1 \\ll \\lg n \\ll n \\ll n \\lg n \\ll n^2 \\ll n^3 \\ll 2^n \\ll n!$")}</div>

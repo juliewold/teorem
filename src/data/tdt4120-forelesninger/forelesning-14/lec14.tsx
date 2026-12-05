@@ -1330,8 +1330,8 @@ export const LECTURE14 = {
               "Lineær i antall tall.",
               "Det binære ryggsekkproblemet er NP-hardt (N4)."
             ]} />
-            <div className="rule"><b>Konsekvens:</b> {rt("SUBSET-SUM har også en pseudopolynomisk løsning med tid $O(nt)$ (dynamisk programmering, forelesning 6). Den er ikke polynomisk, fordi $t$ kan være eksponentielt stor i antall bits.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("binært ryggsekkproblem har en tabellløsning med tid $O(nW)$. Det er ikke polynomisk, fordi $W$ kan være eksponentielt stor i antall bits (forelesning 13).")}</div>
+            <div className="rule"><b>Konsekvens:</b> {rt("Tabellmetoden for SUBSET-SUM fyller én rad per tall og én kolonne per sum opp til $t$. Med $n$ ikke-negative heltall og positivt mål $t$ tar det $\\Theta(nt)$. Det er pseudopolynomisk, fordi $t$ kan være eksponentielt stor i bitlengden.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("tabellmetoden for binær ryggsekk tar $\\Theta(nW)$ for $n$ gjenstander og positiv heltallskapasitet $W$. Tiden er pseudopolynomisk fordi $W$ kan være eksponentielt stor i bitlengden.")}</div>
             <p className="small muted">{rt("Lysark 150–152: reduksjonen kan også gå videre til heltallsprogrammering (MIP). Det kan ofte løses effektivt i praksis, men det er ikke pensum i detalj.")}</p>
             <ExamSection title="Eksamensoppgave: spilleliste og SUBSET-SUM" ids={["e23d-9a"]} />
           </div>

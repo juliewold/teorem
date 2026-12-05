@@ -347,9 +347,9 @@ export const lesson: Lesson = {
           ["Insertion-Sort", "$\\Theta(n^2)$", "$\\Theta(n^2)$", "$\\Theta(n)$", "ja", "ja"],
           ["Merge-Sort", "$\\Theta(n \\lg n)$", "$\\Theta(n \\lg n)$", "$\\Theta(n \\lg n)$", "nei", "ja"],
           ["Quicksort", "$\\Theta(n^2)$", "$\\Theta(n \\lg n)$", "$\\Theta(n \\lg n)$", "ja", "nei"],
-          ["Heapsort", "$\\Theta(n \\lg n)$", "$\\Theta(n \\lg n)$", "$\\Theta(n \\lg n)$", "ja", "nei"],
+          ["Heapsort", "$\\Theta(n \\lg n)$", "$\\Theta(n \\lg n)$", "$\\Theta(n)$ med like nøkler", "ja", "nei"],
           ["Tresortering (BST + inorder)", "$\\Theta(n^2)$", "$\\Theta(n \\lg n)$", "$\\Theta(n \\lg n)$", "nei", "ja"],
-        ], caption: "For Quicksort er snittet forventet tid for Randomized-Quicksort. Beste tilfelle for Heapsort gjelder ulike elementer. Tresortering: se øving 5, spm. 14 og 15 nedenfor." },
+        ], caption: "Snittet gjelder uniforme permutasjoner av ulike nøkler. Med ulike nøkler tar også beste tilfelle av Heapsort Θ(n lg n). Tresortering: se øving 5, spm. 14 og 15 nedenfor." },
       ],
     },
     {

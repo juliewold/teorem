@@ -36,13 +36,13 @@ export const HV = {
   },
   "Randomized-Quicksort": {
     p: "Samme input og output som Quicksort.",
-    h: "Samme som Quicksort, men pivoten velges tilfeldig i hver runde. Da kan ingen fast input gi dårlig deling hele tiden.",
+    h: "Samme som Quicksort, men pivoten velges tilfeldig i hver runde. Med ulike nøkler er alle pivotrangene like sannsynlige.",
     k: "Samme korrekthet som Quicksort. Den tilfeldige pivoten endrer bare hvilken pivot vi velger, ikke resultatet.",
     s: [
-      "Styrke: forventet $\\Theta(n\\lg n)$ for alle input, fordi ingen input er spesielt ille.",
-      "Svakhet: verste tilfelle er $\\Theta(n^2)$, men det er svært lite sannsynlig."
+      "Styrke: forventet $\\Theta(n\\lg n)$ for alle tabeller med ulike nøkler.",
+      "Svakhet: verste tilfelle er $\\Theta(n^2)$. Med bare like nøkler blir hver deling skjev uansett pivotvalg."
     ],
-    f: ["Forventningen gjelder for alle input, fordi pivoten er tilfeldig."]
+    f: ["Velg pivot uniformt blant elementene i deltabellen."]
   },
   "Heapsort": {
     p: "Gitt en tabell med $n$ sammenlignbare elementer, ordne de samme elementene stigende i tabellen.",
@@ -133,11 +133,11 @@ export const HV = {
   "Kø: ENQUEUE og DEQUEUE": { h: "En sirkulær tabell med head og tail. ENQUEUE legger til bakerst, og DEQUEUE tar fra forrest.", f: [] },
   "Lenket liste: LIST-PREPEND og LIST-INSERT": { h: "Nye noder settes inn ved å endre pekerne. Ved innsetting etter y peker den nye noden til y.next, og y.next peker til den nye noden.", f: [] },
   "Lenket liste: LIST-SEARCH og LIST-DELETE": { h: "Søket går node for node til nøkkelen er funnet. Sletting av x krever at vi endrer pekeren i forrige node, og det er billig bare i dobbel-lenket liste.", f: [] },
-  "Hashtabell med kjeding: CHAINED-HASH-INSERT": { h: "Hashfunksjonen h(k) velger bøtte, og kollisjoner legges i en kjede i bøtta. Søk går bare gjennom kjeden i den bøtta.", f: ["Uniform hashing, for den forventede kjøretiden."] },
+  "Hashtabell med kjeding: CHAINED-HASH-INSERT": { h: "Hashfunksjonen h(k) velger bøtte, og kollisjoner legges i en kjede i bøtta. Søk går bare gjennom kjeden i den bøtta.", f: ["Forventet søketid forutsetter uniform hashing. Innsetting uten duplikatsjekk bruker konstant tid med konstant tid for hashing."] },
   "Perfekt hashing": { h: "To nivåer med hashing for et fast sett nøkler. Hver bøtte i det ytre nivået får sin egen tabell, og tabellen gjøres stor nok til at det ikke blir kollisjoner.", f: ["Nøklene er statiske: settet endres ikke etter bygging."] },
   "Tabell og matrise: adressering": { h: "Elementet A[i] ligger på adressen a + b · (i − s), der a er startadressen, b er størrelsen per element og s er startindeksen. Oppslag er én beregning.", f: [] },
   "Direkte adressering": { h: "Nøkkelen er indeksen i tabellen: T[k] er elementet med nøkkel k. Ingen kollisjoner, fordi hver nøkkel har sin egen plass.", f: ["Nøklene er små heltall fra et kjent område."] },
-  "Tabelldobling: TABLE-INSERT": { h: "Tabellen dobles når den er full, og alle elementene kopieres over. Det er dyrt når det skjer, men sjelden nok til at gjennomsnittet blir lavt.", f: ["Bare innsetting, uten sletting."] },
+  "Tabelldobling: TABLE-INSERT": { h: "Tabellen dobles når den er full, og alle elementene kopieres over. Det er dyrt når det skjer, men summen av kopieringene er lineær i antall innsettinger.", f: ["Bare innsetting, uten sletting."] },
   "MULTIPOP (aggregert analyse)": { h: "Fjerner inntil k elementer fra toppen av stakken ved å kalle POP gjentatte ganger til stakken er tom eller k er nådd.", f: ["Brukes til å vise aggregert analyse."] },
   "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": {
     p: "En prioritetskø lagrer elementer med nøkler. Maximum leser største element, Extract-Max fjerner og returnerer det, Insert legger inn et element, og Increase-Key øker nøkkelen til et kjent element.",

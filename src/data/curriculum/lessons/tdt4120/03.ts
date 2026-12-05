@@ -20,7 +20,7 @@ export const lesson: Lesson = {
     "**Bisect:** sortert tabell, se på midten, let i én halvdel. $\\Theta(\\lg n)$ i verste og $\\Theta(1)$ i beste tilfelle. Bisect′ er samme algoritme med løkke.",
     "**Merge-Sort:** del gratis, flett med Merge i $\\Theta(n)$. Alltid $\\Theta(n \\lg n)$. Stabil, men ikke in-place.",
     "**Quicksort:** Partition rundt $x = A[r]$ i $\\Theta(n)$, kombinering gratis. $\\Theta(n \\lg n)$ i beste og gjennomsnittlig tilfelle, $\\Theta(n^2)$ i verste (sortert input eller alle like). In-place, ikke stabil.",
-    "**Randomized-Quicksort:** tilfeldig pivot gir forventet $\\Theta(n \\lg n)$ for enhver input. Verste tilfelle er fortsatt $\\Theta(n^2)$, men bare ved uflaks.",
+    "**Randomized-Quicksort:** tilfeldig pivot gir forventet $\\Theta(n \\lg n)$ for tabeller med ulike nøkler. Verste tilfelle er fortsatt $\\Theta(n^2)$. Med bare like nøkler blir hver deling skjev, uansett pivotvalg.",
     "**Masterteoremet:** sammenlign $f(n)$ med $n^{\\log_b a}$. Polynomisk mindre: $\\Theta(n^{\\log_b a})$. Lik (ganger $\\lg^k n$): gang med $\\lg n$. Polynomisk større og regulær: $\\Theta(f(n))$. Gjelder ikke $T(n-1)$.",
   ],
   keyFormulas: [
@@ -236,7 +236,7 @@ export const lesson: Lesson = {
           "return Partition(A, p, r)",
         ], caption: "Randomized-Quicksort er Quicksort med Randomized-Partition. Pivoten byttes med det **siste** elementet, ikke det første." },
         { type: "box", variant: "theorem", title: "Randomized-Quicksort", blocks: [
-          { type: "text", text: "Forventet kjøretid er $\\Theta(n \\lg n)$ for **enhver** input (med unike verdier). Verste tilfelle er fortsatt $\\Theta(n^2)$, men skyldes uflaks i trekningen, ikke en bestemt input. Derfor er forventet tid det vi faktisk kan regne med (CLRS 7.3-1)." },
+          { type: "text", text: "Forventet kjøretid er $\\Theta(n \\lg n)$ for **enhver** input (med unike verdier). Verste tilfelle er fortsatt $\\Theta(n^2)$. Med bare like nøkler gir alle pivotvalg en skjev deling (CLRS 7.4.2 og oppgave 7.2-2)." },
         ] },
         { type: "table", head: ["Snitt over", "Kalles"], rows: [
           ["mulige input", "gjennomsnittlig tilfelle (average case)"],
@@ -336,7 +336,7 @@ export const lesson: Lesson = {
           { question: "Er $A[1] \\le A[n]$ alltid sant etter Partition$(A, 1, n)$?", answer: "**Ja.** $A[1]$ er $\\le x$ og $A[n]$ er $\\ge x$. Og er $A[n]$ ekte størst fra før, endres ingenting." },
           { question: "Quicksort på en tabell sortert stigende og en sortert synkende. Kjøretid?", answer: "**$\\Theta(n^2)$ for begge.** Pivoten er alltid et ytterpunkt, så $T(n) = T(n-1) + \\Theta(n)$." },
           { question: "Hvilken av Quicksort og Merge-Sort sorterer in-place?", answer: "**Quicksort.** Merge-Sort bruker $\\Theta(n)$ ekstra plass til $L$ og $R$." },
-          { question: "Kan Randomized-Quicksort bruke $\\Theta(n^2)$ tid på en sortert tabell?", answer: "**Ja, men sjelden.** Verste tilfelle er $\\Theta(n^2)$, men en sortert tabell gir ikke **alltid** $\\Theta(n^2)$. Forventet tid er $\\Theta(n \\lg n)$." },
+          { question: "Kan Randomized-Quicksort bruke $\\Theta(n^2)$ tid på en sortert tabell med ulike nøkler?", answer: "**Ja, men sjelden.** Verste tilfelle er $\\Theta(n^2)$, men en sortert tabell gir ikke **alltid** $\\Theta(n^2)$. Forventet tid er $\\Theta(n \\lg n)$." },
           { question: "$T(n) = 32T(n/4) + 3n^3 + 7n$. Hvilket tilfelle?", answer: "**Tilfelle 3.** $\\log_4 32 = 2{,}5$, og $n^3$ er polynomisk større ($\\varepsilon = 0{,}5$). Svar $\\Theta(n^3)$." },
           { question: "$T(n) = 64T(n/4) + 3n^3 + 7n$?", answer: "$\\log_4 64 = 3$, så tilfelle 2 med $k = 0$: **$\\Theta(n^3 \\lg n)$**." },
           { question: "$T(n) = T(n-1) + 2n - 1$ med $T(0) = 0$, eksakt (eksamen desember 2025)?", answer: "**$T(n) = n^2$**, summen av de $n$ første oddetallene." },

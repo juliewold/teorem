@@ -8,7 +8,7 @@
 //   Amortisert                        – snitt over en følge av operasjoner (forelesning 2a, 9).
 //   Alle tilfeller                    – samme kjøretid i alle tilfeller.
 //   Θ brukes der undervisningen bruker Θ. O brukes der undervisningen bruker O (for eksempel heap-operasjoner og
-//   union-find), og O(VE) (Bellman-Ford er Θ(VE) når alle noder kan nås).
+//   union-find), og O(VE) (Bellman-Ford er Θ(VE) med kantliste og minst én kant).
 //
 // Rader: [tilfelle, kjøretid, hvorfor]. Fargen settes etter tilfellet, se FARGE nedenfor.
 // Problemer uten kjent polynomisk algoritme får ingen kunstig kjøretid: der står «Ingen kjent polynomisk».
@@ -19,17 +19,17 @@ const FARGE: Record<string, string> = { "Beste": "green", "Alle tilfeller": "blu
 const KT: Record<string, string[][]> = {
   "Insertion-Sort": [
     ["Beste", "$\\Theta(n)$", "allerede sortert: hvert kort gir én while-test, som er usann med én gang, og ingen flytt"],
-    ["Gjennomsnittlig", "$\\Theta(n^2)$", "tilfeldig rekkefølge: halvparten av parene står i feil rekkefølge, så i snitt $\\frac{n(n-1)}{4}$ flytt"],
+    ["Gjennomsnittlig", "$\\Theta(n^2)$", "uniform permutasjon av ulike nøkler: halvparten av parene står i feil rekkefølge, så i snitt $\\frac{n(n-1)}{4}$ flytt"],
     ["Verste", "$\\Theta(n^2)$", "omvendt sortert: kort nr. $i$ flyttes forbi $i - 1$ kort, og $1 + 2 + \\cdots + (n - 1) = \\frac{n(n-1)}{2}$ flytt"]],
   "Merge-Sort": [
     ["Alle tilfeller", "$\\Theta(n \\lg n)$", "$\\lg n$ nivåer i rekursjonstreet, og hvert nivå koster $\\Theta(n)$"]],
   "Quicksort": [
     ["Beste", "$\\Theta(n \\lg n)$", "pivoten deler tabellen omtrent likt, så det er $\\lg n$ nivåer"],
-    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "for tilfeldig input er forventet antall sammenligninger $\\sum_{k} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$, samme utregning som Randomized-Quicksort"],
+    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "over uniforme permutasjoner av ulike nøkler er forventet antall sammenligninger $\\sum_{k=1}^{n-1} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$, samme utregning som Randomized-Quicksort"],
     ["Verste", "$\\Theta(n^2)$", "sortert input med siste element som pivot: $n$ nivåer"]],
   "Randomized-Quicksort": [
-    ["Forventet", "$\\Theta(n \\lg n)$", "for alle input, fordi pivoten velges tilfeldig. To elementer sammenlignes høyst én gang, og forventet antall sammenligninger er $\\sum_{k} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$"],
-    ["Verste", "$\\Theta(n^2)$", "fortsatt mulig, men svært lite sannsynlig: tilfeldige valg må gi ubalanserte deler hele tiden"]],
+    ["Forventet", "$\\Theta(n \\lg n)$", "for en vilkårlig tabell med ulike nøkler og uniformt tilfeldig pivot. To elementer sammenlignes høyst én gang. Med $k$ som avstand mellom rangene er forventet antall sammenligninger er $\\sum_{k=1}^{n-1} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$"],
+    ["Verste", "$\\Theta(n^2)$", "Med bare like nøkler blir hver deling skjev uansett pivotvalg. Med ulike nøkler kan pivoten tilfeldigvis bli et ytterpunkt i hvert kall."]],
   "Heapsort": [
     ["Beste", "$\\Theta(n)$", "Når like nøkler er tillatt: med alle nøkler like tar hvert av de $n-1$ uttakene konstant tid. Selve løkka gir en lineær nedre grense."],
     ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "Over uniforme permutasjoner av ulike nøkler gir sammenligningstreet nedre grense $\\Omega(n\\lg n)$ i snitt."],
@@ -43,20 +43,20 @@ const KT: Record<string, string[][]> = {
   ],
   "Bucket-Sort": [
     ["Beste", "$\\Theta(n)$", "Én verdi per bøtte gir trivielle sorteringer. Fordeling og samling tar lineær tid."],
-    ["Gjennomsnittlig", "$\\Theta(n)$", "En bøtte med $b$ tall koster $O(1+b^2)$ å sortere. Hvert av de $\\binom n2$ parene deler bøtte med sannsynlighet $1/n$, så $E[\\sum b^2]=n+2\\binom n2/n=2n-1$. Fordeling og samling tar $\\Theta(n)$."],
+    ["Gjennomsnittlig", "$\\Theta(n)$", "For uavhengige, uniformt fordelte verdier i $[0,1)$: Bøtte $i$ med $b_i$ tall koster $O(1+b_i^2)$ å sortere. Hvert av de $\\binom n2$ parene deler bøtte med sannsynlighet $1/n$, så $E[\\sum_i b_i^2]=n+2\\binom n2/n=2n-1$. Fordeling og samling tar $\\Theta(n)$."],
     ["Verste", "$\\Theta(n^2)$", "Alle tall kan havne i samme bøtte i omvendt rekkefølge. Insertion-Sort der bruker $\\Theta(n^2)$."],
   ],
   "Binærsøk (Bisect)": [
     ["Beste", "$\\Theta(1)$", "tallet står midt i tabellen"],
-    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "$T(n) = T(n/2) + \\Theta(1)$: området halveres i hvert steg"],
-    ["Verste", "$\\Theta(\\lg n)$", "samme som gjennomsnittlig"]],
+    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "Med ulike nøkler og en uniformt valgt lagret nøkkel ligger de fleste mulige treff på dybde $\\Theta(\\lg n)$ i søketreet."],
+    ["Verste", "$\\Theta(\\lg n)$", "Søkeintervallet halveres i hvert steg. Et treff på dypeste nivå krever logaritmisk mange steg."]],
   "Randomized-Select": [
     ["Beste", "$\\Theta(n)$", "Pivoten kan treffe rangen direkte etter én partisjonering."],
-    ["Forventet", "$\\Theta(n)$", "Med sannsynlighet minst $1/2$ etterlater pivoten høyst $3/4$ av området. Det tar i snitt høyst to forsøk per slik reduksjon. Lineært arbeid per deltabell gir en geometrisk sum $O(n)$, og første partisjonering tar $\\Theta(n)$."],
-    ["Verste", "$\\Theta(n^2)$", "Ved søk etter maksimum kan pivoten alltid være minimum. Partisjonering over størrelsene $n,n-1,\\ldots,2$ gir kvadratisk tid."],
+    ["Forventet", "$\\Theta(n)$", "Med ulike nøkler og uniformt pivotvalg er sannsynligheten minst $1/2$ for at høyst $3/4$ av området gjenstår. Det tar i snitt høyst to forsøk per slik reduksjon. Lineært arbeid per deltabell gir en geometrisk sum $O(n)$, og første partisjonering tar $\\Theta(n)$."],
+    ["Verste", "$\\Theta(n^2)$", "Ved søk etter maksimum kan pivoten alltid være minimum. Med bare like nøkler og søk etter minimum gir alle pivotvalg en skjev deling. Partisjonering over størrelsene $n,n-1,\\ldots,2$ gir kvadratisk tid."],
   ],
   "Select": [
-    ["Verste", "$\\Theta(n)$", "Medianen av medianene garanterer at en fast andel kan forkastes. Detaljene i analysen er utenfor D7."],
+    ["Verste", "$\\Theta(n)$", "Med ulike nøkler garanterer medianen av medianene at en fast andel kan forkastes. Bruk opprinnelig indeks til å skille like nøkler ved behov."],
   ],
   "Rotfestede trær": [
     ["Forelder / første barn / neste søsken", "$\\Theta(1)$", "Les ett felt i noden når representasjonen har den aktuelle pekeren."],
@@ -64,18 +64,18 @@ const KT: Record<string, string[][]> = {
   ],
   "Tree-Search (iterativ og rekursiv)": [
     ["Beste", "$\\Theta(1)$", "Nøkkelen står i roten."],
-    ["Verste", "$O(h+1)$", "Én sti på høyst $h+1$ noder. Dette kan bli $\\Theta(n)$ i et skjevt tre. Ved uniformt tilfeldig innsettingsrekkefølge av ulike nøkler er forventet høyde $\\Theta(\\lg n)$, som gir en forventet øvre grense for søk."],
+    ["Verste", "$O(h)$", "Én sti på høyst $h+1$ noder. Dette kan bli $\\Theta(n)$ i et skjevt tre. Ved uniformt tilfeldig innsettingsrekkefølge av ulike nøkler er forventet høyde $\\Theta(\\lg n)$, som gir en forventet øvre grense for søk."],
   ],
   "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": [
-    ["Verste", "$O(h+1)$", "Følger én sti ned eller opp. I et skjevt tre kan en slik sti inneholde alle $n$ noder."],
+    ["Verste", "$O(h)$", "Følger én sti ned eller opp. I et skjevt tre kan en slik sti inneholde alle $n$ noder."],
   ],
   "INORDER-TREE-WALK": [
     ["Alle tilfeller", "$\\Theta(n)$", "hver node besøkes én gang, og hvert tomt barn gir ett NIL-kall"]],
   "Tree-Insert": [
-    ["Verste", "$O(h+1)$", "Søker etter NIL langs én sti, og oppdaterer et fast antall pekere. Sortert innsetting av ulike nøkler kan gi $\\Theta(n)$ for neste innsetting."],
+    ["Verste", "$O(h)$", "Søker etter NIL langs én sti, og oppdaterer et fast antall pekere. Sortert innsetting av ulike nøkler kan gi $\\Theta(n)$ for neste innsetting."],
   ],
   "Tree-Delete og Transplant": [
-    ["Tree-Delete", "$O(h+1)$", "Kan måtte finne etterfølgeren langs en sti."],
+    ["Tree-Delete", "$O(h)$", "Kan måtte finne etterfølgeren langs en sti."],
     ["Transplant", "$\\Theta(1)$", "Kobler om et fast antall pekere."],
   ],
   "Stakk: PUSH og POP": [
@@ -85,12 +85,14 @@ const KT: Record<string, string[][]> = {
   "Lenket liste: LIST-PREPEND og LIST-INSERT": [
     ["Alle tilfeller", "$\\Theta(1)$", "endrer et fast antall pekere"]],
   "Lenket liste: LIST-SEARCH og LIST-DELETE": [
-    ["LIST-SEARCH", "$\\Theta(n)$", "går node for node"],
+    ["LIST-SEARCH, verste", "$\\Theta(n)$", "Et treff bakerst eller et mislykket søk krever at alle $n$ noder sjekkes."],
     ["LIST-DELETE, dobbel", "$\\Theta(1)$", "har pekeren $x$ og $x.prev$"],
-    ["LIST-DELETE, enkel", "$\\Theta(n)$", "må finne forrige node"]],
+    ["LIST-DELETE, enkel, verste", "$\\Theta(n)$", "Må finne forgjengeren fra listens start hvis bare noden som skal slettes er gitt."]],
   "Hashtabell med kjeding: CHAINED-HASH-INSERT": [
-    ["Forventet", "$O(1 + \\alpha)$", "$\\alpha = n/m$, med uniform hashing"],
-    ["Verste", "$\\Theta(n)$", "alle nøkler i samme bøtte"]],
+    ["Insert", "$\\Theta(1)$", "Hash i konstant tid og sett noden først uten duplikatsjekk."],
+    ["Søk, forventet", "$\\Theta(1+\\alpha)$", "Med uniform hashing, også over uniformt valgte lagrede nøkler ved vellykket søk. Hashingen tar konstant tid."],
+    ["Søk, verste", "$\\Theta(n)$", "Alle nøklene kan ligge i samme bøtte."],
+    ["Delete", "$\\Theta(1)$", "Med konstant tid for hashing, gitt node og dobbeltlenket kjede."]],
   "Perfekt hashing": [
     ["Verste", "$O(1)$", "for et fast sett nøkler: to oppslag"]],
   "Tabell og matrise: adressering": [
@@ -101,11 +103,12 @@ const KT: Record<string, string[][]> = {
     ["Amortisert", "$\\Theta(1)$", "per innsetting, over en følge av innsettinger"],
     ["Verste", "$\\Theta(n)$", "innsettingen som dobler tabellen kopierer alle elementene"]],
   "MULTIPOP (aggregert analyse)": [
-    ["Amortisert", "$\\Theta(1)$", "hvert element fjernes høyst én gang"]],
+    ["Ett kall", "$\\Theta(1+\\min(k,s))$", "Løkka stopper etter $k$ uttak eller når den er tom."],
+    ["Amortisert per stakkoperasjon", "$O(1)$", "Fra tom stakk kan hver Push belastes for høyst én senere fjerning. Dette gjelder en sekvens av Push, Pop og Multipop."]],
   "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": [
     ["Maksimum", "$\\Theta(1)$", "Leser roten."],
-    ["Insert / Increase-Key", "$O(\\lg n)$", "Med ledig kapasitet for Insert og kjent indeks for Increase-Key. Nøkkelen kan stige ett nivå per bytte."],
-    ["Extract-Max", "$O(\\lg n)$", "En reparasjon fra roten. Min-variantene har de samme grensene."],
+    ["Insert / Increase-Key, verste", "$\\Theta(\\lg n)$", "Med ledig kapasitet for Insert og kjent indeks for Increase-Key. Nøkkelen kan stige ett nivå per bytte."],
+    ["Extract-Max, verste", "$\\Theta(\\lg n)$", "En reparasjon fra roten. Min-variantene har de samme grensene."],
   ],
   "MAX-HEAPIFY": [
     ["Beste", "$\\Theta(1)$", "Ordenen holder allerede ved $i$."],
@@ -151,18 +154,18 @@ const KT: Record<string, string[][]> = {
   "Generic-MST": [
     ["Ingen egen kjøretid", "Se Kruskal og Prim", "generisk metode: kjøretiden avhenger av hvordan de trygge kantene finnes"]],
   "MST-Kruskal": [
-    ["Alle tilfeller", "$O(E \\lg E)$", "Sortering i $O(E\\lg E)$, deretter $O(V+E\\alpha(V))$ for skogen. Sammenheng gir $V\\le E+1$. For en enkel graf gir $E=O(V^2)$ også grensen $O(E\\lg V)$."]],
+    ["Sammenhengende graf", "$O(E \\lg E)$", "Sortering i $O(E\\lg E)$, deretter $O(V+E\\alpha(V))$ for skogen. Sammenheng gir $V\\le E+1$. For en enkel graf gir $E=O(V^2)$ også grensen $O(E\\lg V)$."]],
   "MST-Prim": [
-    ["Binær haug", "$O(E \\lg V)$", "Med nabolister: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$. Sammenheng gir $V\\le E+1$."],
+    ["Binær haug", "$O(E \\lg V)$", "Med nabolister i en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$. Sammenheng gir $V\\le E+1$."],
     ["Fibonacci-haug", "$O(E + V \\lg V)$", "Med nabolister: $V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."],
     ["Nabomatrise", "$\\Theta(V^2)$", "Hver av $V$ runder søker lineært etter minste nøkkel og leser én matriserad."]],
   "Dijkstra": [
     ["Binær haug", "$O((V+E)\\lg V)$", "Med nabolister og alle noder i køen: $V$ uttak og høyst $E$ reduksjoner i $O(\\lg V)$ hver. Hvis alle noder nås, forenkles grensen til $O(E\\lg V)$."],
     ["Fibonacci-haug", "$O(E+V\\lg V)$", "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ reduksjoner i amortisert $O(1)$."],
-    ["Lineært valg", "$\\Theta(V^2+E)$", "Med nabolister skanner hvert av $V$ uttak gjenværende nøkler, og kantene skannes én gang. Med nabomatrise tar det $\\Theta(V^2)$."],
+    ["Lineært valg", "$\\Theta(V^2)$", "I en enkel graf med nabolister skanner hvert av $V$ uttak gjenværende nøkler. De $E=O(V^2)$ kantene skannes én gang. Nabomatrise gir også $\\Theta(V^2)$."],
   ],
   "Bellman-Ford": [
-    ["Faste runder", "$\\Theta(V+VE)$", "Initialiser $V$ noder, kjør $V-1$ runder over kantlista og opptil én kontrollrunde. For $E\\ge1$ er dette $\\Theta(VE)$."],
+    ["Faste runder", "$\\Theta(V+VE)$", "Initialiser $V$ noder, kjør $V-1$ runder over kantlista og avslutt med en kontrollrunde som kan avbrytes ved treff. For $E\\ge1$ er dette $\\Theta(VE)$."],
   ],
   "DAG-Shortest-Paths": [
     ["Alle tilfeller", "$\\Theta(V + E)$", "topologisk sortering, og én RELAX per kant"]],
@@ -196,7 +199,7 @@ const KT: Record<string, string[][]> = {
     ["Alle tilfeller", "$\\Theta(n^2)$", "Lengde $j$ prøver $j$ kandidater med konstant tid per oppslag. Summen er $n(n+1)/2$."]],
   "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": [
     ["Hele prosedyren", "$\\Theta(n^2)$", "Beregningen av verdier og valg prøver $n(n+1)/2$ første biter."],
-    ["Bare utskrift", "$O(n)$", "Én iterasjon per bit. Øvre grense nås hvis alle bitene har lengde 1."]],
+    ["Bare utskrift, verste", "$\\Theta(n)$", "Én iterasjon per bit. Øvre grense nås hvis alle bitene har lengde 1."]],
   "LCS-Length (lengste felles delsekvens)": [
     ["Alle tilfeller", "$\\Theta(mn)$", "Konstant arbeid per indre celle, pluss $m+n+1$ grunntilfeller. $\\Theta(mn)$ for positive lengder."]],
   "PRINT-LCS": [
@@ -242,7 +245,7 @@ const KT: Record<string, string[][]> = {
     ["Sjekke sertifikatet", "$\\binom{k}{2}$ kantoppslag", "en klikk med $k$ noder har $\\binom{k}{2}$ kanter"]],
   "SUBSET-SUM": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
-    ["Tabell (pseudopolynomisk)", "$O(nt)$", "Ikke-negative heltall og positivt mål $t$. Én rad per tall og én kolonne per sum til $t$."]],
+    ["Tabell (pseudopolynomisk)", "$\\Theta(nt)$", "Ikke-negative heltall og positivt mål $t$. Én rad per tall og én kolonne per sum til $t$."]],
   "VERTEX-COVER": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
     ["Sjekke sertifikatet", "polynomisk", "Skann kantlista i $\\Theta(1+E)$ tid etter at de valgte nodene er markert."]],
@@ -278,14 +281,15 @@ export const VARIABLER = {
   "Binærsøk (Bisect)": "$n$ = antall elementer",
   "Randomized-Select": "$n$ = antall elementer",
   "Select": "$n$ = antall elementer",
-  "Tree-Search (iterativ og rekursiv)": "$h$ = høyden målt i kanter",
-  "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": "$h$ = høyden på treet",
+  "Rotfestede trær": "$d$ = antall barn til noden",
+  "Tree-Search (iterativ og rekursiv)": "$h$ = høyden målt i kanter, $n$ = antall noder",
+  "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": "$h$ = høyden målt i kanter, $n$ = antall noder",
   "INORDER-TREE-WALK": "$n$ = antall noder",
-  "Tree-Insert": "$h$ = høyden på treet",
-  "Tree-Delete og Transplant": "$h$ = høyden på treet",
-  "Hashtabell med kjeding: CHAINED-HASH-INSERT": "$n$ = antall nøkler, $m$ = antall bøtter, $\\alpha = n/m$",
+  "Tree-Insert": "$h$ = høyden målt i kanter, $n$ = antall noder",
+  "Tree-Delete og Transplant": "$h$ = høyden målt i kanter",
+  "Hashtabell med kjeding: CHAINED-HASH-INSERT": "$n$ = antall nøkler, $m$ = antall bøtter, $\\alpha = n/m$ er lastfaktoren",
   "Tabelldobling: TABLE-INSERT": "$n$ = antall innsettinger",
-  "MULTIPOP (aggregert analyse)": "$s$ = antall elementer som fjernes",
+  "MULTIPOP (aggregert analyse)": "$k$ = maksimalt antall uttak, $s$ = antall elementer på stakken før kallet.",
   "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": "$n$ = antall elementer i heapen",
   "MAX-HEAPIFY": "$n$ = antall elementer i heapen",
   "BUILD-MAX-HEAP": "$n$ = antall elementer",
@@ -293,6 +297,7 @@ export const VARIABLER = {
   "Connected-Components og Same-Component": "$V$ = antall noder, $E$ = antall kanter",
   "Generell graftraversering (prioritetskø)": "$V$ = antall noder, $E$ = antall kanter",
   "BFS (bredde-først-søk)": "$V$ = antall noder, $E$ = antall kanter",
+  "Print-Path (BFS)": "$V$ = antall noder",
   "DFS og DFS-Visit (dybde-først-søk)": "$V$ = antall noder, $E$ = antall kanter",
   "Topological-Sort": "$V$ = antall noder, $E$ = antall kanter",
   "Strongly-Connected-Components": "$V$ = antall noder, $E$ = antall kanter",
@@ -301,11 +306,12 @@ export const VARIABLER = {
   "Dijkstra": "$V$ = antall noder, $E$ = antall kanter",
   "Bellman-Ford": "$V$ = antall noder, $E$ = antall kanter",
   "DAG-Shortest-Paths": "$V$ = antall noder, $E$ = antall kanter",
+  "Initialize-Single-Source": "$V$ = antall noder",
   "PRINT-PATH (sti fra π)": "$V$ = antall noder",
   "Floyd-Warshall": "$n$ = antall noder",
-  "PRINT-ALL-PAIRS-SHORTEST-PATH": "$n$ = antall noder",
+  "PRINT-ALL-PAIRS-SHORTEST-PATH": "$n$ = antall noder i grafen, $\\ell$ = antall noder på stien",
   "Transitive-Closure": "$n$ = antall noder",
-  "Ford-Fulkerson-Method og Ford-Fulkerson": "$E$ = antall kanter, $f^*$ = maks-flyten",
+  "Ford-Fulkerson-Method og Ford-Fulkerson": "$V$ = antall noder, $E$ = antall kanter, $f^*$ = maks-flyten",
   "Edmonds-Karp": "$V$ = antall noder, $E$ = antall kanter",
   "Restnett og forøkende sti": "$V$ = antall noder, $E$ = antall kanter",
   "Minimalt snitt (maks-flyt/min-snitt)": "$V$ = antall noder, $E$ = antall kanter",
@@ -316,9 +322,12 @@ export const VARIABLER = {
   "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": "$n$ = lengden på stangen",
   "LCS-Length (lengste felles delsekvens)": "$m$, $n$ = lengdene på de to sekvensene",
   "PRINT-LCS": "$m$, $n$ = lengdene på de to sekvensene",
+  "Knapsack (rekursiv)": "$n$ = antall gjenstander, $W$ = kapasiteten",
+  "Hent ut gjenstandene (0-1 ryggsekk)": "$n$ = antall gjenstander",
   "0-1 ryggsekk (Knapsack)": "$n$ = antall gjenstander, $W$ = kapasiteten",
   "Aktivitetsutvelgelse": "$n$ = antall aktiviteter",
   "Fraksjonell ryggsekk (kontinuerlig)": "$n$ = antall gjenstander",
+  "Rec-Act-Sel": "$n$ = antall aktiviteter",
   "Huffman-koding": "$n$ = antall ulike symboler i alfabetet",
   "Decode-PFC": "$n$ = antall bit i den kodede teksten",
   "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $T$ = tid per Find-Path-kall, $U$ = øvre grense for stivekten",

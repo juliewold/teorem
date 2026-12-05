@@ -10,14 +10,14 @@ export const lesson: Lesson = {
   subjectId: "tdt4120",
   unitId: "10",
   reviewed: "2026-11-03",
-  summary: "Vi har en rettet graf med vekter og en startnode $s$, og vil finne korteste vei fra $s$ til alle andre noder. Metoden er felles for alle tre algoritmene: hver node har et estimat $v.d$ som er en øvre grense for avstanden, og vi senker det med **Relax** når vi finner en kortere vei. Algoritmene skiller seg i rekkefølgen de slakker kantene i. **DAG-Shortest-Paths** går i topologisk orden, tar negative kanter, og bruker $\\Theta(V + E)$, men krever en DAG. **Bellman-Ford** slakker alle kanter $|V| - 1$ ganger, tar negative kanter, og oppdager negative sykler, med $O(VE)$. **Dijkstra** tar alltid ut noden med lavest estimat, og er raskest, med $O(E \\lg V)$ med binærhaug, men krever at kantene ikke er negative.",
+  summary: "Vi har en rettet graf med vekter og en startnode $s$, og vil finne korteste vei fra $s$ til alle andre noder. Metoden er felles for alle tre algoritmene: hver node har et estimat $v.d$ som er en øvre grense for avstanden, og vi senker det med **Relax** når vi finner en kortere vei. Algoritmene skiller seg i rekkefølgen de slakker kantene i. **DAG-Shortest-Paths** går i topologisk orden, tar negative kanter, og bruker $\\Theta(V + E)$, men krever en DAG. **Bellman-Ford** slakker alle kanter $|V| - 1$ ganger, tar negative kanter, og oppdager negative sykler, med $O(VE)$ når grafen har minst én kant. **Dijkstra** tar alltid ut noden med lavest estimat, og er raskest, med $O((V+E)\\lg V)$ med binærhaug, men krever at kantene ikke er negative.",
   overview: [
     "**Problemet (J1, J2):** input er en rettet graf $G$, vektfunksjonen $w$ og startnoden $s$. Output er $\\delta(s, v)$ for hver $v$ og et korteste-vei-tre. Varianter er single-source (fra én til alle), single-destination (fra alle til én, ved å snu kantene), single-pair og all-pairs.",
     "**Negative sykler (J3):** en negativ sykel som kan nås fra $s$ gjør $\\delta(s, v) = -\\infty$ for alle $v$ den kan nå. En korteste **enkel** vei finnes alltid når det finnes en vei, men den er NP-hard å finne i generelle grafer (J4).",
     "**Relax (J6, !):** hvis $v.d > u.d + w(u, v)$, sett $v.d = u.d + w(u, v)$ og $v.\\pi = u$. Estimatet blir aldri mindre enn $\\delta(s, v)$, og er riktig når en korteste vei er slakket i rekkefølge.",
-    "**Bellman-Ford (J8):** slakk alle kanter $|V| - 1$ ganger. Kjør så én kontrollrunde: finnes det en kant som kan slakkes, er det en negativ sykel nåbar fra $s$. $O(VE)$.",
+    "**Bellman-Ford (J8):** slakk alle kanter $|V| - 1$ ganger. Kjør så én kontrollrunde: finnes det en kant som kan slakkes, er det en negativ sykel nåbar fra $s$. $O(VE)$ med kantliste og minst én kant.",
     "**DAG-Shortest-Paths (J9, J10, !):** topologisk sortering, og så én Relax-runde fra start til slutt. Det er dynamisk programmering der delinstansgrafen er grafen selv. $\\Theta(V + E)$.",
-    "**Dijkstra (J11):** ikke-negative kanter. Ta ut noden med lavest $v.d$, og slakk ut-kantene. $O(V \\lg V + E \\lg V) = O(E \\lg V)$ med binærhaug, og $O(V \\lg V + E)$ med Fibonacci-haug.",
+    "**Dijkstra (J11):** ikke-negative kanter. Ta ut noden med lavest $v.d$, og slakk ut-kantene. $O((V+E)\\lg V)$ med binærhaug, eller $O(E\\lg V)$ når alle noder kan nås fra kilden, og $O(V \\lg V + E)$ med Fibonacci-haug.",
     "**Velge algoritme:** er grafen en DAG, bruk DAG-Shortest-Paths. Har den negative kanter eller sykler, bruk Bellman-Ford. Ellers, bruk Dijkstra.",
   ],
   keyFormulas: [
@@ -27,7 +27,7 @@ export const lesson: Lesson = {
     { latex: "w(u, v) = -\\lg p(u, v)", label: "Sannsynligheter gjøres om til vekter: en størst mulig produkt blir en minst mulig sum (CLRS 22.3-7)" },
     { latex: "T_{\\text{DAG}} = \\Theta(V + E)", label: "DAG-Shortest-Paths: topologisk sortering og én relaksjon per kant" },
     { latex: "T_{\\text{Bellman-Ford}} = O(VE)", label: "Bellman-Ford: $|V| - 1$ gjennomganger av alle kanter, og en kontrollrunde" },
-    { latex: "T_{\\text{Dijkstra}} = O(V \\lg V + E \\lg V) = O(E \\lg V)", label: "Dijkstra med binærhaug, for sammenhengende grafer" },
+    { latex: "T_{\\text{Dijkstra}} = O((V+E)\\lg V)", label: "Dijkstra med binærhaug og nabolister" },
     { latex: "T_{\\text{Dijkstra}} = O(V \\lg V + E)", label: "Dijkstra med Fibonacci-haug (pensum krever bare kjøretiden)" },
   ],
   goals: [
@@ -180,12 +180,12 @@ export const lesson: Lesson = {
           ["Kontrollrunde", "1", "$\\Theta(E)$"],
           ["Totalt", "", "$\\Theta(VE)$, $O(VE)$ i pensum"],
         ], caption: "Hele arbeidet er $|V| - 1$ runder med $E$ kanter, altså $O(VE)$. Å stoppe tidlig, når ingenting endres, forbedrer ikke verste tilfelle." },
-        { type: "formula", latex: "T_{\\text{Bellman-Ford}} = O(VE)", name: "Kjøretid for Bellman-Ford", caption: "Bellman-Ford tåler negative kanter, men er langsommere enn Dijkstra og DAG-Shortest-Paths." },
+        { type: "formula", latex: "T_{\\text{Bellman-Ford}} = O(VE)", name: "Kjøretid for Bellman-Ford", caption: "Med kantliste bruker initialiseringen $\\Theta(V)$, og de faste rundene bruker $\\Theta(VE)$ når $E\\ge 1$." },
         { type: "example", title: "Bellman-Ford med kø (eksamen desember 2024, oppgave 17)", blocks: [
           { type: "list", items: [
             "**Idé:** Klokland holder en prioritetskø med de nodene som har endret estimat. Hun henter ut den med lavest $v.d$, og slakker ut-kantene. Nye noder legges i køen.",
             "**Negative sykler:** algoritmen terminerer ikke. Hver runde rundt sykelen legger noder tilbake i køen, og estimatene synker uten slutt.",
-            "**Uten negative kanter:** hver node tas ut én gang, akkurat som i Dijkstra. Da er kjøretiden $O(E \\lg V)$ med binærhaug, fordi hver kant gir én nedsettelsesoperasjon.",
+            "**Uten negative kanter, når alle noder kan nås fra kilden:** hver node tas ut én gang, akkurat som i Dijkstra. Da er kjøretiden $O(E \\lg V)$ med binærhaug, fordi hver kant gir én nedsettelsesoperasjon.",
             "**Generelt:** med negative sykler som ikke kan nås fra $s$, skader de ikke, men oppgaven antar at alle noder kan nås fra $s$.",
           ] },
         ] },
@@ -227,8 +227,8 @@ export const lesson: Lesson = {
           ["Extract-Min", "$V$", "$O(\\lg V)$", "$O(\\lg V)$ amortisert"],
           ["Decrease-Key", "$\\le E$", "$O(\\lg V)$", "$O(1)$ amortisert"],
           ["Totalt", "", "$O(V \\lg V + E \\lg V)$", "$O(V \\lg V + E)$"],
-        ], caption: "Hver node tas ut én gang, og hver kant gir høyst én Decrease-Key. Med binærhaug er totalen $O(V \\lg V + E \\lg V)$, som er $O(E \\lg V)$ for sammenhengende grafer. Pensum krever bare kjøretiden med Fibonacci-haug, ikke hvordan den fungerer." },
-        { type: "formula", latex: "T_{\\text{Dijkstra}} = O(V \\lg V + E \\lg V) = O(E \\lg V)", name: "Kjøretid for Dijkstra med binærhaug", caption: "Med Fibonacci-haug blir det $O(V \\lg V + E)$." },
+        ], caption: "Hver node tas ut én gang, og hver kant gir høyst én Decrease-Key. Med binærhaug er totalen $O((V+E)\\lg V)$, som er $O(E\\lg V)$ når alle noder kan nås fra kilden. Pensum krever bare kjøretiden med Fibonacci-haug, ikke hvordan den fungerer." },
+        { type: "formula", latex: "T_{\\text{Dijkstra}} = O((V+E)\\lg V)", name: "Kjøretid for Dijkstra med binærhaug", caption: "Med Fibonacci-haug blir det $O(V \\lg V + E)$." },
         { type: "example", title: "Rekkefølgen er avstandsrekkefølgen (øving 10, eksamen 2015H, oppgave 12)", blocks: [
           { type: "text", text: "Med positive kantvekter besøker Dijkstra nodene i stigende rekkefølge av avstand. Oppgaven gir avstandene $D = [0, 2, 3, 5, 8, 6, 9, 1, 7, 4]$, altså $D[7] = 1$, $D[1] = 2$, $D[2] = 3$ og så videre. Sorterer vi nodene etter $D$, får vi rekkefølgen $0, 7, 1, 2, 9, 3, 5, 8, 4, 6$, og det er svaret i løsningsforslaget." },
         ] },
@@ -260,11 +260,11 @@ export const lesson: Lesson = {
           ["Negative kanter", "Ja", "Ja", "Nei: kan gi feil svar"],
           ["Negative sykler", "Finnes ikke", "Oppdages, nåbare fra $s$", "Oppdages ikke"],
           ["Rekkefølge", "Topologisk", "Alle kanter, $|V| - 1$ ganger", "Lavest estimat først"],
-          ["Kjøretid", "$\\Theta(V + E)$", "$O(VE)$", "$O(E \\lg V)$ med binærhaug"],
+          ["Kjøretid", "$\\Theta(V + E)$", "$O(VE)$", "$O((V+E)\\lg V)$ med binærhaug"],
         ], caption: "Alle tre slakker kanter med Relax. Forskjellen er rekkefølgen, og dermed hvor mange ganger hver kant behøver å bli slakket." },
         { type: "list", items: [
           "**Uvektet graf:** BFS gir korteste vei i $O(V + E)$. Det er Dijkstra med alle vekter lik 1.",
-          "**Dijkstra og Bellman-Ford:** Dijkstra er et spesialtilfelle av Bellman-Ford når kantene er ikke-negative. Da trenger vi bare én relaksjon per kant, fordi noden med lavest estimat allerede er riktig.",
+          "**Dijkstra og Bellman-Ford:** Med ikke-negative vekter kan Dijkstra fastsette avstanden til noden med lavest estimat ved uttak og relaksere hver kant én gang. Bellman-Ford bruker gjentatte gjennomganger av kantene.",
           "**Dijkstra og Prim:** de har samme struktur, med en min-prioritetskø og ferdige noder. Dijkstra prioriterer etter avstand fra $s$, og Prim etter den letteste kanten fra treet.",
         ] },
       ],
@@ -279,7 +279,7 @@ export const lesson: Lesson = {
             "**Velg algoritme:** er grafen en DAG, bruk DAG-Shortest-Paths. Har den negative kanter eller sykler, bruk Bellman-Ford. Ellers, bruk Dijkstra.",
             "**Vis hvordan algoritmen virker:** skriv estimatene etter hvert steg, eller etter hver gjennomgang, og marker hva som endres.",
             "**Argumenter for korrekthet:** Dijkstra med ikke-negative kanter, Bellman-Ford med $|V| - 1$ gjennomganger, og DAG med topologisk orden.",
-            "**Kjøretid:** $\\Theta(V + E)$, $O(VE)$ eller $O(E \\lg V)$. Husk tiden for å bygge grafen.",
+            "**Kjøretid:** $\\Theta(V + E)$, $O(VE)$ eller $O((V+E)\\lg V)$ med binærhaug. Husk tiden for å bygge grafen.",
           ] },
         ] },
         { type: "example", title: "Hvilken node velger Dijkstra? (eksamen august 2023, oppgave 4)", blocks: [
@@ -292,7 +292,7 @@ export const lesson: Lesson = {
           { type: "text", text: "Løsningen må forklare at noden med lavest estimat fortsatt kan få et lavere estimat senere, etter at andre noder er besøkt. Eksemplet i figuren over viser det: z får 3 før y er behandlet, men korteste vei er 2. En forklaring som bare sier «valgene blir gale» gir ikke full uttelling." },
         ] },
         { type: "example", title: "Hva er riktig om Bellman-Ford? (eksamen desember 2024, oppgave 17)", blocks: [
-          { type: "text", text: "Med negative sykler terminerer kø-varianten ikke. Uten negative kanter får vi $O(E \\lg V)$, fordi hver node tas ut én gang. Svaret må begrunnes, og ikke bare nevne tallet." },
+          { type: "text", text: "Med en negativ sykel som kan nås fra kilden, terminerer køvarianten ikke. I eksamensoppgaven kan alle noder nås. Uten negative kanter får vi $O(E \\lg V)$, fordi hver node tas ut én gang. Svaret må begrunnes, og ikke bare nevne tallet." },
         ] },
         { type: "box", variant: "pitfall", title: "Ikke forveksle med minimalt spenntre", blocks: [
           { type: "text", text: "Eksamen desember 2023, oppgave 10, ser ut som en korteste-vei-oppgave, men svaret er et **minimalt spenntre**. Når vi skal minimere summen av stiene, og delene der de overlapper telles én gang, får vi et spenntre med minst mulig kantsum. Løses med Prim eller Kruskal (forelesning 9)." },
@@ -304,7 +304,7 @@ export const lesson: Lesson = {
           { question: "Hvor mange gjennomganger gjør Bellman-Ford, og hvorfor?", answer: "$|V| - 1$ gjennomganger av alle kanter, fordi en korteste enkel sti har høyst $|V| - 1$ kanter. Deretter kontrollerer vi om noe fortsatt kan slakkes." },
           { question: "Hva betyr false fra Bellman-Ford?", answer: "Det finnes en negativ sykel nåbar fra $s$. Da er de korteste veiene ikke definert." },
           { question: "Hvorfor krever Dijkstra ikke-negative kanter?", answer: "Noden med lavest estimat antas å være riktig når den tas ut, men en negativ kant kan senke estimatet senere. Beviset bruker at $\\delta(s, y) \\le \\delta(s, u)$ for en node $y$ på veien." },
-          { question: "Hva er kjøretiden til Dijkstra med binærhaug og med Fibonacci-haug?", answer: "$O(V \\lg V + E \\lg V) = O(E \\lg V)$ med binærhaug, og $O(V \\lg V + E)$ med Fibonacci-haug." },
+          { question: "Hva er kjøretiden til Dijkstra med binærhaug og med Fibonacci-haug?", answer: "$O((V+E)\\lg V)$ med binærhaug, eller $O(E\\lg V)$ når alle noder kan nås fra kilden, og $O(V \\lg V + E)$ med Fibonacci-haug." },
           { question: "Hvordan finner vi korteste vei fra alle noder til én node?", answer: "Snu alle kantene, og løs single-source fra den noden. Er grafen uvektet, er BFS nok (eksamen august 2024, oppgave 7)." },
           { question: "Hvordan gjør vi om «størst mulig produkt av sannsynligheter» til et korteste-vei-problem?", answer: "Vi setter $w(u, v) = -\\lg p(u, v)$. Det er ikke-negativt når $p \\le 1$, og størst produkt blir minst sum." },
         ] },
