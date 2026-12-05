@@ -50,7 +50,7 @@ export const EXAM_CARDS_PART_LEC11 = [
     id: "e17a-8", lecture: 11, theme: 3, year: 2017, term: "9. august 2017", oppg: 8,
     title: "Floyd-Warshall: D(4) og Π(4) fra figur 4", source: SRC_17A, figure: <OppgFigD3Pi17 />,
     text: ["Lurvik og Smartnes har slått seg sammen, for å finne de korteste veiene mellom alle noder i en rettet, vektet graf. De har valgt å bruke Floyd-Warshall, men etter å ha utført den manuelt i et par iterasjoner har de begynt å lure på om det er noe galt med grafen deres. Du har sagt du skal hjelpe dem med neste iterasjon.", "D(3) og Π(3) er som angitt i figur 4 på neste side. Hva blir D(4) og Π(4)?"],
-    note: "Originalen ber om hele tabellene. Her er spørsmålet begrenset til cellen (1, 2), og svaralternativene er laget for kortet. Løsningsforslaget sier at oppgaven er tatt ut av sensur der det gir økt poengsum, fordi tabellene i eksamenssettet er merket D(3) og Π(3) (skrivefeil).",
+    note: "Originalen ber om hele tabellene. Her er spørsmålet begrenset til cellen (1, 2), og svaralternativene er laget for kortet. Løsningsforslaget sier at oppgaven er tatt ut av sensur der det gir økt poengsum, fordi svartabellene i eksamenssettet feilaktig var merket D(3) og Π(3).",
     ownOptions: true,
     options: [
       { t: "D(4) på (1, 2) = −6, og Π(4) på (1, 2) = 3", ok: true },
@@ -223,21 +223,21 @@ export const EXAM_CARDS_PART_LEC11 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "I iterasjon k: t[i][j] = t[i][j] + t[i][k] · t[k][j]. Stiene som går via k blir tik · tkj.", ok: true },
+      { t: "Start med én per direkte kant og null ellers, inkludert på diagonalen. I iterasjon k: t[i][j] = t[i][j] + t[i][k] · t[k][j].", ok: true },
       { t: "Bruk Floyd-Warshall med min og +, som gir antall stier.", ok: false },
       { t: "Bytt ∨ med ∧ og ∧ med ∨, så teller den stiene.", ok: false },
       { t: "Det går ikke å telle stier med transitiv lukking.", ok: false }
     ],
     steps: [
-      "Når vi får lov til å gå via k, teller vi først alle stier som ikke går via k: det er t[i][j].",
+      "Start med de direkte kantene. Sett diagonalen til 0 slik at tomme stier ikke telles i produktet. Når vi åpner for k, beholder vi de gamle stiene som ikke bruker k som mellomnode.",
       "Deretter teller vi alle stier som går via k: én sti fra i til k og én fra k til j. Det gir t[i][k] · t[k][j].",
-      "Siden grafen er asyklisk, deler disse stiene ingen noder, så antallet kombinasjoner blir [[green:t[i][k] · t[k][j] kombinasjoner]]."
+      "I en DAG møtes de to delstiene bare i k. Ellers ville de danne en sykel. Diagonalen forblir 0, så rad og kolonne k endres ikke i denne runden."
     ],
     thinking: ["Hvor mange kombinasjoner av en sti fra i til k og en sti fra k til j finnes?"],
     traps: [
       { t: "Floyd-Warshall med min", why: "min og + gir korteste vei, ikke antall stier." }
     ],
-    answer: "[[green:Oppdater t[i][j] til t[i][j] + t[i][k] · t[k][j] i hver iterasjon.]] Grafen er asyklisk, så stiene via k er disjunkte."
+    answer: "[[green:Oppdater t[i][j] til t[i][j] + t[i][k] · t[k][j] i hver iterasjon.]] Start med null på diagonalen. Hvis også tomme stier skal telles, sett diagonalen til 1 etter løkkene."
   }
 ];
 
@@ -258,7 +258,7 @@ export const OVING_KORT_FOR_F11 = [
     "Dijkstra er riktig her, fordi kantvektene ikke er negative."
   ], "[[green:Kjør algoritmen én gang fra hver node, totalt Θ(V) ganger.]] Θ(V) angir antall kjøringer, ikke kjøretiden."),
 
-  ov("o11-3", 3, "Alle-til-alle med SSSP, og kjøretid", ["Hvordan kan du raskest finne korteste vei mellom alle par med noder i en rettet graf uten negative sykler ved å kjøre en av algoritmene nedenfor fra hver node? Hva blir kjøretiden?"], [
+  ov("o11-3", 3, "Alle-til-alle med SSSP, og kjøretid", ["Hvordan kan du raskest finne korteste vei mellom alle par med noder i en rettet graf med minst én kant og uten negative sykler ved å kjøre en av algoritmene nedenfor fra hver node? Hva blir kjøretiden?"], [
     { t: "Bellman-Ford, O(V²E)", ok: true },
     { t: "Bellman-Ford, O(V³)", ok: false },
     { t: "Dijkstra med min-haug, O(V² lg V + VE)", ok: false },
@@ -286,7 +286,7 @@ export const OVING_KORT_FOR_F11 = [
     "NIL betyr at det ikke finnes en siste node før j. Det er bare mulig hvis stien er trivielt (i = j), eller hvis det ikke finnes noen sti."
   ], "[[green:Enten er i = j, eller så finnes det ingen sti fra i til j.]]"),
 
-  ov("o11-6", 6, "Kjøretiden til Floyd-Warshall", ["Hva er kjøretiden til FLOYD-WARSHALL?"], [
+  ov("o11-6", 6, "Kjøretiden til Floyd-Warshall", ["Hva er den strammeste oppgitte øvre grensen for kjøretiden til FLOYD-WARSHALL?"], [
     { t: "O(V³)", ok: true },
     { t: "O(VE)", ok: false },
     { t: "O(V⁴)", ok: false },
@@ -335,7 +335,7 @@ export const OVING_KORT_FOR_F11 = [
     "Enten finnes det en sti uten k, eller så finnes det en sti via k, som er en sti fra i til k og en fra k til j."
   ], "[[green:t(k)_ij = t(k−1)_ij ∨ (t(k−1)_ik ∧ t(k−1)_kj).]] ∨ er «eller» og ∧ er «og»."),
 
-  ov("o11-12", 12, "Transitiv lukning med den generelle Floyd-Warshall", ["Vi skal implementere transitiv lukning ved å bruke den generelle varianten av Floyd-Warshall. Du skal avgjøre hvilke funksjoner f og g den modifiserte Floyd-Warshall må bruke for å gi den transitive lukningen. Som input får du nabomatrisen T."], [
+  ov("o11-12", 12, "Transitiv lukning med den generelle Floyd-Warshall", ["Vi skal implementere transitiv lukning ved å bruke den generelle varianten av Floyd-Warshall. Du skal avgjøre hvilke funksjoner f og g den modifiserte Floyd-Warshall må bruke for å gi den transitive lukningen. Som input får du nabomatrisen T. Sett diagonalen til 1 før løkkene hvis tomme stier skal telle som nåbarhet."], [
     { t: "f(x, y) = x eller y, og g(x, y) = x og y", ok: true },
     { t: "f(x, y) = min(x, y), og g(x, y) = x + y", ok: false },
     { t: "f(x, y) = x og y, og g(x, y) = x eller y", ok: false },

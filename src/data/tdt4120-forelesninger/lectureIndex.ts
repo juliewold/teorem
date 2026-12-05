@@ -2,8 +2,8 @@ import { FL_BASE } from "./routes";
 
 export const COURSE_LECTURES = [
   { no: "1", title: "Algoritmer og kompleksitet", route: FL_BASE + "/f1", ready: true },
-  { no: "2a", title: "Datastrukturer", route: FL_BASE + "/f2a", ready: true },
-  { no: "2b", title: "Problemer og reduksjoner", route: FL_BASE + "/f2b", ready: true },
+  { no: "2a", supporting: true, title: "Datastrukturer", route: FL_BASE + "/f2a", ready: true },
+  { no: "2b", supporting: true, title: "Problemer og reduksjoner", route: FL_BASE + "/f2b", ready: true },
   { no: "3", title: "Splitt og hersk", route: FL_BASE + "/f3", ready: true },
   { no: "4", title: "Rangering i lineær tid", route: FL_BASE + "/f4", ready: true },
   { no: "5", title: "Rotfaste trestrukturer", route: FL_BASE + "/f5", ready: true },
@@ -17,3 +17,5 @@ export const COURSE_LECTURES = [
   { no: "13", title: "NP-kompletthet", route: FL_BASE + "/f13", ready: true },
   { no: "14", title: "NP-komplette problemer", route: FL_BASE + "/f14", ready: true }
 ];
+
+export const ORDINARY_LECTURES = COURSE_LECTURES.filter(lecture => lecture.ready && !("supporting" in lecture));

@@ -819,7 +819,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "[[green:Å bruke kjøretiden for verste tilfelle kan være for pessimistisk.]] Amortisert analyse viser gjennomsnittet over en serie operasjoner."
   },
   {
-    id: "e25d-9", lecture: "2b", theme: 3, support: true, year: 2025, term: "15. desember 2025", oppg: 9,
+    id: "e25d-9", lecture: 13, theme: 1, year: 2025, term: "15. desember 2025", oppg: 9,
     title: "Hvilken vei skal reduksjonen gå?", source: SRC_25D,
     text: ["Du studerer et problem P, og vil sammenligne det med et annet, kjent problem Q ved å finne en effektiv reduksjon. Hvilken vei vil du redusere for å vise hva? Forklar kort."],
     ownOptions: true,
@@ -843,7 +843,7 @@ export const EXAM_CARDS_PART_1 = [
     answer: "[[green:Hvis Q er vanskelig, reduser fra Q til P. Hvis Q er lett, reduser fra P til Q.]]"
   },
   {
-    id: "e22d-14", lecture: "2b", theme: 3, support: true, year: 2022, term: "19. desember 2022", oppg: 14,
+    id: "e22d-14", lecture: 13, theme: 1, year: 2022, term: "19. desember 2022", oppg: 14,
     title: "Grafisomorfi og faktorisering", source: SRC_22D,
     text: ["Din venn Smartnes mener at grafisomorfi er minst like vanskelig som faktorisering. For å etablere dette tenker hun å vise at en løsning på det ene problemet kan, med litt ekstra beregning, brukes til å løse det andre. Forklar hvilket problem sin løsning som i så fall må kunne brukes på det andre problemet, og hvorfor det fører til den ønskede konklusjonen."],
     ownOptions: true,

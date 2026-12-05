@@ -19,11 +19,11 @@ export const EXAM_CARDS_PART_LEC10 = [
   {
     id: "e22d-10", lecture: 10, theme: 3, year: 2022, term: "19. desember 2022", oppg: 10,
     title: "Bellman-Ford med tidlig stopp", source: SRC_22D,
-    text: ["Anta at du legger inn en sjekk i Bellman-Ford som avslutter algoritmen dersom ingen avstandsestimater endrer seg i løpet av en iterasjon. Hva blir den totale kjøretiden i beste tilfelle, om du antar at det finnes stier fra startnoden til alle andre? Forklar kort."],
+    text: ["Anta at du legger inn en sjekk i Bellman-Ford som avslutter algoritmen dersom ingen avstandsestimater endrer seg i løpet av en iterasjon. Hva blir den totale kjøretiden i beste tilfelle, om du antar at det er minst to noder og finnes stier fra startnoden til alle andre? Forklar kort."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Θ(E). To iterasjoner er nok i beste tilfelle: den første setter avstandene, og den andre finner ingen endring. Da blir kjøretiden Θ(V + E), som er Θ(E) når alle nodene kan nås.", ok: true },
+      { t: "Θ(E). Høyst to gjennomløp holder i beste tilfelle: den første setter avstandene, og den andre finner ingen endring. Da blir kjøretiden Θ(V + E), som er Θ(E) når alle nodene kan nås.", ok: true },
       { t: "Θ(VE), som i den vanlige versjonen.", ok: false },
       { t: "Θ(V), fordi det er én iterasjon per node.", ok: false },
       { t: "Θ(E lg V), som for Dijkstra.", ok: false }
@@ -35,7 +35,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     ],
     thinking: ["Hvor mange iterasjoner trenger vi i beste tilfelle, og hva koster én iterasjon?"],
     traps: [
-      { t: "Θ(VE)", why: "Det er verste tilfelle uten tidlig stopp, med |V| − 1 iterasjoner. I beste tilfelle er det to iterasjoner." }
+      { t: "Θ(VE)", why: "Det er verste tilfelle uten tidlig stopp, med |V| − 1 iterasjoner. I beste tilfelle holder et konstant antall gjennomløp." }
     ],
     answer: "[[green:Θ(E).]] I beste tilfelle er to iterasjoner nok, og det blir Θ(V + E), som er Θ(E) når alle nodene kan nås. Løsningsforslaget gir samme svar."
   },
@@ -55,7 +55,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     ],
     steps: [
       "Dijkstra tar ut noden med lavest avstandsestimat, og antar at estimatet da er riktig.",
-      "Det er riktig bare hvis alle kantene er ikke-negative. Da kan ingen annen vei til noden bli kortere senere.",
+      "Ikke-negative kantvekter garanterer at estimatet ved uttak er riktig.",
       "Med en negativ kant kan en node u besøkt senere gi v et lavere estimat enn den v allerede har. Den valgte noden var derfor ikke riktig. Svaret er [[green:lavest estimat antas å være riktig, og en negativ kant kan senere gi lavere estimat]]."
     ],
     thinking: ["Hva må være sant om en node når den tas ut av køen?"],
@@ -71,21 +71,21 @@ export const EXAM_CARDS_PART_LEC10 = [
     note: "Kortet tar med hovedpoenget fra løsningsforslaget: ulempen er kjøretiden. Svaralternativene er laget for kortet. Diskusjonen om maksimal flyt med heltallskapasiteter er ikke med her.",
     ownOptions: true,
     options: [
-      { t: "Metoden er enkel, men kjøretiden kan bli eksponentiell i størrelsen på vektene, fordi grafen kan få eksponentielt mange noder.", ok: true },
+      { t: "Metoden er enkel, men kjøretiden kan bli eksponentiell i vektenes bitlengde, fordi hver kant erstattes av like mange kanter som tallverdien.", ok: true },
       { t: "Metoden er raskere enn Dijkstra, fordi BFS alltid er lineær.", ok: false },
       { t: "Metoden fungerer bare når alle kantvektene er like.", ok: false },
       { t: "Metoden gir feil svar hvis grafen har sykler.", ok: false }
     ],
     steps: [
       "Kanten (u, v) med vekt k blir en sti med k kanter. Da kan BFS brukes, fordi alle kantene nå veier like mye.",
-      "Vekten er et tall, så størrelsen på input er lg k. Men vi lager k − 1 nye noder per kant.",
+      "En positiv kantvekt k trenger ⌊lg k⌋ + 1 biter. Vi lager k − 1 nye noder for den kanten.",
       "Med store vekter blir grafen eksponentielt større enn input. Derfor er kjøretiden eksponentiell i inputstørrelsen."
     ],
     thinking: ["Hvor mange biter trengs for å skrive ned vekten k, og hvor mange noder må vi lage?"],
     traps: [
       { t: "Raskere enn Dijkstra", why: "BFS er lineær, men den nye grafen er ikke liten. Dijkstra kjører i O((V + E) lg V) på den opprinnelige grafen." }
     ],
-    answer: "[[green:Enkel, men eksponentiell kjøretid i størrelsen på vektene.]] Dijkstra (forelesning 10) løser problemet uten å lage nye noder."
+    answer: "[[green:Enkel, med pseudopolynomisk kjøretid. Den vokser med vektenes tallverdi, som kan være eksponentiell i bitlengden.]] Dijkstra (forelesning 10) løser problemet uten å lage nye noder."
   },
 
   // ---- Nye eksamenskort (kontrollert mot løsningsforslag) ----
@@ -580,19 +580,19 @@ export const OVING_KORT_FOR_F10 = [
     ],
     steps: [
       "Med binærhaug er DECREASE-KEY Θ(lg n), og med Fibonacci-haug er den amortisert O(1).",
-      "EXTRACT-MIN er Θ(lg n) med begge hauger, så den endrer seg ikke.",
-      "MINIMUM er O(1) med begge hauger. Svaret er [[green:DECREASE-KEY]]."
+      "EXTRACT-MIN har logaritmisk amortisert kostnad i begge analysene. Ett enkelt uttak fra en Fibonacci-haug kan koste mer.",
+      "Svaret er [[green:DECREASE-KEY]]. Det er amortisert nøkkelreduksjon vi bruker i kjøretidsanalysen av Dijkstra."
     ],
     thinking: ["Hvilken operasjon i Dijkstra kalles en gang per kant?"],
     traps: [
-      { t: "EXTRACT-MIN", why: "EXTRACT-MIN er Θ(lg n) også med Fibonacci-haug. Det er DECREASE-KEY som blir billigere." }
+      { t: "EXTRACT-MIN", why: "EXTRACT-MIN har amortisert O(lg n) også med Fibonacci-haug. Det er DECREASE-KEY som blir billigere." }
     ],
     answer: "[[green:DECREASE-KEY.]]"
   },
   {
     id: "o10-13", lecture: 10, theme: 7, practice: true, multi: false, ovNo: "10", oppg: 13, year: 2026, term: "øving 10", support: false,
     title: "Minst energi: hvilken algoritme", source: SRC_O10,
-    text: ["Du skal finne den måten å fremstille et stoff på som krever lavest netto energitilførsel. Reaksjonene kan være både endoterme (positive) og eksoterme (negative). Hvilken algoritme i pensum passer?"],
+    text: ["Du skal finne den måten å fremstille et stoff på som krever lavest netto energitilførsel. Reaksjonene kan være både endoterme (positive) og eksoterme (negative). Anta at det ikke finnes en negativ energisyklus som kan nås fra startstoffet. Hvilken algoritme i pensum passer?"],
     note: "Oppgaven er en kodeoppgave. Kortet tar bare med valget av algoritme. Løsningsforslaget bruker Bellman-Ford.",
     ownOptions: true,
     options: [
@@ -604,7 +604,7 @@ export const OVING_KORT_FOR_F10 = [
     steps: [
       "Reaksjonene kan gi negative vekter, fordi eksoterme reaksjoner frigjør energi.",
       "Dijkstra krever ikke-negative vekter, og BFS finner ikke korteste vei med vekter.",
-      "Svaret er [[green:Bellman-Ford]]. Den slakker kantene |V| ganger, som i løsningsforslaget."
+      "Svaret er [[green:Bellman-Ford]]. Standardversjonen relakserer kantene |V| − 1 ganger og bruker ett ekstra gjennomløp til sykluskontroll."
     ],
     thinking: ["Kan kantvektene være negative her?"],
     traps: [

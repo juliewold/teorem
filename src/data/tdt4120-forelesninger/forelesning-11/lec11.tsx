@@ -152,7 +152,7 @@ export const LECTURE11 = {
             <SimIntro11 problem="Finn ut om det finnes en vei mellom hvert par av noder, uten å bry seg om lengden." input="Grafen på lysark s. 65, med 5 noder og 7 kanter. Startmatrisen T(0) er 1 på diagonalen og der det er kant." resultat="Den transitive lukningen T*, med 1 der det finnes en vei." />
             <SimTransClosure />
             <div className="rule"><b>Regelen:</b> {rtc11("$t_{ij} = t_{ij} \\vee (t_{ik} \\wedge t_{kj})$. Det finnes en vei fra $i$ til $j$ hvis den allerede finnes, eller hvis det finnes en vei via $k$.")}</div>
-            <p className="small muted">{rtc11("Lysarkene bruker også en ny tabell per runde. Det gir samme svar, og én tabell er trygt (lysark s. 56).")}</p>
+            <p className="small muted">{rtc11("Lysarkene viser også en variant med ny tabell per runde. Én tabell gir samme svar. I runde $k$ kan verken $t_{ik}$ eller $t_{kj}$ endres: for eksempel er $t_{ik} \\vee (t_{ik} \\wedge t_{kk})$ lik $t_{ik}$. Da bruker hver oppdatering de samme verdiene som i varianten med ny tabell.")}</p>
             <ExamSection ids={["e17d-4", "e24a-15"]} />
           </div>
         );
@@ -173,11 +173,10 @@ export const LECTURE11 = {
                 <tr><td><b>Dijkstra fra hver node, med tabell</b></td><Td>$\\Theta(V^3)$</Td><Td>enkel graf med ikke-negative kanter</Td></tr>
                 <tr><td><b>Dijkstra fra hver node, med binærhaug</b></td><Td>$O(V(V+E)\\lg V)$</Td><Td>ikke-negative kanter</Td></tr>
                 <tr><td><b>Bellman-Ford fra hver node</b></td><Td>$\\Theta(V^2 E)$ med minst én kant</Td><Td>kantliste, ingen negative sykler</Td></tr>
-                <tr><td><b>Floyd-Warshall</b></td><Td>$\\Theta(V^3)$, med $\\Theta(V^2)$ plass</Td><Td>ingen negative sykler</Td></tr>
+                <tr><td><b>Floyd-Warshall</b></td><Td>$\\Theta(V^3)$ tid. $\\Theta(V^2)$ plass når tabellene oppdateres på stedet.</Td><Td>ingen negative sykler</Td></tr>
               </tbody>
             </table>
             <div className="rule"><b>Valget:</b> {rtc11("Med en Fibonacci-haug per kjøring blir Dijkstra totalt $O(VE+V^2\\lg V)$. Har grafen negative kanter, er Dijkstra utelukket. Floyd-Warshall er da det enkleste valget, og er raskere enn Bellman-Ford fra hver node når grafen er tett.")}</div>
-            <p className="small muted">{rtc11("Ikke pensum: matrisemultiplikasjon med min og + (kap. 23.1), og Johnsons algoritme (kap. 23.3).")}</p>
             <ExamSection ids={["e26a-3", "e23d-12"]} />
           </div>
         );

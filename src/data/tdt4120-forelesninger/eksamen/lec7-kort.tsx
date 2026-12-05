@@ -399,7 +399,7 @@ export const EXAM_CARDS_PART_6 = [
     title: "Hvilke trær er Huffman-trær?", source: SRC_24D,
     text: [
       "Du har frekvensene a = 8, b = 4, c = 2 og d = 4. Hvilke av trærne 1–5 i figur 1 er korrekte Huffman-trær for disse tegnene, med disse frekvensene?",
-      "Figur 1 står på side 3 i eksamenssettet. Trærne er: (1) d på dybde 1, c på dybde 2, a og b på dybde 3. (2) fire tegn alle på dybde 2. (3) a på dybde 1, b på dybde 2, c og d på dybde 3. (4) a på dybde 1, d på dybde 2, b og c på dybde 3. (5) d på dybde 1, a på dybde 2, b og c på dybde 3."
+      "Venstre og høyre barn kan bytte plass ved hver sammenslåing. Trærne er: (1) d på dybde 1, c på dybde 2, a og b på dybde 3. (2) fire tegn alle på dybde 2. (3) a på dybde 1, b på dybde 2, c og d på dybde 3. (4) a på dybde 1, d på dybde 2, b og c på dybde 3. (5) d på dybde 1, a på dybde 2, b og c på dybde 3."
     ],
     note: "Svar som en liste av tall, for eksempel 1, 2, 3, 4, 5. Det er minst ett korrekt tre.",
     ownOptions: true,
@@ -410,7 +410,7 @@ export const EXAM_CARDS_PART_6 = [
       { t: "1, 3, 5", ok: false }
     ],
     steps: [
-      "Huffman slår alltid sammen de to laveste frekvensene først. Her er det c (2) og en av b eller d (4), og den siste slås sammen med a.",
+      "Huffman slår alltid sammen de to laveste frekvensene først. Her slås c (2) sammen med b eller d (4) til vekt 6. Kombiner 6 med den gjenværende vekten 4, og slå deretter sammen 10 og a (8).",
       "Tre 1 har a dypt (dybde 3), og a har høyest frekvens, så den skal stå grunt. Tre 2 er fast lengde, og det er ikke Huffman. Tre 5 har d grunt og a dypere, og det er også feil.",
       "Trær 3 og 4 har a på dybde 1, og de to sjeldneste nederst. Svaret er [[green:3, 4]]."
     ],

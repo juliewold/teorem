@@ -61,10 +61,10 @@ export const LECTURE10 = {
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
               <NegKantFig />
             </div>
-            <div className="rule"><b>En negativ kant alene er ikke et problem.</b> {rtc("Avstanden blir riktig så lenge veien ikke går rundt en negativ sykel. Bellman-Ford håndterer negative kanter (se tema 3).")}</div>
+            <div className="rule"><b>En negativ kant alene er ikke et problem.</b> {rtc("En negativ kant gjør ikke avstanden ubegrenset. For et nåbart mål finnes en endelig korteste avstand hvis ingen negativ sykel kan nås fra kilden og derfra nå målet. Bellman–Ford håndterer negative kanter og varsler om negative sykler som kan nås fra kilden.")}</div>
             <NegSyklerFig />
             <div className="warn"><b>Nåbar negativ sykel:</b> {rtc("hvis en negativ sykel kan nås fra $s$, finnes det ingen endelig korteste avstand til nodene etter sykelen: $\\delta(s, v) = -\\infty$. Noder som ikke kan nås fra $s$, påvirkes ikke, selv om sykelen finnes i grafen.")}</div>
-            <div className="rule"><b>Korteste enkel vei (J3):</b> {rtc("hvis målet kan nås, finnes det en korteste enkel sti, også med negative sykler. Men vi kan ikke finne den i polynomisk tid, med mindre P = NP.")}</div>
+            <div className="rule"><b>Korteste enkel vei (J3):</b> {rtc("hvis målet kan nås, finnes det en korteste enkel sti, også med negative sykler. I det generelle tilfellet er problemet NP-hardt. En polynomisk algoritme for alle slike instanser ville gitt P = NP.")}</div>
             <div className="rule"><b>Reduksjon (J4):</b> {rtc("gang alle vekter med $-1$. Mengden av enkle stier er den samme, men rekkefølgen etter vekt snus. En korteste enkel sti blir en lengste enkel sti, og omvendt.")}</div>
             <div className="rule"><b>Optimal delstruktur:</b> En delsti av en korteste vei må selv være kortest. Ellers kunne vi byttet den ut med en billigere delsti og gjort hele veien billigere.</div>
             <h3>Korteste-vei-tre (J5)</h3>

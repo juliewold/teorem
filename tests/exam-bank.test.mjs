@@ -90,3 +90,16 @@ test("saved order and position survive a rating change and are scoped to the use
   assert.equal(other.latest(), undefined);
   assert.deepEqual(other.overview("tema"), { open: [], top: 0 });
 });
+
+
+test("support tasks are available by ID and excluded from ordinary sessions", () => {
+  const support = task("e24d-3", 3, { support: true });
+  const ordinary = task("e24d-1", 1, { lecture: 9 });
+  const supportLecture = { ...lectures["2b"], title: "Reduksjoner (støttestoff)" };
+  const bank = buildExamBank([support, ordinary], { ...lectures, "2b": supportLecture });
+  assert.deepEqual(bank.all.map(card => card.id), [ordinary.id]);
+  assert.deepEqual(bank.exams[0].cards.map(card => card.id), [ordinary.id]);
+  assert.deepEqual(bank.lectures.map(lecture => lecture.id), ["9"]);
+  assert.equal(bank.byId.get(support.id).card, support);
+  assert.equal(bank.exams[0].coverage, "curriculum");
+});

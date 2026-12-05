@@ -4,7 +4,7 @@
 // med konkrete tall før generelle formler. Alle gjennomregnede eksempler har oppgave, mål, steg, markert svar og
 // en forklaring på hvorfor vi er ferdige (`Gjennomregnet`).
 import * as React from "react";
-import { rt, TeX, ExamSection } from "../shared/felles-komponenter";
+import { rt, TeX, ExamSection, MstPseudo } from "../shared/felles-komponenter";
 import { MSol, Eks } from "../shared/felles-losning";
 import { RekTreeFig } from "./lec3-rectree";
 import { MK, mc } from "./lec3-splitt-og-hersk-farger";
@@ -483,13 +483,13 @@ export function T3MasterUtvidet() {
   return (
     <div>
       <h3>15. Når kan ikke masterteoremet brukes?</h3>
-      <div className="small">{rt("Masterteoremet krever $T(n) = a\\,T(n/b) + f(n)$, like store delinstanser, og $f(n)$ må være $\\Theta(n^{d}\\lg^{k} n)$. Hvis én av disse tingene mangler, må du bruke en annen metode.")}</div>
+      <div className="small">{rt("Masterteoremet gjelder rekurrenser på formen $T(n) = a\\,T(n/b) + f(n)$ når ett av de tre tilfellene passer. Tilfellene 1 og 3 krever et polynomisk gap fra $n^{\\log_b a}$. Tilfelle 3 krever også regularitet. Tilfelle 2 dekker $f(n)=\\Theta(n^{\\log_b a}\\lg^k n)$ for $k \\ge 0$.")}</div>
       <table className="tab rek3">
         <thead><tr><th>Rekurrens</th><th>Hvorfor masterteoremet ikke gjelder</th><th>Metode</th></tr></thead>
         <tbody>
           <tr><td>{rt("$T(n) = T(n-1) + n$")}</td><td>{rt("Argumentet er $n - 1$, ikke $\\frac{n}{b}$.")}</td><td>{rt("iterasjon (tema 2)")}</td></tr>
           <tr><td>{rt("$T(n) = T(\\frac{n}{5}) + T(\\frac{4n}{5}) + n$")}</td><td>{rt("De to delinstansene har ulik størrelse.")}</td><td>{rt("rekursjonstre og substitusjon (tema 2, punkt 13)")}</td></tr>
-          <tr><td>{rt("$T(n) = 2\\,T(\\frac{n}{2}) + \\frac{n}{\\lg n}$")}</td><td>{rt("$f(n) = \\frac{n}{\\lg n}$ er ikke $\\Theta(n^{d}\\lg^{k} n)$ med $k \\ge 0$, og ligger mellom de to tilfellene.")}</td><td>{rt("rekursjonstre, med harmonisk sum (under)")}</td></tr>
+          <tr><td>{rt("$T(n) = 2\\,T(\\frac{n}{2}) + \\frac{n}{\\lg n}$")}</td><td>{rt("$f(n)=n/\\lg n$ er mindre enn $n$, men mangler det polynomiske gapet som tilfelle 1 krever. Tilfelle 2 dekker ikke en negativ logaritmeeksponent.")}</td><td>{rt("rekursjonstre, med harmonisk sum (under)")}</td></tr>
           <tr><td>{rt("To rekurrenser som henger sammen, for eksempel $T$ og $S$")}</td><td>{rt("Det er to ukjente, og masterteoremet tar bare én.")}</td><td>{rt("sett den ene inn i den andre først (under)")}</td></tr>
         </tbody>
       </table>
@@ -600,6 +600,43 @@ export function T3MasterUtvidet() {
         svar="$T(n) = \Omega(n^{\log_3 2})$. Denne ulikheten gir ingen øvre grense."
         ferdig="Oppgave 22 gir derfor to svar: $\Omega(n^{\log_3 2})$ fra denne ulikheten, og $O(n\lg n)$ fra den forrige. Vi kan ikke kombinere dem til $\Theta$."
       />
+    </div>
+  );
+}
+
+
+const STACK_STEPS = [
+  ["Kall F(3)", "–", "Ingen returverdi ennå"],
+  ["Kall F(2)", "3", "3 venter på å gange med returverdien"],
+  ["Kall F(1)", "3, 2", "2 venter på å gange med returverdien"],
+  ["Treff grunntilfellet", "3, 2", "F(1) returnerer 1"],
+  ["Ta av rammen for 2", "3", "2 · 1 = 2"],
+  ["Ta av rammen for 3", "–", "3 · 2 = 6"],
+];
+
+export function RekursjonOgIterasjon() {
+  const [step, setStep] = React.useState(0);
+  const [action, stack, result] = STACK_STEPS[step];
+  return (
+    <div>
+      <h3>Rekursjon og iterasjon (appendiks G)</h3>
+      <p>En løkkerunde kan bli ett rekursivt kall. Send med variablene som neste runde trenger. Sjekk en while-betingelse før arbeidet og en repeat-while-betingelse etter arbeidet.</p>
+      <MstPseudo lines={["Sum(i, n, s)", "  if i > n: return s", "  return Sum(i + 1, n, s + i)"]} />
+      <p>{rt("Start med $\\text{Sum}(1,n,0)$. Før hvert kall er $s$ summen av tallene før $i$. Returverdien fra det rekursive kallet sendes rett videre. Du kan erstatte halekallet med samtidige oppdateringer av $i$ og $s$ og gå tilbake til betingelsen.")}</p>
+
+      <h4>Når det gjenstår arbeid etter returen</h4>
+      <p>{rt("I $F(n)=n\\cdot F(n-1)$ med $F(1)=1$ venter hvert kall på en verdi det skal gange med. Legg verdien av $n$ på en eksplisitt stakk før du går videre. Her er ganging det eneste som kan gjenstå. I en generell algoritme lagrer en ramme de lokale variablene som trengs, hvor utførelsen skal fortsette og eventuelle ferdige delresultater.")}</p>
+      <MstPseudo lines={["F-Iterativ(n), n ≥ 1", "  S = tom stakk", "  while n > 1", "    Push(S, n)", "    n = n − 1", "  verdi = 1", "  while S ikke er tom", "    verdi = Pop(S) · verdi", "  return verdi"]} />
+      <table className="tab">
+        <thead><tr><th>Handling for F(3)</th><th>Stakk fra bunn til topp</th><th>Resultat</th></tr></thead>
+        <tbody><tr><td>{action}</td><td>{stack}</td><td>{result}</td></tr></tbody>
+      </table>
+      <div aria-label="Steg i kallstakken">
+        <button type="button" className="navbtn" disabled={step === 0} onClick={() => setStep(step - 1)}>← Forrige</button>{" "}
+        <span aria-live="polite">Steg {step + 1} av {STACK_STEPS.length}</span>{" "}
+        <button type="button" className="navbtn" disabled={step === STACK_STEPS.length - 1} onClick={() => setStep(step + 1)}>Neste →</button>
+      </div>
+      <p>Pop gjenopptar det nyeste ventende kallet først. Det gjenskaper retur­rekkefølgen. Har et kall flere rekursive delkall, oppdaterer du rammen med delresultatet og neste instruksjon før du legger neste delkall på stakken.</p>
     </div>
   );
 }

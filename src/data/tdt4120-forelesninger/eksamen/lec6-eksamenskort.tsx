@@ -153,7 +153,8 @@ export const EXAM_CARDS_PART_5 = [
     title: "Stabil matching med like preferanser", source: SRC_24D,
     text: [
       "Din venn Smartnes jobber med å matche n organdonorer og n resipienter med prioriterte ventelister. Han modellerer det som en stabil matching, der alle kvinner rangerer mennene likt, og alle menn rangerer kvinnene likt. Ikke alle er kompatible, og målet er å matche flest mulig, samtidig som det ikke finnes blokkerende par.",
-      "Hvordan ville du ha løst problemet til Smartnes? Forklar kort. Det holder å finne størrelsen på den største stabile matchingen."
+      "Hvordan ville du ha løst problemet til Smartnes? Forklar kort. Det holder å finne størrelsen på den største stabile matchingen.",
+      "I denne oppgaven kan to personer danne et blokkerende par selv om de er inkompatible."
     ],
     ownOptions: true,
     options: [
@@ -163,7 +164,7 @@ export const EXAM_CARDS_PART_5 = [
       { t: "Bruk Bellman-Ford på den bipartitte grafen for å finne den lengste stien.", ok: false }
     ],
     steps: [
-      "Med like preferanser rangerer alle mennene i samme rekkefølge, og alle kvinnene rangerer dem likt. En stabil matching må da matche par i samme rekkefølge i begge listene.",
+      "Med like preferanser rangerer alle mennene i samme rekkefølge, og alle kvinnene rangerer dem likt. To kryssende par gir et blokkerende par: de to som står tidligst på hver sin liste foretrekker hverandre. Det gjelder også hvis de er inkompatible, etter oppgavens særregel. Derfor må parene komme i samme rekkefølge.",
       "Det er akkurat det en felles delsekvens sier: elementene må komme i samme rekkefølge i begge sekvensene.",
       "Vi bruker LCS, men to personer matcher når det er en kant mellom dem, i stedet for når de er like. Rekurrensen blir c[i, j] = c[i−1, j−1] + 1 når det er en kant, og max av c[i, j−1] og c[i−1, j] ellers.",
       "Svaret er [[green:c[n, n], lengden av den største stabile matchingen]]. Tabellen har $n^2$ celler, så det tar $\\Theta(n^2)$ tid."

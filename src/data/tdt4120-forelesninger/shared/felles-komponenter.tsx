@@ -299,6 +299,21 @@ export function SolutionBlock({ card }) {
 }
 
 // Kort med flere riktige svar: avkrysningsbokser, og svaret vises etter "Sjekk svar".
+function ExamSource({ source }) {
+  const archiveUrl = name => /^\d{4}\.(aug|nov|des)\.tdt4120\.(oppg|losn)\.no\.pdf$/.test(name)
+    ? "https://algdat.idi.ntnu.no/arkiv/" + name : undefined;
+  const questionUrl = archiveUrl(source.oppg) ?? source.oppgUrl;
+  const solutionUrl = archiveUrl(source.losn);
+  return (
+    <p className="small muted">
+      Kilde: <a href={questionUrl} target="_blank" rel="noopener noreferrer">{source.oppg}</a>
+      {" · "}Løsningsforslag: {solutionUrl
+        ? <a href={solutionUrl} target="_blank" rel="noopener noreferrer">{source.losn}</a>
+        : source.losn}
+    </p>
+  );
+}
+
 export function MultiExamCard({ card, standalone = false, className = "" }) {
   const [sel, setSel] = React.useState({});
   const [checked, setChecked] = React.useState(false);
@@ -324,10 +339,7 @@ export function MultiExamCard({ card, standalone = false, className = "" }) {
           </div>
         )}
       </div>
-      <p className="small muted">
-        Kilde: <a href={src.oppgUrl} target="_blank" rel="noopener noreferrer">{src.oppg}</a>
-        {" · "}Løsningsforslag: {src.losn}
-      </p>
+      <ExamSource source={src} />
       {card.note && <p className="small muted">{rt(card.note)}</p>}
       <p><strong>Kryss av for alle svar som er riktige:</strong></p>
       <div className="opts">
@@ -412,10 +424,7 @@ export function SingleExamCard({ card, standalone = false, className = "" }) {
           </div>
         )}
       </div>
-      <p className="small muted">
-        Kilde: <a href={src.oppgUrl} target="_blank" rel="noopener noreferrer">{src.oppg}</a>
-        {" · "}Løsningsforslag: {src.losn}
-      </p>
+      <ExamSource source={src} />
       {card.note && <p className="small muted">{rt(card.note)}</p>}
       {card.ownOptions && <p className="small muted">Svaralternativene er laget av meg, ikke fra eksamen. Ett er riktig.</p>}
       <p><strong>Velg ett svar:</strong></p>

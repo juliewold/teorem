@@ -170,14 +170,15 @@ export const LECTURE12 = {
               <tbody>
                 <tr><td><b>Ford-Fulkerson</b> (vilkårlig sti)</td><td>{rtc12("$O(E \\cdot \\lvert f^* \\rvert)$")}</td><td>{rtc12("heltall, positiv maks-flyt og $V=O(E)$ med nabolister")}</td></tr>
                 <tr><td><b>Edmonds-Karp</b> (BFS)</td><td>{rtc12("$O(VE^2)$")}</td><td>{rtc12("med nabolister og $V=O(E)$, uavhengig av kapasitetene")}</td></tr>
-                <tr><td><b>Bipartitt matching</b> med flyt</td><td>{rtc12("$O(VE)$")}</td><td>{rtc12("flyten er høyst $V$, og kapasitetene er $1$")}</td></tr>
+                <tr><td><b>Bipartitt matching</b> med flyt</td><td>{rtc12("$O(VE)$")}</td><td>{rtc12("flytverdien er høyst $V$. Bruk nabolister og se bort fra isolerte noder ved bygging av flytnettet, slik at det får $O(E)$ kanter")}</td></tr>
               </tbody>
             </table>
             <h3>Korrekthet</h3>
             <ul className="plain">
               <li>{rtc12("Når stien ikke finnes lenger, er flyten maksimal. Det følger av maks-flyt/min-snitt-teoremet.")}</li>
-              <li>{rtc12("Med heltallskapasiteter er kjøretiden begrenset av $|f^*|$, og flyten blir heltallig (L12).")}</li>
+              <li>{rtc12("Med heltallskapasiteter er antall vellykkede forøkelser høyst $|f^*|$, og flyten blir heltallig (L12).")}</li>
             </ul>
+            <p>{rtc12("Med rasjonale kapasiteter terminerer Ford-Fulkerson også. Gang alle kapasitetene med en fellesnevner for å få heltall. De samme stivalgene gir da de samme forøkelsene, skalert med fellesnevneren.")}</p>
             <div className="warn"><b>Ford-Fulkerson kan gå evig:</b> {rtc12("med irrasjonale kapasiteter kan metoden fortsette uten å bli ferdig. Edmonds-Karp har ikke dette problemet, siden antall runder er $O(VE)$ uansett kapasiteter.")}</div>
             <div className="rule"><b>Forskjeller:</b> {rtc12("Ford-Fulkerson er en metode der stien kan velges fritt. Edmonds-Karp er en konkret valgregel (BFS), og den gir en garantert kjøretid.")}</div>
             <ExamSection ids={["e20n-8"]} title="Eksamensoppgaver: kjøretid" />
