@@ -11,7 +11,7 @@ import { OverviewPage } from "./oversikt";
 import { LaeringsmalForTema } from "./shared/laeringsmal-boks";
 import { AlgBank, AlgPage } from "./algoritmebank/algoritmebanken";
 
-import { COURSE_LECTURES } from "./lectureIndex";
+import { COURSE_LECTURES, ORDINARY_LECTURES } from "./lectureIndex";
 export { COURSE_LECTURES } from "./lectureIndex";
 
 // ---------- Forside, forelesning og oppstart ----------
@@ -154,7 +154,7 @@ export function Home() {
   );
 }
 
-const readyLectures = COURSE_LECTURES.filter(lecture => lecture.ready);
+const supportLectures = COURSE_LECTURES.filter(lecture => "supporting" in lecture && lecture.ready);
 
 function LectureStep({ href, direction }: { href?: string; direction: "previous" | "next" }) {
   const previous = direction === "previous";
@@ -176,6 +176,7 @@ export function LectureView({ lecKey, theme }) {
   const L = getLectures()[lecKey];
   const T = L.themes;
   const { search } = useLocation();
+  const readyLectures = SUPPORT_NOS.includes(lecKey) ? supportLectures : ORDINARY_LECTURES;
   const lectureIndex = readyLectures.findIndex(lecture => lecture.no === lecKey);
   const previousLecture = readyLectures[lectureIndex - 1];
   const nextLecture = readyLectures[lectureIndex + 1];

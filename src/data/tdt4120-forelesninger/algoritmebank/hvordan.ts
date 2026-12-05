@@ -26,8 +26,8 @@ export const HV = {
   },
   "Quicksort": {
     p: "Input er en tabell $A[1 : n]$ med tall som kan sammenlignes med $\\le$. Output er de samme tallene i stigende rekkefølge.",
-    h: "Velger en pivot, og PARTITION flytter mindre elementer til venstre og større til høyre. Pivoten står da på sin endelige plass, og de to delene sorteres rekursivt.",
-    k: "PARTITION plasserer pivoten på sin endelige plass, med mindre elementer til venstre og større til høyre. Er begge delene sortert, er hele tabellen sortert. Ett element eller en tom del er sortert fra start.",
+    h: "Velger en pivot, og PARTITION flytter elementer mindre enn eller lik pivoten til venstre og større elementer til høyre. Pivoten står da på sin endelige plass, og de to delene sorteres rekursivt.",
+    k: "PARTITION plasserer pivoten på sin endelige plass, med elementer mindre enn eller lik pivoten til venstre og større elementer til høyre. Er begge delene sortert, er hele tabellen sortert. Ett element eller en tom del er sortert fra start.",
     s: [
       "Styrke: sorterer på plass, og er ofte raskere i praksis enn Merge-Sort.",
       "Svakhet: $\\Theta(n^2)$ i verste tilfelle, for eksempel på sortert input med siste element som pivot."

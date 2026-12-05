@@ -55,7 +55,7 @@ export const EXAM_CARDS_LEC12_NEW = [
     ],
     thinking: ["Hvilken restkapasitet svarer til flyten, og hvilken til det som er igjen?"],
     traps: [
-      { t: "9/12 eller 9/3", why: "9 er framoverkapasiteten, altså det som er igjen. Flyten er det som kan opphæves bakover, og det er 3." }
+      { t: "9/12 eller 9/3", why: "9 er framoverkapasiteten, altså det som er igjen. Flyten er det som kan oppheves bakover, og det er 3." }
     ],
     answer: "[[green:3/12, altså f(u, v) = 3 og c(u, v) = 12.]]"
   },
@@ -83,9 +83,9 @@ export const EXAM_CARDS_LEC12_NEW = [
     answer: "[[green:Maks-flyt er lik min-snitt, og kapasiteten til et snitt er en sum av partall-kapasiteter, altså et partall.]]"
   },
   {
-    id: "e20n-8", lecture: 12, theme: 7, year: 2020, term: "23. november 2020", oppg: 8,
+    id: "e20n-8", lecture: 12, theme: 7, year: 2020, term: "24. november 2020", oppg: 8,
     title: "Ford-Fulkerson er pseudopolynomisk, ikke NP-hard", source: SRC_20N,
-    text: ["Din venn Lurvik har lest at Ford-Fulkerson har pseudopolynomisk kjøretid, og mener det er fordi maks-flyt egentlig er NP-hardt. Han argumenterer med at maks-flyt er et spesialtilfelle av vektet hyperflyt, og at det er NP-hardt å finne en heltallig vektet hyperflyt. Diskuter påstandene."],
+    text: ["Din venn Lurvik har lest at Ford-Fulkerson har pseudopolynomisk kjøretid, og mener det er fordi maks-flyt egentlig er NP-hardt. Han argumenterer med at maks-flyt er et spesialtilfelle av vektet hyperflyt, og viser til at Beckenbach begrunner NP-hardhet for heltallig vektet hyperflyt ved å redusere til 3D-Matching. Diskuter begge argumentene."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
@@ -95,15 +95,16 @@ export const EXAM_CARDS_LEC12_NEW = [
       { t: "Beckenbach har vist at maks-flyt er NP-hardt, fordi 3D-matching kan reduseres til maks-flyt.", ok: false }
     ],
     steps: [
-      "Ford-Fulkerson har kjøretid $O(E \\cdot |f^*|)$ med heltallskapasiteter. Den er [[green:polynomisk i verdien $|f^*|$, men eksponentiell i antall bits]].",
-      "Hvis maks-flyt var NP-hardt, ville det gitt P = NP, og det er ikke bevist.",
-      "Lurvik og Beckenbach reduserer i feil retning. Vi må redusere fra kjent NP-hardt problem til maks-flyt for å vise at maks-flyt er vanskelig."
+      "Ford-Fulkerson har kjøretid $O(E \\cdot |f^*|)$ med heltallskapasiteter. Grensen er [[green:polynomisk i flytverdien $|f^*|$, som kan være eksponentielt stor i bitlengden]].",
+      "Edmonds–Karp løser maks-flyt i polynomisk tid. NP-hardhet for maks-flyt ville derfor medført P = NP.",
+      "Lurvik reduserer fra maks-flyt til hyperflyt. For å overføre NP-hardhet fra hyperflyt måtte reduksjonen gå til maks-flyt.",
+      "Beckenbach går fra hyperflyt til 3D-Matching. For å overføre NP-hardhet fra 3D-Matching måtte reduksjonen gå til hyperflyt."
     ],
     thinking: ["Hva måler kjøretiden: størrelsen på input i bits, eller tallet [[f12:$|f^*|$]]?"],
     traps: [
-      { t: "Pseudopolynomisk = polynomisk", why: "Pseudopolynomisk betyr polynomisk i verdien av et tall, ikke i antall bits. Det er derfor den er eksponentiell i input-størrelsen." }
+      { t: "Pseudopolynomisk = polynomisk", why: "Pseudopolynomisk betyr polynomisk i verdien av et tall, ikke i antall bits. Kjøretiden kan derfor bli eksponentiell i bitlengden." }
     ],
-    answer: "[[green:Ford-Fulkerson er pseudopolynomisk, og Lurviks reduksjon går i feil retning.]]"
+    answer: "[[green:Ford-Fulkerson er pseudopolynomisk, og begge argumentene bruker reduksjonen i feil retning for sin påstand.]]"
   }
 ];
 
@@ -119,7 +120,7 @@ const ovFri = (id, oppg, title, text, options, steps, answer, extra = {}) => ({
 // Øving 12. Flervalgsoppgavene er fra øvingen. Oppgave 6–13 har figuren fra øvingen, gjenskapt med samme tall.
 // Kodeoppgavene (17) og oppgavene 19–21 er ikke med her: de er programmering, og de er ikke pensum for kortene.
 export const OVING_KORT_FOR_F12 = [
-  ov("o12-2", 2, "Å gjøre om et problem til flyt", ["Du innser umiddelbart at problemet kan løses som et flytproblem. Hva må du gjøre før du kan anvende algoritmene i pensum?"], [
+  ov("o12-2", 2, "Å gjøre om et problem til flyt", ["Flere fabrikker med begrenset produksjonskapasitet skal levere til flere eksamenslokasjoner. Transportnettet har antiparallelle kanter mellom fabrikkene. Hvilke endringer trengs for å bruke pensumets flytnettmodell?"], [
     { t: "Legge til et supersluk bak alle eksamenslokasjonene og en superkilde bak alle fabrikkene, med kapasitet lik produksjonskapasiteten mellom kilden og fabrikkene, og kapasitet ∞ mellom lokasjonene og sluket.", ok: true },
     { t: "Fjerne syklene som er mellom fabrikkene, siden de kan hindre oss i å finne en maksimal flyt.", ok: false },
     { t: "Splitte fabrikk-nodene i to uten å legge til supersluk og superkilde, med kapasitet lik produksjonskapasiteten mellom de to nodene.", ok: false },
@@ -220,14 +221,14 @@ export const OVING_KORT_FOR_F12 = [
     "Fra S til T: $c(s, v_1) = 21$ og $c(v_2, v_4) = 24$. Summen er $21 + 24 = 45$."
   ], "[[green:45]]: 21 + 24 = 45.", { figure: <FigOving6 /> }),
 
-  ov("o12-12", 12, "Minimalt snitt", ["På et gitt tidspunkt ser flyten i flytnettet slik ut. Hva vil det minimale snittet være?"], [
+  ov("o12-12", 12, "Minimalt snitt", ["På et gitt tidspunkt ser flyten i flytnettet slik ut. Hvilket av snittene nedenfor har minst kapasitet?"], [
     { t: "({s, v₁, v₂}, {v₃, v₄, t})", ok: false },
     { t: "({s, v₁, v₂, v₄}, {v₃, t})", ok: true },
     { t: "({s, v₁, v₃}, {v₂, v₄, t})", ok: false },
     { t: "({s, v₁}, {v₂, v₃, v₄, t})", ok: false }
   ], [
     "Et minimalt snitt er et snitt med minst kapasitet. Maks-flyt/min-snitt-teoremet sier at kapasiteten er lik maks-flyten, 23.",
-    "Nodene som kan nås fra s i restnettet, er s, v₁, v₂ og v₄. Snittet mellom dem og {v₃, t} har kapasitet 12 + 7 + 4 = 23."
+    "Send først 4 enheter langs s → v₁ → v₃ → t. Da er flytverdien 23. I det oppdaterte restnettet når vi bare s, v₁, v₂ og v₄ fra s. Snittet mellom dem og {v₃, t} har kapasitet 12 + 7 + 4 = 23."
   ], "[[green:({s, v₁, v₂, v₄}, {v₃, t})]]: kapasiteten er 23, lik maks-flyten.", { figure: <FigOving12 /> }),
 
   ov("o12-13", 13, "Restkapasiteter etter en forøkende sti", ["På et gitt tidspunkt ser flyten i flytnettet slik ut. Du finner en forøkende sti og øker flyten maksimalt langs denne stien. Hvilket alternativ beskriver restkapasitetene etter at flyten er økt?"], [
@@ -251,16 +252,16 @@ export const OVING_KORT_FOR_F12 = [
     "DFS gir ingen garanti for antall runder, slik at kjøretiden kan avhenge av [[f12:$|f^*|$]]."
   ], "[[green:Edmonds-Karp er Ford-Fulkerson der stien finnes med BFS.]]"),
 
-  ov("o12-15", 15, "Kjøretiden til Ford-Fulkerson", ["Hva stemmer om kjøretiden til Ford-Fulkerson? Velg alle som stemmer."], [
-    { t: "Fordi vi måler kjøretid basert på inputstørrelse, og tallet [[f12:$|f^*|$]] kan lagres med c·lg [[f12:$|f^*|$]] bits, hvor c er konstant, er kjøretiden eksponentiell.", ok: true },
+  ov("o12-15", 15, "Kjøretiden til Ford-Fulkerson", ["Hva stemmer om Ford–Fulkerson med heltallskapasiteter og med grafstørrelsen som egen parameter? Velg alle som stemmer."], [
+    { t: "Med uheldige stivalg kan kjøretiden vokse eksponentielt i antall biter brukt til å kode kapasitetene.", ok: true },
     { t: "Ford-Fulkerson har polynomisk kjøretid som funksjon av [[f12:$|f^*|$]].", ok: true },
     { t: "Lurespørsmål! Ford-Fulkerson er ikke en algoritme, og kan derfor ikke ha en kjøretid.", ok: false },
     { t: "Ford-Fulkerson får dårlig kjøretid siden den finner den korteste forøkende stien, som gir bare én flytenhet per runde.", ok: false }
   ], [
-    "Kjøretid måles i input-størrelse. Tallet [[f12:$|f^*|$]] tar bare lg [[f12:$|f^*|$]] bits, så kjøretiden er eksponentiell i bits, men polynomisk i verdien [[f12:$|f^*|$]].",
+    "Hver runde med heltallskapasiteter øker flyten med minst 1. Stivalget kan gi en økning på bare 1 i hver runde, og den maksimale flytverdien kan være eksponentielt stor i kapasitetenes bitlengde.",
     "Ford-Fulkerson er en metode. Men vi kan beskrive kjøretiden ved å anslå hvor mange runder den tar.",
     "Ford-Fulkerson finner ikke nødvendigvis den korteste stien. Det er BFS i Edmonds-Karp som gir den."
-  ], "[[green:Kjøretiden er eksponentiell i antall bits, men polynomisk i ]][[f12:$|f^*|$]][[green:.]]", { multi: true }),
+  ], "[[green:Kjøretiden kan være eksponentiell i kapasitetenes bitlengde. Grensen er polynomisk i ]][[f12:$|f^*|$]][[green:.]]", { multi: true, note: "Svaralternativene er presisert for dette kortet. Originalen er lenket i kilden." }),
 
   ovFri("o12-16", 16, "Bevis for Edmonds-Karp", ["Hvorfor gir BFS-valget en garanti for kjøretiden? Skisser et bevis for kjøretiden til Edmonds-Karp. Øvingen rettes ikke automatisk, så svaret er trening."], [
     { t: "Avstanden fra s til hver node i restnettet synker aldri. En kant kan være flaskehals O(V) ganger, så det er O(VE) runder. Hver runde koster O(E), og totalt O(VE²).", ok: true },
@@ -268,9 +269,9 @@ export const OVING_KORT_FOR_F12 = [
     { t: "BFS finner maks-flyt direkte, så det er bare én runde.", ok: false },
     { t: "BFS-varianten har samme kjøretid som DFS-varianten, O(E · [[f12:$|f^*|$]]).", ok: false }
   ], [
-    "Avstander i restnettet synker aldri når vi bruker BFS. Det kan vises ved at en kant bare kan være flaskehals O(V) ganger.",
+    "BFS-avstandene fra s synker aldri. Etter at (u, v) er mettet på en korteste forøkende sti, må en senere sti bruke (v, u) for å åpne (u, v) igjen. Da har BFS-avstanden til u økt med minst to siden metningen. Derfor kan hver rettet restkant mettes på en korteste sti bare O(V) ganger.",
     "Det gir O(VE) forøkende stier. Hver BFS koster O(E), så totalkostnaden er O(VE²).",
-    "Kjøretiden avhenger ikke av kapasitetene, og det er forskjellen fra Ford-Fulkerson."
+    "Grensen gjelder for Edmonds–Karps valg av stier med BFS og avhenger bare av antall noder og kanter."
   ], "[[green:O(VE) runder, hver med O(E) arbeid, gir O(VE²).]]"),
 
   ov("o12-18", 18, "Hva er en matching?", ["Hva er en matching?"], [
@@ -280,7 +281,7 @@ export const OVING_KORT_FOR_F12 = [
     { t: "Alle kantene som går mellom de to mengdene med noder L og R i en bipartitt graf.", ok: false }
   ], [
     "En matching har ingen node med to kanter. Hver node er med i høyst én kant.",
-    "Kanter som dekker alle nodene, er edge cover. Noder som dekker alle kantene, er vertex cover."
+    "Noder som til sammen treffer alle kantene, danner et nodedekke."
   ], "[[green:En delmengde av kantene, der hver node er tilknyttet maksimalt én kant fra delmengden.]]")
 ];
 
@@ -336,7 +337,7 @@ export const EXAM_CARDS_LEC12_MISSING = [
       "Restkapasiteter fra s: $(s, u)$: $8 - 7 = 1$. $(s, x)$: $6 - 5 = 1$. $(s, q)$ er full ($4/4$).",
       "Fra x: $(x, y)$ har restkapasitet $9 - 5 = 4$. Fra y: den baklengs kanten til q har restkapasitet $f(q, y) = 1$. $(y, z)$ er full ($6/6$).",
       "Fra q: den baklengs kanten til v har restkapasitet $f(v, q) = 5$. $(q, t)$ er full ($8/8$). Fra v: $(v, w)$ har restkapasitet $8 - 2 = 6$.",
-      "Fra w er $(w, t)$ full ($2/2$), og fra u er $(u, v)$ full ($7/7$). Ingen node kan nå t, så $S = \\{s, u, v, w, q, x, y\\}$ og $T = \\{t, z\\}$.",
+      "Fra w er $(w, t)$ full ($2/2$), og fra u er $(u, v)$ full ($7/7$). Søket fra s når heller ikke t, så $S = \\{s, u, v, w, q, x, y\\}$ og $T = \\{t, z\\}$.",
       "Snittkapasiteten er $c(q, t) + c(w, t) + c(y, z) = 8 + 2 + 6 = 16$, lik flyten 16. Flyten er maksimal, og svaret er ja."
     ],
     thinking: ["Hvilke kanter er fulle når vi har nådd så langt vi kan fra s?"],
@@ -358,7 +359,7 @@ export const EXAM_CARDS_LEC12_MISSING = [
       { t: "Alle noder unntatt t", ok: false }
     ],
     steps: [
-      "Kapasiteten inn i t er $3 + 2 = 5$ (kantene 4 → t og 7 → t). Det er maks-flyten.",
+      "Oppgaven oppgir maks-flytverdien 5. Kapasiteten inn i t er også $3 + 2 = 5$, som er en øvre grense.",
       "Snittet S = {1, 2} har kanter fra S til T: $(1, 5)$ med kapasitet 4, og $(2, 3)$ med kapasitet 1. Summen er $5$, lik maks-flyten.",
       "I siste iterasjon finner Ford-Fulkerson ingen sti til t. Fra 1 er $(1, 5)$ full, så vi kan bare gå til 2.",
       "Fra 2 er $(2, 3)$ full. Den eneste gjenværende kanten fra 2 er den baklengs kanten til 1, og den fører ikke videre. Dermed besøker Ford-Fulkerson nodene 1 og 2, og ingen flere."
@@ -417,13 +418,13 @@ export const EXAM_CARDS_LEC12_MISSING = [
     traps: [
       { t: "Grådig fordeling", why: "En grådig fordeling kan gi en forsker en oppgave som trengs et annet sted. Maks-flyt finner en fordeling hvis en finnes." }
     ],
-    answer: "[[green:Forsker, oppgave og prosjekt som noder, med kapasitetene over. Maks-flyt avgjør om alle oppgavene kan fordeles.]]"
+    answer: "[[green:Forsker, oppgave og prosjekt som noder, med kapasitetene over. En heltallig maks-flyt som fyller kantene til sluket, fordeler det nødvendige antallet oppgaver for hvert prosjekt.]]"
   },
   {
     id: "e18a-18", lecture: 12, theme: 6, year: 2018, term: "15. august 2018", oppg: 18,
     title: "k-orientering med maks-flyt", source: SRC_18A, figure: <FigKOrient />,
     text: ["En k-orientering har enhver node v maksimalt k(v) inn-kanter, for en funksjon k: V → N. Hvordan kan du effektivt finne k-orienteringer ved hjelp av maks-flyt?"],
-    note: "Oppgavenummeret er lest fra oppgavesettet (markeringen «10 % 18») og bør kontrolleres mot originalen. Figuren er gjenskapt etter løsningsforslaget.",
+    note: "Kortet gjelder siste del av oppgave 18. Figuren viser flytnettet for én kant, slik løsningsforslaget gjør.",
     ownOptions: true,
     options: [
       { t: "Hver kant e = {u, v} får en node e med en enhet fra s. Fra e går det en kant til u og en til v, begge med kapasitet 1. Fra u og v går det kanter til t med kapasitet k(u) og k(v). En k-orientering finnes hvis og bare hvis maks-flyten er m.", ok: true },
@@ -435,7 +436,7 @@ export const EXAM_CARDS_LEC12_MISSING = [
       "Hver kant produserer én enhet flyt, som skal gå til én av endenodene. Vi splitter kanten med en ny node e: $s \\to e$ med kapasitet 1.",
       "Fra e går det en kant til u og en til v, begge med kapasitet 1. Enheten går til den endenoden som får kanten som inn-kant.",
       "Hver opprinnelige node u kobles til sluket med kapasitet $k(u)$. Da kan u ta imot høyst $k(u)$ enheter, altså høyst $k(u)$ inn-kanter.",
-      "Det finnes en maks-flyt med verdi m (antall kanter) hvis og bare hvis en k-orientering finnes. Retningen på kant e er mot den noden som tok imot enheten."
+      "En k-orientering gir flyt av verdi m = |E|. Omvendt kan vi velge en heltallig maks-flyt siden alle kapasiteter er heltall. Når verdien er m, går hele enheten fra e til én av endenodene. Gi e retning mot den noden."
     ],
     thinking: ["Hvor mange enheter må gå ut av s, og hvor mange kan hver node ta imot?"],
     traps: [
@@ -459,11 +460,11 @@ export const OVING_KORT_FOR_F12_EXTRA = [
       { t: "Kjør Dijkstra på en graf der filnavnene er noder.", ok: false }
     ],
     steps: [
-      "Bygg en bipartitt graf med ett venstre-node for hvert filnavn $f_i$, og ett høyre-node for hver akseptabel forkortelse. Det er kant mellom $f_i$ og hver av dens forkortelser.",
-      "Legg til en superkilde og et supersluk, med kapasitet 1 på alle kanter. Da er maks-flyten lik en matching.",
+      "Bygg en bipartitt graf med én venstrenode for hvert filnavn $f_i$, og én høyrenode for hver akseptabel forkortelse. Det er kant mellom $f_i$ og hver av dens forkortelser.",
+      "Legg til kanter fra kilden til venstrenodene, fra venstre til høyre for akseptable forkortelser, og fra høyrenodene til sluket. Alle får kapasitet 1. Kantene med én enhet flyt mellom sidene i en heltallig maks-flyt gir en matching med størst mulig antall par.",
       "Hvis maks-flyten er lik antall filnavn, har hvert filnavn en unik forkortelse. Matchingen er løsningen."
     ],
-    answer: "[[green:Bipartitt matching der filnavn og forkortelser er noder. Maks-flyt gir ett unikt navn per fil.]]"
+    answer: "[[green:Bipartitt matching der filnavn og forkortelser er noder. Når maksimal flytverdi er lik antall filer, gir matchingen ett unikt navn per fil.]]"
   },
   {
     id: "o12-20", lecture: 12, theme: 8, practice: true, multi: false, ovNo: "12", oppg: 20, year: 2026, term: "øving 12", support: false,

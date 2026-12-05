@@ -10,7 +10,7 @@ import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { subjects } from "../../../data/subjects";
 import { getCurriculumConfig } from "../../../data/curriculum";
-import { COURSE_LECTURES } from "../../../data/tdt4120-forelesninger/lectureIndex";
+import { ORDINARY_LECTURES } from "../../../data/tdt4120-forelesninger/lectureIndex";
 import { practiceQuestions } from "../../../data/practiceQuestions";
 import { getSubjectFeatureCounts } from "../../../services/subjects/subjectContentCountService";
 import { hasStaticLectures } from "../../../services/subjects/subjectContent";
@@ -62,7 +62,7 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const count = (kind: keyof Awaited<ReturnType<typeof getSubjectFeatureCounts>>) => signedIn ? counts?.[kind] : undefined;
   const lectures = hasStaticLectures(subjectId);
   const units = getCurriculumConfig(subjectId)?.units;
-  const curriculumCount = lectures ? COURSE_LECTURES.filter(lecture => lecture.ready).length : (count("topics") || units?.length || count("topics"));
+  const curriculumCount = lectures ? ORDINARY_LECTURES.length : (count("topics") || units?.length || count("topics"));
   const practice = practiceQuestions.filter(item => item.subjectId === subjectId).length;
   const summaries = {
     curriculum: quantity(curriculumCount, lectures ? "forelesning" : "tema", lectures ? "forelesninger" : "temaer"),

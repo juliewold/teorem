@@ -1,5 +1,6 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
+import { isOrdinaryExamCard } from "../eksamen/examBankData";
 import { LVL } from "./levels";
 import { kjoretidRader, VARIABLER } from "./kjoretid";
 import { HV } from "./hvordan";
@@ -449,7 +450,7 @@ export function AlgBank() {
   const ql = q.trim().toLowerCase();
   const passer = it => {
     const m = metaOf(it);
-    if (niva !== "alle" && m.lvl !== niva) return false;
+    if (niva === "alle" ? m.lvl === "stotte" : m.lvl !== niva) return false;
     if (lec !== "alle" && it.l !== lec) return false;
     if (ql && !(it.n + " " + it.cat + " " + m.kw.join(" ")).toLowerCase().includes(ql)) return false;
     return true;
@@ -468,20 +469,20 @@ export function AlgBank() {
       <p className="lead">Pensumalgoritmene i pensumheftet 2026. Åpne en kategori, eller søk, og klikk på en algoritme.</p>
       <div className="alg-filter" role="search">
         <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Søk etter algoritme" aria-label="Søk etter algoritme" className="alg-sok" />
-        <select value={niva} onChange={e => setNiva(e.target.value)} aria-label="Pensumnivå">
-          <option value="alle">Alle nivåer</option>
+        <select value={niva} onChange={e => { setNiva(e.target.value); setLec("alle"); }} aria-label="Pensumnivå">
+          <option value="alle">Ordinært pensum</option>
           <option value="detalj">Må kunne i detalj</option>
           <option value="kjenne">Må kjenne til</option>
           <option value="stotte">Støttestoff</option>
         </select>
         <select value={lec} onChange={e => setLec(e.target.value)} aria-label="Forelesning">
           <option value="alle">Alle forelesninger</option>
-          {Object.keys(LEC_TITLE).map(k => <option key={k} value={k}>Forelesning {k}</option>)}
+          {Object.keys(LEC_TITLE).filter(k => (k === "2a" || k === "2b") === (niva === "stotte")).map(k => <option key={k} value={k}>Forelesning {k}</option>)}
         </select>
         <button type="button" onClick={() => setApne(Object.fromEntries(alleKeys.map(k => [k, true])))}>Åpne alle</button>
         <button type="button" onClick={() => setApne({})}>Lukk alle</button>
       </div>
-      <p className="small muted alg-teller">Viser {synlige} av {ALG_ALL.length} oppføringer · {antallPensum} pensumalgoritmer</p>
+      <p className="small muted alg-teller">Viser {synlige} av {niva === "stotte" ? ALG_ALL.length - antallPensum : antallPensum} oppføringer</p>
       {pensum.map(c => (
         <section key={c.cat} className="algkat">
           <button type="button" className="algkat-hode" aria-expanded={erApen(c.cat)} onClick={() => veksle(c.cat)}>
@@ -548,7 +549,7 @@ export function AlgPage({ slug }) {
   const forut = (HV[it.n] && HV[it.n].f) || [];
   const hv = HV[it.n] || {};
   const variabel = VARIABLER[it.n];
-  const cards = (getExamCards() || []).filter(c => examMatches(c, meta.kw));
+  const cards = (getExamCards() || []).filter(c => (meta.lvl === "stotte" ? !isOrdinaryExamCard(c) : isOrdinaryExamCard(c)) && examMatches(c, meta.kw));
   return (
     <div className="algside">
       <nav className="alg-nav-top" aria-label="Bla i Algoritmebanken">

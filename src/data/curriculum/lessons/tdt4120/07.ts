@@ -1,5 +1,5 @@
 import type { Lesson } from "../types";
-import { ActivityFigure, ExchangeFigure, GaleShapleyFigure, GreedyVsDpFigure, HuffmanStepsFigure, HuffmanTreeFigure, KnapsackGreedyFigure, WellsFigure } from "./figures07";
+import { ActivityFigure, ExchangeFigure, GreedyVsDpFigure, HuffmanStepsFigure, HuffmanTreeFigure, KnapsackGreedyFigure, WellsFigure } from "./figures07";
 
 const drive = (label: string, id: string) => ({ label, url: `https://drive.google.com/file/d/${id}/view`, kind: "drive" as const });
 
@@ -258,40 +258,6 @@ export const lesson: Lesson = {
             "**Kontroll med regnetrikset:** summen av de interne nodene er $139 + 243 + 349 + 496 + 845 = 2072$. Stemmer.",
           ] },
         ] },
-      ],
-    },
-    {
-      id: "gale-shapley",
-      title: "Tilleggsstoff utenfor eksamenspensum: Gale–Shapley",
-      blocks: [
-        { type: "box", variant: "definition", title: "Stabil matching (CLRS 25.2)", blocks: [
-          { type: "text", text: "Vi har $n$ kvinner og $n$ menn, og hver person rangerer alle på den andre siden. En **perfekt matching** parer alle. Et **blokkerende par** er en kvinne $w$ og en mann $m$ som ikke er paret med hverandre, men som **begge** heller vil ha hverandre enn partnerne sine. En matching er **stabil** hvis den ikke har noen blokkerende par. Allerede med to par kan en matching være ustabil: hvis A og B helst vil ha hverandre, men er paret med C og D (eksamen august 2025, oppgave 2)." },
-        ] },
-        { type: "pseudocode", title: "Gale-Shapley(men, women, rankings)", lines: [
-          "assign each woman and man as free",
-          "while some woman w is free",
-          "    let m be the first man on w’s ranked list to whom she has not proposed",
-          "    if m is free",
-          "        w and m become engaged to each other",
-          "    elseif m ranks w higher than the woman w′ he is engaged to",
-          "        m breaks the engagement to w′, who becomes free",
-          "        w and m become engaged to each other",
-          "    else m rejects w, with w remaining free",
-          "return the stable matching consisting of the engaged pairs",
-        ], caption: "CLRS 25.2, der kvinnene frir. Grådig: hver kvinne frir alltid til den beste hun ikke har prøvd ennå, og hver mann sier ja til den beste som har fridd så langt. Ingen valg vurderes på nytt fra kvinnens side." },
-        { type: "figure", component: GaleShapleyFigure, caption: "Et lite eksempel regnet ut med prosedyren. Kvinnenes partnere blir bare dårligere (de går nedover listen), mens mennenes partnere bare blir bedre: en forlovet mann forblir forlovet og bytter bare oppover." },
-        { type: "box", variant: "theorem", title: "Hvorfor virker det?", blocks: [
-          { type: "list", items: [
-            "**Terminerer:** hver kvinne frir til hver mann høyst én gang, så det blir høyst $n^2$ frierier. Med en tabell over hver manns rangering sammenlignes to kvinner i $O(1)$, og kjøretiden blir $O(n^2)$.",
-            "**Perfekt matching:** en mann som har fått et frieri, er forlovet resten av tiden. Om en kvinne var ledig etter å ha fridd til alle $n$ menn, ville alle menn vært forlovet, men da med $n$ ulike kvinner, og hun er ikke en av dem: selvmotsigelse.",
-            "**Stabil:** anta at $w$ og $m$ blokkerer. $w$ foretrekker $m$ over partneren sin, så hun fridde til $m$ først. Han avslo henne den gang eller forlot henne senere, i begge tilfeller for en han liker bedre. Siden mannens partnere bare blir bedre, foretrekker han sin endelige partner over $w$: selvmotsigelse.",
-          ] },
-          { type: "formula", latex: "\\text{antall frierier} \\le n \\cdot n = n^2", name: "Antall frierier i Gale–Shapley", caption: "Derfor finnes det **alltid** en stabil matching. For spesielt interesserte: den Gale–Shapley finner, er den beste stabile matchingen for kvinnene og den dårligste for mennene, uansett hvilken ledig kvinne som frir først." },
-        ] },
-        { type: "example", title: "Uavgjort i rangeringene (eksamen desember 2023, oppgave 7)", blocks: [
-          { type: "text", text: "Kan vi fortsatt garantert finne en stabil matching hvis noen er rangert likt? **Ja.** Bryt uavgjort vilkårlig, og kjør Gale–Shapley. Resultatet har ingen blokkerende par med de strenge rangeringene. Når vi går tilbake til de opprinnelige rangeringene, kan et par som ikke strengt foretrakk hverandre, heller ikke plutselig gjøre det. (Kalles en svakt stabil matching.)" },
-        ] },
-        { type: "text", text: "Matching i bipartitte grafer kommer igjen med maks-flyt i forelesning 12. Eksamen desember 2024, oppgave 20 kombinerer stabil matching med LCS. Den er forklart i læringsnotatet for forelesning 6." },
       ],
     },
     {

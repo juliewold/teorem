@@ -134,11 +134,11 @@ export const EXAM_CARDS_PART_4 = [
     options: [{ t: "$\\Theta(n)$", ok: true }, { t: "$\\Theta(n \\lg n)$", ok: false }, { t: "$\\Theta(n^2)$", ok: false }, { t: "$\\Theta(\\lg n)$", ok: false }],
     steps: [
       "Build-Max-Heap kaller MAX-HEAPIFY ca. n/2 ganger, én gang på hver forelder.",
-      "De fleste forelderne står høyt i treet, der MAX-HEAPIFY bare går kort nedover. Summen blir lineær.",
-      "Kjøretiden er [[green:$\\Theta(n)$]]. Det er ikke det samme som n gjentatte innsettinger, som ville gitt $\\Theta(n \\lg n)$."
+      "De fleste foreldrene står nær bunnen, der MAX-HEAPIFY bare kan gå kort nedover. Summen blir lineær.",
+      "Kjøretiden er [[green:$\\Theta(n)$]]. Det er ikke det samme som n gjentatte innsettinger, som i verste tilfelle kan gi $\\Theta(n \\lg n)$."
     ],
     thinking: ["Hvor langt må MAX-HEAPIFY gå på en forelder på nivå d, og hvor mange foreldre er det på nivå d?"],
-    traps: [{ t: "$\\Theta(n \\lg n)$", why: "Det er kostnaden for å sette inn n elementer én og én. Build-Max-Heap er raskere." }],
+    traps: [{ t: "$\\Theta(n \\lg n)$", why: "Det er kostnaden i verste tilfelle for å sette inn n elementer én og én. Build-Max-Heap er raskere." }],
     answer: "[[green:$\\Theta(n)$]]. Summen av arbeidet over alle forelderne er lineær, selv om det er n/2 kall."
   },
   {

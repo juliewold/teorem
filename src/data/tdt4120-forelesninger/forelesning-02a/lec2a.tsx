@@ -166,7 +166,7 @@ export function D5() {
       <PseudoBlock title="DIRECT-ADDRESS-DELETE(T, x)" lines={["T[x.key] = NIL"]} />
 
       <h3>Divisjonsmetoden</h3>
-      <div className="rule"><b>Hashfunksjon:</b> {rt("$h(k) = k \\bmod m$. Velg $m$ slik at den ikke er nær en toerpotens, ellers blir bare de lave bitene brukt.")}</div>
+      <div className="rule"><b>Hashfunksjon:</b> {rt("$h(k) = k \\bmod m$. Velg gjerne et primtall $m$ som ikke ligger nær en toerpotens. Er $m=2^p$, bestemmes resten bare av de $p$ laveste bitene.")}</div>
 
       <h3>Kjeding (chaining)</h3>
       <div className="rule"><b>Kjeding:</b> {rt("hver bøtte er en lenket liste. Søk, innsetting og sletting skjer i kjeden til bøtta nøkkelen hører til. CHAINED-HASH-INSERT bruker LIST-PREPEND, så innsetting er $\\Theta(1)$.")}</div>
@@ -305,7 +305,7 @@ export function D8() {
         <li>Lenkede lister har ikke konstant søk. Vi må gå node for node.</li>
         <li>Innsetting etter nøkkel er ikke konstant. Vi må søke først, med mindre vi har pekeren.</li>
         <li>Amortisert Θ(1) betyr ikke at hver innsetting er Θ(1). Enkelte kan koste Θ(n).</li>
-        <li>Hashing gir forventet O(1). Bare perfekt hashing gir garantert O(1) for et fast sett.</li>
+        <li>{rt("Med kjeding, uniform hashing og begrenset lastfaktor tar søk forventet $O(1)$. Perfekt hashing gir $O(1)$ i verste tilfelle for et fast sett.")}</li>
         <li>Radvis og kolonnevis lagring gir forskjellig plassering av samme matrise.</li>
       </ul>
 
