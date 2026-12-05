@@ -224,7 +224,7 @@ export const ALG_BANK = [
     { n: "3-CNF-SAT", l: "14", d: "SAT der hvert ledd har nøyaktig tre literaler.", },
     { n: "TSP", l: "14", d: "Finnes en rundtur som besøker hver node én gang, med total vekt høyst k?", },
     { n: "Binært ryggsekkproblem", l: "14", d: "Finnes et valg av hele gjenstander med verdi minst k og vekt høyst W?", },
-    { n: "Lengste enkle vei", l: "14", d: "Finnes en enkel vei med minst k kanter?", }
+    { n: "Lengste enkle vei", l: "14", d: "Finnes en enkel sti mellom de oppgitte endepunktene med minst k kanter?", }
   ] }
 ];
 

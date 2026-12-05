@@ -442,13 +442,49 @@ export const HV = {
     h: "Sjekk $n-1\\le k$, riktig start og slutt, og at hvert nabopar er en kant. Eksempel: $u,a,v$ gir to kantoppslag.",
     k: "Hvis alle testene lykkes, finnes en rute innenfor grensen. Eventuelle sykler kan fjernes uten å øke antall kanter. Et avvist sertifikat forkaster bare det forslaget."
   },
-  "CLIQUE (klikk)": { h: "Ser etter k noder der alle parene er koblet med kant. Sertifikatet er selve klikken, og den kan sjekkes raskt.", f: [] },
-  "SUBSET-SUM": { h: "Ser etter en delmengde som gir summen t. En tabell over mulige summer løser det i $O(nt)$, men det er ikke polynomisk i antall bit.", f: [] },
-  "VERTEX-COVER": { h: "Ser etter k noder som dekker alle kantene, det vil si at hver kant har minst ett endepunkt i settet.", f: [] },
-  "HAM-CYCLE": { h: "Ser etter en sykel som besøker hver node nøyaktig én gang. Sertifikatet er rekkefølgen av nodene.", f: [] },
-  "SAT": { h: "Ser etter en tilordning av sannhetsverdier som gjør formelen sann. Sertifikatet er tilordningen.", f: [] },
-  "3-CNF-SAT": { h: "SAT der hvert ledd har tre literaler. Det er NP-komplett, og det er utgangspunktet for mange reduksjoner.", f: [] },
-  "TSP": { h: "Ser etter en rundtur som besøker alle nodene med total vekt høyst k. Sertifikatet er rundturen.", f: [] },
-  "Binært ryggsekkproblem": { h: "Ser etter et valg av hele gjenstander med verdi minst k og vekt høyst W. Tabellen for ryggsekken løser det, men den er ikke polynomisk når W er skrevet i binær.", f: [] },
-  "Lengste enkle vei": { h: "Ser etter en enkel vei med minst k kanter. Det er motsatt av korteste vei, som er polynomisk.", f: [] }
+  "CLIQUE (klikk)": {
+    p: "En enkel urettet graf og et heltall $k$. Svar ja hvis minst $k$ ulike noder er parvis naboer.",
+    h: "En trekant gir ja for $k=3$. Sjekk én kant per nodepar i sertifikatet.",
+    k: "Fra 3-CNF-SAT: én node per literalforekomst. Koble bare forekomster i ulike ledd som ikke motsier hverandre. Én sann literal per ledd gir en klikk. Omvendt velger en klikk med én node per ledd konsistente literaler. Med $m$ ledd testes $O(m^2)$ par."
+  },
+  "SUBSET-SUM": {
+    p: "En liste med ikke-negative heltall og et mål $t$. Svar ja hvis et utvalg av posisjoner, hver brukt høyst én gang, summerer til $t$.",
+    h: "Fra $2,4,7$ får vi målet 6 ved å velge 2 og 4. Sjekk gyldige, ulike posisjoner og summer med heltallsaritmetikk.",
+    k: "Fra 3-CNF-SAT: bruk to tall per variabel, med et felles variabelsiffer og leddsifre for de sanne literalene. Målet krever én verdi per variabel og 4 per ledd. Slakktall 1 og 2 lar en tilfredsstillende tilordning fylle opp målet, men kan ikke fylle 4 alene. Uten mente virker argumentet begge veier. Tallene har polynomisk mange sifre."
+  },
+  "VERTEX-COVER": {
+    p: "En enkel urettet graf og et heltall $k$. Svar ja hvis høyst $k$ noder treffer alle kantene.",
+    h: "I stien A–B–C dekker B begge kantene. Sjekk om hver kant har minst ett endepunkt i sertifikatet.",
+    k: "Fra CLIQUE: bygg komplementgrafen og sett grensen til $|V|-k$. En klikk i originalen er uavhengig i komplementet, så nodene utenfor dekker kantene. Omvendt gir nodene utenfor dekket en klikk i originalen. Test alle nodepar for å bygge komplementet."
+  },
+  "HAM-CYCLE": {
+    p: "En enkel urettet graf. Svar ja hvis en sykel besøker alle nodene nøyaktig én gang og vender tilbake til start.",
+    h: "En firkant uten diagonaler har en hamiltonsykel. Sjekk at sertifikatet er en permutasjon og at også siste node har kant til første.",
+    k: "Fra VERTEX-COVER representerer hvert kantstykke én opprinnelig kant. Selektorer begrenser rundturen til høyst $k$ valgte nodelister. Et dekk gir en tur gjennom alle kantstykkene. Omvendt må en slik tur besøke hvert kantstykke via minst én valgt endenode. Konstruksjonen har polynomisk størrelse."
+  },
+  "SAT": {
+    p: "En boolsk formel. Svar ja hvis noen tilordning gjør hele formelen sann.",
+    h: "For $x\\land\\neg y$ er $x=1,y=0$ et sertifikat. Evaluer hele formelen under tilordningen.",
+    k: "Fra CIRCUIT-SAT: lag én variabel per signal og en likhet per port, og krev utgang 1. En godtatt kjøring oppfyller likhetene. Omvendt tvinger likhetene alle signaler til korrekte portverdier. Ved konstant antall innganger per port trengs bare konstant formelstørrelse per port."
+  },
+  "3-CNF-SAT": {
+    p: "En konjunksjon av klausuler med tre literaler hver. Svar ja hvis en tilordning gjør alle klausulene sanne.",
+    h: "Klausulen $(x\\vee y\\vee\\neg z)$ er sann når $z=0$. Sjekk at hvert ledd har minst én sann literal.",
+    k: "Fra SAT: bruk én hjelpevariabel per delformel og krev at roten er sann. Skriv hver lokale portlikhet med et konstant antall klausuler, og fyll korte klausuler med hjelpevariabler. En tilfredsstillende tilordning kan utvides. Omvendt må en tilordning som passer de nye klausulene gjøre originalen sann."
+  },
+  "TSP": {
+    p: "En komplett urettet graf med heltallskostnader og en grense $k$. Svar ja hvis en rundtur besøker hver node én gang, returnerer til start og koster høyst $k$.",
+    h: "En trekant med kostnad 1 på hver kant gir ja for $k=3$. Sjekk permutasjonen og summer også returkanten. Optimeringsvarianten finner billigste tur.",
+    k: "Fra HAM-CYCLE: gi opprinnelige kanter kostnad 0, andre par kostnad 1 og sett grensen til 0. En hamiltonsykel gir en tur med kostnad 0, og en slik tur bruker bare opprinnelige kanter. Bygg vektmatrisen ved å teste alle par."
+  },
+  "Binært ryggsekkproblem": {
+    p: "Binærkodede heltallsvekter og verdier for gjenstandene, kapasitet $W$ og verdigrense $k$. Svar ja hvis en delmengde har vekt høyst $W$ og verdi minst $k$.",
+    h: "Velg hver gjenstand høyst én gang. En gjenstand med vekt 2 og verdi 5 gir ja ved $W=2,k=5$. Optimeringsvarianten finner størst verdi innenfor kapasiteten.",
+    k: "Fra SUBSET-SUM: sett både vekten og verdien til hvert tall lik tallet. Sett $W=k=t$. Vekt høyst $t$ og verdi minst $t$ tvinger summen til nøyaktig $t$. Samme utvalg virker begge veier, og tallene kopieres uten å bli større."
+  },
+  "Lengste enkle vei": {
+    p: "En urettet graf, endepunkter $u,v$ og en grense $k$. Svar ja hvis en enkel sti fra $u$ til $v$ har minst $k$ kanter. Optimeringsvarianten søker lengste slik sti.",
+    h: "A–B–C gir ja fra A til C for $k=2$. Sjekk lengde, endepunkter, kanter og at ingen node gjentas.",
+    k: "Fra HAM-CYCLE: kopier $u$ med samme naboer og krev en sti fra $u$ til kopien med minst $|V|$ kanter, der $V$ er originalens noder. En sykel kan åpnes ved kopien. Omvendt må stien bruke alle nodene, og sammenslåing av endepunktene lukker sykelen. Kopieringen tar polynomisk tid."
+  }
 };
