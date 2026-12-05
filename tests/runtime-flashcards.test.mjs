@@ -4,6 +4,21 @@ import test from "node:test";
 import katex from "katex";
 import { runtimeCards } from "../src/components/flashcards/Tdt4120LearningAids/runtimeCards.ts";
 
+import { activeTdt4120CardIds, isActiveFlashcard, runtimeStudyPlan } from "../src/data/flashcards/tdt4120StudyPlan.ts";
+
+test("2026 practice excludes support cards without removing legacy IDs", () => {
+  const legacy = new Set(runtimeCards.map(({ id }) => id));
+  const support = runtimeStudyPlan.filter(([, lecture]) => lecture === "2a" || lecture === "2b");
+  assert.equal(support.length, 27);
+  for (const [id] of support) {
+    assert.ok(legacy.has(id));
+    assert.equal(isActiveFlashcard("tdt4120", id), false);
+    assert.equal(isActiveFlashcard("tma4240", id), true);
+  }
+  assert.equal(new Set(activeTdt4120CardIds).size, 117);
+  assert.ok(activeTdt4120CardIds.every(id => legacy.has(id)));
+});
+
 test("runtime learning content keeps the 157 existing card identities", () => {
   assert.equal(runtimeCards.length, 157);
   for (const field of ["id", "slug", "question"]) {

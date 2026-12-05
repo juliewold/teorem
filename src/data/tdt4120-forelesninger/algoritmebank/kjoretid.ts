@@ -154,7 +154,7 @@ const KT: Record<string, string[][]> = {
   "Generic-MST": [
     ["Ingen egen kjøretid", "Se Kruskal og Prim", "generisk metode: kjøretiden avhenger av hvordan de trygge kantene finnes"]],
   "MST-Kruskal": [
-    ["Sammenhengende graf", "$O(E \\lg E)$", "Sortering i $O(E\\lg E)$, deretter $O(V+E\\alpha(V))$ for skogen. Sammenheng gir $V\\le E+1$. For en enkel graf gir $E=O(V^2)$ også grensen $O(E\\lg V)$."]],
+    ["Sammenhengende, enkel graf", "$O(E \\lg V)$", "Sortering i $O(E\\lg E)$, deretter $O(V+E\\alpha(V))$ for skogen. Sammenheng gir $V\\le E+1$. For en enkel graf gir $E=O(V^2)$ også grensen $O(E\\lg V)$."]],
   "MST-Prim": [
     ["Binær haug", "$O(E \\lg V)$", "Med nabolister i en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$. Sammenheng gir $V\\le E+1$."],
     ["Fibonacci-haug", "$O(E + V \\lg V)$", "Med nabolister: $V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."],

@@ -176,8 +176,34 @@ export const runtimeStudyPlan = [
   ["dfbca807-922c-f355-e888-a9c30bb61d14", "14", "core"], // subset-sum-table
 ] as const satisfies readonly (readonly [string, string, FlashcardPriority])[];
 
+// The 2026 practice set keeps the legacy card IDs and ratings in the database.
+const outsideCurriculum = new Set<string>([
+  "8471e560-4f72-2155-c4b1-3e96ab742f49", // partition-around
+  "3694138f-9391-2048-8738-7a49546701c0", // heap-selection-sort
+  "f7a55eaa-bd74-5637-bf97-46b84ab095f6", // all-pairs-bfs
+  "4daedb11-0246-954f-e6e2-4f123d0a2caf", // ford-fulkerson-rational
+  "d23c93bd-d14d-3a55-90dc-6af57659152e", // verify-clique
+  "a7299bbe-3452-2703-9584-d8a37870943c", // verify-vertex-cover
+  "0f2e9df3-2f6a-47ed-d160-f31d6f2b7fab", // verify-ham-cycle
+  "ab95b2f3-f8f0-8f0f-75ec-6e7dc1d77f2e", // verify-tsp
+  "2467ec18-221d-80fa-fd17-deb61f152e26", // verify-circuit-sat
+  "c8f563b5-c693-4815-d5ca-402d91f1e699", // verify-sat
+  "e18e2595-b12f-cc70-625c-3f0058250e77", // verify-3cnf-sat
+  "a1889472-5251-3459-8d1e-dbbf70384d72", // verify-subset-sum
+  "dfbca807-922c-f355-e888-a9c30bb61d14", // subset-sum-table
+]);
+
+export const activeTdt4120CardIds = runtimeStudyPlan
+  .filter(([id, lecture]) => lecture !== "2a" && lecture !== "2b" && !outsideCurriculum.has(id))
+  .map(([id]): string => id);
+
+const activeIds = new Set(activeTdt4120CardIds);
+export function isActiveFlashcard(subjectId: string, cardId: string): boolean {
+  return subjectId !== "tdt4120" || activeIds.has(cardId);
+}
+
 export const runtimeStudyMetadata = new Map(
-  runtimeStudyPlan.map(([id, lecture, priority], rank) => [
-    id as string, { lecture, priority, rank },
-  ]),
+  runtimeStudyPlan.flatMap(([id, lecture, priority], rank) =>
+    activeIds.has(id) ? [[id as string, { lecture, priority, rank }] as const] : [],
+  ),
 );

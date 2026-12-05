@@ -1,3 +1,4 @@
+import { activeTdt4120CardIds } from "../../data/flashcards/tdt4120StudyPlan";
 import { supabase } from "../../lib/supabase";
 
 export type SubjectContentCounts = {
@@ -12,10 +13,12 @@ type CountedTable = "topics" | "flashcards" | "exams" | "study_topics" | "books"
 
 // Head-only counts: the same subject filter as the destination pages, without loading rows.
 async function countBySubject(table: CountedTable, subjectId: string) {
-  const { count, error } = await supabase
+  const query = supabase
     .from(table)
     .select("*", { count: "exact", head: true })
     .eq("subject_id", subjectId);
+  if (table === "flashcards" && subjectId === "tdt4120") query.in("id", activeTdt4120CardIds);
+  const { count, error } = await query;
 
   if (error) {
     throw error;

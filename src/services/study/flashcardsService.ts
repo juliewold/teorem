@@ -1,3 +1,4 @@
+import { activeTdt4120CardIds, isActiveFlashcard } from "../../data/flashcards/tdt4120StudyPlan";
 import { supabase } from "../../lib/supabase";
 
 export type DatabaseFlashcard = {
@@ -113,12 +114,14 @@ function toDatabaseFlashcard(flashcard: FlashcardRow): DatabaseFlashcard {
 
 export async function getFlashcardsBySubject(
   subjectId: string,
+  { includeInactive = false } = {},
 ): Promise<DatabaseFlashcard[]> {
-  const { data, error } = await supabase
+  const query = supabase
     .from("flashcards")
     .select(flashcardSelect)
-    .eq("subject_id", subjectId)
-    .order("created_at", { ascending: true });
+    .eq("subject_id", subjectId);
+  if (subjectId === "tdt4120" && !includeInactive) query.in("id", activeTdt4120CardIds);
+  const { data, error } = await query.order("created_at", { ascending: true });
 
   if (error) {
     throw error;
@@ -137,7 +140,7 @@ export async function getAllFlashcards(): Promise<DatabaseFlashcard[]> {
     throw error;
   }
 
-  return ((data ?? []) as unknown as FlashcardRow[]).map(toDatabaseFlashcard);
+  return ((data ?? []) as unknown as FlashcardRow[]).filter(card => isActiveFlashcard(card.subject_id, card.id)).map(toDatabaseFlashcard);
 }
 
 export async function createFlashcard(input: {

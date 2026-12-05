@@ -45,10 +45,10 @@ function procedure(lines: readonly Line[], name?: string) {
   return lines.slice(start, end === -1 ? undefined : end);
 }
 
-function simulation(Component: ComponentType): Simulation {
+function simulation(Component: ComponentType, note?: string): Simulation {
   return function EmbeddedLectureSimulation({ showCode }) {
     return <SimulationPresentation.Provider value={{ showCode, showExplanation: false }}>
-      <div className="fl-root"><Component /></div>
+      <div className="fl-root">{note && <p>{note}</p>}<Component /></div>
     </SimulationPresentation.Provider>;
   };
 }
@@ -66,6 +66,7 @@ function set(slugs: string, value: Aids) {
 function fromBank(slugs: string, name: string, options: {
   procedure?: string;
   showSimulation?: boolean;
+  simulationNote?: string;
   example?: ComponentType;
   active?: string[];
 } = {}) {
@@ -83,7 +84,7 @@ function fromBank(slugs: string, name: string, options: {
 
   set(slugs, {
     Pseudocode: selected?.length ? codeWindow(selected) : undefined,
-    Simulation: Component ? simulation(Component) : undefined,
+    Simulation: Component ? simulation(Component, options.simulationNote) : undefined,
     analysisLines: active,
     analysisLabel: lineNumbers.length ? `Linje ${lineNumbers.join(", ")}` : undefined,
   });
@@ -155,7 +156,17 @@ fromBank("bucket-sort-average", "Bucket-Sort", { showSimulation: true });
 fromBank("bucket-sort-worst", "Bucket-Sort", { example: () => <SimBucket worst /> });
 fromBank("randomized-select-expected", "Randomized-Select", { showSimulation: true });
 fromBank("randomized-select-worst", "Randomized-Select", { example: () => <SimRandSelect worst /> });
-set("select select-smallest", { Pseudocode: codeWindow(slideCode("Select(A, p, r, i)", SELECT_LINES)), analysisLines: ["10", "12", "13", "18", "19"] });
+set("select", { Pseudocode: codeWindow(slideCode("Select(A, p, r, i)", SELECT_LINES)), analysisLines: ["10", "12", "13", "18", "19"] });
+
+set("select-smallest", {
+  Pseudocode: codeWindow(slideCode("K-SMALLEST(A, n, k)", [
+    "t = Select(A, 1, n, k)",
+    "for i = 1 to n",
+    "  if A[i] ≤ t",
+    "    output A[i]",
+  ])),
+  analysisLines: ["1", "2"],
+});
 
 // 5 · Rotfaste trestrukturer
 fromBank("max-heapify-best", "MAX-HEAPIFY", { example: () => <SimMaxHeapify best /> });
@@ -185,7 +196,22 @@ fromBank("bottom-up-cut-rod", "Stavkapping (Rod-Cutting)", { showSimulation: tru
 fromBank("print-cut-rod-solution rod-reconstruction", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)");
 fromBank("lcs-length", "LCS-Length (lengste felles delsekvens)", { showSimulation: true });
 fromBank("print-lcs", "PRINT-LCS", { showSimulation: true });
-fromBank("knapsack-recursive knapsack-memoized", "Knapsack (rekursiv)");
+fromBank("knapsack-recursive", "Knapsack (rekursiv)");
+set("knapsack-memoized", {
+  Pseudocode: codeWindow(slideCode("MEMO-KNAPSACK(i, j)", [
+    "if (i, j) in cache",
+    "  return cache[i, j]",
+    "if i == 0",
+    "  result = 0",
+    "else",
+    "  result = Memo-Knapsack(i − 1, j)",
+    "  if w[i] ≤ j",
+    "    result = max(result, Memo-Knapsack(i − 1, j − w[i]) + v[i])",
+    "cache[i, j] = result",
+    "return result",
+  ])),
+  analysisLines: ["1", "9"],
+});
 fromBank("knapsack-bottom-up", "0-1 ryggsekk (Knapsack)", { showSimulation: true });
 fromBank("greedy-activity-selector", "Aktivitetsutvelgelse", { showSimulation: true });
 fromBank("activity-sort", "Aktivitetsutvelgelse");
@@ -215,7 +241,10 @@ fromBank("prim-fibonacci", "MST-Prim");
 fromBank("relax", "RELAX", { showSimulation: true });
 fromBank("bellman-ford", "Bellman-Ford", { showSimulation: true });
 fromBank("dag-shortest-paths", "DAG-Shortest-Paths", { showSimulation: true });
-fromBank("dijkstra-binary dijkstra-binary-reachable", "Dijkstra", { showSimulation: true });
+fromBank("dijkstra-binary dijkstra-binary-reachable", "Dijkstra", {
+  showSimulation: true,
+  simulationNote: "Eksemplet viser uttaksrekkefølgen og relaksjonene. Køen er vist i sortert rekkefølge uten haugsteg.",
+});
 fromBank("dijkstra-fibonacci", "Dijkstra");
 
 // 11 og 12 · Matrisealgoritmer og maks-flyt
@@ -231,7 +260,17 @@ fromBank("bipartite-matching", "Bipartitt matching med maks-flyt", { showSimulat
 
 // 13 og 14 · Verifikasjon og terskelsøk
 fromBank("verify-short-path", "VERIFY-SHORT-PATH", { example: () => <N13VerifySim validOnly />, active: ["5", "6"] });
-set("verify-long-path", { Pseudocode: codeWindow(slideCode("VERIFY-LONG-PATH(G, u, v, k; p, n)", N13_VERIFY_LONG)), analysisLines: ["5", "6"] });
+set("verify-long-path", {
+  Pseudocode: codeWindow([
+    ...slideCode("VERIFY-LONG-PATH(G, u, v, k; p, n)", N13_VERIFY_LONG),
+    { hdr: true, t: "Tillegg for enkel sti: kjør denne sjekken før lysarkkoden" },
+    { n: "S1", t: "seen = ∅" },
+    { n: "S2", t: "for i = 1 to n" },
+    { n: "S3", t: "  if p[i] in seen: return FALSE" },
+    { n: "S4", t: "  add p[i] to seen" },
+  ]),
+  analysisLines: ["5", "6", "S2", "S3"],
+});
 fromBank("find-shortest-path", "Søk vha. beslutning (FIND-PATH)", { procedure: "FIND-SHORTEST-PATH", active: ["1", "2"] });
 fromBank("weighted-threshold-search", "Søk vha. beslutning (FIND-PATH)", { procedure: "FIND-SHORTEST-WEIGHTED-PATH" });
 
