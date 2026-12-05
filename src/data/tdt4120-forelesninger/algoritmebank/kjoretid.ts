@@ -179,15 +179,15 @@ const KT: Record<string, string[][]> = {
   "Transitive-Closure": [
     ["Alle tilfeller", "$\\Theta(n^3)$", "$n$ runder med $n^2$ celler. Én og/eller-oppdatering tar konstant tid. Den boolske matrisen bruker $\\Theta(n^2)$ plass."]],
   "Ford-Fulkerson-Method og Ford-Fulkerson": [
-    ["Heltallskapasiteter", "$O(E \\cdot |f^*|)$", "$f^*$ er maks-flyten"]],
+    ["Heltallskapasiteter", "$O(E \\cdot |f^*|)$", "Med nabolister koster hvert søk og hver oppdatering $O(V+E)$. Heltall gir høyst $|f^*|$ økninger, pluss siste søk. Når $V=O(E)$ og $|f^*|\\ge 1$, blir grensen $O(E|f^*|)$."]],
   "Edmonds-Karp": [
-    ["Alle tilfeller", "$O(VE^2)$", "høyst $O(VE)$ forøkende stier, og hver BFS koster $O(E)$"]],
+    ["Alle tilfeller", "$O(VE^2)$", "Hver runde metter minst én restkant. Samme rettede kant kan bli kritisk $O(V)$ ganger fordi BFS-avstanden til starten må øke med minst 2 mellom gangene. Det gir $O(VE)$ runder. Hver BFS tar $O(V+E)=O(E)$ når $V=O(E)$."]],
   "Restnett og forøkende sti": [
     ["Alle tilfeller", "$\\Theta(V + E)$", "hver kant gir høyst to restkanter"]],
   "Minimalt snitt (maks-flyt/min-snitt)": [
     ["Etter maks-flyt", "$\\Theta(V + E)$", "én BFS i restnettet"]],
   "Bipartitt matching med maks-flyt": [
-    ["Alle tilfeller", "$O(VE)$", "Ford-Fulkerson med $|f^*| \\le V$ og kapasitet 1 på alle kanter"]],
+    ["Alle tilfeller", "$O(VE)$", "I det reduserte nettet er $V=O(E)$. En enhet per runde og høyst $V$ par gir $O(VE)$ totalt."]],
   "Stavkapping, rekursiv (CUT-ROD)": [
     ["Alle tilfeller", "$\\Theta(2^n)$", "Antall kall er $C(0)=1$ og $C(n)=1+\\sum_{j=0}^{n-1}C(j)=2C(n-1)$. Hver løkkerunde gir én kant i kalltreet, så totalt arbeid er proporsjonalt med antall kall."]],
   "Stavkapping med memoisering (FUNC′)": [
