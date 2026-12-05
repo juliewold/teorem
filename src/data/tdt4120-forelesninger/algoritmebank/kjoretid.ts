@@ -173,11 +173,11 @@ const KT: Record<string, string[][]> = {
   "PRINT-PATH (sti fra π)": [
     ["Alle tilfeller", "$O(V)$", "stien har høyst $V$ noder"]],
   "Floyd-Warshall": [
-    ["Alle tilfeller", "$\\Theta(n^3)$", "tre nøstede løkker. Plass $\\Theta(n^2)$."]],
+    ["Alle tilfeller", "$\\Theta(n^3)$", "$n$ runder med $n^2$ celler og konstant arbeid per celle. Initialisering og plass til $D$ og $\\Pi$ er $\\Theta(n^2)$."]],
   "PRINT-ALL-PAIRS-SHORTEST-PATH": [
-    ["Alle tilfeller", "$O(n)$", "høyst $n$ noder på stien"]],
+    ["Sti med $\\ell$ noder", "$\\Theta(\\ell)$", "Ett oppslag og én utskrift per node. Ingen sti tar konstant tid. I verste fall ligger alle $n$ nodene på stien, altså $\\Theta(n)$."]],
   "Transitive-Closure": [
-    ["Alle tilfeller", "$\\Theta(n^3)$", "samme struktur som Floyd-Warshall"]],
+    ["Alle tilfeller", "$\\Theta(n^3)$", "$n$ runder med $n^2$ celler. Én og/eller-oppdatering tar konstant tid. Den boolske matrisen bruker $\\Theta(n^2)$ plass."]],
   "Ford-Fulkerson-Method og Ford-Fulkerson": [
     ["Heltallskapasiteter", "$O(E \\cdot |f^*|)$", "$f^*$ er maks-flyten"]],
   "Edmonds-Karp": [

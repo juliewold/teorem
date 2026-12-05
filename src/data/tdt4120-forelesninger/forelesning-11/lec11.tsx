@@ -62,7 +62,7 @@ export const LECTURE11 = {
             <h3>Direkte kant og korteste avstand</h3>
             <p>{rtc11("Den direkte kanten $1 \\to 2$ har vekt 3. Den korteste avstanden er 1, via 5, 4 og 3:")}</p>
             <StiFig />
-            <div className="rule"><b>Lese ut svaret:</b> {rtc11("cellen $(i, j)$ i $D$ er korteste avstand fra $i$ til $j$. Cellen $(1, 2)$ er 1, ikke 3.")}</div>
+            <div className="rule"><b>Lese ut svaret:</b> {rtc11("cellen $(i, j)$ i $D$ er korteste avstand fra $i$ til $j$. I $W$ er $(1,2)$ kantvekten 3. I $D$ er samme celle korteste avstand 1. I ferdig $D$ betyr $\\infty$ at målet ikke kan nås.")}</div>
             <ExamSection ids={["e23a-3"]} />
           </div>
         );
@@ -90,9 +90,9 @@ export const LECTURE11 = {
               <li>{rtc11("Veien bruker $k$: den deles i $i \\to k$ og $k \\to j$, med lengde $d_{ik}^{(k-1)} + d_{kj}^{(k-1)}$.")}</li>
             </ul>
             <div className="rule"><b>Formelen:</b> {rtc11("$d_{ij}^{(k)} = \\min\\bigl(d_{ij}^{(k-1)},\\ d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\\bigr)$, og $d_{ij}^{(0)} = w_{ij}$.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rtc11("formelen gjelder bare uten negative sykler.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rtc11("rekurrensen gir korteste avstander når det ikke finnes negative sykler.")}</div>
             <Fordyp tittel="Dynamisk programmering (forelesning 6)">
-              <p>{rtc11("Delproblemene $d_{ij}^{(k)}$ er de samme for mange par, og vi lagrer rundene i en tabell. Samme ide som i forelesning 6, med tre indekser: $i$, $j$ og $k$.")}</p>
+              <p>{rtc11("Start med direkte kanter og tomme stier. Uten negative sykler kan en korteste sti velges uten gjentatte noder. Hvis den bruker k som mellomnode, deler k den i to korteste delstier fra forrige runde. Minimum av direkte delproblem og de to delstiene gir riktig svar i hver runde.")}</p>
             </Fordyp>
           </div>
         );
@@ -105,7 +105,7 @@ export const LECTURE11 = {
             <Maa kunne="Floyd-Warshall med D, med ett steg per sammenligning: $d_{ij} > d_{ik} + d_{kj}$ (K2)." hvorfor="Det er algoritmen for alle-til-alle i pensum: én tabell og tre løkker." />
             <SimIntro11 problem="Finn korteste vei mellom alle par av noder, med mellomnoder fra $\{1, \dots, k\}$ i runde $k$." input="Vektmatrisen $W$ for grafen på lysark s. 407, med 5 noder og to negative kanter (ingen negativ sykel)." resultat="Matrisen $D$ med korteste avstander, og forgjengermatrisen $\Pi$." />
             <SimFloyd />
-            <div className="rule"><b>Hvorfor én matrise?</b> {rtc11("Rad og kolonne $k$ endres ikke i runde $k$, fordi $d_{kk} = 0$. Lysarkene bruker én tabell.")}</div>
+            <div className="rule"><b>Hvorfor én matrise?</b> {rtc11("Rad og kolonne $k$ endres ikke i runde $k$, fordi $d_{kk} = 0$. Hver av $n$ runder oppdaterer $n^2$ celler med konstant arbeid per celle, altså $\\Theta(n^3)$ tid. Avstands- og forgjengermatrisen bruker $\\Theta(n^2)$ plass.")}</div>
             <h3>Eksamensoppgaver med matrisene</h3>
             <ExamSection ids={["e16d-16", "e17a-8", "e19a-3", "e24d-18"]} />
           </div>
@@ -116,8 +116,8 @@ export const LECTURE11 = {
       id: 4, title: "Forgjengermatrisen og utskrift", C: function T11t4() {
         return (
           <div>
-            <Maa kunne="hvordan $\Pi$ bygges, og hvordan stien skrives ut bakfra med PRINT-ALL-PAIRS-SHORTEST-PATH (K1)." hvorfor="En avstand sier ikke hvilke noder som ligger på veien. $\Pi$ gir stien." />
-            <div className="rule"><b>Forgjengeren:</b> {rtc11("$\\pi_{ij}$ er noden før $j$ på en korteste vei fra $i$ til $j$. Startverdi: $\\pi_{ij} = i$ der det er kant, ellers NIL. Hvis veien via $k$ er kortere: $\\pi_{ij} = \\pi_{kj}$.")}</div>
+            <Maa kunne="hvordan $\Pi$ bygges, og hvordan forgjengerne følges bakover og stien skrives ut forfra med PRINT-ALL-PAIRS-SHORTEST-PATH (K1)." hvorfor="En avstand sier ikke hvilke noder som ligger på veien. $\Pi$ gir stien." />
+            <div className="rule"><b>Forgjengeren:</b> {rtc11("$\\pi_{ij}$ er noden før $j$ på en korteste vei fra $i$ til $j$. Startverdi: $\\pi_{ij} = i$ for en direkte kant med $i\\ne j$, ellers NIL. Hvis veien via $k$ er kortere, overtar vi forgjengeren fra den siste delstien: $\\pi_{ij}=\\pi_{kj}$. Ved lik avstand beholdes forgjengeren.")}</div>
             <SimIntro11 problem="Skriv ut en korteste sti fra i til j ved å følge forgjengerne π baklengs fra j." input="Forgjengermatrisen Π etter Floyd-Warshall på grafen i lysark s. 407, med i = 1 og j = 2." resultat="Stien 1 → 5 → 4 → 3 → 2, skrevet ut i riktig rekkefølge." />
             <SimFwPath />
             <h3>Et lite eksempel: følg Π baklengs</h3>
@@ -162,7 +162,7 @@ export const LECTURE11 = {
       id: 6, title: "Negative kanter, sykler og kjøretid", C: function T11t6() {
         return (
           <div>
-            <Maa kunne="når Floyd-Warshall gir riktig svar, hvordan en negativ sykel oppdages på diagonalen, og kjøretiden $\Theta(n^3)$ (K2)." hvorfor="Negative kanter går bra. Negative sykler gjør svaret meningsløst, og det er en vanlig eksamensfelle." />
+            <Maa kunne="når Floyd-Warshall gir riktig svar, hvordan en negativ sykel oppdages på diagonalen, og kjøretiden $\Theta(n^3)$ (K2)." hvorfor="Negative kanter går bra. Hvis kilden kan nå en negativ sykel og derfra nå målet, finnes ingen endelig korteste avstand for paret." />
             <p>{rtc11("To noder: $1 \\to 2$ har vekt 1, og $2 \\to 1$ har vekt −3. Sykelen har vekt −2, og etter runde 1 er $d_{22} = -2$.")}</p>
             <NegSyklusFig />
             <div className="rule"><b>Test:</b> {rtc11("etter at algoritmen er ferdig, finnes en negativ sykel hvis $d_{ii} < 0$ for en node $i$. Diagonalen starter på 0, så den kan ikke bli positiv.")}</div>
@@ -171,9 +171,9 @@ export const LECTURE11 = {
               <thead><tr><th>Metode for alle par</th><th>Kjøretid</th><th>Forutsetning</th></tr></thead>
               <tbody>
                 <tr><td><b>Dijkstra fra hver node, med tabell</b></td><Td>$O(V^3 + VE)$</Td><Td>ikke-negative kanter</Td></tr>
-                <tr><td><b>Dijkstra fra hver node, med binærhaug</b></td><Td>$O(VE \\lg V)$</Td><Td>ikke-negative kanter</Td></tr>
-                <tr><td><b>Bellman-Ford fra hver node</b></td><Td>$\\Theta(V^2 E)$</Td><Td>ingen negative sykler</Td></tr>
-                <tr><td><b>Floyd-Warshall</b></td><Td>$\\Theta(V^3)$, med $\\Theta(n^2)$ plass</Td><Td>ingen negative sykler</Td></tr>
+                <tr><td><b>Dijkstra fra hver node, med binærhaug</b></td><Td>$O(V(V+E)\\lg V)$</Td><Td>ikke-negative kanter</Td></tr>
+                <tr><td><b>Bellman-Ford fra hver node</b></td><Td>$\\Theta(V^2+V^2 E)$</Td><Td>ingen negative sykler</Td></tr>
+                <tr><td><b>Floyd-Warshall</b></td><Td>$\\Theta(V^3)$, med $\\Theta(V^2)$ plass</Td><Td>ingen negative sykler</Td></tr>
               </tbody>
             </table>
             <div className="rule"><b>Valget:</b> {rtc11("Har grafen negative kanter, er Dijkstra utelukket. Floyd-Warshall er da det enkleste valget, og er raskere enn Bellman-Ford fra hver node når grafen er tett.")}</div>
@@ -211,7 +211,7 @@ export const LECTURE11 = {
               <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Nøkkelidé</th></tr></thead>
               <tbody>
                 <tr><td><b>Floyd-Warshall</b></td><Td>$\\Theta(n^3)$</Td><Td>legg til én mellomnode om gangen</Td></tr>
-                <tr><td><b>PRINT-ALL-PAIRS-SHORTEST-PATH</b></td><Td>$O(n)$ per par</Td><Td>følg $\\Pi$ bakover, og skriv ut forfra</Td></tr>
+                <tr><td><b>PRINT-ALL-PAIRS-SHORTEST-PATH</b></td><Td>$\\Theta(n)$ i verste fall per par</Td><Td>følg $\\Pi$ bakover, og skriv ut forfra</Td></tr>
                 <tr><td><b>Transitiv lukning</b></td><Td>$\\Theta(n^3)$</Td><Td>∨ og ∧ i stedet for min og +</Td></tr>
               </tbody>
             </table>

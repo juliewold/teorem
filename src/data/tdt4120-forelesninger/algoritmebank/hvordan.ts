@@ -278,9 +278,26 @@ export const HV = {
     k: "I korteste-vei-treet går hver peker ett steg nærmere roten. Returen fra rekursjonen skriver ut nodene i motsatt rekkefølge av oppslagene.",
     s: ["Bruker bare én sti, men forutsetter en gyldig forgjengerstruktur. Rekursjonen bruker plass proporsjonalt med antallet noder på stien."]
   },
-  "Floyd-Warshall": { h: "Tar med én mellomnode k av gangen. Hvis veien i → k → j er kortere enn i → j, oppdateres $d_{ij}$. Etter siste k er alle avstandene riktige.", f: ["Ingen negative sykler."] },
-  "PRINT-ALL-PAIRS-SHORTEST-PATH": { h: "Følger forgjengermatrisen π fra j bakover mot i, og skriver ut stien.", f: ["π er satt av Floyd-Warshall."] },
-  "Transitive-Closure": { h: "Som Floyd-Warshall, men med 1 og 0 i stedet for avstander. En 1 settes når det finnes en vei via k.", f: [] },
+  "Floyd-Warshall": {
+    p: "Gitt en rettet, vektet graf med $n=|V|$ noder, finn korteste avstand for hvert ordnet par. Rad $i$ er kilden og kolonne $j$ målet. $\\infty$ betyr at målet ikke kan nås.",
+    h: "Start med vektmatrisen: 0 på diagonalen, kantvekt der det er kant, og $\\infty$ ellers. For hvert $k$, sammenlign $D[i,j]$ med $D[i,k]+D[k,j]$. Hvis gammel verdi er 8 og delveiene veier 3 og 2, skriv inn 5. Ved forbedring kopieres $\\pi_{kj}$ til $\\pi_{ij}$: det siste steget inn i $j$ kommer fra delstien som starter i $k$.",
+    k: "Etter runde $k$ er $D[i,j]$ korteste avstand med mellomnoder blant $1,\\ldots,k$. Ved $k=0$ kan vi bare bruke direkte kanter eller den tomme stien. Uten negative sykler kan vi velge en korteste sti som bruker $k$ høyst én gang. Uten $k$ beholdes det gamle delproblemet. Via $k$ deles stien i to korteste delstier med mellomnoder fra forrige runde. Minimum av de to valgene gir invarianten og etter siste runde er alle mellomnoder tillatt.",
+    f: ["Negative kanter er tillatt. For gyldige avstander og forgjengere for alle par må grafen være uten negative sykler. En negativ diagonalverdi avslører en slik sykel."],
+    s: ["Én avstandsmatrise holder fordi $D[k,k]=0$ og dermed endres verken rad eller kolonne $k$ i runden. Metoden er gunstig for tette grafer og gjør kubisk arbeid også når det er få kanter."]
+  },
+  "PRINT-ALL-PAIRS-SHORTEST-PATH": {
+    p: "Gitt en ferdig forgjengermatrise og et ordnet par $(i,j)$, skriv ut en korteste sti fra $i$ til $j$ eller meld at den ikke finnes.",
+    h: "Hold rad $i$ fast. Er $i=j$, skriv ut $i$. Er $\\pi_{ij}$ NIL ellers, finnes ingen sti. Ellers kall prosedyren på $(i,\\pi_{ij})$ og skriv ut $j$ på returen. Eksempel: $\\pi_{AD}=C$, $\\pi_{AC}=B$ og $\\pi_{AB}=A$ gir utskriften A, B, C, D.",
+    k: "Hvert kall forkorter den valgte stien med én kant. Når kilden er skrevet ut, legger hvert returnerende kall til neste node, slik at utskriften går forfra.",
+    f: ["Matrisen må beskrive gyldige korteste-vei-trær, for eksempel fra Floyd-Warshall uten negative sykler. Et endelig tall i avstandsmatrisen alene angir ingen forgjenger."],
+    s: ["Skriver bare ut stien for det valgte paret. Oppslag i matrisen er konstante, mens rekursjonen bruker én ramme per utskrevet node."]
+  },
+  "Transitive-Closure": {
+    p: "Gitt en rettet graf, returner en boolsk matrise der $T[i,j]=1$ akkurat når $j$ kan nås fra $i$. Den tomme stien gir alltid 1 på diagonalen.",
+    h: "Sett diagonalen og cellene for direkte kanter til 1, resten til 0. Prøv mellomnode $k$ for hvert par. Hvis $T[i,k]=T[k,j]=1$, sett $T[i,j]=1$. En eksisterende ener beholdes.",
+    k: "Etter runde $k$ viser matrisen stier med mellomnoder blant $1,\\ldots,k$. En sti kan finnes allerede, eller gå via $k$ og bestå av to stier som fantes i forrige runde. Derfor virker $t_{ij}\\vee(t_{ik}\\wedge t_{kj})$. En rute som gjentar noder kan forkortes til en sti, så det holder å vurdere ett besøk i $k$.",
+    s: ["Bruker direkte oppslag i en boolsk matrise. Kantvekter og negative sykler påvirker ikke nåbarheten. Resultatet gir ingen avstander eller forgjengere."]
+  },
   "Ford-Fulkerson-Method og Ford-Fulkerson": { h: "Finner en forøkende sti i restnettet, øker flyten med den minste kapasiteten på stien, og gjentar til det ikke finnes flere stier.", f: ["Kapasitetene er heltall, og da er $O(E \\cdot |f^*|)$ gyldig."] },
   "Edmonds-Karp": { h: "Ford-Fulkerson der de forøkende stiene velges med BFS, altså den korteste stien i antall kanter.", f: ["Samme forutsetninger som Ford-Fulkerson."] },
   "Restnett og forøkende sti": { h: "For hver kant (u, v) med kapasitet c og flyt f lager vi en forover-kant med restkapasitet c − f og en bakover-kant med kapasitet f.", f: [] },
