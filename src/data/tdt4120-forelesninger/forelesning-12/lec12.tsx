@@ -23,7 +23,7 @@ export const LECTURE12 = {
             <ol>
               <li>{rtc12("[[c12:Kapasitet]]: $0 \\le f(u, v) \\le c(u, v)$. Ingen kant tar mer enn kapasiteten.")}</li>
               <li>{rtc12("[[f12:Flytbevaring]]: i alle noder unntatt $s$ og $t$ er det like mye inn som ut.")}</li>
-              <li>{rtc12("[[f12:Flytverdi]]: $|f|$ er det som går ut fra $s$, altså $\\sum_v f(s, v)$.")}</li>
+              <li>{rtc12("[[f12:Flytverdi]]: $|f|$ er netto ut fra $s$: $\\sum_v f(s,v)-\\sum_v f(v,s)$.")}</li>
             </ol>
             <SimFlowBasics />
             <div className="rule"><b>Huskeregel:</b> {rtc12("kapasitet er et tak per kant. Flytbevaring betyr at ingenting forsvinner i de mellomliggende nodene.")}</div>
@@ -110,7 +110,7 @@ export const LECTURE12 = {
             <SimMinCut />
             <h3>Hvorfor er det sant?</h3>
             <ul className="plain">
-              <li>{rtc12("Netto flyt over et snitt er $|f|$, og den er aldri større enn $c(S, T)$. Derfor er maks-flyt $\\leq$ min-snitt.")}</li>
+              <li>{rtc12("Flytbevaring kansellerer bidrag fra noder i $S$ utenom kilden og fra interne kanter. Da får vi $|f|=f(S,T)=\\sum_{u\\in S,v\\in T} f(u,v)-\\sum_{u\\in S,v\\in T} f(v,u)\\le c(S,T)$. Derfor er maks-flyt $\\leq$ min-snitt.")}</li>
               <li>{rtc12("Når Ford-Fulkerson stopper, er nodene som kan nås fra [[s12:$s$]] i restnettet en mengde $S$. Alle kanter fra $S$ til $T$ er fulle, og ingen kant fra $T$ til $S$ har flyt. Flyten er da lik kapasiteten.")}</li>
               <li>{rtc12("Ford-Fulkerson finner dermed også et minimalt snitt (L10): det er nodene som kan nås fra $s$ i det siste restnettet.")}</li>
             </ul>
@@ -125,7 +125,7 @@ export const LECTURE12 = {
         return (
           <div>
             <div className="rule"><b>Bipartitt graf:</b> {rtc12("nodene kan deles i to grupper, $L$ og $R$, slik at alle kanter går fra $L$ til $R$.")}</div>
-            <div className="rule"><b>Matching:</b> {rtc12("et sett kanter der hver node er med høyst én gang. En [[sky:maksimal matching]] har flest mulig kanter.")}</div>
+            <div className="rule"><b>Matching:</b> {rtc12("et sett kanter der hver node er med høyst én gang. En [[sky:maksimum matching]] har flest mulig kanter. En maksimal matching kan ikke utvides ved å legge til én kant, men kan likevel være mindre.")}</div>
             <h3>Reduksjon til maks-flyt (L11, L13)</h3>
             <ol className="plain">
               <li>{rtc12("Legg til en kilde [[s12:$s$]] med kant til hver node i $L$, og et sluk [[t12:$t$]] med kant fra hver node i $R$.")}</li>
@@ -163,12 +163,13 @@ export const LECTURE12 = {
                 "Steg 3. Siden $V, E \\ge 1$ er $E \\le VE^2$, så det blå leddet $O(E)$ fjernes. Tre ledd av $O(VE^2)$ er fortsatt $O(VE^2)$:",
                 "[[purple:$O(VE^2)$]] + [[teal:$O(VE^2)$]] + [[orange:$O(VE^2)$]] = $O(VE^2)$"
               ]}
-              result="$O(VE^2)$. Dette er den kjente grensen for Edmonds-Karp. Du må kjenne resultatet, og ikke beviset." />
+              result="$O(VE^2)$. Hver BFS bruker nabolister for restnettet." />
+            <p>{rtc12("Hvorfor bare $O(VE)$ runder? BFS-avstandene kan ikke synke: nye restkanter går bakover langs den valgte korteste stien. Hver runde metter en restkant. For å mette samme kant på nytt må en senere sti bruke den motsatte retningen. Da er avstanden til kantens start økt med minst 2. Hver av de høyst $2E$ retningene kan derfor mettes $O(V)$ ganger.")}</p>
             <table className="tab">
               <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Merknad</th></tr></thead>
               <tbody>
-                <tr><td><b>Ford-Fulkerson</b> (vilkårlig sti)</td><td>{rtc12("$O(E \\cdot \\lvert f^* \\rvert)$")}</td><td>{rtc12("avhenger av verdien $|f^*|$, ikke bare av størrelsen på grafen")}</td></tr>
-                <tr><td><b>Edmonds-Karp</b> (BFS)</td><td>{rtc12("$O(VE^2)$")}</td><td>{rtc12("uavhengig av kapasitetene")}</td></tr>
+                <tr><td><b>Ford-Fulkerson</b> (vilkårlig sti)</td><td>{rtc12("$O(E \\cdot \\lvert f^* \\rvert)$")}</td><td>{rtc12("heltall, positiv maks-flyt og $V=O(E)$ med nabolister")}</td></tr>
+                <tr><td><b>Edmonds-Karp</b> (BFS)</td><td>{rtc12("$O(VE^2)$")}</td><td>{rtc12("med nabolister og $V=O(E)$, uavhengig av kapasitetene")}</td></tr>
                 <tr><td><b>Bipartitt matching</b> med flyt</td><td>{rtc12("$O(VE)$")}</td><td>{rtc12("flyten er høyst $V$, og kapasitetene er $1$")}</td></tr>
               </tbody>
             </table>
@@ -215,8 +216,8 @@ export const LECTURE12 = {
             <table className="tab">
               <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Merknad</th></tr></thead>
               <tbody>
-                <tr><td><b>Ford-Fulkerson</b></td><td>{rtc12("$O(E \\cdot \\lvert f^* \\rvert)$")}</td><td>{rtc12("avhenger av verdien $|f^*|$")}</td></tr>
-                <tr><td><b>Edmonds-Karp</b></td><td>{rtc12("$O(VE^2)$")}</td><td>{rtc12("BFS gir $O(VE)$ runder")}</td></tr>
+                <tr><td><b>Ford-Fulkerson</b></td><td>{rtc12("$O(E \\cdot \\lvert f^* \\rvert)$")}</td><td>{rtc12("heltall, positiv maks-flyt og $V=O(E)$ med nabolister")}</td></tr>
+                <tr><td><b>Edmonds-Karp</b></td><td>{rtc12("$O(VE^2)$")}</td><td>{rtc12("BFS gir $O(VE)$ runder à $O(E)$ når $V=O(E)$")}</td></tr>
                 <tr><td><b>Bipartitt matching</b> (flyt)</td><td>{rtc12("$O(VE)$")}</td><td>{rtc12("høyst $V$ runder, kapasiteter 1")}</td></tr>
               </tbody>
             </table>
@@ -224,17 +225,17 @@ export const LECTURE12 = {
             <ul className="plain">
               <li><b>Maks-flyt:</b> {rtc12("start med $f = 0$. Finn en forøkende sti i restnettet med BFS. Send flaskehalsen. Gjenta til stien ikke finnes.")}</li>
               <li><b>Minimalt snitt:</b> {rtc12("kjør maks-flyt. Nodene som kan nås fra $s$ i restnettet, er $S$. Kapasiteten til $(S, T)$ er maks-flyten.")}</li>
-              <li><b>Bipartitt matching:</b> {rtc12("legg til $s$ og $t$, sett alle kapasiteter til $1$, og løs maks-flyt. Kantene med flyt $1$ er matchingen.")}</li>
+              <li><b>Bipartitt matching:</b> {rtc12("legg til $s$ og $t$, sett alle kapasiteter til $1$, og løs maks-flyt. Kantene fra venstre til høyre med flyt $1$ er matchingen.")}</li>
               <li><b>Antiparallelle kanter:</b> {rtc12("sett inn en ny node på den ene kanten.")}</li>
             </ul>
             <h3>Eksamensfeller</h3>
             <ul className="plain">
               <li><b>Restnettet:</b> {rtc12("forøkende stier finnes i restnettet, ikke i flytnettet. Bakoverkanter er med.")}</li>
-              <li><b>Flytverdi:</b> {rtc12("$|f|$ er det som går ut fra $s$, og ikke summen av alle flyter i nettet.")}</li>
+              <li><b>Flytverdi:</b> {rtc12("$|f|$ er utgående minus inngående flyt ved $s$.")}</li>
               <li><b>Edmonds-Karp:</b> {rtc12("BFS gir korteste sti i antall kanter. DFS gir ingen slik garanti.")}</li>
               <li><b>Snitt:</b> {rtc12("kapasiteten teller kanter fra $S$ til $T$. Snittet må ha $s$ i $S$ og $t$ i $T$.")}</li>
               <li><b>Matching:</b> {rtc12("antall par er maks-flyten, og ikke summen av kapasitetene.")}</li>
-              <li><b>Kjøretid:</b> {rtc12("Ford-Fulkerson er polynomisk i verdien $|f^*|$, men eksponentiell i antall bits. Det er ikke NP-hardt av den grunn.")}</li>
+              <li><b>Kjøretid:</b> {rtc12("Ford-Fulkerson med vilkårlig stivalg kan bruke tid proporsjonal med verdien $|f^*|$, som kan være eksponentiell i antall biter som trengs for å skrive den.")}</li>
             </ul>
           </div>
         );

@@ -298,11 +298,37 @@ export const HV = {
     k: "Etter runde $k$ viser matrisen stier med mellomnoder blant $1,\\ldots,k$. En sti kan finnes allerede, eller gå via $k$ og bestå av to stier som fantes i forrige runde. Derfor virker $t_{ij}\\vee(t_{ik}\\wedge t_{kj})$. En rute som gjentar noder kan forkortes til en sti, så det holder å vurdere ett besøk i $k$.",
     s: ["Bruker direkte oppslag i en boolsk matrise. Kantvekter og negative sykler påvirker ikke nåbarheten. Resultatet gir ingen avstander eller forgjengere."]
   },
-  "Ford-Fulkerson-Method og Ford-Fulkerson": { h: "Finner en forøkende sti i restnettet, øker flyten med den minste kapasiteten på stien, og gjentar til det ikke finnes flere stier.", f: ["Kapasitetene er heltall, og da er $O(E \\cdot |f^*|)$ gyldig."] },
-  "Edmonds-Karp": { h: "Ford-Fulkerson der de forøkende stiene velges med BFS, altså den korteste stien i antall kanter.", f: ["Samme forutsetninger som Ford-Fulkerson."] },
-  "Restnett og forøkende sti": { h: "For hver kant (u, v) med kapasitet c og flyt f lager vi en forover-kant med restkapasitet c − f og en bakover-kant med kapasitet f.", f: [] },
-  "Minimalt snitt (maks-flyt/min-snitt)": { h: "Når ingen forøkende sti finnes, er snittet (S, V − S) der S er nodene som kan nås fra s i restnettet, et minimalt snitt.", f: ["Gjelder etter at maks-flyten er funnet."] },
-  "Bipartitt matching med maks-flyt": { h: "Legger til en kilde s med kanter til venstresiden, og en sluk t med kanter fra høyresiden. Alle kantene har kapasitet 1. Maks-flyten gir antall par i den maksimale matchingen.", f: ["Heltallsteoremet gir heltallsflyt, og dermed en matching."] },
+  "Ford-Fulkerson-Method og Ford-Fulkerson": {
+    p: "Gitt et rettet nett med kilde $s$, sluk $t$ og ikke-negative kapasiteter, finn en flyt med størst mulig netto utstrøm fra $s$. Hver kant må holde seg innenfor kapasiteten. Ved andre noder enn $s,t$ skal innflyt være lik utflyt.",
+    h: "Start med nullflyt. Finn en $s$–$t$-sti i restnettet. Ta minste restkapasitet langs stien som flaskehals. Legg den til på framoverkanter og trekk den fra på bakoverkanter. Gjenta fra det nye restnettet.",
+    k: "Flaskehalsen sikrer kapasitetsgrensene, og hver indre node på stien får samme netto endring inn og ut. Når ingen sti gjenstår, er nåbare noder fra $s$ den ene siden av et snitt der nettoflyt er lik kapasiteten. Det beviser optimalitet.",
+    f: ["Ved antiparallelle kanter kan den ene deles med en hjelpenode og samme kapasitet på begge delkantene. Flere kilder og sluk kan kobles til én superkilde og ett supersluk."],
+    s: ["Med heltallskapasiteter forblir alle flyter heltall og hver runde øker verdien med minst 1. Rasjonale kapasiteter kan skaleres til heltall. Vilkårlig stivalg kan gi mange runder, og med irrasjonale kapasiteter kan metoden fortsette uten å stoppe."]
+  },
+  "Edmonds-Karp": {
+    p: "Finn maksimal flyt i et rettet nett med ikke-negative kapasiteter, kilde $s$ og sluk $t$.",
+    h: "Bygg restnettet. Bruk BFS fra $s$ og følg forgjengerne fra $t$ for å finne en sti med færrest kanter. Oppdater flyten med flaskehalsen som i Ford-Fulkerson, og søk på nytt.",
+    k: "Når BFS ikke finner en sti, beviser snittet rundt de nåbare nodene at flyten er maksimal. BFS-avstandene fra $s$ kan ikke synke etter en økning: nye restkanter er reverser av kanter på en korteste sti og går ett lag bakover. Før en mettet kant kan bli flaskehals igjen, må den motsatte retningen brukes. Da har avstanden til kantens start økt med minst 2.",
+    s: ["Stivalget gir en polynomisk grense uavhengig av kapasitetsverdiene, også uten heltall. BFS kan gjøre mer arbeid per runde enn å ta første sti man finner."]
+  },
+  "Restnett og forøkende sti": {
+    p: "Gitt et flytnett og en gyldig flyt, finn restkantene med positiv kapasitet. En forøkende sti går fra $s$ til $t$ langs slike kanter.",
+    h: "For $u\\to v$ med kapasitet 5 og flyt 3 kan du øke flyten med opptil 2 via $u\\to v$, eller redusere flyten med opptil 3 via $v\\to u$. Restkanter med kapasitet 0 utelates. Minste restkapasitet langs stien bestemmer økningen.",
+    k: "På en framoverkant setter $c-f$ grensen før kapasiteten overskrides. På en bakoverkant setter $f$ grensen før flyten blir negativ. Å bruke bakoverkanten er å trekke fra tidligere flyt på den opprinnelige kanten.",
+    s: ["Med nabolister lagrer hver opprinnelig kant opptil to restoppføringer med mål, restkapasitet og referanse til kanten som oppdateres. Det gjør søk og oppdatering mulig uten å skanne en matrise."]
+  },
+  "Minimalt snitt (maks-flyt/min-snitt)": {
+    p: "Del nodene i $S,T$ med $s\\in S$ og $t\\in T$, slik at summen av kapasitetene fra $S$ til $T$ er minst mulig.",
+    h: "Etter at maks-flyt er funnet, kjør BFS fra $s$ i restnettet. Legg nåbare noder i $S$ og resten i $T$. Summer kapasitetene på opprinnelige kanter fra $S$ til $T$.",
+    k: "Når vi summerer nettoflyt ut av $S$, kanselleres interne bidrag og flytbevaring gir $|f|$. Dermed er $|f|\\le c(S,T)$ for alle snitt. For det nåbare $S$ er hver kant ut mettet og hver kant inn uten flyt, ellers ville en positiv restkant krysset fra $S$ til $T$. Her oppnås likhet.",
+    f: ["Bruk restnettet etter maksimal flyt. Før det kan $t$ fortsatt ligge blant de nåbare nodene."]
+  },
+  "Bipartitt matching med maks-flyt": {
+    p: "Gitt en bipartitt graf, finn en matching med flest mulig kanter. Hver node kan brukes høyst én gang.",
+    h: "Rett kantene fra venstre til høyre. Legg til kanter fra $s$ til venstresiden og fra høyresiden til $t$. Gi alle kanalene kapasitet 1. Finn heltallig maks-flyt og velg kantene mellom sidene som har flyt 1.",
+    k: "En matching på $k$ kanter sender én enhet langs hver av $k$ stier fra $s$ til $t$. Omvendt gir en heltallig flyt på $k$ akkurat $k$ par: enhetskapasitetene ved $s,t$ og flytbevaring hindrer at en node brukes to ganger. Derfor svarer en maksimal flytverdi til størst mulig matching.",
+    s: ["Reduksjonen lar en generell flytalgoritme omgjøre tidligere par via bakoverkanter. Heltallsteoremet sikrer at Ford-Fulkerson gir flyt 0 eller 1, slik at parene kan leses ut direkte."]
+  },
   "Stavkapping, rekursiv (CUT-ROD)": {
     p: "Gitt heltallslengden $n$ og pris $p[i]$ for hver lengde $1$ til $n$, finn maksimal salgsverdi for biter som til sammen har lengde $n$.",
     h: "En tom stav gir 0. Prøv hver første bit $i$, også hele staven. Legg sammen $p[i]$ og resultatet for resten $n-i$.",
