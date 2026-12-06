@@ -3,6 +3,7 @@
 // gjenstand 1 blå (vekt 2, verdi 3), gjenstand 2 lilla (vekt 3, verdi 4), gjenstand 3 grønn (vekt 4, verdi 5). W = 5.
 // Oransje markerer den aktive cellen eller det aktive steget. Knapsack′ er lysark 246–258, og Knapsack(n, W) er appendiks E.
 // HENT-UT er vår egen prosedyre. Pensum lagrer valgene underveis, som pilene i LCS, men gir ikke prosedyren et navn.
+// Ryggsekkene er tegnet høyere enn de er brede. Høyden på en gjenstand er vekten gange ENHET_H, og den stables loddrett.
 import * as React from "react";
 import { Sim6 } from "./lec6-felles";
 import { VCOL6, GJENSTAND6, GJENSTAND_MK6 } from "./lec6-farger";
@@ -11,7 +12,7 @@ import { ArrowDefs, mk } from "./lec6-figurer";
 export const KW = [2, 3, 4];
 export const KV = [3, 4, 5];
 export const KCAP = 5;
-export const ENHET = 60; // piksler per enhet vekt i ryggsekkfigurene
+export const ENHET_H = 36; // piksler per enhet vekt: en gjenstand er høyden sin vekt gange dette
 
 const n = KW.length;
 const FG = "var(--fg)";
@@ -21,6 +22,10 @@ const NEI = "#dc2626";
 const SVG_STIL = { display: "block", maxWidth: "100%", height: "auto", overflow: "visible" };
 const tint = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
 const tall = (t) => String(t).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+// Sekkens mål. Innerrommet er kapasiteten i høyde. Under det ligger en lomme, som er en egen rom under et skille.
+const TOPP_MARG = 14, LOMME = 40, SEKK_B = 132;
+export const sekkH = (kap) => TOPP_MARG + kap * ENHET_H + LOMME;
 
 // Pensumheftet, appendiks E: den rekursive formuleringen.
 export const KN_RECURSIVE_LINES = [
@@ -80,13 +85,14 @@ export const KN_W = KW;
 export const KN_V = KV;
 export const KN_CAP = KCAP;
 
-// Geometri for tabellen. Pilene går mellom midtpunktene til cellene.
-const SK = 52, PITCH = 64, LEFT = 150, TOP = 84, BREDDE = 700;
+// Geometri for tabellen. Pilene går mellom midtpunktene til cellene, unntatt skrå piler, som går i gapet mellom radene.
+const SK = 46, PITCH = 58, LEFT = 130, TOP = 84, BREDDE = 700;
 const kolX = (j) => LEFT + j * PITCH;
 const radY = (i) => TOP + i * PITCH;
 const sentrum = (i, j) => [kolX(j) + SK / 2, radY(i) + SK / 2];
 const TAB_H = radY(n) + SK + 14;
-const PACK_H = 128; // ekstra plass under tabellen for ryggsekken i HENT-UT
+const SEKK_X = 556, SEKK_Y = 90; // ryggsekken i HENT-UT, til høyre for tabellen
+const HENT_H = SEKK_Y + sekkH(KCAP) + 70;
 
 const gjenstander = (i) => (i === 1 ? "gjenstand 1" : `gjenstandene 1 til ${i}`);
 const tittelFor = (cur) => !cur
@@ -103,42 +109,63 @@ function merk(t, cur) {
   return t;
 }
 
-// Ryggsekk med vektskala: én enhet vekt er ENHET piksler. Gjenstandene ligger inni i den rekkefølgen de er valgt.
-// Den ledige plassen er stiplet og viser gjenværende kapasitet.
-export function Sekk({ x, y, kap = KCAP, deler = [], h = 56 }) {
-  const bredde = kap * ENHET;
-  let cx = x;
-  const plassert = deler.map(d => { const gx = cx; cx += d.w * ENHET; return { ...d, gx }; });
+// Ryggsekk, tegnet høyere enn bred: avrundet topp, bærehåndtak, skulderstropper og en frontlomme nederst.
+// Gjenstandene stables loddrett fra bunnen, og høyden deres er vekten. Det ledige rommet er stiplet og viser
+// hvor mye kapasitet som er igjen. Under sekken står hvor mye som er brukt.
+export function Sekk({ x, y, kap = KCAP, deler = [] }) {
+  const H = sekkH(kap);
+  const B = y + H;
+  const x1 = x + SEKK_B, cx = x + SEKK_B / 2;
+  const brukt = deler.reduce((s, d) => s + d.w, 0);
+  const fri = (kap - brukt) * ENHET_H;
+  let topp = B - LOMME;
+  const stablet = deler.map(d => { const h = d.w * ENHET_H; topp -= h; return { ...d, top: topp, h }; });
   return (
     <g>
-      <rect x={x + bredde / 2 - 28} y={y - 16} width={56} height={18} rx={9} style={{ fill: "none", stroke: VCOL6.W, strokeWidth: 3 }} />
-      <rect x={x} y={y} width={bredde} height={h} rx={12} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2.6 }} />
-      {plassert.map(d => {
+      <rect x={x - 7} y={y + 34} width={10} height={H - 56} rx={5} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2 }} />
+      <rect x={x1 - 3} y={y + 34} width={10} height={H - 56} rx={5} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2 }} />
+      <path d={`M${x + 40},${y + 6} Q${cx},${y - 44} ${x1 - 40},${y + 6}`} style={{ fill: "none", stroke: VCOL6.W, strokeWidth: 4, strokeLinecap: "round" }} />
+      <path d={`M${x},${B} L${x},${y + 36} Q${x},${y} ${x + 36},${y} L${x1 - 36},${y} Q${x1},${y} ${x1},${y + 36} L${x1},${B} Z`} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 3, strokeLinejoin: "round" }} />
+      {fri > 0 && (
+        <g>
+          <rect x={x + 10} y={y + TOPP_MARG + 2} width={SEKK_B - 20} height={fri - 4} rx={7} style={{ fill: "none", stroke: "#94a3b8", strokeWidth: 2, strokeDasharray: "5 4" }} />
+          <text x={cx} y={y + TOPP_MARG + fri / 2 + 5} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: MUTED }}>{`ledig ${kap - brukt}`}</text>
+        </g>
+      )}
+      {stablet.map(d => {
         const col = GJENSTAND6[d.i - 1];
-        const bw = d.w * ENHET;
         return (
           <g key={"d" + d.i}>
-            <rect x={d.gx + 3} y={y + 3} width={bw - 6} height={h - 6} rx={8} style={{ fill: tint(col, 20), stroke: col, strokeWidth: 2.6 }} />
-            <text x={d.gx + bw / 2} y={y + 24} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: col }}>{`Gj. ${d.i}`}</text>
-            <text x={d.gx + bw / 2} y={y + 44} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: FG }}>{`w ${d.w} · v ${d.v}`}</text>
+            <rect x={x + 10} y={d.top + 2} width={SEKK_B - 20} height={d.h - 4} rx={7} style={{ fill: tint(col, 22), stroke: col, strokeWidth: 2.4 }} />
+            <text x={cx} y={d.top + d.h / 2 - 2} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: col }}>{`Gj. ${d.i}`}</text>
+            <text x={cx} y={d.top + d.h / 2 + 14} textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: FG }}>{`w ${d.w} · v ${d.v}`}</text>
           </g>
         );
       })}
-      {cx < x + bredde - 1 && (
-        <g>
-          <rect x={cx + 3} y={y + 3} width={x + bredde - cx - 6} height={h - 6} rx={8} style={{ fill: "none", stroke: "#94a3b8", strokeWidth: 2, strokeDasharray: "5 4" }} />
-          <text x={(cx + x + bredde) / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: MUTED }}>{`ledig ${kap - (cx - x) / ENHET}`}</text>
-        </g>
-      )}
+      <line x1={x} y1={B - LOMME} x2={x1} y2={B - LOMME} style={{ stroke: VCOL6.W, strokeWidth: 2 }} />
+      <rect x={x + 8} y={B - LOMME + 7} width={SEKK_B - 16} height={LOMME - 14} rx={8} style={{ fill: tint(VCOL6.W, 6), stroke: VCOL6.W, strokeWidth: 2 }} />
+      <text x={cx} y={B + 20} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: FG }}>{`brukt ${brukt} av ${kap}`}</text>
+      <text x={cx} y={B + 38} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: FG }}>{`igjen ${kap - brukt}`}</text>
     </g>
   );
 }
 
+// Pilene går fra cellen som trenger verdien, til cellen den hentes fra. Diagonale piler går i gapet mellom radene,
+// så de ikke går gjennom andre celler.
+function pilTegning(a, k) {
+  const x1 = kolX(a.c1) + SK / 2, y1 = radY(a.r1);
+  const x2 = kolX(a.c2) + SK / 2, y2 = radY(a.r2) + SK + 3;
+  const stil = { stroke: a.color, strokeWidth: 3, fill: "none" };
+  if (a.c1 === a.c2) return <line key={"p" + k} x1={x1} y1={y1 - 2} x2={x2} y2={y2} style={stil} markerEnd={mk(a.mk)} />;
+  const yg = radY(a.r1) - 6;
+  return <path key={"p" + k} d={`M${x1},${y1} L${x1},${yg} L${x2},${yg} L${x2},${y2}`} style={stil} markerEnd={mk(a.mk)} />;
+}
+
 // Figuren for K-tabellen. Den aktive cellen er oransje, og cellene den bruker er merket med farge.
-// Med ryggsekk = true vises også ryggsekken under tabellen, med gjenstandene som er valgt så langt.
+// Med ryggsekk = true vises også ryggsekken til høyre for tabellen, med gjenstandene som er valgt så langt.
 function KnapTabell({ st, ryggsekk = false }) {
   const cur = st.cur;
-  const H = TAB_H + (ryggsekk ? PACK_H : 0);
+  const H = ryggsekk ? HENT_H : TAB_H;
   return (
     <svg viewBox={`0 0 ${BREDDE} ${H}`} width={BREDDE} height={H} style={SVG_STIL} role="img" aria-label={st.tittel}>
       <ArrowDefs />
@@ -149,8 +176,8 @@ function KnapTabell({ st, ryggsekk = false }) {
       ))}
       {Array.from({ length: n + 1 }, (_, i) => (
         <g key={"r" + i}>
-          <text x={0} y={radY(i) + 24} style={{ fontSize: 15, fontWeight: 800, fill: i === 0 ? MUTED : GJENSTAND6[i - 1] }}>{i === 0 ? "Ingen gjenstand" : `Gjenstand ${i}`}</text>
-          <text x={0} y={radY(i) + 42} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{i === 0 ? "verdi 0" : `vekt ${KW[i - 1]}, verdi ${KV[i - 1]}`}</text>
+          <text x={0} y={radY(i) + 22} style={{ fontSize: 15, fontWeight: 800, fill: i === 0 ? MUTED : GJENSTAND6[i - 1] }}>{i === 0 ? "Ingen gjenstand" : `Gjenstand ${i}`}</text>
+          <text x={0} y={radY(i) + 40} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{i === 0 ? "verdi 0" : `vekt ${KW[i - 1]}, verdi ${KV[i - 1]}`}</text>
         </g>
       ))}
       {st.tab.map((rad, i) => rad.map((c, j) => {
@@ -162,29 +189,23 @@ function KnapTabell({ st, ryggsekk = false }) {
         return (
           <g key={"c" + i + "-" + j}>
             <rect x={x} y={y} width={SK} height={SK} rx={8} style={{ fill, stroke, strokeWidth: akt || src ? 3.4 : 2.2, strokeDasharray: todo ? "5 4" : undefined }} />
-            <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: todo ? "#94a3b8" : akt ? VCOL6.j : src ? farge : FG }}>{todo ? "" : String(c.val)}</text>
+            <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 21, fontWeight: 800, fill: todo ? "#94a3b8" : akt ? VCOL6.j : src ? farge : FG }}>{todo ? "" : String(c.val)}</text>
           </g>
         );
       }))}
-      {(st.pil || []).map((a, k) => {
-        const [x1, y1] = sentrum(a.r1, a.c1), [x2, y2] = sentrum(a.r2, a.c2);
-        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
-        const sx = x1 + (dx / L) * (SK / 2 + 2), sy = y1 + (dy / L) * (SK / 2 + 2);
-        const ex = x2 - (dx / L) * (SK / 2 + 3), ey = y2 - (dy / L) * (SK / 2 + 3);
-        return <line key={"p" + k} x1={sx} y1={sy} x2={ex} y2={ey} style={{ stroke: a.color, strokeWidth: 3 }} markerEnd={mk(a.mk)} />;
-      })}
+      {(st.pil || []).map((a, k) => pilTegning(a, k))}
       {cur && (
         <g>
-          <line x1={kolX(KCAP) + SK + 22} y1={radY(cur.i) + SK / 2} x2={kolX(KCAP) + SK + 6} y2={radY(cur.i) + SK / 2} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
-          <rect x={kolX(KCAP) + SK + 22} y={radY(cur.i) + SK / 2 - 11} width={56} height={22} rx={11} style={{ fill: VCOL6.j }} />
-          <text x={kolX(KCAP) + SK + 50} y={radY(cur.i) + SK / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "#ffffff" }}>{`i = ${cur.i}`}</text>
+          <line x1={kolX(KCAP) + SK + 20} y1={radY(cur.i) + SK / 2} x2={kolX(KCAP) + SK + 5} y2={radY(cur.i) + SK / 2} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
+          <rect x={kolX(KCAP) + SK + 20} y={radY(cur.i) + SK / 2 - 11} width={56} height={22} rx={11} style={{ fill: VCOL6.j }} />
+          <text x={kolX(KCAP) + SK + 48} y={radY(cur.i) + SK / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "#ffffff" }}>{`i = ${cur.i}`}</text>
         </g>
       )}
       {ryggsekk && (
         <g>
-          <text x={0} y={TAB_H + 22} style={{ fontSize: 15, fontWeight: 800, fill: FG }}>Ryggsekken så langt</text>
-          <Sekk x={LEFT} y={TAB_H + 40} deler={(st.valgt || []).map(i => ({ i, w: KW[i - 1], v: KV[i - 1] }))} />
-          <text x={LEFT} y={TAB_H + 124} style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.K }}>{`Vekt ${st.vekt} av ${KCAP}, verdi ${st.verdi}`}</text>
+          <text x={SEKK_X} y={SEKK_Y - 36} style={{ fontSize: 14, fontWeight: 800, fill: FG }}>Ryggsekken</text>
+          <Sekk x={SEKK_X} y={SEKK_Y} deler={(st.valgt || []).map(i => ({ i, w: KW[i - 1], v: KV[i - 1] }))} />
+          <text x={SEKK_X + SEKK_B / 2} y={SEKK_Y + sekkH(KCAP) + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: VCOL6.K }}>{`verdi ${st.verdi}`}</text>
         </g>
       )}
     </svg>
@@ -239,7 +260,7 @@ function byggFyll() {
 }
 
 // HENT-UT: start nederst til høyre. Er verdien lik raden over, lar vi gjenstanden ligge. Ellers tar vi den med.
-// Ryggsekken under tabellen fylles etter hvert, og viser gjenværende kapasitet og verdi.
+// Ryggsekken til høyre fylles etter hvert, og viser gjenværende kapasitet og verdi.
 function byggHent() {
   const steg = [];
   const tab = tomTabell();
@@ -283,41 +304,44 @@ function byggHent() {
   return steg;
 }
 
-// Ta med eller ikke: gjenstand 2 i kapasitet 5, og en tung gjenstand 3 i kapasitet 3.
+// Ta med eller ikke: gjenstand 2 i kapasitet 5, og den tunge gjenstand 3 i kapasitet 3.
 export function TaEllerLaFig() {
-  const H = 420;
+  const H = 462, yS = 100;
+  const grønn = GJENSTAND6[2];
+  const tungX = SEKK_B + 470 + 14;
   return (
     <svg viewBox={`0 0 ${BREDDE} ${H}`} width={BREDDE} height={H} style={SVG_STIL} role="img" aria-label="Gjenstand 2 med vekt 3 og verdi 4 i kapasitet 5. Utelat gir 3, tatt med gir 4 + 3 = 7, og den største velges. Gjenstand 3 med vekt 4 er for tung i kapasitet 3.">
       <text x={0} y={24} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>Gjenstand 2 (vekt 3, verdi 4) i kapasitet 5</text>
-      <text x={0} y={62} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>Utelat gjenstand 2</text>
-      <Sekk x={20} y={96} deler={[{ i: 1, w: 2, v: 3 }]} />
-      <text x={20} y={184} style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{"Verdi 3, altså K[1, 5] = 3"}</text>
-      <text x={370} y={62} style={{ fontSize: 16, fontWeight: 800, fill: GJENSTAND6[1] }}>Ta med gjenstand 2</text>
-      <Sekk x={370} y={96} deler={[{ i: 2, w: 3, v: 4 }, { i: 1, w: 2, v: 3 }]} />
-      <text x={370} y={184} style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{"4 + K[1, 2] = 4 + 3 = 7"}</text>
-      <text x={350} y={236} textAnchor="middle" style={{ fontSize: 18, fontWeight: 800, fill: VCOL6.j }}>{"max(3, 7) = 7, så K[2, 5] = 7"}</text>
-      <line x1={0} y1={262} x2={BREDDE} y2={262} style={{ stroke: "var(--line)", strokeWidth: 1.5 }} />
-      <text x={0} y={292} style={{ fontSize: 16, fontWeight: 800, fill: NEI }}>{"For tung: gjenstand 3 (vekt 4) i kapasitet 3"}</text>
-      <Sekk x={20} y={316} kap={3} deler={[]} />
-      <rect x={260} y={316} width={4 * ENHET} height={56} rx={12} style={{ fill: tint(GJENSTAND6[2], 20), stroke: GJENSTAND6[2], strokeWidth: 2.6, strokeDasharray: "6 4" }} />
-      <text x={260 + 2 * ENHET} y={349} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: GJENSTAND6[2] }}>{"Gj. 3 · w 4 · v 5"}</text>
-      <text x={260} y={392} style={{ fontSize: 15, fontWeight: 800, fill: NEI }}>{"4 > 3: får ikke plass"}</text>
-      <text x={20} y={412} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{"Derfor K[3, 3] = K[2, 3] = 4"}</text>
+      <text x={10} y={58} style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>Utelat gjenstand 2</text>
+      <Sekk x={10} y={yS} deler={[{ i: 1, w: 2, v: 3 }]} />
+      <text x={10} y={404} style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{"Verdi 3 = K[1, 5]"}</text>
+      <text x={240} y={58} style={{ fontSize: 15, fontWeight: 800, fill: GJENSTAND6[1] }}>Ta med gjenstand 2</text>
+      <Sekk x={240} y={yS} deler={[{ i: 2, w: 3, v: 4 }, { i: 1, w: 2, v: 3 }]} />
+      <text x={240} y={404} style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{"4 + K[1, 2] = 4 + 3 = 7"}</text>
+      <text x={470} y={58} style={{ fontSize: 15, fontWeight: 800, fill: NEI }}>For tung: gjenstand 3</text>
+      <Sekk x={470} y={yS} kap={3} deler={[]} />
+      <rect x={tungX} y={yS + sekkH(3) - 4 * ENHET_H} width={80} height={4 * ENHET_H} rx={10} style={{ fill: tint(grønn, 20), stroke: grønn, strokeWidth: 2.6, strokeDasharray: "6 4" }} />
+      <text x={tungX + 40} y={yS + sekkH(3) - 4 * ENHET_H + 40} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: grønn }}>Gj. 3</text>
+      <text x={tungX + 40} y={yS + sekkH(3) - 4 * ENHET_H + 58} textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: FG }}>{"w 4 · v 5"}</text>
+      <text x={tungX + 40} y={yS + sekkH(3) + 20} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: NEI }}>{"4 > 3"}</text>
+      <text x={470} y={404} style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{"K[3, 3] = K[2, 3] = 4"}</text>
+      <text x={350} y={440} textAnchor="middle" style={{ fontSize: 18, fontWeight: 800, fill: VCOL6.j }}>{"max(3, 7) = 7, så K[2, 5] = 7"}</text>
     </svg>
   );
 }
 
 // Grådig etter verdi per vekt, med W = 4 og de samme gjenstandene. Den grådige tar gjenstand 1, og da passer ingen andre.
 export function RyggsekkGradigFig() {
+  const H = 372, yS = 100;
   return (
-    <svg viewBox="0 0 700 200" width={700} height={200} style={SVG_STIL} role="img" aria-label="Med kapasitet 4 gir grådig etter verdi per vekt verdi 3, mens gjenstand 3 alene gir 5.">
+    <svg viewBox={`0 0 700 ${H}`} width={700} height={H} style={SVG_STIL} role="img" aria-label="Med kapasitet 4 gir grådig etter verdi per vekt verdi 3, mens gjenstand 3 alene gir 5.">
       <text x={0} y={24} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>Samme gjenstander, men kapasitet W = 4</text>
-      <text x={0} y={62} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>Grådig etter verdi per vekt: 3</text>
-      <Sekk x={20} y={80} kap={4} deler={[{ i: 1, w: 2, v: 3 }]} />
-      <text x={20} y={170} style={{ fontSize: 15, fontWeight: 700, fill: FG }}>{"Gj. 1 tas først. Gj. 2 og 3 får ikke plass."}</text>
-      <text x={380} y={62} style={{ fontSize: 16, fontWeight: 800, fill: VCOL6.r }}>Best: 5</text>
-      <Sekk x={380} y={80} kap={4} deler={[{ i: 3, w: 4, v: 5 }]} />
-      <text x={380} y={170} style={{ fontSize: 15, fontWeight: 700, fill: FG }}>{"Gj. 3 alene gir 5."}</text>
+      <text x={20} y={58} style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>Grådig etter verdi per vekt: verdi 3</text>
+      <Sekk x={20} y={yS} kap={4} deler={[{ i: 1, w: 2, v: 3 }]} />
+      <text x={20} y={370} style={{ fontSize: 15, fontWeight: 700, fill: FG }}>{"Gj. 1 tas først. Gj. 2 og 3 får ikke plass."}</text>
+      <text x={380} y={58} style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.r }}>Best: verdi 5</text>
+      <Sekk x={380} y={yS} kap={4} deler={[{ i: 3, w: 4, v: 5 }]} />
+      <text x={380} y={370} style={{ fontSize: 15, fontWeight: 700, fill: FG }}>{"Gj. 3 alene gir 5."}</text>
     </svg>
   );
 }
@@ -362,7 +386,7 @@ export function SimKnapsackFill() {
 
 export function SimKnapsackTrace() {
   return (
-    <Sim6 steps={STEG_HENT} code={KN_TRACE_CODE} title="HENT-UT" desc={KN_DESC} figW={BREDDE} figH={TAB_H + PACK_H} maxScale={1}
+    <Sim6 steps={STEG_HENT} code={KN_TRACE_CODE} title="HENT-UT" desc={KN_DESC} figW={BREDDE} figH={HENT_H} maxScale={1}
       renderFigure={(st) => <KnapTabell st={st} ryggsekk />} />
   );
 }
