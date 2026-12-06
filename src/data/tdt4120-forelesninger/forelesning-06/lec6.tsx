@@ -8,7 +8,7 @@ import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Eks } from "../shared/felles-losning";
 import { lt6 } from "./lec6-farger";
 import { BitsFig, DelinstansFig } from "./lec6-figurer";
-import { TrappFire, DelGraf, RekursjonOgLager, BottomUpRegning, KortesteVei, OverlappTre } from "./lec6-intro";
+import { TrappFire, DelGraf, KortesteVei, OverlappTre, TopDownBottomUp } from "./lec6-intro";
 import { AvhengighetFig, RyggsekkProblemFig, SimOptDel, SimLCSProblem } from "./lec6-problem";
 import { SimStavValg, SimLCSValg, SimKnapsackValg } from "./lec6-valg";
 import { SimRodRecursion, SimRodBottomUp, SimRodPrint } from "./lec6-rod";
@@ -18,7 +18,7 @@ import { KN_RECURSIVE_LINES, SimKnapsackFill, SimKnapsackTrace } from "./lec6-ry
 // Algoritmeintroduksjonen: kort, med konkrete verdier. Samme farger som i simuleringen.
 function AlgIntro({ hva, hvorfor, input, parametre, returnerer, endrer }) {
   return (
-    <div style={{ margin: "8px 0 2px", lineHeight: 1.5 }}>
+    <div style={{ margin: "8px 0 2px", lineHeight: 1.7 }}>
       <p style={{ margin: "3px 0" }}><b>Gjør:</b> {lt6(hva)} {lt6(hvorfor)}</p>
       <p style={{ margin: "3px 0" }}><b>Input:</b> {lt6(input)} {lt6(parametre)}</p>
       <p style={{ margin: "3px 0" }}><b>Returnerer:</b> {lt6(returnerer)} <b>Endrer:</b> {lt6(endrer)}</p>
@@ -34,12 +34,12 @@ export const LECTURE6 = {
           <div>
             <p>Dynamisk programmering deler et problem i mindre delproblemer av samme type. Pilene viser hvilke delproblemer et svar bruker.</p>
             <AvhengighetFig />
-            <p>Kjeden ender i et grunntilfelle, så vi kan regne nedenfra. Sykelen har ingen start.</p>
+            <p>Kjeden ender i et grunntilfelle, så vi kan regne nedenfra. En sykel har ingen start, og da finnes det ingen grunntilfelle å regne fra.</p>
             <h3>Optimal delstruktur (F6)</h3>
-            <p>Den korteste veien fra 1 til 4 går innom 2. Den består av den korteste veien 1 → 2 og 2 → 4. Den beste løsningen settes sammen av de beste delløsningene.</p>
+            <p>Den korteste veien fra 1 til 4 går innom 2. Den består av den korteste veien fra 1 til 2 og den korteste veien fra 2 til 4. Den beste løsningen settes sammen av de beste delløsningene.</p>
             <KortesteVei />
             <h3>Når gjelder det ikke?</h3>
-            <p>Lengste enkle vei: den lengste veien 1 → 2 kan gå innom 3 og 4, og da kan den ikke settes sammen med den lengste veien 2 → 4. Dermed kan vi ikke bruke bare endepunktene som tilstand: vi må også vite hvilke noder veien allerede har brukt.</p>
+            <p>Lengste enkle vei har ikke optimal delstruktur. Delveiene kan bruke de samme nodene, og da kan de ikke settes sammen til en enkel vei. Endepunktene alene er derfor ikke nok som tilstand.</p>
             <SimOptDel />
             <ExamSection ids={["e22d-3"]} />
           </div>
@@ -63,7 +63,7 @@ export const LECTURE6 = {
               input="Prisene p og lengden n."
               parametre="n: staven vi har igjen, 4 cm til å begynne med."
               returnerer="Den største prisen q."
-              endrer="Ingenting. Med cache legges hvert svar i cachen."
+              endrer="Ingenting, bortsett fra cachen når vi memoiserer."
             />
             <SimRodRecursion />
             <p>Uten cache regnes samme lengde ut flere ganger. Med cache slås svaret opp.</p>
@@ -93,14 +93,16 @@ export const LECTURE6 = {
         return (
           <div>
             <p><b>Dynamisk programmering</b> løser et problem ved å løse mindre utgaver av samme problem, én gang hver. Svarene lagres og brukes igjen.</p>
-            <h3>Veiene opp trappen</h3>
+            <h3>Et konkret eksempel: trappen</h3>
+            <p>Du står på trinn 0 og kan ta ett eller to steg av gangen. Hvor mange veier finnes det opp til trinn 4?</p>
             <TrappFire />
             <p>Stav og trapp har samme struktur: delproblemene er mindre utgaver av samme problem.</p>
             <h3>Rekurrensen</h3>
-            <p>Veiene som ender med ett steg er veiene til trinn 3. Veiene som ender med hopp er veiene til trinn 2. Derfor er <b>f(4) = f(3) + f(2) = 3 + 2 = 5</b>.</p>
+            <p>Veiene til trinn 4 er veiene til trinn 3 med ett steg, og veiene til trinn 2 med to steg. Altså er <b>f(4) = f(3) + f(2) = 3 + 2 = 5</b>.</p>
             <ol className="plain">
               <li><b>Tilstand:</b> f(n) er antall veier opp til trinn n.</li>
               <li><b>Grunntilfelle:</b> f(0) = 1 og f(1) = 1.</li>
+              <li><b>Rekurrens:</b> f(n) = f(n − 1) + f(n − 2) for n ≥ 2.</li>
               <li><b>Rekkefølge:</b> n = 2, 3, 4 … Hver f(n) bruker bare de to foregående.</li>
               <li><b>Svar:</b> f(n). Kjøretiden er Θ(n) når vi teller addisjonene.</li>
             </ol>
@@ -110,9 +112,9 @@ export const LECTURE6 = {
             <h3>Overlappende delproblemer (F7)</h3>
             <OverlappTre />
             <p>Uten lagring regnes f(2) ut to ganger. Med lagring regnes hvert delproblem ut én gang.</p>
-            <h3>Memoisering og bottom-up (F3, F4)</h3>
-            <RekursjonOgLager />
-            <BottomUpRegning />
+            <h3>Tre måter, samme tall (F3, F4)</h3>
+            <p>Figuren under viser f(4) på tre måter. Til venstre regnes alle kallene. I midten slås lagrede svar opp. Til høyre fylles tabellen fra venstre, og hver celle bruker de to foregående.</p>
+            <TopDownBottomUp />
             <h3>Designmetoden (F2)</h3>
             <ol className="plain">
               <li>{rt("Karakteriser strukturen i en optimal løsning, og vis at den har optimal delstruktur.")}</li>
@@ -123,7 +125,6 @@ export const LECTURE6 = {
             </ol>
             <h3>Kjenne igjen DP på eksamen</h3>
             <p>Kan problemet deles i mindre av samme type? Kan svaret skrives med svarene for de mindre? Dukker de samme mindre problemene opp flere ganger? Ord som «antall måter», «størst» eller «minst» er vanlige tegn.</p>
-            <p><b>Tre mønstre:</b> Ved segmentering (ord i en tekst) er delproblemet et suffiks, og vi prøver alle ord som kan stå først. Ved ring (boder) tar vi med første bod eller ikke, og løser resten som en kjede. Ved splitting har delproblemet to indekser, et intervall [i, j], og vi prøver alle splittpunkter k og tar det beste.</p>
             <ExamSection ids={["e17a-4", "e17d-1b", "e21a-4", "e23a-15", "e23a-16", "e25a-12", "e23a-19", "e25d-19", "e26a-18"]} />
           </div>
         );
@@ -136,17 +137,18 @@ export const LECTURE6 = {
             <h3>Problemet</h3>
             <p>En <b>delsekvens</b> er tegn fra en tekst i samme rekkefølge, men ikke nødvendigvis etter hverandre. Vi vil finne den lengste som finnes i begge tekstene.</p>
             <SimLCSProblem />
-            <p>Lysarkene bruker fotfeste og tresteg. Vi bruker et mindre eksempel: X = abc og Y = acb. LCS har lengde 2: «ac» eller «ab».</p>
+            <p>Lysarkene bruker fotfeste og tresteg. Vi bruker et mindre eksempel først: X = abc og Y = acb. LCS har lengde 2: «ac» eller «ab».</p>
             <h3>Valget i hver celle</h3>
             <SimLCSValg />
             <h3>Rekurrensen</h3>
             <ol className="plain">
               <li><b>Tilstand:</b> c[i, j] er LCS-lengden for prefiksene X[1..i] og Y[1..j].</li>
               <li><b>Grunntilfelle:</b> c[0, j] = 0 og c[i, 0] = 0.</li>
-              <li><b>Rekurrens:</b> Ved likt siste tegn legger vi 1 til diagonalcellen. Ellers må minst ett slutt-tegn utelates, så vi tar maksimum av cellen over og til venstre. For abc og acb gir siste celle maks(2, 2) = 2.</li>
+              <li><b>Rekurrens:</b> Ved likt siste tegn legger vi 1 til diagonalcellen. Ellers må minst ett av de to siste tegnene utelates, så vi tar maksimum av cellen over og cellen til venstre.</li>
               <li><b>Rekkefølge:</b> rad for rad, i = 1 til m, og innen raden j = 1 til n.</li>
               <li><b>Svar:</b> c[m, n]. Kjøretiden er Θ(mn).</li>
             </ol>
+            <p>For abc og acb er de to siste tegnene ulike (c og b). Da er c[3, 3] = maks(c[2, 3], c[3, 2]) = maks(2, 2) = 2.</p>
             <h3>Tabellen (F8)</h3>
             <AlgIntro
               hva="LCS-LENGTH fyller tabellen c, og b viser hvilken vei verdien kom fra."
@@ -183,7 +185,7 @@ export const LECTURE6 = {
               <li><b>Rekurrens:</b> hvis w<sub>i</sub> &gt; j, er K[i, j] = K[i − 1, j]. Ellers er K[i, j] størst av K[i − 1, j] og v<sub>i</sub> + K[i − 1, j − w<sub>i</sub>].</li>
               <li><b>Rekkefølge:</b> rad for rad, i = 1 til n, og innen raden j = 0 til W. Svaret er K[n, W].</li>
             </ol>
-            <p>For de to første gjenstandene med kapasitet 5 gir «utelat» verdien 3. «Ta med» gir verdi 4 og kapasitet 2 til den første gjenstanden, altså 4 + 3 = 7. Begge valgene går til forrige rad.</p>
+            <p>Et konkret tall først: i rad 2 med kapasitet 5 gir «utelat» verdien K[1, 5] = 3. «Ta med» gir v<sub>2</sub> + K[1, 5 − 3] = 4 + K[1, 2] = 4 + 3 = 7. Største verdi er 7, og det er verdien i K[2, 5].</p>
             <Eks tittel="Knapsack, den rekursive varianten">
               <PseudoBlock title="KNAPSACK(n, W)" lines={KN_RECURSIVE_LINES} />
               <p>Med plass til alle gjenstandene får hvert valg to grener. Memoisering lagrer svaret per par av gjenstandsindeks og kapasitet. Knapsack′ fyller hele tabellen i stedet.</p>
@@ -193,7 +195,7 @@ export const LECTURE6 = {
               <SimKnapsackFill />
             </Eks>
             <h3>Hent ut gjenstandene (F5)</h3>
-            <p>Ved lik verdi som i cellen over kan vi utelate gjenstanden og beholde kapasiteten. Ellers tar vi gjenstand i og går til kapasitet j − w<sub>i</sub>. I begge tilfeller går vi én rad opp.</p>
+            <p>Hvis verdien i K[i, j] er lik cellen over, lar vi gjenstand i ligge og beholder kapasiteten. Ellers tar vi med gjenstand i og går til kapasitet j − w<sub>i</sub>. I begge tilfeller går vi én rad opp.</p>
             <Eks tittel="Hent ut gjenstandene fra K">
               <SimKnapsackTrace />
             </Eks>
@@ -243,14 +245,7 @@ export const LECTURE6 = {
             </table>
             <div className="small muted">{rt("$\\Theta(nW)$ er pseudopolynomisk. Ryggsekkproblemet er NP-hardt.")}</div>
             <p>{rt("Med ferdige tabeller: stavbiter med $s$ i $O(n)$, LCS med pilene i $O(m+n)$ og gjenstander fra $K$ i $\\Theta(n)$.")}</p>
-            <h3>Fremgangsmåten</h3>
-            <ol className="plain">
-              <li>{rt("Karakteriser strukturen i en optimal løsning.")}</li>
-              <li>{rt("Definer rekurrensen med delinstansene.")}</li>
-              <li>{rt("Beregn verdien, bottom-up eller memoisert.")}</li>
-              <li>{rt("Konstruer en optimal løsning fra det du har lagret.")}</li>
-              <li>{rt("Regn ut kjøretiden: summer arbeidet per delinstans og ta med kostnaden for å bygge løsningen.")}</li>
-            </ol>
+            <p>Fremgangsmåten for å løse en DP-oppgave står i tema 3 under designmetoden (F2).</p>
             <h3>Feller</h3>
             <div className="small" style={{ lineHeight: 1.9 }}>
               <div>{rt("For lengste enkle vei er endepunktene alene ikke nok: delløsningene kan bruke de samme nodene.")}</div>
