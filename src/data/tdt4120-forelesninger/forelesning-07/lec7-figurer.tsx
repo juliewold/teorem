@@ -7,10 +7,11 @@ import { CL } from "../shared/felles-algoritmefigurer";
 const frame = { border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: "10px 12px", margin: "10px 0" };
 const rowLbl = { fontSize: 14, fontWeight: 800, marginBottom: 4 };
 
-// Mynter 1, 3 og 4. Beløpet er 6. Grådig tar 4 først, og får 3 mynter. Optimalt er 3 og 3, med 2 mynter.
+// Mynter fra Øving 7, spørsmål 18 (1, 15, 30, 45, 50, 60, 100). Beløpet er 65, og det er den minste summen der grådig tar feil.
+// Grådig tar 60 først (størst under 65), og må så ta fem 1-kroner: 6 mynter. Optimalt er 50 og 15: 2 mynter.
 export function CoinFig() {
   const coin = (v, col) => (
-    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 46, height: 46, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 900, fontSize: 18, background: "var(--surface)", fontVariantNumeric: "tabular-nums" }}>{v}</span>
+    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 46, height: 46, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 900, fontSize: 18, background: "var(--surface)" }}>{v}</span>
   );
   const row = (label, vals, col, note) => (
     <div style={{ marginBottom: 12 }}>
@@ -22,9 +23,9 @@ export function CoinFig() {
     </div>
   );
   return (
-    <div style={frame} role="img" aria-label="Mynter 1, 3 og 4 for beløpet 6">
-      {row("Grådig: største mynt først", [4, 1, 1], "#2563eb", "= 6, med 3 mynter")}
-      {row("Best: 3 og 3", [3, 3], "#16a34a", "= 6, med 2 mynter")}
+    <div style={frame} role="img" aria-label="Betal 65 kr. Grådig velger 60, 1, 1, 1, 1 og 1: seks mynter. Best er 50 og 15: to mynter.">
+      {row("Grådig: størst mynt først", [60, 1, 1, 1, 1, 1], "var(--t7-i)", "= 65 kr, med 6 mynter")}
+      {row("Best: 50 og 15", [50, 15], "var(--t7-ok)", "= 65 kr, med 2 mynter")}
     </div>
   );
 }

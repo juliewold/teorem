@@ -5,7 +5,7 @@ import { SimFraksjonell } from "./lec7-simuleringer";
 import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";
 import { SimDecode } from "./lec7-decode";
 import { SimDrink } from "./lec7-drink";
-import { CoinFig, ExchangeFig, ActCounterFig, HuffBytteFig, HuffProblemFig, AntenneFig } from "./lec7-figurer";
+import { CoinFig, ExchangeFig, HuffBytteFig, HuffProblemFig, AntenneFig } from "./lec7-figurer";
 import { VCODE7, WIN7 } from "./lec7-farger";
 
 // ---------- Forelesning 7: Grådige algoritmer ----------
@@ -56,49 +56,20 @@ export const REC_ACT_CODE = [
   { n: "7", ln: 7, t: "else return ∅" }
 ];
 
-// Motseksempel før bevis (tidligere tema 5). En grådig regel avvises med ett lite motseksempel.
-function Motseksempel() {
+// Grådig eller DP? Forskjellen vises i tabellen, og brukes i tema 1.
+function GrådigMotDP() {
   return (
-          <div>
-            <p><b>Slik avgjør du om en grådig regel er riktig:</b></p>
-            <ol className="plain">
-              <li>Prøv først et <b>lite motseksempel</b> med 2–4 elementer. Finner du ett, er regelen feil.</li>
-              <li>Finner du ikke ett, må du vise to ting: <b>grådighetsegenskapen</b> (bytte eller forsprang) og <b>optimal delstruktur</b> (resten løses optimalt etter det første valget).</li>
-            </ol>
-            <h3>Kortest først feiler</h3>
-            <p>Regelen «ta den kortest aktiviteten» virker rimelig, men den feiler her:</p>
-            <ActCounterFig />
-            <p>Med «kortest først» velger vi M, og da får vi bare én aktivitet. Med «tidligst slutt» velger vi L og R, og da får vi to.</p>
-            <h3>Verdi endrer regelen (eksamen-type: øving 7, oppgave 7)</h3>
-            <p>Tidligst slutt er riktig når alle aktiviteter er like verdt. Med verdi kan den som slutter tidligst være den minst verdifulle:</p>
-            <div style={{ overflowX: "auto" }}><table className="tab">
-              <thead><tr><th>Aktivitet</th><th>Start</th><th>Slutt</th><th>Verdi</th></tr></thead>
-              <tbody>
-                <tr><td>a</td><td>1</td><td>4</td><td>3</td></tr>
-                <tr><td>b</td><td>2</td><td>5</td><td>5</td></tr>
-              </tbody>
-            </table></div>
-            <p>{rt("Regelen velger $a$ (verdi 3), og overlapp gjør at vi bare kan ta én. Men $b$ gir 5. Motseksempel: svaret er nei.")}</p>
-            <h3>Tidsfrist: sorter etter frist og sett inn (eksamen-type: øving 7, oppgave 9)</h3>
-            <p>{rt("Fire rom, gitt som (frist, vasketid): $1$ (8, 3), $2$ (11, 8), $3$ (7, 2) og $4$ (4, 3). Regelen «sorter etter frist, og sett hvert rom på det seneste ledige før fristen» gir bare to rom. Tre rom er mulig: $4$ på $0$–$3$, $3$ på $3$–$5$, og $1$ på $5$–$8$. Motseksempel: svaret er nei.")}</p>
-            <h3>0-1-ryggsekken: samme regel, annen oppgave</h3>
-            <p>{rt("Den grådige regelen fra tema 2 feiler når gjenstander ikke kan deles. Med kapasitet $W = 50$:")}</p>
-            <div style={{ overflowX: "auto" }}><table className="tab">
-              <thead><tr><th>Gjenstand</th><th>Vekt</th><th>Verdi</th><th>Verdi per kilo</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>10</td><td>60</td><td>6</td></tr>
-                <tr><td>2</td><td>20</td><td>100</td><td>5</td></tr>
-                <tr><td>3</td><td>30</td><td>120</td><td>4</td></tr>
-              </tbody>
-            </table></div>
-            <ul className="plain">
-              <li>{rt("Grådig etter verdi per kilo: gjenstand 1 og 2 gir vekt 30 og verdi 160. Gjenstand 3 får ikke plass, så vi får $160$.")}</li>
-              <li>{rt("Optimalt: gjenstand 2 og 3, med vekt 50 og verdi $100 + 120 = 220$.")}</li>
-            </ul>
-            <p>Det grådige valget låser oss til gjenstand 1. I 0-1-varianten sammenligner dynamisk programmering verdien med og uten hver gjenstand, for hver gjenværende kapasitet.</p>
-            <Trikset>Ser du «hele gjenstander», «ja eller nei», eller «velg blant alle»? Lag et motseksempel før du bruker grådighet. Er motseksemplet et tall du kan regne ut, er regelen feil.</Trikset>
-            <ExamSection ids={["o7-4", "o7-7", "o7-9"]} />
-          </div>
+    <div>
+      <div style={{ overflowX: "auto" }}><table className="tab">
+        <thead><tr><th></th><th><span style={{ color: "var(--t7-i)" }}>Grådig</span></th><th><span style={{ color: "var(--t7-f)" }}>Dynamisk programmering</span></th></tr></thead>
+        <tbody>
+          <tr><td><b>Valg</b></td><td>{rt("Ett valg, tatt med én gang")}</td><td>{rt("Prøv alle valg, og velg det beste")}</td></tr>
+          <tr><td><b>Delproblemer</b></td><td>{rt("Én rest")}</td><td>{rt("Flere, og de overlapper ofte")}</td></tr>
+          <tr><td><b>Tabell</b></td><td>{rt("Ingen")}</td><td>{rt("Svar lagres og gjenbrukes")}</td></tr>
+        </tbody>
+      </table></div>
+      <p>Kan vi bevise at det grådige valget er trygt? Da trenger vi bare én rest. Hvis ikke, må vi sammenligne alternativene, og dynamisk programmering er riktig.</p>
+    </div>
   );
 }
 
@@ -132,33 +103,25 @@ export const LECTURE7 = {
       id: 1, title: "Grådighet: hva er det?", C: function T7t1() {
         return (
           <div>
-            <Maa kunne="forklare hva et grådig valg er, og hvorfor det beste valget akkurat nå ikke alltid gir den beste løsningen totalt. Gjøre designmetoden i tre steg." hvorfor="G1 og G2. Alle de andre temaene bruker det samme resonnementet." />
-            <h3>Slik konstruerer du en grådig algoritme</h3>
-            <ol className="plain">
-              <li>Gjør problemet om til ett valg og en mindre instans (X5).</li>
-              <li>Foreslå en regel, og prøv et motseksempel med 3–4 elementer.</li>
-              <li>Vis grådighetsegenskapen med et bytteargument.</li>
-              <li>Vis optimal delstruktur: en bedre løsning på resten måtte også forbedret hele løsningen.</li>
-              <li>Regn ut kjøretiden, inkludert eventuell sortering.</li>
-            </ol>
-            <p>Har målet form «størst mulig minste avstand» eller «minst mulig største verdi»? Gjør det om til et ja/nei-spørsmål: kan vi få til verdien d? Svaret på ja/nei-spørsmålet er ofte grådig å sjekke, og da kan vi søke binært på d (tema 3).</p>
-            <h3>Problemet</h3>
-            <p>Vi skal betale 6 kr med så få mynter som mulig. Vi har mynter på 1, 3 og 4 kr, og ubegrenset antall av hver.</p>
-            <p>En grådig algoritme gjør <b>ett valg om gangen</b>. Den tar det som ser best ut akkurat nå, og løser det som er igjen som en mindre instans av samme problem. Den ser aldri tilbake.</p>
-            <p>Hvorfor går det ikke alltid bra? Se på mynter 1, 3 og 4, og beløpet 6:</p>
+            <h3>Hva er en grådig algoritme?</h3>
+            <p>En grådig algoritme gjør <b>ett valg om gangen</b>. Den tar det som ser best ut akkurat nå, og løser resten på samme måte. Den ser aldri tilbake.</p>
+            <h3>Lokalt beste og totalt beste</h3>
+            <p>Betal 65 kr med så få mynter som mulig. Mynter: 1, 15, 30, 45, 50, 60 og 100 kr, ubegrenset antall av hver.</p>
             <CoinFig />
-            <p>Grådig tar 4 først, fordi det er størst. Så må vi ta 1 og 1, altså tre mynter. Men 3 og 3 gir også 6, med to mynter. <b>Det lokalt beste valget var ikke det globalt beste.</b> Den grådige regelen er bare riktig når vi kan bevise at valget aldri skader.</p>
-            <h3>Designmetoden i tre steg</h3>
+            <p>Det lokalt beste valget er 60 kr, fordi det er størst under 65. Da står vi igjen med 5 kr, som krever fem mynter. <b>Det lokalt beste valget var ikke det globalt beste.</b></p>
+            <h3>Når fungerer det?</h3>
+            <p>Ett motseksempel er nok til å avvise en grådig regel. Grådig fungerer der bevisene holder, for eksempel for fraksjonell ryggsekk (tema 2) og aktivitetsutvelgelse (tema 3).</p>
+            <h3>Designmetoden</h3>
             <ol className="plain">
-              <li>Formuler problemet slik at vi gjør <b>ett valg</b>, og det blir ett mindre delproblem.</li>
-              <li><b>Grådighetsegenskapen:</b> det finnes en optimal løsning som tar det grådige valget.</li>
-              <li><b>Optimal delstruktur:</b> resten av en optimal løsning er optimal for delproblemet.</li>
+              <li>Formuler problemet slik at ett valg gir ett mindre delproblem.</li>
+              <li><b>Grådighetsegenskapen:</b> det finnes alltid en optimal løsning som tar det grådige valget.</li>
+              <li><b>Optimal delstruktur:</b> en optimal løsning på delproblemet gir en optimal løsning totalt.</li>
             </ol>
-            <p>Steg 2 og 3 må begge være på plass. Grådighetsegenskapen alene sier bare at <i>det første</i> valget er trygt.</p>
-            <div className="warn"><b>Snubletråd:</b> grådighetsegenskapen gir ikke optimalitet alene. Du trenger også optimal delstruktur, slik at vi kan fortsette å velge grådig.</div>
-            <h3>Motseksempel før bevis</h3>
-            <Motseksempel />
-            <Trikset>Har oppgaven en tabell eller liste der du skal velge ut noe, og et valg som kan gjøres med én gang? Tenk grådig først. Prøv et lite motseksempel før du stoler på regelen.</Trikset>
+            <p>Grådighetsegenskapen alene sier bare at det første valget er trygt. Steg 3 er det som gjør at vi kan fortsette å velge grådig.</p>
+            <h3>Korrekthet: bytteargumentet</h3>
+            <p>Anta en optimal løsning som ikke tar det grådige valget. Bytt ut ett element i den med det grådige valget. Løsningen blir ikke dårligere, og nå tar den det grådige valget. Dermed finnes det en optimal løsning med det grådige valget. Tema 3 viser argumentet i detalj for aktivitetsutvelgelse.</p>
+            <h3>Grådig eller dynamisk programmering?</h3>
+            <GrådigMotDP />
             <ExamSection ids={["e18a-4", "e26a-19", "o7-2", "o7-3"]} />
           </div>
         );
