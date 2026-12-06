@@ -80,23 +80,24 @@ export function ActTimeline({ view }) {
   const pct = t => (t / maxT) * 100;
   const TOP = 18; // plass over radene til etiketten for f[k]
   const H = ACT_NAMES.length * rowH + 22 + TOP;
-  const fk = chip7("f"), dim = chip7("dim");
+  // Farger som CSS-variabler (lec7.css): samme roller som før, men mørke, nøytrale bakgrunner i mørk modus.
+  const tint = role => `color-mix(in srgb, var(--t7-${role}) 26%, var(--surface))`;
   return (
     <div style={{ position: "relative", height: H, margin: "0 0 10px", border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", overflow: "hidden" }}>
       {ACT_NAMES.map((nm, i) => (
         <div key={"l" + i} style={{ position: "absolute", left: 6, top: TOP + i * rowH + 5, fontWeight: 800, fontSize: 13 }}>{nm}</div>
       ))}
       <div style={{ position: "absolute", left: labW, right: 8, top: TOP, bottom: 20 }}>
-        {view.band && <div data-chip="dim" style={{ position: "absolute", left: pct(view.band[0]) + "%", width: pct(view.band[1] - view.band[0]) + "%", top: 0, bottom: 0, background: dim.background, borderLeft: "2px dotted " + dim.border, borderRight: "2px dotted " + dim.border }} />}
-        {view.kT !== null && view.kT !== undefined && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: -17, transform: "translateX(-50%)", fontSize: 12, fontWeight: 900, color: fk.color, whiteSpace: "nowrap" }}>f[k] = {view.kT}</div>}
-        {view.kT !== null && view.kT !== undefined && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: 0, bottom: 0, borderLeft: "2px dashed " + fk.border }} />}
+        {view.band && <div data-chip="dim" style={{ position: "absolute", left: pct(view.band[0]) + "%", width: pct(view.band[1] - view.band[0]) + "%", top: 0, bottom: 0, background: "var(--tl-band)", borderLeft: "2px dotted var(--tl-neutral-border)", borderRight: "2px dotted var(--tl-neutral-border)" }} />}
+        {view.kT !== null && view.kT !== undefined && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: -19, transform: "translateX(-50%)", fontSize: 13, fontWeight: 900, color: "var(--t7-f)", background: "var(--surface)", border: "1.5px solid var(--t7-f)", borderRadius: 6, padding: "0 4px", lineHeight: "16px", whiteSpace: "nowrap" }}>f[k] = {view.kT}</div>}
+        {view.kT !== null && view.kT !== undefined && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: 0, bottom: 0, borderLeft: "2.5px solid var(--t7-f)" }} />}
         {ACT_NAMES.map((nm, i) => {
           const selected = view.sel.includes(i), rejected = view.rej.includes(i) && view.cur !== i, current = view.cur === i;
           const role = rejected ? "dim" : current ? "m" : selected ? (view.done ? "ok" : "A") : "t";
-          const c = chip7(role);
-          const style = rejected
-            ? { background: dim.background, border: "2px dashed " + dim.border, color: dim.color }
-            : { background: c.background, border: "2px solid " + c.border, color: c.color };
+          const style = rejected || role === "t"
+            ? { background: "var(--tl-neutral-bg)", border: "2px " + (rejected ? "dashed" : "solid") + " var(--tl-neutral-border)", color: "var(--tl-neutral-text)" }
+            // Teksten er rollens farge blandet med skriftfargen, så den har god kontrast i begge moduser.
+            : { background: tint(role), border: "2px solid var(--t7-" + role + ")", color: `color-mix(in srgb, var(--t7-${role}) 60%, var(--fg))` };
           return (
             <div key={"b" + i} data-chip={role} style={{ position: "absolute", top: i * rowH + 3, left: pct(ACT_S[i]) + "%", width: pct(ACT_F[i] - ACT_S[i]) + "%", height: 20, boxSizing: "border-box", borderRadius: 6, display: "flex", alignItems: "center", overflow: "hidden", whiteSpace: "nowrap", ...style }}>
               <span style={{ fontSize: 11, lineHeight: 1, fontWeight: 800, paddingLeft: 4 }}>{ACT_S[i]}–{ACT_F[i]}</span>
@@ -118,7 +119,7 @@ export function SimActivitySelector() {
     <F7Player title="Greedy-Activity-Selector: elleve aktiviteter (CLRS 15.1)" steps={ACT_STEPS} codeLines={ACT_CODE}
       varDefs={ACT_VARS}
       intro={"Vi vil velge flest mulig aktiviteter som ikke overlapper. Aktivitetene er sortert etter sluttid. Den lilla streken viser sluttiden til siste valgte aktivitet (f[k])."}
-      render={st => <ActTimeline view={st.view} />} figH={312} explH={100} />
+      render={st => <ActTimeline view={st.view} />} figH={312} explH={100} gulVariant="tl" />
   );
 }
 

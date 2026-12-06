@@ -135,9 +135,13 @@ export function VarsPanel7({ vars, desc }) {
 
 // Den gule forklaringsboksen: banner (én formel- eller overskriftslinje), what (én kort forklaring) og cond (svaret).
 // Siste steg (final) starter med «Ferdig!» i grønt.
-export function YellowBox7({ st, minH = 96 }) {
+// variant "tl" (aktivitetsutvelgelse) bruker de mørke variablene i lec7.css. I lys modus er den lik den delte boksen.
+export function YellowBox7({ st, minH = 96, variant = null }) {
+  const stil = variant === "tl"
+    ? { background: "var(--tl-gul-bg)", border: "1px solid var(--tl-gul-border)", color: "var(--tl-gul-text)" }
+    : { ...GUL_BOKS, color: "#1c1917" };
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...stil, minHeight: minH, boxSizing: "border-box" }}>
       {st.banner && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{lt(st.banner)}</div>}
       {st.what && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt(st.what)}</div>}
       {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>{lt(st.cond)}</div>}

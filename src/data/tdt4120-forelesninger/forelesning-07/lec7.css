@@ -23,3 +23,16 @@
   --t7-tegn: #a5b4fc; --t7-W: #cbd5e1; --t7-rest: #cbd5e1; --t7-verdi: #fda4af; --t7-g1: #5eead4;
   --t7-g2: #facc15; --t7-g3: #c4b5fd; --t7-ok: #86efac; --t7-dim: #94a3b8; --t7-bad: #fca5a5;
 }
+
+/* Aktivitetsutvelgelse (tema 3): nøytrale bakgrunner og den gule boksen i begge moduser. Brukes bare av tidslinjen og
+   forklaringsboksen i den simuleringen, slik at de andre temaene og den delte gule boksen er uendret. */
+:root {
+  --tl-neutral-bg: #f1f5f9; --tl-neutral-border: #64748b; --tl-neutral-text: #334155;
+  --tl-band: rgba(100, 116, 139, 0.08);
+  --tl-gul-bg: #fef3c7; --tl-gul-border: #f59e0b; --tl-gul-text: #1c1917;
+}
+:root[data-theme="dark"] {
+  --tl-neutral-bg: #1e293b; --tl-neutral-border: #94a3b8; --tl-neutral-text: #cbd5e1;
+  --tl-band: rgba(148, 163, 184, 0.08);
+  --tl-gul-bg: color-mix(in srgb, #facc15 16%, #231e2e); --tl-gul-border: #a16207; --tl-gul-text: #eee9f5;
+}
