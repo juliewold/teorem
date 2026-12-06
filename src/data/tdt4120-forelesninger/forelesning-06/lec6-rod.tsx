@@ -297,6 +297,7 @@ function buSteg() {
   const out = [];
   const r = [0, undefined, undefined, undefined, undefined];
   const sArr = [undefined, undefined, undefined, undefined, undefined];
+  out.push({ phase: "bu", r: [undefined, undefined, undefined, undefined, undefined], s: [...sArr], cur: null, src: null, stav: { n: 0, i: null }, cmp: null, line: 1, vars: [], eq: `r[0 : ${N}]`, txt: `Vi lager tabellen r med plass til lengdene 0 til ${N}.` });
   out.push({ phase: "bu", r: [...r], s: [...sArr], cur: null, src: null, stav: { n: 0, i: null }, cmp: null, line: 2, vars: [], eq: "r[0] = 0", txt: "En stav på 0 cm er verdt 0 kr." });
   for (let j = 1; j <= N; j++) {
     let q = -Infinity, arg = 0;
@@ -316,7 +317,7 @@ function buSteg() {
     out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: arg, rest: j - arg, rv: r[j - arg], t: q, best: arg }, cmp: { kind: "store", j, q, arg }, line: 7, vars: [["j", j], ["q", q], ["i", arg]],
       eq: `[[r:r]][{{j:${j}}}] = {{r:${q}}}`, txt: `Vi lagrer den beste prisen for {{j:${j}}} cm: {{r:${q}}} kr.` });
   }
-  out.push({ phase: "bu", r: [...r], s: [...sArr], cur: N, src: null, stav: { n: N, i: sArr[N], best: sArr[N] }, cmp: { kind: "ret", n: N, q: r[N] }, line: 8, vars: [["n", N]], eq: `return r[${N}] = ${r[N]}`, txt: "Returner den beste prisen for hele staven." });
+  out.push({ phase: "bu", r: [...r], s: [...sArr], cur: N, src: null, stav: { n: N, i: sArr[N], rest: N - sArr[N], rv: r[N - sArr[N]], t: r[N], best: sArr[N] }, cmp: { kind: "ret", n: N, q: r[N] }, line: 8, vars: [["n", N]], eq: `return r[${N}] = ${r[N]}`, txt: "Returner den beste prisen for hele staven." });
   const bits = [];
   let n = N;
   out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [], n, cmp: null, line: "p0", vars: [["n", n]], eq: `Utskrift: {{n:${n}}}`, txt: "Tabellene r og s er beregnet. Vi bruker s til å hente ut bitene fra hele staven." });
@@ -345,7 +346,7 @@ export function LenMarkers({ id }) {
   );
 }
 
-// Tabellene r og s. Hver r[j] har fargen til lengden j, og hver s[j] har fargen til første bit.
+// Bottom-up viser tabellene p og r. Utskriften viser r og s. Hver r[j] har fargen til lengden j, og hver s[j] har fargen til første bit.
 function BuFig({ st }) {
   const left = 92, pitch = 112, sz = 60, rTop = 44, sTop = 156;
   const xOf = (k) => left + k * pitch;
@@ -356,7 +357,7 @@ function BuFig({ st }) {
     <svg viewBox="0 0 700 390" width="700" height="390" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Tabellene r og s for bottom-up og utskrift">
       <LenMarkers id="bu-arr" />
       <text x={78} y={rTop + sz / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 900, fill: FG }}>r</text>
-      <text x={78} y={sTop + sz / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 900, fill: FG }}>s</text>
+      <text x={78} y={sTop + sz / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 900, fill: FG }}>{isPrint ? "s" : "p"}</text>
       {[0, 1, 2, 3, 4].map(k => {
         const v = st.r[k];
         const cur = st.cur === k && !isPrint;
@@ -372,7 +373,7 @@ function BuFig({ st }) {
           </g>
         );
       })}
-      {[0, 1, 2, 3, 4].map(k => {
+      {isPrint && [0, 1, 2, 3, 4].map(k => {
         const sv = st.s ? st.s[k] : undefined;
         const known = sv !== undefined && sv !== null;
         const cur = isPrint && st.cur === k;
@@ -384,17 +385,29 @@ function BuFig({ st }) {
           </g>
         );
       })}
+      {!isPrint && [0, 1, 2, 3, 4].map(k => {
+        // Prisene p[1…4]. Under bottom-up er p[i] kildeverdien i det aktive kandidatvalget, og den markeres.
+        const known = k > 0;
+        const kandidat = cmp !== null && cmp.kind === "cand" && cmp.i === k;
+        const c = LCOL[k];
+        return (
+          <g key={"p" + k}>
+            <rect x={xOf(k)} y={sTop} width={sz} height={sz} rx={10} style={{ fill: kandidat ? tint(c, 24) : known ? SURF : "transparent", stroke: known ? c : "#94a3b8", strokeWidth: kandidat ? 3.4 : 2.2, strokeDasharray: known ? undefined : "5 4" }} />
+            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 900, fill: known ? c : MUTED }}>{known ? P[k] : "–"}</text>
+          </g>
+        );
+      })}
       {!isPrint && st.src !== null && st.src !== undefined && (
         <path d={`M${xOf(st.src) + sz / 2},${rTop - 4} Q${(xOf(st.src) + xOf(st.cur)) / 2 + sz / 2},${rTop - 34} ${xOf(st.cur) + sz / 2},${rTop - 4}`} style={{ fill: "none", stroke: LCOL[st.cur - st.src], strokeWidth: 3 }} markerEnd={`url(#bu-arr-${st.cur - st.src})`} />
       )}
-      {!isPrint && sa.n > 0 && <Stav n={sa.n} i={sa.i} rest={sa.rest} t={sa.t} best={sa.best} rv={sa.rv} y={282} unit={Math.min(58, Math.floor(480 / sa.n))} x0={left} labels={false} />}
+      {!isPrint && sa.n > 0 && <Stav n={sa.n} i={sa.i} rest={sa.rest} best={sa.best} rv={sa.rv} y={282} unit={Math.min(58, Math.floor(480 / sa.n))} x0={left} labels={false} />}
       {isPrint && <text x={left} y={sTop + sz + 34} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>n = {st.n}</text>}
       {cmp && cmp.kind === "cand" && (
         <g>
           <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.i] }}>{`p[${cmp.i}] = ${cmp.p} kr`}</text>
           <text x={360} y={324} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.rest] }}>{`r[${cmp.rest}] = ${cmp.rv} kr`}</text>
           <text x={360} y={348} style={{ fontSize: 18, fontWeight: 900, fill: VCOL6.t }}>{`t = ${cmp.p} + ${cmp.rv} = ${cmp.t} kr`}</text>
-          <text x={360} y={372} style={{ fontSize: 18, fontWeight: 900, fill: cmp.ja ? VCOL6.r : FG }}>{`${cmp.t} > ${cmp.qFor === -Infinity ? "−∞" : cmp.qFor}? ${cmp.ja ? `ja, q blir ${cmp.t}` : `nei, q er fortsatt ${cmp.qFor}`}`}</text>
+          <text x={360} y={372} style={{ fontSize: 18, fontWeight: 900, fill: FG }}>{`${cmp.t} > ${cmp.qFor === -Infinity ? "−∞" : cmp.qFor}? ${cmp.ja ? `ja, q blir ${cmp.t}` : `nei, q er fortsatt ${cmp.qFor}`}`}</text>
         </g>
       )}
       {cmp && cmp.kind === "store" && (
@@ -404,7 +417,7 @@ function BuFig({ st }) {
         </g>
       )}
       {cmp && cmp.kind === "ret" && (
-        <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: VCOL6.r }}>{`Svar: r[${cmp.n}] = ${cmp.q} kr`}</text>
+        <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.n] }}>{`Svar: r[${cmp.n}] = ${cmp.q} kr`}</text>
       )}
       {isPrint && (
         <g>
