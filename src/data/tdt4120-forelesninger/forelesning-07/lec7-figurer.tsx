@@ -87,19 +87,29 @@ export function ExchangeFig() {
   );
 }
 
-// Kortest først gir én aktivitet her. Den som slutter tidligst, gir to.
+// To motseksempler mot grådige regler: kortest først, og tidligst start først. Den grådige regelen velger én aktivitet,
+// og den optimale løsningen har to. Rader med samme farge og form er samme rolle: valgt (grønn), forkastet (stiplet).
 export function ActCounterFig() {
   return (
-    <div style={frame} role="img" aria-label="Kortest først gir én aktivitet, optimalt gir to">
+    <div style={frame} role="img" aria-label="Kortest først gir én aktivitet, optimalt gir to. Tidligst start gir én aktivitet, optimalt gir to.">
       <TimeRows max={12} rows={[
         { label: "«Kortest først»: M (lengde 4) blokkerer både L og R", bars: [
-          { s: 0, f: 5, label: "L", kind: "av" },
+          { s: 0, f: 5, label: "L", kind: "bort" },
           { s: 4, f: 8, label: "M", kind: "ok" },
-          { s: 7, f: 12, label: "R", kind: "av" }
+          { s: 7, f: 12, label: "R", kind: "bort" }
         ] },
         { label: "Optimalt: L og R, som ikke overlapper", bars: [
           { s: 0, f: 5, label: "L", kind: "ok" },
           { s: 7, f: 12, label: "R", kind: "ok" }
+        ] },
+        { label: "«Tidligst start»: A (lang) blokkerer både B og C", bars: [
+          { s: 0, f: 10, label: "A", kind: "ok" },
+          { s: 1, f: 3, label: "B", kind: "bort" },
+          { s: 4, f: 6, label: "C", kind: "bort" }
+        ] },
+        { label: "Optimalt: B og C, som ikke overlapper", bars: [
+          { s: 1, f: 3, label: "B", kind: "ok" },
+          { s: 4, f: 6, label: "C", kind: "ok" }
         ] }
       ]} />
     </div>

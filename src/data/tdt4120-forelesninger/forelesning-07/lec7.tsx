@@ -5,7 +5,7 @@ import { SimFraksjonell } from "./lec7-simuleringer";
 import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";
 import { SimDecode } from "./lec7-decode";
 import { SimDrink } from "./lec7-drink";
-import { CoinFig, ExchangeFig, HuffBytteFig, HuffProblemFig, AntenneFig, RyggsekkForskjellFig } from "./lec7-figurer";
+import { CoinFig, ExchangeFig, HuffBytteFig, HuffProblemFig, AntenneFig, RyggsekkForskjellFig, ActCounterFig } from "./lec7-figurer";
 import { VCODE7, WIN7 } from "./lec7-farger";
 
 // ---------- Forelesning 7: Grådige algoritmer ----------
@@ -160,19 +160,30 @@ export const LECTURE7 = {
       id: 3, title: "Aktivitetsutvelgelse", C: function T7t3() {
         return (
           <div>
-            <Maa kunne="velge aktiviteten som slutter tidligst og ikke overlapper de valgte, følge algoritmen på en tabell, og forklare hvorfor input må være sortert etter sluttid." hvorfor="G3. Øving og eksamen gir en tabell med starttider og sluttider, og du må kjøre algoritmen på den." />
             <p><b>Problemet:</b> {rt("Gitt aktiviteter med start $s$ og slutt $f>s$, velg flest mulig uten overlapp. Neste aktivitet kan starte akkurat ved forrige sluttid.")}</p>
             <SimActivitySelector />
             <h3>Hvorfor den som slutter tidligst?</h3>
-            <p>Den aktiviteten som slutter tidligst, etterlater mest tid til de andre. Når vi har valgt den, blir det bare aktiviteter som starter etter den som er igjen. Se «Motseksempel før bevis» under tema 1 for hva som skjer hvis vi velger den korteste i stedet.</p>
+            <p>Den aktiviteten som slutter tidligst, etterlater mest tid til de andre. Når vi har valgt den, står bare aktiviteter som starter etter den igjen.</p>
+            <h3>Andre grådige regler feiler</h3>
+            <p>Korteste aktivitet eller tidligste start kan blokkere flere andre. Ett motseksempel er nok til å avvise regelen.</p>
+            <ActCounterFig />
             <h3>Hvorfor er det riktig? (bytte)</h3>
-            <p>{rt("Anta en optimal løsning som ikke tar den første aktiviteten $a_1$. Bytt den første aktiviteten i løsningen med $a_1$. Siden $a_1$ slutter tidligst, overlapper den ikke noe som kommer etter. Løsningen har like mange aktiviteter, så den er fortsatt optimal. Hvis vi kunne valgt flere fra resten, kunne vi beholdt førstevalget og forbedret hele planen.")}</p>
+            <p>{rt("Anta en optimal løsning som ikke tar den første aktiviteten $a_1$. Bytt den første aktiviteten i løsningen med $a_1$. Siden $a_1$ slutter ikke senere enn aktiviteten den erstatter, starter alt som kommer etter også etter $a_1$ sin slutt, og det blir ingen nye overlapp. Løsningen har like mange aktiviteter, så den er fortsatt optimal.")}</p>
             <ExchangeFig />
             <Fordyp tittel="Den rekursive versjonen (lysark 90–99)">
               <p>{rt("Rec-Act-Sel velger den første lovlige aktiviteten etter $a_k$, og løser resten rekursivt. Ved start kan $a_k$ være en fiktiv aktivitet som slutter før alle andre starter. Den iterative versjonen tar de samme valgene. I simuleringen velger begge $a_1$, $a_4$, $a_8$ og $a_{11}$.")}</p>
               <Mac5 lines={REC_ACT_CODE} active={[]} title="Rec-Act-Sel(s, f, k, n)" varColors={VCODE7} winVars={WIN7} codeFont="clamp(12px, 2.4vw, 15px)" />
             </Fordyp>
-            <p><b>Kjøretid:</b> {rt("$\\Theta(n)$ for den iterative skanningen etter sortering på sluttid. Med flettesortering blir totalen $\\Theta(n\\lg n)$. Rekursjonen går bare fremover, så hvert intervall sjekkes høyst én gang.")}</p>
+            <h3>Kjøretid</h3>
+            <div style={{ overflowX: "auto" }}><table className="tab">
+              <thead><tr><th>Del</th><th>Kjøretid</th><th>Merknad</th></tr></thead>
+              <tbody>
+                <tr><td>Sortering på sluttid</td><td>{rt("$\\Theta(n\\lg n)$")}</td><td>flettesortering</td></tr>
+                <tr><td>Skanning, iterativ</td><td>{rt("$\\Theta(n)$")}</td><td>gitt sortering</td></tr>
+                <tr><td>Skanning, rekursiv</td><td>{rt("$\\Theta(n)$")}</td><td>hvert intervall sjekkes én gang</td></tr>
+                <tr><td><b>Totalt</b></td><td>{rt("$\\Theta(n\\lg n)$")}</td><td>sorteringen dominerer</td></tr>
+              </tbody>
+            </table></div>
             <Fordyp tittel="Slik finner du kjøretiden">
               <RuntimeDerivation title="aktivitetsutvelgelse" code={[["1", "A = {a1}"], ["2", "k = 1"], ["3", "for m = 2 to n"], ["4", "  if s[m] ≥ f[k]"], ["5", "    A = A ∪ {a_m}"], ["6", "    k = m"], ["7", "return A"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink", "6": "green", "7": "blue" }} rows={[{ line: "1", code: "A = {a1}", counts: ["1"], why: "konstant" }, { line: "2", code: "k = 1", counts: ["1"], why: "konstant" }, { line: "3", code: "for m = 2 to n", counts: ["$n - 1$"], why: "én runde per aktivitet" }, { line: "4", code: "if s[m] ≥ f[k]", counts: ["$n - 1$"], why: "én sjekk per runde" }, { line: "5", code: "A = A ∪ {a_m}", counts: ["$\\le n - 1$"], why: "høyst én gang per aktivitet" }, { line: "6", code: "k = m", counts: ["$\\le n - 1$"], why: "følger linje 5" }, { line: "7", code: "return A", counts: ["1"], why: "konstant" }]} sums={["[[teal:$n - 1$]] + [[orange:$n - 1$]] + [[pink:$\\le n - 1$]] + [[green:$\\le n - 1$]] = [[green:$\\Theta(n)$]] gitt sortering"]} result={"$\\Theta(n)$ gitt sortering."} />
             </Fordyp>
@@ -181,8 +192,7 @@ export const LECTURE7 = {
             <p>{rt("Gjør det om til ja/nei: kan vi få $k$ antenner med avstand minst $d$? Testen er grådig: ta første punkt, og deretter det første punktet som er minst $d$ lenger fram. Vi taper aldri på å ta det første punktet.")}</p>
             <AntenneFig />
             <p>{rt("Svaret på ja/nei-spørsmålet er monotont i $d$: er $d$ mulig, er også mindre $d$ mulig. Da kan vi søke binært over $d$ i $1 \\ldots m$, og få $\\Theta(n \\lg m)$ totalt, som oppgaven krever.")}</p>
-            <Trikset>En tabell med starttider og sluttider, og et spørsmål om flest mulig som ikke overlapper. Sorter etter sluttid, først, og kjør algoritmen linje for linje.</Trikset>
-            <ExamSection ids={["e23d-11", "o7-5", "o7-6"]} />
+            <ExamSection ids={["e23d-11", "e19a-9", "o7-5", "o7-6"]} />
           </div>
         );
       }
