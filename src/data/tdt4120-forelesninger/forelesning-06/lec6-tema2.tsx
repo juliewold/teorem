@@ -1,55 +1,72 @@
 // @ts-nocheck
-// Forelesning 6, tema 2: statiske figurer for stavkapping. Prisene og verdiene er de samme som i simuleringene.
-// Farger: brun (--v-p) er første bit og prisen p[i], grønn (--v-r) er resten og tabellen r, samme som i simuleringene.
+// Forelesning 6, tema 2: stavkapping. Simuleringen «alle første kutt» og delinstansgrafen for n = 4.
+// Farger: én farge per stavlengde (LCOL i lec6-rod.tsx). Første bit får fargen til sin lengde, resten fargen til sin lengde.
 import * as React from "react";
+import { Sim6 } from "./lec6-felles";
 import { VCOL6 } from "./lec6-farger";
-import { ArrowDefs, mk } from "./lec6-figurer";
+import { LCOL, LenMarkers } from "./lec6-rod";
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
+const tint = (c, p = 22) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
 
 // Prisene p[1…4] og verdiene r[0…4]. Dette er den samme tabellen som i simuleringene.
-const P = [0, 1, 5, 8, 9];
-const R = [0, 1, 5, 8, 10];
+const SP = [0, 1, 5, 8, 9];   // p[0…4]
+const RS = [0, 1, 5, 8, 10];  // r[0…4]
 
-// De fire måtene å starte på. Første bit er 1, 2, 3 eller 4 cm, og resten løses optimalt.
-const ALTERNATIV = [
-  { i: 1, rest: 3, verdi: P[1] + R[3], tekst: `p[1] + r[3] = ${P[1]} + ${R[3]} = ${P[1] + R[3]}` },
-  { i: 2, rest: 2, verdi: P[2] + R[2], tekst: `p[2] + r[2] = ${P[2]} + ${R[2]} = ${P[2] + R[2]}` },
-  { i: 3, rest: 1, verdi: P[3] + R[1], tekst: `p[3] + r[1] = ${P[3]} + ${R[1]} = ${P[3] + R[1]}` },
-  { i: 4, rest: 0, verdi: P[4], tekst: `p[4] = ${P[4]}` }
+const STAV_STEG = [
+  { i: null, fin: false, eq: "Staven er 4 cm. Hvor bør vi kutte først?", txt: "Vi prøver alle første kutt, fra 1 cm til 4 cm, og regner ut prisen for hvert.", vars: [["n", 4]] },
+  { i: 1, fin: false, eq: "{{i:1}}: {{t:9}} = {{p:1}} + {{r:8}}", txt: "Kutt {{i:1}} cm gir {{p:1}} kr. Resten er verdt {{r:8}} kr. Totalt {{t:9}} kr.", vars: [["i", 1], ["t", 9]] },
+  { i: 2, fin: false, eq: "{{i:2}}: {{t:10}} = {{p:5}} + {{r:5}}", txt: "Kutt {{i:2}} cm gir {{p:5}} kr. Resten er verdt {{r:5}} kr. Totalt {{t:10}} kr.", vars: [["i", 2], ["t", 10]] },
+  { i: 3, fin: false, eq: "{{i:3}}: {{t:9}} = {{p:8}} + {{r:1}}", txt: "Kutt {{i:3}} cm gir {{p:8}} kr. Resten er verdt {{r:1}} kr. Totalt {{t:9}} kr.", vars: [["i", 3], ["t", 9]] },
+  { i: 4, fin: false, eq: "{{i:4}}: {{t:9}} = {{p:9}} + {{r:0}}", txt: "Hele staven, {{i:4}} cm, gir {{p:9}} kr. Ingen rest. Totalt {{t:9}} kr.", vars: [["i", 4], ["t", 9]] },
+  { i: 2, fin: true, eq: "Størst: {{r:10}} kr", txt: "Kutt {{i:2}} cm og {{i:2}} cm gir {{p:5}} + {{p:5}} = {{r:10}} kr. Ingen andre første kutt er bedre.", vars: [["n", 4], ["q", 10]] },
 ];
-const BEST = Math.max(...ALTERNATIV.map(a => a.verdi));
 
-// Alle fire måtene under hverandre. Brun er første bit, grønn er resten. Beregningen og totalen står ved siden av staven.
-export function ProblemFig() {
-  const X = 170, UNIT = 62, H = 34, RAD = 52, Y0 = 62;
-  const COMP = X + 4 * UNIT + 22, TOT = 690, bredde = 700;
+// Staven, prisen for hver bit, og totalen for hvert første kutt. Hver stavlengde har sin farge.
+function StavFig({ st }) {
+  const i = st.i, fin = st.fin;
+  const x0 = 60, u = 150, y = 132, h = 50;
+  const alle = [1, 2, 3, 4];
+  const vis = fin ? alle : alle.filter(k => i !== null && k <= i);
+  const T = (k) => SP[k] + RS[4 - k];
+  const bl = 352;
   return (
-    <svg viewBox={`0 0 ${bredde} ${Y0 + RAD * 4 + 6}`} width={bredde} height={Y0 + RAD * 4 + 6} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Fire mulige første biter av en stav på 4 cm, med beregning og total pris. Beste er 2 cm først, med verdi 10.">
-      <text x={X - 14} y={22} textAnchor="end" style={{ fontSize: 16, fontWeight: 800, fill: VCOL6.p }}>første bit</text>
-      <text x={X + 4} y={22} style={{ fontSize: 16, fontWeight: 800, fill: VCOL6.r }}>resten (kan kappes videre)</text>
-      <text x={COMP} y={22} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>beregning</text>
-      <text x={TOT} y={22} textAnchor="end" style={{ fontSize: 16, fontWeight: 800, fill: FG }}>total</text>
-      {ALTERNATIV.map((a, k) => {
-        const y = Y0 + k * RAD;
-        const best = a.verdi === BEST;
-        const navn = a.i === 4 ? "ingen kutt" : `${a.i} cm først`;
+    <svg viewBox="0 0 680 380" width="680" height="380" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Stav på 4 cm: alle første kutt, prisen for hver bit, og totalen for hvert kutt">
+      <text x="20" y="22" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Stav på 4 cm: priser for hver bit</text>
+      {alle.map(k => (
+        <g key={"pt" + k}>
+          <rect x={40 + (k - 1) * 160} y={34} width={140} height={32} rx={8} style={{ fill: SURF, stroke: LCOL[k], strokeWidth: 2 }} />
+          <text x={110 + (k - 1) * 160} y={56} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: LCOL[k] }}>{k} cm = {SP[k]} kr</text>
+        </g>
+      ))}
+      {i === null ? (
+        <rect x={x0} y={y} width={4 * u} height={h} rx={6} style={{ fill: SURF, stroke: FG, strokeWidth: 2.4 }} />
+      ) : (
+        <g>
+          <rect x={x0} y={y} width={i * u} height={h} rx={6} style={{ fill: tint(LCOL[i], 24), stroke: LCOL[i], strokeWidth: 2.4 }} />
+          {i < 4 && <rect x={x0 + i * u} y={y} width={(4 - i) * u} height={h} rx={6} style={{ fill: tint(LCOL[4 - i], 24), stroke: LCOL[4 - i], strokeWidth: 2.4 }} />}
+        </g>
+      )}
+      {[0, 1, 2, 3, 4].map(k => <text key={"tk" + k} x={x0 + k * u} y={y + h + 18} textAnchor="middle" style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>{k}</text>)}
+      {i !== null && i < 4 && <line x1={x0 + i * u} y1={y - 14} x2={x0 + i * u} y2={y + h + 6} style={{ stroke: FG, strokeWidth: 3, strokeDasharray: "6 4" }} />}
+      {i !== null && i < 4 && <text x={x0 + i * u} y={y - 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: LCOL[i] }}>kutt etter {i} cm</text>}
+      {i === 4 && <text x={x0 + 2 * u} y={y - 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: LCOL[4] }}>ingen kutt</text>}
+      {i !== null && <text x={x0 + (i * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[i] }}>{i} cm</text>}
+      {i !== null && i < 4 && <text x={x0 + i * u + ((4 - i) * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[4 - i] }}>{4 - i} cm</text>}
+      {i !== null && <text x={x0 + (i * u) / 2} y={y + h + 40} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[i] }}>p[{i}] = {SP[i]} kr</text>}
+      {i !== null && i < 4 && <text x={x0 + i * u + ((4 - i) * u) / 2} y={y + h + 40} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[4 - i] }}>r[{4 - i}] = {RS[4 - i]} kr</text>}
+      {i === 4 && <text x={x0 + 3 * u} y={y + h + 40} textAnchor="middle" style={{ fontSize: 15, fontWeight: 700, fill: MUTED }}>ingen rest</text>}
+      {i !== null && <text x="360" y={y + h + 70} textAnchor="middle" style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.t }}>t = {SP[i]} + {RS[4 - i]} = {T(i)} kr</text>}
+      {vis.map(k => {
+        const cx = 130 + (k - 1) * 150, top = bl - T(k) * 7;
+        const best = fin && k === 2;
         return (
-          <g key={a.i}>
-            {best && <rect x={4} y={y - 12} width={bredde - 8} height={H + 16} rx={10} style={{ fill: "none", stroke: VCOL6.r, strokeWidth: 2.6 }} />}
-            <text x={X - 14} y={y + H / 2 + 6} textAnchor="end" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>{navn}</text>
-            <rect x={X} y={y} width={a.i * UNIT} height={H} rx={6} style={{ fill: "color-mix(in srgb, var(--v-p) 26%, transparent)", stroke: VCOL6.p, strokeWidth: 2.2 }} />
-            <text x={X + (a.i * UNIT) / 2} y={y + H / 2 + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{`${a.i} cm`}</text>
-            {a.rest > 0 && (
-              <g>
-                <rect x={X + a.i * UNIT} y={y} width={a.rest * UNIT} height={H} rx={6} style={{ fill: "color-mix(in srgb, var(--v-r) 26%, transparent)", stroke: VCOL6.r, strokeWidth: 2.2 }} />
-                <text x={X + a.i * UNIT + (a.rest * UNIT) / 2} y={y + H / 2 + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{`${a.rest} cm`}</text>
-              </g>
-            )}
-            <text x={COMP} y={y + H / 2 + 6} style={{ fontSize: 17, fill: FG }}>{a.tekst}</text>
-            <text x={TOT} y={y + H / 2 + 7} textAnchor="end" style={{ fontSize: 19, fontWeight: 900, fill: best ? VCOL6.r : FG }}>{String(a.verdi)}</text>
+          <g key={"b" + k}>
+            <rect x={cx - 40} y={top} width={80} height={bl - top} rx={6} style={{ fill: tint(LCOL[k], best ? 34 : 22), stroke: LCOL[k], strokeWidth: best ? 3.4 : 2 }} />
+            <text x={cx} y={top - 8} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[k] }}>{T(k)}</text>
+            <text x={cx} y={bl + 20} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: best ? LCOL[k] : FG }}>{best ? "i = " + k + ", størst" : "i = " + k}</text>
           </g>
         );
       })}
@@ -57,38 +74,40 @@ export function ProblemFig() {
   );
 }
 
-// Delinstansgrafen for stav 4: alle ti kantene. Noden r[j] peker til r[j − i] når første bit er i cm.
-// Nodene står på en rad, med r[4] lengst til venstre. Alle kantene går til høyre, og hver kant er en bue over radene,
-// med høyde etter lengden. Da krysser ingen piler en node, og etikettene ligger på hver sin høyde.
+export function SimStavValg() {
+  return (
+    <Sim6 noCode steps={STAV_STEG} title="Stavkapping: alle første kutt" figW={680} figH={380} maxScale={1.15} minYellow={80}
+      renderFigure={(st) => <StavFig st={st} />} />
+  );
+}
+
+// Delinstansgrafen for stav 4: én rad med r[4] til r[0]. Pilen fra r[j] til r[j − i] har fargen og tallet i.
+// Buene er like høye per lengde, og ingen bue går gjennom en annen node.
 export function DelgrafStavFig() {
-  const posisjon = { 4: 0, 3: 1, 2: 2, 1: 3, 0: 4 };
-  const xs = (k) => 50 + 90 * k;
-  const Y = 190, rad = 24, top = Y - rad;
-  // [fra, til, første bit]
-  const kanter = [[4, 3, 1], [4, 2, 2], [4, 1, 3], [4, 0, 4], [3, 2, 1], [3, 1, 2], [3, 0, 3], [2, 1, 1], [2, 0, 2], [1, 0, 1]];
-  const bue = ([a, b, i]) => {
-    const span = posisjon[b] - posisjon[a];
-    const x1 = xs(posisjon[a]) + 10;
-    // Piler inn til samme node får ulike endepunkter, slik at pilspissene ikke ligger oppå hverandre.
-    const x2 = xs(posisjon[b]) - 9 + 6 * (span - 1);
-    const rx = (x2 - x1) / 2, ry = 36 * span;
-    const xm = (x1 + x2) / 2, ym = top - ry;
+  const xs = (k) => 70 + 130 * (4 - k);
+  const Y = 170, rad = 24;
+  const kanter = [[4, 3], [4, 2], [4, 1], [4, 0], [3, 2], [3, 1], [3, 0], [2, 1], [2, 0], [1, 0]];
+  const bue = ([a, b]) => {
+    const i = a - b;
+    const x1 = xs(a) + rad + 2, x2 = xs(b) - rad - 4;
+    const rx = (x2 - x1) / 2, ry = 34 * i;
+    const xm = (x1 + x2) / 2, ym = Y - 8 - ry;
     return (
       <g key={"k" + a + b}>
-        <path d={`M${x1},${top} A${rx},${ry} 0 0 1 ${x2},${top}`} style={{ fill: "none", stroke: "#64748b", strokeWidth: 2 }} markerEnd={mk("grey")} />
-        <rect x={xm - 27} y={ym - 11} width={54} height={22} rx={6} style={{ fill: SURF, stroke: "none" }} />
-        <text x={xm} y={ym + 5} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.p }}>{`kutt ${i}`}</text>
+        <path d={`M${x1},${Y - 8} A${rx},${ry} 0 0 1 ${x2},${Y - 8}`} style={{ fill: "none", stroke: LCOL[i], strokeWidth: 2.4 }} markerEnd={`url(#dg-arr-${i})`} />
+        <circle cx={xm} cy={ym} r={11} style={{ fill: SURF, stroke: LCOL[i], strokeWidth: 2 }} />
+        <text x={xm} y={ym + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 900, fill: LCOL[i] }}>{i}</text>
       </g>
     );
   };
   return (
-    <svg viewBox="0 0 460 200" width={460} height={200} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Delinstansgraf for stav på 4 cm, med alle ti avhengighetene">
-      <ArrowDefs />
+    <svg viewBox="0 0 660 200" width="660" height="200" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Delinstansgraf for stav på 4 cm, med alle ti avhengighetene">
+      <LenMarkers id="dg-arr" />
       {kanter.map(bue)}
       {[4, 3, 2, 1, 0].map(k => (
         <g key={"n" + k}>
-          <circle cx={xs(posisjon[k])} cy={Y} r={rad} style={{ fill: SURF, stroke: k === 0 ? VCOL6.r : FG, strokeWidth: 2.4 }} />
-          <text x={xs(posisjon[k])} y={Y + 6} textAnchor="middle" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>{`r[${k}]`}</text>
+          <circle cx={xs(k)} cy={Y} r={rad} style={{ fill: SURF, stroke: k === 0 ? LCOL[0] : FG, strokeWidth: 2.4 }} />
+          <text x={xs(k)} y={Y + 6} textAnchor="middle" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>{`r[${k}]`}</text>
         </g>
       ))}
     </svg>

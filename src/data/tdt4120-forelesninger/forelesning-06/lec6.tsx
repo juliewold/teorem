@@ -11,8 +11,8 @@ import { BitsFig } from "./lec6-figurer";
 import { TrappFire, DelGraf, OverlappTre, TopDownBottomUp } from "./lec6-intro";
 import { RyggsekkProblemFig } from "./lec6-problem";
 import { Def, TrappDelFig, DagFig, TreDagFig, OptDelFig, LengsteEnkelFig } from "./lec6-tema1";
-import { ProblemFig, DelgrafStavFig } from "./lec6-tema2";
-import { SimRodRekMemo, SimRodBottomUp, SimRodPrint, RekMemoFig } from "./lec6-rod";
+import { SimStavValg, DelgrafStavFig } from "./lec6-tema2";
+import { SimRodRecursion, SimRodBottomUp, SimRodPrint, RekMemoFig, EXTENDED_LINES } from "./lec6-rod";
 import { DelsekvensFig, SimLCSLength, SimPrintLCS } from "./lec6-lcs";
 import { KN_RECURSIVE_LINES, SimKnapsackFill, SimKnapsackTrace, TaEllerLaFig } from "./lec6-ryggsekk";
 
@@ -27,9 +27,6 @@ function AlgIntro({ hva, hvorfor, input, parametre, returnerer, endrer }) {
   );
 }
 
-// Farger som i stavfiguren: brun er første bit og p[i], grønn er resten og r.
-function Brun({ children }) { return <span style={{ color: "var(--v-p)", fontWeight: 800 }}>{children}</span>; }
-function Gron({ children }) { return <span style={{ color: "var(--v-r)", fontWeight: 800 }}>{children}</span>; }
 
 export const LECTURE6 = {
   no: "6", title: "Dynamisk programmering (ordinært eksamenspensum)", themes: [
@@ -72,16 +69,12 @@ export const LECTURE6 = {
         return (
           <div>
             <h3>Problemet</h3>
-            <p>En stav på 4 cm kan selges hel, eller kuttes i biter. Tabellen viser prisen for hver lengde.</p>
-            <table className="tab">
-              <thead><tr><th>Lengde i</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
-              <tbody><tr><td><b>Pris p[i]</b></td><td>1</td><td>5</td><td>8</td><td>9</td></tr></tbody>
-            </table>
-            <ProblemFig />
-            <p>{rt("Den grønne resten kan kappes videre. Best er $2 + 2$ cm, med pris $10$.")}</p>
+            <p>En stav på 4 cm kan selges hel, eller kuttes i biter. Prisen for hver lengde står øverst. Velg første kutt under.</p>
+            <SimStavValg />
+            <p>{rt("Resten kan kappes videre. Best er $2 + 2$ cm, med pris $10$.")}</p>
             <h3>Rekurrensen</h3>
             <Def navn="Stavkapping">
-              <p>{rt("$r[n]$ er beste pris for en stav på $n$ cm. Første bit $i$ gir pris ")}<Brun>{rt("$p[i]$")}</Brun>{rt(", og ")}<Gron>{rt("resten $n - i$ cm")}</Gron>{rt(" gir $r[n-i]$.")}</p>
+              <p>{rt("$r[n]$ er beste pris for en stav på $n$ cm. Første bit $i$ gir pris $p[i]$, og resten $n - i$ cm gir $r[n-i]$.")}</p>
               <p className="rule">{rt("$r[n] = \\max_{1 \\le i \\le n}\\bigl(p[i] + r[n - i]\\bigr)$, der $r[0] = 0$")}</p>
               <p>{rt("Eksempel: $r[4] = \\max(1 + 8,\\; 5 + 5,\\; 8 + 1,\\; 9 + 0) = 10$.")}</p>
             </Def>
@@ -96,7 +89,7 @@ export const LECTURE6 = {
             <p>Vanlig rekursjon regner samme lengde flere ganger. Memoisering lagrer svaret første gang, og slår det opp senere.</p>
             <RekMemoFig />
             <p>Velg algoritme under, og følg steg for steg.</p>
-            <SimRodRekMemo />
+            <SimRodRecursion />
             <div className="rule"><b>Kjøretid:</b> {rt("Vanlig rekursjon er $\\Theta(2^n)$: hvert kall gjør ett kall per kuttlengde, så antall kall dobles for hver cm. For $n = 4$ blir det $2^4 = 16$ kall. Memoisering er $\\Theta(n^2)$: hver av de $n + 1$ lengdene regnes ut én gang, med opptil $n$ steg.")}</div>
             <h3>Bottom-up</h3>
             <p>{rt("Fyll $r$ fra lengde 1 og oppover. Hver celle bruker bare celler som allerede er fylt ut.")}</p>
@@ -104,6 +97,7 @@ export const LECTURE6 = {
             <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(n^2)$. Den indre løkken kjører $j$ ganger for hver $j$, så arbeidet er $1 + 2 + \\cdots + n = n(n+1)/2$.")}</div>
             <h3>Rekonstruksjon</h3>
             <p>{rt("$r[j]$ er en pris. $s[j]$ er første bit i en beste løsning for $j$ cm. Følg $s$ fra $n$ ned til 0 for å finne kuttene.")}</p>
+            <PseudoBlock title="EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" lines={EXTENDED_LINES} />
             <SimRodPrint />
             <h3>Oppsummering</h3>
             <table className="tab">
