@@ -41,12 +41,15 @@ const COIN_STYLE = farge => ({
   borderRadius: 999, border: "2px solid " + farge, background: "color-mix(in srgb, " + farge + " 16%, var(--surface))",
   color: "color-mix(in srgb, " + farge + " 70%, var(--fg))", fontWeight: 800, fontVariantNumeric: "tabular-nums"
 });
+// Mynterne står på en rad, og resultatet står under, så den siste mynten ikke bryter linjen.
 function MynteRad({ etikett, verdier, farge, forklaring }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", margin: "6px 0" }}>
-      <b style={{ minWidth: 110, color: farge }}>{etikett}</b>
-      {verdier.map((v, k) => <span key={k} style={COIN_STYLE(farge)}>{v}</span>)}
-      <span style={{ marginLeft: 6, fontWeight: 700, color: "var(--fg)" }}>{forklaring}</span>
+    <div style={{ margin: "8px 0" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+        <b style={{ minWidth: 96, color: farge }}>{etikett}</b>
+        {verdier.map((v, k) => <span key={k} style={COIN_STYLE(farge)}>{v}</span>)}
+      </div>
+      <div style={{ marginTop: 4, marginLeft: 102, fontWeight: 700, color: "var(--fg)" }}>{forklaring}</div>
     </div>
   );
 }
