@@ -23,6 +23,8 @@ export { COURSE_LECTURES } from "./lectureIndex";
 // Grupperingen og fargene er den eneste informasjonen som lever her. Temanavn og lenker hentes fra getLectures().
 import { LECTURE_GROUPS, SUPPORT_NOS } from "./forelesning-grupper";
 const OPEN_KEY = "tdt4120-forside-apne-temalister";
+// Forelesning 7: læringsmålene står i forelesningsoversikten, ikke som egen boks på hvert tema.
+const SKJUL_LAERINGSMAL_I_TEMA = new Set(["7"]);
 
 // Åpne temalister huskes i nettleseren. Det er bare en bekvemmelighet, så feil i lagringen skal ikke stoppe siden.
 function readOpenList() {
@@ -254,7 +256,7 @@ function LectureWithProgress({ userId, lecKey, theme }) {
             savingCompleted={topicProgress.isSaving(progressKey(cur), "completed")}
             savingRating={topicProgress.isSaving(progressKey(cur), "rating")} error={topicProgress.error}
             onChange={change => void topicProgress.change(progressKey(cur), change)} />
-          {cur.title !== "Eksamensrepetisjon" && <LaeringsmalForTema lecKey={lecKey} temaId={cur.id} />}
+          {cur.title !== "Eksamensrepetisjon" && !SKJUL_LAERINGSMAL_I_TEMA.has(lecKey) && <LaeringsmalForTema lecKey={lecKey} temaId={cur.id} />}
           <Comp />
         </div>
       ) : <OverviewPage lecKey={lecKey} base={base} getProgress={topicProgress.get} error={topicProgress.error} />}
