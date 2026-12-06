@@ -20,8 +20,8 @@ import { FirstChildNextSibling } from "../forelesning-05/lec5-trebegreper";
 import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim";
 import { SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
 import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
-import { BFS_CODE, DFS_CODE, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
-import { GrafNabo, PRINT_BFS_LINES } from "../forelesning-08/lec8";
+import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
+import { GrafNabo } from "../forelesning-08/lec8";
 import { VCODE8 } from "../forelesning-08/lec8-farger";
 import { colorWin } from "../forelesning-01/lec1-mac-kode";
 import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild } from "../forelesning-10/lec10-sim";
@@ -163,9 +163,9 @@ export const ALG_BANK = [
   { cat: "Traversering i grafer", items: [
     { n: "Grafrepresentasjoner", l: "8", d: "Samme graf lagret som nabolister og nabomatrise.", figur: GrafNabo },
     { n: "BFS (bredde-først-søk)", pal: VCODE8, l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS, },
-    { n: "Print-Path (BFS)", l: "8", d: "Skriver en korteste sti i antall kanter fra BFS-treet.", pseudo: slideCode("Print-Path(G, s, v)", PRINT_BFS_LINES) },
+    { n: "Print-Path (BFS)", l: "8", d: "Skriver en korteste sti i antall kanter fra BFS-treet.", pseudo: slideCode("Print-Path(G, s, v)", PRINT_BFS_LINES), simRef: () => SimPrintPath },
     { n: "DFS og DFS-Visit (dybde-først-søk)", pal: VCODE8, l: "8", d: "Går så dypt som mulig før den går tilbake. Gir tidsstempler og kantklassifisering.", pseudo: () => DFS_CODE, simRef: () => SimDFS, },
-    { n: "Generell graftraversering (prioritetskø)", l: "8", d: "Traverserer en graf med en vilkårlig prioritetskø. Noden med lavest prioritet tas ut først. BFS og DFS er spesialtilfeller.", sim: SimH9, },
+    { n: "Generell graftraversering (prioritetskø)", l: "8", d: "Besøker alle noder som kan nås fra start. Uttaksregelen bestemmer besøksrekkefølgen.", pseudo: H9_CODE, sim: SimH9, },
     { n: "Topological-Sort", pal: VCODE8, l: "8", d: "Ordner noder i en rettet asyklisk graf slik at alle kanter peker fremover.", pseudo: TOPO_CODE, simRef: () => SimTopo, },
     { n: "Strongly-Connected-Components", pal: VCODE8, l: "8", d: "Finner grupper av noder der alle kan nå hverandre i rettet graf.", pseudo: SCC_CODE, simRef: () => SimSCC, }
   ] },

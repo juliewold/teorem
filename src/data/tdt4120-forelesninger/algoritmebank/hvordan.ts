@@ -190,13 +190,13 @@ export const HV = {
     p: "Gitt en graf og startnode $s$, finn alle nåbare noder og minste antall kanter $d[v]$ fra $s$. Sett avstanden til $\\infty$ for unåbare noder. Forgjengerne $\\pi$ gir et bredde-først-tre.",
     h: "Sett $d[s]=0$ og legg $s$ i FIFO-køen. Når $u$ tas ut, merk hver hvit nabo $v$ grå, sett $d[v]=d[u]+1$ og $\\pi[v]=u$, og legg $v$ bakerst. Etter nabolista blir $u$ svart.",
     k: "Køen behandler lag i økende avstand. Et oppdaget $v$ har en konkret sti på $d[v]$ kanter. Hadde en kortere sti eksistert, ville dens nest siste node blitt behandlet tidligere og oppdaget $v$ før.",
-    f: ["Gjelder korteste vei målt i antall kanter. FIFO og merking ved innsetting gjør at hver node legges i kø én gang."],
-    s: ["Gir korteste veier uten vekter. Med ulike kantvekter kan færrest kanter gi større sum av vekter. BFS fra én kilde gjennomsøker bare den nåbare delen."]
+    f: ["Gjelder korteste vei målt i antall kanter. Merkingen ved innsetting sørger for at hver nådd node legges i kø én gang."],
+    s: ["Gir korteste veier uten vekter. Med ulike kantvekter kan færrest kanter gi større sum av vekter. BFS fra én kilde gjennomsøker bare den nåbare delen. Nabolister og konstant tid per FIFO-operasjon gir lineær tid i verste fall."]
   },
   "DFS og DFS-Visit (dybde-først-søk)": {
     p: "Gitt en rettet eller urettet graf, bygg en DFS-skog og oppdagelses- og sluttider. DFS-Visit fra én hvit rot bygger ett tre over noder den kan nå gjennom hvite noder.",
     h: "DFS starter et kall for hver fortsatt hvit node. DFS-Visit setter $d[u]$ når $u$ blir grå, følger én hvit nabo om gangen og setter $f[u]$ når alle naboene er sjekket. Forelder $\\pi$ settes bare ved første oppdagelse.",
-    k: "Grå noder er på den aktive kallstakken. En etterkommer åpnes og lukkes mens forfaren venter, så intervallene er nøstet. Andre kall gir disjunkte intervaller. En hvit sti ved $d[u]$ blir utforsket før $u$ fullføres; omvendt gir trekantene til en etterkommer en slik sti, med $u$ unntatt når den allerede er blitt grå.",
+    k: "Grå noder er på den aktive kallstakken. En etterkommer åpnes og lukkes mens forfaren venter, så intervallene er nøstet. Andre kall gir disjunkte intervaller. Hvit-sti-teoremet gjelder rett før $u$ blir grå, når hele stien fra $u$ til $v$ fortsatt kan være hvit.",
     f: ["I en rettet graf: hvit nabo gir trekant, grå gir bakoverkant, og svart gir foroverkant når naboen er en etterkommer, ellers krysskant. En urettet kant klassifiseres én gang og er enten tre- eller bakoverkant."],
     s: ["Gir tidsstempler og en skog, men ingen garanti om korteste sti. Med eksplisitt stakk lagrer hver ramme noden og neste nabo. Legg en hvit nabo på toppen og sett oppdagelsestid. Når toppen har sjekket alle naboene, sett sluttid og ta den av. Fortsett fra neste nabo i rammen under."]
   },
