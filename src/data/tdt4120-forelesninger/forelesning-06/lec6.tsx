@@ -72,45 +72,38 @@ export const LECTURE6 = {
         return (
           <div>
             <h3>Problemet</h3>
-            <p>En stav på 4 cm kan selges som den er, eller kuttes i biter. Prisen for hver bitlengde står i tabellen.</p>
+            <p>En stav på 4 cm kan selges hel, eller kuttes i biter. Tabellen viser prisen for hver lengde.</p>
             <table className="tab">
               <thead><tr><th>Lengde i</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
               <tbody><tr><td><b>Pris p[i]</b></td><td>1</td><td>5</td><td>8</td><td>9</td></tr></tbody>
             </table>
             <ProblemFig />
-            <p>Resten kan kappes videre. Den grønne delen får derfor sin egen beste pris. Beste løsning er {rt("$2 + 2$")} cm, med total pris {rt("$10$")}.</p>
+            <p>{rt("Den grønne resten kan kappes videre. Best er $2 + 2$ cm, med pris $10$.")}</p>
             <h3>Rekurrensen</h3>
             <Def navn="Stavkapping">
-              <p>{rt("Den brune delen er første bit, med pris ")}<Brun>{rt("$p[i]$")}</Brun>{rt(". Den grønne resten er en stav på $n - i$ cm, med beste pris ")}<Gron>{rt("$r[n-i]$")}</Gron>{rt(".")}</p>
-              <p>{rt("$r[n]$ er beste totale pris for en stav på $n$ cm, og $r[0] = 0$.")}</p>
-              <p className="rule">{rt("$r[n] = \\max_{1 \\le i \\le n}\\bigl(p[i] + r[n - i]\\bigr)$")}</p>
+              <p>{rt("$r[n]$ er beste pris for en stav på $n$ cm. Første bit $i$ gir pris ")}<Brun>{rt("$p[i]$")}</Brun>{rt(", og ")}<Gron>{rt("resten $n - i$ cm")}</Gron>{rt(" gir $r[n-i]$.")}</p>
+              <p className="rule">{rt("$r[n] = \\max_{1 \\le i \\le n}\\bigl(p[i] + r[n - i]\\bigr)$, der $r[0] = 0$")}</p>
               <p>{rt("Eksempel: $r[4] = \\max(1 + 8,\\; 5 + 5,\\; 8 + 1,\\; 9 + 0) = 10$.")}</p>
             </Def>
-            <p>Hver løsning starter med én bit, og resten er en mindre stav. Hvis resten er løst optimalt, er hele løsningen optimal, fordi vi prøver alle første biter.</p>
+            <p>Vi prøver alle første biter. Resten løses optimalt, så hele løsningen blir optimal for den første biten.</p>
             <Eks tittel="Induksjonsbevis">
-              <p>{rt("Grunntilfellet: $r[0] = 0$ er riktig, siden en stav uten lengde er verdt 0. Induksjonssteg: anta at $r[k]$ er riktig for alle $k < n$. En løsning for en stav på $n$ cm har en første bit $i$. Den beste løsningen med første bit $i$ er $p[i] + r[n - i]$, siden resten er optimal etter induksjonshypotesen. Maksimum over alle $i$ er da $r[n]$.")}</p>
+              <p>{rt("Grunntilfelle: $r[0] = 0$ er riktig. Steg: anta at $r[k]$ er riktig for $k < n$. Med første bit $i$ er beste pris $p[i] + r[n - i]$. Maksimum over alle $i$ er da $r[n]$.")}</p>
             </Eks>
-            <h3>Delinstansgrafen (F1)</h3>
+            <h3>Delinstansgrafen</h3>
             <p>{rt("Pilen fra $r[j]$ til $r[j - i]$ betyr at $r[j]$ trenger $r[j - i]$ når første bit er $i$ cm.")}</p>
             <DelgrafStavFig />
-            <h3>Rekursjon og memoisering (F3, F7)</h3>
-            <p>Vanlig rekursjon regner ut samme lengde flere ganger. Memoisering lagrer svaret første gang, og slår det opp senere.</p>
+            <h3>Rekursjon og memoisering</h3>
+            <p>Vanlig rekursjon regner samme lengde flere ganger. Memoisering lagrer svaret første gang, og slår det opp senere.</p>
             <RekMemoFig />
-            <AlgIntro
-              hva="CUT-ROD finner størst pris for en stav av lengde n ved å prøve alle første kutt. MEMOIZED-CUT-ROD gjør det samme, men lagrer svaret for hver lengde."
-              hvorfor="Det er den direkte formuleringen av rekurrensen."
-              input="Prisene p og lengden n."
-              parametre="n: staven vi har igjen, 4 cm til å begynne med."
-              returnerer="Den største prisen q."
-              endrer="CUT-ROD endrer ingenting. MEMOIZED-CUT-ROD fyller cachen r."
-            />
+            <p>Velg algoritme under, og følg steg for steg.</p>
             <SimRodRekMemo />
-            <h3>Bottom-up (F4)</h3>
-            <p>{rt("Bottom-up fyller $r$ fra lengde 1 og oppover. Hver celle bruker bare celler som allerede er fylt ut, og pristabellen er synlig hele tiden.")}</p>
+            <div className="rule"><b>Kjøretid:</b> {rt("Vanlig rekursjon er $\\Theta(2^n)$: hvert kall gjør ett kall per kuttlengde, så antall kall dobles for hver cm. For $n = 4$ blir det $2^4 = 16$ kall. Memoisering er $\\Theta(n^2)$: hver av de $n + 1$ lengdene regnes ut én gang, med opptil $n$ steg.")}</div>
+            <h3>Bottom-up</h3>
+            <p>{rt("Fyll $r$ fra lengde 1 og oppover. Hver celle bruker bare celler som allerede er fylt ut.")}</p>
             <SimRodBottomUp />
             <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(n^2)$. Den indre løkken kjører $j$ ganger for hver $j$, så arbeidet er $1 + 2 + \\cdots + n = n(n+1)/2$.")}</div>
-            <h3>Rekonstruksjon (F5)</h3>
-            <p>{rt("$r[j]$ er en pris. $s[j]$ er en lengde: første bit i en beste løsning for $j$ cm. Med $s$ kan vi følge kuttene fra $n$ ned til 0.")}</p>
+            <h3>Rekonstruksjon</h3>
+            <p>{rt("$r[j]$ er en pris. $s[j]$ er første bit i en beste løsning for $j$ cm. Følg $s$ fra $n$ ned til 0 for å finne kuttene.")}</p>
             <SimRodPrint />
             <h3>Oppsummering</h3>
             <table className="tab">
