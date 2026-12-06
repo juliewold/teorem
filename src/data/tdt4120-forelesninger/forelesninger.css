@@ -423,6 +423,8 @@
 .fl-root .exam-fold[open] > summary::after { content: "▾"; }
 .fl-root .exam-fold[open] > summary { border-radius: 12px 12px 0 0; margin-bottom: 0; }
 .fl-root .exam-fold > .exam { margin-top: 0; border-top: none; border-radius: 0 0 12px 12px; }
+/* Innlinjematematikk (KaTeX) skal ha samme størrelse som brødteksten. KaTeX-standarden er 1.21em. Visningsformler (.katex-display) beholdes. */
+.fl-root :not(.katex-display) > .katex { font-size: 1em; }
 .fl-root .vb.r-nb { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
 .fl-root .vb.r-nr { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
 .fl-root .vb.r-ng { background: #dcfce7; border-color: #16a34a; color: #15803d; }
