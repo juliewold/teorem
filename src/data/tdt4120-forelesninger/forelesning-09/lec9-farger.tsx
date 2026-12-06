@@ -180,28 +180,18 @@ export function YellowBox9({ eq, txt, minH = 96, extra = null, final = false }) 
   );
 }
 
-// Tabell med rader per variabel (key og π, eller x.p og rank). Kolonnene er nodene.
+// Nodeverdier med én rad per node, som i forelesning 8.
 export function TabellBox9({ ids, rows }) {
-  const cols = `auto repeat(${ids.length}, minmax(34px, 1fr))`;
-  return (
-    <div style={{ display: "grid", gridTemplateColumns: cols, gap: 5, alignItems: "center", margin: "6px 0", maxWidth: "100%", overflowX: "auto" }}>
-      <span />
-      {ids.map(v => <span key={"h" + v} style={{ textAlign: "center", fontWeight: 800, fontSize: 14, borderRadius: 999, background: "#ffffff", border: "1px solid #78716c", color: CHIP9.t, padding: "2px 6px" }}>{v}</span>)}
-      {rows.map((r, k) => (
-        <React.Fragment key={"r" + k}>
-          <span style={{ fontWeight: 900, fontSize: 15, color: VCOL9[r.key] || CHIP9.t, background: "#ffffff", border: "2px solid " + (VCOL9[r.key] || CHIP9.t), borderRadius: 8, padding: "2px 6px", justifySelf: "start" }}>{r.label}</span>
-          {ids.map(v => {
-            const val = r.get(v);
-            const hot = r.hot ? r.hot(v) : false;
-            const col = VCOL9[r.key] || CHIP9.t;
-            return (
-              <span key={r.label + v} style={{ ...chip9(col), borderRadius: 8, minHeight: 30, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums", background: hot ? "#fef3c7" : "#ffffff", outline: hot ? "2px solid #f59e0b" : "none" }}>{val}</span>
-            );
-          })}
-        </React.Fragment>
-      ))}
-    </div>
-  );
+  return <table aria-label="Nodeverdier" style={{ margin: "6px auto", borderSpacing: 4, textAlign: "center", fontSize: 14 }}>
+    <thead><tr><th scope="col">Node</th>{rows.map(r => <th key={r.label} scope="col">{r.label}</th>)}</tr></thead>
+    <tbody>{ids.map(v => <tr key={v}>
+      <th scope="row"><span style={{ ...chip9(CHIP9.t), display: "block", padding: "2px 6px", background: "#ffffff", borderRadius: 999 }}>{v}</span></th>
+      {rows.map(r => {
+        const hot = r.hot?.(v);
+        return <td key={r.label}><span style={{ ...chip9(VCOL9[r.key] || CHIP9.t), display: "block", padding: "2px 6px", minWidth: 26, borderRadius: 8, fontWeight: 800, fontVariantNumeric: "tabular-nums", background: hot ? "#fef3c7" : "#ffffff", outline: hot ? "2px solid #f59e0b" : "none" }}>{r.get(v)}</span></td>;
+      })}
+    </tr>)}</tbody>
+  </table>;
 }
 
 // Rekke av brikker, for prioritetskøen Q og for listen over sorterte kanter.

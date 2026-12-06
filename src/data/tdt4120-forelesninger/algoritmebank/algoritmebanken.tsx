@@ -18,8 +18,8 @@ import { SELECT_LINES } from "../forelesning-04/lec4";
 import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
 import { FirstChildNextSibling } from "../forelesning-05/lec5-trebegreper";
 import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim";
-import { SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
-import { DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
+import { CC_CODE, SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
+import { GEN_CODE, DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
 import { GrafNabo } from "../forelesning-08/lec8";
 import { VCODE8 } from "../forelesning-08/lec8-farger";
@@ -72,19 +72,11 @@ export const TREE_MIN_CODE = [
   { n: 2, ln: 2, t: "  x = x.right", m: "" },
   { n: 3, ln: 3, t: "return x", m: "" }
 ];
-export const GENMST_CODE = [
-  { hdr: true, t: "Generic-MST(G, w)" },
-  { n: "1", ln: 1, t: "A = ∅", m: "Tom kantmengde. A er kantene vi har valgt så langt." },
-  { n: "2", ln: 2, t: "while A does not form a spanning tree", m: "Så lenge A ikke er et spenntre." },
-  { n: "3", ln: 3, t: "  find an edge (u, v) that is safe for A", m: "En trygg kant: en lett kant over et snitt som respekterer A." },
-  { n: "4", ln: 4, t: "  A = A ∪ {(u, v)}", m: "Legg den til." },
-  { n: "5", ln: 5, t: "return A", m: "A er et minimalt spenntre." }
-];
+export const GENMST_CODE = [{ hdr: true, t: "Generic-MST(G, w)" }, ...GEN_CODE];
 // Pseudokode fra forelesningene (lysark, som i PseudoBlock). Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
 const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
 // Decode-PFC fra forelesning 7 (lysark 149–157). Samme linjer som PseudoBlock i temaet.
 const DECODE_PFC_LINES = ["x = T.root", "for i = 1 to n", "  if C[i] == 0", "    x = x.left", "  else x = x.right", "  if x is a leaf", "    print x.key", "    x = T.root"];
-const CC_LINES = ["for each vertex v ∈ G.V", "  Make-Set(v)", "for each edge (u, v) ∈ G.E", "  if Find-Set(u) ≠ Find-Set(v)", "    Union(u, v)"];
 // Flere prosedyrer i samme blokk, med linjenummer per prosedyre (som i læreboka).
 const multiCode = (blocks) => blocks.flatMap(([head, lines]) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, ln: i + 1, t, m: "" }))]);
 const DIRECT_CODE = multiCode([["DIRECT-ADDRESS-SEARCH(T, k)", ["return T[k]"]], ["DIRECT-ADDRESS-INSERT(T, x)", ["T[x.key] = x"]], ["DIRECT-ADDRESS-DELETE(T, x)", ["T[x.key] = NIL"]]]);
@@ -158,7 +150,7 @@ export const ALG_BANK = [
     { n: "MAX-HEAPIFY", l: "5", d: "Flytter en node nedover i heapen til heapegenskapen holder igjen.", sim: SimMaxHeapify, pseudo: HEAPIFY_CODE, },
     { n: "BUILD-MAX-HEAP", l: "5", d: "Gjør en vilkårlig tabell om til en maks-heap ved å kalle MAX-HEAPIFY fra midten og bakover.", sim: SimBuildHeap, pseudo: BUILD_CODE, },
     { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS, },
-    { n: "Connected-Components og Same-Component", l: "9", sim: SimConnComp, d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen nodene i hver kant. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: slideCode("Connected-Components(G)", CC_LINES), },
+    { n: "Connected-Components og Same-Component", l: "9", sim: SimConnComp, d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen mengder når en kant forbinder ulike representanter. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: CC_CODE, },
   ] },
   { cat: "Traversering i grafer", items: [
     { n: "Grafrepresentasjoner", l: "8", d: "Samme graf lagret som nabolister og nabomatrise.", figur: GrafNabo },

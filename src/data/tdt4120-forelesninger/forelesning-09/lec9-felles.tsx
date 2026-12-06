@@ -130,7 +130,7 @@ export function SimIntro({ problem, input, resultat }) {
 }
 
 // Felles ramme for simuleringene i forelesning 9.
-export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, figH = 280, maxScale = 1.2, minYellow = 96, extra = null, extraH = 0 }) {
+export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, figH = 280, maxScale = 1.2, minYellow = 96, extra = null, extraH = 0, nodeValues = null }) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
@@ -138,8 +138,8 @@ export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, f
   const active = Array.isArray(st.line) ? st.line.map(String) : st.line != null && st.line !== "" ? [String(st.line)] : [];
   const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <style>{`.sim9-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:14px;align-items:start}@media (max-width:820px){.sim9-grid{grid-template-columns:minmax(0,1fr)}}`}</style>
+    <section data-sim="1" style={{ containerType: "inline-size", border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
+      <style>{`.sim9-grid,.sim9-figure-values{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}.sim9-figure-values{align-items:center}@container (min-width:700px){.sim9-grid{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}}@container (min-width:900px){.sim9-figure-values{grid-template-columns:minmax(0,1fr) auto}}`}</style>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
         <b style={{ fontSize: 16 }}>{title}</b>
         <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
@@ -147,7 +147,10 @@ export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, f
       {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 800, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
       <div className="sim9-grid" style={{ marginTop: 6 }}>
         <div style={{ minWidth: 0 }}>
-          <FitFig w={figW} h={figH} maxScale={maxScale}>{renderFigure(st, cur)}</FitFig>
+          <div className={nodeValues ? "sim9-figure-values" : undefined}>
+            <FitFig w={figW} h={figH} maxScale={maxScale}>{renderFigure(st, cur)}</FitFig>
+            {nodeValues?.(st)}
+          </div>
           {extra && <div style={{ marginTop: 6 }}>{extra(st, cur)}</div>}
         </div>
         <div style={{ minWidth: 0 }}>

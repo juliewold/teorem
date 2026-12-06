@@ -28,12 +28,12 @@ export function OppgSnitt24() {
   const nodes = Object.keys(P).map(id => ({ id, x: P[id][0], y: P[id][1], label: "" }));
   const kanter = [["P5", "P1", "plain"], ["P1", "P2", "plain"], ["P2", "P3", "plain"], ["P3", "P4", "tree"], ["P1", "P7", "plain"], ["P5", "P7", "plain"], ["P2", "P6", "plain"], ["P6", "P7", "plain"], ["P6", "P8", "plain"], ["P2", "P9", "plain"], ["P3", "P9", "plain"], ["P4", "P9", "plain"], ["P7", "P8", "tree"], ["P8", "P9", "plain"]];
   const cut = "M -20 189 C 30 189 50 269 80 269 C 130 269 150 9 230 9 C 310 9 330 269 380 269 C 420 269 450 189 490 189";
-  return <G9 nodes={nodes} edges={kanter.map(([u, v, kind]) => ({ u, v, kind }))} W={500} H={300} cutPath={cut} />;
+  return <G9 nodes={nodes} edges={kanter.map(([u, v, kind]) => ({ u, v, kind }))} W={500} H={320} cutPath={cut} />;
 }
 
-// Eksamen 2024 desember, oppgave 12 og Ø9 oppgave 7: vektet graf med seks noder.
+// Øving 9, oppgave 7: vektet graf med seks noder.
 export function OppgMST7() {
-  const P = { E: [21, 14], C: [168, 14], F: [112, 77], B: [81, 133], A: [21, 196], D: [168, 196] };
+  const P = { E: [25, 26], C: [168, 26], F: [112, 77], B: [81, 133], A: [21, 196], D: [168, 196] };
   const nodes = Object.keys(P).map(id => ({ id, x: P[id][0], y: P[id][1] }));
   const kanter = [["E", "C", 3], ["E", "F", 4], ["F", "C", 5], ["E", "B", 2], ["B", "F", 3], ["E", "A", 4], ["A", "B", 3], ["B", "D", 1], ["C", "D", 5], ["A", "D", 5]];
   return <G9 nodes={nodes} edges={kanter.map(([u, v, w]) => ({ u, v, w, kind: "plain" }))} W={200} H={230} />;
@@ -44,7 +44,7 @@ export function OppgTre16() {
   const P = { A4: [56, 42], A5: [90, 82], A7: [152, 70], A6: [130, 154], A1: [28, 164], A2: [87, 217], u: [152, 231], v: [252, 238], B2: [279, 147], B6: [335, 238], B8: [407, 267], B1: [384, 169], B4: [436, 183], B5: [392, 90], B3: [451, 39] };
   const nodes = Object.keys(P).map(id => ({ id, x: P[id][0], y: P[id][1], label: id }));
   const kanter = [["A4", "A5"], ["A5", "A7"], ["A5", "A6"], ["A6", "A2"], ["A1", "A2"], ["A2", "u"], ["u", "v"], ["v", "B2"], ["v", "B6"], ["B6", "B1"], ["B6", "B8"], ["B1", "B4"], ["B1", "B5"], ["B5", "B3"]];
-  return <G9 nodes={nodes} edges={kanter.map(([u, v]) => ({ u, v, kind: "plain" }))} W={480} H={280} />;
+  return <G9 nodes={nodes} edges={kanter.map(([u, v]) => ({ u, v, kind: "plain" }))} W={480} H={300} />;
 }
 
 // Øving 9, oppgave 18: motexempel for splitt-og-hersk-algoritmen. C–A og C–B har vekt 1, og A–B har vekt 2.
