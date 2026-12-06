@@ -1,30 +1,37 @@
 // @ts-nocheck
 // Forelesning 5: statiske figurer for trebegreper (E3, E4) og representasjon med pekere.
-// Dette er illustrasjoner, ikke simuleringer: ett lite tre går igjen i alle figurene.
+// Dette er illustrasjoner, ikke simuleringer. Tregrafikken er laget for bred skjerm: tre og minneoppsett står
+// ved siden av hverandre, og smale skjermer legger dem under hverandre (flex-wrap).
+// Ingen piler: pekerne vises med samme farge som noden de peker på, slik at ingen etiketter overlapper.
 import * as React from "react";
 
 const LINE = "#94a3b8";
 const C = {
-  rot: { bg: "rgba(192, 38, 211, 0.16)", bd: "#c026d3", col: "#a21caf" },
-  forelder: { bg: "rgba(146, 64, 14, 0.14)", bd: "#92400e", col: "#78350f" },
-  barn: { bg: "rgba(8, 145, 178, 0.16)", bd: "#0891b2", col: "#0e7490" },
-  lov: { bg: "rgba(22, 163, 74, 0.18)", bd: "#16a34a", col: "#15803d" },
-  intern: { bg: "rgba(37, 99, 235, 0.16)", bd: "#2563eb", col: "#1d4ed8" },
-  deltre: { bd: "#2563eb" },
-  dybde: { bg: "rgba(234, 88, 12, 0.18)", bd: "#ea580c", col: "#c2410c" },
-  hoyde: { bg: "rgba(8, 145, 178, 0.16)", bd: "#0891b2", col: "#0e7490" },
-  deltreBg: "rgba(37, 99, 235, 0.08)",
-  ptr: { bd: "#0891b2" }
+  forelder: "#92400e",
+  barn: "#0891b2",
+  lov: "#16a34a",
+  intern: "#2563eb",
+  dybde: "#ea580c",
+  rot: "#c026d3",
+  venstre: "#0891b2",
+  hoyre: "#ea580c",
+};
+const RING = {
+  rot: { bg: "rgba(192, 38, 211, 0.16)", bd: C.rot, col: "#a21caf" },
+  forelder: { bg: "rgba(146, 64, 14, 0.14)", bd: C.forelder, col: "#78350f" },
+  barn: { bg: "rgba(8, 145, 178, 0.16)", bd: C.barn, col: "#0e7490" },
+  lov: { bg: "rgba(22, 163, 74, 0.18)", bd: C.lov, col: "#15803d" },
+  intern: { bg: "rgba(37, 99, 235, 0.16)", bd: C.intern, col: "#1d4ed8" },
+  dybde: { bg: "rgba(234, 88, 12, 0.18)", bd: C.dybde, col: "#c2410c" },
 };
 
-// Lite tre: A er roten. B og C er barn av A. D og E er barn av B. F er barn av C.
+// Ett lite tre, med ulike markeringer. hl: node -> farge. edgeHl: kanter som er uthevet.
 const NODES = { A: [130, 34], B: [70, 110], C: [190, 110], D: [36, 186], E: [104, 186], F: [190, 186] };
 const EDGES = [["A", "B"], ["A", "C"], ["B", "D"], ["B", "E"], ["C", "F"]];
 
-// Ett lite tre, med ulike markeringer. hl: node -> farge. edgeHl: kanter som er uthevet.
-function SmallTree({ hl = {}, edgeHl = [], dim = false, labels = {}, w = 260, h = 220 }) {
+function SmallTree({ hl = {}, edgeHl = [], dim = false, labels = {} }) {
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width="100%" style={{ maxWidth: 280, display: "block", margin: "0 auto" }} role="img">
+    <svg viewBox="0 0 260 220" width="100%" style={{ maxWidth: 190, display: "block", margin: "0 auto" }} role="img">
       {EDGES.map(([a, b]) => {
         const on = edgeHl.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
         return <line key={a + b} x1={NODES[a][0]} y1={NODES[a][1] + 22} x2={NODES[b][0]} y2={NODES[b][1] - 22} stroke={on ? "#0891b2" : LINE} strokeWidth={on ? 4 : 2} />;
@@ -39,154 +46,199 @@ function SmallTree({ hl = {}, edgeHl = [], dim = false, labels = {}, w = 260, h 
         );
       })}
       {Object.entries(labels).map(([k, t]) => (
-        <text key={"l" + k} x={246} y={NODES[k][1] + 6} textAnchor="middle" fontSize="16" fontWeight="900" fill="#c2410c">{t}</text>
+        <text key={"l" + k} x={NODES[k][0] + 30} y={NODES[k][1] + 6} fontSize="16" fontWeight="900" fill="#c2410c">{t}</text>
       ))}
     </svg>
   );
 }
 
-const CARD = { border: "1px solid var(--line)", borderRadius: 12, padding: "10px 10px 12px", background: "var(--surface)", display: "flex", flexDirection: "column", gap: 6 };
-
-function Card({ title, color, children, text }) {
+// Kompakt begrepskort: tittel, en mini-figur, og én setning.
+function Kort({ tittel, farge, children, tekst }) {
   return (
-    <figure style={CARD} aria-label={title} className="trebegrep-kort">
-      <figcaption style={{ fontWeight: 900, fontSize: 16, color }}>{title}</figcaption>
+    <figure style={{ margin: 0, border: "1px solid var(--line)", borderRadius: 10, padding: "8px 8px 10px", background: "var(--surface)", display: "flex", flexDirection: "column", gap: 4 }} className="trebegrep-kort">
+      <figcaption style={{ fontWeight: 900, fontSize: 15, color: farge }}>{tittel}</figcaption>
       {children}
-      <p style={{ margin: 0, fontSize: 14, lineHeight: 1.45 }}>{text}</p>
+      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4 }}>{tekst}</p>
     </figure>
   );
 }
 
 export function TreeConcepts() {
-  const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, margin: "12px 0" };
   return (
-    <div style={grid}>
-      <Card title="Rot" color={C.rot.col} text="Roten er noden uten forelder. Alle andre noder har nøyaktig én forelder.">
-        <SmallTree hl={{ A: C.rot }} dim />
-      </Card>
-      <Card title="Forelder og barn" color={C.forelder.col} text="B er forelder til D og E. D og E er barn av B.">
-        <SmallTree hl={{ B: C.forelder, D: C.barn, E: C.barn }} edgeHl={[["B", "D"], ["B", "E"]]} dim />
-      </Card>
-      <Card title="Løv" color={C.lov.col} text="Løv er noder uten barn. Et søk i treet stopper der.">
-        <SmallTree hl={{ D: C.lov, E: C.lov, F: C.lov }} dim />
-      </Card>
-      <Card title="Intern node" color={C.intern.col} text="Intern node er alle noder som har minst ett barn. Her er A, B og C.">
-        <SmallTree hl={{ A: C.intern, B: C.intern, C: C.intern }} dim />
-      </Card>
-      <Card title="Deltre" color={C.deltre.bd} text="Deltreet under B er B og alt under B. Her er det B, D og E.">
-        <div style={{ position: "relative" }}>
-          <SmallTree hl={{}} />
-          <svg viewBox="0 0 260 220" width="100%" style={{ position: "absolute", left: 0, top: 0, maxWidth: 280, margin: "0 auto", display: "block" }}>
-            <rect x={14} y={84} width={112} height={128} rx={14} fill={C.deltreBg} stroke={C.deltre.bd} strokeWidth={2.5} strokeDasharray="6 4" />
-          </svg>
-        </div>
-      </Card>
-      <Card title="Dybde" color={C.dybde.col} text="Dybden er antall kanter fra roten. Tallene til høyre er dybden: A har dybde 0, B og C har dybde 1, og D, E og F har dybde 2.">
-        <SmallTree hl={{ F: C.dybde }} labels={{ A: "0", B: "1", D: "2" }} dim />
-      </Card>
-      <Card title="Høyde" color={C.hoyde.col} text="Høyden er den største dybden i treet. Stien A → B → D har 2 kanter, og det er den lengste, så høyden er 2.">
-        <SmallTree hl={{ A: C.hoyde, B: C.hoyde, D: C.hoyde }} edgeHl={[["A", "B"], ["B", "D"]]} dim />
-      </Card>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 10, margin: "10px 0" }}>
+      <Kort tittel="Rot" farge={RING.rot.col} tekst="Noden uten forelder.">
+        <SmallTree hl={{ A: RING.rot }} dim />
+      </Kort>
+      <Kort tittel="Forelder og barn" farge={RING.forelder.col} tekst="B er forelder til D og E.">
+        <SmallTree hl={{ B: RING.forelder, D: RING.barn, E: RING.barn }} edgeHl={[["B", "D"], ["B", "E"]]} dim />
+      </Kort>
+      <Kort tittel="Løv" farge={RING.lov.col} tekst="Noder uten barn.">
+        <SmallTree hl={{ D: RING.lov, E: RING.lov, F: RING.lov }} dim />
+      </Kort>
+      <Kort tittel="Intern node" farge={RING.intern.col} tekst="Noder med minst ett barn.">
+        <SmallTree hl={{ A: RING.intern, B: RING.intern, C: RING.intern }} dim />
+      </Kort>
+      <Kort tittel="Deltre" farge={RING.intern.col} tekst="En node og alt under den.">
+        <SmallTree hl={{ B: RING.intern, D: RING.intern, E: RING.intern }} edgeHl={[["B", "D"], ["B", "E"]]} dim />
+      </Kort>
+      <Kort tittel="Dybde" farge={RING.dybde.col} tekst="Antall kanter fra roten.">
+        <SmallTree hl={{ F: RING.dybde }} labels={{ A: "0", B: "1", C: "1", D: "2", E: "2", F: "2" }} dim />
+      </Kort>
+      <Kort tittel="Høyde" farge={RING.barn.col} tekst="Største dybde i treet.">
+        <SmallTree hl={{ A: RING.barn, B: RING.barn, D: RING.barn }} edgeHl={[["A", "B"], ["B", "D"]]} dim />
+      </Kort>
     </div>
   );
 }
 
-// Post med navn i toppen og pekerfelt under. Radene regnes fra toppen: rad 0 er navnet.
-function Post({ x, y, w, name, col, fields }) {
-  const RH = 22;
+// Ett tre med nummererte noder, for binærtre mot komplett binærtre.
+function Tre({ noder, kanter, merke = {}, w = 240, h = 180 }) {
   return (
-    <g>
-      <rect x={x} y={y} width={w} height={RH * (fields.length + 1) + 8} rx={8} fill="var(--surface)" stroke={col} strokeWidth={2.5} />
-      <text x={x + 8} y={y + 4 + 16} fontSize="13" fontWeight="900" fill={col}>{name}</text>
-      {fields.map(([lab, val, hi], j) => (
-        <g key={j}>
-          <line x1={x} y1={y + 4 + RH * (j + 1)} x2={x + w} y2={y + 4 + RH * (j + 1)} stroke="var(--line)" />
-          <text x={x + 8} y={y + 4 + RH * (j + 1) + 15} fontSize="12" fill="var(--muted)">{lab}</text>
-          <text x={x + w - 8} y={y + 4 + RH * (j + 1) + 15} fontSize="13" fontWeight="800" textAnchor="end" fill={hi ? col : "var(--fg)"}>{val}</text>
+    <svg viewBox={`0 0 ${w} ${h}`} width="100%" style={{ maxWidth: 260, display: "block" }} role="img">
+      {kanter.map(([a, b], k) => (
+        <line key={k} x1={noder[a][0]} y1={noder[a][1] + 18} x2={noder[b][0]} y2={noder[b][1] - 18} stroke={LINE} strokeWidth={2} />
+      ))}
+      {Object.entries(noder).map(([k, [x, y]]) => (
+        <g key={k}>
+          <circle cx={x} cy={y} r={18} fill={merke[k] ? merke[k].bg : "var(--surface)"} stroke={merke[k] ? merke[k].bd : LINE} strokeWidth={2.5} />
+          <text x={x} y={y + 6} textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--fg)">{k}</text>
         </g>
       ))}
-    </g>
+    </svg>
   );
 }
-// Midtpunkt på et pekerfelt (radnummer j, der 0 er navnet).
-const feltY = (y, j) => y + 4 + 22 * j + 11;
+
+export function BinaryCompare() {
+  const ikke = {
+    noder: { 1: [120, 26], 2: [60, 90], 3: [180, 90], 4: [30, 156], 5: [90, 156], 6: [180, 156] },
+    kanter: [[1, 2], [1, 3], [2, 4], [2, 5], [3, 6]],
+    merke: { 3: { bg: "rgba(234, 88, 12, 0.18)", bd: C.dybde } }
+  };
+  const komp = {
+    noder: { 1: [120, 26], 2: [60, 90], 3: [180, 90], 4: [30, 156], 5: [90, 156], 6: [150, 156] },
+    kanter: [[1, 2], [1, 3], [2, 4], [2, 5], [3, 6]],
+    merke: { 6: { bg: "rgba(22, 163, 74, 0.18)", bd: C.lov } }
+  };
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", margin: "10px 0" }}>
+      <div style={{ flex: "1 1 260px", minWidth: 0 }}>
+        <Tre noder={ikke.noder} kanter={ikke.kanter} merke={ikke.merke} />
+        <p style={{ margin: "4px 0", fontSize: 14, lineHeight: 1.45 }}><b>Binærtre, ikke komplett.</b> Node 3 mangler venstre barn, men har høyre barn 6. Hullet er ikke til høyre.</p>
+      </div>
+      <div style={{ flex: "1 1 260px", minWidth: 0 }}>
+        <Tre noder={komp.noder} kanter={komp.kanter} merke={komp.merke} />
+        <p style={{ margin: "4px 0", fontSize: 14, lineHeight: 1.45 }}><b>Komplett binærtre.</b> Alle nivåene er fulle, bortsett fra det siste, som er fylt fra venstre. Her mangler bare plass 7 nederst til høyre.</p>
+      </div>
+    </div>
+  );
+}
+
+// Pekerrecords i HTML: én boks per node. Pekere har samme farge som noden de peker på.
+function Post({ navn, farge, felt }) {
+  return (
+    <div style={{ border: `2px solid ${farge}`, borderRadius: 8, background: "var(--surface)", minWidth: 130, flex: "0 0 auto", overflow: "hidden" }}>
+      <div style={{ padding: "4px 8px", fontWeight: 900, fontSize: 14, color: farge, borderBottom: `1px solid ${farge}` }}>{navn}</div>
+      {felt.map(([lab, val, hi], j) => (
+        <div key={j} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "3px 8px", fontSize: 13, borderBottom: j < felt.length - 1 ? "1px solid var(--line)" : "none" }}>
+          <span style={{ color: "var(--muted)" }}>{lab}</span>
+          <b style={{ color: hi ? hi : "var(--fg)" }}>{val}</b>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const RC = { 5: "#c026d3", 3: "#0891b2", 8: "#db2777" };
 
 export function PointerRepresentation() {
-  const RC = { 5: "#c026d3", 3: "#0891b2", 8: "#db2777" };
-  const ry = 170, rx = 290;
   return (
-    <svg viewBox="0 0 540 440" width="100%" style={{ maxWidth: 640, display: "block", margin: "0 auto" }} role="img">
-      <defs>
-        <marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0891b2" /></marker>
-      </defs>
-      {/* Det tegnede treet */}
-      <text x={10} y={18} fontSize="13" fontWeight="800" fill="var(--muted)">Tegnet tre</text>
-      <line x1={120} y1={60} x2={60} y2={112} stroke={LINE} strokeWidth={2} />
-      <line x1={120} y1={60} x2={180} y2={112} stroke={LINE} strokeWidth={2} />
-      <circle cx={120} cy={42} r={22} fill="rgba(192, 38, 211, 0.16)" stroke={RC[5]} strokeWidth={3} />
-      <text x={120} y={49} textAnchor="middle" fontSize="18" fontWeight="800" fill={RC[5]}>5</text>
-      <circle cx={60} cy={122} r={22} fill="rgba(8, 145, 178, 0.16)" stroke={RC[3]} strokeWidth={3} />
-      <text x={60} y={129} textAnchor="middle" fontSize="18" fontWeight="800" fill={RC[3]}>3</text>
-      <circle cx={180} cy={122} r={22} fill="rgba(219, 39, 119, 0.16)" stroke={RC[8]} strokeWidth={3} />
-      <text x={180} y={129} textAnchor="middle" fontSize="18" fontWeight="800" fill={RC[8]}>8</text>
-      {/* Postene i minnet */}
-      <text x={rx} y={150} fontSize="13" fontWeight="800" fill="var(--muted)">Nodene i minnet</text>
-      <Post x={rx} y={ry} w={124} name="node 5" col={RC[5]} fields={[["nøkkel", 5], ["forelder", "NIL"], ["venstre", 3, true], ["høyre", 8, true]]} />
-      <Post x={200} y={310} w={100} name="node 3" col={RC[3]} fields={[["nøkkel", 3], ["forelder", 5], ["venstre", "NIL"], ["høyre", "NIL"]]} />
-      <Post x={380} y={310} w={100} name="node 8" col={RC[8]} fields={[["nøkkel", 8], ["forelder", 5], ["venstre", "NIL"], ["høyre", "NIL"]]} />
-      {/* Pekerne: fargematchende piler fra feltet til noden det peker på */}
-      <path d={`M ${rx} ${feltY(ry, 3)} C 262 236, 250 268, 250 306`} fill="none" stroke={RC[3]} strokeWidth={2.5} markerEnd="url(#pa)" />
-      <path d={`M ${rx + 124} ${feltY(ry, 4)} C 446 240, 430 270, 430 306`} fill="none" stroke={RC[8]} strokeWidth={2.5} markerEnd="url(#pa)" />
-      <text x={10} y={436} fontSize="13" fill="var(--fg)">«venstre» peker på node 3. NIL betyr at pekeren ikke peker på noe.</text>
-    </svg>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start", margin: "10px 0" }}>
+      <div style={{ flex: "1 1 240px", maxWidth: 300 }}>
+        <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>Treet</p>
+        <svg viewBox="0 0 240 150" width="100%" style={{ display: "block" }} role="img">
+          <line x1={120} y1={40} x2={70} y2={100} stroke={LINE} strokeWidth={2} />
+          <line x1={120} y1={40} x2={170} y2={100} stroke={LINE} strokeWidth={2} />
+          <circle cx={120} cy={28} r={20} fill="rgba(192, 38, 211, 0.16)" stroke={RC[5]} strokeWidth={3} />
+          <text x={120} y={34} textAnchor="middle" fontSize="16" fontWeight="800" fill={RC[5]}>5</text>
+          <circle cx={70} cy={112} r={20} fill="rgba(8, 145, 178, 0.16)" stroke={RC[3]} strokeWidth={3} />
+          <text x={70} y={118} textAnchor="middle" fontSize="16" fontWeight="800" fill={RC[3]}>3</text>
+          <circle cx={170} cy={112} r={20} fill="rgba(219, 39, 119, 0.16)" stroke={RC[8]} strokeWidth={3} />
+          <text x={170} y={118} textAnchor="middle" fontSize="16" fontWeight="800" fill={RC[8]}>8</text>
+        </svg>
+      </div>
+      <div style={{ flex: "1 1 280px", minWidth: 0 }}>
+        <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>Nodene i minnet. Pekerne har fargen til noden de peker på</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" }}>
+          <Post navn="node 5" farge={RC[5]} felt={[["nøkkel", 5], ["forelder", "NIL"], ["venstre", 3, RC[3]], ["høyre", 8, RC[8]]]} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <Post navn="node 3" farge={RC[3]} felt={[["nøkkel", 3], ["forelder", 5], ["venstre", "NIL"], ["høyre", "NIL"]]} />
+            <Post navn="node 8" farge={RC[8]} felt={[["nøkkel", 8], ["forelder", 5], ["venstre", "NIL"], ["høyre", "NIL"]]} />
+          </div>
+        </div>
+        <p style={{ margin: "6px 0 0", fontSize: 13, lineHeight: 1.45 }}>NIL betyr at pekeren ikke peker på noe. I et binærtre har hver node to barnepekere.</p>
+      </div>
+    </div>
   );
 }
 
-// Første barn og neste søsken (E3, kun lysark): en node kan ha et vilkårlig antall barn med to pekere.
+// Første barn og neste søsken (E3). Treet har en node med tre barn, og pekerne gjør det mulig å gå gjennom dem.
 export function FirstChildNextSibling() {
-  const RC = { A: "#c026d3", B: "#0891b2", C: "#db2777", D: "#16a34a" };
-  const W = 124, RH = 22, Y = 196;
-  const xs = { A: 10, B: 142, C: 274, D: 406 };
-  const rec = (k, fields) => {
-    const x = xs[k];
-    return (
-      <g key={k}>
-        <rect x={x} y={Y} width={W} height={RH * 4 + 8} rx={8} fill="var(--surface)" stroke={RC[k]} strokeWidth={2.5} />
-        <text x={x + 8} y={Y + 4 + 15} fontSize="13" fontWeight="900" fill={RC[k]}>node {k}</text>
-        {fields.map(([lab, val, hi], j) => (
-          <g key={j}>
-            <line x1={x} y1={Y + 4 + RH * (j + 1)} x2={x + W} y2={Y + 4 + RH * (j + 1)} stroke="var(--line)" />
-            <text x={x + 8} y={Y + 4 + RH * (j + 1) + 15} fontSize="11" fill="var(--muted)">{lab}</text>
-            <text x={x + W - 8} y={Y + 4 + RH * (j + 1) + 15} fontSize="13" fontWeight="800" textAnchor="end" fill={hi ? RC[k] : "var(--fg)"}>{val}</text>
-          </g>
-        ))}
-      </g>
-    );
-  };
-  const rowY = (j) => Y + 4 + RH * (j + 1) + 11;
+  const RCF = { A: "#c026d3", B: "#0891b2", C: "#db2777", D: "#16a34a" };
   return (
-    <svg viewBox="0 0 540 306" width="100%" style={{ maxWidth: 640, display: "block", margin: "0 auto" }} role="img">
-      <defs>
-        <marker id="fc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0891b2" /></marker>
-      </defs>
-      {/* Det tegnede treet: A har tre barn */}
-      <line x1={270} y1={58} x2={190} y2={96} stroke={LINE} strokeWidth={2} />
-      <line x1={270} y1={58} x2={270} y2={96} stroke={LINE} strokeWidth={2} />
-      <line x1={270} y1={58} x2={350} y2={96} stroke={LINE} strokeWidth={2} />
-      <circle cx={270} cy={40} r={20} fill="rgba(192, 38, 211, 0.16)" stroke={RC.A} strokeWidth={3} /><text x={270} y={47} textAnchor="middle" fontSize="17" fontWeight="800" fill={RC.A}>A</text>
-      <circle cx={190} cy={114} r={20} fill="rgba(8, 145, 178, 0.16)" stroke={RC.B} strokeWidth={3} /><text x={190} y={121} textAnchor="middle" fontSize="17" fontWeight="800" fill={RC.B}>B</text>
-      <circle cx={270} cy={114} r={20} fill="rgba(219, 39, 119, 0.16)" stroke={RC.C} strokeWidth={3} /><text x={270} y={121} textAnchor="middle" fontSize="17" fontWeight="800" fill={RC.C}>C</text>
-      <circle cx={350} cy={114} r={20} fill="rgba(22, 163, 74, 0.18)" stroke={RC.D} strokeWidth={3} /><text x={350} y={121} textAnchor="middle" fontSize="17" fontWeight="800" fill={RC.D}>D</text>
-      <text x={10} y={170} fontSize="13" fontWeight="800" fill="var(--muted)">Nodene i minnet</text>
-      {rec("A", [["nøkkel", "A"], ["første barn", "B", true], ["neste søsken", "NIL"]])}
-      {rec("B", [["nøkkel", "B"], ["første barn", "NIL"], ["neste søsken", "C", true]])}
-      {rec("C", [["nøkkel", "C"], ["første barn", "NIL"], ["neste søsken", "D", true]])}
-      {rec("D", [["nøkkel", "D"], ["første barn", "NIL"], ["neste søsken", "NIL"]])}
-      {/* Piler: «første barn» fra A til B, og «neste søsken» fra B til C og fra C til D */}
-      <path d={`M ${xs.A + W} ${rowY(1)} C ${xs.A + W + 30} ${Y - 40}, ${xs.B + W / 2} ${Y - 40}, ${xs.B + W / 2} ${Y - 2}`} fill="none" stroke={RC.B} strokeWidth={2.5} markerEnd="url(#fc)" />
-      <path d={`M ${xs.B + W} ${rowY(2)} C ${xs.B + W + 10} ${Y - 30}, ${xs.C + W / 2} ${Y - 30}, ${xs.C + W / 2} ${Y - 2}`} fill="none" stroke={RC.C} strokeWidth={2.5} markerEnd="url(#fc)" />
-      <path d={`M ${xs.C + W} ${rowY(2)} C ${xs.C + W + 10} ${Y - 30}, ${xs.D + W / 2} ${Y - 30}, ${xs.D + W / 2} ${Y - 2}`} fill="none" stroke={RC.D} strokeWidth={2.5} markerEnd="url(#fc)" />
-      <text x={10} y={300} fontSize="13" fill="var(--fg)">Hver node har to pekere, uansett hvor mange barn den har.</text>
-    </svg>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start", margin: "10px 0" }}>
+      <div style={{ flex: "1 1 240px", maxWidth: 300 }}>
+        <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>Treet: A har tre barn</p>
+        <svg viewBox="0 0 240 130" width="100%" style={{ display: "block" }} role="img">
+          <line x1={120} y1={36} x2={44} y2={96} stroke={LINE} strokeWidth={2} />
+          <line x1={120} y1={36} x2={120} y2={96} stroke={LINE} strokeWidth={2} />
+          <line x1={120} y1={36} x2={196} y2={96} stroke={LINE} strokeWidth={2} />
+          <circle cx={120} cy={26} r={18} fill="rgba(192, 38, 211, 0.16)" stroke={RCF.A} strokeWidth={3} /><text x={120} y={32} textAnchor="middle" fontSize="15" fontWeight="800" fill={RCF.A}>A</text>
+          <circle cx={44} cy={106} r={18} fill="rgba(8, 145, 178, 0.16)" stroke={RCF.B} strokeWidth={3} /><text x={44} y={112} textAnchor="middle" fontSize="15" fontWeight="800" fill={RCF.B}>B</text>
+          <circle cx={120} cy={106} r={18} fill="rgba(219, 39, 119, 0.16)" stroke={RCF.C} strokeWidth={3} /><text x={120} y={112} textAnchor="middle" fontSize="15" fontWeight="800" fill={RCF.C}>C</text>
+          <circle cx={196} cy={106} r={18} fill="rgba(22, 163, 74, 0.18)" stroke={RCF.D} strokeWidth={3} /><text x={196} y={112} textAnchor="middle" fontSize="15" fontWeight="800" fill={RCF.D}>D</text>
+        </svg>
+      </div>
+      <div style={{ flex: "1 1 280px", minWidth: 0 }}>
+        <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>Nodene i minnet: to pekere, uansett antall barn</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <Post navn="A" farge={RCF.A} felt={[["første barn", "B", RCF.B], ["neste søsken", "NIL"]]} />
+          <Post navn="B" farge={RCF.B} felt={[["første barn", "NIL"], ["neste søsken", "C", RCF.C]]} />
+          <Post navn="C" farge={RCF.C} felt={[["første barn", "NIL"], ["neste søsken", "D", RCF.D]]} />
+          <Post navn="D" farge={RCF.D} felt={[["første barn", "NIL"], ["neste søsken", "NIL"]]} />
+        </div>
+        <p style={{ margin: "6px 0 0", fontSize: 13, lineHeight: 1.45 }}>Barna til A finner vi ved å starte på første barn og følge neste søsken: B, C, deretter D.</p>
+      </div>
+    </div>
+  );
+}
+
+// Binær-søketre-egenskapen: venstre deltre er blått, høyre deltre er oransje. Nøklene er ⟨5, 3, 8, 1, 4⟩.
+export function BstProperty() {
+  const N = { 5: [150, 30], 3: [90, 110], 8: [230, 110], 1: [50, 190], 4: [130, 190] };
+  const E = [[5, 3], [5, 8], [3, 1], [3, 4]];
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", margin: "10px 0" }}>
+      <svg viewBox="0 0 280 220" width="100%" style={{ maxWidth: 300, display: "block", flex: "0 0 auto" }} role="img">
+        <rect x={20} y={76} width={150} height={140} rx={14} fill="rgba(8, 145, 178, 0.10)" stroke={C.venstre} strokeWidth={2} strokeDasharray="6 4" />
+        <rect x={200} y={76} width={70} height={60} rx={14} fill="rgba(234, 88, 12, 0.10)" stroke={C.hoyre} strokeWidth={2} strokeDasharray="6 4" />
+        {E.map(([a, b], k) => (
+          <line key={k} x1={N[a][0]} y1={N[a][1] + 18} x2={N[b][0]} y2={N[b][1] - 18} stroke={LINE} strokeWidth={2} />
+        ))}
+        {Object.entries(N).map(([k, [x, y]]) => {
+          const farge = Number(k) === 5 ? C.rot : Number(k) < 5 ? C.venstre : C.hoyre;
+          return (
+            <g key={k}>
+              <circle cx={x} cy={y} r={18} fill="var(--surface)" stroke={farge} strokeWidth={3} />
+              <text x={x} y={y + 6} textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--fg)">{k}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <div style={{ flex: "1 1 220px", minWidth: 0, fontSize: 14, lineHeight: 1.5 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "4px 0" }}><span style={{ width: 14, height: 14, borderRadius: 4, background: C.venstre, display: "inline-block" }} /> <span>Venstre deltre av 5: nøkler <b>≤ 5</b></span></div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "4px 0" }}><span style={{ width: 14, height: 14, borderRadius: 4, background: C.hoyre, display: "inline-block" }} /> <span>Høyre deltre av 5: nøkler <b>≥ 5</b></span></div>
+        <p style={{ margin: "8px 0 0" }}>Gjelder for alle noder, ikke bare barna. Under 3 ligger 1 til venstre, som er mindre enn 3, og 4 til høyre, som er større enn 3.</p>
+      </div>
+    </div>
   );
 }
