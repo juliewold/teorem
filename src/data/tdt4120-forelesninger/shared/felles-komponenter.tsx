@@ -241,15 +241,15 @@ export function TemaPlan({ hva }) {
 export function RuntimeDerivation({ title, code, cols, rows, sums, result, lineColors }) {
   const lc = (k) => (lineColors && lineColors[String(k)] ? "c-" + lineColors[String(k)] : "");
   return (
-    <div style={{ border: "2px solid var(--line)", borderRadius: 14, padding: "10px 12px", margin: "12px 0", background: "var(--card)", fontSize: 15, lineHeight: 1.5 }}>
-      <b style={{ fontSize: 16 }}>Slik finner du kjøretiden: {title}</b>
+    <div style={{ border: "2px solid var(--line)", borderRadius: 14, padding: "10px 12px", margin: "12px 0", background: "var(--card)" }}>
+      <b>Slik finner du kjøretiden: {title}</b>
       <div className="pseudo" style={{ margin: "8px 0" }}>
         {code.map((l, k) => (
           <span key={k} className="ln"><span className={"num " + lc(l[0])} style={{ fontWeight: 800 }}>{l[0]}</span>{colorPseudo(l[1])}</span>
         ))}
       </div>
       <div style={{ overflowX: "auto" }}>
-      <table className="tab" style={{ fontSize: 14 }}>
+      <table className="tab">
         <thead><tr><th>Linje</th><th>Kode</th>{cols.map((c, k) => <th key={k}>{c}</th>)}<th>Hvorfor</th></tr></thead>
         <tbody>
           {rows.map((r, k) => (

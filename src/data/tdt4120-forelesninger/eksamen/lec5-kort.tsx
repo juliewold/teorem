@@ -190,9 +190,9 @@ export const EXAM_CARDS_PART_4 = [
     text: ["Representerer en sortert tabell med tall en binærhaug?"],
     options: [{ t: "Nei, aldri.", ok: false }, { t: "Ja, alltid.", ok: true }, { t: "Nei, ikke generelt.", ok: false }],
     steps: [
-      "I en sortert tabell ligger barna lenger til høyre i tabellen enn forelderen.",
-      "Dermed er hver forelder enten større eller mindre enn barna, avhengig av sorteringsretningen.",
-      "En stigende sortert tabell er en min-heap, og en synkende er en maks-heap. Derfor [[green:ja, alltid]]."
+      "Barna til plass i står på plass 2i og 2i + 1, altså lenger til høyre i tabellen enn forelderen.",
+      "I en stigende sortert tabell er hvert barn minst like stort som forelderen, altså en min-heap. I en synkende tabell er det motsatt, altså en maks-heap.",
+      "Derfor er svaret [[green:ja, alltid]]."
     ],
     thinking: ["Hvor ligger barnene til node i i tabellen, i forhold til i?"],
     traps: [{ t: "Nei, aldri", why: "Barna har alltid høyere indeks, så de er alltid sortert etter forelderen." }],
@@ -231,7 +231,7 @@ export const EXAM_CARDS_PART_4 = [
     steps: [
       "En min-prioritetskø støtter det som er naturlig for en min-heap: INSERT, MINIMUM, EXTRACT-MIN og DECREASE-KEY.",
       "Den støtter ikke MAXIMUM eller EXTRACT-MAX, siden det største elementet ikke ligger lett tilgjengelig.",
-      "SEARCH og INCREASE-KEY er ikke med i standardprioritetskøen, fordi de ikke kan gjøres raskt i en heap."
+      "SEARCH er ikke en prioritetskøoperasjon. INCREASE-KEY hører til maks-prioritetskøen, og er ikke en del av min-prioritetskøen."
     ],
     thinking: ["Hvilket element ligger på toppen av en min-heap?"],
     traps: [{ t: "MAXIMUM", why: "Det største elementet ligger ikke på toppen av en min-heap." }],
@@ -256,7 +256,7 @@ export const EXAM_CARDS_PART_4 = [
       "De tre riktige rekkefølgene gir alle samme tre, så de er alle mulige svar."
     ],
     thinking: ["Hvilke noder må være satt inn før andre? Prøv å sette inn i hver rekkefølge."],
-    traps: [{ t: "⟨6, 4, 4, 9, 2, 3, 7⟩", why: "Her settes 4 inn to ganger før 9, og 9 er ikke på riktig plass i det treet." }],
+    traps: [{ t: "⟨6, 4, 4, 9, 2, 3, 7⟩", why: "Her havner 2 under 4, og 3 havner under 2. I treet ligger 3 under 4, og 2 under 3." }],
     answer: "[[green:⟨6, 9, 4, 3, 2, 7, 4⟩]], [[green:⟨6, 4, 3, 9, 2, 7, 4⟩]] og [[green:⟨6, 4, 9, 3, 4, 7, 2⟩]] kan ha gitt treet."
   },
   {
@@ -398,7 +398,7 @@ export const OVING_KORT_FOR_F5 = [
     steps: [
       "Induksjon: en ny node settes enten på en løvnode, eller på en intern node med ett barn. I begge tilfeller holder $k + 1 = \\ell$.",
       "Et komplett binærtre har høyde $\\Theta(\\lg n)$. Hvis det bare er $\\mathcal{O}(1)$ løvnoder, må treet bestå av lange kjeder, og høyden blir $\\Theta(n)$.",
-      "Et tre med $\\ell$ løvnoder og $k$ interne noder med to barn har $k = \\lfloor n/2 \\rfloor$ interne noder. Løvnodene blir da $\\lfloor n/2 \\rfloor + 1$, så to påstander er feil."
+      "I et komplett binærtre har alle interne noder to barn. Med $k + 1 = \\ell$ og $k + \\ell = n$ får vi $k = \\lfloor n/2 \\rfloor$. Løvnodene blir da $\\lfloor n/2 \\rfloor + 1$, så påstanden om $\\lfloor n/2 \\rfloor$ løvnoder er feil."
     ],
     thinking: ["Hva er et motsteksempel? Prøv et lite tre med mange løvnoder, eller et komplett tre med ett ekstra barn under hver løv."],
     traps: [{ t: "Hvis det er flere løvnoder enn interne noder, er høyden Θ(lg n)", why: "Motsteksempel: noder med to barn i en kjede, og en løvnode knyttet til hver. Høyden blir Θ(n)." }],
