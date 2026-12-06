@@ -74,6 +74,16 @@
 - **Kontrast i mørk modus:** målt med skript for temaene 1–8. Brikkefargene for grønn og oransje er mørkere. Variabelnavnene i variabelpanelet og linjenummeret i kodevinduet er rettet.
 - **Delte filer:** `forelesninger.css` har fått `--on-accent`, slik at aktive temaknapper har mørk tekst i mørk modus. Lysmodus-tokenene `--v-r`, `--v-d`, `--v-A` og `--teal` er mørkere, for at teksten skal nå 4,5:1. Fargetonene er beholdt.
 
+## Endringer 2026-12-06 (pedagogisk omstrukturering)
+
+- Hvert tema starter med et læringsmål-merke: «Må kunne» (D1–D6) eller «Kjenn til» (D7). Problem, idé, simulering, hvorfor, kjøretid og eksamen står i samme rekkefølge.
+- «Hva» og «Hvorfor» er slått sammen til én «Idé»-linje. Stabil sortering er definert én gang, i tema 1.
+- Utregninger og bevis for Ω(n lg n), Randomized-Select, Select, Bucket-Sort og Counting/Radix ligger i sammenleggbare bokser. Kjøretiden står synlig i hvert tema.
+- Overskriftene i simuleringene har færre linjer, siden forklaringen står i temaet.
+- Beslutningstreet forklarer hva ja/nei gjør, og hva løvene viser.
+- Select er lagt til i sammendragstabellen i tema 8 (verste tilfelle O(n)). Pseudokoden for Select ligger i en sammenleggbar boks i tema 3.
+- Kontroll: forelesningen er gjennomgått i nettleseren i lys og mørk modus, og i 375 px bredde uten sideutflyt. Innholdet er kontrollert mot læringsmålene og lysarkene for sorteringsgrensen, Select og de tre sorteringsalgoritmene. CLRS er ikke lest på nytt i denne runden, og utregningene er ikke kontrollert side for side.
+
 ## Dokumenterte avvik
 
 1. **Select er en statisk figur**, uten steg-for-steg-simulering. Lysarkene har heller ingen simulering av Select (lysark s. 111).
