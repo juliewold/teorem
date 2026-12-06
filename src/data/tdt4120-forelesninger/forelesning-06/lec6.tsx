@@ -6,7 +6,6 @@
 import { ExamSection, rt } from "../shared/felles-komponenter";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Eks } from "../shared/felles-losning";
-import { lt6 } from "./lec6-farger";
 import { BitsFig } from "./lec6-figurer";
 import { TrappFire } from "./lec6-intro";
 import { TreOgDag, TopDownBottomUpT3 } from "./lec6-tema3";
@@ -15,18 +14,8 @@ import { Def, TrappDelFig, DagFig, TreDagFig, OptDelFig, LengsteEnkelFig } from 
 import { SimStavValg, DelgrafStavFig } from "./lec6-tema2";
 import { SimRodRecursion, SimRodBottomUp, SimRodPrint, RekMemoFig, EXTENDED_LINES } from "./lec6-rod";
 import { DelsekvensFig, SimLCSLength, SimPrintLCS } from "./lec6-lcs";
+import { LcsStrengFig, LcsRegelFig } from "./lec6-tema4";
 import { KN_RECURSIVE_LINES, SimKnapsackFill, SimKnapsackTrace, TaEllerLaFig } from "./lec6-ryggsekk";
-
-// Algoritmeintroduksjonen: kort, med konkrete verdier. Samme farger som i simuleringen.
-function AlgIntro({ hva, hvorfor, input, parametre, returnerer, endrer }) {
-  return (
-    <div style={{ margin: "8px 0 2px", lineHeight: 1.7 }}>
-      <p style={{ margin: "3px 0" }}><b>Gjør:</b> {lt6(hva)} {lt6(hvorfor)}</p>
-      <p style={{ margin: "3px 0" }}><b>Input:</b> {lt6(input)} {lt6(parametre)}</p>
-      <p style={{ margin: "3px 0" }}><b>Returnerer:</b> {lt6(returnerer)} <b>Endrer:</b> {lt6(endrer)}</p>
-    </div>
-  );
-}
 
 
 export const LECTURE6 = {
@@ -158,39 +147,32 @@ export const LECTURE6 = {
             <h3>Problemet</h3>
             <p>Vi har to tekster, X og Y, og vil finne lengste tekst som finnes i begge. Den skal være en <b>delsekvens</b>: tegnene står i samme rekkefølge, men kan ha hull.</p>
             <DelsekvensFig />
-            <p>En <b>delstreng</b> er sammenhengende, uten hull. Delsekvenser er et mer generelt begrep. Alle delstrenger er også delsekvenser, men ikke omvendt.</p>
-            <h3>Et lite eksempel: X = ABCB og Y = BDCAB</h3>
-            <p>Vi bruker X = ABCB og Y = BDCAB. Den lengste felles delsekvensen er BCB, med lengde 3.</p>
-            <ul>
-              <li><b>Rader</b> i = 1 … 4 er prefikser av X. Rad i står for X[1..i].</li>
-              <li><b>Kolonner</b> j = 1 … 5 er prefikser av Y. Kolonne j står for Y[1..j].</li>
-              <li><b>Celle (i, j)</b> er lengden av den lengste felles delsekvensen av X[1..i] og Y[1..j].</li>
-            </ul>
+            <h3>Eksempel</h3>
+            <LcsStrengFig />
             <h3>Rekurrensen</h3>
-            <ol className="plain">
-              <li><b>Grunntilfelle:</b> c[0, j] = 0 og c[i, 0] = 0. Et tomt prefiks har ingen felles tegn.</li>
-              <li><b>Like tegn:</b> hvis X[i] = Y[j], er c[i, j] = c[i − 1, j − 1] + 1. Det skader aldri å ta med et felles tegn, så vi bruker diagonalen.</li>
-              <li><b>Ulike tegn:</b> X[i] og Y[j] kan ikke begge være siste tegn i løsningen. Vi dropper ett av dem: over dropper X[i], til venstre dropper Y[j]. Diagonalen trenger vi ikke. c[i, j] = max(c[i − 1, j], c[i, j − 1]).</li>
-              <li><b>Rekkefølge:</b> rad for rad, og innen raden kolonne for kolonne. Hver celle bruker celler over, til venstre og diagonalt over til venstre.</li>
-              <li><b>Svar:</b> c[m, n] er lengden av LCS. Kjøretiden er Θ(mn).</li>
-            </ol>
+            <Def navn="LCS-lengde">
+              <p>{rt("$c[i,j]$ er lengden av LCS for $X[1..i]$ og $Y[1..j]$. Celle $(i,j)$ bruker bare celler over, til venstre og diagonalt over til venstre.")}</p>
+              <p className="rule">{rt("$c[i,j] = \\begin{cases} 0 & \\text{hvis } i = 0 \\text{ eller } j = 0 \\\\ c[i-1,j-1] + 1 & \\text{hvis } x_i = y_j \\\\ \\max\\{c[i-1,j],\\, c[i,j-1]\\} & \\text{hvis } x_i \\ne y_j \\end{cases}$")}</p>
+            </Def>
+            <LcsRegelFig />
             <Eks tittel="Hvorfor rekurrensen er riktig (Z4)">
               <p>Hvis X[i] = Y[j], finnes det en LCS som slutter med dette paret. Ellers kan vi legge det til og få en lengre felles delsekvens. Resten er da en LCS av X[1..i−1] og Y[1..j−1].</p>
               <p>Hvis X[i] ≠ Y[j], kan en LCS ikke bruke begge som siste tegn. Den bruker enten ikke X[i], og er da en LCS av X[1..i−1] og Y[1..j]. Eller den bruker ikke Y[j], og er da en LCS av X[1..i] og Y[1..j−1]. Vi tar den største av de to. Dette er optimal delstruktur (CLRS, teorem 14.1).</p>
             </Eks>
-            <h3>Tabellen (F8)</h3>
-            <AlgIntro
-              hva="LCS-LENGTH fyller tabellen c, og b viser hvilken vei verdien kom fra."
-              hvorfor="Den finner lengden i tid Θ(mn), fordi hver celle gjør konstant arbeid."
-              input="To tekster X og Y, med lengdene m = 4 og n = 5."
-              parametre="i og j er rad og kolonne."
-              returnerer="Tabellene c og b. Lengden står i c[m, n] = 3."
-              endrer="Ingen av inputsekvensene."
-            />
+            <h3>Tabellen</h3>
+            <p><b>LCS-LENGTH</b> fyller c og b rad for rad. Lengden står til slutt i c[m, n].</p>
             <SimLCSLength />
-            <h3>Hent ut løsningen (F5)</h3>
-            <p>Pilene b peker tilbake til cellen verdien kom fra: ↖ til diagonalen, ↑ til cellen over og ← til cellen til venstre. Følg pilene fra nederst til høyre. Når pilen er ↖, er tegnet med i løsningen. PRINT-LCS bruker O(m + n) tid, fordi i eller j minker i hvert steg.</p>
+            <h3>Hent ut løsningen</h3>
+            <p><b>PRINT-LCS</b> følger pilene b fra nederst til høyre. Hver ↖ gir et tegn i løsningen.</p>
             <SimPrintLCS />
+            <h3>Kjøretid</h3>
+            <table className="tab">
+              <thead><tr><th>Algoritme</th><th>Kjøretid</th></tr></thead>
+              <tbody>
+                <tr><td><b>LCS-LENGTH</b></td><td>{rt("$\\Theta(mn)$")}</td></tr>
+                <tr><td><b>PRINT-LCS</b></td><td>{rt("$O(m + n)$")}</td></tr>
+              </tbody>
+            </table>
             <ExamSection ids={["e25d-5", "e24d-20"]} />
           </div>
         );
