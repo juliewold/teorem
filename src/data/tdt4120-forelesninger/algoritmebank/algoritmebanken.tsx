@@ -321,7 +321,13 @@ export function AlgPseudo({ it }) {
   );
 }
 
-export const ALG_ALL = ALG_BANK.flatMap(c => c.items.map(it => ({ ...it, cat: c.cat, slug: algSlug(it.n) })));
+// Lenker som allerede finnes (#/alg/<slug>) beholdes når navnet endres til forelesningens notasjon.
+const SLUG_BEHOLDT = {
+  "Stavkapping med memoisering (CUT-ROD′)": "stavkapping-med-memoisering-func",
+  "Knapsack(n, W), rekursiv": "knapsack-rekursiv",
+  "Hent ut gjenstandene (HENT-UT)": "hent-ut-gjenstandene-0-1-ryggsekk",
+};
+export const ALG_ALL = ALG_BANK.flatMap(c => c.items.map(it => ({ ...it, cat: c.cat, slug: SLUG_BEHOLDT[it.n] ?? algSlug(it.n) })));
 
 const STOTTE = "Støttestoff";
 const ALG_GROUPS = [
