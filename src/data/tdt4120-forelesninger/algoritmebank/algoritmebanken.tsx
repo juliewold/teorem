@@ -24,7 +24,7 @@ import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, S
 import { GrafNabo } from "../forelesning-08/lec8";
 import { VCODE8 } from "../forelesning-08/lec8-farger";
 import { colorWin } from "../forelesning-01/lec1-mac-kode";
-import { BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild } from "../forelesning-10/lec10-sim";
+import { INIT_CODE, BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild } from "../forelesning-10/lec10-sim";
 import { RELAX_CODE, SimRelax } from "../forelesning-10/lec10-relax-sim";
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } from "../forelesning-11/lec11-sim";
 import { FF_CODE, SimBipMatch, SimEdmondsKarp, SimFF, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
@@ -170,7 +170,7 @@ export const ALG_BANK = [
     { n: "Dijkstra", l: "10", d: "Korteste vei fra én node når alle kanter har ikke-negative vekter. Tar ut noden med lavest d fra Q, og relakserer kantene fra den.", pseudo: () => DJ_CODE, simRef: () => SimDijkstra, },
     { n: "Bellman-Ford", l: "10", d: "Korteste vei fra én node, også med negative kantvekter. Går gjennom alle kantene |V| − 1 ganger, og sjekker en ekstra runde for negative sykler.", pseudo: () => BF_CODE, simRef: () => SimBellmanFord, },
     { n: "DAG-Shortest-Paths", l: "10", d: "Korteste vei i en rettet asyklisk graf, ved å gå gjennom noder i topologisk rekkefølge. Hver kant behandles bare én gang.", pseudo: () => DAG_CODE, simRef: () => SimDag, },
-    { n: "Initialize-Single-Source", l: "10", d: "Setter startverdiene for avstander og forgjengere.", pseudo: slideCode("Initialize-Single-Source(G, s)", ["for each vertex v ∈ G.V", "  v.d = ∞", "  v.π = NIL", "s.d = 0"]) },
+    { n: "Initialize-Single-Source", l: "10", d: "Setter startverdiene for avstander og forgjengere.", pseudo: () => INIT_CODE },
     { n: "RELAX", l: "10", d: "Sjekker én kant u → v, og oppdaterer d[v] og π[v] hvis det finnes en kortere vei. Alle algoritmene bruker den.", pseudo: () => RELAX_CODE, simRef: () => SimRelax, },
     { n: "PRINT-PATH (sti fra π)", l: "10", d: "Skriver ut korteste vei fra s til v ved å følge forgjengerne π bakover, og snu rekkefølgen.", pseudo: () => PATH_CODE, simRef: () => SimPathRebuild, }
   ] },

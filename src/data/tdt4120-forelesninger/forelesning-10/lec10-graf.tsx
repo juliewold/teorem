@@ -1,6 +1,6 @@
 // @ts-nocheck
 // Forelesning 10: grafkomponenten G10. Nodene er faste. Kantene er rette linjer, og antiparallelle kanter (u → v og v → u)
-// forskyves i hver sin retning, så de ikke ligger oppå hverandre. Alle etiketter (vekter, d og π) plasseres etter poeng:
+// forskyves i hver sin retning, så de ikke ligger oppå hverandre. Alle etiketter (vekter, nodenavn og π) plasseres etter poeng:
 // de velges der de krysser færrest kanter, noder og andre etiketter. Ingen etikett ligger oppå en pil eller en node.
 import * as React from "react";
 import { EDGE10, STATE10, VCOL10 } from "./lec10-farger";
@@ -54,9 +54,9 @@ function placeWeights(nodes, geo, r, labelBoxes = []) {
   return out;
 }
 
-// Plasserer d- og π-etiketter rundt hver node. Fire posisjoner (over, høyre, venstre, under). Ringen rundt en node
+// Plasserer node- og π-etiketter rundt hver node. Fire posisjoner (over, høyre, venstre, under). Ringen rundt en node
 // reserveres plass. Den beste er den som krysser færrest kanter, noder, vektetiketter og andre etiketter.
-function placeNodeLabels(nodes, geo, weights, W, H, r, fs = 14) {
+function placeNodeLabels(nodes, geo, weights, W, H, r, showD, showPi, fs = 14) {
   const ringR = r + 12;
   const boxes = [];
   const segHit = (bx) => geo.some(g => {
@@ -73,7 +73,6 @@ function placeNodeLabels(nodes, geo, weights, W, H, r, fs = 14) {
     const nx = Math.max(bx.l, Math.min(m.x, bx.r)), ny = Math.max(bx.t, Math.min(m.y, bx.b));
     return Math.hypot(nx - m.x, ny - m.y) < r + 4;
   });
-  const ownHit = (bx, n) => { const nx = Math.max(bx.l, Math.min(n.x, bx.r)), ny = Math.max(bx.t, Math.min(n.y, bx.b)); return Math.hypot(nx - n.x, ny - n.y) < ringR + 2; };
   const place = (n, text) => {
     const cands = [
       { x: n.x, y: n.y - ringR - 2, anchor: "middle" },
@@ -91,7 +90,6 @@ function placeNodeLabels(nodes, geo, weights, W, H, r, fs = 14) {
       let pen = (ci < 4 ? ci * 3 : 6 + (ci - 4) * 2);
       if (bx.l < 0 || bx.r > W || bx.t < 0 || bx.b > H) pen += 1000;
       if (nodeHit(bx, n)) pen += 500;
-      if (ownHit(bx, n) && ci !== 0) pen += 0;
       if (segHit(bx)) pen += 300;
       if (wHit(bx)) pen += 250;
       boxes.forEach(p => { if (!(bx.r < p.l || bx.l > p.r || bx.b < p.t || bx.t > p.b)) pen += 400; });
@@ -101,11 +99,11 @@ function placeNodeLabels(nodes, geo, weights, W, H, r, fs = 14) {
     return { x: best.x, y: best.y, anchor: best.anchor };
   };
   const out = {};
-  nodes.forEach(n => { out[n.id] = { d: null, pi: null }; });
+  nodes.forEach(n => { out[n.id] = { name: null, pi: null }; });
   // boksene til etikettene, så vektetikettene kan unngå dem
   const boxesOut = boxes;
-  nodes.forEach(n => { if (n.d !== undefined) out[n.id].d = place(n, "d=" + dd(n.d)); });
-  nodes.forEach(n => { if (n.pi !== undefined && n.pi !== null) out[n.id].pi = place(n, "π=" + n.pi); });
+  nodes.forEach(n => { if (showD) out[n.id].name = place(n, n.id); });
+  nodes.forEach(n => { if (showPi && n.pi !== undefined && n.pi !== null) out[n.id].pi = place(n, "π=" + n.pi); });
   Object.defineProperty(out, "__boxes", { value: boxesOut, enumerable: false });
   return out;
 }
@@ -128,10 +126,10 @@ export function G10({ nodes, edges, W = 340, H = 270, showD = true, showPi = tru
   });
   // Nodeetiketter plasseres først. Vektetikettene unngår deretter boksene deres.
   // To runder: først etiketter og vekter uten hverandre, så etiketter som unngår vektene, og til slutt vekter som unngår etikettene.
-  let labels = (showD || showPi) ? placeNodeLabels(nodes, geo, [], W, H, r) : {};
+  let labels = (showD || showPi) ? placeNodeLabels(nodes, geo, [], W, H, r, showD, showPi) : {};
   let weights = placeWeights(nodes, geo, r, labels.__boxes || []);
   if (showD || showPi) {
-    labels = placeNodeLabels(nodes, geo, weights, W, H, r);
+    labels = placeNodeLabels(nodes, geo, weights, W, H, r, showD, showPi);
     weights = placeWeights(nodes, geo, r, labels.__boxes || []);
   }
   const sty = {
@@ -140,7 +138,8 @@ export function G10({ nodes, edges, W = 340, H = 270, showD = true, showPi = tru
     plain: { stroke: EDGE10.plain, width: 2.2, dash: null, marker: "plain" },
     rej: { stroke: EDGE10.rej, width: 2, dash: "6 4", marker: "plain" }
   };
-  const mk = k => uid + "-" + k;
+  const instanceId = React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const mk = k => uid + "-" + instanceId + "-" + k;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: Math.round(W * 1.3), height: "auto", display: "block", margin: "0 auto", overflow: "visible" }} role="img" aria-label="Graf">
       <defs>
@@ -171,9 +170,9 @@ export function G10({ nodes, edges, W = 340, H = 270, showD = true, showPi = tru
             {n.ringV && <circle cx={n.x} cy={n.y} r={r + 12} fill="none" strokeWidth="2.5" strokeDasharray="4 3" style={{ stroke: VCOL10.v }} />}
             {n.ringU && <circle cx={n.x} cy={n.y} r={r + 7} fill="none" strokeWidth="3" strokeDasharray="5 3" style={{ stroke: VCOL10.u }} />}
             <circle cx={n.x} cy={n.y} r={r} strokeWidth="2.5" style={{ fill: st.fill, fillOpacity: st.op, stroke: st.stroke }} />
-            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="900" style={{ fill: st.text }}>{n.id}</text>
-            {showD && labels[n.id] && labels[n.id].d && (
-              <text x={labels[n.id].d.x} y={labels[n.id].d.y} textAnchor={labels[n.id].d.anchor} fontSize="14" fontWeight="800" style={{ fill: VCOL10.d, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>{"d=" + dd(n.d)}</text>
+            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="900" style={{ fill: st.text }}>{showD ? (n.d === undefined ? "–" : dd(n.d)) : n.id}</text>
+            {showD && labels[n.id] && labels[n.id].name && (
+              <text x={labels[n.id].name.x} y={labels[n.id].name.y} textAnchor={labels[n.id].name.anchor} fontSize="14" fontWeight="800" style={{ fill: "var(--fg)", paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>{n.id}</text>
             )}
             {showPi && labels[n.id] && labels[n.id].pi && (
               <text x={labels[n.id].pi.x} y={labels[n.id].pi.y} textAnchor={labels[n.id].pi.anchor} fontSize="14" fontWeight="800" style={{ fill: VCOL10["π"], paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>{"π=" + n.pi}</text>

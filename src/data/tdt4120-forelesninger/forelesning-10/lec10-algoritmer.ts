@@ -6,8 +6,8 @@
 
 export const INF = Infinity;
 
-// Graf A: den felles grafen for Bellman-Ford, DAG-Shortest-Paths og Dijkstra med negative kanter.
-// Den har to negative kanter, t → z (−4) og x → t (−2), og en sykel mellom t, x og y, men ingen negativ sykel.
+// Graf A: Bellman-Ford-eksemplet i CLRS, figur 22.4.
+// Den har tre negative kanter: t → z (−4), x → t (−2) og y → x (−3), og en sykel mellom t, x og y, men ingen negativ sykel.
 // Kantene er i samme rekkefølge som i CLRS 22.4.
 export const GRAPH_A = {
   V: ["s", "t", "x", "y", "z"],
@@ -141,9 +141,9 @@ export function topoSort(G) {
 }
 
 export function traceDAG(G, s) {
-  const st = initState(G, s);
   const order = topoSort(G);
-  const F = [frame(st, { line: [1], phase: "Topologisk sortering", topo: order, banner: "Topologisk sortering" })];
+  const F = [frame({ d: {}, pi: {} }, { line: [1], phase: "Topologisk sortering", topo: order, banner: "Topologisk sortering" })];
+  const st = initState(G, s);
   F.push(frame(st, { line: [2], phase: "Initialisering", topo: order, banner: "Initialize-Single-Source", done: [] }));
   const done = [];
   order.forEach(u => {
@@ -181,7 +181,7 @@ export function traceDijkstra(G, s) {
       const w = wOf(G, u, v);
       const inQ = Q.includes(v);
       const r = relax(st, u, v, w);
-      F.push(frame(st, { line: r.updated ? [9, 10, 11, 12] : [9, 10], u, v, w, ...r, inQ, phase: "Ta ut " + u, Q: [...Q], S: [...S] }));
+      F.push(frame(st, { line: r.updated && inQ ? [9, 10, 11, 12] : [9, 10, 11], u, v, w, ...r, inQ, phase: "Ta ut " + u, Q: [...Q], S: [...S] }));
     });
   }
   F.push(frame(st, { line: [], phase: "Ferdig", Q: [], S: [...S], banner: "Ferdig" }));
