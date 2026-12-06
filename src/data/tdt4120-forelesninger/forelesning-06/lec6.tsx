@@ -206,7 +206,7 @@ export const LECTURE6 = {
               <tbody>
                 <tr><td><b>Knapsack, uten lagring</b></td><td>{rt("eksponentiell")}</td><td>{rt("to kall per gjenstand, og like kall gjentas")}</td></tr>
                 <tr><td><b>Knapsack′</b></td><td>{rt("$\\Theta(nW)$")}</td><td>{rt("fyller $n \\cdot (W+1)$ celler")}</td></tr>
-                <tr><td><b>HENT-UT</b></td><td>{rt("$O(n)$")}</td><td>{rt("én rad opp per steg")}</td></tr>
+                <tr><td><b>HENT-UT</b></td><td>{rt("$\\Theta(n)$")}</td><td>{rt("én rad opp per steg")}</td></tr>
               </tbody>
             </table>
             <p>{rt("$\\Theta(nW)$ er pseudopolynomisk. $W$ er et tall i input, og bitlengden er $m \\approx \\lg W$. Når $W$ kan være $2^m$, er tiden eksponentiell i $m$. Hvis $W$ er polynomisk i $n$, er tiden polynomisk. Ryggsekkproblemet er NP-hardt.")}</p>
@@ -228,7 +228,7 @@ export const LECTURE6 = {
         return (
           <div>
             <div className="rule"><b>Hva øvingen handler om:</b> {rt("Oppgavene er fra øving 6, og hører til forelesning 6. Løsningene følger lf-06.")}</div>
-            <div className="warn"><b>Ikke med her:</b> {rt("refleksjon (oppgave 1), kodeoppgaver som krever innlevering (7, 15, 16, 23), og oppgavene 20–22 og 24. De er grådige algoritmer, eller de krever utledning som hører til andre forelesninger.")}</div>
+            <div className="warn"><b>Ikke med her:</b> {rt("refleksjon (oppgave 1), kodeoppgaver som krever innlevering (7, 15, 16, 23), oppgave 24 (den viser til eksamensløsninger og CLRS), og oppgavene 20–22. Oppgave 20 er grådig (forelesning 7). Oppgave 21 og 22 gjelder ubegrenset og begrenset ryggsekk, som ikke er en del av F9.")}</div>
             <ExamSection title="Øvingsoppgaver til forelesning 6" ids={["o6-2", "o6-3", "o6-4", "o6-5", "o6-6", "o6-8", "o6-9", "o6-10", "o6-11", "o6-12", "o6-13", "o6-14", "o6-17", "o6-18", "o6-19"]} />
           </div>
         );
@@ -239,7 +239,7 @@ export const LECTURE6 = {
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <h3>Begrepene</h3>
-            <table className="tab">
+            <table className="tab repet">
               <thead><tr><th>Begrep</th><th>Betydning</th></tr></thead>
               <tbody>
                 <tr><td><b>Delinstansgraf</b></td><td>{rt("En node per delinstans, og piler til delinstansene den bruker. Ingen sykler.")}</td></tr>
@@ -250,24 +250,56 @@ export const LECTURE6 = {
                 <tr><td><b>Delsekvens</b></td><td>{rt("Tegn i samme rekkefølge, men ikke nødvendigvis etter hverandre.")}</td></tr>
               </tbody>
             </table>
-            <h3>Algoritmer</h3>
-            <table className="tab">
-              <thead><tr><th>Problem</th><th>Kjøretid</th><th>Celle</th></tr></thead>
+            <h3>Læringsmålene F1–F9</h3>
+            <table className="tab repet">
+              <thead><tr><th>Mål</th><th>Du må kunne</th><th>Tema</th></tr></thead>
               <tbody>
-                <tr><td><b>Stavkapping, med lagring</b></td><td>{rt("$\\Theta(n^2)$")}</td><td>{rt("$r[j] = \\max_i(p_i + r[j - i])$")}</td></tr>
-                <tr><td><b>LCS-LENGTH</b></td><td>{rt("$\\Theta(mn)$")}</td><td>{rt("$c[i, j]$: prefiks av X og Y")}</td></tr>
-                <tr><td><b>Knapsack′</b></td><td>{rt("$\\Theta(nW)$")}</td><td>{rt("$K[i, j]$: de $i$ første gjenstandene og kapasitet $j$")}</td></tr>
+                <tr><td><b>F1</b> Delinstansgraf</td><td>Tegne grafen. En pil fra A til B betyr at A trenger B. Grafen er en DAG.</td><td style={{ whiteSpace: "nowrap" }}>1, 2, 3</td></tr>
+                <tr><td><b>F2</b> Designmetoden</td><td>Karakterisere en optimal løsning, definere rekurrensen, beregne og konstruere løsningen.</td><td style={{ whiteSpace: "nowrap" }}>3, 7</td></tr>
+                <tr><td><b>F3</b> Memoisering</td><td>Top-down med cache: slå opp før du regner ut.</td><td style={{ whiteSpace: "nowrap" }}>2, 3</td></tr>
+                <tr><td><b>F4</b> Bottom-up</td><td>Fylle tabellen i rekkefølge, slik at delinstansene er klare før de brukes.</td><td style={{ whiteSpace: "nowrap" }}>2, 3</td></tr>
+                <tr><td><b>F5</b> Rekonstruksjon</td><td>{rt("Hente ut løsningen fra lagrede valg: $s$, pilene $b$ og $K$.")}</td><td style={{ whiteSpace: "nowrap" }}>2, 4, 5</td></tr>
+                <tr><td><b>F6</b> Optimal delstruktur</td><td>Sette sammen optimale delløsninger til en optimal løsning.</td><td style={{ whiteSpace: "nowrap" }}>1</td></tr>
+                <tr><td><b>F7</b> Overlapp</td><td>Samme delinstans trengs flere ganger, så svaret lagres.</td><td style={{ whiteSpace: "nowrap" }}>2, 3</td></tr>
+                <tr><td><b>F8</b> Stavkapping og LCS</td><td>Rekurrens, tabell og kjøretid for begge.</td><td style={{ whiteSpace: "nowrap" }}>2, 4</td></tr>
+                <tr><td><b>F9</b> Binært ryggsekkproblem</td><td>{rt("Knapsack og Knapsack′, og at $\\Theta(nW)$ er pseudopolynomisk.")}</td><td style={{ whiteSpace: "nowrap" }}>5</td></tr>
               </tbody>
             </table>
-            <div className="small muted">{rt("$\\Theta(nW)$ er pseudopolynomisk. Ryggsekkproblemet er NP-hardt.")}</div>
-            <p>{rt("Med ferdige tabeller: stavbiter med $s$ i $O(n)$, LCS med pilene i $O(m+n)$ og gjenstander fra $K$ i $\\Theta(n)$.")}</p>
-            <p>Fremgangsmåten for å løse en DP-oppgave står i tema 3 under designmetoden (F2).</p>
+            <h3>Z-målene som gjelder DP</h3>
+            <table className="tab repet">
+              <thead><tr><th>Mål</th><th>Hva du må kunne</th></tr></thead>
+              <tbody>
+                <tr><td><b>Z1, Z9, Z10</b></td><td>Problemet, input og output for stavkapping, LCS og ryggsekk.</td></tr>
+                <tr><td><b>Z2</b></td><td>Tilleggskravet: optimal delstruktur og overlappende delinstanser (F6, F7).</td></tr>
+                <tr><td><b>Z3</b></td><td>Utføre algoritmen trinn for trinn og fylle tabellen.</td></tr>
+                <tr><td><b>Z4</b> (prioritert)</td><td>Korrektheten: induksjon for rekurrensen, og cut-and-paste for optimal delstruktur.</td></tr>
+                <tr><td><b>Z5</b></td><td>Styrker og svakheter: DP mot grådig (ryggsekk) og mot splitt og hersk (tema 3).</td></tr>
+                <tr><td><b>Z6</b></td><td>{rt("Kjøretidene $\\Theta(n^2)$, $\\Theta(mn)$ og $\\Theta(nW)$, og utregningen av dem.")}</td></tr>
+              </tbody>
+            </table>
+            <h3>Algoritmer</h3>
+            <table className="tab repet">
+              <thead><tr><th>Algoritme</th><th>Tabell</th><th>Kjøretid</th><th>Utskrift</th></tr></thead>
+              <tbody>
+                <tr><td><b>Stavkapping, rekursiv</b></td><td>ingen</td><td>{rt("$\\Theta(2^n)$")}</td><td>–</td></tr>
+                <tr><td><b>Stavkapping, med memoisering</b></td><td>{rt("$r[j]$")}</td><td>{rt("$\\Theta(n^2)$")}</td><td>–</td></tr>
+                <tr><td><b>Stavkapping, bottom-up</b></td><td>{rt("$r[j]$ og $s[j]$")}</td><td>{rt("$\\Theta(n^2)$")}</td><td>{rt("PRINT-CUT-ROD-SOLUTION, $\\Theta(n)$")}</td></tr>
+                <tr><td><b>LCS-LENGTH</b></td><td>{rt("$c[i,j]$ og $b[i,j]$")}</td><td>{rt("$\\Theta(mn)$")}</td><td>{rt("PRINT-LCS, $O(m+n)$")}</td></tr>
+                <tr><td><b>Knapsack′</b></td><td>{rt("$K[i,j]$")}</td><td>{rt("$\\Theta(nW)$")}</td><td>{rt("HENT-UT, $\\Theta(n)$")}</td></tr>
+              </tbody>
+            </table>
+            <div className="small muted">{rt("$\\Theta(nW)$ er pseudopolynomisk, fordi $W$ er et tall i input. Ryggsekkproblemet er NP-hardt.")}</div>
             <h3>Feller</h3>
-            <div className="small" style={{ lineHeight: 1.9 }}>
-              <div>{rt("For lengste enkle vei er endepunktene alene ikke nok: delløsningene kan bruke de samme nodene.")}</div>
-              <div>{rt("LCS handler om delsekvenser, ikke delstrenger.")}</div>
-              <div>{rt("Memoisering sparer arbeid når flere grener når samme delinstans.")}</div>
-            </div>
+            <table className="tab repet">
+              <thead><tr><th>Feil</th><th>Riktig</th></tr></thead>
+              <tbody>
+                <tr><td>Endepunktene er nok for lengste enkle vei</td><td>Delveiene kan bruke de samme nodene, så tilstanden må si hvilke som er brukt (tema 1).</td></tr>
+                <tr><td>LCS handler om delstrenger</td><td>LCS handler om delsekvenser: tegnene står i rekkefølge, men kan ha hull (tema 4).</td></tr>
+                <tr><td>Memoisering hjelper i splitt og hersk</td><td>Delinstansene er disjunkte, så ingen løses to ganger, og memoisering gir ingen gevinst (tema 3).</td></tr>
+                <tr><td>Memoisering er alltid raskere</td><td>Den sparer bare arbeid når delinstanser gjentas (tema 3, øving 6 oppgave 10–11).</td></tr>
+                <tr><td>Grådig fungerer for 0-1 ryggsekk</td><td>Det gjelder bare den kontinuerlige varianten. For 0-1 må vi bruke DP (tema 5).</td></tr>
+              </tbody>
+            </table>
             <ExamSection ids={["e23a-16", "e25d-19"]} />
           </div>
         );

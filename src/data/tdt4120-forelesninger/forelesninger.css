@@ -781,6 +781,10 @@ table.c11-tab { width: 100%; }
 .fl-root table.tab.rek3 { display: table; overflow: visible; width: 100%; }
 .fl-root table.tab.rek3 th, .fl-root table.tab.rek3 td { white-space: normal; vertical-align: top; }
 
+/* Forelesning 6, eksamensrepetisjon: tabellene bryter tekst i cellene, og står innenfor sidebredden. */
+.fl-root table.tab.repet { display: table; overflow: visible; width: 100%; }
+.fl-root table.tab.repet th, .fl-root table.tab.repet td { white-space: normal; vertical-align: top; }
+
 /* Matematikk i forelesning 3 i mørk modus. Fargene i MK (lec3-splitt-og-hersk-farger.tsx) er mellomtoner som er for mørke
    på mørk bakgrunn. KaTeX skriver fargen som rgb(...), og her byttes den til en lysere variant. Kun forelesning 3 påvirkes. */
 @media (prefers-color-scheme: dark) {
