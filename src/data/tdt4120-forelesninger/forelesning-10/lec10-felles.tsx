@@ -6,9 +6,10 @@ import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { useSteps } from "../shared/felles-algoritmefigurer";
-import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel10, YellowBox10, VCODE10, WIN10, EDGE10, STATE10, lt10, VCOL10 } from "./lec10-farger";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+
+import { dd } from "./lec10-graf";
 
 export { G10, R10, dd, wt } from "./lec10-graf";
 
@@ -25,7 +26,7 @@ export function SimIntro10({ problem, input, resultat }) {
 
 // Felles ramme for simuleringene i forelesning 10.
 // steps: [{ line, phase, banner, what, vars: [[navn, verdi]] }]. figure(st) returnerer SVG for steget.
-export function Sim10({ steps, code, title, macTitle, figure, figW = 380, figH = 310, maxScale = 1.2, minYellow = 90, lineFor = null, extra = null }) {
+export function Sim10({ steps, code, title, macTitle, figure, minYellow = 90, lineFor = null, extra = null, nodeIds = null }) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
@@ -38,8 +39,8 @@ export function Sim10({ steps, code, title, macTitle, figure, figW = 380, figH =
   const nextRound = roundIdx.find(k => k > cur) ?? null;
   const prevRound = [...roundIdx].reverse().find(k => k < cur) ?? 0;
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <style>{`.sim10-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:14px;align-items:start}@media (max-width:820px){.sim10-grid{grid-template-columns:minmax(0,1fr)}}`}</style>
+    <section data-sim="1" style={{ containerType: "inline-size", border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
+      <style>{`.sim10-grid,.sim10-figure-values{display:grid;gap:12px;align-items:start;grid-template-columns:minmax(0,1fr)}.sim10-values{margin:auto;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;text-align:center}.sim10-values th,.sim10-values td{padding:3px 7px;border-bottom:1px solid var(--line)}@container (min-width:720px){.sim10-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}@container (min-width:940px){.sim10-figure-values{grid-template-columns:minmax(0,1fr) auto}}`}</style>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
         <b style={{ fontSize: 16 }}>{title}</b>
         <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
@@ -47,7 +48,17 @@ export function Sim10({ steps, code, title, macTitle, figure, figW = 380, figH =
       {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 800, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
       <div className="sim10-grid" style={{ marginTop: 6 }}>
         <div style={{ minWidth: 0 }}>
-          <FitFig w={figW} h={figH} maxScale={maxScale}>{figure(st, cur)}</FitFig>
+          <div className="sim10-figure-values">
+            <div style={{ minWidth: 0 }}>{figure(st, cur)}</div>
+            {nodeIds && <table className="sim10-values" aria-label="Avstander og forgjengere">
+              <thead><tr><th scope="col">Node</th><th scope="col">d</th><th scope="col">π</th></tr></thead>
+              <tbody>{nodeIds.map(id => <tr key={id} style={{ background: id === st.f.v || id === st.f.u ? "var(--line)" : undefined }}>
+                <th scope="row">{id}</th>
+                <td>{st.f.d[id] === undefined ? "–" : dd(st.f.d[id])}</td>
+                <td>{st.f.pi[id] === undefined ? "–" : st.f.pi[id] ?? "NIL"}</td>
+              </tr>)}</tbody>
+            </table>}
+          </div>
           {extra && <ReservertHoyde steg={steps} st={st} vis={s => <div style={{ marginTop: 6 }}>{extra(s, steps.indexOf(s))}</div>} />}
         </div>
         <div style={{ minWidth: 0 }}>

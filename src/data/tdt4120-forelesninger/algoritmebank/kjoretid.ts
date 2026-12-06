@@ -168,10 +168,11 @@ const KT: Record<string, string[][]> = {
     ["Lineært valg", "$\\Theta(V^2)$", "I en enkel graf med nabolister skanner hvert av $V$ uttak gjenværende nøkler. De $E=O(V^2)$ kantene skannes én gang. Nabomatrise gir også $\\Theta(V^2)$."],
   ],
   "Bellman-Ford": [
-    ["Faste runder", "$\\Theta(V+VE)$", "Initialiser $V$ noder, kjør $V-1$ runder over kantlista og avslutt med en kontrollrunde som kan avbrytes ved treff. For $E\\ge1$ er dette $\\Theta(VE)$."],
+    ["Nabolister", "$O(V^2+VE)$", "CLRS 4, s. 613. Hver runde går gjennom alle nabolistene. Når $E=\\Omega(V)$, er grensen $O(VE)$."],
+    ["Kantliste, faste runder", "$\\Theta(V+VE)$", "Utledet. Initialiser $V$ noder, kjør $V-1$ runder over kantlista og avslutt med en kontrollrunde som kan avbrytes ved treff. For $E\\ge1$ er dette $\\Theta(VE)$."],
   ],
   "DAG-Shortest-Paths": [
-    ["Alle tilfeller", "$\\Theta(V + E)$", "topologisk sortering, og én RELAX per kant"]],
+    ["Nabolister", "$\\Theta(V+E)$", "CLRS 4, s. 617. Topologisk sortering og én RELAX per kant."]],
   "Initialize-Single-Source": [
     ["Alle tilfeller", "$\\Theta(V)$", "To felt initialiseres per node, før kildens avstand settes til 0."]],
   "RELAX": [

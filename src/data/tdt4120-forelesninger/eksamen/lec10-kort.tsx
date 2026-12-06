@@ -30,7 +30,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     ],
     steps: [
       "Hver iterasjon relaxer alle kantene én gang, så én iterasjon koster Θ(E).",
-      "Første iterasjon setter avstandene riktig. Andre iterasjon endrer ingenting, og da stopper algoritmen. Det blir to iterasjoner, og det er fortsatt Θ(E).",
+      "I beste fall setter første runde alle avstandene riktig. En eventuell neste runde finner da ingen endring. Et konstant antall gjennomganger gir Θ(E).",
       "Initialiseringen koster Θ(V), så totalt blir det Θ(V + E). [[green:Siden alle nodene kan nås, er E ≥ V − 1, så det blir Θ(E).]]"
     ],
     thinking: ["Hvor mange iterasjoner trenger vi i beste tilfelle, og hva koster én iterasjon?"],
@@ -550,7 +550,7 @@ export const OVING_KORT_FOR_F10 = [
     id: "o10-11", lecture: 10, theme: 7, practice: true, multi: true, ovNo: "10", oppg: 11, year: 2026, term: "øving 10", support: false,
     title: "Dag-Shortest-Paths mot Dijkstra", source: SRC_O10,
     text: ["Dag-Shortest-Paths krever at grafen er rettet og asyklisk. Dijkstra krever ikke dette. Hva er likevel fordeler med å bruke Dag-Shortest-Paths? Anta at vi bruker Dijkstra med Fibonacci-haug."],
-    note: "Løsningsforslaget godtar at påstanden om |E| = o(V lg V) er riktig, men gjelder bare dette tilfellet. Den første påstanden er feil.",
+    note: "Fasiten og utledningen i løsningsforslaget bruker Dijkstra med Fibonacci-haug. Resultatet gjelder sammenligningen av verste fall på grafer med |E| = o(V lg V).",
     options: [
       { t: "Dag-Shortest-Paths har bedre asymptotisk tidskompleksitet enn Dijkstra i verste tilfelle uansett hva |E| er.", ok: false },
       { t: "Dag-Shortest-Paths har bedre asymptotisk tidskompleksitet enn Dijkstra i verste tilfelle om |E| = o(V lg V).", ok: true },

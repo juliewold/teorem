@@ -95,7 +95,7 @@ function relaxFigure(st) {
     const kind = f.u === a && f.v === b ? "cur" : f.pi[b] === a ? "tree" : "plain";
     return { u: a, v: b, w, kind };
   });
-  return <G10 nodes={nodes} edges={edges} W={340} H={270} uid="relax10" />;
+  return <G10 nodes={nodes} edges={edges} W={340} H={270} uid="relax10" showPi={false} />;
 }
 
 export function SimRelax() {
@@ -106,6 +106,7 @@ export function SimRelax() {
       macTitle="RELAX"
       steps={steps}
       code={RELAX_CODE}
+      nodeIds={GRAPH_R.V}
       figure={(st) => relaxFigure(st)}
       extra={(st) => st.cmp ? <Compare {...st.cmp} /> : null}
       minYellow={120}
