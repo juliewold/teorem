@@ -1,50 +1,43 @@
 // @ts-nocheck
-// Forelesning 6: stavkapping med én stav på 4 cm og priser p[1…4] = 1, 5, 8, 9.
-// To simuleringer:
-//  1. CUT-ROD: kalltreet, med valget «uten lagring» eller «med lagring» (cache). Samme kode og samme tall.
-//  2. Bottom-up: tabellen r fylles ut, og til slutt hentes bitene ut med s (CLRS 14.1).
-// Staven er tegnet som én bar med like cm. Et kutt deler baren i to, og regnestykket står under.
-// Pseudokoden er lysarkenes: CUT-ROD (lysark 54–57), FUNC′ (344–347) brukt på CUT-ROD, BOTTOM-UP-CUT-ROD (298–302).
+// Forelesning 6: stavkapping med én stav på 4 cm og priser p[1…4] = 1, 5, 8, 9 (CLRS 4. utg. figur 14.1, forkortet).
+// Fire simuleringer med samme tall:
+//  1. CUT-ROD: vanlig rekursjon. Kalltreet fylles ut i den rekkefølgen algoritmen kaller.
+//  2. MEMOIZED-CUT-ROD: samme kall, men svaret for hver lengde lagres. Lagrede kall slås opp.
+//  3. BOTTOM-UP-CUT-ROD: tabellen r fylles ut fra lengde 1 til 4.
+//  4. EXTENDED-BOTTOM-UP-CUT-ROD og PRINT-CUT-ROD-SOLUTION: tabellen s lagrer første bit, og kuttene hentes ut.
+// Pseudokoden er CLRS 14.1 (CUT-ROD, MEMOIZED-CUT-ROD, BOTTOM-UP-CUT-ROD, EXTENDED-BOTTOM-UP-CUT-ROD, PRINT-CUT-ROD-SOLUTION).
 import * as React from "react";
-import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Sim6 } from "./lec6-felles";
 import { VCOL6 } from "./lec6-farger";
-import { ArrowDefs } from "./lec6-figurer";
+import { ArrowDefs, mk, Cell, Pill } from "./lec6-figurer";
 
 export const P = [0, 1, 5, 8, 9];
 export const N = 4;
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
-const GREEN = VCOL6.r;
-const CUTCOL = VCOL6.i;
-const RESTCOL = VCOL6.n;
 
-// ---------- Pseudokode ----------
+// ---------- Pseudokode (linjenumrene er CLRS sine) ----------
 export const REC_CODE = [
   { hdr: true, t: "CUT-ROD(p, n)" },
   { n: "1", ln: 1, t: "if n == 0" },
   { n: "2", ln: 2, t: "  return 0" },
   { n: "3", ln: 3, t: "q = −∞" },
   { n: "4", ln: 4, t: "for i = 1 to n" },
-  { n: "5", ln: 5, t: "  t = p[i] + CUT-ROD(p, n − i)" },
-  { n: "6", ln: 6, t: "  q = max{q, t}" },
-  { n: "7", ln: 7, t: "return q" }
+  { n: "5", ln: 5, t: "  q = max(q, p[i] + CUT-ROD(p, n − i))" },
+  { n: "6", ln: 6, t: "return q" }
 ];
-// FUNC′ (lysark 344–347): sjekk cache først, regn ut hvis den mangler, lagre, og returner.
-// FUNC er CUT-ROD her. Grunntilfellet n = 0 returneres uten å lagres.
 export const MEMO_CODE = [
-  { hdr: true, t: "CUT-ROD′(p, n)" },
+  { hdr: true, t: "MEMOIZED-CUT-ROD(p, n)" },
   { n: "1", ln: 1, t: "if n in cache" },
   { n: "2", ln: 2, t: "  return cache[n]" },
   { n: "3", ln: 3, t: "if n == 0" },
   { n: "4", ln: 4, t: "  return 0" },
   { n: "5", ln: 5, t: "q = −∞" },
   { n: "6", ln: 6, t: "for i = 1 to n" },
-  { n: "7", ln: 7, t: "  t = p[i] + CUT-ROD′(p, n − i)" },
-  { n: "8", ln: 8, t: "  q = max{q, t}" },
-  { n: "9", ln: 9, t: "cache[n] = q" },
-  { n: "10", ln: 10, t: "return q" }
+  { n: "7", ln: 7, t: "  q = max(q, p[i] + MEMOIZED-CUT-ROD(p, n − i))" },
+  { n: "8", ln: 8, t: "cache[n] = q" },
+  { n: "9", ln: 9, t: "return q" }
 ];
 export const BU_CODE = [
   { hdr: true, t: "BOTTOM-UP-CUT-ROD(p, n)" },
@@ -57,349 +50,305 @@ export const BU_CODE = [
   { n: "7", ln: 7, t: "  r[j] = q" },
   { n: "8", ln: 8, t: "return r[n]" }
 ];
-const EXTENDED_LINES = [
-  "let r[0 : n] and s[1 : n] be new arrays",
-  "r[0] = 0",
-  "for j = 1 to n",
-  "  q = −∞",
-  "  for i = 1 to j",
-  "    if q < p[i] + r[j − i]",
-  "      q = p[i] + r[j − i]",
-  "      s[j] = i",
-  "  r[j] = q",
-  "return r and s",
+export const EXTENDED_CODE = [
+  { hdr: true, t: "EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" },
+  { n: "1", ln: 1, t: "let r[0 : n] and s[1 : n] be new arrays" },
+  { n: "2", ln: 2, t: "r[0] = 0" },
+  { n: "3", ln: 3, t: "for j = 1 to n" },
+  { n: "4", ln: 4, t: "  q = −∞" },
+  { n: "5", ln: 5, t: "  for i = 1 to j" },
+  { n: "6", ln: 6, t: "    if q < p[i] + r[j − i]" },
+  { n: "7", ln: 7, t: "      q = p[i] + r[j − i]" },
+  { n: "8", ln: 8, t: "      s[j] = i" },
+  { n: "9", ln: 9, t: "  r[j] = q" },
+  { n: "10", ln: 10, t: "return r and s" }
 ];
-
 export const PRINT_CODE = [
   { hdr: true, t: "PRINT-CUT-ROD-SOLUTION(p, n)" },
-  { n: "p0", ln: 1, t: "(r, s) = EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" },
-  { n: "p1", ln: 2, t: "while n > 0" },
-  { n: "p2", ln: 3, t: "  print s[n]" },
-  { n: "p3", ln: 4, t: "  n = n − s[n]" }
+  { n: "p1", ln: 1, t: "(r, s) = EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" },
+  { n: "p2", ln: 2, t: "while n > 0" },
+  { n: "p3", ln: 3, t: "  print s[n]" },
+  { n: "p4", ln: 4, t: "  n = n − s[n]" }
 ];
-// Bottom-up og utskrift vises i samme kodevindu: først BOTTOM-UP, så PRINT. Linjene i PRINT har id-er med p.
-const BU_PRINT_CODE = [...BU_CODE, ...PRINT_CODE];
+export const EXT_PRINT_CODE = [...EXTENDED_CODE, ...PRINT_CODE];
 
 export const DESC = {
   n: "staven vi har igjen (cm)",
-  i: "lengden på den første biten vi kutter av",
-  t: "pris for kuttet: p[i] + pris for resten",
-  q: "beste pris så langt",
+  i: "lengden på biten vi vurderer å kutte av først",
+  t: "pris for kuttet: p[i] + verdien av resten",
+  q: "beste verdi så langt",
   r: "r[j]: beste pris for en stav på j cm",
-  s: "s[j]: første bit i beste kutt",
+  s: "s[j]: første bit i en beste løsning for j cm",
   j: "lengden vi regner ut nå"
 };
 
-// ---------- Fasit ----------
-const R = [0];
-const S = [0];
-for (let j = 1; j <= N; j++) {
-  let q = -Infinity, arg = 0;
-  for (let i = 1; i <= j; i++) {
-    const t = P[i] + R[j - i];
-    if (t > q) { q = t; arg = i; }
-  }
-  R[j] = q;
-  S[j] = arg;
-}
-export const RC_FASIT = { r: R, s: S };
-
-// ---------- Kalltreet for CUT-ROD(4): barn i = 1…n gir CUT-ROD(n − i), i rekkefølge ----------
-function byggTre() {
+// ---------- Kalltreet for CUT-ROD(4): ett barn per kuttlengde i = 1…n, i rekkefølge ----------
+function byggFullTre() {
   const nodes = [];
-  const build = (n, depth, parent) => {
+  const build = (n, depth, parent, kutt) => {
     const id = nodes.length;
-    nodes.push({ id, n, depth, parent, kids: [] });
+    nodes.push({ id, n, depth, parent, kutt, kids: [] });
     if (parent !== null) nodes[parent].kids.push(id);
-    if (n > 0) for (let k = 1; k <= n; k++) build(n - k, depth + 1, id);
+    for (let i = 1; i <= n; i++) build(n - i, depth + 1, id, i);
     return id;
   };
-  build(N, 0, null);
+  build(N, 0, null, null);
+  const leaves = nodes.filter(x => x.kids.length === 0).length;
   let leaf = 0;
   const place = (id) => {
     const nd = nodes[id];
-    if (nd.kids.length === 0) { nd.x = 30 + leaf * 62; leaf++; }
+    if (nd.kids.length === 0) { nd.x = 36 + leaf * (628 / Math.max(1, leaves - 1)); leaf++; }
     else { nd.kids.forEach(place); nd.x = nd.kids.reduce((a, k) => a + nodes[k].x, 0) / nd.kids.length; }
-    nd.y = 40 + nd.depth * 50;
+    nd.y = 40 + nd.depth * 72;
   };
   place(0);
   return nodes;
 }
-const TREE = byggTre();
-const EDGES = TREE.filter(nd => nd.parent !== null).map(nd => [nd.parent, nd.id]);
+const TREE = byggFullTre();
 
-// Hendelser. Med cache gir en node som allerede er regnet ut et «hit», og den får ingen barn.
-function hendelser(memo) {
-  const ev = [];
+// Kjør algoritmen og lag ett steg per hendelse. Hvert steg har en kopi av treet og variablene.
+function kjorKalltre(memo) {
+  const steps = [];
   const cache = {};
-  const hitIds = [];
-  const skipped = [];
-  const visit = (id) => {
-    const nd = TREE[id];
-    if (memo && nd.n > 0 && cache[nd.n] !== undefined) {
-      ev.push({ type: "hit", id, n: nd.n, v: cache[nd.n] });
-      hitIds.push(id);
-      TREE.filter(x => x.parent === id).forEach(x => skipped.push(x.id));
-      return cache[nd.n];
+  const val = {};
+  const called = new Set();
+  const hits = new Set();
+  const skip = new Set();
+  let active = null;
+  let calls = 0;
+  const C = memo
+    ? { call: 1, hit: 2, zc: 3, zr: 4, init: 5, loop: 6, cand: 7, store: 8, ret: 9 }
+    : { call: 1, zr: 2, init: 3, loop: 4, cand: 5, ret: 6 };
+  const snap = (line, vars, eq, txt) => {
+    steps.push({ line: String(line), vars, eq, txt, active, val: { ...val }, called: [...called], hits: [...hits], skip: [...skip], calls });
+  };
+  const skipSub = (v) => { TREE[v].kids.forEach(k => { skip.add(k); skipSub(k); }); };
+
+  const kall = (v, forelder) => {
+    const nd = TREE[v];
+    const n = nd.n;
+    calls++;
+    called.add(v);
+    skip.delete(v);
+    active = v;
+    snap(C.call, [["n", n]], `CUT-ROD kalles med n = ${n}`, memo ? "Vi sjekker først om denne lengden allerede er lagret." : "Ingen cache: svaret regnes ut på nytt hver gang kallet skjer.");
+    if (memo && n > 0 && cache[n] !== undefined) {
+      hits.add(v);
+      val[v] = cache[n];
+      snap(C.hit, [["n", n], ["q", cache[n]]], `cache[${n}] = ${cache[n]}`, "Svaret er lagret, så vi slår det opp i stedet for å regne det på nytt. Kallene under denne noden blir ikke gjort.");
+      skipSub(v);
+      active = forelder;
+      return cache[n];
     }
-    ev.push({ type: "call", id, n: nd.n });
-    if (nd.n === 0) { ev.push({ type: "ret", id, n: 0, v: 0, cands: [], best: null }); return 0; }
-    const cands = [];
+    if (n === 0) {
+      val[v] = 0;
+      snap(C.zr, [["n", 0], ["q", 0]], "n = 0: returnerer 0", "Grunntilfellet: en stav på 0 cm er verdt 0.");
+      active = forelder;
+      return 0;
+    }
+    snap(C.init, [["n", n], ["q", "−∞"]], "q = −∞", "Vi har ingen kandidat ennå.");
     let q = -Infinity;
-    for (const kid of nd.kids) {
-      const rv = visit(kid);
-      const i = nd.n - TREE[kid].n;
-      const t = P[i] + rv;
-      cands.push({ i, t, rv });
-      ev.push({ type: "cand", id, n: nd.n, i, t, rv, q: Math.max(q, t) });
+    for (let i = 1; i <= n; i++) {
+      snap(C.loop, [["n", n], ["i", i], ["q", q === -Infinity ? "−∞" : q]], `i = ${i}`, `Vi prøver å kutte av en bit på ${i} cm først. Resten er ${n - i} cm.`);
+      const child = nd.kids[i - 1];
+      const r = kall(child, v);
+      active = v;
+      const t = P[i] + r;
       if (t > q) q = t;
+      snap(C.cand, [["n", n], ["i", i], ["t", t], ["q", q]], `q = max(q, p[${i}] + ${r}) = ${q}`, `Kuttet med bit ${i} cm gir ${P[i]} + ${r} = ${t}. Beste så langt er ${q}.`);
     }
-    const best = cands.reduce((a, b) => (b.t > a.t ? b : a)).i;
-    if (memo) cache[nd.n] = q;
-    ev.push({ type: "ret", id, n: nd.n, v: q, cands, best });
+    val[v] = q;
+    if (memo) {
+      cache[n] = q;
+      snap(C.store, [["n", n], ["q", q]], `cache[${n}] = ${q}`, "Vi lagrer svaret, så neste kall for samme lengde kan slå det opp.");
+    }
+    snap(C.ret, [["n", n], ["q", q]], `returnerer ${q}`, `Beste verdi for en stav på ${n} cm er ${q}.`);
+    active = forelder;
     return q;
   };
-  visit(0);
-  return { ev, cache, hitIds, skipped };
+  kall(0, null);
+  return steps;
 }
 
-// Steg for rekursjon eller cache. Hvert steg har en tilstand for hver node.
-function lagSteg(memo) {
-  const { ev, cache, hitIds, skipped } = hendelser(memo);
-  const out = [];
-  const states = {};
-  const vals = {};
-  ev.forEach(e => {
-    if (e.type === "call") {
-      states[e.id] = e.n === 0 ? "base" : "active";
-      if (e.n === 0) vals[e.id] = 0;
-      out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: [], skipped: [], cache: { ...cache }, active: e.id,
-        stav: { n: e.n, i: null, rest: null, t: null, best: null, rv: null },
-        line: e.n === 0 ? (memo ? 3 : 1) : (memo ? 5 : 3), vars: [["n", e.n]],
-        eq: e.n === 0 ? "n = 0: ingen stav igjen" : `CUT-ROD(p, {{n:${e.n}}}) kalles`,
-        txt: e.n === 0 ? "Grunntilfelle: returnerer 0." : `Staven er {{n:${e.n}}} cm. Vi prøver kutt {{i:1}} til {{i:${e.n}}}.` });
-    } else if (e.type === "hit") {
-      states[e.id] = "hit";
-      vals[e.id] = e.v;
-      out.push({ mode: "memo", tree: { ...states }, vals: { ...vals }, hitIds: hitIds.filter(x => Object.keys(states).map(Number).includes(x)), skipped: [], cache: { ...cache }, active: e.id,
-        stav: { n: e.n, i: null, rest: null, t: null, best: null, rv: null },
-        line: 1, vars: [["n", e.n], ["q", e.v]],
-        eq: `{{n:${e.n}}} er i cachen`, txt: `Det lagrede svaret er {{q:${e.v}}} kr. Ingen nye kall.` });
-    } else if (e.type === "cand") {
-      out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: [], skipped: [], cache: { ...cache }, active: e.id,
-        stav: { n: e.n, i: e.i, rest: e.n - e.i, t: e.t, best: null, rv: e.rv },
-        line: 5, vars: [["n", e.n], ["i", e.i], ["t", e.t], ["q", e.q]],
-        eq: `{{i:${e.i}}}: {{t:${e.t}}} = {{p:${P[e.i]}}} + {{r:${e.rv}}}`,
-        txt: `Kutt {{i:${e.i}}} cm gir {{p:${P[e.i]}}} kr. Resten er verdt {{r:${e.rv}}} kr. Beste til nå: {{q:${e.q}}} kr.` });
-    } else if (e.type === "ret") {
-      states[e.id] = "done";
-      vals[e.id] = e.v;
-      if (e.n === 0) {
-        out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: [], skipped: [], cache: { ...cache }, active: e.id,
-          stav: { n: 0, i: null, rest: null, t: null, best: null, rv: null }, line: memo ? 4 : 2, vars: [], eq: "returnerer 0", txt: "Ingen stav, ingen pris." });
-      } else {
-        out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: [], skipped: [], cache: { ...cache }, active: e.id,
-          stav: { n: e.n, i: e.best, rest: e.n - e.best, t: e.v, best: e.best, rv: null },
-          line: memo ? 10 : 7, vars: [["n", e.n], ["q", e.v]],
-          eq: `{{q:${e.v}}}: beste kutt er {{i:${e.best}}} cm`,
-          txt: `Returnerer {{q:${e.v}}} kr. Kutt {{i:${e.best}}} cm gir den beste prisen.` });
-      }
-    }
-  });
-  out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: memo ? hitIds : [], skipped: memo ? skipped : [], cache: { ...cache }, active: 0,
-    stav: { n: N, i: 2, rest: 2, t: 10, best: 2, rv: 5 }, line: memo ? 10 : 7, vars: [["n", N], ["q", 10]],
-    eq: memo ? `${Object.keys(cache).length} utregninger, ${hitIds.length} oppslag` : `${TREE.length} kall`,
-    txt: memo ? "Hvert delproblem regnes ut én gang. De stiplede nodene ble aldri besøkt." : "Svaret er {{q:10}} kr: kutt {{i:2}} cm og {{i:2}} cm, med {{p:5}} + {{p:5}} = {{q:10}}." });
-  return out;
-}
-const REC_STEG = lagSteg(false);
-const MEMO_STEG = lagSteg(true);
-
-// ---------- Stavfiguren ----------
-// Staven er én bar med n like cm. Et kutt etter i cm deler baren. Under står prisen for den første biten.
-function Stav({ n, i = null, rest = null, t = null, best = null, rv = null, y = 300, unit = 58, x0 = 40 }) {
-  const cells = Array.from({ length: n }, (_, k) => k);
-  const w = unit;
-  const cutX = i !== null ? x0 + i * w : null;
+// Tegn kalltreet. Kall som ikke er gjort ennå er svake. Treff er stiplet. Ferdige kall viser verdien.
+function Tre({ st, width = 700, height = 340 }) {
+  const nodeR = 15;
+  const stil = (v) => {
+    if (st.skip.includes(v)) return { op: 0.2, col: MUTED };
+    if (st.hits.includes(v)) return { op: 1, col: VCOL6.q, dash: true };
+    if (st.active === v) return { op: 1, col: VCOL6.j };
+    if (st.called.includes(v)) return { op: 1, col: VCOL6.n };
+    return { op: 0.25, col: MUTED };
+  };
   return (
-    <g>
-      <text x={x0} y={y - 40} style={{ fontSize: 16, fontWeight: 900, fill: FG }}>Staven: {n} cm</text>
-      {cells.map(k => {
-        const first = i !== null && k < i;
-        const col = first ? CUTCOL : RESTCOL;
+    <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Kalltreet for stavkapping">
+      <ArrowDefs />
+      {TREE.map(nd => nd.parent === null ? null : (
+        <g key={"e" + nd.id}>
+          <line x1={TREE[nd.parent].x} y1={TREE[nd.parent].y + nodeR} x2={nd.x} y2={nd.y - nodeR} style={{ stroke: st.called.includes(nd.id) ? VCOL6.n : "#94a3b8", strokeWidth: 1.8, opacity: stil(nd.id).op }} />
+          <text x={(TREE[nd.parent].x + nd.x) / 2 + 7} y={(TREE[nd.parent].y + nd.y) / 2} style={{ fontSize: 13, fontWeight: 800, fill: MUTED, opacity: stil(nd.id).op }}>{nd.kutt}</text>
+        </g>
+      ))}
+      {TREE.map(nd => {
+        const s = stil(nd.id);
+        const v = st.val[nd.id];
         return (
-          <rect key={k} x={x0 + k * w} y={y} width={w} height={44} style={{ fill: first ? "color-mix(in srgb, var(--v-i) 24%, transparent)" : "color-mix(in srgb, var(--v-z) 16%, transparent)", stroke: i === null ? FG : col, strokeWidth: 2.4 }} />
+          <g key={"n" + nd.id} style={{ opacity: s.op }}>
+            <circle cx={nd.x} cy={nd.y} r={nodeR} style={{ fill: st.active === nd.id ? "color-mix(in srgb, var(--v-j) 22%, transparent)" : SURF, stroke: s.col, strokeWidth: st.active === nd.id ? 3.4 : 2.2, strokeDasharray: s.dash ? "5 4" : undefined }} />
+            <text x={nd.x} y={nd.y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{nd.n}</text>
+            {v !== undefined && st.called.includes(nd.id) && <text x={nd.x + 20} y={nd.y - 10} style={{ fontSize: 13, fontWeight: 800, fill: VCOL6.r }}>{v}</text>}
+          </g>
         );
       })}
-      {i !== null && <line x1={cutX} y1={y - 12} x2={cutX} y2={y + 56} style={{ stroke: CUTCOL, strokeWidth: 3, strokeDasharray: "6 4" }} />}
-      {i !== null && <text x={x0 + (i * w) / 2} y={y - 12} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: CUTCOL }}>{i} cm</text>}
-      {i !== null && rest > 0 && <text x={x0 + i * w + 8} y={y - 12} textAnchor="start" style={{ fontSize: 15, fontWeight: 900, fill: RESTCOL }}>{rest} cm igjen</text>}
-      {i !== null && <text x={x0 + i * w - 4} y={y + 72} textAnchor="end" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.p }}>p[{i}] = {P[i]} kr</text>}
-      {i !== null && rv !== null && rest > 0 && <text x={x0 + i * w + 4} y={y + 72} textAnchor="start" style={{ fontSize: 15, fontWeight: 900, fill: GREEN }}>r[{rest}] = {rv} kr</text>}
-      {t !== null && i !== null && <text x={x0 + n * w + 14} y={y + 26} style={{ fontSize: 16, fontWeight: 900, fill: VCOL6.t }}>t = {t}</text>}
-      {best !== null && i === null && <text x={x0 + n * w + 14} y={y + 26} style={{ fontSize: 16, fontWeight: 900, fill: GREEN }}>beste: {best} cm</text>}
+      {st.hits.map(v => <text key={"h" + v} x={TREE[v].x} y={TREE[v].y + 34} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: VCOL6.q }}>slå opp</text>)}
+    </svg>
+  );
+}
+
+const STEPS_REC = kjorKalltre(false);
+const STEPS_MEMO = kjorKalltre(true);
+
+export function SimRodRecursion({ fixed = false }: { fixed?: boolean } = {}) {
+  return (
+    <Sim6 steps={STEPS_REC} code={REC_CODE} title="CUT-ROD" desc={DESC} figW={700} figH={340}
+      renderFigure={(st) => <Tre st={st} />} />
+  );
+}
+
+export function SimRodMemo({ fixed = false }: { fixed?: boolean } = {}) {
+  return (
+    <Sim6 steps={STEPS_MEMO} code={MEMO_CODE} title="MEMOIZED-CUT-ROD" desc={DESC} figW={700} figH={340}
+      renderFigure={(st) => <Tre st={st} />} />
+  );
+}
+
+// ---------- Tabellrader for r og s ----------
+// En rad med celler og indekser over. Pilene går fra cellene som er brukt til cellen som beregnes.
+const X0 = 96, PITCH = 92, SZ = 58;
+const xOf = (k) => X0 + k * PITCH;
+function Rad({ y, navn, verdier, states, pilKilder = [] }) {
+  return (
+    <g>
+      <text x={X0 - 22} y={y + SZ / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 800, fill: FG }}>{navn}</text>
+      {verdier.map((v, k) => (
+        <Cell key={navn + k} x={xOf(k)} y={y} s={SZ} val={v} state={states[k]} color={VCOL6.r} />
+      ))}
+      {pilKilder.map(([fra, til], k) => {
+        const x1 = xOf(fra) + SZ / 2, x2 = xOf(til) + SZ / 2, y0 = y + SZ + 4;
+        const dep = 16 + Math.abs(til - fra) * 12;
+        return <path key={navn + "p" + k} d={`M${x1},${y0} Q${(x1 + x2) / 2},${y0 + dep * 2} ${x2},${y0}`} style={{ fill: "none", stroke: VCOL6.i, strokeWidth: 2.6 }} markerEnd={mk("i")} />;
+      })}
     </g>
   );
 }
-
-// Kalltreet, og staven nederst. Aktiv node er oransje. Verdier vises med grønn tekst.
-function TreFig({ st }) {
-  const byId = {};
-  TREE.forEach(nd => { byId[nd.id] = nd; });
-  const RR = 17;
-  const cache = st.mode === "memo" ? st.cache : null;
-  const W = st.mode === "memo" ? 700 : 520;
-  return (
-    <svg viewBox={`0 0 ${W} 420`} width={W} height="420" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Kalltreet for CUT-ROD">
-      <ArrowDefs />
-      {EDGES.map(([a, b], k) => {
-        const off = st.skipped.includes(b) || st.tree[b] === undefined;
-        return <line key={k} x1={byId[a].x} y1={byId[a].y + RR} x2={byId[b].x} y2={byId[b].y - RR} style={{ stroke: off ? "#cbd5e1" : FG, strokeWidth: 1.7, strokeDasharray: off ? "4 4" : undefined }} />;
-      })}
-      {TREE.map(nd => {
-        const s = st.tree[nd.id];
-        const hit = st.hitIds.includes(nd.id);
-        const off = s === undefined && !hit;
-        const isAct = st.active === nd.id;
-        const col = isAct ? VCOL6.j : nd.n === 0 ? VCOL6.q : VCOL6.n;
-        const v = st.vals[nd.id];
-        return (
-          <g key={nd.id} style={{ opacity: off ? 0.35 : 1 }}>
-            <circle cx={nd.x} cy={nd.y} r={RR} style={{ fill: isAct ? "color-mix(in srgb, var(--v-j) 24%, transparent)" : hit ? "transparent" : SURF, stroke: col, strokeWidth: isAct || hit ? 3.2 : 2, strokeDasharray: hit || off ? "4 3" : undefined }} />
-            <text x={nd.x} y={nd.y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: col }}>{nd.n}</text>
-            {v !== undefined && <text x={nd.x + RR + 3} y={nd.y + 5} style={{ fontSize: 13, fontWeight: 900, fill: GREEN }}>{v}</text>}
-            {hit && <text x={nd.x} y={nd.y + RR + 13} textAnchor="middle" style={{ fontSize: 12, fontWeight: 800, fill: VCOL6.b }}>slå opp</text>}
-          </g>
-        );
-      })}
-      {cache && (
-        <g>
-          <rect x={522} y={58} width={160} height={40 + Object.keys(cache).length * 30} rx={10} style={{ fill: SURF, stroke: VCOL6.key, strokeWidth: 2.4 }} />
-          <text x={602} y={82} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.key }}>cache</text>
-          {Object.keys(cache).map(Number).sort((a, b) => a - b).map((k, idx) => (
-            <g key={k}>
-              <text x={550} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.key }}>n={k}</text>
-              <text x={590} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: FG }}>→</text>
-              <text x={625} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: GREEN }}>{cache[k]} kr</text>
-            </g>
-          ))}
-        </g>
-      )}
-      <Stav n={st.stav.n} i={st.stav.i} rest={st.stav.rest} t={st.stav.t} best={st.stav.best} rv={st.stav.rv} y={334} />
-    </svg>
-  );
+function Indekser({ y }) {
+  return Array.from({ length: N + 1 }, (_, k) => <Pill key={"ix" + k} x={xOf(k) + SZ / 2} y={y - 20} text={String(k)} color={FG} />);
 }
 
-// ---------- Bottom-up og utskrift ----------
-function buSteg() {
-  const out = [];
-  const r = [0, undefined, undefined, undefined, undefined];
-  const sArr = [undefined, undefined, undefined, undefined, undefined];
-  out.push({ phase: "bu", r: [...r], s: [...sArr], cur: null, src: null, stav: { n: 0, i: null }, line: 2, vars: [], eq: "r[0] = 0", txt: "En stav på 0 cm er verdt 0 kr." });
+// Bottom-up: r fylles ut en celle om gangen. Hver beregning viser kandidatene og hvilke celler de bruker.
+function byggBU() {
+  const steps = [];
+  const r = [0];
+  const done = [true];
+  const add = (line, eq, txt, cur, cand, vars) => steps.push({ line: String(line), eq, txt, r: [...r], done: [...done], cur, cand, vars });
+  add(2, "r[0] = 0", "En stav på 0 cm er verdt 0. Grunntilfellet står først.", 0, [], [["j", 0]]);
   for (let j = 1; j <= N; j++) {
-    let q = -Infinity, arg = 0;
-    out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: null }, line: 4, vars: [["j", j], ["q", "−∞"]], eq: `[[j:j]] = {{j:${j}}}: vi regner ut r[{{j:${j}}}]`, txt: `Staven er {{j:${j}}} cm. Vi prøver alle kutt {{i:1}} til {{i:${j}}}.` });
+    add(4, `q = −∞, lengde ${j}`, `Vi regner ut r[${j}]. Kandidatene er p[i] + r[${j} − i] for i = 1 til ${j}.`, j, [], [["j", j], ["q", "−∞"]]);
+    let q = -Infinity;
     for (let i = 1; i <= j; i++) {
       const t = P[i] + r[j - i];
-      if (t > q) { q = t; arg = i; }
-      out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: j - i, stav: { n: j, i, rest: j - i, rv: r[j - i], t }, line: 6, vars: [["j", j], ["i", i], ["t", t], ["q", q]],
-        eq: `{{i:${i}}}: {{t:${t}}} = {{p:${P[i]}}} + {{r:${r[j - i]}}}`,
-        txt: `Kutt {{i:${i}}} cm gir {{p:${P[i]}}} kr. Resten er verdt {{r:${r[j - i]}}} kr. Beste til nå: {{q:${q}}} kr.` });
+      if (t > q) q = t;
+      add(6, `p[${i}] + r[${j - i}] = ${P[i]} + ${r[j - i]} = ${t}`, `Første bit ${i} cm gir ${t}. Resten ${j - i} cm er allerede i tabellen: r[${j - i}] = ${r[j - i]}. Beste så langt er ${q}.`, j, [i], [["j", j], ["i", i], ["t", t], ["q", q]]);
     }
-    r[j] = q; sArr[j] = arg;
-    out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: arg, rest: j - arg, rv: r[j - arg], t: q, best: arg }, line: 7, vars: [["j", j], ["q", q], ["i", arg]],
-      eq: `[[r:r]][{{j:${j}}}] = {{r:${q}}}`, txt: `Vi lagrer den beste prisen for {{j:${j}}} cm: {{r:${q}}} kr.` });
+    r[j] = q; done[j] = true;
+    add(7, `r[${j}] = ${q}`, `Beste pris for en stav på ${j} cm er ${q}. Lengre staver bruker denne verdien.`, j, [], [["j", j], ["r", q]]);
   }
-  out.push({ phase: "bu", r: [...r], cur: N, src: null, stav: { n: N, i: sArr[N], best: sArr[N] }, line: 8, vars: [["n", N]], eq: `return r[${N}] = ${r[N]}`, txt: "Returner den beste prisen for hele staven." });
-  const bits = [];
-  let n = N;
-  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [], n, line: "p0", vars: [["n", n]], eq: `Utskrift: {{n:${n}}}`, txt: "Tabellene r og s er beregnet. Vi bruker s til å hente ut bitene fra hele staven." });
-  while (n > 0) {
-    const b = sArr[n];
-    bits.push(b);
-    out.push({ phase: "print", r: [...r], s: [...sArr], cur: n, bits: [...bits], n, line: "p2", vars: [["n", n], ["s", b]], eq: `[[s:s]][{{n:${n}}}] = {{s:${b}}}`, txt: `Første bit er {{s:${b}}} cm. Den skrives ut.` });
-    n = n - b;
-    out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n, line: "p3", vars: [["n", n]], eq: `{{n:${n + b}}} − {{s:${b}}} = {{n:${n}}}`, txt: n > 0 ? `Igjen er ${n} cm.` : "Ingen rest. Ferdig." });
-  }
-  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n: 0, line: null, vars: [], eq: `${bits.join(" + ")} cm: {{r:${r[N]}}} kr`, txt: `Prisene er ${bits.map(b => P[b]).join(" + ")} = ${r[N]} kr.` });
-  return out;
+  add(8, `returnerer r[${N}] = ${r[N]}`, `Svaret for hele staven er r[${N}] = ${r[N]}. Tabellen sier hvilken pris, men ikke hvilke kutt. Det gjør neste simulering.`, N, [], [["n", N], ["r", r[N]]]);
+  return steps;
 }
-const BU = buSteg();
 
-function BuFig({ st }) {
-  const left = 52, pitch = 118, sz = 62, top = 84;
-  const xOf = (k) => left + k * pitch;
-  const isPrint = st.phase === "print";
-  const sa = st.stav || {};
+function FigBU({ st }) {
+  const states = st.r.map((_, k) => (k === st.cur ? "cur" : st.done[k] ? "done" : "todo"));
+  const pilKilder = st.cur > 0 ? st.cand.map(i => [st.cur - i, st.cur]) : [];
   return (
-    <svg viewBox="0 0 700 340" width="700" height="340" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Bottom-up for stavkapping">
+    <svg viewBox="0 0 700 170" width={700} height={170} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Tabell r for bottom-up">
       <ArrowDefs />
-      <text x={left} y={24} style={{ fontSize: 15, fontWeight: 900, fill: MUTED }}>r[j] = beste pris for en stav på j cm</text>
-      {[0, 1, 2, 3, 4].map(k => {
-        const v = st.r[k];
-        const cur = st.cur === k;
-        const src = st.src === k;
-        return (
-          <g key={k}>
-            <rect x={xOf(k)} y={top} width={sz} height={sz} rx={10} style={{ fill: cur ? "color-mix(in srgb, var(--v-j) 22%, transparent)" : src ? "color-mix(in srgb, var(--v-r) 20%, transparent)" : SURF, stroke: cur ? VCOL6.j : src ? GREEN : v === undefined ? "#94a3b8" : FG, strokeWidth: cur || src ? 3.4 : 2.2, strokeDasharray: v === undefined && !cur ? "5 4" : undefined }} />
-            <text x={xOf(k) + sz / 2} y={top + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 900, fill: cur ? VCOL6.j : src ? GREEN : FG }}>{v === undefined ? (cur ? "?" : "") : v}</text>
-            <circle cx={xOf(k) + sz / 2} cy={top + sz + 22} r={13} style={{ fill: SURF, stroke: FG, strokeWidth: 2 }} />
-            <text x={xOf(k) + sz / 2} y={top + sz + 27} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: FG }}>{k}</text>
-          </g>
-        );
-      })}
-      {!isPrint && st.src !== null && st.src !== undefined && (
-        <path d={`M${xOf(st.src) + sz / 2},${top - 4} Q${(xOf(st.src) + xOf(st.cur)) / 2 + sz / 2},${top - 60} ${xOf(st.cur) + sz / 2},${top - 4}`} style={{ fill: "none", stroke: CUTCOL, strokeWidth: 3 }} markerEnd={`url(#ah6-i)`} />
-      )}
-      {!isPrint && sa.n > 0 && <Stav n={sa.n} i={sa.i} rest={sa.rest} t={sa.t} best={sa.best} rv={sa.rv} y={248} unit={Math.min(58, Math.floor(480 / Math.max(sa.n, 1)))} x0={40} />}
-      {isPrint && <text x={40} y={236} style={{ fontSize: 18, fontWeight: 900, fill: FG }}>Utskrift: {st.bits.length ? st.bits.map(b => `${b} cm`).join(" + ") : "–"}</text>}
-      {isPrint && <text x={40} y={266} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>{st.bits.length ? `Til sammen ${st.bits.reduce((a, b) => a + P[b], 0)} kr` : ""}</text>}
+      <Indekser y={60} />
+      <Rad y={60} navn="r" verdier={st.r.map((v, k) => (st.done[k] ? v : ""))} states={states} pilKilder={pilKilder} />
     </svg>
   );
 }
 
-// ---------- Simuleringene ----------
-function RecMemoSim({ example }: { example?: "rec" | "memo" } = {}) {
-  const [selected, setMode] = React.useState("rec");
-  const mode = example ?? selected;
-  const steps = mode === "rec" ? REC_STEG : MEMO_STEG;
-  const code = mode === "rec" ? REC_CODE : MEMO_CODE;
-  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 800 : 600 });
+export function SimRodBottomUp() {
+  const steps = byggBU();
   return (
-    <div>
-      {!example && (
-        <div style={{ display: "flex", gap: 6, margin: "8px 0 0", flexWrap: "wrap" }}>
-          <button onClick={() => setMode("rec")} style={btn(mode === "rec")}>Uten lagring</button>
-          <button onClick={() => setMode("memo")} style={btn(mode === "memo")}>Med lagring (cache)</button>
-        </div>
-      )}
-      <Sim6 key={mode} steps={steps} code={code} title={mode === "rec" ? "CUT-ROD(p, n)" : "CUT-ROD(p, n) med cache"} renderFigure={(st) => <TreFig st={st} />}
-        figW={mode === "memo" ? 700 : 520} figH={420} maxScale={1.4} minYellow={96} desc={DESC} />
-    </div>
+    <Sim6 steps={steps} code={BU_CODE} title="BOTTOM-UP-CUT-ROD" desc={DESC} figW={700} figH={170}
+      renderFigure={(st) => <FigBU st={st} />} />
   );
 }
 
-export function SimRodRecursion({ fixed = false }: { fixed?: boolean } = {}) {
-  return <RecMemoSim example={fixed ? "rec" : undefined} />;
+// Extended bottom-up og utskrift: r og s fylles ut, og så følges s fra n til 0.
+function byggExt() {
+  const steps = [];
+  const r = [0], s = [null];
+  const done = [true], sDone = [false];
+  const add = (line, eq, txt, cur, cand, vars, extra = {}) => steps.push({ line: String(line), eq, txt, r: [...r], s: [...s], done: [...done], sDone: [...sDone], cur, cand, vars, fase: "fyll", pil: [], ...extra });
+  add(2, "r[0] = 0", "Vi starter som før. I tillegg lagrer vi s[j]: første bit i en beste løsning for lengde j.", 0, [], [["j", 0]]);
+  for (let j = 1; j <= N; j++) {
+    add(4, `q = −∞, lengde ${j}`, `Vi regner ut r[${j}] og s[${j}].`, j, [], [["j", j], ["q", "−∞"]]);
+    let q = -Infinity, arg = 0;
+    for (let i = 1; i <= j; i++) {
+      const t = P[i] + r[j - i];
+      const bedre = t > q;
+      if (bedre) { q = t; arg = i; }
+      add(6, `q < p[${i}] + r[${j - i}]?  ${bedre ? "ja" : "nei"}`, bedre ? `Kandidaten ${i} cm gir ${t}, som er bedre enn før. Vi lagrer q = ${q} og s[${j}] = ${i}.` : `Kandidaten ${i} cm gir ${t}, som ikke er bedre enn ${q}. Vi beholder q = ${q} og s[${j}] = ${arg}.`, j, [i], [["j", j], ["i", i], ["t", t], ["q", q]]);
+    }
+    r[j] = q; s[j] = arg; done[j] = true; sDone[j] = true;
+    add(9, `r[${j}] = ${q}, s[${j}] = ${arg}`, `Beste pris for ${j} cm er ${q}, og den første biten er ${arg} cm.`, j, [], [["j", j], ["r", q], ["s", arg]]);
+  }
+  // Utskrift: så lenge n > 0, skriv ut s[n] og gå til n − s[n].
+  let n = N;
+  const kutt = [];
+  const utskrevet = [];
+  add("p2", `n = ${N} > 0`, `Nå henter vi kuttene ut. Vi starter med n = ${N}, og s[${N}] forteller den første biten.`, N, [], [["n", N]], { fase: "print", pil: [] });
+  while (n > 0) {
+    utskrevet.push([n, s[n]]);
+    add("p3", `print s[${n}] = ${s[n]}`, `Første bit i en beste løsning for ${n} cm er ${s[n]} cm. Vi skriver den ut.`, n, [], [["n", n], ["s", s[n]]], { fase: "print", pil: [...utskrevet] });
+    kutt.push(s[n]);
+    const rest = n - s[n];
+    add("p4", `n = ${n} − ${s[n]} = ${rest}`, rest > 0 ? `Resten er ${rest} cm, og den løses på samme måte.` : "Resten er 0 cm, så vi er ferdige.", rest, [], [["n", rest]], { fase: "print", pil: [...utskrevet] });
+    n = rest;
+    if (n > 0) add("p2", `n = ${n} > 0`, `Vi løkker videre fordi resten er ${n} cm.`, n, [], [["n", n]], { fase: "print", pil: [...utskrevet] });
+  }
+  add("p2", `n = 0, stopp`, `Kuttene er ${kutt.join(" + ")}, med total verdi ${r[N]}.`, 0, [], [["r", r[N]]], { fase: "print", pil: [...utskrevet] });
+  return steps;
 }
-export function SimRodMemo({ fixed = false }: { fixed?: boolean } = {}) {
-  return <RecMemoSim example={fixed ? "memo" : undefined} />;
-}
-export function SimRodBottomUp() {
+
+function FigExt({ st }) {
+  const yR = 60, yS = 170;
+  const stR = st.r.map((_, k) => (k === st.cur && st.fase === "fyll" ? "cur" : st.done[k] ? "done" : "todo"));
+  const stS = st.s.map((_, k) => {
+    if (st.fase === "print") return k === st.cur ? "cur" : st.sDone[k] ? "done" : "todo";
+    return k === st.cur ? "cur" : st.sDone[k] ? "done" : "todo";
+  });
+  const pilKilder = st.fase === "fyll" && st.cur > 0 ? st.cand.map(i => [st.cur - i, st.cur]) : [];
   return (
-    <Sim6 steps={BU.filter(s => s.phase === "bu")} code={BU_CODE} title="BOTTOM-UP-CUT-ROD(p, n)" renderFigure={(st) => <BuFig st={st} />}
-      figW={700} figH={340} maxScale={1.15} minYellow={96} desc={DESC} />
+    <svg viewBox="0 0 700 250" width={700} height={250} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Tabellene r og s for extended bottom-up">
+      <ArrowDefs />
+      <Indekser y={yR} />
+      <Rad y={yR} navn="r" verdier={st.r.map((v, k) => (st.done[k] ? v : ""))} states={stR} pilKilder={pilKilder} />
+      <Rad y={yS} navn="s" verdier={st.s.map((v, k) => (st.sDone[k] ? v : ""))} states={stS} />
+      {(st.pil || []).map(([idx, val], k) => (
+        <text key={"sp" + k} x={xOf(idx) + SZ / 2} y={yS + SZ + 24} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.i }}>{`kutt ${val} cm`}</text>
+      ))}
+    </svg>
   );
 }
+
 export function SimRodPrint() {
+  const steps = byggExt();
   return (
-    <div>
-      <Sim6 steps={BU.filter(s => s.phase === "print")} code={PRINT_CODE} title="PRINT-CUT-ROD-SOLUTION(p, n)" renderFigure={(st) => <BuFig st={st} />}
-        figW={700} figH={340} maxScale={1.15} minYellow={96} desc={DESC} />
-      <details>
-        <summary>Hvordan bygges tabellen s?</summary>
-        <PseudoBlock title="EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" lines={EXTENDED_LINES} />
-      </details>
-    </div>
+    <Sim6 steps={steps} code={EXT_PRINT_CODE} title="EXTENDED-BOTTOM-UP-CUT-ROD og PRINT-CUT-ROD-SOLUTION" desc={DESC} figW={700} figH={250}
+      renderFigure={(st) => <FigExt st={st} />} />
   );
 }
