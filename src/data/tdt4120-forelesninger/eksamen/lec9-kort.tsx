@@ -88,7 +88,7 @@ export const EXAM_CARDS_PART_LEC9 = [
     traps: [
       { t: "(1, 2)", why: "Etter (1, 5), (2, 4) og (4, 5) er 1 og 2 allerede i samme mengde. Kanten lager en sykel." }
     ],
-    answer: "[[green:(1, 5), (2, 4), (4, 5), (1, 3).]] Kruskal stopper når det er |V| − 1 = 4 kanter."
+    answer: "[[green:(1, 5), (2, 4), (4, 5), (1, 3).]] Når |V| − 1 = 4 kanter er valgt, er treet ferdig. Resten av kantene kan ikke bli valgt."
   },
   {
     id: "e17a-6", lecture: 9, theme: 5, year: 2017, term: "9. august 2017", oppg: 6,
@@ -270,8 +270,8 @@ export const EXAM_CARDS_PART_LEC9 = [
       { t: "Det blir Kruskal.", ok: false }
     ],
     steps: [
-      "Når vi bytter w(u, v) med u.key + w(u, v), får vi en prioritet som er summen av avstanden til treet og kanten. Det er [[green:Dijkstra]].",
-      "Kantene (v, v.π) danner et spenntre, fordi hver node får én forelder i treet og ingen sykler oppstår.",
+      "Når vi bytter w(u, v) med u.key + w(u, v), får vi en prioritet som er summen av den kjente avstanden fra roten til u og vekten til kanten. Det er [[green:Dijkstra]].",
+      "Kantene (v, v.π) danner et spenntre, fordi alle noder nås, og hver node utenom roten får en forgjenger som ble tatt ut tidligere.",
       "Men Dijkstra minimerer avstanden fra startnoden, ikke vekten av kantene. Treet er derfor [[green:ikke nødvendigvis et minimalt spenntre]]."
     ],
     thinking: ["Minimerer Prim summen av kantene, eller noe annet? Hva minimerer Dijkstra?"],
@@ -281,7 +281,7 @@ export const EXAM_CARDS_PART_LEC9 = [
     answer: "[[green:Det blir Dijkstra.]] Kantene (v, v.π) gir et spenntre, men ikke nødvendigvis et minimalt spenntre."
   },
   {
-    id: "e24d-5", lecture: 9, theme: 4, year: 2024, term: "9. desember 2024", oppg: 5,
+    id: "e24d-5", lecture: 9, theme: 4, year: 2024, term: "9. desember 2024", oppg: 1,
     title: "Kjøretiden til MST-Kruskal", source: SRC_24D,
     text: ["Hva er kjøretiden til MST-Kruskal? Oppgi svaret med O-notasjon."],
     note: "Løsningsforslaget gir full uttelling for O(E lg V). O(E lg E) gir 4 av 5 poeng i fasiten, selv om det er asymptotisk likt. Svaralternativene er laget for kortet.",
@@ -317,12 +317,12 @@ export const EXAM_CARDS_PART_LEC9 = [
     ],
     steps: [
       "Build-Min-Heap bygger køen i O(V). Å sette inn hver node med Min-Heap-Insert koster O(lg V) per node, altså O(V lg V) isolert sett.",
-      "Prim tar ut hver node med Extract-Min (O(V lg V) totalt) og oppdaterer nøkler med Decrease-Key for hver kant (O(E lg V) totalt). Det er dette som dominerer.",
+      "Prim tar ut hver node med Extract-Min (O(V lg V) totalt) og oppdaterer nøkler med Decrease-Key høyst én gang per kant (O(E lg V) totalt). Det er dette som dominerer.",
       "Derfor blir den totale kjøretiden [[green:O(E lg V)]] med begge måtene å bygge køen. Alle nøklene er ∞ unntatt r, så innsettingene er raske i praksis."
     ],
     thinking: ["Hvilket steg i Prim er det dyreste, og hvor mange ganger skjer det?"],
     traps: [
-      { t: "Build-Min-Heap gir O(E + V)", why: "Build-Min-Heap sparer bare O(V lg V) isolert sett. Decrease-Key for hver kant koster fortsatt O(E lg V)." }
+      { t: "Build-Min-Heap gir O(E + V)", why: "Build-Min-Heap sparer bare O(V lg V) isolert sett. Nøkkelreduksjonene har fortsatt en samlet øvre grense på O(E lg V)." }
     ],
     answer: "[[green:Det er ingen asymptotisk forskjell: totalt O(E lg V) med begge.]] Build-Min-Heap hjelper isolert sett, men det dominerer ikke."
   },
@@ -469,8 +469,8 @@ export const EXAM_CARDS_PART_LEC9 = [
     ],
     steps: [
       "Kanten må være en lett kant over et snitt. Snittet må respektere A, så ingen kant i A krysser snittet.",
-      "Kanten må binde sammen to ulike komponenter av A. Hvis den gjør det ikke, lager den en sykel.",
-      "Den trenger ikke være lettest blant alle kanter utenfor A. Den må bare være lettest over snittet."
+      "Kanten må binde sammen to ulike komponenter av A. To endepunkter i samme komponent ville lukket en sykel.",
+      "Omvendt, hvis en ny kant er trygg, finnes et minimalt spenntre T som inneholder både A og kanten. Fjern kanten fra T for å få et snitt som respekterer A. En lettere kant over dette snittet ville gitt et lettere spenntre, så den valgte kanten er lett over snittet."
     ],
     thinking: ["Hvilke kanter krysser snittet, og hva skjer hvis kanten binder sammen to noder i samme komponent?"],
     traps: [
@@ -490,12 +490,12 @@ export const EXAM_CARDS_PART_LEC9 = [
     ],
     steps: [
       "Hvis vi bytter fortegn på alle vektene, blir et minimalt spenntre til et maksimalt spenntre.",
-      "Prim med maks-kø velger den største kanten ut fra treet. Det er det samme som å velge den minste med negerte vekter.",
+      "Maksvarianten må også speile nøkkeloppdateringen. Bruk −∞ for andre noder enn roten, oppdater når en kant er tyngre, og øk kønøkkelen. Da velger den samme type kant som vanlig Prim på negerte vekter.",
       "Derfor gir algoritmen [[green:et maksimalt spenntre]]."
     ],
     thinking: ["Hva skjer med nøklene hvis vi negerer vektene?"],
     traps: [
-      { t: "Minimalt spenntre", why: "Det er bare Prim med min-kø. Når køen er en maks-kø, er resultatet et maksimalt spenntre." }
+      { t: "Minimalt spenntre", why: "Det er bare Prim med min-kø. Med maks-kø og de tilhørende endringene i nøklene blir resultatet et maksimalt spenntre." }
     ],
     answer: "[[green:Alltid et maksimalt spenntre.]]"
   },
