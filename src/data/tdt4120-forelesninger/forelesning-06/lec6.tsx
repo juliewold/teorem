@@ -169,15 +169,19 @@ export const LECTURE6 = {
             <h3>Rekurrensen</h3>
             <ol className="plain">
               <li><b>Grunntilfelle:</b> c[0, j] = 0 og c[i, 0] = 0. Et tomt prefiks har ingen felles tegn.</li>
-              <li><b>Like tegn:</b> hvis X[i] = Y[j], er c[i, j] = c[i − 1, j − 1] + 1. Det felles tegnet teller, og vi har én mindre instans bak oss.</li>
-              <li><b>Ulike tegn:</b> da må minst ett av tegnene utelates. c[i, j] = max(c[i − 1, j], c[i, j − 1]).</li>
-              <li><b>Rekkefølge:</b> rad for rad, og innen raden kolonne for kolonne. Hver celle bruker bare celler over eller til venstre.</li>
-              <li><b>Svar:</b> c[m, n]. Kjøretiden er Θ(mn).</li>
+              <li><b>Like tegn:</b> hvis X[i] = Y[j], er c[i, j] = c[i − 1, j − 1] + 1. Det skader aldri å ta med et felles tegn, så vi bruker diagonalen.</li>
+              <li><b>Ulike tegn:</b> X[i] og Y[j] kan ikke begge være siste tegn i løsningen. Vi dropper ett av dem: over dropper X[i], til venstre dropper Y[j]. Diagonalen trenger vi ikke. c[i, j] = max(c[i − 1, j], c[i, j − 1]).</li>
+              <li><b>Rekkefølge:</b> rad for rad, og innen raden kolonne for kolonne. Hver celle bruker celler over, til venstre og diagonalt over til venstre.</li>
+              <li><b>Svar:</b> c[m, n] er lengden av LCS. Kjøretiden er Θ(mn).</li>
             </ol>
+            <Eks tittel="Hvorfor rekurrensen er riktig (Z4)">
+              <p>Hvis X[i] = Y[j], finnes det en LCS som slutter med dette paret. Ellers kan vi legge det til og få en lengre felles delsekvens. Resten er da en LCS av X[1..i−1] og Y[1..j−1].</p>
+              <p>Hvis X[i] ≠ Y[j], kan en LCS ikke bruke begge som siste tegn. Den bruker enten ikke X[i], og er da en LCS av X[1..i−1] og Y[1..j]. Eller den bruker ikke Y[j], og er da en LCS av X[1..i] og Y[1..j−1]. Vi tar den største av de to. Dette er optimal delstruktur (CLRS, teorem 14.1).</p>
+            </Eks>
             <h3>Tabellen (F8)</h3>
             <AlgIntro
               hva="LCS-LENGTH fyller tabellen c, og b viser hvilken vei verdien kom fra."
-              hvorfor="Den finner LCS i tid proporsjonal med m · n."
+              hvorfor="Den finner lengden i tid Θ(mn), fordi hver celle gjør konstant arbeid."
               input="To tekster X og Y, med lengdene m = 4 og n = 5."
               parametre="i og j er rad og kolonne."
               returnerer="Tabellene c og b. Lengden står i c[m, n] = 3."
@@ -185,7 +189,7 @@ export const LECTURE6 = {
             />
             <SimLCSLength />
             <h3>Hent ut løsningen (F5)</h3>
-            <p>Pilene b peker tilbake til cellen verdien kom fra. Følg pilene fra nederst til høyre. Når pilen er ↖, er tegnet med i løsningen. Pilene ↑ og ← hopper bare over en rad eller kolonne.</p>
+            <p>Pilene b peker tilbake til cellen verdien kom fra: ↖ til diagonalen, ↑ til cellen over og ← til cellen til venstre. Følg pilene fra nederst til høyre. Når pilen er ↖, er tegnet med i løsningen. PRINT-LCS bruker O(m + n) tid, fordi i eller j minker i hvert steg.</p>
             <SimPrintLCS />
             <ExamSection ids={["e25d-5", "e24d-20"]} />
           </div>
