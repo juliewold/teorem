@@ -14,25 +14,25 @@ import { Eks, MSol } from "../forelesning-03/lec3-splitt-og-hersk";
 
 // Problemet temaet løser, i én setning.
 function Problem({ children }) {
-  return <p style={{ margin: "6px 0 10px", fontSize: 15, lineHeight: 1.5 }}><b>Problem:</b> {rt(children)}</p>;
+  return <p style={{ margin: "6px 0 10px" }}><b>Problem:</b> {rt(children)}</p>;
 }
 
 // Et begrep som defineres der det trengs. Kort.
 function Begrep({ navn, children }) {
-  return <p style={{ margin: "8px 0", lineHeight: 1.5 }}><b>{navn}:</b> {rt(children)}</p>;
+  return <p style={{ margin: "8px 0" }}><b>{navn}:</b> {rt(children)}</p>;
 }
 
 // Kallet før simuleringen: kall, input, endringer og retur i én kompakt boks.
 function Kall({ kall, input, endrer, retur }) {
   const celle = (etikett, innhold) => (
     <div style={{ padding: "6px 10px", minWidth: 0 }}>
-      <div style={{ fontSize: 11, fontWeight: 800, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 0.4 }}>{etikett}</div>
-      <div style={{ fontSize: 14, lineHeight: 1.45 }}>{rt(innhold)}</div>
+      <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 0.4 }}>{etikett}</div>
+      <div>{rt(innhold)}</div>
     </div>
   );
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 10, margin: "10px 0", background: "var(--surface)", overflow: "hidden" }}>
-      <div style={{ padding: "6px 10px", borderBottom: "1px solid var(--line)", fontWeight: 800, fontSize: 15 }}>{rt(kall)}</div>
+      <div style={{ padding: "6px 10px", borderBottom: "1px solid var(--line)", fontWeight: 800 }}>{rt(kall)}</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
         {celle("Input", input)}
         {celle("Endrer", endrer)}
@@ -58,7 +58,7 @@ function Tabell({ head, rows }) {
 
 // Kort tekst under en figur eller simulering, med $...$.
 function Note({ children }) {
-  return <p style={{ margin: "6px 0", fontSize: 14, lineHeight: 1.5 }}>{rt(children)}</p>;
+  return <p style={{ margin: "6px 0" }}>{rt(children)}</p>;
 }
 
 // Brukes i sammenleggbare bokser: en kort korrekthetsargumentasjon.
@@ -140,8 +140,8 @@ export const LECTURE5 = {
 
             <h3>Minimum, maksimum og etterfølger</h3>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 10, margin: "6px 0" }}>
-              <div style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "8px 10px", background: "var(--surface)", fontSize: 14, lineHeight: 1.45 }}><b>Tree-Minimum</b><br />Gå til venstre så lenge det finnes et venstre barn. Tree-Maximum går til høyre.</div>
-              <div style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "8px 10px", background: "var(--surface)", fontSize: 14, lineHeight: 1.45 }}><b>Tree-Successor</b><br />{rt(`Har $x$ et høyre deltre, er svaret minimum der. Ellers går vi opp til vi kommer fra et venstre barn. Tree-Predecessor er speilbildet.`)}</div>
+              <div style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}><b>Tree-Minimum</b><br />Gå til venstre så lenge det finnes et venstre barn. Tree-Maximum går til høyre.</div>
+              <div style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}><b>Tree-Successor</b><br />{rt(`Har $x$ et høyre deltre, er svaret minimum der. Ellers går vi opp til vi kommer fra et venstre barn. Tree-Predecessor er speilbildet.`)}</div>
             </div>
             <SimTreeSucc />
 
@@ -160,8 +160,8 @@ export const LECTURE5 = {
             <h3>Høyde og forventet kjøretid (E5, E6)</h3>
             <SimHeight />
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 10, margin: "6px 0" }}>
-              <div style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "8px 10px", background: "var(--surface)", fontSize: 14, lineHeight: 1.45 }}><b>E5, forventet høyde:</b> {rt(`ved innsetting i tilfeldig rekkefølge er forventet høyde $\\Theta(\\lg n)$. Søk tar da forventet $O(\\lg n)$.`)}</div>
-              <div style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "8px 10px", background: "var(--surface)", fontSize: 14, lineHeight: 1.45 }}><b>E6, garantert høyde:</b> {rt(`det finnes søketrær med høyde $\\Theta(\\lg n)$ garantert, for eksempel AVL- og rød-svarte trær. Vi kjenner bare resultatet.`)}</div>
+              <div style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}><b>E5, forventet høyde:</b> {rt(`ved innsetting i tilfeldig rekkefølge er forventet høyde $\\Theta(\\lg n)$. Søk tar da forventet $O(\\lg n)$.`)}</div>
+              <div style={{ border: "1px solid var(--line)", borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}><b>E6, garantert høyde:</b> {rt(`det finnes søketrær med høyde $\\Theta(\\lg n)$ garantert, for eksempel AVL- og rød-svarte trær. Vi kjenner bare resultatet.`)}</div>
             </div>
 
             <h3>Kjøretider samlet</h3>
@@ -353,7 +353,7 @@ export const LECTURE5 = {
         return (
           <div>
             <Note>Prøv først uten å se på svaret. Velg svaret, og les løsningen etterpå.</Note>
-            <p style={{ margin: "4px 0 10px", fontSize: 13, color: "var(--muted)" }}>Ikke med her: oppgave 4, 5 og 18 (Python), 16 og 20 (sorteringsgrensen, forelesning 4), 17 (dynamisk programmering), 23 (øving 3) og 24–27.</p>
+            <p style={{ margin: "4px 0 10px", color: "var(--muted)" }}>Ikke med her: oppgave 4, 5 og 18 (Python), 16 og 20 (sorteringsgrensen, forelesning 4), 17 (dynamisk programmering), 23 (øving 3) og 24–27.</p>
             <ExamSection title="Øvingsoppgaver til forelesning 5" ids={["o5-2", "o5-3", "o5-6", "o5-7", "o5-8", "o5-9", "o5-10", "o5-11", "o5-12", "o5-13", "o5-14", "o5-15", "o5-19", "o5-21", "o5-22", "o4-21"]} />
           </div>
         );
@@ -393,7 +393,7 @@ export const LECTURE5 = {
               {T("\\text{forelder}(i) = \\lfloor i/2 \\rfloor,\\quad \\text{venstre} = 2i,\\quad \\text{høyre} = 2i + 1")}
               {T("h = \\lfloor \\lg n \\rfloor \\text{ (heap)}")}
             </div>
-            <div className="small" style={{ lineHeight: 1.9 }}>
+            <div style={{ lineHeight: 1.9 }}>
               <div>En heap er ikke et binært søketre. I en heap kan begge barna være mindre enn roten.</div>
               <div>{rt("BUILD-MAX-HEAP er $\\Theta(n)$, ikke $\\Theta(n \\lg n)$.")}</div>
               <div>{rt("Sortert innsetting i et binært søketre gir høyde $n - 1$, så et søk kan ta $\\Theta(n)$.")}</div>

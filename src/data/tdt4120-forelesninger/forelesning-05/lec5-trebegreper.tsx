@@ -56,9 +56,9 @@ function SmallTree({ hl = {}, edgeHl = [], dim = false, labels = {} }) {
 function Kort({ tittel, farge, children, tekst }) {
   return (
     <figure style={{ margin: 0, border: "1px solid var(--line)", borderRadius: 10, padding: "8px 8px 10px", background: "var(--surface)", display: "flex", flexDirection: "column", gap: 4 }} className="trebegrep-kort">
-      <figcaption style={{ fontWeight: 900, fontSize: 15, color: farge }}>{tittel}</figcaption>
+      <figcaption style={{ fontWeight: 900, color: farge }}>{tittel}</figcaption>
       {children}
-      <p style={{ margin: 0, fontSize: 13, lineHeight: 1.4 }}>{tekst}</p>
+      <p style={{ margin: 0 }}>{tekst}</p>
     </figure>
   );
 }
@@ -123,11 +123,11 @@ export function BinaryCompare() {
     <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", margin: "10px 0" }}>
       <div style={{ flex: "1 1 260px", minWidth: 0 }}>
         <Tre noder={ikke.noder} kanter={ikke.kanter} merke={ikke.merke} />
-        <p style={{ margin: "4px 0", fontSize: 14, lineHeight: 1.45 }}><b>Binærtre, ikke komplett.</b> Node 3 mangler venstre barn, men har høyre barn 6. Hullet er ikke til høyre.</p>
+        <p style={{ margin: "4px 0" }}><b>Binærtre, ikke komplett.</b> Node 3 mangler venstre barn, men har høyre barn 6. Hullet er ikke til høyre.</p>
       </div>
       <div style={{ flex: "1 1 260px", minWidth: 0 }}>
         <Tre noder={komp.noder} kanter={komp.kanter} merke={komp.merke} />
-        <p style={{ margin: "4px 0", fontSize: 14, lineHeight: 1.45 }}><b>Komplett binærtre.</b> Alle nivåene er fulle, bortsett fra det siste, som er fylt fra venstre. Her mangler bare plass 7 nederst til høyre.</p>
+        <p style={{ margin: "4px 0" }}><b>Komplett binærtre.</b> Alle nivåene er fulle, bortsett fra det siste, som er fylt fra venstre. Her mangler bare plass 7 nederst til høyre.</p>
       </div>
     </div>
   );
@@ -137,9 +137,9 @@ export function BinaryCompare() {
 function Post({ navn, farge, felt }) {
   return (
     <div style={{ border: `2px solid ${farge}`, borderRadius: 8, background: "var(--surface)", minWidth: 130, flex: "0 0 auto", overflow: "hidden" }}>
-      <div style={{ padding: "4px 8px", fontWeight: 900, fontSize: 14, color: farge, borderBottom: `1px solid ${farge}` }}>{navn}</div>
+      <div style={{ padding: "4px 8px", fontWeight: 900, color: farge, borderBottom: `1px solid ${farge}` }}>{navn}</div>
       {felt.map(([lab, val, hi], j) => (
-        <div key={j} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "3px 8px", fontSize: 13, borderBottom: j < felt.length - 1 ? "1px solid var(--line)" : "none" }}>
+        <div key={j} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "3px 8px", fontSize: 15, borderBottom: j < felt.length - 1 ? "1px solid var(--line)" : "none" }}>
           <span style={{ color: "var(--muted)" }}>{lab}</span>
           <b style={{ color: hi ? hi : "var(--fg)" }}>{val}</b>
         </div>
@@ -154,7 +154,7 @@ export function PointerRepresentation() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start", margin: "10px 0" }}>
       <div style={{ flex: "1 1 240px", maxWidth: 300 }}>
-        <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>Treet</p>
+        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 800 }}>Treet</p>
         <svg viewBox="0 0 240 150" width="100%" style={{ display: "block" }} role="img">
           <line x1={120} y1={40} x2={70} y2={100} stroke={LINE} strokeWidth={2} />
           <line x1={120} y1={40} x2={170} y2={100} stroke={LINE} strokeWidth={2} />
@@ -167,7 +167,7 @@ export function PointerRepresentation() {
         </svg>
       </div>
       <div style={{ flex: "1 1 280px", minWidth: 0 }}>
-        <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>Nodene i minnet. Pekerne har fargen til noden de peker på</p>
+        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 800 }}>Nodene i minnet. Pekerne har fargen til noden de peker på</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" }}>
           <Post navn="node 5" farge={RC[5]} felt={[["nøkkel", 5], ["forelder", "NIL"], ["venstre", 3, RC[3]], ["høyre", 8, RC[8]]]} />
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -175,7 +175,7 @@ export function PointerRepresentation() {
             <Post navn="node 8" farge={RC[8]} felt={[["nøkkel", 8], ["forelder", 5], ["venstre", "NIL"], ["høyre", "NIL"]]} />
           </div>
         </div>
-        <p style={{ margin: "6px 0 0", fontSize: 13, lineHeight: 1.45 }}>NIL betyr at pekeren ikke peker på noe. I et binærtre har hver node to barnepekere.</p>
+        <p style={{ margin: "6px 0 0" }}>NIL betyr at pekeren ikke peker på noe. I et binærtre har hver node to barnepekere.</p>
       </div>
     </div>
   );
@@ -187,7 +187,7 @@ export function FirstChildNextSibling() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start", margin: "10px 0" }}>
       <div style={{ flex: "1 1 240px", maxWidth: 300 }}>
-        <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>Treet: A har tre barn</p>
+        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 800 }}>Treet: A har tre barn</p>
         <svg viewBox="0 0 240 130" width="100%" style={{ display: "block" }} role="img">
           <line x1={120} y1={36} x2={44} y2={96} stroke={LINE} strokeWidth={2} />
           <line x1={120} y1={36} x2={120} y2={96} stroke={LINE} strokeWidth={2} />
@@ -199,14 +199,14 @@ export function FirstChildNextSibling() {
         </svg>
       </div>
       <div style={{ flex: "1 1 280px", minWidth: 0 }}>
-        <p style={{ margin: "0 0 4px", fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>Nodene i minnet: to pekere, uansett antall barn</p>
+        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 800 }}>Nodene i minnet: to pekere, uansett antall barn</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           <Post navn="A" farge={RCF.A} felt={[["første barn", "B", RCF.B], ["neste søsken", "NIL"]]} />
           <Post navn="B" farge={RCF.B} felt={[["første barn", "NIL"], ["neste søsken", "C", RCF.C]]} />
           <Post navn="C" farge={RCF.C} felt={[["første barn", "NIL"], ["neste søsken", "D", RCF.D]]} />
           <Post navn="D" farge={RCF.D} felt={[["første barn", "NIL"], ["neste søsken", "NIL"]]} />
         </div>
-        <p style={{ margin: "6px 0 0", fontSize: 13, lineHeight: 1.45 }}>Barna til A finner vi ved å starte på første barn og følge neste søsken: B, C, deretter D.</p>
+        <p style={{ margin: "6px 0 0" }}>Barna til A finner vi ved å starte på første barn og følge neste søsken: B, C, deretter D.</p>
       </div>
     </div>
   );
@@ -234,7 +234,7 @@ export function BstProperty() {
           );
         })}
       </svg>
-      <div style={{ flex: "1 1 220px", minWidth: 0, fontSize: 14, lineHeight: 1.5 }}>
+      <div style={{ flex: "1 1 220px", minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "4px 0" }}><span style={{ width: 14, height: 14, borderRadius: 4, background: C.venstre, display: "inline-block" }} /> <span>Venstre deltre av 5: nøkler <b>≤ 5</b></span></div>
         <div style={{ display: "flex", alignItems: "center", gap: 8, margin: "4px 0" }}><span style={{ width: 14, height: 14, borderRadius: 4, background: C.hoyre, display: "inline-block" }} /> <span>Høyre deltre av 5: nøkler <b>≥ 5</b></span></div>
         <p style={{ margin: "8px 0 0" }}>Gjelder for alle noder, ikke bare barna. Under 3 ligger 1 til venstre, som er mindre enn 3, og 4 til høyre, som er større enn 3.</p>
