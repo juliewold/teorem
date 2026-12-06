@@ -197,7 +197,7 @@ const KT: Record<string, string[][]> = {
     ["Alle tilfeller", "$O(VE)$", "I det reduserte nettet er $V=O(E)$. En enhet per runde og høyst $V$ par gir $O(VE)$ totalt."]],
   "Stavkapping, rekursiv (CUT-ROD)": [
     ["Alle tilfeller", "$\\Theta(2^n)$", "Antall kall er $C(0)=1$ og $C(n)=1+\\sum_{j=0}^{n-1}C(j)=2C(n-1)$. Hver løkkerunde gir én kant i kalltreet, så totalt arbeid er proporsjonalt med antall kall."]],
-  "Stavkapping med memoisering (FUNC′)": [
+  "Stavkapping med memoisering (CUT-ROD′)": [
     ["Alle tilfeller", "$\\Theta(n^2)$", "Første beregning av lengde $j$ prøver $j$ biter. Alle lengder nås, så vi får $1+2+\\cdots+n=n(n+1)/2$ kandidater, inkludert cache-oppslag."]],
   "Stavkapping (Rod-Cutting)": [
     ["Alle tilfeller", "$\\Theta(n^2)$", "Lengde $j$ prøver $j$ kandidater med konstant tid per oppslag. Summen er $n(n+1)/2$."]],
@@ -208,14 +208,14 @@ const KT: Record<string, string[][]> = {
     ["Alle tilfeller", "$\\Theta(mn)$", "Konstant arbeid per indre celle, pluss $m+n+1$ grunntilfeller. $\\Theta(mn)$ for positive lengder."]],
   "PRINT-LCS": [
     ["Alle tilfeller", "$O(m + n)$", "hvert kall går ett steg mot øverst til venstre"]],
-  "Knapsack (rekursiv)": [
+  "Knapsack(n, W), rekursiv": [
     ["Verste", "$\\Theta(2^n)$", "Hvis alle får plass, gir hvert valg to kall helt ned til tomt utvalg. Treet har $2^n$ blader og konstant arbeid per node."],
     ["Med memoisering", "$O(nW)$", "Høyst $(n+1)(W+1)$ tilstander for positiv $W$, med høyst to valg per tilstand og konstante oppslag. Noen tilstander nås aldri."],
   ],
-  "0-1 ryggsekk (Knapsack)": [
+  "0-1 ryggsekk (Knapsack′)": [
     ["Alle tilfeller", "$\\Theta(nW)$", "For positive $n,W$ dominerer de $n(W+1)$ cellene med to eller færre oppslag per celle. Analysen teller tabelloperasjoner med konstant kostnad."],
   ],
-  "Hent ut gjenstandene (0-1 ryggsekk)": [
+  "Hent ut gjenstandene (HENT-UT)": [
     ["Med ferdig tabell", "$\\Theta(n)$", "Sjekker én gjenstand per rad fra $n$ ned til 1."],
   ],
   "Aktivitetsutvelgelse": [
@@ -321,14 +321,14 @@ export const VARIABLER = {
   "Minimalt snitt (maks-flyt/min-snitt)": "$V$ = antall noder, $E$ = antall kanter",
   "Bipartitt matching med maks-flyt": "$V$ = antall noder, $E$ = antall kanter",
   "Stavkapping, rekursiv (CUT-ROD)": "$n$ = lengden på stangen",
-  "Stavkapping med memoisering (FUNC′)": "$n$ = lengden på stangen",
+  "Stavkapping med memoisering (CUT-ROD′)": "$n$ = lengden på stangen",
   "Stavkapping (Rod-Cutting)": "$n$ = lengden på stangen",
   "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": "$n$ = lengden på stangen",
   "LCS-Length (lengste felles delsekvens)": "$m$, $n$ = lengdene på de to sekvensene",
   "PRINT-LCS": "$m$, $n$ = lengdene på de to sekvensene",
-  "Knapsack (rekursiv)": "$n$ = antall gjenstander, $W$ = kapasiteten",
-  "Hent ut gjenstandene (0-1 ryggsekk)": "$n$ = antall gjenstander",
-  "0-1 ryggsekk (Knapsack)": "$n$ = antall gjenstander, $W$ = kapasiteten",
+  "Knapsack(n, W), rekursiv": "$n$ = antall gjenstander, $W$ = kapasiteten",
+  "Hent ut gjenstandene (HENT-UT)": "$n$ = antall gjenstander",
+  "0-1 ryggsekk (Knapsack′)": "$n$ = antall gjenstander, $W$ = kapasiteten",
   "Aktivitetsutvelgelse": "$n$ = antall aktiviteter",
   "Fraksjonell ryggsekk (kontinuerlig)": "$n$ = antall gjenstander",
   "Rec-Act-Sel": "$n$ = antall aktiviteter",

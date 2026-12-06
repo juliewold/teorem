@@ -192,12 +192,12 @@ fromBank("tree-delete", "Tree-Delete og Transplant", { procedure: "TREE-DELETE" 
 
 // 6 og 7 · Dynamisk programmering og grådighet
 fromBank("cut-rod", "Stavkapping, rekursiv (CUT-ROD)", { example: () => <SimRodRecursion fixed /> });
-fromBank("memoized-cut-rod", "Stavkapping med memoisering (FUNC′)", { example: () => <SimRodMemo fixed /> });
+fromBank("memoized-cut-rod", "Stavkapping med memoisering (CUT-ROD′)", { example: () => <SimRodMemo fixed /> });
 fromBank("bottom-up-cut-rod", "Stavkapping (Rod-Cutting)", { showSimulation: true });
 fromBank("print-cut-rod-solution rod-reconstruction", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)");
 fromBank("lcs-length", "LCS-Length (lengste felles delsekvens)", { showSimulation: true });
 fromBank("print-lcs", "PRINT-LCS", { showSimulation: true });
-fromBank("knapsack-recursive", "Knapsack (rekursiv)");
+fromBank("knapsack-recursive", "Knapsack(n, W), rekursiv");
 set("knapsack-memoized", {
   Pseudocode: codeWindow(slideCode("MEMO-KNAPSACK(i, j)", [
     "if (i, j) in cache",
@@ -213,12 +213,12 @@ set("knapsack-memoized", {
   ])),
   analysisLines: ["1", "9"],
 });
-fromBank("knapsack-bottom-up", "0-1 ryggsekk (Knapsack)", { showSimulation: true });
-fromBank("subset-sum-table", "0-1 ryggsekk (Knapsack)", {
+fromBank("knapsack-bottom-up", "0-1 ryggsekk (Knapsack′)", { showSimulation: true });
+fromBank("subset-sum-table", "0-1 ryggsekk (Knapsack′)", {
   showSimulation: true,
   simulationNote: "For SUBSET-SUM bruker du samme tabellalgoritme med vekt lik verdi for hvert tall og kapasitet lik målet.",
 });
-fromBank("knapsack-reconstruct", "Hent ut gjenstandene (0-1 ryggsekk)", {
+fromBank("knapsack-reconstruct", "Hent ut gjenstandene (HENT-UT)", {
   showSimulation: true,
   active: ["t2", "t3", "t6"],
 });
