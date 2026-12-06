@@ -6,7 +6,6 @@
 import { ExamSection, rt } from "../shared/felles-komponenter";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Eks } from "../shared/felles-losning";
-import { BitsFig } from "./lec6-figurer";
 import { TrappFire } from "./lec6-intro";
 import { TreOgDag, TopDownBottomUpT3 } from "./lec6-tema3";
 import { RyggsekkProblemFig } from "./lec6-problem";
@@ -15,7 +14,7 @@ import { SimStavValg, DelgrafStavFig } from "./lec6-tema2";
 import { SimRodRecursion, SimRodBottomUp, SimRodPrint, RekMemoFig, EXTENDED_LINES } from "./lec6-rod";
 import { DelsekvensFig, SimLCSLength, SimPrintLCS } from "./lec6-lcs";
 import { LcsStrengFig, LcsRegelFig } from "./lec6-tema4";
-import { KN_RECURSIVE_LINES, SimKnapsackFill, SimKnapsackTrace, TaEllerLaFig } from "./lec6-ryggsekk";
+import { KN_RECURSIVE_LINES, SimKnapsackFill, SimKnapsackTrace, TaEllerLaFig, RyggsekkBitsFig, RyggsekkGradigFig } from "./lec6-ryggsekk";
 
 
 export const LECTURE6 = {
@@ -183,31 +182,42 @@ export const LECTURE6 = {
         return (
           <div>
             <h3>Problemet</h3>
-            <p>En ryggsekk tåler vekt 5. Tre gjenstander har vekt og verdi som vist under. Vi vil ha størst mulig total verdi, men total vekt må være høyst 5. Hver gjenstand kan tas én gang, eller ikke.</p>
+            <p>{rt("Ryggsekken tåler vekt $5$. Hver gjenstand kan tas med eller la ligge, og ingen kan tas med flere ganger. Vi vil ha størst mulig total verdi.")}</p>
             <RyggsekkProblemFig />
             <h3>Å ta med eller ikke</h3>
-            <p>For hver gjenstand har vi to valg: vi tar den med, eller vi lar den ligge. Det som er igjen av kapasitet, avgjør hva vi kan gjøre med de andre gjenstandene.</p>
+            <p>{rt("For hver gjenstand sammenligner vi to valg: la den ligge, eller ta den med og bruke av kapasiteten. Verdien blir størst av de to.")}</p>
             <TaEllerLaFig />
-            <p>Hver gjenstand kan velges høyst én gang fordi rekurrensen bare går til raden over. Den gjenstanden vi vurderer nå, er ikke med i noen av de delinstansene vi slår opp.</p>
-            <h3>Tilstand og rekurrens</h3>
-            <ol className="plain">
-              <li><b>Tilstand:</b> K[i, j] er største verdi med de i første gjenstandene og kapasitet j.</li>
-              <li><b>Grunntilfelle:</b> K[0, j] = 0 og K[i, 0] = 0. Uten gjenstander, eller uten plass, er verdien 0.</li>
-              <li><b>Rekurrens:</b> hvis w<sub>i</sub> &gt; j, er K[i, j] = K[i − 1, j]. Ellers er K[i, j] størst av K[i − 1, j] og v<sub>i</sub> + K[i − 1, j − w<sub>i</sub>].</li>
-              <li><b>Rekkefølge:</b> rad for rad, og innen raden j = 0 til W. Svaret er K[n, W].</li>
-            </ol>
-            <p>Et konkret tall først: i rad 2 med kapasitet 5 er «utelat» verdien K[1, 5] = 3. «Ta med» gir v<sub>2</sub> + K[1, 5 − 3] = 4 + K[1, 2] = 4 + 3 = 7. Største verdi er 7, og det er verdien i K[2, 5].</p>
-            <h3>Den rekursive formuleringen (appendiks E)</h3>
-            <PseudoBlock title="KNAPSACK(n, W)" lines={KN_RECURSIVE_LINES} />
-            <p>Den rekursive formuleringen gjør to kall for hver gjenstand som får plass. Mange av kallene er like, så vi memoiserer per par av gjenstandsindeks og kapasitet. KNAPSACK′ fyller hele tabellen i stedet.</p>
-            <h3>Tabellen (F9)</h3>
+            <Def navn="Rekurrensen">
+              <p>{rt("$K[i,j]$ er størst verdi med gjenstandene $1$ til $i$ og kapasitet $j$. Svaret er $K[n,W]$.")}</p>
+              <p>{rt("Grunntilfelle: $K[0,j] = 0$ og $K[i,0] = 0$.")}</p>
+              <p className="rule">{rt("$K[i,j] = \\begin{cases} K[i-1,j] & \\text{hvis } w_i > j \\\\ \\max\\{K[i-1,j],\\; v_i + K[i-1,j-w_i]\\} & \\text{ellers} \\end{cases}$")}</p>
+            </Def>
+            <h3>Den rekursive formuleringen</h3>
+            <p>{rt("Knapsack(n, W) regner ut de samme delinstansene rekursivt, og mange av dem regnes om igjen og igjen. Knapsack′ går i stedet gjennom alle delinstansene rad for rad, og lagrer svarene i $K$.")}</p>
+            <PseudoBlock title="Knapsack(n, W)" lines={KN_RECURSIVE_LINES} />
+            <h3>Tabellen</h3>
             <SimKnapsackFill />
-            <h3>Hent ut gjenstandene (F5)</h3>
-            <p>Start nederst til høyre. Hvis verdien i K[i, j] er den samme som i raden over, lar vi gjenstanden ligge og beholder kapasiteten. Ellers tar vi med gjenstand i og går til kapasitet j − w<sub>i</sub>. I begge tilfeller går vi én rad opp.</p>
+            <h3>Hent ut gjenstandene</h3>
+            <p>{rt("Start nederst til høyre. Er verdien lik raden over, er gjenstanden ikke med. Ellers er den med, og vi går til kapasitet $j − w_i$. Pensum lagrer valgene underveis, som pilene i LCS. HENT-UT er vår egen prosedyre.")}</p>
             <SimKnapsackTrace />
-            <h3>Kjøretid (F9)</h3>
-            <p>Etter basisraden fyller vi n · (W + 1) celler. Med konstant arbeid per celle og positiv W tar det Θ(nW). W kan vokse eksponentielt med bitlengden sin, så kjøretiden kalles pseudopolynomisk.</p>
-            <BitsFig />
+            <h3>Kjøretid</h3>
+            <table className="tab">
+              <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Det den gjør</th></tr></thead>
+              <tbody>
+                <tr><td><b>Knapsack, uten lagring</b></td><td>{rt("eksponentiell")}</td><td>{rt("to kall per gjenstand, og like kall gjentas")}</td></tr>
+                <tr><td><b>Knapsack′</b></td><td>{rt("$\\Theta(nW)$")}</td><td>{rt("fyller $n \\cdot (W+1)$ celler")}</td></tr>
+                <tr><td><b>HENT-UT</b></td><td>{rt("$O(n)$")}</td><td>{rt("én rad opp per steg")}</td></tr>
+              </tbody>
+            </table>
+            <p>{rt("$\\Theta(nW)$ er pseudopolynomisk. $W$ er et tall i input, og bitlengden er $m \\approx \\lg W$. Når $W$ kan være $2^m$, er tiden eksponentiell i $m$. Hvis $W$ er polynomisk i $n$, er tiden polynomisk. Ryggsekkproblemet er NP-hardt.")}</p>
+            <RyggsekkBitsFig />
+            <Eks tittel="Hvorfor rekurrensen er riktig">
+              <p>{rt("Induksjon over $i$. Grunntilfellet $K[0,j] = 0$ er riktig, fordi uten gjenstander er verdien 0. Anta at $K[i-1,j']$ er riktig for alle $j'$.")}</p>
+              <p>{rt("En optimal løsning for $i$ og $j$ har enten gjenstand $i$ med, eller uten. Uten gjenstand $i$ er verdien høyst $K[i-1,j]$, og den kan oppnås. Med gjenstand $i$ er resten en løsning for gjenstandene $1$ til $i-1$ med kapasitet $j-w_i$, så verdien er høyst $v_i + K[i-1,j-w_i]$, og den kan oppnås. Den største av de to er optimal.")}</p>
+            </Eks>
+            <h3>Hvorfor ikke grådig?</h3>
+            <p>{rt("Grådig etter verdi per vekt fungerer for den kontinuerlige varianten (appendiks E), men ikke for 0-1. Med $W = 4$ og de samme gjenstandene tar den gjenstand 1, og da får ikke de andre plass.")}</p>
+            <RyggsekkGradigFig />
             <ExamSection ids={["e22d-19", "e23d-9", "e18d-8"]} />
           </div>
         );
