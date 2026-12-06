@@ -56,82 +56,77 @@ export function AvhengighetFig() {
   );
 }
 
-// LCS: rutenettet har 10 plasser. Der et tegn ikke er med, står et «–». Tallene er de samme som i tabellen (lec6-lcs.tsx).
-const LCS_X0 = 40, LCS_PITCH = 58, LCS_S = 46;
-const colX = (c) => LCS_X0 + c * LCS_PITCH;
-
-// En rad med tegn. Tegn i LCS er lilla, tegn som droppes er grå og stiplet.
-function TegnRad({ ord, cols, markert = [], dimmet = [], y, opacity = 1 }) {
+// LCS: fotfeste og tresteg. Fem like tegn i samme rekkefølge (teste) gir lengde 5, og det er det lengste som finnes.
+const LX = "fotfeste", LY = "tresteg";
+// Kolonnene i justeringen: tegnindeks i X og Y (null der vi setter inn et «–»).
+const ALIGN_X = [0, 1, 2, 3, 4, 5, 6, 7, null];
+const ALIGN_Y = [null, null, 0, 1, 2, 3, 4, 5, 6];
+const ALIGN_MATCH = [2, 4, 5, 6, 7];
+const ALIGN_LINKS = [[2, 0], [4, 2], [5, 3], [6, 4], [7, 5]];
+const LCS_STEG = [
+  { mode: "ord", links: false, eq: "To ord: fotfeste og tresteg", txt: "Vi vil finne den lengste delsekvensen som er felles for begge ordene. Tegnene må stå i samme rekkefølge, men de trenger ikke ligge etter hverandre.", vars: [] },
+  { mode: "ord", links: true, eq: "Like tegn: t, e, s, t, e", txt: "Linjene binder sammen like tegn i riktig rekkefølge. Det gir fem par.", vars: [] },
+  { mode: "justert", links: false, eq: "Vi setter ordene opp under hverandre, med «–» der vi dropper et tegn", txt: "Grå tegn er ikke med i delsekvensen. Rekkefølgen er bevart.", vars: [] },
+  { mode: "justert", links: false, fasit: true, eq: "LCS = teste, lengde 5", txt: "De markerte kolonnene gir delsekvensen. Ingen felles delsekvens er lengre.", vars: [] },
+];
+export function SimLCSProblem() {
   return (
-    <g style={{ opacity, transition: "opacity 0.3s" }}>
-      {ord.split("").map((ch, k) => {
-        const m = markert.includes(k), d = dimmet.includes(k), x = colX(cols[k]);
-        return (
-          <g key={k}>
-            <rect x={x} y={y} width={LCS_S} height={LCS_S} rx={8} style={{ fill: m ? `color-mix(in srgb, ${VCOL6.c} 22%, transparent)` : SURF, stroke: m ? VCOL6.c : d ? "#94a3b8" : FG, strokeWidth: m ? 3 : 2, strokeDasharray: d ? "5 4" : undefined }} />
-            <text x={x + LCS_S / 2} y={y + 30} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: m ? VCOL6.c : d ? MUTED : FG }}>{ch}</text>
-          </g>
-        );
-      })}
+    <Sim6 noCode steps={LCS_STEG} title="LCS: justering" figW={620} figH={240} maxScale={1.15} minYellow={80}
+      renderFigure={(st) => <JusteringFig st={st} />} />
+  );
+}
+
+function JusteringFig({ st }) {
+  const x0 = 56, P = 46, S = 36;
+  const yX = 52, yY = 170;
+  const cx = (c) => x0 + c * P + S / 2;
+  const med = st.mode === "justert";
+  const markert = (c) => ALIGN_MATCH.includes(c);
+  const boks = (x, y, ch, farge, dimmet) => (
+    <g key={x + "-" + y + ch}>
+      <rect x={x} y={y} width={S} height={S} rx={8} style={{ fill: farge ? `color-mix(in srgb, ${farge} 22%, transparent)` : SURF, stroke: farge || (dimmet ? "#94a3b8" : FG), strokeWidth: farge ? 3 : 2, strokeDasharray: dimmet ? "5 4" : undefined }} />
+      <text x={x + S / 2} y={y + 25} textAnchor="middle" style={{ fontSize: 21, fontWeight: 800, fill: farge || (dimmet ? MUTED : FG) }}>{ch}</text>
     </g>
   );
-}
-const gapTekst = (cols, y, opacity = 1) => cols.map(c => <text key={"g" + y + c} x={colX(c) + LCS_S / 2} y={y + 30} textAnchor="middle" style={{ fontSize: 26, fontWeight: 800, fill: MUTED, opacity }}>–</text>);
-const RAD = (n) => Array.from({ length: n }, (_, k) => k);
-
-// Steg for steg: fotfeste og tresteg, fra to ord til alignment der LCS-tegnene står i samme kolonner.
-const LCS_TREFF = [[2, 0], [4, 2], [5, 3], [6, 4], [7, 5]];
-export function SimLCSProblem() {
-  const Xi = LCS_TREFF.map(t => t[0]), Yi = LCS_TREFF.map(t => t[1]);
-  const steg = [
-    { s: 0, eq: "To ord: X = fotfeste og Y = tresteg", txt: "Vi vil finne den lengste delsekvensen som finnes i begge ordene. Tegnene må stå i samme rekkefølge." },
-    { s: 1, eq: "Felles tegn: t, e, s, t, e", txt: "Linjene binder sammen like tegn i samme rekkefølge. Det gir fem par." },
-    { s: 2, eq: "X: fotf–este–", txt: "Vi skriver ordene over hverandre og setter «–» der vi dropper et tegn. Grå tegn er ikke med." },
-    { s: 3, eq: "Y: ––t–resteg", txt: "Nederst er også Y med «–» der vi dropper et tegn. De like tegnene står i samme kolonner." },
-    { s: 4, eq: "LCS = teste: fem kolonner med like tegn", txt: "De markerte kolonnene gir delsekvensen «teste», lengde 5. Det er svaret i tabellen nederst i hjørnet." },
-  ].map(x => ({ ...x, vars: [] }));
+  const gap = (x, y) => <text key={"g" + x + y} x={x + S / 2} y={y + 26} textAnchor="middle" style={{ fontSize: 24, fontWeight: 800, fill: MUTED }}>–</text>;
+  const ordX = [...LX].map((ch, k) => k);
+  const ordY = [...LY].map((ch, k) => k);
   return (
-    <Sim6 noCode steps={steg} title="LCS: alignment" figW={620} figH={220} maxScale={1.15} minYellow={80}
-      renderFigure={(st) => {
-        const s = st.s;
-        const yTop = 44, yBunn = 146;
-        const xCols = s < 2 ? RAD(8) : [0, 1, 2, 3, 5, 6, 7, 8];
-        const yCols = s < 3 ? RAD(7) : [2, 4, 5, 6, 7, 8, 9];
-        const xMarkert = s >= 1 ? Xi : [];
-        const xDimmet = s >= 2 ? [1, 3] : [];
-        const yMarkert = s >= 1 ? Yi : [];
-        const yDimmet = s >= 3 ? [1, 6] : [];
-        return (
-          <svg viewBox="0 0 620 220" width="620" height="220" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Alignment av fotfeste og tresteg, der LCS-tegnene er teste">
-            {s === 1 && Xi.map((i, k) => <line key={"l" + k} x1={colX(i) + LCS_S / 2} y1={yTop + LCS_S} x2={colX(Yi[k]) + LCS_S / 2} y2={yBunn} style={{ stroke: VCOL6.c, strokeWidth: 2.6 }} />)}
-            {s === 4 && [2, 5, 6, 7, 8].map(c => <rect key={"b" + c} x={colX(c) - 5} y={yTop - 12} width={LCS_S + 10} height={yBunn + LCS_S - yTop + 24} rx={12} style={{ fill: "none", stroke: VCOL6.c, strokeWidth: 2, strokeDasharray: "6 5" }} />)}
-            <TegnRad ord={X_ORD} cols={xCols} markert={xMarkert} dimmet={xDimmet} y={yTop} />
-            {s >= 2 && gapTekst([4, 9], yTop)}
-            <TegnRad ord={Y_ORD} cols={yCols} markert={yMarkert} dimmet={yDimmet} y={yBunn} opacity={s === 2 ? 0 : 1} />
-            {s >= 3 && gapTekst([0, 1, 3], yBunn)}
-          </svg>
-        );
-      }} />
+    <svg viewBox="0 0 620 240" width="620" height="240" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Justering av fotfeste og tresteg med like tegn i samme rekkefølge">
+      {!med && <text x={x0} y={yX - 14} style={{ fontSize: 14, fontWeight: 800, fill: MUTED }}>X</text>}
+      {!med && <text x={x0} y={yY - 14} style={{ fontSize: 14, fontWeight: 800, fill: MUTED }}>Y</text>}
+      {!med && st.links && ALIGN_LINKS.map(([i, j], k) => (
+        <line key={"l" + k} x1={x0 + i * P + S / 2} y1={yX + S} x2={x0 + j * P + S / 2} y2={yY} style={{ stroke: VCOL6.c, strokeWidth: 2.6 }} />
+      ))}
+      {!med && ordX.map(k => boks(x0 + k * P, yX, LX[k], st.links && ALIGN_LINKS.some(l => l[0] === k) ? VCOL6.c : null, false))}
+      {!med && ordY.map(k => boks(x0 + k * P, yY, LY[k], st.links && ALIGN_LINKS.some(l => l[1] === k) ? VCOL6.c : null, false))}
+      {med && ALIGN_X.map((k, c) => k === null ? gap(x0 + c * P, yX) : boks(x0 + c * P, yX, LX[k], markert(c) ? VCOL6.c : null, !markert(c)))}
+      {med && ALIGN_Y.map((k, c) => k === null ? gap(x0 + c * P, yY) : boks(x0 + c * P, yY, LY[k], markert(c) ? VCOL6.c : null, !markert(c)))}
+      {med && st.fasit && ALIGN_MATCH.map(c => <rect key={"r" + c} x={x0 + c * P - 5} y={yX - 12} width={S + 10} height={yY + S - yX + 24} rx={12} style={{ fill: "none", stroke: VCOL6.c, strokeWidth: 2, strokeDasharray: "6 5" }} />)}
+      {med && <text x={x0} y={yX - 22} style={{ fontSize: 14, fontWeight: 800, fill: MUTED }}>X</text>}
+      {med && <text x={x0} y={yY + 56} style={{ fontSize: 14, fontWeight: 800, fill: MUTED }}>Y</text>}
+    </svg>
   );
 }
-const X_ORD = "fotfeste";
-const Y_ORD = "tresteg";
 
 // Ryggsekk: tre gjenstander, og alle mulige valg. Det beste valget er ikke alltid gyldig.
 const GJENSTANDER = [{ n: 1, w: 2, v: 3 }, { n: 2, w: 3, v: 4 }, { n: 3, w: 4, v: 5 }];
 const KAP = 5;
 const VALG = [
   { navn: "ingen", ids: [], w: 0, v: 0 },
-  { navn: "1, 2", ids: [1, 2], w: 5, v: 7 },
+  { navn: "1", ids: [1], w: 2, v: 3 },
+  { navn: "2", ids: [2], w: 3, v: 4 },
   { navn: "3", ids: [3], w: 4, v: 5 },
+  { navn: "1, 2", ids: [1, 2], w: 5, v: 7 },
   { navn: "1, 3", ids: [1, 3], w: 6, v: 8 },
-  { navn: "2, 3", ids: [2, 3], w: 7, v: 9 }
+  { navn: "2, 3", ids: [2, 3], w: 7, v: 9 },
+  { navn: "1, 2, 3", ids: [1, 2, 3], w: 9, v: 12 }
 ];
 export function RyggsekkProblemFig() {
   const u = 100, x0 = 90, yBag = 142;
-  const tabY = 246, rad = 26;
+  const tabY = 246, rad = 22;
   return (
-    <svg viewBox="0 0 680 414" width="680" height="414" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Ryggsekkproblemet med tre gjenstander og kapasitet 5, og alle valg">
+    <svg viewBox="0 0 680 462" width="680" height="462" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Ryggsekkproblemet med tre gjenstander og kapasitet 5, og alle valg">
       {GJENSTANDER.map((g, k) => {
         const x = 40 + k * 210;
         return (
@@ -147,12 +142,12 @@ export function RyggsekkProblemFig() {
       <rect x={x0} y={yBag} width={KAP * u} height={44} rx={10} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2.6 }} />
       {[1, 2, 3, 4].map(t => <line key={t} x1={x0 + t * u} y1={yBag} x2={x0 + t * u} y2={yBag + 44} style={{ stroke: VCOL6.W, strokeWidth: 1.4, opacity: 0.6 }} />)}
       {[0, 1, 2, 3, 4, 5].map(t => <text key={"t" + t} x={x0 + t * u} y={yBag + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>{t}</text>)}
-      <text x="20" y={tabY - 14} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Velg gjenstander med total vekt ≤ 5. Hva er største verdi?</text>
+      <text x="20" y={tabY - 14} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Alle valg. Hvilke gir størst verdi uten å bli for tunge?</text>
       {["Valg", "Vekt", "Verdi", "Gyldig?"].map((h, k) => (
         <text key={h} x={[40, 200, 330, 470][k]} y={tabY + 12} style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>{h}</text>
       ))}
       {VALG.map((r, k) => {
-        const y = tabY + 42 + k * rad;
+        const y = tabY + 40 + k * rad;
         const gyldig = r.w <= KAP;
         const beste = r.navn === "1, 2";
         return (
