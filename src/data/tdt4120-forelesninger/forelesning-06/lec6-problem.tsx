@@ -1,16 +1,18 @@
 // @ts-nocheck
 // Forelesning 6: problemfigurene. De vises før algoritmene, slik at det er klart hva vi prøver å løse.
 // Tallene er de samme som i simuleringene: stav 4 med priser 1, 5, 8, 9 (lysark 35), LCS for fotfeste og tresteg
-// (lysark 146–147), og ryggsekk med tre gjenstander og kapasitet 5.
+// (lysark 146–147), og ryggsekk med tre gjenstander og kapasitet 5 (samme farger som i resten av tema 5).
 import * as React from "react";
-import { VCOL6 } from "./lec6-farger";
+import { VCOL6, GJENSTAND6 } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
-
+import { Sekk, KW, KV, KCAP, ENHET } from "./lec6-ryggsekk";
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
 const NEI = "#dc2626";
+const SVG_STIL = { display: "block", maxWidth: "100%", height: "auto", overflow: "visible" };
+const tint = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
 
 // Pil mellom to sirkler, trimmet på radiusen. Brukes i grafene under.
 function Kant({ a, b, R = 22, col = "#64748b", dashed = false, marker = "grey" }) {
@@ -56,58 +58,35 @@ export function AvhengighetFig() {
   );
 }
 
-
-const GJENSTANDER = [{ n: 1, w: 2, v: 3 }, { n: 2, w: 3, v: 4 }, { n: 3, w: 4, v: 5 }];
-const KAP = 5;
-const VALG = [
-  { navn: "ingen", ids: [], w: 0, v: 0 },
-  { navn: "1", ids: [1], w: 2, v: 3 },
-  { navn: "2", ids: [2], w: 3, v: 4 },
-  { navn: "3", ids: [3], w: 4, v: 5 },
-  { navn: "1, 2", ids: [1, 2], w: 5, v: 7 },
-  { navn: "1, 3", ids: [1, 3], w: 6, v: 8 },
-  { navn: "2, 3", ids: [2, 3], w: 7, v: 9 },
-  { navn: "1, 2, 3", ids: [1, 2, 3], w: 9, v: 12 }
-];
-
+// Tre gjenstander, der bredden viser vekten. Gjenstand 1 og 2 ligger i ryggsekken: vekt 5 og verdi 7.
 export function RyggsekkProblemFig() {
-  const u = 100, x0 = 90, yBag = 142;
-  const tabY = 246, rad = 22;
+  const H = 320;
+  const tiles = [];
+  let x = 20;
+  KW.forEach((w, k) => { tiles.push({ k, w, v: KV[k], x }); x += w * ENHET + 24; });
   return (
-    <svg viewBox="0 0 680 462" width="680" height="462" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Ryggsekkproblemet med tre gjenstander og kapasitet 5, og alle valg">
-      {GJENSTANDER.map((g, k) => {
-        const x = 40 + k * 210;
+    <svg viewBox={`0 0 700 ${H}`} width={700} height={H} style={SVG_STIL} role="img" aria-label="Tre gjenstander med vekt 2, 3 og 4 og verdi 3, 4 og 5. Ryggsekken har kapasitet 5, og gjenstand 1 og 2 ligger inni med vekt 5 og verdi 7.">
+      <text x={0} y={24} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Tre gjenstander, og en ryggsekk med kapasitet W = 5</text>
+      <text x={0} y={46} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>Bredden viser vekten. Verdien står under navnet.</text>
+      {tiles.map(t => {
+        const col = GJENSTAND6[t.k];
         return (
-          <g key={g.n}>
-            <rect x={x} y={20} width={180} height={84} rx={12} style={{ fill: SURF, stroke: FG, strokeWidth: 2.2 }} />
-            <text x={x + 14} y={48} style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.i }}>Gjenstand {g.n}</text>
-            <text x={x + 14} y={74} style={{ fontSize: 16, fontWeight: 700, fill: FG }}>vekt {g.w}</text>
-            <text x={x + 14} y={96} style={{ fontSize: 16, fontWeight: 700, fill: FG }}>verdi {g.v}</text>
+          <g key={t.k}>
+            <rect x={t.x} y={58} width={t.w * ENHET} height={88} rx={12} style={{ fill: tint(col, 18), stroke: col, strokeWidth: 2.8 }} />
+            <text x={t.x + 12} y={82} style={{ fontSize: 15, fontWeight: 800, fill: col }}>{`Gjenstand ${t.k + 1}`}</text>
+            <text x={t.x + 12} y={104} style={{ fontSize: 14, fontWeight: 700, fill: FG }}>{`vekt ${t.w}`}</text>
+            <text x={t.x + 12} y={124} style={{ fontSize: 14, fontWeight: 700, fill: FG }}>{`verdi ${t.v}`}</text>
           </g>
         );
       })}
-      <text x={x0} y={130} style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.W }}>Ryggsekken har kapasitet 5</text>
-      <rect x={x0} y={yBag} width={KAP * u} height={44} rx={10} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2.6 }} />
-      {[1, 2, 3, 4].map(t => <line key={t} x1={x0 + t * u} y1={yBag} x2={x0 + t * u} y2={yBag + 44} style={{ stroke: VCOL6.W, strokeWidth: 1.4, opacity: 0.6 }} />)}
-      {[0, 1, 2, 3, 4, 5].map(t => <text key={"t" + t} x={x0 + t * u} y={yBag + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>{t}</text>)}
-      <text x="20" y={tabY - 14} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Alle valg. Hvilke gir størst verdi uten å bli for tunge?</text>
-      {["Valg", "Vekt", "Verdi", "Gyldig?"].map((h, k) => (
-        <text key={h} x={[40, 200, 330, 470][k]} y={tabY + 12} style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>{h}</text>
+      <Sekk x={20} y={206} deler={[{ i: 1, w: KW[0], v: KV[0] }, { i: 2, w: KW[1], v: KV[1] }]} />
+      {[0, 1, 2, 3, 4, 5].map(t => (
+        <text key={"t" + t} x={20 + t * ENHET} y={284} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{t}</text>
       ))}
-      {VALG.map((r, k) => {
-        const y = tabY + 40 + k * rad;
-        const gyldig = r.w <= KAP;
-        const beste = r.navn === "1, 2";
-        return (
-          <g key={r.navn}>
-            {beste && <rect x="30" y={y - 17} width="620" height={rad} rx="6" style={{ fill: `color-mix(in srgb, ${VCOL6.r} 18%, transparent)` }} />}
-            <text x="40" y={y} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{r.navn}</text>
-            <text x="200" y={y} style={{ fontSize: 16, fontWeight: 700, fill: FG }}>{r.w}</text>
-            <text x="330" y={y} style={{ fontSize: 16, fontWeight: 700, fill: FG }}>{r.v}</text>
-            <text x="470" y={y} style={{ fontSize: 16, fontWeight: 800, fill: gyldig ? VCOL6.r : NEI }}>{gyldig ? (beste ? "ja, best" : "ja") : "nei, for tung"}</text>
-          </g>
-        );
-      })}
+      <text x={20} y={306} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{`Vekt 5 av ${KCAP}, verdi 3 + 4 = 7`}</text>
+      <rect x={380} y={206} width={4 * ENHET} height={56} rx={12} style={{ fill: "none", stroke: GJENSTAND6[2], strokeWidth: 2.4, strokeDasharray: "6 4" }} />
+      <text x={380} y={282} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>{"Gjenstand 3 blir utenfor:"}</text>
+      <text x={380} y={300} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>{"med 1 og 2 blir vekten 5 + 4 = 9"}</text>
     </svg>
   );
 }
