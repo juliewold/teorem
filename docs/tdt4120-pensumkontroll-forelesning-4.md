@@ -1,11 +1,11 @@
 # Pensumkontroll: forelesning 4 (Rangering i lineær tid)
 
-**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik (nederst).** Kontrollen følger `docs/tdt4120-pensumkontroll-forelesning-1.md` og `docs/tdt4120-pensumkontroll-forelesning-3.md`.
+**Status: godkjent 2026-12-03 med dokumenterte avvik (nederst).** Kontrollen følger `docs/tdt4120-pensumkontroll-forelesning-1.md` og `docs/tdt4120-pensumkontroll-forelesning-3.md`.
 
 ## Kilder
 
 - **Pensumheftet 2026:** D1–D7 og Z1–Z10 (side v).
-- **Lysark `forelesn04_kort.pdf`:** alle 167 sider lest som tekst. Lokal kopi i `3.semester/Algdat`.
+- **Lysark `forelesn04_kort.pdf`:** alle 167 sider lest som tekst.
 - **CLRS 4. utgave:** lokal PDF. Kap. 8.1–8.4 (PDF-sider 227–248), kap. 9.1–9.3 (PDF-sider 249–262). Drive-kopien gir bare et utdrag til app. A, så den ble ikke brukt.
 - **Øving 4 med løsningsforslag `lf-04.pdf`:** alle oppgaver. Kortene i `ov4-kort.tsx` og `lec4-kort.tsx` er kontrollert mot løsningen.
 - **Eksamener 2016–2026 med løsningsforslag (lokale PDF-er):** alle oppgaver er søkt etter lecture 4-stoff. De relevante er lest, og dekningen står under.
@@ -74,11 +74,21 @@
 - **Kontrast i mørk modus:** målt med skript for temaene 1–8. Brikkefargene for grønn og oransje er mørkere. Variabelnavnene i variabelpanelet og linjenummeret i kodevinduet er rettet.
 - **Delte filer:** `forelesninger.css` har fått `--on-accent`, slik at aktive temaknapper har mørk tekst i mørk modus. Lysmodus-tokenene `--v-r`, `--v-d`, `--v-A` og `--teal` er mørkere, for at teksten skal nå 4,5:1. Fargetonene er beholdt.
 
+## Endringer 2026-12-06 (pedagogisk omstrukturering)
+
+- Læringsmål-merkene i temaene er fjernet. Boksen «Læringsmål fra pensumheftet» er uendret. Hvert tema har en kort oversikt, figur eller simulering, en egenskapstabell (kjøretid og stabilitet), og så utregninger og eksamen. Turkise bokser er fjernet, og begreper defineres før de brukes.
+- «Hva» og «Hvorfor» er slått sammen til én «Idé»-linje. Stabil sortering er definert én gang, i tema 1.
+- Utregninger og bevis for Ω(n lg n), Randomized-Select, Select, Bucket-Sort og Counting/Radix ligger i sammenleggbare bokser. Kjøretiden står synlig i hvert tema.
+- Overskriftene i simuleringene har færre linjer, siden forklaringen står i temaet.
+- Beslutningstreet forklarer hva ja/nei gjør, og hva løvene viser.
+- Select er lagt til i sammendragstabellen i tema 8 (verste tilfelle O(n)). Pseudokoden for Select ligger i en sammenleggbar boks i tema 3.
+- Kontroll: forelesningen er gjennomgått i nettleseren i lys og mørk modus, og i 375 px bredde uten sideutflyt. Innholdet er kontrollert mot læringsmålene og lysarkene for sorteringsgrensen, Select og de tre sorteringsalgoritmene. CLRS er ikke lest på nytt i denne runden, og utregningene er ikke kontrollert side for side.
+
 ## Dokumenterte avvik
 
 1. **Select er en statisk figur**, uten steg-for-steg-simulering. Lysarkene har heller ingen simulering av Select (lysark s. 111).
 2. **Lysmodus i andre forelesninger:** etter token-endringen er det fortsatt kontrastavvik i forelesning 7 (grått `--muted` på teal-bakgrunn, og grønn `#16a34a` i Best/Gjennomsnittlig) og forelesning 10 (olivengrønn `w`, gull `π`). Disse fargene er ikke delte tokens, og er ikke rettet her.
-3. **Lysmodus i forelesning 4:** tabellen i tema 8 har «Beste» i `--green` (4,43:1 på lys bakgrunn).
+3. **Lysmodus i forelesning 4:** rettet. Tabellen i tema 8 bruker nå vanlig tekst i overskriftene, i stedet for `--green` (4,43:1 på lys bakgrunn).
 4. **Mobil (375 px) er ikke kontrollert** i denne godkjenningsrunden.
 5. **Berkeley-demoen** for Radix-Sort krever CalNet-innlogging, og er ikke åpnet.
 6. **Lysarkets sider 92–167** er lest som tekst, uten visuell kontroll av hver side.
