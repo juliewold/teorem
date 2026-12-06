@@ -8,7 +8,8 @@ import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Eks } from "../shared/felles-losning";
 import { lt6 } from "./lec6-farger";
 import { BitsFig } from "./lec6-figurer";
-import { TrappFire, DelGraf, OverlappTre, TopDownBottomUp } from "./lec6-intro";
+import { TrappFire } from "./lec6-intro";
+import { TreOgDag, TopDownBottomUpT3 } from "./lec6-tema3";
 import { RyggsekkProblemFig } from "./lec6-problem";
 import { Def, TrappDelFig, DagFig, TreDagFig, OptDelFig, LengsteEnkelFig } from "./lec6-tema1";
 import { SimStavValg, DelgrafStavFig } from "./lec6-tema2";
@@ -117,48 +118,35 @@ export const LECTURE6 = {
       id: 3, title: "Dyn. prog.: hva er det?", C: function T6t3() {
         return (
           <div>
-            <p><b>Dynamisk programmering</b> løser et problem ved å løse hver delinstans én gang, lagre svaret, og bruke det igjen. Stavkapping er et eksempel. Her er et enda enklere eksempel, med samme struktur.</p>
-            <h3>Et konkret eksempel: trappen</h3>
-            <p>Du står på trinn 0 og kan ta ett eller to steg av gangen. Hvor mange veier finnes det opp til trinn 4?</p>
+            <p>{rt("Dynamisk programmering løser hver delinstans én gang, lagrer svaret, og bruker det igjen. Trappen fra tema 1 viser idéen.")}</p>
             <TrappFire />
-            <h3>Rekurrensen</h3>
-            <p>Veiene til trinn 4 er veiene til trinn 3 med ett steg, og veiene til trinn 2 med to steg. Altså er <b>f(4) = f(3) + f(2) = 3 + 2 = 5</b>.</p>
-            <ol className="plain">
-              <li><b>Tilstand:</b> f(n) er antall veier opp til trinn n.</li>
-              <li><b>Grunntilfelle:</b> f(0) = 1 og f(1) = 1.</li>
-              <li><b>Rekurrens:</b> f(n) = f(n − 1) + f(n − 2) for n ≥ 2.</li>
-              <li><b>Svar:</b> f(n). Med lagring er kjøretiden Θ(n), når vi teller addisjonene.</li>
-            </ol>
-            <h3>Når kan vi bruke DP?</h3>
-            <p>To egenskaper må være til stede:</p>
-            <ul>
-              <li><b>Optimal delstruktur (F6):</b> en optimal løsning består av optimale delløsninger. For stavkapping gjelder det, siden r[n] bygges av r[j] for mindre j.</li>
-              <li><b>Overlappende delproblemer (F7):</b> samme delinstans dukker opp flere ganger i rekursjonen. Hvis hver delinstans er unik, gir ikke lagring noe.</li>
-            </ul>
-            <h3>Delproblem (F1)</h3>
-            <DelGraf />
-            <p><b>Slik finner du delproblemene:</b> spør hva det siste valget er. For trappen er det siste steget 1 eller 2, så delproblemene er f(n − 1) og f(n − 2).</p>
-            <h3>Overlappende delproblemer (F7)</h3>
-            <OverlappTre />
-            <p>Uten lagring regnes f(2) ut to ganger. Med lagring regnes hvert delproblem ut én gang.</p>
+            <h3>Når fungerer det?</h3>
+            <Def navn="Overlappende delinstanser (F7)">Samme delinstans trengs flere ganger. Da er det noe å spare ved å lagre svaret.</Def>
+            <Def navn="Optimal delstruktur (F6)">En optimal løsning er satt sammen av optimale delløsninger. Da blir svaret riktig.</Def>
+            <p>{rt("Overlapp gjør DP raskere, og optimal delstruktur gjør den riktig. Trappen har begge. Hvis optimal delstruktur ikke gjelder, se tema 1.")}</p>
+            <h3>Tre eller DAG</h3>
+            <p>{rt("Splitt og hersk deler problemet i delinstanser som ikke overlapper, så grafen blir et tre. DP bruker de samme delinstansene flere ganger, så grafen blir en DAG.")}</p>
+            <Def navn="Pilkonvensjon (F1)">En pil fra A til B betyr at A trenger svaret til B. Pilene viser avhengighet. Beregningen går motsatt vei.</Def>
+            <TreOgDag />
             <h3>Top-down og bottom-up (F3, F4)</h3>
-            <p>Figuren under viser f(4) på tre måter. Til venstre regnes alle kallene. I midten slås lagrede svar opp. Til høyre fylles tabellen fra venstre, og hver celle bruker de to foregående.</p>
-            <TopDownBottomUp />
-            <ul>
-              <li><b>Top-down</b> starter fra det store problemet og kaller seg selv på mindre delinstanser. Med memoisering regnes bare de delinstansene som faktisk trengs ut.</li>
-              <li><b>Bottom-up</b> starter fra grunntilfellene og fyller tabellen i avhengighetsrekkefølge. Det trengs ingen rekursjon, og det er ofte enklere å analysere kjøretiden.</li>
-            </ul>
-            <h3>Designmetoden (F2)</h3>
+            <p>{rt("Top-down starter fra hovedinstansen og kaller seg selv. Med memoisering regnes hver delinstans ut én gang. Bottom-up starter fra grunntilfellene og fyller tabellen i avhengighetsrekkefølge.")}</p>
+            <TopDownBottomUpT3 />
+            <h3>Topologisk rekkefølge</h3>
+            <Def navn="Topologisk rekkefølge">En rekkefølge der hver delinstans kommer etter alle delinstansene den trenger. Bottom-up må bruke en slik rekkefølge.</Def>
+            <p>{rt("Trappen har flere gyldige rekkefølger, for eksempel kan $f(1)$ og $f(0)$ bytte plass. Tallene i bottom-up-figuren over er én av dem.")}</p>
+            <h3>Designmetoden i fire steg (F2)</h3>
             <ol className="plain">
-              <li>{rt("Karakteriser strukturen i en optimal løsning, og vis at den har optimal delstruktur.")}</li>
-              <li>{rt("Definer rekurrensen med delinstansene.")}</li>
-              <li>{rt("Beregn verdien, bottom-up eller memoisert.")}</li>
-              <li>{rt("Konstruer en optimal løsning fra det du har lagret.")}</li>
-              <li>{rt("Regn ut kjøretiden: summer arbeidet per delinstans og ta med kostnaden for å bygge løsningen.")}</li>
+              <li>{rt("Karakteriser en optimal løsning. Trappen: siste steg er 1 eller 2.")}</li>
+              <li>{rt("Definer rekurrensen. Trappen: $f(n) = f(n-1) + f(n-2)$, med $f(0) = f(1) = 1$.")}</li>
+              <li>{rt("Beregn verdien, top-down med memoisering eller bottom-up.")}</li>
+              <li>{rt("Konstruer en optimal løsning (F5). Lagre valget i hver delinstans, slik at du kan hente ut selve løsningen.")}</li>
             </ol>
-            <h3>Kjenne igjen DP på eksamen</h3>
-            <p>Kan problemet deles i mindre av samme type? Kan svaret skrives med svarene for de mindre? Dukker de samme mindre problemene opp flere ganger? Ord som «antall måter», «størst» eller «minst» er vanlige tegn.</p>
-            <ExamSection ids={["e22d-3", "e17a-4", "e17d-1b", "e21a-4", "e23a-15", "e23a-16", "e25a-12", "e23a-19", "e25d-19", "e26a-18"]} />
+            <h3>Korrekthet, kjøretid og tid–minne</h3>
+            <Def navn="Korrekthet (Z4)">Cut-and-paste: anta at delløsningen i en optimal løsning ikke er optimal. Bytt den med en bedre, og få en bedre totalløsning. Det er en motsigelse.</Def>
+            <Def navn="Kjøretid (Z6)">Antall delinstanser ganger arbeid per delinstans. Trappen har $n$ delinstanser med konstant arbeid, så kjøretiden er $\Theta(n)$.</Def>
+            <p>{rt("Tid–minne: tabellen bruker plass for å spare tid. Det lønner seg bare når delinstanser brukes flere ganger.")}</p>
+            <h3>Eksamen</h3>
+            <ExamSection ids={["e22d-3", "e17a-4", "e17d-1b", "e21a-4", "e23a-15", "e23a-19", "e25a-12", "e26a-18"]} />
           </div>
         );
       }
