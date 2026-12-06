@@ -272,6 +272,7 @@ export const LECTURE6 = {
               <div>{rt("LCS handler om delsekvenser, ikke delstrenger.")}</div>
               <div>{rt("Memoisering sparer arbeid når flere grener når samme delinstans.")}</div>
             </div>
+            <ExamSection ids={["e23a-16", "e25d-19"]} />
           </div>
         );
       }
