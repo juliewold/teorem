@@ -5,7 +5,7 @@ import { SimFraksjonell } from "./lec7-simuleringer";
 import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";
 import { SimDecode } from "./lec7-decode";
 import { SimDrink } from "./lec7-drink";
-import { CoinFig, ExchangeFig, HuffBytteFig, HuffProblemFig, AntenneFig } from "./lec7-figurer";
+import { CoinFig, ExchangeFig, HuffBytteFig, HuffProblemFig, AntenneFig, RyggsekkForskjellFig } from "./lec7-figurer";
 import { VCODE7, WIN7 } from "./lec7-farger";
 
 // ---------- Forelesning 7: Grådige algoritmer ----------
@@ -131,16 +131,18 @@ export const LECTURE7 = {
       id: 2, title: "Fraksjonell ryggsekk", C: function T7t2() {
         return (
           <div>
-            <Maa kunne="velge gjenstander etter verdi per kilo, ta en brøkdel hvis den neste gjenstanden bare delvis får plass." hvorfor="G3. Eksamen 2026 aug. 9 er akkurat denne oppgaven, og den er tydelig med tall." />
-            <p><b>Problemet:</b> {rt("Velg andeler av gjenstander med positiv vekt $w$ og ikke-negativ verdi $v$. Maksimer totalverdien innenfor kapasitet $W$.")}</p>
+            <p><b>Problemet:</b> {rt("Gjenstander har verdi $v$ og vekt $w$. Vi kan ta en brøkdel av en gjenstand. Fyll sekken med kapasitet $W$ slik at totalverdien blir størst mulig.")}</p>
             <h3>Drinkproblemet</h3>
-            <p>Vi har tre flasker med ulik drikke, og et glass som rommer 6 l. Hvilken drikke skal glasset få, for mest mulig verdi?</p>
+            <p>Glasset er sekken, og litrene er brøkdeler av flaskene. Hvilken drikke gir mest verdi når glasset rommer 6 l?</p>
             <SimDrink />
-            <h3>Problemet og løsningen</h3>
-            <SimFraksjonell />
-            <h3>Hvorfor ta høyest verdi per kilo?</h3>
-            <p>Hvert kilo i sekken bør være så verdifullt som mulig. Hvis vi har et kilo av en gjenstand med lav verdi per kilo, kan vi bytte det mot et kilo av en med høyere verdi per kilo. Vekten er den samme, og verdien går ikke ned. Ta mest mulig av den med høyest verdi per kilo først.</p>
+            <h3>Hel gjenstand eller brøkdel?</h3>
+            <p>Med 0–1 må vi ta hele gjenstander, og den grådige regelen gir da ikke nødvendigvis den beste løsningen. Med brøkdeler gir den grådige regelen alltid den beste løsningen.</p>
+            <RyggsekkForskjellFig />
+            <h3>Hvorfor etter verdi per kilo?</h3>
+            <p>Hvert kilo i sekken bør være så verdifullt som mulig. Hvis vi har et kilo med lav verdi per kilo, kan vi bytte det mot et kilo med høyere verdi. Vekten er den samme, og verdien går ikke ned.</p>
             <div className="rule"><b>Slik løser du oppgaven:</b> {rt("1) regn ut $v/w$ for hver gjenstand. 2) sorter synkende. 3) ta hele gjenstander til neste ikke får plass. 4) ta akkurat det som får plass, eller stopp hvis alle gjenstander er brukt.")}</div>
+            <h3>Den grådige løsningen steg for steg</h3>
+            <SimFraksjonell />
             <Fordyp tittel="Korrekthet: bytteargument (formelt)">
               <p>{rt("La $g$ ha størst verdi per kilo. Målet er å ta $\\min(w_g,W)$ kilo av den. Start med en optimal sekk: fyll eventuell ledig plass med $g$, og bytt deretter like mye vekt fra andre gjenstander til $g$ til målet er nådd. Ved lik kilopris er byttet også trygt.")}</p>
               <p>Etter valget må resten være optimal for den ledige kapasiteten. Ellers kunne vi byttet inn en bedre rest og økt totalverdien.</p>
@@ -149,7 +151,6 @@ export const LECTURE7 = {
             <Fordyp tittel="Slik finner du kjøretiden">
               <RuntimeDerivation title="fraksjonell ryggsekk" code={[["1", "sorter etter v[i] / w[i], synkende"], ["2", "rest = W"], ["3", "for hver gjenstand i sortert rekkefølge"], ["4", "  ta med min(w[i], rest) av gjenstand i"], ["5", "  rest = rest − min(w[i], rest)"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple", "3": "teal", "4": "orange", "5": "pink" }} rows={[{ line: "1", code: "sorter etter kilopris", counts: ["$\\Theta(n \\lg n)$"], why: "med flettesortering" }, { line: "2", code: "rest = W", counts: ["1"], why: "konstant" }, { line: "3", code: "for hver gjenstand", counts: ["$n$"], why: "én runde per gjenstand" }, { line: "4", code: "ta med så mye vi får plass til", counts: ["$n$"], why: "konstant arbeid" }, { line: "5", code: "rest = rest − …", counts: ["$n$"], why: "konstant arbeid" }]} sums={["[[blue:$\\Theta(n \\lg n)$]] + [[purple:$1$]] + [[teal:$n$]] + [[orange:$n$]] + [[pink:$n$]] = [[green:$\\Theta(n \\lg n)$]]"]} result={"$\\Theta(n \\lg n)$."} />
             </Fordyp>
-            <Trikset>Ordene «brøk», «del», «kontinuerlig» eller «fraksjonell» betyr grådig etter verdi per kilo. Når gjenstander må tas hele, kan verdi per kilo gi feil valg. Se moteksemplet i tema 1 og DP-løsningen i forelesning 6.</Trikset>
             <ExamSection ids={["e26a-9"]} />
           </div>
         );
