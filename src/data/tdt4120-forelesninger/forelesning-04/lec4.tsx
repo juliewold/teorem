@@ -41,16 +41,6 @@ export const SELECT_LINES = [
   "else return Select(A, q + 1, r, i − k)"
 ];
 
-// Læringsmålet med krav. «Må kunne» betyr at du må forklare det. «Kjenn til» betyr at du må vite at det finnes.
-function Maal({ kode, krav }) {
-  const must = krav === "Må kunne";
-  return (
-    <div style={{ margin: "0 0 10px" }}>
-      <span style={{ fontWeight: 900, fontSize: 13, padding: "2px 9px", borderRadius: 999, whiteSpace: "nowrap", border: "2px solid " + (must ? "var(--accent)" : "var(--muted)"), color: must ? "var(--accent)" : "var(--muted)" }}>{kode} · {krav}</span>
-    </div>
-  );
-}
-
 // Oversikten: tre punkter med venstrestrek, uten bakgrunnsboks. Den er det første studenten skal lese.
 function Oversikt({ children }) {
   return <div style={{ borderLeft: "4px solid var(--accent)", padding: "2px 0 2px 14px", margin: "14px 0", fontSize: 16, lineHeight: 1.55 }}>{children}</div>;
@@ -107,12 +97,9 @@ export const LECTURE4 = {
       id: 1, title: "Sorteringsgrensen", C: function T4t1() {
         return (
           <div>
-            <Maal kode="D1" krav="Må kunne" />
-            <Maal kode="D2" krav="Må kunne" />
             <Oversikt>
               <div>{rt("Sammenligningssortering bruker bare ja/nei-sammenligninger mellom to tall.")}</div>
               <div>{rt("I verste tilfelle trengs minst $\\lg n!$ sammenligninger, og $\\lg n! = \\Omega(n\\lg n)$.")}</div>
-              <div>{rt("Stabil sortering: like verdier beholder rekkefølgen fra input.")}</div>
             </Oversikt>
 
             <Begrep navn="Beslutningstre" children="Et tre der hver indre node er én sammenligning, og hvert løv er én mulig rekkefølge. Ja går til venstre, nei til høyre." />
@@ -136,7 +123,6 @@ export const LECTURE4 = {
 
             <p className="small muted">{rt("Overføring: en reduksjon fra sortering med overhead $o(n\\lg n)$ gir problemet samme nedre grense.")}</p>
 
-            <Egenskaper head={["Problem", "Verste tilfelle"]} rows={[["Sammenligningssortering", "\\Omega(n\\lg n)"]]} />
             <ExamSection ids={["e24d-10"]} />
           </div>
         );
@@ -146,12 +132,10 @@ export const LECTURE4 = {
       id: 2, title: "Randomisert seleksjon", C: function T4t2() {
         return (
           <div>
-            <Maal kode="D6" krav="Må kunne" />
             <Begrep navn="Pivot" children="elementet vi deler rundt. Alle mindre eller like tall står til venstre, og større tall til høyre." />
             <Oversikt>
               <div>{rt("Vi finner det $i$-te minste tallet uten å sortere alt.")}</div>
               <div>{rt("Del rundt en tilfeldig pivot. Pivot har plassen $q$, og alle mindre eller like tall står til venstre. Svaret er pivot, eller det ligger i ett av sidene. Den andre siden kastes.")}</div>
-              <div>{rt("Forventet tid $\\Theta(n)$. Verste tilfelle $\\Theta(n^2)$.")}</div>
             </Oversikt>
 
             <SimRandSelect />
@@ -179,11 +163,9 @@ export const LECTURE4 = {
       id: 3, title: "Select (median av medianer)", C: function T4t3() {
         return (
           <div>
-            <Maal kode="D7" krav="Kjenn til" />
             <Oversikt>
               <div>{rt("Select finner det $i$-te minste elementet i $O(n)$ også i verste tilfelle.")}</div>
               <div>{rt("Pivot velges som medianen av gruppemedianene (grupper på fem). Da er pivot en god deling, og området krymper nok.")}</div>
-              <div>{rt("Virkemåten trenger du ikke kunne i detalj. Det holder å vite at det finnes, og at det gir $O(n)$.")}</div>
             </Oversikt>
 
             <SelectFig />
@@ -205,7 +187,6 @@ export const LECTURE4 = {
       id: 4, title: "Tellesortering (Counting-Sort)", C: function T4t4() {
         return (
           <div>
-            <Maal kode="D3" krav="Må kunne" />
             <Oversikt>
               <div>{rt("Counting-Sort sammenligner aldri tall. Den teller hvor mange ganger hver verdi i $0 \\ldots k$ finnes, og plasserer tallene direkte.")}</div>
               <div>{rt("Krav: verdiene er heltall i et lite område $0 \\ldots k$.")}</div>
@@ -214,7 +195,7 @@ export const LECTURE4 = {
 
             <SimCounting />
 
-            <Egenskaper head={["Algoritme", "Beste", "Forventet", "Verste", "Stabil"]} rows={[["Counting-Sort", "\\Theta(n+k)", "\\Theta(n+k)", "\\Theta(n+k)", "ja"]]} />
+            <Egenskaper head={["Algoritme", "Beste", "Forventet", "Verste"]} rows={[["Counting-Sort", "\\Theta(n+k)", "\\Theta(n+k)", "\\Theta(n+k)"]]} />
             <p className="small muted">{rt("Når $k = O(n)$, er det $\\Theta(n)$. Når $k$ er mye større enn $n$, dominerer $k$.")}</p>
 
             <Eks tittel={"Utregning: linje for linje"}>
@@ -229,7 +210,6 @@ export const LECTURE4 = {
       id: 5, title: "Radikssortering (Radix-Sort)", C: function T4t5() {
         return (
           <div>
-            <Maal kode="D4" krav="Må kunne" />
             <Begrep navn="Siffer" children="ett tall i tallet. I 457 er 7 enerne, 5 tierne og 4 hundrerne." />
             <Oversikt>
               <div>{rt("Sorter ett siffer om gangen, fra minst til mest signifikant.")}</div>
@@ -238,8 +218,8 @@ export const LECTURE4 = {
 
             <SimRadix />
 
-            <Egenskaper head={["Algoritme", "Beste", "Forventet", "Verste", "Stabil"]} rows={[["Radix-Sort", "\\Theta(d(n+k))", "\\Theta(d(n+k))", "\\Theta(d(n+k))", "ja*"]]} />
-            <p className="small muted">{rt("* Subrutinen må være stabil. Med $d$ siffer og Counting-Sort er tiden $\\Theta(d(n+k))$, altså $\\Theta(n)$ når $d$ og $k$ er konstanter. Å starte med det mest signifikante sifferet gir feil svar.")}</p>
+            <Egenskaper head={["Algoritme", "Beste", "Forventet", "Verste"]} rows={[["Radix-Sort", "\\Theta(d(n+k))", "\\Theta(d(n+k))", "\\Theta(d(n+k))"]]} />
+            <p className="small muted">{rt("Med konstant $d$ og $k$ er tiden $\\Theta(n)$. Å starte med det mest signifikante sifferet gir feil svar.")}</p>
 
             <Eks tittel={"Utregning: linje for linje"}>
               <RuntimeDerivation title="Radix-Sort" code={[["1", "for i = 1 to d"], ["2", "  sort A[1 : n] by digit i"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple" }} rows={[{ line: "1", code: "for i = 1 to d", counts: ["$d$"], why: "én runde per siffer" }, { line: "2", code: "sort A[1 : n] by digit i", counts: ["$d \\cdot \\Theta(n + k)$"], why: "hver sortering koster Θ(n + k), som Counting-Sort" }]} sums={["[[blue:$d$]] · [[purple:$\\Theta(n + k)$]] = [[green:$\\Theta(d(n + k))$]]"]} result="$\\Theta(d(n + k))$." />
@@ -253,18 +233,16 @@ export const LECTURE4 = {
       id: 6, title: "Bøttesortering (Bucket-Sort)", C: function T4t6() {
         return (
           <div>
-            <Maal kode="D5" krav="Må kunne" />
             <Begrep navn="Uniform" children="alle verdier i $[0, 1)$ er like sannsynlige, og tallene er uavhengige av hverandre." />
             <Oversikt>
-              <div>{rt("Fordel tallene i $n$ bøtter etter verdi. Sorter hver bøtte, og les ut bøttene i rekkefølge.")}</div>
-              <div>{rt("Med uniform, uavhengig input er forventet tid $\\Theta(n)$. Verste tilfelle er $\\Theta(n^2)$, når alle havner i én bøtte.")}</div>
+              <div>{rt("Fordel tallene i $n$ bøtter etter verdi. Sorter hver bøtte, og les ut bøttene i rekkefølge. Med uniform, uavhengig input er forventet tid lineær.")}</div>
+              <div>{rt("Verste tilfelle er når alle tallene havner i én bøtte.")}</div>
               <div>{rt("Stabil, hvis tallene legges i bøttene i inputrekkefølge og bøttene sorteres stabilt.")}</div>
             </Oversikt>
 
             <SimBucket />
 
-            <Egenskaper head={["Algoritme", "Beste", "Forventet", "Verste", "Stabil"]} rows={[["Bucket-Sort", "\\Theta(n)", "\\Theta(n)", "\\Theta(n^2)", "ja*"]]} />
-            <p className="small muted">{rt("* Med stabil subrutine i bøttene.")}</p>
+            <Egenskaper head={["Algoritme", "Beste", "Forventet", "Verste"]} rows={[["Bucket-Sort", "\\Theta(n)", "\\Theta(n)", "\\Theta(n^2)"]]} />
 
             <Eks tittel={"Utregning: linje for linje"}>
               <RuntimeDerivation title="Bucket-Sort" code={[["1", "new: B[0 : n − 1]"], ["2", "for i = 0 to n − 1"], ["3", "  make B[i] an empty list"], ["4", "for i = 1 to n"], ["5", "  add A[i] to B[⌊n · A[i]⌋]"], ["6", "for i = 0 to n − 1"], ["7", "  sort list B[i]"], ["8", "concatenate B[0] … B[n − 1]"], ["9", "return the resulting list"]]} cols={["Forventet antall"]} lineColors={{ "3": "blue", "5": "purple", "7": "teal", "8": "orange" }} rows={[{ line: "3", code: "lag n tomme bøtter", counts: ["$n$"], why: "én bøtte per tall" }, { line: "5", code: "legg hvert A[i] i riktig bøtte", counts: ["$n$"], why: "én gang per tall" }, { line: "7", code: "sorter hver bøtte", counts: ["$O(n)$ totalt"], why: "forventet kvadrat av bøttestørrelsen er $2-1/n$" }, { line: "8", code: "les ut bøttene", counts: ["$n$"], why: "én gang per tall" }]} sums={["Forventet: [[blue:$n$]] + [[purple:$n$]] + [[teal:$O(n)$]] + [[orange:$n$]] = [[green:$\\Theta(n)$]]"]} result="$\\Theta(n)$ i forventning." />
