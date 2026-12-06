@@ -76,7 +76,7 @@
 
 ## Endringer 2026-12-06 (pedagogisk omstrukturering)
 
-- Hvert tema starter med et læringsmål-merke: «Må kunne» (D1–D6) eller «Kjenn til» (D7). Deretter kommer en oversikt med tre punkter, figur eller simulering, en egenskapstabell (kjøretid og stabilitet), og så utregninger og eksamen. Turkise bokser er fjernet, og begreper defineres før de brukes.
+- Læringsmål-merkene i temaene er fjernet. Boksen «Læringsmål fra pensumheftet» er uendret. Hvert tema har en kort oversikt, figur eller simulering, en egenskapstabell (kjøretid og stabilitet), og så utregninger og eksamen. Turkise bokser er fjernet, og begreper defineres før de brukes.
 - «Hva» og «Hvorfor» er slått sammen til én «Idé»-linje. Stabil sortering er definert én gang, i tema 1.
 - Utregninger og bevis for Ω(n lg n), Randomized-Select, Select, Bucket-Sort og Counting/Radix ligger i sammenleggbare bokser. Kjøretiden står synlig i hvert tema.
 - Overskriftene i simuleringene har færre linjer, siden forklaringen står i temaet.
