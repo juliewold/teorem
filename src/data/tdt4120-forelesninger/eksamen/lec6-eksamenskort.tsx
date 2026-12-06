@@ -16,7 +16,7 @@ export const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", losn: "2021.aug.t
 
 export const EXAM_CARDS_PART_5 = [
   {
-    id: "e22d-3", lecture: 6, theme: 1, year: 2022, term: "19. desember 2022", oppg: 3,
+    id: "e22d-3", lecture: 6, theme: 3, year: 2022, term: "19. desember 2022", oppg: 3,
     title: "Memoisering og splitt og hersk", source: SRC_22D,
     text: ["Hvorfor er ikke memoisering nyttig når man bruker designmetoden splitt og hersk (divide and conquer)?"],
     ownOptions: true,
