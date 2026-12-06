@@ -1,0 +1,285 @@
+.flashcard-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(26 20 31 / 50%);
+  overflow-y: auto;
+}
+
+.flashcard-modal {
+  width: min(100%, 1100px);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--theme-border, #e7deef);
+  border-radius: 20px;
+  background: var(--theme-surface, #ffffff);
+  box-shadow: 0 24px 70px rgb(31 22 40 / 24%);
+  overflow: hidden;
+}
+
+.flashcard-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 24px 0;
+  flex-shrink: 0;
+}
+
+.flashcard-modal-header h2 {
+  margin: 4px 0 0;
+  color: var(--theme-text, #28232d);
+  font-size: 1.3rem;
+}
+
+.flashcard-modal-label {
+  margin: 0;
+  color: #8564a8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flashcard-modal-close {
+  display: grid;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--theme-muted, #6b6370);
+  cursor: pointer;
+}
+
+.flashcard-modal-close:hover {
+  background: var(--theme-surface-raised, #f4f0f7);
+  color: var(--theme-text, #312a36);
+}
+
+.flashcard-modal-close:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.flashcard-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 20px 24px 24px;
+  overflow-y: auto;
+}
+
+.flashcard-modal-form {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.flashcard-modal-form label {
+  margin-top: 0.3rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.flashcard-modal-form select,
+.flashcard-modal-form textarea,
+.flashcard-modal-form input[type="text"] {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba(167, 116, 255, 0.25);
+  border-radius: 10px;
+  background: var(--theme-surface, #fff);
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.flashcard-modal-form textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.flashcard-modal-form select:focus,
+.flashcard-modal-form textarea:focus,
+.flashcard-modal-form input[type="text"]:focus {
+  outline: 2px solid rgba(155, 110, 232, 0.22);
+  border-color: var(--theme-accent, #9b6ee8);
+}
+
+.flashcard-modal-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.flashcard-modal-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: #9b6ee8;
+}
+
+.flashcard-modal-distractor {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.flashcard-modal-distractor label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--theme-muted, #666);
+}
+
+.flashcard-modal-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.flashcard-modal-actions button {
+  padding: 0.7rem 1.1rem;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.flashcard-modal-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.flashcard-modal-cancel {
+  background: var(--theme-soft, #f1ecfb);
+  color: var(--theme-accent, #6f4bb5);
+}
+
+.flashcard-modal-submit {
+  background: #9b6ee8;
+  color: #fff;
+}
+
+.flashcard-modal-submit:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.flashcard-modal-message {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.flashcard-modal-error {
+  background: var(--theme-danger-surface, #fff0f0);
+  color: var(--theme-danger-text, #b42318);
+}
+
+.flashcard-modal-success {
+  background: var(--theme-success-surface, #effaf2);
+  color: var(--theme-success-text, #247a3c);
+}
+
+.flashcard-modal-preview {
+  border-left: 1px solid var(--theme-border, #e9e3f1);
+  padding-left: 1.5rem;
+}
+
+.flashcard-modal-preview-label {
+  margin: 0 0 0.75rem;
+  color: var(--theme-accent, #9b6ee8);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.flashcard-modal-preview-card {
+  padding: 1.25rem;
+  border: 1px solid rgba(167, 116, 255, 0.15);
+  border-radius: 16px;
+  background: var(--theme-surface-raised, #faf9fd);
+}
+
+.flashcard-modal-preview-card h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1rem;
+  color: var(--theme-accent, #8564a8);
+}
+
+.flashcard-modal-preview-card h3:first-of-type {
+  margin-top: 0;
+}
+
+.flashcard-modal-preview-tag {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--theme-muted, #817788);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flashcard-modal-preview-content {
+  color: var(--theme-text, #444);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+}
+
+.flashcard-modal-preview-content pre {
+  background: #f4f1f8;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .flashcard-modal-body {
+    grid-template-columns: 1fr;
+  }
+
+  .flashcard-modal-preview {
+    border-left: none;
+    border-top: 1px solid var(--theme-border, #e9e3f1);
+    padding-left: 0;
+    padding-top: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .flashcard-modal {
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .flashcard-modal-header {
+    padding: 16px 16px 0;
+  }
+
+  .flashcard-modal-body {
+    padding: 16px;
+  }
+
+  .flashcard-modal-actions {
+    flex-direction: column;
+  }
+
+  .flashcard-modal-actions button {
+    width: 100%;
+  }
+}
