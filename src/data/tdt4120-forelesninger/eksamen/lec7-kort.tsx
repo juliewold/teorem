@@ -12,6 +12,7 @@ export const SRC_O7 = { oppg: "Øving 7, INGInious (arkiv)", oppgUrl: "https://d
 const SRC_18A = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.aug.tdt4120.losn.no.pdf" };
 const SRC_20N = { oppg: "2020.nov.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2020.nov.tdt4120.losn.no.pdf" };
 const SRC_17A = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };
+const SRC_19A7 = { oppg: "2019.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2019.aug.tdt4120.losn.no.pdf" };
 const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.des.tdt4120.losn.no.pdf" };
 
 export const EXAM_CARDS_PART_6 = [
@@ -86,6 +87,31 @@ export const EXAM_CARDS_PART_6 = [
       { t: "Fjern konserten med flest kollisjoner", why: "Det er en fristende grådig regel, men den gir ikke alltid færrest avlysninger. Den grådige regelen i aktivitetsutvelgelse er sluttidspunktet." }
     ],
     answer: "[[green:Reduser til aktivitetsutvelgelse og velg grådig etter sluttid.]] Det gir flest konserter uten kollisjon, og dermed færrest avlysninger."
+  },
+  {
+    id: "e19a-9", lecture: 7, theme: 3, year: 2019, term: "august 2019", oppg: 9,
+    title: "Videokanaler med aldersintervaller", source: SRC_19A7,
+    text: [
+      "Du skal velge ut videokanaler til forsiden på et videonettsted. Hver kanal har en estimert målgruppe, oppgitt som et aldersintervall (f.eks. fra 10 til 25 år). Du skal velge ut flest mulig kanaler, men får ikke velge noen som har overlappende målgrupper.",
+      "Hvordan vil du gå frem? Forklar kort."
+    ],
+    ownOptions: true,
+    options: [
+      { t: "Sorter etter høyeste alder, og velg kanalene fra starten én og én, og hopp over dem der målgruppene overlapper.", ok: true },
+      { t: "Velg den kanalen med minste aldersintervall først, og gjenta for de som ikke overlapper.", ok: false },
+      { t: "Prøv alle delmengder av kanalene og velg den største uten overlapp.", ok: false },
+      { t: "Velg den kanalen som har størst aldersintervall, og fjern alle som overlapper med den. Gjenta.", ok: false }
+    ],
+    steps: [
+      "Hver kanal er et intervall av aldre. Vi vil velge flest mulig intervaller som ikke overlapper, og det er aktivitetsutvelgelse.",
+      "Grådig regel: sorter etter sluttid, som her er høyeste alder, og ta den første kanalen som ikke overlapper de valgte.",
+      "Svaret er [[green:sorter etter høyeste alder og velg grådig fra starten]]. Det er det samme som aktivitetsutvelgelse i pensum."
+    ],
+    thinking: ["Hvilken kanal etterlater mest rom for de andre, og hvordan måler vi det her?"],
+    traps: [
+      { t: "Kortest intervall først", why: "Det er en fristende grådig regel, men et kort intervall kan ligge midt mellom to andre og blokkere begge. Det er sluttiden som teller." }
+    ],
+    answer: "[[green:Sorter etter høyeste alder og velg grådig fra starten, og hopp over overlapp.]] Det er aktivitetsutvelgelse, med sluttid som sorteringsnøkkel."
   },
   {
     id: "o7-5", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 5, year: 2026, term: "øving 7", support: false,
