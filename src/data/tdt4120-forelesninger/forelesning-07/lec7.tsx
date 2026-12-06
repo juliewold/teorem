@@ -201,15 +201,15 @@ export const LECTURE7 = {
       id: 4, title: "Huffman-koder", C: function T7t4() {
         return (
           <div>
-            <Maa kunne="forklare hvorfor vanlige tegn bør ha korte koder, bygge Huffman-treet ved å slå sammen de to minste, lese av koder fra treet og dekode en bitstreng, og regne ut antall bit." hvorfor="G4. Oppgavene spør om koden for ett tegn, om dekoding, eller om antall bit i en fil." />
-            <p><b>Problemet:</b> vi vil kode tegn som bits, og få teksten så kort som mulig. Med fast lengde trenger fire tegn to bit hver. Men D er mye vanligere enn A. Da er det bedre å gi D en kort kode og A en lang. Det kalles variabel lengde.</p>
+            <div className="rule"><b>Input og output (Z9–Z10):</b> {rt("Input er alfabetet $C$ med $n$ tegn og en frekvens $f(c)$ for hvert tegn. Output er et prefiksfritt kodetre som gir minst mulig antall bit $\\sum f(c) \\cdot \\text{dybde}(c)$.")}</div>
+            <p><b>Problemet:</b> vi vil kode tegn som bits, og få teksten så kort som mulig. Med fast lengde trenger fire tegn to bit hver. Men D er mye vanligere enn A, så D bør få en kort kode. Det kalles variabel lengde.</p>
             <HuffProblemFig />
-            <p><b>Prefiksfri kode:</b> ingen kode er begynnelsen på en annen. Da kan vi lese bitene uten skilletegn. Treet gjør dette synlig: <b>venstre kant er 0, høyre kant er 1</b>, og koden for et tegn er bitene fra roten ned til bladet.</p>
-            <h3>Dekoding: les koden fra treet</h3>
-            <SimDecode />
+            <p><b>Prefiksfri kode:</b> ingen kode er begynnelsen på en annen, så bitene kan leses uten skilletegn. I treet er <b>venstre kant 0</b> og <b>høyre kant 1</b>. Koden for et tegn er bitene fra roten ned til bladet.</p>
             <h3>Bygg treet: slå sammen de to minste</h3>
             <p>Grådig regel: slå sammen de to letteste trærne i køen under en ny node. Den nye noden har summen av frekvensene, og settes tilbake i køen som om den var ett tegn.</p>
             <SimHuffman />
+            <h3>Dekoding: les koden fra treet</h3>
+            <SimDecode />
             <h3>Hvor mange bit?</h3>
             <p>Kodelengden er dybden i treet. Antall bit i en fil er summen av frekvens · kodelengde over alle tegn.</p>
             <div style={{ overflowX: "auto" }}><table className="tab">
@@ -237,7 +237,6 @@ export const LECTURE7 = {
             <Fordyp tittel="Slik finner du kjøretiden">
               <RuntimeDerivation title="Huffman" code={[["1", "n = |C|"], ["2", "Q = C"], ["3", "for i = 1 to n − 1"], ["4", "  z = ny node"], ["5", "  x = Extract-Min(Q)"], ["6", "  y = Extract-Min(Q)"], ["7", "  z.left, z.right = x, y"], ["8", "  z.freq = x.freq + y.freq"], ["9", "  Insert(Q, z)"], ["10", "return Extract-Min(Q)"]]} cols={["Antall ganger", "Kostnad hver"]} lineColors={{ "2": "blue", "3": "purple", "4": "teal", "5": "orange", "6": "pink", "7": "green", "8": "green", "9": "orange", "10": "blue" }} rows={[{ line: "2", code: "Q = C (bygg heap)", counts: ["1", "$\\Theta(n)$"], why: "heapen bygges én gang" }, { line: "3", code: "for i = 1 to n − 1", counts: ["$n - 1$", "—"], why: "én runde per sammenslåing" }, { line: "4", code: "z = ny node", counts: ["$n - 1$", "konstant"], why: "én ny node per runde" }, { line: "5", code: "Extract-Min(Q)", counts: ["$n - 1$", "$O(\\lg n)$"], why: "heap-uttak" }, { line: "6", code: "Extract-Min(Q)", counts: ["$n - 1$", "$O(\\lg n)$"], why: "heap-uttak" }, { line: "9", code: "Insert(Q, z)", counts: ["$n - 1$", "$O(\\lg n)$"], why: "heap-innsetting" }]} sums={["[[blue:$\\Theta(n)$]] + [[purple:$(n - 1)$]] · ([[orange:$O(\\lg n)$]] + [[pink:$O(\\lg n)$]] + [[green:$O(\\lg n)$]]) = [[green:$O(n\\lg n)$]]"]} result={"$O(n\\lg n)$. Hver runde bruker $O(\\lg n)$ på $Q$, og det er $n - 1$ runder. $n$ er antall ulike symboler."} />
             </Fordyp>
-            <Trikset>Har oppgaven en frekvenstabell, spør den om kodeordet for ett tegn eller antall bit? Bygg treet med de to minste først, og les koden som bitene fra roten. Dekoding er det motsatte: følg bitene fra roten.</Trikset>
             <ExamSection ids={["e20n-1", "e17a-5", "e18d-2", "e23d-4", "e24d-8", "o7-13", "o7-14", "o7-15"]} />
           </div>
         );
