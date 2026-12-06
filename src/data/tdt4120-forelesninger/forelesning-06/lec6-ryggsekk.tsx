@@ -125,17 +125,19 @@ export function Sekk({ x, y, kap = KCAP, deler = [], enhet = ENHET_H, farge = (i
   const stablet = deler.map(d => { const h = d.w * enhet; topp -= h; return { ...d, top: topp, h }; });
   return (
     <g>
-      <defs>
-        {deler.filter(d => d.del).map(d => {
-          const col = farge(d.i);
-          return (
-            <pattern key={"m" + d.i} id={`${id}-h${d.i}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="7" height="7" style={{ fill: tint(col, 22) }} />
-              <line x1="0" y1="0" x2="0" y2="7" style={{ stroke: col }} strokeWidth="3" />
-            </pattern>
-          );
-        })}
-      </defs>
+      {deler.some(d => d.del) && (
+        <defs>
+          {deler.filter(d => d.del).map(d => {
+            const col = farge(d.i);
+            return (
+              <pattern key={"m" + d.i} id={`${id}-h${d.i}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="7" height="7" style={{ fill: tint(col, 22) }} />
+                <line x1="0" y1="0" x2="0" y2="7" style={{ stroke: col }} strokeWidth="3" />
+              </pattern>
+            );
+          })}
+        </defs>
+      )}
       <rect x={x - 7} y={y + 34} width={10} height={H - 56} rx={5} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2 }} />
       <rect x={x1 - 3} y={y + 34} width={10} height={H - 56} rx={5} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2 }} />
       <path d={`M${x + 40},${y + 6} Q${cx},${y - 44} ${x1 - 40},${y + 6}`} style={{ fill: "none", stroke: VCOL6.W, strokeWidth: 4, strokeLinecap: "round" }} />
