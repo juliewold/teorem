@@ -11,8 +11,8 @@ import { BitsFig } from "./lec6-figurer";
 import { TrappFire, DelGraf, OverlappTre, TopDownBottomUp } from "./lec6-intro";
 import { RyggsekkProblemFig } from "./lec6-problem";
 import { Def, TrappDelFig, DagFig, TreDagFig, OptDelFig, LengsteEnkelFig } from "./lec6-tema1";
-import { KuttFig, DelgrafStavFig } from "./lec6-tema2";
-import { SimRodRecursion, SimRodMemo, SimRodBottomUp, SimRodPrint } from "./lec6-rod";
+import { ProblemFig, DelgrafStavFig } from "./lec6-tema2";
+import { SimRodRekMemo, SimRodBottomUp, SimRodPrint, RekMemoFig } from "./lec6-rod";
 import { DelsekvensFig, SimLCSLength, SimPrintLCS } from "./lec6-lcs";
 import { KN_RECURSIVE_LINES, SimKnapsackFill, SimKnapsackTrace, TaEllerLaFig } from "./lec6-ryggsekk";
 
@@ -26,6 +26,10 @@ function AlgIntro({ hva, hvorfor, input, parametre, returnerer, endrer }) {
     </div>
   );
 }
+
+// Farger som i stavfiguren: brun er første bit og p[i], grønn er resten og r.
+function Brun({ children }) { return <span style={{ color: "var(--v-p)", fontWeight: 800 }}>{children}</span>; }
+function Gron({ children }) { return <span style={{ color: "var(--v-r)", fontWeight: 800 }}>{children}</span>; }
 
 export const LECTURE6 = {
   no: "6", title: "Dynamisk programmering (ordinært eksamenspensum)", themes: [
@@ -68,44 +72,55 @@ export const LECTURE6 = {
         return (
           <div>
             <h3>Problemet</h3>
-            <p>En stav på 4 cm kan selges som den er, eller kuttes i biter. Hver lengde har en pris. Vi vil få størst mulig total pris.</p>
+            <p>En stav på 4 cm kan selges som den er, eller kuttes i biter. Prisen for hver bitlengde står i tabellen.</p>
             <table className="tab">
               <thead><tr><th>Lengde i</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
               <tbody><tr><td><b>Pris p[i]</b></td><td>1</td><td>5</td><td>8</td><td>9</td></tr></tbody>
             </table>
-            <p>Forskjellen er viktig. <b>p[i]</b> er prisen for <i>én bit</i> på i cm. <b>r[n]</b> er den beste totale prisen for en <i>hel stav</i> på n cm, med alle mulige kutt. For 4 cm er p[4] = 9, men r[4] = 10, fordi to biter på 2 cm gir 5 + 5.</p>
-            <KuttFig />
+            <ProblemFig />
+            <p>Resten kan kappes videre. Den grønne delen får derfor sin egen beste pris. Beste løsning er {rt("$2 + 2$")} cm, med total pris {rt("$10$")}.</p>
             <h3>Rekurrensen</h3>
-            <p>Den første biten kan være 1, 2, 3 eller 4 cm. Hvis den første biten er i cm, får vi p[i] for den, og resten er en stav på n − i cm. Den resten løser vi på samme måte: den beste prisen for den er r[n − i]. Den beste totalen er størst av alle valg av i. Det gir rekurrensen:</p>
-            <p className="rule">{rt("$r[n] = \\max_{1 \\le i \\le n}\\bigl(p[i] + r[n - i]\\bigr)$, og $r[0] = 0$.")}</p>
-            <p>For 4 cm gir det: r[4] = max(p[1] + r[3], p[2] + r[2], p[3] + r[1], p[4] + r[0]) = max(1 + 8, 5 + 5, 8 + 1, 9 + 0) = 10. Det er samme resultat som i figuren.</p>
-            <h3>Delinstansene (F1)</h3>
-            <p>Hver delinstans r[j] er en node. Pilene går fra r[j] til r[j − i] for alle kuttlengder i. Alle relevante avhengigheter er med: r[4] bruker r[3], r[2], r[1] og r[0], og r[3] bruker r[2], r[1] og r[0].</p>
+            <Def navn="Stavkapping">
+              <p>{rt("Den brune delen er første bit, med pris ")}<Brun>{rt("$p[i]$")}</Brun>{rt(". Den grønne resten er en stav på $n - i$ cm, med beste pris ")}<Gron>{rt("$r[n-i]$")}</Gron>{rt(".")}</p>
+              <p>{rt("$r[n]$ er beste totale pris for en stav på $n$ cm, og $r[0] = 0$.")}</p>
+              <p className="rule">{rt("$r[n] = \\max_{1 \\le i \\le n}\\bigl(p[i] + r[n - i]\\bigr)$")}</p>
+              <p>{rt("Eksempel: $r[4] = \\max(1 + 8,\\; 5 + 5,\\; 8 + 1,\\; 9 + 0) = 10$.")}</p>
+            </Def>
+            <p>Hver løsning starter med én bit, og resten er en mindre stav. Hvis resten er løst optimalt, er hele løsningen optimal, fordi vi prøver alle første biter.</p>
+            <Eks tittel="Induksjonsbevis">
+              <p>{rt("Grunntilfellet: $r[0] = 0$ er riktig, siden en stav uten lengde er verdt 0. Induksjonssteg: anta at $r[k]$ er riktig for alle $k < n$. En løsning for en stav på $n$ cm har en første bit $i$. Den beste løsningen med første bit $i$ er $p[i] + r[n - i]$, siden resten er optimal etter induksjonshypotesen. Maksimum over alle $i$ er da $r[n]$.")}</p>
+            </Eks>
+            <h3>Delinstansgrafen (F1)</h3>
+            <p>{rt("Pilen fra $r[j]$ til $r[j - i]$ betyr at $r[j]$ trenger $r[j - i]$ når første bit er $i$ cm.")}</p>
             <DelgrafStavFig />
+            <h3>Rekursjon og memoisering (F3, F7)</h3>
+            <p>Vanlig rekursjon regner ut samme lengde flere ganger. Memoisering lagrer svaret første gang, og slår det opp senere.</p>
+            <RekMemoFig />
             <AlgIntro
-              hva="CUT-ROD finner størst pris for en stav av lengde n ved å prøve alle første kutt."
-              hvorfor="Den direkte formuleringen av rekurrensen."
+              hva="CUT-ROD finner størst pris for en stav av lengde n ved å prøve alle første kutt. MEMOIZED-CUT-ROD gjør det samme, men lagrer svaret for hver lengde."
+              hvorfor="Det er den direkte formuleringen av rekurrensen."
               input="Prisene p og lengden n."
               parametre="n: staven vi har igjen, 4 cm til å begynne med."
               returnerer="Den største prisen q."
-              endrer="Ingenting. I memoisert versjon lagres svarene i en cache."
+              endrer="CUT-ROD endrer ingenting. MEMOIZED-CUT-ROD fyller cachen r."
             />
-            <h3>Vanlig rekursjon (F3)</h3>
-            <p>Første steg: CUT-ROD tester alle første kutt, og kaller seg selv på resten. Kallene under tegnes i treet. Legg merke til at samme lengde dukker opp mange ganger.</p>
-            <SimRodRecursion />
-            <Eks tittel="Hvorfor blir kjøretiden 2<sup>n</sup>?">
-              <p>La C(n) være antall kall for en stav på n cm, inkludert kallet selv. Et kall for lengde n gjør ett kall for hver kuttlengde i = 1 … n, altså for lengdene n − 1, n − 2, … 0. Det gir C(0) = 1 og C(n) = 1 + C(0) + C(1) + … + C(n − 1). Da er C(1) = 2, C(2) = 4 og C(3) = 8, så C(n) = 2<sup>n</sup>.</p>
-            </Eks>
-            <h3>Memoisering (F3)</h3>
-            <p>Memoisering lagrer svaret for hver lengde første gang vi regner det ut. Neste gang slår vi det opp i stedet for å kalle rekursjonen igjen. Treet under har samme kall som før, men de lagrede svarene stopper rekursjonen tidlig.</p>
-            <SimRodMemo />
-            <h3>Bottom-up: verdien (F4)</h3>
-            <p>Bottom-up fyller tabellen r fra lengde 1 og oppover, slik at hver celle bare bruker celler som allerede er fylt ut. Det gir ingen rekursjon.</p>
+            <SimRodRekMemo />
+            <h3>Bottom-up (F4)</h3>
+            <p>{rt("Bottom-up fyller $r$ fra lengde 1 og oppover. Hver celle bruker bare celler som allerede er fylt ut, og pristabellen er synlig hele tiden.")}</p>
             <SimRodBottomUp />
             <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(n^2)$. Den indre løkken kjører $j$ ganger for hver $j$, så arbeidet er $1 + 2 + \\cdots + n = n(n+1)/2$.")}</div>
-            <h3>Hent ut kuttene (F5)</h3>
-            <p>En tabell med bare prisene gir ikke kuttene. Derfor lagrer vi i tillegg s[j]: første bit i en beste løsning for lengde j. Når en ny kandidat er bedre, oppdaterer vi både q og s[j]. Til slutt følger vi s fra n til 0, og hver bit vi finner, er ett kutt.</p>
+            <h3>Rekonstruksjon (F5)</h3>
+            <p>{rt("$r[j]$ er en pris. $s[j]$ er en lengde: første bit i en beste løsning for $j$ cm. Med $s$ kan vi følge kuttene fra $n$ ned til 0.")}</p>
             <SimRodPrint />
+            <h3>Oppsummering</h3>
+            <table className="tab">
+              <thead><tr><th>Metode</th><th>Kjøretid</th><th>Hvert delproblem</th></tr></thead>
+              <tbody>
+                <tr><td><b>Vanlig rekursjon</b></td><td>{rt("$\\Theta(2^n)$")}</td><td>Regnes ut flere ganger</td></tr>
+                <tr><td><b>Memoisering</b></td><td>{rt("$\\Theta(n^2)$")}</td><td>Regnes ut én gang, og slås opp senere</td></tr>
+                <tr><td><b>Bottom-up</b></td><td>{rt("$\\Theta(n^2)$")}</td><td>Regnes ut én gang, i stigende rekkefølge</td></tr>
+              </tbody>
+            </table>
             <ExamSection ids={["e26a-10"]} />
           </div>
         );
