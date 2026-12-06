@@ -1,11 +1,11 @@
 # Pensumkontroll: forelesning 4 (Rangering i lineær tid)
 
-**Status: godkjent av Julie 2026-12-03 med dokumenterte avvik (nederst).** Kontrollen følger `docs/tdt4120-pensumkontroll-forelesning-1.md` og `docs/tdt4120-pensumkontroll-forelesning-3.md`.
+**Status: godkjent 2026-12-03 med dokumenterte avvik (nederst).** Kontrollen følger `docs/tdt4120-pensumkontroll-forelesning-1.md` og `docs/tdt4120-pensumkontroll-forelesning-3.md`.
 
 ## Kilder
 
 - **Pensumheftet 2026:** D1–D7 og Z1–Z10 (side v).
-- **Lysark `forelesn04_kort.pdf`:** alle 167 sider lest som tekst. Lokal kopi i `3.semester/Algdat`.
+- **Lysark `forelesn04_kort.pdf`:** alle 167 sider lest som tekst.
 - **CLRS 4. utgave:** lokal PDF. Kap. 8.1–8.4 (PDF-sider 227–248), kap. 9.1–9.3 (PDF-sider 249–262). Drive-kopien gir bare et utdrag til app. A, så den ble ikke brukt.
 - **Øving 4 med løsningsforslag `lf-04.pdf`:** alle oppgaver. Kortene i `ov4-kort.tsx` og `lec4-kort.tsx` er kontrollert mot løsningen.
 - **Eksamener 2016–2026 med løsningsforslag (lokale PDF-er):** alle oppgaver er søkt etter lecture 4-stoff. De relevante er lest, og dekningen står under.
