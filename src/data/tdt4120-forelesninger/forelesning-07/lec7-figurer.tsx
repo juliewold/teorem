@@ -3,6 +3,7 @@
 // Tallene følger lærebokens og lysarkenes eksempler, eller er valgt av meg for å vise én idé (mynter, tidslinjer).
 import * as React from "react";
 import { CL } from "../shared/felles-algoritmefigurer";
+import { chip7, txt7, liq7, TEKST_MORK } from "./lec7-farger";
 
 const frame = { border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: "10px 12px", margin: "10px 0" };
 const rowLbl = { fontSize: 14, fontWeight: 800, marginBottom: 4 };
@@ -201,5 +202,58 @@ export function AntenneFig() {
       })}
       <text x="20" y="218" style={{ fontSize: 15, fontWeight: 700, fill: "var(--muted)" }}>Største d som fungerer er 3. Binærsøk over d finner den.</text>
     </svg>
+  );
+}
+
+// Tre sekker med kapasitet 4 kg, med de samme gjenstandene som i forelesning 6 (vekter 2, 3, 4 og verdier 3, 4, 5), men med W = 4 her.
+// Gjenstand 1: 2 kg og 3 kr. Gjenstand 2: 3 kg og 4 kr. Gjenstand 3: 4 kg og 5 kr. Gjenstandene har rollene g1, g2 og g3.
+// Venstre: 0-1, grådig etter kr/kg. Midten: 0-1, det beste valget. Høyre: fraksjonell, grådig etter kr/kg.
+// Høyden på hvert stykke er proporsjonal med vekten. Figuren bruker rektangler, ikke ryggsekkformen fra forelesning 6.
+export function RyggsekkForskjellFig() {
+  const KGH = 46, BUNN = 250, TOPP = BUNN - 4 * KGH;
+  const kolonner = [
+    { x: 40, tittel: "0–1, grådig", deler: [{ rolle: "g1", kg: 2, del: false }], verdi: "3 kr", merk: ["Gjenstand 2 og 3", "får ikke plass"] },
+    { x: 240, tittel: "0–1, best", deler: [{ rolle: "g3", kg: 4, del: false }], verdi: "5 kr", merk: ["Tar bare", "gjenstand 3"] },
+    { x: 440, tittel: "Fraksjonell, grådig", deler: [{ rolle: "g1", kg: 2, del: false }, { rolle: "g2", kg: 2, del: true }], verdi: "5,67 kr", merk: ["Gjenstand 2:", "2 av 3 kg"] },
+  ];
+  const BREDDE = 130;
+  return (
+    <div style={frame}>
+      <svg viewBox="0 0 640 362" width="640" height="362" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Tre sekker på 4 kg. 0-1 grådig gir 3 kr. 0-1 best gir 5 kr. Fraksjonell gir 5,67 kr.">
+        <defs>
+          {["g1", "g2", "g3"].map(r => (
+            <pattern key={r} id={"fk7s-" + r} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="7" height="7" style={{ fill: liq7(r) }} />
+              <line x1="0" y1="0" x2="0" y2="7" style={{ stroke: chip7(r).border }} strokeWidth="3" />
+            </pattern>
+          ))}
+        </defs>
+        {kolonner.map((k, ki) => {
+          let y = BUNN;
+          const brukt = k.deler.reduce((s, d) => s + d.kg, 0);
+          return (
+            <g key={ki}>
+              <text x={k.x + BREDDE / 2} y="22" textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>{k.tittel}</text>
+              <rect x={k.x} y={TOPP} width={BREDDE} height={4 * KGH} rx="10" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2.2 }} />
+              {brukt < 4 && <rect x={k.x + 6} y={TOPP + 6} width={BREDDE - 12} height={(4 - brukt) * KGH - 6} rx="7" style={{ fill: "none", stroke: txt7("rest"), strokeWidth: 1.6, strokeDasharray: "5 4" }} />}
+              {k.deler.map((d, di) => {
+                const h = d.kg * KGH;
+                y -= h;
+                const c = chip7(d.rolle);
+                return (
+                  <g key={di}>
+                    <rect x={k.x + 6} y={y + 2} width={BREDDE - 12} height={h - 4} rx="7" style={{ fill: d.del ? `url(#fk7s-${d.rolle})` : liq7(d.rolle), stroke: c.border, strokeWidth: 2 }} />
+                    <text x={k.x + BREDDE / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 900, fill: TEKST_MORK }}>{`${d.rolle === "g1" ? "1" : d.rolle === "g2" ? "2" : "3"}: ${d.kg} kg${d.del ? " av 3" : ""}`}</text>
+                  </g>
+                );
+              })}
+              <text x={k.x + BREDDE / 2} y={BUNN + 26} textAnchor="middle" style={{ fontSize: 17, fontWeight: 900, fill: "var(--fg)" }}>{k.verdi}</text>
+              <text x={k.x + BREDDE / 2} y={BUNN + 50} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{k.merk.map((linje, li) => <tspan key={li} x={k.x + BREDDE / 2} dy={li === 0 ? 0 : 17}>{linje}</tspan>)}</text>
+            </g>
+          );
+        })}
+        <text x="20" y="346" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>Sekken rommer 4 kg. Hver gjenstand er høy etter vekten sin.</text>
+      </svg>
+    </div>
   );
 }
