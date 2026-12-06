@@ -102,7 +102,7 @@ export function bstInsertSteps(keys) {
       const goLeft = z < x;
       const old = x;
       x = goLeft ? P["n" + x].left : P["n" + x].right;
-      add({ line: goLeft ? ["5", "6"] : ["5", "7"], eq: `{{z:${z}}} = ${z} ${goLeft ? "<" : ">"} [[x:x]] = ${old}?   ${goLeft ? "Ja" : "Nei"}`, cond: goLeft ? "Ja" : "Nei",
+      add({ line: goLeft ? ["5", "6"] : ["5", "7"], eq: `{{z:${z}}} = ${z} < [[x:x]] = ${old}?   ${goLeft ? "Ja" : "Nei"}`, cond: goLeft ? "Ja" : "Nei",
         txt: (goLeft ? `Vi går til venstre: [[x:x]] = ` : `Vi går til høyre: [[x:x]] = `) + (x === null ? `NIL. Det finnes ingen node der, så vi slutter å lete.` : `{{x:${x}}}.`), vars: vars() }, { z, x: old, y, path: [...path] });
     }
     // Linje 3 (x = NIL), 8–9: forelderen til z er y, og vi sjekker om treet var tomt.
@@ -113,13 +113,13 @@ export function bstInsertSteps(keys) {
       root = z;
       present.add(z);
       // Linje 10: z blir roten.
-      add({ line: ["10"], eq: `T.root = {{z:${z}}} = ${z}`, txt: `{{z:${z}}} blir roten, fordi treet var tomt.`, vars: vars() }, { z, x: null, y: null, path: [] });
+      add({ line: ["10"], eq: `T.root = {{z:${z}}}`, txt: `{{z:${z}}} blir roten, fordi treet var tomt.`, vars: vars() }, { z, x: null, y: null, path: [] });
     } else {
       // Linje 11–13: venstre eller høyre barn av y.
       const left = z < y;
       if (left) P["n" + y].left = z; else P["n" + y].right = z;
       present.add(z);
-      add({ line: left ? ["11", "12"] : ["11", "13"], eq: `{{z:${z}}} = ${z} ${left ? "<" : ">"} [[y:y]] = ${y}?   ${left ? "Ja" : "Nei"}`, cond: left ? "Ja" : "Nei",
+      add({ line: left ? ["11", "12"] : ["11", "13"], eq: `{{z:${z}}} = ${z} < [[y:y]] = ${y}?   ${left ? "Ja" : "Nei"}`, cond: left ? "Ja" : "Nei",
         txt: left ? `{{z:${z}}} blir venstre barn av {{y:${y}}}: ${y}.left = ${z}.` : `{{z:${z}}} blir høyre barn av {{y:${y}}}: ${y}.right = ${z}.`, vars: vars() }, { z: null, x: null, y, path: [] });
     }
   });
@@ -144,7 +144,7 @@ export function bstSearchSteps(k) {
     path.push(x);
     add({ line: "1", eq: `[[x:x]] ≠ NIL og [[k:k]] ≠ [[x:x]].key?   Ja`, cond: "Ja", txt: `{{x:${x}}} er ikke {{k:${k}}}, så vi må velge en retning.`, vars: vars() });
     const goLeft = k < x;
-    add({ line: "2", eq: `[[k:k]] = ${k} ${goLeft ? "<" : ">"} [[x:x]] = ${x}?   ${goLeft ? "Ja" : "Nei"}`, cond: goLeft ? "Ja" : "Nei",
+    add({ line: "2", eq: `[[k:k]] = ${k} < [[x:x]] = ${x}?   ${goLeft ? "Ja" : "Nei"}`, cond: goLeft ? "Ja" : "Nei",
       txt: goLeft ? `{{k:${k}}} er mindre enn {{x:${x}}}, så et eventuelt treff ligger til venstre.` : `{{k:${k}}} er større enn {{x:${x}}}, så et eventuelt treff ligger til høyre.`, vars: vars() });
     x = goLeft ? SH.t["n" + x].left : SH.t["n" + x].right;
     add({ line: goLeft ? "3" : "4", eq: `[[x:x]] = ${x === null ? "NIL" : x}`, txt: x === null ? `Vi er ute av treet, så [[k:k]] finnes ikke.` : `Vi går til {{x:${x}}}.`, vars: vars() }, { x: x });
