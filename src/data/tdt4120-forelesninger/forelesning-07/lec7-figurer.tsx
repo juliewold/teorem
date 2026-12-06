@@ -4,6 +4,7 @@
 import * as React from "react";
 import { CL } from "../shared/felles-algoritmefigurer";
 import { chip7, txt7, liq7, TEKST_MORK } from "./lec7-farger";
+import { Sekk as Sekk6, sekkH } from "../forelesning-06/lec6-ryggsekk";
 
 const frame = { border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: "10px 12px", margin: "10px 0" };
 const rowLbl = { fontSize: 14, fontWeight: 800, marginBottom: 4 };
@@ -206,54 +207,45 @@ export function AntenneFig() {
 }
 
 // Tre sekker med kapasitet 4 kg, med de samme gjenstandene som i forelesning 6 (vekter 2, 3, 4 og verdier 3, 4, 5), men med W = 4 her.
-// Gjenstand 1: 2 kg og 3 kr. Gjenstand 2: 3 kg og 4 kr. Gjenstand 3: 4 kg og 5 kr. Gjenstandene har rollene g1, g2 og g3.
-// Venstre: 0-1, grådig etter kr/kg. Midten: 0-1, det beste valget. Høyre: fraksjonell, grådig etter kr/kg.
-// Høyden på hvert stykke er proporsjonal med vekten. Figuren bruker rektangler, ikke ryggsekkformen fra forelesning 6.
+// Sekkene er tegnet med Sekk fra forelesning 6, så de har samme håndtak, stropper og stablede gjenstander.
+// Gjenstand 2 vises under som en stripet stripe på 3 kg: 2 kg er med, og 1 kg blir igjen.
+const farge7 = (n) => chip7("g" + n).border;
+const tekst7 = (n) => txt7("g" + n);
+const etikett7 = (d) => (d.del ? [`Gj. ${d.i}`, `${d.w} av ${d.av} kg`] : [`Gj. ${d.i}`, `${d.w} kg`]);
+
 export function RyggsekkForskjellFig() {
-  const KGH = 46, BUNN = 250, TOPP = BUNN - 4 * KGH;
   const kolonner = [
-    { x: 40, tittel: "0–1, grådig", deler: [{ rolle: "g1", kg: 2, del: false }], verdi: "3 kr", merk: ["Gjenstand 2 og 3", "får ikke plass"] },
-    { x: 240, tittel: "0–1, best", deler: [{ rolle: "g3", kg: 4, del: false }], verdi: "5 kr", merk: ["Tar bare", "gjenstand 3"] },
-    { x: 440, tittel: "Fraksjonell, grådig", deler: [{ rolle: "g1", kg: 2, del: false }, { rolle: "g2", kg: 2, del: true }], verdi: "5,67 kr", merk: ["Gjenstand 2:", "2 av 3 kg"] },
+    { tittel: "0–1, grådig", deler: [{ i: 1, w: 2, av: 2 }], verdi: "3 kr", merk: ["Gjenstand 2 og 3", "får ikke plass"] },
+    { tittel: "0–1, best", deler: [{ i: 3, w: 4, av: 4 }], verdi: "5 kr", merk: ["Tar bare", "gjenstand 3"] },
+    { tittel: "Fraksjonell, grådig", deler: [{ i: 1, w: 2, av: 2 }, { i: 2, w: 2, av: 3, del: true }], verdi: "5,67 kr", merk: ["Gjenstand 2:", "2 av 3 kg"] },
   ];
-  const BREDDE = 130;
+  const SEKK_X = 34, SEKK_Y = 66, B = SEKK_Y + sekkH(4);
+  const c2 = farge7(2);
   return (
     <div style={frame}>
-      <svg viewBox="0 0 640 362" width="640" height="362" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Tre sekker på 4 kg. 0-1 grådig gir 3 kr. 0-1 best gir 5 kr. Fraksjonell gir 5,67 kr.">
-        <defs>
-          {["g1", "g2", "g3"].map(r => (
-            <pattern key={r} id={"fk7s-" + r} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="7" height="7" style={{ fill: liq7(r) }} />
-              <line x1="0" y1="0" x2="0" y2="7" style={{ stroke: chip7(r).border }} strokeWidth="3" />
-            </pattern>
-          ))}
-        </defs>
-        {kolonner.map((k, ki) => {
-          let y = BUNN;
-          const brukt = k.deler.reduce((s, d) => s + d.kg, 0);
-          return (
-            <g key={ki}>
-              <text x={k.x + BREDDE / 2} y="22" textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>{k.tittel}</text>
-              <rect x={k.x} y={TOPP} width={BREDDE} height={4 * KGH} rx="10" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2.2 }} />
-              {brukt < 4 && <rect x={k.x + 6} y={TOPP + 6} width={BREDDE - 12} height={(4 - brukt) * KGH - 6} rx="7" style={{ fill: "none", stroke: txt7("rest"), strokeWidth: 1.6, strokeDasharray: "5 4" }} />}
-              {k.deler.map((d, di) => {
-                const h = d.kg * KGH;
-                y -= h;
-                const c = chip7(d.rolle);
-                return (
-                  <g key={di}>
-                    <rect x={k.x + 6} y={y + 2} width={BREDDE - 12} height={h - 4} rx="7" style={{ fill: d.del ? `url(#fk7s-${d.rolle})` : liq7(d.rolle), stroke: c.border, strokeWidth: 2 }} />
-                    <text x={k.x + BREDDE / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 900, fill: TEKST_MORK }}>{`${d.rolle === "g1" ? "1" : d.rolle === "g2" ? "2" : "3"}: ${d.kg} kg${d.del ? " av 3" : ""}`}</text>
-                  </g>
-                );
-              })}
-              <text x={k.x + BREDDE / 2} y={BUNN + 26} textAnchor="middle" style={{ fontSize: 17, fontWeight: 900, fill: "var(--fg)" }}>{k.verdi}</text>
-              <text x={k.x + BREDDE / 2} y={BUNN + 50} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{k.merk.map((linje, li) => <tspan key={li} x={k.x + BREDDE / 2} dy={li === 0 ? 0 : 17}>{linje}</tspan>)}</text>
-            </g>
-          );
-        })}
-        <text x="20" y="346" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>Sekken rommer 4 kg. Hver gjenstand er høy etter vekten sin.</text>
-      </svg>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 8, justifyItems: "center" }}>
+        {kolonner.map((k, ki) => (
+          <svg key={ki} viewBox="0 0 200 384" style={{ display: "block", width: "100%", maxWidth: 240, height: "auto", overflow: "visible" }} role="img" aria-label={`${k.tittel}: ${k.verdi}`}>
+            <text x={100} y="24" textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>{k.tittel}</text>
+            <Sekk6 x={SEKK_X} y={SEKK_Y} kap={4} deler={k.deler} farge={farge7} tekstFarge={tekst7} etikett={etikett7} enhetTekst=" kg" id={"rf7-" + ki} />
+            <text x={100} y={B + 62} textAnchor="middle" style={{ fontSize: 18, fontWeight: 900, fill: "var(--fg)" }}>{k.verdi}</text>
+            <text x={100} y={B + 84} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{k.merk[0]}</text>
+            <text x={100} y={B + 101} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{k.merk[1]}</text>
+          </svg>
+        ))}
+      </div>
+      <div style={{ marginTop: 12, maxWidth: 480 }}>
+        <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 6 }}>Gjenstand 2 er 3 kg og kan deles: 2 kg tas med, 1 kg blir igjen</div>
+        <div style={{ display: "flex", height: 28 }}>
+          <div style={{ flex: 2, borderRadius: "6px 0 0 6px", border: `2px solid ${c2}`, borderRight: "none", background: `repeating-linear-gradient(45deg, color-mix(in srgb, ${c2} 22%, transparent) 0 4px, ${c2} 4px 7px)` }} />
+          <div style={{ flex: 1, borderRadius: "0 6px 6px 0", border: `2px dashed ${c2}` }} />
+        </div>
+        <div style={{ display: "flex", fontSize: 13, fontWeight: 800, marginTop: 4 }}>
+          <div style={{ flex: 2, textAlign: "center" }}>2 kg med i sekken</div>
+          <div style={{ flex: 1, textAlign: "center", color: "var(--muted)" }}>1 kg igjen</div>
+        </div>
+      </div>
+      <p style={{ fontSize: 13, color: "var(--muted)", margin: "10px 0 0" }}>Sekken rommer 4 kg. Hver gjenstand er høy etter vekten sin.</p>
     </div>
   );
 }
