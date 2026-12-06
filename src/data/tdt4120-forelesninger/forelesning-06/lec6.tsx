@@ -238,46 +238,26 @@ export const LECTURE6 = {
       id: 7, title: "Eksamensrepetisjon", C: function T6t7() {
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-            <h3>Begrepene</h3>
+            <h3>Begreper og forskjeller</h3>
             <table className="tab repet">
               <thead><tr><th>Begrep</th><th>Betydning</th></tr></thead>
               <tbody>
-                <tr><td><b>Delinstansgraf</b></td><td>{rt("En node per delinstans, og piler til delinstansene den bruker. Ingen sykler.")}</td></tr>
-                <tr><td><b>Optimal delstruktur</b></td><td>{rt("Den beste løsningen består av de beste løsningene for delinstansene.")}</td></tr>
-                <tr><td><b>Overlappende delinstanser</b></td><td>{rt("Samme delinstans dukker opp flere ganger i rekursjonen.")}</td></tr>
-                <tr><td><b>Memoisering</b></td><td>{rt("Rekursjon som lagrer svar, og slår opp i stedet for å regne på nytt.")}</td></tr>
-                <tr><td><b>Bottom-up</b></td><td>{rt("Fyll tabellen fra de minste delinstansene. Ingen rekursjon.")}</td></tr>
-                <tr><td><b>Delsekvens</b></td><td>{rt("Tegn i samme rekkefølge, men ikke nødvendigvis etter hverandre.")}</td></tr>
+                <tr><td><b>Delinstansgraf</b></td><td>{rt("En node per delinstans, og piler til delinstansene den trenger. En DAG, uten sykler.")}</td></tr>
+                <tr><td><b>Optimal delstruktur</b></td><td>{rt("Den beste løsningen settes sammen av de beste løsningene for delinstansene.")}</td></tr>
+                <tr><td><b>Overlappende delinstanser</b></td><td>{rt("Samme delinstans trengs flere ganger, så svaret lagres og slås opp.")}</td></tr>
+                <tr><td><b>Memoisering (top-down)</b></td><td>{rt("Rekursjon med cache. Bare delinstanser som nås, regnes ut.")}</td></tr>
+                <tr><td><b>Bottom-up</b></td><td>{rt("Fyll tabellen i rekkefølge, uten rekursjon. Alle delinstanser regnes ut.")}</td></tr>
+                <tr><td><b>Splitt og hersk mot DP</b></td><td>{rt("Splitt og hersk har disjunkte delinstanser, så grafen er et tre. DP har overlapp, så grafen er en DAG.")}</td></tr>
+                <tr><td><b>Delstreng mot delsekvens</b></td><td>{rt("Delstreng: tegnene står rett etter hverandre. Delsekvens: samme rekkefølge, men hull er tillatt.")}</td></tr>
+                <tr><td><b>Rekonstruksjon</b></td><td>{rt("Lagre valget i hver celle ($s$, pilene $b$ eller $K$), og følg dem tilbake for å hente ut løsningen.")}</td></tr>
+                <tr><td><b>Knapsack mot Knapsack′</b></td><td>{rt("Knapsack regner rekursivt, og tar eksponentiell tid uten lagring. Knapsack′ fyller $K$ én gang, i $\\Theta(nW)$.")}</td></tr>
               </tbody>
             </table>
-            <h3>Læringsmålene F1–F9</h3>
-            <table className="tab repet">
-              <thead><tr><th>Mål</th><th>Du må kunne</th><th>Tema</th></tr></thead>
-              <tbody>
-                <tr><td><b>F1</b> Delinstansgraf</td><td>Tegne grafen. En pil fra A til B betyr at A trenger B. Grafen er en DAG.</td><td style={{ whiteSpace: "nowrap" }}>1, 2, 3</td></tr>
-                <tr><td><b>F2</b> Designmetoden</td><td>Karakterisere en optimal løsning, definere rekurrensen, beregne og konstruere løsningen.</td><td style={{ whiteSpace: "nowrap" }}>3, 7</td></tr>
-                <tr><td><b>F3</b> Memoisering</td><td>Top-down med cache: slå opp før du regner ut.</td><td style={{ whiteSpace: "nowrap" }}>2, 3</td></tr>
-                <tr><td><b>F4</b> Bottom-up</td><td>Fylle tabellen i rekkefølge, slik at delinstansene er klare før de brukes.</td><td style={{ whiteSpace: "nowrap" }}>2, 3</td></tr>
-                <tr><td><b>F5</b> Rekonstruksjon</td><td>{rt("Hente ut løsningen fra lagrede valg: $s$, pilene $b$ og $K$.")}</td><td style={{ whiteSpace: "nowrap" }}>2, 4, 5</td></tr>
-                <tr><td><b>F6</b> Optimal delstruktur</td><td>Sette sammen optimale delløsninger til en optimal løsning.</td><td style={{ whiteSpace: "nowrap" }}>1</td></tr>
-                <tr><td><b>F7</b> Overlapp</td><td>Samme delinstans trengs flere ganger, så svaret lagres.</td><td style={{ whiteSpace: "nowrap" }}>2, 3</td></tr>
-                <tr><td><b>F8</b> Stavkapping og LCS</td><td>Rekurrens, tabell og kjøretid for begge.</td><td style={{ whiteSpace: "nowrap" }}>2, 4</td></tr>
-                <tr><td><b>F9</b> Binært ryggsekkproblem</td><td>{rt("Knapsack og Knapsack′, og at $\\Theta(nW)$ er pseudopolynomisk.")}</td><td style={{ whiteSpace: "nowrap" }}>5</td></tr>
-              </tbody>
-            </table>
-            <h3>Z-målene som gjelder DP</h3>
-            <table className="tab repet">
-              <thead><tr><th>Mål</th><th>Hva du må kunne</th></tr></thead>
-              <tbody>
-                <tr><td><b>Z1, Z9, Z10</b></td><td>Problemet, input og output for stavkapping, LCS og ryggsekk.</td></tr>
-                <tr><td><b>Z2</b></td><td>Tilleggskravet: optimal delstruktur og overlappende delinstanser (F6, F7).</td></tr>
-                <tr><td><b>Z3</b></td><td>Utføre algoritmen trinn for trinn og fylle tabellen.</td></tr>
-                <tr><td><b>Z4</b> (prioritert)</td><td>Korrektheten: induksjon for rekurrensen, og cut-and-paste for optimal delstruktur.</td></tr>
-                <tr><td><b>Z5</b></td><td>Styrker og svakheter: DP mot grådig (ryggsekk) og mot splitt og hersk (tema 3).</td></tr>
-                <tr><td><b>Z6</b></td><td>{rt("Kjøretidene $\\Theta(n^2)$, $\\Theta(mn)$ og $\\Theta(nW)$, og utregningen av dem.")}</td></tr>
-              </tbody>
-            </table>
-            <h3>Algoritmer</h3>
+            <h3>Sentrale rekurrenser</h3>
+            <div className="rule">{rt("Stavkapping: $r[n] = \\max_{1 \\le i \\le n}\\bigl(p[i] + r[n-i]\\bigr)$, med $r[0] = 0$")}</div>
+            <div className="rule">{rt("LCS: $c[i,j] = c[i-1,j-1] + 1$ hvis $x_i = y_j$, ellers $\\max\\{c[i-1,j],\\, c[i,j-1]\\}$")}</div>
+            <div className="rule">{rt("Ryggsekk: $K[i,j] = K[i-1,j]$ hvis $w_i > j$, ellers $\\max\\{K[i-1,j],\\, v_i + K[i-1,j-w_i]\\}$")}</div>
+            <h3>Algoritmer og kjøretid</h3>
             <table className="tab repet">
               <thead><tr><th>Algoritme</th><th>Tabell</th><th>Kjøretid</th><th>Utskrift</th></tr></thead>
               <tbody>
@@ -289,17 +269,18 @@ export const LECTURE6 = {
               </tbody>
             </table>
             <div className="small muted">{rt("$\\Theta(nW)$ er pseudopolynomisk, fordi $W$ er et tall i input. Ryggsekkproblemet er NP-hardt.")}</div>
-            <h3>Feller</h3>
+            <h3>Vanlige eksamensfeller</h3>
             <table className="tab repet">
               <thead><tr><th>Feil</th><th>Riktig</th></tr></thead>
               <tbody>
-                <tr><td>Endepunktene er nok for lengste enkle vei</td><td>Delveiene kan bruke de samme nodene, så tilstanden må si hvilke som er brukt (tema 1).</td></tr>
-                <tr><td>LCS handler om delstrenger</td><td>LCS handler om delsekvenser: tegnene står i rekkefølge, men kan ha hull (tema 4).</td></tr>
-                <tr><td>Memoisering hjelper i splitt og hersk</td><td>Delinstansene er disjunkte, så ingen løses to ganger, og memoisering gir ingen gevinst (tema 3).</td></tr>
-                <tr><td>Memoisering er alltid raskere</td><td>Den sparer bare arbeid når delinstanser gjentas (tema 3, øving 6 oppgave 10–11).</td></tr>
-                <tr><td>Grådig fungerer for 0-1 ryggsekk</td><td>Det gjelder bare den kontinuerlige varianten. For 0-1 må vi bruke DP (tema 5).</td></tr>
+                <tr><td>Endepunktene er nok for lengste enkle vei</td><td>{rt("Delveiene kan bruke de samme nodene, så tilstanden må si hvilke som er brukt (tema 1).")}</td></tr>
+                <tr><td>LCS handler om delstrenger</td><td>{rt("LCS handler om delsekvenser: tegnene står i rekkefølge, men kan ha hull (tema 4).")}</td></tr>
+                <tr><td>Memoisering hjelper i splitt og hersk</td><td>{rt("Gevinsten uteblir når delinstansene ikke overlapper. Hver løses bare én gang, så det er ingenting å spare (tema 3).")}</td></tr>
+                <tr><td>Memoisering er alltid raskere</td><td>{rt("Den sparer bare arbeid når delinstanser gjentas (tema 3, øving 6 oppgave 10–11).")}</td></tr>
+                <tr><td>Grådig fungerer for 0-1 ryggsekk</td><td>{rt("Det gjelder bare den kontinuerlige varianten. For 0-1 må vi bruke DP (tema 5).")}</td></tr>
               </tbody>
             </table>
+            <p className="small muted">{rt("De øvrige eksamensoppgavene ligger under temaene 2–5.")}</p>
             <ExamSection ids={["e23a-16", "e25d-19"]} />
           </div>
         );
