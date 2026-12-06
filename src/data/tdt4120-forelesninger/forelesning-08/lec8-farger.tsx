@@ -208,6 +208,30 @@ export function TabellBoks({ ids, rows }) {
   );
 }
 
+export function NodeVerdier({ ids, columns }) {
+  return (
+    <table className="lec8-node-values" aria-label="Nodeverdier">
+      <thead>
+        <tr>
+          <th scope="col">Node</th>
+          {columns.map(column => <th key={column.label} scope="col" style={{ color: txt8(column.role) }}>{column.label}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {ids.map(id => <tr key={id}>
+          <th scope="row"><span>{id}</span></th>
+          {columns.map(column => {
+            const color = chip8(column.role);
+            return <td key={column.label}><span data-chip={column.role} style={{
+              borderColor: color.border, color: color.color, background: color.background,
+            }}>{column.get(id)}</span></td>;
+          })}
+        </tr>)}
+      </tbody>
+    </table>
+  );
+}
+
 // Kø eller stakk som rekke av firkanter i rollens farge. Front og bak (eller bunn og topp) er merket med tekst.
 export function Rekke8({ tittel, items, role, tom, venstre, hoyre }) {
   const ch = chip8(role);

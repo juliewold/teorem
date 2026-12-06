@@ -125,17 +125,17 @@ const KT: Record<string, string[][]> = {
     ["Alle tilfeller", "$O(V + E \\cdot \\alpha(V))$", "Ett Make-Set per node, to Find-Set per kant og høyst én Union per kant"],
     ["Same-Component, amortisert", "$O(\\alpha(V))$", "To Find-Set etterfulgt av én sammenligning"]],
   "Grafrepresentasjoner": [
-    ["Kantoppslag, liste", "$O(1+\\deg^+(u))$", "Skann utgående naboer til treff eller slutten av lista. For urettet graf brukes vanlig grad."],
-    ["Kantoppslag, matrise", "$\\Theta(1)$", "Les cellen $[u,v]$ direkte."],
-    ["Naboer, liste", "$\\Theta(1+\\deg^+(u))$", "Les lista til $u$. En tom liste sjekkes i konstant tid."],
-    ["Naboer, matrise", "$\\Theta(V)$", "Skann alle $V$ celler i raden til $u$."],
+    ["Alle kanter, nabolister", "$\\Theta(V+E)$", "Les alle nabolistene. En rettet kant har én listeoppføring, og en urettet kant har to."],
+    ["Alle kanter, nabomatrise", "$\\Theta(V^2)$", "Skann alle cellene i matrisen."],
+    ["Ett kantoppslag, nabolister", "$O(V)$ i verste fall", "Søk etter $v$ i nabolista til $u$, som har høyst $V$ oppføringer i en enkel graf."],
+    ["Ett kantoppslag, nabomatrise", "$\\Theta(1)$", "Les cellen $A[u,v]$ direkte."],
   ],
   "BFS (bredde-først-søk)": [
     ["Nabolister, verste", "$\\Theta(V+E)$", "Initialiser alle $V$ noder, og skann bare listene til nådde noder. Når alle nås, leses $E$ oppføringer i rettet graf eller $2E$ i urettet graf."],
     ["Nabomatrise, verste", "$\\Theta(V^2)$", "Hver nådd node krever en hel rad med $V$ oppslag. I verste fall nås alle."],
   ],
   "Print-Path (BFS)": [
-    ["Med ferdig BFS-tre", "$O(V)$", "Én rekursjon per node på stien. Ingen sti gir konstant tid, og en sti kan ha opptil $V$ noder."],
+    ["Med ferdig BFS-tre", "$\\Theta(k)$ for en sti med $k$ noder, $\\Theta(1)$ uten sti", "Ett kall per node på stien. En unåbar node har ingen forgjenger."],
   ],
   "DFS og DFS-Visit (dybde-først-søk)": [
     ["DFS, nabolister", "$\\Theta(V+E)$", "Ytre løkke sikrer at alle noder besøkes. Totalt én skanning av alle nabolister, med én oppføring per rettet kant og to per urettet kant."],
@@ -144,12 +144,15 @@ const KT: Record<string, string[][]> = {
   ],
   "Topological-Sort": [
     ["Med nabolister", "$\\Theta(V+E)$", "DFS pluss $V$ innsettinger fremst i en lenket liste, hver i konstant tid."],
+    ["Med nabomatrise", "$\\Theta(V^2)$", "DFS skanner én hel rad per node."],
   ],
   "Strongly-Connected-Components": [
     ["Med nabolister", "$\\Theta(V+E)$", "To DFS-pass og én transponering. Legg hver ferdig node fremst ved første pass, så rotordenen fås uten separat sortering."],
+    ["Med nabomatrise", "$\\Theta(V^2)$", "Begge DFS-pass og transponeringen skanner tabeller med $V^2$ celler."],
   ],
   "Generell graftraversering (prioritetskø)": [
-    ["Med binær haug", "$O((V+E)\\lg V)$", "Høyst $V$ innsettinger og uttak. Med høyst én nøkkeloppdatering per kant er det høyst $E$ ekstra haugoperasjoner. Skanning og initialisering tar i tillegg $O(V+E)$."],
+    ["Faste prioriteter, binærhaug", "$O(E+V\\lg(V+1))$", "Skann nabolistene til nådde noder. Hver nådd node settes inn og tas ut én gang."],
+    ["Med prioritetsoppdateringer, binærhaug", "$O((V+E)\\lg(V+1))$", "Denne grensen gjelder hvis hver undersøkte kant gir høyst én oppdatering."],
   ],
   "Generic-MST": [
     ["Ingen egen kjøretid", "Se Kruskal og Prim", "generisk metode: kjøretiden avhenger av hvordan de trygge kantene finnes"]],
@@ -297,7 +300,7 @@ export const VARIABLER = {
   "Connected-Components og Same-Component": "$V$ = antall noder, $E$ = antall kanter",
   "Generell graftraversering (prioritetskø)": "$V$ = antall noder, $E$ = antall kanter",
   "BFS (bredde-først-søk)": "$V$ = antall noder, $E$ = antall kanter",
-  "Print-Path (BFS)": "$V$ = antall noder",
+  "Print-Path (BFS)": "$k$ = antall noder på stien",
   "DFS og DFS-Visit (dybde-først-søk)": "$V$ = antall noder, $E$ = antall kanter",
   "Topological-Sort": "$V$ = antall noder, $E$ = antall kanter",
   "Strongly-Connected-Components": "$V$ = antall noder, $E$ = antall kanter",

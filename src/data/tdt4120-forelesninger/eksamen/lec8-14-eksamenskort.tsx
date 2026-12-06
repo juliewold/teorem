@@ -214,7 +214,7 @@ export const EXAM_CARDS_PART_8 = [
     ],
     steps: [
       "En node blir lagt i køen bare når en av nabonodene er besøkt. Rekkefølgen i køen endrer ikke hvilke noder som blir oppdaget.",
-      "Hvis en node ikke er besøkt, må minst én av nodene vi har besøkt, ha henne som nabo. Dermed er hun i køen, og blir plukket ut før eller senere.",
+      "Hvis en nåbar node mangler til slutt, følg en sti fra start til den første uoppdagede noden på stien. Forgjengeren på stien er besøkt og må ha lagt noden i køen, en motsigelse.",
       "Derfor er alle nodene besøkt når køen er tom, også med vilkårlig rekkefølge. Det gjelder hvis grafen er sammenhengende. Hvis ikke, får vi bare nodene som kan nås fra startnoden."
     ],
     thinking: ["Må en node som er i køen, bli besøkt, og hva skjer hvis ingen nabo er besøkt?"],
@@ -406,7 +406,7 @@ export const EXAM_CARDS_PART_8 = [
     traps: [
       { t: "Alle nodene i grafen", why: "BFS starter fra én node. Den besøker bare det som kan nås derfra." }
     ],
-    answer: "[[green:Et dybde-først-søk av nodene som kan nås fra startnoden.]]"
+    answer: "[[green:Et søk med dybde-først-prioritering av nodene som kan nås fra startnoden.]] Et direkte købytte kan gi et annet forgjengertre enn rekursiv DFS, fordi flere naboer merkes samtidig."
   },
   {
     id: "o8-10", lecture: 8, theme: 1, practice: true, multi: false, ovNo: "8", oppg: 10, year: 2026, term: "øving 8", support: false,
@@ -482,7 +482,7 @@ export const EXAM_CARDS_PART_8 = [
       { t: "DFS", ok: false }
     ],
     steps: [
-      "Lag en rettet graf: emnene er noder, og en kant a → b betyr at a er forkunnskap til b. Grafen er en DAG.",
+      "Lag en rettet graf: emnene er noder, og en kant a → b betyr at a er forkunnskap til b. En gyldig studieplan finnes hvis grafen er en DAG.",
       "En topologisk sortering gir en rekkefølge der alle kanter peker framover. Da er forkunnskapene alltid før emnet."
     ],
     thinking: ["Hvilken rekkefølge gjør at alle kanter peker framover?"],
@@ -580,7 +580,7 @@ export const EXAM_CARDS_PART_8 = [
   {
     id: "o8-20", lecture: 8, theme: 7, practice: true, multi: false, ovNo: "8", oppg: 20, year: 2026, term: "øving 8", support: false,
     title: "Antall sterke komponenter og antall kanter", source: SRC_O8,
-    text: ["Vi har en graf med n > 1 noder og m kanter. Hva stemmer om antallet sterke komponenter?"],
+    text: ["Vi har en rettet graf med n > 1 noder og m kanter. Hva stemmer om antallet sterke komponenter?"],
     note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
     options: [
       { t: "Hvis m < n − 1, vil antall sterke komponenter alltid være større enn 1.", ok: true },
@@ -590,12 +590,12 @@ export const EXAM_CARDS_PART_8 = [
     ],
     steps: [
       "Alle noder ligger i minst én komponent, og det er minst én komponent. Det er høyst n komponenter.",
-      "For at alt skal være én komponent, må alle nodene være med i en sykel. Det krever minst n kanter, og i hvert fall n − 1.",
-      "Med færre enn n − 1 kanter kan ikke alle være i en sykel, så det er mer enn én komponent. Med m ⩾ n − 1 er det ikke nødvendigvis mer enn én."
+      "Hvis hele den rettede grafen er én sterk komponent og n > 1, må hver node ha minst én utgående kant for å kunne nå en annen node. Summen av utgradene er m, så m ≥ n.",
+      "Dermed er m < n − 1 tilstrekkelig til at det finnes flere komponenter. Grensen m < n er også tilstrekkelig."
     ],
-    thinking: ["Hvor mange kanter trengs minst for at alle nodene skal være i én sykel?"],
+    thinking: ["Hvilken minste utgrad må hver node ha hvis alle kan nå hverandre?"],
     traps: [
-      { t: "m ⩾ n − 1", why: "Med n − 1 kanter kan vi lage en sykel med alle nodene, og da er det én komponent. Det er ikke alltid mer enn én." }
+      { t: "m ⩾ n − 1", why: "En rettet sykel gjennom alle n nodene har n kanter og én sterk komponent. Den oppfyller m ≥ n − 1." }
     ],
     answer: "[[green:Hvis m < n − 1, er det alltid mer enn én sterk komponent.]]"
   },
@@ -715,13 +715,13 @@ export const EXAM_CARDS_PART_8 = [
       { t: "H", ok: false }
     ],
     steps: [
-      "Den første komponenten som oppdages, er den med høyest f. Når A besøkes først, får A høyest f i sin komponent.",
+      "Den første komponenten som oppdages, er den med høyest f. I denne grafen kan A nå alle nodene. DFS-Visit fra A avsluttes sist, så A får størst sluttid i hele grafen.",
       "A → B → G → F → A er en sykel, så A, B, F og G er i samme sterke komponent.",
-      "C, D, E og H er ikke i sykelen, så de er egne komponenter."
+      "Ingen av C, D, E og H har en vei tilbake til A, så de ligger utenfor komponenten til A."
     ],
     thinking: ["Hvilke noder kan nås fra A, og kan alle av dem nå tilbake til A?"],
     traps: [
-      { t: "C eller H", why: "C og H er på veien mot D, men det finnes ingen vei tilbake til C eller H fra A." }
+      { t: "C eller H", why: "C og H kan nås fra A, men kan ikke nå A tilbake." }
     ],
     answer: "[[green:A, B, F og G.]] Sykelen A → B → G → F → A er den første komponenten."
   },
@@ -744,7 +744,7 @@ export const EXAM_CARDS_PART_8 = [
     ],
     thinking: ["Hvilke noder kan nå tilbake til seg selv?"],
     traps: [
-      { t: "6", why: "Det ville vært riktig hvis A, B, F og G var fire egne komponenter. Men de ligger i én sykel." }
+      { t: "6", why: "Fire noder danner én komponent, og hver av de fire andre utgjør sin egen. Det gir 1 + 4 = 5." }
     ],
     answer: "[[green:5 sterke komponenter: {A, B, F, G}, {C}, {D}, {E} og {H}.]]"
   },

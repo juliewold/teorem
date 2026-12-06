@@ -88,7 +88,7 @@ export const FORKLARINGER: Record<string, string> = {
   "H6": "En sterk komponent er en maksimal gruppe noder som kan nå hverandre begge veier. Kjør DFS på $G$ og les ferdiglisten baklengs. Start DFS på $G^T$ i den rekkefølgen. Hvert tre er én komponent. Tid $\\Theta(V+E)$ med nabolister.",
   "H7": "DFS med stakk: toppen husker noden og neste nabo å undersøke. Legg en hvit nabo øverst når den oppdages. Gi noden sluttid og ta den av når alle naboene er undersøkt.",
   "H8": "Når $u$ oppdager $v$, settes $\\pi[v]=u$. Disse kantene danner ett BFS-tre fra startnoden, eller en DFS-skog med ett tre per rot. Røtter har ingen forgjenger.",
-  "H9": "Generell traversering velger neste oppdagede node etter prioritet. FIFO gir BFS. DFS med stakk fortsetter fra siste aktive node. Dijkstra prioriterer korteste kjente avstand, Prim billigste kjente kant inn til noden.",
+  "H9": "Generell traversering velger neste oppdagede node etter prioritet. FIFO gir BFS. DFS med stakk fortsetter fra siste aktive node. Med en vilkårlig prioritetsregel når vi fortsatt alle noder som kan nås fra startnoden. Forgjengerstien kan bli lengre enn en korteste sti.",
   "I1": "Disjunkte mengder lagres som en skog med forelderpeker og rang per element. Make-Set lager en rot, Find-Set finner den og komprimerer stien, og Union bruker Link på ulike røtter. Connected-Components forener endene av hver kant. Same-Component sammenligner røttene.",
   "I2": "Et spenntre forbinder alle noder uten sykler. Et minimalt spenntre har minst mulig total vekt blant alle spenntrær. Et spenntre har alltid $|V|-1$ kanter.",
   "I3": "Generic-MST: start med tom mengde $A$, og legg til en trygg kant hele tiden. Invarianten er at $A$ alltid er en del av et minimalt spenntre.",
