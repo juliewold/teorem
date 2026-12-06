@@ -81,6 +81,10 @@ const SK = 50, PITCH = 72, GX = 150, GY = 150, BREDDE = 650;
 const kolX = (c) => GX + c * PITCH;
 const radY = (r) => GY + r * PITCH;
 const sentrum = (r, c) => [kolX(c) + SK / 2, radY(r) + SK / 2];
+// Høyden på selve SVG-en. Containeren i Sim6 må være minst like høy, ellers klippes nederste rad.
+const FIG_H = radY(M) + SK + 12;
+// PRINT-LCS har en utskriftslinje under SVG-en, som også må få plass i containeren.
+const UTSKRIFT_H = 44;
 
 function prefiks(n, tegn) {
   return n === 0 ? "∅" : `«${tegn.slice(0, n).join("")}»`;
@@ -93,7 +97,7 @@ function Tabell({ st }) {
   const tittel = cur
     ? `Celle (${cur.i}, ${cur.j}): lengden av LCS for ${prefiks(cur.i, X)} og ${prefiks(cur.j, Y)}`
     : st.utskrift !== undefined ? "Følg pilene b fra nederst til høyre" : "Tabellen c fylles rad for rad";
-  const hoyde = radY(M) + SK + 12;
+  const hoyde = FIG_H;
   return (
     <div>
       <svg viewBox={`0 0 ${BREDDE} ${hoyde}`} width={BREDDE} height={hoyde} style={{ display: "block", overflow: "visible", maxWidth: "100%", height: "auto" }} role="img" aria-label={tittel}>
@@ -293,14 +297,14 @@ const STEG_UTSKRIFT = byggUtskrift();
 
 export function SimLCSLength() {
   return (
-    <Sim6 steps={STEG_LENGDE} code={LCS_CODE} title="LCS-LENGTH" desc={LCS_DESC} figW={BREDDE} figH={460} maxScale={1}
+    <Sim6 steps={STEG_LENGDE} code={LCS_CODE} title="LCS-LENGTH" desc={LCS_DESC} figW={BREDDE} figH={FIG_H} maxScale={1}
       renderFigure={(st) => <Tabell st={st} />} />
   );
 }
 
 export function SimPrintLCS() {
   return (
-    <Sim6 steps={STEG_UTSKRIFT} code={LCS_PRINT_CODE} title="PRINT-LCS" desc={LCS_DESC} figW={BREDDE} figH={520} maxScale={1}
+    <Sim6 steps={STEG_UTSKRIFT} code={LCS_PRINT_CODE} title="PRINT-LCS" desc={LCS_DESC} figW={BREDDE} figH={FIG_H + UTSKRIFT_H} maxScale={1}
       renderFigure={(st) => <Tabell st={st} />} />
   );
 }
