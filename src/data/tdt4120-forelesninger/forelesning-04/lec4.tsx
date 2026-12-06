@@ -163,7 +163,7 @@ export const LECTURE4 = {
             <SimRadix />
             <div className="rule"><b>{rt("Hvorfor den trenger en stabil subrutine:")}</b> {rt("etter runde $i$ er tallene sortert etter de $i$ siste sifrene. I runde $i + 1$ må tall med likt siffer beholde rekkefølgen fra forrige runde. Ellers mister vi sorteringen etter de nederste sifrene.")}</div>
             <Eks tittel={"Utregning: kjøretid for Radix-Sort, linje for linje"}>
-            <RuntimeDerivation title="Radix-Sort" code={[["1", "for i = 1 to d"], ["2", "  sort A[1 : n] by digit i"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple" }} rows={[{ line: "1", code: "for i = 1 to d", counts: ["$d$"], why: "én runde per siffer" }, { line: "2", code: "sort A[1 : n] by digit i", counts: ["$d \\cdot \\Theta(n + k)$"], why: "hver sortering koster Θ(n + k), som Counting-Sort" }]} sums={["[[blue:$d$]] · [[purple:$\\Theta(n + k)$]] = [[green:$\\Theta(d(n + k))$]]"]} result="$\\Theta(d(n + k))$. Når $d$ og $k$ er konstanter, er det $\\Theta(n)$. * Stabil sortering er påkrevd." />
+            <RuntimeDerivation title="Radix-Sort" code={[["1", "for i = 1 to d"], ["2", "  sort A[1 : n] by digit i"]]} cols={["Antall ganger"]} lineColors={{ "1": "blue", "2": "purple" }} rows={[{ line: "1", code: "for i = 1 to d", counts: ["$d$"], why: "én runde per siffer" }, { line: "2", code: "sort A[1 : n] by digit i", counts: ["$d \\cdot \\Theta(n + k)$"], why: "hver sortering koster Θ(n + k), som Counting-Sort" }]} sums={["[[blue:$d$]] · [[purple:$\\Theta(n + k)$]] = [[green:$\\Theta(d(n + k))$]]"]} result="$\\Theta(d(n + k))$. Når $d$ og $k$ er konstanter, er det $\\Theta(n)$. Subrutinen må være stabil." />
             </Eks>
             <div className="warn"><b>Feil:</b> å starte med det mest signifikante sifferet, eller å bruke en ustabil sortering, kan gi feil svar.</div>
             <ExamSection ids={["e26a-7"]} />
@@ -204,7 +204,7 @@ export const LECTURE4 = {
       }
     },
     {
-      id: 8, title: "Eksamensrepetisjon", C: function T4t7() {
+      id: 8, title: "Eksamensrepetisjon", C: function T4t8() {
         const T = s => <TeX s={s} />;
         const Kort = ({ c, children }) => <div style={{ border: "2px solid " + c, borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}>{children}</div>;
         return (
@@ -212,7 +212,7 @@ export const LECTURE4 = {
             <h3>Algoritmer</h3>
             <div style={{ overflowX: "auto", maxWidth: "100%" }}>
             <table className="tab">
-              <thead><tr><th>Algoritme</th><th><span style={{ color: "var(--green)" }}>Beste</span></th><th><span style={{ color: "var(--purple)" }}>Snitt / forventet</span></th><th><span style={{ color: "var(--red)" }}>Verste</span></th><th>Stabil</th></tr></thead>
+              <thead><tr><th>Algoritme</th><th>Beste</th><th>Snitt / forventet</th><th>Verste</th><th>Stabil</th></tr></thead>
               <tbody>
                 <tr><td><b>Sammenligning (nedre grense)</b></td><td>–</td><td>–</td><td>{T("\\Omega(n\\lg n)")}</td><td>–</td></tr>
                 <tr><td><b>Counting-Sort</b></td><td>{T("\\Theta(n+k)")}</td><td>{T("\\Theta(n+k)")}</td><td>{T("\\Theta(n+k)")}</td><td>ja</td></tr>
