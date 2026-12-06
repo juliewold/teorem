@@ -108,5 +108,32 @@ Kontrollen er gjort 2026-11-29, etter omarbeidingen av forelesning 5. Den følge
 - Overlappskriptet er ikke kjørt i denne runden. Overlapp er vurdert visuelt på utvalgte steg.
 - Eksamen: 2025 aug. oppg. 4 er lagt inn. De andre eksamenskortene er kontrollert mot løsningsforslagene.
 - Øvinger: øving 4 oppgave 22 (`o4-22`) ligger fortsatt i filen med forelesning 5, men vises ikke i temaene. Den hører til sorteringsgrensen i forelesning 4, og kan plasseres der ved neste gjennomgang. Øving 5 oppgave 16, 17, 20, 23 og 24–27 er utelatt av grunnene som står over.
-- Forelesning 4 har kallstripe inne i simuleringen, mens forelesning 5 har algoritmeintroduksjonen utenfor. Forelesning 4 er ikke endret, og kan samordnes senere.
+- Forelesning 4 har kallstripe inne i simuleringen, mens forelesning 5 har kallet over simuleringen. Forelesning 4 er ikke endret, og kan samordnes senere.
 - Pensumkontrollen for forelesning 1, 3 og 4 er ikke gjort på nytt i denne runden.
+
+## Endringer 2026-12-06 (pedagogisk omstrukturering)
+
+- Hvert tema starter med en oversikt på tre punkter. Deretter kommer kallet (input, returnerer og endrer) og simuleringen. Kjøretider og egenskaper står i en tabell. Utregninger ligger i sammenleggbare bokser, og eksamen står sist.
+- Turkise bokser er fjernet. Lange algoritmeintroduksjoner (seks linjer per algoritme) er erstattet av ett kall-avsnitt. Læringsmål-boksen er uendret.
+- Tabeller: lagring av trær (tema 1), operasjonene i søketrær (tema 2), PARENT, LEFT, RIGHT og MAX-HEAPIFY (tema 3), operasjonene i maks- og min-heap (tema 4), og egenskapene til Heapsort (tema 5).
+- Navnene følger pensumet: MAX-HEAP-MAXIMUM og MIN-HEAP-EXTRACT-MIN, i tråd med E1.
+- Decrease-Key i min-heap flytter elementet oppover. Teksten sa feil at det «stiger ved behov», og er rettet.
+
+**Simuleringer, kontrollert med generatorene**
+
+- MAX-HEAPIFY, BUILD-MAX-HEAP, HEAPSORT og prioritetskøen (innsetting og uttak) er kjørt steg for steg. Hvert steg er sjekket mot pseudokoden: indeksene, sammenligningene, byttene og tekstene. Sluttilstandene er riktige: maks-heap der det skal være en heap, sortert tabell for Heapsort, og riktig returverdi for uttaket (9).
+- BST-innsetting og -søk (treff 4, bom 6) er kjørt steg for steg. Sammenligningene vises nå med relasjonen fra pseudokoden (`<`), og svaret (Ja/Nei) følger av den. Tidligere viste steget for høyre gren «>» med svaret «Nei», noe som var inkonsistent. Det er rettet i Tree-Insert og ITERATIVE-TREE-SEARCH.
+- Steget «T.root = 5 = 5» er forkortet til «T.root = 5».
+- Inorder-Tree-Walk og Tree-Minimum/Tree-Successor er lest steg for steg i koden. CLRS 12.2 er ikke lest på nytt.
+
+**Eksamen og øving, kontrollert mot fasit**
+
+- Eksamenskortene e25a-4, e22d-8, e22d-11, e23a-13, e23d-1e, e24d-4, e24d-5, e25d-1 og e26a-15 er kontrollert mot løsningsforslagene for 2022 des., 2023 aug., 2023 des., 2024 des., 2025 aug., 2025 des. og 2026 aug. Svarene stemmer.
+- Øving 5 (lf-05): o5-2, o5-3, o5-6 til o5-15, o5-19, o5-21 og o5-22 er kontrollert mot løsningsforslaget. Svarene stemmer. Forklaringene i o5-8, o5-11, o5-12 og o5-21 er gjort tydeligere. o5-11 sa feil at INCREASE-KEY ikke kan gjøres raskt i en heap.
+- o4-21 er kontrollert mot lf-04.
+
+**Ikke gjort i denne runden**
+
+- CLRS er ikke lest på nytt. Kjøretidene er kontrollert mot lysarkene, pensumet og løsningsforslagene.
+- Mobil og mørk modus er kontrollert visuelt i nettleseren for tema 3 og 7. Lys modus er kontrollert for tema 2 og 4. Ingen overflyt på sidenivå ble funnet.
+- o4-22 ligger fortsatt i kortfilen for forelesning 5, men vises ikke i temaene. Den hører til sorteringsgrensen i forelesning 4, og bør flyttes der ved neste runde.
