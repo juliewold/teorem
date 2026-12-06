@@ -1,14 +1,14 @@
 // @ts-nocheck
-// Forelesning 6: LCS (lengste felles delsekvens) med X = ABCB og Y = BDCB. Svaret er BCB (lengde 3).
-// Én simulering: først fylles tabellen c ut, og så hentes løsningen ut ved å følge pilene b (PRINT-LCS).
-// Pseudokoden er lysarkenes: LCS-LENGTH (lysark 191–210) og PRINT-LCS (212–219).
+// Forelesning 6: LCS (lengste felles delsekvens) med X = ABCB og Y = BDCAB. Svaret er BCB, med lengde 3.
+// Pseudokoden er CLRS 14.4 (LCS-LENGTH og PRINT-LCS), med linjenumrene som i lysarkene.
+// To simuleringer: LCS-LENGTH fyller ut hele tabellen c og pilene b, og PRINT-LCS følger pilene tilbake.
 import * as React from "react";
 import { Sim6 } from "./lec6-felles";
 import { VCOL6 } from "./lec6-farger";
+import { DpGrid } from "./lec6-figurer";
 
-// Lite eksempel: X = abc og Y = acb. LCS er «ac» eller «ab», med lengde 2. Tabellen er 4 × 4.
-export const X = "abc".split("");
-export const Y = "acb".split("");
+export const X = "ABCB".split("");
+export const Y = "BDCAB".split("");
 const M = X.length, NN = Y.length;
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
@@ -45,18 +45,15 @@ export const LCS_PRINT_CODE = [
   { n: "p7", ln: 7, t: "  PRINT-LCS(b, X, i−1, j)" },
   { n: "p8", ln: 8, t: "else PRINT-LCS(b, X, i, j−1)" }
 ];
-export const LCS_COMBINED_CODE = [...LCS_CODE, ...LCS_PRINT_CODE];
 
 export const LCS_DESC = {
-  i: "rad: prefiks av X (de første i tegnene)",
-  j: "kolonne: prefiks av Y (de første j tegnene)",
-  x: "tegnet X[i]",
-  y: "tegnet Y[j]",
-  c: "lengde av felles delsekvens for prefiksene",
-  b: "pil: hvor verdien kom fra"
+  i: "rad: prefiks X[1..i]",
+  j: "kolonne: prefiks Y[1..j]",
+  c: "lengden av LCS for X[1..i] og Y[1..j]",
+  b: "pil: hvilken celle verdien kom fra"
 };
 
-// Tabellen og pilene. Ved likhet tar vi diagonalen. Ved ulikhet går pilen opp hvis over er størst, ellers til venstre.
+// Tabellen beregnes med samme regler som pseudokoden. Simuleringen viser hvert steg.
 const C = [];
 const B = [];
 for (let i = 0; i <= M; i++) { C.push(new Array(NN + 1).fill(0)); B.push(new Array(NN + 1).fill(null)); }
@@ -65,150 +62,174 @@ for (let i = 1; i <= M; i++) for (let j = 1; j <= NN; j++) {
   else if (C[i - 1][j] > C[i][j - 1]) { C[i][j] = C[i - 1][j]; B[i][j] = "↑"; }
   else { C[i][j] = C[i][j - 1]; B[i][j] = "←"; }
 }
+export const LCS_LENGDE = C[M][NN];
 
-function fyllSteg() {
-  const out = [];
-  const known = {};
-  for (let i = 0; i <= M; i++) for (let j = 0; j <= NN; j++) if (i === 0 || j === 0) known[i + "," + j] = true;
-  out.push({ known: { ...known }, cur: null, src: [], arrow: null, path: [], printed: null, line: 3, vars: [], eq: "Rad 0 og kolonne 0 er {{c:0}}", txt: "Et tomt prefiks gir ingen felles tegn." });
-  for (let i = 1; i <= M; i++) for (let j = 1; j <= NN; j++) {
-    const xl = X[i - 1], yl = Y[j - 1], v = C[i][j], ar = B[i][j];
-    let src, eq, txt, line;
-    if (ar === "↖") {
-      src = [[i - 1, j - 1]];
-      line = 9;
-      eq = `{{X:${xl}}} = {{Y:${yl}}}: [[c:c]]({{pi:${i}}},{{pj:${j}}}) = {{c:${C[i - 1][j - 1]}}} + 1 = {{c:${v}}}`;
-      txt = `Like tegn. Legg til 1 til svaret diagonalt oppe til venstre.`;
-    } else {
-      src = [[i - 1, j], [i, j - 1]];
-      line = ar === "↑" ? 12 : 14;
-      eq = `{{X:${xl}}} ≠ {{Y:${yl}}}: [[c:c]] = max({{c:${C[i - 1][j]}}}, {{c:${C[i][j - 1]}}}) = {{c:${v}}}`;
-      txt = ar === "↑" ? `Over er størst, så pilen ↑ peker opp.` : `Til venstre er størst eller like, så pilen ← peker til venstre.`;
-    }
-    out.push({ known: { ...known }, cur: [i, j], src, arrow: ar, path: [], printed: null, line, vars: [["i", i], ["j", j], ["x", xl], ["y", yl], ["c", v]], eq, txt });
-    known[i + "," + j] = true;
-    out.push({ known: { ...known }, cur: null, src: [], arrow: null, path: [], printed: null, line: ar === "↖" ? 10 : ar === "↑" ? 13 : 15, vars: [["i", i], ["j", j], ["c", v]], eq: `[[c:c]]({{pi:${i}}},{{pj:${j}}}) = {{c:${v}}}, pil ${ar}`, txt: `Vi lagrer verdien og pilen i tabellen.` });
-  }
-  out.push({ known: { ...known }, cur: [M, NN], src: [], arrow: null, path: [], printed: null, line: 16, vars: [], eq: "return c and b", txt: "c gir lengden, og b lagrer pilene som brukes i Print-LCS." });
-  return out;
+// En tabell er en 2D-liste med {val, state, color}. Pilene er {r1, c1, r2, c2, color, mk}.
+function tomTabell() {
+  return Array.from({ length: M + 1 }, () => Array.from({ length: NN + 1 }, () => ({ val: "", state: "todo", color: VCOL6.c })));
+}
+function kopi(t) { return t.map(rad => rad.map(c => ({ ...c }))); }
+function merk(t, cur) {
+  if (cur) t[cur.i][cur.j] = { ...t[cur.i][cur.j], state: "cur", color: VCOL6.j };
+  return t;
+}
+function bokstaver(cur) {
+  const rowLabels = [""].concat(X.map((x, k) => ({ label: x, color: cur && cur.i === k + 1 ? VCOL6.j : VCOL6.X })));
+  const colLabels = [""].concat(Y.map((y, k) => ({ label: y, color: cur && cur.j === k + 1 ? VCOL6.j : VCOL6.Y })));
+  return { rowLabels, colLabels };
 }
 
-function utskriftSteg() {
-  const out = [];
-  let i = M, j = NN;
-  const printed = [];
-  const path = [];
-  out.push({ known: null, cur: [i, j], src: [], arrow: null, path: [], printed: [], line: "p1", vars: [["i", i], ["j", j]], eq: `Start nederst til høyre: {{c:${C[i][j]}}}`, txt: "Vi følger pilene tilbake. Hvert ↖ gir ett tegn i svaret." });
-  while (i > 0 && j > 0) {
-    const ar = B[i][j];
-    path.push([i, j, ar]);
-    if (ar === "↖") {
-      printed.unshift(X[i - 1]);
-      out.push({ known: null, cur: [i, j], src: [], arrow: ar, path: [...path], printed: [...printed], line: "p5", vars: [["i", i], ["j", j], ["x", X[i - 1]]], eq: `{{X:${X[i - 1]}}} med, skriv ut`, txt: `${X[i - 1]} er med i svaret. Vi går til (${i - 1},${j - 1}).` });
-      i--; j--;
-    } else if (ar === "↑") {
-      out.push({ known: null, cur: [i, j], src: [], arrow: ar, path: [...path], printed: [...printed], line: "p7", vars: [["i", i], ["j", j]], eq: `Pil ↑: dropp {{X:${X[i - 1]}}}`, txt: `${X[i - 1]} droppes. Vi går opp til (${i - 1},${j}).` });
-      i--;
-    } else {
-      out.push({ known: null, cur: [i, j], src: [], arrow: ar, path: [...path], printed: [...printed], line: "p8", vars: [["i", i], ["j", j]], eq: `Pil ←: dropp {{Y:${Y[j - 1]}}}`, txt: `${Y[j - 1]} droppes. Vi går til venstre til (${i},${j - 1}).` });
-      j--;
-    }
-  }
-  out.push({ known: null, cur: null, src: [], arrow: null, path: [...path], printed: [...printed], line: "p2", vars: [], eq: `Løsning: {{c:${printed.length}}} tegn: ${printed.join("")}`, txt: `Tegnene står i riktig rekkefølge. Svaret er ${printed.join("")}.` });
-  return out;
-}
-
-const FILL = fyllSteg();
-const PRINT = utskriftSteg();
-
-// Rutenettet. Pilene går fra cellen som hentes til cellen som beregnes.
-function Rutenett({ known, cur, src, arrow, path, printed }) {
-  const s = 50, pitch = 64, left = 110, top = 100;
-  const xOf = (c) => left + c * pitch;
-  const yOf = (r) => top + r * pitch;
-  const col = (r, c) => {
-    const isKnown = known ? !!known[r + "," + c] : true;
-    const isCur = cur && cur[0] === r && cur[1] === c;
-    const isSrc = src.some(([a, b]) => a === r && b === c);
-    const onPath = path.some(([a, b]) => a === r && b === c);
-    return { isKnown, isCur, isSrc, onPath };
-  };
-  const arrows = [];
-  if (cur && arrow) {
-    const [ci, cj] = cur;
-    src.forEach(([a, b]) => arrows.push({ a, b, ci, cj, c: arrow === "↖" ? VCOL6.c : VCOL6.i }));
-  }
-  if (path && path.length) {
-    path.forEach(([i, j, ar]) => {
-      const from = ar === "↖" ? [i - 1, j - 1] : ar === "↑" ? [i - 1, j] : [i, j - 1];
-      arrows.push({ a: from[0], b: from[1], ci: i, cj: j, c: VCOL6.j });
-    });
-  }
-  const gx = (r, c) => [xOf(c) + s / 2, yOf(r) + s / 2];
+// Tegn tabellen med de gjeldende cellene, pilene og bokstavene som sammenlignes.
+// Utskriften vises under tabellen i PRINT-LCS, slik at det er synlig hvilke tegn som er funnet så langt.
+function Tabell({ st }) {
+  const { rowLabels, colLabels } = bokstaver(st.cur);
   return (
-    <svg viewBox={`0 0 ${left + NN * pitch + s + 40} ${top + M * pitch + s + 56}`} width={left + NN * pitch + s + 40} height={top + M * pitch + s + 56} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="LCS-tabell">
-      <defs>
-        {["c", "i", "j"].map(k => (
-          <marker key={k} id={"lcs-" + k} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" style={{ fill: k === "c" ? VCOL6.c : k === "i" ? VCOL6.i : VCOL6.j }} />
-          </marker>
-        ))}
-      </defs>
-      {/* Overskrifter: kolonnene er tegnene i Y, radene er tegnene i X. */}
-      <text x={left - 62} y={top - 14} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: MUTED }}>i</text>
-      {Y.map((t, c) => (
-        <text key={"yc" + c} x={xOf(c + 1) + s / 2} y={top - 14} textAnchor="middle" style={{ fontSize: 18, fontWeight: 900, fill: VCOL6.Y }}>{t}</text>
-      ))}
-      {Array.from({ length: NN + 1 }, (_, c) => c).map(c => (
-        <text key={"jc" + c} x={xOf(c) + s / 2} y={top - 44} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.j }}>{c}</text>
-      ))}
-      {X.map((t, r) => (
-        <g key={"xr" + r}>
-          <text x={left - 62} y={yOf(r + 1) + s / 2 + 6} textAnchor="middle" style={{ fontSize: 18, fontWeight: 900, fill: VCOL6.X }}>{t}</text>
-        </g>
-      ))}
-      {Array.from({ length: M + 1 }, (_, r) => r).map(r => (
-        <text key={"ir" + r} x={left - 30} y={yOf(r) + s / 2 + 6} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.i }}>{r}</text>
-      ))}
-      {arrows.map((a, k) => {
-        const [x1, y1] = gx(a.a, a.b), [x2, y2] = gx(a.ci, a.cj);
-        const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
-        const sx = x1 + (dx / L) * (s / 2 + 3), sy = y1 + (dy / L) * (s / 2 + 3);
-        const ex = x2 - (dx / L) * (s / 2 + 6), ey = y2 - (dy / L) * (s / 2 + 6);
-        return <line key={"a" + k} x1={sx} y1={sy} x2={ex} y2={ey} style={{ stroke: a.c, strokeWidth: 3 }} markerEnd={`url(#lcs-${a.c === VCOL6.c ? "c" : a.c === VCOL6.i ? "i" : "j"})`} />;
-      })}
-      {Array.from({ length: M + 1 }, (_, r) => r).map(r => Array.from({ length: NN + 1 }, (_, c) => c).map(c => {
-        const st = col(r, c);
-        const v = C[r][c];
-        const show = st.isKnown || st.isCur;
-        const stroke = st.isCur ? VCOL6.j : st.isSrc ? VCOL6.c : st.onPath ? VCOL6.j : st.isKnown ? FG : "#94a3b8";
-        const fill = st.isCur ? "color-mix(in srgb, var(--v-j) 22%, transparent)" : st.isSrc ? "color-mix(in srgb, var(--v-key) 18%, transparent)" : st.isKnown ? SURF : "transparent";
+    <div>
+      <DpGrid cells={st.tab} rowLabels={rowLabels} colLabels={colLabels} arrows={st.pil || []} s={54} gap={8} left={120} top={78} width={700} height={400} />
+      {st.utskrift !== undefined && (
+        <div style={{ marginTop: 12, fontSize: 17, fontWeight: 800, color: FG }}>
+          Utskrift så langt: <span style={{ fontFamily: "var(--mono, monospace)", color: VCOL6.j, letterSpacing: "0.08em" }}>{st.utskrift || "ingenting ennå"}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// LCS-LENGTH: hvert steg er en linje i pseudokoden, og cellene som brukes er merket.
+function byggLengde() {
+  const steg = [];
+  const tab = tomTabell();
+  const add = (line, eq, txt, opts = {}) => steg.push({ line: String(line), eq, txt, tab: merk(kopi(tab), opts.cur), cur: opts.cur || null, pil: opts.pil || [], vars: opts.vars || [] });
+  add(1, "Tabellen c er tom. Rader er prefikser av X, og kolonner er prefikser av Y.", "Rad i står for X[1..i] og kolonne j for Y[1..j]. Celle (i, j) skal inneholde lengden av LCS for de to prefiksene.", { vars: [] });
+  add(2, "for i = 1 til 4", "Først kolonne 0: et tomt prefiks av Y gir ingen felles tegn.", { vars: [["i", 1]] });
+  for (let i = 1; i <= M; i++) {
+    tab[i][0] = { val: 0, state: "done", color: VCOL6.c };
+    add(3, `c[${i}, 0] = 0`, `Et tomt prefiks av Y gir lengde 0 mot X[1..${i}].`, { cur: { i, j: 0 }, vars: [["i", i], ["j", 0]] });
+  }
+  add(4, "for j = 0 til 5", "Så rad 0: et tomt prefiks av X gir lengde 0 mot alle prefikser av Y.");
+  for (let j = 0; j <= NN; j++) {
+    tab[0][j] = { val: 0, state: "done", color: VCOL6.c };
+    add(5, `c[0, ${j}] = 0`, `Et tomt prefiks av X gir lengde 0 mot Y[1..${j}].`, { cur: { i: 0, j }, vars: [["j", j]] });
+  }
+  add(6, "Nå fyller vi resten, rad for rad: i = 1 til 4, og innen hver rad j = 1 til 5.", "Hver celle bruker bare celler som allerede er fylt ut. Pilene viser hvilke celler som hentes.", { vars: [] });
+  for (let i = 1; i <= M; i++) {
+    add(7, `i = ${i}: X[${i}] = ${X[i - 1]}`, `Vi går gjennom rad ${i}, der tegnet er ${X[i - 1]}.`, { vars: [["i", i]] });
+    for (let j = 1; j <= NN; j++) {
+      const x = X[i - 1], y = Y[j - 1], v = C[i][j], ar = B[i][j];
+      const cur = { i, j };
+      const vars = [["i", i], ["j", j]];
+      add(8, `X[${i}] = ${x}, Y[${j}] = ${y}: ${x === y ? "like" : "ulike"}`, x === y ? `Tegnene er like, så cellen (${i}, ${j}) bruker diagonalen og legger til 1.` : "Tegnene er ulike, så vi må sammenligne cellen over og cellen til venstre.", { cur, vars });
+      if (ar === "↖") {
+        const t = kopi(tab);
+        t[i - 1][j - 1] = { ...tab[i - 1][j - 1], state: "src", color: VCOL6.i };
+        steg.push({ line: "9", eq: `c[${i}, ${j}] = c[${i - 1}, ${j - 1}] + 1 = ${C[i - 1][j - 1]} + 1 = ${v}`, txt: `Diagonalcellen (${i - 1}, ${j - 1}) er ${C[i - 1][j - 1]}. Vi legger til 1 for det felles tegnet ${x}, og lagrer ${v}.`, tab: merk(t, cur), cur, pil: [{ r1: i - 1, c1: j - 1, r2: i, c2: j, color: VCOL6.i, mk: "i" }], vars: [...vars, ["c", v]] });
+        tab[i][j] = { val: v, state: "done", color: VCOL6.c };
+        add(10, `b[${i}, ${j}] = ↖`, "Pilen ↖ betyr at verdien kom fra diagonalen. Vi lagrer den nå, fordi det er herfra løsningen skal hentes senere.", { cur, pil: [{ r1: i - 1, c1: j - 1, r2: i, c2: j, color: VCOL6.i, mk: "i" }], vars: [...vars, ["c", v]] });
+      } else {
+        const opp = C[i - 1][j], venstre = C[i][j - 1];
+        const t = kopi(tab);
+        t[i - 1][j] = { ...tab[i - 1][j], state: "src", color: VCOL6.n };
+        t[i][j - 1] = { ...tab[i][j - 1], state: "src", color: VCOL6.p };
+        const pilOpp = [{ r1: i - 1, c1: j, r2: i, c2: j, color: VCOL6.n, mk: "n" }];
+        const pilVen = [{ r1: i, c1: j - 1, r2: i, c2: j, color: VCOL6.p, mk: "p" }];
+        steg.push({ line: "11", eq: `c[${i - 1}, ${j}] = ${opp} og c[${i}, ${j - 1}] = ${venstre}`, txt: `Over er ${opp}, og til venstre er ${venstre}. Vi tar den største. Ved likhet tar vi venstre, som i pseudokoden.`, tab: merk(t, cur), cur, pil: [], vars: [...vars, ["c", "?"]] });
+        if (opp > venstre) {
+          tab[i][j] = { val: opp, state: "done", color: VCOL6.c };
+          add(12, `c[${i}, ${j}] = c[${i - 1}, ${j}] = ${opp}`, `Vi tar verdien over, ${opp}, og lagrer den i cellen (${i}, ${j}).`, { cur, pil: pilOpp, vars: [...vars, ["c", opp]] });
+          add(13, `b[${i}, ${j}] = ↑`, "Pilen ↑ betyr at verdien kom fra cellen over. Vi lagrer den nå, fordi løsningen skal hentes ut senere.", { cur, pil: pilOpp, vars: [...vars, ["c", opp]] });
+        } else {
+          tab[i][j] = { val: venstre, state: "done", color: VCOL6.c };
+          add(14, `c[${i}, ${j}] = c[${i}, ${j - 1}] = ${venstre}`, `Vi tar verdien til venstre, ${venstre}, og lagrer den i cellen (${i}, ${j}).`, { cur, pil: pilVen, vars: [...vars, ["c", venstre]] });
+          add(15, `b[${i}, ${j}] = ←`, "Pilen ← betyr at verdien kom fra cellen til venstre.", { cur, pil: pilVen, vars: [...vars, ["c", venstre]] });
+        }
+      }
+    }
+  }
+  add(16, `Lengden er c[${M}, ${NN}] = ${C[M][NN]}`, `Den lengste felles delsekvensen har lengde ${C[M][NN]}. Hvilke tegn den består av, finner vi ved å følge pilene b.`, { cur: { i: M, j: NN }, vars: [["c", C[M][NN]]] });
+  return steg;
+}
+
+// Delsekvens og delstreng av ABCB. Delsekvensen kan hoppe over tegn, delstrengen kan ikke.
+export function DelsekvensFig() {
+  const X1 = "ABCB".split("");
+  const rad = (valgte, navn, tekst, y) => (
+    <g>
+      <text x={20} y={y + 36} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>{navn}</text>
+      {X1.map((b, k) => {
+        const on = valgte.includes(k);
         return (
-          <g key={"c" + r + "-" + c}>
-            <rect x={xOf(c)} y={yOf(r)} width={s} height={s} rx={9} style={{ fill, stroke, strokeWidth: st.isCur || st.isSrc ? 3.4 : 2.2, strokeDasharray: st.isKnown ? undefined : "5 4" }} />
-            <text x={xOf(c) + s / 2} y={yOf(r) + s / 2 + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 900, fill: st.isCur ? VCOL6.j : st.isSrc ? VCOL6.c : FG }}>{st.isCur ? "?" : show ? v : ""}</text>
+          <g key={navn + k}>
+            <rect x={150 + k * 62} y={y} width={50} height={50} rx={8} style={{ fill: on ? "color-mix(in srgb, var(--v-j) 18%, transparent)" : SURF, stroke: on ? VCOL6.j : "#94a3b8", strokeWidth: on ? 3 : 2 }} />
+            <text x={150 + k * 62 + 25} y={y + 34} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: on ? VCOL6.j : MUTED }}>{b}</text>
           </g>
         );
-      }))}
-      {printed && (
-        <text x={40} y={top + M * pitch + s + 40} style={{ fontSize: 20, fontWeight: 900, fill: VCOL6.x }}>Skrevet ut: {printed.length ? printed.join("") : "–"}</text>
-      )}
+      })}
+      <text x={150} y={y + 84} style={{ fontSize: 15, fontWeight: 700, fill: FG }}>{tekst}</text>
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 700 250" width={700} height={250} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Delsekvens og delstreng av ABCB">
+      <text x={20} y={22} style={{ fontSize: 15, fontWeight: 700, fill: MUTED }}>Tegnene i X = ABCB, med posisjon 1 til 4 fra venstre.</text>
+      {rad([1, 3], "Delsekvens", "B og B (posisjon 2 og 4). Vi hopper over C, men rekkefølgen er bevart.", 40)}
+      {rad([1, 2], "Delstreng", "BC (posisjon 2 og 3). Tegnene ligger etter hverandre, uten hull.", 150)}
     </svg>
   );
 }
 
+// PRINT-LCS: følg pilene fra nederst til høyre. Utskriften skjer når rekursjonen går tilbake.
+function byggUtskrift() {
+  const steg = [];
+  const pilene = [];
+  const utskrift = [];
+  const tab = tomTabell();
+  for (let i = 0; i <= M; i++) for (let j = 0; j <= NN; j++) tab[i][j] = { val: C[i][j], state: "done", color: VCOL6.c };
+  const add = (line, eq, txt, cur, vars) => steg.push({ line: String(line), eq, txt, tab: merk(kopi(tab), cur), cur, pil: [...pilene], vars: vars || [], utskrift: utskrift.join("") });
+  const rek = (i, j) => {
+    const cur = { i, j };
+    if (i === 0 || j === 0) {
+      add("p1", `i = ${i} eller j = ${j}`, "Vi er ved kanten av tabellen, så vi stopper.", cur, [["i", i], ["j", j]]);
+      add("p2", "return", "Ingen flere tegn å skrive ut her.", cur, [["i", i], ["j", j]]);
+      return;
+    }
+    const ar = B[i][j];
+    add("p1", `i = ${i}, j = ${j}`, `Vi er i celle (${i}, ${j}), og leser pilen b[${i}, ${j}].`, cur, [["i", i], ["j", j]]);
+    if (ar === "↖") {
+      add("p3", `b[${i}, ${j}] = ↖`, `Pilen peker diagonalt, så tegnet ${X[i - 1]} hører til løsningen.`, cur, [["i", i], ["j", j]]);
+      pilene.push({ r1: i, c1: j, r2: i - 1, c2: j - 1, color: VCOL6.b, mk: "b" });
+      add("p4", `PRINT-LCS(b, X, ${i - 1}, ${j - 1})`, `Vi går diagonalt til (${i - 1}, ${j - 1}). Tegnet skrives ut først når vi kommer tilbake hit.`, { i: i - 1, j: j - 1 }, [["i", i - 1], ["j", j - 1]]);
+      rek(i - 1, j - 1);
+      utskrift.push(X[i - 1]);
+      add("p5", `print x_${i} = ${X[i - 1]}`, `Tegnet ${X[i - 1]} skrives ut nå. Det er X[${i}].`, cur, [["i", i], ["j", j]]);
+    } else if (ar === "↑") {
+      add("p6", `b[${i}, ${j}] = ↑`, `Pilen peker opp, så X[${i}] er ikke med her. Vi går opp.`, cur, [["i", i], ["j", j]]);
+      pilene.push({ r1: i, c1: j, r2: i - 1, c2: j, color: VCOL6.b, mk: "b" });
+      add("p7", `PRINT-LCS(b, X, ${i - 1}, ${j})`, `Vi går opp til (${i - 1}, ${j}).`, { i: i - 1, j }, [["i", i - 1], ["j", j]]);
+      rek(i - 1, j);
+    } else {
+      add("p8", `b[${i}, ${j}] = ←`, `Pilen peker til venstre, så Y[${j}] er ikke med her. Vi går til venstre.`, cur, [["i", i], ["j", j]]);
+      pilene.push({ r1: i, c1: j, r2: i, c2: j - 1, color: VCOL6.b, mk: "b" });
+      add("p8", `PRINT-LCS(b, X, ${i}, ${j - 1})`, `Vi går til venstre til (${i}, ${j - 1}).`, { i, j: j - 1 }, [["i", i], ["j", j - 1]]);
+      rek(i, j - 1);
+    }
+  };
+  rek(M, NN);
+  add("p2", `Ferdig: ${utskrift.join("")}`, `Den lengste felles delsekvensen er ${utskrift.join("")}, med lengde ${utskrift.length}.`, null, []);
+  return steg;
+}
+
+const STEG_LENGDE = byggLengde();
+const STEG_UTSKRIFT = byggUtskrift();
+
 export function SimLCSLength() {
   return (
-    <Sim6 steps={FILL} code={LCS_CODE} title="LCS-LENGTH(X, Y, m, n)" renderFigure={(st) => <Rutenett known={st.known || null} cur={st.cur} src={st.src || []} arrow={st.arrow} path={st.path || []} printed={st.printed} />}
-      figW={390} figH={420} maxScale={1.15} minYellow={96} desc={LCS_DESC} />
+    <Sim6 steps={STEG_LENGDE} code={LCS_CODE} title="LCS-LENGTH" desc={LCS_DESC} figW={700} figH={400} maxScale={1}
+      renderFigure={(st) => <Tabell st={st} />} />
   );
 }
 
 export function SimPrintLCS() {
   return (
-    <Sim6 steps={PRINT} code={LCS_PRINT_CODE} title="PRINT-LCS(b, X, i, j)" renderFigure={(st) => <Rutenett known={null} cur={st.cur} src={[]} arrow={st.arrow} path={st.path || []} printed={st.printed} />}
-      figW={390} figH={420} maxScale={1.15} minYellow={96} desc={LCS_DESC} />
+    <Sim6 steps={STEG_UTSKRIFT} code={LCS_PRINT_CODE} title="PRINT-LCS" desc={LCS_DESC} figW={700} figH={456} maxScale={1}
+      renderFigure={(st) => <Tabell st={st} />} />
   );
 }
-
-export { C as LCS_TAB, X as LCS_X, Y as LCS_Y };
