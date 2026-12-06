@@ -78,7 +78,7 @@
 
 1. **Select er en statisk figur**, uten steg-for-steg-simulering. Lysarkene har heller ingen simulering av Select (lysark s. 111).
 2. **Lysmodus i andre forelesninger:** etter token-endringen er det fortsatt kontrastavvik i forelesning 7 (grått `--muted` på teal-bakgrunn, og grønn `#16a34a` i Best/Gjennomsnittlig) og forelesning 10 (olivengrønn `w`, gull `π`). Disse fargene er ikke delte tokens, og er ikke rettet her.
-3. **Lysmodus i forelesning 4:** tabellen i tema 8 har «Beste» i `--green` (4,43:1 på lys bakgrunn).
+3. **Lysmodus i forelesning 4:** rettet. Tabellen i tema 8 bruker nå vanlig tekst i overskriftene, i stedet for `--green` (4,43:1 på lys bakgrunn).
 4. **Mobil (375 px) er ikke kontrollert** i denne godkjenningsrunden.
 5. **Berkeley-demoen** for Radix-Sort krever CalNet-innlogging, og er ikke åpnet.
 6. **Lysarkets sider 92–167** er lest som tekst, uten visuell kontroll av hver side.
