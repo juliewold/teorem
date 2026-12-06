@@ -2,10 +2,11 @@
 // Forelesning 6: LCS (lengste felles delsekvens) med X = ABCB og Y = BDCAB. Svaret er BCB, med lengde 3.
 // Pseudokoden er CLRS 14.4 (LCS-LENGTH og PRINT-LCS), med linjenumrene som i lysarkene.
 // To simuleringer: LCS-LENGTH fyller ut hele tabellen c og pilene b, og PRINT-LCS følger pilene tilbake.
+// Figuren viser hele prefiksene X[1..i] og Y[1..j]. Pilene går fra den aktive cellen til cellene den bruker.
 import * as React from "react";
 import { Sim6 } from "./lec6-felles";
 import { VCOL6 } from "./lec6-farger";
-import { DpGrid } from "./lec6-figurer";
+import { ArrowDefs, mk } from "./lec6-figurer";
 
 export const X = "ABCB".split("");
 export const Y = "BDCAB".split("");
@@ -13,6 +14,7 @@ const M = X.length, NN = Y.length;
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
+const tint = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
 
 export const LCS_CODE = [
   { hdr: true, t: "LCS-LENGTH(X, Y, m, n)" },
@@ -73,19 +75,86 @@ function merk(t, cur) {
   if (cur) t[cur.i][cur.j] = { ...t[cur.i][cur.j], state: "cur", color: VCOL6.j };
   return t;
 }
-function bokstaver(cur) {
-  const rowLabels = [""].concat(X.map((x, k) => ({ label: x, color: cur && cur.i === k + 1 ? VCOL6.j : VCOL6.X })));
-  const colLabels = [""].concat(Y.map((y, k) => ({ label: y, color: cur && cur.j === k + 1 ? VCOL6.j : VCOL6.Y })));
-  return { rowLabels, colLabels };
+
+// Geometri: kolonne 0 og rad 0 er de tomme prefiksene, som i CLRS. Pilene får plass i gapet mellom rutene.
+const SK = 50, PITCH = 72, GX = 150, GY = 150, BREDDE = 650;
+const kolX = (c) => GX + c * PITCH;
+const radY = (r) => GY + r * PITCH;
+const sentrum = (r, c) => [kolX(c) + SK / 2, radY(r) + SK / 2];
+
+function prefiks(n, tegn) {
+  return n === 0 ? "∅" : `«${tegn.slice(0, n).join("")}»`;
 }
 
-// Tegn tabellen med de gjeldende cellene, pilene og bokstavene som sammenlignes.
-// Utskriften vises under tabellen i PRINT-LCS, slik at det er synlig hvilke tegn som er funnet så langt.
+// Figuren: aktiv celle med hele prefiksene, i- og j-pekere, bokstavene i prefiksene, og pilene for den aktive cellen.
+// Utskriften vises under figuren i PRINT-LCS, slik at det er synlig hvilke tegn som er funnet så langt.
 function Tabell({ st }) {
-  const { rowLabels, colLabels } = bokstaver(st.cur);
+  const cur = st.cur;
+  const tittel = cur
+    ? `Celle (${cur.i}, ${cur.j}): lengden av LCS for ${prefiks(cur.i, X)} og ${prefiks(cur.j, Y)}`
+    : st.utskrift !== undefined ? "Følg pilene b fra nederst til høyre" : "Tabellen c fylles rad for rad";
+  const hoyde = radY(M) + SK + 12;
   return (
     <div>
-      <DpGrid cells={st.tab} rowLabels={rowLabels} colLabels={colLabels} arrows={st.pil || []} s={54} gap={8} left={120} top={78} width={700} height={400} />
+      <svg viewBox={`0 0 ${BREDDE} ${hoyde}`} width={BREDDE} height={hoyde} style={{ display: "block", overflow: "visible", maxWidth: "100%", height: "auto" }} role="img" aria-label={tittel}>
+        <ArrowDefs />
+        <text x={0} y={20} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{tittel}</text>
+        {cur && cur.j > 0 && <text x={kolX(1)} y={52} style={{ fontSize: 14, fontWeight: 800, fill: VCOL6.Y }}>{`Y[1..${cur.j}]`}</text>}
+        {cur && cur.i > 0 && <text x={4} y={(radY(1) + radY(cur.i) + SK) / 2 + 5} style={{ fontSize: 14, fontWeight: 800, fill: VCOL6.X }}>{`X[1..${cur.i}]`}</text>}
+        {Y.map((y, k) => {
+          const on = cur ? k + 1 <= cur.j : false;
+          const akt = cur && cur.j === k + 1;
+          return (
+            <g key={"y" + k}>
+              <rect x={kolX(k + 1)} y={66} width={SK} height={30} rx={6} style={{ fill: on ? tint(VCOL6.Y, 18) : "transparent", stroke: akt ? VCOL6.j : on ? VCOL6.Y : "#94a3b8", strokeWidth: akt ? 3 : 2 }} />
+              <text x={kolX(k + 1) + SK / 2} y={87} textAnchor="middle" style={{ fontSize: 19, fontWeight: 800, fill: on ? VCOL6.Y : MUTED }}>{y}</text>
+            </g>
+          );
+        })}
+        {X.map((x, k) => {
+          const on = cur ? k + 1 <= cur.i : false;
+          const akt = cur && cur.i === k + 1;
+          return (
+            <g key={"x" + k}>
+              <rect x={82} y={radY(k + 1)} width={SK} height={SK} rx={6} style={{ fill: on ? tint(VCOL6.X, 18) : "transparent", stroke: akt ? VCOL6.j : on ? VCOL6.X : "#94a3b8", strokeWidth: akt ? 3 : 2 }} />
+              <text x={82 + SK / 2} y={radY(k + 1) + SK / 2 + 7} textAnchor="middle" style={{ fontSize: 20, fontWeight: 800, fill: on ? VCOL6.X : MUTED }}>{x}</text>
+            </g>
+          );
+        })}
+        {st.tab.map((rad, r) => rad.map((c, k) => {
+          const x = kolX(k), y = radY(r);
+          const todo = c.state === "todo";
+          const akt = c.state === "cur";
+          const src = c.state === "src";
+          const stroke = akt ? VCOL6.j : src ? c.color : todo ? "#94a3b8" : FG;
+          const fill = akt ? tint("var(--v-j)", 22) : src ? tint(c.color, 18) : todo ? "transparent" : SURF;
+          const b = r > 0 && k > 0 && !todo && (!akt || c.val !== "") ? B[r][k] : null;
+          return (
+            <g key={"c" + r + "-" + k}>
+              <rect x={x} y={y} width={SK} height={SK} rx={8} style={{ fill, stroke, strokeWidth: akt || src ? 3.4 : 2.2, strokeDasharray: todo ? "5 4" : undefined }} />
+              <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: todo ? "#94a3b8" : akt ? VCOL6.j : src ? c.color : FG }}>{todo ? "" : String(c.val)}</text>
+              {b && <text x={x + SK - 4} y={y + 12} textAnchor="end" style={{ fontSize: 13, fontWeight: 800, fill: VCOL6.b }}>{b}</text>}
+            </g>
+          );
+        }))}
+        {(st.pil || []).map((a, k) => {
+          const [x1, y1] = sentrum(a.r1, a.c1), [x2, y2] = sentrum(a.r2, a.c2);
+          const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+          const sx = x1 + (dx / L) * (SK / 2 + 2), sy = y1 + (dy / L) * (SK / 2 + 2);
+          const ex = x2 - (dx / L) * (SK / 2 + 3), ey = y2 - (dy / L) * (SK / 2 + 3);
+          return <line key={"p" + k} x1={sx} y1={sy} x2={ex} y2={ey} style={{ stroke: a.color, strokeWidth: 3 }} markerEnd={mk(a.mk)} />;
+        })}
+        {cur && (
+          <g>
+            <line x1={kolX(cur.j) + SK / 2} y1={cur.j > 0 ? 114 : 138} x2={kolX(cur.j) + SK / 2} y2={cur.j > 0 ? 98 : 148} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
+            <rect x={kolX(cur.j) + SK / 2 - 30} y={114} width={60} height={22} rx={11} style={{ fill: VCOL6.j }} />
+            <text x={kolX(cur.j) + SK / 2} y={129} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "#ffffff" }}>{`j = ${cur.j}`}</text>
+            <line x1={kolX(NN) + SK + 20} y1={radY(cur.i) + SK / 2} x2={kolX(NN) + SK + 4} y2={radY(cur.i) + SK / 2} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
+            <rect x={kolX(NN) + SK + 20} y={radY(cur.i) + SK / 2 - 11} width={60} height={22} rx={11} style={{ fill: VCOL6.j }} />
+            <text x={kolX(NN) + SK + 50} y={radY(cur.i) + SK / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "#ffffff" }}>{`i = ${cur.i}`}</text>
+          </g>
+        )}
+      </svg>
       {st.utskrift !== undefined && (
         <div style={{ marginTop: 12, fontSize: 17, fontWeight: 800, color: FG }}>
           Utskrift så langt: <span style={{ fontFamily: "var(--mono, monospace)", color: VCOL6.j, letterSpacing: "0.08em" }}>{st.utskrift || "ingenting ennå"}</span>
@@ -113,7 +182,7 @@ function byggLengde() {
   }
   add(6, "Nå fyller vi resten, rad for rad: i = 1 til 4, og innen hver rad j = 1 til 5.", "Hver celle bruker bare celler som allerede er fylt ut. Pilene viser hvilke celler som hentes.", { vars: [] });
   for (let i = 1; i <= M; i++) {
-    add(7, `i = ${i}: X[${i}] = ${X[i - 1]}`, `Vi går gjennom rad ${i}, der tegnet er ${X[i - 1]}.`, { vars: [["i", i]] });
+    add(6, `i = ${i}: X[${i}] = ${X[i - 1]}`, `Vi går gjennom rad ${i}, der tegnet er ${X[i - 1]}.`, { vars: [["i", i]] });
     for (let j = 1; j <= NN; j++) {
       const x = X[i - 1], y = Y[j - 1], v = C[i][j], ar = B[i][j];
       const cur = { i, j };
@@ -122,17 +191,19 @@ function byggLengde() {
       if (ar === "↖") {
         const t = kopi(tab);
         t[i - 1][j - 1] = { ...tab[i - 1][j - 1], state: "src", color: VCOL6.i };
-        steg.push({ line: "9", eq: `c[${i}, ${j}] = c[${i - 1}, ${j - 1}] + 1 = ${C[i - 1][j - 1]} + 1 = ${v}`, txt: `Diagonalcellen (${i - 1}, ${j - 1}) er ${C[i - 1][j - 1]}. Vi legger til 1 for det felles tegnet ${x}, og lagrer ${v}.`, tab: merk(t, cur), cur, pil: [{ r1: i - 1, c1: j - 1, r2: i, c2: j, color: VCOL6.i, mk: "i" }], vars: [...vars, ["c", v]] });
+        const pilDiag = [{ r1: i, c1: j, r2: i - 1, c2: j - 1, color: VCOL6.i, mk: "i" }];
+        steg.push({ line: "9", eq: `c[${i}, ${j}] = c[${i - 1}, ${j - 1}] + 1 = ${C[i - 1][j - 1]} + 1 = ${v}`, txt: `Diagonalcellen (${i - 1}, ${j - 1}) er ${C[i - 1][j - 1]}. Vi legger til 1 for det felles tegnet ${x}. Det skader aldri å ta med et felles tegn.`, tab: merk(t, cur), cur, pil: pilDiag, vars: [...vars, ["c", v]] });
         tab[i][j] = { val: v, state: "done", color: VCOL6.c };
-        add(10, `b[${i}, ${j}] = ↖`, "Pilen ↖ betyr at verdien kom fra diagonalen. Vi lagrer den nå, fordi det er herfra løsningen skal hentes senere.", { cur, pil: [{ r1: i - 1, c1: j - 1, r2: i, c2: j, color: VCOL6.i, mk: "i" }], vars: [...vars, ["c", v]] });
+        add(10, `b[${i}, ${j}] = ↖`, "Pilen ↖ betyr at verdien kom fra diagonalen. Vi lagrer den nå, fordi det er herfra løsningen skal hentes senere.", { cur, pil: pilDiag, vars: [...vars, ["c", v]] });
       } else {
         const opp = C[i - 1][j], venstre = C[i][j - 1];
         const t = kopi(tab);
         t[i - 1][j] = { ...tab[i - 1][j], state: "src", color: VCOL6.n };
         t[i][j - 1] = { ...tab[i][j - 1], state: "src", color: VCOL6.p };
-        const pilOpp = [{ r1: i - 1, c1: j, r2: i, c2: j, color: VCOL6.n, mk: "n" }];
-        const pilVen = [{ r1: i, c1: j - 1, r2: i, c2: j, color: VCOL6.p, mk: "p" }];
-        steg.push({ line: "11", eq: `c[${i - 1}, ${j}] = ${opp} og c[${i}, ${j - 1}] = ${venstre}`, txt: `Over er ${opp}, og til venstre er ${venstre}. Vi tar den største. Ved likhet tar vi venstre, som i pseudokoden.`, tab: merk(t, cur), cur, pil: [], vars: [...vars, ["c", "?"]] });
+        const pilOpp = [{ r1: i, c1: j, r2: i - 1, c2: j, color: VCOL6.n, mk: "n" }];
+        const pilVen = [{ r1: i, c1: j, r2: i, c2: j - 1, color: VCOL6.p, mk: "p" }];
+        const stor = Math.max(opp, venstre);
+        steg.push({ line: "11", eq: `max(c[${i - 1}, ${j}], c[${i}, ${j - 1}]) = max(${opp}, ${venstre}) = ${stor}`, txt: "Tegnene er ulike, så vi dropper ett av dem. Over dropper vi X[" + i + "], til venstre dropper vi Y[" + j + "]. Vi tar den største. Ved likhet tar vi venstre, som i pseudokoden.", tab: merk(t, cur), cur, pil: [...pilOpp, ...pilVen], vars: [...vars, ["c", stor]] });
         if (opp > venstre) {
           tab[i][j] = { val: opp, state: "done", color: VCOL6.c };
           add(12, `c[${i}, ${j}] = c[${i - 1}, ${j}] = ${opp}`, `Vi tar verdien over, ${opp}, og lagrer den i cellen (${i}, ${j}).`, { cur, pil: pilOpp, vars: [...vars, ["c", opp]] });
@@ -222,14 +293,14 @@ const STEG_UTSKRIFT = byggUtskrift();
 
 export function SimLCSLength() {
   return (
-    <Sim6 steps={STEG_LENGDE} code={LCS_CODE} title="LCS-LENGTH" desc={LCS_DESC} figW={700} figH={400} maxScale={1}
+    <Sim6 steps={STEG_LENGDE} code={LCS_CODE} title="LCS-LENGTH" desc={LCS_DESC} figW={BREDDE} figH={460} maxScale={1}
       renderFigure={(st) => <Tabell st={st} />} />
   );
 }
 
 export function SimPrintLCS() {
   return (
-    <Sim6 steps={STEG_UTSKRIFT} code={LCS_PRINT_CODE} title="PRINT-LCS" desc={LCS_DESC} figW={700} figH={456} maxScale={1}
+    <Sim6 steps={STEG_UTSKRIFT} code={LCS_PRINT_CODE} title="PRINT-LCS" desc={LCS_DESC} figW={BREDDE} figH={520} maxScale={1}
       renderFigure={(st) => <Tabell st={st} />} />
   );
 }
