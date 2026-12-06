@@ -2,7 +2,9 @@
 import { rtc } from "./lec10-farger";
 // ---------- Forelesning 10: Korteste vei fra én til alle ----------
 // Pensum: CLRS 4. utgave kap. 22 (innledning og 22.1–22.3) og pensumheftet. Læringsmål J1–J11 og Z1–Z10.
-// Lysarkenes rekkefølge: problemet, RELAX, DAG-Shortest-Paths, Bellman-Ford, Dijkstra.
+// Temarekkefølgen er lysarkenes (agendaen på lysark 21): problemet, RELAX, DAG-Shortest-Paths, Bellman-Ford, Dijkstra, sammenligning.
+// Tema-ID-ene følger rekkefølgen (1–8). DAG har ID 3 og Bellman-Ford ID 4, men progresjon er lagret under de gamle nøklene
+// (DAG 4, Bellman-Ford 3), så de beholdes som progressId. Læringsmål og eksamenskort bruker de nye ID-ene.
 // Pseudokodene følger lysarkene for forelesning 10. Tidslinjene genereres fra algoritmene i lec10-algoritmer.ts.
 import * as React from "react";
 import { ExamSection, rt } from "../shared/felles-komponenter";
@@ -109,7 +111,7 @@ export const LECTURE10 = {
       }
     },
     {
-      id: 4, title: "DAG-Shortest-Paths", C: function T10t4() {
+      id: 3, progressId: 4, title: "DAG-Shortest-Paths", C: function T10t4() {
         return (
           <div>
             <Maa kunne="forklare hvordan korteste vei i en DAG bruker topologisk sortering (J9), og koble algoritmen til dynamisk programmering (J10)." hvorfor="På en DAG holder det å gå gjennom kantene én gang etter topologisk sortering. Dette er dynamisk programmering." />
@@ -139,7 +141,7 @@ export const LECTURE10 = {
       }
     },
     {
-      id: 3, title: "Bellman-Ford", C: function T10t3() {
+      id: 4, progressId: 3, title: "Bellman-Ford", C: function T10t3() {
         return (
           <div>
             <Maa kunne="forklare Bellman-Ford: initialisering, hvilke kanter som relakseres i hver runde, kontrollrunden, og kjøretiden med kantliste (J8)." hvorfor="Den tåler negative kanter, som Dijkstra ikke gjør. Den oppdager også negative sykler som kan nås fra s." />

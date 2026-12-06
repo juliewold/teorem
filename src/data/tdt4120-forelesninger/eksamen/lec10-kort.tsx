@@ -17,7 +17,7 @@ const SRC_O10 = { oppg: "Øving 10, INGInious (arkiv)", oppgUrl: "https://algdat
 export const EXAM_CARDS_PART_LEC10 = [
   // ---- Flyttet hit fra andre filer ----
   {
-    id: "e22d-10", lecture: 10, theme: 3, year: 2022, term: "19. desember 2022", oppg: 10,
+    id: "e22d-10", lecture: 10, theme: 4, year: 2022, term: "19. desember 2022", oppg: 10,
     title: "Bellman-Ford med tidlig stopp", source: SRC_22D,
     text: ["Anta at du legger inn en sjekk i Bellman-Ford som avslutter algoritmen dersom ingen avstandsestimater endrer seg i løpet av en iterasjon. Hva blir den totale kjøretiden i beste tilfelle, om du antar at det er minst to noder og finnes stier fra startnoden til alle andre? Forklar kort."],
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
@@ -113,7 +113,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     answer: "[[green:v.d = 0 hvis v = s, og v.d = ∞ hvis v ikke kan nås fra s.]]"
   },
   {
-    id: "e17d-1e", lecture: 10, theme: 3, year: 2017, term: "4. desember 2017", oppg: 1,
+    id: "e17d-1e", lecture: 10, theme: 4, year: 2017, term: "4. desember 2017", oppg: 1,
     title: "Hva grafen har når Bellman-Ford feiler", source: SRC_17D,
     text: ["Hva har grafen hvis Bellman-Ford feiler (dvs. returnerer false)?"],
     note: "Løsningsforslaget sier bare «negative sykler». Kortet presiserer at sykelen må kunne nås fra startnoden.",
@@ -295,7 +295,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     answer: "[[green:6, 3, 5]] eller [[green:6, 2, 1]]. Begge godtas. Med negative kanter er Dijkstra ikke garantert riktig."
   },
   {
-    id: "e25d-16", lecture: 10, theme: 3, year: 2025, term: "15. desember 2025", oppg: 16,
+    id: "e25d-16", lecture: 10, theme: 4, year: 2025, term: "15. desember 2025", oppg: 16,
     title: "Første iterasjon av Bellman-Ford (figur 1)", source: SRC_25D, figure: <OppgBF25 />,
     text: ["Utfør den første av de |V| − 1 iterasjonene til Bellman-Ford på grafen i figur 1, under følgende betingelser: 1. Bruk node 1 som startnode. 2. Anta at 8 er brukt i stedet for ∞ under initialiseringen. 3. Der du kan velge mellom kanter, velg den med lavest vekt. Hva blir v.d for hver node v = 1, …, 5 etterpå?"],
     note: "Løsningsforslaget gir samme svar. Svaralternativene er laget for kortet.",

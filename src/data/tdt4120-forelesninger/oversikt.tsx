@@ -4,6 +4,7 @@ import { LectureTopicLink } from "../../components/progress/LectureTopicProgress
 import { getLectures } from "./registry";
 import { LAERINGSMAL_PER_FORELESNING } from "./laeringsmal";
 import { FL_BASE } from "./routes";
+import { progressKey } from "./temaNavigasjon";
 
 // ---------- Oversiktssider: første side i hver forelesning (etter mønster fra Oversikt.pdf) ----------
 // Hver forelesning har: hva den handler om, spørsmålet den svarer på, og en tabell med begrepene.
@@ -117,7 +118,7 @@ function GoalOverview({ o, L, base, lecKey, getProgress, error }) {
       <div className="lecture-topic-cards">
         {L.themes.map(topic => (
           <LectureTopicLink key={topic.id} href={base + "/" + topic.id} className="lecture-topic-card"
-            progress={getProgress(topic.id)}>
+            progress={getProgress(progressKey(topic))}>
             {topic.numbered === false ? topic.title : topic.id + ". " + topic.title}
           </LectureTopicLink>
         ))}

@@ -6,6 +6,7 @@ import { LectureTopicProgress, LectureTopicLink } from "../../components/progres
 import { useLectureTopicProgress } from "../../components/progress/LectureTopicProgress/useLectureTopicProgress";
 import { useLocation } from "react-router-dom";
 import { FL_BASE } from "./routes";
+import { progressKey, temaIndex } from "./temaNavigasjon";
 import { getLectures } from "./registry";
 import { mathifyRoot } from "./shared/felles-komponenter";
 import { ExamBank } from "./eksamen/eksamensbank";
@@ -191,8 +192,8 @@ function LectureWithProgress({ userId, lecKey, theme }) {
   const nextLecture = readyLectures[lectureIndex + 1];
   const themeLinks = React.useRef<HTMLDivElement>(null);
   const base = FL_BASE + "/f" + lecKey;
-  // theme 0 er oversiktssiden (første side); 1 og oppover er temaene.
-  const idx = theme >= 1 ? Math.min(theme, T.length) - 1 : -1;
+  // Adressen bruker tema-ID, ikke posisjon i listen. Ukjent ID (og 0) viser oversiktssiden.
+  const idx = temaIndex(T, theme);
   const cur = idx >= 0 ? T[idx] : null;
   const Comp = cur ? cur.C : null;
   React.useLayoutEffect(() => {
@@ -232,7 +233,7 @@ function LectureWithProgress({ userId, lecKey, theme }) {
           </a>
           {T.map((t, k) => (
             <LectureTopicLink key={t.id} href={base + "/" + t.id} className="chip"
-              active={k === idx} progress={topicProgress.get(t.id)}>
+              active={k === idx} progress={topicProgress.get(progressKey(t))}>
               {t.numbered === false ? t.title : t.id + ". " + t.title}
             </LectureTopicLink>
           ))}
@@ -249,10 +250,10 @@ function LectureWithProgress({ userId, lecKey, theme }) {
       </nav>
       {cur ? (
         <div key={lecKey + "-" + idx} className="lec-body">
-          <LectureTopicProgress progress={topicProgress.get(cur.id)} ready={topicProgress.ready}
-            savingCompleted={topicProgress.isSaving(cur.id, "completed")}
-            savingRating={topicProgress.isSaving(cur.id, "rating")} error={topicProgress.error}
-            onChange={change => void topicProgress.change(cur.id, change)} />
+          <LectureTopicProgress progress={topicProgress.get(progressKey(cur))} ready={topicProgress.ready}
+            savingCompleted={topicProgress.isSaving(progressKey(cur), "completed")}
+            savingRating={topicProgress.isSaving(progressKey(cur), "rating")} error={topicProgress.error}
+            onChange={change => void topicProgress.change(progressKey(cur), change)} />
           {cur.title !== "Eksamensrepetisjon" && <LaeringsmalForTema lecKey={lecKey} temaId={cur.id} />}
           <Comp />
         </div>
