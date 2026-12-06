@@ -106,7 +106,7 @@ export function LbFig({ st }) {
         {edges}
       </svg>
       {nodes}
-      <Tag x={0} y={378} text="Nederst: rekkefølgen av indeksene, minst først" col="var(--muted)" fs={13} align="left" w={420} />
+      <Tag x={0} y={378} text="Ja går til venstre, nei til høyre. Løvene viser indeksene i sortert rekkefølge, minst først." col="var(--muted)" fs={13} align="left" w={680} />
     </div>
   );
 }
