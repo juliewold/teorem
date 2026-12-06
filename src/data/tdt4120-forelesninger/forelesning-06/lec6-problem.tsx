@@ -5,7 +5,8 @@
 import * as React from "react";
 import { VCOL6, GJENSTAND6 } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
-import { Sekk, KW, KV, KCAP, ENHET } from "./lec6-ryggsekk";
+import { Sekk, KW, KV, ENHET_H } from "./lec6-ryggsekk";
+const SEKK_B = 132;
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
@@ -58,35 +59,29 @@ export function AvhengighetFig() {
   );
 }
 
-// Tre gjenstander, der bredden viser vekten. Gjenstand 1 og 2 ligger i ryggsekken: vekt 5 og verdi 7.
+// Tre gjenstander, der høyden viser vekten. Gjenstand 1 og 2 ligger i ryggsekken: vekt 5 og verdi 7.
 export function RyggsekkProblemFig() {
-  const H = 320;
-  const tiles = [];
-  let x = 20;
-  KW.forEach((w, k) => { tiles.push({ k, w, v: KV[k], x }); x += w * ENHET + 24; });
+  const B = 324, sekkX = 470, sekkY = 90;
+  const blokker = KW.map((w, k) => ({ k, w, v: KV[k], x: 20 + k * 130 }));
   return (
-    <svg viewBox={`0 0 700 ${H}`} width={700} height={H} style={SVG_STIL} role="img" aria-label="Tre gjenstander med vekt 2, 3 og 4 og verdi 3, 4 og 5. Ryggsekken har kapasitet 5, og gjenstand 1 og 2 ligger inni med vekt 5 og verdi 7.">
+    <svg viewBox="0 0 700 392" width={700} height={392} style={SVG_STIL} role="img" aria-label="Tre gjenstander med vekt 2, 3 og 4 og verdi 3, 4 og 5. Ryggsekken har kapasitet 5, og gjenstand 1 og 2 ligger inni med vekt 5 og verdi 7.">
       <text x={0} y={24} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Tre gjenstander, og en ryggsekk med kapasitet W = 5</text>
-      <text x={0} y={46} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>Bredden viser vekten. Verdien står under navnet.</text>
-      {tiles.map(t => {
-        const col = GJENSTAND6[t.k];
+      <text x={0} y={46} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>Høyden viser vekten. Navn, vekt og verdi står over hver gjenstand.</text>
+      <line x1={10} y1={B} x2={420} y2={B} style={{ stroke: "var(--line)", strokeWidth: 1.5 }} />
+      {blokker.map(b => {
+        const h = b.w * ENHET_H, top = B - h, col = GJENSTAND6[b.k];
         return (
-          <g key={t.k}>
-            <rect x={t.x} y={58} width={t.w * ENHET} height={88} rx={12} style={{ fill: tint(col, 18), stroke: col, strokeWidth: 2.8 }} />
-            <text x={t.x + 12} y={82} style={{ fontSize: 15, fontWeight: 800, fill: col }}>{`Gjenstand ${t.k + 1}`}</text>
-            <text x={t.x + 12} y={104} style={{ fontSize: 14, fontWeight: 700, fill: FG }}>{`vekt ${t.w}`}</text>
-            <text x={t.x + 12} y={124} style={{ fontSize: 14, fontWeight: 700, fill: FG }}>{`verdi ${t.v}`}</text>
+          <g key={b.k}>
+            <rect x={b.x} y={top} width={110} height={h} rx={8} style={{ fill: tint(col, 18), stroke: col, strokeWidth: 2.8 }} />
+            <text x={b.x + 55} y={top - 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: col }}>{`Gjenstand ${b.k + 1}`}</text>
+            <text x={b.x + 55} y={top - 10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: FG }}>{`vekt ${b.w}, verdi ${b.v}`}</text>
           </g>
         );
       })}
-      <Sekk x={20} y={206} deler={[{ i: 1, w: KW[0], v: KV[0] }, { i: 2, w: KW[1], v: KV[1] }]} />
-      {[0, 1, 2, 3, 4, 5].map(t => (
-        <text key={"t" + t} x={20 + t * ENHET} y={284} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{t}</text>
-      ))}
-      <text x={20} y={306} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{`Vekt 5 av ${KCAP}, verdi 3 + 4 = 7`}</text>
-      <rect x={380} y={206} width={4 * ENHET} height={56} rx={12} style={{ fill: "none", stroke: GJENSTAND6[2], strokeWidth: 2.4, strokeDasharray: "6 4" }} />
-      <text x={380} y={282} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>{"Gjenstand 3 blir utenfor:"}</text>
-      <text x={380} y={300} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>{"med 1 og 2 blir vekten 5 + 4 = 9"}</text>
+      <text x={280} y={352} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{"Med 1 og 2: vekt 5 + 4 = 9"}</text>
+      <text x={280} y={370} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{"blir for tung, så 3 er ute."}</text>
+      <Sekk x={sekkX} y={sekkY} deler={[{ i: 1, w: KW[0], v: KV[0] }, { i: 2, w: KW[1], v: KV[1] }]} />
+      <text x={sekkX + SEKK_B / 2} y={B + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: FG }}>{"verdi 3 + 4 = 7"}</text>
     </svg>
   );
 }
