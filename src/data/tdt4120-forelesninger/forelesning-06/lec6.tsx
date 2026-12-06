@@ -7,13 +7,14 @@ import { ExamSection, rt } from "../shared/felles-komponenter";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Eks } from "../shared/felles-losning";
 import { lt6 } from "./lec6-farger";
-import { BitsFig, DelinstansFig } from "./lec6-figurer";
-import { TrappFire, DelGraf, KortesteVei, OverlappTre, TopDownBottomUp } from "./lec6-intro";
-import { AvhengighetFig, RyggsekkProblemFig, SimOptDel, SimLCSProblem } from "./lec6-problem";
-import { SimStavValg, SimLCSValg, SimKnapsackValg } from "./lec6-valg";
-import { SimRodRecursion, SimRodBottomUp, SimRodPrint } from "./lec6-rod";
-import { SimLCSLength, SimPrintLCS } from "./lec6-lcs";
-import { KN_RECURSIVE_LINES, SimKnapsackFill, SimKnapsackTrace } from "./lec6-ryggsekk";
+import { BitsFig } from "./lec6-figurer";
+import { TrappFire, DelGraf, OverlappTre, TopDownBottomUp } from "./lec6-intro";
+import { AvhengighetFig, RyggsekkProblemFig } from "./lec6-problem";
+import { ErstatningFig, LengsteVeiFig } from "./lec6-tema1";
+import { KuttFig, DelgrafStavFig } from "./lec6-tema2";
+import { SimRodRecursion, SimRodMemo, SimRodBottomUp, SimRodPrint } from "./lec6-rod";
+import { DelsekvensFig, SimLCSLength, SimPrintLCS } from "./lec6-lcs";
+import { KN_RECURSIVE_LINES, SimKnapsackFill, SimKnapsackTrace, TaEllerLaFig } from "./lec6-ryggsekk";
 
 // Algoritmeintroduksjonen: kort, med konkrete verdier. Samme farger som i simuleringen.
 function AlgIntro({ hva, hvorfor, input, parametre, returnerer, endrer }) {
@@ -32,15 +33,28 @@ export const LECTURE6 = {
       id: 1, title: "Mer om dekomponering", C: function T6t1() {
         return (
           <div>
-            <p>Dynamisk programmering deler et problem i mindre delproblemer av samme type. Pilene viser hvilke delproblemer et svar bruker.</p>
+            <p>Vi vil finne den korteste veien fra punkt 1 til punkt 4 i en graf. Den korteste veien må ende med en kant inn til 4, og hvilken kant som er best, avhenger av den korteste veien til nodene som peker inn til 4. Det er et mindre problem av samme type, og det er ideen bak dekomponering.</p>
+            <h3>Delproblemer og delinstanser</h3>
+            <p><b>Dekomponering</b> betyr å dele et problem i mindre problemer av samme type.</p>
+            <ul>
+              <li><b>Delproblem</b> er en type problem, for eksempel «korteste vei fra 1 til en node v».</li>
+              <li><b>Delinstans</b> er ett konkret tilfelle av delproblemet, for eksempel «korteste vei fra 1 til 2».</li>
+              <li><b>Grunntilfelle</b> er en delinstans vi løser direkte, uten å dele videre. Korteste vei fra 1 til 1 er 0.</li>
+            </ul>
+            <h3>Avhengigheter</h3>
+            <p>En delinstans avhenger av andre delinstanser. Pilene under går fra den som trenger svaret, til den som gir det. Kjeden ender i et grunntilfelle, så vi kan regne fra grunntilfellet og opp.</p>
             <AvhengighetFig />
-            <p>Kjeden ender i et grunntilfelle, så vi kan regne nedenfra. En sykel har ingen start, og da finnes det ingen grunntilfelle å regne fra.</p>
+            <p>En sykel gir ingen løsning. Hvis 1 trenger 2, og 2 trenger 3, og 3 trenger 1, kan ingen av dem regnes ut først. Rekursjonen kaller seg selv i ring, og det finnes ikke noe grunntilfelle å stoppe i. Derfor må avhengighetene være asykliske, det vil si uten sykler.</p>
             <h3>Optimal delstruktur (F6)</h3>
-            <p>Den korteste veien fra 1 til 4 går innom 2. Den består av den korteste veien fra 1 til 2 og den korteste veien fra 2 til 4. Den beste løsningen settes sammen av de beste delløsningene.</p>
-            <KortesteVei />
-            <h3>Når gjelder det ikke?</h3>
-            <p>Lengste enkle vei har ikke optimal delstruktur. Delveiene kan bruke de samme nodene, og da kan de ikke settes sammen til en enkel vei. Endepunktene alene er derfor ikke nok som tilstand.</p>
-            <SimOptDel />
+            <p>Hvis den korteste veien fra 1 til 4 går via 2, består den av en vei fra 1 til 2 og en vei fra 2 til 4. Den veien fra 1 til 2 må være den korteste mulige, for ellers kunne vi bytte den ut og fått en kortere vei til 4. Det kalles <b>optimal delstruktur</b>: en optimal løsning består av optimale delløsninger.</p>
+            <ErstatningFig />
+            <Eks tittel="Bevis: en optimal vei har optimale delveier">
+              <p>Anta at P er en korteste vei fra 1 til 4, og at den går via 2. Del P i P<sub>1</sub> fra 1 til 2 og P<sub>2</sub> fra 2 til 4. Anta at det finnes en kortere vei P′<sub>1</sub> fra 1 til 2. Da er P′<sub>1</sub> etterfulgt av P<sub>2</sub> en vei fra 1 til 4 som er kortere enn P. Det er en motsigelse, så P<sub>1</sub> må være korteste vei fra 1 til 2.</p>
+            </Eks>
+            <h3>Lengste enkel vei er annerledes (F6)</h3>
+            <p>Korteste vei har optimal delstruktur, og delproblemene er enkle. Tilstanden er nodene: vi trenger bare å vite hvilken node vi er i, og hva den korteste veien dit er. To delveier kan settes sammen fritt.</p>
+            <p>En <b>enkel vei</b> besøker ingen node to ganger. Lengste enkle vei har ikke optimal delstruktur på samme måte. Delveiene kan bruke de samme nodene, og da kan de ikke settes sammen til en enkel vei. Tilstanden må derfor også si hvilke noder som allerede er brukt, og da blir delproblemene mye større.</p>
+            <LengsteVeiFig />
             <ExamSection ids={["e22d-3"]} />
           </div>
         );
@@ -51,38 +65,44 @@ export const LECTURE6 = {
         return (
           <div>
             <h3>Problemet</h3>
-            <p>En stav på 4 cm kuttes i biter med priser. Første bit er 1, 2, 3 eller 4 cm, og resten er samme problem, bare mindre.</p>
-            <SimStavValg />
-            <h3>Delinstansene</h3>
-            <DelinstansFig />
-            <p>Pilene går fra en delinstans til de den bruker. Delinstansen for 4 cm bruker 3, 2, 1 og 0 cm.</p>
-            <h3>Rekursjon og memoisering (F3)</h3>
+            <p>En stav på 4 cm kan selges som den er, eller kuttes i biter. Hver lengde har en pris. Vi vil få størst mulig total pris.</p>
+            <table className="tab">
+              <thead><tr><th>Lengde i</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+              <tbody><tr><td><b>Pris p[i]</b></td><td>1</td><td>5</td><td>8</td><td>9</td></tr></tbody>
+            </table>
+            <p>Forskjellen er viktig. <b>p[i]</b> er prisen for <i>én bit</i> på i cm. <b>r[n]</b> er den beste totale prisen for en <i>hel stav</i> på n cm, med alle mulige kutt. For 4 cm er p[4] = 9, men r[4] = 10, fordi to biter på 2 cm gir 5 + 5.</p>
+            <KuttFig />
+            <h3>Rekurrensen</h3>
+            <p>Den første biten kan være 1, 2, 3 eller 4 cm. Hvis den første biten er i cm, får vi p[i] for den, og resten er en stav på n − i cm. Den resten løser vi på samme måte: den beste prisen for den er r[n − i]. Den beste totalen er størst av alle valg av i. Det gir rekurrensen:</p>
+            <p className="rule">{rt("$r[n] = \\max_{1 \\le i \\le n}\\bigl(p[i] + r[n - i]\\bigr)$, og $r[0] = 0$.")}</p>
+            <p>For 4 cm gir det: r[4] = max(p[1] + r[3], p[2] + r[2], p[3] + r[1], p[4] + r[0]) = max(1 + 8, 5 + 5, 8 + 1, 9 + 0) = 10. Det er samme resultat som i figuren.</p>
+            <h3>Delinstansene (F1)</h3>
+            <p>Hver delinstans r[j] er en node. Pilene går fra r[j] til r[j − i] for alle kuttlengder i. Alle relevante avhengigheter er med: r[4] bruker r[3], r[2], r[1] og r[0], og r[3] bruker r[2], r[1] og r[0].</p>
+            <DelgrafStavFig />
             <AlgIntro
               hva="CUT-ROD finner størst pris for en stav av lengde n ved å prøve alle første kutt."
-              hvorfor="Den direkte formuleringen av problemet."
+              hvorfor="Den direkte formuleringen av rekurrensen."
               input="Prisene p og lengden n."
               parametre="n: staven vi har igjen, 4 cm til å begynne med."
               returnerer="Den største prisen q."
-              endrer="Ingenting, bortsett fra cachen når vi memoiserer."
+              endrer="Ingenting. I memoisert versjon lagres svarene i en cache."
             />
+            <h3>Vanlig rekursjon (F3)</h3>
+            <p>Første steg: CUT-ROD tester alle første kutt, og kaller seg selv på resten. Kallene under tegnes i treet. Legg merke til at samme lengde dukker opp mange ganger.</p>
             <SimRodRecursion />
-            <p>Uten cache regnes samme lengde ut flere ganger. Med cache slås svaret opp.</p>
+            <Eks tittel="Hvorfor blir kjøretiden 2<sup>n</sup>?">
+              <p>La C(n) være antall kall for en stav på n cm, inkludert kallet selv. Et kall for lengde n gjør ett kall for hver kuttlengde i = 1 … n, altså for lengdene n − 1, n − 2, … 0. Det gir C(0) = 1 og C(n) = 1 + C(0) + C(1) + … + C(n − 1). Da er C(1) = 2, C(2) = 4 og C(3) = 8, så C(n) = 2<sup>n</sup>.</p>
+            </Eks>
+            <h3>Memoisering (F3)</h3>
+            <p>Memoisering lagrer svaret for hver lengde første gang vi regner det ut. Neste gang slår vi det opp i stedet for å kalle rekursjonen igjen. Treet under har samme kall som før, men de lagrede svarene stopper rekursjonen tidlig.</p>
+            <SimRodMemo />
             <h3>Bottom-up: verdien (F4)</h3>
-            <ol className="plain">
-              <li><b>Tilstand:</b> r[j] er beste pris for en stav på j cm.</li>
-              <li><b>Grunntilfelle:</b> r[0] = 0.</li>
-              <li><b>Rekurrens:</b> r[j] = størst av p[i] + r[j − i], for i = 1 til j.</li>
-              <li><b>Rekkefølge:</b> j = 1, 2, … n. r[j] bruker bare mindre j.</li>
-            </ol>
-            <Eks tittel="Bottom-up for stav 4 cm, steg for steg">
-              <SimRodBottomUp />
-            </Eks>
-            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(n^2)$. Den indre løkken går $j$ ganger for hver $j$.")}</div>
-            <h3>Hent ut bitene (F5)</h3>
-            <p>Når et kutt gir ny beste pris, lagrer vi også lengden på første bit i s[j]. For 4 cm gir 2 + 2 verdien 5 + 5 = 10. Les s[4] = 2, og les så s[2] = 2 for resten.</p>
-            <Eks tittel="Utskrift av bitene for stav 4 cm">
-              <SimRodPrint />
-            </Eks>
+            <p>Bottom-up fyller tabellen r fra lengde 1 og oppover, slik at hver celle bare bruker celler som allerede er fylt ut. Det gir ingen rekursjon.</p>
+            <SimRodBottomUp />
+            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(n^2)$. Den indre løkken kjører $j$ ganger for hver $j$, så arbeidet er $1 + 2 + \\cdots + n = n(n+1)/2$.")}</div>
+            <h3>Hent ut kuttene (F5)</h3>
+            <p>En tabell med bare prisene gir ikke kuttene. Derfor lagrer vi i tillegg s[j]: første bit i en beste løsning for lengde j. Når en ny kandidat er bedre, oppdaterer vi både q og s[j]. Til slutt følger vi s fra n til 0, og hver bit vi finner, er ett kutt.</p>
+            <SimRodPrint />
             <ExamSection ids={["e26a-10"]} />
           </div>
         );
@@ -92,29 +112,37 @@ export const LECTURE6 = {
       id: 3, title: "Dyn. prog.: hva er det?", C: function T6t3() {
         return (
           <div>
-            <p><b>Dynamisk programmering</b> løser et problem ved å løse mindre utgaver av samme problem, én gang hver. Svarene lagres og brukes igjen.</p>
+            <p><b>Dynamisk programmering</b> løser et problem ved å løse hver delinstans én gang, lagre svaret, og bruke det igjen. Stavkapping er et eksempel. Her er et enda enklere eksempel, med samme struktur.</p>
             <h3>Et konkret eksempel: trappen</h3>
             <p>Du står på trinn 0 og kan ta ett eller to steg av gangen. Hvor mange veier finnes det opp til trinn 4?</p>
             <TrappFire />
-            <p>Stav og trapp har samme struktur: delproblemene er mindre utgaver av samme problem.</p>
             <h3>Rekurrensen</h3>
             <p>Veiene til trinn 4 er veiene til trinn 3 med ett steg, og veiene til trinn 2 med to steg. Altså er <b>f(4) = f(3) + f(2) = 3 + 2 = 5</b>.</p>
             <ol className="plain">
               <li><b>Tilstand:</b> f(n) er antall veier opp til trinn n.</li>
               <li><b>Grunntilfelle:</b> f(0) = 1 og f(1) = 1.</li>
               <li><b>Rekurrens:</b> f(n) = f(n − 1) + f(n − 2) for n ≥ 2.</li>
-              <li><b>Rekkefølge:</b> n = 2, 3, 4 … Hver f(n) bruker bare de to foregående.</li>
-              <li><b>Svar:</b> f(n). Kjøretiden er Θ(n) når vi teller addisjonene.</li>
+              <li><b>Svar:</b> f(n). Med lagring er kjøretiden Θ(n), når vi teller addisjonene.</li>
             </ol>
+            <h3>Når kan vi bruke DP?</h3>
+            <p>To egenskaper må være til stede:</p>
+            <ul>
+              <li><b>Optimal delstruktur (F6):</b> en optimal løsning består av optimale delløsninger. For stavkapping gjelder det, siden r[n] bygges av r[j] for mindre j.</li>
+              <li><b>Overlappende delproblemer (F7):</b> samme delinstans dukker opp flere ganger i rekursjonen. Hvis hver delinstans er unik, gir ikke lagring noe.</li>
+            </ul>
             <h3>Delproblem (F1)</h3>
             <DelGraf />
             <p><b>Slik finner du delproblemene:</b> spør hva det siste valget er. For trappen er det siste steget 1 eller 2, så delproblemene er f(n − 1) og f(n − 2).</p>
             <h3>Overlappende delproblemer (F7)</h3>
             <OverlappTre />
             <p>Uten lagring regnes f(2) ut to ganger. Med lagring regnes hvert delproblem ut én gang.</p>
-            <h3>Tre måter, samme tall (F3, F4)</h3>
+            <h3>Top-down og bottom-up (F3, F4)</h3>
             <p>Figuren under viser f(4) på tre måter. Til venstre regnes alle kallene. I midten slås lagrede svar opp. Til høyre fylles tabellen fra venstre, og hver celle bruker de to foregående.</p>
             <TopDownBottomUp />
+            <ul>
+              <li><b>Top-down</b> starter fra det store problemet og kaller seg selv på mindre delinstanser. Med memoisering regnes bare de delinstansene som faktisk trengs ut.</li>
+              <li><b>Bottom-up</b> starter fra grunntilfellene og fyller tabellen i avhengighetsrekkefølge. Det trengs ingen rekursjon, og det er ofte enklere å analysere kjøretiden.</li>
+            </ul>
             <h3>Designmetoden (F2)</h3>
             <ol className="plain">
               <li>{rt("Karakteriser strukturen i en optimal løsning, og vis at den har optimal delstruktur.")}</li>
@@ -135,36 +163,37 @@ export const LECTURE6 = {
         return (
           <div>
             <h3>Problemet</h3>
-            <p>En <b>delsekvens</b> er tegn fra en tekst i samme rekkefølge, men ikke nødvendigvis etter hverandre. Vi vil finne den lengste som finnes i begge tekstene.</p>
-            <SimLCSProblem />
-            <p>Lysarkene bruker fotfeste og tresteg. Vi bruker et mindre eksempel først: X = abc og Y = acb. LCS har lengde 2: «ac» eller «ab».</p>
-            <h3>Valget i hver celle</h3>
-            <SimLCSValg />
+            <p>Vi har to tekster, X og Y, og vil finne lengste tekst som finnes i begge. Den skal være en <b>delsekvens</b>: tegnene står i samme rekkefølge, men kan ha hull.</p>
+            <DelsekvensFig />
+            <p>En <b>delstreng</b> er sammenhengende, uten hull. Delsekvenser er et mer generelt begrep. Alle delstrenger er også delsekvenser, men ikke omvendt.</p>
+            <h3>Et lite eksempel: X = ABCB og Y = BDCAB</h3>
+            <p>Vi bruker X = ABCB og Y = BDCAB. Den lengste felles delsekvensen er BCB, med lengde 3.</p>
+            <ul>
+              <li><b>Rader</b> i = 1 … 4 er prefikser av X. Rad i står for X[1..i].</li>
+              <li><b>Kolonner</b> j = 1 … 5 er prefikser av Y. Kolonne j står for Y[1..j].</li>
+              <li><b>Celle (i, j)</b> er lengden av den lengste felles delsekvensen av X[1..i] og Y[1..j].</li>
+            </ul>
             <h3>Rekurrensen</h3>
             <ol className="plain">
-              <li><b>Tilstand:</b> c[i, j] er LCS-lengden for prefiksene X[1..i] og Y[1..j].</li>
-              <li><b>Grunntilfelle:</b> c[0, j] = 0 og c[i, 0] = 0.</li>
-              <li><b>Rekurrens:</b> Ved likt siste tegn legger vi 1 til diagonalcellen. Ellers må minst ett av de to siste tegnene utelates, så vi tar maksimum av cellen over og cellen til venstre.</li>
-              <li><b>Rekkefølge:</b> rad for rad, i = 1 til m, og innen raden j = 1 til n.</li>
+              <li><b>Grunntilfelle:</b> c[0, j] = 0 og c[i, 0] = 0. Et tomt prefiks har ingen felles tegn.</li>
+              <li><b>Like tegn:</b> hvis X[i] = Y[j], er c[i, j] = c[i − 1, j − 1] + 1. Det felles tegnet teller, og vi har én mindre instans bak oss.</li>
+              <li><b>Ulike tegn:</b> da må minst ett av tegnene utelates. c[i, j] = max(c[i − 1, j], c[i, j − 1]).</li>
+              <li><b>Rekkefølge:</b> rad for rad, og innen raden kolonne for kolonne. Hver celle bruker bare celler over eller til venstre.</li>
               <li><b>Svar:</b> c[m, n]. Kjøretiden er Θ(mn).</li>
             </ol>
-            <p>For abc og acb er de to siste tegnene ulike (c og b). Da er c[3, 3] = maks(c[2, 3], c[3, 2]) = maks(2, 2) = 2.</p>
             <h3>Tabellen (F8)</h3>
             <AlgIntro
               hva="LCS-LENGTH fyller tabellen c, og b viser hvilken vei verdien kom fra."
               hvorfor="Den finner LCS i tid proporsjonal med m · n."
-              input="To tekster X og Y, med lengdene m = 3 og n = 3."
+              input="To tekster X og Y, med lengdene m = 4 og n = 5."
               parametre="i og j er rad og kolonne."
-              returnerer="Tabellene c og b. Lengden står i c[m, n] = 2."
+              returnerer="Tabellene c og b. Lengden står i c[m, n] = 3."
               endrer="Ingen av inputsekvensene."
             />
-            <Eks tittel="LCS-LENGTH for abc og acb, steg for steg">
-              <SimLCSLength />
-            </Eks>
+            <SimLCSLength />
             <h3>Hent ut løsningen (F5)</h3>
-            <Eks tittel="PRINT-LCS: hent ut ac fra tabellen">
-              <SimPrintLCS />
-            </Eks>
+            <p>Pilene b peker tilbake til cellen verdien kom fra. Følg pilene fra nederst til høyre. Når pilen er ↖, er tegnet med i løsningen. Pilene ↑ og ← hopper bare over en rad eller kolonne.</p>
+            <SimPrintLCS />
             <ExamSection ids={["e25d-5", "e24d-20"]} />
           </div>
         );
@@ -175,30 +204,28 @@ export const LECTURE6 = {
         return (
           <div>
             <h3>Problemet</h3>
-            <p>Tre gjenstander har positive heltall som vekt og verdi. Ryggsekken tåler 5. Hver gjenstand tas én gang, eller ikke. Vi vil ha størst mulig verdi, men total vekt må være høyst 5.</p>
+            <p>En ryggsekk tåler vekt 5. Tre gjenstander har vekt og verdi som vist under. Vi vil ha størst mulig total verdi, men total vekt må være høyst 5. Hver gjenstand kan tas én gang, eller ikke.</p>
             <RyggsekkProblemFig />
             <h3>Å ta med eller ikke</h3>
-            <SimKnapsackValg />
+            <p>For hver gjenstand har vi to valg: vi tar den med, eller vi lar den ligge. Det som er igjen av kapasitet, avgjør hva vi kan gjøre med de andre gjenstandene.</p>
+            <TaEllerLaFig />
+            <p>Hver gjenstand kan velges høyst én gang fordi rekurrensen bare går til raden over. Den gjenstanden vi vurderer nå, er ikke med i noen av de delinstansene vi slår opp.</p>
+            <h3>Tilstand og rekurrens</h3>
             <ol className="plain">
               <li><b>Tilstand:</b> K[i, j] er største verdi med de i første gjenstandene og kapasitet j.</li>
-              <li><b>Grunntilfelle:</b> K[0, j] = 0 og K[i, 0] = 0.</li>
+              <li><b>Grunntilfelle:</b> K[0, j] = 0 og K[i, 0] = 0. Uten gjenstander, eller uten plass, er verdien 0.</li>
               <li><b>Rekurrens:</b> hvis w<sub>i</sub> &gt; j, er K[i, j] = K[i − 1, j]. Ellers er K[i, j] størst av K[i − 1, j] og v<sub>i</sub> + K[i − 1, j − w<sub>i</sub>].</li>
-              <li><b>Rekkefølge:</b> rad for rad, i = 1 til n, og innen raden j = 0 til W. Svaret er K[n, W].</li>
+              <li><b>Rekkefølge:</b> rad for rad, og innen raden j = 0 til W. Svaret er K[n, W].</li>
             </ol>
-            <p>Et konkret tall først: i rad 2 med kapasitet 5 gir «utelat» verdien K[1, 5] = 3. «Ta med» gir v<sub>2</sub> + K[1, 5 − 3] = 4 + K[1, 2] = 4 + 3 = 7. Største verdi er 7, og det er verdien i K[2, 5].</p>
-            <Eks tittel="Knapsack, den rekursive varianten">
-              <PseudoBlock title="KNAPSACK(n, W)" lines={KN_RECURSIVE_LINES} />
-              <p>Med plass til alle gjenstandene får hvert valg to grener. Memoisering lagrer svaret per par av gjenstandsindeks og kapasitet. Knapsack′ fyller hele tabellen i stedet.</p>
-            </Eks>
+            <p>Et konkret tall først: i rad 2 med kapasitet 5 er «utelat» verdien K[1, 5] = 3. «Ta med» gir v<sub>2</sub> + K[1, 5 − 3] = 4 + K[1, 2] = 4 + 3 = 7. Største verdi er 7, og det er verdien i K[2, 5].</p>
+            <h3>Den rekursive formuleringen (appendiks E)</h3>
+            <PseudoBlock title="KNAPSACK(n, W)" lines={KN_RECURSIVE_LINES} />
+            <p>Den rekursive formuleringen gjør to kall for hver gjenstand som får plass. Mange av kallene er like, så vi memoiserer per par av gjenstandsindeks og kapasitet. KNAPSACK′ fyller hele tabellen i stedet.</p>
             <h3>Tabellen (F9)</h3>
-            <Eks tittel="Fyll tabellen K for ryggsekken">
-              <SimKnapsackFill />
-            </Eks>
+            <SimKnapsackFill />
             <h3>Hent ut gjenstandene (F5)</h3>
-            <p>Hvis verdien i K[i, j] er lik cellen over, lar vi gjenstand i ligge og beholder kapasiteten. Ellers tar vi med gjenstand i og går til kapasitet j − w<sub>i</sub>. I begge tilfeller går vi én rad opp.</p>
-            <Eks tittel="Hent ut gjenstandene fra K">
-              <SimKnapsackTrace />
-            </Eks>
+            <p>Start nederst til høyre. Hvis verdien i K[i, j] er den samme som i raden over, lar vi gjenstanden ligge og beholder kapasiteten. Ellers tar vi med gjenstand i og går til kapasitet j − w<sub>i</sub>. I begge tilfeller går vi én rad opp.</p>
+            <SimKnapsackTrace />
             <h3>Kjøretid (F9)</h3>
             <p>Etter basisraden fyller vi n · (W + 1) celler. Med konstant arbeid per celle og positiv W tar det Θ(nW). W kan vokse eksponentielt med bitlengden sin, så kjøretiden kalles pseudopolynomisk.</p>
             <BitsFig />
