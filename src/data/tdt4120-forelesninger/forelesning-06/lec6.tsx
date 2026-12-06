@@ -9,8 +9,8 @@ import { Eks } from "../shared/felles-losning";
 import { lt6 } from "./lec6-farger";
 import { BitsFig } from "./lec6-figurer";
 import { TrappFire, DelGraf, OverlappTre, TopDownBottomUp } from "./lec6-intro";
-import { AvhengighetFig, RyggsekkProblemFig } from "./lec6-problem";
-import { ErstatningFig, LengsteVeiFig } from "./lec6-tema1";
+import { RyggsekkProblemFig } from "./lec6-problem";
+import { Def, TrappDelFig, DagFig, TreDagFig, OptDelFig, LengsteEnkelFig } from "./lec6-tema1";
 import { KuttFig, DelgrafStavFig } from "./lec6-tema2";
 import { SimRodRecursion, SimRodMemo, SimRodBottomUp, SimRodPrint } from "./lec6-rod";
 import { DelsekvensFig, SimLCSLength, SimPrintLCS } from "./lec6-lcs";
@@ -33,29 +33,32 @@ export const LECTURE6 = {
       id: 1, title: "Mer om dekomponering", C: function T6t1() {
         return (
           <div>
-            <p>Vi vil finne den korteste veien fra punkt 1 til punkt 4 i en graf. Den korteste veien må ende med en kant inn til 4, og hvilken kant som er best, avhenger av den korteste veien til nodene som peker inn til 4. Det er et mindre problem av samme type, og det er ideen bak dekomponering.</p>
-            <h3>Delproblemer og delinstanser</h3>
-            <p><b>Dekomponering</b> betyr å dele et problem i mindre problemer av samme type.</p>
-            <ul>
-              <li><b>Delproblem</b> er en type problem, for eksempel «korteste vei fra 1 til en node v».</li>
-              <li><b>Delinstans</b> er ett konkret tilfelle av delproblemet, for eksempel «korteste vei fra 1 til 2».</li>
-              <li><b>Grunntilfelle</b> er en delinstans vi løser direkte, uten å dele videre. Korteste vei fra 1 til 1 er 0.</li>
-            </ul>
-            <h3>Avhengigheter</h3>
-            <p>En delinstans avhenger av andre delinstanser. Pilene under går fra den som trenger svaret, til den som gir det. Kjeden ender i et grunntilfelle, så vi kan regne fra grunntilfellet og opp.</p>
-            <AvhengighetFig />
-            <p>En sykel gir ingen løsning. Hvis 1 trenger 2, og 2 trenger 3, og 3 trenger 1, kan ingen av dem regnes ut først. Rekursjonen kaller seg selv i ring, og det finnes ikke noe grunntilfelle å stoppe i. Derfor må avhengighetene være asykliske, det vil si uten sykler.</p>
+            <p>{rt("Vi vil telle hvor mange måter det finnes å gå opp en trapp med tre trinn, når vi kan ta ett eller to trinn om gangen.")}</p>
+            <p>{rt("Vi kan telle direkte: $1+1+1$, $1+2$ og $2+1$. Det er $3$ måter. Dekomponering gjør det samme, men ved å dele problemet opp i mindre trappeproblemer.")}</p>
+            <h3>Delinstanser og grunntilfeller</h3>
+            <TrappDelFig />
+            <Def navn="Hovedinstans">Problemet vi vil løse. Her er det $f(3)$, antall måter å komme opp til trinn 3 på.</Def>
+            <Def navn="Delinstans (delproblem)">Et mindre tilfelle av samme problem, som hovedinstansen bruker for å finne sitt svar. Her er $f(2)$ og $f(1)$ delinstanser av $f(3)$.</Def>
+            <Def navn="Grunntilfelle">En delinstans vi kjenner svaret til uten å dele videre. Her er $f(0) = 1$, siden vi står på bakken, og $f(1) = 1$, siden ett trinn er én måte.</Def>
+            <p>{rt("Samme deling gjelder for alle trinn over 1: $f(n) = f(n-1) + f(n-2)$, med grunntilfellene $f(0) = f(1) = 1$. Da blir $f(2) = f(1) + f(0) = 2$ og $f(3) = f(2) + f(1) = 3$.")}</p>
+            <h3>Delinstansgraf (F1)</h3>
+            <p>{rt("En delinstansgraf viser hvilke delinstanser hver delinstans trenger. Vi bruker den samme trappen.")}</p>
+            <DagFig />
+            <Def navn="DAG">Rettet, asyklisk graf: rettede piler og ingen sykler. Delinstansgrafen i dynamisk programmering er alltid en DAG.</Def>
+            <h3>Tre eller DAG?</h3>
+            <p>{rt("I splitt og hersk er delinstansene disjunkte, så grafen blir et tre. I dynamisk programmering kan en delinstans brukes flere ganger, så grafen blir en DAG. Her er $f(1)$ delt, og den er markert i rødt. Overlapp utdypes i tema 3.")}</p>
+            <TreDagFig />
             <h3>Optimal delstruktur (F6)</h3>
-            <p>Hvis den korteste veien fra 1 til 4 går via 2, består den av en vei fra 1 til 2 og en vei fra 2 til 4. Den veien fra 1 til 2 må være den korteste mulige, for ellers kunne vi bytte den ut og fått en kortere vei til 4. Det kalles <b>optimal delstruktur</b>: en optimal løsning består av optimale delløsninger.</p>
-            <ErstatningFig />
-            <Eks tittel="Bevis: en optimal vei har optimale delveier">
-              <p>Anta at P er en korteste vei fra 1 til 4, og at den går via 2. Del P i P<sub>1</sub> fra 1 til 2 og P<sub>2</sub> fra 2 til 4. Anta at det finnes en kortere vei P′<sub>1</sub> fra 1 til 2. Da er P′<sub>1</sub> etterfulgt av P<sub>2</sub> en vei fra 1 til 4 som er kortere enn P. Det er en motsigelse, så P<sub>1</sub> må være korteste vei fra 1 til 2.</p>
-            </Eks>
-            <h3>Lengste enkel vei er annerledes (F6)</h3>
-            <p>Korteste vei har optimal delstruktur, og delproblemene er enkle. Tilstanden er nodene: vi trenger bare å vite hvilken node vi er i, og hva den korteste veien dit er. To delveier kan settes sammen fritt.</p>
-            <p>En <b>enkel vei</b> besøker ingen node to ganger. Lengste enkle vei har ikke optimal delstruktur på samme måte. Delveiene kan bruke de samme nodene, og da kan de ikke settes sammen til en enkel vei. Tilstanden må derfor også si hvilke noder som allerede er brukt, og da blir delproblemene mye større.</p>
-            <LengsteVeiFig />
-            <ExamSection ids={["e22d-3"]} />
+            <Def navn="Optimal delstruktur">Det finnes en optimal løsning som kan settes sammen av optimale delløsninger.</Def>
+            <p>{rt("Vi finner korteste vei fra 1 til 4 i grafen under. Alle kanter har lengde 1, og vi velger veien via 2.")}</p>
+            <OptDelFig />
+            <p>{rt("Korrekthetsargument: anta at delveien fra 1 til 2 i den optimale veien ikke er optimal. Da finnes det en kortere vei fra 1 til 2. Vi bytter den inn og får en kortere vei fra 1 til 4 enn den optimale. Det er en motsigelse, så delveien må være optimal. Det samme gjelder delveien fra 2 til 4.")}</p>
+            <h3>Når samme dekomponering ikke fungerer</h3>
+            <Def navn="Enkel vei">En vei som ikke besøker noen node to ganger.</Def>
+            <p>{rt("Vi prøver samme dekomponering for lengste enkle vei fra 1 til 4, i samme graf. Lengste enkle vei fra 1 til 2 er $1 \\to 3 \\to 4 \\to 2$, og lengste enkle vei fra 2 til 4 er $2 \\to 1 \\to 3 \\to 4$.")}</p>
+            <LengsteEnkelFig />
+            <p>{rt("Delveiene bruker de samme nodene, så de kan ikke settes sammen til en enkel vei. Den lengste enkle veien fra 1 til 4 har lengde 2, ikke 6. Delinstansene kan derfor ikke løses uavhengig av hverandre med bare endepunktene som tilstand. Tilstanden må også si hvilke noder som allerede er brukt.")}</p>
+            <p>{rt("Merknad: lengste enkle vei er NP-hardt (CLRS s. 386, kap. 34). Vi kjenner ingen effektiv algoritme for det, men ingen har bevist at det ikke finnes en.")}</p>
           </div>
         );
       }
@@ -153,7 +156,7 @@ export const LECTURE6 = {
             </ol>
             <h3>Kjenne igjen DP på eksamen</h3>
             <p>Kan problemet deles i mindre av samme type? Kan svaret skrives med svarene for de mindre? Dukker de samme mindre problemene opp flere ganger? Ord som «antall måter», «størst» eller «minst» er vanlige tegn.</p>
-            <ExamSection ids={["e17a-4", "e17d-1b", "e21a-4", "e23a-15", "e23a-16", "e25a-12", "e23a-19", "e25d-19", "e26a-18"]} />
+            <ExamSection ids={["e22d-3", "e17a-4", "e17d-1b", "e21a-4", "e23a-15", "e23a-16", "e25a-12", "e23a-19", "e25d-19", "e26a-18"]} />
           </div>
         );
       }

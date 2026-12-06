@@ -1,93 +1,302 @@
 // @ts-nocheck
-// Forelesning 6, tema 1: statiske figurer om delproblemer, optimal delstruktur og lengste enkle vei.
-// Figurene er ikke simuleringer. Hver figur viser én påstand, og teksten på siden forklarer den.
+// Forelesning 6, tema 1: dekomponering med trappeeksempel, delinstansgraf (F1), optimal delstruktur (F6)
+// og lengste enkel vei, der samme dekomponering ikke fungerer. Figurene er statiske og bruker lysarkets graf
+// med noder 1 og 2 øverst, 3 og 4 nederst, og kantene 1–2, 1–3, 2–4 og 3–4.
 import * as React from "react";
-import { VCOL6 } from "./lec6-farger";
-import { mk } from "./lec6-figurer";
+import { rt } from "../shared/felles-komponenter";
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
-const GREEN = "#15803d";
-const RED = "#dc2626";
+const BLA = "#2563eb";    // første del av en vei, og ett trinn
+const ORANJE = "#ea580c"; // andre del av en vei, og to trinn
+const RODT = "#dc2626";   // delt delinstans, gjentatt node og sykel
+const GRA = "#94a3b8";    // grunnkanter og ubrukte piler
+const TURKIS = "#0d9488"; // definisjoner
 
-// Pilspisser i grønt og rødt, i tillegg til variabelfargene fra ArrowDefs.
+const PIL_ID = { [BLA]: "t1-bla", [ORANJE]: "t1-oransje", [RODT]: "t1-rod", [GRA]: "t1-gra" };
+const SVG_STIL = { display: "block", maxWidth: "100%", height: "auto", overflow: "visible" };
+
+// Pilspisser i fargene over. Hver figur har sine egne, men ID-ene peker til samme definisjon.
 function Pilspisser() {
   const spiss = (id, col) => (
     <marker id={id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" style={{ fill: col }} />
     </marker>
   );
-  return <defs>{spiss("ah6-gronn", GREEN)}{spiss("ah6-rod", RED)}</defs>;
+  return <defs>{spiss("t1-bla", BLA)}{spiss("t1-oransje", ORANJE)}{spiss("t1-rod", RODT)}{spiss("t1-gra", GRA)}</defs>;
 }
 
-// Node i en graf. Radius 20, med tallet i midten.
-function Node({ x, y, t, col = FG }) {
+// Node med tekst i midten. r er radius, tekst er skriftstørrelse.
+function Nod({ x, y, t, r = 18, col = FG, tekst = 16 }) {
   return (
     <g>
-      <circle cx={x} cy={y} r={20} style={{ fill: SURF, stroke: col, strokeWidth: 2.6 }} />
-      <text x={x} y={y + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 800, fill: col }}>{t}</text>
+      <circle cx={x} cy={y} r={r} style={{ fill: SURF, stroke: col, strokeWidth: 2.4 }} />
+      <text x={x} y={y + tekst / 2 - 1} textAnchor="middle" style={{ fontSize: tekst, fontWeight: 800, fill: col }}>{t}</text>
     </g>
   );
 }
 
-// Rett pil mellom to noder, trimmet på radiusen. Vekten står på midten.
-function Kant({ a, b, w, col = "#64748b", tekstDx = 0, tekstDy = -10, tekstCol }) {
+// Rettet pil fra a til b. Pilen starter og slutter utenfor radiusen r.
+function Pil({ a, b, col = GRA, bred = 2.4, r = 20 }) {
   const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
-  const x1 = a[0] + (dx / L) * 22, y1 = a[1] + (dy / L) * 22, x2 = b[0] - (dx / L) * 28, y2 = b[1] - (dy / L) * 28;
+  const ux = dx / L, uy = dy / L;
   return (
-    <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: col, strokeWidth: 2.8 }} markerEnd={col === GREEN ? "url(#ah6-gronn)" : col === RED ? "url(#ah6-rod)" : mk("grey")} />
-      {w !== undefined && <text x={(a[0] + b[0]) / 2 + tekstDx} y={(a[1] + b[1]) / 2 + tekstDy} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: tekstCol || col }}>{w}</text>}
-    </g>
+    <line
+      x1={a[0] + ux * r} y1={a[1] + uy * r} x2={b[0] - ux * (r + 4)} y2={b[1] - uy * (r + 4)}
+      style={{ stroke: col, strokeWidth: bred }} markerEnd={`url(#${PIL_ID[col]})`}
+    />
   );
 }
 
-// Optimal delstruktur: den korteste veien fra 1 til 2 kan ikke bli bedre ved å bytte ut delveien.
-// Den direkte kanten 1 → 2 koster 5. Veien 1 → 3 → 2 koster 1 + 1 = 2, så den er den optimale delløsningen.
-export function ErstatningFig() {
-  const p1 = [80, 150], p3 = [260, 60], p2 = [440, 150], p4 = [610, 150];
+// Urettet kant, brukt for grafen i lysarkene.
+function Linje({ a, b, col = GRA, bred = 2.4 }) {
+  return <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} style={{ stroke: col, strokeWidth: bred }} />;
+}
+
+// Én figur med overskrift og kort forklaring i samme boks.
+function Panel({ tittel, forklaring, bredde = 260, children }) {
   return (
-    <svg viewBox="0 0 700 280" width={700} height={280} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Korteste vei fra 1 til 4 og bytte av delvei">
+    <figure style={{ margin: 0, width: bredde, maxWidth: "100%", display: "flex", flexDirection: "column", gap: 8 }}>
+      {tittel && <figcaption style={{ fontSize: 17, fontWeight: 800, color: FG, lineHeight: 1.4 }}>{rt(tittel)}</figcaption>}
+      {children}
+      {forklaring && <div style={{ fontSize: 17, lineHeight: 1.6, color: FG }}>{rt(forklaring)}</div>}
+    </figure>
+  );
+}
+
+// Figurer som står ved siden av hverandre på bred skjerm, og under hverandre på smal skjerm.
+function Rad({ children }) {
+  return (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start", justifyContent: "center", margin: "14px 0" }}>
+      {children}
+    </div>
+  );
+}
+
+// Definisjon i turkis boks. Brukes for de viktigste begrepene i temaet.
+export function Def({ navn, children }) {
+  return (
+    <div style={{ border: `2px solid ${TURKIS}`, background: "color-mix(in srgb, #14b8a6 10%, transparent)", borderRadius: 10, padding: "10px 14px", margin: "12px 0", fontSize: 17, lineHeight: 1.6, color: FG }}>
+      <b style={{ color: TURKIS }}>{navn}:</b> {rt(children)}
+    </div>
+  );
+}
+
+// Trappen med tre trinn. Trinnene er nummerert 0 til 3. Den siste bevegelsen til trinn 3 er ett trinn
+// fra trinn 2 (blå pil) eller to trinn fra trinn 1 (oransje bue).
+export function TrappDelFig() {
+  const topp = [220, 165, 110, 55];
+  const x0 = (k) => 30 + k * 100;
+  const sentrum = (k) => [x0(k) + 50, topp[k] - 22];
+  const p = [0, 1, 2, 3].map(sentrum);
+  return (
+    <Panel
+      tittel="Trappen med tre trinn"
+      bredde={440}
+      forklaring="Tallene er trinnene, og $f(n)$ er antall måter å nå trinn $n$ på. Det siste steget til trinn 3 er ett trinn fra trinn 2, eller to trinn fra trinn 1. Derfor er $f(3) = f(2) + f(1) = 2 + 1 = 3$."
+    >
+      <svg viewBox="0 0 440 250" width={440} height={250} style={SVG_STIL} role="img" aria-label="Trapp med fire trinn, 0 til 3. Blå pil fra trinn 2 til trinn 3 er ett trinn. Oransje bue fra trinn 1 til trinn 3 er to trinn.">
+        <Pilspisser />
+        {[0, 1, 2, 3].map(k => (
+          <rect key={k} x={x0(k)} y={topp[k]} width={100} height={244 - topp[k]} style={{ fill: SURF, stroke: GRA, strokeWidth: 2 }} />
+        ))}
+        <Pil a={p[2]} b={p[3]} col={BLA} r={22} />
+        <path d={`M${p[1][0] + 16},${p[1][1] - 12} Q280,8 ${p[3][0] - 18},${p[3][1] - 6}`} style={{ fill: "none", stroke: ORANJE, strokeWidth: 2.4 }} markerEnd={`url(#${PIL_ID[ORANJE]})`} />
+        <text x={250} y={22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: ORANJE }}>to trinn</text>
+        <text x={372} y={116} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: BLA }}>ett trinn</text>
+        {[0, 1, 2, 3].map(k => <Nod key={k} x={p[k][0]} y={p[k][1]} t={String(k)} r={22} tekst={16} />)}
+      </svg>
+    </Panel>
+  );
+}
+
+// Delinstansgrafen for trappen (gyldig, en DAG) og en graf med sykel ved siden av hverandre.
+export function DagFig() {
+  const n3 = [130, 36], n2 = [60, 118], n1 = [200, 118], n0 = [60, 200];
+  const m3 = [130, 36], m2 = [60, 190], m1 = [200, 190];
+  return (
+    <Rad>
+      <Panel
+        tittel="Gyldig: en DAG"
+        forklaring="En pil fra A til B betyr at A trenger svaret til B. Blå pil: ett trinn. Oransje pil: to trinn. Grunntilfellene $f(0)$ og $f(1)$ har ingen piler ut, så de kan regnes ut først."
+      >
+        <svg viewBox="0 0 260 240" width={260} height={240} style={SVG_STIL} role="img" aria-label="Delinstansgraf for trappen med tre trinn. Grafen har ingen sykler.">
+          <Pilspisser />
+          <Pil a={n3} b={n2} col={BLA} r={22} />
+          <Pil a={n3} b={n1} col={ORANJE} r={22} />
+          <Pil a={n2} b={n1} col={BLA} r={22} />
+          <Pil a={n2} b={n0} col={ORANJE} r={22} />
+          <Nod x={n3[0]} y={n3[1]} t="f(3)" r={22} tekst={15} />
+          <Nod x={n2[0]} y={n2[1]} t="f(2)" r={22} tekst={15} />
+          <Nod x={n1[0]} y={n1[1]} t="f(1)" r={22} tekst={15} />
+          <Nod x={n0[0]} y={n0[1]} t="f(0)" r={22} tekst={15} />
+          <text x={200} y={156} textAnchor="middle" style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>grunntilfelle</text>
+          <text x={92} y={206} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>grunntilfelle</text>
+        </svg>
+      </Panel>
+      <Panel
+        tittel="Ikke gyldig: en sykel"
+        forklaring="Tenk deg at $f(1)$ også trengte $f(3)$. Da ringer avhengighetene seg, og ingen av dem kan regnes ut først. Vanlig rekursiv DP krever avhengigheter som ender i grunntilfeller. Det betyr ikke at problemet er uløselig, bare at denne rekkefølgen ikke fungerer."
+      >
+        <svg viewBox="0 0 260 240" width={260} height={240} style={SVG_STIL} role="img" aria-label="Graf med sykel: f(3) trenger f(2), f(2) trenger f(1), og f(1) trenger f(3). Alle tre piler er røde.">
+          <Pilspisser />
+          <Pil a={m3} b={m2} col={RODT} r={22} />
+          <Pil a={m2} b={m1} col={RODT} r={22} />
+          <Pil a={m1} b={m3} col={RODT} r={22} />
+          <Nod x={m3[0]} y={m3[1]} t="f(3)" r={22} tekst={15} col={RODT} />
+          <Nod x={m2[0]} y={m2[1]} t="f(2)" r={22} tekst={15} col={RODT} />
+          <Nod x={m1[0]} y={m1[1]} t="f(1)" r={22} tekst={15} col={RODT} />
+        </svg>
+      </Panel>
+    </Rad>
+  );
+}
+
+// Splitt og hersk gir et tre uten delte delinstanser. Dynamisk programmering gir en DAG der én delinstans er delt.
+export function TreDagFig() {
+  const erBlad = (k) => ["a", "b", "c", "d"].includes(k);
+  const trePos = { rot: [150, 30], v: [75, 110], h: [225, 110], a: [45, 185], b: [105, 185], c: [195, 185], d: [255, 185] };
+  const dag = { 3: [150, 30], 2: [80, 120], 1: [220, 120], 0: [80, 195] };
+  return (
+    <Rad>
+      <Panel
+        tittel="Splitt og hersk: et tre"
+        forklaring="Hver delinstans løses én gang, og ingen deles med en annen. Derfor er grafen et tre, og det er ingenting å spare ved å lagre svarene."
+      >
+        <svg viewBox="0 0 300 220" width={300} height={220} style={SVG_STIL} role="img" aria-label="Tre for splitt og hersk. Sorter fire tall deles i to par, som deles i enkeltverdier. Ingen delinstans er delt.">
+          <Linje a={trePos.rot} b={trePos.v} />
+          <Linje a={trePos.rot} b={trePos.h} />
+          <Linje a={trePos.v} b={trePos.a} />
+          <Linje a={trePos.v} b={trePos.b} />
+          <Linje a={trePos.h} b={trePos.c} />
+          <Linje a={trePos.h} b={trePos.d} />
+          {[
+            ["rot", "4 tall"], ["v", "2 tall"], ["h", "2 tall"], ["a", "1 tall"], ["b", "1 tall"], ["c", "1 tall"], ["d", "1 tall"]
+          ].map(([k, t]) => (
+            <g key={k}>
+              <rect x={trePos[k][0] - (erBlad(k) ? 28 : 36)} y={trePos[k][1] - 15} width={erBlad(k) ? 56 : 72} height={30} rx={6} style={{ fill: SURF, stroke: FG, strokeWidth: 2 }} />
+              <text x={trePos[k][0]} y={trePos[k][1] + 5} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{t}</text>
+            </g>
+          ))}
+        </svg>
+      </Panel>
+      <Panel
+        tittel="Dynamisk programmering: en DAG"
+        forklaring="$f(1)$ er delt: både $f(3)$ og $f(2)$ trenger den (rødt). Vi regner den ut én gang og lagrer svaret. Overlapp utdypes i tema 3."
+      >
+        <svg viewBox="0 0 300 220" width={300} height={220} style={SVG_STIL} role="img" aria-label="DAG for trappen. Delinstansen f(1) har to innpiler, fra f(3) og fra f(2), og er markert i rødt.">
+          <Pilspisser />
+          <Pil a={dag[3]} b={dag[2]} col={BLA} r={22} />
+          <Pil a={dag[3]} b={dag[1]} col={ORANJE} r={22} />
+          <Pil a={dag[2]} b={dag[1]} col={RODT} r={22} />
+          <Pil a={dag[2]} b={dag[0]} col={ORANJE} r={22} />
+          <Nod x={dag[3][0]} y={dag[3][1]} t="f(3)" r={22} tekst={15} />
+          <Nod x={dag[2][0]} y={dag[2][1]} t="f(2)" r={22} tekst={15} />
+          <Nod x={dag[1][0]} y={dag[1][1]} t="f(1)" r={22} tekst={15} col={RODT} />
+          <Nod x={dag[0][0]} y={dag[0][1]} t="f(0)" r={22} tekst={15} />
+        </svg>
+      </Panel>
+    </Rad>
+  );
+}
+
+// Grafen fra lysarkene: noder 1 og 2 øverst, 3 og 4 nederst, kantene 1–2, 1–3, 2–4 og 3–4. Alle kanter har lengde 1.
+const MINI = { 1: [40, 40], 2: [200, 40], 3: [40, 150], 4: [200, 150] };
+
+function MiniGraf({ overlegg, tekst }) {
+  return (
+    <svg viewBox="0 0 240 190" width={240} height={190} style={SVG_STIL} role="img" aria-label={tekst}>
       <Pilspisser />
-      <Kant a={p1} b={p3} w={1} col={GREEN} tekstDy={-12} />
-      <Kant a={p3} b={p2} w={1} col={GREEN} tekstDy={-12} />
-      <Kant a={p2} b={p4} w={2} col={GREEN} tekstDy={-12} />
-      <path d={`M${p1[0] + 10},${p1[1] + 20} Q${(p1[0] + p2[0]) / 2},${p1[1] + 110} ${p2[0] - 12},${p2[1] + 22}`} style={{ fill: "none", stroke: RED, strokeWidth: 2.4, strokeDasharray: "7 5" }} markerEnd="url(#ah6-rod)" />
-      <text x={262} y={196} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: RED }}>direkte: 5</text>
-      <Node x={p1[0]} y={p1[1]} t="1" />
-      <Node x={p3[0]} y={p3[1]} t="3" />
-      <Node x={p2[0]} y={p2[1]} t="2" />
-      <Node x={p4[0]} y={p4[1]} t="4" />
-      <text x={20} y={26} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Den beste veien fra 1 til 2 er 1 → 3 → 2, med kost 2.</text>
-      <text x={20} y={262} style={{ fontSize: 16, fontWeight: 700, fill: FG }}>Den direkte kanten 1 → 2 koster 5, så den er ikke optimal. Veien 1 → 3 → 2 → 4 blir da 4.</text>
+      <Linje a={MINI[1]} b={MINI[2]} />
+      <Linje a={MINI[1]} b={MINI[3]} />
+      <Linje a={MINI[2]} b={MINI[4]} />
+      <Linje a={MINI[3]} b={MINI[4]} />
+      {overlegg}
+      {[1, 2, 3, 4].map(k => <Nod key={k} x={MINI[k][0]} y={MINI[k][1]} t={String(k)} r={18} tekst={16} />)}
     </svg>
   );
 }
 
-// Lengste enkle vei: en vei kan ikke besøke samme node to ganger. Delveiene kan bruke de samme nodene.
-// Den lengste veien 1 → 2 går gjennom 3 og 4. Den lengste veien 2 → 4 går gjennom 1 og 3.
-// Setter vi sammen 1 → 2 og 2 → 4, får vi en vei som besøker 3 og 4 to ganger.
-export function LengsteVeiFig() {
-  const n1 = [110, 70], n3 = [330, 70], n4 = [330, 230], n2 = [110, 230];
+// Optimal delstruktur: problemet, de to optimale delløsningene, og kombinasjonen 1→2→4.
+export function OptDelFig() {
+  const blaDel = <Pil a={MINI[1]} b={MINI[2]} col={BLA} bred={4.5} r={18} />;
+  const oranjeDel = <Pil a={MINI[2]} b={MINI[4]} col={ORANJE} bred={4.5} r={18} />;
+  // Symbolet står i samme gruppe som figuren etter seg, så det aldri blir alene ved linjeskift.
+  const Med = ({ symbol, children }) => (
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      {symbol && <span style={{ fontSize: 28, fontWeight: 800, color: FG }}>{symbol}</span>}
+      {children}
+    </div>
+  );
   return (
-    <svg viewBox="0 0 700 320" width={700} height={320} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Graf med syklus, og lengste enkle vei fra 1 til 2 og fra 2 til 4">
-      <Pilspisser />
-      <Kant a={n1} b={n3} col="#64748b" />
-      <Kant a={n3} b={n4} col="#64748b" />
-      <Kant a={n4} b={n2} col="#64748b" />
-      <Kant a={n2} b={n1} col="#64748b" />
-      <Node x={n1[0]} y={n1[1]} t="1" />
-      <Node x={n3[0]} y={n3[1]} t="3" />
-      <Node x={n4[0]} y={n4[1]} t="4" />
-      <Node x={n2[0]} y={n2[1]} t="2" />
-      <text x={400} y={96} style={{ fontSize: 16, fontWeight: 800, fill: GREEN }}>1 → 3 → 4 → 2</text>
-      <text x={400} y={122} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>lengste enkle vei fra 1 til 2</text>
-      <text x={400} y={194} style={{ fontSize: 16, fontWeight: 800, fill: VCOL6.i }}>2 → 1 → 3 → 4</text>
-      <text x={400} y={220} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>lengste enkle vei fra 2 til 4</text>
-      <text x={400} y={262} style={{ fontSize: 15, fontWeight: 800, fill: RED }}>Satt sammen etter hverandre:</text>
-      <text x={400} y={284} style={{ fontSize: 15, fontWeight: 800, fill: RED }}>1 → 3 → 4 → 2 → 1 → 3 → 4</text>
-      <text x={400} y={306} style={{ fontSize: 14, fontWeight: 700, fill: RED }}>Nodene 3 og 4 kommer to ganger.</text>
-    </svg>
+    <>
+      <Rad>
+        <Panel tittel="Problem: korteste vei fra 1 til 4" forklaring="Begge veiene 1–2–4 og 1–3–4 har lengde 2. Vi velger veien via 2.">
+          <MiniGraf tekst="Grafen med noder 1 og 2 øverst, 3 og 4 nederst, og kantene 1–2, 1–3, 2–4 og 3–4." />
+        </Panel>
+      </Rad>
+      <Rad>
+        <Panel tittel="Delvei 1 → 2 (blå)" forklaring="Korteste vei fra 1 til 2 har lengde 1.">
+          <MiniGraf overlegg={blaDel} tekst="Delveien 1 til 2 i blått." />
+        </Panel>
+        <Med symbol="+">
+          <Panel tittel="Delvei 2 → 4 (oransje)" forklaring="Korteste vei fra 2 til 4 har lengde 1.">
+            <MiniGraf overlegg={oranjeDel} tekst="Delveien 2 til 4 i oransje." />
+          </Panel>
+        </Med>
+        <Med symbol="=">
+          <Panel tittel="Sammen: 1 → 2 → 4" forklaring="Lengde 1 + 1 = 2. Veien besøker ingen node to ganger, så den er en gyldig vei fra 1 til 4.">
+            <MiniGraf overlegg={<>{blaDel}{oranjeDel}</>} tekst="Veien 1 til 2 til 4, med begge delveiene." />
+          </Panel>
+        </Med>
+      </Rad>
+    </>
+  );
+}
+
+// Lengste enkle vei: to delveier som hver er lengst, og den sammensatte sekvensen med gjentatte noder i rødt.
+export function LengsteEnkelFig() {
+  const folge = [1, 3, 4, 2, 1, 3, 4];
+  const x = (i) => 30 + i * 52;
+  const gjentatt = (k) => folge.filter(t => t === folge[k]).length > 1;
+  return (
+    <Rad>
+      <Panel tittel="Lengste enkle vei 1 → 2" forklaring="1 → 3 → 4 → 2, lengde 3.">
+        <MiniGraf
+          overlegg={<>
+            <Pil a={MINI[1]} b={MINI[3]} col={BLA} bred={4.5} r={18} />
+            <Pil a={MINI[3]} b={MINI[4]} col={BLA} bred={4.5} r={18} />
+            <Pil a={MINI[4]} b={MINI[2]} col={BLA} bred={4.5} r={18} />
+          </>}
+          tekst="Lengste enkle vei fra 1 til 2: 1, 3, 4, 2."
+        />
+      </Panel>
+      <Panel tittel="Lengste enkle vei 2 → 4" forklaring="2 → 1 → 3 → 4, lengde 3.">
+        <MiniGraf
+          overlegg={<>
+            <Pil a={MINI[2]} b={MINI[1]} col={ORANJE} bred={4.5} r={18} />
+            <Pil a={MINI[1]} b={MINI[3]} col={ORANJE} bred={4.5} r={18} />
+            <Pil a={MINI[3]} b={MINI[4]} col={ORANJE} bred={4.5} r={18} />
+          </>}
+          tekst="Lengste enkle vei fra 2 til 4: 2, 1, 3, 4."
+        />
+      </Panel>
+      <Panel
+        bredde={370}
+        tittel="Satt sammen: 1 → 3 → 4 → 2 → 1 → 3 → 4"
+        forklaring="Lengde 3 + 3 = 6. Men nodene 1, 3 og 4 kommer to ganger (rødt), så dette er ikke en enkel vei."
+      >
+        <svg viewBox="0 0 370 80" width={370} height={80} style={SVG_STIL} role="img" aria-label="Sekvensen 1, 3, 4, 2, 1, 3, 4. Nodene 1, 3 og 4 står to ganger og er røde.">
+          <Pilspisser />
+          {folge.slice(1).map((_, i) => (
+            <line key={i} x1={x(i) + 16} y1={40} x2={x(i + 1) - 17} y2={40} style={{ stroke: GRA, strokeWidth: 2.2 }} markerEnd={`url(#${PIL_ID[GRA]})`} />
+          ))}
+          {folge.map((t, i) => (
+            <Nod key={i} x={x(i)} y={40} t={String(t)} r={15} tekst={15} col={gjentatt(i) ? RODT : FG} />
+          ))}
+        </svg>
+      </Panel>
+    </Rad>
   );
 }
