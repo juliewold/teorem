@@ -51,6 +51,7 @@ Stabil matching (Gale–Shapley) er ikke med. Det er ikke i G1–G4, og pensumhe
 | `o7-7` | Aktivitetsutvelgelse med verdi | 5 (øving) | Kontrollert mot øving 7, oppgave 7 og `lf-07`. Svaret er nei, med motseksemplet (1, 4, 3) og (2, 5, 5). Mønsteret er i tema 1 («Verdi endrer regelen») |
 | `o7-9` | Vasking av hotellrom | 5 (øving) | Kontrollert mot øving 7, oppgave 9 og `lf-07`. Svaret er nei, med motseksemplet (8, 3), (11, 8), (7, 2), (4, 3) og optimum ⟨4, 3, 1⟩. Mønsteret er i tema 1 («Tidsfrist») |
 | `o7-13`, `o7-14`, `o7-15` | Huffman | 5 (øving) | Dekket av tema 4 |
+| `o7-16` | Beslutningstre med sannsynligheter | 5 (øving) | Dekket av G4 (tema 4). Det er Huffman med sannsynligheter i stedet for frekvenser, og forventet antall spørsmål er summen av sannsynlighet · dybde |
 
 **Implementasjon**
 
