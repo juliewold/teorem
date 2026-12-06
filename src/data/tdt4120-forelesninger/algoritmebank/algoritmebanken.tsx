@@ -188,14 +188,14 @@ export const ALG_BANK = [
   ] },
   { cat: "Dynamisk programmering", items: [
     { n: "Stavkapping, rekursiv (CUT-ROD)", l: "6", d: "Prøver alle første biter og kaller seg selv på resten. Samme delproblem regnes ut flere ganger.", sim: () => <SimRodRecursion fixed />, pseudo: ROD_RC_CODE, },
-    { n: "Stavkapping med memoisering (FUNC′)", l: "6", d: "Samme rekursjon som Stavkapping, men svaret for hver lengde lagres. Et kall som er i cachen, slås opp.", sim: () => <SimRodMemo fixed />, pseudo: ROD_MEMO_CODE, },
+    { n: "Stavkapping med memoisering (CUT-ROD′)", l: "6", d: "Samme rekursjon som Stavkapping, men svaret for hver lengde lagres. Et kall som er i cachen, slås opp.", sim: () => <SimRodMemo fixed />, pseudo: ROD_MEMO_CODE, },
     { n: "Stavkapping (Rod-Cutting)", l: "6", d: "Deler en stav i biter for å få størst verdi. Tabellen fylles fra venstre.", sim: SimRodBottomUp, pseudo: BU_CODE, },
     { n: "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", l: "6", d: "Følger s fra n til 0, og finner den første biten i hvert steg.", sim: SimRodPrint, pseudo: ROD_PRINT_CODE, },
     { n: "LCS-Length (lengste felles delsekvens)", l: "6", d: "Finner lengden på den lengste felles delsekvensen, og lagrer pilene som trengs for å hente ut løsningen.", sim: SimLCSLength, pseudo: LCS_CODE, },
     { n: "PRINT-LCS", l: "6", d: "Henter ut selve den lengste felles delsekvensen fra pilene b, startende nederst til høyre.", sim: SimPrintLCS, pseudo: LCS_PRINT_CODE, },
-    { n: "Knapsack (rekursiv)", l: "6", d: "Prøver med og uten den siste gjenstanden.", pseudo: slideCode("KNAPSACK(n, W)", KN_RECURSIVE_LINES), },
-    { n: "0-1 ryggsekk (Knapsack)", l: "6", d: "Velger gjenstander med størst verdi innenfor en kapasitet, uten å dele gjenstander.", sim: SimKnapsackFill, pseudo: KN_CODE, },
-    { n: "Hent ut gjenstandene (0-1 ryggsekk)", l: "6", d: "Følger verditabellen tilbake for å finne én optimal delmengde.", sim: SimKnapsackTrace, pseudo: KN_TRACE_CODE, }
+    { n: "Knapsack(n, W), rekursiv", l: "6", d: "Prøver med og uten den siste gjenstanden.", pseudo: slideCode("Knapsack(n, W)", KN_RECURSIVE_LINES), },
+    { n: "0-1 ryggsekk (Knapsack′)", l: "6", d: "Velger gjenstander med størst verdi innenfor en kapasitet, uten å dele gjenstander.", sim: SimKnapsackFill, pseudo: KN_CODE, },
+    { n: "Hent ut gjenstandene (HENT-UT)", l: "6", d: "Følger verditabellen tilbake for å finne én optimal delmengde.", sim: SimKnapsackTrace, pseudo: KN_TRACE_CODE, }
   ] },
   { cat: "Grådige algoritmer", items: [
     { n: "Aktivitetsutvelgelse", l: "7", d: "Velger flest mulig aktiviteter som ikke overlapper, ved alltid å ta den som slutter tidligst.", sim: SimActivitySelector, pseudo: ACT_CODE, },
@@ -234,7 +234,7 @@ sett("detalj", ["Generell graftraversering (prioritetskø)", "Insertion-Sort", "
   "BFS (bredde-først-søk)", "DFS og DFS-Visit (dybde-først-søk)", "Topological-Sort", "Strongly-Connected-Components", "Generic-MST", "MST-Kruskal", "MST-Prim",
   "Dijkstra", "Bellman-Ford", "DAG-Shortest-Paths", "RELAX", "PRINT-PATH (sti fra π)", "Floyd-Warshall", "PRINT-ALL-PAIRS-SHORTEST-PATH", "Transitive-Closure",
   "Ford-Fulkerson-Method og Ford-Fulkerson", "Edmonds-Karp", "Restnett og forøkende sti", "Minimalt snitt (maks-flyt/min-snitt)", "Bipartitt matching med maks-flyt",
-  "Stavkapping, rekursiv (CUT-ROD)", "Stavkapping med memoisering (FUNC′)", "Stavkapping (Rod-Cutting)", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", "LCS-Length (lengste felles delsekvens)", "PRINT-LCS", "0-1 ryggsekk (Knapsack)",
+  "Stavkapping, rekursiv (CUT-ROD)", "Stavkapping med memoisering (CUT-ROD′)", "Stavkapping (Rod-Cutting)", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", "LCS-Length (lengste felles delsekvens)", "PRINT-LCS", "0-1 ryggsekk (Knapsack′)",
   "Aktivitetsutvelgelse", "Fraksjonell ryggsekk (kontinuerlig)", "Huffman-koding", "Decode-PFC"]);
 sett("kjenne", ["Select", "Tree-Delete og Transplant", "CIRCUIT-SAT", "Søk vha. beslutning (FIND-PATH)", "VERIFY-SHORT-PATH", "CLIQUE (klikk)", "SUBSET-SUM", "VERTEX-COVER",
   "HAM-CYCLE", "SAT", "3-CNF-SAT", "TSP", "Binært ryggsekkproblem", "Lengste enkle vei"]);
@@ -255,9 +255,9 @@ const SOKEORD = {
   "MST-Kruskal": ["Kruskal"], "MST-Prim": ["Prim"], "Ford-Fulkerson-Method og Ford-Fulkerson": ["Ford-Fulkerson"],
   "Restnett og forøkende sti": ["restnett", "Restnett", "forøkende"], "Minimalt snitt (maks-flyt/min-snitt)": ["snitt", "min-snitt"],
   "Bipartitt matching med maks-flyt": ["bipartitt", "Bipartitt"], "Stavkapping, rekursiv (CUT-ROD)": ["CUT-ROD"],
-  "Stavkapping med memoisering (FUNC′)": ["memoisering", "FUNC′"], "Stavkapping (Rod-Cutting)": ["Rod-Cutting", "Stavkapping", "stavkapping"],
+  "Stavkapping med memoisering (CUT-ROD′)": ["memoisering", "FUNC′"], "Stavkapping (Rod-Cutting)": ["Rod-Cutting", "Stavkapping", "stavkapping"],
   "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": ["PRINT-CUT-ROD"], "LCS-Length (lengste felles delsekvens)": ["LCS"],
-  "0-1 ryggsekk (Knapsack)": ["Knapsack", "Knapsack′", "ryggsekk"], "Aktivitetsutvelgelse": ["Aktivitetsutvelgelse", "aktivitetsutvelgelse"],
+  "0-1 ryggsekk (Knapsack′)": ["Knapsack", "Knapsack′", "ryggsekk"], "Aktivitetsutvelgelse": ["Aktivitetsutvelgelse", "aktivitetsutvelgelse"],
   "Fraksjonell ryggsekk (kontinuerlig)": ["Fraksjonell", "fraksjonell"], "Huffman-koding": ["Huffman"], "Decode-PFC": ["Decode-PFC", "PFC"],
   "Søk vha. beslutning (FIND-PATH)": ["FIND-PATH", "FIND-SHORTEST-PATH", "FIND-SHORTEST-WEIGHTED-PATH", "HAS-SHORT-PATH", "HAS-HAM-CYCLE"], "CLIQUE (klikk)": ["CLIQUE"],
   "Binært ryggsekkproblem": ["Binært ryggsekkproblem", "ryggsekkproblem"], "Lengste enkle vei": ["Lengste enkle vei"],
@@ -321,7 +321,13 @@ export function AlgPseudo({ it }) {
   );
 }
 
-export const ALG_ALL = ALG_BANK.flatMap(c => c.items.map(it => ({ ...it, cat: c.cat, slug: algSlug(it.n) })));
+// Lenker som allerede finnes (#/alg/<slug>) beholdes når navnet endres til forelesningens notasjon.
+const SLUG_BEHOLDT = {
+  "Stavkapping med memoisering (CUT-ROD′)": "stavkapping-med-memoisering-func",
+  "Knapsack(n, W), rekursiv": "knapsack-rekursiv",
+  "Hent ut gjenstandene (HENT-UT)": "hent-ut-gjenstandene-0-1-ryggsekk",
+};
+export const ALG_ALL = ALG_BANK.flatMap(c => c.items.map(it => ({ ...it, cat: c.cat, slug: SLUG_BEHOLDT[it.n] ?? algSlug(it.n) })));
 
 const STOTTE = "Støttestoff";
 const ALG_GROUPS = [

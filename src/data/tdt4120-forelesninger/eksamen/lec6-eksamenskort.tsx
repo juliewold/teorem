@@ -16,7 +16,7 @@ export const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", losn: "2021.aug.t
 
 export const EXAM_CARDS_PART_5 = [
   {
-    id: "e22d-3", lecture: 6, theme: 1, year: 2022, term: "19. desember 2022", oppg: 3,
+    id: "e22d-3", lecture: 6, theme: 3, year: 2022, term: "19. desember 2022", oppg: 3,
     title: "Memoisering og splitt og hersk", source: SRC_22D,
     text: ["Hvorfor er ikke memoisering nyttig når man bruker designmetoden splitt og hersk (divide and conquer)?"],
     ownOptions: true,
@@ -503,9 +503,10 @@ export const OVING_KORT_FOR_F6 = [
       { t: "8 staver av lengde 1.", ok: true }
     ],
     steps: [
-      "Hvis p2 + p4 > 6 · p1 og p2 + p4 > 2 · p3 og p4 > 2 · p2, kan ingen oppdeling med 6 staver av lengde 1, to av lengde 3, eller fire av lengde 2 være bedre.",
-      "Hver av de fire alternativene kan erstattes av en stav av lengde 2 og en av lengde 4, med høyere pris.",
-      "Oppdelingene 3 + 5 og 4 + 4 kan være optimale, så de kan ikke utelukkes. Svaret er [[green:de fire markerte]]."
+      "Fra n = 6 vet vi at 2 + 4 er strengt bedre enn 2 + 2 + 2, enn 3 + 3 og enn 1 + 1 + 1 + 1 + 1 + 1. Det gir p4 > 2 · p2, p2 + p4 > 2 · p3 og p2 + p4 > 6 · p1.",
+      "Fire staver av lengde 2 er dårligere enn 2 + 2 + 4, siden p4 > 2 · p2. Åtte staver av lengde 1 er dårligere enn 1 + 1 + 2 + 4, siden p2 + p4 > 6 · p1.",
+      "2 + 2 + 4 er dårligere enn 4 + 4, siden 2 · p4 > 2 · p2 + p4 er det samme som p4 > 2 · p2. Og 2 + 3 + 3 er dårligere enn 2 + 2 + 4, siden p2 + p4 > 2 · p3.",
+      "Oppdelingene 3 + 5 og 4 + 4 kan være optimale for noen priser, så de kan ikke utelukkes. Svaret er [[green:de fire markerte]]."
     ],
     thinking: ["Hvilke oppdelinger kan erstattes av 2 + 4 og få større pris?"],
     traps: [{ t: "1 stav av lengde 3 og 1 stav av lengde 5", why: "Den kan være optimal for noen priser, så den kan ikke utelukkes." }],

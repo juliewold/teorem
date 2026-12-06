@@ -31,6 +31,10 @@ export const VCOL6 = {
 // Indekser vises som piller, verdier som firkanter.
 export const INDEKS6 = { i: true, j: true };
 
+// Gjenstandene i ryggsekktemaet: blå, lilla og grønn i alle figurer og simuleringer. Oransje er aktiv celle eller steg.
+export const GJENSTAND6 = [VCOL6.i, VCOL6.key, VCOL6.r];
+export const GJENSTAND_MK6 = ["i", "key", "r"]; // nøkler til pilspissene i ArrowDefs
+
 // Pseudokode: samme farge som variabelpanelet.
 export const VCODE6 = {
   n: VCOL6.n, i: VCOL6.i, j: VCOL6.j, p: VCOL6.p, r: VCOL6.r, s: VCOL6.s, q: VCOL6.q, t: VCOL6.t,

@@ -336,7 +336,7 @@ export const HV = {
     f: ["Prisene er faste og summeres uten kuttekostnad."],
     s: ["Beregner samme lengde flere ganger. Lengde 2 nås for eksempel fra 4 både direkte og via 3. Memoisering deler svarene."]
   },
-  "Stavkapping med memoisering (FUNC′)": {
+  "Stavkapping med memoisering (CUT-ROD′)": {
     p: "Gitt prisene $p[1:n]$ og en stav på $n$, returner den største samlede prisen for en full oppdeling av staven.",
     h: "Bruk samme rekurrens som CUT-ROD. Slå opp lengden før løkka. Beregn og lagre maksimum ved bom. Lengde 0 returnerer 0.",
     k: "Alle rekursive kall har mindre lengde. Et svar lagres først etter at alle første biter er vurdert, så et oppslag gir samme optimale verdi som rekursjonen.",
@@ -371,19 +371,19 @@ export const HV = {
     f: ["Pilene må være beregnet for de samme sekvensene, med et optimalt valg i hver celle."],
     s: ["Henter én optimal sekvens fra tabellen uten å fylle den på nytt. Ulike valg ved lik verdi kan gi ulike optimale sekvenser."]
   },
-  "0-1 ryggsekk (Knapsack)": {
+  "0-1 ryggsekk (Knapsack′)": {
     p: "Gitt $n$ gjenstander med positive heltallsvekter og verdier, og positiv heltallskapasitet $W$, finn maksimal verdi for en delmengde med totalvekt høyst $W$. Knapsack′ returnerer verdien $K[n,W]$.",
     h: "$K[i,j]$ er beste verdi med de $i$ første og kapasitet $j$. Rad 0 er null. Uten gjenstand $i$ bruker du $K[i-1,j]$. Hvis den får plass, prøv også $v_i+K[i-1,j-w_i]$. Fyll radvis og behold maksimum.",
     k: "Enhver løsning tar med gjenstand $i$ eller utelater den. I begge tilfeller må resten være optimal for gjenværende kapasitet. Begge oppslag bruker forrige rad, så en gjenstand kan bare brukes én gang.",
     s: ["I eksemplet gir $K[2,5]=\\max(3,4+3)=7$; gjenstandene 1 og 2 får plass sammen.", "Bruker $\\Theta(nW)$ tabellplass for å gjøre alle delinstanser tilgjengelige. Tiden er pseudopolynomisk fordi $W$ kan være eksponentiell i sin bitlengde."]
   },
-  "Knapsack (rekursiv)": {
+  "Knapsack(n, W), rekursiv": {
     p: "Gitt positive heltallsvekter og verdier og kapasitet $W$, returner maksimal verdi for de $i$ første gjenstandene innenfor kapasiteten.",
     h: "Uten gjenstander er verdien 0. Prøv å utelate den siste. Hvis den får plass, prøv også å ta den med, trekk vekten fra kapasiteten og legg verdien til svaret for resten.",
     k: "Ta med og utelat dekker alle lovlige valg. Begge rekursive kall fjerner den siste gjenstanden fra videre vurdering, og en bedre rest ville gitt en bedre total.",
     s: ["Når flere valg når samme par $(i,j)$ kan svaret lagres. Memoisering beregner bare nådde par. Knapsack′ fyller hele tabellen."]
   },
-  "Hent ut gjenstandene (0-1 ryggsekk)": {
+  "Hent ut gjenstandene (HENT-UT)": {
     p: "Gitt en ferdig optimal verditabell $K$, vektene og kapasiteten, finn en delmengde som oppnår $K[n,W]$.",
     h: "Start ved $(n,W)$. Ved lik verdi som i cellen over kan gjenstanden utelates. Ellers ta den, trekk vekten fra kapasiteten og gå til forrige rad. I figuren går vi $(3,5)\\to(2,5)\\to(1,2)\\to(0,0)$.",
     k: "Ved lik verdi finnes en optimal løsning uten gjenstanden. Ved ulik verdi er med-valget bedre, og resten har verdien i den gjenværende kapasiteten på forrige rad.",

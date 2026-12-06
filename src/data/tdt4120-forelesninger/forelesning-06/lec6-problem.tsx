@@ -1,16 +1,19 @@
 // @ts-nocheck
 // Forelesning 6: problemfigurene. De vises før algoritmene, slik at det er klart hva vi prøver å løse.
 // Tallene er de samme som i simuleringene: stav 4 med priser 1, 5, 8, 9 (lysark 35), LCS for fotfeste og tresteg
-// (lysark 146–147), og ryggsekk med tre gjenstander og kapasitet 5.
+// (lysark 146–147), og ryggsekk med tre gjenstander og kapasitet 5 (samme farger som i resten av tema 5).
 import * as React from "react";
-import { VCOL6 } from "./lec6-farger";
+import { VCOL6, GJENSTAND6 } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
-import { Sim6 } from "./lec6-felles";
+import { Sekk, KW, KV, ENHET_H } from "./lec6-ryggsekk";
+const SEKK_B = 132;
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
 const NEI = "#dc2626";
+const SVG_STIL = { display: "block", maxWidth: "100%", height: "auto", overflow: "visible" };
+const tint = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
 
 // Pil mellom to sirkler, trimmet på radiusen. Brukes i grafene under.
 function Kant({ a, b, R = 22, col = "#64748b", dashed = false, marker = "grey" }) {
@@ -56,159 +59,29 @@ export function AvhengighetFig() {
   );
 }
 
-// LCS: rutenettet har 10 plasser. Der et tegn ikke er med, står et «–». Tallene er de samme som i tabellen (lec6-lcs.tsx).
-const LCS_X0 = 40, LCS_PITCH = 58, LCS_S = 46;
-const colX = (c) => LCS_X0 + c * LCS_PITCH;
-
-// En rad med tegn. Tegn i LCS er lilla, tegn som droppes er grå og stiplet.
-function TegnRad({ ord, cols, markert = [], dimmet = [], y, opacity = 1 }) {
-  return (
-    <g style={{ opacity, transition: "opacity 0.3s" }}>
-      {ord.split("").map((ch, k) => {
-        const m = markert.includes(k), d = dimmet.includes(k), x = colX(cols[k]);
-        return (
-          <g key={k}>
-            <rect x={x} y={y} width={LCS_S} height={LCS_S} rx={8} style={{ fill: m ? `color-mix(in srgb, ${VCOL6.c} 22%, transparent)` : SURF, stroke: m ? VCOL6.c : d ? "#94a3b8" : FG, strokeWidth: m ? 3 : 2, strokeDasharray: d ? "5 4" : undefined }} />
-            <text x={x + LCS_S / 2} y={y + 30} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: m ? VCOL6.c : d ? MUTED : FG }}>{ch}</text>
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-const gapTekst = (cols, y, opacity = 1) => cols.map(c => <text key={"g" + y + c} x={colX(c) + LCS_S / 2} y={y + 30} textAnchor="middle" style={{ fontSize: 26, fontWeight: 800, fill: MUTED, opacity }}>–</text>);
-const RAD = (n) => Array.from({ length: n }, (_, k) => k);
-
-// Steg for steg: fotfeste og tresteg, fra to ord til alignment der LCS-tegnene står i samme kolonner.
-const LCS_TREFF = [[2, 0], [4, 2], [5, 3], [6, 4], [7, 5]];
-export function SimLCSProblem() {
-  const Xi = LCS_TREFF.map(t => t[0]), Yi = LCS_TREFF.map(t => t[1]);
-  const steg = [
-    { s: 0, eq: "To ord: X = fotfeste og Y = tresteg", txt: "Vi vil finne den lengste delsekvensen som finnes i begge ordene. Tegnene må stå i samme rekkefølge." },
-    { s: 1, eq: "Felles tegn: t, e, s, t, e", txt: "Linjene binder sammen like tegn i samme rekkefølge. Det gir fem par." },
-    { s: 2, eq: "X: fotf–este–", txt: "Vi skriver ordene over hverandre og setter «–» der vi dropper et tegn. Grå tegn er ikke med." },
-    { s: 3, eq: "Y: ––t–resteg", txt: "Nederst er også Y med «–» der vi dropper et tegn. De like tegnene står i samme kolonner." },
-    { s: 4, eq: "LCS = teste: fem kolonner med like tegn", txt: "De markerte kolonnene gir delsekvensen «teste», lengde 5. Det er svaret i tabellen nederst i hjørnet." },
-  ].map(x => ({ ...x, vars: [] }));
-  return (
-    <Sim6 noCode steps={steg} title="LCS: alignment" figW={620} figH={220} maxScale={1.15} minYellow={80}
-      renderFigure={(st) => {
-        const s = st.s;
-        const yTop = 44, yBunn = 146;
-        const xCols = s < 2 ? RAD(8) : [0, 1, 2, 3, 5, 6, 7, 8];
-        const yCols = s < 3 ? RAD(7) : [2, 4, 5, 6, 7, 8, 9];
-        const xMarkert = s >= 1 ? Xi : [];
-        const xDimmet = s >= 2 ? [1, 3] : [];
-        const yMarkert = s >= 1 ? Yi : [];
-        const yDimmet = s >= 3 ? [1, 6] : [];
-        return (
-          <svg viewBox="0 0 620 220" width="620" height="220" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Alignment av fotfeste og tresteg, der LCS-tegnene er teste">
-            {s === 1 && Xi.map((i, k) => <line key={"l" + k} x1={colX(i) + LCS_S / 2} y1={yTop + LCS_S} x2={colX(Yi[k]) + LCS_S / 2} y2={yBunn} style={{ stroke: VCOL6.c, strokeWidth: 2.6 }} />)}
-            {s === 4 && [2, 5, 6, 7, 8].map(c => <rect key={"b" + c} x={colX(c) - 5} y={yTop - 12} width={LCS_S + 10} height={yBunn + LCS_S - yTop + 24} rx={12} style={{ fill: "none", stroke: VCOL6.c, strokeWidth: 2, strokeDasharray: "6 5" }} />)}
-            <TegnRad ord={X_ORD} cols={xCols} markert={xMarkert} dimmet={xDimmet} y={yTop} />
-            {s >= 2 && gapTekst([4, 9], yTop)}
-            <TegnRad ord={Y_ORD} cols={yCols} markert={yMarkert} dimmet={yDimmet} y={yBunn} opacity={s === 2 ? 0 : 1} />
-            {s >= 3 && gapTekst([0, 1, 3], yBunn)}
-          </svg>
-        );
-      }} />
-  );
-}
-const X_ORD = "fotfeste";
-const Y_ORD = "tresteg";
-
-// Ryggsekk: tre gjenstander, og alle mulige valg. Det beste valget er ikke alltid gyldig.
-const GJENSTANDER = [{ n: 1, w: 2, v: 3 }, { n: 2, w: 3, v: 4 }, { n: 3, w: 4, v: 5 }];
-const KAP = 5;
-const VALG = [
-  { navn: "ingen", ids: [], w: 0, v: 0 },
-  { navn: "1, 2", ids: [1, 2], w: 5, v: 7 },
-  { navn: "3", ids: [3], w: 4, v: 5 },
-  { navn: "1, 3", ids: [1, 3], w: 6, v: 8 },
-  { navn: "2, 3", ids: [2, 3], w: 7, v: 9 }
-];
+// Tre gjenstander, der høyden viser vekten. Gjenstand 1 og 2 ligger i ryggsekken: vekt 5 og verdi 7.
 export function RyggsekkProblemFig() {
-  const u = 100, x0 = 90, yBag = 142;
-  const tabY = 246, rad = 26;
+  const B = 324, sekkX = 470, sekkY = 90;
+  const blokker = KW.map((w, k) => ({ k, w, v: KV[k], x: 20 + k * 130 }));
   return (
-    <svg viewBox="0 0 680 414" width="680" height="414" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Ryggsekkproblemet med tre gjenstander og kapasitet 5, og alle valg">
-      {GJENSTANDER.map((g, k) => {
-        const x = 40 + k * 210;
+    <svg viewBox="0 0 700 392" width={700} height={392} style={SVG_STIL} role="img" aria-label="Tre gjenstander med vekt 2, 3 og 4 og verdi 3, 4 og 5. Ryggsekken har kapasitet 5, og gjenstand 1 og 2 ligger inni med vekt 5 og verdi 7.">
+      <text x={0} y={24} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Tre gjenstander, og en ryggsekk med kapasitet W = 5</text>
+      <text x={0} y={46} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>Høyden viser vekten. Navn, vekt og verdi står over hver gjenstand.</text>
+      <line x1={10} y1={B} x2={420} y2={B} style={{ stroke: "var(--line)", strokeWidth: 1.5 }} />
+      {blokker.map(b => {
+        const h = b.w * ENHET_H, top = B - h, col = GJENSTAND6[b.k];
         return (
-          <g key={g.n}>
-            <rect x={x} y={20} width={180} height={84} rx={12} style={{ fill: SURF, stroke: FG, strokeWidth: 2.2 }} />
-            <text x={x + 14} y={48} style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.i }}>Gjenstand {g.n}</text>
-            <text x={x + 14} y={74} style={{ fontSize: 16, fontWeight: 700, fill: FG }}>vekt {g.w}</text>
-            <text x={x + 14} y={96} style={{ fontSize: 16, fontWeight: 700, fill: FG }}>verdi {g.v}</text>
+          <g key={b.k}>
+            <rect x={b.x} y={top} width={110} height={h} rx={8} style={{ fill: tint(col, 18), stroke: col, strokeWidth: 2.8 }} />
+            <text x={b.x + 55} y={top - 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: col }}>{`Gjenstand ${b.k + 1}`}</text>
+            <text x={b.x + 55} y={top - 10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: FG }}>{`vekt ${b.w}, verdi ${b.v}`}</text>
           </g>
         );
       })}
-      <text x={x0} y={130} style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.W }}>Ryggsekken har kapasitet 5</text>
-      <rect x={x0} y={yBag} width={KAP * u} height={44} rx={10} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2.6 }} />
-      {[1, 2, 3, 4].map(t => <line key={t} x1={x0 + t * u} y1={yBag} x2={x0 + t * u} y2={yBag + 44} style={{ stroke: VCOL6.W, strokeWidth: 1.4, opacity: 0.6 }} />)}
-      {[0, 1, 2, 3, 4, 5].map(t => <text key={"t" + t} x={x0 + t * u} y={yBag + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>{t}</text>)}
-      <text x="20" y={tabY - 14} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Velg gjenstander med total vekt ≤ 5. Hva er største verdi?</text>
-      {["Valg", "Vekt", "Verdi", "Gyldig?"].map((h, k) => (
-        <text key={h} x={[40, 200, 330, 470][k]} y={tabY + 12} style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>{h}</text>
-      ))}
-      {VALG.map((r, k) => {
-        const y = tabY + 42 + k * rad;
-        const gyldig = r.w <= KAP;
-        const beste = r.navn === "1, 2";
-        return (
-          <g key={r.navn}>
-            {beste && <rect x="30" y={y - 17} width="620" height={rad} rx="6" style={{ fill: `color-mix(in srgb, ${VCOL6.r} 18%, transparent)` }} />}
-            <text x="40" y={y} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{r.navn}</text>
-            <text x="200" y={y} style={{ fontSize: 16, fontWeight: 700, fill: FG }}>{r.w}</text>
-            <text x="330" y={y} style={{ fontSize: 16, fontWeight: 700, fill: FG }}>{r.v}</text>
-            <text x="470" y={y} style={{ fontSize: 16, fontWeight: 800, fill: gyldig ? VCOL6.r : NEI }}>{gyldig ? (beste ? "ja, best" : "ja") : "nei, for tung"}</text>
-          </g>
-        );
-      })}
+      <text x={280} y={352} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{"Med 1 og 2: vekt 5 + 4 = 9"}</text>
+      <text x={280} y={370} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{"blir for tung, så 3 er ute."}</text>
+      <Sekk x={sekkX} y={sekkY} deler={[{ i: 1, w: KW[0], v: KV[0] }, { i: 2, w: KW[1], v: KV[1] }]} />
+      <text x={sekkX + SEKK_B / 2} y={B + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: FG }}>{"verdi 3 + 4 = 7"}</text>
     </svg>
-  );
-}
-
-// Optimal delstruktur (lysark 25–31): korteste vei 1 → 4 settes sammen av korteste delveier 1 → 2 og 2 → 4.
-// Den lengste enkle veien fra 1 til 2 og fra 2 til 4 bruker begge 3 og 4, og kan ikke settes sammen.
-const OD_NODER = { 1: [200, 60], 2: [460, 60], 3: [200, 220], 4: [460, 220] };
-const OD_KANTER = [[1, 2], [1, 3], [2, 4], [3, 4]];
-const OD_STEG = [
-  { s: 0, eq: "Korteste vei fra 1 til 4", txt: "Alle kanter er like lange. Vi teller antall kanter.", hi: [] },
-  { s: 1, eq: "Vi velger å gå innom 2: 1 → 2 → 4", txt: "Da må vi finne korteste vei fra 1 til 2, og korteste vei fra 2 til 4.", hi: [[1, 2, "j"], [2, 4, "j"]] },
-  { s: 2, eq: "Delproblemene: 1 → 2 har 1 kant, 2 → 4 har 1 kant", txt: "Hver delløsning er den korteste veien, så den er optimal.", hi: [[1, 2, "i"], [2, 4, "i"]] },
-  { s: 3, eq: "1 → 4 via 2: 1 + 1 = 2 kanter", txt: "Optimal delstruktur: den beste løsningen bygges av de beste delløsningene. Veien via 3 er like lang.", hi: [[1, 2, "j"], [2, 4, "j"]] },
-  { s: 4, eq: "Lengste enkle vei 1 → 2: 1 → 3 → 4 → 2 (3 kanter)", txt: "Den bruker 3 og 4.", hi: [[1, 3, "i"], [3, 4, "i"], [4, 2, "i"]] },
-  { s: 5, eq: "Lengste enkle vei 2 → 4: 2 → 1 → 3 → 4 (3 kanter)", txt: "Også denne bruker 3 og 4.", hi: [[2, 1, "i"], [1, 3, "i"], [3, 4, "i"]] },
-  { s: 6, eq: "Fungerer ikke: 1 → 2 og 2 → 4 bruker 3 og 4 to ganger", txt: "En lengste enkel vei kan ikke settes sammen av lengste delveier. Derfor finnes ingen optimal delstruktur her.", hi: [[1, 3, "x"], [3, 4, "x"]] },
-];
-export function SimOptDel() {
-  return (
-    <Sim6 noCode steps={OD_STEG.map(x => ({ ...x, vars: [] }))} title="Optimal delstruktur" figW={680} figH={290} maxScale={1.15} minYellow={96}
-      renderFigure={(st) => {
-        const farge = { j: VCOL6.j, i: VCOL6.i, x: NEI };
-        const hi = st.hi || [];
-        const finnes = (a, b) => hi.find(([p, q]) => (p === a && q === b) || (p === b && q === a));
-        return (
-          <svg viewBox="0 0 680 290" width="680" height="290" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Korteste vei 1 til 4 med optimal delstruktur, og lengste vei som ikke kan settes sammen">
-            <ArrowDefs />
-            {OD_KANTER.map(([a, b], k) => {
-              const [x1, y1] = OD_NODER[a], [x2, y2] = OD_NODER[b];
-              const h = finnes(a, b);
-              return <line key={"k" + k} x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: h ? farge[h[2]] : "#94a3b8", strokeWidth: h ? 7 : 2.4, strokeLinecap: "round", strokeDasharray: h ? undefined : "8 6" }} />;
-            })}
-            {Object.keys(OD_NODER).map(k => {
-              const [x, y] = OD_NODER[k];
-              return (
-                <g key={k}>
-                  <circle cx={x} cy={y} r={26} style={{ fill: SURF, stroke: FG, strokeWidth: 2.4 }} />
-                  <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: FG }}>{k}</text>
-                </g>
-              );
-            })}
-            {st.s === 0 && <text x="330" y="276" textAnchor="middle" style={{ fontSize: 16, fontWeight: 700, fill: MUTED }}>1 → 4</text>}
-          </svg>
-        );
-      }} />
   );
 }

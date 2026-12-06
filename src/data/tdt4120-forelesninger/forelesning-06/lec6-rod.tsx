@@ -4,9 +4,9 @@
 //  1. CUT-ROD: kalltreet, med valget «uten lagring» eller «med lagring» (cache). Samme kode og samme tall.
 //  2. Bottom-up: tabellen r fylles ut, og til slutt hentes bitene ut med s (CLRS 14.1).
 // Staven er tegnet som én bar med like cm. Et kutt deler baren i to, og regnestykket står under.
+// Farger: én farge per stavlengde (LCOL). Oransje er alltid den aktive delen av simuleringen.
 // Pseudokoden er lysarkenes: CUT-ROD (lysark 54–57), FUNC′ (344–347) brukt på CUT-ROD, BOTTOM-UP-CUT-ROD (298–302).
 import * as React from "react";
-import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Sim6 } from "./lec6-felles";
 import { VCOL6 } from "./lec6-farger";
 import { ArrowDefs } from "./lec6-figurer";
@@ -16,11 +16,12 @@ export const N = 4;
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
-const GREEN = VCOL6.r;
-const CUTCOL = VCOL6.i;
-const RESTCOL = VCOL6.n;
 
-// ---------- Pseudokode ----------
+// Én farge per stavlengde. Lengde 0 er grunntilfellet og står i skiferblått.
+export const LCOL = { 0: "var(--v-z)", 1: "var(--v-i)", 2: "var(--v-r)", 3: "var(--v-k)", 4: "var(--v-m)" };
+const tint = (c, p = 22) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
+
+// ---------- Pseudokode (n-feltet er markeringen i simuleringen, ln-feltet er linjenummeret) ----------
 export const REC_CODE = [
   { hdr: true, t: "CUT-ROD(p, n)" },
   { n: "1", ln: 1, t: "if n == 0" },
@@ -57,7 +58,8 @@ export const BU_CODE = [
   { n: "7", ln: 7, t: "  r[j] = q" },
   { n: "8", ln: 8, t: "return r[n]" }
 ];
-const EXTENDED_LINES = [
+// EXTENDED-BOTTOM-UP-CUT-ROD: samme som BOTTOM-UP, men s[j] settes der q oppdateres. Vises under rekonstruksjon.
+export const EXTENDED_LINES = [
   "let r[0 : n] and s[1 : n] be new arrays",
   "r[0] = 0",
   "for j = 1 to n",
@@ -69,7 +71,6 @@ const EXTENDED_LINES = [
   "  r[j] = q",
   "return r and s",
 ];
-
 export const PRINT_CODE = [
   { hdr: true, t: "PRINT-CUT-ROD-SOLUTION(p, n)" },
   { n: "p0", ln: 1, t: "(r, s) = EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" },
@@ -77,8 +78,6 @@ export const PRINT_CODE = [
   { n: "p2", ln: 3, t: "  print s[n]" },
   { n: "p3", ln: 4, t: "  n = n − s[n]" }
 ];
-// Bottom-up og utskrift vises i samme kodevindu: først BOTTOM-UP, så PRINT. Linjene i PRINT har id-er med p.
-const BU_PRINT_CODE = [...BU_CODE, ...PRINT_CODE];
 
 export const DESC = {
   n: "staven vi har igjen (cm)",
@@ -188,7 +187,8 @@ function lagSteg(memo) {
     } else if (e.type === "cand") {
       out.push({ mode: memo ? "memo" : "rec", tree: { ...states }, vals: { ...vals }, hitIds: [], skipped: [], cache: { ...cache }, active: e.id,
         stav: { n: e.n, i: e.i, rest: e.n - e.i, t: e.t, best: null, rv: e.rv },
-        line: 5, vars: [["n", e.n], ["i", e.i], ["t", e.t], ["q", e.q]],
+        // Linjen for kandidaten er «t = p[i] + …», som er linje 5 i CUT-ROD og linje 7 i CUT-ROD′.
+        line: memo ? 7 : 5, vars: [["n", e.n], ["i", e.i], ["t", e.t], ["q", e.q]],
         eq: `{{i:${e.i}}}: {{t:${e.t}}} = {{p:${P[e.i]}}} + {{r:${e.rv}}}`,
         txt: `Kutt {{i:${e.i}}} cm gir {{p:${P[e.i]}}} kr. Resten er verdt {{r:${e.rv}}} kr. Beste til nå: {{q:${e.q}}} kr.` });
     } else if (e.type === "ret") {
@@ -216,33 +216,34 @@ const REC_STEG = lagSteg(false);
 const MEMO_STEG = lagSteg(true);
 
 // ---------- Stavfiguren ----------
-// Staven er én bar med n like cm. Et kutt etter i cm deler baren. Under står prisen for den første biten.
-function Stav({ n, i = null, rest = null, t = null, best = null, rv = null, y = 300, unit = 58, x0 = 40 }) {
+// Staven er én bar med n like cm. Et kutt etter i cm deler baren. Første bit får fargen til lengde i, resten fargen til lengde n − i.
+function Stav({ n, i = null, rest = null, t = null, best = null, rv = null, y = 300, unit = 58, x0 = 40, labels = true }) {
   const cells = Array.from({ length: n }, (_, k) => k);
   const w = unit;
   const cutX = i !== null ? x0 + i * w : null;
+  const cA = i !== null ? LCOL[i] : null;
+  const cB = i !== null ? LCOL[rest] : null;
   return (
     <g>
       <text x={x0} y={y - 40} style={{ fontSize: 16, fontWeight: 900, fill: FG }}>Staven: {n} cm</text>
       {cells.map(k => {
-        const first = i !== null && k < i;
-        const col = first ? CUTCOL : RESTCOL;
+        const col = i === null ? FG : k < i ? cA : cB;
         return (
-          <rect key={k} x={x0 + k * w} y={y} width={w} height={44} style={{ fill: first ? "color-mix(in srgb, var(--v-i) 24%, transparent)" : "color-mix(in srgb, var(--v-z) 16%, transparent)", stroke: i === null ? FG : col, strokeWidth: 2.4 }} />
+          <rect key={k} x={x0 + k * w} y={y} width={w} height={44} style={{ fill: i === null ? SURF : tint(col, 24), stroke: col, strokeWidth: 2.4 }} />
         );
       })}
-      {i !== null && <line x1={cutX} y1={y - 12} x2={cutX} y2={y + 56} style={{ stroke: CUTCOL, strokeWidth: 3, strokeDasharray: "6 4" }} />}
-      {i !== null && <text x={x0 + (i * w) / 2} y={y - 12} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: CUTCOL }}>{i} cm</text>}
-      {i !== null && rest > 0 && <text x={x0 + i * w + 8} y={y - 12} textAnchor="start" style={{ fontSize: 15, fontWeight: 900, fill: RESTCOL }}>{rest} cm igjen</text>}
-      {i !== null && <text x={x0 + i * w - 4} y={y + 72} textAnchor="end" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.p }}>p[{i}] = {P[i]} kr</text>}
-      {i !== null && rv !== null && rest > 0 && <text x={x0 + i * w + 4} y={y + 72} textAnchor="start" style={{ fontSize: 15, fontWeight: 900, fill: GREEN }}>r[{rest}] = {rv} kr</text>}
+      {i !== null && i < n && <line x1={cutX} y1={y - 12} x2={cutX} y2={y + 56} style={{ stroke: FG, strokeWidth: 3, strokeDasharray: "6 4" }} />}
+      {i !== null && <text x={x0 + (i * w) / 2} y={y - 12} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: cA }}>{i} cm</text>}
+      {i !== null && rest > 0 && <text x={x0 + i * w + 8} y={y - 12} textAnchor="start" style={{ fontSize: 15, fontWeight: 900, fill: cB }}>{rest} cm igjen</text>}
+      {labels && i !== null && <text x={x0 + i * w - 4} y={y + 72} textAnchor="end" style={{ fontSize: 15, fontWeight: 900, fill: cA }}>p[{i}] = {P[i]} kr</text>}
+      {labels && i !== null && rv !== null && rest > 0 && <text x={x0 + i * w + 4} y={y + 72} textAnchor="start" style={{ fontSize: 15, fontWeight: 900, fill: cB }}>r[{rest}] = {rv} kr</text>}
       {t !== null && i !== null && <text x={x0 + n * w + 14} y={y + 26} style={{ fontSize: 16, fontWeight: 900, fill: VCOL6.t }}>t = {t}</text>}
-      {best !== null && i === null && <text x={x0 + n * w + 14} y={y + 26} style={{ fontSize: 16, fontWeight: 900, fill: GREEN }}>beste: {best} cm</text>}
+      {best !== null && i === null && <text x={x0 + n * w + 14} y={y + 26} style={{ fontSize: 16, fontWeight: 900, fill: VCOL6.r }}>beste: {best} cm</text>}
     </g>
   );
 }
 
-// Kalltreet, og staven nederst. Aktiv node er oransje. Verdier vises med grønn tekst.
+// Kalltreet, og staven nederst. Aktiv node er oransje. Hver node har fargen til sin stavlengde.
 function TreFig({ st }) {
   const byId = {};
   TREE.forEach(nd => { byId[nd.id] = nd; });
@@ -261,13 +262,13 @@ function TreFig({ st }) {
         const hit = st.hitIds.includes(nd.id);
         const off = s === undefined && !hit;
         const isAct = st.active === nd.id;
-        const col = isAct ? VCOL6.j : nd.n === 0 ? VCOL6.q : VCOL6.n;
+        const col = isAct ? VCOL6.j : LCOL[nd.n];
         const v = st.vals[nd.id];
         return (
           <g key={nd.id} style={{ opacity: off ? 0.35 : 1 }}>
-            <circle cx={nd.x} cy={nd.y} r={RR} style={{ fill: isAct ? "color-mix(in srgb, var(--v-j) 24%, transparent)" : hit ? "transparent" : SURF, stroke: col, strokeWidth: isAct || hit ? 3.2 : 2, strokeDasharray: hit || off ? "4 3" : undefined }} />
+            <circle cx={nd.x} cy={nd.y} r={RR} style={{ fill: isAct ? tint(VCOL6.j, 24) : hit ? "transparent" : SURF, stroke: col, strokeWidth: isAct || hit ? 3.2 : 2, strokeDasharray: hit || off ? "4 3" : undefined }} />
             <text x={nd.x} y={nd.y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: col }}>{nd.n}</text>
-            {v !== undefined && <text x={nd.x + RR + 3} y={nd.y + 5} style={{ fontSize: 13, fontWeight: 900, fill: GREEN }}>{v}</text>}
+            {v !== undefined && <text x={nd.x + RR + 3} y={nd.y + 5} style={{ fontSize: 13, fontWeight: 900, fill: LCOL[nd.n] }}>{v}</text>}
             {hit && <text x={nd.x} y={nd.y + RR + 13} textAnchor="middle" style={{ fontSize: 12, fontWeight: 800, fill: VCOL6.b }}>slå opp</text>}
           </g>
         );
@@ -278,9 +279,9 @@ function TreFig({ st }) {
           <text x={602} y={82} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.key }}>cache</text>
           {Object.keys(cache).map(Number).sort((a, b) => a - b).map((k, idx) => (
             <g key={k}>
-              <text x={550} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.key }}>n={k}</text>
+              <text x={550} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: LCOL[k] }}>n={k}</text>
               <text x={590} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: FG }}>→</text>
-              <text x={625} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: GREEN }}>{cache[k]} kr</text>
+              <text x={625} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: LCOL[k] }}>{cache[k]} kr</text>
             </g>
           ))}
         </g>
@@ -291,69 +292,139 @@ function TreFig({ st }) {
 }
 
 // ---------- Bottom-up og utskrift ----------
+// Hvert steg har cmp: kildeverdiene p[i] og r[j − i], kandidaten t, og sammenligningen med q før oppdateringen.
 function buSteg() {
   const out = [];
   const r = [0, undefined, undefined, undefined, undefined];
   const sArr = [undefined, undefined, undefined, undefined, undefined];
-  out.push({ phase: "bu", r: [...r], s: [...sArr], cur: null, src: null, stav: { n: 0, i: null }, line: 2, vars: [], eq: "r[0] = 0", txt: "En stav på 0 cm er verdt 0 kr." });
+  out.push({ phase: "bu", r: [undefined, undefined, undefined, undefined, undefined], s: [...sArr], cur: null, src: null, stav: { n: 0, i: null }, cmp: null, line: 1, vars: [], eq: `r[0 : ${N}]`, txt: `Vi lager tabellen r med plass til lengdene 0 til ${N}.` });
+  out.push({ phase: "bu", r: [...r], s: [...sArr], cur: null, src: null, stav: { n: 0, i: null }, cmp: null, line: 2, vars: [], eq: "r[0] = 0", txt: "En stav på 0 cm er verdt 0 kr." });
   for (let j = 1; j <= N; j++) {
     let q = -Infinity, arg = 0;
-    out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: null }, line: 4, vars: [["j", j], ["q", "−∞"]], eq: `[[j:j]] = {{j:${j}}}: vi regner ut r[{{j:${j}}}]`, txt: `Staven er {{j:${j}}} cm. Vi prøver alle kutt {{i:1}} til {{i:${j}}}.` });
+    out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: null }, cmp: null, line: 4, vars: [["j", j], ["q", "−∞"]], eq: `[[j:j]] = {{j:${j}}}: vi regner ut r[{{j:${j}}}]`, txt: `Staven er {{j:${j}}} cm. Vi prøver alle kutt {{i:1}} til {{i:${j}}}.` });
     for (let i = 1; i <= j; i++) {
       const t = P[i] + r[j - i];
-      if (t > q) { q = t; arg = i; }
-      out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: j - i, stav: { n: j, i, rest: j - i, rv: r[j - i], t }, line: 6, vars: [["j", j], ["i", i], ["t", t], ["q", q]],
+      const qFor = q;
+      const ja = t > qFor;
+      if (ja) { q = t; arg = i; }
+      out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: j - i, stav: { n: j, i, rest: j - i, rv: r[j - i], t }, line: 6,
+        cmp: { kind: "cand", i, p: P[i], rest: j - i, rv: r[j - i], t, qFor, ja, q },
+        vars: [["j", j], ["i", i], ["t", t], ["q", q]],
         eq: `{{i:${i}}}: {{t:${t}}} = {{p:${P[i]}}} + {{r:${r[j - i]}}}`,
         txt: `Kutt {{i:${i}}} cm gir {{p:${P[i]}}} kr. Resten er verdt {{r:${r[j - i]}}} kr. Beste til nå: {{q:${q}}} kr.` });
     }
     r[j] = q; sArr[j] = arg;
-    out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: arg, rest: j - arg, rv: r[j - arg], t: q, best: arg }, line: 7, vars: [["j", j], ["q", q], ["i", arg]],
+    out.push({ phase: "bu", r: [...r], s: [...sArr], cur: j, src: null, stav: { n: j, i: arg, rest: j - arg, rv: r[j - arg], t: q, best: arg }, cmp: { kind: "store", j, q, arg }, line: 7, vars: [["j", j], ["q", q], ["i", arg]],
       eq: `[[r:r]][{{j:${j}}}] = {{r:${q}}}`, txt: `Vi lagrer den beste prisen for {{j:${j}}} cm: {{r:${q}}} kr.` });
   }
-  out.push({ phase: "bu", r: [...r], cur: N, src: null, stav: { n: N, i: sArr[N], best: sArr[N] }, line: 8, vars: [["n", N]], eq: `return r[${N}] = ${r[N]}`, txt: "Returner den beste prisen for hele staven." });
+  out.push({ phase: "bu", r: [...r], s: [...sArr], cur: N, src: null, stav: { n: N, i: sArr[N], rest: N - sArr[N], rv: r[N - sArr[N]], t: r[N], best: sArr[N] }, cmp: { kind: "ret", n: N, q: r[N] }, line: 8, vars: [["n", N]], eq: `return r[${N}] = ${r[N]}`, txt: "Returner den beste prisen for hele staven." });
   const bits = [];
   let n = N;
-  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [], n, line: "p0", vars: [["n", n]], eq: `Utskrift: {{n:${n}}}`, txt: "Tabellene r og s er beregnet. Vi bruker s til å hente ut bitene fra hele staven." });
+  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [], n, cmp: null, line: "p0", vars: [["n", n]], eq: `Utskrift: {{n:${n}}}`, txt: "Tabellene r og s er beregnet. Vi bruker s til å hente ut bitene fra hele staven." });
   while (n > 0) {
     const b = sArr[n];
     bits.push(b);
-    out.push({ phase: "print", r: [...r], s: [...sArr], cur: n, bits: [...bits], n, line: "p2", vars: [["n", n], ["s", b]], eq: `[[s:s]][{{n:${n}}}] = {{s:${b}}}`, txt: `Første bit er {{s:${b}}} cm. Den skrives ut.` });
+    out.push({ phase: "print", r: [...r], s: [...sArr], cur: n, bits: [...bits], n, cmp: null, line: "p2", vars: [["n", n], ["s", b]], eq: `[[s:s]][{{n:${n}}}] = {{s:${b}}}`, txt: `Første bit er {{s:${b}}} cm. Den skrives ut.` });
     n = n - b;
-    out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n, line: "p3", vars: [["n", n]], eq: `{{n:${n + b}}} − {{s:${b}}} = {{n:${n}}}`, txt: n > 0 ? `Igjen er ${n} cm.` : "Ingen rest. Ferdig." });
+    out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n, cmp: null, line: "p3", vars: [["n", n]], eq: `{{n:${n + b}}} − {{s:${b}}} = {{n:${n}}}`, txt: n > 0 ? `Igjen er ${n} cm.` : "Ingen rest. Ferdig." });
   }
-  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n: 0, line: null, vars: [], eq: `${bits.join(" + ")} cm: {{r:${r[N]}}} kr`, txt: `Prisene er ${bits.map(b => P[b]).join(" + ")} = ${r[N]} kr.` });
+  out.push({ phase: "print", r: [...r], s: [...sArr], cur: null, bits: [...bits], n: 0, cmp: null, line: null, vars: [], eq: `${bits.join(" + ")} cm: {{r:${r[N]}}} kr`, txt: `Prisene er ${bits.map(b => P[b]).join(" + ")} = ${r[N]} kr.` });
   return out;
 }
 const BU = buSteg();
 
+// Pilespisser i samme farge som stavlengden. Id-en blir «<id>-1» … «<id>-4».
+export function LenMarkers({ id }) {
+  return (
+    <defs>
+      {[1, 2, 3, 4].map(k => (
+        <marker key={k} id={id + "-" + k} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" style={{ fill: LCOL[k] }} />
+        </marker>
+      ))}
+    </defs>
+  );
+}
+
+// Bottom-up viser tabellene p og r. Utskriften viser r og s. Hver r[j] har fargen til lengden j, og hver s[j] har fargen til første bit.
 function BuFig({ st }) {
-  const left = 52, pitch = 118, sz = 62, top = 84;
+  const left = 92, pitch = 112, sz = 60, rTop = 44, sTop = 156;
   const xOf = (k) => left + k * pitch;
   const isPrint = st.phase === "print";
   const sa = st.stav || {};
+  const cmp = st.cmp;
   return (
-    <svg viewBox="0 0 700 340" width="700" height="340" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Bottom-up for stavkapping">
-      <ArrowDefs />
-      <text x={left} y={24} style={{ fontSize: 15, fontWeight: 900, fill: MUTED }}>r[j] = beste pris for en stav på j cm</text>
+    <svg viewBox="0 0 700 390" width="700" height="390" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Tabellene r og s for bottom-up og utskrift">
+      <LenMarkers id="bu-arr" />
+      <text x={78} y={rTop + sz / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 900, fill: FG }}>r</text>
+      <text x={78} y={sTop + sz / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 900, fill: FG }}>{isPrint ? "s" : "p"}</text>
       {[0, 1, 2, 3, 4].map(k => {
         const v = st.r[k];
-        const cur = st.cur === k;
+        const cur = st.cur === k && !isPrint;
         const src = st.src === k;
+        const c = LCOL[k];
+        const known = v !== undefined;
         return (
-          <g key={k}>
-            <rect x={xOf(k)} y={top} width={sz} height={sz} rx={10} style={{ fill: cur ? "color-mix(in srgb, var(--v-j) 22%, transparent)" : src ? "color-mix(in srgb, var(--v-r) 20%, transparent)" : SURF, stroke: cur ? VCOL6.j : src ? GREEN : v === undefined ? "#94a3b8" : FG, strokeWidth: cur || src ? 3.4 : 2.2, strokeDasharray: v === undefined && !cur ? "5 4" : undefined }} />
-            <text x={xOf(k) + sz / 2} y={top + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 900, fill: cur ? VCOL6.j : src ? GREEN : FG }}>{v === undefined ? (cur ? "?" : "") : v}</text>
-            <circle cx={xOf(k) + sz / 2} cy={top + sz + 22} r={13} style={{ fill: SURF, stroke: FG, strokeWidth: 2 }} />
-            <text x={xOf(k) + sz / 2} y={top + sz + 27} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: FG }}>{k}</text>
+          <g key={"r" + k}>
+            <rect x={xOf(k)} y={rTop} width={sz} height={sz} rx={10} style={{ fill: cur ? tint(VCOL6.j, 24) : src ? tint(c, 24) : known ? SURF : "transparent", stroke: cur ? VCOL6.j : known || src ? c : "#94a3b8", strokeWidth: cur || src ? 3.4 : 2.2, strokeDasharray: known || cur || src ? undefined : "5 4" }} />
+            <text x={xOf(k) + sz / 2} y={rTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 900, fill: cur ? VCOL6.j : known || src ? c : MUTED }}>{known ? v : (cur ? "?" : "")}</text>
+            <circle cx={xOf(k) + sz / 2} cy={rTop + sz + 20} r={12} style={{ fill: SURF, stroke: FG, strokeWidth: 2 }} />
+            <text x={xOf(k) + sz / 2} y={rTop + sz + 25} textAnchor="middle" style={{ fontSize: 14, fontWeight: 900, fill: FG }}>{k}</text>
+          </g>
+        );
+      })}
+      {isPrint && [0, 1, 2, 3, 4].map(k => {
+        const sv = st.s ? st.s[k] : undefined;
+        const known = sv !== undefined && sv !== null;
+        const cur = isPrint && st.cur === k;
+        const c = known ? LCOL[sv] : "#94a3b8";
+        return (
+          <g key={"s" + k}>
+            <rect x={xOf(k)} y={sTop} width={sz} height={sz} rx={10} style={{ fill: cur ? tint(VCOL6.j, 24) : known ? tint(c, 22) : "transparent", stroke: cur ? VCOL6.j : c, strokeWidth: cur ? 3.4 : 2.2, strokeDasharray: known || cur ? undefined : "5 4" }} />
+            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 900, fill: cur ? VCOL6.j : known ? c : MUTED }}>{known ? sv : ""}</text>
+          </g>
+        );
+      })}
+      {!isPrint && [0, 1, 2, 3, 4].map(k => {
+        // Prisene p[1…4]. Under bottom-up er p[i] kildeverdien i det aktive kandidatvalget, og den markeres.
+        const known = k > 0;
+        const kandidat = cmp !== null && cmp.kind === "cand" && cmp.i === k;
+        const c = LCOL[k];
+        return (
+          <g key={"p" + k}>
+            <rect x={xOf(k)} y={sTop} width={sz} height={sz} rx={10} style={{ fill: kandidat ? tint(c, 24) : known ? SURF : "transparent", stroke: known ? c : "#94a3b8", strokeWidth: kandidat ? 3.4 : 2.2, strokeDasharray: known ? undefined : "5 4" }} />
+            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 900, fill: known ? c : MUTED }}>{known ? P[k] : "–"}</text>
           </g>
         );
       })}
       {!isPrint && st.src !== null && st.src !== undefined && (
-        <path d={`M${xOf(st.src) + sz / 2},${top - 4} Q${(xOf(st.src) + xOf(st.cur)) / 2 + sz / 2},${top - 60} ${xOf(st.cur) + sz / 2},${top - 4}`} style={{ fill: "none", stroke: CUTCOL, strokeWidth: 3 }} markerEnd={`url(#ah6-i)`} />
+        <path d={`M${xOf(st.src) + sz / 2},${rTop - 4} Q${(xOf(st.src) + xOf(st.cur)) / 2 + sz / 2},${rTop - 34} ${xOf(st.cur) + sz / 2},${rTop - 4}`} style={{ fill: "none", stroke: LCOL[st.cur - st.src], strokeWidth: 3 }} markerEnd={`url(#bu-arr-${st.cur - st.src})`} />
       )}
-      {!isPrint && sa.n > 0 && <Stav n={sa.n} i={sa.i} rest={sa.rest} t={sa.t} best={sa.best} rv={sa.rv} y={248} unit={Math.min(58, Math.floor(480 / Math.max(sa.n, 1)))} x0={40} />}
-      {isPrint && <text x={40} y={236} style={{ fontSize: 18, fontWeight: 900, fill: FG }}>Utskrift: {st.bits.length ? st.bits.map(b => `${b} cm`).join(" + ") : "–"}</text>}
-      {isPrint && <text x={40} y={266} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>{st.bits.length ? `Til sammen ${st.bits.reduce((a, b) => a + P[b], 0)} kr` : ""}</text>}
+      {!isPrint && sa.n > 0 && <Stav n={sa.n} i={sa.i} rest={sa.rest} best={sa.best} rv={sa.rv} y={282} unit={Math.min(58, Math.floor(480 / sa.n))} x0={left} labels={false} />}
+      {isPrint && <text x={left} y={sTop + sz + 34} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>n = {st.n}</text>}
+      {cmp && cmp.kind === "cand" && (
+        <g>
+          <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.i] }}>{`p[${cmp.i}] = ${cmp.p} kr`}</text>
+          <text x={360} y={324} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.rest] }}>{`r[${cmp.rest}] = ${cmp.rv} kr`}</text>
+          <text x={360} y={348} style={{ fontSize: 18, fontWeight: 900, fill: VCOL6.t }}>{`t = ${cmp.p} + ${cmp.rv} = ${cmp.t} kr`}</text>
+          <text x={360} y={372} style={{ fontSize: 18, fontWeight: 900, fill: FG }}>{`${cmp.t} > ${cmp.qFor === -Infinity ? "−∞" : cmp.qFor}? ${cmp.ja ? `ja, q blir ${cmp.t}` : `nei, q er fortsatt ${cmp.qFor}`}`}</text>
+        </g>
+      )}
+      {cmp && cmp.kind === "store" && (
+        <g>
+          <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.j] }}>{`r[${cmp.j}] = ${cmp.q} kr`}</text>
+          <text x={360} y={324} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>{`Første bit i beste løsning: ${cmp.arg} cm`}</text>
+        </g>
+      )}
+      {cmp && cmp.kind === "ret" && (
+        <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.n] }}>{`Svar: r[${cmp.n}] = ${cmp.q} kr`}</text>
+      )}
+      {isPrint && (
+        <g>
+          <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: FG }}>{st.bits.length ? `Utskrift: ${st.bits.map(b => `${b} cm`).join(" + ")}` : "Utskrift: –"}</text>
+          <text x={360} y={324} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>{st.bits.length ? `Til sammen ${st.bits.reduce((a, b) => a + P[b], 0)} kr` : ""}</text>
+        </g>
+      )}
     </svg>
   );
 }
@@ -388,18 +459,69 @@ export function SimRodMemo({ fixed = false }: { fixed?: boolean } = {}) {
 export function SimRodBottomUp() {
   return (
     <Sim6 steps={BU.filter(s => s.phase === "bu")} code={BU_CODE} title="BOTTOM-UP-CUT-ROD(p, n)" renderFigure={(st) => <BuFig st={st} />}
-      figW={700} figH={340} maxScale={1.15} minYellow={96} desc={DESC} />
+      figW={700} figH={390} maxScale={1.15} minYellow={96} desc={DESC} />
   );
 }
 export function SimRodPrint() {
   return (
-    <div>
-      <Sim6 steps={BU.filter(s => s.phase === "print")} code={PRINT_CODE} title="PRINT-CUT-ROD-SOLUTION(p, n)" renderFigure={(st) => <BuFig st={st} />}
-        figW={700} figH={340} maxScale={1.15} minYellow={96} desc={DESC} />
-      <details>
-        <summary>Hvordan bygges tabellen s?</summary>
-        <PseudoBlock title="EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" lines={EXTENDED_LINES} />
-      </details>
+    <Sim6 steps={BU.filter(s => s.phase === "print")} code={PRINT_CODE} title="PRINT-CUT-ROD-SOLUTION(p, n)" renderFigure={(st) => <BuFig st={st} />}
+      figW={700} figH={390} maxScale={1.15} minYellow={96} desc={DESC} />
+  );
+}
+
+// ---------- Statisk sammenligning: samme kalltre, med og uten memoisering ----------
+// Posisjonene settes av dybden og av rekkefølgen på bladene. Bare kall som faktisk gjøres, tegnes.
+function plasserTre(inkl, w, h) {
+  const bladene = [...inkl].filter(id => !TREE[id].kids.some(k => inkl.has(k))).sort((a, b) => a - b);
+  const pos = {};
+  const place = (id) => {
+    const barn = TREE[id].kids.filter(k => inkl.has(k));
+    if (barn.length === 0) pos[id] = { x: 22 + bladene.indexOf(id) * ((w - 44) / Math.max(1, bladene.length - 1)) };
+    else { barn.forEach(place); pos[id] = { x: barn.reduce((a, k) => a + pos[k].x, 0) / barn.length }; }
+    pos[id].y = 24 + TREE[id].depth * ((h - 48) / N);
+  };
+  place(0);
+  return pos;
+}
+
+function MiniTre({ inkl, w = 360, h = 230, stiplet = new Set(), aria }) {
+  const pos = plasserTre(inkl, w, h);
+  const ids = [...inkl];
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} width={w} height={h} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label={aria}>
+      {ids.filter(id => TREE[id].parent !== null && inkl.has(TREE[id].parent)).map(id => (
+        <line key={"e" + id} x1={pos[TREE[id].parent].x} y1={pos[TREE[id].parent].y + 13} x2={pos[id].x} y2={pos[id].y - 13} style={{ stroke: "#94a3b8", strokeWidth: 1.6 }} />
+      ))}
+      {ids.map(id => {
+        const c = LCOL[TREE[id].n];
+        return (
+          <g key={"n" + id}>
+            <circle cx={pos[id].x} cy={pos[id].y} r={13} style={{ fill: stiplet.has(id) ? "transparent" : SURF, stroke: c, strokeWidth: 2.2, strokeDasharray: stiplet.has(id) ? "4 3" : undefined }} />
+            <text x={pos[id].x} y={pos[id].y + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: c }}>{TREE[id].n}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// Vanlig rekursjon: alle kall. Memoisering: kallene som regner ut svaret er faste, og gjenbruk er stiplet.
+export function RekMemoFig() {
+  const sist = MEMO_STEG[MEMO_STEG.length - 1];
+  const gjort = new Set(sist.called || Object.keys(sist.tree).map(Number));
+  const treff = new Set(sist.hitIds);
+  const nyeBeregninger = [...gjort].filter(id => !treff.has(id)).length;
+  const alle = new Set(TREE.map(nd => nd.id));
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16, margin: "8px 0" }}>
+      <figure style={{ margin: 0 }}>
+        <MiniTre inkl={alle} aria="Vanlig rekursjon: kalltreet for stav på 4 cm" />
+        <figcaption style={{ fontSize: 17, lineHeight: 1.5, marginTop: 4 }}><b>Vanlig rekursjon:</b> {TREE.length} kall. Samme lengde kommer igjen og regnes ut på nytt.</figcaption>
+      </figure>
+      <figure style={{ margin: 0 }}>
+        <MiniTre inkl={gjort} stiplet={treff} aria="Memoisering: kalltreet for stav på 4 cm med lagrede svar" />
+        <figcaption style={{ fontSize: 17, lineHeight: 1.5, marginTop: 4 }}><b>Memoisering:</b> {nyeBeregninger} nye beregninger. De stiplete kallene slår opp et lagret svar.</figcaption>
+      </figure>
     </div>
   );
 }

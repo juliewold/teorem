@@ -102,7 +102,7 @@ export const LAERINGSMAL_PER_FORELESNING: Record<string, Laeringsmal[]> = {
   { kode: "E6", tekst: "Vite at det finnes søketrær med garantert høyde på Θ(lg n)", temaer: [2] },
   ],
   "6": [
-  { kode: "F1", tekst: "Forstå ideen om en delinstansgraf", prio: true, temaer: [2, 3] },
+  { kode: "F1", tekst: "Forstå ideen om en delinstansgraf", prio: true, temaer: [1, 2, 3] },
   { kode: "F2", tekst: "Forstå designmetoden dynamisk programmering", prio: true, temaer: [3, 7] },
   { kode: "F3", tekst: "Forstå løsning ved memoisering (top-down)", prio: true, temaer: [2, 3] },
   { kode: "F4", tekst: "Forstå løsning ved iterasjon (bottom-up)", temaer: [2, 3] },

@@ -222,22 +222,3 @@ export function OptDelFig() {
   );
 }
 
-// Statisk figur: ryggsekken har tid Θ(nW), men W er bare ett tall. W = 1000 krever 10 bits.
-export function BitsFig() {
-  const bits = "1111101000".split("");
-  return (
-    <svg viewBox="0 0 680 230" width="680" height="230" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Kapasiteten W = 1000 skrevet med 10 bit">
-      <text x="20" y="34" style={{ fontSize: 18, fontWeight: 800, fill: FG }}>Inputen: W = 1000 skrevet i binært</text>
-      {bits.map((b, k) => (
-        <g key={k}>
-          <rect x={20 + k * 44} y={50} width={38} height={38} rx={8} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2.2 }} />
-          <text x={39 + k * 44} y={77} textAnchor="middle" style={{ fontSize: 20, fontWeight: 800, fill: VCOL6.W }}>{b}</text>
-        </g>
-      ))}
-      <text x="20" y="118" style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.W }}>10 bit: lengden på inputen vokser som lg W</text>
-      <text x="20" y="150" style={{ fontSize: 18, fontWeight: 800, fill: FG }}>Tabellen K har W + 1 = 1001 kolonner.</text>
-      <rect x="20" y="168" width="640" height="18" rx="9" style={{ fill: VCOL6.K, opacity: 0.55 }} />
-      <text x="20" y="214" style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>Tabellen vokser med W, altså eksponentielt med antall bit.</text>
-    </svg>
-  );
-}

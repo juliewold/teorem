@@ -418,7 +418,7 @@ const P = {
       <Tx x={4} y={108} t="gult: delinstansen regnes flere ganger" c={C.am} size={9} />
     </Svg>
   ),
-  "Stavkapping med memoisering (FUNC′)": () => (
+  "Stavkapping med memoisering (CUT-ROD′)": () => (
     <Svg label="Memoisering: cache for stavlengder">
       <Tx x={6} y={24} t="lengde j" c={C.mu} size={10} />
       <Arr x={6} y={30} vals={["0", "1", "5", "8", "10"]} s={34} gap={4} m={{ 2: C.am }} lab={{ 2: "slått opp" }} />
@@ -456,7 +456,7 @@ const P = {
       <Tx x={4} y={108} t="diagonal: tegnet er med · opp/venstre: dropp" c={C.mu} size={8} w={400} />
     </Svg>
   ),
-  "0-1 ryggsekk (Knapsack)": () => (
+  "0-1 ryggsekk (Knapsack′)": () => (
     <Svg label="Ryggsekktabell">
       <Grid x={34} y={6} cw={30} ch={20} rows={[["0", "0", "0", "0", "0", "0"], ["0", "1", "1", "1", "1", "1"], ["0", "1", "1", "4", "5", "5"], ["0", "1", "1", "4", "5", "6"]]} m={{ "3,5": C.hl }} />
       <Tx x={4} y={100} t="K[i, j]: beste verdi med i gjenstander" c={C.mu} size={8} w={400} />
