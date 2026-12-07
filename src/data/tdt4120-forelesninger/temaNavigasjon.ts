@@ -16,3 +16,9 @@ export function temaIndex(themes: ReadonlyArray<TemaRef>, id: number): number {
 export function progressKey(tema: TemaRef): string {
   return String(tema.progressId ?? tema.id);
 }
+
+// Visningsnummeret til et tema: plassen blant de nummererte temaene i rekkefølgen. Øving og eksamensrepetisjon har
+// ingen nummer. Adressen og progresjonen bruker fortsatt tema-ID-en, så nummeret kan avvike fra ID-en.
+export function temaNummer(themes: ReadonlyArray<TemaRef & { numbered?: boolean }>, tema: TemaRef): number {
+  return themes.filter(item => item.numbered !== false).indexOf(tema) + 1;
+}

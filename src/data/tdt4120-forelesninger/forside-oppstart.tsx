@@ -6,7 +6,7 @@ import { LectureTopicProgress, LectureTopicLink } from "../../components/progres
 import { useLectureTopicProgress } from "../../components/progress/LectureTopicProgress/useLectureTopicProgress";
 import { useLocation } from "react-router-dom";
 import { FL_BASE } from "./routes";
-import { progressKey, temaIndex } from "./temaNavigasjon";
+import { progressKey, temaIndex, temaNummer } from "./temaNavigasjon";
 import { getLectures } from "./registry";
 import { mathifyRoot } from "./shared/felles-komponenter";
 import { ExamBank } from "./eksamen/eksamensbank";
@@ -73,7 +73,7 @@ function LectureCard({ lec, color, open, onToggle }) {
           <li><a href={base}>Oversikt og læringsmål</a></li>
           {themes.map(t => (
             <li key={t.id}>
-              <a href={base + "/" + t.id}>{t.numbered === false ? t.title : t.id + ". " + t.title}</a>
+              <a href={base + "/" + t.id}>{t.numbered === false ? t.title : temaNummer(themes, t) + ". " + t.title}</a>
             </li>
           ))}
         </ul>
@@ -234,12 +234,12 @@ function LectureWithProgress({ userId, lecKey, theme }) {
           {T.map((t, k) => (
             <LectureTopicLink key={t.id} href={base + "/" + t.id} className="chip"
               active={k === idx} progress={topicProgress.get(progressKey(t))}>
-              {t.numbered === false ? t.title : t.id + ". " + t.title}
+              {t.numbered === false ? t.title : temaNummer(T, t) + ". " + t.title}
             </LectureTopicLink>
           ))}
         </div>
       </div>
-      {cur && <h2 style={{ marginTop: 18 }}>{cur.numbered === false ? cur.title : `Tema ${cur.id}: ${cur.title}`}</h2>}
+      {cur && <h2 style={{ marginTop: 18 }}>{cur.numbered === false ? cur.title : `Tema ${temaNummer(T, cur)}: ${cur.title}`}</h2>}
       <nav className="nav-bottom nav-top" aria-label="Bla mellom temaer">
         {prevHref
           ? <a href={prevHref} className="navbtn">◀ Forrige {idx === 0 ? "(oversikt)" : "tema"}</a>
