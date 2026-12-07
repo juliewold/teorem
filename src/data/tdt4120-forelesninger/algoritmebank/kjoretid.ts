@@ -169,7 +169,8 @@ const KT: Record<string, string[][]> = {
     ["Lineært valg", "$\\Theta(V^2)$", "I en enkel graf med nabolister skanner hvert av $V$ uttak gjenværende nøkler. De $E=O(V^2)$ kantene skannes én gang. Nabomatrise gir også $\\Theta(V^2)$."],
   ],
   "Bellman-Ford": [
-    ["Alle tilfeller", "$\\Theta(VE)$", "Initialisering tar $\\Theta(V)$. Deretter går $V-1$ runder gjennom alle $E$ kantene, og kontrollrunden tar $\\Theta(E)$. I en sammenhengende graf er $E\\ge V-1$, så totalt $\\Theta(VE)$."],
+    ["Kantliste (som i pseudokoden)", "$\\Theta(VE)$", "Initialisering tar $\\Theta(V)$. Deretter går $V-1$ runder gjennom alle $E$ kantene, og kontrollrunden tar $\\Theta(E)$. Når $E\\ge 1$ er totalen $\\Theta(VE)$."],
+    ["Nabolister", "$O(V^2+VE)$", "Hver runde må besøke alle $V$ nodene for å finne kantene i deres lister, så en runde tar $\\Theta(V+E)$. Med $V-1$ runder blir det $O(V^2+VE)$, som er $O(VE)$ når $E\\ge V$."],
   ],
   "DAG-Shortest-Paths": [
     ["Nabolister", "$\\Theta(V+E)$", "CLRS 4, s. 617. Topologisk sortering og én RELAX per kant."]],

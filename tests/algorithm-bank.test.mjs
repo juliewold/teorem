@@ -38,10 +38,11 @@ test("every entry in the bank has at least one runtime row", () => {
   assert.deepEqual(missing, []);
 });
 
-test("Bellman-Ford is Θ(VE) in every case, as in lecture 10", () => {
+test("Bellman-Ford is Θ(VE) with an edge list and O(V²+VE) with adjacency lists, as in lecture 10", () => {
   const rows = kjoretidRader("Bellman-Ford");
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0].formel, "$\\Theta(VE)$");
+  assert.equal(rows.length, 2);
+  assert.equal(rows.find(row => row.tilfelle === "Kantliste (som i pseudokoden)")?.formel, "$\\Theta(VE)$");
+  assert.equal(rows.find(row => row.tilfelle === "Nabolister")?.formel, "$O(V^2+VE)$");
 });
 
 test("Heapsort keeps its best case and separates equal keys from distinct keys", () => {
