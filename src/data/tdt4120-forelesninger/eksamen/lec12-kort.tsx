@@ -74,7 +74,7 @@ export const EXAM_CARDS_LEC12_NEW = [
     steps: [
       "Maks-flyt/min-snitt-teoremet: maks-flyten er lik kapasiteten til et minimalt snitt.",
       "Kapasiteten til et snitt er en sum av kapasitetene på kantene fra S til T. [[green:Når alle kapasitetene er partall, er summen et partall.]]",
-      "Derfor er også maks-flyten et partall. Et tilsvarende resonnement kan gjøres med heltallsteoremet: del alle kapasitetene på 2, og gang svaret med 2 igjen."
+      "Derfor er også maks-flyten et partall. Alternativt: del alle kapasitetene med 2. Maks-flyten i det nye nettet er et heltall $k$, og maks-flyten i det opprinnelige nettet er $2k$."
     ],
     thinking: ["Hva er maks-flyten lik, og hva er snittkapasiteten lik?"],
     traps: [
@@ -118,7 +118,7 @@ const ovFri = (id, oppg, title, text, options, steps, answer, extra = {}) => ({
 });
 
 // Øving 12. Flervalgsoppgavene er fra øvingen. Oppgave 6–13 har figuren fra øvingen, gjenskapt med samme tall.
-// Kodeoppgavene (17) og oppgavene 19–21 er ikke med her: de er programmering, og de er ikke pensum for kortene.
+// Kodeoppgaven (17) og ekstraoppgaven (21) er ikke med her. Oppgave 16, 19 og 20 er trening uten automatisk retting.
 export const OVING_KORT_FOR_F12 = [
   ov("o12-2", 2, "Å gjøre om et problem til flyt", ["Flere fabrikker med begrenset produksjonskapasitet skal levere til flere eksamenslokasjoner. Transportnettet har antiparallelle kanter mellom fabrikkene. Hvilke endringer trengs for å bruke pensumets flytnettmodell?"], [
     { t: "Legge til et supersluk bak alle eksamenslokasjonene og en superkilde bak alle fabrikkene, med kapasitet lik produksjonskapasiteten mellom kilden og fabrikkene, og kapasitet ∞ mellom lokasjonene og sluket.", ok: true },
@@ -252,7 +252,7 @@ export const OVING_KORT_FOR_F12 = [
     "DFS gir ingen garanti for antall runder, slik at kjøretiden kan avhenge av [[f12:$|f^*|$]]."
   ], "[[green:Edmonds-Karp er Ford-Fulkerson der stien finnes med BFS.]]"),
 
-  ov("o12-15", 15, "Kjøretiden til Ford-Fulkerson", ["Hva stemmer om Ford–Fulkerson med heltallskapasiteter og med grafstørrelsen som egen parameter? Velg alle som stemmer."], [
+  ov("o12-15", 15, "Kjøretiden til Ford-Fulkerson", ["Hva stemmer om kjøretiden til Ford–Fulkerson? Velg alle som stemmer."], [
     { t: "Med uheldige stivalg kan kjøretiden vokse eksponentielt i antall biter brukt til å kode kapasitetene.", ok: true },
     { t: "Ford-Fulkerson har polynomisk kjøretid som funksjon av [[f12:$|f^*|$]].", ok: true },
     { t: "Lurespørsmål! Ford-Fulkerson er ikke en algoritme, og kan derfor ikke ha en kjøretid.", ok: false },
@@ -461,7 +461,7 @@ export const OVING_KORT_FOR_F12_EXTRA = [
     ],
     steps: [
       "Bygg en bipartitt graf med én venstrenode for hvert filnavn $f_i$, og én høyrenode for hver akseptabel forkortelse. Det er kant mellom $f_i$ og hver av dens forkortelser.",
-      "Legg til kanter fra kilden til venstrenodene, fra venstre til høyre for akseptable forkortelser, og fra høyrenodene til sluket. Alle får kapasitet 1. Kantene med én enhet flyt mellom sidene i en heltallig maks-flyt gir en matching med størst mulig antall par.",
+      "Legg til en superkilde med kant til hvert filnavn, og et supersluk med kant fra hver forkortelse. Alle kantene får kapasitet 1. I en heltallig maks-flyt er kantene mellom filnavn og forkortelse med flyt 1 en matching med størst mulig antall par.",
       "Hvis maks-flyten er lik antall filnavn, har hvert filnavn en unik forkortelse. Matchingen er løsningen."
     ],
     answer: "[[green:Bipartitt matching der filnavn og forkortelser er noder. Når maksimal flytverdi er lik antall filer, gir matchingen ett unikt navn per fil.]]"
