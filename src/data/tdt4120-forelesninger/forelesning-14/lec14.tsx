@@ -1389,7 +1389,9 @@ export const LECTURE14 = {
               ["SUBSET-SUM", "binært ryggsekkproblem", "verdi lik vekt"],
               ["HAM-CYCLE", "lengste enkle vei", "dupliser én node (forelesning 13)"]
             ]} />
-            <div className="rule"><b>Eksamenskortene</b> ligger under temaet for hvert problem, slik at du ser oppgaven der du lærer reduksjonen.</div>
+            <h3>Eksamensoppgaver</h3>
+            <p className="small muted">{rt("Fire oppgaver som øver det viktigste: input og output, algoritme med beslutningsprosedyre, reduksjonsretning og ja/nei-argumentet. De øvrige kortene står under temaet for hvert problem.")}</p>
+            <ExamSection ids={["e23a-18", "e23a-20", "e16d-20", "e25a-7"]} title="Eksamensoppgaver: repetisjon av N1–N6" />
             <div className="warn"><b>Eksamensfeller:</b> {rt("reduksjonen går fra det kjente NP-komplette problemet til det nye. CLIQUE → VERTEX-COVER bruker $|V| - k$, ikke $k$. Det skal ikke være kant mellom motsatte literaler i CLIQUE-grafen. NP-harde problemer er ikke nødvendigvis i NP. Pseudopolynomisk er ikke det samme som polynomisk.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("$A \\le_P B$ betyr at en polynomisk løsning for $B$ gir en polynomisk løsning for $A$. For å vise at $B$ er NP-hard reduserer vi et kjent NP-hardt problem $A$ til $B$, ikke omvendt. En polynomisk løsning for ett NP-komplett problem ville gi $P = NP$, som er åpent.")}</div>
           </div>
