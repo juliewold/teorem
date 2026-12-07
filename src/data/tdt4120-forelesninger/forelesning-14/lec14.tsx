@@ -1,10 +1,10 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 // ---------- Forelesning 14: NP-komplette problemer (ordinært eksamenspensum) ----------
 // Pensum: CLRS kap. 34.4 og 34.5, og læringsmål N1–N6 i pensumheftet 2026 (side 16).
-// Lysarkene forelesn14.pdf (153 sider) er kilden. Figurene for 3-CNF-SAT → CLIQUE (lysark 70), SAT (lysark 30)
-// og SUBSET-SUM-tabellen (lysark 137–148) er sett som bilder. Reduksjonene er kontrollert mot lysarkene.
-// Lysarkene har ingen pseudokode for NP-komplette problemer, så det finnes ingen pseudokode her.
-// Grafen i tema 6 er samme graf som i forelesning 13, slik at HAM-CYCLE-eksemplet er det samme som før.
+// Kilde: forelesningens lysark (153 sider). Figurene for 3-CNF-SAT → CLIQUE (lysark 70), SAT (lysark 30)
+// og SUBSET-SUM-tabellen (lysark 137–148) er gjengitt etter lysarkene. Reduksjonene er kontrollert mot lysarkene.
+// Pensumet gir ingen pseudokode for NP-komplette problemer, så det finnes ingen pseudokode her.
+// Grafen i HAM-CYCLE-eksemplene er lysark 83/127-grafen med 6 noder (ikke grafen fra forelesning 13).
 import * as React from "react";
 import { SRC_23A, SRC_23D, SRC_25A, SRC_26A } from "../eksamen/lec1-eksamenskort";
 import { ExamSection, rt } from "../shared/felles-komponenter";
@@ -122,7 +122,7 @@ export const EXAM_CARDS_PART_12 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Finn størrelsen k med binærsøk på 1 … |V|. Fjern så en node v og spør A om resten har et nodedekke med k − 1 noder. Hvis ja, fjern v permanent. Hvis nei, behold v. Gjenta.", ok: true },
+      { t: "Finn størrelsen k med binærsøk på 1 … |V|. Fjern så en node v og spør A om resten har et nodedekke med k − 1 noder. Hvis ja, tas v med i løsningen. Hvis nei, forkastes v. Gjenta.", ok: true },
       { t: "Sjekk alle nodene én gang. Hvis en node dekker flere kanter enn en annen, ta den med.", ok: false },
       { t: "Kjør A på hele grafen med k = 1, 2, 3, … og ta med alle nodene som A sier ja til.", ok: false },
       { t: "Finn en maksimal klikk i komplementgrafen. Da er komplementet av klikken et minst mulig nodedekke.", ok: false }
@@ -130,15 +130,15 @@ export const EXAM_CARDS_PART_12 = [
     steps: [
       "A svarer bare ja eller nei. Først må vi finne den minste størrelsen k. Binærsøk på 1 … |V| gjør det med få kall til A.",
       "Fjern en node v og de tilstøtende kantene. Spør A om resten har et nodedekke med k − 1 noder.",
-      "Hvis ja, må v være med i det minste dekket, så vi tar den med. Hvis nei, kan v ikke være med, og vi forkaster den.",
+      "Hvis ja, tas v med i løsningen, og vi fortsetter med resten av grafen og k − 1. Hvis nei, forkastes v, og den blir liggende i grafen.",
       "Når alle nodene er sjekket, er mengden av de tatt med noder et minst mulig nodedekke."
     ],
     thinking: ["Hva spør vi A om etter at vi har fjernet v?"],
     traps: [
-      { t: "Grådig dekning", why: "Den nodene som dekker flest kanter, gir ikke alltid et minst mulig dekke. Vi må få ja/nei fra A." },
+      { t: "Grådig dekning", why: "Noden som dekker flest kanter, gir ikke alltid et minst mulig dekke. Vi må få ja/nei fra A." },
       { t: "Alle k", why: "Å kjøre A med alle k gir bare størrelsen, ikke et dekke." }
     ],
-    answer: "[[green:Binærsøk på størrelsen k, og for hver node: fjern den og spør om resten har et dekke med k − 1 noder. Behold noden bare hvis svaret er nei.]]"
+    answer: "[[green:Binærsøk på størrelsen k. For hver node v: fjern v og spør om resten har et dekke med k − 1 noder. Ja: ta v med i løsningen. Nei: forkast v.]]"
   },
   {
     id: "e16d-20", lecture: 14, theme: 5, year: 2016, term: "17. desember 2016", oppg: 20,
@@ -1174,7 +1174,7 @@ export const LECTURE14 = {
             <N14Red navn="SAT ≤ 3-CNF-SAT" rows={[
               "SAT: en logisk formel $\\varphi$, med ¬, ∧, ∨, → og ↔.",
               "Eksempelet fra lysark 30: $\\varphi = ((x_1 \\to x_2) \\vee \\neg((\\neg x_1 \\leftrightarrow x_3) \\vee x_4)) \\wedge \\neg x_2$.",
-              "Ny variabel for hver delformel i syntakstreet. Hver likhet gjøres om til CNF med sannhetstabell, og ledd med færre enn tre literaler får en hjelpevariabel $p$.",
+              "Ny variabel for hver delformel i syntakstreet. Hver delformel gjøres om til CNF med sannhetstabell. Et ledd med to literaler, $(a \\vee b)$, fylles ut med en hjelpevariabel $p$: $(a \\vee b \\vee p) \\wedge (a \\vee b \\vee \\neg p)$.",
               "En formel $\\varphi'$ på 3-CNF-form.",
               "$\\varphi$ er sann ⇔ $\\varphi'$ er sann, fordi hjelpevariablene er bestemt av $x$-verdiene.",
               "Hver delformel gir et konstant antall ledd. Størrelsen er polynomisk i størrelsen på $\\varphi$.",
@@ -1308,7 +1308,7 @@ export const LECTURE14 = {
             <h3>Reduksjon: 3-CNF-SAT ≤ SUBSET-SUM</h3>
             <p>{rt("Vi antar to enkle ting om formelen (lysark 133–135): ingen ledd inneholder både $x$ og $\\neg x$, og hver variabel står i minst ett ledd.")}</p>
             <div className="rule"><b>Tallene:</b> {rt("hver literal har ett tall. Tallet har et siffer per variabel, og et siffer per ledd. Tallet for $x_i$ har $1$ i sifferet til $x_i$, og $1$ i sifferet til hvert ledd der $x_i$ står. Tallet for $\\neg x_i$ gjør det samme med $\\neg x_i$.")}</div>
-            <div className="rule"><b>Slakk:</b> {rt("hvert ledd har to slakktall, med verdiene $1$ og $2$. Sifferet for leddet i målet er $4$. Hvert ledd kan da få $1$, $2$ eller $3$ fra slakken, i tillegg til de sanne literalene.")}</div>
+            <div className="rule"><b>Slakk:</b> {rt("hvert ledd har to slakktall, med verdiene $1$ og $2$. Sifferet for leddet i målet er $4$. Et ledd får $1$, $2$ eller $3$ fra de sanne literalene, og slakket fyller opp til $4$.")}</div>
             <N14SubsetStepper />
             <N14Red navn="3-CNF-SAT ≤ SUBSET-SUM" rows={[
               "3-CNF-SAT: en formel med variabler $x_1, \\ldots, x_n$ og ledd $C_1, \\ldots, C_k$.",
