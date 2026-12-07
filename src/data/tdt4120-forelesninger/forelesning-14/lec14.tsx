@@ -8,7 +8,6 @@
 import * as React from "react";
 import { SRC_23A, SRC_23D, SRC_25A, SRC_26A } from "../eksamen/lec1-eksamenskort";
 import { ExamSection, rt } from "../shared/felles-komponenter";
-import { N13_EDGES, N13_NODES } from "../forelesning-13/lec13";
 import { N13CookFig } from "../forelesning-13/lec13-figurer";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 import { ROLLE13, pageCol, JaNei13 } from "../forelesning-13/lec13-farger";
@@ -533,7 +532,9 @@ export const N14_SAT_STEPS = [
   { eq: "$y_1 \\leftrightarrow (y_2 \\wedge \\neg x_2)$ og $y_2 \\leftrightarrow (y_3 \\vee y_4)$", txt: "Roten og ∨-noden. De grønne nodene er ferdige." },
   { eq: "$y_3 \\leftrightarrow (x_1 \\to x_2)$ og $y_4 \\leftrightarrow \\neg y_5$", txt: "Implikasjonen og negasjonen. Nå har vi fire av de seks likhetene." },
   { eq: "$y_5 \\leftrightarrow (y_6 \\vee x_4)$ og $y_6 \\leftrightarrow (\\neg x_1 \\leftrightarrow x_3)$", txt: "De siste to likhetene. Hver har høyst tre variabler." },
-  { eq: "Hver likhet blir CNF med sannhetstabell", txt: "Eksempel: $y_1 \\leftrightarrow (y_2 \\wedge \\neg x_2)$ gir $(\\neg y_1 \\vee y_2)$, $(\\neg y_1 \\vee \\neg x_2)$ og $(y_1 \\vee \\neg y_2 \\vee x_2)$. Erstatt hvert toklausulledd $L$ med $(L\\vee p)\\wedge(L\\vee\\neg p)$. Krev også $y_1=1$: en enhetsklausul $y_1$ kan utvides med to nye variabler og alle fire fortegnsvalg. Da er den nye formelen tilfredsstillbar akkurat når den gamle er det.", final: true }
+  { eq: "Hver likhet blir CNF med en sannhetstabell: $y_1 \\leftrightarrow (y_2 \\wedge \\neg x_2)$", txt: "Vi skriver ned radene der likheten er falsk, og lager ett ledd som utelukker hver rad. Det gir $(\\neg y_1 \\vee y_2)$, $(\\neg y_1 \\vee \\neg x_2)$ og $(y_1 \\vee \\neg y_2 \\vee x_2)$." },
+  { eq: "Ledd med to literaler får en hjelpevariabel $p$", txt: "Uansett verdi for $p$ er ett av de to leddene sant, så utvidelsen endrer ikke betydningen. For eksempel blir $(\\neg y_1 \\vee y_2)$ til $(\\neg y_1 \\vee y_2 \\vee p) \\wedge (\\neg y_1 \\vee y_2 \\vee \\neg p)$." },
+  { eq: "Krev $y_1 = 1$: leddet $y_1$ har én literal, så det får to hjelpevariabler $q$ og $r$", txt: "Det gir fire ledd: $(y_1 \\vee q \\vee r)$, $(y_1 \\vee q \\vee \\neg r)$, $(y_1 \\vee \\neg q \\vee r)$ og $(y_1 \\vee \\neg q \\vee \\neg r)$. Hele $\\varphi'$ er nå i 3-CNF, og $\\varphi'$ er sann ⇔ $\\varphi$ er sann.", final: true }
 ];
 
 export function N14SatStepper() {
@@ -660,20 +661,18 @@ export function N14VcStepper() {
 }
 
 // ---------- VERTEX-COVER → HAM-CYCLE: widgeter, nabolister og selektorer (lysark 94–115) ----------
-// Forenklet og konkret: G er en stjerne med senter x og naboer u, v og w. Med k = 1 er {x} et nodedekke.
-// Lysark 96–98: widgeten har tre måter å bli gjennomgått på. Lysark 104–113: nabolisten for x og selektorene.
-// Figuren er et forenklet bilde av lysark 94–115. CLRS 34.5.3 har den fulle konstruksjonen.
+// Widgeten: lysark 96–98 (tre måter å gå gjennom den). Eksempelet: lysark 112–119. CLRS 34.5.3 har den fulle konstruksjonen.
 export const N14_VCHAM_STEPS = [
   { eq: "En widget for kanten $uv$", txt: "Hamiltonsykelen må gå gjennom widgeten. Den har en side mot $u$ og en side mot $v$." },
   { eq: "Sykelen går via $u$-siden: velg $u$", txt: "Da dekkes kanten $uv$ av $u$." },
   { eq: "Sykelen går via $v$-siden: velg $v$", txt: "Da dekkes kanten $uv$ av $v$." },
   { eq: "Sykelen går via begge sidene: velg $u$ og $v$", txt: "Da dekkes kanten av både $u$ og $v$. Det er den tredje måten sykelen kan gå gjennom widgeten." },
-  { eq: "Nabolisten for $x$ starter med widgeten $xu$", txt: "Hver node har en liste over widgetene til kantene ut av noden. Her har $x$ kantene $xu$, $xv$ og $xw$." },
-  { eq: "Legg til $xv$ etter $xu$", txt: "Sykelen går gjennom $xu$ og så $xv$. Enden av den ene widgeten kobles til starten av den neste." },
-  { eq: "Legg til $xw$ etter $xv$", txt: "Nå går sykelen gjennom hele listen: $xu$, $xv$ og $xw$." },
-  { eq: "[[m3:Selektorene 1 og 2]] kobles til listen", txt: "[[m3:Selektorene]] markerer starten og slutten av listen for den noden som er valgt i nodedekket." },
-  { eq: "Sykelen velger $x$ ved å gå gjennom listen", txt: "Den går fra [[m3:selektor 1]] til [[m3:selektor 2]] via hele listen, og dekker $xu$, $xv$ og $xw$. Da er $\\{x\\}$ et nodedekke med 1 node." },
-  { eq: "Ja ⇔ ja: $\\{x\\}$ er et nodedekke med $k = 1$ node", txt: "Ja ⇒: et nodedekke med $k$ noder gir en sykel som går gjennom listene til de valgte nodene. Ja ⇐: en hamiltonsykel velger én av de tre måtene i hver widget, og det gir et nodedekke med $k$ noder.", final: true, eqRules: R14_VCHAM_OK, q: "Har [[A:$G$]] et nodedekke med [[n:$k = 1$]] node?", cond: "Ja" }
+  { eq: "Eksempel: $G$ har kantene $wx$, $wz$, $wy$ og $xy$, og $k = 2$", txt: "Hver kant får en widget. Hver node får en liste over widgetene til kantene ut av noden. Nodelisten for $w$ er $wx$, $wz$ og $wy$." },
+  { eq: "Nabolisten for $w$: $wx$, $wz$, $wy$", txt: "Sykelen kan bare gå gjennom listen for $w$ hvis $w$ er valgt til dekket. Da må den besøke alle widgetene i listen." },
+  { eq: "Velg $w$: sykelen går gjennom hele listen for $w$", txt: "Da dekkes $wx$, $wz$ og $wy$ av $w$. Kanten $xy$ er ikke dekket ennå." },
+  { eq: "Velg $y$: sykelen går gjennom listen for $y$, som er $wy$ og $xy$", txt: "Nå er $xy$ dekket av $y$. Alle kantene er dekket av $\\{w, y\\}$, som er to noder." },
+  { eq: "Selektorene $1$ og $2$ gir nøyaktig $k$ valgte noder", txt: "Sykelen starter i selektor $1$ og slutter i selektor $2$. Selektorene sørger for at sykelen velger akkurat $k$ nodelister, og ikke flere." },
+  { eq: "Ja ⇔ ja: $\\{w, y\\}$ er et nodedekke med $k = 2$ noder", txt: "Ja ⇒: et nodedekke med $k$ noder gir en hamiltonsykel. Ja ⇐: en hamiltonsykel velger $k$ nodelister, og de valgte nodene er et nodedekke.", final: true, eqRules: R14_VCHAM_OK, q: "Har [[A:$G$]] et nodedekke med [[n:$k = 2$]] noder?", cond: "Ja" }
 ];
 
 // Widgeten for kanten uv: steg 0 viser bare widgeten. Steg 1–3 viser én av de tre måtene å gå gjennom den.
@@ -697,45 +696,49 @@ function N14WidgetFig({ step }) {
   );
 }
 
-// Nabolisten og selektorene. Steg 4–9 bygger listen og velger x, én del om gangen.
+// Eksempelet fra lysark 112–119: G har noder w, x, y, z og kanter wx, wz, wy, xy. Med k = 2 er {w, y} et nodedekke.
+// Figuren er et forenklet bilde av lysark 115–119: widgetene står i én kolonne, og selektorene 1 og 2 er endene av sykelen.
 function N14VcHamFig({ step }) {
-  const antall = Math.min(3, step - 3);
-  const sel = step >= 7;
-  const trav = step >= 8;
-  const res = step >= 9;
-  const linje = { stroke: GRA, strokeWidth: 2, fill: "none" };
-  const gronn = { stroke: SOLID.ok, strokeWidth: 5, fill: "none" };
-  const P = { x: [70, 110], u: [70, 40], v: [26, 170], w: [114, 170] };
-  const W = { xu: [186, 150], xv: [240, 150], xw: [294, 150] };
-  const ord = ["xu", "xv", "xw"];
-  const kanter = [["x", "u"], ["x", "v"], ["x", "w"]];
+  const P = { w: [30, 40], x: [130, 40], z: [30, 180], y: [130, 180] };
+  const KANTER = [["w", "x"], ["w", "z"], ["w", "y"], ["x", "y"]];
+  const W = { wx: [185, 20], wz: [185, 75], wy: [185, 130], xy: [185, 185] };
+  const valgtW = step >= 6, valgtY = step >= 7, sel = step >= 8, ferdig = step >= 9;
+  const grønn = { stroke: SOLID.ok, strokeWidth: 5, fill: "none" };
+  const grå = { stroke: GRA, strokeWidth: 2, fill: "none" };
+  const dekket = (a, b) => ferdig || (valgtW && (a === "w" || b === "w")) || (valgtY && (a === "y" || b === "y"));
+  const liste = (på) => (på ? grønn : { stroke: GRA, strokeWidth: 2, fill: "none" });
+  const vis = step >= 4;
   return (
-    <svg viewBox="0 0 360 225" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Nabolisten for x med widgetene xu, xv og xw og to selektornoder, 1 og 2">
-      <text data-role="label" x="70" y="212" textAnchor="middle" style={{ fontSize: 11, fontWeight: 700 }}><tspan style={{ fill: pageCol("A") }}>G: </tspan><tspan style={{ fill: pageCol("A") }}>x</tspan><tspan style={{ fill: "var(--muted)" }}> har </tspan><tspan style={{ fill: pageCol("n") }}>k = 1</tspan></text>
-      {kanter.map(([a, b], i) => {
-        const k = N14Kant(P[a], P[b], 12);
-        return <line key={"k" + i} data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={res ? gronn : linje} />;
+    <svg viewBox="0 0 360 230" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Eksempelgrafen G med noder w, x, y og z, og widgetene wx, wz, wy og xy med selektorene 1 og 2">
+      {vis && KANTER.map(([a, b], i) => {
+        const k = N14Kant(P[a], P[b], 16);
+        return <line key={"k" + i} data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={dekket(a, b) ? grønn : grå} />;
       })}
-      {Object.keys(P).map(id => (
-        <g key={id}>
-          <circle cx={P[id][0]} cy={P[id][1]} r="12" style={{ fill: id === "x" && res ? SOLID.ok : "var(--surface)", stroke: pageCol("A"), strokeWidth: 2 }} />
-          <text data-role="label" x={P[id][0]} y={P[id][1] + 4} textAnchor="middle" style={{ fill: id === "x" && res ? "#ffffff" : pageCol("A"), fontSize: 12, fontWeight: 800 }}>{id}</text>
+      {Object.keys(P).map(id => {
+        const on = (id === "w" && valgtW) || (id === "y" && valgtY);
+        return (
+          <g key={"p" + id}>
+            <circle cx={P[id][0]} cy={P[id][1]} r="15" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageCol("A"), strokeWidth: 2 }} />
+            <text data-role="label" x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : pageCol("A"), fontSize: 14, fontWeight: 800 }}>{id}</text>
+          </g>
+        );
+      })}
+      {vis && <text data-role="label" x="80" y="222" textAnchor="middle" style={{ fill: pageCol("n"), fontSize: 14, fontWeight: 800 }}>k = 2</text>}
+      {vis && <line data-role="line" x1="225" y1="54" x2="225" y2="75" style={liste(valgtW)} />}
+      {vis && <line data-role="line" x1="225" y1="109" x2="225" y2="130" style={liste(valgtW)} />}
+      {vis && <line data-role="line" x1="225" y1="164" x2="225" y2="185" style={liste(valgtY)} />}
+      {vis && Object.keys(W).map(t => (
+        <g key={"w" + t}>
+          <rect x={W[t][0] - 40} y={W[t][1]} width="80" height="34" rx="6" style={{ fill: "var(--surface)", stroke: ferdig ? SOLID.ok : pageCol("B"), strokeWidth: 2 }} />
+          <text data-role="label" x={W[t][0]} y={W[t][1] + 22} textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 14, fontWeight: 800 }}>{t}</text>
         </g>
       ))}
-      {step >= 4 && <text data-role="label" x="270" y="212" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>naboliste for x</text>}
-      {[0, 1].map(i => (step >= 5 + i && antall >= i + 2 ? <line key={"l" + i} data-role="line" x1={W[ord[i]][0] + 40} y1="165" x2={W[ord[i + 1]][0]} y2="165" style={trav ? gronn : linje} /> : null))}
-      {ord.map((t, i) => (antall > i ? (
-        <g key={t}>
-          <rect x={W[t][0]} y={W[t][1]} width="40" height="30" rx="6" style={{ fill: "var(--surface)", stroke: trav ? SOLID.ok : pageCol("B"), strokeWidth: 2 }} />
-          <text data-role="label" x={W[t][0] + 20} y={W[t][1] + 20} textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 12, fontWeight: 800 }}>{t}</text>
-        </g>
-      ) : null))}
-      {sel && <line data-role="line" x1="206" y1="50" x2="206" y2="150" style={trav ? gronn : linje} />}
-      {sel && <line data-role="line" x1="314" y1="50" x2="314" y2="150" style={trav ? gronn : linje} />}
-      {sel && [["1", 206], ["2", 314]].map(([t, x]) => (
+      {sel && <line data-role="line" x1="286" y1="37" x2="265" y2="37" style={ferdig ? grønn : grå} />}
+      {sel && <line data-role="line" x1="286" y1="202" x2="265" y2="202" style={ferdig ? grønn : grå} />}
+      {sel && [["1", 37], ["2", 202]].map(([t, y]) => (
         <g key={"s" + t}>
-          <circle cx={x} cy="36" r="14" style={{ fill: "var(--surface)", stroke: trav ? SOLID.ok : pageCol("m3"), strokeWidth: 2.5 }} />
-          <text data-role="label" x={x} y="41" textAnchor="middle" style={{ fill: pageCol("m3"), fontSize: 13, fontWeight: 800 }}>{t}</text>
+          <circle cx="300" cy={y} r="14" style={{ fill: "var(--surface)", stroke: pageCol("m3"), strokeWidth: 2.5 }} />
+          <text data-role="label" x="300" y={y + 5} textAnchor="middle" style={{ fill: pageCol("m3"), fontSize: 14, fontWeight: 800 }}>{t}</text>
         </g>
       ))}
     </svg>
@@ -744,18 +747,18 @@ function N14VcHamFig({ step }) {
 
 export function N14VcHamStepper() {
   return (
-    <N14Sim title="VERTEX-COVER → HAM-CYCLE (idé)" rules={R14_VCHAM} steps={N14_VCHAM_STEPS} fig={i => (i <= 3 ? <N14WidgetFig step={i} /> : <N14VcHamFig step={i} />)} />
+    <N14Sim title="VERTEX-COVER → HAM-CYCLE" rules={R14_VCHAM} steps={N14_VCHAM_STEPS} fig={i => (i <= 3 ? <N14WidgetFig step={i} /> : <N14VcHamFig step={i} />)} />
   );
 }
 
 // ---------- HAM-CYCLE: sykel, sti og Hamilton-sykel ----------
-// Samme graf som forelesning 13. Hamiltonsykelen 1–2–4–5–7–6–3–1 besøker alle nodene og kommer tilbake til 1.
-const HAM_CYCLE = ["1|2", "2|4", "4|5", "5|7", "6|7", "3|6", "1|3"];
+// Grafen fra lysark 127 (samme som lysark 83): noder 1–6, og hamiltonsykelen 3–6–2–5–4–1–3 besøker alle nodene.
+const HAM_CYCLE = ["2|6", "2|5", "4|5", "1|4", "1|3", "3|6"];
 export function N14CycleCompareFig() {
   const panels = [
-    { t: "Hamiltonsykel", note: "alle 7 noder, og tilbake til start", edges: ["1|2", "2|4", "4|5", "5|7", "6|7", "3|6", "1|3"], col: NODE.ok, dash: false },
-    { t: "Sykel, ikke Hamilton", note: "bare 2, 4, 5 og 6. Node 1, 3 og 7 mangler", edges: ["2|4", "4|6", "5|6", "2|5"], col: NODE.bad, dash: false },
-    { t: "Hamiltonsti", note: "alle noder, men ingen kant tilbake til start", edges: ["1|2", "2|4", "4|5", "5|7", "6|7", "3|6"], col: NODE.slate, dash: true }
+    { t: "Hamiltonsykel", note: "alle 6 noder, og tilbake til start", edges: HAM_CYCLE, col: NODE.ok, dash: false },
+    { t: "Sykel, ikke Hamilton", note: "bare 1, 4 og 5. Nodene 2, 3 og 6 mangler", edges: ["1|4", "4|5", "1|5"], col: NODE.bad, dash: false },
+    { t: "Hamiltonsti", note: "alle noder, men ingen kant tilbake til start", edges: ["2|6", "2|5", "4|5", "1|4", "1|3"], col: NODE.slate, dash: true }
   ];
   const key = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
   return (
@@ -765,11 +768,11 @@ export function N14CycleCompareFig() {
         p.edges.forEach(k => { he[k] = p.col; });
         const hi = {};
         p.edges.forEach(k => { const [a, b] = k.split("|"); hi[a] = p.col; hi[b] = p.col; });
-        const ew = N13_EDGES.map(([a, b]) => (p.dash && p.edges.includes(key(a, b)) ? "dash" : undefined));
+        const ew = N14_G.map(([a, b]) => (p.dash && p.edges.includes(key(a, b)) ? "dash" : undefined));
         return (
           <div key={i} style={{ width: 200, textAlign: "center" }}>
             <div className="small" style={{ fontWeight: 800, color: p.col }}>{p.t}</div>
-            <N14Graph nodes={N13_NODES} edges={N13_EDGES} hi={hi} he={he} ew={ew} w={300} h={250} />
+            <N14Graph nodes={N14_P} edges={N14_G} hi={hi} he={he} ew={ew} w={300} h={250} />
             <div className="small muted">{p.note}</div>
           </div>
         );
@@ -780,10 +783,10 @@ export function N14CycleCompareFig() {
 
 // ---------- HAM-CYCLE → TSP ----------
 export const N14_TSP_STEPS = [
-  { eq: "$G$ fra forelesning 13 har hamiltonsykelen $1 - 2 - 4 - 5 - 7 - 6 - 3 - 1$", txt: "Spørsmålet er om HAM-CYCLE gir ja, altså om denne sykelen finnes i $G$." },
+  { eq: "$G$ fra lysark 127 har hamiltonsykelen $3 - 6 - 2 - 5 - 4 - 1 - 3$", txt: "Spørsmålet er om HAM-CYCLE gir ja, altså om denne sykelen finnes i $G$." },
   { eq: "Kantene i $G$ får kostnad $0$", txt: "De grønne kantene er kantene i $G$. Alle får kostnad 0." },
   { eq: "Alle andre par av noder får kostnad $1$", txt: "De stiplede buene er parene som ikke er kanter i $G$. De får kostnad 1 og legges til i den komplette grafen." },
-  { eq: "Hamiltonsykelen i $G$ har kostnad $0$", txt: "Rundturen $1 - 2 - 4 - 5 - 7 - 6 - 3 - 1$ bruker bare kanter i $G$, så den har kostnad 0. Den er markert i tykt grønt." },
+  { eq: "Hamiltonsykelen i $G$ har kostnad $0$", txt: "Rundturen $3 - 6 - 2 - 5 - 4 - 1 - 3$ bruker bare kanter i $G$, så den har kostnad 0. Den er markert i tykt grønt." },
   { eq: "Rundtur med kostnad $\\leq k = 0$ ⇔ hamiltonsykel i $G$", txt: "Ja ⇐: en rundtur med kostnad 0 bruker bare kanter i $G$, og besøker hver node én gang. Da er det en hamiltonsykel i $G$.", final: true, q: "Finnes en rundtur med kostnad [[n:$\\leq k = 0$]]?", cond: "Ja" }
 ];
 
@@ -807,9 +810,9 @@ function N14TspBue(N, a, b) {
 }
 
 function N14TspFig({ step }) {
-  const N = N13_NODES;
+  const N = N14_P;
   const key = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
-  const Gset = new Set(N13_EDGES.map(([a, b]) => key(a, b)));
+  const Gset = new Set(N14_G.map(([a, b]) => key(a, b)));
   const Sykel = new Set(HAM_CYCLE);
   const alle = [];
   for (const a of Object.keys(N)) for (const b of Object.keys(N)) if (a < b && !Gset.has(key(a, b))) alle.push([a, b]);
@@ -819,7 +822,7 @@ function N14TspFig({ step }) {
         const bue = N14TspBue(N, a, b);
         return <path key={"c" + i} data-role="line" d={"M" + bue.k.x1 + "," + bue.k.y1 + " Q" + bue.cx + "," + bue.cy + " " + bue.k.x2 + "," + bue.k.y2} style={{ stroke: "var(--muted)", strokeWidth: 1.5, strokeDasharray: "5 4", fill: "none" }} />;
       })}
-      {N13_EDGES.map(([a, b], i) => {
+      {N14_G.map(([a, b], i) => {
         const k = N14Kant(N[a], N[b], 17);
         const sykel = step >= 3 && Sykel.has(key(a, b));
         if (step === 4 && !sykel) return null;
@@ -1268,7 +1271,7 @@ export const LECTURE14 = {
         return (
           <div>
             <h3>Sykel, sti og Hamilton-sykel</h3>
-            <p className="small muted">{rt("Samme graf som forelesning 13. En hamiltonsykel besøker hver node én gang og kommer tilbake til start. En sti stopper uten å komme tilbake.")}</p>
+            <p className="small muted">{rt("Grafen er lysark 127-grafen med 6 noder. En hamiltonsykel besøker hver node én gang og kommer tilbake til start. En sti stopper uten å komme tilbake.")}</p>
             <N14CycleCompareFig />
             <div className="rule"><b>HAM-CYCLE:</b> {rt("instans: en urettet graf. Spørsmål: finnes en sykel som besøker hver node nøyaktig én gang?")}</div>
             <div className="rule"><b>Sertifikat:</b> {rt("en rekkefølge av nodene. Vi sjekker at hver node forekommer én gang og at etterfølgende noder, også siste og første, er naboer. Dermed er HAM-CYCLE i NP.")}</div>
@@ -1277,7 +1280,7 @@ export const LECTURE14 = {
             <N14Red navn="VERTEX-COVER ≤ HAM-CYCLE (idé)" rows={[
               "VERTEX-COVER: en graf $G$ og et tall $k$.",
               "Grafen $G$ med målet $k$.",
-              "En widget per kant, med tre måter å gå gjennom den på. En liste per node, av widgetene til kantene ut av noden. $k$ selektornoder, med $k$ avgrenset av antallet noder.",
+              "En widget per kant, med tre måter å gå gjennom den på. En liste per node, av widgetene til kantene ut av noden. $k$ selektornoder, som gjør at sykelen velger akkurat $k$ nodelister.",
               "Grafen $G'$ som består av widgetene, listene og selektorene.",
               "Ja ⇒: et nodedekke med $k$ noder gir en sykel som går gjennom listene til de valgte nodene, og dekker alle widgetene. Ja ⇐: en hamiltonsykel velger én av de tre måtene i hver widget, og det gir et nodedekke med $k$ noder.",
               "Antall widgeter er lik antall kanter, og listene og selektorene er lineære i størrelsen på $G$.",
@@ -1287,7 +1290,7 @@ export const LECTURE14 = {
             <p>{rt("Forelesningen fortsetter fra HAM-CYCLE: vi reduserer videre til lengste enkle vei (lysark 120).")}</p>
             <N14Red navn="HAM-CYCLE ≤ LONG-PATH (N5)" rows={[
               "HAM-CYCLE: en graf $G$ med $n$ noder.",
-              "Grafen $G$ fra forelesning 13.",
+              "En graf $G$ med $n$ noder, for eksempel grafen fra eksemplet over.",
               "Vi kopierer node 1 til en ny node $1'$ med de samme naboene. Vi spør om det finnes en enkel sti fra 1 til $1'$ med minst $n$ kanter.",
               "Grafen $G'$ med én ekstra node, og målet $k = n$.",
               "Ja ⇒: en hamiltonsykel $1 \\to \\dots \\to 1$ i $G$ blir en sti $1 \\to \\dots \\to 1'$ med $n$ kanter. Ja ⇐: stien besøker alle de $n$ nodene i $G$ én gang, og siste kant går til en nabo av 1, så vi kan lukke sykelen.",
@@ -1310,7 +1313,7 @@ export const LECTURE14 = {
             <N14TspStepper />
             <N14Red navn="HAM-CYCLE ≤ TSP" rows={[
               "HAM-CYCLE: en urettet graf $G$.",
-              "Grafen $G$ fra forelesning 13.",
+              "Grafen $G$ fra lysark 127, med 6 noder.",
               "Komplett graf på de samme nodene. Kanter i $G$ får kostnad $0$, og andre kanter får kostnad $1$. Vi setter $k = 0$.",
               "En komplett graf med kostnader 0 og 1, og $k = 0$.",
               "Ja ⇒: hamiltonsykelen i $G$ gir en rundtur med kostnad 0. Ja ⇐: en rundtur med kostnad 0 bruker bare kanter i $G$, og den besøker hver node én gang.",
