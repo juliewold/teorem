@@ -212,7 +212,7 @@ export const ALG_BANK = [
     { n: "Søk vha. beslutning (FIND-PATH)", l: "13", d: "Bruker et beslutningsproblem til å finne en sti. Stien bygges én node om gangen, eller korteste lengde finnes ved å prøve k = 0, 1, … (lysark 173–178).", pseudo: multiCode([["HAS-SHORT-PATH(G, u, v, k)", N13_HAS_SHORT], ["FIND-PATH(G, s, t, k)", N13_FIND_PATH_K], ["FIND-SHORTEST-PATH(G, s, t)", N13_FIND_SHORTEST], ["FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t)", N13_FIND_WEIGHTED], ["FIND-PATH rekursivt(G, s, t)", N13_FIND_PATH_REC]]), },
     { n: "CLIQUE (klikk)", l: "14", d: "Beslutningsproblemet: har grafen en klikk med minst k noder, der alle parene er kanter? Optimeringsproblemet MAX-CLIQUE finner den største klikken.", },
     { n: "SUBSET-SUM", l: "14", d: "Avgjør om noen delmengde av tallene har en gitt sum.", },
-    { n: "VERTEX-COVER", l: "14", d: "Avgjør om det finnes et nodedekke med høyst k noder.", },
+    { n: "VERTEX-COVER", l: "14", d: "Avgjør om det finnes et nodedekke med k noder.", },
     { n: "HAM-CYCLE", l: "14", d: "Avgjør om grafen har en sykel som besøker alle nodene.", },
     { n: "SAT", l: "14", d: "Avgjør om en logisk formel kan gjøres sann.", },
     { n: "3-CNF-SAT", l: "14", d: "SAT der hvert ledd har nøyaktig tre literaler.", },
