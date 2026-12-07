@@ -630,7 +630,7 @@ table.c11-tab { width: 100%; }
 .fl-root .algkort-formel { color: var(--fg); }
 .fl-root .algkort-bunn { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 10px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
 .fl-root .alg-niva { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
-.fl-root .alg-niva-detalj { background: var(--green-soft); color: var(--green); }
+.fl-root .alg-niva-detalj { background: var(--green-soft); color: color-mix(in srgb, var(--green) 85%, var(--fg)); }
 .fl-root .alg-niva-kjenne { background: var(--amber-soft); color: var(--amber); }
 .fl-root .alg-niva-stotte { background: var(--line); color: var(--muted); }
 .fl-root .algside-fig { max-width: 520px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 6px 8px; }
@@ -911,7 +911,7 @@ table.c11-tab { width: 100%; }
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--muted) 75%, var(--fg));
   font-size: 0.8rem;
 }
 @container (max-width: 460px) {
@@ -919,3 +919,9 @@ table.c11-tab { width: 100%; }
   .fl-root .alg-picker { grid-area: 1 / 1 / 2 / -1; }
   .fl-root .alg-nav-top .alg-step { width: 100%; }
 }
+
+/* Forelesning 5: variabelnavnene i variabelpanelet bruker de lyse variantene i mørk modus. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .fl-root { --l5-i: #93c5fd; --l5-l: #c4b5fd; --l5-r: #86efac; --l5-m: #facc15; --l5-k: #f0abfc; --l5-key: #c4a7ff; --l5-z: #c4a7ff; --l5-x: #f9a8d4; --l5-y: #d6a06a; --l5-n: #cbd5e1; --l5-max: #fda4af; --l5-A: #5eead4; --l5-ptr: #7dd3fc; --l5-ok: #86efac; --l5-bytt: #fdba74; --l5-dim: #cbd5e1; }
+}
+:root[data-theme="dark"] .fl-root { --l5-i: #93c5fd; --l5-l: #c4b5fd; --l5-r: #86efac; --l5-m: #facc15; --l5-k: #f0abfc; --l5-key: #c4a7ff; --l5-z: #c4a7ff; --l5-x: #f9a8d4; --l5-y: #d6a06a; --l5-n: #cbd5e1; --l5-max: #fda4af; --l5-A: #5eead4; --l5-ptr: #7dd3fc; --l5-ok: #86efac; --l5-bytt: #fdba74; --l5-dim: #cbd5e1; }

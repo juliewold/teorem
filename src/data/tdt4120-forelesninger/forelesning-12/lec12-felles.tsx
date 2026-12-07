@@ -9,6 +9,7 @@ import { useContext } from "react";
 import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
+import { medNotasjon } from "../shared/felles-tekst";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel12, YellowBox12, VCOL12, ROLLE12, rtc12, vt, pageCol, isValTok } from "./lec12-farger";
@@ -227,14 +228,16 @@ const CODE_KEY = { s: "s", t: "t", c: "c", f: "f", p: "o", cf: "cf", D: "D", d: 
 const codeChip = (k) => ({ color: ROLLE12[k].dark, fontWeight: 800 });
 export function colorCode12(text) {
   // c_f(p) er flaskehalsen (fuchsia, som i variabelpanelet). c_f(u, v) er restkapasiteten (grønn). G_f er ikke flyt.
-  const parts = String(text).match(/c_f\(p\)|c_f|G_f|[A-Za-z]+|\s+|[^A-Za-z\s]/g) || [];
-  return parts.map((p, k) => {
-    if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "#e2e8f0" }}>{p}</span>;
-    if (p === "c_f(p)") return <span key={k} style={codeChip("D")}>{p}</span>;
-    if (p === "c_f") return <span key={k} style={codeChip("cf")}>{p}</span>;
-    if (CODE_KEY[p]) return <span key={k} style={codeChip(CODE_KEY[p])}>{p}</span>;
-    return <span key={k}>{p}</span>;
-  });
+  const farge = (symbol, helt) => (helt === "c_f" ? codeChip("cf") : CODE_KEY[helt] || CODE_KEY[symbol] ? codeChip(CODE_KEY[helt] || CODE_KEY[symbol]) : undefined);
+  const ord = (tekst, key) => (
+    <React.Fragment key={key}>{(tekst.match(/[A-Za-z]+|\s+|[^A-Za-z\s]/g) || []).map((p, k) => {
+      if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "#e2e8f0" }}>{p}</span>;
+      return <span key={k} style={CODE_KEY[p] ? codeChip(CODE_KEY[p]) : undefined}>{p}</span>;
+    })}</React.Fragment>
+  );
+  return String(text).split(/(c_f\(p\))/).map((del, k) => (del === "c_f(p)"
+    ? <span key={k} style={codeChip("D")}>{medNotasjon(del)}</span>
+    : <React.Fragment key={k}>{medNotasjon(del, ord, farge)}</React.Fragment>));
 }
 const dot = (color) => ({ width: 12, height: 12, borderRadius: "50%", background: color, display: "inline-block", flex: "0 0 auto" });
 export function Mac12({ lines, active: activeIn = [], title = "Pseudokode", codeFont = 15 }) {
@@ -345,9 +348,9 @@ const DERIV_KW = new Set(["for", "while", "each", "in", "to", "if", "else", "ret
 export function colorDerivation12(text) {
   const parts = String(text).match(/c_f\(p\)|c_f|[\p{L}\p{N}_]+|\s+|[^\p{L}\p{N}_\s]/gu) || [];
   return parts.map((p, k) => {
-    if (DERIV_KW.has(p)) return <span key={k} className="pk">{p}</span>;
-    if (DERIV_SYM[p]) return <span key={k} style={{ color: "var(--c12-" + DERIV_SYM[p] + ")", fontWeight: 800 }}>{p}</span>;
-    return <span key={k}>{p}</span>;
+    if (DERIV_KW.has(p)) return <span key={k} className="pk">{medNotasjon(p)}</span>;
+    if (DERIV_SYM[p]) return <span key={k} style={{ color: "var(--c12-" + DERIV_SYM[p] + ")", fontWeight: 800 }}>{medNotasjon(p)}</span>;
+    return <span key={k}>{medNotasjon(p)}</span>;
   });
 }
 export function Derivation12({ title, code, cols, rows, sums, result, lineColors }) {

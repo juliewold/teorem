@@ -43,15 +43,18 @@ export const N13_FIND_WEIGHTED = [
   "  // TODO: Find a path q with w(q) ≤ k",
   "  if q ≠ NIL",
   "    p, hi = q, k",
-  "    else lo = k + 1",
+  "  else lo = k + 1",
   "return p"
 ];
+// Pensumheftet, B.2. Lysark 178 mangler testen s == t og G − s.
 export const N13_FIND_PATH_REC = [
+  "if s == t",
+  "  return ⟨s⟩",
   "for each vertex v in G.Adj[s]",
-  "  // TODO: Is there a path from v to t?",
+  "  // TODO: Is there a path from v to t in G − s?",
   "  if there is such a path",
-  "    p = FIND-PATH(G, v, t)",
-  "    return ⟨s, v, p₁, . . . , t⟩",
+  "    p = FIND-PATH(G − s, v, t)",
+  "    return ⟨s, p₁, . . .⟩",
   "return NIL"
 ];
 export const N13_HAM_REDUCTION = [
@@ -330,7 +333,7 @@ export const LECTURE13 = {
             <div className="rule"><b>Hypotesen:</b> {rt("de fleste tror at $P \\neq NP$. Det er ikke bevist. Ikke bruk $P = NP$ som et bevist faktum.")}</div>
             <div className="rule"><b>{rt("Hvis $P = NP$:")}</b> {rt("alle ikke-trivielle språk i $P$ er NP-komplette. Dette følger av CLRS øvelse 34.3-6, der $\\emptyset$ og $\\{0,1\\}^*$ er de eneste språkene i $P$ som ikke er komplette for $P$.")}</div>
             <div className="rule"><b>{rt("Hvis $P \\neq NP$:")}</b> {rt("ingen NP-komplett språk er i $P$. Da er $P$ og NPC disjunkte.")}</div>
-            <div className="rule"><b>Hvorfor $P = NP$ følger:</b> {rt("reduksjonene er polynomiske og bevarer svaret. Hvis ett NP-komplett problem kan løses i polynomisk tid, kan alt i NP løses i polynomisk tid ved å oversette til det problemet (lysark 145–149).")}</div>
+            <div className="rule"><b>{rt("Hvorfor $P = NP$ følger:")}</b> {rt("reduksjonene er polynomiske og bevarer svaret. Hvis ett NP-komplett problem kan løses i polynomisk tid, kan alt i NP løses i polynomisk tid ved å oversette til det problemet (lysark 145–149).")}</div>
             <div className="warn"><b>Karp-reduksjoner:</b> {rt("fra et ikke-trivielt språk kan vi ikke redusere til $\\emptyset$ eller $\\Sigma^*$. Derfor står de utenfor NP-hard.")}</div>
             <h3>Bevis for NP-kompletthet: fast fremgangsmåte</h3>
             <N13BevisFig />
@@ -392,7 +395,8 @@ export const LECTURE13 = {
             <PseudoBlock title="FIND-SHORTEST-PATH(G, s, t) (lysark 174)" lines={N13_FIND_SHORTEST} />
             <p className="small muted">{rt("FIND-SHORTEST-PATH prøver $k = 0, 1, \\ldots, |G.V| - 1$, som er polynomisk mange forsøk fordi verdiene er antall kanter. Binærsøk i verdiområdet er raskere, og fungerer også når verdiområdet er eksponentielt stort (lysark 175).")}</p>
             <PseudoBlock title="FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t) (lysark 176)" lines={N13_FIND_WEIGHTED} />
-            <PseudoBlock title="FIND-PATH(G, s, t) (lysark 178 og pensum B.2)" lines={N13_FIND_PATH_REC} />
+            <PseudoBlock title="FIND-PATH(G, s, t) (pensum B.2)" lines={N13_FIND_PATH_REC} />
+            <p className="small muted">{rt("$G - s$ er grafen uten noden $s$ og kantene til og fra den. Uten dette kan rekursjonen gå i ring: har vi kantene $s \\to a$, $a \\to s$ og $s \\to t$, og prøver $a$ først, så kan $a$ nå $t$ via $s$, og vi går $s, a, s, a, \\ldots$ Lysark 178 viser en kortere versjon uten $G - s$ og uten testen $s = t$.")}</p>
             <p>{rt("Beslutning fra søk: et søkeprogram løser beslutningsproblemet direkte, så beslutning er ikke vanskeligere enn søk. Motsatt vei krever at fullføringsspørsmålet er i NP, og da kan vi reduserere søk til beslutning.")}</p>
             <ol className="plain">
               <li>{rt("Er dette en løsning? Det blir polynomisk.")}</li>

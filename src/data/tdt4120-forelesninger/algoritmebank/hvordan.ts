@@ -73,7 +73,7 @@ export const HV = {
   },
   "Binærsøk (Bisect)": {
     p: "Input er en sortert tabell $A[1 : n]$ og et tall $v$. Output er en indeks $q$ med $A[q] = v$, eller NIL hvis $v$ ikke finnes.",
-    h: "Sammenligner midtelementet med v og fjerner den halvdelen der v ikke kan være. Gjentas til v er funnet, eller området er tomt.",
+    h: "Sammenligner midtelementet med v og fjerner den halvdelen der v ikke kan være. Gjentas til v er funnet, eller området er tomt. Bisect′ gjør det samme med en løkke i stedet for rekursjon.",
     k: "Hvis $v$ finnes, ligger den i $A[p : r]$. Initialisering: hele tabellen. Vedlikehold: vi fjerner bare en halvdel der $v$ ikke kan være. Terminering: er $p > r$, er området tomt, så $v$ finnes ikke.",
     s: [
       "Styrke: $\\Theta(\\lg n)$ i verste tilfelle, mye raskere enn lineært søk på store tabeller.",
@@ -144,7 +144,7 @@ export const HV = {
     h: "Roten ligger i $A[1]$, aktive elementer i $A[1:A.heap-size]$. For indeks $i>1$ er forelder $\\lfloor i/2\\rfloor$. Barna ligger på $2i$ og $2i+1$ hvis indeksene er aktive. Hver forelder har minst like stor nøkkel som barna.",
     k: "Insert legger til sist og bruker Increase-Key. Etter en økning kan bare kanten til forelderen bryte ordenen, så elementet stiger. Extract-Max flytter siste aktive element til roten, krymper haugen og reparerer med Max-Heapify. Maximum leser bare roten.",
     f: ["Maximum og Extract-Max krever en ikke-tom haug. Insert krever ledig kapasitet. Increase-Key forutsetter kjent tabellindeks eller et indeksoppslag i konstant tid, og en nøkkel som er minst like stor som før."],
-    s: ["En min-haug snur sammenligningene. Minimum leser roten, Extract-Min flytter siste element til roten og synker mot minste barn. Decrease-Key stiger ved behov, Insert bruker Decrease-Key, og Build-Min-Heap reparerer nedenfra.", "Gir rask tilgang til ekstremverdien. Søsken har ingen sorteringskrav, og søk etter en vilkårlig nøkkel kan kreve å se på hele haugen."]
+    s: ["Min-haugen (Build-Min-Heap, Min-Heap-Extract-Min) bruker de samme ideene med omvendt ulikhet.", "Gir rask tilgang til ekstremverdien. Søsken har ingen sorteringskrav, og søk etter en vilkårlig nøkkel kan kreve å se på hele haugen."]
   },
   "MAX-HEAPIFY": {
     p: "Gitt en tabellrepresentert haug og en aktiv indeks $i$, gjør deltreet ved $i$ om til en maks-haug med de samme elementene. Prosedyren endrer tabellen.",
@@ -216,7 +216,7 @@ export const HV = {
   },
   "Generell graftraversering (prioritetskø)": {
     p: "Gitt $G$, en startnode $s$ og en prioritetsregel, besøk alle noder som kan nås fra $s$. Første oppdagelse kan lagre en forgjenger og gi et traverseringstre.",
-    h: "Merk $s$ oppdaget og legg den i køen. Ta ut neste etter prioritet, undersøk naboene og merk og legg inn nye noder. Fortsett til køen er tom.",
+    h: "Merk $s$ oppdaget og legg den i køen. Ta ut neste etter prioritetsregelen (i simuleringen den med lavest prioritetstall), undersøk naboene og merk og legg inn nye noder. Fortsett til køen er tom.",
     k: "Bare nåbare noder legges i kø. Hvis en nåbar node skulle mangle ved slutt, måtte en sti til den krysse en kant fra en behandlet node til en uoppdaget node. Den kanten ble undersøkt, så det kan ikke skje.",
     f: ["Merk ved innsetting for å unngå duplikater i denne varianten. Prioriteringsregelen avgjør rekkefølgen, og eventuelle nøkkeloppdateringer kommer i tillegg."],
     s: ["FIFO gir BFS-lag. En LIFO-kø der alle naboene legges inn samtidig gir en annen rekkefølge enn rekursiv DFS i noen grafer. For eksakt DFS, behold hver nodes neste nabo på stakken. Dijkstra og Prim legger til egne regler for å oppdatere prioriteter."]
@@ -240,7 +240,7 @@ export const HV = {
     h: "Alle noder starter i køen $Q$, med nøkkel $\\infty$ og forelder NIL. Sett nøkkelen til $r$ lik 0. Ta ut minste nøkkel. Gå gjennom naboene som fortsatt er i $Q$. Hvis kanten fra den nye noden veier mindre enn naboens nøkkel, oppdater nøkkel og forelder.",
     k: "Etter hver naboskann er nøkkelen til en node utenfor treet vekten av dens letteste kant inn til treet, eller $\\infty$. Minste nøkkel gir derfor en lett kant over snittet mellom treet og resten. Snittet respekterer de valgte kantene, som alle ligger inne i treet.",
     f: ["Kantvektene trenger ikke være forskjellige eller positive. Roten har forelder NIL, så den legger ikke en kant til treet."],
-    s: ["Vokser ett tre om gangen uten å sortere alle kanter. Binærhaug for nabolister og lineært søk med nabomatrise har ulike kostnader. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
+    s: ["Vokser ett tre om gangen uten å sortere alle kanter. Kjøretiden avhenger av prioritetskøen. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
   },
   "Dijkstra": {
     p: "Gitt en vektet graf, en kilde $s$ og ikke-negative kantvekter, finn avstandene fra $s$ og forgjengerne i et korteste-vei-tre.",
@@ -251,7 +251,8 @@ export const HV = {
   "Bellman-Ford": {
     p: "Gitt en rettet, vektet graf og kilde $s$, returner FALSE ved en nåbar negativ sykel. Ellers returner TRUE med avstander og forgjengere.",
     h: "Initialiser og relakser alle kanter i $V-1$ runder. Test deretter alle kanter for en mulig forbedring. En runde uten endringer kan brukes til tidlig stopp i en implementasjon.",
-    k: "Etter runde $i$ er avstanden riktig for noder med en korteste sti på høyst $i$ kanter: forgjengeren på en slik sti var riktig før runden. Uten nåbar negativ sykel holder $V-1$ kanter. På en nåbar negativ sykel er alle estimatene endelige. Hvis ingen kant kan forbedres, gir summen av ulikhetene $0\\le w(\\text{sykel})<0$, en motsigelse.",
+    k: "Etter runde $i$ er avstanden riktig for noder med en korteste sti på høyst $i$ kanter: forgjengeren på en slik sti var riktig før runden. Uten nåbar negativ sykel har hver nåbar node en korteste sti med høyst $V-1$ kanter, så etter $V-1$ runder er alle avstandene riktige. Hvis en kant fortsatt kan forbedres etter kontrollrunden, finnes en nåbar negativ sykel. Ellers gir ulikhetene $d(v)\\le d(u)+w(u,v)$ langs en sykel at $w(\\text{sykel})\\ge 0$.",
+    f: ["Kilden $s$ må være en node i grafen. En negativ sykel oppdages bare hvis den kan nås fra $s$. Grafen trenger ikke være sammenhengende. Med kantliste er kjøretiden $\\Theta(VE)$ når $E\\ge 1$; uten kanter er den $\\Theta(V)$, fordi bare initialiseringen gjenstår. Med nabolister må hver runde også besøke alle nodene, og da blir kjøretiden $O(V^2+VE)$."],
     s: ["Tåler negative vekter og oppdager nåbare negative sykler. Den oppgitte prosedyren bruker flere gjennomganger og returnerer et boolsk svar ved sykel, uten å klassifisere alle berørte noder."]
   },
   "DAG-Shortest-Paths": {
@@ -433,9 +434,9 @@ export const HV = {
   },
   "Søk vha. beslutning (FIND-PATH)": {
     p: "Gitt graf, start og mål, finn en sti eller meld at det ikke finnes noen. Terskelvarianten spør om det finnes en sti innenfor en gitt lengde.",
-    h: "En funnet sti svarer ja på tilhørende beslutningsspørsmål. For å bygge en sti fra beslutning, velg en nabo som fortsatt kan nå målet, og fjern nodene som allerede er brukt. Stopp ved målet. For korteste uvektede sti kan tersklene $0,\\ldots,V-1$ prøves.",
-    k: "Et positivt fullføringssvar bevarer muligheten til å nå målet etter neste valg. Fjerning av brukte noder hindrer gjentakelser. For begrenset lengde må fullføringsspørsmålet også bruke gjenværende budsjett.",
-    f: ["Lysarkenes TODO-linjer er skisser. En polynomisk reduksjon teller kall og eget arbeid, selv når beslutningsprosedyren ikke er kjent å være polynomisk."]
+    h: "En funnet sti svarer ja på tilhørende beslutningsspørsmål. For å bygge en sti fra beslutning, velg en nabo som fortsatt kan nå målet, og fjern nodene som allerede er brukt. Stopp ved målet. For korteste uvektede sti kan tersklene $0,\\ldots,V-1$ prøves. Motsatt vei er enklere: et søkeprogram svarer også ja eller nei. Optimal verdi kan finnes med terskelspørsmål, for eksempel ved binærsøk.",
+    k: "Et positivt fullføringssvar bevarer muligheten til å nå målet etter neste valg. Det rekursive kallet søker i $G-s$, grafen uten $s$ og kantene til og fra den, så ingen node brukes to ganger. Uten dette kan rekursjonen gå i ring: har vi kantene $s\\to a$, $a\\to s$ og $s\\to t$, og prøver $a$ først, kan $a$ nå $t$ bare via $s$, og vi går $s,a,s,a,\\ldots$ Testen $s=t$ stopper rekursjonen. Lysark 178 utelater både $G-s$ og denne testen, så her følger vi pensumheftet (B.2). For begrenset lengde må fullføringsspørsmålet også bruke gjenværende budsjett.",
+    f: ["Pseudokoden kaller beslutningsprosedyren som en subrutine. Kjøretiden er antall kall ganger tiden per kall, pluss eget arbeid i reduksjonen. Reduksjonen sier ikke noe om hvor raskt beslutningsproblemet kan løses."]
   },
   "VERIFY-SHORT-PATH": {
     p: "Gitt en graf, noder $u,v$, en grense $k$ og et ikke-tomt sertifikat med $n$ noder, avgjør om det beskriver en rute fra $u$ til $v$ med høyst $k$ kanter.",

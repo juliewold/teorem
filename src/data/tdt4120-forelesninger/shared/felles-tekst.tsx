@@ -4,6 +4,24 @@
 import * as React from "react";
 import katex from "katex";
 
+// Senket og hevet skrift skrevet utenfor $...$, som w_i, G_f, d(k)_ij og G^T. Brukes av tekst og pseudokode.
+const NOTASJON = /(?<![A-Za-zÆØÅæøå_])([A-Za-zπΠ])(?:\((k|k−1|\d)\))?_(ij|ik|kj|ii|\d{1,2}|[a-z])(?![A-Za-z0-9_])|(?<![A-Za-zÆØÅæøå])([dDπΠ])\((k|k−1|\d)\)|(?<![A-Za-z])([GA])\^T(?![A-Za-z])/g;
+// vis(tekst) tegner vanlige biter. stil(symbol, helt) farger et symbol med indeksen sin, så kodefargene beholdes.
+export function medNotasjon(s, vis = (tekst, _key) => tekst, stil = null) {
+  const re = new RegExp(NOTASJON.source, "g");
+  const out = []; let last = 0, k = 0, m;
+  while ((m = re.exec(s))) {
+    if (m.index > last) out.push(vis(s.slice(last, m.index), "n" + k++));
+    const senket = m[3], hevet = m[2] || m[5];
+    const symbol = m[1] || m[4] || m[6];
+    out.push(<span key={"n" + k++} style={stil ? stil(symbol, m[0]) : undefined}>{stil ? symbol : vis(symbol, "b")}{hevet ? <sup>({hevet})</sup> : m[6] ? <sup>T</sup> : null}{senket ? <sub>{senket}</sub> : null}</span>);
+    last = re.lastIndex;
+  }
+  if (!out.length) return vis(s, "n");
+  if (last < s.length) out.push(vis(s.slice(last), "n" + k++));
+  return out;
+}
+
 export const VB_ROLE_BY_CLS = { "v-p": "p", "v-r": "r", "v-q": "q", "v-x": "key", "v-L": "L", "v-Rt": "Rt", "v-j": "j", "v-i": "i", "v-key": "key", "v-m": "max", "v-k": "k", "v-ptr": "ptr", "v-n": "n", "v-A": "plain", "v-d": "d", "v-C": "C", "v-B": "B", "v-w": "plain", "v-y": "y", "v-z": "z" };
 // Ett felles fargesystem: variabelnavnet bestemmer fargen. Alle simuleringer bruker VARC (farger) og VAR_CLS (klasser).
 // Fargene er definert én gang i CSS (--v-*, i p1-head.html). Endre dem der.
@@ -11,7 +29,7 @@ export function VB(props) {
   // A[indeks] i en boks: A får turkis farge som i kodepanelet, indeksen beholder rollens farge.
   const ch = props.children;
   const m = typeof ch === "string" && ch.match(/^A(\[.+\])$/);
-  const content = m ? <><span className="c-teal">A</span>{m[1]}</> : ch;
+  const content = m ? <><span className="c-teal">A</span>{m[1]}</> : typeof ch === "string" ? medNotasjon(ch) : ch;
   return <span className={"vb r-" + (props.role || "plain")}>{content}</span>;
 }
 
@@ -83,18 +101,21 @@ export function mathSplit(s, key) {
   const parts = s.split(/\$([^$]+)\$/); const out = [];
   parts.forEach((p, i) => {
     if (i % 2 === 1) out.push(<TeX key={key + "m" + i} s={p} />);
-    else if (p) out.push(<React.Fragment key={key + "t" + i}>{p}</React.Fragment>);
+    else if (p) out.push(<React.Fragment key={key + "t" + i}>{medNotasjon(p)}</React.Fragment>);
   });
   return out;
 }
+// [[farge:tekst]] der teksten selv kan ha hakeparenteser, som i [[green:D = [0 3; 1 0]]].
+const INNI = "((?:[^\\[\\]]|\\[(?:[^\\[\\]]|\\[[^\\[\\]]*\\])*\\])+)";
+const FARGEORD = (navn, grupper) => grupper ? "\\[\\[(" + navn + "):" + INNI + "\\]\\]" : "\\[\\[" + navn + ":" + INNI.replace(/^\(/, "(?:") + "\\]\\]";
 export function rt(s) {
   if (typeof s !== "string") return s;
   if (s.indexOf("$") < 0 && s.indexOf("[[") < 0) return rtPlain(s);
-  const toks = s.split(/(\[\[\w+:[^\]]+\]\])/);
+  const toks = s.split(new RegExp("(" + FARGEORD("\\w+", false) + ")"));
   const out = [];
   toks.forEach((t, i) => {
     if (!t) return;
-    const cm = t.match(/^\[\[(\w+):([^\]]+)\]\]$/);
+    const cm = t.match(new RegExp("^" + FARGEORD("\\w+", true) + "$"));
     if (cm) { out.push(<span key={"c" + i} className={"c-" + cm[1]}>{mathSplit(cm[2], "c" + i)}</span>); return; }
     const parts = t.split(/\$([^$]+)\$/);
     parts.forEach((p, j) => {
@@ -106,13 +127,15 @@ export function rt(s) {
 }
 export function rtPlain(s) {
   if (typeof s !== "string") return s;
-  const out = []; const re = /\[\[(\w+):([^\]]+)\]\]|\{\{(\w+):([^}]+)\}\}/g; let last = 0; let m; let k = 0;
+  const out = []; const re = new RegExp(FARGEORD("\\w+", true) + "|\\{\\{(\\w+):([^}]+)\\}\\}", "g"); let last = 0; let m; let k = 0;
+  // Tekst uten senket eller hevet skrift legges inn som ren streng, slik som før.
+  const leggTil = (tekst) => { const del = medNotasjon(tekst); out.push(typeof del === "string" ? del : <React.Fragment key={"p" + k++}>{del}</React.Fragment>); };
   while ((m = re.exec(s))) {
-    if (m.index > last) out.push(s.slice(last, m.index));
-    if (m[1]) out.push(<span key={"r" + k++} className={"c-" + m[1]}>{m[2]}</span>);
+    if (m.index > last) leggTil(s.slice(last, m.index));
+    if (m[1]) out.push(<span key={"r" + k++} className={"c-" + m[1]}>{medNotasjon(m[2])}</span>);
     else out.push(<VB key={"r" + k++} role={m[3]}>{m[4]}</VB>);
     last = re.lastIndex;
   }
-  if (last < s.length) out.push(s.slice(last));
+  if (last < s.length) leggTil(s.slice(last));
   return out;
 }

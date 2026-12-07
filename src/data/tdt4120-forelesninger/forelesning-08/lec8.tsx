@@ -273,7 +273,7 @@ export const LECTURE8 = {
             <SimSCC />
             <p>{rt("Hvorfor trengs første DFS? Start den andre DFS-en på node $8$ i stedet for på den med størst $f$, og se hva som skjer.")}</p>
             <SimSCCFeil />
-            <div className="rule"><b>Snudd graf $G^T$:</b> {rt("de samme nodene, men alle kantene er snudd. Komponentene er de samme i $G$ og $G^T$.")}</div>
+            <div className="rule"><b>{rt("Snudd graf $G^T$:")}</b> {rt("de samme nodene, men alle kantene er snudd. Komponentene er de samme i $G$ og $G^T$.")}</div>
             <Fordyp tittel="Hvorfor virker det?">
               <p>{rt("Noden med størst $f$ ligger i en komponent uten innkommende kanter fra andre komponenter. I $G^T$ peker den ikke ut, så DFS fra den finner nøyaktig sin komponent.")}</p>
             </Fordyp>

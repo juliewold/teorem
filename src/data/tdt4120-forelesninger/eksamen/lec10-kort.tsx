@@ -67,7 +67,7 @@ export const EXAM_CARDS_PART_LEC10 = [
   {
     id: "e20a-4", lecture: 10, theme: 6, year: 2020, term: "august 2020", oppg: 4,
     title: "BFS på vektede grafer ved å dele kanter", source: SRC_20A,
-    text: ["Lurvik vil finne korteste vei i en vektet, rettet graf med positive heltallsvekter. Han erstatter hver kant (u, v) med vekt k med en sti ⟨u, x1, …, xk−1, v⟩ med k kanter, og kjører BFS. Hvilke fordeler og ulemper har metoden? Diskuter slektskap med algoritmer i pensum."],
+    text: ["Lurvik vil finne korteste vei i en vektet, rettet graf med positive heltallsvekter. Han erstatter hver kant (u, v) med vekt k med en sti ⟨u, x₁, …, xₖ₋₁, v⟩ med k kanter, og kjører BFS. Hvilke fordeler og ulemper har metoden? Diskuter slektskap med algoritmer i pensum."],
     note: "Kortet tar med hovedpoenget fra løsningsforslaget: ulempen er kjøretiden. Svaralternativene er laget for kortet. Diskusjonen om maksimal flyt med heltallskapasiteter er ikke med her.",
     ownOptions: true,
     options: [

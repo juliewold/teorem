@@ -28,7 +28,7 @@ export const LCS_CODE = [
   { n: "8", ln: 8, t: "    if x_i == y_j" },
   { n: "9", ln: 9, t: "      c[i, j] = c[i−1, j−1] + 1" },
   { n: "10", ln: 10, t: "      b[i, j] = ↖" },
-  { n: "11", ln: 11, t: "    elseif c[i−1, j] > c[i, j−1]" },
+  { n: "11", ln: 11, t: "    elseif c[i−1, j] ≥ c[i, j−1]" },
   { n: "12", ln: 12, t: "      c[i, j] = c[i−1, j]" },
   { n: "13", ln: 13, t: "      b[i, j] = ↑" },
   { n: "14", ln: 14, t: "    else c[i, j] = c[i, j−1]" },
@@ -61,7 +61,7 @@ const B = [];
 for (let i = 0; i <= M; i++) { C.push(new Array(NN + 1).fill(0)); B.push(new Array(NN + 1).fill(null)); }
 for (let i = 1; i <= M; i++) for (let j = 1; j <= NN; j++) {
   if (X[i - 1] === Y[j - 1]) { C[i][j] = C[i - 1][j - 1] + 1; B[i][j] = "↖"; }
-  else if (C[i - 1][j] > C[i][j - 1]) { C[i][j] = C[i - 1][j]; B[i][j] = "↑"; }
+  else if (C[i - 1][j] >= C[i][j - 1]) { C[i][j] = C[i - 1][j]; B[i][j] = "↑"; }
   else { C[i][j] = C[i][j - 1]; B[i][j] = "←"; }
 }
 export const LCS_LENGDE = C[M][NN];
@@ -196,7 +196,7 @@ function byggLengde() {
         const t = kopi(tab);
         t[i - 1][j - 1] = { ...tab[i - 1][j - 1], state: "src", color: VCOL6.i };
         const pilDiag = [{ r1: i, c1: j, r2: i - 1, c2: j - 1, color: VCOL6.i, mk: "i" }];
-        steg.push({ line: "9", eq: `c[${i}, ${j}] = c[${i - 1}, ${j - 1}] + 1 = ${C[i - 1][j - 1]} + 1 = ${v}`, txt: `Diagonalcellen (${i - 1}, ${j - 1}) er ${C[i - 1][j - 1]}. Vi legger til 1 for det felles tegnet ${x}. Det skader aldri å ta med et felles tegn.`, tab: merk(t, cur), cur, pil: pilDiag, vars: [...vars, ["c", v]] });
+        steg.push({ line: "9", eq: `c[${i}, ${j}] = c[${i - 1}, ${j - 1}] + 1 = ${C[i - 1][j - 1]} + 1 = ${v}`, txt: `Diagonalcellen (${i - 1}, ${j - 1}) er ${C[i - 1][j - 1]}. Tegnet ${x} står i begge ordene, så det kan være med i en lengste felles delsekvens. Vi legger til 1 og bruker diagonalcellen.`, tab: merk(t, cur), cur, pil: pilDiag, vars: [...vars, ["c", v]] });
         tab[i][j] = { val: v, state: "done", color: VCOL6.c };
         add(10, `b[${i}, ${j}] = ↖`, "Pilen ↖ betyr at verdien kom fra diagonalen. Vi lagrer den nå, fordi det er herfra løsningen skal hentes senere.", { cur, pil: pilDiag, vars: [...vars, ["c", v]] });
       } else {
@@ -207,8 +207,8 @@ function byggLengde() {
         const pilOpp = [{ r1: i, c1: j, r2: i - 1, c2: j, color: VCOL6.n, mk: "n" }];
         const pilVen = [{ r1: i, c1: j, r2: i, c2: j - 1, color: VCOL6.p, mk: "p" }];
         const stor = Math.max(opp, venstre);
-        steg.push({ line: "11", eq: `max(c[${i - 1}, ${j}], c[${i}, ${j - 1}]) = max(${opp}, ${venstre}) = ${stor}`, txt: "Tegnene er ulike, så vi dropper ett av dem. Over dropper vi X[" + i + "], til venstre dropper vi Y[" + j + "]. Vi tar den største. Ved likhet tar vi venstre, som i pseudokoden.", tab: merk(t, cur), cur, pil: [...pilOpp, ...pilVen], vars: [...vars, ["c", stor]] });
-        if (opp > venstre) {
+        steg.push({ line: "11", eq: `max(c[${i - 1}, ${j}], c[${i}, ${j - 1}]) = max(${opp}, ${venstre}) = ${stor}`, txt: "Tegnene er ulike, så vi dropper ett av dem. Over dropper vi X[" + i + "], til venstre dropper vi Y[" + j + "]. Vi tar den største. Ved likhet tar vi over, som i pseudokoden.", tab: merk(t, cur), cur, pil: [...pilOpp, ...pilVen], vars: [...vars, ["c", stor]] });
+        if (opp >= venstre) {
           tab[i][j] = { val: opp, state: "done", color: VCOL6.c };
           add(12, `c[${i}, ${j}] = c[${i - 1}, ${j}] = ${opp}`, `Vi tar verdien over, ${opp}, og lagrer den i cellen (${i}, ${j}).`, { cur, pil: pilOpp, vars: [...vars, ["c", opp]] });
           add(13, `b[${i}, ${j}] = ↑`, "Pilen ↑ betyr at verdien kom fra cellen over. Vi lagrer den nå, fordi løsningen skal hentes ut senere.", { cur, pil: pilOpp, vars: [...vars, ["c", opp]] });
@@ -274,7 +274,7 @@ function byggUtskrift() {
       add("p4", `PRINT-LCS(b, X, ${i - 1}, ${j - 1})`, `Vi går diagonalt til (${i - 1}, ${j - 1}). Tegnet skrives ut først når vi kommer tilbake hit.`, { i: i - 1, j: j - 1 }, [["i", i - 1], ["j", j - 1]]);
       rek(i - 1, j - 1);
       utskrift.push(X[i - 1]);
-      add("p5", `print x_${i} = ${X[i - 1]}`, `Tegnet ${X[i - 1]} skrives ut nå. Det er X[${i}].`, cur, [["i", i], ["j", j]]);
+      add("p5", `print x${String(i).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[Number(d)])} = ${X[i - 1]}`, `Tegnet ${X[i - 1]} skrives ut nå. Det er X[${i}].`, cur, [["i", i], ["j", j]]);
     } else if (ar === "↑") {
       add("p6", `b[${i}, ${j}] = ↑`, `Pilen peker opp, så X[${i}] er ikke med her. Vi går opp.`, cur, [["i", i], ["j", j]]);
       pilene.push({ r1: i, c1: j, r2: i - 1, c2: j, color: VCOL6.b, mk: "b" });

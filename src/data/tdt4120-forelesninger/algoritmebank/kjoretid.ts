@@ -1,5 +1,5 @@
-// Kjøretider for Algoritmebanken, kontrollert mot pensumheftet 2026 (læringsmål D, E, F, I, J, K, L, M, N og Z6),
-// og mot tabellene og utregningene i forelesningene 1–14.
+// Kjøretider for Algoritmebanken. Kildene er CLRS 4. utgave, forelesningslysarkene 2026 og pensumheftet 2026.
+// Der kildene ikke oppgir en grense, er den utledet fra pseudokoden som vises for oppføringen.
 //
 // Terminologi og notasjon som i undervisningen:
 //   Beste / Gjennomsnittlig / Verste  – tre tilfeller for deterministiske algoritmer (forelesning 1, 3, 4, 5).
@@ -7,8 +7,8 @@
 //   Forventet                         – snitt over algoritmens egne tilfeldige valg, eller hashing med uniform hashing.
 //   Amortisert                        – snitt over en følge av operasjoner (forelesning 2a, 9).
 //   Alle tilfeller                    – samme kjøretid i alle tilfeller.
-//   Θ brukes der undervisningen bruker Θ. O brukes der undervisningen bruker O (for eksempel heap-operasjoner og
-//   union-find), og O(VE) (Bellman-Ford er Θ(VE) med kantliste og minst én kant).
+//   Θ brukes der kildene bruker Θ, for eksempel Bellman-Ford med Θ(VE). O brukes der kildene bruker O,
+//   for eksempel heap-operasjoner og union-find. Ω brukes der lysarkene bare gir en nedre grense.
 //
 // Rader: [tilfelle, kjøretid, hvorfor]. Fargen settes etter tilfellet, se FARGE nedenfor.
 // Problemer uten kjent polynomisk algoritme får ingen kunstig kjøretid: der står «Ingen kjent polynomisk».
@@ -26,14 +26,15 @@ const KT: Record<string, string[][]> = {
   "Quicksort": [
     ["Beste", "$\\Theta(n \\lg n)$", "pivoten deler tabellen omtrent likt, så det er $\\lg n$ nivåer"],
     ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "over uniforme permutasjoner av ulike nøkler er forventet antall sammenligninger $\\sum_{k=1}^{n-1} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$, samme utregning som Randomized-Quicksort"],
-    ["Verste", "$\\Theta(n^2)$", "sortert input med siste element som pivot: $n$ nivåer"]],
+    ["Verste", "$\\Theta(n^2)$", "sortert input eller bare like nøkler, med siste element som pivot: $n$ nivåer"]],
   "Randomized-Quicksort": [
-    ["Forventet", "$\\Theta(n \\lg n)$", "for en vilkårlig tabell med ulike nøkler og uniformt tilfeldig pivot. To elementer sammenlignes høyst én gang. Med $k$ som avstand mellom rangene er forventet antall sammenligninger er $\\sum_{k=1}^{n-1} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$"],
+    ["Forventet", "$\\Theta(n \\lg n)$", "for en vilkårlig tabell med ulike nøkler og uniformt tilfeldig pivot. To elementer sammenlignes høyst én gang. Med $k$ som avstand mellom rangene er forventet antall sammenligninger $\\sum_{k=1}^{n-1} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$"],
     ["Verste", "$\\Theta(n^2)$", "Med bare like nøkler blir hver deling skjev uansett pivotvalg. Med ulike nøkler kan pivoten tilfeldigvis bli et ytterpunkt i hvert kall."]],
   "Heapsort": [
-    ["Beste", "$\\Theta(n)$", "Når like nøkler er tillatt: med alle nøkler like tar hvert av de $n-1$ uttakene konstant tid. Selve løkka gir en lineær nedre grense."],
-    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "Over uniforme permutasjoner av ulike nøkler gir sammenligningstreet nedre grense $\\Omega(n\\lg n)$ i snitt."],
-    ["Verste", "$\\Theta(n \\lg n)$", "Bygging tar $\\Theta(n)$ og $n-1$ reparasjoner tar høyst $O(\\lg n)$ hver. Sammenligningsgrensen gir $\\Omega(n\\lg n)$."],
+    ["Beste (ulike nøkler)", "$\\Theta(n \\lg n)$", "CLRS (oppgave 6.4-5): med ulike nøkler er også beste tilfelle $\\Omega(n\\lg n)$. Utvinningsfasen gir fortsatt $n-1$ reparasjoner som hver kan gå flere nivåer ned. Bygging tar $\\Theta(n)$."],
+    ["Beste (alle nøkler like)", "$\\Theta(n)$", "Beste tilfelle på lysarket (forelesning 5) er $\\Theta(n)$, og det forutsetter like nøkler. Bygging gjør ingen bytter, og hver Max-Heapify stopper med én sammenligning, siden $A[l] > A[i]$ er falsk."],
+    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "Øvre grense fra verste tilfelle, og nedre grense $\\Omega(n\\lg n)$ fra sammenligningsargumentet, også i snitt."],
+    ["Verste", "$\\Theta(n \\lg n)$", "Bygging tar $\\Theta(n)$, og $n-1$ reparasjoner tar høyst $O(\\lg n)$ hver."],
   ],
   "Counting-Sort": [
     ["Alle tilfeller", "$\\Theta(n + k)$", "Nullstilling og summering går over $k+1$ tellere. Telling og plassering går hver over $n$ elementer."],
@@ -53,10 +54,10 @@ const KT: Record<string, string[][]> = {
   "Randomized-Select": [
     ["Beste", "$\\Theta(n)$", "Pivoten kan treffe rangen direkte etter én partisjonering."],
     ["Forventet", "$\\Theta(n)$", "Med ulike nøkler og uniformt pivotvalg er sannsynligheten minst $1/2$ for at høyst $3/4$ av området gjenstår. Det tar i snitt høyst to forsøk per slik reduksjon. Lineært arbeid per deltabell gir en geometrisk sum $O(n)$, og første partisjonering tar $\\Theta(n)$."],
-    ["Verste", "$\\Theta(n^2)$", "Ved søk etter maksimum kan pivoten alltid være minimum. Med bare like nøkler og søk etter minimum gir alle pivotvalg en skjev deling. Partisjonering over størrelsene $n,n-1,\\ldots,2$ gir kvadratisk tid."],
+    ["Verste", "$\\Theta(n^2)$", "Pivoten er alltid det minste elementet, og vi søker etter det største. Da forkastes bare pivoten i hver runde, og partisjoneringene over størrelsene $n,n-1,\\ldots,2$ gir kvadratisk tid."],
   ],
   "Select": [
-    ["Verste", "$\\Theta(n)$", "Med ulike nøkler garanterer medianen av medianene at en fast andel kan forkastes. Bruk opprinnelig indeks til å skille like nøkler ved behov."],
+    ["Verste", "$\\Theta(n)$", "Med ulike nøkler garanterer medianen av medianene at en fast andel kan forkastes. Bruk opprinnelig indeks til å skille like nøkler ved behov. De $k$ minste kan dermed finnes i $O(n)$ tid."],
   ],
   "Rotfestede trær": [
     ["Forelder / første barn / neste søsken", "$\\Theta(1)$", "Les ett felt i noden når representasjonen har den aktuelle pekeren."],
@@ -106,13 +107,12 @@ const KT: Record<string, string[][]> = {
     ["Ett kall", "$\\Theta(1+\\min(k,s))$", "Løkka stopper etter $k$ uttak eller når den er tom."],
     ["Amortisert per stakkoperasjon", "$O(1)$", "Fra tom stakk kan hver Push belastes for høyst én senere fjerning. Dette gjelder en sekvens av Push, Pop og Multipop."]],
   "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": [
-    ["Maksimum", "$\\Theta(1)$", "Leser roten."],
-    ["Insert / Increase-Key, verste", "$\\Theta(\\lg n)$", "Med ledig kapasitet for Insert og kjent indeks for Increase-Key. Nøkkelen kan stige ett nivå per bytte."],
-    ["Extract-Max, verste", "$\\Theta(\\lg n)$", "En reparasjon fra roten. Min-variantene har de samme grensene."],
-  ],
+    ["Max-Heap-Maximum", "$\\Theta(1)$", "Leser roten."],
+    ["Insert / Increase-Key", "$O(\\lg n)$", "Med ledig kapasitet for Insert og kjent indeks for Increase-Key. Nøkkelen stiger ett nivå per bytte, så i verste tilfelle går den helt til roten."],
+    ["Extract-Max", "$O(\\lg n)$", "Én reparasjon fra roten med Max-Heapify. Min-variantene har de samme grensene."]],
   "MAX-HEAPIFY": [
     ["Beste", "$\\Theta(1)$", "Ordenen holder allerede ved $i$."],
-    ["Verste", "$\\Theta(\\lg n)$", "Fra roten kan nøkkelen synke til et blad. Konstant arbeid per nivå, og haugens høyde er $\\lfloor \\lg n\\rfloor$."],
+    ["Verste", "$\\Theta(\\lg n)$", "Fra roten kan nøkkelen synke til et blad. Konstant arbeid per nivå, og haugens høyde er $\\lfloor \\lg n\\rfloor$. For et vilkårlig kall skriver boka og lysarkene $O(\\lg n)$."],
   ],
   "BUILD-MAX-HEAP": [
     ["Alle tilfeller", "$\\Theta(n)$", "Det er høyst $\\lceil n/2^{h+1}\\rceil$ noder med høyde $h$. Arbeidet per indre node er $O(h)$, og $\\sum_{h\\ge 1} h/2^h=2$. Avrundingen legger til høyst $O((\\lg n)^2)$. Løkka kaller Heapify på $\\lfloor n/2\\rfloor$ noder, som også gir $\\Omega(n)$."],
@@ -122,55 +122,48 @@ const KT: Record<string, string[][]> = {
     ["Link", "$\\Theta(1)$", "Sammenligner rangene til to røtter og endrer én peker og eventuelt ett rangfelt."],
     ["Amortisert", "$O(\\alpha(n))$", "Find-Set følger foreldre. Union gjør to Find-Set og én Link. Med begge heuristikkene koster en sekvens på $m$ operasjoner $O(m\\alpha(n))$"]],
   "Connected-Components og Same-Component": [
-    ["Alle tilfeller", "$O(V + E \\cdot \\alpha(V))$", "Ett Make-Set per node, to Find-Set per kant og høyst én Union per kant"],
-    ["Same-Component, amortisert", "$O(\\alpha(V))$", "To Find-Set etterfulgt av én sammenligning"]],
+    ["Alle tilfeller", "$O((V + E)\\,\\alpha(V))$", "Med union etter rang og stikomprimering: $V$ Make-Set, to Find-Set per kant og høyst én Union per kant (CLRS 21.2). Siden Make-Set tar konstant tid, holder også $O(V + E\\,\\alpha(V))$."],
+    ["Same-Component, amortisert", "$O(\\alpha(V))$", "To Find-Set og én sammenligning. Amortisert grense med union etter rang og stikomprimering."]],
   "Grafrepresentasjoner": [
     ["Alle kanter, nabolister", "$\\Theta(V+E)$", "Les alle nabolistene. En rettet kant har én listeoppføring, og en urettet kant har to."],
     ["Alle kanter, nabomatrise", "$\\Theta(V^2)$", "Skann alle cellene i matrisen."],
-    ["Ett kantoppslag, nabolister", "$O(V)$ i verste fall", "Søk etter $v$ i nabolista til $u$, som har høyst $V$ oppføringer i en enkel graf."],
-    ["Ett kantoppslag, nabomatrise", "$\\Theta(1)$", "Les cellen $A[u,v]$ direkte."],
-  ],
+    ["Ett kantoppslag, nabolister", "$O(V)$", "Søk etter $v$ i nabolista til $u$, som i verste fall har rundt $V$ oppføringer i en enkel graf."],
+    ["Ett kantoppslag, nabomatrise", "$\\Theta(1)$", "Les cellen $A[u,v]$ direkte."]],
   "BFS (bredde-først-søk)": [
+    ["Nabolister, beste", "$\\Theta(V)$", "$s$ når ingen andre noder, så initialiseringen av de $V$ nodene dominerer (lysark, forelesning 8)."],
     ["Nabolister, verste", "$\\Theta(V+E)$", "Initialiser alle $V$ noder, og skann bare listene til nådde noder. Når alle nås, leses $E$ oppføringer i rettet graf eller $2E$ i urettet graf."],
-    ["Nabomatrise, verste", "$\\Theta(V^2)$", "Hver nådd node krever en hel rad med $V$ oppslag. I verste fall nås alle."],
-  ],
+    ["Nabomatrise, verste", "$\\Theta(V^2)$", "Hver nådd node krever en hel rad med $V$ oppslag. I verste fall nås alle."]],
   "Print-Path (BFS)": [
     ["Med ferdig BFS-tre", "$\\Theta(k)$ for en sti med $k$ noder, $\\Theta(1)$ uten sti", "Ett kall per node på stien. En unåbar node har ingen forgjenger."],
   ],
   "DFS og DFS-Visit (dybde-først-søk)": [
-    ["DFS, nabolister", "$\\Theta(V+E)$", "Ytre løkke sikrer at alle noder besøkes. Totalt én skanning av alle nabolister, med én oppføring per rettet kant og to per urettet kant."],
+    ["DFS, nabolister", "$\\Theta(V+E)$", "Ytre løkke sikrer at alle noder besøkes, og DFS-Visit kalles én gang per node. Til sammen blir det én skanning av alle nabolister, med én oppføring per rettet kant og to per urettet kant."],
     ["DFS, nabomatrise", "$\\Theta(V^2)$", "Hver av de $V$ nodene krever $V$ cellesjekker i sin rad."],
-    ["DFS-Visit", "$O(V+E)$", "Med nabolister er arbeidet i ett kall proporsjonalt med antall noder det oppdager pluss lengden av listene deres."],
   ],
   "Topological-Sort": [
     ["Med nabolister", "$\\Theta(V+E)$", "DFS pluss $V$ innsettinger fremst i en lenket liste, hver i konstant tid."],
-    ["Med nabomatrise", "$\\Theta(V^2)$", "DFS skanner én hel rad per node."],
   ],
   "Strongly-Connected-Components": [
     ["Med nabolister", "$\\Theta(V+E)$", "To DFS-pass og én transponering. Legg hver ferdig node fremst ved første pass, så rotordenen fås uten separat sortering."],
-    ["Med nabomatrise", "$\\Theta(V^2)$", "Begge DFS-pass og transponeringen skanner tabeller med $V^2$ celler."],
   ],
   "Generell graftraversering (prioritetskø)": [
-    ["Faste prioriteter, binærhaug", "$O(E+V\\lg(V+1))$", "Skann nabolistene til nådde noder. Hver nådd node settes inn og tas ut én gang."],
-    ["Med prioritetsoppdateringer, binærhaug", "$O((V+E)\\lg(V+1))$", "Denne grensen gjelder hvis hver undersøkte kant gir høyst én oppdatering."],
-  ],
+    ["Beste", "$\\Omega(V)$", "Nedre grense fra lysarket (forelesning 8): søket starter ett sted og kan stoppe uten å nå andre noder. Resten avhenger av køen."],
+    ["Verste", "$\\Omega(V+E)$", "Nedre grense fra lysarket: alle noder og kanter undersøkes. Med nabolister gir FIFO- og LIFO-kø $\\Theta(V+E)$, mens en dyrere kø gir mer."]],
   "Generic-MST": [
     ["Ingen egen kjøretid", "Se Kruskal og Prim", "generisk metode: kjøretiden avhenger av hvordan de trygge kantene finnes"]],
   "MST-Kruskal": [
-    ["Sammenhengende, enkel graf", "$O(E \\lg V)$", "Sortering i $O(E\\lg E)$, deretter $O(V+E\\alpha(V))$ for skogen. Sammenheng gir $V\\le E+1$. For en enkel graf gir $E=O(V^2)$ også grensen $O(E\\lg V)$."]],
+    ["Sammenhengende, enkel graf", "$O(E \\lg V)$", "Sortering i $O(E\\lg E)$, deretter $O((V+E)\\alpha(V))$ for skogen. Sammenheng gir $V\\le E+1$. For en enkel graf gir $E=O(V^2)$ også grensen $O(E\\lg V)$."]],
   "MST-Prim": [
-    ["Binær haug", "$O(E \\lg V)$", "CLRS 21.2, med nabolister, konstant tid for medlemskap i Q og en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$. Sammenheng gir $V\\le E+1$."],
-    ["Fibonacci-haug", "$O(E + V \\lg V)$", "CLRS 21.2, med nabolister: $V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."],
-    ["Nabomatrise", "$\\Theta(V^2)$", "Utledet for lineært valg av neste node. Hver av $V$ runder søker lineært etter minste nøkkel og leser én matriserad."]],
+    ["Binær haug", "$O(E \\lg V)$", "Nabolister, konstant tid for medlemskap i $Q$ og en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$."],
+    ["Fibonacci-haug", "$O(E + V \\lg V)$", "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."]],
   "Dijkstra": [
     ["Binær haug", "$O((V+E)\\lg V)$", "Med nabolister og alle noder i køen: $V$ uttak og høyst $E$ reduksjoner i $O(\\lg V)$ hver. Hvis alle noder nås, forenkles grensen til $O(E\\lg V)$."],
     ["Fibonacci-haug", "$O(E+V\\lg V)$", "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ reduksjoner i amortisert $O(1)$."],
-    ["Lineært valg", "$\\Theta(V^2)$", "I en enkel graf med nabolister skanner hvert av $V$ uttak gjenværende nøkler. De $E=O(V^2)$ kantene skannes én gang. Nabomatrise gir også $\\Theta(V^2)$."],
+    ["Lineært valg", "$O(V^2)$", "Køen er en vanlig tabell: hvert av $V$ uttak søker gjennom den, og de $E$ kantene undersøkes én gang. $O(V^2+E)=O(V^2)$."],
   ],
   "Bellman-Ford": [
-    ["Nabolister", "$O(V^2+VE)$", "CLRS 4, s. 613. Hver runde går gjennom alle nabolistene. Når $E=\\Omega(V)$, er grensen $O(VE)$."],
-    ["Kantliste, faste runder", "$\\Theta(V+VE)$", "Utledet. Initialiser $V$ noder, kjør $V-1$ runder over kantlista og avslutt med en kontrollrunde som kan avbrytes ved treff. For $E\\ge1$ er dette $\\Theta(VE)$."],
-  ],
+    ["Kantliste (som i pseudokoden)", "$\\Theta(VE)$", "Lysarkene oppgir $\\Theta(VE)$: $V-1$ runder gjennom alle $E$ kantene. Initialisering tar $\\Theta(V)$ og kontrollrunden $\\Theta(E)$."],
+    ["Nabolister", "$O(V^2+VE)$", "CLRS oppgir denne grensen for nabolister: hver runde besøker også alle $V$ listene. Den er $O(VE)$ når $E\\ge V$."]],
   "DAG-Shortest-Paths": [
     ["Nabolister", "$\\Theta(V+E)$", "CLRS 4, s. 617. Topologisk sortering og én RELAX per kant."]],
   "Initialize-Single-Source": [
@@ -186,13 +179,13 @@ const KT: Record<string, string[][]> = {
   "Transitive-Closure": [
     ["Alle tilfeller", "$\\Theta(n^3)$", "$n$ runder med $n^2$ celler. Én og/eller-oppdatering tar konstant tid. Den boolske matrisen bruker $\\Theta(n^2)$ plass."]],
   "Ford-Fulkerson-Method og Ford-Fulkerson": [
-    ["Heltallskapasiteter", "$O(E \\cdot |f^*|)$", "Med nabolister koster hvert søk og hver oppdatering $O(V+E)$. Heltall gir høyst $|f^*|$ økninger, pluss siste søk. Når $V=O(E)$ og $|f^*|\\ge 1$, blir grensen $O(E|f^*|)$."]],
+    ["Heltallskapasiteter", "$O(E \\cdot |f^*|)$", "Med nabolister koster hvert søk og hver oppdatering $O(V+E)$. Heltall gir høyst $|f^*|$ økninger, pluss siste søk. Når $V=O(E)$ og $|f^*|\\ge 1$, blir grensen $O(E|f^*|)$. Med irrasjonale kapasiteter terminerer metoden ikke nødvendigvis."]],
   "Edmonds-Karp": [
     ["Alle tilfeller", "$O(VE^2)$", "Hver runde metter minst én restkant. Samme rettede kant kan bli kritisk $O(V)$ ganger fordi BFS-avstanden til starten må øke med minst 2 mellom gangene. Det gir $O(VE)$ runder. Hver BFS tar $O(V+E)=O(E)$ når $V=O(E)$."]],
   "Restnett og forøkende sti": [
-    ["Alle tilfeller", "$\\Theta(V + E)$", "hver kant gir høyst to restkanter"]],
+    ["Finne en forøkende sti", "$O(E)$", "Ett BFS- eller DFS-søk i restnettet, som har høyst $2E$ kanter. $O(V+E)=O(E)$ når alle noder ligger på en vei fra $s$ til $t$."]],
   "Minimalt snitt (maks-flyt/min-snitt)": [
-    ["Etter maks-flyt", "$\\Theta(V + E)$", "én BFS i restnettet"]],
+    ["Etter maks-flyt", "$O(E)$", "Ett søk fra $s$ i restnettet finner nodene i $S$. Restnettet har høyst $2E$ kanter, og $E\\ge V-1$ når alle noder ligger på en sti fra $s$ til $t$ (CLRS sin antakelse)."]],
   "Bipartitt matching med maks-flyt": [
     ["Alle tilfeller", "$O(VE)$", "I det reduserte nettet er $V=O(E)$. En enhet per runde og høyst $V$ par gir $O(VE)$ totalt."]],
   "Stavkapping, rekursiv (CUT-ROD)": [
@@ -209,9 +202,8 @@ const KT: Record<string, string[][]> = {
   "PRINT-LCS": [
     ["Alle tilfeller", "$O(m + n)$", "hvert kall går ett steg mot øverst til venstre"]],
   "Knapsack(n, W), rekursiv": [
-    ["Verste", "$\\Theta(2^n)$", "Hvis alle får plass, gir hvert valg to kall helt ned til tomt utvalg. Treet har $2^n$ blader og konstant arbeid per node."],
-    ["Med memoisering", "$O(nW)$", "Høyst $(n+1)(W+1)$ tilstander for positiv $W$, med høyst to valg per tilstand og konstante oppslag. Noen tilstander nås aldri."],
-  ],
+    ["Verste", "$\\Theta(2^n)$", "Pseudokoden her, uten memoisering. Hvis alle får plass, gir hvert valg to kall helt ned til tomt utvalg."],
+    ["Med memoisering", "$O(nW)$", "En annen variant enn pseudokoden: hvert par $(i,j)$ løses høyst én gang. Pensumheftet (appendiks E) skriver $\\Theta(nW)$, som gjelder når alle delinstansene løses."]],
   "0-1 ryggsekk (Knapsack′)": [
     ["Alle tilfeller", "$\\Theta(nW)$", "For positive $n,W$ dominerer de $n(W+1)$ cellene med to eller færre oppslag per celle. Analysen teller tabelloperasjoner med konstant kostnad."],
   ],
@@ -219,15 +211,13 @@ const KT: Record<string, string[][]> = {
     ["Med ferdig tabell", "$\\Theta(n)$", "Sjekker én gjenstand per rad fra $n$ ned til 1."],
   ],
   "Aktivitetsutvelgelse": [
-    ["Med flettesortering", "$\\Theta(n \\lg n)$", "Flettesortering etter sluttid dominerer $\\Theta(n)$ for utvalget."],
-    ["Etter sortering", "$\\Theta(n)$", "$n-1$ kompatibilitetstester og høyst én konstanttids innsetting per aktivitet."],
-  ],
+    ["Med sortering", "$O(n \\lg n)$", "Sorteringen etter sluttid dominerer utvalget."],
+    ["Etter sortering", "$\\Theta(n)$", "Pseudokoden forutsetter sortert input: $n-1$ kompatibilitetstester og høyst én innsetting per aktivitet."]],
   "Rec-Act-Sel": [
-    ["Verste, sortert input", "$\\Theta(n)$", "Hvert kall fortsetter ved neste indeks. Samlet sjekkes høyst $n$ aktiviteter, og en full gjennomgang kan kreves."],
+    ["Etter sortering", "$\\Theta(n)$", "Hvert kall fortsetter der det forrige stoppet, så hver aktivitet undersøkes én gang."],
   ],
   "Fraksjonell ryggsekk (kontinuerlig)": [
-    ["Med flettesortering", "$\\Theta(n \\lg n)$", "Beregn $n$ forholdstall, sorter dem med flettesortering og gå gjennom listen på høyst $O(n)$ tid."],
-  ],
+    ["Med sortering", "$O(n \\lg n)$", "Beregn $n$ kilopriser, sorter dem og gå gjennom listen én gang."]],
   "Huffman-koding": [
     ["Øvre grense", "$O(n \\lg n)$", "Bygg min-haugen i $\\Theta(n)$. Hver av de $n-1$ sammenslåingene gjør to uttak og én innsetting, hver i høyst $O(\\lg n)$."],
   ],
@@ -239,20 +229,23 @@ const KT: Record<string, string[][]> = {
   "CIRCUIT-SAT": [
     ["Ingen kjent polynomisk", "NP-komplett", ""]],
   "Søk vha. beslutning (FIND-PATH)": [
-    ["Lineært terskelsøk", "$O(V\\cdot T)$", "Opptil $V$ terskler med ett Find-Path-kall i tid $T$ per terskel."],
-    ["Binærsøk på heltallsvekter", "$O(\\lg(1+U))$ kall", "Med ikke-negative heltallsvekter og positiv øvre grense $U$ halveres intervallet for hvert kall."],
-  ],
+    ["HAS-SHORT-PATH", "$O(V+E)$", "Ett BFS-søk med nabolister, deretter ett oppslag."],
+    ["FIND-SHORTEST-PATH", "$O(V\\cdot T)$", "Opptil $V$ terskler med ett kall i tid $T$ per terskel. Pensumheftet skriver $\\Theta(V)$ ganger $T$ for verste tilfelle."],
+    ["FIND-SHORTEST-WEIGHTED-PATH", "$O(\\lg w)$ kall", "Binærsøk over ikke-negative heltallsvekter fra 0 til vekten $w$ av den første stien."],
+    ["FIND-PATH rekursivt", "Polynomisk", "Hvis beslutningen kan tas i polynomisk tid. Hvert nivå fjerner $s$ og prøver bare kantene ut fra den, så en rettet graf gir høyst $E$ beslutningskall og $V-1$ rekursive kall. Å lage $G-s$ tar polynomisk tid."]],
   "VERIFY-SHORT-PATH": [
-    ["Verste fall", "$\\Theta(n)$", "$n-1$ kantoppslag når sertifikatet består alle testene, med konstant tid per oppslag."]],
+    ["Verste (konstant kantoppslag)", "$\\Theta(n)$", "$n-1$ kantoppslag når sertifikatet består alle testene. Med nabomatrise eller hashtabell over kantene er hvert oppslag konstant tid. Med nabolister blir hvert oppslag $O(V)$, og hele sjekken $O(nV)$."]],
+  "VERIFY-LONG-PATH": [
+    ["Verste (konstant kantoppslag)", "$\\Theta(n^2)$", "Lysark 115 sjekker bare lengde, endepunkter og kanter, som tar $\\Theta(n)$ med konstant tid per oppslag. Utvidelsen vår sammenligner alle $\\binom{n}{2}$ nodepar for å sikre en enkel sti, og det gir $\\Theta(n^2)$."]],
   "CLIQUE (klikk)": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
     ["Sjekke sertifikatet", "$\\binom{k}{2}$ kantoppslag", "en klikk med $k$ noder har $\\binom{k}{2}$ kanter"]],
   "SUBSET-SUM": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
-    ["Tabell (pseudopolynomisk)", "$\\Theta(nt)$", "Ikke-negative heltall og positivt mål $t$. Én rad per tall og én kolonne per sum til $t$."]],
+    ["Tabell (pseudopolynomisk)", "$\\Theta(nt)$", "Lysark (forelesning 14): reduksjonen til binær ryggsekk, med vekt lik verdi, gir en pseudopolynomisk løsning. Én rad per tall og én kolonne per sum til $t$."]],
   "VERTEX-COVER": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
-    ["Sjekke sertifikatet", "polynomisk", "Skann kantlista i $\\Theta(1+E)$ tid etter at de valgte nodene er markert."]],
+    ["Sjekke sertifikatet", "polynomisk", "Skann kantlista i $\\Theta(E)$ tid etter at de valgte nodene er markert."]],
   "HAM-CYCLE": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
     ["Sjekke sertifikatet", "polynomisk", "$\\Theta(V)$ med nabomatrise og en tabell for besøkte noder."]],
@@ -334,24 +327,29 @@ export const VARIABLER = {
   "Rec-Act-Sel": "$n$ = antall aktiviteter",
   "Huffman-koding": "$n$ = antall ulike symboler i alfabetet",
   "Decode-PFC": "$n$ = antall bit i den kodede teksten",
-  "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $T$ = tid per Find-Path-kall, $U$ = øvre grense for stivekten",
+  "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $E$ = antall kanter, $T$ = tid per beslutningskall",
   "VERIFY-SHORT-PATH": "$n$ = antall noder i stien",
+  "VERIFY-LONG-PATH": "$n$ = antall noder i stien",
   "CLIQUE (klikk)": "$k$ = størrelsen på klikken",
   "SUBSET-SUM": "$n$ = antall tall, $t$ = summen vi leter etter",
-  "VERTEX-COVER": "$k$ = størrelsen på dekket, $|E|$ = antall kanter",
+  "VERTEX-COVER": "$k$ = størrelsen på dekket, $E$ = antall kanter",
   "Lenket liste: LIST-SEARCH og LIST-DELETE": "$n$ = antall noder i listen",
-  "HAM-CYCLE": "$n$ = antall noder",
-  "SAT": "$n$ = antall variabler, $m$ = antall ledd",
-  "3-CNF-SAT": "$n$ = antall variabler, $m$ = antall ledd",
-  "TSP": "$n$ = antall noder",
-  "Lengste enkle vei": "$n$ = antall noder",
+  "HAM-CYCLE": "$V$ = antall noder",
+  "TSP": "$V$ = antall noder",
   "Binært ryggsekkproblem": "$n$ = antall gjenstander, $W$ = kapasiteten"
 };
+
+// Overskrifter kan presisere tilfellet, som «Beste (ulike nøkler)» eller «Nabolister, verste».
+const TYPER = Object.keys(FARGE);
+const iStarten = (tekst: string) => TYPER.find(t => tekst === t || tekst.startsWith(t + " ("));
+const tilfelleType = (tekst: string) => iStarten(tekst) || TYPER.find(t => tekst.endsWith(", " + t.toLowerCase())) || "";
+// Rader som starter med et tilfelle sorteres. Andre rader beholder rekkefølgen sin etter dem.
+const rang = (tekst: string) => RANG[iStarten(tekst) || ""] || 6;
 
 // Kjøretidsradene for én oppføring, i fast rekkefølge og med fast farge per tilfelle, både på forsiden og detaljsiden.
 export function kjoretidRader(navn: string) {
   const rader = KT[navn] || [];
   return rader
-    .map(([tilfelle, formel, hvorfor]: string[]) => ({ tilfelle, formel, hvorfor, farge: FARGE[tilfelle] || "red" }))
-    .sort((a: { tilfelle: string }, b: { tilfelle: string }) => (RANG[a.tilfelle] || 6) - (RANG[b.tilfelle] || 6));
+    .map(([tilfelle, formel, hvorfor]: string[]) => ({ tilfelle, formel, hvorfor, farge: FARGE[tilfelleType(tilfelle)] || "red" }))
+    .sort((a: { tilfelle: string }, b: { tilfelle: string }) => rang(a.tilfelle) - rang(b.tilfelle));
 }

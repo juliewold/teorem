@@ -5,6 +5,7 @@
 // følger temaet). Mørk side bruker de lysere variantene (dark) der bakgrunnen er mørk. Gul boks er alltid lys.
 // Blå brukes ikke i denne forelesningen. Turkis er bare kilden s. Oransje er bare forøkende sti (o).
 import { GUL_BOKS } from "../shared/felles-gul-boks";
+import { medNotasjon } from "../shared/felles-tekst";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 
@@ -79,7 +80,7 @@ export function VarsPanel12({ vars }) {
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 16px", alignItems: "center" }}>
       {vars.map(([name, val, key], k) => (
         <span key={k} style={{ display: "inline-flex", alignItems: "baseline", gap: 6 }}>
-          <span style={{ fontWeight: 900, fontSize: 15, color: pageCol(key) }}>{name}</span>
+          <span style={{ fontWeight: 900, fontSize: 15, color: pageCol(key) }}>{medNotasjon(name)}</span>
           <span style={{ fontSize: 16, fontWeight: 800, color: pageCol(key), fontVariantNumeric: "tabular-nums" }}>{val}</span>
         </span>
       ))}
@@ -151,7 +152,7 @@ export function vt(s) {
   const parts = s.split(/\{(\w+):([^}]*)\}/);
   const out = [];
   for (let i = 0; i < parts.length; i++) {
-    if (i % 3 === 0) { if (parts[i]) out.push(<React.Fragment key={"p" + i}>{parts[i]}</React.Fragment>); }
+    if (i % 3 === 0) { if (parts[i]) out.push(<React.Fragment key={"p" + i}>{medNotasjon(parts[i])}</React.Fragment>); }
     else if (i % 3 === 1) {
       const k = parts[i], txt = parts[i + 1], key = "v" + i;
       if (k === "nd") { out.push(<span key={key} style={nodeStyle(null, true)}>{txt}</span>); continue; }

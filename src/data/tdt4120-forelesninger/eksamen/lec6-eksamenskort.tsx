@@ -515,13 +515,13 @@ export const OVING_KORT_FOR_F6 = [
   {
     id: "o6-8", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 8, year: 2026, term: "øving 6", support: false,
     title: "Stavkapping med kostnad per deling", source: SRC_O6,
-    text: ["I stavkappingsproblemet antas det at vi kan dele staven uten kostnad. Anta i stedet at hver deling koster k. La k = 2, n = 7 og p = ⟨1, 4, 3, 6, 8, 5, 9⟩. Hva blir r7?"],
+    text: ["I stavkappingsproblemet antas det at vi kan dele staven uten kostnad. Anta i stedet at hver deling koster k. La k = 2, n = 7 og p = ⟨1, 4, 3, 6, 8, 5, 9⟩. Hva blir r₇?"],
     options: [
       { t: "5", ok: false }, { t: "16", ok: false }, { t: "9", ok: false }, { t: "10", ok: true }, { t: "13", ok: false }, { t: "12", ok: false }, { t: "7", ok: false }
     ],
     steps: [
-      "Rekurrensen blir r_j = max(max_i(r_i + r_{j−i} − k), p_j).",
-      "r1 = 1, r2 = 4, r3 = 3, r4 = 6, r5 = 8, r6 = 8. r7 = max(1 + 8 − 2, 4 + 8 − 2, 3 + 6 − 2, 9) = max(7, 10, 7, 9) = 10.",
+      "Rekurrensen blir $r_j = \\max(\\max_i(r_i + r_{j-i} - k), p_j)$.",
+      "r₁ = 1, r₂ = 4, r₃ = 3, r₄ = 6, r₅ = 8, r₆ = 8. r₇ = max(1 + 8 − 2, 4 + 8 − 2, 3 + 6 − 2, 9) = max(7, 10, 7, 9) = 10.",
       "Svaret er [[green:10]], med biter 2 og 5."
     ],
     thinking: ["Hvor mange delinger trengs for biter 2 og 5, og hva koster de?"],

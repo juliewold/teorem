@@ -72,7 +72,7 @@ export const LECTURE9 = {
             <Maa kunne="definere snitt, lett kant, trygg kant og når et snitt respekterer A. Bruke dette i Generic-MST til å finne en trygg kant (I3, I4)." hvorfor="Kruskal og Prim er begge Generic-MST: hvert steg legger til en trygg kant, og det er grunnen til at de er korrekte." />
             <SimIntro problem="Bygge et minimalt spenntre én kant om gangen, uten å angre noe som er valgt." input="Den samme grafen A–E. A er kantene vi har valgt så langt, og starter tom." resultat="A er et minimalt spenntre når den har |V| − 1 kanter. Hver kant som legges til, er trygg." />
             <div className="rule"><b>Snitt:</b> {rt("en deling av nodene i $S$ og $V - S$. En kant krysser snittet hvis endene er på hver sin side.")}</div>
-            <div className="rule"><b>Respekterer [[vA:$A$]]:</b> {rt("ingen kant i [[vA:$A$]] krysser snittet.")}</div>
+            <div className="rule"><b>{rt("Respekterer [[vA:$A$]]:")}</b> {rt("ingen kant i [[vA:$A$]] krysser snittet.")}</div>
             <div className="rule"><b>Lett kant:</b> {rt("kanten med lavest vekt blant kantene som krysser snittet.")}</div>
             <div className="rule"><b>Trygg kant:</b> {rt("en kant som kan legges til [[vA:$A$]], slik at [[vA:$A$]] fortsatt er del av et minimalt spenntre.")}</div>
             <div className="rule">{rt("Teorem: er [[vA:$A$]] del av et minimalt spenntre, og snittet respekterer [[vA:$A$]], er en lett kant over snittet trygg.")}</div>

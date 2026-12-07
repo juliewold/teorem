@@ -6,6 +6,7 @@ import { useContext } from "react";
 import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
+import { medNotasjon } from "../shared/felles-tekst";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel11, YellowBox11, VCODE11, WIN11, VCOL11, EDGE11, CELL11, fmt, rtc11 } from "./lec11-farger";
@@ -116,13 +117,13 @@ export function SimIntro11({ problem, input, resultat }) {
 // som d_ij og π_ij). Den gule linjen er den aktive linjen.
 const CODE_KEYWORDS = new Set(["if", "else", "elseif", "for", "to", "return", "print", "initialize", "then", "or", "and"]);
 export function colorCode11(text, map) {
-  const parts = String(text).match(/[A-Za-zπ]+(?:_[A-Za-z0-9]+)?|\s+|[^A-Za-zπ\s]/g) || [];
-  return parts.map((p, k) => {
-    const base = p.split("_")[0];
-    if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "#e2e8f0" }}>{p}</span>;
-    if (map[base]) return <span key={k} style={{ color: map[base], fontWeight: 800 }}>{p}</span>;
-    return <span key={k}>{p}</span>;
-  });
+  const farge = (navn) => (map[navn] ? { color: map[navn], fontWeight: 800 } : undefined);
+  return medNotasjon(String(text), (tekst, key) => (
+    <React.Fragment key={key}>{(tekst.match(/[A-Za-zπ]+|\s+|[^A-Za-zπ\s]/g) || []).map((p, k) => {
+      if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "#e2e8f0" }}>{p}</span>;
+      return <span key={k} style={farge(p)}>{p}</span>;
+    })}</React.Fragment>
+  ), farge);
 }
 const CODE_MAP = { i: "var(--c11-i)", j: "var(--c11-j)", k: "var(--c11-k)", d: "var(--c11-d)", w: "var(--c11-w)", π: "var(--c11-pi)", t: "var(--c11-t)" };
 const dot = (color) => ({ width: 12, height: 12, borderRadius: "50%", background: color, display: "inline-block", flex: "0 0 auto" });

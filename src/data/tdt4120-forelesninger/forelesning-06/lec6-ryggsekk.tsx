@@ -66,8 +66,8 @@ export const KN_TRACE_CODE = [
 export const KN_DESC = {
   i: "gjenstanden vi vurderer",
   j: "kapasiteten vi har igjen",
-  w: "vekten w_i",
-  v: "verdien v_i",
+  w: "vekten wᵢ",
+  v: "verdien vᵢ",
   x: "verdi uten gjenstand i: K[i−1, j]",
   y: "verdi med gjenstand i: K[i−1, j−w] + v",
   K: "beste verdi med gjenstandene 1 til i og kapasitet j",
@@ -254,7 +254,7 @@ function byggFyll() {
       const tx = kopi(tab);
       tx[i - 1][j] = { ...tab[i - 1][j], state: "src", color: VCOL6.n };
       steg.push({ line: "6", eq: `x = K[${i - 1}, ${j}] = ${x}`, txt: `Uten gjenstand ${i} er beste verdi ${x}. Den står i raden over.`, tab: merk(tx, cur), cur, tittel: tittelFor(cur), pil: pilX, vars: [...vars, ["x", x]] });
-      steg.push({ line: "7", eq: `j < w_i: ${j} < ${w} er ${tung ? "sant" : "usant"}`, txt: tung ? `Gjenstand ${i} er tyngre enn kapasiteten ${j}, så den får ikke plass.` : `Gjenstand ${i} får plass, så vi regner ut verdien med den.`, tab: merk(tx, cur), cur, tittel: tittelFor(cur), pil: pilX, vars: [...vars, ["x", x]] });
+      steg.push({ line: "7", eq: `j < wᵢ: ${j} < ${w} er ${tung ? "sant" : "usant"}`, txt: tung ? `Gjenstand ${i} er tyngre enn kapasiteten ${j}, så den får ikke plass.` : `Gjenstand ${i} får plass, så vi regner ut verdien med den.`, tab: merk(tx, cur), cur, tittel: tittelFor(cur), pil: pilX, vars: [...vars, ["x", x]] });
       if (tung) {
         tab[i][j] = { val: x, state: "done", color: VCOL6.K };
         add(8, `K[${i}, ${j}] = x = ${x}`, `Gjenstand ${i} får ikke plass, så K[${i}, ${j}] er lik raden over.`, { cur, pil: pilX, vars: [...vars, ["x", x]] });

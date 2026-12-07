@@ -15,7 +15,7 @@ export function C(props) { return <span className={"c-" + props.c}>{props.childr
 
 // Verdiboks: samme utseende som elementene i animasjonen (farge, kantlinje og avrunding).
 // Brukes i forklaringer, betingelser, banner og variabler.
-import { VB, TeX, rt, rtPlain, mathSplit, mathifyRoot, katexInto, innerTex, mathTexOf, MATH_SKIP, MATH_RE, VB_ROLE_BY_CLS } from "./felles-tekst";
+import { VB, TeX, rt, rtPlain, mathSplit, mathifyRoot, katexInto, innerTex, mathTexOf, MATH_SKIP, MATH_RE, VB_ROLE_BY_CLS, medNotasjon } from "./felles-tekst";
 import { VAR_CLS, VARC } from "./felles-farger";
 export { VAR_CLS, VARC };
 export { VB, TeX, rt, rtPlain, mathSplit, mathifyRoot, katexInto, innerTex, mathTexOf, MATH_SKIP, MATH_RE, VB_ROLE_BY_CLS };
@@ -102,6 +102,11 @@ export const PSEUDO_TOK = { "S.top": "v-ptr", "Q.head": "v-ptr", "Q.tail": "v-pt
 export const PSEUDO_TOK_RE = new RegExp("(?:\\b(" + Object.keys(PSEUDO_TOK).concat(["for", "to", "while", "and", "if", "else", "return", "error", "key", "A", "i", "j", "n", "m", "k", "u", "v", "Q", "s", "d", "f", "time", "w", "S", "p", "q", "r", "x", "L", "R", "C", "B", "l", "largest", "y", "z", "root"])
   .sort((x, y) => y.length - x.length).map(t => t.replace(/[.]/g, "\\.")).join("|") + ")\\b|(π))", "g");
 export function colorPseudo(text, pal) {
+  // Linjer med senket eller hevet skrift deles først, så merkene ikke vises som tegn.
+  const biter = medNotasjon(text, (tekst, key) => <React.Fragment key={key}>{colorPseudoBit(tekst, pal)}</React.Fragment>);
+  return biter;
+}
+function colorPseudoBit(text, pal) {
   if (pal) return colorPseudoPal(text, pal);
   const ci = text.indexOf("//");
   const code = ci >= 0 ? text.slice(0, ci) : text;
@@ -325,7 +330,7 @@ export function MultiExamCard({ card, standalone = false, className = "" }) {
       <div className="exam-head">
         <span className="tag">{card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
         {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
-        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "var(--green)" }}>Øving, ikke eksamen</span>}
+        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "color-mix(in srgb, var(--green) 85%, var(--fg))" }}>Øving, ikke eksamen</span>}
         <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>
       </div>
       <h2>{rt(card.title)}</h2>
@@ -410,7 +415,7 @@ export function SingleExamCard({ card, standalone = false, className = "" }) {
       <div className="exam-head">
         <span className="tag">{card.practice ? "Øving " + (card.ovNo || "2a") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
         {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
-        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "var(--green)" }}>Øving, ikke eksamen</span>}
+        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "color-mix(in srgb, var(--green) 85%, var(--fg))" }}>Øving, ikke eksamen</span>}
         <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>
       </div>
       <h2>{rt(card.title)}</h2>

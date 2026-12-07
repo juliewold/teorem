@@ -507,7 +507,7 @@ export const H9_CODE = [
   ...[
     "merk s oppdaget og legg s i Q",
     "while Q ≠ ∅",
-    "  u = ta ut noden med høyest prioritet",
+    "  u = ta ut noden med lavest prioritetstall",
     "  for each v ∈ G.Adj[u]",
     "    if v ikke er oppdaget",
     "      merk v oppdaget og legg v i Q",
@@ -533,7 +533,7 @@ function h9Steps() {
   while (pq.length) {
     pq.sort((a, b) => H9_PRI[a] - H9_PRI[b]);
     u = pq.shift(); k++; order[u] = k; cur = null;
-    snap(["2", "3"], `u = ${B("u", u)} tas ut: lavest prioritetstall (${B("p", H9_PRI[u])})`, `Det er ${B("list", k)}. node vi besøker. Den som ble oppdaget først, er ikke nødvendigvis den som tas ut.`);
+    snap(["2", "3"], `u = ${B("u", u)} tas ut: lavest prioritetstall (${B("p", H9_PRI[u])})`, `Dette er besøk nummer ${B("list", k)}. Den som ble oppdaget først, er ikke nødvendigvis den som tas ut.`);
     for (const neighbor of EX_ADJ[u]) {
       v = neighbor;
       cur = u + ">" + v;
@@ -687,7 +687,7 @@ export const SCC_CODE = [
   ...DFS_CODE.slice(9)
 ];
 
-const SCC_PHASES = ["DFS(G): finn sluttidene f", "Les sluttidene baklengs", "Snu alle kantene: G^T", "DFS(G^T) i synkende f-rekkefølge", "Hvert DFS-tre er en sterk komponent"];
+const SCC_PHASES = ["DFS(G): finn sluttidene f", "Les sluttidene baklengs", "Snu alle kantene: Gᵀ", "DFS(Gᵀ) i synkende f-rekkefølge", "Hvert DFS-tre er en sterk komponent"];
 const phaseOf = n => ({ n, total: 5, name: SCC_PHASES[n - 1] });
 
 // Første DFS gir sluttidene f. Det er disse tallene andre DFS bruker. Stegene legges i out.
@@ -708,11 +708,11 @@ export const SCC_STEPS = (() => {
   const sorted = { color: Object.fromEntries(SCC_V.map(x => [x, "b"])), d: {}, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], tree: null, at: null, order, finishOrder: [...finishOrder], u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, comp: {} };
   out.push({ line: null, banner: "Ferdigtidene fra første DFS er det vi tar med oss", what: `Vi sorterer nodene etter synkende [[f:f]]. Den som ble svart sist, får størst [[f:f]] og står først: ${order.map(x => `${B("t", x)} (${B("f", fAll[x])})`).join(" ")}.`, final: false, phase: phaseOf(2), vars: [["u", "–"], ["v", "–"]], view: sorted });
   const mapping = SCC_EDGES.map(([x, y]) => `${y}→${x}`);
-  out.push({ line: "S2", banner: "Snu alle kantene: {{t:G^T}}", what: "Hver kant [[u:u]] → [[v:v]] blir [[v:v]] → [[u:u]]. Nodene er de samme.", final: false, phase: phaseOf(3), vars: [["u", "–"], ["v", "–"]], view: { ...sorted, gt: true, mapping } });
+  out.push({ line: "S2", banner: "Snu alle kantene: {{t:Gᵀ}}", what: "Hver kant [[u:u]] → [[v:v]] blir [[v:v]] → [[u:u]]. Nodene er de samme.", final: false, phase: phaseOf(3), vars: [["u", "–"], ["v", "–"]], view: { ...sorted, gt: true, mapping } });
   const secondPassStart = out.length;
   const pick = u => `Neste i listen som ikke er besøkt er ${B("u", u)} med [[f:f]] = ${B("f", fAll[u])}. Derfor starter treet her.`;
   const b = dfsEngine({ out, V: order, all: SCC_V, ADJ: SCC_ADJ_T, gt: true, countComp: true, phase: phaseOf(4), order, pick });
-  b.snap(["S3"], `DFS({{t:G^T}}) følger listen fra første DFS`, `Vi går nedover listen. Ringen viser aktiv rot, og gjennomstreket betyr at noden allerede er besøkt.`);
+  b.snap(["S3"], `DFS({{t:Gᵀ}}) følger listen fra første DFS`, `Vi går nedover listen. Ringen viser aktiv rot, og gjennomstreket betyr at noden allerede er besøkt.`);
   b.init(["S3"]);
   b.outer(order, ["S3"], ["S3"]);
   const comps = [];
@@ -720,7 +720,7 @@ export const SCC_STEPS = (() => {
   const kompTekst = comps.map((c, k) => "{" + c.map(x => B("k" + (k + 1), x)).join(" ") + "}").join(", ");
   const doneView = { color: { ...b.X.color }, d: { ...b.X.d }, f: { ...b.X.f }, pi: { ...b.X.pi }, ek: { ...b.X.ek }, stack: [], list: null, groups: comps.map((c, k) => ({ k, members: c })), tree: null, at: null, order, u: null, v: null, edge: null, gt: true, topo: false, V: SCC_V, comp: { ...b.X.comp } };
   out.push({ line: "S4", banner: `Det er ${B("list", comps.length)} sterke komponenter`, what: `Komponentene er ${kompTekst}. Hver farge er én komponent.`, final: false, phase: phaseOf(5), vars: [["time", "–"], ["u", "–"], ["v", "–"]], view: { ...doneView } });
-  out.push({ line: "S4", banner: "DFS-skogen: ett tre per komponent", what: `Bare trekantene fra DFS(${N("G^T")}) er tegnet. Hver rot står øverst i sitt tre, og hvert tre er én komponent.`, final: true, phase: phaseOf(5), vars: [["time", "–"], ["u", "–"], ["v", "–"]], view: { ...doneView } });
+  out.push({ line: "S4", banner: "DFS-skogen: ett tre per komponent", what: `Bare trekantene fra DFS(${N("Gᵀ")}) er tegnet. Hver rot står øverst i sitt tre, og hvert tre er én komponent.`, final: true, phase: phaseOf(5), vars: [["time", "–"], ["u", "–"], ["v", "–"]], view: { ...doneView } });
   for (const step of out.slice(secondPassStart)) step.view.firstFinish = fAll;
   return out;
 })();
@@ -736,12 +736,12 @@ export const SCC_WRONG_STEPS = (() => {
   const e = dfsEngine({
     out, V: wrongOrder, all: SCC_V, ADJ: SCC_ADJ_T, gt: true, countComp: true, phase: { n: 4, total: 5, name: "Feil start: 8 først" }, order: wrongOrder,
     pick: u => `${B("u", u)} velges først, selv om den har minst [[f:f]] (${B("f", fAll[u])}).`,
-    startWhat: () => `Treet går til alle hvite noder det kan nå i ${N("G^T")}. Vi vet ikke ennå om det er én komponent.`,
+    startWhat: () => `Treet går til alle hvite noder det kan nå i ${N("Gᵀ")}. Vi vet ikke ennå om det er én komponent.`,
     skipWhat: () => "Den er svart, altså med i treet fra 8. Den startes ikke på nytt.",
     doneBanner: u => `Treet med rot ${B("u", u)} er ferdig, men det er ikke én komponent`,
     doneWhat: (u, members) => `Nodene i treet er alle svarte: ${members.map(x => N(x)).join(" ")}. Hver av dem kan nå ${N("8")} i ${N("G")}. Men ${N("8")} har ingen utgående kanter i ${N("G")}, så den kan ikke nå de andre. Treet er ikke én komponent.`
   });
-  e.snap(["S3"], `Feil start: DFS({{t:G^T}}) begynner i ${B("u", "8")}`, `Vi bytter ut den første noden i listen. ${B("u", "8")} har minst [[f:f]], så den skulle vært sist.`);
+  e.snap(["S3"], `Feil start: DFS({{t:Gᵀ}}) begynner i ${B("u", "8")}`, `Vi bytter ut den første noden i listen. ${B("u", "8")} har minst [[f:f]], så den skulle vært sist.`);
   e.init(["S3"]);
   e.outer(wrongOrder, ["S3"], ["S3"]);
   e.X.u = null; e.X.v = null; e.X.edge = null; e.X.at = null;
@@ -800,7 +800,7 @@ function SccExtra(st) {
   if (st.phase && st.phase.n === 3) {
     return <>
       <OrdenRad view={view} />
-      <Rekke8 tittel="Kantene i G^T" items={view.mapping} role="cross" tom="" />
+      <Rekke8 tittel="Kantene i Gᵀ" items={view.mapping} role="cross" tom="" />
     </>;
   }
   return <>
