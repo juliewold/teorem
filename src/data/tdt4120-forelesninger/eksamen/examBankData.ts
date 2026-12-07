@@ -39,6 +39,8 @@ export function examCardId(card: ExamBankCard) {
   // Same question in two lectures, and a separate question recorded with the wrong number.
   // Verified against the original 2024 August and December papers.
   if (card.id === "e24a-ab") return "e24a-18";
+  // Forelesning 9 lagret Kruskal-oppgaven under e24d-5, som også er forelesning 5 sin oppgave 5. Kortet heter nå e24d-1.
+  // Den gamle nøkkelen beholdes, så tidligere fremdrift for den samme oppgaven blir stående.
   if (card.id === "e24d-5" && String(card.lecture) === "9") return "e24d-1";
   return card.id;
 }

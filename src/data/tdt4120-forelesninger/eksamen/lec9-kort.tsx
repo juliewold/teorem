@@ -118,7 +118,7 @@ export const EXAM_CARDS_PART_LEC9 = [
     id: "e19n-5", lecture: 9, theme: 2, year: 2019, term: "28. november 2019", oppg: 15,
     title: "Lett kant over et snitt i et minimalt spenntre", source: SRC_19N,
     text: ["Vurder følgende utsagn om minimale spenntrær i en vektet, urettet graf G = (V, E) der alle kantene har forskjellig vekt. Hvis nodene V kan deles i mengdene X og Y, uten overlapp, så vil det minimale spenntreet nødvendigvis inneholde kanten mellom X og Y med lavest vekt. Stemmer dette? Svar ja eller nei, og forklar kort."],
-    note: "Utsagnet stemmer når vektene er unike, og løsningsforslaget bruker samme argument.",
+    note: "Utsagnet stemmer når vektene er unike. Løsningsforslaget bruker bytteargumentet: svaret må knytte kanten til trygge kanter for å gi full uttelling.",
     ownOptions: true,
     options: [
       { t: "Ja. Kanten er trygg, fordi den er lettest over snittet. Hvis den ikke er med i treet, kan den erstatte en tyngre kant på sykelen.", ok: true },
@@ -200,7 +200,7 @@ export const EXAM_CARDS_PART_LEC9 = [
       { t: "Ingen av dem, siden grafen ikke er sammenhengende.", ok: false }
     ],
     steps: [
-      "Prim-varianten i oppgaven dekker startnodens komponent. Pseudokoden som tømmer hele køen, kan i stedet starte et nytt tre når en node tas ut med uendelig nøkkel og NIL-forelder.",
+      "Prim-varianten i oppgaven vokser ett tre fra startnoden, og når aldri en annen komponent.",
       "MST-Kruskal sorterer alle kantene og tar den billigste som ikke danner en sykel. Den bryr seg ikke om hvilken komponent kanten ligger i.",
       "Resultatet er et minimalt spenntre per komponent, altså en skog som dekker hele grafen. Svaret er [[green:MST-Kruskal]]."
     ],
@@ -281,7 +281,7 @@ export const EXAM_CARDS_PART_LEC9 = [
     answer: "[[green:Det blir Dijkstra.]] Kantene (v, v.π) gir et spenntre, men ikke nødvendigvis et minimalt spenntre."
   },
   {
-    id: "e24d-5", lecture: 9, theme: 4, year: 2024, term: "9. desember 2024", oppg: 1,
+    id: "e24d-1", lecture: 9, theme: 4, year: 2024, term: "9. desember 2024", oppg: 1,
     title: "Kjøretiden til MST-Kruskal", source: SRC_24D,
     text: ["Hva er kjøretiden til MST-Kruskal? Oppgi svaret med O-notasjon."],
     note: "Løsningsforslaget gir full uttelling for O(E lg V). O(E lg E) gir 4 av 5 poeng i fasiten, selv om det er asymptotisk likt. Svaralternativene er laget for kortet.",
@@ -544,7 +544,7 @@ export const EXAM_CARDS_PART_LEC9 = [
   {
     id: "o9-18", lecture: 9, theme: 7, practice: true, multi: false, ovNo: "9", oppg: 18, year: 2026, term: "øving 9", support: false,
     title: "Splitt-og-hersk-algoritmen for minimale spenntrær", source: SRC_O9,
-    text: ["Algoritmen MST-D&C(G, V, w) deler V i to så like mengder V1 og V2, finner minimale spenntrær T1 og T2 for hver del rekursivt, og legger til den letteste kanten mellom V1 og V2 (linje 6–11). Vil algoritmen alltid finne et minimalt spenntre når input er en sammenhengende graf?"],
+    text: ["Algoritmen MST-D&C(G, V, w) deler V i to mengder V1 og V2, finner minimale spenntrær T1 og T2 for hver del rekursivt, og legger til den letteste kanten mellom V1 og V2. Vil algoritmen alltid finne et minimalt spenntre når input er en sammenhengende graf?"],
     figure: <OppgTrekant18 />,
     note: "Figuren er et motexempel fra løsningsforslaget: C–A og C–B har vekt 1, og A–B har vekt 2. Svaralternativene er fra øvingen.",
     options: [

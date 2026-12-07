@@ -159,8 +159,8 @@ const KT: Record<string, string[][]> = {
   "MST-Kruskal": [
     ["Sammenhengende, enkel graf", "$O(E \\lg V)$", "Sortering i $O(E\\lg E)$, deretter $O(V+E\\alpha(V))$ for skogen. Sammenheng gir $V\\le E+1$. For en enkel graf gir $E=O(V^2)$ også grensen $O(E\\lg V)$."]],
   "MST-Prim": [
-    ["Binær haug", "$O(E \\lg V)$", "CLRS s. 597, med nabolister, konstant tid for medlemskap i Q og en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$. Sammenheng gir $V\\le E+1$."],
-    ["Fibonacci-haug", "$O(E + V \\lg V)$", "CLRS s. 597, med nabolister: $V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."],
+    ["Binær haug", "$O(E \\lg V)$", "CLRS 21.2, med nabolister, konstant tid for medlemskap i Q og en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$. Sammenheng gir $V\\le E+1$."],
+    ["Fibonacci-haug", "$O(E + V \\lg V)$", "CLRS 21.2, med nabolister: $V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."],
     ["Nabomatrise", "$\\Theta(V^2)$", "Utledet for lineært valg av neste node. Hver av $V$ runder søker lineært etter minste nøkkel og leser én matriserad."]],
   "Dijkstra": [
     ["Binær haug", "$O((V+E)\\lg V)$", "Med nabolister og alle noder i køen: $V$ uttak og høyst $E$ reduksjoner i $O(\\lg V)$ hver. Hvis alle noder nås, forenkles grensen til $O(E\\lg V)$."],

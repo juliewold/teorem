@@ -187,8 +187,8 @@ export const lesson: Lesson = {
           ["Union", "$O(V)$", "$O(V\\,\\alpha(V))$ samlet"],
         ], caption: "Lysarkene: Union utføres egentlig bare $|V| − 1$ ganger, men vi bruker grovt anslag. Med $|E| < |V|^2$ er $\\lg E < 2 \\lg V$, så $O(E \\lg E) = O(E \\lg V)$. Totalt $O(E \\lg V)$." },
         { type: "formula", latex: "T_{\\text{Kruskal}} = O(E \\lg V)", name: "Kjøretid for MST-Kruskal", caption: "Sorteringen dominerer. Med $|E| < |V|^2$ er $\\lg E < 2 \\lg V$, så vi kan skrive $O(E \\lg V)$." },
-        { type: "example", title: "Den femte kanten i Kruskal (øving 9, spm. 1)", blocks: [
-          { type: "text", text: "Oppgaven spør hvilken kant som blir den femte som legges til i MST-Kruskal, på en graf i figuren (eksamen 2016H, oppgave 14). Løsningsforslaget svarer kanten (1, 5). Metoden er den samme for enhver graf: sorter kantene, og tell de som legges til. Hopp over dem som lager en sykel, og den femte som legges til, er svaret." },
+        { type: "example", title: "Den femte kanten i Kruskal (eksamen desember 2016, oppgave 14)", blocks: [
+          { type: "text", text: "Oppgaven spør hvilken kant som blir den femte som legges til i MST-Kruskal, på en graf i figuren. Løsningsforslaget svarer kanten (5, 6). Metoden er den samme for enhver graf: sorter kantene, og tell de som legges til. Hopp over dem som lager en sykel, og den femte som legges til, er svaret." },
         ] },
         { type: "example", title: "Minimal spennskog og teleportasjon (eksamen august 2024, oppgave 2, og august 2025, oppgave 8)", blocks: [
           { type: "list", items: [
@@ -239,8 +239,8 @@ export const lesson: Lesson = {
         { type: "box", variant: "tip", title: "Prim og traversering (forelesning 8)", blocks: [
           { type: "text", text: "Prim er en traversering med en min-prioritetskø, slik forelesning 8 viste (H9). Det som prioriteres, er den letteste kanten til treet, og ikke den eldste eller nyeste noden. Boka setter alle nodene inn i køen fra starten, så oppdagelsesdelen forsvinner, nøyaktig som for Dijkstra." },
         ] },
-        { type: "example", title: "Den femte kanten i Prim (øving 9, spm. 1, eksamen 2017S, oppgave 6)", blocks: [
-          { type: "text", text: "Hvilken kant er den femte som legges til i MST-Prim fra node 2? Svaret i løsningsforslaget er kanten (3, 6). Vi kjører algoritmen og teller kantene som legges til, til vi kommer til den femte. Hver gang en node tas ut, oppdateres nøklene til naboene som fortsatt er i køen." },
+        { type: "example", title: "Den femte kanten i Prim (eksamen august 2017, oppgave 6)", blocks: [
+          { type: "text", text: "Hvilken kant er den femte som legges til i MST-Prim med node 5 som rot? Svaret i løsningsforslaget er kanten (1, 2). Vi kjører algoritmen og teller kantene som legges til, til vi kommer til den femte. Hver gang en node tas ut, oppdateres nøklene til naboene som fortsatt er i køen." },
         ] },
         { type: "example", title: "Prim med en modifisert nøkkel (eksamen august 2026, oppgave 16)", blocks: [
           { type: "text", text: "Visdal skriver $u.\\mathit{key} + w(u, v)$ der Prim skriver $w(u, v)$. Det er da Dijkstras algoritme. Den gir et spenntre, men ikke nødvendigvis et minimalt. Svaret er altså nei: kanter $(v, v.\\pi)$ danner et spenntre, men ikke alltid et minimalt." },

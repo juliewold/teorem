@@ -591,6 +591,29 @@ export function KortVsMinFig() {
   );
 }
 
+// ---------- Statisk: bytteargumentet på et lite eksempel ----------
+// A = {AB}, og snittet er {A, B} mot {C, D}. Lettest over snittet er BC (3), som ikke er i treet.
+// Sykelen A–B–C–D–A har AD (6) som tyngste kant utenfor A som krysser snittet. Bytter vi AD mot BC, blir treet lettere.
+export function BytteFig() {
+  const POS = { A: [45, 40], B: [235, 40], C: [235, 190], D: [45, 190] };
+  const nodes = ["A", "B", "C", "D"].map(id => ({ id, x: POS[id][0], y: POS[id][1] }));
+  const for1 = [["A", "B", 2, "tree"], ["B", "C", 3, "cur"], ["C", "D", 4, "tree"], ["A", "D", 6, "rej"]];
+  const for2 = [["A", "B", 2, "tree"], ["B", "C", 3, "tree"], ["C", "D", 4, "tree"], ["A", "D", 6, "plain"]];
+  const mk = list => list.map(([u, v, w, kind]) => ({ u, v, w, kind }));
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 12, alignItems: "start", margin: "8px 0" }}>
+      <div>
+        <G9 nodes={nodes} edges={mk(for1)} W={340} H={250} />
+        <div className="small muted" style={{ textAlign: "center" }}>{lt9("Før: BC (gul) legges til og lager sykelen A–B–C–D–A. AD (rød) er den tyngste kanten på sykelen utenfor A, og den skal fjernes. Treet har vekt 12.")}</div>
+      </div>
+      <div>
+        <G9 nodes={nodes} edges={mk(for2)} W={340} H={250} />
+        <div className="small muted" style={{ textAlign: "center" }}>{lt9("Etter: AD er fjernet, og BC er med. Treet har vekt 2 + 3 + 4 = 9, som er lettere.")}</div>
+      </div>
+    </div>
+  );
+}
+
 // Navn brukt av Algoritmebanken (samme simuleringer, under de nye navnene).
 export const KR_CODE = KRU_CODE;
 export const PR_CODE = PRIM_CODE;
