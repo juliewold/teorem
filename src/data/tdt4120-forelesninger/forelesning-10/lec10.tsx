@@ -86,8 +86,8 @@ export const LECTURE10 = {
             <div className="rule"><b>Bensinpriser:</b> {rtc("$d$ er billigste pris vi kjenner så langt, og $w$ er transportkostnaden langs en kant. Kan vi komme billigere til $v$ via $u$, bytter vi.")}</div>
             <BensinFig />
             <div className="rule"><b>Initialize-Single-Source:</b> {rtc("sett alle $d$ til $\\infty$ og alle $\\pi$ til NIL, og sett så $s.d = 0$.")}</div>
-            <Mac5 lines={INIT_CODE} active={[]} next={[]} title="Initialize-Single-Source (CLRS, s. 609)" />
-            <p className="small muted">Initialisering tar Θ(V). Ett RELAX-kall tar konstant tid (CLRS, s. 609–610).</p>
+            <Mac5 lines={INIT_CODE} active={[]} next={[]} title="Initialize-Single-Source (CLRS, kap. 22 innledning)" />
+            <p className="small muted">Initialisering tar Θ(V). Ett RELAX-kall tar konstant tid.</p>
             <p>{rtc("Tallet i noden er $d$. Tallet ved pilen er kantvekten. $\\pi$ er forelderen.")}</p>
             <div className="rule"><b>Regnestykke:</b> {rtc("$u.d = 3$, $w(u, v) = 3$ og $v.d = 7$. Den nye veien gir $3 + 3 = 6$. Siden $6 < 7$, blir $v.d = 6$ og $v.\\pi = u$. Hadde $v.d$ vært 5, ville ingenting endret seg.")}</div>
             <SimRelax />
@@ -123,7 +123,7 @@ export const LECTURE10 = {
             <SimDag />
             <div className="warn"><b>Snubletråd:</b> {rtc("relakser ut-kantene fra $u$ først når $u.d$ er riktig, altså etter at alle inn-kantene til $u$ er behandlet. Topologisk rekkefølge sikrer det.")}</div>
             <div className="rule"><b>Negative kanter går bra her:</b> {rtc("hver node behandles én gang, og en DAG har ingen sykler. En negativ kant kan derfor ikke gjøre en ferdig node kortere.")}</div>
-            <Resultat>{"$\\Theta(V+E)$ med nabolister (CLRS 4, s. 617): topologisk sortering med DFS, og én RELAX per kant. Forutsetning: grafen er en DAG."}</Resultat>
+            <Resultat>{"$\\Theta(V+E)$ med nabolister (CLRS 4, avsnitt 22.2): topologisk sortering med DFS, og én RELAX per kant. Forutsetning: grafen er en DAG."}</Resultat>
             <Fordyp tittel="Fordyp: korrekthet for DAG-Shortest-Paths (Z4)">
               <ol>
                 <li>{rtc("Når $u$ behandles, er $u.d = \\delta(s, u)$, og verdien endres ikke senere.")}</li>
@@ -152,7 +152,7 @@ export const LECTURE10 = {
             <SimBFNeg />
             <div className="rule"><b>Kontrollrunden:</b> {rtc("hvis en kant fortsatt kan relakseres etter $|V| - 1$ runder, finnes en nåbar negativ sykel. Algoritmen returnerer FALSE.")}</div>
             <Resultat>{"kantliste: $\\Theta(V)$ for initialisering og $|V| - 1$ runder med $|E|$ kanter, altså $\\Theta(VE)$ når $E \\ge 1$. Kontrollrunden koster $O(E)$."}</Resultat>
-            <Resultat>{"nabolister: hver runde besøker alle $V$ nodene og deres lister, så $O(V^2 + VE)$ (CLRS 4, s. 613). Når $E = \\Omega(V)$, er det $O(VE)$."}</Resultat>
+            <Resultat>{"nabolister: hver runde besøker alle $V$ nodene og deres lister, så $O(V^2 + VE)$ (CLRS 4, avsnitt 22.1). Når $E = \\Omega(V)$, er det $O(VE)$."}</Resultat>
             <ExamSection ids={["e22d-10", "e17d-1e", "e25d-16"]} />
             <Fordyp tittel="Fordyp: korrekthet for Bellman-Ford (Z4)">
               <p><b>{rtc("Lemma.")}</b> {rtc("etter $i$ runder er $v.d = \\delta(s, v)$ for alle $v$ med en korteste vei på høyst $i$ kanter.")}</p>
