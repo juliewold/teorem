@@ -233,14 +233,14 @@ const KT: Record<string, string[][]> = {
   "CIRCUIT-SAT": [
     ["Ingen kjent polynomisk", "NP-komplett", ""]],
   "Søk vha. beslutning (FIND-PATH)": [
-    ["HAS-SHORT-PATH", "$O(V+E)$", "Ett BFS-søk, deretter ett oppslag."],
+    ["HAS-SHORT-PATH", "$O(V+E)$", "Ett BFS-søk med nabolister, deretter ett oppslag."],
     ["FIND-SHORTEST-PATH", "$O(V\\cdot T)$", "Opptil $V$ terskler med ett kall i tid $T$ per terskel. Pensumheftet skriver $\\Theta(V)$ ganger $T$ for verste tilfelle."],
     ["FIND-SHORTEST-WEIGHTED-PATH", "$O(\\lg w)$ kall", "Binærsøk over ikke-negative heltallsvekter fra 0 til vekten $w$ av den første stien."],
-    ["FIND-PATH rekursivt", "Polynomisk", "Hvis beslutningen kan tas i polynomisk tid. Pensumheftets versjon søker i $G-s$, så ingen node brukes to ganger."]],
+    ["FIND-PATH rekursivt", "Polynomisk", "Hvis beslutningen kan tas i polynomisk tid. Hvert nivå fjerner $s$ og prøver bare kantene ut fra den, så en rettet graf gir høyst $E$ beslutningskall og $V-1$ rekursive kall. Å lage $G-s$ tar polynomisk tid."]],
   "VERIFY-SHORT-PATH": [
-    ["Verste", "$\\Theta(n)$", "$n-1$ kantoppslag når sertifikatet består alle testene. Med nabomatrise eller hashtabell over kantene er hvert oppslag konstant tid. Med nabolister blir hvert oppslag $O(V)$, og hele sjekken $O(nV)$."]],
+    ["Verste (konstant kantoppslag)", "$\\Theta(n)$", "$n-1$ kantoppslag når sertifikatet består alle testene. Med nabomatrise eller hashtabell over kantene er hvert oppslag konstant tid. Med nabolister blir hvert oppslag $O(V)$, og hele sjekken $O(nV)$."]],
   "VERIFY-LONG-PATH": [
-    ["Verste", "$\\Theta(n^2)$", "Lysark 115 sjekker bare lengde, endepunkter og kanter, som tar $\\Theta(n)$ med konstant tid per oppslag. Utvidelsen vår sammenligner alle $\\binom{n}{2}$ nodepar for å sikre en enkel sti, og det gir $\\Theta(n^2)$."]],
+    ["Verste (konstant kantoppslag)", "$\\Theta(n^2)$", "Lysark 115 sjekker bare lengde, endepunkter og kanter, som tar $\\Theta(n)$ med konstant tid per oppslag. Utvidelsen vår sammenligner alle $\\binom{n}{2}$ nodepar for å sikre en enkel sti, og det gir $\\Theta(n^2)$."]],
   "CLIQUE (klikk)": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
     ["Sjekke sertifikatet", "$\\binom{k}{2}$ kantoppslag", "en klikk med $k$ noder har $\\binom{k}{2}$ kanter"]],
