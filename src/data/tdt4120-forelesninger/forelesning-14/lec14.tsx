@@ -370,7 +370,7 @@ function N14Sim({ title, steps, fig, minExpl, rules }) {
 }
 
 // Fargeregler per simulering. Samme rolle som i figuren (se kommentarene ved figurene).
-const R14_CIRC = [[/x_\{?\d\}?/, "i"], [/g_\{?\d\}?/, "m3"], [/(?<![A-Za-z\\])y(?![A-Za-z])/, "B"]];
+const R14_CIRC = [[/x_\{?10\}?/, "B"], [/x_\{?[1-3]\}?/, "i"], [/x_\{?\d+\}?/, "m3"]];
 const R14_SAT = [[/y_\{?\d\}?/, "m3"], [/x_\{?\d\}?/, "i"], [/(?<![A-Za-z\\])p(?![A-Za-z])/, "p"]];
 const R14_CLIQUE = [[/x_\{?\d\}?/, "i"], [/(?<![A-Za-z\\])k(?![A-Za-z])/, "n"]];
 // Valgte literaler i den siste formelen er grønne i figuren (tilstand), så de er grønne i formelen også.
@@ -383,55 +383,81 @@ const R14_SUBSET = [[/x_\{?(?:\d|i)\}?/, "i"], [/(?<![A-Za-z\\])t(?![A-Za-z])/, 
 const R14_METODE = [[/L'/, "A"], [/(?<![A-Za-z\\])L(?![A-Za-z])/, "B"], [/(?<![A-Za-z\\])f(?![A-Za-z])/, "f"], [/(?<![A-Za-z\\])x(?![A-Za-z])/, "A"]];
 
 // ---------- CIRCUIT-SAT og SAT ----------
-// Krets for CIRCUIT-SAT (lysark 32–40). Eksempel: y = (x1 ∨ x2) ∧ ¬x3.
-// Figuren bygges steg for steg: signalene får navn, hver port blir en likhet, og til slutt kreves y = 1.
+// Kretsen fra lysark 33–40: innverdiene x1, x2, x3, portene x4 … x10, og utgangen x10.
+// Hver port har lysarkets navn på signalet den lager. Figuren viser verdiene port for port.
 export const N14_CIRC_STEPS = [
-  { eq: "Kretsen: $y = (x_1 \\vee x_2) \\wedge \\neg x_3$", txt: "Spørsmålet er om utgangen $y$ kan bli $1$, altså om det finnes innverdier $x_1$, $x_2$, $x_3$ som gjør det." },
-  { eq: "Signalene får navn: $g_1$ og $g_2$", txt: "$g_1$ er utgangen fra OR-porten og $g_2$ er utgangen fra NOT-porten. Hver port skal bli én likhet mellom signalene." },
-  { eq: "$g_1 \\leftrightarrow (x_1 \\vee x_2)$", txt: "OR-porten blir ett lite ledd. Likheten holder når $g_1$ er $1$ akkurat når $x_1$ eller $x_2$ er $1$." },
-  { eq: "$g_2 \\leftrightarrow \\neg x_3$", txt: "NOT-porten blir ett lite ledd. Den snur verdien av $x_3$." },
-  { eq: "$y \\leftrightarrow (g_1 \\wedge g_2)$", txt: "AND-porten blir ett lite ledd. Hver port gir et konstant antall ledd, så størrelsen vokser lineært med antall porter." },
-  { eq: "Vi krever $y = 1$: legg til leddet $y$", txt: "$\\varphi = (g_1 \\leftrightarrow x_1 \\vee x_2) \\wedge (g_2 \\leftrightarrow \\neg x_3) \\wedge (y \\leftrightarrow g_1 \\wedge g_2) \\wedge y$ er sann nøyaktig når kretsen gir $1$ ut. Innverdiene $x_1 = 1$, $x_2 = 0$, $x_3 = 0$ gir $g_1 = 1$, $g_2 = 1$ og $y = 1$.", final: true, q: "Kan utgangen [[B:$y$]] bli $1$?", cond: "Ja" }
+  { eq: "Kretsen: innverdier $x_1, x_2, x_3$ og utgang $x_{10}$", txt: "Hver port er en gate, og den har et navn: signalet den lager. Spørsmålet er om utgangen kan bli $1$." },
+  { eq: "Innverdiene: $x_1 = 1$, $x_2 = 1$, $x_3 = 0$", txt: "Dette er sertifikatet vi prøver. Nå regner vi port for port, fra innverdiene mot utgangen." },
+  { eq: "$x_4 = \\neg x_3 = \\neg 0 = 1$", txt: "NOT-porten snur verdien til $x_3$." },
+  { eq: "$x_5 = x_1 \\vee x_2 = 1 \\vee 1 = 1$", txt: "OR-porten gir $1$ når minst én innverdi er $1$." },
+  { eq: "$x_6 = \\neg x_4 = \\neg 1 = 0$", txt: "NOT-porten snur verdien til $x_4$." },
+  { eq: "$x_7 = x_1 \\wedge x_2 \\wedge x_4 = 1 \\wedge 1 \\wedge 1 = 1$", txt: "AND-porten gir $1$ bare når alle innsignalene er $1$." },
+  { eq: "$x_8 = x_5 \\vee x_6 = 1 \\vee 0 = 1$", txt: "Porten bruker to signaler som allerede er regnet ut." },
+  { eq: "$x_9 = x_6 \\vee x_7 = 0 \\vee 1 = 1$", txt: "Samme signal, $x_6$, brukes igjen her, og det er helt i orden: vi bruker navnet, ikke en kopi av uttrykket." },
+  { eq: "$x_{10} = x_7 \\wedge x_8 \\wedge x_9 = 1 \\wedge 1 \\wedge 1 = 1$", txt: "Utgangen er $1$. Innverdiene $x_1 = 1$, $x_2 = 1$, $x_3 = 0$ er derfor et sertifikat, og kretsen kan bli $1$.", final: true, q: "Kan utgangen [[B:$x_{10}$]] bli $1$?", cond: "Ja" }
 ];
 
-function N14SmallCircuitFig({ step }) {
-  const gate = (x, y, w, h, t, act, col) => (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx="8" style={{ fill: "var(--surface)", stroke: act ? col : "var(--fg)", strokeWidth: act ? 4 : 2.5 }} />
-      <text data-role="label" x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{t}</text>
-    </g>
-  );
-  const sig = (x, y, t) => (
-    <g>
-      <circle cx={x} cy={y} r="15" style={{ fill: "var(--surface)", stroke: pageCol("i"), strokeWidth: 2.5 }} />
-      <text data-role="label" x={x} y={y + 5} textAnchor="middle" style={{ fill: pageCol("i"), fontSize: 12, fontWeight: 800 }}>{t}</text>
-    </g>
-  );
-  const ut = step === 5;
+// Verdiene i figuren. Innverdiene vises fra steg 1, og hver port vises når den er regnet ut.
+const CIRC_VERDI = { x1: 1, x2: 1, x3: 0, x4: 1, x5: 1, x6: 0, x7: 1, x8: 1, x9: 1, x10: 1 };
+const CIRC_STEG_PORT = { x4: 2, x5: 3, x6: 4, x7: 5, x8: 6, x9: 7, x10: 8 };
+const CIRC_POS = { x1: [30, 50], x2: [30, 110], x3: [30, 170], x4: [120, 170], x5: [120, 40], x6: [210, 170], x7: [210, 110], x8: [300, 40], x9: [300, 150], x10: [390, 110] };
+const CIRC_PORT = { x4: ["NOT", ["x3"]], x5: ["OR", ["x1", "x2"]], x6: ["NOT", ["x4"]], x7: ["AND", ["x1", "x2", "x4"]], x8: ["OR", ["x5", "x6"]], x9: ["OR", ["x6", "x7"]], x10: ["AND", ["x7", "x8", "x9"]] };
+
+function N14CircuitFig({ step }) {
+  const inn = ["x1", "x2", "x3"];
+  const synlig = (n) => (inn.includes(n) ? step >= 1 : step >= CIRC_STEG_PORT[n]);
+  const verdiFarge = (v) => (v === 1 ? SOLID.ok : SOLID.bad);
+  const kanter = [];
+  Object.keys(CIRC_PORT).forEach((navn) => {
+    const [, kilder] = CIRC_PORT[navn];
+    const [cx, cy] = CIRC_POS[navn];
+    kilder.forEach((k, j) => {
+      const [sx, sy] = CIRC_POS[k];
+      const fra = inn.includes(k) ? [sx + 16, sy] : [sx + 31, sy];
+      const dy = (j - (kilder.length - 1) / 2) * 9;
+      const til = [cx - 31, cy + dy];
+      kanter.push({ id: k + ">" + navn, fra, til, aktiv: synlig(navn) && synlig(k) });
+    });
+  });
+  const utKant = { fra: [CIRC_POS.x10[0] + 31, CIRC_POS.x10[1]], til: [CIRC_POS.x10[0] + 70, CIRC_POS.x10[1]] };
   return (
-    <svg viewBox="0 0 360 200" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Krets med OR, NOT og AND. Signalene får navn, og hver port blir en likhet.">
-      {sig(24, 40, "x1")}
-      {sig(24, 100, "x2")}
-      {sig(24, 150, "x3")}
-      {gate(110, 30, 60, 40, "OR", step === 2, pageCol("m3"))}
-      {gate(110, 124, 60, 36, "NOT", step === 3, pageCol("m3"))}
-      {gate(220, 70, 60, 40, "AND", step === 4, SOLID.B)}
-      <path data-role="line" d="M39,40 H110" style={{ stroke: GRA, strokeWidth: 2, fill: "none" }} />
-      <path data-role="line" d="M39,100 H100 V60 H110" style={{ stroke: GRA, strokeWidth: 2, fill: "none" }} />
-      <path data-role="line" d="M39,150 H110" style={{ stroke: GRA, strokeWidth: 2, fill: "none" }} />
-      <path data-role="line" d="M170,50 H190 V80 H220" style={{ stroke: GRA, strokeWidth: 2, fill: "none" }} />
-      <path data-role="line" d="M170,142 H195 V108 H220" style={{ stroke: GRA, strokeWidth: 2, fill: "none" }} />
-      <path data-role="line" d="M280,90 H330" style={{ stroke: ut ? SOLID.ok : GRA, strokeWidth: ut ? 4 : 2, fill: "none" }} />
-      <text data-role="label" x="338" y="95" style={{ fill: pageCol("B"), fontSize: 14, fontWeight: 800 }}>y</text>
-      {step >= 1 && <text data-role="label" x="180" y="42" textAnchor="middle" style={{ fill: pageCol("m3"), fontSize: 12, fontWeight: 800 }}>g1</text>}
-      {step >= 1 && <text data-role="label" x="182" y="134" textAnchor="middle" style={{ fill: pageCol("m3"), fontSize: 12, fontWeight: 800 }}>g2</text>}
-      {ut && <text data-role="label" x="180" y="190" textAnchor="middle" style={{ fill: SOLID.ok, fontSize: 14, fontWeight: 800 }}>y = 1: kretsen gir 1 ut</text>}
+    <svg viewBox="0 0 480 220" width="100%" style={{ display: "block", maxWidth: 420, margin: "0 auto" }} role="img" aria-label="Krets med innverdiene x1, x2, x3 og portene x4 til x10. Utgangen er x10.">
+      {kanter.map(e => (
+        <line key={e.id} x1={e.fra[0]} y1={e.fra[1]} x2={e.til[0]} y2={e.til[1]} data-role="line" style={{ stroke: e.aktiv ? SOLID.ok : GRA, strokeWidth: e.aktiv ? 3 : 2 }} />
+      ))}
+      <line x1={utKant.fra[0]} y1={utKant.fra[1]} x2={utKant.til[0]} y2={utKant.til[1]} data-role="line" style={{ stroke: step >= 8 ? SOLID.ok : GRA, strokeWidth: step >= 8 ? 4 : 2 }} />
+      <text data-role="label" x={utKant.til[0] + 4} y={utKant.til[1] + 5} style={{ fill: pageCol("B"), fontSize: 13, fontWeight: 800 }}>y</text>
+      {inn.map(n => {
+        const [x, y] = CIRC_POS[n];
+        const vis = step >= 1;
+        return (
+          <g key={n}>
+            <circle cx={x} cy={y} r="16" style={{ fill: "var(--surface)", stroke: pageCol("i"), strokeWidth: 2.5 }} />
+            <text data-role="label" x={x} y={y + 5} textAnchor="middle" style={{ fill: pageCol("i"), fontSize: 13, fontWeight: 800 }}>{n}</text>
+            {vis && <text data-role="label" x={x} y={y - 22} textAnchor="middle" style={{ fill: verdiFarge(CIRC_VERDI[n]), fontSize: 13, fontWeight: 900 }}>{CIRC_VERDI[n]}</text>}
+          </g>
+        );
+      })}
+      {Object.keys(CIRC_PORT).map(n => {
+        const [type] = CIRC_PORT[n];
+        const [cx, cy] = CIRC_POS[n];
+        const aktiv = step === CIRC_STEG_PORT[n];
+        const vis = synlig(n);
+        return (
+          <g key={n}>
+            <rect x={cx - 31} y={cy - 22} width="62" height="44" rx="8" style={{ fill: "var(--surface)", stroke: aktiv ? pageCol("B") : "var(--fg)", strokeWidth: aktiv ? 4 : 2 }} />
+            <text data-role="label" x={cx} y={cy - 3} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>{type} {n}</text>
+            {vis && <text data-role="label" x={cx} y={cy + 14} textAnchor="middle" style={{ fill: verdiFarge(CIRC_VERDI[n]), fontSize: 13, fontWeight: 900 }}>= {CIRC_VERDI[n]}</text>}
+          </g>
+        );
+      })}
+      {step === 8 && <text data-role="label" x="240" y="212" textAnchor="middle" style={{ fill: SOLID.ok, fontSize: 14, fontWeight: 800 }}>x10 = 1: utgangen er 1</text>}
     </svg>
   );
 }
 
 export function N14CircuitStepper() {
-  return <N14Sim title="CIRCUIT-SAT → SAT" rules={R14_CIRC} steps={N14_CIRC_STEPS} fig={i => <N14SmallCircuitFig step={i} />} />;
+  return <N14Sim title="CIRCUIT-SAT: kretsen fra lysark 33–40" rules={R14_CIRC} steps={N14_CIRC_STEPS} fig={i => <N14CircuitFig step={i} />} />;
 }
 
 // ---------- SAT og 3-CNF-SAT ----------
@@ -1146,15 +1172,16 @@ export const LECTURE14 = {
             <h3>Reduksjon: CIRCUIT-SAT ≤ SAT</h3>
             <N14CircuitStepper />
             <N14Red navn="CIRCUIT-SAT ≤ SAT" rows={[
-              "CIRCUIT-SAT: en krets med porter og én utgang $y$. Spørsmålet er om utgangen kan bli 1.",
-              "En krets der porten $y$ er utgangen. Eksempel: $y = (x_1 \\vee x_2) \\wedge \\neg x_3$.",
-              "Én variabel per signal, og ett lite ledd per port: $g_1 \\leftrightarrow (x_1 \\vee x_2)$, $g_2 \\leftrightarrow \\neg x_3$, $y \\leftrightarrow (g_1 \\wedge g_2)$. Vi legger til leddet $y$.",
-              "En formel $\\varphi$ som er en konjunksjon av disse leddene.",
-              "Kretsen kan gi 1 ut ⇔ det finnes innverdier der alle likhetene holder og $y = 1$ ⇔ $\\varphi$ er sann.",
-              "Hver port gir bare et konstant antall ledd. Størrelsen er proporsjonal med antall porter.",
-              "SAT er NP-hard. Den er i NP, fordi tilordningen er et sertifikat, så SAT er NP-komplett."
+              "CIRCUIT-SAT: en krets med porter og én utgang $x_{10}$. Spørsmålet er om utgangen kan bli 1.",
+              "Kretsen fra lysark 33–40, med innverdiene $x_1, x_2, x_3$ og portene $x_4, \\ldots, x_{10}$.",
+              "Én variabel per port, og ett lite ledd per port: $x_4 \\leftrightarrow \\neg x_3$, $x_5 \\leftrightarrow (x_1 \\vee x_2)$, $x_6 \\leftrightarrow \\neg x_4$, $x_7 \\leftrightarrow (x_1 \\wedge x_2 \\wedge x_4)$, $x_8 \\leftrightarrow (x_5 \\vee x_6)$, $x_9 \\leftrightarrow (x_6 \\vee x_7)$ og $x_{10} \\leftrightarrow (x_7 \\wedge x_8 \\wedge x_9)$.",
+              "En formel $\\varphi$ som er konjunksjonen av disse leddene og leddet $x_{10}$.",
+              "Kretsen kan gi 1 ut ⇔ det finnes innverdier der alle likhetene holder og $x_{10} = 1$ ⇔ $\\varphi$ er sann.",
+              "Hver port gir et konstant antall ledd, så størrelsen er proporsjonal med antall porter.",
+              "SAT er NP-hard og i NP, fordi tilordningen er et sertifikat. Dermed er SAT NP-komplett."
             ]} />
-            <div className="warn"><b>Snubletråd:</b> {rt("en direkte oversettelse fra krets til formel kan bli eksponentielt stor, fordi en delkrets kan brukes mange ganger. Derfor gir vi hver port en egen variabel (lysark 32–40).")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("vi kan ikke bare skrive kretsen ut som en formel. En port kan brukes av flere andre porter, og hvis vi kopierer uttrykket hver gang, vokser formelen eksponentielt. En port som bruker den forrige to ganger, dobler formelen, så etter $n$ slike porter er den $2^n$ lang. Derfor gir vi hver port en egen variabel: da blir det ett lite ledd per port, og formelen vokser lineært.")}</div>
+            <p className="small muted">{rt("Eksempel: uten navn blir $x_{10}$ til $(x_1 \\wedge x_2 \\wedge \\neg x_3) \\wedge ((x_1 \\vee x_2) \\vee \\neg\\neg x_3) \\wedge (\\neg\\neg x_3 \\vee (x_1 \\wedge x_2 \\wedge \\neg x_3))$. Delformelen $x_1 \\wedge x_2 \\wedge \\neg x_3$ står to ganger, og den skrives ut igjen hver gang den brukes.")}</p>
           </div>
         );
       }
