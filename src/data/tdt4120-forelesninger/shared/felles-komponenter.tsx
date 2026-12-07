@@ -326,7 +326,7 @@ export function MultiExamCard({ card, standalone = false, className = "" }) {
         <span className="tag">{card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
         {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
         {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "var(--green)" }}>Øving, ikke eksamen</span>}
-        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + card.theme}</span>
+        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>
       </div>
       <h2>{rt(card.title)}</h2>
       <div className="orig">
@@ -411,7 +411,7 @@ export function SingleExamCard({ card, standalone = false, className = "" }) {
         <span className="tag">{card.practice ? "Øving " + (card.ovNo || "2a") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
         {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
         {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "var(--green)" }}>Øving, ikke eksamen</span>}
-        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + card.theme}</span>
+        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>
       </div>
       <h2>{rt(card.title)}</h2>
       <div className="orig">

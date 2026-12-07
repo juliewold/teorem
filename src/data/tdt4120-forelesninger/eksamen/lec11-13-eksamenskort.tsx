@@ -1,12 +1,13 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_23D, SRC_24D } from "./lec1-eksamenskort";
+import { medTemaNummer11 } from "./lec11-kort";
 
 // Eksamenskort for forelesning 11, 12 og 13 fra eksamen 9. desember 2024.
 // Oppgavetekst og fasit er hentet fra 2024.des.tdt4120 (oppgave og løsningsforslag, Drive).
 // Svaralternativene er laget for kortet (ikke hentet fra eksamen), derfor står note på hvert kort.
 
-export const EXAM_CARDS_PART_7 = [
+const EXAM_CARDS_PART_7_KILDE = [
   {
     id: "e24d-18", lecture: 11, theme: 3, year: 2024, term: "9. desember 2024", oppg: 18,
     title: "Floyd-Warshall for de m korteste stiene", source: SRC_24D,
@@ -119,4 +120,6 @@ export const EXAM_CARDS_PART_7 = [
     answer: "[[green:En modifisert Floyd-Warshall med to matriser, a for odde og b for partall. Odde sykel finnes hvis a[i][i] = 1 for noen i.]]"
   }
 ];
+
+export const EXAM_CARDS_PART_7 = EXAM_CARDS_PART_7_KILDE.map(medTemaNummer11);
 

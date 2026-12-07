@@ -18,7 +18,11 @@ const SRC_18A = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat
 const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.des.tdt4120.losn.no.pdf" };
 const SRC_O11 ={ oppg: "Øving 11, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/11", losn: "lf-11 (løsningsforslag til øving 11)" };
 
-export const EXAM_CARDS_PART_LEC11 = [
+// Visningsnummeret for temaene i forelesning 11 (ID → nummer i rekkefølgen). Kortene viser nummeret, ikke ID-en.
+export const TEMA_NUMMER_11 = { 3: 4, 4: 5, 5: 3 };
+export const medTemaNummer11 = card => (card.lecture === 11 ? { ...card, temaNummer: TEMA_NUMMER_11[card.theme] ?? card.theme } : card);
+
+const EXAM_CARDS_PART_LEC11_KILDE = [
   // ---- Flyttet hit fra andre filer ----
   // (e24a-15 står her først. Teksten og svaralternativene er uendret fra ekstra-eksamenskort.tsx.)
 
@@ -287,6 +291,8 @@ export const EXAM_CARDS_PART_LEC11 = [
     answer: "[[green:For alle s som kan nå u, og alle t som kan nås fra v, sett s → t. Kjøretiden er O(V²).]]"
   }
 ];
+
+export const EXAM_CARDS_PART_LEC11 = EXAM_CARDS_PART_LEC11_KILDE.map(medTemaNummer11);
 
 // Øvingsoppgavene fra øving 11 med løsningsforslag. Kodeoppgavene 9 og 14, refleksjon (1) og korteste-vei-tre (13) er ikke med.
 const ov = (id, oppg, title, text, options, steps, answer, extra = {}) => ({
