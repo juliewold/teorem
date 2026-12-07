@@ -507,7 +507,7 @@ export const H9_CODE = [
   ...[
     "merk s oppdaget og legg s i Q",
     "while Q ≠ ∅",
-    "  u = ta ut noden med høyest prioritet",
+    "  u = ta ut noden med lavest prioritetstall",
     "  for each v ∈ G.Adj[u]",
     "    if v ikke er oppdaget",
     "      merk v oppdaget og legg v i Q",
