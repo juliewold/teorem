@@ -3,12 +3,15 @@ import * as React from "react";
 import { ExamSection } from "../shared/felles-komponenter";
 import { rtc11, VCOL11 } from "./lec11-farger";
 import { SimFloyd, SimFwPath, SimTransClosure } from "./lec11-sim";
-import { GrafMatrisFig, StiFig, NegSyklusFig, KFig } from "./lec11-figurer";
+import { GrafMatrisFig, StiFig, NegSyklusFig, KFig, TrekantFig } from "./lec11-figurer";
 import { SimIntro11 } from "./lec11-felles";
 
 // ---------- Forelesning 11: Korteste vei fra alle til alle ----------
-// Pensum: CLRS 4. utgave, kap. 23 (innledning og 23.2), og pensumheftet, forelesning 11 (side 13). Læringsmål K1–K3 og Z1–Z10.
+// Pensum: CLRS 4. utgave, kap. 23 (innledning og 23.2), og pensumheftet 2026, forelesning 11. Læringsmål K1–K3 og Z1–Z10.
 // Ikke pensum: matrisemultiplikasjon med min og + (kap. 23.1), og Johnsons algoritme (kap. 23.3).
+// Visningsrekkefølgen følger lysarkene: trekantulikheten, transitiv lukning, Floyd-Warshall, så forgjengermatrisen.
+// Tema-ID-ene er faste: de er adressen i URL-en (/f11/3 er alltid Floyd-Warshall), og progresjon, læringsmål og
+// eksamenskort bruker dem. Nummeret som vises er plassen i rekkefølgen, så ID og nummer kan avvike.
 // Pseudokodene er lysarkenes (forelesn11_kort): FLOYD-WARSHALL' (s. 407), PRINT-ALL-PAIRS-SHORTEST-PATH (s. 413–415)
 // og TRANSITIVE-CLOSURE' (s. 65). Eksempelgrafene er lysarkenes egne.
 
@@ -35,13 +38,18 @@ function Maa({ kunne, hvorfor }) {
 // Celle med formler. I JSX-tekst er \ én backslash, men «\\» kan også være skrevet, så begge gir én backslash her.
 const Td = ({ children, ...p }) => <td {...p}>{rtc11(typeof children === "string" ? children.replace(/\\\\/g, "\\") : children)}</td>;
 
+// Fargede i, j og k, slik at forklaringene bruker samme farger som figurene.
+const I = () => <b style={{ color: VCOL11.i }}>i</b>;
+const J = () => <b style={{ color: VCOL11.j }}>j</b>;
+const K = () => <b style={{ color: VCOL11.k }}>k</b>;
+
 export const LECTURE11 = {
   no: "11", title: "Korteste vei fra alle til alle (ordinært eksamenspensum)", themes: [
     {
       id: 1, title: "Problemet og matrisene", C: function T11t1() {
         return (
           <div>
-            <Maa kunne="forskjellen mellom korteste vei fra én til alle og fra alle til alle, og hvordan grafen blir til matrisen W (K1–K3)." hvorfor="Svaret fra Floyd-Warshall er en matrise, og den må du kunne lese." />
+            <Maa kunne="forskjellen mellom korteste vei fra én til alle og fra alle til alle, og hvordan grafen blir til matrisen W (K1–K3, Z9–Z10)." hvorfor="Svaret fra Floyd-Warshall er en matrise, og den må du kunne lese." />
             <table className="tab c11-tab">
               <thead><tr><th></th><th>Fra én til alle</th><th>Fra alle til alle</th></tr></thead>
               <tbody>
@@ -69,12 +77,18 @@ export const LECTURE11 = {
       }
     },
     {
-      id: 2, title: "i, j og k: tillatte mellomnoder", C: function T11t2() {
+      id: 2, title: "Trekantulikheten og tillatte mellomnoder", C: function T11t2() {
         return (
           <div>
-            <Maa kunne="hva det betyr å tillate en mellomnode k, og rekurrensen $d_{ij}^{(k)}$ (K2)." hvorfor="Floyd-Warshall legger til én mellomnode om gangen, og hver runde bygger på den forrige." />
+            <Maa kunne="trekantulikheten $d_{ij} \le d_{ik} + d_{kj}$, og hva det betyr å tillate en mellomnode $k$ (K2, Z4)." hvorfor="Det er regelen som gjør at Floyd-Warshall kan oppdatere avstander én mellomnode om gangen." />
+            <TrekantFig />
+            <div className="rule"><b>Regelen:</b> {rtc11("Den direkte avstanden fra $i$ til $j$ er høyst lengden av en omvei via $k$. Er omveien kortere, er den en snarvei, og avstanden oppdateres.")}</div>
+            <h3>Tillatte mellomnoder</h3>
+            <ul className="plain">
+              <li><I /> er startnoden (rad), <J /> er målnoden (kolonne), og <K /> er mellomnoden vi vurderer nå.</li>
+              <li>{rtc11("$d_{ij}^{(k)}$ er korteste vei fra $i$ til $j$ der mellomnodene er fra $\\{1, \\dots, k\\}$. For $k = 0$ finnes ingen mellomnoder.")}</li>
+            </ul>
             <KFig />
-            <div className="rule"><b>Tillatte mellomnoder:</b> {rtc11("$d_{ij}^{(k)}$ er korteste vei fra $i$ til $j$ der mellomnodene er fra $\\{1, \\dots, k\\}$. For $k = 0$ finnes ingen mellomnoder.")}</div>
             <h3>Når blir 1 → 2 riktig?</h3>
             <p>{rtc11("Den korteste veien $1 \\to 5 \\to 4 \\to 3 \\to 2$ har mellomnodene 5, 4 og 3. Derfor blir $d_{12}$ riktig først når $k = 5$:")}</p>
             <table className="tab c11-tab" style={{ maxWidth: 520 }}>
@@ -84,16 +98,28 @@ export const LECTURE11 = {
                 <tr><td>Tillatte mellomnoder</td><Td>ingen</Td><Td>1</Td><Td>1, 2</Td><Td>1, 2, 3</Td><Td>1, 2, 3, 4</Td><Td>1, 2, 3, 4, 5</Td></tr>
               </tbody>
             </table>
-            <h3>Rekurrensen</h3>
-            <ul className="plain">
-              <li>{rtc11("Veien bruker ikke $k$: den korteste er $d_{ij}^{(k-1)}$.")}</li>
-              <li>{rtc11("Veien bruker $k$: den deles i $i \\to k$ og $k \\to j$, med lengde $d_{ik}^{(k-1)} + d_{kj}^{(k-1)}$.")}</li>
-            </ul>
-            <div className="rule"><b>Formelen:</b> {rtc11("$d_{ij}^{(k)} = \\min\\bigl(d_{ij}^{(k-1)},\\ d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\\bigr)$, og $d_{ij}^{(0)} = w_{ij}$.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rtc11("rekurrensen gir korteste avstander når det ikke finnes negative sykler.")}</div>
-            <Fordyp tittel="Dynamisk programmering (forelesning 6)">
-              <p>{rtc11("Start med direkte kanter og tomme stier. Uten negative sykler kan en korteste sti velges uten gjentatte noder. Hvis den bruker k som mellomnode, deler k den i to korteste delstier fra forrige runde. Minimum av direkte delproblem og de to delstiene gir riktig svar i hver runde.")}</p>
-            </Fordyp>
+          </div>
+        );
+      }
+    },
+    {
+      id: 5, title: "Transitiv lukning", C: function T11t5() {
+        return (
+          <div>
+            <Maa kunne="transitiv lukning med ∨ og ∧, og forskjellen fra korteste avstand (K3, Z3, Z4)." hvorfor="Samme i, j og k som i tema 2, men vi svarer ja eller nei, ikke med en avstand." />
+            <table className="tab c11-tab">
+              <thead><tr><th></th><th>Korteste avstand</th><th>Transitiv lukning</th></tr></thead>
+              <tbody>
+                <tr><td><b>Spørsmål</b></td><td>{rtc11("Hvor langt er det fra $i$ til $j$?")}</td><td>{rtc11("Finnes det en vei fra $i$ til $j$?")}</td></tr>
+                <tr><td><b>Verdi</b></td><td>{rtc11("Et tall, eller ∞.")}</td><td>{rtc11("0 eller 1.")}</td></tr>
+                <tr><td><b>Regel</b></td><td>{rtc11("$\\min$ og $+$")}</td><td>{rtc11("$\\vee$ (eller) og $\\wedge$ (og)")}</td></tr>
+              </tbody>
+            </table>
+            <SimIntro11 problem="Finn ut om det finnes en vei mellom hvert par av noder, uten å bry seg om lengden." input="Grafen på lysark s. 65, med 5 noder og 7 kanter. Startmatrisen T(0) er 1 på diagonalen og der det er kant." resultat="Den transitive lukningen T*, med 1 der det finnes en vei." />
+            <SimTransClosure />
+            <div className="rule"><b>Regelen:</b> {rtc11("$t_{ij} = t_{ij} \\vee (t_{ik} \\wedge t_{kj})$. Det finnes en vei fra $i$ til $j$ hvis den allerede finnes, eller hvis det finnes en vei via $k$.")}</div>
+            <p className="small muted">{rtc11("Én tabell er nok. Rad og kolonne $k$ endres ikke i runde $k$, fordi diagonalen er 1.")}</p>
+            <ExamSection ids={["e17d-4", "e24a-15", "e18a-12"]} />
           </div>
         );
       }
@@ -102,11 +128,15 @@ export const LECTURE11 = {
       id: 3, title: "Floyd-Warshall", C: function T11t3() {
         return (
           <div>
-            <Maa kunne="Floyd-Warshall med D, med ett steg per sammenligning: $d_{ij} > d_{ik} + d_{kj}$ (K2)." hvorfor="Det er algoritmen for alle-til-alle i pensum: én tabell og tre løkker." />
-            <SimIntro11 problem="Finn korteste vei mellom alle par av noder, med mellomnoder fra $\{1, \dots, k\}$ i runde $k$." input="Vektmatrisen $W$ for grafen på lysark s. 407, med 5 noder og to negative kanter (ingen negativ sykel)." resultat="Matrisen $D$ med korteste avstander, og forgjengermatrisen $\Pi$." />
+            <Maa kunne="Floyd-Warshall med D, med ett steg per sammenligning: $d_{ij} > d_{ik} + d_{kj}$ (K2, Z3, Z4, Z6)." hvorfor="Det er algoritmen for alle-til-alle i pensum: én tabell og tre løkker." />
+            <div className="rule"><b>Rekurrensen:</b> {rtc11("$d_{ij}^{(k)} = \\min\\bigl(d_{ij}^{(k-1)},\\ d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\\bigr)$, og $d_{ij}^{(0)} = w_{ij}$. Veien bruker ikke $k$, eller den deles i $i \\to k$ og $k \\to j$ fra forrige runde.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rtc11("rekurrensen gir korteste avstander når det ikke finnes negative sykler.")}</div>
+            <SimIntro11 problem="Finn korteste vei mellom alle par. I runde $k$ er $i$ startnoden (rad), $j$ målnoden (kolonne), og $k$ den nye tillatte mellomnoden." input="Vektmatrisen $W$ for grafen på lysark s. 407, med 5 noder og to negative kanter (ingen negativ sykel)." resultat="Matrisen $D$ med korteste avstander, og forgjengermatrisen $\\Pi$." />
             <SimFloyd />
             <div className="rule"><b>Hvorfor én matrise?</b> {rtc11("Rad og kolonne $k$ endres ikke i runde $k$, fordi $d_{kk} = 0$. Hver av $n$ runder oppdaterer $n^2$ celler med konstant arbeid per celle, altså $\\Theta(n^3)$ tid. Avstands- og forgjengermatrisen bruker $\\Theta(n^2)$ plass.")}</div>
-            <h3>Eksamensoppgaver med matrisene</h3>
+            <Fordyp tittel="Dynamisk programmering (forelesning 6)">
+              <p>{rtc11("Start med direkte kanter og tomme stier. Uten negative sykler kan en korteste sti velges uten gjentatte noder. Hvis den bruker $k$ som mellomnode, deler $k$ den i to korteste delstier fra forrige runde. Minimum av direkte delproblem og de to delstiene gir riktig svar i hver runde.")}</p>
+            </Fordyp>
             <ExamSection ids={["e16d-16", "e17a-8", "e19a-3", "e24d-18"]} />
           </div>
         );
@@ -116,7 +146,7 @@ export const LECTURE11 = {
       id: 4, title: "Forgjengermatrisen og utskrift", C: function T11t4() {
         return (
           <div>
-            <Maa kunne="hvordan $\Pi$ bygges, og hvordan forgjengerne følges bakover og stien skrives ut forfra med PRINT-ALL-PAIRS-SHORTEST-PATH (K1)." hvorfor="En avstand sier ikke hvilke noder som ligger på veien. $\Pi$ gir stien." />
+            <Maa kunne="hvordan $\Pi$ oppdateres, og hvordan stien skrives ut forfra med PRINT-ALL-PAIRS-SHORTEST-PATH (K1, Z3)." hvorfor="En avstand sier ikke hvilke noder som ligger på veien. $\Pi$ gir stien." />
             <div className="rule"><b>Forgjengeren:</b> {rtc11("$\\pi_{ij}$ er noden før $j$ på en korteste vei fra $i$ til $j$. Startverdi: $\\pi_{ij} = i$ for en direkte kant med $i\\ne j$, ellers NIL. Hvis veien via $k$ er kortere, overtar vi forgjengeren fra den siste delstien: $\\pi_{ij}=\\pi_{kj}$. Ved lik avstand beholdes forgjengeren.")}</div>
             <SimIntro11 problem="Skriv ut en korteste sti fra i til j ved å følge forgjengerne π baklengs fra j." input="Forgjengermatrisen Π etter Floyd-Warshall på grafen i lysark s. 407, med i = 1 og j = 2." resultat="Stien 1 → 5 → 4 → 3 → 2, skrevet ut i riktig rekkefølge." />
             <SimFwPath />
@@ -131,29 +161,7 @@ export const LECTURE11 = {
               </tbody>
             </table>
             <p>{rtc11("Stien forfra er $A \\to B \\to C \\to D$, med lengde $2 + (-1) + 2 = 3$.")}</p>
-            <ExamSection ids={["e21a-7", "e19n-14"]} />
-          </div>
-        );
-      }
-    },
-    {
-      id: 5, title: "Transitiv lukning", C: function T11t5() {
-        return (
-          <div>
-            <Maa kunne="transitiv lukning med ∨ og ∧, og forskjellen fra korteste avstand (K3)." hvorfor="Samme mønster som Floyd-Warshall, men vi svarer ja eller nei, ikke med en avstand." />
-            <table className="tab c11-tab">
-              <thead><tr><th></th><th>Korteste avstand</th><th>Transitiv lukning</th></tr></thead>
-              <tbody>
-                <tr><td><b>Spørsmål</b></td><td>{rtc11("Hvor langt er det fra $i$ til $j$?")}</td><td>{rtc11("Finnes det en vei fra $i$ til $j$?")}</td></tr>
-                <tr><td><b>Verdi</b></td><td>{rtc11("Et tall, eller ∞.")}</td><td>{rtc11("0 eller 1.")}</td></tr>
-                <tr><td><b>Regel</b></td><td>{rtc11("$\\min$ og $+$")}</td><td>{rtc11("$\\vee$ (eller) og $\\wedge$ (og)")}</td></tr>
-              </tbody>
-            </table>
-            <SimIntro11 problem="Finn ut om det finnes en vei mellom hvert par av noder, uten å bry seg om lengden." input="Grafen på lysark s. 65, med 5 noder og 7 kanter. Startmatrisen T(0) er 1 på diagonalen og der det er kant." resultat="Den transitive lukningen T*, med 1 der det finnes en vei." />
-            <SimTransClosure />
-            <div className="rule"><b>Regelen:</b> {rtc11("$t_{ij} = t_{ij} \\vee (t_{ik} \\wedge t_{kj})$. Det finnes en vei fra $i$ til $j$ hvis den allerede finnes, eller hvis det finnes en vei via $k$.")}</div>
-            <p className="small muted">{rtc11("Lysarkene viser også en variant med ny tabell per runde. Én tabell gir samme svar. I runde $k$ kan verken $t_{ik}$ eller $t_{kj}$ endres: for eksempel er $t_{ik} \\vee (t_{ik} \\wedge t_{kk})$ lik $t_{ik}$. Da bruker hver oppdatering de samme verdiene som i varianten med ny tabell.")}</p>
-            <ExamSection ids={["e17d-4", "e24a-15"]} />
+            <ExamSection ids={["e21a-7", "e19n-14", "e18d-5"]} />
           </div>
         );
       }
@@ -162,7 +170,7 @@ export const LECTURE11 = {
       id: 6, title: "Negative kanter, sykler og kjøretid", C: function T11t6() {
         return (
           <div>
-            <Maa kunne="når Floyd-Warshall gir riktig svar, hvordan en negativ sykel oppdages på diagonalen, og kjøretiden $\Theta(n^3)$ (K2)." hvorfor="Negative kanter går bra. Hvis kilden kan nå en negativ sykel og derfra nå målet, finnes ingen endelig korteste avstand for paret." />
+            <Maa kunne="når Floyd-Warshall gir riktig svar, hvordan en negativ sykel oppdages på diagonalen, og kjøretiden $\Theta(n^3)$ (K2, Z2, Z5, Z6)." hvorfor="Negative kanter går bra. Hvis kilden kan nå en negativ sykel og derfra nå målet, finnes ingen endelig korteste avstand for paret." />
             <p>{rtc11("To noder: $1 \\to 2$ har vekt 1, og $2 \\to 1$ har vekt −3. Sykelen har vekt −2, og etter runde 1 er $d_{22} = -2$.")}</p>
             <NegSyklusFig />
             <div className="rule"><b>Test:</b> {rtc11("etter at algoritmen er ferdig, finnes en negativ sykel hvis $d_{ii} < 0$ for en node $i$. Diagonalen starter på 0, så den kan ikke bli positiv.")}</div>
@@ -176,7 +184,7 @@ export const LECTURE11 = {
                 <tr><td><b>Floyd-Warshall</b></td><Td>$\\Theta(V^3)$ tid. $\\Theta(V^2)$ plass når tabellene oppdateres på stedet.</Td><Td>ingen negative sykler</Td></tr>
               </tbody>
             </table>
-            <div className="rule"><b>Valget:</b> {rtc11("Med en Fibonacci-haug per kjøring blir Dijkstra totalt $O(VE+V^2\\lg V)$. Har grafen negative kanter, er Dijkstra utelukket. Floyd-Warshall er da det enkleste valget, og er raskere enn Bellman-Ford fra hver node når grafen er tett.")}</div>
+            <div className="rule"><b>Valget:</b> {rtc11("Har grafen negative kanter, er Dijkstra utelukket. Floyd-Warshall er da det enkleste valget, og er raskere enn Bellman-Ford fra hver node når grafen er tett.")}</div>
             <ExamSection ids={["e26a-3", "e23d-12"]} />
           </div>
         );
@@ -192,7 +200,7 @@ export const LECTURE11 = {
       }
     },
     {
-      id: 8, title: "Eksamensrepetisjon", numbered: false, beskrivelse: "Begreper, algoritmer og vanlige feil.", C: function T11t8() {
+      id: 8, title: "Eksamensrepetisjon", numbered: false, beskrivelse: "Begreper, rekurrenser, kjøretider, vanlige feil og eksamenskort.", C: function T11t8() {
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <h3>Begrepene</h3>
@@ -205,7 +213,10 @@ export const LECTURE11 = {
                 <tr><td><b>Transitiv lukning</b></td><td>{rtc11("1 der det finnes en vei, 0 ellers. Bruker ∨ og ∧.")}</td></tr>
               </tbody>
             </table>
-            <h3>Algoritmer</h3>
+            <h3>Rekurrensene</h3>
+            <div className="rule"><b>Floyd-Warshall:</b> {rtc11("$d_{ij}^{(k)} = \\min(d_{ij}^{(k-1)},\\ d_{ik}^{(k-1)} + d_{kj}^{(k-1)})$, med $d_{ij}^{(0)} = w_{ij}$.")}</div>
+            <div className="rule"><b>Transitiv lukning:</b> {rtc11("$t_{ij}^{(k)} = t_{ij}^{(k-1)} \\vee (t_{ik}^{(k-1)} \\wedge t_{kj}^{(k-1)})$.")}</div>
+            <h3>Algoritmer og kjøretid</h3>
             <table className="tab c11-tab">
               <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Nøkkelidé</th></tr></thead>
               <tbody>
@@ -216,6 +227,9 @@ export const LECTURE11 = {
             </table>
             <div className="rule"><b>Vanlige feil:</b> {rtc11("å tro at $d_{12} = 3$ fordi kanten er 3, å glemme negative sykler, og å lese $\\pi_{ij}$ som forgjengeren til $i$.")}</div>
             <div className="rule"><b>Huskeregel:</b> {rtc11("Floyd-Warshall er dynamisk programmering over mellomnoder. Hver runde legger til én mellomnode.")}</div>
+            <h3>Eksamenskort</h3>
+            <p className="small muted">Kortene er de samme som i temaene, og progresjonen deles.</p>
+            <ExamSection ids={["e23a-3", "e16d-16", "e17a-8", "e19a-3", "e24d-18", "e17d-4", "e24a-15", "e18a-12", "e21a-7", "e19n-14", "e18d-5", "e26a-3", "e23d-12"]} />
           </div>
         );
       }
