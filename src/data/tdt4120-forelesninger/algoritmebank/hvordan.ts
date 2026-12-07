@@ -240,7 +240,7 @@ export const HV = {
     h: "Alle noder starter i køen $Q$, med nøkkel $\\infty$ og forelder NIL. Sett nøkkelen til $r$ lik 0. Ta ut minste nøkkel. Gå gjennom naboene som fortsatt er i $Q$. Hvis kanten fra den nye noden veier mindre enn naboens nøkkel, oppdater nøkkel og forelder.",
     k: "Etter hver naboskann er nøkkelen til en node utenfor treet vekten av dens letteste kant inn til treet, eller $\\infty$. Minste nøkkel gir derfor en lett kant over snittet mellom treet og resten. Snittet respekterer de valgte kantene, som alle ligger inne i treet.",
     f: ["Kantvektene trenger ikke være forskjellige eller positive. Roten har forelder NIL, så den legger ikke en kant til treet."],
-    s: ["Vokser ett tre om gangen uten å sortere alle kanter. Binærhaug for nabolister og lineært søk med nabomatrise har ulike kostnader. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
+    s: ["Vokser ett tre om gangen uten å sortere alle kanter. Kjøretiden avhenger av prioritetskøen. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
   },
   "Dijkstra": {
     p: "Gitt en vektet graf, en kilde $s$ og ikke-negative kantvekter, finn avstandene fra $s$ og forgjengerne i et korteste-vei-tre.",
