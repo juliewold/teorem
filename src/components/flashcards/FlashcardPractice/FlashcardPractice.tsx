@@ -7,10 +7,10 @@ import { usePrivateStorageUrl } from "../../../hooks/usePrivateStorageUrl";
 import type { FlashcardLevel, FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
-import { MathText } from "../../common/MathText/MathText";
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
 import { LearningAidControls, type FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
 import { FlashcardPlot } from "../FlashcardPlot/FlashcardPlot";
+import { renderCardText, renderChoice, shuffle } from "./cardRendering";
 
 const levelOrder: FlashcardLevel[] = ["red", "yellow", "green"];
 
@@ -19,48 +19,6 @@ const levelButtonLabels: Record<FlashcardLevel, string> = {
   red: "Kan dårlig",
   yellow: "Usikker",
   green: "Kan godt",
-};
-
-function shuffle<T>(items: T[]): T[] {
-  const shuffled = [...items];
-
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-  }
-
-  return shuffled;
-}
-
-/** Options that start with three backticks are code. They keep their line breaks and indentation. */
-const renderChoice = (option: string) => {
-  if (!option.trimStart().startsWith("```")) {
-    return <MathText>{option}</MathText>;
-  }
-
-  const code = option
-    .trim()
-    .replace(/^```[^\n]*\n?/, "")
-    .replace(/\n?```$/, "");
-
-  return <pre className="flashcard-choice-code"><code>{code}</code></pre>;
-};
-
-/** Card text is a formula line, or contains code between three backticks. Code keeps its line breaks. */
-const renderCardText = (text: string) => {
-  if (text.includes("```")) {
-    return (
-      <div className="flashcard-card-title">
-        <FlashcardExplanation text={text} />
-      </div>
-    );
-  }
-
-  return (
-    <h2>
-      <MathText>{text}</MathText>
-    </h2>
-  );
 };
 
 /** Figure on one side of a card. Loaded through the private storage hook, so only signed-in users see it. */
