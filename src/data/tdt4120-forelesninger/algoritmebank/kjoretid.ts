@@ -31,6 +31,8 @@ const KT: Record<string, string[][]> = {
     ["Forventet", "$\\Theta(n \\lg n)$", "for en vilkårlig tabell med ulike nøkler og uniformt tilfeldig pivot. To elementer sammenlignes høyst én gang. Med $k$ som avstand mellom rangene er forventet antall sammenligninger er $\\sum_{k=1}^{n-1} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$"],
     ["Verste", "$\\Theta(n^2)$", "Med bare like nøkler blir hver deling skjev uansett pivotvalg. Med ulike nøkler kan pivoten tilfeldigvis bli et ytterpunkt i hvert kall."]],
   "Heapsort": [
+    ["Beste (ulike nøkler)", "$\\Theta(n \\lg n)$", "Med ulike nøkler gir utvinningsfasen fortsatt $n-1$ reparasjoner som hver kan gå flere nivåer ned. Bygging tar $\\Theta(n)$."],
+    ["Beste (alle nøkler like)", "$\\Theta(n)$", "Bare når alle nøkler er like. Bygging gjør ingen bytter, og hver Max-Heapify stopper med én sammenligning, siden $A[l] > A[i]$ er falsk."],
     ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "Øvre grense fra verste tilfelle, og nedre grense $\\Omega(n\\lg n)$ fra sammenligningsargumentet, også i snitt."],
     ["Verste", "$\\Theta(n \\lg n)$", "Bygging tar $\\Theta(n)$, og $n-1$ reparasjoner tar høyst $O(\\lg n)$ hver."],
   ],
@@ -241,9 +243,9 @@ const KT: Record<string, string[][]> = {
     ["Binærsøk på heltallsvekter", "$O(\\lg(1+U))$ kall", "Med ikke-negative heltallsvekter og positiv øvre grense $U$ halveres intervallet for hvert kall."],
   ],
   "VERIFY-SHORT-PATH": [
-    ["Verste fall", "$\\Theta(n)$", "$n-1$ kantoppslag når sertifikatet består alle testene, med konstant tid per oppslag."]],
+    ["Verste fall", "$\\Theta(n)$", "$n-1$ kantoppslag når sertifikatet består alle testene. Med nabomatrise eller hashtabell over kantene er hvert oppslag konstant tid. Med nabolister blir hvert oppslag $O(V)$, og hele sjekken $O(nV)$."]],
   "VERIFY-LONG-PATH": [
-    ["Verste fall", "$\\Theta(n^2)$", "Kantsjekken tar $\\Theta(n)$. Sjekken for enkel sti sammenligner hvert par av noder, og det gir $\\Theta(n^2)$."]],
+    ["Verste fall", "$\\Theta(n^2)$", "Kantsjekken tar $\\Theta(n)$ med konstant tid per kantoppslag, som over. Sjekken for enkel sti sammenligner hvert par av noder, $\\binom{n}{2}$ sammenligninger, og det gir $\\Theta(n^2)$."]],
   "CLIQUE (klikk)": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
     ["Sjekke sertifikatet", "$\\binom{k}{2}$ kantoppslag", "en klikk med $k$ noder har $\\binom{k}{2}$ kanter"]],

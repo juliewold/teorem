@@ -44,7 +44,11 @@ test("Bellman-Ford is Θ(VE) in every case, as in lecture 10", () => {
   assert.equal(rows[0].formel, "$\\Theta(VE)$");
 });
 
-test("Heapsort has no best-case row that depends on equal keys", () => {
-  const tilfeller = kjoretidRader("Heapsort").map(row => row.tilfelle);
-  assert.deepEqual(tilfeller.sort(), ["Gjennomsnittlig", "Verste"]);
+test("Heapsort keeps its best case and separates equal keys from distinct keys", () => {
+  const rows = kjoretidRader("Heapsort");
+  const ulike = rows.find(row => row.tilfelle === "Beste (ulike nøkler)");
+  const like = rows.find(row => row.tilfelle === "Beste (alle nøkler like)");
+  assert.equal(ulike?.formel, "$\\Theta(n \\lg n)$");
+  assert.equal(like?.formel, "$\\Theta(n)$");
+  assert.ok(rows.some(row => row.tilfelle === "Verste" && row.formel === "$\\Theta(n \\lg n)$"));
 });
