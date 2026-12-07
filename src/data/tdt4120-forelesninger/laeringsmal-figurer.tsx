@@ -26,7 +26,7 @@ import { SimRelax } from "./forelesning-10/lec10-relax-sim";
 import { SimBellmanFord, SimDag, SimDijkstra } from "./forelesning-10/lec10-sim";
 import { SimFloyd, SimFwPath, SimTransClosure } from "./forelesning-11/lec11-sim";
 import { SimBipMatch, SimEdmondsKarp, SimFF, SimFlowBasics, SimMinCut, SimResidual } from "./forelesning-12/lec12-sim";
-import { N13BevisFig, N13BitsFig, N13CertFig, N13CircuitFig, N13EncodingFig, N13RetningFig, N13TypesFig } from "./forelesning-13/lec13-figurer";
+import { N13BevisFig, N13BitsFig, N13CertFig, N13CircuitFig, N13EncodingFig, N13RetningFig, N13TypesFig, N13KlasseFig } from "./forelesning-13/lec13-figurer";
 import { N14ChainFig, N14CycleCompareFig, N14DomFig, N14SubsetTable, N14ThreeCnfFig } from "./forelesning-14/lec14";
 
 export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
@@ -91,6 +91,7 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "M2": N13BitsFig,
   "M3": N13TypesFig,
   "M5": N13CertFig,
+  "M9": N13KlasseFig,
   "M6": N13RetningFig,
   "M7": N13BevisFig,
   "M12": N13CircuitFig,

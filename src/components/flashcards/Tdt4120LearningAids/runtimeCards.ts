@@ -2327,6 +2327,67 @@ export const runtimeCards: readonly RuntimeCard[] = [
     work: "$k\\le\\lceil\\lg(1+w(p))\\rceil$",
   },
 
+  {
+    lecture: "13",
+    id: "0b68481b-f69b-a319-33a5-ea7f7081860d",
+    slug: "runtime-np-reduction-direction",
+    question: "For å vise at $B$ er NP-hard, hvilken retning må den polynomiske reduksjonen ha?",
+    answer: "Fra et kjent NP-hardt problem $A$ til $B$: $A \\leq_P B$.",
+    originalExplanation: "Hvis $A$ er vanskelig og reduserer til $B$, er $B$ minst like vanskelig som $A$.",
+    example: "HAM-CYCLE til LONG-PATH: en rask løser for LONG-PATH gir en rask løser for HAM-CYCLE.",
+    caption: "Reduksjonen går fra det vanskelige problemet til det nye.",
+    steps: [
+      "Velg et kjent NP-hardt problem $A$.",
+      "Vis at $A \\leq_P B$ i polynomisk tid, med svaret bevart i begge retninger.",
+    ],
+    work: "$A \\leq_P B \\Rightarrow B$ er NP-hard",
+  },
+  {
+    lecture: "13",
+    id: "1a765deb-6291-8473-bb76-63c344b1a8a9",
+    slug: "runtime-np-complete-definition",
+    question: "Hva må et beslutningsproblem oppfylle for å være NP-komplett?",
+    answer: "Det må være NP-hard og i NP.",
+    originalExplanation: "NP-hardhet gir en nedre grense, og at problemet er i NP gir en øvre grense.",
+    example: "HAM-CYCLE: sykelen er et sertifikat, og NP-hardheten vises ved reduksjon fra et kjent NP-komplett problem.",
+    caption: "Begge kravene må være oppfylt samtidig.",
+    steps: [
+      "Vis at ja-svar kan sjekkes raskt med et sertifikat (NP).",
+      "Vis at alt i NP reduserer til problemet, for eksempel via et kjent NP-komplett problem.",
+    ],
+    work: "NP-komplett $=$ NP-hard $\\cap$ NP",
+  },
+  {
+    lecture: "13",
+    id: "3b7a95e9-602b-25d4-4c5a-bc09c0fd7e04",
+    slug: "runtime-p-equals-np-consequence",
+    question: "Hva følger hvis ett NP-komplett problem kan løses i polynomisk tid?",
+    answer: "$P = NP$.",
+    originalExplanation: "Alt i NP reduserer til det NP-komplette problemet, så alt i NP kan løses raskt.",
+    example: "En rask løser for HAM-CYCLE gir en rask løser for alle problemer i NP.",
+    caption: "Dette er en konsekvens. Det er ikke et bevis for at P = NP.",
+    steps: [
+      "Hvert problem i NP reduserer til det NP-komplette problemet i polynomisk tid.",
+      "Kjør reduksjonen, og så den raske løseren. Da er alt i NP i P.",
+    ],
+    work: "NP $\\subseteq$ P",
+  },
+  {
+    lecture: "13",
+    id: "2fdcebe9-602c-790a-2ce8-87a0d3ce2794",
+    slug: "runtime-cook-levin-idea",
+    question: "Hvorfor er CIRCUIT-SAT NP-hard?",
+    answer: "Enhver polynomisk verifikator for et språk i NP kan simuleres av en polynomisk krets, med instansen låst og sertifikatbitene frie.",
+    originalExplanation: "Kretsen gjør samme jobb som verifikatoren, port for port.",
+    example: "Inngangene til kretsen er sertifikatbitene, og utgangen er 1 når verifikatoren aksepterer.",
+    caption: "Utgangen er 1 akkurat når instansen er et ja-svar.",
+    steps: [
+      "Bygg en krets som simulerer verifikatoren.",
+      "Lås instansen og la sertifikatbitene være frie. Utgangen blir 1 hvis og bare hvis instansen er ja.",
+    ],
+    work: "$\\text{poly}(n)$ porter",
+  },
+
   // Forelesning 14
   {
     lecture: "14",

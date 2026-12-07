@@ -75,7 +75,7 @@ export const LEC_OVERVIEW = {
   },
   "13": {
     intro: "Her lærer vi å vurdere hvor vanskelige problemer er. Vi skiller mellom problemer som kan løses raskt, og problemer der vi bare kan sjekke et ja-svar raskt. Mange vanlige problemer ligger i den siste gruppen.",
-    note: "Pensum: kap. 34 i CLRS 4. utgave (34.1–34.3), og appendiks E i pensumheftet (ryggsekk). Appendiks B.2 er støttelitteratur. Lysarkene forelesn13.pdf er kilden for pseudokodene. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). Læringsmålene er original ordlyd fra pensumheftet 2026. Øving 13 står i tema 9."
+    note: "Pensum: kap. 34 i CLRS 4. utgave (34.1–34.3), og appendiks E i pensumheftet (ryggsekk). Appendiks B.2 er støttelitteratur. Pseudokodene følger forelesningslysarkene for forelesning 13. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). Læringsmålene er original ordlyd fra pensumheftet 2026. Øving 13 har kort i temaene 1–4."
   },
   "14": {
     intro: "Her ser vi på de NP-komplette problemene som pensum krever, og hvordan vi viser at et nytt problem er NP-komplett. Det gjør vi ved å redusere et kjent NP-komplett problem til det nye, og bevare svaret begge veier.",
@@ -98,8 +98,8 @@ export const LEC_MAP = {
   "10": [["RELAX", "DAG-Shortest-Paths", "Topologisk sortering", "DP-koblingen"], ["Bellman-Ford", "Negativ sykel som kan nås"], ["Dijkstra", "Prim og Dijkstra"], [], [], []],
   "11": [["Korteste vei fra alle til alle", "Vektmatrise W", "Avstandsmatrise D"], ["Trekantulikhet", "i, j og k", "Tillatt mellomnode"], ["Transitiv lukning"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], [], []],
   "12": [["Flytnett", "Kilde og sluk", "Kapasitet", "Antiparallelle kanter"], ["Restkapasitet", "Restnett", "Forøkende sti", "Bakoverkant"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching", "Reduksjon til flyt"], ["Kjøretid", "Korrekthet"], [], []],
-  "13": [[], ["NP"], ["Polynomisk tid", "Pseudopolynomisk tid"], ["Polynomisk reduksjon"], ["P", "Co-NP", "NP-hard", "P = NP?"], [], ["NP-komplett"], []],
-  "14": [["Bevisoppskriften", "Reduksjon"], ["CIRCUIT-SAT", "SAT"], ["3-CNF-SAT"], ["CLIQUE"], ["VERTEX-COVER", "Uavhengig mengde"], ["HAM-CYCLE", "TSP"], ["SUBSET-SUM", "Binært ryggsekkproblem", "Lengste enkle vei"], ["Reduksjonskjeden"], ["Eksamensrepetisjon"]]
+  "13": [["Polynomisk tid", "Pseudopolynomisk tid", "Koding (encoding)", "Konkret og abstrakt problem", "Polynomisk reduksjon"], ["Formelt språk", "Sertifikat", "P", "NP", "co-NP"], ["NP-hard", "NP-komplett", "Konvensjonell hypotese", "P = NP?"], ["Søkeproblem", "Vitnerelasjon", "Terskling", "Faktorisering"], ["CIRCUIT-SAT", "Cook-Levin"], []],
+  "14": [["Bevisoppskriften", "Reduksjon"], ["SAT"], ["3-CNF-SAT"], ["CLIQUE"], ["VERTEX-COVER", "Uavhengig mengde"], ["HAM-CYCLE", "TSP"], ["SUBSET-SUM", "Binært ryggsekkproblem", "Lengste enkle vei"], ["Reduksjonskjeden"], ["Eksamensrepetisjon"]]
 };
 
 export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", "c-green", "c-amber", "c-sky"];

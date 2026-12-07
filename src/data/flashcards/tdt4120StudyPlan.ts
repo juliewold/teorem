@@ -169,6 +169,10 @@ export const runtimeStudyPlan = [
   ["0bb4c9c4-5fee-be35-8fa5-d06e8774fe68", "13", "extended"], // find-shortest-path
   ["10b79db8-8069-d64a-9dbf-7e739b1b120e", "13", "advanced"], // verify-long-path
   ["1c6e2226-2ecb-0d64-f3c1-957789eafbad", "13", "advanced"], // weighted-threshold-search
+  ["0b68481b-f69b-a319-33a5-ea7f7081860d", "13", "core"], // np-reduction-direction
+  ["1a765deb-6291-8473-bb76-63c344b1a8a9", "13", "core"], // np-complete-definition
+  ["3b7a95e9-602b-25d4-4c5a-bc09c0fd7e04", "13", "core"], // p-equals-np-consequence
+  ["2fdcebe9-602c-790a-2ce8-87a0d3ce2794", "13", "core"], // cook-levin-idea
   // Forelesning 14
   ["d23c93bd-d14d-3a55-90dc-6af57659152e", "14", "extended"], // verify-clique
   ["a7299bbe-3452-2703-9584-d8a37870943c", "14", "extended"], // verify-vertex-cover

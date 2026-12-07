@@ -368,6 +368,74 @@ export function N13CookFig() {
   );
 }
 
+// ---------- Graf fra lysarkene 25–28 og 97–112: 8 noder, u = 3 og v = 8 ----------
+export const N13_NODES8 = { "1": [110, 30], "2": [250, 30], "3": [110, 85], "4": [250, 85], "5": [110, 140], "6": [250, 140], "7": [110, 195], "8": [250, 195] };
+export const N13_EDGES8 = [["1", "2"], ["1", "3"], ["3", "4"], ["4", "5"], ["4", "6"], ["5", "6"], ["5", "7"], ["6", "7"], ["6", "8"], ["7", "8"]];
+
+// ---------- Figur: Cook (Turing), Levin og Karp, som lysark 12 ----------
+export function N13ReduksjonTyperFig() {
+  const ink = "var(--fg)";
+  const ptr = (x, y, c = ink, o = 1) => <circle cx={x} cy={y} r="3.6" style={{ fill: c }} opacity={o} />;
+  const pil = (x1, y1, x2, y2, c, m, dash) => (
+    <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: c, strokeWidth: 1.8 }} strokeDasharray={dash} markerEnd={`url(#${m})`} />
+  );
+  const navn = (x, t) => <text x={x} y="186" textAnchor="middle" style={{ fill: ink, fontSize: 15, fontWeight: 700 }}>{t}</text>;
+  const etikett = (x, y, t, c) => <text x={x} y={y} textAnchor="middle" style={{ fill: c, fontSize: 16, fontWeight: 700 }}>{t}</text>;
+  return (
+    <figure style={{ margin: "8px 0" }}>
+      <svg viewBox="0 0 580 220" width="100%" style={{ display: "block", maxWidth: 620, margin: "0 auto" }} role="img" aria-label="Tre reduksjonstyper: Cook (Turing) med flere kall og O(n^k) tid, Levin med løsning oversatt tilbake med g, og Karp med ett kall og svaret 0 eller 1">
+        <defs>
+          <marker id="n13r-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" style={{ fill: ink }} /></marker>
+          <marker id="n13r-x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--blue)" }} /></marker>
+          <marker id="n13r-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--amber)" }} /></marker>
+        </defs>
+
+        {/* Cook (Turing): fire rader, mange kall til Y */}
+        {etikett(70, 40, "X", "var(--blue)")}
+        {etikett(160, 40, "Y", "var(--amber)")}
+        {ptr(70, 62)}{ptr(70, 92)}{ptr(70, 122)}{ptr(70, 152)}
+        {ptr(160, 62)}{ptr(160, 92)}{ptr(160, 122)}{ptr(160, 152)}
+        {[100, 107, 114].map((y) => <circle key={y} cx="70" cy={y} r="1.3" style={{ fill: "var(--muted)" }} />)}
+        {pil(77, 62, 153, 62, ink, "n13r-ink")}
+        {pil(160, 69, 160, 85, "var(--amber)", "n13r-y")}
+        {pil(153, 92, 77, 92, ink, "n13r-ink")}
+        {pil(77, 122, 153, 122, ink, "n13r-ink")}
+        {pil(160, 129, 160, 145, "var(--amber)", "n13r-y")}
+        {pil(153, 152, 77, 152, ink, "n13r-ink")}
+        <path d="M66,66 Q34,107 66,148" style={{ fill: "none", stroke: "var(--blue)", strokeWidth: 1.8 }} strokeDasharray="5 4" markerEnd="url(#n13r-x)" />
+        {navn(115, "Cook (Turing)")}
+        <text x="115" y="206" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>O(n<tspan dy="-5" style={{ fontSize: 9 }}>k</tspan><tspan dy="5">) tid</tspan></text>
+
+        {/* Levin: f oversetter instansen, g oversetter løsningen tilbake */}
+        {etikett(250, 40, "X", "var(--blue)")}
+        {etikett(340, 40, "Y", "var(--amber)")}
+        {ptr(250, 62)}{ptr(250, 152)}
+        {ptr(340, 62)}{ptr(340, 152)}
+        {pil(257, 62, 333, 62, ink, "n13r-ink")}
+        {pil(250, 69, 250, 145, "var(--blue)", "n13r-x", "5 4")}
+        {pil(340, 69, 340, 145, "var(--amber)", "n13r-y")}
+        {pil(333, 152, 257, 152, ink, "n13r-ink")}
+        <text x="295" y="56" textAnchor="middle" style={{ fill: ink, fontSize: 13, fontWeight: 700 }}>f</text>
+        <text x="295" y="146" textAnchor="middle" style={{ fill: ink, fontSize: 13, fontWeight: 700 }}>g</text>
+        {navn(295, "Levin")}
+
+        {/* Karp: ett kall, svaret 0 eller 1 er bevart */}
+        {etikett(430, 40, "X", "var(--blue)")}
+        {etikett(520, 40, "Y", "var(--amber)")}
+        {ptr(430, 62)}{ptr(430, 152, "var(--muted)", 0.5)}
+        {ptr(520, 62)}{ptr(520, 152)}
+        {pil(437, 62, 513, 62, ink, "n13r-ink")}
+        {pil(520, 69, 520, 145, "var(--amber)", "n13r-y")}
+        {pil(435, 67, 515, 147, "var(--blue)", "n13r-x", "5 4")}
+        <text x="528" y="157" textAnchor="start" style={{ fill: "var(--muted)", fontSize: 13 }}>0,1</text>
+        <text x="475" y="56" textAnchor="middle" style={{ fill: ink, fontSize: 13, fontWeight: 700 }}>f</text>
+        {navn(475, "Karp")}
+      </svg>
+      <figcaption className="small muted">{rt("X og Y er to problemer. Mørke piler oversetter instanser og svar mellom dem. Den oransje pilen er løsningen av Y, og den blå stiplede pilen er svaret vi vil ha for X. Cook (Turing): mange kall til Y, O($n^k$) tid. Levin: $f$ oversetter instansen, og $g$ oversetter løsningen av Y tilbake til en løsning av X. Karp: ett kall, og svaret 0 eller 1 er det samme for X og Y.")}</figcaption>
+    </figure>
+  );
+}
+
 // ---------- Figur 11: K3,3 (oppgave i eksamen 2025 des.) ----------
 export function N13K33Fig() {
   // Nodenumrene og plasseringen følger originalfiguren i eksamen 2025 des. oppgave 20: 1, 3, 5 til venstre og 2, 4, 6 til høyre.
@@ -391,7 +459,7 @@ export function N13K33Fig() {
   );
 }
 
-// ---------- Figur 12: rettet graf til øving 13, oppgave 7 (nabomatrisen i lf-13) ----------
+// ---------- Figur 12: rettet graf til øving 13, oppgave 7 (nabomatrisen i løsningsforslaget) ----------
 export function N13OvingGrafFig() {
   const nodes = { "1": [40, 40], "2": [200, 40], "3": [40, 150], "4": [200, 150] };
   const kanter = [["1", "2"], ["1", "3"], ["2", "4"], ["3", "2"]];
@@ -411,6 +479,29 @@ export function N13OvingGrafFig() {
         ))}
       </svg>
       <figcaption className="small muted">Figuren er gjenskapt fra nabomatrisen i løsningsforslaget. Kantene er retningsbestemt.</figcaption>
+    </figure>
+  );
+}
+
+// ---------- Klassekart: P, NP, co-NP, NP-hard og NPC ----------
+// Skisse av fig. 34.3 i CLRS 4. utg. (tilfelle d: NP ≠ co-NP og P ≠ NP ∩ co-NP, som de fleste regner som mest sannsynlig). Ikke et bevis.
+export function N13KlasseFig() {
+  const NP = "#2563eb", CONP = "#7c3aed", P = "#15803d", HARD = "#d97706", NPC = "#db2777";
+  return (
+    <figure style={{ margin: "8px 0" }}>
+      <svg viewBox="0 0 560 290" width="100%" style={{ display: "block", maxWidth: 560, margin: "0 auto" }} role="img" aria-label="Klassekart: P ligger inni både NP og co-NP. NPC er både NP-hard og i NP. NP-hard strekker seg utenfor NP.">
+        <ellipse cx="260" cy="215" rx="200" ry="70" style={{ fill: "none", stroke: HARD, strokeWidth: 2.5, strokeDasharray: "7 5" }} />
+        <ellipse cx="200" cy="140" rx="135" ry="92" style={{ fill: NP, fillOpacity: 0.14, stroke: NP, strokeWidth: 2.5 }} />
+        <ellipse cx="310" cy="140" rx="135" ry="92" style={{ fill: CONP, fillOpacity: 0.14, stroke: CONP, strokeWidth: 2.5 }} />
+        <ellipse cx="175" cy="190" rx="58" ry="30" style={{ fill: NPC, fillOpacity: 0.35, stroke: NPC, strokeWidth: 2 }} />
+        <circle cx="255" cy="116" r="28" style={{ fill: P, fillOpacity: 0.35, stroke: P, strokeWidth: 2 }} />
+        <text x="110" y="68" textAnchor="middle" style={{ fill: NP, fontSize: 18, fontWeight: 800 }}>NP</text>
+        <text x="405" y="68" textAnchor="middle" style={{ fill: CONP, fontSize: 18, fontWeight: 800 }}>co-NP</text>
+        <text x="255" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 800 }}>P</text>
+        <text x="175" y="196" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 800 }}>NPC</text>
+        <text x="350" y="262" textAnchor="middle" style={{ fill: HARD, fontSize: 18, fontWeight: 800 }}>NP-hard</text>
+      </svg>
+      <figcaption className="small muted">P ligger inni både NP og co-NP. NPC er NP-hard og i NP. NP-hard kan også ligge utenfor NP, for eksempel stopp-problemet. Hvis P = NP, blir P og NP samme klasse, og alle ikke-trivielle språk i P er NP-komplette.</figcaption>
     </figure>
   );
 }
