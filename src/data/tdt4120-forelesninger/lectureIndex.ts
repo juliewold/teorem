@@ -12,7 +12,7 @@ export const COURSE_LECTURES = [
   { no: "8", title: "Traversering av grafer", route: FL_BASE + "/f8", ready: true },
   { no: "9", title: "Minimale spenntrær", route: FL_BASE + "/f9", ready: true },
   { no: "10", title: "Korteste vei fra én til alle", route: FL_BASE + "/f10", ready: true },
-  { no: "11", title: "Korteste vei mellom alle par", route: FL_BASE + "/f11", ready: true },
+  { no: "11", title: "Korteste vei fra alle til alle", route: FL_BASE + "/f11", ready: true },
   { no: "12", title: "Maksimal flyt", route: FL_BASE + "/f12", ready: true },
   { no: "13", title: "NP-kompletthet", route: FL_BASE + "/f13", ready: true },
   { no: "14", title: "NP-komplette problemer", route: FL_BASE + "/f14", ready: true }
