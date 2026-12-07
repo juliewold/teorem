@@ -436,7 +436,7 @@ export const HV = {
     p: "Gitt graf, start og mål, finn en sti eller meld at det ikke finnes noen. Terskelvarianten spør om det finnes en sti innenfor en gitt lengde.",
     h: "En funnet sti svarer ja på tilhørende beslutningsspørsmål. For å bygge en sti fra beslutning, velg en nabo som fortsatt kan nå målet, og fjern nodene som allerede er brukt. Stopp ved målet. For korteste uvektede sti kan tersklene $0,\\ldots,V-1$ prøves.",
     k: "Et positivt fullføringssvar bevarer muligheten til å nå målet etter neste valg. Fjerning av brukte noder hindrer gjentakelser. For begrenset lengde må fullføringsspørsmålet også bruke gjenværende budsjett.",
-    f: ["Lysarkenes TODO-linjer er skisser. En polynomisk reduksjon teller kall og eget arbeid, selv når beslutningsprosedyren ikke er kjent å være polynomisk."]
+    f: ["Pseudokoden kaller beslutningsprosedyren som en subrutine. Kjøretiden er antall kall ganger tiden per kall, pluss eget arbeid i reduksjonen. Reduksjonen sier ikke noe om hvor raskt beslutningsproblemet kan løses."]
   },
   "VERIFY-SHORT-PATH": {
     p: "Gitt en graf, noder $u,v$, en grense $k$ og et ikke-tomt sertifikat med $n$ noder, avgjør om det beskriver en rute fra $u$ til $v$ med høyst $k$ kanter.",
