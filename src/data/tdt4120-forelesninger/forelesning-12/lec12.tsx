@@ -47,7 +47,7 @@ export const LECTURE12 = {
             <div className="warn"><b>Viktig:</b> {rtc12("en bakoverkant ([[back12:rød, stiplet]]) finnes bare fordi det allerede går flyt i den motsatte retningen. Den er ikke en ny kant i nettverket.")}</div>
             <SimResidual />
             <div className="rule"><b>Forøkende sti:</b> {rtc12("en sti fra $s$ til $t$ i restnettet. Flaskehalsen er den minste restkapasiteten på stien. Så mye kan vi øke flyten med.")}</div>
-            <div className="rule"><b>Huskeregel:</b> {rtc12("ny flyt legges til framover og trekkes fra bakover. Alle tall må holde seg innenfor kapasiteten og ha flytbevaring.")}</div>
+            <div className="rule"><b>Regnestykke:</b> {rtc12("på stien $s \\to a \\to t$ er restkapasitetene $5$, $3$ og $4$. Flaskehalsen er $\\min(5, 3, 4) = 3$. Etter å ha sendt $3$ langs stien: framover synker med $3$ på hver kant, og bakover øker med $3$ på hver kant vi kan oppheve.")}</div>
             <ExamSection ids={["e22d-13", "e25d-8", "e19a-11", "e19n-13", "e24d-7"]} title="Eksamensoppgaver: restnett og restkapasitet" />
           </div>
         );
@@ -66,9 +66,9 @@ export const LECTURE12 = {
             <div className="rule"><b>Valget av sti er ikke bestemt.</b> {rtc12("Metoden sier bare «finn en sti». Hvilken sti vi tar, kan avgjøre hvor mange runder vi trenger.")}</div>
             <FFMethodCode />
             <h3>Ford-Fulkerson i detalj</h3>
-            <p>{rtc12("Pseudokoden under er fra lysarkene. Den øker flyten på framoverkanter, og opphever flyt på bakoverkanter.")}</p>
+            <p>{rtc12("Pseudokoden under er fra lysarkene (lysark 164–175). Den øker flyten på framoverkanter, og opphever flyt på bakoverkanter.")}</p>
             <SimFF />
-            <div className="warn"><b>Snubletråd:</b> {rtc12("med store kapasiteter kan en uheldig sti bare gi en liten økning hver runde. CLRS har et eksempel med kapasiteter på $10^6$, der stiene kan velges slik at det tar $2 \\cdot 10^6$ runder.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rtc12("stivalget avgjør hvor mange runder vi bruker. I nettverk A under gir de fire stiene bare 1 enhet per runde, mens Edmonds-Karp finner samme flyt på to runder.")}</div>
             <h3>Heltallsteoremet</h3>
             <div className="rule"><b>Heltallsteoremet (L12):</b> {rtc12("hvis alle kapasitetene er heltall, finnes det en maks-flyt der alle flytverdiene er heltall. Ford-Fulkerson med heltallskapasiteter gir en heltallig flyt, fordi hver flaskehals er et heltall.")}</div>
             <ExamSection ids={["e22d-12", "e26a-11", "e16d-15", "e21d-8"]} title="Eksamensoppgaver: heltallsteoremet" />
@@ -137,10 +137,9 @@ export const LECTURE12 = {
             <div className="warn"><b>Snubletråd:</b> {rtc12("antall par er maks-flyten, ikke summen av kapasitetene. Alle kantene har kapasitet 1, så summen av kapasitetene er ikke svaret.")}</div>
             <h3>Flere reduksjoner</h3>
             <p className="small muted">{rtc12("Samme metode brukes i andre problemer. Spør først: hva er kilden og sluket, hva er kapasitetene, og hva tilsvarer flyten?")}</p>
-            <div className="rule"><b>Ferieplan på legekontor:</b> {rtc12("hver lege kan jobbe $c$ feriedager i alt, og høyst én dag per ferie. En node per lege og ferie gir kapasitet 1 inn og ut. Feriedagene får kant til sluket med kapasitet 1.")}</div>
-            <div className="rule"><b>Bildesegmentering:</b> {rtc12("hver piksel er en node. Kanten fra [[s12:$s$]] er forgrunnsaktighet, kanten til [[t12:$t$]] er bakgrunnsaktighet, og kanter mellom naboer har kapasitet når pikslene er like. Et minimalt snitt skiller forgrunn fra bakgrunn.")}</div>
-            <div className="rule"><b>Veisperring:</b> {rtc12("veinettet settes opp som en flytgraf, der kapasiteten er antall sperringer. Et minimalt snitt gir den billigste omringingen.")}</div>
-            <ExamSection ids={["e23a-17", "e24d-19", "e17d-5c", "e18a-18"]} title="Eksamensoppgaver: reduksjoner" />
+            <div className="rule"><b>Ferieplan på legekontor (eksempel):</b> {rtc12("hver ferie skal ha én lege, og hver lege kan jobbe $c$ dager i alt og høyst én dag per ferie. Kilden gir 1 til hver ferie. Ferien får kant med kapasitet 1 til hver lege som kan jobbe den, og legen får kant til sluket med kapasitet $c$. Full flyt betyr at alle ferier er dekket.")}</div>
+            <div className="rule"><b>Bildesegmentering (eksempel):</b> {rtc12("hver piksel er en node. Kanten fra [[s12:$s$]] er forgrunnsaktighet, kanten til [[t12:$t$]] er bakgrunnsaktighet, og kanter mellom naboer har høy kapasitet når pikslene ligner hverandre. Et minimalt snitt skiller forgrunn fra bakgrunn.")}</div>
+            <ExamSection ids={["e23a-17", "e17d-5c", "e18a-18"]} title="Eksamensoppgaver: reduksjoner" />
           </div>
         );
       }
@@ -164,7 +163,7 @@ export const LECTURE12 = {
                 "[[purple:$O(VE^2)$]] + [[teal:$O(VE^2)$]] + [[orange:$O(VE^2)$]] = $O(VE^2)$"
               ]}
               result="$O(VE^2)$. Hver BFS bruker nabolister for restnettet." />
-            <p>{rtc12("Hvorfor bare $O(VE)$ runder? BFS-avstandene kan ikke synke: nye restkanter går bakover langs den valgte korteste stien. Hver runde metter en restkant. For å mette samme kant på nytt må en senere sti bruke den motsatte retningen. Da er avstanden til kantens start økt med minst 2. Hver av de høyst $2E$ retningene kan derfor mettes $O(V)$ ganger.")}</p>
+            <p>{rtc12("Hvorfor bare $O(VE)$ runder? BFS-avstandene kan ikke synke: nye restkanter går bakover langs den valgte korteste stien. Hver runde metter en restkant. For å mette samme kant på nytt må en senere sti bruke den motsatte retningen. Da er avstanden til kantens start økt med minst 2. Derfor kan hver kant være flaskehals høyst $|V|/2$ ganger, og det gir $O(VE)$ runder.")}</p>
             <table className="tab">
               <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Merknad</th></tr></thead>
               <tbody>
@@ -190,7 +189,7 @@ export const LECTURE12 = {
       id: 8, title: "Øving 12", C: function T12t8() {
         return (
           <div>
-            <p>{rtc12("Her er flervalgsoppgavene fra øving 12, med figurene fra øvingen gjenskapt med samme tall. Oppgave 1 og 21 er refleksjon og ekstraoppgaver, og oppgave 17 er programmering. Oppgave 16 er et bevis du kan trene på. Oppgave 19 og 20 er reduksjoner til maks-flyt, og de står i løsningsforslaget, men de er ikke laget som kort ennå.")}</p>
+            <p>{rtc12("Flervalgsoppgavene fra øving 12 er her, med figurene gjenskapt med samme tall. Oppgave 16, 19 og 20 er trening uten automatisk retting, og de har kort her. Oppgave 1 (refleksjon), 17 (programmering) og 21 (ekstraoppgaver) er ikke med.")}</p>
             <ExamSection ids={["o12-2", "o12-3", "o12-4", "o12-5", "o12-6", "o12-7", "o12-8", "o12-9", "o12-10", "o12-11", "o12-12", "o12-13", "o12-14", "o12-15", "o12-16", "o12-18", "o12-19", "o12-20"]} title="Øving 12: flervalgsoppgavene" />
           </div>
         );
