@@ -94,31 +94,31 @@ export const AdminFlashcardsPage = () => {
 
             return (
               <div key={subjectNode.subject.id} className="admin-flashcards-subject">
-                <button
-                  type="button"
-                  className="admin-flashcards-subject-header"
-                  onClick={() => toggleSubject(subjectNode.subject.id)}
-                  aria-expanded={subjectExpanded}
-                >
-                  <span className="admin-flashcards-chevron">
-                    {subjectExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
-                  </span>
-                  <span className="admin-flashcards-subject-name">
-                    {subjectNode.subject.code} – {subjectNode.subject.name}
-                  </span>
-                  <span className="admin-flashcards-count">{subjectCardCount}</span>
+                <div className="admin-flashcards-subject-row">
+                  <button
+                    type="button"
+                    className="admin-flashcards-subject-header"
+                    onClick={() => toggleSubject(subjectNode.subject.id)}
+                    aria-expanded={subjectExpanded}
+                  >
+                    <span className="admin-flashcards-chevron">
+                      {subjectExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+                    </span>
+                    <span className="admin-flashcards-subject-name">
+                      {subjectNode.subject.code} – {subjectNode.subject.name}
+                    </span>
+                    <span className="admin-flashcards-count">{subjectCardCount}</span>
+                  </button>
                   <button
                     type="button"
                     className="admin-flashcards-inline-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openModalForCreate(subjectNode.subject.id);
-                    }}
+                    onClick={() => openModalForCreate(subjectNode.subject.id)}
                     title="Opprett flashcard i dette faget"
+                    aria-label={`Opprett flashcard i ${subjectNode.subject.code}`}
                   >
                     <Plus size={14} />
                   </button>
-                </button>
+                </div>
 
                 {subjectExpanded && (
                   <div className="admin-flashcards-subject-content">
@@ -147,29 +147,29 @@ export const AdminFlashcardsPage = () => {
 
                       return (
                         <div key={topicNode.topic.id} className="admin-flashcards-topic">
-                          <button
-                            type="button"
-                            className="admin-flashcards-topic-header"
-                            onClick={() => toggleTopic(topicNode.topic.id)}
-                            aria-expanded={topicExpanded}
-                          >
-                            <span className="admin-flashcards-chevron">
-                              {topicExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-                            </span>
-                            <span className="admin-flashcards-topic-name">{topicNode.topic.name}</span>
-                            <span className="admin-flashcards-count">{topicCardCount}</span>
+                          <div className="admin-flashcards-topic-row">
+                            <button
+                              type="button"
+                              className="admin-flashcards-topic-header"
+                              onClick={() => toggleTopic(topicNode.topic.id)}
+                              aria-expanded={topicExpanded}
+                            >
+                              <span className="admin-flashcards-chevron">
+                                {topicExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                              </span>
+                              <span className="admin-flashcards-topic-name">{topicNode.topic.name}</span>
+                              <span className="admin-flashcards-count">{topicCardCount}</span>
+                            </button>
                             <button
                               type="button"
                               className="admin-flashcards-inline-btn"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                openModalForCreate(subjectNode.subject.id, topicNode.topic.id);
-                              }}
+                              onClick={() => openModalForCreate(subjectNode.subject.id, topicNode.topic.id)}
                               title="Opprett flashcard i dette temaet"
+                              aria-label={`Opprett flashcard i ${topicNode.topic.name}`}
                             >
                               <Plus size={13} />
                             </button>
-                          </button>
+                          </div>
 
                           {topicExpanded && (
                             <div className="admin-flashcards-topic-content">

@@ -147,6 +147,28 @@
   background: var(--theme-surface-raised, #f8f6fb);
 }
 
+/* Header row: toggle button and "create" button are siblings (no nested buttons). */
+.admin-flashcards-subject-row,
+.admin-flashcards-topic-row {
+  display: flex;
+  align-items: center;
+}
+
+.admin-flashcards-subject-row > .admin-flashcards-subject-header,
+.admin-flashcards-topic-row > .admin-flashcards-topic-header {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.admin-flashcards-subject-row > .admin-flashcards-inline-btn {
+  margin-right: 1rem;
+}
+
+.admin-flashcards-topic-row > .admin-flashcards-inline-btn {
+  margin-right: 0.75rem;
+}
+
 .admin-flashcards-chevron {
   display: grid;
   place-items: center;
@@ -184,8 +206,8 @@
   transition: opacity 0.15s ease, background 0.15s ease;
 }
 
-.admin-flashcards-subject-header:hover .admin-flashcards-inline-btn,
-.admin-flashcards-topic-header:hover .admin-flashcards-inline-btn,
+.admin-flashcards-subject-row:hover .admin-flashcards-inline-btn,
+.admin-flashcards-topic-row:hover .admin-flashcards-inline-btn,
 .admin-flashcards-subtopic-header:hover .admin-flashcards-inline-btn {
   opacity: 1;
 }
