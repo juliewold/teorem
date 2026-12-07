@@ -1,4 +1,5 @@
-import { MathText } from "../../common/MathText/MathText";
+import { RichText } from "../../common/RichText/RichText";
+import { hasListSyntax } from "../../common/RichText/richTextParser";
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
 
 /** Shuffles a copy of the list. Used for the order of answer options. */
@@ -16,7 +17,7 @@ export function shuffle<T>(items: T[]): T[] {
 /** Options that start with three backticks are code. They keep their line breaks and indentation. */
 export const renderChoice = (option: string) => {
   if (!option.trimStart().startsWith("```")) {
-    return <MathText>{option}</MathText>;
+    return <RichText>{option}</RichText>;
   }
 
   const code = option
@@ -27,7 +28,10 @@ export const renderChoice = (option: string) => {
   return <pre className="flashcard-choice-code"><code>{code}</code></pre>;
 };
 
-/** Card text is a formula line, or contains code between three backticks. Code keeps its line breaks. */
+/**
+ * Card text is a formula line, or contains code between three backticks. Code keeps its line breaks.
+ * Lists need block layout, so they get the title box instead of the heading.
+ */
 export const renderCardText = (text: string) => {
   if (text.includes("```")) {
     return (
@@ -37,9 +41,17 @@ export const renderCardText = (text: string) => {
     );
   }
 
+  if (hasListSyntax(text)) {
+    return (
+      <div className="flashcard-card-title">
+        <RichText mode="block">{text}</RichText>
+      </div>
+    );
+  }
+
   return (
     <h2>
-      <MathText>{text}</MathText>
+      <RichText>{text}</RichText>
     </h2>
   );
 };

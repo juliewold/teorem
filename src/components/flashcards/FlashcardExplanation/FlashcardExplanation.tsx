@@ -1,6 +1,6 @@
 import "./FlashcardExplanation.css";
 
-import { MathText } from "../../common/MathText/MathText";
+import { RichText } from "../../common/RichText/RichText";
 
 type ExplanationPart = { kind: "text" | "code"; content: string };
 
@@ -30,7 +30,7 @@ const splitExplanation = (text: string): ExplanationPart[] => {
   return parts.filter((part) => part.kind === "code" || part.content.trim() !== "");
 };
 
-/** Explanation text with formulas, and code blocks that keep their indentation. */
+/** Explanation text with Markdown and formulas, and code blocks that keep their indentation. */
 export const FlashcardExplanation = ({ text }: { text: string }) => (
   <>
     {splitExplanation(text).map((part, index) =>
@@ -40,7 +40,7 @@ export const FlashcardExplanation = ({ text }: { text: string }) => (
         </pre>
       ) : (
         <div key={index} className="flashcard-explanation-text">
-          <MathText>{part.content.trim()}</MathText>
+          <RichText mode="block">{part.content.trim()}</RichText>
         </div>
       ),
     )}
