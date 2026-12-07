@@ -82,7 +82,7 @@ export function bstInsertSteps(keys) {
       fig: Object.assign({ present: new Set(present), inputIdx: cur, input: keys, path: [], x: null, y: null, z: null, found: null, k: null }, f || {})
     }));
   };
-  add({ eq: `T.root = ${N(root)}`, txt: `Vi setter inn ⟨${keys.join(", ")}⟩ én etter én. Hver nøkkel går nedover fra roten, og blir et nytt blad.`, vars: [] }, {});
+  add({ eq: `T.root = ${N(root)}`, txt: `Vi setter inn ⟨${keys.join(", ")}⟩ én etter én. Hver nøkkel går nedover fra roten, og blir et nytt blad da den settes inn.`, vars: [] }, {});
   keys.forEach((z, idx) => {
     cur = idx;
     let x = root, y = null;
@@ -125,7 +125,7 @@ export function bstInsertSteps(keys) {
   });
   cur = keys.length;
   // Sluttsteget: hele treet er grønt, og nøklene leses i sortert rekkefølge.
-  add({ line: null, final: true, eq: "Innsettingen er ferdig", txt: `Alle ${keys.length} nøkler er satt inn som blad i et binært søketre. Hele treet er grønt.`, vars: [] }, { done: true });
+  add({ line: null, final: true, eq: "Innsettingen er ferdig", txt: `Alle ${keys.length} nøkler er satt inn i et binært søketre. Hver nøkkel var et blad da den kom inn, men senere nøkler kan gjøre den til en indre node. Hele treet er grønt.`, vars: [] }, { done: true });
   return out;
 }
 export const BSTI_STEPS = bstInsertSteps(BST_KEYS);
