@@ -414,3 +414,26 @@ export function N13OvingGrafFig() {
     </figure>
   );
 }
+
+// ---------- Klassekart: P, NP, co-NP, NP-hard og NPC ----------
+// Skisse av fig. 34.3 i CLRS 4. utg. (tilfelle d: NP ≠ co-NP og P ≠ NP ∩ co-NP, som de fleste regner som mest sannsynlig). Ikke et bevis.
+export function N13KlasseFig() {
+  const NP = "#2563eb", CONP = "#7c3aed", P = "#15803d", HARD = "#d97706", NPC = "#db2777";
+  return (
+    <figure style={{ margin: "8px 0" }}>
+      <svg viewBox="0 0 560 290" width="100%" style={{ display: "block", maxWidth: 560, margin: "0 auto" }} role="img" aria-label="Klassekart: P ligger inni både NP og co-NP. NPC er både NP-hard og i NP. NP-hard strekker seg utenfor NP.">
+        <ellipse cx="260" cy="215" rx="200" ry="70" style={{ fill: "none", stroke: HARD, strokeWidth: 2.5, strokeDasharray: "7 5" }} />
+        <ellipse cx="200" cy="140" rx="135" ry="92" style={{ fill: NP, fillOpacity: 0.14, stroke: NP, strokeWidth: 2.5 }} />
+        <ellipse cx="310" cy="140" rx="135" ry="92" style={{ fill: CONP, fillOpacity: 0.14, stroke: CONP, strokeWidth: 2.5 }} />
+        <ellipse cx="175" cy="190" rx="58" ry="30" style={{ fill: NPC, fillOpacity: 0.35, stroke: NPC, strokeWidth: 2 }} />
+        <circle cx="255" cy="116" r="28" style={{ fill: P, fillOpacity: 0.35, stroke: P, strokeWidth: 2 }} />
+        <text x="110" y="68" textAnchor="middle" style={{ fill: NP, fontSize: 18, fontWeight: 800 }}>NP</text>
+        <text x="405" y="68" textAnchor="middle" style={{ fill: CONP, fontSize: 18, fontWeight: 800 }}>co-NP</text>
+        <text x="255" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 800 }}>P</text>
+        <text x="175" y="196" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 800 }}>NPC</text>
+        <text x="350" y="262" textAnchor="middle" style={{ fill: HARD, fontSize: 18, fontWeight: 800 }}>NP-hard</text>
+      </svg>
+      <figcaption className="small muted">P ligger inni både NP og co-NP. NPC er NP-hard og i NP. NP-hard kan også ligge utenfor NP, for eksempel stopp-problemet. Hvis P = NP, faller P, NP og NPC sammen.</figcaption>
+    </figure>
+  );
+}
