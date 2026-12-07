@@ -283,6 +283,12 @@ export const LECTURE13 = {
             <PseudoBlock title="VERIFY-LONG-PATH(G, u, v, k; p, n) (lysark 115, med enkel-sti-sjekk)" lines={N13_VERIFY_LONG} />
             <p>{rt("Det er like lett å verifisere en lang sti som en kort sti, og de fleste problemer av praktisk betydning er av denne typen.")}</p>
             <div className="warn"><b>Viktig:</b> {rt("lysark 115 sjekker ikke at stien er enkel. Linjene merket «utvidelse» er våre. Uten dem godtar verifikatoren en sti som går i ring, og det er ikke et gyldig sertifikat for LONG-PATH.")}</div>
+            <h3>Eksempel: sertifikat i en 8-noders graf (lysark 97–112)</h3>
+            <p>{rt("Vi har $u = 3$, $v = 8$ og $k = 3$. Et sertifikat er en sti $p$ med $n$ noder. Linje 1 sjekker at $n - 1 \\leq k$, og linje 3 sjekker at endepunktene er $u$ og $v$. Linjene 5–7 sjekker kantene.")}</p>
+            <div className="rule"><b>Sti 3–4–8 gir nei:</b> {rt("endepunktene er riktige, men kanten $(4, 8)$ finnes ikke i grafen. Linje 7 returnerer FALSE.")}</div>
+            <Graf13 nodes={N13_NODES8} edges={[["1", "2"], ["1", "3"], ["3", "4", "cert"], ["4", "8", "bad"], ["4", "5"], ["4", "6"], ["5", "6"], ["5", "7"], ["6", "7"], ["6", "8"], ["7", "8"]]} nodeRole={{ "3": "u", "8": "v" }} aria="Graf med 8 noder og sti 3–4–8. Den stiplede kanten fra 4 til 8 finnes ikke i grafen." />
+            <div className="rule"><b>Sti 3–4–6–8 gir ja:</b> {rt("alle kantene finnes, og $n - 1 = 3 \\leq k$. Algoritmen returnerer TRUE.")}</div>
+            <Graf13 nodes={N13_NODES8} edges={[["1", "2"], ["1", "3"], ["3", "4", "ok"], ["4", "6", "ok"], ["6", "8", "ok"], ["4", "5"], ["5", "6"], ["5", "7"], ["6", "7"], ["7", "8"]]} nodeRole={{ "3": "u", "8": "v" }} aria="Graf med 8 noder og sti 3–4–6–8, der alle kantene er godkjent." />
             <ExamSection ids={["e22a-8", "e19a-gl", "e17a-10"]} title="Eksamensoppgaver: sertifikater, verifisering og co-NP" />
             <h3>Formelt språk (M4)</h3>
             <p>{rt("Et beslutningsproblem $Q$ med instanser i $\\Sigma^*$, der $\\Sigma = \\{0,1\\}$, kan beskrives som språket $L = \\{x \\in \\Sigma^* : Q(x) = 1\\}$. Instansen $x$ hører til språket hvis og bare hvis svaret er ja.")}</p>
@@ -324,6 +330,7 @@ export const LECTURE13 = {
             <div className="rule"><b>Hypotesen:</b> {rt("de fleste tror at $P \\neq NP$. Det er ikke bevist. Ikke bruk $P = NP$ som et bevist faktum.")}</div>
             <div className="rule"><b>{rt("Hvis $P = NP$:")}</b> {rt("alle ikke-trivielle språk i $P$ er NP-komplette. Dette følger av CLRS øvelse 34.3-6, der $\\emptyset$ og $\\{0,1\\}^*$ er de eneste språkene i $P$ som ikke er komplette for $P$.")}</div>
             <div className="rule"><b>{rt("Hvis $P \\neq NP$:")}</b> {rt("ingen NP-komplett språk er i $P$. Da er $P$ og NPC disjunkte.")}</div>
+            <div className="rule"><b>Hvorfor $P = NP$ følger:</b> {rt("reduksjonene er polynomiske og bevarer svaret. Hvis ett NP-komplett problem kan løses i polynomisk tid, kan alt i NP løses i polynomisk tid ved å oversette til det problemet (lysark 145–149).")}</div>
             <div className="warn"><b>Karp-reduksjoner:</b> {rt("fra et ikke-trivielt språk kan vi ikke redusere til $\\emptyset$ eller $\\Sigma^*$. Derfor står de utenfor NP-hard.")}</div>
             <h3>Bevis for NP-kompletthet: fast fremgangsmåte</h3>
             <N13BevisFig />
@@ -392,6 +399,7 @@ export const LECTURE13 = {
               <li>{rt("Kan den delvise løsningen fullføres? Bruk samme verifikasjonsalgoritme.")}</li>
               <li>{rt("Fullføringsspørsmålet er i NP, og kan reduseres til beslutningsproblemet hvis det er NP-komplett.")}</li>
             </ol>
+            <div className="rule"><b>Levin-reduksjon:</b> {rt("et par av funksjoner $(f, g)$. $f$ oversetter instansen $x$ til en instans $f(x)$ av $B$, og $g$ oversetter en løsning $y$ for $B$ tilbake til en løsning $g(y)$ for $A$ (lysark 171 og 181).")}</div>
             <div className="rule"><b>Søkeproblemer:</b> {rt("et søkeproblem er NP-hardt når alle NP-søkeproblemer reduserer til det med Levin-reduksjoner. Hvis beslutningsproblemet er NP-komplett, er søket like vanskelig. Formelt er det FNP-komplett, men vi bruker bare «NP-komplett» (pensum B.2).")}</div>
             <div className="warn"><b>Faktorisering:</b> {rt("beslutningsproblemet «finnes en faktorisering?» er i P (lysark 187), så det sier ingenting om hardhet. Å finne en faktorisering har ingen kjent polynomisk løser. Tersklingen «har n en faktor mellom 1 og k?» er åpen, og trolig verken i P eller NP-komplett (lysark 187).")}</div>
             <h3>Optimering, beslutning og klikk</h3>
@@ -411,6 +419,14 @@ export const LECTURE13 = {
             <p>{rt("Vi begynner med kretsversjonen av oppfyllbarhet, som i læreboka: CIRCUIT-SAT. Det første NP-komplette problemet må vises direkte, uten reduksjon fra et annet NPC-problem.")}</p>
             <N13CircuitFig />
             <div className="rule"><b>CIRCUIT-SAT:</b> {rt("finnes en inngang som gjør at utgangen $y$ er 1? Sertifikatet er inngangsverdiene, og vi simulerer kretsen port for port. Det er polynomisk, så problemet er i NP.")}</div>
+            <h3>Beviset i fire steg (lysark 201–237)</h3>
+            <ol className="plain">
+              <li>{rt("CIRCUIT-SAT er i NP. Sertifikatet er innverdiene, og kretsen evalueres i polynomisk tid.")}</li>
+              <li>{rt("For vilkårlig $L$ i NP finnes en polynomisk verifikasjonsalgoritme $A$.")}</li>
+              <li>{rt("For en instans $x$ bygger vi en krets som simulerer $A(x, y)$. Bitene av $x$ er konstanter, og bitene av $y$ er frie innverdier.")}</li>
+              <li>{rt("Kretsen kan tilfredsstilles hvis og bare hvis det finnes $y$ med $A(x, y) = 1$, altså hvis og bare hvis $x \\in L$.")}</li>
+            </ol>
+            <div className="rule"><b>Hvordan A simuleres:</b> {rt("datamaskinen har et minne, og tilstanden endrer seg ett steg om gangen. Vi kopierer en krets for overgangen opp for hvert av de polynomisk mange stegene, så kretsen blir polynomisk stor (lysark 227–236).")}</div>
             <h3>Cook-Levin: idéen (M12)</h3>
             <p>{rt("Ta et vilkårlig språk $L$ i NP med polynomisk verifikator $V$. Vi bygger en krets som simulerer $V$, med instansen $x$ låst og sertifikatbitene frie. Kretsen kan gi 1 akkurat når $x \\in L$.")}</p>
             <N13CookFig />
