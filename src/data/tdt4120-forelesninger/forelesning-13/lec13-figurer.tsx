@@ -391,7 +391,7 @@ export function N13K33Fig() {
   );
 }
 
-// ---------- Figur 12: rettet graf til øving 13, oppgave 7 (nabomatrisen i lf-13) ----------
+// ---------- Figur 12: rettet graf til øving 13, oppgave 7 (nabomatrisen i løsningsforslaget) ----------
 export function N13OvingGrafFig() {
   const nodes = { "1": [40, 40], "2": [200, 40], "3": [40, 150], "4": [200, 150] };
   const kanter = [["1", "2"], ["1", "3"], ["2", "4"], ["3", "2"]];
@@ -433,7 +433,7 @@ export function N13KlasseFig() {
         <text x="175" y="196" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 800 }}>NPC</text>
         <text x="350" y="262" textAnchor="middle" style={{ fill: HARD, fontSize: 18, fontWeight: 800 }}>NP-hard</text>
       </svg>
-      <figcaption className="small muted">P ligger inni både NP og co-NP. NPC er NP-hard og i NP. NP-hard kan også ligge utenfor NP, for eksempel stopp-problemet. Hvis P = NP, faller P, NP og NPC sammen.</figcaption>
+      <figcaption className="small muted">P ligger inni både NP og co-NP. NPC er NP-hard og i NP. NP-hard kan også ligge utenfor NP, for eksempel stopp-problemet. Hvis P = NP, blir P og NP samme klasse, og alle ikke-trivielle språk i P er NP-komplette.</figcaption>
     </figure>
   );
 }

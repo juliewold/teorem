@@ -311,8 +311,8 @@ export const LECTURE13 = {
             <N13Scenarier />
             <h3>Konvensjonell hypotese (M9)</h3>
             <div className="rule"><b>Hypotesen:</b> {rt("de fleste tror at $P \\neq NP$. Det er ikke bevist. Ikke bruk $P = NP$ som et bevist faktum.")}</div>
-            <div className="rule"><b>Hvis $P = NP$:</b> {rt("alle ikke-trivielle språk i $P$ er NP-komplette. Dette følger av CLRS øvelse 34.3-6, der $\\emptyset$ og $\\{0,1\\}^*$ er de eneste språkene i $P$ som ikke er komplette for $P$.")}</div>
-            <div className="rule"><b>Hvis $P \\neq NP$:</b> {rt("ingen NP-komplett språk er i $P$. Da er $P$ og NPC disjunkte.")}</div>
+            <div className="rule"><b>{rt("Hvis $P = NP$:")}</b> {rt("alle ikke-trivielle språk i $P$ er NP-komplette. Dette følger av CLRS øvelse 34.3-6, der $\\emptyset$ og $\\{0,1\\}^*$ er de eneste språkene i $P$ som ikke er komplette for $P$.")}</div>
+            <div className="rule"><b>{rt("Hvis $P \\neq NP$:")}</b> {rt("ingen NP-komplett språk er i $P$. Da er $P$ og NPC disjunkte.")}</div>
             <div className="warn"><b>Karp-reduksjoner:</b> {rt("fra et ikke-trivielt språk kan vi ikke redusere til $\\emptyset$ eller $\\Sigma^*$. Derfor står de utenfor NP-hard.")}</div>
             <h3>Bevis for NP-kompletthet: fast fremgangsmåte</h3>
             <N13BevisFig />
@@ -382,7 +382,7 @@ export const LECTURE13 = {
               <li>{rt("Fullføringsspørsmålet er i NP, og kan reduseres til beslutningsproblemet hvis det er NP-komplett.")}</li>
             </ol>
             <div className="rule"><b>Søkeproblemer:</b> {rt("et søkeproblem er NP-hardt når alle NP-søkeproblemer reduserer til det med Levin-reduksjoner. Hvis beslutningsproblemet er NP-komplett, er søket like vanskelig. Formelt er det FNP-komplett, men vi bruker bare «NP-komplett» (pensum B.2).")}</div>
-            <div className="warn"><b>Faktorisering:</b> {rt("beslutningsproblemet «finnes en faktorisering?» er i P (lysark 187), men vi kjenner ingen polynomisk løser for søkeproblemet. Hvis beslutningsproblemet var NP-hardt, ville $P = NP$.")}</div>
+            <div className="warn"><b>Faktorisering:</b> {rt("beslutningsproblemet «finnes en faktorisering?» er i P (lysark 187), så det sier ingenting om hardhet. Å finne en faktorisering har ingen kjent polynomisk løser. Tersklingen «har n en faktor mellom 1 og k?» er åpen, og trolig verken i P eller NP-komplett (lysark 187).")}</div>
             <h3>Optimering, beslutning og klikk</h3>
             <div className="rule"><b>Optimering og beslutning:</b> {rt("MAX-CLIQUE (finn den største klikken) er et [[amber:optimeringsproblem]]. CLIQUE (finnes det en klikk med minst $k$ noder?) er [[pink:beslutningsproblemet]].")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("MAX-CLIQUE er NP-hardt, men det er ikke et språk, så det ligger ikke i NP. NP-hard betyr ikke at problemet er i NP.")}</div>
@@ -450,7 +450,7 @@ export const LECTURE13 = {
               <li><b>P = NP:</b> {rt("dette er åpent. Ikke bruk det som om det var bevist.")}</li>
               <li><b>NP-hard:</b> {rt("NP-hard betyr ikke at problemet er i NP.")}</li>
             </ul>
-            <p className="small muted">{rt("Øving 13: kortene ligger under temaene 1–4. Spørsmål 1 (refleksjon), 8 (kode), 10 og 11 (trening), 13 (formelt språk, dekket i tema 2), 22 (alle riktige) og 23–24 (trening) har ikke kort. Løsningene står i lf-13.")}</p>
+            <p className="small muted">{rt("Øving 13: kortene ligger under temaene 1–4. Spørsmål 1 (refleksjon), 8 (kode), 10 og 11 (trening), 13 (formelt språk, dekket i tema 2), 22 (alle riktige) og 23–24 (trening) har ikke kort. Løsningsforslaget til øving 13 er fasit for kortene.")}</p>
           </div>
         );
       }

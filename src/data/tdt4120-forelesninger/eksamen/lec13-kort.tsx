@@ -1,5 +1,5 @@
 // @ts-nocheck: nye kort for forelesning 13 (NP-kompletthet). Typesettes senere.
-// Oppgavetekst og løsning er kontrollert mot tidligere eksamener og løsningsforslag (losn) og øving 13 (lf-13).
+// Oppgavetekst og løsning er kontrollert mot tidligere eksamener og løsningsforslag (losn) og øving 13.
 // Svaralternativer for eksamenskort som ikke er flervalg på eksamen, er laget for kortet (ownOptions).
 import { SRC_24A, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 import { N13OvingGrafFig, N13K33Fig } from "../forelesning-13/lec13-figurer";
@@ -10,7 +10,7 @@ const SRC_19A13 = { oppg: "2019.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algd
 const SRC_18A13 = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.aug.tdt4120.losn.no.pdf" };
 const SRC_23A13 = { oppg: "2023.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2023.aug.tdt4120.losn.no.pdf" };
 const SRC_17A13 = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };
-const SRC_O13 = { oppg: "Øving 13, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/13", losn: "lf-13.pdf (løsningsforslag)" };
+const SRC_O13 = { oppg: "Øving 13, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/13", losn: "Løsningsforslag til øving 13" };
 
 // ---------- Eksamenskort som er nye i forelesning 13 ----------
 export const EXAM_CARDS_LEC13_NEW = [
@@ -185,11 +185,11 @@ export const EXAM_CARDS_LEC13_NEW = [
   }
 ];
 
-// ---------- Øving 13 (INGInious). Flervalgsspørsmål som er kortet. Løsning fra lf-13. ----------
+// ---------- Øving 13 (INGInious). Flervalgsspørsmål som er kortet. Løsning fra løsningsforslaget. ----------
 const OVING_TEMA = { 2: 3, 3: 3, 4: 3, 5: 1, 6: 4, 7: 1, 9: 1, 12: 3, 14: 2, 15: 1, 16: 4, 17: 4, 18: 2, 19: 2, 20: 3, 21: 3 };
 const ov = (oppg, title, text, options, answer, steps, extra = {}) => ({
   id: "ov13-" + oppg, lecture: 13, theme: OVING_TEMA[oppg], practice: true, multi: options.filter(o => o.ok).length > 1, ovNo: "13", oppg, year: 2026, term: "øving 13", support: false,
-  title, source: SRC_O13, text, note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget (lf-13).",
+  title, source: SRC_O13, text, note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
   options, steps, thinking: [], traps: [], answer, ...extra
 });
 
@@ -274,7 +274,7 @@ export const OVING_KORT_FOR_F13 = [
       "STAVKAPPING MED ETTERSPØRSEL. Input: en stavlengde n, og tre sekvenser med positive heltall: lengder ℓ1…ℓk, priser p1…pk og etterspørsler e1…ek. Alle lengdene er unike. Output: en sekvens s1…sm med positive heltall der Σ sj = n, som maksimerer Σi pi · min{ei, ni}, der ni er antall tall i sekvensen som er lik ℓi.",
       "Vis at problemet er NP-hardt."
     ],
-    note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er laget for kortet. Det riktige svaret er løsningsforslagets reduksjon fra det binære ryggsekkproblemet med unike verdier og vekter. Fasit er fra lf-13.",
+    note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er laget for kortet. Det riktige svaret er løsningsforslagets reduksjon fra det binære ryggsekkproblemet med unike verdier og vekter. Fasit er fra løsningsforslaget.",
     ownOptions: true,
     options: [
       { t: "Reduser fra ryggsekk med unike verdier og vekter. Sett n = W, lengdene = vektene, prisene = verdiene og etterspørslene = 1. Hver løsning kan oversettes tilbake i polynomisk tid, og verdien bevares.", ok: true },
