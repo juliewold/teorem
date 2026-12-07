@@ -218,29 +218,30 @@ export function DijkstraTraceFigure() {
 }
 
 export function DijkstraNegativeFigure() {
-  const nodes = ["s", "x", "y", "z"];
-  const edges: Edge[] = [["s", "x", 2], ["s", "y", 5], ["y", "x", -4], ["x", "z", 1]];
-  const at: Record<string, Point> = { s: { x: 50, y: 130 }, x: { x: 190, y: 60 }, y: { x: 190, y: 200 }, z: { x: 330, y: 130 } };
+  // Samme moteksempel som i simuleringen og teksten i forelesning 10: s → a (3), s → b (2), a → b (−2), b → c (1).
+  const nodes = ["s", "a", "b", "c"];
+  const edges: Edge[] = [["s", "a", 3], ["s", "b", 2], ["a", "b", -2], ["b", "c", 1]];
+  const at: Record<string, Point> = { s: { x: 50, y: 130 }, a: { x: 190, y: 60 }, b: { x: 190, y: 200 }, c: { x: 330, y: 130 } };
   const { steps, d } = dijkstra(nodes, edges, "s");
   const order = steps.map(step => step.u).join(", ");
-  return <Svg label="Dijkstra med en negativ kant: z får 3, men den korteste veien s, y, x, z har lengde 2" width={700} height={262}>
+  return <Svg label="Dijkstra med en negativ kant: c får 3, men riktig verdi er 2" width={700} height={262}>
     {edges.map(([a, b, w]) => <Arrow key={`${a}${b}`} from={at[a]} to={at[b]}
-      className={a === "y" && b === "x" ? "lf-line lf-stroke-accent" : "lf-line"} label={sign(w)}
-      dx={a === "y" && b === "x" ? 16 : 0} dy={a === "y" && b === "x" ? 0 : -7} />)}
+      className={a === "a" && b === "b" ? "lf-line lf-stroke-accent" : "lf-line"} label={sign(w)}
+      dx={a === "a" && b === "b" ? 16 : 0} dy={a === "a" && b === "b" ? 0 : -7} />)}
     {nodes.map(v => <g key={v}>
-      <Node {...at[v]} label={v} tone={v === "z" ? "lf-box-accent" : "lf-box"} />
-      <text x={at[v].x} y={v === "y" ? at[v].y + R + 22 : at[v].y - 24} textAnchor="middle" className="lf-text lf-small lf-fill-accent lf-strong">{`${d[v]}`}</text>
+      <Node {...at[v]} label={v} tone={v === "c" ? "lf-box-accent" : "lf-box"} />
+      <text x={at[v].x} y={v === "b" ? at[v].y + R + 22 : at[v].y - 24} textAnchor="middle" className="lf-text lf-small lf-fill-accent lf-strong">{`${d[v]}`}</text>
     </g>)}
     <line x1="400" y1="8" x2="400" y2="250" className="lf-axis" />
     <Lines x={418} y={24} lines={[
       ["Rekkefølge: " + order + ".", true],
-      ["Da z tas ut, er x.d = 2, så z.d = 3.", false],
-      ["Senere gir y en kortere vei til x:", false],
-      ["5 − 4 = 1. Men z er allerede ferdig,", false],
-      ["og får ikke ny verdi.", false],
+      ["Når b tas ut, er b.d = 2, så c.d = 3.", false],
+      ["Senere gir a → b en kortere vei:", false],
+      ["3 − 2 = 1. Men b er allerede ferdig,", false],
+      ["så c beholder 3.", false],
       ["", false],
-      ["Korteste vei til z: s → y → x → z,", true],
-      ["lengde 5 − 4 + 1 = 2.", true],
+      ["Riktig avstand til c: s → a → b → c,", true],
+      ["lengde 3 − 2 + 1 = 2.", true],
       ["Negative kanter bryter Dijkstra.", false],
     ]} step={20} />
   </Svg>;
