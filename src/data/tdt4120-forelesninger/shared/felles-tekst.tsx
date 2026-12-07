@@ -128,12 +128,14 @@ export function rt(s) {
 export function rtPlain(s) {
   if (typeof s !== "string") return s;
   const out = []; const re = new RegExp(FARGEORD("\\w+", true) + "|\\{\\{(\\w+):([^}]+)\\}\\}", "g"); let last = 0; let m; let k = 0;
+  // Tekst uten senket eller hevet skrift legges inn som ren streng, slik som før.
+  const leggTil = (tekst) => { const del = medNotasjon(tekst); out.push(typeof del === "string" ? del : <React.Fragment key={"p" + k++}>{del}</React.Fragment>); };
   while ((m = re.exec(s))) {
-    if (m.index > last) out.push(<React.Fragment key={"p" + k++}>{medNotasjon(s.slice(last, m.index))}</React.Fragment>);
+    if (m.index > last) leggTil(s.slice(last, m.index));
     if (m[1]) out.push(<span key={"r" + k++} className={"c-" + m[1]}>{medNotasjon(m[2])}</span>);
     else out.push(<VB key={"r" + k++} role={m[3]}>{m[4]}</VB>);
     last = re.lastIndex;
   }
-  if (last < s.length) out.push(<React.Fragment key={"p" + k}>{medNotasjon(s.slice(last))}</React.Fragment>);
+  if (last < s.length) leggTil(s.slice(last));
   return out;
 }
