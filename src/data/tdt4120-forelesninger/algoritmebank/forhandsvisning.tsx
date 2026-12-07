@@ -276,7 +276,7 @@ const P = {
     <Svg label="Traversering med prioritetskø">
       <Net nodes={{ A: [30, 56, "A", C.hl, "p=0"], B: [96, 22, "B", C.a, "p=3"], C: [96, 90, "C", C.a, "p=1"], D: [166, 22, "D", C.mu, "p=4"], E: [166, 90, "E", C.mu, "p=2"] }}
         edges={[["A", "B"], ["A", "C"], ["A", "E"], ["B", "C"], ["C", "D"]]} r={10} fs={9} />
-      <Tx x={4} y={108} t="lavest prioritet tas ut først, ikke den eldste" c={C.mu} size={9} />
+      <Tx x={4} y={108} t="lavest prioritetstall tas ut først, ikke den eldste" c={C.mu} size={9} />
     </Svg>
   ),
   "Topological-Sort": () => (

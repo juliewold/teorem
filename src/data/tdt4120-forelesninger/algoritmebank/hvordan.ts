@@ -216,7 +216,7 @@ export const HV = {
   },
   "Generell graftraversering (prioritetskø)": {
     p: "Gitt $G$, en startnode $s$ og en prioritetsregel, besøk alle noder som kan nås fra $s$. Første oppdagelse kan lagre en forgjenger og gi et traverseringstre.",
-    h: "Merk $s$ oppdaget og legg den i køen. Ta ut neste etter prioritet, undersøk naboene og merk og legg inn nye noder. Fortsett til køen er tom.",
+    h: "Merk $s$ oppdaget og legg den i køen. Ta ut neste etter prioritetsregelen (i simuleringen den med lavest prioritetstall), undersøk naboene og merk og legg inn nye noder. Fortsett til køen er tom.",
     k: "Bare nåbare noder legges i kø. Hvis en nåbar node skulle mangle ved slutt, måtte en sti til den krysse en kant fra en behandlet node til en uoppdaget node. Den kanten ble undersøkt, så det kan ikke skje.",
     f: ["Merk ved innsetting for å unngå duplikater i denne varianten. Prioriteringsregelen avgjør rekkefølgen, og eventuelle nøkkeloppdateringer kommer i tillegg."],
     s: ["FIFO gir BFS-lag. En LIFO-kø der alle naboene legges inn samtidig gir en annen rekkefølge enn rekursiv DFS i noen grafer. For eksakt DFS, behold hver nodes neste nabo på stakken. Dijkstra og Prim legger til egne regler for å oppdatere prioriteter."]
