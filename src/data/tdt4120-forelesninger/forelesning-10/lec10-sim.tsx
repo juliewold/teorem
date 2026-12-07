@@ -81,7 +81,7 @@ function graphFig(G, f, uid, opt = {}) {
     const kind = f.u === a && f.v === b && !opt.noCur ? "cur" : f.pi[b] === a ? "tree" : "plain";
     return { u: a, v: b, w, kind };
   });
-  return <G10 nodes={nodes} edges={edges} W={G.W || 340} H={G.H || 270} uid={uid} showPi={false} />;
+  return <G10 nodes={nodes} edges={edges} W={G.W || 340} H={G.H || 270} uid={uid} showPi />;
 }
 
 // Endelige avstander fra s, én gang per node. Brukes i sluttsteget, slik at resultatet står i den gule boksen.
