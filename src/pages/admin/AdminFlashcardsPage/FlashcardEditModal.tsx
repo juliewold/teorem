@@ -270,6 +270,7 @@ export const FlashcardEditModal = ({
                 required
                 rows={3}
                 placeholder="Skriv spørsmålet. Formler skrives med $…$ eller $$…$$."
+                hint="Fet: **tekst** · Kursiv: *tekst* · Liste: start linjen med - eller 1."
                 onRequestImage={openExtras}
               />
             </section>
@@ -283,6 +284,7 @@ export const FlashcardEditModal = ({
                 required
                 rows={3}
                 placeholder="Skriv svaret, eller fasiten for oppgaven."
+                hint="Fet: **tekst** · Kursiv: *tekst* · Liste: start linjen med - eller 1."
                 aside={
                   <label className="fc-switch">
                     <input
