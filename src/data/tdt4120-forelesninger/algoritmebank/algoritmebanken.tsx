@@ -142,7 +142,7 @@ export const ALG_BANK = [
     { n: "Lenket liste: LIST-PREPEND og LIST-INSERT", l: "2a", d: "Innsetting først, eller etter en node vi allerede har en peker til. Pekerne endres i en bestemt rekkefølge.", sim: SimListInsV, pseudo: LI_INS_CODE_V, },
     { n: "Lenket liste: LIST-SEARCH og LIST-DELETE", l: "2a", d: "Søk etter nøkkelen, og sletting av noden vi har en peker til.", sim: SimListV, pseudo: LI_CODE_V, },
     { n: "Hashtabell med kjeding: CHAINED-HASH-INSERT", l: "2a", d: "Hashfunksjon velger bøtte, og kollisjoner legges i en kjede i bøtta.", sim: SimHashV, pseudo: HA_CODE_V, },
-    { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1). Pensum har ingen pseudokode for den, så forklaringen står i forelesningen." },
+    { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1) i verste tilfelle." },
     { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDynV, pseudo: DY_CODE_V, },
     { n: "MULTIPOP (aggregert analyse)", l: "2a", d: "Fjerner de $k$ øverste elementene fra en stakk, eller alle hvis det er færre.", pseudo: MULTIPOP_CODE, },
     { n: "Rotfestede trær", l: "5", d: "Representerer foreldre, barn og søsken med pekere.", figur: FirstChildNextSibling },
@@ -175,13 +175,13 @@ export const ALG_BANK = [
     { n: "PRINT-PATH (sti fra π)", l: "10", d: "Skriver ut korteste vei fra s til v ved å følge forgjengerne π bakover, og snu rekkefølgen.", pseudo: () => PATH_CODE, simRef: () => SimPathRebuild, }
   ] },
   { cat: "Korteste vei mellom alle par", items: [
-    { n: "Floyd-Warshall", l: "11", d: "Korteste vei mellom alle par med dynamisk programmering over mellomnoder. Tallene d(k)ij er korteste vei fra i til j der bare nodene 1 til k kan være mellomnoder.", pseudo: () => FW_CODE, simRef: () => SimFloyd },
+    { n: "Floyd-Warshall", l: "11", d: "Korteste vei mellom alle par med dynamisk programmering over mellomnoder. Tallet $d^{(k)}_{ij}$ er lengden på korteste vei fra $i$ til $j$ der bare nodene $1$ til $k$ kan være mellomnoder.", pseudo: () => FW_CODE, simRef: () => SimFloyd },
     { n: "PRINT-ALL-PAIRS-SHORTEST-PATH", l: "11", d: "Skriver ut korteste vei mellom to noder ved å følge forgjengermatrisen π bakover fra j til i.", pseudo: () => PRINT_CODE, simRef: () => SimFwPath },
     { n: "Transitive-Closure", l: "11", d: "Finner om det finnes en vei mellom hvert par med noder: 1 eller 0 i matrisen, ikke lengden.", pseudo: () => TCP_CODE, simRef: () => SimTransClosure }
   ] },
   { cat: "Maksimal flyt", items: [
     { n: "Ford-Fulkerson-Method og Ford-Fulkerson", l: "12", d: "Finner maksimal flyt ved å øke flyten langs forøkende stier i restnettet. Stiene kan velges fritt.", pseudo: () => FF_CODE, simRef: () => SimFF },
-    { n: "Edmonds-Karp", l: "12", d: "Ford-Fulkerson der forøkende stier velges med BFS, altså færrest kanter. Lysarkene har ingen egen pseudokode for den: den er Ford-Fulkerson, og forskjellen er hvordan stien velges.", simRef: () => SimEdmondsKarp },
+    { n: "Edmonds-Karp", l: "12", d: "Ford-Fulkerson der forøkende stier velges med BFS, altså færrest kanter. Pseudokoden er den samme som Ford-Fulkerson. Forskjellen er at stien velges med BFS.", simRef: () => SimEdmondsKarp },
     { n: "Restnett og forøkende sti", l: "12", d: "Flytnett og restnett side om side. Bakoverkanter opphever flyt.", simRef: () => SimResidual },
     { n: "Minimalt snitt (maks-flyt/min-snitt)", l: "12", d: "Snittet med minst kapasitet. Nodene som kan nås fra s i restnettet, gir snittet.", simRef: () => SimMinCut },
     { n: "Bipartitt matching med maks-flyt", l: "12", d: "Gjør en bipartitt graf om til et flytnett med kapasitet 1. Antall par er maks-flyten.", simRef: () => SimBipMatch }
@@ -236,8 +236,8 @@ sett("detalj", ["Generell graftraversering (prioritetskø)", "Insertion-Sort", "
   "Dijkstra", "Bellman-Ford", "DAG-Shortest-Paths", "RELAX", "PRINT-PATH (sti fra π)", "Floyd-Warshall", "PRINT-ALL-PAIRS-SHORTEST-PATH", "Transitive-Closure",
   "Ford-Fulkerson-Method og Ford-Fulkerson", "Edmonds-Karp", "Restnett og forøkende sti", "Minimalt snitt (maks-flyt/min-snitt)", "Bipartitt matching med maks-flyt",
   "Stavkapping, rekursiv (CUT-ROD)", "Stavkapping med memoisering (CUT-ROD′)", "Stavkapping (Rod-Cutting)", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", "LCS-Length (lengste felles delsekvens)", "PRINT-LCS", "0-1 ryggsekk (Knapsack′)",
-  "Aktivitetsutvelgelse", "Fraksjonell ryggsekk (kontinuerlig)", "Huffman-koding", "Decode-PFC"]);
-sett("kjenne", ["Select", "Tree-Delete og Transplant", "CIRCUIT-SAT", "Søk vha. beslutning (FIND-PATH)", "VERIFY-SHORT-PATH", "VERIFY-LONG-PATH", "CLIQUE (klikk)", "SUBSET-SUM", "VERTEX-COVER",
+  "Aktivitetsutvelgelse", "Fraksjonell ryggsekk (kontinuerlig)", "Huffman-koding", "Decode-PFC", "Søk vha. beslutning (FIND-PATH)"]);
+sett("kjenne", ["Select", "Tree-Delete og Transplant", "CIRCUIT-SAT", "VERIFY-SHORT-PATH", "VERIFY-LONG-PATH", "CLIQUE (klikk)", "SUBSET-SUM", "VERTEX-COVER",
   "HAM-CYCLE", "SAT", "3-CNF-SAT", "TSP", "Binært ryggsekkproblem", "Lengste enkle vei"]);
 sett("stotte", ["Tabell og matrise: adressering", "Direkte adressering", "Stakk: PUSH og POP", "Kø: ENQUEUE og DEQUEUE", "Lenket liste: LIST-PREPEND og LIST-INSERT",
   "Lenket liste: LIST-SEARCH og LIST-DELETE", "Hashtabell med kjeding: CHAINED-HASH-INSERT", "Perfekt hashing", "Tabelldobling: TABLE-INSERT", "MULTIPOP (aggregert analyse)",
