@@ -12,7 +12,8 @@ import { Sim13, Graf13 } from "./lec13-sim";
 import {
   N13_NODES, N13_EDGES, N13_HAM_NODES, N13_HAM_ALL,
   N13TypesFig, N13CertFig, N13EncodingFig, N13BitsFig, N13Scenarier, N13ReduksjonFlyt, N13RetningFig,
-  N13BevisFig, N13CircuitFig, N13CookFig, N13KlasseFig,
+  N13BevisFig, N13CircuitFig, N13CookFig, N13KlasseFig, N13ReduksjonTyperFig,
+  N13_NODES8, N13_EDGES8,
 } from "./lec13-figurer";
 export { N13_NODES, N13_EDGES, N13_HAM_NODES, N13_HAM_ALL };
 
@@ -213,6 +214,12 @@ export const LECTURE13 = {
             <div className="rule"><b>Må kunne:</b> {rt("definisjonene av P, NP, co-NP, NP-hard og NP-komplett, og at en polynomisk reduksjon bevarer svaret.")}</div>
             <div className="rule"><b>Må forstå:</b> {rt("koding av instanser (M1), konkret og abstrakt (M3), relativ vanskegrad (M6) og hvorfor binær ryggsekk ikke er polynomisk (M2).")}</div>
             <p>{rt("Vi har brukt reduksjoner til å løse problemer. Nå bruker vi dem til å sammenligne vanskelighet: vi reduserer [[pink:fra et problem vi vet er vanskelig]] til et nytt problem, for å vise at det nye er minst like vanskelig.")}</p>
+            <h3>Hvorfor sammenligne, og ikke måle absolutt?</h3>
+            <p>{rt("Den [[blue:absolutte vanskegraden]] til et problem er mest av teoretisk interesse. I praksis sammenligner vi problemer: vi viser at ett problem er minst like vanskelig som et annet.")}</p>
+            <h3>Tre slags reduksjoner (fra forelesning 2)</h3>
+            <p>{rt("Turing-reduksjonen er den generelle: algoritmen for $A$ kan kalle $B$ flere ganger. Karp-reduksjonen bruker ett kall, og svaret må bevares. Levin-reduksjonen gjelder søkeproblemer: den oversetter også løsninger tilbake.")}</p>
+            <N13ReduksjonTyperFig />
+            <div className="rule"><b>Hvilken brukes?</b> {rt("i denne forelesningen er det Karp-reduksjoner for beslutningsproblemer, og Levin-reduksjoner for søkeproblemer (tema 4). Turing-reduksjoner brukes ikke til å definere NP-kompletthet her.")}</div>
             <h3>Skattekistene: å redusere er å sammenligne</h3>
             <p>{rt("Hvis nøkkelen til [[pink:$A$]] ligger inne i [[amber:$B$]], kan vi åpne $A$ ved å åpne $B$. Da er $A$ ikke vanskeligere enn $B$.")}</p>
             <N13KisteSim />
@@ -233,6 +240,10 @@ export const LECTURE13 = {
             <h3>Beslutning er ikke vanskeligere enn optimering</h3>
             <p>{rt("Å finne en kort sti er ikke vanskeligere enn å finne den korteste. Beslutningsproblemet løses med BFS: vi finner $v.d$ fra $u$, og sjekker om den er høyst $k$.")}</p>
             <PseudoBlock title="HAS-SHORT-PATH(G, u, v, k) (lysark 25)" lines={N13_HAS_SHORT} />
+            <h3>Eksempel: BFS-avstander (lysark 25–28)</h3>
+            <p>{rt("BFS setter $v.d$ til lengden av korteste sti fra $u$. Her er $u = 3$ og $v = 8$. Node 3 har $v.d = 0$, nodene 1 og 4 har 1, nodene 2, 5 og 6 har 2, og nodene 7 og 8 har 3.")}</p>
+            <Graf13 nodes={N13_NODES8} edges={N13_EDGES8} nodeRole={{ "3": "u", "8": "v" }} aria="Graf med 8 noder. Node 3 er startnoden u, og node 8 er målnoden v." />
+            <p>{rt("Med $k = 4$ er $v.d = 3 \\leq 4$, så svaret er ja. Med $k = 2$ er $v.d = 3 > 2$, så svaret er nei.")}</p>
             <h3>Eksempel: HAM-CYCLE til LONG-PATH</h3>
             <p>{rt("LONG-PATH spør: finnes det en enkel sti fra $u$ til $v$ med minst $k$ kanter? Lysarkene (59–72) viser at HAM-CYCLE kan reduseres til LONG-PATH. Eksamen kan teste denne typen reduksjon på et nytt problem, så vi går gjennom den.")}</p>
             <PseudoBlock title="HAS-HAM-CYCLE(G) (lysark 60–69, med u' for den nye noden)" lines={N13_HAM_REDUCTION} />

@@ -368,6 +368,53 @@ export function N13CookFig() {
   );
 }
 
+// ---------- Graf fra lysarkene 25–28 og 97–112: 8 noder, u = 3 og v = 8 ----------
+export const N13_NODES8 = { "1": [110, 30], "2": [250, 30], "3": [110, 85], "4": [250, 85], "5": [110, 140], "6": [250, 140], "7": [110, 195], "8": [250, 195] };
+export const N13_EDGES8 = [["1", "2"], ["1", "3"], ["3", "4"], ["4", "5"], ["4", "6"], ["5", "6"], ["5", "7"], ["6", "7"], ["6", "8"], ["7", "8"]];
+
+// ---------- Figur: Turing-, Karp- og Levin-reduksjoner (lysark 9–13, «Fra forelesning 2») ----------
+export function N13ReduksjonTyperFig() {
+  const boks = (x, y, t, col) => (
+    <g key={t + x}>
+      <rect x={x} y={y} width="96" height="38" rx="10" style={{ fill: "var(--surface)", stroke: col, strokeWidth: 2 }} />
+      <text x={x + 48} y={y + 24} textAnchor="middle" style={{ fill: col, fontSize: 13, fontWeight: 800 }}>{t}</text>
+    </g>
+  );
+  const pil = (x1, y1, x2, y2, dash) => (
+    <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="var(--muted)" strokeWidth="2" strokeDasharray={dash} markerEnd="url(#n13rt)" />
+  );
+  return (
+    <figure style={{ margin: "8px 0" }}>
+      <svg viewBox="0 0 360 226" width="100%" style={{ display: "block", maxWidth: 600, margin: "0 auto" }} role="img" aria-label="Tre reduksjonstyper: Turing med flere kall til B, Karp med ett kall, og Levin med oversettelse av løsninger begge veier">
+        <defs>
+          <marker id="n13rt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" /></marker>
+        </defs>
+        <text x="60" y="20" textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 14, fontWeight: 800 }}>Turing</text>
+        <text x="180" y="20" textAnchor="middle" style={{ fill: "var(--pink)", fontSize: 14, fontWeight: 800 }}>Karp</text>
+        <text x="300" y="20" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 14, fontWeight: 800 }}>Levin</text>
+        {boks(12, 36, "A bruker B", "var(--blue)")}
+        {boks(12, 150, "B: svart boks", "var(--blue)")}
+        {pil(40, 74, 40, 148, "5 4")}
+        {pil(80, 148, 80, 74, "5 4")}
+        {boks(132, 36, "x i A", "var(--pink)")}
+        {boks(132, 150, "f(x) i B", "var(--pink)")}
+        {pil(180, 74, 180, 148)}
+        <text x="192" y="116" textAnchor="start" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>f</text>
+        {boks(252, 36, "x i A", "var(--amber)")}
+        {boks(252, 150, "f(x) i B", "var(--amber)")}
+        {pil(270, 74, 270, 148)}
+        {pil(330, 148, 330, 74)}
+        <text x="276" y="116" textAnchor="start" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>f</text>
+        <text x="336" y="116" textAnchor="start" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>g</text>
+        <text x="60" y="212" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>flere kall</text>
+        <text x="180" y="212" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>ett kall</text>
+        <text x="300" y="212" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>løsning med g</text>
+      </svg>
+      <figcaption className="small muted">{rt("Turing-reduksjon: $A$ kan bruke $B$ som en svart boks, flere ganger. Karp-reduksjon: ett kall, med svaret bevart. Levin-reduksjon: en løsning for $B$ kan oversettes tilbake til en løsning for $A$ med $g$.")}</figcaption>
+    </figure>
+  );
+}
+
 // ---------- Figur 11: K3,3 (oppgave i eksamen 2025 des.) ----------
 export function N13K33Fig() {
   // Nodenumrene og plasseringen følger originalfiguren i eksamen 2025 des. oppgave 20: 1, 3, 5 til venstre og 2, 4, 6 til høyre.
