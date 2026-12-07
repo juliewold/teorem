@@ -206,6 +206,7 @@ export const LECTURE10 = {
             <h3>Hvilken algoritme?</h3>
             <DecisionFig />
             <h3>Forutsetninger og kjøretider</h3>
+            <div style={{ overflowX: "auto" }}>
             <table className="tab" style={{ whiteSpace: "normal" }}>
               <thead><tr><th>Algoritme</th><th>Forutsetning</th><th>Negative kanter</th><th>Negative sykler</th><th>Kjøretid</th></tr></thead>
               <tbody>
@@ -215,6 +216,7 @@ export const LECTURE10 = {
                 <tr><td><b>BFS</b></td><td>Uvektet graf, eller alle kanter like</td><td>—</td><td>—</td><td>{rtc("$\\Theta(V + E)$")}</td></tr>
               </tbody>
             </table>
+            </div>
             <h3>BFS og Dijkstra (J11)</h3>
             <p>{rtc("BFS er Dijkstra med like kantvekter og en FIFO-kø i stedet for en prioritetskø.")}</p>
             <BfsDjFig />
@@ -250,6 +252,7 @@ export const LECTURE10 = {
               <Kort><b>Korteste-vei-tre</b><div className="small">{rtc("pilene $v.\\pi$ danner treet av korteste veier fra $s$.")}</div></Kort>
             </div>
             <h3>Algoritmer: forutsetninger og kjøretider</h3>
+            <div style={{ overflowX: "auto" }}>
             <table className="tab" style={{ whiteSpace: "normal" }}>
               <thead><tr><th>Algoritme</th><th>Forutsetning</th><th>Kjøretid</th></tr></thead>
               <tbody>
@@ -258,6 +261,7 @@ export const LECTURE10 = {
                 <tr><td><b>Dijkstra</b></td><td>Ikke-negative kanter</td><td>{rtc("$O((V+E)\\lg V)$ med binærhaug. $O(V\\lg V+E)$ med Fibonacci-haug")}</td></tr>
               </tbody>
             </table>
+            </div>
             <div className="rule"><b>Hva skal jeg velge?</b> {rtc("DAG-SP for en DAG. Dijkstra for ikke-negative kanter. Bellman-Ford for negative kanter, eller når du skal finne negative sykler.")}</div>
             <h3>Vanlige eksamensfeller</h3>
             <ul className="plain">
