@@ -507,7 +507,7 @@ export const H9_CODE = [
   ...[
     "merk s oppdaget og legg s i Q",
     "while Q ≠ ∅",
-    "  u = ta ut noden med høyest prioritet",
+    "  u = ta ut noden med lavest prioritetstall",
     "  for each v ∈ G.Adj[u]",
     "    if v ikke er oppdaget",
     "      merk v oppdaget og legg v i Q",
@@ -533,7 +533,7 @@ function h9Steps() {
   while (pq.length) {
     pq.sort((a, b) => H9_PRI[a] - H9_PRI[b]);
     u = pq.shift(); k++; order[u] = k; cur = null;
-    snap(["2", "3"], `u = ${B("u", u)} tas ut: lavest prioritetstall (${B("p", H9_PRI[u])})`, `Det er ${B("list", k)}. node vi besøker. Den som ble oppdaget først, er ikke nødvendigvis den som tas ut.`);
+    snap(["2", "3"], `u = ${B("u", u)} tas ut: lavest prioritetstall (${B("p", H9_PRI[u])})`, `Dette er besøk nummer ${B("list", k)}. Den som ble oppdaget først, er ikke nødvendigvis den som tas ut.`);
     for (const neighbor of EX_ADJ[u]) {
       v = neighbor;
       cur = u + ">" + v;
