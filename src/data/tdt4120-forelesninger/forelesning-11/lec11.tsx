@@ -25,16 +25,6 @@ function Fordyp({ tittel, children }) {
   );
 }
 
-// Hva du må kunne, og hvorfor. Den første linjen leser du alltid.
-function Maa({ kunne, hvorfor }) {
-  return (
-    <div className="rule">
-      <b>Må kunne:</b> {rtc11(kunne)}
-      <div className="muted" style={{ fontSize: 14, marginTop: 2 }}><b>Hvorfor:</b> {rtc11(hvorfor)}</div>
-    </div>
-  );
-}
-
 // Celle med formler. I JSX-tekst er \ én backslash, men «\\» kan også være skrevet, så begge gir én backslash her.
 const Td = ({ children, ...p }) => <td {...p}>{rtc11(typeof children === "string" ? children.replace(/\\\\/g, "\\") : children)}</td>;
 
@@ -49,7 +39,7 @@ export const LECTURE11 = {
       id: 1, title: "Problemet og matrisene", C: function T11t1() {
         return (
           <div>
-            <Maa kunne="forskjellen mellom korteste vei fra én til alle og fra alle til alle, og hvordan grafen blir til matrisen W (K1–K3, Z9–Z10)." hvorfor="Svaret fra Floyd-Warshall er en matrise, og den må du kunne lese." />
+            <p className="lead">{rtc11("Svaret fra Floyd-Warshall er en matrise, og den må du kunne lese.")}</p>
             <table className="tab c11-tab">
               <thead><tr><th></th><th>Fra én til alle</th><th>Fra alle til alle</th></tr></thead>
               <tbody>
@@ -80,7 +70,7 @@ export const LECTURE11 = {
       id: 2, title: "Trekantulikheten og tillatte mellomnoder", C: function T11t2() {
         return (
           <div>
-            <Maa kunne="trekantulikheten $d_{ij} \le d_{ik} + d_{kj}$, og hva det betyr å tillate en mellomnode $k$ (K2, Z4)." hvorfor="Det er regelen som gjør at Floyd-Warshall kan oppdatere avstander én mellomnode om gangen." />
+            <p className="lead">{rtc11("Det er regelen som gjør at Floyd-Warshall kan oppdatere avstander én mellomnode om gangen.")}</p>
             <TrekantFig />
             <div className="rule"><b>Regelen:</b> {rtc11("Den direkte avstanden fra $i$ til $j$ er høyst lengden av en omvei via $k$. Er omveien kortere, er den en snarvei, og avstanden oppdateres.")}</div>
             <h3>Tillatte mellomnoder</h3>
@@ -103,10 +93,10 @@ export const LECTURE11 = {
       }
     },
     {
-      id: 5, title: "Transitiv lukning", C: function T11t5() {
+      id: 5, title: "Transitiv lukning", nummer: 3, C: function T11t5() {
         return (
           <div>
-            <Maa kunne="transitiv lukning med ∨ og ∧, og forskjellen fra korteste avstand (K3, Z3, Z4)." hvorfor="Samme i, j og k som i tema 2, men vi svarer ja eller nei, ikke med en avstand." />
+            <p className="lead">{rtc11("Samme i, j og k som i tema 2, men vi svarer ja eller nei, ikke med en avstand.")}</p>
             <table className="tab c11-tab">
               <thead><tr><th></th><th>Korteste avstand</th><th>Transitiv lukning</th></tr></thead>
               <tbody>
@@ -125,10 +115,10 @@ export const LECTURE11 = {
       }
     },
     {
-      id: 3, title: "Floyd-Warshall", C: function T11t3() {
+      id: 3, title: "Floyd-Warshall", nummer: 4, C: function T11t3() {
         return (
           <div>
-            <Maa kunne="Floyd-Warshall med D, med ett steg per sammenligning: $d_{ij} > d_{ik} + d_{kj}$ (K2, Z3, Z4, Z6)." hvorfor="Det er algoritmen for alle-til-alle i pensum: én tabell og tre løkker." />
+            <p className="lead">{rtc11("Det er algoritmen for alle-til-alle i pensum: én tabell og tre løkker.")}</p>
             <div className="rule"><b>Rekurrensen:</b> {rtc11("$d_{ij}^{(k)} = \\min\\bigl(d_{ij}^{(k-1)},\\ d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\\bigr)$, og $d_{ij}^{(0)} = w_{ij}$. Veien bruker ikke $k$, eller den deles i $i \\to k$ og $k \\to j$ fra forrige runde.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rtc11("rekurrensen gir korteste avstander når det ikke finnes negative sykler.")}</div>
             <SimIntro11 problem="Finn korteste vei mellom alle par. I runde $k$ er $i$ startnoden (rad), $j$ målnoden (kolonne), og $k$ den nye tillatte mellomnoden." input="Vektmatrisen $W$ for grafen på lysark s. 407, med 5 noder og to negative kanter (ingen negativ sykel)." resultat="Matrisen $D$ med korteste avstander, og forgjengermatrisen $\\Pi$." />
@@ -143,10 +133,10 @@ export const LECTURE11 = {
       }
     },
     {
-      id: 4, title: "Forgjengermatrisen og utskrift", C: function T11t4() {
+      id: 4, title: "Forgjengermatrisen og utskrift", nummer: 5, C: function T11t4() {
         return (
           <div>
-            <Maa kunne="hvordan $\Pi$ oppdateres, og hvordan stien skrives ut forfra med PRINT-ALL-PAIRS-SHORTEST-PATH (K1, Z3)." hvorfor="En avstand sier ikke hvilke noder som ligger på veien. $\Pi$ gir stien." />
+            <p className="lead">{rtc11("En avstand sier ikke hvilke noder som ligger på veien. $\\Pi$ gir stien.")}</p>
             <div className="rule"><b>Forgjengeren:</b> {rtc11("$\\pi_{ij}$ er noden før $j$ på en korteste vei fra $i$ til $j$. Startverdi: $\\pi_{ij} = i$ for en direkte kant med $i\\ne j$, ellers NIL. Hvis veien via $k$ er kortere, overtar vi forgjengeren fra den siste delstien: $\\pi_{ij}=\\pi_{kj}$. Ved lik avstand beholdes forgjengeren.")}</div>
             <SimIntro11 problem="Skriv ut en korteste sti fra i til j ved å følge forgjengerne π baklengs fra j." input="Forgjengermatrisen Π etter Floyd-Warshall på grafen i lysark s. 407, med i = 1 og j = 2." resultat="Stien 1 → 5 → 4 → 3 → 2, skrevet ut i riktig rekkefølge." />
             <SimFwPath />
@@ -170,7 +160,7 @@ export const LECTURE11 = {
       id: 6, title: "Negative kanter, sykler og kjøretid", C: function T11t6() {
         return (
           <div>
-            <Maa kunne="når Floyd-Warshall gir riktig svar, hvordan en negativ sykel oppdages på diagonalen, og kjøretiden $\Theta(n^3)$ (K2, Z2, Z5, Z6)." hvorfor="Negative kanter går bra. Hvis kilden kan nå en negativ sykel og derfra nå målet, finnes ingen endelig korteste avstand for paret." />
+            <p className="lead">{rtc11("Negative kanter går bra. Hvis kilden kan nå en negativ sykel og derfra nå målet, finnes ingen endelig korteste avstand for paret.")}</p>
             <p>{rtc11("To noder: $1 \\to 2$ har vekt 1, og $2 \\to 1$ har vekt −3. Sykelen har vekt −2, og etter runde 1 er $d_{22} = -2$.")}</p>
             <NegSyklusFig />
             <div className="rule"><b>Test:</b> {rtc11("etter at algoritmen er ferdig, finnes en negativ sykel hvis $d_{ii} < 0$ for en node $i$. Diagonalen starter på 0, så den kan ikke bli positiv.")}</div>
