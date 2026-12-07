@@ -4,6 +4,14 @@ import { subjects } from "../../data/subjects";
 
 import { storeNoteImage } from "../../components/notes/NoteEditor/noteImport";
 import {
+  emptyForm,
+  formFromFlashcard,
+  getFormError,
+  nextCardInSubtopic,
+  saveFlashcard,
+  type FlashcardFormState,
+} from "./flashcardFormLogic";
+import {
   createFlashcard,
   deleteFlashcard,
   getAllFlashcards,
@@ -35,47 +43,7 @@ export type SubjectNode = {
   wholeSubjectCards: DatabaseFlashcard[];
 };
 
-export type FlashcardFormState = {
-  subjectId: string;
-  topicId: string;
-  subtopicId: string;
-  question: string;
-  answer: string;
-  examTask: string;
-  explanation: string;
-  questionImagePath: string | null;
-  answerImagePath: string | null;
-  questionImageFile: File | null;
-  answerImageFile: File | null;
-  isMultipleChoice: boolean;
-  distractors: string[];
-};
-
-const createSlug = (value: string) => {
-  return value
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-};
-
-const emptyForm = (): FlashcardFormState => ({
-  subjectId: "",
-  topicId: "",
-  subtopicId: "",
-  question: "",
-  answer: "",
-  examTask: "",
-  explanation: "",
-  questionImagePath: null,
-  answerImagePath: null,
-  questionImageFile: null,
-  answerImageFile: null,
-  isMultipleChoice: false,
-  distractors: ["", "", ""],
-});
+export type { FlashcardFormState };
 
 export const useAdminFlashcards = () => {
   const [flashcards, setFlashcards] = useState<DatabaseFlashcard[]>([]);
@@ -288,23 +256,7 @@ export const useAdminFlashcards = () => {
 
   const openModalForEdit = useCallback((flashcard: DatabaseFlashcard) => {
     setEditingFlashcard(flashcard);
-    setForm({
-      subjectId: flashcard.subjectId,
-      topicId: flashcard.topicId,
-      subtopicId: flashcard.subtopicId,
-      question: flashcard.question,
-      answer: flashcard.answer,
-      examTask: flashcard.examTask ?? "",
-      explanation: flashcard.explanation ?? "",
-      questionImagePath: flashcard.questionImagePath,
-      answerImagePath: flashcard.answerImagePath,
-      questionImageFile: null,
-      answerImageFile: null,
-      isMultipleChoice: flashcard.multipleChoice,
-      distractors: flashcard.multipleChoice
-        ? [...flashcard.distractors, "", ""].slice(0, 3)
-        : ["", "", ""],
-    });
+    setForm(formFromFlashcard(flashcard));
     setErrorMessage("");
     setSuccessMessage("");
     setModalOpen(true);
@@ -322,111 +274,40 @@ export const useAdminFlashcards = () => {
   }, []);
 
   const validateAndSave = async (options: { nextInSubtopic?: boolean } = {}): Promise<boolean> => {
-    const trimmedQuestion = form.question.trim();
-    const trimmedAnswer = form.answer.trim();
-
     setErrorMessage("");
     setSuccessMessage("");
 
-    if (!form.subjectId) {
-      setErrorMessage("Du må velge et fag.");
+    const formError = getFormError(form);
+    if (formError) {
+      setErrorMessage(formError);
       return false;
-    }
-    if (!form.topicId) {
-      setErrorMessage("Du må velge et tema.");
-      return false;
-    }
-    if (!form.subtopicId) {
-      setErrorMessage("Du må velge et undertema.");
-      return false;
-    }
-    if (!trimmedQuestion) {
-      setErrorMessage("Du må skrive inn et spørsmål.");
-      return false;
-    }
-    if (!trimmedAnswer) {
-      setErrorMessage("Du må skrive inn et svar.");
-      return false;
-    }
-
-    const trimmedDistractors = form.distractors.map((d) => d.trim());
-    if (form.isMultipleChoice) {
-      if (trimmedDistractors.some((d) => !d)) {
-        setErrorMessage("Et flervalgskort må ha tre feilsvar.");
-        return false;
-      }
-      const allAnswers = [trimmedAnswer, ...trimmedDistractors];
-      if (new Set(allAnswers).size !== allAnswers.length) {
-        setErrorMessage("Svaralternativene må være ulike hverandre.");
-        return false;
-      }
     }
 
     setIsSaving(true);
 
     try {
-      const fields = {
-        subtopicId: form.subtopicId,
-        question: trimmedQuestion,
-        answer: trimmedAnswer,
-        examTask: form.examTask.trim() || null,
-        explanation: form.explanation.trim() || null,
-        questionImagePath: form.questionImageFile
-          ? (await storeNoteImage(form.questionImageFile)).path
-          : form.questionImagePath,
-        answerImagePath: form.answerImageFile
-          ? (await storeNoteImage(form.answerImageFile)).path
-          : form.answerImagePath,
-        multipleChoice: form.isMultipleChoice,
-        distractors: form.isMultipleChoice ? trimmedDistractors : [],
-      };
+      const result = await saveFlashcard(form, editingFlashcard?.id ?? null, {
+        storeImage: storeNoteImage,
+        createFlashcard,
+        updateFlashcard,
+      });
 
-      if (editingFlashcard) {
-        await updateFlashcard(editingFlashcard.id, fields);
-      } else {
-        const slug = createSlug(trimmedQuestion);
-        if (!slug) {
-          setErrorMessage("Flashcardet må ha et gyldig spørsmål.");
-          setIsSaving(false);
-          return false;
-        }
-        await createFlashcard({ subjectId: form.subjectId, slug, ...fields });
+      if (!result.ok) {
+        setErrorMessage(result.message);
+        return false;
       }
 
       const refreshed = await getAllFlashcards();
       setFlashcards(refreshed);
 
-      if (options.nextInSubtopic && form.subtopicId) {
-        const sameSubtopicCards = refreshed.filter(
-          (f) => f.subtopicId === form.subtopicId && f.id !== editingFlashcard?.id
-        );
-        if (sameSubtopicCards.length > 0) {
-          const nextCard = sameSubtopicCards[0];
-          setEditingFlashcard(nextCard);
-          setForm({
-            subjectId: nextCard.subjectId,
-            topicId: nextCard.topicId,
-            subtopicId: nextCard.subtopicId,
-            question: nextCard.question,
-            answer: nextCard.answer,
-            examTask: nextCard.examTask ?? "",
-            explanation: nextCard.explanation ?? "",
-            questionImagePath: nextCard.questionImagePath,
-            answerImagePath: nextCard.answerImagePath,
-            questionImageFile: null,
-            answerImageFile: null,
-            isMultipleChoice: nextCard.multipleChoice,
-            distractors: nextCard.multipleChoice
-              ? [...nextCard.distractors, "", ""].slice(0, 3)
-              : ["", "", ""],
-          });
-          setSuccessMessage("Lagret! Redigerer neste kort.");
-        } else {
-          setSuccessMessage(editingFlashcard ? "Flashcardet ble oppdatert." : "Flashcardet ble opprettet.");
-          setModalOpen(false);
-          setEditingFlashcard(null);
-          setForm(emptyForm());
-        }
+      const nextCard = options.nextInSubtopic && editingFlashcard
+        ? nextCardInSubtopic(refreshed, form.subtopicId, editingFlashcard.id)
+        : undefined;
+
+      if (nextCard) {
+        setEditingFlashcard(nextCard);
+        setForm(formFromFlashcard(nextCard));
+        setSuccessMessage("Lagret! Redigerer neste kort.");
       } else {
         setSuccessMessage(editingFlashcard ? "Flashcardet ble oppdatert." : "Flashcardet ble opprettet.");
         setModalOpen(false);
