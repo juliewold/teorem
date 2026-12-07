@@ -20,10 +20,14 @@ function Svg({ children, label }) {
   );
 }
 function Tx({ x, y, t, c, size = 10, w = 600, anchor = "start" }) {
-  // Lange tekster krymper litt, så de ikke går utenfor kortet.
+  // Stilarket setter skriftstørrelsen til 13px og overstyrer fontSize. Tekster som da ikke får plass fra x til kanten,
+  // krympes med inline stil. Er ikke det nok, presses de sammen. Korte tekster vises som før.
   const str = String(t);
-  const fs = Math.max(8, Math.min(size, 420 / Math.max(1, str.length)));
-  return <text x={x} y={y} fontSize={fs} fontWeight={w} textAnchor={anchor} style={{ fill: c || "var(--fg)" }}>{t}</text>;
+  const plass = (anchor === "middle" ? 2 * Math.min(x, W - x) : anchor === "end" ? x : W - x) - 3;
+  const em = Math.max(1, str.length) * (w >= 600 ? 0.57 : 0.52);
+  const forLang = em * 13 > plass;
+  const fs = Math.max(8.5, plass / em);
+  return <text x={x} y={y} fontSize={size} fontWeight={w} textAnchor={anchor} textLength={forLang && em * fs > plass + 0.5 ? plass : undefined} lengthAdjust="spacingAndGlyphs" style={{ fill: c || "var(--fg)", fontSize: forLang ? Math.min(13, fs) : undefined }}>{t}</text>;
 }
 function Box({ x, y, s = 22, v, c, dim, cross, lab, labC, fs = 11 }) {
   return (
