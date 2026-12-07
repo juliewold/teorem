@@ -18,19 +18,17 @@ export const LECTURE12 = {
               input="et flytnett: en rettet graf med kapasitet c(u, v) på hver kant, og en kilde s og et sluk t."
               resultat="en flyt f med størst mulig verdi |f|."
             />
-            <div className="rule">{rtc12("Ett rør fra $u$ til $v$ har en kapasitet $c(u, v)$: det er den største flyten som kan gå gjennom. Notasjonen [[f12:$f$]]/[[c12:$c$]] på en kant betyr flyt og kapasitet, for eksempel 2/5.")}</div>
-            <h3>Tre regler for flyten</h3>
+            <div className="rule">{rtc12("Kapasiteten $c(u, v)$ er et tak: mest som kan gå gjennom kanten. Flyten $f(u, v)$ er det som faktisk går. Notasjonen [[f12:flyt]]/[[c12:kapasitet]] på en kant, for eksempel 2/5.")}</div>
             <ol>
-              <li>{rtc12("[[c12:Kapasitet]]: $0 \\le f(u, v) \\le c(u, v)$. Ingen kant tar mer enn kapasiteten.")}</li>
+              <li>{rtc12("[[c12:Kapasitet]]: $0 \\le f(u, v) \\le c(u, v)$.")}</li>
               <li>{rtc12("[[f12:Flytbevaring]]: i alle noder unntatt $s$ og $t$ er det like mye inn som ut.")}</li>
-              <li>{rtc12("[[f12:Flytverdi]]: $|f|$ er netto ut fra $s$: $\\sum_v f(s,v)-\\sum_v f(v,s)$.")}</li>
+              <li>{rtc12("[[f12:Flytverdi]]: $|f|$ er det som går ut av $s$, minus det som går inn i $s$.")}</li>
             </ol>
             <SimFlowBasics />
-            <div className="rule"><b>Huskeregel:</b> {rtc12("kapasitet er et tak per kant. Flytbevaring betyr at ingenting forsvinner i de mellomliggende nodene.")}</div>
             <h3>To spesialtilfeller</h3>
             <ul className="plain">
               <li><b>Antiparallelle kanter</b> {rtc12("($u \\to v$ og $v \\to u$): sett inn en ny node $v'$ på den ene kanten, med samme kapasitet på de to nye kantene.")}</li>
-              <li><b>Flere kilder eller sluk:</b> {rtc12("legg en kant fra superkilden til hver opprinnelige kilde, og fra hvert opprinnelige sluk til supersluket. Bruk den eventuelle grensen for hvor mye kilden kan levere eller sluket kan ta imot. Uten en slik grense kan du bruke $\\infty$.")}</li>
+              <li><b>Flere kilder eller sluk:</b> {rtc12("legg til en superkilde med kant til hver kilde, og et supersluk med kant fra hvert sluk. Uten grense på kilden eller sluket bruker du $\\infty$.")}</li>
             </ul>
             <ExamSection ids={["e24a-12", "e23a-14"]} title="Eksamensoppgaver: flytnett og antiparallelle kanter" />
           </div>
@@ -41,12 +39,11 @@ export const LECTURE12 = {
       id: 2, title: "Restnett og bakoverkanter", C: function T12t2() {
         return (
           <div>
-            <div className="rule"><b>Hvorfor trengs restnettet?</b> {rtc12("Vi kan øke flyten der det er ledig kapasitet. Men noen ganger må vi omdirigere flyt som allerede er sendt. Restnettet viser begge deler, med samme nodeplassering som flytnettet.")}</div>
-            <div className="rule">{rtc12("[[cf12:Framover]]: $c_f(u, v) = c(u, v) - f(u, v)$. Det som er igjen av kapasiteten.")}</div>
-            <div className="rule">{rtc12("[[back12:Bakover]]: $c_f(v, u) = f(u, v)$, når det går flyt fra $u$ til $v$. Det er flyten vi kan oppheve.")}</div>
-            <div className="warn"><b>Viktig:</b> {rtc12("en bakoverkant ([[back12:rød, stiplet]]) finnes bare fordi det allerede går flyt i den motsatte retningen. Den er ikke en ny kant i nettverket.")}</div>
+            <div className="rule"><b>Restnettet</b> {rtc12("svarer på to spørsmål for hver kant: hvor mye kan vi sende mer framover, og hvor mye kan vi angre? Angre er en [[back12:bakoverkant]], og den finnes bare fordi det allerede går flyt den andre veien.")}</div>
+            <div className="rule">{rtc12("[[cf12:Framover]]: $c_f(u, v) = c(u, v) - f(u, v)$. Ledig kapasitet.")}</div>
+            <div className="rule">{rtc12("[[back12:Bakover]]: $c_f(v, u) = f(u, v)$, når det går flyt fra $u$ til $v$. Flyten vi kan oppheve.")}</div>
             <SimResidual />
-            <div className="rule"><b>Forøkende sti:</b> {rtc12("en sti fra $s$ til $t$ i restnettet. Flaskehalsen er den minste restkapasiteten på stien. Så mye kan vi øke flyten med.")}</div>
+            <div className="rule"><b>Forøkende sti:</b> {rtc12("en sti fra $s$ til $t$ i restnettet. Flaskehalsen er den minste restkapasiteten på stien, og så mye kan flyten øke.")}</div>
             <div className="rule"><b>Regnestykke:</b> {rtc12("på stien $s \\to a \\to t$ er restkapasitetene $5$, $3$ og $4$. Flaskehalsen er $\\min(5, 3, 4) = 3$. Etter å ha sendt $3$ langs stien: framover synker med $3$ på hver kant, og bakover øker med $3$ på hver kant vi kan oppheve.")}</div>
             <ExamSection ids={["e22d-13", "e25d-8", "e19a-11", "e19n-13", "e24d-7"]} title="Eksamensoppgaver: restnett og restkapasitet" />
           </div>
@@ -62,11 +59,10 @@ export const LECTURE12 = {
               input="et flytnett G med kilde s og sluk t."
               resultat="en maks-flyt f."
             />
-            <div className="rule"><b>Ford-Fulkerson-metoden:</b> {rtc12("så lenge det finnes en forøkende sti i restnettet, send flyt langs den. Når det ikke finnes flere, er flyten maksimal.")}</div>
-            <div className="rule"><b>Valget av sti er ikke bestemt.</b> {rtc12("Metoden sier bare «finn en sti». Hvilken sti vi tar, kan avgjøre hvor mange runder vi trenger.")}</div>
+            <div className="rule"><b>Ford-Fulkerson-metoden:</b> {rtc12("så lenge det finnes en forøkende sti i restnettet, send flaskehalsen langs den. Når ingen sti finnes, er flyten maksimal. Metoden sier ikke hvilken sti vi skal velge, og valget avgjør antall runder.")}</div>
             <FFMethodCode />
             <h3>Ford-Fulkerson i detalj</h3>
-            <p>{rtc12("Pseudokoden under er fra lysarkene (lysark 164–175). Den øker flyten på framoverkanter, og opphever flyt på bakoverkanter.")}</p>
+            <p>{rtc12("Simuleringen bruker den offisielle pseudokoden fra lysarkene (lysark 164–175). Hver runde sender flaskehalsen, og oppdaterer flyten framover og bakover.")}</p>
             <SimFF />
             <div className="warn"><b>Snubletråd:</b> {rtc12("stivalget avgjør hvor mange runder vi bruker. I nettverk A under gir de fire stiene bare 1 enhet per runde, mens Edmonds-Karp finner samme flyt på to runder.")}</div>
             <h3>Heltallsteoremet</h3>
@@ -80,8 +76,8 @@ export const LECTURE12 = {
       id: 4, title: "Edmonds-Karp", C: function T12t4() {
         return (
           <div>
-            <div className="rule"><b>Edmonds-Karp (L9):</b> {rtc12("Ford-Fulkerson der stien finnes med [[sky:BFS]], fra forelesning 8. BFS gir stien med færrest kanter i restnettet.")}</div>
-            <div className="rule"><b>Hva er forskjellen fra Ford-Fulkerson?</b> {rtc12("Bare hvordan stien velges. Ford-Fulkerson kan velge en hvilken som helst forøkende sti. Edmonds-Karp velger den med færrest kanter. Lysarkene har ingen egen pseudokode for Edmonds-Karp.")}</div>
+            <div className="rule"><b>Edmonds-Karp (L9):</b> {rtc12("Ford-Fulkerson der stien velges med [[sky:BFS]], fra forelesning 8. BFS gir stien med færrest kanter i restnettet.")}</div>
+            <div className="rule"><b>Forskjellen fra Ford-Fulkerson:</b> {rtc12("bare valget av sti. Lysarkene har ingen egen pseudokode for Edmonds-Karp. Simuleringen under bruker metodepseudokoden, og BFS velger stien på linje 2.")}</div>
             <table className="tab">
               <thead><tr><th>Samme nettverk A</th><th>Ford-Fulkerson (uheldige stier)</th><th>Edmonds-Karp (BFS)</th></tr></thead>
               <tbody>
@@ -91,9 +87,9 @@ export const LECTURE12 = {
                 <tr><td>Maks-flyt</td><td>{rtc12("4")}</td><td>{rtc12("4")}</td></tr>
               </tbody>
             </table>
-            <p>{rtc12("Den andre runden i Ford-Fulkerson bruker en bakoverkant. Edmonds-Karp finner ikke den stien, fordi BFS finner de korteste stiene først.")}</p>
+            <p>{rtc12("Ford-Fulkerson må bruke en bakoverkant i runde 2. Edmonds-Karp finner ikke den stien, fordi BFS finner de korteste stiene først.")}</p>
             <h3>Et større eksempel: CLRS 24.1</h3>
-            <p>{rtc12("Nettverket under er fra CLRS figur 24.1. Edmonds-Karp finner tre forøkende stier, og maks-flyten er $23$.")}</p>
+            <p>{rtc12("Nettverket er CLRS figur 24.1. Edmonds-Karp finner tre forøkende stier, og maks-flyten er $23$.")}</p>
             <SimEdmondsKarp />
             <ExamSection ids={["e22d-17", "e23d-6", "e25d-17"]} title="Eksamensoppgaver: Edmonds-Karp" />
           </div>
@@ -104,17 +100,16 @@ export const LECTURE12 = {
       id: 5, title: "Snitt og minimalt snitt", C: function T12t5() {
         return (
           <div>
-            <div className="rule"><b>Snitt (L6)</b> {rtc12("$(S, T)$ deler nodene i to mengder, der [[s12:$s$]] er i $S$ og [[t12:$t$]] er i $T$.")}</div>
-            <div className="rule"><b>Kapasiteten til snittet</b> {rtc12("$c(S, T)$ er summen av kapasitetene på kantene fra $S$ til $T$. Kanter fra $T$ til $S$ teller ikke.")}</div>
+            <div className="rule"><b>Snitt (L6):</b> {rtc12("$(S, T)$ deler nodene i to mengder, med [[s12:$s$]] i $S$ og [[t12:$t$]] i $T$. Kapasiteten $c(S, T)$ er summen av kapasitetene på kantene fra $S$ til $T$.")}</div>
             <div className="rule"><b>Maks-flyt/min-snitt-teoremet (L7):</b> {rtc12("maks-flyten er lik den minste kapasiteten av alle snitt.")}</div>
             <SimMinCut />
             <h3>Hvorfor er det sant?</h3>
             <ul className="plain">
-              <li>{rtc12("Flytbevaring kansellerer bidrag fra noder i $S$ utenom kilden og fra interne kanter. Da får vi $|f|=f(S,T)=\\sum_{u\\in S,v\\in T} f(u,v)-\\sum_{u\\in S,v\\in T} f(v,u)\\le c(S,T)$. Derfor er maks-flyt $\\leq$ min-snitt.")}</li>
-              <li>{rtc12("Når Ford-Fulkerson stopper, er nodene som kan nås fra [[s12:$s$]] i restnettet en mengde $S$. Alle kanter fra $S$ til $T$ er fulle, og ingen kant fra $T$ til $S$ har flyt. Flyten er da lik kapasiteten.")}</li>
-              <li>{rtc12("Ford-Fulkerson finner dermed også et minimalt snitt (L10): det er nodene som kan nås fra $s$ i det siste restnettet.")}</li>
+              <li>{rtc12("Flytbevaring gjør at flyten over snittet er lik $|f|$. Den er høyst $c(S, T)$, så maks-flyt $\\leq$ min-snitt.")}</li>
+              <li>{rtc12("Når Ford-Fulkerson stopper, er nodene som kan nås fra [[s12:$s$]] i restnettet en mengde $S$. Alle kanter fra $S$ til $T$ er fulle, og ingen flyt går fra $T$ til $S$. Da er flyten lik kapasiteten.")}</li>
+              <li>{rtc12("Ford-Fulkerson finner dermed også et minimalt snitt (L10): nodene som kan nås fra $s$ i det siste restnettet.")}</li>
             </ul>
-            <div className="warn"><b>Snubletråd:</b> {rtc12("kapasiteten teller bare kanter fra $S$ til $T$. En kant fra $T$ til $S$ teller ikke med i kapasiteten, men flyt der må være null for at snittet skal være minimalt.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rtc12("kapasiteten teller bare kanter fra $S$ til $T$. Kanter fra $T$ til $S$ teller ikke med i kapasiteten, men der må flyten være null for at snittet skal være minimalt.")}</div>
             <ExamSection ids={["e22d-20", "e17d-5b", "e17a-9"]} title="Eksamensoppgaver: snitt" />
           </div>
         );
@@ -124,8 +119,7 @@ export const LECTURE12 = {
       id: 6, title: "Bipartitt matching og reduksjoner", C: function T12t6() {
         return (
           <div>
-            <div className="rule"><b>Bipartitt graf:</b> {rtc12("nodene kan deles i to grupper, $L$ og $R$, slik at alle kanter går fra $L$ til $R$.")}</div>
-            <div className="rule"><b>Matching:</b> {rtc12("et sett kanter der hver node er med høyst én gang. En [[sky:maksimum matching]] har flest mulig kanter. En maksimal matching kan ikke utvides ved å legge til én kant, men kan likevel være mindre.")}</div>
+            <div className="rule"><b>Bipartitt graf:</b> {rtc12("nodene deles i to grupper, $L$ og $R$, og alle kanter går fra $L$ til $R$. En [[sky:matching]] er kanter der hver node er med høyst én gang, og en maksimum matching har flest mulig kanter.")}</div>
             <h3>Reduksjon til maks-flyt (L11, L13)</h3>
             <ol className="plain">
               <li>{rtc12("Legg til en kilde [[s12:$s$]] med kant til hver node i $L$, og et sluk [[t12:$t$]] med kant fra hver node i $R$.")}</li>
@@ -137,7 +131,7 @@ export const LECTURE12 = {
             <div className="warn"><b>Snubletråd:</b> {rtc12("antall par er maks-flyten, ikke summen av kapasitetene. Alle kantene har kapasitet 1, så summen av kapasitetene er ikke svaret.")}</div>
             <h3>Flere reduksjoner</h3>
             <p className="small muted">{rtc12("Samme metode brukes i andre problemer. Spør først: hva er kilden og sluket, hva er kapasitetene, og hva tilsvarer flyten?")}</p>
-            <div className="rule"><b>Ferieplan på legekontor (eksempel):</b> {rtc12("hver ferie skal ha én lege, og hver lege kan jobbe $c$ dager i alt og høyst én dag per ferie. Kilden gir 1 til hver ferie. Ferien får kant med kapasitet 1 til hver lege som kan jobbe den, og legen får kant til sluket med kapasitet $c$. Full flyt betyr at alle ferier er dekket.")}</div>
+            <div className="rule"><b>Ferieplan (eksempel):</b> {rtc12("hver ferie skal ha én lege, og hver lege kan jobbe $c$ dager i alt og høyst én dag per ferie. Kilden gir 1 til hver ferie, og kant med kapasitet 1 går fra ferien til hver lege som kan jobbe den. Legen har kant til sluket med kapasitet $c$.")}</div>
             <div className="rule"><b>Bildesegmentering (eksempel):</b> {rtc12("hver piksel er en node. Kanten fra [[s12:$s$]] er forgrunnsaktighet, kanten til [[t12:$t$]] er bakgrunnsaktighet, og kanter mellom naboer har høy kapasitet når pikslene ligner hverandre. Et minimalt snitt skiller forgrunn fra bakgrunn.")}</div>
             <ExamSection ids={["e23a-17", "e17d-5c", "e18a-18"]} title="Eksamensoppgaver: reduksjoner" />
           </div>
@@ -163,7 +157,7 @@ export const LECTURE12 = {
                 "[[purple:$O(VE^2)$]] + [[teal:$O(VE^2)$]] + [[orange:$O(VE^2)$]] = $O(VE^2)$"
               ]}
               result="$O(VE^2)$. Hver BFS bruker nabolister for restnettet." />
-            <p>{rtc12("Hvorfor bare $O(VE)$ runder? BFS-avstandene kan ikke synke: nye restkanter går bakover langs den valgte korteste stien. Hver runde metter en restkant. For å mette samme kant på nytt må en senere sti bruke den motsatte retningen. Da er avstanden til kantens start økt med minst 2. Derfor kan hver kant være flaskehals høyst $|V|/2$ ganger, og det gir $O(VE)$ runder.")}</p>
+            <p>{rtc12("Hvorfor bare $O(VE)$ runder? Avstandene i restnettet kan ikke synke. Hver runde metter minst én restkant, og for å mette den samme kanten på nytt må en senere sti gå i motsatt retning. Da har avstanden til kantens start økt med minst 2. Derfor kan hver kant være flaskehals høyst $|V|/2$ ganger, og det gir $O(VE)$ runder.")}</p>
             <table className="tab">
               <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Merknad</th></tr></thead>
               <tbody>
@@ -175,9 +169,9 @@ export const LECTURE12 = {
             <h3>Korrekthet</h3>
             <ul className="plain">
               <li>{rtc12("Når stien ikke finnes lenger, er flyten maksimal. Det følger av maks-flyt/min-snitt-teoremet.")}</li>
-              <li>{rtc12("Med heltallskapasiteter er antall vellykkede forøkelser høyst $|f^*|$, og flyten blir heltallig (L12).")}</li>
+              <li>{rtc12("Med heltallskapasiteter øker hver runde flyten med et heltall, og flyten blir heltallig (L12).")}</li>
+              <li>{rtc12("Med rasjonale kapasiteter terminerer Ford-Fulkerson også. Gang alle kapasitetene med en fellesnevner for å få heltall.")}</li>
             </ul>
-            <p>{rtc12("Med rasjonale kapasiteter terminerer Ford-Fulkerson også. Gang alle kapasitetene med en fellesnevner for å få heltall. De samme stivalgene gir da de samme forøkelsene, skalert med fellesnevneren.")}</p>
             <div className="warn"><b>Ford-Fulkerson kan gå evig:</b> {rtc12("med irrasjonale kapasiteter kan metoden fortsette uten å bli ferdig. Edmonds-Karp har ikke dette problemet, siden antall runder er $O(VE)$ uansett kapasiteter.")}</div>
             <div className="rule"><b>Forskjeller:</b> {rtc12("Ford-Fulkerson er en metode der stien kan velges fritt. Edmonds-Karp er en konkret valgregel (BFS), og den gir en garantert kjøretid.")}</div>
             <ExamSection ids={["e20n-8"]} title="Eksamensoppgaver: kjøretid" />
@@ -196,47 +190,42 @@ export const LECTURE12 = {
       }
     },
     {
-      id: 9, title: "Eksamensrepetisjon", C: function T12t9() {
+      id: 9, title: "Eksamensrepetisjon", numbered: false, beskrivelse: "Begreper, kjøretider, vanlige feil og eksamenskort.", C: function T12t9() {
         return (
-          <div>
-            <h3>Begreper</h3>
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <h3>Begrepene</h3>
             <table className="tab">
-              <thead><tr><th>Begrep</th><th>Enkel forklaring</th></tr></thead>
+              <thead><tr><th>Begrep</th><th>Hva det betyr</th></tr></thead>
               <tbody>
                 <tr><td><b>{rtc12("[[s12:$s$]], [[t12:$t$]]")}</b></td><td>{rtc12("kilden der flyten starter, og sluket der den ender.")}</td></tr>
-                <tr><td><b>{rtc12("[[c12:$c(u, v)$]], [[f12:$f(u, v)$]]")}</b></td><td>{rtc12("kapasitet og flyt på kanten. Det er alltid $0 \\leq f \\leq c$.")}</td></tr>
-                <tr><td><b>{rtc12("$|f|$")}</b></td><td>{rtc12("flytverdien: det som går ut fra $s$.")}</td></tr>
+                <tr><td><b>{rtc12("[[c12:$c(u, v)$]], [[f12:$f(u, v)$]]")}</b></td><td>{rtc12("kapasitet og flyt på kanten. Alltid $0 \\leq f \\leq c$.")}</td></tr>
                 <tr><td><b>{rtc12("$c_f(u, v)$, $G_f$")}</b></td><td>{rtc12("restkapasitet og restnett. Framover er $c - f$, bakover er $f$.")}</td></tr>
                 <tr><td><b>Forøkende sti</b></td><td>{rtc12("sti fra $s$ til $t$ i restnettet. Flaskehalsen er den minste restkapasiteten.")}</td></tr>
-                <tr><td><b>Snitt $(S, T)$</b></td><td>{rtc12("deling med $s$ i $S$ og $t$ i $T$. Kapasiteten er kanter fra $S$ til $T$.")}</td></tr>
+                <tr><td><b>{rtc12("Snitt $(S, T)$")}</b></td><td>{rtc12("deling med $s$ i $S$ og $t$ i $T$. Kapasiteten er kanter fra $S$ til $T$.")}</td></tr>
                 <tr><td><b>Matching</b></td><td>{rtc12("kanter der hver node er med høyst én gang.")}</td></tr>
               </tbody>
             </table>
-            <h3>Algoritmer</h3>
+            <h3>Algoritmer og kjøretid</h3>
             <table className="tab">
-              <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Merknad</th></tr></thead>
+              <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Nøkkelidé</th></tr></thead>
               <tbody>
-                <tr><td><b>Ford-Fulkerson</b></td><td>{rtc12("$O(E \\cdot \\lvert f^* \\rvert)$")}</td><td>{rtc12("heltall, positiv maks-flyt og $V=O(E)$ med nabolister")}</td></tr>
+                <tr><td><b>Ford-Fulkerson</b></td><td>{rtc12("$O(E \\cdot \\lvert f^* \\rvert)$")}</td><td>{rtc12("send flaskehalsen langs en vilkårlig forøkende sti")}</td></tr>
                 <tr><td><b>Edmonds-Karp</b></td><td>{rtc12("$O(VE^2)$")}</td><td>{rtc12("BFS gir $O(VE)$ runder à $O(E)$ når $V=O(E)$")}</td></tr>
-                <tr><td><b>Bipartitt matching</b> (flyt)</td><td>{rtc12("$O(VE)$")}</td><td>{rtc12("høyst $V$ runder, kapasiteter 1")}</td></tr>
+                <tr><td><b>Bipartitt matching</b> (flyt)</td><td>{rtc12("$O(VE)$")}</td><td>{rtc12("høyst $V$ runder, alle kapasiteter 1")}</td></tr>
               </tbody>
             </table>
-            <h3>Fremgangsmåte</h3>
+            <div className="rule"><b>Vanlige feil:</b></div>
             <ul className="plain">
-              <li><b>Maks-flyt:</b> {rtc12("start med $f = 0$. Finn en forøkende sti i restnettet med BFS. Send flaskehalsen. Gjenta til stien ikke finnes.")}</li>
-              <li><b>Minimalt snitt:</b> {rtc12("kjør maks-flyt. Nodene som kan nås fra $s$ i restnettet, er $S$. Kapasiteten til $(S, T)$ er maks-flyten.")}</li>
-              <li><b>Bipartitt matching:</b> {rtc12("legg til $s$ og $t$, sett alle kapasiteter til $1$, og løs maks-flyt. Kantene fra venstre til høyre med flyt $1$ er matchingen.")}</li>
-              <li><b>Antiparallelle kanter:</b> {rtc12("sett inn en ny node på den ene kanten.")}</li>
+              <li>{rtc12("Forøkende stier finnes i restnettet, ikke i flytnettet. Bakoverkanter er med.")}</li>
+              <li>{rtc12("$|f|$ er utgående minus inngående flyt ved $s$.")}</li>
+              <li>{rtc12("Kapasiteten til et snitt teller bare kanter fra $S$ til $T$.")}</li>
+              <li>{rtc12("Antall par i matching er maks-flyten, ikke summen av kapasitetene.")}</li>
+              <li>{rtc12("Ford-Fulkerson er polynomisk i verdien $|f^*|$, men eksponentiell i antall bits som trengs for å skrive den. Det gjør den pseudopolynomisk, ikke NP-hard.")}</li>
             </ul>
-            <h3>Eksamensfeller</h3>
-            <ul className="plain">
-              <li><b>Restnettet:</b> {rtc12("forøkende stier finnes i restnettet, ikke i flytnettet. Bakoverkanter er med.")}</li>
-              <li><b>Flytverdi:</b> {rtc12("$|f|$ er utgående minus inngående flyt ved $s$.")}</li>
-              <li><b>Edmonds-Karp:</b> {rtc12("BFS gir korteste sti i antall kanter. DFS gir ingen slik garanti.")}</li>
-              <li><b>Snitt:</b> {rtc12("kapasiteten teller kanter fra $S$ til $T$. Snittet må ha $s$ i $S$ og $t$ i $T$.")}</li>
-              <li><b>Matching:</b> {rtc12("antall par er maks-flyten, og ikke summen av kapasitetene.")}</li>
-              <li><b>Kjøretid:</b> {rtc12("Ford-Fulkerson med vilkårlig stivalg kan bruke tid proporsjonal med verdien $|f^*|$, som kan være eksponentiell i antall biter som trengs for å skrive den.")}</li>
-            </ul>
+            <div className="rule"><b>Huskeregel:</b> {rtc12("finn en forøkende sti i restnettet, send flaskehalsen, og gjenta. Når ingen sti finnes, er flyten maksimal, og nodene som kan nås fra $s$ gir det minimale snittet.")}</div>
+            <h3>Eksamenskort</h3>
+            <p className="small muted">Kortene er de samme som i temaene, og progresjonen deles.</p>
+            <ExamSection ids={["e16d-15", "e17a-9", "e17d-5b", "e17d-5c", "e18a-18", "e19a-11", "e19n-13", "e20n-8", "e21d-8", "e22d-12", "e22d-13", "e22d-17", "e22d-20", "e23a-14", "e23a-17", "e23d-6", "e24a-12", "e24d-7", "e25d-8", "e25d-17", "e26a-11"]} title="Eksamenskort: forelesning 12" />
           </div>
         );
       }
