@@ -246,7 +246,7 @@ const KT: Record<string, string[][]> = {
   "VERIFY-SHORT-PATH": [
     ["Verste fall", "$\\Theta(n)$", "$n-1$ kantoppslag når sertifikatet består alle testene. Med nabomatrise eller hashtabell over kantene er hvert oppslag konstant tid. Med nabolister blir hvert oppslag $O(V)$, og hele sjekken $O(nV)$."]],
   "VERIFY-LONG-PATH": [
-    ["Verste fall", "$\\Theta(n^2)$", "Kantsjekken tar $\\Theta(n)$ med konstant tid per kantoppslag, som over. Sjekken for enkel sti sammenligner hvert par av noder, $\\binom{n}{2}$ sammenligninger, og det gir $\\Theta(n^2)$."]],
+    ["Verste fall", "$\\Theta(n^2)$", "Kantsjekken tar $\\Theta(n)$ med konstant tid per kantoppslag, som over. Sjekken for enkel sti sammenligner hvert par av noder, $\\binom{n}{2}$ sammenligninger, og det gir $\\Theta(n^2)$. Bytter du parsammenligningen med en ferdig nullstilt besøkstabell med konstant tid per oppslag, tar hele sjekken $\\Theta(n)$."]],
   "CLIQUE (klikk)": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
     ["Sjekke sertifikatet", "$\\binom{k}{2}$ kantoppslag", "en klikk med $k$ noder har $\\binom{k}{2}$ kanter"]],
