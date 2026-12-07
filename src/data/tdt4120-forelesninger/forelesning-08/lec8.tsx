@@ -2,7 +2,7 @@
 import { ExamSection, RuntimeDerivation } from "../shared/felles-komponenter";
 import { NodeVerdier, TabellBoks, rt8 as rt } from "./lec8-farger";
 import "./lec8.css";
-import { Graph, SimBFS, SimPrintPath, SimDFS, SimTopo, SimSCC, SimH9, TreKoer, EDGE, EX_V, EX_ADJ, EX_POS, EX_EDGES } from "./lec8-slide-sim";
+import { Graph, SimBFS, SimPrintPath, SimDFS, SimTopo, SimSCC, SimSCCFeil, SimH9, TreKoer, EDGE, EX_V, EX_ADJ, EX_POS, EX_EDGES } from "./lec8-slide-sim";
 
 // ---------- Forelesning 8: Traversering av grafer ----------
 // Pensum: innledningen til del VI, kap. 20 (CLRS) og appendiks F. Læringsmål H1–H9 står i oversikten.
@@ -119,9 +119,7 @@ export const LECTURE8 = {
             <RettetUrettet />
             <div className="rule"><b>Sti:</b> {rt("kanter etter hverandre. ")}<b>Sykel:</b> {rt("en lukket sti med minst én kant, der start- og sluttnoden er den eneste gjentatte noden. I en urettet graf må kantene være ulike.")}</div>
             <GrafNabo />
-            <p>{rt("I en representasjon med nabolister peker hver node til listen over sine utgående naboer. I matrisen betyr 1 i rad $u$, kolonne $v$ at $u$ har en kant til $v$. En urettet kant lagres i begge retninger, så matrisen blir symmetrisk.")}</p>
-            <h3>Minnebruk og kjøretider</h3>
-            <p>{rt("I kjøretidsnotasjonen står $V$ for antall noder og $E$ for antall kanter.")}</p>
+            <p>{rt("Nabolister lagrer bare kantene. Nabomatrisen har en celle for hvert par av noder, også der det ikke finnes kant.")}</p>
             <table className="tab">
               <thead><tr><th></th><th>Nabolister</th><th>Nabomatrise</th></tr></thead>
               <tbody>
@@ -130,8 +128,7 @@ export const LECTURE8 = {
                 <tr><td><b>{rt("Finnes kanten $(u,v)$?")}</b></td><td>{rt("$O(V)$ i verste fall")}</td><td>{rt("$\\Theta(1)$")}</td></tr>
               </tbody>
             </table>
-            <p>{rt("Ved traversering leser vi nabolisten $\\mathrm{Adj}[u]$ for å finne naboene til $u$. Det er særlig effektivt når grafen har få kanter. I en nabomatrise må vi skanne hele raden for å finne naboene. For å teste én bestemt kant holder det å lese cellen $A[u,v]$.")}</p>
-            <p className="small muted">{rt("CLRS 4. utgave, s. 551, oppgir minnebruken og kjøretidene for å finne alle kantene. Grensene for ett kantoppslag følger av å søke i én naboliste eller lese én matrisecelle.")}</p>
+            <p>{rt("Traversering leser nabolisten $\\mathrm{Adj}[u]$. Én bestemt kant sjekkes med $A[u,v]$.")}</p>
             <div style={{ overflowX: "auto" }}><ExamSection ids={["e24a-10", "o8-10", "o8-11"]} /></div>
           </div>
         );
@@ -141,21 +138,22 @@ export const LECTURE8 = {
       id: 2, title: "Generell traversering", C: function T8t2() {
         return (
           <div>
-            <Maa kunne="forklare hvordan kø, stakk og prioritet påvirker rekkefølgen." hvorfor="valg av uttaksregel endrer hvilken node som behandles først og kan endre traverseringstreet." />
-            <div className="rule"><b>Hvorfor traverserer vi?</b> {rt("for å besøke alle noder vi kan nå fra en startnode, uten å gå i ring. Vi vet bare om startnoden i starten, og finner resten ved å følge kantene.")}</div>
+            <Maa kunne="forklare hvordan kø, stakk og nøkkel påvirker rekkefølgen." hvorfor="valg av uttaksregel endrer hvilken node som behandles først, og dermed traverseringstreet." />
             <div className="rule"><b>Idé:</b> {rt("hold en mengde [[Q:$Q$]] med noder som er oppdaget, men ikke behandlet. Ta ut én, sjekk naboene, og legg til de nye.")}</div>
-            <div className="rule"><b>Traverseringstre (H8):</b> {rt("kantene vi går gjennom første gang vi oppdager en node, altså [[pi:$\\pi$]]-pekerne, danner et tre. BFS gir ett tre fra startnoden. DFS gir en skog ved å starte et nytt tre når den ytre løkken finner en node som fortsatt er hvit. I eksemplet står F alene, så den får sitt eget tre.")}</div>
+            <div className="rule"><b>Traverseringstre (H8):</b> {rt("kantene der en node først oppdages, altså [[pi:$\\pi$]]-pekerne. BFS gir ett tre fra startnoden. DFS gir en skog, fordi den starter et nytt tre i hver hvit node.")}</div>
             <TreKoer />
+            <div className="rule">
+              <b>FIFO (kø):</b> {rt("den eldste tas ut først. Gir BFS.")}<br />
+              <b>LIFO (stakk):</b> {rt("den nyeste tas ut først. Gir DFS.")}<br />
+              <b>Nøkkel (prioritetskø):</b> {rt("den med lavest nøkkel tas ut først, uavhengig av når den kom inn. Gir H9, Prim og Dijkstra.")}
+            </div>
             <h3>Vilkårlig prioritetskø (H9)</h3>
-            <p>I eksemplet betyr et lavere tall høyere prioritet. Pseudokoden beskriver framgangsmåten i pensumheftets appendiks F.</p>
-            <div className="rule"><b>Intuisjon:</b> {rt("en venteliste. FIFO tar den eldste, LIFO tar den nyeste. Her tas noden med lavest tall. Rekursiv DFS bruker dessuten stakken til å huske hvor hver naboliste skal fortsette.")}</div>
+            <p>{rt("Her tas noden med lavest tall ut først. Appendiks F beskriver varianten uten pseudokode. Simuleringen bruker tallene som prioritet.")}</p>
             <SimH9 />
             <Fordyp tittel="Hvorfor finner vi alle nåbare noder?">
-              <p>Hvis en sti fra start ender i en uoppdaget node, må den ha en første kant fra en oppdaget node til en uoppdaget node. Ved slutt er alle oppdagede noder behandlet, så den kanten må ha blitt undersøkt og målnoden oppdaget.</p>
+              <p>{rt("Hvis en sti fra start ender i en uoppdaget node, må den ha en første kant fra en oppdaget node til en uoppdaget node. Når alle oppdagede noder er behandlet, må den kanten være undersøkt, og målnoden oppdaget.")}</p>
             </Fordyp>
-            <Fordyp tittel="Samme idé i Prim og Dijkstra">
-              <p>I CLRS legges alle nodene i køen før løkken i begge algoritmene. Dijkstra prioriterer minste kjente avstand fra kilden, og Prim prioriterer minste kantvekt fra treet til noden. Nøklene kan reduseres underveis når en bedre vei eller kant blir funnet.</p>
-            </Fordyp>
+            <p className="small muted">{rt("Appendiks F: MST-Prim og Dijkstra setter alle noder i $Q$ først og velger neste node etter nøkkel. Dette tas opp i forelesning 9 og 10.")}</p>
             <Fordyp tittel="Kjøretid med prioritetskø">
               <p>{rt("En binærhaug lagres i en tabell. Innsetting og uttak reparerer haugordenen langs én sti i treet. Med faste prioriteter settes hver nådd node inn og tas ut én gang. Inkludert initialisering og skanning av nabolister er en øvre grense $O(E + V\\lg(V+1))$. Hvis en variant også oppdaterer prioritet høyst én gang per undersøkte kant, kommer det opptil $O(E\\lg(V+1))$ i tillegg.")}</p>
             </Fordyp>
@@ -169,14 +167,13 @@ export const LECTURE8 = {
         return (
           <div>
             <Maa kunne="kjøre BFS for hånd, og bruke d og π til å finne korteste vei i antall kanter." hvorfor="BFS er den enkleste måten å finne korteste vei i en graf uten vekter." />
-            <p>{rt("Start med en rettet eller urettet graf og én kilde $s$. BFS beregner antall kanter i en korteste sti fra $s$ til hver nåbar node og lagrer én forgjenger per oppdaget node.")}</p>
+            <p>{rt("BFS finner antall kanter i korteste sti fra $s$ til hver nåbar node, og lagrer én forgjenger per node.")}</p>
             <SimBFS />
-            <div className="rule"><b>Korteste vei:</b> {rt("[[d:$d$]] er antall kanter fra [[v:$A$]]. En unåbar node beholder $∞$ og har ingen forgjenger. Følg π bakover: $\\pi[D] = C$ og $\\pi[C] = A$, så stien er $A \\to C \\to D$.")}</div>
+            <div className="rule"><b>Korteste vei:</b> {rt("[[d:$d$]] er antall kanter fra [[v:$A$]]. Følg $\\pi$ bakover: $\\pi[D] = C$ og $\\pi[C] = A$, så stien er $A \\to C \\to D$. En unåbar node beholder $\\infty$ og har ingen forgjenger.")}</div>
             <h3>Skriv ut stien (PRINT-PATH)</h3>
-            <p>{rt("Kallene går bakover $D, C, A$. Skriv ut $A$ i basistilfellet og deretter $C, D$ på vei tilbake. Hvis en annen node enn start har $\\pi = \\mathrm{NIL}$, finnes ingen sti.")}</p>
+            <p>{rt("Kallene går bakover $D, C, A$. $A$ skrives ut i basistilfellet, og $C$ og $D$ skrives ut på vei tilbake.")}</p>
             <SimPrintPath />
-            <p>{rt("Med ferdige BFS-forgjengere fra $s$ tar Print-Path $\\Theta(k)$ tid for en sti med $k$ noder. Hvis målet er unåbart, skriver den én melding i konstant tid.")}</p>
-            <div className="warn"><b>Viktig:</b> {rt("BFS minimerer antall kanter. Det gir også minste sum av vekter når alle kanter har samme ikke-negative vekt. Ved vekt null har alle stier sum null.")}</div>
+            <div className="warn"><b>Viktig:</b> {rt("BFS minimerer antall kanter. Med like vekter gir det også korteste vei i vekt. Med ulike vekter må vi bruke Dijkstra (forelesning 10).")}</div>
             <Fordyp tittel="Hvorfor er d lik korteste avstand?">
               <ol className="plain">
                 <li>{rt("Køen har $d$-verdier i ikke-synkende rekkefølge, og forskjellen mellom første og siste er høyst 1.")}</li>
@@ -184,10 +181,7 @@ export const LECTURE8 = {
                 <li>{rt("Hvis en kortere sti til $v$ fantes, ville forgjengeren på den stien vært tatt ut tidligere. Da ville $v$ allerede blitt oppdaget med den kortere avstanden.")}</li>
               </ol>
             </Fordyp>
-            <div className="rule"><b>Kjøretid:</b> {rt("Med nabolister og $O(1)$ tid per køoperasjon: $O(V+E)$, og $\\Theta(V+E)$ i verste fall. Vi initialiserer alle noder, men skanner bare listene til dem kilden når. Med nabomatrise sjekkes $V$ plasser per nådd node, altså $\\Theta(V^2)$ i verste fall.")}</div>
-            <Fordyp tittel="Slik lagres FIFO-køen">
-              <p>{rt("En sirkulær tabell med plass til $V$ noder kan bruke en indeks for første element og en teller for antall elementer. Uttak flytter fronten ett hakk. Innsetting skriver i neste ledige posisjon etter siste element. Begge operasjonene tar konstant tid og køen bruker $O(V)$ plass.")}</p>
-            </Fordyp>
+            <div className="rule"><b>Kjøretid:</b> {rt("med nabolister $\\Theta(V+E)$. Med nabomatrise $\\Theta(V^2)$, fordi hver nådd node skanner en rad med $V$ plasser.")}</div>
             <Fordyp tittel="Utledning når alle noder nås">
               <RuntimeDerivation title="BFS" code={[["1–4", "for each u ≠ s: hvit, d = ∞, π = NIL"], ["10", "while Q ≠ ∅"], ["11", "u = Dequeue(Q)"], ["12", "for each v ∈ G.Adj[u]"], ["13–17", "if v hvit: oppdag, Enqueue"], ["18", "u.color = black"]]} cols={["Antall ganger"]} lineColors={{ "1–4": "blue", "10": "purple", "11": "teal", "12": "orange", "13–17": "pink", "18": "green" }} rows={[{ line: "1–4", code: "initialisering", counts: ["$|V| - 1$"], why: "én gang per node" }, { line: "10", code: "while Q ≠ ∅", counts: ["$|V| + 1$"], why: "én test per node som køes, pluss én som stopper" }, { line: "11", code: "Dequeue(Q)", counts: ["$|V|$"], why: "hver node køes og tas ut høyst én gang" }, { line: "12", code: "for each v ∈ G.Adj[u]", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "13–17", code: "if v hvit: oppdag", counts: ["$\\Theta(E)$"], why: "én test per kant. Oppdagelsen skjer høyst $|V|$ ganger" }, { line: "18", code: "u.color = black", counts: ["$|V|$"], why: "én gang per node" }]} sums={["[[blue:$(|V| - 1)$]] + [[purple:$(|V| + 1)$]] + [[teal:$|V|$]] + [[orange:$\\Theta(E)$]] + [[pink:$\\Theta(E)$]] + [[green:$|V|$]] = [[green:$\\Theta(V + E)$]]"]} result={"$\\Theta(V + E)$."} />
             </Fordyp>
@@ -201,7 +195,7 @@ export const LECTURE8 = {
         return (
           <div>
             <Maa kunne="utføre DFS for hånd: sette d- og f-tider og bygge DFS-skogen." hvorfor="DFS ligger bak kantklassifisering, topologisk sortering og sterke komponenter." />
-            <p>{rt("Full DFS får en rettet eller urettet graf som input. Den prøver alle noder som røtter og beregner en skog med forgjengere, oppdagelsestider og sluttider.")}</p>
+            <p>{rt("Full DFS prøver alle noder som røtter og gir en skog med forgjengere, oppdagelsestider og sluttider.")}</p>
             <SimDFS />
             <h3>Avstand mot tidspunkt</h3>
             <div className="rule"><b>BFS:</b> {rt("d er antall kanter fra A. ")}<b>DFS:</b> {rt("d og f er klokkeslett. A får d = 1 og f = 10.")}</div>
@@ -210,22 +204,21 @@ export const LECTURE8 = {
               { label: "DFS d", role: "d", get: x => ({ A: 1, B: 2, C: 3, D: 4, E: 8, F: 11 })[x] },
               { label: "DFS f", role: "f", get: x => ({ A: 10, B: 7, C: 6, D: 5, E: 9, F: 12 })[x] }
             ]} />
-            <div className="rule"><b>Parentesteoremet:</b> {rt("intervallene fra d til f er enten inne i hverandre eller helt atskilt. B (2–7) inneholder C (3–6), så C er etterkommer av B. B og E (8–9) er atskilt. Når et rekursivt kall starter, må det avsluttes før det ytre kallet kan avsluttes. Kall der det ene er ferdig før det andre starter, får atskilte intervaller.")}</div>
+            <div className="rule"><b>Parentesteoremet:</b> {rt("intervallene fra d til f er enten inne i hverandre eller helt atskilt. B (2–7) inneholder C (3–6), så C er etterkommer av B. E (8–9) er atskilt fra B.")}</div>
             <div className="rule"><code>(A (B (C (D D) C) B) (E E) A) (F F)</code></div>
-            <div className="rule"><b>DFS med stakk:</b> {rt("Hver ramme husker noden og neste nabo. Når A finner B, blir A liggende mens B legges øverst. Fortsett med C og D. Når D er tom for naboer, settes f[D] = 5 og D tas av. C fortsetter der den slapp. Når stakken tømmes, fortsetter den ytre løkken og starter et nytt tre ved F.")}</div>
+            <div className="rule"><b>DFS med stakk:</b> {rt("hver ramme på stakken husker noden og neste nabo. Stakken erstatter rekursjonen, og kjøretiden er uendret.")}</div>
             <Fordyp tittel="Slik erstatter en stakk rekursjonen">
               <ol className="plain">
                 <li>Legg en ramme for hver ny hvit rot på stakken. Registrer oppdagelsestid og farge.</li>
                 <li>Les neste nabo fra rammen øverst og flytt nabopekeren fram. Hvis naboen er hvit, sett forgjengeren og legg en ny ramme for naboen øverst.</li>
-                <li>Når rammen øverst er ferdig med alle naboene, registrer sluttid, farg noden svart og ta av rammen. Når stakken er tom, fortsett den ytre løkken.</li>
+                <li>Når rammen øverst er ferdig med alle naboene, registrer sluttid, farg noden svart og ta av rammen. Når stakken er tom, fortsetter den ytre løkken.</li>
               </ol>
-              <p>{rt("Den eksplisitte stakken bruker $O(V)$ plass. Hver ramme husker noden og én posisjon i nabolisten, så kjøretiden forblir $\\Theta(V+E)$ med nabolister.")}</p>
+              <p>{rt("Stakken bruker $O(V)$ plass, og kjøretiden er $\\Theta(V+E)$ med nabolister.")}</p>
             </Fordyp>
             <Fordyp tittel="Hvit-sti-teoremet">
-              <p>{rt("[[v:$v$]] er en etterkommer av [[u:$u$]] i DFS-treet hvis og bare hvis det rett før [[u:$u$]] blir grå finnes en sti fra $u$ til [[v:$v$]] med bare hvite noder. Når B oppdages, er B, C og D hvite rett før fargeskiftet, og $B \\to C \\to D$ viser hvorfor D blir etterkommer av B.")}</p>
-              <p>{rt("Hvorfor? Forgjengerstien til en etterkommer ble oppdaget etter $u$, så disse nodene var hvite da $u$ ble oppdaget. Omvendt, gå langs en hvit sti fra $u$. Hver etterkommer behandler alle utgående kanter før kallet for $u$ kan avsluttes. Neste node på stien blir da oppdaget i det samme rekursive kallet, eller er allerede oppdaget i en tidligere gren av det kallet.")}</p>
+              <p>{rt("[[v:$v$]] er en etterkommer av [[u:$u$]] i DFS-treet hvis og bare hvis det rett før [[u:$u$]] blir grå finnes en sti fra $u$ til [[v:$v$]] med bare hvite noder. I eksemplet er B, C og D hvite når B blir grå, og $B \\to C \\to D$ viser at D er etterkommer av B.")}</p>
             </Fordyp>
-            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(V+E)$ med nabolister. Full DFS besøker alle noder og skanner hver liste én gang. En urettet kant har to listeoppføringer. Med matrise skanner vi $V$ rader à $V$ plasser, altså $\\Theta(V^2)$.")}</div>
+            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(V+E)$ med nabolister. Full DFS besøker alle noder og skanner hver liste én gang. Med nabomatrise blir det $\\Theta(V^2)$.")}</div>
             <Fordyp tittel="Utledning av kjøretiden">
               <RuntimeDerivation title="DFS" code={[["1–3", "for each u: hvit, π = nil"], ["4", "time = 0"], ["5–7", "for each u: if hvit, DFS-Visit(G, u)"], ["V1–V3", "time = time + 1, u.d = time, u.color = gray"], ["V4–V7", "for each v ∈ G.Adj[u], if hvit: DFS-Visit"], ["V8–V10", "time = time + 1, u.f = time, u.color = black"]]} cols={["Antall ganger"]} lineColors={{ "1–3": "blue", "4": "purple", "5–7": "teal", "V1–V3": "orange", "V4–V7": "pink", "V8–V10": "green" }} rows={[{ line: "1–3", code: "init", counts: ["$|V|$"], why: "én gang per node" }, { line: "4", code: "time = 0", counts: ["1"], why: "kjøres én gang" }, { line: "5–7", code: "hovedløkken", counts: ["$|V|$"], why: "én test per node" }, { line: "V1–V3", code: "start på u", counts: ["$|V|$"], why: "DFS-Visit kalles én gang per node" }, { line: "V4–V7", code: "naboløkken", counts: ["$\\Theta(E)$"], why: "summen av gradtallene er $\\Theta(E)$" }, { line: "V8–V10", code: "slutt på u", counts: ["$|V|$"], why: "én gang per node" }]} sums={["[[blue:$|V|$]] + [[purple:$1$]] + [[teal:$|V|$]] + [[orange:$|V|$]] + [[pink:$\\Theta(E)$]] + [[green:$|V|$]] = [[green:$\\Theta(V + E)$]]"]} result={"$\\Theta(V + E)$."} />
             </Fordyp>
@@ -246,10 +239,9 @@ export const LECTURE8 = {
               <KantEksempel kind="fwd" vState="b" vTekst="d[v] > d[u]" forklaring={["Forover-kant", "[[v:$v$]] er svart, og $d[v] > d[u]$. Den er en ferdig etterkommer av $u$."]} />
               <KantEksempel kind="cross" vState="b" vTekst="d[v] < d[u]" forklaring={["Kryss-kant", "[[v:$v$]] er svart, og $d[v] < d[u]$. Den ble ferdig i en tidligere gren."]} />
             </div>
-            <div className="rule"><b>Slik kjenner du dem igjen på eksamen:</b> {rt("hvit = trekant. Grå = bakoverkant, også for en løkke $u \\to u$. Svart: sammenlign $d$. I en urettet graf klassifiseres hver kant første gang den undersøkes. Da finnes bare trekanter og bakoverkanter. Den motsatte forekomsten av en trekant blir derfor ikke en bakoverkant.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("en rettet graf er en DAG akkurat når DFS ikke finner noen bakoverkanter.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("en rettet graf er en DAG akkurat når DFS ikke finner noen bakoverkanter. En løkke $u \\to u$ er en bakoverkant.")}</div>
             <Fordyp tittel="Hvorfor avslører DFS enhver rettet sykel?">
-              <p>{rt("En bakoverkant lukker en sykel sammen med trestien fra forfaren. Omvendt, velg første node $v$ som oppdages på en sykel. Resten av sykelen er hvit når $v$ oppdages. Hvit-sti-teoremet gjør forgjengeren til $v$ på sykelen til en etterkommer av $v$. Kanten tilbake til $v$ blir derfor en bakoverkant.")}</p>
+              <p>{rt("Velg den første noden $v$ på en sykel som oppdages. Resten av sykelen er hvit da, så hvit-sti-teoremet gjør forgjengeren til $v$ på sykelen til en etterkommer. Kanten tilbake til $v$ blir derfor en bakoverkant.")}</p>
             </Fordyp>
             <div style={{ overflowX: "auto" }}><ExamSection ids={["e18d-10", "o8-23", "o8-24"]} /></div>
           </div>
@@ -261,13 +253,12 @@ export const LECTURE8 = {
         return (
           <div>
             <Maa kunne="forklare hva en DAG er, og sortere en DAG topologisk med DFS." hvorfor="en topologisk rekkefølge respekterer avhengigheter, for eksempel når pakker må installeres i riktig rekkefølge." />
-            <div className="rule"><b>DAG</b> = en rettet graf uten sykler. I eksemplet er nodene klær, og <b>pilen skjorte → slips</b> betyr at skjorten må tas på før slipset. Følger du pilene, kan du aldri komme tilbake til plagget du startet ved.</div>
-            <div className="rule"><b>Topologisk sortering</b> = en rekkefølge av nodene der alle piler peker mot høyre. Du kan lese den av figuren: piler angir hvilke noder som må komme før andre. Flere rekkefølger kan være gyldige.</div>
+            <div className="rule"><b>DAG</b> = en rettet graf uten sykler. <b>Topologisk sortering</b> = en rekkefølge der alle piler peker framover. I eksemplet betyr <b>pilen skjorte → slips</b> at skjorten må tas på før slipset. Flere rekkefølger kan være gyldige.</div>
             <SimTopo />
             <div className="rule"><b>Hvordan listen bygges:</b> {rt("hver gang en node blir ferdig (f), settes den først i listen. Den som ble ferdig sist, står først.")}</div>
-            <div className="rule"><b>Hvorfor virker det?</b> {rt("en pil $u \\to v$ gir $v.f < u.f$: $v$ må bli ferdig før $u$, fordi $v$ enten er hvit og fullføres i et rekursivt kall, eller allerede er svart. En grå $v$ ville gitt en bakoverkant og dermed en sykel. Dermed kommer $u$ før $v$ i listen.")}</div>
+            <div className="rule"><b>Hvorfor virker det?</b> {rt("En pil $u \\to v$ gir $v.f < u.f$, fordi $v$ må bli ferdig før $u$. En grå $v$ ville gitt en bakoverkant, altså en sykel.")}</div>
             <div className="warn"><b>Sykel:</b> {rt("en graf med en sykel kan ikke sorteres. Den første noden i sykelen må komme før seg selv.")}</div>
-            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(V + E)$ med nabolister når hver innsetting fremst i den lenkede listen tar konstant tid. Med nabomatrise dominerer DFS med $\\Theta(V^2)$.")}</div>
+            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(V + E)$ med nabolister, siden hver innsetting først i den lenkede listen tar konstant tid.")}</div>
             <div style={{ overflowX: "auto" }}><ExamSection ids={["e26a-17", "e19n-4", "e21d-2", "o8-13", "o8-4"]} /></div>
           </div>
         );
@@ -280,11 +271,13 @@ export const LECTURE8 = {
             <Maa kunne="forklare forskjellen på sammenheng og sterk sammenheng, og finne sterke komponenter med to DFS." hvorfor="sterke komponenter samler noder som kan nå hverandre begge veier. Komponentgrafen er asyklisk." />
             <SterkIntro />
             <SimSCC />
+            <p>{rt("Hvorfor trengs første DFS? Start den andre DFS-en på node $8$ i stedet for på den med størst $f$, og se hva som skjer.")}</p>
+            <SimSCCFeil />
             <div className="rule"><b>Snudd graf $G^T$:</b> {rt("de samme nodene, men alle kantene er snudd. Komponentene er de samme i $G$ og $G^T$.")}</div>
             <Fordyp tittel="Hvorfor virker det?">
-              <p>{rt("For en kant fra komponent $C$ til komponent $D$ har $C$ større maksimal sluttid enn $D$. Oppdages $C$ først, kan DFS nå og fullføre $D$ før den avslutter i $C$. Oppdages $D$ først, kan den ikke nå $C$, og blir ferdig først. Derfor kan neste rot i $G^T$ bare nå sin egen komponent og komponenter som allerede er ferdige.")}</p>
+              <p>{rt("Noden med størst $f$ ligger i en komponent uten innkommende kanter fra andre komponenter. I $G^T$ peker den ikke ut, så DFS fra den finner nøyaktig sin komponent.")}</p>
             </Fordyp>
-            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(V + E)$ med nabolister: to DFS og én gjennomgang for å snu kantene. Legg hver ferdig node først i en lenket liste for å få synkende sluttid i $\\Theta(V)$ tid. Å lagre den transponerte grafen krever $\\Theta(V+E)$ ekstra plass med nabolister. Med nabomatrise tar de to DFS-passene og transponeringen $\\Theta(V^2)$.")}</div>
+            <div className="rule"><b>Kjøretid:</b> {rt("$\\Theta(V + E)$ med nabolister: to DFS, og én gjennomgang for å snu kantene.")}</div>
             <div style={{ overflowX: "auto" }}><ExamSection ids={["e25d-10", "o8-17", "o8-18", "o8-19", "o8-20"]} /></div>
           </div>
         );
@@ -294,10 +287,9 @@ export const LECTURE8 = {
       id: 8, title: "Øving 8", C: function T8t8Oving() {
         return (
           <div>
-            <div className="rule"><b>Hva øvingen handler om:</b> {rt("nabolister og nabomatriser, BFS og DFS, topologisk sortering, sterke komponenter og kantklassifisering. Løsningene følger lf-08.")}</div>
-            <div className="warn"><b>Ikke med her:</b> {rt("refleksjon (oppgave 1), kodeoppgaver (6, 9, 22), og oppgavene under.")}</div>
+            <div className="rule"><b>Hva øvingen handler om:</b> {rt("nabolister og nabomatriser, BFS og DFS, topologisk sortering, sterke komponenter og kantklassifisering.")}</div>
+            <div className="warn"><b>Ikke med som kort:</b> {rt("refleksjon (1), kodeoppgaver (6, 9, 22), anvendelser (21, 25) og diskusjoner (26, 27). Oppgave 2 og 3 er utelatt, fordi figurene i den arkiverte øvingen ikke stemmer entydig med fasiten.")}</div>
             <div style={{ overflowX: "auto" }}><ExamSection ids={["o8-4", "o8-5", "o8-7", "o8-8", "o8-10", "o8-11", "o8-12", "o8-13", "o8-14", "o8-15", "o8-16", "o8-17", "o8-18", "o8-19", "o8-20", "o8-23", "o8-24"]} /></div>
-            <div className="rule"><b>Ikke kort ennå:</b> {rt("2 og 3 (figurer som ikke stemmer med fasit, se dokumentasjonen). 21 og 25 er anvendelser, og er dekket av tema 2 og 3. 26 og 27 er diskusjoner.")}</div>
           </div>
         );
       }
@@ -306,19 +298,33 @@ export const LECTURE8 = {
       id: 9, title: "Eksamensrepetisjon", C: function T8t9() {
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <h3>Begrepene</h3>
+            <h3>Kanttyper i DFS</h3>
             <TabellBoks ids={["Trekant", "Bakover", "Forover", "Kryss"]} rows={[{ label: "Kant", key: "ingen", get: x => ({ Trekant: "hvit", Bakover: "grå", Forover: "svart, d[v] > d[u]", Kryss: "svart, d[v] < d[u]" })[x] }]} />
-            <h3>Algoritmer</h3>
+            <h3>Kjøretid og nøkkelidé</h3>
             <table className="tab">
               <thead><tr><th>Algoritme</th><th>Kjøretid</th><th>Nøkkelidé</th></tr></thead>
               <tbody>
-                <tr><td><b>BFS</b></td><td>{rt("$\\Theta(V + E)$ i verste fall")}</td><td>{rt("FIFO-kø. Korteste vei uten vekter.")}</td></tr>
-                <tr><td><b>DFS</b></td><td>{rt("$\\Theta(V + E)$")}</td><td>{rt("Dypt først. d- og f-tider.")}</td></tr>
+                <tr><td><b>BFS</b></td><td>{rt("$\\Theta(V + E)$")}</td><td>{rt("FIFO-kø. Korteste vei uten vekter.")}</td></tr>
+                <tr><td><b>DFS</b></td><td>{rt("$\\Theta(V + E)$")}</td><td>{rt("LIFO-stakk. d- og f-tider.")}</td></tr>
+                <tr><td><b>Print-Path</b></td><td>{rt("$\\Theta(k)$")}</td><td>{rt("Følg $\\pi$ bakover fra målnoden.")}</td></tr>
                 <tr><td><b>Topologisk sortering</b></td><td>{rt("$\\Theta(V + E)$")}</td><td>{rt("DFS, og sett hver ferdig node først.")}</td></tr>
                 <tr><td><b>SCC</b></td><td>{rt("$\\Theta(V + E)$")}</td><td>{rt("DFS på G, snu kantene, DFS etter synkende f.")}</td></tr>
               </tbody>
             </table>
-            <div className="rule"><b>Huskeregel:</b> {rt("Med nabolister har BFS og DFS samme verste-fallskjøretid. Forskjellen er køen eller stakken, og det de gir: avstander, eller d- og f-tider.")}</div>
+            <h3>Vanlige feil</h3>
+            <ul className="plain">
+              <li>{rt("BFS gir korteste vei bare uten vekter, eller med like vekter.")}</li>
+              <li>{rt("d i DFS er klokkeslett, ikke avstand.")}</li>
+              <li>{rt("Hvit nabo gir trekant. Grå gir bakoverkant (sykel). Svart: sammenlign d.")}</li>
+              <li>{rt("Topologisk sortering sorterer etter synkende f, ikke d (2019 nov. 4).")}</li>
+              <li>{rt("«Kø» er et svakt svar på DFS uten rekursjon. Skriv stakk (2016 des. 2).")}</li>
+              <li>{rt("BFS besøker bare nodene i startnodens komponent (2018 aug. 6).")}</li>
+              <li>{rt("En DAG med en hamiltonsti har bare én topologisk sortering (2026 aug. 17).")}</li>
+              <li>{rt("Når en kant legges til, kan antall sterke komponenter gå ned, men aldri opp (2025 des. 10).")}</li>
+            </ul>
+            <h3>Eksamensoppgaver</h3>
+            <div style={{ overflowX: "auto" }}><ExamSection ids={["e17d-1a", "e18a-6", "e16d-2", "e18d-10", "e19n-4", "e24d-6", "e25d-6", "e25d-10", "e26a-1", "e26a-17"]} /></div>
+            <div className="rule"><b>Huskeregel:</b> {rt("Med nabolister har BFS og DFS samme kjøretid. Forskjellen er køen eller stakken, og resultatet: avstander, eller d- og f-tider.")}</div>
           </div>
         );
       }

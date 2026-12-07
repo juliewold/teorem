@@ -61,7 +61,7 @@ export function Graph({ nodes, edges, W = 380, H = 280, directed = false, groups
       </defs>
       {groups.map((g, i) => {
         // Halo rundt hver node i gruppen. Brukes når gruppene ikke er konvekse, slik at to grupper ikke overlapper.
-        if (g.halo) return g.pts.map((p, j) => <circle key={"h" + i + "-" + j} cx={p.x} cy={p.y} r={Rr + 9} fill={g.color} fillOpacity="0.22" stroke="none" />);
+        if (g.halo) return g.pts.map((p, j) => <circle key={"h" + i + "-" + j} cx={p.x} cy={p.y} r={Rr + 9} fill={g.color} fillOpacity={g.opacity || "0.22"} stroke="none" />);
         const xs = g.pts.map(p => p.x), ys = g.pts.map(p => p.y);
         const pad = Rr + 9, padB = Rr + 26;
         return <rect key={"g" + i} x={Math.min(...xs) - pad} y={Math.min(...ys) - pad} width={Math.max(...xs) - Math.min(...xs) + 2 * pad} height={Math.max(...ys) - Math.min(...ys) + pad + padB} rx="14" fill={g.color} fillOpacity="0.10" stroke={g.color} strokeWidth="2" strokeDasharray="6 4" />;
@@ -332,24 +332,28 @@ export const DFS_CODE = [
 // Felles motor for DFS. countComp: tell komponenter (SCC fase 4). topo: sett inn i listen når noden er ferdig.
 function dfsEngine(o) {
   const X = {
-    out: o.out, V: o.V, ADJ: o.ADJ, color: {}, d: {}, f: {}, pi: {}, ek: {}, time: 0, stack: [], list: o.topo ? [] : null,
+    out: o.out, V: o.V, all: o.all || o.V, ADJ: o.ADJ, color: {}, d: {}, f: {}, pi: {}, ek: {}, time: 0, stack: [], list: o.topo ? [] : null,
     comp: {}, compNo: -1, countComp: !!o.countComp, u: null, v: null, edge: null, topo: !!o.topo, gt: !!o.gt, phase: o.phase || null,
-    lastSkip: false, skipNames: []
+    lastSkip: false, skipNames: [], at: null, pick: o.pick || null, startWhat: o.startWhat || null, skipWhat: o.skipWhat || null,
+    doneBanner: o.doneBanner || null, doneWhat: o.doneWhat || null
   };
   const snap = (line, banner, what, final = false) => {
     const groups = [];
     if (X.countComp) {
       for (let k = 0; k <= X.compNo; k++) {
-        const members = X.V.filter(x => X.comp[x] === k);
+        const members = X.all.filter(x => X.comp[x] === k);
         if (members.length && members.every(x => X.color[x] === "b")) groups.push({ k, members });
       }
     }
+    // Treet som pågår: noder med samme komponentnummer som er startet, men ikke alle svarte ennå.
+    const cur = X.countComp && X.compNo >= 0 ? X.all.filter(x => X.comp[x] === X.compNo) : [];
+    const open = cur.length > 0 && !cur.every(x => X.color[x] === "b");
     X.out.push({
       line, banner, what: what || "", final, phase: X.phase,
       vars: [["time", X.time], ["u", X.u || "–"], ["v", X.v || "–"]],
       view: {
         color: { ...X.color }, d: { ...X.d }, f: { ...X.f }, pi: { ...X.pi }, ek: { ...X.ek }, stack: [...X.stack],
-        list: X.list ? [...X.list] : null, comp: { ...X.comp }, groups, u: X.u, v: X.v, edge: X.edge, gt: X.gt, topo: X.topo, V: X.V, order: o.order || null
+        list: X.list ? [...X.list] : null, comp: { ...X.comp }, groups, tree: open ? { k: X.compNo, members: cur } : null, at: X.at, u: X.u, v: X.v, edge: X.edge, gt: X.gt, topo: X.topo, V: X.V, order: o.order || null
       }
     });
     X.lastSkip = false;
@@ -387,16 +391,36 @@ function dfsEngine(o) {
     }
     X.u = X.stack[X.stack.length - 1] || null;
   };
+  // Når et DFS-tre i SCC er ferdig, er hele treet én komponent. Det får et eget steg, og treet blir med i listen over funnet.
+  const treeDone = u => {
+    const k = X.compNo + 1;
+    const members = X.all.filter(x => X.comp[x] === X.compNo);
+    X.u = null; X.v = null; X.edge = null;
+    const banner = X.doneBanner ? X.doneBanner(u, k, members) : `Treet med rot ${B("u", u)} er ferdig: ${B("k" + k, "K" + k)} er én sterk komponent`;
+    const what = X.doneWhat ? X.doneWhat(u, members) : `Nodene i treet er alle svarte: ${members.map(x => N(x)).join(" ")}. Hver av dem kan nå ${N("roten")} i ${N("G")}, og roten kan nå dem i ${N("G")}, fordi den hadde størst [[f:f]] igjen. Derfor er de én komponent.`;
+    snap(["S4"], banner, what);
+    X.out[X.out.length - 1].view.treeDone = k;
+  };
   // Den ytre løkken. Flere svarte noder etter hverandre slås sammen til ett steg.
   // Variabelen u i den ytre løkken settes før hvert steg, slik at variabelpanelet viser samme node som teksten.
   // Flere svarte noder etter hverandre står i én liste med nøytrale brikker, siden de ikke er variabelen u.
   const outer = (list, startLines, skipLines) => {
-    for (const u of list) {
+    for (const [i, u] of list.entries()) {
+      X.at = i;
       if (X.color[u] === "w") {
         if (X.countComp) X.compNo++;
         X.u = u; X.v = null; X.edge = null;
-        snap(startLines, `${B("u", u)} er hvit: DFS-Visit(${B("u", u)})`, X.countComp ? "Hver DFS-Visit fra toppnivå i denne fasen blir én komponent." : "Ny DFS-Visit fra en hvit node.");
-        visit(u);
+        if (X.countComp) {
+          const k = X.compNo + 1;
+          const pick = X.pick ? X.pick(u) : "";
+          const hva = X.startWhat ? X.startWhat(u) : `Treet blir komponent ${B("k" + k, "K" + k)}. Det går bare til hvite noder, så svarte noder fra tidligere tre hoppes over.`;
+          snap(startLines, `Nytt DFS-tre: ${B("u", u)} er hvit`, `${pick ? pick + " " : ""}${hva}`);
+          visit(u);
+          treeDone(u);
+        } else {
+          snap(startLines, `${B("u", u)} er hvit: DFS-Visit(${B("u", u)})`, "Ny DFS-Visit fra en hvit node.");
+          visit(u);
+        }
       } else if (X.lastSkip) {
         X.skipNames.push(u);
         X.u = u; X.v = null;
@@ -406,7 +430,7 @@ function dfsEngine(o) {
       } else {
         X.skipNames = [u];
         X.u = u; X.v = null; X.edge = null;
-        snap(skipLines, `${B("u", u)} er svart: hopp over`, "Den er allerede besøkt.");
+        snap(skipLines, `${B("u", u)} er svart: hopp over`, X.countComp ? (X.skipWhat ? X.skipWhat(u) : "Den er svart, altså i et tidligere tre, og derfor i en komponent vi allerede har funnet. Den telles ikke på nytt.") : "Den er allerede besøkt.");
         X.lastSkip = true;
       }
     }
@@ -449,6 +473,8 @@ function dfsFig(view, V, POS, EDGES, H, o = {}) {
     return { u: a, v: b, kind };
   });
   const groups = (view.groups || []).map(g => ({ pts: g.members.map(x => ({ x: POS[x][0], y: POS[x][1] })), color: COMP_COL[g.k % COMP_COL.length], halo: !!o.halo }));
+  // Treet som pågår, vises svakere, så det er tydelig at det ikke er ferdig ennå.
+  if (view.tree && o.halo) groups.push({ pts: view.tree.members.map(x => ({ x: POS[x][0], y: POS[x][1] })), color: COMP_COL[view.tree.k % COMP_COL.length], halo: true, opacity: "0.10" });
   return <Graph nodes={nodes} edges={es} W={o.W || 380} H={H} directed groups={groups} radius={o.radius} />;
 }
 
@@ -664,28 +690,63 @@ export const SCC_CODE = [
 const SCC_PHASES = ["DFS(G): finn sluttidene f", "Les sluttidene baklengs", "Snu alle kantene: G^T", "DFS(G^T) i synkende f-rekkefølge", "Hvert DFS-tre er en sterk komponent"];
 const phaseOf = n => ({ n, total: 5, name: SCC_PHASES[n - 1] });
 
+// Første DFS gir sluttidene f. Det er disse tallene andre DFS bruker. Stegene legges i out.
+function firstPass(out, finishOrder) {
+  const a = dfsEngine({ out, V: SCC_V, ADJ: SCC_ADJ, phase: phaseOf(1), finishOrder });
+  a.snap(["S1"], "Kjør DFS({{t:G}}) først", "Noter hver node når den får sluttid [[f:f]]. I første DFS følger vi pilene i {{t:G}}. Tallene fra denne DFS-en tar vi med oss videre.");
+  a.init(["S1"]);
+  a.outer(SCC_V, ["S1"], ["S1"]);
+  return { f: { ...a.X.f } };
+}
+
 export const SCC_STEPS = (() => {
   const out = [];
   const finishOrder = [];
-  const a = dfsEngine({ out, V: SCC_V, ADJ: SCC_ADJ, phase: phaseOf(1), finishOrder });
-  a.snap(["S1"], "Kjør DFS({{t:G}}) først", "Noter hver node når den får sluttid [[f:f]]. I første DFS følger vi pilene i {{t:G}}.");
-  a.init(["S1"]);
-  a.outer(SCC_V, ["S1"], ["S1"]);
-  const fAll = { ...a.X.f };
-  const order = finishOrder.reverse();
-  out.push({ line: null, banner: "Les ferdiglisten baklengs", what: `Størst [[f:f]] først: ${order.map(x => `${B("t", x)} (${B("f", fAll[x])})`).join(" ")}.`, final: false, phase: phaseOf(2), vars: [["u", "–"], ["v", "–"]], view: { color: { ...a.X.color }, d: { ...a.X.d }, f: { ...fAll }, pi: { ...a.X.pi }, ek: {}, stack: [], list: null, groups: [], order, u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, comp: {} } });
+  const { f: fAll } = firstPass(out, finishOrder);
+  // Synkende f: den siste noden som ble svart, står først. Denne rekkefølgen styrer andre DFS.
+  const order = [...finishOrder].reverse();
+  const sorted = { color: Object.fromEntries(SCC_V.map(x => [x, "b"])), d: {}, f: { ...fAll }, pi: {}, ek: {}, stack: [], list: null, groups: [], tree: null, at: null, order, finishOrder: [...finishOrder], u: null, v: null, edge: null, gt: false, topo: false, V: SCC_V, comp: {} };
+  out.push({ line: null, banner: "Ferdigtidene fra første DFS er det vi tar med oss", what: `Vi sorterer nodene etter synkende [[f:f]]. Den som ble svart sist, får størst [[f:f]] og står først: ${order.map(x => `${B("t", x)} (${B("f", fAll[x])})`).join(" ")}.`, final: false, phase: phaseOf(2), vars: [["u", "–"], ["v", "–"]], view: sorted });
   const mapping = SCC_EDGES.map(([x, y]) => `${y}→${x}`);
-  out.push({ line: "S2", banner: "Snu alle kantene: {{t:G^T}}", what: "Hver kant [[u:u]] → [[v:v]] blir [[v:v]] → [[u:u]]. Nodene er de samme.", final: false, phase: phaseOf(3), vars: [["u", "–"], ["v", "–"]], view: { color: { ...a.X.color }, d: { ...a.X.d }, f: { ...fAll }, pi: { ...a.X.pi }, ek: {}, stack: [], list: null, groups: [], order, u: null, v: null, edge: null, gt: true, topo: false, V: SCC_V, comp: {}, mapping } });
+  out.push({ line: "S2", banner: "Snu alle kantene: {{t:G^T}}", what: "Hver kant [[u:u]] → [[v:v]] blir [[v:v]] → [[u:u]]. Nodene er de samme.", final: false, phase: phaseOf(3), vars: [["u", "–"], ["v", "–"]], view: { ...sorted, gt: true, mapping } });
   const secondPassStart = out.length;
-  const b = dfsEngine({ out, V: order, ADJ: SCC_ADJ_T, gt: true, countComp: true, phase: phaseOf(4), order });
-  b.snap(["S3"], `DFS({{t:G^T}}) starter i ${B("u", order[0])}`, `${B("u", order[0])} har størst [[f:f]]. Herfra kommer vi ikke til andre komponenter i {{t:G^T}}.`);
+  const pick = u => `Neste i listen som ikke er besøkt er ${B("u", u)} med [[f:f]] = ${B("f", fAll[u])}. Derfor starter treet her.`;
+  const b = dfsEngine({ out, V: order, all: SCC_V, ADJ: SCC_ADJ_T, gt: true, countComp: true, phase: phaseOf(4), order, pick });
+  b.snap(["S3"], `DFS({{t:G^T}}) følger listen fra første DFS`, `Vi går nedover listen. Ringen viser aktiv rot, og gjennomstreket betyr at noden allerede er besøkt.`);
   b.init(["S3"]);
   b.outer(order, ["S3"], ["S3"]);
   const comps = [];
   for (let k = 0; k <= b.X.compNo; k++) comps.push(SCC_V.filter(x => b.X.comp[x] === k));
   const kompTekst = comps.map((c, k) => "{" + c.map(x => B("k" + (k + 1), x)).join(" ") + "}").join(", ");
-  out.push({ line: "S4", banner: `Det er ${B("list", comps.length)} sterke komponenter`, what: `Komponentene er ${kompTekst}. Hver farge er én komponent.`, final: true, phase: phaseOf(5), vars: [["time", "–"], ["u", "–"], ["v", "–"]], view: { color: { ...b.X.color }, d: { ...b.X.d }, f: { ...b.X.f }, pi: { ...b.X.pi }, ek: { ...b.X.ek }, stack: [], list: null, groups: comps.map((c, k) => ({ k, members: c })), order, u: null, v: null, edge: null, gt: true, topo: false, V: SCC_V, comp: { ...b.X.comp } } });
+  const doneView = { color: { ...b.X.color }, d: { ...b.X.d }, f: { ...b.X.f }, pi: { ...b.X.pi }, ek: { ...b.X.ek }, stack: [], list: null, groups: comps.map((c, k) => ({ k, members: c })), tree: null, at: null, order, u: null, v: null, edge: null, gt: true, topo: false, V: SCC_V, comp: { ...b.X.comp } };
+  out.push({ line: "S4", banner: `Det er ${B("list", comps.length)} sterke komponenter`, what: `Komponentene er ${kompTekst}. Hver farge er én komponent.`, final: false, phase: phaseOf(5), vars: [["time", "–"], ["u", "–"], ["v", "–"]], view: { ...doneView } });
+  out.push({ line: "S4", banner: "DFS-skogen: ett tre per komponent", what: `Bare trekantene fra DFS(${N("G^T")}) er tegnet. Hver rot står øverst i sitt tre, og hvert tre er én komponent.`, final: true, phase: phaseOf(5), vars: [["time", "–"], ["u", "–"], ["v", "–"]], view: { ...doneView } });
   for (const step of out.slice(secondPassStart)) step.view.firstFinish = fAll;
+  return out;
+})();
+
+// Feil start: andre DFS starter på node 8, som har minst f, i stedet for den med størst f.
+// Node 8 har ingen utgående kanter i G, så den kan ikke nå de andre. Men i Gᵀ når den alt.
+export const SCC_WRONG_STEPS = (() => {
+  const out = [];
+  const finishOrder = [];
+  const { f: fAll } = firstPass([], finishOrder);
+  const order = [...finishOrder].reverse();
+  const wrongOrder = ["8", ...order.filter(x => x !== "8")];
+  const e = dfsEngine({
+    out, V: wrongOrder, all: SCC_V, ADJ: SCC_ADJ_T, gt: true, countComp: true, phase: { n: 4, total: 5, name: "Feil start: 8 først" }, order: wrongOrder,
+    pick: u => `${B("u", u)} velges først, selv om den har minst [[f:f]] (${B("f", fAll[u])}).`,
+    startWhat: () => `Treet går til alle hvite noder det kan nå i ${N("G^T")}. Vi vet ikke ennå om det er én komponent.`,
+    skipWhat: () => "Den er svart, altså med i treet fra 8. Den startes ikke på nytt.",
+    doneBanner: u => `Treet med rot ${B("u", u)} er ferdig, men det er ikke én komponent`,
+    doneWhat: (u, members) => `Nodene i treet er alle svarte: ${members.map(x => N(x)).join(" ")}. Hver av dem kan nå ${N("8")} i ${N("G")}. Men ${N("8")} har ingen utgående kanter i ${N("G")}, så den kan ikke nå de andre. Treet er ikke én komponent.`
+  });
+  e.snap(["S3"], `Feil start: DFS({{t:G^T}}) begynner i ${B("u", "8")}`, `Vi bytter ut den første noden i listen. ${B("u", "8")} har minst [[f:f]], så den skulle vært sist.`);
+  e.init(["S3"]);
+  e.outer(wrongOrder, ["S3"], ["S3"]);
+  e.X.u = null; e.X.v = null; e.X.edge = null; e.X.at = null;
+  e.snap(["S4"], `Feil svar: ${B("list", 1)} tre i stedet for fire`, `Vi fikk én komponent med alle nodene. Men ${N("8")} kan ikke nå de andre i ${N("G")}, så svaret er feil.`, true);
+  for (const step of out) step.view.firstFinish = fAll;
   return out;
 })();
 
@@ -693,26 +754,72 @@ function sccFig(view) {
   return dfsFig(view, SCC_V, SCC_POS, SCC_EDGES, 290, { noSub: true, W: 380, halo: true });
 }
 
+// DFS-skogen: bare trekantene fra DFS(Gᵀ), ett tre per kolonne. Hver komponent er en gruppe.
+const FOREST_POS = { "1": [55, 50], "5": [55, 130], "2": [55, 210], "3": [150, 50], "4": [150, 130], "7": [250, 50], "6": [250, 130], "8": [340, 50] };
+function forestFig(view) {
+  const nodes = SCC_V.map(x => ({ id: x, x: FOREST_POS[x][0], y: FOREST_POS[x][1], label: x, state: "b" }));
+  const edges = Object.keys(view.ek).filter(k => view.ek[k] === "tree").map(k => { const [u, v] = k.split(">"); return { u, v, kind: "tree" }; });
+  const groups = view.groups.map(g => ({ pts: g.members.map(x => ({ x: FOREST_POS[x][0], y: FOREST_POS[x][1] })), color: COMP_COL[g.k % COMP_COL.length] }));
+  return <Graph nodes={nodes} edges={edges} W={390} H={290} directed groups={groups} />;
+}
+
+// Rekkefølgen fra første DFS, synlig i alle steg. Aktiv rot er ringet, og besøkte noder er gjennomstreket.
+function OrdenRad({ view }) {
+  const live = view.at !== null && view.at !== undefined;
+  const ch = chip8("u");
+  return (
+    <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 10px", display: "grid", gap: 6 }}>
+      <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700 }}>Rekkefølge etter synkende ferdigtid (fra første DFS)</div>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
+        {view.order.map((x, i) => {
+          const aktiv = live && view.at === i;
+          // Aktiv rot er grå mens treet pågår, men den er ikke krysset ut før vi går videre.
+          const besokt = live && !aktiv && view.color[x] !== "w";
+          return (
+            <span key={x} data-aktiv={aktiv ? "ja" : undefined} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", minWidth: 48, padding: "4px 6px", borderRadius: 8, border: "2px solid " + (aktiv ? ch.border : "var(--line)"), background: aktiv ? ch.background : "var(--surface)", opacity: besokt ? 0.4 : 1, textDecoration: besokt ? "line-through" : "none", fontWeight: 900 }}>
+              <span style={{ fontSize: 16 }}>{x}</span>
+              <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700, textDecoration: "none" }}>f={view.firstFinish ? view.firstFinish[x] : view.f[x]}</span>
+            </span>
+          );
+        })}
+      </div>
+      {live ? <div style={{ fontSize: 12, color: "var(--muted)" }}>Den aktive roten er ringet. Gjennomstreket betyr allerede besøkt, så den starter ikke et nytt tre.</div> : null}
+    </div>
+  );
+}
+
 function SccExtra(st) {
   const view = st.view;
+  if (!view.order) return null;
   if (st.phase && st.phase.n === 2) {
-    return <Rekke8 tittel="Nodene i synkende f-rekkefølge" items={view.order.map(x => `${x} (${view.f[x]})`)} role="f" tom="" />;
+    return <>
+      <Rekke8 tittel="Svart i denne rekkefølgen (stigende f)" items={view.finishOrder.map(x => `${x} (${view.f[x]})`)} role="f" tom="" />
+      <OrdenRad view={view} />
+    </>;
   }
   if (st.phase && st.phase.n === 3) {
-    return <Rekke8 tittel="Kantene i G^T" items={view.mapping} role="cross" tom="" />;
+    return <>
+      <OrdenRad view={view} />
+      <Rekke8 tittel="Kantene i G^T" items={view.mapping} role="cross" tom="" />
+    </>;
   }
-  return view.firstFinish ? <Rekke8
-    tittel="Rotrekkefølge fra første DFS"
-    items={view.order.map(x => `${x} (${view.firstFinish[x]})`)}
-    role="f"
-    tom=""
-  /> : null;
+  return <>
+    <OrdenRad view={view} />
+    {view.tree ? <Rekke8 tittel={`Pågående tre: K${view.tree.k + 1}`} items={view.tree.members} role="list" tom="" /> : null}
+    <Rekke8 tittel="Funnet så langt" items={view.groups.map(g => `K${g.k + 1}: ${g.members.join(", ")}`)} role="list" tom="Ingen komponenter ennå" />
+  </>;
 }
 
 function SccValues({ view }) {
-  return <NodeVerdier ids={SCC_V} columns={[
-    { label: view.firstFinish ? "d i Gᵀ" : "d i G", role: "d", get: x => view.d[x] ?? "–" },
-    { label: view.firstFinish ? "f i Gᵀ" : "f i G", role: "f", get: x => view.f[x] ?? "–" },
+  const ff = view.firstFinish;
+  return <NodeVerdier ids={SCC_V} columns={ff ? [
+    { label: "f fra 1. DFS", role: "f", get: x => ff[x] },
+    { label: "d i Gᵀ", role: "d", get: x => view.d[x] ?? "–" },
+    { label: "f i Gᵀ", role: "f", get: x => view.f[x] ?? "–" },
+    { label: "π", role: "pi", get: x => view.pi[x] ?? "–" }
+  ] : [
+    { label: "d i G", role: "d", get: x => view.d[x] ?? "–" },
+    { label: "f i G", role: "f", get: x => view.f[x] ?? "–" },
     { label: "π", role: "pi", get: x => view.pi[x] ?? "–" }
   ]} />;
 }
@@ -722,6 +829,19 @@ export function SimSCC() {
     <Lec8Sim
       title="Sterke komponenter: fem faser"
       steps={SCC_STEPS}
+      codeLines={SCC_CODE}
+      figure={st => (st.final ? forestFig(st.view) : sccFig(st.view))}
+      extra={SccExtra}
+      nodeValues={SccValues}
+    />
+  );
+}
+
+export function SimSCCFeil() {
+  return (
+    <Lec8Sim
+      title="Hva går galt om vi starter på 8?"
+      steps={SCC_WRONG_STEPS}
       codeLines={SCC_CODE}
       figure={st => sccFig(st.view)}
       extra={SccExtra}
