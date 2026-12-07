@@ -16,7 +16,7 @@ export const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", losn: "2021.aug.t
 
 export const EXAM_CARDS_PART_5 = [
   {
-    id: "e22d-3", lecture: 6, theme: 1, year: 2022, term: "19. desember 2022", oppg: 3,
+    id: "e22d-3", lecture: 6, theme: 3, year: 2022, term: "19. desember 2022", oppg: 3,
     title: "Memoisering og splitt og hersk", source: SRC_22D,
     text: ["Hvorfor er ikke memoisering nyttig når man bruker designmetoden splitt og hersk (divide and conquer)?"],
     ownOptions: true,
@@ -153,7 +153,8 @@ export const EXAM_CARDS_PART_5 = [
     title: "Stabil matching med like preferanser", source: SRC_24D,
     text: [
       "Din venn Smartnes jobber med å matche n organdonorer og n resipienter med prioriterte ventelister. Han modellerer det som en stabil matching, der alle kvinner rangerer mennene likt, og alle menn rangerer kvinnene likt. Ikke alle er kompatible, og målet er å matche flest mulig, samtidig som det ikke finnes blokkerende par.",
-      "Hvordan ville du ha løst problemet til Smartnes? Forklar kort. Det holder å finne størrelsen på den største stabile matchingen."
+      "Hvordan ville du ha løst problemet til Smartnes? Forklar kort. Det holder å finne størrelsen på den største stabile matchingen.",
+      "I denne oppgaven kan to personer danne et blokkerende par selv om de er inkompatible."
     ],
     ownOptions: true,
     options: [
@@ -163,7 +164,7 @@ export const EXAM_CARDS_PART_5 = [
       { t: "Bruk Bellman-Ford på den bipartitte grafen for å finne den lengste stien.", ok: false }
     ],
     steps: [
-      "Med like preferanser rangerer alle mennene i samme rekkefølge, og alle kvinnene rangerer dem likt. En stabil matching må da matche par i samme rekkefølge i begge listene.",
+      "Med like preferanser rangerer alle mennene i samme rekkefølge, og alle kvinnene rangerer dem likt. To kryssende par gir et blokkerende par: de to som står tidligst på hver sin liste foretrekker hverandre. Det gjelder også hvis de er inkompatible, etter oppgavens særregel. Derfor må parene komme i samme rekkefølge.",
       "Det er akkurat det en felles delsekvens sier: elementene må komme i samme rekkefølge i begge sekvensene.",
       "Vi bruker LCS, men to personer matcher når det er en kant mellom dem, i stedet for når de er like. Rekurrensen blir c[i, j] = c[i−1, j−1] + 1 når det er en kant, og max av c[i, j−1] og c[i−1, j] ellers.",
       "Svaret er [[green:c[n, n], lengden av den største stabile matchingen]]. Tabellen har $n^2$ celler, så det tar $\\Theta(n^2)$ tid."
@@ -502,9 +503,10 @@ export const OVING_KORT_FOR_F6 = [
       { t: "8 staver av lengde 1.", ok: true }
     ],
     steps: [
-      "Hvis p2 + p4 > 6 · p1 og p2 + p4 > 2 · p3 og p4 > 2 · p2, kan ingen oppdeling med 6 staver av lengde 1, to av lengde 3, eller fire av lengde 2 være bedre.",
-      "Hver av de fire alternativene kan erstattes av en stav av lengde 2 og en av lengde 4, med høyere pris.",
-      "Oppdelingene 3 + 5 og 4 + 4 kan være optimale, så de kan ikke utelukkes. Svaret er [[green:de fire markerte]]."
+      "Fra n = 6 vet vi at 2 + 4 er strengt bedre enn 2 + 2 + 2, enn 3 + 3 og enn 1 + 1 + 1 + 1 + 1 + 1. Det gir p4 > 2 · p2, p2 + p4 > 2 · p3 og p2 + p4 > 6 · p1.",
+      "Fire staver av lengde 2 er dårligere enn 2 + 2 + 4, siden p4 > 2 · p2. Åtte staver av lengde 1 er dårligere enn 1 + 1 + 2 + 4, siden p2 + p4 > 6 · p1.",
+      "2 + 2 + 4 er dårligere enn 4 + 4, siden 2 · p4 > 2 · p2 + p4 er det samme som p4 > 2 · p2. Og 2 + 3 + 3 er dårligere enn 2 + 2 + 4, siden p2 + p4 > 2 · p3.",
+      "Oppdelingene 3 + 5 og 4 + 4 kan være optimale for noen priser, så de kan ikke utelukkes. Svaret er [[green:de fire markerte]]."
     ],
     thinking: ["Hvilke oppdelinger kan erstattes av 2 + 4 og få større pris?"],
     traps: [{ t: "1 stav av lengde 3 og 1 stav av lengde 5", why: "Den kan være optimal for noen priser, så den kan ikke utelukkes." }],
@@ -513,13 +515,13 @@ export const OVING_KORT_FOR_F6 = [
   {
     id: "o6-8", lecture: 6, theme: 6, practice: true, ovNo: "6", oppg: 8, year: 2026, term: "øving 6", support: false,
     title: "Stavkapping med kostnad per deling", source: SRC_O6,
-    text: ["I stavkappingsproblemet antas det at vi kan dele staven uten kostnad. Anta i stedet at hver deling koster k. La k = 2, n = 7 og p = ⟨1, 4, 3, 6, 8, 5, 9⟩. Hva blir r7?"],
+    text: ["I stavkappingsproblemet antas det at vi kan dele staven uten kostnad. Anta i stedet at hver deling koster k. La k = 2, n = 7 og p = ⟨1, 4, 3, 6, 8, 5, 9⟩. Hva blir r₇?"],
     options: [
       { t: "5", ok: false }, { t: "16", ok: false }, { t: "9", ok: false }, { t: "10", ok: true }, { t: "13", ok: false }, { t: "12", ok: false }, { t: "7", ok: false }
     ],
     steps: [
-      "Rekurrensen blir r_j = max(max_i(r_i + r_{j−i} − k), p_j).",
-      "r1 = 1, r2 = 4, r3 = 3, r4 = 6, r5 = 8, r6 = 8. r7 = max(1 + 8 − 2, 4 + 8 − 2, 3 + 6 − 2, 9) = max(7, 10, 7, 9) = 10.",
+      "Rekurrensen blir $r_j = \\max(\\max_i(r_i + r_{j-i} - k), p_j)$.",
+      "r₁ = 1, r₂ = 4, r₃ = 3, r₄ = 6, r₅ = 8, r₆ = 8. r₇ = max(1 + 8 − 2, 4 + 8 − 2, 3 + 6 − 2, 9) = max(7, 10, 7, 9) = 10.",
       "Svaret er [[green:10]], med biter 2 og 5."
     ],
     thinking: ["Hvor mange delinger trengs for biter 2 og 5, og hva koster de?"],

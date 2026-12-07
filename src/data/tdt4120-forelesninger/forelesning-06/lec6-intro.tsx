@@ -7,7 +7,7 @@
 // Alle figurene er statiske. Tallene, kallrekkefølgen og lageret genereres fra algoritmene under.
 import * as React from "react";
 import { VCOL6 } from "./lec6-farger";
-import { ArrowDefs, mk } from "./lec6-figurer";
+import { ArrowDefs, mk, DpRow } from "./lec6-figurer";
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
@@ -313,35 +313,43 @@ export function RekursjonVsMemo() {
   );
 }
 
-// 8. Top-down og bottom-up med samme eksempel og samme farger.
+// 8. Tre måter å løse samme problem på: rekursjon, memoisering og bottom-up, med samme tall f(4).
+// Venstre: alle kall. Midten: samme tre, men lagrede svar slås opp. Høyre: tabellen fylles fra venstre.
+const TKEY = ["q", "p", "j", "i", "n"];
+function Panel({ tittel, undertittel, children }) {
+  return (
+    <div style={{ flex: "1 1 300px", minWidth: 0, border: "1px solid var(--line)", borderRadius: 12, padding: "10px 12px", background: SURF }}>
+      <div style={{ fontWeight: 900, fontSize: 17 }}>{tittel}</div>
+      <div style={{ fontSize: 15, color: MUTED, fontWeight: 700, marginBottom: 6 }}>{undertittel}</div>
+      {children}
+    </div>
+  );
+}
 export function TopDownBottomUp() {
   const nodes = byggF(4);
-  const { hit, skipped } = memoHendelser(nodes);
+  const { ev, hit, skipped } = memoHendelser(nodes);
+  const utregninger = ev.filter(e => e.type === "store").length;
+  const oppslag = ev.filter(e => e.type === "hit").length;
   const f = [1, 1, 2, 3, 5];
+  const cells = f.map((v, k) => ({ val: v, state: "done", color: TRIN[k], label: "f(" + k + ")" }));
+  const arrows = [];
+  for (let k = 2; k <= 4; k++) {
+    arrows.push({ from: k - 1, to: k, color: TRIN[k - 1], mk: TKEY[k - 1], depth: 18 });
+    arrows.push({ from: k - 2, to: k, color: TRIN[k - 2], mk: TKEY[k - 2], depth: 52 });
+  }
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start" }}>
-      <div style={{ flex: "1 1 300px", minWidth: 0 }}>
-        <div style={{ fontWeight: 900, fontSize: 17, color: VCOL6.j, marginBottom: 4 }}>Top-down: start med trinn 4</div>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "stretch" }}>
+      <Panel tittel="Rekursjon" undertittel={`${nodes.length} kall, samme delproblem regnes om og om igjen`}>
+        <FTre nodes={nodes} width={460} height={300} showOrder />
+      </Panel>
+      <Panel tittel="Memoisering" undertittel={`${utregninger} utregninger, ${oppslag} oppslag`}>
         <FTre nodes={nodes} width={460} height={300} hitIds={hit} dimIds={skipped} showOrder={false} />
-      </div>
-      <div style={{ flex: "1 1 300px", minWidth: 0 }}>
-        <div style={{ fontWeight: 900, fontSize: 17, color: VCOL6.i, marginBottom: 4 }}>Bottom-up: start med trinn 0</div>
-        <svg viewBox="0 0 460 210" width="460" height="210" style={{ display: "block", maxWidth: "100%", height: "auto" }} role="img">
-          {f.map((v, k) => {
-            const x = 20 + k * 88, y = 40;
-            const col = TRIN[k];
-            return (
-              <g key={k}>
-                <rect x={x} y={y} width={66} height={56} rx={10} style={{ fill: SURF, stroke: col, strokeWidth: 3 }} />
-                <text x={x + 33} y={y + 38} textAnchor="middle" style={{ fontSize: 26, fontWeight: 900, fill: GREEN }}>{v}</text>
-                <text x={x + 33} y={y - 8} textAnchor="middle" style={{ fontSize: 14, fontWeight: 900, fill: col }}>trinn {k}</text>
-                <text x={x + 33} y={y + 92} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: FG }}>steg {k + 1}</text>
-              </g>
-            );
-          })}
-          <text x={230} y={190} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>Hver celle regnes ut én gang, fra venstre mot høyre.</text>
-        </svg>
-      </div>
+      </Panel>
+      <Panel tittel="Bottom-up" undertittel="5 celler, hver regnes ut én gang, fra venstre">
+        <div style={{ overflowX: "auto" }}>
+          <DpRow cells={cells} arrows={arrows} width={460} height={190} pitch={84} s={56} top={44} left={20} />
+        </div>
+      </Panel>
     </div>
   );
 }

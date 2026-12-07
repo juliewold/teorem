@@ -1,5 +1,5 @@
 // @ts-nocheck: nye kort for forelesning 13 (NP-kompletthet). Typesettes senere.
-// Oppgavetekst og løsning er kontrollert mot tidligere eksamener og løsningsforslag (losn) og øving 13 (lf-13).
+// Oppgavetekst og løsning er kontrollert mot tidligere eksamener og løsningsforslag (losn) og øving 13.
 // Svaralternativer for eksamenskort som ikke er flervalg på eksamen, er laget for kortet (ownOptions).
 import { SRC_24A, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 import { N13OvingGrafFig, N13K33Fig } from "../forelesning-13/lec13-figurer";
@@ -10,7 +10,7 @@ const SRC_19A13 = { oppg: "2019.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algd
 const SRC_18A13 = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.aug.tdt4120.losn.no.pdf" };
 const SRC_23A13 = { oppg: "2023.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2023.aug.tdt4120.losn.no.pdf" };
 const SRC_17A13 = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };
-const SRC_O13 = { oppg: "Øving 13, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/13", losn: "lf-13.pdf (løsningsforslag)" };
+const SRC_O13 = { oppg: "Øving 13, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/13", losn: "Løsningsforslag til øving 13" };
 
 // ---------- Eksamenskort som er nye i forelesning 13 ----------
 export const EXAM_CARDS_LEC13_NEW = [
@@ -69,27 +69,27 @@ export const EXAM_CARDS_LEC13_NEW = [
     text: [
       "Din venn Lurvik studerer to beslutningsproblemer, A og B, der han har en eksponentiell algoritme for A og en polynomisk algoritme for B. Han har vist at A ikke kan løses raskere enn eksponentielt.",
       "Lurvik har også funnet reduksjoner fra A til B og fra B til A. Hva kan du si om kjøretiden til hver av disse reduksjonene? Forklar kort.",
-      "Om vi ser på A og B som formelle språk, har Lurvik altså funnet to reduksjonsfunksjoner f og g, der x ∈ A hvis og bare hvis f(x) ∈ B, og x ∈ B hvis og bare hvis g(x) ∈ A."
+      "Om vi ser på A og B som formelle språk, har Lurvik altså funnet to reduksjonsfunksjoner f og g, der x ∈ A hvis og bare hvis f(x) ∈ B, og x ∈ B hvis og bare hvis g(x) ∈ A. I denne oppgaven kan reduksjonsfunksjonene ta mer enn polynomisk tid."
     ],
     note: "Oppgavenummer 18 er bekreftet i oppgavesettet 2024 aug. Svaralternativene er laget for kortet.",
     ownOptions: true,
     options: [
-      { t: "f må være eksponentiell, fordi en polynomisk f ville gitt en polynomisk løser for A. For g kan vi ikke si noe, fordi det finnes polynomiske reduksjoner fra B til A.", ok: true },
+      { t: "f må ta minst eksponentiell tid. En raskere f ville gitt en raskere løser for A. For g kan vi ikke si noe, fordi det finnes polynomiske reduksjoner fra B til A.", ok: true },
       { t: "Begge må være eksponentielle, fordi A og B er like vanskelige.", ok: false },
       { t: "Begge kan være polynomiske, fordi B er polynomisk.", ok: false },
       { t: "f kan være polynomisk, fordi reduksjoner alltid er raskere enn problemet de reduserer.", ok: false }
     ],
     steps: [
-      "Hvis f var polynomisk, kunne vi løse A i polynomisk tid: kjør f, og så løs B. Det har Lurvik bevist er umulig. [[green:Dermed må f være eksponentiell.]]",
+      "Hvis f tok subeksponentiell tid, ville også f(x) ha subeksponentiell lengde. Den polynomiske løseren for B på f(x) ville da gitt en subeksponentiell løser for A. [[green:Dermed må f ta minst eksponentiell tid.]]",
       "For g: B er polynomisk, så vi kan løse B og så velge en fast instans av A med riktig svar. Det gir en polynomisk reduksjon fra B til A.",
-      "Det viktige er at kjøretiden til reduksjonen ikke kan være større enn det vi allerede vet om problemene. Vi kan ikke si noe om g ut fra at f er eksponentiell."
+      "Den polynomiske konstruksjonen viser bare hva som er mulig. Kjøretiden til den konkrete funksjonen g som Lurvik fant, er ukjent."
     ],
     thinking: ["Hva ville skje om f var polynomisk? Hva ville g trengt for å være polynomisk?"],
     traps: [
       { t: "Begge eksponentielle", why: "B har en polynomisk løser. En reduksjon fra B til A trenger ikke å være eksponentiell." },
       { t: "f polynomisk fordi reduksjoner er raske", why: "En reduksjon kan være så dyr som problemet den oversetter til. Med f polynomisk ville A bli polynomisk." }
     ],
-    answer: "[[green:f må være eksponentiell. Om g vet vi ikke noe ut fra det Lurvik har vist.]]"
+    answer: "[[green:f må ta minst eksponentiell tid. Den konkrete kjøretiden til g kan vi ikke utlede.]]"
   },
   {
     id: "e23a-6", lecture: 13, theme: 3, year: 2023, term: "august 2023", oppg: 6,
@@ -185,11 +185,11 @@ export const EXAM_CARDS_LEC13_NEW = [
   }
 ];
 
-// ---------- Øving 13 (INGInious). Flervalgsspørsmål som er kortet. Løsning fra lf-13. ----------
+// ---------- Øving 13 (INGInious). Flervalgsspørsmål som er kortet. Løsning fra løsningsforslaget. ----------
 const OVING_TEMA = { 2: 3, 3: 3, 4: 3, 5: 1, 6: 4, 7: 1, 9: 1, 12: 3, 14: 2, 15: 1, 16: 4, 17: 4, 18: 2, 19: 2, 20: 3, 21: 3 };
 const ov = (oppg, title, text, options, answer, steps, extra = {}) => ({
   id: "ov13-" + oppg, lecture: 13, theme: OVING_TEMA[oppg], practice: true, multi: options.filter(o => o.ok).length > 1, ovNo: "13", oppg, year: 2026, term: "øving 13", support: false,
-  title, source: SRC_O13, text, note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget (lf-13).",
+  title, source: SRC_O13, text, note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
   options, steps, thinking: [], traps: [], answer, ...extra
 });
 
@@ -274,7 +274,7 @@ export const OVING_KORT_FOR_F13 = [
       "STAVKAPPING MED ETTERSPØRSEL. Input: en stavlengde n, og tre sekvenser med positive heltall: lengder ℓ1…ℓk, priser p1…pk og etterspørsler e1…ek. Alle lengdene er unike. Output: en sekvens s1…sm med positive heltall der Σ sj = n, som maksimerer Σi pi · min{ei, ni}, der ni er antall tall i sekvensen som er lik ℓi.",
       "Vis at problemet er NP-hardt."
     ],
-    note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er laget for kortet. Det riktige svaret er løsningsforslagets reduksjon fra det binære ryggsekkproblemet med unike verdier og vekter. Fasit er fra lf-13.",
+    note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er laget for kortet. Det riktige svaret er løsningsforslagets reduksjon fra det binære ryggsekkproblemet med unike verdier og vekter. Fasit er fra løsningsforslaget.",
     ownOptions: true,
     options: [
       { t: "Reduser fra ryggsekk med unike verdier og vekter. Sett n = W, lengdene = vektene, prisene = verdiene og etterspørslene = 1. Hver løsning kan oversettes tilbake i polynomisk tid, og verdien bevares.", ok: true },
@@ -323,18 +323,18 @@ export const OVING_KORT_FOR_F13 = [
     { t: "Vi kan alltid redusere mellom terskling og optimering.", ok: false }
   ], "[[green:Tre påstander er riktige.]] Vi kan alltid redusere fra terskling til optimering. Motsatt vei krever et begrenset verdiområde og binærsøk.", [
     "Terskling til optimering: kjør optimeringsalgoritmen og sjekk om resultatet oppfyller terskelen.",
-    "Optimering til terskling: prøv flere terskler med binærsøk. Det krever et verdiområde som ikke er eksponentielt."
+    "Optimering til terskling: prøv flere terskler med binærsøk. For heltall bruker søket logaritmisk mange spørsmål i intervallstørrelsen. Et eksponentielt stort intervall går fint når grensene har polynomisk bitlengde."
   ]),
   ov(17, "Søkeproblemer og beslutningsproblemer", ["Hvilke av følgende påstander stemmer?"], [
     { t: "Et søkeproblem kan løses i polynomisk tid hvis det tilhørende beslutningsproblemet er i P.", ok: false },
     { t: "Et søkeproblem kan aldri reduseres til et beslutningsproblem.", ok: false },
     { t: "Hvis søkeproblemet for en relasjon R kan løses i polynomisk tid, kan R verifiseres i polynomisk tid.", ok: false },
-    { t: "Et søkeproblem kan reduseres til det tilhørende beslutningsproblemet i polynomisk tid hvis beslutningsproblemet er i NPC.", ok: true },
+    { t: "For et NP-komplett beslutningsproblem kan søk etter et sertifikat for en tilhørende NP-vitnerelasjon reduseres til beslutningsproblemet i polynomisk tid.", ok: true },
     { t: "Et søkeproblem kan reduseres til det tilhørende beslutningsproblemet i polynomisk tid kun hvis beslutningsproblemet er i P.", ok: false },
     { t: "Hvis et beslutningsproblem kan løses i polynomisk tid, så har det en vitnerelasjon R som kan verifiseres i polynomisk tid.", ok: true }
-  ], "[[green:To påstander er riktige.]] Et beslutningsproblem i P har en vitnerelasjon som kan verifiseres i polynomisk tid: den ignorerer sertifikatet og løser problemet. Et søkeproblem i P trenger ikke at beslutningsproblemet er i P.", [
+  ], "[[green:To påstander er riktige.]] Et beslutningsproblem i P har en vitnerelasjon som kan verifiseres i polynomisk tid: den ignorerer sertifikatet og løser problemet. For den andre riktige påstanden bygger vi et sertifikat bit for bit.", [
     "Faktorisering: beslutningsproblemet er i P, men vi kjenner ingen polynomisk løser for søkeproblemet.",
-    "Et NPC-beslutningsproblem gir en reduksjon fra søkeproblemet til beslutningsproblemet."
+    "Spør om det finnes et gyldig sertifikat med et bestemt prefiks. Dette spørsmålet er i NP når sertifikatet er polynomisk kort og kan verifiseres i polynomisk tid. Dermed kan spørsmålet reduseres til det NP-komplette beslutningsproblemet."
   ]),
   ov(18, "P", ["Hvilke av følgende problemer vet vi at tilhører klassen P?"], [
     { t: "Finne ut om en digital krets kan gi 1 som output.", ok: false },
@@ -346,7 +346,7 @@ export const OVING_KORT_FOR_F13 = [
     { t: "Finne ut om en graf har en hamiltonsykel.", ok: false },
     { t: "Finne ut om en graf har en sti mellom to noder med lengde ≥ k.", ok: false },
     { t: "Finne ut om en boolsk 2-CNF-formel er mulig å oppfylle.", ok: true }
-  ], "[[green:Sti ≤ k og 2-CNF er i P.]] Den korteste stien finnes med BFS. 2-CNF kan avgjøres i polynomisk tid. De andre er NP-komplette, eller ikke beslutningsproblemer.", [
+  ], "[[green:Sti ≤ k og 2-CNF er i P.]] Den korteste stien finnes med BFS. 2-CNF kan avgjøres i polynomisk tid. Kretstilfredsstillelse, 3-CNF-SAT, hamiltonsykel og lang enkel sti er NP-komplette. Stoppeproblemet er uavgjørbart. Sortering og største klikk spør etter en løsning.", [
     "Med vekt 1 på alle kanter gir korteste sti antall kanter, og da kan vi sjekke mot k.",
     "Sortering er ikke et beslutningsproblem, og kan derfor ikke være i P."
   ]),
@@ -360,7 +360,7 @@ export const OVING_KORT_FOR_F13 = [
     { t: "Finne ut om et program kommer til å stoppe eller kjøre for alltid.", ok: false },
     { t: "Finne ut om en boolsk 3-CNF-formel er mulig å oppfylle.", ok: true },
     { t: "Sortere en tabell med elementer.", ok: false }
-  ], "[[green:Seks problemer er i NP.]] Ja-svar har et sertifikat som kan verifiseres. Klikk, stopp og sortering er ikke beslutningsproblemer i NP.", [
+  ], "[[green:Seks problemer er i NP.]] Ja-svar har et sertifikat som kan verifiseres. Stoppeproblemet er et uavgjørbart beslutningsproblem. Største klikk og sortering spør etter en løsning.", [
     "P ⊆ NP, så alle problemene som er i P er også i NP.",
     "Stoppeproblemet er ikke polynomisk verifiserbart. Ingen program kan avgjøre det."
   ]),

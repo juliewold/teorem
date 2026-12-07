@@ -11,7 +11,7 @@ import { SimPartition, SimQuick, SimRandQuick } from "./lec3-qsort";
 import { MstPseudo } from "../shared/felles-komponenter";
 import { RekTreeFig, MtCasesFig } from "./lec3-rectree";
 import { MK, mc, Ta, Tb, Tf, Tc, Td, Tk, Te, Tg } from "./lec3-splitt-og-hersk-farger";
-import { T3Rekurrenser, T3MasterUtvidet } from "./lec3-tema2-6";
+import { T3Rekurrenser, T3MasterUtvidet, RekursjonOgIterasjon } from "./lec3-tema2-6";
 export { MK };
 export { Eks, MSol } from "../shared/felles-losning";
 import { Eks, MSol } from "../shared/felles-losning";
@@ -612,12 +612,13 @@ export const LECTURE3 = {
             <div className="rule"><b>Styrker og svakheter:</b> {rt("$\\Theta(\\lg n)$ i verste tilfelle, mye raskere enn lineært søk på store tabeller. Svakheten er at tabellen må være sortert. Hvis ikke, må vi sortere først, og det koster $\\Theta(n\\lg n)$ med Merge-Sort.")}</div>
             <SimBisect />
             <h3>Iterativ versjon: Bisect′</h3>
-            <p>{rt("Den samme ideen kan skrives uten rekursjon. Det er vanligvis raskere, fordi vi slipper kostnaden ved funksjonskall. Korrektheten og kjøretiden er de samme.")}</p>
+            <p>{rt("Den samme ideen kan skrives uten rekursjon. Det er vanligvis raskere, fordi vi slipper kostnaden ved funksjonskall. Begge variantene bruker $\\Theta(1)$ hvis første midtsjekk treffer, og $\\Theta(\\lg n)$ i verste tilfelle.")}</p>
             <MstPseudo lines={BISECT_ITERATIVE_LINES} />
+            <RekursjonOgIterasjon />
             <Eks tittel={"Utregning: hvor mange steg bruker Bisect?"}>
             <MSol steps={[
               { h: "Rekurrensen", goal: "antall steg $T(n)$.", rows: [
-                { lab: "Hvert kall gjør én sammenligning, og halverer området: $T(n) = T(\\frac{n}{2}) + 1$", m: "T(n) = T\\!\\left(\\frac{n}{2}\\right) + 1" }
+                { lab: "Ved bom gjør hvert kall konstant arbeid og halverer området i verste tilfelle: $T(n) = T(\\frac{n}{2}) + 1$", m: "T(n) = T\\!\\left(\\frac{n}{2}\\right) + 1" }
               ]},
               { h: "Størrelsen etter k runder", goal: "størrelsen av området etter $k$ runder.", rows: [
                 { lab: "Hver runde halverer området: $n \\to \\frac{n}{2} \\to \\frac{n}{4} \\to \\ldots$", m: "\\text{størrelse etter } k \\text{ runder} = \\frac{n}{2^k}" }
@@ -988,7 +989,7 @@ export const LECTURE3 = {
               <tbody>
                 <tr><td><b>Bisect</b></td><td>{rt("sortert tabell $A$ og verdi $v$. Output: plassen til $v$, eller NIL")}</td><td>{rt("$A$ må være sortert")}</td><td>{rt("hver sammenligning halverer intervallet, og $v$ er i det som er igjen hvis den finnes")}</td><td>{rt("$\\Theta(\\lg n)$ verste tilfelle, men krever sortert input")}</td></tr>
                 <tr><td><b>Merge-Sort</b></td><td>{rt("tabell $A$ med $n$ tall. Output: $A$ sortert stigende")}</td><td>ingen</td><td>{rt("flettingen tar alltid det minste av de gjenværende, så etter flettingen er delen sortert")}</td><td>{rt("stabil, $\\Theta(n\\lg n)$ alltid, men trenger $\\Theta(n)$ hjelpeplass")}</td></tr>
-                <tr><td><b>Quicksort</b></td><td>{rt("tabell $A$ med $n$ tall. Output: $A$ sortert stigende")}</td><td>ingen</td><td>{rt("etter partisjonen står pivot på sin endelige plass, med mindre til venstre og større til høyre")}</td><td>{rt("in-place, ikke stabil, raskt i praksis, men $\\Theta(n^2)$ verste tilfelle")}</td></tr>
+                <tr><td><b>Quicksort</b></td><td>{rt("tabell $A$ med $n$ tall. Output: $A$ sortert stigende")}</td><td>ingen</td><td>{rt("etter partisjonen står pivot på sin endelige plass, med elementer mindre enn eller lik pivoten til venstre og større elementer til høyre")}</td><td>{rt("in-place, ikke stabil, raskt i praksis, men $\\Theta(n^2)$ verste tilfelle")}</td></tr>
                 <tr><td><b>Randomized-Quicksort</b></td><td>{rt("samme som Quicksort")}</td><td>{rt("uniformt tilfeldig pivot, ulike nøkler for forventningsgrensen")}</td><td>{rt("samme som Quicksort")}</td><td>{rt("forventet $\\Theta(n\\lg n)$ med ulike nøkler. Med bare like nøkler tar alle kjøringer $\\Theta(n^2)$")}</td></tr>
               </tbody>
             </table>

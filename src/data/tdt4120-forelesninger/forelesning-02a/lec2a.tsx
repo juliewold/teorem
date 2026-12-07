@@ -2,6 +2,7 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { ExamSection, RuntimeDerivation, VB, Why, rt } from "../shared/felles-komponenter";
+import { medNotasjon } from "../shared/felles-tekst";
 import { StaticArr } from "../shared/felles-algoritmevisualisering";
 import { DirectFig, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV } from "./lec2a-sim";
 import { LECTURE1_THEMES } from "../forelesning-01/lec1-temaer";
@@ -88,7 +89,7 @@ export function PseudoBlock({ title, lines }) {
     <div className="pseudo" style={{ marginBottom: 10 }} aria-label={title}>
       <div style={{ fontWeight: 800, marginBottom: 4 }}>{title}</div>
       {lines.map((t, k) => (
-        <span key={k} className="ln"><span className="num">{k + 1}</span>{t}</span>
+        <span key={k} className="ln"><span className="num">{k + 1}</span>{medNotasjon(t)}</span>
       ))}
     </div>
   );
@@ -166,7 +167,7 @@ export function D5() {
       <PseudoBlock title="DIRECT-ADDRESS-DELETE(T, x)" lines={["T[x.key] = NIL"]} />
 
       <h3>Divisjonsmetoden</h3>
-      <div className="rule"><b>Hashfunksjon:</b> {rt("$h(k) = k \\bmod m$. Velg $m$ slik at den ikke er nær en toerpotens, ellers blir bare de lave bitene brukt.")}</div>
+      <div className="rule"><b>Hashfunksjon:</b> {rt("$h(k) = k \\bmod m$. Velg gjerne et primtall $m$ som ikke ligger nær en toerpotens. Er $m=2^p$, bestemmes resten bare av de $p$ laveste bitene.")}</div>
 
       <h3>Kjeding (chaining)</h3>
       <div className="rule"><b>Kjeding:</b> {rt("hver bøtte er en lenket liste. Søk, innsetting og sletting skjer i kjeden til bøtta nøkkelen hører til. CHAINED-HASH-INSERT bruker LIST-PREPEND, så innsetting er $\\Theta(1)$.")}</div>
@@ -277,9 +278,9 @@ export function D8() {
       <div style={{ overflowX: "auto" }}><table className="tab">
         <thead><tr><th>Struktur</th><th>Søk etter nøkkel</th><th>Innsetting</th><th>Sletting</th><th>Forutsetning</th></tr></thead>
         <tbody>
-          <tr><td>Tabell, usortert</td><td>{rt("$\\Theta(n)$")}</td><td>{rt("$\\Theta(1)$ bakerst, hvis det er plass")}</td><td>{rt("$\\Theta(1)$ hvis vi har indeksen og flytter siste element hit")}</td><td>Tilgang med indeks er $\\Theta(1)$</td></tr>
+          <tr><td>Tabell, usortert</td><td>{rt("$\\Theta(n)$")}</td><td>{rt("$\\Theta(1)$ bakerst, hvis det er plass")}</td><td>{rt("$\\Theta(1)$ hvis vi har indeksen og flytter siste element hit")}</td><td>{rt("Tilgang med indeks er $\\Theta(1)$")}</td></tr>
           <tr><td>Tabell, sortert</td><td>{rt("$\\Theta(\\lg n)$ med binærsøk")}</td><td>{rt("$\\Theta(n)$, fordi elementer må flyttes")}</td><td>{rt("$\\Theta(n)$")}</td><td>Binærsøk er forelesning 3</td></tr>
-          <tr><td>Dobbelt lenket liste</td><td>{rt("$\\Theta(n)$")}</td><td>{rt("$\\Theta(1)$ først, eller etter $y$ når vi har $y$")}</td><td>{rt("$\\Theta(1)$ når vi har $x$")}</td><td>Uten søk først. Med søk etter nøkkel er det $\\Theta(n)$ til</td></tr>
+          <tr><td>Dobbelt lenket liste</td><td>{rt("$\\Theta(n)$")}</td><td>{rt("$\\Theta(1)$ først, eller etter $y$ når vi har $y$")}</td><td>{rt("$\\Theta(1)$ når vi har $x$")}</td><td>{rt("Uten søk først. Med søk etter nøkkel er det $\\Theta(n)$ til")}</td></tr>
           <tr><td>Stakk og kø</td><td>Ikke aktuelt</td><td>{rt("$\\Theta(1)$ (PUSH, ENQUEUE)")}</td><td>{rt("$\\Theta(1)$ (POP, DEQUEUE)")}</td><td>Bare toppen eller forenden er tilgjengelig</td></tr>
           <tr><td>Hashtabell med kjeding</td><td>{rt("forventet $O(1 + \\alpha)$, verste $\\Theta(n)$")}</td><td>{rt("$\\Theta(1)$ (LIST-PREPEND)")}</td><td>{rt("som søk, pluss $\\Theta(1)$ når vi har pekeren")}</td><td>Uniform hashing for forventningen</td></tr>
         </tbody>
@@ -292,8 +293,8 @@ export function D8() {
           <tr><td className="c-green"><b>Oppslag i tabell</b></td><td>{rt("$\\Theta(1)$")}</td></tr>
           <tr><td className="c-green"><b>PUSH, POP, ENQUEUE, DEQUEUE</b></td><td>{rt("$\\Theta(1)$")}</td></tr>
           <tr><td className="c-red"><b>LIST-SEARCH</b></td><td>{rt("$\\Theta(n)$")}</td></tr>
-          <tr><td className="c-green"><b>LIST-PREPEND og LIST-INSERT</b> (når vi har $y$)</td><td>{rt("$\\Theta(1)$")}</td></tr>
-          <tr><td className="c-green"><b>LIST-DELETE</b> (når vi har $x$)</td><td>{rt("$\\Theta(1)$ i dobbelt lenket liste")}</td></tr>
+          <tr><td className="c-green"><b>LIST-PREPEND og LIST-INSERT</b>{rt(" (når vi har $y$)")}</td><td>{rt("$\\Theta(1)$")}</td></tr>
+          <tr><td className="c-green"><b>LIST-DELETE</b>{rt(" (når vi har $x$)")}</td><td>{rt("$\\Theta(1)$ i dobbelt lenket liste")}</td></tr>
           <tr><td className="c-purple"><b>Hash-søk</b>, forventet</td><td>{rt("$O(1 + \\alpha)$")}</td></tr>
           <tr><td className="c-red"><b>Hash-søk</b>, verste tilfelle</td><td>{rt("$\\Theta(n)$")}</td></tr>
           <tr><td className="c-orange"><b>TABLE-INSERT</b>, amortisert</td><td>{rt("$\\Theta(1)$")}</td></tr>
@@ -305,7 +306,7 @@ export function D8() {
         <li>Lenkede lister har ikke konstant søk. Vi må gå node for node.</li>
         <li>Innsetting etter nøkkel er ikke konstant. Vi må søke først, med mindre vi har pekeren.</li>
         <li>Amortisert Θ(1) betyr ikke at hver innsetting er Θ(1). Enkelte kan koste Θ(n).</li>
-        <li>Hashing gir forventet O(1). Bare perfekt hashing gir garantert O(1) for et fast sett.</li>
+        <li>{rt("Med kjeding, uniform hashing og begrenset lastfaktor tar søk forventet $O(1)$. Perfekt hashing gir $O(1)$ i verste tilfelle for et fast sett.")}</li>
         <li>Radvis og kolonnevis lagring gir forskjellig plassering av samme matrise.</li>
       </ul>
 

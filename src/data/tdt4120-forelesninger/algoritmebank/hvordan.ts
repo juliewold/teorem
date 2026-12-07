@@ -26,8 +26,8 @@ export const HV = {
   },
   "Quicksort": {
     p: "Input er en tabell $A[1 : n]$ med tall som kan sammenlignes med $\\le$. Output er de samme tallene i stigende rekkefølge.",
-    h: "Velger en pivot, og PARTITION flytter mindre elementer til venstre og større til høyre. Pivoten står da på sin endelige plass, og de to delene sorteres rekursivt.",
-    k: "PARTITION plasserer pivoten på sin endelige plass, med mindre elementer til venstre og større til høyre. Er begge delene sortert, er hele tabellen sortert. Ett element eller en tom del er sortert fra start.",
+    h: "Velger en pivot, og PARTITION flytter elementer mindre enn eller lik pivoten til venstre og større elementer til høyre. Pivoten står da på sin endelige plass, og de to delene sorteres rekursivt.",
+    k: "PARTITION plasserer pivoten på sin endelige plass, med elementer mindre enn eller lik pivoten til venstre og større elementer til høyre. Er begge delene sortert, er hele tabellen sortert. Ett element eller en tom del er sortert fra start.",
     s: [
       "Styrke: sorterer på plass, og er ofte raskere i praksis enn Merge-Sort.",
       "Svakhet: $\\Theta(n^2)$ i verste tilfelle, for eksempel på sortert input med siste element som pivot."
@@ -73,7 +73,7 @@ export const HV = {
   },
   "Binærsøk (Bisect)": {
     p: "Input er en sortert tabell $A[1 : n]$ og et tall $v$. Output er en indeks $q$ med $A[q] = v$, eller NIL hvis $v$ ikke finnes.",
-    h: "Sammenligner midtelementet med v og fjerner den halvdelen der v ikke kan være. Gjentas til v er funnet, eller området er tomt.",
+    h: "Sammenligner midtelementet med v og fjerner den halvdelen der v ikke kan være. Gjentas til v er funnet, eller området er tomt. Bisect′ gjør det samme med en løkke i stedet for rekursjon.",
     k: "Hvis $v$ finnes, ligger den i $A[p : r]$. Initialisering: hele tabellen. Vedlikehold: vi fjerner bare en halvdel der $v$ ikke kan være. Terminering: er $p > r$, er området tomt, så $v$ finnes ikke.",
     s: [
       "Styrke: $\\Theta(\\lg n)$ i verste tilfelle, mye raskere enn lineært søk på store tabeller.",
@@ -144,7 +144,7 @@ export const HV = {
     h: "Roten ligger i $A[1]$, aktive elementer i $A[1:A.heap-size]$. For indeks $i>1$ er forelder $\\lfloor i/2\\rfloor$. Barna ligger på $2i$ og $2i+1$ hvis indeksene er aktive. Hver forelder har minst like stor nøkkel som barna.",
     k: "Insert legger til sist og bruker Increase-Key. Etter en økning kan bare kanten til forelderen bryte ordenen, så elementet stiger. Extract-Max flytter siste aktive element til roten, krymper haugen og reparerer med Max-Heapify. Maximum leser bare roten.",
     f: ["Maximum og Extract-Max krever en ikke-tom haug. Insert krever ledig kapasitet. Increase-Key forutsetter kjent tabellindeks eller et indeksoppslag i konstant tid, og en nøkkel som er minst like stor som før."],
-    s: ["En min-haug snur sammenligningene. Minimum leser roten, Extract-Min flytter siste element til roten og synker mot minste barn. Decrease-Key stiger ved behov, Insert bruker Decrease-Key, og Build-Min-Heap reparerer nedenfra.", "Gir rask tilgang til ekstremverdien. Søsken har ingen sorteringskrav, og søk etter en vilkårlig nøkkel kan kreve å se på hele haugen."]
+    s: ["Min-haugen (Build-Min-Heap, Min-Heap-Extract-Min) bruker de samme ideene med omvendt ulikhet.", "Gir rask tilgang til ekstremverdien. Søsken har ingen sorteringskrav, og søk etter en vilkårlig nøkkel kan kreve å se på hele haugen."]
   },
   "MAX-HEAPIFY": {
     p: "Gitt en tabellrepresentert haug og en aktiv indeks $i$, gjør deltreet ved $i$ om til en maks-haug med de samme elementene. Prosedyren endrer tabellen.",
@@ -190,13 +190,13 @@ export const HV = {
     p: "Gitt en graf og startnode $s$, finn alle nåbare noder og minste antall kanter $d[v]$ fra $s$. Sett avstanden til $\\infty$ for unåbare noder. Forgjengerne $\\pi$ gir et bredde-først-tre.",
     h: "Sett $d[s]=0$ og legg $s$ i FIFO-køen. Når $u$ tas ut, merk hver hvit nabo $v$ grå, sett $d[v]=d[u]+1$ og $\\pi[v]=u$, og legg $v$ bakerst. Etter nabolista blir $u$ svart.",
     k: "Køen behandler lag i økende avstand. Et oppdaget $v$ har en konkret sti på $d[v]$ kanter. Hadde en kortere sti eksistert, ville dens nest siste node blitt behandlet tidligere og oppdaget $v$ før.",
-    f: ["Gjelder korteste vei målt i antall kanter. FIFO og merking ved innsetting gjør at hver node legges i kø én gang."],
-    s: ["Gir korteste veier uten vekter. Med ulike kantvekter kan færrest kanter gi større sum av vekter. BFS fra én kilde gjennomsøker bare den nåbare delen."]
+    f: ["Gjelder korteste vei målt i antall kanter. Merkingen ved innsetting sørger for at hver nådd node legges i kø én gang."],
+    s: ["Gir korteste veier uten vekter. Med ulike kantvekter kan færrest kanter gi større sum av vekter. BFS fra én kilde gjennomsøker bare den nåbare delen. Nabolister og konstant tid per FIFO-operasjon gir lineær tid i verste fall."]
   },
   "DFS og DFS-Visit (dybde-først-søk)": {
     p: "Gitt en rettet eller urettet graf, bygg en DFS-skog og oppdagelses- og sluttider. DFS-Visit fra én hvit rot bygger ett tre over noder den kan nå gjennom hvite noder.",
     h: "DFS starter et kall for hver fortsatt hvit node. DFS-Visit setter $d[u]$ når $u$ blir grå, følger én hvit nabo om gangen og setter $f[u]$ når alle naboene er sjekket. Forelder $\\pi$ settes bare ved første oppdagelse.",
-    k: "Grå noder er på den aktive kallstakken. En etterkommer åpnes og lukkes mens forfaren venter, så intervallene er nøstet. Andre kall gir disjunkte intervaller. En hvit sti ved $d[u]$ blir utforsket før $u$ fullføres; omvendt gir trekantene til en etterkommer en slik sti, med $u$ unntatt når den allerede er blitt grå.",
+    k: "Grå noder er på den aktive kallstakken. En etterkommer åpnes og lukkes mens forfaren venter, så intervallene er nøstet. Andre kall gir disjunkte intervaller. Hvit-sti-teoremet gjelder rett før $u$ blir grå, når hele stien fra $u$ til $v$ fortsatt kan være hvit.",
     f: ["I en rettet graf: hvit nabo gir trekant, grå gir bakoverkant, og svart gir foroverkant når naboen er en etterkommer, ellers krysskant. En urettet kant klassifiseres én gang og er enten tre- eller bakoverkant."],
     s: ["Gir tidsstempler og en skog, men ingen garanti om korteste sti. Med eksplisitt stakk lagrer hver ramme noden og neste nabo. Legg en hvit nabo på toppen og sett oppdagelsestid. Når toppen har sjekket alle naboene, sett sluttid og ta den av. Fortsett fra neste nabo i rammen under."]
   },
@@ -216,7 +216,7 @@ export const HV = {
   },
   "Generell graftraversering (prioritetskø)": {
     p: "Gitt $G$, en startnode $s$ og en prioritetsregel, besøk alle noder som kan nås fra $s$. Første oppdagelse kan lagre en forgjenger og gi et traverseringstre.",
-    h: "Merk $s$ oppdaget og legg den i køen. Ta ut neste etter prioritet, undersøk naboene og merk og legg inn nye noder. Fortsett til køen er tom.",
+    h: "Merk $s$ oppdaget og legg den i køen. Ta ut neste etter prioritetsregelen (i simuleringen den med lavest prioritetstall), undersøk naboene og merk og legg inn nye noder. Fortsett til køen er tom.",
     k: "Bare nåbare noder legges i kø. Hvis en nåbar node skulle mangle ved slutt, måtte en sti til den krysse en kant fra en behandlet node til en uoppdaget node. Den kanten ble undersøkt, så det kan ikke skje.",
     f: ["Merk ved innsetting for å unngå duplikater i denne varianten. Prioriteringsregelen avgjør rekkefølgen, og eventuelle nøkkeloppdateringer kommer i tillegg."],
     s: ["FIFO gir BFS-lag. En LIFO-kø der alle naboene legges inn samtidig gir en annen rekkefølge enn rekursiv DFS i noen grafer. For eksakt DFS, behold hver nodes neste nabo på stakken. Dijkstra og Prim legger til egne regler for å oppdatere prioriteter."]
@@ -231,7 +231,7 @@ export const HV = {
   "MST-Kruskal": {
     p: "Gitt en sammenhengende, urettet, vektet graf, returner kantene i et minimalt spenntre.",
     h: "Sorter alle kantene i ikke-synkende vekt. Start med én mengde per node. For hver kant $uv$, sammenlign røttene. Er de ulike, ta kanten og slå sammen mengdene. Er de like, hopp over kanten.",
-    k: "Mengdene er komponentene dannet av valgte kanter. Når $uv$ velges, respekterer snittet rundt komponenten til $u$ de valgte kantene. En lettere kant over snittet ville blitt behandlet før. Den kunne ikke ha blitt valgt eller forkastet da: endene ligger fremdeles i ulike komponenter. Dermed er $uv$ lett over snittet og trygg.",
+    k: "Mengdene er komponentene dannet av valgte kanter. Når $uv$ velges, respekterer snittet rundt komponenten til $u$ de valgte kantene. En lettere kant over snittet ville blitt behandlet før. Den ville blitt valgt, fordi endene ligger i ulike komponenter, og da ville den vært blant de valgte kantene og krysset snittet. Det strider mot at snittet respekterer de valgte kantene. Dermed er $uv$ lett over snittet og trygg.",
     f: ["Vekter kan være like eller negative. På en usammenhengende graf gir algoritmen en minimal spennskog."],
     s: ["Kantlisten og en disjunkt-mengde-skog holder orden på flere deltrær samtidig. Til forskjell fra Prim må kantene sorteres, med mindre de allerede er i riktig rekkefølge."]
   },
@@ -240,7 +240,7 @@ export const HV = {
     h: "Alle noder starter i køen $Q$, med nøkkel $\\infty$ og forelder NIL. Sett nøkkelen til $r$ lik 0. Ta ut minste nøkkel. Gå gjennom naboene som fortsatt er i $Q$. Hvis kanten fra den nye noden veier mindre enn naboens nøkkel, oppdater nøkkel og forelder.",
     k: "Etter hver naboskann er nøkkelen til en node utenfor treet vekten av dens letteste kant inn til treet, eller $\\infty$. Minste nøkkel gir derfor en lett kant over snittet mellom treet og resten. Snittet respekterer de valgte kantene, som alle ligger inne i treet.",
     f: ["Kantvektene trenger ikke være forskjellige eller positive. Roten har forelder NIL, så den legger ikke en kant til treet."],
-    s: ["Vokser ett tre om gangen uten å sortere alle kanter. Binærhaug for nabolister og lineært søk med nabomatrise har ulike kostnader. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
+    s: ["Vokser ett tre om gangen uten å sortere alle kanter. Kjøretiden avhenger av prioritetskøen. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
   },
   "Dijkstra": {
     p: "Gitt en vektet graf, en kilde $s$ og ikke-negative kantvekter, finn avstandene fra $s$ og forgjengerne i et korteste-vei-tre.",
@@ -251,7 +251,8 @@ export const HV = {
   "Bellman-Ford": {
     p: "Gitt en rettet, vektet graf og kilde $s$, returner FALSE ved en nåbar negativ sykel. Ellers returner TRUE med avstander og forgjengere.",
     h: "Initialiser og relakser alle kanter i $V-1$ runder. Test deretter alle kanter for en mulig forbedring. En runde uten endringer kan brukes til tidlig stopp i en implementasjon.",
-    k: "Etter runde $i$ er avstanden riktig for noder med en korteste sti på høyst $i$ kanter: forgjengeren på en slik sti var riktig før runden. Uten nåbar negativ sykel holder $V-1$ kanter. På en nåbar negativ sykel er alle estimatene endelige. Hvis ingen kant kan forbedres, gir summen av ulikhetene $0\\le w(\\text{sykel})<0$, en motsigelse.",
+    k: "Etter runde $i$ er avstanden riktig for noder med en korteste sti på høyst $i$ kanter: forgjengeren på en slik sti var riktig før runden. Uten nåbar negativ sykel har hver nåbar node en korteste sti med høyst $V-1$ kanter, så etter $V-1$ runder er alle avstandene riktige. Hvis en kant fortsatt kan forbedres etter kontrollrunden, finnes en nåbar negativ sykel. Ellers gir ulikhetene $d(v)\\le d(u)+w(u,v)$ langs en sykel at $w(\\text{sykel})\\ge 0$.",
+    f: ["Kilden $s$ må være en node i grafen. En negativ sykel oppdages bare hvis den kan nås fra $s$. Grafen trenger ikke være sammenhengende. Med kantliste er kjøretiden $\\Theta(VE)$ når $E\\ge 1$; uten kanter er den $\\Theta(V)$, fordi bare initialiseringen gjenstår. Med nabolister må hver runde også besøke alle nodene, og da blir kjøretiden $O(V^2+VE)$."],
     s: ["Tåler negative vekter og oppdager nåbare negative sykler. Den oppgitte prosedyren bruker flere gjennomganger og returnerer et boolsk svar ved sykel, uten å klassifisere alle berørte noder."]
   },
   "DAG-Shortest-Paths": {
@@ -325,7 +326,7 @@ export const HV = {
   },
   "Bipartitt matching med maks-flyt": {
     p: "Gitt en bipartitt graf, finn en matching med flest mulig kanter. Hver node kan brukes høyst én gang.",
-    h: "Rett kantene fra venstre til høyre. Legg til kanter fra $s$ til venstresiden og fra høyresiden til $t$. Gi alle kanalene kapasitet 1. Finn heltallig maks-flyt og velg kantene mellom sidene som har flyt 1.",
+    h: "Rett kantene fra venstre til høyre. Legg til kanter fra $s$ til venstresiden og fra høyresiden til $t$. Gi alle kantene kapasitet 1. Finn heltallig maks-flyt og velg kantene mellom sidene som har flyt 1.",
     k: "En matching på $k$ kanter sender én enhet langs hver av $k$ stier fra $s$ til $t$. Omvendt gir en heltallig flyt på $k$ akkurat $k$ par: enhetskapasitetene ved $s,t$ og flytbevaring hindrer at en node brukes to ganger. Derfor svarer en maksimal flytverdi til størst mulig matching.",
     s: ["Reduksjonen lar en generell flytalgoritme omgjøre tidligere par via bakoverkanter. Heltallsteoremet sikrer at Ford-Fulkerson gir flyt 0 eller 1, slik at parene kan leses ut direkte."]
   },
@@ -336,7 +337,7 @@ export const HV = {
     f: ["Prisene er faste og summeres uten kuttekostnad."],
     s: ["Beregner samme lengde flere ganger. Lengde 2 nås for eksempel fra 4 både direkte og via 3. Memoisering deler svarene."]
   },
-  "Stavkapping med memoisering (FUNC′)": {
+  "Stavkapping med memoisering (CUT-ROD′)": {
     p: "Gitt prisene $p[1:n]$ og en stav på $n$, returner den største samlede prisen for en full oppdeling av staven.",
     h: "Bruk samme rekurrens som CUT-ROD. Slå opp lengden før løkka. Beregn og lagre maksimum ved bom. Lengde 0 returnerer 0.",
     k: "Alle rekursive kall har mindre lengde. Et svar lagres først etter at alle første biter er vurdert, så et oppslag gir samme optimale verdi som rekursjonen.",
@@ -371,19 +372,19 @@ export const HV = {
     f: ["Pilene må være beregnet for de samme sekvensene, med et optimalt valg i hver celle."],
     s: ["Henter én optimal sekvens fra tabellen uten å fylle den på nytt. Ulike valg ved lik verdi kan gi ulike optimale sekvenser."]
   },
-  "0-1 ryggsekk (Knapsack)": {
+  "0-1 ryggsekk (Knapsack′)": {
     p: "Gitt $n$ gjenstander med positive heltallsvekter og verdier, og positiv heltallskapasitet $W$, finn maksimal verdi for en delmengde med totalvekt høyst $W$. Knapsack′ returnerer verdien $K[n,W]$.",
     h: "$K[i,j]$ er beste verdi med de $i$ første og kapasitet $j$. Rad 0 er null. Uten gjenstand $i$ bruker du $K[i-1,j]$. Hvis den får plass, prøv også $v_i+K[i-1,j-w_i]$. Fyll radvis og behold maksimum.",
     k: "Enhver løsning tar med gjenstand $i$ eller utelater den. I begge tilfeller må resten være optimal for gjenværende kapasitet. Begge oppslag bruker forrige rad, så en gjenstand kan bare brukes én gang.",
     s: ["I eksemplet gir $K[2,5]=\\max(3,4+3)=7$; gjenstandene 1 og 2 får plass sammen.", "Bruker $\\Theta(nW)$ tabellplass for å gjøre alle delinstanser tilgjengelige. Tiden er pseudopolynomisk fordi $W$ kan være eksponentiell i sin bitlengde."]
   },
-  "Knapsack (rekursiv)": {
+  "Knapsack(n, W), rekursiv": {
     p: "Gitt positive heltallsvekter og verdier og kapasitet $W$, returner maksimal verdi for de $i$ første gjenstandene innenfor kapasiteten.",
     h: "Uten gjenstander er verdien 0. Prøv å utelate den siste. Hvis den får plass, prøv også å ta den med, trekk vekten fra kapasiteten og legg verdien til svaret for resten.",
     k: "Ta med og utelat dekker alle lovlige valg. Begge rekursive kall fjerner den siste gjenstanden fra videre vurdering, og en bedre rest ville gitt en bedre total.",
     s: ["Når flere valg når samme par $(i,j)$ kan svaret lagres. Memoisering beregner bare nådde par. Knapsack′ fyller hele tabellen."]
   },
-  "Hent ut gjenstandene (0-1 ryggsekk)": {
+  "Hent ut gjenstandene (HENT-UT)": {
     p: "Gitt en ferdig optimal verditabell $K$, vektene og kapasiteten, finn en delmengde som oppnår $K[n,W]$.",
     h: "Start ved $(n,W)$. Ved lik verdi som i cellen over kan gjenstanden utelates. Ellers ta den, trekk vekten fra kapasiteten og gå til forrige rad. I figuren går vi $(3,5)\\to(2,5)\\to(1,2)\\to(0,0)$.",
     k: "Ved lik verdi finnes en optimal løsning uten gjenstanden. Ved ulik verdi er med-valget bedre, og resten har verdien i den gjenværende kapasiteten på forrige rad.",
@@ -433,9 +434,9 @@ export const HV = {
   },
   "Søk vha. beslutning (FIND-PATH)": {
     p: "Gitt graf, start og mål, finn en sti eller meld at det ikke finnes noen. Terskelvarianten spør om det finnes en sti innenfor en gitt lengde.",
-    h: "En funnet sti svarer ja på tilhørende beslutningsspørsmål. For å bygge en sti fra beslutning, velg en nabo som fortsatt kan nå målet, og fjern nodene som allerede er brukt. Stopp ved målet. For korteste uvektede sti kan tersklene $0,\\ldots,V-1$ prøves.",
-    k: "Et positivt fullføringssvar bevarer muligheten til å nå målet etter neste valg. Fjerning av brukte noder hindrer gjentakelser. For begrenset lengde må fullføringsspørsmålet også bruke gjenværende budsjett.",
-    f: ["Lysarkenes TODO-linjer er skisser. En polynomisk reduksjon teller kall og eget arbeid, selv når beslutningsprosedyren ikke er kjent å være polynomisk."]
+    h: "En funnet sti svarer ja på tilhørende beslutningsspørsmål. For å bygge en sti fra beslutning, velg en nabo som fortsatt kan nå målet, og fjern nodene som allerede er brukt. Stopp ved målet. For korteste uvektede sti kan tersklene $0,\\ldots,V-1$ prøves. Motsatt vei er enklere: et søkeprogram svarer også ja eller nei. Optimal verdi kan finnes med terskelspørsmål, for eksempel ved binærsøk.",
+    k: "Et positivt fullføringssvar bevarer muligheten til å nå målet etter neste valg. Det rekursive kallet søker i $G-s$, grafen uten $s$ og kantene til og fra den, så ingen node brukes to ganger. Uten dette kan rekursjonen gå i ring: har vi kantene $s\\to a$, $a\\to s$ og $s\\to t$, og prøver $a$ først, kan $a$ nå $t$ bare via $s$, og vi går $s,a,s,a,\\ldots$ Testen $s=t$ stopper rekursjonen. Lysark 178 utelater både $G-s$ og denne testen, så her følger vi pensumheftet (B.2). For begrenset lengde må fullføringsspørsmålet også bruke gjenværende budsjett.",
+    f: ["Pseudokoden kaller beslutningsprosedyren som en subrutine. Kjøretiden er antall kall ganger tiden per kall, pluss eget arbeid i reduksjonen. Reduksjonen sier ikke noe om hvor raskt beslutningsproblemet kan løses."]
   },
   "VERIFY-SHORT-PATH": {
     p: "Gitt en graf, noder $u,v$, en grense $k$ og et ikke-tomt sertifikat med $n$ noder, avgjør om det beskriver en rute fra $u$ til $v$ med høyst $k$ kanter.",

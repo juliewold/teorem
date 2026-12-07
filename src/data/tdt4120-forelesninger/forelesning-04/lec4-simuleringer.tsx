@@ -15,11 +15,8 @@ const RS_HEADER = (
   <CallHeader
     call="RS(A, [[p:1]], [[r:5]], [[i:4]])"
     rows={[
-      "Input [[A:A]] = [5, 2, 4, 1, 3]. [[i:i = 4]] betyr at vi vil ha det 4. minste tallet, altså det som ville stått på plass 4 i sortert rekkefølge.",
-      "[[p:p = 1]] og [[r:r = 5]] betyr at vi søker i A[1..5], altså hele arrayet. Hvert kall jobber med A[p..r].",
-      "Partisjon som i Quicksort: tall ≤ pivot x havner til venstre, tall > x til høyre. Pivot får plassen q.",
+      "Input [[A:A]] = [5, 2, 4, 1, 3]. [[i:i = 4]]: det 4. minste tallet. [[p:p = 1]] og [[r:r = 5]] avgrenser A[p..r].",
     ]}
-    idea="Del rundt en pivot. Svaret er enten pivot, eller det ligger i én av sidene. Den andre siden kastes."
     returns="4, verdien i A som er det 4. minste tallet"
   />
 );
@@ -34,11 +31,8 @@ const CS_HEADER = (
   <CallHeader
     call="COUNTING-SORT(A, [[n:6]], [[k:3]])"
     rows={[
-      "Input [[A:A]] = [2, 0, 2, 3, 0, 1]: [[n:n = 6]] tall med verdier fra 0 til [[k:k = 3]].",
-      "[[C:C]][v] teller hvor mange ganger v finnes. Etter summeringen er [[C:C]][v] antall tall ≤ v.",
-      "′ merker like verdier, så vi ser hvilken som kom først i A.",
+      "Input [[A:A]] = [2, 0, 2, 3, 0, 1], [[n:n = 6]] tall med verdier fra 0 til [[k:k = 3]]. [[C:C]][v] er antall tall ≤ v etter summeringen. ′ merker like verdier.",
     ]}
-    idea="Tell hvor mange av hver verdi som finnes, legg sammen tallene i C, og plasser hvert tall i B baklengs."
     returns="B = ⟨0, 0′, 1, 2, 2′, 3⟩"
   />
 );
@@ -52,11 +46,9 @@ const RX_HEADER = (ret, extra) => (
   <CallHeader
     call="RADIX-SORT(A, [[n:4]], [[d:3]])"
     rows={[
-      "Input [[A:A]] = [457, 329, 451, 839]: fire tall med tre siffer, [[d:d = 3]].",
-      "[[i:i]] er sifferet vi sorterer på: 1 = enere, 2 = tiere, 3 = hundrere.",
+      "Input [[A:A]] = [457, 329, 451, 839], [[d:d = 3]] siffer. [[i:i]] er sifferet vi sorterer på: 1 = enere, 2 = tiere, 3 = hundrere.",
       extra,
     ]}
-    idea="Sorter ett siffer om gangen, fra det minst viktige til det mest viktige."
     returns={ret}
   />
 );
@@ -86,11 +78,8 @@ const BK_HEADER = (
   <CallHeader
     call="BUCKET-SORT(A, [[n:5]])"
     rows={[
-      "Input [[A:A]] = [0.78, 0.17, 0.39, 0.26, 0.72]: [[n:n = 5]] tall i intervallet [0, 1).",
-      "[[B:B]][0] … [[B:B]][4] er bøtter. Hver bøtte dekker et område på 0,2.",
-      "Med uavhengige, uniforme trekk får hver bøtte i snitt ett tall.",
+      "Input [[A:A]] = [0.78, 0.17, 0.39, 0.26, 0.72], [[n:n = 5]] tall. [[B:B]][0] … [[B:B]][4] er bøtter, hver for et område på 0,2.",
     ]}
-    idea="Fordel tallene i bøtter etter verdi, sorter hver bøtte, og les ut bøttene i rekkefølge."
     returns="⟨0.17, 0.26, 0.39, 0.72, 0.78⟩"
   />
 );

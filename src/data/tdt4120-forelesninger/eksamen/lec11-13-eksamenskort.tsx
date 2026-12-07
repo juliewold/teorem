@@ -1,40 +1,41 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_23D, SRC_24D } from "./lec1-eksamenskort";
+import { medTemaNummer11 } from "./lec11-kort";
 
 // Eksamenskort for forelesning 11, 12 og 13 fra eksamen 9. desember 2024.
 // Oppgavetekst og fasit er hentet fra 2024.des.tdt4120 (oppgave og løsningsforslag, Drive).
 // Svaralternativene er laget for kortet (ikke hentet fra eksamen), derfor står note på hvert kort.
 
-export const EXAM_CARDS_PART_7 = [
+const EXAM_CARDS_PART_7_KILDE = [
   {
     id: "e24d-18", lecture: 11, theme: 3, year: 2024, term: "9. desember 2024", oppg: 18,
     title: "Floyd-Warshall for de m korteste stiene", source: SRC_24D,
     text: [
       "Hvordan vil du modifisere Floyd-Warshall for å finne de m korteste stiene mellom alle par med noder, heller enn bare den korteste? Du kan anta at m er en liten konstant.",
       "Det holder at du finner lengdene til de m korteste stiene. Du trenger altså ikke finne de faktiske stiene.",
-      "Merk: Det er ikke snakk om m stier med samme minimale lengde. Vi er ute etter de m første når stiene sorteres etter lengde."
+      "Merk: Vi tar de m første når stiene sorteres etter lengde. Stiene kan inneholde sykler."
     ],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Oppgavetekst og løsningsforslag er hentet fra eksamen 9. desember 2024.",
+    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Fasiten bruker den samme ideen: en liste med m verdier per par.",
     ownOptions: true,
     options: [
-      { t: "Ta vare på en mengde d_ij av de m minste lengdene for hvert par. For hver k blir d_ij de m minste verdiene av d_ij og alle summene x + y der x ∈ d_ik og y ∈ d_kj.", ok: true },
+      { t: "Ta vare på en liste d_ij av de m minste lengdene for hvert par. For hver k blir d_ij de m minste verdiene av d_ij og alle summene x + y der x ∈ d_ik og y ∈ d_kj.", ok: true },
       { t: "Kjør Floyd-Warshall m ganger, og fjern den korteste stien hver gang.", ok: false },
       { t: "Multipliser avstandsmatrisen med seg selv m ganger.", ok: false },
       { t: "Legg til m kanter med vekt 0 i grafen, og kjør Floyd-Warshall én gang.", ok: false }
     ],
     steps: [
-      "Start med d_ij = {w_ij, ∞, …, ∞}, med m verdier. Den ene verdien er kantvekten, og de andre er ∞.",
-      "En av de m korteste veiene fra i til j som bruker mellomnoder 1 til k, bruker enten ikke k, eller den består av en av de m korteste veiene fra i til k og en av de m korteste fra k til j. Ellers kunne vi ha forbedret løsningen.",
-      "Derfor er d_ij etter iterasjon k de m minste verdiene i mengden d_ij ∪ {x + y : x ∈ d_ik, y ∈ d_kj}.",
+      "Start med listen {w_ij, ∞, …, ∞} for hvert par, altså kantvekten først og ellers ∞.",
+      "En av de m korteste stiene fra i til j som bruker mellomnoder 1 til k, bruker enten ikke k, eller den består av en av de m korteste stiene fra i til k og en av de m korteste fra k til j. Ellers kunne vi ha forbedret løsningen.",
+      "Derfor er d_ij etter runde k de m minste verdiene i d_ij og alle summene x + y der x ∈ d_ik og y ∈ d_kj. Stiene kan ha sykler, så forgjengerpekere holder ikke her.",
       "Med m konstant blir det en konstant mengde summer per celle, så kjøretiden er fortsatt Θ(n³)."
     ],
     thinking: ["Hvor mange verdier må vi ta vare på for hvert par, for at den m-te korteste stien skal være med?"],
     traps: [
       { t: "Bare én verdi", why: "Med bare én verdi per par får vi bare den korteste. Den nest korteste kan gå via en annen mellomnode." },
-      { t: "Forgjengerpekere", why: "Stiene kan gå innom samme node flere ganger. Da fungerer ikke vanlige forgjengerpekere, og oppgaven spør heller ikke etter stiene." }
+      { t: "Forgjengerpekere", why: "Én forgjenger per node rekonstruerer én korteste sti. Med flere lengder og sykler gir pekerne ikke stiene, og kortet trenger bare lengdene." }
     ],
-    answer: "[[green:Ta vare på de m korteste lengdene for hvert par. For hver k blir d_ij de m minste verdiene av d_ij og {x + y : x ∈ d_ik, y ∈ d_kj}.]]"
+    answer: "[[green:Ta vare på de m korteste lengdene for hvert par. For hver k blir d_ij de m minste verdiene av d_ij og alle parsummer fra listene d_ik og d_kj, med én verdi per sti.]]"
   },
   {
     id: "e24d-19", lecture: 12, theme: 6, year: 2024, term: "9. desember 2024", oppg: 19,
@@ -43,7 +44,7 @@ export const EXAM_CARDS_PART_7 = [
       "Du har et flytnett G = (V, E) uten kilde og sluk. Hver kant (u, v) har en kapasitet og i tillegg en nedre grense b(u, v). I stedet for f(u, v) ≥ 0 krever vi f(u, v) ≥ b(u, v), og flyt inn er lik flyt ut i alle noder. Det kalles en sirkulasjon.",
       "Hvordan kan du redusere dette til et vanlig flytproblem? Forklar kort."
     ],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Sirkulasjon med nedre grenser er utenfor pensum 2026 (ikke i forelesning 1–13 eller D kap. 24). Kortet er ekstra øving og er ikke med i forelesningen.",
     ownOptions: true,
     options: [
       { t: "Sett f′(u, v) = f(u, v) − b(u, v), legg til superkilde s og supersluk t med kanter som tar hensyn til b, og løs maks-flyt. Fyller kantene fra s, finnes en sirkulasjon.", ok: true },
@@ -119,4 +120,6 @@ export const EXAM_CARDS_PART_7 = [
     answer: "[[green:En modifisert Floyd-Warshall med to matriser, a for odde og b for partall. Odde sykel finnes hvis a[i][i] = 1 for noen i.]]"
   }
 ];
+
+export const EXAM_CARDS_PART_7 = EXAM_CARDS_PART_7_KILDE.map(medTemaNummer11);
 

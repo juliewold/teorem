@@ -31,7 +31,7 @@ export function RaskesteVeiFig() {
   const nodes = RV.V.map(n => ({ id: n, x: RV.pos[n][0], y: RV.pos[n][1], st: n === "s" ? "b" : "w" }));
   const edges = RV.E.map(([a, b, w]) => ({ u: a, v: b, w, kind: best.has(a + ">" + b) ? "cur" : "plain" }));
   return (
-    <Box title="Raskeste vei fra s til t. Den gule veien har lavest total vekt, 2 + 1 + 5 = 8.">
+    <Box title="Raskeste vei fra s til t. Den tykke veien har lavest total vekt, 2 + 1 + 5 = 8.">
       <G10 nodes={nodes} edges={edges} W={340} H={270} showD={false} showPi={false} uid="rv10" />
       <div className="small" style={{ textAlign: "center", marginTop: 4 }}>{rtc("s → a → t: 4 + 5 = 9 · s → b → a → t: 2 + 1 + 5 = 8")}</div>
     </Box>
@@ -69,8 +69,8 @@ export function KorresTreFig() {
   const nodes = GRAPH_DJ.V.map(n => ({ id: n, x: GRAPH_DJ.pos[n][0], y: GRAPH_DJ.pos[n][1], st: "b", d: f.d[n], pi: f.pi[n] }));
   const edges = GRAPH_DJ.E.map(([a, b, w]) => ({ u: a, v: b, w, kind: f.pi[b] === a ? "tree" : "plain" }));
   return (
-    <Box title="Korteste-vei-tre fra s på graf C. Brune piler er π-pilene. Tallet er d, avstanden fra s.">
-      <G10 nodes={nodes} edges={edges} W={GRAPH_DJ.W} H={GRAPH_DJ.H} uid="tree10" />
+    <Box title="Korteste-vei-tre fra s på graf C. De brune kantene viser forgjengerne. Tallet er d, avstanden fra s.">
+      <G10 nodes={nodes} edges={edges} W={GRAPH_DJ.W} H={GRAPH_DJ.H} uid="tree10" showPi={false} />
     </Box>
   );
 }
@@ -103,9 +103,9 @@ export function DpKoblingFig() {
 // En sti med fire kanter fra s gjør at den siste noden først er riktig etter runde 4.
 export function BfRundeFig() {
   const names = ["s", "a", "b", "c", "d"];
-  const W = 340, H = 150, xs = [40, 100, 160, 220, 280];
+  const W = 340, H = 116, xs = [40, 100, 160, 220, 280];
   return (
-    <Box title="En sti med fire kanter fra s. Etter hver runde er én node til riktig." maxW={380}>
+    <Box title="Med kantene lest fra høyre mot venstre når estimatet én node lenger per runde." maxW={380}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 420, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="Kjede av fem noder">
         <defs>
           <marker id="bfr10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
@@ -119,10 +119,9 @@ export function BfRundeFig() {
           <g key={n}>
             <circle cx={xs[i]} cy={60} r={20} strokeWidth="2.5" style={{ fill: "var(--surface)", stroke: "var(--fg)" }} />
             <text x={xs[i]} y={60} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="900" style={{ fill: "var(--fg)" }}>{n}</text>
-            <text x={xs[i]} y={100} textAnchor="middle" fontSize="13" fontWeight="800" style={{ fill: "var(--muted)" }}>{"runde " + i}</text>
+            <text x={xs[i]} y={100} textAnchor="middle" fontSize="13" fontWeight="800" style={{ fill: "var(--muted)" }}>{i === 0 ? "start" : "runde " + i}</text>
           </g>
         ))}
-        <text x={W / 2} y={135} textAnchor="middle" fontSize="13" fontWeight="800" style={{ fill: "var(--fg)" }}>{"Node med i kanter fra s er riktig etter runde i. Ett steg per runde."}</text>
       </svg>
     </Box>
   );

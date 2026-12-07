@@ -206,6 +206,7 @@ function Topics({ lectureId, themeId, storage, resume }: { lectureId?: string; t
 
 type ExamSet = ReturnType<typeof getBank>["exams"][number];
 const coverage = (exam: ExamSet) => {
+  if (exam.coverage === "curriculum") return "Utvalg etter 2026-pensum";
   if (exam.coverage === "complete") return "Komplett eksamenssett";
   if (exam.coverage === "partial") return "Ufullstendig eksamenssett";
   return "Fullstendighet ikke bekreftet";
@@ -232,7 +233,7 @@ function Exams({ storage }: { storage: BankStorage }) {
                   <Mastery cards={exam.cards} />
                   <span className={`small ${exam.coverage === "complete" ? "muted" : "exam-bank-coverage"}`}>{coverage(exam)}</span>
                   <div className="exam-bank-set-actions">
-                    <Link className="navbtn exam-bank-action" state={state} to={to(`/eksamen/${exam.id}`)}>Start eksamen</Link>
+                    <Link className="navbtn exam-bank-action" state={state} to={to(`/eksamen/${exam.id}`)}>Øv på eksamen</Link>
                     {position && position !== exam.cards[0].id && exam.cards.some(card => card.id === position) && (
                       <Link state={state} to={to(`/eksamen/${exam.id}/${position}`)}>Fortsett eksamen</Link>
                     )}
@@ -342,13 +343,14 @@ function TaskView({ title, cards, active, prefix, back, exam, onFinish }: {
 
 function Practice({ sessionId, active, storage }: { sessionId: string; active?: string; storage: BankStorage }) {
   const session = useMemo(() => storage.session(sessionId), [storage, sessionId]);
-  const { byId, lectures } = getBank();
+  const { all, lectures } = getBank();
   const lectureCards = lectures.find(lecture => lecture.id === session?.lectureId)?.cards;
   const cards = session?.ids.flatMap(id => {
-    const entry = lectureCards?.find(card => card.id === id) ?? byId.get(id);
+    const entry = lectureCards?.find(card => card.id === id) ?? all.find(card => card.id === id);
     return entry ? [entry] : [];
   }) ?? [];
-  const current = active ?? session?.current;
+  const preferred = active ?? session?.current;
+  const current = cards.find(card => card.id === preferred)?.id ?? cards[0]?.id;
   useEffect(() => {
     if (session && current && session.ids.includes(current)) {
       storage.saveSession(sessionId, { ...session, current });
@@ -362,7 +364,7 @@ function Practice({ sessionId, active, storage }: { sessionId: string; active?: 
 }
 
 function ExamSession({ exam, active, storage }: { exam: ExamSet; active?: string; storage: BankStorage }) {
-  const current = active ?? exam.cards[0].id;
+  const current = exam.cards.find(card => card.id === active)?.id ?? exam.cards[0].id;
   useEffect(() => {
     if (exam.cards.some(card => card.id === current)) storage.saveExamPosition(exam.id, current);
   }, [exam, current, storage]);

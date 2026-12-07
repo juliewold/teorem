@@ -20,10 +20,14 @@ function Svg({ children, label }) {
   );
 }
 function Tx({ x, y, t, c, size = 10, w = 600, anchor = "start" }) {
-  // Lange tekster krymper litt, så de ikke går utenfor kortet.
+  // Stilarket setter skriftstørrelsen til 13px og overstyrer fontSize. Tekster som da ikke får plass fra x til kanten,
+  // krympes med inline stil. Er ikke det nok, presses de sammen. Korte tekster vises som før.
   const str = String(t);
-  const fs = Math.max(8, Math.min(size, 420 / Math.max(1, str.length)));
-  return <text x={x} y={y} fontSize={fs} fontWeight={w} textAnchor={anchor} style={{ fill: c || "var(--fg)" }}>{t}</text>;
+  const plass = (anchor === "middle" ? 2 * Math.min(x, W - x) : anchor === "end" ? x : W - x) - 3;
+  const em = Math.max(1, str.length) * (w >= 600 ? 0.57 : 0.52);
+  const forLang = em * 13 > plass;
+  const fs = Math.max(8.5, plass / em);
+  return <text x={x} y={y} fontSize={size} fontWeight={w} textAnchor={anchor} textLength={forLang && em * fs > plass + 0.5 ? plass : undefined} lengthAdjust="spacingAndGlyphs" style={{ fill: c || "var(--fg)", fontSize: forLang ? Math.min(13, fs) : undefined }}>{t}</text>;
 }
 function Box({ x, y, s = 22, v, c, dim, cross, lab, labC, fs = 11 }) {
   return (
@@ -276,7 +280,7 @@ const P = {
     <Svg label="Traversering med prioritetskø">
       <Net nodes={{ A: [30, 56, "A", C.hl, "p=0"], B: [96, 22, "B", C.a, "p=3"], C: [96, 90, "C", C.a, "p=1"], D: [166, 22, "D", C.mu, "p=4"], E: [166, 90, "E", C.mu, "p=2"] }}
         edges={[["A", "B"], ["A", "C"], ["A", "E"], ["B", "C"], ["C", "D"]]} r={10} fs={9} />
-      <Tx x={4} y={108} t="lavest prioritet tas ut først, ikke den eldste" c={C.mu} size={9} />
+      <Tx x={4} y={108} t="lavest prioritetstall tas ut først, ikke den eldste" c={C.mu} size={9} />
     </Svg>
   ),
   "Topological-Sort": () => (
@@ -418,7 +422,7 @@ const P = {
       <Tx x={4} y={108} t="gult: delinstansen regnes flere ganger" c={C.am} size={9} />
     </Svg>
   ),
-  "Stavkapping med memoisering (FUNC′)": () => (
+  "Stavkapping med memoisering (CUT-ROD′)": () => (
     <Svg label="Memoisering: cache for stavlengder">
       <Tx x={6} y={24} t="lengde j" c={C.mu} size={10} />
       <Arr x={6} y={30} vals={["0", "1", "5", "8", "10"]} s={34} gap={4} m={{ 2: C.am }} lab={{ 2: "slått opp" }} />
@@ -456,7 +460,7 @@ const P = {
       <Tx x={4} y={108} t="diagonal: tegnet er med · opp/venstre: dropp" c={C.mu} size={8} w={400} />
     </Svg>
   ),
-  "0-1 ryggsekk (Knapsack)": () => (
+  "0-1 ryggsekk (Knapsack′)": () => (
     <Svg label="Ryggsekktabell">
       <Grid x={34} y={6} cw={30} ch={20} rows={[["0", "0", "0", "0", "0", "0"], ["0", "1", "1", "1", "1", "1"], ["0", "1", "1", "4", "5", "5"], ["0", "1", "1", "4", "5", "6"]]} m={{ "3,5": C.hl }} />
       <Tx x={4} y={100} t="K[i, j]: beste verdi med i gjenstander" c={C.mu} size={8} w={400} />

@@ -150,7 +150,7 @@ export function DefinisjonerTabell() {
   ];
   return (
     <div>
-      <p className="small muted" style={{ margin: "0 0 6px" }}>Likhetstegnet i $f(n) = O(g(n))$ betyr «er med i mengden». Slik skriver CLRS også.</p>
+      <p className="small muted" style={{ margin: "0 0 6px" }}>{rt("Likhetstegnet i $f(n) = O(g(n))$ betyr «er med i mengden». Slik skriver CLRS også.")}</p>
       <table className="tab">
         <thead><tr><th>Notasjon</th><th>Definisjon</th><th>Hva betyr det?</th></tr></thead>
         <tbody>

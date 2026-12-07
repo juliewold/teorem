@@ -18,7 +18,7 @@
 | 4 LCS | Lengre eksempel fotfeste og tresteg, rekurrensen, tabellen, utskrift. Mindre eksempel ABC og ACB |
 | 5 0-1 ryggsekk | Problemet, valget for én gjenstand, tabellen K, utvelging, kjøretid og bit |
 | 6 Øving 6 | Oppgavene 2–19 fra øving 6 |
-| 7 Eksamensrepetisjon | Begreper, algoritmer og fremgangsmåte |
+| 7 Eksamensrepetisjon | F1–F9 og Z-mål som tabeller, begreper, algoritmer med kjøretid og utskrift, og feil |
 
 **Pensumstatus**
 
@@ -60,19 +60,19 @@ Kortet `e24a-9` (2024 aug. 9) hører til forelesning 13. Det vises ikke i forele
 - Trappen i tema 3 er ikke fra lysarkene. Den er beholdt som intuisjon for overlapp og memoisering.
 - Z4 (korrekthetsbevis) er tekst, uten egen figur.
 - Øvrige lysark (blant annet 25–26, 28, 30 og de øvrige sidene av LCS) er ikke sett som bilder. De er lest som tekst.
-- «Tre mønstre» i tema 3 (segmentering, ring, splitting) er ikke kontrollert mot pensumheftet eller lysarkene.
+- «Tre mønstre» (segmentering, ring, splitting) fantes i en tidligere versjon av tema 3, men ble fjernet i a352b38. Det er ikke med i gjeldende innhold, så det trenger ingen pensumkontroll nå.
 - `src/data/curriculum/lessons/tdt4120/06.ts` og `figures06.tsx` er ikke synkronisert. Filene lastes bare av de gamle tema-sidene under `/tema`, som sendes til forelesningene for tdt4120. Filene er ikke slettet.
 - Støttelitteraturen til forelesning 2a og 2b inngår ikke i denne kontrollen.
 
 **Gjenstående visuelle kontroller**
 
-- Ikke alle steg er sett i nettleseren. Stavkapping steg 3 og 6, ryggsekk steg 4 og 5, og LCS steg 3 og 4 er sett i lys modus.
+- Ikke alle steg er sett i nettleseren. Stavkapping steg 3 og 6, ryggsekk steg 4 og 5, og LCS steg 3 og 4 er sett i lys modus. Ryggsekkfigurene (problem, ta med eller ikke, HENT-UT) er sett i lys og mørk modus etter omtegningen.
 - Mørk modus er ikke sjekket for alle steg. Høyder og overlapp er ikke målt med skript på Mac 1440 × 900 og iPad 1180 × 820 etter siste layoutendring.
 - Optimal delstruktur, overlappende delproblemer og gjenbruk av løsninger har figurer, men er ikke gjennomgått visuelt i siste runde.
-- Konsollen viser én `400`-feil ved lasting av temasiden. Årsaken er ikke undersøkt.
+- En `400`-feil ble sett tidligere ved lasting av temasiden. Den er ikke reprodusert i senere kontroll: Supabase-kallene på forsiden, oversikten og forelesningssiden svarte 200. Fremdriftslogikken for temaene brukes bare på forsiden for forelesningene, så temasidene skriver ikke fremdrift. Årsaken er ikke identifisert.
 
 **Kontroll (siste kjøring)**
 
-- `npm run build` og `npm test` (113 av 113) er grønne etter siste endring.
+- `npm run build` (inkl. `tsc -b`) og `npm test` (152 av 152) er grønne etter siste endring.
 - Lint for `forelesning-06` er rent. Hele repoet har 10 feil og 4 advarsler i filer utenfor forelesning 6 (`ContentAccess`, `SubjectBackContext`, `SubjectNavigation`, samt eldre advarsler i forelesning 1 og 3). Disse er ikke rettet.
 - Lenker: Pensumoppsummeringen («Undervist i tema N») gir gyldige temaer. Eksamensbanken viser kortene under riktig tema (6-1 til 6-7). Algoritmebanken lenker til forelesning 6.

@@ -177,3 +177,43 @@ export async function saveStudyPlanItem(
     throw error;
   }
 }
+const lectureTopicType = "lecture_topic";
+
+export async function getLectureTopicProgress(userId: string, lectureId: string) {
+  const { data, error } = await supabase
+    .from("progress")
+    .select("item_id, completed, rating")
+    .eq("user_id", userId)
+    .eq("item_type", lectureTopicType)
+    .like("item_id", `tdt4120/${lectureId}/%`);
+
+  if (error) throw error;
+  return new Map<string, Progress>(data.map(({ item_id, completed, rating }) => [
+    item_id, { completed, rating },
+  ]));
+}
+
+export async function saveLectureTopicProgress(
+  userId: string,
+  itemId: string,
+  change: Pick<Progress, "completed"> | Pick<Progress, "rating">,
+) {
+  const key = { user_id: userId, item_id: itemId, item_type: lectureTopicType };
+
+  // Update only the edited field so a change on another device keeps its value.
+  const update = () => supabase.from("progress").update(change).match(key).select("item_id").maybeSingle();
+  const updated = await update();
+  if (updated.error) throw updated.error;
+  if (updated.data) return;
+
+  const { error } = await supabase.from("progress").insert({
+    ...key, completed: false, rating: 0, ...change,
+  });
+  if (!error) return;
+  if (error.code !== "23505") throw error;
+
+  // Two devices can both attempt to create the first row.
+  const retried = await update();
+  if (retried.error) throw retried.error;
+  if (!retried.data) throw error;
+}

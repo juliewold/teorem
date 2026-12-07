@@ -3,14 +3,17 @@
 // Tallene følger lærebokens og lysarkenes eksempler, eller er valgt av meg for å vise én idé (mynter, tidslinjer).
 import * as React from "react";
 import { CL } from "../shared/felles-algoritmefigurer";
+import { chip7, txt7, liq7, TEKST_MORK } from "./lec7-farger";
+import { Sekk as Sekk6, sekkH } from "../forelesning-06/lec6-ryggsekk";
 
 const frame = { border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: "10px 12px", margin: "10px 0" };
 const rowLbl = { fontSize: 14, fontWeight: 800, marginBottom: 4 };
 
-// Mynter 1, 3 og 4. Beløpet er 6. Grådig tar 4 først, og får 3 mynter. Optimalt er 3 og 3, med 2 mynter.
+// Mynter fra Øving 7, spørsmål 18 (1, 15, 30, 45, 50, 60, 100). Beløpet er 65, og det er den minste summen der grådig tar feil.
+// Grådig tar 60 først (størst under 65), og må så ta fem 1-kroner: 6 mynter. Optimalt er 50 og 15: 2 mynter.
 export function CoinFig() {
   const coin = (v, col) => (
-    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 46, height: 46, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 900, fontSize: 18, background: "var(--surface)", fontVariantNumeric: "tabular-nums" }}>{v}</span>
+    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 46, height: 46, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 900, fontSize: 18, background: "var(--surface)" }}>{v}</span>
   );
   const row = (label, vals, col, note) => (
     <div style={{ marginBottom: 12 }}>
@@ -22,9 +25,9 @@ export function CoinFig() {
     </div>
   );
   return (
-    <div style={frame} role="img" aria-label="Mynter 1, 3 og 4 for beløpet 6">
-      {row("Grådig: største mynt først", [4, 1, 1], "#2563eb", "= 6, med 3 mynter")}
-      {row("Best: 3 og 3", [3, 3], "#16a34a", "= 6, med 2 mynter")}
+    <div style={frame} role="img" aria-label="Betal 65 kr. Grådig velger 60, 1, 1, 1, 1 og 1: seks mynter. Best er 50 og 15: to mynter.">
+      {row("Grådig: størst mynt først", [60, 1, 1, 1, 1, 1], "var(--t7-i)", "= 65 kr, med 6 mynter")}
+      {row("Best: 50 og 15", [50, 15], "var(--t7-ok)", "= 65 kr, med 2 mynter")}
     </div>
   );
 }
@@ -84,19 +87,29 @@ export function ExchangeFig() {
   );
 }
 
-// Kortest først gir én aktivitet her. Den som slutter tidligst, gir to.
+// To motseksempler mot grådige regler: kortest først, og tidligst start først. Den grådige regelen velger én aktivitet,
+// og den optimale løsningen har to. Rader med samme farge og form er samme rolle: valgt (grønn), forkastet (stiplet).
 export function ActCounterFig() {
   return (
-    <div style={frame} role="img" aria-label="Kortest først gir én aktivitet, optimalt gir to">
+    <div style={frame} role="img" aria-label="Kortest først gir én aktivitet, optimalt gir to. Tidligst start gir én aktivitet, optimalt gir to.">
       <TimeRows max={12} rows={[
         { label: "«Kortest først»: M (lengde 4) blokkerer både L og R", bars: [
-          { s: 0, f: 5, label: "L", kind: "av" },
+          { s: 0, f: 5, label: "L", kind: "bort" },
           { s: 4, f: 8, label: "M", kind: "ok" },
-          { s: 7, f: 12, label: "R", kind: "av" }
+          { s: 7, f: 12, label: "R", kind: "bort" }
         ] },
         { label: "Optimalt: L og R, som ikke overlapper", bars: [
           { s: 0, f: 5, label: "L", kind: "ok" },
           { s: 7, f: 12, label: "R", kind: "ok" }
+        ] },
+        { label: "«Tidligst start»: A (lang) blokkerer både B og C", bars: [
+          { s: 0, f: 10, label: "A", kind: "ok" },
+          { s: 1, f: 3, label: "B", kind: "bort" },
+          { s: 4, f: 6, label: "C", kind: "bort" }
+        ] },
+        { label: "Optimalt: B og C, som ikke overlapper", bars: [
+          { s: 1, f: 3, label: "B", kind: "ok" },
+          { s: 4, f: 6, label: "C", kind: "ok" }
         ] }
       ]} />
     </div>
@@ -200,5 +213,49 @@ export function AntenneFig() {
       })}
       <text x="20" y="218" style={{ fontSize: 15, fontWeight: 700, fill: "var(--muted)" }}>Største d som fungerer er 3. Binærsøk over d finner den.</text>
     </svg>
+  );
+}
+
+// Tre sekker med kapasitet 4 kg, med de samme gjenstandene som i forelesning 6 (vekter 2, 3, 4 og verdier 3, 4, 5), men med W = 4 her.
+// Sekkene er tegnet med Sekk fra forelesning 6, så de har samme håndtak, stropper og stablede gjenstander.
+// Gjenstand 2 vises under som en stripet stripe på 3 kg: 2 kg er med, og 1 kg blir igjen.
+const farge7 = (n) => chip7("g" + n).border;
+const tekst7 = (n) => txt7("g" + n);
+const etikett7 = (d) => (d.del ? [`Gj. ${d.i}`, `${d.w} av ${d.av} kg`] : [`Gj. ${d.i}`, `${d.w} kg`]);
+
+export function RyggsekkForskjellFig() {
+  const kolonner = [
+    { tittel: "0–1, grådig", deler: [{ i: 1, w: 2, av: 2 }], verdi: "3 kr", merk: ["Gjenstand 2 og 3", "får ikke plass"] },
+    { tittel: "0–1, best", deler: [{ i: 3, w: 4, av: 4 }], verdi: "5 kr", merk: ["Tar bare", "gjenstand 3"] },
+    { tittel: "Fraksjonell, grådig", deler: [{ i: 1, w: 2, av: 2 }, { i: 2, w: 2, av: 3, del: true }], verdi: "5,67 kr", merk: ["Gjenstand 2:", "2 av 3 kg"] },
+  ];
+  const SEKK_X = 34, SEKK_Y = 66, B = SEKK_Y + sekkH(4);
+  const c2 = farge7(2);
+  return (
+    <div style={frame}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 8, justifyItems: "center" }}>
+        {kolonner.map((k, ki) => (
+          <svg key={ki} viewBox="0 0 200 384" style={{ display: "block", width: "100%", maxWidth: 240, height: "auto", overflow: "visible" }} role="img" aria-label={`${k.tittel}: ${k.verdi}`}>
+            <text x={100} y="24" textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>{k.tittel}</text>
+            <Sekk6 x={SEKK_X} y={SEKK_Y} kap={4} deler={k.deler} farge={farge7} tekstFarge={tekst7} etikett={etikett7} enhetTekst=" kg" id={"rf7-" + ki} />
+            <text x={100} y={B + 62} textAnchor="middle" style={{ fontSize: 18, fontWeight: 900, fill: "var(--fg)" }}>{k.verdi}</text>
+            <text x={100} y={B + 84} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{k.merk[0]}</text>
+            <text x={100} y={B + 101} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{k.merk[1]}</text>
+          </svg>
+        ))}
+      </div>
+      <div style={{ marginTop: 12, maxWidth: 480 }}>
+        <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 6 }}>Gjenstand 2 er 3 kg og kan deles: 2 kg tas med, 1 kg blir igjen</div>
+        <div style={{ display: "flex", height: 28 }}>
+          <div style={{ flex: 2, borderRadius: "6px 0 0 6px", border: `2px solid ${c2}`, borderRight: "none", background: `repeating-linear-gradient(45deg, color-mix(in srgb, ${c2} 22%, transparent) 0 4px, ${c2} 4px 7px)` }} />
+          <div style={{ flex: 1, borderRadius: "0 6px 6px 0", border: `2px dashed ${c2}` }} />
+        </div>
+        <div style={{ display: "flex", fontSize: 13, fontWeight: 800, marginTop: 4 }}>
+          <div style={{ flex: 2, textAlign: "center" }}>2 kg med i sekken</div>
+          <div style={{ flex: 1, textAlign: "center", color: "var(--muted)" }}>1 kg igjen</div>
+        </div>
+      </div>
+      <p style={{ fontSize: 13, color: "var(--muted)", margin: "10px 0 0" }}>Sekken rommer 4 kg. Hver gjenstand er høy etter vekten sin.</p>
+    </div>
   );
 }

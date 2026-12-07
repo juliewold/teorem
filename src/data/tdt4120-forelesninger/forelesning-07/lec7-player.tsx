@@ -5,7 +5,7 @@
 import * as React from "react";
 import { Sim7 } from "./lec7-felles";
 
-export function F7Player({ title, steps, render, extra, codeLines, varDefs, intro, figH = 300, extraH = 0, explH = 96, figW = 520 }) {
+export function F7Player({ title, steps, render, extra, codeLines, varDefs, intro, figH = 300, extraH = 0, explH = 96, figW = 520, gulVariant = null }) {
   const desc = {};
   (varDefs || []).forEach(d => { desc[d.name] = d.note; });
   return (
@@ -22,6 +22,7 @@ export function F7Player({ title, steps, render, extra, codeLines, varDefs, intr
       minYellow={explH}
       desc={desc}
       intro={intro}
+      gulVariant={gulVariant}
     />
   );
 }

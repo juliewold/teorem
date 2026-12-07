@@ -22,6 +22,9 @@ export const DECODE_CODE = [
 
 export const DECODE_BITS = "101000011"; // DACB
 
+// Nøytrale brikker (ikke aktive) bruker de nøytrale tokenene i lec7.css, slik at de er mørke i mørk modus, som i Huffman-figuren.
+const NOYTRAL7 = { background: "var(--n7-bg)", border: "var(--n7-border)", color: "var(--n7-text)" };
+
 const lbl = id => (HT[id].kids ? "sum " + HT[id].f : id + " (" + HT[id].f + ")");
 
 // Geometri for treet i denne figuren. Samme tre som i Huffman, men litt tettere, med plass til bitrad og meldingsrad over.
@@ -41,7 +44,7 @@ function BitRad({ i }) {
         const c = chip7("C");
         const nu = n === i;
         const lest = n < i;
-        const t = chip7("t");
+        const t = NOYTRAL7;
         return (
           <g key={k} opacity={lest ? 0.5 : 1}>
             <rect x={x + 2} y={BIT_Y} width={BIT_W - 4} height="28" rx="6" style={{ fill: nu || lest ? c.background : t.background, stroke: nu || lest ? c.border : t.border, strokeWidth: nu ? 3.5 : 2 }} />
@@ -90,8 +93,8 @@ function Tre({ x, hot, path, node }) {
         const c = isNode ? chip7("x") : null;
         return (
           <g key={id} opacity={onPath || isNode ? 1 : 0.5}>
-            <circle data-chip={isNode ? "x" : "t"} cx={cx} cy={cy} r={R} style={{ fill: (c || chip7("t")).background, stroke: (c || chip7("t")).border }} strokeWidth={isNode ? 4 : 2} />
-            <text x={cx} y={cy + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: (c || chip7("t")).color }}>{d.f}</text>
+            <circle data-chip={isNode ? "x" : "t"} cx={cx} cy={cy} r={R} style={{ fill: (c || NOYTRAL7).background, stroke: (c || NOYTRAL7).border }} strokeWidth={isNode ? 4 : 2} />
+            <text x={cx} y={cy + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: (c || NOYTRAL7).color }}>{d.f}</text>
             {d.kids === null && <text x={cx} y={cy + R + 20} textAnchor="middle" style={{ fontSize: 17, fontWeight: 900, fill: txt7("tegn") }}>{id}</text>}
           </g>
         );

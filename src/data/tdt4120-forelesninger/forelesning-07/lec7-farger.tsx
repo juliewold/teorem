@@ -135,12 +135,18 @@ export function VarsPanel7({ vars, desc }) {
 
 // Den gule forklaringsboksen: banner (én formel- eller overskriftslinje), what (én kort forklaring) og cond (svaret).
 // Siste steg (final) starter med «Ferdig!» i grønt.
-export function YellowBox7({ st, minH = 96 }) {
+// variant "mork" (tema 3 og 4) bruker --gul7-*-variablene i lec7.css, og fargede ord bruker CSS-variablene. Resten er den delte boksen.
+export function YellowBox7({ st, minH = 96, variant = null }) {
+  // I mørk variant bruker fargede ord CSS-variablene (lysere i mørk modus), så de er lesbare på den mørke boksen.
+  const mork = variant === "mork";
+  const stil = mork
+    ? { background: "var(--gul7-bg)", border: "1px solid var(--gul7-border)", color: "var(--gul7-text)" }
+    : { ...GUL_BOKS, color: "#1c1917" };
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {st.banner && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{lt(st.banner)}</div>}
-      {st.what && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt(st.what)}</div>}
-      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>{lt(st.cond)}</div>}
+    <div aria-live="polite" className={mork ? "gul7-mork" : undefined} style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...stil, minHeight: minH, boxSizing: "border-box" }}>
+      {st.banner && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{st.final && <span style={{ color: mork ? "var(--t7-ok)" : "#166534", fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{lt(st.banner, mork)}</div>}
+      {st.what && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt(st.what, mork)}</div>}
+      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>{lt(st.cond, mork)}</div>}
     </div>
   );
 }

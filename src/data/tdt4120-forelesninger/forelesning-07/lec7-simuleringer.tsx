@@ -6,6 +6,7 @@
 import * as React from "react";
 import { Sim7 } from "./lec7-felles";
 import { chip7, txt7, liq7, TEKST_MORK } from "./lec7-farger";
+import { Sekk as Sekk6 } from "../forelesning-06/lec6-ryggsekk";
 
 export const FK_V = [32, 30, 45], FK_W = [8, 12, 15], FK_CAP = 20;
 const KG = 24; // 1 kg er 24 px i figuren, sekken er 480 px bred
@@ -39,33 +40,23 @@ function Hatch({ i }) {
   );
 }
 
-// Figuren: sekken øverst, og hver gjenstand under med full lengde (w) og det som er tatt.
+// Figuren: sekken til venstre med de stykkene som er tatt, og gjenstandene til høyre på samme kilo-skala.
+// Sekken er den samme som i forelesning 6. Brøkdelen er stripet, og det som er igjen, er stiplet.
+const SEK_ENHET = 11; // piksler per kg, i både sekken og gjenstandsradene
 export function FkView({ st }) {
-  const { taken, ord, cur, verdi, final } = st;
+  const { taken, ord, cur, verdi } = st;
   const rest = REST(taken);
-  const used = FK_CAP - rest;
-  // Segmentene i sekken, i den rekkefølgen de er tatt.
-  let x = X0;
-  const segs = [];
-  ord.forEach(i => { if (taken[i] > 0) { segs.push({ i, x, w: taken[i] * KG, part: taken[i] < FK_W[i], t: taken[i] }); x += taken[i] * KG; } });
+  const deler = ord.filter(i => taken[i] > 0).map(i => ({ i: i + 1, w: taken[i], av: FK_W[i], del: taken[i] < FK_W[i] }));
+  const etikett = d => (d.del ? [`Gj. ${d.i}`, `${d.w} av ${d.av} kg`] : [`Gj. ${d.i}`, `${d.w} kg`]);
+  const farge = n => chip7("g" + n).border;
   return (
-    <svg viewBox="0 0 520 270" width="520" height="270" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Sekken på 20 kg og gjenstandene, med det som er tatt">
+    <svg viewBox="0 0 380 380" width="380" height="380" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Sekken på 20 kg og gjenstandene, med det som er tatt">
       <defs>{[0, 1, 2].map(i => <Hatch key={i} i={i} />)}</defs>
-      <text x={X0} y="22" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Sekken: 20 kg</text>
-      <text x={500} y="22" textAnchor="end" style={{ fontSize: 15, fontWeight: 900, fill: final ? txt7("ok") : txt7("verdi") }}>verdi {kg(verdi)}</text>
-      <rect x={X0} y="32" width={FK_CAP * KG} height="38" rx="8" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-      {segs.map(s => (
-        <g key={s.i}>
-          <rect x={s.x} y="32" width={s.w} height="38" style={{ fill: s.part ? `url(#fkh${s.i})` : liq7(gRolle(s.i)), stroke: chip7(gRolle(s.i)).border, strokeWidth: 2 }} />
-          <text x={s.x + s.w / 2} y="56" textAnchor="middle" style={{ fontSize: 13, fontWeight: 900, fill: TEKST_MORK }}>{s.w > 70 ? (s.part ? `${s.t} av ${FK_W[s.i]} kg` : `gj. ${s.i + 1}`) : `${s.i + 1}`}</text>
-        </g>
-      ))}
-      {rest > 0 && <g>
-        <rect x={X0 + used * KG} y="32" width={rest * KG} height="38" rx="6" style={{ fill: "none", stroke: txt7("rest"), strokeWidth: 1.6, strokeDasharray: "5 4" }} />
-        <text x={X0 + used * KG + rest * KG / 2} y="56" textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: txt7("rest") }}>ledig {kg(rest)} kg</text>
-      </g>}
+      <text x={16} y="22" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Sekken: {FK_CAP} kg</text>
+      <text x={370} y="22" textAnchor="end" style={{ fontSize: 15, fontWeight: 900, fill: txt7("verdi") }}>verdi {kg(verdi)}</text>
+      <Sekk6 x={16} y={52} kap={FK_CAP} enhet={SEK_ENHET} deler={deler} farge={farge} tekstFarge={n => txt7("g" + n)} etikett={etikett} enhetTekst=" kg" id="fk7" />
       {ord.map((i, k) => {
-        const y0 = 96 + k * 56;
+        const y0 = 52 + k * 100, x0 = 170;
         const c = chip7(gRolle(i));
         const t = taken[i];
         const vurderes = cur === i;
@@ -73,11 +64,11 @@ export function FkView({ st }) {
         const status = vurderes ? "vurderes" : t === 0 ? "ingen plass" : t === FK_W[i] ? "tatt hel" : `tatt ${kg(t)} av ${FK_W[i]} kg`;
         return (
           <g key={i} opacity={tom ? 0.6 : 1}>
-            <text x={X0} y={y0 + 12} style={{ fontSize: 13, fontWeight: 900, fill: txt7(gRolle(i)) }}>Gjenstand {i + 1}: v = {FK_V[i]}, w = {FK_W[i]} kg, {kg(FK_V[i] / FK_W[i])} kr/kg</text>
-            {vurderes && <rect x={X0 - 6} y={y0 + 16} width={FK_W[i] * KG + 12} height="30" rx="8" style={{ fill: "none", stroke: c.border, strokeWidth: 2.5 }} />}
-            <rect x={X0} y={y0 + 20} width={FK_W[i] * KG} height="22" rx="5" style={{ fill: "var(--surface)", stroke: c.border, strokeWidth: 1.6, strokeDasharray: t === FK_W[i] ? undefined : "5 4" }} />
-            {t > 0 && <rect x={X0} y={y0 + 20} width={t * KG} height="22" rx="5" style={{ fill: t < FK_W[i] ? `url(#fkh${i})` : liq7(gRolle(i)), stroke: c.border, strokeWidth: 1.6 }} />}
-            <text x={X0 + FK_W[i] * KG + 10} y={y0 + 36} style={{ fontSize: 13, fontWeight: 800, fill: vurderes ? "var(--fg)" : t > 0 ? txt7(gRolle(i)) : "var(--muted)" }}>{status}</text>
+            <text x={x0} y={y0 + 12} style={{ fontSize: 13, fontWeight: 900, fill: txt7(gRolle(i)) }}>{`Gjenstand ${i + 1} · ${kg(FK_V[i] / FK_W[i])} kr/kg`}</text>
+            {vurderes && <rect x={x0 - 6} y={y0 + 18} width={FK_W[i] * SEK_ENHET + 12} height="30" rx="8" style={{ fill: "none", stroke: c.border, strokeWidth: 2.5 }} />}
+            <rect x={x0} y={y0 + 22} width={FK_W[i] * SEK_ENHET} height="22" rx="5" style={{ fill: "var(--surface)", stroke: c.border, strokeWidth: 1.6, strokeDasharray: t === FK_W[i] ? undefined : "5 4" }} />
+            {t > 0 && <rect x={x0} y={y0 + 22} width={t * SEK_ENHET} height="22" rx="5" style={{ fill: t < FK_W[i] ? `url(#fkh${i})` : liq7(gRolle(i)), stroke: c.border, strokeWidth: 1.6 }} />}
+            <text x={x0} y={y0 + 64} style={{ fontSize: 13, fontWeight: 800, fill: vurderes ? "var(--fg)" : t > 0 ? txt7(gRolle(i)) : "var(--muted)" }}>{status}</text>
           </g>
         );
       })}
@@ -106,7 +97,7 @@ function Tabell({ st }) {
 
 export function SimFraksjonell() {
   return (
-    <Sim7 title="Fraksjonell ryggsekk: grådig etter verdi per kilo" noCode steps={FK_STEPS} figW={520} figH={270} minYellow={96}
+    <Sim7 title="Fraksjonell ryggsekk: grådig etter verdi per kilo" noCode steps={FK_STEPS} figW={380} figH={380} minYellow={96}
       intro={"Hver gjenstand har en verdi og en vekt. Vi vil fylle sekken på 20 kg med størst mulig verdi, og vi kan ta en brøkdel av en gjenstand."}
       desc={{ rest: "ledig plass i sekken (kg)", verdi: "samlet verdi av det vi har tatt med" }}
       renderFigure={st => <FkView st={st} />}

@@ -15,7 +15,7 @@ export function C(props) { return <span className={"c-" + props.c}>{props.childr
 
 // Verdiboks: samme utseende som elementene i animasjonen (farge, kantlinje og avrunding).
 // Brukes i forklaringer, betingelser, banner og variabler.
-import { VB, TeX, rt, rtPlain, mathSplit, mathifyRoot, katexInto, innerTex, mathTexOf, MATH_SKIP, MATH_RE, VB_ROLE_BY_CLS } from "./felles-tekst";
+import { VB, TeX, rt, rtPlain, mathSplit, mathifyRoot, katexInto, innerTex, mathTexOf, MATH_SKIP, MATH_RE, VB_ROLE_BY_CLS, medNotasjon } from "./felles-tekst";
 import { VAR_CLS, VARC } from "./felles-farger";
 export { VAR_CLS, VARC };
 export { VB, TeX, rt, rtPlain, mathSplit, mathifyRoot, katexInto, innerTex, mathTexOf, MATH_SKIP, MATH_RE, VB_ROLE_BY_CLS };
@@ -102,6 +102,11 @@ export const PSEUDO_TOK = { "S.top": "v-ptr", "Q.head": "v-ptr", "Q.tail": "v-pt
 export const PSEUDO_TOK_RE = new RegExp("(?:\\b(" + Object.keys(PSEUDO_TOK).concat(["for", "to", "while", "and", "if", "else", "return", "error", "key", "A", "i", "j", "n", "m", "k", "u", "v", "Q", "s", "d", "f", "time", "w", "S", "p", "q", "r", "x", "L", "R", "C", "B", "l", "largest", "y", "z", "root"])
   .sort((x, y) => y.length - x.length).map(t => t.replace(/[.]/g, "\\.")).join("|") + ")\\b|(π))", "g");
 export function colorPseudo(text, pal) {
+  // Linjer med senket eller hevet skrift deles først, så merkene ikke vises som tegn.
+  const biter = medNotasjon(text, (tekst, key) => <React.Fragment key={key}>{colorPseudoBit(tekst, pal)}</React.Fragment>);
+  return biter;
+}
+function colorPseudoBit(text, pal) {
   if (pal) return colorPseudoPal(text, pal);
   const ci = text.indexOf("//");
   const code = ci >= 0 ? text.slice(0, ci) : text;
@@ -241,15 +246,15 @@ export function TemaPlan({ hva }) {
 export function RuntimeDerivation({ title, code, cols, rows, sums, result, lineColors }) {
   const lc = (k) => (lineColors && lineColors[String(k)] ? "c-" + lineColors[String(k)] : "");
   return (
-    <div style={{ border: "2px solid var(--line)", borderRadius: 14, padding: "10px 12px", margin: "12px 0", background: "var(--card)", fontSize: 15, lineHeight: 1.5 }}>
-      <b style={{ fontSize: 16 }}>Slik finner du kjøretiden: {title}</b>
+    <div style={{ border: "2px solid var(--line)", borderRadius: 14, padding: "10px 12px", margin: "12px 0", background: "var(--card)" }}>
+      <b>Slik finner du kjøretiden: {title}</b>
       <div className="pseudo" style={{ margin: "8px 0" }}>
         {code.map((l, k) => (
           <span key={k} className="ln"><span className={"num " + lc(l[0])} style={{ fontWeight: 800 }}>{l[0]}</span>{colorPseudo(l[1])}</span>
         ))}
       </div>
       <div style={{ overflowX: "auto" }}>
-      <table className="tab" style={{ fontSize: 14 }}>
+      <table className="tab">
         <thead><tr><th>Linje</th><th>Kode</th>{cols.map((c, k) => <th key={k}>{c}</th>)}<th>Hvorfor</th></tr></thead>
         <tbody>
           {rows.map((r, k) => (
@@ -299,6 +304,21 @@ export function SolutionBlock({ card }) {
 }
 
 // Kort med flere riktige svar: avkrysningsbokser, og svaret vises etter "Sjekk svar".
+function ExamSource({ source }) {
+  const archiveUrl = name => /^\d{4}\.(aug|nov|des)\.tdt4120\.(oppg|losn)\.no\.pdf$/.test(name)
+    ? "https://algdat.idi.ntnu.no/arkiv/" + name : undefined;
+  const questionUrl = archiveUrl(source.oppg) ?? source.oppgUrl;
+  const solutionUrl = archiveUrl(source.losn);
+  return (
+    <p className="small muted">
+      Kilde: <a href={questionUrl} target="_blank" rel="noopener noreferrer">{source.oppg}</a>
+      {" · "}Løsningsforslag: {solutionUrl
+        ? <a href={solutionUrl} target="_blank" rel="noopener noreferrer">{source.losn}</a>
+        : source.losn}
+    </p>
+  );
+}
+
 export function MultiExamCard({ card, standalone = false, className = "" }) {
   const [sel, setSel] = React.useState({});
   const [checked, setChecked] = React.useState(false);
@@ -310,8 +330,8 @@ export function MultiExamCard({ card, standalone = false, className = "" }) {
       <div className="exam-head">
         <span className="tag">{card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
         {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
-        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "var(--green)" }}>Øving, ikke eksamen</span>}
-        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + card.theme}</span>
+        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "color-mix(in srgb, var(--green) 85%, var(--fg))" }}>Øving, ikke eksamen</span>}
+        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>
       </div>
       <h2>{rt(card.title)}</h2>
       <div className="orig">
@@ -324,10 +344,7 @@ export function MultiExamCard({ card, standalone = false, className = "" }) {
           </div>
         )}
       </div>
-      <p className="small muted">
-        Kilde: <a href={src.oppgUrl} target="_blank" rel="noopener noreferrer">{src.oppg}</a>
-        {" · "}Løsningsforslag: {src.losn}
-      </p>
+      <ExamSource source={src} />
       {card.note && <p className="small muted">{rt(card.note)}</p>}
       <p><strong>Kryss av for alle svar som er riktige:</strong></p>
       <div className="opts">
@@ -398,8 +415,8 @@ export function SingleExamCard({ card, standalone = false, className = "" }) {
       <div className="exam-head">
         <span className="tag">{card.practice ? "Øving " + (card.ovNo || "2a") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
         {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
-        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "var(--green)" }}>Øving, ikke eksamen</span>}
-        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + card.theme}</span>
+        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "color-mix(in srgb, var(--green) 85%, var(--fg))" }}>Øving, ikke eksamen</span>}
+        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>
       </div>
       <h2>{rt(card.title)}</h2>
       <div className="orig">
@@ -412,10 +429,7 @@ export function SingleExamCard({ card, standalone = false, className = "" }) {
           </div>
         )}
       </div>
-      <p className="small muted">
-        Kilde: <a href={src.oppgUrl} target="_blank" rel="noopener noreferrer">{src.oppg}</a>
-        {" · "}Løsningsforslag: {src.losn}
-      </p>
+      <ExamSource source={src} />
       {card.note && <p className="small muted">{rt(card.note)}</p>}
       {card.ownOptions && <p className="small muted">Svaralternativene er laget av meg, ikke fra eksamen. Ett er riktig.</p>}
       <p><strong>Velg ett svar:</strong></p>

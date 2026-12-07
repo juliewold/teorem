@@ -1,8 +1,12 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
+import { AuthContext } from "../../context/AuthContext/AuthContext";
+import { LectureTopicProgress, LectureTopicLink } from "../../components/progress/LectureTopicProgress/LectureTopicProgress";
+import { useLectureTopicProgress } from "../../components/progress/LectureTopicProgress/useLectureTopicProgress";
 import { useLocation } from "react-router-dom";
 import { FL_BASE } from "./routes";
+import { progressKey, temaIndex, temaNummer } from "./temaNavigasjon";
 import { getLectures } from "./registry";
 import { mathifyRoot } from "./shared/felles-komponenter";
 import { ExamBank } from "./eksamen/eksamensbank";
@@ -11,7 +15,7 @@ import { OverviewPage } from "./oversikt";
 import { LaeringsmalForTema } from "./shared/laeringsmal-boks";
 import { AlgBank, AlgPage } from "./algoritmebank/algoritmebanken";
 
-import { COURSE_LECTURES } from "./lectureIndex";
+import { COURSE_LECTURES, ORDINARY_LECTURES } from "./lectureIndex";
 export { COURSE_LECTURES } from "./lectureIndex";
 
 // ---------- Forside, forelesning og oppstart ----------
@@ -69,7 +73,7 @@ function LectureCard({ lec, color, open, onToggle }) {
           <li><a href={base}>Oversikt og læringsmål</a></li>
           {themes.map(t => (
             <li key={t.id}>
-              <a href={base + "/" + t.id}>{t.numbered === false ? t.title : t.id + ". " + t.title}</a>
+              <a href={base + "/" + t.id}>{t.numbered === false ? t.title : temaNummer(t) + ". " + t.title}</a>
             </li>
           ))}
         </ul>
@@ -154,7 +158,7 @@ export function Home() {
   );
 }
 
-const readyLectures = COURSE_LECTURES.filter(lecture => lecture.ready);
+const supportLectures = COURSE_LECTURES.filter(lecture => "supporting" in lecture && lecture.ready);
 
 function LectureStep({ href, direction }: { href?: string; direction: "previous" | "next" }) {
   const previous = direction === "previous";
@@ -173,16 +177,23 @@ function LectureStep({ href, direction }: { href?: string; direction: "previous"
 }
 
 export function LectureView({ lecKey, theme }) {
+  const { user } = React.useContext(AuthContext);
+  return <LectureWithProgress key={user?.id} userId={user?.id} lecKey={lecKey} theme={theme} />;
+}
+
+function LectureWithProgress({ userId, lecKey, theme }) {
+  const topicProgress = useLectureTopicProgress(userId, lecKey);
   const L = getLectures()[lecKey];
   const T = L.themes;
   const { search } = useLocation();
+  const readyLectures = SUPPORT_NOS.includes(lecKey) ? supportLectures : ORDINARY_LECTURES;
   const lectureIndex = readyLectures.findIndex(lecture => lecture.no === lecKey);
   const previousLecture = readyLectures[lectureIndex - 1];
   const nextLecture = readyLectures[lectureIndex + 1];
   const themeLinks = React.useRef<HTMLDivElement>(null);
   const base = FL_BASE + "/f" + lecKey;
-  // theme 0 er oversiktssiden (første side); 1 og oppover er temaene.
-  const idx = theme >= 1 ? Math.min(theme, T.length) - 1 : -1;
+  // Adressen bruker tema-ID, ikke posisjon i listen. Ukjent ID (og 0) viser oversiktssiden.
+  const idx = temaIndex(T, theme);
   const cur = idx >= 0 ? T[idx] : null;
   const Comp = cur ? cur.C : null;
   React.useLayoutEffect(() => {
@@ -221,15 +232,14 @@ export function LectureView({ lecKey, theme }) {
             Oversikt
           </a>
           {T.map((t, k) => (
-            <a key={t.id} href={base + "/" + t.id} className={"chip" + (k === idx ? " on" : "")}
-              style={{ textDecoration: "none", border: "1px solid var(--line)", color: k === idx ? "var(--on-accent)" : "var(--fg)", background: k === idx ? "var(--accent)" : "var(--surface)" }}
-              aria-current={k === idx ? "page" : undefined}>
-              {t.numbered === false ? t.title : t.id + ". " + t.title}
-            </a>
+            <LectureTopicLink key={t.id} href={base + "/" + t.id} className="chip"
+              active={k === idx} progress={topicProgress.get(progressKey(t))}>
+              {t.numbered === false ? t.title : temaNummer(t) + ". " + t.title}
+            </LectureTopicLink>
           ))}
         </div>
       </div>
-      {cur && <h2 style={{ marginTop: 18 }}>{cur.numbered === false ? cur.title : `Tema ${cur.id}: ${cur.title}`}</h2>}
+      {cur && <h2 style={{ marginTop: 18 }}>{cur.numbered === false ? cur.title : `Tema ${temaNummer(cur)}: ${cur.title}`}</h2>}
       <nav className="nav-bottom nav-top" aria-label="Bla mellom temaer">
         {prevHref
           ? <a href={prevHref} className="navbtn">◀ Forrige {idx === 0 ? "(oversikt)" : "tema"}</a>
@@ -240,10 +250,14 @@ export function LectureView({ lecKey, theme }) {
       </nav>
       {cur ? (
         <div key={lecKey + "-" + idx} className="lec-body">
+          <LectureTopicProgress progress={topicProgress.get(progressKey(cur))} ready={topicProgress.ready}
+            savingCompleted={topicProgress.isSaving(progressKey(cur), "completed")}
+            savingRating={topicProgress.isSaving(progressKey(cur), "rating")} error={topicProgress.error}
+            onChange={change => void topicProgress.change(progressKey(cur), change)} />
           {cur.title !== "Eksamensrepetisjon" && <LaeringsmalForTema lecKey={lecKey} temaId={cur.id} />}
           <Comp />
         </div>
-      ) : <OverviewPage lecKey={lecKey} base={base} />}
+      ) : <OverviewPage lecKey={lecKey} base={base} getProgress={topicProgress.get} error={topicProgress.error} />}
     </div>
   );
 }

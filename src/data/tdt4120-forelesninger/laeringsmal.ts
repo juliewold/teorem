@@ -102,7 +102,7 @@ export const LAERINGSMAL_PER_FORELESNING: Record<string, Laeringsmal[]> = {
   { kode: "E6", tekst: "Vite at det finnes søketrær med garantert høyde på Θ(lg n)", temaer: [2] },
   ],
   "6": [
-  { kode: "F1", tekst: "Forstå ideen om en delinstansgraf", prio: true, temaer: [2, 3] },
+  { kode: "F1", tekst: "Forstå ideen om en delinstansgraf", prio: true, temaer: [1, 2, 3] },
   { kode: "F2", tekst: "Forstå designmetoden dynamisk programmering", prio: true, temaer: [3, 7] },
   { kode: "F3", tekst: "Forstå løsning ved memoisering (top-down)", prio: true, temaer: [2, 3] },
   { kode: "F4", tekst: "Forstå løsning ved iterasjon (bottom-up)", temaer: [2, 3] },
@@ -145,9 +145,9 @@ export const LAERINGSMAL_PER_FORELESNING: Record<string, Laeringsmal[]> = {
   { kode: "J5", tekst: "Forstå hvordan man kan representere et korteste-vei-tre", temaer: [1, 6] },
   { kode: "J6", tekst: "Forstå kant-oppdatering (edge relaxation) og Relax", prio: true, temaer: [2] },
   { kode: "J7", tekst: "Forstå ulike egenskaper ved korteste veier og oppdatering (Triangle inequality, upper-bound property, no-path property, convergence property, path-relaxation property, predecessor-subgraph property)", temaer: [2] },
-  { kode: "J8", tekst: "Forstå Bellman-Ford", temaer: [3] },
-  { kode: "J9", tekst: "Forstå Dag-Shortest-Paths", temaer: [4] },
-  { kode: "J10", tekst: "Forstå kobling mellom Dag-Shortest-Paths og dynamisk programmering", prio: true, temaer: [4] },
+  { kode: "J8", tekst: "Forstå Bellman-Ford", temaer: [4] },
+  { kode: "J9", tekst: "Forstå Dag-Shortest-Paths", temaer: [3] },
+  { kode: "J10", tekst: "Forstå kobling mellom Dag-Shortest-Paths og dynamisk programmering", prio: true, temaer: [3] },
   { kode: "J11", tekst: "Forstå Dijkstra, inkl. kjøretid med Fibonacci-haug", merk: "Det forventes ikke at dere skal vite hvordan Fibonacci-hauger fungerer.", temaer: [5, 6] },
   ],
   "11": [

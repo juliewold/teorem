@@ -23,3 +23,20 @@
   --t7-tegn: #a5b4fc; --t7-W: #cbd5e1; --t7-rest: #cbd5e1; --t7-verdi: #fda4af; --t7-g1: #5eead4;
   --t7-g2: #facc15; --t7-g3: #c4b5fd; --t7-ok: #86efac; --t7-dim: #94a3b8; --t7-bad: #fca5a5;
 }
+
+/* Nøytrale brikker (--n7-) i tema 3 og 4 er mørke i mørk modus. Den gule boksen (--gul7-) og tidslinjens bånd (--tl-band)
+   brukes bare i simuleringene for tema 3 og 4, slik at den delte gule boksen i andre temaer og forelesninger er uendret. */
+:root {
+  --n7-bg: #f1f5f9; --n7-border: #64748b; --n7-text: #334155;
+  --tl-band: rgba(100, 116, 139, 0.08);
+  --gul7-bg: #fef3c7; --gul7-border: #f59e0b; --gul7-text: #1c1917;
+}
+/* Lys modus: de tre fargene som er nær 4,5:1 på gul bakgrunn (gull, lime) er litt mørkere inne i den gule boksen. */
+:root:not([data-theme="dark"]) .gul7-mork {
+  --t7-m: #8a5a00; --t7-y: #3f6b0c;
+}
+:root[data-theme="dark"] {
+  --n7-bg: #1e293b; --n7-border: #94a3b8; --n7-text: #cbd5e1;
+  --tl-band: rgba(148, 163, 184, 0.08);
+  --gul7-bg: color-mix(in srgb, #facc15 16%, #231e2e); --gul7-border: #a16207; --gul7-text: #eee9f5;
+}

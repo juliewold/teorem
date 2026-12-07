@@ -1,8 +1,10 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
+import { LectureTopicLink } from "../../components/progress/LectureTopicProgress/LectureTopicProgress";
 import { getLectures } from "./registry";
 import { LAERINGSMAL_PER_FORELESNING } from "./laeringsmal";
 import { FL_BASE } from "./routes";
+import { progressKey, temaNummer } from "./temaNavigasjon";
 
 // ---------- Oversiktssider: første side i hver forelesning (etter mønster fra Oversikt.pdf) ----------
 // Hver forelesning har: hva den handler om, spørsmålet den svarer på, og en tabell med begrepene.
@@ -73,7 +75,7 @@ export const LEC_OVERVIEW = {
   },
   "13": {
     intro: "Her lærer vi å vurdere hvor vanskelige problemer er. Vi skiller mellom problemer som kan løses raskt, og problemer der vi bare kan sjekke et ja-svar raskt. Mange vanlige problemer ligger i den siste gruppen.",
-    note: "Pensum: kap. 34 i CLRS 4. utgave (34.1–34.3), og appendiks E i pensumheftet (ryggsekk). Appendiks B.2 er støttelitteratur. Lysarkene forelesn13.pdf er kilden for pseudokodene. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). Læringsmålene er original ordlyd fra pensumheftet 2026. Øving 13 står i tema 9."
+    note: "Pensum: kap. 34 i CLRS 4. utgave (34.1–34.3), og appendiks E i pensumheftet (ryggsekk). Appendiks B.2 er støttelitteratur. Pseudokodene følger forelesningslysarkene for forelesning 13. Gjelder alle forelesninger: læringsmål Z1–Z10 (pensumheftet, side v). Læringsmålene er original ordlyd fra pensumheftet 2026. Øving 13 har kort i temaene 1–4."
   },
   "14": {
     intro: "Her ser vi på de NP-komplette problemene som pensum krever, og hvordan vi viser at et nytt problem er NP-komplett. Det gjør vi ved å redusere et kjent NP-komplett problem til det nye, og bevare svaret begge veier.",
@@ -89,28 +91,38 @@ export const LEC_MAP = {
   "2b": [["Søkeproblem", "Beslutningsproblem", "Optimeringsproblem"], ["Reduksjon"], ["Dekomponering"], []],
   "3": [["Rekursjon", "Divide-and-Conquer"], ["Rekurrens", "Substitusjon", "Rekursjonstre"], ["Binærsøk (Bisect)"], ["Merge-Sort"], ["Quicksort", "Randomized-Quicksort"], ["Masterteoremet"], []],
   "5": [["Rotfestet tre"], ["Binært søketre"], ["Max-Heap", "Min-Heap", "MAX-HEAPIFY"], ["BUILD-MAX-HEAP", "Prioritetskø"], ["Heapsort"], []],
-  "6": [["Avhengighetsgraf", "Optimal delstruktur"], ["Delinstansgraf (stav)", "Stavkapping (Rod-Cutting)", "Overlappende delinstanser", "Memorisering (top-down)", "Iterasjon (bottom-up)", "Rekonstruksjon"], ["Dynamisk programmering", "Delinstansgraf (trapp)", "Designmetoden", "Gjenkjenning"], ["LCS", "Rekonstruksjon"], ["0-1 ryggsekk", "Inkluder og ekskluder", "Kjøretid, bit"], [], []],
+  "6": [["Delinstansgraf", "DAG", "Optimal delstruktur", "Enkel vei"], ["Stavkapping (Rod-Cutting)", "Memoisering (top-down)", "Iterasjon (bottom-up)", "Rekonstruksjon"], ["Dynamisk programmering", "Overlappende delinstanser", "Designmetoden", "Tre eller DAG"], ["LCS", "Delsekvens", "Rekonstruksjon"], ["0-1 ryggsekk", "Å ta med eller ikke", "Knapsack′", "HENT-UT", "Kjøretid, bit"], [], []],
   "7": [["Grådig algoritme", "Grådighetsegenskap", "Motseksempel"], ["Fraksjonell ryggsekk"], ["Aktivitetsutvelgelse"], ["Huffman-koder"], [], ["Grådig eller DP?"]],
   "8": [["Nabolister", "Nabomatrise"], ["Generell traversering", "Traverseringstre", "Prioritetskø"], ["BFS (bredde-først)", "Korteste vei uten vekter", "PRINT-PATH"], ["DFS (dybde-først)", "Tidsstempler d og f", "Kantklassifisering", "Bipartitt"], ["DAG", "Topologisk sortering"], ["SCC", "G^T"]],
   "9": [["Spenntre", "MST (minimalt spenntre)", "Korteste-vei-tre"], ["Snitt", "Lett kant", "Trygg kant", "Generic-MST"], ["Disjoint Sets", "Rang", "Stikomprimering"], ["Kruskal"], ["Prim"], ["Kruskal og Prim"], []],
   "10": [["RELAX", "DAG-Shortest-Paths", "Topologisk sortering", "DP-koblingen"], ["Bellman-Ford", "Negativ sykel som kan nås"], ["Dijkstra", "Prim og Dijkstra"], [], [], []],
-  "11": [["Korteste vei mellom alle par", "Vektmatrise W", "Avstandsmatrise D"], ["i, j og k", "Tillatt mellomnode"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], ["Transitiv lukning"], [], []],
+  "11": [["Korteste vei fra alle til alle", "Vektmatrise W", "Avstandsmatrise D"], ["Trekantulikhet", "i, j og k", "Tillatt mellomnode"], ["Transitiv lukning"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], [], []],
   "12": [["Flytnett", "Kilde og sluk", "Kapasitet", "Antiparallelle kanter"], ["Restkapasitet", "Restnett", "Forøkende sti", "Bakoverkant"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching", "Reduksjon til flyt"], ["Kjøretid", "Korrekthet"], [], []],
-  "13": [[], ["NP"], ["Polynomisk tid", "Pseudopolynomisk tid"], ["Polynomisk reduksjon"], ["P", "Co-NP", "NP-hard", "P = NP?"], [], ["NP-komplett"], []],
-  "14": [["Bevisoppskriften", "Reduksjon"], ["CIRCUIT-SAT", "SAT"], ["3-CNF-SAT"], ["CLIQUE"], ["VERTEX-COVER", "Uavhengig mengde"], ["HAM-CYCLE", "TSP"], ["SUBSET-SUM", "Binært ryggsekkproblem", "Lengste enkle vei"], ["Reduksjonskjeden"], ["Eksamensrepetisjon"]]
+  "13": [["Polynomisk tid", "Pseudopolynomisk tid", "Koding (encoding)", "Konkret og abstrakt problem", "Polynomisk reduksjon"], ["Formelt språk", "Sertifikat", "P", "NP", "co-NP"], ["NP-hard", "NP-komplett", "Konvensjonell hypotese", "P = NP?"], ["Søkeproblem", "Vitnerelasjon", "Terskling", "Faktorisering"], ["CIRCUIT-SAT", "Cook-Levin"], []],
+  "14": [["Bevisoppskriften", "Reduksjon"], ["SAT"], ["3-CNF-SAT"], ["CLIQUE"], ["VERTEX-COVER", "Uavhengig mengde"], ["HAM-CYCLE", "TSP"], ["SUBSET-SUM", "Binært ryggsekkproblem", "Lengste enkle vei"], ["Reduksjonskjeden"], ["Eksamensrepetisjon"]]
 };
 
 export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", "c-green", "c-amber", "c-sky"];
 
 // Standard for oversiktssiden (fra forelesning 4): læringsmålene fra pensumheftet, med original ordlyd, nummer og
 // prioritet (!), og en lenke til temaet der målet undervises. Temaoversikten er ikke gjentatt.
-function GoalOverview({ o, L, base, lecKey }) {
+function GoalOverview({ o, L, base, lecKey, getProgress, error }) {
   const titleOf = id => { const t = L.themes.find(x => x.id === id); return t ? t.title : ""; };
   const goals = LAERINGSMAL_PER_FORELESNING[lecKey] || [];
   return (
     <div>
       {o.intro && <p className="lead" style={{ marginTop: 6 }}>{o.intro}</p>}
       {o.showQ && o.q && <div className="rule"><b>Spørsmålet vi svarer på:</b> {o.q}</div>}
+      <h3>Temaene i forelesningen</h3>
+      {error && <p className="lecture-progress-error" role="alert">{error}</p>}
+      <div className="lecture-topic-cards">
+        {L.themes.map(topic => (
+          <LectureTopicLink key={topic.id} href={base + "/" + topic.id} className="lecture-topic-card"
+            progress={getProgress(progressKey(topic))}>
+            {topic.numbered === false ? topic.title : temaNummer(topic) + ". " + topic.title}
+          </LectureTopicLink>
+        ))}
+      </div>
       <h3>Læringsmål (pensumheftet 2026)</h3>
       <table className="tab goals">
         <colgroup><col style={{ width: "4.5rem" }} /><col /><col style={{ width: "11rem" }} /></colgroup>
@@ -133,11 +145,11 @@ function GoalOverview({ o, L, base, lecKey }) {
 }
 
 // Oversikten er temaene: hver rad er et tema, og begrepene i temaet står under. Hele raden kan klikkes.
-export function OverviewPage({ lecKey, base }) {
+export function OverviewPage({ lecKey, base, getProgress, error }) {
   const o = LEC_OVERVIEW[lecKey];
   const L = getLectures()[lecKey];
   if (!o) return null;
-  if (LAERINGSMAL_PER_FORELESNING[lecKey]) return <GoalOverview o={o} L={L} base={base} lecKey={lecKey} />;
+  if (LAERINGSMAL_PER_FORELESNING[lecKey]) return <GoalOverview o={o} L={L} base={base} lecKey={lecKey} getProgress={getProgress} error={error} />;
   const Oversikt = L.oversikt;
   const forklar = {};
   o.rows.forEach(r => { forklar[r[0]] = r[1]; });
@@ -156,7 +168,7 @@ export function OverviewPage({ lecKey, base }) {
               const terms = map[i] || [];
               return (
                 <tr key={t.id} onClick={() => { window.location.hash = base + "/" + t.id; }} style={{ cursor: "pointer" }}>
-                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.numbered === false ? t.title : t.id + ". " + t.title}</a></td>
+                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.numbered === false ? t.title : temaNummer(t) + ". " + t.title}</a></td>
                   <td>
                     {terms.length === 0 && <span className="muted small">{t.beskrivelse || "Ingen nye begreper"}</span>}
                     {terms.map((term, k) => (

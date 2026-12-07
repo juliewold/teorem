@@ -88,7 +88,7 @@ export const EXAM_CARDS_PART_LEC9 = [
     traps: [
       { t: "(1, 2)", why: "Etter (1, 5), (2, 4) og (4, 5) er 1 og 2 allerede i samme mengde. Kanten lager en sykel." }
     ],
-    answer: "[[green:(1, 5), (2, 4), (4, 5), (1, 3).]] Kruskal stopper når det er |V| − 1 = 4 kanter."
+    answer: "[[green:(1, 5), (2, 4), (4, 5), (1, 3).]] Når |V| − 1 = 4 kanter er valgt, er treet ferdig. Resten av kantene kan ikke bli valgt."
   },
   {
     id: "e17a-6", lecture: 9, theme: 5, year: 2017, term: "9. august 2017", oppg: 6,
@@ -115,10 +115,10 @@ export const EXAM_CARDS_PART_LEC9 = [
     answer: "[[green:(1, 2).]] Treet blir (5, 6), (3, 6), (1, 5), (1, 4), (1, 2), med vekt 10 + 10 + 14 + 13 + 14 = 61."
   },
   {
-    id: "e19n-5", lecture: 9, theme: 2, year: 2019, term: "28. november 2019", oppg: 5,
+    id: "e19n-5", lecture: 9, theme: 2, year: 2019, term: "28. november 2019", oppg: 15,
     title: "Lett kant over et snitt i et minimalt spenntre", source: SRC_19N,
     text: ["Vurder følgende utsagn om minimale spenntrær i en vektet, urettet graf G = (V, E) der alle kantene har forskjellig vekt. Hvis nodene V kan deles i mengdene X og Y, uten overlapp, så vil det minimale spenntreet nødvendigvis inneholde kanten mellom X og Y med lavest vekt. Stemmer dette? Svar ja eller nei, og forklar kort."],
-    note: "Utsagnet stemmer når vektene er unike, og løsningsforslaget bruker samme argument.",
+    note: "Utsagnet stemmer når vektene er unike. Løsningsforslaget bruker bytteargumentet: svaret må knytte kanten til trygge kanter for å gi full uttelling.",
     ownOptions: true,
     options: [
       { t: "Ja. Kanten er trygg, fordi den er lettest over snittet. Hvis den ikke er med i treet, kan den erstatte en tyngre kant på sykelen.", ok: true },
@@ -127,13 +127,13 @@ export const EXAM_CARDS_PART_LEC9 = [
       { t: "Nei. Det minimale spenntreet inneholder alltid den letteste kanten i hele grafen.", ok: false }
     ],
     steps: [
-      "Kanten e med lavest vekt over snittet (X, Y) er en lett kant over et snitt som respekterer alt annet i treet.",
+      "Sett at grafen har et spenntre. Kanten e er den entydig letteste kanten over snittet (X, Y).",
       "Anta at e ikke er med i et minimalt spenntre T. Da får T en sti mellom endene av e, og stien må krysse snittet i en annen kant f.",
       "Bytt f med e: treet blir lettere, siden w(e) < w(f). Det er en motsigelse, så e må være med."
     ],
     thinking: ["Hvilken kant på stien krysser snittet, og hva skjer med vekten hvis vi bytter den ut?"],
     traps: [
-      { t: "Nei", why: "Det er en lett kant over et snitt, og lette kanter over snitt er trygge. Det gjelder selv om grafen har flere komponenter eller sykler." }
+      { t: "Nei", why: "Når et spenntre finnes, tvinger utvekslingsargumentet den entydig letteste kanten over snittet inn i treet." }
     ],
     answer: "[[green:Ja.]] Med unike vekter er den letteste kanten over snittet alltid med i det minimale spenntreet."
   },
@@ -190,7 +190,7 @@ export const EXAM_CARDS_PART_LEC9 = [
     id: "e24a-2", lecture: 9, theme: 6, year: 2024, term: "5. august 2024", oppg: 2,
     title: "MST-Prim og MST-Kruskal på usammenhengende graf", source: SRC_24A,
     text: [
-      "Anta at du kjører MST-Prim og MST-Kruskal på en usammenhengende graf. Hvilken av algoritmene vil konstruere et minimalt spenntre for hver av de sammenhengende komponentene i grafen, altså en usammenhengende løsning som dekker hele grafen? Forklar kort."
+      "Anta at du kjører MST-Prim og MST-Kruskal på en usammenhengende graf. Bruk her Prim-varianten som bygger ett tre fra startnoden. Hvilken av algoritmene vil konstruere et minimalt spenntre for hver av de sammenhengende komponentene i grafen, altså en usammenhengende løsning som dekker hele grafen? Forklar kort."
     ],
     ownOptions: true,
     options: [
@@ -200,7 +200,7 @@ export const EXAM_CARDS_PART_LEC9 = [
       { t: "Ingen av dem, siden grafen ikke er sammenhengende.", ok: false }
     ],
     steps: [
-      "MST-Prim vokser ett tre fra én startnode. Den kan aldri hoppe over til en annen komponent, så den dekker bare startnodens komponent.",
+      "Prim-varianten i oppgaven vokser ett tre fra startnoden, og når aldri en annen komponent.",
       "MST-Kruskal sorterer alle kantene og tar den billigste som ikke danner en sykel. Den bryr seg ikke om hvilken komponent kanten ligger i.",
       "Resultatet er et minimalt spenntre per komponent, altså en skog som dekker hele grafen. Svaret er [[green:MST-Kruskal]]."
     ],
@@ -214,7 +214,7 @@ export const EXAM_CARDS_PART_LEC9 = [
     id: "e23d-10", lecture: 9, theme: 6, year: 2023, term: "12. desember 2023", oppg: 10,
     title: "Stier som minimerer en sum uten overlapp", source: SRC_23D,
     text: [
-      "Din venn Smartnes leter etter stier i en sammenhengende vektet urettet graf, fra en startnode s til alle andre. Han vil finne et sett med stier som minimerer summen der overlappende deler telles bare én gang. Hvordan kan han gjøre det? Forklar kort."
+      "Din venn Smartnes leter etter stier i en sammenhengende vektet urettet graf, fra en startnode s til alle andre. Anta at kantvektene er ikke-negative. Han vil finne et sett med stier som minimerer summen der overlappende deler telles bare én gang. Hvordan kan han gjøre det? Forklar kort."
     ],
     ownOptions: true,
     options: [
@@ -270,8 +270,8 @@ export const EXAM_CARDS_PART_LEC9 = [
       { t: "Det blir Kruskal.", ok: false }
     ],
     steps: [
-      "Når vi bytter w(u, v) med u.key + w(u, v), får vi en prioritet som er summen av avstanden til treet og kanten. Det er [[green:Dijkstra]].",
-      "Kantene (v, v.π) danner et spenntre, fordi hver node får én forelder i treet og ingen sykler oppstår.",
+      "Når vi bytter w(u, v) med u.key + w(u, v), får vi en prioritet som er summen av den kjente avstanden fra roten til u og vekten til kanten. Det er [[green:Dijkstra]].",
+      "Kantene (v, v.π) danner et spenntre, fordi alle noder nås, og hver node utenom roten får en forgjenger som ble tatt ut tidligere.",
       "Men Dijkstra minimerer avstanden fra startnoden, ikke vekten av kantene. Treet er derfor [[green:ikke nødvendigvis et minimalt spenntre]]."
     ],
     thinking: ["Minimerer Prim summen av kantene, eller noe annet? Hva minimerer Dijkstra?"],
@@ -281,7 +281,7 @@ export const EXAM_CARDS_PART_LEC9 = [
     answer: "[[green:Det blir Dijkstra.]] Kantene (v, v.π) gir et spenntre, men ikke nødvendigvis et minimalt spenntre."
   },
   {
-    id: "e24d-5", lecture: 9, theme: 4, year: 2024, term: "9. desember 2024", oppg: 5,
+    id: "e24d-1", lecture: 9, theme: 4, year: 2024, term: "9. desember 2024", oppg: 1,
     title: "Kjøretiden til MST-Kruskal", source: SRC_24D,
     text: ["Hva er kjøretiden til MST-Kruskal? Oppgi svaret med O-notasjon."],
     note: "Løsningsforslaget gir full uttelling for O(E lg V). O(E lg E) gir 4 av 5 poeng i fasiten, selv om det er asymptotisk likt. Svaralternativene er laget for kortet.",
@@ -317,12 +317,12 @@ export const EXAM_CARDS_PART_LEC9 = [
     ],
     steps: [
       "Build-Min-Heap bygger køen i O(V). Å sette inn hver node med Min-Heap-Insert koster O(lg V) per node, altså O(V lg V) isolert sett.",
-      "Prim tar ut hver node med Extract-Min (O(V lg V) totalt) og oppdaterer nøkler med Decrease-Key for hver kant (O(E lg V) totalt). Det er dette som dominerer.",
+      "Prim tar ut hver node med Extract-Min (O(V lg V) totalt) og oppdaterer nøkler med Decrease-Key høyst én gang per kant (O(E lg V) totalt). Det er dette som dominerer.",
       "Derfor blir den totale kjøretiden [[green:O(E lg V)]] med begge måtene å bygge køen. Alle nøklene er ∞ unntatt r, så innsettingene er raske i praksis."
     ],
     thinking: ["Hvilket steg i Prim er det dyreste, og hvor mange ganger skjer det?"],
     traps: [
-      { t: "Build-Min-Heap gir O(E + V)", why: "Build-Min-Heap sparer bare O(V lg V) isolert sett. Decrease-Key for hver kant koster fortsatt O(E lg V)." }
+      { t: "Build-Min-Heap gir O(E + V)", why: "Build-Min-Heap sparer bare O(V lg V) isolert sett. Nøkkelreduksjonene har fortsatt en samlet øvre grense på O(E lg V)." }
     ],
     answer: "[[green:Det er ingen asymptotisk forskjell: totalt O(E lg V) med begge.]] Build-Min-Heap hjelper isolert sett, men det dominerer ikke."
   },
@@ -469,8 +469,8 @@ export const EXAM_CARDS_PART_LEC9 = [
     ],
     steps: [
       "Kanten må være en lett kant over et snitt. Snittet må respektere A, så ingen kant i A krysser snittet.",
-      "Kanten må binde sammen to ulike komponenter av A. Hvis den gjør det ikke, lager den en sykel.",
-      "Den trenger ikke være lettest blant alle kanter utenfor A. Den må bare være lettest over snittet."
+      "Kanten må binde sammen to ulike komponenter av A. To endepunkter i samme komponent ville lukket en sykel.",
+      "Omvendt, hvis en ny kant er trygg, finnes et minimalt spenntre T som inneholder både A og kanten. Fjern kanten fra T for å få et snitt som respekterer A. En lettere kant over dette snittet ville gitt et lettere spenntre, så den valgte kanten er lett over snittet."
     ],
     thinking: ["Hvilke kanter krysser snittet, og hva skjer hvis kanten binder sammen to noder i samme komponent?"],
     traps: [
@@ -490,12 +490,12 @@ export const EXAM_CARDS_PART_LEC9 = [
     ],
     steps: [
       "Hvis vi bytter fortegn på alle vektene, blir et minimalt spenntre til et maksimalt spenntre.",
-      "Prim med maks-kø velger den største kanten ut fra treet. Det er det samme som å velge den minste med negerte vekter.",
+      "Maksvarianten må også speile nøkkeloppdateringen. Bruk −∞ for andre noder enn roten, oppdater når en kant er tyngre, og øk kønøkkelen. Da velger den samme type kant som vanlig Prim på negerte vekter.",
       "Derfor gir algoritmen [[green:et maksimalt spenntre]]."
     ],
     thinking: ["Hva skjer med nøklene hvis vi negerer vektene?"],
     traps: [
-      { t: "Minimalt spenntre", why: "Det er bare Prim med min-kø. Når køen er en maks-kø, er resultatet et maksimalt spenntre." }
+      { t: "Minimalt spenntre", why: "Det er bare Prim med min-kø. Med maks-kø og de tilhørende endringene i nøklene blir resultatet et maksimalt spenntre." }
     ],
     answer: "[[green:Alltid et maksimalt spenntre.]]"
   },
@@ -544,7 +544,7 @@ export const EXAM_CARDS_PART_LEC9 = [
   {
     id: "o9-18", lecture: 9, theme: 7, practice: true, multi: false, ovNo: "9", oppg: 18, year: 2026, term: "øving 9", support: false,
     title: "Splitt-og-hersk-algoritmen for minimale spenntrær", source: SRC_O9,
-    text: ["Algoritmen MST-D&C(G, V, w) deler V i to så like mengder V1 og V2, finner minimale spenntrær T1 og T2 for hver del rekursivt, og legger til den letteste kanten mellom V1 og V2 (linje 6–11). Vil algoritmen alltid finne et minimalt spenntre når input er en sammenhengende graf?"],
+    text: ["Algoritmen MST-D&C(G, V, w) deler V i to mengder V1 og V2, finner minimale spenntrær T1 og T2 for hver del rekursivt, og legger til den letteste kanten mellom V1 og V2. Vil algoritmen alltid finne et minimalt spenntre når input er en sammenhengende graf?"],
     figure: <OppgTrekant18 />,
     note: "Figuren er et motexempel fra løsningsforslaget: C–A og C–B har vekt 1, og A–B har vekt 2. Svaralternativene er fra øvingen.",
     options: [

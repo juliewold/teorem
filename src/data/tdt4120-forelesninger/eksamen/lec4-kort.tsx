@@ -101,7 +101,7 @@ export const EXAM_CARDS_PART_3 = [
       { t: "BUCKET-SORT med QUICKSORT som subrutine", ok: false }
     ],
     steps: [
-      "Quicksort bytter elementer på tvers av partisjonen, så like elementer kan bytte innbyrdes rekkefølge. Eksempel: i A = ⟨2, 2, 1⟩ havner den andre toeren foran den første. Den er ikke stabil.",
+      "Quicksort bytter elementer på tvers av partisjonen, så like elementer kan bytte innbyrdes rekkefølge. Eksempel: i A = ⟨2, 2, 1⟩ kan den andre toeren havne foran den første. Den er ikke stabil.",
       "Merge-Sort er stabil. Counting-Sort er stabil når den itererer over A baklengs og plasserer elementene i B.",
       "Radix-Sort og Bucket-Sort er stabile bare hvis subrutinen er stabil. Insertion-Sort er stabil, mens Quicksort ikke er det."
     ],

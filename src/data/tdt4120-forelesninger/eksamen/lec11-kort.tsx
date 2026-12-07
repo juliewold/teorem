@@ -14,9 +14,15 @@ const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat
 const SRC_23A = { oppg: "2023.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2023.aug.tdt4120.losn.no.pdf" };
 const SRC_24A = { oppg: "2024.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2024.aug.tdt4120.losn.no.pdf" };
 const SRC_26A = { oppg: "2026.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2026.aug.tdt4120.losn.no.pdf" };
-const SRC_O11 = { oppg: "Øving 11, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/11", losn: "lf-11 (løsningsforslag til øving 11)" };
+const SRC_18A = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.aug.tdt4120.losn.no.pdf" };
+const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.des.tdt4120.losn.no.pdf" };
+const SRC_O11 ={ oppg: "Øving 11, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/11", losn: "lf-11 (løsningsforslag til øving 11)" };
 
-export const EXAM_CARDS_PART_LEC11 = [
+// Visningsnummeret for temaene i forelesning 11 (ID → nummer i rekkefølgen). Kortene viser nummeret, ikke ID-en.
+export const TEMA_NUMMER_11 = { 3: 4, 4: 5, 5: 3 };
+export const medTemaNummer11 = card => (card.lecture === 11 ? { ...card, temaNummer: TEMA_NUMMER_11[card.theme] ?? card.theme } : card);
+
+const EXAM_CARDS_PART_LEC11_KILDE = [
   // ---- Flyttet hit fra andre filer ----
   // (e24a-15 står her først. Teksten og svaralternativene er uendret fra ekstra-eksamenskort.tsx.)
 
@@ -50,7 +56,7 @@ export const EXAM_CARDS_PART_LEC11 = [
     id: "e17a-8", lecture: 11, theme: 3, year: 2017, term: "9. august 2017", oppg: 8,
     title: "Floyd-Warshall: D(4) og Π(4) fra figur 4", source: SRC_17A, figure: <OppgFigD3Pi17 />,
     text: ["Lurvik og Smartnes har slått seg sammen, for å finne de korteste veiene mellom alle noder i en rettet, vektet graf. De har valgt å bruke Floyd-Warshall, men etter å ha utført den manuelt i et par iterasjoner har de begynt å lure på om det er noe galt med grafen deres. Du har sagt du skal hjelpe dem med neste iterasjon.", "D(3) og Π(3) er som angitt i figur 4 på neste side. Hva blir D(4) og Π(4)?"],
-    note: "Originalen ber om hele tabellene. Her er spørsmålet begrenset til cellen (1, 2), og svaralternativene er laget for kortet. Løsningsforslaget sier at oppgaven er tatt ut av sensur der det gir økt poengsum, fordi tabellene i eksamenssettet er merket D(3) og Π(3) (skrivefeil).",
+    note: "Originalen ber om hele tabellene. Her er spørsmålet begrenset til cellen (1, 2), og svaralternativene er laget for kortet. Løsningsforslaget sier at oppgaven er tatt ut av sensur der det gir økt poengsum, fordi svartabellene i eksamenssettet feilaktig var merket D(3) og Π(3).",
     ownOptions: true,
     options: [
       { t: "D(4) på (1, 2) = −6, og Π(4) på (1, 2) = 3", ok: true },
@@ -223,23 +229,70 @@ export const EXAM_CARDS_PART_LEC11 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "I iterasjon k: t[i][j] = t[i][j] + t[i][k] · t[k][j]. Stiene som går via k blir tik · tkj.", ok: true },
+      { t: "Start med 1 for hver direkte kant og 0 ellers. I iterasjon k: t[i][j] = t[i][j] + t[i][k] · t[k][j].", ok: true },
       { t: "Bruk Floyd-Warshall med min og +, som gir antall stier.", ok: false },
       { t: "Bytt ∨ med ∧ og ∧ med ∨, så teller den stiene.", ok: false },
       { t: "Det går ikke å telle stier med transitiv lukking.", ok: false }
     ],
     steps: [
-      "Når vi får lov til å gå via k, teller vi først alle stier som ikke går via k: det er t[i][j].",
+      "Start med de direkte kantene. Diagonalen er 0, så tomme stier telles ikke. Når vi åpner for k, beholder vi de gamle stiene som ikke bruker k som mellomnode.",
       "Deretter teller vi alle stier som går via k: én sti fra i til k og én fra k til j. Det gir t[i][k] · t[k][j].",
-      "Siden grafen er asyklisk, deler disse stiene ingen noder, så antallet kombinasjoner blir [[green:t[i][k] · t[k][j] kombinasjoner]]."
+      "Grafen har ingen sykler, så stiene fra i til k og fra k til j deler ingen noder. Hver kombinasjon telles én gang. Med t[k][k] = 0 endres rad og kolonne k ikke i runden."
     ],
     thinking: ["Hvor mange kombinasjoner av en sti fra i til k og en sti fra k til j finnes?"],
     traps: [
       { t: "Floyd-Warshall med min", why: "min og + gir korteste vei, ikke antall stier." }
     ],
-    answer: "[[green:Oppdater t[i][j] til t[i][j] + t[i][k] · t[k][j] i hver iterasjon.]] Grafen er asyklisk, så stiene via k er disjunkte."
+    answer: "[[green:Oppdater t[i][j] til t[i][j] + t[i][k] · t[k][j] i hver iterasjon.]] Startverdiene er 1 for direkte kanter og 0 ellers. Vi teller stier med minst én kant."
+  },
+  {
+    id: "e18d-5", lecture: 11, theme: 4, year: 2018, term: "10. desember 2018", oppg: 5,
+    title: "Hva π_ij betyr", source: SRC_18D,
+    text: ["Anta at Π er en forgjengermatrise for alle-til-alle-varianten av korteste vei-problemet. Hva representerer π_ij, om du antar π_ij ≠ nil?"],
+    note: "Svaralternativene er laget for kortet. Fasiten er kort: forgjengeren til j langs en korteste vei fra i til j.",
+    ownOptions: true,
+    options: [
+      { t: "Forgjengeren til j langs en av de korteste veiene fra i til j.", ok: true },
+      { t: "Etterfølgeren til i langs en av de korteste veiene fra i til j.", ok: false },
+      { t: "Lengden på den korteste veien fra i til j.", ok: false },
+      { t: "Forgjengeren til i langs en av de korteste veiene fra j til i.", ok: false }
+    ],
+    steps: [
+      "π_ij er noden rett før j på en korteste vei fra i til j. Den sier hvor veien kommer fra, ikke hvor lang den er.",
+      "Med π_ij ≠ NIL finnes en sti fra i til j, og π_ij er den siste noden før j."
+    ],
+    thinking: ["Hvilken node står rett før j i forgjengermatrisen?"],
+    traps: [
+      { t: "Lengden", why: "Lengden står i D. Π gir noden før j på veien." }
+    ],
+    answer: "[[green:Forgjengeren til j langs en av de korteste veiene fra i til j.]]"
+  },
+  {
+    id: "e18a-12", lecture: 11, theme: 5, year: 2018, term: "15. august 2018", oppg: 12,
+    title: "Oppdatere transitiv lukning etter en ny kant", source: SRC_18A,
+    text: ["Anta at du har funnet den transitive lukningen G* = (V, E*) av grafen G = (V, E), i form av en boolsk matrise. Vis hvordan G* kan oppdateres effektivt dersom en kant {u, v} legges til i G. Hva blir kjøretiden?"],
+    note: "Svaralternativene er laget for kortet. Fasiten bruker samme idé: nye par kommer fra stier som går gjennom den nye kanten.",
+    ownOptions: true,
+    options: [
+      { t: "For alle s som kan nå u, og alle t som kan nås fra v, sett s → t i matrisen. Kjøretid O(V²).", ok: true },
+      { t: "Sett bare u → v i matrisen. Kjøretid O(1).", ok: false },
+      { t: "Sett alle celler i rad u til 1. Kjøretid O(V).", ok: false },
+      { t: "Kjør Dijkstra fra hver node. Kjøretid O(V · E lg V).", ok: false }
+    ],
+    steps: [
+      "En ny sti må bruke den nye kanten u → v. Den består av en sti fra s til u, kanten u → v, og en sti fra v til t.",
+      "Vi sjekker alle par (s, t), og det er høyst V² av dem. Hvert par sjekkes i konstant tid.",
+      "[[green:Kjøretiden er O(V²).]]"
+    ],
+    thinking: ["Hvilke par (s, t) kan få en ny sti når kanten u → v kommer til?"],
+    traps: [
+      { t: "Bare u → v", why: "Den nye kanten gir også stier for alle noder som kan nå u, og alle som kan nås fra v." }
+    ],
+    answer: "[[green:For alle s som kan nå u, og alle t som kan nås fra v, sett s → t. Kjøretiden er O(V²).]]"
   }
 ];
+
+export const EXAM_CARDS_PART_LEC11 = EXAM_CARDS_PART_LEC11_KILDE.map(medTemaNummer11);
 
 // Øvingsoppgavene fra øving 11 med løsningsforslag. Kodeoppgavene 9 og 14, refleksjon (1) og korteste-vei-tre (13) er ikke med.
 const ov = (id, oppg, title, text, options, steps, answer, extra = {}) => ({
@@ -286,7 +339,7 @@ export const OVING_KORT_FOR_F11 = [
     "NIL betyr at det ikke finnes en siste node før j. Det er bare mulig hvis stien er trivielt (i = j), eller hvis det ikke finnes noen sti."
   ], "[[green:Enten er i = j, eller så finnes det ingen sti fra i til j.]]"),
 
-  ov("o11-6", 6, "Kjøretiden til Floyd-Warshall", ["Hva er kjøretiden til FLOYD-WARSHALL?"], [
+  ov("o11-6", 6, "Kjøretiden til Floyd-Warshall", ["Hva er den strammeste oppgitte øvre grensen for kjøretiden til FLOYD-WARSHALL?"], [
     { t: "O(V³)", ok: true },
     { t: "O(VE)", ok: false },
     { t: "O(V⁴)", ok: false },

@@ -5,18 +5,18 @@ import { SRC_24A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 import { OppgDAG, OppgBFS, OppgSCC, OppgSti, OppgUrettet, OppgPuslespill } from "../forelesning-08/lec8-oppgavefigurer";
 
 // Øving 8 (INGInious-arkivet) og løsningsforslaget lf-08.
-const SRC_O8 = { oppg: "Øving 8, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026-ARKIV/08", losn: "lf-08 (løsningsforslag til øving 8)" };
+const SRC_O8 = { oppg: "Øving 8, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026-ARKIV/08", losn: "Løsningsforslag til øving 8" };
 
 // Eksamenskort for forelesning 8 (grafer) og 14 (NP-komplette problemer).
 // Oppgavetekst og fasit er hentet fra løsningsforslagene i Drive: 2024 aug., 2025 des., 2026 aug.
-// Svaralternativene er laget for kortet (ikke hentet fra eksamen), derfor står note på hvert kort.
+// Alternativene er skrevet for denne repetisjonen (ikke hentet fra eksamen), derfor står note på hvert kort.
 
 export const EXAM_CARDS_PART_8 = [
   {
     id: "e24a-7", lecture: 8, theme: 3, year: 2024, term: "5. august 2024", oppg: 7,
     title: "Korteste veier fra alle noder til én node", source: SRC_24A,
     text: ["Du har en rettet, uvektet graf G = (V, E), og skal finne korteste veier fra alle noder i V til én gitt node t. Hvordan vil du gå frem?"],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Snu retningen på alle kantene i G, og kjør BFS fra t.", ok: true },
@@ -40,7 +40,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e26a-1", lecture: 8, theme: 3, year: 2026, term: "3. august 2026", oppg: 1,
     title: "Kjøretiden til BFS", source: SRC_26A,
     text: ["Hva er kjøretiden til BFS? Oppgi svaret i O-notasjon. Anta at grafen er representert med nabolister."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "$O(V + E)$", ok: true },
@@ -62,7 +62,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e25d-6", lecture: 8, theme: 2, year: 2025, term: "15. desember 2025", oppg: 6,
     title: "Forgjengerfeltet i traverseringer", source: SRC_25D,
     text: ["Felles for disse algoritmene er at hver node v har et felt av typen v.x (med et annet navn), som representerer en del av løsningen: DFS-Visit, BFS, Dag-Shortest-Paths, Dijkstra, Bellman-Ford og Prim.", "Hvilket felt er det snakk om, og hva representerer det? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Dijkstra, Bellman-Ford, Dag-Shortest-Paths og Prim kommer i forelesning 9 og 10. For nå er det nok å kjenne BFS og DFS.",
+    note: "Alternativene er skrevet for denne repetisjonen. Dijkstra, Bellman-Ford, Dag-Shortest-Paths og Prim tas opp senere i kurset.",
     ownOptions: true,
     options: [
       { t: "v.π, forgjengeren til v i treet som konstrueres.", ok: true },
@@ -86,7 +86,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e25d-10", lecture: 8, theme: 7, year: 2025, term: "15. desember 2025", oppg: 10,
     title: "Sterke komponenter når en kant legges til", source: SRC_25D,
     text: ["Hvordan kan antall sterke komponenter (strongly connected components) i en rettet graf endres hvis man legger til en ny kant? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Det kan gå fra n ned til 1, men også ned med mindre, eller være uendret.", ok: true },
@@ -110,7 +110,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e25d-20", lecture: 13, theme: 3, year: 2025, term: "15. desember 2025", oppg: 20,
     title: "Grafhomomorfi til K3,3", source: SRC_25D, figure: <N13K33Fig />,
     text: ["For to grafer G og H er en grafhomomorfi f: G → H en funksjon fra G.V til H.V som bevarer naboskap: hvis (u, v) er en kant i G, så er (f(u), f(v)) en kant i H. Det er NP-komplett generelt å avgøre om en homomorfi finnes.", "Anta at H alltid er K3,3. Input er nå bare G, og vi skal avgjøre om det finnes en homomorfi f: G → K3,3. Enten vis at denne begrensede versjonen fortsatt er NP-komplett, eller vis hvordan problemet kan løses i polynomisk tid. Kan du trekke generelle konklusjoner? Forklar."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Problemet er polynomisk: en homomorfi finnes hvis og bare hvis G er bipartitt, og det kan sjekkes med traversering.", ok: true },
@@ -135,7 +135,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e26a-17", lecture: 8, theme: 6, year: 2026, term: "3. august 2026", oppg: 17,
     title: "Topologiske sorteringer og hamiltonsti", source: SRC_26A,
     text: ["Lurvik har tegnet en rettet, asyklisk graf (DAG). Han påstår (a) at den har minst to ulike topologiske sorteringer, og (b) at den inneholder en rettet hamiltonsti, altså en sti som besøker hver node nøyaktig én gang. Tror du han har rett? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Nei. En hamiltonsti gir en entydig topologisk sortering, så (a) og (b) kan ikke begge være sanne.", ok: true },
@@ -158,7 +158,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e16d-2", lecture: 8, theme: 4, year: 2016, term: "desember 2016", oppg: 2,
     title: "DFS uten rekursjon", source: { oppg: "2016.des.tdt4120.oppg.no.pdf", losn: "2016.des.tdt4120.losn.no.pdf" },
     text: ["I læreboka er dybde-først-søk (DFS) implementert med rekursjon. Det er også mulig å implementere dybde-først-søk uten rekursjon. Hvordan da?"],
-    note: "Løsningsforslaget godtar at du nevner stakken. Svaret «med iterasjon» alene gir ingen poeng. Svaralternativene er laget for kortet.",
+    note: "Løsningsforslaget godtar at du nevner stakken. Svaret «med iterasjon» alene gir ingen poeng. Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Med en stakk (LIFO) som holder oppdagede, ubesøkte noder.", ok: true },
@@ -182,7 +182,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e17d-1a", lecture: 8, theme: 3, year: 2017, term: "desember 2017", oppg: "1a",
     title: "Traversering for korteste vei uten vekter", source: { oppg: "2017.des.tdt4120.oppg.no.pdf", losn: "2017.des.tdt4120.losn.no.pdf" },
     text: ["Hvilken traverseringsalgoritme i pensum kan brukes til å finne korteste vei i uvektede grafer?"],
-    note: "Svaralternativene er laget for kortet. Dijkstra finner også korteste vei uten vekter, men er ikke traverseringen i pensum for dette, og den kommer i forelesning 10.",
+    note: "Alternativene er skrevet for denne repetisjonen. Dijkstra finner også korteste vei uten vekter, men er ikke traverseringen i pensum for dette.",
     ownOptions: true,
     options: [
       { t: "BFS (bredde-først-søk).", ok: true },
@@ -204,7 +204,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e18a-6", lecture: 8, theme: 2, year: 2018, term: "august 2018", oppg: 6,
     title: "BFS med en vilkårlig kø", source: { oppg: "2018.aug.tdt4120.oppg.no.pdf", losn: "2018.aug.tdt4120.losn.no.pdf" },
     text: ["Du prøver å implementere BFS for urettede grafer, men på grunn av en kodefeil er rekkefølgen på nodene i køen din ikke lenger FIFO, men helt vilkårlig. Kan du nå være sikker på å besøke alle nodene? Forklar."],
-    note: "Svaralternativene er laget for kortet. Svaret «ja, dersom grafen er sammenhengende» er fra løsningsforslaget.",
+    note: "Alternativene er skrevet for denne repetisjonen. Svaret «ja, dersom grafen er sammenhengende» er fra løsningsforslaget.",
     ownOptions: true,
     options: [
       { t: "Ja, dersom grafen er sammenhengende.", ok: true },
@@ -214,7 +214,7 @@ export const EXAM_CARDS_PART_8 = [
     ],
     steps: [
       "En node blir lagt i køen bare når en av nabonodene er besøkt. Rekkefølgen i køen endrer ikke hvilke noder som blir oppdaget.",
-      "Hvis en node ikke er besøkt, må minst én av nodene vi har besøkt, ha henne som nabo. Dermed er hun i køen, og blir plukket ut før eller senere.",
+      "Hvis en nåbar node mangler til slutt, følg en sti fra start til den første uoppdagede noden på stien. Forgjengeren på stien er besøkt og må ha lagt noden i køen, en motsigelse.",
       "Derfor er alle nodene besøkt når køen er tom, også med vilkårlig rekkefølge. Det gjelder hvis grafen er sammenhengende. Hvis ikke, får vi bare nodene som kan nås fra startnoden."
     ],
     thinking: ["Må en node som er i køen, bli besøkt, og hva skjer hvis ingen nabo er besøkt?"],
@@ -228,7 +228,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e18d-10", lecture: 8, theme: 5, year: 2018, term: "desember 2018", oppg: 10,
     title: "Kanttyper i DFS på en DAG", source: { oppg: "2018.des.tdt4120.oppg.no.pdf", losn: "2018.des.tdt4120.losn.no.pdf" },
     text: ["Din venn Smartnes utfører DFS på en DAG. Hvilke typer kanter kan hun få? Her refererer typer til DFS sin kantklassifisering."],
-    note: "Svaralternativene er laget for kortet. Svaret er fra løsningsforslaget.",
+    note: "Alternativene er skrevet for denne repetisjonen. ",
     ownOptions: true,
     options: [
       { t: "Tre-kanter, forover-kanter og kryss-kanter.", ok: true },
@@ -251,7 +251,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e19n-4", lecture: 8, theme: 6, year: 2019, term: "november 2019", oppg: 4,
     title: "Hvilken rekkefølge gir Topological-Sort?", source: { oppg: "2019.nov.tdt4120.oppg.no.pdf", losn: "2019.nov.tdt4120.losn.no.pdf" },
     text: ["Vurder følgende utsagn om Topological-Sort: «Nodene sorteres etter synkende starttid (discover-time).» Stemmer dette? Svar ja eller nei og forklar kort."],
-    note: "Svaralternativene er laget for kortet. Løsningsforslaget sier at økende sluttid også gir full uttelling, fordi kantene da peker den andre veien.",
+    note: "Alternativene er skrevet for denne repetisjonen. Løsningsforslaget sier at økende sluttid også gir full uttelling, fordi kantene da peker den andre veien.",
     ownOptions: true,
     options: [
       { t: "Nei. Nodene sorteres etter synkende sluttid (finish-time).", ok: true },
@@ -275,7 +275,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e21d-2", lecture: 8, theme: 6, year: 2021, term: "desember 2021", oppg: 2,
     title: "Hva er topologisk sortering?", source: { oppg: "2021.des.tdt4120.oppg.no.pdf", losn: "2021.des.tdt4120.losn.no.pdf" },
     text: ["Hva er topologisk sortering? Forklar kort med egne ord."],
-    note: "Samme begrep spørres i 2019 nov. (oppgave 4) og i 2023 des. (oppgave 1d). Svaralternativene er laget for kortet.",
+    note: "Samme begrep spørres i 2019 nov. (oppgave 4) og i 2023 des. (oppgave 1d). Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "En rekkefølge av nodene i en DAG, der hver kant peker fra en node til en node som kommer senere i rekkefølgen.", ok: true },
@@ -298,7 +298,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e22a-5", lecture: 8, theme: 2, year: 2022, term: "august 2022", oppg: 5,
     title: "BFS, Prim og Dijkstra", source: { oppg: "2022.aug.tdt4120.oppg.no.pdf", losn: "2022.aug.tdt4120.losn.no.pdf" },
     text: ["Diskuter kort likheter og forskjeller mellom BFS, Prim og Dijkstra."],
-    note: "Svaralternativene er laget for kortet. Prim og Dijkstra kommer i forelesning 9 og 10. Kortet gjelder ideen om prioritetskø (H9).",
+    note: "Alternativene er skrevet for denne repetisjonen. Kortet gjelder ideen om prioritetskø (H9).",
     ownOptions: true,
     options: [
       { t: "Alle tre tar ut noder fra en kø eller prioritetskø. BFS bruker FIFO, mens Prim og Dijkstra prioriterer etter en nøkkel.", ok: true },
@@ -322,7 +322,7 @@ export const EXAM_CARDS_PART_8 = [
     title: "DFS med start i y", source: { oppg: "2024.des.tdt4120.oppg.no.pdf", losn: "2024.des.tdt4120.losn.no.pdf" },
     text: ["Utfør DFS på grafen nedenfor, slik at første kall til DFS-Visit starter i node y. Hva blir v.d og v.f for hver node v?"],
     figure: <OppgSti />,
-    note: "Svaret er fra løsningsforslaget, der både første rekke og andre rekke er gitt. Svaralternativene er laget for kortet. Node x er ikke nådd fra y, så den får sitt eget DFS-Visit-kall etterpå.",
+    note: "Svaret er fra løsningsforslaget, der både første rekke og andre rekke er gitt. Alternativene er skrevet for denne repetisjonen. Node x er ikke nådd fra y, så den får sitt eget DFS-Visit-kall etterpå.",
     ownOptions: true,
     options: [
       { t: "x.d = 7, y.d = 1, z.d = 2, w.d = 3, og x.f = 8, y.f = 6, z.f = 5, w.f = 4.", ok: true },
@@ -346,7 +346,7 @@ export const EXAM_CARDS_PART_8 = [
     title: "Nabomatrise for en urettet graf", source: { oppg: "2024.aug.tdt4120.oppg.no.pdf", losn: "2024.aug.tdt4120.losn.no.pdf" },
     text: ["Du skal representere grafen i figur 1 som en nabomatrise. Fyll inn 0 og 1 i tabellen."],
     figure: <OppgUrettet />,
-    note: "Kortet tar bare raden for node 1. Hele tabellen står i løsningsforslaget. Svaralternativene er laget for kortet.",
+    note: "Kortet tar bare raden for node 1. Hele tabellen står i løsningsforslaget. Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "0 1 1 1 1", ok: true },
@@ -369,7 +369,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-7", lecture: 8, theme: 2, practice: true, multi: false, ovNo: "8", oppg: 7, year: 2026, term: "øving 8", support: false,
     title: "Prioritetskøer i BFS og DFS", source: SRC_O8,
     text: ["Hvilke typer prioritetskøer bruker vi i BFS og i DFS til å holde styr på rekkefølgen vi skal besøke nodene i?"],
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
+    note: "Alternativene er fra øvingen.",
     options: [
       { t: "BFS bruker en kø, mens DFS bruker en stakk.", ok: true },
       { t: "BFS bruker en stakk, mens DFS bruker en kø.", ok: false },
@@ -390,7 +390,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-8", lecture: 8, theme: 2, practice: true, multi: false, ovNo: "8", oppg: 8, year: 2026, term: "øving 8", support: false,
     title: "Stakk som prioritetskø i BFS", source: SRC_O8,
     text: ["Hva gjør BFS hvis vi bruker en stakk som prioritetskø i algoritmen?"],
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
+    note: "Alternativene er fra øvingen.",
     options: [
       { t: "Et dybde-først-søk av nodene som kan nås fra startnoden.", ok: true },
       { t: "Et dybde-først-søk av alle nodene i grafen.", ok: false },
@@ -406,13 +406,13 @@ export const EXAM_CARDS_PART_8 = [
     traps: [
       { t: "Alle nodene i grafen", why: "BFS starter fra én node. Den besøker bare det som kan nås derfra." }
     ],
-    answer: "[[green:Et dybde-først-søk av nodene som kan nås fra startnoden.]]"
+    answer: "[[green:Et søk med dybde-først-prioritering av nodene som kan nås fra startnoden.]] Et direkte købytte kan gi et annet forgjengertre enn rekursiv DFS, fordi flere naboer merkes samtidig."
   },
   {
     id: "o8-10", lecture: 8, theme: 1, practice: true, multi: false, ovNo: "8", oppg: 10, year: 2026, term: "øving 8", support: false,
     title: "Minnekompleksitet for nabolister og nabomatrise", source: SRC_O8,
     text: ["Hva er minnekompleksiteten til en graf representert med henholdsvis nabolister og nabomatrise?"],
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
+    note: "Alternativene er fra øvingen.",
     options: [
       { t: "Θ(V + E) med nabolister og Θ(V²) med nabomatrise.", ok: true },
       { t: "Θ(E) med nabolister og Θ(V²) med nabomatrise.", ok: false },
@@ -433,7 +433,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-11", lecture: 8, theme: 1, practice: true, multi: false, ovNo: "8", oppg: 11, year: 2026, term: "øving 8", support: false,
     title: "Tidskompleksitet for å sjekke en kant", source: SRC_O8,
     text: ["Du skal sjekke om det finnes en kant (u, v) i en graf. Hva er tidskompleksiteten med henholdsvis nabolister og nabomatrise?"],
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
+    note: "Alternativene er fra øvingen.",
     options: [
       { t: "O(1) med nabolister og O(V) med nabomatrise.", ok: false },
       { t: "O(V) med nabolister og O(1) med nabomatrise.", ok: true },
@@ -455,7 +455,7 @@ export const EXAM_CARDS_PART_8 = [
     title: "Flytte brikker med færrest mulig flytt", source: SRC_O8,
     text: ["Et 3 × 3-spill med åtte brikker og én tom rute. Du kan skyve en brikke som er over, under eller ved siden av den tomme ruten inn i den tomme ruten. Målet er en gitt sluttform. Du vil finne ut hvordan man får til dette med færrest mulig flytt. Hvilken algoritme kan du bruke?"],
     figure: <OppgPuslespill />,
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget: hver tilstand er en node, og hvert flytt er en kant.",
+    note: "Svaralternativene er fra øvingen. Løsningen: hver tilstand er en node, og hvert flytt er en kant.",
     options: [
       { t: "BFS", ok: true },
       { t: "DFS", ok: false },
@@ -475,14 +475,14 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-13", lecture: 8, theme: 6, practice: true, multi: false, ovNo: "8", oppg: 13, year: 2026, term: "øving 8", support: false,
     title: "Rekkefølge for emner med forkunnskapskrav", source: SRC_O8,
     text: ["Du skal ta en liste med emner der noen emner er forkunnskap til andre. Du vil ha en rekkefølge der forkunnskapene alltid tas først. Hvilken algoritme passer best?"],
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget: lag en graf der hvert emne er en node, og en kant går fra forkunnskap til emnet.",
+    note: "Svaralternativene er fra øvingen. Løsningen: lag en graf der hvert emne er en node, og en kant går fra forkunnskap til emnet.",
     options: [
       { t: "Topologisk sortering", ok: true },
       { t: "BFS", ok: false },
       { t: "DFS", ok: false }
     ],
     steps: [
-      "Lag en rettet graf: emnene er noder, og en kant a → b betyr at a er forkunnskap til b. Grafen er en DAG.",
+      "Lag en rettet graf: emnene er noder, og en kant a → b betyr at a er forkunnskap til b. En gyldig studieplan finnes hvis grafen er en DAG.",
       "En topologisk sortering gir en rekkefølge der alle kanter peker framover. Da er forkunnskapene alltid før emnet."
     ],
     thinking: ["Hvilken rekkefølge gjør at alle kanter peker framover?"],
@@ -495,7 +495,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-14", lecture: 8, theme: 4, practice: true, multi: false, ovNo: "8", oppg: 14, year: 2026, term: "øving 8", support: false,
     title: "Hierarki med sjefer", source: SRC_O8,
     text: ["Konglomeratet har en hierarkisk struktur der hver ansatt har én sjef. Du vil at tiden for å sjekke om en ansatt er underordnet en annen skal være konstant. Hvilken algoritme passer best for å lage denne datastrukturen?"],
-    note: "Svaralternativene er fra øvingen. Oppgaven er basert på en eksamensoppgave. Fasit er fra løsningsforslaget.",
+    note: "Svaralternativene er fra øvingen. Oppgaven er basert på en eksamensoppgave. ",
     options: [
       { t: "DFS", ok: true },
       { t: "BFS", ok: false },
@@ -515,7 +515,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-15", lecture: 8, theme: 3, practice: true, multi: false, ovNo: "8", oppg: 15, year: 2026, term: "øving 8", support: false,
     title: "Hva gjelder for BFS?", source: SRC_O8,
     text: ["Hva er sant om BFS?"],
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
+    note: "Alternativene er fra øvingen.",
     options: [
       { t: "Fungerer ikke om grafen har sykler.", ok: false },
       { t: "Kan brukes til å finne korteste vei fra en node til en annen dersom alle kantvektene er like og ikke-negative.", ok: true },
@@ -536,7 +536,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-16", lecture: 8, theme: 4, practice: true, multi: true, ovNo: "8", oppg: 16, year: 2026, term: "øving 8", support: false,
     title: "Hva gjelder for DFS?", source: SRC_O8,
     text: ["Hva er sant om DFS? Kryss av alle riktige påstander."],
-    note: "Flere svar kan være riktige. Fasit er fra løsningsforslaget.",
+    note: "Flere svar kan være riktige. ",
     options: [
       { t: "Fungerer ikke om grafen har sykler.", ok: false },
       { t: "Kan brukes til kantklassifisering.", ok: true },
@@ -559,7 +559,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-19", lecture: 8, theme: 7, practice: true, multi: false, ovNo: "8", oppg: 19, year: 2026, term: "øving 8", support: false,
     title: "Legg til en kant i en rettet graf", source: SRC_O8,
     text: ["En rettet graf har n noder og like mange sterke komponenter. Hva skjer med antallet sterke komponenter hvis vi legger til en kant?"],
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
+    note: "Alternativene er fra øvingen.",
     options: [
       { t: "Antallet vil aldri endre seg.", ok: false },
       { t: "Antallet vil minke med opptil n − 1.", ok: true },
@@ -580,8 +580,8 @@ export const EXAM_CARDS_PART_8 = [
   {
     id: "o8-20", lecture: 8, theme: 7, practice: true, multi: false, ovNo: "8", oppg: 20, year: 2026, term: "øving 8", support: false,
     title: "Antall sterke komponenter og antall kanter", source: SRC_O8,
-    text: ["Vi har en graf med n > 1 noder og m kanter. Hva stemmer om antallet sterke komponenter?"],
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
+    text: ["Vi har en rettet graf med n > 1 noder og m kanter. Hva stemmer om antallet sterke komponenter?"],
+    note: "Alternativene er fra øvingen.",
     options: [
       { t: "Hvis m < n − 1, vil antall sterke komponenter alltid være større enn 1.", ok: true },
       { t: "Hvis m ⩾ n − 1, vil antall sterke komponenter alltid være større enn 1.", ok: false },
@@ -590,12 +590,12 @@ export const EXAM_CARDS_PART_8 = [
     ],
     steps: [
       "Alle noder ligger i minst én komponent, og det er minst én komponent. Det er høyst n komponenter.",
-      "For at alt skal være én komponent, må alle nodene være med i en sykel. Det krever minst n kanter, og i hvert fall n − 1.",
-      "Med færre enn n − 1 kanter kan ikke alle være i en sykel, så det er mer enn én komponent. Med m ⩾ n − 1 er det ikke nødvendigvis mer enn én."
+      "Hvis hele den rettede grafen er én sterk komponent og n > 1, må hver node ha minst én utgående kant for å kunne nå en annen node. Summen av utgradene er m, så m ≥ n.",
+      "Dermed er m < n − 1 tilstrekkelig til at det finnes flere komponenter. Grensen m < n er også tilstrekkelig."
     ],
-    thinking: ["Hvor mange kanter trengs minst for at alle nodene skal være i én sykel?"],
+    thinking: ["Hvilken minste utgrad må hver node ha hvis alle kan nå hverandre?"],
     traps: [
-      { t: "m ⩾ n − 1", why: "Med n − 1 kanter kan vi lage en sykel med alle nodene, og da er det én komponent. Det er ikke alltid mer enn én." }
+      { t: "m ⩾ n − 1", why: "En rettet sykel gjennom alle n nodene har n kanter og én sterk komponent. Den oppfyller m ≥ n − 1." }
     ],
     answer: "[[green:Hvis m < n − 1, er det alltid mer enn én sterk komponent.]]"
   },
@@ -603,7 +603,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-23", lecture: 8, theme: 5, practice: true, multi: false, ovNo: "8", oppg: 23, year: 2026, term: "øving 8", support: false,
     title: "Kantklassifisering i et tre", source: SRC_O8,
     text: ["Du kjører kantklassifisering på et tre. Hvilke typer kanter kan du ende opp med?"],
-    note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
+    note: "Alternativene er fra øvingen.",
     options: [
       { t: "Bakoverkanter (back edges)", ok: false },
       { t: "Krysskanter (cross edges)", ok: false },
@@ -624,7 +624,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "o8-24", lecture: 8, theme: 5, practice: true, multi: true, ovNo: "8", oppg: 24, year: 2026, term: "øving 8", support: false,
     title: "Kantklassifisering i en DAG", source: SRC_O8,
     text: ["Du kjører kantklassifisering på en rettet asyklisk graf (en DAG). Hvilke typer kanter kan du ende opp med? Kryss av alle riktige."],
-    note: "Flere svar kan være riktige. Fasit er fra løsningsforslaget.",
+    note: "Flere svar kan være riktige. ",
     options: [
       { t: "Krysskanter (cross edges)", ok: true },
       { t: "Tre-kanter (tree edges)", ok: true },
@@ -646,7 +646,7 @@ export const EXAM_CARDS_PART_8 = [
     title: "Hvilke sekvenser er topologiske sorteringer?", source: SRC_O8,
     text: ["Hvilke sekvenser er topologiske sorteringer av denne grafen? (Originalfiguren står i øving 8, spørsmål 4.)"],
     figure: <OppgDAG />,
-    note: "Flere svar kan være riktige. Fasit er fra løsningsforslaget: tre sekvenser er gyldige.",
+    note: "Flere svar kan være riktige. Løsningen: tre sekvenser er gyldige.",
     options: [
       { t: "⟨4, 5, 6, 1, 3, 2⟩", ok: false },
       { t: "⟨3, 4, 5, 6, 1, 2⟩", ok: true },
@@ -674,7 +674,7 @@ export const EXAM_CARDS_PART_8 = [
     title: "Mulige besøksrekkefølger for BFS", source: SRC_O8,
     text: ["Du kjører BFS fra node 1 i grafen i figuren. Nabolistene har tilfeldig rekkefølge. I hvilke rekkefølger kan nodene besøkes? (Originalfiguren står i øving 8, spørsmål 5.)"],
     figure: <OppgBFS />,
-    note: "Flere svar kan være riktige. Fasit er fra løsningsforslaget.",
+    note: "Flere svar kan være riktige. ",
     options: [
       { t: "⟨1, 2, 5, 3, 6, 4⟩", ok: true },
       { t: "⟨1, 5, 3, 2, 4, 6⟩", ok: true },
@@ -703,7 +703,7 @@ export const EXAM_CARDS_PART_8 = [
     title: "Den første sterke komponenten som oppdages", source: SRC_O8,
     text: ["Kjør Strongly-Conn-Comp på grafen i figuren. Node A besøkes først. Hvilke noder inngår i den første sterke komponenten som oppdages? (Originalfiguren står i øving 8, spørsmål 17.)"],
     figure: <OppgSCC />,
-    note: "Flere svar kan være riktige. Fasit er fra løsningsforslaget.",
+    note: "Flere svar kan være riktige. ",
     options: [
       { t: "A", ok: true },
       { t: "B", ok: true },
@@ -715,13 +715,13 @@ export const EXAM_CARDS_PART_8 = [
       { t: "H", ok: false }
     ],
     steps: [
-      "Den første komponenten som oppdages, er den med høyest f. Når A besøkes først, får A høyest f i sin komponent.",
+      "Den første komponenten som oppdages, er den med høyest f. I denne grafen kan A nå alle nodene. DFS-Visit fra A avsluttes sist, så A får størst sluttid i hele grafen.",
       "A → B → G → F → A er en sykel, så A, B, F og G er i samme sterke komponent.",
-      "C, D, E og H er ikke i sykelen, så de er egne komponenter."
+      "Ingen av C, D, E og H har en vei tilbake til A, så de ligger utenfor komponenten til A."
     ],
     thinking: ["Hvilke noder kan nås fra A, og kan alle av dem nå tilbake til A?"],
     traps: [
-      { t: "C eller H", why: "C og H er på veien mot D, men det finnes ingen vei tilbake til C eller H fra A." }
+      { t: "C eller H", why: "C og H kan nås fra A, men kan ikke nå A tilbake." }
     ],
     answer: "[[green:A, B, F og G.]] Sykelen A → B → G → F → A er den første komponenten."
   },
@@ -730,7 +730,7 @@ export const EXAM_CARDS_PART_8 = [
     title: "Antall sterke komponenter i grafen", source: SRC_O8,
     text: ["Hvor mange sterke komponenter finnes det i grafen i figuren? (Originalfiguren står i øving 8, spørsmål 18.)"],
     figure: <OppgSCC />,
-    note: "Svaralternativene er de fire som er synlige i øvingen. Fasit er fra løsningsforslaget.",
+    note: "Svaralternativene er de fire som er synlige i øvingen. ",
     options: [
       { t: "3", ok: false },
       { t: "5", ok: true },
@@ -744,7 +744,7 @@ export const EXAM_CARDS_PART_8 = [
     ],
     thinking: ["Hvilke noder kan nå tilbake til seg selv?"],
     traps: [
-      { t: "6", why: "Det ville vært riktig hvis A, B, F og G var fire egne komponenter. Men de ligger i én sykel." }
+      { t: "6", why: "Fire noder danner én komponent, og hver av de fire andre utgjør sin egen. Det gir 1 + 4 = 5." }
     ],
     answer: "[[green:5 sterke komponenter: {A, B, F, G}, {C}, {D}, {E} og {H}.]]"
   },
@@ -752,7 +752,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e24a-8", lecture: 14, theme: 6, year: 2024, term: "5. august 2024", oppg: 8,
     title: "Lengste enkle vei", source: SRC_24A,
     text: ["Du ønsker å finne lengste enkle vei fra node s til node t i en vektet graf. Hvordan kan du gjøre det? Er det tilfeller der metoden ikke vil fungere? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Gang alle vektene med −1 og kjør Bellman-Ford. Metoden feiler hvis en vei fra s til t kan gå gjennom en positiv sykel.", ok: true },
@@ -777,7 +777,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e24a-11", lecture: 14, theme: 5, year: 2024, term: "5. august 2024", oppg: 11,
     title: "Hva er et nodedekke?", source: SRC_24A,
     text: ["Hva er et nodedekke (vertex cover)?"],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "En delmengde av nodene der minst ett av endepunktene til hver kant er med i delmengden.", ok: true },
@@ -801,7 +801,7 @@ export const EXAM_CARDS_PART_8 = [
     id: "e26a-20", lecture: 14, theme: 6, year: 2026, term: "3. august 2026", oppg: 20,
     title: "Spenntre med få løvnoder", source: SRC_26A,
     text: ["Du får oppgitt en sammenhengende, urettet graf G, og vil finne et spenntre for G med så få løvnoder som mulig. Forklar enten hvordan dette kan gjøres effektivt, eller hvorfor det trolig ikke kan gjøres effektivt."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Trolig ikke effektivt. Det er NP-hardt, siden en hamiltonsti kan reduseres fra HAM-CYCLE ved å duplisere en node.", ok: true },
