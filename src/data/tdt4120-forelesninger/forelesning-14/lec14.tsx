@@ -701,7 +701,7 @@ function N14WidgetFig({ step }) {
 function N14VcHamFig({ step }) {
   const P = { w: [30, 40], x: [130, 40], z: [30, 180], y: [130, 180] };
   const KANTER = [["w", "x"], ["w", "z"], ["w", "y"], ["x", "y"]];
-  const W = { wx: [185, 20], wz: [185, 75], wy: [185, 130], xy: [185, 185] };
+  const W = { wx: [200, 20], wz: [200, 75], wy: [200, 130], xy: [200, 185] };
   const valgtW = step >= 6, valgtY = step >= 7, sel = step >= 8, ferdig = step >= 9;
   const grønn = { stroke: SOLID.ok, strokeWidth: 5, fill: "none" };
   const grå = { stroke: GRA, strokeWidth: 2, fill: "none" };
@@ -724,17 +724,17 @@ function N14VcHamFig({ step }) {
         );
       })}
       {vis && <text data-role="label" x="80" y="222" textAnchor="middle" style={{ fill: pageCol("n"), fontSize: 14, fontWeight: 800 }}>k = 2</text>}
-      {vis && <line data-role="line" x1="225" y1="54" x2="225" y2="75" style={liste(valgtW)} />}
-      {vis && <line data-role="line" x1="225" y1="109" x2="225" y2="130" style={liste(valgtW)} />}
-      {vis && <line data-role="line" x1="225" y1="164" x2="225" y2="185" style={liste(valgtY)} />}
+      {vis && <line data-role="line" x1="200" y1="54" x2="200" y2="75" style={liste(valgtW)} />}
+      {vis && <line data-role="line" x1="200" y1="109" x2="200" y2="130" style={liste(valgtW)} />}
+      {vis && <line data-role="line" x1="200" y1="164" x2="200" y2="185" style={liste(valgtY)} />}
       {vis && Object.keys(W).map(t => (
         <g key={"w" + t}>
           <rect x={W[t][0] - 40} y={W[t][1]} width="80" height="34" rx="6" style={{ fill: "var(--surface)", stroke: ferdig ? SOLID.ok : pageCol("B"), strokeWidth: 2 }} />
           <text data-role="label" x={W[t][0]} y={W[t][1] + 22} textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 14, fontWeight: 800 }}>{t}</text>
         </g>
       ))}
-      {sel && <line data-role="line" x1="286" y1="37" x2="265" y2="37" style={ferdig ? grønn : grå} />}
-      {sel && <line data-role="line" x1="286" y1="202" x2="265" y2="202" style={ferdig ? grønn : grå} />}
+      {sel && <line data-role="line" x1="286" y1="37" x2="240" y2="37" style={ferdig ? grønn : grå} />}
+      {sel && <line data-role="line" x1="286" y1="202" x2="240" y2="202" style={ferdig ? grønn : grå} />}
       {sel && [["1", 37], ["2", 202]].map(([t, y]) => (
         <g key={"s" + t}>
           <circle cx="300" cy={y} r="14" style={{ fill: "var(--surface)", stroke: pageCol("m3"), strokeWidth: 2.5 }} />
