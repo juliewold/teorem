@@ -87,7 +87,7 @@ export const LECTURE12 = {
                 <tr><td>Maks-flyt</td><td>{rtc12("4")}</td><td>{rtc12("4")}</td></tr>
               </tbody>
             </table>
-            <p>{rtc12("Ford-Fulkerson må bruke en bakoverkant i runde 2. Edmonds-Karp finner ikke den stien, fordi BFS finner de korteste stiene først.")}</p>
+            <p>{rtc12("Med de uheldige stiene bruker Ford-Fulkerson en bakoverkant i runde 2. Edmonds-Karp finner ikke den stien, fordi BFS finner de korteste stiene først.")}</p>
             <h3>Et større eksempel: CLRS 24.1</h3>
             <p>{rtc12("Nettverket er CLRS figur 24.1. Edmonds-Karp finner tre forøkende stier, og maks-flyten er $23$.")}</p>
             <SimEdmondsKarp />
