@@ -136,7 +136,7 @@ export const OVING_KORT_FOR_F12 = [
     { t: "f(u, v) = 0 og c(u, v) = 3", ok: false },
     { t: "f(u, v) = 6 og f(v, u) = 3", ok: false }
   ], [
-    "Notasjonen er f(u, v)/c(u, v): først flyten, så kapasiteten (CLRS s. 671).",
+    "Notasjonen er f(u, v)/c(u, v): først flyten, så kapasiteten.",
     "Derfor er flyten 3 og kapasiteten 6."
   ], "[[green:c(u, v) = 6 og f(u, v) = 3.]] Flyt står først, kapasitet etter skråstreken."),
 
