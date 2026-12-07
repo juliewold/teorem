@@ -217,7 +217,7 @@ export const LECTURE13 = {
             <h3>Hvorfor sammenligne, og ikke måle absolutt?</h3>
             <p>{rt("Den [[blue:absolutte vanskegraden]] til et problem er mest av teoretisk interesse. I praksis sammenligner vi problemer: vi viser at ett problem er minst like vanskelig som et annet.")}</p>
             <h3>Tre slags reduksjoner (fra forelesning 2)</h3>
-            <p>{rt("Turing-reduksjonen er den generelle: algoritmen for $A$ kan kalle $B$ flere ganger. Karp-reduksjonen bruker ett kall, og svaret må bevares. Levin-reduksjonen gjelder søkeproblemer: den oversetter også løsninger tilbake.")}</p>
+            <p>{rt("Cook-reduksjonen (Turing) er den generelle: algoritmen for $X$ kan kalle en algoritme for $Y$ flere ganger. Levin-reduksjonen gjelder søkeproblemer: den oversetter også løsninger tilbake. Karp-reduksjonen bruker ett kall, og svaret må bevares.")}</p>
             <N13ReduksjonTyperFig />
             <div className="rule"><b>Hvilken brukes?</b> {rt("i denne forelesningen er det Karp-reduksjoner for beslutningsproblemer, og Levin-reduksjoner for søkeproblemer (tema 4). Turing-reduksjoner brukes ikke til å definere NP-kompletthet her.")}</div>
             <h3>Skattekistene: å redusere er å sammenligne</h3>
