@@ -499,6 +499,11 @@ export const useAdminFlashcards = () => {
     return allSubtopics.filter((s) => s.topicId === topicId);
   }, [subtopicsBySubject]);
 
+  // Unfiltered by search, in the same order as the tree, so the editor can step through a subtopic.
+  const getFlashcardsInSubtopic = useCallback((subtopicId: string) => {
+    return flashcards.filter((f) => f.subtopicId === subtopicId);
+  }, [flashcards]);
+
   return {
     tree: filteredTree,
     isLoading,
@@ -528,5 +533,6 @@ export const useAdminFlashcards = () => {
     examTaskOptions,
     getTopicsForSubject,
     getSubtopicsForTopic,
+    getFlashcardsInSubtopic,
   };
 };

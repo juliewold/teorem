@@ -44,10 +44,15 @@ export const AdminFlashcardsPage = () => {
     examTaskOptions,
     getTopicsForSubject,
     getSubtopicsForTopic,
+    getFlashcardsInSubtopic,
   } = useAdminFlashcards();
 
   const topics = useMemo(() => getTopicsForSubject(form.subjectId), [getTopicsForSubject, form.subjectId]);
   const subtopics = useMemo(() => getSubtopicsForTopic(form.topicId, form.subjectId), [getSubtopicsForTopic, form.topicId, form.subjectId]);
+  const siblingCards = useMemo(
+    () => (editingFlashcard ? getFlashcardsInSubtopic(editingFlashcard.subtopicId) : []),
+    [getFlashcardsInSubtopic, editingFlashcard],
+  );
 
   return (
     <main className="page-container">
@@ -237,11 +242,13 @@ export const AdminFlashcardsPage = () => {
         form={form}
         topics={topics}
         subtopics={subtopics}
+        siblingCards={siblingCards}
         isSaving={isSaving}
         errorMessage={errorMessage}
         successMessage={successMessage}
         examTaskOptions={examTaskOptions}
         onClose={closeModal}
+        onNavigate={openModalForEdit}
         onUpdateForm={updateForm}
         onSubmit={handleSubmit}
         onSaveAndNext={handleSaveAndNext}
