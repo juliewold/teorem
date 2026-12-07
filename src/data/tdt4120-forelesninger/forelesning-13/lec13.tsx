@@ -330,7 +330,7 @@ export const LECTURE13 = {
             <div className="rule"><b>Hypotesen:</b> {rt("de fleste tror at $P \\neq NP$. Det er ikke bevist. Ikke bruk $P = NP$ som et bevist faktum.")}</div>
             <div className="rule"><b>{rt("Hvis $P = NP$:")}</b> {rt("alle ikke-trivielle språk i $P$ er NP-komplette. Dette følger av CLRS øvelse 34.3-6, der $\\emptyset$ og $\\{0,1\\}^*$ er de eneste språkene i $P$ som ikke er komplette for $P$.")}</div>
             <div className="rule"><b>{rt("Hvis $P \\neq NP$:")}</b> {rt("ingen NP-komplett språk er i $P$. Da er $P$ og NPC disjunkte.")}</div>
-            <div className="rule"><b>Hvorfor $P = NP$ følger:</b> {rt("reduksjonene er polynomiske og bevarer svaret. Hvis ett NP-komplett problem kan løses i polynomisk tid, kan alt i NP løses i polynomisk tid ved å oversette til det problemet (lysark 145–149).")}</div>
+            <div className="rule"><b>{rt("Hvorfor $P = NP$ følger:")}</b> {rt("reduksjonene er polynomiske og bevarer svaret. Hvis ett NP-komplett problem kan løses i polynomisk tid, kan alt i NP løses i polynomisk tid ved å oversette til det problemet (lysark 145–149).")}</div>
             <div className="warn"><b>Karp-reduksjoner:</b> {rt("fra et ikke-trivielt språk kan vi ikke redusere til $\\emptyset$ eller $\\Sigma^*$. Derfor står de utenfor NP-hard.")}</div>
             <h3>Bevis for NP-kompletthet: fast fremgangsmåte</h3>
             <N13BevisFig />

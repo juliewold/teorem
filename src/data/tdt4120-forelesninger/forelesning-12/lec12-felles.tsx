@@ -348,9 +348,9 @@ const DERIV_KW = new Set(["for", "while", "each", "in", "to", "if", "else", "ret
 export function colorDerivation12(text) {
   const parts = String(text).match(/c_f\(p\)|c_f|[\p{L}\p{N}_]+|\s+|[^\p{L}\p{N}_\s]/gu) || [];
   return parts.map((p, k) => {
-    if (DERIV_KW.has(p)) return <span key={k} className="pk">{p}</span>;
-    if (DERIV_SYM[p]) return <span key={k} style={{ color: "var(--c12-" + DERIV_SYM[p] + ")", fontWeight: 800 }}>{p}</span>;
-    return <span key={k}>{p}</span>;
+    if (DERIV_KW.has(p)) return <span key={k} className="pk">{medNotasjon(p)}</span>;
+    if (DERIV_SYM[p]) return <span key={k} style={{ color: "var(--c12-" + DERIV_SYM[p] + ")", fontWeight: 800 }}>{medNotasjon(p)}</span>;
+    return <span key={k}>{medNotasjon(p)}</span>;
   });
 }
 export function Derivation12({ title, code, cols, rows, sums, result, lineColors }) {
