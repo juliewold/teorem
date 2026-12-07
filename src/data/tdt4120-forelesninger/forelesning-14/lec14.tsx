@@ -199,13 +199,13 @@ export const EXAM_CARDS_PART_12 = [
     id: "e25a-7", lecture: 14, theme: 7, year: 2025, term: "5. august 2025", oppg: 7,
     title: "Euklidsk TSP der noder kan besøkes flere ganger", source: SRC_25A,
     text: [
-      "Gløgsund spiller et spill der hun skal utforske et sett med landsbyer. Hun mener det er omtrent som handelsreiseproblemet (TSP), men det er to forskjeller: 1. nodene er punkter i planet, og kostnaden er avstanden i rett linje. 2. Hun kan besøke en node flere ganger. Klokland opplyser at euklidsk TSP fortsatt er NP-hardt.",
+      "Gløgsund spiller et spill der hun skal utforske et sett med landsbyer. Hun mener det er omtrent som handelsreiseproblemet (TSP), men det er to forskjeller: 1. nodene er punkter i planet, og kostnaden er avstanden i rett linje. 2. Hun kan besøke en node flere ganger.",
       "Hjelp Gløgsund, ved å enten finne en effektiv algoritme for problemet, eller ved å bruke en reduksjon til å vise at det er NP-hardt. Forklar svaret ditt. (Oppgave 8, der spillet også har teleportasjon, er ikke tatt med her.)"
     ],
     note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget: euklidsk TSP er NP-hardt, og det å besøke noder flere ganger endrer ikke svaret.",
     ownOptions: true,
     options: [
-      { t: "Det er NP-hardt. Å besøke noder flere ganger lønner seg aldri, fordi trekantulikheten gjør at direkte veier ikke er lengre enn omveier. Reduksjonen fra euklidsk TSP bruker de samme punktene og avstandene.", ok: true },
+      { t: "Det er NP-hardt. Å besøke noder flere ganger lønner seg aldri, fordi trekantulikheten gjør at direkte veier ikke er lengre enn omveier. Reduksjonen fra TSP er dermed triviell.", ok: true },
       { t: "Det er polynomisk, fordi euklidsk TSP er et spesialtilfelle med en enkel grådig løsning.", ok: false },
       { t: "Det er NP-hardt bare fordi vi tillater at noder besøkes flere ganger. Uten det er det polynomisk.", ok: false },
       { t: "Vi vet ikke, fordi problemet ikke er i NP, så vi kan ikke si noe om vanskeligheten.", ok: false }
