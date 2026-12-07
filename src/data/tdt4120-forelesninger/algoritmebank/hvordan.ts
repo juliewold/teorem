@@ -231,7 +231,7 @@ export const HV = {
   "MST-Kruskal": {
     p: "Gitt en sammenhengende, urettet, vektet graf, returner kantene i et minimalt spenntre.",
     h: "Sorter alle kantene i ikke-synkende vekt. Start med én mengde per node. For hver kant $uv$, sammenlign røttene. Er de ulike, ta kanten og slå sammen mengdene. Er de like, hopp over kanten.",
-    k: "Mengdene er komponentene dannet av valgte kanter. Når $uv$ velges, respekterer snittet rundt komponenten til $u$ de valgte kantene. En lettere kant over snittet ville blitt behandlet før. Den kunne ikke ha blitt valgt eller forkastet da: endene ligger fremdeles i ulike komponenter. Dermed er $uv$ lett over snittet og trygg.",
+    k: "Mengdene er komponentene dannet av valgte kanter. Når $uv$ velges, respekterer snittet rundt komponenten til $u$ de valgte kantene. En lettere kant over snittet ville blitt behandlet før. Den ville blitt valgt, fordi endene ligger i ulike komponenter, og da ville den vært blant de valgte kantene og krysset snittet. Det strider mot at snittet respekterer de valgte kantene. Dermed er $uv$ lett over snittet og trygg.",
     f: ["Vekter kan være like eller negative. På en usammenhengende graf gir algoritmen en minimal spennskog."],
     s: ["Kantlisten og en disjunkt-mengde-skog holder orden på flere deltrær samtidig. Til forskjell fra Prim må kantene sorteres, med mindre de allerede er i riktig rekkefølge."]
   },

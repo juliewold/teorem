@@ -133,7 +133,7 @@ export const LECTURE9 = {
             <div className="rule"><b>Idé:</b> {rt("gå gjennom kantene fra den letteste. Ta kanten hvis den binder sammen to ulike trær. Hopp over den hvis den lager en sykel.")}</div>
             <div className="rule"><b>Sammenhengen med skogen:</b> {rt("hver sjekk er to Find-Set, og hver valgt kant er en Union. Skogen under grafen viser hvilke noder som er i samme tre.")}</div>
             <SimKruskal />
-            <div className="rule">{rt("Hvorfor er kanten trygg? Snittet rundt treet til $u$ respekterer [[vA:$A$]]. Kanten $(u, v)$ er den letteste kanten over snittet som er behandlet så langt, og en lettere kant over snittet ville blitt behandlet før. Den kunne ikke ha blitt valgt eller forkastet, fordi endene var i ulike trær. Derfor er $(u, v)$ trygg.")}</div>
+            <div className="rule">{rt("Hvorfor er kanten trygg? Snittet rundt treet til $u$ respekterer [[vA:$A$]]. Kanten $(u, v)$ er den letteste kanten over snittet som er behandlet så langt, og en lettere kant over snittet ville blitt behandlet før. En slik kant ville blitt valgt, fordi endene lå i ulike trær. Da ville den vært med i $A$ over snittet, i strid med at snittet respekterer $A$. Derfor er $(u, v)$ trygg.")}</div>
             <Fordyp tittel="Kjøretid for MST-Kruskal">
               <p>{rt("For en sammenhengende, enkel graf er kjøretiden $O(E\\lg V)$. Sorteringen koster $O(E\\lg E)$. Vi gjør et konstant antall skogoperasjoner per kant, og de koster $O(E\\,\\alpha(V))$. Fordi en enkel graf har høyst $V^2$ kanter, er $\\lg E = O(\\lg V)$, så totalen blir $O(E\\lg V)$.")}</p>
             </Fordyp>
@@ -180,7 +180,7 @@ export const LECTURE9 = {
                 <tr><td><b>Starter med</b></td><td>alle kantene, sortert</td><td>én startnode</td></tr>
                 <tr><td><b>Datastruktur</b></td><td>disjunkte mengder (skog)</td><td>prioritetskø (binær haug)</td></tr>
                 <tr><td><b>Kjøretid</b></td><td>{rt("$O(E \\lg V)$")}</td><td>{rt("$O(E \\lg V)$ med binær haug")}</td></tr>
-                <tr><td><b>Passer best</b></td><td>når alle kantene er gitt på forhånd</td><td>når en startnode er gitt, og grafen er tett: nabomatrise gir $\\Theta(V^2)$</td></tr>
+                <tr><td><b>Passer best</b></td><td>når alle kantene er gitt på forhånd</td><td>{rt("når en startnode er gitt, og grafen er tett: nabomatrise gir $\\Theta(V^2)$")}</td></tr>
               </tbody>
             </table>
             <div className="warn"><b>Snubletråd:</b> {rt("Kruskal gir en minimal spennskog på en usammenhengende graf. Prims tre fra startnoden dekker bare startnodens komponent.")}</div>
