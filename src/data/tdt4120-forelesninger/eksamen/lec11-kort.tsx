@@ -14,9 +14,15 @@ const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat
 const SRC_23A = { oppg: "2023.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2023.aug.tdt4120.losn.no.pdf" };
 const SRC_24A = { oppg: "2024.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2024.aug.tdt4120.losn.no.pdf" };
 const SRC_26A = { oppg: "2026.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2026.aug.tdt4120.losn.no.pdf" };
-const SRC_O11 = { oppg: "Øving 11, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/11", losn: "lf-11 (løsningsforslag til øving 11)" };
+const SRC_18A = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.aug.tdt4120.losn.no.pdf" };
+const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.des.tdt4120.losn.no.pdf" };
+const SRC_O11 ={ oppg: "Øving 11, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/11", losn: "lf-11 (løsningsforslag til øving 11)" };
 
-export const EXAM_CARDS_PART_LEC11 = [
+// Visningsnummeret for temaene i forelesning 11 (ID → nummer i rekkefølgen). Kortene viser nummeret, ikke ID-en.
+export const TEMA_NUMMER_11 = { 3: 4, 4: 5, 5: 3 };
+export const medTemaNummer11 = card => (card.lecture === 11 ? { ...card, temaNummer: TEMA_NUMMER_11[card.theme] ?? card.theme } : card);
+
+const EXAM_CARDS_PART_LEC11_KILDE = [
   // ---- Flyttet hit fra andre filer ----
   // (e24a-15 står her først. Teksten og svaralternativene er uendret fra ekstra-eksamenskort.tsx.)
 
@@ -223,23 +229,70 @@ export const EXAM_CARDS_PART_LEC11 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Start med én per direkte kant og null ellers, inkludert på diagonalen. I iterasjon k: t[i][j] = t[i][j] + t[i][k] · t[k][j].", ok: true },
+      { t: "Start med 1 for hver direkte kant og 0 ellers. I iterasjon k: t[i][j] = t[i][j] + t[i][k] · t[k][j].", ok: true },
       { t: "Bruk Floyd-Warshall med min og +, som gir antall stier.", ok: false },
       { t: "Bytt ∨ med ∧ og ∧ med ∨, så teller den stiene.", ok: false },
       { t: "Det går ikke å telle stier med transitiv lukking.", ok: false }
     ],
     steps: [
-      "Start med de direkte kantene. Sett diagonalen til 0 slik at tomme stier ikke telles i produktet. Når vi åpner for k, beholder vi de gamle stiene som ikke bruker k som mellomnode.",
+      "Start med de direkte kantene. Diagonalen er 0, så tomme stier telles ikke. Når vi åpner for k, beholder vi de gamle stiene som ikke bruker k som mellomnode.",
       "Deretter teller vi alle stier som går via k: én sti fra i til k og én fra k til j. Det gir t[i][k] · t[k][j].",
-      "I en DAG møtes de to delstiene bare i k. Ellers ville de danne en sykel. Diagonalen forblir 0, så rad og kolonne k endres ikke i denne runden."
+      "Grafen har ingen sykler, så stiene fra i til k og fra k til j deler ingen noder. Hver kombinasjon telles én gang. Med t[k][k] = 0 endres rad og kolonne k ikke i runden."
     ],
     thinking: ["Hvor mange kombinasjoner av en sti fra i til k og en sti fra k til j finnes?"],
     traps: [
       { t: "Floyd-Warshall med min", why: "min og + gir korteste vei, ikke antall stier." }
     ],
-    answer: "[[green:Oppdater t[i][j] til t[i][j] + t[i][k] · t[k][j] i hver iterasjon.]] Start med null på diagonalen. Hvis også tomme stier skal telles, sett diagonalen til 1 etter løkkene."
+    answer: "[[green:Oppdater t[i][j] til t[i][j] + t[i][k] · t[k][j] i hver iterasjon.]] Startverdiene er 1 for direkte kanter og 0 ellers. Vi teller stier med minst én kant."
+  },
+  {
+    id: "e18d-5", lecture: 11, theme: 4, year: 2018, term: "10. desember 2018", oppg: 5,
+    title: "Hva π_ij betyr", source: SRC_18D,
+    text: ["Anta at Π er en forgjengermatrise for alle-til-alle-varianten av korteste vei-problemet. Hva representerer π_ij, om du antar π_ij ≠ nil?"],
+    note: "Svaralternativene er laget for kortet. Fasiten er kort: forgjengeren til j langs en korteste vei fra i til j.",
+    ownOptions: true,
+    options: [
+      { t: "Forgjengeren til j langs en av de korteste veiene fra i til j.", ok: true },
+      { t: "Etterfølgeren til i langs en av de korteste veiene fra i til j.", ok: false },
+      { t: "Lengden på den korteste veien fra i til j.", ok: false },
+      { t: "Forgjengeren til i langs en av de korteste veiene fra j til i.", ok: false }
+    ],
+    steps: [
+      "π_ij er noden rett før j på en korteste vei fra i til j. Den sier hvor veien kommer fra, ikke hvor lang den er.",
+      "Med π_ij ≠ NIL finnes en sti fra i til j, og π_ij er den siste noden før j."
+    ],
+    thinking: ["Hvilken node står rett før j i forgjengermatrisen?"],
+    traps: [
+      { t: "Lengden", why: "Lengden står i D. Π gir noden før j på veien." }
+    ],
+    answer: "[[green:Forgjengeren til j langs en av de korteste veiene fra i til j.]]"
+  },
+  {
+    id: "e18a-12", lecture: 11, theme: 5, year: 2018, term: "15. august 2018", oppg: 12,
+    title: "Oppdatere transitiv lukning etter en ny kant", source: SRC_18A,
+    text: ["Anta at du har funnet den transitive lukningen G* = (V, E*) av grafen G = (V, E), i form av en boolsk matrise. Vis hvordan G* kan oppdateres effektivt dersom en kant {u, v} legges til i G. Hva blir kjøretiden?"],
+    note: "Svaralternativene er laget for kortet. Fasiten bruker samme idé: nye par kommer fra stier som går gjennom den nye kanten.",
+    ownOptions: true,
+    options: [
+      { t: "For alle s som kan nå u, og alle t som kan nås fra v, sett s → t i matrisen. Kjøretid O(V²).", ok: true },
+      { t: "Sett bare u → v i matrisen. Kjøretid O(1).", ok: false },
+      { t: "Sett alle celler i rad u til 1. Kjøretid O(V).", ok: false },
+      { t: "Kjør Dijkstra fra hver node. Kjøretid O(V · E lg V).", ok: false }
+    ],
+    steps: [
+      "En ny sti må bruke den nye kanten u → v. Den består av en sti fra s til u, kanten u → v, og en sti fra v til t.",
+      "Vi sjekker alle par (s, t), og det er høyst V² av dem. Hvert par sjekkes i konstant tid.",
+      "[[green:Kjøretiden er O(V²).]]"
+    ],
+    thinking: ["Hvilke par (s, t) kan få en ny sti når kanten u → v kommer til?"],
+    traps: [
+      { t: "Bare u → v", why: "Den nye kanten gir også stier for alle noder som kan nå u, og alle som kan nås fra v." }
+    ],
+    answer: "[[green:For alle s som kan nå u, og alle t som kan nås fra v, sett s → t. Kjøretiden er O(V²).]]"
   }
 ];
+
+export const EXAM_CARDS_PART_LEC11 = EXAM_CARDS_PART_LEC11_KILDE.map(medTemaNummer11);
 
 // Øvingsoppgavene fra øving 11 med løsningsforslag. Kodeoppgavene 9 og 14, refleksjon (1) og korteste-vei-tre (13) er ikke med.
 const ov = (id, oppg, title, text, options, steps, answer, extra = {}) => ({
@@ -258,7 +311,7 @@ export const OVING_KORT_FOR_F11 = [
     "Dijkstra er riktig her, fordi kantvektene ikke er negative."
   ], "[[green:Kjør algoritmen én gang fra hver node, totalt Θ(V) ganger.]] Θ(V) angir antall kjøringer, ikke kjøretiden."),
 
-  ov("o11-3", 3, "Alle-til-alle med SSSP, og kjøretid", ["Hvordan kan du raskest finne korteste vei mellom alle par med noder i en rettet graf med minst én kant og uten negative sykler ved å kjøre en av algoritmene nedenfor fra hver node? Hva blir kjøretiden?"], [
+  ov("o11-3", 3, "Alle-til-alle med SSSP, og kjøretid", ["Hvordan kan du raskest finne korteste vei mellom alle par med noder i en rettet graf uten negative sykler ved å kjøre en av algoritmene nedenfor fra hver node? Hva blir kjøretiden?"], [
     { t: "Bellman-Ford, O(V²E)", ok: true },
     { t: "Bellman-Ford, O(V³)", ok: false },
     { t: "Dijkstra med min-haug, O(V² lg V + VE)", ok: false },
@@ -335,7 +388,7 @@ export const OVING_KORT_FOR_F11 = [
     "Enten finnes det en sti uten k, eller så finnes det en sti via k, som er en sti fra i til k og en fra k til j."
   ], "[[green:t(k)_ij = t(k−1)_ij ∨ (t(k−1)_ik ∧ t(k−1)_kj).]] ∨ er «eller» og ∧ er «og»."),
 
-  ov("o11-12", 12, "Transitiv lukning med den generelle Floyd-Warshall", ["Vi skal implementere transitiv lukning ved å bruke den generelle varianten av Floyd-Warshall. Du skal avgjøre hvilke funksjoner f og g den modifiserte Floyd-Warshall må bruke for å gi den transitive lukningen. Som input får du nabomatrisen T. Sett diagonalen til 1 før løkkene hvis tomme stier skal telle som nåbarhet."], [
+  ov("o11-12", 12, "Transitiv lukning med den generelle Floyd-Warshall", ["Vi skal implementere transitiv lukning ved å bruke den generelle varianten av Floyd-Warshall. Du skal avgjøre hvilke funksjoner f og g den modifiserte Floyd-Warshall må bruke for å gi den transitive lukningen. Som input får du nabomatrisen T."], [
     { t: "f(x, y) = x eller y, og g(x, y) = x og y", ok: true },
     { t: "f(x, y) = min(x, y), og g(x, y) = x + y", ok: false },
     { t: "f(x, y) = x og y, og g(x, y) = x eller y", ok: false },

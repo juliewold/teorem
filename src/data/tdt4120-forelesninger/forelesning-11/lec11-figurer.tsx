@@ -66,3 +66,65 @@ export function KFig() {
     </svg>
   );
 }
+
+// Trekantulikheten d_ij ≤ d_ik + d_kj som to små bilder. Til venstre er den direkte kanten lengst (5). Til høyre
+// er veien via k kortere (2 + 2 = 4), så den direkte avstanden oppdateres til 4. Det er hele regelen i én figur.
+export function TrekantFig() {
+  const r = 17;
+  const seg = (p, q) => {
+    const dx = q[0] - p[0];
+    const dy = q[1] - p[1];
+    const L = Math.hypot(dx, dy);
+    const ux = dx / L;
+    const uy = dy / L;
+    return { x1: p[0] + ux * r, y1: p[1] + uy * r, x2: q[0] - ux * (r + 6), y2: q[1] - uy * (r + 6) };
+  };
+  const Pil = ({ p, q, c, w, mk, dash, label, lx = 0, ly = 0, id }) => {
+    const s = seg(p, q);
+    const mx = (p[0] + q[0]) / 2 + lx;
+    const my = (p[1] + q[1]) / 2 + ly;
+    return (
+      <g>
+        <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={c} strokeWidth={w} strokeDasharray={dash ? "6 5" : undefined} markerEnd={`url(#${id}-${mk})`} />
+        {label !== undefined && <text x={mx} y={my} textAnchor="middle" fontSize="18" fontWeight="900" style={{ fill: c }}>{label}</text>}
+      </g>
+    );
+  };
+  const Knute = ({ p, bokstav, c }) => (
+    <g>
+      <circle cx={p[0]} cy={p[1]} r={r} style={{ fill: "var(--surface)", stroke: c, strokeWidth: 2.5 }} />
+      <text x={p[0]} y={p[1] + 6} textAnchor="middle" fontSize="18" fontWeight="900" style={{ fill: c }}>{bokstav}</text>
+    </g>
+  );
+  const Panel = ({ cx, id, direkte, direkteFarge, direkteTekst, tittel }) => {
+    const i = [cx - 70, 150];
+    const j = [cx + 70, 150];
+    const k = [cx, 60];
+    return (
+      <g>
+        <text x={cx} y={24} textAnchor="middle" fontSize="16" fontWeight="800" style={{ fill: "var(--fg)" }}>{tittel}</text>
+        <Pil id={id} p={i} q={k} c={VCOL11.k} w={2.5} mk="k" label="2" lx={-16} ly={-6} />
+        <Pil id={id} p={k} q={j} c={VCOL11.k} w={2.5} mk="k" label="2" lx={16} ly={-6} />
+        <Pil id={id} p={i} q={j} c={direkteFarge} w={direkte} mk={direkteFarge === VCOL11.d ? "d" : "w"} label={direkteTekst} lx={0} ly={30} dash={direkteFarge !== VCOL11.d} />
+        <Knute p={i} bokstav="i" c={VCOL11.i} />
+        <Knute p={j} bokstav="j" c={VCOL11.j} />
+        <Knute p={k} bokstav="k" c={VCOL11.k} />
+      </g>
+    );
+  };
+  return (
+    <svg viewBox="0 0 600 236" width={600} height={236} style={{ maxWidth: "100%", height: "auto", display: "block" }} role="img" aria-label="Trekantulikheten: den direkte kanten fra i til j er 5, og veien via k er 2 + 2 = 4, så avstanden oppdateres til 4">
+      <defs>
+        {[["w", VCOL11.w], ["d", VCOL11.d], ["k", VCOL11.k]].map(([n, c]) => (
+          <marker key={n} id={`tri-${n}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" style={{ fill: c }} />
+          </marker>
+        ))}
+      </defs>
+      <Panel cx={150} id="tri" tittel="Direkte kant: 5" direkte={2.5} direkteFarge={VCOL11.w} direkteTekst="5" />
+      <Panel cx={450} id="tri" tittel="Via k: 2 + 2 = 4" direkte={4} direkteFarge={VCOL11.d} direkteTekst="4" />
+      <line x1={272} y1={128} x2={328} y2={128} stroke={VCOL11.w} strokeWidth={2.5} markerEnd="url(#tri-w)" />
+      <text x={300} y={112} textAnchor="middle" fontSize="13" fontWeight="800" style={{ fill: "var(--muted)" }}>Oppdater</text>
+    </svg>
+  );
+}

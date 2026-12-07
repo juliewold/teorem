@@ -4,7 +4,7 @@ import { LectureTopicLink } from "../../components/progress/LectureTopicProgress
 import { getLectures } from "./registry";
 import { LAERINGSMAL_PER_FORELESNING } from "./laeringsmal";
 import { FL_BASE } from "./routes";
-import { progressKey } from "./temaNavigasjon";
+import { progressKey, temaNummer } from "./temaNavigasjon";
 
 // ---------- Oversiktssider: første side i hver forelesning (etter mønster fra Oversikt.pdf) ----------
 // Hver forelesning har: hva den handler om, spørsmålet den svarer på, og en tabell med begrepene.
@@ -96,7 +96,7 @@ export const LEC_MAP = {
   "8": [["Nabolister", "Nabomatrise"], ["Generell traversering", "Traverseringstre", "Prioritetskø"], ["BFS (bredde-først)", "Korteste vei uten vekter", "PRINT-PATH"], ["DFS (dybde-først)", "Tidsstempler d og f", "Kantklassifisering", "Bipartitt"], ["DAG", "Topologisk sortering"], ["SCC", "G^T"]],
   "9": [["Spenntre", "MST (minimalt spenntre)", "Korteste-vei-tre"], ["Snitt", "Lett kant", "Trygg kant", "Generic-MST"], ["Disjoint Sets", "Rang", "Stikomprimering"], ["Kruskal"], ["Prim"], ["Kruskal og Prim"], []],
   "10": [["RELAX", "DAG-Shortest-Paths", "Topologisk sortering", "DP-koblingen"], ["Bellman-Ford", "Negativ sykel som kan nås"], ["Dijkstra", "Prim og Dijkstra"], [], [], []],
-  "11": [["Korteste vei mellom alle par", "Vektmatrise W", "Avstandsmatrise D"], ["i, j og k", "Tillatt mellomnode"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], ["Transitiv lukning"], [], []],
+  "11": [["Korteste vei fra alle til alle", "Vektmatrise W", "Avstandsmatrise D"], ["Trekantulikhet", "i, j og k", "Tillatt mellomnode"], ["Transitiv lukning"], ["Floyd-Warshall", "Rekurrensen", "Negativ sykel"], ["Forgjengermatrise π", "PRINT-ALL-PAIRS-SHORTEST-PATH"], [], []],
   "12": [["Flytnett", "Kilde og sluk", "Kapasitet", "Antiparallelle kanter"], ["Restkapasitet", "Restnett", "Forøkende sti", "Bakoverkant"], ["Ford-Fulkerson", "Heltallsteoremet"], ["Edmonds-Karp"], ["Minimalt snitt", "Maks-flyt/min-snitt"], ["Bipartitt matching", "Reduksjon til flyt"], ["Kjøretid", "Korrekthet"], [], []],
   "13": [[], ["NP"], ["Polynomisk tid", "Pseudopolynomisk tid"], ["Polynomisk reduksjon"], ["P", "Co-NP", "NP-hard", "P = NP?"], [], ["NP-komplett"], []],
   "14": [["Bevisoppskriften", "Reduksjon"], ["CIRCUIT-SAT", "SAT"], ["3-CNF-SAT"], ["CLIQUE"], ["VERTEX-COVER", "Uavhengig mengde"], ["HAM-CYCLE", "TSP"], ["SUBSET-SUM", "Binært ryggsekkproblem", "Lengste enkle vei"], ["Reduksjonskjeden"], ["Eksamensrepetisjon"]]
@@ -119,7 +119,7 @@ function GoalOverview({ o, L, base, lecKey, getProgress, error }) {
         {L.themes.map(topic => (
           <LectureTopicLink key={topic.id} href={base + "/" + topic.id} className="lecture-topic-card"
             progress={getProgress(progressKey(topic))}>
-            {topic.numbered === false ? topic.title : topic.id + ". " + topic.title}
+            {topic.numbered === false ? topic.title : temaNummer(topic) + ". " + topic.title}
           </LectureTopicLink>
         ))}
       </div>
@@ -168,7 +168,7 @@ export function OverviewPage({ lecKey, base, getProgress, error }) {
               const terms = map[i] || [];
               return (
                 <tr key={t.id} onClick={() => { window.location.hash = base + "/" + t.id; }} style={{ cursor: "pointer" }}>
-                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.numbered === false ? t.title : t.id + ". " + t.title}</a></td>
+                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.numbered === false ? t.title : temaNummer(t) + ". " + t.title}</a></td>
                   <td>
                     {terms.length === 0 && <span className="muted small">{t.beskrivelse || "Ingen nye begreper"}</span>}
                     {terms.map((term, k) => (
