@@ -13,9 +13,9 @@ export const EXAM_CARDS_PART_7 = [
     text: [
       "Hvordan vil du modifisere Floyd-Warshall for å finne de m korteste stiene mellom alle par med noder, heller enn bare den korteste? Du kan anta at m er en liten konstant.",
       "Det holder at du finner lengdene til de m korteste stiene. Du trenger altså ikke finne de faktiske stiene.",
-      "Merk: Vi tar de m første når stiene sorteres etter lengde. I denne øvingsversjonen antar vi en asyklisk graf og teller stier med minst én kant."
+      "Merk: Vi tar de m første når stiene sorteres etter lengde. Stiene kan inneholde sykler."
     ],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Den offisielle fasiten bruker en variant av Floyd–Warshall. Kortet forklarer den i en asyklisk graf, der oppdelingen kan brukes direkte.",
+    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Fasiten bruker den samme ideen: en liste med m verdier per par.",
     ownOptions: true,
     options: [
       { t: "Ta vare på en liste d_ij av de m minste lengdene for hvert par. For hver k blir d_ij de m minste verdiene av d_ij og alle summene x + y der x ∈ d_ik og y ∈ d_kj.", ok: true },
@@ -24,15 +24,15 @@ export const EXAM_CARDS_PART_7 = [
       { t: "Legg til m kanter med vekt 0 i grafen, og kjør Floyd-Warshall én gang.", ok: false }
     ],
     steps: [
-      "Start med én lengde per direkte kant. Diagonalen er tom, slik at en tom sti ikke kopierer en rute som allerede er telt. Behold gjentatte lengder når de kommer fra ulike stier.",
-      "En av de m korteste veiene fra i til j som bruker mellomnoder 1 til k, bruker enten ikke k, eller den består av en av de m korteste veiene fra i til k og en av de m korteste fra k til j. Ellers kunne vi ha forbedret løsningen.",
-      "Derfor er d_ij etter iterasjon k de m minste verdiene blant de gamle lengdene og alle parsummer av delstiene via k. I en DAG kan en sti gå gjennom k høyst én gang.",
+      "Start med listen {w_ij, ∞, …, ∞} for hvert par, altså kantvekten først og ellers ∞.",
+      "En av de m korteste stiene fra i til j som bruker mellomnoder 1 til k, bruker enten ikke k, eller den består av en av de m korteste stiene fra i til k og en av de m korteste fra k til j. Ellers kunne vi ha forbedret løsningen.",
+      "Derfor er d_ij etter runde k de m minste verdiene i d_ij og alle summene x + y der x ∈ d_ik og y ∈ d_kj. Stiene kan ha sykler, så forgjengerpekere holder ikke her.",
       "Med m konstant blir det en konstant mengde summer per celle, så kjøretiden er fortsatt Θ(n³)."
     ],
     thinking: ["Hvor mange verdier må vi ta vare på for hvert par, for at den m-te korteste stien skal være med?"],
     traps: [
       { t: "Bare én verdi", why: "Med bare én verdi per par får vi bare den korteste. Den nest korteste kan gå via en annen mellomnode." },
-      { t: "Forgjengerpekere", why: "Én forgjenger per node er tilstrekkelig for å rekonstruere én korteste sti. Her trenger vi bare lengdene til flere stier." }
+      { t: "Forgjengerpekere", why: "Én forgjenger per node rekonstruerer én korteste sti. Med flere lengder og sykler gir pekerne ikke stiene, og kortet trenger bare lengdene." }
     ],
     answer: "[[green:Ta vare på de m korteste lengdene for hvert par. For hver k blir d_ij de m minste verdiene av d_ij og alle parsummer fra listene d_ik og d_kj, med én verdi per sti.]]"
   },
