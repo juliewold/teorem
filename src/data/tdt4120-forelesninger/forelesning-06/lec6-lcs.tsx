@@ -274,7 +274,7 @@ function byggUtskrift() {
       add("p4", `PRINT-LCS(b, X, ${i - 1}, ${j - 1})`, `Vi går diagonalt til (${i - 1}, ${j - 1}). Tegnet skrives ut først når vi kommer tilbake hit.`, { i: i - 1, j: j - 1 }, [["i", i - 1], ["j", j - 1]]);
       rek(i - 1, j - 1);
       utskrift.push(X[i - 1]);
-      add("p5", `print x_${i} = ${X[i - 1]}`, `Tegnet ${X[i - 1]} skrives ut nå. Det er X[${i}].`, cur, [["i", i], ["j", j]]);
+      add("p5", `print x${String(i).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[Number(d)])} = ${X[i - 1]}`, `Tegnet ${X[i - 1]} skrives ut nå. Det er X[${i}].`, cur, [["i", i], ["j", j]]);
     } else if (ar === "↑") {
       add("p6", `b[${i}, ${j}] = ↑`, `Pilen peker opp, så X[${i}] er ikke med her. Vi går opp.`, cur, [["i", i], ["j", j]]);
       pilene.push({ r1: i, c1: j, r2: i - 1, c2: j, color: VCOL6.b, mk: "b" });

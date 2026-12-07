@@ -2,6 +2,7 @@
 // Mac-inspirert kodevindu for forelesning 1. Ny fil.
 // Kodevinduet har mørk bakgrunn i begge temaer.
 // Variabelfargene er de samme som i resten av forelesningen: i blå, j oransje, key lilla, A turkis, sum gul, n rosa.
+import { medNotasjon } from "../shared/felles-tekst";
 import * as React from "react";
 
 // Lyse variabelfarger for mørk bakgrunn. Settes som CSS-variabler på vinduet, så de overstyrer lys modus.
@@ -34,6 +35,11 @@ const KEYWORDS = new Set(["for", "to", "while", "and", "if", "else", "return", "
 
 // Deler teksten i ord og tegn, og gir variabler sin farge og nøkkelord fet skrift.
 export function colorWin(text, map = VAR_COLOR) {
+  return medNotasjon(String(text),
+    (tekst, key) => <React.Fragment key={key}>{colorWinBit(tekst, map)}</React.Fragment>,
+    (symbol, helt) => (map[helt] || map[symbol] ? { color: map[helt] || map[symbol], fontWeight: 800 } : undefined));
+}
+function colorWinBit(text, map) {
   const parts = String(text).match(/[A-Za-z_]+|\s+|[^A-Za-z_\s]/g) || [];
   return parts.map((p, k) => {
     if (KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "var(--fg)" }}>{p}</span>;

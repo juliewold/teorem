@@ -406,7 +406,7 @@ function KortKjoretid({ n }) {
   return (
     <div className="algkort-tid">
       {rader.map((r, k) => (
-        <div key={k} className="algkort-rad"><span className={"c-" + r.farge}>{r.tilfelle}</span> <span className="algkort-formel">{rt(r.formel)}</span></div>
+        <div key={k} className="algkort-rad"><span className={"c-" + r.farge}>{rt(r.tilfelle)}</span> <span className="algkort-formel">{rt(r.formel)}</span></div>
       ))}
     </div>
   );
@@ -576,7 +576,7 @@ export function AlgPage({ slug }) {
             <tbody>
               {rader.map((r, k) => (
                 <tr key={k}>
-                  <td><span className={"c-" + r.farge}>{r.tilfelle}</span></td>
+                  <td><span className={"c-" + r.farge}>{rt(r.tilfelle)}</span></td>
                   <td><b>{rt(r.formel)}</b></td>
                 </tr>
               ))}
@@ -597,7 +597,7 @@ export function AlgPage({ slug }) {
       {rader.length > 0 && (
         <AlgSeksjon tittel="Hvorfor har den kjøretiden?">
           <ul className="plain small">
-            {rader.map((r, k) => <li key={k}><b className={"c-" + r.farge}>{r.tilfelle}:</b> {rt(r.hvorfor || "")}</li>)}
+            {rader.map((r, k) => <li key={k}><b className={"c-" + r.farge}>{rt(r.tilfelle)}:</b> {rt(r.hvorfor || "")}</li>)}
           </ul>
         </AlgSeksjon>
       )}
