@@ -131,7 +131,7 @@ export function SimResidual() {
 export const FF_SEQ = [["s", "a", "b", "t"], ["s", "b", "a", "t"], ["s", "a", "t"], ["s", "b", "t"]];
 export const FF_RUN = runFlow(NET_A, "ff", FF_SEQ);
 
-// Kode fra lysarkene (forelesning 12, lysark 164–173). Linjene er de offisielle, og de står uendret.
+// Kode fra lysarkene (forelesning 12, lysark 164–175). Linjene er de offisielle, og de står uendret.
 export const FF_CODE = [
   { hdr: true, t: "FORD-FULKERSON(G, s, t)" },
   { n: "1", t: "for each edge (u, v) ∈ G.E" },
@@ -184,7 +184,19 @@ function updInfo(rd) {
   return { vars, txt: txt.join(". ") };
 }
 
-function ffSteps(run) {
+// Regnestykket for oppdateringen: ny flyt (gammel ± flaskehals), og restkapasiteten framover etterpå (c − f).
+// Tallene kommer fra runden, ikke fra hånd. Kanten finnes i nettverket med samme nøkkel som flyten.
+function regnTxt(rd, net) {
+  return rd.updates.map(u => {
+    const [a, b] = u.key.split("-");
+    const c = net.edges.find(e => e[0] === a && e[1] === b)[2];
+    const op = u.back ? "−" : "+";
+    return "{f:f(" + a + ", " + b + ") = " + u.old + " " + op + " " + u.delta + " = " + u.new + "}, "
+      + "{cf:restkapasitet framover} = " + c + " − " + u.new + " = " + (c - u.new);
+  }).join(". ");
+}
+
+function ffSteps(run, net) {
   const out = [];
   out.push({ lines: ["1", "2"], vars: [["|f|", 0, "f"]], banner: "Start: null flyt på alle kanter", what: "Alle kanter har {f:flyt 0}, så {cf:restnettet} er lik flytnettet. Vi øker flyten én {o:sti} om gangen.", f: run.f0, path: null, phase: "Initialisering", roundStart: false });
   run.rounds.forEach((rd) => {
@@ -192,25 +204,25 @@ function ffSteps(run) {
     out.push({ lines: ["3"], vars: [["|f|", rd.valueBefore, "f"], ["runde", rd.n, "cf"]], banner: "{cf:Runde " + rd.n + "}: forøkende sti {o:" + bn + "}", what: "Stien finnes i {cf:restnettet}. En {back:bakoverkant (rød, stiplet)} betyr at vi kan oppheve {f:flyt} på en kant." + omdirTxt(rd), f: rd.fOld, path: rd.path, delta: null, phase: "Runde " + rd.n, roundStart: true });
     out.push({ lines: ["4"], vars: [["c_f(p)", rd.delta, "D"], ["|f|", rd.valueBefore, "f"]], banner: "{D:Flaskehalsen er " + rd.delta + "}", what: flaskehalsTxt(rd), f: rd.fOld, path: rd.path, delta: rd.delta, phase: "Runde " + rd.n });
     const ui = updInfo(rd);
-    out.push({ lines: ["5", "6", "7", "8"], vars: [["|f|", rd.valueBefore + " → " + rd.valueAfter, "f"], ...ui.vars], banner: "Oppdater flyten: {f:|f| " + rd.valueBefore + " → " + rd.valueAfter + "}", what: "{f:Framoverkanter} får {f:+" + rd.delta + "}, {back:bakoverkanter} får {back:−" + rd.delta + "}. " + ui.txt + ".", f: rd.fNew, path: rd.path, delta: rd.delta, phase: "Runde " + rd.n });
+    out.push({ lines: ["5", "6", "7", "8"], vars: [["|f|", rd.valueBefore + " → " + rd.valueAfter, "f"], ...ui.vars], banner: "Oppdater flyten: {f:|f| " + rd.valueBefore + " → " + rd.valueAfter + "}", what: "Regning: " + regnTxt(rd, net) + ". " + ui.txt + ".", f: rd.fNew, path: rd.path, delta: rd.delta, phase: "Runde " + rd.n });
   });
   const nåes = [...run.reach].filter(n => n !== "s");
   const reachTxt = nåes.length === 0 ? "Alle kanter ut av " + nodeTxt("s") + " er fulle, så " + nodeTxt("s") + " kan ikke nå noen andre noder i {cf:restnettet}." : "Fra " + nodeTxt("s") + " kan vi nå " + nåes.map(nodeTxt).join(", ") + " i {cf:restnettet}, men ikke " + nodeTxt("t") + ".";
   // Minimalt snitt: S er nodene som kan nås fra s i restnettet. Kantene fra S til T er snittet, og de er alle fulle.
   const sn = cutOf(NET_A, new Set(run.reach));
   const snTxt = "Snittet mellom {D:S} og {nd:T} har kapasitet {D:" + sn.kapasitet + "}, og det er lik flyten. {D:S} er nodene som kan nås fra " + nodeTxt("s") + ": " + [...run.reach].map(nodeTxt).join(", ") + ". Kantene fra {D:S} til {nd:T} er de svarte kantene, og alle er fulle.";
-  out.push({ lines: ["3"], vars: [["|f|", run.value, "f"], ["c(S, T)", sn.kapasitet, "D"]], banner: "Ingen forøkende sti: flyten er maksimal", what: reachTxt + " " + snTxt + " {f:Flyten} er {f:" + run.value + "}, og den er maks-flyt.", f: run.fFinal, path: null, phase: "Ferdig", final: true, reach: [...run.reach], cut: sn });
+  out.push({ lines: ["3", "9"], vars: [["|f|", run.value, "f"], ["c(S, T)", sn.kapasitet, "D"]], banner: "Ingen forøkende sti: flyten er maksimal", what: reachTxt + " " + snTxt + " {f:Flyten} er {f:" + run.value + "}, og den er maks-flyt.", f: run.fFinal, path: null, phase: "Ferdig", final: true, reach: [...run.reach], cut: sn });
   return out;
 }
 
 export function SimFF() {
-  const steps = ffSteps(FF_RUN);
+  const steps = ffSteps(FF_RUN, NET_A);
   return (
     <Sim12
       title="Simulering: Ford-Fulkerson med uheldige stier"
       steps={steps}
       code={FF_CODE}
-      macTitle="FORD-FULKERSON(G, s, t)"
+      macTitle="Pseudokode, lysark 164–175"
       figW={2 * PW + 16} figH={PH + 6} maxScale={1.2} minYellow={108}
       roundLabel="runde"
       figure={(st, cur) => {
@@ -245,7 +257,7 @@ export function SimFF() {
 
 // Metoden som en egen kodeboks (lysark 159–163), uten simulering.
 export function FFMethodCode() {
-  return <Mac12 lines={FF_METHOD_CODE} active={[]} title="FORD-FULKERSON-METHOD(G, s, t)" codeFont={15} />;
+  return <Mac12 lines={FF_METHOD_CODE} active={[]} title="Pseudokode, lysark 159–163" codeFont={15} />;
 }
 
 // ---------- Tema 4: Edmonds-Karp (BFS) ----------
@@ -254,24 +266,24 @@ export const EK_RUN = runFlow(NET_B, "ek");
 function ekSteps(run, net) {
   const out = [];
   const f0 = zeroFlow(net);
-  out.push({ vars: [["|f|", 0, "f"]], banner: "Start: null flyt", what: "Edmonds-Karp er Ford-Fulkerson der {o:stien} velges med BFS: den første sti som BFS finner, har færrest kanter.", f: f0, path: null, phase: "Start", roundStart: false });
+  out.push({ lines: ["1"], vars: [["|f|", 0, "f"]], banner: "Start: null flyt", what: "Edmonds-Karp er Ford-Fulkerson der {o:stien} velges med BFS: den første sti som BFS finner, har færrest kanter.", f: f0, path: null, phase: "Start", roundStart: false });
   run.rounds.forEach((rd) => {
     const trace = rd.trace || [];
     trace.forEach((tr, k) => {
       if (k === 0) {
-        out.push({ vars: [["Q", "[s]", "Q"], ["d(s)", 0, "d"], ["runde", rd.n, "cf"]], banner: "{cf:Runde " + rd.n + "}: BFS starter i " + nodeTxt("s"), what: "{Q:Køen Q} starter med " + nodeTxt("s") + ". {d:Avstanden d(s) = 0}. BFS tar ut nodene i rekkefølge, og gir hver ny node avstand {d:+1}.", f: rd.fOld, d: { s: 0 }, cur: null, phase: "Runde " + rd.n + ": BFS", roundStart: true });
+        out.push({ lines: ["2"], vars: [["Q", "[s]", "Q"], ["d(s)", 0, "d"], ["runde", rd.n, "cf"]], banner: "{cf:Runde " + rd.n + "}: BFS starter i " + nodeTxt("s"), what: "{Q:Køen Q} starter med " + nodeTxt("s") + ". {d:Avstanden d(s) = 0}. BFS tar ut nodene i rekkefølge, og gir hver ny node avstand {d:+1}.", f: rd.fOld, d: { s: 0 }, cur: null, phase: "Runde " + rd.n + ": BFS", roundStart: true });
       } else {
         const d = tr.d;
         const dtxt = Object.keys(d).map(n => nodeTxt(n) + " = {d:" + d[n] + "}").join(", ");
         const enqTxt = tr.enq.length ? tr.enq.map(v => nodeTxt(v) + " ({d:d} = {d:" + d[v] + "})").join(", ") : "ingen nye noder";
-        out.push({ vars: [["Q", "[" + tr.Q.join(", ") + "]", "Q"], ["u", tr.u, "d"]], banner: "BFS tar ut " + nodeTxt(tr.u) + ", legger til " + (tr.enq.length ? tr.enq.map(nodeTxt).join(", ") : "ingen"), what: "Nye noder: " + enqTxt + ". {d:Avstander} så langt: " + dtxt + ".", f: rd.fOld, d, cur: tr.u, phase: "Runde " + rd.n + ": BFS" });
+        out.push({ lines: ["2"], vars: [["Q", "[" + tr.Q.join(", ") + "]", "Q"], ["u", tr.u, "d"]], banner: "BFS tar ut " + nodeTxt(tr.u) + ", legger til " + (tr.enq.length ? tr.enq.map(nodeTxt).join(", ") : "ingen"), what: "Nye noder: " + enqTxt + ". {d:Avstander} så langt: " + dtxt + ".", f: rd.fOld, d, cur: tr.u, phase: "Runde " + rd.n + ": BFS" });
       }
     });
-    out.push({ vars: [["c_f(p)", rd.delta, "D"], ["sti", rd.names.join(" → "), "o"]], banner: "Korteste sti: {o:" + rd.names.join(" → ") + "}", what: "BFS fant " + nodeTxt("t") + " etter {cf:" + rd.path.length + "} kanter, og den har færrest. " + flaskehalsTxt(rd) + omdirTxt(rd), f: rd.fOld, path: rd.path, delta: rd.delta, phase: "Runde " + rd.n + ": forøkende sti" });
+    out.push({ lines: ["2"], vars: [["c_f(p)", rd.delta, "D"], ["sti", rd.names.join(" → "), "o"]], banner: "Korteste sti: {o:" + rd.names.join(" → ") + "}", what: "BFS fant " + nodeTxt("t") + " etter {cf:" + rd.path.length + "} kanter, og den har færrest. " + flaskehalsTxt(rd) + omdirTxt(rd), f: rd.fOld, path: rd.path, delta: rd.delta, phase: "Runde " + rd.n + ": forøkende sti" });
     const ui2 = updInfo(rd);
-    out.push({ vars: [["|f|", rd.valueBefore + " → " + rd.valueAfter, "f"], ...ui2.vars], banner: "Oppdater flyt: {f:|f| " + rd.valueBefore + " → " + rd.valueAfter + "}", what: "{f:Framoverkanter} får {f:+" + rd.delta + "}, {back:bakoverkanter} får {back:−" + rd.delta + "}. " + ui2.txt + ".", f: rd.fNew, path: rd.path, delta: rd.delta, phase: "Runde " + rd.n });
+    out.push({ lines: ["3"], vars: [["|f|", rd.valueBefore + " → " + rd.valueAfter, "f"], ...ui2.vars], banner: "Oppdater flyt: {f:|f| " + rd.valueBefore + " → " + rd.valueAfter + "}", what: "Regning: " + regnTxt(rd, net) + ". " + ui2.txt + ".", f: rd.fNew, path: rd.path, delta: rd.delta, phase: "Runde " + rd.n });
   });
-  out.push({ vars: [["|f|", run.value, "f"]], banner: "Ingen sti fra " + nodeTxt("s") + " til " + nodeTxt("t") + ": maks-flyt er {f:" + run.value + "}", what: "BFS når ikke " + nodeTxt("t") + ", så det finnes ingen forøkende sti. Noder som kan nås fra " + nodeTxt("s") + " er {D:S}, og det gir det minimale snittet (tema 5).", f: run.fFinal, path: null, phase: "Ferdig", final: true });
+  out.push({ lines: ["2"], vars: [["|f|", run.value, "f"]], banner: "Ingen sti fra " + nodeTxt("s") + " til " + nodeTxt("t") + ": maks-flyt er {f:" + run.value + "}", what: "BFS når ikke " + nodeTxt("t") + ", så det finnes ingen forøkende sti. Noder som kan nås fra " + nodeTxt("s") + " er {D:S}, og det gir det minimale snittet (tema 5).", f: run.fFinal, path: null, phase: "Ferdig", final: true });
   return out;
 }
 
@@ -281,7 +293,8 @@ export function SimEdmondsKarp() {
     <Sim12
       title="Simulering: Edmonds-Karp på nettverk B (CLRS 24.1)"
       steps={steps}
-      code={null}
+      code={FF_METHOD_CODE}
+      macTitle="Pseudokode, lysark 159–163"
       figW={2 * PW + 16} figH={PH + 6} maxScale={1.2} minYellow={108}
       roundLabel="runde"
       figure={(st, cur) => {

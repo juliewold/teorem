@@ -44,7 +44,7 @@ const EXAM_CARDS_PART_7_KILDE = [
       "Du har et flytnett G = (V, E) uten kilde og sluk. Hver kant (u, v) har en kapasitet og i tillegg en nedre grense b(u, v). I stedet for f(u, v) ≥ 0 krever vi f(u, v) ≥ b(u, v), og flyt inn er lik flyt ut i alle noder. Det kalles en sirkulasjon.",
       "Hvordan kan du redusere dette til et vanlig flytproblem? Forklar kort."
     ],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Sirkulasjon med nedre grenser er utenfor pensum 2026 (ikke i forelesning 1–13 eller D kap. 24). Kortet er ekstra øving og er ikke med i forelesningen.",
     ownOptions: true,
     options: [
       { t: "Sett f′(u, v) = f(u, v) − b(u, v), legg til superkilde s og supersluk t med kanter som tar hensyn til b, og løs maks-flyt. Fyller kantene fra s, finnes en sirkulasjon.", ok: true },
