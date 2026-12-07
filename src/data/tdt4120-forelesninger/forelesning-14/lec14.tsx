@@ -239,7 +239,7 @@ export function N14Table({ head, rows }) {
   );
 }
 
-// Den faste reduksjonsoppskriften: de sju stegene som alle reduksjonene i forelesningen følger.
+// Oppsettet for hver reduksjon: sju rader som beskriver samme bevis som bevisoppskriften (fem steg) i tema 1.
 export function N14Red({ navn, rows }) {
   const labels = ["Start", "Instans vi starter med", "Konstruksjon", "Ny instans", "Ja ⇔ ja", "Polynomisk tid", "Konklusjon"];
   return (
@@ -1373,7 +1373,7 @@ export const LECTURE14 = {
           <div>
             <h3>Hva må du kunne?</h3>
             <N14Table head={["Kategori", "Innhold"]} rows={[
-              ["[[green:Må kunne til eksamen]]", "bevisoppskriften i sju steg (N1, N6). Listen over de NP-komplette problemene (N2). Retningen i hver reduksjon. Knapsack og lengste enkle vei er NP-harde (N4, N5)."],
+              ["[[green:Må kunne til eksamen]]", "bevisoppskriften i fem steg med NP-sjekk først (N1, N6), som hver reduksjon følger. Listen over de NP-komplette problemene (N2). Retningen i hver reduksjon. Knapsack og lengste enkle vei er NP-harde (N4, N5)."],
               ["[[pink:Må forstå]]", "ideen i hver reduksjon: hvilke ledd, noder, kanter eller tall som svarer til hva i det andre problemet, og hvorfor svaret bevares begge veier."],
               ["[[orange:Trenger ikke i detalj]]", "den interne konstruksjonen av hver gadget og de fulle NP-kompletthetsbevisene."]
             ]} />
@@ -1390,8 +1390,9 @@ export const LECTURE14 = {
               ["HAM-CYCLE", "lengste enkle vei", "dupliser én node (forelesning 13)"]
             ]} />
             <h3>Eksamensoppgaver</h3>
-            <p className="small muted">{rt("Fire oppgaver som øver det viktigste: input og output, algoritme med beslutningsprosedyre, reduksjonsretning og ja/nei-argumentet. De øvrige kortene står under temaet for hvert problem.")}</p>
-            <ExamSection ids={["e23a-18", "e23a-20", "e16d-20", "e25a-7"]} title="Eksamensoppgaver: repetisjon av N1–N6" />
+            <p className="small muted">{rt("To grupper: først input, output og beslutningsprosedyre, deretter reduksjoner i begge retninger. De øvrige kortene står under temaet for hvert problem.")}</p>
+            <ExamSection ids={["e23a-18", "e23a-20"]} title="Eksamensoppgaver: input, output og beslutningsprosedyre" />
+            <ExamSection ids={["e16d-20", "e25a-7"]} title="Eksamensoppgaver: reduksjoner i begge retninger" />
             <div className="warn"><b>Eksamensfeller:</b> {rt("reduksjonen går fra det kjente NP-komplette problemet til det nye. CLIQUE → VERTEX-COVER bruker $|V| - k$, ikke $k$. Det skal ikke være kant mellom motsatte literaler i CLIQUE-grafen. NP-harde problemer er ikke nødvendigvis i NP. Pseudopolynomisk er ikke det samme som polynomisk.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("$A \\le_P B$ betyr at en polynomisk løsning for $B$ gir en polynomisk løsning for $A$. For å vise at $B$ er NP-hard reduserer vi et kjent NP-hardt problem $A$ til $B$, ikke omvendt. En polynomisk løsning for ett NP-komplett problem ville gi $P = NP$, som er åpent.")}</div>
           </div>
