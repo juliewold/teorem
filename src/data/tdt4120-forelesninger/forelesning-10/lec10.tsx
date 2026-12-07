@@ -146,7 +146,7 @@ export const LECTURE10 = {
             <div className="rule"><b>Idé:</b> {rtc("runde $i$ relakserer alle kanter. Etter runde $i$ er alle noder med en korteste sti på høyst $i$ kanter riktige.")}</div>
             <BfRundeFig />
             <SimBellmanFord />
-            <div className="rule"><b>Hvorfor $|V| - 1$ runder:</b> {rtc("en korteste enkel sti har høyst $|V| - 1$ kanter, og hver runde gir minst én kant til.")}</div>
+            <div className="rule"><b>{rtc("Hvorfor $|V| - 1$ runder:")}</b> {rtc("en korteste enkel sti har høyst $|V| - 1$ kanter, og hver runde gir minst én kant til.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rtc("stopp ikke etter første runde. I eksempelet får $z$ riktig verdi først i runde 4.")}</div>
             <h3>Negativ sykel som kan nås</h3>
             <SimBFNeg />
@@ -262,21 +262,13 @@ export const LECTURE10 = {
             <h3>Vanlige eksamensfeller</h3>
             <ul className="plain">
               <li><b>Dijkstra med negative kanter:</b> {rtc("bruk moteksemplet i tema 5. Der gir Dijkstra $c.d = 3$, men riktig verdi er 2.")}</li>
-              <li><b>Negativ sykel som ikke kan nås fra $s$:</b> {rtc("påvirker ikke svaret, og Bellman-Ford returnerer TRUE.")}</li>
+              <li><b>{rtc("Negativ sykel som ikke kan nås fra $s$:")}</b> {rtc("påvirker ikke svaret, og Bellman-Ford returnerer TRUE.")}</li>
               <li><b>Bellman-Ford uten kontrollrunde:</b> {rtc("du svarer ikke på om det finnes negative sykler.")}</li>
               <li><b>Tidlig stopp i Bellman-Ford:</b> {rtc("en variant kan stoppe etter en hel runde uten endringer. Standardkoden kjører alle $|V| - 1$ runder.")}</li>
-              <li><b>Forveksle $v.d$ og $v.\\pi$:</b> {rtc("$d$ er avstanden, $\\pi$ er forelderen.")}</li>
+              <li><b>{rtc("Forveksle $v.d$ og $v.\\pi$:")}</b> {rtc("$d$ er avstanden, $\\pi$ er forelderen.")}</li>
               <li><b>BFS på vektede grafer, og glemt topologisk sortering:</b> {rtc("BFS løser bare uvektede grafer, og DAG-SP må ha nodene i topologisk rekkefølge.")}</li>
             </ul>
-            <h3>Relevante eksamensoppgaver</h3>
-            <ul className="plain">
-              <li>{rtc("Des. 2022, oppg. 10 og 1: Bellman-Ford med tidlig stopp, og Dijkstra med binærhaug (tema 4 og 5).")}</li>
-              <li>{rtc("Des. 2025, oppg. 11 og 16: Dijkstra med negative kanter, og første runde av Bellman-Ford (tema 4 og 5).")}</li>
-              <li>{rtc("Aug. 2026, oppg. 8: verdier for $c.d$ under Dijkstra (tema 5).")}</li>
-              <li>{rtc("Nov. 2019, oppg. 1 og 6: negative kanter i Dijkstra, og algoritmer for korteste vei fra én til alle (tema 5 og 6).")}</li>
-              <li>{rtc("Aug. 2021, oppg. 2: krav til Dijkstra, Bellman-Ford og DAG-SP (tema 6).")}</li>
-              <li>{rtc("Des. 2017, oppg. 1e og 1f: hva Bellman-Ford svarer FALSE på, og hva $v.\\pi$ er (tema 4 og 6).")}</li>
-            </ul>
+            <ExamSection ids={["e22d-10", "e17d-1e", "e25d-11", "e22d-1", "e26a-8", "e19n-6", "e21a-2", "e17d-1f"]} title="Relevante eksamensoppgaver" />
           </div>
         );
       }
