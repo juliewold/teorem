@@ -131,7 +131,7 @@ export function SimResidual() {
 export const FF_SEQ = [["s", "a", "b", "t"], ["s", "b", "a", "t"], ["s", "a", "t"], ["s", "b", "t"]];
 export const FF_RUN = runFlow(NET_A, "ff", FF_SEQ);
 
-// Kode fra lysarkene (forelesning 12, lysark 164–173). Linjene er de offisielle, og de står uendret.
+// Kode fra lysarkene (forelesning 12, lysark 164–175). Linjene er de offisielle, og de står uendret.
 export const FF_CODE = [
   { hdr: true, t: "FORD-FULKERSON(G, s, t)" },
   { n: "1", t: "for each edge (u, v) ∈ G.E" },
