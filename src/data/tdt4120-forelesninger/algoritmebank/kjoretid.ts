@@ -122,8 +122,8 @@ const KT: Record<string, string[][]> = {
     ["Link", "$\\Theta(1)$", "Sammenligner rangene til to røtter og endrer én peker og eventuelt ett rangfelt."],
     ["Amortisert", "$O(\\alpha(n))$", "Find-Set følger foreldre. Union gjør to Find-Set og én Link. Med begge heuristikkene koster en sekvens på $m$ operasjoner $O(m\\alpha(n))$"]],
   "Connected-Components og Same-Component": [
-    ["Alle tilfeller", "$O((V + E)\\,\\alpha(V))$", "$V$ Make-Set, to Find-Set per kant og høyst én Union per kant (CLRS 21.2). Siden Make-Set tar konstant tid, holder også $O(V + E\\,\\alpha(V))$."],
-    ["Same-Component, amortisert", "$O(\\alpha(V))$", "To Find-Set etterfulgt av én sammenligning"]],
+    ["Alle tilfeller", "$O((V + E)\\,\\alpha(V))$", "Med union etter rang og stikomprimering: $V$ Make-Set, to Find-Set per kant og høyst én Union per kant (CLRS 21.2). Siden Make-Set tar konstant tid, holder også $O(V + E\\,\\alpha(V))$."],
+    ["Same-Component, amortisert", "$O(\\alpha(V))$", "To Find-Set og én sammenligning. Amortisert grense med union etter rang og stikomprimering."]],
   "Grafrepresentasjoner": [
     ["Alle kanter, nabolister", "$\\Theta(V+E)$", "Les alle nabolistene. En rettet kant har én listeoppføring, og en urettet kant har to."],
     ["Alle kanter, nabomatrise", "$\\Theta(V^2)$", "Skann alle cellene i matrisen."],
@@ -137,22 +137,18 @@ const KT: Record<string, string[][]> = {
     ["Med ferdig BFS-tre", "$\\Theta(k)$ for en sti med $k$ noder, $\\Theta(1)$ uten sti", "Ett kall per node på stien. En unåbar node har ingen forgjenger."],
   ],
   "DFS og DFS-Visit (dybde-først-søk)": [
-    ["DFS, nabolister", "$\\Theta(V+E)$", "Ytre løkke sikrer at alle noder besøkes. Totalt én skanning av alle nabolister, med én oppføring per rettet kant og to per urettet kant."],
+    ["DFS, nabolister", "$\\Theta(V+E)$", "Ytre løkke sikrer at alle noder besøkes, og DFS-Visit kalles én gang per node. Til sammen blir det én skanning av alle nabolister, med én oppføring per rettet kant og to per urettet kant."],
     ["DFS, nabomatrise", "$\\Theta(V^2)$", "Hver av de $V$ nodene krever $V$ cellesjekker i sin rad."],
-    ["DFS-Visit", "$O(V+E)$", "Med nabolister er arbeidet i ett kall proporsjonalt med antall noder det oppdager pluss lengden av listene deres."],
   ],
   "Topological-Sort": [
     ["Med nabolister", "$\\Theta(V+E)$", "DFS pluss $V$ innsettinger fremst i en lenket liste, hver i konstant tid."],
-    ["Med nabomatrise", "$\\Theta(V^2)$", "DFS skanner én hel rad per node."],
   ],
   "Strongly-Connected-Components": [
     ["Med nabolister", "$\\Theta(V+E)$", "To DFS-pass og én transponering. Legg hver ferdig node fremst ved første pass, så rotordenen fås uten separat sortering."],
-    ["Med nabomatrise", "$\\Theta(V^2)$", "Begge DFS-pass og transponeringen skanner tabeller med $V^2$ celler."],
   ],
   "Generell graftraversering (prioritetskø)": [
     ["Beste", "$\\Omega(V)$", "Nedre grense fra lysarket (forelesning 8): søket starter ett sted og kan stoppe uten å nå andre noder. Resten avhenger av køen."],
-    ["Verste", "$\\Omega(V+E)$", "Nedre grense fra lysarket: alle noder og kanter undersøkes. FIFO- og LIFO-kø gir $\\Theta(V+E)$, mens en dyrere kø gir mer."],
-    ["Binærhaug, uten oppdateringer", "$O(E+V\\lg V)$", "For pseudokoden her: hver nådd node settes inn og tas ut én gang. Prim og Dijkstra oppdaterer også prioriteter, og lysarket gir dem $O(E\\lg V)$."]],
+    ["Verste", "$\\Omega(V+E)$", "Nedre grense fra lysarket: alle noder og kanter undersøkes. Med nabolister gir FIFO- og LIFO-kø $\\Theta(V+E)$, mens en dyrere kø gir mer."]],
   "Generic-MST": [
     ["Ingen egen kjøretid", "Se Kruskal og Prim", "generisk metode: kjøretiden avhenger av hvordan de trygge kantene finnes"]],
   "MST-Kruskal": [
@@ -189,7 +185,7 @@ const KT: Record<string, string[][]> = {
   "Restnett og forøkende sti": [
     ["Finne en forøkende sti", "$O(E)$", "Ett BFS- eller DFS-søk i restnettet, som har høyst $2E$ kanter. $O(V+E)=O(E)$ når alle noder ligger på en vei fra $s$ til $t$."]],
   "Minimalt snitt (maks-flyt/min-snitt)": [
-    ["Etter maks-flyt", "$O(E)$", "Ett søk fra $s$ i restnettet finner nodene i $S$."]],
+    ["Etter maks-flyt", "$O(E)$", "Ett søk fra $s$ i restnettet finner nodene i $S$. Restnettet har høyst $2E$ kanter, og $E\\ge V-1$ når alle noder ligger på en sti fra $s$ til $t$ (CLRS sin antakelse)."]],
   "Bipartitt matching med maks-flyt": [
     ["Alle tilfeller", "$O(VE)$", "I det reduserte nettet er $V=O(E)$. En enhet per runde og høyst $V$ par gir $O(VE)$ totalt."]],
   "Stavkapping, rekursiv (CUT-ROD)": [
