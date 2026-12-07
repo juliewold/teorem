@@ -36,7 +36,7 @@ import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../foreles
 import { SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
 import { SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
 import { SimDecode } from "../forelesning-07/lec7-decode";
-import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAS_SHORT, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
+import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAS_SHORT, N13_VERIFY_LONG, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { ExamCard, colorPseudo, rt } from "../shared/felles-komponenter";
 import { FL_BASE } from "../routes";
 import { getExamCards } from "../registry";
@@ -208,6 +208,7 @@ export const ALG_BANK = [
     { n: "Reduksjoner (Karp, Cook og Levin)", l: "2b", d: "Oversetter en instans av ett problem til et annet, slik at svaret blir det samme. Viser retningen av vanskelighet.", sim: SimReduction, },
     { n: "CIRCUIT-SAT", l: "13", d: "Beslutningsproblemet spør om en boolsk krets har en tilordning som gir utgang 1. NP-kompletthetsbeviset tar utgangspunkt i en vilkårlig NP-verifikator.", },
     { n: "VERIFY-SHORT-PATH", l: "13", d: "Sjekker et sertifikat: er p en sti fra u til v med høyst k kanter?", pseudo: slideCode("VERIFY-SHORT-PATH(G, u, v, k; p, n)", N13_VERIFY_SHORT), },
+    { n: "VERIFY-LONG-PATH", l: "13", d: "Sjekker et sertifikat: er p en enkel sti fra u til v med minst k kanter? Sjekken for enkel sti er vår utvidelse til lysark 115.", pseudo: slideCode("VERIFY-LONG-PATH(G, u, v, k; p, n)", N13_VERIFY_LONG), },
     { n: "Søk vha. beslutning (FIND-PATH)", l: "13", d: "Bruker et beslutningsproblem til å finne en sti. Stien bygges én node om gangen, eller korteste lengde finnes ved å prøve k = 0, 1, … (lysark 173–178).", pseudo: multiCode([["HAS-SHORT-PATH(G, u, v, k)", N13_HAS_SHORT], ["FIND-PATH(G, s, t, k)", N13_FIND_PATH_K], ["FIND-SHORTEST-PATH(G, s, t)", N13_FIND_SHORTEST], ["FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t)", N13_FIND_WEIGHTED], ["FIND-PATH rekursivt(G, s, t)", N13_FIND_PATH_REC]]), },
     { n: "CLIQUE (klikk)", l: "14", d: "Beslutningsproblemet: har grafen en klikk med minst k noder, der alle parene er kanter? Optimeringsproblemet MAX-CLIQUE finner den største klikken.", },
     { n: "SUBSET-SUM", l: "14", d: "Avgjør om noen delmengde av tallene har en gitt sum.", },
@@ -236,7 +237,7 @@ sett("detalj", ["Generell graftraversering (prioritetskø)", "Insertion-Sort", "
   "Ford-Fulkerson-Method og Ford-Fulkerson", "Edmonds-Karp", "Restnett og forøkende sti", "Minimalt snitt (maks-flyt/min-snitt)", "Bipartitt matching med maks-flyt",
   "Stavkapping, rekursiv (CUT-ROD)", "Stavkapping med memoisering (CUT-ROD′)", "Stavkapping (Rod-Cutting)", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", "LCS-Length (lengste felles delsekvens)", "PRINT-LCS", "0-1 ryggsekk (Knapsack′)",
   "Aktivitetsutvelgelse", "Fraksjonell ryggsekk (kontinuerlig)", "Huffman-koding", "Decode-PFC"]);
-sett("kjenne", ["Select", "Tree-Delete og Transplant", "CIRCUIT-SAT", "Søk vha. beslutning (FIND-PATH)", "VERIFY-SHORT-PATH", "CLIQUE (klikk)", "SUBSET-SUM", "VERTEX-COVER",
+sett("kjenne", ["Select", "Tree-Delete og Transplant", "CIRCUIT-SAT", "Søk vha. beslutning (FIND-PATH)", "VERIFY-SHORT-PATH", "VERIFY-LONG-PATH", "CLIQUE (klikk)", "SUBSET-SUM", "VERTEX-COVER",
   "HAM-CYCLE", "SAT", "3-CNF-SAT", "TSP", "Binært ryggsekkproblem", "Lengste enkle vei"]);
 sett("stotte", ["Tabell og matrise: adressering", "Direkte adressering", "Stakk: PUSH og POP", "Kø: ENQUEUE og DEQUEUE", "Lenket liste: LIST-PREPEND og LIST-INSERT",
   "Lenket liste: LIST-SEARCH og LIST-DELETE", "Hashtabell med kjeding: CHAINED-HASH-INSERT", "Perfekt hashing", "Tabelldobling: TABLE-INSERT", "MULTIPOP (aggregert analyse)",
