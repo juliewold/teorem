@@ -1372,7 +1372,7 @@ export const LECTURE14 = {
           <div>
             <h3>Hva må du kunne?</h3>
             <N14Table head={["Kategori", "Innhold"]} rows={[
-              ["[[green:Må kunne til eksamen]]", "bevisoppskriften i fem steg (N1, N6). Listen over de NP-komplette problemene (N2). Retningen i hver reduksjon. Knapsack og lengste enkle vei er NP-harde (N4, N5)."],
+              ["[[green:Må kunne til eksamen]]", "bevisoppskriften i sju steg (N1, N6). Listen over de NP-komplette problemene (N2). Retningen i hver reduksjon. Knapsack og lengste enkle vei er NP-harde (N4, N5)."],
               ["[[pink:Må forstå]]", "ideen i hver reduksjon: hvilke ledd, noder, kanter eller tall som svarer til hva i det andre problemet, og hvorfor svaret bevares begge veier."],
               ["[[orange:Trenger ikke i detalj]]", "den interne konstruksjonen av hver gadget og de fulle NP-kompletthetsbevisene."]
             ]} />
@@ -1388,23 +1388,9 @@ export const LECTURE14 = {
               ["SUBSET-SUM", "binært ryggsekkproblem", "verdi lik vekt"],
               ["HAM-CYCLE", "lengste enkle vei", "dupliser én node (forelesning 13)"]
             ]} />
-            <h3>Problemene i én tabell</h3>
-            <N14Table head={["Problem", "Sertifikat", "Reduser fra", "Husk"]} rows={[
-              ["[[pink:CIRCUIT-SAT]]", "innverdier", "alt i NP (Cook-Levin)", "første NPC"],
-              ["[[pink:SAT]]", "sanne verdier", "CIRCUIT-SAT", "ett ledd per port"],
-              ["[[pink:3-CNF-SAT]]", "sanne verdier", "SAT", "hvert ledd har $3$ literaler"],
-              ["[[pink:CLIQUE]]", "$k$ noder", "3-CNF-SAT", "ingen kant mellom motsatte literaler"],
-              ["[[pink:VERTEX-COVER]]", "$k$ noder", "CLIQUE", "komplement, med $|V| - k$"],
-              ["[[pink:HAM-CYCLE]]", "rekkefølge", "VERTEX-COVER", "widgets og selektorer"],
-              ["[[pink:TSP]]", "rundtur", "HAM-CYCLE", "kostnad $0$ og $1$, grense $k = 0$"],
-              ["[[pink:SUBSET-SUM]]", "delmengde", "3-CNF-SAT", "slakk, sifferet $4$ i målet"],
-              ["[[orange:Binært ryggsekkproblem]]", "valg", "SUBSET-SUM", "verdi = vekt"],
-              ["[[orange:Lengste enkle vei]]", "sti", "HAM-CYCLE", "dupliser én node (forelesning 13)"]
-            ]} />
-            <div className="rule"><b>Retning:</b> {rt("hver pil går fra et kjent NPC-problem til et nytt. Kjeden viser at alle problemene er like vanskelige.")}</div>
-            <div className="rule"><b>Huskeregel:</b> reduser fra det vanskelige problemet, og sjekk ja og nei i begge retninger.</div>
-            <div className="warn"><b>Eksamensfeller:</b> {rt("retningen (reduser fra kjent NPC). Klikk i $G$ gir nodedekke med $|V| - k$, ikke $k$. NP-harde problemer trenger ikke være i NP. $P = NP$ er åpent. Pseudopolynomisk er ikke polynomisk.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("$A\\le_P B$ betyr at en polynomisk løsning for $B$ gir en polynomisk løsning for $A$. For å slutte motsatt vei trenger vi en reduksjon fra $B$ til $A$. En polynomisk løsning for ett NP-komplett problem gir $P=NP$.")}</div>
+            <div className="rule"><b>Eksamenskortene</b> ligger under temaet for hvert problem, slik at du ser oppgaven der du lærer reduksjonen.</div>
+            <div className="warn"><b>Eksamensfeller:</b> {rt("reduksjonen går fra det kjente NP-komplette problemet til det nye. CLIQUE → VERTEX-COVER bruker $|V| - k$, ikke $k$. Det skal ikke være kant mellom motsatte literaler i CLIQUE-grafen. NP-harde problemer er ikke nødvendigvis i NP. Pseudopolynomisk er ikke det samme som polynomisk.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rt("$A \\le_P B$ betyr at en polynomisk løsning for $B$ gir en polynomisk løsning for $A$. For å vise at $B$ er NP-hard reduserer vi et kjent NP-hardt problem $A$ til $B$, ikke omvendt. En polynomisk løsning for ett NP-komplett problem ville gi $P = NP$, som er åpent.")}</div>
           </div>
         );
       }
