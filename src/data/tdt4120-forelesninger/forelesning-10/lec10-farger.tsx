@@ -71,7 +71,8 @@ export const STATE10 = {
 export const YBOX10 = { u: "#1d4ed8", v: "#6d28d9", s: "#334155", d: "#c2410c", w: "#4d7c0f", "π": "#854d0e", Q: "#be185d", S: "#78350f", key: "#0f766e", ok: "#166534", bad: "#b91c1c", t: "#1c1917" };
 
 // Mellomtoner for matematikk i KaTeX (KaTeX kan ikke bruke CSS-variabler). Lesbare både på lys og mørk bakgrunn.
-const MATH_COL = { u: "#3b82f6", v: "#8b5cf6", s: "#64748b", d: "#f97316", w: "#65a30d", Q: "#ec4899", S: "#a0522d" };
+// Kontrast: hver farge er minst ca. 3:1 mot hvit bakgrunn og mot den mørke bakgrunnen. Grå s og brun S var for svake i mørk modus.
+const MATH_COL = { u: "#3b82f6", v: "#8b5cf6", s: "#7a8599", d: "#ea580c", w: "#65a30d", Q: "#ec4899", S: "#b07a4f" };
 
 // Tekst i gul boks og forklaringer (avsnitt 33 og 36):
 //  - [[nøkkel:tekst]] farger teksten med variabelens farge. Nøkkel er u, v, d, w, π, Q, S, key, ok (sann/ja) eller bad (falsk/nei).
