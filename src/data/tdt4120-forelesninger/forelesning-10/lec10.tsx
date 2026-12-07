@@ -6,6 +6,7 @@ import { rtc } from "./lec10-farger";
 // Tema-ID-ene følger rekkefølgen (1–8). DAG har ID 3 og Bellman-Ford ID 4, men progresjon er lagret under de gamle nøklene
 // (DAG 4, Bellman-Ford 3), så de beholdes som progressId. Læringsmål og eksamenskort bruker de nye ID-ene.
 // Pseudokodene følger lysarkene for forelesning 10. Tidslinjene genereres fra algoritmene i lec10-algoritmer.ts.
+// Samme moteksempel for negative kanter i Dijkstra gjennom hele forelesningen: s → a (3), s → b (2), a → b (−2), b → c (1).
 import * as React from "react";
 import { ExamSection, rt } from "../shared/felles-komponenter";
 import { INIT_CODE, SimBellmanFord, SimBFNeg, SimDag, SimDijkFail, SimDijkstra } from "./lec10-sim";
@@ -14,7 +15,7 @@ import { RaskesteVeiFig, NegKantFig, NegSyklerFig, KorresTreFig, DpKoblingFig, B
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { SimIntro10 } from "./lec10-felles";
 
-// Sammenleggbar boks for bevis, utledninger og detaljer. Innholdet er lukket til leseren åpner den.
+// Sammenleggbar boks for bevis og detaljer. Innholdet er lukket til leseren åpner den.
 function Fordyp({ tittel, children }) {
   return (
     <details className="fl-fold">
@@ -45,7 +46,7 @@ export const LECTURE10 = {
       id: 1, title: "Problemet og korteste-vei-tre", C: function T10t1() {
         return (
           <div>
-            <Maa kunne="forklare korteste vei, avstand og korteste-vei-tre (J1, J2, J5). Forklare hvorfor en negativ kant ikke nødvendigvis er et problem, mens en nåbar negativ sykel gjør avstanden −∞ (J3, J4)." hvorfor="Alle algoritmene i forelesningen løser samme problem. Vi må vite hva vi leter etter, før vi ser på hvordan." />
+            <Maa kunne="forklare korteste vei, avstanden $\delta(s, v)$ og de fire variantene av problemet (J1, J2). Forklare korteste-vei-tre (J5), og når negative kanter eller sykler gjør problemet vanskelig (J3, J4)." hvorfor="Algoritmene i forelesningen løser samme problem. På eksamen avgjøres valget av algoritme ofte av forutsetningene." />
             <SimIntro10 problem="Finn korteste vei fra én startnode s til alle andre noder i en rettet graf med vekter." input="En rettet graf G = (V, E), vekter w og startnoden s. Eksemplet er raskeste vei fra hjem (s) til skolen (t)." resultat="For hver node v: avstanden δ(s, v) og forgjengeren v.π. Forgjengerne danner et korteste-vei-tre." />
             <RaskesteVeiFig />
             <div className="rule"><b>Avstand:</b> {rtc("$\\delta(s, v)$ er summen av kantvektene på den letteste veien fra $s$ til $v$. Det er vekt som teller, ikke antall kanter.")}</div>
@@ -55,24 +56,24 @@ export const LECTURE10 = {
               <tbody>
                 <tr><td><b>Én til alle</b></td><td>Fra én node til alle andre</td><td><b>Denne forelesningen</b></td></tr>
                 <tr><td>Alle til én</td><td>Fra alle noder til én</td><td>Snu alle kantene (øving 10)</td></tr>
-                <tr><td>Én til én</td><td>Fra én node til én annen</td><td>Med Dijkstra kan du stoppe når målet tas ut</td></tr>
+                <tr><td>Én til én</td><td>Fra én node til én annen</td><td>Dijkstra kan stoppe når målet tas ut</td></tr>
                 <tr><td>Alle til alle</td><td>Fra alle noder til alle</td><td>Forelesning 11</td></tr>
               </tbody>
             </table>
-            <h3>Negative kanter og negative sykler (J3, J4)</h3>
+            <h3>Negative kanter og sykler (J3, J4)</h3>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
               <NegKantFig />
             </div>
-            <div className="rule"><b>En negativ kant alene er ikke et problem.</b> {rtc("En negativ kant gjør ikke avstanden ubegrenset. For et nåbart mål finnes en endelig korteste avstand hvis ingen negativ sykel kan nås fra kilden og derfra nå målet. Bellman–Ford håndterer negative kanter og varsler om negative sykler som kan nås fra kilden.")}</div>
+            <div className="rule"><b>En negativ kant alene gir ikke −∞.</b> {rtc("Avstanden er endelig så lenge ingen negativ sykel kan nås fra $s$ og derfra nå målet.")}</div>
             <NegSyklerFig />
-            <div className="warn"><b>Nåbar negativ sykel:</b> {rtc("hvis en negativ sykel kan nås fra $s$, finnes det ingen endelig korteste avstand til nodene på sykelen og alle noder som kan nås fra den: $\\delta(s, v) = -\\infty$. Unåbare noder har fortsatt avstand $\\infty$.")}</div>
-            <div className="rule"><b>Korteste enkel vei (J3):</b> {rtc("hvis målet kan nås, finnes det en korteste enkel sti, også med negative sykler. I det generelle tilfellet er problemet NP-hardt. En polynomisk algoritme for alle slike instanser ville gitt P = NP.")}</div>
-            <div className="rule"><b>Reduksjon (J4):</b> {rtc("gang alle vekter med $-1$. Mengden av enkle stier er den samme, men rekkefølgen etter vekt snus. En korteste enkel sti blir en lengste enkel sti, og omvendt.")}</div>
-            <div className="rule"><b>Optimal delstruktur:</b> En delsti av en korteste vei må selv være kortest. Ellers kunne vi byttet den ut med en billigere delsti og gjort hele veien billigere.</div>
-            <h3>Korteste-vei-tre (J5)</h3>
-            <p>{rtc("$v.\\pi$ er forelderen til $v$. Når en korteste-vei-algoritme lykkes, danner $\\pi$-pilene et tre over nodene som kan nås fra $s$.")}</p>
+            <div className="warn"><b>Nåbar negativ sykel:</b> {rtc("$\\delta(s, v) = -\\infty$ for noder som kan nås fra $s$ via sykelen. Unåbare noder har $\\delta(s, v) = \\infty$.")}</div>
+            <div className="rule"><b>Korteste enkel vei (J3):</b> {rtc("kan finnes selv om grafen har en negativ sykel, for eksempel når sykelen ikke ligger på en sti til målet. Generelt er problemet NP-hardt.")}</div>
+            <div className="rule"><b>Reduksjon (J4):</b> {rtc("gang alle vekter med $-1$. De enkle stiene er de samme, men rekkefølgen etter vekt snus. En korteste enkel sti blir en lengste enkel sti.")}</div>
+            <div className="rule"><b>Optimal delstruktur:</b> {rtc("en delsti av en korteste vei er selv korteste. Dette gjelder når korteste vei er definert, altså når ingen nåbar negativ sykel finnes.")}</div>
+            <h3>Korteste-vei-tre (J5, Z8)</h3>
+            <p>{rtc("$v.\\pi$ er forelderen til $v$. Når algoritmen er ferdig, danner $\\pi$-pilene et tre over nodene som kan nås fra $s$. Grafen lagres med nabolister, og $d$ og $\\pi$ er attributter på hver node.")}</p>
             <KorresTreFig />
-            <div className="rule"><b>Huskeregel:</b> {rtc("Korteste-vei-treet er ikke det minimale spenntreet. Det minimerer avstander fra $s$, ikke total vekt. Se sammenligningen.")}</div>
+            <div className="rule"><b>Huskeregel:</b> {rtc("korteste-vei-treet er ikke minimalt spenntre. Det minimerer avstander fra $s$, ikke total vekt.")}</div>
           </div>
         );
       }
@@ -81,29 +82,28 @@ export const LECTURE10 = {
       id: 2, title: "RELAX", C: function T10t2() {
         return (
           <div>
-            <Maa kunne="forklare RELAX: gammel avstand, ny mulig avstand, sammenligningen, og hva som endres av $d$ og $\pi$ (J6). Kjenne egenskapene ved korteste veier og relaksering (J7)." hvorfor="Alle de tre algoritmene består av RELAX. Forstår du RELAX, forstår du det meste av forelesningen." />
-            <div className="rule"><b>Bensinpriser:</b> {rtc("hver node er en bensinstasjon, $d$ er den billigste prisen vi kjenner, og $w$ er transportkostnaden langs en kant. Kan vi komme billigere til $v$ via $u$, bytter vi.")}</div>
+            <Maa kunne="forklare RELAX$(u, v, w)$: sammenligningen, og hva som endres av $v.d$ og $v.\pi$ (J6). Kjenne egenskapene ved korteste veier og relaksering (J7)." hvorfor="Alle tre algoritmene består av RELAX. Forstår du RELAX, forstår du mye av forelesningen." />
+            <div className="rule"><b>Bensinpriser:</b> {rtc("$d$ er billigste pris vi kjenner så langt, og $w$ er transportkostnaden langs en kant. Kan vi komme billigere til $v$ via $u$, bytter vi.")}</div>
             <BensinFig />
-            <div className="rule"><b>Initialize-Single-Source:</b> {rtc("sett alle $d$ til $\\infty$ og alle $\\pi$ til NIL. Sett deretter $d[s]=0$. Et endelig $d[v]$ er vekten av en kjent rute, og $\\pi[v]$ angir siste forgjenger.")}</div>
-            <Mac5 lines={INIT_CODE} active={[]} next={[]} title="Initialize-Single-Source (CLRS, s. 609)" />
-            <p className="small muted">Initialisering tar Θ(V). Ett RELAX-kall tar konstant tid (CLRS, s. 609–610).</p>
-            <p>{rtc("Tallet inni noden er estimatet $d$. Tallet ved pilen er kantvekten. Tabellen viser også $\\pi$, nodens forgjenger på den kjente ruten.")}</p>
+            <div className="rule"><b>Initialize-Single-Source:</b> {rtc("sett alle $d$ til $\\infty$ og alle $\\pi$ til NIL, og sett så $s.d = 0$.")}</div>
+            <Mac5 lines={INIT_CODE} active={[]} next={[]} title="Initialize-Single-Source (CLRS, kap. 22 innledning)" />
+            <p className="small muted">Initialisering tar Θ(V). Ett RELAX-kall tar konstant tid.</p>
+            <p>{rtc("Tallet i noden er $d$. Tallet ved pilen er kantvekten. $\\pi$ er forelderen.")}</p>
+            <div className="rule"><b>Regnestykke:</b> {rtc("$u.d = 3$, $w(u, v) = 3$ og $v.d = 7$. Den nye veien gir $3 + 3 = 6$. Siden $6 < 7$, blir $v.d = 6$ og $v.\\pi = u$. Hadde $v.d$ vært 5, ville ingenting endret seg.")}</div>
             <SimRelax />
-            <div className="rule"><b>Huskeregel:</b> {rtc("RELAX spør: gir veien via $u$ en kortere vei til $v$ enn den vi har nå? Hvis ja, bytt. Hvis nei, skjer ingenting.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rtc("Å relaksere en kant som ikke hjelper, tar tid, men skader ikke. Derfor kan algoritmene relaksere alle kantene uten å vite hvilke som er riktige.")}</div>
+            <div className="rule"><b>Huskeregel:</b> {rtc("RELAX spør: gir veien via $u$ en kortere vei til $v$? Hvis ja, bytt. Hvis nei, skjer ingenting.")}</div>
             <h3>Egenskaper ved korteste veier (J7)</h3>
             <ul className="plain">
               <li>{rtc("Trekantulikhet: $\\delta(s, v) \\le \\delta(s, u) + w(u, v)$ for hver kant.")}</li>
-              <li>{rtc("Øvre grense: $v.d \\ge \\delta(s, v)$ hele tiden. Estimatet er aldri for lite.")}</li>
-              <li>{rtc("Ingen sti: er $v$ ikke nåbar fra $s$, er $v.d = \\infty$ hele tiden.")}</li>
-              <li>{rtc("Konvergens: ligger kanten $(u,v)$ på en korteste sti til $v$, og er $u.d = \\delta(s, u)$ før RELAX$(u, v)$, er $v.d = \\delta(s, v)$ etterpå, og den endrer seg ikke senere.")}</li>
-              <li>{rtc("Stirelaksering: relaksér kantene på en korteste vei i rekkefølge, så blir endenoden riktig, selv om andre RELAX-kall skjer innimellom.")}</li>
-              <li>{rtc("Forgjengersubgraf: når ingen negativ sykel kan nås fra $s$, og alle $d$ er riktige, danner $\\pi$-pilene et korteste-vei-tre.")}</li>
+              <li>{rtc("Øvre grense: $v.d \\ge \\delta(s, v)$ hele tiden.")}</li>
+              <li>{rtc("Ingen sti: er $v$ unåbar fra $s$, er $v.d = \\infty$ hele tiden.")}</li>
+              <li>{rtc("Konvergens: er $u.d = \\delta(s, u)$ før RELAX$(u, v)$ og $(u, v)$ ligger på en korteste vei, er $v.d = \\delta(s, v)$ etterpå, og verdien endres ikke senere.")}</li>
+              <li>{rtc("Stirelaksering: relakser kantene på en korteste vei i rekkefølge, så blir endenoden riktig.")}</li>
+              <li>{rtc("Forgjengersubgraf: når alle $d$ er riktige og ingen negativ sykel kan nås, danner $\\pi$ et korteste-vei-tre.")}</li>
             </ul>
-            <Fordyp tittel="Fordyp: bevis for egenskapene (CLRS kapittel 22)">
-              <p>{rtc("Beviset for trekantulikheten bruker at en korteste vei til $u$ og kanten $(u, v)$ gir en vei til $v$. Øvre grense og konvergens beviser vi induktivt over RELAX-kallene. Et endelig estimat kommer alltid fra en konkret rute. Hvis kanten avslutter en korteste sti og estimatet ved starten av kanten er riktig, gir Relax akkurat den korteste avstanden.")}</p>
-              <p>{rtc("Ingen sti: et endelig estimat ville gitt en rute fra $s$. Stirelaksering følger av å bruke konvergens fra $d[s]=0$, kant for kant.")}</p>
-              <p>{rtc("Forgjengersubgraf: en valgt forgjengerkant må oppfylle $d[v]=d[u]+w(u,v)$ når begge avstander er riktige. Da må $u$ ha fått sin endelige verdi før den siste oppdateringen av $v$. Følger du pekerne bakover, går du derfor til stadig tidligere oppdateringer og ender i $s$.")}</p>
+            <Fordyp tittel="Fordyp: bevis for egenskapene (CLRS 22)">
+              <p>{rtc("Trekantulikheten og øvre grense følger av at et endelig estimat alltid kommer fra en konkret rute. Konvergens og stirelaksering følger av å bruke øvre grense og Relax på hver kant i en korteste sti, fra $s$ og fremover.")}</p>
+              <p>{rtc("Forgjengersubgraf: en forgjengerkant $(u, v)$ med riktige estimater oppfyller $v.d = u.d + w(u, v)$. Følger vi pekerne bakover, går vi til stadig tidligere oppdateringer, og ender i $s$.")}</p>
             </Fordyp>
             <ExamSection ids={["e16d-5"]} />
           </div>
@@ -114,28 +114,25 @@ export const LECTURE10 = {
       id: 3, progressId: 4, title: "DAG-Shortest-Paths", C: function T10t4() {
         return (
           <div>
-            <Maa kunne="forklare hvordan korteste vei i en DAG bruker topologisk sortering (J9), og koble algoritmen til dynamisk programmering (J10)." hvorfor="På en DAG holder det å gå gjennom kantene én gang etter topologisk sortering. Dette er dynamisk programmering." />
+            <Maa kunne="forklare hvordan topologisk rekkefølge gjør at hver kant relakseres én gang, etter at $u.d$ er riktig (J9). Koble algoritmen til dynamisk programmering (J10)." hvorfor="Når rekkefølgen er kjent, trenger vi ingen kø og ingen gjentak. Det er dynamisk programmering der delproblemene er nodene." />
             <TopoFig />
-            <div className="rule"><b>Topologisk sortering:</b> {rtc("kjenner du fra forelesning 8. En DAG sorteres slik at alle kanter peker framover. Da er alle inn-kanter til en node behandlet før noden selv.")}</div>
+            <div className="rule"><b>Topologisk sortering</b> (forelesning 8): {rtc("alle kanter peker framover i rekkefølgen. Da er alle inn-kanter til en node behandlet før noden selv.")}</div>
             <DpKoblingFig />
-            <div className="rule"><b>DP-koblingen (J10):</b> {rtc("For $v\\ne s$ tar vi minimum av $u.d+w(u,v)$ over inn-naboene. Ved $s$ starter vi på 0, og et tomt minimum er $\\infty$. Delproblemet er avstanden til en node, og vi bygger den fra inn-naboene. Det er dynamisk programmering.")}</div>
-            <SimIntro10 problem="Finn korteste vei fra s når grafen er en DAG (ingen sykler)." input="En DAG med seks noder, vist i topologisk rekkefølge. Den har negative kanter (c → d og d → e). Noden a kan ikke nås fra s." resultat="d = δ(s, v) for alle v, og π-pilene viser veiene. Nodene som ikke kan nås, har d = ∞." />
+            <div className="rule"><b>DP-koblingen (J10):</b> {rtc("for $v \\ne s$ er $\\delta(s, v) = \\min\\{\\delta(s, u) + w(u, v)\\}$ over inn-naboene $u$. Topologisk rekkefølge sørger for at alle $\\delta(s, u)$ er kjent når $v$ behandles.")}</div>
+            <SimIntro10 problem="Finn korteste vei fra s når grafen er en DAG (ingen sykler)." input="En DAG med seks noder i topologisk rekkefølge. Kantene c → d (−1) og d → e (−2) er negative. Noden a kan ikke nås fra s." resultat="d = δ(s, v) for alle v, og π-pilene viser veiene. Nodene som ikke kan nås, har d = ∞." />
             <SimDag />
-            <div className="warn"><b>Snubletråd:</b> {rtc("Kanten $u \\to v$ må RELAX-es etter at $u.d$ er riktig. Derfor går vi i topologisk rekkefølge, og relakserer ut-kantene fra hver node.")}</div>
-            <div className="rule"><b>Negative kanter går bra:</b> {rtc("i en DAG er det ingen sykler, så ingen node får en lavere verdi etter at den er behandlet. Alle innkanter til en node er behandlet før noden, uansett fortegn på vektene.")}</div>
-            <Resultat>{"$\\Theta(V+E)$ med nabolister (CLRS 4, s. 617). Topologisk sortering og gjennomgangen av nodene og utkantene er begge lineære."}</Resultat>
+            <div className="warn"><b>Snubletråd:</b> {rtc("relakser ut-kantene fra $u$ først når $u.d$ er riktig, altså etter at alle inn-kantene til $u$ er behandlet. Topologisk rekkefølge sikrer det.")}</div>
+            <div className="rule"><b>Negative kanter går bra her:</b> {rtc("hver node behandles én gang, og en DAG har ingen sykler. En negativ kant kan derfor ikke gjøre en ferdig node kortere.")}</div>
+            <Resultat>{"$\\Theta(V+E)$ med nabolister (CLRS 4, avsnitt 22.2): topologisk sortering med DFS, og én RELAX per kant. Forutsetning: grafen er en DAG."}</Resultat>
             <Fordyp tittel="Fordyp: korrekthet for DAG-Shortest-Paths (Z4)">
               <ol>
-                <li>{rtc("Når $u$ behandles i topologisk rekkefølge, er $u.d = \\delta(s, u)$, og verdien endres ikke senere.")}</li>
+                <li>{rtc("Når $u$ behandles, er $u.d = \\delta(s, u)$, og verdien endres ikke senere.")}</li>
                 <li>{rtc("Er $u$ før $s$ i rekkefølgen, kan $u$ ikke nås fra $s$, og $u.d = \\infty$ er riktig.")}</li>
                 <li>{rtc("Hvis $u = s$: $s.d = 0 = \\delta(s, s)$.")}</li>
-                <li>{rtc("Ellers, hvis $u$ er nåbar, har en korteste vei til $u$ en siste kant $(x, u)$. Siden $x$ er behandlet før $u$, er $x.d = \\delta(s, x)$. Da RELAX-es $(x, u)$, og $u.d \\le \\delta(s, x) + w(x, u) = \\delta(s, u)$.")}</li>
-                <li>{rtc("Hver kant RELAX-es én gang, etter at tallet er riktig. Negative vekter er derfor ikke noe problem. Det er sykler som gjør det, og de finnes ikke i en DAG.")}</li>
+                <li>{rtc("Ellers har en korteste vei til $u$ en siste kant $(x, u)$. Siden $x$ er behandlet før $u$, er $x.d = \\delta(s, x)$, og RELAX gir $u.d \\le \\delta(s, x) + w(x, u) = \\delta(s, u)$.")}</li>
+                <li>{rtc("Hver kant RELAX-es én gang, etter at tallet er riktig. Sykler finnes ikke i en DAG, så negative vekter er ikke et problem.")}</li>
               </ol>
             </Fordyp>
-
-
-
           </div>
         );
       }
@@ -144,30 +141,28 @@ export const LECTURE10 = {
       id: 4, progressId: 3, title: "Bellman-Ford", C: function T10t3() {
         return (
           <div>
-            <Maa kunne="forklare Bellman-Ford: initialisering, hvilke kanter som relakseres i hver runde, kontrollrunden, og kjøretiden med kantliste (J8)." hvorfor="Den tåler negative kanter, som Dijkstra ikke gjør. Den oppdager også negative sykler som kan nås fra s." />
+            <Maa kunne="forklare Bellman-Ford: initialisering, $|V| - 1$ runder over alle kanter, kontrollrunden og hva FALSE betyr (J8). Kunne begge kjøretidene: med kantliste og med nabolister." hvorfor="Den tåler negative kanter, og den oppdager negative sykler som kan nås fra s. Den gir korrekte avstander når ingen nåbar negativ sykel finnes." />
             <SimIntro10 problem="Finn korteste vei fra s når kantene kan være negative." input="En rettet graf G med vekter, og startnoden s. Eksemplet i CLRS figur 22.4 har tre negative kanter og ingen negativ sykel." resultat="d = δ(s, v) for alle v, eller svaret FALSE hvis en negativ sykel kan nås fra s." />
-            <div className="rule"><b>Idé:</b> {rtc("relakser alle kantene, runde for runde. Etter runde i er alle avstander som kan oppnås med en korteste sti på høyst i kanter riktige.")}</div>
+            <div className="rule"><b>Idé:</b> {rtc("runde $i$ relakserer alle kanter. Etter runde $i$ er alle noder med en korteste sti på høyst $i$ kanter riktige.")}</div>
             <BfRundeFig />
             <SimBellmanFord />
-            <div className="rule"><b>Hvorfor |V| − 1 runder:</b> {rtc("uten en nåbar negativ sykel kan vi velge en korteste enkel vei med høyst $|V| - 1$ kanter. Hver runde garanterer riktige avstander minst én kant lenger langs korteste stier, så etter $|V| - 1$ runder er alle riktige.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rtc("Stopp ikke etter første runde. Med kantrekkefølgen i eksemplet får $z$ riktig avstand i runde 4.")}</div>
+            <div className="rule"><b>{rtc("Hvorfor $|V| - 1$ runder:")}</b> {rtc("en korteste enkel sti har høyst $|V| - 1$ kanter, og hver runde gir minst én kant til.")}</div>
+            <div className="warn"><b>Snubletråd:</b> {rtc("stopp ikke etter første runde. I eksempelet får $z$ riktig verdi først i runde 4.")}</div>
             <h3>Negativ sykel som kan nås</h3>
             <SimBFNeg />
-            <div className="rule"><b>Kontrollrunden:</b> {rtc("hvis en kant fortsatt kan forbedres etter $|V| - 1$ runder, finnes det en negativ sykel som kan nås fra $s$. Da returnerer algoritmen FALSE.")}</div>
-            <Resultat>{"$\\Theta(V+VE)$ med kantliste, altså $\\Theta(VE)$ når $E\\ge 1$. Initialiseringen koster $\\Theta(V)$. Hver av de $|V| - 1$ rundene går gjennom alle $|E|$ kantene."}</Resultat>
+            <div className="rule"><b>Kontrollrunden:</b> {rtc("hvis en kant fortsatt kan relakseres etter $|V| - 1$ runder, finnes en nåbar negativ sykel. Algoritmen returnerer FALSE.")}</div>
+            <Resultat>{"kantliste: $\\Theta(V)$ for initialisering og $|V| - 1$ runder med $|E|$ kanter, altså $\\Theta(VE)$ når $E \\ge 1$. Kontrollrunden koster $O(E)$."}</Resultat>
+            <Resultat>{"nabolister: hver runde besøker alle $V$ nodene og deres lister, så $O(V^2 + VE)$ (CLRS 4, avsnitt 22.1). Når $E = \\Omega(V)$, er det $O(VE)$."}</Resultat>
             <ExamSection ids={["e22d-10", "e17d-1e", "e25d-16"]} />
             <Fordyp tittel="Fordyp: korrekthet for Bellman-Ford (Z4)">
-              <p><b>{rtc("Lemma.")}</b> {rtc("Etter $i$ runder er $v.d = \\delta(s, v)$ for alle $v$ med en korteste vei på høyst $i$ kanter.")}</p>
+              <p><b>{rtc("Lemma.")}</b> {rtc("etter $i$ runder er $v.d = \\delta(s, v)$ for alle $v$ med en korteste vei på høyst $i$ kanter.")}</p>
               <ol>
                 <li>{rtc("Grunntilfelle $i = 0$: $s.d = 0 = \\delta(s, s)$.")}</li>
                 <li>{rtc("Induksjon: la $s = v_0, \\dots, v_k = v$ være en korteste vei med $k \\le i$ kanter. Etter $i - 1$ runder er $v_{k-1}.d = \\delta(s, v_{k-1})$. I runde $i$ RELAX-es $(v_{k-1}, v_k)$, så $v_k.d \\le \\delta(s, v_k)$.")}</li>
                 <li>{rtc("Med $v.d \\ge \\delta(s, v)$ gir dette likhet. En korteste enkel vei har høyst $|V| - 1$ kanter, så alle $d$ er riktige etter $|V| - 1$ runder.")}</li>
               </ol>
-              <p><b>{rtc("Negativ sykel.")}</b> {rtc("Anta at en negativ sykel $c = (v_0, \\dots, v_k = v_0)$ kan nås fra $s$, og at kontrollrunden ikke finner noen forbedring. Alle nodene på sykelen har fått endelige estimater etter rundene, siden de er nåbare. Da gjelder $v_i.d \\le v_{i-1}.d + w(v_{i-1}, v_i)$ for alle kanter i $c$. Summen gir $0 \\le \\sum w(c) < 0$, en motsigelse. Altså må kontrollrunden returnere FALSE.")}</p>
-              <p>{rtc("Omvendt: uten negativ sykel som kan nås fra $s$ finnes ingen kant som kan forbedres, så kontrollrunden returnerer TRUE.")}</p>
-            </Fordyp>
-            <Fordyp tittel="Fordyp: kjøretid for Bellman-Ford (J8)">
-              <p>{rtc("CLRS 4, s. 613, oppgir $O(V^2+VE)$ med nabolister og $O(VE)$ når $E=\\Omega(V)$. Med direkte gjennomgang av en kantliste kan vi utlede $\\Theta(V+VE)$ for de faste rundene. Siste kontroll sjekker høyst $|E|$ kanter.")}</p>
+              <p><b>{rtc("Negativ sykel.")}</b> {rtc("Anta at en negativ sykel $c = (v_0, \\dots, v_k = v_0)$ kan nås fra $s$, og at kontrollrunden ikke finner noen forbedring. Alle nodene på sykelen har endelige estimater, og $v_i.d \\le v_{i-1}.d + w(v_{i-1}, v_i)$ for alle kanter i $c$. Summen gir $0 \\le \\sum w(c) < 0$, en motsigelse. Altså må kontrollrunden returnere FALSE.")}</p>
+              <p>{rtc("Omvendt: uten nåbar negativ sykel finnes ingen kant som kan forbedres, så kontrollrunden returnerer TRUE.")}</p>
             </Fordyp>
           </div>
         );
@@ -177,30 +172,27 @@ export const LECTURE10 = {
       id: 5, title: "Dijkstras algoritme", C: function T10t5() {
         return (
           <div>
-            <Maa kunne="forklare Dijkstra: startnoden, køen Q, mengden S, hvilken node som tas ut, hvilke kanter som relakseres, og når Decr-Key brukes (J11)." hvorfor="Når grafen kan ha sykler og vektene er ikke-negative, unngår Dijkstra Bellman-Fords gjentatte gjennomganger." />
+            <Maa kunne="forklare Dijkstra: $S$ og $Q$, Extract-Min, RELAX med Decr-Key (J11). Bruke operasjonene Insert, Extract-Min og Decr-Key i en prioritetskø (Z7). Kjøretiden med binærhaug og Fibonacci-haug." hvorfor="Med ikke-negative kanter trenger vi ikke gå gjennom kantene flere ganger, slik Bellman-Ford gjør. Dijkstra er raskere når kantene er ikke-negative." />
             <SimIntro10 problem="Finn korteste vei fra s når alle kantene er ikke-negative." input="En rettet graf med ikke-negative vekter, og startnoden s. Eksemplet er graf C (CLRS 22.6)." resultat="d = δ(s, v) for alle v, og π-pilene danner korteste-vei-treet." />
             <SimDijkstra />
-            <div className="rule"><b>Grådig:</b> {rtc("ta alltid ut noden med lavest $d$ i $Q$, og legg den i $S$. Det fungerer fordi ingen senere kant kan gjøre den kortere, så lenge kantene ikke er negative.")}</div>
+            <div className="rule"><b>Hvorfor velger Dijkstra neste node?</b> {rtc("$Q$ er en prioritetskø med lavest $d$ først. Ingen node i $Q$ kan få lavere $d$ senere, fordi kantene ikke er negative. Derfor er noden med lavest $d$ riktig nå.")}</div>
             <h3>Negative kanter ødelegger det</h3>
-            <p>{rtc("Dijkstra antar at en node er ferdig når den tas ut. En negativ kant som kommer senere, kan gi en node en lavere verdi etter at den er ferdig. Eksemplet har fire noder: $b$ tas ut med 2, men kanten $a \\to b$ (−2) gir senere $b = 1$. Da er $c = 3$ feil, der riktig verdi er 2.")}</p>
+            <p>{rtc("Her er moteksemplet som brukes i hele forelesningen: $s \\to a$ (3), $s \\to b$ (2), $a \\to b$ (−2) og $b \\to c$ (1). Riktig avstand til $c$ er 2, via $a$ og $b$.")}</p>
+            <p>{rtc("Dijkstra tar ut $b$ med $d = 2$ før $a$. Så gir $a \\to b$ verdien $3 - 2 = 1$, men $b$ er allerede i $S$. $c$ har fått 3 fra $b$ og blir stående. Det endelige estimatet $c.d = 3$ er feil.")}</p>
             <SimDijkFail />
-            <div className="warn"><b>Snubletråd:</b> {rtc("Med en negativ kant kan en node i $S$ få en lavere verdi senere, og da er Dijkstra feil. Bruk Bellman-Ford når kantene kan være negative.")}</div>
-            <Resultat>{"$O((V+E)\\lg V)$ med binær haug og nabolister. Med Fibonacci-haug $O(V \\lg V + E)$. Mekanikken i Fibonacci-hauger trenger du ikke kunne."}</Resultat>
+            <div className="warn"><b>Snubletråd:</b> {rtc("Dijkstra forutsetter ikke-negative kanter. Med en negativ kant kan en node i $S$ få lavere $d$ senere, og da kan svaret bli feil. Bruk Bellman-Ford.")}</div>
+            <Resultat>{"$O((V+E)\\lg V)$ med binærhaug og nabolister. Med Fibonacci-haug $O(V\\lg V + E)$, og med en enkel tabell som kø $O(V^2)$. Mekanikken i Fibonacci-hauger trenger du ikke kunne."}</Resultat>
             <ExamSection ids={["e25d-11", "e19n-1", "e22d-1", "e23a-4", "e17a-7", "e26a-8"]} />
             <Fordyp tittel="Fordyp: korrekthet for Dijkstra (Z4)">
-              <p><b>{rtc("Invariant.")}</b> {rtc("Hver node $v$ i $S$ har $v.d = \\delta(s, v)$.")}</p>
+              <p><b>{rtc("Invariant.")}</b> {rtc("hver node $v$ i $S$ har $v.d = \\delta(s, v)$.")}</p>
               <ol>
                 <li>{rtc("Start: $S = \\emptyset$, og invarianten holder.")}</li>
-                <li>{rtc("Anta at $u$ er den første noden som legges i $S$ med $u.d > \\delta(s, u)$. Da er $\\delta(s, u)$ endelig.")}</li>
-                <li>{rtc("Ta en korteste vei fra $s$ til $u$. Den går først ut av $S$ i en kant $(x, y)$. Da er $x.d = \\delta(s, x)$, og $y.d \\le \\delta(s, y)$ etter RELAX.")}</li>
+                <li>{rtc("Anta at $u$ er den første noden som legges i $S$ med $u.d > \\delta(s, u)$.")}</li>
+                <li>{rtc("Ta en korteste vei fra $s$ til $u$. Den forlater $S$ i en kant $(x, y)$. Da er $x.d = \\delta(s, x)$, og etter RELAX er $y.d = \\delta(s, y)$.")}</li>
                 <li>{rtc("Kantene er ikke-negative, så $\\delta(s, y) \\le \\delta(s, u)$. Altså er $y.d \\le \\delta(s, u) < u.d$.")}</li>
-                <li>{rtc("Men $y$ er i $Q$ og har mindre $d$ enn $u$. Det strider mot at EXTRACT-MIN tok $u$. Invarianten holder.")}</li>
+                <li>{rtc("Men $y$ er i $Q$ og har mindre $d$ enn $u$. Det strider mot at Extract-Min tok $u$.")}</li>
               </ol>
-              <p>{rtc("Ulikheten som bruker ikke-negative kantvekter, kan svikte med negative kanter.")}</p>
-            </Fordyp>
-            <div className="rule">{rtc("Fibonacci-haug: $V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$ gir $O(E+V\\lg V)$. CLRS oppgir også $O(V^2)$ for lineært søk etter minste nøkkel i en tabell.")}</div>
-            <Fordyp tittel="Fordyp: kjøretid for Dijkstra med binærhaug (J11)">
-              <p>{rtc("CLRS 4, s. 623–624, bruker nabolister. Køen bygges på $O(V)$ tid med binærhaug. Hvert av de $|V|$ uttakene og høyst $|E|$ nøkkelreduksjoner koster $O(\\lg V)$ hver, med oppslag fra node til haugposisjon. Totalt $O((V+E)\\lg V)$, eller $O(E\\lg V)$ når $E=\\Omega(V)$.")}</p>
+              <p>{rtc("Steg 4 bruker at kantene er ikke-negative. Med negative kanter svikter argumentet.")}</p>
             </Fordyp>
           </div>
         );
@@ -210,20 +202,23 @@ export const LECTURE10 = {
       id: 6, title: "Sammenligning", C: function T10t6() {
         return (
           <div>
-            <Maa kunne="velge riktig algoritme ut fra negative kanter, sykler og krav (J9, J11), og skille BFS fra Dijkstra, Prim fra Dijkstra, og minimalt spenntre fra korteste-vei-tre." hvorfor="På eksamen velges ofte feil algoritme, eller to algoritmer blandes sammen fordi pseudokoden ligner." />
+            <Maa kunne="velge riktig algoritme ut fra forutsetningene: negative kanter, sykler og krav (J9, J11). Skille BFS, Dijkstra og Prim, og minimalt spenntre fra korteste-vei-tre (Z5)." hvorfor="På eksamen velges ofte feil algoritme, eller to algoritmer blandes sammen fordi pseudokodene ligner." />
             <h3>Hvilken algoritme?</h3>
             <DecisionFig />
-            <h3>Forskjellene i tabell</h3>
+            <h3>Forutsetninger og kjøretider</h3>
+            <div style={{ overflowX: "auto" }}>
             <table className="tab" style={{ whiteSpace: "normal" }}>
-              <thead><tr><th>Algoritme</th><th>Negative kanter</th><th>Negative sykler</th><th>Krav</th><th>Kjøretid</th></tr></thead>
+              <thead><tr><th>Algoritme</th><th>Forutsetning</th><th>Negative kanter</th><th>Negative sykler</th><th>Kjøretid</th></tr></thead>
               <tbody>
-                <tr><td><b>DAG-Shortest-Paths</b></td><td>Ja</td><td>Finnes ikke i en DAG</td><td>Grafen er en DAG</td><td>{rtc("$\\Theta(V + E)$")}</td></tr>
-                <tr><td><b>Bellman-Ford</b></td><td>Ja</td><td style={{ whiteSpace: "normal" }}>{rtc("Oppdager dem, hvis de kan nås fra $s$")}</td><td>Vektet, rettet graf</td><td>{rtc("$\\Theta(V+VE)$ med kantliste")}</td></tr>
-                <tr><td><b>Dijkstra</b></td><td>Nei</td><td>Kan gi feil svar</td><td>Ikke-negative vekter</td><td>{rtc("$O((V+E)\\lg V)$ med binær haug og nabolister")}</td></tr>
-                <tr><td><b>BFS</b></td><td>Ikke vekter</td><td>—</td><td>uvektede grafer</td><td>{rtc("$\\Theta(V + E)$")}</td></tr>
+                <tr><td><b>DAG-Shortest-Paths</b></td><td>Grafen er en DAG</td><td>Ja</td><td>Finnes ikke</td><td>{rtc("$\\Theta(V + E)$ med nabolister")}</td></tr>
+                <tr><td><b>Bellman-Ford</b></td><td>Rettet, vektet graf</td><td>Ja</td><td>Oppdager nåbare, gir FALSE</td><td>{rtc("$\\Theta(VE)$ med kantliste. $O(V^2+VE)$ med nabolister")}</td></tr>
+                <tr><td><b>Dijkstra</b></td><td>Ikke-negative kanter</td><td>Nei</td><td>Håndteres ikke</td><td>{rtc("$O((V+E)\\lg V)$ med binærhaug. $O(V\\lg V+E)$ med Fibonacci-haug")}</td></tr>
+                <tr><td><b>BFS</b></td><td>Uvektet graf, eller alle kanter like</td><td>—</td><td>—</td><td>{rtc("$\\Theta(V + E)$")}</td></tr>
               </tbody>
             </table>
+            </div>
             <h3>BFS og Dijkstra (J11)</h3>
+            <p>{rtc("BFS er Dijkstra med like kantvekter og en FIFO-kø i stedet for en prioritetskø.")}</p>
             <BfsDjFig />
             <h3>Prim og Dijkstra</h3>
             <p>{rtc("Pseudokoden ligner, men verdiene er ulike: $\\text{key}(v)$ er én kant inn til treet, og $d(v)$ er hele veien fra $s$.")}</p>
@@ -231,14 +226,6 @@ export const LECTURE10 = {
             <h3>Minimalt spenntre og korteste-vei-tre</h3>
             <MstSpFig />
             <ExamSection ids={["e20a-4", "e17d-1f", "e19n-6", "e21a-2"]} />
-            <p>{rtc("Med kantliste tar Bellman-Ford $\\Theta(V+VE)$. Med nabolister tar DAG-SP $\\Theta(V+E)$, og Dijkstra tar $O((V+E)\\lg V)$ med binærhaug eller $O(E+V\\lg V)$ med Fibonacci-haug.")}</p>
-            <h3>Vanlige feil</h3>
-            <ul className="plain">
-              <li><b>Dijkstra med negative kanter:</b> {rtc("feil. Bruk Bellman-Ford.")}</li>
-              <li><b>Negativ sykel som ikke kan nås fra s:</b> {rtc("den påvirker ikke svaret, og Bellman-Ford returnerer TRUE.")}</li>
-              <li><b>Glem topologisk sortering:</b> {rtc("DAG-SP må ha nodene i topologisk rekkefølge.")}</li>
-              <li><b>BFS på vektede grafer:</b> {rtc("BFS minimerer antall kanter. Det gir også minste vekt dersom alle kanter har samme positive vekt.")}</li>
-            </ul>
           </div>
         );
       }
@@ -254,26 +241,38 @@ export const LECTURE10 = {
       }
     },
     {
-      id: 8, title: "Eksamensrepetisjon", numbered: false, beskrivelse: "Begreper, algoritmer, sammenligning og vanlige feil.", C: function T10t8() {
-        const Kort = ({ c, children }) => <div style={{ border: "2px solid " + c, borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}>{children}</div>;
+      id: 8, title: "Eksamensrepetisjon", numbered: false, beskrivelse: "Begreper, forutsetninger, kjøretider, vanlige feil og eksamensoppgaver.", C: function T10t8() {
+        const Kort = ({ children }) => <div style={{ border: "2px solid var(--line)", borderRadius: 10, padding: "8px 10px", background: "var(--surface)" }}>{children}</div>;
         return (
           <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 8 }}>
-              <Kort c="var(--line)"><b>RELAX</b><div className="small">{rtc("Sjekk om kanten $u \\to v$ gir en kortere vei til $v$. Hvis ja, oppdater $v.d$ og $v.\\pi$.")}</div></Kort>
-              <Kort c="var(--line)"><b>Negativ sykel</b><div className="small">{rtc("En sykel med negativ sum. Kan den nås fra $s$, er avstanden til nodene på sykelen og til alle noder den kan nå, lik −∞.")}</div></Kort>
-              <Kort c="var(--line)"><b>Trekantulikhet</b><div className="small">{rtc("$\\delta(s, v) \\le \\delta(s, u) + w(u, v)$.")}</div></Kort>
-              <Kort c="var(--line)"><b>Korteste-vei-tre</b><div className="small">{rtc("Pilene $v.\\pi$ danner treet av korteste veier fra $s$.")}</div></Kort>
+              <Kort><b>RELAX</b><div className="small">{rtc("hvis $u.d + w(u, v) < v.d$: oppdater $v.d$ og $v.\\pi$.")}</div></Kort>
+              <Kort><b>Negativ sykel</b><div className="small">{rtc("nåbar fra $s$: avstanden blir −∞. Bellman-Ford returnerer FALSE.")}</div></Kort>
+              <Kort><b>Trekantulikhet</b><div className="small">{rtc("$\\delta(s, v) \\le \\delta(s, u) + w(u, v)$.")}</div></Kort>
+              <Kort><b>Korteste-vei-tre</b><div className="small">{rtc("pilene $v.\\pi$ danner treet av korteste veier fra $s$.")}</div></Kort>
             </div>
-            <h3>Hva skal jeg velge?</h3>
-            <div className="rule">{rtc("DAG-SP for DAG. Dijkstra for ikke-negative kanter. Bellman-Ford for negative kanter, og for å oppdage negative sykler.")}</div>
-            <p>{rtc("Med kantliste tar Bellman-Ford $\\Theta(V+VE)$. Med nabolister tar DAG-SP $\\Theta(V+E)$, og Dijkstra tar $O((V+E)\\lg V)$ med binærhaug eller $O(E+V\\lg V)$ med Fibonacci-haug.")}</p>
-            <h3>Vanlige feil</h3>
+            <h3>Algoritmer: forutsetninger og kjøretider</h3>
+            <div style={{ overflowX: "auto" }}>
+            <table className="tab" style={{ whiteSpace: "normal" }}>
+              <thead><tr><th>Algoritme</th><th>Forutsetning</th><th>Kjøretid</th></tr></thead>
+              <tbody>
+                <tr><td><b>DAG-SP</b></td><td>Grafen er en DAG</td><td>{rtc("$\\Theta(V+E)$")}</td></tr>
+                <tr><td><b>Bellman-Ford</b></td><td>Ingen nåbar negativ sykel gir riktig avstand</td><td>{rtc("$\\Theta(VE)$ med kantliste. $O(V^2+VE)$ med nabolister")}</td></tr>
+                <tr><td><b>Dijkstra</b></td><td>Ikke-negative kanter</td><td>{rtc("$O((V+E)\\lg V)$ med binærhaug. $O(V\\lg V+E)$ med Fibonacci-haug")}</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <div className="rule"><b>Hva skal jeg velge?</b> {rtc("DAG-SP for en DAG. Dijkstra for ikke-negative kanter. Bellman-Ford for negative kanter, eller når du skal finne negative sykler.")}</div>
+            <h3>Vanlige eksamensfeller</h3>
             <ul className="plain">
-              <li><b>Dijkstra med negative kanter:</b> {rtc("kan gi feil svar, også uten sykler.")}</li>
-              <li><b>Stopp Bellman-Ford tidlig:</b> {rtc("én runde med endringer er ingen grunn til å stoppe. Standardkoden kjører $|V|-1$ runder. En variant med tidlig stopp kan avslutte etter en hel runde uten endringer.")}</li>
-              <li><b>Glem topologisk sortering:</b> {rtc("DAG-SP må ha nodene i topologisk rekkefølge.")}</li>
-              <li><b>Forveksle v.d og v.π:</b> {rtc("$d$ er avstanden. $\\pi$ er forelderen.")}</li>
+              <li><b>Dijkstra med negative kanter:</b> {rtc("bruk moteksemplet i tema 5. Der gir Dijkstra $c.d = 3$, men riktig verdi er 2.")}</li>
+              <li><b>{rtc("Negativ sykel som ikke kan nås fra $s$:")}</b> {rtc("påvirker ikke svaret, og Bellman-Ford returnerer TRUE.")}</li>
+              <li><b>Bellman-Ford uten kontrollrunde:</b> {rtc("du svarer ikke på om det finnes negative sykler.")}</li>
+              <li><b>Tidlig stopp i Bellman-Ford:</b> {rtc("en variant kan stoppe etter en hel runde uten endringer. Standardkoden kjører alle $|V| - 1$ runder.")}</li>
+              <li><b>{rtc("Forveksle $v.d$ og $v.\\pi$:")}</b> {rtc("$d$ er avstanden, $\\pi$ er forelderen.")}</li>
+              <li><b>BFS på vektede grafer, og glemt topologisk sortering:</b> {rtc("BFS løser bare uvektede grafer, og DAG-SP må ha nodene i topologisk rekkefølge.")}</li>
             </ul>
+            <ExamSection ids={["e22d-10", "e17d-1e", "e25d-11", "e22d-1", "e26a-8", "e19n-6", "e21a-2", "e17d-1f"]} title="Relevante eksamensoppgaver" />
           </div>
         );
       }

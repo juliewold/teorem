@@ -146,7 +146,7 @@ export const lesson: Lesson = {
         { type: "example", title: "Dynamisk programmering i praksis (eksamen august 2023)", blocks: [
           { type: "text", text: "Oppgaven spør hvordan man finner avstanden fra $s$ til en node $v$ med rekursjon i en vektet rettet graf, og forventer eksponentiell tid. Svaret er at vi for hver inn-nabo $u$ finner avstanden rekursivt og legger til $w(u, v)$, og så velger minimum. Rekursjonen gjør samme delproblem mange ganger, så en memoisert versjon gir det samme som DAG-Shortest-Paths: hver node og hver kant er med én gang." },
         ] },
-        { type: "example", title: "Hvordan øvingen bruker DAG-Shortest-Paths (øving 10, eksamen 2018H, oppgave 14)", blocks: [
+        { type: "example", title: "Hvordan DAG-Shortest-Paths brukes i eksamen (eksamen desember 2018, oppgave 14)", blocks: [
           { type: "text", text: "Oppgaven gir en vektmatrise, og spør hvordan grafen ser ut, og hvilke $d$-verdier DAG-Shortest-Paths gir med node 1 som startnode. Løsningen tegner grafen fra matrisen, og fyller ut $d$-raden én kant om gangen i topologisk orden. Metoden er den samme som i figuren over, og vi kan kontrollere svaret ved å kjøre den for hånd." },
         ] },
       ],
@@ -217,7 +217,7 @@ export const lesson: Lesson = {
         { type: "box", variant: "theorem", title: "Korrekthet (CLRS 22.6)", blocks: [
           { type: "text", text: "**Påstand:** ved hver start av løkken er $v.d = \\delta(s, v)$ for alle $v \\in S$. Når løkken er ferdig, er $S = V$, og da er alle estimatene riktige. **Initialisering:** $S$ er tom. **Vedlikehold:** la $u$ være noden med lavest $v.d$ i $Q$, og anta at $u.d \\ne \\delta(s, u)$. Ta en korteste vei fra $s$ til $u$, og la $y$ være den første noden på veien som ikke er i $S$, med forgjenger $x \\in S$. Da er $x.d = \\delta(s, x)$, så kanten $(x, y)$ ble slakket da $x$ ble behandlet, og $y.d = \\delta(s, y)$. Siden kantvektene er ikke-negative, er $\\delta(s, y) \\le \\delta(s, u)$. Da er $y.d = \\delta(s, y) \\le \\delta(s, u) \\le u.d \\le y.d$, og alt er likt. Det gir $u.d = \\delta(s, u)$, en motsigelse." },
         ] },
-        { type: "figure", component: DijkstraNegativeFigure, caption: "Den negative kanten y → x bryter beviset: z tas ut med 3 før y er behandlet, og z får derfor en for høy verdi. Den korteste veien til z er 2." },
+        { type: "figure", component: DijkstraNegativeFigure, caption: "Den negative kanten a → b bryter beviset: b tas ut med 2 før a er behandlet, og c får derfor 3. Riktig verdi for c er 2, via a og b. Samme moteksempel som i forelesningen." },
         { type: "box", variant: "pitfall", title: "Negative kanter", blocks: [
           { type: "text", text: "Med en negativ kant kan noden med lavest estimat få en lavere verdi senere, via en node som ikke er behandlet ennå. Det er akkurat det som skjer i figuren. Eksamen desember 2025, oppgave 11, ber om en presis forklaring på dette: det er ikke nok å si at valgene «blir gale», man må si at en node med lavest estimat fortsatt kan få et lavere estimat etter at andre noder er besøkt." },
         ] },
@@ -232,7 +232,7 @@ export const lesson: Lesson = {
         { type: "example", title: "Rekkefølgen er avstandsrekkefølgen (øving 10, eksamen 2015H, oppgave 12)", blocks: [
           { type: "text", text: "Med positive kantvekter besøker Dijkstra nodene i stigende rekkefølge av avstand. Oppgaven gir avstandene $D = [0, 2, 3, 5, 8, 6, 9, 1, 7, 4]$, altså $D[7] = 1$, $D[1] = 2$, $D[2] = 3$ og så videre. Sorterer vi nodene etter $D$, får vi rekkefølgen $0, 7, 1, 2, 9, 3, 5, 8, 4, 6$, og det er svaret i løsningsforslaget." },
         ] },
-        { type: "example", title: "Dijkstra med en ny prioritetskø (øving 10, eksamen 2018H, oppgave 13)", blocks: [
+        { type: "example", title: "Dijkstra med en ny prioritetskø (eksamen desember 2018, oppgave 13)", blocks: [
           { type: "list", items: [
             "**Oppgaven:** Lurvik har en kø som bygges i lineær tid, men Extract-Min koster $O(n^2)$ og Decrease-Key $O(n^3)$, der $n$ er antall elementer i køen. Hva er kjøretiden til Dijkstra?",
             "**Initialisering og bygging:** $O(V)$ hver. Linje 5 kjøres $V$ ganger, med $O(V^2)$ hver gang, og gir $O(V^3)$.",
@@ -289,7 +289,7 @@ export const lesson: Lesson = {
           { type: "text", text: "Dijkstra kjøres på en graf med startnode $s$, og vi skal finne alle verdiene $c.d$ får. Løsningen er $\\infty$, $17$, $7$. Nodene tas ut i rekkefølgen $s$, $b$, $a$, $c$, med nøkler $0$, $1$, $3$, $7$. Først settes $c.d$ til $17$ fra $b$, og så til $7$ fra $a$, der $3 + 4 = 7$ er kortere." },
         ] },
         { type: "example", title: "Hvorfor Dijkstra svikter med negative kanter (eksamen desember 2025, oppgave 11)", blocks: [
-          { type: "text", text: "Løsningen må forklare at noden med lavest estimat fortsatt kan få et lavere estimat senere, etter at andre noder er besøkt. Eksemplet i figuren over viser det: z får 3 før y er behandlet, men korteste vei er 2. En forklaring som bare sier «valgene blir gale» gir ikke full uttelling." },
+          { type: "text", text: "Løsningen må forklare at noden med lavest estimat fortsatt kan få et lavere estimat senere, etter at andre noder er besøkt. Eksemplet i figuren over viser det: b tas ut med 2 før a er behandlet, og c får 3, men korteste vei til c er 2. En forklaring som bare sier «valgene blir gale» gir ikke full uttelling." },
         ] },
         { type: "example", title: "Hva er riktig om Bellman-Ford? (eksamen desember 2024, oppgave 17)", blocks: [
           { type: "text", text: "Med en negativ sykel som kan nås fra kilden, terminerer køvarianten ikke. I eksamensoppgaven kan alle noder nås. Uten negative kanter får vi $O(E \\lg V)$, fordi hver node tas ut én gang. Svaret må begrunnes, og ikke bare nevne tallet." },

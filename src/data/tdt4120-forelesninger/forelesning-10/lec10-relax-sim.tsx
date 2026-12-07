@@ -95,7 +95,7 @@ function relaxFigure(st) {
     const kind = f.u === a && f.v === b ? "cur" : f.pi[b] === a ? "tree" : "plain";
     return { u: a, v: b, w, kind };
   });
-  return <G10 nodes={nodes} edges={edges} W={340} H={270} uid="relax10" showPi={false} />;
+  return <G10 nodes={nodes} edges={edges} W={340} H={270} uid="relax10" showPi />;
 }
 
 export function SimRelax() {

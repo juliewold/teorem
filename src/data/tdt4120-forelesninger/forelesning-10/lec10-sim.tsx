@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Forelesning 10: simuleringene for Bellman-Ford, DAG-Shortest-Paths, Dijkstra og PRINT-PATH.
 // Pseudokodene for Bellman-Ford, DAG-Shortest-Paths og Dijkstra følger foreleserens lysark. PRINT-PATH er
-// ikke i lysarkene for forelesning 10, og er fra CLRS 20.2, side 562. Det er merket som avvik i pensumkontrollen.
+// ikke i lysarkene for forelesning 10, og er fra CLRS 4. utgave, side 608. Det er merket som avvik i pensumkontrollen.
 // Alle steg genereres av algoritmene i lec10-algoritmer.ts, slik at tidslinjen er rekkefølgen i algoritmen.
 import * as React from "react";
 import { Sim10, G10, SimIntro10, dd, wt } from "./lec10-felles";
@@ -54,7 +54,7 @@ export const DJ_CODE = [
   { n: "12", ln: 12, t: "      Decr-Key(Q, v, v.d)" }
 ];
 
-// PRINT-PATH er fra CLRS 20.2, side 562. Den er ikke i lysarkene for forelesning 10, og er merket som avvik.
+// PRINT-PATH er fra CLRS 4. utgave, side 608. Den er ikke i lysarkene for forelesning 10, og er merket som avvik.
 export const PATH_CODE = [
   { hdr: true, t: "PRINT-PATH(G, s, v)  (CLRS)" },
   { n: "1", ln: 1, t: "if v == s" },
@@ -81,7 +81,7 @@ function graphFig(G, f, uid, opt = {}) {
     const kind = f.u === a && f.v === b && !opt.noCur ? "cur" : f.pi[b] === a ? "tree" : "plain";
     return { u: a, v: b, w, kind };
   });
-  return <G10 nodes={nodes} edges={edges} W={G.W || 340} H={G.H || 270} uid={uid} showPi={false} />;
+  return <G10 nodes={nodes} edges={edges} W={G.W || 340} H={G.H || 270} uid={uid} showPi />;
 }
 
 // Endelige avstander fra s, én gang per node. Brukes i sluttsteget, slik at resultatet står i den gule boksen.
@@ -92,6 +92,14 @@ function dist10(G, d) {
 // Tekst for en RELAX-sammenligning, med variablene i sin farge og nodenavn som nøytrale brikker (lec10-farger).
 function relaxEq(u, v, w, du, dv, sum, updated) {
   return `${vd10(v)} = ${dK10(dv)} > ${dK10(du)} + ${wK10(w)} = ${dK10(sum)}?  ${updated ? ok10("Ja") : bad10("Nei")}`;
+}
+
+// Forklaring av ett RELAX-steg: hvorfor v.d endres, eller hvorfor den står stille. Regnestykket står med i teksten.
+function relaxWhy(f) {
+  const via = `${nd10(f.u)}: ${dK10(f.du)} + ${wK10(f.w)} = ${dK10(f.sum)}`;
+  if (f.du === Infinity) return `${nd10(f.u)} har ingen kjent vei fra ${nd10("s")} ennå (${vd10(f.u)} = ∞), så kanten kan ikke gi ${nd10(f.v)} en kortere vei.`;
+  if (f.updated) return `Den nye veien via ${via}, og det er mindre enn ${vd10(f.v)} = ${dK10(f.dv)}. Derfor blir ${vd10(f.v)} = ${dK10(f.sum)}, og ${vpi10(f.v)} peker på ${nd10(f.u)}.`;
+  return `Den nye veien via ${via}, og det er ikke mindre enn ${vd10(f.v)} = ${dK10(f.dv)}. Derfor beholder ${nd10(f.v)} verdien sin, og ${vpi10(f.v)} endres ikke.`;
 }
 
 // Radene med topologisk rekkefølge og køer. Brukes under figuren, og viser hvilken node som behandles.
@@ -131,7 +139,7 @@ function bfSteps(G, order) {
         phase: f.phase, line: f.line, f,
         vars: [[f.u + ".d", dd(f.du)], [f.v + ".d", dd(f.dv)], ["w(" + f.u + "," + f.v + ")", wt(f.w)]],
         banner: "Kontroll: " + relaxEq(f.u, f.v, f.w, f.du, f.dv, f.sum, f.updated),
-        what: f.updated ? "Ja. Kontrollen finner et lavere estimat, men oppdaterer ingen verdier." : "Nei. Vi sjekker neste kant.",
+        what: f.updated ? "Ja. Kanten kan fortsatt forbedres. Kontrollrunden endrer ingen verdier, men funnet viser at det finnes en nåbar negativ sykel." : "Nei. Kanten kan ikke forbedres, så vi sjekker neste kant.",
         f2: true
       };
     }
@@ -140,7 +148,7 @@ function bfSteps(G, order) {
       phase: f.phase, line: f.line, f,
       vars: [["i", f.pass], ["u", f.u], ["v", f.v], ["w(u,v)", wt(f.w)], [f.u + ".d", dd(f.du)], [f.v + ".d", f.updated ? dd(f.dv) + " → " + dd(f.sum) : dd(f.dv)]],
       banner: relaxEq(f.u, f.v, f.w, f.du, f.dv, f.sum, f.updated),
-      what: f.updated ? `${vd10(f.v)} blir ${dK10(f.sum)}, og ${vpi10(f.v)} blir ${nd10(f.u)}.` : `Ingen endring: ${vd10(f.v)} er allerede ${dK10(f.dv)}.`,
+      what: relaxWhy(f),
       why
     };
   }));
@@ -200,7 +208,7 @@ function dagSteps() {
       phase: f.phase, line: [4, 5], topo: f.topo, done: f.done, u: f.u, v: f.v, f,
       vars: [["u", f.u], ["v", f.v], ["w(u,v)", wt(f.w)], [f.u + ".d", dd(f.du)], [f.v + ".d", f.updated ? dd(f.dv) + " → " + dd(f.sum) : dd(f.dv)]],
       banner: relaxEq(f.u, f.v, f.w, f.du, f.dv, f.sum, f.updated),
-      what: f.updated ? `${vd10(f.v)} blir ${dK10(f.sum)}, og ${vpi10(f.v)} blir ${nd10(f.u)}.` : `Ingen endring på ${nd10(f.v)}.`,
+      what: relaxWhy(f),
       why
     };
   });
@@ -210,11 +218,11 @@ function TopoRow({ topo, u, done = [] }) {
   if (!topo) return null;
   return (
     <div style={{ margin: "6px 0", display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-      <span style={{ fontSize: 14, fontWeight: 800, minWidth: 110 }}>Topologisk rekkefølge</span>
+      <span style={{ fontSize: 14, fontWeight: 800, minWidth: 110 }}>Behandlingsrekkefølge</span>
       {topo.map((n, i) => {
         const isU = n === u, isDone = done.includes(n);
         return (
-          <span key={n} style={{ border: "2px solid " + (isU ? VCOL10.u : "var(--line)"), borderRadius: 999, padding: "2px 10px", fontWeight: 900, fontSize: 15, background: isDone ? "var(--line)" : "var(--surface)", color: isU ? VCOL10.u : "var(--fg)", opacity: isDone && !isU ? 0.6 : 1 }}>{n}</span>
+          <span key={n} title={"Nummer " + (i + 1) + " i topologisk rekkefølge"} style={{ border: "2px solid " + (isU ? VCOL10.u : "var(--line)"), borderRadius: 999, padding: "2px 10px", fontWeight: 900, fontSize: 15, background: isDone ? "var(--line)" : "var(--surface)", color: isU ? VCOL10.u : "var(--fg)", opacity: isDone && !isU ? 0.6 : 1 }}>{(i + 1) + ". " + n}</span>
         );
       })}
     </div>
@@ -247,14 +255,15 @@ function djSteps(G, neg) {
     }
     if (f.extract) {
       const what = neg
-        ? `${nd10(f.u)} tas ut av Q og legges i S. Med en negativ kant kan en senere relaksering fortsatt senke ${vd10(f.u)}.`
-        : `${nd10(f.u)} tas ut av Q og legges i S. Ingen kant kan senere gi ${nd10(f.u)} en lavere verdi, fordi kantene ikke er negative.`;
+        ? `${nd10(f.u)} har lavest d i Q og legges i S. Med negative kanter kan en senere relaksering fortsatt senke ${vd10(f.u)}.`
+        : `${nd10(f.u)} har lavest d i Q og legges i S. Alle kanter er ikke-negative, så en vei via noder som fortsatt er i Q, kan ikke bli kortere enn ${dK10(f.d[f.u])}. Derfor er ${vd10(f.u)} riktig nå.`;
       return { phase: f.phase, line: [6, 7, 8], Q: f.Q, S: f.S, f, u: f.u, banner: `Extract-Min: ${nd10(f.u)} har lavest d i Q (${dK10(f.d[f.u])})`, what };
     }
     if (f.phase === "Ferdig") {
       return { phase: "Ferdig", line: [], Q: [], S: f.S, f, banner: "Q er tom", what: `Alle nodene er i S. Endelige avstander fra ${nd10("s")}: ${dist10(G, f.d)}. [[π:π]]-pilene danner det korteste-vei-treet.`, final: true };
     }
-    const note = f.updated ? (f.inQ ? "Nøkkelen i Q oppdateres (Decr-Key)." : `${nd10(f.v)} er allerede i S. RELAX senker d. Decr-Key krever at noden er i Q, så her brytes forutsetningen for algoritmen. Figuren fortsetter uten å sette noden inn igjen.`) : "Ingen endring.";
+    const extra = f.updated ? (f.inQ ? " Nøkkelen i Q oppdateres (Decr-Key)." : ` ${nd10(f.v)} er allerede i S, så nøkkelen i Q kan ikke oppdateres. Her brytes forutsetningen for algoritmen. Figuren fortsetter uten å sette noden inn igjen.`) : "";
+    const note = relaxWhy(f) + extra;
     return {
       phase: f.phase, line: f.line, Q: f.Q, S: f.S, u: f.u, v: f.v, f,
       vars: [["u", f.u], ["v", f.v], ["w(u,v)", wt(f.w)], [f.u + ".d", dd(f.du)], [f.v + ".d", f.updated ? dd(f.dv) + " → " + dd(f.sum) : dd(f.dv)]],

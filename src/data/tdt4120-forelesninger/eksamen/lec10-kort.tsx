@@ -182,7 +182,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     id: "e19n-6", lecture: 10, theme: 6, year: 2019, term: "november 2019", oppg: 6,
     title: "Algoritmer for korteste vei fra én til alle", source: SRC_19N,
     text: ["Hvilke algoritmer i pensum finner korteste veier fra én til alle (single-source shortest paths) i vektede, rettede grafer? Ikke inkluder algoritmer som finner korteste veier fra alle til alle."],
-    note: "Løsningsforslaget gir ikke trekk for å nevne BFS, men BFS løser ikke problemet i vektede grafer. Derfor er den ikke med i fasiten her.",
+    note: "Fasit: Bellman-Ford, Dijkstra og DAG-Shortest-Paths. Løsningsforslaget trekker ikke for at BFS nevnes, men BFS er ikke et korrekt svar: den finner korteste vei med færrest kanter, og løser ikke vektede grafer. Derfor er BFS ikke med i fasiten.",
     multi: true,
     options: [
       { t: "Bellman-Ford", ok: true },
