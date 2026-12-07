@@ -104,6 +104,15 @@
   outline-offset: 1px;
 }
 
+.fc-tool-bold {
+  font-weight: 800;
+}
+
+.fc-tool-italic {
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
 .fc-tool-text {
   font-weight: 600;
 }

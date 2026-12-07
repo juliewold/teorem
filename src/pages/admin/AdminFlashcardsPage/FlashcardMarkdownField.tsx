@@ -2,38 +2,59 @@ import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 import "./FlashcardMarkdownField.css";
 
-type Snippet = {
+/** Wraps the selection in markers. With no selection, the placeholder is inserted and selected. */
+type WrapTool = {
+  kind: "wrap";
   label: string;
   title: string;
-  /** Text inserted before the selection (or before the placeholder when nothing is selected). */
+  className?: string;
   before: string;
   after: string;
-  /** Text selected after insertion, so the author can type over it. */
   placeholder: string;
 };
 
+/** Puts a prefix at the start of each selected line, for example "- " for a bullet list. */
+type LineTool = {
+  kind: "lines";
+  label: string;
+  title: string;
+  prefix: (index: number) => string;
+  placeholder: string;
+};
+
+type Tool = WrapTool | LineTool;
+
 // Formulas use LaTeX between dollar signs, as MathText renders them for students.
-const mathSnippets: Snippet[] = [
-  { label: "$…$", title: "Formel i teksten", before: "$", after: "$", placeholder: "x" },
-  { label: "$$…$$", title: "Formel på egen linje", before: "$$\n", after: "\n$$\n", placeholder: "x" },
-  { label: "xⁿ", title: "Eksponent", before: "$x^{", after: "}$", placeholder: "n" },
-  { label: "xᵢ", title: "Indeks", before: "$x_{", after: "}$", placeholder: "i" },
-  { label: "a/b", title: "Brøk", before: "$\\frac{", after: "}{b}$", placeholder: "a" },
-  { label: "√", title: "Kvadratrot", before: "$\\sqrt{", after: "}$", placeholder: "x" },
+const mathTools: WrapTool[] = [
+  { kind: "wrap", label: "$…$", title: "Formel i teksten", before: "$", after: "$", placeholder: "x" },
+  { kind: "wrap", label: "$$…$$", title: "Formel på egen linje", before: "$$\n", after: "\n$$\n", placeholder: "x" },
+  { kind: "wrap", label: "xⁿ", title: "Eksponent", before: "$x^{", after: "}$", placeholder: "n" },
+  { kind: "wrap", label: "xᵢ", title: "Indeks", before: "$x_{", after: "}$", placeholder: "i" },
+  { kind: "wrap", label: "a/b", title: "Brøk", before: "$\\frac{", after: "}{b}$", placeholder: "a" },
+  { kind: "wrap", label: "√", title: "Kvadratrot", before: "$\\sqrt{", after: "}$", placeholder: "x" },
 ];
 
-const symbolSnippets: Snippet[] = [
-  { label: "Σ", title: "Sum", before: "$\\sum_{i=1}^{n} ", after: "$", placeholder: "a_i" },
-  { label: "≤", title: "Mindre eller lik", before: "$\\leq$", after: "", placeholder: "" },
-  { label: "≠", title: "Ulik", before: "$\\neq$", after: "", placeholder: "" },
-  { label: "∈", title: "Element i mengde", before: "$\\in$", after: "", placeholder: "" },
-  { label: "Θ", title: "Theta-notasjon", before: "$\\Theta(\\,)$", after: "", placeholder: "" },
-  { label: "Ω", title: "Omega-notasjon", before: "$\\Omega(\\,)$", after: "", placeholder: "" },
-  { label: "O", title: "Big-O-notasjon", before: "$O(\\,)$", after: "", placeholder: "" },
+const symbolTools: WrapTool[] = [
+  { kind: "wrap", label: "Σ", title: "Sum", before: "$\\sum_{i=1}^{n} ", after: "$", placeholder: "a_i" },
+  { kind: "wrap", label: "≤", title: "Mindre eller lik", before: "$\\leq$", after: "", placeholder: "" },
+  { kind: "wrap", label: "≠", title: "Ulik", before: "$\\neq$", after: "", placeholder: "" },
+  { kind: "wrap", label: "∈", title: "Element i mengde", before: "$\\in$", after: "", placeholder: "" },
+  { kind: "wrap", label: "Θ", title: "Theta-notasjon", before: "$\\Theta(\\,)$", after: "", placeholder: "" },
+  { kind: "wrap", label: "Ω", title: "Omega-notasjon", before: "$\\Omega(\\,)$", after: "", placeholder: "" },
+  { kind: "wrap", label: "O", title: "Big-O-notasjon", before: "$O(\\,)$", after: "", placeholder: "" },
+];
+
+// Markdown emphasis and lists, as the student view renders them.
+const textTools: Tool[] = [
+  { kind: "wrap", label: "B", title: "Fet tekst (**tekst**)", className: "fc-tool-bold", before: "**", after: "**", placeholder: "fet tekst" },
+  { kind: "wrap", label: "I", title: "Kursiv (*tekst*)", className: "fc-tool-italic", before: "*", after: "*", placeholder: "kursiv" },
+  { kind: "lines", label: "•", title: "Punktliste", prefix: () => "- ", placeholder: "punkt" },
+  { kind: "lines", label: "1.", title: "Nummerert liste", prefix: (index) => `${index + 1}. `, placeholder: "punkt" },
 ];
 
 // Code is a fenced block. The student view renders it with its line breaks and indentation.
-const codeSnippet: Snippet = {
+const codeTool: WrapTool = {
+  kind: "wrap",
   label: "{ }",
   title: "Kodeblokk (tre backticks)",
   before: "```\n",
@@ -86,39 +107,61 @@ export const FlashcardMarkdownField = ({
     element.style.height = `${element.scrollHeight}px`;
   }, [value]);
 
-  const insert = (snippet: Snippet) => {
+  const focusSelection = (element: HTMLTextAreaElement, start: number, end: number) => {
+    requestAnimationFrame(() => {
+      element.focus();
+      element.setSelectionRange(start, end);
+    });
+  };
+
+  const applyWrap = (tool: WrapTool) => {
     const element = textareaRef.current;
     if (!element) return;
 
     const { selectionStart: start, selectionEnd: end } = element;
     const current = element.value;
-    const selected = current.slice(start, end) || snippet.placeholder;
-    const next = current.slice(0, start) + snippet.before + selected + snippet.after + current.slice(end);
-
-    onChange(next);
-
-    const selectionStart = start + snippet.before.length;
-    const selectionEnd = selectionStart + selected.length;
-    requestAnimationFrame(() => {
-      element.focus();
-      element.setSelectionRange(selectionStart, selectionEnd);
-    });
+    const selected = current.slice(start, end) || tool.placeholder;
+    onChange(current.slice(0, start) + tool.before + selected + tool.after + current.slice(end));
+    const selectionStart = start + tool.before.length;
+    focusSelection(element, selectionStart, selectionStart + selected.length);
   };
 
-  const renderTool = (snippet: Snippet) => (
+  // Prefixes every line the selection touches. An empty line gets the placeholder text.
+  const applyLines = (tool: LineTool) => {
+    const element = textareaRef.current;
+    if (!element) return;
+
+    const current = element.value;
+    const { selectionStart: start, selectionEnd: end } = element;
+    const blockStart = start === 0 ? 0 : current.lastIndexOf("\n", start - 1) + 1;
+    const blockEndIndex = current.indexOf("\n", end);
+    const blockEnd = blockEndIndex === -1 ? current.length : blockEndIndex;
+    const block = current.slice(blockStart, blockEnd);
+
+    const prefixed = (block.trim() === "" ? [tool.prefix(0) + tool.placeholder] : block.split("\n").map((line, index) =>
+      line.trim() === "" ? line : tool.prefix(index) + line,
+    )).join("\n");
+
+    onChange(current.slice(0, blockStart) + prefixed + current.slice(blockEnd));
+    focusSelection(element, blockStart, blockStart + prefixed.length);
+  };
+
+  const renderTool = (tool: Tool) => (
     <button
-      key={snippet.title}
+      key={tool.title}
       type="button"
-      className="fc-tool"
-      title={snippet.title}
-      aria-label={snippet.title}
+      className={`fc-tool${tool.kind === "wrap" && tool.className ? ` ${tool.className}` : ""}`}
+      title={tool.title}
+      aria-label={tool.title}
       // Keep the caret in the textarea while the tool is pressed.
       onMouseDown={(event) => event.preventDefault()}
-      onClick={() => insert(snippet)}
+      onClick={() => (tool.kind === "wrap" ? applyWrap(tool) : applyLines(tool))}
     >
-      {snippet.label}
+      {tool.label}
     </button>
   );
+
+  const renderGroupSeparator = () => <span className="fc-tool-sep" aria-hidden="true" />;
 
   return (
     <div className={`fc-field${compact ? " fc-field-compact" : ""}`}>
@@ -134,14 +177,22 @@ export const FlashcardMarkdownField = ({
       </div>
 
       <div className="fc-toolbar" role="toolbar" aria-label={`Verktøy for ${label.toLowerCase()}`}>
-        {mathSnippets.map(renderTool)}
-        <span className="fc-tool-sep" aria-hidden="true" />
-        {symbolSnippets.map(renderTool)}
+        {!compact && (
+          <>
+            {textTools.slice(0, 2).map(renderTool)}
+            {renderGroupSeparator()}
+            {textTools.slice(2).map(renderTool)}
+            {renderGroupSeparator()}
+          </>
+        )}
+        {mathTools.map(renderTool)}
+        {renderGroupSeparator()}
+        {symbolTools.map(renderTool)}
 
         {!compact && (
           <>
-            <span className="fc-tool-sep" aria-hidden="true" />
-            {renderTool(codeSnippet)}
+            {renderGroupSeparator()}
+            {renderTool(codeTool)}
           </>
         )}
 
