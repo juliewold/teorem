@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { MathText } from "../../../components/common/MathText/MathText";
 import { FlashcardExplanation } from "../../../components/flashcards/FlashcardExplanation/FlashcardExplanation";
@@ -26,6 +26,14 @@ type Props = {
   onSaveAndNext: () => void;
 };
 
+// File objects serialise to {} in JSON, so compare selected files by name instead.
+const formSnapshot = (form: FlashcardFormState) =>
+  JSON.stringify({
+    ...form,
+    questionImageFile: form.questionImageFile?.name ?? null,
+    answerImageFile: form.answerImageFile?.name ?? null,
+  });
+
 const renderPreviewText = (text: string) => {
   if (text.includes("```")) {
     return <FlashcardExplanation text={text} />;
@@ -49,19 +57,18 @@ export const FlashcardEditModal = ({
   onSaveAndNext,
 }: Props) => {
   const backdropRef = useRef<HTMLDivElement>(null);
-  const [hasChanges, setHasChanges] = useState(false);
 
-  const initialForm = useMemo(() => JSON.stringify(form), []);
-
-  useEffect(() => {
-    if (open) {
-      setHasChanges(false);
-    }
-  }, [open, editingFlashcard?.id]);
-
-  useEffect(() => {
-    setHasChanges(JSON.stringify(form) !== initialForm);
-  }, [form, initialForm]);
+  // The modal stays mounted between openings, so the baseline is captured per
+  // editing session (opened card, or a new card) instead of once on mount.
+  const sessionKey = open ? (editingFlashcard?.id ?? "new") : null;
+  const [baseline, setBaseline] = useState<{ key: string | null; snapshot: string }>({
+    key: null,
+    snapshot: "",
+  });
+  if (baseline.key !== sessionKey) {
+    setBaseline({ key: sessionKey, snapshot: formSnapshot(form) });
+  }
+  const hasChanges = sessionKey !== null && formSnapshot(form) !== baseline.snapshot;
 
   useEffect(() => {
     if (!open) return;
