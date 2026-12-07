@@ -14,7 +14,7 @@ import "./lec7.css";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 import { rt } from "../shared/felles-komponenter";
 
-export function Sim7({ steps, code, title, renderFigure, figW = 520, figH = 300, minYellow = 96, desc = null, noCode = false, extra = null, extraH = 0, intro = null, side = null, sideH = 0 }) {
+export function Sim7({ steps, code, title, renderFigure, figW = 520, figH = 300, minYellow = 96, desc = null, noCode = false, extra = null, extraH = 0, intro = null, side = null, sideH = 0, gulVariant = null }) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
@@ -51,7 +51,7 @@ export function Sim7({ steps, code, title, renderFigure, figW = 520, figH = 300,
           )} />}
           {side && sideH > 0 && <ReservertHoyde steg={steps} st={st} vis={s => <div style={{ minHeight: sideH }}>{side(s)}</div>} />}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel7 vars={s.vars} desc={desc} />} />
-          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox7 st={s} minH={minYellow} />} />}
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox7 st={s} minH={minYellow} variant={gulVariant} />} />}
           {st.counters && <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
             {st.counters.map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b>{c[1]}</b></span>)}
           </div>}

@@ -25,7 +25,7 @@ const tall = (t) => String(t).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 // Sekkens mål. Innerrommet er kapasiteten i høyde. Under det ligger en lomme, som er en egen rom under et skille.
 const TOPP_MARG = 14, LOMME = 40, SEKK_B = 132;
-export const sekkH = (kap) => TOPP_MARG + kap * ENHET_H + LOMME;
+export const sekkH = (kap, enhet = ENHET_H) => TOPP_MARG + kap * enhet + LOMME;
 
 // Pensumheftet, appendiks E: den rekursive formuleringen.
 export const KN_RECURSIVE_LINES = [
@@ -112,16 +112,32 @@ function merk(t, cur) {
 // Ryggsekk, tegnet høyere enn bred: avrundet topp, bærehåndtak, skulderstropper og en frontlomme nederst.
 // Gjenstandene stables loddrett fra bunnen, og høyden deres er vekten. Det ledige rommet er stiplet og viser
 // hvor mye kapasitet som er igjen. Under sekken står hvor mye som er brukt.
-export function Sekk({ x, y, kap = KCAP, deler = [] }) {
-  const H = sekkH(kap);
+// Valgfrie innstillinger brukes av forelesning 7. Uten dem tegnes sekken som i forelesning 6.
+// enhet: piksler per enhet vekt. farge(i): farge for gjenstand i. etikett(d): to linjer i stykket.
+// del: stykket er en brøkdel, og tegnes stripet. enhetTekst: enhet i teksten under sekken. id: unik prefiks for mønstre.
+export function Sekk({ x, y, kap = KCAP, deler = [], enhet = ENHET_H, farge = (i) => GJENSTAND6[i - 1], tekstFarge = null, etikett = null, enhetTekst = "", id = "sk6" }) {
+  const H = sekkH(kap, enhet);
   const B = y + H;
   const x1 = x + SEKK_B, cx = x + SEKK_B / 2;
   const brukt = deler.reduce((s, d) => s + d.w, 0);
-  const fri = (kap - brukt) * ENHET_H;
+  const fri = (kap - brukt) * enhet;
   let topp = B - LOMME;
-  const stablet = deler.map(d => { const h = d.w * ENHET_H; topp -= h; return { ...d, top: topp, h }; });
+  const stablet = deler.map(d => { const h = d.w * enhet; topp -= h; return { ...d, top: topp, h }; });
   return (
     <g>
+      {deler.some(d => d.del) && (
+        <defs>
+          {deler.filter(d => d.del).map(d => {
+            const col = farge(d.i);
+            return (
+              <pattern key={"m" + d.i} id={`${id}-h${d.i}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="7" height="7" style={{ fill: tint(col, 22) }} />
+                <line x1="0" y1="0" x2="0" y2="7" style={{ stroke: col }} strokeWidth="3" />
+              </pattern>
+            );
+          })}
+        </defs>
+      )}
       <rect x={x - 7} y={y + 34} width={10} height={H - 56} rx={5} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2 }} />
       <rect x={x1 - 3} y={y + 34} width={10} height={H - 56} rx={5} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 2 }} />
       <path d={`M${x + 40},${y + 6} Q${cx},${y - 44} ${x1 - 40},${y + 6}`} style={{ fill: "none", stroke: VCOL6.W, strokeWidth: 4, strokeLinecap: "round" }} />
@@ -129,23 +145,25 @@ export function Sekk({ x, y, kap = KCAP, deler = [] }) {
       {fri > 0 && (
         <g>
           <rect x={x + 10} y={y + TOPP_MARG + 2} width={SEKK_B - 20} height={fri - 4} rx={7} style={{ fill: "none", stroke: "#94a3b8", strokeWidth: 2, strokeDasharray: "5 4" }} />
-          <text x={cx} y={y + TOPP_MARG + fri / 2 + 5} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: MUTED }}>{`ledig ${kap - brukt}`}</text>
+          <text x={cx} y={y + TOPP_MARG + fri / 2 + 5} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: MUTED }}>{`ledig ${kap - brukt}${enhetTekst}`}</text>
         </g>
       )}
       {stablet.map(d => {
-        const col = GJENSTAND6[d.i - 1];
+        const col = farge(d.i);
+        const [l1, l2] = etikett ? etikett(d) : [`Gj. ${d.i}`, `w ${d.w} · v ${d.v}`];
         return (
           <g key={"d" + d.i}>
-            <rect x={x + 10} y={d.top + 2} width={SEKK_B - 20} height={d.h - 4} rx={7} style={{ fill: tint(col, 22), stroke: col, strokeWidth: 2.4 }} />
-            <text x={cx} y={d.top + d.h / 2 - 2} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: col }}>{`Gj. ${d.i}`}</text>
-            <text x={cx} y={d.top + d.h / 2 + 14} textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: FG }}>{`w ${d.w} · v ${d.v}`}</text>
+            <rect x={x + 10} y={d.top + 2} width={SEKK_B - 20} height={d.h - 4} rx={7} style={{ fill: d.del ? `url(#${id}-h${d.i})` : tint(col, 22), stroke: col, strokeWidth: 2.4 }} />
+            {d.del && <rect x={cx - 50} y={d.top + d.h / 2 - 24} width={100} height={50} rx={7} style={{ fill: SURF, stroke: col, strokeWidth: 1.2 }} />}
+            <text x={cx} y={d.top + d.h / 2 - 2} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: tekstFarge ? tekstFarge(d.i) : col }}>{l1}</text>
+            <text x={cx} y={d.top + d.h / 2 + 14} textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: FG }}>{l2}</text>
           </g>
         );
       })}
       <line x1={x} y1={B - LOMME} x2={x1} y2={B - LOMME} style={{ stroke: VCOL6.W, strokeWidth: 2 }} />
       <rect x={x + 8} y={B - LOMME + 7} width={SEKK_B - 16} height={LOMME - 14} rx={8} style={{ fill: tint(VCOL6.W, 6), stroke: VCOL6.W, strokeWidth: 2 }} />
-      <text x={cx} y={B + 20} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: FG }}>{`brukt ${brukt} av ${kap}`}</text>
-      <text x={cx} y={B + 38} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: FG }}>{`igjen ${kap - brukt}`}</text>
+      <text x={cx} y={B + 20} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: FG }}>{`brukt ${brukt} av ${kap}${enhetTekst}`}</text>
+      <text x={cx} y={B + 38} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: FG }}>{`igjen ${kap - brukt}${enhetTekst}`}</text>
     </g>
   );
 }

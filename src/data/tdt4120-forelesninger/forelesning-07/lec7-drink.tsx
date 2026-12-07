@@ -9,10 +9,12 @@ import { chip7, txt7, liq7, TEKST_MORK } from "./lec7-farger";
 const LITER = 30; // 1 l er 30 px i figuren
 const BUNN = 232; // y for bunnen av flaskene og glasset
 const GLASS_L = 6;
+// Prisene følger stjernene på lysark 47: flere stjerner gir både bedre kvalitet og høyere pris. X har én stjerne (2 kr/l),
+// Y to (5 kr/l) og Z tre (8 kr/l). Størrelsene er valgt for at eksemplet skal gå opp: 6 l i glasset.
 const FLASKER = [
-  { navn: "X", kap: 3, pris: 8, rolle: "g1", x: 28 },
+  { navn: "X", kap: 3, pris: 2, rolle: "g1", x: 28 },
   { navn: "Y", kap: 4, pris: 5, rolle: "g2", x: 118 },
-  { navn: "Z", kap: 5, pris: 2, rolle: "g3", x: 208 },
+  { navn: "Z", kap: 5, pris: 8, rolle: "g3", x: 208 },
 ];
 const GLASS_X = 330, GLASS_W = 150;
 
@@ -21,13 +23,13 @@ const GLASS_X = 330, GLASS_W = 150;
 const S0 = { b: { X: 3, Y: 4, Z: 5 }, g: [], ledig: 6, verdi: 0 };
 const STEG = [
   { ...S0, banner: "Glasset rommer {{rest:6}} l. Hvilken drikke gir mest verdi?", what: "[[g1:X]], [[g2:Y]] og [[g3:Z]] har ulik pris per liter." },
-  { ...S0, banner: "Dyreste først: [[g1:X]] ({{g1:8}} kr), [[g2:Y]] ({{g2:5}} kr), [[g3:Z]] ({{g3:2}} kr)", what: "Vi fyller glasset med det som gir mest kroner per liter." },
-  { ...S0, hl: "X", banner: "Passer alt av [[g1:X]]? {{g1:3}} l ≤ {{rest:6}} l", cond: "[[ok:Ja]]", what: "[[g1:X]] er dyrest, så vi tar alt av den." },
-  { b: { X: 0, Y: 4, Z: 5 }, g: [["X", 3]], ledig: 3, verdi: 24, banner: "Hell alt av [[g1:X]]: {{g1:3}} l · {{g1:8}} kr = {{verdi:24}} kr", what: "Ledig plass: {{rest:3}} l." },
-  { b: { X: 0, Y: 4, Z: 5 }, g: [["X", 3]], ledig: 3, verdi: 24, hl: "Y", banner: "Passer alt av [[g2:Y]]? {{g2:4}} l ≤ {{rest:3}} l", cond: "[[bad:Nei]]", what: "Vi tar bare {{rest:3}} l av [[g2:Y]]. Glasset blir fullt." },
-  { b: { X: 0, Y: 1, Z: 5 }, g: [["X", 3], ["Y", 3]], ledig: 0, verdi: 39, banner: "Hell {{g2:3}} l av [[g2:Y]]: {{g2:3}} · {{g2:5}} kr = {{verdi:15}} kr. Samlet: {{verdi:39}} kr", what: "Glasset er fullt. [[g2:1 l Y]] står igjen i flasken." },
-  { b: { X: 0, Y: 1, Z: 5 }, g: [["X", 3], ["Y", 3]], ledig: 0, verdi: 39, bytte: true, banner: "Bytt {{g2:1}} l [[g2:Y]] mot {{g3:1}} l [[g3:Z]]: verdien endrer seg", cond: "−{{g2:5}} kr + {{g3:2}} kr = [[bad:−3 kr]]", what: "[[g2:Y]] gir mer per liter enn [[g3:Z]], så byttet gir mindre verdi." },
-  { b: { X: 0, Y: 1, Z: 5 }, g: [["X", 3], ["Y", 3]], ledig: 0, verdi: 39, final: true, banner: "Størst mulig verdi: [[ok:39 kr]]", what: "Glasset er fullt av de dyreste litrene." },
+  { ...S0, banner: "Dyreste først: [[g3:Z]] ({{g3:8}} kr/l), [[g2:Y]] ({{g2:5}} kr/l), [[g1:X]] ({{g1:2}} kr/l)", what: "Vi fyller glasset med det som gir mest kroner per liter." },
+  { ...S0, hl: "Z", banner: "Passer alt av [[g3:Z]]? {{g3:5}} l ≤ {{rest:6}} l", cond: "[[ok:Ja]]", what: "[[g3:Z]] er dyrest, så vi tar alt av den." },
+  { b: { X: 3, Y: 4, Z: 0 }, g: [["Z", 5]], ledig: 1, verdi: 40, banner: "Hell alt av [[g3:Z]]: {{g3:5}} l · {{g3:8}} kr = {{verdi:40}} kr", what: "Ledig plass: {{rest:1}} l." },
+  { b: { X: 3, Y: 4, Z: 0 }, g: [["Z", 5]], ledig: 1, verdi: 40, hl: "Y", banner: "Passer alt av [[g2:Y]]? {{g2:4}} l ≤ {{rest:1}} l", cond: "[[bad:Nei]]", what: "Vi tar bare {{rest:1}} l av [[g2:Y]]. Glasset blir fullt." },
+  { b: { X: 3, Y: 3, Z: 0 }, g: [["Z", 5], ["Y", 1]], ledig: 0, verdi: 45, banner: "Hell 1 l av [[g2:Y]]: 1 · {{g2:5}} kr = 5 kr. Samlet: {{verdi:45}} kr", what: "Glasset er fullt. 3 l [[g2:Y]] står igjen i flasken." },
+  { b: { X: 3, Y: 3, Z: 0 }, g: [["Z", 5], ["Y", 1]], ledig: 0, verdi: 45, bytte: true, banner: "Bytt 1 l [[g2:Y]] mot 1 l [[g1:X]]: verdien går ned", cond: "−{{g2:5}} kr + {{g1:2}} kr = [[bad:−3 kr]]", what: "Å ta mindre av det dyreste og mer av det billigste gir lavere verdi." },
+  { b: { X: 3, Y: 3, Z: 0 }, g: [["Z", 5], ["Y", 1]], ledig: 0, verdi: 45, final: true, banner: "Størst mulig verdi: [[ok:45 kr]]", what: "Glasset er fullt av de dyreste litrene." },
 ];
 
 const navn = r => FLASKER.find(f => f.navn === r);
@@ -66,7 +68,7 @@ export function SimDrink() {
         const hl = st.hl || null;
         return (
           <svg viewBox="0 0 520 290" width="520" height="290" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Tre flasker med liter igjen, og et glass på 6 liter med det som er fylt">
-            {FLASKER.map(f => <Flaske key={f.navn} f={f} b={st.b[f.navn]} hl={hl} bytte={!!st.bytte && f.navn === "Z"} />)}
+            {FLASKER.map(f => <Flaske key={f.navn} f={f} b={st.b[f.navn]} hl={hl} bytte={!!st.bytte && f.navn === "X"} />)}
             <rect x={GLASS_X} y={BUNN - GLASS_L * LITER} width={GLASS_W} height={GLASS_L * LITER} rx={6} style={{ fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 2.6 }} />
             {st.g.map(([r, l]) => {
               const f = navn(r);
