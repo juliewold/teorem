@@ -64,6 +64,33 @@ test("SCC preserves its first-pass root order throughout the second pass", () =>
   ]);
 });
 
+test("SCC announces each second-pass tree, finishes it as one component and keeps a running list", () => {
+  const phaseFour = SCC_STEPS.filter(step => step.phase.n === 4);
+  const starts = phaseFour.filter(step => step.banner.startsWith("Nytt DFS-tre"));
+  assert.equal(starts.length, 4);
+  const finished = SCC_STEPS.filter(step => step.view.treeDone);
+  assert.deepEqual(finished.map(step => step.view.treeDone), [1, 2, 3, 4]);
+  assert.deepEqual(data(finished.at(-1).view.groups.map(group => group.members)), [
+    ["1", "2", "5"], ["3", "4"], ["6", "7"], ["8"],
+  ]);
+  const sizes = phaseFour.map(step => step.view.groups.length);
+  assert.deepEqual(sizes, [...sizes].sort((a, b) => a - b));
+  for (const step of phaseFour) {
+    if (!step.view.tree) continue;
+    const done = new Set(step.view.groups.flatMap(group => group.members));
+    for (const member of step.view.tree.members) assert.ok(!done.has(member), member);
+  }
+});
+
+test("the DFS forest of the second pass has one tree per component and only tree edges", () => {
+  const { SCC_V } = module.namespace;
+  const forest = SCC_STEPS.at(-1);
+  assert.equal(forest.final, true);
+  const treeEdges = Object.keys(forest.view.ek).filter(edge => forest.view.ek[edge] === "tree").sort();
+  assert.deepEqual(treeEdges, ["1>5", "3>4", "5>2", "7>6"]);
+  assert.equal(treeEdges.length, SCC_V.length - forest.view.groups.length);
+});
+
 test("each highlighted line exists in the listing shown by its simulation", () => {
   const { BFS_CODE, DFS_CODE, H9_CODE, TOPO_CODE, SCC_CODE, PRINT_BFS_LINES } = module.namespace;
   const printLines = PRINT_BFS_LINES.map((_, index) => ({ n: String(index + 1) }));
