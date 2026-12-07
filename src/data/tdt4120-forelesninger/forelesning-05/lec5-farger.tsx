@@ -11,8 +11,8 @@ import * as React from "react";
 export const CHIP5 = {
   i: "#1d4ed8",      // plassen vi jobber med (blå)
   l: "#7c3aed",      // venstre barn (fiolett)
-  r: "#15803d",      // høyre barn (grønn)
-  m: "#a16207",      // det største av i, l og r (gull)
+  r: "#166534",      // høyre barn (grønn)
+  m: "#854d0e",      // det største av i, l og r (gull)
   k: "#86198f",      // nøkkel vi leter etter, eller lagret verdi (fuchsia)
   key: "#6d28d9",    // ny verdi som settes inn (lilla)
   z: "#6d28d9",      // ny node i binært søketre (lilla, samme som key)
@@ -22,8 +22,8 @@ export const CHIP5 = {
   max: "#be123c",    // det største elementet som hentes ut (rødrosa)
   "A.size": "#0f766e", // antall plasser i tabellen A (grønnturkis)
   ptr: "#0369a1",    // sti fra roten (himmelblå)
-  ok: "#15803d",     // ferdig, sortert eller funnet (grønn)
-  bytt: "#c2410c",   // bytte og flytt (oransje)
+  ok: "#166534",     // ferdig, sortert eller funnet (grønn)
+  bytt: "#b43c0a",   // bytte og flytt (oransje)
   dim: "#64748b"     // fjernet element utenfor heapen (grå, stiplet)
 };
 // Variabler som er indekser vises som piller, og verdier som firkanter.
@@ -127,6 +127,12 @@ export function lt(s) {
   return out;
 }
 
+// Navnet i variabelpanelet står rett på kortet, uten brikke. I mørk modus byttes fargen til den lyse varianten
+// (--l5-* i forelesninger.css). Brikkene og den gule boksen har lys bakgrunn i begge moduser og bruker CHIP5.
+function navnFarge(name) {
+  return CHIP5[name] ? `var(--l5-${name === "A.size" ? "A" : name}, ${CHIP5[name]})` : "var(--fg)";
+}
+
 // Variabelpanelet: navn og verdi med brikkens farge og form. Rolle (tredje felt) overstyrer navnet, for eksempel «ok» for resultat.
 // Fjerde felt (true/false) sier om verdien er en indeks (pille) eller en verdi (firkant).
 export function VarsPanel5({ vars, desc }) {
@@ -138,7 +144,7 @@ export function VarsPanel5({ vars, desc }) {
         const idx = isIdx !== undefined ? isIdx : INDEKS[name];
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: ch.color }}>{name}</span>
+            <span style={{ fontWeight: 900, fontSize: 15, color: navnFarge(role || name) }}>{name}</span>
             <span data-chip={role || name} style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
               minWidth: idx ? 30 : 38, height: idx ? 26 : 34, padding: "0 8px",
