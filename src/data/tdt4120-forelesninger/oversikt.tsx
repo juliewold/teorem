@@ -119,7 +119,7 @@ function GoalOverview({ o, L, base, lecKey, getProgress, error }) {
         {L.themes.map(topic => (
           <LectureTopicLink key={topic.id} href={base + "/" + topic.id} className="lecture-topic-card"
             progress={getProgress(progressKey(topic))}>
-            {topic.numbered === false ? topic.title : temaNummer(L.themes, topic) + ". " + topic.title}
+            {topic.numbered === false ? topic.title : temaNummer(topic) + ". " + topic.title}
           </LectureTopicLink>
         ))}
       </div>
@@ -168,7 +168,7 @@ export function OverviewPage({ lecKey, base, getProgress, error }) {
               const terms = map[i] || [];
               return (
                 <tr key={t.id} onClick={() => { window.location.hash = base + "/" + t.id; }} style={{ cursor: "pointer" }}>
-                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.numbered === false ? t.title : temaNummer(L.themes, t) + ". " + t.title}</a></td>
+                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.numbered === false ? t.title : temaNummer(t) + ". " + t.title}</a></td>
                   <td>
                     {terms.length === 0 && <span className="muted small">{t.beskrivelse || "Ingen nye begreper"}</span>}
                     {terms.map((term, k) => (
