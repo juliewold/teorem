@@ -7,8 +7,8 @@
 //   Forventet                         – snitt over algoritmens egne tilfeldige valg, eller hashing med uniform hashing.
 //   Amortisert                        – snitt over en følge av operasjoner (forelesning 2a, 9).
 //   Alle tilfeller                    – samme kjøretid i alle tilfeller.
-//   Θ brukes der undervisningen bruker Θ. O brukes der undervisningen bruker O (for eksempel heap-operasjoner og
-//   union-find), og O(VE) (Bellman-Ford er Θ(VE) med kantliste og minst én kant).
+//   Θ brukes der undervisningen bruker Θ, for eksempel Bellman-Ford med Θ(VE). O brukes der undervisningen bruker O,
+//   for eksempel heap-operasjoner og union-find.
 //
 // Rader: [tilfelle, kjøretid, hvorfor]. Fargen settes etter tilfellet, se FARGE nedenfor.
 // Problemer uten kjent polynomisk algoritme får ingen kunstig kjøretid: der står «Ingen kjent polynomisk».
@@ -31,9 +31,8 @@ const KT: Record<string, string[][]> = {
     ["Forventet", "$\\Theta(n \\lg n)$", "for en vilkårlig tabell med ulike nøkler og uniformt tilfeldig pivot. To elementer sammenlignes høyst én gang. Med $k$ som avstand mellom rangene er forventet antall sammenligninger er $\\sum_{k=1}^{n-1} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$"],
     ["Verste", "$\\Theta(n^2)$", "Med bare like nøkler blir hver deling skjev uansett pivotvalg. Med ulike nøkler kan pivoten tilfeldigvis bli et ytterpunkt i hvert kall."]],
   "Heapsort": [
-    ["Beste", "$\\Theta(n)$", "Når like nøkler er tillatt: med alle nøkler like tar hvert av de $n-1$ uttakene konstant tid. Selve løkka gir en lineær nedre grense."],
-    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "Over uniforme permutasjoner av ulike nøkler gir sammenligningstreet nedre grense $\\Omega(n\\lg n)$ i snitt."],
-    ["Verste", "$\\Theta(n \\lg n)$", "Bygging tar $\\Theta(n)$ og $n-1$ reparasjoner tar høyst $O(\\lg n)$ hver. Sammenligningsgrensen gir $\\Omega(n\\lg n)$."],
+    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "Øvre grense fra verste tilfelle, og nedre grense $\\Omega(n\\lg n)$ fra sammenligningsargumentet, også i snitt."],
+    ["Verste", "$\\Theta(n \\lg n)$", "Bygging tar $\\Theta(n)$, og $n-1$ reparasjoner tar høyst $O(\\lg n)$ hver."],
   ],
   "Counting-Sort": [
     ["Alle tilfeller", "$\\Theta(n + k)$", "Nullstilling og summering går over $k+1$ tellere. Telling og plassering går hver over $n$ elementer."],
@@ -53,7 +52,7 @@ const KT: Record<string, string[][]> = {
   "Randomized-Select": [
     ["Beste", "$\\Theta(n)$", "Pivoten kan treffe rangen direkte etter én partisjonering."],
     ["Forventet", "$\\Theta(n)$", "Med ulike nøkler og uniformt pivotvalg er sannsynligheten minst $1/2$ for at høyst $3/4$ av området gjenstår. Det tar i snitt høyst to forsøk per slik reduksjon. Lineært arbeid per deltabell gir en geometrisk sum $O(n)$, og første partisjonering tar $\\Theta(n)$."],
-    ["Verste", "$\\Theta(n^2)$", "Ved søk etter maksimum kan pivoten alltid være minimum. Med bare like nøkler og søk etter minimum gir alle pivotvalg en skjev deling. Partisjonering over størrelsene $n,n-1,\\ldots,2$ gir kvadratisk tid."],
+    ["Verste", "$\\Theta(n^2)$", "Pivoten er alltid det minste elementet, og vi søker etter det største. Da forkastes bare pivoten i hver runde, og partisjoneringene over størrelsene $n,n-1,\\ldots,2$ gir kvadratisk tid."],
   ],
   "Select": [
     ["Verste", "$\\Theta(n)$", "Med ulike nøkler garanterer medianen av medianene at en fast andel kan forkastes. Bruk opprinnelig indeks til å skille like nøkler ved behov."],
@@ -168,8 +167,7 @@ const KT: Record<string, string[][]> = {
     ["Lineært valg", "$\\Theta(V^2)$", "I en enkel graf med nabolister skanner hvert av $V$ uttak gjenværende nøkler. De $E=O(V^2)$ kantene skannes én gang. Nabomatrise gir også $\\Theta(V^2)$."],
   ],
   "Bellman-Ford": [
-    ["Nabolister", "$O(V^2+VE)$", "CLRS 4, s. 613. Hver runde går gjennom alle nabolistene. Når $E=\\Omega(V)$, er grensen $O(VE)$."],
-    ["Kantliste, faste runder", "$\\Theta(V+VE)$", "Utledet. Initialiser $V$ noder, kjør $V-1$ runder over kantlista og avslutt med en kontrollrunde som kan avbrytes ved treff. For $E\\ge1$ er dette $\\Theta(VE)$."],
+    ["Alle tilfeller", "$\\Theta(VE)$", "Initialisering tar $\\Theta(V)$. Deretter går $V-1$ runder gjennom alle $E$ kantene, og kontrollrunden tar $\\Theta(E)$. I en sammenhengende graf er $E\\ge V-1$, så totalt $\\Theta(VE)$."],
   ],
   "DAG-Shortest-Paths": [
     ["Nabolister", "$\\Theta(V+E)$", "CLRS 4, s. 617. Topologisk sortering og én RELAX per kant."]],
@@ -244,6 +242,8 @@ const KT: Record<string, string[][]> = {
   ],
   "VERIFY-SHORT-PATH": [
     ["Verste fall", "$\\Theta(n)$", "$n-1$ kantoppslag når sertifikatet består alle testene, med konstant tid per oppslag."]],
+  "VERIFY-LONG-PATH": [
+    ["Verste fall", "$\\Theta(n^2)$", "Kantsjekken tar $\\Theta(n)$. Sjekken for enkel sti sammenligner hvert par av noder, og det gir $\\Theta(n^2)$."]],
   "CLIQUE (klikk)": [
     ["Ingen kjent polynomisk", "NP-komplett", ""],
     ["Sjekke sertifikatet", "$\\binom{k}{2}$ kantoppslag", "en klikk med $k$ noder har $\\binom{k}{2}$ kanter"]],
@@ -336,6 +336,7 @@ export const VARIABLER = {
   "Decode-PFC": "$n$ = antall bit i den kodede teksten",
   "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $T$ = tid per Find-Path-kall, $U$ = øvre grense for stivekten",
   "VERIFY-SHORT-PATH": "$n$ = antall noder i stien",
+  "VERIFY-LONG-PATH": "$n$ = antall noder i stien",
   "CLIQUE (klikk)": "$k$ = størrelsen på klikken",
   "SUBSET-SUM": "$n$ = antall tall, $t$ = summen vi leter etter",
   "VERTEX-COVER": "$k$ = størrelsen på dekket, $|E|$ = antall kanter",
