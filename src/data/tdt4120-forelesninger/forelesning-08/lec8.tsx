@@ -2,7 +2,7 @@
 import { ExamSection, RuntimeDerivation } from "../shared/felles-komponenter";
 import { NodeVerdier, TabellBoks, rt8 as rt } from "./lec8-farger";
 import "./lec8.css";
-import { Graph, SimBFS, SimPrintPath, SimDFS, SimTopo, SimSCC, SimH9, TreKoer, EDGE, EX_V, EX_ADJ, EX_POS, EX_EDGES } from "./lec8-slide-sim";
+import { Graph, SimBFS, SimPrintPath, SimDFS, SimTopo, SimSCC, SimSCCFeil, SimH9, TreKoer, EDGE, EX_V, EX_ADJ, EX_POS, EX_EDGES } from "./lec8-slide-sim";
 
 // ---------- Forelesning 8: Traversering av grafer ----------
 // Pensum: innledningen til del VI, kap. 20 (CLRS) og appendiks F. Læringsmål H1–H9 står i oversikten.
@@ -271,6 +271,8 @@ export const LECTURE8 = {
             <Maa kunne="forklare forskjellen på sammenheng og sterk sammenheng, og finne sterke komponenter med to DFS." hvorfor="sterke komponenter samler noder som kan nå hverandre begge veier. Komponentgrafen er asyklisk." />
             <SterkIntro />
             <SimSCC />
+            <p>{rt("Hvorfor trengs første DFS? Start den andre DFS-en på node $8$ i stedet for på den med størst $f$, og se hva som skjer.")}</p>
+            <SimSCCFeil />
             <div className="rule"><b>Snudd graf $G^T$:</b> {rt("de samme nodene, men alle kantene er snudd. Komponentene er de samme i $G$ og $G^T$.")}</div>
             <Fordyp tittel="Hvorfor virker det?">
               <p>{rt("Noden med størst $f$ ligger i en komponent uten innkommende kanter fra andre komponenter. I $G^T$ peker den ikke ut, så DFS fra den finner nøyaktig sin komponent.")}</p>
