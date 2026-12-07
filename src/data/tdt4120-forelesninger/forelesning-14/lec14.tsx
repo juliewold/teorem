@@ -4,7 +4,7 @@
 // Kilde: forelesningens lysark (153 sider). Figurene for 3-CNF-SAT → CLIQUE (lysark 70), SAT (lysark 30)
 // og SUBSET-SUM-tabellen (lysark 137–148) er gjengitt etter lysarkene. Reduksjonene er kontrollert mot lysarkene.
 // Pensumet gir ingen pseudokode for NP-komplette problemer, så det finnes ingen pseudokode her.
-// Grafen i HAM-CYCLE-eksemplene er lysark 83/127-grafen med 6 noder (ikke grafen fra forelesning 13).
+// HAM-CYCLE- og TSP-eksemplet er grafen fra lysark 89 og 127 (6 noder, 9 kanter). CLIQUE bruker lysark 83-grafen (10 kanter).
 import * as React from "react";
 import { SRC_23A, SRC_23D, SRC_25A, SRC_26A } from "../eksamen/lec1-eksamenskort";
 import { ExamSection, rt } from "../shared/felles-komponenter";
@@ -752,13 +752,14 @@ export function N14VcHamStepper() {
 }
 
 // ---------- HAM-CYCLE: sykel, sti og Hamilton-sykel ----------
-// Grafen fra lysark 127 (samme som lysark 83): noder 1–6, og hamiltonsykelen 3–6–2–5–4–1–3 besøker alle nodene.
-const HAM_CYCLE = ["2|6", "2|5", "4|5", "1|4", "1|3", "3|6"];
+// Grafen fra lysark 89 og 127: noder 1–6 og 9 kanter. Hamiltonsykelen 3–4–6–2–5–1–3 besøker alle nodene.
+const N14_HAM_G = [["4", "5"], ["4", "3"], ["4", "1"], ["4", "6"], ["5", "2"], ["5", "1"], ["3", "1"], ["6", "2"], ["6", "1"]];
+const HAM_CYCLE = ["3|4", "4|6", "2|6", "2|5", "1|5", "1|3"];
 export function N14CycleCompareFig() {
   const panels = [
     { t: "Hamiltonsykel", note: "alle 6 noder, og tilbake til start", edges: HAM_CYCLE, col: NODE.ok, dash: false },
     { t: "Sykel, ikke Hamilton", note: "bare 1, 4 og 5. Nodene 2, 3 og 6 mangler", edges: ["1|4", "4|5", "1|5"], col: NODE.bad, dash: false },
-    { t: "Hamiltonsti", note: "alle noder, men ingen kant tilbake til start", edges: ["2|6", "2|5", "4|5", "1|4", "1|3"], col: NODE.slate, dash: true }
+    { t: "Hamiltonsti", note: "alle noder, men ingen kant tilbake til start", edges: ["3|4", "4|6", "2|6", "2|5", "1|5"], col: NODE.slate, dash: true }
   ];
   const key = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
   return (
@@ -768,11 +769,11 @@ export function N14CycleCompareFig() {
         p.edges.forEach(k => { he[k] = p.col; });
         const hi = {};
         p.edges.forEach(k => { const [a, b] = k.split("|"); hi[a] = p.col; hi[b] = p.col; });
-        const ew = N14_G.map(([a, b]) => (p.dash && p.edges.includes(key(a, b)) ? "dash" : undefined));
+        const ew = N14_HAM_G.map(([a, b]) => (p.dash && p.edges.includes(key(a, b)) ? "dash" : undefined));
         return (
           <div key={i} style={{ width: 200, textAlign: "center" }}>
             <div className="small" style={{ fontWeight: 800, color: p.col }}>{p.t}</div>
-            <N14Graph nodes={N14_P} edges={N14_G} hi={hi} he={he} ew={ew} w={300} h={250} />
+            <N14Graph nodes={N14_P} edges={N14_HAM_G} hi={hi} he={he} ew={ew} w={300} h={250} />
             <div className="small muted">{p.note}</div>
           </div>
         );
@@ -783,10 +784,10 @@ export function N14CycleCompareFig() {
 
 // ---------- HAM-CYCLE → TSP ----------
 export const N14_TSP_STEPS = [
-  { eq: "$G$ fra lysark 127 har hamiltonsykelen $3 - 6 - 2 - 5 - 4 - 1 - 3$", txt: "Spørsmålet er om HAM-CYCLE gir ja, altså om denne sykelen finnes i $G$." },
+  { eq: "$G$ fra lysark 127 har hamiltonsykelen $3 - 4 - 6 - 2 - 5 - 1 - 3$", txt: "Spørsmålet er om HAM-CYCLE gir ja, altså om denne sykelen finnes i $G$." },
   { eq: "Kantene i $G$ får kostnad $0$", txt: "De grønne kantene er kantene i $G$. Alle får kostnad 0." },
   { eq: "Alle andre par av noder får kostnad $1$", txt: "De stiplede buene er parene som ikke er kanter i $G$. De får kostnad 1 og legges til i den komplette grafen." },
-  { eq: "Hamiltonsykelen i $G$ har kostnad $0$", txt: "Rundturen $3 - 6 - 2 - 5 - 4 - 1 - 3$ bruker bare kanter i $G$, så den har kostnad 0. Den er markert i tykt grønt." },
+  { eq: "Hamiltonsykelen i $G$ har kostnad $0$", txt: "Rundturen $3 - 4 - 6 - 2 - 5 - 1 - 3$ bruker bare kanter i $G$, så den har kostnad 0. Den er markert i tykt grønt." },
   { eq: "Rundtur med kostnad $\\leq k = 0$ ⇔ hamiltonsykel i $G$", txt: "Ja ⇐: en rundtur med kostnad 0 bruker bare kanter i $G$, og besøker hver node én gang. Da er det en hamiltonsykel i $G$.", final: true, q: "Finnes en rundtur med kostnad [[n:$\\leq k = 0$]]?", cond: "Ja" }
 ];
 
@@ -812,7 +813,7 @@ function N14TspBue(N, a, b) {
 function N14TspFig({ step }) {
   const N = N14_P;
   const key = (a, b) => (a < b ? a + "|" + b : b + "|" + a);
-  const Gset = new Set(N14_G.map(([a, b]) => key(a, b)));
+  const Gset = new Set(N14_HAM_G.map(([a, b]) => key(a, b)));
   const Sykel = new Set(HAM_CYCLE);
   const alle = [];
   for (const a of Object.keys(N)) for (const b of Object.keys(N)) if (a < b && !Gset.has(key(a, b))) alle.push([a, b]);
@@ -822,7 +823,7 @@ function N14TspFig({ step }) {
         const bue = N14TspBue(N, a, b);
         return <path key={"c" + i} data-role="line" d={"M" + bue.k.x1 + "," + bue.k.y1 + " Q" + bue.cx + "," + bue.cy + " " + bue.k.x2 + "," + bue.k.y2} style={{ stroke: "var(--muted)", strokeWidth: 1.5, strokeDasharray: "5 4", fill: "none" }} />;
       })}
-      {N14_G.map(([a, b], i) => {
+      {N14_HAM_G.map(([a, b], i) => {
         const k = N14Kant(N[a], N[b], 17);
         const sykel = step >= 3 && Sykel.has(key(a, b));
         if (step === 4 && !sykel) return null;
