@@ -154,8 +154,6 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
       ].filter((group) => group.flashcards.length > 0)
     : [];
 
-  const getPriority = (card: DatabaseFlashcard) => runtimeStudyMetadata.get(card.id)?.priority;
-  const hasPriorities = flashcards.some((card) => getPriority(card) !== undefined);
   const openPractice = (title: string, cards: DatabaseFlashcard[]) =>
     setPracticeSetup({ title, flashcards: cards });
 
@@ -421,7 +419,6 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
         <FlashcardSessionDialog
           title={practiceSetup.title}
           cards={practiceSetup.flashcards}
-          getPriority={hasPriorities ? getPriority : undefined}
           drill={isDrillSubject}
           onClose={() => setPracticeSetup(null)}
           onStart={(...choice) => startPractice(practiceSetup.title, ...choice)}

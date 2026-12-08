@@ -1,12 +1,6 @@
 import type { FlashcardProgress } from "./flashcardProgressService";
 
-export const flashcardPriorityLabels = {
-  core: "Grunnleggende",
-  extended: "Utvidet",
-  advanced: "Avansert",
-} as const;
-
-export type FlashcardPriority = keyof typeof flashcardPriorityLabels;
+export type FlashcardPriority = "core" | "extended" | "advanced";
 export type PracticeLength = 10 | 20 | 30 | "all";
 export type PracticeOrder = "practice" | "random" | "curriculum";
 
