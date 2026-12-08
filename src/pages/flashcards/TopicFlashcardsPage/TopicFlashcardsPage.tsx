@@ -23,6 +23,7 @@ import {
   getFlashcardsBySubject,
   type DatabaseFlashcard,
 } from "../../../services/study/flashcardsService";
+import { withTopics } from "../../../services/study/flashcardTopics";
 import { getTopicsBySubject } from "../../../services/subjects/subjectStructureService";
 
 export const TopicFlashcardsPage = () => {
@@ -56,7 +57,7 @@ export const TopicFlashcardsPage = () => {
         if (!isCurrent) return;
 
         setTopicName(topics.find((topic) => topic.id === topicId)?.name ?? "");
-        setFlashcards(subjectCards.filter((flashcard) => flashcard.topicId === topicId));
+        setFlashcards(withTopics(subjectCards, topics).filter((flashcard) => flashcard.topicId === topicId));
       } catch (error) {
         console.error("Kunne ikke hente flashcards:", error);
 

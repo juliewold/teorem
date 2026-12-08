@@ -1,4 +1,4 @@
-import { FL_BASE } from "./routes";
+import { FL_BASE } from "./routes.ts";
 
 export const COURSE_LECTURES = [
   { no: "1", title: "Algoritmer og kompleksitet", route: FL_BASE + "/f1", ready: true },
