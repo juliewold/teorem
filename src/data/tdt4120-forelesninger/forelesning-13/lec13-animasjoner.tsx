@@ -210,18 +210,6 @@ export function N13MatchSim() {
 // ====================================================================
 // Eksempel: den korteste stien har vekt 7. Vi starter med p, som har vekt 20.
 // Ja: hi = k. Nei: lo = k + 1. k = ⌊(lo + hi)/2⌋ (lysark 176).
-const TERSK_KODE = [
-  { n: "1", ln: 1, t: "let p be some path s ⇝ t" },
-  { n: "2", ln: 2, t: "lo, hi = 0, w(p)" },
-  { n: "3", ln: 3, t: "while lo < hi" },
-  { n: "4", ln: 4, t: "  k = ⌊(lo + hi)/2⌋" },
-  { n: "5", ln: 5, t: "  // TODO: Find a path q with w(q) ≤ k" },
-  { n: "6", ln: 6, t: "  if q ≠ NIL" },
-  { n: "7", ln: 7, t: "    p, hi = q, k" },
-  { n: "8", ln: 8, t: "    else lo = k + 1" },
-  { n: "9", ln: 9, t: "return p" }
-];
-
 // Variablene i panelet: lo, hi, k og p. k vises først når den er regnet ut.
 const tv = (lo, hi, k, p) => [
   { n: "lo", role: "lo", v: lo },
@@ -243,7 +231,7 @@ const TERSK_STEG = [
   { line: ["3", "4"], q: "lo < hi?", cond: "Ja", eq: "6 < 7: Ja. [[k:k]] = ⌊(6 + 7)/2⌋ = {{k:6}}", txt: "Vi spør: finnes det en sti med vekt ≤ [[k:6]]?", vars: tv(6, 7, 6, 7), lo: 6, hi: 7, k: 6, p: 7, svar: null },
   { line: ["6", "8"], q: "Finnes q med w(q) ≤ 6?", cond: "Nei", eq: "Nei. [[lo:lo]] = [[k:k]] + 1 = {{lo:7}}", txt: "Nå er [[lo:lo]] = [[hi:hi]], og intervallet er ferdig.", vars: tv(7, 7, 6, 7), lo: 7, hi: 7, k: 6, p: 7, svar: "Nei" },
   { line: "3", q: "lo < hi?", cond: "Nei", eq: "7 < 7: Nei. Løkken stopper", txt: "Svaret ligger mellom [[lo:7]] og [[hi:7]], altså er det 7.", vars: tv(7, 7, null, 7), lo: 7, hi: 7, k: null, p: 7, svar: null },
-  { line: "9", eq: "Ferdig! return p: korteste vekt er 7", txt: "Binærsøk brukte 5 spørsmål (k = 10, 5, 8, 7, 6). Lineært søk ville brukt 8 (k = 0, 1, …, 7).", vars: tv(7, 7, null, 7), lo: 7, hi: 7, k: null, p: 7, svar: null, ferdig: true, final: true }
+  { line: "9", eq: "Ferdig! Korteste vekt er 7", txt: "Binærsøk brukte 5 spørsmål (k = 10, 5, 8, 7, 6). Lineært søk ville brukt 8 (k = 0, 1, …, 7).", vars: tv(7, 7, null, 7), lo: 7, hi: 7, k: null, p: 7, svar: null, ferdig: true, final: true }
 ];
 
 export function N13TersklingSim() {
@@ -251,8 +239,6 @@ export function N13TersklingSim() {
     <Sim13
       title="Optimering vha. terskling: binærsøk"
       steps={TERSK_STEG}
-      codeLines={TERSK_KODE}
-      codeTitle="FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t)"
       render={st => <TallLinje13 lo={st.lo} hi={st.hi} k={st.k} p={st.p} svar={st.svar} ferdig={!!st.ferdig} aria={"Binærsøk på verdiområdet 0 til 20. lo er " + st.lo + ", hi er " + st.hi + "."} />}
     />
   );
