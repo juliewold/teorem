@@ -201,7 +201,7 @@ const outsideCurriculum = new Set<string>([
 const studyPlan = [
   ...runtimeStudyPlan.filter(([id, lecture]) => lecture !== "2a" && lecture !== "2b" && !outsideCurriculum.has(id)),
   ...theoryCards.map(({ id, lecture, priority }) => [id, lecture, priority] as const),
-];
+].sort((first, second) => Number(first[1]) - Number(second[1])); // Curriculum order across both kinds.
 
 export const activeTdt4120CardIds = studyPlan.map(([id]): string => id);
 
