@@ -139,3 +139,21 @@ Simuleringene bruker `Sim13` med Insertion-Sort-oppsettet (visuell standard, avs
 - **HAM-CYCLE:** node 1' vises bare der den finnes, og er borte i det endelige steget.
 - **Kontroll:** alle steg i alle simuleringer er kjørt i nettleseren uten SVG-overlapp eller kutt. Utvalgte steg er sjekket visuelt i lys og mørk modus.
 - **Avvik som gjenstår:** matchingsfiguren er en forenklet gjengivelse av lysarkenes gadget. Figurer og tabeller utenom simuleringene er ikke endret.
+
+## Forenkling (2026-12-08)
+
+Forelesningen er forenklet før eksamen. Læringsmål (M1–M12, tema-tilordning i `laeringsmal.ts`), temaene, navigasjonen og alle eksamens- og øvingskort er beholdt i sine temaer.
+
+- **Fjernet fra forelesningen:** pseudokode-blokkene (HAS-SHORT-PATH, FIND-PATH, FIND-SHORTEST-PATH, FIND-SHORTEST-WEIGHTED-PATH, rekursiv FIND-PATH, HAS-HAM-CYCLE, VERIFY-SHORT-PATH og VERIFY-LONG-PATH). Konstantene er beholdt i `lec13.tsx`, fordi algoritmebanken og flashcard-hjelpemidlene importerer dem. Kodepanelene i de tre simuleringene (VERIFY-SHORT-PATH, HAM-CYCLE-reduksjonen og binærsøk) er fjernet, fordi pseudokode ikke er påkrevd i læringsmålene for 2026. Simuleringene og eksportene er beholdt.
+- **Fjernet:** BFS-eksempelgrafen, MATCH-til-HAM-CYCLE-animasjonen (nå én setning med advarsel om motsatt retning), Turing- og Levin-figuren, reduksjonsflyt-figuren og de to ekstra verifikasjonseksemplene.
+- **Forenklet:** verifikasjonssimuleringen viser bare det gyldige sertifikatet (`validOnly`). Søk og optimering er beskrevet i tre punkter, uten pseudokode.
+- **Lagt til:** oppsummeringen i tema 6 er delt i «Dette må du kunne», «Dette bør du forstå» og «Dette holder det å kjenne til».
+- **Flyttet til «kjenne til»:** P = NP-detaljer, NP-mellomproblemer, Karp-reduksjoner til det tomme språket, FNP og Levin, faktorisering.
+
+**Kontroll:** `npm run lint` ren for filen, `npm test` 186 av 186, `npm run build` passerer. Lys og mørk modus er ikke sjekket etter denne endringen for lecture 13.
+
+## Standardvisning (siste forenkling, 2026-12-08)
+
+- Standardvisningen viser definisjoner, reduksjonsretning, hovedidéen bak hvert eksempel, figurer og alle eksamensoppgaver.
+- Simuleringene (skattekistene, HAM-CYCLE → LONG-PATH, verifisering, binærsøk og den universelle nøkkelen), bevisfiguren for Cook-Levin og bitfiguren for ryggsekk ligger bak «Vis detaljert reduksjon».
+- Avstikkere er fjernet fra standardvisningen: MATCH-animasjonen, Levin-formalismen, faktorisering, 2-SAT-eksempelet, eksemplet med LONG-PATH-tabellen og detaljert tekst om stien i verifikatoren. Alle M1–M12 har fortsatt en kort forklaring.
