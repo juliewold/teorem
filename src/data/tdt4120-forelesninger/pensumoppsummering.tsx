@@ -12,8 +12,9 @@ import { FORKLARINGER } from "./laeringsmal-forklaringer";
 import { FIGUR_FOR_MAL } from "./laeringsmal-figurer";
 import { rt } from "./shared/felles-tekst";
 import { FL_BASE } from "./routes";
+import { temaNummer } from "./temaNavigasjon";
 
-type LecInfo = { no: string; title: string };
+type LecInfo = { no: string; title: string; themes?: { id: number; title: string; nummer?: number; numbered?: boolean }[] };
 
 const NOYTRAL = "var(--muted)";
 const GRUPPER_OVERORDNET = ["Dere skal ha kunnskap om", "Dere skal kunne", "Dere skal være i stand til"];
@@ -62,8 +63,15 @@ function Seksjon(props: {
   );
 }
 
-function MalKort(props: { mal: Laeringsmal; farge: string; base?: string }) {
-  const { mal, farge: c, base } = props;
+// Teksten for lenken til temaet: «tema 3», eller temanavnet når temaet ikke er nummerert (numbered: false).
+function temaLenkeEtikett(lec: LecInfo | undefined, tema: number): string {
+  const t = lec?.themes?.find(x => x.id === tema);
+  if (t && t.numbered === false) return t.title;
+  return "tema " + (t ? temaNummer(t) : tema);
+}
+
+function MalKort(props: { mal: Laeringsmal; farge: string; base?: string; lec?: LecInfo }) {
+  const { mal, farge: c, base, lec } = props;
   const forklaring = FORKLARINGER[mal.kode];
   const Figur = FIGUR_FOR_MAL[mal.kode];
   const tema = mal.temaer && mal.temaer.length > 0 ? mal.temaer[0] : null;
@@ -88,7 +96,7 @@ function MalKort(props: { mal: Laeringsmal; farge: string; base?: string }) {
           </div>
         )}
         {mal.merk && <p className="pens-merk"><b>Pensumheftet:</b> {mal.merk}</p>}
-        {tema !== null && base && <a className="pens-tema-lenke" href={base + "/" + tema}>Undervist i tema {tema} ▸</a>}
+        {tema !== null && base && <a className="pens-tema-lenke" href={base + "/" + tema}>Undervist i {temaLenkeEtikett(lec, tema)} ▸</a>}
       </div>
     </article>
   );
@@ -120,8 +128,8 @@ function PensumListe({ direkteSeksjon }: { direkteSeksjon?: string }) {
   const toggleSeksjon = (id: string) => setAapneSeksjoner(s => veksle(s, id));
   const aapneAlle = () => setAapneSeksjoner(new Set(ALLE_SEKSJONER));
   const lukkAlle = () => setAapneSeksjoner(new Set());
-  const malListe = (liste: Laeringsmal[], base?: string, c?: string) =>
-    liste.map(m => <MalKort key={m.kode} mal={m} farge={c || NOYTRAL} base={base} />);
+  const malListe = (liste: Laeringsmal[], base?: string, c?: string, lec?: LecInfo) =>
+    liste.map(m => <MalKort key={m.kode} mal={m} farge={c || NOYTRAL} base={base} lec={lec} />);
 
   const forelesning = (k: string, stotte: boolean) => {
     const id = "pensum-" + k;
@@ -133,7 +141,7 @@ function PensumListe({ direkteSeksjon }: { direkteSeksjon?: string }) {
         undertittel={stotte ? "Støttelitteratur: ikke ordinært eksamenspensum, og testes ikke direkte." : merk || undefined}
         antall={(LAERINGSMAL_PER_FORELESNING[k] || []).length} farge={c} aapen={aapneSeksjoner.has(id)}
         onToggle={() => toggleSeksjon(id)}>
-        {malListe(LAERINGSMAL_PER_FORELESNING[k] || [], FL_BASE + "/f" + k, c)}
+        {malListe(LAERINGSMAL_PER_FORELESNING[k] || [], FL_BASE + "/f" + k, c, i)}
       </Seksjon>
     );
   };
