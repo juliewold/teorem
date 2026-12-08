@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { activeTdt4120CardIds, runtimeStudyMetadata } from "../src/data/flashcards/tdt4120StudyPlan.ts";
@@ -41,4 +42,17 @@ test("curriculum order places a new admin card at the end of its own tema", () =
 test("curriculum order of the seeded cards is unchanged", () => {
   const cards = withTopics(activeTdt4120CardIds.map((id) => card(id)), topics).reverse();
   assert.deepEqual(cards.sort(compareCurriculumOrder).map(({ id }) => id), activeTdt4120CardIds);
+});
+
+test("the link migration only fills empty links and keeps every card in its lecture", () => {
+  const sql = readFileSync("database/migrations/20261208_tdt4120_flashcard_subtopic_links.sql", "utf8");
+  const rows = [...sql.matchAll(/\('([0-9a-f-]{36})'::uuid, '([^']+)', '([^']+)'\)/g)];
+  assert.equal(rows.length, 210);
+  assert.equal(new Set(rows.map((row) => row[1])).size, rows.length);
+  for (const [, id, topic] of rows) {
+    const lecture = runtimeStudyMetadata.get(id)?.lecture;
+    assert.equal(COURSE_LECTURES.find(({ no }) => no === lecture)?.title, topic, id);
+  }
+  assert.deepEqual(sql.match(/^(UPDATE|DELETE|ALTER|DROP).*\n?SET [^\n]*/gm), ["UPDATE public.flashcards f\nSET subtopic_id = s.id"]);
+  assert.match(sql, /f\.subtopic_id IS NULL/);
 });
