@@ -1,30 +1,21 @@
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import "./FlashcardTopicSections.css";
 
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { getTopicsBySubject, type DatabaseTopic } from "../../../services/subjects/subjectStructureService";
+import type { DatabaseTopic } from "../../../services/subjects/subjectStructureService";
 import type { FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import { countFlashcardLevels } from "../../../services/study/flashcardProgressStats";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import { FlashcardProgressBar } from "../FlashcardProgressBar/FlashcardProgressBar";
 
-export type FlashcardTopicGroup = {
-  topicId: string;
-  topicName: string;
-  subtopics: {
-    subtopicId: string;
-    subtopicName: string;
-    flashcards: DatabaseFlashcard[];
-  }[];
-};
-
 type FlashcardTopicSectionsProps = {
   subjectId: string;
-  groups: FlashcardTopicGroup[];
+  topics: DatabaseTopic[];
+  isLoading: boolean;
+  errorMessage: string;
+  flashcards: DatabaseFlashcard[];
   progress: Map<string, FlashcardProgress>;
-  lectureGroups: { id: string; title: string; flashcards: DatabaseFlashcard[] }[];
   eligibleCardIds: ReadonlySet<string>;
   onStartPractice: (title: string, flashcards: DatabaseFlashcard[]) => void;
 };
@@ -34,56 +25,21 @@ type FlashcardTopicSectionsProps = {
  * the tema page, where the subtopics and practice are. Flashcards are written in the admin editor.
  * The current filters decide which cards the row counts and practises.
  */
-export const FlashcardTopicSections = ({ subjectId, groups, progress, lectureGroups, eligibleCardIds, onStartPractice }: FlashcardTopicSectionsProps) => {
-  const [topics, setTopics] = useState<DatabaseTopic[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState("");
-
-  useEffect(() => {
-    let ignore = false;
-
-    getTopicsBySubject(subjectId)
-      .then((result) => {
-        if (!ignore) setTopics(result);
-      })
-      .catch((error) => {
-        console.error("Kunne ikke hente temaene:", error);
-
-        if (!ignore) setErrorMessage("Kunne ikke hente temaene.");
-      })
-      .finally(() => {
-        if (!ignore) setIsLoading(false);
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [subjectId]);
-
-  const lectureCardIds = new Set(lectureGroups.flatMap((lecture) => lecture.flashcards.map(({ id }) => id)));
-  const topicRows = topics.map((topic) => {
-    const allCards = groups.find(({ topicId }) => topicId === topic.id)
-      ?.subtopics.flatMap((subtopic) => subtopic.flashcards) ?? [];
-    return {
-      key: `topic-${topic.id}`,
-      title: topic.name,
-      topicId: topic.id,
-      allCards,
-    };
-  });
+export const FlashcardTopicSections = ({ subjectId, topics, isLoading, errorMessage, flashcards, progress, eligibleCardIds, onStartPractice }: FlashcardTopicSectionsProps) => {
+  const topicRows = topics.map((topic) => ({
+    key: topic.id,
+    title: topic.name,
+    topicId: topic.id as string | undefined,
+    allCards: flashcards.filter(({ topicId }) => topicId === topic.id),
+  }));
+  // TDT4120 hides temaer without cards (the support lectures), and never hides a card without a tema.
+  const isTdt4120 = subjectId === "tdt4120";
+  const withoutTopic = flashcards.filter(({ topicId }) => !topics.some(({ id }) => id === topicId));
   const rows = [
-    ...lectureGroups.map(({ id, title, flashcards }) => ({
-      key: `lecture-${id}`,
-      title,
-      topicId: topicRows.find((topic) =>
-        topic.allCards.length === flashcards.length &&
-        flashcards.every((card) => card.topicId === topic.topicId),
-      )?.topicId,
-      allCards: flashcards,
-    })),
-    ...topicRows.filter(({ allCards }) =>
-      (subjectId !== "tdt4120" && allCards.length === 0) || allCards.some(({ id }) => !lectureCardIds.has(id)),
-    ),
+    ...topicRows.filter(({ allCards }) => !isTdt4120 || allCards.length > 0),
+    ...(isTdt4120 && topics.length > 0 && withoutTopic.length > 0
+      ? [{ key: "without-topic", title: "Uten tema", topicId: undefined, allCards: withoutTopic }]
+      : []),
   ];
 
   if (isLoading && rows.length === 0) {

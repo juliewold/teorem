@@ -25,24 +25,12 @@ import {
   type PracticeLength,
   type PracticeOrder,
 } from "../../../services/study/flashcardPracticeOrder";
-import { runtimeStudyMetadata } from "../../../data/flashcards/tdt4120StudyPlan";
-import { COURSE_LECTURES } from "../../../data/tdt4120-forelesninger/lectureIndex";
+import { compareCurriculumOrder, withTopics } from "../../../services/study/flashcardTopics";
+import { getTopicsBySubject, type DatabaseTopic } from "../../../services/subjects/subjectStructureService";
 import {
   getFlashcardsBySubject,
   type DatabaseFlashcard,
 } from "../../../services/study/flashcardsService";
-
-type GroupedSubtopic = {
-  subtopicId: string;
-  subtopicName: string;
-  flashcards: DatabaseFlashcard[];
-};
-
-type GroupedTopic = {
-  topicId: string;
-  topicName: string;
-  subtopics: GroupedSubtopic[];
-};
 
 type PracticeSession = {
   title: string;
@@ -58,7 +46,10 @@ export const FlashcardsPage = () => {
 
 const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
 
-  const [flashcards, setFlashcards] = useState<DatabaseFlashcard[]>([]);
+  const [loadedCards, setFlashcards] = useState<DatabaseFlashcard[]>([]);
+  const [topics, setTopics] = useState<DatabaseTopic[]>([]);
+  const [isLoadingTopics, setIsLoadingTopics] = useState(Boolean(subjectId));
+  const [topicsError, setTopicsError] = useState("");
 
   const [progress, setProgress] = useState<Map<string, FlashcardProgress>>(
     () => new Map(),
@@ -120,6 +111,29 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!subjectId) return;
+    let isCurrent = true;
+
+    getTopicsBySubject(subjectId)
+      .then((result) => {
+        if (isCurrent) setTopics(result);
+      })
+      .catch((error: unknown) => {
+        // "Hele faget" still works without the temaer.
+        console.error("Kunne ikke hente temaene:", error);
+
+        if (isCurrent) setTopicsError("Kunne ikke hente temaene.");
+      })
+      .finally(() => {
+        if (isCurrent) setIsLoadingTopics(false);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [subjectId]);
+
   const handleProgressChange = (
     flashcardId: string,
     next: FlashcardProgress | null,
@@ -137,22 +151,8 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
     });
   };
 
+  const flashcards = useMemo(() => withTopics(loadedCards, topics), [loadedCards, topics]);
   const visibleFlashcards = filterFlashcardsByStatus(flashcards, progress, statusFilter);
-  // Cards made in admin have no lecture mapping, so they get their own group.
-  const lectureGroups = subjectId === "tdt4120"
-    ? [
-        ...COURSE_LECTURES.map(({ no, title }) => ({
-          id: no,
-          title,
-          flashcards: flashcards.filter(({ id }) => runtimeStudyMetadata.get(id)?.lecture === no),
-        })),
-        {
-          id: "new",
-          title: "Nye kort",
-          flashcards: flashcards.filter(({ id }) => !runtimeStudyMetadata.has(id)),
-        },
-      ].filter((group) => group.flashcards.length > 0)
-    : [];
 
   const openPractice = (title: string, cards: DatabaseFlashcard[]) =>
     setPracticeSetup({ title, flashcards: cards });
@@ -172,89 +172,10 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
       .sort((first, second) => first.label.localeCompare(second.label, "nb"));
   })();
 
-  const groupedFlashcards = useMemo<GroupedTopic[]>(() => {
-    const topics = new Map<
-      string,
-      {
-        topicId: string;
-        topicName: string;
-        subtopics: Map<
-          string,
-          {
-            subtopicId: string;
-            subtopicName: string;
-            flashcards: DatabaseFlashcard[];
-          }
-        >;
-      }
-    >();
-
-    flashcards.forEach((flashcard) => {
-      const topicId = flashcard.topicId || "without-topic";
-
-      const topicName = flashcard.topicName || "Uten tema";
-
-      const subtopicId = flashcard.subtopicId || "without-subtopic";
-
-      const subtopicName = flashcard.subtopicName || "Uten undertema";
-
-      const currentTopic = topics.get(topicId) ?? {
-        topicId,
-        topicName,
-        subtopics: new Map(),
-      };
-
-      const currentSubtopic = currentTopic.subtopics.get(subtopicId) ?? {
-        subtopicId,
-        subtopicName,
-        flashcards: [],
-      };
-
-      currentSubtopic.flashcards.push(flashcard);
-
-      currentTopic.subtopics.set(subtopicId, currentSubtopic);
-
-      topics.set(topicId, currentTopic);
-    });
-
-    return Array.from(topics.values())
-      .map((topic) => ({
-        topicId: topic.topicId,
-        topicName: topic.topicName,
-        subtopics: Array.from(topic.subtopics.values())
-          .map((subtopic) => ({
-            ...subtopic,
-            flashcards: [...subtopic.flashcards].sort(
-              (firstFlashcard, secondFlashcard) =>
-                firstFlashcard.question.localeCompare(
-                  secondFlashcard.question,
-                  "nb",
-                ),
-            ),
-          }))
-          .sort((firstSubtopic, secondSubtopic) =>
-            firstSubtopic.subtopicName.localeCompare(
-              secondSubtopic.subtopicName,
-              "nb",
-            ),
-          ),
-      }))
-      .sort((firstTopic, secondTopic) =>
-        firstTopic.topicName.localeCompare(secondTopic.topicName, "nb"),
-      );
-  }, [flashcards]);
-
-  const curriculumRanks = useMemo(() => {
-    const sorted = [...flashcards].sort((first, second) =>
-      (runtimeStudyMetadata.get(first.id)?.rank ?? Infinity) -
-        (runtimeStudyMetadata.get(second.id)?.rank ?? Infinity) ||
-      (first.topicOrder ?? Infinity) - (second.topicOrder ?? Infinity) ||
-      (first.subtopicOrder ?? Infinity) - (second.subtopicOrder ?? Infinity) ||
-      first.createdAt.localeCompare(second.createdAt) ||
-      first.id.localeCompare(second.id),
-    );
-    return new Map(sorted.map(({ id }, index) => [id, index]));
-  }, [flashcards]);
+  const curriculumRanks = useMemo(
+    () => new Map([...flashcards].sort(compareCurriculumOrder).map(({ id }, index) => [id, index])),
+    [flashcards],
+  );
 
   const isDrillSubject = subjectId === "tdt4120";
 
@@ -408,10 +329,12 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
       {subjectId && (
         <FlashcardTopicSections
           subjectId={subjectId}
-          groups={groupedFlashcards}
+          topics={topics}
+          isLoading={isLoadingTopics}
+          errorMessage={topicsError}
+          flashcards={flashcards}
           progress={progress}
           eligibleCardIds={new Set(visibleFlashcards.map(({ id }) => id))}
-          lectureGroups={lectureGroups}
           onStartPractice={openPractice}
         />
       )}
