@@ -185,12 +185,12 @@ export const LAERINGSMAL_PER_FORELESNING: Record<string, Laeringsmal[]> = {
   { kode: "M12", tekst: "Forstå beviset for at CIRCUIT-SAT er NP-komplett", merk: "Det kreves ikke grundig forståelse av NP-kompletthetsbeviset.", temaer: [5] },
   ],
   "14": [
-  { kode: "N1", tekst: "Forstå hvordan NP-kompletthet kan bevises ved én reduksjon", prio: true, temaer: [1] },
-  { kode: "N2", tekst: "Kjenne de NP-komplette problemene CIRCUIT-SAT, SAT, 3-CNF-SAT, CLIQUE, VERTEX-COVER, HAM-CYCLE, TSP og SUBSET-SUM", prio: true, temaer: [1, 2, 3, 4, 5, 6, 7, 8] },
+  { kode: "N1", tekst: "Forstå hvordan NP-kompletthet kan bevises ved én reduksjon", prio: true, temaer: [10] },
+  { kode: "N2", tekst: "Kjenne de NP-komplette problemene CIRCUIT-SAT, SAT, 3-CNF-SAT, CLIQUE, VERTEX-COVER, HAM-CYCLE, TSP og SUBSET-SUM", prio: true, temaer: [10, 1, 2, 3, 4, 5, 6, 7, 8] },
   { kode: "N3", tekst: "Forstå NP-kompletthetsbevisene for disse problemene", merk: "Det kreves ikke grundig forståelse av de ulike NP-kompletthetsbevisene.", temaer: [1, 2, 3, 4, 5, 6, 7, 8] },
   { kode: "N4", tekst: "Forstå at det binære ryggsekkproblemet er NP-hardt", temaer: [8] },
   { kode: "N5", tekst: "Forstå at lengste-enkle-vei-problemet er NP-hardt", temaer: [6] },
-  { kode: "N6", tekst: "Kjenne generelle reduksjonsstrategier og kunne konstruere enkle bevis for NP-hardhet og NP-kompletthet", temaer: [1] },
+  { kode: "N6", tekst: "Kjenne generelle reduksjonsstrategier og kunne konstruere enkle bevis for NP-hardhet og NP-kompletthet", temaer: [10] },
   ],
 };
 
