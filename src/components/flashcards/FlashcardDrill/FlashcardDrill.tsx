@@ -152,7 +152,7 @@ const DrillUnitCard = ({ unit, mode, progress, isLast, onAnswer, onNext }: UnitP
 
       <div className="drill-actions">
         {done ? (
-          <button type="button" className="flashcard-primary-button" autoFocus onClick={onNext}>
+          <button key="next" type="button" className="flashcard-primary-button" autoFocus onClick={onNext}>
             {isLast ? "Se resultat" : "Neste →"}
           </button>
         ) : (

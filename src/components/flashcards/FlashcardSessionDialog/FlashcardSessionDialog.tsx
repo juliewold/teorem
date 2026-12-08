@@ -54,7 +54,10 @@ type Props = {
 
 export const FlashcardSessionDialog = ({ title, cards, getPriority, drill, onClose, onStart }: Props) => {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [priority, setPriority] = useState<FlashcardPriority | "all">(getPriority ? "core" : "all");
+  const [priority, setPriority] = useState<FlashcardPriority | "all">(
+    // Grouped practice starts with everything, so an algorithm shows all its running times.
+    getPriority && !drill ? "core" : "all",
+  );
   const [category, setCategory] = useState<DrillCategory>("mixed");
   const [mode, setMode] = useState<DrillMode>("typed");
   const [length, setLength] = useState<PracticeLength>(20);
