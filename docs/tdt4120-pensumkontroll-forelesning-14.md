@@ -183,3 +183,7 @@ Forelesningen er forenklet før eksamen. Læringsmål N1–N6, temaene, figurene
 - Standardvisningen viser definisjoner, reduksjonsretning, hovedideen i én eller to setninger, en enkel figur for hver reduksjon og oversikten over alle ti problemene.
 - Stegvise simuleringer, de tre-radige reduksjonsbeskrivelsene og sannhetstabellene ligger bak «Vis detaljert reduksjon». Eksamensoppgavene er i standardvisningen.
 - Pseudokode finnes ikke i forelesningen. Læringsmål N1–N6 har en kort forklaring i standardvisningen.
+- **Introduksjon og problemoversikt (tema-ID 10, ikke nummerert):** felles innhold ligger nå i eget innledende tema først i forelesningen: metodeoppskriften (N1, N6), reduksjonsretningen, snubletråden, oversikten over alle problemene (N2) og reduksjonskartet. ID-en er ny, og temaene 1–9 beholder sine ID-er og URL-er.
+- **CIRCUIT-SAT (tema 1):** inneholder nå bare definisjonen, en kort setning om Cook–Levin og NP-kompletthet, og eksamensoppgaven.
+- **Læringsmål:** `laeringsmal.ts` er uendret. N1 og N6 er fortsatt koblet til tema 1, og N2 til temaene 1–8, så læringsmålboksen vises ikke i tema 10. Dette er et åpent valg.
+- **Mørk modus:** sammenleggbare blokker («Vis detaljert reduksjon») er sjekket i mørk modus på tema 4. Boksens tekst og sammendrag har kontrast 13,6:1. Enkelte statusetiketter inne i simuleringene ligger på ca. 4,5:1.
