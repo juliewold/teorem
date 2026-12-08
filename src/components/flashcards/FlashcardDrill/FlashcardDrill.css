@@ -25,6 +25,19 @@
   border-top: 1px solid var(--theme-border, #e4dfeb);
 }
 
+/* Same colours as the card practice, but lower, since one algorithm has several rows. */
+.drill-item .flashcard-rating {
+  gap: 0.4rem;
+  margin-top: 0;
+}
+
+.drill-item .flashcard-rating-button {
+  min-height: 40px;
+  padding: 0.35rem 0.4rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
 .drill-question,
 .drill-result {
   min-width: 0;

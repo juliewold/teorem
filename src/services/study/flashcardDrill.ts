@@ -240,6 +240,24 @@ export const buildDrillUnits = <Card extends DrillCard>(
 export const cardsOfUnit = <Card extends DrillCard>(unit: DrillUnit<Card>): Card[] =>
   unit.kind === "runtime" ? unit.items.map(({ card }) => card) : [unit.card];
 
+/**
+ * Units worth another round. A checked answer counts when it was wrong, whatever the mastery level.
+ * A card that was only flipped counts when the learner rated it red or yellow in this session.
+ */
+export const unitsToRepeat = <Card extends DrillCard>(
+  units: readonly DrillUnit<Card>[],
+  graded: ReadonlyMap<string, boolean>,
+  rated: ReadonlySet<string>,
+  levelOf: (cardId: string) => "red" | "yellow" | "green" | undefined,
+): DrillUnit<Card>[] =>
+  units.filter((unit) =>
+    cardsOfUnit(unit).some((card) => {
+      if (graded.has(card.id)) return !graded.get(card.id);
+      const level = rated.has(card.id) ? levelOf(card.id) : undefined;
+      return level === "red" || level === "yellow";
+    }),
+  );
+
 const fallbackRunningTimes = ["1", "\\lg n", "n", "n\\lg n", "n^2", "n^3", "V+E", "V^2", "E\\lg V", "VE"];
 
 // Four older theory cards were saved without answer choices. Choices saved in admin win over these.

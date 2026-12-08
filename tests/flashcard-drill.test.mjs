@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { runtimeCards } from "../src/components/flashcards/Tdt4120LearningAids/runtimeCards.ts";
 import { activeTdt4120CardIds } from "../src/data/flashcards/tdt4120StudyPlan.ts";
-import { buildDrillUnits, cardsOfUnit, choicesFor } from "../src/services/study/flashcardDrill.ts";
+import { buildDrillUnits, cardsOfUnit, choicesFor, unitsToRepeat } from "../src/services/study/flashcardDrill.ts";
 import { gradeRuntimeAnswer } from "../src/services/study/runtimeAnswerGrading.ts";
 
 const active = new Set(activeTdt4120CardIds);
@@ -68,4 +68,19 @@ test("the older theory cards without saved choices still get four choices", () =
   for (const card of older) {
     assert.equal(new Set(choicesFor({ ...card, multipleChoice: false, distractors: [] })).size, 4, card.slug);
   }
+});
+
+test("repeats wrong answers regardless of the mastery level", () => {
+  const units = ["a", "b", "c", "d"].map((id) => ({ kind: "theory", key: id, card: { id } }));
+  const levels = { a: "green", b: "red", c: "yellow", d: "red" };
+  const repeat = unitsToRepeat(
+    units,
+    new Map([["a", false], ["b", true]]),
+    new Set(["b", "c"]),
+    (id) => levels[id],
+  );
+
+  // a was answered wrong but known well, b was right but rated red, c was only flipped and rated
+  // unsure, and d keeps an older red rating without being touched in this session.
+  assert.deepEqual(repeat.map((unit) => unit.key), ["a", "c"]);
 });
