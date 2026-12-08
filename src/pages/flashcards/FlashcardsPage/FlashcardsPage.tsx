@@ -138,12 +138,20 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
   };
 
   const visibleFlashcards = filterFlashcardsByStatus(flashcards, progress, statusFilter);
+  // Cards made in admin have no lecture mapping, so they get their own group.
   const lectureGroups = subjectId === "tdt4120"
-    ? COURSE_LECTURES.map(({ no, title }) => ({
-        id: no,
-        title,
-        flashcards: flashcards.filter(({ id }) => runtimeStudyMetadata.get(id)?.lecture === no),
-      })).filter((group) => group.flashcards.length > 0)
+    ? [
+        ...COURSE_LECTURES.map(({ no, title }) => ({
+          id: no,
+          title,
+          flashcards: flashcards.filter(({ id }) => runtimeStudyMetadata.get(id)?.lecture === no),
+        })),
+        {
+          id: "new",
+          title: "Nye kort",
+          flashcards: flashcards.filter(({ id }) => !runtimeStudyMetadata.has(id)),
+        },
+      ].filter((group) => group.flashcards.length > 0)
     : [];
 
   const getPriority = (card: DatabaseFlashcard) => runtimeStudyMetadata.get(card.id)?.priority;

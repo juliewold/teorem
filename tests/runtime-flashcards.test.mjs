@@ -51,3 +51,7 @@ test("each runtime card has a worked example and valid math", () => {
     }
   }
 });
+
+test("cards created in flashcard admin are available without a code change", () => {
+  assert.equal(isActiveFlashcard("tdt4120", "00000000-0000-4000-8000-000000000001"), true);
+});

@@ -205,9 +205,14 @@ const studyPlan = [
 
 export const activeTdt4120CardIds = studyPlan.map(([id]): string => id);
 
-const activeIds = new Set(activeTdt4120CardIds);
+// Only these are hidden, so cards created later in flashcard admin show up without a code change.
+const inactiveIds = new Set<string>(
+  runtimeStudyPlan.map(([id]): string => id).filter((id) => !activeTdt4120CardIds.includes(id)),
+);
+/** PostgREST list for `.not("id", "in", ...)`. */
+export const inactiveTdt4120Filter = `(${[...inactiveIds].join(",")})`;
 export function isActiveFlashcard(subjectId: string, cardId: string): boolean {
-  return subjectId !== "tdt4120" || activeIds.has(cardId);
+  return subjectId !== "tdt4120" || !inactiveIds.has(cardId);
 }
 
 export const runtimeStudyMetadata = new Map(
