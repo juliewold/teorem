@@ -185,5 +185,5 @@ Forelesningen er forenklet før eksamen. Læringsmål N1–N6, temaene, figurene
 - Pseudokode finnes ikke i forelesningen. Læringsmål N1–N6 har en kort forklaring i standardvisningen.
 - **Introduksjon og problemoversikt (tema-ID 10, ikke nummerert):** felles innhold ligger nå i eget innledende tema først i forelesningen: metodeoppskriften (N1, N6), reduksjonsretningen, snubletråden, oversikten over alle problemene (N2) og reduksjonskartet. ID-en er ny, og temaene 1–9 beholder sine ID-er og URL-er.
 - **CIRCUIT-SAT (tema 1):** inneholder nå bare definisjonen, en kort setning om Cook–Levin og NP-kompletthet, og eksamensoppgaven.
-- **Læringsmål:** `laeringsmal.ts` er uendret. N1 og N6 er fortsatt koblet til tema 1, og N2 til temaene 1–8, så læringsmålboksen vises ikke i tema 10. Dette er et åpent valg.
+- **Læringsmål:** N1 og N6 er koblet til tema 10, og N2 til tema 10 og temaene 1–8. Læringsmålboksen i tema 10 viser derfor N1, N2 og N6. N2 vises også i tema 1–8, og N3 er fortsatt koblet til temaene 1–8.
 - **Mørk modus:** sammenleggbare blokker («Vis detaljert reduksjon») er sjekket i mørk modus på tema 4. Boksens tekst og sammendrag har kontrast 13,6:1. Enkelte statusetiketter inne i simuleringene ligger på ca. 4,5:1.
