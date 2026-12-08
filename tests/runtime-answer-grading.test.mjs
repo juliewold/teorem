@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { runtimeCards } from "../src/components/flashcards/Tdt4120LearningAids/runtimeCards.ts";
+import { gradeCardAnswer } from "../src/services/study/flashcardDrill.ts";
 import { gradeRuntimeAnswer, isAsymptoticAnswer } from "../src/services/study/runtimeAnswerGrading.ts";
 
 const accepts = (expected, inputs) => {
@@ -34,6 +35,24 @@ test("keeps O, Ω and Θ apart and does not accept loose bounds", () => {
   rejects("$O(E\\lg V)$", ["O(E lg E + V)", "O(V lg E)"]);
   assert.equal(gradeRuntimeAnswer("O(n)", "$\\Theta(n)$").reason, "wrong-notation");
   assert.equal(gradeRuntimeAnswer("n", "$\\Theta(n)$").reason, "missing-notation");
+});
+
+test("forgives common notations for the same symbols", () => {
+  accepts("$\\Theta(n^2)$", ["theta(n**2)", "Θ[n^2]", "ϴ(n^2)", "theta(n^2", "theta(n^2))"]);
+  accepts("$\\Theta(n\\lg n)$", ["theta(n ln n)"]);
+  accepts("$O(h)$", ["ordo(h)"]);
+  accepts("$O(E\\cdot \\lvert f^*\\rvert)$", ["O(E|f*|)", "O(E*|f*|)", "O(Ef*)", "O(f E)"]);
+  accepts("$O(ED\\lvert f^*\\rvert)$", ["O(D E |f*|)"]);
+  accepts("$O(VT(V,E))$", ["O(V*T(V,E))", "O(V*T)"]);
+  accepts("$O(\\lg(1+w(p)))$", ["O(lg w)", "O(log w(p))"]);
+  accepts("$\\Theta(1+\\deg^+(u))$", ["theta(1+deg(u))", "theta(1+outdeg(u))", "theta(1+grad(u))"]);
+  accepts("$O(\\alpha(n))$", ["O(a(n))", "O(alfa(n))"]);
+  rejects("$O(E\\cdot \\lvert f^*\\rvert)$", ["O(E)", "O(VE)"]);
+});
+
+test("accepts a stated equivalent form only for the card that allows it", () => {
+  assert.equal(gradeCardAnswer("O(E lg E)", { slug: "runtime-kruskal", answer: "$O(E\\lg V)$" }).correct, true);
+  assert.equal(gradeCardAnswer("O(E lg E)", { slug: "runtime-dijkstra-binary-reachable", answer: "$O(E\\lg V)$" }).correct, false);
 });
 
 test("every asymptotic fasit in the card list grades itself as correct", () => {

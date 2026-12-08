@@ -157,6 +157,17 @@ const caseLabel = (question: string) =>
           : /forvent/i.test(question) ? "Forventet"
             : "Kjøretid";
 
+// Forms that equal the answer under the assumptions in the question, for example lg E = Θ(lg V)
+// in a connected simple graph.
+const equivalentAnswers: Record<string, string[]> = {
+  "runtime-kruskal": ["O(E lg E)"],
+  "runtime-prim-binary": ["O(E lg E)", "O((V+E) lg V)"],
+  "runtime-dijkstra-binary-reachable": ["O((V+E) lg V)"],
+};
+
+export const gradeCardAnswer = (input: string, card: Pick<DrillCard, "slug" | "answer">) =>
+  gradeRuntimeAnswer(input, card.answer, equivalentAnswers[card.slug]);
+
 export const isRuntimeDrillCard = (card: DrillCard) =>
   card.slug.startsWith("runtime-") && isAsymptoticAnswer(card.answer);
 
@@ -237,6 +248,6 @@ export const choicesFor = (card: DrillCard): string[] => {
   if (!isRuntimeDrillCard(card)) return [];
   const notation = /\\Theta|Θ/.test(card.answer) ? "\\Theta" : /\\Omega|Ω/.test(card.answer) ? "\\Omega" : "O";
   const wrong = shuffled(fallbackRunningTimes.map((body) => `$${notation}(${body})$`))
-    .filter((option) => !gradeRuntimeAnswer(option, card.answer).correct);
+    .filter((option) => !gradeCardAnswer(option, card).correct);
   return shuffled([card.answer, ...wrong.slice(0, 3)]);
 };

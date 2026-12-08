@@ -19,6 +19,9 @@ const notationMeaning: Record<Notation, string> = {
 const preprocess = (raw: string) =>
   raw
     .replace(/\$/g, "")
+    .replace(/\*\*/g, "^")
+    .replace(/\[/g, "(")
+    .replace(/\]/g, ")")
     .replace(/\\(left|right|quad|[,;:!])/g, "")
     .replace(/[{}]/g, "")
     .replace(/\\[Tt]heta/g, "Θ")
@@ -29,15 +32,22 @@ const preprocess = (raw: string) =>
     .replace(/\\alpha/g, "alpha")
     .replace(/\\deg/g, "deg")
     .replace(/\\[lr]vert/g, "|")
-    .replace(/[θϑ]/g, "Θ")
+    .replace(/[θϑϴ]/g, "Θ")
     .replace(/ω/g, "Ω")
-    .replace(/α/g, "alpha")
+    .replace(/α|alfa/gi, "alpha")
     .replace(/²/g, "^2")
     .replace(/³/g, "^3")
     .replace(/[·×∙⋅]/g, "*")
     .replace(/⁺/g, "+")
     .replace(/₂/g, "2")
     .replace(/deg\s*\^?\s*\+\s*\(/g, "degplus(")
+    .replace(/(utgrad|outdegree|outdeg|grad)\s*\(/gi, "deg(")
+    // The flow value |f*|, the oracle time T(V,E) and the path weight w(p) count as one variable.
+    .replace(/\|\s*f\s*\^?\s*\*?\s*\|/gi, "f")
+    .replace(/f\s*\^\s*\*/gi, "f")
+    .replace(/f\s*\*(?=\s*([)+]|$))/gi, "f")
+    .replace(/t\s*\(\s*v\s*,\s*e\s*\)/gi, "t")
+    .replace(/w\s*\(\s*p\s*\)/gi, "w")
     .trim()
     .replace(/\.$/, "");
 
@@ -63,14 +73,19 @@ const splitNotation = (raw: string): { notation: Notation; rest: string } | null
   if (!word) return null;
   const rest = text.slice(word.length);
   const name = word.toLowerCase();
-  if (name === "o" || name === "oh") return { notation: "O", rest };
+  if (name === "o" || name === "oh" || name === "ordo") return { notation: "O", rest };
   if (name.length >= 3 && distance(name, "theta") <= 2) return { notation: "Θ", rest };
   if (name.length >= 3 && distance(name, "omega") <= 2) return { notation: "Ω", rest };
   return null;
 };
 
-const compact = (rest: string) =>
-  rest.replace(/\s+/g, "").replace(/log_?2/gi, "lg").replace(/log/gi, "lg").toLowerCase();
+const compact = (rest: string) => {
+  const text = rest.replace(/\s+/g, "").replace(/log_?2/gi, "lg").replace(/log|ln/gi, "lg").toLowerCase();
+  // Forgive a missing or extra closing parenthesis at the end.
+  const missing = text.split("(").length - text.split(")").length;
+  if (missing > 0) return text + ")".repeat(missing);
+  return missing < 0 ? text.replace(new RegExp(`\\){${-missing}}$`), "") : text;
+};
 
 // A product is a map from factor to exponent. A sum is a map from product key to product.
 type Product = Record<string, number>;
@@ -205,7 +220,8 @@ export const isAsymptoticAnswer = (answer: string) => {
   return parts !== null && parts.rest.trim().startsWith("(");
 };
 
-export const gradeRuntimeAnswer = (input: string, expected: string): GradeResult => {
+/** `alsoAccepted` holds other forms that are equal under the assumptions stated in the question. */
+export const gradeRuntimeAnswer = (input: string, expected: string, alsoAccepted: readonly string[] = []): GradeResult => {
   if (!input.trim()) return { correct: false, reason: "empty", message: "Ikke besvart." };
 
   const wanted = splitNotation(expected);
@@ -223,11 +239,16 @@ export const gradeRuntimeAnswer = (input: string, expected: string): GradeResult
     };
   }
 
-  const givenText = compact(given.rest);
-  const wantedText = compact(wanted.rest);
-  const givenForm = parseExpression(givenText);
-  const wantedForm = parseExpression(wantedText);
-  const equal = givenForm !== null && wantedForm !== null ? givenForm === wantedForm : givenText === wantedText;
+  const equal = [expected, ...alsoAccepted].some((answer) => {
+    const wantedText = compact(splitNotation(answer)?.rest ?? "");
+    let givenText = compact(given.rest);
+    // Short forms are only read this way when the answer asks for that symbol.
+    if (wantedText.includes("alpha") && !givenText.includes("alpha")) givenText = givenText.replace(/a\(/g, "alpha(");
+    if (wantedText.includes("degplus")) givenText = givenText.replace(/deg\(/g, "degplus(");
+    const givenForm = parseExpression(givenText);
+    const wantedForm = parseExpression(wantedText);
+    return givenForm !== null && wantedForm !== null ? givenForm === wantedForm : givenText === wantedText;
+  });
 
   return equal
     ? { correct: true, reason: "correct", message: "Riktig." }

@@ -4,10 +4,10 @@ import "./FlashcardDrill.css";
 import { useRef, useState, type KeyboardEvent } from "react";
 
 import { useFlashcardRating } from "../../../hooks/useFlashcardRating";
-import { cardsOfUnit, choicesFor, type DrillMode, type DrillUnit } from "../../../services/study/flashcardDrill";
+import { cardsOfUnit, choicesFor, gradeCardAnswer, type DrillMode, type DrillUnit } from "../../../services/study/flashcardDrill";
 import type { FlashcardLevel, FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
-import { gradeRuntimeAnswer, type GradeResult } from "../../../services/study/runtimeAnswerGrading";
+import { type GradeResult } from "../../../services/study/runtimeAnswerGrading";
 import { RichText } from "../../common/RichText/RichText";
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
 import { FlashcardPlot } from "../FlashcardPlot/FlashcardPlot";
@@ -45,7 +45,7 @@ const DrillUnitCard = ({ unit, mode, progress, isLast, onAnswer, onNext }: UnitP
   const done = items.every((_, index) => answered(index));
 
   const check = () => {
-    const results = items.map(({ card }, index) => gradeRuntimeAnswer(typed[index], card.answer));
+    const results = items.map(({ card }, index) => gradeCardAnswer(typed[index], card));
     setGrades(results);
     results.forEach((result, index) => onAnswer(items[index].card.id, result.correct ? "green" : "red"));
   };
