@@ -869,7 +869,7 @@ export const theoryCards = [
     slug: "theory-bellman-passes",
     question: "Hvorfor holder $V-1$ runder i Bellman-Ford uten negative sykler?",
     answer: "En korteste vei har høyst $V-1$ kanter.",
-    distractors: ["Det finnes høyst $V-1$ kanter i grafen.", "Hver node har høyst én forgjenger.", "Hver runde fjerner en node fra grafen."],
+    distractors: ["Det finnes høyst $V-1$ kanter i grafen.", "Relax kan høyst senke et estimat $V-1$ ganger.", "Hver runde fjerner en node fra grafen."],
     explanation: "Etter runde $i$ er korteste veier med høyst $i$ kanter funnet.",
   },
   {
@@ -929,7 +929,7 @@ export const theoryCards = [
     slug: "theory-fw-recurrence",
     question: "Hvilken oppdatering gjør Floyd-Warshall?",
     answer: "$d_{ij} = \\min(d_{ij},\\; d_{ik} + d_{kj})$",
-    distractors: ["$d_{ij} = \\min(d_{ij},\\; d_{ik} + w_{kj})$ med $i$ ytterst", "$d_{ij} = \\min(d_{ik},\\; d_{kj})$", "$d_{ij} = d_{ik} + d_{kj}$"],
+    distractors: ["$d_{ij} = \\min(d_{ij},\\; d_{ik} + w_{kj})$", "$d_{ij} = \\min(d_{ik},\\; d_{kj})$", "$d_{ij} = d_{ik} + d_{kj}$"],
     explanation: "Enten går den korteste veien ikke innom $k$, eller den deles i $k$.",
   },
   {
@@ -1029,7 +1029,7 @@ export const theoryCards = [
     slug: "theory-integrality",
     question: "Hva sier heltallsteoremet?",
     answer: "Med heltallige kapasiteter finner Ford-Fulkerson en maksimal flyt der alle flytverdier er heltall.",
-    distractors: ["Alle maksimale flyter i alle nett er heltallige.", "Kapasitetene må være heltall for at maksimal flyt skal finnes.", "Antall forøkende stier er alltid et primtall."],
+    distractors: ["Alle maksimale flyter i alle nett er heltallige.", "Kapasitetene må være heltall for at maksimal flyt skal finnes.", "Antall forøkende stier er høyst lik antall kanter."],
     explanation: "Dette trengs blant annet for reduksjonen fra bipartitt matching.",
   },
   {
@@ -1059,7 +1059,7 @@ export const theoryCards = [
     slug: "theory-bipartite-reduction",
     question: "Hvordan reduseres maksimum bipartitt matching til maks-flyt?",
     answer: "$s$ kobles til venstre side og høyre side til $t$, med kapasitet 1 på alle kanter.",
-    distractors: ["$s$ kobles til alle noder med kapasitet lik graden.", "Kantene i grafen får ubegrenset flyt uten kilde.", "Man finner et minimalt spenntre og teller bladene."],
+    distractors: ["$s$ kobles til alle noder med kapasitet lik graden.", "$s$ og $t$ kobles begge til venstre side, med kapasitet 1.", "$s$ kobles til venstre side og høyre side til $t$, med ubegrenset kapasitet ut fra $s$."],
     explanation: "Heltallig maksimal flyt tilsvarer en maksimum matching.",
   },
   {
