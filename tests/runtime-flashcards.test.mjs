@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import test from "node:test";
 import katex from "katex";
 import { runtimeCards } from "../src/components/flashcards/Tdt4120LearningAids/runtimeCards.ts";
+import { theoryCards } from "../src/data/flashcards/tdt4120TheoryCards.ts";
 
 import { activeTdt4120CardIds, isActiveFlashcard, runtimeStudyPlan } from "../src/data/flashcards/tdt4120StudyPlan.ts";
 
@@ -15,13 +16,14 @@ test("2026 practice excludes support cards without removing legacy IDs", () => {
     assert.equal(isActiveFlashcard("tdt4120", id), false);
     assert.equal(isActiveFlashcard("tma4240", id), true);
   }
-  assert.equal(new Set(activeTdt4120CardIds).size, 131);
+  assert.equal(new Set(activeTdt4120CardIds).size, 131 + theoryCards.length);
   for (const slug of ["partition-around", "heap-selection-sort", "all-pairs-bfs", "ford-fulkerson-rational", "subset-sum-table", "bst-height-search", "rooted-tree-children", "knapsack-reconstruct", "dfs-stack", "bfs-list-best"]) {
     const card = runtimeCards.find(card => card.slug === `runtime-${slug}`);
     assert.ok(card, slug);
     assert.equal(isActiveFlashcard("tdt4120", card.id), true, slug);
   }
-  assert.ok(activeTdt4120CardIds.every(id => legacy.has(id)));
+  const theory = new Set(theoryCards.map(({ id }) => id));
+  assert.ok(activeTdt4120CardIds.every(id => legacy.has(id) || theory.has(id)));
 });
 
 test("runtime learning content uses stable, unique card identities", () => {

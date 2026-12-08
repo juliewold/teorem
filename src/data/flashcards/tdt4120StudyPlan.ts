@@ -1,5 +1,6 @@
 // Metadata for existing TDT4120 cards. The list follows the course lecture order.
 import type { FlashcardPriority } from "../../services/study/flashcardPracticeOrder";
+import { theoryCards } from "./tdt4120TheoryCards.ts";
 
 export const runtimeStudyPlan = [
   // Forelesning 1
@@ -197,9 +198,12 @@ const outsideCurriculum = new Set<string>([
   "a1889472-5251-3459-8d1e-dbbf70384d72", // verify-subset-sum
 ]);
 
-export const activeTdt4120CardIds = runtimeStudyPlan
-  .filter(([id, lecture]) => lecture !== "2a" && lecture !== "2b" && !outsideCurriculum.has(id))
-  .map(([id]): string => id);
+const studyPlan = [
+  ...runtimeStudyPlan.filter(([id, lecture]) => lecture !== "2a" && lecture !== "2b" && !outsideCurriculum.has(id)),
+  ...theoryCards.map(({ id, lecture, priority }) => [id, lecture, priority] as const),
+];
+
+export const activeTdt4120CardIds = studyPlan.map(([id]): string => id);
 
 const activeIds = new Set(activeTdt4120CardIds);
 export function isActiveFlashcard(subjectId: string, cardId: string): boolean {
@@ -207,7 +211,5 @@ export function isActiveFlashcard(subjectId: string, cardId: string): boolean {
 }
 
 export const runtimeStudyMetadata = new Map(
-  runtimeStudyPlan.flatMap(([id, lecture, priority], rank) =>
-    activeIds.has(id) ? [[id as string, { lecture, priority, rank }] as const] : [],
-  ),
+  studyPlan.map(([id, lecture, priority], rank) => [id as string, { lecture, priority, rank }] as const),
 );
