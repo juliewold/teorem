@@ -151,3 +151,9 @@ Forelesningen er forenklet før eksamen. Læringsmål (M1–M12, tema-tilordning
 - **Flyttet til «kjenne til»:** P = NP-detaljer, NP-mellomproblemer, Karp-reduksjoner til det tomme språket, FNP og Levin, faktorisering.
 
 **Kontroll:** `npm run lint` ren for filen, `npm test` 186 av 186, `npm run build` passerer. Lys og mørk modus er ikke sjekket etter denne endringen for lecture 13.
+
+## Standardvisning (siste forenkling, 2026-12-08)
+
+- Standardvisningen viser definisjoner, reduksjonsretning, hovedidéen bak hvert eksempel, figurer og alle eksamensoppgaver.
+- Simuleringene (skattekistene, HAM-CYCLE → LONG-PATH, verifisering, binærsøk og den universelle nøkkelen), bevisfiguren for Cook-Levin og bitfiguren for ryggsekk ligger bak «Vis detaljert reduksjon».
+- Avstikkere er fjernet fra standardvisningen: MATCH-animasjonen, Levin-formalismen, faktorisering, 2-SAT-eksempelet, eksemplet med LONG-PATH-tabellen og detaljert tekst om stien i verifikatoren. Alle M1–M12 har fortsatt en kort forklaring.

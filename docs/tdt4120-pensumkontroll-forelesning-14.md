@@ -177,3 +177,9 @@ Forelesningen er forenklet før eksamen. Læringsmål N1–N6, temaene, figurene
 - **Tema 9:** oppsummeringen er delt i «Dette må du kunne», «Dette bør du forstå» og «Dette holder det å kjenne til».
 
 **Kontroll:** `eslint` ren for filen, `npm test` 186 av 186, `npm run build` passerer. Visuell kontroll: tabellen i tema 1 er sjekket i lys og mørk modus i nettleseren. Simuleringene i forelesning 14 er ikke sjekket steg for steg etter denne endringen.
+
+## Standardvisning (siste forenkling, 2026-12-08)
+
+- Standardvisningen viser definisjoner, reduksjonsretning, hovedideen i én eller to setninger, en enkel figur for hver reduksjon og oversikten over alle ti problemene.
+- Stegvise simuleringer, de tre-radige reduksjonsbeskrivelsene og sannhetstabellene ligger bak «Vis detaljert reduksjon». Eksamensoppgavene er i standardvisningen.
+- Pseudokode finnes ikke i forelesningen. Læringsmål N1–N6 har en kort forklaring i standardvisningen.
