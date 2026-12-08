@@ -164,3 +164,16 @@ Hver variabel i formler og tekst i den gule boksen har samme farge som i figuren
 - **Høyde:** høyden er lik i alle steg for hver stepper, med unntak av 1 px i VERTEX-COVER → HAM-CYCLE.
 - **Pensumoppsummeringen:** N1–N6 vises med riktige temaer, og figurene for lysarkene vises.
 - **Lenker:** temaene, forelesningsoversikten og pensumoppsummeringen fungerer.
+
+## Forenkling (2026-12-08)
+
+Forelesningen er forenklet før eksamen. Læringsmål N1–N6, temaene, figurene, simuleringene og eksamenskortene er beholdt.
+
+- **Ny oversikt:** tabellen i tema 1 har nå input, spørsmål, ja-svar og «kjenn igjen på eksamen» for alle problemene. Reduksjonskartet er beholdt.
+- **Kortere reduksjoner:** den syv-radige beviskortet er erstattet med tre rader per reduksjon: idé, ja ⇔ ja og tid/NP. Konstruksjonen er den samme. Formuleringene i SAT → 3-CNF-SAT, VERTEX-COVER → HAM-CYCLE og 3-CNF-SAT → SUBSET-SUM er gjort enklere for nybegynnere.
+- **Pseudokode:** forelesning 14 har ingen pseudokode og ingen kodepaneler.
+- **SAT → 3-CNF-SAT:** de tre trinnene med hjelpevariabler er slått sammen til ett. Syntakstreet er beholdt.
+- **Fjernet:** lysark-notatet om euklidsk TSP i tema 7 (flyttet til «kjenne til»), og notatet om tallstørrelse i SUBSET-SUM.
+- **Tema 9:** oppsummeringen er delt i «Dette må du kunne», «Dette bør du forstå» og «Dette holder det å kjenne til».
+
+**Kontroll:** `eslint` ren for filen, `npm test` 186 av 186, `npm run build` passerer. Visuell kontroll: tabellen i tema 1 er sjekket i lys og mørk modus i nettleseren. Simuleringene i forelesning 14 er ikke sjekket steg for steg etter denne endringen.
