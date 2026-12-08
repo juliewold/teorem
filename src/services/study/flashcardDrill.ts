@@ -242,9 +242,34 @@ export const cardsOfUnit = <Card extends DrillCard>(unit: DrillUnit<Card>): Card
 
 const fallbackRunningTimes = ["1", "\\lg n", "n", "n\\lg n", "n^2", "n^3", "V+E", "V^2", "E\\lg V", "VE"];
 
+// Four older theory cards were saved without answer choices. Choices saved in admin win over these.
+const fallbackDistractors: Record<string, string[]> = {
+  "runtime-np-reduction-direction": [
+    "Fra $B$ til et kjent NP-hardt problem $A$: $B \\leq_P A$.",
+    "Fra $B$ til et problem i P: $B$ må kunne løses raskt.",
+    "Retningen spiller ingen rolle så lenge reduksjonen er polynomisk.",
+  ],
+  "runtime-np-complete-definition": [
+    "Det må være NP-hardt, men trenger ikke være i NP.",
+    "Det må være i NP, men ikke i P.",
+    "Det må være både i NP og i co-NP.",
+  ],
+  "runtime-p-equals-np-consequence": [
+    "Bare det problemet havner i P.",
+    "NP og co-NP må da være ulike.",
+    "Ingenting, siden reduksjoner bare går én vei.",
+  ],
+  "runtime-cook-levin-idea": [
+    "Fordi CIRCUIT-SAT kan reduseres til SAT i polynomisk tid.",
+    "Fordi en krets kan evalueres i polynomisk tid for en gitt input.",
+    "Fordi CLIQUE kan reduseres til CIRCUIT-SAT, og CLIQUE ligger i P.",
+  ],
+};
+
 /** Four shuffled choices, or an empty list when the card can only be flipped. */
 export const choicesFor = (card: DrillCard): string[] => {
-  if (card.distractors.length === 3) return shuffled([card.answer, ...card.distractors]);
+  const saved = card.distractors.length === 3 ? card.distractors : fallbackDistractors[card.slug];
+  if (saved) return shuffled([card.answer, ...saved]);
   if (!isRuntimeDrillCard(card)) return [];
   const notation = /\\Theta|Θ/.test(card.answer) ? "\\Theta" : /\\Omega|Ω/.test(card.answer) ? "\\Omega" : "O";
   const wrong = shuffled(fallbackRunningTimes.map((body) => `$${notation}(${body})$`))

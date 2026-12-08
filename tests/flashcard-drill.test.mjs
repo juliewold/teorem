@@ -61,3 +61,11 @@ test("generated choices hold exactly one correct running time", () => {
     }
   }
 });
+
+test("the older theory cards without saved choices still get four choices", () => {
+  const older = runtimeCards.filter((card) => active.has(card.id) && !/\\(Theta|Omega)|\$O\(/.test(card.answer));
+  assert.equal(older.length, 4);
+  for (const card of older) {
+    assert.equal(new Set(choicesFor({ ...card, multipleChoice: false, distractors: [] })).size, 4, card.slug);
+  }
+});
