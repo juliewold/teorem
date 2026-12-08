@@ -4,6 +4,8 @@ import "./FlashcardFigure.css";
 import { FlashcardSessionDialog } from "../../../components/flashcards/FlashcardSessionDialog/FlashcardSessionDialog";
 import { FlashcardTopicSections } from "../../../components/flashcards/FlashcardTopicSections/FlashcardTopicSections";
 import { FlashcardPractice } from "../../../components/flashcards/FlashcardPractice/FlashcardPractice";
+import { FlashcardDrill } from "../../../components/flashcards/FlashcardDrill/FlashcardDrill";
+import { buildDrillUnits, type DrillCategory, type DrillMode, type DrillUnit } from "../../../services/study/flashcardDrill";
 import { FlashcardProgressBar } from "../../../components/flashcards/FlashcardProgressBar/FlashcardProgressBar";
 import { FlashcardStatusFilter as StatusFilterChips } from "../../../components/flashcards/FlashcardStatusFilter/FlashcardStatusFilter";
 import {
@@ -45,6 +47,8 @@ type GroupedTopic = {
 type PracticeSession = {
   title: string;
   flashcards: DatabaseFlashcard[];
+  /** Set for subjects that practise algorithms as grouped units. */
+  drill?: { units: DrillUnit<DatabaseFlashcard>[]; mode: DrillMode };
 };
 
 export const FlashcardsPage = () => {
@@ -134,16 +138,22 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
   };
 
   const visibleFlashcards = filterFlashcardsByStatus(flashcards, progress, statusFilter);
+  // Cards made in admin have no lecture mapping, so they get their own group.
   const lectureGroups = subjectId === "tdt4120"
-    ? COURSE_LECTURES.map(({ no, title }) => ({
-        id: no,
-        title,
-        flashcards: flashcards.filter(({ id }) => runtimeStudyMetadata.get(id)?.lecture === no),
-      })).filter((group) => group.flashcards.length > 0)
+    ? [
+        ...COURSE_LECTURES.map(({ no, title }) => ({
+          id: no,
+          title,
+          flashcards: flashcards.filter(({ id }) => runtimeStudyMetadata.get(id)?.lecture === no),
+        })),
+        {
+          id: "new",
+          title: "Nye kort",
+          flashcards: flashcards.filter(({ id }) => !runtimeStudyMetadata.has(id)),
+        },
+      ].filter((group) => group.flashcards.length > 0)
     : [];
 
-  const getPriority = (card: DatabaseFlashcard) => runtimeStudyMetadata.get(card.id)?.priority;
-  const hasPriorities = flashcards.some((card) => getPriority(card) !== undefined);
   const openPractice = (title: string, cards: DatabaseFlashcard[]) =>
     setPracticeSetup({ title, flashcards: cards });
 
@@ -246,23 +256,29 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
     return new Map(sorted.map(({ id }, index) => [id, index]));
   }, [flashcards]);
 
+  const isDrillSubject = subjectId === "tdt4120";
+
   const startPractice = (
     title: string,
     selectedFlashcards: DatabaseFlashcard[],
     length: PracticeLength,
     order: PracticeOrder,
+    category: DrillCategory,
+    mode: DrillMode,
   ) => {
     if (selectedFlashcards.length === 0) {
       return;
     }
 
+    const curriculumRank = ({ id }: { id: string }) => curriculumRanks.get(id) ?? 0;
+
     setPracticeSetup(null);
     setPracticeSession({
       title,
-      flashcards: orderFlashcardsForPractice(
-        selectedFlashcards, progress, length, order,
-        ({ id }) => curriculumRanks.get(id) ?? 0,
-      ),
+      flashcards: orderFlashcardsForPractice(selectedFlashcards, progress, length, order, curriculumRank),
+      drill: isDrillSubject
+        ? { mode, units: buildDrillUnits(selectedFlashcards, { category, order, length, progress, curriculumRank }) }
+        : undefined,
     });
 
     window.scrollTo({
@@ -274,6 +290,19 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
   const endPractice = () => {
     setPracticeSession(null);
   };
+
+  if (practiceSession?.drill) {
+    return (
+      <FlashcardDrill
+        title={practiceSession.title}
+        units={practiceSession.drill.units}
+        mode={practiceSession.drill.mode}
+        progress={progress}
+        onProgressChange={handleProgressChange}
+        onExit={endPractice}
+      />
+    );
+  }
 
   if (practiceSession) {
     return (
@@ -390,9 +419,9 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
         <FlashcardSessionDialog
           title={practiceSetup.title}
           cards={practiceSetup.flashcards}
-          getPriority={hasPriorities ? getPriority : undefined}
+          drill={isDrillSubject}
           onClose={() => setPracticeSetup(null)}
-          onStart={(cards, length, order) => startPractice(practiceSetup.title, cards, length, order)}
+          onStart={(...choice) => startPractice(practiceSetup.title, ...choice)}
         />
       )}
     </main>

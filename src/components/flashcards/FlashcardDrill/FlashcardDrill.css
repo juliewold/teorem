@@ -1,0 +1,109 @@
+.drill-card {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 760px);
+  box-sizing: border-box;
+  margin: 32px auto 0;
+  padding: 28px;
+  background: var(--theme-surface, #ffffff);
+  color: var(--theme-text, #17142a);
+  border: 1px solid var(--theme-border, #e4dfeb);
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(65, 42, 115, 0.08);
+}
+
+.drill-card h2,
+.drill-card h3 {
+  margin: 0;
+}
+
+.drill-item {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--theme-border, #e4dfeb);
+}
+
+.drill-question,
+.drill-result {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.drill-question p,
+.drill-answer p {
+  margin: 0;
+}
+
+.drill-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.9rem;
+  /* At least 16px, so iOS does not zoom when the field gets focus. */
+  font-size: 1rem;
+  background: var(--theme-soft, #f6f3fb);
+  color: var(--theme-text, #17142a);
+  border: 2px solid var(--theme-border, #e4dfeb);
+  border-radius: 10px;
+}
+
+.drill-input:focus-visible {
+  border-color: var(--theme-accent, #8b5cf6);
+  outline: none;
+}
+
+.drill-input-correct {
+  border-color: var(--theme-success-text, #1f5f3b);
+}
+
+.drill-input-wrong {
+  border-color: var(--theme-danger-text, #a1362f);
+}
+
+.drill-result {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--theme-soft, #f6f3fb);
+  border-radius: 10px;
+}
+
+.drill-result-correct {
+  background: var(--theme-success-surface, #dff5e7);
+}
+
+.drill-result-correct > strong,
+.drill-score-correct {
+  color: var(--theme-success-text, #1f5f3b);
+}
+
+.drill-result-wrong {
+  background: var(--theme-danger-surface, #fde7e4);
+}
+
+.drill-result-wrong > strong,
+.drill-score-wrong {
+  color: var(--theme-danger-text, #a1362f);
+}
+
+.drill-answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+.drill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
+
+@media (max-width: 700px) {
+  .drill-card {
+    margin-top: 20px;
+    padding: 18px 16px;
+  }
+}

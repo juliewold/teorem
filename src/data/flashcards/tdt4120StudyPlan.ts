@@ -1,5 +1,6 @@
 // Metadata for existing TDT4120 cards. The list follows the course lecture order.
 import type { FlashcardPriority } from "../../services/study/flashcardPracticeOrder";
+import { theoryCards } from "./tdt4120TheoryCards.ts";
 
 export const runtimeStudyPlan = [
   // Forelesning 1
@@ -197,17 +198,23 @@ const outsideCurriculum = new Set<string>([
   "a1889472-5251-3459-8d1e-dbbf70384d72", // verify-subset-sum
 ]);
 
-export const activeTdt4120CardIds = runtimeStudyPlan
-  .filter(([id, lecture]) => lecture !== "2a" && lecture !== "2b" && !outsideCurriculum.has(id))
-  .map(([id]): string => id);
+const studyPlan = [
+  ...runtimeStudyPlan.filter(([id, lecture]) => lecture !== "2a" && lecture !== "2b" && !outsideCurriculum.has(id)),
+  ...theoryCards.map(({ id, lecture, priority }) => [id, lecture, priority] as const),
+].sort((first, second) => Number(first[1]) - Number(second[1])); // Curriculum order across both kinds.
 
-const activeIds = new Set(activeTdt4120CardIds);
+export const activeTdt4120CardIds = studyPlan.map(([id]): string => id);
+
+// Only these are hidden, so cards created later in flashcard admin show up without a code change.
+const inactiveIds = new Set<string>(
+  runtimeStudyPlan.map(([id]): string => id).filter((id) => !activeTdt4120CardIds.includes(id)),
+);
+/** PostgREST list for `.not("id", "in", ...)`. */
+export const inactiveTdt4120Filter = `(${[...inactiveIds].join(",")})`;
 export function isActiveFlashcard(subjectId: string, cardId: string): boolean {
-  return subjectId !== "tdt4120" || activeIds.has(cardId);
+  return subjectId !== "tdt4120" || !inactiveIds.has(cardId);
 }
 
 export const runtimeStudyMetadata = new Map(
-  runtimeStudyPlan.flatMap(([id, lecture, priority], rank) =>
-    activeIds.has(id) ? [[id as string, { lecture, priority, rank }] as const] : [],
-  ),
+  studyPlan.map(([id, lecture, priority], rank) => [id as string, { lecture, priority, rank }] as const),
 );
