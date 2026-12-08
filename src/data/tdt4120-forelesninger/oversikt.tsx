@@ -107,7 +107,7 @@ export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", 
 // Standard for oversiktssiden (fra forelesning 4): læringsmålene fra pensumheftet, med original ordlyd, nummer og
 // prioritet (!), og en lenke til temaet der målet undervises. Temaoversikten er ikke gjentatt.
 function GoalOverview({ o, L, base, lecKey, getProgress, error }) {
-  const titleOf = id => { const t = L.themes.find(x => x.id === id); return t ? t.title : ""; };
+  const labelOf = id => { const t = L.themes.find(x => x.id === id); return !t ? String(id) : t.numbered === false ? t.title : temaNummer(t) + ". " + t.title; };
   const goals = LAERINGSMAL_PER_FORELESNING[lecKey] || [];
   return (
     <div>
@@ -132,7 +132,7 @@ function GoalOverview({ o, L, base, lecKey, getProgress, error }) {
             <tr key={g.kode}>
               <td style={{ fontWeight: 800, whiteSpace: "nowrap" }}>{g.prio ? "! " : ""}{g.kode}</td>
               <td>{g.tekst}{g.merk && <div className="small muted" style={{ marginTop: 3 }}>{g.merk}</div>}</td>
-              <td>{(g.temaer || []).map(t => <div key={t}><a href={base + "/" + t} style={{ fontWeight: 800, textDecoration: "none" }}>{t}. {titleOf(t)}</a></div>)}</td>
+              <td>{(g.temaer || []).map(t => <div key={t}><a href={base + "/" + t} style={{ fontWeight: 800, textDecoration: "none" }}>{labelOf(t)}</a></div>)}</td>
             </tr>
           ))}
         </tbody>
