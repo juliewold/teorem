@@ -1,4 +1,4 @@
-// Deterministic grading of typed running times. No AI and no network calls.
+// Deterministic grading of typed running times, done entirely in the browser.
 // An answer is the notation (Θ, O or Ω) plus an expression that is expanded to a sum of
 // products, so that "n*n", "n²" and "n^2" or "V+E" and "E+V" compare as equal.
 
