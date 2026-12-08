@@ -1139,7 +1139,7 @@ function DetaljertReduksjon14({ children }) {
 export const LECTURE14 = {
   no: "14", title: "NP-komplette problemer (ordinært eksamenspensum)", themes: [
     {
-      id: 1, title: "CIRCUIT-SAT", C: function T14t1() {
+      id: 10, title: "Introduksjon og problemoversikt", numbered: false, C: function T14t10() {
         return (
           <div>
             <p>{rt("Forelesning 13 viste at CIRCUIT-SAT er NP-komplett. Resten av problemene viser vi NP-komplette ved å redusere fra et problem vi allerede vet er NP-komplett.")}</p>
@@ -1169,6 +1169,16 @@ export const LECTURE14 = {
             <div className="rule"><b>Beslutning:</b> {rt("reduksjoner gjelder ja/nei-spørsmål. Optimering, for eksempel «finn den største klikken», bruker vi beslutningsversjonen.")}</div>
             <h3>Reduksjonskartet</h3>
             <N14ChainFig />
+          </div>
+        );
+      }
+    },
+    {
+      id: 1, title: "CIRCUIT-SAT", C: function T14t1() {
+        return (
+          <div>
+            <div className="rule"><b>CIRCUIT-SAT:</b> {rt("instans: en krets med logiske porter og én utgang. Spørsmål: kan utgangen bli $1$? Sertifikatet er innverdiene, og de sjekkes ved å regne ut kretsen.")}</div>
+            <p>{rt("Ja når det finnes innverdier som gir $1$ ut. CIRCUIT-SAT er NP-hard (Cook-Levin, forelesning 13), og i NP, så det er NP-komplett.")}</p>
             <ExamSection ids={["e23a-18"]} title="Eksamensoppgave: input til kretsen i Cook-Levin" />
           </div>
         );
