@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
+import { buildDrillUnits, type DrillCategory, type DrillMode } from "../../../services/study/flashcardDrill";
 import {
   flashcardPriorityLabels,
   type FlashcardPriority,
@@ -24,17 +25,38 @@ const orders = [
   ["curriculum", "Pensumrekkefølge"],
 ] as const;
 
+const categories = [
+  ["mixed", "Blandet"],
+  ["runtime", "Kjøretider"],
+  ["theory", "Teorispørsmål"],
+] as const;
+const modes = [
+  ["flip", "Vis fasit"],
+  ["choice", "Fire svaralternativer"],
+  ["typed", "Skriv inn selv"],
+] as const;
+
 type Props = {
   title: string;
   cards: DatabaseFlashcard[];
   getPriority?: (card: DatabaseFlashcard) => FlashcardPriority | undefined;
   onClose: () => void;
-  onStart: (cards: DatabaseFlashcard[], length: PracticeLength, order: PracticeOrder) => void;
+  /** Adds category and answer method, with one unit per algorithm. */
+  drill?: boolean;
+  onStart: (
+    cards: DatabaseFlashcard[],
+    length: PracticeLength,
+    order: PracticeOrder,
+    category: DrillCategory,
+    mode: DrillMode,
+  ) => void;
 };
 
-export const FlashcardSessionDialog = ({ title, cards, getPriority, onClose, onStart }: Props) => {
+export const FlashcardSessionDialog = ({ title, cards, getPriority, drill, onClose, onStart }: Props) => {
   const dialog = useRef<HTMLDialogElement>(null);
   const [priority, setPriority] = useState<FlashcardPriority | "all">(getPriority ? "core" : "all");
+  const [category, setCategory] = useState<DrillCategory>("mixed");
+  const [mode, setMode] = useState<DrillMode>("typed");
   const [length, setLength] = useState<PracticeLength>(20);
   const [order, setOrder] = useState<PracticeOrder>("practice");
 
@@ -47,7 +69,10 @@ export const FlashcardSessionDialog = ({ title, cards, getPriority, onClose, onS
   const cardsFor = (level: FlashcardPriority | "all") =>
     level === "all" ? cards : cards.filter((card) => getPriority?.(card) === level);
   const matching = cardsFor(priority);
-  const count = length === "all" ? matching.length : Math.min(length, matching.length);
+  const available = drill
+    ? buildDrillUnits(matching, { category, order: "curriculum", length: "all", progress: new Map(), curriculumRank: () => 0 }).length
+    : matching.length;
+  const count = length === "all" ? available : Math.min(length, available);
 
   return (
     <dialog
@@ -77,8 +102,35 @@ export const FlashcardSessionDialog = ({ title, cards, getPriority, onClose, onS
 
       <form onSubmit={(event) => {
         event.preventDefault();
-        if (count > 0) onStart(matching, length, order);
+        if (count > 0) onStart(matching, length, order, category, mode);
       }}>
+        {drill && (
+          <>
+            <fieldset>
+              <legend>Kategori</legend>
+              <div className="flashcard-session-chips">
+                {categories.map(([value, label]) => (
+                  <label key={value} className="flashcard-session-chip">
+                    <input type="radio" name="category" checked={category === value} onChange={() => setCategory(value)} />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Svarmåte</legend>
+              <div className="flashcard-session-chips">
+                {modes.map(([value, label]) => (
+                  <label key={value} className="flashcard-session-chip">
+                    <input type="radio" name="mode" checked={mode === value} onChange={() => setMode(value)} />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </>
+        )}
+
         {getPriority && (
           <fieldset>
             <legend>Prioritet</legend>
@@ -97,7 +149,7 @@ export const FlashcardSessionDialog = ({ title, cards, getPriority, onClose, onS
         )}
 
         <fieldset>
-          <legend>Antall kort</legend>
+          <legend>{drill ? "Antall oppgaver" : "Antall kort"}</legend>
           <div className="flashcard-session-chips">
             {lengths.map((value) => (
               <label key={value} className="flashcard-session-chip">
@@ -122,9 +174,11 @@ export const FlashcardSessionDialog = ({ title, cards, getPriority, onClose, onS
 
         <p role="status">
           {count > 0
-            ? `${count} av ${matching.length} tilgjengelige kort i økten.`
+            ? drill
+              ? `${count} av ${available} oppgaver i økten. En algoritme med alle kjøretidene teller som én.`
+              : `${count} av ${matching.length} tilgjengelige kort i økten.`
             : cards.length > 0
-              ? "Ingen kort matcher denne prioriteten. Velg en annen prioritet."
+              ? "Ingen kort matcher valgene. Velg en annen kategori eller prioritet."
               : "Ingen kort matcher progresjonsfilteret. Lukk vinduet for å endre filteret."}
         </p>
         <div className="folder-modal-actions">

@@ -1,0 +1,98 @@
+.drill-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: 1px solid var(--theme-border);
+  border-radius: 16px;
+}
+
+.drill-card h2,
+.drill-card h3 {
+  margin: 0;
+}
+
+.drill-item {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--theme-border);
+}
+
+.drill-question,
+.drill-result {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.drill-question p,
+.drill-answer p {
+  margin: 0;
+}
+
+.drill-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.9rem;
+  /* At least 16px, so iOS does not zoom when the field gets focus. */
+  font-size: 1rem;
+  background: var(--theme-soft);
+  color: var(--theme-text);
+  border: 2px solid var(--theme-border);
+  border-radius: 10px;
+}
+
+.drill-input:focus-visible {
+  border-color: var(--theme-accent);
+  outline: none;
+}
+
+.drill-input-correct {
+  border-color: var(--theme-success-text);
+}
+
+.drill-input-wrong {
+  border-color: var(--theme-danger-text);
+}
+
+.drill-result {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--theme-soft);
+  border-radius: 10px;
+}
+
+.drill-result-correct {
+  background: var(--theme-success-surface);
+}
+
+.drill-result-correct > strong,
+.drill-score-correct {
+  color: var(--theme-success-text);
+}
+
+.drill-result-wrong {
+  background: var(--theme-danger-surface);
+}
+
+.drill-result-wrong > strong,
+.drill-score-wrong {
+  color: var(--theme-danger-text);
+}
+
+.drill-answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+.drill-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-end;
+}
