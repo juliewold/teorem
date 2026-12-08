@@ -199,6 +199,17 @@ export function N13HamSim() {
   );
 }
 
+// Sammenleggbar blokk for det som ikke er nødvendig i standardvisningen.
+const DETALJERT_STIL = { margin: "12px 0", border: "1px solid var(--line)", borderRadius: 12, padding: "8px 12px", background: "var(--surface)" };
+function DetaljertReduksjon({ children }) {
+  return (
+    <details style={DETALJERT_STIL}>
+      <summary style={{ cursor: "pointer", fontWeight: 800 }}>Vis detaljert reduksjon</summary>
+      <div style={{ marginTop: 8 }}>{children}</div>
+    </details>
+  );
+}
+
 export const LECTURE13 = {
   no: "13", title: "NP-kompletthet (ordinært eksamenspensum)", themes: [
     {
@@ -208,12 +219,8 @@ export const LECTURE13 = {
             <N13Style />
             <div className="rule"><b>Må kunne:</b> {rt("definisjonene av P, NP, co-NP, NP-hard og NP-komplett, og at en polynomisk reduksjon bevarer svaret.")}</div>
             <div className="rule"><b>Må forstå:</b> {rt("koding av instanser (M1), konkret og abstrakt (M3), relativ vanskegrad (M6) og hvorfor binær ryggsekk ikke er polynomisk (M2).")}</div>
-            <p>{rt("Vi bruker reduksjoner til å sammenligne vanskelighet. Vi reduserer fra et problem vi vet er vanskelig, til et nytt problem. Da vet vi at det nye er minst like vanskelig.")}</p>
-            <h3>Skattekistene</h3>
-            <p>{rt("Hvis nøkkelen til [[pink:$A$]] ligger inne i [[amber:$B$]], kan vi åpne $A$ ved å åpne $B$. Derfor er $A$ ikke vanskeligere enn $B$.")}</p>
-            <N13KisteSim />
+            <p>{rt("En reduksjon fra $A$ til $B$ sier: hvis vi kan løse $B$, kan vi løse $A$. Derfor er $A$ ikke vanskeligere enn $B$. Vi bruker det motsatt: vi reduserer fra et vanskelig problem til et nytt, for å vise at det nye er minst like vanskelig.")}</p>
             <N13RetningFig />
-            <h3>Retningen avgjør hva vi kan si</h3>
             <table className="tab">
               <thead><tr><th>Reduksjon</th><th>Hva den forteller oss</th></tr></thead>
               <tbody>
@@ -222,13 +229,18 @@ export const LECTURE13 = {
                 <tr><td>{rt("Fra noe enkelt, eller til noe vanskelig")}</td><td>{rt("sier nesten ingenting om vanskeligheten.")}</td></tr>
               </tbody>
             </table>
-            <div className="rule"><b>Polynomisk reduksjon:</b> {rt("$A \\leq_P B$ betyr at vi kan oversette en instans $x$ av $A$ til [[brown:$f(x)$]] av $B$ i polynomisk tid, med $x \\in A$ hvis og bare hvis $f(x) \\in B$. Hvis $B$ er raskt, er $A$ raskt. Hvis $A$ er vanskelig, er $B$ minst like vanskelig.")}</div>
+            <div className="rule"><b>Polynomisk reduksjon:</b> {rt("$A \\leq_P B$: vi kan oversette en instans $x$ av $A$ til $f(x)$ av $B$ i polynomisk tid, med $x \\in A$ hvis og bare hvis $f(x) \\in B$.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("for å vise at $B$ er vanskelig, reduser [[pink:fra]] et kjent vanskelig problem [[pink:$A$]] [[amber:til]] $B$. Å redusere fra $B$ til et kjent problem sier ingenting om $B$.")}</div>
+            <DetaljertReduksjon>
+              <p>{rt("Skattekistene: hvis nøkkelen til $A$ ligger i $B$, kan vi åpne $A$ ved å åpne $B$.")}</p>
+              <N13KisteSim />
+            </DetaljertReduksjon>
             <h3>Eksempel: HAM-CYCLE til LONG-PATH</h3>
-            <p>{rt("LONG-PATH spør om det finnes en enkel sti fra $u$ til $v$ med minst $k$ kanter. Kopier node 1 til en ny node $1'$ med samme naboer, og spør om det finnes en sti fra $1$ til $1'$ med $k = |V| - 1$ kanter. En hamiltonsykel i $G$ gir en slik sti, og omvendt.")}</p>
-            <N13HamSim />
+            <p>{rt("LONG-PATH spør om det finnes en enkel sti fra $u$ til $v$ med minst $k$ kanter. Vi reduserer HAM-CYCLE til LONG-PATH ved å kopiere node 1 til en ny node $1'$ med samme naboer, og spør om det finnes en sti fra $1$ til $1'$ med $k = |V| - 1$ kanter.")}</p>
+            <DetaljertReduksjon>
+              <N13HamSim />
+            </DetaljertReduksjon>
             <div className="rule"><b>Hva vi viser:</b> {rt("$\\text{HAM-CYCLE} \\leq_P \\text{LONG-PATH}$. LONG-PATH er minst like vanskelig som HAM-CYCLE.")}</div>
-            <div className="warn"><b>Motsatt retning:</b> {rt("MATCH (perfekt matching) reduserer til HAM-CYCLE (lysark 74–84). Det sier ingenting om vanskeligheten til HAM-CYCLE, fordi MATCH er enkelt. Vi har bare vist én retning.")}</div>
             <ExamSection ids={["e21a-9", "e24a-ab", "e24d-13"]} title="Eksamensoppgaver: reduksjonsretning og hva vi kan konkludere" />
             <ExamSection ids={["ov13-15"]} title="Øving 13: reduksjon mellom NP og NP-hard" />
             <div className="rule"><b>Huskeregel:</b> {rt("for å vise at [[amber:$B$]] er NP-hard, reduser fra et [[pink:$A$]] som allerede er NP-hardt: $A \\leq_P B$.")}</div>
@@ -237,10 +249,10 @@ export const LECTURE13 = {
             <div className="rule"><b>Abstrakt problem:</b> {rt("instansene er objekter, for eksempel grafer. Vi må velge en [[brown:koding]] før vi kan måle tid.")}</div>
             <N13EncodingFig />
             <h3>Ryggsekk: polynomisk i tall, men ikke i bits (M2)</h3>
-            <p>{rt("0-1-ryggsekken med $n$ gjenstander og kapasitet $W$ kan løses med dynamisk programmering på tid $\\Theta(nW)$. Tallet $W$ trenger bare $\\lg W$ bits, så $nW$ er eksponentielt stort i forhold til input.")}</p>
-            <N13BitsFig />
-            <div className="rule"><b>Pseudopolynomisk:</b> {rt("polynomisk i tallverdiene, men ikke i antall bits.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("et stort tall er ikke et stort input, men et stort tall har mange bits. Analysen må måles i bits.")}</div>
+            <p>{rt("0-1-ryggsekken kan løses på tid $\\Theta(nW)$. Tallet $W$ har bare $\\lg W$ bits, så tiden er eksponentiell i input-størrelsen. Vi kaller det pseudopolynomisk.")}</p>
+            <DetaljertReduksjon>
+              <N13BitsFig />
+            </DetaljertReduksjon>
             <ExamSection ids={["e24a-9", "ov13-5", "ov13-7", "ov13-9"]} title="Eksamensoppgave og øving: input, koding og ryggsekk" />
           </div>
         );
@@ -251,10 +263,12 @@ export const LECTURE13 = {
         return (
           <div className="n13">
             <N13Style />
-            <p>{rt("NP er klassen der [[blue:ja-svar]] kan [[blue:sjekkes raskt]] med et [[blue:sertifikat]]. Sertifikatet kan være hva som helst, så lenge verifikasjonen er polynomisk. Det er å sjekke, ikke å finne.")}</p>
+            <p>{rt("NP er klassen der [[blue:ja-svar]] kan [[blue:sjekkes raskt]] med et [[blue:sertifikat]]. Det er å sjekke, ikke å finne.")}</p>
             <N13CertFig />
-            <N13VerifySim validOnly />
-            <div className="rule"><b>Verifikatoren sjekker:</b> {rt("at lengden er lov, at endepunktene er riktige, og at hver kant finnes. For en lang sti må vi også sjekke at stien er enkel, altså at ingen node står to ganger.")}</div>
+            <div className="rule"><b>Verifikatoren sjekker:</b> {rt("at lengden er lov, at endepunktene er riktige, og at hver kant finnes. For en lang sti må stien også være enkel.")}</div>
+            <DetaljertReduksjon>
+              <N13VerifySim validOnly />
+            </DetaljertReduksjon>
             <ExamSection ids={["e22a-8", "e19a-gl", "e17a-10"]} title="Eksamensoppgaver: sertifikater, verifisering og co-NP" />
             <h3>Formelt språk (M4)</h3>
             <p>{rt("Et beslutningsproblem $Q$ kan skrives som språket $L = \\{x : Q(x) = 1\\}$. Instansen $x$ hører til språket hvis og bare hvis svaret er ja.")}</p>
@@ -269,7 +283,6 @@ export const LECTURE13 = {
               </tbody>
             </table>
             <div className="rule"><b>Sammenhengen:</b> {rt("$P \\subseteq NP$ og $P \\subseteq co\\text{-}NP$. Hvis vi kan løse problemet direkte, trenger vi ikke sertifikatet.")}</div>
-            <div className="warn"><b>NP betyr ikke «ikke polynomisk»:</b> {rt("problemer i $P$ er også i NP. For eksempel er 2-SAT (kan en 2-CNF-formel oppfylles?) i P, og da også i NP.")}</div>
             <ExamSection ids={["ov13-14", "ov13-18", "ov13-19"]} title="Øving 13: klasser P og NP" />
             <div className="rule"><b>Huskeregel:</b> {rt("[[green:$P$]] er raske problemer. [[blue:NP]] er problemer der ja-svar er raske å sjekke. Vi vet ikke om de er like.")}</div>
           </div>
@@ -282,7 +295,6 @@ export const LECTURE13 = {
           <div className="n13">
             <N13Style />
             <p>{rt("En [[pink:NP-hard]] $B$ er minst like vanskelig som alt i NP: alt i NP reduserer til $B$. Hvis $B$ også er i NP, er $B$ [[pink:NP-komplett]]. NP-hard trenger ikke være i NP.")}</p>
-            <N13UniversalSim />
             <N13KlasseFig />
             <table className="tab">
               <thead><tr><th>Klasse</th><th>Betydning</th><th>Merk</th></tr></thead>
@@ -291,39 +303,30 @@ export const LECTURE13 = {
                 <tr><td>{rt("[[pink:NP-komplett]]")}</td><td>{rt("NP-hard og i NP")}</td><td>{rt("både en øvre grense (i NP) og en nedre grense (NP-hard)")}</td></tr>
               </tbody>
             </table>
+            <DetaljertReduksjon>
+              <N13UniversalSim />
+            </DetaljertReduksjon>
             <N13Scenarier />
             <h3>Hypotesen (M9)</h3>
-            <div className="rule"><b>Konvensjonell hypotese:</b> {rt("de fleste tror at $P \\neq NP$. Det er ikke bevist. Ikke bruk $P = NP$ som et bevist faktum.")}</div>
-            <div className="rule"><b>{rt("Hvis $P = NP$:")}</b> {rt("alle ikke-trivielle språk i $P$ er NP-komplette (CLRS øvelse 34.3-6).")}</div>
+            <div className="rule"><b>Konvensjonell hypotese:</b> {rt("de fleste tror at $P \\neq NP$. Det er ikke bevist.")}</div>
+            <div className="rule"><b>{rt("Hvis $P = NP$:")}</b> {rt("alle ikke-trivielle språk i $P$ er NP-komplette.")}</div>
             <div className="rule"><b>{rt("Hvis $P \\neq NP$:")}</b> {rt("ingen NP-komplett språk er i $P$.")}</div>
             <h3>Slik viser vi NP-hardhet og NP-kompletthet (M7)</h3>
             <N13BevisFig />
-            <div className="rule"><b>Hvorfor reduserer vi fra et kjent NPC-problem?</b> {rt("Alt i NP reduserer til det kjente problemet, og reduksjon er transitiv. Da reduserer alt i NP også til vårt problem.")}</div>
-            <h3>Eksempel: LONG-PATH er NP-komplett</h3>
-            <table className="tab">
-              <thead><tr><th>Steg</th><th>Hva vi gjør</th></tr></thead>
-              <tbody>
-                <tr><td>{rt("1. I NP")}</td><td>{rt("Sertifikatet er stien. Den har høyst $|V|$ noder, og kanter og endepunkter sjekkes raskt.")}</td></tr>
-                <tr><td>{rt("2. Kjent")}</td><td>{rt("[[pink:HAM-CYCLE]] er NP-komplett (forelesning 14).")}</td></tr>
-                <tr><td>{rt("3. Reduksjon")}</td><td>{rt("Lag $G'$ med en ekstra node $1'$, og sett $k = |V| - 1$.")}</td></tr>
-                <tr><td>{rt("4. Korrekt")}</td><td>{rt("$G$ har en hamiltonsykel hvis og bare hvis $G'$ har en enkel sti fra $1$ til $1'$ med $k$ kanter.")}</td></tr>
-              </tbody>
-            </table>
-            <div className="rule"><b>Konklusjon:</b> {rt("LONG-PATH er i NP og NP-hard, altså NP-komplett.")}</div>
-            <h3>Vanlige feilslutninger</h3>
-            <table className="tab">
-              <thead><tr><th>Feil</th><th>Hvorfor det er feil</th></tr></thead>
-              <tbody>
-                <tr><td>{rt("Vi reduserer fra vårt problem til et kjent NPC-problem.")}</td><td>{rt("Det viser ingenting om vårt problem. Retningen er motsatt av det vi trenger.")}</td></tr>
-                <tr><td>{rt("Vi har vist at problemet er i NP, så er det NP-komplett.")}</td><td>{rt("NP-hardhet mangler. NP-komplett krever begge deler.")}</td></tr>
-                <tr><td>{rt("Reduksjonen er rask, så den er riktig.")}</td><td>{rt("Svaret må bevares i begge retninger: ja til ja, og nei til nei.")}</td></tr>
-                <tr><td>{rt("Vi har vist at problemet er NP-hardt, så det kan ikke løses raskt.")}</td><td>{rt("Det er ikke bevist. Ingen har vist at P ≠ NP.")}</td></tr>
-              </tbody>
-            </table>
+            <div className="rule"><b>Hovedidé:</b> {rt("reduser fra et kjent NP-komplett problem. Alt i NP reduserer til det, og reduksjon er transitiv, så alt i NP reduserer også til vårt problem.")}</div>
+            <p>{rt("Eksempel: LONG-PATH er NP-komplett. Den er i NP, fordi stien er et sertifikat. HAM-CYCLE reduserer til den, som vist i tema 1.")}</p>
             <ExamSection ids={["e18a-5", "e23a-6", "e26a-12"]} title="Eksamensoppgaver: NP-kompletthet, NP-hardhet og P = NP" />
             <ExamSection ids={["e25d-20"]} title="Eksamensoppgave: NP-hardhet avhenger av problemet, ikke bare av navnet" />
             <ExamSection ids={["ov13-2", "ov13-3", "ov13-4", "ov13-12", "ov13-20", "ov13-21"]} title="Øving 13: NP-hardhet, NP-kompletthet og ett reduksjonsbevis" />
-            <div className="warn"><b>Viktig:</b> {rt("ingen har bevist $P = NP$ eller $P \\neq NP$. Vi kan ikke si at et NP-komplett problem er umulig å løse raskt. Vi kan bare si at ingen har klart det.")}</div>
+            <table className="tab">
+              <thead><tr><th>Vanlig feil</th><th>Riktig</th></tr></thead>
+              <tbody>
+                <tr><td>{rt("Vi reduserer fra vårt problem til et kjent NPC-problem.")}</td><td>{rt("Fra det kjente til vårt problem.")}</td></tr>
+                <tr><td>{rt("Vi har vist at problemet er i NP, så er det NP-komplett.")}</td><td>{rt("Vi må også vise NP-hardhet.")}</td></tr>
+                <tr><td>{rt("Vi har vist at problemet er NP-hardt, så kan det ikke løses raskt.")}</td><td>{rt("Det er ikke bevist. Ingen har vist at $P \\neq NP$.")}</td></tr>
+              </tbody>
+            </table>
+            <div className="warn"><b>Viktig:</b> {rt("ingen har bevist $P = NP$ eller $P \\neq NP$. Vi kan ikke si at et NP-komplett problem er umulig å løse raskt.")}</div>
             <div className="rule"><b>Huskeregel:</b> {rt("NP-komplett = NP-hard + i NP. Det gir både en øvre grense (i NP) og en nedre grense (NP-hard).")}</div>
           </div>
         );
@@ -334,23 +337,22 @@ export const LECTURE13 = {
         return (
           <div className="n13">
             <N13Style />
-            <p>{rt("Et [[blue:søkeproblem]] finner en løsning. Beslutningsproblemet spør bare om en løsning finnes. Sammenhengen mellom input og løsning kalles [[blue:vitnerelasjonen]].")}</p>
+            <p>{rt("Et [[blue:søkeproblem]] finner en løsning. Beslutningsproblemet spør bare om en løsning finnes.")}</p>
             <N13TypesFig />
             <h3>Optimering og terskling (M10)</h3>
             <div className="rule"><b>Terskling fra optimering:</b> {rt("løs optimeringsproblemet, og sjekk om den beste løsningen er god nok.")}</div>
-            <div className="rule"><b>Optimering fra terskling:</b> {rt("prøv flere terskler med binærsøk. Det gir $O(\\lg(U-L+1))$ spørsmål.")}</div>
-            <N13TersklingSim />
+            <div className="rule"><b>Optimering fra terskling:</b> {rt("prøv flere terskler med binærsøk.")}</div>
+            <DetaljertReduksjon>
+              <N13TersklingSim />
+            </DetaljertReduksjon>
             <div className="warn"><b>Snubletråd:</b> {rt("NP-kompletthet gjelder beslutningsproblemer. For et optimeringsproblem bruker vi tersklingsproblemet.")}</div>
             <h3>Søk og beslutning (M11)</h3>
             <ol className="plain">
               <li>{rt("[[blue:Beslutning ≤ søk]]: et søkeprogram løser beslutningsproblemet direkte.")}</li>
-              <li>{rt("[[blue:Søk ≤ beslutning]]: bygg løsningen ett valg om gangen. For hvert valg spør vi beslutningsproblemet: kan den delvise løsningen fullføres? Behold valget hvis svaret er ja, og prøv et annet hvis svaret er nei.")}</li>
+              <li>{rt("[[blue:Søk ≤ beslutning]]: bygg løsningen ett valg om gangen, og spør beslutningsproblemet om den delvise løsningen kan fullføres.")}</li>
             </ol>
-            <p>{rt("Det er polynomisk mange valg, så søk er ikke vanskeligere enn beslutning.")}</p>
-            <div className="rule"><b>Levin-reduksjon:</b> {rt("et par av funksjoner $(f, g)$: $f$ oversetter instansen, og $g$ oversetter løsningen tilbake. Det brukes for søkeproblemer.")}</div>
-            <h3>Optimering, beslutning og klikk</h3>
+            <h3>Optimering og klikk</h3>
             <div className="rule"><b>MAX-CLIQUE</b> {rt("(finn den største klikken) er et [[amber:optimeringsproblem]]. CLIQUE (finnes det en klikk med minst $k$ noder?) er [[pink:beslutningsproblemet]].")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("MAX-CLIQUE er NP-hardt, men det er ikke et språk, så det ligger ikke i NP. NP-hard betyr ikke at problemet er i NP.")}</div>
             <ExamSection ids={["ov13-6", "ov13-16", "ov13-17"]} title="Øving 13: optimering, terskling og søk" />
             <div className="rule"><b>Huskeregel:</b> {rt("søk, beslutning og optimering er like vanskelige for NP-komplette problemer. Vi må være presise om hva vi påstår.")}</div>
           </div>
@@ -362,19 +364,20 @@ export const LECTURE13 = {
         return (
           <div className="n13">
             <N13Style />
-            <p>{rt("Det første NP-komplette problemet må vises direkte, uten reduksjon fra et annet NP-komplett problem. Det er [[pink:CIRCUIT-SAT]]: kan en krets gi utgang $1$ for en riktig valg av innverdier?")}</p>
+            <p>{rt("[[pink:CIRCUIT-SAT]] er det første problemet som vises NP-komplett, direkte. Spørsmålet er om en krets kan gi utgang $1$ for en riktig valg av innverdier.")}</p>
             <N13CircuitFig />
-            <div className="rule"><b>CIRCUIT-SAT:</b> {rt("instans: en krets med logiske porter og én utgang. Spørsmål: finnes innverdier som gir utgang $1$? Sertifikatet er innverdiene, og vi simulerer kretsen port for port.")}</div>
+            <div className="rule"><b>CIRCUIT-SAT:</b> {rt("instans: en krets med logiske porter og én utgang. Spørsmål: finnes innverdier som gir utgang $1$? Sertifikatet er innverdiene.")}</div>
             <h3>Cook-Levin: idéen (M12)</h3>
             <ol className="plain">
-              <li>{rt("CIRCUIT-SAT er i NP. Sertifikatet er innverdiene, og kretsen evalueres i polynomisk tid.")}</li>
-              <li>{rt("For et vilkårlig språk $L$ i NP finnes en polynomisk verifikator $A$. Vi bygger en krets som simulerer $A(x, y)$, der $x$ er innbakt som konstanter, og $y$ er frie innverdier.")}</li>
-              <li>{rt("Kretsen gir $1$ ⇔ det finnes $y$ med $A(x, y) = 1$ ⇔ $x \\in L$. Kretsen blir polynomisk stor, fordi maskinen gjør polynomisk mange steg.")}</li>
+              <li>{rt("CIRCUIT-SAT er i NP: vi sjekker sertifikatet ved å regne ut kretsen.")}</li>
+              <li>{rt("For et vilkårlig språk $L$ i NP finnes en polynomisk sjekk $A$. Vi bygger en krets som gjør det samme, med $x$ innbakt og $y$ som frie innverdier.")}</li>
+              <li>{rt("Kretsen gir $1$ akkurat når $x \\in L$.")}</li>
             </ol>
-            <N13CookFig />
+            <DetaljertReduksjon>
+              <N13CookFig />
+            </DetaljertReduksjon>
             <div className="rule"><b>Konsekvens:</b> {rt("[[pink:CIRCUIT-SAT]] er NP-hard. Siden det også er i NP, er det NP-komplett.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("alle senere NP-kompletthetsbevis bygger på en reduksjon fra et kjent NP-komplett problem, ikke på denne simuleringen.")}</div>
-            <div className="rule"><b>Pensum:</b> {rt("du må forstå ideen, ikke alle detaljene i beviset. Maskinmodellen og konfigurasjonene trenger du ikke kunne utenat.")}</div>
+            <div className="rule"><b>Pensum:</b> {rt("du må forstå ideen, ikke alle detaljene i beviset.")}</div>
           </div>
         );
       }
@@ -395,18 +398,14 @@ export const LECTURE13 = {
             </ul>
             <h3>Dette bør du forstå</h3>
             <ul className="plain">
-              <li>{rt("Hvorfor reduksjonen går den veien den gjør, og hvorfor det ikke er omvendt.")}</li>
+              <li>{rt("Hvorfor reduksjonen går den veien den gjør.")}</li>
               <li>{rt("Hvorfor $P \\subseteq NP$ og $P \\subseteq co\\text{-}NP$.")}</li>
               <li>{rt("Ideen bak Cook-Levin: alt i NP kan simuleres av en krets, og CIRCUIT-SAT er NP-komplett.")}</li>
-              <li>{rt("Hvorfor terskling og binærsøk gir reduksjon begge veier mellom optimering og beslutning.")}</li>
             </ul>
             <h3>Dette holder det å kjenne til</h3>
             <ul className="plain">
               <li>{rt("$P = NP$ og $P \\neq NP$ er åpne. Den konvensjonelle hypotesen er $P \\neq NP$.")}</li>
-              <li>{rt("Det finnes NP-mellomproblemer hvis $P \\neq NP$, men ingen konkret eksempel er kjent.")}</li>
               <li>{rt("Karp-reduksjoner kan ikke gå til det tomme språket eller til $\\Sigma^*$.")}</li>
-              <li>{rt("Søkeproblemer kan være FNP-komplette via Levin-reduksjoner. Vi bruker bare «NP-komplett» i kurset.")}</li>
-              <li>{rt("Faktorisering: den enkle beslutningsversjonen sier ingenting om hardhet. Tersklingsversjonen er ikke kjent å være NP-komplett.")}</li>
             </ul>
             <h3>Eksamensfeller</h3>
             <ul className="plain">
@@ -414,9 +413,8 @@ export const LECTURE13 = {
               <li><b>Input:</b> {rt("$n \\cdot W$ er ikke polynomisk. Tall må måles i bits.")}</li>
               <li><b>NP:</b> {rt("NP betyr å sjekke ja-svar raskt, ikke å finne dem raskt.")}</li>
               <li><b>NP-hard:</b> {rt("NP-hard betyr ikke at problemet er i NP.")}</li>
-              <li><b>P = NP:</b> {rt("dette er åpent. Ikke bruk det som om det var bevist.")}</li>
             </ul>
-            <p className="small muted">{rt("Øving 13: kortene ligger under temaene 1–4. Spørsmål 1 (refleksjon), 8 (kode), 10 og 11 (trening), 13 (formelt språk, dekket i tema 2), 22 (alle riktige) og 23–24 (trening) har ikke kort.")}</p>
+            <p className="small muted">{rt("Øving 13: kortene ligger under temaene 1–4. Spørsmål 1, 8, 10, 11, 13, 22 og 23–24 har ikke kort.")}</p>
           </div>
         );
       }
