@@ -4,7 +4,7 @@ import "./FlashcardDrill.css";
 import { useRef, useState, type KeyboardEvent } from "react";
 
 import { useFlashcardRating } from "../../../hooks/useFlashcardRating";
-import { cardsOfUnit, choicesFor, gradeCardAnswer, type DrillMode, type DrillUnit } from "../../../services/study/flashcardDrill";
+import { choicesFor, gradeCardAnswer, unitsToRepeat, type DrillMode, type DrillUnit } from "../../../services/study/flashcardDrill";
 import type { FlashcardLevel, FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import { type GradeResult } from "../../../services/study/runtimeAnswerGrading";
@@ -20,13 +20,17 @@ type UnitProps = {
   unit: DrillUnit<DatabaseFlashcard>;
   mode: DrillMode;
   progress: Map<string, FlashcardProgress>;
+  isSaving: boolean;
   isLast: boolean;
-  onAnswer: (cardId: string, level: FlashcardLevel) => void;
+  /** An automatically checked answer. It never changes the mastery level. */
+  onGraded: (cardId: string, correct: boolean) => void;
+  /** The learner's own mastery rating. */
+  onRate: (cardId: string, level: FlashcardLevel) => void;
   onNext: () => void;
 };
 
 /** One algorithm with all its running times, or one theory question. Remounted for every unit. */
-const DrillUnitCard = ({ unit, mode, progress, isLast, onAnswer, onNext }: UnitProps) => {
+const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRate, onNext }: UnitProps) => {
   const items = unit.kind === "runtime" ? unit.items : [{ label: "", card: unit.card }];
   const [choices] = useState(() => items.map(({ card }) => (mode === "flip" ? [] : choicesFor(card))));
   // Theory keeps answer choices when typing is chosen. Cards without choices are flipped.
@@ -47,7 +51,7 @@ const DrillUnitCard = ({ unit, mode, progress, isLast, onAnswer, onNext }: UnitP
   const check = () => {
     const results = items.map(({ card }, index) => gradeCardAnswer(typed[index], card));
     setGrades(results);
-    results.forEach((result, index) => onAnswer(items[index].card.id, result.correct ? "green" : "red"));
+    results.forEach((result, index) => onGraded(items[index].card.id, result.correct));
   };
 
   // Enter moves to the next empty field, and checks when every field is filled.
@@ -62,7 +66,7 @@ const DrillUnitCard = ({ unit, mode, progress, isLast, onAnswer, onNext }: UnitP
 
   const pick = (index: number, option: string) => {
     setPicked((current) => ({ ...current, [index]: option }));
-    onAnswer(items[index].card.id, option === items[index].card.answer ? "green" : "red");
+    onGraded(items[index].card.id, option === items[index].card.answer);
   };
 
   return (
@@ -131,15 +135,16 @@ const DrillUnitCard = ({ unit, mode, progress, isLast, onAnswer, onNext }: UnitP
               </div>
             )}
 
-            {showResult && kinds[index] === "flip" && (
-              <div className="flashcard-rating" role="group" aria-label="Hvor godt kan du dette?">
+            {showResult && (
+              <div className="flashcard-rating" role="group" aria-label={label ? `Hvor godt kan du ${label}?` : "Hvor godt kan du dette?"}>
                 {ratings.map(([level, text]) => (
                   <button
                     key={level}
                     type="button"
                     aria-pressed={progress.get(card.id)?.level === level}
                     className={`flashcard-rating-button flashcard-rating-${level} ${progress.get(card.id)?.level === level ? "flashcard-rating-current" : ""}`}
-                    onClick={() => onAnswer(card.id, level)}
+                    disabled={isSaving}
+                    onClick={() => onRate(card.id, level)}
                   >
                     {text}
                   </button>
@@ -184,21 +189,24 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
   const [queue, setQueue] = useState(units);
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
-  const [results, setResults] = useState<Map<string, FlashcardLevel>>(() => new Map());
-  const { rate, errorMessage } = useFlashcardRating(progress, onProgressChange);
+  const [graded, setGraded] = useState<Map<string, boolean>>(() => new Map());
+  const [rated, setRated] = useState<Set<string>>(() => new Set());
+  const { rate, isSaving, errorMessage } = useFlashcardRating(progress, onProgressChange);
 
   const unit = queue[index];
-  const levels = [...results.values()];
-  const correct = levels.filter((level) => level === "green").length;
-  const wrong = levels.length - correct;
-  const toRepeat = queue.filter((entry) =>
-    cardsOfUnit(entry).some((card) => results.has(card.id) && results.get(card.id) !== "green"),
-  );
+  // Flipped cards are not checked, so there is no score to show for them.
+  const hasScore = mode !== "flip";
+  const correct = [...graded.values()].filter(Boolean).length;
+  const wrong = graded.size - correct;
+  const toRepeat = unitsToRepeat(queue, graded, rated, (cardId) => progress.get(cardId)?.level);
 
-  const answer = (cardId: string, level: FlashcardLevel) => {
-    setResults((current) => new Map(current).set(cardId, level));
-    // The rating hook clears a rating that is chosen again, so only changes are saved.
-    if (progress.get(cardId)?.level !== level) void rate(cardId, level);
+  const recordGrade = (cardId: string, isCorrect: boolean) => {
+    setGraded((current) => new Map(current).set(cardId, isCorrect));
+  };
+
+  const rateCard = (cardId: string, level: FlashcardLevel) => {
+    setRated((current) => new Set(current).add(cardId));
+    void rate(cardId, level);
   };
 
   const next = () => {
@@ -208,7 +216,8 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
 
   const repeatWrong = () => {
     setQueue(toRepeat);
-    setResults(new Map());
+    setGraded(new Map());
+    setRated(new Set());
     setIndex(0);
     setRound((current) => current + 1);
   };
@@ -223,8 +232,13 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
           <h1>{title}</h1>
         </div>
         <span className="flashcard-practice-progress">
-          {Math.min(index + 1, queue.length)} av {queue.length} · <span className="drill-score-correct">✓ {correct}</span>{" "}
-          <span className="drill-score-wrong">✗ {wrong}</span>
+          {Math.min(index + 1, queue.length)} av {queue.length}
+          {hasScore && (
+            <>
+              {" · "}<span className="drill-score-correct">✓ {correct}</span>{" "}
+              <span className="drill-score-wrong">✗ {wrong}</span>
+            </>
+          )}
         </span>
       </div>
 
@@ -240,18 +254,20 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
           unit={unit}
           mode={mode}
           progress={progress}
+          isSaving={isSaving}
           isLast={index === queue.length - 1}
-          onAnswer={answer}
+          onGraded={recordGrade}
+          onRate={rateCard}
           onNext={next}
         />
       ) : (
         <section className="drill-card drill-summary">
           <h2>Ferdig!</h2>
-          <p>{correct} riktige og {wrong} feil.</p>
+          {hasScore && <p>{correct} riktige og {wrong} feil.</p>}
           <div className="drill-actions">
             {toRepeat.length > 0 && (
               <button type="button" className="flashcard-primary-button" autoFocus onClick={repeatWrong}>
-                Øv på feilene ({toRepeat.length})
+                {hasScore ? "Øv på feilene" : "Øv på de usikre"} ({toRepeat.length})
               </button>
             )}
             <button type="button" className="flashcard-secondary-button" onClick={onExit}>Til oversikten</button>
