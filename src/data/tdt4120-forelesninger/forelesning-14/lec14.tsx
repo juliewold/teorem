@@ -1125,18 +1125,35 @@ function N14Kant(p, q, r) {
 }
 
 // ---------- Kapitlene ----------
+// Sammenleggbar blokk for det som ikke er nødvendig i standardvisningen.
+const DETALJERT_STIL14 = { margin: "12px 0", border: "1px solid var(--line)", borderRadius: 12, padding: "8px 12px", background: "var(--surface)" };
+function DetaljertReduksjon14({ children }) {
+  return (
+    <details style={DETALJERT_STIL14}>
+      <summary style={{ cursor: "pointer", fontWeight: 800 }}>Vis detaljert reduksjon</summary>
+      <div style={{ marginTop: 8 }}>{children}</div>
+    </details>
+  );
+}
+
 export const LECTURE14 = {
   no: "14", title: "NP-komplette problemer (ordinært eksamenspensum)", themes: [
     {
       id: 1, title: "CIRCUIT-SAT", C: function T14t1() {
         return (
           <div>
-            <p>{rt("Forelesning 13 viste at CIRCUIT-SAT er NP-komplett. Alle problemene i denne forelesningen viser vi NP-komplette på samme måte: vi reduserer fra et problem vi allerede vet er NP-komplett. Da trenger vi bare én reduksjon per problem.")}</p>
-            <h3>Oppskriften</h3>
-            <N14MethodStepper />
-            <div className="rule"><b>Retningen:</b> {rt("$L' \\leq_P L$: pilen går fra det kjente $L'$ til det nye $L$. Derfor viser vi at $L$ er NP-hard.")}</div>
+            <p>{rt("Forelesning 13 viste at CIRCUIT-SAT er NP-komplett. Resten av problemene viser vi NP-komplette ved å redusere fra et problem vi allerede vet er NP-komplett.")}</p>
+            <h3>Oppskriften (N1, N6)</h3>
+            <ol className="plain">
+              <li>{rt("Vis at $L$ er i NP: et sertifikat kan sjekkes raskt.")}</li>
+              <li>{rt("Velg et kjent NP-komplett problem $L'$.")}</li>
+              <li>{rt("Lag en funksjon $f$ som gjør en instans av $L'$ til en instans av $L$ i polynomisk tid.")}</li>
+              <li>{rt("Vis at svaret bevares begge veier: $x \\in L'$ ⇔ $f(x) \\in L$.")}</li>
+            </ol>
+            <N14MetodeFig step={5} />
+            <div className="rule"><b>Retningen:</b> {rt("pilen går fra det kjente $L'$ til det nye $L$. Derfor viser vi at $L$ er NP-hard.")}</div>
             <div className="warn"><b>Snubletråd:</b> {rt("å redusere fra det nye problemet til et kjent problem sier ingenting om hardheten til det nye.")}</div>
-            <h3>Oversikt over problemene</h3>
+            <h3>Oversikt over problemene (N2)</h3>
             <N14Table head={["Problem", "Input", "Spørsmål", "Ja når", "Kjenn igjen på eksamen"]} rows={[
               ["[[pink:CIRCUIT-SAT]]", "krets med porter og én utgang", "kan utgangen bli $1$?", "det finnes innverdier som gir $1$", "«krets», «porter», «utgang»"],
               ["[[pink:SAT]]", "logisk formel $\\varphi$", "finnes en tilordning som gjør $\\varphi$ sann?", "en tilordning gjør $\\varphi$ sann", "formel med $\\wedge$, $\\vee$, $\\neg$"],
@@ -1149,9 +1166,8 @@ export const LECTURE14 = {
               ["[[orange:Binært ryggsekkproblem]] (N4)", "gjenstander med verdi og vekt, kapasitet $W$ og mål $k$", "finnes et valg med vekt $\\leq W$ og verdi $\\geq k$?", "et valg oppfyller begge", "«ryggsekk», «kapasitet»"],
               ["[[orange:Lengste enkle vei]] (N5)", "graf $G$, to noder og $k$", "finnes en enkel sti med minst $k$ kanter?", "en slik sti finnes", "«enkel sti», «lengste»"]
             ]} />
-            <div className="rule"><b>Beslutning:</b> {rt("reduksjoner gjelder ja/nei-spørsmål. Optimering, for eksempel «finn den største klikken», bruker vi beslutningsversjonen: «finnes en klikk med minst $k$ noder?».")}</div>
+            <div className="rule"><b>Beslutning:</b> {rt("reduksjoner gjelder ja/nei-spørsmål. Optimering, for eksempel «finn den største klikken», bruker vi beslutningsversjonen.")}</div>
             <h3>Reduksjonskartet</h3>
-            <p className="small muted">{rt("Hver pil er én reduksjon fra det kjente problemet til det nye. Tallene er lysarkene.")}</p>
             <N14ChainFig />
             <ExamSection ids={["e23a-18"]} title="Eksamensoppgave: input til kretsen i Cook-Levin" />
           </div>
@@ -1162,20 +1178,21 @@ export const LECTURE14 = {
       id: 2, title: "SAT", C: function T14t2() {
         return (
           <div>
-            <p>{rt("Vi reduserer fra CIRCUIT-SAT til SAT. Pilen går fra kretsen til formelen.")}</p>
-            <div className="rule"><b>SAT:</b> {rt("instans: en logisk formel $\\varphi$. Spørsmål: finnes det en tilordning der $\\varphi$ er sann? Sertifikatet er tilordningen.")}</div>
-            <h3>Symbolene</h3>
-            <p className="small muted">{rt("$\\wedge$ er OG, $\\vee$ er ELLER, og $\\neg$ er IKKE.")}</p>
-            <N14LogicFig />
-            <h3>Reduksjon: CIRCUIT-SAT ≤ SAT</h3>
-            <N14CircuitStepper />
-            <N14Red navn="Hovedidéen" labels={["Idé", "Formel", "Ja ⇔ ja", "Tid og NP"]} rows={[
-              "Én variabel per port, og én liten likhet per port, for eksempel $x_5 \\leftrightarrow (x_1 \\vee x_2)$.",
-              "$\\varphi$ er konjunksjonen av alle likhetene, og leddet $x_{10}$.",
-              "Innverdiene bestemmer alle portene. Kretsen gir 1 ⇔ $\\varphi$ er sann.",
-              "Størrelsen er lineær i antall porter. SAT er NP-komplett: i NP, fordi tilordningen er et sertifikat, og CIRCUIT-SAT reduserer til det."
-            ]} />
+            <div className="rule"><b>SAT:</b> {rt("instans: en logisk formel $\\varphi$. Spørsmål: finnes en tilordning der $\\varphi$ er sann? Sertifikatet er tilordningen.")}</div>
+            <h3>CIRCUIT-SAT ≤ SAT</h3>
+            <p>{rt("Hver port i kretsen får en variabel, og hver port gir en liten likhet. Alle likhetene sammen, og at utgangen er $1$, blir formelen. Den er sann nøyaktig når kretsen gir $1$.")}</p>
+            <N14CircuitFig step={8} />
             <div className="warn"><b>Snubletråd:</b> {rt("ikke skriv ut kretsen som et uttrykk ved å kopiere deluttrykk. En port som brukes flere ganger, blir da kopiert eksponentielt. Gi heller hver port en variabel.")}</div>
+            <DetaljertReduksjon14>
+              <N14LogicFig />
+              <N14CircuitStepper />
+              <N14Red navn="Hovedidéen" labels={["Idé", "Formel", "Ja ⇔ ja", "Tid og NP"]} rows={[
+                "Én variabel per port, og én liten likhet per port, for eksempel $x_5 \\leftrightarrow (x_1 \\vee x_2)$.",
+                "$\\varphi$ er konjunksjonen av alle likhetene, og leddet $x_{10}$.",
+                "Innverdiene bestemmer alle portene. Kretsen gir 1 ⇔ $\\varphi$ er sann.",
+                "Størrelsen er lineær i antall porter. SAT er NP-komplett: i NP, fordi tilordningen er et sertifikat, og CIRCUIT-SAT reduserer til det."
+              ]} />
+            </DetaljertReduksjon14>
           </div>
         );
       }
@@ -1184,20 +1201,22 @@ export const LECTURE14 = {
       id: 3, title: "3-CNF-SAT", C: function T14t3() {
         return (
           <div>
-            <h3>CNF og 3-CNF</h3>
-            <N14ThreeCnfFig />
             <div className="rule"><b>Ledd:</b> {rt("en ELLER-sammenheng av literaler, for eksempel $x \\vee \\neg y \\vee z$. En literal er en variabel eller dens negasjon.")}</div>
-            <div className="rule"><b>CNF:</b> {rt("en konjunksjon av ledd. Leddene er koblet med OG.")}</div>
-            <div className="rule"><b>3-CNF-SAT:</b> {rt("instans: en formel der hvert ledd har tre literaler. Spørsmål: kan den være sann? Sertifikatet er tilordningen.")}</div>
-            <h3>Reduksjon: SAT ≤ 3-CNF-SAT</h3>
-            <N14SatStepper />
-            <N14Red navn="Hovedidéen" labels={["Idé", "Formel", "Ja ⇔ ja", "Tid og NP"]} rows={[
-              "En ny variabel for hver delformel, og en likhet «variabel ⇔ delformel». Hver likhet gjøres om til ledd med en sannhetstabell.",
-              "Ledd med færre enn tre literaler fylles ut med hjelpevariabler: $(a \\vee b)$ blir $(a \\vee b \\vee p) \\wedge (a \\vee b \\vee \\neg p)$.",
-              "Hjelpevariablene er bestemt av $x$-verdiene, så $\\varphi$ er sann ⇔ $\\varphi'$ er sann.",
-              "Hver delformel gir et konstant antall ledd, så størrelsen er polynomisk. 3-CNF-SAT er NP-komplett: i NP, og SAT reduserer til det."
-            ]} />
-            <div className="warn"><b>Snubletråd:</b> {rt("sannhetstabell på hele formelen gir eksponentiell størrelse. Bruk den bare for én likhet om gangen, med høyst tre variabler.")}</div>
+            <div className="rule"><b>3-CNF:</b> {rt("en konjunksjon (OG) av ledd der hvert ledd har tre literaler.")}</div>
+            <div className="rule"><b>3-CNF-SAT:</b> {rt("instans: en formel på 3-CNF-form. Spørsmål: kan den være sann? Sertifikatet er tilordningen.")}</div>
+            <h3>SAT ≤ 3-CNF-SAT</h3>
+            <p>{rt("Hver delformel får en ny variabel, og korte ledd fylles ut med hjelpevariabler. Hjelpevariablene er bestemt av $x$-verdiene, så den nye formelen er sann nøyaktig når den gamle er sann.")}</p>
+            <N14SatTreeFig step={4} />
+            <DetaljertReduksjon14>
+              <N14ThreeCnfFig />
+              <N14SatStepper />
+              <N14Red navn="Hovedidéen" labels={["Idé", "Formel", "Ja ⇔ ja", "Tid og NP"]} rows={[
+                "En ny variabel for hver delformel, og en likhet «variabel ⇔ delformel». Hver likhet gjøres om til ledd med en sannhetstabell.",
+                "Ledd med færre enn tre literaler fylles ut med hjelpevariabler: $(a \\vee b)$ blir $(a \\vee b \\vee p) \\wedge (a \\vee b \\vee \\neg p)$.",
+                "Hjelpevariablene er bestemt av $x$-verdiene, så $\\varphi$ er sann ⇔ $\\varphi'$ er sann.",
+                "Hver delformel gir et konstant antall ledd, så størrelsen er polynomisk. 3-CNF-SAT er NP-komplett: i NP, og SAT reduserer til det."
+              ]} />
+            </DetaljertReduksjon14>
           </div>
         );
       }
@@ -1206,18 +1225,21 @@ export const LECTURE14 = {
       id: 4, title: "CLIQUE", C: function T14t4() {
         return (
           <div>
-            <h3>Et konkret eksempel først</h3>
-            <N14CliqueVcFig mode="G" />
-            <p className="small muted">{rt("Klikken {1, 2, 4, 5} er markert i [[green:grønt]]. Alle de 6 parene er kanter i G, så den er en 4-klikk.")}</p>
             <div className="rule"><b>CLIQUE:</b> {rt("instans: en urettet graf $G$ og et heltall $k$. Spørsmål: finnes en klikk med $k$ noder? En klikk er noder der alle parene er kanter.")}</div>
-            <h3>Reduksjon: 3-CNF-SAT ≤ CLIQUE</h3>
-            <N14CliqueStepper />
-            <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
-              "Én node per literal. Kant mellom literaler i ulike ledd, unntatt motsatte literaler. Mål $k$ er antall ledd.",
-              "Ja ⇒: en tilordning gir én sann literal per ledd, og de er ikke motsatte, så de danner en klikk. Ja ⇐: en klikk gir én literal per ledd, og de kan settes sanne samtidig.",
-              "Høyst $\\binom{3k}{2}$ kanter, altså polynomisk. CLIQUE er NP-komplett: i NP, og 3-CNF-SAT reduserer til det."
-            ]} />
+            <p className="small muted">{rt("Eksempel: klikken {1, 2, 4, 5} er [[green:grønn]], og alle de 6 parene er kanter.")}</p>
+            <N14CliqueVcFig mode="G" />
+            <h3>3-CNF-SAT ≤ CLIQUE</h3>
+            <p>{rt("Én node per literal. Vi kobler to literaler hvis de er i ulike ledd og ikke er motsatte. En klikk med én literal per ledd er da en tilordning der alle leddene er sanne.")}</p>
+            <N14CliqueFig step={5} />
             <div className="warn"><b>Snubletråd:</b> {rt("kanter mellom motsatte literaler, som $x_1$ og $\\neg x_1$, må fjernes. Ellers kan en klikk velge begge.")}</div>
+            <DetaljertReduksjon14>
+              <N14CliqueStepper />
+              <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
+                "Én node per literal. Kant mellom literaler i ulike ledd, unntatt motsatte literaler. Mål $k$ er antall ledd.",
+                "Ja ⇒: en tilordning gir én sann literal per ledd, og de er ikke motsatte, så de danner en klikk. Ja ⇐: en klikk gir én literal per ledd, og de kan settes sanne samtidig.",
+                "Høyst $\\binom{3k}{2}$ kanter, altså polynomisk. CLIQUE er NP-komplett: i NP, og 3-CNF-SAT reduserer til det."
+              ]} />
+            </DetaljertReduksjon14>
           </div>
         );
       }
@@ -1226,18 +1248,20 @@ export const LECTURE14 = {
       id: 5, title: "VERTEX-COVER", C: function T14t5() {
         return (
           <div>
-            <h3>Nodedekke og uavhengig mengde</h3>
-            <div className="rule"><b>Nodedekke:</b> {rt("en mengde noder der hver kant har minst ett endepunkt i mengden.")}</div>
-            <div className="rule"><b>Uavhengig mengde:</b> {rt("en mengde noder der det ikke er kanter mellom to av dem. Komplementet av et nodedekke er en uavhengig mengde.")}</div>
+            <div className="rule"><b>Nodedekke:</b> {rt("en mengde noder der hver kant har minst ett endepunkt i mengden. Komplementet er en uavhengig mengde.")}</div>
             <div className="rule"><b>VERTEX-COVER:</b> {rt("instans: en urettet graf $G$ og et heltall $k$. Spørsmål: finnes et nodedekke med $k$ noder?")}</div>
-            <h3>Reduksjon: CLIQUE ≤ VERTEX-COVER</h3>
-            <N14VcStepper />
-            <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
-              "Komplementgrafen $\\bar{G}$: der $G$ har en kant, har $\\bar{G}$ ingen, og omvendt. Mål $k' = |V| - k$.",
-              "Ja ⇒: en klikk i $G$ er uavhengig i $\\bar{G}$, og resten av nodene dekker alle kantene i $\\bar{G}$. Ja ⇐: et nodedekke med høyst $|V| - k$ noder i $\\bar{G}$ gir minst $k$ noder utenfor dekket. De er uavhengige i $\\bar{G}$, så parvis naboer i $G$.",
-              "Komplementet bygges på $O(|V|^2)$ tid. VERTEX-COVER er NP-komplett: i NP, og CLIQUE reduserer til det."
-            ]} />
+            <h3>CLIQUE ≤ VERTEX-COVER</h3>
+            <p>{rt("Vi lager komplementgrafen $\\bar{G}$: der $G$ har en kant, har $\\bar{G}$ ingen, og omvendt. En klikk i $G$ blir en uavhengig mengde i $\\bar{G}$, og resten av nodene blir et nodedekke.")}</p>
+            <N14VcFig step={3} />
             <div className="warn"><b>Snubletråd:</b> {rt("riktig mål er $k' = |V| - k$, ikke $k$. Ellers blir reduksjonen feil.")}</div>
+            <DetaljertReduksjon14>
+              <N14VcStepper />
+              <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
+                "Komplementgrafen $\\bar{G}$: der $G$ har en kant, har $\\bar{G}$ ingen, og omvendt. Mål $k' = |V| - k$.",
+                "Ja ⇒: en klikk i $G$ er uavhengig i $\\bar{G}$, og resten av nodene dekker alle kantene i $\\bar{G}$. Ja ⇐: et nodedekke med høyst $|V| - k$ noder i $\\bar{G}$ gir minst $k$ noder utenfor dekket. De er uavhengige i $\\bar{G}$, så parvis naboer i $G$.",
+                "Komplementet bygges på $O(|V|^2)$ tid. VERTEX-COVER er NP-komplett: i NP, og CLIQUE reduserer til det."
+              ]} />
+            </DetaljertReduksjon14>
             <ExamSection title="Eksamensoppgaver: nodedekke og dominerende mengde" ids={["e24a-11", "e16d-20", "e23a-20"]} />
           </div>
         );
@@ -1247,23 +1271,28 @@ export const LECTURE14 = {
       id: 6, title: "HAM-CYCLE", C: function T14t6() {
         return (
           <div>
-            <h3>Sykel, sti og Hamilton-sykel</h3>
-            <p className="small muted">{rt("En hamiltonsykel besøker hver node én gang og kommer tilbake til start. En hamiltonsti stopper uten å komme tilbake.")}</p>
+            <div className="rule"><b>HAM-CYCLE:</b> {rt("instans: en urettet graf. Spørsmål: finnes en sykel som besøker hver node nøyaktig én gang? Sertifikatet er rekkefølgen av nodene.")}</div>
             <N14CycleCompareFig />
-            <div className="rule"><b>HAM-CYCLE:</b> {rt("instans: en urettet graf. Spørsmål: finnes en sykel som besøker hver node nøyaktig én gang? Sertifikatet er rekkefølgen av nodene, og den sjekkes raskt.")}</div>
-            <h3>Reduksjon: VERTEX-COVER ≤ HAM-CYCLE</h3>
-            <N14VcHamStepper />
-            <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
-              "Hver kant i $G$ blir en liten «bom» som sykelen må gå gjennom. Hver node får en liste over bommene til kantene ut av noden. Selektorene 1 og 2 sørger for at sykelen besøker akkurat $k$ lister.",
-              "Ja ⇒: et nodedekke med $k$ noder gir en sykel som besøker listene til de valgte nodene. Ja ⇐: en hamiltonsykel velger $k$ lister, og de valgte nodene er et nodedekke.",
-              "Størrelsen er lineær i $G$. HAM-CYCLE er NP-komplett. Den fulle konstruksjonen (12 noder per kant) står i CLRS 34.5.3, og den trenger vi ikke kunne utenat."
-            ]} />
-            <h3>Videre: lengste enkle vei (N5)</h3>
-            <N14Red navn="HAM-CYCLE ≤ LONG-PATH" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
-              "Kopier node 1 til 1′ med samme naboer, og spør etter en enkel sti fra 1 til 1′ med $k = n$ kanter.",
-              "En hamiltonsykel i $G$ gir en sti med $n$ kanter. Omvendt: stien besøker alle de $n$ nodene én gang, og siste kant går til en nabo av 1, så sykelen lukkes.",
-              "Én ekstra node og en kopi av kantene. LONG-PATH er NP-hard (N5), og i NP, så den er NP-komplett."
-            ]} />
+            <h3>VERTEX-COVER ≤ HAM-CYCLE</h3>
+            <p>{rt("Hver kant i $G$ blir en liten «bom» som sykelen må gå gjennom. Sykelen må velge nøyaktig $k$ av nodenes lister, og det er dette som tilsvarer et nodedekke med $k$ noder.")}</p>
+            <N14WidgetFig step={3} />
+            <DetaljertReduksjon14>
+              <N14VcHamStepper />
+              <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
+                "En widget per kant, med tre måter å gå gjennom den. En nabeliste per node, og selektorer 1 og 2 som gjør at sykelen velger akkurat $k$ lister.",
+                "Ja ⇒: et nodedekke med $k$ noder gir en sykel som besøker listene til de valgte nodene. Ja ⇐: en hamiltonsykel velger $k$ lister, og de valgte nodene er et nodedekke.",
+                "Størrelsen er lineær i $G$. HAM-CYCLE er NP-komplett. Den fulle konstruksjonen (12 noder per kant) står i CLRS 34.5.3, og den trenger vi ikke kunne utenat."
+              ]} />
+            </DetaljertReduksjon14>
+            <h3>Lengste enkle vei er NP-hard (N5)</h3>
+            <p>{rt("Vi kopierer node 1 til en ny node $1'$ med samme naboer, og spør om det finnes en enkel sti fra $1$ til $1'$ med $n$ kanter. En hamiltonsykel gir en slik sti, og omvendt.")}</p>
+            <DetaljertReduksjon14>
+              <N14Red navn="HAM-CYCLE ≤ LONG-PATH" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
+                "Kopier node 1 til 1′ med samme naboer, og spør etter en enkel sti fra 1 til 1′ med $k = n$ kanter.",
+                "En hamiltonsykel i $G$ gir en sti med $n$ kanter. Omvendt: stien besøker alle de $n$ nodene én gang, og siste kant går til en nabo av 1, så sykelen lukkes.",
+                "Én ekstra node og en kopi av kantene. LONG-PATH er NP-hard (N5), og i NP, så den er NP-komplett."
+              ]} />
+            </DetaljertReduksjon14>
             <ExamSection title="Eksamensoppgaver: HAM-CYCLE og lengste enkle vei" ids={["e23a-8", "e26a-20", "e24a-8"]} />
           </div>
         );
@@ -1273,16 +1302,19 @@ export const LECTURE14 = {
       id: 7, title: "TSP", C: function T14t7() {
         return (
           <div>
-            <h3>Rundtur med kostnad</h3>
-            <div className="rule"><b>TSP:</b> {rt("instans: en komplett graf med heltallige kantkostnader og et tall $k$. Spørsmål: finnes en rundtur som besøker hver node én gang og har total kostnad $\\leq k$? Sertifikatet er rekkefølgen, og kostnaden summeres raskt.")}</div>
-            <h3>Reduksjon: HAM-CYCLE ≤ TSP</h3>
-            <N14TspStepper />
-            <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
-              "Komplett graf på nodene. Kanter i $G$ får kostnad $0$, og de andre parene får kostnad $1$. Mål $k = 0$.",
-              "Ja ⇒: hamiltonsykelen i $G$ gir en rundtur med kostnad 0. Ja ⇐: en rundtur med kostnad 0 bruker bare kanter i $G$, og besøker hver node én gang.",
-              "Polynomisk mange kanter. TSP er NP-komplett: i NP, og HAM-CYCLE reduserer til det."
-            ]} />
+            <div className="rule"><b>TSP:</b> {rt("instans: en komplett graf med heltallige kantkostnader og et tall $k$. Spørsmål: finnes en rundtur som besøker hver node én gang og har total kostnad $\\leq k$?")}</div>
+            <h3>HAM-CYCLE ≤ TSP</h3>
+            <p>{rt("Kanter i $G$ får kostnad $0$, og alle andre par får kostnad $1$. Da finnes det en rundtur med kostnad $0$ akkurat når $G$ har en hamiltonsykel. Mål: $k = 0$.")}</p>
+            <N14TspFig step={4} />
             <div className="warn"><b>Snubletråd:</b> {rt("den komplette grafen må ha kanter med kostnad $1$ mellom alle par som ikke er kanter i $G$. Ellers finnes ikke rundturen.")}</div>
+            <DetaljertReduksjon14>
+              <N14TspStepper />
+              <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
+                "Komplett graf på nodene. Kanter i $G$ får kostnad $0$, og de andre parene får kostnad $1$. Mål $k = 0$.",
+                "Ja ⇒: hamiltonsykelen i $G$ gir en rundtur med kostnad 0. Ja ⇐: en rundtur med kostnad 0 bruker bare kanter i $G$, og besøker hver node én gang.",
+                "Polynomisk mange kanter. TSP er NP-komplett: i NP, og HAM-CYCLE reduserer til det."
+              ]} />
+            </DetaljertReduksjon14>
             <ExamSection title="Eksamensoppgaver: TSP" ids={["e19n-17", "e25a-7"]} />
           </div>
         );
@@ -1292,27 +1324,26 @@ export const LECTURE14 = {
       id: 8, title: "SUBSET-SUM", C: function T14t8() {
         return (
           <div>
-            <h3>Et konkret eksempel først</h3>
             <div className="rule"><b>SUBSET-SUM:</b> {rt("instans: ikke-negative heltall $a_1, \\ldots, a_n$ og et mål $t$. Spørsmål: finnes en delmengde med sum $t$?")}</div>
             <p className="small muted">{rt("Eksempel: $S = \\{1, 2, 4, 7, 9\\}$ og $t = 12$. Svaret er ja, for $1 + 2 + 9 = 12$.")}</p>
-            <h3>Reduksjon: 3-CNF-SAT ≤ SUBSET-SUM</h3>
-            <p>{rt("Idéen: vi gjør formelen om til et tallspill. En delmengde som summerer til $t$, må velge nøyaktig én literal per variabel, og minst én sann literal per ledd.")}</p>
-            <div className="rule"><b>Tallene:</b> {rt("tallet for en literal har $1$ i sifferet for variabelen, og $1$ i sifferet for hvert ledd literalen står i. Målet $t = 1114444$ har $1$ på variabelsifrene og $4$ på leddsifrene.")}</div>
-            <div className="rule"><b>Slakk:</b> {rt("hvert ledd har to slakktall, med verdiene $1$ og $2$. Ved å velge ett eller begge kan slakket bli $1$, $2$ eller $3$, og det fyller opp leddet til $4$.")}</div>
-            <N14SubsetStepper />
-            <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
-              "Hver literal får et tall, hvert ledd får to slakktall, og målet er $t = 1114444$: tre sifre for variablene og fire for leddene.",
-              "Ja ⇒: velg $x_i$ eller $\\neg x_i$ etter tilordningen, og slakk fyller opp leddene. Ja ⇐: hvert variabelsiffer tvinger én av $x_i$ og $\\neg x_i$, og hvert leddsiffer tvinger minst én sann literal.",
-              "Polynomisk mange tall med polynomisk mange siffer. SUBSET-SUM er NP-komplett: i NP, og 3-CNF-SAT reduserer til det."
-            ]} />
-            <div className="warn"><b>Snubletråd:</b> {rt("tallene blir store, men antall siffer er polynomisk. Derfor er reduksjonen polynomisk.")}</div>
-            <h3>Videre: SUBSET-SUM ≤ binært ryggsekkproblem (N4)</h3>
-            <N14Red navn="SUBSET-SUM ≤ binært ryggsekkproblem" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
-              "Verdi lik vekt: $v_i = w_i = a_i$. Kapasitet $W = t$, og verdimål $k = t$.",
-              "Et valg med vekt $\\leq t$ og verdi $\\geq t$ har vekt og verdi lik $t$, altså en delmengde med sum $t$. Og omvendt.",
-              "Polynomisk i input. Det binære ryggsekkproblemet er NP-hardt (N4)."
-            ]} />
-            <div className="warn"><b>Snubletråd:</b> {rt("tabellmetoden for ryggsekk tar $\\Theta(nW)$, som er pseudopolynomisk. Det er ikke polynomisk i bitlengden.")}</div>
+            <h3>3-CNF-SAT ≤ SUBSET-SUM</h3>
+            <p>{rt("Vi gjør formelen om til et tallspill. Hver literal får et tall, og hvert ledd får to slakktall. En delmengde med sum $t = 1114444$ må velge nøyaktig én literal per variabel, og minst én sann literal per ledd.")}</p>
+            <DetaljertReduksjon14>
+              <N14SubsetStepper />
+              <p>{rt("Tallene: tallet for en literal har $1$ i sifferet for variabelen, og $1$ i sifferet for hvert ledd literalen står i. Slakket kan bli $1$, $2$ eller $3$, og fyller opp leddet til $4$.")}</p>
+              <N14Red navn="Hovedidéen" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
+                "Hver literal får et tall, hvert ledd får to slakktall, og målet er $t = 1114444$: tre sifre for variablene og fire for leddene.",
+                "Ja ⇒: velg $x_i$ eller $\\neg x_i$ etter tilordningen, og slakk fyller opp leddene. Ja ⇐: hvert variabelsiffer tvinger én av $x_i$ og $\\neg x_i$, og hvert leddsiffer tvinger minst én sann literal.",
+                "Polynomisk mange tall med polynomisk mange siffer. SUBSET-SUM er NP-komplett: i NP, og 3-CNF-SAT reduserer til det."
+              ]} />
+              <h3>SUBSET-SUM ≤ binært ryggsekkproblem (N4)</h3>
+              <N14Red navn="SUBSET-SUM ≤ binært ryggsekkproblem" labels={["Idé", "Ja ⇔ ja", "Tid og NP"]} rows={[
+                "Verdi lik vekt: $v_i = w_i = a_i$. Kapasitet $W = t$, og verdimål $k = t$.",
+                "Et valg med vekt $\\leq t$ og verdi $\\geq t$ har vekt og verdi lik $t$, altså en delmengde med sum $t$. Og omvendt.",
+                "Polynomisk i input. Det binære ryggsekkproblemet er NP-hardt (N4)."
+              ]} />
+            </DetaljertReduksjon14>
+            <div className="rule"><b>Ryggsekk (N4):</b> {rt("SUBSET-SUM reduserer til det binære ryggsekkproblemet, så ryggsekk er NP-hard.")}</div>
             <ExamSection title="Eksamensoppgave: spilleliste og SUBSET-SUM" ids={["e23d-9a"]} />
           </div>
         );
@@ -1331,16 +1362,12 @@ export const LECTURE14 = {
             </ul>
             <h3>Dette bør du forstå</h3>
             <ul className="plain">
-              <li>{rt("Hva som svarer til hva i hver reduksjon, og hvorfor svaret bevares begge veier.")}</li>
-              <li>{rt("Hvorfor CLIQUE → VERTEX-COVER bruker $|V| - k$, og hvorfor kanter mellom motsatte literaler fjernes.")}</li>
-              <li>{rt("Hvorfor HAM-CYCLE → TSP bruker kostnad 0 og 1 og grensen $k = 0$.")}</li>
-              <li>{rt("Ideen bak tallene i SUBSET-SUM, og hvorfor SUBSET-SUM → ryggsekk bare trenger verdi lik vekt.")}</li>
+              <li>{rt("Hovedideen i hver reduksjon: hva som svarer til hva, og hvorfor svaret bevares.")}</li>
+              <li>{rt("Hvorfor CLIQUE → VERTEX-COVER bruker $|V| - k$.")}</li>
             </ul>
             <h3>Dette holder det å kjenne til</h3>
             <ul className="plain">
-              <li>{rt("Den fulle CLRS-konstruksjonen for HAM-CYCLE, med 12 noder per kant.")}</li>
-              <li>{rt("Widgetene og selektorene i detalj.")}</li>
-              <li>{rt("Om euklidsk TSP (punkter i planet) er i NP. Det er ikke nødvendig for eksamen.")}</li>
+              <li>{rt("Den fulle CLRS-konstruksjonen for HAM-CYCLE, widgetene og selektorene i detalj, og tallkonstruksjonen i SUBSET-SUM.")}</li>
             </ul>
             <h3>Reduksjonene i én tabell</h3>
             <N14Table head={["Fra (kjent)", "Til (nytt)", "Konstruksjon i ett ord"]} rows={[
@@ -1357,8 +1384,7 @@ export const LECTURE14 = {
             <h3>Eksamensoppgaver</h3>
             <ExamSection ids={["e23a-18", "e23a-20"]} title="Eksamensoppgaver: input, output og beslutningsprosedyre" />
             <ExamSection ids={["e16d-20", "e25a-7"]} title="Eksamensoppgaver: reduksjoner i begge retninger" />
-            <div className="warn"><b>Eksamensfeller:</b> {rt("reduksjonen går fra det kjente NP-komplette problemet til det nye. CLIQUE → VERTEX-COVER bruker $|V| - k$, ikke $k$. NP-harde problemer er ikke nødvendigvis i NP. Pseudopolynomisk er ikke det samme som polynomisk.")}</div>
-            <div className="warn"><b>Snubletråd:</b> {rt("for å vise at $B$ er NP-hard, reduserer vi et kjent NP-hardt problem $A$ til $B$, ikke omvendt. En polynomisk løsning for ett NP-komplett problem ville gi $P = NP$, som er åpent.")}</div>
+            <div className="warn"><b>Eksamensfeller:</b> {rt("reduksjonen går fra det kjente NP-komplette problemet til det nye. CLIQUE → VERTEX-COVER bruker $|V| - k$, ikke $k$. NP-harde problemer er ikke nødvendigvis i NP.")}</div>
           </div>
         );
       }
