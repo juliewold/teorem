@@ -1,0 +1,27 @@
+/* Markdown in flashcards. Plain text keeps the layout it had before lists were supported. */
+
+.rich-p {
+  display: block;
+}
+
+.rich-p + .rich-p,
+.rich-p + .rich-list,
+.rich-list + .rich-p,
+.rich-list + .rich-list {
+  margin-top: 0.5em;
+}
+
+.rich-list {
+  display: block;
+  margin: 0.4em 0;
+  padding-left: 1.4em;
+  text-align: left;
+}
+
+.rich-list li + li {
+  margin-top: 0.25em;
+}
+
+.rich-list li::marker {
+  color: var(--theme-muted, #8a7f94);
+}

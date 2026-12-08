@@ -1,0 +1,95 @@
+/* Live preview of a flashcard in the editor. Card styles come from the student practice view. */
+
+.fc-preview-root {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.fc-preview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fc-preview-title {
+  margin: 0;
+  color: var(--theme-muted, #6b6370);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fc-preview-subtitle {
+  margin: 2px 0 0;
+  color: var(--theme-muted, #6b6370);
+  font-size: 0.82rem;
+}
+
+.fc-preview-restart {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--theme-border, #e7deef);
+  border-radius: 9px;
+  background: var(--theme-surface, #ffffff);
+  color: var(--theme-text, #28232d);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fc-preview-restart:hover {
+  border-color: var(--theme-accent, #8b5cf6);
+  color: var(--theme-accent, #7b4dd6);
+}
+
+.fc-preview-crumbs {
+  margin: 0;
+  color: var(--theme-accent, #7b4dd6);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Same card as in practice, scaled to the editor pane. */
+.admin-flashcard-preview .fc-preview-card {
+  width: 100%;
+  min-height: 240px;
+  margin: 0;
+  padding: 28px 30px;
+  border-radius: 22px;
+  box-sizing: border-box;
+}
+
+.admin-flashcard-preview .fc-preview-card h2 {
+  font-size: 1.25rem;
+}
+
+.admin-flashcard-preview .fc-preview-card-clickable {
+  cursor: pointer;
+}
+
+.admin-flashcard-preview .flashcard-explanation,
+.admin-flashcard-preview .flashcard-feedback {
+  margin-top: 0;
+}
+
+.fc-preview-empty {
+  margin: 0;
+  color: var(--theme-muted, #8a7f94);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+.fc-preview-hint {
+  margin: 0;
+  color: var(--theme-muted, #6b6370);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.admin-flashcard-preview .flashcard-figure {
+  max-height: 240px;
+}
