@@ -1,33 +1,35 @@
-// Fargene for forelesning 3, på samme måte som TDT4120 (lec12-farger.tsx): hver rolle har
-// en lys bakgrunn (pastell), en mørk tekst som er lesbar på den, og en sterkere farge for piler,
-// kanter og aktive elementer. Mørk modus har dempede bakgrunner og lys tekst.
-// Samme rolle har samme farge overalt i figurene, kodevinduene og beregningene.
+// Fargene i TDT4160 følger TDT4120 (Algdat): lec12-farger.tsx (ROLLE12), og designvariablene i forelesninger.css.
+// Hver rolle har én fargefamilie:
+//   bg    pastellbakgrunn på brikker og noder. Den samme i lys og mørk modus, som i Algdat.
+//   tekst mørk tekst på pastellbakgrunnen. Algdats farge der den tåler 4,5:1, ellers en mørkere nyanse.
+//   c     sterk farge for kanter på pastell. Samme i begge moduser.
+//   side  tekst og piler direkte på siden. Lys modus bruker c, mørk modus bruker Algdats lysere variant.
+// Verdiene er hentet fra Algdat: ROLLE12 for familiene f, cf, t, s, o, Q og c, og --blue og --amber fra forelesninger.css.
 
 export type Rolle = "rs1" | "rs2" | "rd" | "imm" | "opcode" | "funct3" | "funct7" | "pc" | "minne";
 
 export type RolleFarge = {
-  bg: string;      // lys pastellbakgrunn (lys modus)
-  tekst: string;   // mørk, lesbar tekst på bakgrunnen (lys modus)
-  c: string;       // sterk farge for piler, kanter og aktive elementer (lys modus)
-  mBg: string;     // dempet bakgrunn (mørk modus)
-  mTekst: string;  // lys tekst (mørk modus)
-  mC: string;      // lysere farge for piler og kanter (mørk modus)
+  bg: string;    // pastellbakgrunn, lik i begge moduser
+  tekst: string; // tekst på pastellbakgrunnen
+  c: string;     // kant på pastell
+  side: string;  // tekst og piler på siden, lys modus
+  mSide: string; // tekst og piler på siden, mørk modus
 };
 
+// Algdat-familien for hver rolle i TDT4160.
 export const F3_FARGER: Record<Rolle, RolleFarge> = {
-  rs1:    { bg: "#DCFCE7", tekst: "#14532d", c: "#1e7a43", mBg: "#163a25", mTekst: "#bbf7d0", mC: "#7ee69b" },
-  rs2:    { bg: "#FCE7F3", tekst: "#831843", c: "#a3134b", mBg: "#3d1430", mTekst: "#fbcfe8", mC: "#f9a8d4" },
-  rd:     { bg: "#CCFBF1", tekst: "#134e4a", c: "#0b6e70", mBg: "#123c3a", mTekst: "#99f6e4", mC: "#5eead4" },
-  imm:    { bg: "#DBEAFE", tekst: "#1e3a8a", c: "#1565c0", mBg: "#1a2f57", mTekst: "#bfdbfe", mC: "#93c5fd" },
-  opcode: { bg: "#EDE9FE", tekst: "#4c1d95", c: "#5b4bd5", mBg: "#2b2155", mTekst: "#ddd6fe", mC: "#c4b5fd" },
-  funct3: { bg: "#FFEDD5", tekst: "#7c2d12", c: "#b35a00", mBg: "#43260f", mTekst: "#fed7aa", mC: "#fdba74" },
-  funct7: { bg: "#EFDFD4", tekst: "#5c3a21", c: "#6d4c41", mBg: "#33241b", mTekst: "#e7d1c1", mC: "#c9a48a" },
-  pc:     { bg: "#FEF3C7", tekst: "#713f12", c: "#a16207", mBg: "#3d3211", mTekst: "#fde68a", mC: "#fcd34d" },
-  minne:  { bg: "#E2E8F0", tekst: "#1e293b", c: "#455a64", mBg: "#1f2a37", mTekst: "#e2e8f0", mC: "#94a3b8" },
+  opcode: { bg: "#ede9fe", tekst: "#5b21b6", c: "#7c3aed", side: "#7c3aed", mSide: "#c4b5fd" }, // fiolett, Algdat f
+  rs1:    { bg: "#dcfce7", tekst: "#15803d", c: "#15803d", side: "#15803d", mSide: "#86efac" }, // grønn, Algdat cf
+  rs2:    { bg: "#fce7f3", tekst: "#be185d", c: "#be185d", side: "#be185d", mSide: "#f9a8d4" }, // rosa, Algdat t
+  rd:     { bg: "#ccfbf1", tekst: "#0f766e", c: "#0f766e", side: "#0f766e", mSide: "#5eead4" }, // turkis, Algdat s
+  imm:    { bg: "#e4edff", tekst: "#1e40af", c: "#2563eb", side: "#2563eb", mSide: "#7fb0ff" }, // blå, Algdat --blue
+  funct3: { bg: "#ffedd5", tekst: "#c2410c", c: "#c2410c", side: "#c2410c", mSide: "#fb923c" }, // oransje, Algdat o
+  funct7: { bg: "#f5ebe0", tekst: "#92400e", c: "#92400e", side: "#92400e", mSide: "#d6a06a" }, // brun, Algdat Q
+  pc:     { bg: "#fff1c7", tekst: "#92400e", c: "#b45309", side: "#b45309", mSide: "#ffd27a" }, // amber, Algdat --amber
+  minne:  { bg: "#e2e8f0", tekst: "#334155", c: "#526277", side: "#526277", mSide: "#cbd5e1" }, // skifer, Algdat c
 };
 
-// Skriver fargene som CSS-variabler: --f3-<rolle>-bg, -tekst og -c. Mørk modus bruker data-theme="dark".
-// Figurene bruker variablene, slik at de bytter tema uten å tegnes på nytt.
+// CSS-variablene settes én gang. Mørk modus bytter bare --f3-<rolle>-side, så alle figurer følger temaet.
 export function skrivF3Farger(): void {
   if (typeof document === "undefined") return;
   let st = document.getElementById("f3-farger");
@@ -36,15 +38,22 @@ export function skrivF3Farger(): void {
     st.id = "f3-farger";
     document.head.appendChild(st);
   }
-  const lys = Object.entries(F3_FARGER).map(([r, f]) => `--f3-${r}-bg: ${f.bg}; --f3-${r}-tekst: ${f.tekst}; --f3-${r}-c: ${f.c};`).join(" ");
-  const mork = Object.entries(F3_FARGER).map(([r, f]) => `--f3-${r}-bg: ${f.mBg}; --f3-${r}-tekst: ${f.mTekst}; --f3-${r}-c: ${f.mC};`).join(" ");
-  st.textContent = `:root, :root:not([data-theme="dark"]) { ${lys} }\n[data-theme="dark"] { ${mork} }`;
+  const felles = Object.entries(F3_FARGER).map(([r, f]) => `--f3-${r}-bg: ${f.bg}; --f3-${r}-tekst: ${f.tekst}; --f3-${r}-c: ${f.c};`).join(" ");
+  const lys = Object.entries(F3_FARGER).map(([r, f]) => `--f3-${r}-side: ${f.side};`).join(" ");
+  const mork = Object.entries(F3_FARGER).map(([r, f]) => `--f3-${r}-side: ${f.mSide};`).join(" ");
+  st.textContent = `:root, :root:not([data-theme="dark"]) { ${felles} ${lys} }\n[data-theme="dark"] { ${felles} ${mork} }`;
 }
 skrivF3Farger();
 
-// Stilen for en rolle i SVG og HTML. Verdiene er CSS-variabler, så de følger temaet.
+// Stilen for en rolle. Verdiene er CSS-variabler, så de følger temaet.
 export function rolleStil(r: Rolle | string) {
   const k = r as Rolle;
-  if (!F3_FARGER[k]) return { bg: "var(--surface)", tekst: "var(--fg)", c: "var(--muted)" };
-  return { bg: `var(--f3-${k}-bg)`, tekst: `var(--f3-${k}-tekst)`, c: `var(--f3-${k}-c)` };
+  if (!F3_FARGER[k]) return { bg: "var(--surface)", tekst: "var(--fg)", c: "var(--muted)", side: "var(--muted)" };
+  return { bg: `var(--f3-${k}-bg)`, tekst: `var(--f3-${k}-tekst)`, c: `var(--f3-${k}-c)`, side: `var(--f3-${k}-side)` };
+}
+
+// Brikke med pastellbakgrunn, mørk tekst og kant i rollefargen. Brukes i HTML.
+export function brikkeStil(r: Rolle | string) {
+  const s = rolleStil(r);
+  return { background: s.bg, color: s.tekst, border: `1px solid ${s.c}` };
 }

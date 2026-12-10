@@ -1,14 +1,15 @@
 import { useState, type ReactNode } from "react";
 import { BitRad, KodeLinje, KontrollflytKart, LastLagreKjede, MinneOrd } from "./lec3-figurer";
 import { PROGRAMMER } from "./programmer";
-import { binaerForklaring, dekod, forklarSteg, koding, kjorEnSteg, linjeForPc, nyMaskin, rolleFarge, type DelForklaring, type Felt, type Maskin } from "./riscv";
+import { binaerForklaring, dekod, forklarSteg, koding, kjorEnSteg, linjeForPc, nyMaskin, type DelForklaring, type Felt, type Maskin } from "./riscv";
+import { brikkeStil } from "./lec3-farger";
 
 // Interaktive figurer for forelesning 3. Hvert steg vises, og tidligere steg blir stående, slik at du ser hele utregningen.
 
-// En verdi i en mellomregning, med fargen for rollen. Hvit tekst på farge gir god kontrast i begge modusene.
+// En verdi i en mellomregning, med pastellfargen for rollen og mørk tekst (samme som i figurene).
 function Chip({ tekst, rolle }: { tekst: string; rolle?: string }) {
   if (!rolle) return <>{tekst}</>;
-  return <span className={`t4160-chip${rolle === "pc" ? " is-lys" : ""}`} style={{ background: rolleFarge(rolle) }}>{tekst}</span>;
+  return <span className="t4160-chip" style={brikkeStil(rolle)}>{tekst}</span>;
 }
 
 function Forklaring({ deler }: { deler: DelForklaring[] }) {
@@ -263,7 +264,7 @@ function RegisterRutenett({ maskin, linje, endret }: { maskin: Maskin; linje: st
         const harVerdi = v !== 0;
         const cls = ["t4160-regcelle", aktiv ? "is-aktiv" : "", endret.includes(n) ? "is-endret" : "", !aktiv && !harVerdi ? "is-tom" : ""].filter(Boolean).join(" ");
         return (
-          <div key={n} className={cls} style={aktiv ? { background: rolleFarge(rolle), color: "#fff" } : undefined} role="cell">
+          <div key={n} className={cls} style={aktiv ? brikkeStil(rolle) : undefined} role="cell">
             <span>x{n}</span>
             <strong>{v}</strong>
           </div>
@@ -329,7 +330,7 @@ export function ProgramSteg({ start = PROGRAMMER[0].id }: { start?: string }) {
       </div>
 
       <div className="t4160-programstatus">
-        <span className="t4160-chip is-lys" style={{ background: rolleFarge("pc") }}>PC = {maskin.pc}</span>
+        <span className="t4160-chip" style={brikkeStil("pc")}>PC = {maskin.pc}</span>
         {ferdig ? <span className="t4160-merk">Programmet er ferdig.</span> : linje && <KodeLinje linje={linje} />}
       </div>
 

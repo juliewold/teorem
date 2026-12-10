@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { rolleFarge } from "./riscv";
+import { rolleStil } from "./lec3-farger";
 
 // Minnekartet, stakken og heapen. Fargene følger fargeregelen i docs/tdt4160-pedagogisk-standard.md.
 
@@ -10,20 +11,20 @@ const KART_W = 720;
 const SEG_X = 250;
 const SEG_W = 300;
 
-type Segment = { navn: string; tekst: string; y: number; h: number; fill: string; fg: string; pil?: "ned" | "opp" };
+type Segment = { navn: string; tekst: string; y: number; h: number; fill: string; fg: string; kant: string; pil?: "ned" | "opp" };
 
 const SEGMENTER: Segment[] = [
-  { navn: "Stack", tekst: "Lokale variabler og stakkrammer", y: 40, h: 96, fill: rolleFarge("rs2"), fg: "#fff", pil: "ned" },
-  { navn: "Dynamiske data (heap)", tekst: "Lages under kjøring, for eksempel med malloc", y: 146, h: 74, fill: rolleFarge("imm"), fg: "#fff", pil: "opp" },
-  { navn: "Statiske data", tekst: "Globale variabler og konstanter", y: 230, h: 64, fill: rolleFarge("rd"), fg: "#fff" },
-  { navn: "Tekst", tekst: "Maskinkoden til programmet", y: 304, h: 64, fill: rolleFarge("opcode"), fg: "#fff" },
-  { navn: "Reservert", tekst: "Ikke brukt", y: 378, h: 48, fill: "#cfd8dc", fg: "#1b1b1b" },
+  { navn: "Stack", tekst: "Lokale variabler og stakkrammer", y: 40, h: 96, fill: rolleStil("rs2").bg, fg: rolleStil("rs2").tekst, kant: rolleStil("rs2").c, pil: "ned" },
+  { navn: "Dynamiske data (heap)", tekst: "Lages under kjøring, for eksempel med malloc", y: 146, h: 74, fill: rolleStil("imm").bg, fg: rolleStil("imm").tekst, kant: rolleStil("imm").c, pil: "opp" },
+  { navn: "Statiske data", tekst: "Globale variabler og konstanter", y: 230, h: 64, fill: rolleStil("rd").bg, fg: rolleStil("rd").tekst, kant: rolleStil("rd").c },
+  { navn: "Tekst", tekst: "Maskinkoden til programmet", y: 304, h: 64, fill: rolleStil("opcode").bg, fg: rolleStil("opcode").tekst, kant: rolleStil("opcode").c },
+  { navn: "Reservert", tekst: "Ikke brukt", y: 378, h: 48, fill: rolleStil("minne").bg, fg: rolleStil("minne").tekst, kant: rolleStil("minne").c },
 ];
 
 // Adressene settes på grensene der de gjelder, med en kort strek til segmentet.
 const GRENSER: Array<{ y: number; adresse: string; tekst: string; farge: string }> = [
   { y: 40, adresse: "0x0000 003F FFFF FFF0", tekst: "sp starter her", farge: rolleFarge("rs1") },
-  { y: 294, adresse: "0x0000 0000 1000 0000", tekst: "start på statiske data", farge: "#607d8b" },
+  { y: 294, adresse: "0x0000 0000 1000 0000", tekst: "start på statiske data", farge: rolleStil("minne").side },
   { y: 368, adresse: "0x0000 0000 0040 0000", tekst: "pc starter her", farge: rolleFarge("pc") },
 ];
 
@@ -33,7 +34,7 @@ export function MinneLab() {
       <svg viewBox={`0 0 ${KART_W} 462`} role="img" aria-label="Minnekartet i RISC-V. Stack øverst, heap over statiske data, deretter tekst og reservert område. Sp starter øverst i stakken, og pc starter nederst i tekstsegmentet.">
         {SEGMENTER.map(s => (
           <g key={s.navn}>
-            <rect x={SEG_X} y={s.y} width={SEG_W} height={s.h} rx={10} fill={s.fill} />
+            <rect x={SEG_X} y={s.y} width={SEG_W} height={s.h} rx={10} style={{ fill: s.fill, stroke: s.kant }} strokeWidth={1.5} />
             <text x={SEG_X + SEG_W / 2} y={s.y + (s.h > 60 ? 28 : 22)} textAnchor="middle" fontWeight={700} style={{ fill: s.fg, fontSize: 15 }}>
               {s.navn}{s.pil === "ned" ? "  ↓" : s.pil === "opp" ? "  ↑" : ""}
             </text>
@@ -42,19 +43,19 @@ export function MinneLab() {
         ))}
         {GRENSER.map(g => (
           <g key={g.adresse}>
-            <line x1={SEG_X - 14} y1={g.y} x2={SEG_X} y2={g.y} stroke={g.farge} strokeWidth={2} />
+            <line x1={SEG_X - 14} y1={g.y} x2={SEG_X} y2={g.y} strokeWidth={2} style={{ stroke: g.farge }} />
             <text x={SEG_X - 22} y={g.y + 5} textAnchor="end" fontFamily="ui-monospace, monospace" className="t4160-svg-tekst" style={{ fontSize: 13 }}>{g.adresse}</text>
           </g>
         ))}
         <g>
-          <line x1={SEG_X + SEG_W + 10} y1={40} x2={SEG_X + SEG_W + 40} y2={40} stroke={rolleFarge("rs1")} strokeWidth={2} />
-          <polygon points={`${SEG_X + SEG_W + 40},34 ${SEG_X + SEG_W + 48},40 ${SEG_X + SEG_W + 40},46`} fill={rolleFarge("rs1")} />
+          <line x1={SEG_X + SEG_W + 10} y1={40} x2={SEG_X + SEG_W + 40} y2={40} strokeWidth={2} style={{ stroke: rolleFarge("rs1") }} />
+          <polygon points={`${SEG_X + SEG_W + 40},34 ${SEG_X + SEG_W + 48},40 ${SEG_X + SEG_W + 40},46`} style={{ fill: rolleFarge("rs1") }} />
           <text x={SEG_X + SEG_W + 56} y={37} fontWeight={700} style={{ fill: "var(--fg)", fontSize: 14 }}>sp (x2)</text>
           <text x={SEG_X + SEG_W + 56} y={55} className="t4160-svg-tekst" style={{ fontSize: 12 }}>starter øverst</text>
         </g>
         <g>
-          <line x1={SEG_X + SEG_W + 10} y1={368} x2={SEG_X + SEG_W + 40} y2={368} stroke={rolleFarge("pc")} strokeWidth={2} />
-          <polygon points={`${SEG_X + SEG_W + 40},362 ${SEG_X + SEG_W + 48},368 ${SEG_X + SEG_W + 40},374`} fill={rolleFarge("pc")} />
+          <line x1={SEG_X + SEG_W + 10} y1={368} x2={SEG_X + SEG_W + 40} y2={368} strokeWidth={2} style={{ stroke: rolleFarge("pc") }} />
+          <polygon points={`${SEG_X + SEG_W + 40},362 ${SEG_X + SEG_W + 48},368 ${SEG_X + SEG_W + 40},374`} style={{ fill: rolleFarge("pc") }} />
           <text x={SEG_X + SEG_W + 56} y={365} fontWeight={700} style={{ fill: "var(--fg)", fontSize: 14 }}>pc</text>
           <text x={SEG_X + SEG_W + 56} y={383} className="t4160-svg-tekst" style={{ fontSize: 12 }}>starter i tekst</text>
         </g>
@@ -150,32 +151,32 @@ export function StakkSteg() {
             const c = cellePosisjon(a);
             const cel = s.celler[a];
             const erSp = a === s.sp;
-            const fill = cel.status === "skrevet" ? rolleFarge("rs2") : cel.status === "reservert" ? "var(--bg)" : cel.status === "gammel" ? "var(--bg)" : "var(--surface)";
-            const tekstFarge = cel.status === "skrevet" ? "#fff" : "var(--fg)";
-            const kant = cel.status === "gammel" ? "#9e9e9e" : cel.status === "ledig" ? "#b0bec5" : "#455a64";
+            const fill = cel.status === "skrevet" ? rolleStil("rs2").bg : cel.status === "reservert" ? "var(--bg)" : cel.status === "gammel" ? "var(--bg)" : "var(--surface)";
+            const tekstFarge = cel.status === "skrevet" ? rolleStil("rs2").tekst : "var(--fg)";
+            const kant = cel.status === "gammel" ? "var(--muted)" : cel.status === "ledig" ? "var(--line)" : rolleStil("minne").side;
             return (
               <g key={a}>
                 <text x={158} y={c.y + 38} textAnchor="end" fontFamily="ui-monospace, monospace" className="t4160-svg-tekst" style={{ fontSize: 15 }}>{a}</text>
-                <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={10} style={{ fill }} stroke={kant} strokeWidth={cel.status === "gammel" ? 1.5 : 2} strokeDasharray={cel.status === "ledig" || cel.status === "gammel" ? "5 4" : undefined} />
+                <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={10} style={{ fill, stroke: kant }} strokeWidth={cel.status === "gammel" ? 1.5 : 2} strokeDasharray={cel.status === "ledig" || cel.status === "gammel" ? "5 4" : undefined} />
                 <text x={c.x + c.w / 2} y={c.y + 38} textAnchor="middle" fontWeight={700} style={{ fill: tekstFarge, fontSize: 15 }}>
                   {cel.status === "ledig" ? (a === 256 ? "sp startet her" : "ledig") : cel.status === "reservert" ? "reservert" : `${cel.navn} = ${cel.verdi}`}
                 </text>
                 {erSp && (
                   <g>
-                    <rect x={14} y={c.y + 16} width={92} height={32} rx={16} fill={rolleFarge("rs1")} />
-                    <text x={60} y={c.y + 37} textAnchor="middle" fontWeight={700} style={{ fill: "#fff", fontSize: 14 }}>sp</text>
+                    <rect x={14} y={c.y + 16} width={92} height={32} rx={16} style={{ fill: rolleStil("rs1").bg, stroke: rolleStil("rs1").c }} strokeWidth={1.5} />
+                    <text x={60} y={c.y + 37} textAnchor="middle" fontWeight={700} style={{ fill: rolleStil("rs1").tekst, fontSize: 14 }}>sp</text>
                   </g>
                 )}
               </g>
             );
           })}
           <g>
-            <rect x={470} y={regY.ra} width={230} height={64} rx={10} style={{ fill: "var(--surface)" }} stroke={s.regs.ra_farge ?? "#607d8b"} strokeWidth={s.regs.ra_farge ? 3 : 1.5} />
+            <rect x={470} y={regY.ra} width={230} height={64} rx={10} strokeWidth={s.regs.ra_farge ? 3 : 1.5} style={{ fill: "var(--surface)", stroke: s.regs.ra_farge ?? "var(--muted)" }} />
             <text x={486} y={regY.ra + 26} fontWeight={700} style={{ fill: "var(--fg)", fontSize: 14 }}>ra (x1)</text>
             <text x={486} y={regY.ra + 48} fontFamily="ui-monospace, monospace" style={{ fill: "var(--fg)", fontSize: 15 }}>{s.regs.ra}</text>
           </g>
           <g>
-            <rect x={470} y={regY.s0} width={230} height={64} rx={10} style={{ fill: "var(--surface)" }} stroke={s.regs.s0_farge ?? "#607d8b"} strokeWidth={s.regs.s0_farge ? 3 : 1.5} />
+            <rect x={470} y={regY.s0} width={230} height={64} rx={10} strokeWidth={s.regs.s0_farge ? 3 : 1.5} style={{ fill: "var(--surface)", stroke: s.regs.s0_farge ?? "var(--muted)" }} />
             <text x={486} y={regY.s0 + 26} fontWeight={700} style={{ fill: "var(--fg)", fontSize: 14 }}>s0 (x8)</text>
             <text x={486} y={regY.s0 + 48} fontFamily="ui-monospace, monospace" style={{ fill: "var(--fg)", fontSize: 15 }}>{s.regs.s0}</text>
           </g>
@@ -187,8 +188,8 @@ export function StakkSteg() {
             const mx = (fraX + tilX) / 2;
             return (
               <g key={n}>
-                <path d={`M ${fraX} ${fraY} C ${mx} ${fraY}, ${mx} ${tilY}, ${tilX} ${tilY}`} fill="none" stroke={p.farge} strokeWidth={3} />
-                <circle cx={tilX} cy={tilY} r={5} fill={p.farge} />
+                <path d={`M ${fraX} ${fraY} C ${mx} ${fraY}, ${mx} ${tilY}, ${tilX} ${tilY}`} fill="none" strokeWidth={3} style={{ stroke: p.farge }} />
+                <circle cx={tilX} cy={tilY} r={5} style={{ fill: p.farge }} />
               </g>
             );
           })}

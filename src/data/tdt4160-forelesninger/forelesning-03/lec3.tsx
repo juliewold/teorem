@@ -7,6 +7,7 @@ import { MinneLab, StakkSteg } from "./lec3-minne";
 import { DekodingsSteg, KodingsSteg, ProgramSteg } from "./lec3-sim";
 import { EksamenD22AdressebussOrd, EksamenD22Endian, EksamenD24, EksamenD25, EksamenK24Add, EksamenK24Beq, EksamenK24Lw, EksamenK25, EksamenK26Hex, EksamenK26Sub } from "./lec3-eksamen";
 import { koding, rolleFarge } from "./riscv";
+import { brikkeStil } from "./lec3-farger";
 
 // Forelesning 3: instruksjoner 2. Eksamensoppgavene styrer rekkefølgen. Figurene og simuleringene brukes til å løse dem selv.
 // Fargeregelen i alle figurer: samme rolle, samme farge (se docs/tdt4160-pedagogisk-standard.md).
@@ -106,14 +107,14 @@ export function Tema32() {
 
       <h3>1. PC-regelen</h3>
       <div className="t4160-kort-rad">
-        <div className="t4160-kort" style={{ borderColor: "#9e9e9e" }}>
+        <div className="t4160-kort" style={{ borderColor: "var(--muted)" }}>
           <strong>Vanlig</strong>
           <span className="t4160-pc-regel">PC = PC + 4</span>
           <span>Neste instruksjon.</span>
         </div>
         <div className="t4160-kort" style={{ borderColor: rolleFarge("pc") }}>
           <strong>Hopp</strong>
-          <span className="t4160-pc-regel" style={{ background: rolleFarge("pc") }}>PC = PC + offset</span>
+          <span className="t4160-pc-regel" style={brikkeStil("pc")}>PC = PC + offset</span>
           <span>Offsetet er relativt til PC.</span>
         </div>
       </div>
@@ -235,7 +236,7 @@ export function Tema34() {
           <span>ASCII: 8 bit. 0x41 = 0100 0001</span>
           <div className="t4160-bitrad-enkel">
             {"01000001".split("").map((b, n) => (
-              <span key={n} className={`t4160-bit-celle${b === "1" ? " is-on" : ""}`} style={b === "1" ? { background: rolleFarge("minne") } : undefined}>{b}</span>
+              <span key={n} className={`t4160-bit-celle${b === "1" ? " is-on" : ""}`} style={b === "1" ? brikkeStil("minne") : undefined}>{b}</span>
             ))}
           </div>
         </div>
@@ -258,25 +259,25 @@ export function Tema34() {
         <div className="t4160-kort">
           <strong>Konstant</strong>
           <KodeLinje linje="addi x5, x0, 7" />
-          <span className="t4160-chip" style={{ background: rolleFarge("imm") }}>konstanten</span>
+          <span className="t4160-chip" style={brikkeStil("imm")}>konstanten</span>
         </div>
         <div className="t4160-kort">
           <strong>Register</strong>
           <KodeLinje linje="add x3, x1, x2" />
-          <span className="t4160-chip" style={{ background: rolleFarge("rs1") }}>rs1</span>
-          <span className="t4160-chip" style={{ background: rolleFarge("rs2") }}>rs2</span>
+          <span className="t4160-chip" style={brikkeStil("rs1")}>rs1</span>
+          <span className="t4160-chip" style={brikkeStil("rs2")}>rs2</span>
         </div>
         <div className="t4160-kort">
           <strong>Grunnadresse</strong>
           <KodeLinje linje="lw x7, 8(x6)" />
-          <span className="t4160-chip" style={{ background: rolleFarge("rs1") }}>x6</span>
-          <span className="t4160-chip" style={{ background: rolleFarge("imm") }}>+ 8</span>
+          <span className="t4160-chip" style={brikkeStil("rs1")}>x6</span>
+          <span className="t4160-chip" style={brikkeStil("imm")}>+ 8</span>
         </div>
         <div className="t4160-kort">
           <strong>PC-relativ</strong>
           <KodeLinje linje="beq x1, x2, +8" />
-          <span className="t4160-chip is-lys" style={{ background: rolleFarge("pc") }}>PC</span>
-          <span className="t4160-chip" style={{ background: rolleFarge("imm") }}>+ 8</span>
+          <span className="t4160-chip" style={brikkeStil("pc")}>PC</span>
+          <span className="t4160-chip" style={brikkeStil("imm")}>+ 8</span>
         </div>
       </div>
 

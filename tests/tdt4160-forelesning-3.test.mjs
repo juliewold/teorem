@@ -242,18 +242,11 @@ test("forklaringen til et steg bruker verdiene før steget", () => {
   assert.match(tekst, /x3 = x1 \(5\) \+ x2 \(7\) = 12/);
 });
 
-test("hver rolle har en fast farge, og hvit tekst har nok kontrast", () => {
-  // Relativ luminans etter WCAG. Kravet for normal tekst er 4,5:1.
-  const lum = hex => {
-    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-  };
-  for (const [navn, farge] of Object.entries(r.FELT_FARGE)) {
-    const kontrast = 1.05 / (lum(farge) + 0.05);
-    assert.ok(kontrast >= 4.5, `${navn} har for lav kontrast med hvit tekst: ${kontrast.toFixed(2)}`);
-  }
-  assert.equal(r.rolleFarge("rd"), r.FELT_FARGE.rd);
-  assert.equal(r.rolleFarge("pc"), r.PC_FARGE);
+test("hver rolle har en fast farge, og den følger Algdat-paletten", () => {
+  assert.equal(r.rolleFarge("rd"), "var(--f3-rd-side)");
+  assert.equal(r.rolleFarge("pc"), "var(--f3-pc-side)");
+  assert.equal(r.FELT_FARGE.rd, "var(--f3-rd-bg)");
+  assert.equal(r.PC_FARGE, "var(--f3-pc-bg)");
 });
 
 test("kodeDeler gir rollen til hver del av assembly-linjen", () => {
@@ -263,8 +256,7 @@ test("kodeDeler gir rollen til hver del av assembly-linjen", () => {
   assert.deepEqual(lagring, ["opcode", "rs2", "imm", "rs1"]);
 });
 
-test("pastellfargene har lesbar tekst i lys og mørk modus, og sterke piler", async () => {
-  // Samme WCAG-kontrast som over, men for tekst på pastellbakgrunn (lys) og dempet bakgrunn (mørk).
+test("pastellfargene har lesbar tekst i lys og mørk modus, og samme familie som Algdat", async () => {
   const farger = await readFile(new URL("../src/data/tdt4160-forelesninger/forelesning-03/lec3-farger.ts", import.meta.url), "utf8");
   const { outputText } = ts.transpileModule(farger, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } });
   const { F3_FARGER } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
@@ -276,11 +268,14 @@ test("pastellfargene har lesbar tekst i lys og mørk modus, og sterke piler", as
     const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
     return (hi + 0.05) / (lo + 0.05);
   };
+  // Mørk modus har Algdats mørke side. Bakgrunnen der er #201e2b.
   for (const [rolle, f] of Object.entries(F3_FARGER)) {
-    assert.ok(kontrast(f.tekst, f.bg) >= 4.5, `${rolle}: lys modus ${kontrast(f.tekst, f.bg).toFixed(2)}`);
-    assert.ok(kontrast(f.mTekst, f.mBg) >= 4.5, `${rolle}: mørk modus ${kontrast(f.mTekst, f.mBg).toFixed(2)}`);
-    assert.ok(kontrast(f.c, "#ffffff") >= 3, `${rolle}: piler og kanter for svake mot hvit side`);
+    assert.ok(kontrast(f.tekst, f.bg) >= 4.5, `${rolle}: tekst på pastell ${kontrast(f.tekst, f.bg).toFixed(2)}`);
+    assert.ok(kontrast(f.side, "#faf9fd") >= 3, `${rolle}: tekst på siden, lys modus ${kontrast(f.side, "#faf9fd").toFixed(2)}`);
+    assert.ok(kontrast(f.mSide, "#201e2b") >= 4.5, `${rolle}: tekst på siden, mørk modus ${kontrast(f.mSide, "#201e2b").toFixed(2)}`);
   }
-  // De sterke fargene er de samme som for bitfeltene, så piler og kanter stemmer med simulatorene.
-  for (const [rolle, hex] of Object.entries(r.FELT_FARGE)) assert.equal(F3_FARGER[rolle].c, hex, rolle);
+  // Rollene bruker de samme Algdat-fargene som ROLLE12 for familiene som er tatt med.
+  assert.equal(F3_FARGER.rs1.side, "#15803d");
+  assert.equal(F3_FARGER.rd.bg, "#ccfbf1");
+  assert.equal(F3_FARGER.opcode.bg, "#ede9fe");
 });

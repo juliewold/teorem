@@ -131,27 +131,26 @@ export function leseAssembly(linje: string): Instruksjon {
 // Et felt i instruksjonen: navn, de bitene det tar opp (høy:lav) og verdien som binærtekst.
 export type Felt = { navn: string; hoy: number; lav: number; verdi: string; farge: string };
 
-// Farger som brukes for de samme bitfeltene gjennom hele forelesningen. Samme navn får samme farge overalt.
-// Fargene er valgt slik at hvit tekst har minst 4,5:1 kontrast (WCAG AA), i både lys og mørk modus.
+// Farger for bitfeltene og rollene. Samme rolle har samme farge overalt. Kilden er lec3-farger.ts (Algdat-paletten).
+// FELT_FARGE er pastellbakgrunnen til feltet. Tekst på bakgrunnen og kant hentes med brikkeStil.
 export const FELT_FARGE: Record<string, string> = {
-  opcode: "#5b4bd5",
-  rd: "#0b6e70",
-  funct3: "#b35a00",
-  rs1: "#1e7a43",
-  rs2: "#a3134b",
-  funct7: "#6d4c41",
-  imm: "#1565c0",
+  opcode: "var(--f3-opcode-bg)",
+  rd: "var(--f3-rd-bg)",
+  funct3: "var(--f3-funct3-bg)",
+  rs1: "var(--f3-rs1-bg)",
+  rs2: "var(--f3-rs2-bg)",
+  funct7: "var(--f3-funct7-bg)",
+  imm: "var(--f3-imm-bg)",
 };
 
-// Farger for det som ikke er et bitfelt. PC har mørk tekst fordi lys gul ikke gir nok kontrast med hvit.
-export const PC_FARGE = "#ffd54f";
-export const MINNE_FARGE = "#455a64";
+export const PC_FARGE = "var(--f3-pc-bg)";
+export const MINNE_FARGE = "var(--f3-minne-bg)";
 
-// Farge for en rolle. Samme rolle har samme farge i alle figurer, kodevinduer og forklaringer i forelesningen.
+const ROLLER = new Set(["rs1", "rs2", "rd", "imm", "opcode", "funct3", "funct7", "pc", "minne"]);
+
+// Farge for kanter, piler og tekst direkte på siden. Følger lys og mørk modus (se lec3-farger.ts).
 export function rolleFarge(rolle: string): string {
-  if (rolle === "pc") return PC_FARGE;
-  if (rolle === "minne") return MINNE_FARGE;
-  return FELT_FARGE[rolle] ?? "#607d8b";
+  return ROLLER.has(rolle) ? `var(--f3-${rolle}-side)` : "var(--muted)";
 }
 
 // Forklarer et tall som binær ved å dele det opp i to-potenser. Negative tall vises i 2’s komplement.

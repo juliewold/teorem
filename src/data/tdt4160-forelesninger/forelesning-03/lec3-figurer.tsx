@@ -1,4 +1,5 @@
 import { kodeDeler, kjorEnSteg, koding, rolleFarge, type Felt, type Maskin } from "./riscv";
+import { brikkeStil, rolleStil } from "./lec3-farger";
 
 export function KodeLinje({ linje }: { linje: string }) {
   return (
@@ -28,7 +29,7 @@ export function Legende() {
     <ul className="t4160-legende" aria-label="Fargeforklaring">
       {LEGENDE.map(l => (
         <li key={l.rolle}>
-          <span className={`t4160-chip${l.rolle === "pc" ? " is-lys" : ""}`} style={{ background: rolleFarge(l.rolle) }}>{l.navn}</span>
+          <span className="t4160-chip" style={brikkeStil(l.rolle)}>{l.navn}</span>
           <span className="t4160-legende-tekst">{l.hva}</span>
         </li>
       ))}
@@ -52,7 +53,7 @@ export function BitRad({ felt, liten = false }: { felt: Felt[]; liten?: boolean 
         {felt.map((f, i) => {
           const bredde = f.hoy - f.lav + 1;
           return (
-            <div key={i} className="t4160-felt" style={{ flex: `${bredde} 0 ${bredde * 14}px`, background: f.farge }}>
+            <div key={i} className="t4160-felt" style={{ flex: `${bredde} 0 ${bredde * 14}px`, background: f.farge, color: rolleStil(f.navn).tekst, border: `1px solid ${rolleStil(f.navn).c}` }}>
               <span className="t4160-felt-navn">{f.navn}</span>
               {!liten && <span className="t4160-felt-verdi">{f.verdi}</span>}
             </div>
@@ -71,7 +72,7 @@ export function LastLagreKjede({ maskin, linje }: { maskin: Maskin; linje: strin
   const imm = i.imm ?? 0;
   const adr = (base + imm) >>> 0;
   const boks = (tekst: string, rolle: string) => (
-    <span className={`t4160-kjede-boks${rolle === "pc" ? " is-lys" : ""}`} style={{ background: rolleFarge(rolle) }}>{tekst}</span>
+    <span className="t4160-kjede-boks" style={brikkeStil(rolle)}>{tekst}</span>
   );
   const pil = (rolle: string) => <span className="t4160-pil" style={{ ["--pil" as string]: rolleFarge(rolle) }} aria-hidden="true" />;
 
@@ -125,14 +126,14 @@ export function KontrollflytKart({ linjer, pc, linje, maskin }: { linjer: string
       <svg className="t4160-kontroll-svg" width={70} height={hoyde} viewBox={`0 0 70 ${hoyde}`} aria-hidden="true">
         <defs>
           <marker id="pil-hopp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth={7} markerHeight={7} orient="auto">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill={rolleFarge("pc")} />
+            <path d="M 0 0 L 10 5 L 0 10 z" style={{ fill: rolleFarge("pc") }} />
           </marker>
         </defs>
         {hopp && mal !== undefined && mal <= linjer.length && (
-          <path d={`M 62 ${y(aktiv)} C 6 ${y(aktiv)}, 6 ${y(mal)}, 62 ${y(mal)}`} fill="none" stroke={rolleFarge("pc")} strokeWidth={3} markerEnd="url(#pil-hopp)" />
+          <path d={`M 62 ${y(aktiv)} C 6 ${y(aktiv)}, 6 ${y(mal)}, 62 ${y(mal)}`} fill="none" style={{ stroke: rolleFarge("pc") }} strokeWidth={3} markerEnd="url(#pil-hopp)" />
         )}
         {!hopp && aktiv + 1 <= linjer.length && (
-          <line x1={34} y1={y(aktiv) + 14} x2={34} y2={y(aktiv + 1) - 14} stroke="#9e9e9e" strokeWidth={2} strokeDasharray="4 4" />
+          <line x1={34} y1={y(aktiv) + 14} x2={34} y2={y(aktiv + 1) - 14} strokeWidth={2} strokeDasharray="4 4" style={{ stroke: "var(--muted)" }} />
         )}
       </svg>
       <ol className="t4160-kontroll-liste">
@@ -181,7 +182,7 @@ export function MinneOrd({ maskin }: { maskin: Maskin }) {
               <td>{a}</td>
               <td>{v}</td>
               <td>0x{v.toString(16).toUpperCase().padStart(8, "0")}</td>
-              <td>{erSp ? <span className="t4160-chip" style={{ background: rolleFarge("rs1") }}>sp</span> : null}</td>
+              <td>{erSp ? <span className="t4160-chip" style={brikkeStil("rs1")}>sp</span> : null}</td>
             </tr>
           );
         })}
