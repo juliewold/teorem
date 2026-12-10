@@ -94,6 +94,26 @@ testet automatisk.
 I stakkfiguren får ra og s0 fargen for sin rolle i hvert steg: rosa når de lagres (rs2),
 og grønnblå når de hentes (rd). Verktøy i oppstart har kontur uten farge, og filer har grå flate.
 
+### Rollekart for F1, F2 og E1
+
+F1, F2 og E1 bruker de samme Algdat-rollene som F3 og F4. Koblingen ligger i `ROLLE_FOR` i
+`shared/farger.ts`, så en forelesning kan bruke navn som betyr noe i stoffet, mens fargen er den
+samme som i resten av faget.
+
+| Forelesningsrolle | Algdat-rolle | Brukes for |
+| --- | --- | --- |
+| `verdi` | imm (blå) | Tall og verdier, og et bit som er 1 |
+| `instruksjon` | opcode (fiolett) | Instruksjonen og operasjonen den utfører |
+| `valg` | funct3 (oransje) | Valg av operasjon, og advarsler som overflyt |
+| `kilde` | rs1 (grønn) | Første kilde (A) |
+| `kilde2` | rs2 (rosa) | Andre kilde (B) |
+| `mål` | rd (blågrønn) | Resultatet (C) |
+| `tilstand` | pc (amber) | Bærtall, klokke og programteller |
+| `minne` | minne (skiferblå) | Minneadresser og minneceller |
+
+Inaktive verdier og bit som er 0 får nøytral, nedtonet stil (`INAKTIV_STIL`). Ledninger uten signal
+er grå, og ledninger med signal får rollefargen for siden.
+
 Kontroll: `F3_FARGER` i `forelesning-03/lec3-farger.ts` er definisjonene. `FELT_FARGE` og `PC_FARGE` i
 `forelesning-03/riscv.ts` peker på pastellbakgrunnene. Testen `hver rolle har en fast farge` i
 `tests/tdt4160-forelesning-3.test.mjs` sjekker at variablene peker riktig, ikke kontrasten.
