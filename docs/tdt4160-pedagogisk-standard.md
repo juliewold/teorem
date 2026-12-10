@@ -31,6 +31,30 @@ når de gjør temaet lettere å forstå, og utelat dem når de bare gir mer teks
 
 ## Visuell standard
 
+> **Status: utkast, ikke godkjent.** Standarden brukes ikke på resten av faget før
+> læreren har godkjent den i Brave. Forrige utkast ble avvist fordi forelesningen fungerte
+> mer som et oppslagsverk enn et visuelt læremiddel, og fordi minnekartet hadde overlappende
+> tekst, adresser og piler.
+
+Kravene under gjelder for neste utkast og er en konkretisering av det som er avvist.
+Modellen er interaktive læremidler som VisuAlgo og simuleringene i TDT4120.
+
+- **Ett konsept om gangen.** Konkret eksempel først, deretter figur, og teori sist.
+- **Ingen overlapp.** Tekst, piler, adresser og etiketter skal ikke krysse hverandre.
+  Kontroller det i nettleseren, og mål tekstens plass i SVG-en der det er tvil.
+- **Bruk plassen.** Figuren skal fylle bredden i innholdsfeltet uten å bli unødvendig stor.
+- **Fargede kodevinduer** med monospace-skrift. Roller har fast farge (se tabellen under).
+- **Knytt sammen.** Kode, registre, bitfelt, adresser og verdier skal peke på hverandre
+  med fargede piler eller kurver, ikke bare stå ved siden av hverandre.
+- **Referansekortet aktivt.** Vis hvilke felt kortet gir, og hvor de ligger, i figuren.
+- **Visuell kontroll før godkjenning.** TypeScript, lint og tester er ikke nok. Ferske
+  skjermbilder i lys og mørk modus, mobil og desktop skal inspiseres før visningen
+  godkjennes. Et utdatert skjermbilde, eller et skjermbilde i feil tema, gjelder ikke.
+
+Teknisk: den delte stilen `.fl-root svg text` i `forelesninger.css` overstyrer skriftfarge
+og størrelse på SVG-tekst. Sett `fill` og `fontSize` som inline stil i nye figurer.
+Farger for bokser og tekst i SVG-er skal følge temaet (`var(--surface)`, `var(--fg)`).
+
 Forelesningene er visuelle læremidler, ikke digitale lærebøker. Standarden under
 gjelder alle forelesninger, og F3 er malen.
 
@@ -54,8 +78,8 @@ skrevet i et annet).
 | minne | `#455a64` (skiferblå) | Adresser og verdier i minnet |
 
 Fargene er valgt slik at hvit tekst har minst 4,5:1 kontrast. Gul har mørk tekst.
-Stakken og verktøy i oppstart har egne figurer: stakken bruker gul for ra og rosa
-for lagrede registre, og verktøy i oppstart har kontur uten farge.
+I stakkfiguren får ra og s0 fargen for sin rolle i hvert steg: rosa når de lagres (rs2),
+og grønnblå når de hentes (rd). Verktøy i oppstart har kontur uten farge, og filer har grå flate.
 
 Kontroll: `FELT_FARGE` og `PC_FARGE` i `forelesning-03/riscv.ts` er definisjonene.
 Testen `hver rolle har en fast farge` i `tests/tdt4160-forelesning-3.test.mjs` sjekker kontrasten.
