@@ -1,6 +1,6 @@
 // Forelesningene i TDT4160 i rekkefølgen i semesterplanen. `key` er adressen (…/f1, …/e1).
 // Titlene for F11–F13 er foreløpige.
-// `ready` er satt når innholdet er bygget og kontrollert. F1, F2, E1, F3, F4, E2, F5 og F6 er ferdige.
+// `ready` er satt når innholdet er bygget og kontrollert. F1, F2, E1, F3, F4, E2, F5, F6 og F7 er ferdige.
 export type LectureInfo = { key: string; heading: string; title: string; ready: boolean };
 
 const ENTRIES: Array<Omit<LectureInfo, "ready"> & { ready?: boolean }> = [
@@ -12,7 +12,7 @@ const ENTRIES: Array<Omit<LectureInfo, "ready"> & { ready?: boolean }> = [
   { key: "e2", heading: "Ekstraforelesning 2", title: "Sekvensiell logikk", ready: true },
   { key: "f5", heading: "Forelesning 5", title: "Aritmetisk-logisk enhet", ready: true },
   { key: "f6", heading: "Forelesning 6", title: "Flyttall og flersykelprosessor", ready: true },
-  { key: "f7", heading: "Forelesning 7", title: "Samlebåndsprosessorer" },
+  { key: "f7", heading: "Forelesning 7", title: "Samlebåndsprosessorer", ready: true },
   { key: "f8", heading: "Forelesning 8", title: "Datafarer, kontrollfarer, og avbrudd" },
   { key: "f9", heading: "Forelesning 9", title: "Høytytelsesprosessorer og minnehierarki" },
   { key: "f10", heading: "Forelesning 10", title: "Minneteknologi og bedre hurtigbuffer" },
