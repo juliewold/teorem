@@ -7,6 +7,9 @@ import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type Spor,
 // Datastien i enkeltsykelprosessoren (figur 4.21 i læreboken). Én instruksjon om gangen, med de sju stegene i STEG.
 // Aktive komponenter og ledninger har rollefargen sin. Inaktive deler er nedtonet. Verdiene vises på figuren og i panelet under.
 
+// Verdiene i modellen er 32-bit uten fortegn. I figuren vises de med fortegn, så 10 − 20 gir −10.
+const tall = (n: number): string => String(n | 0);
+
 const BREDDE = 1000;
 const HOYDE = 600;
 
@@ -73,10 +76,10 @@ function leserRs2(gruppe: Spor["gruppe"]): boolean {
 
 // Verdiene som skrives ved siden av en ledning når den er aktiv. Plasseringen er valgt slik at teksten ikke ligger oppå en ledning.
 const VERDI_VEI: Array<{ vei: string; x: number; y: number; anchor: "start" | "end"; rolle: Rolle; tekst: (s: Spor) => string | undefined }> = [
-  { vei: "rd1", x: 404, y: 250, anchor: "start", rolle: "rs1", tekst: s => String(s.rs1Verdi) },
-  { vei: "rd2", x: 404, y: 292, anchor: "start", rolle: "rs2", tekst: s => String(s.rs2Verdi) },
+  { vei: "rd1", x: 404, y: 250, anchor: "start", rolle: "rs1", tekst: s => tall(s.rs1Verdi) },
+  { vei: "rd2", x: 404, y: 292, anchor: "start", rolle: "rs2", tekst: s => tall(s.rs2Verdi) },
   { vei: "zero", x: 556, y: 236, anchor: "start", rolle: "pc", tekst: s => `Zero ${s.zero ? 1 : 0}` },
-  { vei: "aluRes", x: 606, y: 292, anchor: "start", rolle: "rd", tekst: s => String(s.aluResultat) },
+  { vei: "aluRes", x: 606, y: 292, anchor: "start", rolle: "rd", tekst: s => tall(s.aluResultat) },
   { vei: "immAmux", x: 446, y: 398, anchor: "start", rolle: "imm", tekst: s => (s.kontroll.ALUSrc === 1 ? String(s.imm) : undefined) },
   { vei: "dmemLes", x: 766, y: 314, anchor: "start", rolle: "minne", tekst: s => (s.minneLest !== undefined ? String(s.minneLest) : undefined) },
 ];
@@ -103,8 +106,12 @@ function aktive(steg: Steg, s: Spor): { komp: Set<string>; veier: Set<string> } 
       break;
     case "les":
       komp.add("regs");
-      ["rs1", "rs2", "rd1", "rd2"].forEach(x => veier.add(x));
-      if (s.gruppe === "sw" || s.gruppe === "beq" || s.gruppe === "R") veier.add("rs2");
+      veier.add("rs1");
+      veier.add("rd1");
+      if (leserRs2(s.gruppe)) {
+        veier.add("rs2");
+        veier.add("rd2");
+      }
       break;
     case "alu":
       ["alu", "actrl"].forEach(x => komp.add(x));
@@ -168,13 +175,13 @@ function stegVerdier(steg: Steg, s: Spor): Array<{ tekst: string; rolle?: Rolle 
       ];
     case "les":
       return [
-        { tekst: `Read data 1 (x${s.felt.rs1}) = ${s.rs1Verdi}`, rolle: "rs1" },
-        { tekst: `Read data 2 (x${s.felt.rs2}) = ${s.rs2Verdi}`, rolle: "rs2" },
+        { tekst: `Read data 1 (x${s.felt.rs1}) = ${tall(s.rs1Verdi)}`, rolle: "rs1" },
+        ...(leserRs2(s.gruppe) ? [{ tekst: `Read data 2 (x${s.felt.rs2}) = ${tall(s.rs2Verdi)}`, rolle: "rs2" as Rolle }] : []),
       ];
     case "alu":
       return [
-        { tekst: `ALUSrc = ${s.kontroll.ALUSrc}: ${s.kontroll.ALUSrc === 1 ? `imm = ${s.imm}` : `x${s.felt.rs2} = ${s.rs2Verdi}`}`, rolle: s.kontroll.ALUSrc === 1 ? "imm" : "rs2" },
-        { tekst: `ALU-resultat = ${s.aluResultat}`, rolle: "rd" },
+        { tekst: `ALUSrc = ${s.kontroll.ALUSrc}: ${s.kontroll.ALUSrc === 1 ? `imm = ${s.imm}` : `x${s.felt.rs2} = ${tall(s.rs2Verdi)}`}`, rolle: s.kontroll.ALUSrc === 1 ? "imm" : "rs2" },
+        { tekst: `ALU-resultat = ${tall(s.aluResultat)}`, rolle: "rd" },
         { tekst: `Zero = ${s.zero ? 1 : 0}`, rolle: "pc" },
       ];
     case "minne":
@@ -182,7 +189,7 @@ function stegVerdier(steg: Steg, s: Spor): Array<{ tekst: string; rolle?: Rolle 
       if (s.minneSkrevet) return [{ tekst: `Skrevet til ${s.minneSkrevet.adresse}: ${s.minneSkrevet.verdi}`, rolle: "minne" }];
       return [{ tekst: "Ikke brukt for denne instruksjonen", rolle: undefined }];
     case "skriv":
-      if (s.registerSkrevet) return [{ tekst: `x${s.registerSkrevet.nr} = ${s.registerSkrevet.til} (var ${s.registerSkrevet.fra})`, rolle: "rd" }];
+      if (s.registerSkrevet) return [{ tekst: `x${s.registerSkrevet.nr} = ${tall(s.registerSkrevet.til)} (var ${tall(s.registerSkrevet.fra)})`, rolle: "rd" }];
       return [{ tekst: `RegWrite = ${s.kontroll.RegWrite}. Ingen register skrives.`, rolle: undefined }];
     case "pc":
       return [
@@ -225,6 +232,8 @@ export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
   const { komp, veier } = aktive(steg, spor);
   const k = spor.kontroll;
   const aluSignal = (s: number | string) => (s === 1 ? "1" : s === 0 ? "0" : "X");
+  // En komponent viser verdien sin først i steget der den blir brukt, så figuren ikke røper svaret tidlig.
+  const na = (s: Steg) => STEG.indexOf(steg) >= STEG.indexOf(s);
   // Aktive komponenter har pastellfarge og kant i rollefargen. Inaktive har grå kant og nedtonet flate, men teksten er lesbar.
   const kompStil = (id: string) => {
     const c = KOMP[id];
@@ -288,21 +297,21 @@ export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
 
       {/* Komponentene */}
       {rom("pc", 40, 250, 60, 70, ["PC", String(spor.pc)])}
-      {rom("add4", 150, 40, 100, 44, ["PC + 4", String(spor.pcPluss4)])}
-      {rom("bradd", 560, 40, 100, 44, ["PC + imm", spor.gruppe === "beq" ? String(spor.branchMaal) : "–"])}
-      {rom("ctrl", 300, 150, 170, 44, ["Kontrollenhet", spor.gruppe === "R" ? "R-format" : spor.gruppe])}
+      {rom("add4", 150, 40, 100, 44, ["PC + 4", na("hent") ? String(spor.pcPluss4) : ""])}
+      {rom("bradd", 560, 40, 100, 44, ["PC + imm", spor.gruppe !== "beq" ? "–" : na("alu") ? String(spor.branchMaal) : ""])}
+      {rom("ctrl", 300, 150, 170, 44, ["Kontrollenhet", na("kontroll") ? (spor.gruppe === "R" ? "R-format" : spor.gruppe) : ""])}
       {rom("imem", 120, 250, 110, 110, ["Instr.-minne", `${spor.ord.toString(16).toUpperCase().padStart(8, "0")}`])}
       {rom("regs", 280, 240, 120, 170, [
         "Registerfil",
-        `x${spor.felt.rs1} = ${spor.rs1Verdi}`,
-        ...(leserRs2(spor.gruppe) ? [`x${spor.felt.rs2} = ${spor.rs2Verdi}`] : []),
-        ...(spor.kontroll.RegWrite === 1 && (steg === "skriv" || steg === "pc") ? [`x${spor.felt.rd} ← ${spor.skriveData}`] : []),
+        na("les") ? `x${spor.felt.rs1} = ${tall(spor.rs1Verdi)}` : "",
+        ...(leserRs2(spor.gruppe) && na("les") ? [`x${spor.felt.rs2} = ${tall(spor.rs2Verdi)}`] : []),
+        ...(spor.kontroll.RegWrite === 1 && (steg === "skriv" || steg === "pc") ? [`x${spor.felt.rd} ← ${tall(spor.skriveData)}`] : []),
       ])}
-      {rom("immgen", 120, 440, 110, 40, ["Fortegn", `imm = ${spor.imm}`])}
-      {rom("actrl", 500, 400, 100, 40, ["ALU control", spor.aluKontroll.kode])}
-      {rom("alu", 530, 262, 70, 90, ["ALU", String(spor.aluResultat)])}
-      {rom("dmem", 650, 262, 110, 110, ["Data-minne", spor.minneAdresse !== undefined ? `adr ${spor.minneAdresse}` : "ikke i bruk"])}
-      {rom("and", 556, 146, 48, 48, ["&", spor.gruppe === "beq" ? (spor.zero ? "1" : "0") : "–"])}
+      {rom("immgen", 120, 440, 110, 40, ["Fortegn", spor.gruppe === "R" ? "–" : na("kontroll") ? `imm = ${spor.imm}` : ""])}
+      {rom("actrl", 500, 400, 100, 40, ["ALU control", na("kontroll") ? spor.aluKontroll.kode : ""])}
+      {rom("alu", 530, 262, 70, 90, ["ALU", na("alu") ? tall(spor.aluResultat) : ""])}
+      {rom("dmem", 650, 262, 110, 110, ["Data-minne", !na("minne") ? "" : spor.minneAdresse !== undefined ? `adr ${spor.minneAdresse}` : "ikke i bruk"])}
+      {rom("and", 556, 146, 48, 48, ["&", spor.gruppe !== "beq" ? "–" : na("alu") ? (spor.zero ? "1" : "0") : ""])}
 
       {/* Multipleksere og trapeser */}
       <g>
@@ -320,9 +329,9 @@ export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
 
       {/* Verdier på ledningene og feltnavn fra instruksjonen */}
       <text x="255" y="264" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14 }}>rs1</text>
-      <text x="255" y="286" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14 }}>rs2</text>
+      {leserRs2(spor.gruppe) && <text x="255" y="286" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14 }}>rs2</text>}
       <text x="255" y="330" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14 }}>rd</text>
-      <text x="290" y="466" textAnchor="start" style={{ fill: "var(--fg)", fontSize: 14 }}>{k.ALUSrc === 1 ? `imm = ${spor.imm}` : ""}</text>
+      <text x="290" y="466" textAnchor="start" style={{ fill: "var(--fg)", fontSize: 14 }}>{k.ALUSrc === 1 && na("kontroll") ? `imm = ${spor.imm}` : ""}</text>
 
       {/* Kontrollsignalene. Hver etikett står ved sin ledning, under bussen, eller over den der det er plass. */}
       <g style={{ fontSize: 14 }}>
@@ -334,7 +343,7 @@ export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
           { x: 846, y: 232, anchor: "start" as const, navn: "MemtoReg", v: k.MemtoReg },
           { x: 584, y: 206, anchor: "start" as const, navn: "Branch", v: k.Branch },
         ].map(l => (
-          <text key={l.navn} x={l.x} y={l.y} textAnchor={l.anchor} style={{ fill: l.v === 1 ? "var(--fg)" : "var(--muted)", fontSize: 14, fontWeight: l.v === 1 ? 700 : 400 }}>
+          <text key={l.navn} x={l.x} y={l.y} textAnchor={l.anchor} style={{ fill: l.v === 1 ? "var(--fg)" : "var(--muted)", fontSize: 14, fontWeight: l.v === 1 ? 700 : 400, fontStyle: l.v === "X" ? "italic" : "normal" }}>
             {l.navn} {aluSignal(l.v)}
           </text>
         ))}
@@ -386,7 +395,16 @@ export function DatastiLab() {
       </div>
 
       <div className="t4160-datasti-figur">
-        <DatastiSVG spor={spor} steg={aktivSteg} />
+        <p className="t4160-merk">
+        De sju stegene er ikke sju klokkesykluser. Dette er en enkeltsykelprosessor: alle stegene skjer i samme klokkesyklus. Stegene viser bare rekkefølgen signalene påvirker hverandre i, og klokkesyklusen må være lang nok til den tyngste veien.
+      </p>
+      <div className="t4160-datasti-forklaring" aria-label="Forklaring av figuren">
+        <span><strong className="t4160-kontroll-1">1</strong> signalet er aktivt</span>
+        <span><span className="t4160-kontroll-0">0</span> signalet er inaktivt</span>
+        <span><em className="t4160-kontroll-x">X</em> don’t care: verdien brukes ikke</span>
+        <span><span className="t4160-veiforklaring-inaktiv">grå linje</span> ledningen er ikke i bruk i steget</span>
+      </div>
+      <DatastiSVG spor={spor} steg={aktivSteg} />
       </div>
 
       <div className="t4160-datasti-info">
@@ -405,7 +423,7 @@ export function DatastiLab() {
             {(Object.keys(KONTROLLORD[spor.gruppe]) as Array<keyof typeof KONTROLLORD.R>).map(sig => {
               const v = KONTROLLORD[spor.gruppe][sig];
               return (
-                <span key={sig} className="t4160-chip" style={v === 1 ? brikkeStil("pc") : { background: "var(--surface)", color: "var(--muted)", border: "1px solid var(--line)" }}>
+                <span key={sig} className="t4160-chip" style={v === 1 ? brikkeStil("opcode") : v === "X" ? { background: "transparent", color: "var(--muted)", border: "1px dashed var(--muted)", fontStyle: "italic" } : { background: "var(--surface)", color: "var(--muted)", border: "1px solid var(--line)" }}>
                   {sig} = {String(v)}
                 </span>
               );

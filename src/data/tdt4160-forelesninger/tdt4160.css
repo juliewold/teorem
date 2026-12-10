@@ -301,3 +301,8 @@
 .fl-root .t4160-komp-kort figcaption span { color: var(--muted); }
 .fl-root .t4160-komp-svg { width: 100%; height: auto; display: block; }
 .fl-root .t4160-komp-svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
+.fl-root .t4160-datasti-forklaring { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; color: var(--fg); }
+.fl-root .t4160-kontroll-1 { color: var(--fg); font-weight: 700; }
+.fl-root .t4160-kontroll-0 { color: var(--muted); }
+.fl-root .t4160-kontroll-x { color: var(--muted); font-style: italic; }
+.fl-root .t4160-veiforklaring-inaktiv { color: var(--muted); }
