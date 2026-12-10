@@ -1,5 +1,5 @@
 // Forelesningene i TDT4160 i rekkefølgen i semesterplanen. `key` er adressen (…/f1, …/e1).
-// Titlene for F11–F13 er foreløpige.
+// Titlene for F12 og F13 er foreløpige.
 // `ready` er satt når innholdet er bygget og kontrollert. F1–F9 og E1–E2 er ferdige.
 export type LectureInfo = { key: string; heading: string; title: string; ready: boolean };
 
@@ -16,9 +16,9 @@ const ENTRIES: Array<Omit<LectureInfo, "ready"> & { ready?: boolean }> = [
   { key: "f8", heading: "Forelesning 8", title: "Datafarer, kontrollfarer, og avbrudd", ready: true },
   { key: "f9", heading: "Forelesning 9", title: "Høytytelsesprosessorer og minnehierarki", ready: true },
   { key: "f10", heading: "Forelesning 10", title: "Minneteknologi og bedre hurtigbuffer", ready: true },
-  { key: "f11", heading: "Forelesning 11", title: "Virtuelt minne" },
-  { key: "f12", heading: "Forelesning 12", title: "Parallelle datamaskiner" },
-  { key: "f13", heading: "Forelesning 13", title: "Akseleratorer" },
+  { key: "f11", heading: "Forelesning 11", title: "Virtuelt minne", ready: true },
+  { key: "f12", heading: "Forelesning 12", title: "Multiprosessorer og akseleratorer" },
+  { key: "f13", heading: "Forelesning 13", title: "Ønskereprise" },
 ];
 
 export const COURSE_LECTURES: LectureInfo[] = ENTRIES.map(entry => ({ ready: false, ...entry }));
