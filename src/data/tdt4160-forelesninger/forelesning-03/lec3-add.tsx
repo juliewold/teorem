@@ -48,7 +48,9 @@ export function AddLab() {
   const { t1, t2 } = VERDIER[verdiNr];
   const sum = t1 + t2;
 
-  const kilder = steg >= 1;
+  // Verdiene i kildene vises fra start. Pilene og operasjonen kommer i de neste stegene.
+  const kilder = true;
+  const pilerSynlige = steg >= 1;
   const sumSynlig = steg >= 2;
   const resultat = steg >= 3;
 
@@ -65,7 +67,7 @@ export function AddLab() {
           <defs>
             {(["rs1", "rs2", "rd"] as const).map(r => (
               <marker key={r} id={`add-pil-${r}`} viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" style={{ fill: rolleStil(r).c }} />
+                <path d="M 0 0 L 10 5 L 0 10 z" style={{ fill: rolleStil(r).side }} />
               </marker>
             ))}
           </defs>
@@ -75,19 +77,19 @@ export function AddLab() {
           <text x={36} y={48} style={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}>assembly</text>
           <text x={36} y={102} fontFamily="ui-monospace, Menlo, monospace" style={{ fontSize: 20 }}>
             {DELER.map((d, n) => (
-              <tspan key={n} style={d.rolle ? { fill: rolleStil(d.rolle).c, fontWeight: 800 } : { fill: "var(--fg)" }}>{d.tekst}</tspan>
+              <tspan key={n} style={d.rolle ? { fill: rolleStil(d.rolle).side, fontWeight: 800 } : { fill: "var(--fg)" }}>{d.tekst}</tspan>
             ))}
           </text>
 
           {/* Kildene, til venstre for operasjonen */}
-          <Kort x={300} y={40} rolle="rs1" navn="t1 · kilde" verdi={kilder ? String(t1) : "?"} vis={kilder} />
-          <Kort x={300} y={150} rolle="rs2" navn="t2 · kilde" verdi={kilder ? String(t2) : "?"} vis={kilder} />
+          <Kort x={300} y={40} rolle="rs1" navn="t1 · kilde" verdi={String(t1)} vis={kilder} />
+          <Kort x={300} y={150} rolle="rs2" navn="t2 · kilde" verdi={String(t2)} vis={kilder} />
 
           {/* Piler fra kildene inn i operasjonen */}
-          {kilder && (
+          {pilerSynlige && (
             <g>
-              <path d={`M 450 72 C 470 72, 468 88, 480 88`} fill="none" style={{ stroke: rolleStil("rs1").c }} strokeWidth={2.5} markerEnd="url(#add-pil-rs1)" />
-              <path d={`M 450 182 C 470 182, 468 136, 480 136`} fill="none" style={{ stroke: rolleStil("rs2").c }} strokeWidth={2.5} markerEnd="url(#add-pil-rs2)" />
+              <path d={`M 450 72 C 470 72, 468 88, 480 88`} fill="none" style={{ stroke: rolleStil("rs1").side }} strokeWidth={2.5} markerEnd="url(#add-pil-rs1)" />
+              <path d={`M 450 182 C 470 182, 468 136, 480 136`} fill="none" style={{ stroke: rolleStil("rs2").side }} strokeWidth={2.5} markerEnd="url(#add-pil-rs2)" />
             </g>
           )}
 
@@ -102,7 +104,7 @@ export function AddLab() {
 
           {/* Pil fra operasjonen til målet */}
           {resultat && (
-            <path d={`M ${CX + R} ${CY} C 555 ${CY}, 560 128, 590 128`} fill="none" style={{ stroke: rolleStil("rd").c }} strokeWidth={2.5} markerEnd="url(#add-pil-rd)" />
+            <path d={`M ${CX + R} ${CY} C 555 ${CY}, 560 128, 590 128`} fill="none" style={{ stroke: rolleStil("rd").side }} strokeWidth={2.5} markerEnd="url(#add-pil-rd)" />
           )}
 
           {/* Målregisteret */}

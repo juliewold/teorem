@@ -51,15 +51,16 @@ Modellen er interaktive læremidler som VisuAlgo og simuleringene i TDT4120.
   skjermbilder i lys og mørk modus, mobil og desktop skal inspiseres før visningen
   godkjennes. Et utdatert skjermbilde, eller et skjermbilde i feil tema, gjelder ikke.
 
-Pastellpalett (utkast, forelesning 3 tema 2.1): hver rolle har en lys bakgrunn og mørk tekst,
-og en sterk farge for piler, kanter og aktive elementer. Paletten ligger i
-`forelesning-03/lec3-farger.ts`. De sterke fargene er de samme som i bitfeltene, slik at
-piler og kanter stemmer med simulatorene. Tokens står rett over sitt bitfelt, så
-forbindelsene ikke krysser. Tekst på pastell skal ha minst 4,5:1 i begge temaene.
+Paletten er hentet fra TDT4120 (Algdat), `lec12-farger.tsx` og `forelesninger.css`, og ligger i
+`forelesning-03/lec3-farger.ts`. Hver rolle har en pastellbakgrunn med mørk tekst, en sterk farge
+for kanter, og en lysere variant som brukes for tekst og piler på mørk side. Pastellbakgrunnen er den
+samme i lys og mørk modus, som i Algdat. Bruk `rolleStil`, `brikkeStil` og `rolleFarge`. Ikke bruk
+faste fargeverdier i figurer. Alle roller i TDT4160 skal bruke denne paletten, også simulatorer og
+eksamensbokser.
 
 Teknisk: den delte stilen `.fl-root svg text` i `forelesninger.css` overstyrer skriftfarge
 og størrelse på SVG-tekst. Sett `fill` og `fontSize` som inline stil i nye figurer.
-Farger for bokser og tekst i SVG-er skal følge temaet (`var(--surface)`, `var(--fg)`).
+Nøytrale farger for bokser og tekst i SVG-er følger temaet (`var(--surface)`, `var(--fg)`, `var(--muted)`).
 
 Forelesningene er visuelle læremidler, ikke digitale lærebøker. Standarden under
 gjelder alle forelesninger, og F3 er malen.

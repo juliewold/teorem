@@ -68,8 +68,8 @@ function BitFigur({ tokens, felt, verdi, navn, forbindelser, fremhev, rolleNavn 
     <svg viewBox={`0 ${vy} ${W} ${hoyde - vy}`} className="t4160-bitfig" role="img" aria-label={`Figur som viser ${beskrivelse} og bitfeltene`}>
       {forbindelser && tokPos.flatMap((t, i) => blokk.filter(b => b.f.navn === t.rolle).map(b => (
         <g key={`k${i}-${b.f.hoy}`}>
-          <path d={`M ${t.cx} ${TOK_Y + TOK_H} C ${t.cx} ${midY}, ${b.cx} ${midY}, ${b.cx} ${BLK_Y - 4}`} fill="none" strokeWidth={2.5} style={{ stroke: rolleStil(t.rolle).c }} />
-          <circle cx={b.cx} cy={BLK_Y - 4} r={4} style={{ fill: rolleStil(t.rolle).c }} />
+          <path d={`M ${t.cx} ${TOK_Y + TOK_H} C ${t.cx} ${midY}, ${b.cx} ${midY}, ${b.cx} ${BLK_Y - 4}`} fill="none" strokeWidth={2.5} style={{ stroke: rolleStil(t.rolle).side }} />
+          <circle cx={b.cx} cy={BLK_Y - 4} r={4} style={{ fill: rolleStil(t.rolle).side }} />
         </g>
       )))}
       {tokPos.map((t, i) => {
@@ -126,7 +126,6 @@ function tabellTekst(mnemonic: string): string {
   return deler.join(" · ");
 }
 
-const KODE_STEG = ["Instruksjonen", "Formatet", "Verdiene", "Ordet"];
 const DEKOD_STEG = ["Ordet", "Opcode", "Feltene", "Assembly"];
 
 export function KodingLab() {
@@ -141,14 +140,11 @@ export function KodingLab() {
   function velgModus(m: "kode" | "dekode") { setModus(m); setSteg(0); }
   function velgEksempel(n: number) { setEx(n); setSteg(0); }
 
-  const tittel = modus === "kode" ? KODE_STEG[steg] : DEKOD_STEG[steg];
-  const tekst = modus === "kode"
-    ? [
-        e.beskrivelse,
-        `${k.format}-format. Referansekortet forteller hvor hvert felt ligger.`,
-        "Registre settes inn som 5 bit hver. Oppgavetabellen gir opcode og funct, som ikke står på kortet.",
-        "De 32 bitene skrives i heksadesimal, fire bit om gangen.",
-      ][steg]
+  // Kodingen er én prosess som vises samlet: kode, felt, verdier og heks. Dekoding har flere steg.
+  const erDekode = modus === "dekode";
+  const tittel = erDekode ? DEKOD_STEG[steg] : "Assembly til maskinkode";
+  const tekst = !erDekode
+    ? e.beskrivelse
     : [
         "Maskinkoden er ett 32-bit ord. Les det i fire bit om gangen.",
         `Opcode ${opVerdi} (bit 6–0) gir ${d.format}-format.`,
@@ -158,15 +154,8 @@ export function KodingLab() {
 
   // Hva som vises i hvert steg. Samme figur i begge retninger.
   let figur: FigurValg | null;
-  if (modus === "kode") {
-    figur = {
-      tokens: tokensFra(e.linje),
-      felt: steg >= 1 ? k.felt : [],
-      verdi: steg >= 2 ? "alle" : "ingen",
-      navn: steg >= 1,
-      forbindelser: steg >= 2,
-      rolleNavn: steg === 0,
-    };
+  if (!erDekode) {
+    figur = { tokens: tokensFra(e.linje), felt: k.felt, verdi: "alle", navn: true, forbindelser: true };
   } else if (steg === 0) {
     figur = null;
   } else if (steg === 1) {
@@ -176,7 +165,7 @@ export function KodingLab() {
   } else {
     figur = { tokens: tokensFra(d.asm), felt: d.felt, verdi: "ingen", navn: true, forbindelser: true };
   }
-  const visOrd = modus === "dekode" || steg === 3;
+  const visOrd = true;
 
   return (
     <section className="t4160-lab is-lett" aria-label="Instruksjonskoding">
@@ -196,7 +185,7 @@ export function KodingLab() {
       </div>
 
       <div className="t4160-lab-steg">
-        <span className="t4160-lab-teller">Steg {steg + 1} av 4</span>
+        {erDekode && <span className="t4160-lab-teller">Steg {steg + 1} av 4</span>}
         <h4 className="t4160-lab-tittel">{tittel}</h4>
       </div>
       <p className="t4160-lab-tekst">{tekst}</p>
@@ -204,30 +193,28 @@ export function KodingLab() {
       <div className="t4160-lab-figur">
         {figur && (figur.tokens.length > 0 || figur.felt.length > 0) && <BitFigur {...figur} />}
         {visOrd && <OrdRad bin={k.bin} hex={k.hex} />}
-        {modus === "dekode" && steg === 0 && <p className="t4160-lab-liten">Du ser bare ordet her. Figuren kommer i steg 2.</p>}
+        {erDekode && steg === 0 && <p className="t4160-lab-liten">Du ser bare ordet her. Figuren kommer i steg 2.</p>}
       </div>
 
-      {modus === "kode" && steg === 1 && (
+      {!erDekode && (
         <div className="t4160-lab-ref">
           <span className="t4160-lab-ref-tittel">Referansekortet:</span>
           {k.felt.map((f, n) => {
             const s = rolleStil(f.navn);
             return <span key={n} className="t4160-chip" style={{ background: s.bg, color: s.tekst, border: `1px solid ${s.c}` }}>{f.navn} {bitTekst(f)}</span>;
           })}
-        </div>
-      )}
-      {modus === "kode" && steg === 2 && (
-        <div className="t4160-lab-ref">
           <span className="t4160-lab-ref-tittel">Oppgavetabellen:</span>
           <code>{tabellTekst(k.instruksjon.mnemonic)}</code>
           {k.instruksjon.mnemonic === "sub" && <span className="t4160-merk">K25 og K26 har 0110000 for funct7. Standarden har 0100000.</span>}
         </div>
       )}
 
-      <div className="t4160-lab-kontroll">
-        <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
-        <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(3, s + 1))} disabled={steg === 3}>Neste steg</button>
-      </div>
+      {erDekode && (
+        <div className="t4160-lab-kontroll">
+          <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
+          <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(3, s + 1))} disabled={steg === 3}>Neste steg</button>
+        </div>
+      )}
     </section>
   );
 }

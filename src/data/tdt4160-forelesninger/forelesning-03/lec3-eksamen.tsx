@@ -1,18 +1,19 @@
 import { type ReactNode } from "react";
 import { BitRad, KodeLinje } from "./lec3-figurer";
-import { binaerForklaring, dekod, koding, rolleFarge, SUB_MERKNAD } from "./riscv";
+import { binaerForklaring, dekod, koding, SUB_MERKNAD } from "./riscv";
+import { brikkeStil } from "./lec3-farger";
 
 // Eksamensoppgavene i forelesning 3. Oppgavene er gjengitt med egne ord og kildehenvisning, og løsningene vises som steg.
 // Hver oppgave deler opp informasjonen i tre: hva som er gitt i oppgaven, hva som står på referansekortet, og hva du må kunne selv.
 
+// Én linje per kategori, uten egen boks. Skiller det som er gitt, referansekortet og det du må kunne selv.
 function Kategori({ type, liste }: { type: "gitt" | "ref" | "kunne"; liste: string[] }) {
   if (liste.length === 0) return null;
-  const etikett = type === "gitt" ? "Gitt i oppgaven" : type === "ref" ? "Står på referansekortet" : "Må du kunne selv";
+  const etikett = type === "gitt" ? "Gitt" : type === "ref" ? "Referansekortet" : "Må kunne";
   return (
-    <div className={`t4160-kat t4160-kat-${type}`}>
-      <span className="t4160-kat-navn">{etikett}</span>
-      <ul>{liste.map((t, n) => <li key={n}>{t}</li>)}</ul>
-    </div>
+    <span className={`t4160-kat t4160-kat-${type}`}>
+      <span className="t4160-kat-navn">{etikett}:</span> {liste.join(" · ")}
+    </span>
   );
 }
 
@@ -54,7 +55,7 @@ function Kjede({ deler }: { deler: Array<{ tekst: string; rolle?: string }> }) {
       {deler.map((d, n) => (
         <span key={n} className="t4160-kjede-brikke">
           {d.rolle
-            ? <span className={`t4160-kjede-boks${d.rolle === "pc" ? " is-lys" : ""}`} style={{ background: rolleFarge(d.rolle) }}>{d.tekst}</span>
+            ? <span className="t4160-kjede-boks" style={brikkeStil(d.rolle)}>{d.tekst}</span>
             : <span className="t4160-kjede-op">{d.tekst}</span>}
         </span>
       ))}
@@ -153,7 +154,7 @@ export function EksamenD22Endian() {
             {bytes.map((b, n) => (
               <div key={n} className="t4160-byte">
                 <span className="t4160-byte-adr">i+{n}</span>
-                <span className="t4160-byte-verdi" style={{ background: rolleFarge("minne") }}>{b}</span>
+                <span className="t4160-byte-verdi" style={brikkeStil("minne")}>{b}</span>
               </div>
             ))}
           </div>
@@ -164,7 +165,7 @@ export function EksamenD22Endian() {
             {[...bytes].reverse().map((b, n) => (
               <div key={n} className="t4160-byte">
                 <span className="t4160-byte-adr">{n === 0 ? "minst" : n === 3 ? "mest" : ""}</span>
-                <span className="t4160-byte-verdi" style={{ background: rolleFarge("minne") }}>{b}</span>
+                <span className="t4160-byte-verdi" style={brikkeStil("minne")}>{b}</span>
               </div>
             ))}
           </div>
