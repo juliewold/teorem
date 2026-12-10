@@ -1,4 +1,3 @@
-// Tester for beregningene i TDT4160 forelesning 2. Tallene kommer fra lysarkene, eksamenenes sensorveiledninger
 // (K26 oppgave 5.5, D24 oppgave 5.4 og oppgave 1) og fra øvingene. Formlene må stemme med disse kildene.
 
 import assert from "node:assert/strict";
@@ -18,7 +17,7 @@ async function lastBeregninger() {
 
 const b = await lastBeregninger();
 
-test("klokkeperiode er 1 / frekvens, og gir 357 ps for 2,8 GHz (øving, rund ned)", () => {
+test("klokkeperiode er 1 / frekvens, og gir 357 ps for 2,8 GHz", () => {
   assert.equal(Math.floor(b.klokkeperiodeSekund(2.8) * 1e12), 357);
 });
 
@@ -58,7 +57,7 @@ test("Amdahl-quiz: 2× addisjon (30 s) gir 85 s og 18 % forbedring (lysark)", ()
   assert.ok(Math.abs(b.ytelsesforbedring(100, 85, true) - 0.1765) < 1e-4);
 });
 
-test("Amdahl med 30 % minnevente og minnet 0,52 ganger så raskt gir speedup 1,17 (D24 oppgave 5.4)", () => {
+test("Amdahl med 30 % minnevente og den berørte delen 0,52 ganger så lang gir speedup 1,17 (D24 oppgave 5.4)", () => {
   const s = b.amdahlSpeedup(0.3, 1 / 0.52);
   assert.ok(Math.abs(s - 1.17) < 0.005, `fikk ${s}`);
 });
@@ -71,17 +70,17 @@ test("Amdahl: med 10 % seriell kode blir maksimal speedup nær 10", () => {
   assert.ok(Math.abs(b.amdahlSpeedup(0.9, 1e9) - 10) < 1e-6);
 });
 
-test("to's komplement: −5 med 8 bit er 1111 1011, og med 12 bit er 1111 1111 1011 (D24 oppgave 1.2)", () => {
+test("to's komplement: −5 med 8 bit er 1111 1011, og med 12 bit er 1111 1111 1011", () => {
   assert.equal(b.tilTwosComplement(-5, 8), "11111011");
   assert.equal(b.tilTwosComplement(-5, 12), "111111111011");
 });
 
-test("to's komplement: immediate 0xFF6 med 12 bit er −10 (K26 oppgave 1.2)", () => {
+test("to's komplement: 0xFF6 med 12 bit er −10", () => {
   assert.equal(b.fraTwosComplement("111111110110"), -10);
   assert.equal(b.bitsTilHex("111111110110"), "FF6");
 });
 
-test("to's komplement: 0x7FB med 12 bit er positiv, 2043 (D25 oppgave 1.1)", () => {
+test("to's komplement: 0x7FB med 12 bit er positiv, 2043", () => {
   assert.equal(b.fraTwosComplement("011111111011"), 2043);
 });
 
