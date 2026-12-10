@@ -26,7 +26,7 @@ function Verdi({ x, y, verdi }: { x: number; y: number; verdi: Bit }) {
   return (
     <g>
       <rect x={x - 11} y={y - 10} width={22} height={20} rx={5} fill={stil.bg} stroke={stil.c} strokeWidth={1.2} />
-      <text x={x} y={y + 4.5} textAnchor="middle" fontSize={13} fontWeight={700} fill={stil.tekst}>{verdi}</text>
+      <text x={x} y={y + 4.5} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: stil.tekst }}>{verdi}</text>
     </g>
   );
 }
@@ -64,17 +64,17 @@ export function FigurHalvadderer({ a, b }: { a: Bit; b: Bit }) {
       <Ledning punkter={[[130, 248], [130, 173], [150, 173]]} verdi={b} />
       <Forbindelse x={110} y={72} />
       <Forbindelse x={130} y={248} />
-      <text x={6} y={77} fontSize={14} fontWeight={700} fill={INK}>A = {a}</text>
-      <text x={6} y={253} fontSize={14} fontWeight={700} fill={INK}>B = {b}</text>
+      <text x={6} y={77} fontSize={14} fontWeight={700} style={{ fill: INK }}>A = {a}</text>
+      <text x={6} y={253} fontSize={14} fontWeight={700} style={{ fill: INK }}>B = {b}</text>
 
       {/* Porter */}
       <Nand x={150} yC={160} />
       <Nand x={270} yC={85} />
       <Nand x={270} yC={235} />
       <Nand x={400} yC={160} />
-      <text x={176} y={124} textAnchor="middle" fontSize={13} fill={INK} fontWeight={650}>g1 = {h.g1}</text>
-      <text x={296} y={50} textAnchor="middle" fontSize={13} fill={INK} fontWeight={650}>g2 = {h.g2}</text>
-      <text x={296} y={290} textAnchor="middle" fontSize={13} fill={INK} fontWeight={650}>g3 = {h.g3}</text>
+      <text x={176} y={124} textAnchor="middle" fontSize={13} style={{ fill: INK }} fontWeight={650}>g1 = {h.g1}</text>
+      <text x={296} y={50} textAnchor="middle" fontSize={13} style={{ fill: INK }} fontWeight={650}>g2 = {h.g2}</text>
+      <text x={296} y={290} textAnchor="middle" fontSize={13} style={{ fill: INK }} fontWeight={650}>g3 = {h.g3}</text>
 
       {/* Utgangen fra g1 deles til g2, g3 og inverteren */}
       <Ledning punkter={[[212, 160], [240, 160]]} verdi={h.g1} />
@@ -93,8 +93,8 @@ export function FigurHalvadderer({ a, b }: { a: Bit; b: Bit }) {
       <circle cx={305} cy={160} r={5} fill={PANEL} stroke={INK} strokeWidth={1.8} />
       <Ledning punkter={[[310, 160], [345, 160]]} verdi={h.d} />
 
-      <text x={506} y={165} fontSize={14} fontWeight={700} fill={INK}>C = {h.c}</text>
-      <text x={316} y={186} fontSize={14} fontWeight={700} fill={INK}>D = {h.d}</text>
+      <text x={506} y={165} fontSize={14} fontWeight={700} style={{ fill: INK }}>C = {h.c}</text>
+      <text x={316} y={186} fontSize={14} fontWeight={700} style={{ fill: INK }}>D = {h.d}</text>
     </Figure>
   );
 }
@@ -115,9 +115,9 @@ export function FigurPort({ port, a, b }: { port: Port; a: Bit; b: Bit }) {
       <path d={kropp} fill={ut === 1 ? rolleStil(ROLLE_FOR.verdi).bg : PANEL} stroke={ledningFarge(ut === 1)} strokeWidth={2.5} />
       {harSirkel && <circle cx={spiss + 6} cy={55} r={5} fill={PANEL} stroke={ledningFarge(ut === 1)} strokeWidth={2.5} />}
       <Ledning punkter={[[harSirkel ? spiss + 11 : spiss, 55], [260, 55]]} verdi={ut} />
-      <text x={6} y={30} fill={MUTED} fontSize={13}>A</text>
-      <text x={6} y={70} fill={MUTED} fontSize={13}>B</text>
-      <text x={268} y={60} fill={INK} fontSize={14} fontWeight={650}>Ut = {ut}</text>
+      <text x={6} y={30} style={{ fill: MUTED }} fontSize={13}>A</text>
+      <text x={6} y={70} style={{ fill: MUTED }} fontSize={13}>B</text>
+      <text x={268} y={60} style={{ fill: INK }} fontSize={14} fontWeight={650}>Ut = {ut}</text>
     </Figure>
   );
 }
@@ -132,10 +132,10 @@ export function FigurMux({ s, i0, i1 }: { s: Bit; i0: Bit; i1: Bit }) {
       <Ledning punkter={[[10, 115], [120, 115]]} verdi={i1} />
       <Ledning punkter={[[170, 165], [170, 145]]} verdi={s} />
       <Ledning punkter={[[220, 85], [300, 85]]} verdi={ut} />
-      <text x={14} y={48} fill={MUTED} fontSize={13}>I0</text>
-      <text x={14} y={108} fill={MUTED} fontSize={13}>I1</text>
-      <text x={176} y={162} fill={MUTED} fontSize={13}>S</text>
-      <text x={170} y={92} textAnchor="middle" fill={INK} fontSize={13} fontWeight={650}>MUX</text>
+      <text x={14} y={48} style={{ fill: MUTED }} fontSize={13}>I0</text>
+      <text x={14} y={108} style={{ fill: MUTED }} fontSize={13}>I1</text>
+      <text x={176} y={162} style={{ fill: MUTED }} fontSize={13}>S</text>
+      <text x={170} y={92} textAnchor="middle" style={{ fill: INK }} fontSize={13} fontWeight={650}>MUX</text>
       <Verdi x={70} y={55} verdi={i0} />
       <Verdi x={70} y={115} verdi={i1} />
       <Verdi x={330} y={85} verdi={ut} />
@@ -150,11 +150,11 @@ export function FigurDekoder({ inn }: { inn: Bit[] }) {
   return (
     <Figure label={`Dekoder med inngang ${inn.join("")}. Utgang ${nummer} er 1.`} width={420} height={210}>
       <rect x={130} y={20} width={110} height={170} rx={10} fill={PANEL} stroke={LINE} strokeWidth={1.8} />
-      <text x={185} y={108} textAnchor="middle" fill={INK} fontSize={14} fontWeight={650}>Dekoder</text>
+      <text x={185} y={108} textAnchor="middle" style={{ fill: INK }} fontSize={14} fontWeight={650}>Dekoder</text>
       <Ledning punkter={[[20, 70], [130, 70]]} verdi={inn[0]} />
       <Ledning punkter={[[20, 140], [130, 140]]} verdi={inn[1]} />
-      <text x={8} y={64} fill={MUTED} fontSize={13}>inn 1</text>
-      <text x={8} y={134} fill={MUTED} fontSize={13}>inn 0</text>
+      <text x={8} y={64} style={{ fill: MUTED }} fontSize={13}>inn 1</text>
+      <text x={8} y={134} style={{ fill: MUTED }} fontSize={13}>inn 0</text>
       <Verdi x={70} y={70} verdi={inn[0]} />
       <Verdi x={70} y={140} verdi={inn[1]} />
       {utganger.map((verdi, i) => {
@@ -163,7 +163,7 @@ export function FigurDekoder({ inn }: { inn: Bit[] }) {
           <g key={i}>
             <Ledning punkter={[[240, y], [320, y]]} verdi={verdi} />
             <Verdi x={345} y={y} verdi={verdi} />
-            <text x={370} y={y + 5} fill={verdi === 1 ? INK : MUTED} fontSize={13} fontWeight={verdi === 1 ? 700 : 400}>Ut {i}</text>
+            <text x={370} y={y + 5} style={{ fill: verdi === 1 ? INK : MUTED }} fontSize={13} fontWeight={verdi === 1 ? 700 : 400}>Ut {i}</text>
           </g>
         );
       })}
