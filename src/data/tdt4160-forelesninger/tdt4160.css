@@ -224,3 +224,44 @@
 .fl-root .t4160-eksamen code, .fl-root .t4160-kat code, .fl-root .t4160-kjede code { overflow-wrap: anywhere; white-space: normal; }
 .fl-root .t4160-kjede { min-width: 0; }
 .fl-root .t4160-kjede-brikke, .fl-root .t4160-kjede-boks { min-width: 0; max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+
+/* ---- Forelesning 3, andre utgave: formater og minne (lec3-format.tsx, lec3-minne.tsx). Avrundede kort, fast plass til tekst, ingen overlapp. ---- */
+.fl-root .t4160-lab { margin: 14px 0 22px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.fl-root .t4160-lab-velger { display: grid; gap: 10px; margin-bottom: 14px; }
+.fl-root .t4160-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg); justify-self: start; }
+.fl-root .t4160-seg button { border: 0; border-radius: 999px; padding: 8px 14px; background: transparent; color: var(--fg); font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+.fl-root .t4160-seg button.is-valgt { background: var(--accent); color: #fff; }
+.fl-root .t4160-eksempler { display: flex; flex-wrap: wrap; gap: 8px; }
+.fl-root .t4160-eks { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--bg); color: var(--fg); font-family: ui-monospace, monospace; font-size: 0.9rem; cursor: pointer; }
+.fl-root .t4160-eks.is-valgt { border: 2px solid var(--accent); font-weight: 800; }
+.fl-root .t4160-lab-steg { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.fl-root .t4160-lab-teller { font-size: 0.82rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+.fl-root .t4160-lab-tittel { margin: 0; font-size: 1.15rem; }
+.fl-root .t4160-lab-tekst { margin: 6px 0 14px; font-size: 1rem; line-height: 1.5; max-width: 62ch; }
+.fl-root .t4160-lab-figur { border-radius: 14px; background: var(--bg); padding: 12px; min-height: 60px; }
+.fl-root .t4160-lab-liten { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.fl-root .t4160-lab-ref { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
+.fl-root .t4160-lab-ref-tittel { font-weight: 700; color: var(--muted); font-size: 0.9rem; }
+.fl-root .t4160-lab-ref code { font-size: 0.9rem; }
+.fl-root .t4160-lab-kontroll { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.fl-root .t4160-lab-kontroll button { border: 1px solid var(--line); border-radius: 10px; padding: 9px 16px; background: var(--surface); color: var(--fg); font-weight: 700; cursor: pointer; }
+.fl-root .t4160-lab-kontroll button.is-primær { background: var(--accent); border-color: var(--accent); color: #fff; }
+.fl-root .t4160-lab-kontroll button:disabled { opacity: 0.45; cursor: default; }
+
+.fl-root .t4160-bitfig { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.fl-root .t4160-ord { display: grid; gap: 8px; margin-top: 10px; }
+.fl-root .t4160-ord-hex { font-family: ui-monospace, monospace; font-size: 1.15rem; font-weight: 800; }
+.fl-root .t4160-ord-bits { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.fl-root .t4160-nib { display: grid; gap: 4px; justify-items: center; padding: 6px 2px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
+.fl-root .t4160-nib-bits { font-family: ui-monospace, monospace; font-size: 0.85rem; letter-spacing: 0.02em; }
+.fl-root .t4160-nib-hex { font-family: ui-monospace, monospace; font-weight: 800; color: var(--accent); }
+@media (max-width: 560px) { .fl-root .t4160-ord-bits { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.fl-root .t4160-minnefig { margin: 12px 0; padding: 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
+.fl-root .t4160-minnefig svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.fl-root .t4160-minnefig text { font-family: ui-sans-serif, system-ui, sans-serif; }
+/* Smal skjerm: figurene beholder en lesbar bredde og scroller i sin egen boks, ikke på hele siden. */
+.fl-root .t4160-lab-figur { overflow-x: auto; }
+.fl-root .t4160-bitfig { min-width: 600px; }
+.fl-root .t4160-minnefig { overflow-x: auto; }
+.fl-root .t4160-minnefig svg { min-width: 600px; }
