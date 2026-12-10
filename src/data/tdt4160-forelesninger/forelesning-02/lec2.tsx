@@ -634,7 +634,7 @@ export function Tema21() {
         <Boks tittel="Avvik i eksamenstabellene: sub" variant="eksamen">
           <p>Tabellene i K25, K26 og D25 oppgir funct7 = 0110000 for <code>sub</code>. Den offisielle RISC-V-spesifikasjonen har 0100000 for <code>sub</code>, det samme som for <code>sra</code>. Lær 0100000. 0110000 er en feil i tabellen, og ikke en måte å kode <code>sub</code> på.</p>
           <p>Eksamen bruker tabellen i oppgaven. Ta avviket opp med faglærer før eksamen, slik at du vet hva som er forventet i besvarelsen.</p>
-          <p>K26-sensorveiledningen sier at opcode står på referansearket. Kortet på Drive har ikke opcode-verdier, så den påstanden stemmer ikke med kortet.</p>
+          <p>K26-sensorveiledningen sier at opcode står på referansearket. Referansekortet i emnet har ikke opcode-verdier, så den påstanden stemmer ikke med kortet.</p>
         </Boks>
       </section>
 
