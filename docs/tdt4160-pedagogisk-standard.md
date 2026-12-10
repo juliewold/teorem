@@ -167,6 +167,13 @@ Eksamensoppgavene følger eksamenskortet, se «Eksamenskort» under.
 
 Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikke bare tekst.
 
+### Figurer integrert i undervisningen
+
+- En figur hører til steget den forklarer. Den plasseres der studenten trenger den, og ikke samlet i en egen blokk.
+- Hver figur har en tekst som sier hva studenten skal se på: hvilken rad, kolonne, bit eller port.
+- Tabeller erstattes med figurer eller korte lister der det går. En tabell beholdes når verdiene skal leses opp.
+- Gjentakelse fjernes. Samme forklaring står bare ett sted i temaet.
+
 ### Skille innhold og kilde
 
 - Pensum, lysark og sensorveiledning er kilder. Kontroller figurer mot dem.
@@ -226,8 +233,14 @@ eksamensoppgavene. Bruk komponentene i `shared/referansekort.tsx`:
 - Mobil, desktop, lys og mørk modus skal fungere.
 
 **Distribusjon.** PDF-en legges ikke i repoet eller publiseres før distribusjonsrettighetene for kommersiell bruk
-er avklart. Til da er `REFERANSEKORT_URL` i `shared/referansekort-konfig.ts` satt til `null`, og dialogen viser en
-melding i stedet for kortet. Sett lenken til en autorisert offentlig kopi når den finnes.
+er avklart. Til da er `REFERANSEKORT_URL` i `shared/referansekort-konfig.ts` satt til `null`. Da returnerer
+`ReferansekortKnapp` ingenting, og knappen vises ikke på den publiserte siden. Sett lenken til en autorisert
+offentlig kopi når den finnes, så vises knappen automatisk.
+
+**Lokal forhåndsvisning.** I utviklingsserveren kan en lokal kopi vises. Sti til filen settes i `.env.local` som
+`REFERANSEKORT_PDF_LOKAL`, og `vite.config.ts` serverer den på `/__referansekort-lokal.pdf` bare under `vite`-serveren.
+`.env.local` er ignorert av Git. Filen kopieres ikke inn i repoet eller i bygget (`dist`), og stien skal ikke
+committes. Bruk placeholder-verdier i eksempelfiler.
 
 **Aktiv bruk.** Når kortet brukes i en oppgave, skal henvisningen si hvilken del av kortet studenten skal se på:
 
@@ -256,6 +269,11 @@ henvisninger til kortet mot PDF-en, også hvilke kolonner og formater som finnes
   bruker bare en illustrasjon, merket som illustrasjon.
 - Kontroller at hver oppgave og hver løsning faktisk står i kilden før den refereres. Oppgi ikke løsningsmetode
   som om den var fra eksamen hvis den er laget av oss.
+- Kildeteksten i eksamenskortet skal bruke samme oppgavenummer som PDF-en, for eksempel «August 2021, oppgave 2».
+  Poengsummer tas bare med når de står i kilden.
+- Figurer i oppgaven kontrolleres mot bildet i PDF-en, ikke bare mot tekstlaget. Tekstlaget inneholder ikke kretser.
+- Sensorveiledningens verdier og forklaringer skilles fra vår egen forklaring. Skriv «følger løsningsforslaget»
+  der løsningen står i kilden, og skriv det eksplisitt når forklaringen er vår egen.
 - Avklar publiseringsrettigheter før eksamenstekst legges ut. Oppgavene skrives om med egne ord.
 
 ## Kildekontroll av lysark og eksamensfigurer
