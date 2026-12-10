@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { Boks, KunnskapsTag, Svar } from "../shared/innhold";
+import { Boks, Figur, KunnskapsTag, Svar } from "../shared/innhold";
 import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
 import { bitStil, brikkeStil, ROLLE_FOR } from "../shared/farger";
-import { FigurDekoder, FigurHalvadderer, FigurMux, FigurPort } from "./e1-figurer";
+import { FigurBitvis, FigurBuss, FigurDekoder, FigurHalvadderer, FigurMux, FigurPort, FigurSopKrets, FigurSubtraksjon } from "./e1-figurer";
 import {
   STREK,
   addisjon,
@@ -439,6 +439,9 @@ export function TemaBinaer() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
+        <Figur tekst="Figur 1: Subtraksjon med to's komplement. 7 − 3 blir 7 + (−3), og bærtallet ut forkastes.">
+          <FigurSubtraksjon />
+        </Figur>
         <p>Endre bitene i A og B og se hva som skjer med summen. Trykk på et forhåndsvalg for å se overflyt.</p>
         <BinaerAddisjon />
       </section>
@@ -556,6 +559,9 @@ export function TemaPorter() {
         <p>Velg port og endre inngangene. Raden som gjelder, er uthevet i tabellen.</p>
         <PorterKalkulator />
         <h4>Bitvis AND og OR</h4>
+        <Figur tekst="Figur 2: Bitvis AND og OR. Hver kolonne regnes for seg, og det er ingen bærtall mellom kolonnene.">
+          <FigurBitvis />
+        </Figur>
         <p>Velg to bitmønstre med samme lengde og en operasjon. Hver bit regnes for seg.</p>
         <BitvisKalkulator />
         <h4>En krets: halvadderen</h4>
@@ -680,6 +686,9 @@ export function TemaBoolsk() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
+        <Figur tekst="Figur 3: Fra sannhetstabell til uttrykk og krets. Radene der O er 1, gir ett produktledd hver. Kretsen er samme uttrykk, med én AND-port per ledd og en OR-port til slutt.">
+          <FigurSopKrets />
+        </Figur>
         <p>Trykk på utgangen i en rad for å endre den. Uttrykket oppdateres med én gang.</p>
         <SopKalkulator />
       </section>
@@ -791,6 +800,9 @@ export function TemaBusser() {
         <h4>Dekoder</h4>
         <p>Endre inngangen. Utgangen med samme nummer som tallet på inngangen lyser.</p>
         <DekoderKalkulator />
+        <Figur tekst="Figur 4: Buss med fem bit. Bit 4 og bit 2 er 1, og 16 + 4 gir 20.">
+          <FigurBuss />
+        </Figur>
         <h4>Buss</h4>
         <p>Endre bitene i bussen og velg hvilken bit du vil lese.</p>
         <BussKalkulator />

@@ -170,3 +170,173 @@ export function FigurDekoder({ inn }: { inn: Bit[] }) {
     </Figure>
   );
 }
+
+// Tekst i figurene. Fargen settes som inline stil, slik at den vinner over den delte regelen for SVG-tekst.
+function Tx({ x, y, fill = INK, size = 13, bold = false, anchor = "start", mono = false, children }: { x: number; y: number; fill?: string; size?: number; bold?: boolean; anchor?: "start" | "middle" | "end"; mono?: boolean; children: ReactNode }) {
+  return (
+    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 650 : 400} fontFamily={mono ? "ui-monospace, monospace" : undefined} style={{ fill }}>
+      {children}
+    </text>
+  );
+}
+
+// En celle med ett bit i en rad. Et bit som er 1 får radens rollefarge, og et bit som er 0 er nedtonet.
+function BitCelle({ x, y, v, rolle }: { x: number; y: number; v: 0 | 1; rolle: keyof typeof ROLLE_FOR }) {
+  const s = rolleStil(ROLLE_FOR[rolle]);
+  const aktiv = v === 1;
+  return (
+    <g>
+      <rect x={x} y={y} width={40} height={36} rx={6} fill={aktiv ? s.bg : PANEL} stroke={aktiv ? s.c : LINE} strokeWidth={1.4} />
+      <Tx x={x + 20} y={y + 24} fill={aktiv ? s.tekst : MUTED} anchor="middle" bold mono size={16}>{v}</Tx>
+    </g>
+  );
+}
+
+// Subtraksjon som addisjon: A − B = A + (−B). Negativt tall i to's komplement: inverter B, og legg til 1.
+export function FigurSubtraksjon() {
+  const A = [0, 1, 1, 1] as const;
+  const B = [0, 0, 1, 1] as const;
+  const negB = [1, 1, 0, 1] as const;
+  const sum = [0, 1, 0, 0] as const;
+  const kol = (i: number) => 130 + i * 50;
+  return (
+    <Figure label="Subtraksjon 7 − 3 med 4 bit: 0111 + 1101 gir 1 0100. Bærtallet ut forkastes, og svaret er 0100, altså 4." width={640} height={258}>
+      <Tx x={20} y={62} bold>A = 7</Tx>
+      {A.map((v, i) => <BitCelle key={"a" + i} x={kol(i)} y={40} v={v} rolle="kilde" />)}
+      <Tx x={340} y={62} fill={MUTED} size={12}>0111</Tx>
+
+      <Tx x={20} y={112} bold>B = 3</Tx>
+      {B.map((v, i) => <BitCelle key={"b" + i} x={kol(i)} y={90} v={v} rolle="kilde2" />)}
+      <Tx x={340} y={112} fill={MUTED} size={12}>0011</Tx>
+
+      <Tx x={20} y={162} bold>−B = −3</Tx>
+      {negB.map((v, i) => <BitCelle key={"n" + i} x={kol(i)} y={140} v={v} rolle="valg" />)}
+      <Tx x={340} y={162} fill={MUTED} size={12}>inverter 0011 til 1100, og legg til 1: 1101</Tx>
+
+      <Tx x={20} y={214} bold>Sum</Tx>
+      <BitCelle x={84} y={190} v={1} rolle="tilstand" />
+      <Tx x={104} y={242} anchor="middle" fill={MUTED} size={11}>bærtall ut</Tx>
+      {sum.map((v, i) => <BitCelle key={"s" + i} x={kol(i)} y={190} v={v} rolle="mål" />)}
+      <Tx x={340} y={214} fill={MUTED} size={12}>7 + (−3) = 4. Bærtallet ut forkastes.</Tx>
+    </Figure>
+  );
+}
+
+// Bitvise operasjoner: hver kolonne regnes for seg, og det er ingen bærtall mellom kolonnene.
+export function FigurBitvis() {
+  const A = [1, 1, 0, 0] as const;
+  const B = [1, 0, 1, 0] as const;
+  const AND = [1, 0, 0, 0] as const;
+  const OR = [1, 1, 1, 0] as const;
+  const kol = (i: number) => 170 + i * 70;
+  return (
+    <Figure label="Bitvis AND og OR av 1100 og 1010. AND gir 1000, og OR gir 1110. Hver kolonne regnes for seg." width={640} height={262}>
+      {[3, 2, 1, 0].map((b, i) => <Tx key={"h" + b} x={kol(i) + 20} y={26} anchor="middle" fill={MUTED} size={12}>bit {b}</Tx>)}
+
+      <Tx x={20} y={68} bold>A</Tx>
+      {A.map((v, i) => <BitCelle key={"a" + i} x={kol(i)} y={44} v={v} rolle="kilde" />)}
+      <Tx x={20} y={118} bold>B</Tx>
+      {B.map((v, i) => <BitCelle key={"b" + i} x={kol(i)} y={94} v={v} rolle="kilde2" />)}
+
+      <Tx x={20} y={168} bold>A AND B</Tx>
+      {AND.map((v, i) => <BitCelle key={"and" + i} x={kol(i)} y={144} v={v} rolle="valg" />)}
+      <Tx x={20} y={218} bold>A OR B</Tx>
+      {OR.map((v, i) => <BitCelle key={"or" + i} x={kol(i)} y={194} v={v} rolle="mål" />)}
+
+      <Tx x={20} y={252} fill={MUTED} size={12}>AND gir 1 bare når begge bitene er 1. OR gir 1 når minst én er 1.</Tx>
+    </Figure>
+  );
+}
+
+// Porter med standard symboler. Innganger og utganger er koblet med ledninger.
+function AndPort({ x, y }: { x: number; y: number }) {
+  return <path d={`M ${x} ${y} H ${x + 25} A 20 20 0 0 1 ${x + 25} ${y + 40} H ${x} Z`} fill={PANEL} stroke={INK} strokeWidth={1.6} />;
+}
+function OrPort({ x, y }: { x: number; y: number }) {
+  return <path d={`M ${x} ${y} Q ${x + 28} ${y} ${x + 46} ${y + 20} Q ${x + 28} ${y + 40} ${x} ${y + 40} Q ${x + 10} ${y + 20} ${x} ${y} Z`} fill={PANEL} stroke={INK} strokeWidth={1.6} />;
+}
+function InvPort({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <path d={`M ${x} ${y - 9} L ${x + 22} ${y} L ${x} ${y + 9} Z`} fill={PANEL} stroke={INK} strokeWidth={1.6} />
+      <circle cx={x + 26} cy={y} r={3.5} fill={PANEL} stroke={INK} strokeWidth={1.6} />
+    </g>
+  );
+}
+
+// Sum av produkter: sannhetstabellen gir uttrykket, og uttrykket gir kretsen. Uttrykket er O = A̅B + BC.
+export function FigurSopKrets() {
+  const rader: Array<[0 | 1, 0 | 1, 0 | 1, 0 | 1]> = [[0, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 1], [0, 1, 1, 1], [1, 0, 0, 0], [1, 0, 1, 0], [1, 1, 0, 0], [1, 1, 1, 1]];
+  const mal = rolleStil(ROLLE_FOR.mål);
+  const linje = (x1: number, y1: number, x2: number, y2: number) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={MUTED} strokeWidth={1.6} />;
+  return (
+    <Figure label="Sannhetstabell for O = A̅B + BC. O er 1 på radene 010, 011 og 111, og kretsen har en inverter, to AND-porter og en OR-port." width={660} height={300}>
+      <Tx x={20} y={22} bold>A B C</Tx>
+      <Tx x={150} y={22} bold>O</Tx>
+      {rader.map((r, i) => {
+        const y = 32 + i * 24;
+        const ut = r[0] === 0 && r[1] === 1 || r[1] === 1 && r[2] === 1;
+        const aktiv = (r[0] === 0 && r[1] === 1) || (r[1] === 1 && r[2] === 1);
+        return (
+          <g key={i}>
+            <rect x={14} y={y} width={164} height={20} rx={4} fill={aktiv ? mal.bg : "transparent"} />
+            <Tx x={24} y={y + 15} mono size={13} fill={aktiv ? mal.tekst : INK}>{r.slice(0, 3).join(" ")}</Tx>
+            <Tx x={150} y={y + 15} mono bold size={13} fill={aktiv ? mal.tekst : MUTED}>{ut ? 1 : 0}</Tx>
+          </g>
+        );
+      })}
+
+      <Tx x={210} y={60} size={14} bold>O = A̅B + BC</Tx>
+      <Tx x={210} y={84} size={12} fill={MUTED}>A̅B er 1 på radene 010 og 011.</Tx>
+      <Tx x={210} y={100} size={12} fill={MUTED}>BC er 1 på radene 011 og 111.</Tx>
+      <Tx x={210} y={124} size={12} fill={MUTED}>Hver rad i uttrykket er en AND-port.</Tx>
+      <Tx x={210} y={140} size={12} fill={MUTED}>Leddene legges sammen med OR.</Tx>
+
+      <Tx x={402} y={44} fill={MUTED} size={12}>A</Tx>
+      <Tx x={402} y={120} fill={MUTED} size={12}>B</Tx>
+      <Tx x={402} y={200} fill={MUTED} size={12}>C</Tx>
+      {linje(420, 40, 436, 40)}
+      <InvPort x={436} y={40} />
+      <path d="M 465.5 40 H 474 V 60 H 486" fill="none" stroke={MUTED} strokeWidth={1.6} />
+      <AndPort x={486} y={50} />
+      {linje(420, 120, 474, 120)}
+      {linje(474, 80, 474, 160)}
+      <path d="M 474 80 H 486" fill="none" stroke={MUTED} strokeWidth={1.6} />
+      <path d="M 474 160 H 486" fill="none" stroke={MUTED} strokeWidth={1.6} />
+      <AndPort x={486} y={150} />
+      <path d="M 420 200 H 470 V 180 H 486" fill="none" stroke={MUTED} strokeWidth={1.6} />
+      <path d="M 531 70 H 556 V 90 H 580" fill="none" stroke={MUTED} strokeWidth={1.6} />
+      <path d="M 531 170 H 556 V 110 H 580" fill="none" stroke={MUTED} strokeWidth={1.6} />
+      <OrPort x={580} y={80} />
+      <line x1={626} y1={100} x2={642} y2={100} stroke={MUTED} strokeWidth={1.6} />
+      <Tx x={646} y={104} bold>O</Tx>
+      <Tx x={150} y={292} size={12} fill={MUTED}>Kretsen er samme uttrykk som tabellen: én AND-port per ledd, og en OR-port til slutt.</Tx>
+    </Figure>
+  );
+}
+
+// Buss med fem bit. Verdien er summen av 2 i potens av bitnummeret for hver bit som er 1.
+export function FigurBuss() {
+  const bits: Array<0 | 1> = [1, 0, 1, 0, 0];
+  const vekt = [16, 8, 4, 2, 1];
+  const verdi = rolleStil(ROLLE_FOR.verdi);
+  return (
+    <Figure label="Bussen A[4-0] har verdien 10100. Bit 4 og bit 2 er 1, og 16 + 4 = 20." width={640} height={210}>
+      {bits.map((b, i) => {
+        const x = 110 + i * 100;
+        const f = b === 1 ? verdi : { bg: PANEL, tekst: MUTED, c: LINE };
+        return (
+          <g key={i}>
+            <Tx x={x + 30} y={30} fill={MUTED} anchor="middle" size={12}>{vekt[i]}</Tx>
+            <rect x={x} y={40} width={60} height={44} rx={6} fill={f.bg} stroke={f.c} strokeWidth={1.5} />
+            <Tx x={x + 30} y={68} fill={f.tekst} anchor="middle" bold mono size={18}>{b}</Tx>
+            <Tx x={x + 30} y={102} fill={MUTED} anchor="middle" mono size={12}>A[{4 - i}]</Tx>
+          </g>
+        );
+      })}
+      <Tx x={20} y={68} bold>A[4-0]</Tx>
+      <Tx x={20} y={150} bold size={15}>16 + 4 = 20</Tx>
+      <Tx x={20} y={176} fill={MUTED} size={12}>Verdien av bussen er summen av 2 i potens av bitnummeret for hver bit som er 1.</Tx>
+    </Figure>
+  );
+}
