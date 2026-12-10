@@ -101,6 +101,38 @@ export function addisjon(a: Bit[], b: Bit[]): Addisjon {
   return { sum, baerInn, baerUt: baer as Bit, fortegnsOverflyt };
 }
 
+// Én kolonne i binær addisjon, regnet fra høyre. Den viser a, b, bærtallet inn, summen og bærtallet ut til venstre.
+export type Kolonne = { posisjon: number; a: Bit; b: Bit; baerInn: Bit; sum: Bit; baerUt: Bit };
+
+export function addisjonKolonner(a: Bit[], b: Bit[]): Kolonne[] {
+  const res = addisjon(a, b);
+  const n = a.length;
+  return Array.from({ length: n }, (_, posisjon) => {
+    const i = n - 1 - posisjon;
+    return {
+      posisjon,
+      a: a[i],
+      b: b[i],
+      baerInn: res.baerInn[i],
+      sum: res.sum[i],
+      baerUt: i === 0 ? res.baerUt : res.baerInn[i - 1],
+    };
+  });
+}
+
+// Halvadderen fra D22 oppgave 4 og 5: fire NAND-porter og én inverter. g1 er NAND(A, B), og D er inverteren på g1.
+// C = A XOR B (summen), og D = A AND B (bærtallet).
+export type Halvadderer = { g1: Bit; g2: Bit; g3: Bit; c: Bit; d: Bit };
+
+export function halvadderer(a: Bit, b: Bit): Halvadderer {
+  const g1 = portUt("NAND", a, b);
+  const g2 = portUt("NAND", a, g1);
+  const g3 = portUt("NAND", g1, b);
+  const c = portUt("NAND", g2, g3);
+  const d = inverter(g1);
+  return { g1, g2, g3, c, d };
+}
+
 // Sum av produkter. Hver rad der utgangen er 1 gir et produkt.
 // En variabel står uten strek når den er 1 på raden, og med strek når den er 0.
 export type Literal = { variabel: number; positiv: boolean };
