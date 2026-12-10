@@ -239,50 +239,52 @@ export function FigurDatasti({ program, sykel }: { program: Instr[]; sykel: numb
   const farge = (s: Steg) => rolleStil(STEG_ROLLE[s]);
   const tittel = (s: Steg) => (pa[s] !== undefined ? mnemonic(program[pa[s]!]) : "");
   return (
-    <svg viewBox="0 0 900 345" role="img" aria-label={`Datastien i samlebåndet ved sykel ${sykel}`} className="t4160-f6-svg t4160-f7-datasti">
-      {LEDNINGER.map((l, n) => {
-        const on = aktivt(l.steg);
-        return (
-          <path
-            key={n}
-            d={l.d}
-            fill="none"
-            strokeWidth={on ? 3 : 1.5}
-            style={{ stroke: on ? farge(l.steg).c : "var(--muted)", opacity: on ? 1 : 0.55 }}
-          />
-        );
-      })}
-      {BOKSER.map(b => {
-        const on = aktivt(b.steg);
-        const s = farge(b.steg);
-        return (
-          <g key={b.id}>
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={6} style={{ fill: on ? s.bg : "var(--surface)", stroke: on ? s.c : "var(--line)", strokeWidth: on ? 2 : 1 }} />
-            {b.tekst.map((linje, n) => (
-              <text key={n} x={b.x + b.w / 2} y={b.y + b.h / 2 + (n - (b.tekst.length - 1) / 2) * 17 + 5} textAnchor="middle" style={{ fill: on ? s.tekst : "var(--muted)", fontSize: 14, fontWeight: 700 }}>{linje}</text>
-            ))}
-          </g>
-        );
-      })}
-      {REGISTERBOKSER.map(r => {
-        const on = aktivt(r.steg);
-        const s = farge(r.steg);
-        return (
-          <g key={r.navn}>
-            <rect x={r.x} y={60} width={12} height={240} rx={2} style={{ fill: on ? s.bg : "var(--surface)", stroke: on ? s.c : "var(--muted)", strokeWidth: on ? 2 : 1 }} />
-            <text x={r.x + 6} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 700 }}>{r.navn}</text>
-            {tittel(r.steg) && (
-              <text x={r.x + 6} y={34} textAnchor="middle" style={{ fill: on ? s.c : "var(--muted)", fontSize: 13, fontWeight: 800 }}>{tittel(r.steg)}</text>
-            )}
-          </g>
-        );
-      })}
-      {STEG.map(steg => (
-        <text key={steg} x={({ IF: 150, ID: 325, EX: 520, MEM: 670, WB: 800 } as Record<Steg, number>)[steg]} y={338} textAnchor="middle" style={{ fill: aktivt(steg) ? farge(steg).c : "var(--muted)", fontSize: 15, fontWeight: 800 }}>
-          {steg}
-        </text>
-      ))}
-    </svg>
+    <div className="t4160-f7-scroll">
+      <svg viewBox="0 0 900 345" role="img" aria-label={`Datastien i samlebåndet ved sykel ${sykel}`} className="t4160-f6-svg t4160-f7-datasti">
+        {LEDNINGER.map((l, n) => {
+          const on = aktivt(l.steg);
+          return (
+            <path
+              key={n}
+              d={l.d}
+              fill="none"
+              strokeWidth={on ? 3 : 1.5}
+              style={{ stroke: on ? farge(l.steg).c : "var(--muted)", opacity: on ? 1 : 0.55 }}
+            />
+          );
+        })}
+        {BOKSER.map(b => {
+          const on = aktivt(b.steg);
+          const s = farge(b.steg);
+          return (
+            <g key={b.id}>
+              <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={6} style={{ fill: on ? s.bg : "var(--surface)", stroke: on ? s.c : "var(--line)", strokeWidth: on ? 2 : 1 }} />
+              {b.tekst.map((linje, n) => (
+                <text key={n} x={b.x + b.w / 2} y={b.y + b.h / 2 + (n - (b.tekst.length - 1) / 2) * 17 + 5} textAnchor="middle" style={{ fill: on ? s.tekst : "var(--muted)", fontSize: 14, fontWeight: 700 }}>{linje}</text>
+              ))}
+            </g>
+          );
+        })}
+        {REGISTERBOKSER.map(r => {
+          const on = aktivt(r.steg);
+          const s = farge(r.steg);
+          return (
+            <g key={r.navn}>
+              <rect x={r.x} y={60} width={12} height={240} rx={2} style={{ fill: on ? s.bg : "var(--surface)", stroke: on ? s.c : "var(--muted)", strokeWidth: on ? 2 : 1 }} />
+              <text x={r.x + 6} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 700 }}>{r.navn}</text>
+              {tittel(r.steg) && (
+                <text x={r.x + 6} y={34} textAnchor="middle" style={{ fill: on ? s.c : "var(--muted)", fontSize: 13, fontWeight: 800 }}>{tittel(r.steg)}</text>
+              )}
+            </g>
+          );
+        })}
+        {STEG.map(steg => (
+          <text key={steg} x={({ IF: 150, ID: 325, EX: 520, MEM: 670, WB: 800 } as Record<Steg, number>)[steg]} y={338} textAnchor="middle" style={{ fill: aktivt(steg) ? farge(steg).c : "var(--muted)", fontSize: 15, fontWeight: 800 }}>
+            {steg}
+          </text>
+        ))}
+      </svg>
+    </div>
   );
 }
 
