@@ -117,6 +117,21 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T6.1", tekst: "Studenten skal kjenne til prinsippene for hvordan hurtigbuffere håndterer skriveoperasjoner.", temaer: [6], delvis: "Dette står i forelesning 10." },
     { kode: "T6.1", tekst: "Studenten skal kunne beregne hvordan minneaksesstid påvirker datamaskinens ytelse.", temaer: [6], delvis: "Dette står i forelesning 10." },
   ],
+  // Forelesning 10 dekker minneteknologier (T6.2) og hurtigbuffer, adresseinndeling, skriving, aksesstid og lokalitet (T6.1).
+  // T6.3 (TLB og virtuelt minne) står i forelesning 11.
+  f10: [
+    { kode: "T6.2", tekst: "Studenten skal kunne forklare begrepene volatilt og ikke-volatilt minne samt statisk og dynamisk minne.", temaer: [1] },
+    { kode: "T6.2", tekst: "Studenten skal kjenne til omtrentlig aksesstid og kostnad per bit for SRAM, DRAM, Flash, og magnetisk disk og kunne forklare hvordan dette påvirker hvordan teknologiene brukes i minnehierarkiet.", temaer: [1] },
+    { kode: "T6.2", tekst: "Studenten skal kunne konstruere et SRAM minne fra grunnleggende kombinatoriske og sekvensielle komponenter (kunne gjengi og forklare figur A.9.3).", temaer: [1], delvis: "Konstruksjonen står i læreboken, kapittel A.9." },
+    { kode: "T6.2", tekst: "Studenten skal kunne beskrive prinsippene for hvordan vi konstruerer DRAM minner (kunne gjengi og forklare figur A.9.5 og A.9.6).", temaer: [1], delvis: "Konstruksjonen står i læreboken, kapittel A.9." },
+    { kode: "T6.1", tekst: "Studenten skal forstå hvordan vi konstruerer et direktetilordnet hurtigbuffer (kunne gjengi og forklare figur 5.10) samt hvordan det kan utvides til å håndtere hurtigbufferblokker som består av mer enn ett ord.", temaer: [2, 3], delvis: "Figuren står i læreboken." },
+    { kode: "T6.1", tekst: "Studenten kunne forklare hvordan hurtigbuffere kan integreres i en samlebåndsarkitektur.", temaer: [5] },
+    { kode: "T6.1", tekst: "Studenten skal kjenne til prinsippene for hvordan hurtigbuffere håndterer skriveoperasjoner.", temaer: [5] },
+    { kode: "T6.1", tekst: "Studenten skal kunne beregne hvordan minneaksesstid påvirker datamaskinens ytelse.", temaer: [6] },
+    { kode: "T6.1", tekst: "Studenten skal kunne beregne hvordan treffraten i flernivå-hurtigbuffere påvirker den gjennomsnittlige aksesstiden.", temaer: [6] },
+    { kode: "T6.1", tekst: "Studenten skal forstå hvorfor settassosiative og fullassosiative hurtigbuffere kan øke treffraten, og hvordan de konstrueres (gjengi og forklar figur 5.18).", temaer: [4], delvis: "Figuren står i læreboken." },
+    { kode: "T6.1", tekst: "Studenten skal kjenne til hvordan man på programvarenivå kan påvirke treffraten i hurtigbuffere.", temaer: [7] },
+  ],
   // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
   f3: [
     { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },
