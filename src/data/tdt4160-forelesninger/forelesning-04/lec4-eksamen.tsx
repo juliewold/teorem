@@ -1,51 +1,10 @@
 import { type ReactNode } from "react";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { SUB_MERKNAD } from "../forelesning-03/riscv";
+import { EksamenBoks } from "../shared/eksamen";
 
-// Eksamensoppgavene i forelesning 4. Kildene er oppgitt ved hver oppgave (eksamen, oppgavenummer og poeng).
-// Spørsmålene er omskrevet med egne ord, fordi publiseringsrettighetene til eksamensteksten ikke er avklart.
-// Løsningene er de som står i sensorveiledningene. Hver oppgave deler opp informasjonen i tre: hva som er gitt i oppgaven,
-// hva som står på referansekortet, og hva du må kunne selv.
-
-function Kategori({ type, liste }: { type: "gitt" | "ref" | "kunne"; liste: string[] }) {
-  if (liste.length === 0) return null;
-  const etikett = type === "gitt" ? "Gitt" : type === "ref" ? "Referansekortet" : "Må kunne";
-  return (
-    <span className={`t4160-kat t4160-kat-${type}`}>
-      <span className="t4160-kat-navn">{etikett}:</span> {liste.join(" · ")}
-    </span>
-  );
-}
-
-function EksamenBoks({ kilde, sporsmal, gitt = [], ref = [], kunne = [], steg, svar }: {
-  kilde: string;
-  sporsmal: string | string[];
-  gitt?: string[];
-  ref?: string[];
-  kunne?: string[];
-  steg: ReactNode;
-  svar: ReactNode;
-}) {
-  const deler = Array.isArray(sporsmal) ? sporsmal : [sporsmal];
-  return (
-    <section className="t4160-eksamen" aria-label={kilde}>
-      <header className="t4160-eksamen-hode">
-        <span className="t4160-eksamen-kilde">{kilde}</span>
-        {deler.map((s, n) => <p key={n} className="t4160-eksamen-sporsmal">{s}</p>)}
-      </header>
-      <div className="t4160-kat-rad">
-        <Kategori type="gitt" liste={gitt} />
-        <Kategori type="ref" liste={ref} />
-        <Kategori type="kunne" liste={kunne} />
-      </div>
-      <div className="t4160-eksamen-steg">{steg}</div>
-      <details className="t4160-svar t4160-svar-eksamen">
-        <summary>Forslag til svar</summary>
-        <div className="t4160-svar-innhold">{svar}</div>
-      </details>
-    </section>
-  );
-}
+// Eksamensoppgavene i forelesning 4. Oppgavene er omskrevet, og kilden (eksamen og oppgavenummer) står i hver boks.
+// Hver oppgave følger det felles eksamenskortet: oppgave, hva som skal finnes, løsning og svar.
 
 // Kontrollsignalene som en rad med brikker. 1 og 0 har samme stil som i kontrolltabellen, og X er «don't care».
 function Signaler({ rader }: { rader: Array<[string, string]> }) {
@@ -75,7 +34,7 @@ export function EksamenK26Sw() {
         "Forklar hvordan signalene fra 2.1 gjør at sw utføres riktig.",
       ]}
       gitt={["Prosessoren vist over i oppgaven", "ALUOp0 er det minst signifikante bitet i ALUOp-signalet"]}
-      ref={["S-format: sw rs2, imm(rs1)"]}
+      paaKortet={["S-format: sw rs2, imm(rs1)"]}
       kunne={["sw skriver til minnet og ikke til registerfila", "X der signalet ikke brukes"]}
       steg={
         <Steg>
@@ -129,7 +88,7 @@ export function EksamenK25Kontroll() {
         "Hvilke kontrollsignalverdier trengs for beq x1, x2, 1024?",
       ]}
       gitt={["Prosessoren vist over i oppgaven", "Oppgaven bruker don’t care (X) der det er mulig"]}
-      ref={["Formatene R, I, S og SB (B-type), med bitfelt"]}
+      paaKortet={["Formatene R, I, S og SB (B-type), med bitfelt"]}
       kunne={["Hvilke signaler som er 1 for R, I og B", "Hvordan Zero og Branch gir PCSrc"]}
       steg={
         <Steg>

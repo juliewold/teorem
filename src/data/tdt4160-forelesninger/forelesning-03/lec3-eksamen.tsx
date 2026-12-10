@@ -2,53 +2,10 @@ import { type ReactNode } from "react";
 import { BitRad, KodeLinje } from "./lec3-figurer";
 import { binaerForklaring, dekod, koding, SUB_MERKNAD } from "./riscv";
 import { brikkeStil } from "./lec3-farger";
+import { EksamenBoks } from "../shared/eksamen";
 
-// Eksamensoppgavene i forelesning 3. Spørsmålene er ordrett fra eksamensoppgavene i den lokale kildemappen.
-// Løsningene vises som steg. Hver oppgave deler opp informasjonen i tre: hva som er gitt i oppgaven,
-// hva som står på referansekortet, og hva du må kunne selv.
-
-// Én linje per kategori, uten egen boks. Skiller det som er gitt, referansekortet og det du må kunne selv.
-function Kategori({ type, liste }: { type: "gitt" | "ref" | "kunne"; liste: string[] }) {
-  if (liste.length === 0) return null;
-  const etikett = type === "gitt" ? "Gitt" : type === "ref" ? "Referansekortet" : "Må kunne";
-  return (
-    <span className={`t4160-kat t4160-kat-${type}`}>
-      <span className="t4160-kat-navn">{etikett}:</span> {liste.join(" · ")}
-    </span>
-  );
-}
-
-function EksamenBoks({ kilde, sporsmal, gitt = [], ref = [], kunne = [], steg, svar, merk }: {
-  kilde: string;
-  sporsmal: string | string[];
-  gitt?: string[];
-  ref?: string[];
-  kunne?: string[];
-  steg: ReactNode;
-  svar: ReactNode;
-  merk?: ReactNode;
-}) {
-  const deler = Array.isArray(sporsmal) ? sporsmal : [sporsmal];
-  return (
-    <section className="t4160-eksamen" aria-label={kilde}>
-      <header className="t4160-eksamen-hode">
-        <span className="t4160-eksamen-kilde">{kilde}</span>
-        {deler.map((s, n) => <p key={n} className="t4160-eksamen-sporsmal">{s}</p>)}
-      </header>
-      <div className="t4160-kat-rad">
-        <Kategori type="gitt" liste={gitt} />
-        <Kategori type="ref" liste={ref} />
-        <Kategori type="kunne" liste={kunne} />
-      </div>
-      <div className="t4160-eksamen-steg">{steg}</div>
-      {merk}
-      <details className="t4160-svar t4160-svar-eksamen">
-        <summary>Forslag til svar</summary>
-        <div className="t4160-svar-innhold">{svar}</div>
-      </details>
-    </section>
-  );
-}
+// Eksamensoppgavene i forelesning 3. Oppgavene er omskrevet, og kilden (eksamen og oppgavenummer) står i hver boks.
+// Hver oppgave følger det felles eksamenskortet: oppgave, hva som skal finnes, løsning og svar.
 
 // En kjede av fargede brikker. Brikkene har rollefarge, slik at du ser hvor hver verdi kommer fra.
 function Kjede({ deler }: { deler: Array<{ tekst: string; rolle?: string }> }) {
@@ -88,7 +45,7 @@ export function EksamenK24Add() {
     <EksamenBoks
       kilde="K24 oppgave 1.1 (5 poeng)"
       sporsmal="Hva gjør instruksjonen add t3, t1, t2? Gjør alle nødvendige antagelser. (5 poeng)"
-      ref={["add: legg sammen to registre og skriv til et tredje"]}
+      paaKortet={["add: legg sammen to registre og skriv til et tredje"]}
       kunne={["Lese registernavnene: t1, t2 leses, t3 skrives"]}
       steg={<Steg>
         <li>Les registrene: <KodeLinje linje="add t3, t1, t2" /></li>
@@ -105,7 +62,7 @@ export function EksamenK24Lw() {
       kilde="K24 oppgave 1.2 (5 poeng)"
       sporsmal="Hva gjør instruksjonen lw t5, 4(t4)? Verdien i t4 er 0x10000000. Gjør alle nødvendige antagelser. (5 poeng)"
       gitt={["Verdien i t4: 0x10000000"]}
-      ref={["lw: offset(rs1). Adressen er rs1 + offset."]}
+      paaKortet={["lw: offset(rs1). Adressen er rs1 + offset."]}
       kunne={["Skille adresse fra verdi: adressen peker til et sted, verdien står der"]}
       steg={<Steg>
         <li>Adressen er verdien i t4 pluss offset: <Kjede deler={[{ tekst: "t4 = 0x10000000", rolle: "rs1" }, { tekst: "+" }, { tekst: "4", rolle: "imm" }, { tekst: "=" }, { tekst: "0x10000004", rolle: "minne" }]} /></li>
@@ -124,7 +81,7 @@ export function EksamenK24Beq() {
       kilde="K24 oppgave 1.3 (5 poeng)"
       sporsmal="Hva gjør instruksjonen beq t3, t5, x? Gjør alle nødvendige antagelser. (5 poeng)"
       gitt={["Labelen x er en adresse i programmet"]}
-      ref={["beq: hopp hvis rs1 og rs2 er like"]}
+      paaKortet={["beq: hopp hvis rs1 og rs2 er like"]}
       kunne={["Hva PC blir i begge tilfeller: hopp eller PC + 4"]}
       steg={<Steg>
         <li>Sammenlign: <Kjede deler={[{ tekst: "t3", rolle: "rs1" }, { tekst: "=?" }, { tekst: "t5", rolle: "rs2" }]} /></li>
@@ -146,7 +103,7 @@ export function EksamenD22Endian() {
       kilde="D22 oppgave 1 (12 poeng, del 1)"
       sporsmal={"Anta at integeren 0xBADDF00D er lagret i et byte-adressert lager (minne) i big-endian format. Integeren blir så lest ut av en \"little-endian\" prosessor og brukt i et program-- hvilken verdi har integeren?"}
       gitt={["0xBADDF00D lagret big-endian", "Byteadresserbart minne", "Prosessoren er little-endian"]}
-      ref={["Ingen."]}
+      paaKortet={["Ingen."]}
       kunne={["Forskjellen på big-endian og little-endian", "Å sette byte sammen i riktig rekkefølge"]}
       steg={<Steg>
         <li>
@@ -184,7 +141,7 @@ export function EksamenD22AdressebussOrd() {
       kilde="D22 oppgave 1 (del 2)"
       sporsmal="Hvor mange ord kan du adressere med en 20 bits adressebuss?"
       gitt={["20 bits adressebuss"]}
-      ref={["Ingen."]}
+      paaKortet={["Ingen."]}
       kunne={["To-potenser: 20 bit gir 2^20 adresser"]}
       steg={<Steg>
         <li>20 bit gir <Kjede deler={[{ tekst: "2^20", rolle: "minne" }, { tekst: "=" }, { tekst: "1 048 576 adresser" }]} /></li>
@@ -207,7 +164,7 @@ export function EksamenK26Sub() {
       kilde="K26 oppgave 1.1 (6 poeng)"
       sporsmal="Angi maskinkode for instruksjonen sub x2, x29, x17. Oppgi verdiene i binær med rett antall bit."
       gitt={["Tabellen med opcode, funct3 og funct7 for hver instruksjon", "Instruksjonsformatene"]}
-      ref={["R-formatet og bitposisjonene", "Hvilke felt som er rs1, rs2, rd"]}
+      paaKortet={["R-formatet og bitposisjonene", "Hvilke felt som er rs1, rs2, rd"]}
       kunne={["Gjøre registernumre om til 5 bit", "Sette feltene i riktig rekkefølge"]}
       steg={<Steg>
         <li>Registrene: x29 = {f29} → <code>{b29}</code> (rs1). x17 = {f17} → <code>{b17}</code> (rs2). x2 = {f2} → <code>{b2}</code> (rd).</li>
@@ -231,7 +188,7 @@ function KodeOppgave({ kilde, sporsmal, linjer, gitt, kunne, merk }: { kilde: st
       kilde={kilde}
       sporsmal={sporsmal}
       gitt={gitt}
-      ref={["Formatet for hver instruksjon", "Bitposisjonene i feltene"]}
+      paaKortet={["Formatet for hver instruksjon", "Bitposisjonene i feltene"]}
       kunne={kunne}
       steg={<Steg>
         {linjer.map((l, n) => <li key={n}><Koding linje={l} /></li>)}
@@ -252,7 +209,7 @@ export function EksamenK26Hex() {
         "Forklar hvordan du kom frem til svaret i oppgave 1.2. Angi instruksjonen i assembly.",
       ]}
       gitt={["Maskinkoden 0xFF6A0293"]}
-      ref={["I-formatet og bitposisjonene", "Opcode og funct3 for I-format"]}
+      paaKortet={["I-formatet og bitposisjonene", "Opcode og funct3 for I-format"]}
       kunne={["Gjøre heks om til binær", "Lese feltene fra bit 6–0 og oppover", "Gjøre et 12-bit tall med fortegn om til desimal"]}
       steg={<Steg>
         <li>Binær: <code>1111 1111 0110 1010 0000 0010 1001 0011</code></li>

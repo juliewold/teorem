@@ -135,7 +135,7 @@ export function Tema32() {
         <p>16. Hopp: PC = 8 + 8.</p>
       </Svar>
       <Utvid tittel="Hvorfor er offsetet relativt til PC?">
-        <p>Da kan programmet flyttes uten at hoppene må endres. Det er PC-relativ adressering (lysark 43).</p>
+        <p>Da kan programmet flyttes uten at hoppene må endres. Det er PC-relativ adressering.</p>
       </Utvid>
     </div>
   );
@@ -330,8 +330,8 @@ export function OversiktF3() {
         <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
         <tbody>
           <tr><td>T2.1 Instruksjoner</td><td>Tema 2.1 (to sider)</td><td>K24 1.1–1.3, K26 1.1–1.3, D25, K25, D24 1.2–1.3</td></tr>
-          <tr><td>T2.3 Funksjonskall</td><td>Tema 2.3</td><td>Ingen av de undersøkte oppgavene. Lysark 22–28.</td></tr>
-          <tr><td>T2.4 Diverse</td><td>Tema 2.4</td><td>K24 1.2, D22 1. Lysark 41–51.</td></tr>
+          <tr><td>T2.3 Funksjonskall</td><td>Tema 2.3</td><td>Ingen eksamensoppgaver i de siste eksamenene.</td></tr>
+          <tr><td>T2.4 Diverse</td><td>Tema 2.4</td><td>K24 1.2, D22 1.</td></tr>
         </tbody>
       </table>
       <p className="t4160-merk">Denne oversikten dekker de undersøkte oppgavene. K24 og D22 er nå gjennomgått.</p>

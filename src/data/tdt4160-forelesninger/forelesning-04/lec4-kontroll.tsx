@@ -162,7 +162,7 @@ export function Tema43() {
 
       <h3>2. ALU control</h3>
       <AluKontrollTabell />
-      <p className="t4160-merk">ALUOp-verdiene og operasjonene er fra lysark 38. funct-kodene er fra RISC-V-standarden, der sub har funct7 = 0100000. Avviket fra eksamensoppgavene står i tema 4.4.</p>
+      <p className="t4160-merk">ALUOp-verdiene og operasjonene følger kontrollen i læreboken. Funct-kodene er fra RISC-V-standarden, der sub har funct7 = 0100000. Avviket fra eksamensoppgavene står i tema 4.4.</p>
 
       <h3>3. Identifiser instruksjonen fra kontrollordet</h3>
       <IdentifiserKontrollord />
