@@ -13,6 +13,24 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T1.2", tekst: "Studenten kan forklare prinsippet om lagrede program.", temaer: [2] },
     { kode: "T1.2", tekst: "Studenten kan gjengi produksjonsprosessen for integrerte kretser.", temaer: [2] },
   ],
+  // Forelesning 2 dekker T1.3, T1.4, og de delene av T2.1 og T2.2 som står i lysarkene for forelesning 2.
+  // Resten av T2.1 (instruksjonsformater, maskinkode, lagring av instruksjoner og kontrollflyt) står i forelesning 3.
+  f2: [
+    { kode: "T1.3", tekst: "Studenten kjenner til de viktigste ytelsesmetrikkene i datamaskinarkitektur.", temaer: [1] },
+    { kode: "T1.3", tekst: "Studenten forklare forskjellen på kjøretid og gjennomstrømning og velge den mest hensiktsmessige for gitte arkitekturoppgaver.", temaer: [1] },
+    { kode: "T1.3", tekst: "Studenten kan forklare «The Iron Law» og kan bruke den til å forutsi hvordan endringer i arkitekturen påvirker kjøretid.", temaer: [1] },
+    { kode: "T1.3", tekst: "Studenten kjenner til hvordan spenning og klokkefrekvens påvirker effektforbruk og strømforbruk.", temaer: [1] },
+    { kode: "T1.3", tekst: "Studenten vet hva en testprogramsamling er og hvorfor de brukes.", temaer: [1] },
+    { kode: "T1.4", tekst: "Studenten vet hvorfor stort sett alle datamaskiner i dag har mer enn én prosessorkjerne.", temaer: [2] },
+    { kode: "T1.4", tekst: "Studenten kan bruke Amdahl’s lov til å analysere ytelsesforbedring i datamaskiner.", temaer: [2] },
+    { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [3] },
+    { kode: "T2.1", tekst: "Studenten kan oversette fra et høynivåspråk til assemblyinstruksjoner (og omvendt).", temaer: [3] },
+    { kode: "T2.2", tekst: "Studenten skal kunne representere heltall som binære tall (grunntall 2) og heksadesimale tall (grunntall 16) samt kunne oversette mellom disse og tall i det desimale systemet (grunntall 10).", temaer: [4] },
+    { kode: "T2.2", tekst: "Studenten skal kunne representere negative heltall på 2’s komplement form samt kunne oversette mellom dette formatet og tall i det desimale systemet.", temaer: [4] },
+    { kode: "T2.2", tekst: "Studenten skal forstå hvorfor fortegnsutvidelse av et tall på 2’s komplement form beholder samme tallverdi.", temaer: [4] },
+    { kode: "T2.2", tekst: "Studenten vite hva overflyt er og forstå når det oppstår.", temaer: [4] },
+    { kode: "T2.2", tekst: "Studenten skal kunne utføre logiske operasjoner på binære tall, inkludert bitvis AND og OR samt logisk og aritmetisk bitskifting.", temaer: [4] },
+  ],
 };
 
 export function laeringsmalForTema(lecKey: string, temaId: number): Laeringsmal[] {
