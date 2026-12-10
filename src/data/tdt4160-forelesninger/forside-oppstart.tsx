@@ -13,6 +13,8 @@ import { OversiktF1 } from "./forelesning-01/lec1";
 import { TEMA_1, TEMA_2 } from "./forelesning-01/temaer";
 import { OversiktF2 } from "./forelesning-02/lec2";
 import { TEMA_13, TEMA_14, TEMA_21, TEMA_22 } from "./forelesning-02/temaer";
+import { OversiktF3 } from "./forelesning-03/lec3";
+import { TEMA_31, TEMA_32, TEMA_33, TEMA_34 } from "./forelesning-03/temaer";
 import { OversiktE1 } from "./forelesning-e1/e1";
 import { TEMA_E1_1, TEMA_E1_2, TEMA_E1_3, TEMA_E1_4 } from "./forelesning-e1/temaer";
 import "./tdt4160.css";
@@ -27,6 +29,7 @@ type LectureContent = { themes: Tema[]; Oversikt: () => React.JSX.Element };
 const CONTENT: Record<string, LectureContent> = {
   f1: { themes: [TEMA_1, TEMA_2], Oversikt: OversiktF1 },
   f2: { themes: [TEMA_13, TEMA_14, TEMA_21, TEMA_22], Oversikt: OversiktF2 },
+  f3: { themes: [TEMA_31, TEMA_32, TEMA_33, TEMA_34], Oversikt: OversiktF3 },
   e1: { themes: [TEMA_E1_1, TEMA_E1_2, TEMA_E1_3, TEMA_E1_4], Oversikt: OversiktE1 },
 };
 

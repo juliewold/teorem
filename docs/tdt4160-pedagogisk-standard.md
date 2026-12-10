@@ -19,19 +19,131 @@ eksamen, ikke fra lysarkene alene.
 
 ## Struktur for hvert tema
 
-Hvert tema følger samme rekkefølge:
+Temaet bygges opp rundt eksamensoppgaven, ikke rundt en fast mal. Bruk disse delene
+når de gjør temaet lettere å forstå, og utelat dem når de bare gir mer tekst:
 
-1. **Hva du må kunne til eksamen.** En tabell med læringsmålet og kunnskapstypen.
-2. **Enkel forklaring fra grunnen.** Alle forkunnskaper forklares før de brukes.
-3. **Visuelt og interaktivt.** Figurer og simuleringer skal hjelpe til å løse
-   oppgaver, ikke bare pynte.
-4. **Metode steg for steg.** Hvert mellomsteg vises, og symboler defineres.
-5. **Eksamensoppgaver og løsningsmetode.** Vis oppgaven før forenkling der
-   publiseringsrettighetene tillater det. Ellers beskriv oppgaven med eksamen og
-   oppgavenummer, og bruk egne ord.
-6. **Prøv selv.** Korte oppgaver med svar gjemt bak en knapp. Merk tydelig hvis en
-   oppgave ikke er en eksamensoppgave.
-7. **Oppsummering.** Kort liste med det viktigste.
+1. **Mål og kunnskapstyper.** Læringsmålet og etiketten for hver del av stoffet.
+2. **Figur eller simulering først.** Vis det konkrete før teorien.
+3. **Forklaring fra grunnen.** Kort, og bare det som trengs for å løse oppgavene.
+4. **Eksamensoppgaver.** Hver oppgave med løsning som steg, se under.
+5. **Prøv selv.** Korte oppgaver, svaret gjemt bak en knapp.
+6. **Utvidelse.** Dypere stoff i sammenleggbare seksjoner (`<details>`).
+
+## Visuell standard
+
+> **Status: godkjent (2026-12-10).** Standarden gjelder alle kommende TDT4160-forelesninger.
+> Et tidligere utkast ble avvist fordi forelesningen fungerte mer som et oppslagsverk enn et
+> visuelt læremiddel, og fordi minnekartet hadde overlappende tekst, adresser og piler.
+
+Kravene under er en konkretisering av det som ble avvist.
+Modellen er interaktive læremidler som VisuAlgo og simuleringene i TDT4120.
+
+- **Ett konsept om gangen.** Konkret eksempel først, deretter figur, og teori sist.
+- **Ingen overlapp.** Tekst, piler, adresser og etiketter skal ikke krysse hverandre.
+  Kontroller det i nettleseren, og mål tekstens plass i SVG-en der det er tvil.
+- **Bruk plassen.** Figuren skal fylle bredden i innholdsfeltet uten å bli unødvendig stor.
+- **Fargede kodevinduer** med monospace-skrift. Roller har fast farge (se tabellen under).
+- **Knytt sammen.** Kode, registre, bitfelt, adresser og verdier skal peke på hverandre
+  med fargede piler eller kurver, ikke bare stå ved siden av hverandre.
+- **Referansekortet aktivt.** Vis hvilke felt kortet gir, og hvor de ligger, i figuren.
+- **Visuell kontroll før godkjenning.** TypeScript, lint og tester er ikke nok. Ferske
+  skjermbilder i lys og mørk modus, mobil og desktop skal inspiseres før visningen
+  godkjennes. Et utdatert skjermbilde, eller et skjermbilde i feil tema, gjelder ikke.
+
+Paletten er hentet fra TDT4120 (Algdat), `lec12-farger.tsx` og `forelesninger.css`, og ligger i
+`forelesning-03/lec3-farger.ts`. Hver rolle har en pastellbakgrunn med mørk tekst, en sterk farge
+for kanter, og en lysere variant som brukes for tekst og piler på mørk side. Pastellbakgrunnen er den
+samme i lys og mørk modus, som i Algdat. Bruk `rolleStil`, `brikkeStil` og `rolleFarge`. Ikke bruk
+faste fargeverdier i figurer. Alle roller i TDT4160 skal bruke denne paletten, også simulatorer og
+eksamensbokser.
+
+Teknisk: den delte stilen `.fl-root svg text` i `forelesninger.css` overstyrer skriftfarge
+og størrelse på SVG-tekst. Sett `fill` og `fontSize` som inline stil i nye figurer.
+Nøytrale farger for bokser og tekst i SVG-er følger temaet (`var(--surface)`, `var(--fg)`, `var(--muted)`).
+
+Forelesningene er visuelle læremidler, ikke digitale lærebøker. Standarden under
+gjelder alle forelesninger, og F3 er malen.
+
+### Fargeregel
+
+Samme rolle har samme farge i alle figurer, kodevinduer og forklaringer i faget.
+Fargen følger rollen i instruksjonen, ikke registernummeret. Samme register kan
+derfor ha ulik farge i ulike steg, fordi rollen er ulik (for eksempel lest i ett steg,
+skrevet i et annet).
+
+| Rolle | Farge | Brukes for |
+| --- | --- | --- |
+| opcode | `#5b4bd5` (fiolett) | Hvilken instruksjon, og mnemonic i kodevinduer |
+| funct3 | `#b35a00` (oransje) | Variant innen en gruppe |
+| funct7 | `#6d4c41` (brun) | Flere varianter (R-format) |
+| rd | `#0b6e70` (blågrønn) | Register som skrives |
+| rs1 | `#1e7a43` (grønn) | Første register som leses, og basisadresse i lw og sw |
+| rs2 | `#a3134b` (rosa) | Andre register som leses, og verdien som lagres i sw |
+| imm | `#1565c0` (blå) | Konstant eller offset |
+| PC | `#ffd54f` (gul, mørk tekst) | Adressen til instruksjonen som kjøres, og hopp |
+| minne | `#455a64` (skiferblå) | Adresser og verdier i minnet |
+
+Fargene er valgt slik at hvit tekst har minst 4,5:1 kontrast. Gul har mørk tekst.
+I stakkfiguren får ra og s0 fargen for sin rolle i hvert steg: rosa når de lagres (rs2),
+og grønnblå når de hentes (rd). Verktøy i oppstart har kontur uten farge, og filer har grå flate.
+
+Kontroll: `FELT_FARGE` og `PC_FARGE` i `forelesning-03/riscv.ts` er definisjonene.
+Testen `hver rolle har en fast farge` i `tests/tdt4160-forelesning-3.test.mjs` sjekker kontrasten.
+
+### Aktive og inaktive elementer
+
+- **Aktivt:** sterk farge, fet skrift eller rød kant for endrede registre.
+- **Inaktivt:** nedtonet (for eksempel `opacity: 0.45`) eller grå.
+
+### Piler og dataflyt
+
+- Lasting: fargen for `rd` (verdien kommer inn i registeret).
+- Lagring: fargen for `rs2` (verdien går ut av registeret).
+- Hopp: gul, med en stiplet grå linje for neste linje uten hopp.
+
+Piler vises mellom brikker i en kjede, så du ser hvor verdien kommer fra og hvor den går.
+
+### Kodevinduer
+
+Assembly i kodevinduer skrives med mnemonic i opcode-fargen og hvert register og
+hver konstant i rollefargen (`KodeLinje` i `lec3-sim.tsx`). Den aktive linjen markeres.
+
+### Tekst og forklaringer
+
+- Ett konsept om gangen, og et konkret eksempel først.
+- Korte forklaringer ligger ved den figuren de forklarer, ikke samlet nederst.
+- Mellomregninger vises som brikker med rollefarge, for eksempel `x3 = x1 (5) + x2 (7) = 12`.
+- Bruk tabeller der de er lettere å lese enn tekst.
+- Ikke fjern nødvendige forklaringer for å spare tekst. Flytt dypere stoff til `<details>`.
+
+### Interaktive simuleringer
+
+- Kjør steg for steg, med en knapp for hvert steg og en knapp for å angre.
+- Vis tydelig hva som endres: registeret, minneordet og PC blir markert.
+- Tidligere steg blir stående, så utregningen kan følges hele veien.
+- Hver simulering må kunne testes med konkrete instruksjoner og forventede verdier.
+
+### Eksamensbokser
+
+Hver eksamensoppgave deler informasjonen i tre:
+
+- **Gitt i oppgaven:** tabellen eller verdiene som står i oppgaven. Stiplet kant.
+- **Står på referansekortet:** formater og bitposisjoner. Heltrukken kant.
+- **Må du kunne selv:** det som ikke er gitt, for eksempel byterekkefølge eller hva beq gjør. Tykk kant.
+
+Løsningen vises som steg med figur. Svaret ligger i `<details>`, men metoden er synlig.
+Oppgaven gjengis med egne ord, med kilde og oppgavenummer. Den originale teksten
+brukes bare der publiseringsrettighetene tillater det.
+
+### Eksempel med figur for hver oppgavetype
+
+Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikke bare tekst.
+
+### Skille innhold og kilde
+
+- Pensum, lysark og sensorveiledning er kilder. Kontroller figurer mot dem.
+- Når sensorveiledningen og lærebok eller standard ikke stemmer, skal avviket skrives ut
+  i forelesningen. Ikke velg den ene verdien stille.
 
 ## Kunnskapstyper
 

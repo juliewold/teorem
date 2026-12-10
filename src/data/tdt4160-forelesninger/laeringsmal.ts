@@ -47,6 +47,20 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T3.2", tekst: "Studenten skal kunne oversette mellom boolske uttrykk på sum-av-produkt form og sannhetstabeller.", temaer: [3] },
     { kode: "T3.2", tekst: "Studenten skal kjenne til konseptet buss og notasjonen for adressering av enkeltlinjer i busser.", temaer: [4] },
   ],
+  // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
+  f3: [
+    { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },
+    { kode: "T2.1", tekst: "Studenten kan oversette fra assemblyinstruksjoner til maskinkode (og omvendt).", temaer: [1] },
+    { kode: "T2.1", tekst: "Studenten kjenner til instruksjonsformatene i RISC-V og kan forklare hvorfor de er definert slik de er.", temaer: [1] },
+    { kode: "T2.1", tekst: "Studenten forstår hvordan instruksjoner lagres i minnet og hvordan dette utnyttes til å implementere kontrollflyt.", temaer: [2] },
+    { kode: "T2.3", tekst: "Studenten vet hvilke oppgaver som skal utføres ved et funksjonskall og kan forklare konseptet kallkonvensjon.", temaer: [3] },
+    { kode: "T2.3", tekst: "Studenten kjenner RISC-V minnekartet (kan gjengi og forklare figur 2.13).", temaer: [3] },
+    { kode: "T2.3", tekst: "Studenten forstår forskjellen på statiske og dynamiske data.", temaer: [3] },
+    { kode: "T2.4", tekst: "Studenten kjenner til hvordan tekst representeres i en datamaskin.", temaer: [4] },
+    { kode: "T2.4", tekst: "Studenten skal vite hvordan vi håndterer store konstanter og (unngår) lange hopp (PC-relativ adressering).", temaer: [4] },
+    { kode: "T2.4", tekst: "Studenten skal kunne forklare RISC-Vs fire adressemodi.", temaer: [4] },
+    { kode: "T2.4", tekst: "Studenten skal kunne forklare skrittene involvert i oversettelse og oppstart av programmer (kunne gjengi og forklare figur 2.20).", temaer: [4] },
+  ],
 };
 
 export function laeringsmalForTema(lecKey: string, temaId: number): Laeringsmal[] {

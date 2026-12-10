@@ -7,7 +7,7 @@ const ENTRIES: Array<Omit<LectureInfo, "ready"> & { ready?: boolean }> = [
   { key: "f1", heading: "Forelesning 1", title: "Introduksjon og ytelse", ready: true },
   { key: "f2", heading: "Forelesning 2", title: "Ytelse og instruksjoner 1", ready: true },
   { key: "e1", heading: "Ekstraforelesning 1", title: "Kombinatorisk logikk", ready: true },
-  { key: "f3", heading: "Forelesning 3", title: "Instruksjoner 2" },
+  { key: "f3", heading: "Forelesning 3", title: "Instruksjoner 2", ready: true },
   { key: "f4", heading: "Forelesning 4", title: "Enkeltsykelprosessor" },
   { key: "e2", heading: "Ekstraforelesning 2", title: "Sekvensiell logikk" },
   { key: "f5", heading: "Forelesning 5", title: "Aritmetisk-logisk enhet" },
