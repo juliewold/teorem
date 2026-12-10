@@ -100,6 +100,23 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T5.2", tekst: "Studenten skal kunne beskrive hvordan presise unntak kan implementeres i 5-stegssamlebåndet.", temaer: [6] },
     { kode: "T5.2", tekst: "Studenten skal kjenne til prinsippene bak hvordan presise unntak implementeres i prosessorer som utfører instruksjoner ut-av-rekkefølge.", temaer: [6], delvis: "Prinsippene for ut-av-rekkefølge står i forelesning 9." },
   ],
+  // Forelesning 9 dekker prosessorer med høyere ytelse (T5.3), ut-av-rekkefølge og speculation (T5.2 og T5.3), og
+  // lokalitet og minnehierarki (T6.1). Hurtigbuffer, aksesstid og skriveprinsipper står i forelesning 10 og 11.
+  f9: [
+    { kode: "T5.2", tekst: "Studenten skal kjenne til prinsippene bak hvordan presise unntak implementeres i prosessorer som utfører instruksjoner ut-av-rekkefølge.", temaer: [3, 4] },
+    { kode: "T5.3", tekst: "Studenten skal kunne beskrive hvordan en prosessor utnytter parallellitet i tid og parallellitet i rom.", temaer: [1] },
+    { kode: "T5.3", tekst: "Studenten skal kunne gjenkjenne og beskrive RAW, WAW og WAR farer og avhengighetene som skaper dem.", temaer: [2] },
+    { kode: "T5.3", tekst: "Studenten skal forstå prinsippene bak hvordan «register renaming» fjerner WAW og WAR farer.", temaer: [2] },
+    { kode: "T5.3", tekst: "Studenten skal kjenne til fordeler og ulemper med «static multi-issue» prosessorer.", temaer: [1] },
+    { kode: "T5.3", tekst: "Studenten skal kjenne til prinsippene bak hvordan prosessorer som utfører instruksjoner ut av rekkefølge («out of order») implementeres («dynamic multi-issue»).", temaer: [3] },
+    { kode: "T5.3", tekst: "Studenten skal kunne forklare begrepet «speculation».", temaer: [4] },
+    { kode: "T6.1", tekst: "Studenten skal kunne forklare begrepene lokalitet i tid og lokalitet i rom og vite hvorfor lokalitet oppstår.", temaer: [6] },
+    { kode: "T6.1", tekst: "Studenten skal forstå hvordan og hvorfor et hierarki av minner kan gi illusjonen av ett stort og raskt minne.", temaer: [6] },
+    { kode: "T6.1", tekst: "Studenten skal forstå hvordan vi konstruerer et direktetilordnet hurtigbuffer, og hvordan det kan utvides til blokker med mer enn ett ord.", temaer: [6], delvis: "Dette står i forelesning 10." },
+    { kode: "T6.1", tekst: "Studenten kunne forklare hvordan hurtigbuffere kan integreres i en samlebåndsarkitektur.", temaer: [6], delvis: "Dette står i forelesning 10." },
+    { kode: "T6.1", tekst: "Studenten skal kjenne til prinsippene for hvordan hurtigbuffere håndterer skriveoperasjoner.", temaer: [6], delvis: "Dette står i forelesning 10." },
+    { kode: "T6.1", tekst: "Studenten skal kunne beregne hvordan minneaksesstid påvirker datamaskinens ytelse.", temaer: [6], delvis: "Dette står i forelesning 10." },
+  ],
   // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
   f3: [
     { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },

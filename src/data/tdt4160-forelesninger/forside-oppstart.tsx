@@ -29,6 +29,8 @@ import { OversiktF7 } from "./forelesning-07/lec7";
 import { TEMA_71, TEMA_72, TEMA_73, TEMA_74, TEMA_75, TEMA_76 } from "./forelesning-07/temaer";
 import { OversiktF8 } from "./forelesning-08/lec8";
 import { TEMA_81, TEMA_82, TEMA_83, TEMA_84, TEMA_85, TEMA_86 } from "./forelesning-08/temaer";
+import { OversiktF9 } from "./forelesning-09/lec9";
+import { TEMA_91, TEMA_92, TEMA_93, TEMA_94, TEMA_95, TEMA_96 } from "./forelesning-09/temaer";
 import "./tdt4160.css";
 
 // Progresjon lagres under «tdt4160/<forelesning>/<tema-ID>». Tema-ID-en er adressen, slik som i TDT4120.
@@ -49,6 +51,7 @@ const CONTENT: Record<string, LectureContent> = {
   f6: { themes: [TEMA_61, TEMA_62, TEMA_63, TEMA_64, TEMA_65, TEMA_66], Oversikt: OversiktF6 },
   f7: { themes: [TEMA_71, TEMA_72, TEMA_73, TEMA_74, TEMA_75, TEMA_76], Oversikt: OversiktF7 },
   f8: { themes: [TEMA_81, TEMA_82, TEMA_83, TEMA_84, TEMA_85, TEMA_86], Oversikt: OversiktF8 },
+  f9: { themes: [TEMA_91, TEMA_92, TEMA_93, TEMA_94, TEMA_95, TEMA_96], Oversikt: OversiktF9 },
 };
 
 const READY_LECTURES = COURSE_LECTURES.filter(lecture => lecture.ready);
