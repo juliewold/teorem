@@ -28,7 +28,7 @@ export function LaeringsmalBoks({ mal, lecKey, color, title = "Læringsmål fra 
       <div className="lm-label">{MAL_IKON}<span>{title}</span></div>
       <ul className="lm-liste">
         {mal.map(m => (
-          <li key={m.kode} className="lm-post">
+          <li key={m.kode + m.tekst} className="lm-post">
             <span className="lm-kode">{m.kode}</span>
             {m.prio && <span className="lm-prio" title="Prioritert i pensumheftet" aria-label="Prioritert">!</span>}
             <span className="lm-tekst">{m.tekst}</span>
