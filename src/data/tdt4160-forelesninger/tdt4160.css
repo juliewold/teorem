@@ -306,3 +306,41 @@
 .fl-root .t4160-kontroll-0 { color: var(--muted); }
 .fl-root .t4160-kontroll-x { color: var(--muted); font-style: italic; }
 .fl-root .t4160-veiforklaring-inaktiv { color: var(--muted); }
+
+/* Visuelle ideer: én liten illustrasjon per idé, i et rutenett som bryter over på smale skjermer. */
+.fl-root .t4160-ideer { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0 18px; }
+.fl-root .t4160-ide { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-ide-figur { margin-bottom: 6px; }
+.fl-root .t4160-ide h4 { margin: 4px 0 2px; font-size: 0.98rem; }
+.fl-root .t4160-ide p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.fl-root .t4160-ord { padding-left: 1.1em; }
+.fl-root .t4160-kunnskap-liste { list-style: none; padding: 0; display: grid; gap: 6px; }
+.fl-root .t4160-kunnskap-liste li { display: flex; gap: 10px; align-items: baseline; }
+
+/* Eksamenskort med fire felles deler: oppgave, hva skal vi finne, løsning og svar. */
+.fl-root .t4160-ek { margin: 16px 0 20px; padding: 4px 16px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-ek-blokk { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.fl-root .t4160-ek-blokk:last-child { border-bottom: none; }
+.fl-root .t4160-ek-hode { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+.fl-root .t4160-ek-kilde { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.82rem; }
+.fl-root .t4160-ek-merke { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 0.78rem; }
+.fl-root .t4160-ek-merke-del { color: var(--fg); }
+.fl-root .t4160-ek-etikett { margin: 0 0 6px; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.fl-root .t4160-ek-oppgave p { margin: 0 0 6px; }
+.fl-root .t4160-ek-opplysning { margin: 6px 0 0; font-size: 0.9rem; color: var(--fg); }
+.fl-root .t4160-ek-opplysning-tittel { font-weight: 700; }
+.fl-root .t4160-ek-opplysning-ikke { color: var(--muted); }
+.fl-root .t4160-ek-losning-hode { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.fl-root .t4160-ek-losning-hode .t4160-ek-etikett { margin: 0; }
+.fl-root .t4160-ek-knapp { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.fl-root .t4160-ek-skjult { margin: 0; color: var(--muted); font-style: italic; }
+.fl-root .t4160-ek-svarblokk { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--code-bg); border-bottom: none; }
+.fl-root .t4160-ek-svar p { margin: 0 0 6px; }
+.fl-root .t4160-ek-merk { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+.fl-root .t4160-ek-steg { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.fl-root .t4160-ek-steg-rad { padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.fl-root .t4160-ek-steg-tittel { font-weight: 700; margin-bottom: 4px; }
+.fl-root .t4160-ek-steg-mellom p { margin: 0; }
+.fl-root .t4160-ek-hvorfor { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); }
+.fl-root .t4160-ek-hvorfor span { font-weight: 700; color: var(--fg); }
+.fl-root .t4160-ek-tall { display: inline-block; padding: 1px 8px; border-radius: 8px; border: 1px solid; font-weight: 650; }
