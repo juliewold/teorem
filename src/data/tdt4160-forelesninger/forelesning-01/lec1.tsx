@@ -52,8 +52,10 @@ function KunnskapsTag({ type }: { type: Kunnskap }) {
 const ENHET_BYTE = { B: 1, KB: 1e3, MB: 1e6, GB: 1e9, TB: 1e12, KiB: 2 ** 10, MiB: 2 ** 20, GiB: 2 ** 30, TiB: 2 ** 40 } as const;
 type Enhet = keyof typeof ENHET_BYTE;
 
+// Tall under 1 får flere desimaler, slik at små verdier (for eksempel 256 KiB i GiB) ikke vises som 0.
 function formatTall(n: number): string {
-  return n.toLocaleString("nb-NO", { maximumFractionDigits: 2 });
+  const desimaler = n !== 0 && Math.abs(n) < 1 ? 6 : 2;
+  return n.toLocaleString("nb-NO", { maximumFractionDigits: desimaler });
 }
 
 // Interaktiv omregning: skriv inn en størrelse og velg enhet. Resultatet vises i byte og i de vanligste enhetene.
