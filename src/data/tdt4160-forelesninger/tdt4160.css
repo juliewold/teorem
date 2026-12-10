@@ -47,3 +47,19 @@
 .fl-root .t4160-konverter label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: 600; }
 .fl-root .t4160-konverter input, .fl-root .t4160-konverter select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
 .fl-root .t4160-konverter ul { margin: 0; padding-left: 1.2em; }
+.fl-root .t4160-konverter svg { margin: 8px 0; }
+
+/* Bit og bitrader i de interaktive figurene i ekstraforelesning 1 */
+.fl-root .t4160-bitrad { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.fl-root .t4160-bitrad.is-liten { font-size: 0.85rem; color: var(--muted); }
+.fl-root .t4160-bitrad-tittel { min-width: 5.5em; font-weight: 700; font-size: 0.9rem; }
+.fl-root .t4160-bit { min-width: 38px; min-height: 38px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; font-family: ui-monospace, monospace; font-weight: 600; cursor: pointer; }
+.fl-root .t4160-bit.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.fl-root .t4160-bit-vis { cursor: default; }
+.fl-root .t4160-bitvalg { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; }
+.fl-root .t4160-forhand { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.fl-root .t4160-forhand button { min-height: 36px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; cursor: pointer; }
+.fl-root .t4160-tabell tr.is-aktiv td { background: var(--accent-soft); font-weight: 700; }
+.fl-root .t4160-lampe-rad { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 8px 0; }
+.fl-root .t4160-lampe { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.fl-root .t4160-lampe.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--fg); font-weight: 700; }
