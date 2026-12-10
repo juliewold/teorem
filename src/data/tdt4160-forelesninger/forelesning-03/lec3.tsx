@@ -1,13 +1,15 @@
 import { type ReactNode } from "react";
-import { KunnskapsTag, Svar } from "../shared/innhold";
+import { Figur, KunnskapsTag, Svar } from "../shared/innhold";
+import { ReferansekortKnapp } from "../shared/referansekort";
 import { BitRad, KodeLinje, Legende, OppstartFigur } from "./lec3-figurer";
 import { KodingLab } from "./lec3-format";
 import { AddLab } from "./lec3-add";
 import { MinneLab, StakkSteg } from "./lec3-minne";
 import { DekodingsSteg, KodingsSteg, ProgramSteg } from "./lec3-sim";
 import { EksamenD22AdressebussOrd, EksamenD22Endian, EksamenD24, EksamenD25, EksamenK24Add, EksamenK24Beq, EksamenK24Lw, EksamenK25, EksamenK26Hex, EksamenK26Sub } from "./lec3-eksamen";
-import { koding, rolleFarge } from "./riscv";
+import { koding } from "./riscv";
 import { brikkeStil } from "./lec3-farger";
+import { FigurBeqHopp, FigurFormater, FigurKallSekvens, FigurRegisterRoller } from "./lec3-visuelt";
 
 // Forelesning 3: instruksjoner 2. Eksamensoppgavene styrer rekkefølgen. Figurene og simuleringene brukes til å løse dem selv.
 // Fargeregelen i alle figurer: samme rolle, samme farge (se docs/tdt4160-pedagogisk-standard.md).
@@ -52,25 +54,14 @@ export function Tema31() {
       <h3>2. Fra assembly til bits, og tilbake</h3>
       <KodingLab />
 
-      <h3>3. Hvorfor er formatene slik?</h3>
-      <div className="t4160-kort-rad">
-        <div className="t4160-kort">
-          <strong>Konstanter er vanlige</strong>
-          <code>addi x5, x20, -10</code>
-          <span>R-format har ingen plass til en konstant.</span>
-        </div>
-        <div className="t4160-kort">
-          <strong>Dekoding skal være enkel</strong>
-          <code>opcode = bit 6–0</code>
-          <span>Maskinen kan lese formatet før resten av ordet.</span>
-        </div>
-        <div className="t4160-kort">
-          <strong>Designprinsipp 3: gode løsninger krever kompromiss</strong>
-          <BitRad felt={koding("addi x5, x20, 1").felt} liten />
-          <BitRad felt={koding("sw x5, 1(x20)").felt} liten />
-          <span>Flere formater, men så like som mulig.</span>
-        </div>
-      </div>
+      <h3>3. Instruksjonsformatene</h3>
+      <p>Formatet står i opcode-feltet, og det bestemmer hvor de andre feltene ligger. Samme kolonne betyr det samme i flere formater. rs1 står for eksempel alltid på bit 19–15 i R, I, S og SB.</p>
+      <Figur tekst="De seks formatene med samme bitskala. Bit 31 er til venstre, og bit 0 er til høyre.">
+        <FigurFormater />
+      </Figur>
+      <ReferansekortKnapp sted="bit-diagrammene for R, I, S, SB, U og J under Instruksjonsformatene" />
+      <p>Eksempel: <code>addi x5, x20, -10</code>. Konstanten ligger i bit 31–20, og rs1, funct3 og rd ligger på samme bit som i R-formatet.</p>
+      <BitRad felt={koding("addi x5, x20, -10").felt} />
 
       <h3>Full simulator: ett felt om gangen</h3>
       <KodingsSteg />
@@ -105,19 +96,12 @@ export function Tema32() {
         <KunnskapsTag type="grunn" /> <span>jal og jalr</span>
       </Mal>
 
-      <h3>1. PC-regelen</h3>
-      <div className="t4160-kort-rad">
-        <div className="t4160-kort" style={{ borderColor: "var(--muted)" }}>
-          <strong>Vanlig</strong>
-          <span className="t4160-pc-regel">PC = PC + 4</span>
-          <span>Neste instruksjon.</span>
-        </div>
-        <div className="t4160-kort" style={{ borderColor: rolleFarge("pc") }}>
-          <strong>Hopp</strong>
-          <span className="t4160-pc-regel" style={brikkeStil("pc")}>PC = PC + offset</span>
-          <span>Offsetet er relativt til PC.</span>
-        </div>
-      </div>
+      <h3>1. Hva skjer med PC?</h3>
+      <p>Vanlig flyt gir <code>PC = PC + 4</code>. Et hopp setter PC til PC pluss offsetet. Offsetet er relativt til PC, så programmet kan flyttes uten at hoppene må endres.</p>
+      <Figur tekst="beq på PC 8 med offset +8. Verdiene er ulike gir PC 12, og verdiene er like gir PC 16.">
+        <FigurBeqHopp />
+      </Figur>
+      <ReferansekortKnapp sted="instruksjonslisten (beq er format SB) og bit-diagrammet for SB" />
 
       <h3>2. Følg et program med en beslutning</h3>
       <p>Trykk «Neste steg» til beq er på PC 20. Når x3 og x4 er like, hopper beq over addi x5, og PC blir 28.</p>
@@ -143,15 +127,6 @@ export function Tema32() {
 
 // ---- Tema 2.3: funksjonskall og stakk ----
 
-const KALL_STEG = [
-  { nr: 1, tekst: "Legg argumentene i a0–a7" },
-  { nr: 2, tekst: "Hopp med jal. ra får returadressen" },
-  { nr: 3, tekst: "Lagre det som må huskes på stakken" },
-  { nr: 4, tekst: "Utfør oppgaven" },
-  { nr: 5, tekst: "Legg returverdien i a0" },
-  { nr: 6, tekst: "Hent tilbake, og hopp tilbake med jalr" },
-];
-
 export function Tema33() {
   return (
     <div className="t4160-tema t4160-visuell">
@@ -163,11 +138,9 @@ export function Tema33() {
       </Mal>
 
       <h3>1. Seks steg</h3>
-      <ol className="t4160-kjede-vertikal">
-        {KALL_STEG.map(s => (
-          <li key={s.nr}><span className="t4160-steg-nr">{s.nr}</span>{s.tekst}</li>
-        ))}
-      </ol>
+      <Figur tekst="Et funksjonskall i seks steg. Fargen viser hva steget bruker: argumenter, returadresse, stakk eller returverdi.">
+        <FigurKallSekvens />
+      </Figur>
 
       <h3>2. Stakken, steg for steg</h3>
       <p>Hver funksjon får sitt område på stakken. Trykk «Neste steg», og legg merke til sp og til verdiene i minnet.</p>
@@ -180,18 +153,11 @@ export function Tema33() {
       <h3>4. Samme program, med registre og minne synlig</h3>
       <ProgramSteg start="stakk" />
 
-      <h3>5. Kallkonvensjon</h3>
-      <p>Alle funksjoner må bruke registrene på samme måte. Referansekortet viser hvilke registre som bevares ved et kall og hvilke som ikke gjør det.</p>
-      <table className="t4160-tabell">
-        <thead><tr><th>Register</th><th>Brukes til</th></tr></thead>
-        <tbody>
-          <tr><td>a0–a7</td><td>Argumenter og returverdi</td></tr>
-          <tr><td>ra (x1)</td><td>Returadresse</td></tr>
-          <tr><td>sp (x2), fp (x8)</td><td>Stakk og rammen for funksjonen</td></tr>
-          <tr><td>s0–s11</td><td>Lagrede registre: en funksjon må gjenopprette dem</td></tr>
-          <tr><td>t0–t6</td><td>Midlertidige registre: kan endres fritt</td></tr>
-        </tbody>
-      </table>
+      <h3>5. Registrene og kallkonvensjonen</h3>
+      <Figur tekst="Registrene etter bruk. En funksjon må la s-registrene ha samme verdi når den returnerer, mens t-registrene kan endres fritt.">
+        <FigurRegisterRoller />
+      </Figur>
+      <ReferansekortKnapp sted="registertabellen: ABI-navnet, x-nummeret og bruken av registeret" />
 
       <h3>Eksamen</h3>
       <p>Ingen av de undersøkte oppgavene i K26, D25, K25 eller D24 spør om funksjonskall. Praktisk øving 2 bygger på denne delen.</p>
