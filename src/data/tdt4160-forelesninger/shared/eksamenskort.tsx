@@ -10,7 +10,7 @@ import { ReferansekortKnapp } from "./referansekort";
 
 type Referanse = { hva: string; sted?: string };
 
-export function Eksamenskort({ kilde, type = "eksamen", merke, del, oppgave, gitt = [], referanse = [], kunne = [], ikkeNodvendig = [], merk, finne, losning, svar }: {
+export function Eksamenskort({ kilde, type = "eksamen", merke, del, oppgave, gitt = [], referanse = [], kunne = [], ikkeNodvendig = [], merk, finne, losning, svar, startApen = true }: {
   kilde: string;
   type?: "eksamen" | "illustrasjon";
   // Valgfri merkelapp som erstatter standardteksten, for eksempel for tilpassede øvingsoppgaver.
@@ -25,8 +25,10 @@ export function Eksamenskort({ kilde, type = "eksamen", merke, del, oppgave, git
   finne?: ReactNode;
   losning: ReactNode;
   svar: ReactNode;
+  // Om løsningen er åpen ved første visning. Standard er åpen, slik de eldre forelesningene har den.
+  startApen?: boolean;
 }) {
-  const [aapen, setAapen] = useState(true);
+  const [aapen, setAapen] = useState(startApen);
   const illustrasjon = type === "illustrasjon";
   return (
     <article className={`t4160-ek${illustrasjon ? " t4160-ek-illustrasjon" : ""}`} aria-label={kilde}>

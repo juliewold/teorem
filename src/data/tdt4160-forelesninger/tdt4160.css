@@ -538,3 +538,50 @@
 .fl-root .t4160-f8-strukturfare,
 .fl-root .t4160-f8-unntak { display: grid; gap: 0.75rem; }
 .fl-root .t4160-f8-status { margin: 0; line-height: 1.5; }
+
+/* Forelesning 9: tidslinjer for superskalar og ut-av-rekkefølge, figurer og simuleringer. Rollefargene kommer fra
+   variablene i farger.ts, så tidslinjene følger lys og mørk modus. */
+.fl-root .t4160-f9-scroll { overflow-x: auto; max-width: 100%; margin: 10px 0; }
+.fl-root .t4160-f9-mal .t4160-kt { white-space: normal; max-width: 100%; text-align: left; line-height: 1.3; }
+.fl-root .t4160-f9-tidslinje { display: grid; gap: 3px; min-width: 520px; }
+.fl-root .t4160-f9-celle { min-height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 5px; font-size: 0.82rem; padding: 2px 4px; background: var(--surface); }
+.fl-root .t4160-f9-celle.is-aktiv { box-shadow: inset 0 0 0 2px var(--accent, #7c3aed); }
+.fl-root .t4160-f9-instr { justify-content: flex-start; font-size: 0.84rem; }
+.fl-root .t4160-f9-instr code { font-size: 0.82rem; white-space: nowrap; }
+.fl-root .t4160-f9-instr.is-forkastet { color: var(--muted); }
+.fl-root .t4160-f9-id { font-weight: 700; color: var(--muted); margin-right: 4px; }
+.fl-root .t4160-f9-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; font-family: ui-monospace, monospace; }
+.fl-root .t4160-f9-forklaring { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; padding: 0; margin: 8px 0 12px; font-size: 0.85rem; }
+.fl-root .t4160-f9-forklaring li { display: inline-flex; align-items: center; gap: 6px; }
+.fl-root .t4160-f9-steg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.fl-root .t4160-f9-steg-tekst { font-weight: 700; min-width: 9rem; }
+.fl-root .t4160-f9-glider { flex: 1 1 180px; min-width: 140px; }
+.fl-root .t4160-f9-naa { padding-left: 1.2rem; margin: 6px 0 12px; line-height: 1.5; font-size: 0.92rem; }
+.fl-root .t4160-f9-naa li { margin: 2px 0; }
+.fl-root .t4160-f9-oppsummering { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 12px 0; }
+.fl-root .t4160-f9-oppsummering div { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface); }
+.fl-root .t4160-f9-oppsummering dt { font-size: 0.8rem; color: var(--muted); }
+.fl-root .t4160-f9-oppsummering dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 700; }
+.fl-root .t4160-f9-sim { display: grid; gap: 0.5rem; }
+.fl-root .t4160-f9-to-kol { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.fl-root .t4160-f9-prog { padding-left: 1.2rem; line-height: 1.7; }
+.fl-root .t4160-f9-prog code, .fl-root .t4160-f9-avhliste code { font-size: 0.85rem; }
+.fl-root .t4160-f9-avhliste { list-style: none; padding: 0; display: grid; gap: 6px; }
+.fl-root .t4160-f9-antall { color: var(--muted); font-size: 0.9rem; }
+.fl-root .t4160-f9-kode { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; overflow-x: auto; }
+.fl-root .t4160-f9-tekst-dempet { color: var(--muted); }
+.fl-root .t4160-f9-svg { width: 100%; min-width: 560px; height: auto; display: block; }
+.fl-root .t4160-f9-svg-tekst { font-size: 15px; }
+.fl-root .t4160-f9-svg-liten { font-size: 12px; }
+@media (max-width: 640px) {
+  .fl-root .t4160-f9-steg { gap: 6px; }
+  .fl-root .t4160-f9-steg-tekst { min-width: 0; }
+}
+
+/* Forelesning 9: «Prøv selv» med svaret bak en knapp, og figuren for lokalitet. */
+.fl-root .t4160-f9-prov { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin: 14px 0; display: grid; gap: 8px; background: var(--surface); }
+.fl-root .t4160-f9-prov-tittel { margin: 0; font-size: 0.95rem; }
+.fl-root .t4160-f9-prov-oppgave p { margin: 0; line-height: 1.5; }
+.fl-root .t4160-f9-prov-svar { border-top: 1px solid var(--line); padding-top: 8px; line-height: 1.5; }
+.fl-root .t4160-f9-kodetekst { font-family: ui-monospace, monospace; font-size: 0.88rem; white-space: nowrap; }
+.fl-root .t4160-f9-liste { padding-left: 1.2rem; display: grid; gap: 6px; line-height: 1.5; }
