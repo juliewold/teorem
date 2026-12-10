@@ -47,6 +47,13 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T3.2", tekst: "Studenten skal kunne oversette mellom boolske uttrykk på sum-av-produkt form og sannhetstabeller.", temaer: [3] },
     { kode: "T3.2", tekst: "Studenten skal kjenne til konseptet buss og notasjonen for adressering av enkeltlinjer i busser.", temaer: [4] },
   ],
+  // Ekstraforelesning 2 dekker T4.2 (sekvensiell logikk). Ordlyden er fra læringsutbyttedokumentet.
+  e2: [
+    { kode: "T4.2", tekst: "Studenten skal kunne beskrive oppførselen til komponentene SR-lås, D-lås, og D-vippe.", temaer: [1, 2] },
+    { kode: "T4.2", tekst: "Studenten skal kunne konstruere registre og registerfiler med kombinatoriske og sekvensielle logiske komponenter (kunne gjengi og forklare figur A.8.8 og figur A.8.9).", temaer: [3] },
+    { kode: "T4.2", tekst: "Studenten skal kunne forklare hva en tilstandsmaskin er og beskrive hvordan den implementeres i maskinvare (kunne gjengi og forklare figur A.10.3).", temaer: [4] },
+    { kode: "T4.2", tekst: "Studenten skal kunne forklare funksjonen til klokkesignalet i en datamaskin og begrepet «kritisk sti».", temaer: [1, 2] },
+  ],
   // Forelesning 4 dekker alle fire punktene i T3.1 (enkeltsykelprosessor). Eksamensutvidelser står i temaene, men er ikke egne mål.
   f4: [
     { kode: "T3.1", tekst: "Studenten skal kunne forklare begrepene datasti og kontrollenhet.", temaer: [1, 2, 3] },
