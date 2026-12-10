@@ -299,23 +299,23 @@ export function Tema13() {
           </tbody>
         </table>
         <p><strong>Viktig:</strong> 20 % lavere kjøretid gir ikke 20 % bedre ytelse. Det er grunnen til at du må lese oppgaven nøye.</p>
-        <Figur tekst="Figur: samme endring, 100 s til 80 s. Den tapte tiden er oransje, og forholdet og prosenten er regnet ut av figuren.">
+        <Figur tekst="Figur 1: Samme endring, 100 s til 80 s. Den tapte tiden er oransje, og forholdet og prosenten er regnet ut av figuren.">
           <FigurSammeEndring />
         </Figur>
               </section>
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 1: The Iron Law. Tre faktorer ganges sammen, og resultatet er kjøretiden i sekunder.">
+        <Figur tekst="Figur 2: Kjøretidsformelen. Tre faktorer ganges sammen, og resultatet er kjøretiden i sekunder.">
           <FigurIronLaw />
         </Figur>
-        <Figur tekst="Figur 2: Klokkeperioden er tiden mellom to like punkter på klokkesignalet. Frekvensen er 1 delt på perioden.">
+        <Figur tekst="Figur 3: Klokkeperioden er tiden mellom to like punkter på klokkesignalet. Frekvensen er 1 delt på perioden.">
           <FigurKlokke />
         </Figur>
-        <Figur tekst="Figur 3: Begge maskinene bruker samme energi. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
+        <Figur tekst="Figur 4: Begge maskinene bruker samme energi. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
           <FigurEnergi />
         </Figur>
-        <p>Prøv The Iron Law med egne tall. Endre klokkefrekvensen og se hvordan kjøretiden endrer seg:</p>
+        <p>Prøv kjøretidsformelen med egne tall. Endre klokkefrekvensen og se hvordan kjøretiden endrer seg:</p>
         <YtelseKalkulator />
       </section>
 
@@ -453,7 +453,7 @@ export function Tema14() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 4: Quizen om Amdahls lov fra lysarkene. Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
+        <Figur tekst="Figur 5: Quizen om Amdahls lov fra lysarkene. Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
           <FigurAmdahl />
         </Figur>
         <p>Regnet ut fra quizen (totalt 100 s): multiplikasjonen 2 ganger raskere gir 90 s, altså 100 / 90 − 1 = 11 % forbedring. Addisjonen 2 ganger raskere gir 85 s, altså 18 % forbedring. Fjerner du lesingen av inndata, blir det 99 s, altså 1 % forbedring.</p>
@@ -612,13 +612,13 @@ export function Tema21() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 5: Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
+        <Figur tekst="Figur 6: Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
           <FigurOrdIMinnet />
         </Figur>
-        <Figur tekst="Figur 6: Feltene i add x11, x13, x14. Fargene er de samme som i F3 og F4: rd er turkis, rs1 grønn og rs2 rosa.">
+        <Figur tekst="Figur 7: Feltene i add x11, x13, x14. Fargene er de samme som i F3 og F4: rd er turkis, rs1 grønn og rs2 rosa.">
           <FigurInstruksjonsfelt />
         </Figur>
-        <Figur tekst="Figur 7: Adressen i lw x9, 8(x14). Basisregisteret pluss offset gir adressen i minnet.">
+        <Figur tekst="Figur 8: Adressen i lw x9, 8(x14). Basisregisteret pluss offset gir adressen i minnet.">
           <FigurLwAdresse />
         </Figur>
         <Boks tittel="Referansearket og oppgaven: hva står hvor?" variant="tips">
@@ -774,13 +774,13 @@ export function Tema22() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 8: Åtte bit med to's komplement. 00000101 er 5, og 11111011 er −5. Vektene står over hver bit.">
+        <Figur tekst="Figur 9: Åtte bit med to's komplement. 00000101 er 5, og 11111011 er −5. Vektene står over hver bit.">
           <FigurTwosComplement />
         </Figur>
-        <Figur tekst="Figur 9: Hvert heksasiffer er fire bit. 0x7FB er 0111 1111 1011.">
+        <Figur tekst="Figur 10: Hvert heksasiffer er fire bit. 0x7FB er 0111 1111 1011.">
           <FigurHexBit />
         </Figur>
-        <Figur tekst="Figur 10: Fortegnsutvidelse. Fortegnsbiten kopieres til venstre, og verdien endrer seg ikke.">
+        <Figur tekst="Figur 11: Fortegnsutvidelse. Fortegnsbiten kopieres til venstre, og verdien endrer seg ikke.">
           <FigurFortegnsutvidelse />
         </Figur>
         <p>Skriv inn et tall og se bitmønsteret. Du kan også skrive et bitmønster og se hva det betyr:</p>
