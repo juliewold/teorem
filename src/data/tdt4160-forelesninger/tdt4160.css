@@ -402,3 +402,14 @@
 /* Simuleringer med brede figurer scroller sideveis på smale skjermer, som figurer i øvrig. */
 .fl-root .t4160-sim { overflow-x: auto; }
 .fl-root .t4160-sim-felt { width: 72px; min-height: 30px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); font: inherit; font-variant-numeric: tabular-nums; }
+
+/* Forelesning 6: bitfelt for flyttall og figurer for datastien og tilstandsmaskinen */
+.fl-root .t4160-f6-felt { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.fl-root .t4160-f6-gruppe { display: flex; flex-direction: column; gap: 4px; }
+.fl-root .t4160-f6-navn { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+.fl-root .t4160-f6-bitrad { display: flex; flex-wrap: wrap; gap: 3px; }
+.fl-root .t4160-f6-bitrad .t4160-chip { min-width: 22px; justify-content: center; padding: 2px 4px; }
+.fl-root .t4160-f6-svg { width: 100%; height: auto; display: block; max-width: 720px; }
+.fl-root .t4160-f6-maskin { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.fl-root .t4160-f6-blokk { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.9rem; }
+.fl-root .t4160-f6-sti { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; margin: 10px 0; }
