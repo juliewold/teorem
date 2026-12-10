@@ -25,7 +25,7 @@ når de gjør temaet lettere å forstå, og utelat dem når de bare gir mer teks
 1. **Mål og kunnskapstyper.** Læringsmålet og etiketten for hver del av stoffet.
 2. **Figur eller simulering først.** Vis det konkrete før teorien.
 3. **Forklaring fra grunnen.** Kort, og bare det som trengs for å løse oppgavene.
-4. **Eksamensoppgaver.** Hver oppgave med løsning som steg, se under.
+4. **Eksamensoppgaver.** Hver oppgave i et eksamenskort med fire faste deler, se «Eksamenskort».
 5. **Prøv selv.** Korte oppgaver, svaret gjemt bak en knapp.
 6. **Utvidelse.** Dypere stoff i sammenleggbare seksjoner (`<details>`).
 
@@ -49,6 +49,14 @@ Modellen er interaktive læremidler som VisuAlgo og simuleringene i TDT4120.
 - **Visuell kontroll før godkjenning.** TypeScript, lint og tester er ikke nok. Ferske
   skjermbilder i lys og mørk modus, mobil og desktop skal inspiseres før visningen
   godkjennes. Et utdatert skjermbilde, eller et skjermbilde i feil tema, gjelder ikke.
+
+- **Ikoner og illustrasjoner.** Når et tema har flere typer eller idéer, tegnes hver av dem som egen
+  liten illustrasjon eller ikon. Farget tekst i en boks er ikke en figur.
+- **Ikke gjenta.** Tekst, tabell, figur og bildetekst skal ikke si det samme. Bildetekst brukes bare
+  når figuren trenger en forklaring som ikke står i selve figuren.
+- **Figuren står der den forklarer.** Ingen egen samlet «visuelt»-seksjon.
+- **Automatisk kontroll.** I nettleseren skal ingen tekst være klippet utenfor SVG-en eller overlappe
+  annen tekst, i både lys og mørk modus.
 
 Paletten er hentet fra TDT4120 (Algdat), `lec12-farger.tsx` og `forelesninger.css`, og ligger i
 `forelesning-03/lec3-farger.ts`. Hver rolle har en pastellbakgrunn med mørk tekst, en sterk farge
@@ -141,7 +149,7 @@ hver konstant i rollefargen (`KodeLinje` i `lec3-sim.tsx`). Den aktive linjen ma
 - Ett konsept om gangen, og et konkret eksempel først.
 - Korte forklaringer ligger ved den figuren de forklarer, ikke samlet nederst.
 - Mellomregninger vises som brikker med rollefarge, for eksempel `x3 = x1 (5) + x2 (7) = 12`.
-- Bruk tabeller der de er lettere å lese enn tekst.
+- Tabeller brukes bare for talldata som skal sammenlignes, ikke for tekst. Erstatt tekstlister med figurer, ikoner eller korte steg.
 - Ikke fjern nødvendige forklaringer for å spare tekst. Flytt dypere stoff til `<details>`.
 
 ### Interaktive simuleringer
@@ -153,15 +161,7 @@ hver konstant i rollefargen (`KodeLinje` i `lec3-sim.tsx`). Den aktive linjen ma
 
 ### Eksamensbokser
 
-Hver eksamensoppgave deler informasjonen i tre:
-
-- **Gitt i oppgaven:** tabellen eller verdiene som står i oppgaven. Stiplet kant.
-- **Står på referansekortet:** formater og bitposisjoner. Heltrukken kant.
-- **Må du kunne selv:** det som ikke er gitt, for eksempel byterekkefølge eller hva beq gjør. Tykk kant.
-
-Løsningen vises som steg med figur. Svaret ligger i `<details>`, men metoden er synlig.
-Oppgaven gjengis med egne ord, med kilde og oppgavenummer. Den originale teksten
-brukes bare der publiseringsrettighetene tillater det.
+Eksamensoppgavene følger eksamenskortet, se «Eksamenskort» under.
 
 ### Eksempel med figur for hver oppgavetype
 
@@ -172,6 +172,42 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
 - Pensum, lysark og sensorveiledning er kilder. Kontroller figurer mot dem.
 - Når sensorveiledningen og lærebok eller standard ikke stemmer, skal avviket skrives ut
   i forelesningen. Ikke velg den ene verdien stille.
+
+## Eksamenskort
+
+> **Status: til vurdering (2026-12-10).** Strukturen gjelder alle kommende forelesninger når
+> forelesning 1 er godkjent som mal.
+
+Alle eksamensoppgaver bruker samme fire deler. Delene skal være lette å skille fra hverandre.
+Komponenten `Eksamenskort` i `shared/eksamenskort.tsx` bygger dem, med `LosningSteg` og `Steg`
+for løsningen og `Tall` for mellomverdier i rollefarge.
+
+1. **Oppgave.** Kilde og oppgavenummer, oppgaveteksten og poengsum. Merk om teksten er
+   **omskrevet**, og om oppgaven bare er et **delspørsmål**. Under teksten listes hva du
+   **trenger** og hva du **trenger ikke** av det som står i oppgaven.
+2. **Hva skal vi finne?** Det oppgaven spør om, med enkle ord.
+3. **Løsning.** Nummererte steg. Hvert steg har en tittel, en mellomregning eller figur, og en
+   forklaring på **hvorfor** steget gjøres. Løsningen kan skjules med en knapp, og er åpen som
+   standard i undervisningsmodus.
+4. **Dette kan du skrive på eksamen.** Kort og presist, i samme form som sensorveiledningen der
+   den er tilgjengelig. Svaret skjules sammen med løsningen.
+
+Krav til innholdet:
+
+- Kontroller oppgaven og løsningen mot kildens PDF før kortet skrives. Tall, bitfelt, poengsum og
+  nummerering skal stemme med løsningsforslaget.
+- Hvis løsningsforslaget har feil eller avviker fra pensum, skriv avviket ut i kortet. Ikke rett det
+  stille. Eksempel: løsningsforslaget til K25 oppgave 2.2 skriver «legges sammen» om `sub`.
+- Hvis oppgaven bare dekker et delspørsmål, skriv hvilket delspørsmål. Ikke påstå at hele oppgaven
+  er dekket.
+- Hvis oppgaveteksten er forkortet eller skrevet om, merk den som omskrevet. Gjengi originalt sitat
+  bare der publiseringsrettighetene tillater det.
+- Forklar hvorfor hver regneoperasjon gjøres. Vis ikke bare regnestykket.
+- Ord fra senere forelesninger, for eksempel offset, indeks og tag, forklares med en enkel setning i
+  kortet første gang de brukes.
+- Bruk referansekortet der det faktisk hjelper, og vis hvor informasjonen står på kortet.
+- Ikke lag en oppgave for å dekke et mål. Hvis et mål ikke har eksamensrelevans, skriv det ut og gå
+  videre.
 
 ## Kunnskapstyper
 
@@ -220,13 +256,13 @@ Bruk disse etikettene konsekvent i tabeller og på oversiktssider:
 ## Språk
 
 - Brukergrensesnittet er på norsk (bokmål).
-- Bruk minst mulig sammenhengende tekst. Foretrekk tabeller, nummererte steg,
-  figurer og korte forklaringer.
+- Bruk minst mulig tekst. Foretrekk figurer, ikoner, nummererte steg og korte forklaringer.
+  Tabeller er for talldata.
 - Alle forklaringer skal være forståelige uten å ha lest andre forelesninger
   først. Forkunnskap refereres eksplisitt.
 
 ## Kontroll
 
-- Kjør `npx tsc -b`, `npx eslint <filer>` og `npm test` før commit.
+- Kjør `npx tsc -b`, `npx eslint <filer>`, `npm test` og `npm run build` før commit.
 - Kontroller at figurer og simuleringer er lesbare i lys og mørk modus og på
   smale skjermer.
