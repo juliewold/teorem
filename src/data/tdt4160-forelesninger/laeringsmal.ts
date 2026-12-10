@@ -61,6 +61,15 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T3.1", tekst: "Studenten skal kunne sette opp rett kontrollord for en instruksjon, inkludert korrekt bruk av «don’t care».", temaer: [3, 4] },
     { kode: "T3.1", tekst: "Studenten skal kunne identifisere instruksjonstype fra et kontrollord.", temaer: [3, 4] },
   ],
+  // Forelesning 5 dekker T3.3 (aritmetisk-logisk enhet). Flyttallsregning står i forelesning 6, og den delen er markert som delvis.
+  f5: [
+    { kode: "T3.3", tekst: "Studenten skal kunne konstruere en 32-bit aritmetisk-logisk enhet (ALU) som kan gjøre addisjon og subtraksjon samt logisk AND og OR og nulldeteksjon (gjengi og forklare figurene A.5.7, A.5.8, og A.5.12).", temaer: [1, 2, 3, 4] },
+    { kode: "T3.3", tekst: "Studenten skal kunne utføre multiplikasjon og divisjon av binære tall og beskrive hvordan disse implementeres i maskinvare.", temaer: [5] },
+    { kode: "T3.3", tekst: "Studenten skal kunne oppgi fordeler og ulemper med å representere tall i et «fixed-point» format.", temaer: [6] },
+    { kode: "T3.3", tekst: "Studenten skal kunne motivere for hvorfor vi trenger flyttall og beskrive prinsippene for hvordan addisjon og multiplikasjon med flyttallsverdier utføres i maskinvare.", temaer: [6], delvis: "Motivasjonen er her. Regning med flyttall står i forelesning 6." },
+    { kode: "T3.3", tekst: "Studenten skal kunne konvertere fra desimaltall til flyttall og motsatt.", temaer: [], delvis: "Står i forelesning 6." },
+    { kode: "T3.3", tekst: "Studenten skal kjenne til hvordan man implementerer SIMD-instruksjoner og hva de brukes til.", temaer: [5] },
+  ],
   // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
   f3: [
     { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },
