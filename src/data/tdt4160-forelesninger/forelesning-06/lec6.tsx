@@ -1,0 +1,294 @@
+import { type ReactNode } from "react";
+import { Figur } from "../shared/innhold";
+import { EksamenD24Flersykel, EksamenD25Flyttall, EksamenK26Flersykel, EksamenK26Flyttall } from "./lec6-eksamen";
+import { FeltBits, FigurDatasti, FigurTilstander } from "./lec6-visuelt";
+import { SimFlersyklus, SimIeee, SimKonvertering, SimRegning, SimYtelse } from "./lec6-sim";
+import { LATENS_PS, SINGLE, TILSTANDER, tilFlyttall } from "./lec6-logikk";
+
+// Forelesning 6: flyttall og flersykelprosessoren. Eksamen styrer innholdet, og figurene og simuleringene
+// forklarer hvert steg. Rollefargene er de samme som i forelesning 3, 4 og 5.
+
+function Mal({ children }: { children: ReactNode }) {
+  return <div className="t4160-mal-rad">{children}</div>;
+}
+
+const TRINN = [
+  "Start med et enkelt tall og se hvordan det blir til tre felt",
+  "Gjør om desimaltall til bit og tilbake, og se hvordan avrundingen virker",
+  "Regn med to flyttall, og se hvert steg før og etter avrunding",
+  "Følg én instruksjon syklus for syklus, og se hvilke signaler som er aktive",
+  "Løs eksamensoppgavene selv før du åpner forslagene til svar",
+];
+
+// ---- Tema 6.1: Hvorfor flyttall, og hvordan et tall lagres ----
+
+export function Tema61() {
+  const atten = tilFlyttall(18.5, SINGLE).felt;
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">Med fast komma må du velge mellom få desimaler og svært store tall. Flyttall skalerer tallet med en eksponent, på samme måte som standardform.</p>
+      <Mal>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: formelen for flyttall</span>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: gjøre om et desimaltall til flyttall og tilbake</span>
+      </Mal>
+
+      <h3>1. Tre felt, én formel</h3>
+      <p>Et flyttall består av tre felt. Fortegnet er ett bit, eksponenten er det neste feltet, og fraksjonen er det siste.</p>
+      <p><code>(−1)<sup>s</sup> · (1 + fraksjon) · 2<sup>eksponent − bias</sup></code></p>
+      <Figur tekst="18,5 i single precision. Fortegn (oransje) er 0, eksponenten (gul) er 131 og fraksjonen (blå) er 0010 1000 …">
+        <FeltBits x={atten} f={SINGLE} />
+      </Figur>
+      <ul>
+        <li><strong>Fortegn (oransje):</strong> 0 er positivt og 1 er negativt.</li>
+        <li><strong>Eksponent (gul):</strong> lagres med bias. Med 8 bit og bias 127 gir 131 eksponenten 4.</li>
+        <li><strong>Fraksjon (blå):</strong> den ledende 1-en er skjult, så vi lagrer bare resten.</li>
+      </ul>
+
+      <h3>2. Hvorfor normalisere?</h3>
+      <p>Tallet skrives alltid som 1,xxx · 2<sup>e</sup>. Den første 1-en er alltid der, og den trenger vi ikke lagre. Dermed får vi ett ekstra bit med presisjon.</p>
+
+      <h3>3. Prøv selv</h3>
+      <p>Skriv inn et tall. Tallet blir til heltallsdelen og brøkdelen, normaliseres, og får en eksponent og en fraksjon.</p>
+      <SimKonvertering />
+    </div>
+  );
+}
+
+// ---- Tema 6.2: IEEE 754, bias og spesialverdier ----
+
+export function Tema62() {
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">IEEE 754 er standarden for flyttall. Single og double har samme oppbygning, men ulik lengde. Noen eksponenter og fraksjoner har spesiell betydning.</p>
+      <Mal>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: bit-feltene i single og double</span>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: bias 127 og 1023</span>
+        <span className="t4160-kt t4160-kt-slaa">Kan slå opp: formatene i oppgaven</span>
+      </Mal>
+
+      <h3>1. Single og double</h3>
+      <table className="t4160-tabell">
+        <thead><tr><th></th><th>Single precision</th><th>Double precision</th></tr></thead>
+        <tbody>
+          <tr><td>Antall bit</td><td>32</td><td>64</td></tr>
+          <tr><td>Eksponent</td><td>8 bit, bias 127</td><td>11 bit, bias 1023</td></tr>
+          <tr><td>Fraksjon</td><td>23 bit</td><td>52 bit</td></tr>
+          <tr><td>Minste normale tall</td><td>2<sup>−126</sup></td><td>2<sup>−1022</sup></td></tr>
+          <tr><td>Største tall</td><td>≈ 3,4 · 10<sup>38</sup></td><td>≈ 1,8 · 10<sup>308</sup></td></tr>
+        </tbody>
+      </table>
+      <p>Bias gjør at tall med stor eksponent og tall med liten eksponent kan sammenlignes med heltallssortering. Større eksponent betyr alltid større tall.</p>
+
+      <h3>2. Spesialverdier</h3>
+      <table className="t4160-tabell">
+        <thead><tr><th>Eksponent</th><th>Fraksjon</th><th>Betydning</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>±0</td></tr>
+          <tr><td>0</td><td>ikke 0</td><td>±denormalisert tall</td></tr>
+          <tr><td>1 til 254</td><td>hva som helst</td><td>±flyttall</td></tr>
+          <tr><td>255</td><td>0</td><td>±uendelig</td></tr>
+          <tr><td>255</td><td>ikke 0</td><td>NaN (ikke et tall)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3. Eksamensoppgavene</h3>
+      <p>Her er tre eksamensoppgaver. Løs dem selv før du ser på forslagene.</p>
+      <EksamenD25Flyttall />
+      <EksamenK26Flyttall />
+
+      <h3>4. Prøv selv</h3>
+      <p>Bytt bit og se hvordan fortegn, eksponent og fraksjon endrer verdien. Spesialtilfellene er merket med bit-mønsteret sitt.</p>
+      <SimIeee />
+    </div>
+  );
+}
+
+// ---- Tema 6.3: Regning med flyttall ----
+
+export function Tema63() {
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">Flyttallsregning gjøres i fem steg. Eksponentene avgjør hvordan significandene skal justeres før de adderes eller multipliseres.</p>
+      <Mal>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: justering, normalisering og avrunding</span>
+        <span className="t4160-kt t4160-kt-slaa">Kan slå opp: IEEE 754-formatet</span>
+      </Mal>
+
+      <h3>1. Addisjon</h3>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">1</span>Sammenlign eksponentene og finn forskjellen.</li>
+        <li><span className="t4160-steg-nr">2</span>Skift significanden med lavest eksponent til samme eksponent.</li>
+        <li><span className="t4160-steg-nr">3</span>Legg sammen significandene, med fortegn.</li>
+        <li><span className="t4160-steg-nr">4</span>Normaliser resultatet til 1,xxx.</li>
+        <li><span className="t4160-steg-nr">5</span>Avrund til antall bit i fraksjonen.</li>
+      </ol>
+      <p>Eksempelet 0,28125 + 3,0 gir 3,28125. Skiftet er tre plasser, og summen er 1,640625 · 2<sup>1</sup> = 3,28125.</p>
+
+      <h3>2. Multiplikasjon</h3>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">1</span>Adder eksponentene. Bias skal bare trekkes fra én gang.</li>
+        <li><span className="t4160-steg-nr">2</span>Multipliser significandene.</li>
+        <li><span className="t4160-steg-nr">3</span>Normaliser produktet. Hvis det er to eller større, skiftes det én plass.</li>
+        <li><span className="t4160-steg-nr">4</span>Avrund til antall bit i fraksjonen.</li>
+      </ol>
+      <p>Eksempelet 0,28125 · 3,0 gir 0,84375. Produktet er allerede 1,xxx, så det trengs ikke noe skift.</p>
+
+      <h3>3. Maskinvaren</h3>
+      <p>Prinsippene er de samme i maskinvaren: en skifter justerer significanden, en adder legger sammen, en normaliserer flytter den ledende 1-en, og en avrunder gir resultatet. Her beskriver vi prinsippene, ikke kretsene.</p>
+
+      <h3>4. Prøv selv</h3>
+      <p>Velg tall og operasjon, og følg stegene. Legg merke til når avrundingen gjør at resultatet er forskjellig fra det eksakte.</p>
+      <SimRegning />
+    </div>
+  );
+}
+
+// ---- Tema 6.4: Flersykelprosessoren ----
+
+export function Tema64() {
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">I flersykelprosessoren bruker en instruksjon flere klokkesykler. Hvert steg er kort, og hardware kan brukes flere ganger per instruksjon.</p>
+      <Mal>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: fordeler og ulemper med flersykel</span>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: de interne registrene</span>
+      </Mal>
+
+      <h3>1. Hvorfor flere sykler?</h3>
+      <p>I enkeltsykelprosessoren må klokken vare lenge nok for den tregeste instruksjonen. I flersykelprosessoren er hvert steg kortere, så klokken kan gå raskere.</p>
+      <ul>
+        <li><strong>Fordel:</strong> én minneenhet og én ALU kan brukes flere ganger, så mindre maskinvare trengs.</li>
+        <li><strong>Fordel:</strong> klokkefrekvensen kan gå opp fordi hvert steg gjør mindre arbeid.</li>
+        <li><strong>Ulempe:</strong> hver instruksjon bruker flere sykler, så ytelsen per instruksjon kan bli lavere.</li>
+        <li><strong>Ulempe:</strong> kontrollenheten blir mer komplisert, fordi den må vite hvilket steg den er i.</li>
+      </ul>
+
+      <h3>2. Datastien</h3>
+      <p>Verdier som brukes i senere sykler, må lagres i registre. Det gir fem nye registre:</p>
+      <ul>
+        <li><strong>IR</strong> holder instruksjonen til den er ferdig.</li>
+        <li><strong>MDR</strong> holder verdien fra minnet.</li>
+        <li><strong>A</strong> og <strong>B</strong> holder registerverdiene fra registerfila.</li>
+        <li><strong>ALUOut</strong> holder resultatet fra ALU-en til neste sykel.</li>
+      </ul>
+      <Figur tekst="Datastien. Minne og ALU brukes flere ganger per instruksjon, og de nye registrene holder verdier mellom syklusene.">
+        <FigurDatasti />
+      </Figur>
+    </div>
+  );
+}
+
+// ---- Tema 6.5: Kontrollordet og tilstandsmaskinen ----
+
+export function Tema65() {
+  const r = [0, 1, 6, 7] as const;
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">Kontrollenheten i flersykelprosessoren er en tilstandsmaskin. Hver tilstand gir et kontrollord, og kontrollordet styrer datastien i den syklusen.</p>
+      <Mal>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: kontrollordet i hver tilstand</span>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: hvorfor kontrollenheten er en tilstandsmaskin</span>
+      </Mal>
+
+      <h3>1. Hvorfor en tilstandsmaskin?</h3>
+      <p>Samme instruksjon har ulike signaler i ulike sykler. Kontrollenheten må derfor vite hvilken syklus den er i, og den lagrer dette i et tilstandsregister.</p>
+
+      <h3>2. Tilstandene for R-type</h3>
+      <Figur tekst="Tilstandene 0, 1, 6 og 7 for R-type. Den aktive tilstanden er markert.">
+        <FigurTilstander />
+      </Figur>
+
+      <h3>3. Kontrollordet i hver tilstand</h3>
+      <p>Kontrollordet er utgangen fra tilstanden. Kombinert logikk regner ut neste tilstand og kontrollordet fra den nåværende tilstanden og opcode-en.</p>
+      <table className="t4160-tabell">
+        <thead>
+          <tr><th>Signal</th>{r.map(t => <th key={t}>Tilstand {t}</th>)}</tr>
+        </thead>
+        <tbody>
+          {Object.keys(TILSTANDER[0].ord).map(signal => (
+            <tr key={signal}>
+              <td><code>{signal}</code></td>
+              {r.map(t => <td key={t}><code>{String((TILSTANDER[t].ord as unknown as Record<string, unknown>)[signal])}</code></td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="t4160-sim-merk">«X» betyr «don't care»: signalet påvirker ikke resultatet i den syklusen.</p>
+
+      <h3>4. Følg én instruksjon</h3>
+      <p>Velg instruksjonstype og gå én syklus om gangen. Legg merke til at kontrollordet endrer seg for hver tilstand.</p>
+      <SimFlersyklus />
+
+      <h3>5. Eksamensoppgavene</h3>
+      <EksamenK26Flersykel />
+      <EksamenD24Flersykel />
+    </div>
+  );
+}
+
+// ---- Tema 6.6: Ytelse, CPI og kritisk sti ----
+
+export function Tema66() {
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">Ytelsen avhenger av antall instruksjoner, antall klokkesykler per instruksjon og lengden på klokkeperioden. Kritisk sti avgjør hvor kort klokkeperioden kan være.</p>
+      <Mal>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: CPI og tid per instruksjon</span>
+        <span className="t4160-kt t4160-kt-slaa">Kan slå opp: latensene i tabellen</span>
+      </Mal>
+
+      <h3>1. Tid, CPI og klokke</h3>
+      <p><code>Sekunder per program = instruksjoner · CPI · sekunder per klokkesyklus</code>. Et høyere antall sykler per instruksjon kan oppveies av en kortere klokkeperiode, men bare hvis det går i balanse.</p>
+
+      <h3>2. Kritisk sti</h3>
+      <p>Den lengste veien gjennom kombinatorisk logikk mellom to registre kalles den kritiske stien. Klokkeperioden må være minst like lang som den kritiske stien, pluss setup-tiden og slack.</p>
+      <table className="t4160-tabell">
+        <thead><tr><th>Enhet</th><th>Latens (ps)</th></tr></thead>
+        <tbody>
+          <tr><td>Instruksjonsminne</td><td>{LATENS_PS.instruksjonsminne}</td></tr>
+          <tr><td>Registre, les</td><td>{LATENS_PS.registerLes}</td></tr>
+          <tr><td>Registre, skriv</td><td>{LATENS_PS.registerSkriv}</td></tr>
+          <tr><td>ALU</td><td>{LATENS_PS.alu}</td></tr>
+          <tr><td>Datminne</td><td>{LATENS_PS.datminne}</td></tr>
+        </tbody>
+      </table>
+      <p>Enkeltsyklus: R-type 600 ps, lw 800 ps, sw 700 ps og beq 500 ps. Lengste sti, lw, gir klokkeperioden 800 ps. Med 200 ps slack blir makshastigheten 1 / (800 + 200) ps = 1 GHz.</p>
+
+      <h3>3. Enkeltsyklus mot flersykel</h3>
+      <p>I flersykelprosessoren er klokkeperioden det lengste steget, 200 ps. Med CPI 4,10 for læreboken-blandingen blir tiden 820 ps per instruksjon. Enkeltsyklus gir 638 ps. Med denne fordelingen er flersykelprosessoren altså litt tregere, selv om klokken er raskere.</p>
+      <SimYtelse />
+      <p className="t4160-merk">Tallene er forenklet, og setup-tid og overhead for registre og multipleksere er utelatt.</p>
+    </div>
+  );
+}
+
+// ---- Oversikten over forelesningen ----
+
+export function OversiktF6() {
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">
+        Denne forelesningen handler om to ting: hvordan flyttall er bygget opp og regnes med, og hvorfor flersykelprosessoren trenger en tilstandsmaskin som kontrollenhet.
+      </p>
+
+      <h3>Slik bruker du forelesningen</h3>
+      <ol className="t4160-kjede-vertikal">
+        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
+      </ol>
+
+      <h3>Læringsmål og eksamen</h3>
+      <table className="t4160-tabell">
+        <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
+        <tbody>
+          <tr><td>T3.3 Motivere for flyttall, og prinsippene for addisjon og multiplikasjon i maskinvare</td><td>Tema 6.1 og 6.3</td><td>Ikke eget spørsmål</td></tr>
+          <tr><td>T3.3 Konvertere fra desimaltall til flyttall og motsatt</td><td>Tema 6.1 og 6.2</td><td>D25 5.1–5.2, K26 3.1–3.4</td></tr>
+          <tr><td>T4.1 Mikroarkitekturen til flersykelprosessoren</td><td>Tema 6.4</td><td>K26 4.1–4.2</td></tr>
+          <tr><td>T4.1 Kontrollenheten som tilstandsmaskin, og sammenhengen med kontrollordet</td><td>Tema 6.5</td><td>K26 4.1–4.2, D24 3</td></tr>
+          <tr><td>T4.1 Fordeler og ulemper sammenliknet med enkeltsykel</td><td>Tema 6.4 og 6.6</td><td>Ikke eget spørsmål</td></tr>
+          <tr><td>T4.2 Begrepet kritisk sti</td><td>Tema 6.6</td><td>Ikke eget spørsmål her</td></tr>
+        </tbody>
+      </table>
+      <p className="t4160-merk">Klokkesignalet og oppførselen til D-vippen står i ekstraforelesning 2. Figurene fra læreboken er forenklet her.</p>
+    </div>
+  );
+}
