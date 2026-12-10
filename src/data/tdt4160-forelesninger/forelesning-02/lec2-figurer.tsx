@@ -93,7 +93,7 @@ export function FigurEnergi() {
   );
 }
 
-// Amdahl-quizen fra lysarkene. Hver del av kjøretiden har sin farge, og 5 piksler tilsvarer ett sekund.
+// Interaktiv Amdahl-oppgave. Hver del av kjøretiden har sin farge, og 5 piksler tilsvarer ett sekund.
 export function FigurAmdahl() {
   const skala = 5;
   const rader = [
