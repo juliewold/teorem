@@ -554,7 +554,7 @@ export function TemaPorter() {
         <h3>Eksamensoppgaver</h3>
         <EksamenBoks
           kilde="D23 oppgave 1f: porttyper"
-          sporsmal="Hvor mange ulike typer logiske porter trengs for å bygge en digitalelektrisk datamaskin?"
+          sporsmal="Hvor mange, og hvilke typer, logiske porter trenger man for å bygge en digitalelektrisk datamaskin?"
           finne={<p>Hvor mange porttyper som er nok, og hvordan én type kan gi de andre.</p>}
           kunne={["NAND kan lage NOT, AND og OR"]}
           steg={
@@ -564,7 +564,7 @@ export function TemaPorter() {
               <li><strong>OR:</strong> OR(A, B) = NAND(NOT A, NOT B).</li>
             </EksamenSteg>
           }
-          svar={<p>Én type er nok, for eksempel NAND. Med NAND kan du lage de andre portene.</p>}
+          svar={<p>Løsningsforslaget: én type, enten NOR eller NAND. Begge er universelle. Utregningen under er vår egen forklaring.</p>}
         />
       </section>
 
@@ -636,8 +636,8 @@ export function TemaBoolsk() {
       <section>
         <h3>Eksamensoppgave</h3>
         <EksamenBoks
-          kilde="D23 oppgave 3: 2 × 2-bit krets"
-          sporsmal="Figuren har en kombinatorisk krets med inngangene A0, A1, B0 og B1, og utgangene C3 til C0. Hvilken funksjon utfører kretsen?"
+          kilde="D23 oppgave 3b: 2 × 2-bit krets (5 poeng)"
+          sporsmal="Figuren har en mystisk funksjon. A0, A1, B0 og B1 er inngangene, og C3, C2, C1 og C0 er utgangene. B0 og B1 går igjen to ganger i kretsen. Hvilken funksjon utfører den kombinatoriske kretsen?"
           finne={<p>Funksjonen kretsen utfører, med ord.</p>}
           kunne={["Sannhetstabell med 16 rader", "Lese utgangene som ett tall"]}
           steg={
@@ -647,7 +647,7 @@ export function TemaBoolsk() {
               <li><strong>Mønster:</strong> se om tallene følger et kjent regnestykke.</li>
             </EksamenSteg>
           }
-          svar={<p>Kretsen er en 2 × 2-bit multiplikator. Med A = A1A0 og B = B1B0 gir C3C2C1C0 produktet A · B.</p>}
+          svar={<p>Løsningsforslaget: kretsen er en 2 × 2-bit multiplikator. Med A = A1A0 og B = B1B0 gir C3C2C1C0 produktet A · B.</p>}
         />
       </section>
 
@@ -733,11 +733,11 @@ export function TemaBusser() {
       <section>
         <h3>Eksamensoppgaver</h3>
         <EksamenBoks
-          kilde="K22 oppgave 3: minnekart med 16 adresselinjer"
-          sporsmal="Skriv hele minnekartet for to minneenheter, M1 og M2, koblet til en 8-bits mikroprosessor med 16 adresselinjer. Adresselinjene A0–A9 går til M1, og A0–A5 går til M2. En multiplekser styres av to adresselinjer og to faste verdier."
+          kilde="K22 oppgave 3: minnekart (10 poeng)"
+          sporsmal="Skriv hele minnekartet for M1 og M2. Figuren viser at A9 er koblet til M1, og at A0 til A5 er koblet til M2. Multiplekseren er koblet til to adresselinjer og to faste verdier (0 og 1)."
           finne={<p>Adresseområdet for M1 og M2, skrevet som hex.</p>}
           kunne={["Enhetene svarer bare for sine egne adresser", "Adresseområdet for hver enhet"]}
-          merk={<p>Løsningsforslaget lister hver blokk i hele adresserommet. Her vises starten på listen, og resten står i løsningsforslaget.</p>}
+          merk={<p>Løsningsforslaget lister hver blokk i hele adresserommet, og har også en enhet kalt Accel. Her vises starten på listen.</p>}
           steg={
             <EksamenSteg>
               <li><strong>M1:</strong> 0x0000–0x07FF, og deretter 0x1000–0x17FF, 0x2000–0x27FF og så videre. Blokkene er 2 KiB, med en start hver 4 KiB.</li>
@@ -747,8 +747,9 @@ export function TemaBusser() {
           svar={<p>Skriv hvert adresseområde for M1 og M2 som egen linje. Flere linjer for samme enhet er godkjent.</p>}
         />
         <EksamenBoks
-          kilde="K23 oppgave 2: buss og digitallogikk"
-          sporsmal="Figuren viser en buss koblet til en CPU. Datalinjene drives når W er 0, og ROM drives når den er påslått. Skriv adressekartet, og forklar hva som er problemet med bussen."
+          kilde="K23 oppgave 2: buss og digitallogikk (5 + 5 poeng)"
+          sporsmal="Skriv ned adressekartet til bussen. Bussen har et problem: hva er problemene, og hvorfor?"
+          gitt={["Datalinjene drives når W er 0", "ROM-en drives når den er påslått"]}
           finne={<p>Adressekartet for ROM og RAM, og hva som er problemet med bussen.</p>}
           kunne={["Enable-logikken for hver enhet", "Overlappende adresser gir flere drivere på datalinjene"]}
           steg={
