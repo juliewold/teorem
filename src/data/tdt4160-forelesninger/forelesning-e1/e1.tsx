@@ -24,7 +24,7 @@ import {
 // Ekstraforelesning 1: kombinatorisk logikk. Tema 2.2 repeterer det som står i forelesning 2, og bygger videre med binær addisjon.
 // Tema 3.2 er logiske porter, boolske uttrykk, multiplekser, dekoder og busser.
 // Hvert tema har samme rekkefølge som forelesning 2: hva du skal kunne, enkel forklaring, visuelt, metode, eksamen, prøv selv, oppsummering.
-// Eksamensreferansene er hentet fra oppgavesettene. Der figuren mangler i tekstutdraget vi har lest, står det i boksen.
+// Eksamensreferansene er hentet fra oppgavesettene og sensorveiledningene.
 
 const PORTER: Port[] = ["AND", "OR", "NAND", "NOR"];
 
@@ -418,7 +418,7 @@ export function TemaBinaer() {
             <li>10 + 11 = 101 (fem). Det får ikke plass i 2 bit.</li>
             <li>De to minst signifikante bitene blir 01, og bærtallet ut er 1.</li>
           </ol>
-          <p>Hva ALU-en må settes til for å gjøre dette, står i oppgavens figur. Den er ikke med i tekstutdraget vi har lest.</p>
+          <p>Figuren viser ALU-en med kontrollsignalene INVA, ENA, ENB og F0/F1. Å finne riktige verdier for dem er tema 3.3, ikke tema 3.2.</p>
         </Boks>
       </section>
 
@@ -530,7 +530,20 @@ export function TemaPorter() {
         </Boks>
         <Boks tittel="D22, oppgave 4 og 5: kombinatorisk krets" variant="eksamen">
           <p>Oppgave 4 ber om en sannhetstabell for kretsen med inngangene A og B og utgangene C og D. Oppgave 5 ber om hva kretsen gjør, med C og D tolket sammen med A og B.</p>
-          <p>Figuren er ikke med i tekstutdraget vi har lest. Metoden er den samme som over: gå port for port for hver rad, og se deretter hva C og D betyr for kombinasjonene av A og B.</p>
+          <ol>
+            <li>Gå port for port. Den første NAND-porten gir NAND(A, B). Den brukes både i de to neste NAND-portene og i inverteren som gir D.</li>
+            <li>Sett opp en rad for hver av de fire kombinasjonene av A og B, og regn ut hver port i rekkefølge.</li>
+            <li>Se om C og D følger et kjent mønster, og beskriv det med ord.</li>
+          </ol>
+          <Svar sporsmal="Vis forslag til svar">
+            <p>Kretsen er en halvadderer: C = A XOR B (summen), og D = A AND B (bærtallet).</p>
+            <ul>
+              <li>A = 0, B = 0: C = 0, D = 0</li>
+              <li>A = 0, B = 1: C = 1, D = 0</li>
+              <li>A = 1, B = 0: C = 1, D = 0</li>
+              <li>A = 1, B = 1: C = 0, D = 1</li>
+            </ul>
+          </Svar>
         </Boks>
       </section>
 
@@ -621,7 +634,7 @@ export function TemaBoolsk() {
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
         <Boks tittel="D23, oppgave 3: en krets med A0, A1, B0, B1 inn og C3 til C0 ut" variant="eksamen">
-          <p>Figuren er ikke med i tekstutdraget vi har lest. Oppgaven spør hvilken funksjon kretsen utfører.</p>
+          <p>Figuren viser seks AND-porter og to XOR-porter, med B0 og B1 brukt to ganger. Oppgaven spør hvilken funksjon kretsen utfører.</p>
           <ol>
             <li>Lag en sannhetstabell med de fire inngangsbitene, altså 16 rader.</li>
             <li>For hver rad leser du verdien på utgangene som et tall.</li>
@@ -734,22 +747,48 @@ export function TemaBusser() {
         <h3>Eksamensoppgaver og løsningsmetode</h3>
         <Boks tittel="K22, oppgave 3: minnekart med multiplekser" variant="eksamen">
           <p>
-            Oppgaven gjelder en 8-bits mikroprosessor med 16 adresselinjer, to minnekomponenter og en multiplekser koblet til to adresselinjer
-            med faste verdier 0 og 1. Figuren er ikke med i tekstutdraget vi har lest. Du må finne hvilke adresser hver enhet får, og hvordan
-            multiplekseren velger mellom dem.
+            Oppgaven gjelder en 8-bits mikroprosessor med 16 adresselinjer, to minnekomponenter og en multiplekser med to faste verdier, 0 og 1.
+            Figuren viser hvilke adresselinjer som styrer CS på hver enhet.
           </p>
+          <ol>
+            <li>Finn adresselinjen som går direkte til CS på hver enhet. CS er aktiv lav, så CS = 0 gir tilgang.</li>
+            <li>For multiplekseren: finn hvilke adresselinjer som styrer valget, og hvilke faste verdier som går inn.</li>
+            <li>Skriv opp adresseområdet for hver enhet, og sjekk om to enheter overlapper.</li>
+          </ol>
+          <Svar sporsmal="Vis forslag til svar">
+            <p>M1 styres av A11, og er valgt når A11 = 0. Sensorveiledningen bruker den mest signifikante adressebiten som styrebit for multiplekseren, og godtar begge tolkningene av select-linjene. Skriv hvilken tolkning du bruker.</p>
+          </Svar>
         </Boks>
         <Boks tittel="K23, oppgave 2: buss og digitallogikk" variant="eksamen">
           <p>
             Oppgaven ber om et adressekart for en buss, og spør hva som er problemet med bussen, og om enhetene kan lese og skrive til hverandre.
-            Figuren er ikke med i tekstutdraget vi har lest. Husk at bare én enhet kan bruke bussen om gangen.
+            Driving av datalinjene skjer når W er 0.
           </p>
+          <ol>
+            <li>Finn Enable-logikken for hver enhet. RAM1 får Enable fra en XOR-port på to adresselinjer, RAM2 fra én adresselinje, og ROM fra en kombinasjon av adresselinjer med en NOR-port.</li>
+            <li>Bruk Enable til å finne adresseområdene. Les hver enhet nibble for nibble.</li>
+            <li>Sjekk om to enheter kan ha Enable samtidig. Da kan de drive datalinjene samtidig.</li>
+          </ol>
+          <Svar sporsmal="Vis forslag til svar">
+            <p>Sensorveiledningen har ROM på 0x20 til 0x2F. Hovedproblemet er overlappende adressedekoding, slik at flere enheter kan drive datalinjene samtidig.</p>
+          </Svar>
         </Boks>
         <Boks tittel="K24, oppgave 2.1: adressedekoding med Les-signal" variant="eksamen">
           <p>
             Oppgaven gir en CPU med registrene Adresse og Les og to SRAM-brikker, med tabeller over minneinnholdet. Du fyller ut tabellen med verdien som havner på databussen, som desimaltall.
-            Figuren, som viser hvordan Adresse og Les styrer Enable på brikkene, er ikke med i tekstutdraget vi har lest. Les den før du svarer. En brikke svarer bare når Enable er 1.
           </p>
+          <ol>
+            <li>Les av figuren: Les[0] styrer Enable på SRAM 1, og Les[1] styrer Enable på SRAM 2. SRAM 1 får Adresse[3:0], og SRAM 2 får Adresse[7:4].</li>
+            <li>En brikke svarer bare når Enable er 1. Velg den brikken som har Enable = 1, og les verdien på adressen den får.</li>
+          </ol>
+          <Svar sporsmal="Vis forslag til svar">
+            <ul>
+              <li>Adresse 00110011, Les 01: SRAM 1 på adresse 0011 = 3, verdi 8.</li>
+              <li>Adresse 00110011, Les 10: SRAM 2 på adresse 0011 = 3, verdi 96.</li>
+              <li>Adresse 01001100, Les 10: SRAM 2 på adresse 0100 = 4, verdi 65.</li>
+              <li>Adresse 10011010, Les 01: SRAM 1 på adresse 1010 = 10, verdi 71.</li>
+            </ul>
+          </Svar>
         </Boks>
       </section>
 
