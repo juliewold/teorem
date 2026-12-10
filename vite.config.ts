@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
+import { publishedSubjects, staticSeo } from "./scripts/seo/pagesPlugin";
 
 // Lokal forhåndsvisning av referansekortet. Stien settes i .env.local (ignorert av git), og PDF-en serveres
 // bare av utviklingsserveren. Den kopieres aldri til repoet eller til dist, så den publiseres ikke.
@@ -22,15 +23,18 @@ function lokaltReferansekort(filsti: string | undefined): Plugin {
   };
 }
 
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(async ({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const filsti = env.REFERANSEKORT_PDF_LOKAL ? resolve(env.REFERANSEKORT_PDF_LOKAL) : undefined;
   const finnes = command === "serve" && Boolean(filsti && existsSync(filsti));
 
+  const publishedIds = command === "build" ? await publishedSubjects(env) : [];
+
   return {
     base: "./",
-    plugins: [react(), lokaltReferansekort(filsti)],
+    plugins: [react(), lokaltReferansekort(filsti), staticSeo(publishedIds)],
     define: {
+      __SEO_PUBLISHED_IDS__: JSON.stringify(publishedIds),
       __REFERANSEKORT_LOKAL__: JSON.stringify(finnes),
     },
   };
