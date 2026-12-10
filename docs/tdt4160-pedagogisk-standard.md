@@ -175,39 +175,37 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
 
 ## Eksamenskort
 
-> **Status: til vurdering (2026-12-10).** Strukturen gjelder alle kommende forelesninger når
-> forelesning 1 er godkjent som mal.
+> **Status: gjelder fra 2026-12-10 for alle TDT4160-forelesninger.** Forelesning 1 er mal.
 
-Alle eksamensoppgaver bruker samme fire deler. Delene skal være lette å skille fra hverandre.
-Komponenten `Eksamenskort` i `shared/eksamenskort.tsx` bygger dem, med `LosningSteg` og `Steg`
-for løsningen og `Tall` for mellomverdier i rollefarge.
+Alle eksamensoppgaver bruker samme fire deler i denne rekkefølgen:
 
-1. **Oppgave.** Kilde og oppgavenummer, oppgaveteksten og poengsum. Merk om teksten er
-   **omskrevet**, og om oppgaven bare er et **delspørsmål**. Under teksten listes hva du
-   **trenger** og hva du **trenger ikke** av det som står i oppgaven.
+1. **Oppgave.** Kilde og oppgavenummer, oppgaveteksten og poengsum. Teksten er omskrevet med egne ord, og
+   merket «Omskrevet». Under teksten står tre lister, hver med sin tittel:
+   - **Oppgaven gir:** verdiene og opplysningene som står i oppgaven.
+   - **Referansekortet:** det du må finne på kortet, med en knapp som åpner kortet der du står.
+   - **Må kunne selv:** det som ikke står noe sted, for eksempel potenser av 2 eller hvordan en flanke virker.
+   «Trenger du ikke» brukes når oppgaven inneholder opplysninger som er uten betydning for svaret.
+   Delspørsmål merkes med «Delspørsmål» og nummeret til hele oppgaven.
 2. **Hva skal vi finne?** Det oppgaven spør om, med enkle ord.
-3. **Løsning.** Nummererte steg. Hvert steg har en tittel, en mellomregning eller figur, og en
-   forklaring på **hvorfor** steget gjøres. Løsningen kan skjules med en knapp, og er åpen som
-   standard i undervisningsmodus.
-4. **Dette kan du skrive på eksamen.** Kort og presist, i samme form som sensorveiledningen der
-   den er tilgjengelig. Svaret skjules sammen med løsningen.
+3. **Løsning.** Nummererte steg. Hvert steg har en tittel, en mellomregning eller figur, og en forklaring på
+   **hvorfor** steget gjøres. Mellomverdier har rollefarge (`Tall`). Løsningen kan skjules med en knapp, og er
+   åpen som standard.
+4. **Dette kan du skrive på eksamen.** Kort og presist, i samme form som sensorveiledningen der den er
+   tilgjengelig. Svaret skjules sammen med løsningen.
+
+Komponenten er `Eksamenskort` i `shared/eksamenskort.tsx`. Eldre `EksamenBoks` i `shared/eksamen.tsx` bruker den
+samme komponenten, så alle eksamensbokser får samme struktur. Illustrasjoner bruker `type="illustrasjon"` og
+merkes med «Illustrasjon, ikke eksamensoppgave».
 
 Krav til innholdet:
 
-- Kontroller oppgaven og løsningen mot kildens PDF før kortet skrives. Tall, bitfelt, poengsum og
-  nummerering skal stemme med løsningsforslaget.
-- Hvis løsningsforslaget har feil eller avviker fra pensum, skriv avviket ut i kortet. Ikke rett det
-  stille. Eksempel: løsningsforslaget til K25 oppgave 2.2 skriver «legges sammen» om `sub`.
-- Hvis oppgaven bare dekker et delspørsmål, skriv hvilket delspørsmål. Ikke påstå at hele oppgaven
-  er dekket.
-- Hvis oppgaveteksten er forkortet eller skrevet om, merk den som omskrevet. Gjengi originalt sitat
-  bare der publiseringsrettighetene tillater det.
+- Kontroller oppgavenummer, poengsum, tall, bitfelt og løsningssteg mot kildens PDF før kortet skrives.
+- Hvis løsningsforslaget har feil eller avviker fra pensum, skriv avviket ut i kortet. Ikke rett det stille.
+  Eksempel: løsningsforslaget til K25 oppgave 2.2 skriver «legges sammen» om `sub`.
+- Hvis oppgaven bare dekker et delspørsmål, skriv hvilket delspørsmål. Ikke påstå at hele oppgaven er dekket.
 - Forklar hvorfor hver regneoperasjon gjøres. Vis ikke bare regnestykket.
-- Ord fra senere forelesninger, for eksempel offset, indeks og tag, forklares med en enkel setning i
-  kortet første gang de brukes.
-- Bruk referansekortet der det faktisk hjelper, og vis hvor informasjonen står på kortet.
-- Ikke lag en oppgave for å dekke et mål. Hvis et mål ikke har eksamensrelevans, skriv det ut og gå
-  videre.
+- Ord fra senere forelesninger forklares med en enkel setning første gang de brukes.
+- Ikke lag en oppgave for å dekke et mål. Hvis et mål ikke har eksamensrelevans, skriv det ut og gå videre.
 
 ## Kunnskapstyper
 
@@ -219,24 +217,46 @@ Bruk disse etikettene konsekvent i tabeller og på oversiktssider:
 
 ## Referansearket
 
-- Ikke kopier referansearket inn i kildekoden eller i forelesningen.
-- Vis hvor informasjonen står på kortet, forklar hvordan tabellene leses, og bruk
-  samme symboler og terminologi som kortet.
-- Ikke krev at leseren pugger verdier som står på kortet, for eksempel opcode,
-  funct3 og funct7. Opcode- og funct-verdiene står ikke på referansearket; i
-  eksamenen har de stått i en tabell i selve oppgaven.
-- Lenk til kortet der det er relevant, og bruk en lenke til lagringsstedet der
-  publiseringsrettighetene er uklare.
+Referansekortet (RISC-V Reference Card TDT4160) skal være tilgjengelig direkte fra forelesningene og fra
+eksamensoppgavene. Bruk komponentene i `shared/referansekort.tsx`:
+
+- `ReferansekortKnapp` åpner kortet i en dialog, slik at studenten kan se kortet uten å forlate oppgaven.
+  Den vises automatisk i eksamenskortet når det finnes henvisninger til kortet.
+- Kortet kan forstørres med zoom i leseren, og hele dokumentet kan åpnes i ny fane.
+- Mobil, desktop, lys og mørk modus skal fungere.
+
+**Distribusjon.** PDF-en legges ikke i repoet eller publiseres før distribusjonsrettighetene for kommersiell bruk
+er avklart. Til da er `REFERANSEKORT_URL` i `shared/referansekort-konfig.ts` satt til `null`, og dialogen viser en
+melding i stedet for kortet. Sett lenken til en autorisert offentlig kopi når den finnes.
+
+**Aktiv bruk.** Når kortet brukes i en oppgave, skal henvisningen si hvilken del av kortet studenten skal se på:
+
+- Registertabellen: finn registernummeret som tilsvarer et ABI-navn, for eksempel t1.
+- Instruksjonslisten: finn hva instruksjonen gjør og hvilket format den har.
+- Instruksjonsformatene: finn bitposisjonene for rs1, rs2 og rd i R-formatet.
+- Pseudoinstruksjonene: finn hvilke ordinære instruksjoner de tilsvarer.
+
+Vis den relevante informasjonen visuelt ved siden av løsningssteget, med samme pedagogiske farger som i
+assemblykoden og figurene. Studenten skal lære å finne informasjonen selv, ikke bare få vite at den står på kortet.
+
+Skill tydelig mellom tre ting:
+
+- **Står på referansekortet:** registernavn, instruksjonsliste, formater og bitposisjoner.
+- **Oppgis i eksamensoppgaven:** verdier i tabeller i oppgaven, for eksempel opcode og funct.
+- **Må kunne selv:** det som ikke står noe sted.
+
+Opcode- og funct-verdiene står ikke på kortet, og må ikke presenteres som informasjon fra kortet. Kontroller alle
+henvisninger til kortet mot PDF-en, også hvilke kolonner og formater som finnes.
 
 ## Eksamensoppgaver
 
-- Referer til eksamen og oppgavenummer, for eksempel «K25, oppgave 4.2».
-- Ikke lag kunstige eksamensoppgaver for å dekke et mål. Hvis et mål ikke har
-  eksamensrelevans, skriv det ut og gå videre.
-- Kontroller at hver oppgave og hver løsning faktisk står i kilden før den
-  refereres. Oppgi ikke løsningsmetode som om den var fra eksamen hvis den er
-  laget av oss.
-- Avklar publiseringsrettigheter før eksamenstekst legges ut.
+- Referer til eksamen og oppgavenummer, for eksempel «K25 oppgave 4.2».
+- Plasser oppgaven der stoffet behandles. En oppgave som krever senere stoff, hører til i den forelesningen.
+  Fullstendige oppgaver om hurtigbuffer hører til i forelesningen om hurtigbuffer. Introduksjonsforelesningen
+  bruker bare en illustrasjon, merket som illustrasjon.
+- Kontroller at hver oppgave og hver løsning faktisk står i kilden før den refereres. Oppgi ikke løsningsmetode
+  som om den var fra eksamen hvis den er laget av oss.
+- Avklar publiseringsrettigheter før eksamenstekst legges ut. Oppgavene skrives om med egne ord.
 
 ## Kildekontroll av lysark og eksamensfigurer
 
@@ -255,11 +275,16 @@ Bruk disse etikettene konsekvent i tabeller og på oversiktssider:
 
 ## Språk
 
-- Brukergrensesnittet er på norsk (bokmål).
-- Bruk minst mulig tekst. Foretrekk figurer, ikoner, nummererte steg og korte forklaringer.
-  Tabeller er for talldata.
-- Alle forklaringer skal være forståelige uten å ha lest andre forelesninger
-  først. Forkunnskap refereres eksplisitt.
+- Brukergrensesnittet er på norsk (bokmål). Teksten er skrevet til studenter generelt, ikke til en enkelt leser.
+- Bruk korte, naturlige og pedagogiske formuleringer. Minst mulig tekst, og flest mulig figurer, ikoner og
+  nummererte steg. Tabeller er for talldata.
+- Ikke skriv interne kommentarer om utvikling, kildegjennomgang eller implementering i undervisningen.
+- Ikke henvis til private Google-disker, lokale mapper, personlige eksamensforberedelser eller lysark med
+  sidenummer. Behold faglige kildehenvisninger: pensum (kapittel og figurnummer i læreboken), eksamen og
+  oppgavenummer, og sensorveiledning.
+- Ikke skriv merknader om hvorvidt et enkelt eksempel er hentet fra lysarkene. Ta med faglige presiseringer og
+  kildeavvik der de har betydning for svaret.
+- Alle forklaringer skal være forståelige uten å ha lest andre forelesninger først. Forkunnskap refereres eksplisitt.
 
 ## Kontroll
 
