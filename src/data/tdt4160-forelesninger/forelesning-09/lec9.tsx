@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { FigurArkitektur, FigurLokalitet, FigurMinnehierarki, KodeTekst, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
-import { ProvSelv } from "./lec9-prov";
+import { ProvSelv } from "../shared/provselv";
 import { EgenOvingCpiSpeedup, EksamenD21Avhengigheter, EksamenD25Renaming, EksamenKontrollSuperskalar } from "./lec9-eksamen";
 import { SimRenaming, SimSpekulasjon, SimSuperskalar, SimUnntak, SimUtforelse } from "./lec9-sim";
 import { kjorUtforelse, FIRE_EKSEMPEL, type Instr } from "./lec9-logikk";
