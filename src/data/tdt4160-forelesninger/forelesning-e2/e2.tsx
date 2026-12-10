@@ -384,8 +384,7 @@ export function TemaMinne() {
           verdien den hadde før, og den verdien lagres i kretsen.
         </p>
         <p>
-          Minnet bygges ved å sende utgangen fra en port tilbake til inngangen. To NOR-porter som låser hverandre danner en SR-lås. En lås husker
-          verdien så lenge kretsen står, men den endrer seg med en gang inngangene endres.
+          Minnet bygges ved å sende utgangen tilbake til inngangen. Figuren under viser SR-låsen.
         </p>
       </section>
 
