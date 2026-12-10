@@ -660,6 +660,10 @@ export function TemaBoolsk() {
         <Svar sporsmal="Hva er A + Ā?">
           <p>Det er 1 for begge verdiene av A, så uttrykket er <strong>1</strong>.</p>
         </Svar>
+        <Svar sporsmal="Hvilket uttrykk gir kretsen med én inverter på A, en AND-port på A̅ og B, en AND-port på B og C, og en OR-port på utgangene?">
+          <p>{`O = (A${STREK} · B) + (B · C)`}</p>
+          <p>Les kretsen fra inngangene mot utgangen. Hver AND-port gir ett produktledd, og OR-porten legger leddene sammen.</p>
+        </Svar>
       </section>
 
       <section>
