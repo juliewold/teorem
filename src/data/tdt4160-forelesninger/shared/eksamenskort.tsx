@@ -1,37 +1,63 @@
 import { useState, type ReactNode } from "react";
 import { ROLLE_FOR, rolleStil } from "./farger";
+import { ReferansekortKnapp } from "./referansekort";
 
-// Felles struktur for eksamenskort i TDT4160. Oppgaven, undervisningen, løsningsmetoden og det ferdige svaret er hver sin del.
-// 1. Oppgave: kilde, nummer, og om teksten er omskrevet eller bare dekker et delspørsmål.
-// 2. Hva skal vi finne? Oppgaven med enkle ord.
-// 3. Løsning: nummererte steg med figur og mellomregning. Løsningen kan skjules for å prøve selv, og er åpen som standard.
-// 4. Dette kan du skrive på eksamen: kort svar som samsvarer med sensorveiledningen.
+// Felles struktur for eksamenskort i TDT4160. Fire faste deler, i denne rekkefølgen:
+// 1. Oppgave: kilde og oppgavenummer, oppgaveteksten, og hva som er gitt, hva som står på referansekortet og hva du må kunne selv.
+// 2. Hva skal vi finne? Det oppgaven spør om, med enkle ord.
+// 3. Løsning: nummererte steg. Hvert steg har en mellomregning eller figur og en forklaring på hvorfor. Kan skjules.
+// 4. Dette kan du skrive på eksamen: kort svar, i samme form som sensorveiledningen der den er tilgjengelig.
 
-export function Eksamenskort({ kilde, omskrevet = true, del, oppgave, relevant = [], ikkeNodvendig = [], finne, losning, svar }: {
+type Referanse = { hva: string; sted?: string };
+
+export function Eksamenskort({ kilde, type = "eksamen", del, oppgave, gitt = [], referanse = [], kunne = [], ikkeNodvendig = [], merk, finne, losning, svar }: {
   kilde: string;
-  omskrevet?: boolean;
+  type?: "eksamen" | "illustrasjon";
   del?: string;
   oppgave: ReactNode;
-  relevant?: string[];
+  gitt?: string[];
+  referanse?: Referanse[];
+  kunne?: string[];
   ikkeNodvendig?: string[];
-  finne: ReactNode;
+  merk?: ReactNode;
+  finne?: ReactNode;
   losning: ReactNode;
   svar: ReactNode;
 }) {
   const [aapen, setAapen] = useState(true);
+  const illustrasjon = type === "illustrasjon";
   return (
-    <article className="t4160-ek" aria-label={kilde}>
+    <article className={`t4160-ek${illustrasjon ? " t4160-ek-illustrasjon" : ""}`} aria-label={kilde}>
       <section className="t4160-ek-blokk">
         <div className="t4160-ek-hode">
           <span className="t4160-ek-kilde">{kilde}</span>
-          {omskrevet && <span className="t4160-ek-merke">Omskrevet</span>}
-          {del && <span className="t4160-ek-merke t4160-ek-merke-del">{del}</span>}
+          {illustrasjon
+            ? <span className="t4160-ek-merke t4160-ek-merke-ill">Illustrasjon, ikke eksamensoppgave</span>
+            : <span className="t4160-ek-merke">Omskrevet</span>}
+          {del && <span className="t4160-ek-merke">{del}</span>}
         </div>
         <h4 className="t4160-ek-etikett">1 · Oppgave</h4>
         <div className="t4160-ek-oppgave">{oppgave}</div>
-        {relevant.length > 0 && (
-          <p className="t4160-ek-opplysning">
-            <span className="t4160-ek-opplysning-tittel">Trenger du:</span> {relevant.join(" · ")}
+        {merk && <div className="t4160-ek-merk-blokk">{merk}</div>}
+        {gitt.length > 0 && (
+          <p className="t4160-ek-opplysning t4160-ek-gitt">
+            <span className="t4160-ek-opplysning-tittel">Oppgaven gir:</span> {gitt.join(" · ")}
+          </p>
+        )}
+        {referanse.length > 0 && (
+          <div className="t4160-ek-opplysning t4160-ek-ref">
+            <span className="t4160-ek-opplysning-tittel">Referansekortet:</span>
+            <ul>
+              {referanse.map((r, n) => (
+                <li key={n}>{r.hva}{r.sted && <> — <em>{r.sted}</em></>}</li>
+              ))}
+            </ul>
+            <ReferansekortKnapp sted={referanse.map(r => r.sted).filter(Boolean).join(" · ") || undefined} />
+          </div>
+        )}
+        {kunne.length > 0 && (
+          <p className="t4160-ek-opplysning t4160-ek-kunne">
+            <span className="t4160-ek-opplysning-tittel">Må kunne selv:</span> {kunne.join(" · ")}
           </p>
         )}
         {ikkeNodvendig.length > 0 && (
@@ -41,10 +67,12 @@ export function Eksamenskort({ kilde, omskrevet = true, del, oppgave, relevant =
         )}
       </section>
 
-      <section className="t4160-ek-blokk">
-        <h4 className="t4160-ek-etikett">2 · Hva skal vi finne?</h4>
-        <div>{finne}</div>
-      </section>
+      {finne && (
+        <section className="t4160-ek-blokk">
+          <h4 className="t4160-ek-etikett">2 · Hva skal vi finne?</h4>
+          <div>{finne}</div>
+        </section>
+      )}
 
       <section className="t4160-ek-blokk">
         <div className="t4160-ek-losning-hode">

@@ -1,51 +1,37 @@
 import type { ReactNode } from "react";
+import { Eksamenskort } from "./eksamenskort";
 
-// Eksamensboksen i F1, F2 og E1. Den er bygget likt som i F3 og F4: kilde og spørsmål øverst, så hva som er gitt,
-// hva som står på referansekortet og hva du må kunne selv. Løsningen står under «Forslag til svar».
-// Spørsmålene er omskrevet med egne ord. Kilden (eksamen og oppgavenummer) oppgis alltid.
-
-type KategoriType = "gitt" | "ref" | "kunne";
-
-function Kategori({ type, liste }: { type: KategoriType; liste: string[] }) {
-  if (liste.length === 0) return null;
-  const etikett = type === "gitt" ? "Gitt" : type === "ref" ? "Referansekortet" : "Må kunne";
-  return (
-    <span className={`t4160-kat t4160-kat-${type}`}>
-      <span className="t4160-kat-navn">{etikett}:</span> {liste.join(" · ")}
-    </span>
-  );
-}
-
-export function EksamenBoks({ kilde, sporsmal, gitt = [], ref = [], kunne = [], steg, svar }: {
+// Eksamensboks for eksamensoppgaver i TDT4160. Bruker det felles eksamenskortet, slik at alle forelesninger
+// har samme struktur: oppgave, hva som skal finnes, løsning og svar. Oppgaveteksten er omskrevet med egne ord,
+// og kilden (eksamen og oppgavenummer) oppgis alltid.
+export function EksamenBoks({ kilde, sporsmal, gitt = [], paaKortet = [], kunne = [], steg, svar, merk, finne }: {
   kilde: string;
-  sporsmal: string;
+  sporsmal: string | string[];
   gitt?: string[];
-  ref?: string[];
+  paaKortet?: string[];
   kunne?: string[];
   steg?: ReactNode;
   svar: ReactNode;
+  merk?: ReactNode;
+  finne?: ReactNode;
 }) {
+  const deler = Array.isArray(sporsmal) ? sporsmal : [sporsmal];
   return (
-    <section className="t4160-eksamen" aria-label={kilde}>
-      <header className="t4160-eksamen-hode">
-        <span className="t4160-eksamen-kilde">{kilde}</span>
-        <p className="t4160-eksamen-sporsmal">{sporsmal}</p>
-      </header>
-      <div className="t4160-kat-rad">
-        <Kategori type="gitt" liste={gitt} />
-        <Kategori type="ref" liste={ref} />
-        <Kategori type="kunne" liste={kunne} />
-      </div>
-      {steg && <div className="t4160-eksamen-steg">{steg}</div>}
-      <details className="t4160-svar t4160-svar-eksamen">
-        <summary>Forslag til svar</summary>
-        <div className="t4160-svar-innhold">{svar}</div>
-      </details>
-    </section>
+    <Eksamenskort
+      kilde={kilde}
+      oppgave={deler.map((s, n) => <p key={n}>{s}</p>)}
+      gitt={gitt}
+      referanse={paaKortet.map(hva => ({ hva }))}
+      kunne={kunne}
+      merk={merk}
+      finne={finne}
+      losning={steg ?? <p>Løsningen står under svaret.</p>}
+      svar={svar}
+    />
   );
 }
 
-// Nummererte steg i en eksamensboks. Hvert steg er én kort setning eller ett regnestykke.
+// Nummererte løsningssteg i eksamenskortet. Hvert steg er én kort setning eller ett regnestykke.
 export function EksamenSteg({ children }: { children: ReactNode }) {
   return <ol className="t4160-eksamen-stegliste">{children}</ol>;
 }

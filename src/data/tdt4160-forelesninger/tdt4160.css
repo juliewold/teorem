@@ -344,3 +344,16 @@
 .fl-root .t4160-ek-hvorfor { margin: 6px 0 0; font-size: 0.9rem; color: var(--muted); }
 .fl-root .t4160-ek-hvorfor span { font-weight: 700; color: var(--fg); }
 .fl-root .t4160-ek-tall { display: inline-block; padding: 1px 8px; border-radius: 8px; border: 1px solid; font-weight: 650; }
+.fl-root .t4160-ek-ref ul { margin: 4px 0 6px; padding-left: 1.1em; }
+.fl-root .t4160-ek-ref li { margin: 2px 0; }
+
+/* Referansekortet: en dialog som ligger over siden, slik at oppgaven er synlig bak den. */
+.fl-root .t4160-ref-knapp { border: 1px solid var(--line); background: var(--bg); color: var(--fg); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.fl-root .t4160-ref-bakgrunn { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 12, 24, 0.5); }
+.fl-root .t4160-ref-dialog { width: min(980px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
+.fl-root .t4160-ref-hode { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.fl-root .t4160-ref-sted { margin: 0 0 8px; font-size: 0.92rem; }
+.fl-root .t4160-ref-sted span { font-weight: 700; }
+.fl-root .t4160-ref-ramme { display: block; width: 100%; height: min(72vh, 900px); border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.fl-root .t4160-ref-merk { font-size: 0.88rem; color: var(--muted); }
+.fl-root .t4160-ref-merk a { color: var(--accent); }
