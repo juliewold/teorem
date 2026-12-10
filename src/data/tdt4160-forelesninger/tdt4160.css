@@ -33,3 +33,17 @@
 .fl-root .t4160-oversikt-mal { display: grid; gap: 8px; padding: 0; margin: 10px 0; list-style: none; }
 .fl-root .t4160-oversikt-mal li { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--surface); padding: 8px 12px; }
 .fl-root .t4160-oversikt-mal a { color: var(--accent); font-weight: 600; }
+
+/* Kunnskapstyper: farge og tekst gir samme betydning, så etiketten kan leses alene. */
+.fl-root .t4160-kt { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.fl-root .t4160-kt-maa { border-color: var(--accent); background: var(--accent-soft); }
+.fl-root .t4160-kt-slaa { border-color: var(--teal); }
+.fl-root .t4160-kt-grunn { border-style: dashed; color: var(--muted); }
+
+.fl-root .t4160-boks-eksamen { border-left: 4px solid var(--accent); }
+
+.fl-root .t4160-konverter { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.fl-root .t4160-konverter-felt { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+.fl-root .t4160-konverter label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: 600; }
+.fl-root .t4160-konverter input, .fl-root .t4160-konverter select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+.fl-root .t4160-konverter ul { margin: 0; padding-left: 1.2em; }
