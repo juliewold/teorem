@@ -255,3 +255,10 @@ test("hver rolle har en fast farge, og hvit tekst har nok kontrast", () => {
   assert.equal(r.rolleFarge("rd"), r.FELT_FARGE.rd);
   assert.equal(r.rolleFarge("pc"), r.PC_FARGE);
 });
+
+test("kodeDeler gir rollen til hver del av assembly-linjen", () => {
+  const deler = r.kodeDeler("add x9, x20, x21").filter(d => d.rolle).map(d => [d.tekst, d.rolle]);
+  assert.deepEqual(deler, [["add", "opcode"], ["x9", "rd"], ["x20", "rs1"], ["x21", "rs2"]]);
+  const lagring = r.kodeDeler("sw x30, -16(x14)").filter(d => d.rolle).map(d => d.rolle);
+  assert.deepEqual(lagring, ["opcode", "rs2", "imm", "rs1"]);
+});

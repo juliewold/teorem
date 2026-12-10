@@ -448,3 +448,29 @@ export function linjeForPc(program: string[], pc: number): string | undefined {
   if (pc % 4 !== 0 || pc < 0) return undefined;
   return program[pc / 4];
 }
+
+type Del = { tekst: string; rolle?: string };
+
+// Delene av en assembly-linje med rollen for hver del. Brukes av KodeLinje og av figurene.
+export function kodeDeler(linje: string): Del[] {
+  const i = koding(linje).instruksjon;
+  const m = i.mnemonic;
+  const f = SPEC[m].format;
+  const x = (n?: number) => `x${n ?? 0}`;
+  const deler: Del[] = [{ tekst: m, rolle: "opcode" }];
+  const legg = (tekst: string, rolle?: string) => deler.push({ tekst, rolle });
+  if (f === "R") {
+    legg(" "); legg(x(i.rd), "rd"); legg(", "); legg(x(i.rs1), "rs1"); legg(", "); legg(x(i.rs2), "rs2");
+  } else if (m === "lw" || m === "lbu" || m === "jalr") {
+    legg(" "); legg(x(i.rd), "rd"); legg(", "); legg(String(i.imm ?? 0), "imm"); legg("("); legg(x(i.rs1), "rs1"); legg(")");
+  } else if (f === "I") {
+    legg(" "); legg(x(i.rd), "rd"); legg(", "); legg(x(i.rs1), "rs1"); legg(", "); legg(String(i.imm ?? 0), "imm");
+  } else if (f === "S") {
+    legg(" "); legg(x(i.rs2), "rs2"); legg(", "); legg(String(i.imm ?? 0), "imm"); legg("("); legg(x(i.rs1), "rs1"); legg(")");
+  } else if (f === "B") {
+    legg(" "); legg(x(i.rs1), "rs1"); legg(", "); legg(x(i.rs2), "rs2"); legg(", "); legg(String(i.imm ?? 0), "imm");
+  } else {
+    legg(" "); legg(x(i.rd), "rd"); legg(", "); legg(String(i.imm ?? 0), "imm");
+  }
+  return deler;
+}
