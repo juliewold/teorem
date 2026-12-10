@@ -476,3 +476,39 @@
   .fl-root .t4160-f7-stolpe-rad { grid-template-columns: 52px 1fr; }
   .fl-root .t4160-f7-stolpe-tall { grid-column: 2; }
 }
+
+/* Forelesning 8: datafarer, kontrollfarer og avbrudd */
+.fl-root .t4160-f8-diagram { min-width: 560px; }
+.fl-root .t4160-f8-feilvei .t4160-f8-tekst-dempet { font-family: ui-monospace, monospace; }
+.fl-root .t4160-f8-tekst-dempet { color: var(--muted); font-size: 0.85rem; }
+.fl-root .t4160-f8-forklaring { list-style: none; padding: 0; margin: 6px 0 14px; display: grid; gap: 4px; font-size: 0.88rem; }
+.fl-root .t4160-f8-forklaring li { display: flex; gap: 8px; align-items: center; }
+.fl-root .t4160-f8-svg { width: 100%; height: auto; max-width: 760px; display: block; margin: 8px auto; }
+.fl-root .t4160-f8-svg-tekst { fill: var(--fg); font-family: inherit; }
+.fl-root .t4160-f8-avbrudd { display: grid; gap: 10px; margin: 10px 0; }
+.fl-root .t4160-f8-avbrudd-rad { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 8px; overflow-x: auto; }
+.fl-root .t4160-f8-avbrudd-steg { display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); font-size: 0.86rem; }
+.fl-root .t4160-f8-avbrudd-steg.is-tom { background: transparent; border-style: dashed; color: var(--muted); }
+.fl-root .t4160-f8-avbrudd-steg.is-unntak { outline: 2px solid var(--accent, #b91c1c); outline-offset: 2px; }
+.fl-root .t4160-f8-nokkel { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.fl-root .t4160-f8-nokkel > div { display: flex; flex-direction: column; min-width: 110px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.fl-root .t4160-f8-nokkel span { font-size: 0.78rem; color: var(--muted); }
+.fl-root .t4160-f8-nokkel strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.fl-root p.t4160-f8-nokkel { display: flex; gap: 14px; flex-wrap: wrap; }
+.fl-root .t4160-f8-program { margin: 6px 0 10px; padding-left: 0; list-style: none; display: grid; gap: 4px; font-size: 0.9rem; }
+.fl-root .t4160-f8-program code { font-weight: 700; margin-right: 4px; }
+.fl-root .t4160-f8-tabell { font-size: 0.88rem; }
+.fl-root .t4160-f8-mux-rad { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+.fl-root .t4160-f8-mux { flex: 1 1 220px; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--surface); }
+.fl-root .t4160-f8-mux-tittel { display: block; margin-bottom: 6px; }
+.fl-root .t4160-f8-mux ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.fl-root .t4160-f8-mux-valg { padding: 4px 8px; border-radius: 6px; font-size: 0.88rem; }
+.fl-root .t4160-f8-status { margin: 8px 0; font-size: 0.92rem; }
+.fl-root .t4160-f8-sekvens { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fl-root .t4160-f8-bit { min-width: 64px; font-family: ui-monospace, monospace; font-weight: 700; }
+.fl-root .t4160-f8-tilstander { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 10px 0; }
+.fl-root .t4160-f8-tilstand { display: flex; flex-direction: column; gap: 4px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 0.86rem; }
+.fl-root .t4160-f8-tilstand strong { font-size: 1.2rem; font-family: ui-monospace, monospace; }
+.fl-root .t4160-f8-tilstand.is-aktiv { border-color: var(--accent, #7c3aed); box-shadow: inset 0 0 0 2px var(--accent, #7c3aed); }
+.fl-root .t4160-f8-scroll { overflow-x: auto; max-width: 100%; }
+.fl-root .t4160-f8-mal .t4160-kt { white-space: normal; max-width: 100%; text-align: left; line-height: 1.3; }
