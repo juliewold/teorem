@@ -11,6 +11,7 @@ import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { subjects } from "../../../data/subjects";
 import { getCurriculumConfig } from "../../../data/curriculum";
 import { ORDINARY_LECTURES } from "../../../data/tdt4120-forelesninger/lectureIndex";
+import { COURSE_LECTURES as TDT4160_LECTURES } from "../../../data/tdt4160-forelesninger/lectureIndex";
 import { practiceQuestions } from "../../../data/practiceQuestions";
 import { getSubjectFeatureCounts } from "../../../services/subjects/subjectContentCountService";
 import { hasStaticLectures } from "../../../services/subjects/subjectContent";
@@ -62,10 +63,16 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const count = (kind: keyof Awaited<ReturnType<typeof getSubjectFeatureCounts>>) => signedIn ? counts?.[kind] : undefined;
   const lectures = hasStaticLectures(subjectId);
   const units = getCurriculumConfig(subjectId)?.units;
-  const curriculumCount = lectures ? ORDINARY_LECTURES.length : (count("topics") || units?.length || count("topics"));
+  // Module subjects count their ready lectures. Old database topics stay reachable from the lecture page.
+  const lectureModule = Boolean(lectures) || subjectId === "tdt4160";
+  const curriculumCount = lectures
+    ? ORDINARY_LECTURES.length
+    : subjectId === "tdt4160"
+      ? TDT4160_LECTURES.filter(item => item.ready).length
+      : (count("topics") || units?.length || count("topics"));
   const practice = practiceQuestions.filter(item => item.subjectId === subjectId).length;
   const summaries = {
-    curriculum: quantity(curriculumCount, lectures ? "forelesning" : "tema", lectures ? "forelesninger" : "temaer"),
+    curriculum: quantity(curriculumCount, lectureModule ? "forelesning" : "tema", lectureModule ? "forelesninger" : "temaer"),
     notes: quantity(count("notes"), "notat", "notater"),
     pdfs: quantity(count("pdfs"), "forelesningsnotat", "forelesningsnotater"),
     videos: quantity(count("videos"), "video", "videoer"),
