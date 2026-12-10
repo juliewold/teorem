@@ -4,23 +4,41 @@ import { Navigate, useLocation, useParams } from "react-router-dom";
 import { ForelesningerApp } from "../../../data/tdt4120-forelesninger/forside-oppstart";
 import "../../../data/tdt4120-forelesninger/forelesninger.css";
 import { ExamBankProgressProvider } from "../../../data/tdt4120-forelesninger/eksamen/examBankProgress";
+import { ForelesningerApp as TDT4160ForelesningerApp } from "../../../data/tdt4160-forelesninger/forside-oppstart";
+import { COURSE_LECTURES as TDT4160_LECTURES } from "../../../data/tdt4160-forelesninger/lectureIndex";
+import { LECTURE_BASE as TDT4160_BASE } from "../../../data/tdt4160-forelesninger/routes";
 
-// The lecture material is written for TDT4120 only. Its internal links use the same base path (see routes.ts).
+// Each subject with a lecture module has its own base path (see routes.ts in each module).
+// The TDT4120 material keeps its own page setup (exam bank provider, stylesheet). TDT4160 has its own module.
 const LECTURE_BASE = "/fag/tdt4120/forelesninger";
 
 export const ForelesningerPage = () => {
   const { subjectId } = useParams();
   const { pathname } = useLocation();
+  const isTdt4160 = subjectId === "tdt4160";
 
-  const path = pathname.startsWith(LECTURE_BASE) ? pathname.slice(LECTURE_BASE.length) : "";
-  const lecture = COURSE_LECTURES.find(item => item.ready && `f${item.no}` === path.split("/")[1]);
-  useRememberLearning(subjectId, lecture?.title);
+  const base = isTdt4160 ? TDT4160_BASE : LECTURE_BASE;
+  const path = pathname.startsWith(base) ? pathname.slice(base.length) : "";
+  const segment = path.split("/")[1];
+  const lectureTitle = isTdt4160
+    ? TDT4160_LECTURES.find(item => item.ready && item.key === segment)?.title
+    : COURSE_LECTURES.find(item => item.ready && `f${item.no}` === segment)?.title;
+  useRememberLearning(subjectId, lectureTitle);
+
+  if (isTdt4160) {
+    return (
+      <div className="page-container">
+        <div className={segment ? `fl-root fl-lec-${segment}` : "fl-root"}>
+          <TDT4160ForelesningerApp path={path} />
+        </div>
+      </div>
+    );
+  }
   if (subjectId !== "tdt4120") return <Navigate to={`/fag/${subjectId}`} replace />;
 
   return (
     <div className="page-container">
-
-      <div className={lecture ? `fl-root fl-lec-${lecture.no}` : "fl-root"}>
+      <div className={lectureTitle ? `fl-root fl-lec-${segment.slice(1)}` : "fl-root"}>
         <ExamBankProgressProvider><ForelesningerApp path={path} /></ExamBankProgressProvider>
       </div>
     </div>

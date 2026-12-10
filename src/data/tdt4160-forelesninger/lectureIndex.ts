@@ -1,0 +1,24 @@
+// Forelesningene i TDT4160 i rekkefølgen i semesterplanen. `key` er adressen (…/f1, …/e1).
+// Titlene er de som står på lysarkene der de finnes. F11–F13 har ikke lysark ennå, og titlene for dem er foreløpige.
+// `ready` er satt når innholdet er bygget og kontrollert. Bare F1 er ferdig.
+export type LectureInfo = { key: string; heading: string; title: string; ready: boolean };
+
+const ENTRIES: Array<Omit<LectureInfo, "ready"> & { ready?: boolean }> = [
+  { key: "f1", heading: "Forelesning 1", title: "Introduksjon og ytelse", ready: true },
+  { key: "f2", heading: "Forelesning 2", title: "Ytelse og instruksjoner 1" },
+  { key: "e1", heading: "Ekstraforelesning 1", title: "Kombinatorisk logikk" },
+  { key: "f3", heading: "Forelesning 3", title: "Instruksjoner 2" },
+  { key: "f4", heading: "Forelesning 4", title: "Enkeltsykelprosessor" },
+  { key: "e2", heading: "Ekstraforelesning 2", title: "Sekvensiell logikk" },
+  { key: "f5", heading: "Forelesning 5", title: "Aritmetisk-logisk enhet" },
+  { key: "f6", heading: "Forelesning 6", title: "Flyttall og flersykelprosessor" },
+  { key: "f7", heading: "Forelesning 7", title: "Samlebåndsprosessorer" },
+  { key: "f8", heading: "Forelesning 8", title: "Datafarer, kontrollfarer, og avbrudd" },
+  { key: "f9", heading: "Forelesning 9", title: "Høytytelsesprosessorer og minnehierarki" },
+  { key: "f10", heading: "Forelesning 10", title: "Minneteknologi og bedre hurtigbuffer" },
+  { key: "f11", heading: "Forelesning 11", title: "Virtuelt minne" },
+  { key: "f12", heading: "Forelesning 12", title: "Parallelle datamaskiner" },
+  { key: "f13", heading: "Forelesning 13", title: "Akseleratorer" },
+];
+
+export const COURSE_LECTURES: LectureInfo[] = ENTRIES.map(entry => ({ ready: false, ...entry }));

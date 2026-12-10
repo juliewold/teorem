@@ -179,13 +179,13 @@ export async function saveStudyPlanItem(
 }
 const lectureTopicType = "lecture_topic";
 
-export async function getLectureTopicProgress(userId: string, lectureId: string) {
+export async function getLectureTopicProgress(userId: string, lectureId: string, subjectId = "tdt4120") {
   const { data, error } = await supabase
     .from("progress")
     .select("item_id, completed, rating")
     .eq("user_id", userId)
     .eq("item_type", lectureTopicType)
-    .like("item_id", `tdt4120/${lectureId}/%`);
+    .like("item_id", `${subjectId}/${lectureId}/%`);
 
   if (error) throw error;
   return new Map<string, Progress>(data.map(({ item_id, completed, rating }) => [
