@@ -18,7 +18,7 @@ export const ForgotPasswordPage = ({ onLogin }: { onLogin?: () => void }) => {
     setIsLoading(true);
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}${window.location.pathname}#/oppdater-passord`,
+      redirectTo: `${window.location.origin}/#/oppdater-passord`,
     });
 
     if (error) {

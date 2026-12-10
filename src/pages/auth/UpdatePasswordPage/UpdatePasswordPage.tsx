@@ -19,7 +19,7 @@ export const UpdatePasswordPage = () => {
       setErrorMessage("");
 
       try {
-        // Med HashRouter blir URL-en:
+        // Tilbakestillingslenken bruker den eksisterende hash-ruten:
         // #/oppdater-passord#access_token=...
         const hashParts = window.location.hash.split("#");
         const tokenPart = hashParts.find((part) =>
@@ -53,9 +53,9 @@ export const UpdatePasswordPage = () => {
 
           // Fjerner tokenene fra adresselinjen etter at økten er opprettet.
           window.history.replaceState(
-            null,
+            window.history.state,
             "",
-            `${window.location.pathname}#/oppdater-passord`,
+            "/#/oppdater-passord",
           );
         } else {
           const {

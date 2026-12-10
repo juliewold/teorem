@@ -6,6 +6,7 @@ import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCar
 import { searchSubjects, subjects } from "../../../data/subjects";
 import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
 import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
+import { catalogDescription } from "../../../seo/pages";
 import "./PublicSubjects.css";
 import "../../../styles/pageHeading.css";
 import "../../../styles/searchField.css";
@@ -35,7 +36,7 @@ export function PublicSubjectCatalog() {
     <main className="public-subject-catalog site-container site-heading-page">
       <header className="site-page-heading">
         <h1>Fag</h1>
-        <p>Finn faget ditt og se hvilket studiemateriale som finnes.</p>
+        <p>{catalogDescription}</p>
       </header>
       <label htmlFor="catalog-search">Søk på fagkode eller fagnavn</label>
       <div className="catalog-search site-search-field">

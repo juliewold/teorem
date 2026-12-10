@@ -27,7 +27,8 @@ progress into one workspace.
 
 The note editor uses Tiptap and KaTeX. Supabase provides authentication,
 PostgreSQL, and Storage. The web application is deployed to GitHub Pages by
-the workflow in `.github/workflows/deploy.yml`.
+the workflow in `.github/workflows/deploy.yml`. See the [SEO and publishing guide](docs/seo.md)
+for public course pages and sitemap updates.
 
 ## Local development
 
@@ -52,7 +53,7 @@ Vite exposes `VITE_*` values to the browser. Use the project's publishable
 npm run dev
 ```
 
-Open the root URL printed by Vite. The application uses hash routes and the
+Open the root URL printed by Vite. Public landing pages have direct URLs. Application routes use hash URLs and the
 ordinary sign-in flow.
 
 The Django backend is needed for AI-assisted workflows. Its dependencies
