@@ -136,21 +136,28 @@ function KlokkeKalkulator() {
   );
 }
 
-// D-vippe: klokken er en knapp, og flanken velges. Q endrer seg bare der flanken kommer, og viser verdien D hadde da.
+// D-vippe: Q beregnes fra hele klokke- og D-historikken for valgt flanke, så figuren oppdateres når flanken byttes.
+// Startverdiene viser fire klokkeflanker. D endres mellom flankene uten at Q endrer seg, og Q endrer seg på de andre flankene.
+const VIS_PUNKTER = 10;
+
+function beregnQ(klokke: Bit[], dHist: Bit[], flanke: Flanke): Bit[] {
+  const q: Bit[] = [0];
+  for (let i = 1; i < klokke.length; i++) q.push(dVippe(q[i - 1], dHist[i], klokke[i - 1], klokke[i], flanke));
+  return q;
+}
+
 function DVippeKalkulator() {
   const [flanke, setFlanke] = useState<Flanke>("stigende");
-  const [d, setD] = useState<Bit>(0);
-  const [klokke, setKlokke] = useState<Bit[]>([0]);
-  const [dHistorikk, setDHistorikk] = useState<Bit[]>([0]);
-  const [qHistorikk, setQHistorikk] = useState<Bit[]>([0]);
-  const q = qHistorikk[qHistorikk.length - 1];
+  const [d, setD] = useState<Bit>(1);
+  const [klokke, setKlokke] = useState<Bit[]>([0, 1, 0, 1, 0, 1, 0]);
+  const [dHist, setDHist] = useState<Bit[]>([0, 0, 1, 1, 0, 0, 1]);
+  const qAlle = beregnQ(klokke, dHist, flanke);
+  const q = qAlle[qAlle.length - 1];
+  const vis = (a: Bit[]) => a.slice(-VIS_PUNKTER);
   function klokkepuls() {
     const forrige = klokke[klokke.length - 1];
-    const ny: Bit = forrige === 1 ? 0 : 1;
-    const nyQ = dVippe(q, d, forrige, ny, flanke);
-    setKlokke([...klokke, ny].slice(-12));
-    setDHistorikk([...dHistorikk, d].slice(-12));
-    setQHistorikk([...qHistorikk, nyQ].slice(-12));
+    setKlokke([...klokke, forrige === 1 ? 0 : 1]);
+    setDHist([...dHist, d]);
   }
   return (
     <div>
@@ -161,10 +168,10 @@ function DVippeKalkulator() {
         <Knapp onClick={klokkepuls}>Veksle klokke</Knapp>
       </div>
       <Figur tekst="Figur: D-vippe bygget av master- og slave-lås. Q endrer seg bare på den valgte flanken, og viser verdien D hadde da.">
-        <FigurDVippe flanke={flanke} C={klokke} D={dHistorikk} Q={qHistorikk} />
+        <FigurDVippe flanke={flanke} C={vis(klokke)} D={vis(dHist)} Q={vis(qAlle)} />
       </Figur>
       <p>
-        Q er {q}. Endre D mellom to klokkepulser og se at Q ikke endrer seg før neste {flanke} flanke. Lysark 12 bruker synkende flanke, og lysark 13 stigende.
+        Q er {q}. Endre D mellom flankene og se at Q ikke endrer seg før neste {flanke} flanke. Lysark 12 bruker synkende flanke, og lysark 13 stigende.
         Begge er gyldige, og valget bestemmer når Q endrer seg.
       </p>
     </div>
@@ -255,10 +262,11 @@ function RegisterfilKalkulator() {
 
 // Trafikklyset som tilstandsmaskin. Bytt velges før klokkeflanken, og tilstanden skifter bare på flanken.
 function TrafikkKalkulator() {
+  // Startverdiene viser en hel syklus med Bytt = 1, slik at tidsdiagrammet har innhold før første klikk.
   const [t, setT] = useState<TrafikkTilstand>(0);
-  const [bytt, setBytt] = useState<Bit>(0);
-  const [tilstander, setTilstander] = useState<TrafikkTilstand[]>([0]);
-  const [byttHistorikk, setByttHistorikk] = useState<Bit[]>([]);
+  const [bytt, setBytt] = useState<Bit>(1);
+  const [tilstander, setTilstander] = useState<TrafikkTilstand[]>([0, 1, 2, 3, 0]);
+  const [byttHistorikk, setByttHistorikk] = useState<Bit[]>([1, 1, 1, 1]);
   function klokkeflanke() {
     const neste = trafikkNeste(t, bytt);
     setT(neste);
@@ -485,7 +493,7 @@ export function TemaVipper() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <p>Trykk på «Veksle klokke» for å gå til neste flanke. Q endrer seg bare på den valgte flanken, og endringer i D mellom flankene påvirker ikke Q.</p>
+        <p>Trykk på «Veksle klokke» for å gå til neste klokkeflanke. Q endrer seg bare på den valgte flanken, og endringer i D mellom flankene påvirker ikke Q.</p>
         <DVippeKalkulator />
       </section>
 
@@ -755,7 +763,7 @@ export function OversiktE2() {
           <tr><td>T4.2 SR-lås, D-lås og D-vippe</td><td>D22 oppgave 3 (SR-lås).</td></tr>
           <tr><td>T4.2 Registre og registerfiler</td><td>Ingen egen oppgave om å bygge registeret. Registerfilen i prosessoroppgavene hører til F4 og F5.</td></tr>
           <tr><td>T4.2 Tilstandsmaskiner</td><td>D22 oppgave 2. Eksamen august 2021 oppgave 4a.</td></tr>
-          <tr><td>T4.2 Klokkesignal og kritisk sti</td><td>D22 oppgave 7.1 (2-bit ALU).</td></tr>
+          <tr><td>T4.2 Klokkesignal og kritisk sti</td><td>D22 oppgave 7 (2-bit ALU). Løsningsforslaget er merket 7.1.</td></tr>
         </tbody>
       </table>
 
