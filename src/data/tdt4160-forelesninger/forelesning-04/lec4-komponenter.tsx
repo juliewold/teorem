@@ -65,7 +65,7 @@ function Blokk({ navn, inn, ut, linjer = [], mux = false, velg }: {
         return (
           <g key={`o${j}`}>
             <path d={`M${bokUt} ${y} H332`} fill="none" stroke={rolleFarge(p.rolle)} strokeWidth={2.4} markerEnd={`url(#pil-${uid}-${p.rolle})`} />
-            <text x={bokUt + 6} y={y - 7} style={{ fill: rolleFarge(p.rolle), fontSize: 14, fontWeight: 700 }}>{p.tekst}</text>
+            <text x={bokUt + 6} y={y - 7} style={{ fill: rolleFarge(p.rolle), fontSize: p.tekst.length > 8 ? 12 : 14, fontWeight: 700 }}>{p.tekst}</text>
           </g>
         );
       })}
