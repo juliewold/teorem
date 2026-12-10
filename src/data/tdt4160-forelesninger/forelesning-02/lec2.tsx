@@ -4,7 +4,15 @@ import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
 import { brikkeStil, ROLLE_FOR } from "../shared/farger";
 import {
   FigurAmdahl,
+  FigurAmdahlTidslinje,
   FigurEnergi,
+  FigurIronLawSteg,
+  FigurKjerner,
+  FigurKjoretidOgGjennomstromning,
+  FigurOverflyt,
+  FigurPlassverdi,
+  FigurRegistre,
+  FigurTwosComplementSteg,
   FigurFortegnsutvidelse,
   FigurHexBit,
   FigurInstruksjonsfelt,
@@ -306,13 +314,19 @@ export function Tema13() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 2: Kjøretidsformelen. Tre faktorer ganges sammen, og resultatet er kjøretiden i sekunder.">
+        <Figur tekst="Figur 2: Kjøretid og gjennomstrømning. Én kjerne gir kortest kjøretid per program, men fire kjerner gir flest ferdige programmer per sekund. Eksempelet er illustrasjon med egne tall.">
+          <FigurKjoretidOgGjennomstromning />
+        </Figur>
+        <Figur tekst="Figur 3: Kjøretidsformelen. Tre faktorer ganges sammen, og resultatet er kjøretiden i sekunder.">
           <FigurIronLaw />
         </Figur>
-        <Figur tekst="Figur 3: Klokkeperioden er tiden mellom to like punkter på klokkesignalet. Frekvensen er 1 delt på perioden.">
+        <Figur tekst="Figur 4: Kjøretidsformelen med mellomregninger. Tallene er 2 · 10⁹ instruksjoner, CPI 1,5 og 2 GHz. Det blir 3 · 10⁹ sykler, og 1,5 sekunder.">
+          <FigurIronLawSteg />
+        </Figur>
+        <Figur tekst="Figur 5: Klokkeperioden er tiden mellom to like punkter på klokkesignalet. Frekvensen er 1 delt på perioden.">
           <FigurKlokke />
         </Figur>
-        <Figur tekst="Figur 4: Begge maskinene bruker samme energi. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
+        <Figur tekst="Figur 6: Begge maskinene bruker samme energi. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
           <FigurEnergi />
         </Figur>
         <p>Prøv kjøretidsformelen med egne tall. Endre klokkefrekvensen og se hvordan kjøretiden endrer seg:</p>
@@ -453,7 +467,13 @@ export function Tema14() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 5: Quizen om Amdahls lov fra lysarkene. Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
+        <Figur tekst="Figur 7: Flere kjerner. Fire oppgaver på 4 s hver tar 16 s på én kjerne, og 4 s når de kjører samtidig.">
+          <FigurKjerner />
+        </Figur>
+        <Figur tekst="Figur 8: Tidslinjer før og etter forbedringen. Bare multiplikasjonen er forbedret, og den blir to ganger raskere.">
+          <FigurAmdahlTidslinje />
+        </Figur>
+        <Figur tekst="Figur 9: Quizen om Amdahls lov fra lysarkene. Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
           <FigurAmdahl />
         </Figur>
         <p>Regnet ut fra quizen (totalt 100 s): multiplikasjonen 2 ganger raskere gir 90 s, altså 100 / 90 − 1 = 11 % forbedring. Addisjonen 2 ganger raskere gir 85 s, altså 18 % forbedring. Fjerner du lesingen av inndata, blir det 99 s, altså 1 % forbedring.</p>
@@ -612,13 +632,16 @@ export function Tema21() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 6: Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
+        <Figur tekst="Figur 10: Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
           <FigurOrdIMinnet />
         </Figur>
-        <Figur tekst="Figur 7: Feltene i add x11, x13, x14. Fargene er de samme som i F3 og F4: rd er turkis, rs1 grønn og rs2 rosa.">
+        <Figur tekst="Figur 11: Registre i en add-instruksjon. Verdiene i x13 og x14 legges sammen, og summen skrives til x11.">
+          <FigurRegistre />
+        </Figur>
+        <Figur tekst="Figur 12: Feltene i add x11, x13, x14. Fargene er de samme som i F3 og F4: rd er turkis, rs1 grønn og rs2 rosa.">
           <FigurInstruksjonsfelt />
         </Figur>
-        <Figur tekst="Figur 8: Adressen i lw x9, 8(x14). Basisregisteret pluss offset gir adressen i minnet.">
+        <Figur tekst="Figur 13: Adressen i lw x9, 8(x14). Basisregisteret pluss offset gir adressen i minnet.">
           <FigurLwAdresse />
         </Figur>
         <Boks tittel="Referansearket og oppgaven: hva står hvor?" variant="tips">
@@ -774,14 +797,23 @@ export function Tema22() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 9: Åtte bit med to's komplement. 00000101 er 5, og 11111011 er −5. Vektene står over hver bit.">
+        <Figur tekst="Figur 14: Plassverdier i binær. Hver bit har verdien 2 i potens av posisjonen, og 01011010 er 90.">
+          <FigurPlassverdi />
+        </Figur>
+        <Figur tekst="Figur 15: Åtte bit med to's komplement. 00000101 er 5, og 11111011 er −5. Vektene står over hver bit.">
           <FigurTwosComplement />
         </Figur>
-        <Figur tekst="Figur 10: Hvert heksasiffer er fire bit. 0x7FB er 0111 1111 1011.">
+        <Figur tekst="Figur 16: To's komplement av −5 i 8 bit. Start med 5, inverter alle bit, og legg til 1.">
+          <FigurTwosComplementSteg />
+        </Figur>
+        <Figur tekst="Figur 17: Hvert heksasiffer er fire bit. 0x7FB er 0111 1111 1011.">
           <FigurHexBit />
         </Figur>
-        <Figur tekst="Figur 11: Fortegnsutvidelse. Fortegnsbiten kopieres til venstre, og verdien endrer seg ikke.">
+        <Figur tekst="Figur 18: Fortegnsutvidelse. Fortegnsbiten kopieres til venstre, og verdien endrer seg ikke.">
           <FigurFortegnsutvidelse />
+        </Figur>
+        <Figur tekst="Figur 19: Overflyt med 8 bit og fortegn. 127 + 1 blir −128, og resultatet er feil.">
+          <FigurOverflyt />
         </Figur>
         <p>Skriv inn et tall og se bitmønsteret. Du kan også skrive et bitmønster og se hva det betyr:</p>
         <TallKalkulator />

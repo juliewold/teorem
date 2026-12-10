@@ -328,3 +328,250 @@ export function FigurSammeEndring() {
     </Figure>
   );
 }
+
+// Tekst i figurene. Fargen settes som inline stil, slik at den vinner over den delte regelen for SVG-tekst.
+function Tx({ x, y, fill = INK, size = 13, bold = false, anchor = "start", mono = false, children }: { x: number; y: number; fill?: string; size?: number; bold?: boolean; anchor?: "start" | "middle" | "end"; mono?: boolean; children: ReactNode }) {
+  return (
+    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 650 : 400} fontFamily={mono ? "ui-monospace, monospace" : undefined} style={{ fill }}>
+      {children}
+    </text>
+  );
+}
+
+// Kjøretid er tiden for ett program. Gjennomstrømning er hvor mange programmer som blir ferdige per sekund.
+// Eksempelet er illustrasjon med egne tall: én kjerne bruker 2 s per program, og fire kjerner bruker 4 s per program.
+export function FigurKjoretidOgGjennomstromning() {
+  const x0 = 200;
+  const perSek = 60;
+  const a = rollefarge(ROLLE_FOR.kilde);
+  const b = rollefarge(ROLLE_FOR.mål);
+  return (
+    <Figure label="En kjerne fullfører to programmer på 4 s, og fire kjerner fullfører fire programmer på 4 s. Kjøretiden per program er 2 s og 4 s." width={640} height={262}>
+      <Tx x={20} y={26} bold>Én kjerne, to program etter hverandre</Tx>
+      {[0, 1].map(i => (
+        <g key={"a" + i}>
+          <rect x={x0 + i * 2 * perSek} y={36} width={2 * perSek} height={30} rx={6} fill={a.bg} stroke={a.c} strokeWidth={1.4} />
+          <Tx x={x0 + i * 2 * perSek + perSek} y={56} fill={a.tekst} anchor="middle" size={12}>program {i + 1}</Tx>
+        </g>
+      ))}
+      <Tx x={455} y={50} size={12}>Kjøretid: 2 s</Tx>
+      <Tx x={455} y={66} size={12}>Gjennomstrømning: 0,5/s</Tx>
+
+      <Tx x={20} y={110} bold>Fire kjerner, fire program samtidig</Tx>
+      {[0, 1, 2, 3].map(i => (
+        <g key={"b" + i}>
+          <rect x={x0} y={122 + i * 26} width={4 * perSek} height={20} rx={6} fill={b.bg} stroke={b.c} strokeWidth={1.4} />
+          <Tx x={x0 + 8} y={136 + i * 26} fill={b.tekst} size={11}>program {i + 1}</Tx>
+        </g>
+      ))}
+      <Tx x={455} y={150} size={12}>Kjøretid: 4 s</Tx>
+      <Tx x={455} y={166} size={12}>Gjennomstrømning: 1/s</Tx>
+
+      {[0, 2, 4].map(s => (
+        <Tx key={s} x={x0 + s * perSek} y={246} anchor="middle" fill={MUTED} size={11}>{s} s</Tx>
+      ))}
+    </Figure>
+  );
+}
+
+// Iron Law med fargekodede mellomregninger. Eksempel: 2 · 10⁹ instruksjoner, CPI 1,5 og f = 2 GHz.
+export function FigurIronLawSteg() {
+  return (
+    <Figure label="Eksempel på The Iron Law: 2 milliarder instruksjoner, CPI 1,5 og 2 GHz gir 1,5 sekunder." width={640} height={246}>
+      <Brikke x={20} y={24} w={170} h={58} rolle={ROLLE_FOR.instruksjon} tittel="I = 2 · 10⁹" under="instruksjoner" />
+      <Tx x={204} y={60} anchor="middle" size={22}>×</Tx>
+      <Brikke x={220} y={24} w={170} h={58} rolle={ROLLE_FOR.valg} tittel="CPI = 1,5" under="sykler per instruksjon" />
+      <Tx x={404} y={60} anchor="middle" size={22}>=</Tx>
+      <Brikke x={420} y={24} w={200} h={58} rolle={ROLLE_FOR.tilstand} tittel="3 · 10⁹ sykler" under="I · CPI" />
+
+      <Brikke x={20} y={122} w={170} h={58} rolle={ROLLE_FOR.tilstand} tittel="3 · 10⁹ sykler" under="fra raden over" />
+      <Tx x={204} y={158} anchor="middle" size={22}>÷</Tx>
+      <Brikke x={220} y={122} w={170} h={58} rolle={ROLLE_FOR.verdi} tittel="f = 2 GHz" under="= 2 · 10⁹ sykler/s" />
+      <Tx x={404} y={158} anchor="middle" size={22}>=</Tx>
+      <Brikke x={420} y={122} w={200} h={58} rolle={ROLLE_FOR.mål} tittel="T = 1,5 s" under="kjøretiden" />
+
+      <Tx x={20} y={220} fill={MUTED} size={12}>Klokkeperioden er P = 1 / f = 0,5 ns. Hz betyr sykler per sekund, så svaret blir i sekunder.</Tx>
+    </Figure>
+  );
+}
+
+// Amdahls lov som tidslinjer før og etter. Bare multiplikasjonen er forbedret, og den blir to ganger raskere.
+export function FigurAmdahlTidslinje() {
+  const x0 = 120;
+  const k = 4.5;
+  const v = rollefarge(ROLLE_FOR.valg);
+  const i = rollefarge(ROLLE_FOR.instruksjon);
+  const m = rollefarge(ROLLE_FOR.minne);
+  const rest: Farge = { bg: PANEL, tekst: INK, c: LINE };
+  return (
+    <Figure label="Tidslinjer før og etter: multiplikasjon 20 s, addisjon 30 s, lesing 1 s og resten 49 s. Etter forbedringen blir multiplikasjonen 10 s, og totalt 90 s." width={640} height={230}>
+      <Tx x={20} y={62} bold>Før</Tx>
+      <Tx x={20} y={80} fill={MUTED} size={12}>100 s</Tx>
+      <rect x={x0} y={40} width={20 * k} height={40} rx={4} fill={v.bg} stroke={v.c} strokeWidth={1.4} />
+      <Tx x={x0 + 10 * k} y={64} fill={v.tekst} anchor="middle" size={12}>mult. 20 s</Tx>
+      <rect x={x0 + 20 * k} y={40} width={30 * k} height={40} rx={4} fill={i.bg} stroke={i.c} strokeWidth={1.4} />
+      <Tx x={x0 + 35 * k} y={64} fill={i.tekst} anchor="middle" size={12}>addisjon 30 s</Tx>
+      <rect x={x0 + 50 * k} y={40} width={1 * k} height={40} fill={m.c} />
+      <rect x={x0 + 51 * k} y={40} width={49 * k} height={40} rx={4} fill={rest.bg} stroke={rest.c} strokeWidth={1.4} />
+      <Tx x={x0 + 75.5 * k} y={64} anchor="middle" size={12}>resten 49 s</Tx>
+
+      <Tx x={20} y={162} bold>Etter</Tx>
+      <Tx x={20} y={180} fill={MUTED} size={12}>90 s</Tx>
+      <rect x={x0} y={140} width={10 * k} height={40} rx={4} fill={v.bg} stroke={v.c} strokeWidth={2.2} />
+      <Tx x={x0 + 5 * k} y={164} fill={v.tekst} anchor="middle" size={12}>10 s</Tx>
+      <rect x={x0 + 10 * k} y={140} width={30 * k} height={40} rx={4} fill={i.bg} stroke={i.c} strokeWidth={1.4} />
+      <Tx x={x0 + 25 * k} y={164} fill={i.tekst} anchor="middle" size={12}>addisjon 30 s</Tx>
+      <rect x={x0 + 40 * k} y={140} width={1 * k} height={40} fill={m.c} />
+      <rect x={x0 + 41 * k} y={140} width={49 * k} height={40} rx={4} fill={rest.bg} stroke={rest.c} strokeWidth={1.4} />
+      <Tx x={x0 + 65.5 * k} y={164} anchor="middle" size={12}>resten 49 s</Tx>
+
+      <Tx x={20} y={214} size={13}>Speedup = 100 / 90 = 1,11, altså 11 % forbedring. Bare multiplikasjonen er forbedret.</Tx>
+    </Figure>
+  );
+}
+
+// Samme arbeid på én kjerne og på fire kjerner. Hver oppgave tar 4 s.
+export function FigurKjerner() {
+  const k = 30;
+  const x0 = 120;
+  const c = rollefarge(ROLLE_FOR.kilde);
+  const d = rollefarge(ROLLE_FOR.mål);
+  return (
+    <Figure label="Fire oppgaver på 4 s hver. På én kjerne tar det 16 s, og på fire kjerner tar det 4 s." width={640} height={268}>
+      <Tx x={20} y={68} bold>Én kjerne</Tx>
+      <Tx x={20} y={86} fill={MUTED} size={12}>16 s totalt</Tx>
+      {[0, 1, 2, 3].map(i => (
+        <g key={"e" + i}>
+          <rect x={x0 + i * 4 * k} y={52} width={4 * k} height={30} rx={4} fill={c.bg} stroke={c.c} strokeWidth={1.4} />
+          <Tx x={x0 + i * 4 * k + 2 * k} y={72} fill={c.tekst} anchor="middle" size={12}>oppgave {i + 1}</Tx>
+        </g>
+      ))}
+
+      <Tx x={20} y={160} bold>Fire kjerner</Tx>
+      <Tx x={20} y={178} fill={MUTED} size={12}>4 s totalt</Tx>
+      {[0, 1, 2, 3].map(i => (
+        <g key={"f" + i}>
+          <rect x={x0} y={130 + i * 28} width={4 * k} height={22} rx={4} fill={d.bg} stroke={d.c} strokeWidth={1.4} />
+          <Tx x={x0 + 2 * k} y={145 + i * 28} fill={d.tekst} anchor="middle" size={11}>oppgave {i + 1}</Tx>
+        </g>
+      ))}
+      <Tx x={20} y={262} fill={MUTED} size={12}>Oppgavene er uavhengige av hverandre. Hvis de ikke er det, kan de ikke kjøres samtidig.</Tx>
+    </Figure>
+  );
+}
+
+// Registre og en add-instruksjon. Verdiene i kildene leses, ALU-en legger dem sammen, og resultatet skrives til rd.
+export function FigurRegistre() {
+  const rs1 = rollefarge(ROLLE_FOR.kilde);
+  const rs2 = rollefarge(ROLLE_FOR.kilde2);
+  const rd = rollefarge(ROLLE_FOR.mål);
+  const alu = rollefarge(ROLLE_FOR.valg);
+  return (
+    <Figure label="add x11, x13, x14 leser x13 = 5 og x14 = 7, legger dem sammen i ALU-en, og skriver 12 til x11." width={640} height={244}>
+      <rect x={20} y={40} width={140} height={48} rx={8} fill={rs1.bg} stroke={rs1.c} strokeWidth={1.5} />
+      <Tx x={90} y={62} fill={rs1.tekst} anchor="middle" bold mono>x13 = 5</Tx>
+      <Tx x={90} y={78} fill={rs1.tekst} anchor="middle" size={11}>rs1: første kilde</Tx>
+
+      <rect x={20} y={104} width={140} height={48} rx={8} fill={rs2.bg} stroke={rs2.c} strokeWidth={1.5} />
+      <Tx x={90} y={126} fill={rs2.tekst} anchor="middle" bold mono>x14 = 7</Tx>
+      <Tx x={90} y={142} fill={rs2.tekst} anchor="middle" size={11}>rs2: andre kilde</Tx>
+
+      <line x1={160} y1={64} x2={230} y2={80} stroke={MUTED} strokeWidth={1.8} />
+      <line x1={160} y1={128} x2={230} y2={112} stroke={MUTED} strokeWidth={1.8} />
+
+      <rect x={230} y={66} width={110} height={60} rx={10} fill={alu.bg} stroke={alu.c} strokeWidth={1.5} />
+      <Tx x={285} y={92} fill={alu.tekst} anchor="middle" bold size={18}>+</Tx>
+      <Tx x={285} y={112} fill={alu.tekst} anchor="middle" size={11}>ALU</Tx>
+
+      <line x1={340} y1={96} x2={400} y2={96} stroke={MUTED} strokeWidth={1.8} />
+
+      <rect x={400} y={70} width={150} height={52} rx={8} fill={rd.bg} stroke={rd.c} strokeWidth={1.5} />
+      <Tx x={475} y={93} fill={rd.tekst} anchor="middle" bold mono>x11 = 12</Tx>
+      <Tx x={475} y={110} fill={rd.tekst} anchor="middle" size={11}>rd: resultatet</Tx>
+
+      <rect x={20} y={176} width={140} height={44} rx={8} fill={PANEL} stroke={LINE} strokeWidth={1.4} />
+      <Tx x={90} y={198} anchor="middle" bold mono>x0 = 0</Tx>
+      <Tx x={90} y={214} anchor="middle" fill={MUTED} size={11}>kan ikke endres</Tx>
+
+      <Tx x={190} y={204} size={13}>add x11, x13, x14 gjør Reg[11] = Reg[13] + Reg[14] = 5 + 7 = 12.</Tx>
+    </Figure>
+  );
+}
+
+// Plassverdiene i et binært tall. Hver bit har verdien 2 i potens av posisjonen, og tallet er summen av plassverdiene som er 1.
+export function FigurPlassverdi() {
+  const bits: Array<0 | 1> = [0, 1, 0, 1, 1, 0, 1, 0];
+  const vekt = [128, 64, 32, 16, 8, 4, 2, 1];
+  const verdi = rollefarge(ROLLE_FOR.verdi);
+  return (
+    <Figure label="Tallet 01011010 er 64 + 16 + 8 + 2, altså 90. Hver bit har plassverdi 2 i potens av posisjonen." width={640} height={196}>
+      {bits.map((b, i) => {
+        const x = 40 + i * 74;
+        const f = b === 1 ? verdi : { bg: PANEL, tekst: MUTED, c: LINE };
+        return (
+          <g key={i}>
+            <Tx x={x + 26} y={30} fill={MUTED} anchor="middle" size={12}>{vekt[i]}</Tx>
+            <rect x={x} y={40} width={52} height={40} rx={6} fill={f.bg} stroke={f.c} strokeWidth={1.4} />
+            <Tx x={x + 26} y={66} fill={f.tekst} anchor="middle" bold mono size={16}>{b}</Tx>
+            <Tx x={x + 26} y={100} fill={b === 1 ? INK : MUTED} anchor="middle" size={12}>{b === 1 ? `+${vekt[i]}` : "0"}</Tx>
+          </g>
+        );
+      })}
+      <Tx x={40} y={150} bold size={15}>64 + 16 + 8 + 2 = 90</Tx>
+      <Tx x={40} y={176} fill={MUTED} size={12}>Plassverdiene er 2<tspan dy="-5" fontSize={9}>7</tspan> til 2<tspan dy="-5" fontSize={9}>0</tspan> fra venstre mot høyre.</Tx>
+    </Figure>
+  );
+}
+
+// To's komplement for −5 i 8 bit: start med 5, inverter alle bit, og legg til 1.
+export function FigurTwosComplementSteg() {
+  const start = rollefarge(ROLLE_FOR.verdi);
+  const inv = rollefarge(ROLLE_FOR.valg);
+  const mal = rollefarge(ROLLE_FOR.mål);
+  const boks = [
+    { tittel: "5", sub: "0000 0101", f: start },
+    { tittel: "inverter", sub: "1111 1010", f: inv },
+    { tittel: "+ 1", sub: "1111 1011 = −5", f: mal },
+  ];
+  return (
+    <Figure label="To's komplement av 5 i 8 bit: 0000 0101 inverteres til 1111 1010, og når 1 legges til, blir det 1111 1011, altså −5." width={640} height={200}>
+      {boks.map((b, i) => {
+        const x = 20 + i * 210;
+        return (
+          <g key={b.tittel}>
+            <rect x={x} y={56} width={170} height={60} rx={10} fill={b.f.bg} stroke={b.f.c} strokeWidth={1.5} />
+            <Tx x={x + 85} y={80} fill={b.f.tekst} anchor="middle" bold size={14}>{b.tittel}</Tx>
+            <Tx x={x + 85} y={102} fill={b.f.tekst} anchor="middle" mono size={13}>{b.sub}</Tx>
+            {i < 2 && <Tx x={x + 185} y={90} anchor="middle" size={20} fill={MUTED}>→</Tx>}
+          </g>
+        );
+      })}
+      <Tx x={20} y={148} size={13}>Regel: −x i to's komplement er inverter(x) + 1. Fortegnsbiten blir 1 for negative tall.</Tx>
+      <Tx x={20} y={176} fill={MUTED} size={12}>Med 8 bit kan du representere tallene fra −128 til 127.</Tx>
+    </Figure>
+  );
+}
+
+// Overflyt med 8 bit og fortegn. 127 + 1 får ikke plass, og resultatet blir −128.
+export function FigurOverflyt() {
+  const x0 = 40;
+  const x1 = 600;
+  const skala = (x1 - x0) / 255;
+  const xv = (v: number) => x0 + (v + 128) * skala;
+  const valg = rollefarge(ROLLE_FOR.valg);
+  return (
+    <Figure label="Tallområdet for 8 bit med fortegn går fra −128 til 127. 127 + 1 blir −128, altså overflyt." width={640} height={210}>
+      <line x1={x0} y1={130} x2={x1} y2={130} stroke={MUTED} strokeWidth={2} />
+      {[-128, 0, 127].map(v => (
+        <g key={v}>
+          <line x1={xv(v)} y1={124} x2={xv(v)} y2={136} stroke={MUTED} strokeWidth={1.6} />
+          <Tx x={xv(v)} y={156} anchor="middle" size={12} fill={MUTED}>{v}</Tx>
+        </g>
+      ))}
+      <path d={`M ${xv(127)} 122 Q 320 -10 ${xv(-128)} 122`} fill="none" stroke={valg.c} strokeWidth={2.2} strokeDasharray="6 4" />
+      <Tx x={320} y={26} anchor="middle" fill={valg.tekst} bold size={14}>overflyt: 127 + 1 = 128</Tx>
+      <Tx x={320} y={44} anchor="middle" fill={valg.tekst} size={13}>128 får ikke plass, og bitmønsteret 1000 0000 er −128</Tx>
+      <Tx x={20} y={196} size={13}>Overflyt er når resultatet ligger utenfor området −128 til 127. Summen blir da feil.</Tx>
+    </Figure>
+  );
+}
