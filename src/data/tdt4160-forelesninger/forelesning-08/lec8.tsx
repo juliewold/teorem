@@ -1,6 +1,10 @@
 import { type ReactNode } from "react";
 import { Figur } from "../shared/innhold";
-import { EksamenD23Diagram, EksamenK25Verdier, EksamenK26Lokke } from "./lec8-eksamen";
+import {
+  EksamenD23Diagram, EksamenD24Avhengigheter, EksamenD25Videresending, EksamenK24Verdier, EksamenK25Faredeteksjon,
+  EksamenK25Videresending, EksamenK25Verdier, EksamenK26Lokke, EksamenK26Optimalisering,
+} from "./lec8-eksamen";
+import { FigurStrukturfare, FigurUnntakAvbrudd } from "./lec8-interaktiv";
 import { FigurAvbrudd, FigurVideresending } from "./lec8-visuelt";
 import { SimDatafarer, SimKontrollfare, SimLoadUse, SimMetoder, SimPrediksjon, SimVideresending } from "./lec8-sim";
 
@@ -51,6 +55,10 @@ export function Tema81() {
         <summary>Hva med WAR og WAW?</summary>
         <p>Samlebåndet her skriver alltid i programrekkefølge, og leser alltid i ID. Da kan ikke en eldre instruksjon skrive etter en nyere, så WAR og WAW gir ingen farer. De hører til utenfor-rekkefølge-utføring, som ikke er med i denne modellen.</p>
       </details>
+
+      <h3>4. Eksamen: dataavhengigheter og datafarer</h3>
+      <p>Her skal du finne avhengighetene i et program med løkke, og avgjøre hvilke som er farer. Se hvilke registre som leses og skrives.</p>
+      <EksamenD24Avhengigheter />
     </div>
   );
 }
@@ -83,6 +91,9 @@ export function Tema82() {
       <h3>3. Eksamen: samlebåndsdiagram</h3>
       <p>Tegn diagrammet for et program med avhengigheter, både med stans og med videresending. Diagrammet viser nøyaktig hvor stansene er.</p>
       <EksamenD23Diagram />
+
+      <h3>4. Eksamen: verdier, stans og videresending</h3>
+      <EksamenK24Verdier />
     </div>
   );
 }
@@ -110,6 +121,10 @@ export function Tema83() {
       <h3>2. Velg instruksjon, og se multiplekserne</h3>
       <SimVideresending />
 
+      <h3>3. Eksamen: videresendingsenheten</h3>
+      <EksamenK25Videresending />
+      <EksamenD25Videresending />
+
       <details className="t4160-utvidelse">
         <summary>Hvorfor har EX/MEM prioritet?</summary>
         <p>EX/MEM holder den nyeste verdien. Hvis både EX/MEM og MEM/WB skriver rs1, er EX/MEM den som skriver sist i programrekkefølge, og det er den verdien som skal brukes.</p>
@@ -135,6 +150,9 @@ export function Tema84() {
       <h3>2. Stans og boble i datastien</h3>
       <p>Velg programmet og bla sykel for sykel. Når konsumenten står i ID, og lw står i EX eller MEM, oppdager hazard detection-enheten avhengigheten.</p>
       <SimLoadUse />
+
+      <h3>3. Eksamen: hazard detection-enheten</h3>
+      <EksamenK25Faredeteksjon />
 
       <details className="t4160-utvidelse">
         <summary>Hva gjør boblen?</summary>
@@ -166,6 +184,9 @@ export function Tema85() {
 
       <h3>3. Eksamen: løkke med load-use og kontrollfare</h3>
       <EksamenK26Lokke />
+
+      <h3>4. Eksamen: optimalisering</h3>
+      <EksamenK26Optimalisering />
     </div>
   );
 }
@@ -191,11 +212,17 @@ export function Tema86() {
       </Figur>
       <ul>
         <li><strong>SEPC:</strong> adressen til instruksjonen som ble avbrutt, så programmet kan fortsette etter behandlingen.</li>
-        <li><strong>SCAUSE:</strong> årsaken, for eksempel overflyt eller en ugyldig instruksjon.</li>
+        <li><strong>SCAUSE:</strong> årsaken, for eksempel en ugyldig instruksjon. Hendelsen kommer fra instruksjonen selv, eller fra utenfor prosessoren.</li>
         <li><strong>Presist unntak:</strong> alle eldre instruksjoner er fullført, og alle nyere er tømt. Det gjør at programmet kan fortsette fra SEPC.</li>
         <li><strong>Upresist unntak:</strong> noen eldre instruksjoner er ikke fullført, eller nyere har endret tilstanden. Det er vanskeligere å gjenopprette.</li>
       </ul>
-      <p className="t4160-merk">Strukturfarer og unntak vises som beskrivelse og figur her. Det finnes ingen egen simulering for dem, og oppgavene i F8 bruker bare datafarer og kontrollfarer.</p>
+      <h3>3. Se strukturfaren</h3>
+      <p>Velg om instruksjonene og dataene ligger i ett minne eller i to. Se hvilken sykel konflikten oppstår i, og hvordan boblen løser den.</p>
+      <FigurStrukturfare />
+
+      <h3>4. Unntak og avbrudd</h3>
+      <p>Velg hendelsen, og følg den steg for steg. Legg merke til hvilke instruksjoner som fullføres, hvilke som tømmes, og hva som lagres i SEPC og SCAUSE.</p>
+      <FigurUnntakAvbrudd />
     </div>
   );
 }
@@ -218,11 +245,12 @@ export function OversiktF8() {
       <table className="t4160-tabell">
         <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
         <tbody>
-          <tr><td>T5.1 Avhengighet og fare, og de tre hovedgruppene</td><td>Tema 8.1</td><td>K25 3.1–3.3</td></tr>
-          <tr><td>T5.1 Videresending og stans for datafarer, og ytelse</td><td>Tema 8.2–8.4</td><td>23D 4b og 4c, K26 5.3–5.4</td></tr>
-          <tr><td>T5.1 Kontrollfarer med stans og prediksjon, og ytelse</td><td>Tema 8.5</td><td>K26 5.3–5.4</td></tr>
+          <tr><td>T5.1 Avhengighet og fare, og de tre hovedgruppene</td><td>Tema 8.1, 8.6</td><td>K25 3.1–3.3, D24 4.1–4.2</td></tr>
+          <tr><td>T5.1 Videresending og stans for datafarer, og ytelse</td><td>Tema 8.2–8.4</td><td>23D 4b og 4c, K24 3.1 og 3.3, K25 3.4–3.5, D25 6.3 (illustrasjon), D24 4.3</td></tr>
+          <tr><td>T5.1 Kontrollfarer med stans og prediksjon, og ytelse</td><td>Tema 8.5</td><td>K26 5.3–5.5</td></tr>
           <tr><td>T5.1 De fire strategiene for å løse farer</td><td>Tema 8.2–8.5 (oversikt)</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>Strukturfarer og avbrudd</td><td>Tema 8.6</td><td>Ikke registrert i læringsmålene</td></tr>
+          <tr><td>T5.2 Unntak og avbrudd, og presise unntak</td><td>Tema 8.6</td><td>Ikke eget spørsmål i denne samlingen</td></tr>
+          <tr><td>T5.2 Presise unntak i ut-av-rekkefølge-prosessorer</td><td>Forelesning 9</td><td>Ikke i F8</td></tr>
         </tbody>
       </table>
       <p className="t4160-merk">
