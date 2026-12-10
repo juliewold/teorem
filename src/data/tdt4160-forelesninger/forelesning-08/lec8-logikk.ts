@@ -7,7 +7,7 @@
 //
 // Klokkesykler er 1-baserte. Alle stegene er 1 sykkel, og ingen steg er delt mellom to instruksjoner.
 
-export type Op = "add" | "sub" | "and" | "or" | "addi" | "andi" | "lw" | "sw" | "beq" | "bne" | "ble";
+export type Op = "add" | "sub" | "and" | "or" | "addi" | "andi" | "lui" | "slt" | "lw" | "sw" | "beq" | "bne" | "ble";
 export type Statisk = {
   adresse: string;
   op: Op;
@@ -33,8 +33,8 @@ export type Dyn = Statisk & {
 
 export type Spor = { dyn: Dyn[]; start: Start };
 
-const BRUKER_RS2 = new Set<Op>(["add", "sub", "and", "or", "sw", "beq", "bne", "ble"]);
-const SKRIVER_REG = new Set<Op>(["add", "sub", "and", "or", "addi", "andi", "lw"]);
+const BRUKER_RS2 = new Set<Op>(["add", "sub", "and", "or", "slt", "sw", "beq", "bne", "ble"]);
+const SKRIVER_REG = new Set<Op>(["add", "sub", "and", "or", "addi", "andi", "lui", "slt", "lw"]);
 const GREN = new Set<Op>(["beq", "bne", "ble"]);
 
 export function kilder(d: Statisk): number[] {
@@ -75,6 +75,8 @@ export function kjør(prog: Statisk[], start: Start, maks = 500): Spor {
       case "or": res = v1 | v2; break;
       case "addi": res = v1 + (p.imm ?? 0); break;
       case "andi": res = v1 & (p.imm ?? 0); break;
+      case "lui": res = (p.imm ?? 0) * 4096; break;
+      case "slt": res = v1 < v2 ? 1 : 0; break;
       case "lw": adr = v1 + (p.imm ?? 0); res = mem[adr] ?? 0; break;
       case "sw": adr = v1 + (p.imm ?? 0); mem[adr] = v2; break;
       case "beq": tatt = v1 === v2; break;
@@ -261,6 +263,7 @@ export function simuler(spor: Spor, valg: Valg): Resultat {
       if (modus === "videresending" && j >= 0) {
         if (WB[j] <= exK - 1) {
           fra = "register";
+          fraK = j;
           verdi = lestVerdi(k, r, exK - 1).verdi;
         } else if (MEM[j] === exK && dyn[j].op !== "lw") {
           fra = "EX/MEM";
@@ -295,6 +298,8 @@ export function simuler(spor: Spor, valg: Valg): Resultat {
       case "or": res = v1 | v2; break;
       case "addi": res = v1 + (d.imm ?? 0); break;
       case "andi": res = v1 & (d.imm ?? 0); break;
+      case "lui": res = (d.imm ?? 0) * 4096; break;
+      case "slt": res = v1 < v2 ? 1 : 0; break;
       case "lw": res = d.res; break;
       default: res = null;
     }
@@ -529,4 +534,124 @@ export function prediksjonsforlop(utfall: boolean[], p: "1-bit" | "2-bit", start
     s = oppdaterTilstand(p, s, tatt);
     return { steg: i + 1, tatt, predikert, riktig: predikert === tatt, før, etter: s };
   });
+}
+
+// ---- Programmer fra eksamen og tilpassede oppgaver ----
+
+// D24 4.1–4.3: linjenumrene fra eksamensoppgaven brukes som adresser. Tomme linjer er utelatt.
+export const D24_PROGRAM: Statisk[] = [
+  { adresse: "1", op: "addi", tekst: "addi x1, x0, 0", rd: 1, rs1: 0, imm: 0 },
+  { adresse: "2", op: "addi", tekst: "addi x2, x0, 5", rd: 2, rs1: 0, imm: 5 },
+  { adresse: "3", op: "addi", tekst: "addi x3, x0, 0", rd: 3, rs1: 0, imm: 0 },
+  { adresse: "4", op: "lui", tekst: "lui x3, 0x10000", rd: 3, imm: 0x10000 },
+  { adresse: "5", op: "addi", tekst: "addi x4, x0, 0", rd: 4, rs1: 0, imm: 0 },
+  { adresse: "8", op: "lw", tekst: "lw x7, 0(x3)", rd: 7, rs1: 3, imm: 0 },
+  { adresse: "9", op: "add", tekst: "add x4, x4, x7", rd: 4, rs1: 4, rs2: 7 },
+  { adresse: "10", op: "addi", tekst: "addi x3, x3, 4", rd: 3, rs1: 3, imm: 4 },
+  { adresse: "11", op: "addi", tekst: "addi x1, x1, 1", rd: 1, rs1: 1, imm: 1 },
+  { adresse: "12", op: "ble", tekst: "ble x1, x2, merkelapp", rs1: 1, rs2: 2, mål: "8" },
+];
+export const D24_LOOP_START = "8";
+
+// Statiske avhengigheter i programmet, slik eksamensfasiten teller dem.
+// Vanlig avhengighet: siste skriving før konsumenten i programrekkefølge.
+// Sløyfeavhengighet: konsumenten i løkka leser verdien som skrives i løkka senere (eller på samme linje) i forrige iterasjon.
+export type StatiskAvh = { fra: string; til: string; reg: number; sløyfe: boolean };
+export function statiskeAvhengigheter(prog: Statisk[], sløyfeStart?: string): StatiskAvh[] {
+  const ut: StatiskAvh[] = [];
+  const startIdx = sløyfeStart === undefined ? -1 : prog.findIndex(p => p.adresse === sløyfeStart);
+  prog.forEach((c, i) => {
+    for (const r of kilder(c)) {
+      let j = -1;
+      for (let x = i - 1; x >= 0; x--) if (skriverRegister(prog[x]) && prog[x].rd === r) { j = x; break; }
+      if (j >= 0) ut.push({ fra: prog[j].adresse, til: c.adresse, reg: r, sløyfe: false });
+      if (startIdx >= 0 && i >= startIdx) {
+        let k = -1;
+        for (let x = prog.length - 1; x >= startIdx; x--) if (skriverRegister(prog[x]) && prog[x].rd === r && x >= i) { k = x; break; }
+        if (k >= 0) ut.push({ fra: prog[k].adresse, til: c.adresse, reg: r, sløyfe: true });
+      }
+    }
+  });
+  return ut;
+}
+
+// K24 3: fem instruksjoner med avhengigheter. Registernavnene er t1 = x6, t2 = x7, t3 = x28, t4 = x29, t5 = x30.
+export const K24_PROGRAM: Statisk[] = [
+  { adresse: "I1", op: "addi", tekst: "addi t1, zero, 8", rd: 6, rs1: 0, imm: 8 },
+  { adresse: "I2", op: "addi", tekst: "addi t2, t1, 2", rd: 7, rs1: 6, imm: 2 },
+  { adresse: "I3", op: "addi", tekst: "addi t3, zero, 5", rd: 28, rs1: 0, imm: 5 },
+  { adresse: "I4", op: "addi", tekst: "addi t4, t3, 5", rd: 29, rs1: 28, imm: 5 },
+  { adresse: "I5", op: "add", tekst: "add t5, t2, t4", rd: 30, rs1: 7, rs2: 29 },
+];
+
+// D25 6.3: tilpasset illustrasjon av situasjonen i oppgaven. I1 skriver x5, I2 skriver x6, og I3 leser begge.
+export const D25_63_PROGRAM: Statisk[] = [
+  { adresse: "I1", op: "addi", tekst: "addi x5, x1, 1", rd: 5, rs1: 1, imm: 1 },
+  { adresse: "I2", op: "addi", tekst: "addi x6, x2, 2", rd: 6, rs1: 2, imm: 2 },
+  { adresse: "I3", op: "add", tekst: "add x7, x5, x6", rd: 7, rs1: 5, rs2: 6 },
+];
+export const D25_63_START: Start = { regs: { 1: 1, 2: 2 } };
+
+// 22K 10, oversatt fra ARM Thumb-2 til RISC-V. cmp er erstattet med slt, og bgt er erstattet med bne.
+// Minneadresse 41 og registerkopien r0 = x5, r1 = x6, r3 = x7 og villkåret x9 er beholdt.
+export const K22_RISCV_PROGRAM: Statisk[] = [
+  { adresse: "0", op: "addi", tekst: "addi x5, x0, 40", rd: 5, rs1: 0, imm: 40 },
+  { adresse: "1", op: "add", tekst: "add x7, x5, x6", rd: 7, rs1: 5, rs2: 6 },
+  { adresse: "2", op: "lw", tekst: "lw x6, 0(x7)", rd: 6, rs1: 7, imm: 0 },
+  { adresse: "3", op: "slt", tekst: "slt x9, x7, x6", rd: 9, rs1: 7, rs2: 6 },
+  { adresse: "4", op: "bne", tekst: "bne x9, x0, loop", rs1: 9, rs2: 0, mål: "0" },
+  { adresse: "5", op: "addi", tekst: "addi x7, x7, 1", rd: 7, rs1: 7, imm: 1 },
+];
+export const K22_START: Start = { regs: { 6: 1 }, mem: { 41: 99 } };
+
+// Minnekonflikter: en lw eller sw bruker minnet i MEM. Hvis en annen instruksjon henter fra det samme minnet
+// (IF) i samme sykel, er det en strukturfare med ett felles minne. Spor og resultat må høre sammen.
+export function minnekonflikter(spor: Spor, sim: Resultat): Array<{ sykel: number; hent: number; data: number }> {
+  const ut: Array<{ sykel: number; hent: number; data: number }> = [];
+  const tr = sim.rader.filter(r => r.k !== null).map(r => r.trinn!);
+  spor.dyn.forEach((d, data) => {
+    if (d.op !== "lw" && d.op !== "sw") return;
+    const sykel = tr[data].MEM;
+    tr.forEach((t, hent) => {
+      if (hent !== data && t.IF === sykel) ut.push({ sykel, hent, data });
+    });
+  });
+  return ut;
+}
+
+// Registeroversikt: hvilke registre hver instruksjon leser og skriver, og når verdiene er klare for videresending.
+export type Oversikt = {
+  k: number;
+  tekst: string;
+  leser: Array<{ reg: number; fraK: number | null; klar: number; trenger: number; stans: number; videresending: boolean }>;
+  skriver: { reg: number; klar: number } | null;
+};
+export function registerOversikt(spor: Spor, sim: Resultat): Oversikt[] {
+  const tr = sim.rader.filter(r => r.k !== null).map(r => r.trinn!);
+  return spor.dyn.map((d, k) => {
+    const rad = sim.rader.find(r => r.k === k);
+    const leser = (rad?.kilder ?? []).map(kd => {
+      const j = kd.fraK;
+      // klar: første sykel verdien kan videresendes fra. trenger: tidligste EX uten stans.
+      const klar = j === null ? 0 : (spor.dyn[j].op === "lw" ? tr[j].WB : tr[j].MEM);
+      const trenger = tr[k].ID + 1;
+      return { reg: kd.reg, fraK: j, klar, trenger, stans: Math.max(0, klar - trenger), videresending: j !== null && klar <= tr[k].EX };
+    });
+    const skriver = skriverRegister(d) ? { reg: d.rd as number, klar: d.op === "lw" ? tr[k].WB : tr[k].MEM } : null;
+    return { k, tekst: d.tekst, leser, skriver };
+  });
+}
+
+// Setter inn én stans (boble) for instruksjon k i sykel `sykel`. Instruksjon k og alle senere instruksjoner
+// flyttes én sykel fram fra der boblen settes inn. Tidligere instruksjoner er uendret.
+// Brukes til å vise hvordan resten av samlebåndsdiagrammet forskyves.
+export function settInnStans(sim: Resultat, k: number, sykel: number): Resultat {
+  const rader = sim.rader.map(rad => {
+    if (rad.k === null || rad.k < k) return rad;
+    const for_ = rad.celler.filter(c => c.c < sykel);
+    const etter = rad.celler.filter(c => c.c >= sykel).map(c => ({ c: c.c + 1, s: c.s }));
+    if (rad.k !== k) return { ...rad, celler: [...for_, ...etter] };
+    return { ...rad, celler: [...for_, { c: sykel, s: "S" as const }, ...etter] };
+  });
+  return { ...sim, rader, sykler: sim.sykler + 1 };
 }

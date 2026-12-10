@@ -29,7 +29,11 @@ const {
   kjør, simuler, sporFraUtfall, avhengigheter, erFareUtenHåndtering, tilstandsoverganger,
   K26_PROGRAM, K26_START, K25_PROGRAM, D23_PROGRAM, D23_START, BOK_PROGRAM, BOK_START,
   LOAD_USE_PROGRAM, LOAD_USE_START, idealSykler, stadiumVed, prediksjonsforlop, PRIORITET_PROGRAM, KONTROLL_PROGRAM,
+  D24_PROGRAM, D24_LOOP_START, statiskeAvhengigheter, K24_PROGRAM, D25_63_PROGRAM, D25_63_START, K22_RISCV_PROGRAM,
+  K22_START, minnekonflikter, registerOversikt, settInnStans,
 } = m;
+
+const prosent = (gammel, ny) => ((gammel / ny - 1) * 100).toFixed(1);
 
 // Raden for instruksjon nummer k (0-basert), uten feil vei-rader.
 const rad = (sim, k) => sim.rader.find(r => r.k === k);
@@ -376,4 +380,133 @@ test("avhengigheter: add x3, x1, x1 gir én avhengighet med to operander", () =>
   const til4 = av.filter(a => a.til === 3 && a.fra === 0);
   assert.equal(til4.length, 1);
   assert.equal(til4[0].operander, 2);
+});
+
+// ---- Eksamen: D24 4.1–4.3, K24 3, D25 6.3, 22K 10 (tilpasset) og strukturfare ----
+
+test("D24 4.1: statiske avhengigheter i programmet, med sløyfen fra linje 8", () => {
+  const liste = statiskeAvhengigheter(D24_PROGRAM, D24_LOOP_START).map(a => `${a.fra}->${a.til}:x${a.reg}${a.sløyfe ? " (sløyfe)" : ""}`).sort();
+  const forventet = [
+    "1->11:x1", "11->12:x1", "2->12:x2", "4->10:x3", "4->8:x3", "5->9:x4", "8->9:x7",
+    "11->11:x1 (sløyfe)", "10->10:x3 (sløyfe)", "10->8:x3 (sløyfe)", "9->9:x4 (sløyfe)",
+  ].sort();
+  assert.deepEqual(liste, forventet);
+});
+
+test("D24 4.2: lw på linje 8 leser x3 to instruksjoner etter lui, og uten videresending får den gammel verdi", () => {
+  const spor = kjør(D24_PROGRAM, {});
+  const lui = spor.dyn.findIndex(d => d.op === "lui");
+  const lw = spor.dyn.findIndex(d => d.op === "lw");
+  assert.equal(lw - lui, 2, "avstand 2 mellom lui og lw");
+  const ingen = simuler(spor, { modus: "ingen", lesing: "ID" });
+  const kilde = ingen.rader.find(r => r.k === lw).kilder.find(x => x.reg === 3);
+  assert.equal(kilde.feil, true, "x3 er ikke klar i ID");
+  assert.equal(kilde.verdi, 0);
+});
+
+test("D24 4.3: x1 fra linje 11 til ble i linje 12 videresendes fra EX/MEM, og lw til add er load-use", () => {
+  const spor = kjør(D24_PROGRAM, {});
+  const sim = simuler(spor, { modus: "videresending", lesing: "ID" });
+  const ble = sim.rader.find(r => r.k !== null && spor.dyn[r.k].op === "ble");
+  assert.equal(ble.kilder.find(x => x.reg === 1).fra, "EX/MEM");
+  const add = sim.rader.find(r => r.k !== null && spor.dyn[r.k].op === "add");
+  assert.ok(add.stall >= 1, "add må vente én sykel etter lw");
+  assert.equal(sim.feilKilder, 0);
+});
+
+test("D24: ble tas fem ganger og er ikke tatt den sjette, fordi x1 går fra 1 til 6 mot x2 = 5", () => {
+  const spor = kjør(D24_PROGRAM, {});
+  assert.deepEqual(spor.dyn.filter(d => d.op === "ble").map(d => d.tatt), [true, true, true, true, true, false]);
+});
+
+test("K24 3.1: uten håndtering får t2 feil verdi, og med stans eller videresending blir verdiene riktige", () => {
+  const spor = kjør(K24_PROGRAM, {});
+  const riktig = { 6: 8, 7: 10, 28: 5, 29: 10, 30: 20 };
+  for (const modus of ["stans", "videresending"]) {
+    const sim = simuler(spor, { modus, lesing: "ID" });
+    for (const [r, v] of Object.entries(riktig)) assert.equal(sim.endeligeVerdier[r], v, `${modus} x${r}`);
+    assert.equal(sim.feilKilder, 0);
+  }
+  const ingen = simuler(spor, { modus: "ingen", lesing: "ID" });
+  assert.equal(ingen.endeligeVerdier[7], 2, "t2 blir 0 + 2 fordi t1 ikke er skrevet ennå");
+  assert.ok(ingen.feilKilder > 0);
+});
+
+test("K24 3.3: med videresending fra EX/MEM og MEM/WB er ingen farer igjen, og programmet tar 9 sykler", () => {
+  const sim = simuler(kjør(K24_PROGRAM, {}), { modus: "videresending", lesing: "ID" });
+  assert.equal(sim.sykler, 9);
+  assert.equal(sim.stallSum, 0, "alle avhengigheter er ALU-avhengigheter");
+});
+
+test("D25 6.3: I3 får x5 fra MEM/WB (ForwardA = 01) og x6 fra EX/MEM (ForwardB = 10)", () => {
+  const sim = simuler(kjør(D25_63_PROGRAM, D25_63_START), { modus: "videresending", lesing: "ID" });
+  const i3 = sim.rader.find(r => r.k === 2);
+  assert.equal(i3.kilder.find(x => x.reg === 5).fra, "MEM/WB");
+  assert.equal(i3.kilder.find(x => x.reg === 6).fra, "EX/MEM");
+  assert.equal(sim.endeligeVerdier[7], 6);
+  assert.equal(sim.feilKilder, 0);
+});
+
+test("22K 10 (tilpasset): programmet utfører to løkkeiterasjoner med 11 dynamiske instruksjoner, og x7 ender på 140", () => {
+  const spor = kjør(K22_RISCV_PROGRAM, K22_START);
+  assert.equal(spor.dyn.length, 11);
+  assert.equal(spor.dyn.filter(d => d.op === "bne").map(d => d.tatt).join(","), "true,false");
+  const sim = simuler(spor, { modus: "stans", lesing: "EX" });
+  assert.equal(sim.endeligeVerdier[7], 140);
+  assert.equal(sim.feilKilder, 0);
+});
+
+test("strukturfare: lw i MEM og en instruksjon som hentes i samme sykel gir en minnekonflikt", () => {
+  const prog = [
+    { adresse: "a", op: "lw", tekst: "lw x5, 0(x1)", rd: 5, rs1: 1, imm: 0 },
+    { adresse: "b", op: "addi", tekst: "addi x2, x0, 1", rd: 2, rs1: 0, imm: 1 },
+    { adresse: "c", op: "addi", tekst: "addi x3, x0, 1", rd: 3, rs1: 0, imm: 1 },
+    { adresse: "d", op: "addi", tekst: "addi x4, x0, 1", rd: 4, rs1: 0, imm: 1 },
+  ];
+  const spor = kjør(prog, { regs: { 1: 0 } });
+  const sim = simuler(spor, { modus: "videresending", lesing: "ID" });
+  assert.deepEqual(minnekonflikter(spor, sim), [{ sykel: 4, hent: 3, data: 0 }]);
+  const uten = simuler(kjør(K26_PROGRAM.slice(0, 1), K26_START), { modus: "videresending", lesing: "ID" });
+  assert.equal(minnekonflikter(kjør(K26_PROGRAM.slice(0, 1), K26_START), uten).length, 0, "ett lw alene gir ingen konflikt");
+});
+
+test("registeroversikt: lw i K26 er klar i MEM/WB, og L4 må stanse for å få x7", () => {
+  const spor = kjør(K26_PROGRAM, K26_START);
+  const sim = simuler(spor, { modus: "videresending", lesing: "ID" });
+  const oversikt = registerOversikt(spor, sim);
+  const x7 = oversikt[2].leser.find(x => x.reg === 7);
+  assert.equal(x7.fraK, 1, "x7 kommer fra L3 (lw)");
+  assert.ok(x7.klar > x7.trenger, "verdien er ikke klar tidligst mulig");
+  assert.equal(x7.stans, x7.klar - x7.trenger, "stans er forskjellen");
+  assert.equal(x7.videresending, true, "etter stansen kan verdien videresendes");
+  const x6 = oversikt[4].leser.find(x => x.reg === 6);
+  assert.equal(x6.fraK, 0, "bne bruker x6 fra L2 (lw), med avstand 4");
+  assert.equal(oversikt[0].skriver.reg, 6);
+});
+
+test("settInnStans: boblen flytter instruksjonen og alle senere én sykel fram, og tidligere er uendret", () => {
+  const prog = [
+    { adresse: "a", op: "lw", tekst: "lw x5, 0(x1)", rd: 5, rs1: 1, imm: 0 },
+    { adresse: "b", op: "addi", tekst: "addi x2, x0, 1", rd: 2, rs1: 0, imm: 1 },
+  ];
+  const sim = simuler(kjør(prog, {}), { modus: "videresending", lesing: "ID" });
+  const ny = settInnStans(sim, 1, 2);
+  assert.equal(ny.sykler, sim.sykler + 1);
+  const b = ny.rader.find(r => r.k === 1);
+  assert.equal(b.celler.find(c => c.c === 2).s, "S", "boble i sykel 2");
+  const a = ny.rader.find(r => r.k === 0);
+  assert.deepEqual(a.celler, sim.rader.find(r => r.k === 0).celler, "instruksjon a er uendret");
+});
+
+test("K26 5.5: bytte av L4 og L5 gir 31 sykler (12,9 %), komparator i ID gir 32 (9,4 %), og kombinert gir 28 (25,0 %)", () => {
+  const byttet = [...K26_PROGRAM];
+  [byttet[2], byttet[3]] = [byttet[3], byttet[2]];
+  const sim = simuler(kjør(byttet, K26_START), { modus: "videresending", lesing: "ID", prediksjon: "ikke-tatt" });
+  assert.equal(sim.sykler, 31);
+  assert.equal(prosent(35, 31), "12.9");
+  assert.equal(35 - 3, 32);
+  assert.equal(prosent(35, 32), "9.4");
+  assert.equal(35 - 4 - 3, 28);
+  assert.equal(prosent(35, 28), "25.0");
+  assert.equal(((35 - 31) / 35 * 100).toFixed(1), "11.4", "tidsreduksjon er ikke ytelsesforbedring");
 });
