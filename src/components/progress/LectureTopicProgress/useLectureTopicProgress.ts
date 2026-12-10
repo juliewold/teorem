@@ -7,19 +7,19 @@ import {
 
 const unread: Progress = { completed: false, rating: 0 };
 
-export function useLectureTopicProgress(userId: string | undefined, lectureId: string) {
+export function useLectureTopicProgress(userId: string | undefined, lectureId: string, subjectId = "tdt4120") {
   const [items, setItems] = useState(new Map<string, Progress>());
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
   const pending = useRef(new Set<string>());
   const [saving, setSaving] = useState(new Set<string>());
-  const itemId = (topicId: string) => `tdt4120/${lectureId}/${topicId}`;
+  const itemId = (topicId: string) => `${subjectId}/${lectureId}/${topicId}`;
   const get = (topicId: string) => items.get(itemId(topicId)) ?? unread;
 
   useEffect(() => {
     if (!userId) return;
     let active = true;
-    getLectureTopicProgress(userId, lectureId).then(progress => {
+    getLectureTopicProgress(userId, lectureId, subjectId).then(progress => {
       if (!active) return;
       setItems(progress);
       setReady(true);
@@ -27,7 +27,7 @@ export function useLectureTopicProgress(userId: string | undefined, lectureId: s
       if (active) setError("Kunne ikke hente progresjon. Last inn siden på nytt for å prøve igjen.");
     });
     return () => { active = false; };
-  }, [userId, lectureId]);
+  }, [userId, lectureId, subjectId]);
 
   async function change(topicId: string, patch: Pick<Progress, "completed"> | Pick<Progress, "rating">) {
     const id = itemId(topicId);
