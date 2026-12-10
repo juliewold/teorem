@@ -1,6 +1,20 @@
 import { useState, type ReactNode } from "react";
 import { Boks, Figur, KunnskapsTag, Svar } from "../shared/innhold";
-import { FigurAmdahl, FigurEnergi, FigurIronLaw, FigurKlokke, FigurOrdIMinnet, FigurTwosComplement } from "./lec2-figurer";
+import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
+import { brikkeStil, ROLLE_FOR } from "../shared/farger";
+import {
+  FigurAmdahl,
+  FigurEnergi,
+  FigurFortegnsutvidelse,
+  FigurHexBit,
+  FigurInstruksjonsfelt,
+  FigurIronLaw,
+  FigurKlokke,
+  FigurLwAdresse,
+  FigurOrdIMinnet,
+  FigurSammeEndring,
+  FigurTwosComplement,
+} from "./lec2-figurer";
 import {
   amdahlNyTid,
   amdahlSpeedup,
@@ -74,9 +88,9 @@ function YtelseKalkulator() {
       </div>
       {gyldig ? (
         <ul>
-          <li>Klokkeperiode: 1 / {norsk(f)} GHz = <strong>{norsk(klokkeperiodeSekund(f) * 1e12, 2)} ps</strong></li>
-          <li>Klokkesykler: I · CPI = {norsk(i, 0)} · {norsk(c)} = {norsk(i * c, 0)}</li>
-          <li>Kjøretid: sykler / f = {norsk(i * c, 0)} / ({norsk(f)} · 10<sup>9</sup> Hz) = <strong>{norsk(kjoretidSekund(i, c, f), 4)} s</strong></li>
+          <li>Klokkeperiode: 1 / {norsk(f)} GHz = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.tilstand)}>{norsk(klokkeperiodeSekund(f) * 1e12, 2)} ps</span></li>
+          <li>Klokkesykler: I · CPI = {norsk(i, 0)} · {norsk(c)} = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.valg)}>{norsk(i * c, 0)}</span></li>
+          <li>Kjøretid: sykler / f = {norsk(i * c, 0)} / ({norsk(f)} · 10<sup>9</sup> Hz) = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.verdi)}>{norsk(kjoretidSekund(i, c, f), 4)} s</span></li>
         </ul>
       ) : (
         <p>Skriv inn tall som er større enn null i alle feltene.</p>
@@ -110,9 +124,9 @@ function AmdahlKalkulator() {
       </div>
       {gyldig ? (
         <ul>
-          <li>Ny kjøretid: T · (1 − f) + T · f / s = {norsk(t)} · (1 − {norsk(a)}) + {norsk(t)} · {norsk(a)} / {norsk(s)} = <strong>{norsk(amdahlNyTid(t, a, s), 2)} s</strong></li>
-          <li>Speedup: T / ny tid = {norsk(t)} / {norsk(amdahlNyTid(t, a, s), 2)} = <strong>{norsk(amdahlSpeedup(a, s), 3)}</strong></li>
-          <li>Prosentvis ytelsesforbedring: speedup − 1 = <strong>{norsk((amdahlSpeedup(a, s) - 1) * 100, 1)} %</strong></li>
+          <li>Ny kjøretid: T · (1 − f) + T · f / s = {norsk(t)} · (1 − {norsk(a)}) + {norsk(t)} · {norsk(a)} / {norsk(s)} = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.verdi)}>{norsk(amdahlNyTid(t, a, s), 2)} s</span></li>
+          <li>Speedup: T / ny tid = {norsk(t)} / {norsk(amdahlNyTid(t, a, s), 2)} = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.verdi)}>{norsk(amdahlSpeedup(a, s), 3)}</span></li>
+          <li>Prosentvis ytelsesforbedring: speedup − 1 = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.valg)}>{norsk((amdahlSpeedup(a, s) - 1) * 100, 1)} %</span></li>
         </ul>
       ) : (
         <p>Andelen må være mellom 0 og 100 %. Forbedringsfaktoren og kjøretiden må være større enn null.</p>
@@ -285,6 +299,9 @@ export function Tema13() {
           </tbody>
         </table>
         <p><strong>Viktig:</strong> 20 % lavere kjøretid gir ikke 20 % bedre ytelse. Det er grunnen til at du må lese oppgaven nøye.</p>
+        <Figur tekst="Figur: samme endring, 100 s til 80 s. Den tapte tiden er oransje, og forholdet og prosenten er regnet ut av figuren.">
+          <FigurSammeEndring />
+        </Figur>
               </section>
 
       <section>
@@ -328,19 +345,29 @@ export function Tema13() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="K26, oppgave 5.5: forslag til optimalisering" variant="eksamen">
-          <p>Oppgaven ber om én optimalisering, en begrunnelse, og en estimert prosentvis ytelsesforbedring. Sensorveiledningen bruker følgende steg:</p>
-          <ol>
-            <li>Bytt rekkefølgen på to add-instruksjoner i løkka, slik at en lesing ikke må vente. Det sparer 1 sykel per iterasjon, altså 4 sykler totalt.</li>
-            <li>Ny kjøretid: 35 − 4 = 31 sykler. Forbedring: 35 / 31 − 1 = <strong>12,9 %</strong>.</li>
-            <li>Kombinerer man to uavhengige optimaliseringer, blir det 35 → 28 sykler, og forbedringen blir 35 / 28 − 1 = <strong>25,0 %</strong>.</li>
-          </ol>
-          <p>Sensorene påpeker at det er <strong>ikke det samme</strong> å redusere kjøretiden og å øke ytelsen. Det er akkurat forskjellen i boksen «Tre måter å si det samme på».</p>
-          <p>Tallet 35 kommer fra oppgave 5.3 og 5.4, som handler om samlebånd.</p>
-        </Boks>
-        <Boks tittel="D24, oppgave 5.4: speedup når en del venter på minnet" variant="eksamen">
-          <p>Oppgaven er i T1.3, og den bruker Amdahls lov. Se tema 1.4 for steg for steg.</p>
-        </Boks>
+        <EksamenBoks
+          kilde="K26 oppgave 5.5: forslag til optimalisering"
+          sporsmal="Foreslå én optimalisering, begrunn den, og estimer den prosentvise ytelsesforbedringen."
+          kunne={["Redusert kjøretid og økt ytelse er ikke det samme", "Forbedring = u / n − 1"]}
+          steg={
+            <EksamenSteg>
+              <li>Bytt rekkefølgen på to add-instruksjoner i løkka, slik at en lesing ikke må vente. Det sparer 1 sykel per iterasjon, altså 4 sykler totalt.</li>
+              <li>Ny kjøretid: 35 − 4 = 31 sykler. Forbedring: 35 / 31 − 1 = <strong>12,9 %</strong>.</li>
+              <li>Kombinerer man to uavhengige optimaliseringer, blir det 35 → 28 sykler, og forbedringen blir 35 / 28 − 1 = <strong>25,0 %</strong>.</li>
+            </EksamenSteg>
+          }
+          svar={
+            <>
+              <p>Sensorene påpeker at det er <strong>ikke det samme</strong> å redusere kjøretiden og å øke ytelsen. Det er akkurat forskjellen i boksen «Tre måter å si det samme på».</p>
+              <p>Tallet 35 kommer fra oppgave 5.3 og 5.4, som handler om samlebånd.</p>
+            </>
+          }
+        />
+        <EksamenBoks
+          kilde="D24 oppgave 5.4: speedup når en del venter på minnet"
+          sporsmal="Hva blir speedupen når en del av kjøretiden venter på minnet? Oppgaven bruker Amdahls lov."
+          svar={<p>Se tema 1.4 for steg for steg, med tallene fra Amdahl-kalkulatoren.</p>}
+        />
       </section>
 
       <section>
@@ -452,15 +479,21 @@ export function Tema14() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="D24, oppgave 5.4: speedup med minneventing" variant="eksamen">
-          <p>Sensorveiledningen bruker formelen 0,7 · T + 0,3 · T · 0,52. 0,3 er andelen av kjøretiden som går til minne, og 0,52 er hvor mye minnetiden blir etter hurtigbufferen. Beregningen av 0,52 bygger på hurtigbuffer, som ikke er i denne forelesningen. Her øver du Amdahl-delen med tallene over.</p>
-          <ol>
-            <li>Gi T = 10 s. De 70 % som ikke er minneventing, er 7 s, og de er uendret.</li>
-            <li>De 30 % som er minneventing, er 3 s. De blir 3 · 0,52 = 1,56 s.</li>
-            <li>Ny tid: 7 + 1,56 = 8,56 s. Speedup: 10 / 8,56 = <strong>1,17</strong>.</li>
-          </ol>
-          <p>Forbedringen er speedupen minus 1, altså 17 %.</p>
-        </Boks>
+        <EksamenBoks
+          kilde="D24 oppgave 5.4: speedup med minneventing"
+          sporsmal="30 % av kjøretiden er minneventing, og den delen blir 0,52 ganger så lang etter hurtigbufferen. Hva blir speedupen?"
+          kunne={["Amdahls lov med de to delene av kjøretiden", "Forbedring = speedup − 1"]}
+          steg={
+            <EksamenSteg>
+              <li>Gi T = 10 s. De 70 % som ikke er minneventing, er 7 s, og de er uendret.</li>
+              <li>De 30 % som er minneventing, er 3 s. De blir 3 · 0,52 = 1,56 s.</li>
+              <li>Ny tid: 7 + 1,56 = 8,56 s. Speedup: 10 / 8,56 = <strong>1,17</strong>.</li>
+            </EksamenSteg>
+          }
+          svar={
+            <p>Sensorveiledningen bruker formelen 0,7 · T + 0,3 · T · 0,52. Faktoren 0,52 bygger på hurtigbuffer, som ikke er i denne forelesningen. Her øver du Amdahl-delen med tallene over. Forbedringen er speedupen minus 1, altså 17 %.</p>
+          }
+        />
       </section>
 
       <section>
@@ -582,6 +615,12 @@ export function Tema21() {
         <Figur tekst="Figur 5: Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
           <FigurOrdIMinnet />
         </Figur>
+        <Figur tekst="Figur 6: Feltene i add x11, x13, x14. Fargene er de samme som i F3 og F4: rd er turkis, rs1 grønn og rs2 rosa.">
+          <FigurInstruksjonsfelt />
+        </Figur>
+        <Figur tekst="Figur 7: Adressen i lw x9, 8(x14). Basisregisteret pluss offset gir adressen i minnet.">
+          <FigurLwAdresse />
+        </Figur>
         <Boks tittel="Referansearket og oppgaven: hva står hvor?" variant="tips">
           <table className="t4160-tabell">
             <thead><tr><th>Hvor</th><th>Innhold</th></tr></thead>
@@ -624,14 +663,17 @@ export function Tema21() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="D24, oppgave 1.3: adressen i lw" variant="eksamen">
-          <p>Adressen i en lw-instruksjon er basisregisteret pluss offset. Med basisregister x6 og offset 8 er adressen x6 + 8. Det er svaret i sensorveiledningen.</p>
-        </Boks>
-        <Boks tittel="K26, D25 og K25: tabell i oppgaven" variant="eksamen">
+        <EksamenBoks
+          kilde="D24 oppgave 1.3: adressen i lw"
+          sporsmal="Hva er adressen i lw når basisregisteret er x6 og offset er 8?"
+          kunne={["Adressen er basisregisteret pluss offset"]}
+          svar={<p>Adressen er x6 + 8. Det er svaret i sensorveiledningen.</p>}
+        />
+        <Boks tittel="K26, D25 og K25: tabell i oppgaven" variant="tips">
           <p>Oppgavene om maskinkode gir en tabell med opcode, funct3 og funct7 for instruksjonene i oppgaven. Tabellen i oppgaven gir verdiene. Bruk den, og lær deg ikke verdiene utenat.</p>
           <p>Maskinkode, formater og kontrollflyt er i forelesning 3.</p>
         </Boks>
-        <Boks tittel="Avvik i eksamenstabellene: sub" variant="eksamen">
+        <Boks tittel="Avvik i eksamenstabellene: sub" variant="tips">
           <p>Tabellene i K25, K26 og D25 oppgir funct7 = 0110000 for <code>sub</code>. Den offisielle RISC-V-spesifikasjonen har 0100000 for <code>sub</code>, det samme som for <code>sra</code>. Lær 0100000. 0110000 er en feil i tabellen, og ikke en måte å kode <code>sub</code> på.</p>
           <p>Eksamen bruker tabellen i oppgaven. Ta avviket opp med faglærer før eksamen, slik at du vet hva som er forventet i besvarelsen.</p>
           <p>K26-sensorveiledningen sier at opcode står på referansearket. Referansekortet i emnet har ikke opcode-verdier, så den påstanden stemmer ikke med kortet.</p>
@@ -732,8 +774,14 @@ export function Tema22() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 6: Åtte bit med to's komplement. 00000101 er 5, og 11111011 er −5. Vektene står over hver bit.">
+        <Figur tekst="Figur 8: Åtte bit med to's komplement. 00000101 er 5, og 11111011 er −5. Vektene står over hver bit.">
           <FigurTwosComplement />
+        </Figur>
+        <Figur tekst="Figur 9: Hvert heksasiffer er fire bit. 0x7FB er 0111 1111 1011.">
+          <FigurHexBit />
+        </Figur>
+        <Figur tekst="Figur 10: Fortegnsutvidelse. Fortegnsbiten kopieres til venstre, og verdien endrer seg ikke.">
+          <FigurFortegnsutvidelse />
         </Figur>
         <p>Skriv inn et tall og se bitmønsteret. Du kan også skrive et bitmønster og se hva det betyr:</p>
         <TallKalkulator />
@@ -766,22 +814,48 @@ export function Tema22() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="K26, oppgave 1.2: 0xFF6A0293" variant="eksamen">
-          <p>Instruksjonen er gitt i hex. Steg for steg:</p>
-          <ol>
-            <li>Gjør om til binær med tabellen over. Alle 32 bit er 1111 1111 0110 1010 0000 0010 1001 0011.</li>
-            <li>Opcode er de 7 minst signifikante bitene, 0010011. Tabellen i oppgaven viser at det er addi eller ori. Funct3 (bit 14–12) er 000, så det er addi.</li>
-            <li>rd er bit 11–7: 00101 = x5. rs1 er bit 19–15: 10100 = x20. Immediate er bit 31–20: 1111 1111 0110.</li>
-            <li>Immediate i desimal: 1111 1111 0110 er −10. Det er instruksjonen <code>addi x5, x20, -10</code>.</li>
-          </ol>
-          <p>Hvis et felt ikke brukes, skriver du strengen «IB». Oppgaven gir poeng for det.</p>
-        </Boks>
-        <Boks tittel="D25, oppgave 1.2: andi x5, x4, 0x7fb" variant="eksamen">
-          <p>Immediate 0x7fb skrives binært ved å gjøre om hvert heksasiffer til fire bit: 0x7 = 0111, 0xf = 1111, 0xb = 1011. Det gir 0111 1111 1011, som er 2043. Funct3 for andi er 111. rs1 = x4 = 00100, rd = x5 = 00101.</p>
-        </Boks>
-        <Boks tittel="D25, oppgave 1.3: sw x30, −16(x14)" variant="eksamen">
-          <p>−16 med 12 bit: start med 16 = 0000 0001 0000. Inverter til 1111 1110 1111, og legg til 1. Det gir 1111 1111 0000. Kontroll: −2048 + 1024 + 512 + 256 + 128 + 64 + 32 + 16 = −16.</p>
-        </Boks>
+        <EksamenBoks
+          kilde="K26 oppgave 1.2: 0xFF6A0293"
+          sporsmal="Instruksjonen er gitt i hex. Finn feltene, og skriv instruksjonen i assembly."
+          kunne={["Gjøre om hvert heksasiffer til fire bit", "Lese feltene fra bit 31 til 0"]}
+          steg={
+            <EksamenSteg>
+              <li>Gjør om til binær med tabellen over. Alle 32 bit er 1111 1111 0110 1010 0000 0010 1001 0011.</li>
+              <li>Opcode er de 7 minst signifikante bitene, 0010011. Tabellen i oppgaven viser at det er addi eller ori. Funct3 (bit 14–12) er 000, så det er addi.</li>
+              <li>rd er bit 11–7: 00101 = x5. rs1 er bit 19–15: 10100 = x20. Immediate er bit 31–20: 1111 1111 0110.</li>
+            </EksamenSteg>
+          }
+          svar={
+            <>
+              <p>Immediate i desimal: 1111 1111 0110 er −10. Det er instruksjonen <code>addi x5, x20, -10</code>.</p>
+              <p>Hvis et felt ikke brukes, skriver du strengen «IB». Oppgaven gir poeng for det.</p>
+            </>
+          }
+        />
+        <EksamenBoks
+          kilde="D25 oppgave 1.2: andi x5, x4, 0x7fb"
+          sporsmal="Hva er immediate-feltet og feltene rs1 og rd i andi x5, x4, 0x7fb?"
+          kunne={["Heks til binær, med fire bit per siffer", "Funct3 for andi er 111"]}
+          steg={
+            <EksamenSteg>
+              <li>0x7 = 0111, 0xf = 1111, og 0xb = 1011. Immediate er 0111 1111 1011, som er 2043.</li>
+              <li>rs1 = x4 = 00100, og rd = x5 = 00101.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Funct3 for andi er 111.</p>}
+        />
+        <EksamenBoks
+          kilde="D25 oppgave 1.3: sw x30, −16(x14)"
+          sporsmal="Hva er immediate-feltet for −16 i 12 bit?"
+          kunne={["Negative tall i to's komplement", "Kontrollere svaret ved å regne tilbake"]}
+          steg={
+            <EksamenSteg>
+              <li>16 = 0000 0001 0000. Inverter til 1111 1110 1111, og legg til 1.</li>
+              <li>Det gir 1111 1111 0000.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Kontroll: −2048 + 1024 + 512 + 256 + 128 + 64 + 32 + 16 = −16.</p>}
+        />
       </section>
 
       <section>
