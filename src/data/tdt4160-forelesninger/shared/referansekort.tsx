@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
-import { REFERANSEKORT_NAVN, REFERANSEKORT_URL } from "./referansekort-konfig";
+import { PdfVisning } from "./pdf-visning";
+import { REFERANSEKORT_NAVN, referansekortKilde } from "./referansekort-konfig";
 
 // Åpner referansekortet i en dialog, slik at du kan se kortet uten å forlate oppgaven.
 // «sted» forteller hvilken del av kortet du skal se på i akkurat denne oppgaven.
+// Knappen vises bare når det finnes en godkjent kilde (eller den lokale kopien i utviklingsserveren).
 export function ReferansekortKnapp({ sted }: { sted?: string }) {
   const [aapen, setAapen] = useState(false);
+  const kilde = referansekortKilde();
 
   useEffect(() => {
     if (!aapen) return;
@@ -15,9 +18,11 @@ export function ReferansekortKnapp({ sted }: { sted?: string }) {
     return () => window.removeEventListener("keydown", lukk);
   }, [aapen]);
 
+  if (!kilde) return null;
+
   return (
     <>
-      <button type="button" className="t4160-ref-knapp" onClick={() => setAapen(true)}>
+      <button type="button" className="t4160-ref-knapp t4160-ref-apne" onClick={() => setAapen(true)}>
         Åpne referansekortet
       </button>
       {aapen && (
@@ -28,16 +33,7 @@ export function ReferansekortKnapp({ sted }: { sted?: string }) {
               <button type="button" className="t4160-ref-knapp" onClick={() => setAapen(false)}>Lukk</button>
             </header>
             {sted && <p className="t4160-ref-sted"><span>Se etter:</span> {sted}</p>}
-            {REFERANSEKORT_URL ? (
-              <>
-                <iframe title={REFERANSEKORT_NAVN} src={REFERANSEKORT_URL} className="t4160-ref-ramme" />
-                <p className="t4160-ref-merk">
-                  Bruk zoom i leseren for å forstørre. <a href={REFERANSEKORT_URL} target="_blank" rel="noreferrer">Åpne hele dokumentet i ny fane</a>
-                </p>
-              </>
-            ) : (
-              <p className="t4160-ref-merk">Referansekortet er ikke tilgjengelig her ennå.</p>
-            )}
+            <PdfVisning kilde={kilde} tittel={REFERANSEKORT_NAVN} />
           </div>
         </div>
       )}
