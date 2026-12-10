@@ -10,9 +10,11 @@ import { ReferansekortKnapp } from "./referansekort";
 
 type Referanse = { hva: string; sted?: string };
 
-export function Eksamenskort({ kilde, type = "eksamen", del, oppgave, gitt = [], referanse = [], kunne = [], ikkeNodvendig = [], merk, finne, losning, svar }: {
+export function Eksamenskort({ kilde, type = "eksamen", merke, del, oppgave, gitt = [], referanse = [], kunne = [], ikkeNodvendig = [], merk, finne, losning, svar }: {
   kilde: string;
   type?: "eksamen" | "illustrasjon";
+  // Valgfri merkelapp som erstatter standardteksten, for eksempel for tilpassede øvingsoppgaver.
+  merke?: string;
   del?: string;
   oppgave: ReactNode;
   gitt?: string[];
@@ -31,9 +33,11 @@ export function Eksamenskort({ kilde, type = "eksamen", del, oppgave, gitt = [],
       <section className="t4160-ek-blokk">
         <div className="t4160-ek-hode">
           <span className="t4160-ek-kilde">{kilde}</span>
-          {illustrasjon
-            ? <span className="t4160-ek-merke t4160-ek-merke-ill">Illustrasjon, ikke eksamensoppgave</span>
-            : <span className="t4160-ek-merke">Parafrasert eksamensoppgave</span>}
+          {merke
+            ? <span className="t4160-ek-merke t4160-ek-merke-ill">{merke}</span>
+            : illustrasjon
+              ? <span className="t4160-ek-merke t4160-ek-merke-ill">Illustrasjon, ikke eksamensoppgave</span>
+              : <span className="t4160-ek-merke">Parafrasert eksamensoppgave</span>}
           {del && <span className="t4160-ek-merke">{del}</span>}
         </div>
         <h4 className="t4160-ek-etikett">1 · Oppgave</h4>

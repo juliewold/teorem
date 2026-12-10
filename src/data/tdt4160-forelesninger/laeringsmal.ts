@@ -91,6 +91,15 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan videresending og stans kan brukes til å håndtere datafarer samt kunne analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [6], delvis: "Datafarene vises her. Løsningene og analysen står i forelesning 8." },
     { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan kontrollfarer kan håndteres med stans og prediksjon samt analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [6], delvis: "Kontrollfaren vises her. Stans, prediksjon og analysen står i forelesning 8." },
   ],
+  // Forelesning 8 dekker strategiene for å løse farer. Videresending, stans og prediksjon står her, og er ikke lenger «delvis» i F7.
+  f8: [
+    { kode: "T5.1", tekst: "Studenten skal kjenne til de fire overordnede strategiene for å håndtere farer (unngåelse, videresending, stans, og prediksjon).", temaer: [2, 4, 5] },
+    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan videresending og stans kan brukes til å håndtere datafarer samt kunne analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [1, 2, 3, 4] },
+    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan kontrollfarer kan håndteres med stans og prediksjon samt analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [5] },
+    { kode: "T5.2", tekst: "Studenten skal kunne forklare begrepene unntak og avbrudd, inkludert presise unntak.", temaer: [6] },
+    { kode: "T5.2", tekst: "Studenten skal kunne beskrive hvordan presise unntak kan implementeres i 5-stegssamlebåndet.", temaer: [6] },
+    { kode: "T5.2", tekst: "Studenten skal kjenne til prinsippene bak hvordan presise unntak implementeres i prosessorer som utfører instruksjoner ut-av-rekkefølge.", temaer: [6], delvis: "Prinsippene for ut-av-rekkefølge står i forelesning 9." },
+  ],
   // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
   f3: [
     { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },
