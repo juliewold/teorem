@@ -1,6 +1,6 @@
 import { Eksamenskort, LosningSteg, Steg as LosningSteglinje } from "../shared/eksamenskort";
 import { kjorUtforelse, omdop, REN_EKSEMPEL, SUPER_EKSEMPEL, speedup, type Instr } from "./lec9-logikk";
-import { AvhengighetsListe } from "./lec9-visuelt";
+import { AvhengighetsListe, KodeTekst } from "./lec9-visuelt";
 
 // Eksamenskortene i forelesning 9. Oppgavene er parafraser, eller tilpasninger til RISC-V, og merkes som det i
 // Eksamenskort. Tallene kommer fra lec9-logikk.ts, som er testet i tests/tdt4160-forelesning-9.test.mjs.
@@ -23,9 +23,10 @@ export function EksamenD25Renaming() {
   const renamet = omdop(REN_EKSEMPEL).prog;
   return (
     <Eksamenskort
+      startApen={false}
       kilde="D25 8.1 · Register renaming"
       oppgave={
-        <p>Hva gjør «register renaming», og hvorfor brukes denne teknikken i prosessorer med høy ytelse?</p>
+        <p>Hva gjør «register renaming», og hvorfor brukes denne teknikken i prosessorer med høy ytelse? (4 poeng)</p>
       }
       gitt={["ingen tall, bare en forklaring"]}
       kunne={["forskjellen på RAW, WAR og WAW", "at renaming krever flere fysiske registre enn arkitekturregistre"]}
@@ -46,11 +47,14 @@ export function EksamenD25Renaming() {
         </LosningSteg>
       }
       svar={
-        <p>
-          Register renaming fjerner WAR- og WAW-farer ved å gi hver instruksjon et nytt destinasjonsregister. Det krever
-          flere fysiske registre enn arkitekturregistre. Det er nyttig fordi de senere stegene da bare trenger å ta hensyn
-          til RAW-farer, som må håndteres uansett.
-        </p>
+        <>
+          <p>
+            Register renaming fjerner WAR- og WAW-farer ved å gi hver instruksjon et nytt destinasjonsregister. Det krever
+            flere fysiske registre enn arkitekturregistre. Det er nyttig fordi de senere stegene da bare trenger å ta hensyn
+            til RAW-farer, som må håndteres uansett.
+          </p>
+          <p className="t4160-merk">Følger løsningsforslaget. Inntil 2 poeng for beskrivelsen og inntil 2 poeng for begrunnelsen.</p>
+        </>
       }
     />
   );
@@ -59,12 +63,15 @@ export function EksamenD25Renaming() {
 export function EksamenD21Avhengigheter() {
   return (
     <Eksamenskort
-      kilde="21D · Avhengigheter mellom to instruksjoner"
+      startApen={false}
+      kilde="November 2021, oppgave 1 · Avhengigheter i to instruksjoner"
       merke="Tilpasset eksamensoppgave (RISC-V)"
       oppgave={
         <>
-          <p>Den to instruksjonene under er skrevet i RISC-V. De kjøres etter hverandre, og leser og skriver disse registrene:</p>
-          <pre className="t4160-f9-kode">{TILPASSET_21D.map(j => j.tekst).join("\n")}</pre>
+          <p>Denne snutten er skrevet i ARM i eksamensoppgaven. Her er den oversatt til RISC-V. Instruksjonene kjøres etter hverandre:</p>
+          <div className="t4160-f9-kode">
+            {TILPASSET_21D.map(j => <div key={j.id}><span className="t4160-f9-id">{j.id}</span> <KodeTekst j={j} /></div>)}
+          </div>
           <p>Hvilke avhengigheter (farer) finnes mellom instruksjonene? Velg én eller flere av RAW, WAR, WAW og RAR.</p>
         </>
       }
@@ -83,7 +90,12 @@ export function EksamenD21Avhengigheter() {
           </LosningSteglinje>
         </LosningSteg>
       }
-      svar={<p>Programmet har RAW-farer på x1 og WAR-farer på x3. Det finnes ingen WAW-farer, og RAR er ikke en fare.</p>}
+      svar={
+        <>
+          <p>Programmet har RAW-farer på x1 og WAR-farer på x3. Det finnes ingen WAW-farer, og RAR er ikke en fare.</p>
+          <p className="t4160-merk">Løsningsforslaget har r0 som RAW og r3 som WAR. Oversatt til RISC-V blir det x1 og x3.</p>
+        </>
+      }
     />
   );
 }
@@ -91,7 +103,8 @@ export function EksamenD21Avhengigheter() {
 export function EksamenKontrollSuperskalar() {
   return (
     <Eksamenskort
-      kilde="23D · Parallellitet i en CPU"
+      startApen={false}
+      kilde="23D oppgave 1 g · Parallellitet i en CPU"
       oppgave={<p>Gi to eksempler på parallellitet i en CPU.</p>}
       gitt={["ingen programkode"]}
       kunne={["forskjellen på parallellitet i tid og parallellitet i rom", "hva superskalaritet er"]}
@@ -109,7 +122,12 @@ export function EksamenKontrollSuperskalar() {
           </LosningSteglinje>
         </LosningSteg>
       }
-      svar={<p>Instruksjonsnivå-parallellitet (ILP) og superskalaritet, eller flerkjerneprosessorer. Ett poeng for hvert fornuftige svar.</p>}
+      svar={
+        <>
+          <p>Instruksjonsnivå-parallellitet (ILP) og superskalaritet, eller flerkjerneprosessorer.</p>
+          <p className="t4160-merk">Følger løsningsforslaget: ett poeng for hvert fornuftige svar.</p>
+        </>
+      }
     />
   );
 }
@@ -117,8 +135,9 @@ export function EksamenKontrollSuperskalar() {
 export function EgenOvingCpiSpeedup() {
   return (
     <Eksamenskort
-      kilde="Øving · CPI, IPC og speedup"
-      merke="Egen øvingsoppgave"
+      startApen={false}
+      kilde="Egenutviklet · CPI, IPC og speedup"
+      merke="Egenutviklet"
       oppgave={
         <>
           <p>Samme program som i superskalar-simuleringen: seks instruksjoner, der I5 og I6 avhenger av eldre instruksjoner.</p>
