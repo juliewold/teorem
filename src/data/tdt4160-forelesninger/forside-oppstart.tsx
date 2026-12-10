@@ -187,6 +187,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
                   <li key={mal.kode + mal.tekst}>
                     <strong>{mal.kode}</strong> {mal.tekst}
                     {tema && <> · <a href={`${base}/${tema.id}`}>Gå til tema {tema.label}</a></>}
+                    {mal.delvis && <> · <em>{mal.delvis}</em></>}
                   </li>
                 );
               })}
