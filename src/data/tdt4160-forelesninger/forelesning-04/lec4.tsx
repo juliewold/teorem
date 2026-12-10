@@ -1,8 +1,10 @@
 import { type ReactNode } from "react";
-import { KunnskapsTag } from "../shared/innhold";
+import { Figur, KunnskapsTag } from "../shared/innhold";
+import { ReferansekortKnapp } from "../shared/referansekort";
 import { Legende } from "../forelesning-03/lec3-figurer";
 import { DatastiLab } from "./lec4-datasti";
 import { KomponentGalleri, KomponentKobling } from "./lec4-komponenter";
+import { FigurAktiveDeler, FigurMultipleksere, FigurUtvidelse } from "./lec4-visuelt";
 import { EksamenD24Kontroll, EksamenD24Pc, EksamenD24Utvid, EksamenD25Utvidelse, EksamenK25Kontroll, EksamenK26Identifiser, EksamenK26Sw, SubMerknad } from "./lec4-eksamen";
 
 // Forelesning 4: enkeltsykelprosessor. Eksamen styrer innholdet. Datastien er hovedpunktet, og den vises steg for steg.
@@ -32,6 +34,11 @@ export function Tema41() {
       <KomponentGalleri />
       <h3>Hvordan komponentene henger sammen</h3>
       <KomponentKobling />
+      <h3>Multipleksere: valg av signalvei</h3>
+      <p>En multiplekser sender én av to innganger videre. Velgesignalet avgjør hvilken. Tre multipleksere velger signalveien i datastien.</p>
+      <Figur tekst="ALUSrc velger om ALU-en får rs2 eller imm. MemtoReg velger hva som skrives til registerfila. PCSrc velger neste PC.">
+        <FigurMultipleksere />
+      </Figur>
     </div>
   );
 }
@@ -47,11 +54,12 @@ export function Tema42() {
         <KunnskapsTag type="slaa" /> <span>Kontrollsignalene, slik de står i figur 4.22</span>
       </Mal>
       <DatastiLab />
-      <h3>Slik ser du resten</h3>
-      <p>
-        De sju stegene er de samme for alle instruksjonene. Det som endrer seg er hvilke komponenter som er aktive, og hvilke kontrollsignaler som er 1.
-        lw bruker minnet, sw skriver til minnet, beq bruker Zero og PCSrc, og add, sub, and og or bruker bare ALUen og registerfila.
-      </p>
+      <h3>Hvilke deler som er aktive</h3>
+      <p>De sju stegene er de samme for alle instruksjonene. Det som endrer seg er hvilke komponenter som brukes.</p>
+      <Figur tekst="Aktive deler per instruksjonstype. Fylt sirkel betyr at delen brukes, og tom sirkel at den ikke brukes.">
+        <FigurAktiveDeler />
+      </Figur>
+      <ReferansekortKnapp sted="bit-diagrammet for I-format, der opcode står på bit 6–0" />
     </div>
   );
 }
@@ -83,17 +91,10 @@ export function Tema44() {
       <h3>3. Utvidelser av prosessoren</h3>
       <EksamenD25Utvidelse />
       <EksamenD24Utvid />
-      <div className="t4160-kort-rad">
-        <div className="t4160-kort">
-          <strong>Slik utvider du prosessoren</strong>
-          <ol className="t4160-eksamen-stegliste">
-            <li>Finn hvilken type den nye instruksjonen er, og sett kontrollordet slik som for den typen.</li>
-            <li>Om ALUen mangler operasjonen, legg den til i ALUen og i ALU control.</li>
-            <li>Om data må gå en ny vei, legg til en multiplekser.</li>
-            <li>Om minnet må gjøre noe nytt, endre minneenheten.</li>
-          </ol>
-        </div>
-      </div>
+      <h3>4. Slik utvider du prosessoren</h3>
+      <Figur tekst="Fire steg for å legge til en ny instruksjon. Stegene bygger på hverandre.">
+        <FigurUtvidelse />
+      </Figur>
 
       <SubMerknad />
     </div>
