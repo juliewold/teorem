@@ -193,6 +193,8 @@ export function FigurLasVsVippe() {
   }
   return (
     <Figure label="D-lås og D-vippe med samme D og klokke. Låsen endrer Q når C er 1. Vippen endrer Q bare på den stigende flanken." width={640} height={250}>
+      {C.map((c, i) => (i > 0 && C[i - 1] === 0 && c === 1 ? <line key={`fl${i}`} x1={x0 + i * dx} y1={16} x2={x0 + i * dx} y2={194} stroke={ledningFarge(true, ROLLE_FOR.tilstand)} strokeWidth={1.2} strokeDasharray="3 3" /> : null))}
+      {C.map((c, i) => (i > 0 && C[i - 1] === 0 && c === 1 ? <Tx key={`pil${i}`} x={x0 + i * dx} y={12} size={12} anchor="middle" fill={MUTED}>↑</Tx> : null))}
       <Tx x={20} y={30} bold>Klokke C</Tx>
       <Signal verdier={C} x0={x0} dx={dx} yH={22} yL={44} rolle={ROLLE_FOR.tilstand} />
       <Tx x={20} y={80} bold>D</Tx>
@@ -201,7 +203,7 @@ export function FigurLasVsVippe() {
       <Signal verdier={lasQ} x0={x0} dx={dx} yH={122} yL={144} rolle={ROLLE_FOR.mål} />
       <Tx x={20} y={180} bold>Q: vippe</Tx>
       <Signal verdier={vippeQ} x0={x0} dx={dx} yH={172} yL={194} rolle={ROLLE_FOR.mål} />
-      <Tx x={20} y={228} size={12} fill={MUTED}>Låsen følger D så lenge C er 1. Vippen tar bare vare på D ved den stigende flanken.</Tx>
+      <Tx x={20} y={228} size={12} fill={MUTED}>Låsen følger D når C er 1. Vippen tar D bare ved ↑ (stigende flanke).</Tx>
     </Figure>
   );
 }
@@ -341,7 +343,7 @@ export function FigurRegisterfil({ filer, skrivNr, skriv, lesA, lesB }: {
         return (
           <g key={i}>
             <rect x={300} y={y - 20} width={140} height={40} rx={7} fill={valgtSkriv ? rolleStil(ROLLE_FOR.mål).bg : PANEL} stroke={valgtSkriv ? rolleStil(ROLLE_FOR.mål).c : LINE} strokeWidth={valgtSkriv ? 2.2 : 1.2} />
-            <Tx x={312} y={y + 5} size={13} bold>x{i}</Tx>
+            <Tx x={312} y={y + 5} size={13} bold fill={valgtSkriv ? rolleStil(ROLLE_FOR.mål).tekst : INK}>x{i}</Tx>
             {reg.map((b, j) => <Brikke key={j} x={356 + j * 26} y={y} v={b} rolle={ROLLE_FOR.mål} />)}
           </g>
         );
@@ -376,8 +378,8 @@ export function FigurTrafikkTilstand({ t }: { t: TrafikkTilstand }) {
         return (
           <g key={i}>
             <rect x={200} y={y(i) - 22} width={180} height={44} rx={22} fill={stil.bg} stroke={aktiv ? stil.c : LINE} strokeWidth={aktiv ? 2.4 : 1.2} />
-            <Tx x={290} y={y(i) - 2} anchor="middle" bold>{`${(i >> 1) & 1}${i & 1}  ${navn[i]}`}</Tx>
-            <Tx x={290} y={y(i) + 14} anchor="middle" size={11} fill={MUTED}>{`GV = ${u.gv}, GH = ${u.gh}`}</Tx>
+            <Tx x={290} y={y(i) - 2} anchor="middle" bold fill={aktiv ? stil.tekst : INK}>{`${(i >> 1) & 1}${i & 1}  ${navn[i]}`}</Tx>
+            <Tx x={290} y={y(i) + 14} anchor="middle" size={11} fill={aktiv ? stil.tekst : MUTED}>{`GV = ${u.gv}, GH = ${u.gh}`}</Tx>
           </g>
         );
       })}
