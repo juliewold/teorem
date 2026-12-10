@@ -70,6 +70,16 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T3.3", tekst: "Studenten skal kunne konvertere fra desimaltall til flyttall og motsatt.", temaer: [], delvis: "Står i forelesning 6." },
     { kode: "T3.3", tekst: "Studenten skal kjenne til hvordan man implementerer SIMD-instruksjoner og hva de brukes til.", temaer: [5] },
   ],
+  // Forelesning 6 dekker resten av T3.3 (flyttall) og T4.1 (flersykelprosessor), og begynner på T4.2 (kritisk sti).
+  f6: [
+    { kode: "T3.3", tekst: "Studenten skal kunne motivere for hvorfor vi trenger flyttall og beskrive prinsippene for hvordan addisjon og multiplikasjon med flyttallsverdier utføres i maskinvare.", temaer: [1, 3], delvis: "Prinsippene står her. Kretsene for skifter, adder og avrunder på bitnivå er ikke tegnet." },
+    { kode: "T3.3", tekst: "Studenten skal kunne konvertere fra desimaltall til flyttall og motsatt.", temaer: [1, 2] },
+    { kode: "T4.1", tekst: "Studenten skal kunne forklare mikroarkitekturen til en flersykelprosessor (kunne gjengi og forklare figur e.4.5.4).", temaer: [4], delvis: "Datastien er forenklet. Den fullstendige figuren e.4.5.4 i læreboken er ikke gjengitt her." },
+    { kode: "T4.1", tekst: "Studenten skal kunne forklare hvorfor kontrollenheten til flersykelprosessoren blir en tilstandsmaskin.", temaer: [5] },
+    { kode: "T4.1", tekst: "Studenten skal kunne beskrive sammenhengen mellom kontrollordet til flersykelprosessoren og tilstanden i tilstandsmaskinen.", temaer: [5] },
+    { kode: "T4.1", tekst: "Studenten skal kunne beskrive fordeler og ulemper ved flersykelprosessoren sammenliknet med enkeltsykelprosessoren.", temaer: [4, 6] },
+    { kode: "T4.2", tekst: "Studenten skal kunne forklare funksjonen til klokkesignalet i en datamaskin og begrepet «kritisk sti».", temaer: [6], delvis: "Kritisk sti står her. Klokkesignalet og D-vippen står i ekstraforelesning 2." },
+  ],
   // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
   f3: [
     { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },
