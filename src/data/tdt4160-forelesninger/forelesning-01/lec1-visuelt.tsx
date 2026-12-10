@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger";
 
-// Visuelle figurer for forelesning 1: datamaskintypene, de sju store ideene og adressefeltet i eksamenskortene.
+// Visuelle figurer for forelesning 1: datamaskintypene og de sju store ideene.
 // Farger er Algdat-rollene. Tekst på pastellbakgrunn bruker tekstfargen for rollen, så figurene er lesbare i mørk modus.
 
 const INK = "var(--fg)";
@@ -302,33 +302,6 @@ export function IdeRedundans() {
       <Tx x={180} y={56} anchor="middle" bold size={12}>disk 2</Tx>
       <Tx x={180} y={72} anchor="middle" size={11} fill={MUTED}>feil</Tx>
       <Tx x={120} y={112} anchor="middle" size={12} fill={MUTED}>data finnes fortsatt</Tx>
-    </Svg>
-  );
-}
-
-// ---------- Adressefelt for eksamenskortene ----------
-
-// Et adressefelt delt i felt. Bredden følger antall bit, og det mest signifikante bitet er til venstre.
-export function FigurAdressefelt({ felt }: { felt: Array<{ navn: string; bits: number; rolle: Rolle; område: string }> }) {
-  const total = felt.reduce((sum, f) => sum + f.bits, 0);
-  const bredde = 600;
-  const start = felt.reduce<number[]>((acc, _felt, i) => [...acc, i === 0 ? 20 : acc[i - 1] + (felt[i - 1].bits / total) * bredde], []);
-  const beskrivelse = felt.map(f => `${f.navn}, ${f.bits} bit (${f.område})`).join("; ");
-  return (
-    <Svg id="l1-adresse" label={`Adressefeltet fra venstre: ${beskrivelse}.`} w={640} h={108} bred>
-      {felt.map((f, i) => {
-        const x = start[i];
-        const w = (f.bits / total) * bredde;
-        const s = stil(f.rolle);
-        return (
-          <g key={f.navn}>
-            <rect x={x} y={8} width={w} height={44} rx={6} fill={s.bg} stroke={s.c} strokeWidth={1.5} />
-            <Tx x={x + w / 2} y={35} anchor="middle" bold size={13} fill={s.tekst}>{f.bits} bit</Tx>
-            <Tx x={x + w / 2} y={73} anchor="middle" bold size={12}>{f.navn}</Tx>
-            <Tx x={x + w / 2} y={90} anchor="middle" size={11} fill={MUTED}>{f.område}</Tx>
-          </g>
-        );
-      })}
     </Svg>
   );
 }

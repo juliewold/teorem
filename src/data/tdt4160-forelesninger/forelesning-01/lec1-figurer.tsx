@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ledningFarge, ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger";
 
-// Egne figurer for forelesning 1. De viser de samme ideene som lysarkene, men er tegnet på nytt og kopierer ikke lysarkene.
+// Figurer for forelesning 1.
 // Farger er Algdat-rollene fra F3 og F4. Tekst på pastellbakgrunn bruker tekstfargen for rollen, så figurene er lesbare i mørk modus.
 
 const INK = "var(--fg)";
