@@ -26,14 +26,14 @@ async function kompiler(relativSti) {
 const m = await import(pathToFileURL(await kompiler("forelesning-09/lec9-logikk.ts")).href);
 const {
   kjorUtforelse, statiskeAvh, omdop, speedup, lokkeSpor, SUPER_EKSEMPEL, FIRE_EKSEMPEL, SPEK_SPOR, SPEK_KORREKT,
-  UNNTAK_EKSEMPEL,
+  UNNTAK_EKSEMPEL, registerEtter,
 } = m;
 
 // Programmet fra renaming-eksempelet: WAR på x1 (I2 leser, I3 skriver) og WAW på x1 (I1 og I3).
 const NAVN_PROG = [
-  { id: "I1", tekst: "addi x1, x0, 5", op: "addi", rd: "x1", kilder: [], enhet: "alu", lat: 1 },
+  { id: "I1", tekst: "addi x1, x0, 5", op: "addi", rd: "x1", kilder: ["x0"], enhet: "alu", lat: 1 },
   { id: "I2", tekst: "add x2, x1, x1", op: "add", rd: "x2", kilder: ["x1", "x1"], enhet: "alu", lat: 1 },
-  { id: "I3", tekst: "addi x1, x0, 9", op: "addi", rd: "x1", kilder: [], enhet: "alu", lat: 1 },
+  { id: "I3", tekst: "addi x1, x0, 9", op: "addi", rd: "x1", kilder: ["x0"], enhet: "alu", lat: 1 },
   { id: "I4", tekst: "add x3, x1, x2", op: "add", rd: "x3", kilder: ["x1", "x2"], enhet: "alu", lat: 1 },
 ];
 
@@ -223,4 +223,73 @@ test("speedup og CPI-regnestykker", () => {
   assert.equal(speedup(0, 10), 0);
   const r = kjorUtforelse({ modus: "i-rekkefolge", bredde: 1, spor: SUPER_EKSEMPEL });
   assert.equal(r.cpi, r.sykler / r.fullfort_antall);
+});
+
+// Utstedelse, utførelse og commit er tre ulike hendelser i denne modellen, og de skjer i riktig rekkefølge.
+test("utstedelse, utførelse og commit skjer i riktig rekkefølge", () => {
+  for (const k of KONFIGURASJONER) {
+    const r = kjorUtforelse({ ...k, spor: lokkeSpor(2) });
+    r.instr.forEach((_, i) => {
+      if (r.start[i] === null) return;
+      assert.ok(r.start[i] > r.disp[i], `${k.navn}: ${r.instr[i].id} utstedes etter dispatch`);
+      assert.equal(r.slutt[i], r.start[i] + r.instr[i].lat - 1, `${k.navn}: ${r.instr[i].id} bruker latens`);
+      if (r.fullfort[i] !== null && r.tilstand[i].includes("C")) {
+        assert.ok(r.fullfort[i] > r.slutt[i], `${k.navn}: ${r.instr[i].id} committes etter utførelse`);
+      }
+    });
+  }
+});
+
+test("renaming bevarer RAW-avhengighetene, og fjerner bare WAR og WAW", () => {
+  const før = statiskeAvh(NAVN_PROG).filter(a => a.type === "RAW").map(a => `${a.fra}->${a.til}`).sort();
+  const { prog } = omdop(NAVN_PROG);
+  const etter = statiskeAvh(prog).filter(a => a.type === "RAW").map(a => `${a.fra}->${a.til}`).sort();
+  assert.deepEqual(etter, før, "samme produsent og konsument før og etter renaming");
+});
+
+test("renaming endrer ikke x0, som alltid er nullregisteret", () => {
+  const { prog } = omdop(NAVN_PROG);
+  assert.equal(prog[0].kilder[0], "x0");
+  assert.equal(prog[2].kilder[0], "x0");
+});
+
+test("spekulasjon: bare riktig sti blir committet, og feil sti endrer ingen tilstand", () => {
+  const r = kjorUtforelse({
+    modus: "ut-av-rekkefolge", bredde: 2, enheter: { alu: 2, mem: 1 }, spor: SPEK_SPOR,
+    avvik: { indeks: 1, korrekt: SPEK_KORREKT },
+  });
+  const committet = r.instr.map((j, i) => (r.tilstand[i].includes("C") ? j.id : null)).filter(Boolean);
+  assert.deepEqual(committet, ["I1", "I2", "I5", "I6"]);
+});
+
+test("unntak: instruksjoner før unntaket committes, og ingen etter det", () => {
+  const r = kjorUtforelse({
+    modus: "ut-av-rekkefolge", bredde: 2, enheter: { alu: 2, mem: 1 }, spor: UNNTAK_EKSEMPEL, unntakIndeks: 2,
+  });
+  // Her er unntak på I3. I1 og I2 var eldre, og skal committes. I4 er etter, og skal ikke committes.
+  assert.ok(r.tilstand[0].includes("C"), "I1 committes");
+  assert.ok(r.tilstand[1].includes("C"), "I2 committes");
+  assert.ok(r.tilstand[2].includes("U"), "I3 gir unntak");
+  assert.ok(!r.tilstand[3].includes("C"), "I4 committes ikke");
+});
+
+// Registerverdier: regnet ut for hånd. I1 og I2 skriver x1 og x2, og I3 skriver x3 = x1 + x2.
+const VERDI_PROG = [
+  { id: "I1", tekst: "addi x1, x0, 5", op: "addi", rd: "x1", kilder: ["x0"], enhet: "alu", lat: 1 },
+  { id: "I2", tekst: "addi x2, x0, 7", op: "addi", rd: "x2", kilder: ["x0"], enhet: "alu", lat: 1 },
+  { id: "I3", tekst: "add x3, x1, x2", op: "add", rd: "x3", kilder: ["x1", "x2"], enhet: "alu", lat: 1 },
+];
+
+test("registerverdier etter commit er de samme som ved sekvensiell kjøring", () => {
+  const r = kjorUtforelse({ modus: "ut-av-rekkefolge", bredde: 2, enheter: { alu: 2, mem: 1 }, spor: VERDI_PROG });
+  const v = registerEtter(r);
+  assert.equal(v.x1, 5);
+  assert.equal(v.x2, 7);
+  assert.equal(v.x3, 12, "x3 = x1 + x2 = 12");
+});
+
+test("ingen registerverdier endres før første commit", () => {
+  const r = kjorUtforelse({ modus: "ut-av-rekkefolge", bredde: 2, enheter: { alu: 2, mem: 1 }, spor: VERDI_PROG });
+  const tidlig = registerEtter(r, undefined, 0);
+  assert.deepEqual(tidlig, { x0: 0 }, "ingen commit i syklus 0");
 });

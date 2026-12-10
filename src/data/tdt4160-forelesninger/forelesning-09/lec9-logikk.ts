@@ -23,13 +23,13 @@ export type Instr = {
 export type Tilstand = "I" | "D" | "V" | "R" | "E" | "F" | "C" | "U" | "X" | "";
 
 export const TILSTAND_TEKST: Record<Exclude<Tilstand, "">, string> = {
-  I: "hentes",
-  D: "dispatch til ROB og issue buffer",
-  V: "venter på operander",
-  R: "klar, men venter på enhet eller bredde",
-  E: "utføres",
-  F: "ferdig, venter på fullføring i rekkefølge",
-  C: "fullført",
+  I: "hentes (IF)",
+  D: "dispatch: får plass i ROB og i issue buffer, etter renaming",
+  V: "i issue buffer, venter på operander",
+  R: "i issue buffer og klar, men enheten er opptatt",
+  E: "utstedt fra issue buffer og utføres i enheten",
+  F: "utført, venter på commit i programrekkefølge",
+  C: "commit: skrevet til registeret i programrekkefølge",
   U: "gir unntak",
   X: "forkastet (tømt)",
 };
@@ -432,3 +432,45 @@ export const REN_EKSEMPEL: Instr[] = [
   { id: "I3", tekst: "addi x1, x0, 9", op: "addi", rd: "x1", kilder: ["x0"], enhet: "alu", lat: 1 },
   { id: "I4", tekst: "add x3, x1, x2", op: "add", rd: "x3", kilder: ["x1", "x2"], enhet: "alu", lat: 1 },
 ];
+
+// ---- Registerverdier ----
+// Den arkitektoniske tilstanden endres bare ved commit, og bare i programrekkefølge. Verdiene regnes derfor ut
+// bare for instruksjoner som er committet til og med syklus t. Instruksjoner som er forkastet, eller som bare er
+// utført, påvirker ikke verdiene. Det er det som gjør spekulasjon trygt.
+
+export type Start = { regs: Record<string, number>; mem: Record<number, number> };
+
+const TOM_START: Start = { regs: {}, mem: {} };
+
+// Registerverdiene etter syklus t, regnet ut av de committede instruksjonene i programrekkefølge.
+// tilstand[k][t] er tilstanden til instruksjon k i syklus t, så commit-syklusen er indeksen til "C".
+export function registerEtter(r: Resultat, start: Start = TOM_START, t: number = Infinity): Record<string, number> {
+  const regs: Record<string, number> = { x0: 0, ...start.regs };
+  const mem: Record<number, number> = { ...start.mem };
+  const verdi = (reg: string) => regs[reg] ?? 0;
+  for (const k of r.rekkefolge) {
+    const c = r.tilstand[k].indexOf("C");
+    if (c < 0 || c > t) continue;
+    const tekst = r.instr[k].tekst;
+    const lw = tekst.match(/^(lw|sw)\s+(x\d+),\s*(-?\d+)\((x\d+)\)$/);
+    if (lw) {
+      const adr = verdi(lw[4]) + Number(lw[3]);
+      if (lw[1] === "lw") regs[lw[2]] = mem[adr] ?? 0;
+      else mem[adr] = verdi(lw[2]);
+      continue;
+    }
+    const ai = tekst.match(/^addi\s+(x\d+),\s*(x\d+),\s*(-?\d+)$/);
+    if (ai) { regs[ai[1]] = verdi(ai[2]) + Number(ai[3]); continue; }
+    const a = tekst.match(/^add\s+(x\d+),\s*(x\d+),\s*(x\d+)$/);
+    if (a) { regs[a[1]] = verdi(a[2]) + verdi(a[3]); continue; }
+  }
+  regs.x0 = 0;
+  return regs;
+}
+
+// Startverdier for simuleringene. Verdiene er valgt slik at utregningen er lett å følge.
+export const START_FIRE: Start = { regs: { x1: 1024, x2: 5, x6: 7 }, mem: { 1024: 10 } };
+export const START_SPEK: Start = { regs: {}, mem: {} };
+export const START_UNNTAK: Start = { regs: { x1: 1024, x2: 3 }, mem: {} };
+export const START_LOKKE: Start = { regs: { x1: 1024, x2: 1064 }, mem: { 1024: 10, 1028: 20 } };
+export const START_SUPER: Start = { regs: {}, mem: {} };
