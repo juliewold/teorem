@@ -1,7 +1,8 @@
 import { type ReactNode } from "react";
 import { KunnskapsTag, Svar } from "../shared/innhold";
 import { BitRad, KodeLinje, Legende, OppstartFigur } from "./lec3-figurer";
-import { FormatLab } from "./lec3-format";
+import { KodingLab } from "./lec3-format";
+import { AddLab } from "./lec3-add";
 import { MinneLab, StakkSteg } from "./lec3-minne";
 import { DekodingsSteg, KodingsSteg, ProgramSteg } from "./lec3-sim";
 import { EksamenD22AdressebussOrd, EksamenD22Endian, EksamenD24, EksamenD25, EksamenK24Add, EksamenK24Beq, EksamenK24Lw, EksamenK25, EksamenK26Hex, EksamenK26Sub } from "./lec3-eksamen";
@@ -44,11 +45,11 @@ export function Tema31() {
       <Legende />
 
       <h3>1. Hva gjør instruksjonen?</h3>
+      <AddLab />
       <EksamenK24Add />
 
       <h3>2. Fra assembly til bits, og tilbake</h3>
-      <p>Velg en instruksjon, og trykk «Neste steg». Samme figur viser begge retninger.</p>
-      <FormatLab />
+      <KodingLab />
 
       <h3>3. Hvorfor er formatene slik?</h3>
       <div className="t4160-kort-rad">
@@ -70,10 +71,9 @@ export function Tema31() {
         </div>
       </div>
 
-      <Utvid tittel="Full simulator: koding og dekoding, ett felt om gangen">
-        <KodingsSteg />
-        <DekodingsSteg />
-      </Utvid>
+      <h3>Full simulator: ett felt om gangen</h3>
+      <KodingsSteg />
+      <DekodingsSteg />
 
       <h3>4. Eksamensoppgaver: maskinkode</h3>
       <EksamenK26Sub />

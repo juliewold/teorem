@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { dekod, kodeDeler, koding, rolleFarge, SPEC, type Felt } from "./riscv";
+import { dekod, kodeDeler, koding, SPEC, type Felt } from "./riscv";
+import { rolleStil } from "./lec3-farger";
 
-// Instruksjonsformat og instruksjonskoding: én figur, fire steg, to retninger.
-// Fargene følger fargeregelen i docs/tdt4160-pedagogisk-standard.md.
+// Instruksjonskoding: én figur, fire steg, to retninger. Samme rollefarger som i «Hva gjør instruksjonen?».
 
 type Tok = { tekst: string; rolle: string };
 
@@ -15,7 +15,7 @@ const EKSEMPLER = [
   { linje: "jal x1, 2048", beskrivelse: "Hopp 2048 byte fra her, og lagre returadressen i x1." },
 ];
 
-// Koordinatene for figuren. Alle tekster ligger innenfor sin egen plass, så de ikke overlapper.
+// Koordinater for figuren. Hver tekst har sin egen plass, så ingenting overlapper.
 const W = 760;
 const H = 232;
 const X0 = 30;
@@ -35,10 +35,9 @@ function bitTekst(f: Felt): string {
   return f.hoy === f.lav ? `${f.hoy}` : `${f.hoy}…${f.lav}`;
 }
 
-// Figuren: kodetokene øverst, bitfelt nederst, og fargede kurver mellom dem.
 const ROLLE_ORD: Record<string, string> = { opcode: "operasjon", rd: "mål", rs1: "kilde", rs2: "kilde", imm: "konstant" };
 
-function BitFigur({ tokens, felt, verdi, navn, forbindelser, fremhev, rolleNavn = false }: {
+type FigurValg = {
   tokens: Tok[];
   felt: Felt[];
   verdi: "alle" | "opcode" | "ingen";
@@ -46,16 +45,22 @@ function BitFigur({ tokens, felt, verdi, navn, forbindelser, fremhev, rolleNavn 
   forbindelser: boolean;
   fremhev?: string;
   rolleNavn?: boolean;
-}) {
-  // Uten tokener er det ingen rad over bitfeltene, så den tomme plassen kuttes bort.
+};
+
+// Kodetokene øverst, bitfelt nederst, og fargede kurver mellom dem. Feltene får pastellbakgrunn og mørk tekst.
+function BitFigur({ tokens, felt, verdi, navn, forbindelser, fremhev, rolleNavn = false }: FigurValg) {
   const hoyde = felt.length > 0 ? H : 100;
   const vy = tokens.length === 0 && felt.length > 0 ? 92 : 0;
   const slot = (W - 2 * X0) / Math.max(tokens.length, 1);
-  const tokPos = tokens.map((t, i) => ({ ...t, cx: X0 + (i + 0.5) * slot, bredde: t.tekst.length * 9 + 18 }));
   const blokk = felt.map(f => {
     const bredde = (f.hoy - f.lav + 1) * BITW - 2;
     const venstre = X0 + (31 - f.hoy) * BITW + 1;
     return { f, venstre, bredde, cx: venstre + bredde / 2 };
+  });
+  // Med forbindelser står hvert token rett over sitt felt, så kurvene ikke krysser hverandre.
+  const tokPos = tokens.map((t, i) => {
+    const felles = forbindelser ? blokk.find(b => b.f.navn === t.rolle) : undefined;
+    return { ...t, cx: felles ? felles.cx : X0 + (i + 0.5) * slot, bredde: t.tekst.length * 9 + 18 };
   });
   const midY = (TOK_Y + TOK_H + BLK_Y) / 2;
   const beskrivelse = tokens.map(t => t.tekst).join(" ");
@@ -63,27 +68,31 @@ function BitFigur({ tokens, felt, verdi, navn, forbindelser, fremhev, rolleNavn 
     <svg viewBox={`0 ${vy} ${W} ${hoyde - vy}`} className="t4160-bitfig" role="img" aria-label={`Figur som viser ${beskrivelse} og bitfeltene`}>
       {forbindelser && tokPos.flatMap((t, i) => blokk.filter(b => b.f.navn === t.rolle).map(b => (
         <g key={`k${i}-${b.f.hoy}`}>
-          <path d={`M ${t.cx} ${TOK_Y + TOK_H} C ${t.cx} ${midY}, ${b.cx} ${midY}, ${b.cx} ${BLK_Y - 4}`} fill="none" stroke={rolleFarge(t.rolle)} strokeWidth={2.5} />
-          <circle cx={b.cx} cy={BLK_Y - 4} r={4} fill={rolleFarge(t.rolle)} />
+          <path d={`M ${t.cx} ${TOK_Y + TOK_H} C ${t.cx} ${midY}, ${b.cx} ${midY}, ${b.cx} ${BLK_Y - 4}`} fill="none" strokeWidth={2.5} style={{ stroke: rolleStil(t.rolle).c }} />
+          <circle cx={b.cx} cy={BLK_Y - 4} r={4} style={{ fill: rolleStil(t.rolle).c }} />
         </g>
       )))}
-      {tokPos.map((t, i) => (
-        <g key={`t${i}`}>
-          <rect x={t.cx - t.bredde / 2} y={TOK_Y} width={t.bredde} height={TOK_H} rx={9} fill={rolleFarge(t.rolle)} />
-          <text x={t.cx} y={TOK_Y + 23} textAnchor="middle" fontWeight={700} fontFamily="ui-monospace, monospace" style={{ fill: "#fff", fontSize: 15 }}>{t.tekst}</text>
-          {rolleNavn && <text x={t.cx} y={TOK_Y + TOK_H + 20} textAnchor="middle" className="t4160-svg-tekst" style={{ fontSize: 12 }}>{ROLLE_ORD[t.rolle] ?? ""}</text>}
-        </g>
-      ))}
+      {tokPos.map((t, i) => {
+        const s = rolleStil(t.rolle);
+        return (
+          <g key={`t${i}`}>
+            <rect x={t.cx - t.bredde / 2} y={TOK_Y} width={t.bredde} height={TOK_H} rx={9} style={{ fill: s.bg, stroke: s.c, strokeWidth: 1.5 }} />
+            <text x={t.cx} y={TOK_Y + 23} textAnchor="middle" fontWeight={800} fontFamily="ui-monospace, monospace" style={{ fill: s.tekst, fontSize: 15 }}>{t.tekst}</text>
+            {rolleNavn && <text x={t.cx} y={TOK_Y + TOK_H + 20} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, opacity: 0.85 }}>{ROLLE_ORD[t.rolle] ?? ""}</text>}
+          </g>
+        );
+      })}
       {blokk.map(b => {
+        const s = rolleStil(b.f.navn);
         const dempet = fremhev !== undefined && b.f.navn !== fremhev;
         const viserVerdi = verdi === "alle" || (verdi === "opcode" && b.f.navn === "opcode");
         const skrift = b.bredde < 30 ? 10 : b.bredde < 70 ? 12 : 14;
         return (
           <g key={b.f.hoy} opacity={dempet ? 0.25 : 1}>
-            <rect x={b.venstre} y={BLK_Y} width={b.bredde} height={BLK_H} rx={8} fill={b.f.farge} />
-            {navn && <text x={b.cx} y={BLK_Y + (viserVerdi ? 24 : 36)} textAnchor="middle" fontWeight={700} style={{ fill: "#fff", fontSize: skrift }}>{b.f.navn}</text>}
-            {viserVerdi && <text x={b.cx} y={BLK_Y + 49} textAnchor="middle" fontFamily="ui-monospace, monospace" style={{ fill: "#fff", fontSize: 12 }}>{b.f.verdi}</text>}
-            <text x={b.cx} y={BLK_Y + BLK_H + 17} textAnchor="middle" className="t4160-svg-tekst" style={{ fontSize: 11 }}>{bitTekst(b.f)}</text>
+            <rect x={b.venstre} y={BLK_Y} width={b.bredde} height={BLK_H} rx={8} style={{ fill: s.bg, stroke: s.c, strokeWidth: 1.5 }} />
+            {navn && <text x={b.cx} y={BLK_Y + (viserVerdi ? 24 : 36)} textAnchor="middle" fontWeight={800} style={{ fill: s.tekst, fontSize: skrift }}>{b.f.navn}</text>}
+            {viserVerdi && <text x={b.cx} y={BLK_Y + 49} textAnchor="middle" fontFamily="ui-monospace, monospace" style={{ fill: s.tekst, fontSize: 12, fontWeight: 700 }}>{b.f.verdi}</text>}
+            <text x={b.cx} y={BLK_Y + BLK_H + 17} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11, opacity: 0.85 }}>{bitTekst(b.f)}</text>
           </g>
         );
       })}
@@ -120,7 +129,7 @@ function tabellTekst(mnemonic: string): string {
 const KODE_STEG = ["Instruksjonen", "Formatet", "Verdiene", "Ordet"];
 const DEKOD_STEG = ["Ordet", "Opcode", "Feltene", "Assembly"];
 
-export function FormatLab() {
+export function KodingLab() {
   const [modus, setModus] = useState<"kode" | "dekode">("kode");
   const [ex, setEx] = useState(0);
   const [steg, setSteg] = useState(0);
@@ -147,8 +156,8 @@ export function FormatLab() {
         `Sett feltene sammen til en assembly-linje: ${d.asm}.`,
       ][steg];
 
-  // Hva som vises i hvert steg. Samme figur i begge retninger, så du ser sammenhengen.
-  let figur: { tokens: Tok[]; felt: Felt[]; verdi: "alle" | "opcode" | "ingen"; navn: boolean; forbindelser: boolean; fremhev?: string; rolleNavn?: boolean } | null;
+  // Hva som vises i hvert steg. Samme figur i begge retninger.
+  let figur: FigurValg | null;
   if (modus === "kode") {
     figur = {
       tokens: tokensFra(e.linje),
@@ -170,15 +179,18 @@ export function FormatLab() {
   const visOrd = modus === "dekode" || steg === 3;
 
   return (
-    <section className="t4160-lab" aria-label="Instruksjonsformat og koding">
+    <section className="t4160-lab is-lett" aria-label="Instruksjonskoding">
       <div className="t4160-lab-velger">
         <div className="t4160-seg" role="group" aria-label="Retning">
           <button type="button" aria-pressed={modus === "kode"} className={modus === "kode" ? "is-valgt" : undefined} onClick={() => velgModus("kode")}>Assembly → maskinkode</button>
           <button type="button" aria-pressed={modus === "dekode"} className={modus === "dekode" ? "is-valgt" : undefined} onClick={() => velgModus("dekode")}>Maskinkode → assembly</button>
         </div>
-        <div className="t4160-eksempler" role="group" aria-label="Velg instruksjon">
+        <div className="t4160-eksempler" role="group" aria-label={modus === "kode" ? "Velg instruksjon" : "Velg oppgave"}>
           {EKSEMPLER.map((x, n) => (
-            <button key={x.linje} type="button" aria-pressed={n === ex} className={`t4160-eks${n === ex ? " is-valgt" : ""}`} onClick={() => velgEksempel(n)}>{x.linje}</button>
+            <button key={x.linje} type="button" aria-pressed={n === ex} className={`t4160-eks${n === ex ? " is-valgt" : ""}`} onClick={() => velgEksempel(n)}>
+              {/* Ved dekoding står ikke assembly-svaret i valget. */}
+              {modus === "kode" ? x.linje : `Ord ${n + 1}`}
+            </button>
           ))}
         </div>
       </div>
@@ -198,9 +210,10 @@ export function FormatLab() {
       {modus === "kode" && steg === 1 && (
         <div className="t4160-lab-ref">
           <span className="t4160-lab-ref-tittel">Referansekortet:</span>
-          {k.felt.map((f, n) => (
-            <span key={n} className="t4160-chip" style={{ background: f.farge }}>{f.navn} {bitTekst(f)}</span>
-          ))}
+          {k.felt.map((f, n) => {
+            const s = rolleStil(f.navn);
+            return <span key={n} className="t4160-chip" style={{ background: s.bg, color: s.tekst, border: `1px solid ${s.c}` }}>{f.navn} {bitTekst(f)}</span>;
+          })}
         </div>
       )}
       {modus === "kode" && steg === 2 && (

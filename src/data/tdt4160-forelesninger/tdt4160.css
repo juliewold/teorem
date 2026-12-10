@@ -227,6 +227,7 @@
 
 /* ---- Forelesning 3, andre utgave: formater og minne (lec3-format.tsx, lec3-minne.tsx). Avrundede kort, fast plass til tekst, ingen overlapp. ---- */
 .fl-root .t4160-lab { margin: 14px 0 22px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.fl-root .t4160-lab.is-lett { margin: 10px 0 20px; padding: 0; border: 0; background: none; }
 .fl-root .t4160-lab-velger { display: grid; gap: 10px; margin-bottom: 14px; }
 .fl-root .t4160-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg); justify-self: start; }
 .fl-root .t4160-seg button { border: 0; border-radius: 999px; padding: 8px 14px; background: transparent; color: var(--fg); font-weight: 600; font-size: 0.92rem; cursor: pointer; }
@@ -238,7 +239,9 @@
 .fl-root .t4160-lab-teller { font-size: 0.82rem; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
 .fl-root .t4160-lab-tittel { margin: 0; font-size: 1.15rem; }
 .fl-root .t4160-lab-tekst { margin: 6px 0 14px; font-size: 1rem; line-height: 1.5; max-width: 62ch; }
-.fl-root .t4160-lab-figur { border-radius: 14px; background: var(--bg); padding: 12px; min-height: 60px; }
+.fl-root .t4160-lab-figur { overflow-x: auto; min-height: 60px; }
+.fl-root .t4160-add-fig { display: block; width: 100%; max-width: 760px; min-width: 600px; height: auto; margin: 0 auto; }
+.fl-root .t4160-lab-verdier { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
 .fl-root .t4160-lab-liten { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .fl-root .t4160-lab-ref { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
 .fl-root .t4160-lab-ref-tittel { font-weight: 700; color: var(--muted); font-size: 0.9rem; }
@@ -265,3 +268,4 @@
 .fl-root .t4160-bitfig { min-width: 600px; }
 .fl-root .t4160-minnefig { overflow-x: auto; }
 .fl-root .t4160-minnefig svg { min-width: 600px; }
+
