@@ -121,22 +121,6 @@ export function FigurPrefiks() {
   );
 }
 
-// 3. Applikasjon, systemprogramvare og maskinvare
-export function FigurLag() {
-  return (
-    <Figure id="l1-lag" label="Tre lag: applikasjonsprogramvare øverst, systemprogramvare i midten og maskinvare nederst." width={640} height={270}>
-      <Box x={150} y={16} w={400} h={60} title="Applikasjonsprogramvare" sub="for eksempel nettleser, tekstbehandling, spill" />
-      <Box x={150} y={106} w={400} h={60} title="Systemprogramvare" sub="operativsystemet og kompilatoren" farge={rollefarge(ROLLE_FOR.instruksjon)} />
-      <Box x={150} y={196} w={400} h={58} title="Maskinvare" sub="prosessor, minne, inndata og utdata" />
-      <Pil id="l1-lag" x1={350} y1={78} x2={350} y2={104} />
-      <Pil id="l1-lag" x1={350} y1={168} x2={350} y2={194} />
-      <text x={135} y={52} textAnchor="end" style={{ fill: MUTED }} fontSize={12}>det du bruker</text>
-      <text x={135} y={142} textAnchor="end" style={{ fill: MUTED }} fontSize={12}>mellomledd</text>
-      <text x={135} y={230} textAnchor="end" style={{ fill: MUTED }} fontSize={12}>fysisk</text>
-    </Figure>
-  );
-}
-
 // 4. De fem hovedkomponentene
 export function FigurFemKomponenter() {
   return (
@@ -215,6 +199,144 @@ export function FigurProduksjon() {
       {rad2.map((t, i) => <Box key={t} x={470 - i * 150} y={130} w={120} h={56} title={t} farge={i === 0 ? rollefarge(ROLLE_FOR.mål) : NORMAL} />)}
       {[0, 1, 2].map(i => <Pil key={"b" + i} id="l1-prod" x1={470 - i * 150} y1={158} x2={444 - i * 150} y2={158} />)}
       <text x={20} y={214} style={{ fill: MUTED }} fontSize={12}>Forenklet tegning av hovedtrinnene. Den viser ikke alle steg.</text>
+    </Figure>
+  );
+}
+
+// Tekst i figurene. Fargen settes som inline stil, slik at den vinner over den delte regelen for SVG-tekst.
+function Tx({ x, y, fill = INK, size = 13, bold = false, anchor = "start", mono = false, children }: { x: number; y: number; fill?: string; size?: number; bold?: boolean; anchor?: "start" | "middle" | "end"; mono?: boolean; children: ReactNode }) {
+  return (
+    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 650 : 400} fontFamily={mono ? "ui-monospace, monospace" : undefined} style={{ fill }}>
+      {children}
+    </text>
+  );
+}
+
+// Fire nivåer fra høynivåspråk til maskinvare. Hvert nivå bruker nivået under gjennom et grensesnitt.
+export function FigurAbstraksjon() {
+  const nivaa = [
+    { navn: "Høynivåspråk", eks: "c = a + b;", farge: NORMAL, grense: "kompilatoren oversetter" },
+    { navn: "Assembly", eks: "add x11, x13, x14", farge: rollefarge(ROLLE_FOR.instruksjon), grense: "assembleren oversetter" },
+    { navn: "Maskinkode", eks: "0000000 01110 01101 000 01011 0110011", farge: NORMAL, grense: "instruksjonssettet (ISA) er grensesnittet" },
+    { navn: "Maskinvare", eks: "registre, ALU og logiske porter", farge: NORMAL, grense: "" },
+  ];
+  const rad = 56;
+  const steg = 84;
+  return (
+    <Figure id="l1-abs" label="Fire nivåer fra høynivåspråk til maskinvare. Hvert nivå bruker nivået under gjennom et grensesnitt." width={640} height={360}>
+      {nivaa.map((n, i) => {
+        const y = 16 + i * steg;
+        return (
+          <g key={n.navn}>
+            <Box x={20} y={y} w={150} h={rad} title={n.navn} farge={n.farge} />
+            <rect x={190} y={y} width={430} height={rad} rx={10} fill={PANEL} stroke={LINE} strokeWidth={1.2} />
+            <Tx x={206} y={y + rad / 2 + 5} mono size={14}>{n.eks}</Tx>
+            {i < nivaa.length - 1 && (
+              <g>
+                <Pil id="l1-abs" x1={95} y1={y + rad + 3} x2={95} y2={y + steg - 3} />
+                <Tx x={110} y={y + rad + 19} fill={MUTED} size={12}>{n.grense}</Tx>
+              </g>
+            )}
+          </g>
+        );
+      })}
+      <Tx x={20} y={352} fill={MUTED} size={12}>Programmereren skjer øverst. Maskinvaren bruker bare bitmønsteret nederst.</Tx>
+    </Figure>
+  );
+}
+
+// En celle med ett bit. Et bit som er 1 får verdi-fargen, og et bit som er 0 er nedtonet.
+function Celle({ x, y, v, w = 30, h = 34 }: { x: number; y: number; v: 0 | 1; w?: number; h?: number }) {
+  const f = v === 1 ? rollefarge(ROLLE_FOR.verdi) : { bg: PANEL, tekst: MUTED, c: LINE };
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={6} fill={f.bg} stroke={f.c} strokeWidth={1.4} />
+      <Tx x={x + w / 2} y={y + h / 2 + 5} fill={f.tekst} anchor="middle" mono bold size={15}>{v}</Tx>
+    </g>
+  );
+}
+
+// Størrelser: ett bit, en byte med åtte bit, og et ord med fire byte.
+export function FigurBitByteOrd() {
+  const byte: Array<0 | 1> = [1, 0, 1, 1, 0, 0, 1, 0];
+  return (
+    <Figure id="l1-bit" label="Ett bit er ett siffer. En byte er åtte bit, og et 32-bit ord er fire byte." width={640} height={290}>
+      <Celle x={40} y={24} v={1} />
+      <Tx x={88} y={46} size={14} bold>1 bit</Tx>
+      <Tx x={150} y={46} fill={MUTED} size={13}>ett siffer, 0 eller 1</Tx>
+
+      {byte.map((v, i) => <Celle key={i} x={40 + i * 66} y={92} v={v} w={56} h={40} />)}
+      <Tx x={40} y={156} size={14} bold>1 byte = 8 bit</Tx>
+      <Tx x={190} y={156} fill={MUTED} size={13}>her er verdien 1011 0010</Tx>
+
+      {[0, 1, 2, 3].map(i => (
+        <g key={i}>
+          <rect x={40 + i * 150} y={200} width={140} height={40} rx={8} fill={PANEL} stroke={LINE} strokeWidth={1.4} />
+          <Tx x={110 + i * 150} y={225} anchor="middle" size={13}>byte {i}</Tx>
+        </g>
+      ))}
+      <Tx x={40} y={266} size={14} bold>1 ord = 4 byte = 32 bit</Tx>
+      <Tx x={40} y={284} fill={MUTED} size={12}>Adressen til neste ord er fire høyere, fordi hver byte har sin egen adresse.</Tx>
+    </Figure>
+  );
+}
+
+// Minnehierarkiet som en pyramide. Det som brukes mest, ligger øverst.
+export function FigurMinneHierarki() {
+  const nivaa = [
+    { navn: "Registre", eks: "få, og raskest", farge: rollefarge(ROLLE_FOR.mål) },
+    { navn: "Hurtigbuffer", eks: "større, men litt tregere", farge: rollefarge(ROLLE_FOR.kilde) },
+    { navn: "Hovedminne", eks: "mye større, og tregere", farge: rollefarge(ROLLE_FOR.minne) },
+    { navn: "Harddisk eller SSD", eks: "svært stor, og tregest", farge: NORMAL },
+  ];
+  return (
+    <Figure id="l1-hier" label="Minnehierarkiet: registre er raskest og minst, og harddisk er størst og tregest." width={640} height={300}>
+      {nivaa.map((n, i) => {
+        const bredde = 140 + i * 100;
+        const x = 260 - bredde / 2;
+        const y = 16 + i * 66;
+        return (
+          <g key={n.navn}>
+            <rect x={x} y={y} width={bredde} height={56} rx={10} fill={n.farge.bg} stroke={n.farge.c} strokeWidth={1.5} />
+            <Tx x={260} y={y + 32} fill={n.farge.tekst} anchor="middle" bold size={14}>{n.navn}</Tx>
+            <Tx x={500} y={y + 32} fill={INK} size={13}>{n.eks}</Tx>
+          </g>
+        );
+      })}
+      <Tx x={20} y={292} fill={MUTED} size={12}>Ideen: det vanlige tilfellet skal treffe i det øverste nivået, slik at sjelden trengte data kan ligge lenger ned.</Tx>
+    </Figure>
+  );
+}
+
+// Ett steg i prosessoren. Programteller (PC) gir adressen, instruksjonen hentes fra minnet, og resultatet skrives tilbake.
+export function FigurInstruksjonssyklus() {
+  const steg = [
+    { navn: "PC", sub: "adressen", farge: rollefarge(ROLLE_FOR.tilstand) },
+    { navn: "Minne", sub: "hent instruksjon", farge: rollefarge(ROLLE_FOR.minne) },
+    { navn: "Kontroll", sub: "velg signaler", farge: rollefarge(ROLLE_FOR.instruksjon) },
+    { navn: "Datasti", sub: "regn ut", farge: rollefarge(ROLLE_FOR.valg) },
+    { navn: "Skriv", sub: "lagre resultatet", farge: rollefarge(ROLLE_FOR.mål) },
+  ];
+  const w = 104;
+  const gap = 22;
+  const y = 64;
+  const h = 70;
+  return (
+    <Figure id="l1-syklus" label="En instruksjon går gjennom PC, minne, kontroll, datasti og skriving. Så øker PC for neste instruksjon." width={640} height={250}>
+      <Tx x={20} y={28} bold size={14}>Ett steg i prosessoren</Tx>
+      {steg.map((s, i) => {
+        const x = 16 + i * (w + gap);
+        return (
+          <g key={s.navn}>
+            <rect x={x} y={y} width={w} height={h} rx={10} fill={s.farge.bg} stroke={s.farge.c} strokeWidth={1.5} />
+            <Tx x={x + w / 2} y={y + 30} fill={s.farge.tekst} anchor="middle" bold size={14}>{s.navn}</Tx>
+            <Tx x={x + w / 2} y={y + 50} fill={s.farge.tekst} anchor="middle" size={11}>{s.sub}</Tx>
+          </g>
+        );
+      })}
+      <path d={`M ${16 + 4 * (w + gap) + w / 2} ${y + h} Q 320 ${y + h + 110} ${16 + w / 2} ${y + h}`} fill="none" stroke={MUTED} strokeWidth={1.8} />
+      <Tx x={320} y={y + h + 74} anchor="middle" fill={MUTED} size={13}>PC øker, og neste instruksjon hentes</Tx>
+      <Tx x={20} y={246} fill={MUTED} size={12}>Instruksjoner og data ligger i samme minne. Prosessoren ser bare tall.</Tx>
     </Figure>
   );
 }

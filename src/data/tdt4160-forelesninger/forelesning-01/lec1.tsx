@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
-import { FigurEffektskala, FigurFemKomponenter, FigurInnUt, FigurLag, FigurLagretProgram, FigurPrefiks, FigurProduksjon, FigurTransistor } from "./lec1-figurer";
+import { FigurAbstraksjon, FigurBitByteOrd, FigurEffektskala, FigurFemKomponenter, FigurInnUt, FigurInstruksjonssyklus, FigurLagretProgram, FigurMinneHierarki, FigurPrefiks, FigurProduksjon, FigurTransistor } from "./lec1-figurer";
 
 // Forelesning 1 (lysark: tdt4160-f1-intro.pdf). Tema 1.1 følger kapittel 1.1–1.2 og tema 1.2 følger kapittel 1.3–1.5.
 // Hvert tema har samme rekkefølge: hva du skal kunne, enkel forklaring, visuelt, metode, eksamen, prøv selv, oppsummering.
@@ -165,10 +165,16 @@ export function Tema11() {
             <tr><td>Pålitelighet gjennom redundans</td><td>Ha reserve, så systemet virker selv om en del feiler</td><td>sikkerhetskopi, flere disker</td></tr>
           </tbody>
         </table>
+        <Figur tekst="Figur 3: Minnehierarkiet. Registre er raskest og minst, og harddisk er størst og tregest.">
+          <FigurMinneHierarki />
+        </Figur>
       </section>
 
       <section>
         <h3>Visuelt og interaktivt</h3>
+        <Figur tekst="Figur 4: Ett bit, en byte med åtte bit, og et 32-bit ord med fire byte.">
+          <FigurBitByteOrd />
+        </Figur>
         <p>Det finnes to prefikssystemer. Forskjellen er viktig, fordi de to gir ulike tall for samme navn.</p>
         <ul>
           <li><strong>Desimal</strong> (10-er-potenser): <strong>KB, MB, GB, TB</strong>. Eksempel: 1 GB = 10<sup>9</sup> byte.</li>
@@ -183,7 +189,7 @@ export function Tema11() {
             <tr><td>TB</td><td>10<sup>12</sup></td><td>TiB</td><td>2<sup>40</sup></td><td>10 %</td></tr>
           </tbody>
         </table>
-        <Figur tekst="Figur 3: 1 GB og 1 GiB. Den binære enheten er større, og forskjellen er 7,4 % for GB og GiB.">
+        <Figur tekst="Figur 5: 1 GB og 1 GiB. Den binære enheten er større, og forskjellen er 7,4 % for GB og GiB.">
           <FigurPrefiks />
         </Figur>
         <p>Skriv inn en størrelse og se hva den blir i byte og i de andre enhetene:</p>
@@ -337,19 +343,22 @@ export function Tema12() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 4: Tre lag. Programmene du bruker er øverst, og maskinvaren er nederst.">
-          <FigurLag />
+        <Figur tekst="Figur 6: Fire nivåer fra høynivåspråk til maskinvare. Hvert grensesnitt er stiplet i tankene: nivået over bruker nivået under gjennom det.">
+          <FigurAbstraksjon />
         </Figur>
-        <Figur tekst="Figur 5: Kontrollenhet og datasti er inne i prosessoren. Prosessoren er koblet til minne, og til inndata og utdata.">
+        <Figur tekst="Figur 7: Kontrollenhet og datasti er inne i prosessoren. Prosessoren er koblet til minne, og til inndata og utdata.">
           <FigurFemKomponenter />
         </Figur>
-        <Figur tekst="Figur 6: Fire minneceller. De to første er instruksjoner, og de to siste er data.">
+        <Figur tekst="Figur 8: Fire minneceller. De to første er instruksjoner, og de to siste er data.">
           <FigurLagretProgram />
         </Figur>
-        <Figur tekst="Figur 7: En bryter som er av, og en bryter som er på.">
+        <Figur tekst="Figur 9: Ett steg i prosessoren. PC gir adressen, instruksjonen hentes fra minnet, og resultatet skrives tilbake. Så øker PC.">
+          <FigurInstruksjonssyklus />
+        </Figur>
+        <Figur tekst="Figur 10: En bryter som er av, og en bryter som er på.">
           <FigurTransistor />
         </Figur>
-        <Figur tekst="Figur 8: Forenklet tegning av hovedtrinnene i produksjonen. Den viser ikke alle steg.">
+        <Figur tekst="Figur 11: Forenklet tegning av hovedtrinnene i produksjonen. Den viser ikke alle steg.">
           <FigurProduksjon />
         </Figur>
       </section>
