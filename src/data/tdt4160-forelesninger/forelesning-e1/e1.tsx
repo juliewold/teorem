@@ -665,7 +665,7 @@ export function TemaBoolsk() {
             <tr><td>Lage sum av produkter fra en sannhetstabell</td><td><KunnskapsTag type="maa" /></td><td>Metoden må du kunne uten hjelp.</td></tr>
             <tr><td>Lage sannhetstabell fra et sum av produkter-uttrykk</td><td><KunnskapsTag type="maa" /></td><td>Den andre veien i samme oversettelse.</td></tr>
             <tr><td>Tegne kretsen fra et uttrykk</td><td><KunnskapsTag type="grunn" /></td><td>Du må forstå sammenhengen mellom uttrykk og krets.</td></tr>
-            <tr><td>Forenkle uttrykk med boolsk algebra</td><td><KunnskapsTag type="grunn" /></td><td>Nevnes i lysarkene, men er ikke et eget mål i læringsutbyttet.</td></tr>
+            <tr><td>Forenkle uttrykk med boolsk algebra</td><td><KunnskapsTag type="grunn" /></td><td>Ikke et eget mål i læringsutbyttet.</td></tr>
           </tbody>
         </table>
       </section>
@@ -785,7 +785,7 @@ export function TemaBusser() {
         </p>
         <p>
           <strong>Dekoder</strong> gjør et binært tall om til ett valgt signal. Med to inngangsbit er det fire utganger, og utgangen med samme nummer
-          som tallet på inngangen er 1. Inngangen 10 gir utgang 2. Lysarkene nevner også encoder, som gjør det motsatte.
+          som tallet på inngangen er 1. Inngangen 10 gir utgang 2. En encoder gjør det motsatte.
         </p>
         <p>
           <strong>Buss</strong> er et signal med flere bit. A[4-0] er fem bit, der A[4] er den mest signifikante. Bit nummer 2 er den tredje fra høyre.
@@ -949,7 +949,7 @@ export function OversiktE1() {
 
       <h3>Pensum</h3>
       <p>
-        Pensum er Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Tema 2.2 er kapittel 2.4 (også oppgitt i lysarkene).
+        Pensum er Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Tema 2.2 er kapittel 2.4.
         Tema 3.2 er vedlegg A: kapittel A-1 til A-3, A.5, A.7, A.8, A.10 og A.11.
       </p>
     </div>

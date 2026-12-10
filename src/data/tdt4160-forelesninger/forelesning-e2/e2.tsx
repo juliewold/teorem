@@ -171,7 +171,7 @@ function DVippeKalkulator() {
         <FigurDVippe flanke={flanke} C={vis(klokke)} D={vis(dHist)} Q={vis(qAlle)} />
       </Figur>
       <p>
-        Q er {q}. Endre D mellom flankene og se at Q ikke endrer seg før neste {flanke} flanke. Lysark 12 bruker synkende flanke, og lysark 13 stigende.
+        Q er {q}. Endre D mellom flankene og se at Q ikke endrer seg før neste {flanke} flanke. Synkende og stigende flanke gir samme prinsipp.
         Begge er gyldige, og valget bestemmer når Q endrer seg.
       </p>
     </div>
@@ -683,7 +683,7 @@ export function TemaTilstand() {
           kilde="D22 oppgave 2: to positivt flankestyrte vipper, og out etter A–H"
           sporsmal="Skriv tilstanden til out for hver av bokstavene A–H, og hvor mange unike tilstander kretsen går gjennom."
           gitt={["Input per flanke, som et tidsdiagram", "Startverdi 0 for begge vippene"]}
-          ref={["Positivt flankestyrte vipper"]}
+          paaKortet={["Positivt flankestyrte vipper"]}
           kunne={["Lese kretsen fra vippene til utgangen", "Finne Q1 og Q2 etter hver flanke"]}
           steg={
             <EksamenSteg>
@@ -773,8 +773,8 @@ export function OversiktE2() {
 
       <Boks tittel="Kilder og avvik" variant="pensum">
         <ul>
-          <li>Lysarkene for ekstraforelesning 2 bruker synkende flanke for D-vippen på lysark 12, og stigende på lysark 13. Begge gir samme prinsipp, og simuleringen lar deg velge.</li>
-          <li>Eksamenskretsen i D22 oppgave 2 er tegnet av oss etter figuren i oppgaven. Verdiene er kontrollert mot løsningsforslaget.</li>
+          <li>D-vippen kan trigges av synkende eller stigende flanke. Begge gir samme prinsipp, og simuleringen lar deg velge.</li>
+          <li>Kretsen i D22 oppgave 2 er tegnet etter figuren i oppgaven.</li>
         </ul>
       </Boks>
 

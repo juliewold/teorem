@@ -456,10 +456,10 @@ export function Tema14() {
       <section>
         <h3>Enkel forklaring</h3>
         <h4>Hvorfor flere kjerner?</h4>
-        <p>Lysarkene viser at ytelsesforbedringen tidligere kom fra parallellitet mellom instruksjoner. Nå kommer den først og fremst fra parallellitet mellom tråder og programmer. Derfor har nesten alle prosessorer flere kjerner.</p>
+        <p>Ytelsesforbedringen kom tidligere først og fremst fra parallellitet mellom instruksjoner. Nå kommer den først og fremst fra parallellitet mellom tråder og programmer. Derfor har nesten alle prosessorer flere kjerner.</p>
 
         <h4>Amdahls lov</h4>
-        <p>Gevinsten av en optimalisering er begrenset av den delen du ikke optimaliserer. Lysarkene oppsummerer det som: «make the common case fast». Det betyr at du må måle først, og så optimalisere det som tar mest tid.</p>
+        <p>Gevinsten av en optimalisering er begrenset av den delen du ikke optimaliserer. Prinsippet kalles «make the common case fast». Det betyr at du må måle først, og så optimalisere det som tar mest tid.</p>
         <p>Den nye kjøretiden er den delen som ikke forbedres, pluss den delen som forbedres delt på forbedringsfaktoren:</p>
         <p><strong>ny tid = T · (1 − f) + T · f / s</strong></p>
         <p>Speedup er den gamle tiden delt på den nye: <strong>speedup = T / ny tid = 1 / ((1 − f) + f / s)</strong>.</p>
@@ -473,7 +473,7 @@ export function Tema14() {
         <Figur tekst="Figur 8: Tidslinjer før og etter forbedringen. Bare multiplikasjonen er forbedret, og den blir to ganger raskere.">
           <FigurAmdahlTidslinje />
         </Figur>
-        <Figur tekst="Figur 9: Quizen om Amdahls lov fra lysarkene. Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
+        <Figur tekst="Figur 9: Et eksempel på Amdahls lov. Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
           <FigurAmdahl />
         </Figur>
         <p>Regnet ut fra quizen (totalt 100 s): multiplikasjonen 2 ganger raskere gir 90 s, altså 100 / 90 − 1 = 11 % forbedring. Addisjonen 2 ganger raskere gir 85 s, altså 18 % forbedring. Fjerner du lesingen av inndata, blir det 99 s, altså 1 % forbedring.</p>
@@ -583,7 +583,7 @@ export function Tema21() {
         </table>
         <Boks tittel="Delvis dekket i denne forelesningen" variant="tips">
           <ul>
-            <li><strong>Designprinsipp 3</strong> er ikke i denne forelesningen. Det står i forelesning 3, lysark 8.</li>
+            <li><strong>Designprinsipp 3</strong> er ikke i denne forelesningen. Det står i forelesning 3.</li>
             <li><strong>Oversettelse fra assembly til maskinkode, instruksjonsformater, og minne og kontrollflyt</strong> fullføres i forelesning 3.</li>
           </ul>
         </Boks>
@@ -607,7 +607,7 @@ export function Tema21() {
         <p>Det er få registre, x0 til x31, og hvert er 32 bit. Konstanter kan stå i instruksjonen som en <strong>immediate</strong>, for eksempel i <code>addi</code>.</p>
 
         <h4>Designprinsipp 3: gode løsninger krever gode kompromiss</h4>
-        <p>Dette prinsippet står i forelesning 3, lysark 8. R-type-instruksjoner har ikke plass til konstanter, men konstanter er vanlige. Løsningen er flere instruksjonsformater, som holdes så like som mulig, slik at maskinen kan dekode dem enkelt.</p>
+        <p>Dette prinsippet står i forelesning 3. R-type-instruksjoner har ikke plass til konstanter, men konstanter er vanlige. Løsningen er flere instruksjonsformater, som holdes så like som mulig, slik at maskinen kan dekode dem enkelt.</p>
 
         <h4>Registre og minne</h4>
         <p>Operandene ligger i registre. Minnet er byte-adresserbart, og et 32-bit ord er fire byte. Neste ord ligger fire adresser lenger fram.</p>
@@ -699,7 +699,7 @@ export function Tema21() {
         <Boks tittel="Avvik i eksamenstabellene: sub" variant="tips">
           <p>Tabellene i K25, K26 og D25 oppgir funct7 = 0110000 for <code>sub</code>. Den offisielle RISC-V-spesifikasjonen har 0100000 for <code>sub</code>, det samme som for <code>sra</code>. Lær 0100000. 0110000 er en feil i tabellen, og ikke en måte å kode <code>sub</code> på.</p>
           <p>Eksamen bruker tabellen i oppgaven. Ta avviket opp med faglærer før eksamen, slik at du vet hva som er forventet i besvarelsen.</p>
-          <p>K26-sensorveiledningen sier at opcode står på referansearket. Referansekortet i emnet har ikke opcode-verdier, så den påstanden stemmer ikke med kortet.</p>
+          <p>Sensorveiledningen for K26 sier at opcode står på referansekortet. Kortet har ikke opcode-verdier, så opcode må oppgis i oppgaven. Dette er et avvik fra sensorveiledningen.</p>
         </Boks>
       </section>
 
@@ -770,8 +770,8 @@ export function Tema22() {
             </tr>
           </tbody>
         </table>
-        <p className="t4160-merk">Delvis dekket i F2. Læringsutbyttedokumentet oppfører T2.2 også i ekstraforelesning 1 (E1). E1 repeterer punktene om heks, to’s komplement, fortegnsutvidelse og overflyt, og tar bitvis AND og OR.</p>
-        <p className="t4160-merk">E1-lysarkene oppgir kapittel 2.4 for tema 2.2. Pensumlisten i sensorveiledningen for D25 inkluderer kapittel 2.1–2.12.</p>
+        <p className="t4160-merk">Delvis dekket i F2. T2.2 er også med i ekstraforelesning 1 (E1). E1 repeterer punktene om heks, to’s komplement, fortegnsutvidelse og overflyt, og tar bitvis AND og OR.</p>
+        <p className="t4160-merk">Tema 2.2 følger kapittel 2.4 i pensum. Pensumlisten i sensorveiledningen for D25 inkluderer kapittel 2.1–2.12.</p>
       </section>
 
       <section>
@@ -965,7 +965,7 @@ export function OversiktF2() {
       <Boks tittel="Delvis dekket i F2" variant="tips">
         <ul>
           <li>T2.1: instruksjonsformater og hvorfor de er definert slik, oversettelse fra assembly til maskinkode, og lagring av instruksjoner i minnet med kontrollflyt står i forelesning 3.</li>
-          <li>Designprinsipp 3 står i forelesning 3, lysark 8.</li>
+          <li>Designprinsipp 3 står i forelesning 3.</li>
           <li>T2.2 er også oppført i ekstraforelesning 1 (E1). E1 repeterer punktene 1–4, og tar bitvis AND og OR i tema 2.</li>
         </ul>
       </Boks>
