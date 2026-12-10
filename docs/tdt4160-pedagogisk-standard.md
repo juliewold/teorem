@@ -73,22 +73,30 @@ skrevet i et annet).
 
 | Rolle | Farge | Brukes for |
 | --- | --- | --- |
-| opcode | `#5b4bd5` (fiolett) | Hvilken instruksjon, og mnemonic i kodevinduer |
-| funct3 | `#b35a00` (oransje) | Variant innen en gruppe |
-| funct7 | `#6d4c41` (brun) | Flere varianter (R-format) |
-| rd | `#0b6e70` (blågrønn) | Register som skrives |
-| rs1 | `#1e7a43` (grønn) | Første register som leses, og basisadresse i lw og sw |
-| rs2 | `#a3134b` (rosa) | Andre register som leses, og verdien som lagres i sw |
-| imm | `#1565c0` (blå) | Konstant eller offset |
-| PC | `#ffd54f` (gul, mørk tekst) | Adressen til instruksjonen som kjøres, og hopp |
-| minne | `#455a64` (skiferblå) | Adresser og verdier i minnet |
+Tabellen viser kantfargen (`c` i `F3_FARGER`), som brukes for piler og kanter. Pastellbakgrunnen
+og teksten for rollen hentes med `brikkeStil`.
 
-Fargene er valgt slik at hvit tekst har minst 4,5:1 kontrast. Gul har mørk tekst.
+| Rolle | Kantfarge (`c`) | Brukes for |
+| --- | --- | --- |
+| opcode | `#7c3aed` (fiolett) | Hvilken instruksjon, og mnemonic i kodevinduer |
+| funct3 | `#c2410c` (oransje) | Variant innen en gruppe |
+| funct7 | `#92400e` (brun) | Flere varianter (R-format) |
+| rd | `#0f766e` (blågrønn) | Register som skrives |
+| rs1 | `#15803d` (grønn) | Første register som leses, og basisadresse i lw og sw |
+| rs2 | `#be185d` (rosa) | Andre register som leses, og verdien som lagres i sw |
+| imm | `#2563eb` (blå) | Konstant eller offset |
+| pc | `#b45309` (amber) | Adressen til instruksjonen som kjøres, og hopp |
+| minne | `#526277` (skiferblå) | Adresser og verdier i minnet |
+
+Tekst på pastellbakgrunnen har minst 4,5:1 kontrast for alle rollene (WCAG AA for vanlig tekst).
+Kantfargene har minst 4,4:1 mot bakgrunnen. Dette er beregnet fra verdiene i `F3_FARGER`, og er ikke
+testet automatisk.
 I stakkfiguren får ra og s0 fargen for sin rolle i hvert steg: rosa når de lagres (rs2),
 og grønnblå når de hentes (rd). Verktøy i oppstart har kontur uten farge, og filer har grå flate.
 
-Kontroll: `FELT_FARGE` og `PC_FARGE` i `forelesning-03/riscv.ts` er definisjonene.
-Testen `hver rolle har en fast farge` i `tests/tdt4160-forelesning-3.test.mjs` sjekker kontrasten.
+Kontroll: `F3_FARGER` i `forelesning-03/lec3-farger.ts` er definisjonene. `FELT_FARGE` og `PC_FARGE` i
+`forelesning-03/riscv.ts` peker på pastellbakgrunnene. Testen `hver rolle har en fast farge` i
+`tests/tdt4160-forelesning-3.test.mjs` sjekker at variablene peker riktig, ikke kontrasten.
 
 ### Aktive og inaktive elementer
 

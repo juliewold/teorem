@@ -1,0 +1,132 @@
+import { type ReactNode } from "react";
+import { KunnskapsTag } from "../shared/innhold";
+import { Legende } from "../forelesning-03/lec3-figurer";
+import { DatastiLab } from "./lec4-datasti";
+import { KomponentGalleri, KomponentKobling } from "./lec4-komponenter";
+import { EksamenD24Kontroll, EksamenD24Pc, EksamenD24Utvid, EksamenD25Utvidelse, EksamenK25Kontroll, EksamenK26Identifiser, EksamenK26Sw, SubMerknad } from "./lec4-eksamen";
+
+// Forelesning 4: enkeltsykelprosessor. Eksamen styrer innholdet. Datastien er hovedpunktet, og den vises steg for steg.
+// Fargeregelen er den samme som i forelesning 3 (docs/tdt4160-pedagogisk-standard.md).
+
+function Mal({ children }: { children: ReactNode }) {
+  return <div className="t4160-mal-rad">{children}</div>;
+}
+
+const TRINN = [
+  "Les eksamensoppgaven og finn hvilket signal eller hvilken komponent den spør om",
+  "Følg instruksjonen gjennom datastien i simuleringen, steg for steg",
+  "Se hvilke kontrollsignaler som blir 1, 0 eller X, og hvorfor",
+  "Løs den tilsvarende oppgaven selv før du åpner forslaget til svar",
+];
+
+// ---- Tema 4.1: komponentene ----
+
+export function Tema41() {
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">Datastien er satt sammen av åtte komponenter. Her er hver av dem, med verdier fra eksemplet add x3, x1, x2 der det går an.</p>
+      <Mal>
+        <KunnskapsTag type="maa" /> <span>Hva hver komponent gjør, og hvilke verdier den tar og gir</span>
+      </Mal>
+      <Legende />
+      <KomponentGalleri />
+      <h3>Hvordan komponentene henger sammen</h3>
+      <KomponentKobling />
+    </div>
+  );
+}
+
+// ---- Tema 4.2: datastien steg for steg ----
+
+export function Tema42() {
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">Velg en instruksjon, og gå gjennom den steg for steg. Aktive komponenter og ledninger har rollefargen sin, og det inaktive er nedtonet.</p>
+      <Mal>
+        <KunnskapsTag type="maa" /> <span>Datastien, og hva hvert steg gjør</span>
+        <KunnskapsTag type="slaa" /> <span>Kontrollsignalene, slik de står i figur 4.22</span>
+      </Mal>
+      <DatastiLab />
+      <h3>Slik ser du resten</h3>
+      <p>
+        De sju stegene er de samme for alle instruksjonene. Det som endrer seg er hvilke komponenter som er aktive, og hvilke kontrollsignaler som er 1.
+        lw bruker minnet, sw skriver til minnet, beq bruker Zero og PCSrc, og add, sub, and og or bruker bare ALUen og registerfila.
+      </p>
+    </div>
+  );
+}
+
+// ---- Tema 4.3: kontrollenheten ----
+
+export { Tema43 } from "./lec4-kontroll";
+
+// ---- Tema 4.4: eksamensoppgaver og utvidelse ----
+
+export function Tema44() {
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">Eksamensoppgavene i denne forelesningen gjelder kontrollsignaler, PC og utvidelser av prosessoren. Løs dem selv før du åpner forslaget til svar.</p>
+      <Mal>
+        <KunnskapsTag type="maa" /> <span>Sette opp kontrollordet og forklare hvordan instruksjonen utføres</span>
+        <KunnskapsTag type="slaa" /> <span>Figuren og ALU control-tabellen i oppgaven</span>
+      </Mal>
+
+      <h3>1. Kontrollsignaler</h3>
+      <EksamenK26Sw />
+      <EksamenK26Identifiser />
+      <EksamenK25Kontroll />
+      <EksamenD24Kontroll />
+
+      <h3>2. Å følge en instruksjon gjennom datastien</h3>
+      <EksamenD24Pc />
+
+      <h3>3. Utvidelser av prosessoren</h3>
+      <EksamenD25Utvidelse />
+      <EksamenD24Utvid />
+      <div className="t4160-kort-rad">
+        <div className="t4160-kort">
+          <strong>Slik utvider du prosessoren</strong>
+          <ol className="t4160-eksamen-stegliste">
+            <li>Finn hvilken type den nye instruksjonen er, og sett kontrollordet slik som for den typen.</li>
+            <li>Om ALUen mangler operasjonen, legg den til i ALUen og i ALU control.</li>
+            <li>Om data må gå en ny vei, legg til en multiplekser.</li>
+            <li>Om minnet må gjøre noe nytt, endre minneenheten.</li>
+          </ol>
+        </div>
+      </div>
+
+      <SubMerknad />
+    </div>
+  );
+}
+
+export function OversiktF4() {
+  return (
+    <div className="t4160-tema t4160-visuell">
+      <p className="t4160-ingress">
+        Denne forelesningen viser hvordan en enkeltsykelprosessor utfører én instruksjon på én klokkesyklus. Du får se komponentene enkeltvis, deretter datastien steg for steg, og til slutt kontrollenheten og eksamensoppgavene.
+      </p>
+
+      <h3>Fargeregelen</h3>
+      <p>Samme rolle har samme farge i hele faget, også i datastien. Verdien som kommer ut av registerfila er rs1-farge, og verdien som skrives tilbake er rd-farge.</p>
+      <Legende />
+
+      <h3>Slik bruker du forelesningen</h3>
+      <ol className="t4160-kjede-vertikal">
+        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
+      </ol>
+
+      <h3>Læringsmål og eksamen</h3>
+      <table className="t4160-tabell">
+        <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
+        <tbody>
+          <tr><td>T3.1 Datasti og kontrollenhet</td><td>Tema 4.1 og 4.2</td><td>K26 2.2, D24 2.3</td></tr>
+          <tr><td>T3.1 Mikroarkitekturen (figur 4.21)</td><td>Tema 4.2</td><td>D24 2.3</td></tr>
+          <tr><td>T3.1 Kontrollord og «don’t care»</td><td>Tema 4.3 og 4.4</td><td>K26 2.1, K25 2.1, 2.3, 2.5, D24 2.1</td></tr>
+          <tr><td>T3.1 Instruksjonstype fra kontrollord</td><td>Tema 4.3 og 4.4</td><td>K26 2.3</td></tr>
+        </tbody>
+      </table>
+      <p className="t4160-merk">Utvidelse av prosessoren (D25 2.1 og 2.3, D24 2.4) står ikke som eget læringsmål i T3.1, men er tatt med fordi eksamen spør om det.</p>
+    </div>
+  );
+}
