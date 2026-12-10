@@ -323,3 +323,152 @@ test("tid per instruksjon: enkeltsyklus 638 ps mot flersykel 820 ps for lærebok
   assert.ok(Math.abs(enkelt - 638) < 1e-9, `enkelt=${enkelt}`);
   assert.ok(Math.abs(flersykel - 820) < 1e-9, `flersykel=${flersykel}`);
 });
+
+// ---- Forenklet 8-bit-format (lysark 9–10) ----
+
+test("8-bit-formatet: fortegn, eksponent og fraksjon gir verdien (−1)^s · 0,fff · 2^E", () => {
+  assert.equal(fp.toyVerdi(fp.toyFraBits(0b0_1000_100)), 128); // 0,5 · 2^8
+  assert.equal(fp.toyVerdi(fp.toyFraBits(0b0_0000_001)), 0.125); // 0,125 · 2^0
+  assert.equal(fp.toyVerdi(fp.toyFraBits(0b1_0000_100)), -0.5); // negativt fortegn
+  assert.equal(fp.toyVerdi(fp.toyFraBits(0)), 0);
+});
+
+test("8-bit-formatet: lysark 9 gir 2^E for eksponent 0000, 1000 og 1111, og fraksjon 001, 100 og 111", () => {
+  // Med fraksjon 100 (0,5) er verdien 0,5 · 2^E, så 2^E = 2 · verdien.
+  for (const [E, forventet] of [[0, 1], [8, 256], [15, 32768]]) {
+    const v = fp.toyVerdi({ s: 0, eksp: E, frac: 4 });
+    assert.equal(2 * v, forventet, `2^${E}`);
+  }
+  assert.equal(fp.toyVerdi({ s: 0, eksp: 0, frac: 1 }), 0.125);
+  assert.equal(fp.toyVerdi({ s: 0, eksp: 0, frac: 4 }), 0.5);
+  assert.equal(fp.toyVerdi({ s: 0, eksp: 0, frac: 7 }), 0.875);
+});
+
+test("8-bit-formatet: største verdi er 0,875 · 2^15 = 28672, og minste positive er 0,125", () => {
+  assert.equal(fp.TOY_MAKS, 28672);
+  assert.equal(fp.TOY_MINST, 0.125);
+});
+
+test("8-bit-formatet: alle bit-mønstre kan gjøres om til verdier, og eksakte verdier rundes til seg selv", () => {
+  for (let bits = 0; bits < 256; bits++) {
+    const v = fp.toyVerdi(fp.toyFraBits(bits));
+    const u = fp.toyTilFlyttall(v);
+    // −0 og 0 er samme tall her, så vi sammenligner med === og ikke Object.is.
+    assert.ok(u.verdi === v, `bits ${bits}`);
+    assert.equal(u.eksakt, true, `bits ${bits}`);
+  }
+});
+
+test("8-bit-formatet: 0,3 rundes til 0,25, fordi 0,25 er nærmere enn 0,375", () => {
+  const u = fp.toyTilFlyttall(0.3);
+  assert.equal(u.verdi, 0.25);
+  assert.equal(u.eksakt, false);
+  assert.equal(u.overflyt, false);
+  assert.equal(u.underflyt, false);
+});
+
+test("8-bit-formatet: underflyt og overflyt flagges", () => {
+  const under = fp.toyTilFlyttall(0.01);
+  assert.equal(under.verdi, 0);
+  assert.equal(under.underflyt, true);
+  const over = fp.toyTilFlyttall(40000);
+  assert.equal(over.verdi, 28672);
+  assert.equal(over.overflyt, true);
+});
+
+test("8-bit-formatet: presisjonen er avstanden til neste verdi, og 1 har neste verdi 1,25", () => {
+  assert.equal(fp.toyNeste(1), 0.25);
+  assert.equal(fp.toyNeste(28672), null);
+});
+
+test("8-bit-formatet: 0,5 har flere bit-mønstre, og den mest normaliserte skrivemåten velges", () => {
+  // 0,100 · 2^0, 0,010 · 2^1 og 0,001 · 2^2 er alle 0,5. Vi velger den med størst fraksjon.
+  assert.equal(fp.toyTilFlyttall(0.5).bits, 0b0_0000_100);
+  const distinkte = fp.toyPositive().map(p => p.verdi);
+  assert.equal(new Set(distinkte).size, distinkte.length);
+  assert.ok(distinkte.length < 112, `${distinkte.length} distinkte positive verdier`);
+  assert.deepEqual([...distinkte].sort((a, b) => a - b), distinkte);
+});
+
+// ---- Kontrollordet i alle ni tilstander (læreboken figur e4.5.12) ----
+
+function tilstanderMed(signal, verdi) {
+  return Object.keys(fp.TILSTANDER).map(Number).filter(t => String(fp.TILSTANDER[t].ord[signal]) === verdi).sort((a, b) => a - b);
+}
+
+test("læreboken figur e4.5.12: hvilke tilstander som setter hvert enkeltsignal", () => {
+  assert.deepEqual(tilstanderMed("PCWrite", "1"), [0]);
+  assert.deepEqual(tilstanderMed("MemRead", "1"), [0, 3]);
+  assert.deepEqual(tilstanderMed("IRWrite", "1"), [0]);
+  assert.deepEqual(tilstanderMed("MemWrite", "1"), [5]);
+  assert.deepEqual(tilstanderMed("RegWrite", "1"), [4, 7]);
+  assert.deepEqual(tilstanderMed("IorD", "1"), [3, 5]);
+  assert.deepEqual(tilstanderMed("MemToReg", "1"), [4]);
+  assert.deepEqual(tilstanderMed("MemToReg", "0"), [7]);
+  assert.deepEqual(tilstanderMed("RegDst", "1"), [7]);
+  assert.deepEqual(tilstanderMed("RegDst", "0"), [4]);
+  assert.deepEqual(tilstanderMed("PCWriteCond", "1"), [8]);
+});
+
+test("læreboken figur e4.5.12: ALU-signalene i hver tilstand", () => {
+  assert.deepEqual(tilstanderMed("ALUSrcA", "1"), [2, 6, 8]);
+  assert.deepEqual(tilstanderMed("ALUSrcB", "01"), [0]);
+  assert.deepEqual(tilstanderMed("ALUSrcB", "10"), [1, 2]);
+  assert.deepEqual(tilstanderMed("ALUSrcB", "00"), [6, 8]);
+  assert.deepEqual(tilstanderMed("ALUOp", "00"), [0, 1, 2]);
+  assert.deepEqual(tilstanderMed("ALUOp", "10"), [6]);
+  assert.deepEqual(tilstanderMed("ALUOp", "01"), [8]);
+});
+
+test("læreboken figur e4.5.12: PCSource i hver tilstand, med 01 for grenen i tilstand 8", () => {
+  assert.deepEqual(tilstanderMed("PCSource", "00"), [0]);
+  assert.deepEqual(tilstanderMed("PCSource", "01"), [8]);
+});
+
+test("K26 4.1 og D24 3: tilstandene 0, 1, 6 og 7 har signalene som eksamen spør etter", () => {
+  assert.equal(fp.TILSTANDER[0].ord.PCWrite, 1);
+  assert.equal(fp.TILSTANDER[0].ord.IRWrite, 1);
+  assert.equal(fp.TILSTANDER[3].ord.IorD, 1);
+  assert.equal(fp.TILSTANDER[6].ord.ALUSrcB, "00");
+  assert.equal(fp.TILSTANDER[7].ord.RegWrite, 1);
+});
+
+// ---- Registerverdiene per syklus ----
+
+test("forløpet følger tilstandene for hver instruksjonstype, og har én rad per syklus", () => {
+  for (const t of ["R", "lw", "sw", "beq"]) {
+    assert.deepEqual(fp.SPOR[t].steg.map(s => s.tilstand), fp.FORLOP[t], t);
+  }
+});
+
+test("sporet: add x5, x1, x2 med x1 = 3 og x2 = 4 gir 7 i ALUOut og x5 = 7 i sykel 4", () => {
+  const s = fp.SPOR.R.steg;
+  assert.equal(s[2].ALUOut, "7");
+  assert.equal(Number(s[2].A) + Number(s[2].B), 7);
+  assert.equal(s[3].skrevet, "x5 = 7");
+});
+
+test("sporet: lw x5, 8(x2) med x2 = 100 gir adresse 108, og minnet gir 42", () => {
+  const s = fp.SPOR.lw.steg;
+  assert.equal(Number(s[1].A) + 8, Number(s[2].ALUOut));
+  assert.equal(s[3].MDR, "42");
+  assert.equal(s[4].skrevet, "x5 = 42");
+});
+
+test("sporet: sw skriver 42 til adresse 108 i sykel 4", () => {
+  const s = fp.SPOR.sw.steg;
+  assert.equal(s[1].B, "42");
+  assert.equal(Number(s[1].A) + 8, Number(s[2].ALUOut));
+  assert.equal(s[3].skrevet, "minne[108] = 42");
+});
+
+test("sporet: beq x1, x2, 16 med x1 = x2 = 3 hopper til PC + 16 = 120", () => {
+  const s = fp.SPOR.beq.steg;
+  assert.equal(s[0].PC, "104");
+  assert.equal(Number(s[0].PC) + 16, Number(s[1].ALUOut));
+  assert.equal(s[2].PC, "120");
+});
+
+test("sporet: PC er 104 etter hentesyklen i alle instruksjoner, og 100 + 4", () => {
+  for (const t of ["R", "lw", "sw", "beq"]) assert.equal(fp.SPOR[t].steg[0].PC, "104", t);
+});

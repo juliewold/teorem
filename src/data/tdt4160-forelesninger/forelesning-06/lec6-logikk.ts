@@ -261,6 +261,75 @@ export function multiplikasjonSteg(a: Felt, b: Felt, f: Format): MultiplikasjonS
   };
 }
 
+// ---- Forenklet 8-bit-format (lysark 9–10) ----
+
+// 1 fortegnsbit, 4 eksponentbit og 3 fraksjonsbit. Verdien er (−1)^s · fraksjon · 2^eksponent, der eksponenten
+// er et heltall uten bias, og fraksjonen er 0,fff uten skjult 1-er. Formatet er ikke normalisert, så samme
+// verdi kan ha flere bit-mønstre. Da velger vi det med størst fraksjon, som er den mest normaliserte skrivemåten.
+export type ToyFelt = { s: Bit; eksp: number; frac: number };
+
+export const TOY_MAKS_EKSP = 15;
+
+export function toyFraBits(bits: number): ToyFelt {
+  return { s: ((bits >> 7) & 1) as Bit, eksp: (bits >> 3) & 0xf, frac: bits & 0x7 };
+}
+
+export function toyBits(x: ToyFelt): number {
+  return (x.s << 7) | (x.eksp << 3) | x.frac;
+}
+
+export function toyVerdi(x: ToyFelt): number {
+  const fortegn = x.s === 1 ? -1 : 1;
+  return fortegn * (x.frac / 8) * 2 ** x.eksp;
+}
+
+// Den største verdien er 0,875 · 2^15 = 28672, og den minste positive er 0,125 · 2^0.
+export const TOY_MAKS = toyVerdi({ s: 0, eksp: TOY_MAKS_EKSP, frac: 7 });
+export const TOY_MINST = toyVerdi({ s: 0, eksp: 0, frac: 1 });
+
+export type ToyUtfall = { bits: number; felt: ToyFelt; verdi: number; eksakt: boolean; underflyt: boolean; overflyt: boolean };
+
+// Velger det formatet som ligger nærmest x. Ved like avstand til to ulike verdier velges partall (siste bit 0).
+// Hvis flere bit-mønstre gir samme verdi, velges det med størst fraksjon.
+export function toyTilFlyttall(x: number): ToyUtfall {
+  let minst = Infinity;
+  for (let bits = 0; bits < 256; bits++) minst = Math.min(minst, Math.abs(toyVerdi(toyFraBits(bits)) - x));
+  const like = Array.from({ length: 256 }, (_, b) => b).filter(b => Math.abs(Math.abs(toyVerdi(toyFraBits(b)) - x) - minst) < 1e-12);
+  const verdier = new Set(like.map(b => toyVerdi(toyFraBits(b))));
+  const bits = verdier.size > 1
+    ? (like.find(b => toyFraBits(b).frac % 2 === 0) ?? like[0])
+    : like.reduce((best, b) => (toyFraBits(b).frac > toyFraBits(best).frac ? b : best));
+  const felt = toyFraBits(bits);
+  const verdi = toyVerdi(felt);
+  return {
+    bits,
+    felt,
+    verdi,
+    eksakt: verdi === x,
+    underflyt: x !== 0 && verdi === 0,
+    overflyt: Math.abs(x) > TOY_MAKS,
+  };
+}
+
+// Alle positive verdier i formatet, hver med den mest normaliserte skrivemåten, sortert fra minst til størst.
+export function toyPositive(): { verdi: number; felt: ToyFelt }[] {
+  const funnet = new Map<number, ToyFelt>();
+  for (let bits = 0; bits < 128; bits++) {
+    const felt = toyFraBits(bits);
+    const v = toyVerdi(felt);
+    const forrige = funnet.get(v);
+    if (v > 0 && (!forrige || felt.frac > forrige.frac)) funnet.set(v, felt);
+  }
+  return [...funnet.entries()].map(([verdi, felt]) => ({ verdi, felt })).sort((a, b) => a.verdi - b.verdi);
+}
+
+// Avstanden til neste positive verdi i formatet. Det er presisjonen rundt tallet.
+export function toyNeste(verdi: number): number | null {
+  const liste = toyPositive();
+  const neste = liste.find(v => v.verdi > verdi);
+  return neste ? neste.verdi - verdi : null;
+}
+
 // ---- Flersykelprosessoren ----
 
 export type Verdi = 0 | 1 | "X";
@@ -278,27 +347,34 @@ export type KontrollOrd = {
   ALUSrcB: string;
   ALUOp: string;
   PCSource: string;
+  RegDst: Verdi;
+  PCWriteCond: Verdi;
 };
 
 export type Tilstand = { id: number; navn: string; ord: KontrollOrd };
 
-// Kontrollordet for hver tilstand i R-type-løpet. Tilstand 0 og 1 er felles for alle instruksjoner.
-// Verdiene er fra lysark 46 og løsningsforslaget til K26 4.2 (srl), og D24 3 (add i sykel 3 = tilstand 6).
+// Signalene som står i eksamensfigurene (K26 4 og D24 3), og signalene som bare står i læreboken (figur e4.5.12).
+// Eksamen bruker ikke RegDst, PCSource og PCWriteCond, så de kan utelates i kontrollordet på eksamen.
+export const EKSAMENSSIGNAL = ["PCWrite", "IorD", "MemRead", "MemWrite", "IRWrite", "MemToReg", "RegWrite", "ALUSrcA", "ALUSrcB", "ALUOp"] as const;
+export const LAREBOKSIGNAL = ["PCSource", "RegDst", "PCWriteCond"] as const;
+
+// Kontrollordet for alle ni tilstandene i læreboken (figur e4.5.12). Signaler som ikke er nevnt er 0,
+// og multiplekser-signaler som ikke trengs i en tilstand er X. Tilstand 6 og 7 er K26 4.2 og D24 3.
 export const TILSTANDER: Record<number, Tilstand> = {
-  0: { id: 0, navn: "Hent instruksjon", ord: { PCWrite: 1, IorD: 0, MemRead: 1, MemWrite: 0, IRWrite: 1, MemToReg: "X", RegWrite: 0, ALUSrcA: 0, ALUSrcB: "01", ALUOp: "00", PCSource: "00" } },
-  1: { id: 1, navn: "Dekod og les registre", ord: { PCWrite: 0, IorD: "X", MemRead: 0, MemWrite: 0, IRWrite: 0, MemToReg: "X", RegWrite: 0, ALUSrcA: 0, ALUSrcB: "10", ALUOp: "00", PCSource: "XX" } },
-  6: { id: 6, navn: "Utfør R-type", ord: { PCWrite: 0, IorD: "X", MemRead: 0, MemWrite: 0, IRWrite: 0, MemToReg: "X", RegWrite: 0, ALUSrcA: 1, ALUSrcB: "00", ALUOp: "10", PCSource: "XX" } },
-  7: { id: 7, navn: "Skriv resultat til register", ord: { PCWrite: 0, IorD: "X", MemRead: 0, MemWrite: 0, IRWrite: 0, MemToReg: 0, RegWrite: 1, ALUSrcA: "X", ALUSrcB: "XX", ALUOp: "XX", PCSource: "XX" } },
+  0: { id: 0, navn: "Hent instruksjon", ord: { PCWrite: 1, IorD: 0, MemRead: 1, MemWrite: 0, IRWrite: 1, MemToReg: "X", RegWrite: 0, ALUSrcA: 0, ALUSrcB: "01", ALUOp: "00", PCSource: "00", RegDst: "X", PCWriteCond: 0 } },
+  1: { id: 1, navn: "Dekod og les registre", ord: { PCWrite: 0, IorD: "X", MemRead: 0, MemWrite: 0, IRWrite: 0, MemToReg: "X", RegWrite: 0, ALUSrcA: 0, ALUSrcB: "10", ALUOp: "00", PCSource: "XX", RegDst: "X", PCWriteCond: 0 } },
+  2: { id: 2, navn: "Beregn minneadresse", ord: { PCWrite: 0, IorD: "X", MemRead: 0, MemWrite: 0, IRWrite: 0, MemToReg: "X", RegWrite: 0, ALUSrcA: 1, ALUSrcB: "10", ALUOp: "00", PCSource: "XX", RegDst: "X", PCWriteCond: 0 } },
+  3: { id: 3, navn: "Les minne", ord: { PCWrite: 0, IorD: 1, MemRead: 1, MemWrite: 0, IRWrite: 0, MemToReg: "X", RegWrite: 0, ALUSrcA: "X", ALUSrcB: "XX", ALUOp: "XX", PCSource: "XX", RegDst: "X", PCWriteCond: 0 } },
+  4: { id: 4, navn: "Skriv fra minne til register", ord: { PCWrite: 0, IorD: "X", MemRead: 0, MemWrite: 0, IRWrite: 0, MemToReg: 1, RegWrite: 1, ALUSrcA: "X", ALUSrcB: "XX", ALUOp: "XX", PCSource: "XX", RegDst: 0, PCWriteCond: 0 } },
+  5: { id: 5, navn: "Skriv til minne", ord: { PCWrite: 0, IorD: 1, MemRead: 0, MemWrite: 1, IRWrite: 0, MemToReg: "X", RegWrite: 0, ALUSrcA: "X", ALUSrcB: "XX", ALUOp: "XX", PCSource: "XX", RegDst: "X", PCWriteCond: 0 } },
+  6: { id: 6, navn: "Utfør R-type", ord: { PCWrite: 0, IorD: "X", MemRead: 0, MemWrite: 0, IRWrite: 0, MemToReg: "X", RegWrite: 0, ALUSrcA: 1, ALUSrcB: "00", ALUOp: "10", PCSource: "XX", RegDst: "X", PCWriteCond: 0 } },
+  7: { id: 7, navn: "Skriv resultat til register", ord: { PCWrite: 0, IorD: "X", MemRead: 0, MemWrite: 0, IRWrite: 0, MemToReg: 0, RegWrite: 1, ALUSrcA: "X", ALUSrcB: "XX", ALUOp: "XX", PCSource: "XX", RegDst: 1, PCWriteCond: 0 } },
+  8: { id: 8, navn: "Fullfør beq", ord: { PCWrite: 0, IorD: "X", MemRead: 0, MemWrite: 0, IRWrite: 0, MemToReg: "X", RegWrite: 0, ALUSrcA: 1, ALUSrcB: "00", ALUOp: "01", PCSource: "01", RegDst: "X", PCWriteCond: 1 } },
 };
 
-// Tilstandene for de andre instruksjonstypene. Bare navnene, siden kontrollordene ikke trengs for å telle sykler.
-export const TILSTANDSNAVN: Record<number, string> = {
-  2: "Beregn minneadresse",
-  3: "Les minne",
-  4: "Skriv fra minne til register",
-  5: "Skriv til minne",
-  8: "Fullfør beq",
-};
+// Navnene på tilstandene som ikke har eget kontrollord i forelesningen. Her er de alle med kontrollord,
+// så navnene brukes bare som tekst i figurer og tabeller.
+export const TILSTANDSNAVN: Record<number, string> = Object.fromEntries(Object.entries(TILSTANDER).map(([k, t]) => [k, t.navn]));
 
 export type InstruksjonsType = "R" | "lw" | "sw" | "beq";
 
@@ -308,6 +384,60 @@ export const FORLOP: Record<InstruksjonsType, number[]> = {
   lw: [0, 1, 2, 3, 4],
   sw: [0, 1, 2, 5],
   beq: [0, 1, 8],
+};
+
+// Hvorfor hver instruksjon trenger akkurat så mange sykler: hver sykel bruker minne eller ALU bare én gang.
+// lw må bruke minnet to ganger (kode ↔ data), og det må være egne sykler, så lw får fem sykler.
+export const SYKEL_BEGRUNNELSE: Record<InstruksjonsType, string> = {
+  R: "Hent, dekod, ALU og skriv til register. Fire sykler, fordi hvert steg bruker én enhet.",
+  lw: "Hent, dekod, adresse i ALU, les fra minne og skriv til register. Fem sykler, fordi minnet brukes både til instruksjon og til data, og det må skje i ulike sykler.",
+  sw: "Hent, dekod, adresse i ALU og skriv til minne. Fire sykler, fordi det ikke er noe skriv til register.",
+  beq: "Hent og dekod, deretter sammenligning og hopp i samme sykel. Tre sykler.",
+};
+
+// Registerverdiene på slutten av hver klokkesyklus for ett eksempel per instruksjonstype. «–» betyr at verdien
+// ikke brukes i den syklusen (ALUOut, A og B lastes hver syklus, men verdien er uten betydning).
+// Eksemplene: add x5, x1, x2 med x1 = 3 og x2 = 4. lw x5, 8(x2) med x2 = 100 og minne[108] = 42.
+// sw x5, 8(x2) med x5 = 42 og x2 = 100. beq x1, x2, 16 med x1 = x2 = 3. PC starter på 100.
+export type SporSteg = { tilstand: number; PC: string; IR: string; A: string; B: string; ALUOut: string; MDR: string; skrevet: string };
+
+export const SPOR: Record<InstruksjonsType, { instruksjon: string; steg: SporSteg[] }> = {
+  R: {
+    instruksjon: "add x5, x1, x2",
+    steg: [
+      { tilstand: 0, PC: "104", IR: "add x5, x1, x2", A: "–", B: "–", ALUOut: "104", MDR: "–", skrevet: "–" },
+      { tilstand: 1, PC: "104", IR: "add x5, x1, x2", A: "3", B: "4", ALUOut: "–", MDR: "–", skrevet: "–" },
+      { tilstand: 6, PC: "104", IR: "add x5, x1, x2", A: "3", B: "4", ALUOut: "7", MDR: "–", skrevet: "–" },
+      { tilstand: 7, PC: "104", IR: "add x5, x1, x2", A: "3", B: "4", ALUOut: "7", MDR: "–", skrevet: "x5 = 7" },
+    ],
+  },
+  lw: {
+    instruksjon: "lw x5, 8(x2)",
+    steg: [
+      { tilstand: 0, PC: "104", IR: "lw x5, 8(x2)", A: "–", B: "–", ALUOut: "104", MDR: "–", skrevet: "–" },
+      { tilstand: 1, PC: "104", IR: "lw x5, 8(x2)", A: "100", B: "–", ALUOut: "–", MDR: "–", skrevet: "–" },
+      { tilstand: 2, PC: "104", IR: "lw x5, 8(x2)", A: "100", B: "–", ALUOut: "108", MDR: "–", skrevet: "–" },
+      { tilstand: 3, PC: "104", IR: "lw x5, 8(x2)", A: "100", B: "–", ALUOut: "108", MDR: "42", skrevet: "–" },
+      { tilstand: 4, PC: "104", IR: "lw x5, 8(x2)", A: "100", B: "–", ALUOut: "108", MDR: "42", skrevet: "x5 = 42" },
+    ],
+  },
+  sw: {
+    instruksjon: "sw x5, 8(x2)",
+    steg: [
+      { tilstand: 0, PC: "104", IR: "sw x5, 8(x2)", A: "–", B: "–", ALUOut: "104", MDR: "–", skrevet: "–" },
+      { tilstand: 1, PC: "104", IR: "sw x5, 8(x2)", A: "100", B: "42", ALUOut: "–", MDR: "–", skrevet: "–" },
+      { tilstand: 2, PC: "104", IR: "sw x5, 8(x2)", A: "100", B: "42", ALUOut: "108", MDR: "–", skrevet: "–" },
+      { tilstand: 5, PC: "104", IR: "sw x5, 8(x2)", A: "100", B: "42", ALUOut: "108", MDR: "–", skrevet: "minne[108] = 42" },
+    ],
+  },
+  beq: {
+    instruksjon: "beq x1, x2, 16",
+    steg: [
+      { tilstand: 0, PC: "104", IR: "beq x1, x2, 16", A: "–", B: "–", ALUOut: "104", MDR: "–", skrevet: "–" },
+      { tilstand: 1, PC: "104", IR: "beq x1, x2, 16", A: "3", B: "3", ALUOut: "120", MDR: "–", skrevet: "–" },
+      { tilstand: 8, PC: "120", IR: "beq x1, x2, 16", A: "3", B: "3", ALUOut: "120", MDR: "–", skrevet: "PC = 120, fordi x1 = x2" },
+    ],
+  },
 };
 
 // Gjennomsnittlig antall klokkesykler per instruksjon: summen av frekvens · sykler per instruksjonstype.
