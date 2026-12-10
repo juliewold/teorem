@@ -1,6 +1,10 @@
 import { Eksamenskort, LosningSteg, Steg as LosningSteglinje } from "../shared/eksamenskort";
 import { Diagram, Tegnforklaring } from "./lec8-visuelt";
-import { D23_PROGRAM, D23_START, K25_PROGRAM, K26_PROGRAM, K26_START, kjør, simuler } from "./lec8-logikk";
+import { RegisterOversikt, Utfylling } from "./lec8-interaktiv";
+import {
+  D23_PROGRAM, D23_START, D24_LOOP_START, D24_PROGRAM, D25_63_PROGRAM, D25_63_START, K24_PROGRAM, K25_PROGRAM,
+  K26_PROGRAM, K26_START, kjør, simuler, statiskeAvhengigheter,
+} from "./lec8-logikk";
 
 // Eksamenskortene i forelesning 8. Oppgavene er parafraser og merkes som det i Eksamenskort. Alle tall kommer fra
 // lec8-logikk.ts, som er testet mot eksamensfasitene (K26, K25 og 23D) i tests/tdt4160-forelesning-8.test.mjs.
@@ -10,6 +14,19 @@ const K25_INGEN = simuler(kjør(K25_PROGRAM, {}), { modus: "ingen", lesing: "ID"
 const K26_UTEN = simuler(kjør(K26_PROGRAM, K26_START), { modus: "ingen", lesing: "ID", prediksjon: "ikke-tatt" });
 const D23_STANS = simuler(kjør(D23_PROGRAM, D23_START), { modus: "stans", lesing: "ID" });
 const D23_VID = simuler(kjør(D23_PROGRAM, D23_START), { modus: "videresending", lesing: "ID" });
+const K26_BYTTET = [...K26_PROGRAM];
+[K26_BYTTET[2], K26_BYTTET[3]] = [K26_BYTTET[3], K26_BYTTET[2]];
+const K26_BYTTET_SIM = simuler(kjør(K26_BYTTET, K26_START), { modus: "videresending", lesing: "ID", prediksjon: "ikke-tatt" });
+const K24_STANS = simuler(kjør(K24_PROGRAM, {}), { modus: "stans", lesing: "ID" });
+const K24_VID = simuler(kjør(K24_PROGRAM, {}), { modus: "videresending", lesing: "ID" });
+const K24_INGEN = simuler(kjør(K24_PROGRAM, {}), { modus: "ingen", lesing: "ID" });
+const D24_VID = simuler(kjør(D24_PROGRAM, {}), { modus: "videresending", lesing: "ID" });
+const D25_VID = simuler(kjør(D25_63_PROGRAM, D25_63_START), { modus: "videresending", lesing: "ID" });
+
+// Prosentvis ytelsesforbedring i norsk skrivemåte: (gammel / ny − 1) · 100.
+function prosent(gammel: number, ny: number): string {
+  return ((gammel / ny - 1) * 100).toFixed(1).replace(".", ",");
+}
 
 function Program({ linjer }: { linjer: string[] }) {
   return (
@@ -132,6 +149,225 @@ export function EksamenD23Diagram() {
         </LosningSteg>
       }
       svar={<p>Del b tar {D23_STANS.sykler} sykler. Del c tar {D23_VID.sykler} sykler.</p>}
+    />
+  );
+}
+
+
+// ---- K26 5.5: optimalisering og ytelsesforbedring ----
+
+export function EksamenK26Optimalisering() {
+  const base = K26_VID.sykler;
+  const tatteHopp = K26_VID.flush / 2;
+  const bytte = K26_BYTTET_SIM.sykler;
+  const komparator = base - tatteHopp;
+  const kombinert = base - (base - bytte) - tatteHopp;
+  return (
+    <Eksamenskort
+      kilde="K26 5.5 · Optimalisering"
+      oppgave={
+        <>
+          <p>Foreslå en optimalisering som reduserer kjøretiden for programmet i oppgave 5.3. Begrunn hvorfor ytelsen vil øke, og estimer ytelsesforbedringen i prosent.</p>
+          <Program linjer={K26_PROGRAM.map(p => p.tekst)} />
+        </>
+      }
+      merk={<p>Oppgaven ber om én optimalisering. Her vises tre alternativer for å se hvordan tallene henger sammen.</p>}
+      gitt={["kjøretid på 35 sykler fra 5.3", "fire tatte hopp per tre iterasjoner i løkka", "videresending og stans for load-use"]}
+      kunne={["hvordan én endring i programmet flytter instruksjonene", "hvordan en mindre hoppstraff gir færre tapte sykler", "forskjellen på redusert kjøretid og ytelsesforbedring"]}
+      finne={<p>Ny kjøretid og ytelsesforbedring i prosent for minst ett forslag.</p>}
+      losning={
+        <LosningSteg>
+          <LosningSteglinje tittel="Alternativ 1: bytt add-linjene L4 og L5" hvorfor="L5 skriver x5, og L4 og L5 leser ikke hverandres resultat. Når L5 står først, unngår vi at L4 venter på lw-verdien i x7, og vi sparer én sykel i hver iterasjon.">
+            <p>Ny kjøretid: {base} − 4 = {bytte} sykler. Ytelsesforbedring: ({base}/{bytte}) − 1 = {prosent(base, bytte)} %.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Alternativ 2: komparator i ID" hvorfor="Når hopp beslutes i ID i stedet for EX, tømmes bare én instruksjon per tatt hopp, i stedet for to. Løkka hopper tre ganger, så vi sparer tre sykler.">
+            <p>Ny kjøretid: {base} − 3 = {komparator} sykler. Ytelsesforbedring: ({base}/{komparator}) − 1 = {prosent(base, komparator)} %.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Alternativ 1 og 2 kombinert" hvorfor="Endringene er uavhengige av hverandre, så sparte sykler legges sammen.">
+            <p>Ny kjøretid: {base} − 4 − 3 = {kombinert} sykler. Ytelsesforbedring: ({base}/{kombinert}) − 1 = {prosent(base, kombinert)} %.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Reduksjon i kjøretid er ikke det samme som ytelsesforbedring" hvorfor="Prosentvis reduksjon i tid er regnet mot den gamle tiden. Ytelsesforbedring er regnet som forholdet mellom gammel og ny tid, og det gir et høyere tall.">
+            <p>Alternativ 1 gir {((base - bytte) / base * 100).toFixed(1).replace(".", ",")} % kortere kjøretid, men {prosent(base, bytte)} % ytelsesforbedring.</p>
+          </LosningSteglinje>
+        </LosningSteg>
+      }
+      svar={<p>Byttet av L4 og L5 gir {bytte} sykler og {prosent(base, bytte)} % ytelsesforbedring. Kombinert med komparator i ID blir det {kombinert} sykler, eller {prosent(base, kombinert)} %.</p>}
+    />
+  );
+}
+
+// ---- K25 3.4 og 3.5: forklaring av videresendingsenheten og faredeteksjonsenheten ----
+
+export function EksamenK25Videresending() {
+  return (
+    <Eksamenskort
+      kilde="K25 3.4 · Videresendingsenheten"
+      oppgave={<p>Forklar hvordan videresendingsenheten («Forwarding unit») virker.</p>}
+      gitt={["samlebånd med EX/MEM- og MEM/WB-registre", "registrene Rs1, Rs2 og Rd i de to registrene", "RegWrite-signalet"]}
+      kunne={["hvilke registre enheten sammenligner", "hvilken kilde som velges for hver operand", "hvorfor EX/MEM har prioritet"]}
+      finne={<p>En forklaring av sammenligningene og valget av kilde for ALU-multiplekserne.</p>}
+      losning={
+        <LosningSteg>
+          <LosningSteglinje tittel="Sammenlign kildene med destinasjonene" hvorfor="En instruksjon i EX kan trenge en verdi som en tidligere instruksjon ennå ikke har skrevet til registerfila.">
+            <p>Enheten sammenligner Rs1 og Rs2 i ID/EX med Rd i EX/MEM og i MEM/WB. Det gjøres bare når RegWrite er satt og Rd ikke er x0.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Velg kilde for hver operand" hvorfor="Multiplekserne velger verdien fra det nyeste registeret som skal skrive til kilderegisteret.">
+            <p>ForwardA = 10 hvis EX/MEM skriver til Rs1, 01 hvis MEM/WB skriver til Rs1, og 00 hvis verdien kommer fra registerfila. ForwardB er tilsvarende for Rs2.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="EX/MEM har prioritet" hvorfor="Hvis både EX/MEM og MEM/WB skriver til samme register, er EX/MEM den nyeste instruksjonen, og den må vinne.">
+            <p>Når begge er like, velges EX/MEM, fordi det er den siste skrivingen før instruksjonen i EX.</p>
+          </LosningSteglinje>
+        </LosningSteg>
+      }
+      svar={<p>Videresendingsenheten sammenligner Rs1 og Rs2 i ID/EX med Rd i EX/MEM og MEM/WB, og velger den nyeste verdien. EX/MEM har prioritet over MEM/WB.</p>}
+    />
+  );
+}
+
+export function EksamenK25Faredeteksjon() {
+  return (
+    <Eksamenskort
+      kilde="K25 3.5 · Faredeteksjonsenheten"
+      oppgave={<p>Forklar hvordan faredeteksjonsenheten («Hazard detection unit») virker.</p>}
+      gitt={["lw i ID/EX", "Rs1 og Rs2 i IF/ID", "stans for load-use"]}
+      kunne={["når en stans er nødvendig", "hvilke signaler som holdes igjen", "hvordan en boble settes inn"]}
+      finne={<p>Forklaring av når faredeteksjonsenheten stanser, og hva den gjør.</p>}
+      losning={
+        <LosningSteg>
+          <LosningSteglinje tittel="Finn når en stans er nødvendig" hvorfor="En lw gir verdien først i MEM. En instruksjon som bruker verdien rett etter, kan ikke få den videresendt i tide.">
+            <p>Enheten stanser når ID/EX.MemRead er satt og Rd i ID/EX er lik Rs1 eller Rs2 i IF/ID.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Hold igjen IF og ID" hvorfor="Hvis PC og IF/ID får gå videre, hentes og dekodes neste instruksjon for tidlig.">
+            <p>PCWrite = 0 og IF/IDWrite = 0, så PC og IF/ID holder verdien i én sykel.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Sett inn en boble" hvorfor="EX skal ikke utføre noe nyttig i den syklusen, og signalene skal være som for en tom instruksjon.">
+            <p>Kontrollsignalene i ID/EX settes til null, og det gir en boble. I sykelen etter kan verdien videresendes fra MEM/WB.</p>
+          </LosningSteglinje>
+        </LosningSteg>
+      }
+      svar={<p>Faredeteksjonsenheten stanser når en lw i ID/EX skriver til et register som den neste instruksjonen i IF/ID leser. Den holder PC og IF/ID, og setter kontrollsignalene i ID/EX til null.</p>}
+    />
+  );
+}
+
+// ---- D24 4.1–4.3: dataavhengigheter, datafare og videresending ----
+
+export function EksamenD24Avhengigheter() {
+  const avh = statiskeAvhengigheter(D24_PROGRAM, D24_LOOP_START);
+  const uten = avh.filter(a => !a.sløyfe);
+  const loop = avh.filter(a => a.sløyfe);
+  const fmt = (a: { fra: string; til: string; reg: number }) => `x${a.reg}: ${a.fra} til ${a.til}`;
+  return (
+    <Eksamenskort
+      kilde="D24 4.1–4.3 · Dataavhengigheter og farer"
+      oppgave={
+        <>
+          <p>Programmet under har en løkke som starter på linje 8. Oppgi dataavhengighetene ved hjelp av linjenumrene. Gi deretter ett eksempel på en datafare som gir feil svar, og en datafare som videresendingsenheten kan håndtere.</p>
+          <ol className="t4160-f8-program">
+            {D24_PROGRAM.map(p => <li key={p.adresse}><code>{p.adresse}</code> {p.tekst}</li>)}
+          </ol>
+        </>
+      }
+      merk={<p>Dataavhengighet er en egenskap ved programmet. Fare er en avhengighet som gir feil resultat på en bestemt arkitektur. Oppgaven spør etter det første.</p>}
+      gitt={["programmet over", "løkka starter på linje 8", "fem-stegs samlebånd med videresending og stans for load-use"]}
+      kunne={["å lese av avhengigheter mellom linjer", "å skille avhengighet, fare og løkkeavhengighet", "når lw gir verdien, og når videresending er nok"]}
+      finne={<p>Avhengighetene, en datafare som gir feil, og en datafare som videresending håndterer.</p>}
+      losning={
+        <LosningSteg>
+          <LosningSteglinje tittel="Avhengigheter uten løkka" hvorfor="Hver les-operand får verdien fra den nyeste skrivingen i programrekkefølge.">
+            <ul>{uten.map((a, i) => <li key={i}>{fmt(a)}</li>)}</ul>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Avhengigheter mellom iterasjonene" hvorfor="Konsumenten i løkka leser en verdi som produseres senere i løkka, i forrige iterasjon.">
+            <ul>{loop.map((a, i) => <li key={i}>{fmt(a)}</li>)}</ul>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Datafare som gir feil svar" hvorfor="lui på linje 4 skriver x3, men lw på linje 8 leser x3 to instruksjoner senere. Uten videresending er verdien ikke skrevet til registerfila når lw leser den.">
+            <p>lw på linje 8 er i EX når lui på linje 4 er i WB. lw bruker da en gammel x3, og adressen blir feil.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Datafare som videresendingen håndterer" hvorfor="ble på linje 12 leser x1 fra linje 11, som er rett før. Verdien er klar i EX/MEM når ble er i EX.">
+            <p>x1 fra linje 11 til linje 12 videresendes fra EX/MEM. Load-use-faren mellom linje 8 og 9 kan ikke videresendes alene, og krever én stanssyklus.</p>
+            <RegisterOversikt spor={kjør(D24_PROGRAM, {})} sim={D24_VID} />
+          </LosningSteglinje>
+        </LosningSteg>
+      }
+      svar={<p>Viktige avhengigheter er x1 fra 11 til 12 og x4 fra 5 til 9. Datafare som gir feil svar er lui på linje 4 mot lw på linje 8. Videresendingsenheten håndterer 11 til 12, mens 8 til 9 krever en stanssyklus.</p>}
+    />
+  );
+}
+
+// ---- D25 6.3: illustrasjon av videresending fra to ulike instruksjoner ----
+
+export function EksamenD25Videresending() {
+  return (
+    <Eksamenskort
+      kilde="D25 6.3 · Illustrasjon av videresending"
+      del="Illustrasjon"
+      oppgave={
+        <>
+          <p>Tre instruksjoner kjører etter hverandre. I1 skriver x5, I2 skriver x6, og I3 leser både x5 og x6. Hvilke verdier velger videresendingsenheten for I3?</p>
+          <ol className="t4160-f8-program">
+            {D25_63_PROGRAM.map(p => <li key={p.adresse}><code>{p.adresse}</code> {p.tekst}</li>)}
+          </ol>
+        </>
+      }
+      merk={<p>Dette er en tilpasset illustrasjon av situasjonen i oppgave 6.3. Programmet er forenklet, og er ikke den eksakte oppgaven fra eksamen.</p>}
+      gitt={["tre instruksjoner med avhengigheter", "videresending fra EX/MEM og MEM/WB"]}
+      kunne={["å finne hvilket steg hver instruksjon er i", "å velge ForwardA og ForwardB ut fra avstand"]}
+      finne={<p>Verdien for ForwardA og ForwardB, og hvilket register hver verdi kommer fra.</p>}
+      losning={
+        <LosningSteg>
+          <LosningSteglinje tittel="Finn steget til I1 og I2 når I3 er i EX" hvorfor="I3 er i EX i sykel 5. Da er I1 i WB, og I2 er i MEM.">
+            <p>I1 skriver x5 i MEM/WB, så ForwardA = 01. I2 skriver x6 i EX/MEM, så ForwardB = 10.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Ingen stans" hvorfor="Begge verdiene kan videresendes, og det trengs ingen boble.">
+            <p>I3 kan utføres uten stans, og x7 = {D25_VID.endeligeVerdier[7]}.</p>
+            <Diagram sim={D25_VID} etikett="D25 6.3, samlebåndsdiagram" />
+          </LosningSteglinje>
+        </LosningSteg>
+      }
+      svar={<p>ForwardA = 01 fra MEM/WB og ForwardB = 10 fra EX/MEM. Det trengs ingen stans, og x7 = {D25_VID.endeligeVerdier[7]}.</p>}
+    />
+  );
+}
+
+// ---- K24 3.1 og 3.3: verdier og avhengigheter i en enkel samlebåndsarkitektur ----
+
+export function EksamenK24Verdier() {
+  return (
+    <Eksamenskort
+      kilde="K24 3.1 og 3.3 · Verdier og avhengigheter"
+      oppgave={
+        <>
+          <p>Programmet under kjøres på en fem-stegs samlebåndsarkitektur med en registerfil som skrives i første halvdel av WB, og leses i andre halvdel av ID.</p>
+          <ol className="t4160-f8-program">
+            {K24_PROGRAM.map(p => <li key={p.adresse}><code>{p.adresse}</code> {p.tekst}</li>)}
+          </ol>
+          <p><strong>3.1</strong> Hva skal registerverdiene være når programmet er ferdig?</p>
+          <p><strong>3.3</strong> Hva må samlebåndet gjøre for å garantere riktig resultat? Vis hvordan løsningen fungerer for de to første instruksjonene.</p>
+        </>
+      }
+      gitt={["programmet over", "registerfila skrives i første halvdel av WB og leses i andre halvdel av ID"]}
+      kunne={["hvilke verdier et uten håndtering gir", "hva en stans gjør med diagrammet", "at videresending fjerner stansene for ALU-avhengigheter"]}
+      finne={<p>Registerverdiene etter programmet, og hvordan samlebåndet holder avhengighetene riktige.</p>}
+      losning={
+        <LosningSteg>
+          <LosningSteglinje tittel="Riktige verdier" hvorfor="Med stans eller videresending blir alle verdier som i programrekkefølge.">
+            <p>t1 = {K24_STANS.endeligeVerdier[6]}, t2 = {K24_STANS.endeligeVerdier[7]}, t3 = {K24_STANS.endeligeVerdier[28]}, t4 = {K24_STANS.endeligeVerdier[29]}, t5 = {K24_STANS.endeligeVerdier[30]}.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Uten håndtering blir det feil" hvorfor="I2 og I4 leser verdier før forrige instruksjon har skrevet dem.">
+            <p>Uten håndtering blir t2 = {K24_INGEN.endeligeVerdier[7]} og t5 = {K24_INGEN.endeligeVerdier[30]}. Fire verdier blir feil.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Holde igjen samlebåndet" hvorfor="Stans gir riktig resultat, men koster sykler. Diagrammet under viser stansene.">
+            <Diagram sim={K24_STANS} etikett="K24 3, stans" />
+            <p>Med stans: {K24_STANS.sykler} sykler og {K24_STANS.stallSum} stanssykler.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Videresending uten stans" hvorfor="Alle avhengighetene er ALU-avhengigheter, så de kan videresendes fra EX/MEM og MEM/WB.">
+            <Diagram sim={K24_VID} etikett="K24 3, videresending" />
+            <Utfylling sim={K24_VID} etikett="K24 3, utfylling med videresending" />
+            <p>Med videresending: {K24_VID.sykler} sykler og ingen stanssykler.</p>
+          </LosningSteglinje>
+        </LosningSteg>
+      }
+      svar={<p>Riktige verdier er t2 = {K24_STANS.endeligeVerdier[7]}, t4 = {K24_STANS.endeligeVerdier[29]} og t5 = {K24_STANS.endeligeVerdier[30]}. Samlebåndet må holde igjen eller videresende, og med videresending tar programmet {K24_VID.sykler} sykler.</p>}
     />
   );
 }
