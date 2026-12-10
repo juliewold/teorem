@@ -16,7 +16,7 @@ export function EksamenD25AluKontroll() {
       gitt={["En 32-bit ALU bygget av 1-bit ALU-er, vist i oppgaven", "ALU31 har logikk for overflyt, men den er ikke vist i figuren"]}
       finne={<p>Verdiene for Bnegate, Ainvert og Operation, og hvorfor de gir a − b.</p>}
       paaKortet={[
-        "Figuren av 32-bit ALU-en: Bnegate og Ainvert går til alle 1-bit ALU-ene. Operation går til utgangsmultiplekseren.",
+        "Figuren av 32-bit ALU-en: Bnegate, Ainvert og Operation går til alle 1-bit ALU-ene. Bnegate er også CarryIn i bit 0.",
         "Integer Computational: sub, som gjør rs1 − rs2",
       ]}
       kunne={[
@@ -38,7 +38,7 @@ export function EksamenD25AluKontroll() {
         </EksamenSteg>
       }
       svar={<p>Bnegate = 1, Ainvert = 0 og Operation = 10. Subtraksjon gjøres ved å invertere B, sette bærtallet inn til 1 og legge til.</p>}
-      merk={<p>Figuren i eksamen bruker Binvert i 1-bit ALU-en og Bnegate i 32-bit ALU-en. Navnene er ikke de samme i begge figurene. Svaret over gjelder den 32-bit ALU-en.</p>}
+      merk={<p>Eksamensfiguren bruker Binvert i 1-bit ALU-en og Bnegate i 32-bit ALU-en. Det er den samme inverteringen av B. Svaret over gjelder den 32-bit ALU-en.</p>}
     />
   );
 }
@@ -84,3 +84,44 @@ export function EksamenD25Multiplikasjon() {
     />
   );
 }
+
+// ---- D24 oppgave 2.4: multiplikasjon i ALU-en ----
+
+export function EksamenD24Multiplikasjon() {
+  return (
+    <EksamenBoks
+      kilde="D24 oppgave 2.4 (multiplikasjon i ALU-en; 7 p)"
+      sporsmal={[
+        "Enkeltsykelprosessoren skal få maskinvarestøtte for multiplikasjon. Beskriv kort hvordan du endrer ALU-en.",
+        "Må du endre andre ting i arkitekturen? Begrunn svaret.",
+      ]}
+      gitt={["En enkeltsykelprosessor med ALU", "Multiplikasjon av to 32-bit tall"]}
+      finne={<p>Hvordan multiplikasjon gjøres i maskinvare, og hva som må endres i arkitekturen.</p>}
+      paaKortet={[
+        "Multiplikatorfiguren i denne forelesningen: skift og addisjon, én iterasjon per steg",
+        "Integer Multiplication and Division: mul og mulh",
+      ]}
+      kunne={[
+        "Multiplikasjon i maskinvare er skift og addisjon, med ett steg per iterasjon",
+        "Produktet av to 32-bit tall har 64 bit",
+        "Flere klokkesykler per multiplikasjon passer ikke i en enkeltsyklusprosessor",
+      ]}
+      steg={
+        <EksamenSteg>
+          <li>
+            <strong>Beskriv multiplikasjonen.</strong> Multiplicand skiftes venstre, multiplier skiftes høyre, og produktet får addert multiplicand når minste bit i multiplier er 1.
+          </li>
+          <li>
+            <strong>Produktet blir dobbelt så bredt.</strong> Et 32-bit produkt av to 32-bit tall har 64 bit. RISC-V løser dette med to instruksjoner: mul gir de 32 nederste bitene, og mulh gir de 32 øverste.
+          </li>
+          <li>
+            <strong>Klokkesykler.</strong> Multiplikasjonen tar flere steg, og det passer ikke i en enkeltsyklusprosessor. Bytt til flersyklusprosessor, eller stans IF og ID i et samlebånd til multiplikasjonen er ferdig i EX.
+          </li>
+        </EksamenSteg>
+      }
+      svar={<p>Beskriv skift og addisjon i ALU-en (inntil 4 poeng). Nevn en endring som må gjøres, for eksempel 64-bit produkt eller flere klokkesykler (inntil 3 poeng).</p>}
+      merk={<p>Oppgaven er skrevet i tekst, og poengene går til en beskrivelse av multiplikasjonen og til en begrunnet endring i arkitekturen.</p>}
+    />
+  );
+}
+
