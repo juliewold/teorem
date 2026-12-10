@@ -125,7 +125,7 @@ export function Tema32() {
 
       <h3>3. Eksamensoppgave: beq</h3>
       <EksamenK24Beq />
-      <p className="t4160-merk">K25 oppgave 2.5 og D24 oppgave 2.3 spør om kontrollsignalene for beq i enkeltsykelprosessoren. Det hører til forelesning 4.</p>
+      <p className="t4160-merk">K25 oppgave 2.5 spør om kontrollsignalene for beq i enkeltsykelprosessoren. Det er stoff fra forelesning 4.</p>
 
       <h3>Prøv selv</h3>
       <Svar sporsmal="beq x1, x2, +8 står på PC 8. x1 og x2 er ulike. Hva er PC etterpå?">
@@ -251,7 +251,7 @@ export function Tema34() {
       <EksamenD22Endian />
       <EksamenD22AdressebussOrd />
       <Utvid tittel="Hvorfor 2^20 og ikke 2^18?">
-        <p>En 20-bit adressebuss gir 2^20 adresser. Med byteadresserbart minne er hver adresse én byte. Først når vi teller ord på 4 byte, blir det 2^18.</p>
+        <p>En 20-bit adressebuss gir 2^20 adresser, og hver adresse peker på én byte. Hvis du teller ord på 4 byte, blir antallet ord 2^18. Oppgaven i D22 spør om antall adresser, og sensorveiledningen godtar 2^20.</p>
       </Utvid>
 
       <h3>4. De fire adressemodusene</h3>
@@ -331,10 +331,10 @@ export function OversiktF3() {
         <tbody>
           <tr><td>T2.1 Instruksjoner</td><td>Tema 2.1 (to sider)</td><td>K24 1.1–1.3, K26 1.1–1.3, D25, K25, D24 1.2–1.3</td></tr>
           <tr><td>T2.3 Funksjonskall</td><td>Tema 2.3</td><td>Ingen eksamensoppgaver i de siste eksamenene.</td></tr>
-          <tr><td>T2.4 Diverse</td><td>Tema 2.4</td><td>K24 1.2, D22 1.</td></tr>
+          <tr><td>T2.4 Diverse</td><td>Tema 2.4</td><td>K24 1.2, D22 oppgave 1</td></tr>
         </tbody>
       </table>
-      <p className="t4160-merk">Denne oversikten dekker de undersøkte oppgavene. K24 og D22 er nå gjennomgått.</p>
+      <p className="t4160-merk">Oppgavene i tabellen er hentet fra eksamenene som er gått gjennom. Kortene i hvert tema viser hvilken oppgave og hvilket år hver av dem er fra.</p>
     </div>
   );
 }
