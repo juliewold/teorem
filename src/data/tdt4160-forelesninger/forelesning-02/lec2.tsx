@@ -528,6 +528,12 @@ export function Tema21() {
             </tr>
           </tbody>
         </table>
+        <Boks tittel="Delvis dekket i denne forelesningen" variant="tips">
+          <ul>
+            <li><strong>Designprinsipp 3</strong> er ikke i denne forelesningen. Det står i forelesning 3, lysark 8.</li>
+            <li><strong>Oversettelse fra assembly til maskinkode, instruksjonsformater, og minne og kontrollflyt</strong> fullføres i forelesning 3.</li>
+          </ul>
+        </Boks>
         <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 2.1–2.7. Maskinkode, formater og kontrollflyt er i forelesning 3.</p>
       </section>
 
@@ -625,6 +631,11 @@ export function Tema21() {
           <p>Oppgavene om maskinkode gir en tabell med opcode, funct3 og funct7 for instruksjonene i oppgaven. Tabellen i oppgaven gir verdiene. Bruk den, og lær deg ikke verdiene utenat.</p>
           <p>Maskinkode, formater og kontrollflyt er i forelesning 3.</p>
         </Boks>
+        <Boks tittel="Avvik i eksamenstabellene: sub" variant="eksamen">
+          <p>Tabellene i K25, K26 og D25 oppgir funct7 = 0110000 for <code>sub</code>. Den offisielle RISC-V-spesifikasjonen har 0100000 for <code>sub</code>, det samme som for <code>sra</code>. Lær 0100000. 0110000 er en feil i tabellen, og ikke en måte å kode <code>sub</code> på.</p>
+          <p>Eksamen bruker tabellen i oppgaven. Ta avviket opp med faglærer før eksamen, slik at du vet hva som er forventet i besvarelsen.</p>
+          <p>K26-sensorveiledningen sier at opcode står på referansearket. Kortet på Drive har ikke opcode-verdier, så den påstanden stemmer ikke med kortet.</p>
+        </Boks>
       </section>
 
       <section>
@@ -694,7 +705,7 @@ export function Tema22() {
             </tr>
           </tbody>
         </table>
-        <p className="t4160-merk">Læringsutbyttedokumentet viser også til ekstraforelesning 1 (E1) for dette målet.</p>
+        <p className="t4160-merk">Delvis dekket i F2. Læringsutbyttedokumentet viser også til ekstraforelesning 1 (E1) for T2.2. Hvilke delpunkter som står i E1, er ikke verifisert her, så alle fem punktene er merket delvis.</p>
         <p className="t4160-merk">Læringsutbyttedokumentet oppgir ikke pensumkapittel for dette målet. Pensumlisten i sensorveiledningen for D25 inkluderer kapittel 2.1–2.12.</p>
       </section>
 
@@ -844,10 +855,11 @@ export function OversiktF2() {
         </tbody>
       </table>
 
-      <Boks tittel="Læringsmål som dekkes i forelesning 3" variant="tips">
+      <Boks tittel="Delvis dekket i F2" variant="tips">
         <ul>
-          <li>T2.1: instruksjonsformater og hvorfor de er definert slik, oversettelse fra assembly til maskinkode, og lagring av instruksjoner i minnet med kontrollflyt.</li>
+          <li>T2.1: instruksjonsformater og hvorfor de er definert slik, oversettelse fra assembly til maskinkode, og lagring av instruksjoner i minnet med kontrollflyt står i forelesning 3.</li>
           <li>Designprinsipp 3 står i forelesning 3, lysark 8.</li>
+          <li>T2.2 er også oppført i ekstraforelesning 1 (E1) i læringsutbyttedokumentet. Hvilke delpunkter det gjelder, er ikke verifisert.</li>
         </ul>
       </Boks>
 
