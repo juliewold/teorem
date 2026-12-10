@@ -80,7 +80,7 @@ export function EksamenD25Multiplikasjon() {
         </EksamenSteg>
       }
       svar={<p>Product etter iterasjonene: 0000 1010, 0000 1010, 0000 1010 og 0101 1010. Det siste er 90, altså 10 × 9.</p>}
-      merk={<p>Oppgaven er automatisk rettet, og faglærer godtar også at faktorene er byttet om. Multiplikasjonen er den samme, men registerverdiene blir da andre.</p>}
+      merk={<p>Oppgaven er automatisk rettet, med 1 poeng for hver riktige registerverdi. Faglærer skriver at det er strengt tatt feil å bytte faktorene, men trekker ikke poeng hvis det er den eneste feilen.</p>}
     />
   );
 }
