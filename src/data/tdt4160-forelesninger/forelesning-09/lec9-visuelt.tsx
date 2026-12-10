@@ -22,7 +22,7 @@ export function Tidslinje({ r, etikett, vis, sykler: antSykler }: { r: Resultat;
           return (
             <div key={k} className="t4160-f9-rad" style={{ display: "contents" }}>
               <div className={`t4160-f9-celle t4160-f9-instr${forkastet ? " is-forkastet" : ""}`} role="rowheader">
-                <span className="t4160-f9-id">{j.id}</span> <code>{j.tekst}</code>
+                <span className="t4160-f9-id">{j.id}</span> <KodeTekst j={j} />
               </div>
               {Array.from({ length: sykler }, (_, c) => {
                 const t = r.tilstand[k][c + 1] ?? "";
@@ -60,58 +60,74 @@ export function Tegnforklaring({ vis }: { vis?: Tilstand[] }) {
   );
 }
 
-// Arkitekturen som figuren «Eksempel: En ut-av-rekkefølge prosessor»: henting, dispatch til ROB og issue buffer,
-// én buffer per enhetstype, enhetene, og fullføring i rekkefølge fra ROB.
+// Arkitekturen i ut-av-rekkefølge-prosessoren. Stegene er de samme som i slidene (IF, ID, Rename, Dispatch, ROB og
+// issue buffer, enheter, WB). Læreboken (figur 4.73) deler dem i tre: utstedelse i rekkefølge, utførelse ut av
+// rekkefølge og commit i rekkefølge. Pilene viser hvor instruksjonen og resultatet går.
 export function FigurArkitektur() {
   const b = (r: keyof typeof ROLLE_FOR) => ({ fill: `var(--f3-${ROLLE_FOR[r]}-bg)`, stroke: `var(--f3-${ROLLE_FOR[r]}-c)` });
   const t = (r: keyof typeof ROLLE_FOR) => ({ fill: `var(--f3-${ROLLE_FOR[r]}-tekst)` });
+  const hoved = (r: keyof typeof ROLLE_FOR) => ({ ...t(r), fontSize: 15, fontWeight: 700 });
+  const liten = (r: keyof typeof ROLLE_FOR) => ({ ...t(r), fontSize: 12 });
   return (
-    <svg viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arkitektur for ut-av-rekkefølge: henting, dispatch til ROB og issue buffer, enheter og fullføring i rekkefølge" className="t4160-f9-svg">
+    <svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arkitektur for ut-av-rekkefølge: henting, dekoding, renaming, dispatch til ROB og issue buffer, enheter, ROB og WB" className="t4160-f9-svg">
       <defs>
         <marker id="f9-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
         </marker>
       </defs>
       <g>
-        <rect x="10" y="120" width="120" height="60" rx="8" strokeWidth={2} {...b("instruksjon")} />
-        <text x="70" y="146" textAnchor="middle" className="t4160-f9-svg-tekst" style={{ ...t("instruksjon"), fontWeight: 700 }}>Henting</text>
-        <text x="70" y="166" textAnchor="middle" className="t4160-f9-svg-liten" style={t("instruksjon")}>I</text>
+        <rect x="10" y="100" width="96" height="60" rx="8" strokeWidth={2} {...b("instruksjon")} />
+        <text x="58" y="126" textAnchor="middle" style={hoved("instruksjon")}>Henting</text>
+        <text x="58" y="146" textAnchor="middle" style={liten("instruksjon")}>IF</text>
 
-        <rect x="160" y="120" width="130" height="60" rx="8" strokeWidth={2} {...b("kilde")} />
-        <text x="225" y="146" textAnchor="middle" className="t4160-f9-svg-tekst" style={{ ...t("kilde"), fontWeight: 700 }}>Dispatch</text>
-        <text x="225" y="166" textAnchor="middle" className="t4160-f9-svg-liten" style={t("kilde")}>renaming</text>
+        <rect x="126" y="100" width="96" height="60" rx="8" strokeWidth={2} {...b("kilde")} />
+        <text x="174" y="126" textAnchor="middle" style={hoved("kilde")}>Dekoding</text>
+        <text x="174" y="146" textAnchor="middle" style={liten("kilde")}>ID</text>
 
-        <rect x="330" y="46" width="140" height="54" rx="8" strokeWidth={2} strokeDasharray="6 4" {...b("valg")} />
-        <text x="400" y="70" textAnchor="middle" className="t4160-f9-svg-tekst" style={t("valg")}>Issue buffer, ALU</text>
-        <text x="400" y="88" textAnchor="middle" className="t4160-f9-svg-liten" style={t("valg")}>venter på operander</text>
+        <rect x="242" y="100" width="96" height="60" rx="8" strokeWidth={2} {...b("kilde2")} />
+        <text x="290" y="126" textAnchor="middle" style={hoved("kilde2")}>Rename</text>
+        <text x="290" y="146" textAnchor="middle" style={liten("kilde2")}>nye navn</text>
 
-        <rect x="330" y="200" width="140" height="54" rx="8" strokeWidth={2} strokeDasharray="6 4" {...b("minne")} />
-        <text x="400" y="224" textAnchor="middle" className="t4160-f9-svg-tekst" style={t("minne")}>Issue buffer, minne</text>
-        <text x="400" y="242" textAnchor="middle" className="t4160-f9-svg-liten" style={t("minne")}>venter på adresse</text>
+        <rect x="358" y="100" width="100" height="60" rx="8" strokeWidth={2} {...b("kilde")} />
+        <text x="408" y="126" textAnchor="middle" style={hoved("kilde")}>Dispatch</text>
+        <text x="408" y="146" textAnchor="middle" style={liten("kilde")}>til ROB og buffer</text>
 
-        <rect x="510" y="46" width="120" height="54" rx="8" strokeWidth={2} {...b("valg")} />
-        <text x="570" y="70" textAnchor="middle" className="t4160-f9-svg-tekst" style={{ ...t("valg"), fontWeight: 700 }}>ALU</text>
-        <text x="570" y="88" textAnchor="middle" className="t4160-f9-svg-liten" style={t("valg")}>utfører (E)</text>
+        <rect x="500" y="30" width="150" height="52" rx="8" strokeWidth={2} strokeDasharray="6 4" {...b("valg")} />
+        <text x="575" y="52" textAnchor="middle" style={hoved("valg")}>Issue buffer, ALU</text>
+        <text x="575" y="70" textAnchor="middle" style={liten("valg")}>venter på operander</text>
 
-        <rect x="510" y="200" width="120" height="54" rx="8" strokeWidth={2} {...b("minne")} />
-        <text x="570" y="224" textAnchor="middle" className="t4160-f9-svg-tekst" style={{ ...t("minne"), fontWeight: 700 }}>Minne</text>
-        <text x="570" y="242" textAnchor="middle" className="t4160-f9-svg-liten" style={t("minne")}>utfører (E)</text>
+        <rect x="690" y="30" width="120" height="52" rx="8" strokeWidth={2} {...b("valg")} />
+        <text x="750" y="52" textAnchor="middle" style={hoved("valg")}>ALU</text>
+        <text x="750" y="70" textAnchor="middle" style={liten("valg")}>utfører (E)</text>
 
-        <rect x="672" y="120" width="140" height="60" rx="8" strokeWidth={2} {...b("mål")} />
-        <text x="742" y="146" textAnchor="middle" className="t4160-f9-svg-tekst" style={{ ...t("mål"), fontWeight: 700 }}>ROB</text>
-        <text x="742" y="166" textAnchor="middle" className="t4160-f9-svg-liten" style={t("mål")}>fullfører i rekkefølge</text>
+        <rect x="500" y="100" width="150" height="60" rx="8" strokeWidth={2} {...b("tilstand")} />
+        <text x="575" y="124" textAnchor="middle" style={hoved("tilstand")}>ROB</text>
+        <text x="575" y="144" textAnchor="middle" style={liten("tilstand")}>rekkefølge og verdier</text>
+
+        <rect x="690" y="100" width="120" height="60" rx="8" strokeWidth={2} {...b("mål")} />
+        <text x="750" y="124" textAnchor="middle" style={hoved("mål")}>WB</text>
+        <text x="750" y="144" textAnchor="middle" style={liten("mål")}>commit (C)</text>
+
+        <rect x="500" y="178" width="150" height="52" rx="8" strokeWidth={2} strokeDasharray="6 4" {...b("minne")} />
+        <text x="575" y="200" textAnchor="middle" style={hoved("minne")}>Issue buffer, minne</text>
+        <text x="575" y="218" textAnchor="middle" style={liten("minne")}>venter på adresse</text>
+
+        <rect x="690" y="178" width="120" height="52" rx="8" strokeWidth={2} {...b("minne")} />
+        <text x="750" y="200" textAnchor="middle" style={hoved("minne")}>Minne</text>
+        <text x="750" y="218" textAnchor="middle" style={liten("minne")}>utfører (E)</text>
       </g>
       <g stroke="var(--muted)" strokeWidth={2} fill="none" markerEnd="url(#f9-pil)">
-        <path d="M130,150 H160" />
-        <path d="M290,140 H310 V73 H330" />
-        <path d="M290,160 H310 V227 H330" />
-        <path d="M470,73 H510" />
-        <path d="M470,227 H510" />
-        <path d="M630,73 H650 V130 H672" />
-        <path d="M630,227 H650 V170 H672" />
+        <path d="M106,130 H126" />
+        <path d="M222,130 H242" />
+        <path d="M338,130 H358" />
+        <path d="M458,116 H480 V56 H500" />
+        <path d="M458,144 H480 V204 H500" />
+        <path d="M720,82 V91 H620 V100" />
+        <path d="M720,178 V170 H640 V160" />
+        <path d="M650,130 H690" />
       </g>
-      <path d="M225,120 V26 H742 V120" fill="none" stroke="var(--f3-mål-c, var(--muted))" strokeWidth={2} strokeDasharray="4 4" />
-      <text x="484" y="20" textAnchor="middle" className="t4160-f9-svg-liten" style={{ fill: "var(--muted)" }}>rekkefølgen lagres i ROB ved dispatch</text>
+      <path d="M408,100 V76 H470 V130 H500" fill="none" stroke="var(--f3-tilstand-c, var(--muted))" strokeWidth={2} strokeDasharray="5 4" markerEnd="url(#f9-pil)" />
+      <text x="398" y="66" textAnchor="end" style={{ fill: "var(--muted)", fontSize: 12 }}>rekkefølgen lagres i ROB</text>
     </svg>
   );
 }
@@ -168,5 +184,62 @@ export function AvhengighetsListe({ prog }: { prog: Instr[] }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+// Assemblylinje med fargede roller, etter kodevinduene i standarden: mnemonic i opcode-fargen, registre og
+// konstanter i rollefargen. Registeret som skrives får rd-fargen, og registrene som leses får rs1 eller rs2.
+export function KodeTekst({ j }: { j: Instr }) {
+  const mnem = j.tekst.split(" ")[0];
+  const rest = j.tekst.slice(mnem.length);
+  const lesRoller: Rolle[] = j.op === "sw" ? ["rs2", "rs1"] : ["rs1", "rs2"];
+  let lesIdx = 0;
+  const deler = rest.split(/([A-Za-z]\w*|-?\d+)/).filter(d => d !== "");
+  return (
+    <code className="t4160-f9-kodetekst">
+      <span style={{ color: rolleStil("opcode").side, fontWeight: 700 }}>{mnem}</span>
+      {deler.map((d, n) => {
+        if (/^x\d+$|^p\d+$/.test(d)) {
+          const rolle: Rolle = d === j.rd ? "rd" : lesRoller[lesIdx++] ?? "rs1";
+          return <span key={n} style={{ color: rolleStil(rolle).side, fontWeight: 600 }}>{d}</span>;
+        }
+        if (/^-?\d+$/.test(d)) return <span key={n} style={{ color: rolleStil("imm").side }}>{d}</span>;
+        return <span key={n}>{d}</span>;
+      })}
+    </code>
+  );
+}
+
+// Lokalitet i det konkrete programmet fra slide 33: løkka leser og skriver tabellen med addi x1, x1, 4.
+// Tidslokalitet: samme instruksjoner og samme adresse brukes om igjen. Romlokalitet: neste adresse er nabo.
+export function FigurLokalitet() {
+  const adr = [1024, 1028, 1032, 1036];
+  return (
+    <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lokalitet i tabellen: adressene 1024, 1028, 1032 og 1036 leses og skrives av lw og sw i hver iterasjon" className="t4160-f9-svg">
+      <defs>
+        <marker id="f9-lok-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
+        </marker>
+      </defs>
+      <text x="360" y="24" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 700 }}>Adressene i tabellen, én per iterasjon</text>
+      {adr.map((a, k) => {
+        const x = 60 + k * 160;
+        const s = rolleStil("minne");
+        return (
+          <g key={a}>
+            <rect x={x} y={48} width={120} height={50} rx={8} fill={s.bg} stroke={s.c} strokeWidth={2} />
+            <text x={x + 60} y={79} textAnchor="middle" style={{ fill: s.tekst, fontSize: 15, fontWeight: 700 }}>{a}</text>
+            <text x={x + 60} y={124} textAnchor="middle" style={{ fill: "var(--f3-opcode-side)", fontSize: 13, fontWeight: 600 }}>lw og sw</text>
+            <text x={x + 60} y={142} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>iterasjon {k + 1}</text>
+          </g>
+        );
+      })}
+      <g stroke="var(--muted)" strokeWidth={2} fill="none" markerEnd="url(#f9-lok-pil)">
+        {[0, 1, 2].map(k => <path key={k} d={`M${180 + k * 160},73 H${220 + k * 160}`} />)}
+      </g>
+      <text x="200" y="40" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>+4</text>
+      <text x="20" y="184" style={{ fill: "var(--fg)", fontSize: 13 }}>Tid: lw leser 1024 og sw skriver 1024 i samme iterasjon. Instruksjonene i løkka brukes om igjen.</text>
+      <text x="20" y="206" style={{ fill: "var(--fg)", fontSize: 13 }}>Rom: 1028 ligger rett etter 1024, så et hurtigminne som henter nabodata, får nytte av det.</text>
+    </svg>
   );
 }

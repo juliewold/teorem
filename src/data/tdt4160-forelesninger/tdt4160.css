@@ -577,3 +577,11 @@
   .fl-root .t4160-f9-steg { gap: 6px; }
   .fl-root .t4160-f9-steg-tekst { min-width: 0; }
 }
+
+/* Forelesning 9: «Prøv selv» med svaret bak en knapp, og figuren for lokalitet. */
+.fl-root .t4160-f9-prov { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin: 14px 0; display: grid; gap: 8px; background: var(--surface); }
+.fl-root .t4160-f9-prov-tittel { margin: 0; font-size: 0.95rem; }
+.fl-root .t4160-f9-prov-oppgave p { margin: 0; line-height: 1.5; }
+.fl-root .t4160-f9-prov-svar { border-top: 1px solid var(--line); padding-top: 8px; line-height: 1.5; }
+.fl-root .t4160-f9-kodetekst { font-family: ui-monospace, monospace; font-size: 0.88rem; white-space: nowrap; }
+.fl-root .t4160-f9-liste { padding-left: 1.2rem; display: grid; gap: 6px; line-height: 1.5; }
