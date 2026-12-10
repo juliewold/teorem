@@ -8,6 +8,13 @@ const STATIC_LECTURE_SUBJECT_IDS: readonly string[] = ["tdt4120"];
 export const hasStaticLectures = (subjectId: string) =>
   STATIC_LECTURE_SUBJECT_IDS.includes(subjectId);
 
+// Subjects with a lecture module (its own page under /forelesninger). Unlike hasStaticLectures, this does not
+// redirect old tema pages, so the database topics of a subject stay reachable while its module is built.
+const LECTURE_MODULE_SUBJECT_IDS: readonly string[] = ["tdt4120", "tdt4160"];
+
+export const hasLectureModule = (subjectId: string) =>
+  LECTURE_MODULE_SUBJECT_IDS.includes(subjectId);
+
 export const hasCurriculumContent = (subjectId: string) =>
   getCurriculumConfig(subjectId) !== undefined;
 
@@ -16,6 +23,7 @@ export const hasPracticeQuestions = (subjectId: string) =>
 
 export const hasStaticSubjectContent = (subjectId: string) =>
   hasStaticLectures(subjectId) ||
+  hasLectureModule(subjectId) ||
   hasCurriculumContent(subjectId) ||
   hasPracticeQuestions(subjectId);
 

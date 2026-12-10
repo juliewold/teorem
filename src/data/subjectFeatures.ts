@@ -1,12 +1,16 @@
 import { BookOpen, Brain, ClipboardList, FileText, Network, GraduationCap, ListChecks, Video } from "lucide-react";
-import { hasStaticLectures } from "../services/subjects/subjectContent";
+import { hasLectureModule, hasStaticLectures } from "../services/subjects/subjectContent";
 
 export function getSubjectFeatures(subjectId: string) {
+  // The algorithm bank and exam bank exist only for TDT4120 (the subject with static lectures).
   const lectures = hasStaticLectures(subjectId);
+  const modules = hasLectureModule(subjectId);
   return [
-    { id: "curriculum", title: "Pensumgjennomgang", icon: ClipboardList, path: lectures ? "forelesninger" : "tema", description: lectures
+    { id: "curriculum", title: "Pensumgjennomgang", icon: ClipboardList, path: modules ? "forelesninger" : "tema", description: lectures
       ? "Forstå pensum steg for steg med figurer, forklaringer og interaktive simuleringer."
-      : "Utforsk publiserte temaer og undertemaer i faget.", group: "studiemateriale" },
+      : modules
+        ? "Forstå pensum steg for steg med figurer og forklaringer."
+        : "Utforsk publiserte temaer og undertemaer i faget.", group: "studiemateriale" },
     { id: "notes", title: "Notater", icon: BookOpen, path: "notater", description: "Les fagnotater og sammendrag.", group: "studiemateriale" },
     { id: "pdfs", title: "Forelesningsnotater", icon: FileText, path: "pdfs", description: "Finn forelesningsnotater og presentasjoner.", group: "studiemateriale" },
     { id: "videos", title: "Videoer", icon: Video, path: "videoer", description: "Finn videoer til fagets temaer.", group: "studiemateriale" },
