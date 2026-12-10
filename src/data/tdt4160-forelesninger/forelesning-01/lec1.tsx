@@ -45,17 +45,17 @@ export function Tema11() {
 
       <section>
         <h3>Sju typer datamaskiner</h3>
-        <p>Datamaskiner finnes i mange størrelser. Forskjellen i <strong>effektforbruk</strong> (hvor mye energi per sekund) er svært stor, omtrent 12 størrelsesordener. En <strong>størrelsesorden</strong> er en faktor 10.</p>
+        <p>Datamaskiner finnes i mange størrelser. Forskjellen i <strong>effektforbruk</strong> er svært stor, omtrent 12 størrelsesordener. <strong>Effektforbruket</strong> er raten datamaskinen bruker energi med, altså hvor mye energi den bruker per sekund. En <strong>størrelsesorden</strong> er en faktor 10.</p>
         <table className="t4160-tabell">
           <thead><tr><th>Nr.</th><th>Type</th><th>Eksempel</th><th>Viktigst</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>Ultralavt effektforbruk</td><td>sensor som går på batteri i mange år</td><td>svært lite energi</td></tr>
+            <tr><td>1</td><td>Ultralaveffekt systemer</td><td>sensor som går på batteri i mange år</td><td>svært lite energi</td></tr>
             <tr><td>2</td><td>Innvevde systemer</td><td>styring i en bil eller vaskemaskin</td><td>lav pris, pålitelig</td></tr>
             <tr><td>3</td><td>Mobiltelefoner</td><td>smarttelefon</td><td>batteritid og ytelse</td></tr>
             <tr><td>4</td><td>Bærbare datamaskiner</td><td>laptop</td><td>ytelse med batteri</td></tr>
             <tr><td>5</td><td>Stasjonære datamaskiner</td><td>PC på skrivebordet</td><td>ytelse</td></tr>
             <tr><td>6</td><td>Servere</td><td>maskin som mange brukere bruker samtidig</td><td>pålitelighet og ytelse</td></tr>
-            <tr><td>7</td><td>Datasentre og superdatamaskiner</td><td>tusenvis av prosessorer i ett anlegg</td><td>svært høy ytelse og energiforbruk</td></tr>
+            <tr><td>7</td><td>Datasentere og superdatamaskiner</td><td>tusenvis av prosessorer i ett anlegg</td><td>svært høy ytelse og energiforbruk</td></tr>
           </tbody>
         </table>
         <Figur tekst="Figur 2: De sju typene etter effektforbruk. Plasseringen er en illustrasjon, ikke målte verdier.">
@@ -73,9 +73,9 @@ export function Tema11() {
             <tr><td>Abstraksjon</td><td>Skjul detaljer i lag, så hvert lag bare må kjenne grensesnittet til laget under</td><td>du skriver Python uten å tenke på transistorene</td></tr>
             <tr><td>Gjør det vanlige tilfellet raskt</td><td>Optimaliser det som skjer oftest</td><td>hurtigbuffer for data som brukes ofte</td></tr>
             <tr><td>Ytelse gjennom parallellitet</td><td>Gjør flere ting samtidig</td><td>flere prosessorkjerner</td></tr>
-            <tr><td>Ytelse gjennom samlebånd</td><td>Del arbeidet i steg, og la flere oppgaver være i ulike steg samtidig</td><td>prosessorens samlebånd (forelesning 7)</td></tr>
+            <tr><td>Ytelse gjennom bruk av samlebånd</td><td>Del arbeidet i steg, og la flere oppgaver være i ulike steg samtidig</td><td>prosessorens samlebånd (forelesning 7)</td></tr>
             <tr><td>Ytelse gjennom prediksjon</td><td>Gjett hva som skjer neste, og rett opp hvis du tok feil</td><td>gjetting på veien etter et hopp</td></tr>
-            <tr><td>Lag et hierarki av minner</td><td>Små og raske minner nær prosessoren, store og trege lenger unna</td><td>hurtigbuffer, hovedminne, harddisk</td></tr>
+            <tr><td>Lag et hierarki av minneenheter</td><td>Små og raske minner nær prosessoren, store og trege lenger unna</td><td>hurtigbuffer, hovedminne, harddisk</td></tr>
             <tr><td>Pålitelighet gjennom redundans</td><td>Ha reserve, så systemet virker selv om en del feiler</td><td>sikkerhetskopi, flere disker</td></tr>
           </tbody>
         </table>
@@ -138,7 +138,7 @@ export function Tema12() {
 
       <section>
         <h3>De fem hovedkomponentene</h3>
-        <p>Alle datamaskiner har disse fem delene. Prosessoren (CPU) er de to første delene samlet.</p>
+        <p>Alle datamaskiner har disse fem delene. Prosessoren (CPU) består av kontrollenheten og datastien.</p>
         <ol>
           <li><strong>Inndata</strong>: tar imot informasjon fra omverdenen.</li>
           <li><strong>Utdata</strong>: sender informasjon ut til omverdenen.</li>
@@ -199,19 +199,21 @@ export function OversiktF1() {
           <tr><td>Transistor</td><td>en strømstyrt bryter</td></tr>
           <tr><td>Integrert krets</td><td>en brikke med mange transistorer</td></tr>
           <tr><td>Abstraksjon</td><td>å skjule detaljer i lag, så du kan forholde deg til ett lag om gangen</td></tr>
+          <tr><td>Effekt</td><td>hvor mye energi en datamaskin bruker per sekund (måles i watt)</td></tr>
+          <tr><td>Prefiks</td><td>et ord foran en enhet, for eksempel kilo- (K) eller giga- (G), som viser hvor stort tallet er</td></tr>
+          <tr><td>Størrelsesorden</td><td>en faktor 10. To størrelsesordener er altså en faktor 100</td></tr>
         </tbody>
       </table>
 
       <Boks tittel="Pensum" variant="pensum">
-        <p>Læringsmålene T1.1 og T1.2 i læringsutbyttet. Lysarkene for forelesningen er kilden for hva som undervises.</p>
+        <p>Den foreløpige pensumlisten på lysarkene til F1 inneholder blant annet Patterson og Hennessy, kapittel 1.1–1.13. Forelesningene og øvingene er også pensum.</p>
       </Boks>
-      <Boks tittel="Forkunnskap som ikke er pensum i denne forelesningen" variant="ikke-pensum">
-        <p>Binærtall og logiske kretser går vi ikke gjennom her. Støttelitteraturen E1 og E2 finnes i egne forelesninger. Du trenger dem ikke for å forstå denne forelesningen.</p>
+      <Boks tittel="Forkunnskap" variant="tips">
+        <p>Du trenger ikke forkunnskap om digital logikk for denne forelesningen. Den kommer i Ekstraforelesning 1 og 2 (E1 og E2), og de trengs for å forstå datastien senere.</p>
       </Boks>
 
-      <h3>Eksamen og øvinger</h3>
-      <p><strong>Eksamensrelevans:</strong> lav. Forelesningen er grunnlaget for det som kommer senere, men den testes ikke direkte i eksamensoppgavene vi har gått gjennom.</p>
-      <p><strong>Øvingene</strong> kommer i løpet av semesteret. Teoretisk Øving 1 handler om ytelse, og hører til forelesning 2.</p>
+      <h3>Øvinger</h3>
+      <p>Det er seks teoriøvinger (TØ1–TØ6) og fem praktiske øvinger (PØ1–PØ5). Alle må være godkjent for å gå opp til eksamen. Det er én øving i uke 36–46, og Ø1 er i uke 35. Øvingene leveres i INGInious, og programmene kjøres i Ripes.</p>
     </div>
   );
 }

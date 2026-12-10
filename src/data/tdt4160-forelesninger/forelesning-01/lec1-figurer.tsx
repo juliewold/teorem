@@ -62,7 +62,7 @@ export function FigurInnUt() {
 
 // 2. Effektforbruk: sju datamaskintyper på en skala med ca. 12 størrelsesordener
 export function FigurEffektskala() {
-  const typer = ["Ultralavt effekt", "Innvevde systemer", "Mobiltelefoner", "Bærbare", "Stasjonære", "Servere", "Datasentre"];
+  const typer = ["Ultralaveffekt systemer", "Innvevde systemer", "Mobiltelefoner", "Bærbare datamaskiner", "Stasjonære datamaskiner", "Servere", "Datasentere og superdatamaskiner"];
   return (
     <Figure id="l1-effekt" label="Sju datamaskintyper plassert etter effektforbruk, fra lavest til høyest." width={640} height={236}>
       <line x1={40} y1={60} x2={610} y2={60} stroke={MUTED} strokeWidth={2} markerEnd="url(#l1-effekt)" />
