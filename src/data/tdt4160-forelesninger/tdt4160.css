@@ -357,3 +357,33 @@
 .fl-root .t4160-ref-ramme { display: block; width: 100%; height: min(72vh, 900px); border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
 .fl-root .t4160-ref-merk { font-size: 0.88rem; color: var(--muted); }
 .fl-root .t4160-ref-merk a { color: var(--accent); }
+
+/* Illustrasjoner er merket tydelig, så de ikke forveksles med eksamensoppgaver. */
+.fl-root .t4160-ek-illustrasjon { border-style: dashed; border-color: var(--teal); }
+.fl-root .t4160-ek-merke-ill { border-style: dashed; color: var(--teal); }
+.fl-root .t4160-ek-merk-blokk { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 6px; font-size: 0.92rem; }
+.fl-root .t4160-ek-merk-blokk p { margin: 0; }
+.fl-root .t4160-ek-gitt, .fl-root .t4160-ek-kunne { margin: 6px 0 0; }
+
+/* PDF-visning (gjenbrukbar): verktøylinje over rammen, rammen fyller dialogen. */
+.fl-root .t4160-pdf { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fl-root .t4160-pdf-verktoy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fl-root .t4160-pdf-verktoy .t4160-ref-knapp:disabled { opacity: 0.45; cursor: default; }
+.fl-root .t4160-pdf-side { font-size: 0.9rem; color: var(--muted); }
+.fl-root .t4160-pdf-zoom { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.9rem; font-weight: 600; }
+.fl-root .t4160-pdf-zoom select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+@media (max-width: 640px) {
+  .fl-root .t4160-ref-bakgrunn { padding: 0; align-items: stretch; }
+  .fl-root .t4160-ref-dialog { width: 100%; max-height: 100vh; height: 100%; border-radius: 0; }
+  .fl-root .t4160-ref-ramme { height: calc(100vh - 230px); min-height: 360px; }
+  .fl-root .t4160-pdf-zoom { margin-left: 0; }
+}
+
+/* Begrepskort: to eller tre begreper side om side, med formel og forklaring. Brukes i stedet for tabeller med tekst. */
+.fl-root .t4160-begrep-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0; }
+.fl-root .t4160-begrep { padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-begrep strong { display: block; margin-bottom: 4px; }
+.fl-root .t4160-begrep p { margin: 4px 0; }
+.fl-root .t4160-formel { margin: 8px 0; padding: 6px 10px; border-radius: 8px; background: var(--code-bg); overflow-x: auto; }
+.fl-root .t4160-kunnskap-liste { list-style: none; padding: 0; }
+.fl-root .t4160-kunnskap-liste li { margin: 6px 0; }

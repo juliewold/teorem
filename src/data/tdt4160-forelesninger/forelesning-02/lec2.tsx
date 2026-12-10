@@ -1,27 +1,32 @@
 import { useState, type ReactNode } from "react";
 import { Boks, Figur, KunnskapsTag, Svar } from "../shared/innhold";
 import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
+import { ReferansekortKnapp } from "../shared/referansekort";
 import { brikkeStil, ROLLE_FOR } from "../shared/farger";
 import {
   FigurAmdahl,
+  FigurAmdahlTak,
   FigurAmdahlTidslinje,
   FigurEnergi,
-  FigurIronLawSteg,
-  FigurKjerner,
-  FigurKjoretidOgGjennomstromning,
-  FigurOverflyt,
-  FigurPlassverdi,
-  FigurRegistre,
-  FigurTwosComplementSteg,
   FigurFortegnsutvidelse,
   FigurHexBit,
   FigurInstruksjonsfelt,
   FigurIronLaw,
+  FigurIronLawSteg,
+  FigurKjerner,
+  FigurKjoretidOgGjennomstromning,
   FigurKlokke,
   FigurLwAdresse,
   FigurOrdIMinnet,
+  FigurOverflyt,
+  FigurPlassverdi,
+  FigurRefKortRFormat,
+  FigurRegistre,
   FigurSammeEndring,
+  FigurSkift,
   FigurTwosComplement,
+  FigurTwosComplementSteg,
+  FigurUttrykkTre,
 } from "./lec2-figurer";
 import {
   amdahlNyTid,
@@ -35,8 +40,7 @@ import {
 } from "./beregninger";
 
 // Forelesning 2. Tema 1.3 og 1.4 handler om ytelse. Tema 2.1 og 2.2 er introduksjon til instruksjonssettet.
-// Hvert tema har samme rekkefølge: hva du skal kunne, enkel forklaring, visuelt, metode, eksamen, prøv selv, oppsummering.
-// Eksamensreferansene er hentet fra eksamensoppgavene og sensorveiledningene. Øvingene under «Prøv selv» er egne, ikke eksamensoppgaver.
+// Hvert tema har samme rekkefølge: mål, forklaring med figurer, metode, eksamensoppgaver, prøv selv og oppsummering.
 
 const norsk = (n: number, desimaler = 4) => n.toLocaleString("nb-NO", { maximumFractionDigits: desimaler });
 
@@ -199,200 +203,133 @@ export function Tema13() {
     <div className="t4160-tema">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
-        <table className="t4160-tabell">
-          <thead><tr><th>Mål</th><th>Type</th><th>Hva det betyr på eksamen</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>De viktigste ytelsesmetrikkene i datamaskinarkitektur</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>Kjøretid og gjennomstrømning er grunnlaget for alle ytelsesspørsmål.</td>
-            </tr>
-            <tr>
-              <td>Forskjellen på kjøretid og gjennomstrømning, og når du bruker hvilken</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>Lavere kjøretid er bedre. Høyere gjennomstrømning er bedre.</td>
-            </tr>
-            <tr>
-              <td>«The Iron Law» og bruk av den til å forutsi endringer i kjøretid</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>Formelen må du kunne skrive selv, og bruke den til å forutsi endringer.</td>
-            </tr>
-            <tr>
-              <td>Ytelsesforbedring i prosent, og forskjellen fra redusert kjøretid</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>K26 oppgave 5.5 spør etter en prosentvis forbedring, og sensorene skiller den fra redusert kjøretid.</td>
-            </tr>
-            <tr>
-              <td>Hvordan spenning og klokkefrekvens påvirker effektforbruk</td>
-              <td><KunnskapsTag type="grunn" /></td>
-              <td>Du må kunne forklare sammenhengen mellom spenning, klokkefrekvens og effektforbruk.</td>
-            </tr>
-            <tr>
-              <td>Testprogramsamlinger og hvorfor de brukes</td>
-              <td><KunnskapsTag type="grunn" /></td>
-              <td>Du må vite hva en testprogramsamling er, og hvorfor den brukes.</td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 1.6–1.9 (læringsutbyttedokumentet).</p>
+        <ul className="t4160-kunnskap-liste">
+          <li><KunnskapsTag type="maa" /> Kjøretid og gjennomstrømning, og når du bruker hvilken.</li>
+          <li><KunnskapsTag type="maa" /> The Iron Law, T = I · CPI · P. Du må kunne bruke den til å regne ut endringer.</li>
+          <li><KunnskapsTag type="maa" /> Prosentvis ytelsesforbedring, og forskjellen fra redusert kjøretid. K26 oppgave 5.5 spør etter dette.</li>
+          <li><KunnskapsTag type="grunn" /> Hvordan spenning og klokkefrekvens påvirker effekt.</li>
+          <li><KunnskapsTag type="grunn" /> Hva en testprogramsamling er, og hvorfor den brukes.</li>
+        </ul>
+        <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 1.6–1.9.</p>
       </section>
 
       <section>
-        <h3>Symboler</h3>
-        <p>Disse betegnelsene brukes i resten av temaet. Lær dem før du leser formlene.</p>
-        <table className="t4160-tabell">
-          <thead><tr><th>Symbol</th><th>Betyr</th><th>Enhet</th></tr></thead>
-          <tbody>
-            <tr><td><code>T</code></td><td>Kjøretid: tiden fra programmet starter til det er ferdig</td><td>sekunder (s)</td></tr>
-            <tr><td><code>I</code></td><td>Antall instruksjoner i programmet</td><td>ingen</td></tr>
-            <tr><td><code>CPI</code></td><td>Klokkesykler per instruksjon i snitt</td><td>sykler per instruksjon</td></tr>
-            <tr><td><code>f</code></td><td>Klokkefrekvens: hvor mange sykler per sekund</td><td>hertz (Hz), 1 GHz = 10⁹ Hz</td></tr>
-            <tr><td><code>P</code></td><td>Klokkeperiode, tiden for én sykel: P = 1 / f</td><td>sekunder (s)</td></tr>
-            <tr><td><code>u</code></td><td>Verdien før en endring (utgangspunktet)</td><td>samme enhet som verdien</td></tr>
-            <tr><td><code>n</code></td><td>Verdien etter en endring (den nye verdien)</td><td>samme enhet som verdien</td></tr>
-          </tbody>
-        </table>
-        <p>Enhetene forkorter seg til sekunder: <code>T = I · CPI · P</code>, der <code>P = 1 / f</code>.</p>
-      </section>
-
-      <section>
-        <h3>Enkel forklaring</h3>
-        <h4>Kjøretid og gjennomstrømning</h4>
-        <p><strong>Kjøretid</strong> er tiden fra et program starter til det er ferdig. Lavere tall er bedre. <strong>Gjennomstrømning</strong> er hvor mye arbeid som blir gjort per tidsenhet. Høyere tall er bedre.</p>
-        <p>Ytelse er det motsatte av kjøretid: <strong>ytelse = 1 / T</strong>. Hvis T halveres, blir ytelsen dobbelt så høy.</p>
-
-        <h4>Klokken</h4>
-        <p>Datamaskiner er synkrone. Det betyr at tilstanden endres ved hver takt fra en klokke. Klokkeperioden <code>P</code> er tiden mellom to takter, og <strong>f = 1 / P</strong>.</p>
-
-        <h4>The Iron Law</h4>
-        <p>Kjøretiden kan regnes ut fra tre faktorer:</p>
-        <ol>
-          <li><strong>Antall instruksjoner</strong> <code>I</code>: hvor mange instruksjoner programmet kjører.</li>
-          <li><strong>Klokkesykler per instruksjon</strong> <code>CPI</code>: hvor mange sykler hver instruksjon tar i snitt. Lavere CPI er bedre. <strong>IPC = 1 / CPI</strong> er det motsatte, og høyere IPC er bedre.</li>
-          <li><strong>Sekunder per klokkesyklus</strong> <code>P</code>: klokkeperioden.</li>
-        </ol>
-        <p>Multipliserer du de tre, får du kjøretiden: <strong>T = I · CPI · P</strong>.</p>
-
-        <h4>Energi og effekt</h4>
-        <p><strong>Effekt</strong> er energi per sekund, målt i watt (W). <strong>Energi</strong> er effekt ganger tid, målt i joule (J), der 1 J = 1 W · s.</p>
-
-        <h4>Testprogramsamlinger</h4>
-        <p>Den grunnleggende ytelsesmålingen er kjøretiden til ekte programmer. En <strong>testprogramsamling</strong> er en samling slike programmer. Samlingen skal være representativ for en typisk arbeidslast.</p>
-      </section>
-
-      <section>
-        <h3>Tre måter å si det samme på</h3>
-        <p>Eksamensoppgavene bruker ordene «raskere», «forbedring» og «reduksjon» om ulike ting. Regn alltid ut det oppgaven spør etter. Eksemplet nedenfor har den opprinnelige kjøretiden u = 100 s og den nye kjøretiden n = 80 s.</p>
-        <table className="t4160-tabell">
-          <thead><tr><th>Begrep</th><th>Formel</th><th>Svar</th><th>Hva det betyr</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>Redusert kjøretid</td>
-              <td>u − n, eller (u − n) / u</td>
-              <td>20 s, eller 20 %</td>
-              <td>Programmet tar 20 % mindre tid. Dette er en reduksjon i tid.</td>
-            </tr>
-            <tr>
-              <td>Speedup (hvor mange ganger raskere)</td>
-              <td>u / n</td>
-              <td>1,25</td>
-              <td>Forholdet mellom to kjøretider. Speedup er et forhold uten enhet.</td>
-            </tr>
-            <tr>
-              <td>Prosentvis ytelsesforbedring</td>
-              <td>u / n − 1</td>
-              <td>0,25, altså 25 %</td>
-              <td>Ytelsen øker med 25 %. Dette er ikke det samme som 20 % lavere tid.</td>
-            </tr>
-          </tbody>
-        </table>
-        <p><strong>Viktig:</strong> 20 % lavere kjøretid gir ikke 20 % bedre ytelse. Det er grunnen til at du må lese oppgaven nøye.</p>
-        <Figur tekst="Figur 1: Samme endring, 100 s til 80 s. Den tapte tiden er oransje, og forholdet og prosenten er regnet ut av figuren.">
-          <FigurSammeEndring />
-        </Figur>
-              </section>
-
-      <section>
-        <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 2: Kjøretid og gjennomstrømning. Én kjerne gir kortest kjøretid per program, men fire kjerner gir flest ferdige programmer per sekund. Eksempelet er illustrasjon med egne tall.">
+        <h3>Kjøretid og gjennomstrømning</h3>
+        <p><strong>Kjøretid</strong> er tiden fra programmet starter til det er ferdig. Lavere er bedre. <strong>Gjennomstrømning</strong> er hvor mye arbeid som blir gjort per tidsenhet. Høyere er bedre.</p>
+        <Figur tekst="Én kjerne gir kortest kjøretid per program. Fire kjerner gir flest ferdige programmer per sekund. Tallene er egne eksempler.">
           <FigurKjoretidOgGjennomstromning />
         </Figur>
-        <Figur tekst="Figur 3: Kjøretidsformelen. Tre faktorer ganges sammen, og resultatet er kjøretiden i sekunder.">
+      </section>
+
+      <section>
+        <h3>The Iron Law</h3>
+        <p>Kjøretiden er produktet av tre faktorer:</p>
+        <p className="t4160-formel"><strong>T = I · CPI · P</strong>, der <strong>P = 1 / f</strong></p>
+        <Figur tekst="Antall instruksjoner, klokkesykler per instruksjon og sekunder per syklus ganges sammen.">
           <FigurIronLaw />
         </Figur>
-        <Figur tekst="Figur 4: Kjøretidsformelen med mellomregninger. Tallene er 2 · 10⁹ instruksjoner, CPI 1,5 og 2 GHz. Det blir 3 · 10⁹ sykler, og 1,5 sekunder.">
+        <Figur tekst="2 · 10⁹ instruksjoner gir 3 · 10⁹ sykler ved CPI 1,5. Med 2 GHz blir kjøretiden 1,5 sekunder.">
           <FigurIronLawSteg />
         </Figur>
-        <Figur tekst="Figur 5: Klokkeperioden er tiden mellom to like punkter på klokkesignalet. Frekvensen er 1 delt på perioden.">
+        <Figur tekst="Klokkeperioden P er tiden mellom to like punkter. Frekvensen er 1 delt på perioden.">
           <FigurKlokke />
         </Figur>
-        <Figur tekst="Figur 6: Begge maskinene bruker samme energi. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
-          <FigurEnergi />
-        </Figur>
-        <p>Prøv kjøretidsformelen med egne tall. Endre klokkefrekvensen og se hvordan kjøretiden endrer seg:</p>
+        <p>Lavere CPI er bedre. IPC = 1 / CPI er det motsatte, og høyere IPC er bedre.</p>
+        <p>Prøv kjøretidsformelen med egne tall:</p>
         <YtelseKalkulator />
       </section>
 
       <section>
-        <h3>Metode steg for steg</h3>
-        <Boks tittel="Regnemetode A: kjøretid med The Iron Law" variant="tips">
+        <h3>Tre begreper som ser like ut</h3>
+        <p>Oppgavene bruker ordene «raskere», «forbedring» og «reduksjon» om ulike ting. Eksempelet har opprinnelig kjøretid u = 100 s og ny kjøretid n = 80 s.</p>
+        <Figur tekst="Samme endring, fra 100 s til 80 s. Den tapte tiden er oransje.">
+          <FigurSammeEndring />
+        </Figur>
+        <div className="t4160-begrep-rad">
+          <div className="t4160-begrep">
+            <strong>Redusert kjøretid</strong>
+            <p><code>u − n</code> eller <code>(u − n) / u</code></p>
+            <p>20 s, eller 20 % mindre tid.</p>
+          </div>
+          <div className="t4160-begrep">
+            <strong>Speedup</strong>
+            <p><code>u / n</code></p>
+            <p>1,25 ganger raskere. Et forhold uten enhet.</p>
+          </div>
+          <div className="t4160-begrep">
+            <strong>Prosentvis ytelsesforbedring</strong>
+            <p><code>u / n − 1</code></p>
+            <p>0,25, altså 25 % bedre ytelse.</p>
+          </div>
+        </div>
+        <p><strong>Viktig:</strong> 20 % lavere kjøretid gir ikke 20 % bedre ytelse. Les hva oppgaven spør etter.</p>
+      </section>
+
+      <section>
+        <h3>Energi og effekt</h3>
+        <p><strong>Effekt</strong> er energi per sekund, målt i watt (W). <strong>Energi</strong> er effekt ganger tid, målt i joule (J), der 1 J = 1 W · s. Figuren viser to maskiner med samme energi.</p>
+        <Figur tekst="Begge maskinene bruker 12 J. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
+          <FigurEnergi />
+        </Figur>
+        <p>Effekten øker når klokkefrekvensen og spenningen øker. Derfor er høy klokkefrekvens dyr i energi, selv om den gir kortere kjøretid.</p>
+      </section>
+
+      <section>
+        <h3>Testprogramsamlinger</h3>
+        <p>Den viktigste ytelsesmålingen er kjøretiden til ekte programmer. En <strong>testprogramsamling</strong> er en samling slike programmer, og den skal være representativ for en typisk arbeidslast.</p>
+      </section>
+
+      <section>
+        <h3>Metode</h3>
+        <Boks tittel="Kjøretid med The Iron Law" variant="tips">
           <ol>
-            <li><strong>Hva spør oppgaven etter?</strong> Kjøretid T i sekunder, eller CPI, eller f.</li>
-            <li><strong>Hva er oppgitt?</strong> Skriv opp I, CPI og f. Frekvensen er ofte i GHz.</li>
-            <li><strong>Antall sykler:</strong> I · CPI.</li>
-            <li><strong>Formel:</strong> T = (I · CPI) / f. Du deler på f fordi P = 1 / f.</li>
-            <li><strong>Enheter:</strong> 1 GHz = 10<sup>9</sup> Hz. Regn i hertz, slik at svaret blir i sekunder.</li>
-            <li><strong>Svar med enhet:</strong> for eksempel «1,5 s».</li>
+            <li><strong>Hva spør oppgaven etter?</strong> Kjøretid T, CPI eller f.</li>
+            <li><strong>Hva er oppgitt?</strong> I, CPI og f. Frekvensen er ofte i GHz.</li>
+            <li><strong>Sykler:</strong> I · CPI.</li>
+            <li><strong>Tid:</strong> T = (I · CPI) / f. Du deler på f fordi P = 1 / f.</li>
+            <li><strong>Enheter:</strong> 1 GHz = 10⁹ Hz. Regn i hertz, slik at svaret blir i sekunder.</li>
           </ol>
         </Boks>
-        <Boks tittel="Regnemetode B: prosentvis ytelsesforbedring" variant="tips">
+        <Boks tittel="Prosentvis ytelsesforbedring" variant="tips">
           <ol>
-            <li><strong>Hva spør oppgaven etter?</strong> Hvor mye bedre den nye løsningen er, i prosent.</li>
-            <li><strong>Hva er oppgitt?</strong> Verdien før, u, og verdien etter, n.</li>
             <li><strong>Lavere tall er bedre</strong> (kjøretid, sykler): forbedring = u / n − 1.</li>
             <li><strong>Høyere tall er bedre</strong> (gjennomstrømning): forbedring = n / u − 1.</li>
-            <li><strong>Svar i prosent.</strong> Verdien går fra 35 til 31 sykler: 35 / 31 − 1 = 0,129, altså 12,9 %.</li>
           </ol>
-          <p><strong>Vanlig feil:</strong> Å gå fra 35 til 31 er en reduksjon på 4/35 ≈ 11,4 % i tid, men ytelsen blir 12,9 % høyere.</p>
+          <p>Eksempel: 35 sykler blir til 31. Forbedringen er 35 / 31 − 1 = 0,129, altså 12,9 %. Reduksjonen i tid er 4/35 ≈ 11,4 %.</p>
         </Boks>
       </section>
 
       <section>
-        <h3>Eksamensoppgaver og løsningsmetode</h3>
+        <h3>Eksamensoppgave</h3>
         <EksamenBoks
           kilde="K26 oppgave 5.5: forslag til optimalisering"
-          sporsmal="Foreslå én optimalisering, begrunn den, og estimer den prosentvise ytelsesforbedringen."
+          sporsmal="Foreslå én optimalisering som reduserer kjøretiden. Begrunn den, og estimer den prosentvise ytelsesforbedringen. Oppgaven viser samlebåndsprogrammet fra oppgave 5.3 og 5.4, med 35 klokkesykler."
+          finne={<p>Én optimalisering, begrunnelsen for den, og forbedringen i prosent.</p>}
           kunne={["Redusert kjøretid og økt ytelse er ikke det samme", "Forbedring = u / n − 1"]}
           steg={
             <EksamenSteg>
-              <li>Bytt rekkefølgen på to add-instruksjoner i løkka, slik at en lesing ikke må vente. Det sparer 1 sykel per iterasjon, altså 4 sykler totalt.</li>
-              <li>Ny kjøretid: 35 − 4 = 31 sykler. Forbedring: 35 / 31 − 1 = <strong>12,9 %</strong>.</li>
-              <li>Kombinerer man to uavhengige optimaliseringer, blir det 35 → 28 sykler, og forbedringen blir 35 / 28 − 1 = <strong>25,0 %</strong>.</li>
+              <li><strong>Optimalisering:</strong> bytt rekkefølgen på de to add-instruksjonene i løkka, slik at lesebruken av x7 ikke gir stans. Det sparer 1 sykel i hver av de 4 iterasjonene, altså 4 sykler totalt.</li>
+              <li><strong>Ny kjøretid:</strong> 35 − 4 = 31 sykler. Forbedring: 35 / 31 − 1 = <strong>12,9 %</strong>.</li>
+              <li><strong>To uavhengige optimaliseringer:</strong> 4 sykler fra omorganiseringen og 3 sykler fra en komparator i ID gir 35 − 4 − 3 = 28 sykler. Forbedring: 35 / 28 − 1 = <strong>25,0 %</strong>.</li>
             </EksamenSteg>
           }
           svar={
             <>
-              <p>Sensorene påpeker at det er <strong>ikke det samme</strong> å redusere kjøretiden og å øke ytelsen. Det er akkurat forskjellen i boksen «Tre måter å si det samme på».</p>
-              <p>Tallet 35 kommer fra oppgave 5.3 og 5.4, som handler om samlebånd.</p>
+              <p>Foreslå å bytte rekkefølgen på add-instruksjonene. Det sparer 4 sykler, og ytelsen øker med 12,9 %.</p>
+              <p>Sensorene påpeker at det er <strong>ikke det samme</strong> å redusere kjøretiden og å øke ytelsen. Se begrepene over.</p>
             </>
           }
-        />
-        <EksamenBoks
-          kilde="D24 oppgave 5.4: speedup når en del venter på minnet"
-          sporsmal="Hva blir speedupen når en del av kjøretiden venter på minnet? Oppgaven bruker Amdahls lov."
-          svar={<p>Se tema 1.4 for steg for steg, med tallene fra Amdahl-kalkulatoren.</p>}
         />
       </section>
 
       <section>
         <h3>Prøv selv</h3>
-        <p className="t4160-merk">Dette er egne øvingsoppgaver, ikke eksamensoppgaver. De bruker samme metoder som Teoretisk øving 1.</p>
+        <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Maskin A bruker 60 s, og maskin B bruker 72 s på samme program. Hvor mange sekunder raskere er A? Hva er speedup, og hva er den prosentvise ytelsesforbedringen?">
-          <p>Differanse: 72 − 60 = <strong>12 s</strong>.</p>
-          <p>Speedup: 72 / 60 = <strong>1,2</strong>. Prosentvis forbedring: 72 / 60 − 1 = 0,2 = <strong>20 %</strong>.</p>
+          <p>Differanse: 72 − 60 = <strong>12 s</strong>. Speedup: 72 / 60 = <strong>1,2</strong>. Prosentvis forbedring: 72 / 60 − 1 = <strong>20 %</strong>.</p>
         </Svar>
         <Svar sporsmal="Et program kjører 250 instruksjoner og bruker 400 klokkesykler. Hva er CPI?">
-          <p>CPI = sykler / instruksjoner = 400 / 250 = <strong>1,6</strong>.</p>
+          <p>CPI = 400 / 250 = <strong>1,6</strong>.</p>
         </Svar>
         <Svar sporsmal="Hva er klokkeperioden i picosekunder for en prosessor med 4 GHz?">
           <p>P = 1 / (4 · 10⁹ Hz) = 0,25 · 10⁻⁹ s = <strong>250 ps</strong>.</p>
@@ -408,7 +345,7 @@ export function Tema13() {
           <ul>
             <li>Kjøretid er den viktigste ytelsesmåten. Lavere kjøretid er bedre.</li>
             <li>The Iron Law: T = I · CPI · P, der P = 1 / f.</li>
-            <li>Redusert tid, speedup og prosentvis forbedring er tre ulike tall. Les hva oppgaven spør etter.</li>
+            <li>Redusert tid, speedup og prosentvis forbedring er tre ulike tall.</li>
           </ul>
         </Boks>
       </section>
@@ -423,102 +360,75 @@ export function Tema14() {
     <div className="t4160-tema">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
-        <table className="t4160-tabell">
-          <thead><tr><th>Mål</th><th>Type</th><th>Hva det betyr på eksamen</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>Hvorfor nesten alle datamaskiner i dag har flere prosessorkjerner</td>
-              <td><KunnskapsTag type="grunn" /></td>
-              <td>Læringsutbyttedokumentet oppgir ingen spesielt relevante eksamensoppgaver for dette målet. Forklaringen trenger du for å forstå Amdahls lov.</td>
-            </tr>
-            <tr>
-              <td>Amdahls lov for å analysere ytelsesforbedring</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>Formelen må du kunne skrive selv. D24 oppgave 5.4 bruker den, og den er oppført under T1.3.</td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 1.8 og 1.11 (læringsutbyttedokumentet).</p>
+        <ul className="t4160-kunnskap-liste">
+          <li><KunnskapsTag type="grunn" /> Hvorfor nesten alle datamaskiner i dag har flere prosessorkjerner.</li>
+          <li><KunnskapsTag type="maa" /> Amdahls lov, og bruk av den til å regne ut speedup.</li>
+        </ul>
+        <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 1.8 og 1.11. Eksamensoppgaver som bruker hurtigbuffer, for eksempel D24 oppgave 5.4, løses i forelesningen om hurtigbuffer.</p>
       </section>
 
       <section>
-        <h3>Symboler</h3>
-        <table className="t4160-tabell">
-          <thead><tr><th>Symbol</th><th>Betyr</th></tr></thead>
-          <tbody>
-            <tr><td><code>f</code></td><td>Andelen av den opprinnelige kjøretiden som forbedres. 40 % skrives som 0,4.</td></tr>
-            <tr><td><code>s</code></td><td>Forbedringsfaktoren: hvor mange ganger raskere den delen blir.</td></tr>
-            <tr><td><code>T</code></td><td>Den opprinnelige kjøretiden.</td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section>
-        <h3>Enkel forklaring</h3>
-        <h4>Hvorfor flere kjerner?</h4>
-        <p>Ytelsesforbedringen kom tidligere først og fremst fra parallellitet mellom instruksjoner. Nå kommer den først og fremst fra parallellitet mellom tråder og programmer. Derfor har nesten alle prosessorer flere kjerner.</p>
-
-        <h4>Amdahls lov</h4>
-        <p>Gevinsten av en optimalisering er begrenset av den delen du ikke optimaliserer. Prinsippet kalles «make the common case fast». Det betyr at du må måle først, og så optimalisere det som tar mest tid.</p>
-        <p>Den nye kjøretiden er den delen som ikke forbedres, pluss den delen som forbedres delt på forbedringsfaktoren:</p>
-        <p><strong>ny tid = T · (1 − f) + T · f / s</strong></p>
-        <p>Speedup er den gamle tiden delt på den nye: <strong>speedup = T / ny tid = 1 / ((1 − f) + f / s)</strong>.</p>
-      </section>
-
-      <section>
-        <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 7: Flere kjerner. Fire oppgaver på 4 s hver tar 16 s på én kjerne, og 4 s når de kjører samtidig.">
+        <h3>Hvorfor flere kjerner?</h3>
+        <p>Ytelsesforbedringen kom tidligere først og fremst fra parallellitet mellom instruksjoner. Nå kommer den fra parallellitet mellom tråder og programmer. Derfor har nesten alle prosessorer flere kjerner.</p>
+        <Figur tekst="Fire oppgaver på 4 s hver tar 16 s på én kjerne, og 4 s når de kjører samtidig på fire kjerner.">
           <FigurKjerner />
         </Figur>
-        <Figur tekst="Figur 8: Tidslinjer før og etter forbedringen. Bare multiplikasjonen er forbedret, og den blir to ganger raskere.">
+      </section>
+
+      <section>
+        <h3>Amdahls lov</h3>
+        <p>Gevinsten av en optimalisering er begrenset av den delen du ikke optimaliserer. Mål først, og optimaliser deretter det som tar mest tid. Prinsippet kalles «make the common case fast».</p>
+        <p>Symbolene er <code>T</code> den opprinnelige kjøretiden, <code>f</code> andelen som forbedres (40 % skrives som 0,4), og <code>s</code> forbedringsfaktoren.</p>
+        <p className="t4160-formel"><strong>ny tid = T · (1 − f) + T · f / s</strong></p>
+        <p className="t4160-formel"><strong>speedup = T / ny tid = 1 / ((1 − f) + f / s)</strong></p>
+        <Figur tekst="Bare multiplikasjonen er forbedret, og den blir to ganger raskere. Den grå delen er uendret.">
           <FigurAmdahlTidslinje />
         </Figur>
-        <Figur tekst="Figur 9: Et eksempel på Amdahls lov. Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
+        <Figur tekst="Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
           <FigurAmdahl />
         </Figur>
-        <p>Regnet ut fra quizen (totalt 100 s): multiplikasjonen 2 ganger raskere gir 90 s, altså 100 / 90 − 1 = 11 % forbedring. Addisjonen 2 ganger raskere gir 85 s, altså 18 % forbedring. Fjerner du lesingen av inndata, blir det 99 s, altså 1 % forbedring.</p>
+        <p>Multiplikasjonen 2 ganger raskere gir 90 s, altså 11 % forbedring. Addisjonen 2 ganger raskere gir 85 s, altså 18 %. Fjerner du lesingen av inndata, blir det 99 s, altså 1 %.</p>
+        <Figur tekst="Med 90 % forbedret blir speedupen aldri større enn 10, selv om s går mot uendelig.">
+          <FigurAmdahlTak />
+        </Figur>
         <p>Prøv Amdahls lov med egne tall:</p>
         <AmdahlKalkulator />
       </section>
 
       <section>
-        <h3>Metode steg for steg</h3>
-        <Boks tittel="Regnemetode: speedup med Amdahls lov" variant="tips">
+        <h3>Metode</h3>
+        <Boks tittel="Speedup med Amdahls lov" variant="tips">
           <ol>
             <li><strong>Hva spør oppgaven etter?</strong> Speedup, ny kjøretid eller forbedring i prosent.</li>
-            <li><strong>Hva er oppgitt?</strong> Andelen f som forbedres, og forbedringsfaktoren s. Hvis oppgaven gir «den delen blir 0,52 ganger så lang», er s = 1 / 0,52.</li>
+            <li><strong>Hva er oppgitt?</strong> Andelen f som forbedres og forbedringsfaktoren s. Hvis den delen blir 0,52 ganger så lang, er s = 1 / 0,52.</li>
             <li><strong>Formel:</strong> speedup = 1 / ((1 − f) + f / s).</li>
-            <li><strong>Ny tid</strong> som andel av den gamle er (1 − f) + f / s. Gang med T hvis oppgaven spør om sekunder.</li>
-            <li><strong>Svar med enhet.</strong> Speedup er et forhold uten enhet, for eksempel 1,17. Forbedring i prosent er speedup − 1.</li>
+            <li><strong>Svar med enhet.</strong> Speedup er et forhold, for eksempel 1,17. Forbedring i prosent er speedup − 1.</li>
           </ol>
-        </Boks>
-        <Boks tittel="Viktig: den delen som ikke forbedres, setter taket" variant="tips">
-          <p>Når f = 0,9 og s er svært stor, går speedupen mot 1 / (1 − f) = 10. Den delen som ikke forbedres, begrenser hvor mye du kan vinne.</p>
         </Boks>
       </section>
 
       <section>
-        <h3>Eksamensoppgaver og løsningsmetode</h3>
+        <h3>Illustrasjon</h3>
         <EksamenBoks
-          kilde="D24 oppgave 5.4: speedup med minneventing"
-          sporsmal="30 % av kjøretiden er minneventing, og den delen blir 0,52 ganger så lang etter hurtigbufferen. Hva blir speedupen?"
-          kunne={["Amdahls lov med de to delene av kjøretiden", "Forbedring = speedup − 1"]}
+          type="illustrasjon"
+          kilde="Illustrasjon med egne tall"
+          sporsmal="30 % av kjøretiden blir to ganger raskere. Hva er speedupen, og hva er forbedringen i prosent?"
+          finne={<p>Speedupen, og forbedringen i prosent.</p>}
+          kunne={["Amdahls lov med f og s", "Forbedring = speedup − 1"]}
           steg={
             <EksamenSteg>
-              <li>Gi T = 10 s. De 70 % som ikke er minneventing, er 7 s, og de er uendret.</li>
-              <li>De 30 % som er minneventing, er 3 s. De blir 3 · 0,52 = 1,56 s.</li>
-              <li>Ny tid: 7 + 1,56 = 8,56 s. Speedup: 10 / 8,56 = <strong>1,17</strong>.</li>
+              <li><strong>Den uendrede delen:</strong> 1 − f = 0,7.</li>
+              <li><strong>Den forbedrede delen:</strong> f / s = 0,3 / 2 = 0,15.</li>
+              <li><strong>Ny tid:</strong> 0,7 + 0,15 = 0,85 av den gamle. Speedup: 1 / 0,85 = <strong>1,18</strong>.</li>
             </EksamenSteg>
           }
-          svar={
-            <p>Sensorveiledningen bruker formelen 0,7 · T + 0,3 · T · 0,52. Faktoren 0,52 bygger på hurtigbuffer, som ikke er i denne forelesningen. Her øver du Amdahl-delen med tallene over. Forbedringen er speedupen minus 1, altså 17 %.</p>
-          }
+          svar={<p>Speedupen er 1,18, og forbedringen er 18 %.</p>}
         />
       </section>
 
       <section>
         <h3>Prøv selv</h3>
-        <p className="t4160-merk">Egne øvingsoppgaver, ikke eksamensoppgaver.</p>
+        <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="40 % av programmet forbedres med faktor 4. Hva er speedupen?">
           <p>1 / (0,6 + 0,4 / 4) = 1 / 0,7 = <strong>1,43</strong>.</p>
         </Svar>
@@ -534,7 +444,7 @@ export function Tema14() {
         <h3>Oppsummering</h3>
         <Boks tittel="Det viktigste fra tema 1.4" variant="tips">
           <ul>
-            <li>Prosessorer har flere kjerner fordi parallellitet mellom tråder og programmer gir mest i dag.</li>
+            <li>Prosessorer har flere kjerner, fordi parallellitet mellom tråder og programmer gir mest i dag.</li>
             <li>Amdahls lov: speedup = 1 / ((1 − f) + f / s).</li>
             <li>Den delen som ikke forbedres, begrenser hvor mye du kan vinne.</li>
           </ul>
@@ -551,131 +461,87 @@ export function Tema21() {
     <div className="t4160-tema">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
-        <table className="t4160-tabell">
-          <thead><tr><th>Mål</th><th>Type</th><th>Hva det betyr på eksamen</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>De tre designprinsippene for instruksjonssett, og deres motivasjon</td>
-              <td><KunnskapsTag type="grunn" /></td>
-              <td>Prinsipp 1 og 2 står i denne forelesningen. Prinsipp 3 står i forelesning 3 (se under).</td>
-            </tr>
-            <tr>
-              <td>Oversette et enkelt høynivåuttrykk til assembly</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>Du må kunne skrive et uttrykk som add og sub med registre.</td>
-            </tr>
-            <tr>
-              <td>Adressen i en load- og store-instruksjon</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>D24 oppgave 1.3 spør om adressen i lw. Adressen er verdien i basisregisteret pluss offset.</td>
-            </tr>
-            <tr>
-              <td>Feltverdiene i en instruksjon (rs1, rs2, rd og immediate) i binær</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>D24 oppgave 1.2 krever binære feltverdier. Bruk metoden under, ikke pugg verdiene.</td>
-            </tr>
-            <tr>
-              <td>Opcode-, funct3- og funct7-verdier</td>
-              <td><KunnskapsTag type="slaa" /></td>
-              <td>Verdiene står i tabellen i oppgaven (K25, K26, D25). De står ikke på referansearket.</td>
-            </tr>
-          </tbody>
-        </table>
-        <Boks tittel="Delvis dekket i denne forelesningen" variant="tips">
-          <ul>
-            <li><strong>Designprinsipp 3</strong> er ikke i denne forelesningen. Det står i forelesning 3.</li>
-            <li><strong>Oversettelse fra assembly til maskinkode, instruksjonsformater, og minne og kontrollflyt</strong> fullføres i forelesning 3.</li>
-          </ul>
-        </Boks>
+        <ul className="t4160-kunnskap-liste">
+          <li><KunnskapsTag type="grunn" /> Designprinsipp 1 og 2. Prinsipp 3 står i forelesning 3.</li>
+          <li><KunnskapsTag type="maa" /> Oversette et uttrykk til assembly med registre.</li>
+          <li><KunnskapsTag type="maa" /> Adressen i lw og sw: basisregisteret pluss offset.</li>
+          <li><KunnskapsTag type="maa" /> Feltverdiene i en instruksjon i binær.</li>
+          <li><KunnskapsTag type="slaa" /> Opcode-, funct3- og funct7-verdier. De står i oppgaven, ikke på referansekortet.</li>
+        </ul>
         <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 2.1–2.7. Maskinkode, formater og kontrollflyt er i forelesning 3.</p>
       </section>
 
       <section>
-        <h3>Enkel forklaring</h3>
-        <h4>Instruksjonssettet</h4>
-        <p>Instruksjonssettet (ISA) er grensesnittet mellom programvare og maskinvare. Det er datamaskinens språk. Det finnes mange ISA-er, som x86 og Arm. Vi bruker <strong>RISC-V</strong>, som er en åpen standard.</p>
+        <h3>Instruksjonssettet</h3>
+        <p>Instruksjonssettet (ISA) er grensesnittet mellom programvare og maskinvare. Vi bruker <strong>RISC-V</strong>, som er en åpen standard. En aritmetisk instruksjon har én operasjon og tre operander:</p>
+        <p><code>add x11, x13, x14</code> betyr: legg sammen verdiene i x13 og x14, og skriv summen til x11.</p>
+        <Figur tekst="Verdiene i x13 og x14 legges sammen, og summen skrives til x11.">
+          <FigurRegistre />
+        </Figur>
+      </section>
 
-        <h4>Operasjon og operander</h4>
-        <p>En aritmetisk RISC-V-instruksjon har én operasjon og tre operander. Betydningen av <code>add x11, x13, x14</code> skrives slik:</p>
-        <p><code>Reg[11] &lt;= Reg[13] + Reg[14]</code></p>
-        <p>Det betyr: ta verdiene i x13 og x14, legg dem sammen, og skriv summen til x11. Det er én instruksjon og tre registernummer.</p>
+      <section>
+        <h3>Fra uttrykk til assembly</h3>
+        <p>Del uttrykket opp i delregninger. Hver operasjon blir én instruksjon, og hver variabel får sitt eget register.</p>
+        <Figur tekst="f = (g + h) − (i + j). Den innerste delen blir først, og resultatet bruker sub.">
+          <FigurUttrykkTre />
+        </Figur>
+        <Boks tittel="Metode: oversett f = (g + h) − (i + j)" variant="tips">
+          <ol>
+            <li><strong>Hva spør oppgaven etter?</strong> Assemblykode som gir f.</li>
+            <li><strong>Velg registre</strong> for g, h, i, j og f. Registervalget er fritt, så lenge hver variabel har sitt eget.</li>
+            <li><strong>Skriv delregningene:</strong> <code>add x5, x11, x12</code> gir x5 = g + h. <code>add x6, x13, x14</code> gir x6 = i + j.</li>
+            <li><strong>Skriv resultatet:</strong> <code>sub x10, x5, x6</code> gir f.</li>
+          </ol>
+        </Boks>
+      </section>
 
-        <h4>Designprinsipp 1: regelmessighet forenkler</h4>
-        <p>Regelmessige instruksjoner er enklere å bygge og å forstå. Alle aritmetiske instruksjoner har samme form: én operasjon og tre operander.</p>
-
-        <h4>Designprinsipp 2: mindre er raskere</h4>
-        <p>Det er få registre, x0 til x31, og hvert er 32 bit. Konstanter kan stå i instruksjonen som en <strong>immediate</strong>, for eksempel i <code>addi</code>.</p>
-
-        <h4>Designprinsipp 3: gode løsninger krever gode kompromiss</h4>
-        <p>Dette prinsippet står i forelesning 3. R-type-instruksjoner har ikke plass til konstanter, men konstanter er vanlige. Løsningen er flere instruksjonsformater, som holdes så like som mulig, slik at maskinen kan dekode dem enkelt.</p>
-
-        <h4>Registre og minne</h4>
-        <p>Operandene ligger i registre. Minnet er byte-adresserbart, og et 32-bit ord er fire byte. Neste ord ligger fire adresser lenger fram.</p>
-        <p><code>lw x9, 8(x22)</code> henter et ord fra minnet til x9, og adressen er verdien i x22 pluss 8. <code>sw x9, 8(x22)</code> gjør det motsatte.</p>
+      <section>
+        <h3>To designprinsipp</h3>
+        <div className="t4160-begrep-rad">
+          <div className="t4160-begrep">
+            <strong>1. Regelmessighet forenkler</strong>
+            <p>Alle aritmetiske instruksjoner har samme form: én operasjon og tre operander. Det gjør maskinen enklere å bygge og å forstå.</p>
+          </div>
+          <div className="t4160-begrep">
+            <strong>2. Mindre er raskere</strong>
+            <p>Det er 32 registre, x0 til x31, og hvert er 32 bit. Konstanter står i instruksjonen som en <strong>immediate</strong>, for eksempel i <code>addi</code>.</p>
+          </div>
+        </div>
+        <p>Designprinsipp 3, kompromisset med flere instruksjonsformater, står i forelesning 3.</p>
       </section>
 
       <section>
         <h3>Feltene i en instruksjon</h3>
-        <p>En instruksjon er et tall med 32 bit. Hvert felt har sin plass, og navnene brukes i oppgavene:</p>
-        <table className="t4160-tabell">
-          <thead><tr><th>Felt</th><th>Hva det er</th><th>Antall bit</th></tr></thead>
-          <tbody>
-            <tr><td><code>opcode</code></td><td>Hovedoperasjonen. Den står alltid nederst, i bit 6 til 0.</td><td>7</td></tr>
-            <tr><td><code>rd</code></td><td>Nummeret til destinasjonsregisteret</td><td>5</td></tr>
-            <tr><td><code>funct3</code>, <code>funct7</code></td><td>Tilleggskoder som skiller mellom instruksjoner med samme opcode</td><td>3 og 7</td></tr>
-            <tr><td><code>rs1</code>, <code>rs2</code></td><td>Nummeret til det første og andre kilderegisteret</td><td>5</td></tr>
-            <tr><td><code>imm</code></td><td>Konstanten (immediate), i 2-komplement</td><td>12 i I- og S-format</td></tr>
-          </tbody>
-        </table>
-        <p>Registernummeret er et 5-bit tall. x13 er 01101, og x20 er 10100.</p>
-      </section>
-
-      <section>
-        <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 10: Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
-          <FigurOrdIMinnet />
-        </Figur>
-        <Figur tekst="Figur 11: Registre i en add-instruksjon. Verdiene i x13 og x14 legges sammen, og summen skrives til x11.">
-          <FigurRegistre />
-        </Figur>
-        <Figur tekst="Figur 12: Feltene i add x11, x13, x14. Fargene er de samme som i F3 og F4: rd er turkis, rs1 grønn og rs2 rosa.">
+        <p>En instruksjon er et 32-bit tall. Hvert felt har sin plass. Fargene er de samme i alle figurene i faget.</p>
+        <Figur tekst="add x11, x13, x14 delt i felt. rd er turkis, rs1 grønn, rs2 rosa, og opcode står alltid nederst.">
           <FigurInstruksjonsfelt />
         </Figur>
-        <Figur tekst="Figur 13: Adressen i lw x9, 8(x14). Basisregisteret pluss offset gir adressen i minnet.">
-          <FigurLwAdresse />
+        <p>Når en oppgave spør om feltverdier, slår du opp formatet på referansekortet. Der står bitposisjonene for hvert felt.</p>
+        <Figur tekst="Slik står bitposisjonene for R-format på referansekortet. Feltene under er de samme som i figuren over.">
+          <FigurRefKortRFormat />
         </Figur>
-        <Boks tittel="Referansearket og oppgaven: hva står hvor?" variant="tips">
-          <table className="t4160-tabell">
-            <thead><tr><th>Hvor</th><th>Innhold</th></tr></thead>
-            <tbody>
-              <tr><td><strong>På referansearket</strong></td><td>Registernavn (x0–x31, ABI-navn som sp og a0), pseudoinstruksjoner, navn og format (R, I, S, SB, U, UJ) for hver instruksjon, og bitposisjonene for hvert felt.</td></tr>
-              <tr><td><strong>I oppgaven</strong></td><td>Tabellen med opcode-, funct3- og funct7-verdier for instruksjonene i oppgaven.</td></tr>
-              <tr><td><strong>Må du kunne selv</strong></td><td>Hex til binær, 2-komplement, regnemetoden for feltene, og hvilket format en instruksjon har.</td></tr>
-            </tbody>
-          </table>
-          <p>Ikke pugg opcode- og funct-verdiene. Eksamen gir dem, og det viktige er å bruke tabellen riktig.</p>
+        <ReferansekortKnapp sted="bit-diagrammet for R-format, som viser bit 31–25 til 6–0" />
+        <Boks tittel="Metode: binære feltverdier for add x1, x2, x3" variant="tips">
+          <ol>
+            <li>Finn registernummeret: x1 er 1, x2 er 2, x3 er 3.</li>
+            <li>Skriv hvert nummer som et 5-bit binært tall: rs1 = x2 = <code>00010</code>, rs2 = x3 = <code>00011</code>, rd = x1 = <code>00001</code>.</li>
+            <li>Skriv alle bitene, også nullene foran.</li>
+          </ol>
         </Boks>
       </section>
 
       <section>
-        <h3>Metode steg for steg</h3>
-        <Boks tittel="Regnemetode A: oversett f = (g + h) − (i + j) til assembly" variant="tips">
-          <ol>
-            <li><strong>Hva spør oppgaven etter?</strong> Assemblykode som gir f.</li>
-            <li><strong>Hva er oppgitt?</strong> Variablene g, h, i, j og f. Velg registre for dem.</li>
-            <li><strong>Del uttrykket opp i delregninger.</strong> Hver operasjon blir én instruksjon, med tre operander.</li>
-            <li><strong>Skriv instruksjonene:</strong> <code>add x5, x11, x12</code> gir x5 = g + h. <code>add x6, x13, x14</code> gir x6 = i + j. <code>sub x10, x5, x6</code> gir f.</li>
-          </ol>
-          <p>Registervalget er fritt, så lenge hver variabel har sitt eget register.</p>
-        </Boks>
-        <Boks tittel="Regnemetode B: binære feltverdier for add x1, x2, x3" variant="tips">
-          <ol>
-            <li>Finn registernummeret for hvert register: x1 er 1, x2 er 2, x3 er 3.</li>
-            <li>Skriv nummeret som et 5-bit binært tall: rs1 = x2 = <code>00010</code>, rs2 = x3 = <code>00011</code>, rd = x1 = <code>00001</code>.</li>
-            <li>Skriv ut alle bitene, også nullene foran.</li>
-          </ol>
-        </Boks>
-        <Boks tittel="Regnemetode C: adressen i lw og sw" variant="tips">
+        <h3>Minne og adresser</h3>
+        <p>Minnet er byte-adresserbart, og et 32-bit ord er fire byte. Neste ord ligger fire adresser lenger fram.</p>
+        <Figur tekst="Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
+          <FigurOrdIMinnet />
+        </Figur>
+        <p><code>lw rd, imm(rs1)</code> henter et ord fra minnet. Adressen er verdien i rs1 pluss offset.</p>
+        <Figur tekst="Adressen i lw x9, 8(x14): verdien i x14 pluss 8.">
+          <FigurLwAdresse />
+        </Figur>
+        <Boks tittel="Metode: adressen i lw og sw" variant="tips">
           <ol>
             <li>Finn basisregisteret, og verdien i det.</li>
             <li>Legg til offset (tallet foran parentesen).</li>
@@ -685,36 +551,35 @@ export function Tema21() {
       </section>
 
       <section>
-        <h3>Eksamensoppgaver og løsningsmetode</h3>
+        <h3>Eksamensoppgave</h3>
         <EksamenBoks
           kilde="D24 oppgave 1.3: adressen i lw"
-          sporsmal="Hva er adressen i lw når basisregisteret er x6 og offset er 8?"
+          sporsmal="Hvordan regner lw x7, 8(x6) ut adressen som skal lastes fra minnet?"
+          finne={<p>Hvilken adresse lw leser fra, og hvordan den regnes ut.</p>}
+          paaKortet={["Instruksjonen lw: formatet er I, og syntaksen er rd, imm(rs1). Finn den i instruksjonslisten."]}
           kunne={["Adressen er basisregisteret pluss offset"]}
-          svar={<p>Adressen er x6 + 8. Det er svaret i sensorveiledningen.</p>}
+          steg={
+            <EksamenSteg>
+              <li><strong>Basisregisteret</strong> er x6. Verdien i x6 er grunnadressen.</li>
+              <li><strong>Offset</strong> er 8, tallet foran parentesen.</li>
+              <li><strong>Adressen</strong> er verdien i x6 + 8.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Verdien i x6 legges til 8. Det er adressen lw leser fra.</p>}
         />
-        <Boks tittel="K26, D25 og K25: tabell i oppgaven" variant="tips">
-          <p>Oppgavene om maskinkode gir en tabell med opcode, funct3 og funct7 for instruksjonene i oppgaven. Tabellen i oppgaven gir verdiene. Bruk den, og lær deg ikke verdiene utenat.</p>
-          <p>Maskinkode, formater og kontrollflyt er i forelesning 3.</p>
-        </Boks>
-        <Boks tittel="Avvik i eksamenstabellene: sub" variant="tips">
-          <p>Tabellene i K25, K26 og D25 oppgir funct7 = 0110000 for <code>sub</code>. Den offisielle RISC-V-spesifikasjonen har 0100000 for <code>sub</code>, det samme som for <code>sra</code>. Lær 0100000. 0110000 er en feil i tabellen, og ikke en måte å kode <code>sub</code> på.</p>
-          <p>Eksamen bruker tabellen i oppgaven. Ta avviket opp med faglærer før eksamen, slik at du vet hva som er forventet i besvarelsen.</p>
-          <p>Sensorveiledningen for K26 sier at opcode står på referansekortet. Kortet har ikke opcode-verdier, så opcode må oppgis i oppgaven. Dette er et avvik fra sensorveiledningen.</p>
-        </Boks>
       </section>
 
       <section>
         <h3>Prøv selv</h3>
-        <p className="t4160-merk">Egne øvingsoppgaver, ikke eksamensoppgaver.</p>
+        <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Hva gjør add x11, x13, x14?">
           <p>Legger verdiene i x13 og x14 sammen, og lagrer summen i x11.</p>
         </Svar>
         <Svar sporsmal="x2 inneholder 0x10000000. Hvilken adresse leser lw x9, 12(x2)? Og hva er feltverdiene rs1, rd og imm i binær?">
-          <p>0x10000000 + 12 = <strong>0x1000000C</strong>.</p>
-          <p>rs1 = x2 = 00010. rd = x9 = 01001. imm = 12 = 0000 0000 1100.</p>
+          <p>0x10000000 + 12 = <strong>0x1000000C</strong>. rs1 = x2 = 00010. rd = x9 = 01001. imm = 12 = 0000 0000 1100.</p>
         </Svar>
         <Svar sporsmal="Hva er immediate-feltet for sw x5, -4(x6), i 12 bit?">
-          <p>−4 i 12 bit: 0000 0000 0100 → invertert 1111 1111 1011 → pluss 1 gir <strong>1111 1111 1100</strong>.</p>
+          <p>−4 i 12 bit: 0000 0000 0100, inverter til 1111 1111 1011, og legg til 1. Det gir <strong>1111 1111 1100</strong>.</p>
         </Svar>
       </section>
 
@@ -725,7 +590,7 @@ export function Tema21() {
             <li>Et uttrykk blir til instruksjoner med én operasjon og tre operander.</li>
             <li>Registre er raske, men det er få av dem. Minnet er større, og et ord er fire byte.</li>
             <li>Adressen i lw og sw er basisregisteret pluss offset.</li>
-            <li>Opcode-tabellen står i oppgaven. Du må kunne bruke den og gjøre om tall riktig.</li>
+            <li>Formatet finner du på referansekortet. Opcode og funct-verdiene finner du i oppgaven.</li>
           </ul>
         </Boks>
       </section>
@@ -740,159 +605,117 @@ export function Tema22() {
     <div className="t4160-tema">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
-        <table className="t4160-tabell">
-          <thead><tr><th>Mål</th><th>Type</th><th>Hva det betyr på eksamen</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>Heltall som binære og heksadesimale tall, og omregning til desimal</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>K26 oppgave 1.2 og D25 oppgave 1.2 krever at du gjør om et hex-immediate til binær.</td>
-            </tr>
-            <tr>
-              <td>Negative heltall i to's komplement</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>D25 oppgave 1.3 krever −16 i 12 bit (sw). Metoden må du kunne.</td>
-            </tr>
-            <tr>
-              <td>Fortegnsutvidelse</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>Du må kunne utvide et tall til flere bit uten å endre verdien.</td>
-            </tr>
-            <tr>
-              <td>Overflyt, og når det oppstår</td>
-              <td><KunnskapsTag type="grunn" /></td>
-              <td>Du må forstå at et resultat kan bli for stort for antall bit.</td>
-            </tr>
-            <tr>
-              <td>Logiske operasjoner: bitvis AND og OR, og logisk og aritmetisk bitskifting</td>
-              <td><KunnskapsTag type="grunn" /></td>
-              <td>Skift står her. Bitvis AND og OR står i ekstraforelesning 1. Det er ikke funnet egne eksamensoppgaver for skift.</td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="t4160-merk">Delvis dekket i F2. T2.2 er også med i ekstraforelesning 1 (E1). E1 repeterer punktene om heks, to’s komplement, fortegnsutvidelse og overflyt, og tar bitvis AND og OR.</p>
-        <p className="t4160-merk">Tema 2.2 følger kapittel 2.4 i pensum. Pensumlisten i sensorveiledningen for D25 inkluderer kapittel 2.1–2.12.</p>
+        <ul className="t4160-kunnskap-liste">
+          <li><KunnskapsTag type="maa" /> Heltall som binære og heksadesimale tall, og omregning til desimal.</li>
+          <li><KunnskapsTag type="maa" /> Negative heltall i to's komplement.</li>
+          <li><KunnskapsTag type="maa" /> Fortegnsutvidelse, uten å endre verdien.</li>
+          <li><KunnskapsTag type="grunn" /> Overflyt, og når det oppstår.</li>
+          <li><KunnskapsTag type="grunn" /> Logisk og aritmetisk bitskifting. Bitvis AND og OR står i ekstraforelesning 1.</li>
+        </ul>
       </section>
 
       <section>
-        <h3>Enkel forklaring</h3>
-        <h4>Binært og heksadesimalt</h4>
-        <p>Datamaskinen bruker binære tall, med sifrene 0 og 1. Heksadesimalt er mer kompakt: hvert heksasiffer tilsvarer fire bit.</p>
-        <HexTabell />
-        <p>Eksempel: 0x7FB = 0111 1111 1011. Gruppér bitene i grupper på fire, fra høyre, og skriv hver gruppe som ett heksasiffer.</p>
-
-        <h4>To's komplement</h4>
-        <p>Med n bit kan du representere tallene fra −2<sup>n−1</sup> til 2<sup>n−1</sup> − 1. For 8 bit er det −128 til 127. For 12 bit er det −2048 til 2047.</p>
-        <p>Den mest signifikante biten er <strong>fortegnsbiten</strong>. Den er 1 hvis tallet er negativt. Verdien blir: −2<sup>n−1</sup> pluss summen av de andre bitene med vanlig vekt.</p>
-
-        <h4>Fortegnsutvidelse</h4>
-        <p>Når du utvider et tall med fortegn til flere bit, kopierer du fortegnsbiten til venstre. Verdien endrer seg ikke: −5 er 1111 1011 i 8 bit og 1111 1111 1011 i 12 bit.</p>
-
-        <h4>Overflyt</h4>
-        <p>Et resultat kan bli for stort for antall bit. For 8 bit med fortegn er 127 + 1 = 128, men 128 får ikke plass. Resultatet blir −128. Overflyt skjer når resultatet ikke får plass.</p>
-
-        <h4>Logiske operasjoner</h4>
-        <p>AND kan brukes til å maskere ut bit. Et venstreskift med én plass er det samme som å gange med 2. Logisk høyreskift setter nye bit til 0. Aritmetisk høyreskift kopierer fortegnsbiten, slik at negative tall forblir negative.</p>
-      </section>
-
-      <section>
-        <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 14: Plassverdier i binær. Hver bit har verdien 2 i potens av posisjonen, og 01011010 er 90.">
-          <FigurPlassverdi />
-        </Figur>
-        <Figur tekst="Figur 15: Åtte bit med to's komplement. 00000101 er 5, og 11111011 er −5. Vektene står over hver bit.">
-          <FigurTwosComplement />
-        </Figur>
-        <Figur tekst="Figur 16: To's komplement av −5 i 8 bit. Start med 5, inverter alle bit, og legg til 1.">
-          <FigurTwosComplementSteg />
-        </Figur>
-        <Figur tekst="Figur 17: Hvert heksasiffer er fire bit. 0x7FB er 0111 1111 1011.">
+        <h3>Binært og heksadesimalt</h3>
+        <p>Datamaskinen bruker binære tall. Heksadesimalt er mer kompakt, fordi hvert heksasiffer tilsvarer fire bit.</p>
+        <Figur tekst="0x7FB er 0111 1111 1011 i binær. Gruppér bitene i fire, fra høyre.">
           <FigurHexBit />
         </Figur>
-        <Figur tekst="Figur 18: Fortegnsutvidelse. Fortegnsbiten kopieres til venstre, og verdien endrer seg ikke.">
-          <FigurFortegnsutvidelse />
+        <HexTabell />
+      </section>
+
+      <section>
+        <h3>To's komplement</h3>
+        <p>Med n bit kan du representere tallene fra −2<sup>n−1</sup> til 2<sup>n−1</sup> − 1. For 8 bit er det −128 til 127. Den mest signifikante biten er <strong>fortegnsbiten</strong>. Den er 1 for negative tall.</p>
+        <Figur tekst="Plassverdier i binær. 01011010 er 90.">
+          <FigurPlassverdi />
         </Figur>
-        <Figur tekst="Figur 19: Overflyt med 8 bit og fortegn. 127 + 1 blir −128, og resultatet er feil.">
-          <FigurOverflyt />
+        <Figur tekst="Åtte bit med to's komplement. Vektene står over hver bit. 00000101 er 5, og 11111011 er −5.">
+          <FigurTwosComplement />
         </Figur>
+        <Figur tekst="To's komplement av −5 i 8 bit: start med 5, inverter alle bit, og legg til 1.">
+          <FigurTwosComplementSteg />
+        </Figur>
+        <Boks tittel="Metode: fra desimal til to's komplement" variant="tips">
+          <ol>
+            <li>Skriv |verdien| som n-bit binært tall. For −5 i 8 bit: 0000 0101.</li>
+            <li>Inverter alle bit: 1111 1010. Legg til 1: 1111 1011.</li>
+            <li>Svar med antall bit. I heksadesimal er det 0xFB.</li>
+          </ol>
+          <p>Fra bitmønster til desimal: er fortegnsbiten 1, regner du verdien uten fortegn og trekker fra 2<sup>n</sup>. For 1111 1011: 251 − 256 = −5.</p>
+        </Boks>
         <p>Skriv inn et tall og se bitmønsteret. Du kan også skrive et bitmønster og se hva det betyr:</p>
         <TallKalkulator />
       </section>
 
       <section>
-        <h3>Metode steg for steg</h3>
-        <Boks tittel="Regnemetode A: fra desimal til to's komplement" variant="tips">
-          <ol>
-            <li><strong>Hva spør oppgaven etter?</strong> Bitmønsteret for et negativt tall med n bit.</li>
-            <li>Skriv |verdien| som n-bit binært tall. For −5 i 8 bit: 0000 0101.</li>
-            <li>Inverter alle bit: 1111 1010.</li>
-            <li>Legg til 1: 1111 1011.</li>
-            <li><strong>Svar med antall bit:</strong> 1111 1011. I heksadesimal er det 0xFB.</li>
-          </ol>
-        </Boks>
-        <Boks tittel="Regnemetode B: fra bitmønster til desimal" variant="tips">
-          <ol>
-            <li>Se på fortegnsbiten. Er den 0, er tallet positivt, og du regner vanlig binært.</li>
-            <li>Er den 1, regner du verdien uten fortegn og trekker fra 2<sup>n</sup>. For 1111 1011: 251 − 256 = −5.</li>
-          </ol>
-        </Boks>
-        <Boks tittel="Regnemetode C: fra hex til binært" variant="tips">
-          <ol>
-            <li>Skriv hvert heksasiffer som fire bit, med tabellen over.</li>
-            <li>Slå sammen gruppene i riktig rekkefølge. 0xFF6 = 1111 1111 0110.</li>
-          </ol>
-        </Boks>
+        <h3>Fortegnsutvidelse og overflyt</h3>
+        <p>Når du utvider et tall med fortegn til flere bit, kopierer du fortegnsbiten til venstre. Verdien endrer seg ikke.</p>
+        <Figur tekst="Fortegnsbiten kopieres til venstre. Verdien er −5 både i 8 og 12 bit.">
+          <FigurFortegnsutvidelse />
+        </Figur>
+        <p>Et resultat kan bli for stort for antall bit. For 8 bit med fortegn gir 127 + 1 resultatet −128, og det er feil.</p>
+        <Figur tekst="Overflyt med 8 bit og fortegn. 127 + 1 blir −128.">
+          <FigurOverflyt />
+        </Figur>
       </section>
 
       <section>
-        <h3>Eksamensoppgaver og løsningsmetode</h3>
+        <h3>Skift</h3>
+        <p>Venstreskift med én plass er det samme som å gange med 2. Ved høyreskift fylles det inn nye bit. Logisk skift setter nye bit til 0. Aritmetisk skift kopierer fortegnsbiten.</p>
+        <Figur tekst="1111 0000 er −16 med fortegn. Logisk skift gir 0011 1100, og aritmetisk gir 1111 1100.">
+          <FigurSkift />
+        </Figur>
+      </section>
+
+      <section>
+        <h3>Eksamensoppgaver</h3>
         <EksamenBoks
           kilde="K26 oppgave 1.2: 0xFF6A0293"
-          sporsmal="Instruksjonen er gitt i hex. Finn feltene, og skriv instruksjonen i assembly."
+          sporsmal="Instruksjonen er gitt i hex. Finn feltene, og skriv instruksjonen i assembly. Felt som ikke brukes, skrives som «IB»."
+          finne={<p>Feltverdiene i binær, og instruksjonen i assembly.</p>}
           kunne={["Gjøre om hvert heksasiffer til fire bit", "Lese feltene fra bit 31 til 0"]}
           steg={
             <EksamenSteg>
-              <li>Gjør om til binær med tabellen over. Alle 32 bit er 1111 1111 0110 1010 0000 0010 1001 0011.</li>
-              <li>Opcode er de 7 minst signifikante bitene, 0010011. Tabellen i oppgaven viser at det er addi eller ori. Funct3 (bit 14–12) er 000, så det er addi.</li>
-              <li>rd er bit 11–7: 00101 = x5. rs1 er bit 19–15: 10100 = x20. Immediate er bit 31–20: 1111 1111 0110.</li>
+              <li><strong>Binært:</strong> 1111 1111 0110 1010 0000 0010 1001 0011.</li>
+              <li><strong>Opcode</strong> er bit 6–0: 0010011. Det er I-type aritmetikk. <strong>Funct3</strong> er bit 14–12: 000, og det er addi.</li>
+              <li><strong>rd</strong> er bit 11–7: 00101 = x5. <strong>rs1</strong> er bit 19–15: 10100 = x20. <strong>rs2</strong> er ikke brukt, og skrives «IB».</li>
+              <li><strong>Immediate</strong> er bit 31–20: 1111 1111 0110, som er −10.</li>
             </EksamenSteg>
           }
-          svar={
-            <>
-              <p>Immediate i desimal: 1111 1111 0110 er −10. Det er instruksjonen <code>addi x5, x20, -10</code>.</p>
-              <p>Hvis et felt ikke brukes, skriver du strengen «IB». Oppgaven gir poeng for det.</p>
-            </>
-          }
+          svar={<p>Instruksjonen er <code>addi x5, x20, -10</code>.</p>}
         />
         <EksamenBoks
           kilde="D25 oppgave 1.2: andi x5, x4, 0x7fb"
-          sporsmal="Hva er immediate-feltet og feltene rs1 og rd i andi x5, x4, 0x7fb?"
+          sporsmal="Angi maskinkode for instruksjonen andi x5, x4, 0x7fb."
+          finne={<p>Immediate-feltet, rs1 og rd i binær, og funct3.</p>}
           kunne={["Heks til binær, med fire bit per siffer", "Funct3 for andi er 111"]}
           steg={
             <EksamenSteg>
-              <li>0x7 = 0111, 0xf = 1111, og 0xb = 1011. Immediate er 0111 1111 1011, som er 2043.</li>
-              <li>rs1 = x4 = 00100, og rd = x5 = 00101.</li>
+              <li><strong>Immediate:</strong> 0x7 = 0111, 0xF = 1111 og 0xB = 1011. Det gir 0111 1111 1011, som er 2043.</li>
+              <li><strong>rs1 = x4</strong> er 00100, og <strong>rd = x5</strong> er 00101.</li>
             </EksamenSteg>
           }
-          svar={<p>Funct3 for andi er 111.</p>}
+          svar={<p>Immediate er 0111 1111 1011, rs1 er 00100, rd er 00101, og funct3 er 111.</p>}
         />
         <EksamenBoks
           kilde="D25 oppgave 1.3: sw x30, −16(x14)"
-          sporsmal="Hva er immediate-feltet for −16 i 12 bit?"
+          sporsmal="Angi maskinkode for instruksjonen sw x30, −16(x14)."
+          finne={<p>Immediate-feltet for −16 i 12 bit, og hvordan du kontrollerer det.</p>}
           kunne={["Negative tall i to's komplement", "Kontrollere svaret ved å regne tilbake"]}
           steg={
             <EksamenSteg>
-              <li>16 = 0000 0001 0000. Inverter til 1111 1110 1111, og legg til 1.</li>
-              <li>Det gir 1111 1111 0000.</li>
+              <li><strong>Positivt tall:</strong> 16 = 0000 0001 0000.</li>
+              <li><strong>Invertert og pluss 1:</strong> 1111 1110 1111 + 1 = 1111 1111 0000.</li>
+              <li><strong>Kontroll:</strong> −2048 + 1024 + 512 + 256 + 128 + 64 + 32 + 16 = −16.</li>
             </EksamenSteg>
           }
-          svar={<p>Kontroll: −2048 + 1024 + 512 + 256 + 128 + 64 + 32 + 16 = −16.</p>}
+          svar={<p>Immediate er 1111 1111 0000.</p>}
         />
       </section>
 
       <section>
         <h3>Prøv selv</h3>
-        <p className="t4160-merk">Egne øvingsoppgaver, ikke eksamensoppgaver.</p>
+        <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Hva er 0x2A i binær og i desimal?">
           <p>0010 1010, altså <strong>42</strong>.</p>
         </Svar>
@@ -903,10 +726,10 @@ export function Tema22() {
           <p>4096 − 7 = 4089 = 1111 1111 1001, altså <strong>0xFF9</strong>.</p>
         </Svar>
         <Svar sporsmal="Hva er 0x9A5 i 12 bit med fortegn?">
-          <p>0x9A5 = 1001 1010 0101 = 2469 uten fortegn. Fortegnsbiten er 1, så verdien er 2469 − 4096 = <strong>−1627</strong>.</p>
+          <p>0x9A5 = 2469 uten fortegn. Fortegnsbiten er 1, så verdien er 2469 − 4096 = <strong>−1627</strong>.</p>
         </Svar>
         <Svar sporsmal="Hva er 100 + 50 med 8 bit to's komplement?">
-          <p>0110 0100 + 0011 0010 = 1001 0110. Det er 150 uten fortegn, men −106 med fortegn, og 150 er utenfor området −128 til 127. Det er <strong>overflyt</strong>.</p>
+          <p>0110 0100 + 0011 0010 = 1001 0110. Det er 150 uten fortegn, men −106 med fortegn. Det er <strong>overflyt</strong>, fordi 150 er utenfor −128 til 127.</p>
         </Svar>
         <Svar sporsmal="Gitt 1111 0000 (8 bit). Hva blir logisk og aritmetisk skift høyre med 2 plasser?">
           <p>Logisk: 0011 1100. Aritmetisk: <strong>1111 1100</strong>. Den aritmetiske beholder fortegnet.</p>
@@ -927,7 +750,7 @@ export function Tema22() {
   );
 }
 
-// Oversikten for forelesningen: læringsmål, eksamen, pensum, øvinger, referansearket og hva som utsettes til forelesning 3.
+// Oversikten for forelesningen: hva du skal kunne, kunnskapstyper, eksamen, pensum, referansekortet og øvinger.
 export function OversiktF2() {
   return (
     <div className="t4160-tema">
@@ -938,43 +761,43 @@ export function OversiktF2() {
         <li><strong>Tema 1.3:</strong> kjøretid, gjennomstrømning, The Iron Law, og forbedring i prosent.</li>
         <li><strong>Tema 1.4:</strong> hvorfor prosessorer har flere kjerner, og Amdahls lov.</li>
         <li><strong>Tema 2.1:</strong> instruksjonssettet, designprinsippene 1 og 2, registre, feltene i en instruksjon, og adressen i lw og sw.</li>
-        <li><strong>Tema 2.2:</strong> binære og heksadesimale tall, to's komplement, fortegnsutvidelse, overflyt og logiske operasjoner.</li>
+        <li><strong>Tema 2.2:</strong> binære og heksadesimale tall, to's komplement, fortegnsutvidelse, overflyt og skift.</li>
       </ul>
 
       <h3>Kunnskapstyper</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Type</th><th>Hva betyr det?</th></tr></thead>
-        <tbody>
-          <tr><td><KunnskapsTag type="maa" /></td><td>Du må skrive det ut av hodet på eksamen.</td></tr>
-          <tr><td><KunnskapsTag type="slaa" /></td><td>Det står på referansearket eller i oppgaven. Du må vite hvor.</td></tr>
-          <tr><td><KunnskapsTag type="grunn" /></td><td>Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</td></tr>
-        </tbody>
-      </table>
+      <ul className="t4160-kunnskap-liste">
+        <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+        <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+        <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+      </ul>
 
-      <h3>Eksamen og læringsmål</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Eksamensoppgaver (fra læringsutbyttedokumentet)</th></tr></thead>
-        <tbody>
-          <tr><td>T1.3 Ytelse</td><td>K26 oppgave 5.5. D24 oppgave 5.4.</td></tr>
-          <tr><td>T1.4 Parallelle datamaskiner</td><td>Ingen spesielt relevante eksamensoppgaver.</td></tr>
-          <tr><td>T2.1 Instruksjoner</td><td>K26 oppgave 1, D25 oppgave 1, K25 oppgave 1, D24 oppgave 1. Mange av disse bruker tabellen i oppgaven.</td></tr>
-          <tr><td>T2.2 Heltall og logiske operasjoner</td><td>K26 oppgave 1, D25 oppgave 1.</td></tr>
-        </tbody>
-      </table>
+      <h3>Eksamensoppgaver i denne forelesningen</h3>
+      <ul>
+        <li><strong>T1.3:</strong> K26 oppgave 5.5.</li>
+        <li><strong>T2.1:</strong> D24 oppgave 1.3.</li>
+        <li><strong>T2.2:</strong> K26 oppgave 1.2, D25 oppgave 1.2 og 1.3.</li>
+        <li><strong>T1.4:</strong> ingen egne eksamensoppgaver. Amdahls lov med hurtigbuffer er i forelesningen om hurtigbuffer.</li>
+      </ul>
 
-      <Boks tittel="Delvis dekket i F2" variant="tips">
+      <Boks tittel="Avvik i eksamenstabellen: sub" variant="ikke-pensum">
+        <p>Tabellen i K25 og K26 oppgir funct7 = 0110000 for <code>sub</code>. RISC-V-standarden har 0100000, som er samme verdi som for <code>sra</code>.</p>
+        <p>Når tabellen står i oppgaven, bruker du den som den er gitt, og skriver det du bruker. Merk avviket i besvarelsen.</p>
+      </Boks>
+
+      <Boks tittel="Delvis dekket i denne forelesningen" variant="tips">
         <ul>
-          <li>T2.1: instruksjonsformater og hvorfor de er definert slik, oversettelse fra assembly til maskinkode, og lagring av instruksjoner i minnet med kontrollflyt står i forelesning 3.</li>
+          <li>Instruksjonsformater, oversettelse fra assembly til maskinkode, og minne og kontrollflyt står i forelesning 3.</li>
           <li>Designprinsipp 3 står i forelesning 3.</li>
-          <li>T2.2 er også oppført i ekstraforelesning 1 (E1). E1 repeterer punktene 1–4, og tar bitvis AND og OR i tema 2.</li>
+          <li>T2.2 er også i ekstraforelesning 1. Der tar du bitvis AND og OR.</li>
         </ul>
       </Boks>
 
       <h3>Pensum</h3>
-      <p>Pensum er Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>, 2. utgave, kapittel 1.1–1.13 og 2.1–2.12, samt øvingene og forelesningene (sensorveiledningen for D25). Læringsutbyttedokumentet viser at T1.3 dekkes av kapittel 1.6–1.9, T1.4 av kapittel 1.8 og 1.11, og T2.1 av kapittel 2.1–2.7.</p>
+      <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>, 2. utgave, kapittel 1.1–1.13 og 2.1–2.12. Læringsutbyttedokumentet viser at T1.3 dekkes av kapittel 1.6–1.9, T1.4 av kapittel 1.8 og 1.11, og T2.1 av kapittel 2.1–2.7.</p>
 
-      <h3>Referansearket</h3>
-      <p>Referansearket har registernavnene, pseudoinstruksjonene, instruksjonslisten med format, og bitposisjonene for hvert format. Det har ikke opcode-, funct3- eller funct7-verdier. De står i tabellen i oppgaven.</p>
+      <h3>Referansekortet</h3>
+      <p>Referansekortet har registernavnene, pseudoinstruksjonene, instruksjonslisten med format, og bitposisjonene for hvert format. Det har ikke opcode-, funct3- eller funct7-verdier. De står i oppgaven.</p>
+      <ReferansekortKnapp />
 
       <h3>Øvinger</h3>
       <ul>
