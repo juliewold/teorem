@@ -31,12 +31,11 @@ når de gjør temaet lettere å forstå, og utelat dem når de bare gir mer teks
 
 ## Visuell standard
 
-> **Status: utkast, ikke godkjent.** Standarden brukes ikke på resten av faget før
-> læreren har godkjent den i Brave. Forrige utkast ble avvist fordi forelesningen fungerte
-> mer som et oppslagsverk enn et visuelt læremiddel, og fordi minnekartet hadde overlappende
-> tekst, adresser og piler.
+> **Status: godkjent (2026-12-10).** Standarden gjelder alle kommende TDT4160-forelesninger.
+> Et tidligere utkast ble avvist fordi forelesningen fungerte mer som et oppslagsverk enn et
+> visuelt læremiddel, og fordi minnekartet hadde overlappende tekst, adresser og piler.
 
-Kravene under gjelder for neste utkast og er en konkretisering av det som er avvist.
+Kravene under er en konkretisering av det som ble avvist.
 Modellen er interaktive læremidler som VisuAlgo og simuleringene i TDT4120.
 
 - **Ett konsept om gangen.** Konkret eksempel først, deretter figur, og teori sist.
