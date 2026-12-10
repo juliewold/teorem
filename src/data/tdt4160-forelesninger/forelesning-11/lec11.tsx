@@ -153,6 +153,12 @@ export function Tema113() {
       </p>
       <SimTlb />
 
+      <h3>TLB og hurtigbufferen</h3>
+      <p>
+        En hurtigbuffer med fysisk merking må vente på oversettelsen, fordi taggen er en fysisk adresse. Intrinsity FastMATH bruker virtuell indeksering og fysisk merking.
+        Indeksen tas fra offset-bitene, som ikke endres ved oversettelse. Taggen sammenlignes med den fysiske adressen fra TLB-en. Da kan TLB-en og hurtigbufferen slås opp samtidig.
+      </p>
+
       <h3>Eksamensoppgave</h3>
       <EksamenD25TLB />
 
