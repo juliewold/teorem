@@ -2,7 +2,8 @@ import { type ReactNode } from "react";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { SUB_MERKNAD } from "../forelesning-03/riscv";
 
-// Eksamensoppgavene i forelesning 4. Spørsmålene er ordrett fra eksamensoppgavene K26, K25, D24 og D25 i den lokale kildemappen.
+// Eksamensoppgavene i forelesning 4. Kildene er oppgitt ved hver oppgave (eksamen, oppgavenummer og poeng).
+// Spørsmålene er omskrevet med egne ord, fordi publiseringsrettighetene til eksamensteksten ikke er avklart.
 // Løsningene er de som står i sensorveiledningene. Hver oppgave deler opp informasjonen i tre: hva som er gitt i oppgaven,
 // hva som står på referansekortet, og hva du må kunne selv.
 
@@ -70,8 +71,8 @@ export function EksamenK26Sw() {
     <EksamenBoks
       kilde="K26 oppgave 2.1–2.2 (4 p + 4 p)"
       sporsmal={[
-        "Du skal utføre instruksjonen sw x4, 32(x7). Hva blir kontrollsignalene under?",
-        "Forklar hvordan kontrollsignalene du oppga i oppgave 2.1 fører til at sw-instruksjonen utføres korrekt.",
+        "Hvilke kontrollsignalverdier trengs for sw x4, 32(x7)?",
+        "Forklar hvordan signalene fra 2.1 gjør at sw utføres riktig.",
       ]}
       gitt={["Prosessoren vist over i oppgaven", "ALUOp0 er det minst signifikante bitet i ALUOp-signalet"]}
       ref={["S-format: sw rs2, imm(rs1)"]}
@@ -99,7 +100,7 @@ export function EksamenK26Identifiser() {
   return (
     <EksamenBoks
       kilde="K26 oppgave 2.3 (4 p)"
-      sporsmal="Anta følgende kontrollsignaler: RegWrite 1, ALUSrc 0, PCSrc 0, MemWrite 0, MemRead 0, MemtoReg 0, ALUOp 10. Forklar hva disse kontrollsignalene får prosessoren til å gjøre. Kan du identifisere instruksjonen?"
+      sporsmal="Gitt kontrollsignalene RegWrite 1, ALUSrc 0, PCSrc 0, MemWrite 0, MemRead 0, MemtoReg 0 og ALUOp 10: hva gjør prosessoren, og hvilken instruksjon er det?"
       kunne={["ALUOp = 10 betyr R-type", "Kontrollordet alene gir ikke den nøyaktige instruksjonen"]}
       steg={
         <Steg>
@@ -123,11 +124,11 @@ export function EksamenK25Kontroll() {
     <EksamenBoks
       kilde="K25 oppgave 2.1–2.6 (3 p + 5 p + 3 p + 5 p + 2,5 p + 5,5 p)"
       sporsmal={[
-        "Prosessoren skal utføre instruksjonen sub x3, x1, x2. Hvilke verdier må kontrollsignalene ha?",
-        "Prosessoren skal utføre instruksjonen lw x3, 16(x1). Hvilke verdier må kontrollsignalene ha?",
-        "Prosessoren skal utføre instruksjonen beq x1, x2, 1024. Hvilke verdier må kontrollsignalene under ha?",
+        "Hvilke kontrollsignalverdier trengs for sub x3, x1, x2?",
+        "Hvilke kontrollsignalverdier trengs for lw x3, 16(x1)?",
+        "Hvilke kontrollsignalverdier trengs for beq x1, x2, 1024?",
       ]}
-      gitt={["Prosessoren vist over i oppgaven", "Du må bruke «don’t care» (X) når du kan"]}
+      gitt={["Prosessoren vist over i oppgaven", "Oppgaven bruker don’t care (X) der det er mulig"]}
       ref={["Formatene R, I, S og SB (B-type), med bitfelt"]}
       kunne={["Hvilke signaler som er 1 for R, I og B", "Hvordan Zero og Branch gir PCSrc"]}
       steg={
@@ -157,8 +158,8 @@ export function EksamenD24Kontroll() {
     <EksamenBoks
       kilde="D24 oppgave 2.1 (3 p + 3 p)"
       sporsmal={[
-        "Enkeltsykelprosessoren utfører instruksjonen add x1, x2, x3. Hvilke verdier har kontrollsignalene?",
-        "Enkeltsykelprosessoren utfører instruksjonen sw x7, 8(x6). Hvilke verdier har kontrollsignalene?",
+        "Hvilke kontrollsignalverdier trengs for add x1, x2, x3?",
+        "Hvilke kontrollsignalverdier trengs for sw x7, 8(x6)?",
       ]}
       gitt={["Figuren over", "Et utdrag fra ALU control-tabellen"]}
       kunne={["ALUOp for R-type og for sw", "Når MemtoReg er X"]}
@@ -183,7 +184,7 @@ export function EksamenD24Pc() {
   return (
     <EksamenBoks
       kilde="D24 oppgave 2.3 (8 p)"
-      sporsmal="Forklar rollen til programtelleren («PC»), ALU, begge adderene, og «PCSrc» når enkeltsykelprosessoren utfører instruksjonen beq x4, x5, -16. Gjør alle nødvendige antagelser."
+      sporsmal="Forklar rollen til PC, ALU, begge adderene og PCSrc når beq x4, x5, -16 utføres. Gjør nødvendige antagelser."
       kunne={["PC + 4 og PC + imm (hopp-adderen)", "Zero og AND-porten til PCSrc"]}
       steg={
         <Steg>
@@ -206,8 +207,8 @@ export function EksamenD25Utvidelse() {
     <EksamenBoks
       kilde="D25 oppgave 2.1 og 2.3 (3 p + 3 p)"
       sporsmal={[
-        "Prosessoren skal utføre instruksjonen slt. Hvilke verdier skal kontrollsignalene under ha?",
-        "Prosessoren skal utføre instruksjonen sb. Hvilke verdier skal kontrollsignalene under ha?",
+        "Hvilke kontrollsignalverdier trengs for slt?",
+        "Hvilke kontrollsignalverdier trengs for sb?",
       ]}
       gitt={["Prosessoren i figuren i oppgaven"]}
       kunne={["slt er R-type, og sb er S-type", "Kontrollordet for en ny instruksjon utledes fra typen"]}
@@ -235,7 +236,7 @@ export function EksamenD24Utvid() {
   return (
     <EksamenBoks
       kilde="D24 oppgave 2.4 (7 p)"
-      sporsmal="Vi ønsker å utvide enkeltsykelprosessoren med maskinvarestøtte for multiplikasjon. Beskriv kort hvordan du ville endret ALUen. Må du endre andre ting i arkitekturen? Begrunn svaret."
+      sporsmal="Hvordan kan ALUen utvides med multiplikasjon i en enkeltsykelprosessor, og hva må ellers endres i arkitekturen? Begrunn svaret."
       kunne={["Multiplikasjon av to 32-bit tall gir 64 bit", "En enkeltsykelprosessor må gjøre alt på én klokkesyklus"]}
       steg={
         <Steg>
