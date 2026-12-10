@@ -588,7 +588,7 @@
 
 /* Forelesning 10: hurtigbuffer, figurer og simuleringer */
 .fl-root .t4160-f10-svg { display: block; width: 100%; height: auto; max-width: 100%; }
-.fl-root .t4160-f10-sim { display: grid; gap: 10px; min-width: 0; }
+.fl-root .t4160-f10-sim { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; max-width: 100%; }
 .fl-root .t4160-f10-kontroller { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 6px 0; }
 .fl-root .t4160-f10-kontroller label { display: grid; gap: 4px; font-size: 0.9rem; min-width: 0; }
 .fl-root .t4160-f10-kontroller select,
@@ -606,7 +606,7 @@
 .fl-root .t4160-f10-kort { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--surface); min-width: 0; }
 .fl-root .t4160-f10-kort h4 { margin: 0 0 4px; }
 .fl-root .t4160-f10-forklaring { margin: 6px 0; line-height: 1.5; }
-.fl-root .t4160-f10-figur { margin: 10px 0; }
+.fl-root .t4160-f10-figur { margin: 10px 0; min-width: 0; max-width: 100%; }
 .fl-root .t4160-f10-brett { display: grid; gap: 8px; margin: 10px 0; overflow-x: auto; }
 .fl-root .t4160-f10-brett table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .fl-root .t4160-f10-brett th, .fl-root .t4160-f10-brett td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: middle; }
