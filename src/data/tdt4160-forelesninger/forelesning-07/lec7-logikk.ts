@@ -121,6 +121,12 @@ export function tidsdiagram(n: number): (Steg | null)[][] {
   return Array.from({ length: n }, (_, i) => Array.from({ length: sykler }, (_, c) => stegVed(i, c + 1)));
 }
 
+// Antall instruksjoner som er fullført etter sykel c. En instruksjon er ferdig når den har passert WB.
+// Instruksjon nummer i (fra 0) er i WB i sykel i + 5, så etter sykel c er det c - 4 fullført (begrenset til n).
+export function fullfort(n: number, sykel: number): number {
+  return Math.max(0, Math.min(n, sykel - (ANTALL_STEG - 1)));
+}
+
 // ---- Kontrollsignaler ----
 
 export const KONTROLL = ["ALUSrc", "ALUOp", "Branch", "MemRead", "MemWrite", "MemtoReg", "RegWrite"] as const;
@@ -204,6 +210,12 @@ export function erFare(a: Avhengighet): boolean {
 // Stegene der en avhengighet må løses: verdien skrives i WB til instruksjon fra, og leses i ID til instruksjon til.
 export function farerFra(program: Instr[]): Avhengighet[] {
   return avhengigheter(program).filter(erFare);
+}
+
+// Datafarene som er aktive i en sykel: instruksjonen som leser i ID, og verdien er ikke skrevet ennå.
+// Det er bare de farlige avhengighetene (avstand 1 og 2) som gir en fare, og de er aktive i sykelen der lesingen skjer.
+export function farerVed(program: Instr[], sykel: number): Avhengighet[] {
+  return farerFra(program).filter(a => stegVed(a.til, sykel) === "ID");
 }
 
 // ---- Eksempelprogrammer ----

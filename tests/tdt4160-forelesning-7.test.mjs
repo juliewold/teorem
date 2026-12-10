@@ -33,7 +33,7 @@ const {
   STEG, K22_STEG_PS, PROGRAM, KONTROLLORD,
   klokkeperiode, idealKlokke, samlebandSykler, sammenlign, latensSamleband,
   stegVed, tidsdiagram, signalerIRegister, verdierIRegister,
-  avhengigheter, farerFra, erFare, enkeltLatens,
+  avhengigheter, farerFra, erFare, enkeltLatens, fullfort, farerVed,
 } = f7;
 
 // Hjelpere for å lese verdier i diagrammet og i kontrollordet.
@@ -226,3 +226,153 @@ test("D25 6.1: i sykel 5 er I1 i WB, I2 i MEM, I3 i EX og I4 i ID", () => {
   assert.equal(stegVed(2, 5), "EX");
   assert.equal(stegVed(3, 5), "ID");
 });
+
+// ---- Systematiske tester av samlebåndssimuleringen ----
+
+// Hver instruksjonstype, og registrene er valgt slik at det blir avstander på 1, 2 og 3 mellom avhengighetene.
+const TYPER = ["R", "addi", "lw", "sw", "beq"];
+
+function instruksjon(t, i) {
+  const rd = `x${(i % 3) + 1}`;
+  const a = `x${((i + 1) % 3) + 1}`;
+  const b = `x${((i + 2) % 3) + 1}`;
+  switch (t) {
+    case "R": return { tekst: "add", type: "R", rd, rs1: a, rs2: b };
+    case "addi": return { tekst: "addi", type: "addi", rd, rs1: a };
+    case "lw": return { tekst: "lw", type: "lw", rd, rs1: a };
+    case "sw": return { tekst: "sw", type: "sw", rs1: a, rs2: b };
+    case "beq": return { tekst: "beq", type: "beq", rs1: a, rs2: b };
+  }
+  throw new Error(`ukjent type ${t}`);
+}
+
+// Alle sekvenser med 1 til maksLengde instruksjoner, der hver instruksjon kan være hvilken som helst type.
+function alleProgram(maksLengde) {
+  const ut = [];
+  for (let n = 1; n <= maksLengde; n++) {
+    const valgt = [];
+    const rek = () => {
+      if (valgt.length === n) {
+        ut.push(valgt.map((t, i) => instruksjon(t, i)));
+        return;
+      }
+      for (const t of TYPER) {
+        valgt.push(t);
+        rek();
+        valgt.pop();
+      }
+    };
+    rek();
+  }
+  return ut;
+}
+
+// Tilfeldige sekvenser med et fast frø, så testene gir samme resultat hver gang.
+function tilfeldigeProgram(antall, frø) {
+  let tilstand = frø;
+  const tilfeldig = () => {
+    tilstand = (tilstand * 1103515245 + 12345) % 2147483648;
+    return tilstand / 2147483648;
+  };
+  const ut = [];
+  for (let k = 0; k < antall; k++) {
+    const n = 1 + Math.floor(tilfeldig() * 8);
+    const program = [];
+    for (let i = 0; i < n; i++) {
+      const t = TYPER[Math.floor(tilfeldig() * TYPER.length)];
+      const reg = () => `x${1 + Math.floor(tilfeldig() * 3)}`;
+      if (t === "R") program.push({ tekst: "add", type: "R", rd: reg(), rs1: reg(), rs2: reg() });
+      else if (t === "addi") program.push({ tekst: "addi", type: "addi", rd: reg(), rs1: reg() });
+      else if (t === "lw") program.push({ tekst: "lw", type: "lw", rd: reg(), rs1: reg() });
+      else if (t === "sw") program.push({ tekst: "sw", type: "sw", rs1: reg(), rs2: reg() });
+      else program.push({ tekst: "beq", type: "beq", rs1: reg(), rs2: reg() });
+    }
+    ut.push(program);
+  }
+  return ut;
+}
+
+const NESTE_STEG = [["IF/ID", "ID"], ["ID/EX", "EX"], ["EX/MEM", "MEM"], ["MEM/WB", "WB"]];
+
+// Sjekker alle sykler i én sekvens. Dette er det samme som simuleringen viser for hver sykel.
+function sjekkSekvens(program) {
+  const n = program.length;
+  const sykler = samlebandSykler(n);
+  assert.equal(sykler, n + 4, "n + 4 sykler");
+  let fulle = 0;
+  for (let sykel = 1; sykel <= sykler; sykel++) {
+    const steg = program.map((_, i) => stegVed(i, sykel));
+    // Stegene følger rekkefølgen, og hver instruksjon er i ett steg om gangen.
+    steg.forEach((s, i) => {
+      if (s !== null) assert.equal(s, STEG[sykel - 1 - i], `I${i + 1} i sykel ${sykel}`);
+    });
+    // Ingen steg har to instruksjoner samtidig.
+    const brukt = steg.filter(s => s !== null);
+    assert.equal(new Set(brukt).size, brukt.length, `to instruksjoner i samme steg, sykel ${sykel}`);
+    if (brukt.length === STEG.length) fulle++;
+
+    // Fullført: instruksjonen er ferdig når den har passert WB.
+    const ferdige = program.filter((_, i) => sykel >= i + STEG.length).length;
+    assert.equal(fullfort(n, sykel), ferdige, `fullført i sykel ${sykel}`);
+
+    // Farer: bare avhengigheter med avstand 1 og 2, og bare i sykelen der lesingen skjer i ID.
+    const forventet = farerFra(program).filter(a => stegVed(a.til, sykel) === "ID").map(a => `${a.til}-${a.fra}-${a.reg}`).sort();
+    const faktisk = farerVed(program, sykel).map(a => `${a.til}-${a.fra}-${a.reg}`).sort();
+    assert.deepEqual(faktisk, forventet, `farer i sykel ${sykel}`);
+
+    // Kontrollsignalene i hvert register er de som den instruksjonen bærer videre.
+    for (const [reg, neste] of NESTE_STEG) {
+      const i = steg.indexOf(neste);
+      if (i === -1) continue;
+      const signaler = signalerIRegister(reg);
+      const verdier = verdierIRegister(program[i].type, reg);
+      assert.deepEqual(Object.keys(verdier).sort(), [...signaler].sort(), `signaler i ${reg}, sykel ${sykel}`);
+      for (const s of signaler) assert.equal(verdier[s], KONTROLLORD[program[i].type][s], `${s} i ${reg}, sykel ${sykel}`);
+    }
+  }
+  // Full flyt er n - 4 sykler, og alle steg er da i bruk samtidig.
+  assert.equal(fulle, Math.max(0, n - 4), "sykler med full flyt");
+  // Etter siste sykel er alle fullført, og samlebåndet er tomt i sykelen etter.
+  assert.equal(fullfort(n, sykler), n, "alle fullført");
+  assert.ok(program.every((_, i) => stegVed(i, sykler + 1) === null), "tomt samlebånd etter siste sykel");
+}
+
+test("alle sekvenser med inntil fire instruksjoner (780 sekvenser) gir riktige sykler, steg, farer og signaler", () => {
+  const programmer = alleProgram(4);
+  assert.equal(programmer.length, 5 + 25 + 125 + 625);
+  for (const program of programmer) sjekkSekvens(program);
+});
+
+test("300 tilfeldige sekvenser med 1 til 8 instruksjoner gir riktige sykler, steg, farer og signaler", () => {
+  for (const program of tilfeldigeProgram(300, 7)) sjekkSekvens(program);
+});
+
+test("en avhengighet gir en datafare bare med avstand 1 og 2, og varselet kommer i sykelen der lesingen skjer", () => {
+  for (const program of alleProgram(4)) {
+    for (const a of avhengigheter(program)) {
+      const sykler = samlebandSykler(program.length);
+      const dukker = [];
+      for (let sykel = 1; sykel <= sykler; sykel++) {
+        if (farerVed(program, sykel).some(f => f.til === a.til && f.fra === a.fra && f.reg === a.reg)) dukker.push(sykel);
+      }
+      if (erFare(a)) assert.deepEqual(dukker, [a.til + 2], `varsel for ${a.fra + 1} til ${a.til + 1}`);
+      else assert.deepEqual(dukker, [], `ingen varsel for avstand ${a.avstand}`);
+    }
+  }
+});
+
+test("et program uten avhengigheter gir ingen farer i noen sykel", () => {
+  const program = [
+    { tekst: "addi x1, x0, 1", type: "addi", rd: "x1", rs1: "x0" },
+    { tekst: "addi x2, x0, 2", type: "addi", rd: "x2", rs1: "x0" },
+    { tekst: "addi x3, x0, 3", type: "addi", rd: "x3", rs1: "x0" },
+  ];
+  for (let sykel = 1; sykel <= samlebandSykler(program.length); sykel++) assert.deepEqual(farerVed(program, sykel), []);
+});
+
+test("PROGRAM.kontroll: to instruksjoner er ferdige etter sykel 6, og alle tre etter sykel 7", () => {
+  const n = PROGRAM.kontroll.length;
+  assert.equal(fullfort(n, 6), 2);
+  assert.equal(fullfort(n, 7), 3);
+});
+
