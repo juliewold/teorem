@@ -63,3 +63,24 @@
 .fl-root .t4160-lampe-rad { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 8px 0; }
 .fl-root .t4160-lampe { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 .fl-root .t4160-lampe.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--fg); font-weight: 700; }
+
+/* Bitfelt med faste farger. Samme farge for samme felt i alle figurer i forelesning 3 og senere. */
+.fl-root .t4160-felt-rad { display: flex; gap: 2px; margin: 10px 0 6px; overflow-x: auto; }
+.fl-root .t4160-felt { display: flex; flex-direction: column; align-items: center; min-width: 22px; padding: 4px 2px; border-radius: 6px; color: #fff; font-size: 0.72rem; line-height: 1.2; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35); }
+.fl-root .t4160-felt-bits { font-family: ui-monospace, monospace; opacity: 0.9; }
+.fl-root .t4160-felt-navn { font-weight: 700; white-space: nowrap; }
+.fl-root .t4160-felt-verdi { font-family: ui-monospace, monospace; word-break: break-all; text-align: center; }
+.fl-root .t4160-farge-prikk { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; vertical-align: middle; }
+.fl-root .t4160-fargeforklaring { list-style: none; padding: 0; display: grid; gap: 4px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); font-size: 0.9rem; }
+.fl-root .t4160-feil { color: #b3261e; font-weight: 600; }
+.fl-root .t4160-input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font-family: ui-monospace, monospace; font: inherit; font-family: ui-monospace, monospace; }
+.fl-root .t4160-konverter label { width: 100%; }
+.fl-root .t4160-svg { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; }
+.fl-root .t4160-minnetabell td:nth-child(2), .fl-root .t4160-minnetabell td:nth-child(3) { font-family: ui-monospace, monospace; }
+.fl-root .t4160-regnett { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; margin: 8px 0; }
+.fl-root .t4160-regcelle { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 0.85rem; }
+.fl-root .t4160-regcelle span { color: var(--muted); font-family: ui-monospace, monospace; }
+.fl-root .t4160-regcelle strong { font-family: ui-monospace, monospace; }
+.fl-root .t4160-regcelle.is-endret { color: #fff; font-weight: 700; }
+.fl-root .t4160-regcelle.is-endret span { color: #fff; }
+.fl-root .t4160-kode td code { white-space: normal; word-break: break-all; }
