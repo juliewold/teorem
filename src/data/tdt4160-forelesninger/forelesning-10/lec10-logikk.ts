@@ -269,6 +269,19 @@ export function simuler(
   };
 }
 
+// Tom hurtigbuffer med samme form som simuleringen: sett × veier, alle linjer ugyldige.
+export function tomCache(f: Format): Linje[][] {
+  const b = beregn(f);
+  return Array.from({ length: b.sett }, () =>
+    Array.from({ length: f.veier }, () => ({ gyldig: false, tag: 0, dirty: false, blokkNr: -1 })),
+  );
+}
+
+// Amdahls lov: andelen av kjøretiden som venter på minnet, og forholdet minnetiden skaleres med. Gir speed-up.
+export function amdahl(andelVenting: number, forhold: number): number {
+  return 1 / (1 - andelVenting + andelVenting * forhold);
+}
+
 // ---- Aksesstid ----
 
 export type Niva = { navn: string; latens: number; bomrate: number }; // lokal bomrate for nivået

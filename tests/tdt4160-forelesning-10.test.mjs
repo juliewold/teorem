@@ -25,7 +25,7 @@ async function kompiler(relativSti) {
 
 const m = await import(pathToFileURL(await kompiler("forelesning-10/lec10-logikk.ts")).href);
 const {
-  beregn, splitt, simuler, amat, cpi, utforelsestid, matrisesnutt, matrisemultiplikasjon,
+  beregn, splitt, simuler, amat, amdahl, cpi, utforelsestid, matrisesnutt, matrisemultiplikasjon,
   EKS_8BYTE, EKS_8BYTE_SEKV, EKS_22D, EKS_22D_SEKV, EKS_23D, EKS_23D_SEKV, EKS_23D_REDESIGN,
   EKS_K25, EKS_D25, EKS_K26, EKS_D24,
 } = m;
@@ -117,6 +117,16 @@ test("forelesningens 8 byte-eksempel: 24 bom, 12 bom og 8 treff", () => {
   const r = simuler(EKS_8BYTE, EKS_8BYTE_SEKV);
   assert.deepEqual(r.steg.map(s => s.treff), [false, false, true]);
   assert.equal(r.steg[2].indeks, r.steg[1].indeks, "8 og 12 ligger i samme blokk");
+});
+
+test("22D 8: adressene er 0x2DB3, 0x06FC, 0x2DB8 og 0xAAAB, med tag, indeks og offset som i fasiten", () => {
+  // Fasiten: 0010 1101 1011 0011, 0000 0110 1111 1100, 0010 1101 1011 1000, 1010 1010 1010 1011.
+  assert.deepEqual(EKS_22D_SEKV.map(t => t.adr), [0x2DB3, 0x06FC, 0x2DB8, 0xAAAB]);
+  const rader = EKS_22D_SEKV.map(t => splitt(t.adr, EKS_22D));
+  const bin = (n, w) => n.toString(2).padStart(w, "0");
+  assert.deepEqual(rader.map(r => bin(r.tag, 9)), ["001011011", "000001101", "001011011", "101010101"]);
+  assert.deepEqual(rader.map(r => bin(r.indeks, 3)), ["011", "111", "011", "010"]);
+  assert.deepEqual(rader.map(r => bin(r.offset, 4)), ["0011", "1100", "1000", "1011"]);
 });
 
 test("22D 8: fire adresser gir bom, bom, treff, bom", () => {
@@ -257,6 +267,20 @@ test("K24 4.2: ett nivå, 90 % treff og 20 klokkesykler i minnet gir AMAT 3 for 
 test("D24 5.3: to nivåer, 80 % og 60 % treff, og minne på 100 klokkesykler gir AMAT 11", () => {
   const r = amat([{ navn: "L1", latens: 1, bomrate: 0.2 }, { navn: "L2", latens: 10, bomrate: 0.4 }], 100);
   assert.ok(Math.abs(r.total - 11) < 1e-9, `fikk ${r.total}`);
+});
+
+test("D24 5.4: ett nivå gir AMAT 21, og to nivåer gir 11. Forholdet 11/21 og speed-up med 30 % venting blir 1,17", () => {
+  const en = amat([{ navn: "L1", latens: 1, bomrate: 0.2 }], 100);
+  const to = amat([{ navn: "L1", latens: 1, bomrate: 0.2 }, { navn: "L2", latens: 10, bomrate: 0.4 }], 100);
+  assert.ok(Math.abs(en.total - 21) < 1e-9, `ett nivå fikk ${en.total}`);
+  assert.ok(Math.abs(to.total / en.total - 11 / 21) < 1e-9);
+  const speedup = amdahl(0.3, to.total / en.total);
+  assert.ok(Math.abs(speedup - 1.1667) < 1e-3, `speed-up fikk ${speedup}`);
+});
+
+test("Amdahl: uendret del av kjøretiden står fast, og ingen forbedring gir speed-up 1", () => {
+  assert.ok(Math.abs(amdahl(0.3, 1) - 1) < 1e-12);
+  assert.ok(Math.abs(amdahl(0, 0.1) - 1) < 1e-12);
 });
 
 test("21D 6: L2-bom 60 % og 200 ns i minnet gir 130 ns per load, og 10 400 ns for 80 loads", () => {
