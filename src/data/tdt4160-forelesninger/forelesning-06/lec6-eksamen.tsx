@@ -9,7 +9,7 @@ export function EksamenD25Flyttall() {
   return (
     <Eksamenskort
       kilde="D25 5.1–5.2 · Flyttall"
-      oppgave={<p>Hvilket desimaltall representerer flyttallet <code>0x40980000</code>? Forklar hvordan du fant svaret, med fortegn, eksponent og fraksjon hver for seg.</p>}
+      oppgave={<><p>5.1: Hvilket desimaltall representerer flyttallet <code>0x40980000</code>?</p><p>5.2: Forklar hvordan du kom frem til svaret i oppgave 5.1.</p></>}
       gitt={["formelen for flyttall i single precision"]}
       kunne={["å dele et heksadesimalt tall i fortegn, eksponent og fraksjon"]}
       finne={<p>Verdien av <code>0x40980000</code>, og hvordan den bygges opp av de tre feltene.</p>}
@@ -34,7 +34,7 @@ export function EksamenK26Flyttall() {
     <>
       <Eksamenskort
         kilde="K26 3.1–3.2 · Flyttall"
-        oppgave={<p>Hvilket desimaltall representerer flyttallet <code>0x410c0000</code>? Forklar hvordan du kom frem til tallet.</p>}
+        oppgave={<><p>3.1: Hvilket desimaltall representerer flyttallet <code>0x410c0000</code>?</p><p>3.2: Forklar hvordan du kom frem til tallet i oppgave 3.1.</p></>}
         gitt={["formelen for flyttall og IEEE 754-formatet"]}
         finne={<p>Verdien av <code>0x410c0000</code>, og hvordan fraksjonen gir de siste sifrene.</p>}
         losning={
@@ -50,7 +50,7 @@ export function EksamenK26Flyttall() {
       />
       <Eksamenskort
         kilde="K26 3.3–3.4 · Flyttall"
-        oppgave={<p>Representer desimaltallet <strong>6,5</strong> som et IEEE 754 single precision-flyttall, og oppgi svaret som et heksadesimalt tall. Forklar hvordan du kom frem til svaret.</p>}
+        oppgave={<><p>3.3: Representer desimaltallet <strong>6,5</strong> som et IEEE 754 single precision-flyttall. Oppgi svaret som et heksadesimalt tall.</p><p>3.4: Forklar hvordan du kom frem til svaret i oppgave 3.3.</p></>}
         gitt={["formelen for flyttall og IEEE 754-formatet"]}
         finne={<p>Fortegn, eksponent og fraksjon for 6,5, og deretter det heksadesimale tallet.</p>}
         losning={
@@ -85,7 +85,7 @@ export function EksamenK26Flersykel() {
   return (
     <Eksamenskort
       kilde="K26 4.1–4.2 · Flersykelprosessor"
-      oppgave={<p>Flersykelprosessoren skal utføre <code>srl x3, x1, x2</code>. Oppgi verdien av kontrollsignalene i hver klokkesyklus, med «don't care» der det går an. Forklar deretter hvordan signalene gjør at instruksjonen utføres riktig.</p>}
+      oppgave={<><p>4.1: Flersykelprosessoren skal utføre instruksjonen <code>srl x3, x1, x2</code>. Hva må kontrollsignalene under være for at instruksjonen skal utføres korrekt? Bruk «don't care» (X) der du kan, og oppgi kontrollsignalene i binær med rett antall bit.</p><p>4.2: Forklar hvordan kontrollsignalene du oppga i oppgave 4.1 fører til at instruksjonen utføres korrekt.</p></>}
       gitt={["datastien for flersykelprosessoren og kontrollsignalene"]}
       kunne={["hvilke signaler som styrer hent, dekod, utfør og skriv"]}
       finne={<p>Kontrollordet i hver av de fire syklusene, og hva hver syklus gjør.</p>}
