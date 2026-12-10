@@ -132,15 +132,93 @@ export function leseAssembly(linje: string): Instruksjon {
 export type Felt = { navn: string; hoy: number; lav: number; verdi: string; farge: string };
 
 // Farger som brukes for de samme bitfeltene gjennom hele forelesningen. Samme navn får samme farge overalt.
+// Fargene er valgt slik at hvit tekst har minst 4,5:1 kontrast (WCAG AA), i både lys og mørk modus.
 export const FELT_FARGE: Record<string, string> = {
-  opcode: "#6b5ce7",
-  rd: "#0f8b8d",
-  funct3: "#e07a1f",
-  rs1: "#2a9d55",
-  rs2: "#c2185b",
-  funct7: "#8d6e63",
-  imm: "#1e88e5",
+  opcode: "#5b4bd5",
+  rd: "#0b6e70",
+  funct3: "#b35a00",
+  rs1: "#1e7a43",
+  rs2: "#a3134b",
+  funct7: "#6d4c41",
+  imm: "#1565c0",
 };
+
+// Farger for det som ikke er et bitfelt. PC har mørk tekst fordi lys gul ikke gir nok kontrast med hvit.
+export const PC_FARGE = "#ffd54f";
+export const MINNE_FARGE = "#455a64";
+
+// Farge for en rolle. Samme rolle har samme farge i alle figurer, kodevinduer og forklaringer i forelesningen.
+export function rolleFarge(rolle: string): string {
+  if (rolle === "pc") return PC_FARGE;
+  if (rolle === "minne") return MINNE_FARGE;
+  return FELT_FARGE[rolle] ?? "#607d8b";
+}
+
+// Forklarer et tall som binær ved å dele det opp i to-potenser. Negative tall vises i 2’s komplement.
+export function binaerForklaring(n: number, bredde: number): { forklaring: string; bin: string } {
+  const maks = 2 ** bredde;
+  const u = n < 0 ? maks + n : n;
+  const bitene: number[] = [];
+  for (let b = bredde - 1; b >= 0; b--) if (Math.floor(u / 2 ** b) % 2 === 1) bitene.push(2 ** b);
+  const sum = bitene.length ? bitene.join(" + ") : "0";
+  const bin = u.toString(2).padStart(bredde, "0");
+  const forklaring = n < 0 ? `${maks} − ${-n} = ${u}, og ${u} = ${sum}` : `${n} = ${sum}`;
+  return { forklaring, bin };
+}
+
+// Én bit av en forklaring. «rolle» bestemmer farge, og samme rolle har samme farge i hele forelesningen.
+export type DelForklaring = { tekst: string; rolle?: "rd" | "rs1" | "rs2" | "imm" | "pc" | "minne" };
+
+// Forklarer hva ett steg gjør, med mellomregninger. Verdiene er de som gjelder før steget kjøres.
+export function forklarSteg(maskin: Maskin, linje: string): DelForklaring[] {
+  const k = koding(linje);
+  const i = k.instruksjon;
+  const m2 = kjorEnSteg(maskin, linje);
+  const r = (n?: number) => (n === undefined ? 0 : maskin.regs[n]);
+  const x = (n?: number) => `x${n ?? 0}`;
+  const imm = i.imm ?? 0;
+  const neste = maskin.pc + 4;
+  const t = (tekst: string): DelForklaring => ({ tekst });
+  const v = (tekst: string, rolle: DelForklaring["rolle"]): DelForklaring => ({ tekst, rolle });
+  const ALU: Record<string, string> = { add: "+", sub: "−", and: "&", or: "|", xor: "^", sll: "<<", srl: ">>>", sra: ">>", slt: "<", addi: "+", andi: "&", ori: "|", xori: "^", slti: "<" };
+  const resultat = i.rd !== undefined && i.rd !== 0 ? m2.regs[i.rd] : undefined;
+  const delresultat = resultat !== undefined ? [t(" = "), v(String(resultat), "rd")] : [t(" (x0 endres aldri)")];
+  // Lagring av returadressen i jal og jalr. Skrives ikke når rd er x0.
+  const lagre = (): DelForklaring[] => (i.rd && i.rd !== 0
+    ? [v(x(i.rd), "rd"), t(" = PC + 4 = "), v(String(maskin.pc), "pc"), t(` + 4 = ${neste}`)]
+    : []);
+
+  switch (i.mnemonic) {
+    case "add": case "sub": case "and": case "or": case "xor": case "sll": case "srl": case "sra": case "slt":
+      return [v(x(i.rd), "rd"), t(" = "), v(x(i.rs1), "rs1"), t(` (${r(i.rs1)}) ${ALU[i.mnemonic]} `), v(x(i.rs2), "rs2"), t(` (${r(i.rs2)})`), ...delresultat];
+    case "addi": case "andi": case "ori": case "xori": case "slti":
+      return [v(x(i.rd), "rd"), t(" = "), v(x(i.rs1), "rs1"), t(` (${r(i.rs1)}) ${ALU[i.mnemonic]} `), v(String(imm), "imm"), ...delresultat];
+    case "lw": case "lbu": {
+      const adr = (r(i.rs1) + imm) >>> 0;
+      return [t("Adresse = "), v(x(i.rs1), "rs1"), t(` (${r(i.rs1)}) + `), v(String(imm), "imm"), t(` = ${adr}`), t("   Les minne["), v(String(adr), "minne"), t("] → "), v(x(i.rd), "rd"), ...delresultat];
+    }
+    case "sw": case "sb": {
+      const adr = (r(i.rs1) + imm) >>> 0;
+      return [t("Adresse = "), v(x(i.rs1), "rs1"), t(` (${r(i.rs1)}) + `), v(String(imm), "imm"), t(` = ${adr}`), t("   Skriv "), v(x(i.rs2), "rs2"), t(` (${r(i.rs2)}) → minne[`), v(String(adr), "minne"), t("]")];
+    }
+    case "lui":
+      return [v(x(i.rd), "rd"), t(" = "), v(String(imm), "imm"), t(" << 12"), ...delresultat];
+    case "beq": case "bne": {
+      const likt = r(i.rs1) === r(i.rs2);
+      const hopper = i.mnemonic === "beq" ? likt : !likt;
+      return [v(x(i.rs1), "rs1"), t(` (${r(i.rs1)}) og `), v(x(i.rs2), "rs2"), t(` (${r(i.rs2)}) er ${likt ? "like" : "ulike"}. `),
+        ...(hopper ? [t("Hopp: PC = "), v("PC", "pc"), t(` (${maskin.pc}) + `), v(String(imm), "imm"), t(` = ${maskin.pc + imm}`)] : [t("Ikke hopp: PC = "), v("PC", "pc"), t(` (${maskin.pc}) + 4 = ${neste}`)])];
+    }
+    case "jal":
+      return [...lagre(), t("   Hopp: PC = "), v("PC", "pc"), t(` (${maskin.pc}) + `), v(String(imm), "imm"), t(` = ${maskin.pc + imm}`)];
+    case "jalr": {
+      const mål = (r(i.rs1) + imm) & ~1;
+      return [t("Hopp: PC = "), v(x(i.rs1), "rs1"), t(` (${r(i.rs1)}) + `), v(String(imm), "imm"), t(` = ${mål}`), ...lagre()];
+    }
+    default:
+      return [t(`Ingen forklaring for ${i.mnemonic} her.`)];
+  }
+}
 
 function bin(n: number, bredde: number): string {
   return (n & ((1 << bredde) - 1)).toString(2).padStart(bredde, "0");

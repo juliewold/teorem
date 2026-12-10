@@ -190,3 +190,68 @@ test("Programmene i den stegvise kjøringen ender i riktig tilstand", async () =
   assert.equal(kall.m.regs[1], 8, "returadressen er 8");
   assert.equal(kall.m.pc, 24, "programmet ender etter beq");
 });
+
+// Stakkprogrammet: sp, ra og s0 skal være riktige etter retur, og verdiene skal ligge på stakken i riktige adresser.
+test("stakkprogrammet: sp og registre er gjenopprettet etter retur", async () => {
+  const p = await lastProgrammer();
+  let m = r.nyMaskin(0);
+  for (let n = 0; n < 100; n++) {
+    const l = r.linjeForPc(p.PROGRAM_STAKK.linjer, m.pc);
+    if (l === undefined) break;
+    m = r.kjorEnSteg(m, l);
+  }
+  assert.equal(m.pc, 56, "programmet ender etter den siste linjen");
+  assert.equal(m.regs[2], 256, "sp er tilbake på 256");
+  assert.equal(m.regs[10], 4, "funksjonen legger 1 til argumentet 3");
+  assert.equal(m.regs[5], 4, "t0 får returverdien");
+  assert.equal(m.regs[1], 12, "ra er returadressen etter jal");
+  assert.equal(m.regs[8], 0, "s0 er gjenopprettet fra stakken");
+});
+
+test("stakkprogrammet: ra og s0 ligger på stakken under kallet", async () => {
+  const p = await lastProgrammer();
+  let m = r.nyMaskin(0);
+  // Kjør til og med sw ra og sw s0 (linje 6 og 7), og les minnet.
+  for (let n = 0; n < 8; n++) m = r.kjorEnSteg(m, r.linjeForPc(p.PROGRAM_STAKK.linjer, m.pc));
+  assert.equal(m.regs[2], 248, "sp er 8 lavere under funksjonen");
+  assert.equal(m.minne[252], 12, "ra er lagret på sp+4");
+  assert.equal(m.minne[248], 0, "s0 er lagret på sp+0");
+});
+
+async function lastProgrammer() {
+  const url = new URL("../src/data/tdt4160-forelesninger/forelesning-03/programmer.ts", import.meta.url);
+  const source = await readFile(url, "utf8");
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+  });
+  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
+}
+
+test("mellomregningene viser tallene som brukes i utregningen", () => {
+  assert.deepEqual(r.binaerForklaring(21, 5), { forklaring: "21 = 16 + 4 + 1", bin: "10101" });
+  const neg = r.binaerForklaring(-10, 12);
+  assert.equal(neg.bin, "111111110110");
+  assert.match(neg.forklaring, /^4096 − 10 = 4086/);
+});
+
+test("forklaringen til et steg bruker verdiene før steget", () => {
+  const m0 = r.nyMaskin(0);
+  const m1 = r.kjorEnSteg(m0, "addi x1, x0, 5");
+  const m2 = r.kjorEnSteg(m1, "addi x2, x0, 7");
+  const tekst = r.forklarSteg(m2, "add x3, x1, x2").map(d => d.tekst).join("");
+  assert.match(tekst, /x3 = x1 \(5\) \+ x2 \(7\) = 12/);
+});
+
+test("hver rolle har en fast farge, og hvit tekst har nok kontrast", () => {
+  // Relativ luminans etter WCAG. Kravet for normal tekst er 4,5:1.
+  const lum = hex => {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  for (const [navn, farge] of Object.entries(r.FELT_FARGE)) {
+    const kontrast = 1.05 / (lum(farge) + 0.05);
+    assert.ok(kontrast >= 4.5, `${navn} har for lav kontrast med hvit tekst: ${kontrast.toFixed(2)}`);
+  }
+  assert.equal(r.rolleFarge("rd"), r.FELT_FARGE.rd);
+  assert.equal(r.rolleFarge("pc"), r.PC_FARGE);
+});

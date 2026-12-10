@@ -33,4 +33,28 @@ export const PROGRAM_KALL: Program = {
   ],
 };
 
-export const PROGRAMMER: Program[] = [PROGRAM_SUM, PROGRAM_KALL];
+// Funksjonskall med stakk. Hovedprogrammet setter sp, kaller funksjonen, og funksjonen lagrer ra og s0 på stakken
+// før de hentes tilbake. Stakken vokser mot lavere adresser: sp minkes med 8 og lagres på adressene sp+0 og sp+4.
+export const PROGRAM_STAKK: Program = {
+  id: "stakk",
+  tittel: "Funksjonskall med stakk",
+  forklaring: "Hovedprogrammet kaller funksjonen med jal. Funksjonen legger ra og s0 på stakken, regner ut, henter verdiene tilbake og returnerer med jalr.",
+  linjer: [
+    "addi sp, x0, 256",
+    "addi a0, x0, 3",
+    "jal ra, +12",
+    "addi t0, a0, 0",
+    "beq x0, x0, +40",
+    "addi sp, sp, -8",
+    "sw ra, 4(sp)",
+    "sw s0, 0(sp)",
+    "addi s0, a0, 0",
+    "addi a0, s0, 1",
+    "lw s0, 0(sp)",
+    "lw ra, 4(sp)",
+    "addi sp, sp, 8",
+    "jalr x0, 0(ra)",
+  ],
+};
+
+export const PROGRAMMER: Program[] = [PROGRAM_SUM, PROGRAM_KALL, PROGRAM_STAKK];
