@@ -481,7 +481,7 @@ export function TemaBinaer() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Hva er 0x2A i binær og desimalt?">
           <p>0x2A er 0010 1010, altså <strong>42</strong>.</p>
@@ -608,7 +608,7 @@ export function TemaPorter() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Hva er NAND(1, 1), og hva er NOR(0, 0)?">
           <p>NAND(1, 1) = 0, og NOR(0, 0) = 1.</p>
         </Svar>
@@ -691,7 +691,7 @@ export function TemaBoolsk() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Skriv sum av produkter for A eller B, der utgangen er 1 på radene 01, 10 og 11.">
           <p>{`A${STREK}B + AB${STREK} + AB`}</p>
         </Svar>
@@ -826,7 +826,7 @@ export function TemaBusser() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Multiplekser: S = 1, I0 = 0 og I1 = 1. Hva er utgangen?">
           <p>Utgangen er I1, altså <strong>1</strong>.</p>
         </Svar>

@@ -443,7 +443,7 @@ export function TemaMinne() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Hva er Q etter at S har vært 1, og deretter er 0 mens R er 0?">
           <p>Q er 1. Låsen holder verdien som ble satt.</p>
         </Svar>
@@ -529,7 +529,7 @@ export function TemaVipper() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Kretsen har 5 porter på lengste vei, og 1 ns per port. Hva er minste klokkeperiode, med tProp = 0 og tSetup = 0?">
           <p>5 ns. T ≥ 0 + 5 · 1 ns + 0 = 5 ns.</p>
         </Svar>
@@ -609,7 +609,7 @@ export function TemaRegistre() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Write er 0. Hva skjer med det lagrede registeret på klokkeflanken?">
           <p>Ingenting. Muxen velger den gamle verdien, så registeret beholder den.</p>
         </Svar>
@@ -716,7 +716,7 @@ export function TemaTilstand() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Trafikklyset er i tilstand 01 (Vent 1). Hva skjer når Bytt = 0 på klokkeflanken?">
           <p>Tilstanden blir 01 igjen. Bytt = 0 gir løkken, så GV og GH er fortsatt 0.</p>
         </Svar>

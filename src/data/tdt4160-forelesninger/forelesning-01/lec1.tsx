@@ -181,7 +181,7 @@ export function Tema11() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Hvor mange byte er 4 KiB?">
           <p>4 KiB = 4 · 2<sup>10</sup> byte = <strong>4096 byte</strong>.</p>
         </Svar>
@@ -254,7 +254,7 @@ export function Tema12() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Hvilken komponent tar imot tastetrykk?">
           <p><strong>Inndata.</strong></p>
         </Svar>

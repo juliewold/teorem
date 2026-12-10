@@ -33,7 +33,7 @@ export function Eksamenskort({ kilde, type = "eksamen", del, oppgave, gitt = [],
           <span className="t4160-ek-kilde">{kilde}</span>
           {illustrasjon
             ? <span className="t4160-ek-merke t4160-ek-merke-ill">Illustrasjon, ikke eksamensoppgave</span>
-            : <span className="t4160-ek-merke">Omskrevet</span>}
+            : <span className="t4160-ek-merke">Parafrasert eksamensoppgave</span>}
           {del && <span className="t4160-ek-merke">{del}</span>}
         </div>
         <h4 className="t4160-ek-etikett">1 · Oppgave</h4>

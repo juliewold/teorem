@@ -323,7 +323,7 @@ export function Tema13() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Maskin A bruker 60 s, og maskin B bruker 72 s på samme program. Hvor mange sekunder raskere er A? Hva er speedup, og hva er den prosentvise ytelsesforbedringen?">
           <p>Differanse: 72 − 60 = <strong>12 s</strong>. Speedup: 72 / 60 = <strong>1,2</strong>. Prosentvis forbedring: 72 / 60 − 1 = <strong>20 %</strong>.</p>
@@ -427,7 +427,7 @@ export function Tema14() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="40 % av programmet forbedres med faktor 4. Hva er speedupen?">
           <p>1 / (0,6 + 0,4 / 4) = 1 / 0,7 = <strong>1,43</strong>.</p>
@@ -570,7 +570,7 @@ export function Tema21() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Hva gjør add x11, x13, x14?">
           <p>Legger verdiene i x13 og x14 sammen, og lagrer summen i x11.</p>
@@ -714,7 +714,7 @@ export function Tema22() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Hva er 0x2A i binær og i desimal?">
           <p>0010 1010, altså <strong>42</strong>.</p>

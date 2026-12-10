@@ -74,7 +74,7 @@ export function Tema31() {
       <EksamenD25 />
       <EksamenD24 />
 
-      <h3>Prøv selv</h3>
+      <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="Hva er maskinkoden for addi x1, x0, 5, i heks?">
         <p><code>0x00500093</code>. Opcode 0010011, funct3 000, rs1 00000, rd 00001, imm 000000000101.</p>
       </Svar>
@@ -111,7 +111,7 @@ export function Tema32() {
       <EksamenK24Beq />
       <p className="t4160-merk">K25 oppgave 2.5 spør om kontrollsignalene for beq i enkeltsykelprosessoren. Det er stoff fra forelesning 4.</p>
 
-      <h3>Prøv selv</h3>
+      <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="beq x1, x2, +8 står på PC 8. x1 og x2 er ulike. Hva er PC etterpå?">
         <p>12. Ingen hopp, så PC = 8 + 4.</p>
       </Svar>
@@ -162,7 +162,7 @@ export function Tema33() {
       <h3>Eksamen</h3>
       <p>Ingen av de undersøkte oppgavene i K26, D25, K25 eller D24 spør om funksjonskall. Praktisk øving 2 bygger på denne delen.</p>
 
-      <h3>Prøv selv</h3>
+      <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="Hvilket register har returadressen etter jal ra, +12?">
         <p>ra (x1). Det er PC + 4 på hoppstedet.</p>
       </Svar>
@@ -264,7 +264,7 @@ export function Tema34() {
         </div>
       </div>
 
-      <h3>Prøv selv</h3>
+      <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="Hvilke to instruksjoner setter x5 til 0x12345678?">
         <p><code>lui x5, 0x12345</code> og <code>addi x5, x5, 0x678</code>. Bit 11 i 0x678 er 0, så lui trenger ingen justering.</p>
       </Svar>
