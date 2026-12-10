@@ -62,6 +62,21 @@ Bruk disse etikettene konsekvent i tabeller og på oversiktssider:
   laget av oss.
 - Avklar publiseringsrettigheter før eksamenstekst legges ut.
 
+## Kildekontroll av lysark og eksamensfigurer
+
+- Bruk lokale PDF-er fra kursmappen når de finnes der. Søk i mappen og undermappene
+  før du laster ned noe fra en delt disk. Last ned bare når filen mangler lokalt.
+- Les tekst, figurer og tabeller med PyMuPDF (`import pymupdf`). Finn figursiden med
+  søk i sidetekst, og render siden med `get_pixmap` i høy oppløsning. Zoom inn med
+  `clip` på figurområdet når koblinger er små.
+- Ikke skriv at en figur mangler før du har rendret siden. Tekstuttrekket inneholder
+  ofte ikke figurene, men PDF-en gjør det.
+- Skriv opp hva figuren viser, port for port eller linje for linje, og sjekk
+  tolkningen mot sensorveiledningen. Noter tolkningen når figuren er tvetydig.
+- Lagre renderte bilder og midlertidige filer utenfor Git-repoet. Ikke commit dem.
+- Beskriv kilden med generelle ord. Ikke skriv lokale stier, mappenavn eller
+  nedlastingsdetaljer i repoet.
+
 ## Språk
 
 - Brukergrensesnittet er på norsk (bokmål).

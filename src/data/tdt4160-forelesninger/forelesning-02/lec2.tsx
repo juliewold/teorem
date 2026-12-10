@@ -701,12 +701,12 @@ export function Tema22() {
             <tr>
               <td>Logiske operasjoner: bitvis AND og OR, og logisk og aritmetisk bitskifting</td>
               <td><KunnskapsTag type="grunn" /></td>
-              <td>Lysarkene dekker dette. Det er ikke funnet egne eksamensoppgaver for det i denne gjennomgangen.</td>
+              <td>Skift står her. Bitvis AND og OR står i ekstraforelesning 1. Det er ikke funnet egne eksamensoppgaver for skift.</td>
             </tr>
           </tbody>
         </table>
-        <p className="t4160-merk">Delvis dekket i F2. Læringsutbyttedokumentet viser også til ekstraforelesning 1 (E1) for T2.2. Hvilke delpunkter som står i E1, er ikke verifisert her, så alle fem punktene er merket delvis.</p>
-        <p className="t4160-merk">Læringsutbyttedokumentet oppgir ikke pensumkapittel for dette målet. Pensumlisten i sensorveiledningen for D25 inkluderer kapittel 2.1–2.12.</p>
+        <p className="t4160-merk">Delvis dekket i F2. Læringsutbyttedokumentet oppfører T2.2 også i ekstraforelesning 1 (E1). E1 repeterer punktene om heks, to’s komplement, fortegnsutvidelse og overflyt, og tar bitvis AND og OR.</p>
+        <p className="t4160-merk">E1-lysarkene oppgir kapittel 2.4 for tema 2.2. Pensumlisten i sensorveiledningen for D25 inkluderer kapittel 2.1–2.12.</p>
       </section>
 
       <section>
@@ -774,6 +774,7 @@ export function Tema22() {
             <li>rd er bit 11–7: 00101 = x5. rs1 er bit 19–15: 10100 = x20. Immediate er bit 31–20: 1111 1111 0110.</li>
             <li>Immediate i desimal: 1111 1111 0110 er −10. Det er instruksjonen <code>addi x5, x20, -10</code>.</li>
           </ol>
+          <p>Hvis et felt ikke brukes, skriver du strengen «IB». Oppgaven gir poeng for det.</p>
         </Boks>
         <Boks tittel="D25, oppgave 1.2: andi x5, x4, 0x7fb" variant="eksamen">
           <p>Immediate 0x7fb skrives binært ved å gjøre om hvert heksasiffer til fire bit: 0x7 = 0111, 0xf = 1111, 0xb = 1011. Det gir 0111 1111 1011, som er 2043. Funct3 for andi er 111. rs1 = x4 = 00100, rd = x5 = 00101.</p>
@@ -859,7 +860,7 @@ export function OversiktF2() {
         <ul>
           <li>T2.1: instruksjonsformater og hvorfor de er definert slik, oversettelse fra assembly til maskinkode, og lagring av instruksjoner i minnet med kontrollflyt står i forelesning 3.</li>
           <li>Designprinsipp 3 står i forelesning 3, lysark 8.</li>
-          <li>T2.2 er også oppført i ekstraforelesning 1 (E1) i læringsutbyttedokumentet. Hvilke delpunkter det gjelder, er ikke verifisert.</li>
+          <li>T2.2 er også oppført i ekstraforelesning 1 (E1). E1 repeterer punktene 1–4, og tar bitvis AND og OR i tema 2.</li>
         </ul>
       </Boks>
 
@@ -872,6 +873,7 @@ export function OversiktF2() {
       <h3>Øvinger</h3>
       <ul>
         <li><strong>Teoretisk øving 1</strong> har åtte oppgavetyper, blant annet om ytelse, CPI, speedup og vektet CPI.</li>
+        <li><strong>Praktiske øvinger 2.10 og 2.11</strong> dekker T2.2.</li>
         <li><strong>Øvingsforelesning 1 og 2</strong> beskriver øvingssystemet og instruksjonstypene.</li>
       </ul>
     </div>
