@@ -80,6 +80,17 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T4.1", tekst: "Studenten skal kunne beskrive fordeler og ulemper ved flersykelprosessoren sammenliknet med enkeltsykelprosessoren.", temaer: [4, 6] },
     { kode: "T4.2", tekst: "Studenten skal kunne forklare funksjonen til klokkesignalet i en datamaskin og begrepet «kritisk sti».", temaer: [6], delvis: "Kritisk sti står her. Klokkesignalet og D-vippen står i ekstraforelesning 2." },
   ],
+  // Forelesning 7 dekker T5.1 (samlebåndsprosessor med 5 steg). Forwarding, stans og prediksjon står i forelesning 8.
+  f7: [
+    { kode: "T5.1", tekst: "Studenten skal kunne beskrive fordeler og ulemper ved samlebåndsprosessoren sammenliknet med flersykelprosessoren og enkeltsykelprosessoren.", temaer: [1] },
+    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan oppstartskostnad og balanse mellom steg i samlebåndet påvirker ytelse.", temaer: [1, 3, 5] },
+    { kode: "T5.1", tekst: "Studenten skal kunne beskrive forskjellen mellom avhengigheter og farer samt gjengi de tre hovedgruppene av farer (strukturfarer, datafarer, og kontrollfarer).", temaer: [6] },
+    { kode: "T5.1", tekst: "Studenten skal kjenne til de fire overordnede strategiene for å håndtere farer (unngåelse, videresending, stans, og prediksjon).", temaer: [6], delvis: "Strategiene nevnes her. Videresending, stans og prediksjon forklares i forelesning 8." },
+    { kode: "T5.1", tekst: "Studenten skal kunne forklare den grunnleggende mikroarkitekturen til 5-stegs samlebåndsprosessoren (kunne gjengi og forklare figur 4.43).", temaer: [2, 3], delvis: "Datastien følger figur 4.43, men er forenklet. Multipleksere og den fullstendige figuren i læreboken er ikke tegnet." },
+    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan kontroll implementeres i 5-stegs samlebåndsprosessoren.", temaer: [4] },
+    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan videresending og stans kan brukes til å håndtere datafarer samt kunne analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [6], delvis: "Datafarene vises her. Løsningene og analysen står i forelesning 8." },
+    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan kontrollfarer kan håndteres med stans og prediksjon samt analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [6], delvis: "Kontrollfaren vises her. Stans, prediksjon og analysen står i forelesning 8." },
+  ],
   // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
   f3: [
     { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },
