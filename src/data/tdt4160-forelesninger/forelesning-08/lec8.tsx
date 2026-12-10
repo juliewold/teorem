@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 import { Figur } from "../shared/innhold";
 import {
   EksamenD23Diagram, EksamenD24Avhengigheter, EksamenD25Videresending, EksamenK24Verdier, EksamenK25Faredeteksjon,
-  EksamenK25Videresending, EksamenK25Verdier, EksamenK26Lokke, EksamenK26Optimalisering,
+  EksamenK22Tilpasset, EksamenK25Videresending, EksamenK25Verdier, EksamenK26Liste, EksamenK26Lokke, EksamenK26Optimalisering,
 } from "./lec8-eksamen";
 import { FigurStrukturfare, FigurUnntakAvbrudd } from "./lec8-interaktiv";
 import { FigurAvbrudd, FigurVideresending } from "./lec8-visuelt";
@@ -182,11 +182,19 @@ export function Tema85() {
       <p>1-bit lagrer forrige utfall. 2-bit har fire tilstander, og prediksjonen endrer seg først etter to feil på rad. I en lang løkke bommer 2-bit normalt bare én gang per runde, ved utgangen. 1-bit bommer både ved utgangen og når løkka starter igjen.</p>
       <SimPrediksjon />
 
-      <h3>3. Eksamen: løkke med load-use og kontrollfare</h3>
+      <h3>3. Eksamen: lenket liste i minnet</h3>
+      <p>Programmet går gjennom en lenket liste i minnet. Les nodene, og finn verdien i x8 før du ser på neste oppgave.</p>
+      <EksamenK26Liste />
+
+      <h3>4. Eksamen: løkke med load-use og kontrollfare</h3>
       <EksamenK26Lokke />
 
-      <h3>4. Eksamen: optimalisering</h3>
+      <h3>5. Eksamen: optimalisering</h3>
       <EksamenK26Optimalisering />
+
+      <h3>6. Eksamen: stans, flush og registerlesing i EX</h3>
+      <p>Programmet har en løkke med lw, slt og bne. Registerlesingen skjer i EX, og samlebåndet kan bare stanse, ikke videresende.</p>
+      <EksamenK22Tilpasset />
     </div>
   );
 }

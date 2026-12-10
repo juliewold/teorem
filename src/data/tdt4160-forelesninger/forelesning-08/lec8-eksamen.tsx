@@ -2,8 +2,8 @@ import { Eksamenskort, LosningSteg, Steg as LosningSteglinje } from "../shared/e
 import { Diagram, Tegnforklaring } from "./lec8-visuelt";
 import { RegisterOversikt, Utfylling } from "./lec8-interaktiv";
 import {
-  D23_PROGRAM, D23_START, D24_LOOP_START, D24_PROGRAM, D25_63_PROGRAM, D25_63_START, K24_PROGRAM, K25_PROGRAM,
-  K26_PROGRAM, K26_START, kjør, simuler, statiskeAvhengigheter,
+  D23_PROGRAM, D23_START, D24_LOOP_START, D24_PROGRAM, D25_63_PROGRAM, D25_63_START, K22_RISCV_PROGRAM, K22_START,
+  K24_PROGRAM, K25_PROGRAM, K26_PROGRAM, K26_START, kjør, simuler, statiskeAvhengigheter,
 } from "./lec8-logikk";
 
 // Eksamenskortene i forelesning 8. Oppgavene er parafraser og merkes som det i Eksamenskort. Alle tall kommer fra
@@ -22,6 +22,7 @@ const K24_VID = simuler(kjør(K24_PROGRAM, {}), { modus: "videresending", lesing
 const K24_INGEN = simuler(kjør(K24_PROGRAM, {}), { modus: "ingen", lesing: "ID" });
 const D24_VID = simuler(kjør(D24_PROGRAM, {}), { modus: "videresending", lesing: "ID" });
 const D25_VID = simuler(kjør(D25_63_PROGRAM, D25_63_START), { modus: "videresending", lesing: "ID" });
+const K22_STANS = simuler(kjør(K22_RISCV_PROGRAM, K22_START), { modus: "stans", lesing: "EX" });
 
 // Prosentvis ytelsesforbedring i norsk skrivemåte: (gammel / ny − 1) · 100.
 function prosent(gammel: number, ny: number): string {
@@ -300,7 +301,7 @@ export function EksamenD25Videresending() {
   return (
     <Eksamenskort
       kilde="D25 6.3 · Illustrasjon av videresending"
-      del="Illustrasjon"
+      type="illustrasjon"
       oppgave={
         <>
           <p>Tre instruksjoner kjører etter hverandre. I1 skriver x5, I2 skriver x6, og I3 leser både x5 og x6. Hvilke verdier velger videresendingsenheten for I3?</p>
@@ -368,6 +369,119 @@ export function EksamenK24Verdier() {
         </LosningSteg>
       }
       svar={<p>Riktige verdier er t2 = {K24_STANS.endeligeVerdier[7]}, t4 = {K24_STANS.endeligeVerdier[29]} og t5 = {K24_STANS.endeligeVerdier[30]}. Samlebåndet må holde igjen eller videresende, og med videresending tar programmet {K24_VID.sykler} sykler.</p>}
+    />
+  );
+}
+
+
+// ---- K22 10: samlebåndsprogram med registerlesing i EX, oversatt fra ARM Thumb-2 til RISC-V (tilpasset øvingsoppgave) ----
+
+export function EksamenK22Tilpasset() {
+  return (
+    <Eksamenskort
+      kilde="K22 10 · Samleband 2 (tilpasset til RISC-V)"
+      merke="Tilpasset øvingsoppgave, ikke original eksamensoppgave"
+      oppgave={
+        <>
+          <p>Programmet under kjøres på et fem-stegs samlebånd uten videresending. Registerlesingen skjer i EX. Samlebåndet kan oppdage avhengigheter og stanse, og sette inn bobler. Adresse 41 i minnet inneholder 99, og x6 starter som 1. Vis hvordan programmet kjøres, med stanser og flush der det trengs.</p>
+          <ol className="t4160-f8-program">
+            {K22_RISCV_PROGRAM.map(p => <li key={p.adresse}><code>{p.adresse}</code> {p.tekst}</li>)}
+          </ol>
+        </>
+      }
+      merk={
+        <>
+          <p>Originalen er en ARM Thumb-2-oppgave. Den er oversatt til RISC-V: movs blir addi, adds blir add, ldr blir lw, og cmp og bgt blir slt og bne. Nummereringen er den samme. Oppgaven gir ikke ett fasit-svar for hvor boblene settes. Poengene gis for riktig lesing av koden, stanser og flush.</p>
+        </>
+      }
+      gitt={["programmet over, med registerlesing i EX", "ingen videresending, men stans og bobler er tillatt", "x6 = 1 og minne[41] = 99"]}
+      kunne={["hva hvert register inneholder ved hver iterasjon", "hvorfor en bobel må stå mellom produsent og konsument", "hvilke instruksjoner som tømmes etter et tatt hopp"]}
+      finne={<p>Samlebåndsdiagrammet, med stanser (S) og flush (F), og det korrekte resultatet i x7.</p>}
+      losning={
+        <LosningSteg>
+          <LosningSteglinje tittel="Les koden riktig" hvorfor="cmp setter bgt-betingelsen, og slt i RISC-V gir samme resultat: x9 = 1 når x7 < x6, altså når r1 > r3.">
+            <p>Første iterasjon: x7 = 41 og x6 = 99, så slt gir 1, og løkka tas. Andre iterasjon: x7 = 139 og x6 = 0, så slt gir 0, og løkka er ferdig.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Stanser fordi lesingen skjer i EX" hvorfor="Hver instruksjon leser registrene i EX, og verdien er først skrevet i WB. Den som leser må vente på produsenten, og det gir bobler.">
+            <Diagram sim={K22_STANS} etikett="K22 10 tilpasset, samlebåndsdiagram" />
+            <p>Med stanser: {K22_STANS.sykler} sykler, {K22_STANS.stallSum} stanssykler og {K22_STANS.flush} tømte instruksjoner etter det tatte hoppet.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Flush etter tatt hopp" hvorfor="Hopp avgjøres i EX, og predict-not-taken henter instruksjonene etter bne før det. De tømmes ved et tatt hopp.">
+            <Tegnforklaring />
+            <p>Svaret viser F i de to instruksjonene som hentes etter det første tatte hoppet.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Resultatet" hvorfor="Programmet skal gi riktig verdi, også med stanser og flush.">
+            <p>x7 = {K22_STANS.endeligeVerdier[7]}, og x9 = {K22_STANS.endeligeVerdier[9]} etter siste iterasjon.</p>
+          </LosningSteglinje>
+        </LosningSteg>
+      }
+      svar={<p>Programmet er riktig med stanser og flush. Det tar {K22_STANS.sykler} sykler i denne modellen, og x7 ender på {K22_STANS.endeligeVerdier[7]}.</p>}
+    />
+  );
+}
+
+
+// ---- K26 5.1–5.2: lenket liste i minnet, og hvordan x8 blir beregnet ----
+
+// Går gjennom den lenkede listen i minnet. Hver node er et dataelement (+4) og en offset til neste node (+0).
+// Listen slutter når offset er 0. Samme logikk som løkka i K26_PROGRAM.
+function lenketListe(): Array<{ adresse: number; offset: number; data: number }> {
+  const mem = K26_START.mem as Record<number, number>;
+  const ut: Array<{ adresse: number; offset: number; data: number }> = [];
+  let node = K26_START.regs?.[5] ?? 0;
+  for (let i = 0; i < 16; i++) {
+    const offset = mem[node] ?? 0;
+    ut.push({ adresse: node, offset, data: mem[node + 4] ?? 0 });
+    if (offset === 0) break;
+    node += offset;
+  }
+  return ut;
+}
+
+const LISTE = lenketListe();
+const LISTE_SUM = LISTE.reduce((a, n) => a + n.data, 0);
+
+const hex = (n: number) => "0x" + n.toString(16).padStart(8, "0");
+
+export function EksamenK26Liste() {
+  return (
+    <Eksamenskort
+      kilde="K26 5.1–5.2 · Lenket liste"
+      oppgave={
+        <>
+          <p>Assemblyprogrammet er ferdig når instruksjonen på L7 er fullført. Hvilken verdi er lagret i x8? Forklar hvordan du fant svaret.</p>
+          <Program linjer={K26_PROGRAM.map(p => p.tekst)} />
+        </>
+      }
+      gitt={["programmet over", "x5 peker på starten av en lenket liste i minnet", "hver node: offset til neste node og et dataelement"]}
+      kunne={["å lese minneinnhold som en lenket liste", "hva offset betyr for neste node", "hvorfor bne-hoppet avgjør når løkka er ferdig"]}
+      finne={<p>Verdien i x8, og en forklaring av hvordan nodene er lest.</p>}
+      losning={
+        <LosningSteg>
+          <LosningSteglinje tittel="Les nodene" hvorfor="Hver node har offset på adressen den peker på, og dataelementet 4 bytes høyere. Offset 0 betyr at listen er slutt.">
+            <table className="t4160-tabell t4160-f8-tabell">
+              <thead><tr><th>Node</th><th>Adresse</th><th>Offset til neste</th><th>Dataelement</th></tr></thead>
+              <tbody>
+                {LISTE.map((n, i) => (
+                  <tr key={n.adresse}>
+                    <td>{i + 1}</td>
+                    <td><code>{hex(n.adresse)}</code></td>
+                    <td>{n.offset}</td>
+                    <td>{n.data}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Summer dataelementene" hvorfor="x8 får x7 lagt til i hver iterasjon, og x7 er dataelementet i noden.">
+            <p>x8 = {LISTE.map(n => n.data).join(" + ")} = {LISTE_SUM}.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Hvorfor andi er den siste" hvorfor="bne hopper bare når x6 ≠ 0. Når offset er 0, faller programmet gjennom til andi på L7.">
+            <p>Den siste noden har offset 0, så bne tar ikke hoppet, og andi på L7 kjøres før programmet er ferdig.</p>
+          </LosningSteglinje>
+        </LosningSteg>
+      }
+      svar={<p>x8 = {LISTE_SUM}. Listen har {LISTE.length} noder med dataelementene {LISTE.map(n => n.data).join(", ")}.</p>}
     />
   );
 }
