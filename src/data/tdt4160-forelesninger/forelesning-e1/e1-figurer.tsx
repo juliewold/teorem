@@ -109,7 +109,7 @@ export function FigurPort({ port, a, b }: { port: Port; a: Bit; b: Bit }) {
     : "M70 20 Q105 55 70 90 Q115 90 145 55 Q115 20 70 20 Z";
   const spiss = erAnd ? 140 : 145;
   return (
-    <Figure label={`Symbolet for ${port}-porten. A = ${a}, B = ${b}, og utgangen er ${ut}.`} width={300} height={120}>
+    <Figure label={`Symbolet for ${port}-porten. A = ${a}, B = ${b}, og utgangen er ${ut}.`} width={380} height={120}>
       <Ledning punkter={[[10, 35], [72, 35]]} verdi={a} />
       <Ledning punkter={[[10, 75], [72, 75]]} verdi={b} />
       <path d={kropp} fill={ut === 1 ? rolleStil(ROLLE_FOR.verdi).bg : PANEL} stroke={ledningFarge(ut === 1)} strokeWidth={2.5} />
@@ -117,7 +117,7 @@ export function FigurPort({ port, a, b }: { port: Port; a: Bit; b: Bit }) {
       <Ledning punkter={[[harSirkel ? spiss + 11 : spiss, 55], [260, 55]]} verdi={ut} />
       <text x={6} y={30} style={{ fill: MUTED }} fontSize={13}>A</text>
       <text x={6} y={70} style={{ fill: MUTED }} fontSize={13}>B</text>
-      <text x={268} y={60} style={{ fill: INK }} fontSize={14} fontWeight={650}>Ut = {ut}</text>
+      <text x={300} y={60} style={{ fill: INK }} fontSize={14} fontWeight={650}>Ut = {ut}</text>
     </Figure>
   );
 }
@@ -270,7 +270,7 @@ export function FigurSopKrets() {
   const mal = rolleStil(ROLLE_FOR.mål);
   const linje = (x1: number, y1: number, x2: number, y2: number) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={MUTED} strokeWidth={1.6} />;
   return (
-    <Figure label="Sannhetstabell for O = A̅B + BC. O er 1 på radene 010, 011 og 111, og kretsen har en inverter, to AND-porter og en OR-port." width={660} height={300}>
+    <Figure label="Sannhetstabell for O = A̅B + BC. O er 1 på radene 010, 011 og 111, og kretsen har en inverter, to AND-porter og en OR-port." width={660} height={310}>
       <Tx x={20} y={22} bold>A B C</Tx>
       <Tx x={150} y={22} bold>O</Tx>
       {rader.map((r, i) => {
@@ -310,7 +310,7 @@ export function FigurSopKrets() {
       <OrPort x={580} y={80} />
       <line x1={626} y1={100} x2={642} y2={100} stroke={MUTED} strokeWidth={1.6} />
       <Tx x={646} y={104} bold>O</Tx>
-      <Tx x={150} y={292} size={12} fill={MUTED}>Kretsen er samme uttrykk som tabellen: én AND-port per ledd, og en OR-port til slutt.</Tx>
+      <Tx x={20} y={292} size={12} fill={MUTED}>Kretsen er samme uttrykk som tabellen: én AND-port per ledd, og en OR-port til slutt.</Tx>
     </Figure>
   );
 }
