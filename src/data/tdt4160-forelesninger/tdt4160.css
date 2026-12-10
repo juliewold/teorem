@@ -410,3 +410,6 @@
 .fl-root .t4160-f6-bitrad { display: flex; flex-wrap: wrap; gap: 3px; }
 .fl-root .t4160-f6-bitrad .t4160-chip { min-width: 22px; justify-content: center; padding: 2px 4px; }
 .fl-root .t4160-f6-svg { width: 100%; height: auto; display: block; max-width: 720px; }
+.fl-root .t4160-f6-maskin { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.fl-root .t4160-f6-blokk { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.9rem; }
+.fl-root .t4160-f6-sti { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; margin: 10px 0; }

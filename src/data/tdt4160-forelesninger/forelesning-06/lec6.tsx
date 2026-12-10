@@ -1,9 +1,9 @@
 import { type ReactNode } from "react";
 import { Figur } from "../shared/innhold";
 import { EksamenD24Flersykel, EksamenD25Flyttall, EksamenK26Flersykel, EksamenK26Flyttall } from "./lec6-eksamen";
-import { FeltBits, FigurDatasti, FigurTilstander } from "./lec6-visuelt";
-import { SimFlersyklus, SimIeee, SimKonvertering, SimRegning, SimYtelse } from "./lec6-sim";
-import { LATENS_PS, SINGLE, TILSTANDER, tilFlyttall } from "./lec6-logikk";
+import { FeltBits, FeltBits8, FigurDatasti, FigurLwSti, FigurTallinje, FigurTilstander } from "./lec6-visuelt";
+import { SimFlersyklus, SimIeee, SimKonvertering, SimRegning, SimToy, SimYtelse } from "./lec6-sim";
+import { EKSAMENSSIGNAL, LAREBOKSIGNAL, LATENS_PS, SINGLE, SYKEL_BEGRUNNELSE, TILSTANDER, tilFlyttall, toyFraBits } from "./lec6-logikk";
 
 // Forelesning 6: flyttall og flersykelprosessoren. Eksamen styrer innholdet, og figurene og simuleringene
 // forklarer hvert steg. Rollefargene er de samme som i forelesning 3, 4 og 5.
@@ -47,7 +47,18 @@ export function Tema61() {
       <h3>2. Hvorfor normalisere?</h3>
       <p>Tallet skrives alltid som 1,xxx · 2<sup>e</sup>. Den første 1-en er alltid der, og den trenger vi ikke lagre. Dermed får vi ett ekstra bit med presisjon.</p>
 
-      <h3>3. Prøv selv</h3>
+      <h3>3. Et lite format først</h3>
+      <p>Før IEEE 754 kan vi se på et format med 8 bit: ett fortegnsbit, fire eksponentbit og tre fraksjonsbit. Verdien er (−1)<sup>s</sup> · fraksjon · 2<sup>eksponent</sup>. Eksponenten er et vanlig heltall uten bias, og fraksjonen er 0,fff.</p>
+      <Figur tekst="Tallet 128: 0,5 · 2⁸. Fortegn (oransje) er 0, eksponenten (gul) er 1000 og fraksjonen (blå) er 100.">
+        <FeltBits8 x={toyFraBits(0b0_1000_100)} />
+      </Figur>
+      <Figur tekst="Tallinjen for de positive verdiene. Punktene er tettest nær null og blir glissne for store tall.">
+        <FigurTallinje />
+      </Figur>
+      <p>Den største verdien er 0,875 · 2<sup>15</sup> = 28 672. Tall under 0,0625 rundes ned til null, og det kalles underflyt. Tall over 28 672 gir overflyt.</p>
+      <SimToy />
+
+      <h3>4. Prøv selv</h3>
       <p>Skriv inn et tall. Tallet blir til heltallsdelen og brøkdelen, normaliseres, og får en eksponent og en fraksjon.</p>
       <SimKonvertering />
     </div>
@@ -181,7 +192,7 @@ export function Tema64() {
 // ---- Tema 6.5: Kontrollordet og tilstandsmaskinen ----
 
 export function Tema65() {
-  const r = [0, 1, 6, 7] as const;
+  const r = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const;
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">Kontrollenheten i flersykelprosessoren er en tilstandsmaskin. Hver tilstand gir et kontrollord, og kontrollordet styrer datastien i den syklusen.</p>
@@ -193,27 +204,35 @@ export function Tema65() {
       <h3>1. Hvorfor en tilstandsmaskin?</h3>
       <p>Samme instruksjon har ulike signaler i ulike sykler. Kontrollenheten må derfor vite hvilken syklus den er i, og den lagrer dette i et tilstandsregister.</p>
 
-      <h3>2. Tilstandene for R-type</h3>
-      <Figur tekst="Tilstandene 0, 1, 6 og 7 for R-type. Den aktive tilstanden er markert.">
+      <h3>2. Tilstandsdiagrammet</h3>
+      <p>Hver instruksjonstype har sin egen vei gjennom diagrammet. Tilstand 0 og 1 er felles for alle.</p>
+      <Figur tekst="Tilstandsmaskinen med tilstandene 0 til 8. Den aktive tilstanden er markert.">
         <FigurTilstander />
       </Figur>
+      <ul>
+        {(["R", "lw", "sw", "beq"] as const).map(t => <li key={t}><strong>{t}:</strong> {SYKEL_BEGRUNNELSE[t]}</li>)}
+      </ul>
 
       <h3>3. Kontrollordet i hver tilstand</h3>
       <p>Kontrollordet er utgangen fra tilstanden. Kombinert logikk regner ut neste tilstand og kontrollordet fra den nåværende tilstanden og opcode-en.</p>
-      <table className="t4160-tabell">
-        <thead>
-          <tr><th>Signal</th>{r.map(t => <th key={t}>Tilstand {t}</th>)}</tr>
-        </thead>
-        <tbody>
-          {Object.keys(TILSTANDER[0].ord).map(signal => (
-            <tr key={signal}>
-              <td><code>{signal}</code></td>
-              {r.map(t => <td key={t}><code>{String((TILSTANDER[t].ord as unknown as Record<string, unknown>)[signal])}</code></td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="t4160-sim-merk">«X» betyr «don't care»: signalet påvirker ikke resultatet i den syklusen.</p>
+      <div style={{ overflowX: "auto" }}>
+        <table className="t4160-tabell">
+          <thead>
+            <tr><th>Signal</th>{r.map(t => <th key={t}>Tilstand {t}</th>)}</tr>
+          </thead>
+          <tbody>
+            {[...EKSAMENSSIGNAL, ...LAREBOKSIGNAL].map(signal => (
+              <tr key={signal}>
+                <td><code>{signal}</code></td>
+                {r.map(t => <td key={t}><code>{String((TILSTANDER[t].ord as unknown as Record<string, unknown>)[signal])}</code></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="t4160-sim-merk">«X» betyr «don't care»: signalet påvirker ikke resultatet i den syklusen. Signalene uten «Eksamen» står bare i læreboken.</p>
+      <h4>Pedagogisk modell og eksamensmodell</h4>
+      <p>Eksamensoppgavene bruker signalene i sine egne figurer, og løsningsforslagene godtar flere svar der signalet er «don't care». Læreboken har en mer detaljert tilstandsmaskin, med PCSource, RegDst og PCWriteCond i tillegg. Bruk bare de signalene som oppgaven nevner, og de som påvirker resultatet.</p>
 
       <h3>4. Følg én instruksjon</h3>
       <p>Velg instruksjonstype og gå én syklus om gangen. Legg merke til at kontrollordet endrer seg for hver tilstand.</p>
@@ -253,6 +272,15 @@ export function Tema66() {
         </tbody>
       </table>
       <p>Enkeltsyklus: R-type 600 ps, lw 800 ps, sw 700 ps og beq 500 ps. Lengste sti, lw, gir klokkeperioden 800 ps. Med 200 ps slack blir makshastigheten 1 / (800 + 200) ps = 1 GHz.</p>
+      <Figur tekst="Den kritiske stien for lw. Latensene legges etter hverandre, og klokkeperioden må være minst like lang.">
+        <FigurLwSti />
+      </Figur>
+      <ul>
+        <li>Stien er summen av latensene langs veien: 200 + 100 + 200 + 200 + 100 = 800 ps.</li>
+        <li>Klokken er felles, så den må vente på den lengste stien, selv om andre instruksjoner er kortere.</li>
+        <li>Forsinkelsen i registre og multipleksere er utelatt i eksemplet. Forelesningen sier at «alle andre latenser er så små at vi kan se bort fra dem».</li>
+      </ul>
+      <p>Porter, koblinger og setup-tid, og den verst tenkelige kritiske stien i en ALU, står i ekstraforelesning 2 (D22 oppgave 7). Den gjentas ikke her.</p>
 
       <h3>3. Enkeltsyklus mot flersykel</h3>
       <p>I flersykelprosessoren er klokkeperioden det lengste steget, 200 ps. Med CPI 4,10 for læreboken-blandingen blir tiden 820 ps per instruksjon. Enkeltsyklus gir 638 ps. Med denne fordelingen er flersykelprosessoren altså litt tregere, selv om klokken er raskere.</p>
