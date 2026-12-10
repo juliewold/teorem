@@ -1,8 +1,9 @@
 import { Eksamenskort, LosningSteg, Steg as LosningSteglinje, Tall } from "../shared/eksamenskort";
 import { Svar } from "../shared/innhold";
 import { INAKTIV_STIL, ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
-import { K22_STEG_PS, PROGRAM, STEG, klokkeperiode, verdierIRegister, type Signal, type Steg } from "./lec7-logikk";
-import { FigurDatasti, StegBrikke } from "./lec7-visuelt";
+import { K22_STEG_PS, PROGRAM, STEG, farerFra, klokkeperiode, samlebandSykler, stegVed, verdierIRegister, type Avhengighet, type Instr, type Signal, type Steg } from "./lec7-logikk";
+import { StegBrikke } from "./lec7-visuelt";
+import { FigurKomplettDatasti } from "./lec7-datasti";
 import { STEG_ROLLE } from "./lec7-oppsett";
 
 // Eksamenskortene i forelesning 7. Oppgavetekstene er parafraser, og kortene merkes som det i Eksamenskort.
@@ -44,6 +45,34 @@ function StegStolper({ tider, uthev }: { tider: Record<Steg, number>; uthev: num
   );
 }
 
+// Samlebåndsdiagrammet for en sekvens. Stiplet ramme markerer steget der en datafare gjelder: lesingen i ID og skrivingen i WB.
+function SamlebandsDiagram({ program, fare }: { program: Instr[]; fare: Avhengighet[] }) {
+  const sykler = samlebandSykler(program.length);
+  const markert = "1px dashed var(--fg)";
+  return (
+    <div className="t4160-f7-diagram" style={{ gridTemplateColumns: `minmax(120px, max-content) repeat(${sykler}, minmax(38px, 1fr))` }} role="table" aria-label="Samlebåndsdiagram for sekvensen">
+      <div className="t4160-f7-celle t4160-f7-hode" role="columnheader">Instruksjon</div>
+      {Array.from({ length: sykler }, (_, c) => (
+        <div key={c} className="t4160-f7-celle t4160-f7-hode" role="columnheader">{c + 1}</div>
+      ))}
+      {program.map((ins, i) => (
+        <div key={i} className="t4160-f7-rad-diagram" style={{ display: "contents" }}>
+          <div className="t4160-f7-celle t4160-f7-instr" role="rowheader"><code>I{i + 1}</code> {ins.tekst}</div>
+          {Array.from({ length: sykler }, (_, c) => {
+            const steg = stegVed(i, c + 1);
+            const fareHer = fare.some(a => (a.til === i && steg === "ID") || (a.fra === i && steg === "WB"));
+            return (
+              <div key={c} className="t4160-f7-celle" role="cell" style={fareHer ? { outline: markert, outlineOffset: -3 } : undefined}>
+                {steg && <span className="t4160-chip" style={brikkeStil(STEG_ROLLE[steg])}>{steg}</span>}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // ---- D25 6.1: kontrollsignalene i én klokkesyklus ----
 
 const D25_SYKEL = 5;
@@ -68,7 +97,7 @@ export function EksamenD25Kontroll() {
       losning={
         <LosningSteg>
           <LosningSteglinje tittel="Finn hvilken instruksjon som er i hvert steg" hvorfor="Et register mellom to steg holder instruksjonen som er i steget etter. Da ser du hvilken instruksjon som bruker signalene i hvert register.">
-            <FigurDatasti program={PROGRAM.d25} sykel={D25_SYKEL} />
+            <FigurKomplettDatasti program={PROGRAM.d25} sykel={D25_SYKEL} />
           </LosningSteglinje>
           <LosningSteglinje tittel="ID/EX holder I3 (addi), som er i EX" hvorfor="ID/EX står mellom ID og EX. Signalene til EX og de som gjenstår for MEM og WB må derfor ligge i registeret. addi regner ut en verdi i ALU, skriver ikke minne og skriver til registeret.">
             <Signalrad verdier={idEx} />
@@ -179,6 +208,9 @@ export function EksamenD23Avhengigheter() {
           </LosningSteglinje>
           <LosningSteglinje tittel="Par skriver og leser" hvorfor="Et par gir en avhengighet bare når leseren bruker registeret som skriveren har endret.">
             <p>2 og 1 gjelder a4. 3 og 1 gjelder a4. 4 og 3 gjelder t1.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Tegn samlebåndsdiagrammet" hvorfor="Diagrammet viser når verdien er klar. Avhengigheten blir en fare når leseren er i ID før skriveren er i WB. Den stiplede rammen viser disse stegene.">
+            <SamlebandsDiagram program={PROGRAM.d23} fare={farerFra(PROGRAM.d23)} />
           </LosningSteglinje>
           <LosningSteglinje tittel="Sjekk det som ikke gir avhengighet" hvorfor="t0 skrives ikke av noen instruksjon i sekvensen, så lesingen av t0 er ikke en avhengighet. Det er den samme verdien hele veien.">
             <p>Ingen avhengighet på t0.</p>

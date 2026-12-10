@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { Figur } from "../shared/innhold";
 import { EksamenD23Avhengigheter, EksamenD25Forklaring, EksamenD25Kontroll, EksamenK22Klokke, EksamenK24Avhengigheter, ProvSelvSamleband } from "./lec7-eksamen";
-import { FigurDatasti, FigurFarer, FigurStegRekke, FigurTidSammenligning, StegBrikke } from "./lec7-visuelt";
+import { FigurDatastiEnkel, FigurFarer, FigurStegRekke, FigurTidSammenligning, StegBrikke } from "./lec7-visuelt";
 import { SimKontrollord, SimSammenligning, SimSamleband, SimYtelse } from "./lec7-sim";
 import { PROGRAM, STEG } from "./lec7-logikk";
 
@@ -71,10 +71,10 @@ export function Tema72() {
         {STEG.map(s => <li key={s}><StegBrikke steg={s} /> {stegBeskrivelse(s)}</li>)}
       </ul>
 
-      <h3>2. Datastien, ved sykel 3</h3>
-      <p>Datastien viser programmet add, lw og beq. Steget som er aktivt, får sin farge, og instruksjonen står over registeret den er i.</p>
-      <Figur tekst="Datastien ved sykel 3 med programmet add, lw og beq. Bare delene som brukes i de aktive stegene er farget.">
-        <FigurDatasti program={PROGRAM.kontroll} sykel={3} />
+      <h3>2. Samlebåndet i én figur</h3>
+      <p>Enkel tegning først: fem steg, og ett register mellom hvert av dem. Den fullstendige datastien kommer i tema 7.3.</p>
+      <Figur tekst="De fem stegene med programmet add, lw og beq ved sykel 3. Det aktive steget får sin farge.">
+        <FigurDatastiEnkel program={PROGRAM.kontroll} sykel={3} />
       </Figur>
 
       <details className="t4160-utvidelse">
@@ -95,12 +95,12 @@ function stegBeskrivelse(s: (typeof STEG)[number]): string {
   }
 }
 
-// ---- Tema 7.3: Tidsdiagrammet ----
+// ---- Tema 7.3: Tidsdiagrammet og datastien ----
 
 export function Tema73() {
   return (
     <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">Tidsdiagrammet viser hvilket steg hver instruksjon er i, sykel for sykel. Datastien under viser samme sykel, så du ser hvilke deler som er i bruk.</p>
+      <p className="t4160-ingress">Tidsdiagrammet viser hvilket steg hver instruksjon er i, sykel for sykel. Datastien under viser samme sykel, med multiplekserne og samlebåndsregistrene, så du kjenner igjen figuren fra eksamen.</p>
       <Mal>
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: lage et tidsdiagram for en sekvens uten farer</span>
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: n + 4 sykler for n instruksjoner</span>
@@ -109,6 +109,17 @@ export function Tema73() {
       <h3>1. Følg én instruksjon, og så flere</h3>
       <p>Prøv programmene i simuleringen. Hver instruksjon starter en sykel etter den forrige, og går gjennom alle fem stegene.</p>
       <SimSamleband />
+
+      <details className="t4160-utvidelse">
+        <summary>Hva betyr multiplekserne og signalene?</summary>
+        <ul>
+          <li><strong>PCSrc:</strong> velger neste PC. 0 gir PC+4, og 1 gir hoppadressen fra EX/MEM, når grenen er tatt.</li>
+          <li><strong>ALUSrc:</strong> velger andre ALU-input. 0 gir registerverdien, og 1 gir immediate-verdien.</li>
+          <li><strong>MemtoReg:</strong> velger verdien som skrives til registeret. 0 gir ALU-resultatet, og 1 gir verdien fra minnet.</li>
+          <li><strong>RegWrite, MemRead, MemWrite og Branch:</strong> styrer om registeret, minnet eller hoppet brukes i det steget.</li>
+        </ul>
+        <p>Samlebåndsregistrene holder signalene som de neste stegene trenger. Det er derfor registrene viser færre signaler nedover.</p>
+      </details>
 
       <h3>2. Oppstart og tømming</h3>
       <p>Den første instruksjonen bruker fem sykler, og hver neste fullføres én sykel senere. Med n instruksjoner blir det n + 4 sykler. De fire ekstra syklene er oppstart og tømming.</p>
@@ -224,7 +235,7 @@ export function OversiktF7() {
         </tbody>
       </table>
       <p className="t4160-merk">
-        Videresending, stans og prediksjon, og oppgavene som bruker dem, står i F8. Læreboken dekker kapittel 4.6 og 4.7 her, og figur 4.43 er forenklet i datastien.
+        Videresending, stans og prediksjon, og oppgavene som bruker dem, står i F8. Læreboken dekker kapittel 4.6 og 4.7 her. Datastien følger figur 4.43 og eksamensfiguren, uten videresendingsmultipleksere, som hører til F8.
       </p>
     </div>
   );

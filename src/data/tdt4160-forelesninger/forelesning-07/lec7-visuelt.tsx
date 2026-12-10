@@ -233,7 +233,7 @@ const LEDNINGER: { d: string; steg: Steg }[] = [
   { d: "M801 210 V318 H285 V240", steg: "WB" },
 ];
 
-export function FigurDatasti({ program, sykel }: { program: Instr[]; sykel: number }) {
+export function FigurDatastiEnkel({ program, sykel }: { program: Instr[]; sykel: number }) {
   const pa = stegTilInstruksjon(program, sykel);
   const aktivt = (s: Steg) => pa[s] !== undefined;
   const farge = (s: Steg) => rolleStil(STEG_ROLLE[s]);

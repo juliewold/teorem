@@ -2,10 +2,11 @@ import { useState } from "react";
 import { Tall } from "../shared/eksamenskort";
 import { ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
 import {
-  PROGRAM, STEG, STEGNAVN, STEG_LATENS_PS, avhengigheter, erFare, idealKlokke, klokkeperiode, latensSamleband,
+  PROGRAM, STEG, STEGNAVN, STEG_LATENS_PS, farerVed, fullfort, idealKlokke, klokkeperiode, latensSamleband,
   samlebandSykler, sammenlign, signalerIRegister, stegVed, enkeltLatens, type Register, type Steg, type Type,
 } from "./lec7-logikk";
-import { FigurDatasti, FigurKontrollord } from "./lec7-visuelt";
+import { FigurKontrollord } from "./lec7-visuelt";
+import { FigurKomplettDatasti } from "./lec7-datasti";
 import { STEG_ROLLE, mnemonic } from "./lec7-oppsett";
 
 // Simuleringene i forelesning 7. Alle tall kommer fra lec7-logikk.ts, og hver simulering kan prøves med
@@ -87,15 +88,14 @@ export function SimSamleband() {
   const [sykel, setSykel] = useState(1);
   const program = PROGRAM[valgt];
   const sykler = samlebandSykler(program.length);
-  const avhengig = avhengigheter(program);
   const velg = (p: ProgramNavn) => {
     setValgt(p);
     setSykel(1);
   };
 
   // Datafarene som er aktive nå: en instruksjon som leser i ID før verdien er skrevet.
-  const farer = avhengig.filter(a => erFare(a) && stegVed(a.til, sykel) === "ID");
-  const fullfort = program.filter((_, i) => sykel > i + STEG.length).length;
+  const farer = farerVed(program, sykel);
+  const ferdige = fullfort(program.length, sykel);
   const iSteg = program.map((_, n) => ({ n, steg: stegVed(n, sykel) })).filter((x): x is { n: number; steg: Steg } => x.steg !== null);
 
   return (
@@ -133,15 +133,15 @@ export function SimSamleband() {
           <p><strong>Sykel {sykel}:</strong> {iSteg.length === 0 ? "ingen instruksjoner i samlebåndet." : iSteg.map(x => (
             <span key={x.n} className="t4160-f7-status-post">I{x.n + 1} er i {x.steg}</span>
           ))}</p>
-          <p className="t4160-sim-merk">Fullført: {nb(fullfort)} av {nb(program.length)} instruksjoner.</p>
+          <p className="t4160-sim-merk">Fullført etter denne sykelen: {nb(ferdige)} av {nb(program.length)} instruksjoner.</p>
           {farer.map((a, n) => (
             <p key={n} className="t4160-f7-fare">
-              Datafare: I{a.til + 1} leser <code>{a.reg}</code> i ID, men I{a.fra + 1} skriver det først i sykel {a.fra + 5}. Verdien er ikke klar. Løses i F8.
+              Datafare: I{a.til + 1} leser <code>{a.reg}</code> i ID, men I{a.fra + 1} skriver det først i sykel {a.fra + 5}. Modellen løser ikke farer, så I{a.til + 1} får ikke den nye verdien. Videresending og stans står i F8.
             </p>
           ))}
         </div>
 
-        <FigurDatasti program={program} sykel={sykel} />
+        <FigurKomplettDatasti program={program} sykel={sykel} />
         <p className="t4160-sim-merk">
           Datastien viser instruksjonene i stegene ved valgt sykel. Samlebåndsregistrene holder instruksjonen til neste steg, og aktive steg har sin egen farge.
         </p>
