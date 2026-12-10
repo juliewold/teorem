@@ -167,7 +167,7 @@ export function FigurTransistor() {
 
 // 7. Produksjon av integrerte kretser (forenklet)
 export function FigurProduksjon() {
-  const rad1 = ["Silisiumstav", "Skiver", "20–40 steg", "Test av skiver"];
+  const rad1 = ["Silisiumstav", "Skiver", "Prosesstrinn", "Test av skiver"];
   const rad2 = ["Kutt i brikker", "Pakk brikker", "Test", "Levering"];
   return (
     <Figure id="l1-prod" label="Produksjon av integrerte kretser: silisiumstav, skiver, prosesstrinn, test, kutting, pakking, ny test og levering." width={640} height={230}>
@@ -176,7 +176,7 @@ export function FigurProduksjon() {
       <Pil id="l1-prod" x1={530} y1={82} x2={530} y2={124} />
       {rad2.map((t, i) => <Box key={t} x={470 - i * 150} y={130} w={120} h={56} title={t} accent={i === 0} />)}
       {[0, 1, 2].map(i => <Pil key={"b" + i} id="l1-prod" x1={470 - i * 150} y1={158} x2={444 - i * 150} y2={158} />)}
-      <text x={20} y={214} fill={MUTED} fontSize={12}>Forenklet tegning. Tallene er fra lysarkene.</text>
+      <text x={20} y={214} fill={MUTED} fontSize={12}>Forenklet tegning av hovedtrinnene. Den viser ikke alle steg.</text>
     </Figure>
   );
 }
