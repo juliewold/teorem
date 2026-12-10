@@ -1,4 +1,4 @@
-// Datastien til enkeltsykelprosessoren i forelesning 4. Modellen følger figur 4.21 i læreboken (RISC-V-utgaven) og lysarkene 25 og 36–38.
+// Datastien til enkeltsykelprosessoren i forelesning 4. Modellen følger figur 4.21 i læreboken (RISC-V-utgaven).
 // Prosessoren støtter add, sub, and, or (R-format), lw (I-format), sw (S-format) og beq (B-format).
 // Ren TypeScript uten importer, slik at logikken kan testes direkte (tests/tdt4160-forelesning-4.test.mjs).
 // Registerverdier og minneord er 32-bit usignerte tall. Minneadresser må være delelige med 4.

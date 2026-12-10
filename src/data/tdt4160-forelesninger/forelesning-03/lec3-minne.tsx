@@ -4,7 +4,7 @@ import { rolleStil } from "./lec3-farger";
 
 // Minnekartet, stakken og heapen. Fargene følger fargeregelen i docs/tdt4160-pedagogisk-standard.md.
 
-// ---- Minnekartet (lysark 24, figur 2.13) ----
+// ---- Minnekartet (figur 2.13) ----
 // Adressene står til venstre, pekerne til høyre, og segmentene i midten. Ingen tekst går utenfor sin plass.
 
 const KART_W = 720;

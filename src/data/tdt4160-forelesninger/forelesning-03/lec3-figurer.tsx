@@ -191,7 +191,7 @@ export function MinneOrd({ maskin }: { maskin: Maskin }) {
   );
 }
 
-// Oppstart av et program (lysark 46, figur 2.20). Verktøy har kontur uten farge, og filer har grå flate.
+// Oppstart av et program (figur 2.20). Verktøy har kontur uten farge, og filer har grå flate.
 export function OppstartFigur() {
   const verktoy = (t: string) => <span className="t4160-steg-verktoy">{t}</span>;
   const fil = (t: string) => <span className="t4160-steg-fil">{t}</span>;

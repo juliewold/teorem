@@ -1,5 +1,5 @@
 // Logikken i ekstraforelesning 2 (sekvensiell logikk). Modulen er ren TypeScript, slik at figurene og testene bruker de samme reglene.
-// Lysarkene for E2 bruker NOR-porter i SR-låsen, D-lås og D-vipper bygget av lås, og trafikklyset som tilstandsmaskin.
+// E2 bruker NOR-porter i SR-låsen, D-lås og D-vipper bygget av lås, og trafikklyset som tilstandsmaskin.
 // Eksamenskretsen i D22 oppgave 2 er tegnet av oss etter figuren i oppgaven. Verdiene er kontrollert mot løsningsforslaget.
 
 export type Bit = 0 | 1;
@@ -27,7 +27,7 @@ export function dLas(d: Bit, c: Bit, forrige: Bit): Bit {
 }
 
 // D-vippe: D leses bare på klokkeflanken. Forrige og nå er klokkeverdien før og etter en endring.
-// Lysarkene bruker begge flankene (lysark 12 synkende, lysark 13 stigende), så flanken er et valg.
+// Både synkende og stigende flanke brukes, så flanken er et valg.
 export function dVippe(q: Bit, d: Bit, forrigeKlokke: Bit, naKlokke: Bit, flanke: Flanke): Bit {
   const flankeSkjer = flanke === "stigende"
     ? forrigeKlokke === 0 && naKlokke === 1

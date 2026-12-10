@@ -3,8 +3,8 @@ import { Svar } from "../shared/innhold";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { KONTROLLORD, aluKontroll, type Gruppe, type Kontrollord, type Signal } from "./datasti";
 
-// Kontrollenheten: kontrollordet for hver instruksjon (figur 4.22), ALU control (lysark 38), og oppgaver der du identifiserer instruksjonen.
-// Verdiene kommer fra datasti.ts, som er testet mot læreboken og lysarkene.
+// Kontrollenheten: kontrollordet for hver instruksjon (figur 4.22), ALU control, og oppgaver der du identifiserer instruksjonen.
+// Verdiene kommer fra datasti.ts, som følger figur 4.22 i læreboken.
 
 const SIGNALER: Array<keyof Kontrollord> = ["Branch", "MemRead", "MemtoReg", "ALUOp", "MemWrite", "ALUSrc", "RegWrite"];
 
@@ -53,7 +53,7 @@ export function KontrollTabell() {
   );
 }
 
-// ALU control: ALUOp og funct-feltene gir operasjonen. Tabellen viser de instruksjonene prosessoren støtter (lysark 38).
+// ALU control: ALUOp og funct-feltene gir operasjonen. Tabellen viser de instruksjonene prosessoren støtter.
 const ALU_RADER: Array<{ instr: string; aluOp: "00" | "01" | "10"; funct7?: number; funct3?: number }> = [
   { instr: "lw, sw", aluOp: "00" },
   { instr: "beq", aluOp: "01" },

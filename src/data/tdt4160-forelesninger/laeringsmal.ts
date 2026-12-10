@@ -14,7 +14,7 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T1.2", tekst: "Studenten kan forklare prinsippet om lagrede program.", temaer: [2] },
     { kode: "T1.2", tekst: "Studenten kan gjengi produksjonsprosessen for integrerte kretser.", temaer: [2] },
   ],
-  // Forelesning 2 dekker T1.3, T1.4, og de delene av T2.1 og T2.2 som står i lysarkene for forelesning 2.
+  // Forelesning 2 dekker T1.3, T1.4, og de delene av T2.1 og T2.2 som hører til forelesning 2.
   // Resten av T2.1 (instruksjonsformater, maskinkode, lagring av instruksjoner og kontrollflyt) står i forelesning 3.
   f2: [
     { kode: "T1.3", tekst: "Studenten kjenner til de viktigste ytelsesmetrikkene i datamaskinarkitektur.", temaer: [1] },

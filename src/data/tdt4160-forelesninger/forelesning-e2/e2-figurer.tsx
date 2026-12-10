@@ -3,7 +3,7 @@ import { ledningFarge, ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger
 import { type Bit, type TrafikkTilstand, trafikkUtgang } from "./sekvens";
 
 // Egne figurer for ekstraforelesning 2. Kretssymbolene følger de vanlige symbolene for NOR, AND, OR og inverter,
-// og lås og vipper er tegnet som blokker med klokkeinngang, slik lysarkene gjør det. Farger er Algdat-rollene.
+// og lås og vipper er tegnet som blokker med klokkeinngang. Farger er Algdat-rollene.
 // Aktiv verdi har rollefargen, og inaktiv verdi er nedtonet.
 
 const INK = "var(--fg)";
@@ -114,7 +114,7 @@ export function FigurKombinatorisk() {
   );
 }
 
-// SR-lås av to NOR-porter. Diagonalene er den krysskoblede tilbakekoblingen, slik som i lysark 6.
+// SR-lås av to NOR-porter. Diagonalene er den krysskoblede tilbakekoblingen.
 export function FigurSrLas({ s, r, q, nq, udefinert }: { s: Bit; r: Bit; q: Bit; nq: Bit; udefinert: boolean }) {
   const x = 230;
   const yT = 96;
@@ -231,7 +231,7 @@ export function FigurDLas({ d, c, q }: { d: Bit; c: Bit; q: Bit }) {
 }
 
 // D-vippe som to låser i rekke: master-låsen er åpen når C er 1, og slave-låsen er åpen når C er 0.
-// Q endrer seg bare når klokken skifter, og det skjer på den flanken valget viser (lysark 12 og 13).
+// Q endrer seg bare når klokken skifter, og det skjer på den flanken valget viser.
 export function FigurDVippe({ flanke, C, D, Q }: { flanke: "stigende" | "synkende"; C: Bit[]; D: Bit[]; Q: Bit[] }) {
   const n = C.length;
   const dx = 40;
