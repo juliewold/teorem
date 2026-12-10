@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import {
-  EKS_22D, EKS_22D_SEKV, EKS_8BYTE, EKS_8BYTE_SEKV, amat, beregn, cpi, matrisemultiplikasjon, matrisesnutt, simuler, splitt,
+  EKS_22D, EKS_22D_SEKV, EKS_8BYTE, EKS_8BYTE_SEKV, amat, beregn, cpi, matrisemultiplikasjon, matrisesnutt, simuler, splitt, tomCache, type Resultat,
   type Format, type Tilgang, utforelsestid,
 } from "./lec10-logikk";
 import { FigurAdresse, FigurAmatBidrag, FigurMatrise, Linjebrett } from "./lec10-visuelt";
@@ -8,6 +8,8 @@ import { DEL_ROLLE, HENDELSE_ROLLE } from "./lec10-farger";
 import { rolleStil } from "../shared/farger";
 
 const nb = (n: number, d = 2) => (Number.isInteger(n) ? n.toString() : n.toFixed(d)).replace(".", ",");
+// Kort desimalform uten etterfølgende nuller, med nok siffer til at regnestykkene går opp.
+const kort = (n: number, d = 4) => Number(n.toFixed(d)).toString().replace(".", ",");
 const K = (n: number) => (n >= 1024 * 1024 ? `${n / (1024 * 1024)} MiB` : n >= 1024 ? `${n / 1024} KiB` : `${n} byte`);
 
 // Felles stegkontroll: forrige, neste og tilbake til start. Tidligere steg blir stående på skjermen.
@@ -18,6 +20,43 @@ function Stegkontroll({ total, steg, sett, etikett = "steg" }: { total: number; 
       <button type="button" className="t4160-knapp" onClick={() => sett(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige {etikett}</button>
       <span className="t4160-f10-teller" aria-live="polite">{steg} av {total}</span>
       <button type="button" className="t4160-knapp" onClick={() => sett(Math.min(total, steg + 1))} disabled={steg >= total}>Neste {etikett}</button>
+    </div>
+  );
+}
+
+// Hurtigbufferen før og etter den valgte tilgangen. Gyldig-bit, dirty-bit og tag vises for hver linje.
+function FoerEtter({ f, r, n }: { f: Format; r: Resultat; n: number }) {
+  const tagBit = beregn(f).tagBit;
+  const aktiv = n > 0 ? r.steg[n - 1] : null;
+  if (!aktiv) return <Linjebrett linjer={tomCache(f)} tagBit={tagBit} />;
+  const fore = n > 1 ? r.steg[n - 2].linjer : tomCache(f);
+  return (
+    <div className="t4160-f10-foer-etter">
+      <div>
+        <h4>Før tilgangen</h4>
+        <Linjebrett linjer={fore} tagBit={tagBit} aktivSett={aktiv.indeks} aktivVei={aktiv.veiValgt ?? null} hendelse={null} />
+      </div>
+      <div>
+        <h4>Etter tilgangen</h4>
+        <Linjebrett linjer={aktiv.linjer} tagBit={tagBit} aktivSett={aktiv.indeks} aktivVei={aktiv.veiValgt ?? null} hendelse={aktiv.treff ? "treff" : aktiv.innlastet ? "innlasting" : "bom"} />
+      </div>
+    </div>
+  );
+}
+
+// Utregningen av blokknummer, indeks, tag og offset, skrevet ut med tallene.
+function Utregning({ f, adr }: { f: Format; adr: number }) {
+  const sp = splitt(adr, f);
+  const b = beregn(f);
+  return (
+    <div className="t4160-f10-mellom">
+      <h4>Utregning for adresse {adr}</h4>
+      <ol>
+        <li>Blokknummer = adresse ÷ blokkstørrelse = {adr} ÷ {f.blokk} = {sp.blokkNr} (heltall)</li>
+        <li>Indeks = blokknummer mod antall sett = {sp.blokkNr} mod {b.sett} = {sp.indeks}</li>
+        <li>Tag = blokknummer ÷ antall sett = {sp.blokkNr} ÷ {b.sett} = {sp.tag} (heltall)</li>
+        <li>Offset = adresse mod blokkstørrelse = {adr} mod {f.blokk} = {sp.offset}</li>
+      </ol>
     </div>
   );
 }
@@ -126,7 +165,7 @@ type SekvensValg = "forelesning" | "d22" | "egen";
 
 const SEKV_VALG = {
   forelesning: { navn: "Forelesningens eksempel: 24, 12, 8", tekst: "24, 12, 8", f: EKS_8BYTE },
-  d22: { navn: "22D oppgave 8: fire adresser i 16 bit", tekst: "0x2CB3, 0x06FC, 0x2DB8, 0xAAAB", f: EKS_22D },
+  d22: { navn: "22D oppgave 8: fire adresser i 16 bit", tekst: "0x2DB3, 0x06FC, 0x2DB8, 0xAAAB", f: EKS_22D },
 } as const;
 
 export function SimDirekte() {
@@ -160,7 +199,8 @@ export function SimDirekte() {
       {aktiv && (
         <>
           <FigurAdresse f={f} adr={aktiv.adr} />
-          <Linjebrett linjer={aktiv.linjer} aktivSett={aktiv.indeks} hendelse={aktiv.treff ? "treff" : aktiv.innlastet ? "innlasting" : "bom"} />
+          <Utregning f={f} adr={aktiv.adr} />
+          <FoerEtter f={f} r={r} n={n} />
           <p className="t4160-f10-forklaring">
             Tilgang {aktiv.nr}: adresse {aktiv.adr}. Indeks {aktiv.indeks} peker på linje {aktiv.indeks}.
             {aktiv.treff
@@ -210,7 +250,7 @@ export function SimAssosiativ() {
             <div key={o.navn} className="t4160-f10-kort">
               <h4>{o.navn}</h4>
               <p>Sett: {beregn(f).sett}, veier: {f.veier}</p>
-              <Linjebrett linjer={s ? s.linjer : r.steg[0]?.linjer ?? []} aktivSett={s?.indeks} hendelse={s ? (s.treff ? "treff" : "bom") : null} />
+              <FoerEtter f={f} r={r} n={n} />
               <p>{s ? (s.treff ? "Treff" : "Bom") : "Ikke startet"} · bom totalt: {r.steg.slice(0, n).filter(x => !x.treff).length}</p>
             </div>
           );
@@ -258,7 +298,7 @@ export function SimLRU() {
       <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
       {aktiv && (
         <>
-          <Linjebrett linjer={aktiv.linjer} aktivSett={aktiv.indeks} hendelse={aktiv.treff ? "treff" : aktiv.innlastet ? "innlasting" : "bom"} />
+          <FoerEtter f={f} r={r} n={n} />
           <div className="t4160-f10-mellom">
             <h4>Bruksrekkefølge i sett {aktiv.indeks}</h4>
             <p>
@@ -323,7 +363,7 @@ export function SimSkriving() {
       <FigurSkrivingKort politikk={politikk} />
       {aktiv && (
         <>
-          <Linjebrett linjer={aktiv.linjer} aktivSett={aktiv.indeks} visDirty hendelse={aktiv.treff ? "treff" : aktiv.innlastet ? "innlasting" : "bom"} />
+          <FoerEtter f={f} r={r} n={n} />
           <p className="t4160-f10-forklaring">
             Operasjon {aktiv.nr}: {aktiv.type === "S" ? "skriving" : "lesing"} til adresse {aktiv.adr}.
             {aktiv.treff ? " Treff." : " Bom."}
@@ -375,6 +415,12 @@ export function SimMisses() {
   const n = Math.min(steg, r.steg.length);
   const aktiv = n > 0 ? r.steg[n - 1] : null;
   const klasseNavn: Record<string, string> = { treff: "Treff", tvungen: "Kompulsorisk bom (første gang)", kapasitet: "Kapasitetsbom", konflikt: "Konfliktbom" };
+  const klasseForklaring: Record<string, string> = {
+    treff: "Blokka er allerede i cachen.",
+    tvungen: "Blokka er ikke sett før, så bommen er uunngåelig.",
+    konflikt: "Blokka er sett før, og en fullt assosiativ cache av samme størrelse ville truffet. Bommen skyldes at flere blokker deler sett.",
+    kapasitet: "Blokka er sett før, og en fullt assosiativ cache av samme størrelse ville også bommet. Cachen er for liten.",
+  };
   return (
     <div className="t4160-f10-sim">
       <div className="t4160-sim-knapper" role="group" aria-label="Velg adressesekvens">
@@ -385,8 +431,8 @@ export function SimMisses() {
       <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
       {aktiv && (
         <>
-          <Linjebrett linjer={aktiv.linjer} aktivSett={aktiv.indeks} hendelse={aktiv.treff ? "treff" : "bom"} />
-          <p className="t4160-f10-forklaring">Tilgang {aktiv.nr}: adresse {aktiv.adr} → <strong>{klasseNavn[aktiv.klasse ?? "treff"]}</strong>.</p>
+          <FoerEtter f={cfg.f} r={r} n={n} />
+          <p className="t4160-f10-forklaring">Tilgang {aktiv.nr}: adresse {aktiv.adr} → <strong>{klasseNavn[aktiv.klasse ?? "treff"]}</strong>. {klasseForklaring[aktiv.klasse ?? "treff"]}</p>
         </>
       )}
       <div className="t4160-f10-mellom">
@@ -433,14 +479,14 @@ export function SimYtelse() {
       <div className="t4160-f10-mellom">
         <h4>Mellomregninger</h4>
         <ol>
-          <li>Andel som når L1: 1. Bidrag: 1 × {l1} = {nb(l1)}.</li>
-          {medL2 && <li>Andel som bommer i L1: {nb(bom1 / 100, 2)}. Bidrag fra L2: {nb(bom1 / 100, 2)} × {l2} = {nb((bom1 / 100) * l2)}.</li>}
+          <li>Andel som når L1: 1. Bidrag: 1 × {l1} = {kort(l1)}.</li>
+          {medL2 && <li>Andel som bommer i L1: {kort(bom1 / 100)}. Bidrag fra L2: {kort(bom1 / 100)} × {l2} = {kort((bom1 / 100) * l2)}.</li>}
           <li>
-            Andel som går til minnet: {nb(a.globalBomrate, 4)} (globalt). Bidrag: {nb(a.globalBomrate, 4)} × {minne} = {nb(a.globalBomrate * minne)}.
+            Andel som går til minnet: {kort(a.globalBomrate)} (globalt). Bidrag: {kort(a.globalBomrate)} × {minne} = {kort(a.globalBomrate * minne)}.
           </li>
-          <li>AMAT = {a.trinn.map(t => nb(t.bidrag)).join(" + ")} = <strong>{nb(a.total)}</strong> klokkesykler.</li>
-          <li>CPI = {nb(grunn)} + {nb(forSp)} × {nb(a.total)} = <strong>{nb(c)}</strong>.</li>
-          <li>Utførelsestid = {instr} × {nb(c)} × {nb(periode, 1)} ns = <strong>{nb(tid, 0)} ns</strong>.</li>
+          <li>AMAT = {a.trinn.map(t => kort(t.bidrag)).join(" + ")} = <strong>{kort(a.total)}</strong> klokkesykler.</li>
+          <li>CPI = {kort(grunn)} + {kort(forSp)} × {kort(a.total)} = <strong>{kort(c)}</strong>.</li>
+          <li>Utførelsestid = {instr} × {kort(c)} × {kort(periode, 1)} ns = <strong>{kort(tid, 2)} ns</strong>.</li>
         </ol>
         <p>
           Lokal bomrate for L2 gjelder bare forespørslene som når L2. Global bomrate er produktet av de to lokale. Global bomrate er {nb(global * 100, 2)} %.

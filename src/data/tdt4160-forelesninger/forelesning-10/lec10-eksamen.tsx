@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Eksamenskort, LosningSteg, Steg, Tall } from "../shared/eksamenskort";
 import { ProvSelv } from "../shared/provselv";
-import { EKS_23D, EKS_23D_REDESIGN, EKS_23D_SEKV, EKS_D24, EKS_D25, EKS_K25, amat, beregn, simuler } from "./lec10-logikk";
+import { EKS_23D, EKS_23D_REDESIGN, EKS_23D_SEKV, EKS_D24, EKS_D25, EKS_K25, EKS_K26, amat, amdahl, beregn, simuler } from "./lec10-logikk";
 import { FigurAmatBidrag } from "./lec10-visuelt";
 
 // Eksamenskortene i forelesning 10. Oppgavene er parafraser, og tallene kommer fra lec10-logikk.ts,
@@ -11,7 +11,7 @@ const nb = (n: number, d = 2) => (Number.isInteger(n) ? n.toString() : n.toFixed
 
 // Fylles inn av leseren for 22D: tag, indeks, offset og utfall for hver adresse. Riktige svar vises først etter sjekk.
 const RAD_22D = [
-  { hex: "0x2CB3", tag: "001011011", indeks: "011", offset: "0011", utfall: "bom" },
+  { hex: "0x2DB3", tag: "001011011", indeks: "011", offset: "0011", utfall: "bom" },
   { hex: "0x06FC", tag: "000001101", indeks: "111", offset: "1100", utfall: "bom" },
   { hex: "0x2DB8", tag: "001011011", indeks: "011", offset: "1000", utfall: "treff" },
   { hex: "0xAAAB", tag: "101010101", indeks: "010", offset: "1011", utfall: "bom" },
@@ -301,7 +301,7 @@ export function EksamenK22D() {
             <Steg tittel="Bit i adressen" hvorfor="Kapasiteten og blokkstørrelsen bestemmer offset, og antall linjer bestemmer indeksen. Tag er resten.">
               <p>Offset: <Tall rolle="verdi">4 bit</Tall>. Indeks: <Tall rolle="kilde">3 bit</Tall>. Tag: <Tall rolle="instruksjon">9 bit</Tall>.</p>
             </Steg>
-            <Steg tittel="Adresse 1: 0x2CB3" hvorfor="Linjen er tom, så det er en bom. Linjen blir fylt med tag 001011011.">
+            <Steg tittel="Adresse 1: 0x2DB3" hvorfor="Linjen er tom, så det er en bom. Linjen blir fylt med tag 001011011.">
               <p>Tag 001011011, indeks 011, offset 0011. Bom.</p>
             </Steg>
             <Steg tittel="Adresse 2: 0x06FC" hvorfor="Indeks 111 er en annen linje enn adresse 1, så også dette er en bom.">
@@ -445,6 +445,181 @@ export function EksamenK21D() {
 }
 
 // Teoretisk øving 6: oppgave 1, som brukes som «Prøv selv» og ikke som eksamenskort.
+// ---- Kort for oppgaver som ikke var dekket: K26 6.3–6.4, K25 4.1, K24 4.1 og 4.3, D24 5.4 og Ord. 21 oppgave 2–3 ----
+
+export function EksamenK26Storrelse() {
+  const b = beregn(EKS_K26);
+  return (
+    <Eksamenskort
+      kilde="K26 6.3–6.4 · Størrelsen på hurtigbufferet"
+      oppgave={
+        <>
+          <p>Et to-veis settassosiativt hurtigbuffer har adresseformatet under. Minnet er byte-adresserbart. Hvor stort er hurtigbufferet?</p>
+          <ul>
+            <li>Tag: bit 31–14 (18 bit)</li>
+            <li>Indeks: bit 13–5 (9 bit)</li>
+            <li>Offset: bit 4–0 (5 bit)</li>
+          </ul>
+        </>
+      }
+      gitt={["To veier, altså to blokker per sett", "Tag: 18 bit", "Indeks: 9 bit", "Offset: 5 bit", "Byte-adresserbart minne"]}
+      kunne={["Offset gir byte per blokk: 2^offset", "Indeks gir antall sett: 2^indeks", "Kapasitet = sett × blokker per sett × byte per blokk"]}
+      finne={<p>Kapasiteten til hurtigbufferet i KiB.</p>}
+      merk={<p className="t4160-merk">Skill mellom 32 byte per blokk og 2 blokker per sett. Offset gir byte per blokk, ikke antall blokker.</p>}
+      losning={
+        <LosningSteg>
+          <Steg tittel="Byte per blokk" hvorfor="Offset er de minst signifikante bitene, og de velger en byte innen blokka. Offset på 5 bit gir 2⁵ byte per blokk.">
+            <p>2⁵ = <Tall rolle="verdi">{EKS_K26.blokk} byte per blokk</Tall>.</p>
+          </Steg>
+          <Steg tittel="Antall sett" hvorfor="Indeksen velger et sett. Indeks på 9 bit gir 2⁹ sett.">
+            <p>2⁹ = <Tall rolle="verdi">{b.sett} sett</Tall>.</p>
+          </Steg>
+          <Steg tittel="Blokker per sett" hvorfor="Det er to veier. Hver vei er én blokk, så hvert sett har to blokker. Dette er antall blokker, ikke antall byte.">
+            <p>To-veis gir <Tall rolle="verdi">2 blokker per sett</Tall>.</p>
+          </Steg>
+          <Steg tittel="Kapasitet" hvorfor="Antall blokker ganges med størrelsen på hver blokk.">
+            <p>Blokker totalt: {b.sett} × 2 = {b.blokker}. Kapasitet: {b.blokker} × {EKS_K26.blokk} byte = {b.dataBit / 8} byte = <Tall rolle="verdi">{b.dataBit / 8 / 1024} KiB</Tall>.</p>
+          </Steg>
+        </LosningSteg>
+      }
+      svar={<p>Hurtigbufferet er <strong>32 KiB</strong>. Det er 512 sett, 2 blokker per sett og 32 byte per blokk.</p>}
+    />
+  );
+}
+
+export function EksamenK25Lokalitet() {
+  return (
+    <Eksamenskort
+      kilde="K25 4.1 · Lokalitet i tabellene a og b"
+      oppgave={<p>Hvilke former for lokalitet oppstår når tabellene a og b aksesseres i kodesnutten i oppgaven?</p>}
+      merk={<p className="t4160-merk">Kodesnutten står som bilde i eksamensoppgaven og er ikke i tekstlaget. Kortet følger beskrivelsen av aksessmønsteret i løsningsforslaget.</p>}
+      gitt={["Tabell a og tabell b", "Kodesnutten med ytre løkke (i) og indre løkke (j)"]}
+      kunne={["Lokalitet i tid: samme element brukes igjen snart", "Lokalitet i rom: nærliggende elementer brukes etter hverandre"]}
+      finne={<p>Hvilke lokalitetsformer som gjelder for hver av tabellene, og hvorfor.</p>}
+      losning={
+        <LosningSteg>
+          <Steg tittel="Tabell a" hvorfor="Element i brukes om igjen i hver iterasjon av den ytre løkka. Nabo-elementene ligger i samme blokk.">
+            <p>Lokalitet i tid: element i aksesseres SIZE ganger i hver iterasjon av den ytre løkka. Lokalitet i rom: element i+1 ligger ofte i samme blokk.</p>
+          </Steg>
+          <Steg tittel="Tabell b" hvorfor="Partall-indeksene brukes om igjen i den indre løkka. Det holder bare hvis hurtigbufferet rekker å holde dem.">
+            <p>Lokalitet i tid: elementene 0, 2, 4, … brukes om igjen, hvis SIZE er liten nok til at de får plass. Lokalitet i rom: sannsynlig, fordi en int er 32 bit og en blokk er omtrent 64 byte.</p>
+          </Steg>
+        </LosningSteg>
+      }
+      svar={<p>Tabell a har lokalitet i tid og i rom. Tabell b har lokalitet i tid hvis SIZE er liten, og sannsynligvis lokalitet i rom.</p>}
+    />
+  );
+}
+
+export function EksamenK24Hierarki() {
+  return (
+    <Eksamenskort
+      kilde="K24 4.1 · Hvorfor minnehierarkiet virker"
+      oppgave={<p>Hvorfor har datamaskiner et minnehierarki, og hvorfor virker det?</p>}
+      kunne={["Illusjonen av stort og raskt minne", "Lokalitet i rom og lokalitet i tid"]}
+      finne={<p>Hva hierarkiet gir, og hvorfor det fungerer.</p>}
+      losning={
+        <LosningSteg>
+          <Steg tittel="Hvorfor" hvorfor="Det raske minnet er lite og dyrt. Det store minnet er billig og tregt. Hierarkiet gir oss begge deler.">
+            <p>Hierarkiet skaper illusjonen av et stort og raskt minne.</p>
+          </Steg>
+          <Steg tittel="Hvorfor det virker" hvorfor="Det fungerer bare fordi programmene har lokalitet.">
+            <p>Lokalitet i tid: adresser som er brukt nylig, brukes ofte igjen. Lokalitet i rom: adresser nær en nylig brukt adresse brukes ofte snart.</p>
+          </Steg>
+        </LosningSteg>
+      }
+      svar={<p>Hierarkiet gir illusjonen av et stort og raskt minne. Det virker fordi programmer har lokalitet i rom og lokalitet i tid.</p>}
+    />
+  );
+}
+
+export function EksamenK24Replacement() {
+  return (
+    <Eksamenskort
+      kilde="K24 4.3 · Replacement policy"
+      oppgave={<p>Når trenger et hurtigbufferet en «replacement policy»? Beskriv en vanlig replacement policy.</p>}
+      kunne={["Når en blokk kan plasseres på flere steder", "LRU: kast den blokka som er brukt sist for lengst siden"]}
+      finne={<p>Hvilke cacheorganiseringer som trenger en policy, og hvordan LRU velger hvem som kastes.</p>}
+      losning={
+        <LosningSteg>
+          <Steg tittel="Når trengs det" hvorfor="En policy trengs bare når det er et valg om hvor en blokk skal plasseres.">
+            <p>Sett-assosiative og fullt assosiative cacher trenger en policy, fordi en blokk kan ligge på flere steder. Direktetilordnede cacher trenger ikke en, fordi en blokk bare kan ligge på ett sted.</p>
+          </Steg>
+          <Steg tittel="LRU" hvorfor="LRU kaster den blokka som ble brukt sist for lengst siden.">
+            <p>LRU (Least Recently Used) kaster den blokka som ble aksessert sist av de blokkene som kan kastes ut.</p>
+          </Steg>
+        </LosningSteg>
+      }
+      svar={<p>En policy trengs når en blokk kan ligge på flere steder. En vanlig policy er LRU, som kaster den blokka som er brukt sist for lengst siden.</p>}
+    />
+  );
+}
+
+export function EksamenD24Speedup() {
+  const to = amat([{ navn: "Nivå 1", latens: 1, bomrate: 0.2 }, { navn: "Nivå 2", latens: 10, bomrate: 0.4 }], 100).total;
+  const en = amat([{ navn: "Nivå 1", latens: 1, bomrate: 0.2 }], 100).total;
+  const forhold = to / en;
+  const speedup = amdahl(0.3, forhold);
+  return (
+    <Eksamenskort
+      kilde="D24 5.4 · Speed-up med to nivåer"
+      oppgave={<p>Program A bruker 30 % av kjøretiden på å vente på minnet med ett nivå hurtigbuffer. Hva blir speed-up med to nivåer sammenliknet med ett nivå?</p>}
+      gitt={["Ett nivå: 80 % treff, latens 1, minne 100", "To nivåer: nivå 2 har 60 % treff og latens 10", "30 % av kjøretiden venter på minnet"]}
+      kunne={["AMAT med ett og to nivåer", "Amdahls lov: den uendrede delen står fast"]}
+      finne={<p>Speed-up, altså forholdet mellom gammel og ny kjøretid.</p>}
+      losning={
+        <LosningSteg>
+          <Steg tittel="AMAT med ett nivå" hvorfor="Hver forespørsel betaler nivå 1. Bommene betaler minnet også.">
+            <p>1 + 0,2 × 100 = <Tall rolle="verdi">{nb(en, 0)}</Tall> klokkesykler.</p>
+          </Steg>
+          <Steg tittel="AMAT med to nivåer" hvorfor="Nivå 2 betaler de 20 % som bommer i nivå 1. Minnet betaler de 8 % som bommer i begge.">
+            <p>1 + 0,2 × 10 + 0,08 × 100 = <Tall rolle="verdi">{nb(to, 0)}</Tall> klokkesykler.</p>
+          </Steg>
+          <Steg tittel="Forholdet" hvorfor="Forholdet viser hvor mye kortere minnetiden blir med to nivåer.">
+            <p>{nb(to, 0)} / {nb(en, 0)} = <Tall rolle="verdi">{nb(forhold, 2)}</Tall>.</p>
+          </Steg>
+          <Steg tittel="Speed-up" hvorfor="70 % av kjøretiden er uendret. De 30 % som venter på minnet, skaleres med forholdet over (Amdahls lov).">
+            <p>Ny kjøretid = 0,7 + 0,3 × {nb(forhold, 2)} = {nb(0.7 + 0.3 * forhold, 3)}. Speed-up = 1 / {nb(0.7 + 0.3 * forhold, 3)} = <Tall rolle="verdi">{nb(speedup, 2)}</Tall>.</p>
+          </Steg>
+        </LosningSteg>
+      }
+      svar={<p>Speed-up er <strong>{nb(speedup, 2)}</strong>, altså ca. 17 % raskere.</p>}
+    />
+  );
+}
+
+export function EksamenOrd21Hierarki() {
+  return (
+    <Eksamenskort
+      kilde="Ord. 21 (november) oppgave 2 og 3 · Minnehierarki"
+      oppgave={
+        <>
+          <p>Oppgave 2: Dra minnetypene inn i riktig boks i trekanten, basert på hvilke faktorer som er prioritert: kapasitet, aksesstid eller balansen mellom dem.</p>
+          <p>Oppgave 3: Sorter minnetypene etter aksesstid, med kortest aksesstid øverst.</p>
+        </>
+      }
+      kunne={["Prioriteringene i minnehierarkiet", "Rekkefølgen etter aksesstid, med typiske verdier fra tabellen over"]}
+      finne={<p>Hvilket minne som er balansert mot hva, og rekkefølgen etter aksesstid.</p>}
+      losning={
+        <LosningSteg>
+          <Steg tittel="Trekanten" hvorfor="Hvert nivå er valgt for å balansere to egenskaper.">
+            <p>Platelageret er balansert mot kapasitet. L2-cachen er balansert mot aksesstid. DRAM er balansert mellom de to.</p>
+          </Steg>
+          <Steg tittel="Rekkefølge etter aksesstid" hvorfor="Den raskeste er øverst. Tallene er typiske verdier for 2020.">
+            <p>SRAM i cachen (0,5–2,5 ns), DRAM (50–70 ns), flash (5 000–50 000 ns), magnetisk disk (5 000 000–20 000 000 ns).</p>
+          </Steg>
+        </LosningSteg>
+      }
+      svar={
+        <>
+          <p>Kapasitet, aksesstid og balanse: disk for kapasitet, L2-cache for aksesstid, og DRAM midt imellom.</p>
+          <p className="t4160-merk">Merk: løsningsforslaget gir bare den overordnede organiseringen i tekst, ikke en fullstendig rekkefølge. Rekkefølgen over følger tabellen over minneteknologiene.</p>
+        </>
+      }
+    />
+  );
+}
+
 export function ProvAksesstid() {
   const a = amat([{ navn: "L1", latens: 3, bomrate: 0.08 }, { navn: "L2", latens: 55, bomrate: 0 }], 0);
   const b = amat([{ navn: "L1", latens: 3, bomrate: 0.15 }, { navn: "L2", latens: 40, bomrate: 0.15 }], 280);

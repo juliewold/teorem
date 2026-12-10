@@ -57,52 +57,6 @@ export function FigurAdresse({ f, adr, visBits = true }: { f: Format; adr?: numb
 // Tall med så mange desimaler som trengs, opptil fire, uten etterfølgende nuller.
 const kortDesimal = (n: number) => Number(n.toFixed(4)).toString().replace(".", ",");
 
-// Minnetypene på logaritmisk skala. Verdiene er typiske tall for 2020 fra læreboken (tabell i kapittel 5.2).
-const MINNETYPER = [
-  { navn: "SRAM", lav: 0.5, hoy: 2.5, enhet: "ns", pris: "$500–$1000 per GiB", volatil: true },
-  { navn: "DRAM", lav: 50, hoy: 70, enhet: "ns", pris: "$3–$6 per GiB", volatil: true },
-  { navn: "Flash", lav: 5000, hoy: 50000, enhet: "ns", pris: "$0,06–$0,12 per GiB", volatil: false },
-  { navn: "Magnetisk disk", lav: 5000000, hoy: 20000000, enhet: "ns", pris: "$0,01–$0,02 per GiB", volatil: false },
-];
-
-export function FigurMinnetyper() {
-  const w = 640;
-  const rad = 56;
-  const venstre = 150;
-  const hoyre = 620;
-  const logLav = Math.log10(0.1);
-  const logHoy = Math.log10(3e7);
-  const x = (ns: number) => venstre + ((Math.log10(ns) - logLav) / (logHoy - logLav)) * (hoyre - venstre);
-  const akse = [1, 10, 100, 1000, 10000, 100000, 1000000, 10000000];
-  const etikett = (ns: number) => (ns >= 1e6 ? `${ns / 1e6} ms` : ns >= 1e3 ? `${ns / 1e3} µs` : `${ns} ns`);
-  const h = 60 + MINNETYPER.length * rad + 50;
-  const minne = rolleStil(ROLLE_FOR.minne);
-  return (
-    <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} ${h}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Typisk aksesstid for SRAM, DRAM, flash og magnetisk disk, på logaritmisk skala">
-      <text x={venstre} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Typisk aksesstid (logaritmisk skala)</text>
-      {akse.map(a => (
-        <g key={a}>
-          <line x1={x(a)} y1={36} x2={x(a)} y2={h - 40} stroke="var(--line)" strokeDasharray="3 4" />
-          <text x={x(a)} y={h - 22} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{etikett(a)}</text>
-        </g>
-      ))}
-      {MINNETYPER.map((m, k) => {
-        const y = 50 + k * rad;
-        return (
-          <g key={m.navn}>
-            <text x={venstre - 10} y={y + 18} textAnchor="end" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>{m.navn}</text>
-            <rect x={x(m.lav)} y={y + 4} width={Math.max(x(m.hoy) - x(m.lav), 6)} height={18} rx={4} fill={minne.bg} stroke={minne.c} strokeWidth={2} />
-            <text x={x(m.hoy) + 6} y={y + 18} style={{ fill: "var(--muted)", fontSize: 12 }}>
-              {m.volatil ? "volatil" : "ikke-volatil"}
-            </text>
-          </g>
-        );
-      })}
-    </svg></div>
-  );
-}
-
 // Aksesstiden fordelt på nivåene. Hvert segment er bidraget i klokkesykler.
 export function FigurAmatBidrag({ trinn, total }: { trinn: ReturnType<typeof amat>["trinn"]; total: number }) {
   const w = 640;
@@ -139,52 +93,105 @@ export function FigurAmatBidrag({ trinn, total }: { trinn: ReturnType<typeof ama
   );
 }
 
-// Tegning av hurtigbufferens linjer. Brukes både i simulering og i utfyllingsbrettene.
+// Tegning av hurtigbufferens linjer: gyldig-bit (V), dirty-bit (D) og tag for hver linje. Brukes i alle simuleringene.
 export function Linjebrett({
-  linjer, aktivSett, aktivVei, hendelse, visDirty,
+  linjer, aktivSett, aktivVei, hendelse, tagBit = 0,
 }: {
   linjer: Linje[][];
   aktivSett?: number;
   aktivVei?: number | null;
   hendelse?: "treff" | "bom" | "innlasting" | null;
-  visDirty?: boolean;
+  tagBit?: number;
 }) {
   const rader = linjer.length;
   const rad = 38;
   const kol = linjer[0]?.length ?? 1;
   const w = 600;
-  const h = 56 + rader * rad + 12;
+  const h = 40 + rader * rad + 12;
   const kolBredde = (w - 150) / kol;
   const hendelseRolle = hendelse === "treff" ? HENDELSE_ROLLE.treff : hendelse === "bom" ? HENDELSE_ROLLE.bom : hendelse === "innlasting" ? HENDELSE_ROLLE.innlasting : null;
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} ${h}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Linjene i hurtigbufferen med gyldig-bit, tag og dirty-bit">
-      <text x={10} y={22} style={{ fill: "var(--muted)", fontSize: 12 }}>Sett</text>
-      {Array.from({ length: kol }, (_, v) => (
-        <text key={v} x={150 + v * kolBredde + kolBredde / 2} y={22} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>
-          {kol === 1 ? "Linje" : `Vei ${v}`}
-        </text>
-      ))}
-      {linjer.map((rad2, s) =>
-        rad2.map((l, v) => {
-          const y = 36 + s * rad;
-          const x = 150 + v * kolBredde + 4;
-          const aktiv = aktivSett === s && (aktivVei === v || aktivVei === undefined);
-          const r = aktiv && hendelseRolle ? hendelseRolle : null;
-          const stil = r ? rolleStil(r) : { bg: "var(--surface)", c: "var(--line)", tekst: "var(--fg)" };
+      <svg viewBox={`0 0 ${w} ${h}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Linjene i hurtigbufferen med gyldig-bit, dirty-bit og tag">
+        <text x={10} y={22} style={{ fill: "var(--muted)", fontSize: 12 }}>Sett</text>
+        {Array.from({ length: kol }, (_, v) => (
+          <text key={v} x={150 + v * kolBredde + kolBredde / 2} y={22} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>
+            {kol === 1 ? "Linje" : `Vei ${v}`}
+          </text>
+        ))}
+        {linjer.map((rad2, s) =>
+          rad2.map((l, v) => {
+            const y = 36 + s * rad;
+            const x = 150 + v * kolBredde + 4;
+            const aktiv = aktivSett === s && (aktivVei === v || aktivVei === undefined);
+            const stil = aktiv && hendelseRolle ? rolleStil(hendelseRolle) : { bg: "var(--surface)", c: "var(--line)", tekst: "var(--fg)" };
+            const tag = tagBit ? l.tag.toString(2).padStart(tagBit, "0") : String(l.tag);
+            return (
+              <g key={`${s}-${v}`}>
+                <rect x={x} y={y} width={kolBredde - 8} height={rad - 6} rx={6} fill={stil.bg} stroke={stil.c} strokeWidth={aktiv ? 3 : 1.5} />
+                <text x={x + 8} y={y + 20} style={{ fill: stil.tekst, fontSize: 13 }}>
+                  {l.gyldig ? `V 1 · D ${l.dirty ? 1 : 0} · tag ${tag}` : "V 0 · tom"}
+                </text>
+                <text x={10} y={y + 20} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: aktiv ? 700 : 400 }}>{s}</text>
+              </g>
+            );
+          }),
+        )}
+      </svg>
+    </div>
+  );
+}
+
+// Begrepene som forklarer hverandre: byte, ord, blokk, linje og sett.
+export function FigurBegreper() {
+  const w = 640;
+  const bytes = Array.from({ length: 16 }, (_, k) => k);
+  return (
+    <div className="t4160-f10-figur-boks">
+      <svg viewBox={`0 0 ${w} 360`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Byte, ord og blokk i minnet, og linje og sett i hurtigbufferen">
+        <text x={20} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Minnet: byte, ord og blokk</text>
+        {bytes.map(k => {
+          const s = rolleStil(ROLLE_FOR.kilde);
           return (
-            <g key={`${s}-${v}`}>
-              <rect x={x} y={y} width={kolBredde - 8} height={rad - 6} rx={6} fill={stil.bg} stroke={stil.c} strokeWidth={aktiv ? 3 : 1.5} />
-              <text x={x + 8} y={y + 20} style={{ fill: stil.tekst, fontSize: 13 }}>
-                {l.gyldig ? `gyldig · tag ${l.tag.toString(2)}` : "tom"}
-                {visDirty && l.gyldig && l.dirty ? " · dirty" : ""}
-              </text>
-              <text x={10} y={y + 20} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: aktiv ? 700 : 400 }}>{s}</text>
+            <g key={k}>
+              <rect x={20 + k * 37} y={36} width={33} height={32} rx={4} fill={k < 4 ? s.bg : "var(--surface)"} stroke={s.c} strokeWidth={1.5} />
+              <text x={20 + k * 37 + 16.5} y={57} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>{k}</text>
             </g>
           );
-        }),
-      )}
-    </svg></div>
+        })}
+        <line x1={20} y1={82} x2={20 + 4 * 37 - 4} y2={82} stroke="var(--fg)" strokeWidth={2} />
+        <text x={20} y={100} style={{ fill: "var(--fg)", fontSize: 12 }}>1 ord = 4 byte = 32 bit</text>
+        <line x1={20} y1={114} x2={20 + 16 * 37 - 4} y2={114} stroke="var(--fg)" strokeWidth={2} />
+        <text x={20} y={132} style={{ fill: "var(--fg)", fontSize: 12 }}>1 blokk = 16 byte, her 4 ord (byte 0–15 over)</text>
+        <text x={20} y={152} style={{ fill: "var(--muted)", fontSize: 12 }}>1 byte = 8 bit. Blokka er enheten som flyttes mellom nivåene.</text>
+
+        <text x={20} y={184} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hurtigbufferen: linje og sett</text>
+        {[
+          { x: 20, w: 50, t: "V", r: ROLLE_FOR.valg, sub: "gyldig" },
+          { x: 74, w: 50, t: "D", r: ROLLE_FOR.minne, sub: "dirty" },
+          { x: 128, w: 110, t: "tag", r: ROLLE_FOR.instruksjon, sub: "adressebits" },
+          { x: 242, w: 378, t: "blokk (data)", r: ROLLE_FOR.kilde, sub: "16 byte" },
+        ].map(b => {
+          const s = rolleStil(b.r);
+          return (
+            <g key={b.t}>
+              <rect x={b.x} y={196} width={b.w} height={44} rx={6} fill={s.bg} stroke={s.c} strokeWidth={2} />
+              <text x={b.x + b.w / 2} y={216} textAnchor="middle" style={{ fill: s.tekst, fontSize: 13, fontWeight: 700 }}>{b.t}</text>
+              <text x={b.x + b.w / 2} y={232} textAnchor="middle" style={{ fill: s.tekst, fontSize: 11 }}>{b.sub}</text>
+            </g>
+          );
+        })}
+        <text x={20} y={260} style={{ fill: "var(--muted)", fontSize: 12 }}>En linje er én plass i cachen. Den holder én blokk, pluss gyldig-bit, dirty-bit og tag.</text>
+
+        <text x={20} y={290} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Et sett: linjene som indeksen velger</text>
+        {[0, 1].map(v => (
+          <g key={v}>
+            <rect x={20 + v * 310} y={304} width={300} height={34} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+            <text x={30 + v * 310} y={326} style={{ fill: "var(--fg)", fontSize: 12 }}>Vei {v}: V · D · tag · blokk</text>
+          </g>
+        ))}
+      </svg>
+    </div>
   );
 }
 

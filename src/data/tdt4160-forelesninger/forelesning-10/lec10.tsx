@@ -1,7 +1,8 @@
 import { type ReactNode } from "react";
-import { FigurAdresse, FigurAmatBidrag, FigurAssosiativ, FigurIntegrasjon, FigurMinnetyper, FigurSkriving } from "./lec10-visuelt";
+import { FigurAdresse, FigurAmatBidrag, FigurAssosiativ, FigurBegreper, FigurIntegrasjon, FigurSkriving } from "./lec10-visuelt";
+import { FigurTeknologi, SimDram, SimSram } from "./lec10-minne";
 import { SimAdresse, SimAssosiativ, SimDirekte, SimLokalitet, SimLRU, SimMisses, SimSkriving, SimYtelse } from "./lec10-sim";
-import { EksamenD24, EksamenD25, EksamenK21D, EksamenK22D, EksamenK22K, EksamenK23D, EksamenK24, EksamenK25, EksamenK26, ProvAksesstid } from "./lec10-eksamen";
+import { EksamenD24, EksamenD24Speedup, EksamenD25, EksamenK21D, EksamenK22D, EksamenK22K, EksamenK23D, EksamenK24, EksamenK24Hierarki, EksamenK24Replacement, EksamenK25, EksamenK25Lokalitet, EksamenK26, EksamenK26Storrelse, EksamenOrd21Hierarki, ProvAksesstid } from "./lec10-eksamen";
 import { EKS_D25, amat } from "./lec10-logikk";
 import { ProvSelv } from "../shared/provselv";
 
@@ -33,35 +34,43 @@ export function Tema101() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">
-        Minnet må være raskt, stort og billig, men ingen teknologi er alle tre. SRAM er raskest og dyrest. DRAM er større og billigere.
+        Minnet må være raskt, stort og billig, men ingen teknologi er alle tre. SRAM er raskest og dyrest. DRAM er tettere og billigere.
         Flash og disk beholder data uten strøm, men er langsommere.
       </p>
 
       <Maal>
-        <strong>T6.2 · Må kunne selv:</strong> SRAM, DRAM, flash og magnetisk disk, og hvilke egenskaper som skiller dem: volatilitet, kapasitet,
-        kostnad og aksesstid.
+        <strong>T6.2 · Må kunne selv:</strong> volatilt og ikke-volatilt minne, statisk og dynamisk minne, og omtrentlig aksesstid og kostnad for
+        SRAM, DRAM, flash og magnetisk disk. Du må også kunne forklare hvordan SRAM og DRAM er bygget.
       </Maal>
 
-      <FigurMinnetyper />
+      <h3>Sammenligningen</h3>
+      <FigurTeknologi />
+      <p className="t4160-merk">Læreboken, tabell over minneteknologiene. Tallene er typiske verdier for 2020, og de endrer seg over tid.</p>
 
-      <h3>Begreper</h3>
+      <h3>SRAM: verdien står så lenge det er strøm</h3>
       <p>
-        <strong>Bit</strong> er den minste enheten, og <strong>byte</strong> er 8 bit. Et <strong>ord</strong> er den bredden prosessoren arbeider med.
-        En <strong>blokk</strong> er en gruppe bytes som flyttes mellom nivåene som én enhet. En <strong>cachelinje</strong> er plassen i hurtigbufferen
-        der en blokk kan ligge. Et <strong>sett</strong> er en gruppe linjer som adressen kan velge mellom.
+        En SRAM-celle er en latch. Den holder verdien så lenge det er strøm, og den trenger ingen refresh. Hver bit bruker 4 til 6 transistorer, så cellen tar mer plass
+        og koster mer per bit. Adressen velger en rad med dekoderen, og raden leser eller skriver.
+      </p>
+      <p>
+        Figur A.9.3 i læreboken har to ting til. Skrivesignalet går gjennom en AND-port sammen med ordlinja, så bare den valgte raden kan skrives. Utgangen er en
+        tristate-buffer, så flere brikker kan dele den samme databussen. Figuren under viser 4×2-oppbygningen uten disse to.
+      </p>
+      <SimSram />
+
+      <h3>DRAM: ladningen lekker, og må oppfriskes</h3>
+      <p>
+        En DRAM-celle har én transistor og én kondensator. Transistoren er porten til cellen, og kondensatoren lagrer verdien som ladning.
+        Ladningen lekker ut, så cellen må oppfriskes. Refresh leser verdien og skriver den tilbake med full ladning, og en hel rad oppfriskes samtidig.
+      </p>
+      <SimDram />
+      <p>
+        Adressen deles i rad og kolonne. Raden velges først, og verdiene havner i kolonne-latcher. Så velger en multiplekser riktig bit.
+        Derfor er DRAM 5 til 10 ganger tregere enn SRAM, men mye tettere per bit.
       </p>
 
-      <h3>Hvordan minnet er bygget</h3>
-      <ul className="t4160-f10-liste">
-        <li><strong>SRAM</strong> lagrer hver bit i en krets med seks transistorer. Den er rask og bruker ikke refresh, men tar mye plass.</li>
-        <li><strong>DRAM</strong> lagrer hver bit som en ladning i en kondensator. Ladningen lekker, så cellene må oppfriskes (refresh). Den er tettere og billigere.</li>
-        <li><strong>Flash</strong> beholder data uten strøm. Cellene slites ut, og derfor fordeles skrivingene over hele brikken.</li>
-        <li><strong>Magnetisk disk</strong> er billigst per GiB, men har mekanisk aksesstid i millisekunder.</li>
-      </ul>
-
-      <p className="t4160-merk">
-        Læreboken: kapittel 5.2, tabell 5.2, med typiske verdier for 2020. Verdiene er tilnærmede, og de endrer seg over tid.
-      </p>
+      <h3>Eksamensoppgaver</h3>
+      <EksamenOrd21Hierarki />
 
       <Pruv>
         <ProvSelv
@@ -87,6 +96,15 @@ export function Tema102() {
         <strong>T6.1 · Må kunne selv:</strong> treff og bom, og hvordan en adresse deles i tag, indeks og offset. Du må også kunne regne ut antall bit i hver del.
       </Maal>
 
+      <h3>Begrepene</h3>
+      <p>
+        Et <strong>ord</strong> er den bredden prosessoren arbeider med. Her er det 4 byte. En <strong>blokk</strong> er gruppen med bytes som flyttes
+        mellom minnet og hurtigbufferen som én enhet. En <strong>linje</strong> er plassen i hurtigbufferen som holder én blokk, og den har også tag, gyldig-bit og dirty-bit.
+        Et <strong>sett</strong> er en gruppe linjer som indeksen velger mellom.
+      </p>
+      <FigurBegreper />
+
+      <h3>Adressen deles i tre</h3>
       <FigurAdresse f={EKS_D25} />
 
       <h3>Tre deler av adressen</h3>
@@ -251,9 +269,17 @@ export function Tema106() {
 
       <h3>Eksamensoppgaver</h3>
       <EksamenK26 />
+      <EksamenK26Storrelse />
       <EksamenD25 />
+      <p className="t4160-merk">
+        Læringsutbyttefilen knytter «Ord. 26 oppgave 7» til T6.1. Ingen kilde i mappen er merket Ord. 26. Kortet over er D25 oppgave 7, og vi antar
+        ikke at de er samme oppgave. D25 oppgave 7.5 handler om TLB og virtuelt minne, som er T6.3 og hører til F11.
+      </p>
       <EksamenD24 />
+      <EksamenD24Speedup />
+      <EksamenK24Hierarki />
       <EksamenK24 />
+      <EksamenK24Replacement />
       <EksamenK21D />
 
       <Pruv>
@@ -281,6 +307,7 @@ export function Tema107() {
       <SimLokalitet />
 
       <h3>Eksamensoppgaver</h3>
+      <EksamenK25Lokalitet />
       <EksamenK22K />
 
       <Pruv>
@@ -315,12 +342,12 @@ export function OversiktF10() {
 
       <h3>Læringsmål og eksamen</h3>
       <ul className="t4160-f10-liste">
-        <li><strong>T6.2</strong> Minneteknologier og egenskapene deres: tema 10.1. Ingen eksamensoppgave i kildene tester T6.2 direkte.</li>
-        <li><strong>T6.1</strong> Hurtigbufferens struktur, adresseinndeling, treff og bom: tema 10.2 og 10.3. Eksamen: 22D oppgave 8, K25 oppgave 4.2–4.4, og D24 oppgave 5.2.</li>
-        <li><strong>T6.1</strong> Settassosiativ, LRU, tilfeldig utkastelse og klassifisering av bommer: tema 10.4. Eksamen: 23D oppgave 6.</li>
+        <li><strong>T6.2</strong> Minneteknologier og egenskapene deres: tema 10.1. Eksamen: Ord. 21 (november) oppgave 2 og 3, som gjelder prioriteringer i minnehierarkiet og rekkefølgen etter aksesstid. Ingen oppgave i kildene tester SRAM- eller DRAM-konstruksjonen direkte.</li>
+        <li><strong>T6.1</strong> Hurtigbufferens struktur, adresseinndeling, treff og bom: tema 10.2 og 10.3. Eksamen: 22D oppgave 8, K25 oppgave 4.2–4.4, K26 oppgave 6.3–6.4, og D24 oppgave 5.2.</li>
+        <li><strong>T6.1</strong> Settassosiativ, LRU, tilfeldig utkastelse og klassifisering av bommer: tema 10.4. Eksamen: 23D oppgave 6, og K24 oppgave 4.3 om replacement policy.</li>
         <li><strong>T6.1</strong> Write-through, write-back, dirty-bit og write-allocate: tema 10.5. Dekkes også i 22K oppgave 4.</li>
-        <li><strong>T6.1</strong> Aksesstid med ett og flere nivåer, CPI og utførelsestid: tema 10.6. Eksamen: K26 oppgave 6, D25 oppgave 7, D24 oppgave 5.3, K24 oppgave 4.2, og 21D oppgave 6.</li>
-        <li><strong>T6.1</strong> Lokalitet og blokkering: tema 10.7. Eksamen: 22K oppgave 4.</li>
+        <li><strong>T6.1</strong> Aksesstid med ett og flere nivåer, CPI og utførelsestid: tema 10.6. Eksamen: K26 oppgave 6, D25 oppgave 7, D24 oppgave 5.3–5.4, K24 oppgave 4.1–4.2, og 21D oppgave 6.</li>
+        <li><strong>T6.1</strong> Lokalitet og blokkering: tema 10.7. Eksamen: K25 oppgave 4.1, og 22K oppgave 4.</li>
         <li><strong>T6.3</strong> TLB og virtuelt minne hører til forelesning 11. Hurtigbufferen brukes der bare for oversettelse.</li>
       </ul>
 
@@ -333,7 +360,8 @@ export function OversiktF10() {
       </ul>
 
       <p className="t4160-merk">
-        Læreboken: kapittel 5.1 til 5.4, med figurene 5.10 og 5.18, og tabell 5.2 for teknologiene.
+        Læreboken: kapittel 5.1 til 5.4, med figurene 5.10 og 5.18, og tabell 5.2 for teknologiene. For SRAM og DRAM: figurene A.9.3, A.9.5 og A.9.6 i appendiks A.9.
+        Ord. 26 oppgave 7 står i læringsutbyttefilen under T6.1, men ingen kilde i mappen er merket Ord. 26. Vi antar ikke at det er D25 oppgave 7.
       </p>
     </div>
   );
