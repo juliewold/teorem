@@ -1,10 +1,7 @@
 import { useMemo, useState } from "react";
-import {
-  FIRE_EKSEMPEL, REN_EKSEMPEL, SPEK_KORREKT, SPEK_SPOR, SUPER_EKSEMPEL, UNNTAK_EKSEMPEL, kjorUtforelse, lokkeSpor, omdop,
-  speedup, statiskeAvh, tilstandVed, type Instr, type Resultat, type Tilstand,
-} from "./lec9-logikk";
+import { FIRE_EKSEMPEL, REN_EKSEMPEL, SPEK_KORREKT, SPEK_SPOR, SUPER_EKSEMPEL, UNNTAK_EKSEMPEL, kjorUtforelse, lokkeSpor, omdop, speedup, statiskeAvh, tilstandVed, type Instr, type Resultat, type Tilstand, registerEtter } from "./lec9-logikk";
 import { tilstandTekst } from "./lec9-stil";
-import { AvhengighetsListe, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
+import { AvhengighetsListe, KodeTekst, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
 
 // Simuleringene i forelesning 9. Alt regnes ut av lec9-logikk.ts, og samme kjøring gir samme tall i tidslinjen,
 // i oppsummeringen og i eksamenskortene. Man kan gå én syklus frem og tilbake for å se hva som skjer.
@@ -69,7 +66,7 @@ function NaaListe({ r, t }: { r: Resultat; t: number }) {
     <ul className="t4160-f9-naa" aria-label={`Hva skjer i syklus ${t}`}>
       {rader.map(k => (
         <li key={k}>
-          <strong>{r.instr[k].id}</strong> <code>{r.instr[k].tekst}</code>: {forklaring(r, k, t)}
+          <strong>{r.instr[k].id}</strong> <KodeTekst j={r.instr[k]} />: {forklaring(r, k, t)}
         </li>
       ))}
     </ul>
@@ -83,6 +80,20 @@ function Oppsummering({ r, navn }: { r: Resultat; navn: string }) {
       <div><dt>Fullførte instruksjoner</dt><dd>{r.fullfort_antall}</dd></div>
       <div><dt>IPC</dt><dd>{r.ipc.toFixed(2).replace(".", ",")}</dd></div>
       <div><dt>CPI</dt><dd>{r.cpi.toFixed(2).replace(".", ",")}</dd></div>
+    </dl>
+  );
+}
+
+// Registerverdiene som er committet etter syklus t. Startverdiene er 0, og bare committede instruksjoner teller.
+function Registerverdier({ r, t }: { r: Resultat; t: number }) {
+  const v = registerEtter(r, undefined, t);
+  const skrevet = Object.keys(v).filter(k => k !== "x0" && v[k] !== 0).sort();
+  if (skrevet.length === 0) {
+    return <p className="t4160-merk">Ingen registerverdier er committet ennå. Alle registrene har startverdi 0.</p>;
+  }
+  return (
+    <dl className="t4160-f9-oppsummering" aria-label="Registerverdier etter commit">
+      {skrevet.map(k => <div key={k}><dt>{k}</dt><dd>{v[k]}</dd></div>)}
     </dl>
   );
 }
@@ -153,6 +164,7 @@ export function SimUtforelse() {
       <Tegnforklaring />
       <Stegkontroll t={aktiv} maks={r.sykler} sett={setT} />
       <NaaListe r={r} t={aktiv} />
+      <Registerverdier r={r} t={aktiv} />
       <table className="t4160-tabell">
         <thead><tr><th>Modell</th><th>Sykler</th><th>IPC</th><th>CPI</th></tr></thead>
         <tbody>
@@ -187,7 +199,7 @@ export function SimRenaming() {
           <h4>Programmet</h4>
           <ol className="t4160-f9-prog">
             {prog.map((j, k) => (
-              <li key={k}><span className="t4160-f9-id">{j.id}</span> <code>{j.tekst}</code></li>
+              <li key={k}><span className="t4160-f9-id">{j.id}</span> <KodeTekst j={j} /></li>
             ))}
           </ol>
         </div>
@@ -200,14 +212,13 @@ export function SimRenaming() {
       {med && (
         <>
           <h4>Hvert destinasjonsregister får et nytt fysisk register</h4>
-          <table className="t4160-tabell">
-            <thead><tr><th>Arkitekturregister</th><th>Fysisk register etter skriving</th><th>Gjelder fra</th></tr></thead>
-            <tbody>
-              {tabell.map((rad, n) => (
-                <tr key={n}><td><code>{rad.fra}</code></td><td><code>{rad.til}</code></td><td>{REN_EKSEMPEL[rad.i].id}</td></tr>
-              ))}
-            </tbody>
-          </table>
+          <ul className="t4160-f9-avhliste" aria-label="Navnene etter renaming">
+            {tabell.map((rad, n) => (
+              <li key={n}>
+                <span className="t4160-f9-id">{REN_EKSEMPEL[rad.i].id}</span> skriver <code>{rad.fra}</code> som <code>{rad.til}</code>
+              </li>
+            ))}
+          </ul>
         </>
       )}
       <p>

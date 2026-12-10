@@ -1,8 +1,16 @@
 import { type ReactNode } from "react";
-import { FigurMinnehierarki, FigurArkitektur, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
+import { FigurArkitektur, FigurLokalitet, FigurMinnehierarki, KodeTekst, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
+import { ProvSelv } from "./lec9-prov";
 import { EgenOvingCpiSpeedup, EksamenD21Avhengigheter, EksamenD25Renaming, EksamenKontrollSuperskalar } from "./lec9-eksamen";
 import { SimRenaming, SimSpekulasjon, SimSuperskalar, SimUnntak, SimUtforelse } from "./lec9-sim";
-import { kjorUtforelse, FIRE_EKSEMPEL } from "./lec9-logikk";
+import { kjorUtforelse, FIRE_EKSEMPEL, type Instr } from "./lec9-logikk";
+
+// Tre instruksjoner for «Prøv selv» i tema 9.2.
+const PROV_92: Instr[] = [
+  { id: "I1", tekst: "addi x1, x0, 1", op: "addi", rd: "x1", kilder: ["x0"], enhet: "alu", lat: 1 },
+  { id: "I2", tekst: "addi x2, x0, 2", op: "addi", rd: "x2", kilder: ["x0"], enhet: "alu", lat: 1 },
+  { id: "I3", tekst: "add x5, x1, x2", op: "add", rd: "x5", kilder: ["x1", "x2"], enhet: "alu", lat: 1 },
+];
 
 // Forelesning 9: høyere ytelse med superskalar utførelse, ut-av-rekkefølge, register renaming og spekulasjon,
 // og innledningen til minnehierarkiet. Simuleringene og eksamenskortene bruker den samme modellen, og tallene
@@ -54,6 +62,11 @@ export function Tema91() {
         finner parallellitet som kompilatoren ikke kan se. Neste tema viser hvordan.
       </p>
 
+      <ProvSelv
+        sporsmal={<p>Seks uavhengige instruksjoner skal kjøres med to per syklus. Hvor mange sykler trenger de, hvis vi ser bort fra oppstart?</p>}
+        svar={<p>Seks delt på to gir <strong>3 sykler</strong>. Simuleringen viser 6 sykler, fordi den også teller oppstart og den siste fullføringen.</p>}
+      />
+
       <h3>4. Eksamen: to eksempler på parallellitet</h3>
       <p>Her skal du gi eksempler på parallellitet, og bruke begrepene riktig.</p>
       <EksamenKontrollSuperskalar />
@@ -86,6 +99,18 @@ export function Tema92() {
       <p>Velg hvordan programmet kjøres. Legg merke til hvilke farer som forsvinner, og hvilke som står igjen.</p>
       <SimRenaming />
 
+      <ProvSelv
+        sporsmal={
+          <>
+            <p>Hvilke avhengigheter finnes mellom disse instruksjonene?</p>
+            <div className="t4160-f9-kode">
+              {PROV_92.map(j => <div key={j.id}><span className="t4160-f9-id">{j.id}</span> <KodeTekst j={j} /></div>)}
+            </div>
+          </>
+        }
+        svar={<p>Begge er <strong>RAW</strong>: <code>add</code> leser x1 og x2 etter at de er skrevet. Renaming fjerner ingen av dem, fordi verdiene må flyttes fra produsent til konsument.</p>}
+      />
+
       <h3>3. Eksamen: register renaming</h3>
       <p>Denne oppgaven spør om hva renaming gjør, og hvorfor det brukes. Løsningen viser hvilke farer som fjernes, og hva som blir igjen.</p>
       <EksamenD25Renaming />
@@ -116,6 +141,12 @@ export function Tema93() {
       <div className="t4160-f9-scroll">
         <FigurArkitektur />
       </div>
+      <p>
+        Læreboken (figur 4.73) deler stegene i tre: <strong>utstedelse</strong> i rekkefølge, <strong>utførelse</strong> ut av rekkefølge
+        og <strong>commit</strong> i rekkefølge. Slidene bruker «issue» om steget der instruksjonen forlater issue buffer og starter i enheten.
+        Her følger vi slidene: dispatch er når instruksjonen får plass i ROB og i bufferen, utstedelse er når den starter i enheten,
+        og commit er når resultatet skrives til registeret.
+      </p>
       <ul>
         <li><strong>Dispatch:</strong> instruksjonen får en plass i ROB, og i issue buffer for sin enhetstype. Her skjer renaming.</li>
         <li><strong>Issue buffer:</strong> instruksjonen venter her til operandene er klare. Den blir værende til enheten er ledig.</li>
@@ -128,6 +159,11 @@ export function Tema93() {
         blir ferdig og venter i F til I2 er fullført.
       </p>
       <SimUtforelse />
+
+      <ProvSelv
+        sporsmal={<p>I eksemplet med fire instruksjoner: hvilken av I2 og I3 kan utstedes først i ut-av-rekkefølge-modellen, og hvorfor?</p>}
+        svar={<p>I3. Den er uavhengig av lw i I1, og kan starte mens I2 venter på verdien fra lw. I2 kan først utstedes når I1 er ferdig.</p>}
+      />
 
       <h3>3. Fra tidslinje til ytelse</h3>
       <p>
@@ -158,6 +194,11 @@ export function Tema94() {
         den, og riktig sti hentes.
       </p>
       <SimSpekulasjon />
+
+      <ProvSelv
+        sporsmal={<p>Grenen I2 er predikert feil, og I3 til I6 er hentet. Hvilke av dem committes?</p>}
+        svar={<p>I1, I2, I5 og I6. I3 og I4 er på feil sti, og blir forkastet. De endrer ingen registerverdi, fordi registrene bare oppdateres ved commit.</p>}
+      />
 
       <h3>2. Presise unntak</h3>
       <p>
@@ -191,6 +232,10 @@ export function Tema95() {
 
       <h3>2. Regn selv</h3>
       <p>Øvingsoppgaven under bruker det samme programmet som i superskalar-simuleringen. Tallene vises når du viser løsningen.</p>
+      <ProvSelv
+        sporsmal={<p>Et program har 8 instruksjoner og bruker 10 sykler. Hva er CPI og IPC?</p>}
+        svar={<p>CPI = 10 / 8 = <strong>1,25</strong> sykler per instruksjon. IPC = 8 / 10 = <strong>0,80</strong> instruksjoner per syklus. Verdiene er hverandres inverse.</p>}
+      />
       <EgenOvingCpiSpeedup />
     </div>
   );
@@ -217,7 +262,13 @@ export function Tema96() {
       </ul>
       <p>Lokalitet oppstår fordi vi programmerer med løkker og arrayer. Det er ikke en egenskap ved maskinen.</p>
 
-      <h3>2. Nivåene</h3>
+      <h3>2. Lokalitet i et konkret program</h3>
+      <div className="t4160-f9-scroll">
+        <FigurLokalitet />
+      </div>
+      <p>Løkka i slide 33 går gjennom tabellen med addi x1, x1, 4. Hver iterasjon bruker den samme koden, og hver adresse er nabo til den forrige.</p>
+
+      <h3>3. Nivåene</h3>
       <div className="t4160-f9-scroll">
         <FigurMinnehierarki />
       </div>
@@ -226,6 +277,10 @@ export function Tema96() {
         allerede er i det raske nivået. Et bom betyr at det må hentes fra det tregere nivået. Hvordan treff og bom avgjøres, og hvor raskt det går,
         behandles i forelesning 10.
       </p>
+      <ProvSelv
+        sporsmal={<p>Hvorfor er det nyttig at tabellen ligger i nabominner, når løkka leser én adresse om gangen?</p>}
+        svar={<p>Fordi neste adresse er 4 byte etter den forrige. Når et nivå henter nabodata med én gang, treffer neste lesing der.</p>}
+      />
     </div>
   );
 }
@@ -245,20 +300,27 @@ export function OversiktF9() {
       </ol>
 
       <h3>Læringsmål og eksamen</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
-        <tbody>
-          <tr><td>T5.2 Presise unntak i ut-av-rekkefølge-prosessorer</td><td>Tema 9.3 og 9.4</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T5.3 Parallellitet i tid og i rom</td><td>Tema 9.1</td><td>23D (parallellitet)</td></tr>
-          <tr><td>T5.3 RAW, WAW og WAR, og avhengighetene som skaper dem</td><td>Tema 9.2</td><td>21D (tilpasset), D25 8.1</td></tr>
-          <tr><td>T5.3 Renaming fjerner WAR og WAW</td><td>Tema 9.2</td><td>D25 8.1</td></tr>
-          <tr><td>T5.3 Static multi-issue, fordeler og ulemper</td><td>Tema 9.1</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T5.3 Dynamic multi-issue (ut-av-rekkefølge)</td><td>Tema 9.3</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T5.3 Speculation</td><td>Tema 9.4</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T6.1 Lokalitet i tid og i rom</td><td>Tema 9.6</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T6.1 Minnehierarki gir et stort og raskt minne</td><td>Tema 9.6</td><td>Ikke eget spørsmål</td></tr>
-        </tbody>
-      </table>
+      <ul className="t4160-f9-liste">
+        <li><strong>T5.2</strong> Presise unntak i ut-av-rekkefølge-prosessorer. Dekket i tema 9.3 og 9.4. Unntak i 5-stegssamlebåndet står i F8, og F8 og F9 dekker T5.2 samlet.</li>
+        <li><strong>T5.3</strong> Parallellitet i tid og i rom: tema 9.1. Eksamen: 23D oppgave 1 g.</li>
+        <li><strong>T5.3</strong> RAW, WAW og WAR, og avhengighetene som skaper dem: tema 9.2. Eksamen: November 2021 oppgave 1, og D25 oppgave 8.1.</li>
+        <li><strong>T5.3</strong> Renaming fjerner WAR og WAW: tema 9.2. Eksamen: D25 oppgave 8.1.</li>
+        <li><strong>T5.3</strong> Static multi-issue, fordeler og ulemper: tema 9.1. Ikke eget eksamensspørsmål.</li>
+        <li><strong>T5.3</strong> Dynamic multi-issue (ut-av-rekkefølge): tema 9.3. Ikke eget eksamensspørsmål.</li>
+        <li><strong>T5.3</strong> Speculation: tema 9.4. Ikke eget eksamensspørsmål.</li>
+        <li><strong>T6.1</strong> Lokalitet i tid og i rom: tema 9.6. Ikke eget eksamensspørsmål.</li>
+        <li><strong>T6.1</strong> Minnehierarki som gir et stort og raskt minne: tema 9.6. Treff og bom introduseres her.</li>
+        <li><strong>T6.1</strong> Hurtigbuffer, blokker, integrasjon i samlebånd, skriveprinsipper og aksesstid: forelesning 10. Forelesning 11 dekker virtuelt minne, og bruker hurtigbuffer bare for oversettelse (TLB).</li>
+      </ul>
+      <h3>Forenklinger i prosessormodellen</h3>
+      <ul className="t4160-f9-liste">
+        <li>Én ALU og én minneenhet som standard. Superskalar-eksemplet bruker to ALU-er.</li>
+        <li>Fast latens: ALU bruker 1 syklus, og minnet 2. Det finnes ingen hurtigbuffer, så minnet er alltid like raskt.</li>
+        <li>Renaming skjer i dispatch. Slidene har et eget Rename-steg, som er samme arbeid.</li>
+        <li>Enhetene leverer resultatet til ROB. En felles databuss er utelatt.</li>
+        <li>Forgreningen er predikert feil i ett bestemt eksempel. Det finnes ingen prediksjonsenhet, og bare ett avvik per kjøring.</li>
+        <li>Unntaket gjelder én instruksjon per kjøring. Det finnes ingen multiplikator og ingen flyttallsenhet.</li>
+      </ul>
       <p className="t4160-merk">
         Læreboken: kapittel 4.11 og 4.31 for superskalar og ut-av-rekkefølge, og kapittel 5.1 for minnehierarkiet.
         Figurene er laget for dette læremiddelet, og bruker samme rollefarger som F7 og F8.
