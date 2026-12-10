@@ -19,12 +19,13 @@ export function farge(lecKey: string): string {
 }
 
 // Ett eller flere læringsmål i samme boks (når de dekkes av samme undervisning).
-export function LaeringsmalBoks({ mal, lecKey }: { mal: Laeringsmal[]; lecKey?: string }) {
+// `color` og `title` lar andre fag bruke boksen med egen farge og overskrift.
+export function LaeringsmalBoks({ mal, lecKey, color, title = "Læringsmål fra pensumheftet" }: { mal: Laeringsmal[]; lecKey?: string; color?: string; title?: string }) {
   if (!mal || mal.length === 0) return null;
-  const c = lecKey ? farge(lecKey) : "var(--muted)";
+  const c = color ?? (lecKey ? farge(lecKey) : "var(--muted)");
   return (
-    <aside className="lm-boks" style={{ "--lm": c } as React.CSSProperties} aria-label="Læringsmål fra pensumheftet">
-      <div className="lm-label">{MAL_IKON}<span>Læringsmål fra pensumheftet</span></div>
+    <aside className="lm-boks" style={{ "--lm": c } as React.CSSProperties} aria-label={title}>
+      <div className="lm-label">{MAL_IKON}<span>{title}</span></div>
       <ul className="lm-liste">
         {mal.map(m => (
           <li key={m.kode} className="lm-post">
