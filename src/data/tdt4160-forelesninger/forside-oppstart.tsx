@@ -21,16 +21,16 @@ type LectureContent = { themes: Tema[]; Oversikt: () => React.JSX.Element };
 
 // Innholdet som finnes så langt. Forelesninger uten innhold vises som «Kommer senere» på forsiden.
 const CONTENT: Record<string, LectureContent> = {
-  "1": { themes: [TEMA_1, TEMA_2], Oversikt: OversiktF1 },
+  f1: { themes: [TEMA_1, TEMA_2], Oversikt: OversiktF1 },
 };
 
 const READY_LECTURES = COURSE_LECTURES.filter(lecture => lecture.ready);
 
-function lectureHref(no: string) {
-  return FL_BASE + "/f" + no;
+function lectureHref(key: string) {
+  return FL_BASE + "/" + key;
 }
 
-// Forsiden: alle forelesningene i rekkefølge. Bare ferdige forelesninger har lenke.
+// Forsiden: alle forelesningene i semesterplanens rekkefølge. Bare ferdige forelesninger har lenke.
 export function Home() {
   return (
     <div className="fl-home">
@@ -38,13 +38,16 @@ export function Home() {
         <div className="fl-home-eyebrow">TDT4160 · NTNU · høst 2026</div>
         <h1>Datamaskiner</h1>
       </header>
-      <p className="t4160-ingress">Forelesningene følger lysarkene i rekkefølgen de ble holdt. Hvert tema har en kort tekst, figurer og tabeller, og læringsmålene vises øverst.</p>
+      <p className="t4160-ingress">Forelesningene følger semesterplanen. Hvert tema har en kort tekst, figurer og tabeller, og læringsmålene vises øverst.</p>
       <section className="fl-group">
         <h2>Forelesninger</h2>
         <div className="fl-grid">
-          {COURSE_LECTURES.map(lecture => <LectureCard key={lecture.no} lecture={lecture} />)}
+          {COURSE_LECTURES.map(lecture => <LectureCard key={lecture.key} lecture={lecture} />)}
         </div>
       </section>
+      <p className="t4160-merk">
+        Eldre temaoversikt fra databasen finnes fortsatt: <a href="#/fag/tdt4160/tema">Tidligere temaer</a>.
+      </p>
     </div>
   );
 }
@@ -55,26 +58,27 @@ function LectureCard({ lecture }: { lecture: LectureInfo }) {
       <article className="fl-lec is-pending" aria-disabled="true">
         <div className="fl-lec-head">
           <span className="fl-lec-main">
-            <span className="fl-lec-no">F{lecture.no}</span>
+            <span className="fl-lec-no">{lecture.heading}</span>
             <span className="fl-lec-name">{lecture.title}</span>
           </span>
         </div>
+        <p className="t4160-merk">Ikke tilgjengelig ennå</p>
       </article>
     );
   }
-  const themes = CONTENT[lecture.no]?.themes ?? [];
+  const themes = CONTENT[lecture.key]?.themes ?? [];
   return (
     <article className="fl-lec">
       <div className="fl-lec-head">
-        <a className="fl-lec-main" href={lectureHref(lecture.no)}>
-          <span className="fl-lec-no">F{lecture.no}</span>
+        <a className="fl-lec-main" href={lectureHref(lecture.key)}>
+          <span className="fl-lec-no">{lecture.heading}</span>
           <span className="fl-lec-name">{lecture.title}</span>
         </a>
       </div>
       {themes.length > 0 && (
         <ul className="fl-themes">
           {themes.map(tema => (
-            <li key={tema.id}><a href={`${lectureHref(lecture.no)}/${tema.id}`}>{tema.label} {tema.title}</a></li>
+            <li key={tema.id}><a href={`${lectureHref(lecture.key)}/${tema.id}`}>{tema.label} {tema.title}</a></li>
           ))}
         </ul>
       )}
@@ -105,16 +109,15 @@ export function LectureView({ lecKey, theme }: { lecKey: string; theme: number }
 
 function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKey: string; theme: number }) {
   const topicProgress = useLectureTopicProgress(userId, lecKey, PROGRESS_SUBJECT);
-  const lecture = COURSE_LECTURES.find(item => item.no === lecKey);
+  const lecture = COURSE_LECTURES.find(item => item.key === lecKey);
   const content = CONTENT[lecKey];
   const base = lectureHref(lecKey);
   const T = content?.themes ?? [];
   // Adressen bruker tema-ID. Ukjent ID viser oversiktssiden.
   const idx = temaIndex(T, theme);
   const cur = idx >= 0 ? T[idx] : null;
-  const Comp = cur ? cur.C : null;
 
-  const readyIndex = READY_LECTURES.findIndex(item => item.no === lecKey);
+  const readyIndex = READY_LECTURES.findIndex(item => item.key === lecKey);
   const previousLecture = readyIndex > 0 ? READY_LECTURES[readyIndex - 1] : undefined;
   const nextLecture = readyIndex >= 0 && readyIndex + 1 < READY_LECTURES.length ? READY_LECTURES[readyIndex + 1] : undefined;
 
@@ -126,17 +129,18 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
   const nextHref = idx + 1 < T.length ? `${base}/${T[idx + 1].id}` : null;
 
   if (!lecture || !content) return <Home />;
+  const Comp = cur ? cur.C : null;
   const Overview = content.Oversikt;
 
   return (
     <div>
       <div className="themebar">
         <nav className="lecture-nav" aria-label="Bla mellom forelesninger">
-          <LectureStep href={previousLecture && lectureHref(previousLecture.no)} direction="previous" />
-          <h2>Forelesning {lecture.no}: {lecture.title}</h2>
-          <LectureStep href={nextLecture && lectureHref(nextLecture.no)} direction="next" />
+          <LectureStep href={previousLecture && lectureHref(previousLecture.key)} direction="previous" />
+          <h2>{lecture.heading}: {lecture.title}</h2>
+          <LectureStep href={nextLecture && lectureHref(nextLecture.key)} direction="next" />
         </nav>
-        <div className="chips" role="navigation" aria-label={"Temaer i forelesning " + lecture.no}>
+        <div className="chips" role="navigation" aria-label={"Temaer i " + lecture.heading.toLowerCase()}>
           <a href={base} className={"chip" + (idx === -1 ? " on" : "")} aria-current={idx === -1 ? "page" : undefined}>
             Oversikt
           </a>
@@ -177,7 +181,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
               {(LAERINGSMAL_FOR_FORELESNING[lecKey] ?? []).map(mal => {
                 const tema = T.find(item => mal.temaer.includes(item.id));
                 return (
-                  <li key={mal.kode}>
+                  <li key={mal.kode + mal.tekst}>
                     <strong>{mal.kode}</strong> {mal.tekst}
                     {tema && <> · <a href={`${base}/${tema.id}`}>Gå til tema {tema.label}</a></>}
                   </li>
@@ -194,8 +198,8 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
 // Path below the lecture base path, for example "f1/1". The page wrapper gets it from the router.
 export function ForelesningerApp({ path }: { path: string }) {
   const parts = path.split("/").filter(Boolean);
-  const match = /^f(\d+)$/.exec(parts[0] ?? "");
-  if (!match || !CONTENT[match[1]]) return <div className="wrap"><main><Home /></main></div>;
+  const lecture = COURSE_LECTURES.find(item => item.key === parts[0]);
+  if (!lecture || !lecture.ready) return <div className="wrap"><main><Home /></main></div>;
   const theme = parts[1] === undefined ? 0 : (Number(parts[1]) || 0);
-  return <div className="wrap"><main><LectureView key={match[1]} lecKey={match[1]} theme={theme} /></main></div>;
+  return <div className="wrap"><main><LectureView key={lecture.key} lecKey={lecture.key} theme={theme} /></main></div>;
 }

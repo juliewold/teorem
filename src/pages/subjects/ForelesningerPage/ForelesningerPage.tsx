@@ -20,14 +20,15 @@ export const ForelesningerPage = () => {
   const base = isTdt4160 ? TDT4160_BASE : LECTURE_BASE;
   const path = pathname.startsWith(base) ? pathname.slice(base.length) : "";
   const segment = path.split("/")[1];
-  const lectures = isTdt4160 ? TDT4160_LECTURES : COURSE_LECTURES;
-  const lecture = lectures.find(item => item.ready && `f${item.no}` === segment);
-  useRememberLearning(subjectId, lecture?.title);
+  const lectureTitle = isTdt4160
+    ? TDT4160_LECTURES.find(item => item.ready && item.key === segment)?.title
+    : COURSE_LECTURES.find(item => item.ready && `f${item.no}` === segment)?.title;
+  useRememberLearning(subjectId, lectureTitle);
 
   if (isTdt4160) {
     return (
       <div className="page-container">
-        <div className={lecture ? `fl-root fl-lec-${lecture.no}` : "fl-root"}>
+        <div className={segment ? `fl-root fl-lec-${segment}` : "fl-root"}>
           <TDT4160ForelesningerApp path={path} />
         </div>
       </div>
@@ -37,7 +38,7 @@ export const ForelesningerPage = () => {
 
   return (
     <div className="page-container">
-      <div className={lecture ? `fl-root fl-lec-${lecture.no}` : "fl-root"}>
+      <div className={lectureTitle ? `fl-root fl-lec-${segment.slice(1)}` : "fl-root"}>
         <ExamBankProgressProvider><ForelesningerApp path={path} /></ExamBankProgressProvider>
       </div>
     </div>
