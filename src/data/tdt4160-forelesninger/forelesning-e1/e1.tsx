@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Boks, Figur, KunnskapsTag, Svar } from "../shared/innhold";
 import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
 import { bitStil, brikkeStil, ROLLE_FOR } from "../shared/farger";
-import { FigurBitvis, FigurBuss, FigurDekoder, FigurHalvadderer, FigurMux, FigurPort, FigurSopKrets, FigurSubtraksjon } from "./e1-figurer";
+import { FigurBitvis, FigurBuss, FigurDekoder, FigurHalvadderer, FigurMux, FigurPort, FigurSopKrets, FigurSubtraksjon, FigurSramValg } from "./e1-figurer";
 import {
   STREK,
   addisjon,
@@ -350,6 +350,26 @@ function MuxKalkulator() {
   );
 }
 
+// Tallene i de to brikkene er laget til figuren. De er ikke hentet fra eksamen.
+const EKSEMPEL_SRAM1 = [5, 12, 7, 9, 3, 15, 2, 11, 6, 13, 4, 10, 8, 1, 14, 0];
+const EKSEMPEL_SRAM2 = [9, 2, 13, 6, 11, 0, 7, 4, 15, 8, 3, 12, 5, 14, 1, 10];
+
+// Adresse og Les. Trykk på bitene, og følg hvilken brikke som svarer og hvilket halvbyte den bruker.
+function SramKalkulator() {
+  const [bits, setBits] = useState<Bit[]>([0, 0, 1, 1, 0, 0, 1, 1]);
+  const [les, setLes] = useState<Bit[]>([1, 0]);
+  return (
+    <div className="t4160-konverter">
+      <BitRad tittel="Adresse" bits={bits} onChange={setBits} />
+      <div className="t4160-konverter-felt">
+        <Bitvalg tittel="Les[0]" verdi={les[0]} onChange={v => setLes([v, les[1]])} />
+        <Bitvalg tittel="Les[1]" verdi={les[1]} onChange={v => setLes([les[0], v])} />
+      </div>
+      <FigurSramValg bits={bits} les={les} sram1={EKSEMPEL_SRAM1} sram2={EKSEMPEL_SRAM2} />
+    </div>
+  );
+}
+
 // Dekoder med to inngangsbit. Utgangen med nummer lik tallet på inngangen er 1.
 function DekoderKalkulator() {
   const [inn, setInn] = useState<Bit[]>([1, 0]);
@@ -553,6 +573,25 @@ export function TemaPorter() {
       <section>
         <h3>Eksamensoppgaver</h3>
         <EksamenBoks
+          kilde="D22 oppgave 4 og 5: halvadderen (5 + 4 poeng)"
+          sporsmal="Fyll inn sannhetstabellen for kretsen med utgangene C og D, og beskriv hva kretsen gjør."
+          finne={<p>Verdiene av C og D for hver kombinasjon av A og B, og hva kretsen gjør.</p>}
+          paaKortet={["Figuren: NAND-porten i midten gir X = NAND(A, B)", "Figuren: de to NAND-portene til høyre bruker X sammen med A og B. Inverteren etter X gir D."]}
+          kunne={["Gå port for port og skriv verdien ut av hver port", "Kjenne igjen en halvadder"]}
+          steg={
+            <EksamenSteg>
+              <li><strong>X:</strong> X = NAND(A, B). Med A = 1 og B = 1 er X = 0.</li>
+              <li><strong>C:</strong> de to NAND-portene til høyre gir XOR av A og B. C er 1 når A og B er ulike.</li>
+              <li><strong>D:</strong> inverteren etter X gir NOT X, som er AND av A og B.</li>
+              <li>Figuren viser kretsen med A = 1 og B = 1. Her er C = 0 og D = 1.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Løsningsforslaget: C = A XOR B og D = A AND B. Kretsen teller antall 1-bit i A og B, der D er den mest signifikante biten og C den minst signifikante.</p>}
+        />
+        <Figur tekst="Halvadderen med A = 1 og B = 1. Lysene på ledningene viser verdien i hver port.">
+          <FigurHalvadderer a={1} b={1} />
+        </Figur>
+        <EksamenBoks
           kilde="D23 oppgave 1f: porttyper"
           sporsmal="Hvor mange, og hvilke typer, logiske porter trenger man for å bygge en digitalelektrisk datamaskin?"
           finne={<p>Hvor mange porttyper som er nok, og hvordan én type kan gi de andre.</p>}
@@ -720,6 +759,12 @@ export function TemaBusser() {
       </section>
 
       <section>
+        <h3>Adressedekoding: hvilken brikke svarer?</h3>
+        <p>Adressen er 8 bit. Les avgjør hvilken brikke som svarer, og hver brikke bruker sitt halvbyte av adressen. Med Les[0] = 1 svarer SRAM 1, og den bruker bit 3–0. Med Les[1] = 1 svarer SRAM 2, og den bruker bit 7–4.</p>
+        <SramKalkulator />
+      </section>
+
+      <section>
         <h3>Metode</h3>
         <Boks tittel="Multiplekser, dekoder og buss" variant="tips">
           <ol>
@@ -762,19 +807,21 @@ export function TemaBusser() {
           svar={<p>ROM ligger på 0x20 til 0x2F. Hovedproblemet er overlappende adressedekoding, slik at flere enheter kan drive datalinjene samtidig.</p>}
         />
         <EksamenBoks
-          kilde="K24 oppgave 2.1: verdier fra SRAM"
-          sporsmal="Systemet har en CPU med registrene Adresse og Les, og to SRAM-brikker. Brikkene svarer når Enable er 1. Hvilken verdi havner på databussen for hver kombinasjon av Adresse og Les?"
-          finne={<p>Verdien på databussen for hver kombinasjon av Adresse og Les, som desimaltall.</p>}
-          kunne={["En brikke svarer bare når Enable er 1", "Slå opp verdien på riktig adresse i riktig brikke"]}
-          merk={<p>Hvilken brikke som får Enable for hver verdi av Les, står i figuren i oppgaven. Les den av før du slår opp.</p>}
+          kilde="K24 oppgave 2.1: verdier fra SRAM (8 poeng)"
+          sporsmal="CPUen har registrene Adresse og Les. To SRAM-brikker svarer bare når Enable er 1. Fyll inn hvilken verdi som havner på databussen for kombinasjoner av Adresse og Les."
+          finne={<p>Verdien på databussen for kombinasjoner av Adresse og Les, i desimal.</p>}
+          paaKortet={["Figuren i oppgaven: Les[0] og Les[1] går til Enable på SRAM 1 og SRAM 2", "Figuren i oppgaven: adressebitene 3–0 og 7–4 går til hver sin brikke"]}
+          kunne={["Les bestemmer hvilken brikke som svarer", "Hver brikke bruker sitt halvbyte av adressen"]}
+          merk={<p>Tabellene i oppgaven er ikke gjengitt her. Figuren under viser samme mekanisme med egne tall.</p>}
           steg={
             <EksamenSteg>
-              <li><strong>Adresse 0011 i SRAM 1</strong> gir verdien 8. Adresse 0011 i SRAM 2 gir 96.</li>
-              <li><strong>Adresse 0100 i SRAM 1</strong> gir 60. Adresse 0100 i SRAM 2 gir 65.</li>
-              <li><strong>Adresse 1010 i SRAM 1</strong> gir 71. Adresse 1010 i SRAM 2 gir 52.</li>
+              <li><strong>Les = 01:</strong> Les[0] gir SRAM 1. Den bruker de fire minst signifikante bitene. Adresse 00110011 gir adresse 0011 = 3, og verdien er 8.</li>
+              <li><strong>Les = 10:</strong> Les[1] gir SRAM 2. Den bruker de fire mest signifikante bitene. Adresse 00110011 gir adresse 0011 = 3, og verdien er 96.</li>
+              <li><strong>Les = 10, adresse 01001100:</strong> de fire mest signifikante bitene er 0100 = 4, og verdien i SRAM 2 er 65.</li>
+              <li><strong>Les = 01, adresse 10011010:</strong> de fire minst signifikante bitene er 1010 = 10, og verdien i SRAM 1 er 71.</li>
             </EksamenSteg>
           }
-          svar={<p>Verdiene er tallene i tabellene på riktig adresse, for den brikken som er valgt med Les.</p>}
+          svar={<p>Løsningsforslaget: 8, 96, 65 og 71 for de fire eksemplene. For andre kombinasjoner brukes samme regel: Les velger brikke, og halvbyte velger rad.</p>}
         />
       </section>
 
