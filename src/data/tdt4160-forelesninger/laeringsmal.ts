@@ -47,6 +47,13 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T3.2", tekst: "Studenten skal kunne oversette mellom boolske uttrykk på sum-av-produkt form og sannhetstabeller.", temaer: [3] },
     { kode: "T3.2", tekst: "Studenten skal kjenne til konseptet buss og notasjonen for adressering av enkeltlinjer i busser.", temaer: [4] },
   ],
+  // Forelesning 4 dekker alle fire punktene i T3.1 (enkeltsykelprosessor). Eksamensutvidelser står i temaene, men er ikke egne mål.
+  f4: [
+    { kode: "T3.1", tekst: "Studenten skal kunne forklare begrepene datasti og kontrollenhet.", temaer: [1, 2, 3] },
+    { kode: "T3.1", tekst: "Studenten skal kunne forklare mikroarkitekturen til enkeltsykelprosessoren (kunne gjengi og forklare figur 4.21).", temaer: [2] },
+    { kode: "T3.1", tekst: "Studenten skal kunne sette opp rett kontrollord for en instruksjon, inkludert korrekt bruk av «don’t care».", temaer: [3, 4] },
+    { kode: "T3.1", tekst: "Studenten skal kunne identifisere instruksjonstype fra et kontrollord.", temaer: [3, 4] },
+  ],
   // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
   f3: [
     { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },
