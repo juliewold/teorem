@@ -359,7 +359,7 @@ export function TemaBinaer() {
             <tr>
               <td>Heksadesimal, to's komplement og fortegnsutvidelse</td>
               <td><KunnskapsTag type="maa" /></td>
-              <td>Repetisjon fra forelesning 2. Der står metoden.</td>
+              <td>Repetisjon. Metoden står under «Repetisjon: heks og to’s komplement».</td>
             </tr>
           </tbody>
         </table>
@@ -376,6 +376,11 @@ export function TemaBinaer() {
 
         <h4>Fortegnsoverflyt</h4>
         <p>Med to's komplement og 4 bit er området −8 til 7. Summen 7 + 1 = 8 får ikke plass, og bitmønsteret 1000 tolkes som −8. To positive tall kan altså gi et negativt svar, og det samme skjer med to negative tall som gir et positivt svar. Når fortegnene er ulike, kan det ikke bli fortegnsoverflyt.</p>
+
+        <h4>Repetisjon: heks og to’s komplement</h4>
+        <p>Hvert heksasiffer tilsvarer fire bit. 0xF9 er 1111 1001, altså 249. Grupper bitene i fire fra høyre for å gå den andre veien.</p>
+        <p>Med to’s komplement er den mest signifikante biten fortegnsbiten. 1101 i 4 bit er −8 + 4 + 1 = −3. For å finne −5 i 8 bit: 5 er 0000 0101. Inverter til 1111 1010, og legg til 1. Da får du 1111 1011.</p>
+        <p>Fortegnsutvidelse: kopier fortegnsbiten til de nye bitene til venstre. 1111 1011 (−5 i 8 bit) blir 1111 1111 1011 i 12 bit. Verdien endrer seg ikke.</p>
       </section>
 
       <section>
@@ -392,6 +397,14 @@ export function TemaBinaer() {
             <li>Start til høyre. Legg sammen de to bitene og bærtallet fra posisjonen til høyre. Skriv sifferet, og gi bærtall videre hvis summen er 2 eller mer.</li>
             <li>Bærtallet ut av den venstre biten er ufortegnet overflyt.</li>
             <li>Med fortegn: sjekk fortegnsbitene. Har tallene samme fortegn, men svaret har motsatt fortegn, er det fortegnsoverflyt.</li>
+          </ol>
+        </Boks>
+        <Boks tittel="Repetisjon: heks og to’s komplement" variant="tips">
+          <ol>
+            <li>Heks til binær: skriv hvert siffer som fire bit.</li>
+            <li>To’s komplement til desimal: er den mest signifikante biten 0, er tallet vanlig binært. Er den 1, tolker du bitene uten fortegn og trekker fra 2<sup>n</sup>. For 1111 1011: 251 − 256 = −5.</li>
+            <li>Negativt tall til to’s komplement: skriv tallet positivt i binær, inverter bitene, og legg til 1.</li>
+            <li>Fortegnsutvidelse: kopier fortegnsbiten til venstre.</li>
           </ol>
         </Boks>
       </section>
@@ -411,6 +424,12 @@ export function TemaBinaer() {
 
       <section>
         <h3>Prøv selv</h3>
+        <Svar sporsmal="Hva er 0x2A i binær og desimalt?">
+          <p>0x2A er 0010 1010, altså <strong>42</strong>.</p>
+        </Svar>
+        <Svar sporsmal="Hva er 1101 i 4 bit med to’s komplement, og hva er −3 i 8 bit?">
+          <p>1101 er −8 + 4 + 1 = <strong>−3</strong>. −3 i 8 bit er 0000 0011 invertert til 1111 1100, pluss 1, altså <strong>1111 1101</strong>.</p>
+        </Svar>
         <Svar sporsmal="Hva er 0101 + 0110 uten fortegn, og er det bærtall ut?">
           <p>1011, altså 11. Det er ingen bærtall ut, men med fortegn er det fortegnsoverflyt, for 5 + 6 = 11 får ikke plass i området −8 til 7.</p>
         </Svar>
@@ -506,7 +525,7 @@ export function TemaPorter() {
               <li>AND(A, B) = NOT(NAND(A, B))</li>
               <li>OR(A, B) = NAND(NOT A, NOT B)</li>
             </ul>
-            <p>Dette er utledet fra sannhetstabellene, ikke hentet fra sensorveiledningen.</p>
+            <p>Sensorveiledningen for D23 gir samme svar: én type, NOR eller NAND. Under er utledningen av de andre portene fra sannhetstabellene.</p>
           </Svar>
         </Boks>
         <Boks tittel="D22, oppgave 4 og 5: kombinatorisk krets" variant="eksamen">
@@ -608,6 +627,9 @@ export function TemaBoolsk() {
             <li>For hver rad leser du verdien på utgangene som et tall.</li>
             <li>Se om tallene følger et kjent regnestykke, og si funksjonen med ord.</li>
           </ol>
+          <Svar sporsmal="Vis forslag til svar">
+            <p>Kretsen er en 2-bit ganger 2-bit multiplikator. Med A = A1A0 og B = B1B0 gir C3C2C1C0 produktet A · B, altså 0 til 9 i fire bit. Sensorveiledningen beskriver kretsen på samme måte.</p>
+          </Svar>
         </Boks>
       </section>
 
@@ -725,8 +747,8 @@ export function TemaBusser() {
         </Boks>
         <Boks tittel="K24, oppgave 2.1: adressedekoding med Les-signal" variant="eksamen">
           <p>
-            Oppgaven gir en CPU med registrene Adresse og Les og to SRAM-brikker. Du skal finne hvilken verdi som havner på databussen.
-            Tabellene er ikke med i tekstutdraget vi har lest. Metoden er å dekode adressen, og sjekke om Enable er 1 for den brikken som adressen tilhører.
+            Oppgaven gir en CPU med registrene Adresse og Les og to SRAM-brikker, med tabeller over minneinnholdet. Du fyller ut tabellen med verdien som havner på databussen, som desimaltall.
+            Figuren, som viser hvordan Adresse og Les styrer Enable på brikkene, er ikke med i tekstutdraget vi har lest. Les den før du svarer. En brikke svarer bare når Enable er 1.
           </p>
         </Boks>
       </section>
