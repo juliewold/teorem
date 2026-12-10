@@ -187,7 +187,7 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
 Alle eksamensoppgaver bruker samme fire deler i denne rekkefølgen:
 
 1. **Oppgave.** Kilde og oppgavenummer, oppgaveteksten og poengsum. Teksten er omskrevet med egne ord, og
-   merket «Omskrevet». Under teksten står tre lister, hver med sin tittel:
+   merket «Parafrasert eksamensoppgave». Under teksten står tre lister, hver med sin tittel:
    - **Oppgaven gir:** verdiene og opplysningene som står i oppgaven.
    - **Referansekortet:** det du må finne på kortet, med en knapp som åpner kortet der du står.
    - **Må kunne selv:** det som ikke står noe sted, for eksempel potenser av 2 eller hvordan en flanke virker.
@@ -275,6 +275,10 @@ henvisninger til kortet mot PDF-en, også hvilke kolonner og formater som finnes
 - Sensorveiledningens verdier og forklaringer skilles fra vår egen forklaring. Skriv «følger løsningsforslaget»
   der løsningen står i kilden, og skriv det eksplisitt når forklaringen er vår egen.
 - Avklar publiseringsrettigheter før eksamenstekst legges ut. Oppgavene skrives om med egne ord.
+- Merking: eksamensoppgaver merkes «Parafrasert eksamensoppgave». Oppgaver som vi har laget selv, merkes
+  «Egenutviklet», for eksempel under «Prøv selv: egenutviklede spørsmål». Illustrasjoner merkes «Illustrasjon, ikke eksamensoppgave».
+- Kvalitetssjekk før merge: sammenlign hvert kort med PDF-en for oppgavenummer, poeng, tall, figurer og løsningssteg.
+  Figurer kontrolleres mot bildet i PDF-en. Avvik mellom løsningsforslag og lærebok skrives ut i kortet.
 
 ## Kildekontroll av lysark og eksamensfigurer
 
@@ -290,6 +294,18 @@ henvisninger til kortet mot PDF-en, også hvilke kolonner og formater som finnes
 - Lagre renderte bilder og midlertidige filer utenfor Git-repoet. Ikke commit dem.
 - Beskriv kilden med generelle ord. Ikke skriv lokale stier, mappenavn eller
   nedlastingsdetaljer i repoet.
+
+## Krav til kommende forelesninger
+
+Alle kommende TDT4160-forelesninger skal oppfylle dette. Detaljene står i avsnittene referert under.
+
+- **Profesjonelt kursspråk** egnet for et kommersielt kurs: korte, presise setninger på bokmål. Se «Språk».
+- **Mange pedagogiske illustrasjoner** i Algdat-paletten, med rollefarger og figurer der studenten trenger dem. Se «Visuell standard».
+- **Figurer integrert direkte i undervisningen**, ved steget de forklarer, og ikke samlet i egen blokk. Se «Figurer integrert i undervisningen».
+- **Minst mulig tekst** uten tap av nødvendig faginnhold. Figurer erstatter tekst og tekstlister der det går. Dypere stoff flyttes til `<details>`. Se «Tekst og forklaringer».
+- **Tydelig struktur for eksamensoppgaver**: oppgave, hva som skal finnes, løsningsmetode og ferdig eksamenssvar, i samme rekkefølge som i «Eksamenskort».
+- **Konkrete henvisninger til referansearket**: hvilken del av kortet det gjelder, for eksempel bit-diagrammet for I-format eller registertabellen. Se «Referansearket».
+- **Kvalitetssikring mot originale eksamensoppgaver og løsningsforslag**: oppgavenummer, poeng, tall og løsningssteg kontrolleres mot PDF-en før kortet skrives. Se «Eksamensoppgaver».
 
 ## Språk
 
