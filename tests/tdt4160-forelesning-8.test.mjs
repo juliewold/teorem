@@ -342,7 +342,8 @@ test("avhengighetens farlighet: avstand 1 og 2 er fare uten håndtering, avstand
 test("bok 4.8-eksemplet: sub, and, or, add og sw har riktige avhengigheter, og videresending gir ingen feil", () => {
   const spor = kjør(BOK_PROGRAM, BOK_START);
   const av = avhengigheter(spor.dyn).map(a => `${a.fra + 1}->${a.til + 1}:x${a.reg}`);
-  assert.deepEqual(av, ["1->2:x2", "1->3:x2", "1->4:x2", "1->4:x2", "1->5:x2"]);
+  assert.deepEqual(av, ["1->2:x2", "1->3:x2", "1->4:x2", "1->5:x2"]);
+  assert.equal(avhengigheter(spor.dyn).find(a => a.til === 3).operander, 2, "add x2, x2 har to operander");
   const sim = simuler(spor, { modus: "videresending", lesing: "ID" });
   assert.equal(sim.feilKilder, 0);
   assert.equal(sim.endeligeVerdier[2], -20);
@@ -368,4 +369,11 @@ test("kontrollfare: utfall styrer hvilken vei programmet går, og prediksjon ikk
   const ikkeTatt = kjør(KONTROLL_PROGRAM, { regs: { 1: 0 } });
   assert.deepEqual(ikkeTatt.dyn.map(d => d.adresse), ["A", "B", "C", "H"]);
   assert.equal(simuler(ikkeTatt, { modus: "videresending", lesing: "ID", prediksjon: "ikke-tatt" }).flush, 0);
+});
+
+test("avhengigheter: add x3, x1, x1 gir én avhengighet med to operander", () => {
+  const av = avhengigheter(kjør(K25_PROGRAM, {}).dyn);
+  const til4 = av.filter(a => a.til === 3 && a.fra === 0);
+  assert.equal(til4.length, 1);
+  assert.equal(til4[0].operander, 2);
 });

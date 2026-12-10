@@ -67,7 +67,7 @@ export function SimDatafarer() {
                 <tr key={n}>
                   <td>I{a.fra + 1}{a.lastBruk ? " (lw)" : ""}</td>
                   <td>I{a.til + 1}</td>
-                  <td><code>x{a.reg}</code></td>
+                  <td><code>x{a.reg}</code>{a.operander === 2 ? " (begge operander)" : ""}</td>
                   <td>{a.avstand}</td>
                   <td>{a.lastBruk ? "load-use" : "dataavhengighet"}</td>
                   <td>{a.avstand <= 2 ? <strong>Ja</strong> : "Nei"}</td>

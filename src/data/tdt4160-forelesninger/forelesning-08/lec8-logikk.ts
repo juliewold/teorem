@@ -412,14 +412,21 @@ export function idealSykler(n: number): number {
 }
 
 // Dynamiske avhengigheter i sporet. Par med produsent, konsument og register.
-export type Avhengighet = { fra: number; til: number; reg: number; avstand: number; lastBruk: boolean };
+// En avhengighet er ett par produsent og konsument for ett register. Bruker konsumenten registeret i begge
+// operandene (for eksempel add x3, x1, x1), teller operander-feltet to, men avhengigheten listes én gang.
+export type Avhengighet = { fra: number; til: number; reg: number; avstand: number; lastBruk: boolean; operander: number };
 export function avhengigheter(dyn: Dyn[]): Avhengighet[] {
   const ut: Avhengighet[] = [];
   for (let k = 0; k < dyn.length; k++) {
     for (const r of kilder(dyn[k])) {
       const j = sisteSkriver(dyn, k, r);
       if (j < 0) continue;
-      ut.push({ fra: j, til: k, reg: r, avstand: k - j, lastBruk: dyn[j].op === "lw" });
+      const finnes = ut.find(a => a.fra === j && a.til === k && a.reg === r);
+      if (finnes) {
+        finnes.operander++;
+        continue;
+      }
+      ut.push({ fra: j, til: k, reg: r, avstand: k - j, lastBruk: dyn[j].op === "lw", operander: 1 });
     }
   }
   return ut;
