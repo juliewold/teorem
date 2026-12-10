@@ -4,8 +4,6 @@
 // `delvis` markerer at målet bare er delvis dekket i denne forelesningen, og hvor resten står.
 export type Laeringsmal = { kode: string; tekst: string; temaer: number[]; delvis?: string };
 
-const DELVIS_E1 = "Delvis i F2. T2.2 er også oppført i E1 i læringsutbyttedokumentet.";
-
 export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
   f1: [
     { kode: "T1.1", tekst: "Studenten kjenner til de 7 datamaskintypene og deres viktigste egenskaper.", temaer: [1] },
@@ -31,11 +29,23 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T2.1", tekst: "Studenten kan oversette fra assemblyinstruksjoner til maskinkode (og omvendt).", temaer: [3], delvis: "Delvis i F2. Fullføres i F3." },
     { kode: "T2.1", tekst: "Studenten kjenner til instruksjonsformatene i RISC-V og kan forklare hvorfor de er definert slik de er.", temaer: [3], delvis: "Delvis i F2. Fullføres i F3." },
     { kode: "T2.1", tekst: "Studenten forstår hvordan instruksjoner lagres i minnet og hvordan dette utnyttes til å implementere kontrollflyt.", temaer: [3], delvis: "Delvis i F2. Fullføres i F3." },
-    { kode: "T2.2", tekst: "Studenten skal kunne representere heltall som binære tall (grunntall 2) og heksadesimale tall (grunntall 16) samt kunne oversette mellom disse og tall i det desimale systemet (grunntall 10).", temaer: [4], delvis: DELVIS_E1 },
-    { kode: "T2.2", tekst: "Studenten skal kunne representere negative heltall på 2’s komplement form samt kunne oversette mellom dette formatet og tall i det desimale systemet.", temaer: [4], delvis: DELVIS_E1 },
-    { kode: "T2.2", tekst: "Studenten skal forstå hvorfor fortegnsutvidelse av et tall på 2’s komplement form beholder samme tallverdi.", temaer: [4], delvis: DELVIS_E1 },
-    { kode: "T2.2", tekst: "Studenten vite hva overflyt er og forstå når det oppstår.", temaer: [4], delvis: DELVIS_E1 },
-    { kode: "T2.2", tekst: "Studenten skal kunne utføre logiske operasjoner på binære tall, inkludert bitvis AND og OR samt logisk og aritmetisk bitskifting.", temaer: [4], delvis: DELVIS_E1 },
+    { kode: "T2.2", tekst: "Studenten skal kunne representere heltall som binære tall (grunntall 2) og heksadesimale tall (grunntall 16) samt kunne oversette mellom disse og tall i det desimale systemet (grunntall 10).", temaer: [4] },
+    { kode: "T2.2", tekst: "Studenten skal kunne representere negative heltall på 2’s komplement form samt kunne oversette mellom dette formatet og tall i det desimale systemet.", temaer: [4] },
+    { kode: "T2.2", tekst: "Studenten skal forstå hvorfor fortegnsutvidelse av et tall på 2’s komplement form beholder samme tallverdi.", temaer: [4] },
+    { kode: "T2.2", tekst: "Studenten vite hva overflyt er og forstå når det oppstår.", temaer: [4] },
+    { kode: "T2.2", tekst: "Studenten skal kunne utføre logiske operasjoner på binære tall, inkludert bitvis AND og OR samt logisk og aritmetisk bitskifting.", temaer: [4], delvis: "Delvis i F2: skift, og AND for maskering. Bitvis AND og OR i alle bit står i E1." },
+  ],
+  // Ekstraforelesning 1 repeterer T2.2 fra forelesning 2 og tar bitvis AND og OR. Den dekker også T3.2.
+  e1: [
+    { kode: "T2.2", tekst: "Studenten skal kunne representere heltall som binære tall (grunntall 2) og heksadesimale tall (grunntall 16) samt kunne oversette mellom disse og tall i det desimale systemet (grunntall 10).", temaer: [1], delvis: "Repetisjon fra F2." },
+    { kode: "T2.2", tekst: "Studenten skal kunne representere negative heltall på 2’s komplement form samt kunne oversette mellom dette formatet og tall i det desimale systemet.", temaer: [1], delvis: "Repetisjon fra F2." },
+    { kode: "T2.2", tekst: "Studenten skal forstå hvorfor fortegnsutvidelse av et tall på 2’s komplement form beholder samme tallverdi.", temaer: [1], delvis: "Repetisjon fra F2." },
+    { kode: "T2.2", tekst: "Studenten vite hva overflyt er og forstå når det oppstår.", temaer: [1], delvis: "Også i F2. Her brukes overflyt i binær addisjon." },
+    { kode: "T2.2", tekst: "Studenten skal kunne utføre logiske operasjoner på binære tall, inkludert bitvis AND og OR samt logisk og aritmetisk bitskifting.", temaer: [2], delvis: "Bitvis AND og OR er i tema 2. Skift står i F2." },
+    { kode: "T3.2", tekst: "Studenten skal kjenne til de logiske portene AND, OR, og inverter og deres symboler samt kunne beskrive oppførselen deres med sannhetstabeller.", temaer: [2] },
+    { kode: "T3.2", tekst: "Studenten skal kjenne til symbolene og kunne gjengi sannhetstabellene for kombinerte logiske porter (NAND og NOR) og mer avanserte kretser (multiplekser og dekoder).", temaer: [2, 4] },
+    { kode: "T3.2", tekst: "Studenten skal kunne oversette mellom boolske uttrykk på sum-av-produkt form og sannhetstabeller.", temaer: [3] },
+    { kode: "T3.2", tekst: "Studenten skal kjenne til konseptet buss og notasjonen for adressering av enkeltlinjer i busser.", temaer: [4] },
   ],
 };
 

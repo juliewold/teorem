@@ -1,12 +1,12 @@
 // Forelesningene i TDT4160 i rekkefølgen i semesterplanen. `key` er adressen (…/f1, …/e1).
 // Titlene er de som står på lysarkene der de finnes. F11–F13 har ikke lysark ennå, og titlene for dem er foreløpige.
-// `ready` er satt når innholdet er bygget og kontrollert. F1 og F2 er ferdige.
+// `ready` er satt når innholdet er bygget og kontrollert. F1, F2 og E1 er ferdige.
 export type LectureInfo = { key: string; heading: string; title: string; ready: boolean };
 
 const ENTRIES: Array<Omit<LectureInfo, "ready"> & { ready?: boolean }> = [
   { key: "f1", heading: "Forelesning 1", title: "Introduksjon og ytelse", ready: true },
   { key: "f2", heading: "Forelesning 2", title: "Ytelse og instruksjoner 1", ready: true },
-  { key: "e1", heading: "Ekstraforelesning 1", title: "Kombinatorisk logikk" },
+  { key: "e1", heading: "Ekstraforelesning 1", title: "Kombinatorisk logikk", ready: true },
   { key: "f3", heading: "Forelesning 3", title: "Instruksjoner 2" },
   { key: "f4", heading: "Forelesning 4", title: "Enkeltsykelprosessor" },
   { key: "e2", heading: "Ekstraforelesning 2", title: "Sekvensiell logikk" },
