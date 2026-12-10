@@ -15,7 +15,7 @@ const ENTRIES: Array<Omit<LectureInfo, "ready"> & { ready?: boolean }> = [
   { key: "f7", heading: "Forelesning 7", title: "Samlebåndsprosessorer", ready: true },
   { key: "f8", heading: "Forelesning 8", title: "Datafarer, kontrollfarer, og avbrudd", ready: true },
   { key: "f9", heading: "Forelesning 9", title: "Høytytelsesprosessorer og minnehierarki", ready: true },
-  { key: "f10", heading: "Forelesning 10", title: "Minneteknologi og bedre hurtigbuffer" },
+  { key: "f10", heading: "Forelesning 10", title: "Minneteknologi og bedre hurtigbuffer", ready: true },
   { key: "f11", heading: "Forelesning 11", title: "Virtuelt minne" },
   { key: "f12", heading: "Forelesning 12", title: "Parallelle datamaskiner" },
   { key: "f13", heading: "Forelesning 13", title: "Akseleratorer" },
