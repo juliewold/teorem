@@ -1,51 +1,10 @@
 import { type ReactNode } from "react";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { SUB_MERKNAD } from "../forelesning-03/riscv";
+import { EksamenBoks } from "../shared/eksamen";
 
-// Eksamensoppgavene i forelesning 4. Kildene er oppgitt ved hver oppgave (eksamen, oppgavenummer og poeng).
-// Spørsmålene er omskrevet med egne ord, fordi publiseringsrettighetene til eksamensteksten ikke er avklart.
-// Løsningene er de som står i sensorveiledningene. Hver oppgave deler opp informasjonen i tre: hva som er gitt i oppgaven,
-// hva som står på referansekortet, og hva du må kunne selv.
-
-function Kategori({ type, liste }: { type: "gitt" | "ref" | "kunne"; liste: string[] }) {
-  if (liste.length === 0) return null;
-  const etikett = type === "gitt" ? "Gitt" : type === "ref" ? "Referansekortet" : "Må kunne";
-  return (
-    <span className={`t4160-kat t4160-kat-${type}`}>
-      <span className="t4160-kat-navn">{etikett}:</span> {liste.join(" · ")}
-    </span>
-  );
-}
-
-function EksamenBoks({ kilde, sporsmal, gitt = [], ref = [], kunne = [], steg, svar }: {
-  kilde: string;
-  sporsmal: string | string[];
-  gitt?: string[];
-  ref?: string[];
-  kunne?: string[];
-  steg: ReactNode;
-  svar: ReactNode;
-}) {
-  const deler = Array.isArray(sporsmal) ? sporsmal : [sporsmal];
-  return (
-    <section className="t4160-eksamen" aria-label={kilde}>
-      <header className="t4160-eksamen-hode">
-        <span className="t4160-eksamen-kilde">{kilde}</span>
-        {deler.map((s, n) => <p key={n} className="t4160-eksamen-sporsmal">{s}</p>)}
-      </header>
-      <div className="t4160-kat-rad">
-        <Kategori type="gitt" liste={gitt} />
-        <Kategori type="ref" liste={ref} />
-        <Kategori type="kunne" liste={kunne} />
-      </div>
-      <div className="t4160-eksamen-steg">{steg}</div>
-      <details className="t4160-svar t4160-svar-eksamen">
-        <summary>Forslag til svar</summary>
-        <div className="t4160-svar-innhold">{svar}</div>
-      </details>
-    </section>
-  );
-}
+// Eksamensoppgavene i forelesning 4. Oppgavene er omskrevet, og kilden (eksamen og oppgavenummer) står i hver boks.
+// Hver oppgave følger det felles eksamenskortet: oppgave, hva som skal finnes, løsning og svar.
 
 // Kontrollsignalene som en rad med brikker. 1 og 0 har samme stil som i kontrolltabellen, og X er «don't care».
 function Signaler({ rader }: { rader: Array<[string, string]> }) {
@@ -75,7 +34,8 @@ export function EksamenK26Sw() {
         "Forklar hvordan signalene fra 2.1 gjør at sw utføres riktig.",
       ]}
       gitt={["Prosessoren vist over i oppgaven", "ALUOp0 er det minst signifikante bitet i ALUOp-signalet"]}
-      ref={["S-format: sw rs2, imm(rs1)"]}
+      finne={<p>Verdiene for de åtte kontrollsignalene for sw x4, 32(x7).</p>}
+      paaKortet={["Instruksjonslisten: sw er format S, med rs2, imm(rs1)", "Bit-diagrammet for S-format: imm delt i bit 31–25 og 11–7, rs1 på bit 19–15, rs2 på bit 24–20"]}
       kunne={["sw skriver til minnet og ikke til registerfila", "X der signalet ikke brukes"]}
       steg={
         <Steg>
@@ -89,7 +49,7 @@ export function EksamenK26Sw() {
       svar={
         <>
           <Signaler rader={[["RegWrite", "0"], ["ALUSrc", "1"], ["PCSrc", "0"], ["MemWrite", "1"], ["MemRead", "0"], ["MemtoReg", "X"], ["ALUOp0", "0"], ["ALUOp1", "0"]]} />
-          <p>Verdiene er de sensorveiledningen oppgir. Forklaringen under er vår egen: verdien i x7 kommer fra Read data 1, og verdien som skal skrives (x4) kommer fra Read data 2.</p>
+          <p>Verdiene følger løsningsforslaget. Verdien i x7 kommer fra Read data 1, og verdien som skal skrives (x4) kommer fra Read data 2.</p>
         </>
       }
     />
@@ -101,6 +61,7 @@ export function EksamenK26Identifiser() {
     <EksamenBoks
       kilde="K26 oppgave 2.3 (4 p)"
       sporsmal="Gitt kontrollsignalene RegWrite 1, ALUSrc 0, PCSrc 0, MemWrite 0, MemRead 0, MemtoReg 0 og ALUOp 10: hva gjør prosessoren, og hvilken instruksjon er det?"
+      finne={<p>Hva prosessoren gjør, og om instruksjonen kan identifiseres fra signalene alene.</p>}
       kunne={["ALUOp = 10 betyr R-type", "Kontrollordet alene gir ikke den nøyaktige instruksjonen"]}
       steg={
         <Steg>
@@ -122,14 +83,15 @@ export function EksamenK26Identifiser() {
 export function EksamenK25Kontroll() {
   return (
     <EksamenBoks
-      kilde="K25 oppgave 2.1–2.6 (3 p + 5 p + 3 p + 5 p + 2,5 p + 5,5 p)"
+      kilde="K25 oppgave 2.1, 2.3 og 2.5 (kontrollsignaler; 3 p, 3 p og 2,5 p)"
       sporsmal={[
         "Hvilke kontrollsignalverdier trengs for sub x3, x1, x2?",
         "Hvilke kontrollsignalverdier trengs for lw x3, 16(x1)?",
         "Hvilke kontrollsignalverdier trengs for beq x1, x2, 1024?",
       ]}
       gitt={["Prosessoren vist over i oppgaven", "Oppgaven bruker don’t care (X) der det er mulig"]}
-      ref={["Formatene R, I, S og SB (B-type), med bitfelt"]}
+      finne={<p>Verdiene for kontrollsignalene for hver av de tre instruksjonene.</p>}
+      paaKortet={["Instruksjonslisten: sub er R-type, lw er I-type, beq er SB-type (B-type)", "Bit-diagrammene for R, I og SB i referansekortet"]}
       kunne={["Hvilke signaler som er 1 for R, I og B", "Hvordan Zero og Branch gir PCSrc"]}
       steg={
         <Steg>
@@ -161,6 +123,7 @@ export function EksamenD24Kontroll() {
         "Hvilke kontrollsignalverdier trengs for add x1, x2, x3?",
         "Hvilke kontrollsignalverdier trengs for sw x7, 8(x6)?",
       ]}
+      finne={<p>Verdiene for kontrollsignalene for add x1, x2, x3 og sw x7, 8(x6).</p>}
       gitt={["Figuren over", "Et utdrag fra ALU control-tabellen"]}
       kunne={["ALUOp for R-type og for sw", "Når MemtoReg er X"]}
       steg={
@@ -185,6 +148,7 @@ export function EksamenD24Pc() {
     <EksamenBoks
       kilde="D24 oppgave 2.3 (8 p)"
       sporsmal="Forklar rollen til PC, ALU, begge adderene og PCSrc når beq x4, x5, -16 utføres. Gjør nødvendige antagelser."
+      finne={<p>Hva hver del av datastien gjør for beq x4, x5, -16, og hvilke to adresser PC kan få.</p>}
       kunne={["PC + 4 og PC + imm (hopp-adderen)", "Zero og AND-porten til PCSrc"]}
       steg={
         <Steg>
@@ -195,7 +159,7 @@ export function EksamenD24Pc() {
           <li><strong>PCSrc:</strong> Branch og Zero går til en AND-port. Utgangen går til PCSrc.</li>
         </Steg>
       }
-      svar={<p>Dette svaret samsvarer med sensorveiledningen: PC + 4 og PC − 16 er de to mulige neste adressene, og PCSrc velger mellom dem.</p>}
+      svar={<p>Sensorveiledningen forventer de to adressene PC + 4 og PC − 16, og at PCSrc velger mellom dem.</p>}
     />
   );
 }
@@ -210,6 +174,7 @@ export function EksamenD25Utvidelse() {
         "Hvilke kontrollsignalverdier trengs for slt?",
         "Hvilke kontrollsignalverdier trengs for sb?",
       ]}
+      finne={<p>Kontrollsignalverdiene for slt og for sb.</p>}
       gitt={["Prosessoren i figuren i oppgaven"]}
       kunne={["slt er R-type, og sb er S-type", "Kontrollordet for en ny instruksjon utledes fra typen"]}
       steg={
@@ -223,7 +188,7 @@ export function EksamenD25Utvidelse() {
         <>
           <Signaler rader={[["RegWrite", "1"], ["ALUSrc", "0"], ["PCSrc", "0"], ["MemWrite", "0"], ["MemRead", "0"], ["MemtoReg", "0"]]} />
           <Signaler rader={[["RegWrite", "0"], ["ALUSrc", "1"], ["PCSrc", "0"], ["MemWrite", "1"], ["MemRead", "0"], ["MemtoReg", "X"]]} />
-          <p>Sensorveiledningen oppgir disse verdiene. slt har samme kontrollord som add, og sb har samme kontrollord som sw. Forklaringen under er vår egen: det som er nytt er operasjonen i ALUen (slt) og at minnet må skrive én byte i stedet for ett ord.</p>
+          <p>Verdiene følger løsningsforslaget. slt er R-type: begge registerverdiene går til ALUen (ALUSrc = 0), og resultatet sendes til registerfila (MemtoReg = 0, RegWrite = 1). sb er S-type: ALUen regner ut adressen (ALUSrc = 1), og minnet skrives (MemWrite = 1, MemRead = 0).</p>
         </>
       }
     />
@@ -237,6 +202,7 @@ export function EksamenD24Utvid() {
     <EksamenBoks
       kilde="D24 oppgave 2.4 (7 p)"
       sporsmal="Hvordan kan ALUen utvides med multiplikasjon i en enkeltsykelprosessor, og hva må ellers endres i arkitekturen? Begrunn svaret."
+      finne={<p>Hvordan ALUen kan utvides, og hva som må endres ellers i arkitekturen.</p>}
       kunne={["Multiplikasjon av to 32-bit tall gir 64 bit", "En enkeltsykelprosessor må gjøre alt på én klokkesyklus"]}
       steg={
         <Steg>

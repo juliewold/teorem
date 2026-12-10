@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ledningFarge, ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger";
 
-// Egne figurer for forelesning 2. De viser ideene fra lysarkene, men er tegnet på nytt og kopierer ikke lysarkene.
+// Figurer for forelesning 2.
 // Farger er Algdat-rollene fra F3 og F4. Tekst på pastellbakgrunn bruker tekstfargen for rollen, så figurene er lesbare i mørk modus.
 
 const INK = "var(--fg)";
@@ -59,7 +59,7 @@ export function FigurIronLaw() {
 // En klokke som veksler mellom 0 og 1. Klokkeperioden er tiden mellom to like punkter.
 export function FigurKlokke() {
   return (
-    <Figure label="Firkantsignal for klokken. Klokkeperioden er tiden mellom to stigende kanter." width={560} height={150}>
+    <Figure label="Firkantsignal for klokken. Klokkeperioden er tiden mellom to stigende kanter." width={560} height={165}>
       <path d="M20 110 L20 50 L120 50 L120 110 L220 110 L220 50 L320 50 L320 110 L420 110 L420 50 L520 50 L520 110 L540 110"
         fill="none" stroke={ledningFarge(true, ROLLE_FOR.tilstand)} strokeWidth={2.6} />
       <line x1={120} y1={24} x2={120} y2={120} stroke={MUTED} strokeDasharray="4 4" />
@@ -82,7 +82,7 @@ export function FigurEnergi() {
       <line x1={40} y1={180} x2={540} y2={180} stroke={MUTED} strokeWidth={1.4} />
       <line x1={40} y1={20} x2={40} y2={180} stroke={MUTED} strokeWidth={1.4} />
       <text x={20} y={22} style={{ fill: MUTED }} fontSize={12}>W</text>
-      <text x={530} y={198} style={{ fill: MUTED }} fontSize={12}>tid (s)</text>
+      <text x={486} y={198} style={{ fill: MUTED }} fontSize={12}>tid (s)</text>
       <rect x={a.x} y={a.y - a.h} width={a.w} height={a.h} fill={fa.bg} stroke={fa.c} strokeWidth={1.5} />
       <text x={a.x + a.w / 2} y={a.y - a.h / 2 - 4} textAnchor="middle" style={{ fill: fa.tekst }} fontSize={13} fontWeight={650}>Maskin A</text>
       <text x={a.x + a.w / 2} y={a.y - a.h / 2 + 14} textAnchor="middle" style={{ fill: fa.tekst }} fontSize={13}>6 s · 2 W = 12 J</text>
@@ -93,7 +93,7 @@ export function FigurEnergi() {
   );
 }
 
-// Amdahl-quizen fra lysarkene. Hver del av kjøretiden har sin farge, og 5 piksler tilsvarer ett sekund.
+// Interaktiv Amdahl-oppgave. Hver del av kjøretiden har sin farge, og 5 piksler tilsvarer ett sekund.
 export function FigurAmdahl() {
   const skala = 5;
   const rader = [
@@ -572,6 +572,128 @@ export function FigurOverflyt() {
       <Tx x={320} y={26} anchor="middle" fill={valg.tekst} bold size={14}>overflyt: 127 + 1 = 128</Tx>
       <Tx x={320} y={44} anchor="middle" fill={valg.tekst} size={13}>128 får ikke plass, og bitmønsteret 1000 0000 er −128</Tx>
       <Tx x={20} y={196} size={13}>Overflyt er når resultatet ligger utenfor området −128 til 127. Summen blir da feil.</Tx>
+    </Figure>
+  );
+}
+
+// Uttrykket f = (g + h) − (i + j) som et tre. Hver operasjon blir én instruksjon, og registrene er valgt i metoden.
+export function FigurUttrykkTre() {
+  return (
+    <Figure label="Uttrykket f = (g + h) − (i + j) som tre: sub x10 får summene fra add x5 og add x6" width={640} height={240}>
+      <Brikke x={260} y={14} w={120} h={52} rolle={ROLLE_FOR.instruksjon} tittel="sub x10, x5, x6" under="f" />
+      <line x1={320} y1={66} x2={160} y2={104} stroke={MUTED} strokeWidth={1.4} />
+      <line x1={320} y1={66} x2={480} y2={104} stroke={MUTED} strokeWidth={1.4} />
+      <Brikke x={90} y={104} w={140} h={52} rolle={ROLLE_FOR.valg} tittel="add x5, x11, x12" under="x5 = g + h" />
+      <Brikke x={410} y={104} w={140} h={52} rolle={ROLLE_FOR.valg} tittel="add x6, x13, x14" under="x6 = i + j" />
+      <line x1={160} y1={156} x2={100} y2={190} stroke={MUTED} strokeWidth={1.2} />
+      <line x1={160} y1={156} x2={220} y2={190} stroke={MUTED} strokeWidth={1.2} />
+      <line x1={480} y1={156} x2={420} y2={190} stroke={MUTED} strokeWidth={1.2} />
+      <line x1={480} y1={156} x2={540} y2={190} stroke={MUTED} strokeWidth={1.2} />
+      <Brikke x={40} y={190} w={110} h={38} rolle={ROLLE_FOR.kilde} tittel="g = x11" />
+      <Brikke x={170} y={190} w={110} h={38} rolle={ROLLE_FOR.kilde} tittel="h = x12" />
+      <Brikke x={360} y={190} w={110} h={38} rolle={ROLLE_FOR.kilde} tittel="i = x13" />
+      <Brikke x={490} y={190} w={110} h={38} rolle={ROLLE_FOR.kilde} tittel="j = x14" />
+    </Figure>
+  );
+}
+
+// R-format slik feltene står på referansekortet. Bitposisjonene er fra bit-feltdiagrammet på kortet.
+// Opcode- og funct-verdiene står ikke på kortet, og er derfor ikke med i figuren.
+export function FigurRefKortRFormat() {
+  const felt: Array<{ navn: string; bits: string; rolle: Rolle; bredde: number }> = [
+    { navn: "func7", bits: "31–25", rolle: ROLLE_FOR.valg, bredde: 7 },
+    { navn: "rs2", bits: "24–20", rolle: ROLLE_FOR.kilde2, bredde: 5 },
+    { navn: "rs1", bits: "19–15", rolle: ROLLE_FOR.kilde, bredde: 5 },
+    { navn: "func3", bits: "14–12", rolle: ROLLE_FOR.valg, bredde: 3 },
+    { navn: "rd", bits: "11–7", rolle: ROLLE_FOR.mål, bredde: 5 },
+    { navn: "opcode", bits: "6–0", rolle: ROLLE_FOR.instruksjon, bredde: 7 },
+  ];
+  const enhet = 18;
+  let x = 20;
+  const pos = felt.map(f => {
+    const p = { x, bredde: f.bredde * enhet };
+    x += f.bredde * enhet;
+    return p;
+  });
+  return (
+    <Figure label="R-format på referansekortet: func7 bit 31–25, rs2 bit 24–20, rs1 bit 19–15, func3 bit 14–12, rd bit 11–7 og opcode bit 6–0" width={640} height={170}>
+      {felt.map((f, i) => {
+        const p = pos[i];
+        const farge = rollefarge(f.rolle);
+        return (
+          <g key={f.navn}>
+            <rect x={p.x} y={56} width={p.bredde} height={58} rx={6} fill={farge.bg} stroke={farge.c} strokeWidth={1.5} />
+            <text x={p.x + p.bredde / 2} y={80} textAnchor="middle" style={{ fill: farge.tekst }} fontSize={12} fontWeight={650}>{f.navn}</text>
+            <text x={p.x + p.bredde / 2} y={102} textAnchor="middle" style={{ fill: farge.tekst }} fontSize={12} fontFamily="ui-monospace, monospace">{f.bits}</text>
+          </g>
+        );
+      })}
+      <text x={20} y={140} style={{ fill: INK }} fontSize={13}>Finn formatet i instruksjonslisten på kortet, og les bitposisjonene fra bit-diagrammet.</text>
+      <text x={20} y={160} style={{ fill: MUTED }} fontSize={12}>Opcode og funct-verdiene står ikke på kortet. De oppgis i oppgaven.</text>
+    </Figure>
+  );
+}
+
+// Amdahls tak: med 90 % av kjøretiden forbedret går speedupen mot 10, uansett hvor stor forbedringsfaktoren er.
+const AMDAHL_TAK_DATA = [
+  { s: "2", verdi: 1 / (0.1 + 0.9 / 2) },
+  { s: "4", verdi: 1 / (0.1 + 0.9 / 4) },
+  { s: "10", verdi: 1 / (0.1 + 0.9 / 10) },
+  { s: "100", verdi: 1 / (0.1 + 0.9 / 100) },
+];
+export function FigurAmdahlTak() {
+  const skala = 16;
+  const basis = 200;
+  return (
+    <Figure label="Speedup med 90 % forbedret: 1,82 for s = 2, 3,08 for s = 4, 5,26 for s = 10 og 9,17 for s = 100. Taket er 10." width={640} height={250}>
+      <line x1={40} y1={basis} x2={600} y2={basis} stroke={MUTED} strokeWidth={1.4} />
+      <line x1={40} y1={basis - 10 * skala} x2={600} y2={basis - 10 * skala} stroke={MUTED} strokeDasharray="5 4" />
+      <text x={600} y={basis - 10 * skala - 6} textAnchor="end" style={{ fill: INK }} fontSize={12} fontWeight={650}>Tak: 1 / (1 − f) = 10</text>
+      {AMDAHL_TAK_DATA.map((d, i) => {
+        const x = 90 + i * 130;
+        const h = d.verdi * skala;
+        const f = rollefarge(ROLLE_FOR.verdi);
+        return (
+          <g key={d.s}>
+            <rect x={x} y={basis - h} width={70} height={h} rx={5} fill={f.bg} stroke={f.c} strokeWidth={1.4} />
+            <text x={x + 35} y={basis - h - 6} textAnchor="middle" style={{ fill: f.tekst }} fontSize={13} fontWeight={650}>{d.verdi.toFixed(2).replace(".", ",")}</text>
+            <text x={x + 35} y={basis + 20} textAnchor="middle" style={{ fill: INK }} fontSize={13}>s = {d.s}</text>
+          </g>
+        );
+      })}
+      <text x={20} y={22} style={{ fill: MUTED }} fontSize={12}>Speedup</text>
+      <text x={320} y={242} textAnchor="middle" style={{ fill: MUTED }} fontSize={12}>Forbedringsfaktoren s øker, men speedupen stopper under 10</text>
+    </Figure>
+  );
+}
+
+// Logisk og aritmetisk høyreskift av 1111 0000 med to plasser. Den aritmetiske kopierer fortegnsbiten.
+export function FigurSkift() {
+  const rader = [
+    { tittel: "Utgangspunkt", bits: "11110000", tekst: "−16 med fortegn (8 bit)" },
+    { tittel: "Logisk høyreskift 2", bits: "00111100", tekst: "Nye bit til venstre er 0" },
+    { tittel: "Aritmetisk høyreskift 2", bits: "11111100", tekst: "Fortegnsbiten kopieres: −4" },
+  ];
+  return (
+    <Figure label="1111 0000 flyttes to plasser til høyre. Logisk gir 0011 1100, og aritmetisk gir 1111 1100." width={640} height={210}>
+      {rader.map((r, ri) => {
+        const y = 30 + ri * 62;
+        return (
+          <g key={r.tittel}>
+            <text x={20} y={y + 17} style={{ fill: INK }} fontSize={13} fontWeight={650}>{r.tittel}</text>
+            {r.bits.split("").map((b, i) => {
+              const f = bitFarge(Number(b));
+              return (
+                <g key={i}>
+                  <rect x={220 + i * 40} y={y} width={34} height={30} rx={5} fill={f.bg} stroke={f.c} strokeWidth={1} />
+                  <text x={237 + i * 40} y={y + 20} textAnchor="middle" style={{ fill: f.tekst }} fontSize={14} fontFamily="ui-monospace, monospace">{b}</text>
+                </g>
+              );
+            })}
+            <text x={220} y={y + 48} style={{ fill: MUTED }} fontSize={12}>{r.tekst}</text>
+          </g>
+        );
+      })}
     </Figure>
   );
 }

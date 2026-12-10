@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ledningFarge, ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger";
 
-// Egne figurer for forelesning 1. De viser de samme ideene som lysarkene, men er tegnet på nytt og kopierer ikke lysarkene.
+// Figurer for forelesning 1.
 // Farger er Algdat-rollene fra F3 og F4. Tekst på pastellbakgrunn bruker tekstfargen for rollen, så figurene er lesbare i mørk modus.
 
 const INK = "var(--fg)";
@@ -66,34 +66,6 @@ export function FigurInnUt() {
       <Pil id="l1-inn-ut" x1={395} y1={100} x2={455} y2={100} label="ut" labelY={92} />
       <Box x={460} y={60} w={160} h={80} title="Utdata" sub="skjerm, lyd, fil" />
       <Pil id="l1-inn-ut" x1={320} y1={180} x2={320} y2={204} label="varme ut" labelX={350} labelY={198} />
-    </Figure>
-  );
-}
-
-// 2. Effektforbruk: sju datamaskintyper på en skala med ca. 12 størrelsesordener
-export function FigurEffektskala() {
-  const typer = ["Ultralaveffekt systemer", "Innvevde systemer", "Mobiltelefoner", "Bærbare datamaskiner", "Stasjonære datamaskiner", "Servere", "Datasentere og superdatamaskiner"];
-  const farge = rollefarge(ROLLE_FOR.verdi);
-  return (
-    <Figure id="l1-effekt" label="Sju datamaskintyper plassert etter effektforbruk, fra lavest til høyest." width={640} height={236}>
-      <line x1={40} y1={60} x2={610} y2={60} stroke={MUTED} strokeWidth={2} markerEnd="url(#l1-effekt)" />
-      <text x={40} y={92} style={{ fill: MUTED }} fontSize={12}>lite effekt</text>
-      <text x={610} y={92} textAnchor="end" style={{ fill: MUTED }} fontSize={12}>mye effekt</text>
-      {typer.map((navn, i) => {
-        const x = 70 + i * 85;
-        return (
-          <g key={navn}>
-            <circle cx={x} cy={60} r={13} fill={farge.bg} stroke={farge.c} strokeWidth={1.5} />
-            <text x={x} y={65} textAnchor="middle" style={{ fill: farge.tekst }} fontSize={13} fontWeight={650}>{i + 1}</text>
-          </g>
-        );
-      })}
-      {typer.map((navn, i) => (
-        <text key={navn + "-tekst"} x={40 + (i % 2) * 300} y={128 + Math.floor(i / 2) * 22} style={{ fill: INK }} fontSize={13}>
-          {i + 1}. {navn}
-        </text>
-      ))}
-      <text x={40} y={222} style={{ fill: MUTED }} fontSize={12}>Illustrasjon: plasseringen viser rekkefølgen, ikke målte verdier.</text>
     </Figure>
   );
 }
@@ -277,33 +249,6 @@ export function FigurBitByteOrd() {
       ))}
       <Tx x={40} y={266} size={14} bold>1 ord = 4 byte = 32 bit</Tx>
       <Tx x={40} y={284} fill={MUTED} size={12}>Adressen til neste ord er fire høyere, fordi hver byte har sin egen adresse.</Tx>
-    </Figure>
-  );
-}
-
-// Minnehierarkiet som en pyramide. Det som brukes mest, ligger øverst.
-export function FigurMinneHierarki() {
-  const nivaa = [
-    { navn: "Registre", eks: "få, og raskest", farge: rollefarge(ROLLE_FOR.mål) },
-    { navn: "Hurtigbuffer", eks: "større, men litt tregere", farge: rollefarge(ROLLE_FOR.kilde) },
-    { navn: "Hovedminne", eks: "mye større, og tregere", farge: rollefarge(ROLLE_FOR.minne) },
-    { navn: "Harddisk eller SSD", eks: "svært stor, og tregest", farge: NORMAL },
-  ];
-  return (
-    <Figure id="l1-hier" label="Minnehierarkiet: registre er raskest og minst, og harddisk er størst og tregest." width={640} height={300}>
-      {nivaa.map((n, i) => {
-        const bredde = 140 + i * 100;
-        const x = 260 - bredde / 2;
-        const y = 16 + i * 66;
-        return (
-          <g key={n.navn}>
-            <rect x={x} y={y} width={bredde} height={56} rx={10} fill={n.farge.bg} stroke={n.farge.c} strokeWidth={1.5} />
-            <Tx x={260} y={y + 32} fill={n.farge.tekst} anchor="middle" bold size={14}>{n.navn}</Tx>
-            <Tx x={500} y={y + 32} fill={INK} size={13}>{n.eks}</Tx>
-          </g>
-        );
-      })}
-      <Tx x={20} y={292} fill={MUTED} size={12}>Ideen: det vanlige tilfellet skal treffe i det øverste nivået, slik at sjelden trengte data kan ligge lenger ned.</Tx>
     </Figure>
   );
 }

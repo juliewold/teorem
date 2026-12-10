@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Boks, Figur, KunnskapsTag, Svar } from "../shared/innhold";
 import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
 import { bitStil, brikkeStil, ROLLE_FOR } from "../shared/farger";
-import { FigurBitvis, FigurBuss, FigurDekoder, FigurHalvadderer, FigurMux, FigurPort, FigurSopKrets, FigurSubtraksjon } from "./e1-figurer";
+import { FigurBitvis, FigurBuss, FigurDekoder, FigurHalvadderer, FigurMux, FigurPort, FigurSopKrets, FigurSubtraksjon, FigurSramValg } from "./e1-figurer";
 import {
   STREK,
   addisjon,
@@ -350,6 +350,26 @@ function MuxKalkulator() {
   );
 }
 
+// Tallene i de to brikkene er laget til figuren. De er ikke hentet fra eksamen.
+const EKSEMPEL_SRAM1 = [5, 12, 7, 9, 3, 15, 2, 11, 6, 13, 4, 10, 8, 1, 14, 0];
+const EKSEMPEL_SRAM2 = [9, 2, 13, 6, 11, 0, 7, 4, 15, 8, 3, 12, 5, 14, 1, 10];
+
+// Adresse og Les. Trykk på bitene, og følg hvilken brikke som svarer og hvilket halvbyte den bruker.
+function SramKalkulator() {
+  const [bits, setBits] = useState<Bit[]>([0, 0, 1, 1, 0, 0, 1, 1]);
+  const [les, setLes] = useState<Bit[]>([1, 0]);
+  return (
+    <div className="t4160-konverter">
+      <BitRad tittel="Adresse" bits={bits} onChange={setBits} />
+      <div className="t4160-konverter-felt">
+        <Bitvalg tittel="Les[0]" verdi={les[0]} onChange={v => setLes([v, les[1]])} />
+        <Bitvalg tittel="Les[1]" verdi={les[1]} onChange={v => setLes([les[0], v])} />
+      </div>
+      <FigurSramValg bits={bits} les={les} sram1={EKSEMPEL_SRAM1} sram2={EKSEMPEL_SRAM2} />
+    </div>
+  );
+}
+
 // Dekoder med to inngangsbit. Utgangen med nummer lik tallet på inngangen er 1.
 function DekoderKalkulator() {
   const [inn, setInn] = useState<Bit[]>([1, 0]);
@@ -392,119 +412,91 @@ export function TemaBinaer() {
     <div className="t4160-tema">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
-        <table className="t4160-tabell">
-          <thead><tr><th>Mål</th><th>Type</th><th>Hva det betyr på eksamen</th></tr></thead>
-          <tbody>
-            <tr>
-              <td>Legge sammen to binære tall med n bit, sifre for sifre</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>Metoden må du kunne uten hjelp. Den brukes i ALU-oppgavene i tema 3.3.</td>
-            </tr>
-            <tr>
-              <td>Ufortegnet overflyt: bærtallet ut av den mest signifikante biten</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>Du må se når summen ikke får plass i antall bit.</td>
-            </tr>
-            <tr>
-              <td>Fortegnsoverflyt med to's komplement</td>
-              <td><KunnskapsTag type="grunn" /></td>
-              <td>Du må forstå hvorfor resultatet kan få feil fortegn. Regelen står i metoden under.</td>
-            </tr>
-            <tr>
-              <td>Heksadesimal, to's komplement og fortegnsutvidelse</td>
-              <td><KunnskapsTag type="maa" /></td>
-              <td>Repetisjon. Metoden står under «Repetisjon: heks og to’s komplement».</td>
-            </tr>
-          </tbody>
-        </table>
+        <ul className="t4160-kunnskap-liste">
+          <li><KunnskapsTag type="maa" /> Legge sammen to binære tall med n bit, sifre for sifre.</li>
+          <li><KunnskapsTag type="maa" /> Ufortegnet overflyt: når bærtallet ut av den mest signifikante biten er 1.</li>
+          <li><KunnskapsTag type="grunn" /> Fortegnsoverflyt med to's komplement.</li>
+          <li><KunnskapsTag type="maa" /> Heksadesimal, to's komplement og fortegnsutvidelse. Dette repeteres fra forelesning 2.</li>
+        </ul>
       </section>
 
       <section>
-        <h3>Enkel forklaring</h3>
-        <h4>Binær addisjon</h4>
+        <h3>Binær addisjon</h3>
         <p>Binær addisjon fungerer som desimal, men 1 + 1 = 10. Du skriver 0 og tar med 1 som bærtall til neste posisjon til venstre.</p>
-        <p>Eksempel: 0111 + 0001 = 1000. Sifrene 1 + 1 gir 0 med bærtall 1, og bærtallet går videre til venstre.</p>
-
-        <h4>Ufortegnet overflyt</h4>
-        <p>Med n bit har du n siffer. Summen 0xF + 1 i 4 bit er 16, men 4 bit rommer bare 0 til 15. Svaret blir 0000, og bærtallet ut av den mest signifikante biten er 1. Det er ufortegnet overflyt.</p>
-
-        <h4>Fortegnsoverflyt</h4>
-        <p>Med to's komplement og 4 bit er området −8 til 7. Summen 7 + 1 = 8 får ikke plass, og bitmønsteret 1000 tolkes som −8. To positive tall kan altså gi et negativt svar, og det samme skjer med to negative tall som gir et positivt svar. Når fortegnene er ulike, kan det ikke bli fortegnsoverflyt.</p>
-
-        <h4>Repetisjon: heks og to’s komplement</h4>
-        <p>Hvert heksasiffer tilsvarer fire bit. 0xF9 er 1111 1001, altså 249. Grupper bitene i fire fra høyre for å gå den andre veien.</p>
-        <p>Med to’s komplement er den mest signifikante biten fortegnsbiten. 1101 i 4 bit er −8 + 4 + 1 = −3. For å finne −5 i 8 bit: 5 er 0000 0101. Inverter til 1111 1010, og legg til 1. Da får du 1111 1011.</p>
-        <p>Fortegnsutvidelse: kopier fortegnsbiten til de nye bitene til venstre. 1111 1011 (−5 i 8 bit) blir 1111 1111 1011 i 12 bit. Verdien endrer seg ikke.</p>
-      </section>
-
-      <section>
-        <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 1: Subtraksjon med to's komplement. 7 − 3 blir 7 + (−3), og bærtallet ut forkastes.">
-          <FigurSubtraksjon />
-        </Figur>
-        <p>Endre bitene i A og B og se hva som skjer med summen. Trykk på et forhåndsvalg for å se overflyt.</p>
+        <p className="t4160-formel">0111 + 0001 = 1000</p>
+        <p>Med figuren kan du følge bærtallene ett steg av gangen. Endre bitene og se hva som skjer med summen.</p>
         <BinaerAddisjon />
       </section>
 
       <section>
-        <h3>Metode steg for steg</h3>
+        <h3>Ufortegnet overflyt</h3>
+        <p>Med n bit har du n siffer. Summen 0xF + 1 i 4 bit er 16, men 4 bit rommer bare 0 til 15. Svaret blir 0000, og bærtallet ut av den mest signifikante biten er 1.</p>
+      </section>
+
+      <section>
+        <h3>Fortegnsoverflyt</h3>
+        <p>Med to's komplement og 4 bit er området −8 til 7. Summen 7 + 1 = 8 får ikke plass, og bitmønsteret 1000 tolkes som −8.</p>
+        <p>To positive tall kan gi et negativt svar, og to negative tall kan gi et positivt svar. Når fortegnene er ulike, kan det ikke bli fortegnsoverflyt.</p>
+        <Figur tekst="Subtraksjon med to's komplement. 7 − 3 blir 7 + (−3), og bærtallet ut forkastes.">
+          <FigurSubtraksjon />
+        </Figur>
+      </section>
+
+      <section>
+        <h3>Repetisjon: heks og to's komplement</h3>
+        <p>Hvert heksasiffer tilsvarer fire bit. 0xF9 er 1111 1001, altså 249.</p>
+        <p>Med to's komplement er den mest signifikante biten fortegnsbiten. 1101 i 4 bit er −8 + 4 + 1 = −3. For å finne −5 i 8 bit: 5 er 0000 0101. Inverter til 1111 1010, og legg til 1. Da får du 1111 1011.</p>
+        <p>Fortegnsutvidelse: kopier fortegnsbiten til de nye bitene til venstre. 1111 1011 (−5 i 8 bit) blir 1111 1111 1011 i 12 bit.</p>
+      </section>
+
+      <section>
+        <h3>Metode</h3>
         <Boks tittel="Addisjon av to tall med n bit" variant="tips">
           <ol>
             <li>Skriv tallene under hverandre med like mange bit.</li>
             <li>Start til høyre. Legg sammen de to bitene og bærtallet fra posisjonen til høyre. Skriv sifferet, og gi bærtall videre hvis summen er 2 eller mer.</li>
             <li>Bærtallet ut av den venstre biten er ufortegnet overflyt.</li>
-            <li>Med fortegn: sjekk fortegnsbitene. Har tallene samme fortegn, men svaret har motsatt fortegn, er det fortegnsoverflyt.</li>
-          </ol>
-        </Boks>
-        <Boks tittel="Repetisjon: heks og to’s komplement" variant="tips">
-          <ol>
-            <li>Heks til binær: skriv hvert siffer som fire bit.</li>
-            <li>To’s komplement til desimal: er den mest signifikante biten 0, er tallet vanlig binært. Er den 1, tolker du bitene uten fortegn og trekker fra 2<sup>n</sup>. For 1111 1011: 251 − 256 = −5.</li>
-            <li>Negativt tall til to’s komplement: skriv tallet positivt i binær, inverter bitene, og legg til 1.</li>
-            <li>Fortegnsutvidelse: kopier fortegnsbiten til venstre.</li>
+            <li>Med fortegn: har tallene samme fortegn, men svaret har motsatt fortegn, er det fortegnsoverflyt.</li>
           </ol>
         </Boks>
       </section>
 
       <section>
-        <h3>Eksamensoppgaver og løsningsmetode</h3>
+        <h3>Eksamensoppgave</h3>
         <EksamenBoks
-          kilde="D22 oppgave 6: ALU med 2 bit"
-          sporsmal="Regn ut A + B med 2 bit når A = 2 og B = 3. Hva blir resultatet, og er det bærtall ut?"
+          kilde="D22 oppgave 6.1: 2-bit ALU, A + B"
+          sporsmal="En 2-bit ALU skal beregne A + B med A = 2 og B = 3. Oppgaven viser ALU-en med kontrollsignaler."
+          finne={<p>Resultatet av A + B med to bit, og om det er bærtall ut.</p>}
           kunne={["Binær addisjon sifre for sifre", "Bærtall ut fra den mest signifikante biten"]}
+          merk={<p>Oppgaven ber også om innstillingene til ALU-ens kontrollsignaler. Det hører til tema 3.3. Her gjør du bare addisjonen.</p>}
           steg={
             <EksamenSteg>
-              <li>2 i 2 bit er 10, og 3 i 2 bit er 11.</li>
-              <li>10 + 11 = 101 (fem). Det får ikke plass i 2 bit.</li>
-              <li>De to minst signifikante bitene blir 01, og bærtallet ut er 1.</li>
+              <li><strong>Binært:</strong> 2 er 10, og 3 er 11.</li>
+              <li><strong>Addisjon:</strong> 10 + 11 = 101, altså 5. Det får ikke plass i 2 bit.</li>
+              <li><strong>Resultat:</strong> de to minst signifikante bitene er 01, og bærtallet ut er 1.</li>
             </EksamenSteg>
           }
-          svar={<p>Svaret er 01 med bærtall ut lik 1. Figuren i oppgaven viser ALU-en med kontrollsignalene INVA, ENA, ENB og F0/F1. Å finne verdiene for dem er tema 3.3, ikke tema 3.2.</p>}
+          svar={<p>Resultatet er 01 med bærtall ut lik 1.</p>}
         />
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
+        <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Hva er 0x2A i binær og desimalt?">
           <p>0x2A er 0010 1010, altså <strong>42</strong>.</p>
         </Svar>
-        <Svar sporsmal="Hva er 1101 i 4 bit med to’s komplement, og hva er −3 i 8 bit?">
-          <p>1101 er −8 + 4 + 1 = <strong>−3</strong>. −3 i 8 bit er 0000 0011 invertert til 1111 1100, pluss 1, altså <strong>1111 1101</strong>.</p>
+        <Svar sporsmal="Hva er 1101 i 4 bit med to's komplement, og hva er −3 i 8 bit?">
+          <p>1101 er −8 + 4 + 1 = <strong>−3</strong>. −3 i 8 bit er <strong>1111 1101</strong>.</p>
         </Svar>
         <Svar sporsmal="Hva er 0101 + 0110 uten fortegn, og er det bærtall ut?">
-          <p>1011, altså 11. Det er ingen bærtall ut, men med fortegn er det fortegnsoverflyt, for 5 + 6 = 11 får ikke plass i området −8 til 7.</p>
+          <p>1011, altså 11. Det er ingen bærtall ut. Med fortegn er det fortegnsoverflyt, fordi 5 + 6 = 11 er utenfor −8 til 7.</p>
         </Svar>
         <Svar sporsmal="Hva er 1111 + 0001 i 4 bit uten fortegn?">
           <p>0000 med bærtall ut lik <strong>1</strong>. Summen 16 får ikke plass i 4 bit.</p>
         </Svar>
-        <Svar sporsmal="Hva er 1001 + 1000 i 4 bit uten fortegn?">
-          <p>10001. Resultatet i 4 bit er <strong>0001</strong>, og bærtallet ut er 1, siden 9 + 8 = 17.</p>
-        </Svar>
         <Svar sporsmal="Hva er 0111 + 0001 i 4 bit med fortegn?">
           <p>1000, altså −8. Det er <strong>fortegnsoverflyt</strong>, for 7 + 1 = 8 får ikke plass.</p>
-        </Svar>
-        <Svar sporsmal="Hva er 1000 + 1111 i 4 bit med fortegn?">
-          <p>Bærtall ut er 1, og svaret er 0111, altså 7. Det er <strong>fortegnsoverflyt</strong>, for −8 + −1 = −9 får ikke plass.</p>
         </Svar>
       </section>
 
@@ -513,7 +505,7 @@ export function TemaBinaer() {
         <Boks tittel="Det viktigste fra tema 2.2 i ekstraforelesning 1" variant="tips">
           <ul>
             <li>Binær addisjon går sifre for sifre fra høyre, med bærtall.</li>
-            <li>Bærtall ut av den mest signifikante biten betyr at resultatet ikke fikk plass, med ufortegnet tall.</li>
+            <li>Bærtall ut av den mest signifikante biten betyr at resultatet ikke fikk plass, med ufortegnede tall.</li>
             <li>Med fortegn er det overflyt når to tall med samme fortegn gir et svar med motsatt fortegn.</li>
           </ul>
         </Boks>
@@ -529,48 +521,45 @@ export function TemaPorter() {
     <div className="t4160-tema">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
-        <table className="t4160-tabell">
-          <thead><tr><th>Mål</th><th>Type</th><th>Hva det betyr på eksamen</th></tr></thead>
-          <tbody>
-            <tr><td>Symbol og sannhetstabell for AND, OR og inverter</td><td><KunnskapsTag type="maa" /></td><td>Du må tegne symbolene og fylle ut tabellene uten hjelp.</td></tr>
-            <tr><td>Symbol og sannhetstabell for NAND og NOR</td><td><KunnskapsTag type="maa" /></td><td>En sirkel på utgangen betyr inverter.</td></tr>
-            <tr><td>Bitvis AND og OR på binære tall</td><td><KunnskapsTag type="maa" /></td><td>Hver bitposisjon behandles for seg, uten bærtall.</td></tr>
-            <tr><td>Lage NOT, AND og OR med bare NAND-porter</td><td><KunnskapsTag type="maa" /></td><td>Brukes i D23, oppgave 1f.</td></tr>
-            <tr><td>Sannhetstabell med «don’t care» (X)</td><td><KunnskapsTag type="grunn" /></td><td>X betyr at verdien ikke spiller noen rolle. Du må kjenne igjen notasjonen.</td></tr>
-            <tr><td>Kombinatorisk logikk: utgangen avhenger bare av inngangene nå</td><td><KunnskapsTag type="grunn" /></td><td>Forutsetningen for alt i denne forelesningen.</td></tr>
-          </tbody>
-        </table>
+        <ul className="t4160-kunnskap-liste">
+          <li><KunnskapsTag type="maa" /> Symbol og sannhetstabell for AND, OR og inverter.</li>
+          <li><KunnskapsTag type="maa" /> Symbol og sannhetstabell for NAND og NOR. En sirkel på utgangen betyr inverter.</li>
+          <li><KunnskapsTag type="maa" /> Bitvis AND og OR på binære tall.</li>
+          <li><KunnskapsTag type="maa" /> NOT, AND og OR laget av bare NAND-porter.</li>
+          <li><KunnskapsTag type="grunn" /> Sannhetstabell med «don’t care» (X).</li>
+          <li><KunnskapsTag type="grunn" /> Kombinatorisk logikk: utgangen avhenger bare av inngangene akkurat nå.</li>
+        </ul>
       </section>
 
       <section>
-        <h3>Enkel forklaring</h3>
-        <p>Kombinatorisk logikk er kretser der utgangen bare avhenger av inngangene akkurat nå. Det finnes ingen minne i kretsen. Porter er byggeklossene.</p>
+        <h3>Porter</h3>
+        <p>Kombinatorisk logikk er kretser uten minne. Utgangen avhenger bare av inngangene akkurat nå. Porter er byggeklossene.</p>
         <ul>
           <li><strong>AND</strong> gir 1 bare når alle innganger er 1.</li>
           <li><strong>OR</strong> gir 1 når minst én inngang er 1.</li>
-          <li><strong>Inverter</strong> snur verdien: 0 blir 1, og 1 blir 0.</li>
+          <li><strong>Inverter</strong> snur verdien.</li>
         </ul>
-        <p>En sirkel på utgangen betyr inverter. NAND er AND med sirkel, og NOR er OR med sirkel. Sannhetstabellene under er utledet fra AND og OR.</p>
-        <p>Med n innganger har sannhetstabellen 2<sup>n</sup> rader. Verdier som ikke påvirker utgangen, skrives som <strong>X</strong> («don’t care»).</p>
+        <p>NAND er AND med sirkel, og NOR er OR med sirkel. Med n innganger har sannhetstabellen 2<sup>n</sup> rader.</p>
+        <PorterKalkulator />
       </section>
 
       <section>
-        <h3>Visuelt og interaktivt</h3>
-        <p>Velg port og endre inngangene. Raden som gjelder, er uthevet i tabellen.</p>
-        <PorterKalkulator />
-        <h4>Bitvis AND og OR</h4>
-        <Figur tekst="Figur 2: Bitvis AND og OR. Hver kolonne regnes for seg, og det er ingen bærtall mellom kolonnene.">
+        <h3>Bitvis AND og OR</h3>
+        <p>Hver bitposisjon behandles for seg. Det er ingen bærtall mellom posisjonene.</p>
+        <Figur tekst="Bitvis AND og OR. Hver kolonne regnes for seg.">
           <FigurBitvis />
         </Figur>
-        <p>Velg to bitmønstre med samme lengde og en operasjon. Hver bit regnes for seg.</p>
         <BitvisKalkulator />
-        <h4>En krets: halvadderen</h4>
-        <p>Kretsen har fire NAND-porter og én inverter. Trykk på A og B, og følg verdien fra inngangene til C og D.</p>
+      </section>
+
+      <section>
+        <h3>En krets: halvadderen</h3>
+        <p>Kretsen har NAND-porter og en inverter. Trykk på A og B, og følg verdien fra inngangene til C og D.</p>
         <HalvadderKalkulator />
       </section>
 
       <section>
-        <h3>Metode steg for steg</h3>
+        <h3>Metode</h3>
         <Boks tittel="Sannhetstabell for en krets" variant="tips">
           <ol>
             <li>Lag en rad for hver kombinasjon av innganger, i binær telleorden.</li>
@@ -582,55 +571,49 @@ export function TemaPorter() {
       </section>
 
       <section>
-        <h3>Eksamensoppgaver og løsningsmetode</h3>
+        <h3>Eksamensoppgaver</h3>
+        <EksamenBoks
+          kilde="D22 oppgave 4 og 5: halvadderen (5 + 4 poeng)"
+          sporsmal="Fyll inn sannhetstabellen for kretsen med utgangene C og D, og beskriv hva kretsen gjør."
+          finne={<p>Verdiene av C og D for hver kombinasjon av A og B, og hva kretsen gjør.</p>}
+          paaKortet={["Figuren: NAND-porten i midten gir X = NAND(A, B)", "Figuren: de to NAND-portene til høyre bruker X sammen med A og B. Inverteren etter X gir D."]}
+          kunne={["Gå port for port og skriv verdien ut av hver port", "Kjenne igjen en halvadder"]}
+          steg={
+            <EksamenSteg>
+              <li><strong>X:</strong> X = NAND(A, B). Med A = 1 og B = 1 er X = 0.</li>
+              <li><strong>C:</strong> de to NAND-portene til høyre gir XOR av A og B. C er 1 når A og B er ulike.</li>
+              <li><strong>D:</strong> inverteren etter X gir NOT X, som er AND av A og B.</li>
+              <li>Figuren viser kretsen med A = 1 og B = 1. Her er C = 0 og D = 1.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Løsningsforslaget: C = A XOR B og D = A AND B. Kretsen teller antall 1-bit i A og B, der D er den mest signifikante biten og C den minst signifikante.</p>}
+        />
+        <Figur tekst="Halvadderen med A = 1 og B = 1. Lysene på ledningene viser verdien i hver port.">
+          <FigurHalvadderer a={1} b={1} />
+        </Figur>
         <EksamenBoks
           kilde="D23 oppgave 1f: porttyper"
-          sporsmal="Hvor mange ulike typer logiske porter trengs for å bygge en digitalelektrisk datamaskin?"
+          sporsmal="Hvor mange, og hvilke typer, logiske porter trenger man for å bygge en digitalelektrisk datamaskin?"
+          finne={<p>Hvor mange porttyper som er nok, og hvordan én type kan gi de andre.</p>}
           kunne={["NAND kan lage NOT, AND og OR"]}
           steg={
             <EksamenSteg>
-              <li>NOT A = NAND(A, A)</li>
-              <li>AND(A, B) = NOT(NAND(A, B))</li>
-              <li>OR(A, B) = NAND(NOT A, NOT B)</li>
+              <li><strong>NOT:</strong> NOT A = NAND(A, A).</li>
+              <li><strong>AND:</strong> AND(A, B) = NOT(NAND(A, B)).</li>
+              <li><strong>OR:</strong> OR(A, B) = NAND(NOT A, NOT B).</li>
             </EksamenSteg>
           }
-          svar={<p>Én type er nok, nemlig NAND (NOR fungerer også). Med NAND kan du lage de andre portene.</p>}
-        />
-        <EksamenBoks
-          kilde="D22 oppgave 4 (5 p) og 5 (4 p): kombinatorisk krets"
-          sporsmal="Fyll inn sannhetstabellen for C og D. Hvilken funksjon har kretsen, med C og D tolket sammen med A og B?"
-          kunne={["Gå port for port fra inngangene", "Halvadderen: summen og bærtallet"]}
-          steg={
-            <EksamenSteg>
-              <li>Første NAND-port gir g1 = NAND(A, B). Den brukes i de to neste NAND-portene og i inverteren som gir D.</li>
-              <li>Regn ut hver port for de fire kombinasjonene av A og B. Prøv det i figuren over.</li>
-              <li>Se om C og D følger et kjent mønster, og beskriv det med ord.</li>
-            </EksamenSteg>
-          }
-          svar={
-            <>
-              <ul>
-                <li>A = 0, B = 0: C = 0, D = 0</li>
-                <li>A = 0, B = 1: C = 1, D = 0</li>
-                <li>A = 1, B = 0: C = 1, D = 0</li>
-                <li>A = 1, B = 1: C = 0, D = 1</li>
-              </ul>
-              <p>Kretsen er en halvadderer: C = A XOR B (summen), og D = A AND B (bærtallet).</p>
-            </>
-          }
+          svar={<p>Løsningsforslaget: én type, enten NOR eller NAND. Begge er universelle. Utregningen under er vår egen forklaring.</p>}
         />
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Hva er NAND(1, 1), og hva er NOR(0, 0)?">
           <p>NAND(1, 1) = 0, og NOR(0, 0) = 1.</p>
         </Svar>
         <Svar sporsmal="Hva er 1010 AND 0110, og hva er 1010 OR 0110?">
           <p>AND gir <strong>0010</strong>, og OR gir <strong>1110</strong>.</p>
-        </Svar>
-        <Svar sporsmal="For Ut = (A AND B) OR C: for hvilke rader er utgangen 1?">
-          <p>Rad 001, 011, 101, 110 og 111. Utgangen er 1 når C = 1, eller når A = B = 1.</p>
         </Svar>
         <Svar sporsmal="Hvordan lager du NOT A med bare NAND-porter?">
           <p><strong>NAND(A, A)</strong>. Begge innganger er A, så NAND gir ikke A.</p>
@@ -643,7 +626,7 @@ export function TemaPorter() {
           <ul>
             <li>AND gir 1 når alle er 1, OR gir 1 når minst én er 1, og inverter snur.</li>
             <li>Sirkel på utgangen er inverter, så NAND og NOR er AND og OR med sirkel.</li>
-            <li>Bitvis operasjoner gjøres for hver bit for seg, uten bærtall.</li>
+            <li>Bitvise operasjoner gjøres for hver bit for seg, uten bærtall.</li>
           </ul>
         </Boks>
       </section>
@@ -658,35 +641,19 @@ export function TemaBoolsk() {
     <div className="t4160-tema">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
-        <table className="t4160-tabell">
-          <thead><tr><th>Mål</th><th>Type</th><th>Hva det betyr på eksamen</th></tr></thead>
-          <tbody>
-            <tr><td>Lese og skrive boolske uttrykk med +, · og strek over</td><td><KunnskapsTag type="maa" /></td><td>Du må bruke notasjonen riktig i svarene.</td></tr>
-            <tr><td>Lage sum av produkter fra en sannhetstabell</td><td><KunnskapsTag type="maa" /></td><td>Metoden må du kunne uten hjelp.</td></tr>
-            <tr><td>Lage sannhetstabell fra et sum av produkter-uttrykk</td><td><KunnskapsTag type="maa" /></td><td>Den andre veien i samme oversettelse.</td></tr>
-            <tr><td>Tegne kretsen fra et uttrykk</td><td><KunnskapsTag type="grunn" /></td><td>Du må forstå sammenhengen mellom uttrykk og krets.</td></tr>
-            <tr><td>Forenkle uttrykk med boolsk algebra</td><td><KunnskapsTag type="grunn" /></td><td>Nevnes i lysarkene, men er ikke et eget mål i læringsutbyttet.</td></tr>
-          </tbody>
-        </table>
+        <ul className="t4160-kunnskap-liste">
+          <li><KunnskapsTag type="maa" /> Lese og skrive boolske uttrykk med +, · og strek over.</li>
+          <li><KunnskapsTag type="maa" /> Lage sum av produkter fra en sannhetstabell, og den andre veien.</li>
+          <li><KunnskapsTag type="grunn" /> Tegne kretsen fra et uttrykk.</li>
+        </ul>
       </section>
 
       <section>
-        <h3>Enkel forklaring</h3>
+        <h3>Fra tabell til uttrykk</h3>
         <p>Boolsk algebra er et språk for logiske uttrykk. <em>A + B</em> betyr A eller B. <em>A · B</em> betyr A og B. <em>Ā</em> betyr ikke A.</p>
-        <p>Sannhetstabeller blir fort store, og et uttrykk er mer kompakt.</p>
-        <p>
-          Sum av produkter er en fast metode for å gå fra tabell til uttrykk. Du lager ett produkt for hver rad der utgangen er 1.
-          En variabel står uten strek når den er 1 på raden, og med strek når den er 0. Produktene legges sammen med +.
-        </p>
-        <p>
-          Eksempel: utgangen er 1 på radene 011 og 110. Rad 011 betyr A = 0, B = 1 og C = 1, så produktet er {`A${STREK}BC`}.
-          Rad 110 gir {`ABC${STREK}`}. Uttrykket er {`A${STREK}BC + ABC${STREK}`}.
-        </p>
-      </section>
-
-      <section>
-        <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 3: Fra sannhetstabell til uttrykk og krets. Radene der O er 1, gir ett produktledd hver. Kretsen er samme uttrykk, med én AND-port per ledd og en OR-port til slutt.">
+        <p>Sum av produkter er en fast metode: lag ett produkt for hver rad der utgangen er 1. En variabel står uten strek når den er 1 på raden, og med strek når den er 0.</p>
+        <p>Eksempel: utgangen er 1 på radene 011 og 110. Rad 011 gir {`A${STREK}BC`}, og rad 110 gir {`ABC${STREK}`}. Uttrykket er {`A${STREK}BC + ABC${STREK}`}.</p>
+        <Figur tekst="Fra sannhetstabell til uttrykk og krets. Radene der utgangen er 1, gir ett produktledd hver.">
           <FigurSopKrets />
         </Figur>
         <p>Trykk på utgangen i en rad for å endre den. Uttrykket oppdateres med én gang.</p>
@@ -694,7 +661,7 @@ export function TemaBoolsk() {
       </section>
 
       <section>
-        <h3>Metode steg for steg</h3>
+        <h3>Metode</h3>
         <Boks tittel="Fra sannhetstabell til sum av produkter" variant="tips">
           <ol>
             <li>Finn radene der utgangen er 1.</li>
@@ -703,45 +670,36 @@ export function TemaBoolsk() {
             <li>Kontroll: sett inn en rad i uttrykket. Bare produktet for den raden skal bli 1.</li>
           </ol>
         </Boks>
-        <Boks tittel="Fra uttrykk til sannhetstabell" variant="tips">
-          <p>Lag en rad for hver kombinasjon av variablene. Sett utgangen til 1 på rader der minst ett produkt er sant.</p>
-        </Boks>
       </section>
 
       <section>
-        <h3>Eksamensoppgaver og løsningsmetode</h3>
+        <h3>Eksamensoppgave</h3>
         <EksamenBoks
-          kilde="D23 oppgave 3: krets med A1A0 og B1B0 inn og C3–C0 ut"
-          sporsmal="Hvilken funksjon utfører kretsen, når inngangene er to 2-bit tall og utgangene er et 4-bit tall?"
+          kilde="D23 oppgave 3b: 2 × 2-bit krets (5 poeng)"
+          sporsmal="Figuren har en mystisk funksjon. A0, A1, B0 og B1 er inngangene, og C3, C2, C1 og C0 er utgangene. B0 og B1 går igjen to ganger i kretsen. Hvilken funksjon utfører den kombinatoriske kretsen?"
+          finne={<p>Funksjonen kretsen utfører, med ord.</p>}
           kunne={["Sannhetstabell med 16 rader", "Lese utgangene som ett tall"]}
           steg={
             <EksamenSteg>
-              <li>Lag en sannhetstabell med de fire inngangsbitene, altså 16 rader.</li>
-              <li>For hver rad leser du verdien på utgangene C3–C0 som et tall.</li>
-              <li>Se om tallene følger et kjent regnestykke, og si funksjonen med ord.</li>
+              <li><strong>Tabell:</strong> lag en sannhetstabell med de fire inngangsbitene, altså 16 rader.</li>
+              <li><strong>Tall:</strong> les utgangene C3–C0 som ett tall i hver rad.</li>
+              <li><strong>Mønster:</strong> se om tallene følger et kjent regnestykke.</li>
             </EksamenSteg>
           }
-          svar={<p>Kretsen er en 2-bit ganger 2-bit multiplikator. Med A = A1A0 og B = B1B0 gir C3C2C1C0 produktet A · B, altså 0 til 9 i fire bit.</p>}
+          svar={<p>Løsningsforslaget: kretsen er en 2 × 2-bit multiplikator. Med A = A1A0 og B = B1B0 gir C3C2C1C0 produktet A · B.</p>}
         />
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Skriv sum av produkter for A eller B, der utgangen er 1 på radene 01, 10 og 11.">
           <p>{`A${STREK}B + AB${STREK} + AB`}</p>
         </Svar>
         <Svar sporsmal="Skriv sum av produkter der utgangen er 1 bare på radene 000 og 111.">
           <p>{`A${STREK}B${STREK}C${STREK} + ABC`}</p>
         </Svar>
-        <Svar sporsmal="Hva er uttrykket for AB̅ med to variabler?">
-          <p>Det er bare rad 10 som gir 1, så uttrykket er <strong>{`AB${STREK}`}</strong>.</p>
-        </Svar>
         <Svar sporsmal="Hva er A + Ā?">
           <p>Det er 1 for begge verdiene av A, så uttrykket er <strong>1</strong>.</p>
-        </Svar>
-        <Svar sporsmal="Hvilket uttrykk gir kretsen med én inverter på A, en AND-port på A̅ og B, en AND-port på B og C, og en OR-port på utgangene?">
-          <p>{`O = (A${STREK} · B) + (B · C)`}</p>
-          <p>Les kretsen fra inngangene mot utgangen. Hver AND-port gir ett produktledd, og OR-porten legger leddene sammen.</p>
         </Svar>
       </section>
 
@@ -766,120 +724,109 @@ export function TemaBusser() {
     <div className="t4160-tema">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
-        <table className="t4160-tabell">
-          <thead><tr><th>Mål</th><th>Type</th><th>Hva det betyr på eksamen</th></tr></thead>
-          <tbody>
-            <tr><td>Multiplekser: velge mellom to innganger med velgesignal</td><td><KunnskapsTag type="maa" /></td><td>Symbol og sannhetstabell må du kunne.</td></tr>
-            <tr><td>Dekoder: n inngangsbit gir 2<sup>n</sup> utganger, der bare én er 1</td><td><KunnskapsTag type="maa" /></td><td>Symbol og sannhetstabell må du kunne.</td></tr>
-            <tr><td>Buss og notasjonen A[4-0] for en enkelt bit</td><td><KunnskapsTag type="maa" /></td><td>Du må finne en bit i en buss, og lese verdien av bussen.</td></tr>
-            <tr><td>Adressedekoding og minnekart</td><td><KunnskapsTag type="grunn" /></td><td>Brukes i eksamensoppgavene om minne og buss. Oppgavene har figurer, og de må du lese der.</td></tr>
-          </tbody>
-        </table>
+        <ul className="t4160-kunnskap-liste">
+          <li><KunnskapsTag type="maa" /> Multiplekser: velge mellom to innganger med velgesignal.</li>
+          <li><KunnskapsTag type="maa" /> Dekoder: n inngangsbit gir 2<sup>n</sup> utganger, der bare én er 1.</li>
+          <li><KunnskapsTag type="maa" /> Buss og notasjonen A[4-0] for en enkelt bit.</li>
+          <li><KunnskapsTag type="grunn" /> Adressedekoding og minnekart.</li>
+        </ul>
       </section>
 
       <section>
-        <h3>Enkel forklaring</h3>
-        <p>
-          <strong>Multiplekser</strong> (MUX) sender én av to innganger videre. Velgesignalet S avgjør hvilken: S = 0 gir I0, og S = 1 gir I1.
-          Uttrykket er {`Ut = S${STREK}I0 + SI1`}.
-        </p>
-        <p>
-          <strong>Dekoder</strong> gjør et binært tall om til ett valgt signal. Med to inngangsbit er det fire utganger, og utgangen med samme nummer
-          som tallet på inngangen er 1. Inngangen 10 gir utgang 2. Lysarkene nevner også encoder, som gjør det motsatte.
-        </p>
-        <p>
-          <strong>Buss</strong> er et signal med flere bit. A[4-0] er fem bit, der A[4] er den mest signifikante. Bit nummer 2 er den tredje fra høyre.
-          Busser kan være delt mellom enheter, og da trenger vi en mekanisme som sikrer at bare én enhet bruker bussen om gangen.
-        </p>
-      </section>
-
-      <section>
-        <h3>Visuelt og interaktivt</h3>
-        <h4>Multiplekser</h4>
+        <h3>Multiplekser</h3>
+        <p>En multiplekser (MUX) sender én av to innganger videre. Velgesignalet S avgjør hvilken: S = 0 gir I0, og S = 1 gir I1.</p>
+        <p className="t4160-formel">{`Ut = S${STREK}I0 + SI1`}</p>
+        <Figur tekst="Velgesignalet S velger mellom I0 og I1.">
+          <FigurMux s={0} i0={1} i1={0} />
+        </Figur>
         <MuxKalkulator />
-        <h4>Dekoder</h4>
-        <p>Endre inngangen. Utgangen med samme nummer som tallet på inngangen lyser.</p>
+      </section>
+
+      <section>
+        <h3>Dekoder</h3>
+        <p>En dekoder gjør et binært tall om til ett valgt signal. Med to inngangsbit er det fire utganger, og utgangen med samme nummer som tallet på inngangen er 1. Inngangen 10 gir utgang 2.</p>
         <DekoderKalkulator />
-        <Figur tekst="Figur 4: Buss med fem bit. Bit 4 og bit 2 er 1, og 16 + 4 gir 20.">
+      </section>
+
+      <section>
+        <h3>Buss</h3>
+        <p>En buss er et signal med flere bit. A[4-0] er fem bit, der A[4] er den mest signifikante. Bit nummer 2 er den tredje fra høyre.</p>
+        <Figur tekst="Buss med fem bit. Bit 4 og bit 2 er 1, og 16 + 4 gir 20.">
           <FigurBuss />
         </Figur>
-        <h4>Buss</h4>
-        <p>Endre bitene i bussen og velg hvilken bit du vil lese.</p>
         <BussKalkulator />
+        <p>Busser kan være delt mellom enheter. Da trenger vi en mekanisme som sikrer at bare én enhet driver bussen om gangen.</p>
       </section>
 
       <section>
-        <h3>Metode steg for steg</h3>
-        <Boks tittel="Multiplekser" variant="tips">
+        <h3>Adressedekoding: hvilken brikke svarer?</h3>
+        <p>Adressen er 8 bit. Les avgjør hvilken brikke som svarer, og hver brikke bruker sitt halvbyte av adressen. Med Les[0] = 1 svarer SRAM 1, og den bruker bit 3–0. Med Les[1] = 1 svarer SRAM 2, og den bruker bit 7–4.</p>
+        <SramKalkulator />
+      </section>
+
+      <section>
+        <h3>Metode</h3>
+        <Boks tittel="Multiplekser, dekoder og buss" variant="tips">
           <ol>
-            <li>Les velgesignalet S.</li>
-            <li>Utgangen er I0 når S = 0, og I1 når S = 1.</li>
-            <li>Kontroll: finn raden i tabellen med samme S, I0 og I1.</li>
-          </ol>
-        </Boks>
-        <Boks tittel="Dekoder og buss" variant="tips">
-          <ol>
-            <li>Gjør inngangen om til et tall. Sett utgangen med samme nummer til 1, og de andre til 0.</li>
-            <li>Tell bitene i en buss fra høyre, og start på 0. A[i] er bit nummer i.</li>
-            <li>Verdien av bussen er summen av 2<sup>i</sup> for hver bit som er 1.</li>
+            <li><strong>Multiplekser:</strong> les S. Utgangen er I0 når S = 0, og I1 når S = 1.</li>
+            <li><strong>Dekoder:</strong> gjør inngangen om til et tall. Sett utgangen med samme nummer til 1, og de andre til 0.</li>
+            <li><strong>Buss:</strong> tell bitene fra høyre, og start på 0. Verdien er summen av 2<sup>i</sup> for hver bit som er 1.</li>
           </ol>
         </Boks>
       </section>
 
       <section>
-        <h3>Eksamensoppgaver og løsningsmetode</h3>
+        <h3>Eksamensoppgaver</h3>
         <EksamenBoks
-          kilde="K22 oppgave 3: minnekart med multiplekser"
-          sporsmal="Hvilken adresselinje styrer CS på hver enhet, hvilke faste verdier går inn i multiplekseren, og overlapper enhetene?"
-          gitt={["8-bits mikroprosessor med 16 adresselinjer", "Multiplekser med to faste verdier, 0 og 1"]}
-          kunne={["CS er aktiv lav: CS = 0 gir tilgang", "Adresseområdet for hver enhet"]}
+          kilde="K22 oppgave 3: minnekart (10 poeng)"
+          sporsmal="Skriv hele minnekartet for M1 og M2. Figuren viser at A9 er koblet til M1, og at A0 til A5 er koblet til M2. Multiplekseren er koblet til to adresselinjer og to faste verdier (0 og 1)."
+          finne={<p>Adresseområdet for M1 og M2, skrevet som hex.</p>}
+          kunne={["Enhetene svarer bare for sine egne adresser", "Adresseområdet for hver enhet"]}
+          merk={<p>Løsningsforslaget lister hver blokk i hele adresserommet, og har også en enhet kalt Accel. Her vises starten på listen.</p>}
           steg={
             <EksamenSteg>
-              <li>Finn adresselinjen som går direkte til CS på hver enhet.</li>
-              <li>For multiplekseren: finn hvilke adresselinjer som styrer valget, og hvilke faste verdier som går inn.</li>
-              <li>Skriv opp adresseområdet for hver enhet, og sjekk om to enheter overlapper.</li>
+              <li><strong>M1:</strong> 0x0000–0x07FF, og deretter 0x1000–0x17FF, 0x2000–0x27FF og så videre. Blokkene er 2 KiB, med en start hver 4 KiB.</li>
+              <li><strong>M2:</strong> 0x0000–0x0FFF og 0x2000–0x2FFF, og flere blokker etter samme mønster.</li>
             </EksamenSteg>
           }
-          svar={<p>M1 styres av A11, og er valgt når A11 = 0. Sensorveiledningen bruker den mest signifikante adressebiten som styrebit for multiplekseren, og godtar begge tolkningene av select-linjene. Skriv hvilken tolkning du bruker.</p>}
+          svar={<p>Skriv hvert adresseområde for M1 og M2 som egen linje. Flere linjer for samme enhet er godkjent.</p>}
         />
         <EksamenBoks
-          kilde="K23 oppgave 2: buss og digitallogikk"
-          sporsmal="Hvilke adresseområder har enhetene på bussen, og hva er problemet med bussen?"
-          gitt={["Adressekart for bussen", "Datalinjene drives når W er 0"]}
+          kilde="K23 oppgave 2: buss og digitallogikk (5 + 5 poeng)"
+          sporsmal="Skriv ned adressekartet til bussen. Bussen har et problem: hva er problemene, og hvorfor?"
+          gitt={["Datalinjene drives når W er 0", "ROM-en drives når den er påslått"]}
+          finne={<p>Adressekartet for ROM og RAM, og hva som er problemet med bussen.</p>}
           kunne={["Enable-logikken for hver enhet", "Overlappende adresser gir flere drivere på datalinjene"]}
           steg={
             <EksamenSteg>
-              <li>Finn Enable-logikken for hver enhet. RAM1 får Enable fra en XOR-port på to adresselinjer, RAM2 fra én adresselinje, og ROM fra en kombinasjon av adresselinjer med en NOR-port.</li>
-              <li>Bruk Enable til å finne adresseområdene. Les hver enhet nibble for nibble.</li>
-              <li>Sjekk om to enheter kan ha Enable samtidig. Da kan de drive datalinjene samtidig.</li>
+              <li><strong>ROM:</strong> 0x20–0x2F.</li>
+              <li><strong>RAM1:</strong> bruk et nibble-kart, for eksempel xx1x.x0xx og xx0x.x1xx.</li>
+              <li><strong>Problem:</strong> adressedekodingen er fragmentert, og flere enheter kan ha Enable samtidig.</li>
             </EksamenSteg>
           }
-          svar={<p>Sensorveiledningen har ROM på 0x20 til 0x2F. Hovedproblemet er overlappende adressedekoding, slik at flere enheter kan drive datalinjene samtidig.</p>}
+          svar={<p>ROM ligger på 0x20 til 0x2F. Hovedproblemet er overlappende adressedekoding, slik at flere enheter kan drive datalinjene samtidig.</p>}
         />
         <EksamenBoks
-          kilde="K24 oppgave 2.1: adressedekoding med Les-signal"
-          sporsmal="Hvilken verdi havner på databussen for hver kombinasjon av Adresse og Les? Svar som desimaltall."
-          gitt={["CPU med registrene Adresse og Les", "To SRAM-brikker med tabeller over minneinnholdet"]}
-          kunne={["En brikke svarer bare når Enable er 1", "Velg brikken og les verdien på adressen"]}
+          kilde="K24 oppgave 2.1: verdier fra SRAM (8 poeng)"
+          sporsmal="CPUen har registrene Adresse og Les. To SRAM-brikker svarer bare når Enable er 1. Fyll inn hvilken verdi som havner på databussen for kombinasjoner av Adresse og Les."
+          finne={<p>Verdien på databussen for kombinasjoner av Adresse og Les, i desimal.</p>}
+          paaKortet={["Figuren i oppgaven: Les[0] og Les[1] går til Enable på SRAM 1 og SRAM 2", "Figuren i oppgaven: adressebitene 3–0 og 7–4 går til hver sin brikke"]}
+          kunne={["Les bestemmer hvilken brikke som svarer", "Hver brikke bruker sitt halvbyte av adressen"]}
+          merk={<p>Tabellene i oppgaven er ikke gjengitt her. Figuren under viser samme mekanisme med egne tall.</p>}
           steg={
             <EksamenSteg>
-              <li>Les av figuren: Les[0] styrer Enable på SRAM 1, og Les[1] styrer Enable på SRAM 2. SRAM 1 får Adresse[3:0], og SRAM 2 får Adresse[7:4].</li>
-              <li>Velg den brikken som har Enable = 1, og les verdien på adressen den får.</li>
+              <li><strong>Les = 01:</strong> Les[0] gir SRAM 1. Den bruker de fire minst signifikante bitene. Adresse 00110011 gir adresse 0011 = 3, og verdien er 8.</li>
+              <li><strong>Les = 10:</strong> Les[1] gir SRAM 2. Den bruker de fire mest signifikante bitene. Adresse 00110011 gir adresse 0011 = 3, og verdien er 96.</li>
+              <li><strong>Les = 10, adresse 01001100:</strong> de fire mest signifikante bitene er 0100 = 4, og verdien i SRAM 2 er 65.</li>
+              <li><strong>Les = 01, adresse 10011010:</strong> de fire minst signifikante bitene er 1010 = 10, og verdien i SRAM 1 er 71.</li>
             </EksamenSteg>
           }
-          svar={
-            <ul>
-              <li>Adresse 00110011, Les 01: SRAM 1 på adresse 0011 = 3, verdi 8.</li>
-              <li>Adresse 00110011, Les 10: SRAM 2 på adresse 0011 = 3, verdi 96.</li>
-              <li>Adresse 01001100, Les 10: SRAM 2 på adresse 0100 = 4, verdi 65.</li>
-              <li>Adresse 10011010, Les 01: SRAM 1 på adresse 1010 = 10, verdi 71.</li>
-            </ul>
-          }
+          svar={<p>Løsningsforslaget: 8, 96, 65 og 71 for de fire eksemplene. For andre kombinasjoner brukes samme regel: Les velger brikke, og halvbyte velger rad.</p>}
         />
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Multiplekser: S = 1, I0 = 0 og I1 = 1. Hva er utgangen?">
           <p>Utgangen er I1, altså <strong>1</strong>.</p>
         </Svar>
@@ -888,9 +835,6 @@ export function TemaBusser() {
         </Svar>
         <Svar sporsmal="Buss: A[4-0] = 10100. Hva er A[4], A[2] og A[0], og hva er tallet?">
           <p>A[4] = 1, A[2] = 1, A[0] = 0. Tallet er <strong>20</strong>.</p>
-        </Svar>
-        <Svar sporsmal="Buss: hva er A[1] i 10110?">
-          <p>Bit nummer 1 er <strong>1</strong>. Bitene fra høyre er 0, 1, 1, 0 og 1.</p>
         </Svar>
       </section>
 
@@ -908,7 +852,7 @@ export function TemaBusser() {
   );
 }
 
-// Oversikten for ekstraforelesningen: læringsmål, eksamen, pensum og hva som er dekket i forelesning 2.
+// Oversikten for ekstraforelesningen: læringsmål, eksamen, pensum og sammenheng med andre forelesninger.
 export function OversiktE1() {
   return (
     <div className="t4160-tema">
@@ -921,37 +865,28 @@ export function OversiktE1() {
       </ul>
 
       <h3>Kunnskapstyper</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Type</th><th>Hva betyr det?</th></tr></thead>
-        <tbody>
-          <tr><td><KunnskapsTag type="maa" /></td><td>Du må skrive det ut av hodet på eksamen.</td></tr>
-          <tr><td><KunnskapsTag type="slaa" /></td><td>Det står på referansearket eller i oppgaven. Du må vite hvor.</td></tr>
-          <tr><td><KunnskapsTag type="grunn" /></td><td>Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</td></tr>
-        </tbody>
-      </table>
+      <ul className="t4160-kunnskap-liste">
+        <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+        <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+        <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+      </ul>
 
-      <h3>Eksamen og læringsmål</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Eksamensoppgaver (fra læringsutbyttedokumentet)</th></tr></thead>
-        <tbody>
-          <tr><td>T2.2 Heltall og logiske operasjoner</td><td>K26 oppgave 1, D25 oppgave 1.</td></tr>
-          <tr><td>T3.2 Kombinatorisk logikk</td><td>K24 oppgave 2, D23 oppgave 3, K23 oppgave 2, D22 oppgave 4 og 5, K22 oppgave 3.</td></tr>
-        </tbody>
-      </table>
+      <h3>Eksamensoppgaver i denne forelesningen</h3>
+      <ul>
+        <li><strong>T2.2:</strong> D22 oppgave 6.1, med ALU-en. Kontrollsignalene hører til tema 3.3.</li>
+        <li><strong>T3.2:</strong> D23 oppgave 1f og 3, K22 oppgave 3, K23 oppgave 2 og K24 oppgave 2.1.</li>
+      </ul>
 
       <Boks tittel="Sammenheng med andre forelesninger" variant="tips">
         <ul>
-          <li>T2.2 er også oppført i forelesning 2. Der står heks, to's komplement, fortegnsutvidelse og overflyt. Skift står bare i forelesning 2.</li>
+          <li>T2.2 er også i forelesning 2. Skift står bare i forelesning 2.</li>
           <li>Binær addisjon og ALU-en, som bruker den, er tema 3.3 i forelesning 5.</li>
           <li>Sekvensiell logikk, med flip-flopper og tilstandsmaskiner, er ekstraforelesning 2.</li>
         </ul>
       </Boks>
 
       <h3>Pensum</h3>
-      <p>
-        Pensum er Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Tema 2.2 er kapittel 2.4 (også oppgitt i lysarkene).
-        Tema 3.2 er vedlegg A: kapittel A-1 til A-3, A.5, A.7, A.8, A.10 og A.11.
-      </p>
+      <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Tema 2.2 er kapittel 2.4. Tema 3.2 er vedlegg A: kapittel A-1 til A-3, A.5, A.7, A.8, A.10 og A.11.</p>
     </div>
   );
 }

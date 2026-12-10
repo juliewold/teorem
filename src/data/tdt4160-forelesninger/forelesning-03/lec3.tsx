@@ -1,13 +1,15 @@
 import { type ReactNode } from "react";
-import { KunnskapsTag, Svar } from "../shared/innhold";
+import { Figur, KunnskapsTag, Svar } from "../shared/innhold";
+import { ReferansekortKnapp } from "../shared/referansekort";
 import { BitRad, KodeLinje, Legende, OppstartFigur } from "./lec3-figurer";
 import { KodingLab } from "./lec3-format";
 import { AddLab } from "./lec3-add";
 import { MinneLab, StakkSteg } from "./lec3-minne";
 import { DekodingsSteg, KodingsSteg, ProgramSteg } from "./lec3-sim";
 import { EksamenD22AdressebussOrd, EksamenD22Endian, EksamenD24, EksamenD25, EksamenK24Add, EksamenK24Beq, EksamenK24Lw, EksamenK25, EksamenK26Hex, EksamenK26Sub } from "./lec3-eksamen";
-import { koding, rolleFarge } from "./riscv";
+import { koding } from "./riscv";
 import { brikkeStil } from "./lec3-farger";
+import { FigurBeqHopp, FigurFormater, FigurKallSekvens, FigurRegisterRoller } from "./lec3-visuelt";
 
 // Forelesning 3: instruksjoner 2. Eksamensoppgavene styrer rekkefølgen. Figurene og simuleringene brukes til å løse dem selv.
 // Fargeregelen i alle figurer: samme rolle, samme farge (se docs/tdt4160-pedagogisk-standard.md).
@@ -52,25 +54,14 @@ export function Tema31() {
       <h3>2. Fra assembly til bits, og tilbake</h3>
       <KodingLab />
 
-      <h3>3. Hvorfor er formatene slik?</h3>
-      <div className="t4160-kort-rad">
-        <div className="t4160-kort">
-          <strong>Konstanter er vanlige</strong>
-          <code>addi x5, x20, -10</code>
-          <span>R-format har ingen plass til en konstant.</span>
-        </div>
-        <div className="t4160-kort">
-          <strong>Dekoding skal være enkel</strong>
-          <code>opcode = bit 6–0</code>
-          <span>Maskinen kan lese formatet før resten av ordet.</span>
-        </div>
-        <div className="t4160-kort">
-          <strong>Designprinsipp 3: gode løsninger krever kompromiss</strong>
-          <BitRad felt={koding("addi x5, x20, 1").felt} liten />
-          <BitRad felt={koding("sw x5, 1(x20)").felt} liten />
-          <span>Flere formater, men så like som mulig.</span>
-        </div>
-      </div>
+      <h3>3. Instruksjonsformatene</h3>
+      <p>Formatet står i opcode-feltet, og det bestemmer hvor de andre feltene ligger. Samme kolonne betyr det samme i flere formater. rs1 står for eksempel alltid på bit 19–15 i R, I, S og SB.</p>
+      <Figur tekst="De seks formatene med samme bitskala. Bit 31 er til venstre, og bit 0 er til høyre.">
+        <FigurFormater />
+      </Figur>
+      <ReferansekortKnapp sted="bit-diagrammene for R, I, S, SB, U og J under Instruksjonsformatene" />
+      <p>Eksempel: <code>addi x5, x20, -10</code>. Konstanten ligger i bit 31–20, og rs1, funct3 og rd ligger på samme bit som i R-formatet.</p>
+      <BitRad felt={koding("addi x5, x20, -10").felt} />
 
       <h3>Full simulator: ett felt om gangen</h3>
       <KodingsSteg />
@@ -83,7 +74,7 @@ export function Tema31() {
       <EksamenD25 />
       <EksamenD24 />
 
-      <h3>Prøv selv</h3>
+      <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="Hva er maskinkoden for addi x1, x0, 5, i heks?">
         <p><code>0x00500093</code>. Opcode 0010011, funct3 000, rs1 00000, rd 00001, imm 000000000101.</p>
       </Svar>
@@ -105,19 +96,12 @@ export function Tema32() {
         <KunnskapsTag type="grunn" /> <span>jal og jalr</span>
       </Mal>
 
-      <h3>1. PC-regelen</h3>
-      <div className="t4160-kort-rad">
-        <div className="t4160-kort" style={{ borderColor: "var(--muted)" }}>
-          <strong>Vanlig</strong>
-          <span className="t4160-pc-regel">PC = PC + 4</span>
-          <span>Neste instruksjon.</span>
-        </div>
-        <div className="t4160-kort" style={{ borderColor: rolleFarge("pc") }}>
-          <strong>Hopp</strong>
-          <span className="t4160-pc-regel" style={brikkeStil("pc")}>PC = PC + offset</span>
-          <span>Offsetet er relativt til PC.</span>
-        </div>
-      </div>
+      <h3>1. Hva skjer med PC?</h3>
+      <p>Vanlig flyt gir <code>PC = PC + 4</code>. Et hopp setter PC til PC pluss offsetet. Offsetet er relativt til PC, så programmet kan flyttes uten at hoppene må endres.</p>
+      <Figur tekst="beq på PC 8 med offset +8. Verdiene er ulike gir PC 12, og verdiene er like gir PC 16.">
+        <FigurBeqHopp />
+      </Figur>
+      <ReferansekortKnapp sted="instruksjonslisten (beq er format SB) og bit-diagrammet for SB" />
 
       <h3>2. Følg et program med en beslutning</h3>
       <p>Trykk «Neste steg» til beq er på PC 20. Når x3 og x4 er like, hopper beq over addi x5, og PC blir 28.</p>
@@ -125,9 +109,9 @@ export function Tema32() {
 
       <h3>3. Eksamensoppgave: beq</h3>
       <EksamenK24Beq />
-      <p className="t4160-merk">K25 oppgave 2.5 og D24 oppgave 2.3 spør om kontrollsignalene for beq i enkeltsykelprosessoren. Det hører til forelesning 4.</p>
+      <p className="t4160-merk">K25 oppgave 2.5 spør om kontrollsignalene for beq i enkeltsykelprosessoren. Det er stoff fra forelesning 4.</p>
 
-      <h3>Prøv selv</h3>
+      <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="beq x1, x2, +8 står på PC 8. x1 og x2 er ulike. Hva er PC etterpå?">
         <p>12. Ingen hopp, så PC = 8 + 4.</p>
       </Svar>
@@ -135,22 +119,13 @@ export function Tema32() {
         <p>16. Hopp: PC = 8 + 8.</p>
       </Svar>
       <Utvid tittel="Hvorfor er offsetet relativt til PC?">
-        <p>Da kan programmet flyttes uten at hoppene må endres. Det er PC-relativ adressering (lysark 43).</p>
+        <p>Da kan programmet flyttes uten at hoppene må endres. Det er PC-relativ adressering.</p>
       </Utvid>
     </div>
   );
 }
 
 // ---- Tema 2.3: funksjonskall og stakk ----
-
-const KALL_STEG = [
-  { nr: 1, tekst: "Legg argumentene i a0–a7" },
-  { nr: 2, tekst: "Hopp med jal. ra får returadressen" },
-  { nr: 3, tekst: "Lagre det som må huskes på stakken" },
-  { nr: 4, tekst: "Utfør oppgaven" },
-  { nr: 5, tekst: "Legg returverdien i a0" },
-  { nr: 6, tekst: "Hent tilbake, og hopp tilbake med jalr" },
-];
 
 export function Tema33() {
   return (
@@ -163,11 +138,9 @@ export function Tema33() {
       </Mal>
 
       <h3>1. Seks steg</h3>
-      <ol className="t4160-kjede-vertikal">
-        {KALL_STEG.map(s => (
-          <li key={s.nr}><span className="t4160-steg-nr">{s.nr}</span>{s.tekst}</li>
-        ))}
-      </ol>
+      <Figur tekst="Et funksjonskall i seks steg. Fargen viser hva steget bruker: argumenter, returadresse, stakk eller returverdi.">
+        <FigurKallSekvens />
+      </Figur>
 
       <h3>2. Stakken, steg for steg</h3>
       <p>Hver funksjon får sitt område på stakken. Trykk «Neste steg», og legg merke til sp og til verdiene i minnet.</p>
@@ -180,23 +153,16 @@ export function Tema33() {
       <h3>4. Samme program, med registre og minne synlig</h3>
       <ProgramSteg start="stakk" />
 
-      <h3>5. Kallkonvensjon</h3>
-      <p>Alle funksjoner må bruke registrene på samme måte. Referansekortet viser hvilke registre som bevares ved et kall og hvilke som ikke gjør det.</p>
-      <table className="t4160-tabell">
-        <thead><tr><th>Register</th><th>Brukes til</th></tr></thead>
-        <tbody>
-          <tr><td>a0–a7</td><td>Argumenter og returverdi</td></tr>
-          <tr><td>ra (x1)</td><td>Returadresse</td></tr>
-          <tr><td>sp (x2), fp (x8)</td><td>Stakk og rammen for funksjonen</td></tr>
-          <tr><td>s0–s11</td><td>Lagrede registre: en funksjon må gjenopprette dem</td></tr>
-          <tr><td>t0–t6</td><td>Midlertidige registre: kan endres fritt</td></tr>
-        </tbody>
-      </table>
+      <h3>5. Registrene og kallkonvensjonen</h3>
+      <Figur tekst="Registrene etter bruk. En funksjon må la s-registrene ha samme verdi når den returnerer, mens t-registrene kan endres fritt.">
+        <FigurRegisterRoller />
+      </Figur>
+      <ReferansekortKnapp sted="registertabellen: ABI-navnet, x-nummeret og bruken av registeret" />
 
       <h3>Eksamen</h3>
       <p>Ingen av de undersøkte oppgavene i K26, D25, K25 eller D24 spør om funksjonskall. Praktisk øving 2 bygger på denne delen.</p>
 
-      <h3>Prøv selv</h3>
+      <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="Hvilket register har returadressen etter jal ra, +12?">
         <p>ra (x1). Det er PC + 4 på hoppstedet.</p>
       </Svar>
@@ -251,7 +217,7 @@ export function Tema34() {
       <EksamenD22Endian />
       <EksamenD22AdressebussOrd />
       <Utvid tittel="Hvorfor 2^20 og ikke 2^18?">
-        <p>En 20-bit adressebuss gir 2^20 adresser. Med byteadresserbart minne er hver adresse én byte. Først når vi teller ord på 4 byte, blir det 2^18.</p>
+        <p>En 20-bit adressebuss gir 2^20 adresser, og hver adresse peker på én byte. Hvis du teller ord på 4 byte, blir antallet ord 2^18. Oppgaven i D22 spør om antall adresser, og sensorveiledningen godtar 2^20.</p>
       </Utvid>
 
       <h3>4. De fire adressemodusene</h3>
@@ -298,7 +264,7 @@ export function Tema34() {
         </div>
       </div>
 
-      <h3>Prøv selv</h3>
+      <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="Hvilke to instruksjoner setter x5 til 0x12345678?">
         <p><code>lui x5, 0x12345</code> og <code>addi x5, x5, 0x678</code>. Bit 11 i 0x678 er 0, så lui trenger ingen justering.</p>
       </Svar>
@@ -330,11 +296,11 @@ export function OversiktF3() {
         <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
         <tbody>
           <tr><td>T2.1 Instruksjoner</td><td>Tema 2.1 (to sider)</td><td>K24 1.1–1.3, K26 1.1–1.3, D25, K25, D24 1.2–1.3</td></tr>
-          <tr><td>T2.3 Funksjonskall</td><td>Tema 2.3</td><td>Ingen av de undersøkte oppgavene. Lysark 22–28.</td></tr>
-          <tr><td>T2.4 Diverse</td><td>Tema 2.4</td><td>K24 1.2, D22 1. Lysark 41–51.</td></tr>
+          <tr><td>T2.3 Funksjonskall</td><td>Tema 2.3</td><td>Ingen eksamensoppgaver i de siste eksamenene.</td></tr>
+          <tr><td>T2.4 Diverse</td><td>Tema 2.4</td><td>K24 1.2, D22 oppgave 1</td></tr>
         </tbody>
       </table>
-      <p className="t4160-merk">Denne oversikten dekker de undersøkte oppgavene. K24 og D22 er nå gjennomgått.</p>
+      <p className="t4160-merk">Oppgavene i tabellen er hentet fra eksamenene som er gått gjennom. Kortene i hvert tema viser hvilken oppgave og hvilket år hver av dem er fra.</p>
     </div>
   );
 }

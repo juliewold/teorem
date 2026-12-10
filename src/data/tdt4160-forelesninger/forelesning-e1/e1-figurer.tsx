@@ -109,7 +109,7 @@ export function FigurPort({ port, a, b }: { port: Port; a: Bit; b: Bit }) {
     : "M70 20 Q105 55 70 90 Q115 90 145 55 Q115 20 70 20 Z";
   const spiss = erAnd ? 140 : 145;
   return (
-    <Figure label={`Symbolet for ${port}-porten. A = ${a}, B = ${b}, og utgangen er ${ut}.`} width={300} height={120}>
+    <Figure label={`Symbolet for ${port}-porten. A = ${a}, B = ${b}, og utgangen er ${ut}.`} width={380} height={120}>
       <Ledning punkter={[[10, 35], [72, 35]]} verdi={a} />
       <Ledning punkter={[[10, 75], [72, 75]]} verdi={b} />
       <path d={kropp} fill={ut === 1 ? rolleStil(ROLLE_FOR.verdi).bg : PANEL} stroke={ledningFarge(ut === 1)} strokeWidth={2.5} />
@@ -117,7 +117,7 @@ export function FigurPort({ port, a, b }: { port: Port; a: Bit; b: Bit }) {
       <Ledning punkter={[[harSirkel ? spiss + 11 : spiss, 55], [260, 55]]} verdi={ut} />
       <text x={6} y={30} style={{ fill: MUTED }} fontSize={13}>A</text>
       <text x={6} y={70} style={{ fill: MUTED }} fontSize={13}>B</text>
-      <text x={268} y={60} style={{ fill: INK }} fontSize={14} fontWeight={650}>Ut = {ut}</text>
+      <text x={300} y={60} style={{ fill: INK }} fontSize={14} fontWeight={650}>Ut = {ut}</text>
     </Figure>
   );
 }
@@ -270,7 +270,7 @@ export function FigurSopKrets() {
   const mal = rolleStil(ROLLE_FOR.mål);
   const linje = (x1: number, y1: number, x2: number, y2: number) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={MUTED} strokeWidth={1.6} />;
   return (
-    <Figure label="Sannhetstabell for O = A̅B + BC. O er 1 på radene 010, 011 og 111, og kretsen har en inverter, to AND-porter og en OR-port." width={660} height={300}>
+    <Figure label="Sannhetstabell for O = A̅B + BC. O er 1 på radene 010, 011 og 111, og kretsen har en inverter, to AND-porter og en OR-port." width={660} height={310}>
       <Tx x={20} y={22} bold>A B C</Tx>
       <Tx x={150} y={22} bold>O</Tx>
       {rader.map((r, i) => {
@@ -310,7 +310,7 @@ export function FigurSopKrets() {
       <OrPort x={580} y={80} />
       <line x1={626} y1={100} x2={642} y2={100} stroke={MUTED} strokeWidth={1.6} />
       <Tx x={646} y={104} bold>O</Tx>
-      <Tx x={150} y={292} size={12} fill={MUTED}>Kretsen er samme uttrykk som tabellen: én AND-port per ledd, og en OR-port til slutt.</Tx>
+      <Tx x={20} y={292} size={12} fill={MUTED}>Kretsen er samme uttrykk som tabellen: én AND-port per ledd, og en OR-port til slutt.</Tx>
     </Figure>
   );
 }
@@ -340,3 +340,69 @@ export function FigurBuss() {
     </Figure>
   );
 }
+
+// K24 oppgave 2.1: adressen på 8 bit går til to brikker. Les[0] og Les[1] velger hvilken brikke som svarer,
+// og hver brikke bruker sitt eget halvbyte av adressen. Tallene i brikkene kommer fra tabellen som sendes inn.
+export function FigurSramValg({ bits, les, sram1, sram2 }: { bits: Bit[]; les: Bit[]; sram1: number[]; sram2: number[] }) {
+  const hoy = parseInt(bits.slice(0, 4).join(""), 2);
+  const lav = parseInt(bits.slice(4).join(""), 2);
+  const en1 = les[0] === 1 && les[1] === 0;
+  const en2 = les[1] === 1 && les[0] === 0;
+  const konflikt = les[0] === 1 && les[1] === 1;
+  const verdi = en1 ? sram1[lav] : en2 ? sram2[hoy] : null;
+  const s1 = rolleStil(ROLLE_FOR.kilde);
+  const s2 = rolleStil(ROLLE_FOR.kilde2);
+  const sv = rolleStil(ROLLE_FOR.minne);
+  const x = (i: number) => 40 + i * 48;
+  const utfall = konflikt
+    ? "Les = 11: begge brikker svarer, og bussen har en konflikt"
+    : verdi !== null
+      ? `Verdi på databussen: ${verdi}`
+      : "Les = 00: ingen brikke svarer";
+  return (
+    <Figure label={`Adressen ${bits.join("")} med Les ${les[1]}${les[0]}. ${utfall}.`} width={640} height={300}>
+      <text x={40} y={22} style={{ fill: INK }} fontSize={13} fontWeight={650}>Adresse (8 bit)</text>
+      {bits.map((b, i) => {
+        const bitNr = 7 - i;
+        const lavBit = i >= 4;
+        const stil = b === 1 ? (lavBit ? s1 : s2) : null;
+        return (
+          <g key={i}>
+            <text x={x(i) + 19} y={50} textAnchor="middle" fontSize={11} style={{ fill: MUTED }}>{bitNr}</text>
+            <rect x={x(i)} y={56} width={38} height={40} rx={6} fill={stil ? stil.bg : PANEL} stroke={stil ? stil.c : LINE} strokeWidth={1.4} />
+            <text x={x(i) + 19} y={81} textAnchor="middle" fontSize={15} fontWeight={700} style={{ fill: stil ? stil.tekst : MUTED }}>{b}</text>
+          </g>
+        );
+      })}
+      <path d={`M${x(4)} 104 V110 H414 V104`} fill="none" stroke={s1.c} strokeWidth={2} />
+      <path d={`M40 104 V110 H222 V104`} fill="none" stroke={s2.c} strokeWidth={2} />
+      <text x={323} y={130} textAnchor="middle" fontSize={13} style={{ fill: INK }}>SRAM 1 bruker bit 3–0</text>
+      <text x={323} y={148} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: INK }}>adresse {lav}</text>
+      <text x={131} y={130} textAnchor="middle" fontSize={13} style={{ fill: INK }}>SRAM 2 bruker bit 7–4</text>
+      <text x={131} y={148} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: INK }}>adresse {hoy}</text>
+      {[0, 1].map(k => {
+        const aktiv = les[k] === 1;
+        const s = k === 0 ? s1 : s2;
+        return (
+          <g key={k}>
+            <rect x={460} y={56 + k * 52} width={160} height={40} rx={6} fill={aktiv ? s.bg : PANEL} stroke={aktiv ? s.c : LINE} strokeWidth={1.4} />
+            <text x={472} y={81 + k * 52} fontSize={13} style={{ fill: INK }}>{`Les[${k}] = ${les[k]}`}</text>
+          </g>
+        );
+      })}
+      {[
+        { navn: "SRAM 1", en: en1, v: en1 ? sram1[lav] : null, s: s1, y: 166 },
+        { navn: "SRAM 2", en: en2, v: en2 ? sram2[hoy] : null, s: s2, y: 236 },
+      ].map(c => (
+        <g key={c.navn}>
+          <rect x={460} y={c.y} width={160} height={56} rx={8} fill={c.en ? c.s.bg : PANEL} stroke={c.en ? c.s.c : LINE} strokeWidth={c.en ? 2 : 1.2} />
+          <text x={472} y={c.y + 22} fontSize={13} fontWeight={700} style={{ fill: INK }}>{c.navn}</text>
+          <text x={472} y={c.y + 41} fontSize={12} style={{ fill: c.en ? INK : MUTED }}>{c.en ? `svarer med ${c.v}` : "svarer ikke"}</text>
+        </g>
+      ))}
+      <rect x={40} y={262} width={580} height={30} rx={6} fill={sv.bg} stroke={sv.c} strokeWidth={1.4} />
+      <text x={52} y={282} fontSize={14} fontWeight={650} style={{ fill: sv.tekst }}>{utfall}</text>
+    </Figure>
+  );
+}
+

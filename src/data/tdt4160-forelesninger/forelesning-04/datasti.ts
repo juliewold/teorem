@@ -1,4 +1,4 @@
-// Datastien til enkeltsykelprosessoren i forelesning 4. Modellen følger figur 4.21 i læreboken (RISC-V-utgaven) og lysarkene 25 og 36–38.
+// Datastien til enkeltsykelprosessoren i forelesning 4. Modellen følger figur 4.21 i læreboken (RISC-V-utgaven).
 // Prosessoren støtter add, sub, and, or (R-format), lw (I-format), sw (S-format) og beq (B-format).
 // Ren TypeScript uten importer, slik at logikken kan testes direkte (tests/tdt4160-forelesning-4.test.mjs).
 // Registerverdier og minneord er 32-bit usignerte tall. Minneadresser må være delelige med 4.
@@ -38,7 +38,7 @@ export function grupperFraOpcode(opcode: number): Gruppe | undefined {
   return (Object.keys(OPCODE_FOR_GRUPPE) as Gruppe[]).find(g => OPCODE_FOR_GRUPPE[g] === opcode);
 }
 
-// «ALU control»: ALUOp og funct-feltene gir kontrollsignalene til ALUen (lysark 38).
+// «ALU control»: ALUOp og funct-feltene gir kontrollsignalene til ALUen (læreboken).
 // Ved ALUOp 00 (lw og sw) er ALUen en adderer, og ved ALUOp 01 (beq) er den en subtraherer. Ved 10 avgjør funct7 og funct3.
 export const SUB_FUNCT7 = 0b0100000;
 export function aluKontroll(aluOp: AluOp, funct7: number, funct3: number): { kode: AluKode; operasjon: "AND" | "OR" | "add" | "subtract" } {
@@ -213,7 +213,7 @@ export const STEG_TITTEL: Record<Steg, string> = {
   pc: "Velg neste PC",
 };
 
-// Eksemplene følger lysark 29–33. Registerverdiene og minneordene er de samme som på lysarkene.
+// Eksemplene viser utførelsen av tre instruksjoner. Registerverdiene og minneordene er startverdier for eksemplene.
 export type Eksempel = {
   asm: string;
   ord: number;
@@ -226,15 +226,15 @@ export type Eksempel = {
   etikett?: string;
 };
 
-const MINNE_LYSARK = { 1024: 15, 1028: 16, 1032: 17 };
+const MINNE_EKSEMPEL = { 1024: 15, 1028: 16, 1032: 17 };
 
 export const EKSEMPLER: Eksempel[] = [
   { asm: "add x3, x1, x2", ord: 0x002081b3, pc: 0, registre: { 1: 10, 2: 20, 3: 12 }, minne: {}, kommentar: "x3 har verdien 12 før instruksjonen." },
   { asm: "sub x3, x1, x2", ord: 0x402081b3, pc: 0, registre: { 1: 10, 2: 20, 3: 12 }, minne: {}, kommentar: "Subtraksjon bruker funct7 = 0100000." },
   { asm: "and x3, x1, x2", ord: 0x0020f1b3, pc: 0, registre: { 1: 10, 2: 20, 3: 12 }, minne: {}, kommentar: "Bitvis AND. 01010 og 10100 gir 00000." },
   { asm: "or x3, x1, x2", ord: 0x0020e1b3, pc: 0, registre: { 1: 10, 2: 20, 3: 12 }, minne: {}, kommentar: "Bitvis OR. 01010 og 10100 gir 11110." },
-  { asm: "lw x5, 8(x4)", ord: 0x00822283, pc: 0, registre: { 4: 1024, 5: 20 }, minne: { ...MINNE_LYSARK }, kommentar: "Adressen er x4 + 8 = 1032." },
-  { asm: "sw x10, -4(x1)", ord: 0xfea0ae23, pc: 0, registre: { 1: 1032, 10: 2 }, minne: { ...MINNE_LYSARK }, kommentar: "Adressen er x1 − 4 = 1028." },
+  { asm: "lw x5, 8(x4)", ord: 0x00822283, pc: 0, registre: { 4: 1024, 5: 20 }, minne: { ...MINNE_EKSEMPEL }, kommentar: "Adressen er x4 + 8 = 1032." },
+  { asm: "sw x10, -4(x1)", ord: 0xfea0ae23, pc: 0, registre: { 1: 1032, 10: 2 }, minne: { ...MINNE_EKSEMPEL }, kommentar: "Adressen er x1 − 4 = 1028." },
   { asm: "beq x1, x2, 8", ord: 0x00208463, pc: 16, registre: { 1: 2, 2: 2 }, minne: {}, kommentar: "x1 er lik x2, så hoppet tas.", etikett: "tatt" },
   { asm: "beq x1, x2, 8", ord: 0x00208463, pc: 16, registre: { 1: 15, 2: 2 }, minne: {}, kommentar: "x1 er ulik x2, så hoppet tas ikke.", etikett: "ikke tatt" },
 ];

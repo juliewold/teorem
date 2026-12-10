@@ -1,5 +1,5 @@
 // Små assemblyprogrammer som brukes i den stegvise kjøringen i forelesning 3. Hver linje er én 32-bit instruksjon,
-// og linje n ligger på byteadresse 4·n. Hopp og grener bruker byteoffset, som i lysarkene.
+// og linje n ligger på byteadresse 4·n. Hopp og grener bruker byteoffset.
 
 export type Program = { id: string; tittel: string; forklaring: string; linjer: string[] };
 

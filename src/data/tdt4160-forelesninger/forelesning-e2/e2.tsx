@@ -171,7 +171,7 @@ function DVippeKalkulator() {
         <FigurDVippe flanke={flanke} C={vis(klokke)} D={vis(dHist)} Q={vis(qAlle)} />
       </Figur>
       <p>
-        Q er {q}. Endre D mellom flankene og se at Q ikke endrer seg før neste {flanke} flanke. Lysark 12 bruker synkende flanke, og lysark 13 stigende.
+        Q er {q}. Endre D mellom flankene og se at Q ikke endrer seg før neste {flanke} flanke. Synkende og stigende flanke gir samme prinsipp.
         Begge er gyldige, og valget bestemmer når Q endrer seg.
       </p>
     </div>
@@ -384,8 +384,7 @@ export function TemaMinne() {
           verdien den hadde før, og den verdien lagres i kretsen.
         </p>
         <p>
-          Minnet bygges ved å sende utgangen fra en port tilbake til inngangen. To NOR-porter som låser hverandre danner en SR-lås. En lås husker
-          verdien så lenge kretsen står, men den endrer seg med en gang inngangene endres.
+          Minnet bygges ved å sende utgangen tilbake til inngangen. Figuren under viser SR-låsen.
         </p>
       </section>
 
@@ -426,8 +425,11 @@ export function TemaMinne() {
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
         <EksamenBoks
-          kilde="D22 oppgave 3: SR-lås med S = 0, R = 0, Q = 0 og Q̄ = 1 (5 poeng)"
-          sporsmal="Forklar i korte trekk hva som skjer når S settes til 1 og deretter tilbake til 0. Ta med tilstandene til Q og Q̄."
+          kilde="D22 oppgave 3.1: SR-lås med S = 0, R = 0, Q = 0 og Q̄ = 1 (oppgaven er 5 poeng)"
+          sporsmal="Forklar i korte trekk hva som skjer når vi setter S-inngangen til 1 og tilbake til 0. Ta med tilstandene til Q og Q̄."
+          finne={<p>Hva som skjer med Q og Q̄ når S går til 1 og tilbake til 0.</p>}
+          gitt={["SR-låsen med S = 0, R = 0, Q = 0 og Q̄ = 1"]}
+          paaKortet={["Figuren: de to kryssede NOR-portene. Den øverste gir Q̄, og den nederste gir Q."]}
           kunne={["Hva NOR-porten gir når én inngang er 1", "Hva låsen holder når S og R er 0"]}
           steg={
             <EksamenSteg>
@@ -441,7 +443,7 @@ export function TemaMinne() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Hva er Q etter at S har vært 1, og deretter er 0 mens R er 0?">
           <p>Q er 1. Låsen holder verdien som ble satt.</p>
         </Svar>
@@ -509,9 +511,11 @@ export function TemaVipper() {
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
         <EksamenBoks
-          kilde="D22 oppgave 7: 2-bit ALU, med 0 ns for koblinger og 1 ns per port"
+          kilde="D22 oppgave 7.1: 2-bit ALU, med 0 ns for koblinger og 1 ns per port"
           sporsmal="Hva er den verst tenkelige kritiske stien i ALU-en? Forutsetningen er 0 ns for koblinger og 1 ns per logisk port."
+          finne={<p>Den verst tenkelige kritiske stien, og forsinkelsen langs den.</p>}
           gitt={["0 ns for koblinger", "1 ns per logisk port"]}
+          paaKortet={["Løsningsforslaget: den lengste veien går fra A0 (ENA0) gjennom inngangslogikken og menteberegningen fra bit 0, til R1"]}
           kunne={["Finne den lengste veien fra en inngang til en utgang", "Summere forsinkelsen per port"]}
           steg={
             <EksamenSteg>
@@ -525,7 +529,7 @@ export function TemaVipper() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Kretsen har 5 porter på lengste vei, og 1 ns per port. Hva er minste klokkeperiode, med tProp = 0 og tSetup = 0?">
           <p>5 ns. T ≥ 0 + 5 · 1 ns + 0 = 5 ns.</p>
         </Svar>
@@ -605,7 +609,7 @@ export function TemaRegistre() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Write er 0. Hva skjer med det lagrede registeret på klokkeflanken?">
           <p>Ingenting. Muxen velger den gamle verdien, så registeret beholder den.</p>
         </Svar>
@@ -663,9 +667,11 @@ export function TemaTilstand() {
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
         <EksamenBoks
-          kilde="Eksamen august 2021 oppgave 4a: tilstandsmaskin med to vipper og tre inngangsbit"
+          kilde="August 2021, oppgave 2: tilstandsmaskin med to vipper og tre inngangsbit"
           sporsmal="Hva er utgangssekvensen X når inngangene er 000, 001, 010, 100 og 000, og tilstanden er 00 før den første?"
+          finne={<p>Utgangssekvensen X, med ett bit per inngangsmønster.</p>}
           gitt={["Tre inngangsbit i2 i1 i0", "To vipper Q1 Q0, startverdi 00"]}
+          paaKortet={["Tilstandstabellen for Q1 og Q0, og utgangen X, som oppgaven har funnet ut"]}
           kunne={["Lage tilstandstabellen", "Lese X i tilstanden som nås etter hver inngang"]}
           steg={
             <EksamenSteg>
@@ -680,10 +686,11 @@ export function TemaTilstand() {
         />
         <K21Tabell />
         <EksamenBoks
-          kilde="D22 oppgave 2: to positivt flankestyrte vipper, og out etter A–H"
+          kilde="D22 oppgave 2.1 og 2.2: to positivt flankestyrte vipper, og out etter A–H"
           sporsmal="Skriv tilstanden til out for hver av bokstavene A–H, og hvor mange unike tilstander kretsen går gjennom."
+          finne={<p>Verdien av out ved hver bokstav A–H, og antall unike tilstander.</p>}
           gitt={["Input per flanke, som et tidsdiagram", "Startverdi 0 for begge vippene"]}
-          ref={["Positivt flankestyrte vipper"]}
+          paaKortet={["Figuren: AND-porten før D-vippe 1, inverteren mellom vippene, og OR-porten før out"]}
           kunne={["Lese kretsen fra vippene til utgangen", "Finne Q1 og Q2 etter hver flanke"]}
           steg={
             <EksamenSteg>
@@ -692,7 +699,7 @@ export function TemaTilstand() {
               <li>Skriv verdiene for A–H. Tell de unike tilstandene.</li>
             </EksamenSteg>
           }
-          svar={<p>Løsningsforslaget gir A–H som 1 1 1 0 1 1 1 0, og 4 unike tilstander (2² = 4). Simuleringen over viser at alle fire tilstandene faktisk besøkes.</p>}
+          svar={<p>Løsningsforslaget gir A–H som 1 1 1 0 1 1 1 0, og 4 unike tilstander (2² = 4), som er alle mulige tilstander for to vipper.</p>}
         />
         <EksamenKalkulator />
       </section>
@@ -709,7 +716,7 @@ export function TemaTilstand() {
       </section>
 
       <section>
-        <h3>Prøv selv</h3>
+        <h3>Prøv selv: egenutviklede spørsmål</h3>
         <Svar sporsmal="Trafikklyset er i tilstand 01 (Vent 1). Hva skjer når Bytt = 0 på klokkeflanken?">
           <p>Tilstanden blir 01 igjen. Bytt = 0 gir løkken, så GV og GH er fortsatt 0.</p>
         </Svar>
@@ -773,8 +780,8 @@ export function OversiktE2() {
 
       <Boks tittel="Kilder og avvik" variant="pensum">
         <ul>
-          <li>Lysarkene for ekstraforelesning 2 bruker synkende flanke for D-vippen på lysark 12, og stigende på lysark 13. Begge gir samme prinsipp, og simuleringen lar deg velge.</li>
-          <li>Eksamenskretsen i D22 oppgave 2 er tegnet av oss etter figuren i oppgaven. Verdiene er kontrollert mot løsningsforslaget.</li>
+          <li>D-vippen kan trigges av synkende eller stigende flanke. Begge gir samme prinsipp, og simuleringen lar deg velge.</li>
+          <li>Kretsen i D22 oppgave 2 er tegnet etter figuren i oppgaven.</li>
         </ul>
       </Boks>
 
