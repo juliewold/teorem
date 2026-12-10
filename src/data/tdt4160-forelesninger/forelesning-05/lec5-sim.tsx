@@ -2,7 +2,7 @@ import { useState } from "react";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { ROLLE_FOR } from "../shared/farger";
 import { FigurAluKontroll, FigurEnBitAlu } from "./lec5-visuelt";
-import { addBits, enBitAlu, medFortegn, multiplikasjonsSteg, tilBitsMsf, type Bit } from "./lec5-logikk";
+import { addBits, divisjon, divisjonsSteg, enBitAlu, medFortegn, multiplikasjonsSteg, simdAdd, sltSet, tilBitsMsf, type Bit } from "./lec5-logikk";
 
 // Simuleringene i forelesning 5. Hver simulering viser krets, bitverdier, kontrollsignaler og resultat samtidig.
 // Bitene klikkes direkte. Alle beregninger ligger i lec5-logikk.ts, og tegningene i lec5-visuelt.tsx.
@@ -125,11 +125,13 @@ export function SimFlerbitAdder() {
 
 // ---- Simulering 3: ALU-kontroll ----
 
-const OPER: Array<{ navn: string; valgt: number; sub: boolean }> = [
-  { navn: "AND", valgt: 0, sub: false },
-  { navn: "OR", valgt: 1, sub: false },
-  { navn: "add", valgt: 2, sub: false },
-  { navn: "subtract", valgt: 3, sub: true },
+// Operation-koden er 2 bit: 00 AND, 01 OR, 10 add, 11 Less (slt). Subtract er add med Bnegate = 1.
+const OPER: Array<{ navn: string; valgt: number; kode: string; sub: boolean }> = [
+  { navn: "AND", valgt: 0, kode: "00", sub: false },
+  { navn: "OR", valgt: 1, kode: "01", sub: false },
+  { navn: "add", valgt: 2, kode: "10", sub: false },
+  { navn: "subtract", valgt: 3, kode: "10", sub: true },
+  { navn: "slt", valgt: 4, kode: "11", sub: true },
 ];
 
 export function SimAluKontroll() {
@@ -144,6 +146,7 @@ export function SimAluKontroll() {
   let res: number;
   if (valgt === 0) res = a & b;
   else if (valgt === 1) res = a | b;
+  else if (valgt === 4) res = sltSet(a, b, n);
   else res = addBits(a, bEff, cin, n).sum;
   const zero = res === 0 ? 1 : 0;
   return (
@@ -160,7 +163,8 @@ export function SimAluKontroll() {
           ))}
         </div>
         <div className="t4160-sim-utfall">
-          <p>Kontrollsignalene: Ainvert = 0, Bnegate = {oper.sub ? 1 : 0}, Operation = {oper.valgt >> 1}{oper.valgt & 1}. Signalveien går gjennom {valgt === 0 ? "AND-porten" : valgt === 1 ? "OR-porten" : "adderen"} til Result.</p>
+          <p>Kontrollsignalene: Ainvert = 0, Bnegate = {oper.sub ? 1 : 0}, Operation = {oper.kode}. Signalveien går gjennom {valgt === 0 ? "AND-porten" : valgt === 1 ? "OR-porten" : "adderen"} til Result.</p>
+          {valgt === 4 ? <p>slt: adderen gir a − b. Sum-MSB xor Overflow blir Set, som går til Less i bit 0. Resultatet er 1 hvis a &lt; b med fortegn.</p> : null}
           <p>Resultat <strong>{tilBitsMsf(res, n).join("")}</strong> ({heks(res, n)}). Zero = <strong>{zero}</strong>.</p>
         </div>
       </div>
@@ -202,6 +206,138 @@ export function SimMultiplikasjon() {
           </p>
           {steg === 4 ? <p className="t4160-sim-utfall">Ferdig: produktet er {tilBitsMsf(produkt, 8).join("")} ({produkt}).</p> : null}
         </div>
+      </div>
+    </div>
+  );
+}
+
+// ---- Simulering 5: divisjon steg for steg ----
+
+const DIV_EKSEMPLER: Array<{ navn: string; u: number; d: number }> = [
+  { navn: "104 : 14", u: 104, d: 14 },
+  { navn: "100 : 13", u: 100, d: 13 },
+  { navn: "47 : 5", u: 47, d: 5 },
+];
+
+// Negative tall skrives med minustegn, slik matematikken gjør det.
+function tall(n: number) {
+  return String(n).replace("-", "−");
+}
+
+function bin(n: number, bredde: number) {
+  return tilBitsMsf(n & ((1 << bredde) - 1), bredde).join("");
+}
+
+export function SimDivisjon() {
+  const n = 4;
+  const [u, setU] = useState(104);
+  const [d, setD] = useState(14);
+  const [steg, setSteg] = useState(0);
+  const reset = () => setSteg(0);
+  const gyldig = d !== 0;
+  const sekvens = gyldig ? divisjonsSteg(u, d, n) : [];
+  const forrige = gyldig && steg > 0 ? sekvens[steg - 1] : null;
+  const rest = forrige ? forrige.restEtter : u;
+  const kvot = forrige ? forrige.kvotientEtter : 0;
+  // Divisoren ligger i de øverste bitene og skiftes høyre hvert steg, slik lysarkene viser det.
+  const skiftet = gyldig ? ((d << n) & 0xff) >> steg : 0;
+  const neste = gyldig && steg < sekvens.length ? sekvens[steg] : null;
+  const { kvotient, rest: slutrest } = gyldig ? divisjon(u, d, n) : { kvotient: 0, rest: 0 };
+  const forStor = gyldig && kvotient > 15;
+  return (
+    <div className="t4160-sim">
+      <div className="t4160-sim-kontroll">
+        <BitKnapper navn="Utbytte" verdi={u} bredde={8} rolle={ROLLE_FOR.kilde} onEndre={v => { setU(v); reset(); }} />
+        <BitKnapper navn="Divisor" verdi={d} bredde={4} rolle={ROLLE_FOR.kilde2} onEndre={v => { setD(v); reset(); }} />
+        <div className="t4160-sim-knapper" role="group" aria-label="Eksempler">
+          {DIV_EKSEMPLER.map(f => (
+            <button key={f.navn} type="button" className="t4160-knapp" onClick={() => { setU(f.u); setD(f.d); reset(); }}>
+              {f.navn}
+            </button>
+          ))}
+        </div>
+        {!gyldig ? (
+          <p className="t4160-sim-utfall">Divisjon med 0 er ikke lov. Maskinvaren må gi avbrudd.</p>
+        ) : (
+          <>
+            <div className="t4160-sim-knapper" role="group" aria-label="Steg">
+              <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige steg</button>
+              <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.min(sekvens.length, steg + 1))} disabled={steg === sekvens.length}>Neste steg</button>
+              <button type="button" className="t4160-knapp" onClick={reset}>Start på nytt</button>
+            </div>
+            <div className="t4160-sim-maskin" aria-live="polite">
+              <div className="t4160-sim-rad"><span className="t4160-sim-navn">Rest</span><span className="t4160-sim-tall">{bin(rest, 8)}</span><span className="t4160-sim-navn">{rest}</span></div>
+              <div className="t4160-sim-rad"><span className="t4160-sim-navn">Divisor</span><span className="t4160-sim-tall">{bin(skiftet, 8)}</span><span className="t4160-sim-navn">{skiftet}</span></div>
+              <div className="t4160-sim-rad"><span className="t4160-sim-navn">Kvotient</span><span className="t4160-sim-tall">{bin(kvot, 4)}</span><span className="t4160-sim-navn">{kvot & 0xf}</span></div>
+              {steg === 0 ? <p className="t4160-sim-utfall">Start: Rest er utbyttet, og kvotienten er 0000.</p> : null}
+              {forrige ? (
+                <p className="t4160-sim-utfall">
+                  {`Forrige steg: ${forrige.restFor} − ${forrige.divisor} = ${tall(forrige.diff)}. ${forrige.positiv ? "Ikke negativt: Rest blir differansen, og kvotientbit er 1." : "Negativt: Rest beholdes, og kvotientbit er 0."}`}
+                </p>
+              ) : null}
+              {neste ? (
+                <p className="t4160-sim-utfall">
+                  {`Neste steg: ${rest} − ${skiftet} = ${tall(neste.diff)}. ${neste.positiv ? "Ikke negativt: Rest blir differansen, og kvotientbit er 1." : "Negativt: Rest beholdes, og kvotientbit er 0."}`}
+                </p>
+              ) : null}
+              {steg === sekvens.length ? (
+                <p className="t4160-sim-utfall">
+                  {`Ferdig: ${u} = ${kvotient} · ${d} + ${slutrest}. Kvotienten er ${kvotient}, og resten er ${slutrest}.`}
+                </p>
+              ) : null}
+              {forStor ? <p className="t4160-sim-merk">Kvotienten er større enn 15 og får ikke plass i 4 bit i denne figuren.</p> : null}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---- Simulering 6: SIMD ----
+
+function hex2(n: number) {
+  return n.toString(16).toUpperCase().padStart(2, "0");
+}
+
+export function SimSimd() {
+  const [a, setA] = useState([0xff, 0x07, 0x10, 0x80]);
+  const [b, setB] = useState([0x01, 0x08, 0x20, 0x80]);
+  const [stopp, setStopp] = useState(true);
+  const r = simdAdd(a, b, 8, stopp);
+  const feltNavn = ["bit 7–0", "bit 15–8", "bit 23–16", "bit 31–24"];
+  const verdi = (v: string) => Math.max(0, Math.min(255, Number(v) || 0));
+  return (
+    <div className="t4160-sim">
+      <div className="t4160-sim-kontroll">
+        <div className="t4160-sim-knapper" role="group" aria-label="Modus">
+          <button type="button" className="t4160-knapp" aria-pressed={stopp} onClick={() => setStopp(true)}>SIMD: fire felt, bærtallet stoppes</button>
+          <button type="button" className="t4160-knapp" aria-pressed={!stopp} onClick={() => setStopp(false)}>Vanlig 32-bit addisjon</button>
+        </div>
+        <div className="t4160-sim-maskin">
+          {feltNavn.map((navn, i) => (
+            <div className="t4160-sim-rad" key={navn}>
+              <span className="t4160-sim-navn">{navn}</span>
+              <input type="number" min={0} max={255} value={a[i]} aria-label={`a, ${navn}`} className="t4160-sim-felt"
+                onChange={e => setA(a.map((v, k) => (k === i ? verdi(e.target.value) : v)))} />
+              <span className="t4160-sim-navn">+</span>
+              <input type="number" min={0} max={255} value={b[i]} aria-label={`b, ${navn}`} className="t4160-sim-felt"
+                onChange={e => setB(b.map((v, k) => (k === i ? verdi(e.target.value) : v)))} />
+              <span className="t4160-sim-navn">=</span>
+              <span className="t4160-sim-tall">{hex2(r.lanes[i])}</span>
+              <span className="t4160-sim-navn">{stopp ? (r.cout[i] ? "bærtall stoppet" : "") : ""}</span>
+            </div>
+          ))}
+        </div>
+        <div className="t4160-sim-knapper" role="group" aria-label="Eksempler">
+          <button type="button" className="t4160-knapp" onClick={() => { setA([0xff, 0x07, 0x10, 0x80]); setB([0x01, 0x08, 0x20, 0x80]); }}>Overløp i ett felt</button>
+          <button type="button" className="t4160-knapp" onClick={() => { setA([0x10, 0x20, 0x30, 0x40]); setB([0x0a, 0x0a, 0x0a, 0x0a]); }}>Fire uavhengige felt</button>
+        </div>
+        <p className="t4160-sim-utfall">
+          {stopp
+            ? "Med SIMD regnes hvert felt for seg, og bærtallet fra ett felt går ikke videre. Alle fire addisjonene skjer i samme instruksjon."
+            : `Uten SIMD er dette én 32-bit addisjon. Bærtallet fra bit 7–0 går inn i bit 15–8, og så videre. Bærtall ut fra bit 31: ${r.cout[0]}.`}
+        </p>
       </div>
     </div>
   );

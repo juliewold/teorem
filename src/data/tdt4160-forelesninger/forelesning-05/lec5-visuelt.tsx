@@ -304,11 +304,12 @@ const ALU_OPER: Array<{ navn: string; ainvert: Bit; bnegate: Bit; op: [Bit, Bit]
   { navn: "OR", ainvert: 0, bnegate: 0, op: [0, 1] },
   { navn: "add", ainvert: 0, bnegate: 0, op: [1, 0] },
   { navn: "subtract", ainvert: 0, bnegate: 1, op: [1, 0] },
+  { navn: "slt", ainvert: 0, bnegate: 1, op: [1, 1] },
 ];
 
 export function FigurAluKontroll({ valgt }: { valgt: number }) {
   return (
-    <Svg w={560} h={230} label="ALU-kontrollen: fire rader for AND, OR, add og subtract med bitene Ainvert, Bnegate og Operation. Subtract er 0110.">
+    <Svg w={560} h={270} label="ALU-kontrollen: rader for AND, OR, add, subtract og slt med bitene Ainvert, Bnegate og Operation. Subtract er 0110, og slt er 0111.">
       <Tx x={210} y={20} size={11} fill={MUTED}>Ainvert</Tx>
       <Tx x={256} y={20} size={11} fill={MUTED}>Bnegate</Tx>
       <Tx x={310} y={20} size={11} fill={MUTED}>Operation</Tx>
@@ -366,35 +367,6 @@ export function FigurAlu32() {
 }
 
 // SIMD: en 32-bit ALU som fungerer som fire 8-bit ALU-er. Bærtallet er avskåret mellom feltene.
-export function FigurSimd() {
-  const felt = [
-    { navn: "bit 31–24", a: 0x12, b: 0x30 },
-    { navn: "bit 23–16", a: 0xff, b: 0x01 },
-    { navn: "bit 15–8", a: 0x07, b: 0x08 },
-    { navn: "bit 7–0", a: 0x80, b: 0x80 },
-  ];
-  return (
-    <Svg w={600} h={210} label="SIMD-addisjon: en 32-bit ALU med fire 8-bit felt. Bærtallet blir ikke sendt videre mellom feltene.">
-      {felt.map((f, k) => {
-        const x = 10 + k * 146;
-        const s = (f.a + f.b) & 0xff;
-        return (
-          <g key={k}>
-            <rect x={x} y={20} width={136} height={170} rx={9} fill={PANEL} stroke={LINE} strokeWidth={1.2} />
-            <Tx x={x + 68} y={40} anchor="middle" size={12} bold>{f.navn}</Tx>
-            <Tx x={x + 10} y={68} size={11} fill={MUTED}>a</Tx>
-            <BitRad x={x + 14} y={74} bits={tilBitsMsf(f.a, 8)} rolle={RA} w={12} gap={2} />
-            <Tx x={x + 10} y={116} size={11} fill={MUTED}>b</Tx>
-            <BitRad x={x + 14} y={122} bits={tilBitsMsf(f.b, 8)} rolle={RB} w={12} gap={2} />
-            <Tx x={x + 10} y={164} size={11} fill={MUTED}>sum</Tx>
-            <BitRad x={x + 14} y={170} bits={tilBitsMsf(s, 8)} rolle={RR} w={12} gap={2} />
-          </g>
-        );
-      })}
-    </Svg>
-  );
-}
-
 // Multiplikasjon i maskinvare: multiplicand skifter venstre, multiplier skifter høyre, og produktet får addert multiplicand når LSB er 1.
 export function FigurMultiplikasjonsmaskin() {
   return (
@@ -425,49 +397,64 @@ export function FigurMultiplikasjonsmaskin() {
   );
 }
 
-// Divisjon: Dividend = Kvotient · Divisor + Rest. Tallene er 104 = 7 · 14 + 6.
-export function FigurDivisjon() {
-  const dividend = 104;
-  const divisor = 14;
-  const kvotient = Math.floor(dividend / divisor);
-  const rest = dividend - kvotient * divisor;
+// Fixed point: bitposisjonene har faste vekter. Her er to heltallsbit og to brøkbit, med oppløsning 0,25 og største verdi 3,75.
+export function FigurFixedPoint() {
+  const vekt = ["2¹", "2⁰", "2⁻¹", "2⁻²"];
+  const eksempler: Array<{ bits: Bit[]; verdi: string }> = [
+    { bits: [0, 1, 1, 0], verdi: "1,5" },
+    { bits: [1, 0, 0, 1], verdi: "2,25" },
+    { bits: [1, 1, 1, 1], verdi: "3,75" },
+  ];
+  const x = (i: number) => 40 + i * 70 + (i >= 2 ? 26 : 0);
   return (
-    <Svg w={600} h={200} label={`Divisjon ${dividend} delt på ${divisor}: kvotient ${kvotient} og rest ${rest}. Dividend = Kvotient · Divisor + Rest.`}>
-      <Tx x={10} y={34} size={12} bold>Dividend</Tx>
-      <BitRad x={150} y={18} bits={tilBitsMsf(dividend, 8)} rolle={RA} />
-      <Tx x={380} y={36} size={12}>= {dividend}</Tx>
-      <Tx x={10} y={80} size={12} bold>Divisor</Tx>
-      <BitRad x={150} y={64} bits={tilBitsMsf(divisor, 8)} rolle={RB} />
-      <Tx x={380} y={82} size={12}>= {divisor}</Tx>
-      <Tx x={10} y={126} size={12} bold>Kvotient</Tx>
-      <BitRad x={150} y={110} bits={tilBitsMsf(kvotient, 8)} rolle={RR} />
-      <Tx x={380} y={128} size={12}>= {kvotient}</Tx>
-      <Tx x={10} y={172} size={12} bold>Rest</Tx>
-      <BitRad x={150} y={156} bits={tilBitsMsf(rest, 8)} rolle={RC} />
-      <Tx x={380} y={174} size={12}>= {rest}</Tx>
+    <Svg w={560} h={270} label="Fixed point med to heltallsbit og to brøkbit. 01.10 er 1,5, 10.01 er 2,25 og 11.11 er 3,75. Oppløsningen er 0,25.">
+      {vekt.map((v, i) => (
+        <Tx key={i} x={x(i) + 20} y={26} anchor="middle" size={12} fill={MUTED}>{v}</Tx>
+      ))}
+      {eksempler.map((e, k) => {
+        const y = 40 + k * 66;
+        return (
+          <g key={k}>
+            {e.bits.map((b, i) => <Celle key={i} x={x(i)} y={y} v={b} rolle={i < 2 ? RA : RB} w={40} />)}
+            <Tx x={178} y={y + 19} anchor="middle" size={16} bold>.</Tx>
+            <Tx x={380} y={y + 19} size={14} bold>= {e.verdi}</Tx>
+          </g>
+        );
+      })}
+      <Tx x={40} y={236} size={12} fill={MUTED}>Grønn er heltallsdelen, rosa er brøkdelen. Hvert steg til høyre halverer verdien.</Tx>
     </Svg>
   );
 }
 
-// Fixed point: fast antall bit til heltall og brøkdel. 01.10 er 1 + 0,5 = 1,5.
-export function FigurFixedPoint() {
-  const bits: Bit[] = [0, 1, 1, 0];
-  const vekt = ["2¹", "2⁰", "2⁻¹", "2⁻²"];
-  const verdi = 1 * 1 + 0 * 0.5 + 1 * 0.5 + 0 * 0.25;
+// slt: Set er MSB i a − b, xor overflyt. Set går til Less-inngangen i bit 0, og resultatet er 1 når a < b med fortegn.
+export function FigurSlt() {
+  const bokser: Array<{ x: number; tekst: string; under: string; rolle: string }> = [
+    { x: 10, tekst: "a − b", under: "subtract", rolle: ROLLE_FOR.valg },
+    { x: 150, tekst: "Sum-MSB", under: "fortegn i differansen", rolle: ROLLE_FOR.mål },
+    { x: 290, tekst: "xor Overflow", under: "korrigerer fortegnet", rolle: RC },
+    { x: 430, tekst: "Set", under: "går til Less i bit 0", rolle: RC },
+  ];
   return (
-    <Svg w={560} h={190} label={`Fixed point med to heltallsbit og to brøkbit. Verdien 01.10 er 1,5.`}>
-      {bits.map((b, i) => {
-        const x = 40 + i * 70 + (i >= 2 ? 26 : 0);
+    <Svg w={560} h={220} label="slt: a − b gir Sum-MSB, som xor Overflow blir Set. Set går til Less-inngangen i bit 0. Eksempel: 3 < 5 gir 1, og 127 < −1 gir 0.">
+      {bokser.map((b, k) => {
+        const s = rolleStil(b.rolle);
         return (
-          <g key={i}>
-            <Celle x={x} y={40} v={b} rolle={RA} w={40} />
-            <Tx x={x + 20} y={92} anchor="middle" size={12} fill={MUTED}>{vekt[i]}</Tx>
+          <g key={k}>
+            <rect x={b.x} y={24} width={110} height={44} rx={8} fill={s.bg} stroke={s.c} strokeWidth={1.4} />
+            <Tx x={b.x + 55} y={51} anchor="middle" size={13} bold fill={s.tekst}>{b.tekst}</Tx>
+            <Tx x={b.x + 55} y={84} anchor="middle" size={11} fill={MUTED}>{b.under}</Tx>
+            {k < bokser.length - 1 ? (
+              <g>
+                <path d={`M${b.x + 110} 46 H${bokser[k + 1].x - 4}`} stroke={INK} strokeWidth={1.4} fill="none" />
+                <path d={`M${bokser[k + 1].x - 4} 42 L${bokser[k + 1].x} 46 L${bokser[k + 1].x - 4} 50 Z`} fill={INK} />
+              </g>
+            ) : null}
           </g>
         );
       })}
-      <Tx x={150} y={64} anchor="middle" size={18} bold>.</Tx>
-      <Tx x={40} y={140} size={13}>Heltallsdelen 01 = 1, og brøkdelen 10 = 0,5</Tx>
-      <Tx x={40} y={164} size={14} bold>Verdi = {verdi.toFixed(1).replace(".", ",")}</Tx>
+      <Tx x={10} y={130} size={12} bold>3 &lt; 5 (8 bit): 3 − 5 = −2, Sum-MSB = 1, Overflow = 0, Set = 1</Tx>
+      <Tx x={10} y={152} size={12} bold>127 &lt; −1 (8 bit): 127 − (−1) = 128, Sum-MSB = 1, Overflow = 1, Set = 0</Tx>
+      <Tx x={10} y={180} size={12} fill={MUTED}>Uten xor med Overflow ville det andre eksempelet gitt feil svar.</Tx>
     </Svg>
   );
 }

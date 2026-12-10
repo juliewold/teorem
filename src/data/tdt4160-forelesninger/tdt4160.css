@@ -401,3 +401,4 @@
 .fl-root .t4160-sim-tall { font-family: ui-monospace, monospace; letter-spacing: 0.05em; font-weight: 700; }
 /* Simuleringer med brede figurer scroller sideveis på smale skjermer, som figurer i øvrig. */
 .fl-root .t4160-sim { overflow-x: auto; }
+.fl-root .t4160-sim-felt { width: 72px; min-height: 30px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); font: inherit; font-variant-numeric: tabular-nums; }
