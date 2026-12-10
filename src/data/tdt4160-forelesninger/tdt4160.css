@@ -461,6 +461,7 @@
 .fl-root .t4160-f7-stolpe-bane { height: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
 .fl-root .t4160-f7-stolpe-bane span { display: block; height: 100%; border-radius: 4px; }
 .fl-root .t4160-f7-stolpe-tall { font-family: ui-monospace, monospace; color: var(--muted); }
+.fl-root .t4160-f7-scroll { max-width: 100%; overflow-x: auto; }
 .fl-root .t4160-f7-datasti { max-width: 900px; }
 .fl-root .t4160-f7-prov { display: grid; gap: 10px; margin: 10px 0; }
 .fl-root .t4160-f7-oppgave { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
@@ -469,6 +470,7 @@
 .fl-root .t4160-utvidelse summary { cursor: pointer; font-weight: 700; }
 .fl-root .t4160-utvidelse p { margin: 8px 0 2px; }
 @media (max-width: 640px) {
+  .fl-root .t4160-f7-datasti { min-width: 760px; }
   .fl-root .t4160-f7-rad { grid-template-columns: 1fr; }
   .fl-root .t4160-f7-rad-tall { grid-column: 1; }
   .fl-root .t4160-f7-stolpe-rad { grid-template-columns: 52px 1fr; }
