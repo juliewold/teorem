@@ -1,32 +1,11 @@
-import type { CSSProperties } from "react";
-import { ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
+import { ROLLE_FOR, brikkeStil } from "../shared/farger";
 import { STEG_ROLLE } from "../forelesning-07/lec7-oppsett";
-import { type Resultat, type Celle } from "./lec8-logikk";
+import { type Celle, type Resultat } from "./lec8-logikk";
+import { rolleStil } from "../shared/farger";
+import { CELLE_NAVN, cellStil } from "./lec8-stil";
 
 // Figurer og tidsdiagram i forelesning 8. Fargene er de samme som i forelesning 7: IF, ID, EX, MEM og WB
 // har faste farger. Stans (boble), feil vei og videresending har egne, nedtonede markeringer.
-
-function cellStil(s: Celle["s"]): CSSProperties {
-  switch (s) {
-    case "I": return brikkeStil(STEG_ROLLE.IF);
-    case "D": return brikkeStil(STEG_ROLLE.ID);
-    case "E": return brikkeStil(STEG_ROLLE.EX);
-    case "M": return brikkeStil(STEG_ROLLE.MEM);
-    case "W": return brikkeStil(STEG_ROLLE.WB);
-    case "S": return { border: "1px dashed var(--muted)", color: "var(--muted)", background: "transparent" };
-    case "F": return { border: "1px dashed var(--f3-minne-side, #b91c1c)", color: "var(--f3-minne-side, #b91c1c)", background: "transparent", textDecoration: "line-through" };
-  }
-}
-
-const CELLE_NAVN: Record<Celle["s"], string> = {
-  I: "henting (IF)",
-  D: "dekoding og registerlesing (ID)",
-  S: "stans, boble i EX",
-  E: "utførelse (EX)",
-  M: "minne (MEM)",
-  W: "skriving til register (WB)",
-  F: "tømt (flush), ikke utført",
-};
 
 // Samlebåndsdiagram: en rad per instruksjon, en kolonne per sykel. Feil vei vises med tømt-markering.
 export function Diagram({ sim, sykel, etikett }: { sim: Resultat; sykel?: number; etikett: string }) {
