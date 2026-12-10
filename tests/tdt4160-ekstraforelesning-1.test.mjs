@@ -143,3 +143,38 @@ test("uttrykket fra produktene gir samme verdi som tabellen for alle rader", () 
     assert.equal(l.evaluerSop(produktene, rad), utgang[i], `rad ${rad.join("")}`);
   });
 });
+
+test("halvadderen gir C = A XOR B og D = A AND B for alle fire rader", () => {
+  for (const a of [0, 1]) {
+    for (const b of [0, 1]) {
+      const h = l.halvadderer(a, b);
+      assert.equal(h.c, a ^ b, `C for A=${a}, B=${b}`);
+      assert.equal(h.d, a & b, `D for A=${a}, B=${b}`);
+      assert.equal(h.g1, 1 - (a & b), `g1 for A=${a}, B=${b}`);
+    }
+  }
+});
+
+test("kolonnene i addisjonen viser bærtall inn og ut for 0111 + 0001", () => {
+  const kolonner = l.addisjonKolonner(l.tilBits("0111"), l.tilBits("0001"));
+  assert.deepEqual(
+    kolonner.map(k => [k.a, k.b, k.baerInn, k.sum, k.baerUt]),
+    [
+      [1, 1, 0, 0, 1],
+      [1, 0, 1, 0, 1],
+      [1, 0, 1, 0, 1],
+      [0, 0, 1, 1, 0],
+    ],
+  );
+});
+
+test("kolonnene stemmer med summen og bærtallet ut for alle tall med fire bit", () => {
+  for (let a = 0; a < 16; a++) {
+    for (let b = 0; b < 16; b++) {
+      const kolonner = l.addisjonKolonner(l.tilBits(a.toString(2).padStart(4, "0")), l.tilBits(b.toString(2).padStart(4, "0")));
+      const sum = [...kolonner].reverse().map(k => k.sum).join("");
+      assert.equal(parseInt(sum, 2), (a + b) % 16, `${a} + ${b}`);
+      assert.equal(kolonner[kolonner.length - 1].baerUt, a + b >= 16 ? 1 : 0, `bærtall ut for ${a} + ${b}`);
+    }
+  }
+});

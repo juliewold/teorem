@@ -1,12 +1,14 @@
 import { useState, type ReactNode } from "react";
-import { Boks, Figur, KunnskapsTag, Svar } from "../shared/innhold";
-import { FigurMux, FigurPort } from "./e1-figurer";
+import { Boks, KunnskapsTag, Svar } from "../shared/innhold";
+import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
+import { bitStil, brikkeStil, ROLLE_FOR } from "../shared/farger";
+import { FigurDekoder, FigurHalvadderer, FigurMux, FigurPort } from "./e1-figurer";
 import {
   STREK,
   addisjon,
+  addisjonKolonner,
   bitIBuss,
   bitvis,
-  dekoder,
   evaluerSop,
   mux,
   portUt,
@@ -49,6 +51,7 @@ function BitKnapp({ verdi, onChange, navn }: { verdi: Bit; onChange: (ny: Bit) =
     <button
       type="button"
       className={"t4160-bit" + (verdi === 1 ? " is-on" : "")}
+      style={bitStil(verdi)}
       aria-pressed={verdi === 1}
       aria-label={`${navn}, verdi ${verdi}. Trykk for å bytte.`}
       onClick={() => onChange(verdi === 1 ? 0 : 1)}
@@ -68,7 +71,7 @@ function BitRad({ tittel, bits, onChange, liten = false }: { tittel: string; bit
         return onChange ? (
           <BitKnapp key={i} verdi={verdi} navn={`${tittel}, bit ${vekt}`} onChange={ny => onChange(sett(bits, i, ny))} />
         ) : (
-          <span key={i} className={"t4160-bit t4160-bit-vis" + (verdi === 1 ? " is-on" : "")}>{verdi}</span>
+          <span key={i} className={"t4160-bit t4160-bit-vis" + (verdi === 1 ? " is-on" : "")} style={bitStil(verdi)}>{verdi}</span>
         );
       })}
     </div>
@@ -143,7 +146,37 @@ function BinaerAddisjon() {
             : <>Ingen fortegnsoverflyt.</>}
         </li>
       </ul>
+      <KolonneTabell a={a} b={b} />
     </div>
+  );
+}
+
+// Addisjonen sifre for sifre, fra høyre. Bærtallet er amber, og det er bærtallet inn i posisjonen som regnes ut.
+// Hver rad er ett steg: a + b + bærtall inn gir sum og bærtall ut.
+function KolonneTabell({ a, b }: { a: Bit[]; b: Bit[] }) {
+  const kolonner = addisjonKolonner(a, b);
+  return (
+    <>
+      <h4>Steg for steg, fra høyre</h4>
+      <table className="t4160-tabell">
+        <thead>
+          <tr><th>Posisjon</th><th>A</th><th>B</th><th>Bærtall inn</th><th>Sum</th><th>Bærtall ut</th></tr>
+        </thead>
+        <tbody>
+          {kolonner.map(k => (
+            <tr key={k.posisjon}>
+              <td>bit {k.posisjon}</td>
+              <td><span className="t4160-bit t4160-bit-vis" style={bitStil(k.a)}>{k.a}</span></td>
+              <td><span className="t4160-bit t4160-bit-vis" style={bitStil(k.b)}>{k.b}</span></td>
+              <td><span className="t4160-bit t4160-bit-vis" style={k.baerInn === 1 ? brikkeStil(ROLLE_FOR.tilstand) : bitStil(0)}>{k.baerInn}</span></td>
+              <td><span className="t4160-bit t4160-bit-vis" style={bitStil(k.sum)}>{k.sum}</span></td>
+              <td><span className="t4160-bit t4160-bit-vis" style={k.baerUt === 1 ? brikkeStil(ROLLE_FOR.tilstand) : bitStil(0)}>{k.baerUt}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="t4160-merk">Bærtall ut fra en posisjon er bærtall inn i posisjonen til venstre. Bit 0 er den minst signifikante, altså den lengst til høyre.</p>
+    </>
   );
 }
 
@@ -164,7 +197,7 @@ function PorterKalkulator() {
         <Bitvalg tittel="Inngang A" verdi={a} onChange={setA} />
         <Bitvalg tittel="Inngang B" verdi={b} onChange={setB} />
       </div>
-      <FigurPort port={port} ut={ut} />
+      <FigurPort port={port} a={a} b={b} />
       <table className="t4160-tabell">
         <thead><tr><th>A</th><th>B</th><th>Ut</th></tr></thead>
         <tbody>
@@ -217,6 +250,25 @@ function BitvisKalkulator() {
   );
 }
 
+// Halvadderen fra D22 oppgave 4 og 5. Du trykker på A og B, og følger signalene gjennom porten. Aktive ledninger er farget.
+function HalvadderKalkulator() {
+  const [a, setA] = useState<Bit>(0);
+  const [b, setB] = useState<Bit>(0);
+  return (
+    <div className="t4160-konverter">
+      <div className="t4160-konverter-felt">
+        <Bitvalg tittel="Inngang A" verdi={a} onChange={setA} />
+        <Bitvalg tittel="Inngang B" verdi={b} onChange={setB} />
+      </div>
+      <FigurHalvadderer a={a} b={b} />
+      <p>
+        Med A = {a} og B = {b} er summen C = <strong>{a ^ b}</strong> og bærtallet D = <strong>{a & b}</strong>. Det er
+        halvadderens regel: C er A XOR B, og D er A AND B.
+      </p>
+    </div>
+  );
+}
+
 const SOP_NAVN = ["A", "B", "C"];
 
 // Sannhetstabell for tre innganger. Utgangen kan endres i hver rad, og uttrykket oppdateres.
@@ -229,7 +281,13 @@ function SopKalkulator() {
     <div className="t4160-konverter">
       <table className="t4160-tabell">
         <thead>
-          <tr><th>A</th><th>B</th><th>C</th><th>Ut (trykk for å endre)</th><th>Uttrykk gir</th></tr>
+          <tr>
+            <th style={brikkeStil(ROLLE_FOR.kilde)}>A</th>
+            <th style={brikkeStil(ROLLE_FOR.kilde2)}>B</th>
+            <th style={brikkeStil(ROLLE_FOR.mål)}>C</th>
+            <th>Ut (trykk for å endre)</th>
+            <th>Uttrykk gir</th>
+          </tr>
         </thead>
         <tbody>
           {rader.map((rad, i) => (
@@ -271,6 +329,7 @@ function MuxKalkulator() {
         <Bitvalg tittel="I0" verdi={i0} onChange={setI0} />
         <Bitvalg tittel="I1" verdi={i1} onChange={setI1} />
       </div>
+      <FigurMux s={velg} i0={i0} i1={i1} />
       <p>
         S = {velg}, så utgangen er {velg === 0 ? "I0" : "I1"} = <strong>{ut}</strong>.
       </p>
@@ -294,17 +353,12 @@ function MuxKalkulator() {
 // Dekoder med to inngangsbit. Utgangen med nummer lik tallet på inngangen er 1.
 function DekoderKalkulator() {
   const [inn, setInn] = useState<Bit[]>([1, 0]);
-  const utganger = dekoder(inn);
   const nummer = tallUtenFortegn(inn);
   return (
     <div className="t4160-konverter">
       <BitRad tittel="Inngang" bits={inn} onChange={setInn} />
       <p>Inngangen er <strong>{inn.join("")}</strong>, altså tallet {nummer}. Utgang {nummer} er 1.</p>
-      <ol className="t4160-lampe-rad">
-        {utganger.map((verdi, i) => (
-          <li key={i} className={"t4160-lampe" + (verdi === 1 ? " is-on" : "")}>Ut {i}: {verdi}</li>
-        ))}
-      </ol>
+      <FigurDekoder inn={inn} />
     </div>
   );
 }
@@ -411,15 +465,19 @@ export function TemaBinaer() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="D22, oppgave 6: ALU med 2 bit, A + B med A = 2 og B = 3" variant="eksamen">
-          <p>Oppgaven gjelder en ALU, og den hører til tema 3.3. Regnestykket er likevel det samme som over.</p>
-          <ol>
-            <li>2 i 2 bit er 10, og 3 i 2 bit er 11.</li>
-            <li>10 + 11 = 101 (fem). Det får ikke plass i 2 bit.</li>
-            <li>De to minst signifikante bitene blir 01, og bærtallet ut er 1.</li>
-          </ol>
-          <p>Figuren viser ALU-en med kontrollsignalene INVA, ENA, ENB og F0/F1. Å finne riktige verdier for dem er tema 3.3, ikke tema 3.2.</p>
-        </Boks>
+        <EksamenBoks
+          kilde="D22 oppgave 6: ALU med 2 bit"
+          sporsmal="Regn ut A + B med 2 bit når A = 2 og B = 3. Hva blir resultatet, og er det bærtall ut?"
+          kunne={["Binær addisjon sifre for sifre", "Bærtall ut fra den mest signifikante biten"]}
+          steg={
+            <EksamenSteg>
+              <li>2 i 2 bit er 10, og 3 i 2 bit er 11.</li>
+              <li>10 + 11 = 101 (fem). Det får ikke plass i 2 bit.</li>
+              <li>De to minst signifikante bitene blir 01, og bærtallet ut er 1.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Svaret er 01 med bærtall ut lik 1. Figuren i oppgaven viser ALU-en med kontrollsignalene INVA, ENA, ENB og F0/F1. Å finne verdiene for dem er tema 3.3, ikke tema 3.2.</p>}
+        />
       </section>
 
       <section>
@@ -500,6 +558,9 @@ export function TemaPorter() {
         <h4>Bitvis AND og OR</h4>
         <p>Velg to bitmønstre med samme lengde og en operasjon. Hver bit regnes for seg.</p>
         <BitvisKalkulator />
+        <h4>En krets: halvadderen</h4>
+        <p>Kretsen har fire NAND-porter og én inverter. Trykk på A og B, og følg verdien fra inngangene til C og D.</p>
+        <HalvadderKalkulator />
       </section>
 
       <section>
@@ -516,35 +577,42 @@ export function TemaPorter() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="D23, oppgave 1f: hvor mange porttyper trengs?" variant="eksamen">
-          <p>Spørsmålet er hvor mange ulike typer logiske porter du trenger for å bygge en digitalelektrisk datamaskin.</p>
-          <Svar sporsmal="Vis forslag til svar">
-            <p>Én type er nok, nemlig NAND (NOR fungerer også). Med NAND kan du lage de andre:</p>
-            <ul>
+        <EksamenBoks
+          kilde="D23 oppgave 1f: porttyper"
+          sporsmal="Hvor mange ulike typer logiske porter trengs for å bygge en digitalelektrisk datamaskin?"
+          kunne={["NAND kan lage NOT, AND og OR"]}
+          steg={
+            <EksamenSteg>
               <li>NOT A = NAND(A, A)</li>
               <li>AND(A, B) = NOT(NAND(A, B))</li>
               <li>OR(A, B) = NAND(NOT A, NOT B)</li>
-            </ul>
-            <p>Sensorveiledningen for D23 gir samme svar: én type, NOR eller NAND. Under er utledningen av de andre portene fra sannhetstabellene.</p>
-          </Svar>
-        </Boks>
-        <Boks tittel="D22, oppgave 4 og 5: kombinatorisk krets" variant="eksamen">
-          <p>Oppgave 4 ber om en sannhetstabell for kretsen med inngangene A og B og utgangene C og D. Oppgave 5 ber om hva kretsen gjør, med C og D tolket sammen med A og B.</p>
-          <ol>
-            <li>Gå port for port. Den første NAND-porten gir NAND(A, B). Den brukes både i de to neste NAND-portene og i inverteren som gir D.</li>
-            <li>Sett opp en rad for hver av de fire kombinasjonene av A og B, og regn ut hver port i rekkefølge.</li>
-            <li>Se om C og D følger et kjent mønster, og beskriv det med ord.</li>
-          </ol>
-          <Svar sporsmal="Vis forslag til svar">
-            <p>Kretsen er en halvadderer: C = A XOR B (summen), og D = A AND B (bærtallet).</p>
-            <ul>
-              <li>A = 0, B = 0: C = 0, D = 0</li>
-              <li>A = 0, B = 1: C = 1, D = 0</li>
-              <li>A = 1, B = 0: C = 1, D = 0</li>
-              <li>A = 1, B = 1: C = 0, D = 1</li>
-            </ul>
-          </Svar>
-        </Boks>
+            </EksamenSteg>
+          }
+          svar={<p>Én type er nok, nemlig NAND (NOR fungerer også). Med NAND kan du lage de andre portene.</p>}
+        />
+        <EksamenBoks
+          kilde="D22 oppgave 4 (5 p) og 5 (4 p): kombinatorisk krets"
+          sporsmal="Fyll inn sannhetstabellen for C og D. Hvilken funksjon har kretsen, med C og D tolket sammen med A og B?"
+          kunne={["Gå port for port fra inngangene", "Halvadderen: summen og bærtallet"]}
+          steg={
+            <EksamenSteg>
+              <li>Første NAND-port gir g1 = NAND(A, B). Den brukes i de to neste NAND-portene og i inverteren som gir D.</li>
+              <li>Regn ut hver port for de fire kombinasjonene av A og B. Prøv det i figuren over.</li>
+              <li>Se om C og D følger et kjent mønster, og beskriv det med ord.</li>
+            </EksamenSteg>
+          }
+          svar={
+            <>
+              <ul>
+                <li>A = 0, B = 0: C = 0, D = 0</li>
+                <li>A = 0, B = 1: C = 1, D = 0</li>
+                <li>A = 1, B = 0: C = 1, D = 0</li>
+                <li>A = 1, B = 1: C = 0, D = 1</li>
+              </ul>
+              <p>Kretsen er en halvadderer: C = A XOR B (summen), og D = A AND B (bærtallet).</p>
+            </>
+          }
+        />
       </section>
 
       <section>
@@ -633,17 +701,19 @@ export function TemaBoolsk() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="D23, oppgave 3: en krets med A0, A1, B0, B1 inn og C3 til C0 ut" variant="eksamen">
-          <p>Figuren viser seks AND-porter og to XOR-porter, med B0 og B1 brukt to ganger. Oppgaven spør hvilken funksjon kretsen utfører.</p>
-          <ol>
-            <li>Lag en sannhetstabell med de fire inngangsbitene, altså 16 rader.</li>
-            <li>For hver rad leser du verdien på utgangene som et tall.</li>
-            <li>Se om tallene følger et kjent regnestykke, og si funksjonen med ord.</li>
-          </ol>
-          <Svar sporsmal="Vis forslag til svar">
-            <p>Kretsen er en 2-bit ganger 2-bit multiplikator. Med A = A1A0 og B = B1B0 gir C3C2C1C0 produktet A · B, altså 0 til 9 i fire bit. Sensorveiledningen beskriver kretsen på samme måte.</p>
-          </Svar>
-        </Boks>
+        <EksamenBoks
+          kilde="D23 oppgave 3: krets med A1A0 og B1B0 inn og C3–C0 ut"
+          sporsmal="Hvilken funksjon utfører kretsen, når inngangene er to 2-bit tall og utgangene er et 4-bit tall?"
+          kunne={["Sannhetstabell med 16 rader", "Lese utgangene som ett tall"]}
+          steg={
+            <EksamenSteg>
+              <li>Lag en sannhetstabell med de fire inngangsbitene, altså 16 rader.</li>
+              <li>For hver rad leser du verdien på utgangene C3–C0 som et tall.</li>
+              <li>Se om tallene følger et kjent regnestykke, og si funksjonen med ord.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Kretsen er en 2-bit ganger 2-bit multiplikator. Med A = A1A0 og B = B1B0 gir C3C2C1C0 produktet A · B, altså 0 til 9 i fire bit.</p>}
+        />
       </section>
 
       <section>
@@ -716,9 +786,6 @@ export function TemaBusser() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Symbolet for en multiplekser med to innganger. Velgesignalet S er nederst.">
-          <FigurMux />
-        </Figur>
         <h4>Multiplekser</h4>
         <MuxKalkulator />
         <h4>Dekoder</h4>
@@ -749,51 +816,54 @@ export function TemaBusser() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="K22, oppgave 3: minnekart med multiplekser" variant="eksamen">
-          <p>
-            Oppgaven gjelder en 8-bits mikroprosessor med 16 adresselinjer, to minnekomponenter og en multiplekser med to faste verdier, 0 og 1.
-            Figuren viser hvilke adresselinjer som styrer CS på hver enhet.
-          </p>
-          <ol>
-            <li>Finn adresselinjen som går direkte til CS på hver enhet. CS er aktiv lav, så CS = 0 gir tilgang.</li>
-            <li>For multiplekseren: finn hvilke adresselinjer som styrer valget, og hvilke faste verdier som går inn.</li>
-            <li>Skriv opp adresseområdet for hver enhet, og sjekk om to enheter overlapper.</li>
-          </ol>
-          <Svar sporsmal="Vis forslag til svar">
-            <p>M1 styres av A11, og er valgt når A11 = 0. Sensorveiledningen bruker den mest signifikante adressebiten som styrebit for multiplekseren, og godtar begge tolkningene av select-linjene. Skriv hvilken tolkning du bruker.</p>
-          </Svar>
-        </Boks>
-        <Boks tittel="K23, oppgave 2: buss og digitallogikk" variant="eksamen">
-          <p>
-            Oppgaven ber om et adressekart for en buss, og spør hva som er problemet med bussen, og om enhetene kan lese og skrive til hverandre.
-            Driving av datalinjene skjer når W er 0.
-          </p>
-          <ol>
-            <li>Finn Enable-logikken for hver enhet. RAM1 får Enable fra en XOR-port på to adresselinjer, RAM2 fra én adresselinje, og ROM fra en kombinasjon av adresselinjer med en NOR-port.</li>
-            <li>Bruk Enable til å finne adresseområdene. Les hver enhet nibble for nibble.</li>
-            <li>Sjekk om to enheter kan ha Enable samtidig. Da kan de drive datalinjene samtidig.</li>
-          </ol>
-          <Svar sporsmal="Vis forslag til svar">
-            <p>Sensorveiledningen har ROM på 0x20 til 0x2F. Hovedproblemet er overlappende adressedekoding, slik at flere enheter kan drive datalinjene samtidig.</p>
-          </Svar>
-        </Boks>
-        <Boks tittel="K24, oppgave 2.1: adressedekoding med Les-signal" variant="eksamen">
-          <p>
-            Oppgaven gir en CPU med registrene Adresse og Les og to SRAM-brikker, med tabeller over minneinnholdet. Du fyller ut tabellen med verdien som havner på databussen, som desimaltall.
-          </p>
-          <ol>
-            <li>Les av figuren: Les[0] styrer Enable på SRAM 1, og Les[1] styrer Enable på SRAM 2. SRAM 1 får Adresse[3:0], og SRAM 2 får Adresse[7:4].</li>
-            <li>En brikke svarer bare når Enable er 1. Velg den brikken som har Enable = 1, og les verdien på adressen den får.</li>
-          </ol>
-          <Svar sporsmal="Vis forslag til svar">
+        <EksamenBoks
+          kilde="K22 oppgave 3: minnekart med multiplekser"
+          sporsmal="Hvilken adresselinje styrer CS på hver enhet, hvilke faste verdier går inn i multiplekseren, og overlapper enhetene?"
+          gitt={["8-bits mikroprosessor med 16 adresselinjer", "Multiplekser med to faste verdier, 0 og 1"]}
+          kunne={["CS er aktiv lav: CS = 0 gir tilgang", "Adresseområdet for hver enhet"]}
+          steg={
+            <EksamenSteg>
+              <li>Finn adresselinjen som går direkte til CS på hver enhet.</li>
+              <li>For multiplekseren: finn hvilke adresselinjer som styrer valget, og hvilke faste verdier som går inn.</li>
+              <li>Skriv opp adresseområdet for hver enhet, og sjekk om to enheter overlapper.</li>
+            </EksamenSteg>
+          }
+          svar={<p>M1 styres av A11, og er valgt når A11 = 0. Sensorveiledningen bruker den mest signifikante adressebiten som styrebit for multiplekseren, og godtar begge tolkningene av select-linjene. Skriv hvilken tolkning du bruker.</p>}
+        />
+        <EksamenBoks
+          kilde="K23 oppgave 2: buss og digitallogikk"
+          sporsmal="Hvilke adresseområder har enhetene på bussen, og hva er problemet med bussen?"
+          gitt={["Adressekart for bussen", "Datalinjene drives når W er 0"]}
+          kunne={["Enable-logikken for hver enhet", "Overlappende adresser gir flere drivere på datalinjene"]}
+          steg={
+            <EksamenSteg>
+              <li>Finn Enable-logikken for hver enhet. RAM1 får Enable fra en XOR-port på to adresselinjer, RAM2 fra én adresselinje, og ROM fra en kombinasjon av adresselinjer med en NOR-port.</li>
+              <li>Bruk Enable til å finne adresseområdene. Les hver enhet nibble for nibble.</li>
+              <li>Sjekk om to enheter kan ha Enable samtidig. Da kan de drive datalinjene samtidig.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Sensorveiledningen har ROM på 0x20 til 0x2F. Hovedproblemet er overlappende adressedekoding, slik at flere enheter kan drive datalinjene samtidig.</p>}
+        />
+        <EksamenBoks
+          kilde="K24 oppgave 2.1: adressedekoding med Les-signal"
+          sporsmal="Hvilken verdi havner på databussen for hver kombinasjon av Adresse og Les? Svar som desimaltall."
+          gitt={["CPU med registrene Adresse og Les", "To SRAM-brikker med tabeller over minneinnholdet"]}
+          kunne={["En brikke svarer bare når Enable er 1", "Velg brikken og les verdien på adressen"]}
+          steg={
+            <EksamenSteg>
+              <li>Les av figuren: Les[0] styrer Enable på SRAM 1, og Les[1] styrer Enable på SRAM 2. SRAM 1 får Adresse[3:0], og SRAM 2 får Adresse[7:4].</li>
+              <li>Velg den brikken som har Enable = 1, og les verdien på adressen den får.</li>
+            </EksamenSteg>
+          }
+          svar={
             <ul>
               <li>Adresse 00110011, Les 01: SRAM 1 på adresse 0011 = 3, verdi 8.</li>
               <li>Adresse 00110011, Les 10: SRAM 2 på adresse 0011 = 3, verdi 96.</li>
               <li>Adresse 01001100, Les 10: SRAM 2 på adresse 0100 = 4, verdi 65.</li>
               <li>Adresse 10011010, Les 01: SRAM 1 på adresse 1010 = 10, verdi 71.</li>
             </ul>
-          </Svar>
-        </Boks>
+          }
+        />
       </section>
 
       <section>
