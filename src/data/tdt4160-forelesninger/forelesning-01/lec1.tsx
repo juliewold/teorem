@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { FigurEffektskala, FigurFemKomponenter, FigurInnUt, FigurLag, FigurLagretProgram, FigurProduksjon, FigurTransistor } from "./lec1-figurer";
+import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
+import { FigurEffektskala, FigurFemKomponenter, FigurInnUt, FigurLag, FigurLagretProgram, FigurPrefiks, FigurProduksjon, FigurTransistor } from "./lec1-figurer";
 
 // Forelesning 1 (lysark: tdt4160-f1-intro.pdf). Tema 1.1 følger kapittel 1.1–1.2 og tema 1.2 følger kapittel 1.3–1.5.
 // Hvert tema har samme rekkefølge: hva du skal kunne, enkel forklaring, visuelt, metode, eksamen, prøv selv, oppsummering.
@@ -182,6 +183,9 @@ export function Tema11() {
             <tr><td>TB</td><td>10<sup>12</sup></td><td>TiB</td><td>2<sup>40</sup></td><td>10 %</td></tr>
           </tbody>
         </table>
+        <Figur tekst="Figur 3: 1 GB og 1 GiB. Den binære enheten er større, og forskjellen er 7,4 % for GB og GiB.">
+          <FigurPrefiks />
+        </Figur>
         <p>Skriv inn en størrelse og se hva den blir i byte og i de andre enhetene:</p>
         <PrefiksKonverter />
       </section>
@@ -206,14 +210,38 @@ export function Tema11() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="Så brukes enhetene på eksamen" variant="eksamen">
-          <ul>
-            <li><strong>K25, oppgave 4.2 (adressering i hurtigbuffer):</strong> Gitt 256 KiB, 64 byte blokker og 32-bit adresser. Første steg er å gjøre om 256 KiB til byte: 256 · 2<sup>10</sup> = 2<sup>18</sup> byte. Deretter deler du på blokkstørrelsen for å få antall blokker.</li>
-            <li><strong>D25, oppgave 7.1 (adresseformat):</strong> Samme regnemåte, men hurtigbufferet er 2-veis settassosiativt, med 256 KiB og 128 byte blokker.</li>
-            <li><strong>K26, oppgave 6.3 (størrelse):</strong> Hurtigbufferets størrelse skal oppgis i KiB. Adresseformatet er gitt i oppgaven.</li>
-          </ul>
-          <p>Hurtigbuffer kommer i forelesning 10. Her trenger du bare enhetene.</p>
-        </Boks>
+        <EksamenBoks
+          kilde="K25 oppgave 4.2: enheter i hurtigbuffer"
+          sporsmal="Gitt 256 KiB, 64 byte blokker og 32-bit adresser: hvordan regner du ut antall blokker?"
+          gitt={["256 KiB", "64 byte blokker", "32-bit adresser"]}
+          kunne={["Gjøre om KiB til byte", "Dele på blokkstørrelsen"]}
+          steg={
+            <EksamenSteg>
+              <li>256 KiB = 256 · 2<sup>10</sup> = 2<sup>18</sup> byte.</li>
+              <li>2<sup>18</sup> / 64 = 2<sup>12</sup> = <strong>4096 blokker</strong>.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Regnemåten er den samme for alle tre oppgavene: først byte, deretter deling på blokkstørrelsen.</p>}
+        />
+        <EksamenBoks
+          kilde="D25 oppgave 7.1: adresseformat"
+          sporsmal="Hurtigbufferet er 2-veis settassosiativt, med 256 KiB og 128 byte blokker. Hvordan regner du ut antall blokker?"
+          kunne={["Samme regnemåte som K25: byte først, deretter deling"]}
+          steg={
+            <EksamenSteg>
+              <li>256 KiB = 2<sup>18</sup> byte.</li>
+              <li>2<sup>18</sup> / 128 = 2<sup>11</sup> = <strong>2048 blokker</strong>.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Settassosiativiteten brukes i adresseoppdelingen, ikke i denne enhetsregningen.</p>}
+        />
+        <EksamenBoks
+          kilde="K26 oppgave 6.3: størrelse"
+          sporsmal="Hurtigbufferets størrelse skal oppgis i KiB. Hvordan gjør du det?"
+          gitt={["Adresseformatet er gitt i oppgaven"]}
+          kunne={["Regn om til byte først, og del på 1024 for KiB"]}
+          svar={<p>Hurtigbuffer kommer i forelesning 10. Her trenger du bare enhetene.</p>}
+        />
       </section>
 
       <section>
@@ -309,19 +337,19 @@ export function Tema12() {
 
       <section>
         <h3>Visuelt og interaktivt</h3>
-        <Figur tekst="Figur 3: Tre lag. Programmene du bruker er øverst, og maskinvaren er nederst.">
+        <Figur tekst="Figur 4: Tre lag. Programmene du bruker er øverst, og maskinvaren er nederst.">
           <FigurLag />
         </Figur>
-        <Figur tekst="Figur 4: Kontrollenhet og datasti er inne i prosessoren. Prosessoren er koblet til minne, og til inndata og utdata.">
+        <Figur tekst="Figur 5: Kontrollenhet og datasti er inne i prosessoren. Prosessoren er koblet til minne, og til inndata og utdata.">
           <FigurFemKomponenter />
         </Figur>
-        <Figur tekst="Figur 5: Fire minneceller. De to første er instruksjoner, og de to siste er data.">
+        <Figur tekst="Figur 6: Fire minneceller. De to første er instruksjoner, og de to siste er data.">
           <FigurLagretProgram />
         </Figur>
-        <Figur tekst="Figur 6: En bryter som er av, og en bryter som er på.">
+        <Figur tekst="Figur 7: En bryter som er av, og en bryter som er på.">
           <FigurTransistor />
         </Figur>
-        <Figur tekst="Figur 7: Forenklet tegning av hovedtrinnene i produksjonen. Den viser ikke alle steg.">
+        <Figur tekst="Figur 8: Forenklet tegning av hovedtrinnene i produksjonen. Den viser ikke alle steg.">
           <FigurProduksjon />
         </Figur>
       </section>
@@ -349,13 +377,21 @@ export function Tema12() {
 
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
-        <Boks tittel="Slik beskrives en instruksjon i eksamen" variant="eksamen">
-          <ul>
-            <li><strong>K26, oppgave 2.2:</strong> Forklar hvordan kontrollsignalene for sw-instruksjonen fører til at den utføres korrekt.</li>
-            <li><strong>K25, oppgave 2.2:</strong> Forklar hvordan kontrollsignalene får en sub-instruksjon til å fungere.</li>
-          </ul>
-          <p><strong>Løsningsmetode:</strong> Følg instruksjonen gjennom datastien i rekkefølge. Start med PC, deretter instruksjonshenting, registerlesing, ALU, minne og til slutt skriving tilbake. Hvert steg knyttes til en komponent.</p>
-        </Boks>
+        <EksamenBoks
+          kilde="K26 oppgave 2.2 og K25 oppgave 2.2: kontrollsignaler"
+          sporsmal="Forklar hvordan kontrollsignalene får en instruksjon til å utføres riktig, for eksempel sw i K26 eller sub i K25."
+          kunne={["Følg instruksjonen gjennom datastien i rekkefølge", "Knytt hvert steg til en komponent"]}
+          steg={
+            <EksamenSteg>
+              <li>PC: hent instruksjonen fra minnet.</li>
+              <li>Registerlesing: les verdiene i rs1 og rs2.</li>
+              <li>ALU: regn ut, med ALU-kontrollen.</li>
+              <li>Minne: les eller skriv, hvis instruksjonen gjør det.</li>
+              <li>Skriving tilbake: skriv resultatet til rd.</li>
+            </EksamenSteg>
+          }
+          svar={<p>Hvert steg må knyttes til en komponent. Kontrollsignalene for hver instruksjon går vi gjennom i forelesning 4.</p>}
+        />
       </section>
 
       <section>
