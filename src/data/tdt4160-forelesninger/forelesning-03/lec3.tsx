@@ -1,6 +1,8 @@
 import { type ReactNode } from "react";
 import { KunnskapsTag, Svar } from "../shared/innhold";
-import { BitRad, FormatKart, KodeLinje, Legende, MinneKart, OppstartFigur, SammenhengFigur, StakkFigur } from "./lec3-figurer";
+import { BitRad, KodeLinje, Legende, OppstartFigur } from "./lec3-figurer";
+import { FormatLab } from "./lec3-format";
+import { MinneLab, StakkSteg } from "./lec3-minne";
 import { DekodingsSteg, KodingsSteg, ProgramSteg } from "./lec3-sim";
 import { EksamenD22AdressebussOrd, EksamenD22Endian, EksamenD24, EksamenD25, EksamenK24Add, EksamenK24Beq, EksamenK24Lw, EksamenK25, EksamenK26Hex, EksamenK26Sub } from "./lec3-eksamen";
 import { koding, rolleFarge } from "./riscv";
@@ -44,23 +46,11 @@ export function Tema31() {
       <h3>1. Hva gjør instruksjonen?</h3>
       <EksamenK24Add />
 
-      <h3>2. Seks formater, samme byggeklosser</h3>
-      <p>Hvert format har felt på faste steder. Feltene som betyr det samme, ligger der det er mulig. Opcode står alltid nederst.</p>
-      <FormatKart />
+      <h3>2. Fra assembly til bits, og tilbake</h3>
+      <p>Velg en instruksjon, og trykk «Neste steg». Samme figur viser begge retninger.</p>
+      <FormatLab />
 
-      <h3>3. Referansekortet, tabellen og bitene</h3>
-      <p>Tre kilder gir ett 32-bit ord. Kortet gir formatet og plasseringen. Tabellen gir verdiene. Du setter dem sammen.</p>
-      <SammenhengFigur linje="add x9, x20, x21" />
-
-      <h3>4. Fra assembly til maskinkode</h3>
-      <p>Velg en instruksjon, og trykk «Neste steg». Hvert steg viser utregningen.</p>
-      <KodingsSteg />
-
-      <h3>5. Fra maskinkode til assembly</h3>
-      <p>Gjør motsatt: les bitene og finn instruksjonen.</p>
-      <DekodingsSteg />
-
-      <h3>6. Hvorfor er formatene slik?</h3>
+      <h3>3. Hvorfor er formatene slik?</h3>
       <div className="t4160-kort-rad">
         <div className="t4160-kort">
           <strong>Konstanter er vanlige</strong>
@@ -80,7 +70,12 @@ export function Tema31() {
         </div>
       </div>
 
-      <h3>7. Eksamensoppgaver: maskinkode</h3>
+      <Utvid tittel="Full simulator: koding og dekoding, ett felt om gangen">
+        <KodingsSteg />
+        <DekodingsSteg />
+      </Utvid>
+
+      <h3>4. Eksamensoppgaver: maskinkode</h3>
       <EksamenK26Sub />
       <EksamenK26Hex />
       <EksamenK25 />
@@ -173,17 +168,16 @@ export function Tema33() {
         ))}
       </ol>
 
-      <h3>2. Stakken: hva som ligger hvor</h3>
-      <StakkFigur />
-      <p>FP peker på det første ordet i funksjonens område, og SP på det siste. Lokale variabler adresseres som faste avstander fra SP eller FP.</p>
+      <h3>2. Stakken, steg for steg</h3>
+      <p>Hver funksjon får sitt område på stakken. Trykk «Neste steg», og legg merke til sp og til verdiene i minnet.</p>
+      <StakkSteg />
 
-      <h3>3. Følg et funksjonskall, steg for steg</h3>
-      <p>Trykk «Neste steg». Legg merke til sp, og til hvilke ord i minnet som endres.</p>
+      <h3>3. Minnekartet</h3>
+      <p>Stakken vokser nedover. Heapen vokser oppover, og den brukes av malloc.</p>
+      <MinneLab />
+
+      <h3>4. Samme program, med registre og minne synlig</h3>
       <ProgramSteg start="stakk" />
-
-      <h3>4. Minnekartet</h3>
-      <MinneKart />
-      <p className="t4160-merk">Figuren i læreboka bruker 64-bit adresser. I RV32 er adressene 32 bit, men oppbygningen er den samme.</p>
 
       <h3>5. Kallkonvensjon</h3>
       <p>Alle funksjoner må bruke registrene på samme måte. Referansekortet viser hvilke registre som bevares ved et kall og hvilke som ikke gjør det.</p>
