@@ -11,6 +11,8 @@ import { LAERINGSMAL_FOR_FORELESNING, laeringsmalForTema } from "./laeringsmal";
 import { FL_BASE } from "./routes";
 import { OversiktF1 } from "./forelesning-01/lec1";
 import { TEMA_1, TEMA_2 } from "./forelesning-01/temaer";
+import { OversiktF2 } from "./forelesning-02/lec2";
+import { TEMA_13, TEMA_14, TEMA_21, TEMA_22 } from "./forelesning-02/temaer";
 import "./tdt4160.css";
 
 // Progresjon lagres under «tdt4160/<forelesning>/<tema-ID>». Tema-ID-en er adressen, slik som i TDT4120.
@@ -22,6 +24,7 @@ type LectureContent = { themes: Tema[]; Oversikt: () => React.JSX.Element };
 // Innholdet som finnes så langt. Forelesninger uten innhold vises som «Kommer senere» på forsiden.
 const CONTENT: Record<string, LectureContent> = {
   f1: { themes: [TEMA_1, TEMA_2], Oversikt: OversiktF1 },
+  f2: { themes: [TEMA_13, TEMA_14, TEMA_21, TEMA_22], Oversikt: OversiktF2 },
 };
 
 const READY_LECTURES = COURSE_LECTURES.filter(lecture => lecture.ready);
@@ -184,6 +187,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
                   <li key={mal.kode + mal.tekst}>
                     <strong>{mal.kode}</strong> {mal.tekst}
                     {tema && <> · <a href={`${base}/${tema.id}`}>Gå til tema {tema.label}</a></>}
+                    {mal.delvis && <> · <em>{mal.delvis}</em></>}
                   </li>
                 );
               })}
