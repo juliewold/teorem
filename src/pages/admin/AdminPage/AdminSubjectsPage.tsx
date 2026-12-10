@@ -32,6 +32,7 @@ export function AdminSubjectsPage() {
   const pendingIds = useRef(new Set<string>());
   const [pending, setPending] = useState(new Map<string, boolean>());
   const [errors, setErrors] = useState(new Map<string, string>());
+  const [showDeployNotice, setShowDeployNotice] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -57,6 +58,7 @@ export function AdminSubjectsPage() {
     try {
       await setSubjectPublication(id, publish);
       setPublications(current => new Map(current).set(id, publish));
+      setShowDeployNotice(true);
     } catch {
       setErrors(current => new Map(current).set(id, "Kunne ikke lagre statusen. Prøv igjen."));
     } finally {
@@ -72,6 +74,15 @@ export function AdminSubjectsPage() {
   return <main className="page-container">
     <Link to="/admin" className="back-link">← Tilbake til adminpanelet</Link>
     <h1>Administrer fag</h1>
+    <p className="admin-deploy-notice" role="status">
+      {showDeployNotice && <>
+        Fagstatusen er lagret. Kjør{" "}
+        <a href="https://github.com/juliewold/teorem/actions/workflows/deploy.yml" target="_blank" rel="noopener noreferrer">
+          Deploy to GitHub Pages
+        </a>{" "}
+        på main for å oppdatere fagoversiktene og nettstedskartet.
+      </>}
+    </p>
     {!loadFailed && !publications && <LoadingPlaceholder label="Laster fagstatus…" />}
     {loadFailed && <p role="alert">Kunne ikke hente fagstatus.{" "}
       <button className="admin-subject-retry" type="button" onClick={() => { setLoadFailed(false); setAttempt(value => value + 1); }}>Prøv igjen</button>

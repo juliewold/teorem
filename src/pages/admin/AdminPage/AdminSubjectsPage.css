@@ -1,3 +1,11 @@
+.admin-deploy-notice {
+  margin: 0;
+  color: var(--theme-muted);
+  font-size: .875rem;
+}
+
+.admin-deploy-notice a { color: inherit; }
+
 .admin-subject-grid {
   margin-top: 1.5rem;
   grid-auto-rows: 1fr;

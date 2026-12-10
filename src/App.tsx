@@ -15,7 +15,8 @@ import { ConceptGlossaryPage } from "./pages/subjects/curriculum/ConceptGlossary
 import { NotesLayout } from "./components/notes/NotesLayout/NotesLayout";
 import { LoginPage } from "./pages/auth/LoginPage/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage/RegisterPage";
-import { HashRouter, Navigate, Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
+import { AppRouter } from "./seo/AppRouter";
 import { lazy, Suspense } from "react";
 import { LoadingPlaceholder } from "./components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { ThemeProvider } from "./context/ThemeProvider";
@@ -87,7 +88,7 @@ function App() {
   return (
     <ThemeProvider>
     <SemesterSubjectsProvider>
-    <HashRouter>
+    <AppRouter>
       <ContentAccess>
       <KeepScrollPosition />
       <Navbar />
@@ -520,7 +521,7 @@ function App() {
       <Footer />
       </div>
     </ContentAccess>
-    </HashRouter>
+    </AppRouter>
     </SemesterSubjectsProvider>
     </ThemeProvider>
   );

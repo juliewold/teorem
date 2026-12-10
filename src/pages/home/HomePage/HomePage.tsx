@@ -1,4 +1,5 @@
 import "./HomePage.css";
+import { homeDescription } from "../../../seo/pages";
 import "../../subjects/curriculum/lecture/LecturePlayer.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -90,7 +91,7 @@ export function HomePage() {
         <div className="product-hero-copy">
           <p className="landing-eyebrow">Læringsplattform for NTNU-studenter</p>
           <h1>Komplisert pensum.<br /><em>Enkelt forklart.</em></h1>
-          <p>Forstå pensum i sivilingeniørfagene ved NTNU med visuelle forklaringer, interaktive illustrasjoner og eksamensrettede oppgaver.</p>
+          <p>{homeDescription}</p>
           <div className="product-actions">
             <Link to="/fag" className="logged-out-primary-button">Utforsk fag</Link>
           </div>
