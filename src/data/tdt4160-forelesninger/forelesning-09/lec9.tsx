@@ -51,7 +51,7 @@ export function Tema91() {
       </ul>
 
       <h3>2. Samme program, to instruksjoner per syklus</h3>
-      <p>Velg hvor mange instruksjoner som kan starte per syklus. Programmet er det samme.</p>
+      <p>Det samme programmet, kjørt med én og med to instruksjoner per syklus. Se de to samlebåndene side om side.</p>
       <SimSuperskalar />
 
       <h3>3. Static og dynamic multi-issue</h3>
@@ -224,11 +224,20 @@ export function Tema95() {
       </Mal>
 
       <h3>1. Formlene</h3>
-      <ul>
-        <li><strong>CPI</strong> = sykler / instruksjoner</li>
-        <li><strong>IPC</strong> = instruksjoner / sykler, altså 1 / CPI</li>
-        <li><strong>Speedup</strong> = tid for gammel maskin / tid for ny maskin</li>
-      </ul>
+      <div className="t4160-f9-formler">
+        <div className="t4160-f9-formel">
+          <span className="t4160-f9-formel-tittel">CPI</span>
+          <span className="t4160-f9-formel-ligning">sykler / instruksjoner</span>
+        </div>
+        <div className="t4160-f9-formel">
+          <span className="t4160-f9-formel-tittel">IPC</span>
+          <span className="t4160-f9-formel-ligning">instruksjoner / sykler = 1 / CPI</span>
+        </div>
+        <div className="t4160-f9-formel">
+          <span className="t4160-f9-formel-tittel">Speedup</span>
+          <span className="t4160-f9-formel-ligning">tid for gammel maskin / tid for ny maskin</span>
+        </div>
+      </div>
 
       <h3>2. Regn selv</h3>
       <p>Øvingsoppgaven under bruker det samme programmet som i superskalar-simuleringen. Tallene vises når du viser løsningen.</p>

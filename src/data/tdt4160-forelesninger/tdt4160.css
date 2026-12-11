@@ -608,6 +608,11 @@
 .fl-root .t4160-f9-prov-svar { border-top: 1px solid var(--line); padding-top: 8px; line-height: 1.5; }
 .fl-root .t4160-f9-kodetekst { font-family: ui-monospace, monospace; font-size: 0.88rem; white-space: nowrap; }
 .fl-root .t4160-f9-liste { padding-left: 1.2rem; display: grid; gap: 6px; line-height: 1.5; }
+.fl-root .t4160-f9-formler { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0; }
+.fl-root .t4160-f9-formel { display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--f3-pc-c, var(--line)); background: var(--surface); }
+.fl-root .t4160-f9-formel-tittel { font-weight: 700; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.fl-root .t4160-f9-formel-ligning { font-family: ui-monospace, monospace; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.fl-root .t4160-f9-renaming td, .fl-root .t4160-f9-renaming th { vertical-align: top; }
 
 /* Forelesning 10: hurtigbuffer, figurer og simuleringer */
 .fl-root .t4160-f10-svg { display: block; width: 100%; height: auto; max-width: 100%; }
