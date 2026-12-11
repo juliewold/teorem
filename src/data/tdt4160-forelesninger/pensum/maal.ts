@@ -36,6 +36,12 @@ const SKJULT_PARAFRASE = new Set([
   "Studenten skal forstå hvordan vi konstruerer et direktetilordnet hurtigbuffer, og hvordan det kan utvides til blokker med mer enn ett ord.",
 ]);
 
+// Ekstra lenker til temaer som underviser en del av et mål, men som ikke står i laeringsmal.ts. Legges til her,
+// så forelesningene som bruker laeringsmal.ts ikke endres. Målet om instruksjoner i minnet er undervist i F3 tema 4 («Tekst og oppstart»).
+const EKSTRA_LENKER: Record<string, { lec: string; tema: number }[]> = {
+  "Studenten forstår hvordan instruksjoner lagres i minnet og hvordan dette utnyttes til å implementere kontrollflyt.": [{ lec: "f3", tema: 4 }],
+};
+
 // Alle læringsmål med en gitt kode (for eksempel «T2.2»). Samme ordlyd i flere forelesninger slås sammen til ett mål.
 export function maalForKode(kode: string): MaalVisning[] {
   const funnet = new Map<string, MaalVisning>();
@@ -56,6 +62,13 @@ export function maalForKode(kode: string): MaalVisning[] {
       if (!eksisterende.delvis && mal.delvis) eksisterende.delvis = mal.delvis;
     } else {
       funnet.set(mal.tekst, { kode: mal.kode, tekst: mal.tekst, delvis: mal.delvis, lenker });
+    }
+  }
+  for (const [tekst, ekstra] of Object.entries(EKSTRA_LENKER)) {
+    const mal = funnet.get(tekst);
+    if (!mal) continue;
+    for (const { lec, tema } of ekstra) {
+      if (!mal.lenker.some(x => x.lec === lec && x.tema === tema)) mal.lenker.push({ lec, tema, etikett: TEMA_ETIKETT[lec]?.[tema] ?? "" });
     }
   }
   return [...funnet.values()];
