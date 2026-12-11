@@ -368,40 +368,62 @@ export function FigurBegreper() {
 }
 
 // Assosiativitet: adressen velger sett, og alle veiene i settet sammenlignes samtidig.
+// 4-veis settassosiativt hurtigbuffer, som figur 5.18 i læreboken. Indeksen velger samme sett i alle veiene,
+// tag sammenlignes med tagen i hver vei, og Hit og Data kommer fra de veiene som treffer.
 export function FigurAssosiativ() {
   const veier = [0, 1, 2, 3];
-  const w = 640;
-  const kolX = (v: number) => 170 + v * 120;
+  const kol = [140, 255, 370, 485];
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} 260`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Fire-veis settassosiativ cache: indeks velger et sett, og tag sammenlignes med alle fire veier">
-      <defs>
-        <marker id="f10-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
-        </marker>
-      </defs>
-      <rect x={10} y={20} width={90} height={46} rx={8} fill={rolleStil(DEL_ROLLE.indeks).bg} stroke={rolleStil(DEL_ROLLE.indeks).c} strokeWidth={2} />
-      <text x={55} y={40} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.indeks).tekst, fontSize: 14, fontWeight: 700 }}>Indeks</text>
-      <text x={55} y={58} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.indeks).tekst, fontSize: 12 }}>velger sett</text>
-      <rect x={10} y={150} width={90} height={46} rx={8} fill={rolleStil(DEL_ROLLE.tag).bg} stroke={rolleStil(DEL_ROLLE.tag).c} strokeWidth={2} />
-      <text x={55} y={170} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 14, fontWeight: 700 }}>Tag</text>
-      <text x={55} y={188} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 12 }}>sammenlignes</text>
-      {veier.map(v => (
-        <g key={v}>
-          <rect x={kolX(v) - 40} y={20} width={80} height={46} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-          <text x={kolX(v)} y={40} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Vei {v}</text>
-          <text x={kolX(v)} y={58} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>gyldig · tag</text>
-          <path d={`M${kolX(v)},66 V${128}`} stroke="var(--muted)" strokeWidth={2} fill="none" markerEnd="url(#f10-pil)" />
-          <rect x={kolX(v) - 26} y={130} width={52} height={36} rx={18} fill={rolleStil(DEL_ROLLE.tag).bg} stroke={rolleStil(DEL_ROLLE.tag).c} strokeWidth={2} />
-          <text x={kolX(v)} y={153} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 13, fontWeight: 700 }}>=</text>
-        </g>
-      ))}
-      <path d="M100,43 H130" stroke="var(--muted)" strokeWidth={2} fill="none" markerEnd="url(#f10-pil)" />
-      <path d="M100,173 H130" stroke="var(--muted)" strokeWidth={2} fill="none" markerEnd="url(#f10-pil)" />
-      <text x={w - 10} y={250} textAnchor="end" style={{ fill: "var(--muted)", fontSize: 12 }}>
-        Treff hvis én av veiene har gyldig = 1 og lik tag.
-      </text>
-    </svg></div>
+      <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Fire-veis settassosiativ cache: indeksen velger samme sett i alle veiene, tag sammenlignes med hver vei, og 4-til-1-multiplekseren velger dataene fra veien som treffer">
+        <defs>
+          <marker id="f10-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
+          </marker>
+        </defs>
+        {/* Adressen: tag og indeks */}
+        <rect x={60} y={10} width={420} height={34} rx={6} fill={rolleStil(DEL_ROLLE.tag).bg} stroke={rolleStil(DEL_ROLLE.tag).c} strokeWidth={2} />
+        <text x={270} y={32} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 14, fontWeight: 700 }}>Tag (22 bit)</text>
+        <rect x={480} y={10} width={120} height={34} rx={6} fill={rolleStil(DEL_ROLLE.indeks).bg} stroke={rolleStil(DEL_ROLLE.indeks).c} strokeWidth={2} />
+        <text x={540} y={32} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.indeks).tekst, fontSize: 14, fontWeight: 700 }}>Indeks (8 bit)</text>
+
+        {/* Indeksen går til samme sett i alle fire veiene */}
+        <path d="M540 44 V66 H140" stroke="var(--muted)" strokeWidth={2} fill="none" />
+        {kol.map(c => <path key={`ind-${c}`} d={`M${c} 66 V92`} stroke="var(--muted)" strokeWidth={2} fill="none" markerEnd="url(#f10-pil)" />)}
+
+        {/* Tag går ned til en sammenligning i hver vei */}
+        <path d="M80 44 V206 H485" stroke={rolleStil(DEL_ROLLE.tag).c} strokeWidth={2} fill="none" />
+
+        {/* Veiene: gyldig, tag og data, med settet som er valgt markert */}
+        {veier.map(v => {
+          const c = kol[v];
+          return (
+            <g key={v}>
+              <rect x={c - 45} y={92} width={90} height={90} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+              <text x={c} y={108} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Vei {v}</text>
+              <rect x={c - 42} y={118} width={84} height={22} rx={4} fill={rolleStil(DEL_ROLLE.indeks).bg} stroke={rolleStil(DEL_ROLLE.indeks).c} strokeWidth={1.5} />
+              <text x={c} y={133} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.indeks).tekst, fontSize: 12, fontWeight: 700 }}>V · Tag · Data</text>
+              <text x={c} y={164} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>valgt sett</text>
+              {/* Sammenligning av tag */}
+              <path d={`M${c} 182 V185`} stroke="var(--muted)" strokeWidth={1.5} fill="none" />
+              <circle cx={c} cy={194} r={9} fill="var(--surface)" stroke={rolleStil(DEL_ROLLE.tag).c} strokeWidth={2} />
+              <text x={c} y={198} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 12, fontWeight: 700 }}>=</text>
+              {/* Treff fra denne veien går til Hit, og data går til multiplekseren */}
+              <path d={`M${c} 203 V236`} stroke="var(--muted)" strokeWidth={1.5} fill="none" />
+              <path d={`M${c + 25} 182 V250`} stroke={rolleStil(DEL_ROLLE.offset).c} strokeWidth={1.6} fill="none" />
+            </g>
+          );
+        })}
+        <path d="M485 236 H60 V250" stroke="var(--muted)" strokeWidth={1.5} fill="none" />
+        <rect x={30} y={250} width={60} height={26} rx={6} fill="var(--surface)" stroke="var(--fg)" strokeWidth={1.6} />
+        <text x={60} y={268} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Hit</text>
+        <rect x={150} y={250} width={450} height={26} rx={13} fill="var(--surface)" stroke="var(--fg)" strokeWidth={1.6} />
+        <text x={375} y={268} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>4-til-1 multiplekser</text>
+        <path d="M375 276 V290" stroke="var(--fg)" strokeWidth={1.6} fill="none" />
+        <text x={385} y={292} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>Data</text>
+        <text x={30} y={292} style={{ fill: "var(--muted)", fontSize: 11 }}>Treff hvis én vei har gyldig = 1 og lik tag</text>
+      </svg>
+    </div>
   );
 }
 
