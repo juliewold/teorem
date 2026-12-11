@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { FigurArbeidsfordeling, FigurCpuGpu, FigurFlerkjerne, FigurHeterogen, FigurLatens, FigurMsi, FigurParallellitetTyper, FigurSynk } from "./lec12-visuelt";
+import { FigurArbeidsfordeling, FigurBrikke, FigurCpuGpu, FigurFlerkjerne, FigurHeterogen, FigurLatens, FigurMsi, FigurParallellitetTyper, FigurSynk } from "./lec12-visuelt";
 import { SimAmdahl, SimFlynn, SimKoherens, SimKonsistens, SimMinne, SimRoofline, SimSimd } from "./lec12-sim";
 import { Eksamen22DKoherens, Eksamen22KCpi, EksamenD25SimdForgrening, EksamenK24ProgramC, EksamenK24ProgramD, EksamenK25Dsa, EksamenK25Flerkjerne, EksamenK25Flynn, EksamenK25Heterogen } from "./lec12-eksamen";
 import { ProvSelv } from "../shared/provselv";
@@ -36,7 +36,8 @@ export function Tema121() {
       <h3>Hvorfor parallellitet</h3>
       <p>
         Klokkefrekvensen kan ikke økes mer uten at effektforbruket blir for høyt. Brikkene får likevel flere transistorer, så vi legger til kjerner.
-        Ytelsen kommer da bare hvis programmene har parallellitet. Det er tema i F2, der vi så at prosessorene har flere kjerner for å utnytte parallellitet mellom tråder og applikasjoner.
+        Ytelsen kommer da bare hvis programmene har parallellitet. Det er tema 1.4 i F2. Den historiske ytelsesforbedringen kom først fra parallellitet mellom instruksjoner,
+        og nå kommer den fra parallellitet mellom tråder og applikasjoner. Derfor har alle høyytelsesprosessorer i dag flere kjerner.
       </p>
 
       <h3>Fire typer parallellitet</h3>
@@ -45,8 +46,8 @@ export function Tema121() {
 
       <h3>Uavhengige program er enklere</h3>
       <p>
-        Uavhengige program trenger ingen koordinering, så vi kan kjøre dem samtidig. Ett program med avhengigheter må synkroniseres, og det er vanskeligere
-        å få til, fordi resultatet til én del avhenger av en annen.
+        Uavhengige program trenger ingen koordinering, så vi kan kjøre dem samtidig. Ett program kan også deles i oppgaver som avhenger av hverandre.
+        Da må vi passe på at alle avhengigheter respekteres når koden skrives, og det er vanskeligere å få til.
       </p>
 
       <h3>Flynns taksonomi</h3>
@@ -90,14 +91,28 @@ export function Tema122() {
       <p>
         Den sekvensielle delen <span className="t4160-f12-tall-inline">(1 − f)</span> står fast, og den parallelle delen <span className="t4160-f12-tall-inline">f</span> deles på p.
         Speedup er <span className="t4160-f12-tall-inline">1 / ((1 − f) + f / p)</span>. Når p vokser uendelig, nærmer speedup seg <span className="t4160-f12-tall-inline">1 / (1 − f)</span>.
-        Formelen er den samme som i F2, der den først ble brukt for ytelsesforbedring.
+        Det er den samme Amdahls lov som i tema 1.4 i F2.
       </p>
 
       <h3>Sterk og svak skalering</h3>
       <ul className="t4160-f12-liste">
-        <li><strong>Sterk skalering:</strong> problemet er like stort, og vi øker bare antall prosessorer. Amdahl gjelder her.</li>
-        <li><strong>Svak skalering:</strong> problemet vokser med antall prosessorer, og hver prosessor får like mye arbeid. Det er gjennomstrømmingen som øker.</li>
+        <li>
+          <strong>Sterk skalering:</strong> problemet er like stort, og vi øker bare antall prosessorer. Amdahl gjelder her.
+          Eksempel: vi skal filtrere ett bilde på 4000 × 3000 piksler. Med 1, 2, 4 og 8 prosessorer er bildet like stort, og vi måler hvor mye raskere det går.
+        </li>
+        <li>
+          <strong>Svak skalering:</strong> problemet vokser med antall prosessorer, og hver prosessor får like mye arbeid. Det er gjennomstrømmingen som øker.
+          Eksempel: hver prosessor filtrerer et eget bilde på 4000 × 3000 piksler. Med 8 prosessorer blir det 8 bilder samtidig, og vi måler hvor mange bilder vi får ferdig per sekund.
+        </li>
       </ul>
+      <p>
+        Hvilket mønster som passer, avhenger av situasjonen. Et program som skal gi raskere svar på ett fast spørsmål, har sterk skalering.
+        Et program som skal behandle mer data i samme tid, har ofte svak skalering. Svak skalering kan se bra ut selv når Amdahl gir et tak for sterk skalering,
+        så vi må vite hvilket problem vi faktisk løser.
+      </p>
+      <p>
+        Når p vokser, får den sekvensielle delen en stadig større andel av kjøretiden. Til slutt dominerer den, uansett hvor mange prosessorer vi legger til.
+      </p>
 
       <h3>Begrensninger</h3>
       <p>
@@ -135,6 +150,12 @@ export function Tema123() {
         <strong> Grunnforståelse:</strong> hva UMA og NUMA betyr, og de grove trekkene i synkronisering.
       </Maal>
 
+      <h3>Hvorfor flere prosessorer</h3>
+      <p>
+        SIMD gjør et godt stykke jobb på parallelle program der hver del gjør likt. Et program med irregulær kontrollflyt passer dårlig for SIMD.
+        Samtidig trenger også et akselererbart program en generell CPU for resten av arbeidet, slik Amdahl viser. Multiprosessorer er infrastrukturen som akseleratorene trenger for å yte best mulig.
+      </p>
+
       <h3>Delt eller distribuert minne</h3>
       <FigurFlerkjerne />
       <p>
@@ -148,13 +169,13 @@ export function Tema123() {
 
       <h3>Flerkjerneprosessorer</h3>
       <p>
-        En flerkjerneprosessor er et delt minne-system. Kjernene har hver sin L1- og L2-cache, og deler en siste cache (LLC) og minnekontrolleren.
-        Det er forklaringen på hvorfor kjernene er bygget slik.
+        En flerkjerneprosessor er et delt minne-system. Hver kjerne har private L1- og L2-cacher. L2-cachene er koblet til en delt siste cache (LLC) via et nettverk på brikken (NoC).
+        Bom i LLC går til minnekontrolleren og hovedminnet. Kjernene deler altså LLC og minnet, mens de nærmeste nivåene er private.
       </p>
 
       <h3>Synkronisering</h3>
       <p>
-        Når flere tråder skriver til samme variabel, må den kritiske delen kjøres én tråd om gangen. Det løses med lås, som bygges av atomære instruksjoner.
+        Når flere tråder skriver til samme variabel, må den kritiske delen (kritisk seksjon) kjøres én tråd om gangen. Det løses med lås, som bygges av atomære instruksjoner.
         I RISC-V brukes parene <strong>load reserved</strong> og <strong>store conditional</strong>.
       </p>
       <FigurSynk />
@@ -168,7 +189,7 @@ export function Tema123() {
           sporsmal={<p>To tråder øker en teller 100 ganger hver, fra 0. Hva er sluttverdien med lås, og hva kan gå galt uten lås?</p>}
           svar={
             <>
-              <p>Med lås blir sluttverdien <strong>200</strong>, for hver økning blir telt.</p>
+              <p>Med lås blir sluttverdien <strong>200</strong>, fordi hver økning blir med.</p>
               <p>Uten lås kan to tråder lese samme verdi, og da går én økning tapt. Sluttverdien blir da mindre enn 200.</p>
             </>
           }
@@ -198,6 +219,10 @@ export function Tema124() {
 
       <h3>Tilstandene i MSI</h3>
       <p>Hver kopi er i én av tre tilstander. Overgangene skjer når en kjerne leser eller skriver, eller når bussen sender en melding.</p>
+      <p>
+        Tilstanden M betyr at kopien er endret, og at den er den eneste gyldige kopien. Minnet er da utdatert, og kopien er <strong>skitten</strong>.
+        Når en annen kjerne leser, skriver kjernen med M den endrede verdien tilbake til minnet og går til S. Når en annen kjerne skriver, må den endrede verdien skrives tilbake før den nye kopien lages, og den gamle kopien blir ugyldig (I).
+      </p>
       <FigurMsi />
 
       <h3>Eksamensoppgaver</h3>
@@ -210,6 +235,18 @@ export function Tema124() {
         Maskinvare kan tillate flere utfall enn det, og da må programmet bruke minnebarrierer.
       </p>
       <SimKonsistens />
+
+      <h3>Tre begreper</h3>
+      <table className="t4160-f12-tabell">
+        <thead>
+          <tr><th>Begrep</th><th>Hva det gjelder</th><th>Typisk løsning</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Synkronisering</td><td>At en kritisk seksjon kjøres i rekkefølge</td><td>Lås, bygget av atomære instruksjoner</td></tr>
+          <tr><td>Koherens</td><td>Alle kjerner ser operasjonene på én adresse i samme rekkefølge</td><td>Koherensprotokoll, for eksempel MSI</td></tr>
+          <tr><td>Konsistens</td><td>Hvilke rekkefølger over ulike adresser som er lovlige</td><td>Regler i maskinvaren, og minnebarrierer i programmet</td></tr>
+        </tbody>
+      </table>
 
       <Pruv>
         <Egen />
@@ -245,9 +282,12 @@ export function Tema125() {
       <FigurHeterogen />
       <p>
         Dataparallellitet og lite forgrening gir SIMD-enheter, mens forgrening og lite parallellitet passer for CPU-en.
-        Derfor fordeler vi oppgavene mellom enhetene, slik figuren under viser.
+        Derfor fordeler vi oppgavene mellom enhetene, slik figuren under viser. Å hente og dekode en instruksjon kan bruke 10 til 4000 ganger så mye energi som én addisjon (Dally m.fl., 2020).
       </p>
       <FigurArbeidsfordeling />
+
+      <h3>Én brikke, flere enheter</h3>
+      <FigurBrikke />
 
       <h3>CPU mot GPU</h3>
       <p>
@@ -256,10 +296,18 @@ export function Tema125() {
       </p>
       <FigurCpuGpu />
 
-      <h3>Warper og SIMT</h3>
+      <h3>Programmeringsmodellen og SIMT</h3>
       <p>
-        I en GPU kjører tråder i grupper, kalt warper. Alle trådene i en warp utfører samme instruksjon på ulike data, så en warp fungerer som en SIMD-instruksjon.
-        Når en warp venter på minne, bytter enheten til en annen warp.
+        Den minste enheten er en tråd. Trådene samles i warper, og alle trådene i en warp utfører samme operasjon på ulike data. For maskinen fungerer en warp som en SIMD-instruksjon.
+        Programmereren skriver kode for én tråd, og maskinvaren gjør den om til SIMD. Det kalles SIMT (single instruction, multiple threads).
+      </p>
+      <p>
+        Warper samles i thread blocks, som kjører på én streaming multiprocessor (SM). Når en warp venter på minne, bytter SM-en til en annen warp.
+        Det skjuler forsinkelsene, men da må programmet ha langt mer parallellitet enn maskinen har.
+      </p>
+      <p>
+        Likheten med vektorprosessorer er at én instruksjon gjelder mange dataelementer. Forskjellen er at vektorprosessorer har variabel vektorlengde,
+        mens SIMD-instruksjoner har fast bredde. GPU-en skiller seg fra begge ved at programmereren ser en tråd, ikke en vektor.
       </p>
       <FigurLatens />
 
@@ -314,6 +362,10 @@ export function Tema126() {
       </ul>
       <p>
         Enhetene må stemme. GFLOP/s delt på GB/s gir FLOP/byte, og det er derfor AI i FLOP/byte passer med båndbredden i GB/s.
+      </p>
+      <p>
+        Den teoretiske toppen er et tak, ikke garantert ytelse. Et program som ligger under taket, utnytter ikke maskinen fullt ut.
+        Roofline viser hvor langt unna maskinens maksimum programmet er, og hvilken grense som gjelder.
       </p>
 
       <h3>Eksamensoppgaver</h3>
@@ -378,7 +430,8 @@ export function OversiktF12() {
       </ul>
 
       <p className="t4160-merk">
-        Læreboken: kapittel 6.1 til 6.8 og 6.11, med figurene 6.2, 6.7 og 6.19. Kapittel 5.10 og figur 5.40 dekker koherens, og kapittel 2.11 dekker synkronisering.
+        Læreboken etter læringsutbyttedokumentet: T7.1 kapittel 6.1 til 6.3 og 6.11. T7.2 kapittel 6.4, 6.5, 6.8, 6.6, 6.7 og 6.19, pluss 5.10 og 2.11.
+        T7.3 kapittel 6.6 og 6.7. Kapittel 6.14 er ikke med, fordi dokumentet markerer det som urimelig tidkrevende.
       </p>
     </div>
   );
