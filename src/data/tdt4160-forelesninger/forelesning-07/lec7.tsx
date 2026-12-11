@@ -161,6 +161,13 @@ export function Tema75() {
         <span className="t4160-kt t4160-kt-slaa">Kan slå opp: stegtidene i oppgaven</span>
       </Mal>
 
+      <div className="t4160-f7-formler" aria-label="Formlene for klokkeperiode, sykler, CPI og speedup">
+        <div><span>Klokkeperiode</span><strong>det tregeste steget</strong></div>
+        <div><span>Sykler i samlebånd</span><strong>n + 4</strong></div>
+        <div><span>CPI</span><strong>sykler / n</strong></div>
+        <div><span>Speedup</span><strong>tid enkeltsyklus / tid samlebånd</strong></div>
+      </div>
+
       <h3>1. Regn ut selv</h3>
       <p>Endre stegtidene og antall instruksjoner. Alle mellomregningene vises, og speedupen går mot 4 når stegene er som i forelesningen. Med perfekt balanse går den mot 5.</p>
       <SimYtelse />
