@@ -215,6 +215,8 @@ export function Tema65() {
 
       <h3>3. Kontrollordet i hver tilstand</h3>
       <p>Kontrollordet er utgangen fra tilstanden. Kombinert logikk regner ut neste tilstand og kontrollordet fra den nåværende tilstanden og opcode-en.</p>
+      <details className="t4160-utvid">
+        <summary>Kontrollordet for alle ni tilstandene</summary>
       <div style={{ overflowX: "auto" }}>
         <table className="t4160-tabell">
           <thead>
@@ -231,6 +233,7 @@ export function Tema65() {
         </table>
       </div>
       <p className="t4160-sim-merk">«X» betyr «don't care»: signalet påvirker ikke resultatet i den syklusen. Signalene uten «Eksamen» står bare i læreboken.</p>
+      </details>
       <h4>Pedagogisk modell og eksamensmodell</h4>
       <p>Eksamensoppgavene bruker signalene i sine egne figurer, og løsningsforslagene godtar flere svar der signalet er «don't care». Læreboken har en mer detaljert tilstandsmaskin, med PCSource, RegDst og PCWriteCond i tillegg. Bruk bare de signalene som oppgaven nevner, og de som påvirker resultatet.</p>
 
