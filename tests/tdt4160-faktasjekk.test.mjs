@@ -134,3 +134,47 @@ test("E1 K23 2: kortet sier at oppgaven har et tredje spørsmål på 3 poeng", a
   const kilde = await les("forelesning-e1/e1.tsx");
   assert.ok(kilde.includes("tredje spørsmål (3 poeng)"), "tredje delspørsmål mangler i K23-kortet");
 });
+
+// ---- Forelesning 3: RISC-V-instruksjoner, minne og funksjonskall (T2.1, T2.3, T2.4) ----
+
+test("F3 T2.3: statiske data er definert ved kompilering, og dynamiske data ved kjøring", async () => {
+  const kilde = await les("forelesning-03/lec3.tsx");
+  assert.ok(kilde.includes("Statiske data er bestemt når programmet kompileres"), "definisjon av statiske data mangler");
+  assert.ok(kilde.includes("Dynamiske data er bestemt mens programmet kjører"), "definisjon av dynamiske data mangler");
+});
+
+test("F3 T2.4: Unicode-setningen er rettet: UTF-16 er 16 bit, og lbu/lhu er ikke Unicode-instruksjoner", async () => {
+  const kilde = await les("forelesning-03/lec3.tsx");
+  assert.ok(!kilde.includes("Typisk 16 bit per tegn. Egne instruksjoner"), "den upresise Unicode-setningen er fortsatt der");
+  assert.ok(kilde.includes("UTF-16 bruker typisk 16 bit per tegn"), "UTF-16-setningen mangler");
+});
+
+test("F3 D22: teksten spør om ord, ikke adresser, og 2^20 er begrunnet med oppgavens formulering", async () => {
+  const kilde = await les("forelesning-03/lec3.tsx");
+  assert.ok(kilde.includes("Oppgaven i D22 spør om antall ord"), "D22-forklaringen sier fortsatt «adresser»");
+  assert.ok(!kilde.includes("Oppgaven i D22 spør om antall adresser"), "feil ordvalg i D22-forklaringen");
+});
+
+test("F3 eksamen: teksten viser ikke til praktisk øving 2 uten kilde", async () => {
+  const kilde = await les("forelesning-03/lec3.tsx");
+  assert.ok(!kilde.includes("Praktisk øving 2 bygger"), "påstanden om praktisk øving 2 er ikke verifisert");
+});
+
+test("F3 T2.1: koderen gir de samme maskinkodeverdiene som eksamensoppgavene (K25, D25, K26, D24) og slides", async () => {
+  const ts = (await import("typescript")).default;
+  const kildeTs = await les("forelesning-03/riscv.ts");
+  const js = ts.transpileModule(kildeTs, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const fil = new URL(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`);
+  const { koding } = await import(fil.href);
+  const forventet = [
+    ["slt x10, x15, x20", "0x0147A533"],   // D25 1.1
+    ["andi x5, x4, 0x7fb", "0x7FB27293"],  // D25 1.2
+    ["sw x30, -16(x14)", "0xFFE72823"],    // D25 1.3
+    ["xor x7, x3, x2", "0x0021C3B3"],      // K25 1.1
+    ["lw x8, 12(x10)", "0x00C52403"],      // K25 1.2
+    ["sw x15, 32(x11)", "0x02F5A023"],     // K25 1.3
+    ["addi x1, x0, 5", "0x00500093"],      // F3 «Prøv selv»
+    ["sub x2, x29, x17", "0x411E8133"],    // K26 1.1 med RISC-V-standarden (funct7 0100000)
+  ];
+  for (const [linje, hex] of forventet) assert.equal(koding(linje).hex, hex, `feil maskinkode for ${linje}`);
+});
