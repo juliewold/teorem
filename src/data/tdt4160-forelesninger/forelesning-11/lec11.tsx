@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { FigurAdresseDeling, FigurCacheDeling, FigurKombinasjoner, FigurTreTyperBom, FigurVirtuellFysisk } from "./lec11-visuelt";
+import { FigurAdresseDeling, FigurCacheDeling, FigurKombinasjoner, FigurUtfall, FigurVaPa, FigurVirtuellFysisk } from "./lec11-visuelt";
 import { SimAdresseDeling, SimOppslag, SimOversett, SimSidefeil, SimTlb, SimVirtuelt, SimYtelse } from "./lec11-sim";
 import { EksamenD24, EksamenD25TLB, EksamenK21D, EksamenK23D1j, EksamenK23K5, EksamenK23K6 } from "./lec11-eksamen";
 import { ProvSelv } from "../shared/provselv";
@@ -43,10 +43,11 @@ export function Tema111() {
         Ved oversettelse byttes VPN ut med et <strong>fysisk sidenummer (PPN)</strong>. Offset står uendret, fordi den peker til samme byte inni siden.
       </p>
       <FigurAdresseDeling o={{ adressebit: 16, sidestorrelse: 2048, fysiskStorrelse: 8192 }} adresse={10609} />
+      <FigurVaPa o={{ adressebit: 16, sidestorrelse: 2048, fysiskStorrelse: 8192 }} adresse={10609} ramme={2} />
 
       <h3>Sider i adresserommet og i minnet</h3>
       <p>Hver virtuelle side har en plass i det fysiske minnet, en ramme, bare når den er i bruk. Sider som ikke er i minnet, ligger på disk.</p>
-      <FigurVirtuellFysisk antallVirtuelle={8} rammer={4} kart={{ 0: 3, 2: 0, 3: 2, 5: 1 }} />
+      <FigurVirtuellFysisk antallVirtuelle={8} rammer={4} kart={{ 0: 3, 2: 0, 3: 1, 5: 2 }} />
 
       <h3>Hvem gjør hva</h3>
       <div className="t4160-f11-to">
@@ -157,7 +158,7 @@ export function Tema113() {
         <summary>Utvidelse: hurtigbuffer som er virtuelt indeksert og fysisk merket</summary>
         <p>
           Hurtigbuffen kan slå opp linja med den virtuelle adressen, så lenge indeks og blokkoffset ligger i sideoffset. Da er de like før og etter oversettelsen.
-          Taggen er den fysiske adressen (PPN), og den sjekkes mot svaret fra TLB-en. Fordi taggen er fysisk, kan samme blokk ikke ligge i hurtigbufferen under to virtuelle adresser.
+          Taggen er de øverste bitene i den fysiske adressen (PPN), og den sjekkes mot svaret fra TLB-en. Fordi taggen er fysisk, kan samme blokk ikke ligge i hurtigbufferen under to virtuelle adresser.
         </p>
         <FigurCacheDeling o={EKSEMPEL.oppsett} c={EKSEMPEL.cache} adresse={EKSEMPEL.adresse} ppn={EKSEMPEL.ramme} />
         <p>
@@ -201,7 +202,7 @@ export function Tema114() {
       </Maal>
 
       <h3>Tre typer bom</h3>
-      <FigurTreTyperBom />
+      <FigurUtfall />
 
       <h3>Sidefeil og TLB-bom</h3>
       <p>

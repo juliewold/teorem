@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { Eksamenskort, LosningSteg, Steg, Tall } from "../shared/eksamenskort";
+import { useState, type ReactNode } from "react";
+import { LosningSteg, Steg, Tall } from "../shared/eksamenskort";
+import { Oppgavekort } from "../shared/oppgavekort";
 import { beregnOppsett, lagSidetabell, oversett, type Oppsett } from "./lec11-logikk";
-import { FigurAdresseDeling, FigurOversettelse } from "./lec11-visuelt";
+import { FigurVaPa } from "./lec11-visuelt";
 
 // Eksamenskortene i forelesning 11. Oppgavene er omskrevet med egne ord. Løsningene følger sensorveiledningen der den finnes,
 // og avvik står i kortet. Alle tall er kontrollert mot kildens PDF.
@@ -10,6 +11,32 @@ const KiB = 1024;
 const MiB = 1024 * KiB;
 const GiB = 1024 * MiB;
 const bin = (n: number, bits: number) => n.toString(2).padStart(bits, "0");
+
+// Eksamenskortet er sammenleggbart og lukket som standard, slik Oppgavekort er i resten av TDT4160. Kilden splittes på « · »,
+// så koden står i kilden og tittelen står etter.
+function Eksamenskort({ kilde, oppgave, gitt = [], kunne = [], finne, merk, kildenote, losning, svar }: {
+  kilde: string;
+  oppgave: ReactNode;
+  gitt?: string[];
+  kunne?: string[];
+  finne?: ReactNode;
+  merk?: ReactNode;
+  kildenote?: ReactNode;
+  losning: ReactNode;
+  svar: ReactNode;
+}) {
+  const [kode, tittel] = kilde.split(" · ");
+  return (
+    <Oppgavekort
+      kilde={tittel ? kode : "Eksamen"}
+      tittel={tittel ?? kode}
+      oppgave={<>{oppgave}{gitt.length > 0 && <p><strong>Gitt:</strong> {gitt.join(" · ")}</p>}{finne && <div><strong>Finn:</strong> {finne}</div>}{merk}</>}
+      kunne={kunne}
+      losning={<>{kildenote && <p className="t4160-f11-merk">{kildenote}</p>}{losning}</>}
+      svar={svar}
+    />
+  );
+}
 
 // ---- 21D oppgave 4: adresser og rammer ----
 
@@ -44,6 +71,7 @@ export function EksamenK21D() {
       finne={<p>De tre fysiske adressene som 13-bits binærtall, gitt sidetabellen.</p>}
       losning={
         <>
+          <FigurK21D />
           <LosningSteg>
             <Steg tittel="Offset" hvorfor="En side på 2 kB er 2¹¹ byte, så de 11 minste bitene er offset.">
               <p>Offset: <Tall rolle="verdi">{b.offsetBit} bit</Tall>. VPN er de resterende <Tall rolle="kilde">{b.vpnBit} bit</Tall>.</p>
@@ -77,15 +105,11 @@ export function EksamenK21D() {
   );
 }
 
-// Eksempel på en oppslagsfigur for det første oppslaget, slik at sammenhengen mellom rad, ramme og adresse er synlig.
+// Det første oppslaget i 21D: den virtuelle adressen og den fysiske adressen, med VPN byttet ut med rammen.
 export function FigurK21D() {
   const adr = OPPSLAG_21D[0].vpn * 2 * KiB + OPPSLAG_21D[0].offset;
-  return (
-    <>
-      <FigurAdresseDeling o={O21D} adresse={adr} />
-      <FigurOversettelse o={O21D} adresse={adr} tabell={TAB_21D} />
-    </>
-  );
+  const r = oversett(O21D, TAB_21D, adr);
+  return <FigurVaPa o={O21D} adresse={adr} ramme={r.ramme} />;
 }
 
 // ---- 23K oppgave 5: utfylling av sidetabellen ----
