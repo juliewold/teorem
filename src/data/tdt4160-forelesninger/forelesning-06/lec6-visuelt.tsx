@@ -15,8 +15,14 @@ function BitGruppe({ navn, bits, rolle }: { navn: string; bits: string; rolle: R
     <div className="t4160-f6-gruppe">
       <span className="t4160-f6-navn">{navn}</span>
       <div className="t4160-f6-bitrad">
-        {bits.split("").map((b, i) => (
-          <span key={i} className="t4160-chip" style={bitStil(b, rolle)} aria-label={`${navn}, bit ${i + 1}, verdi ${b}`}>
+        {bits.split("").map((b, i, alle) => (
+          // Bitene står i grupper på fire, så heksadesimal-sifrene er lette å finne igjen.
+          <span
+            key={i}
+            className="t4160-chip"
+            style={{ ...bitStil(b, rolle), marginRight: (i + 1) % 4 === 0 && i < alle.length - 1 ? 10 : 0 }}
+            aria-label={`${navn}, bit ${i + 1}, verdi ${b}`}
+          >
             {b}
           </span>
         ))}
@@ -80,37 +86,39 @@ export function FigurTallinje({ valgt }: { valgt?: number }) {
 
 // ---- Datastien i flersykelprosessoren ----
 
-// Delene i datastien og hvilke kretser som er aktive i hver tilstand. Koordinatene er i SVG-enheter.
+// Delene i datastien. Koordinatene er i SVG-enheter, og ledningene går i rette vinkler mellom boksene.
+// Boksene med verdi viser registerinnholdet i syklusen direkte.
 const BOKSER = {
-  pc: { x: 20, y: 130, w: 60, h: 50, tekst: "PC" },
-  minne: { x: 110, y: 80, w: 100, h: 140, tekst: "Minne" },
-  ir: { x: 260, y: 30, w: 80, h: 40, tekst: "IR" },
-  mdr: { x: 260, y: 220, w: 80, h: 40, tekst: "MDR" },
-  registre: { x: 390, y: 80, w: 100, h: 140, tekst: "Registre" },
-  a: { x: 530, y: 50, w: 44, h: 36, tekst: "A" },
-  b: { x: 530, y: 210, w: 44, h: 36, tekst: "B" },
-  alu: { x: 610, y: 110, w: 70, h: 80, tekst: "ALU" },
-  aluOut: { x: 610, y: 220, w: 70, h: 36, tekst: "ALUOut" },
+  pc: { x: 10, y: 150, w: 66, h: 60, tittel: "PC" },
+  minne: { x: 110, y: 40, w: 100, h: 250, tittel: "Minne", under: "instr. og data" },
+  ir: { x: 250, y: 30, w: 120, h: 54, tittel: "IR" },
+  mdr: { x: 250, y: 240, w: 120, h: 54, tittel: "MDR" },
+  registre: { x: 410, y: 40, w: 100, h: 250, tittel: "Registre", under: "x0 til x31" },
+  a: { x: 550, y: 50, w: 80, h: 54, tittel: "A" },
+  b: { x: 550, y: 220, w: 80, h: 54, tittel: "B" },
+  alu: { x: 670, y: 110, w: 80, h: 90, tittel: "ALU" },
+  aluOut: { x: 670, y: 226, w: 80, h: 50, tittel: "ALUOut" },
 } as const;
 
 type Boks = keyof typeof BOKSER;
 
+// Hver ledning går mellom to bokser. Ledningene er rette linjer med rette vinkler.
 const LEDNINGER: Record<string, { sti: string }> = {
-  "pc-minne": { sti: "M 80 155 L 110 155" },
-  "minne-ir": { sti: "M 210 110 L 260 50" },
-  "ir-reg": { sti: "M 340 50 L 390 90" },
-  "reg-a": { sti: "M 490 110 L 530 75" },
-  "reg-b": { sti: "M 490 190 L 530 230" },
-  "a-alu": { sti: "M 574 86 L 610 130" },
-  "b-alu": { sti: "M 574 228 L 610 170" },
-  "alu-aout": { sti: "M 645 190 L 645 220" },
-  "aout-reg": { sti: "M 610 238 L 490 180" },
-  "alu-pc": { sti: "M 645 110 L 645 14 L 50 14 L 50 130" },
-  "aout-minne": { sti: "M 610 256 L 610 272 L 160 272 L 160 220" },
-  "aout-pc": { sti: "M 610 256 L 610 288 L 50 288 L 50 180" },
-  "minne-mdr": { sti: "M 210 200 L 260 240" },
-  "mdr-reg": { sti: "M 340 240 L 420 220" },
-  "b-minne": { sti: "M 530 228 L 530 262 L 190 262 L 190 220" },
+  "pc-minne": { sti: "M 76 180 H 110" },
+  "minne-ir": { sti: "M 210 57 H 250" },
+  "ir-reg": { sti: "M 370 57 H 390 V 110 H 410" },
+  "reg-a": { sti: "M 510 77 H 550" },
+  "reg-b": { sti: "M 510 247 H 550" },
+  "a-alu": { sti: "M 630 77 H 650 V 140 H 670" },
+  "b-alu": { sti: "M 630 247 H 650 V 170 H 670" },
+  "alu-aout": { sti: "M 710 200 V 226" },
+  "aout-reg": { sti: "M 690 276 V 300 H 460 V 290" },
+  "alu-pc": { sti: "M 710 110 V 14 H 43 V 150" },
+  "aout-minne": { sti: "M 720 276 V 326 H 160 V 290" },
+  "aout-pc": { sti: "M 670 276 V 312 H 43 V 210" },
+  "minne-mdr": { sti: "M 210 267 H 250" },
+  "mdr-reg": { sti: "M 370 267 H 410" },
+  "b-minne": { sti: "M 590 274 V 336 H 185 V 290" },
 };
 
 // Aktive kretser per tilstand, for alle ni tilstandene i læreboken (figur e4.5.4 og e4.5.12).
@@ -126,27 +134,65 @@ const AKTIVE_I_TILSTAND: Record<number, { bokser: Boks[]; ledninger: string[]; t
   8: { bokser: ["a", "b", "alu", "pc", "aluOut"], ledninger: ["a-alu", "b-alu", "aout-pc"], tekst: "ALU-en sammenligner A og B. Er de like, settes PC til målet i ALUOut." },
 };
 
-export function FigurDatasti({ tilstand }: { tilstand?: number }) {
+type Verdier = Record<"PC" | "IR" | "A" | "B" | "ALUOut" | "MDR", string>;
+
+// Registerverdiene og kontrollsignalene i syklusen vises i figuren og rett under den.
+// Et signal som ikke er 0 eller X er aktivt.
+export function FigurDatasti({ tilstand, verdier, ord }: { tilstand?: number; verdier?: Verdier; ord?: Record<string, unknown> }) {
   const aktiv = tilstand !== undefined ? AKTIVE_I_TILSTAND[tilstand] : undefined;
   const erAktiv = (k: Boks) => aktiv?.bokser.includes(k) ?? false;
   const boksFarge = (k: Boks) => (erAktiv(k) ? brikkeStil(ROLLE_FOR.tilstand) : INAKTIV_STIL);
+  const verdiFor = (k: Boks): string | undefined => {
+    if (!verdier) return undefined;
+    const nokkel = k === "aluOut" ? "ALUOut" : k.toUpperCase();
+    return nokkel in verdier ? verdier[nokkel as keyof Verdier] : undefined;
+  };
   return (
-    <svg viewBox="0 0 720 310" role="img" aria-label="Datastien i flersykelprosessoren med PC, minne, IR, MDR, registre, A, B, ALU og ALUOut" className="t4160-f6-svg">
-      {Object.entries(LEDNINGER).map(([navn, l]) => (
-        <path key={navn} d={l.sti} fill="none" strokeWidth={aktiv?.ledninger.includes(navn) ? 3 : 1.5} stroke={aktiv?.ledninger.includes(navn) ? ledningFarge(true, ROLLE_FOR.tilstand) : "var(--muted)"} />
-      ))}
-      {(Object.keys(BOKSER) as Boks[]).map(k => {
-        const b = BOKSER[k];
-        const stil = boksFarge(k);
-        return (
-          <g key={k}>
-            <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={6} style={{ fill: stil.background, stroke: "var(--line)" }} />
-            <text x={b.x + b.w / 2} y={b.y + b.h / 2 + 5} textAnchor="middle" style={{ fill: "var(--ink)", fontSize: 13, fontWeight: 600 }}>{b.tekst}</text>
-          </g>
-        );
-      })}
-      {aktiv && <text x={20} y={304} style={{ fill: ledningFarge(true, ROLLE_FOR.tilstand), fontSize: 13 }}>{aktiv.tekst}</text>}
-    </svg>
+    <div className="t4160-f6-datapanel">
+      {aktiv && <p className="t4160-f6-forklaring" style={{ color: ledningFarge(true, ROLLE_FOR.tilstand) }}>{aktiv.tekst}</p>}
+      <svg viewBox="0 0 760 345" role="img" aria-label="Datastien i flersykelprosessoren med PC, minne, IR, MDR, registre, A, B, ALU og ALUOut" className="t4160-f6-svg">
+        {Object.entries(LEDNINGER).map(([navn, l]) => {
+          const aktivLedning = aktiv?.ledninger.includes(navn) ?? false;
+          return (
+            <path key={navn} d={l.sti} fill="none" strokeWidth={aktivLedning ? 3 : 1.5} stroke={aktivLedning ? ledningFarge(true, ROLLE_FOR.tilstand) : "var(--muted)"} />
+          );
+        })}
+        {(Object.keys(BOKSER) as Boks[]).map(k => {
+          const b = BOKSER[k];
+          const stil = boksFarge(k);
+          const v = verdiFor(k);
+          const senterX = b.x + b.w / 2;
+          const harVerdi = v !== undefined;
+          const under = "under" in b ? b.under : undefined;
+          const tittelY = harVerdi ? b.y + 18 : b.y + b.h / 2 + (under ? -2 : 5);
+          return (
+            <g key={k}>
+              <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={6} style={{ fill: stil.background, stroke: "var(--line)" }} />
+              <text x={senterX} y={tittelY} textAnchor="middle" style={{ fill: "var(--ink)", fontSize: 14, fontWeight: 700 }}>{b.tittel}</text>
+              {harVerdi && (
+                <text x={senterX} y={b.y + 38} textAnchor="middle" style={{ fill: "var(--ink)", fontSize: k === "ir" ? 11 : 13, fontFamily: "ui-monospace, monospace", fontWeight: 600 }}>{v}</text>
+              )}
+              {under && (
+                <text x={senterX} y={b.y + b.h / 2 + 14} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>{under}</text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+      {ord && (
+        <div className="t4160-f6-kontroll" aria-label="Kontrollsignalene i syklusen">
+          {Object.entries(ord).map(([signal, v]) => {
+            const tekst = String(v);
+            const aktivt = !/^[0X]+$/.test(tekst);
+            return (
+              <span key={signal} className="t4160-chip" style={aktivt ? brikkeStil(ROLLE_FOR.tilstand) : INAKTIV_STIL}>
+                {signal} = {tekst}
+              </span>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 

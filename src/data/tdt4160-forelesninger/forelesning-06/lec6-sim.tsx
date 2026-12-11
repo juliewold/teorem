@@ -265,24 +265,30 @@ export function SimIeee() {
           ))}
         </div>
 
-        <div className="t4160-sim-bits" role="group" aria-label="32 bit, klikk for å endre">
-          {streng.split("").map((b, i) => {
-            const pos = 31 - i;
-            const rolle = pos === 31 ? ROLLE_FOR.valg : pos >= 23 ? ROLLE_FOR.tilstand : ROLLE_FOR.verdi;
-            return (
-              <button
-                key={i}
-                type="button"
-                className="t4160-chip"
-                style={b === "1" ? brikkeStil(rolle) : INAKTIV_STIL}
-                aria-label={`Bit ${pos}, verdi ${b}`}
-                aria-pressed={b === "1"}
-                onClick={() => setBits((bits ^ (1 << pos)) >>> 0)}
-              >
-                {b}
-              </button>
-            );
-          })}
+        <div className="t4160-sim-nibler" role="group" aria-label="32 bit, klikk for å endre">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map(g => (
+            // Ett nibble er fire bit, så hvert heksadesimalt siffer har sin egen gruppe.
+            <div key={g} className="t4160-sim-nibbel">
+              {streng.slice(g * 4, g * 4 + 4).split("").map((b, j) => {
+                const i = g * 4 + j;
+                const pos = 31 - i;
+                const rolle = pos === 31 ? ROLLE_FOR.valg : pos >= 23 ? ROLLE_FOR.tilstand : ROLLE_FOR.verdi;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className="t4160-chip"
+                    style={b === "1" ? brikkeStil(rolle) : INAKTIV_STIL}
+                    aria-label={`Bit ${pos}, verdi ${b}`}
+                    aria-pressed={b === "1"}
+                    onClick={() => setBits((bits ^ (1 << pos)) >>> 0)}
+                  >
+                    {b}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
 
         <FeltBits x={felt} f={SINGLE} />
@@ -425,7 +431,11 @@ export function SimFlersyklus() {
         <p className="t4160-sim-merk">Klokkesyklus {steg + 1} av {forlop.length}: tilstand {tilstand}, {TILSTANDER[tilstand].navn}.</p>
 
         <FigurTilstander tilstand={tilstand} />
-        <FigurDatasti tilstand={tilstand} />
+        <FigurDatasti
+          tilstand={tilstand}
+          verdier={{ PC: spor.steg[steg].PC, IR: spor.steg[steg].IR, A: spor.steg[steg].A, B: spor.steg[steg].B, ALUOut: spor.steg[steg].ALUOut, MDR: spor.steg[steg].MDR }}
+          ord={ord as unknown as Record<string, unknown>}
+        />
 
         <h4>Registerverdier på slutten av hver syklus</h4>
         <div style={{ overflowX: "auto" }}>
