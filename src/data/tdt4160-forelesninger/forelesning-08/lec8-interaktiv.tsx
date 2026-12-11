@@ -5,7 +5,7 @@ import {
   type Resultat, type Spor, type Statisk, type Celle,
 } from "./lec8-logikk";
 import { Diagram } from "./lec8-visuelt";
-import { cellStil } from "./lec8-stil";
+import { FEIL_FARGE, TOMT_STIL, cellStil } from "./lec8-stil";
 
 // Interaktive deler av eksamensløsningene i forelesning 8. Studenten fyller ut samlebåndsdiagrammet selv,
 // ser hvilke registre hver instruksjon bruker, ser hvor en stans må settes inn, og følger et unntak steg for steg.
@@ -48,6 +48,11 @@ export function Utfylling({ sim, etikett, maksSykel }: { sim: Resultat; etikett:
         <div><span>Riktige celler</span><strong>{riktige} av {fasitCeller.length}</strong></div>
         <div><span>Feil celler</span><strong>{feil}</strong></div>
       </div>
+      <div className="t4160-sim-rad">
+        <button type="button" className="t4160-knapp" onClick={() => setSjekket(true)}>Sjekk</button>
+        <button type="button" className="t4160-knapp" onClick={visLosning}>Vis løsning</button>
+        <button type="button" className="t4160-knapp" onClick={() => { setSvar({}); setSjekket(false); }}>Nullstill</button>
+      </div>
       <div className="t4160-f8-scroll">
         <div className="t4160-f7-diagram t4160-f8-diagram" style={{ gridTemplateColumns: `minmax(170px, max-content) repeat(${sykler}, minmax(34px, 1fr))` }} role="table" aria-label={etikett}>
           <div className="t4160-f7-celle t4160-f7-hode" role="columnheader">Instruksjon</div>
@@ -79,11 +84,6 @@ export function Utfylling({ sim, etikett, maksSykel }: { sim: Resultat; etikett:
             </div>
           ))}
         </div>
-      </div>
-      <div className="t4160-sim-rad">
-        <button type="button" className="t4160-knapp" onClick={() => setSjekket(true)}>Sjekk</button>
-        <button type="button" className="t4160-knapp" onClick={visLosning}>Vis løsning</button>
-        <button type="button" className="t4160-knapp" onClick={() => { setSvar({}); setSjekket(false); }}>Nullstill</button>
       </div>
       <p className="t4160-sim-merk">
         Klikk på en celle for å velge I, D, S, E, M, W eller F. Hver instruksjon begynner med I, og er tom etter WB. S er boble, og F er en tømt plass.
@@ -205,8 +205,8 @@ const AVBRUDD_STEG: Steg[] = [
 const STATUS_STIL = {
   normal: undefined,
   fullfores: { border: "2px solid var(--f3-tilstand-side, #0f766e)" },
-  tomt: { border: "1px dashed var(--muted)", color: "var(--muted)", background: "transparent", textDecoration: "line-through" },
-  unntak: { border: "2px solid var(--f3-minne-side, #b91c1c)", background: "var(--surface)" },
+  tomt: TOMT_STIL,
+  unntak: { border: `2px solid ${FEIL_FARGE}`, background: "var(--surface)" },
 } as const;
 
 export function FigurUnntakAvbrudd() {
@@ -224,6 +224,11 @@ export function FigurUnntakAvbrudd() {
         <button type="button" className={`t4160-knapp${type === "unntak" ? " is-aktiv" : ""}`} aria-pressed={type === "unntak"} onClick={() => velg("unntak")}>Unntak: fra instruksjonen selv</button>
         <button type="button" className={`t4160-knapp${type === "avbrudd" ? " is-aktiv" : ""}`} aria-pressed={type === "avbrudd"} onClick={() => velg("avbrudd")}>Avbrudd: fra utenfor prosessoren</button>
       </div>
+      <div className="t4160-sim-rad">
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(liste.length - 1, s + 1))} disabled={steg >= liste.length - 1}>Neste steg</button>
+        <span className="t4160-knapp-etikett">Steg {steg + 1} av {liste.length}</span>
+      </div>
       <p className="t4160-f8-status" aria-live="polite"><strong>{aktiv.tittel}.</strong> {aktiv.tekst}</p>
       <div className="t4160-f8-avbrudd-rad">
         {aktiv.rader.map(r => (
@@ -239,11 +244,6 @@ export function FigurUnntakAvbrudd() {
           <tbody>{aktiv.registre.map(r => <tr key={r.navn}><td><code>{r.navn}</code></td><td>{r.verdi}</td></tr>)}</tbody>
         </table>
       )}
-      <div className="t4160-sim-rad">
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(liste.length - 1, s + 1))} disabled={steg >= liste.length - 1}>Neste steg</button>
-        <span className="t4160-knapp-etikett">Steg {steg + 1} av {liste.length}</span>
-      </div>
       <p className="t4160-sim-merk">
         Presise unntak betyr at alle eldre instruksjoner er fullført, og at ingen nyere instruksjon har endret tilstanden. Da kan programmet startes på nytt fra SEPC.
       </p>
