@@ -796,3 +796,28 @@
 .fl-root .t4160-f12-roof { max-width: 460px; }
 .fl-root .t4160-f12-utvid { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
 .fl-root .t4160-f12-utvid > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+
+/* Oppgavekort: hele oppgaven er sammenleggbar og lukket som standard, slik Algdat viser eksamensoppgaver. */
+.fl-root .t4160-ide-figur { display: flex; justify-content: center; align-items: center; margin-bottom: 6px; }
+.fl-root .t4160-ide-figur svg { width: 100%; height: auto; max-width: 100%; }
+.fl-root .t4160-oppgave { margin: 16px 0 20px; border: 2px solid var(--accent); border-radius: 14px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-oppgave > summary { cursor: pointer; list-style: none; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 700; }
+.fl-root .t4160-oppgave > summary::-webkit-details-marker { display: none; }
+.fl-root .t4160-oppgave > summary::after { content: "▸"; margin-left: auto; color: var(--accent); font-size: 18px; }
+.fl-root .t4160-oppgave[open] > summary::after { content: "▾"; }
+.fl-root .t4160-oppgave-kilde { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 800; }
+.fl-root .t4160-oppgave-tittel { font-size: 1rem; }
+.fl-root .t4160-oppgave-merke { font-size: 0.78rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.fl-root .t4160-oppgave-kropp { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.fl-root .t4160-oppgave-tekst p { margin: 0; }
+.fl-root .t4160-oppgave-kunne { margin: 0; font-size: 0.9rem; }
+.fl-root .t4160-oppgave-kunne span { font-weight: 700; }
+.fl-root .t4160-oppgave-losning { min-width: 0; }
+.fl-root .t4160-oppgave-svar { padding: 10px 12px; border-radius: 10px; border-left: 4px solid var(--accent); background: var(--code-bg); }
+.fl-root .t4160-oppgave-svar-tittel { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
+.fl-root .t4160-oppgave-svar p { margin: 0; }
+.fl-root .t4160-oppgave-ill { border-style: dashed; border-color: var(--teal); }
+.fl-root .t4160-oppgave-ill > summary::after { color: var(--teal); }
+
+/* Det studenten må huske: definisjoner, formler og sentrale regler. Brukes sparsomt. */
+.fl-root .t4160-nokkel { font-weight: 700; color: var(--accent); }
