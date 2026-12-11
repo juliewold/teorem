@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { INAKTIV_STIL, ROLLE_FOR, ledningFarge, type Rolle } from "../shared/farger";
-import { LATENS_PS, bitsFraFelt, toyPositive, type Felt, type Format, type ToyFelt } from "./lec6-logikk";
+import { bitsFraFelt, toyPositive, type Felt, type Format, type ToyFelt } from "./lec6-logikk";
 
 // Tegningene i forelesning 6. Fargene følger palettstandarden: fortegn = valg (oransje),
 // eksponent = tilstand (gul), fraksjon = verdi (blå). Aktive deler er farget, og resten er nedtonet.
@@ -123,31 +123,3 @@ export function Merke({ rolle, children }: { rolle: Rolle; children: ReactNode }
   return <span className="t4160-chip" style={brikkeStil(rolle)}>{children}</span>;
 }
 
-// ---- Den kritiske stien for lw ----
-
-// Stolpen viser latensene etter hverandre på den kritiske stien for lw, med slacken til slutt.
-// Lengdene er proporsjonale med latensene i ps.
-const STI_LW: { navn: string; ps: number; rolle: Rolle }[] = [
-  { navn: "Instruksjonsminne", ps: LATENS_PS.instruksjonsminne, rolle: ROLLE_FOR.instruksjon },
-  { navn: "Registre, les", ps: LATENS_PS.registerLes, rolle: ROLLE_FOR.kilde },
-  { navn: "ALU", ps: LATENS_PS.alu, rolle: ROLLE_FOR.tilstand },
-  { navn: "Datminne", ps: LATENS_PS.datminne, rolle: ROLLE_FOR.minne },
-  { navn: "Registre, skriv", ps: LATENS_PS.registerSkriv, rolle: ROLLE_FOR.mål },
-];
-
-export function FigurLwSti({ slack = 200 }: { slack?: number }) {
-  const total = STI_LW.reduce((s, d) => s + d.ps, 0) + slack;
-  return (
-    <div className="t4160-f6-sti" role="img" aria-label={`Lengste sti for lw: ${STI_LW.reduce((s, d) => s + d.ps, 0)} ps, med ${slack} ps slack`}>
-      {STI_LW.map(d => (
-        <div key={d.navn} style={{ ...brikkeStil(d.rolle), flexGrow: d.ps, flexBasis: 0, padding: "6px 4px", fontSize: 12, textAlign: "center", borderRadius: 4 }}>
-          {d.navn}<br />{d.ps} ps
-        </div>
-      ))}
-      <div style={{ flexGrow: slack, flexBasis: 0, padding: "6px 4px", fontSize: 12, textAlign: "center", border: "1px dashed var(--line)", borderRadius: 4, color: "var(--muted)" }}>
-        Slack<br />{slack} ps
-      </div>
-      <span className="t4160-sim-merk" style={{ flexBasis: "100%" }}>Klokkeperiode: {total - slack} ps + {slack} ps slack = {total} ps</span>
-    </div>
-  );
-}

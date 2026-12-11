@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { KodeLinje, BitRad } from "../forelesning-03/lec3-figurer";
-import { koding, rolleFarge, type Felt } from "../forelesning-03/riscv";
-import { brikkeStil, rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
+import { koding, type Felt } from "../forelesning-03/riscv";
+import { brikkeStil, type Rolle } from "../forelesning-03/lec3-farger";
+import { DatastiTegning, type Etikett, type KompTekst, type VerdiTekst } from "./datasti-tegning";
 import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type AluOp, type Kontrollord, type Signal, type Spor, type Steg } from "./datasti";
 
 // Datastien i enkeltsykelprosessoren (figur 4.21 i læreboken). Én instruksjon om gangen, med de sju stegene i STEG.
@@ -10,93 +11,34 @@ import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type AluOp
 // Verdiene i modellen er 32-bit uten fortegn. I figuren vises de med fortegn, så 10 − 20 gir −10.
 const tall = (n: number): string => String(n | 0);
 
-const BREDDE = 1000;
-const HOYDE = 600;
+// Hvilke ledninger som er aktive i et steg, og de tilhørende verdiene. Verdiene vises ved ledningen.
+type VerdiVei = { vei: string; x: number; y: number; anchor: "start" | "end" | "middle"; rolle: Rolle; tekst: (s: Spor) => string | undefined };
+const VERDI_VEI: VerdiVei[] = [
+  { vei: "rd1", x: 826, y: 694, anchor: "start", rolle: "rs1", tekst: s => tall(s.rs1Verdi) },
+  { vei: "rd2", x: 826, y: 772, anchor: "start", rolle: "rs2", tekst: s => tall(s.rs2Verdi) },
+  { vei: "zero", x: 1066, y: 640, anchor: "start", rolle: "pc", tekst: s => `Zero ${s.zero ? 1 : 0}` },
+  { vei: "aluRes", x: 1046, y: 762, anchor: "start", rolle: "rd", tekst: s => tall(s.aluResultat) },
+  { vei: "immAmux", x: 745, y: 1012, anchor: "middle", rolle: "imm", tekst: s => (s.kontroll.ALUSrc === 1 ? `imm = ${s.imm}` : undefined) },
+  { vei: "dmemLes", x: 1160, y: 800, anchor: "middle", rolle: "minne", tekst: s => (s.minneLest !== undefined ? String(s.minneLest) : undefined) },
+];
 
-// Komponentene: boks eller trapes, rollefarge og plassering. Plasseringen er valgt slik at ledningene ikke krysser tekst.
-type Komp = { id: string; rolle: Rolle };
-const KOMP: Record<string, Komp> = {
-  pc: { id: "pc", rolle: "pc" },
-  add4: { id: "add4", rolle: "pc" },
-  bradd: { id: "bradd", rolle: "pc" },
-  pcmux: { id: "pcmux", rolle: "pc" },
-  and: { id: "and", rolle: "pc" },
-  imem: { id: "imem", rolle: "minne" },
-  ctrl: { id: "ctrl", rolle: "opcode" },
-  regs: { id: "regs", rolle: "rs1" },
-  immgen: { id: "immgen", rolle: "imm" },
-  amux: { id: "amux", rolle: "imm" },
-  alu: { id: "alu", rolle: "funct3" },
-  actrl: { id: "actrl", rolle: "funct3" },
-  dmem: { id: "dmem", rolle: "minne" },
-  mmux: { id: "mmux", rolle: "rd" },
-};
-
-// Ledningene. Hver har en rolle, som gir farge når den er aktiv. Kontrollsignaler er fiolette, fordi de kommer fra opcode.
-const VEI: Record<string, { d: string; rolle: Rolle; stiplet?: boolean }> = {
-  pcImem: { d: "M100 285 H120", rolle: "pc" },
-  pcAdd4: { d: "M110 285 V62 H150", rolle: "pc" },
-  pcBr: { d: "M110 110 H580 V84", rolle: "pc" },
-  add4Mux0: { d: "M200 40 V24 H800 V55 H820", rolle: "pc" },
-  brMux1: { d: "M660 62 H700 V95 H820", rolle: "pc" },
-  pcFb: { d: "M846 75 H866 V8 H70 V250", rolle: "pc" },
-  pcSel: { d: "M596 172 H833 V110", rolle: "pc" },
-  zero: { d: "M550 262 V165 H560", rolle: "pc" },
-  branch: { d: "M578 214 V194", rolle: "opcode", stiplet: true },
-  opk: { d: "M175 250 V172 H300", rolle: "opcode" },
-  instrImm: { d: "M175 360 V440", rolle: "imm" },
-  rs1: { d: "M230 268 H280", rolle: "rs1" },
-  rs2: { d: "M230 290 H280", rolle: "rs2" },
-  rd: { d: "M230 312 H280", rolle: "rd" },
-  funct: { d: "M210 360 V420 H500", rolle: "funct3" },
-  rd1: { d: "M400 258 H525 V278 H530", rolle: "rs1" },
-  rd2: { d: "M400 300 H470", rolle: "rs2" },
-  rd2Dmem: { d: "M420 300 V390 H705 V372", rolle: "rs2" },
-  immOut: { d: "M230 460 H615 V84", rolle: "imm" },
-  immAmux: { d: "M440 460 V338 H470", rolle: "imm" },
-  aluB: { d: "M492 320 H530", rolle: "imm" },
-  aluRes: { d: "M600 300 H650", rolle: "rd" },
-  aluResUp: { d: "M630 300 V236 H810 V290 H830", rolle: "rd" },
-  dmemLes: { d: "M760 320 H830", rolle: "minne" },
-  mmuxUt: { d: "M852 305 H880 V560 H340 V410", rolle: "rd" },
-  aluKode: { d: "M550 400 V352", rolle: "funct3" },
-  aluOpDrop: { d: "M515 214 V400", rolle: "opcode", stiplet: true },
-  kbuss: { d: "M385 194 V214 H870", rolle: "opcode", stiplet: true },
-  dRegWrite: { d: "M340 214 V240", rolle: "opcode", stiplet: true },
-  dAluSrc: { d: "M481 214 V285", rolle: "opcode", stiplet: true },
-  dMemToReg: { d: "M841 214 V272", rolle: "opcode", stiplet: true },
-  dMemRead: { d: "M690 214 V262", rolle: "opcode", stiplet: true },
-  dMemWrite: { d: "M730 214 V262", rolle: "opcode", stiplet: true },
-};
-
-// Leser instruksjonen rs2? R-format, sw og beq bruker rs2. lw bruker bare rs1.
+// Hvilke komponenter og ledninger som er aktive i hvert steg, for en gitt instruksjon.
+// Kontrollsignalene vises som aktive når de er 1 (ALUOp alltid, fordi den alltid settes).
 function leserRs2(gruppe: Spor["gruppe"]): boolean {
   return gruppe === "R" || gruppe === "sw" || gruppe === "beq";
 }
 
-// Verdiene som skrives ved siden av en ledning når den er aktiv. Plasseringen er valgt slik at teksten ikke ligger oppå en ledning.
-const VERDI_VEI: Array<{ vei: string; x: number; y: number; anchor: "start" | "end"; rolle: Rolle; tekst: (s: Spor) => string | undefined }> = [
-  { vei: "rd1", x: 404, y: 250, anchor: "start", rolle: "rs1", tekst: s => tall(s.rs1Verdi) },
-  { vei: "rd2", x: 404, y: 292, anchor: "start", rolle: "rs2", tekst: s => tall(s.rs2Verdi) },
-  { vei: "zero", x: 556, y: 236, anchor: "start", rolle: "pc", tekst: s => `Zero ${s.zero ? 1 : 0}` },
-  { vei: "aluRes", x: 606, y: 292, anchor: "start", rolle: "rd", tekst: s => tall(s.aluResultat) },
-  { vei: "immAmux", x: 446, y: 398, anchor: "start", rolle: "imm", tekst: s => (s.kontroll.ALUSrc === 1 ? String(s.imm) : undefined) },
-  { vei: "dmemLes", x: 766, y: 314, anchor: "start", rolle: "minne", tekst: s => (s.minneLest !== undefined ? String(s.minneLest) : undefined) },
-];
-
-// Hvilke komponenter og ledninger som er aktive i hvert steg, for en gitt instruksjon.
 function aktive(steg: Steg, s: Spor): { komp: Set<string>; veier: Set<string> } {
   const k = s.kontroll;
   const komp = new Set<string>();
   const veier = new Set<string>();
+  const add = (kom: string[], vei: string[]) => { kom.forEach(x => komp.add(x)); vei.forEach(x => veier.add(x)); };
   switch (steg) {
     case "hent":
-      ["pc", "imem", "add4"].forEach(x => komp.add(x));
-      ["pcImem", "pcAdd4"].forEach(x => veier.add(x));
+      add(["pc", "imem", "add4"], ["pcImem", "pcAdd4", "imemOut"]);
       break;
     case "kontroll":
-      ["ctrl", "actrl"].forEach(x => komp.add(x));
-      ["opk", "kbuss", "funct", "aluOpDrop"].forEach(x => veier.add(x));
+      add(["ctrl"], ["trunkTop", "opk", "ctrlALUOp"]);
       if (k.RegWrite === 1) veier.add("dRegWrite");
       if (k.ALUSrc === 1) veier.add("dAluSrc");
       if (k.MemtoReg === 1) veier.add("dMemToReg");
@@ -105,56 +47,38 @@ function aktive(steg: Steg, s: Spor): { komp: Set<string>; veier: Set<string> } 
       if (k.Branch === 1) veier.add("branch");
       break;
     case "les":
-      komp.add("regs");
-      veier.add("rs1");
-      veier.add("rd1");
-      if (leserRs2(s.gruppe)) {
-        veier.add("rs2");
-        veier.add("rd2");
-      }
+      add(["regs"], ["rs1", "rd1"]);
+      if (leserRs2(s.gruppe)) add([], ["rs2", "rd2"]);
+      if (s.gruppe !== "R") add(["immgen"], ["trunkBot", "immIn"]);
       break;
     case "alu":
-      ["alu", "actrl"].forEach(x => komp.add(x));
-      ["rd1", "aluKode", "aluB"].forEach(x => veier.add(x));
-      if (k.ALUSrc === 1) { komp.add("amux"); veier.add("immAmux"); }
-      if (k.ALUSrc === 0) { komp.add("amux"); veier.add("rd2"); }
+      add(["alu", "actrl", "amux"], ["aluKode", "funct", "ctrlALUOp", "aluB"]);
+      if (k.ALUSrc === 1) add(["immgen"], ["immGenOut", "immAmux"]);
+      else add([], ["rd2"]);
       if (s.gruppe === "beq") {
-        komp.add("bradd");
-        komp.add("and");
-        ["pcBr", "immOut", "zero", "branch"].forEach(x => veier.add(x));
+        add(["bradd", "and"], ["pcBr", "immBr", "zero", "branch"]);
       }
       break;
     case "minne":
       if (k.MemRead === 1 || k.MemWrite === 1) {
-        komp.add("dmem");
-        veier.add("aluRes");
+        add(["dmem"], ["aluRes"]);
       }
       if (k.MemRead === 1) veier.add("dmemLes");
       if (k.MemWrite === 1) veier.add("rd2Dmem");
       break;
     case "skriv":
       if (k.RegWrite === 1) {
-        komp.add("regs");
-        komp.add("mmux");
-        veier.add("mmuxUt");
-        veier.add("rd");
-        if (k.MemtoReg === 1) veier.add("dmemLes");
+        add(["regs", "mmux"], ["rd", "mmuxUt"]);
+        if (k.MemtoReg === 1) { add(["dmem"], ["dmemLes"]); }
         else veier.add("aluResUp");
-        if (k.MemtoReg === 1) komp.add("dmem");
       }
       break;
     case "pc":
-      ["pcmux", "pc"].forEach(x => komp.add(x));
-      veier.add("pcFb");
+      add(["pcmux", "pc"], ["pcFb"]);
       if (s.pcKilde === 1) {
-        komp.add("bradd");
-        komp.add("and");
-        veier.add("brMux1");
-        veier.add("pcSel");
-        veier.add("zero");
+        add(["bradd", "and"], ["brMux1", "pcSel", "zero", "branch", "pcBr", "immBr"]);
       } else {
-        veier.add("add4Mux0");
-        veier.add("pcSel");
+        add([], ["add4Mux0"]);
       }
       break;
   }
@@ -226,140 +150,40 @@ function stegForklaring(steg: Steg, s: Spor): string {
   }
 }
 
-const STIL_AKTIV = (rolle: Rolle) => rolleStil(rolle);
-
+// Datastien for ett steg. Tegningen er felles med forelesning 6, og her settes aktive deler, verdier og signaler.
 export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
   const { komp, veier } = aktive(steg, spor);
   const k = spor.kontroll;
-  const aluSignal = (s: number | string) => (s === 1 ? "1" : s === 0 ? "0" : "X");
   // En komponent viser verdien sin først i steget der den blir brukt, så figuren ikke røper svaret tidlig.
   const na = (s: Steg) => STEG.indexOf(steg) >= STEG.indexOf(s);
-  // Aktive komponenter har pastellfarge og kant i rollefargen. Inaktive har grå kant og nedtonet flate, men teksten er lesbar.
-  const kompStil = (id: string) => {
-    const c = KOMP[id];
-    if (!komp.has(id)) return { fill: "var(--surface)", stroke: "var(--muted)", tekst: "var(--muted)", op: 0.5 };
-    const s = STIL_AKTIV(c.rolle);
-    return { fill: s.bg, stroke: s.c, tekst: s.tekst, op: 1 };
-  };
-  const veiFarge = (id: string) => {
-    const v = VEI[id];
-    if (!veier.has(id)) return { stroke: "var(--muted)", op: 0.4 };
-    return { stroke: rolleFarge(v.rolle), op: 1 };
-  };
-  const veiMarker = (id: string) => (veier.has(id) ? `url(#pil-${VEI[id].rolle})` : "url(#pil-inaktiv)");
-
-  const rom = (id: string, x: number, y: number, w: number, h: number, tittel: string[]) => {
-    const st = kompStil(id);
-    return (
-      <g key={id}>
-        <rect x={x} y={y} width={w} height={h} rx={8} fill={st.fill} stroke={st.stroke} strokeWidth={komp.has(id) ? 2.2 : 1.4} opacity={st.op} />
-        {tittel.map((t, i) => (
-          <text key={i} x={x + w / 2} y={y + 22 + i * 19} textAnchor="middle" style={{ fill: i === 0 ? (komp.has(id) ? st.tekst : "var(--fg)") : st.tekst, fontSize: i === 0 ? 17 : 15, fontWeight: i === 0 ? 700 : 500 }}>
-            {t}
-          </text>
-        ))}
-      </g>
-    );
-  };
-
-  const veiEl = (id: string) => {
-    const v = VEI[id];
-    const f = veiFarge(id);
-    return (
-      <path
-        key={id}
-        d={v.d}
-        fill="none"
-        stroke={f.stroke}
-        strokeWidth={veier.has(id) ? 3.2 : 1.8}
-        strokeDasharray={v.stiplet ? "6 4" : undefined}
-        opacity={f.op}
-        markerEnd={veiMarker(id)}
-      />
-    );
-  };
-
+  const kompTekst: KompTekst[] = [
+    { x: 273, y: 720, linjer: [String(spor.pc)], storrelse: 16 },
+    ...(na("hent") ? [{ x: 412, y: 254, linjer: [String(spor.pcPluss4)], storrelse: 14 }] : []),
+    ...(na("les") ? [{ x: 745, y: 648, linjer: [`x${spor.felt.rs1} = ${tall(spor.rs1Verdi)}`], storrelse: 14 }] : []),
+    ...(na("minne") && (k.MemRead === 1 || k.MemWrite === 1) ? [{ x: 1146, y: 738, linjer: [spor.minneAdresse !== undefined ? `adr ${spor.minneAdresse}` : ""], storrelse: 14 }] : []),
+  ];
+  const signaler: Etikett[] = [
+    { navn: "Branch", x: 698, y: 464, v: k.Branch, vei: "branch" },
+    { navn: "MemRead", x: 698, y: 489, v: k.MemRead, vei: "dMemRead" },
+    { navn: "MemtoReg", x: 698, y: 512, v: k.MemtoReg, vei: "dMemToReg" },
+    { navn: "ALUOp", x: 698, y: 546, v: String(k.ALUOp), vei: "ctrlALUOp" },
+    { navn: "MemWrite", x: 698, y: 576, v: k.MemWrite, vei: "dMemWrite" },
+    { navn: "ALUSrc", x: 698, y: 597, v: k.ALUSrc, vei: "dAluSrc" },
+    { navn: "RegWrite", x: 698, y: 622, v: k.RegWrite, vei: "dRegWrite" },
+  ];
+  const verdier: VerdiTekst[] = VERDI_VEI.flatMap(v => {
+    const t = veier.has(v.vei) ? v.tekst(spor) : undefined;
+    return t === undefined ? [] : [{ x: v.x, y: v.y, anchor: v.anchor, rolle: v.rolle, tekst: t }];
+  });
   return (
-    <svg viewBox={`0 0 ${BREDDE} ${HOYDE}`} role="img" aria-label={`Datastien for ${spor.navn}, steg: ${STEG_TITTEL[steg]}`} className="t4160-datasti-svg">
-      <defs>
-        {(["pc", "opcode", "rs1", "rs2", "rd", "imm", "funct3", "minne"] as Rolle[]).map(r => (
-          <marker key={r} id={`pil-${r}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" style={{ fill: rolleFarge(r) }} />
-          </marker>
-        ))}
-        <marker id="pil-inaktiv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="var(--line)" />
-        </marker>
-      </defs>
-
-      {/* Ledningene først, slik at komponentene ligger over dem */}
-      {Object.keys(VEI).map(veiEl)}
-
-      {/* Komponentene */}
-      {rom("pc", 40, 250, 60, 70, ["PC", String(spor.pc)])}
-      {rom("add4", 150, 40, 100, 44, ["PC + 4", na("hent") ? String(spor.pcPluss4) : ""])}
-      {rom("bradd", 560, 40, 100, 44, ["PC + imm", spor.gruppe !== "beq" ? "–" : na("alu") ? String(spor.branchMaal) : ""])}
-      {rom("ctrl", 300, 150, 170, 44, ["Kontrollenhet", na("kontroll") ? (spor.gruppe === "R" ? "R-format" : spor.gruppe) : ""])}
-      {rom("imem", 120, 250, 110, 110, ["Instr.-minne", `${spor.ord.toString(16).toUpperCase().padStart(8, "0")}`])}
-      {rom("regs", 280, 240, 120, 170, [
-        "Registerfil",
-        na("les") ? `x${spor.felt.rs1} = ${tall(spor.rs1Verdi)}` : "",
-        ...(leserRs2(spor.gruppe) && na("les") ? [`x${spor.felt.rs2} = ${tall(spor.rs2Verdi)}`] : []),
-        ...(spor.kontroll.RegWrite === 1 && (steg === "skriv" || steg === "pc") ? [`x${spor.felt.rd} ← ${tall(spor.skriveData)}`] : []),
-      ])}
-      {rom("immgen", 120, 440, 110, 40, ["Fortegn", spor.gruppe === "R" ? "–" : na("kontroll") ? `imm = ${spor.imm}` : ""])}
-      {rom("actrl", 500, 400, 100, 40, ["ALU control", na("kontroll") ? spor.aluKontroll.kode : ""])}
-      {rom("alu", 530, 262, 70, 90, ["ALU", na("alu") ? tall(spor.aluResultat) : ""])}
-      {rom("dmem", 650, 262, 110, 110, ["Data-minne", !na("minne") ? "" : spor.minneAdresse !== undefined ? `adr ${spor.minneAdresse}` : "ikke i bruk"])}
-      {rom("and", 556, 146, 48, 48, ["&", spor.gruppe !== "beq" ? "–" : na("alu") ? (spor.zero ? "1" : "0") : ""])}
-
-      {/* Multipleksere og trapeser */}
-      <g>
-        <polygon points="820,40 846,52 846,98 820,110" fill={komp.has("pcmux") ? rolleStil("pc").bg : "var(--surface)"} stroke={komp.has("pcmux") ? rolleStil("pc").c : "var(--muted)"} opacity={komp.has("pcmux") ? 1 : 0.5} strokeWidth={komp.has("pcmux") ? 2.2 : 1.4} />
-        <text x="833" y="32" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>PCSrc</text>
-      </g>
-      <g>
-        <polygon points="470,285 492,297 492,343 470,355" fill={komp.has("amux") ? rolleStil("imm").bg : "var(--surface)"} stroke={komp.has("amux") ? rolleStil("imm").c : "var(--muted)"} opacity={komp.has("amux") ? 1 : 0.5} strokeWidth={komp.has("amux") ? 2.2 : 1.4} />
-        <text x="481" y="322" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>M</text>
-      </g>
-      <g>
-        <polygon points="830,272 852,284 852,326 830,338" fill={komp.has("mmux") ? rolleStil("rd").bg : "var(--surface)"} stroke={komp.has("mmux") ? rolleStil("rd").c : "var(--muted)"} opacity={komp.has("mmux") ? 1 : 0.5} strokeWidth={komp.has("mmux") ? 2.2 : 1.4} />
-        <text x="841" y="310" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>M</text>
-      </g>
-
-      {/* Verdier på ledningene og feltnavn fra instruksjonen */}
-      <text x="255" y="264" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14 }}>rs1</text>
-      {leserRs2(spor.gruppe) && <text x="255" y="286" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14 }}>rs2</text>}
-      <text x="255" y="330" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14 }}>rd</text>
-      <text x="290" y="466" textAnchor="start" style={{ fill: "var(--fg)", fontSize: 14 }}>{k.ALUSrc === 1 && na("kontroll") ? `imm = ${spor.imm}` : ""}</text>
-
-      {/* Kontrollsignalene. Hver etikett står ved sin ledning, under bussen, eller over den der det er plass. */}
-      <g style={{ fontSize: 14 }}>
-        {[
-          { x: 334, y: 232, anchor: "end" as const, navn: "RegWrite", v: k.RegWrite },
-          { x: 476, y: 232, anchor: "end" as const, navn: "ALUSrc", v: k.ALUSrc },
-          { x: 696, y: 206, anchor: "start" as const, navn: "MemRead", v: k.MemRead },
-          { x: 792, y: 206, anchor: "start" as const, navn: "MemWrite", v: k.MemWrite },
-          { x: 846, y: 232, anchor: "start" as const, navn: "MemtoReg", v: k.MemtoReg },
-          { x: 584, y: 206, anchor: "start" as const, navn: "Branch", v: k.Branch },
-        ].map(l => (
-          <text key={l.navn} x={l.x} y={l.y} textAnchor={l.anchor} style={{ fill: l.v === 1 ? "var(--fg)" : "var(--muted)", fontSize: 14, fontWeight: l.v === 1 ? 700 : 400, fontStyle: l.v === "X" ? "italic" : "normal" }}>
-            {l.navn} {aluSignal(l.v)}
-          </text>
-        ))}
-      </g>
-
-      {/* Verdiene på de viktigste ledningene, bare når ledningen er aktiv i steget */}
-      {VERDI_VEI.map(v => {
-        const t = veier.has(v.vei) ? v.tekst(spor) : undefined;
-        if (t === undefined) return null;
-        return (
-          <text key={v.vei} x={v.x} y={v.y} textAnchor={v.anchor} style={{ fill: rolleFarge(v.rolle), fontSize: 15, fontWeight: 700 }}>
-            {t}
-          </text>
-        );
-      })}
-    </svg>
+    <DatastiTegning
+      komp={komp}
+      veier={veier}
+      aria={`Datastien for ${spor.navn}, steg: ${STEG_TITTEL[steg]}`}
+      kompTekst={kompTekst}
+      signaler={signaler}
+      verdier={verdier}
+    />
   );
 }
 
