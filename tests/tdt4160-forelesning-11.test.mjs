@@ -26,6 +26,7 @@ async function kompiler(relativSti) {
 const m = await import(pathToFileURL(await kompiler("forelesning-11/lec11-logikk.ts")).href);
 const {
   beregnOppsett, delAdresse, oversett, lagSidetabell, kjorTlb, kjorSidefeil, effektivAksesstid, eatLedd, oppslag,
+  cacheDeling, eksempelOppslag, EKSEMPEL,
 } = m;
 
 const KiB = 1024;
@@ -286,4 +287,74 @@ test("kjorMinne: TLB-kapasiteten gjelder alene, så en TLB-utkastelse gir ikke s
   const steg = kjorMinne({ tlbKapasitet: 1, antallRammer: 4, iMinne: [0, 1] }, [{ vpn: 0 }, { vpn: 1 }, { vpn: 0 }]);
   assert.deepEqual(steg.map(s => s.utfall), ["tlb-bom", "tlb-bom", "tlb-bom"]);
   assert.equal(steg[1].tlbKastet, 0);
+});
+
+// ---- Hurtigbuffer og eksemplet i figurene ----
+
+const EKS_O = EKSEMPEL.oppsett;
+const EKS_C = EKSEMPEL.cache;
+
+test("cacheDeling: adressen 0x2971 gir indeks 23, blokkoffset 1 og tag 2 når siden ligger i ramme 2", () => {
+  const d = cacheDeling(EKS_O, EKS_C, 0x2971, 2);
+  assert.equal(d.indeksBit, 7);
+  assert.equal(d.blokkBit, 4);
+  assert.equal(d.tagBit, 2);
+  assert.equal(d.indeks, 23); // 00101 11 — de sju bitene 4 til 10 i offset 00101110001
+  assert.equal(d.blokk, 1);
+  assert.equal(d.tag, 2);
+  assert.equal(d.fysisk, 4465); // 2 · 2048 + 369
+  assert.equal(d.innenforSide, true); // 7 + 4 = 11 bit, og det er sideoffset
+});
+
+test("cacheDeling: indeks og blokkoffset er like før og etter oversettelsen når de ligger i sideoffset", () => {
+  const virtuell = cacheDeling(EKS_O, EKS_C, 0x2971, null);
+  for (const ppn of [0, 1, 2, 3]) {
+    const fysisk = cacheDeling(EKS_O, EKS_C, 0x2971, ppn);
+    assert.equal(fysisk.indeks, virtuell.indeks);
+    assert.equal(fysisk.blokk, virtuell.blokk);
+    assert.equal(fysisk.fysisk, ppn * 2048 + 369);
+  }
+});
+
+test("cacheDeling: 16 kB sider gir plass til en 16 kB cache med 256 linjer på 64 byte (læreboken, figur 5.30)", () => {
+  const o = { adressebit: 32, sidestorrelse: 16 * KiB, fysiskStorrelse: 4 * GiB };
+  const c = { linjer: 256, blokkBytes: 64 };
+  assert.equal(cacheDeling(o, c, 0x12345678, null).innenforSide, true); // 8 + 6 = 14 bit = sideoffset
+});
+
+test("cacheDeling: med 4 kB sider er indeks og blokkoffset for store, og den fysiske adressen må brukes", () => {
+  const o = { adressebit: 32, sidestorrelse: 4 * KiB, fysiskStorrelse: 4 * GiB };
+  const c = { linjer: 256, blokkBytes: 64 };
+  assert.equal(cacheDeling(o, c, 0x12345678, null).innenforSide, false); // 14 bit > 12 bit
+});
+
+test("cacheDeling: størrelser som ikke er toerpotenser gir feil", () => {
+  assert.throws(() => cacheDeling(EKS_O, { linjer: 100, blokkBytes: 16 }, 0, 0), RangeError);
+});
+
+test("eksempelOppslag: TLB-treff og cache-treff gir 5 klokkesykler og byten 42 fra adresse 4465", () => {
+  const e = eksempelOppslag("treff");
+  assert.equal(e.vpn, 5);
+  assert.equal(e.offset, 369);
+  assert.equal(e.fysisk, 4465);
+  assert.equal(e.blokkStart, 4464);
+  assert.equal(e.linjeTag, e.tag); // taggen i linja stemmer med PPN
+  assert.equal(e.data, 42);
+  assert.equal(e.totalt, 5);
+  assert.equal(e.sidefeil, false);
+});
+
+test("eksempelOppslag: TLB-bom med siden i minnet gir 205, og taggen i linja stemmer ikke", () => {
+  const e = eksempelOppslag("tlb-bom");
+  assert.equal(e.totalt, 205);
+  assert.notEqual(e.linjeTag, e.tag);
+  assert.equal(e.skritt.some(s => s.navn === "Disk"), false);
+});
+
+test("eksempelOppslag: sidefeil legger til disk og gir 1 000 205, og hurtigbuffer må hente blokka på nytt", () => {
+  const e = eksempelOppslag("sidefeil");
+  assert.equal(e.totalt, 1_000_205);
+  assert.equal(e.sidefeil, true);
+  assert.equal(e.skritt.some(s => s.navn === "Disk" && s.tid === 1_000_000), true);
+  assert.equal(e.skritt.some(s => s.navn === "Hovedminne"), true);
 });

@@ -329,3 +329,89 @@ export function kjorMinne(p: { tlbKapasitet: number; antallRammer: number; iMinn
   });
   return steg;
 }
+
+// ---- Hurtigbuffer, og eksemplet som brukes i figurer og simuleringer ----
+
+// Direkte tilordnet hurtigbuffer. Hver linje holder én blokk, og indeksen velger linjen.
+export type Hurtigbuffer = { linjer: number; blokkBytes: number };
+
+export type CacheDeling = {
+  indeksBit: number;
+  blokkBit: number;
+  tagBit: number;
+  indeks: number;
+  blokk: number; // byte i blokka
+  tag: number | null;
+  fysisk: number | null;
+  innenforSide: boolean; // indeks og blokkoffset ligger i sideoffset, og er like før og etter oversettelsen
+};
+
+// Deler adressen for en direkte tilordnet hurtigbuffer. Ligger indeks og blokkoffset i sideoffset, kan de leses fra den
+// virtuelle adressen mens TLB-en oversetter. Ellers må den fysiske adressen brukes. Taggen er de øverste fysiske bitene.
+export function cacheDeling(o: Oppsett, c: Hurtigbuffer, adresse: number, ppn: number | null): CacheDeling {
+  if (!erToPotens(o.sidestorrelse) || !erToPotens(o.fysiskStorrelse) || !erToPotens(c.linjer) || !erToPotens(c.blokkBytes)) {
+    throw new RangeError("størrelsene må være toerpotenser");
+  }
+  const offsetBit = log2(o.sidestorrelse);
+  const blokkBit = log2(c.blokkBytes);
+  const indeksBit = log2(c.linjer);
+  const fysisk = ppn === null ? null : ppn * o.sidestorrelse + (adresse % o.sidestorrelse);
+  const kilde = fysisk ?? adresse;
+  return {
+    indeksBit,
+    blokkBit,
+    tagBit: log2(o.fysiskStorrelse) - indeksBit - blokkBit,
+    indeks: Math.floor(kilde / c.blokkBytes) % c.linjer,
+    blokk: kilde % c.blokkBytes,
+    tag: fysisk === null ? null : Math.floor(fysisk / (c.blokkBytes * c.linjer)),
+    fysisk,
+    innenforSide: blokkBit + indeksBit <= offsetBit,
+  };
+}
+
+export type Utfall = "treff" | "tlb-bom" | "sidefeil";
+
+// Eksemplet i figurene: adressen 0x2971 i 16 bit, med 2 kB sider og 8 kB fysisk minne. Siden 5 ligger i ramme 2.
+// Hurtigbufferen har 128 linjer med 16 byte, så indeks og blokkoffset er 11 bit, og de ligger i sideoffset.
+export const EKSEMPEL = {
+  oppsett: { adressebit: 16, sidestorrelse: 2048, fysiskStorrelse: 8192 } as Oppsett,
+  cache: { linjer: 128, blokkBytes: 16 } as Hurtigbuffer,
+  adresse: 0x2971,
+  ramme: 2,
+  data: 42, // eksempelverdi for byten på den fysiske adressen, ikke fra eksamen
+};
+
+// Tidene er klokkesykler i modellen, og er de samme i simuleringen og i figuren.
+export const TIDER_OPPSLAG = { tlbTid: 1, tabellTid: 100, cacheTid: 4, minneTid: 100, diskTid: 1_000_000 };
+
+export const SCENARIER_OPPSLAG: Record<Utfall, { tlbTreff: boolean; sidetabellGyldig: boolean; cacheTreff: boolean }> = {
+  treff: { tlbTreff: true, sidetabellGyldig: true, cacheTreff: true },
+  "tlb-bom": { tlbTreff: false, sidetabellGyldig: true, cacheTreff: false },
+  sidefeil: { tlbTreff: false, sidetabellGyldig: false, cacheTreff: false },
+};
+
+// Alle tallene i eksempelet for ett utfall. Figuren viser disse, og testene sjekker dem.
+export function eksempelOppslag(utfall: Utfall) {
+  const { oppsett, cache, adresse, ramme, data } = EKSEMPEL;
+  const { vpn, offset } = delAdresse(oppsett, adresse);
+  const d = cacheDeling(oppsett, cache, adresse, ramme);
+  const r = oppslag({ ...SCENARIER_OPPSLAG[utfall], ...TIDER_OPPSLAG });
+  const fysisk = d.fysisk!;
+  return {
+    adresse,
+    vpn,
+    offset,
+    ramme,
+    fysisk,
+    indeks: d.indeks,
+    blokk: d.blokk,
+    tag: d.tag!,
+    blokkStart: fysisk - d.blokk,
+    // Taggen som ligger i linja før oppslaget. Den stemmer bare med PPN når blokka allerede er i hurtigbufferen.
+    linjeTag: utfall === "treff" ? ramme : 0,
+    data,
+    skritt: r.skritt,
+    totalt: r.totalt,
+    sidefeil: r.sidefeil,
+  };
+}
