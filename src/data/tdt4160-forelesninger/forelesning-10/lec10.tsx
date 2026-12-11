@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { FigurAdresse, FigurAmatBidrag, FigurAssosiativ, FigurBegreper, FigurIntegrasjon, FigurSkriving } from "./lec10-visuelt";
-import { FigurTeknologi, SimDram, SimSram } from "./lec10-minne";
+import { FigurDramBrikke, FigurSramCelle, FigurTeknologi, SimDram, SimSram } from "./lec10-minne";
 import { SimAdresse, SimAssosiativ, SimDirekte, SimLokalitet, SimLRU, SimMisses, SimSkriving, SimYtelse } from "./lec10-sim";
 import { EksamenD24, EksamenD24Speedup, EksamenD25, EksamenK21D, EksamenK22D, EksamenK22K, EksamenK23D, EksamenK24, EksamenK24Hierarki, EksamenK24Replacement, EksamenK25, EksamenK25Lokalitet, EksamenK26, EksamenK26Storrelse, EksamenOrd21Hierarki, ProvAksesstid } from "./lec10-eksamen";
 import { EKS_D25, amat } from "./lec10-logikk";
@@ -53,20 +53,29 @@ export function Tema101() {
         og koster mer per bit. Adressen velger en rad med dekoderen, og raden leser eller skriver.
       </p>
       <p>
-        Figur A.9.3 i læreboken har to ting til. Skrivesignalet går gjennom en AND-port sammen med ordlinja, så bare den valgte raden kan skrives. Utgangen er en
-        tristate-buffer, så flere brikker kan dele den samme databussen. Figuren under viser 4×2-oppbygningen uten disse to.
+        Figur A.9.3 i læreboken bygger en 4×2 SRAM av slike celler. Dekoderen velger én rad, og to ting må til i hver celle. Skrivesignalet går gjennom en
+        OG-port sammen med ordlinja, så bare den valgte raden kan skrives. Utgangen er en tristate-buffer, som bare slipper verdien ut når ordlinja er aktiv, så
+        flere celler kan dele samme bit-linje.
       </p>
+      <FigurSramCelle />
+      <p className="t4160-merk">Figuren viser én bit. Figur A.9.3 i læreboken har fire rader med to bit hver, og den samme koblingen i alle cellene.</p>
       <SimSram />
 
       <h3>DRAM: ladningen lekker, og må oppfriskes</h3>
       <p>
         En DRAM-celle har én transistor og én kondensator. Transistoren er porten til cellen, og kondensatoren lagrer verdien som ladning.
-        Ladningen lekker ut, så cellen må oppfriskes. Refresh leser verdien og skriver den tilbake med full ladning, og en hel rad oppfriskes samtidig.
+        Ladningen lekker ut, så cellen må oppfriskes. Lesing tømmer også kondensatoren, så verdien må skrives tilbake etter at den er lest. Refresh leser verdien og
+        skriver den tilbake med full ladning, og en hel rad oppfriskes samtidig.
       </p>
       <SimDram />
       <p>
-        Adressen deles i rad og kolonne. Raden velges først, og verdiene havner i kolonne-latcher. Så velger en multiplekser riktig bit.
-        Derfor er DRAM 5 til 10 ganger tregere enn SRAM, men mye tettere per bit.
+        Figur A.9.6 i læreboken viser hvordan en 4M×1-brikke bygges. Adressen deles i rad og kolonne, og den sendes i to steg. RAS sender radadressen til
+        radvelgeren, som velger én av 2048 rader. Alle bitene i raden havner i kolonne-latcher. Så sender CAS kolonneadressen til multiplekseren, som velger riktig
+        bit. Når raden er åpen, kan neste bit hentes raskt ved å sende en ny kolonneadresse.
+      </p>
+      <FigurDramBrikke />
+      <p>
+        Med tallene i tabellen over har DRAM aksesstid på 50–70 ns, mot 0,5–2,5 ns for SRAM. Til gjengjeld er DRAM mye tettere per bit, og derfor billigere.
       </p>
 
       <h3>Eksamensoppgaver</h3>
