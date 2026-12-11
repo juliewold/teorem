@@ -40,6 +40,7 @@ import { OversiktF12 } from "./forelesning-12/lec12";
 import { TEMA_121, TEMA_122, TEMA_123, TEMA_124, TEMA_125, TEMA_126 } from "./forelesning-12/temaer";
 import { OversiktF13 } from "./forelesning-13/lec13";
 import { TEMA_131, TEMA_132, TEMA_133, TEMA_134, TEMA_135, TEMA_136, TEMA_137 } from "./forelesning-13/temaer";
+import { PENSUM_KEY, PensumOppsummering } from "./pensum/pensumoppsummering";
 import "./tdt4160.css";
 
 // Progresjon lagres under «tdt4160/<forelesning>/<tema-ID>». Tema-ID-en er adressen, slik som i TDT4120.
@@ -90,6 +91,19 @@ export function Home() {
               <a className="fl-lec-main" href={lectureHref(FORSTA_FAGET_KEY)}>
                 <span className="fl-lec-no">Anbefalt før forelesning 1</span>
                 <span className="fl-lec-name">Forstå faget</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section className="fl-group">
+        <h2>Oppsummering</h2>
+        <div className="fl-grid">
+          <article className="fl-lec" style={{ "--c": "var(--accent)" } as React.CSSProperties}>
+            <div className="fl-lec-head">
+              <a className="fl-lec-main" href={lectureHref(PENSUM_KEY)}>
+                <span className="fl-lec-no">Hele pensum</span>
+                <span className="fl-lec-name">Pensumoppsummering</span>
               </a>
             </div>
           </article>
@@ -256,6 +270,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
 export function ForelesningerApp({ path }: { path: string }) {
   const parts = path.split("/").filter(Boolean);
   if (parts[0] === FORSTA_FAGET_KEY) return <div className="wrap"><main><ForstaFagetSide /></main></div>;
+  if (parts[0] === PENSUM_KEY) return <div className="wrap"><main><PensumOppsummering /></main></div>;
   const lecture = VISIBLE_LECTURES.find(item => item.key === parts[0]);
   if (!lecture || !lecture.ready) return <div className="wrap"><main><Home /></main></div>;
   const theme = parts[1] === undefined ? 0 : (Number(parts[1]) || 0);
