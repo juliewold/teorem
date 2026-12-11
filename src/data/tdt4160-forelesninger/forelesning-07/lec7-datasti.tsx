@@ -14,7 +14,7 @@ type Ledning = { d: string; steg: Steg };
 
 // Komponentene. Hver komponent får fargen for steget den hører til, og er aktiv når steget har en instruksjon.
 const KOMPONENTER: Boks[] = [
-  { id: "pcmux", x: 12, y: 262, w: 24, h: 52, steg: "IF", tekst: ["Mux"] },
+  { id: "pcmux", x: 8, y: 262, w: 36, h: 52, steg: "IF", tekst: ["Mux"] },
   { id: "pc", x: 52, y: 270, w: 40, h: 36, steg: "IF", tekst: ["PC"] },
   { id: "add4", x: 52, y: 200, w: 56, h: 28, steg: "IF", tekst: ["+4"] },
   { id: "imem", x: 112, y: 246, w: 96, h: 84, steg: "IF", tekst: ["Instruksjons-", "minne"] },
@@ -22,12 +22,12 @@ const KOMPONENTER: Boks[] = [
   { id: "reg", x: 258, y: 196, w: 106, h: 150, steg: "ID", tekst: ["Registre", "les rs1, rs2", "skriv rd"] },
   { id: "imm", x: 258, y: 392, w: 66, h: 30, steg: "ID", tekst: ["Imm Gen"] },
   { id: "badd", x: 500, y: 100, w: 56, h: 40, steg: "EX", tekst: ["Add"] },
-  { id: "alumux", x: 500, y: 292, w: 22, h: 52, steg: "EX", tekst: ["Mux"] },
+  { id: "alumux", x: 496, y: 292, w: 34, h: 52, steg: "EX", tekst: ["Mux"] },
   { id: "alu", x: 548, y: 196, w: 64, h: 146, steg: "EX", tekst: ["ALU"] },
   { id: "aluk", x: 524, y: 386, w: 96, h: 28, steg: "EX", tekst: ["ALU-kontroll"], rx: 14 },
   { id: "and", x: 744, y: 124, w: 26, h: 30, steg: "MEM", tekst: ["&"] },
   { id: "dmem", x: 744, y: 230, w: 80, h: 96, steg: "MEM", tekst: ["Data-minne"] },
-  { id: "wbmux", x: 940, y: 268, w: 22, h: 76, steg: "WB", tekst: ["Mux"] },
+  { id: "wbmux", x: 936, y: 268, w: 34, h: 76, steg: "WB", tekst: ["Mux"] },
 ];
 
 // Ledningene. Hver ledning får fargen for steget den hører til. Den ligger i det steget som bruker verdien.
@@ -38,7 +38,7 @@ const LEDNINGER: Ledning[] = [
   { d: "M72 270 V228", steg: "IF" },
   { d: "M108 214 H226", steg: "IF" },
   { d: "M52 214 H20 V262", steg: "IF" },
-  { d: "M36 288 H52", steg: "IF" },
+  { d: "M44 288 H52", steg: "IF" },
   // Hoppadressen tilbake til PC, fra EX/MEM og under datastien
   { d: "M678 500 V528 H6 V300 H12", steg: "MEM" },
   // PCSrc, fra AND-porten i MEM og opp over datastien
@@ -54,9 +54,9 @@ const LEDNINGER: Ledning[] = [
   { d: "M240 112 H500", steg: "ID" },
   // EX: ALUSrc, ALU, ALU-kontroll og hoppadresse
   { d: "M476 224 H548", steg: "EX" },
-  { d: "M476 304 H500", steg: "EX" },
-  { d: "M476 332 H500", steg: "EX" },
-  { d: "M522 318 H548", steg: "EX" },
+  { d: "M476 304 H496", steg: "EX" },
+  { d: "M476 332 H496", steg: "EX" },
+  { d: "M530 318 H548", steg: "EX" },
   { d: "M476 400 H524", steg: "EX" },
   { d: "M572 386 V342", steg: "EX" },
   { d: "M476 132 H500", steg: "EX" },
@@ -72,8 +72,8 @@ const LEDNINGER: Ledning[] = [
   { d: "M824 278 H840", steg: "MEM" },
   { d: "M720 350 H840", steg: "MEM" },
   // WB: velg mellom minneresultat og ALU-resultat, og skriv tilbake
-  { d: "M924 284 H940", steg: "WB" },
-  { d: "M924 350 H934 V330 H940", steg: "WB" },
+  { d: "M924 284 H936", steg: "WB" },
+  { d: "M924 350 H936 V330", steg: "WB" },
   { d: "M951 344 V560 H250 V330 H258", steg: "WB" },
   { d: "M882 500 V572 H246 V300 H258", steg: "WB" },
 ];
