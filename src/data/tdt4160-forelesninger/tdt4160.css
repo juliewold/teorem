@@ -849,6 +849,11 @@
 .fl-root .t4160-f12-enhet { display: inline-block; padding: 4px 10px; border: 1px solid; border-radius: 8px; font-size: 0.9rem; }
 .fl-root .t4160-f12-flynn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .fl-root .t4160-f12-flynn-celle { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.9rem; overflow-wrap: anywhere; }
+/* Flynn-matrisen: de fire klassene etter antall instruksjonsstrømmer og datastrømmer. Den valgte klassen er markert. */
+.fl-root .t4160-f12-flynn-matrise { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px; align-items: stretch; }
+.fl-root .t4160-f12-flynn-akse { font-size: 0.8rem; color: var(--muted); align-self: center; line-height: 1.3; overflow-wrap: anywhere; }
+.fl-root button.t4160-f12-flynn-celle { font: inherit; font-size: 0.85rem; text-align: left; cursor: pointer; display: grid; gap: 2px; }
+.fl-root button.t4160-f12-flynn-celle span { color: var(--muted); font-size: 0.8rem; }
 @media (max-width: 560px) { .fl-root .t4160-f12-flynn-grid { grid-template-columns: 1fr; } }
 .fl-root .t4160-f12-noder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px; align-items: center; }
 .fl-root .t4160-f12-node { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; justify-items: start; }
@@ -865,6 +870,16 @@
 .fl-root .t4160-f12-sim { container-type: inline-size; }
 .fl-root .t4160-f12-delt { display: grid; gap: 14px; min-width: 0; align-items: start; }
 .fl-root .t4160-f12-delt-venstre, .fl-root .t4160-f12-delt-hoyre { display: grid; gap: 10px; min-width: 0; align-content: start; }
+.fl-root .t4160-f12-aktiv-rad td { font-weight: 600; }
+.fl-root .t4160-f12-tabell .t4160-f12-brikke { white-space: nowrap; }
+/* Fast kolonnebredde, så tabellen får plass i venstre kolonne uten å flyte over i den høyre. */
+.fl-root .t4160-f12-tabell-fast { table-layout: fixed; font-size: 0.8rem; }
+.fl-root .t4160-f12-tabell-fast th, .fl-root .t4160-f12-tabell-fast td { padding: 4px; }
+.fl-root .t4160-f12-tabell-fast th:nth-child(1), .fl-root .t4160-f12-tabell-fast td:nth-child(1) { width: 11%; }
+.fl-root .t4160-f12-tabell-fast th:nth-child(2), .fl-root .t4160-f12-tabell-fast td:nth-child(2) { width: 15%; }
+.fl-root .t4160-f12-tabell-fast th:nth-child(3), .fl-root .t4160-f12-tabell-fast td:nth-child(3) { width: 28%; }
+.fl-root .t4160-f12-tabell-fast th:nth-child(4), .fl-root .t4160-f12-tabell-fast th:nth-child(5) { width: 17%; }
+.fl-root .t4160-f12-tabell-fast th:nth-child(n+6) { width: 6%; }
 @container (min-width: 640px) {
   .fl-root .t4160-f12-delt { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   .fl-root .t4160-f12-delt-venstre { position: sticky; top: 176px; }
