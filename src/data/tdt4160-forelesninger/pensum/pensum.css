@@ -22,7 +22,7 @@
 .fl-root .pens-knapper { display: flex; justify-content: flex-end; gap: 8px; margin: 16px 0 12px; }
 .fl-root .pens-seksjon {
   margin: 0 0 10px;
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--app-topbar-height, 77px) + 130px);
   background: var(--surface);
   border: 1px solid var(--line);
   border-inline-start: 4px solid var(--c);
@@ -88,8 +88,11 @@
 .fl-root .pens-stotte-hode { margin: 14px 0 4px; }
 
 /* TDT4160-tillegg: hurtigmeny, læringsmål med lenker, begrepsliste, formler, eksempler og adressedeling. */
-.fl-root .pens-hurtig { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 4px; }
-.fl-root .pens-hurtig button { min-height: 36px; padding: 4px 10px; font-size: 0.88rem; }
+/* Temamenyen blir stående under den faste topplinjen, så man kan hoppe til et annet tema uten å scrolle opp. */
+.fl-root .pens-hurtig { position: sticky; top: var(--app-topbar-height, 77px); z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 8px 0 6px; background: var(--bg); }
+.fl-root .pens-tema-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 14px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.fl-root .pens-tema-nav button { min-height: 36px; padding: 4px 10px; font-size: 0.9rem; }
+.fl-root .pens-hurtig button { min-height: 32px; padding: 3px 9px; font-size: 0.84rem; }
 .fl-root .pens-ingress-boks { margin: 12px 0; }
 .fl-root .pens-mal { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; }
 .fl-root .pens-mal-liste { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 6px; }

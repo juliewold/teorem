@@ -196,8 +196,9 @@ export function PensumOppsummering() {
     if (n.has(id(k))) n.delete(id(k)); else n.add(id(k));
     return n;
   });
+  // Hopp til et tema åpner bare det temaet, så siden ikke blir lang mellom valget og innholdet.
   const apneSeksjon = (k: string) => {
-    setAapne(s => new Set(s).add(id(k)));
+    setAapne(new Set([id(k)]));
     window.setTimeout(() => document.getElementById(id(k))?.scrollIntoView({ block: "start", behavior: "smooth" }), 0);
   };
   const alleIder = [...HOVEDTEMA.map(t => "t" + t.nr), "eksempler", "referanse"];
@@ -224,12 +225,26 @@ export function PensumOppsummering() {
         <button type="button" onClick={() => setAapne(new Set())}>Lukk alle</button>
       </div>
 
-      {HOVEDTEMA.map(tema => (
-        <Seksjon key={tema.nr} id={id("t" + tema.nr)} nr={String(tema.nr)} tittel={tema.navn} antall={antallMal(tema)}
-          undertittel={tema.ingress} farge={FARGE} aapen={aapne.has(id("t" + tema.nr))} onToggle={() => veksle("t" + tema.nr)}>
-          {tema.emner.map(emne => <EmneKort key={emne.kode} emne={emne} farge={FARGE} />)}
-        </Seksjon>
-      ))}
+      {HOVEDTEMA.map((tema, i) => {
+        const forrige = HOVEDTEMA[i - 1];
+        const neste = HOVEDTEMA[i + 1];
+        return (
+          <Seksjon key={tema.nr} id={id("t" + tema.nr)} nr={String(tema.nr)} tittel={tema.navn} antall={antallMal(tema)}
+            undertittel={tema.ingress} farge={FARGE} aapen={aapne.has(id("t" + tema.nr))} onToggle={() => veksle("t" + tema.nr)}>
+            {tema.emner.map(emne => <EmneKort key={emne.kode} emne={emne} farge={FARGE} />)}
+            <nav className="pens-tema-nav" aria-label="Bla mellom hovedtemaer">
+              {forrige ? (
+                <button type="button" onClick={() => apneSeksjon("t" + forrige.nr)}>← {forrige.nr}. {forrige.navn}</button>
+              ) : <span />}
+              {neste ? (
+                <button type="button" onClick={() => apneSeksjon("t" + neste.nr)}>{neste.nr}. {neste.navn} →</button>
+              ) : (
+                <button type="button" onClick={() => apneSeksjon("eksempler")}>Eksamensoppgaver →</button>
+              )}
+            </nav>
+          </Seksjon>
+        );
+      })}
 
       <section aria-labelledby="pensum-oppgaver-overskrift">
         <h2 id="pensum-oppgaver-overskrift" className="pensum-stotte-hode">Eksamen og referansekort</h2>
