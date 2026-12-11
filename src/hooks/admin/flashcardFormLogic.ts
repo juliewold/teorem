@@ -11,6 +11,8 @@ export type FlashcardFormState = {
   answer: string;
   examTask: string;
   explanation: string;
+  /** Key of a built-in figure in FlashcardPlot, or null for no figure. */
+  figureKey: string | null;
   questionImagePath: string | null;
   answerImagePath: string | null;
   questionImageFile: File | null;
@@ -37,6 +39,7 @@ export const emptyForm = (): FlashcardFormState => ({
   answer: "",
   examTask: "",
   explanation: "",
+  figureKey: null,
   questionImagePath: null,
   answerImagePath: null,
   questionImageFile: null,
@@ -55,6 +58,7 @@ export function formFromFlashcard(card: DatabaseFlashcard): FlashcardFormState {
     answer: card.answer,
     examTask: card.examTask ?? "",
     explanation: card.explanation ?? "",
+    figureKey: card.figureKey,
     questionImagePath: card.questionImagePath,
     answerImagePath: card.answerImagePath,
     questionImageFile: null,
@@ -113,6 +117,7 @@ export async function buildFlashcardFields(form: FlashcardFormState, storeImage:
     answer: form.answer.trim(),
     examTask: form.examTask.trim() || null,
     explanation: form.explanation.trim() || null,
+    figureKey: form.figureKey,
     questionImagePath: form.questionImageFile
       ? (await storeImage(form.questionImageFile)).path
       : form.questionImagePath,

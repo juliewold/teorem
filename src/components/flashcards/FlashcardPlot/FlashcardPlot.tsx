@@ -3,6 +3,7 @@ import "./FlashcardPlot.css";
 import type { ComponentType } from "react";
 
 import { Svg } from "../../../data/curriculum/lessons/figureKit";
+import { tdt4160Figures } from "./tdt4160FigureRegistry";
 import {
   CLTFigure,
   ConfidenceIntervalsFigure,
@@ -84,6 +85,7 @@ function BoxplotFigure() {
 
 /** Built-in figures that flashcards can show, by the key stored in flashcards.figure_key. */
 const figures: Record<string, ComponentType> = {
+  ...tdt4160Figures,
   binomial: BinomialFigure,
   poisson: PoissonFigure,
   normal: NormalFigure,
@@ -109,6 +111,11 @@ const figures: Record<string, ComponentType> = {
   "normal-right-tail": NormalRightTailFigure,
   boxplot: BoxplotFigure,
 };
+
+/** Every figure key the admin can choose from, in the order the registry lists them. */
+// The key list is a constant, not a component, so it can share this file. Fast refresh is not affected.
+// eslint-disable-next-line react-refresh/only-export-components
+export const FIGURE_KEYS: readonly string[] = Object.keys(figures);
 
 /** Shows the figure a card is linked to. Renders nothing for cards without a known figure. */
 export function FlashcardPlot({ figureKey }: { figureKey: string | null }) {

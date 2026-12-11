@@ -81,6 +81,7 @@ test("editing a saved card keeps every editable field", async () => {
     answer: "En sorteringsalgoritme",
     examTask: "Oppgave 2",
     explanation: "Steg 1\nSteg 2",
+    figureKey: "fig-1",
     questionImagePath: null,
     answerImagePath: "user/a.png",
     multipleChoice: true,
@@ -89,10 +90,11 @@ test("editing a saved card keeps every editable field", async () => {
   assert.deepEqual(storeCalls, []);
 });
 
-test("the save payload never contains identity or figure fields", async () => {
+test("the save payload never contains identity fields, but keeps the figure the admin chose", async () => {
   const fields = await buildFlashcardFields(formFromFlashcard(card()), async () => ({ path: "unused" }));
 
-  for (const key of ["id", "slug", "subjectId", "noteId", "figureKey", "topicId"]) {
+  assert.equal(fields.figureKey, "fig-1");
+  for (const key of ["id", "slug", "subjectId", "noteId", "topicId"]) {
     assert.equal(Object.hasOwn(fields, key), false, `${key} must not be written on edit`);
   }
 });
