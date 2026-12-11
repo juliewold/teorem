@@ -56,6 +56,7 @@ export function Tema31() {
 
       <h3>3. Instruksjonsformatene</h3>
       <p>Formatet står i opcode-feltet, og det bestemmer hvor de andre feltene ligger. Samme kolonne betyr det samme i flere formater. rs1 står for eksempel alltid på bit 19–15 i R, I, S og SB.</p>
+      <p><strong>Designprinsipp 3: gode løsninger krever gode kompromisser.</strong> R-formatet har ikke plass til konstanter, og konstanter er vanlige. Derfor har RISC-V flere formater, for eksempel I-format for <code>addi</code> og <code>lw</code>, og S-format for <code>sw</code>. Formatene holdes likevel så like som mulig, så instruksjonene forblir enkle å dekode.</p>
       <Figur tekst="De seks formatene med samme bitskala. Bit 31 er til venstre, og bit 0 er til høyre.">
         <FigurFormater />
       </Figur>
@@ -148,6 +149,7 @@ export function Tema33() {
 
       <h3>3. Minnekartet</h3>
       <p>Stakken vokser nedover. Heapen vokser oppover, og den brukes av malloc.</p>
+      <p>Statiske data er bestemt når programmet kompileres, for eksempel globale variabler og konstanter. Dynamiske data er bestemt mens programmet kjører, for eksempel det malloc og new reserverer.</p>
       <MinneLab />
 
       <h3>4. Samme program, med registre og minne synlig</h3>
@@ -160,7 +162,7 @@ export function Tema33() {
       <ReferansekortKnapp sted="registertabellen: ABI-navnet, x-nummeret og bruken av registeret" />
 
       <h3>Eksamen</h3>
-      <p>Ingen av de undersøkte oppgavene i K26, D25, K25 eller D24 spør om funksjonskall. Praktisk øving 2 bygger på denne delen.</p>
+      <p>Ingen av de undersøkte oppgavene i K26, D25, K25 eller D24 spør om funksjonskall. Forelesningsslidene sier at temaet tas opp i øvingene og øvingsforelesningene.</p>
 
       <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="Hvilket register har returadressen etter jal ra, +12?">
@@ -208,8 +210,8 @@ export function Tema34() {
         </div>
         <div className="t4160-kort">
           <strong>Unicode</strong>
-          <span>Typisk 16 bit per tegn. Egne instruksjoner for byte og halvord:</span>
-          <code>lbu</code> og <code>lhu</code>
+          <span>UTF-16 bruker typisk 16 bit per tegn. RISC-V har instruksjonene</span>
+          <code>lbu</code> og <code>lhu</code> for å laste én byte eller et halvord uten fortegn.
         </div>
       </div>
 
@@ -217,7 +219,7 @@ export function Tema34() {
       <EksamenD22Endian />
       <EksamenD22AdressebussOrd />
       <Utvid tittel="Hvorfor 2^20 og ikke 2^18?">
-        <p>En 20-bit adressebuss gir 2^20 adresser, og hver adresse peker på én byte. Hvis du teller ord på 4 byte, blir antallet ord 2^18. Oppgaven i D22 spør om antall adresser, og sensorveiledningen godtar 2^20.</p>
+        <p>En 20-bit adressebuss gir 2^20 adresser, og hver adresse peker på én byte. Oppgaven i D22 spør om antall ord. Sensorveiledningen bruker 2^20, fordi oppgaven ikke gir noen annen ordstørrelse. Hvis du regner ord på 4 byte, blir antallet 2^18.</p>
       </Utvid>
 
       <h3>4. De fire adressemodusene</h3>

@@ -216,6 +216,7 @@ export function Tema13() {
       <section>
         <h3>Kjøretid og gjennomstrømning</h3>
         <p><strong>Kjøretid</strong> er tiden fra programmet starter til det er ferdig. Lavere er bedre. <strong>Gjennomstrømning</strong> er hvor mye arbeid som blir gjort per tidsenhet. Høyere er bedre.</p>
+        <p>Velg metrikk etter oppgaven. Kjøretid er riktig mål når ett program skal bli ferdig så raskt som mulig. Gjennomstrømning er riktig mål når mange uavhengige oppgaver skal gjøres, for eksempel på en server. Ytelse er den inverse av kjøretid, så høyere ytelse betyr kortere kjøretid.</p>
         <Figur tekst="Én kjerne gir kortest kjøretid per program. Fire kjerner gir flest ferdige programmer per sekund. Tallene er egne eksempler.">
           <FigurKjoretidOgGjennomstromning />
         </Figur>
@@ -271,7 +272,9 @@ export function Tema13() {
         <Figur tekst="Begge maskinene bruker 12 J. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
           <FigurEnergi />
         </Figur>
-        <p>Effekten øker når klokkefrekvensen og spenningen øker. Derfor er høy klokkefrekvens dyr i energi, selv om den gir kortere kjøretid.</p>
+        <p>Dynamisk effekt, altså effekten som går med når transistorene skifter, følger formelen under. Den er proporsjonal med kapasitiv last C, kvadratet av spenningen V og klokkefrekvensen f.</p>
+        <p className="t4160-formel"><strong>P ∝ ½ · C · V² · f</strong></p>
+        <p>Dobbel klokkefrekvens gir dobbel effekt, mens dobbel spenning gir fire ganger så mye effekt. Energi per skifte følger ½ · C · V², så klokkefrekvensen endrer effekten, men ikke energien per skifte. Derfor er lavere spenning det viktigste grepet for å spare energi.</p>
       </section>
 
       <section>
@@ -572,7 +575,10 @@ export function Tema21() {
       <section>
         <h3>Prøv selv: egenutviklede spørsmål</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
-        <Svar sporsmal="Hva gjør add x11, x13, x14?">
+        <Svar sporsmal="Oversett tilbake til et uttrykk: add x5, x11, x12, add x6, x13, x14 og sub x10, x5, x6. Hvilket uttrykk gir x10?">
+          <p>x5 = g + h og x6 = i + j, så x10 = x5 − x6 = <strong>(g + h) − (i + j)</strong>.</p>
+        </Svar>
+                <Svar sporsmal="Hva gjør add x11, x13, x14?">
           <p>Legger verdiene i x13 og x14 sammen, og lagrer summen i x11.</p>
         </Svar>
         <Svar sporsmal="x2 inneholder 0x10000000. Hvilken adresse leser lw x9, 12(x2)? Og hva er feltverdiene rs1, rd og imm i binær?">
@@ -650,10 +656,12 @@ export function Tema22() {
       <section>
         <h3>Fortegnsutvidelse og overflyt</h3>
         <p>Når du utvider et tall med fortegn til flere bit, kopierer du fortegnsbiten til venstre. Verdien endrer seg ikke.</p>
+        <p>Hvorfor? Fortegnsbiten har vekt −2<sup>n−1</sup> i n bit. I n + 1 bit har den vekten −2<sup>n</sup>, og den gamle posisjonen får vekt +2<sup>n−1</sup>. Når fortegnsbiten brukes to ganger, blir summen −2<sup>n</sup> + 2<sup>n−1</sup> = −2<sup>n−1</sup>, altså samme verdi.</p>
         <Figur tekst="Fortegnsbiten kopieres til venstre. Verdien er −5 både i 8 og 12 bit.">
           <FigurFortegnsutvidelse />
         </Figur>
         <p>Et resultat kan bli for stort for antall bit. For 8 bit med fortegn gir 127 + 1 resultatet −128, og det er feil.</p>
+        <p>Ved addisjon av to tall med samme fortegn oppstår overflyt når resultatet får motsatt fortegn. To positive tall kan gi et negativt, og to negative tall kan gi et positivt. Tall med ulikt fortegn kan ikke gi overflyt ved addisjon.</p>
         <Figur tekst="Overflyt med 8 bit og fortegn. 127 + 1 blir −128.">
           <FigurOverflyt />
         </Figur>
@@ -670,16 +678,17 @@ export function Tema22() {
       <section>
         <h3>Eksamensoppgaver</h3>
         <EksamenBoks
-          kilde="K26 oppgave 1.2: 0xFF6A0293"
-          sporsmal="Instruksjonen er gitt i hex. Finn feltene, og skriv instruksjonen i assembly. Felt som ikke brukes, skrives som «IB»."
+          kilde="K26 oppgave 1.2 og 1.3: 0xFF6A0293"
+          sporsmal="Instruksjonen 0xFF6A0293 er gitt i hex. Angi feltene i binær, og skriv instruksjonen i assembly. Felt som ikke brukes, skrives «IB»."
           finne={<p>Feltverdiene i binær, og instruksjonen i assembly.</p>}
-          kunne={["Gjøre om hvert heksasiffer til fire bit", "Lese feltene fra bit 31 til 0"]}
+          kunne={["Gjøre om hvert heksasiffer til fire bit", "Lese feltene fra bit 31 til 0", "Felt som ikke brukes (rs2 og func7 her), skrives «IB»"]}
           steg={
             <EksamenSteg>
               <li><strong>Binært:</strong> 1111 1111 0110 1010 0000 0010 1001 0011.</li>
               <li><strong>Opcode</strong> er bit 6–0: 0010011. Det er I-type aritmetikk. <strong>Funct3</strong> er bit 14–12: 000, og det er addi.</li>
               <li><strong>rd</strong> er bit 11–7: 00101 = x5. <strong>rs1</strong> er bit 19–15: 10100 = x20. <strong>rs2</strong> er ikke brukt, og skrives «IB».</li>
               <li><strong>Immediate</strong> er bit 31–20: 1111 1111 0110, som er −10.</li>
+              <li><strong>func7</strong> finnes ikke i I-format, så det skrives «IB». rs2 er også «IB».</li>
             </EksamenSteg>
           }
           svar={<p>Instruksjonen er <code>addi x5, x20, -10</code>.</p>}

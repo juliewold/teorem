@@ -229,3 +229,93 @@ export function SimDram() {
     </div>
   );
 }
+
+// ---- Figur: én SRAM-bit etter A.9.3. Ordlinja og skrivesignalet gir skrivepuls til latchen, og tristate-utgangen
+// kobler verdien ut bare når ordlinja er aktiv. ----
+
+export function FigurSramCelle() {
+  const aktiv = rolleStil(ROLLE_FOR.valg);
+  const linje = { stroke: "var(--muted)", strokeWidth: 2, fill: "none" } as const;
+  return (
+    <div className="t4160-f10-figur-boks">
+      <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Én SRAM-bit: en OG-port med ordlinje og skrivesignal styrer latchen, og en tristate-buffer kobler Q ut på Dout bare når ordlinja er aktiv">
+        <text x={20} y={46} style={{ fill: "var(--muted)", fontSize: 12 }}>Ordlinje fra dekoderen</text>
+        <path d="M20 60 H380" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
+        <path d="M100 60 V128 H120" style={linje} />
+        <circle cx={100} cy={60} r={3.5} fill="var(--fg)" />
+
+        <text x={20} y={150} style={{ fill: "var(--muted)", fontSize: 12 }}>Skrivesignal</text>
+        <path d="M20 160 H120" style={linje} />
+
+        <rect x={120} y={120} width={50} height={48} rx={6} fill={aktiv.bg} stroke={aktiv.c} strokeWidth={2} />
+        <text x={145} y={149} textAnchor="middle" style={{ fill: aktiv.tekst, fontSize: 13, fontWeight: 700 }}>OG</text>
+        <path d="M170 144 H200 V160 H230" style={linje} />
+        <text x={180} y={138} style={{ fill: "var(--muted)", fontSize: 10 }}>C</text>
+
+        <text x={160} y={96} style={{ fill: "var(--muted)", fontSize: 12 }}>Din</text>
+        <path d="M200 100 V112 H230" style={linje} />
+
+        <rect x={230} y={88} width={100} height={84} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+        <text x={280} y={128} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>latch</text>
+        <text x={280} y={148} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>lagrer 1 bit</text>
+        <text x={236} y={112} style={{ fill: "var(--muted)", fontSize: 10 }}>D</text>
+        <text x={236} y={164} style={{ fill: "var(--muted)", fontSize: 10 }}>C</text>
+        <text x={322} y={106} style={{ fill: "var(--muted)", fontSize: 10 }}>Q</text>
+
+        <path d="M330 112 H356" style={linje} />
+        <rect x={356} y={96} width={64} height={32} rx={4} fill="var(--surface)" stroke={aktiv.c} strokeWidth={2} />
+        <text x={388} y={116} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11, fontWeight: 700 }}>Tristate</text>
+        <path d="M388 60 V96" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
+        <circle cx={388} cy={60} r={3.5} fill="var(--fg)" />
+        <path d="M420 112 H500" style={linje} />
+        <text x={512} y={116} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Dout</text>
+        <text x={420} y={90} style={{ fill: "var(--muted)", fontSize: 10 }}>slipper Q ut bare når ordlinja er på</text>
+
+        <text x={20} y={206} style={{ fill: "var(--muted)", fontSize: 12 }}>Skriving: ordlinje og skrivesignal gir pulsen til C, og latchen tar imot Din. Lesing: tristate slipper Q til Dout.</text>
+      </svg>
+    </div>
+  );
+}
+
+// ---- Figur: DRAM-brikke etter A.9.6. RAS sender radadressen til radvelgeren, og CAS sender kolonneadressen til multiplekseren. ----
+
+export function FigurDramBrikke() {
+  const aktiv = rolleStil(ROLLE_FOR.valg);
+  const linje = { stroke: "var(--muted)", strokeWidth: 2, fill: "none" } as const;
+  return (
+    <div className="t4160-f10-figur-boks">
+      <svg viewBox="0 0 640 290" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="DRAM-brikke: adressen A[10–0] sendes først til radvelgeren via RAS, deretter til multiplekseren via CAS. Radvelgeren velger én rad av 2048 i matrisen, og multiplekseren velger én bit av radlatchene.">
+        <rect x={20} y={112} width={110} height={56} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+        <text x={75} y={136} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Adresse</text>
+        <text x={75} y={154} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>A[10–0]</text>
+
+        <path d="M130 124 H160 V80 H200" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
+        <text x={138} y={100} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>RAS</text>
+        <text x={138} y={114} style={{ fill: "var(--muted)", fontSize: 10 }}>radadresse</text>
+
+        <rect x={200} y={50} width={110} height={60} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+        <text x={255} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Radvelger</text>
+        <text x={255} y={94} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>11 til 2048</text>
+        <path d="M310 80 H330" style={linje} />
+
+        <rect x={330} y={50} width={170} height={60} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+        <text x={415} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Matrise 2048 × 2048</text>
+        <text x={415} y={94} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>én rad leses ut</text>
+        <path d="M415 110 V150" style={linje} />
+
+        <rect x={330} y={150} width={160} height={40} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+        <text x={410} y={175} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>Radlatcher (2048)</text>
+        <path d="M490 170 H510" style={linje} />
+
+        <rect x={510} y={150} width={100} height={40} rx={6} fill={aktiv.bg} stroke={aktiv.c} strokeWidth={2} />
+        <text x={560} y={175} textAnchor="middle" style={{ fill: aktiv.tekst, fontSize: 12, fontWeight: 700 }}>Multiplekser</text>
+        <path d="M610 170 H630" style={linje} />
+        <text x={580} y={212} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Dout</text>
+
+        <path d="M75 168 V240 H530 V190" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
+        <text x={230} y={232} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>CAS</text>
+        <text x={230} y={250} style={{ fill: "var(--muted)", fontSize: 10 }}>kolonneadresse, til multiplekseren</text>
+      </svg>
+    </div>
+  );
+}

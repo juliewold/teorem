@@ -23,7 +23,6 @@ export function EksamenD25Renaming() {
   const renamet = omdop(REN_EKSEMPEL).prog;
   return (
     <Eksamenskort
-      startApen={false}
       kilde="D25 8.1 · Register renaming"
       oppgave={
         <p>Hva gjør «register renaming», og hvorfor brukes denne teknikken i prosessorer med høy ytelse? (4 poeng)</p>
@@ -63,7 +62,6 @@ export function EksamenD25Renaming() {
 export function EksamenD21Avhengigheter() {
   return (
     <Eksamenskort
-      startApen={false}
       kilde="November 2021, oppgave 1 · Avhengigheter i to instruksjoner"
       merke="Tilpasset eksamensoppgave (RISC-V)"
       oppgave={
@@ -103,7 +101,6 @@ export function EksamenD21Avhengigheter() {
 export function EksamenKontrollSuperskalar() {
   return (
     <Eksamenskort
-      startApen={false}
       kilde="23D oppgave 1 g · Parallellitet i en CPU"
       oppgave={<p>Gi to eksempler på parallellitet i en CPU.</p>}
       gitt={["ingen programkode"]}
@@ -135,7 +132,6 @@ export function EksamenKontrollSuperskalar() {
 export function EgenOvingCpiSpeedup() {
   return (
     <Eksamenskort
-      startApen={false}
       kilde="Egenutviklet · CPI, IPC og speedup"
       merke="Egenutviklet"
       oppgave={
