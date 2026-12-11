@@ -2,61 +2,10 @@
 // "quiz-alu" der komponenten skjules og markeres med «?», eller "sti-lw" der en datasti er uthevet.
 // Varianten er en del av figure_key: "t4160-enkeltsykel:quiz-alu". Fargene er Algdat-rollene fra shared/farger,
 // slik at figurene følger lys og mørk modus som resten av flashcards.
-import type { CSSProperties, ReactNode } from "react";
-
 import { Svg } from "../../../data/curriculum/lessons/figureKit";
 import "../../../data/tdt4160-forelesninger/shared/farger";
 import type { Rolle } from "../../../data/tdt4160-forelesninger/shared/farger";
-
-type Stil = { fill: string; stroke: string; text: string };
-
-const stil = (rolle: Rolle): Stil => ({
-  fill: `var(--f3-${rolle}-bg)`,
-  stroke: `var(--f3-${rolle}-c)`,
-  text: `var(--f3-${rolle}-tekst)`,
-});
-
-const NOYTRAL: Stil = {
-  fill: "var(--app-surface, #ffffff)",
-  stroke: "var(--app-border, #d8cfe4)",
-  text: "var(--app-text, #29252f)",
-};
-
-const AKSENT = "var(--app-accent, #7c3aed)";
-const DEMPET = "var(--app-muted, #8a8394)";
-
-function Rute({ x, y, w, h, s = NOYTRAL, ramme = false, children }: {
-  x: number; y: number; w: number; h: number; s?: Stil; ramme?: boolean; children?: ReactNode;
-}) {
-  return (
-    <g style={{ "--tekst": s.text } as CSSProperties}>
-      <rect x={x} y={y} width={w} height={h} rx={8} fill={s.fill} stroke={ramme ? AKSENT : s.stroke} strokeWidth={ramme ? 3 : 1.5} />
-      {children}
-    </g>
-  );
-}
-
-function Tekst({ x, y, children, anker = "middle", størrelse = 13, fet = false, farge }: {
-  x: number; y: number; children: ReactNode; anker?: "start" | "middle" | "end"; størrelse?: number; fet?: boolean; farge?: string;
-}) {
-  return (
-    <text x={x} y={y} textAnchor={anker} className="lf-text" fontSize={størrelse} fontWeight={fet ? 700 : 400} style={{ fill: farge ?? "var(--tekst, var(--app-text, #29252f))" }}>
-      {children}
-    </text>
-  );
-}
-
-function Linje({ d, aktiv = false }: { d: string; aktiv?: boolean }) {
-  return (
-    <path
-      d={d}
-      fill="none"
-      stroke={aktiv ? AKSENT : DEMPET}
-      strokeWidth={aktiv ? 3 : 1.6}
-      markerEnd="url(#lf-arrow)"
-    />
-  );
-}
+import { AKSENT, Linje, NOYTRAL, Rute, stil, Tekst, type Stil } from "./tdt4160FigureKit";
 
 // ---------------------------------------------------------------------------
 // Enkeltsykelprosessor: forenklet datasti med kontrollenheten utelatt (den er bare en boks).
@@ -162,7 +111,9 @@ const SAMLEBAND_VARIANTER: Record<string, { rader: { navn: string; celler: Celle
 };
 
 export function Samleband({ variant }: { variant?: string }) {
-  const v = SAMLEBAND_VARIANTER[variant ?? "stall"] ?? SAMLEBAND_VARIANTER.stall;
+  const skjul = variant?.endsWith("-quiz") ?? false;
+  const basis = variant?.replace("-quiz", "") ?? "stall";
+  const v = SAMLEBAND_VARIANTER[basis] ?? SAMLEBAND_VARIANTER.stall;
   const x0 = 200;
   const cw = 70;
   const rh = 40;
@@ -170,8 +121,8 @@ export function Samleband({ variant }: { variant?: string }) {
   const bredde = 720;
   const radGap = 24; // luft mellom radene, så forwarding-pilen får plass
   const hoyde = 60 + v.rader.length * (rh + radGap) + 40;
-  const pilFra = v.pil ? { x: x0 + (v.pil.fra[0] - 1) * cw + cw / 2, y: y0 + v.pil.fra[1] * (rh + radGap) + rh } : null;
-  const pilTil = v.pil ? { x: x0 + (v.pil.til[0] - 1) * cw + cw / 2, y: y0 + v.pil.til[1] * (rh + radGap) } : null;
+  const pilFra = v.pil && !skjul ? { x: x0 + (v.pil.fra[0] - 1) * cw + cw / 2, y: y0 + v.pil.fra[1] * (rh + radGap) + rh } : null;
+  const pilTil = v.pil && !skjul ? { x: x0 + (v.pil.til[0] - 1) * cw + cw / 2, y: y0 + v.pil.til[1] * (rh + radGap) } : null;
   return (
     <Svg label="Samlebåndsdiagram med fem steg (IF, ID, EX, MEM, WB) over syklusene" width={bredde} height={hoyde}>
       {[1, 2, 3, 4, 5, 6, 7].map((c) => <Tekst key={c} x={x0 + (c - 1) * cw + cw / 2} y={24} størrelse={12} fet>{`Syklus ${c}`}</Tekst>)}
@@ -181,8 +132,8 @@ export function Samleband({ variant }: { variant?: string }) {
           {rad.celler.map((celle) => {
             const x = x0 + (celle.c - 1) * cw + 3;
             const y = y0 + ri * (rh + radGap);
-            const s = celleFarge(celle);
-            const tekst = celle.type === "stall" ? "stall" : celle.type === "flush" ? "flush" : celle.s;
+            const s = skjul && celle.type ? NOYTRAL : celleFarge(celle);
+            const tekst = skjul && celle.type ? "?" : celle.type === "stall" ? "stall" : celle.type === "flush" ? "flush" : celle.s;
             return (
               <Rute key={celle.c} x={x} y={y} w={cw - 6} h={rh} s={s}>
                 <Tekst x={x + (cw - 6) / 2} y={y + rh / 2 + 5} størrelse={12} fet={celle.type !== "stall"}>{tekst}</Tekst>
@@ -240,7 +191,7 @@ export function Logikk({ variant }: { variant?: string }) {
           <Tekst x={260} y={124} fet>{quiz ? "?" : "MUX"}</Tekst>
         </Rute>
         <Linje d="M300 120 H345" aktiv />
-        <Tekst x={352} y={124} anker="start" fet>Y = 1</Tekst>
+        <Tekst x={352} y={124} anker="start" fet>Y = ?</Tekst>
         <Linje d="M260 210 V180" />
         <Tekst x={260} y={228} størrelse={12} fet>S = 1</Tekst>
       </Svg>
@@ -249,7 +200,7 @@ export function Logikk({ variant }: { variant?: string }) {
 
   // Halvadder: A og B er 1. Summen S = A xor B er 0, og mente C = A og B er 1.
   return (
-    <Svg label="Halvadder med A = 1 og B = 1, gir S = 0 og mente C = 1" width={640} height={240}>
+    <Svg label="Halvadder med A = 1 og B = 1. Utgangene S og C er ukjente." width={640} height={240}>
       <Linje d="M60 70 H250" aktiv />
       <Linje d="M200 70 V166 H250" />
       <Linje d="M60 170 H250" aktiv />
@@ -258,8 +209,8 @@ export function Logikk({ variant }: { variant?: string }) {
       <Rute x={250} y={150} w={110} h={44} s={stil("rd")}><Tekst x={305} y={177} fet>AND</Tekst></Rute>
       <Linje d="M360 72 H440" />
       <Linje d="M360 172 H440" />
-      <Rute x={440} y={50} w={150} h={44} s={NOYTRAL}><Tekst x={515} y={77} fet>S = 0</Tekst></Rute>
-      <Rute x={440} y={150} w={150} h={44} s={NOYTRAL}><Tekst x={515} y={177} fet>C = 1</Tekst></Rute>
+      <Rute x={440} y={50} w={150} h={44} s={NOYTRAL}><Tekst x={515} y={77} fet>S = ?</Tekst></Rute>
+      <Rute x={440} y={150} w={150} h={44} s={NOYTRAL}><Tekst x={515} y={177} fet>C = ?</Tekst></Rute>
       <Tekst x={20} y={62} anker="start" størrelse={12} fet>A = 1</Tekst>
       <Tekst x={20} y={192} anker="start" størrelse={12} fet>B = 1</Tekst>
     </Svg>
@@ -286,13 +237,14 @@ function Felt({ x, w, y, h, label, s, ramme = false, bits, sub }: {
 
 export function Adresse({ variant }: { variant?: string }) {
   const quiz = variant === "cache-quiz";
-  if (variant === "virtuell") {
+  const navn = variant === "cache-quiz" || variant === "cache-navn" || variant === "virtuell-navn";
+  if (variant?.startsWith("virtuell")) {
     const bredde = 560;
     const vpn = (20 / 32) * bredde;
     return (
       <Svg label="Virtuell adresse med VPN og sideforskyvning, oversatt til fysisk adresse med PPN" width={640} height={230}>
-        <Felt x={40} y={40} w={vpn} h={44} label="VPN (20 bit)" s={stil("minne")} bits="31–12" />
-        <Felt x={40 + vpn} y={40} w={bredde - vpn} h={44} label="Sideforskyvning (12 bit)" s={stil("funct7")} bits="11–0" />
+        <Felt x={40} y={40} w={vpn} h={44} label={navn ? "VPN" : "VPN (20 bit)"} s={stil("minne")} bits={navn ? undefined : "31–12"} />
+        <Felt x={40 + vpn} y={40} w={bredde - vpn} h={44} label={navn ? "Sideforskyvning" : "Sideforskyvning (12 bit)"} s={stil("funct7")} bits={navn ? undefined : "11–0"} />
         <Linje d="M300 92 V120" />
         <Rute x={200} y={120} w={200} h={40} s={stil("pc")}><Tekst x={300} y={145} fet>TLB og sidetabell</Tekst></Rute>
         <Linje d="M300 160 V182" />
@@ -307,10 +259,10 @@ export function Adresse({ variant }: { variant?: string }) {
   const indeks = (8 / 32) * bredde;
   return (
     <Svg label="Adresseoppdeling for en 8 KB direkte avbildet cache med 32-byte blokker" width={640} height={170}>
-      <Felt x={40} y={60} w={tag} h={50} label="Tag" sub="19 bit" s={stil("minne")} bits="31–13" />
-      <Felt x={40 + tag} y={60} w={indeks} h={50} label={quiz ? "?" : "Indeks"} sub="8 bit" s={stil("rs1")} ramme={quiz} bits="12–5" />
-      <Felt x={40 + tag + indeks} y={60} w={bredde - tag - indeks} h={50} label="Offset" sub="5 bit" s={stil("funct7")} bits="4–0" />
-      <Tekst x={320} y={150} størrelse={12}>{quiz ? "Hvilke bit velges blokkens plass i cachen med?" : "Adressen er 32 bit. Indeksen velger rad, og offset velger byte i blokken."}</Tekst>
+      <Felt x={40} y={60} w={tag} h={50} label="Tag" sub={navn ? undefined : "19 bit"} s={stil("minne")} bits={navn ? undefined : "31–13"} />
+      <Felt x={40 + tag} y={60} w={indeks} h={50} label={quiz ? "?" : "Indeks"} sub={navn ? undefined : "8 bit"} s={stil("rs1")} ramme={quiz} bits={navn ? undefined : "12–5"} />
+      <Felt x={40 + tag + indeks} y={60} w={bredde - tag - indeks} h={50} label="Offset" sub={navn ? undefined : "5 bit"} s={stil("funct7")} bits={navn ? undefined : "4–0"} />
+      <Tekst x={320} y={150} størrelse={12}>{quiz ? "Hvilke bit velges blokkens plass i cachen med?" : navn ? "Adressen er 32 bit. Feltene har ulik rolle i cachen." : "Adressen er 32 bit. Indeksen velger rad, og offset velger byte i blokken."}</Tekst>
     </Svg>
   );
 }
