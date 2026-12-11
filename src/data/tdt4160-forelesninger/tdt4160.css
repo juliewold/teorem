@@ -739,6 +739,9 @@
 .fl-root .t4160-f13-tabell th, .fl-root .t4160-f13-tabell td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
 .fl-root .t4160-f13-tabell thead th { background: var(--surface); font-weight: 600; }
 .fl-root .t4160-f13-tabell tbody th { font-weight: 600; }
+.fl-root .t4160-f13-utvid { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
+.fl-root .t4160-f13-utvid > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.fl-root .t4160-f13-utvid[open] > summary { margin-bottom: 8px; }
 .fl-root .t4160-f12-synk-kol { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); min-width: 0; }
 .fl-root .t4160-f12-synk-kol h5 { margin: 0 0 6px; }
 .fl-root .t4160-f12-synk-liste { margin: 0; padding-left: 1.3rem; display: grid; gap: 6px; line-height: 1.6; }
