@@ -62,3 +62,13 @@ test("Prøv selv i F13: 0111 delt på 0010 gir kvotient 3 og rest 1", () => {
   assert.equal(d.kvotient, 3);
   assert.equal(d.rest, 1);
 });
+
+// Kontrollsignalene for add (R-type) og sw skal være de samme som i F4. F13 leser dem derfra.
+const datasti = await import(pathToFileURL(await kompiler("forelesning-04/datasti.ts")).href);
+
+test("add (R-type) og sw har kontrollsignalene fra F4", () => {
+  const add = { Branch: 0, MemRead: 0, MemtoReg: 0, ALUOp: "10", MemWrite: 0, ALUSrc: 0, RegWrite: 1 };
+  const sw = { Branch: 0, MemRead: 0, MemtoReg: "X", ALUOp: "00", MemWrite: 1, ALUSrc: 1, RegWrite: 0 };
+  assert.deepEqual(datasti.KONTROLLORD.R, add);
+  assert.deepEqual(datasti.KONTROLLORD.sw, sw);
+});
