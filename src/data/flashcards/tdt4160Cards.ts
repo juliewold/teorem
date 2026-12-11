@@ -9,6 +9,10 @@
 //
 // Skriv matematikk med $…$ og en linje for hvert mellomsteg i explanation.
 
+import { tdt4160CardsBegreper } from "./tdt4160CardsBegreper.ts";
+import { tdt4160CardsBeregning } from "./tdt4160CardsBeregning.ts";
+import { tdt4160CardsFigur } from "./tdt4160CardsFigur.ts";
+
 export type TdtCard = {
   slug: string;
   topic: string;
@@ -42,7 +46,7 @@ const ROOF = { topic: "Parallelle datamaskiner", subtopic: "Roofline" } as const
 const KOH = { topic: "Parallelle datamaskiner", subtopic: "Multiprosessorer og cachekoherens" } as const;
 const GPU = { topic: "Parallelle datamaskiner", subtopic: "GPU og akseleratorer" } as const;
 
-export const tdt4160Cards: TdtCard[] = [
+const grunnkort: TdtCard[] = [
   // ---- Introduksjon og ytelse: CPU-tid og speedup -----------------------------------------------------------
   {
     slug: "tdt4160-cpu-tid-formel", ...CPU,
@@ -367,14 +371,14 @@ export const tdt4160Cards: TdtCard[] = [
     explanation: "For add velges rs2. For lw og sw velges immediate, slik at ALU-en kan regne ut adressen.",
   },
   {
-    slug: "tdt4160-esd-lw-vei", ...ESD, figureKey: "t4160-enkeltsykel:sti-lw",
-    question: "Hvilken vei går dataene i en lw-instruksjon? Figuren viser veien.",
+    slug: "tdt4160-esd-lw-vei", ...ESD, figureKey: "t4160-enkeltsykel",
+    question: "Beskriv veien dataene går gjennom enkeltsykelprosessoren i en lw-instruksjon. Bruk figuren som kart.",
     answer: "PC → instruksjonsminne → registerfil (rs1) og signforlengelse → ALU (adresse) → datminne → multiplekser → registerfil (rd).",
     explanation: "Adressen i ALU-en er rs1 pluss immediate. Verdien som leses fra datminnet, skrives tilbake til rd.",
   },
   {
-    slug: "tdt4160-esd-add-vei", ...ESD, figureKey: "t4160-enkeltsykel:sti-add",
-    question: "Hvilken vei går dataene i add x3, x1, x2? Figuren viser veien.",
+    slug: "tdt4160-esd-add-vei", ...ESD, figureKey: "t4160-enkeltsykel",
+    question: "Beskriv veien dataene går gjennom enkeltsykelprosessoren i add x3, x1, x2. Bruk figuren som kart.",
     answer: "Registerfilen leser rs1 og rs2 → ALU → skrive-tilbake-multiplekseren → registerfilen (rd). Datminnet brukes ikke.",
   },
   {
@@ -532,19 +536,19 @@ export const tdt4160Cards: TdtCard[] = [
     ],
   },
   {
-    slug: "tdt4160-samleband-stall-tall", ...PIPE, figureKey: "t4160-samleband:stall",
-    question: "Hvor mange stall-sykluser er det i tidsdiagrammet, og hvorfor?",
+    slug: "tdt4160-samleband-stall-tall", ...PIPE, figureKey: "t4160-samleband:stall-quiz",
+    question: "Tidsdiagrammet har én syklus der add venter. Hvorfor venter add, og hvor mange sykluser varer ventingen?",
     answer: "Én. lw gir verdien først etter MEM i syklus 4, og add trenger den i EX.",
     explanation: "Verdien kan ikke sendes videre før den er lest fra minnet. Derfor settes én boble inn før add i EX.",
   },
   {
-    slug: "tdt4160-samleband-forward-vei", ...PIPE, figureKey: "t4160-samleband:forward",
-    question: "Hvilken vei sendes resultatet fra add til sub i tidsdiagrammet?",
+    slug: "tdt4160-samleband-forward-vei", ...PIPE, figureKey: "t4160-samleband:forward-quiz",
+    question: "Tegn inn forwarding-banen fra add til sub i tidsdiagrammet. Fra hvilket steg til hvilket steg går den?",
     answer: "Fra EX-steget til add til EX-steget til sub. Det kalles forwarding, og ingen stall trengs.",
     explanation: "Resultatet fra add er klart på slutten av EX i syklus 3, og sub trenger det i EX i syklus 4.",
   },
   {
-    slug: "tdt4160-samleband-flush-vei", ...KFARE, figureKey: "t4160-samleband:flush",
+    slug: "tdt4160-samleband-flush-vei", ...KFARE, figureKey: "t4160-samleband:flush-quiz",
     question: "Hva skjer med instruksjonene som er hentet etter beq når forgreningen er tatt?",
     answer: "De tømmes (flush), og prosessoren henter målinstruksjonen.",
     explanation: "Instruksjonene som ble hentet etter beq, er på feil vei. De fjernes fra samlebåndet før de skriver noe.",
@@ -666,9 +670,9 @@ export const tdt4160Cards: TdtCard[] = [
     explanation: "Her er indeksen 8 bit, og det gir $2^8 = 256$ rader.",
   },
   {
-    slug: "tdt4160-cache-felt-figur", ...CACHE, figureKey: "t4160-adresse:cache",
-    question: "Hvor mange bit er tag, indeks og offset i figuren?",
-    answer: "Tag: 19 bit. Indeks: 8 bit. Offset: 5 bit.",
+    slug: "tdt4160-cache-felt-figur", ...CACHE, figureKey: "t4160-adresse:cache-navn",
+    question: "Hvilke tre felt deles en 32-bit adresse inn i for en direkte avbildet cache, og hva brukes hvert felt til?",
+    answer: "Tag: sjekker om riktig blokk ligger i raden. Indeks: velger raden. Offset: velger byten i blokken. Tag er 19 bit, indeks 8 bit og offset 5 bit.",
     explanation: "Adressen er 32 bit: $19 + 8 + 5 = 32$.",
   },
   {
@@ -749,7 +753,7 @@ export const tdt4160Cards: TdtCard[] = [
     answer: "En TLB er et lite hurtigbuffer for oversettelser. De fleste oversettelser blir da gjort uten å gå til sidetabellen i minnet.",
   },
   {
-    slug: "tdt4160-virtuell-adresse-figur", ...VM, figureKey: "t4160-adresse:virtuell",
+    slug: "tdt4160-virtuell-adresse-figur", ...VM, figureKey: "t4160-adresse:virtuell-navn",
     question: "Hvor mange bit er sideforskyvningen når sidene er 4 KB?",
     answer: "12 bit, fordi $2^{12} = 4096$.",
     explanation: "Sideforskyvningen er den samme i den virtuelle og den fysiske adressen. Bare VPN oversettes til PPN.",
@@ -909,4 +913,12 @@ export const tdt4160Cards: TdtCard[] = [
     question: "Hvorfor trenger flere kjerner låser?",
     answer: "For å sikre at bare én kjerne oppdaterer en delt variabel om gangen.",
   },
+];
+
+/** Alle TDT4160-kort: de 19 eksisterende, grunnkortene og de nye figur-, begrep- og beregningskortene. */
+export const tdt4160Cards: TdtCard[] = [
+  ...grunnkort,
+  ...tdt4160CardsFigur,
+  ...tdt4160CardsBegreper,
+  ...tdt4160CardsBeregning,
 ];
