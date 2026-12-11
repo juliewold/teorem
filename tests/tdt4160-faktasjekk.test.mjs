@@ -233,3 +233,49 @@ test("E2 august 2021: kortet viser sluttsekvensen fra sensorveiledningen, ikke m
   assert.ok(!tekst.includes("Inngangen 001 gir tilstand 01"), "mellomtilstandene er fortsatt i kortet");
   assert.ok(tekst.includes("Sekvensen er {K21_FASIT}"), "sluttsekvensen mangler");
 });
+
+// ---- Forelesning 5: ALU, multiplikasjon, divisjon og SIMD (T3.3) ----
+
+async function lastLogikkF5() {
+  const ts = (await import("typescript")).default;
+  const js = ts.transpileModule(await les("forelesning-05/lec5-logikk.ts"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  return import(new URL(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`).href);
+}
+
+test("F5 D25 4.1: multiplikasjon 1010 × 1001 gir Product 10, 10, 10 og 90 etter de fire iterasjonene", async () => {
+  const { multiplikasjonsSteg } = await lastLogikkF5();
+  const produkter = multiplikasjonsSteg(10, 9, 4).map(s => s.produkt);
+  assert.deepEqual(produkter, [10, 10, 10, 90], "produktsekvensen stemmer ikke med sensorveiledningen");
+});
+
+test("F5 T3.3: overflyt og bærtall er skilt, slik teksten og slide 19 forklarer", async () => {
+  const { addBits, overflytSjekk } = await lastLogikkF5();
+  // 0111 + 0001: overflyt uten bærtall ut
+  assert.deepEqual([addBits(7, 1, 0, 4).sum, addBits(7, 1, 0, 4).cout, overflytSjekk(7, 1).overflyt], [8, 0, true]);
+  // 1111 + 0001: bærtall ut uten overflyt
+  assert.deepEqual([addBits(15, 1, 0, 4).sum, addBits(15, 1, 0, 4).cout, overflytSjekk(-1, 1).overflyt], [0, 1, false]);
+  // 1000 + 1111: både bærtall ut og overflyt
+  assert.equal(overflytSjekk(-8, -1).overflyt, true, "−8 + −1 skal gi overflyt");
+  assert.equal(addBits(8, 15, 0, 4).cout, 1, "1000 + 1111 skal gi bærtall ut");
+});
+
+test("F5 T3.3: slt gir 1 bare når a < b med fortegn, og divisjon gir kvotient og rest", async () => {
+  const { sltSet, divisjon } = await lastLogikkF5();
+  assert.equal(sltSet(3, 5, 8), 1);
+  assert.equal(sltSet(5, 3, 8), 0);
+  assert.deepEqual(divisjon(7, 2, 4), { kvotient: 3, rest: 1 });
+});
+
+test("F5 T3.3: SIMD deler en bred ALU i felt, og bærtallet stoppes mellom feltene", async () => {
+  const { simdAdd } = await lastLogikkF5();
+  const { lanes, cout } = simdAdd([1, 2, 3, 4], [1, 2, 3, 4], 8, true);
+  assert.deepEqual(lanes, [2, 4, 6, 8]);
+  assert.ok(cout.every(c => c === 0), "bærtall skal ikke gå mellom feltene");
+});
+
+test("F5 T3.3: carry lookahead og addertre er avgrenset fra pensum, og ALU-kontrollen er 0110 og 0111", async () => {
+  const kilde = await les("forelesning-05/lec5.tsx");
+  assert.ok(kilde.includes("carry lookahead, i appendiks A.6"), "carry lookahead-avgrensningen mangler");
+  assert.ok(kilde.includes("Addertre står ikke i læreboken"), "addertre-avgrensningen mangler");
+  assert.ok(kilde.includes("Subtract er 0110, og slt er 0111"), "ALU-kontrollverdiene mangler");
+});
