@@ -30,6 +30,7 @@ export function EksamenK21D() {
         <>
           <p>16 bit virtuelle adresser, 2 kB sider og et fysisk minne på 8 kB delt i 2 kB rammer. Sidetabellen står i tabellen under.
           Oversett de tre virtuelle adressene til 13 bit fysiske adresser.</p>
+          <p>De tre adressene er <strong>0001000101110001</strong>, <strong>0011101101000011</strong> og <strong>0001100111000001</strong>, i 16 bit.</p>
           <table className="t4160-f11-tabell t4160-f11-tabell-smal">
             <thead><tr><th>Virtuell side</th>{[0, 1, 2, 3, 4, 5, 6, 7].map(v => <th key={v}>{v}</th>)}</tr></thead>
             <tbody>
@@ -65,11 +66,12 @@ export function EksamenK21D() {
       svar={
         <>
           <p>Oppslag 1: <strong>0000101110001</strong>. Oppslag 2: <strong>1001101000011</strong>. Oppslag 3: <strong>1000111000001</strong>.</p>
-          <p>Sensorveiledningen godtar også en 16-bit form, men 13 bit er den ønskede svarformen.</p>
+          <p>Sensorveiledningen godtar også en 16-bit form.</p>
         </>
       }
+      kildenote={<>Løsningen følger sensorveiledningen. Forklaringen der kaller de to rammebitene «virtuell side». Det er rammenummeret som settes inn, og kortet bruker det.</>}
       merk={
-        <p className="t4160-f11-merk">Sensorveiledningen gir ikke svar på flervalgsspørsmålene om når sidefeil oppstår, og hvor sidetabellen ligger. Læreboken (kapittel 5.7) sier at sidetabellen ligger i hovedminnet. Tabellen i oppgaven har samme ramme for flere sider, som ikke er mulig uten delt minne. Den er derfor et regneeksempel.</p>
+        <p className="t4160-f11-merk">Flere sider har samme ramme. Side 0, 2, 4 og 6 ligger alle i ramme 0. Det er ikke mulig uten delt minne, så tabellen er et regneeksempel. Dette er vår egen vurdering.</p>
       }
     />
   );
@@ -131,7 +133,7 @@ export function EksamenK23K5() {
         <>
           <p>Et program bruker 5 virtuelle sider, nummerert 0 til 4. Det fysiske minnet er vist som en liste over sideadresser, og
           du skal fylle inn rammenummeret for hver virtuelle side i sidetabellen.</p>
-          <p className="t4160-f11-merk">Feil i oppgaven: en sideadresse mangler i listen. Sensorveiledningen har derfor en tilleggsmerknad. Rammene under følger sensorveiledningen.</p>
+          <p className="t4160-f11-merk">Oppgaven har en skrivefeil: en sideadresse mangler i listen over det fysiske minnet. Svarene under følger sensorveiledningen.</p>
         </>
       }
       gitt={["5 virtuelle sider", "Fysisk minne vist som sideadresser: 0 til 10"]}
@@ -150,6 +152,7 @@ export function EksamenK23K5() {
           <Utfylling23K />
         </>
       }
+      kildenote={<>Løsningen følger sensorveiledningen.</>}
       svar={<p>Sidetabellen blir: 0 → 1, 1 → 5, 2 → 3, 3 → 7 og 4 → 10.</p>}
     />
   );
@@ -166,7 +169,7 @@ export function EksamenK23K6() {
         <>
           <p>32 bit adresser, 4 kB sider og 4 GB minne. Hver rad i sidetabellen har 12 ekstra bit for gyldig, dirty, segment og lignende.
           Hva er størrelsen på sidetabellen, i MB?</p>
-          <p>Del b: en moderne datamaskin har 64 bit adresser. Hvilke problem oppstår, og hvorfor? Gi utregninger og et mulig løsningsforslag.</p>
+          <p>Del b: samme forutsetninger, men med 64 bit adresser. Hvilke problem oppstår, og hvorfor? Gi utregninger og et mulig løsningsforslag.</p>
         </>
       }
       gitt={["Adresser: 32 bit", "Sider: 4 kB", "Minne: 4 GB", "12 ekstra bit per rad"]}
@@ -196,7 +199,8 @@ export function EksamenK23K6() {
           <p>Med 64 bit adresser blir en flat tabell omtrent <strong>16 PB</strong> (2⁵⁴ byte). Løsningen er hierarkiske sidetabeller, der tabellen deles i nivåer. Ulempen er at hver oversettelse må gå flere oppslag, en «page walk».</p>
         </>
       }
-      merk={<p className="t4160-f11-merk">Sensorveiledningen har «sommerbonus» på del b. Løsningsforslaget foreslår hierarkiske sidetabeller, slik lærebokens kapittel 5.7 beskriver.</p>}
+      kildenote={<>Del a og del b følger løsningsforslaget. Trinnene i utregningen er skrevet ut her.</>}
+      merk={<p className="t4160-f11-merk">Del b er merket «sommerbonus» i oppgaven, og gir 3 poeng.</p>}
     />
   );
 }
@@ -206,7 +210,7 @@ export function EksamenK23K6() {
 export function EksamenK23D1j() {
   return (
     <Eksamenskort
-      kilde="23D oppgave 1j · Sidetabell"
+      kilde="23D · Sidetabell"
       oppgave={<p>Sidestørrelsen er 4096 byte i et 32 bit adresserom, og systemet er byte-adressert. Hvor stor er sidetabellen?</p>}
       gitt={["Sidestørrelse: 4096 byte", "Adresser: 32 bit, byte-adressert"]}
       kunne={["Offset og antall VPN-bit", "Antall rader i sidetabellen"]}
@@ -222,7 +226,8 @@ export function EksamenK23D1j() {
         </LosningSteg>
       }
       svar={<p>Sidetabellen har 2²⁰ = 1 048 576 rader. Svar i byte er også godtatt, men da må du begrunne hvilke bit som er med i hver rad.</p>}
-      merk={<p className="t4160-f11-merk">Sensorveiledningen sier at det er mulig å svare i både rader og byte. Den forklarer også at byte-svaret krever en utregning av radinnholdet.</p>}
+      kildenote={<>Løsningen følger sensorveiledningen: 2²⁰ linjer.</>}
+      merk={<p className="t4160-f11-merk">Sensorveiledningen sier at det er mulig å svare i både rader og byte. Byte-svaret krever en utregning av radinnholdet.</p>}
     />
   );
 }
@@ -246,6 +251,7 @@ export function EksamenD24() {
           </Steg>
         </LosningSteg>
       }
+      kildenote={<>Hovedpunktene følger løsningsforslaget: isolasjon, oversettelse nær prosessoren, og TLB. Forklaringen om at sidetabellen ligger i minnet, og at oversettelsen derfor må hurtigbufferes, er vår egen. Læreboken sier det på side 588.</>}
       svar={<p>Virtuelt minne skiller programmets adresser fra de fysiske adressene. En fordel er at programmer kan isoleres fra hverandre. Oversettelsen går raskt fordi en TLB lagrer adresseoversettelsene.</p>}
     />
   );
@@ -270,6 +276,7 @@ export function EksamenD25TLB() {
           </Steg>
         </LosningSteg>
       }
+      kildenote={<>Følger løsningsforslaget, også tallet «mange titalls klokkesykler».</>}
       svar={<p>En TLB lagrer oversettelser fra virtuelle til fysiske adresser nær prosessoren. Dermed slipper vi å lese sidetabellen i minnet ved hver minneaksess, og det gjør systemet raskt.</p>}
     />
   );
