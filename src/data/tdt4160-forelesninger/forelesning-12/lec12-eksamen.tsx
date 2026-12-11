@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
-import { Eksamenskort, LosningSteg, Steg } from "../shared/eksamenskort";
+import { LosningSteg, Steg } from "../shared/eksamenskort";
+import { Oppgavekort } from "../shared/oppgavekort";
 import { f12Stil, type F12Rolle } from "./lec12-farger";
 import { FigurAkseleratorOppsett } from "./lec12-visuelt";
 import { cpiEnkeltkjerne, grenseFlerkjerne } from "./lec12-logikk";
@@ -7,6 +8,42 @@ import { cpiEnkeltkjerne, grenseFlerkjerne } from "./lec12-logikk";
 // Eksamenskortene i forelesning 12. Oppgavene er omskrevet med egne ord, og tallene er kontrollert mot kildene.
 // Hvert kort sier om løsningen følger sensorveiledningen eller løsningsforslaget, og der det finnes et avvik står det i kildenoten.
 
+
+// Eksamenskortet i forelesning 12 er sammenleggbart og lukket som standard, slik Oppgavekort er i resten av TDT4160.
+// Kilden splittes på « · », så koden står først og tittelen etter. Poeng, gitte opplysninger og ting studenten ikke trenger
+// står i oppgaveteksten.
+function Eksamenskort({ kilde, del, oppgave, gitt = [], kunne = [], ikkeNodvendig = [], finne, merk, kildenote, losning, svar }: {
+  kilde: string;
+  del?: string;
+  oppgave: ReactNode;
+  gitt?: string[];
+  kunne?: string[];
+  ikkeNodvendig?: string[];
+  finne?: ReactNode;
+  merk?: ReactNode;
+  kildenote?: ReactNode;
+  losning: ReactNode;
+  svar: ReactNode;
+}) {
+  const [kode, tittel] = kilde.split(" · ");
+  return (
+    <Oppgavekort
+      kilde={tittel ? kode : "Eksamen"}
+      tittel={tittel ?? kode}
+      oppgave={<>
+        {oppgave}
+        {del && <p><strong>Poeng:</strong> {del}</p>}
+        {gitt.length > 0 && <p><strong>Gitt:</strong> {gitt.join(" · ")}</p>}
+        {finne && <div><strong>Finn:</strong> {finne}</div>}
+        {ikkeNodvendig.length > 0 && <p><strong>Trenger du ikke:</strong> {ikkeNodvendig.join(" · ")}</p>}
+        {merk}
+      </>}
+      kunne={kunne}
+      losning={<>{kildenote && <p className="t4160-f12-merk">{kildenote}</p>}{losning}</>}
+      svar={svar}
+    />
+  );
+}
 
 // Mellomverdi med F12-rolle. Samme farger som i figurene, og samme tekstfarge som brikkene i resten av forelesningen.
 function Tall({ rolle, children }: { rolle: F12Rolle; children: ReactNode }) {
