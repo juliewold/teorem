@@ -1,4 +1,6 @@
-import { Eksamenskort, LosningSteg, Steg as LosningSteglinje, Tall } from "../shared/eksamenskort";
+import { type ReactNode } from "react";
+import { LosningSteg, Steg as LosningSteglinje, Tall } from "../shared/eksamenskort";
+import { Oppgavekort } from "../shared/oppgavekort";
 import { Svar } from "../shared/innhold";
 import { INAKTIV_STIL, ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
 import { K22_STEG_PS, PROGRAM, STEG, farerFra, klokkeperiode, samlebandSykler, stegVed, verdierIRegister, type Avhengighet, type Instr, type Signal, type Steg } from "./lec7-logikk";
@@ -6,7 +8,40 @@ import { StegBrikke } from "./lec7-visuelt";
 import { FigurKomplettDatasti } from "./lec7-datasti";
 import { STEG_ROLLE } from "./lec7-oppsett";
 
-// Eksamenskortene i forelesning 7. Oppgavetekstene er parafraser, og kortene merkes som det i Eksamenskort.
+// Eksamensoppgavene i forelesning 7. Oppgavetekstene er parafraser, og kortene merkes som det i Oppgavekort.
+// Hver oppgave er et sammenleggbart oppgavekort, lukket som standard, slik som i forelesning 1–6.
+
+// Felles oppsett for oppgavene: oppgaven, det som er gitt og hva du må kunne står øverst i kortet.
+function Eksamen({ kilde, tittel, oppgave, gitt = [], kunne = [], ikkeNodvendig = [], finne, referanse = [], losning, svar, merk }: {
+  kilde: string;
+  tittel: string;
+  oppgave: ReactNode;
+  gitt?: string[];
+  kunne?: string[];
+  ikkeNodvendig?: string[];
+  finne?: ReactNode;
+  referanse?: { hva: string; sted: string }[];
+  losning: ReactNode;
+  svar: ReactNode;
+  merk?: ReactNode;
+}) {
+  return (
+    <Oppgavekort
+      kilde={kilde}
+      tittel={tittel}
+      kunne={kunne}
+      oppgave={<>
+        {oppgave}
+        {finne && <p className="t4160-merk"><strong>Finn:</strong> {finne}</p>}
+        {gitt.length > 0 && <p className="t4160-merk">Gitt: {gitt.join(" · ")}.</p>}
+        {ikkeNodvendig.length > 0 && <p className="t4160-merk">Ikke nødvendig: {ikkeNodvendig.join(" · ")}.</p>}
+        {referanse.length > 0 && <p className="t4160-merk">Slå opp: {referanse.map(r => `${r.hva} (${r.sted})`).join(" · ")}.</p>}
+      </>}
+      losning={losning}
+      svar={<>{svar}{merk}</>}
+    />
+  );
+}
 // Alle tall er kontrollert mot eksamensfasiten (D25, K22, 23D og K24) og mot utregningen i lec7-logikk.ts.
 
 // Verdiene til signalene i et register, som brikker med samme farge som i kontrollordet.
@@ -82,8 +117,9 @@ export function EksamenD25Kontroll() {
   const exMem = verdierIRegister("lw", "EX/MEM");
   const memWb = verdierIRegister("sw", "MEM/WB");
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="D25 6.1 · Kontrollsignaler"
+      tittel="Kontrollsignalene i én klokkesyklus"
       oppgave={
         <>
           <p>Figuren viser en bestemt klokkesyklus i utføringen av et program på en samlebåndsprosessor. Instruksjonene er I1 <code>sw x1, 0(x2)</code>, I2 <code>lw x1, 4(x2)</code>, I3 <code>addi x3, x2, 4</code> og I4 <code>beq x4, x5, merkelapp</code>.</p>
@@ -125,8 +161,9 @@ export function EksamenD25Kontroll() {
 
 export function EksamenD25Forklaring() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="D25 6.2 · Forklaring av kontrollsignalene"
+      tittel="Hva kontrollsignalene gjør"
       oppgave={<p>Forklar hvordan kontrollsignalene sørger for at programmet i 6.1 utføres riktig. Forklaringen skal dekke alle kontrollsignaler unntatt ALUOp for I1, I2 og I3.</p>}
       kunne={["hvilke signaler hver instruksjonstype setter i sitt steg", "at signalene følger instruksjonen og brukes når den kommer til steget"]}
       finne={<p>Hva hvert signal gjør for I1, I2 og I3 i denne klokkesyklusen.</p>}
@@ -158,8 +195,9 @@ export function EksamenD25Forklaring() {
 export function EksamenK22Klokke() {
   const klokke = klokkeperiode(K22_STEG_PS);
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="August 2022, oppgave 1 · Klokkeperiode"
+      tittel="Klokkeperioden for fem steg"
       oppgave={<p>En 5-stegs samlebåndsmaskin har disse stegtidene: henting 305 ps, dekoding 275 ps, utføring 280 ps, minneaksess 305 ps og tilbakeskriving 250 ps. Hva er klokkeperioden for hele datastien? Oppgaven gir 3 poeng.</p>}
       gitt={["tiden for hvert av de fem stegene i ps"]}
       kunne={["at klokkeperioden er det tregeste steget, og ikke summen av stegene"]}
@@ -184,8 +222,9 @@ export function EksamenK22Klokke() {
 
 export function EksamenD23Avhengigheter() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="Desember 2023, oppgave 4a · Avhengigheter"
+      tittel="Avhengigheter i en sekvens"
       oppgave={
         <>
           <p>Sekvensen under kjøres på en 5-stegs samlebåndsprosessor:</p>
@@ -232,8 +271,9 @@ export function EksamenD23Avhengigheter() {
 
 export function EksamenK24Avhengigheter() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="Kontinuasjonseksamen 2024, oppgave 3.2 · Avhengigheter"
+      tittel="Avhengigheter over flere instruksjoner"
       oppgave={
         <>
           <p>Programmet har fem instruksjoner: I1 <code>addi t1, zero, 8</code>, I2 <code>addi t2, t1, 2</code>, I3 <code>addi t3, zero, 5</code>, I4 <code>addi t4, t3, 5</code> og I5 <code>add t5, t2, t4</code>.</p>
