@@ -36,6 +36,7 @@ export function Tema41() {
       <KomponentKobling />
       <h3>Multipleksere: valg av signalvei</h3>
       <p>En multiplekser sender én av to innganger videre. Velgesignalet avgjør hvilken. Tre multipleksere velger signalveien i datastien.</p>
+      <p className="t4160-merk">Det finnes ingen RegDst-multiplekser her, slik det finnes i MIPS. I RISC-V står rd alltid på bit 11–7 i formatene som skriver til registerfila, så registerfila får alltid rd fra instruksjonen.</p>
       <Figur tekst="ALUSrc velger om ALU-en får rs2 eller imm. MemtoReg velger hva som skrives til registerfila. PCSrc velger neste PC.">
         <FigurMultipleksere />
       </Figur>

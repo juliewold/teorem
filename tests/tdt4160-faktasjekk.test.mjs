@@ -178,3 +178,30 @@ test("F3 T2.1: koderen gir de samme maskinkodeverdiene som eksamensoppgavene (K2
   ];
   for (const [linje, hex] of forventet) assert.equal(koding(linje).hex, hex, `feil maskinkode for ${linje}`);
 });
+
+// ---- Forelesning 4: enkeltsykelprosessor og kontrollsignaler (T3.1) ----
+
+test("F4 T3.1: kontrollordet for R, lw, sw og beq er som i læreboken (figur 4.22)", async () => {
+  const ts = (await import("typescript")).default;
+  const js = ts.transpileModule(await les("forelesning-04/datasti.ts"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const { KONTROLLORD } = await import(new URL(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`).href);
+  assert.deepEqual(KONTROLLORD.R, { Branch: 0, MemRead: 0, MemtoReg: 0, ALUOp: "10", MemWrite: 0, ALUSrc: 0, RegWrite: 1 });
+  assert.deepEqual(KONTROLLORD.lw, { Branch: 0, MemRead: 1, MemtoReg: 1, ALUOp: "00", MemWrite: 0, ALUSrc: 1, RegWrite: 1 });
+  assert.deepEqual(KONTROLLORD.sw, { Branch: 0, MemRead: 0, MemtoReg: "X", ALUOp: "00", MemWrite: 1, ALUSrc: 1, RegWrite: 0 });
+  assert.deepEqual(KONTROLLORD.beq, { Branch: 1, MemRead: 0, MemtoReg: "X", ALUOp: "01", MemWrite: 0, ALUSrc: 0, RegWrite: 0 });
+});
+
+test("F4 T3.1: ALU control gir add, sub, AND og OR med koden fra læreboken", async () => {
+  const ts = (await import("typescript")).default;
+  const js = ts.transpileModule(await les("forelesning-04/datasti.ts"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const { aluKontroll } = await import(new URL(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`).href);
+  assert.equal(aluKontroll("10", 0b0000000, 0b000).kode, "0010");   // add
+  assert.equal(aluKontroll("10", 0b0100000, 0b000).kode, "0110");   // sub, RISC-V-standarden
+  assert.equal(aluKontroll("10", 0b0000000, 0b111).kode, "0000");   // and
+  assert.equal(aluKontroll("10", 0b0000000, 0b110).kode, "0001");   // or
+});
+
+test("F4 T3.1: teksten forklarer at det ikke finnes RegDst i RISC-V", async () => {
+  const kilde = await les("forelesning-04/lec4.tsx");
+  assert.ok(kilde.includes("Det finnes ingen RegDst-multiplekser her"), "RegDst-forklaringen mangler");
+});
