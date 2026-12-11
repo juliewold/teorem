@@ -27,7 +27,7 @@ export function FigurRoofline() {
       {[0, 2, 4, 6, 8].map(v => <text key={v} x={px(v)} y={y0 + 18} textAnchor="middle" style={SVAK}>{v}</text>)}
       {[0, 20, 40, 60, 80, 100].map(v => <text key={v} x={x0 - 8} y={py(v) + 4} textAnchor="end" style={SVAK}>{v}</text>)}
       <text x={x0 + 240} y={y0 + 38} textAnchor="middle" style={TEKST}>Operasjonsintensitet (FLOP per byte)</text>
-      <text x={18} y={py(55)} transform={`rotate(-90 18 ${py(55)})`} textAnchor="middle" style={TEKST}>GFLOP/s</text>
+      <text x={30} y={py(55)} transform={`rotate(-90 30 ${py(55)})`} textAnchor="middle" style={TEKST}>GFLOP/s</text>
 
       {/* Taket: toppytelsen. Skrå del: båndbredde × operasjonsintensitet. */}
       <polyline points={`${px(0)},${py(0)} ${px(5)},${py(100)} ${px(8)},${py(100)}`} fill="none" stroke={farge("rd")} strokeWidth={3} />
@@ -43,7 +43,7 @@ export function FigurRoofline() {
       {/* Eksempelet: OI = 2 gir 40 GFLOP/s, og programmet er minnebundet. */}
       <line x1={px(eksempelOi)} y1={py(eksempelYtelse)} x2={px(eksempelOi)} y2={y0} stroke={farge("imm")} strokeDasharray="3 3" />
       <circle cx={px(eksempelOi)} cy={py(eksempelYtelse)} r={6} fill={farge("imm")} />
-      <text x={px(eksempelOi) + 10} y={py(eksempelYtelse) - 8} style={{ ...TEKST, fill: farge("imm") }}>OI = 2: 40 GFLOP/s</text>
+      <text x={px(eksempelOi) + 12} y={py(eksempelYtelse) + 22} style={{ ...TEKST, fill: farge("imm") }}>OI = 2: 40 GFLOP/s</text>
     </svg>
   );
 }
@@ -179,7 +179,8 @@ export function FigurSramDram() {
       <text x={170} y={120} textAnchor="middle" style={{ ...SVAK, fill: rolleStil("rd").tekst }}>(4 transistorer)</text>
       <rect x={70} y={160} width={200} height={40} rx={8} fill={rolleStil("minne").bg} stroke={rolleStil("minne").c} />
       <text x={170} y={185} textAnchor="middle" style={{ ...TEKST, fill: rolleStil("minne").tekst }}>2 tilgangstransistorer (ordlinje)</text>
-      <text x={170} y={226} textAnchor="middle" style={SVAK}>Holder verdien så lenge det er strøm. Raskt, men dyrt per bit.</text>
+      <text x={170} y={218} textAnchor="middle" style={SVAK}>Holder verdien så lenge det er strøm.</text>
+      <text x={170} y={234} textAnchor="middle" style={SVAK}>Raskt, men dyrt per bit.</text>
 
       <rect x={360} y={20} width={300} height={220} rx={10} fill="none" stroke="var(--line)" />
       <text x={510} y={46} textAnchor="middle" style={{ ...TEKST, fontWeight: 700 }}>DRAM-celle</text>
@@ -187,8 +188,9 @@ export function FigurSramDram() {
       <text x={510} y={100} textAnchor="middle" style={{ ...TEKST, fill: rolleStil("minne").tekst }}>1 transistor</text>
       <text x={510} y={120} textAnchor="middle" style={{ ...SVAK, fill: rolleStil("minne").tekst }}>(styrt av ordlinjen)</text>
       <rect x={410} y={160} width={200} height={40} rx={8} fill={rolleStil("rd").bg} stroke={rolleStil("rd").c} />
-      <text x={510} y={185} textAnchor="middle" style={{ ...TEKST, fill: rolleStil("rd").tekst }}>1 kondensator (ladning = 0 eller 1)</text>
-      <text x={510} y={226} textAnchor="middle" style={SVAK}>Billig og tett, men tregere. Ladningen lekker, så cellen må friskes opp.</text>
+      <text x={510} y={185} textAnchor="middle" style={{ ...TEKST, fill: rolleStil("rd").tekst }}>1 kondensator</text>
+      <text x={510} y={218} textAnchor="middle" style={SVAK}>Billig og tett, men tregere.</text>
+      <text x={510} y={234} textAnchor="middle" style={SVAK}>Ladningen lekker, så cellen må friskes opp.</text>
     </svg>
   );
 }

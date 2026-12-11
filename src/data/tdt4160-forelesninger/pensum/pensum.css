@@ -117,7 +117,11 @@
 .fl-root .pens-kunnskap ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
 .fl-root .pens-kunnskap li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.45; }
 .fl-root .pens-kunnskap .t4160-kt { margin-top: 2px; }
-.fl-root .pens-porter { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.fl-root .pens-porter { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 8px; }
+.fl-root .pens-porter > * { min-width: 0; max-width: 100%; }
+.fl-root .pens-porter svg { max-width: 100%; height: auto; }
+/* Etiketter som ligger et lite stykke utenfor figurens viewBox (for eksempel en akseetikett nederst) skal vises, ikke kuttes. */
+.fl-root .pens-figurer svg, .fl-root .pens-figur-boks svg { overflow: visible; }
 .fl-root .pens-referanse .pens-ingress { line-height: 1.5; }
 .fl-root .pens-ref-tabell td, .fl-root .pens-ref-tabell th { vertical-align: top; }
 .fl-root .pens-eks { padding: 10px 12px 12px; }
