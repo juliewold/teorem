@@ -2,6 +2,8 @@ import { type ReactNode } from "react";
 import { FL_BASE } from "../routes";
 import { ProvSelv } from "../shared/provselv";
 import { FigurKontrollord } from "../forelesning-04/lec4-visuelt";
+import { KONTROLLORD, type Kontrollord } from "../forelesning-04/datasti";
+import { FigurKontrollord as FigurSamlebandKontroll } from "../forelesning-07/lec7-visuelt";
 import { SimDivisjon, SimMultiplikasjon } from "../forelesning-05/lec5-sim";
 import { FigurMultiplikasjonsmaskin } from "../forelesning-05/lec5-visuelt";
 import { SimAdresse, SimAssosiativ, SimDirekte, SimLRU } from "../forelesning-10/lec10-sim";
@@ -87,7 +89,7 @@ export function Tema131() {
       />
 
       <Se>
-        adresseformat og AMAT i <Lenke f="f10" t={1}>tema 10.1</Lenke> til <Lenke f="f10" t={6}>tema 10.6</Lenke>.
+        adresseformat og AMAT i <Lenke f="f10" t={2}>tema 10.2</Lenke> til <Lenke f="f10" t={6}>tema 10.6</Lenke>.
       </Se>
     </div>
   );
@@ -126,6 +128,23 @@ export function Tema132() {
         Negative tall lagres i totalkomplement, og da gjelder de samme reglene for addisjon og subtraksjon. Divisjon med 0 er ikke lovlig.
         Maskinvaren må da gi et unntak i stedet for å regne videre.
       </p>
+
+      <details className="t4160-f13-utvid">
+        <summary>Utvidelse: raskere multiplikasjon med addertre</summary>
+        <p>
+          Skift og addisjon kan gjøres i parallell, og da trenger ikke ALU-en å være like bred. Den raskeste varianten legger alle delproduktene
+          sammen i et tre av adderere. F13 sier at multiplikasjon da tar typisk ca. 3 klokkesykler i høyytelsesprosessorer.
+        </p>
+        <p>
+          En carry-save-adder tar tre innganger og gir to utganger, en sum og et bærtall. Bærtallene spres først helt til slutt, med én vanlig adder.
+          Læreboken beskriver dette i appendiks A.14. T3.3 krever at du kan beskrive hvordan multiplikasjon implementeres i maskinvare. Carry-save-delen
+          står ikke i pensumlisten for T3.3, så den er utvidelse.
+        </p>
+        <p>
+          Fortegn håndteres ved å huske fortegnene og korrigere etterpå. ++ og -- gir +, og +- og -+ gir -. Ingen eksamensoppgave i 2021–2026-settene
+          bruker addertre.
+        </p>
+      </details>
 
       <h3>Eksamensoppgave</h3>
       <EksamenD25Multiplikasjon />
@@ -285,6 +304,48 @@ export function Tema134() {
 
 // ---- Tema 13.5: datasti og kontrollenhet ----
 
+// Signalene for add og sw. Verdiene leses fra KONTROLLORD i F4 (datasti.ts), og er ikke skrevet inn på nytt her.
+const SIGNALER_ADD_SW: Array<{ signal: keyof Kontrollord; hvorfor: string }> = [
+  { signal: "Branch", hvorfor: "Ingen av dem hopper. Neste instruksjon er PC + 4." },
+  { signal: "MemRead", hvorfor: "add leser ikke minne. sw skriver til minnet og leser ikke fra det." },
+  { signal: "MemtoReg", hvorfor: "add skriver ALU-resultatet til et register. sw skriver ingen register, så verdien brukes ikke." },
+  { signal: "ALUOp", hvorfor: "add trenger funct3 og funct7 for å velge operasjon. sw skal bare legge sammen basisadressen og offsetet." },
+  { signal: "MemWrite", hvorfor: "sw skriver verdien i rs2 til minnet. add skriver ikke til minnet." },
+  { signal: "ALUSrc", hvorfor: "add sender rs2 inn i ALU-en. sw sender offsetet fra instruksjonen inn i ALU-en." },
+  { signal: "RegWrite", hvorfor: "add skriver resultatet til rd. sw skriver ingen register." },
+];
+
+export function KontrollAddSw() {
+  const add = KONTROLLORD.R;
+  const sw = KONTROLLORD.sw;
+  const vis = (v: unknown) => (v === "X" ? "X (ikke brukt)" : String(v));
+  return (
+    <div className="t4160-f13-tabell-wrap">
+      <table className="t4160-f13-tabell">
+        <caption>Kontrollsignalene for add og sw i enkeltsykelprosessoren (fra F4)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Signal</th>
+            <th scope="col">add</th>
+            <th scope="col">sw</th>
+            <th scope="col">Hvorfor</th>
+          </tr>
+        </thead>
+        <tbody>
+          {SIGNALER_ADD_SW.map(({ signal, hvorfor }) => (
+            <tr key={signal}>
+              <th scope="row">{signal}</th>
+              <td>{vis(add[signal])}</td>
+              <td>{vis(sw[signal])}</td>
+              <td>{hvorfor}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function Tema135() {
   return (
     <div className="t4160-tema t4160-visuell">
@@ -304,11 +365,20 @@ export function Tema135() {
       </p>
       <FigurKontrollord />
 
-      <h3>Signalene for en lagringsinstruksjon</h3>
+      <h3>add og sw: samme datasti, ulike signaler</h3>
       <p>
-        For <code>sw</code> skal verdien skrives til minnet. Derfor er <code>MemWrite</code> = 1, og <code>RegWrite</code> = 0. Adressen beregnes av ALU-en,
-        så <code>ALUSrc</code> = 1 for å bruke et immediate.
+        add og sw bruker begge ALU-en, men til ulike ting. add skal skrive et resultat til et register. sw skal skrive en verdi til minnet.
+        Tabellen viser signalene for hver av dem, med en forklaring på hvorfor de har den verdien.
       </p>
+      <KontrollAddSw />
+
+      <h3>Samme signaler i samlebåndsprosessoren</h3>
+      <p>
+        I samlebåndet lages kontrollordet i ID og sendes videre i samlebåndsregistrene. Figurene viser hvilke signaler som er aktive i hvert register,
+        først for add (R-type) og deretter for sw.
+      </p>
+      <FigurSamlebandKontroll type="R" />
+      <FigurSamlebandKontroll type="sw" />
 
       <h3>Eksamensoppgave</h3>
       <EksamenD25Kontroll />
@@ -316,10 +386,15 @@ export function Tema135() {
       <ProvSelv
         sporsmal={
           <>
-            <Egen /> Hvilke av signalene <code>RegWrite</code>, <code>MemWrite</code> og <code>ALUSrc</code> er 1 for <code>sw</code>?
+            <Egen /> Hvilke to signaler skiller add fra sw mest, og hva er verdiene for hver av dem?
           </>
         }
-        svar={<p><strong>Bare MemWrite og ALUSrc er 1.</strong> RegWrite er 0, fordi sw ikke skriver til et register.</p>}
+        svar={
+          <p>
+            <strong>RegWrite:</strong> 1 for add, 0 for sw. <strong>MemWrite:</strong> 0 for add, 1 for sw. Disse to bestemmer om et register eller minnet
+            skrives, så de skiller instruksjonene mest.
+          </p>
+        }
       />
 
       <Se>
@@ -353,6 +428,7 @@ export function Tema136() {
       <h3>Load-use og stans</h3>
       <p>
         Verdien fra <code>lw</code> finnes først i MEM. En instruksjon som bruker den i neste sykel må vente én sykel, selv med videresending.
+        Dette kalles bruk-etter-les-farer («load-use»). Videresending hjelper bare når verdien er produsert når den trengs.
       </p>
       <SimLoadUse />
 
@@ -366,6 +442,10 @@ export function Tema136() {
       <p>
         Ved et unntak lagres adressen til instruksjonen i SEPC og årsaken i SCAUSE. Instruksjoner før den avbrutte fullføres, og de etter tømmes.
         Figuren viser forløpet.
+      </p>
+      <p>
+        Ekstra maskinvare for unntak er registrene SEPC og SCAUSE, en forhåndsdefinert adresse som kontrollen overføres til, og tømming
+        (flush) av instruksjonene i samlebåndet som ikke skal fullføres.
       </p>
       <p>
         Et alternativ til å lese årsaken fra SCAUSE er vektoriserte unntak. Da hopper prosessoren til en egen adresse for hver type unntak, og
@@ -422,6 +502,7 @@ export function Tema137() {
       <p>
         Issue-steget er delt i Dispatch og en Issue buffer per funksjonell enhet. En instruksjon forlater Issue buffer når den har dataene den
         trenger, og det kalles dynamisk issue. ROB holder styr på rekkefølgen, og instruksjonene fullføres i rekkefølge.
+        Ekstra maskinvare for presise unntak er altså ROB-en, som bare fullfører eldre instruksjoner, og som forkaster instruksjonene etter unntaket.
       </p>
       <SimUnntak />
 
@@ -449,13 +530,23 @@ export function Tema137() {
 // ---- Oversikt ----
 
 const TRINN = [
-  "Ta tema 13.1 om hurtigbufferen, og regn AMAT selv",
-  "Gå gjennom ALU-en og multiplikasjonen i tema 13.2",
-  "Se hvordan virtuelt minne og TLB henger sammen i tema 13.3",
-  "Sammenlign prosessortypene i tema 13.4 med kjøretidsformelen",
-  "Sjekk kontrollsignalene i tema 13.5",
-  "Følg farene og stansene på samlebåndet i tema 13.6",
-  "Avslutt med avhengigheter, renaming og ROB i tema 13.7",
+  "Ta tema 13.1 om hurtigbufferen, og regn AMAT selv (G1)",
+  "Se hvordan virtuelt minne og TLB oversetter adresser i tema 13.2 (G2)",
+  "Gå gjennom ALU-en og multiplikasjonen i tema 13.3 (G3)",
+  "Sammenlign prosessortypene i tema 13.4 med kjøretidsformelen (G4)",
+  "Sjekk kontrollsignalene for add og sw i tema 13.5 (G5)",
+  "Følg farene og stansene på samlebåndet i tema 13.6 (G6)",
+  "Avslutt med avhengigheter, renaming og ROB i tema 13.7 (G7)",
+];
+
+const MA_KUNNE_UTEN_KORT = [
+  "G1: AMAT = treffrate · treffsyklus + bomrate · bomkostnad, og adressedelingen i offset, indeks og tag.",
+  "G2: sideoffset og virtuelt sidenummer, hva TLB-en gjør, og at en sidefeil er et unntak.",
+  "G3: multiplikasjon med skift og addisjon, divisjon med subtraksjon, og at divisjon med 0 gir et avbrudd.",
+  "G4: kjøretid = instruksjoner · CPI · sykeltid, og hvilken prosessortype som har høy CPI og lav sykeltid.",
+  "G5: kontrollsignalene for add og sw, med RegWrite og MemWrite som de viktigste forskjellene.",
+  "G6: load-use-stansen på én sykel, videresending, tømming etter gren, og SEPC, SCAUSE og flush for unntak.",
+  "G7: RAW, WAR og WAW, og at renaming fjerner WAR og WAW. ROB gir presise unntak.",
 ];
 
 export function OversiktF13() {
@@ -473,13 +564,23 @@ export function OversiktF13() {
 
       <h3>Læringsmål</h3>
       <p>
-        Læringsutbyttedokumentet for 2026 har ingen egne mål for F13. Temaene følger ønskene for repetisjon, G1 til G7.
+        Læringsutbyttedokumentet for 2026 har ingen egne mål for F13. Temaene følger ønskene for repetisjon, G1 til G7, i samme rekkefølge
+        som i ønskelisten.
       </p>
+
+      <h3>Må kunne uten referansekortet</h3>
+      <p>
+        Referansekortet har instruksjonsformatene, registernavnene og bitposisjonene. Det har ikke AMAT, kontrollordet, SEPC, SCAUSE eller
+        fareregler, så dette må du kunne selv:
+      </p>
+      <ul className="t4160-f13-liste">
+        {MA_KUNNE_UTEN_KORT.map(t => <li key={t}>{t}</li>)}
+      </ul>
 
       <h3>Forenklinger og avgrensninger</h3>
       <ul className="t4160-f13-liste">
         <li>Ytelse, RISC-V-instruksjoner, binære tall, kombinatorikk og flyttall er ikke med her. De står i sine egne forelesninger.</li>
-        <li>Raskere multiplikasjon med addertre (G2) står ikke i F13-lysarkene eller i F5, og er derfor ikke med.</li>
+        <li>Addertre er med som utvidelse i tema 13.3, fordi lysarkene 24–25 og T3.3 nevner det. Carry-save-detaljene står i læreboken, utenfor T3.3.</li>
         <li>Ingen av eksamensoppgavene fra 2021 til 2026 som er gått gjennom, handler om unntak. Tema 13.6 viser SEPC og SCAUSE, men har ingen oppgave.</li>
         <li>Referansekortet har ikke SEPC og SCAUSE, så de må læres utenat.</li>
         <li>Eksamenskortene er de samme komponentene som i forelesningene der stoffet læres. Samme oppgave har derfor samme løsning og samme kilde.</li>
