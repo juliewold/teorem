@@ -265,7 +265,21 @@
 
 
 /* ---- Forelesning 4: datastien, komponentkort og kontrolltabeller ---- */
-.fl-root .t4160-datasti { display: flex; flex-direction: column; gap: 12px; }
+.fl-root .t4160-datasti.t4160-sim { display: flex; flex-direction: column; gap: 12px; container-type: inline-size; overflow: visible; }
+.fl-root .t4160-datasti-hoved { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.fl-root .t4160-datasti-venstre { display: grid; gap: 8px; min-width: 0; }
+.fl-root .t4160-datasti-hoyre { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.fl-root .t4160-datasti-trinn { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; list-style: none; margin: 0; padding: 0; }
+.fl-root .t4160-datasti-trinn-knapp { width: 100%; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 4px 2px; font: inherit; font-size: 0.82rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); cursor: pointer; }
+.fl-root .t4160-datasti-trinn-knapp.is-ferdig { color: var(--fg); }
+.fl-root .t4160-datasti-trinn-knapp.is-aktiv { border-color: var(--accent, #7c3aed); box-shadow: inset 0 0 0 1px var(--accent, #7c3aed); color: var(--fg); font-weight: 700; }
+.fl-root .t4160-datasti-trinn-nr { display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; border: 1px solid currentColor; border-radius: 50%; font-size: 0.72rem; }
+.fl-root .t4160-datasti-steg p { margin: 0; line-height: 1.5; }
+.fl-root .t4160-datasti-seksjon > summary { font-weight: 600; }
+@container (min-width: 1000px) {
+  .fl-root .t4160-datasti-hoved { grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); gap: 16px; }
+  .fl-root .t4160-datasti-venstre { position: sticky; top: 176px; }
+}
 .fl-root .t4160-datasti-velg { display: flex; flex-wrap: wrap; gap: 6px; }
 .fl-root .t4160-datasti-kontroll { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .fl-root .t4160-datasti-steg-nr { font-weight: 700; color: var(--fg); }
@@ -274,7 +288,7 @@
 .fl-root .t4160-knapp:disabled { opacity: 0.45; cursor: default; }
 .fl-root .t4160-knapp.is-aktiv { border-color: var(--accent, #7c3aed); box-shadow: inset 0 0 0 1px var(--accent, #7c3aed); }
 .fl-root .t4160-datasti-figur { overflow-x: auto; }
-.fl-root .t4160-datasti-svg { width: 100%; min-width: 640px; height: auto; display: block; }
+.fl-root .t4160-datasti-svg { width: 100%; min-width: 0; height: auto; display: block; }
 .fl-root .t4160-knapp-etikett { color: var(--muted); font-size: 0.85rem; }
 .fl-root .t4160-datasti-svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
 .fl-root .t4160-datasti-svg text.t4160-kodetekst { font-family: ui-monospace, monospace; }
