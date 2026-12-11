@@ -82,3 +82,33 @@ test("F1 øvinger: øvingsopplegget følger semesterplanen (én øving i uke 36�
   assert.ok(kilde.includes("én øving hver uke fra uke 36 til og med uke 46"), "feil beskrivelse av øvingsuker");
   assert.ok(!kilde.includes("Det er én øving i uke 36–46"), "gammel, upresis formulering finnes fortsatt");
 });
+
+// ---- Forelesning 2 ----
+
+test("F2 T1.3: dynamisk effekt er P ∝ ½·C·V²·f, slik lysark 17 viser", async () => {
+  const kilde = await les("forelesning-02/lec2.tsx");
+  assert.ok(kilde.includes("P ∝ ½ · C · V² · f"), "mangler effektformelen");
+  assert.ok(kilde.includes("dobbel spenning gir fire ganger så mye effekt"), "mangler konsekvensen av V²");
+});
+
+test("F2 T1.3: valg mellom kjøretid og gjennomstrømning er forklart", async () => {
+  const kilde = await les("forelesning-02/lec2.tsx");
+  assert.ok(kilde.includes("Velg metrikk etter oppgaven"), "mangler veiledning for valg av metrikk");
+});
+
+test("F2 T2.2: fortegnsutvidelse er begrunnet, og overflytregelen er med", async () => {
+  const kilde = await les("forelesning-02/lec2.tsx");
+  assert.ok(kilde.includes("Fortegnsbiten har vekt −2"), "mangler begrunnelsen for fortegnsutvidelse");
+  assert.ok(kilde.includes("oppstår overflyt når resultatet får motsatt fortegn"), "mangler overflytregelen");
+});
+
+test("F2 T2.1: oversettelse fra assembly tilbake til uttrykk er med", async () => {
+  const kilde = await les("forelesning-02/lec2.tsx");
+  assert.ok(kilde.includes("Oversett tilbake til et uttrykk"), "mangler motsatt retning av oversettelsen");
+});
+
+test("F2 K26 1.2: kortet viser oppgave 1.2 og 1.3, med maskinkode og assembly", async () => {
+  const kilde = await les("forelesning-02/lec2.tsx");
+  assert.ok(kilde.includes('kilde="K26 oppgave 1.2 og 1.3: 0xFF6A0293"'), "feil oppgavenummer på kortet");
+  assert.ok(kilde.includes("Angi feltene i binær, og skriv instruksjonen i assembly"), "spørsmålet samsvarer ikke med oppgaven");
+});
