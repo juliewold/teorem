@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { INAKTIV_STIL, ROLLE_FOR } from "../shared/farger";
-import { FeltBits, FeltBits8, FeltRad, FigurDatasti, FigurTallinje, FigurTilstander, Merke, MellomRad } from "./lec6-visuelt";
+import { FeltBits, FeltBits8, FeltRad, FigurTallinje, Merke, MellomRad } from "./lec6-visuelt";
 import {
-  DOUBLE, FORLOP, SINGLE, SPOR, SYKEL_BEGRUNNELSE, TILSTANDER, TOY_MAKS, addisjonSteg, bitsFraFelt,
+  DOUBLE, SINGLE, TOY_MAKS, addisjonSteg, bitsFraFelt,
   brokTilBinaer, cpi, enkeltsyklusLatens, feltFraBits, fmaxGHz, flersyklusKlokke, klasse, multiplikasjonSteg, tidPerInstruksjon,
   tilFlyttall, toyFraBits, toyNeste, toyTilFlyttall, toyVerdi, verdi,
-  type Felt, type Format, type InstruksjonsType, type KontrollOrd, type Tapt, type ToyFelt,
+  type Felt, type Format, type InstruksjonsType, type Tapt, type ToyFelt,
 } from "./lec6-logikk";
 
 // Simuleringene i forelesning 6. Alle beregninger ligger i lec6-logikk.ts, og tegningene i lec6-visuelt.tsx.
@@ -379,76 +379,7 @@ export function SimRegning() {
   );
 }
 
-// ---- Simulering 5: flersykelprosessoren, én syklus om gangen ----
-
-const TYPER: { id: InstruksjonsType; navn: string }[] = [
-  { id: "R", navn: "R-type (add)" },
-  { id: "lw", navn: "lw" },
-  { id: "sw", navn: "sw" },
-  { id: "beq", navn: "beq" },
-];
-
-export function SimFlersyklus() {
-  const [type, setType] = useState<InstruksjonsType>("R");
-  const [steg, setSteg] = useState(0);
-  const forlop = FORLOP[type];
-  const tilstand = forlop[steg];
-  const ord: KontrollOrd = TILSTANDER[tilstand].ord;
-  const spor = SPOR[type];
-
-  function velg(t: InstruksjonsType) {
-    setType(t);
-    setSteg(0);
-  }
-
-  return (
-    <div className="t4160-sim">
-      <div className="t4160-sim-kontroll">
-        <div className="t4160-sim-knapper" role="group" aria-label="Instruksjonstype">
-          {TYPER.map(t => (
-            <button key={t.id} type="button" className={`t4160-knapp${type === t.id ? " is-aktiv" : ""}`} aria-pressed={type === t.id} onClick={() => velg(t.id)}>{t.navn}</button>
-          ))}
-        </div>
-        <p className="t4160-sim-merk"><strong><code>{spor.instruksjon}</code></strong>: {SYKEL_BEGRUNNELSE[type]}</p>
-
-        <div className="t4160-sim-knapper">
-          <button type="button" className="t4160-knapp" disabled={steg === 0} onClick={() => setSteg(steg - 1)}>Forrige syklus</button>
-          <button type="button" className="t4160-knapp" disabled={steg === forlop.length - 1} onClick={() => setSteg(steg + 1)}>Neste syklus</button>
-          <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Start på nytt</button>
-        </div>
-        <p className="t4160-sim-merk">Klokkesyklus {steg + 1} av {forlop.length}: tilstand {tilstand}, {TILSTANDER[tilstand].navn}.</p>
-
-        <FigurTilstander tilstand={tilstand} />
-        <FigurDatasti
-          tilstand={tilstand}
-          verdier={{ PC: spor.steg[steg].PC, IR: spor.steg[steg].IR, A: spor.steg[steg].A, B: spor.steg[steg].B, ALUOut: spor.steg[steg].ALUOut, MDR: spor.steg[steg].MDR }}
-          ord={ord as unknown as Record<string, unknown>}
-        />
-
-        <details className="t4160-utvid">
-        <summary>Registerverdiene i alle syklusene</summary>
-        <div style={{ overflowX: "auto" }}>
-          <table className="t4160-tabell">
-            <thead><tr><th>Syklus</th><th>Tilstand</th><th>PC</th><th>IR</th><th>A</th><th>B</th><th>ALUOut</th><th>MDR</th><th>Skrevet</th></tr></thead>
-            <tbody>
-              {spor.steg.map((s, i) => (
-                <tr key={i} aria-current={i === steg ? "step" : undefined} style={i === steg ? { background: "var(--f3-pc-bg)" } : undefined}>
-                  <td>{i + 1}</td><td>{s.tilstand}</td><td><code>{s.PC}</code></td><td><code>{s.IR}</code></td><td><code>{s.A}</code></td><td><code>{s.B}</code></td><td><code>{s.ALUOut}</code></td><td><code>{s.MDR}</code></td><td>{s.skrevet}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="t4160-sim-merk">«–» betyr at verdien ikke brukes i den syklusen. Registrene A, B og ALUOut lastes hver syklus.</p>
-        </details>
-
-
-      </div>
-    </div>
-  );
-}
-
-// ---- Simulering 6: CPI og tid per instruksjon ----
+// ---- Simulering 5: CPI og tid per instruksjon ----
 
 const MIKSER: { navn: string; fordeling: Record<InstruksjonsType, number> }[] = [
   { navn: "Læreboken (20 % lw, 8 % sw, 62 % R, 10 % beq)", fordeling: { lw: 0.2, sw: 0.08, R: 0.62, beq: 0.1 } },
