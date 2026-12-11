@@ -136,14 +136,16 @@ export function FigurHeterogen() {
         <line x1={60} y1={260} x2={60} y2={25} style={{ stroke: "var(--muted)" }} />
         <Tekst x={248} y={284} farge="var(--muted)" størrelse={12}>Mengde forgrening →</Tekst>
         <text x={18} y={150} transform="rotate(-90 18 150)" textAnchor="middle" className="t4160-f12-svgtekst" style={{ fill: "var(--muted)", fontSize: 12 }}>Mengde dataparallellitet →</text>
-        <Tekst x={70} y={48} anker="start" farge={f12Stil("data").tekst} størrelse={11}>Mye dataparallellitet, lite forgrening</Tekst>
-        <Tekst x={255} y={172} anker="start" farge={f12Stil("prosessor").tekst} størrelse={11}>Mye forgrening, lite dataparallellitet</Tekst>
+        <Tekst x={70} y={45} anker="start" farge={f12Stil("data").tekst} størrelse={11}>Mye dataparallellitet,</Tekst>
+        <Tekst x={70} y={58} anker="start" farge={f12Stil("data").tekst} størrelse={11}>lite forgrening</Tekst>
+        <Tekst x={255} y={172} anker="start" farge={f12Stil("prosessor").tekst} størrelse={11}>Mye forgrening,</Tekst>
+        <Tekst x={255} y={186} anker="start" farge={f12Stil("prosessor").tekst} størrelse={11}>lite dataparallellitet</Tekst>
         <circle cx={150} cy={100} r={7} style={{ fill: f12Stil("data").c }} />
-        <Tekst x={164} y={104} anker="start" størrelse={12}>GPU</Tekst>
+        <Tekst x={164} y={104} anker="start" farge={f12Stil("data").tekst} størrelse={12}>GPU</Tekst>
         <circle cx={100} cy={75} r={7} style={{ fill: f12Stil("resultat").c }} />
-        <Tekst x={114} y={79} anker="start" størrelse={12}>DSA</Tekst>
+        <Tekst x={114} y={79} anker="start" farge={f12Stil("data").tekst} størrelse={12}>DSA</Tekst>
         <circle cx={360} cy={222} r={7} style={{ fill: f12Stil("prosessor").c }} />
-        <Tekst x={374} y={226} anker="start" størrelse={12}>CPU</Tekst>
+        <Tekst x={374} y={226} anker="start" farge={f12Stil("prosessor").tekst} størrelse={12}>CPU</Tekst>
         <Tekst x={70} y={200} anker="start" farge="var(--muted)" størrelse={11}>SIMD-enheter passer her</Tekst>
       </svg>
       <figcaption className="t4160-f12-merk">Plasseringen er en illustrasjon av resonnementet, ikke en måling. Den viser hvorfor en CPU alene ikke er best overalt.</figcaption>
@@ -350,6 +352,32 @@ export function FigurAkseleratorOppsett() {
         <Tekst x={230} y={160} farge="var(--muted)" størrelse={10}>Svakeste buss</Tekst>
       </svg>
       <figcaption className="t4160-f12-merk">Figuren og tallene er de samme som i oppgaven. Flaskehalsen er bussen mellom CPU og akselerator.</figcaption>
+    </figure>
+  );
+}
+
+// ---- 12.5: heterogen brikke (egen skjematisk illustrasjon) ----
+
+export function FigurBrikke() {
+  const kjerner = [0, 1, 2, 3];
+  return (
+    <figure className="t4160-f12-figur" aria-label="Skjema av en heterogen brikke med CPU-kjerner, GPU, DSA og felles minne">
+      <svg viewBox="0 0 460 250" className="t4160-f12-svg" role="img">
+        <rect x={10} y={10} width={350} height={180} rx={12} style={{ fill: "none", stroke: "var(--line)", strokeWidth: 1.5, strokeDasharray: "5 4" }} />
+        <Tekst x={22} y={28} anker="start" farge="var(--muted)" størrelse={11}>Prosessorbrikken</Tekst>
+        {kjerner.map(i => (
+          <Boks key={i} x={24 + i * 76} y={38} w={66} h={38} rolle="prosessor" størrelse={10}>{`CPU ${i}`}</Boks>
+        ))}
+        <Boks x={24} y={92} w={150} h={46} rolle="data" størrelse={10}>GPU: mange enkle enheter</Boks>
+        <Boks x={190} y={92} w={150} h={46} rolle="resultat" størrelse={10}>DSA: én type oppgave</Boks>
+        <Boks x={24} y={150} w={316} h={22} rolle="minne" størrelse={10}>Delt hurtigbuffer (LLC)</Boks>
+        <Boks x={24} y={180} w={150} h={22} rolle="minne" størrelse={10}>Minnekontroller</Boks>
+        <line x1={174} y1={191} x2={370} y2={191} style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
+        <Boks x={370} y={176} w={80} h={30} rolle="minne" størrelse={10}>DRAM</Boks>
+        <Tekst x={410} y={224} farge="var(--muted)" størrelse={10}>Minnebrikker</Tekst>
+        <Tekst x={22} y={236} anker="start" farge="var(--muted)" størrelse={10}>Alle enhetene deler minnet via den samme minnekontrolleren.</Tekst>
+      </svg>
+      <figcaption className="t4160-f12-merk">Egen skjematisk illustrasjon. Den viser prinsippet med CPU-er, GPU og DSA på én brikke, ikke en bestemt prosessor.</figcaption>
     </figure>
   );
 }
