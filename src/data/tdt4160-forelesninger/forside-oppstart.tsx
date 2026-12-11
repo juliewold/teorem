@@ -63,7 +63,7 @@ const CONTENT: Record<string, LectureContent> = {
   f10: { themes: [TEMA_101, TEMA_102, TEMA_103, TEMA_104, TEMA_105, TEMA_106, TEMA_107], Oversikt: OversiktF10 },
   f11: { themes: [TEMA_111, TEMA_112, TEMA_113, TEMA_114, TEMA_115], Oversikt: OversiktF11 },
   f12: { themes: [TEMA_121, TEMA_122, TEMA_123, TEMA_124, TEMA_125, TEMA_126], Oversikt: OversiktF12 },
-  f13: { themes: [TEMA_131, TEMA_132, TEMA_133, TEMA_134, TEMA_135, TEMA_136, TEMA_137], Oversikt: OversiktF13 },
+  f13: { themes: [TEMA_131, TEMA_133, TEMA_132, TEMA_134, TEMA_135, TEMA_136, TEMA_137], Oversikt: OversiktF13 },
 };
 
 const READY_LECTURES = COURSE_LECTURES.filter(lecture => lecture.ready);
