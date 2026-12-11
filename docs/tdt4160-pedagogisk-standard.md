@@ -200,6 +200,19 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
   kort forklaring, stegindikator (`Steg x/y`) og knappene Forrige, Neste og Nullstill.
   Knappene står på fast plass også når de er deaktivert. Studenten skal kunne trykke Neste gjentatte ganger uten å flytte musen.
   Enkle begreper får en statisk figur, ikke en steg-for-steg-simulering, når en god statisk figur er tydeligere.
+- **Originalen er faktagrunnlaget for sentrale arkitekturfigurer.** Datastier, kretser, prosessorarkitekturer og
+  tilstandsdiagrammer skal ha samme komponenter, multipleksere, registre, kontrollenhet og koblinger som figuren i
+  originalforelesningen eller læreboken. Ingen egne, forenklede erstatninger. Figuren tegnes på nytt i SVG med egne
+  former og farger, og kildefiguren publiseres ikke direkte uten rettigheter.
+- **Algdat er standarden for presentasjon og interaktivitet.** Knappene står fast, aktive deler har rollefarge, verdiene
+  vises i komponentene, og forklaringen oppdateres sammen med figuren.
+- **Figur, aktivt steg og knapper vises samtidig.** På desktop står figuren og forklaringen side om side, og knappene står
+  fast over figuren. Studenten skal ikke måtte scrolle for å gå gjennom simuleringen. Stegindikatoren viser hvor i
+  instruksjonen eller syklusen studenten er.
+- **Aktive deler styres av kontrollsignalene.** Komponentene, ledningene og tilstanden som vises som aktive, følger
+  kontrollordet i det aktive steget. Figur, tilstandsdiagram og kontrollsignaler oppdateres i samme steg.
+- **Sticky krever `overflow: visible`.** Simuleringer med klebende knapper må overstyre `overflow` på `.t4160-sim`,
+  ellers blir den nærmeste scrollbeholderen den som klebes til. Se datastien i forelesning 4 og 6.
 
 ## Eksamenskort
 
