@@ -1,13 +1,46 @@
-import { useState } from "react";
-import { Eksamenskort, LosningSteg, Steg, Tall } from "../shared/eksamenskort";
+import { useState, type ReactNode } from "react";
+import { LosningSteg, Steg, Tall } from "../shared/eksamenskort";
+import { Oppgavekort } from "../shared/oppgavekort";
 import { ProvSelv } from "../shared/provselv";
 import { EKS_23D, EKS_23D_REDESIGN, EKS_23D_SEKV, EKS_D24, EKS_D25, EKS_K25, EKS_K26, amat, amdahl, beregn, simuler } from "./lec10-logikk";
-import { FigurAmatBidrag } from "./lec10-visuelt";
+import { FigurAdresse, FigurAmatBidrag } from "./lec10-visuelt";
 
 // Eksamenskortene i forelesning 10. Oppgavene er parafraser, og tallene kommer fra lec10-logikk.ts,
 // som er testet i tests/tdt4160-forelesning-10.test.mjs. Sjekk mot eksamensoppgaven før du bruker tallene.
 
 const nb = (n: number, d = 2) => (Number.isInteger(n) ? n.toString() : n.toFixed(d)).replace(".", ",");
+
+// Eksamenskortene bruker samme Oppgavekort som forelesning 9: sammenleggbare, lukket som standard, med kilde, tittel,
+// «Må kunne selv», nummererte løsningssteg og svar sist. Kilden deles ved « · », så kortet får en kort kilde og en tittel.
+function Eksamenskort({ kilde, oppgave, gitt = [], kunne = [], finne, merk, losning, svar }: {
+  kilde: string;
+  oppgave: ReactNode;
+  gitt?: string[];
+  kunne?: string[];
+  finne?: ReactNode;
+  merk?: ReactNode;
+  losning: ReactNode;
+  svar: ReactNode;
+}) {
+  const [kode, tittel] = kilde.split(" · ");
+  return (
+    <Oppgavekort
+      kilde={tittel ? kode : "Eksamen"}
+      tittel={tittel ?? kode}
+      oppgave={
+        <>
+          {oppgave}
+          {gitt.length > 0 && <p><strong>Gitt:</strong> {gitt.join(" · ")}</p>}
+          {finne && <div><strong>Finn:</strong> {finne}</div>}
+          {merk}
+        </>
+      }
+      kunne={kunne}
+      losning={losning}
+      svar={svar}
+    />
+  );
+}
 
 // Fylles inn av leseren for 22D: tag, indeks, offset og utfall for hver adresse. Riktige svar vises først etter sjekk.
 const RAD_22D = [
@@ -122,6 +155,7 @@ export function EksamenK25() {
         <p>Anta et direktetilordnet hurtigbuffer på 256 KiB med 64 byte blokker. Minneadressene er 32 bit, og minnet er byte-adresserbart.
         Hvilke bit brukes til offset, indeks og tag? Hvor mye kapasitet trengs til å lagre tagene?</p>
       }
+      merk={<FigurAdresse f={EKS_K25} />}
       gitt={["Kapasitet: 256 KiB", "Blokkstørrelse: 64 byte", "Direktetilordnet", "Adresser: 32 bit"]}
       kunne={["Offset = log₂(blokkstørrelse)", "Indeks = log₂(antall sett)", "Tag = adressebit − indeks − offset"]}
       finne={<p>Hvor mange bit som er offset, indeks og tag, og hvor mange bit tagene til alle linjene tar.</p>}
@@ -171,6 +205,7 @@ export function EksamenD25() {
           <p>Nivå 1 har latens 3 og bomrate 15 %. Nivå 2 har latens 10 og bomrate 30 %. Minnet har latens 75. Hva blir gjennomsnittlig aksesstid?</p>
         </>
       }
+      merk={<FigurAdresse f={EKS_D25} />}
       gitt={["Kapasitet: 256 KiB", "Blokkstørrelse: 128 byte", "2-veis settassosiativ", "Adresser: 32 bit"]}
       kunne={["Offset, indeks og tag for settassosiativ cache", "AMAT for to nivåer"]}
       finne={<p>Adresseformatet, og gjennomsnittlig aksesstid i klokkesykler.</p>}
