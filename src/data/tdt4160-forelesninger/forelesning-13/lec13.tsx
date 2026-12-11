@@ -68,6 +68,7 @@ export function Tema131() {
       <p>
         Direktetilordnet har én plass per indeks. Det er rask, men programmer med to adresser i samme indeks bommer hele tiden.
         Assosiativitet gir flere plasser per indeks, og da må en av dem skiftes ut når det kommer en bom. Simuleringene viser forskjellen.
+        Det samme prinsippet kan utvides til fire plasser per sett (4-veis settassosiativ), som er neste steg etter 2-veis i F13.
       </p>
       <SimDirekte />
       <SimAssosiativ />
@@ -366,6 +367,10 @@ export function Tema136() {
         Ved et unntak lagres adressen til instruksjonen i SEPC og årsaken i SCAUSE. Instruksjoner før den avbrutte fullføres, og de etter tømmes.
         Figuren viser forløpet.
       </p>
+      <p>
+        Et alternativ til å lese årsaken fra SCAUSE er vektoriserte unntak. Da hopper prosessoren til en egen adresse for hver type unntak, og
+        hopper over oppslaget av årsaken.
+      </p>
       <FigurAvbrudd />
 
       <h3>Eksamensoppgaver</h3>
@@ -413,6 +418,10 @@ export function Tema137() {
       <p>
         Instruksjoner kan fullføres ut av rekkefølge, men de skrives til arkitektur-tilstanden i rekkefølge fra ROB-en. Da kan et unntak
         ses som om alle eldre instruksjoner var fullført og alle nyere ikke var det.
+      </p>
+      <p>
+        Issue-steget er delt i Dispatch og en Issue buffer per funksjonell enhet. En instruksjon forlater Issue buffer når den har dataene den
+        trenger, og det kalles dynamisk issue. ROB holder styr på rekkefølgen, og instruksjonene fullføres i rekkefølge.
       </p>
       <SimUnntak />
 
@@ -470,6 +479,7 @@ export function OversiktF13() {
       <h3>Forenklinger og avgrensninger</h3>
       <ul className="t4160-f13-liste">
         <li>Ytelse, RISC-V-instruksjoner, binære tall, kombinatorikk og flyttall er ikke med her. De står i sine egne forelesninger.</li>
+        <li>Raskere multiplikasjon med addertre (G2) står ikke i F13-lysarkene eller i F5, og er derfor ikke med.</li>
         <li>Ingen av eksamensoppgavene fra 2021 til 2026 som er gått gjennom, handler om unntak. Tema 13.6 viser SEPC og SCAUSE, men har ingen oppgave.</li>
         <li>Referansekortet har ikke SEPC og SCAUSE, så de må læres utenat.</li>
         <li>Eksamenskortene er de samme komponentene som i forelesningene der stoffet læres. Samme oppgave har derfor samme løsning og samme kilde.</li>
