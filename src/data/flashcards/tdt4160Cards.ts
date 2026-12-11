@@ -181,9 +181,9 @@ const grunnkort: TdtCard[] = [
     distractors: ["S-format (lagring).", "J-format (langt hopp).", "I-format (aritmetikk med konstant)."],
   },
   {
-    slug: "tdt4160-riscv-rd-posisjon", ...RISC, figureKey: "t4160-riscv:alle",
-    question: "Hvilke formater i figuren har rd-feltet på bit 11–7?",
-    answer: "R-, I-, U- og J-format.",
+    slug: "tdt4160-riscv-rd-posisjon", ...RISC,
+    question: "Hvilke av RISC-V-formatene har et rd-felt?",
+    answer: "R-, I-, U- og J-format. S- og B-format har ikke rd.",
     explanation: "S- og B-format har ingen rd, fordi de ikke skriver et register. Feltene i bit 11–7 er rd i de fire andre formatene.",
     distractors: ["Bare R-format.", "Bare S- og B-format.", "Alle seks formatene."],
   },
