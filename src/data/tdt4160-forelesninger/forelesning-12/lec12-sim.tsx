@@ -51,6 +51,17 @@ function Valg<T extends string | number>({ verdier, valgt, sett, navn, vis = Str
   );
 }
 
+// To kolonner på bred skjerm: knapper og figur står fast til venstre, og forklaring og steg står til høyre.
+// Samme prinsipp som i F4 og F6, slik at figuren og det aktive steget er synlige samtidig.
+function Delt({ venstre, hoyre }: { venstre: ReactNode; hoyre: ReactNode }) {
+  return (
+    <div className="t4160-f12-delt">
+      <div className="t4160-f12-delt-venstre">{venstre}</div>
+      <div className="t4160-f12-delt-hoyre">{hoyre}</div>
+    </div>
+  );
+}
+
 // ---- Simulering 1: Flynns taksonomi ----
 
 const TYPER: { type: Flynn; tittel: string }[] = [
@@ -352,43 +363,49 @@ export function SimKoherens() {
   const sisteBuss = stegListe[stegListe.length - 1]?.buss ?? "Ingen";
   return (
     <Simboks tittel="Cachekoherens: to kjerner, ett minnested X">
-      <p className="t4160-f12-sim-tekst">Velg en handling. Hver kjerne har sin egen kopi av X, og bussen sender meldinger mellom dem.</p>
-      <div className="t4160-f12-knapperad" role="group" aria-label="Handlinger">
-        <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "A", type: "les" })}>A leser X</button>
-        <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "les" })}>B leser X</button>
-        <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "A", type: "skriv", verdi })}>A skriver {verdi}</button>
-        <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "skriv", verdi })}>B skriver {verdi}</button>
-        <label className="t4160-f12-liten">Verdi <input className="t4160-f12-velg" type="number" min={0} value={verdi} onChange={e => setVerdi(Math.max(0, Number(e.target.value) || 0))} /></label>
-      </div>
-      <div className="t4160-f12-knapperad" role="group" aria-label="Eksempel og tilbakestilling">
-        <button type="button" className="t4160-knapp" onClick={() => setLogg([...LAREBOKEN_540])}>Eksempel fra læreboken (figur 5.40)</button>
-        <button type="button" className="t4160-knapp" onClick={() => setLogg(logg.slice(0, -1))} disabled={logg.length === 0}>Angre</button>
-        <button type="button" className="t4160-knapp" onClick={() => setLogg([])} disabled={logg.length === 0}>Tilbakestill</button>
-      </div>
-      <div className="t4160-f12-koherens" aria-live="polite">
-        <CacheKort navn="A" c={nåværende.cache.A} />
-        <div className="t4160-f12-buss">
-          <span className="t4160-f12-nodetittel">Buss</span>
-          <span className="t4160-f12-brikke t4160-f12-buss-tekst" style={{ background: f12Stil("advarsel").bg, color: f12Stil("advarsel").tekst, borderColor: f12Stil("advarsel").c }}>{sisteBuss}</span>
-        </div>
-        <CacheKort navn="B" c={nåværende.cache.B} />
-        <div className="t4160-f12-minne">
-          <span className="t4160-f12-nodetittel">Hovedminne</span>
-          <Brikke rolle="minne">X = {nåværende.minne}</Brikke>
-        </div>
-      </div>
-      {stegListe.length === 0 && <p className="t4160-f12-merk">Ingen handlinger ennå. Alle kopier er ugyldige, og minnet har X = 0.</p>}
-      <ol className="t4160-f12-logg">
-        {stegListe.map((s, i) => (
-          <li key={i}>
-            <span className="t4160-f12-logg-nr">{i + 1}</span>
-            <span><strong>{s.handling.kjerne} {s.handling.type === "les" ? "leser" : `skriver ${s.handling.verdi}`}</strong>: {s.beskrivelse} <em>Buss: {s.buss}.</em></span>
-          </li>
-        ))}
-      </ol>
-      {JSON.stringify(logg) === JSON.stringify(LAREBOKEN_540) && (
-        <p className="t4160-f12-merk">Læreboken viser at minnet også må oppdateres. Når B leser, skriver A den endrede verdien tilbake, og både A og B får verdien 1.</p>
-      )}
+      <Delt
+        venstre={<>
+          <div className="t4160-f12-knapperad" role="group" aria-label="Handlinger">
+            <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "A", type: "les" })}>A leser X</button>
+            <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "les" })}>B leser X</button>
+            <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "A", type: "skriv", verdi })}>A skriver {verdi}</button>
+            <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "skriv", verdi })}>B skriver {verdi}</button>
+            <label className="t4160-f12-liten">Verdi <input className="t4160-f12-velg" type="number" min={0} value={verdi} onChange={e => setVerdi(Math.max(0, Number(e.target.value) || 0))} /></label>
+          </div>
+          <div className="t4160-f12-knapperad" role="group" aria-label="Eksempel og tilbakestilling">
+            <button type="button" className="t4160-knapp" onClick={() => setLogg([...LAREBOKEN_540])}>Eksempel fra læreboken (figur 5.40)</button>
+            <button type="button" className="t4160-knapp" onClick={() => setLogg(logg.slice(0, -1))} disabled={logg.length === 0}>Angre</button>
+            <button type="button" className="t4160-knapp" onClick={() => setLogg([])} disabled={logg.length === 0}>Tilbakestill</button>
+          </div>
+          <div className="t4160-f12-koherens" aria-live="polite">
+            <CacheKort navn="A" c={nåværende.cache.A} />
+            <div className="t4160-f12-buss">
+              <span className="t4160-f12-nodetittel">Buss</span>
+              <span className="t4160-f12-brikke t4160-f12-buss-tekst" style={{ background: f12Stil("advarsel").bg, color: f12Stil("advarsel").tekst, borderColor: f12Stil("advarsel").c }}>{sisteBuss}</span>
+            </div>
+            <CacheKort navn="B" c={nåværende.cache.B} />
+            <div className="t4160-f12-minne">
+              <span className="t4160-f12-nodetittel">Hovedminne</span>
+              <Brikke rolle="minne">X = {nåværende.minne}</Brikke>
+            </div>
+          </div>
+        </>}
+        hoyre={<>
+          <p className="t4160-f12-sim-tekst">Velg en handling. Hver kjerne har sin egen kopi av X, og bussen sender meldinger mellom dem.</p>
+          {stegListe.length === 0 && <p className="t4160-f12-merk">Ingen handlinger ennå. Alle kopier er ugyldige, og minnet har X = 0.</p>}
+          <ol className="t4160-f12-logg">
+            {stegListe.map((s, i) => (
+              <li key={i}>
+                <span className="t4160-f12-logg-nr">{i + 1}</span>
+                <span><strong>{s.handling.kjerne} {s.handling.type === "les" ? "leser" : `skriver ${s.handling.verdi}`}</strong>: {s.beskrivelse} <em>Buss: {s.buss}.</em></span>
+              </li>
+            ))}
+          </ol>
+          {JSON.stringify(logg) === JSON.stringify(LAREBOKEN_540) && (
+            <p className="t4160-f12-merk">Læreboken viser at minnet også må oppdateres. Når B leser, skriver A den endrede verdien tilbake, og både A og B får verdien 1.</p>
+          )}
+        </>}
+      />
     </Simboks>
   );
 }
@@ -462,23 +479,29 @@ export function SimSimd() {
   const r = simdForgrening(betingelser, bredde);
   return (
     <Simboks tittel="SIMD og forgrening: hver bane kan ta ulik gren, men banene deler instruksjon">
-      <p className="t4160-f12-sim-tekst">Betingelsen avgjør hvilket element som tar grenen <Brikke rolle="resultat">+1</Brikke> og hvilket som tar <Brikke rolle="advarsel">−1</Brikke>. Banene i en gruppe kjører samme instruksjon.</p>
-      <Valg verdier={MONSTRE.map((_, i) => i)} valgt={mønster} sett={setMønster} navn="Velg betingelse" vis={i => MONSTRE[i].navn} />
-      <Valg verdier={[4, 8] as const} valgt={bredde} sett={setBredde} navn="Bredde på SIMD" vis={v => `${v} baner`} />
-      <div className="t4160-f12-banerad" role="list" aria-label="Elementene og grenen de tar">
-        {betingelser.map((b, i) => (
-          <span key={i} role="listitem" className="t4160-f12-bane" style={b ? { background: f12Stil("resultat").bg, borderColor: f12Stil("resultat").c, color: f12Stil("resultat").tekst } : { background: f12Stil("advarsel").bg, borderColor: f12Stil("advarsel").c, color: f12Stil("advarsel").tekst }}>
-            <small>d{i}</small>{b ? "+1" : "−1"}
-          </span>
-        ))}
-      </div>
-      <ol className="t4160-f12-formler">
-        {r.passer.map((p, g) => (
-          <li key={g}>Gruppe {g + 1} ({bredde} baner): {p === 2 ? "begge grener, to sykler" : p === 1 ? "én gren, én sykel" : "ingen element"}</li>
-        ))}
-        <li>Samlet: <Brikke rolle="tilstand">{r.sykluser}</Brikke> {r.sykluser === 1 ? "sykel" : "sykler"} med forgrening, mot <Brikke rolle="data">{r.sykluserUtenForgrening}</Brikke> {r.sykluserUtenForgrening === 1 ? "sykel" : "sykler"} uten.</li>
-      </ol>
-      <p className="t4160-f12-merk">Forgrening inne i en SIMD-instruksjon tvinger én gren av gangen. De andre banene er maskert. Derfor kjøres den ene grenen først og den andre etterpå.</p>
+      <Delt
+        venstre={<>
+          <Valg verdier={MONSTRE.map((_, i) => i)} valgt={mønster} sett={setMønster} navn="Velg betingelse" vis={i => MONSTRE[i].navn} />
+          <Valg verdier={[4, 8] as const} valgt={bredde} sett={setBredde} navn="Bredde på SIMD" vis={v => `${v} baner`} />
+          <div className="t4160-f12-banerad" role="list" aria-label="Elementene og grenen de tar">
+            {betingelser.map((b, i) => (
+              <span key={i} role="listitem" className="t4160-f12-bane" style={b ? { background: f12Stil("resultat").bg, borderColor: f12Stil("resultat").c, color: f12Stil("resultat").tekst } : { background: f12Stil("advarsel").bg, borderColor: f12Stil("advarsel").c, color: f12Stil("advarsel").tekst }}>
+                <small>d{i}</small>{b ? "+1" : "−1"}
+              </span>
+            ))}
+          </div>
+        </>}
+        hoyre={<>
+          <p className="t4160-f12-sim-tekst">Betingelsen avgjør hvilket element som tar grenen <Brikke rolle="resultat">+1</Brikke> og hvilket som tar <Brikke rolle="advarsel">−1</Brikke>. Banene i en gruppe kjører samme instruksjon.</p>
+          <ol className="t4160-f12-formler">
+            {r.passer.map((p, g) => (
+              <li key={g}>Gruppe {g + 1} ({bredde} baner): {p === 2 ? "begge grener, to sykler" : p === 1 ? "én gren, én sykel" : "ingen element"}</li>
+            ))}
+            <li>Samlet: <Brikke rolle="tilstand">{r.sykluser}</Brikke> {r.sykluser === 1 ? "sykel" : "sykler"} med forgrening, mot <Brikke rolle="data">{r.sykluserUtenForgrening}</Brikke> {r.sykluserUtenForgrening === 1 ? "sykel" : "sykler"} uten.</li>
+          </ol>
+          <p className="t4160-f12-merk">Forgrening inne i en SIMD-instruksjon tvinger én gren av gangen. De andre banene er maskert. Derfor kjøres den ene grenen først og den andre etterpå.</p>
+        </>}
+      />
     </Simboks>
   );
 }

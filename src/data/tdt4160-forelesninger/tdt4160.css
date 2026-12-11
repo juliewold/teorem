@@ -860,6 +860,15 @@
 .fl-root .t4160-f12-verdi { font-size: 0.9rem; color: var(--muted); }
 .fl-root .t4160-f12-koherens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; align-items: stretch; }
 .fl-root .t4160-f12-buss { display: grid; gap: 6px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; min-width: 0; justify-items: start; }
+/* F12: simuleringer med knapper og figur til venstre, og forklaring og steg til høyre. På bred skjerm står venstre kolonne fast,
+   slik at knappene og figuren er synlige mens studenten leser steget. Samme prinsipp som i F4 og F6. */
+.fl-root .t4160-f12-sim { container-type: inline-size; }
+.fl-root .t4160-f12-delt { display: grid; gap: 14px; min-width: 0; align-items: start; }
+.fl-root .t4160-f12-delt-venstre, .fl-root .t4160-f12-delt-hoyre { display: grid; gap: 10px; min-width: 0; align-content: start; }
+@container (min-width: 640px) {
+  .fl-root .t4160-f12-delt { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .fl-root .t4160-f12-delt-venstre { position: sticky; top: 176px; }
+}
 .fl-root .t4160-f12-buss-tekst { white-space: normal; }
 .fl-root .t4160-f12-minne { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; justify-items: start; }
 .fl-root .t4160-f12-logg { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
