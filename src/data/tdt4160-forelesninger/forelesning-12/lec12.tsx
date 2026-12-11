@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { FigurArbeidsfordeling, FigurBrikke, FigurCpuGpu, FigurFlerkjerne, FigurHeterogen, FigurLatens, FigurMsi, FigurParallellitetTyper, FigurSynk } from "./lec12-visuelt";
+import { FigurArbeidsfordeling, FigurBrikke, FigurCpuGpu, FigurFlerkjerne, FigurHeterogen, FigurLatens, FigurMsi, FigurParallellitetTyper, FigurSynk, FigurGpuMikro } from "./lec12-visuelt";
 import { SimAmdahl, SimFlynn, SimKoherens, SimKonsistens, SimMinne, SimRoofline, SimSimd } from "./lec12-sim";
 import { Eksamen22DKoherens, Eksamen22KCpi, EksamenD25SimdForgrening, EksamenK24ProgramC, EksamenK24ProgramD, EksamenK25Dsa, EksamenK25Flerkjerne, EksamenK25Flynn, EksamenK25Heterogen } from "./lec12-eksamen";
 import { ProvSelv } from "../shared/provselv";
@@ -309,6 +309,7 @@ export function Tema125() {
         Likheten med vektorprosessorer er at én instruksjon gjelder mange dataelementer. Forskjellen er at vektorprosessorer har variabel vektorlengde,
         mens SIMD-instruksjoner har fast bredde. GPU-en skiller seg fra begge ved at programmereren ser en tråd, ikke en vektor.
       </p>
+      <FigurGpuMikro />
       <FigurLatens />
 
       <h3>Forgrening i SIMD</h3>

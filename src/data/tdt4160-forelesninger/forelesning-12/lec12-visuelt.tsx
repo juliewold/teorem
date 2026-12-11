@@ -171,6 +171,7 @@ export function FigurFlerkjerne() {
         ))}
         <line x1={36} y1={96} x2={194} y2={96} style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
         <Boks x={60} y={108} w={110} h={22} rolle="minne" størrelse={10}>Delt LLC</Boks>
+        <Tekst x={178} y={124} anker="start" farge="var(--muted)" størrelse={9}>NoC</Tekst>
         <line x1={115} y1={130} x2={115} y2={152} style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
         <Boks x={50} y={152} w={130} h={22} rolle="minne" størrelse={10}>Minnekontroller</Boks>
         <line x1={115} y1={174} x2={115} y2={196} style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
@@ -253,10 +254,43 @@ export function FigurCpuGpu() {
           </g>
         ))}
         <Boks x={240} y={130} w={200} h={26} rolle="tilstand" størrelse={10}>Trådpool: mange tråder</Boks>
-        <Boks x={240} y={164} w={200} h={24} rolle="data" størrelse={10}>Ett minne per SM, delt L2</Boks>
+        <Boks x={240} y={164} w={200} h={24} rolle="data" størrelse={10}>Lokalt minne og globalt minne</Boks>
         <Tekst x={345} y={204} farge="var(--muted)" størrelse={10}>Høy gjennomstrømming</Tekst>
       </svg>
       <figcaption className="t4160-f12-merk">Figuren viser prinsippet, ikke en bestemt prosessor. En GPU har mange enkle enheter, og CPU-en bruker plassen sin på kontroll og cache.</figcaption>
+    </figure>
+  );
+}
+
+// GPU-mikroarkitekturen som i kildesiden for forelesningen: én instruksjon sendes til alle SIMD-banene, og hver bane
+// har sine egne registre og sin lese-/skrive-enhet. Adressene samles før de går ut på nettet og til minnet.
+export function FigurGpuMikro() {
+  const baner = Array.from({ length: 8 }, (_, i) => i);
+  const x = (i: number) => 52 + i * 48;
+  return (
+    <figure className="t4160-f12-figur" aria-label="GPU-mikroarkitektur: én instruksjon til mange SIMD-baner, adresser samles før nettet og minnet">
+      <svg viewBox="0 0 460 240" className="t4160-f12-svg" role="img">
+        <Boks x={52} y={6} w={356} h={22} rolle="tilstand" størrelse={10}>Instruksjonsregister</Boks>
+        {baner.map(i => (
+          <g key={i}>
+            <line x1={x(i) + 20} y1={28} x2={x(i) + 20} y2={44} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+            <rect x={x(i)} y={44} width={40} height={62} rx={5} style={{ fill: "var(--surface)", stroke: f12Stil("prosessor").c, strokeWidth: 1.5 }} />
+            <Tekst x={x(i) + 20} y={53} størrelse={7} farge="var(--muted)">{`bane ${i}`}</Tekst>
+            <Boks x={x(i) + 4} y={57} w={32} h={16} rolle="prosessor" størrelse={8}>Reg</Boks>
+            <Boks x={x(i) + 4} y={79} w={32} h={20} rolle="data" størrelse={8}>LSU</Boks>
+            <line x1={x(i) + 20} y1={106} x2={x(i) + 20} y2={120} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+          </g>
+        ))}
+        <Boks x={52} y={120} w={356} h={22} rolle="tilstand" størrelse={10}>Samling av adresser (address coalescing)</Boks>
+        <line x1={230} y1={142} x2={230} y2={156} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+        <Boks x={52} y={156} w={356} h={20} rolle="synk" størrelse={10}>Forbindelsesnett</Boks>
+        <line x1={150} y1={176} x2={150} y2={192} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+        <line x1={330} y1={176} x2={330} y2={192} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+        <Boks x={52} y={192} w={196} h={24} rolle="minne" størrelse={10}>Lokalt minne, 64 KB</Boks>
+        <Boks x={262} y={192} w={146} h={24} rolle="minne" størrelse={10}>Globalt minne</Boks>
+        <Tekst x={230} y={232} farge="var(--muted)" størrelse={10}>Samme instruksjon for alle banene, hver med sitt dataelement</Tekst>
+      </svg>
+      <figcaption className="t4160-f12-merk">En warp er en gruppe tråder som kjører samme instruksjon. Det er én SIMD-instruksjon, og den går til alle banene samtidig. LSU er lese- og skriveenheten til banen.</figcaption>
     </figure>
   );
 }
