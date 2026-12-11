@@ -187,6 +187,33 @@ test("Roofline: enheter. 512 GB/s og 10 GFLOP/s gir knekk på 0,0195 FLOP/byte",
   nær(L.roofline(1, 1, 10, 512).knekk, 10 / 512);
 });
 
+test("Roofline: på knekkpunktet er programmet hverken minne- eller beregningsbegrenset, og ytelsen er topp", () => {
+  const r = L.roofline(8, 2, 16, 4); // knekk = 16 / 4 = 4 FLOP/byte, og AI = 8 / 2 = 4
+  nær(r.ai, 4);
+  nær(r.knekk, 4);
+  nær(r.oppnaaelig, 16);
+  assert.equal(r.minnebegrenset, false);
+});
+
+test("Roofline: ytelsen er lik min(topp, båndbredde · AI) over et rutenett av verdier", () => {
+  for (const ai of [0.01, 0.125, 0.5, 1, 4, 16, 64, 1000]) {
+    for (const topp of [1, 16, 2000]) {
+      for (const bw of [0.5, 16, 512]) {
+        const r = L.roofline(ai * 1000, 1000, topp, bw);
+        nær(r.ytelse, Math.min(topp, bw * ai), 1e-9 * topp);
+        assert.ok(r.ytelse <= topp * (1 + 1e-12), "ytelsen er aldri over toppen");
+      }
+    }
+  }
+});
+
+test("Roofline: null eller negative verdier kastes som RangeError", () => {
+  assert.throws(() => L.roofline(0, 1, 1, 1), RangeError);
+  assert.throws(() => L.roofline(1, 0, 1, 1), RangeError);
+  assert.throws(() => L.roofline(1, 1, -1, 1), RangeError);
+  assert.throws(() => L.roofline(1, 1, 1, 0), RangeError);
+});
+
 // ---- Akselerator (K24 oppgave 5) ----
 
 const oppsett = { cpuMinne: 32, aksMinne: 512, buss: 4, cpuGOps: 2, aksGOps: 10 };
@@ -252,6 +279,20 @@ test("MSI: lesing fra egen M-kopi er treff og endrer ingenting", () => {
   const { tilstander, steg } = L.kjorKoherens([{ kjerne: "A", type: "skriv", verdi: 3 }, { kjerne: "A", type: "les" }]);
   assert.deepEqual(tilstander[2], tilstander[1]);
   assert.equal(steg[1].buss, "Ingen");
+});
+
+test("MSI: skriv mot en endret M-kopi i en annen kjerne skriver verdien tilbake, og den gamle kopien blir ugyldig", () => {
+  const { tilstander, steg } = L.kjorKoherens([{ kjerne: "B", type: "skriv", verdi: 5 }, { kjerne: "A", type: "skriv", verdi: 8 }]);
+  assert.equal(tilstander[2].minne, 5);
+  assert.deepEqual(tilstander[2].cache.B, { tilstand: "I", verdi: null });
+  assert.deepEqual(tilstander[2].cache.A, { tilstand: "M", verdi: 8 });
+  assert.match(steg[1].beskrivelse, /skriver den tilbake/);
+});
+
+test("MSI: etter en skriv er minnet utdatert til den endrede kopien skrives tilbake", () => {
+  const { tilstander } = L.kjorKoherens([{ kjerne: "A", type: "skriv", verdi: 3 }, { kjerne: "A", type: "skriv", verdi: 4 }]);
+  assert.equal(tilstander[2].minne, 0);
+  assert.deepEqual(tilstander[2].cache.A, { tilstand: "M", verdi: 4 });
 });
 
 // ---- Minnekonsistens (T7.2) ----
