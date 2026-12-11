@@ -205,3 +205,31 @@ test("F4 T3.1: teksten forklarer at det ikke finnes RegDst i RISC-V", async () =
   const kilde = await les("forelesning-04/lec4.tsx");
   assert.ok(kilde.includes("Det finnes ingen RegDst-multiplekser her"), "RegDst-forklaringen mangler");
 });
+
+// ---- Ekstraforelesning 2: sekvensiell logikk (T4.2) ----
+
+test("E2 T4.2: D-vippen samples D på stigende flanke, og endrer ikke Q på synkende flanke (D22 2.1 sier positivt flankestyrt)", async () => {
+  const ts = (await import("typescript")).default;
+  const js = ts.transpileModule(await les("forelesning-e2/sekvens.ts"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const { dVippe, dLas, K21_FASIT } = await import(new URL(`data:text/javascript;base64,${Buffer.from(js).toString("base64")}`).href);
+  assert.equal(dVippe(0, 1, 0, 1, "stigende"), 1, "D skal tas opp på stigende flanke");
+  assert.equal(dVippe(0, 1, 1, 0, "stigende"), 0, "Q skal ikke endres på synkende flanke");
+  assert.equal(dVippe(0, 1, 1, 0, "synkende"), 1, "synkende vippe tar opp D på synkende flanke");
+  assert.equal(dLas(1, 1, 0), 1, "D-lås følger D når C er 1");
+  assert.equal(dLas(1, 0, 0), 0, "D-lås holder verdien når C er 0");
+  assert.equal(K21_FASIT, "01110", "fasit for august 2021 er 01110");
+});
+
+test("E2 T4.2: teksten og figuren beskriver master og slave for stigende flanke", async () => {
+  const tekst = await les("forelesning-e2/e2.tsx");
+  const figur = await les("forelesning-e2/e2-figurer.tsx");
+  assert.ok(tekst.includes("Med stigende flanke er master-låsen åpen mens klokken er lav"), "teksten om master og slave er ikke rettet");
+  assert.ok(!tekst.includes("Master-låsen er åpen mens klokken er høy"), "den gamle, motsagte teksten er fortsatt der");
+  assert.ok(figur.includes("const masterC = flanke === \"synkende\" ? 1 : 0;"), "figuren er ikke knyttet til valgt flanke");
+});
+
+test("E2 august 2021: kortet viser sluttsekvensen fra sensorveiledningen, ikke mellomtilstander vi ikke har kontrollert", async () => {
+  const tekst = await les("forelesning-e2/e2.tsx");
+  assert.ok(!tekst.includes("Inngangen 001 gir tilstand 01"), "mellomtilstandene er fortsatt i kortet");
+  assert.ok(tekst.includes("Sekvensen er {K21_FASIT}"), "sluttsekvensen mangler");
+});

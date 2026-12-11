@@ -488,8 +488,8 @@ export function TemaVipper() {
       <section>
         <h3>Enkel forklaring</h3>
         <p>
-          En D-vippe er bygget av to lås i rekke. Master-låsen er åpen mens klokken er høy, og slave-låsen er åpen mens den er lav. Når klokken
-          skifter, låses master, og slave tar over. Q endrer seg dermed bare på flanken, og D sjekkes bare der.
+          En D-vippe er bygget av to lås i rekke. Med stigende flanke er master-låsen åpen mens klokken er lav, og slave-låsen er åpen mens den er høy.
+          Når klokken går fra 0 til 1, låses master, og slave tar over. Med synkende flanke er det omvendt. Q endrer seg dermed bare på flanken, og D sjekkes bare der.
         </p>
       </section>
 
@@ -675,11 +675,9 @@ export function TemaTilstand() {
           kunne={["Lage tilstandstabellen", "Lese X i tilstanden som nås etter hver inngang"]}
           steg={
             <EksamenSteg>
-              <li>Start i tilstand 00. Inngangen 000 holder tilstanden, og X = 0.</li>
-              <li>Inngangen 001 gir tilstand 01, og X = 1.</li>
-              <li>Inngangen 010 gir tilstand 10, og X = 1.</li>
-              <li>Inngangen 100 gir tilstand 11, og X = 1.</li>
-              <li>Inngangen 000 gir tilstand 00, og X = 0.</li>
+              <li>Sett opp tilstandstabellen fra figuren: Q1, Q0 og X for hver kombinasjon av tilstand og inngang.</li>
+              <li>Start i tilstand 00, og følg inngangene 000, 001, 010, 100 og 000 én klokkeflanke om gangen.</li>
+              <li>Les X etter hver overgang. Den første verdien hører til den første inngangen.</li>
             </EksamenSteg>
           }
           svar={<p>Sekvensen er {K21_FASIT}, altså 0, 1, 1, 1, 0.</p>}

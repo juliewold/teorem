@@ -230,27 +230,29 @@ export function FigurDLas({ d, c, q }: { d: Bit; c: Bit; q: Bit }) {
   );
 }
 
-// D-vippe som to låser i rekke: master-låsen er åpen når C er 1, og slave-låsen er åpen når C er 0.
-// Q endrer seg bare når klokken skifter, og det skjer på den flanken valget viser.
+// D-vippe som to låser i rekke. Med stigende flanke er master-låsen åpen når C er 0, og slave-låsen er åpen når C er 1.
+// Med synkende flanke er det omvendt. Q endrer seg bare når klokken skifter, og det skjer på den flanken valget viser.
 export function FigurDVippe({ flanke, C, D, Q }: { flanke: "stigende" | "synkende"; C: Bit[]; D: Bit[]; Q: Bit[] }) {
   const n = C.length;
   const dx = 40;
   const x0 = 110;
   const flankeTekst = flanke === "synkende" ? "synkende" : "stigende";
+  const masterC = flanke === "synkende" ? 1 : 0;
+  const slaveC = 1 - masterC;
   return (
     <Figure label={`D-vippe med ${flankeTekst} klokkeflanke. Q endrer seg bare på flanken.`} width={640} height={300}>
       <Tx x={20} y={24} bold>Master og slave</Tx>
       <rect x={70} y={40} width={110} height={56} rx={8} fill={PANEL} stroke={INK} strokeWidth={1.6} />
       <Tx x={125} y={64} anchor="middle" bold>Master</Tx>
-      <Tx x={125} y={84} anchor="middle" size={12} fill={MUTED}>åpen når C = 1</Tx>
+      <Tx x={125} y={84} anchor="middle" size={12} fill={MUTED}>{`åpen når C = ${masterC}`}</Tx>
       <rect x={230} y={40} width={110} height={56} rx={8} fill={PANEL} stroke={INK} strokeWidth={1.6} />
       <Tx x={285} y={64} anchor="middle" bold>Slave</Tx>
-      <Tx x={285} y={84} anchor="middle" size={12} fill={MUTED}>åpen når C = 0</Tx>
+      <Tx x={285} y={84} anchor="middle" size={12} fill={MUTED}>{`åpen når C = ${slaveC}`}</Tx>
       <Ledning punkter={[[180, 68], [230, 68]]} aktiv rolle={ROLLE_FOR.mål} />
       <Ledning punkter={[[20, 68], [70, 68]]} aktiv={D[D.length - 1] === 1} rolle={ROLLE_FOR.kilde} />
       <Tx x={20} y={60} size={12} fill={MUTED}>D</Tx>
       <Ledning punkter={[[125, 96], [125, 118], [285, 118], [285, 96]]} aktiv={false} stiplet />
-      <Tx x={200} y={132} size={12} fill={MUTED}>klokken C, og C̄ (invertert) til slave</Tx>
+      <Tx x={200} y={132} size={12} fill={MUTED}>{masterC === 0 ? "C̄ (invertert) til master, og C til slave" : "C til master, og C̄ (invertert) til slave"}</Tx>
       <Ledning punkter={[[340, 68], [400, 68]]} aktiv={Q[Q.length - 1] === 1} rolle={ROLLE_FOR.mål} />
       <Tx x={404} y={72} bold>Q</Tx>
       <Tx x={20} y={170} bold>Klokke C</Tx>
