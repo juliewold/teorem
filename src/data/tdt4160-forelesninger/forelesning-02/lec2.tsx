@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from "react";
-import { Boks, Figur, KunnskapsTag, Svar } from "../shared/innhold";
-import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
+import { Boks, KunnskapsTag, Svar } from "../shared/innhold";
+import { EksamenSteg } from "../shared/eksamen";
+import { Oppgavekort } from "../shared/oppgavekort";
 import { ReferansekortKnapp } from "../shared/referansekort";
-import { brikkeStil, ROLLE_FOR } from "../shared/farger";
+import { brikkeStil, ROLLE_FOR, type Rolle } from "../shared/farger";
 import {
   FigurAmdahl,
   FigurAmdahlTak,
@@ -25,7 +26,7 @@ import {
   FigurSammeEndring,
   FigurSkift,
   FigurTwosComplement,
-  FigurTwosComplementSteg,
+  FigurTwosTrinn,
   FigurUttrykkTre,
 } from "./lec2-figurer";
 import {
@@ -40,7 +41,7 @@ import {
 } from "./beregninger";
 
 // Forelesning 2. Tema 1.3 og 1.4 handler om ytelse. Tema 2.1 og 2.2 er introduksjon til instruksjonssettet.
-// Hvert tema har samme rekkefølge: mål, forklaring med figurer, metode, eksamensoppgaver, prøv selv og oppsummering.
+// Hvert tema følger samme rekkefølge som forelesning 1: figur først, kort tekst, metode, eksamensoppgaver og prøv selv.
 
 const norsk = (n: number, desimaler = 4) => n.toLocaleString("nb-NO", { maximumFractionDigits: desimaler });
 
@@ -50,8 +51,32 @@ function lesTall(tekst: string): number {
   return Number(tekst.trim().replace(",", "."));
 }
 
+// Figur uten fast bildetekst. Bildeteksten brukes bare når figuren trenger en forklaring som ikke står i den.
+function Figur({ children, tekst }: { children: ReactNode; tekst?: string }) {
+  return (
+    <figure className="t4160-figur-wrap">
+      {children}
+      {tekst && <figcaption>{tekst}</figcaption>}
+    </figure>
+  );
+}
+
 function Felt({ tittel, children }: { tittel: string; children: ReactNode }) {
   return <label>{tittel}{children}</label>;
+}
+
+// Resultatene vises som fargede brikker, i samme farger som figurene. Hver brikke har ett tall.
+function Resultat({ brikker }: { brikker: Array<{ navn: string; verdi: string; rolle: Rolle }> }) {
+  return (
+    <div className="t4160-konverter-brikker">
+      {brikker.map(b => (
+        <div key={b.navn} className="t4160-konverter-brikke" style={brikkeStil(b.rolle)}>
+          <span>{b.navn}</span>
+          <strong>{b.verdi}</strong>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 // Heksadesimal, binær og desimal for alle 16 sifrene. Brukes til å lære at ett heksasiffer er fire bit.
@@ -88,22 +113,25 @@ function YtelseKalkulator() {
   return (
     <div className="t4160-konverter">
       <div className="t4160-konverter-felt">
-        <Felt tittel="Antall instruksjoner (I)">
+        <Felt tittel="Instruksjoner (I)">
           <input type="text" inputMode="decimal" value={instruksjoner} onChange={e => setInstruksjoner(e.target.value)} />
         </Felt>
         <Felt tittel="CPI">
           <input type="text" inputMode="decimal" value={cpi} onChange={e => setCpi(e.target.value)} />
         </Felt>
-        <Felt tittel="Klokkefrekvens f (GHz)">
+        <Felt tittel="Frekvens f (GHz)">
           <input type="text" inputMode="decimal" value={ghz} onChange={e => setGhz(e.target.value)} />
         </Felt>
       </div>
       {gyldig ? (
-        <ul>
-          <li>Klokkeperiode: 1 / {norsk(f)} GHz = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.tilstand)}>{norsk(klokkeperiodeSekund(f) * 1e12, 2)} ps</span></li>
-          <li>Klokkesykler: I · CPI = {norsk(i, 0)} · {norsk(c)} = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.valg)}>{norsk(i * c, 0)}</span></li>
-          <li>Kjøretid: sykler / f = {norsk(i * c, 0)} / ({norsk(f)} · 10<sup>9</sup> Hz) = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.verdi)}>{norsk(kjoretidSekund(i, c, f), 4)} s</span></li>
-        </ul>
+        <>
+          <Resultat brikker={[
+            { navn: "Klokkeperiode", verdi: `${norsk(klokkeperiodeSekund(f) * 1e12, 2)} ps`, rolle: ROLLE_FOR.tilstand },
+            { navn: "Sykler", verdi: norsk(i * c, 0), rolle: ROLLE_FOR.valg },
+            { navn: "Kjøretid", verdi: `${norsk(kjoretidSekund(i, c, f), 4)} s`, rolle: ROLLE_FOR.verdi },
+          ]} />
+          <p className="t4160-merk">T = I · CPI / f = {norsk(i, 0)} · {norsk(c)} / ({norsk(f)} · 10<sup>9</sup> Hz)</p>
+        </>
       ) : (
         <p>Skriv inn tall som er større enn null i alle feltene.</p>
       )}
@@ -135,11 +163,14 @@ function AmdahlKalkulator() {
         </Felt>
       </div>
       {gyldig ? (
-        <ul>
-          <li>Ny kjøretid: T · (1 − f) + T · f / s = {norsk(t)} · (1 − {norsk(a)}) + {norsk(t)} · {norsk(a)} / {norsk(s)} = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.verdi)}>{norsk(amdahlNyTid(t, a, s), 2)} s</span></li>
-          <li>Speedup: T / ny tid = {norsk(t)} / {norsk(amdahlNyTid(t, a, s), 2)} = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.verdi)}>{norsk(amdahlSpeedup(a, s), 3)}</span></li>
-          <li>Prosentvis ytelsesforbedring: speedup − 1 = <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.valg)}>{norsk((amdahlSpeedup(a, s) - 1) * 100, 1)} %</span></li>
-        </ul>
+        <>
+          <Resultat brikker={[
+            { navn: "Ny kjøretid", verdi: `${norsk(amdahlNyTid(t, a, s), 2)} s`, rolle: ROLLE_FOR.tilstand },
+            { navn: "Speedup", verdi: norsk(amdahlSpeedup(a, s), 3), rolle: ROLLE_FOR.verdi },
+            { navn: "Ytelsesforbedring", verdi: `${norsk((amdahlSpeedup(a, s) - 1) * 100, 1)} %`, rolle: ROLLE_FOR.valg },
+          ]} />
+          <p className="t4160-merk">Ny tid = T · (1 − f) + T · f / s</p>
+        </>
       ) : (
         <p>Andelen må være mellom 0 og 100 %. Forbedringsfaktoren og kjøretiden må være større enn null.</p>
       )}
@@ -171,10 +202,10 @@ function TallKalkulator() {
         </Felt>
       </div>
       {bitmonster ? (
-        <ul>
-          <li>Binært ({bits} bit): <strong>{bitmonster.replace(/(.{4})(?=.)/g, "$1 ")}</strong></li>
-          <li>Heksadesimalt: <strong>0x{bitsTilHex(bitmonster)}</strong></li>
-        </ul>
+        <Resultat brikker={[
+          { navn: `Binært (${bits} bit)`, verdi: bitmonster.replace(/(.{4})(?=.)/g, "$1 "), rolle: ROLLE_FOR.verdi },
+          { navn: "Heksadesimalt", verdi: `0x${bitsTilHex(bitmonster)}`, rolle: ROLLE_FOR.kilde },
+        ]} />
       ) : (
         <p>{norsk(omfang.min, 0)} til {norsk(omfang.maks, 0)} får plass i {bits} bit. Velg flere bit, eller bruk et mindre tall.</p>
       )}
@@ -185,13 +216,37 @@ function TallKalkulator() {
         </Felt>
       </div>
       {mønsterGyldig ? (
-        <ul>
-          <li>Med fortegn (to's komplement): <strong>{norsk(mønsterVerdi, 0)}</strong></li>
-          <li>Uten fortegn: {norsk(parseInt(mønster, 2), 0)}</li>
-        </ul>
+        <Resultat brikker={[
+          { navn: "Med fortegn", verdi: norsk(mønsterVerdi, 0), rolle: ROLLE_FOR.valg },
+          { navn: "Uten fortegn", verdi: norsk(parseInt(mønster, 2), 0), rolle: ROLLE_FOR.kilde },
+        ]} />
       ) : (
         <p>Skriv bare 0 og 1, for eksempel 11111011.</p>
       )}
+    </div>
+  );
+}
+
+// To's komplement steg for steg. Knappene står på samme sted hele tiden, også når en knapp er deaktivert.
+const TWOS_TRINN = [
+  "Skriv 5 med 8 bit: 0000 0101.",
+  "Inverter alle bit: hver 0 blir 1, og hver 1 blir 0. Det gir 1111 1010.",
+  "Legg til 1: 1111 1010 + 1 = 1111 1011, og det er −5.",
+];
+
+function TwosTrinn() {
+  const [steg, setSteg] = useState(0);
+  const siste = TWOS_TRINN.length - 1;
+  return (
+    <div className="t4160-sim">
+      <FigurTwosTrinn steg={steg} />
+      <p className="t4160-sim-linje t4160-trinn-tekst">{TWOS_TRINN[steg]}</p>
+      <div className="t4160-sim-knapper">
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(0)} disabled={steg === 0}>Start på nytt</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg === siste}>Neste steg</button>
+        <span className="t4160-merk">Steg {steg + 1}/{siste + 1}</span>
+      </div>
     </div>
   );
 }
@@ -215,8 +270,8 @@ export function Tema13() {
 
       <section>
         <h3>Kjøretid og gjennomstrømning</h3>
-        <p><strong>Kjøretid</strong> er tiden fra programmet starter til det er ferdig. Lavere er bedre. <strong>Gjennomstrømning</strong> er hvor mye arbeid som blir gjort per tidsenhet. Høyere er bedre.</p>
-        <p>Velg metrikk etter oppgaven. Kjøretid er riktig mål når ett program skal bli ferdig så raskt som mulig. Gjennomstrømning er riktig mål når mange uavhengige oppgaver skal gjøres, for eksempel på en server. Ytelse er den inverse av kjøretid, så høyere ytelse betyr kortere kjøretid.</p>
+        <p><strong>Kjøretid</strong> er tiden fra programmet starter til det er ferdig. Lavere er bedre. <strong>Gjennomstrømning</strong> er arbeid per tidsenhet. Høyere er bedre.</p>
+        <p><strong>Velg metrikk etter oppgaven.</strong> Kjøretid for ett program, og gjennomstrømning for mange uavhengige oppgaver.</p>
         <Figur tekst="Én kjerne gir kortest kjøretid per program. Fire kjerner gir flest ferdige programmer per sekund. Tallene er egne eksempler.">
           <FigurKjoretidOgGjennomstromning />
         </Figur>
@@ -224,9 +279,8 @@ export function Tema13() {
 
       <section>
         <h3>The Iron Law</h3>
-        <p>Kjøretiden er produktet av tre faktorer:</p>
         <p className="t4160-formel"><strong>T = I · CPI · P</strong>, der <strong>P = 1 / f</strong></p>
-        <Figur tekst="Antall instruksjoner, klokkesykler per instruksjon og sekunder per syklus ganges sammen.">
+        <Figur>
           <FigurIronLaw />
         </Figur>
         <Figur tekst="2 · 10⁹ instruksjoner gir 3 · 10⁹ sykler ved CPI 1,5. Med 2 GHz blir kjøretiden 1,5 sekunder.">
@@ -235,15 +289,14 @@ export function Tema13() {
         <Figur tekst="Klokkeperioden P er tiden mellom to like punkter. Frekvensen er 1 delt på perioden.">
           <FigurKlokke />
         </Figur>
-        <p>Lavere CPI er bedre. IPC = 1 / CPI er det motsatte, og høyere IPC er bedre.</p>
-        <p>Prøv kjøretidsformelen med egne tall:</p>
+        <p>Lavere CPI er bedre. IPC = 1 / CPI er det motsatte.</p>
         <YtelseKalkulator />
       </section>
 
       <section>
         <h3>Tre begreper som ser like ut</h3>
-        <p>Oppgavene bruker ordene «raskere», «forbedring» og «reduksjon» om ulike ting. Eksempelet har opprinnelig kjøretid u = 100 s og ny kjøretid n = 80 s.</p>
-        <Figur tekst="Samme endring, fra 100 s til 80 s. Den tapte tiden er oransje.">
+        <p>Samme endring, fra u = 100 s til n = 80 s.</p>
+        <Figur>
           <FigurSammeEndring />
         </Figur>
         <div className="t4160-begrep-rad">
@@ -268,18 +321,14 @@ export function Tema13() {
 
       <section>
         <h3>Energi og effekt</h3>
-        <p><strong>Effekt</strong> er energi per sekund, målt i watt (W). <strong>Energi</strong> er effekt ganger tid, målt i joule (J), der 1 J = 1 W · s. Figuren viser to maskiner med samme energi.</p>
+        <p><strong>Energi</strong> er effekt ganger tid. 1 J = 1 W · s.</p>
         <Figur tekst="Begge maskinene bruker 12 J. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
           <FigurEnergi />
         </Figur>
-        <p>Dynamisk effekt, altså effekten som går med når transistorene skifter, følger formelen under. Den er proporsjonal med kapasitiv last C, kvadratet av spenningen V og klokkefrekvensen f.</p>
+        <p>Dynamisk effekt, altså effekten som går med når transistorene skifter, er proporsjonal med kapasitiv last C, kvadratet av spenningen V og klokkefrekvensen f.</p>
         <p className="t4160-formel"><strong>P ∝ ½ · C · V² · f</strong></p>
-        <p>Dobbel klokkefrekvens gir dobbel effekt, mens dobbel spenning gir fire ganger så mye effekt. Energi per skifte følger ½ · C · V², så klokkefrekvensen endrer effekten, men ikke energien per skifte. Derfor er lavere spenning det viktigste grepet for å spare energi.</p>
-      </section>
-
-      <section>
-        <h3>Testprogramsamlinger</h3>
-        <p>Den viktigste ytelsesmålingen er kjøretiden til ekte programmer. En <strong>testprogramsamling</strong> er en samling slike programmer, og den skal være representativ for en typisk arbeidslast.</p>
+        <p>Dobbel klokkefrekvens gir dobbel effekt, og dobbel spenning gir fire ganger så mye effekt. Derfor er lavere spenning det viktigste grepet for å spare energi.</p>
+        <p className="t4160-merk">Testprogramsamlinger: den viktigste ytelsesmålingen er kjøretiden til ekte programmer, og en testprogramsamling er en representativ samling slike programmer.</p>
       </section>
 
       <section>
@@ -287,10 +336,8 @@ export function Tema13() {
         <Boks tittel="Kjøretid med The Iron Law" variant="tips">
           <ol>
             <li><strong>Hva spør oppgaven etter?</strong> Kjøretid T, CPI eller f.</li>
-            <li><strong>Hva er oppgitt?</strong> I, CPI og f. Frekvensen er ofte i GHz.</li>
             <li><strong>Sykler:</strong> I · CPI.</li>
-            <li><strong>Tid:</strong> T = (I · CPI) / f. Du deler på f fordi P = 1 / f.</li>
-            <li><strong>Enheter:</strong> 1 GHz = 10⁹ Hz. Regn i hertz, slik at svaret blir i sekunder.</li>
+            <li><strong>Tid:</strong> T = (I · CPI) / f. Enheter: 1 GHz = 10⁹ Hz.</li>
           </ol>
         </Boks>
         <Boks tittel="Prosentvis ytelsesforbedring" variant="tips">
@@ -304,12 +351,12 @@ export function Tema13() {
 
       <section>
         <h3>Eksamensoppgave</h3>
-        <EksamenBoks
+        <Oppgavekort
           kilde="K26 oppgave 5.5: forslag til optimalisering"
-          sporsmal="Foreslå én optimalisering som reduserer kjøretiden. Begrunn den, og estimer den prosentvise ytelsesforbedringen. Oppgaven viser samlebåndsprogrammet fra oppgave 5.3 og 5.4, med 35 klokkesykler."
-          finne={<p>Én optimalisering, begrunnelsen for den, og forbedringen i prosent.</p>}
+          tittel="Optimalisering av samlebåndsprogram"
+          oppgave={<p>Foreslå én optimalisering som reduserer kjøretiden. Begrunn den, og estimer den prosentvise ytelsesforbedringen. Oppgaven viser samlebåndsprogrammet fra oppgave 5.3 og 5.4, med 35 klokkesykler.</p>}
           kunne={["Redusert kjøretid og økt ytelse er ikke det samme", "Forbedring = u / n − 1"]}
-          steg={
+          losning={
             <EksamenSteg>
               <li><strong>Optimalisering:</strong> bytt rekkefølgen på de to add-instruksjonene i løkka, slik at lesebruken av x7 ikke gir stans. Det sparer 1 sykel i hver av de 4 iterasjonene, altså 4 sykler totalt.</li>
               <li><strong>Ny kjøretid:</strong> 35 − 4 = 31 sykler. Forbedring: 35 / 31 − 1 = <strong>12,9 %</strong>.</li>
@@ -319,14 +366,14 @@ export function Tema13() {
           svar={
             <>
               <p>Foreslå å bytte rekkefølgen på add-instruksjonene. Det sparer 4 sykler, og ytelsen øker med 12,9 %.</p>
-              <p>Sensorene påpeker at det er <strong>ikke det samme</strong> å redusere kjøretiden og å øke ytelsen. Se begrepene over.</p>
+              <p>Sensorene påpeker at det er <strong>ikke det samme</strong> å redusere kjøretiden og å øke ytelsen.</p>
             </>
           }
         />
       </section>
 
       <section>
-        <h3>Prøv selv: egenutviklede spørsmål</h3>
+        <h3>Prøv selv</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Maskin A bruker 60 s, og maskin B bruker 72 s på samme program. Hvor mange sekunder raskere er A? Hva er speedup, og hva er den prosentvise ytelsesforbedringen?">
           <p>Differanse: 72 − 60 = <strong>12 s</strong>. Speedup: 72 / 60 = <strong>1,2</strong>. Prosentvis forbedring: 72 / 60 − 1 = <strong>20 %</strong>.</p>
@@ -343,7 +390,6 @@ export function Tema13() {
       </section>
 
       <section>
-        <h3>Oppsummering</h3>
         <Boks tittel="Det viktigste fra tema 1.3" variant="tips">
           <ul>
             <li>Kjøretid er den viktigste ytelsesmåten. Lavere kjøretid er bedre.</li>
@@ -372,7 +418,7 @@ export function Tema14() {
 
       <section>
         <h3>Hvorfor flere kjerner?</h3>
-        <p>Ytelsesforbedringen kom tidligere først og fremst fra parallellitet mellom instruksjoner. Nå kommer den fra parallellitet mellom tråder og programmer. Derfor har nesten alle prosessorer flere kjerner.</p>
+        <p>Ytelsen kommer nå fra parallellitet mellom tråder og programmer, ikke bare mellom instruksjoner.</p>
         <Figur tekst="Fire oppgaver på 4 s hver tar 16 s på én kjerne, og 4 s når de kjører samtidig på fire kjerner.">
           <FigurKjerner />
         </Figur>
@@ -382,7 +428,6 @@ export function Tema14() {
         <h3>Amdahls lov</h3>
         <p>Gevinsten av en optimalisering er begrenset av den delen du ikke optimaliserer. Mål først, og optimaliser deretter det som tar mest tid. Prinsippet kalles «make the common case fast».</p>
         <p>Symbolene er <code>T</code> den opprinnelige kjøretiden, <code>f</code> andelen som forbedres (40 % skrives som 0,4), og <code>s</code> forbedringsfaktoren.</p>
-        <p className="t4160-formel"><strong>ny tid = T · (1 − f) + T · f / s</strong></p>
         <p className="t4160-formel"><strong>speedup = T / ny tid = 1 / ((1 − f) + f / s)</strong></p>
         <Figur tekst="Bare multiplikasjonen er forbedret, og den blir to ganger raskere. Den grå delen er uendret.">
           <FigurAmdahlTidslinje />
@@ -390,11 +435,10 @@ export function Tema14() {
         <Figur tekst="Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
           <FigurAmdahl />
         </Figur>
-        <p>Multiplikasjonen 2 ganger raskere gir 90 s, altså 11 % forbedring. Addisjonen 2 ganger raskere gir 85 s, altså 18 %. Fjerner du lesingen av inndata, blir det 99 s, altså 1 %.</p>
+        <p>Multiplikasjonen 2 ganger raskere gir 11 % forbedring. Addisjonen 2 ganger raskere gir 18 %. Fjerner du lesingen av inndata, gir det 1 %.</p>
         <Figur tekst="Med 90 % forbedret blir speedupen aldri større enn 10, selv om s går mot uendelig.">
           <FigurAmdahlTak />
         </Figur>
-        <p>Prøv Amdahls lov med egne tall:</p>
         <AmdahlKalkulator />
       </section>
 
@@ -402,7 +446,6 @@ export function Tema14() {
         <h3>Metode</h3>
         <Boks tittel="Speedup med Amdahls lov" variant="tips">
           <ol>
-            <li><strong>Hva spør oppgaven etter?</strong> Speedup, ny kjøretid eller forbedring i prosent.</li>
             <li><strong>Hva er oppgitt?</strong> Andelen f som forbedres og forbedringsfaktoren s. Hvis den delen blir 0,52 ganger så lang, er s = 1 / 0,52.</li>
             <li><strong>Formel:</strong> speedup = 1 / ((1 − f) + f / s).</li>
             <li><strong>Svar med enhet.</strong> Speedup er et forhold, for eksempel 1,17. Forbedring i prosent er speedup − 1.</li>
@@ -412,13 +455,13 @@ export function Tema14() {
 
       <section>
         <h3>Illustrasjon</h3>
-        <EksamenBoks
-          type="illustrasjon"
+        <Oppgavekort
           kilde="Illustrasjon med egne tall"
-          sporsmal="30 % av kjøretiden blir to ganger raskere. Hva er speedupen, og hva er forbedringen i prosent?"
-          finne={<p>Speedupen, og forbedringen i prosent.</p>}
+          tittel="30 % av kjøretiden blir to ganger raskere"
+          type="illustrasjon"
+          oppgave={<p>Hva er speedupen, og hva er forbedringen i prosent?</p>}
           kunne={["Amdahls lov med f og s", "Forbedring = speedup − 1"]}
-          steg={
+          losning={
             <EksamenSteg>
               <li><strong>Den uendrede delen:</strong> 1 − f = 0,7.</li>
               <li><strong>Den forbedrede delen:</strong> f / s = 0,3 / 2 = 0,15.</li>
@@ -430,7 +473,7 @@ export function Tema14() {
       </section>
 
       <section>
-        <h3>Prøv selv: egenutviklede spørsmål</h3>
+        <h3>Prøv selv</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="40 % av programmet forbedres med faktor 4. Hva er speedupen?">
           <p>1 / (0,6 + 0,4 / 4) = 1 / 0,7 = <strong>1,43</strong>.</p>
@@ -444,7 +487,6 @@ export function Tema14() {
       </section>
 
       <section>
-        <h3>Oppsummering</h3>
         <Boks tittel="Det viktigste fra tema 1.4" variant="tips">
           <ul>
             <li>Prosessorer har flere kjerner, fordi parallellitet mellom tråder og programmer gir mest i dag.</li>
@@ -476,25 +518,22 @@ export function Tema21() {
 
       <section>
         <h3>Instruksjonssettet</h3>
-        <p>Instruksjonssettet (ISA) er grensesnittet mellom programvare og maskinvare. Vi bruker <strong>RISC-V</strong>, som er en åpen standard. En aritmetisk instruksjon har én operasjon og tre operander:</p>
-        <p><code>add x11, x13, x14</code> betyr: legg sammen verdiene i x13 og x14, og skriv summen til x11.</p>
-        <Figur tekst="Verdiene i x13 og x14 legges sammen, og summen skrives til x11.">
+        <p>Instruksjonssettet (ISA) er grensesnittet mellom programvare og maskinvare. Vi bruker <strong>RISC-V</strong>, som er en åpen standard. En aritmetisk instruksjon har én operasjon og tre operander.</p>
+        <Figur tekst="add x11, x13, x14: verdiene i x13 og x14 legges sammen, og summen skrives til x11.">
           <FigurRegistre />
         </Figur>
       </section>
 
       <section>
         <h3>Fra uttrykk til assembly</h3>
-        <p>Del uttrykket opp i delregninger. Hver operasjon blir én instruksjon, og hver variabel får sitt eget register.</p>
         <Figur tekst="f = (g + h) − (i + j). Den innerste delen blir først, og resultatet bruker sub.">
           <FigurUttrykkTre />
         </Figur>
         <Boks tittel="Metode: oversett f = (g + h) − (i + j)" variant="tips">
           <ol>
-            <li><strong>Hva spør oppgaven etter?</strong> Assemblykode som gir f.</li>
             <li><strong>Velg registre</strong> for g, h, i, j og f. Registervalget er fritt, så lenge hver variabel har sitt eget.</li>
-            <li><strong>Skriv delregningene:</strong> <code>add x5, x11, x12</code> gir x5 = g + h. <code>add x6, x13, x14</code> gir x6 = i + j.</li>
-            <li><strong>Skriv resultatet:</strong> <code>sub x10, x5, x6</code> gir f.</li>
+            <li><strong>Delregninger:</strong> <code>add x5, x11, x12</code> gir x5 = g + h. <code>add x6, x13, x14</code> gir x6 = i + j.</li>
+            <li><strong>Resultatet:</strong> <code>sub x10, x5, x6</code> gir f.</li>
           </ol>
         </Boks>
       </section>
@@ -504,11 +543,11 @@ export function Tema21() {
         <div className="t4160-begrep-rad">
           <div className="t4160-begrep">
             <strong>1. Regelmessighet forenkler</strong>
-            <p>Alle aritmetiske instruksjoner har samme form: én operasjon og tre operander. Det gjør maskinen enklere å bygge og å forstå.</p>
+            <p>Alle aritmetiske instruksjoner har samme form: én operasjon og tre operander.</p>
           </div>
           <div className="t4160-begrep">
             <strong>2. Mindre er raskere</strong>
-            <p>Det er 32 registre, x0 til x31, og hvert er 32 bit. Konstanter står i instruksjonen som en <strong>immediate</strong>, for eksempel i <code>addi</code>.</p>
+            <p>32 registre, x0 til x31, og hvert er 32 bit. Konstanter står i instruksjonen som en <strong>immediate</strong>, for eksempel i <code>addi</code>.</p>
           </div>
         </div>
         <p>Designprinsipp 3, kompromisset med flere instruksjonsformater, står i forelesning 3.</p>
@@ -516,12 +555,11 @@ export function Tema21() {
 
       <section>
         <h3>Feltene i en instruksjon</h3>
-        <p>En instruksjon er et 32-bit tall. Hvert felt har sin plass. Fargene er de samme i alle figurene i faget.</p>
+        <p>En instruksjon er et 32-bit tall. Hvert felt har sin plass, og fargene er de samme i alle figurene i faget.</p>
         <Figur tekst="add x11, x13, x14 delt i felt. rd er turkis, rs1 grønn, rs2 rosa, og opcode står alltid nederst.">
           <FigurInstruksjonsfelt />
         </Figur>
-        <p>Når en oppgave spør om feltverdier, slår du opp formatet på referansekortet. Der står bitposisjonene for hvert felt.</p>
-        <Figur tekst="Slik står bitposisjonene for R-format på referansekortet. Feltene under er de samme som i figuren over.">
+        <Figur tekst="R-format på referansekortet. Feltene er de samme som i figuren over.">
           <FigurRefKortRFormat />
         </Figur>
         <ReferansekortKnapp sted="bit-diagrammet for R-format, som viser bit 31–25 til 6–0" />
@@ -540,28 +578,28 @@ export function Tema21() {
         <Figur tekst="Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
           <FigurOrdIMinnet />
         </Figur>
-        <p><code>lw rd, imm(rs1)</code> henter et ord fra minnet. Adressen er verdien i rs1 pluss offset.</p>
         <Figur tekst="Adressen i lw x9, 8(x14): verdien i x14 pluss 8.">
           <FigurLwAdresse />
         </Figur>
         <Boks tittel="Metode: adressen i lw og sw" variant="tips">
           <ol>
-            <li>Finn basisregisteret, og verdien i det.</li>
-            <li>Legg til offset (tallet foran parentesen).</li>
-            <li>Det er adressen. For <code>lw x9, 8(x14)</code> med x14 = 0x10000000 er adressen 0x10000008.</li>
+            <li>Finn basisregisteret, og verdien i det. Legg til offset (tallet foran parentesen).</li>
+            <li>For <code>lw x9, 8(x14)</code> med x14 = 0x10000000 er adressen 0x10000008.</li>
           </ol>
         </Boks>
       </section>
 
       <section>
         <h3>Eksamensoppgave</h3>
-        <EksamenBoks
+        <Oppgavekort
           kilde="D24 oppgave 1.3: adressen i lw"
-          sporsmal="Hvordan regner lw x7, 8(x6) ut adressen som skal lastes fra minnet?"
-          finne={<p>Hvilken adresse lw leser fra, og hvordan den regnes ut.</p>}
-          paaKortet={["Instruksjonen lw: formatet er I, og syntaksen er rd, imm(rs1). Finn den i instruksjonslisten."]}
+          tittel="Adressen i lw"
+          oppgave={<>
+            <p>Hvordan regner lw x7, 8(x6) ut adressen som skal lastes fra minnet?</p>
+            <p className="t4160-merk">Formatet for lw står i instruksjonslisten på referansekortet.</p>
+          </>}
           kunne={["Adressen er basisregisteret pluss offset"]}
-          steg={
+          losning={
             <EksamenSteg>
               <li><strong>Basisregisteret</strong> er x6. Verdien i x6 er grunnadressen.</li>
               <li><strong>Offset</strong> er 8, tallet foran parentesen.</li>
@@ -573,12 +611,12 @@ export function Tema21() {
       </section>
 
       <section>
-        <h3>Prøv selv: egenutviklede spørsmål</h3>
+        <h3>Prøv selv</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Oversett tilbake til et uttrykk: add x5, x11, x12, add x6, x13, x14 og sub x10, x5, x6. Hvilket uttrykk gir x10?">
           <p>x5 = g + h og x6 = i + j, så x10 = x5 − x6 = <strong>(g + h) − (i + j)</strong>.</p>
         </Svar>
-                <Svar sporsmal="Hva gjør add x11, x13, x14?">
+        <Svar sporsmal="Hva gjør add x11, x13, x14?">
           <p>Legger verdiene i x13 og x14 sammen, og lagrer summen i x11.</p>
         </Svar>
         <Svar sporsmal="x2 inneholder 0x10000000. Hvilken adresse leser lw x9, 12(x2)? Og hva er feltverdiene rs1, rd og imm i binær?">
@@ -590,7 +628,6 @@ export function Tema21() {
       </section>
 
       <section>
-        <h3>Oppsummering</h3>
         <Boks tittel="Det viktigste fra tema 2.1" variant="tips">
           <ul>
             <li>Et uttrykk blir til instruksjoner med én operasjon og tre operander.</li>
@@ -622,11 +659,13 @@ export function Tema22() {
 
       <section>
         <h3>Binært og heksadesimalt</h3>
-        <p>Datamaskinen bruker binære tall. Heksadesimalt er mer kompakt, fordi hvert heksasiffer tilsvarer fire bit.</p>
+        <p>Hvert heksasiffer tilsvarer fire bit.</p>
         <Figur tekst="0x7FB er 0111 1111 1011 i binær. Gruppér bitene i fire, fra høyre.">
           <FigurHexBit />
         </Figur>
-        <HexTabell />
+        <Svar sporsmal="Heksadesimal tabell (0–F)">
+          <HexTabell />
+        </Svar>
       </section>
 
       <section>
@@ -638,18 +677,14 @@ export function Tema22() {
         <Figur tekst="Åtte bit med to's komplement. Vektene står over hver bit. 00000101 er 5, og 11111011 er −5.">
           <FigurTwosComplement />
         </Figur>
-        <Figur tekst="To's komplement av −5 i 8 bit: start med 5, inverter alle bit, og legg til 1.">
-          <FigurTwosComplementSteg />
-        </Figur>
+        <TwosTrinn />
         <Boks tittel="Metode: fra desimal til to's komplement" variant="tips">
           <ol>
-            <li>Skriv |verdien| som n-bit binært tall. For −5 i 8 bit: 0000 0101.</li>
-            <li>Inverter alle bit: 1111 1010. Legg til 1: 1111 1011.</li>
-            <li>Svar med antall bit. I heksadesimal er det 0xFB.</li>
+            <li>Skriv |verdien| som n-bit binært tall, og inverter alle bit.</li>
+            <li>Legg til 1. For −5 i 8 bit: 0000 0101 → 1111 1010 → 1111 1011, som er 0xFB.</li>
           </ol>
           <p>Fra bitmønster til desimal: er fortegnsbiten 1, regner du verdien uten fortegn og trekker fra 2<sup>n</sup>. For 1111 1011: 251 − 256 = −5.</p>
         </Boks>
-        <p>Skriv inn et tall og se bitmønsteret. Du kan også skrive et bitmønster og se hva det betyr:</p>
         <TallKalkulator />
       </section>
 
@@ -660,8 +695,7 @@ export function Tema22() {
         <Figur tekst="Fortegnsbiten kopieres til venstre. Verdien er −5 både i 8 og 12 bit.">
           <FigurFortegnsutvidelse />
         </Figur>
-        <p>Et resultat kan bli for stort for antall bit. For 8 bit med fortegn gir 127 + 1 resultatet −128, og det er feil.</p>
-        <p>Ved addisjon av to tall med samme fortegn oppstår overflyt når resultatet får motsatt fortegn. To positive tall kan gi et negativt, og to negative tall kan gi et positivt. Tall med ulikt fortegn kan ikke gi overflyt ved addisjon.</p>
+        <p>Ved addisjon av to tall med samme fortegn oppstår overflyt når resultatet får motsatt fortegn. Tall med ulikt fortegn kan ikke gi overflyt ved addisjon. For 8 bit med fortegn gir 127 + 1 resultatet −128.</p>
         <Figur tekst="Overflyt med 8 bit og fortegn. 127 + 1 blir −128.">
           <FigurOverflyt />
         </Figur>
@@ -669,7 +703,7 @@ export function Tema22() {
 
       <section>
         <h3>Skift</h3>
-        <p>Venstreskift med én plass er det samme som å gange med 2. Ved høyreskift fylles det inn nye bit. Logisk skift setter nye bit til 0. Aritmetisk skift kopierer fortegnsbiten.</p>
+        <p>Venstreskift med én plass er det samme som å gange med 2. Logisk skift setter nye bit til 0. Aritmetisk skift kopierer fortegnsbiten.</p>
         <Figur tekst="1111 0000 er −16 med fortegn. Logisk skift gir 0011 1100, og aritmetisk gir 1111 1100.">
           <FigurSkift />
         </Figur>
@@ -677,12 +711,12 @@ export function Tema22() {
 
       <section>
         <h3>Eksamensoppgaver</h3>
-        <EksamenBoks
+        <Oppgavekort
           kilde="K26 oppgave 1.2 og 1.3: 0xFF6A0293"
-          sporsmal="Instruksjonen 0xFF6A0293 er gitt i hex. Angi feltene i binær, og skriv instruksjonen i assembly. Felt som ikke brukes, skrives «IB»."
-          finne={<p>Feltverdiene i binær, og instruksjonen i assembly.</p>}
+          tittel="Instruksjonen 0xFF6A0293"
+          oppgave={<p>Instruksjonen 0xFF6A0293 er gitt i hex. Angi feltene i binær, og skriv instruksjonen i assembly. Felt som ikke brukes, skrives «IB».</p>}
           kunne={["Gjøre om hvert heksasiffer til fire bit", "Lese feltene fra bit 31 til 0", "Felt som ikke brukes (rs2 og func7 her), skrives «IB»"]}
-          steg={
+          losning={
             <EksamenSteg>
               <li><strong>Binært:</strong> 1111 1111 0110 1010 0000 0010 1001 0011.</li>
               <li><strong>Opcode</strong> er bit 6–0: 0010011. Det er I-type aritmetikk. <strong>Funct3</strong> er bit 14–12: 000, og det er addi.</li>
@@ -693,12 +727,12 @@ export function Tema22() {
           }
           svar={<p>Instruksjonen er <code>addi x5, x20, -10</code>.</p>}
         />
-        <EksamenBoks
+        <Oppgavekort
           kilde="D25 oppgave 1.2: andi x5, x4, 0x7fb"
-          sporsmal="Angi maskinkode for instruksjonen andi x5, x4, 0x7fb."
-          finne={<p>Immediate-feltet, rs1 og rd i binær, og funct3.</p>}
+          tittel="andi med heksadesimal konstant"
+          oppgave={<p>Angi maskinkode for instruksjonen andi x5, x4, 0x7fb.</p>}
           kunne={["Heks til binær, med fire bit per siffer", "Funct3 for andi er 111"]}
-          steg={
+          losning={
             <EksamenSteg>
               <li><strong>Immediate:</strong> 0x7 = 0111, 0xF = 1111 og 0xB = 1011. Det gir 0111 1111 1011, som er 2043.</li>
               <li><strong>rs1 = x4</strong> er 00100, og <strong>rd = x5</strong> er 00101.</li>
@@ -706,12 +740,12 @@ export function Tema22() {
           }
           svar={<p>Immediate er 0111 1111 1011, rs1 er 00100, rd er 00101, og funct3 er 111.</p>}
         />
-        <EksamenBoks
+        <Oppgavekort
           kilde="D25 oppgave 1.3: sw x30, −16(x14)"
-          sporsmal="Angi maskinkode for instruksjonen sw x30, −16(x14)."
-          finne={<p>Immediate-feltet for −16 i 12 bit, og hvordan du kontrollerer det.</p>}
+          tittel="sw med negativ offset"
+          oppgave={<p>Angi maskinkode for instruksjonen sw x30, −16(x14). Kontroller immediate-feltet for −16 i 12 bit.</p>}
           kunne={["Negative tall i to's komplement", "Kontrollere svaret ved å regne tilbake"]}
-          steg={
+          losning={
             <EksamenSteg>
               <li><strong>Positivt tall:</strong> 16 = 0000 0001 0000.</li>
               <li><strong>Invertert og pluss 1:</strong> 1111 1110 1111 + 1 = 1111 1111 0000.</li>
@@ -723,7 +757,7 @@ export function Tema22() {
       </section>
 
       <section>
-        <h3>Prøv selv: egenutviklede spørsmål</h3>
+        <h3>Prøv selv</h3>
         <p className="t4160-merk">Øvingsoppgaver. De er ikke eksamensoppgaver.</p>
         <Svar sporsmal="Hva er 0x2A i binær og i desimal?">
           <p>0010 1010, altså <strong>42</strong>.</p>
@@ -746,7 +780,6 @@ export function Tema22() {
       </section>
 
       <section>
-        <h3>Oppsummering</h3>
         <Boks tittel="Det viktigste fra tema 2.2" variant="tips">
           <ul>
             <li>Hex: fire bit per siffer. Desimal med fortegn: to's komplement.</li>

@@ -837,3 +837,7 @@
 .fl-root .t4160-husk > div { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); border-top: 3px solid var(--accent); background: var(--surface); font-size: 0.95rem; }
 .fl-root .t4160-konverter-felt { align-items: flex-end; }
 .fl-root .t4160-konverter-felt label { flex: 1 1 140px; }
+
+/* F2: steg for steg med faste knapper. Knappene flytter seg ikke når en knapp er deaktivert. */
+.fl-root .t4160-sim-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.fl-root .t4160-trinn-tekst { min-height: 3.2em; margin: 6px 0 4px; }
