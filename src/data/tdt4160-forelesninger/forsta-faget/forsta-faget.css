@@ -56,6 +56,9 @@
 .fl-root .forsta-tema dd { margin: 0; line-height: 1.5; color: var(--fg); }
 .fl-root .forsta-tema-tekst { min-width: 0; }
 .fl-root .forsta-tema-figur { margin: 0; min-width: 0; }
+/* De små figurene i temaene og idéene fyller kolonnen, slik at tekst i figuren ikke blir for liten. */
+.fl-root .forsta-tema-figur svg,
+.fl-root .forsta-ide svg { max-width: min(100%, 420px) !important; }
 
 /* De fire idéene i et 2x2-rutenett. */
 .fl-root .forsta-ideer-tittel { margin-top: 28px; }
