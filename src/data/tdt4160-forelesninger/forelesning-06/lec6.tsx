@@ -1,7 +1,8 @@
 import { type ReactNode } from "react";
 import { Figur } from "../shared/innhold";
 import { EksamenD24Flersykel, EksamenD25Flyttall, EksamenK26Flersykel, EksamenK26Flyttall } from "./lec6-eksamen";
-import { FeltBits, FeltBits8, FigurLwSti, FigurTallinje } from "./lec6-visuelt";
+import { FeltBits, FeltBits8, FigurTallinje } from "./lec6-visuelt";
+import { KritiskStiFigur } from "./lec6-kritisk";
 import { FlersyklusDatasti, FlersyklusLab } from "./lec6-datasti";
 import { SimIeee, SimKonvertering, SimRegning, SimToy, SimYtelse } from "./lec6-sim";
 import { EKSAMENSSIGNAL, LAREBOKSIGNAL, LATENS_PS, SINGLE, SYKEL_BEGRUNNELSE, TILSTANDER, tilFlyttall, toyFraBits } from "./lec6-logikk";
@@ -276,7 +277,7 @@ export function Tema66() {
       </table>
       <p>Enkeltsyklus: R-type 600 ps, lw 800 ps, sw 700 ps og beq 500 ps. Lengste sti, lw, gir klokkeperioden 800 ps. Med 200 ps slack blir makshastigheten 1 / (800 + 200) ps = 1 GHz.</p>
       <Figur tekst="Den kritiske stien for lw. Latensene legges etter hverandre, og klokkeperioden må være minst like lang.">
-        <FigurLwSti />
+        <KritiskStiFigur />
       </Figur>
       <ul>
         <li>Stien er summen av latensene langs veien: 200 + 100 + 200 + 200 + 100 = 800 ps.</li>
