@@ -132,9 +132,6 @@ export function KontrollflytKart({ linjer, pc, linje, maskin }: { linjer: string
         {hopp && mal !== undefined && mal <= linjer.length && (
           <path d={`M 62 ${y(aktiv)} C 6 ${y(aktiv)}, 6 ${y(mal)}, 62 ${y(mal)}`} fill="none" style={{ stroke: rolleFarge("pc") }} strokeWidth={3} markerEnd="url(#pil-hopp)" />
         )}
-        {!hopp && aktiv + 1 <= linjer.length && (
-          <line x1={34} y1={y(aktiv) + 14} x2={34} y2={y(aktiv + 1) - 14} strokeWidth={2} strokeDasharray="4 4" style={{ stroke: "var(--muted)" }} />
-        )}
       </svg>
       <ol className="t4160-kontroll-liste">
         {linjer.map((l, n) => {
