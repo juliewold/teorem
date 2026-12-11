@@ -6,7 +6,7 @@ import { LectureTopicLink, LectureTopicProgress } from "../../components/progres
 import { useLectureTopicProgress } from "../../components/progress/LectureTopicProgress/useLectureTopicProgress";
 import { progressKey, temaIndex } from "../tdt4120-forelesninger/temaNavigasjon";
 import { LaeringsmalBoks } from "../tdt4120-forelesninger/shared/laeringsmal-boks";
-import { COURSE_LECTURES, type LectureInfo } from "./lectureIndex";
+import { COURSE_LECTURES, VISIBLE_LECTURES, type LectureInfo } from "./lectureIndex";
 import { LAERINGSMAL_FOR_FORELESNING, laeringsmalForTema } from "./laeringsmal";
 import { FL_BASE } from "./routes";
 import { OversiktF1 } from "./forelesning-01/lec1";
@@ -66,7 +66,7 @@ const CONTENT: Record<string, LectureContent> = {
   f13: { themes: [TEMA_131, TEMA_133, TEMA_132, TEMA_134, TEMA_135, TEMA_136, TEMA_137], Oversikt: OversiktF13 },
 };
 
-const READY_LECTURES = COURSE_LECTURES.filter(lecture => lecture.ready);
+const READY_LECTURES = VISIBLE_LECTURES.filter(lecture => lecture.ready);
 
 function lectureHref(key: string) {
   return FL_BASE + "/" + key;
@@ -84,7 +84,7 @@ export function Home() {
       <section className="fl-group">
         <h2>Forelesninger</h2>
         <div className="fl-grid">
-          {COURSE_LECTURES.map(lecture => <LectureCard key={lecture.key} lecture={lecture} />)}
+          {VISIBLE_LECTURES.map(lecture => <LectureCard key={lecture.key} lecture={lecture} />)}
         </div>
       </section>
       <p className="t4160-merk">
@@ -241,7 +241,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
 // Path below the lecture base path, for example "f1/1". The page wrapper gets it from the router.
 export function ForelesningerApp({ path }: { path: string }) {
   const parts = path.split("/").filter(Boolean);
-  const lecture = COURSE_LECTURES.find(item => item.key === parts[0]);
+  const lecture = VISIBLE_LECTURES.find(item => item.key === parts[0]);
   if (!lecture || !lecture.ready) return <div className="wrap"><main><Home /></main></div>;
   const theme = parts[1] === undefined ? 0 : (Number(parts[1]) || 0);
   return <div className="wrap"><main><LectureView key={lecture.key} lecKey={lecture.key} theme={theme} /></main></div>;

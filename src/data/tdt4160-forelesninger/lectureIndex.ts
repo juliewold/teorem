@@ -1,7 +1,9 @@
 // Forelesningene i TDT4160 i rekkefølgen i semesterplanen. `key` er adressen (…/f1, …/e1).
-// Titlene for F12 og F13 er foreløpige.
+// Titlene for F12 og F13 er foreløpige. F13 er skjult til den skal vises igjen.
 // `ready` er satt når innholdet er bygget og kontrollert. F1–F9 og E1–E2 er ferdige.
-export type LectureInfo = { key: string; heading: string; title: string; ready: boolean };
+// `hidden` skjuler forelesningen fra forsiden, navigasjonen og direkte adresser for studenter, uten å slette innholdet.
+// Fjern flagget for å vise forelesningen igjen.
+export type LectureInfo = { key: string; heading: string; title: string; ready: boolean; hidden?: boolean };
 
 const ENTRIES: Array<Omit<LectureInfo, "ready"> & { ready?: boolean }> = [
   { key: "f1", heading: "Forelesning 1", title: "Introduksjon og ytelse", ready: true },
@@ -18,7 +20,10 @@ const ENTRIES: Array<Omit<LectureInfo, "ready"> & { ready?: boolean }> = [
   { key: "f10", heading: "Forelesning 10", title: "Minneteknologi og bedre hurtigbuffer", ready: true },
   { key: "f11", heading: "Forelesning 11", title: "Virtuelt minne", ready: true },
   { key: "f12", heading: "Forelesning 12", title: "Multiprosessorer og akseleratorer", ready: true },
-  { key: "f13", heading: "Forelesning 13", title: "Ønskereprise", ready: true },
+  { key: "f13", heading: "Forelesning 13", title: "Ønskereprise", ready: true, hidden: true },
 ];
 
 export const COURSE_LECTURES: LectureInfo[] = ENTRIES.map(entry => ({ ready: false, ...entry }));
+
+// Forelesningene som studenten ser. Skjulte forelesninger er med i COURSE_LECTURES, men ikke her.
+export const VISIBLE_LECTURES: LectureInfo[] = COURSE_LECTURES.filter(lecture => !lecture.hidden);

@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import {
-  KONSISTENS_OPS, FLETINGER, START_KOHERENS, LAREBOKEN_540, amdahl, amdahlKommunikasjon, flynnEksempel, kjorFletting, kjorKoherens,
+  KONSISTENS_OPS, FLETINGER, START_KOHERENS, LAREBOKEN_540, amdahl, amdahlKommunikasjon, flynnEksempel, kjorKoherens,
   lovligeUtfall, numaLatens, roofline, simdForgrening, type Flynn, type Handling, type Koherens,
 } from "./lec12-logikk";
 import { f12Stil, type F12Rolle } from "./lec12-farger";
@@ -51,6 +51,17 @@ function Valg<T extends string | number>({ verdier, valgt, sett, navn, vis = Str
   );
 }
 
+// To kolonner på bred skjerm: knapper og figur står fast til venstre, og forklaring og steg står til høyre.
+// Samme prinsipp som i F4 og F6, slik at figuren og det aktive steget er synlige samtidig.
+function Delt({ venstre, hoyre }: { venstre: ReactNode; hoyre: ReactNode }) {
+  return (
+    <div className="t4160-f12-delt">
+      <div className="t4160-f12-delt-venstre">{venstre}</div>
+      <div className="t4160-f12-delt-hoyre">{hoyre}</div>
+    </div>
+  );
+}
+
 // ---- Simulering 1: Flynns taksonomi ----
 
 const TYPER: { type: Flynn; tittel: string }[] = [
@@ -70,44 +81,66 @@ export function SimFlynn() {
   const data = Array.from({ length: n }, (_, i) => i + 1);
   return (
     <Simboks tittel="Flynns taksonomi: samme oppgave, fire måter å utføre den på">
-      <p className="t4160-f12-sim-tekst">Oppgaven er å legge til 1 til hvert av tallene 1 til {n}. Velg hvordan maskinen gjør det.</p>
-      <Valg verdier={TYPER.map(t => t.type)} valgt={type} sett={setType} navn="Velg Flynn-klasse" vis={v => v} />
-      <Valg verdier={[2, 4, 8] as const} valgt={n as 2 | 4 | 8} sett={setN} navn="Antall dataelementer" vis={v => `n = ${v}`} />
-      <p className="t4160-f12-sim-tekst"><strong>{TYPER.find(t => t.type === type)?.tittel}</strong></p>
-      <div className="t4160-f12-flynn" aria-label={`Prosessorer og strømmer for ${type}`}>
-        <div className="t4160-f12-flynn-rad">
-          <span className="t4160-f12-flynn-etikett">Prosessorer</span>
-          {Array.from({ length: e.prosessorer }, (_, i) => (
-            <span key={i} className="t4160-f12-enhet" style={{ background: f12Stil("prosessor").bg, borderColor: f12Stil("prosessor").c, color: f12Stil("prosessor").tekst }}>
-              {e.prosessorer === 1 && type === "SIMD" ? "Én prosessor" : `P${i}`}
-            </span>
-          ))}
-        </div>
-        <div className="t4160-f12-flynn-rad">
-          <span className="t4160-f12-flynn-etikett">Instruksjoner</span>
-          {type === "SISD" && <Brikke rolle="instruksjon">+1 (én om gangen)</Brikke>}
-          {type === "SIMD" && <Brikke rolle="instruksjon">+1 på alle baner</Brikke>}
-          {type === "MIMD" && data.map(i => <Brikke key={i} rolle="instruksjon">{`+1 · P${i - 1}`}</Brikke>)}
-          {type === "MISD" && data.map((_, i) => <Brikke key={i} rolle="instruksjon">{MISD_OPERASJONER[i] ?? "+1"}</Brikke>)}
-        </div>
-        <div className="t4160-f12-flynn-rad">
-          <span className="t4160-f12-flynn-etikett">Data</span>
-          {type === "MISD"
-            ? <Brikke rolle="data">a = 1 gjennom alle steg</Brikke>
-            : data.map(i => <Brikke key={i} rolle="data">{`a${i - 1} = ${i}`}</Brikke>)}
-        </div>
-      </div>
-      <h5 className="t4160-f12-sim-under">Klokkesykler og speedup</h5>
-      <ul className="t4160-f12-formler">
-        <li>Klokkesykler: <Brikke rolle="tilstand">{e.klokkesykler}</Brikke> for å behandle {type === "MISD" ? "ett element" : `${n} element${n === 1 ? "" : "er"}`}.</li>
-        <li>Speedup mot SISD: {e.klokkesykler < n ? `${n} / ${e.klokkesykler}` : `${kort(e.speedupMotSISD, 0)}`} = <Brikke rolle="resultat">{kort(e.speedupMotSISD, 0)}</Brikke>.</li>
-      </ul>
-      <p className="t4160-f12-merk">
-        {type === "MISD" && "MISD gir ingen speedup for ett element. Den er mest brukt som samlebånd med mange steg, og har få moderne eksempler."}
-        {type === "SIMD" && "Alle banene gjør samme operasjon, så instruksjonen hentes én gang for alle elementene."}
-        {type === "MIMD" && "Hver prosessor kjører sin egen instruksjon, og alle er ferdige på samme sykel i dette eksemplet."}
-        {type === "SISD" && "Én instruksjon om gangen. Med n elementer tar det n sykler."}
-      </p>
+      <Delt
+        venstre={<>
+          <p className="t4160-f12-sim-tekst">Oppgaven er å legge til 1 til hvert av tallene 1 til {n}. Velg hvordan maskinen gjør det.</p>
+          <div className="t4160-f12-flynn-matrise" role="group" aria-label="Velg Flynn-klasse">
+            <span />
+            <span className="t4160-f12-flynn-akse">Én datastrøm</span>
+            <span className="t4160-f12-flynn-akse">Mange datastrømmer</span>
+            <span className="t4160-f12-flynn-akse">Én instruksjonsstrøm</span>
+            {(["SISD", "SIMD"] as const).map(k => (
+              <button key={k} type="button" className={`t4160-f12-flynn-celle${type === k ? " t4160-f12-aktiv" : ""}`} aria-pressed={type === k} onClick={() => setType(k)}>
+                <strong>{k}</strong> <span>{TYPER.find(t => t.type === k)?.tittel.split(": ")[1]}</span>
+              </button>
+            ))}
+            <span className="t4160-f12-flynn-akse">Mange instruksjonsstrømmer</span>
+            {(["MISD", "MIMD"] as const).map(k => (
+              <button key={k} type="button" className={`t4160-f12-flynn-celle${type === k ? " t4160-f12-aktiv" : ""}`} aria-pressed={type === k} onClick={() => setType(k)}>
+                <strong>{k}</strong> <span>{TYPER.find(t => t.type === k)?.tittel.split(": ")[1]}</span>
+              </button>
+            ))}
+          </div>
+          <Valg verdier={[2, 4, 8] as const} valgt={n as 2 | 4 | 8} sett={setN} navn="Antall dataelementer" vis={v => `n = ${v}`} />
+          <p className="t4160-f12-sim-tekst"><strong>{TYPER.find(t => t.type === type)?.tittel}</strong></p>
+          <div className="t4160-f12-flynn" aria-label={`Prosessorer og strømmer for ${type}`}>
+            <div className="t4160-f12-flynn-rad">
+              <span className="t4160-f12-flynn-etikett">Prosessorer</span>
+              {Array.from({ length: e.prosessorer }, (_, i) => (
+                <span key={i} className="t4160-f12-enhet" style={{ background: f12Stil("prosessor").bg, borderColor: f12Stil("prosessor").c, color: f12Stil("prosessor").tekst }}>
+                  {e.prosessorer === 1 && type === "SIMD" ? "Én prosessor" : `P${i}`}
+                </span>
+              ))}
+            </div>
+            <div className="t4160-f12-flynn-rad">
+              <span className="t4160-f12-flynn-etikett">Instruksjoner</span>
+              {type === "SISD" && <Brikke rolle="instruksjon">+1 (én om gangen)</Brikke>}
+              {type === "SIMD" && <Brikke rolle="instruksjon">+1 på alle baner</Brikke>}
+              {type === "MIMD" && data.map(i => <Brikke key={i} rolle="instruksjon">{`+1 · P${i - 1}`}</Brikke>)}
+              {type === "MISD" && data.map((_, i) => <Brikke key={i} rolle="instruksjon">{MISD_OPERASJONER[i] ?? "+1"}</Brikke>)}
+            </div>
+            <div className="t4160-f12-flynn-rad">
+              <span className="t4160-f12-flynn-etikett">Data</span>
+              {type === "MISD"
+                ? <Brikke rolle="data">a = 1 gjennom alle steg</Brikke>
+                : data.map(i => <Brikke key={i} rolle="data">{`a${i - 1} = ${i}`}</Brikke>)}
+            </div>
+          </div>
+        </>}
+        hoyre={<>
+          <h5 className="t4160-f12-sim-under">Klokkesykler og speedup</h5>
+          <ul className="t4160-f12-formler">
+            <li>Klokkesykler: <Brikke rolle="tilstand">{e.klokkesykler}</Brikke> for å behandle {type === "MISD" ? "ett element" : `${n} element${n === 1 ? "" : "er"}`}.</li>
+            <li>Speedup mot SISD: {e.klokkesykler < n ? `${n} / ${e.klokkesykler}` : `${kort(e.speedupMotSISD, 0)}`} = <Brikke rolle="resultat">{kort(e.speedupMotSISD, 0)}</Brikke>.</li>
+          </ul>
+          <p className="t4160-f12-merk">
+            {type === "MISD" && "MISD gir ingen speedup for ett element. Den er mest brukt som samlebånd med mange steg, og har få moderne eksempler."}
+            {type === "SIMD" && "Alle banene gjør samme operasjon, så instruksjonen hentes én gang for alle elementene."}
+            {type === "MIMD" && "Hver prosessor kjører sin egen instruksjon, og alle er ferdige på samme sykel i dette eksemplet."}
+            {type === "SISD" && "Én instruksjon om gangen. Med n elementer tar det n sykler."}
+          </p>
+        </>}
+      />
     </Simboks>
   );
 }
@@ -217,43 +250,51 @@ export function SimAmdahl() {
   const basis = amdahl(T, f, p);
   return (
     <Simboks tittel="Amdahls lov: endre den parallelle andelen og antall prosessorer">
-      <div className="t4160-f12-skjema">
-        <label>Opprinnelig tid T<input className="t4160-f12-velg" type="number" min={1} value={T} onChange={e => setT(Math.max(1, Number(e.target.value) || 1))} /></label>
-        <label>Parallell andel f: {fProsent} %<input type="range" min={0} max={100} step={5} value={fProsent} onChange={e => setFProsent(Number(e.target.value))} /></label>
-        <label>Kommunikasjon per prosessor k: {k}<input type="range" min={0} max={5} step={0.5} value={k} onChange={e => setK(Number(e.target.value))} /></label>
-      </div>
-      <p className="t4160-f12-sim-tekst">Antall prosessorer p:</p>
-      <Valg verdier={PROSESSORER} valgt={p as (typeof PROSESSORER)[number]} sett={setP} navn="Velg antall prosessorer" />
-      <p className="t4160-f12-sim-tekst">Hvilken type skalering vil du se?</p>
-      <Valg verdier={["sterk", "svak"] as const} valgt={modus} sett={setModus} navn="Velg skalering" vis={v => (v === "sterk" ? "Sterk: samme problem" : "Svak: problemet vokser")} />
-      {modus === "sterk" ? (
-        <>
-          <Tidslinje T={T} f={f} p={p} k={k} />
-          <div className="t4160-f12-legend">
-            <Brikke rolle="tilstand">seriell del</Brikke>
-            <Brikke rolle="data">parallell del (f·T/p)</Brikke>
-            <Brikke rolle="advarsel">venter</Brikke>
-            {k > 0 && <Brikke rolle="synk">kommunikasjon</Brikke>}
+      <Delt
+        venstre={<>
+          <div className="t4160-f12-skjema">
+            <label>Opprinnelig tid T<input className="t4160-f12-velg" type="number" min={1} value={T} onChange={e => setT(Math.max(1, Number(e.target.value) || 1))} /></label>
+            <label>Parallell andel f: {fProsent} %<input type="range" min={0} max={100} step={5} value={fProsent} onChange={e => setFProsent(Number(e.target.value))} /></label>
+            <label>Kommunikasjon per prosessor k: {k}<input type="range" min={0} max={5} step={0.5} value={k} onChange={e => setK(Number(e.target.value))} /></label>
           </div>
-          <ol className="t4160-f12-formler" aria-label="Mellomregninger">
-            <li>Seriell del: (1 − f) · T = (1 − {fig(f)}) · {T} = <Brikke rolle="tilstand">{fig(basis.seriell)}</Brikke></li>
-            <li>Parallell del: f · T / p = {fig(f)} · {T} / {p} = <Brikke rolle="data">{fig(basis.parallell)}</Brikke></li>
-            <li>Kommunikasjon: k · (p − 1) = {k} · {p - 1} = <Brikke rolle="synk">{kort(k * (p - 1), 2)}</Brikke></li>
-            <li>Ny tid: {fig(basis.seriell)} + {fig(basis.parallell)} + {kort(k * (p - 1), 2)} = <Brikke rolle="resultat">{fig(r.tid)}</Brikke></li>
-            <li>Speedup: T / ny tid = {T} / {fig(r.tid)} = <Brikke rolle="resultat">{fig(r.speedup)}</Brikke></li>
-            <li>Effektivitet: speedup / p = {fig(r.speedup)} / {p} = <Brikke rolle="resultat">{fig(r.effektivitet)}</Brikke></li>
-            <li>Maksimal speedup: 1 / (1 − f) = <Brikke rolle="advarsel">{f === 1 ? "∞" : kort(1 / (1 - f), 2)}</Brikke></li>
-            <li>Venting: p · ny tid − T = {p} · {fig(r.tid)} − {T} = <Brikke rolle="advarsel">{fig(r.venting)}</Brikke> prosessortid</li>
-          </ol>
-          <AmdahlGraf T={T} f={f} k={k} p={p} />
-          <p className="t4160-f12-merk">Den stiplede linjen er ideell speedup, lik p. Den røde linjen er grensen 1 / (1 − f).</p>
-        </>
-      ) : (
-        <>
-          <p className="t4160-f12-sim-tekst">Her vokser arbeidet med p, og hver prosessor gjør like mye parallelt arbeid. Den sekvensielle delen er konstant.</p>
-          <SvakSkalering />
-        </>
-      )}
+          <p className="t4160-f12-sim-tekst">Antall prosessorer p:</p>
+          <Valg verdier={PROSESSORER} valgt={p as (typeof PROSESSORER)[number]} sett={setP} navn="Velg antall prosessorer" />
+          <p className="t4160-f12-sim-tekst">Hvilken type skalering vil du se?</p>
+          <Valg verdier={["sterk", "svak"] as const} valgt={modus} sett={setModus} navn="Velg skalering" vis={v => (v === "sterk" ? "Sterk: samme problem" : "Svak: problemet vokser")} />
+          {modus === "sterk" && (
+            <>
+              <Tidslinje T={T} f={f} p={p} k={k} />
+              <div className="t4160-f12-legend">
+                <Brikke rolle="tilstand">seriell del</Brikke>
+                <Brikke rolle="data">parallell del (f·T/p)</Brikke>
+                <Brikke rolle="advarsel">venter</Brikke>
+                {k > 0 && <Brikke rolle="synk">kommunikasjon</Brikke>}
+              </div>
+              <AmdahlGraf T={T} f={f} k={k} p={p} />
+            </>
+          )}
+        </>}
+        hoyre={modus === "sterk" ? (
+          <>
+            <ol className="t4160-f12-formler" aria-label="Mellomregninger">
+              <li>Seriell del: (1 − f) · T = (1 − {fig(f)}) · {T} = <Brikke rolle="tilstand">{fig(basis.seriell)}</Brikke></li>
+              <li>Parallell del: f · T / p = {fig(f)} · {T} / {p} = <Brikke rolle="data">{fig(basis.parallell)}</Brikke></li>
+              <li>Kommunikasjon: k · (p − 1) = {k} · {p - 1} = <Brikke rolle="synk">{kort(k * (p - 1), 2)}</Brikke></li>
+              <li>Ny tid: {fig(basis.seriell)} + {fig(basis.parallell)} + {kort(k * (p - 1), 2)} = <Brikke rolle="resultat">{fig(r.tid)}</Brikke></li>
+              <li>Speedup: T / ny tid = {T} / {fig(r.tid)} = <Brikke rolle="resultat">{fig(r.speedup)}</Brikke></li>
+              <li>Effektivitet: speedup / p = {fig(r.speedup)} / {p} = <Brikke rolle="resultat">{fig(r.effektivitet)}</Brikke></li>
+              <li>Maksimal speedup: 1 / (1 − f) = <Brikke rolle="advarsel">{f === 1 ? "∞" : kort(1 / (1 - f), 2)}</Brikke></li>
+              <li>Venting: p · ny tid − T = {p} · {fig(r.tid)} − {T} = <Brikke rolle="advarsel">{fig(r.venting)}</Brikke> prosessortid</li>
+            </ol>
+            <p className="t4160-f12-merk">Den stiplede linjen er ideell speedup, lik p. Den røde linjen er grensen 1 / (1 − f).</p>
+          </>
+        ) : (
+          <>
+            <p className="t4160-f12-sim-tekst">Her vokser arbeidet med p, og hver prosessor gjør like mye parallelt arbeid. Den sekvensielle delen er konstant.</p>
+            <SvakSkalering />
+          </>
+        )}
+      />
     </Simboks>
   );
 }
@@ -352,43 +393,49 @@ export function SimKoherens() {
   const sisteBuss = stegListe[stegListe.length - 1]?.buss ?? "Ingen";
   return (
     <Simboks tittel="Cachekoherens: to kjerner, ett minnested X">
-      <p className="t4160-f12-sim-tekst">Velg en handling. Hver kjerne har sin egen kopi av X, og bussen sender meldinger mellom dem.</p>
-      <div className="t4160-f12-knapperad" role="group" aria-label="Handlinger">
-        <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "A", type: "les" })}>A leser X</button>
-        <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "les" })}>B leser X</button>
-        <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "A", type: "skriv", verdi })}>A skriver {verdi}</button>
-        <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "skriv", verdi })}>B skriver {verdi}</button>
-        <label className="t4160-f12-liten">Verdi <input className="t4160-f12-velg" type="number" min={0} value={verdi} onChange={e => setVerdi(Math.max(0, Number(e.target.value) || 0))} /></label>
-      </div>
-      <div className="t4160-f12-knapperad" role="group" aria-label="Eksempel og tilbakestilling">
-        <button type="button" className="t4160-knapp" onClick={() => setLogg([...LAREBOKEN_540])}>Eksempel fra læreboken (figur 5.40)</button>
-        <button type="button" className="t4160-knapp" onClick={() => setLogg(logg.slice(0, -1))} disabled={logg.length === 0}>Angre</button>
-        <button type="button" className="t4160-knapp" onClick={() => setLogg([])} disabled={logg.length === 0}>Tilbakestill</button>
-      </div>
-      <div className="t4160-f12-koherens" aria-live="polite">
-        <CacheKort navn="A" c={nåværende.cache.A} />
-        <div className="t4160-f12-buss">
-          <span className="t4160-f12-nodetittel">Buss</span>
-          <span className="t4160-f12-brikke t4160-f12-buss-tekst" style={{ background: f12Stil("advarsel").bg, color: f12Stil("advarsel").tekst, borderColor: f12Stil("advarsel").c }}>{sisteBuss}</span>
-        </div>
-        <CacheKort navn="B" c={nåværende.cache.B} />
-        <div className="t4160-f12-minne">
-          <span className="t4160-f12-nodetittel">Hovedminne</span>
-          <Brikke rolle="minne">X = {nåværende.minne}</Brikke>
-        </div>
-      </div>
-      {stegListe.length === 0 && <p className="t4160-f12-merk">Ingen handlinger ennå. Alle kopier er ugyldige, og minnet har X = 0.</p>}
-      <ol className="t4160-f12-logg">
-        {stegListe.map((s, i) => (
-          <li key={i}>
-            <span className="t4160-f12-logg-nr">{i + 1}</span>
-            <span><strong>{s.handling.kjerne} {s.handling.type === "les" ? "leser" : `skriver ${s.handling.verdi}`}</strong>: {s.beskrivelse} <em>Buss: {s.buss}.</em></span>
-          </li>
-        ))}
-      </ol>
-      {JSON.stringify(logg) === JSON.stringify(LAREBOKEN_540) && (
-        <p className="t4160-f12-merk">Læreboken viser at minnet også må oppdateres. Når B leser, skriver A den endrede verdien tilbake, og både A og B får verdien 1.</p>
-      )}
+      <Delt
+        venstre={<>
+          <div className="t4160-f12-knapperad" role="group" aria-label="Handlinger">
+            <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "A", type: "les" })}>A leser X</button>
+            <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "les" })}>B leser X</button>
+            <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "A", type: "skriv", verdi })}>A skriver {verdi}</button>
+            <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "skriv", verdi })}>B skriver {verdi}</button>
+            <label className="t4160-f12-liten">Verdi <input className="t4160-f12-velg" type="number" min={0} value={verdi} onChange={e => setVerdi(Math.max(0, Number(e.target.value) || 0))} /></label>
+          </div>
+          <div className="t4160-f12-knapperad" role="group" aria-label="Eksempel og tilbakestilling">
+            <button type="button" className="t4160-knapp" onClick={() => setLogg([...LAREBOKEN_540])}>Eksempel fra læreboken (figur 5.40)</button>
+            <button type="button" className="t4160-knapp" onClick={() => setLogg(logg.slice(0, -1))} disabled={logg.length === 0}>Angre</button>
+            <button type="button" className="t4160-knapp" onClick={() => setLogg([])} disabled={logg.length === 0}>Tilbakestill</button>
+          </div>
+          <div className="t4160-f12-koherens" aria-live="polite">
+            <CacheKort navn="A" c={nåværende.cache.A} />
+            <div className="t4160-f12-buss">
+              <span className="t4160-f12-nodetittel">Buss</span>
+              <span className="t4160-f12-brikke t4160-f12-buss-tekst" style={{ background: f12Stil("advarsel").bg, color: f12Stil("advarsel").tekst, borderColor: f12Stil("advarsel").c }}>{sisteBuss}</span>
+            </div>
+            <CacheKort navn="B" c={nåværende.cache.B} />
+            <div className="t4160-f12-minne">
+              <span className="t4160-f12-nodetittel">Hovedminne</span>
+              <Brikke rolle="minne">X = {nåværende.minne}</Brikke>
+            </div>
+          </div>
+        </>}
+        hoyre={<>
+          <p className="t4160-f12-sim-tekst">Velg en handling. Hver kjerne har sin egen kopi av X, og bussen sender meldinger mellom dem.</p>
+          {stegListe.length === 0 && <p className="t4160-f12-merk">Ingen handlinger ennå. Alle kopier er ugyldige, og minnet har X = 0.</p>}
+          <ol className="t4160-f12-logg">
+            {stegListe.map((s, i) => (
+              <li key={i}>
+                <span className="t4160-f12-logg-nr">{i + 1}</span>
+                <span><strong>{s.handling.kjerne} {s.handling.type === "les" ? "leser" : `skriver ${s.handling.verdi}`}</strong>: {s.beskrivelse} <em>Buss: {s.buss}.</em></span>
+              </li>
+            ))}
+          </ol>
+          {JSON.stringify(logg) === JSON.stringify(LAREBOKEN_540) && (
+            <p className="t4160-f12-merk">Læreboken viser at minnet også må oppdateres. Når B leser, skriver A den endrede verdien tilbake, og både A og B får verdien 1.</p>
+          )}
+        </>}
+      />
     </Simboks>
   );
 }
@@ -411,37 +458,58 @@ export function SimKonsistens() {
   }, [fletting]);
   const lovlig = new Set(lovligeUtfall().map(u => `${u.x1},${u.x2}`));
   const siste = trinn[trinn.length - 1];
-  const utfall = kjorFletting(fletting);
   return (
     <Simboks tittel="Minnekonsistens: hvilke verdier kan x1 og x2 få?">
-      <p className="t4160-f12-sim-tekst">Startverdier: minne[4] = 3 og minne[8] = 7. Velg en rekkefølge der hver prosess holder sin egen rekkefølge.</p>
-      <div className="t4160-f12-knapperad" role="group" aria-label="Velg rekkefølge">
-        {FLETINGER.map((_, i) => (
-          <button key={i} type="button" className={`t4160-knapp${valgt === i ? " t4160-f12-aktiv" : ""}`} aria-pressed={valgt === i} onClick={() => setValgt(i)}>Rekkefølge {i + 1}</button>
-        ))}
-      </div>
-      <ol className="t4160-f12-logg">
-        {trinn.map((t, i) => (
-          <li key={i}>
-            <span className="t4160-f12-logg-nr">{i + 1}</span>
-            <span>{t.navn.startsWith("P0") ? <Brikke rolle="prosessor">{t.navn}</Brikke> : <Brikke rolle="tilstand">{t.navn}</Brikke>} <span className="t4160-f12-verdi">minne[4] = {t.minne4}, minne[8] = {t.minne8}</span></span>
-          </li>
-        ))}
-      </ol>
-      <p className="t4160-f12-sim-tekst">Resultat: x1 = <Brikke rolle="resultat">{siste.x1 ?? "–"}</Brikke>, x2 = <Brikke rolle="resultat">{siste.x2 ?? "–"}</Brikke>.</p>
-      <h5 className="t4160-f12-sim-under">Alle lovlige utfall</h5>
-      <div className="t4160-f12-knapperad">
-        {["1,0", "1,3", "7,0", "7,3"].map(u => {
-          const [a, b] = u.split(",");
-          const ok = lovlig.has(u);
-          return (
-            <span key={u} className="t4160-f12-brikke" style={ok ? { background: f12Stil("resultat").bg, color: f12Stil("resultat").tekst, borderColor: f12Stil("resultat").c } : { background: f12Stil("advarsel").bg, color: f12Stil("advarsel").tekst, borderColor: f12Stil("advarsel").c }}>
-              x1 = {a}, x2 = {b}: {ok ? "mulig" : "umulig"}
-            </span>
-          );
-        })}
-      </div>
-      <p className="t4160-f12-merk">Vi valgte (x1, x2) = ({utfall.x1}, {utfall.x2}) for rekkefølgen over. Modellen viser sekvensiell konsistens. Maskinvare kan tillate flere utfall, og da trengs minnebarrierer.</p>
+      <Delt
+        venstre={<>
+          <p className="t4160-f12-sim-tekst">Startverdier: minne[4] = 3 og minne[8] = 7. Velg en rekkefølge der hver prosess holder sin egen rekkefølge.</p>
+          <div className="t4160-f12-knapperad" role="group" aria-label="Velg rekkefølge">
+            {FLETINGER.map((_, i) => (
+              <button key={i} type="button" className={`t4160-knapp${valgt === i ? " t4160-f12-aktiv" : ""}`} aria-pressed={valgt === i} onClick={() => setValgt(i)}>Rekkefølge {i + 1}</button>
+            ))}
+          </div>
+          <table className="t4160-f12-tabell t4160-f12-tabell-fast" aria-label="Operasjonene i rekkefølgen, og verdiene etter hvert steg">
+            <thead>
+              <tr><th>Steg</th><th>Prosess</th><th>Operasjon</th><th>minne[4]</th><th>minne[8]</th><th>x1</th><th>x2</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Start</td><td /><td /><td>3</td><td>7</td><td>–</td><td>–</td></tr>
+              {trinn.map((t, i) => {
+                const prosess = KONSISTENS_OPS[t.navn].prosess;
+                const tekst = t.navn.slice(4);
+                const siste = i === trinn.length - 1;
+                return (
+                  <tr key={i} className={siste ? "t4160-f12-aktiv-rad" : undefined}>
+                    <td>{i + 1}</td>
+                    <td><Brikke rolle={prosess === 0 ? "prosessor" : "tilstand"}>{prosess === 0 ? "P0" : "P1"}</Brikke></td>
+                    <td className="t4160-f12-kode">{tekst}</td>
+                    <td>{t.minne4}</td>
+                    <td>{t.minne8}</td>
+                    <td>{t.x1 ?? "–"}</td>
+                    <td>{t.x2 ?? "–"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </>}
+        hoyre={<>
+          <p className="t4160-f12-sim-tekst">Resultat: x1 = <Brikke rolle="resultat">{siste.x1 ?? "–"}</Brikke>, x2 = <Brikke rolle="resultat">{siste.x2 ?? "–"}</Brikke>.</p>
+          <h5 className="t4160-f12-sim-under">Alle lovlige utfall</h5>
+          <div className="t4160-f12-knapperad">
+            {["1,0", "1,3", "7,0", "7,3"].map(u => {
+              const [a, b] = u.split(",");
+              const ok = lovlig.has(u);
+              return (
+                <span key={u} className="t4160-f12-brikke" style={ok ? { background: f12Stil("resultat").bg, color: f12Stil("resultat").tekst, borderColor: f12Stil("resultat").c } : { background: f12Stil("advarsel").bg, color: f12Stil("advarsel").tekst, borderColor: f12Stil("advarsel").c }}>
+                  x1 = {a}, x2 = {b}: {ok ? "mulig" : "umulig"}
+                </span>
+              );
+            })}
+          </div>
+          <p className="t4160-f12-merk">Hver prosess holder sin egen rekkefølge, men de to prosessene kan flettes på ulike måter. Derfor er det flere lovlige utfall.</p>
+        </>}
+      />
     </Simboks>
   );
 }
@@ -462,23 +530,29 @@ export function SimSimd() {
   const r = simdForgrening(betingelser, bredde);
   return (
     <Simboks tittel="SIMD og forgrening: hver bane kan ta ulik gren, men banene deler instruksjon">
-      <p className="t4160-f12-sim-tekst">Betingelsen avgjør hvilket element som tar grenen <Brikke rolle="resultat">+1</Brikke> og hvilket som tar <Brikke rolle="advarsel">−1</Brikke>. Banene i en gruppe kjører samme instruksjon.</p>
-      <Valg verdier={MONSTRE.map((_, i) => i)} valgt={mønster} sett={setMønster} navn="Velg betingelse" vis={i => MONSTRE[i].navn} />
-      <Valg verdier={[4, 8] as const} valgt={bredde} sett={setBredde} navn="Bredde på SIMD" vis={v => `${v} baner`} />
-      <div className="t4160-f12-banerad" role="list" aria-label="Elementene og grenen de tar">
-        {betingelser.map((b, i) => (
-          <span key={i} role="listitem" className="t4160-f12-bane" style={b ? { background: f12Stil("resultat").bg, borderColor: f12Stil("resultat").c, color: f12Stil("resultat").tekst } : { background: f12Stil("advarsel").bg, borderColor: f12Stil("advarsel").c, color: f12Stil("advarsel").tekst }}>
-            <small>d{i}</small>{b ? "+1" : "−1"}
-          </span>
-        ))}
-      </div>
-      <ol className="t4160-f12-formler">
-        {r.passer.map((p, g) => (
-          <li key={g}>Gruppe {g + 1} ({bredde} baner): {p === 2 ? "begge grener, to sykler" : p === 1 ? "én gren, én sykel" : "ingen element"}</li>
-        ))}
-        <li>Samlet: <Brikke rolle="tilstand">{r.sykluser}</Brikke> {r.sykluser === 1 ? "sykel" : "sykler"} med forgrening, mot <Brikke rolle="data">{r.sykluserUtenForgrening}</Brikke> {r.sykluserUtenForgrening === 1 ? "sykel" : "sykler"} uten.</li>
-      </ol>
-      <p className="t4160-f12-merk">Forgrening inne i en SIMD-instruksjon tvinger én gren av gangen. De andre banene er maskert. Derfor kjøres den ene grenen først og den andre etterpå.</p>
+      <Delt
+        venstre={<>
+          <Valg verdier={MONSTRE.map((_, i) => i)} valgt={mønster} sett={setMønster} navn="Velg betingelse" vis={i => MONSTRE[i].navn} />
+          <Valg verdier={[4, 8] as const} valgt={bredde} sett={setBredde} navn="Bredde på SIMD" vis={v => `${v} baner`} />
+          <div className="t4160-f12-banerad" role="list" aria-label="Elementene og grenen de tar">
+            {betingelser.map((b, i) => (
+              <span key={i} role="listitem" className="t4160-f12-bane" style={b ? { background: f12Stil("resultat").bg, borderColor: f12Stil("resultat").c, color: f12Stil("resultat").tekst } : { background: f12Stil("advarsel").bg, borderColor: f12Stil("advarsel").c, color: f12Stil("advarsel").tekst }}>
+                <small>d{i}</small>{b ? "+1" : "−1"}
+              </span>
+            ))}
+          </div>
+        </>}
+        hoyre={<>
+          <p className="t4160-f12-sim-tekst">Betingelsen avgjør hvilket element som tar grenen <Brikke rolle="resultat">+1</Brikke> og hvilket som tar <Brikke rolle="advarsel">−1</Brikke>. Banene i en gruppe kjører samme instruksjon.</p>
+          <ol className="t4160-f12-formler">
+            {r.passer.map((p, g) => (
+              <li key={g}>Gruppe {g + 1} ({bredde} baner): {p === 2 ? "begge grener, to sykler" : p === 1 ? "én gren, én sykel" : "ingen element"}</li>
+            ))}
+            <li>Samlet: <Brikke rolle="tilstand">{r.sykluser}</Brikke> {r.sykluser === 1 ? "sykel" : "sykler"} med forgrening, mot <Brikke rolle="data">{r.sykluserUtenForgrening}</Brikke> {r.sykluserUtenForgrening === 1 ? "sykel" : "sykler"} uten.</li>
+          </ol>
+          <p className="t4160-f12-merk">Forgrening inne i en SIMD-instruksjon tvinger én gren av gangen. De andre banene er maskert. Derfor kjøres den ene grenen først og den andre etterpå.</p>
+        </>}
+      />
     </Simboks>
   );
 }
@@ -515,7 +589,8 @@ function RooflineGraf({ topp, bw, ai, oppnaaelig, knekk, minnebegrenset }: { top
   }
   const xTicks = [0.125, 0.25, 0.5, 1, 2, 4, 8, 16, 32, 64];
   const utenfor = utenforAksene(ai, oppnaaelig) || utenforAksene(knekk, topp);
-  const yTicks = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
+  // Ingen merkelapp på 1 ved origo, der 1/8-merket står. Ellers overlapper de hverandre.
+  const yTicks = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
   return (
     <svg viewBox="0 0 460 302" className="t4160-f12-svg t4160-f12-roof" role="img" aria-label={`Roofline-graf med topp ${topp} GFLOP/s, båndbredde ${bw} GB/s og punktet for programmet`}>
       <line x1={X0} y1={Y0} x2={X1} y2={Y0} style={{ stroke: "var(--muted)" }} />
@@ -564,33 +639,39 @@ export function SimRoofline() {
   );
   return (
     <Simboks tittel="Roofline: er programmet minnebegrenset eller beregningsbegrenset?">
-      <Valg verdier={ROOF_FORVALG.map((_, i) => i)} valgt={forvalg} sett={velg} navn="Velg eksempel" vis={i => ROOF_FORVALG[i].navn} />
-      <div className="t4160-f12-skjema">
-        {tall(topp, setTopp, "Maksimal beregningsytelse", "GFLOP/s")}
-        {tall(bw, setBw, "Minnebåndbredde", "GB/s")}
-        {tall(ops, setOps, "Antall operasjoner", "GFLOP")}
-        {tall(bytes, setBytes, "Datamengde fra minnet", "GB")}
-      </div>
-      {!gyldig || !r ? (
-        <p className="t4160-f12-merk" role="alert">Alle verdiene må være positive.</p>
-      ) : (
-        <>
-          <RooflineGraf topp={topp} bw={bw} ai={r.ai} oppnaaelig={r.oppnaaelig} knekk={r.knekk} minnebegrenset={r.minnebegrenset} />
-          <ol className="t4160-f12-formler" aria-label="Mellomregninger">
-            <li>Operasjonsintensitet: ops / bytes = {sig(ops)} GFLOP / {sig(bytes)} GB = <Brikke rolle="resultat">{sig(r.ai)} FLOP/byte</Brikke></li>
-            <li>Minnebegrenset ytelse: bw · AI = {sig(bw)} GB/s · {sig(r.ai)} = <Brikke rolle="data">{sig(r.minneGrense)} GFLOP/s</Brikke></li>
-            <li>Knekkpunkt: topp / bw = {sig(topp)} GFLOP/s / {sig(bw)} GB/s = <Brikke rolle="tilstand">{sig(r.knekk)} FLOP/byte</Brikke></li>
-            <li>Oppnåelig ytelse: min({sig(r.minneGrense)}, {sig(topp)}) = <Brikke rolle="resultat">{sig(r.oppnaaelig)} GFLOP/s</Brikke></li>
-            <li>Tid for beregning: ops / topp = {sig(r.tidBeregning)} s, og tid for minne: bytes / bw = {sig(r.tidMinne)} s</li>
-          </ol>
-          <p className="t4160-f12-sim-tekst">
-            {r.minnebegrenset
-              ? <>AI er under knekkpunktet, så <Brikke rolle="advarsel">minnebåndbredden</Brikke> begrenser ytelsen.</>
-              : <>AI er over knekkpunktet, så <Brikke rolle="prosessor">beregningen</Brikke> begrenser ytelsen.</>}
-          </p>
-        </>
-      )}
-      <p className="t4160-f12-merk">Forbedringer flytter punktet. Mer gjenbruk av data gir høyere AI, og det flytter punktet mot høyre. En høyere topp flytter taket opp, og en høyere båndbredde gjør skrå del brattere.</p>
+      <Delt
+        venstre={<>
+          <Valg verdier={ROOF_FORVALG.map((_, i) => i)} valgt={forvalg} sett={velg} navn="Velg eksempel" vis={i => ROOF_FORVALG[i].navn} />
+          <div className="t4160-f12-skjema">
+            {tall(topp, setTopp, "Maksimal beregningsytelse", "GFLOP/s")}
+            {tall(bw, setBw, "Minnebåndbredde", "GB/s")}
+            {tall(ops, setOps, "Antall operasjoner", "GFLOP")}
+            {tall(bytes, setBytes, "Datamengde fra minnet", "GB")}
+          </div>
+          {!gyldig || !r ? (
+            <p className="t4160-f12-merk" role="alert">Alle verdiene må være positive.</p>
+          ) : (
+            <RooflineGraf topp={topp} bw={bw} ai={r.ai} oppnaaelig={r.oppnaaelig} knekk={r.knekk} minnebegrenset={r.minnebegrenset} />
+          )}
+        </>}
+        hoyre={!gyldig || !r ? null : (
+          <>
+            <ol className="t4160-f12-formler" aria-label="Mellomregninger">
+              <li>Operasjonsintensitet: ops / bytes = {sig(ops)} GFLOP / {sig(bytes)} GB = <Brikke rolle="resultat">{sig(r.ai)} FLOP/byte</Brikke></li>
+              <li>Minnebegrenset ytelse: bw · AI = {sig(bw)} GB/s · {sig(r.ai)} = <Brikke rolle="data">{sig(r.minneGrense)} GFLOP/s</Brikke></li>
+              <li>Knekkpunkt: topp / bw = {sig(topp)} GFLOP/s / {sig(bw)} GB/s = <Brikke rolle="tilstand">{sig(r.knekk)} FLOP/byte</Brikke></li>
+              <li>Oppnåelig ytelse: min({sig(r.minneGrense)}, {sig(topp)}) = <Brikke rolle="resultat">{sig(r.oppnaaelig)} GFLOP/s</Brikke></li>
+              <li>Tid for beregning: ops / topp = {sig(r.tidBeregning)} s, og tid for minne: bytes / bw = {sig(r.tidMinne)} s</li>
+            </ol>
+            <p className="t4160-f12-sim-tekst">
+              {r.minnebegrenset
+                ? <>AI er under knekkpunktet, så <Brikke rolle="advarsel">minnebåndbredden</Brikke> begrenser ytelsen.</>
+                : <>AI er over knekkpunktet, så <Brikke rolle="prosessor">beregningen</Brikke> begrenser ytelsen.</>}
+            </p>
+            <p className="t4160-f12-merk">Forbedringer flytter punktet. Mer gjenbruk av data gir høyere AI, og det flytter punktet mot høyre. En høyere topp flytter taket opp, og en høyere båndbredde gjør skrå del brattere.</p>
+          </>
+        )}
+      />
     </Simboks>
   );
 }

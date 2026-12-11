@@ -171,6 +171,7 @@ export function FigurFlerkjerne() {
         ))}
         <line x1={36} y1={96} x2={194} y2={96} style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
         <Boks x={60} y={108} w={110} h={22} rolle="minne" størrelse={10}>Delt LLC</Boks>
+        <Tekst x={178} y={124} anker="start" farge="var(--muted)" størrelse={9}>NoC</Tekst>
         <line x1={115} y1={130} x2={115} y2={152} style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
         <Boks x={50} y={152} w={130} h={22} rolle="minne" størrelse={10}>Minnekontroller</Boks>
         <line x1={115} y1={174} x2={115} y2={196} style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
@@ -253,10 +254,43 @@ export function FigurCpuGpu() {
           </g>
         ))}
         <Boks x={240} y={130} w={200} h={26} rolle="tilstand" størrelse={10}>Trådpool: mange tråder</Boks>
-        <Boks x={240} y={164} w={200} h={24} rolle="data" størrelse={10}>Ett minne per SM, delt L2</Boks>
+        <Boks x={240} y={164} w={200} h={24} rolle="data" størrelse={10}>Lokalt minne og globalt minne</Boks>
         <Tekst x={345} y={204} farge="var(--muted)" størrelse={10}>Høy gjennomstrømming</Tekst>
       </svg>
       <figcaption className="t4160-f12-merk">Figuren viser prinsippet, ikke en bestemt prosessor. En GPU har mange enkle enheter, og CPU-en bruker plassen sin på kontroll og cache.</figcaption>
+    </figure>
+  );
+}
+
+// GPU-mikroarkitekturen som i kildesiden for forelesningen: én instruksjon sendes til alle SIMD-banene, og hver bane
+// har sine egne registre og sin lese-/skrive-enhet. Adressene samles før de går ut på nettet og til minnet.
+export function FigurGpuMikro() {
+  const baner = Array.from({ length: 8 }, (_, i) => i);
+  const x = (i: number) => 52 + i * 48;
+  return (
+    <figure className="t4160-f12-figur" aria-label="GPU-mikroarkitektur: én instruksjon til mange SIMD-baner, adresser samles før nettet og minnet">
+      <svg viewBox="0 0 460 240" className="t4160-f12-svg" role="img">
+        <Boks x={52} y={6} w={356} h={22} rolle="tilstand" størrelse={10}>Instruksjonsregister</Boks>
+        {baner.map(i => (
+          <g key={i}>
+            <line x1={x(i) + 20} y1={28} x2={x(i) + 20} y2={44} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+            <rect x={x(i)} y={44} width={40} height={62} rx={5} style={{ fill: "var(--surface)", stroke: f12Stil("prosessor").c, strokeWidth: 1.5 }} />
+            <Tekst x={x(i) + 20} y={53} størrelse={7} farge="var(--muted)">{`bane ${i}`}</Tekst>
+            <Boks x={x(i) + 4} y={57} w={32} h={16} rolle="prosessor" størrelse={8}>Reg</Boks>
+            <Boks x={x(i) + 4} y={79} w={32} h={20} rolle="data" størrelse={8}>LSU</Boks>
+            <line x1={x(i) + 20} y1={106} x2={x(i) + 20} y2={120} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+          </g>
+        ))}
+        <Boks x={52} y={120} w={356} h={22} rolle="tilstand" størrelse={10}>Samling av adresser (address coalescing)</Boks>
+        <line x1={230} y1={142} x2={230} y2={156} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+        <Boks x={52} y={156} w={356} h={20} rolle="synk" størrelse={10}>Forbindelsesnett</Boks>
+        <line x1={150} y1={176} x2={150} y2={192} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+        <line x1={330} y1={176} x2={330} y2={192} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+        <Boks x={52} y={192} w={196} h={24} rolle="minne" størrelse={10}>Lokalt minne, 64 KB</Boks>
+        <Boks x={262} y={192} w={146} h={24} rolle="minne" størrelse={10}>Globalt minne</Boks>
+        <Tekst x={230} y={232} farge="var(--muted)" størrelse={10}>Samme instruksjon for alle banene, hver med sitt dataelement</Tekst>
+      </svg>
+      <figcaption className="t4160-f12-merk">En warp er en gruppe tråder som kjører samme instruksjon. Det er én SIMD-instruksjon, og den går til alle banene samtidig. LSU er lese- og skriveenheten til banen.</figcaption>
     </figure>
   );
 }
@@ -297,38 +331,55 @@ export function FigurLatens() {
 
 // ---- 12.4: MSI-tilstander ----
 
+// MSI-tilstandene og de seks overgangene i læreboken (skrivebasert koherensprotokoll med tilbakeskriving).
+// Heltrukne piler er kjernens egne forespørsler. Stiplede piler er forespørsler fra bussen, altså fra en annen kjerne.
 export function FigurMsi() {
   const m = f12Stil("tilstand");
   const s = f12Stil("prosessor");
   const i = f12Stil("minne");
+  const kjerne = { fill: "none", stroke: "var(--muted)" } as const;
+  const buss = { fill: "none", stroke: "var(--muted)", strokeDasharray: "5 4" } as const;
   return (
-    <figure className="t4160-f12-figur" aria-label="Tilstandene I, S og M i MSI-protokollen med de viktigste overgangene">
-      <svg viewBox="0 0 460 230" className="t4160-f12-svg" role="img">
+    <figure className="t4160-f12-figur" aria-label="Tilstandene I, S og M i MSI-protokollen med de seks overgangene">
+      <svg viewBox="0 0 460 272" className="t4160-f12-svg" role="img">
         <defs>
           <marker id="f12-pil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" style={{ fill: "var(--muted)" }} />
           </marker>
         </defs>
-        <circle cx={70} cy={130} r={44} style={{ fill: i.bg, stroke: i.c, strokeWidth: 2 }} />
-        <Tekst x={70} y={126} størrelse={18} farge={i.tekst} vekt={700}>I</Tekst>
-        <Tekst x={70} y={146} størrelse={10} farge={i.tekst}>ugyldig</Tekst>
-        <circle cx={230} cy={58} r={44} style={{ fill: s.bg, stroke: s.c, strokeWidth: 2 }} />
-        <Tekst x={230} y={54} størrelse={18} farge={s.tekst} vekt={700}>S</Tekst>
-        <Tekst x={230} y={74} størrelse={10} farge={s.tekst}>delt, lik minnet</Tekst>
-        <circle cx={390} cy={130} r={44} style={{ fill: m.bg, stroke: m.c, strokeWidth: 2 }} />
-        <Tekst x={390} y={126} størrelse={18} farge={m.tekst} vekt={700}>M</Tekst>
-        <Tekst x={390} y={146} størrelse={10} farge={m.tekst}>endret, eneste kopi</Tekst>
+        <circle cx={70} cy={190} r={40} style={{ fill: i.bg, stroke: i.c, strokeWidth: 2 }} />
+        <Tekst x={70} y={186} størrelse={18} farge={i.tekst} vekt={700}>I</Tekst>
+        <Tekst x={70} y={204} størrelse={10} farge={i.tekst}>ugyldig</Tekst>
+        <circle cx={230} cy={56} r={40} style={{ fill: s.bg, stroke: s.c, strokeWidth: 2 }} />
+        <Tekst x={230} y={52} størrelse={18} farge={s.tekst} vekt={700}>S</Tekst>
+        <Tekst x={230} y={70} størrelse={10} farge={s.tekst}>delt, lik minnet</Tekst>
+        <circle cx={390} cy={190} r={40} style={{ fill: m.bg, stroke: m.c, strokeWidth: 2 }} />
+        <Tekst x={390} y={186} størrelse={18} farge={m.tekst} vekt={700}>M</Tekst>
+        <Tekst x={390} y={202} størrelse={10} farge={m.tekst}>endret,</Tekst>
+        <Tekst x={390} y={215} størrelse={10} farge={m.tekst}>eneste kopi</Tekst>
 
-        <path d="M108 110 Q150 60 190 66" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={{ stroke: "var(--muted)", fill: "none" }} />
-        <Tekst x={120} y={80} anker="start" størrelse={10}>Les: bom</Tekst>
-        <path d="M270 66 Q312 60 350 108" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={{ stroke: "var(--muted)", fill: "none" }} />
-        <Tekst x={316} y={68} anker="start" størrelse={10}>Skriv: invaliderer</Tekst>
-        <path d="M352 150 Q312 200 270 170" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={{ stroke: "var(--muted)", fill: "none" }} />
-        <Tekst x={318} y={204} anker="start" størrelse={10}>Annen leser: skriv tilbake</Tekst>
-        <path d="M108 150 L346 150" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={{ stroke: "var(--muted)", fill: "none", strokeDasharray: "5 4" }} />
-        <Tekst x={230} y={144} størrelse={10}>Skriv: skrivebom</Tekst>
+        {/* I til S: kjernen leser, og den har ikke kopien */}
+        <path d="M66 151 Q34 70 196 30" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={kjerne} />
+        <Tekst x={40} y={40} anker="start" størrelse={10}>Les: bom</Tekst>
+        {/* S til I: en annen kjerne skriver, så kopien blir ugyldig */}
+        <path d="M204 84 Q150 110 96 166" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={buss} />
+        <Tekst x={142} y={106} anker="end" størrelse={10}>Annen skriver:</Tekst>
+        <Tekst x={142} y={118} anker="end" størrelse={10}>invalider</Tekst>
+        {/* S til M: kjernen skriver, og de andre kopiene blir invalidert */}
+        <path d="M262 28 Q420 40 414 152" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={kjerne} />
+        <Tekst x={300} y={18} anker="start" størrelse={10}>Skriv: invaliderer</Tekst>
+        {/* M til S: en annen kjerne leser, og M skriver tilbake */}
+        <path d="M362 156 Q310 110 262 80" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={buss} />
+        <Tekst x={300} y={134} størrelse={10}>Annen leser: skriv</Tekst>
+        <Tekst x={300} y={146} størrelse={10}>tilbake, deles</Tekst>
+        {/* I til M: kjernen skriver, og kopien hentes først */}
+        <path d="M110 190 L348 190" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={kjerne} />
+        <Tekst x={230} y={180} størrelse={10}>Skriv: skrivebom</Tekst>
+        {/* M til I: en annen kjerne skriver, og M skriver tilbake og blir ugyldig */}
+        <path d="M358 224 Q230 268 102 224" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={buss} />
+        <Tekst x={230} y={262} størrelse={10}>Annen skriver: skriv tilbake, ugyldig</Tekst>
       </svg>
-      <figcaption className="t4160-f12-merk">Vi viser de overgangene som trengs for oppgavene. Hver linje er en hendelse som endrer tilstanden i en kjerne.</figcaption>
+      <figcaption className="t4160-f12-merk">Heltrukne piler er kjernens egne forespørsler. Stiplede piler er forespørsler fra bussen, fra en annen kjerne.</figcaption>
     </figure>
   );
 }
