@@ -1,9 +1,41 @@
-import { Eksamenskort, LosningSteg, Steg as LosningSteglinje } from "../shared/eksamenskort";
+import { type ReactNode } from "react";
+import { LosningSteg, Steg as LosningSteglinje } from "../shared/eksamenskort";
+import { Oppgavekort } from "../shared/oppgavekort";
 import { kjorUtforelse, omdop, REN_EKSEMPEL, SUPER_EKSEMPEL, speedup, type Instr } from "./lec9-logikk";
 import { AvhengighetsListe, KodeTekst } from "./lec9-visuelt";
 
-// Eksamenskortene i forelesning 9. Oppgavene er parafraser, eller tilpasninger til RISC-V, og merkes som det i
-// Eksamenskort. Tallene kommer fra lec9-logikk.ts, som er testet i tests/tdt4160-forelesning-9.test.mjs.
+// Eksamensoppgavene i forelesning 9. Oppgavene er parafraser, eller tilpasninger til RISC-V, og merkes som det i
+// Oppgavekort. Tallene kommer fra lec9-logikk.ts, som er testet i tests/tdt4160-forelesning-9.test.mjs.
+// Hvert kort er sammenleggbart og lukket som standard, slik som i forelesning 1–8.
+
+// Felles oppsett for oppgavene: oppgaven, det som er gitt og hva du må kunne står øverst i kortet.
+function Eksamen({ kilde, tittel, merke, oppgave, gitt = [], kunne = [], finne, losning, svar }: {
+  kilde: string;
+  tittel: string;
+  merke?: string;
+  oppgave: ReactNode;
+  gitt?: string[];
+  kunne?: string[];
+  finne?: ReactNode;
+  losning: ReactNode;
+  svar: ReactNode;
+}) {
+  return (
+    <Oppgavekort
+      kilde={kilde}
+      tittel={tittel}
+      merke={merke}
+      kunne={kunne}
+      oppgave={<>
+        {oppgave}
+        {finne && <p className="t4160-merk"><strong>Finn:</strong> {finne}</p>}
+        {gitt.length > 0 && <p className="t4160-merk">Gitt: {gitt.join(" · ")}.</p>}
+      </>}
+      losning={losning}
+      svar={svar}
+    />
+  );
+}
 
 // Programmet fra 21D, oversatt fra ARM til RISC-V: mov r0, r3 blir addi x1, x3, 0, og add r3, r0, r2 blir add x3, x1, x2.
 const TILPASSET_21D: Instr[] = [
@@ -22,8 +54,9 @@ function desimal(n: number): string {
 export function EksamenD25Renaming() {
   const renamet = omdop(REN_EKSEMPEL).prog;
   return (
-    <Eksamenskort
-      kilde="D25 8.1 · Register renaming"
+    <Eksamen
+      kilde="D25 8.1"
+      tittel="Register renaming"
       oppgave={
         <p>Hva gjør «register renaming», og hvorfor brukes denne teknikken i prosessorer med høy ytelse? (4 poeng)</p>
       }
@@ -61,8 +94,9 @@ export function EksamenD25Renaming() {
 
 export function EksamenD21Avhengigheter() {
   return (
-    <Eksamenskort
-      kilde="November 2021, oppgave 1 · Avhengigheter i to instruksjoner"
+    <Eksamen
+      kilde="November 2021, oppgave 1"
+      tittel="Avhengigheter i to instruksjoner"
       merke="Tilpasset eksamensoppgave (RISC-V)"
       oppgave={
         <>
@@ -100,8 +134,9 @@ export function EksamenD21Avhengigheter() {
 
 export function EksamenKontrollSuperskalar() {
   return (
-    <Eksamenskort
-      kilde="23D oppgave 1 g · Parallellitet i en CPU"
+    <Eksamen
+      kilde="23D oppgave 1 g"
+      tittel="Parallellitet i en CPU"
       oppgave={<p>Gi to eksempler på parallellitet i en CPU.</p>}
       gitt={["ingen programkode"]}
       kunne={["forskjellen på parallellitet i tid og parallellitet i rom", "hva superskalaritet er"]}
@@ -131,8 +166,9 @@ export function EksamenKontrollSuperskalar() {
 
 export function EgenOvingCpiSpeedup() {
   return (
-    <Eksamenskort
-      kilde="Egenutviklet · CPI, IPC og speedup"
+    <Eksamen
+      kilde="Egenutviklet"
+      tittel="CPI, IPC og speedup"
       merke="Egenutviklet"
       oppgave={
         <>
