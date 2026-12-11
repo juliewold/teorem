@@ -1,18 +1,49 @@
-import { Eksamenskort } from "../shared/eksamenskort";
+import { type ReactNode } from "react";
+import { Oppgavekort } from "../shared/oppgavekort";
 
-// Eksamenskortene i forelesning 6. Alle tall er kontrollert mot eksamensfasiten (D25, K26 og D24) og mot
-// utregningen i lec6-logikk.ts. Oppgavetekstene er parafraser, og kortene merkes som det i Eksamenskort.
+// Eksamensoppgavene i forelesning 6. Alle tall er kontrollert mot eksamensfasiten (D25, K26 og D24) og mot
+// utregningen i lec6-logikk.ts. Oppgavetekstene er parafraser, og kortene merkes som det i Oppgavekort.
+// Hver oppgave er et sammenleggbart oppgavekort, lukket som standard, slik som i forelesning 1–5.
+
+// Felles oppsett for oppgavene i forelesning 6: oppgaven, det som er gitt og hva du må kunne står øverst.
+function Eksamen({ kilde, tittel, oppgave, gitt = [], kunne = [], finne, losning, svar, merk }: {
+  kilde: string;
+  tittel: string;
+  oppgave: ReactNode;
+  gitt?: string[];
+  kunne?: string[];
+  finne?: ReactNode;
+  losning: ReactNode;
+  svar: ReactNode;
+  merk?: ReactNode;
+}) {
+  return (
+    <Oppgavekort
+      kilde={kilde}
+      tittel={tittel}
+      oppgave={<>
+        {oppgave}
+        {finne && <p className="t4160-merk"><strong>Finn:</strong> {finne}</p>}
+        {gitt.length > 0 && <p className="t4160-merk">Gitt: {gitt.join(" · ")}.</p>}
+      </>}
+      kunne={kunne}
+      losning={losning}
+      svar={<>{svar}{merk}</>}
+    />
+  );
+}
 
 // ---- D25 5.1–5.2: fra bit til desimaltall ----
 
 export function EksamenD25Flyttall() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="D25 5.1–5.2 · Flyttall"
+      tittel="Fra heksadesimalt flyttall til desimaltall"
       oppgave={<><p>5.1: Hvilket desimaltall representerer flyttallet <code>0x40980000</code>?</p><p>5.2: Forklar hvordan du kom frem til svaret i oppgave 5.1.</p></>}
       gitt={["formelen for flyttall i single precision"]}
       kunne={["å dele et heksadesimalt tall i fortegn, eksponent og fraksjon"]}
-      finne={<p>Verdien av <code>0x40980000</code>, og hvordan den bygges opp av de tre feltene.</p>}
+      finne={<>verdien av <code>0x40980000</code>, og hvordan den bygges opp av de tre feltene.</>}
       losning={
         <ol>
           <li><strong>Heks til binær:</strong> 0x4 = 0100, 0x0 = 0000, 0x9 = 1001 og 0x8 = 1000. Tallet er 0100 0000 1001 1000 0000 0000 0000 0000.</li>
@@ -32,11 +63,12 @@ export function EksamenD25Flyttall() {
 export function EksamenK26Flyttall() {
   return (
     <>
-      <Eksamenskort
+      <Eksamen
         kilde="K26 3.1–3.2 · Flyttall"
+        tittel="Fra heksadesimalt IEEE 754-tall til desimaltall"
         oppgave={<><p>3.1: Hvilket desimaltall representerer flyttallet <code>0x410c0000</code>?</p><p>3.2: Forklar hvordan du kom frem til tallet i oppgave 3.1.</p></>}
         gitt={["formelen for flyttall og IEEE 754-formatet"]}
-        finne={<p>Verdien av <code>0x410c0000</code>, og hvordan fraksjonen gir de siste sifrene.</p>}
+        finne={<>verdien av <code>0x410c0000</code>, og hvordan fraksjonen gir de siste sifrene.</>}
         losning={
           <ol>
             <li><strong>Heks til binær:</strong> 0x4 = 0100, 0x1 = 0001, 0x0 = 0000 og 0xc = 1100. Tallet er 0100 0001 0000 1100 0000 0000 0000 0000.</li>
@@ -48,11 +80,12 @@ export function EksamenK26Flyttall() {
         }
         svar={<p>Tallet er <strong>8,75</strong>.</p>}
       />
-      <Eksamenskort
+      <Eksamen
         kilde="K26 3.3–3.4 · Flyttall"
+        tittel="Fra desimaltall til IEEE 754 i heksadesimal"
         oppgave={<><p>3.3: Representer desimaltallet <strong>6,5</strong> som et IEEE 754 single precision-flyttall. Oppgi svaret som et heksadesimalt tall.</p><p>3.4: Forklar hvordan du kom frem til svaret i oppgave 3.3.</p></>}
         gitt={["formelen for flyttall og IEEE 754-formatet"]}
-        finne={<p>Fortegn, eksponent og fraksjon for 6,5, og deretter det heksadesimale tallet.</p>}
+        finne={<>fortegn, eksponent og fraksjon for 6,5, og deretter det heksadesimale tallet.</>}
         losning={
           <ol>
             <li><strong>Fortegn:</strong> 6,5 er positivt, så s = 0.</li>
@@ -83,12 +116,13 @@ const K26_TABELL = [
 
 export function EksamenK26Flersykel() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="K26 4.1–4.2 · Flersykelprosessor"
+      tittel="Kontrollsignaler for srl i fire sykler"
       oppgave={<><p>4.1: Flersykelprosessoren skal utføre instruksjonen <code>srl x3, x1, x2</code>. Hva må kontrollsignalene under være for at instruksjonen skal utføres korrekt? Bruk «don't care» (X) der du kan, og oppgi kontrollsignalene i binær med rett antall bit.</p><p>4.2: Forklar hvordan kontrollsignalene du oppga i oppgave 4.1 fører til at instruksjonen utføres korrekt.</p></>}
       gitt={["datastien for flersykelprosessoren og kontrollsignalene"]}
       kunne={["hvilke signaler som styrer hent, dekod, utfør og skriv"]}
-      finne={<p>Kontrollordet i hver av de fire syklusene, og hva hver syklus gjør.</p>}
+      finne={<>kontrollordet i hver av de fire syklusene, og hva hver syklus gjør.</>}
       merk={<p>Løsningsforslaget sier at det finnes flere riktige løsninger, og at «X» og «XX» godtas. Det som må være riktig er at signalene gjør instruksjonen riktig.</p>}
       losning={
         <>
@@ -117,11 +151,12 @@ export function EksamenK26Flersykel() {
 
 export function EksamenD24Flersykel() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="D24 3 · Flersykelprosessor"
+      tittel="Kontrollsignaler og registerverdier midt i add"
       oppgave={<p>Addisjonsinstruksjonen <code>add x1, x2, x4</code> er i tredje klokkesyklus. Oppgi verdiene til kontrollsignalene, og verdiene i PC, IR, MDR, A, B og ALUOut ved slutten av syklusen. Du kan se bort fra ALUOp.</p>}
       gitt={["flersykelprosessoren med kontrollsignalene og klokkesyklene"]}
-      finne={<p>Kontrollsignalene i sykel 3, og hva de interne registrene inneholder etter sykel 3.</p>}
+      finne={<>kontrollsignalene i sykel 3, og hva de interne registrene inneholder etter sykel 3.</>}
       losning={
         <ol>
           <li><strong>Sykel 3 er utfør.</strong> Verdiene er: IorD = X, MemRead = 0, MemWrite = 0, IRWrite = 0, MemToReg = X, RegWrite = 0, ALUSrcA = 1 og ALUSrcB = 00.</li>

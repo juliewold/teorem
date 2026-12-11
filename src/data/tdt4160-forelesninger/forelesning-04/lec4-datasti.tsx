@@ -2,7 +2,7 @@ import { useState } from "react";
 import { KodeLinje, BitRad } from "../forelesning-03/lec3-figurer";
 import { koding, rolleFarge, type Felt } from "../forelesning-03/riscv";
 import { brikkeStil, rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
-import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type Spor, type Steg } from "./datasti";
+import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type AluOp, type Kontrollord, type Signal, type Spor, type Steg } from "./datasti";
 
 // Datastien i enkeltsykelprosessoren (figur 4.21 i læreboken). Én instruksjon om gangen, med de sju stegene i STEG.
 // Aktive komponenter og ledninger har rollefargen sin. Inaktive deler er nedtonet. Verdiene vises på figuren og i panelet under.
@@ -316,7 +316,7 @@ export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
       {/* Multipleksere og trapeser */}
       <g>
         <polygon points="820,40 846,52 846,98 820,110" fill={komp.has("pcmux") ? rolleStil("pc").bg : "var(--surface)"} stroke={komp.has("pcmux") ? rolleStil("pc").c : "var(--muted)"} opacity={komp.has("pcmux") ? 1 : 0.5} strokeWidth={komp.has("pcmux") ? 2.2 : 1.4} />
-        <text x="833" y="82" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>PCSrc</text>
+        <text x="833" y="32" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>PCSrc</text>
       </g>
       <g>
         <polygon points="470,285 492,297 492,343 470,355" fill={komp.has("amux") ? rolleStil("imm").bg : "var(--surface)"} stroke={komp.has("amux") ? rolleStil("imm").c : "var(--muted)"} opacity={komp.has("amux") ? 1 : 0.5} strokeWidth={komp.has("amux") ? 2.2 : 1.4} />
@@ -363,7 +363,32 @@ export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
   );
 }
 
-// Den interaktive datastien: velg en instruksjon, og gå steg for steg. Tidligere steg blir stående i listen.
+// Hvilke kontrollsignaler som styrer hvert steg. Bare disse vises i steg-kortet, så kortet blir kort.
+// ALUOp og ALUSrc står i verdi-listen for steget, så de vises ikke her også.
+const SIGNALER_I_STEG: Record<Steg, Array<keyof Kontrollord>> = {
+  hent: [],
+  kontroll: ["RegWrite", "MemtoReg", "MemRead", "MemWrite", "Branch"],
+  les: [],
+  alu: [],
+  minne: ["MemRead", "MemWrite"],
+  skriv: ["RegWrite", "MemtoReg"],
+  pc: ["Branch"],
+};
+
+// Korte navn for stegindikatoren. Den lange tittelen står i steg-kortet.
+const KORT_TITTEL: Record<Steg, string> = { hent: "Hent", kontroll: "Kontroll", les: "Les", alu: "ALU", minne: "Minne", skriv: "Skriv", pc: "PC" };
+
+// Ett kontrollsignal. Aktivt signal får rollefargen, og X får stiplet kant.
+function Signalchip({ navn, v }: { navn: keyof Kontrollord; v: Signal | AluOp }) {
+  const stil = v === 1
+    ? brikkeStil("opcode")
+    : v === "X"
+      ? { background: "transparent", color: "var(--muted)", border: "1px dashed var(--muted)", fontStyle: "italic" as const }
+      : { background: "var(--surface)", color: "var(--muted)", border: "1px solid var(--line)" };
+  return <span className="t4160-chip" style={stil}>{navn} = {String(v)}</span>;
+}
+
+// Den interaktive datastien. Venstre side har figuren og knappene, som står fast. Høyre side har forklaringen av det aktive steget.
 export function DatastiLab() {
   const [valg, setValg] = useState(0);
   const [steg, setSteg] = useState(0);
@@ -379,82 +404,112 @@ export function DatastiLab() {
 
   return (
     <div className="t4160-sim t4160-datasti">
-      <div className="t4160-datasti-velg" role="group" aria-label="Velg instruksjon">
-        {EKSEMPLER.map((x, n) => (
-          <button key={n} type="button" className={`t4160-knapp${n === valg ? " is-aktiv" : ""}`} onClick={() => velg(n)} aria-pressed={n === valg}>
-            <code>{x.asm}</code>{x.etikett ? <span className="t4160-knapp-etikett"> ({x.etikett})</span> : null}
-          </button>
-        ))}
-      </div>
-
-      <div className="t4160-datasti-kontroll">
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>← Forrige steg</button>
-        <span className="t4160-datasti-steg-nr" aria-live="polite">Steg {steg + 1} av {STEG.length}: {STEG_TITTEL[aktivSteg]}</span>
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(STEG.length - 1, s + 1))} disabled={steg === STEG.length - 1}>Neste steg →</button>
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Start på nytt</button>
-      </div>
-
-      <div className="t4160-datasti-figur">
-        <p className="t4160-merk">
-        De sju stegene er ikke sju klokkesykluser. Dette er en enkeltsykelprosessor: alle stegene skjer i samme klokkesyklus. Stegene viser bare rekkefølgen signalene påvirker hverandre i, og klokkesyklusen må være lang nok til den tyngste veien.
-      </p>
-      <div className="t4160-datasti-forklaring" aria-label="Forklaring av figuren">
-        <span><strong className="t4160-kontroll-1">1</strong> signalet er aktivt</span>
-        <span><span className="t4160-kontroll-0">0</span> signalet er inaktivt</span>
-        <span><em className="t4160-kontroll-x">X</em> don’t care: verdien brukes ikke</span>
-        <span><span className="t4160-veiforklaring-inaktiv">grå linje</span> ledningen er ikke i bruk i steget</span>
-      </div>
-      <DatastiSVG spor={spor} steg={aktivSteg} />
-      </div>
-
-      <div className="t4160-datasti-info">
-        <div className="t4160-datasti-kort">
-          <strong>Instruksjonen</strong>
-          <KodeLinje linje={e.asm} />
-          <div className="t4160-datasti-kode">
-            <code>{"0x" + (e.ord >>> 0).toString(16).toUpperCase().padStart(8, "0")}</code>
+      <div className="t4160-datasti-hoved">
+        <div className="t4160-datasti-venstre">
+          {/* Knappene står på samme plass i hvert steg. */}
+          <div className="t4160-datasti-kontroll" role="group" aria-label="Styr simuleringen">
+            <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>← Forrige steg</button>
+            <button type="button" className="t4160-knapp is-primær" onClick={() => setSteg(s => Math.min(STEG.length - 1, s + 1))} disabled={steg === STEG.length - 1}>Neste steg →</button>
+            <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Start på nytt</button>
+            <span className="t4160-datasti-steg-nr" aria-live="polite">Steg {steg + 1} av {STEG.length}</span>
           </div>
-          <BitRad felt={kode.felt as Felt[]} />
-        </div>
 
-        <div className="t4160-datasti-kort">
-          <strong>Kontrollord (figur 4.22)</strong>
-          <div className="t4160-datasti-signaler">
-            {(Object.keys(KONTROLLORD[spor.gruppe]) as Array<keyof typeof KONTROLLORD.R>).map(sig => {
-              const v = KONTROLLORD[spor.gruppe][sig];
-              return (
-                <span key={sig} className="t4160-chip" style={v === 1 ? brikkeStil("opcode") : v === "X" ? { background: "transparent", color: "var(--muted)", border: "1px dashed var(--muted)", fontStyle: "italic" } : { background: "var(--surface)", color: "var(--muted)", border: "1px solid var(--line)" }}>
-                  {sig} = {String(v)}
-                </span>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="t4160-datasti-kort t4160-datasti-kort-bred">
-          <strong>Steg {steg + 1}: {STEG_TITTEL[aktivSteg]}</strong>
-          <p>{stegForklaring(aktivSteg, spor)}</p>
-          <div className="t4160-datasti-verdier">
-            {stegVerdier(aktivSteg, spor).map((v, n) => (
-              <span key={n} className="t4160-chip" style={v.rolle ? brikkeStil(v.rolle) : undefined}>{v.tekst}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className="t4160-datasti-kort t4160-datasti-kort-bred">
-          <strong>Stegene så langt</strong>
-          <ol className="t4160-datasti-liste">
-            {STEG.slice(0, steg + 1).map(s => (
+          <ol className="t4160-datasti-trinn" aria-label="Hvor i instruksjonen vi er">
+            {STEG.map((s, n) => (
               <li key={s}>
-                <span className="t4160-steg-nr">{STEG.indexOf(s) + 1}</span>
-                <span>{STEG_TITTEL[s]}: </span>
-                {stegVerdier(s, spor).map((v, n) => (
-                  <span key={n} className="t4160-chip" style={v.rolle ? brikkeStil(v.rolle) : undefined}>{v.tekst}</span>
-                ))}
+                <button
+                  type="button"
+                  className={`t4160-datasti-trinn-knapp${n === steg ? " is-aktiv" : n < steg ? " is-ferdig" : ""}`}
+                  aria-current={n === steg ? "step" : undefined}
+                  onClick={() => setSteg(n)}
+                >
+                  <span className="t4160-datasti-trinn-nr">{n + 1}</span>{KORT_TITTEL[s]}
+                </button>
               </li>
             ))}
           </ol>
-          <p className="t4160-merk">{e.kommentar} Neste PC: <span className="t4160-chip" style={brikkeStil("pc")}>{spor.nestePc}</span></p>
+
+          <div className="t4160-datasti-figur">
+            <div className="t4160-datasti-forklaring" aria-label="Forklaring av figuren">
+              <span><strong className="t4160-kontroll-1">1</strong> signalet er aktivt</span>
+              <span><span className="t4160-kontroll-0">0</span> signalet er inaktivt</span>
+              <span><em className="t4160-kontroll-x">X</em> don’t care: verdien brukes ikke</span>
+              <span><span className="t4160-veiforklaring-inaktiv">grå linje</span> ledningen er ikke i bruk i steget</span>
+            </div>
+            <DatastiSVG spor={spor} steg={aktivSteg} />
+          </div>
+        </div>
+
+        <div className="t4160-datasti-hoyre">
+          <div className="t4160-datasti-velg" role="group" aria-label="Velg instruksjon">
+            {EKSEMPLER.map((x, n) => (
+              <button key={n} type="button" className={`t4160-knapp${n === valg ? " is-aktiv" : ""}`} onClick={() => velg(n)} aria-pressed={n === valg}>
+                <code>{x.asm}</code>{x.etikett ? <span className="t4160-knapp-etikett"> ({x.etikett})</span> : null}
+              </button>
+            ))}
+          </div>
+
+          <section className="t4160-datasti-kort t4160-datasti-steg" aria-label={`Steg ${steg + 1}: ${STEG_TITTEL[aktivSteg]}`}>
+            <strong>Steg {steg + 1}: {STEG_TITTEL[aktivSteg]}</strong>
+            <p>{stegForklaring(aktivSteg, spor)}</p>
+            <div className="t4160-datasti-verdier">
+              {stegVerdier(aktivSteg, spor).map((v, n) => (
+                <span key={n} className="t4160-chip" style={v.rolle ? brikkeStil(v.rolle) : undefined}>{v.tekst}</span>
+              ))}
+            </div>
+            {SIGNALER_I_STEG[aktivSteg].length > 0 && (
+              <div className="t4160-datasti-signaler" aria-label="Kontrollsignaler i dette steget">
+                {SIGNALER_I_STEG[aktivSteg].map(sig => <Signalchip key={sig} navn={sig} v={spor.kontroll[sig]} />)}
+              </div>
+            )}
+            {e.kommentar && <p className="t4160-merk">{e.kommentar} Neste PC: <span className="t4160-chip" style={brikkeStil("pc")}>{spor.nestePc}</span></p>}
+          </section>
+
+          <details className="t4160-utvid t4160-datasti-seksjon">
+            <summary>Instruksjonen og instruksjonsformatet</summary>
+            <div className="t4160-utvid-innhold">
+              <KodeLinje linje={e.asm} />
+              <div className="t4160-datasti-kode">
+                <code>{"0x" + (e.ord >>> 0).toString(16).toUpperCase().padStart(8, "0")}</code>
+              </div>
+              <BitRad felt={kode.felt as Felt[]} />
+            </div>
+          </details>
+
+          <details className="t4160-utvid t4160-datasti-seksjon">
+            <summary>Hele kontrollordet for instruksjonen (figur 4.22)</summary>
+            <div className="t4160-utvid-innhold">
+              <div className="t4160-datasti-signaler">
+                {(Object.keys(KONTROLLORD[spor.gruppe]) as Array<keyof Kontrollord>).map(sig => (
+                  <Signalchip key={sig} navn={sig} v={KONTROLLORD[spor.gruppe][sig]} />
+                ))}
+              </div>
+            </div>
+          </details>
+
+          <details className="t4160-utvid t4160-datasti-seksjon">
+            <summary>Mellomregninger så langt ({steg + 1} av {STEG.length} steg)</summary>
+            <div className="t4160-utvid-innhold">
+              <ol className="t4160-datasti-liste">
+                {STEG.slice(0, steg + 1).map(s => (
+                  <li key={s}>
+                    <span className="t4160-steg-nr">{STEG.indexOf(s) + 1}</span>
+                    <span>{STEG_TITTEL[s]}: </span>
+                    {stegVerdier(s, spor).map((v, n) => (
+                      <span key={n} className="t4160-chip" style={v.rolle ? brikkeStil(v.rolle) : undefined}>{v.tekst}</span>
+                    ))}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </details>
+
+          <details className="t4160-utvid">
+            <summary>Hvorfor er det ikke sju klokkesykluser?</summary>
+            <div className="t4160-utvid-innhold">
+              <p className="t4160-merk">Alle stegene skjer i samme klokkesyklus. Stegene viser bare rekkefølgen signalene påvirker hverandre i, og klokkesyklusen må være lang nok til den tyngste veien.</p>
+            </div>
+          </details>
         </div>
       </div>
     </div>

@@ -1,4 +1,6 @@
-import { Eksamenskort, LosningSteg, Steg as LosningSteglinje } from "../shared/eksamenskort";
+import { type ReactNode } from "react";
+import { LosningSteg, Steg as LosningSteglinje } from "../shared/eksamenskort";
+import { Oppgavekort } from "../shared/oppgavekort";
 import { Diagram, Tegnforklaring } from "./lec8-visuelt";
 import { RegisterOversikt, Utfylling } from "./lec8-interaktiv";
 import {
@@ -6,7 +8,8 @@ import {
   K24_PROGRAM, K25_PROGRAM, K26_PROGRAM, K26_START, kjør, simuler, statiskeAvhengigheter,
 } from "./lec8-logikk";
 
-// Eksamenskortene i forelesning 8. Oppgavene er parafraser og merkes som det i Eksamenskort. Alle tall kommer fra
+// Eksamensoppgavene i forelesning 8. Oppgavene er parafraser og merkes som det i Oppgavekort. Hver oppgave er et
+// sammenleggbart oppgavekort, lukket som standard, slik som i forelesning 1–7. Alle tall kommer fra
 // lec8-logikk.ts, som er testet mot eksamensfasitene (K26, K25 og 23D) i tests/tdt4160-forelesning-8.test.mjs.
 
 const K26_VID = simuler(kjør(K26_PROGRAM, K26_START), { modus: "videresending", lesing: "ID", prediksjon: "ikke-tatt" });
@@ -23,6 +26,40 @@ const K24_INGEN = simuler(kjør(K24_PROGRAM, {}), { modus: "ingen", lesing: "ID"
 const D24_VID = simuler(kjør(D24_PROGRAM, {}), { modus: "videresending", lesing: "ID" });
 const D25_VID = simuler(kjør(D25_63_PROGRAM, D25_63_START), { modus: "videresending", lesing: "ID" });
 const K22_STANS = simuler(kjør(K22_RISCV_PROGRAM, K22_START), { modus: "stans", lesing: "EX" });
+
+// Felles oppsett for oppgavene: oppgaven, det som er gitt og hva du må kunne står øverst i kortet.
+function Eksamen({ kilde, tittel, del, type, merke, oppgave, gitt = [], kunne = [], finne, merk, losning, svar }: {
+  kilde: string;
+  tittel: string;
+  del?: string;
+  type?: "eksamen" | "illustrasjon";
+  merke?: string;
+  oppgave: ReactNode;
+  gitt?: string[];
+  kunne?: string[];
+  finne?: ReactNode;
+  merk?: ReactNode;
+  losning: ReactNode;
+  svar: ReactNode;
+}) {
+  return (
+    <Oppgavekort
+      kilde={del ? `${kilde} · ${del}` : kilde}
+      tittel={tittel}
+      type={type}
+      merke={merke}
+      kunne={kunne}
+      oppgave={<>
+        {oppgave}
+        {finne && <p className="t4160-merk"><strong>Finn:</strong> {finne}</p>}
+        {gitt.length > 0 && <p className="t4160-merk">Gitt: {gitt.join(" · ")}.</p>}
+        {merk}
+      </>}
+      losning={losning}
+      svar={svar}
+    />
+  );
+}
 
 // Prosentvis ytelsesforbedring i norsk skrivemåte: (gammel / ny − 1) · 100.
 function prosent(gammel: number, ny: number): string {
@@ -43,8 +80,9 @@ export function EksamenK25Verdier() {
   const sluttX3 = K25_INGEN.endeligeVerdier[3];
   const sluttX5 = K25_INGEN.endeligeVerdier[5];
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="K25 3.1–3.3 · Samlebånd uten farehåndtering"
+      tittel="Verdier uten videresending"
       oppgave={
         <>
           <p>Programmet under kjøres på en fem-stegs samlebåndsprosessor som ikke har videresending og ikke stanser. Registrene starter som 0.</p>
@@ -81,8 +119,9 @@ export function EksamenK25Verdier() {
 
 export function EksamenK26Lokke() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="K26 5.3–5.4 · Løkke på samlebåndet"
+      tittel="Løkke med stans og hopp"
       oppgave={
         <>
           <p>Programmet under har en løkke som kjører fire ganger. Samlebåndet har videresending, stans for load-use og predict-not-taken. Det beregnes en sum i x8.</p>
@@ -121,8 +160,9 @@ export function EksamenK26Lokke() {
 
 export function EksamenD23Diagram() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="23D 4b og 4c · Samlebåndsdiagram"
+      tittel="Samlebåndsdiagram med og uten videresending"
       del="Del b og c"
       oppgave={
         <>
@@ -164,8 +204,9 @@ export function EksamenK26Optimalisering() {
   const komparator = base - tatteHopp;
   const kombinert = base - (base - bytte) - tatteHopp;
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="K26 5.5 · Optimalisering"
+      tittel="Forbedre løkka"
       oppgave={
         <>
           <p>Foreslå en optimalisering som reduserer kjøretiden for programmet i oppgave 5.3. Begrunn hvorfor ytelsen vil øke, og estimer ytelsesforbedringen i prosent.</p>
@@ -201,8 +242,9 @@ export function EksamenK26Optimalisering() {
 
 export function EksamenK25Videresending() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="K25 3.4 · Videresendingsenheten"
+      tittel="Hvordan videresendingsenheten virker"
       oppgave={<p>Forklar hvordan videresendingsenheten («Forwarding unit») virker.</p>}
       gitt={["samlebånd med EX/MEM- og MEM/WB-registre", "registrene Rs1, Rs2 og Rd i de to registrene", "RegWrite-signalet"]}
       kunne={["hvilke registre enheten sammenligner", "hvilken kilde som velges for hver operand", "hvorfor EX/MEM har prioritet"]}
@@ -227,8 +269,9 @@ export function EksamenK25Videresending() {
 
 export function EksamenK25Faredeteksjon() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="K25 3.5 · Faredeteksjonsenheten"
+      tittel="Hvordan faredeteksjonsenheten virker"
       oppgave={<p>Forklar hvordan faredeteksjonsenheten («Hazard detection unit») virker.</p>}
       gitt={["lw i ID/EX", "Rs1 og Rs2 i IF/ID", "stans for load-use"]}
       kunne={["når en stans er nødvendig", "hvilke signaler som holdes igjen", "hvordan en boble settes inn"]}
@@ -259,8 +302,9 @@ export function EksamenD24Avhengigheter() {
   const loop = avh.filter(a => a.sløyfe);
   const fmt = (a: { fra: string; til: string; reg: number }) => `x${a.reg}: ${a.fra} til ${a.til}`;
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="D24 4.1–4.3 · Dataavhengigheter og farer"
+      tittel="Avhengigheter i en løkke"
       oppgave={
         <>
           <p>Programmet under har en løkke som starter på linje 8. Oppgi dataavhengighetene ved hjelp av linjenumrene. Gi deretter ett eksempel på en datafare som gir feil svar, og en datafare som videresendingsenheten kan håndtere.</p>
@@ -299,8 +343,9 @@ export function EksamenD24Avhengigheter() {
 
 export function EksamenD25Videresending() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="D25 6.3 · Illustrasjon av videresending"
+      tittel="Velge ForwardA og ForwardB"
       type="illustrasjon"
       oppgave={
         <>
@@ -334,8 +379,9 @@ export function EksamenD25Videresending() {
 
 export function EksamenK24Verdier() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="K24 3.1 og 3.3 · Verdier og avhengigheter"
+      tittel="Verdier og stans"
       oppgave={
         <>
           <p>Programmet under kjøres på en fem-stegs samlebåndsarkitektur med en registerfil som skrives i første halvdel av WB, og leses i andre halvdel av ID.</p>
@@ -378,8 +424,9 @@ export function EksamenK24Verdier() {
 
 export function EksamenK22Tilpasset() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="K22 10 · Samleband 2 (tilpasset til RISC-V)"
+      tittel="Løkke med stans og flush"
       merke="Tilpasset øvingsoppgave, ikke original eksamensoppgave"
       oppgave={
         <>
@@ -445,8 +492,9 @@ const hex = (n: number) => "0x" + n.toString(16).padStart(8, "0");
 
 export function EksamenK26Liste() {
   return (
-    <Eksamenskort
+    <Eksamen
       kilde="K26 5.1–5.2 · Lenket liste"
+      tittel="Lenket liste i minnet"
       oppgave={
         <>
           <p>Assemblyprogrammet er ferdig når instruksjonen på L7 er fullført. Hvilken verdi er lagret i x8? Forklar hvordan du fant svaret.</p>

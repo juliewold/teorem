@@ -3,8 +3,9 @@ import {
   TIDER_OPPSLAG, beregnOppsett, delAdresse, effektivAksesstid, eatLedd, kjorMinne, kjorTlb, lagSidetabell, oversett,
   type Oppsett, type Sidetabell, type Utfall,
 } from "./lec11-logikk";
-import { FigurAdresseDeling, FigurMinnehierarki, FigurOversettelse, FigurVirtuellFysisk } from "./lec11-visuelt";
-import { ADRESSE_ROLLE, MINNE_ROLLE } from "./lec11-farger";
+import { FigurAdresseDeling, FigurOppslag, FigurSideerstatning, FigurVaPa, FigurVirtuellFysisk } from "./lec11-visuelt";
+import { lagTrinn } from "./lec11-oppslag";
+import { ADRESSE_ROLLE, UTFALL_FARGE } from "./lec11-farger";
 import { rolleStil } from "../shared/farger";
 
 // Simuleringene i forelesning 11. Hver simulering kan kjøres steg for steg eller justeres, og tallene er de samme som i testene.
@@ -173,7 +174,7 @@ export function SimOversett() {
       <ol className="t4160-f11-trinnliste">
         {trinn.slice(0, steg).map((t, i) => <li key={i}>{t}</li>)}
       </ol>
-      {steg === trinn.length && <FigurOversettelse o={O3} adresse={adr} tabell={TAB_21D} />}
+      {steg === trinn.length && <FigurVaPa o={O3} adresse={adr} ramme={r.ramme} />}
     </Simboks>
   );
 }
@@ -216,7 +217,7 @@ export function SimTlb() {
         {Array.from({ length: kap }, (_, i) => {
           const v = naa[i];
           const siste = vis.length > 0 ? vis[vis.length - 1] : null;
-          const s = rolleStil(siste && siste.vpn === v ? (siste.utfall === "treff" ? MINNE_ROLLE.tlbTreff : MINNE_ROLLE.tlbBom) : ADRESSE_ROLLE.vpn);
+          const s = siste && siste.vpn === v ? (siste.utfall === "treff" ? UTFALL_FARGE.treff : UTFALL_FARGE.tlbBom) : rolleStil(ADRESSE_ROLLE.vpn);
           return (
             <span key={i} className="t4160-f11-tlbplass" style={v === undefined ? { borderStyle: "dashed", color: "var(--muted)" } : { background: s.bg, color: s.tekst, borderColor: s.c }}>
               {v === undefined ? "tom" : `side ${v} → ramme ${TAB_TLB[v].ramme}`}
@@ -265,30 +266,11 @@ export function SimSidefeil() {
   return (
     <Simboks tittel="Simulering 5: TLB-bom og sidefeil" label="Simulering 5: TLB-bom og sidefeil">
       <p className="t4160-f11-sim-tekst">
-        Minnet har 2 rammer, og TLB-en har 2 plasser. Side 0 og 1 er i minnet ved start.
-        Gå ett steg om gangen, og se hva som skjer med TLB-en, sidetabellen og rammene.
+        Minnet har 2 rammer, og TLB-en har 2 plasser. Side 0 og 1 er i minnet ved start. Den siden som er lengst siden brukt, kastes ut først.
       </p>
       <Stegkontroll total={res.length} steg={steg} sett={setSteg} etikett="tilgang" />
-      {s && (
-        <>
-          <p className="t4160-f11-merk" role="status">
-            <strong>Tilgang {steg}: side {s.vpn}{s.skriv ? " (skriving)" : ""}</strong> · {s.utfall === "tlb-treff" ? "TLB-treff" : s.utfall === "tlb-bom" ? "TLB-bom" : "Sidefeil"}.
-          </p>
-          <p>{FORKLARING_5[s.utfall]}</p>
-          <dl className="t4160-f11-oppdateringer">
-            <dt>TLB</dt><dd>{s.tlb.length ? s.tlb.map(v => `side ${v}`).join(", ") : "tom"}{s.tlbKastet !== null ? `. Side ${s.tlbKastet} fjernes fra TLB-en.` : ""}</dd>
-            <dt>Rammer</dt><dd>{s.rammer.map((v, i) => `ramme ${i}: ${v === null ? "tom" : `side ${v}`}`).join(" · ")}</dd>
-            <dt>Sidetabell</dt><dd>gyldige sider: {s.gyldige.join(", ")}</dd>
-            {s.utkastet !== null && (
-              <>
-                <dt>Utkastet</dt>
-                <dd>Side {s.utkastet} er kastet ut av minnet og blir ugyldig i sidetabellen.{s.skrevetTilDisk ? " Den er dirty, og skrives til disk først." : " Den er ren, og trenger ingen skriving."}</dd>
-              </>
-            )}
-          </dl>
-        </>
-      )}
-      {!s && <p className="t4160-f11-merk">Ingen tilganger er gjort ennå.</p>}
+      {s && <p className="t4160-f11-merk" role="status">{FORKLARING_5[s.utfall]}</p>}
+      <FigurSideerstatning steg={res} n={steg} antallRammer={ANT_RAMMER_5} tlbKapasitet={TLB_5} />
     </Simboks>
   );
 }
@@ -304,15 +286,20 @@ const UTFALL_6: { navn: string; utfall: Utfall }[] = [
 // Samme virtuelle adresse kan gi helt ulik tid, avhengig av hvilke nivåer som treffer. Figuren viser de samme tallene som utregningen.
 export function SimOppslag() {
   const [sc, setSc] = useState(0);
+  const [steg, setSteg] = useState(0);
+  const utfall = UTFALL_6[sc].utfall;
+  const total = lagTrinn(utfall).trinn.length;
+  const velg = (n: number) => { setSc(n); setSteg(0); };
   return (
     <Simboks tittel="Simulering 6: oppslag gjennom TLB, sidetabell, cache og minne" label="Simulering 6: oppslag gjennom hele minnehierarkiet">
-      <p className="t4160-f11-sim-tekst">Velg et utfall. Figuren viser adressen 0x2971 steg for steg, med bitene som brukes i hvert nivå.</p>
+      <p className="t4160-f11-sim-tekst">Velg et utfall, og gå ett steg om gangen. Figuren viser adressen 0x2971 og hvilke nivåer som brukes.</p>
       <div className="t4160-f11-knapperad" role="group" aria-label="Velg scenario">
         {UTFALL_6.map((s, i) => (
-          <button key={s.navn} type="button" className={`t4160-knapp${sc === i ? " t4160-f11-aktiv" : ""}`} onClick={() => setSc(i)}>{s.navn}</button>
+          <button key={s.navn} type="button" className={`t4160-knapp${sc === i ? " t4160-f11-aktiv" : ""}`} onClick={() => velg(i)}>{s.navn}</button>
         ))}
       </div>
-      <FigurMinnehierarki utfall={UTFALL_6[sc].utfall} />
+      <Stegkontroll total={total} steg={steg} sett={setSteg} />
+      <FigurOppslag utfall={utfall} steg={steg} />
       <p className="t4160-f11-merk">
         Tidene er modellverdier: TLB {TIDER_OPPSLAG.tlbTid}, sidetabell {TIDER_OPPSLAG.tabellTid}, cache {TIDER_OPPSLAG.cacheTid}, minne {TIDER_OPPSLAG.minneTid} og disk {nb(TIDER_OPPSLAG.diskTid)} klokkesykler.
       </p>

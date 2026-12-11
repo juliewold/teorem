@@ -180,29 +180,63 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
 - Når sensorveiledningen og lærebok eller standard ikke stemmer, skal avviket skrives ut
   i forelesningen. Ikke velg den ene verdien stille.
 
+## Visuell undervisning
+
+> **Status: gjelder fra `refactor/tdt4160-visual-learning`, startet med forelesning 1.** Algdat (TDT4120) er designstandarden.
+> Algdat endres ikke. Kjente kilder: `docs/visuell-standard-simulering.md` og `src/data/tdt4120-forelesninger/shared/`.
+
+- **Figuren er hovedundervisningen.** Teksten forklarer det figuren ikke viser. Det som kan vises med en figur, skrives ikke som tekst.
+- **Mindre tekst, uten tap av pensum.** Erstatt lange forklaringer med bedre visualiseringer. Gjentakelser og fyll fjernes.
+- **Konkrete verdier i figuren.** Tall, adresser og bit vises direkte i figuren, ikke i en tekst under den.
+- **Forklaringer nær det de forklarer.** Etiketter og piler ligger ved det de peker på.
+- **Fast fargebetydning.** Samme begrep har samme rollefarge i hele faget. Bruk `rolleStil` og `ROLLE_FOR`.
+- **Marker det som skal huskes.** Definisjoner, formler, sentrale regler, fremgangsmåter, vanlige feil og eksamensrelevante begreper.
+  Ikke marker alt. Bruk `t4160-nokkel` for det studenten må huske, og gjerne én markering per tema.
+- **Kompakt layout.** Figuren fyller ikke bredden hvis den er liten, men er sentrert. Små figurer i store bokser unngås.
+  Flere små felt står ved siden av hverandre. Enkle regnestykker vises kompakt.
+- **Ingen kutt og ingen overlapp.** Figurer, piler, verdier og etiketter skal ligge innenfor `viewBox` og ikke krysse hverandre.
+  Kontrolleres i nettleseren i lys og mørk modus, og på mobil.
+- **Simuleringer.** Samme grensesnitt som i Algdat: tydelig starttilstand, aktivt steg, fremheving av det som endres, konkrete verdier,
+  kort forklaring, stegindikator (`Steg x/y`) og knappene Forrige, Neste og Nullstill.
+  Knappene står på fast plass også når de er deaktivert. Studenten skal kunne trykke Neste gjentatte ganger uten å flytte musen.
+  Enkle begreper får en statisk figur, ikke en steg-for-steg-simulering, når en god statisk figur er tydeligere.
+- **Originalen er faktagrunnlaget for sentrale arkitekturfigurer.** Datastier, kretser, prosessorarkitekturer og
+  tilstandsdiagrammer skal ha samme komponenter, multipleksere, registre, kontrollenhet og koblinger som figuren i
+  originalforelesningen eller læreboken. Ingen egne, forenklede erstatninger. Figuren tegnes på nytt i SVG med egne
+  former og farger, og kildefiguren publiseres ikke direkte uten rettigheter.
+- **Algdat er standarden for presentasjon og interaktivitet.** Knappene står fast, aktive deler har rollefarge, verdiene
+  vises i komponentene, og forklaringen oppdateres sammen med figuren.
+- **Figur, aktivt steg og knapper vises samtidig.** På desktop står figuren og forklaringen side om side, og knappene står
+  fast over figuren. Studenten skal ikke måtte scrolle for å gå gjennom simuleringen. Stegindikatoren viser hvor i
+  instruksjonen eller syklusen studenten er.
+- **Aktive deler styres av kontrollsignalene.** Komponentene, ledningene og tilstanden som vises som aktive, følger
+  kontrollordet i det aktive steget. Figur, tilstandsdiagram og kontrollsignaler oppdateres i samme steg.
+- **Sticky krever `overflow: visible`.** Simuleringer med klebende knapper må overstyre `overflow` på `.t4160-sim`,
+  ellers blir den nærmeste scrollbeholderen den som klebes til. Se datastien i forelesning 4 og 6.
+
 ## Eksamenskort
 
-> **Status: gjelder fra 2026-12-10 for alle TDT4160-forelesninger.** Forelesning 1 er mal.
+> **Status: gjelder fra `refactor/tdt4160-visual-learning`, startet med forelesning 1.** Forelesning 1 er mal.
+> Eldre forelesninger bruker fortsatt `Eksamenskort`, og legges om til `Oppgavekort` når de omarbeides.
+> Regelen om at eksamensløsninger skal være åpne som standard er erstattet av regelen under.
 
-Alle eksamensoppgaver bruker samme fire deler i denne rekkefølgen:
+Hver eksamensoppgave er ett sammenleggbart kort, `Oppgavekort` i `shared/oppgavekort.tsx`:
 
-1. **Oppgave.** Kilde og oppgavenummer, oppgaveteksten og poengsum. Teksten er omskrevet med egne ord, og
-   merket «Parafrasert eksamensoppgave». Under teksten står tre lister, hver med sin tittel:
-   - **Oppgaven gir:** verdiene og opplysningene som står i oppgaven.
-   - **Referansekortet:** det du må finne på kortet, med en knapp som åpner kortet der du står.
-   - **Må kunne selv:** det som ikke står noe sted, for eksempel potenser av 2 eller hvordan en flanke virker.
-   «Trenger du ikke» brukes når oppgaven inneholder opplysninger som er uten betydning for svaret.
-   Delspørsmål merkes med «Delspørsmål» og nummeret til hele oppgaven.
-2. **Hva skal vi finne?** Det oppgaven spør om, med enkle ord.
-3. **Løsning.** Nummererte steg. Hvert steg har en tittel, en mellomregning eller figur, og en forklaring på
-   **hvorfor** steget gjøres. Mellomverdier har rollefarge (`Tall`). Løsningen kan skjules med en knapp, og er
-   åpen som standard.
-4. **Dette kan du skrive på eksamen.** Kort og presist, i samme form som sensorveiledningen der den er
-   tilgjengelig. Svaret skjules sammen med løsningen.
+1. **Overskriften** viser kilde (for eksempel «K25 oppgave 4.2»), en kort tittel som sier hva oppgaven handler om, og
+   merket «Parafrasert eksamensoppgave» eller «Illustrasjon, ikke eksamensoppgave». En pil viser om kortet er åpent eller lukket.
+2. **Kortet er lukket som standard.** Studenten åpner det ved å trykke på overskriften. Det finnes ingen egen knapp
+   for å skjule løsningen.
+3. **Åpent kort** viser oppgaveteksten omskrevet med egne ord, og eventuelt «Må kunne selv» (for eksempel potenser av 2).
+   Oppgaveteksten gjentas ikke under en egen «Hva skal vi finne?»-overskrift når spørsmålet allerede er tydelig.
+4. **Løsningen** vises direkte, med figurer, formler og nødvendige mellomregninger. Løsningsstegene er nummererte, med
+   en forklaring på **hvorfor** steget gjøres. Mellomverdier har rollefarge (`Tall`).
+5. **Svaret** står sist i en egen, tydelig markert boks: «Dette kan du skrive på eksamen».
 
-Komponenten er `Eksamenskort` i `shared/eksamenskort.tsx`. Eldre `EksamenBoks` i `shared/eksamen.tsx` bruker den
-samme komponenten, så alle eksamensbokser får samme struktur. Illustrasjoner bruker `type="illustrasjon"` og
-merkes med «Illustrasjon, ikke eksamensoppgave».
+Oppgavekortet har ikke fast firedelt struktur. Deler som ikke trengs, utelates. Kilden og skillet mellom
+eksamensoppgaver og egenutviklede oppgaver skal alltid være synlig.
+
+Eldre `Eksamenskort` i `shared/eksamenskort.tsx` brukes av forelesninger som ikke er omarbeidet ennå. Eldre `EksamenBoks`
+i `shared/eksamen.tsx` bruker det. Illustrasjoner bruker `type="illustrasjon"` og merkes med «Illustrasjon, ikke eksamensoppgave».
 
 Krav til innholdet:
 

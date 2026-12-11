@@ -1,12 +1,14 @@
 import { useState, type ReactNode } from "react";
-import { Eksamenskort, LosningSteg, Steg, Tall } from "../shared/eksamenskort";
+import { Oppgavekort } from "../shared/oppgavekort";
 import { KunnskapsTag } from "../shared/innhold";
 import { ReferansekortKnapp } from "../shared/referansekort";
+import { brikkeStil, ROLLE_FOR } from "../shared/farger";
 import { FigurAbstraksjon, FigurBitByteOrd, FigurFemKomponenter, FigurInnUt, FigurInstruksjonssyklus, FigurLagretProgram, FigurPrefiks, FigurProduksjon, FigurTransistor } from "./lec1-figurer";
 import { FigurMaskintyper, IdeAbstraksjon, IdeHierarki, IdeParallell, IdePrediksjon, IdeRedundans, IdeSamleband, IdeVanligTilfelle } from "./lec1-visuelt";
 
 // Forelesning 1. Tema 1.1 dekker datamaskintyper, de sju store ideene og størrelser med prefiks (kapittel 1.1–1.2).
 // Tema 1.2 dekker programmer og maskinvare, de fem hovedkomponentene og prinsippet om lagrede program (kapittel 1.3–1.5).
+// Figuren kommer først, og teksten forklarer bare det figuren ikke viser.
 
 type Boksvariant = "tips" | "pensum" | "ikke-pensum" | "eksamen";
 
@@ -28,13 +30,23 @@ function Svar({ sporsmal, children }: { sporsmal: string; children: ReactNode })
   );
 }
 
-// Figur med valgfri bildetekst. Bildeteksten brukes bare når figuren trenger en forklaring som ikke står i selve figuren.
+// Figur uten fast bildetekst. Teksten under figuren brukes bare når figuren trenger en forklaring som ikke står i den.
 function Figur({ children, tekst }: { children: ReactNode; tekst?: string }) {
   return (
     <figure className="t4160-figur-wrap">
       {children}
       {tekst && <figcaption>{tekst}</figcaption>}
     </figure>
+  );
+}
+
+// Utregning der hver linje er ett steg, og svaret står i en egen, uthevet rute.
+function Regning({ linjer, svar }: { linjer: ReactNode[]; svar: ReactNode }) {
+  return (
+    <div className="t4160-regning">
+      {linjer.map((linje, i) => <div key={i} className="t4160-regning-linje">{linje}</div>)}
+      <div className="t4160-regning-svar">{svar}</div>
+    </div>
   );
 }
 
@@ -48,13 +60,19 @@ function formatTall(n: number): string {
   return n.toLocaleString("nb-NO", { maximumFractionDigits: desimaler });
 }
 
-// Omregning: skriv inn en størrelse og velg enhet. Resultatet vises i byte og i de vanligste enhetene.
+// Omregning: ett tallfelt og én enhetsvelger på samme linje. Resultatet vises som fire brikker i samme farger som figurene.
 function PrefiksKonverter() {
   const [verdi, setVerdi] = useState("4");
   const [enhet, setEnhet] = useState<Enhet>("GiB");
   const tall = Number(verdi.replace(",", "."));
   const gyldig = verdi.trim() !== "" && Number.isFinite(tall) && tall >= 0;
   const byte = gyldig ? tall * ENHET_BYTE[enhet] : NaN;
+  const brikker = [
+    { navn: "byte", verdi: byte, rolle: ROLLE_FOR.verdi },
+    { navn: "KiB", verdi: byte / ENHET_BYTE.KiB, rolle: ROLLE_FOR.kilde },
+    { navn: "GiB", verdi: byte / ENHET_BYTE.GiB, rolle: ROLLE_FOR.mål },
+    { navn: "GB", verdi: byte / ENHET_BYTE.GB, rolle: ROLLE_FOR.valg },
+  ];
 
   return (
     <div className="t4160-konverter">
@@ -71,12 +89,14 @@ function PrefiksKonverter() {
         </label>
       </div>
       {gyldig ? (
-        <ul>
-          <li>{formatTall(tall)} {enhet} = <strong>{formatTall(byte)} byte</strong></li>
-          <li>= {formatTall(byte / ENHET_BYTE.KiB)} KiB</li>
-          <li>= {formatTall(byte / ENHET_BYTE.GiB)} GiB</li>
-          <li>= {formatTall(byte / ENHET_BYTE.GB)} GB</li>
-        </ul>
+        <div className="t4160-konverter-brikker">
+          {brikker.map(b => (
+            <div key={b.navn} className="t4160-konverter-brikke" style={brikkeStil(b.rolle)}>
+              <span>{b.navn}</span>
+              <strong>{formatTall(b.verdi)}</strong>
+            </div>
+          ))}
+        </div>
       ) : (
         <p>Skriv inn et tall som er større enn eller lik null.</p>
       )}
@@ -86,13 +106,13 @@ function PrefiksKonverter() {
 
 // De sju ideene med én liten illustrasjon hver.
 const SYV_IDEER: Array<{ navn: string; tekst: string; figur: ReactNode }> = [
-  { navn: "Abstraksjon", tekst: "Skjul detaljer i lag. Hvert lag trenger bare grensesnittet til laget under.", figur: <IdeAbstraksjon /> },
-  { navn: "Gjør det vanlige raskt", tekst: "Optimaliser det som skjer oftest. Det sjeldne kan få være tregere.", figur: <IdeVanligTilfelle /> },
-  { navn: "Parallellitet", tekst: "Gjør flere ting samtidig, for eksempel med flere prosessorkjerner.", figur: <IdeParallell /> },
-  { navn: "Samlebånd", tekst: "Del arbeidet i steg, slik at flere oppgaver er i gang samtidig.", figur: <IdeSamleband /> },
-  { navn: "Prediksjon", tekst: "Gjett hva som skjer neste. Rett opp hvis gjetningen var feil.", figur: <IdePrediksjon /> },
-  { navn: "Minnehierarki", tekst: "Små og raske minner nær prosessoren, store og trege lenger unna.", figur: <IdeHierarki /> },
-  { navn: "Redundans", tekst: "Ha reserve, så systemet virker selv om en del feiler.", figur: <IdeRedundans /> },
+  { navn: "Abstraksjon", tekst: "Skjul detaljer i lag.", figur: <IdeAbstraksjon /> },
+  { navn: "Gjør det vanlige raskt", tekst: "Det sjeldne kan være tregere.", figur: <IdeVanligTilfelle /> },
+  { navn: "Parallellitet", tekst: "Flere oppgaver samtidig.", figur: <IdeParallell /> },
+  { navn: "Samlebånd", tekst: "Flere oppgaver i gang på ulike steg.", figur: <IdeSamleband /> },
+  { navn: "Prediksjon", tekst: "Gjett, og rett opp hvis det var feil.", figur: <IdePrediksjon /> },
+  { navn: "Minnehierarki", tekst: "Lite og raskt nær, stort og tregt lenger unna.", figur: <IdeHierarki /> },
+  { navn: "Redundans", tekst: "Reserve gjør at systemet virker.", figur: <IdeRedundans /> },
 ];
 
 // ---------- Tema 1.1: Datamaskintyper og de sju store ideene ----------
@@ -102,11 +122,10 @@ export function Tema11() {
     <div className="t4160-tema">
       <section>
         <h3>Datamaskiner</h3>
-        <p>En datamaskin tar inn data, utfører et program og gir ut et resultat. Et program består av enkle steg som kalles <strong>instruksjoner</strong>.</p>
+        <p>Et program er en liste med enkle steg, kalt <span className="t4160-nokkel">instruksjoner</span>. Datamaskinen tar inn data, utfører programmet og gir ut et resultat.</p>
         <Figur>
           <FigurInnUt />
         </Figur>
-        <p>Datamaskiner finnes i mange størrelser, med svært ulikt energiforbruk. Hver type har sin viktigste egenskap: batteritid i mobiltelefonen, pris i innvevde systemer og pålitelighet i servere.</p>
         <Figur>
           <FigurMaskintyper />
         </Figur>
@@ -114,7 +133,7 @@ export function Tema11() {
 
       <section>
         <h3>De sju store ideene</h3>
-        <p>Nesten alle datamaskiner bygger på de samme sju ideene. Når du leser en oppgave, spør deg selv hvilken idé som brukes.</p>
+        <p>Spør deg selv hvilken idé en oppgave bruker.</p>
         <div className="t4160-ideer">
           {SYV_IDEER.map(idé => (
             <article key={idé.navn} className="t4160-ide">
@@ -128,60 +147,47 @@ export function Tema11() {
 
       <section>
         <h3>Størrelser og prefiks</h3>
-        <p><strong>Desimale</strong> prefiks er 10-er-potenser: KB, MB, GB. <strong>Binære</strong> prefiks er 2-er-potenser: KiB, MiB, GiB. Samme navn gir ulike tall.</p>
+        <p><span className="t4160-nokkel">Desimale</span> prefiks (KB, MB, GB) er 10-er-potenser. <span className="t4160-nokkel">Binære</span> prefiks (KiB, MiB, GiB) er 2-er-potenser.</p>
         <Figur>
           <FigurBitByteOrd />
         </Figur>
         <Figur>
           <FigurPrefiks />
         </Figur>
-        <p>Hvor mye større er 1 GiB enn 1 GB? Regn sammen, steg for steg.</p>
-        <LosningSteg>
-          <Steg tittel="1 GB i byte" hvorfor="GB er en 10-er-potens, så 1 GB er 10⁹ byte.">
-            <p><Tall rolle="verdi">1 000 000 000 byte</Tall></p>
-          </Steg>
-          <Steg tittel="1 GiB i byte" hvorfor="GiB er en 2-er-potens, så 1 GiB er 2³⁰ byte.">
-            <p><Tall rolle="kilde">1 073 741 824 byte</Tall></p>
-          </Steg>
-          <Steg tittel="Forskjellen i byte" hvorfor="Forskjellen viser hvor mye ekstra GiB gir sammenlignet med GB.">
-            <p><Tall rolle="valg">1 073 741 824 − 1 000 000 000 = 73 741 824 byte</Tall></p>
-          </Steg>
-          <Steg tittel="Forskjellen i prosent av GB" hvorfor="Prosent viser forskjellen i forhold til utgangspunktet, som er GB.">
-            <p><Tall rolle="mål">73 741 824 / 1 000 000 000 ≈ 0,074, altså ca. 7,4 %</Tall></p>
-          </Steg>
-        </LosningSteg>
-        <p>Prøv selv med egne tall:</p>
+        <p>Hvor mye større er 1 GiB enn 1 GB?</p>
+        <Regning
+          linjer={[
+            <span key="a">1 073 741 824 byte − 1 000 000 000 byte</span>,
+            <span key="b">= 73 741 824 byte</span>,
+          ]}
+          svar={<span>73 741 824 / 1 000 000 000 ≈ <strong>7,4 % større</strong></span>}
+        />
         <PrefiksKonverter />
       </section>
 
       <section>
-        <h3>Illustrasjon: fra bit til adresse</h3>
-        <p>Dette er en enkel illustrasjon av bit, adresser og enheter. Den er ikke en eksamensoppgave.</p>
-        <Eksamenskort
+        <Oppgavekort
           kilde="Illustrasjon"
+          tittel="Adresser i 32 bit"
           type="illustrasjon"
           oppgave={<p>Adressene er 32 bit, og minnet er byte-adressert. Hvor mange byte kan prosessoren adressere, og hvor mange GiB er det?</p>}
           kunne={["potenser av 2", "GiB er 2³⁰ byte"]}
-          finne={<p>Antall byte som kan adresseres, og størrelsen i GiB.</p>}
           losning={
-            <LosningSteg>
-              <Steg tittel="Antall adresser" hvorfor="Hvert bit kan være 0 eller 1. Med 32 bit blir det 2³² mulige adresser.">
-                <p><Tall rolle="verdi">2<sup>32</sup> = 4 294 967 296 adresser</Tall></p>
-              </Steg>
-              <Steg tittel="Byte per adresse" hvorfor="Minnet er byte-adressert, så hver adresse peker på én byte.">
-                <p><Tall rolle="kilde">1 adresse = 1 byte</Tall></p>
-              </Steg>
-              <Steg tittel="Gjør om til GiB" hvorfor="1 GiB er 2³⁰ byte, så vi deler antall byte på 2³⁰.">
-                <p><Tall rolle="mål">2<sup>32</sup> / 2<sup>30</sup> = 2<sup>2</sup> = 4 GiB</Tall></p>
-              </Steg>
-            </LosningSteg>
+            <Regning
+              linjer={[
+                <span key="a">Antall adresser: 2<sup>32</sup> = 4 294 967 296</span>,
+                <span key="b">Én adresse peker på én byte</span>,
+                <span key="c">2<sup>32</sup> / 2<sup>30</sup> = 2<sup>2</sup></span>,
+              ]}
+              svar={<span>4 GiB</span>}
+            />
           }
           svar={<p><strong>2<sup>32</sup> byte = 4 GiB.</strong></p>}
         />
       </section>
 
       <section>
-        <h3>Prøv selv: egenutviklede spørsmål</h3>
+        <h3>Prøv selv</h3>
         <Svar sporsmal="Hvor mange byte er 4 KiB?">
           <p>4 KiB = 4 · 2<sup>10</sup> byte = <strong>4096 byte</strong>.</p>
         </Svar>
@@ -191,14 +197,11 @@ export function Tema11() {
       </section>
 
       <section>
-        <h3>Oppsummering</h3>
-        <Boks tittel="Det viktigste fra tema 1.1" variant="tips">
-          <ul>
-            <li>Datamaskintypene varierer mye i energibruk, og hver type har sin viktigste egenskap.</li>
-            <li>GB er 10-er-potenser og GiB er 2-er-potenser. Regn alltid om til byte først.</li>
-            <li>Størrelser i oppgaver oppgis ofte i KiB, så du må kunne omregningen.</li>
-          </ul>
-        </Boks>
+        <div className="t4160-husk">
+          <div><strong>GB = 10⁹ byte</strong> og <strong>GiB = 2³⁰ byte</strong></div>
+          <div>Regn om til byte først</div>
+          <div>Oppgaver oppgir ofte KiB</div>
+        </div>
       </section>
     </div>
   );
@@ -211,15 +214,18 @@ export function Tema12() {
     <div className="t4160-tema">
       <section>
         <h3>Fra programmet til maskinvaren</h3>
-        <p>Programmet du skriver, går gjennom flere lag før det kjøres på maskinvaren. Applikasjonsprogramvaren er programmene du bruker, for eksempel nettleseren eller et spill. Systemprogramvaren ligger mellom applikasjonen og maskinvaren, og består av operativsystemet og kompilatoren. Kompilatoren oversetter høynivåkode til maskinkode. Operativsystemet håndterer inn- og utdata og fordeler minnet mellom programmene.</p>
         <Figur>
           <FigurAbstraksjon />
         </Figur>
+        <ul className="t4160-legend">
+          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.instruksjon)}>Applikasjon</span> Applikasjonsprogramvaren er programmene du bruker, for eksempel nettleseren eller et spill.</li>
+          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>System</span> Systemprogramvaren ligger mellom applikasjonen og maskinvaren. Operativsystemet håndterer inn- og utdata og minnet, og kompilatoren oversetter høynivåkode til maskinkode.</li>
+          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.mål)}>Maskinvare</span> Prosessoren, minnet og inn- og utdata.</li>
+        </ul>
       </section>
 
       <section>
         <h3>De fem hovedkomponentene</h3>
-        <p>Prosessoren består av kontrollenheten og datastien. Minnet og inn- og utdata er koblet til prosessoren.</p>
         <Figur>
           <FigurFemKomponenter />
         </Figur>
@@ -238,23 +244,18 @@ export function Tema12() {
 
       <section>
         <h3>Transistorer og integrerte kretser</h3>
-        <p>En <strong>transistor</strong> er en bryter som er av eller på, og styres av et elektrisk signal (i praksis spenningen på porten). Det er nok til å bygge logiske kretser.</p>
+        <p>En <span className="t4160-nokkel">transistor</span> er en bryter som er av eller på, og styres av et elektrisk signal. Den brukes i logiske kretser.</p>
         <Figur>
           <FigurTransistor />
         </Figur>
-        <p>En <strong>integrert krets</strong> er en brikke med mange transistorer, laget av silisium. Den lages i mange steg.</p>
+        <p>En <span className="t4160-nokkel">integrert krets</span> er en brikke med mange transistorer, laget av silisium i mange steg.</p>
         <Figur>
           <FigurProduksjon />
         </Figur>
       </section>
 
       <section>
-        <h3>Eksamensoppgaver</h3>
-        <p>Oppgaver om datastien og kontrollsignalene står i forelesning 4, der komponentene er gjennomgått i detalj.</p>
-      </section>
-
-      <section>
-        <h3>Prøv selv: egenutviklede spørsmål</h3>
+        <h3>Prøv selv</h3>
         <Svar sporsmal="Hvilken komponent tar imot tastetrykk?">
           <p><strong>Inndata.</strong></p>
         </Svar>
@@ -267,14 +268,11 @@ export function Tema12() {
       </section>
 
       <section>
-        <h3>Oppsummering</h3>
-        <Boks tittel="Det viktigste fra tema 1.2" variant="tips">
-          <ul>
-            <li>Datamaskinen har fem deler: inndata, utdata, minne, kontrollenhet og datasti.</li>
-            <li>Instruksjoner og data ligger i samme minne. Prosessoren henter instruksjonen på adressen i PC.</li>
-            <li>Kontrollenheten setter signalene, og datastien utfører steget.</li>
-          </ul>
-        </Boks>
+        <div className="t4160-husk">
+          <div>Fem deler: inndata, utdata, minne, kontrollenhet og datasti</div>
+          <div>Instruksjoner og data ligger i samme minne</div>
+          <div>Kontrollenheten setter signalene, datastien utfører steget</div>
+        </div>
       </section>
     </div>
   );
@@ -288,8 +286,8 @@ export function OversiktF1() {
 
       <h3>Hva skal du kunne?</h3>
       <ul>
-        <li><strong>Tema 1.1:</strong> datamaskintypene, de sju store ideene og omregning mellom prefiksene KB, GB, KiB og GiB.</li>
-        <li><strong>Tema 1.2:</strong> hvilke programmer som ligger mellom deg og maskinvaren, de fem hovedkomponentene, prinsippet om lagrede program og hovedtrinnene i produksjonen av integrerte kretser.</li>
+        <li><strong>Tema 1.1:</strong> datamaskintypene, de sju store ideene og omregning mellom KB, GB, KiB og GiB.</li>
+        <li><strong>Tema 1.2:</strong> programmene mellom deg og maskinvaren, de fem hovedkomponentene, lagrede program og trinnene i produksjonen av integrerte kretser.</li>
       </ul>
 
       <h3>Kunnskapstyper</h3>
@@ -312,8 +310,7 @@ export function OversiktF1() {
       </Boks>
 
       <h3>Referansekortet</h3>
-      <p>RISC-V Reference Card TDT4160 er et oppslagskort med registernavn, instruksjonsformater og pseudoinstruksjoner. Du trenger det fra forelesning 2, ikke i denne forelesningen.</p>
-      <p>Opcode- og funct-verdiene står ikke på kortet. Når du trenger dem, står de i oppgaven.</p>
+      <p>Kortet brukes fra forelesning 2. Opcode- og funct-verdiene står ikke på kortet, men i oppgaven.</p>
       <ReferansekortKnapp />
 
       <h3>Øvinger</h3>

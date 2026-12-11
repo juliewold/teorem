@@ -2,286 +2,318 @@ import type { ReactNode } from "react";
 import { ledningFarge, ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger";
 
 // Figurer for forelesning 1.
-// Farger er Algdat-rollene fra F3 og F4. Tekst på pastellbakgrunn bruker tekstfargen for rollen, så figurene er lesbare i mørk modus.
+// Samme rolle har samme farge som i resten av faget (shared/farger.ts). Figurene har fast viewBox og skaleres med bredden.
+// Tekst får fill og fontSize som inline stil, slik at den vinner over den delte SVG-regelen i tdt4160.css.
+// Piler tegnes med egen spiss, så figurene ikke trenger felles markører.
 
 const INK = "var(--fg)";
 const MUTED = "var(--muted)";
 const LINE = "var(--line)";
 const PANEL = "var(--surface)";
 
-type Farge = { bg: string; tekst: string; c: string };
+type Stil = { bg: string; tekst: string; c: string; side: string };
+const NOYTRAL: Stil = { bg: PANEL, tekst: INK, c: LINE, side: MUTED };
 
-function rollefarge(r: Rolle): Farge {
+function stil(r: Rolle): Stil {
   const s = rolleStil(r);
-  return { bg: s.bg, tekst: s.tekst, c: s.c };
+  return { bg: s.bg, tekst: s.tekst, c: s.c, side: s.side };
 }
 
-const NORMAL: Farge = { bg: PANEL, tekst: INK, c: LINE };
-
-function Figure({ id, label, width, height, children }: { id: string; label: string; width: number; height: number; children: ReactNode }) {
+// Ramme for alle figurene. Bredden følger skjermen, men ikke over figurens naturlige størrelse.
+function Svg({ label, w, h, children }: { label: string; w: number; h: number; children: ReactNode }) {
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="t4160-figur" style={{ width: "100%", maxWidth: width, height: "auto", display: "block" }}>
+    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className="t4160-f1-svg" style={{ display: "block", width: "100%", maxWidth: w, height: "auto" }}>
       <title>{label}</title>
-      <defs>
-        <marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill={MUTED} />
-        </marker>
-      </defs>
       {children}
     </svg>
   );
 }
 
-// Boks med tittel og valgfri undertekst. Fargen er enten nøytral eller en rollefarge.
-function Box({ x, y, w, h, title, sub, farge = NORMAL }: { x: number; y: number; w: number; h: number; title: string; sub?: string; farge?: Farge }) {
+// Tekst i figurene.
+function Tx({ x, y, size = 13, bold = false, fill = INK, anchor = "start", mono = false, children }: { x: number; y: number; size?: number; bold?: boolean; fill?: string; anchor?: "start" | "middle" | "end"; mono?: boolean; children: ReactNode }) {
   return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx={10} fill={farge.bg} stroke={farge.c} strokeWidth={1.5} />
-      <text x={x + w / 2} y={sub ? y + h / 2 - 2 : y + h / 2 + 5} textAnchor="middle" style={{ fill: farge.tekst === INK ? INK : farge.tekst }} fontSize={14} fontWeight={650}>{title}</text>
-      {sub && <text x={x + w / 2} y={y + h / 2 + 16} textAnchor="middle" style={{ fill: farge.tekst === INK ? MUTED : farge.tekst }} fontSize={12}>{sub}</text>}
-    </g>
-  );
-}
-
-// Pil mellom to punkter. Pilen er nøytral, med mindre en rollefarge er valgt.
-function Pil({ id, x1, y1, x2, y2, label, labelX, labelY, farge }: { id: string; x1: number; y1: number; x2: number; y2: number; label?: string; labelX?: number; labelY?: number; farge?: string }) {
-  return (
-    <g>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={farge ?? MUTED} strokeWidth={1.8} markerEnd={`url(#${id})`} />
-      {label && <text x={labelX ?? (x1 + x2) / 2} y={labelY ?? (y1 + y2) / 2 - 6} textAnchor="middle" style={{ fill: MUTED }} fontSize={12}>{label}</text>}
-    </g>
-  );
-}
-
-// 1. Inn, datamaskin, ut
-export function FigurInnUt() {
-  return (
-    <Figure id="l1-inn-ut" label="Inndata går inn i datamaskinen, som gir utdata. Datamaskinen bruker energi og avgir varme." width={640} height={210}>
-      <Box x={20} y={60} w={160} h={80} title="Inndata" sub="tastatur, mus, nettverk" />
-      <Pil id="l1-inn-ut" x1={185} y1={100} x2={245} y2={100} label="inn" labelY={92} />
-      <rect x={250} y={24} width={140} height={152} rx={14} fill={PANEL} stroke={LINE} strokeWidth={1.5} />
-      <text x={320} y={50} textAnchor="middle" style={{ fill: INK }} fontSize={14} fontWeight={650}>Datamaskin</text>
-      <text x={320} y={100} textAnchor="middle" style={{ fill: MUTED }} fontSize={12}>utfører et program,</text>
-      <text x={320} y={118} textAnchor="middle" style={{ fill: MUTED }} fontSize={12}>steg for steg</text>
-      <Pil id="l1-inn-ut" x1={395} y1={100} x2={455} y2={100} label="ut" labelY={92} />
-      <Box x={460} y={60} w={160} h={80} title="Utdata" sub="skjerm, lyd, fil" />
-      <Pil id="l1-inn-ut" x1={320} y1={180} x2={320} y2={204} label="varme ut" labelX={350} labelY={198} />
-    </Figure>
-  );
-}
-
-// Prefiks: 1 GB er 10⁹ byte, og 1 GiB er 2³⁰ byte. Stolpene viser forskjellen i størrelse.
-export function FigurPrefiks() {
-  const skala = 420 / 1e9;
-  const gb = 1e9 * skala;
-  const gib = 2 ** 30 * skala;
-  const verdi = rollefarge(ROLLE_FOR.verdi);
-  const tilleg = rollefarge(ROLLE_FOR.valg);
-  return (
-    <Figure id="l1-prefiks" label="1 GB er 10⁹ byte, og 1 GiB er 2³⁰ byte. Forskjellen er ca. 7,4 prosent." width={660} height={170}>
-      <text x={20} y={46} style={{ fill: INK }} fontSize={14} fontWeight={650}>1 GB</text>
-      <text x={20} y={66} style={{ fill: MUTED }} fontSize={12}>10⁹ byte</text>
-      <rect x={130} y={26} width={gb} height={44} rx={6} fill={verdi.bg} stroke={verdi.c} strokeWidth={1.5} />
-      <text x={130 + gb / 2} y={54} textAnchor="middle" style={{ fill: verdi.tekst }} fontSize={14} fontWeight={650}>1 000 000 000 byte</text>
-      <text x={20} y={126} style={{ fill: INK }} fontSize={14} fontWeight={650}>1 GiB</text>
-      <text x={20} y={146} style={{ fill: MUTED }} fontSize={12}>2³⁰ byte</text>
-      <rect x={130} y={106} width={gib} height={44} rx={6} fill={verdi.bg} stroke={verdi.c} strokeWidth={1.5} />
-      <text x={130 + gib / 2} y={134} textAnchor="middle" style={{ fill: verdi.tekst }} fontSize={14} fontWeight={650}>1 073 741 824 byte</text>
-      <rect x={130 + gb} y={26} width={gib - gb} height={44} rx={6} fill="none" stroke={tilleg.c} strokeWidth={1.6} strokeDasharray="4 3" />
-      <text x={130 + gib + 10} y={134} style={{ fill: rolleStil(ROLLE_FOR.valg).side }} fontSize={13} fontWeight={650}>+7,4 %</text>
-    </Figure>
-  );
-}
-
-// 4. De fem hovedkomponentene
-export function FigurFemKomponenter() {
-  return (
-    <Figure id="l1-fem" label="Prosessoren består av kontrollenhet og datasti. Den er koblet til minne og til inndata og utdata." width={640} height={300}>
-      <rect x={170} y={26} width={270} height={170} rx={14} fill={PANEL} stroke={LINE} strokeWidth={1.5} />
-      <text x={305} y={50} textAnchor="middle" style={{ fill: INK }} fontSize={14} fontWeight={650}>Prosessor (CPU)</text>
-      <Box x={190} y={66} w={230} h={54} title="Kontrollenhet" sub="bestemmer hva som skjer" farge={rollefarge(ROLLE_FOR.instruksjon)} />
-      <Box x={190} y={134} w={230} h={54} title="Datasti" sub="utfører beregningene" farge={rollefarge(ROLLE_FOR.mål)} />
-      <Box x={480} y={26} w={140} h={170} title="Minne" sub="instruksjoner og data" farge={rollefarge(ROLLE_FOR.minne)} />
-      <Pil id="l1-fem" x1={478} y1={90} x2={442} y2={90} label="les" labelY={84} />
-      <Pil id="l1-fem" x1={442} y1={150} x2={478} y2={150} label="skriv" labelY={170} />
-      <Box x={170} y={230} w={270} h={52} title="Inndata og utdata (I/O)" sub="skjerm, tastatur, nettverk" />
-      <Pil id="l1-fem" x1={305} y1={196} x2={305} y2={228} />
-    </Figure>
-  );
-}
-
-// 5. Lagrede program: instruksjoner og data i samme minne
-export function FigurLagretProgram() {
-  const celler = [
-    { adresse: "0", tekst: "instruksjon", instr: true },
-    { adresse: "4", tekst: "instruksjon", instr: true },
-    { adresse: "8", tekst: "data", instr: false },
-    { adresse: "12", tekst: "data", instr: false },
-  ];
-  const instr = rollefarge(ROLLE_FOR.instruksjon);
-  const data = rollefarge(ROLLE_FOR.verdi);
-  return (
-    <Figure id="l1-lagret" label="Fire minneceller etter hverandre: to inneholder instruksjoner og to inneholder data." width={640} height={170}>
-      {celler.map((c, i) => {
-        const x = 60 + i * 140;
-        const f = c.instr ? instr : data;
-        return (
-          <g key={c.adresse}>
-            <text x={x + 55} y={40} textAnchor="middle" style={{ fill: MUTED }} fontSize={12}>adresse {c.adresse}</text>
-            <rect x={x} y={50} width={110} height={56} rx={8} fill={f.bg} stroke={f.c} strokeWidth={1.5} />
-            <text x={x + 55} y={84} textAnchor="middle" style={{ fill: f.tekst }} fontSize={13}>{c.tekst}</text>
-          </g>
-        );
-      })}
-      <text x={320} y={140} textAnchor="middle" style={{ fill: MUTED }} fontSize={12}>Prosessoren ser bare tall. Hvordan tallet brukes, avgjør om det er en instruksjon eller data.</text>
-    </Figure>
-  );
-}
-
-// 6. Transistor som strømstyrt bryter. Strømmen går bare når bryteren er på, og da har ledningen verdi-fargen.
-export function FigurTransistor() {
-  return (
-    <Figure id="l1-bryter" label="En bryter som er av, slik at strømmen ikke går, og en bryter som er på, slik at strømmen går." width={640} height={170}>
-      <g>
-        <circle cx={120} cy={100} r={5} fill={INK} />
-        <circle cx={230} cy={100} r={5} fill={INK} />
-        <line x1={120} y1={100} x2={190} y2={62} stroke={INK} strokeWidth={3} strokeLinecap="round" />
-        <line x1={120} y1={100} x2={230} y2={100} stroke={ledningFarge(false)} strokeWidth={1.6} strokeOpacity={0.55} />
-        <text x={175} y={150} textAnchor="middle" style={{ fill: MUTED }} fontSize={13}>av: ingen strøm</text>
-      </g>
-      <g>
-        <circle cx={380} cy={100} r={5} fill={INK} />
-        <circle cx={490} cy={100} r={5} fill={INK} />
-        <line x1={380} y1={100} x2={490} y2={100} stroke={ledningFarge(true)} strokeWidth={3} strokeLinecap="round" />
-        <text x={435} y={150} textAnchor="middle" style={{ fill: MUTED }} fontSize={13}>på: strøm går</text>
-      </g>
-    </Figure>
-  );
-}
-
-// 7. Produksjon av integrerte kretser (forenklet)
-export function FigurProduksjon() {
-  const rad1 = ["Silisiumstav", "Skiver", "Prosesstrinn", "Test av skiver"];
-  const rad2 = ["Kutt i brikker", "Pakk brikker", "Test", "Levering"];
-  return (
-    <Figure id="l1-prod" label="Produksjon av integrerte kretser: silisiumstav, skiver, prosesstrinn, test, kutting, pakking, ny test og levering." width={640} height={230}>
-      {rad1.map((t, i) => <Box key={t} x={20 + i * 150} y={24} w={120} h={56} title={t} />)}
-      {[0, 1, 2].map(i => <Pil key={"a" + i} id="l1-prod" x1={142 + i * 150} y1={52} x2={168 + i * 150} y2={52} />)}
-      <Pil id="l1-prod" x1={530} y1={82} x2={530} y2={124} />
-      {rad2.map((t, i) => <Box key={t} x={470 - i * 150} y={130} w={120} h={56} title={t} farge={i === 0 ? rollefarge(ROLLE_FOR.mål) : NORMAL} />)}
-      {[0, 1, 2].map(i => <Pil key={"b" + i} id="l1-prod" x1={470 - i * 150} y1={158} x2={444 - i * 150} y2={158} />)}
-      <text x={20} y={214} style={{ fill: MUTED }} fontSize={12}>Forenklet tegning av hovedtrinnene. Den viser ikke alle steg.</text>
-    </Figure>
-  );
-}
-
-// Tekst i figurene. Fargen settes som inline stil, slik at den vinner over den delte regelen for SVG-tekst.
-function Tx({ x, y, fill = INK, size = 13, bold = false, anchor = "start", mono = false, children }: { x: number; y: number; fill?: string; size?: number; bold?: boolean; anchor?: "start" | "middle" | "end"; mono?: boolean; children: ReactNode }) {
-  return (
-    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 650 : 400} fontFamily={mono ? "ui-monospace, monospace" : undefined} style={{ fill }}>
+    <text x={x} y={y} textAnchor={anchor} style={{ fill, fontSize: size, fontWeight: bold ? 700 : 500, fontFamily: mono ? "ui-monospace, monospace" : undefined }}>
       {children}
     </text>
   );
 }
 
-// Fire nivåer fra høynivåspråk til maskinvare. Hvert nivå bruker nivået under gjennom et grensesnitt.
+// Rundet boks med tittel og valgfri undertekst. Fargen er en rollefarge, eller nøytral.
+function Boks({ x, y, w, h, tittel, sub, s = NOYTRAL }: { x: number; y: number; w: number; h: number; tittel: string; sub?: string; s?: Stil }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={12} style={{ fill: s.bg, stroke: s.c }} strokeWidth={2} />
+      <Tx x={x + w / 2} y={sub ? y + h / 2 - 2 : y + h / 2 + 5} anchor="middle" bold size={14} fill={s.tekst}>{tittel}</Tx>
+      {sub && <Tx x={x + w / 2} y={y + h / 2 + 15} anchor="middle" size={12} fill={s.tekst}>{sub}</Tx>}
+    </g>
+  );
+}
+
+// Pil med egen spiss. Fargen er rollefargen for det som flyttes, eller nøytral grå.
+function Pil({ x1, y1, x2, y2, farge = MUTED, tekst, tx, ty, anchor = "middle" }: { x1: number; y1: number; x2: number; y2: number; farge?: string; tekst?: string; tx?: number; ty?: number; anchor?: "start" | "middle" | "end" }) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const lengde = Math.hypot(dx, dy) || 1;
+  const ux = dx / lengde;
+  const uy = dy / lengde;
+  const bx = x2 - ux * 10;
+  const by = y2 - uy * 10;
+  const px = -uy * 5;
+  const py = ux * 5;
+  return (
+    <g>
+      <line x1={x1} y1={y1} x2={bx} y2={by} style={{ stroke: farge }} strokeWidth={2.2} strokeLinecap="round" />
+      <polygon points={`${x2},${y2} ${bx + px},${by + py} ${bx - px},${by - py}`} style={{ fill: farge }} />
+      {tekst && <Tx x={tx ?? (x1 + x2) / 2} y={ty ?? (y1 + y2) / 2 - 6} size={12} anchor={anchor} fill={farge === MUTED ? MUTED : farge} bold>{tekst}</Tx>}
+    </g>
+  );
+}
+
+// Én celle med ett bit. Et bit som er 1 får verdi-fargen. Et bit som er 0 er nedtonet.
+function Celle({ x, y, v, w = 40, h = 40 }: { x: number; y: number; v: 0 | 1; w?: number; h?: number }) {
+  const s = v === 1 ? stil(ROLLE_FOR.verdi) : { bg: PANEL, tekst: MUTED, c: LINE, side: MUTED };
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={8} style={{ fill: s.bg, stroke: s.c }} strokeWidth={2} />
+      <Tx x={x + w / 2} y={y + h / 2 + 5} anchor="middle" mono bold size={16} fill={s.tekst}>{v}</Tx>
+    </g>
+  );
+}
+
+// 1. Inn, behandling og ut. Varme er oransje, fordi den er noe du må ta hensyn til i designet.
+export function FigurInnUt() {
+  const inn = stil(ROLLE_FOR.kilde);
+  const ut = stil(ROLLE_FOR.mål);
+  return (
+    <Svg label="Inndata går inn i datamaskinen, som utfører programmet og gir utdata. Datamaskinen avgir varme." w={640} h={196}>
+      <Boks x={10} y={58} w={150} h={76} tittel="Inndata" sub="tastatur, mus, nettverk" s={inn} />
+      <Pil x1={164} y1={96} x2={236} y2={96} farge={inn.side} tekst="data inn" ty={86} />
+      <rect x={240} y={20} width={160} height={144} rx={18} style={{ fill: PANEL, stroke: LINE }} strokeWidth={2} />
+      <Tx x={320} y={46} anchor="middle" bold size={14}>Datamaskin</Tx>
+      <Boks x={258} y={58} w={124} h={44} tittel="Program" s={stil(ROLLE_FOR.instruksjon)} />
+      <Tx x={320} y={124} anchor="middle" size={12} fill={MUTED}>utfører steg for steg</Tx>
+      <Pil x1={404} y1={96} x2={470} y2={96} farge={ut.side} tekst="data ut" ty={86} />
+      <Boks x={480} y={58} w={150} h={76} tittel="Utdata" sub="skjerm, lyd, fil" s={ut} />
+      <Pil x1={320} y1={166} x2={320} y2={186} farge={stil(ROLLE_FOR.valg).side} tekst="varme" tx={336} ty={182} anchor="start" />
+    </Svg>
+  );
+}
+
+// 2. Bit, byte og ord. Verdien 1011 0010 skrives med åtte bit, og fire byte gir et 32-bit ord.
+export function FigurBitByteOrd() {
+  const byte: Array<0 | 1> = [1, 0, 1, 1, 0, 0, 1, 0];
+  const minne = stil(ROLLE_FOR.minne);
+  return (
+    <Svg label="Ett bit er ett siffer. En byte er åtte bit. Et ord er fire byte, altså 32 bit." w={640} h={176}>
+      <Celle x={20} y={34} v={1} />
+      <Tx x={20} y={96} bold size={14}>1 bit</Tx>
+      <Tx x={20} y={114} size={12} fill={MUTED}>ett siffer: 0 eller 1</Tx>
+
+      <Tx x={190} y={26} bold size={14}>1 byte = 8 bit</Tx>
+      {byte.map((v, i) => <Celle key={i} x={190 + i * 54} y={34} v={v} w={46} h={40} />)}
+      <Tx x={190} y={96} size={12} fill={MUTED}>verdien 1011 0010</Tx>
+
+      <Tx x={20} y={150} bold size={14}>1 ord = 32 bit</Tx>
+      {[0, 1, 2, 3].map(i => (
+        <Boks key={i} x={190 + i * 110} y={124} w={100} h={40} tittel={`byte ${i}`} s={minne} />
+      ))}
+    </Svg>
+  );
+}
+
+// 3. Prefiks: to stolper med riktig skala. 1 GiB er større enn 1 GB, og forskjellen er stiplet.
+export function FigurPrefiks() {
+  const skala = 440 / 2 ** 30;
+  const gbBredde = 1e9 * skala;
+  const gibBredde = 2 ** 30 * skala;
+  const verdi = stil(ROLLE_FOR.verdi);
+  const valg = stil(ROLLE_FOR.valg);
+  return (
+    <Svg label="1 GB er 10⁹ byte, og 1 GiB er 2³⁰ byte. Forskjellen er ca. 7,4 prosent." w={640} h={164}>
+      <Tx x={20} y={44} bold size={15}>1 GB</Tx>
+      <Tx x={20} y={62} size={12} fill={MUTED}>10⁹ byte</Tx>
+      <rect x={130} y={24} width={gbBredde} height={46} rx={8} style={{ fill: verdi.bg, stroke: verdi.c }} strokeWidth={2} />
+      <Tx x={130 + gbBredde / 2} y={52} anchor="middle" bold size={13} fill={verdi.tekst}>1 000 000 000</Tx>
+
+      <Tx x={20} y={124} bold size={15}>1 GiB</Tx>
+      <Tx x={20} y={142} size={12} fill={MUTED}>2³⁰ byte</Tx>
+      <rect x={130} y={104} width={gibBredde} height={46} rx={8} style={{ fill: verdi.bg, stroke: verdi.c }} strokeWidth={2} />
+      <Tx x={130 + gbBredde / 2} y={132} anchor="middle" bold size={13} fill={verdi.tekst}>1 073 741 824</Tx>
+      <rect x={130 + gbBredde} y={104} width={gibBredde - gbBredde} height={46} rx={8} style={{ fill: "none", stroke: valg.side }} strokeWidth={2} strokeDasharray="5 4" />
+      <Tx x={130 + gibBredde + 12} y={132} bold size={14} fill={valg.side}>+7,4 %</Tx>
+    </Svg>
+  );
+}
+
+// 4. De fem hovedkomponentene. Kontrollenheten har instruksjonsfargen, datastien har resultatfargen, og minnet har minnefargen.
+export function FigurFemKomponenter() {
+  const kontroll = stil(ROLLE_FOR.instruksjon);
+  const sti = stil(ROLLE_FOR.mål);
+  const minne = stil(ROLLE_FOR.minne);
+  const io = stil(ROLLE_FOR.kilde2);
+  return (
+    <Svg label="Prosessoren består av kontrollenhet og datasti. Den er koblet til minne og til inndata og utdata." w={640} h={300}>
+      <rect x={160} y={18} width={310} height={206} rx={18} style={{ fill: PANEL, stroke: LINE }} strokeWidth={2} />
+      <Tx x={315} y={42} anchor="middle" bold size={14}>Prosessor (CPU)</Tx>
+      <Boks x={184} y={58} w={262} h={60} tittel="Kontrollenhet" sub="velger hvilke signaler som er aktive" s={kontroll} />
+      <Pil x1={315} y1={118} x2={315} y2={146} farge={stil(ROLLE_FOR.valg).side} tekst="signaler" tx={330} ty={136} anchor="start" />
+      <Boks x={184} y={146} w={262} h={60} tittel="Datasti" sub="utfører beregningene" s={sti} />
+
+      <Boks x={500} y={58} w={130} h={148} tittel="Minne" sub="program og data" s={minne} />
+      <Pil x1={498} y1={92} x2={472} y2={92} farge={minne.side} tekst="les" ty={84} />
+      <Pil x1={472} y1={176} x2={498} y2={176} farge={sti.side} tekst="skriv" ty={168} />
+
+      <Pil x1={315} y1={224} x2={315} y2={246} farge={io.side} />
+      <Boks x={160} y={248} w={310} h={44} tittel="Inndata og utdata (I/O)" s={io} />
+    </Svg>
+  );
+}
+
+// 5. Lagrede program: instruksjoner og data ligger i samme minne. PC peker på neste instruksjon.
+export function FigurLagretProgram() {
+  const celler = [
+    { adresse: "0", instruksjon: true },
+    { adresse: "4", instruksjon: true },
+    { adresse: "8", instruksjon: false },
+    { adresse: "12", instruksjon: false },
+  ];
+  const instr = stil(ROLLE_FOR.instruksjon);
+  const data = stil(ROLLE_FOR.verdi);
+  const tilstand = stil(ROLLE_FOR.tilstand);
+  return (
+    <Svg label="Fire minneceller. Adresse 0 og 4 inneholder instruksjoner, og adresse 8 og 12 inneholder data. PC peker på adresse 0." w={640} h={196}>
+      <Tx x={20} y={48} size={12} fill={MUTED}>adresse</Tx>
+      {celler.map((c, i) => {
+        const x = 170 + i * 110;
+        const s = c.instruksjon ? instr : data;
+        return (
+          <g key={c.adresse}>
+            <Tx x={x + 45} y={48} anchor="middle" mono size={12} fill={MUTED}>{c.adresse}</Tx>
+            <rect x={x} y={58} width={90} height={56} rx={10} style={{ fill: s.bg, stroke: s.c }} strokeWidth={2} />
+            <Tx x={x + 45} y={91} anchor="middle" bold size={13} fill={s.tekst}>{c.instruksjon ? "instruksjon" : "data"}</Tx>
+          </g>
+        );
+      })}
+      <Boks x={36} y={72} w={96} h={36} tittel="PC" s={tilstand} />
+      <Pil x1={132} y1={90} x2={166} y2={86} farge={tilstand.side} />
+      <Tx x={20} y={164} size={12} fill={MUTED}>Prosessoren ser bare tall. Bruken avgjør om tallet er en instruksjon eller data.</Tx>
+    </Svg>
+  );
+}
+
+// 6. Instruksjonssyklusen. Den buede pilen viser at PC øker, og at neste instruksjon hentes.
+export function FigurInstruksjonssyklus() {
+  const steg = [
+    { navn: "PC", sub: "adressen", s: stil(ROLLE_FOR.tilstand) },
+    { navn: "Minne", sub: "hent instruksjon", s: stil(ROLLE_FOR.minne) },
+    { navn: "Kontroll", sub: "velg signaler", s: stil(ROLLE_FOR.instruksjon) },
+    { navn: "Datasti", sub: "regn ut", s: stil(ROLLE_FOR.valg) },
+    { navn: "Skriv", sub: "lagre resultatet", s: stil(ROLLE_FOR.mål) },
+  ];
+  const bredde = 108;
+  const y = 74;
+  const h = 66;
+  const midt = y + h / 2;
+  const startX = 14 + 4 * 127 + bredde / 2;
+  const sluttX = 14 + bredde / 2;
+  const tilstandFarge = stil(ROLLE_FOR.tilstand).side;
+  return (
+    <Svg label="En instruksjon går gjennom PC, minne, kontroll, datasti og skriving. Så øker PC, og neste instruksjon hentes." w={640} h={236}>
+      <Tx x={14} y={30} bold size={15}>Ett steg i prosessoren</Tx>
+      {steg.map((s, i) => {
+        const x = 14 + i * 127;
+        return (
+          <g key={s.navn}>
+            <Boks x={x} y={y} w={bredde} h={h} tittel={s.navn} sub={s.sub} s={s.s} />
+            {i < steg.length - 1 && <Pil x1={x + bredde + 2} y1={midt} x2={x + 127 - 2} y2={midt} />}
+          </g>
+        );
+      })}
+      <path d={`M ${startX} ${y + h} C ${startX} ${y + h + 70}, ${sluttX} ${y + h + 70}, ${sluttX} ${y + h + 2}`} fill="none" style={{ stroke: tilstandFarge }} strokeWidth={2.2} strokeDasharray="6 4" />
+      <Pil x1={sluttX} y1={y + h + 16} x2={sluttX} y2={y + h + 2} farge={tilstandFarge} />
+      <Tx x={320} y={230} anchor="middle" bold size={13} fill={tilstandFarge}>PC øker, og neste instruksjon hentes</Tx>
+    </Svg>
+  );
+}
+
+// 7. Transistor som bryter. Med høyt signal på porten er bryteren på, og strømmen går.
+function Bryter({ x0, pa }: { x0: number; pa: boolean }) {
+  const verdi = stil(ROLLE_FOR.verdi);
+  return (
+    <g>
+      <circle cx={x0 + 50} cy={110} r={6} style={{ fill: INK }} />
+      <circle cx={x0 + 230} cy={110} r={6} style={{ fill: INK }} />
+      <line x1={x0 + 50} y1={110} x2={x0 + 180} y2={pa ? 110 : 74} style={{ stroke: INK }} strokeWidth={4} strokeLinecap="round" />
+      <line x1={x0 + 50} y1={110} x2={x0 + 230} y2={110} style={{ stroke: pa ? ledningFarge(true, ROLLE_FOR.verdi) : ledningFarge(false) }} strokeWidth={pa ? 6 : 2} strokeLinecap="round" />
+      <Tx x={x0 + 140} y={158} anchor="middle" bold size={14} fill={pa ? verdi.side : MUTED}>{pa ? "Strøm går" : "Ingen strøm"}</Tx>
+    </g>
+  );
+}
+
+export function FigurTransistor() {
+  return (
+    <Svg label="Transistor som bryter. Med lavt signal på porten er bryteren av, og det går ingen strøm. Med høyt signal er bryteren på, og strømmen går." w={640} h={184}>
+      <Tx x={20} y={24} bold size={14}>Lavt signal: av</Tx>
+      <Bryter x0={0} pa={false} />
+      <Tx x={340} y={24} bold size={14}>Høyt signal: på</Tx>
+      <Bryter x0={320} pa={true} />
+    </Svg>
+  );
+}
+
+// 8. Produksjon av integrerte kretser (forenklet). Fargene viser hva slags steg det er: materiale, prosess, test og resultat.
+export function FigurProduksjon() {
+  const steg = [
+    { navn: "Silisium", sub: "stav", s: stil(ROLLE_FOR.kilde) },
+    { navn: "Skiver", sub: "tynne plater", s: stil(ROLLE_FOR.kilde) },
+    { navn: "Prosess", sub: "mange lag", s: stil(ROLLE_FOR.instruksjon) },
+    { navn: "Test", sub: "av skivene", s: stil(ROLLE_FOR.valg) },
+    { navn: "Brikker", sub: "kutt og pakk", s: stil(ROLLE_FOR.mål) },
+    { navn: "Test", sub: "av brikkene", s: stil(ROLLE_FOR.valg) },
+  ];
+  return (
+    <Svg label="Produksjon av integrerte kretser: silisiumstav, skiver, prosesstrinn, test, kutting og pakking, og ny test." w={640} h={150}>
+      {steg.map((s, i) => {
+        const x = 12 + i * 108;
+        return (
+          <g key={i}>
+            <Boks x={x} y={34} w={84} h={58} tittel={s.navn} sub={s.sub} s={s.s} />
+            {i < steg.length - 1 && <Pil x1={x + 86} y1={63} x2={x + 106} y2={63} />}
+          </g>
+        );
+      })}
+      <Tx x={12} y={128} size={12} fill={MUTED}>Forenklet. Mange flere prosesstrinn er utelatt.</Tx>
+    </Svg>
+  );
+}
+
+// 9. Abstraksjonsnivåene: høynivåspråk og assembly er programvare, maskinkode er bitmønstrene, og maskinvaren er nederst.
+// Hvert nivå bruker nivået under gjennom et grensesnitt.
 export function FigurAbstraksjon() {
   const nivaa = [
-    { navn: "Høynivåspråk", eks: "c = a + b;", farge: NORMAL, grense: "kompilatoren oversetter" },
-    { navn: "Assembly", eks: "add x11, x13, x14", farge: rollefarge(ROLLE_FOR.instruksjon), grense: "assembleren oversetter" },
-    { navn: "Maskinkode", eks: "0000000 01110 01101 000 01011 0110011", farge: NORMAL, grense: "instruksjonssettet (ISA) er grensesnittet" },
-    { navn: "Maskinvare", eks: "registre, ALU og logiske porter", farge: NORMAL, grense: "" },
+    { navn: "Høynivåspråk", eks: "c = a + b;", s: stil(ROLLE_FOR.instruksjon), grense: "kompilatoren oversetter" },
+    { navn: "Assembly", eks: "add x11, x13, x14", s: stil(ROLLE_FOR.kilde), grense: "assembleren oversetter" },
+    { navn: "Maskinkode", eks: "0000000 01110 01101 000 01011 0110011", s: stil(ROLLE_FOR.verdi), grense: "instruksjonssettet (ISA) er grensesnittet" },
+    { navn: "Maskinvare", eks: "registre, ALU og logiske porter", s: stil(ROLLE_FOR.mål), grense: "" },
   ];
-  const rad = 56;
-  const steg = 84;
   return (
-    <Figure id="l1-abs" label="Fire nivåer fra høynivåspråk til maskinvare. Hvert nivå bruker nivået under gjennom et grensesnitt." width={640} height={360}>
+    <Svg label="Fire nivåer: høynivåspråk, assembly, maskinkode og maskinvare. Hvert nivå bruker nivået under gjennom et grensesnitt." w={640} h={330}>
       {nivaa.map((n, i) => {
-        const y = 16 + i * steg;
+        const y = 14 + i * 80;
         return (
           <g key={n.navn}>
-            <Box x={20} y={y} w={150} h={rad} title={n.navn} farge={n.farge} />
-            <rect x={190} y={y} width={430} height={rad} rx={10} fill={PANEL} stroke={LINE} strokeWidth={1.2} />
-            <Tx x={206} y={y + rad / 2 + 5} mono size={14}>{n.eks}</Tx>
-            {i < nivaa.length - 1 && (
+            <Boks x={12} y={y} w={160} h={56} tittel={n.navn} s={n.s} />
+            <rect x={196} y={y} width={432} height={56} rx={12} style={{ fill: PANEL, stroke: n.s.c }} strokeWidth={2} />
+            <Tx x={212} y={y + 33} mono size={14}>{n.eks}</Tx>
+            {n.grense && (
               <g>
-                <Pil id="l1-abs" x1={95} y1={y + rad + 3} x2={95} y2={y + steg - 3} />
-                <Tx x={110} y={y + rad + 19} fill={MUTED} size={12}>{n.grense}</Tx>
+                <Pil x1={92} y1={y + 58} x2={92} y2={y + 78} />
+                <Tx x={106} y={y + 73} size={12} fill={MUTED}>{n.grense}</Tx>
               </g>
             )}
           </g>
         );
       })}
-      <Tx x={20} y={352} fill={MUTED} size={12}>Programmereren skjer øverst. Maskinvaren bruker bare bitmønsteret nederst.</Tx>
-    </Figure>
-  );
-}
-
-// En celle med ett bit. Et bit som er 1 får verdi-fargen, og et bit som er 0 er nedtonet.
-function Celle({ x, y, v, w = 30, h = 34 }: { x: number; y: number; v: 0 | 1; w?: number; h?: number }) {
-  const f = v === 1 ? rollefarge(ROLLE_FOR.verdi) : { bg: PANEL, tekst: MUTED, c: LINE };
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx={6} fill={f.bg} stroke={f.c} strokeWidth={1.4} />
-      <Tx x={x + w / 2} y={y + h / 2 + 5} fill={f.tekst} anchor="middle" mono bold size={15}>{v}</Tx>
-    </g>
-  );
-}
-
-// Størrelser: ett bit, en byte med åtte bit, og et ord med fire byte.
-export function FigurBitByteOrd() {
-  const byte: Array<0 | 1> = [1, 0, 1, 1, 0, 0, 1, 0];
-  return (
-    <Figure id="l1-bit" label="Ett bit er ett siffer. En byte er åtte bit, og et 32-bit ord er fire byte." width={640} height={290}>
-      <Celle x={40} y={24} v={1} />
-      <Tx x={88} y={46} size={14} bold>1 bit</Tx>
-      <Tx x={150} y={46} fill={MUTED} size={13}>ett siffer, 0 eller 1</Tx>
-
-      {byte.map((v, i) => <Celle key={i} x={40 + i * 66} y={92} v={v} w={56} h={40} />)}
-      <Tx x={40} y={156} size={14} bold>1 byte = 8 bit</Tx>
-      <Tx x={190} y={156} fill={MUTED} size={13}>her er verdien 1011 0010</Tx>
-
-      {[0, 1, 2, 3].map(i => (
-        <g key={i}>
-          <rect x={40 + i * 150} y={200} width={140} height={40} rx={8} fill={PANEL} stroke={LINE} strokeWidth={1.4} />
-          <Tx x={110 + i * 150} y={225} anchor="middle" size={13}>byte {i}</Tx>
-        </g>
-      ))}
-      <Tx x={40} y={266} size={14} bold>1 ord = 4 byte = 32 bit</Tx>
-      <Tx x={40} y={284} fill={MUTED} size={12}>Adressen til neste ord er fire høyere, fordi hver byte har sin egen adresse.</Tx>
-    </Figure>
-  );
-}
-
-// Ett steg i prosessoren. Programteller (PC) gir adressen, instruksjonen hentes fra minnet, og resultatet skrives tilbake.
-export function FigurInstruksjonssyklus() {
-  const steg = [
-    { navn: "PC", sub: "adressen", farge: rollefarge(ROLLE_FOR.tilstand) },
-    { navn: "Minne", sub: "hent instruksjon", farge: rollefarge(ROLLE_FOR.minne) },
-    { navn: "Kontroll", sub: "velg signaler", farge: rollefarge(ROLLE_FOR.instruksjon) },
-    { navn: "Datasti", sub: "regn ut", farge: rollefarge(ROLLE_FOR.valg) },
-    { navn: "Skriv", sub: "lagre resultatet", farge: rollefarge(ROLLE_FOR.mål) },
-  ];
-  const w = 104;
-  const gap = 22;
-  const y = 64;
-  const h = 70;
-  return (
-    <Figure id="l1-syklus" label="En instruksjon går gjennom PC, minne, kontroll, datasti og skriving. Så øker PC for neste instruksjon." width={640} height={250}>
-      <Tx x={20} y={28} bold size={14}>Ett steg i prosessoren</Tx>
-      {steg.map((s, i) => {
-        const x = 16 + i * (w + gap);
-        return (
-          <g key={s.navn}>
-            <rect x={x} y={y} width={w} height={h} rx={10} fill={s.farge.bg} stroke={s.farge.c} strokeWidth={1.5} />
-            <Tx x={x + w / 2} y={y + 30} fill={s.farge.tekst} anchor="middle" bold size={14}>{s.navn}</Tx>
-            <Tx x={x + w / 2} y={y + 50} fill={s.farge.tekst} anchor="middle" size={11}>{s.sub}</Tx>
-          </g>
-        );
-      })}
-      <path d={`M ${16 + 4 * (w + gap) + w / 2} ${y + h} Q 320 ${y + h + 110} ${16 + w / 2} ${y + h}`} fill="none" stroke={MUTED} strokeWidth={1.8} />
-      <Tx x={320} y={y + h + 74} anchor="middle" fill={MUTED} size={13}>PC øker, og neste instruksjon hentes</Tx>
-      <Tx x={20} y={246} fill={MUTED} size={12}>Instruksjoner og data ligger i samme minne. Prosessoren ser bare tall.</Tx>
-    </Figure>
+    </Svg>
   );
 }

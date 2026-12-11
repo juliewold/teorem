@@ -6,6 +6,7 @@ import {
   type Modus, type Prediksjon, type Resultat, type Spor, type Start, type Statisk,
 } from "./lec8-logikk";
 import { Diagram, Tegnforklaring } from "./lec8-visuelt";
+import { FEIL_FARGE } from "./lec8-stil";
 
 // De seks simuleringene i forelesning 8. Alt regnes ut av lec8-logikk.ts, og det samme programmet gir samme tall
 // i diagrammet, i tabellene og i eksamenskortene.
@@ -171,7 +172,6 @@ export function SimVideresending() {
           ))}
           <button type="button" className={`t4160-knapp${valgt === "prioritet" ? " is-aktiv" : ""}`} aria-pressed={valgt === "prioritet"} onClick={() => velg("prioritet")}>To skrivinger til x1</button>
         </div>
-        {valgt === "prioritet" && <p className="t4160-sim-merk">{PRIORITET_TEKST}</p>}
         <div className="t4160-sim-knapper" role="group" aria-label="Velg instruksjon">
           {spor.dyn.map((d, i) => (
             <button key={i} type="button" className={`t4160-knapp${kk === i ? " is-aktiv" : ""}`} aria-pressed={kk === i} onClick={() => setK(i)}>
@@ -180,6 +180,7 @@ export function SimVideresending() {
           ))}
         </div>
 
+        {valgt === "prioritet" && <p className="t4160-sim-merk">{PRIORITET_TEKST}</p>}
         <div className="t4160-f8-mux-rad" aria-live="polite">
           <MuxBoks navn="ForwardA" rs={dyn.rs1} kilde={kildeA} />
           {kildeB && <MuxBoks navn="ForwardB" rs={dyn.rs2} kilde={kildeB} />}
@@ -258,12 +259,13 @@ export function SimLoadUse() {
             <button key={n} type="button" className={`t4160-knapp${valgt === n ? " is-aktiv" : ""}`} aria-pressed={valgt === n} onClick={() => { setValgt(n); setSykel(4); }}>{LOAD_USE_VARIANTER[n].tekst}</button>
           ))}
         </div>
-        <Diagram sim={sim} sykel={aktivSykel} etikett="Load-use i samlebåndsdiagram" />
         <div className="t4160-sim-rad">
           <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.max(1, s - 1))} disabled={aktivSykel <= 1}>Tilbake én sykel</button>
           <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.min(maks, s + 1))} disabled={aktivSykel >= maks}>Neste sykel</button>
           <span className="t4160-knapp-etikett">Sykel {aktivSykel} av {maks}</span>
         </div>
+        <Diagram sim={sim} sykel={aktivSykel} etikett="Load-use i samlebåndsdiagram" />
+        <Tegnforklaring />
         <div className="t4160-f8-status" aria-live="polite">
           <p><strong>Sykel {aktivSykel}:</strong> {iStans
             ? "Hazard detection-enheten oppdager at konsumenten i ID leser et register som lw ikke har lest ferdig ennå."
@@ -356,14 +358,14 @@ export function SimPrediksjon() {
         <div className="t4160-sim-knapper" role="group" aria-label="Velg prediktor">
           <button type="button" className={`t4160-knapp${p === "1-bit" ? " is-aktiv" : ""}`} aria-pressed={p === "1-bit"} onClick={() => { setP("1-bit"); setStart(0); }}>1-bit</button>
           <button type="button" className={`t4160-knapp${p === "2-bit" ? " is-aktiv" : ""}`} aria-pressed={p === "2-bit"} onClick={() => setP("2-bit")}>2-bit</button>
-          {p === "2-bit" && (
-            <label className="t4160-sim-felt">
-              Starttilstand
-              <select value={start} onChange={e => setStart(Number(e.target.value) as 0 | 1 | 2 | 3)}>
-                {[0, 1, 2, 3].map(s => <option key={s} value={s}>{s}</option>)}
-              </select>
-            </label>
-          )}
+          <label className="t4160-sim-felt">
+            Starttilstand
+            <select value={start} disabled={p === "1-bit"} onChange={e => setStart(Number(e.target.value) as 0 | 1 | 2 | 3)}>
+              {[0, 1, 2, 3].map(s => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </label>
+          <button type="button" className="t4160-knapp" onClick={legg} disabled={sekvens.length >= 16}>+ legg til gren</button>
+          <button type="button" className="t4160-knapp" onClick={fjern} disabled={sekvens.length <= 1}>− fjern siste</button>
         </div>
 
         <div className="t4160-f8-sekvens" role="group" aria-label="Utfall for hver gren">
@@ -372,8 +374,6 @@ export function SimPrediksjon() {
               <span className="t4160-f8-tekst-dempet">{i + 1}</span> {tatt ? "T" : "N"}
             </button>
           ))}
-          <button type="button" className="t4160-knapp" onClick={legg} disabled={sekvens.length >= 16}>+ legg til</button>
-          <button type="button" className="t4160-knapp" onClick={fjern} disabled={sekvens.length <= 1}>− fjern siste</button>
         </div>
 
         <div className="t4160-f8-tilstander" aria-label="Tilstandsdiagram">
@@ -402,7 +402,7 @@ export function SimPrediksjon() {
                 <td>{f.steg}</td>
                 <td>{f.tatt ? "tatt" : "ikke tatt"}</td>
                 <td>{f.predikert ? "tatt" : "ikke tatt"}</td>
-                <td>{f.riktig ? "Ja" : <strong>Nei</strong>}</td>
+                <td>{f.riktig ? <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>Riktig</span> : <span className="t4160-chip" style={{ border: `1px solid ${FEIL_FARGE}`, color: FEIL_FARGE, background: "transparent", fontWeight: 700 }}>Feil</span>}</td>
                 <td>{f.før}</td>
                 <td>{f.etter}</td>
               </tr>

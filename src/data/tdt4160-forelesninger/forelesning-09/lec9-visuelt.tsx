@@ -187,6 +187,66 @@ export function AvhengighetsListe({ prog }: { prog: Instr[] }) {
   );
 }
 
+// Avhengighetene som piler mellom instruksjonene. Hver type har samme farge som i listene: RAW, WAR og WAW.
+// Pilen går fra produsenten til konsumenten. Lengre piler ligger lenger ut, så de ikke krysser de korte.
+export function FigurAvhengigheter({ prog }: { prog: Instr[] }) {
+  const avh = statiskeAvh(prog);
+  const h = 40;
+  const gap = 58;
+  const top = 26;
+  const x0 = 20;
+  const bw = 300;
+  const hoyre = x0 + bw;
+  const sentrum = (k: number) => top + k * gap + h / 2;
+  const sortert = [...avh].sort((p, q) => (p.til - p.fra) - (q.til - q.fra));
+  // Hvor mange piler som går ut av og inn i hver instruksjon, så startpunkter og sluttpunkter får hver sin plass.
+  const antUt = new Map<number, number>();
+  const antInn = new Map<number, number>();
+  for (const a of avh) {
+    antUt.set(a.fra, (antUt.get(a.fra) ?? 0) + 1);
+    antInn.set(a.til, (antInn.get(a.til) ?? 0) + 1);
+  }
+  const utTeller = new Map<number, number>();
+  const innTeller = new Map<number, number>();
+  const forskyvning = (j: number, n: number) => (j - (n - 1) / 2) * 9;
+  const bredde = hoyre + 44 + Math.max(0, sortert.length - 1) * 66 + 96;
+  const hoyde = top + prog.length * gap + 8;
+  return (
+    <svg viewBox={`0 0 ${bredde} ${hoyde}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avhengighetene mellom instruksjonene som piler, med farge for RAW, WAR og WAW" className="t4160-f9-svg">
+      <defs>
+        {(["RAW", "WAR", "WAW"] as const).map(t => (
+          <marker key={t} id={`f9-avh-${t}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" style={{ fill: rolleStil(AVH_FARGE[t].rolle).c }} />
+          </marker>
+        ))}
+      </defs>
+      {prog.map((j, k) => (
+        <g key={j.id}>
+          <rect x={x0} y={sentrum(k) - h / 2} width={bw} height={h} rx={8} strokeWidth={1.5} style={{ fill: "var(--surface)", stroke: "var(--line)" }} />
+          <text x={x0 + 12} y={sentrum(k) + 5} style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 700 }}>{j.id}</text>
+          <text x={x0 + 48} y={sentrum(k) + 5} style={{ fill: "var(--fg)", fontSize: 14, fontFamily: "ui-monospace, monospace" }}>{j.tekst}</text>
+        </g>
+      ))}
+      {sortert.map((a, i) => {
+        const lx = hoyre + 44 + i * 66;
+        const ut = utTeller.get(a.fra) ?? 0;
+        utTeller.set(a.fra, ut + 1);
+        const inn = innTeller.get(a.til) ?? 0;
+        innTeller.set(a.til, inn + 1);
+        const sy = sentrum(a.fra) + forskyvning(ut, antUt.get(a.fra) ?? 1);
+        const ey = sentrum(a.til) + forskyvning(inn, antInn.get(a.til) ?? 1);
+        const farge = rolleStil(AVH_FARGE[a.type].rolle).c;
+        return (
+          <g key={`${a.type}-${a.fra}-${a.til}-${a.reg}`}>
+            <path d={`M${hoyre},${sy} H${lx} V${ey} H${hoyre + 2}`} fill="none" strokeWidth={2} style={{ stroke: farge }} markerEnd={`url(#f9-avh-${a.type})`} />
+            <text x={lx + 7} y={(sy + ey) / 2 + 4} style={{ fill: farge, fontSize: 12, fontWeight: 700, paintOrder: "stroke", stroke: "var(--bg, #fff)", strokeWidth: 4 }}>{a.type} {a.reg}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 // Assemblylinje med fargede roller, etter kodevinduene i standarden: mnemonic i opcode-fargen, registre og
 // konstanter i rollefargen. Registeret som skrives får rd-fargen, og registrene som leses får rs1 eller rs2.
 export function KodeTekst({ j }: { j: Instr }) {

@@ -2,10 +2,11 @@ import { type ReactNode } from "react";
 import { BitRad, KodeLinje } from "./lec3-figurer";
 import { binaerForklaring, dekod, koding, SUB_MERKNAD } from "./riscv";
 import { brikkeStil } from "./lec3-farger";
-import { EksamenBoks } from "../shared/eksamen";
+import { Oppgavekort } from "../shared/oppgavekort";
 
 // Eksamensoppgavene i forelesning 3. Oppgavene er omskrevet, og kilden (eksamen og oppgavenummer) står i hver boks.
-// Hver oppgave følger det felles eksamenskortet: oppgave, hva som skal finnes, løsning og svar.
+// Hver oppgave er et sammenleggbart oppgavekort, lukket som standard, slik som i forelesning 1 og 2.
+// Oppgaveteksten står øverst i kortet, løsningen i nummererte steg, og svaret nederst.
 
 // En kjede av fargede brikker. Brikkene har rollefarge, slik at du ser hvor hver verdi kommer fra.
 function Kjede({ deler }: { deler: Array<{ tekst: string; rolle?: string }> }) {
@@ -38,15 +39,44 @@ function Steg({ children }: { children: ReactNode }) {
   return <ol className="t4160-eksamen-stegliste">{children}</ol>;
 }
 
+// Felles oppsett for alle eksamensoppgavene i forelesning 3. Oppgaven, det som er gitt og referansekortet står øverst.
+function Eksamen({ kilde, tittel, sporsmal, gitt = [], paaKortet = [], kunne = [], steg, svar, merk }: {
+  kilde: string;
+  tittel: string;
+  sporsmal: string | string[];
+  gitt?: string[];
+  paaKortet?: string[];
+  kunne?: string[];
+  steg?: ReactNode;
+  svar: ReactNode;
+  merk?: ReactNode;
+}) {
+  const deler = Array.isArray(sporsmal) ? sporsmal : [sporsmal];
+  return (
+    <Oppgavekort
+      kilde={kilde}
+      tittel={tittel}
+      oppgave={<>
+        {deler.map((s, n) => <p key={n}>{s}</p>)}
+        {gitt.length > 0 && <p className="t4160-merk">Gitt: {gitt.join(". ")}.</p>}
+        {paaKortet.length > 0 && <p className="t4160-merk">Referansekortet: {paaKortet.join(" ")}</p>}
+      </>}
+      kunne={kunne}
+      losning={steg ?? <p>Løsningen står under svaret.</p>}
+      svar={<>{svar}{merk}</>}
+    />
+  );
+}
+
 // ---- K24 oppgave 1: instruksjonene forklart med ord. Instruksjonssettet var ikke oppgitt. ----
 
 export function EksamenK24Add() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="K24 oppgave 1.1 (5 poeng)"
+      tittel="Hva gjør add?"
       sporsmal="Hva gjør instruksjonen add t3, t1, t2? Gjør alle nødvendige antagelser. (5 poeng)"
-      finne={<p>Hva instruksjonen gjør, med ord.</p>}
-      paaKortet={["Instruksjonslisten: add er format R, med rd, rs1 og rs2", "Registertabellen: t1 er x6 i raden x5–x7"]}
+      paaKortet={["add er format R, med rd, rs1 og rs2.", "t1 er x6 i raden x5–x7."]}
       kunne={["Lese registernavnene: t1, t2 leses, t3 skrives"]}
       steg={<Steg>
         <li>Les registrene: <KodeLinje linje="add t3, t1, t2" /></li>
@@ -59,12 +89,12 @@ export function EksamenK24Add() {
 
 export function EksamenK24Lw() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="K24 oppgave 1.2 (5 poeng)"
+      tittel="Hva lw leser fra minnet"
       sporsmal="Hva gjør instruksjonen lw t5, 4(t4)? Verdien i t4 er 0x10000000. Gjør alle nødvendige antagelser. (5 poeng)"
       gitt={["Verdien i t4: 0x10000000"]}
-      finne={<p>Hvilken adresse lw leser fra, hvilket ord som hentes, og forskjellen mellom adresse og verdi.</p>}
-      paaKortet={["Instruksjonslisten: lw er format I, med syntaksen rd, imm(rs1)"]}
+      paaKortet={["lw er format I, med syntaksen rd, imm(rs1)."]}
       kunne={["Skille adresse fra verdi: adressen peker til et sted, verdien står der"]}
       steg={<Steg>
         <li>Adressen er verdien i t4 pluss offset: <Kjede deler={[{ tekst: "t4 = 0x10000000", rolle: "rs1" }, { tekst: "+" }, { tekst: "4", rolle: "imm" }, { tekst: "=" }, { tekst: "0x10000004", rolle: "minne" }]} /></li>
@@ -79,12 +109,12 @@ export function EksamenK24Lw() {
 
 export function EksamenK24Beq() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="K24 oppgave 1.3 (5 poeng)"
+      tittel="Hva beq gjør"
       sporsmal="Hva gjør instruksjonen beq t3, t5, x? Gjør alle nødvendige antagelser. (5 poeng)"
       gitt={["Labelen x er en adresse i programmet"]}
-      finne={<p>Hva beq gjør når verdiene er like, og når de er ulike.</p>}
-      paaKortet={["Instruksjonslisten: beq er format SB. Bit-diagrammet for SB viser hvordan offsetet er delt."]}
+      paaKortet={["beq er format SB. Bit-diagrammet for SB viser hvordan offsetet er delt."]}
       kunne={["Hva PC blir i begge tilfeller: hopp eller PC + 4"]}
       steg={<Steg>
         <li>Sammenlign: <Kjede deler={[{ tekst: "t3", rolle: "rs1" }, { tekst: "=?" }, { tekst: "t5", rolle: "rs2" }]} /></li>
@@ -102,11 +132,11 @@ export function EksamenK24Beq() {
 export function EksamenD22Endian() {
   const bytes = ["BA", "DD", "F0", "0D"];
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="D22 oppgave 1 (12 poeng, del 1)"
+      tittel="Byterekkefølge i minnet"
       sporsmal={"Anta at integeren 0xBADDF00D er lagret i et byte-adressert lager (minne) i big-endian format. Integeren blir så lest ut av en \"little-endian\" prosessor og brukt i et program-- hvilken verdi har integeren?"}
       gitt={["0xBADDF00D lagret big-endian", "Byteadresserbart minne", "Prosessoren er little-endian"]}
-      finne={<p>Verdien integeren får når den leses på en little-endian-prosessor.</p>}
       kunne={["Forskjellen på big-endian og little-endian", "Å sette byte sammen i riktig rekkefølge"]}
       steg={<Steg>
         <li>
@@ -140,11 +170,11 @@ export function EksamenD22Endian() {
 
 export function EksamenD22AdressebussOrd() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="D22 oppgave 1 (del 2)"
+      tittel="Ord i en 20 bits adressebuss"
       sporsmal="Hvor mange ord kan du adressere med en 20 bits adressebuss?"
       gitt={["20 bits adressebuss"]}
-      finne={<p>Antall adresser som 20 bit gir.</p>}
       kunne={["To-potenser: 20 bit gir 2^20 adresser"]}
       steg={<Steg>
         <li>20 bit gir <Kjede deler={[{ tekst: "2^20", rolle: "minne" }, { tekst: "=" }, { tekst: "1 048 576 adresser" }]} /></li>
@@ -163,12 +193,12 @@ export function EksamenK26Sub() {
   const { forklaring: f17, bin: b17 } = binaerForklaring(17, 5);
   const { forklaring: f2, bin: b2 } = binaerForklaring(2, 5);
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="K26 oppgave 1.1 (6 poeng)"
+      tittel="Maskinkode for sub"
       sporsmal="Angi maskinkode for instruksjonen sub x2, x29, x17. Oppgi verdiene i binær med rett antall bit."
-      finne={<p>Maskinkoden for sub x2, x29, x17 i binær, med riktig antall bit.</p>}
       gitt={["Tabellen med opcode, funct3 og funct7 for hver instruksjon"]}
-      paaKortet={["Instruksjonslisten: sub er format R", "Bit-diagrammet for R-format: rs1 på bit 19–15, rs2 på bit 24–20, rd på bit 11–7"]}
+      paaKortet={["sub er format R.", "Bit-diagrammet for R-format: rs1 på bit 19–15, rs2 på bit 24–20, rd på bit 11–7."]}
       kunne={["Gjøre registernumre om til 5 bit", "Sette feltene i riktig rekkefølge"]}
       steg={<Steg>
         <li>Registrene: x29 = {f29} → <code>{b29}</code> (rs1). x17 = {f17} → <code>{b17}</code> (rs2). x2 = {f2} → <code>{b2}</code> (rd).</li>
@@ -186,14 +216,14 @@ export function EksamenK26Sub() {
 }
 
 // Oppgaver der tabellene i oppgaven gir opcode og funct. Felt og heks vises med koding, slik at du kan kontrollere svaret.
-function KodeOppgave({ kilde, sporsmal, linjer, gitt, kunne, merk }: { kilde: string; sporsmal: string | string[]; linjer: string[]; gitt: string[]; kunne: string[]; merk?: ReactNode }) {
+function KodeOppgave({ kilde, tittel, sporsmal, linjer, gitt, kunne, merk, paaKortet }: { kilde: string; tittel: string; sporsmal: string | string[]; linjer: string[]; gitt: string[]; kunne: string[]; merk?: ReactNode; paaKortet?: string[] }) {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde={kilde}
+      tittel={tittel}
       sporsmal={sporsmal}
       gitt={gitt}
-      finne={<p>Maskinkoden for hver instruksjon, i binær med riktig antall bit.</p>}
-      paaKortet={["Instruksjonslisten: formatet for hver instruksjon", "Bit-diagrammet for formatet: bitposisjonene for hvert felt"]}
+      paaKortet={paaKortet ?? ["formatet for hver instruksjon, og bitposisjonene for hvert felt."]}
       kunne={kunne}
       steg={<Steg>
         {linjer.map((l, n) => <li key={n}><Koding linje={l} /></li>)}
@@ -207,15 +237,15 @@ function KodeOppgave({ kilde, sporsmal, linjer, gitt, kunne, merk }: { kilde: st
 export function EksamenK26Hex() {
   const d = dekod("0xFF6A0293");
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="K26 oppgave 1.2 og 1.3 (maskinkode i heks)"
+      tittel="Instruksjonen 0xFF6A0293"
       sporsmal={[
         "Angi maskinkode for instruksjonen 0xFF6A0293. Oppgi verdiene i binær med rett antall bit. Hvis det er felt som ikke brukes, angir du strengen \"IB\". Vi gir 1 poeng for hvert riktige svar. Feil svar/ubesvart gir 0 poeng.",
         "Forklar hvordan du kom frem til svaret i oppgave 1.2. Angi instruksjonen i assembly.",
       ]}
-      finne={<p>Feltverdiene i binær, og instruksjonen i assembly.</p>}
       gitt={["Maskinkoden 0xFF6A0293", "Tabellen med opcode og funct3 for instruksjonene"]}
-      paaKortet={["Bit-diagrammet for I-format: imm på bit 31–20, rs1 på bit 19–15, rd på bit 11–7"]}
+      paaKortet={["Bit-diagrammet for I-format: imm på bit 31–20, rs1 på bit 19–15, rd på bit 11–7."]}
       kunne={["Gjøre heks om til binær", "Lese feltene fra bit 6–0 og oppover", "Gjøre et 12-bit tall med fortegn om til desimal"]}
       steg={<Steg>
         <li>Binær: <code>1111 1111 0110 1010 0000 0010 1001 0011</code></li>
@@ -237,6 +267,7 @@ export function EksamenD25() {
   return (
     <KodeOppgave
       kilde="D25 oppgave 1 (slt, andi og sw; 16 poeng)"
+      tittel="Maskinkode: slt, andi og sw"
       sporsmal={[
         "Angi maskinkode for instruksjonen slt x10, x15, x20:",
         "Angi maskinkode for instruksjonen andi x5, x4, 0x7fb:",
@@ -253,6 +284,7 @@ export function EksamenK25() {
   return (
     <KodeOppgave
       kilde="K25 oppgave 1.1 til 1.3 (xor, lw og sw)"
+      tittel="Maskinkode: xor, lw og sw"
       sporsmal={[
         "Angi maskinkode for xor x7, x3, x2.",
         "Angi maskinkode for lw x8, 12(x10)",
@@ -269,6 +301,7 @@ export function EksamenD24() {
   return (
     <KodeOppgave
       kilde="D24 oppgave 1.2 og 1.3 (add og lw)"
+      tittel="add og adressen i lw"
       sporsmal={[
         "1.2: Hva blir feltverdiene under i binær for instruksjonen add x1, x2, x3? (3p)",
         "1.3: Hvordan regner lw x7, 8(x6) ut adressen som skal lastes fra minnet? (2p)",

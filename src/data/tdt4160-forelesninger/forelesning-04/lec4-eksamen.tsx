@@ -1,10 +1,11 @@
 import { type ReactNode } from "react";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { SUB_MERKNAD } from "../forelesning-03/riscv";
-import { EksamenBoks } from "../shared/eksamen";
+import { Oppgavekort } from "../shared/oppgavekort";
 
 // Eksamensoppgavene i forelesning 4. Oppgavene er omskrevet, og kilden (eksamen og oppgavenummer) står i hver boks.
-// Hver oppgave følger det felles eksamenskortet: oppgave, hva som skal finnes, løsning og svar.
+// Hver oppgave er et sammenleggbart oppgavekort, lukket som standard, slik som i forelesning 1–3.
+// Oppgaveteksten står øverst i kortet, løsningen i nummererte steg, og svaret nederst.
 
 // Kontrollsignalene som en rad med brikker. 1 og 0 har samme stil som i kontrolltabellen, og X er «don't care».
 function Signaler({ rader }: { rader: Array<[string, string]> }) {
@@ -23,19 +24,48 @@ function Steg({ children }: { children: ReactNode }) {
   return <ol className="t4160-eksamen-stegliste">{children}</ol>;
 }
 
+// Felles oppsett for oppgavene i forelesning 4: oppgaven, det som er gitt og referansekortet står øverst.
+function Eksamen({ kilde, tittel, sporsmal, gitt = [], paaKortet = [], kunne = [], steg, svar, merk }: {
+  kilde: string;
+  tittel: string;
+  sporsmal: string | string[];
+  gitt?: string[];
+  paaKortet?: string[];
+  kunne?: string[];
+  steg: ReactNode;
+  svar: ReactNode;
+  merk?: ReactNode;
+}) {
+  const deler = Array.isArray(sporsmal) ? sporsmal : [sporsmal];
+  return (
+    <Oppgavekort
+      kilde={kilde}
+      tittel={tittel}
+      oppgave={<>
+        {deler.map((s, n) => <p key={n}>{s}</p>)}
+        {gitt.length > 0 && <p className="t4160-merk">Gitt: {gitt.join(". ")}.</p>}
+        {paaKortet.length > 0 && <p className="t4160-merk">Referansekortet: {paaKortet.join(" ")}</p>}
+      </>}
+      kunne={kunne}
+      losning={steg}
+      svar={<>{svar}{merk}</>}
+    />
+  );
+}
+
 // ---- K26 oppgave 2: sw og kontrollord ----
 
 export function EksamenK26Sw() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="K26 oppgave 2.1–2.2 (4 p + 4 p)"
+      tittel="Kontrollsignaler for sw"
       sporsmal={[
         "Hvilke kontrollsignalverdier trengs for sw x4, 32(x7)?",
         "Forklar hvordan signalene fra 2.1 gjør at sw utføres riktig.",
       ]}
       gitt={["Prosessoren vist over i oppgaven", "ALUOp0 er det minst signifikante bitet i ALUOp-signalet"]}
-      finne={<p>Verdiene for de åtte kontrollsignalene for sw x4, 32(x7).</p>}
-      paaKortet={["Instruksjonslisten: sw er format S, med rs2, imm(rs1)", "Bit-diagrammet for S-format: imm delt i bit 31–25 og 11–7, rs1 på bit 19–15, rs2 på bit 24–20"]}
+      paaKortet={["sw er format S, med rs2, imm(rs1).", "Bit-diagrammet for S-format: imm delt i bit 31–25 og 11–7."]}
       kunne={["sw skriver til minnet og ikke til registerfila", "X der signalet ikke brukes"]}
       steg={
         <Steg>
@@ -58,10 +88,10 @@ export function EksamenK26Sw() {
 
 export function EksamenK26Identifiser() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="K26 oppgave 2.3 (4 p)"
+      tittel="Hvilken instruksjon gir disse signalene?"
       sporsmal="Gitt kontrollsignalene RegWrite 1, ALUSrc 0, PCSrc 0, MemWrite 0, MemRead 0, MemtoReg 0 og ALUOp 10: hva gjør prosessoren, og hvilken instruksjon er det?"
-      finne={<p>Hva prosessoren gjør, og om instruksjonen kan identifiseres fra signalene alene.</p>}
       kunne={["ALUOp = 10 betyr R-type", "Kontrollordet alene gir ikke den nøyaktige instruksjonen"]}
       steg={
         <Steg>
@@ -82,16 +112,16 @@ export function EksamenK26Identifiser() {
 
 export function EksamenK25Kontroll() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="K25 oppgave 2.1, 2.3 og 2.5 (kontrollsignaler; 3 p, 3 p og 2,5 p)"
+      tittel="Kontrollsignaler for sub, lw og beq"
       sporsmal={[
         "Hvilke kontrollsignalverdier trengs for sub x3, x1, x2?",
         "Hvilke kontrollsignalverdier trengs for lw x3, 16(x1)?",
         "Hvilke kontrollsignalverdier trengs for beq x1, x2, 1024?",
       ]}
       gitt={["Prosessoren vist over i oppgaven", "Oppgaven bruker don’t care (X) der det er mulig"]}
-      finne={<p>Verdiene for kontrollsignalene for hver av de tre instruksjonene.</p>}
-      paaKortet={["Instruksjonslisten: sub er R-type, lw er I-type, beq er SB-type (B-type)", "Bit-diagrammene for R, I og SB i referansekortet"]}
+      paaKortet={["sub er R-type, lw er I-type, beq er SB-type (B-type).", "Bit-diagrammene for R, I og SB i referansekortet."]}
       kunne={["Hvilke signaler som er 1 for R, I og B", "Hvordan Zero og Branch gir PCSrc"]}
       steg={
         <Steg>
@@ -117,13 +147,13 @@ export function EksamenK25Kontroll() {
 
 export function EksamenD24Kontroll() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="D24 oppgave 2.1 (3 p + 3 p)"
+      tittel="Kontrollsignaler for add og sw"
       sporsmal={[
         "Hvilke kontrollsignalverdier trengs for add x1, x2, x3?",
         "Hvilke kontrollsignalverdier trengs for sw x7, 8(x6)?",
       ]}
-      finne={<p>Verdiene for kontrollsignalene for add x1, x2, x3 og sw x7, 8(x6).</p>}
       gitt={["Figuren over", "Et utdrag fra ALU control-tabellen"]}
       kunne={["ALUOp for R-type og for sw", "Når MemtoReg er X"]}
       steg={
@@ -145,10 +175,10 @@ export function EksamenD24Kontroll() {
 
 export function EksamenD24Pc() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="D24 oppgave 2.3 (8 p)"
+      tittel="PC når beq hopper"
       sporsmal="Forklar rollen til PC, ALU, begge adderene og PCSrc når beq x4, x5, -16 utføres. Gjør nødvendige antagelser."
-      finne={<p>Hva hver del av datastien gjør for beq x4, x5, -16, og hvilke to adresser PC kan få.</p>}
       kunne={["PC + 4 og PC + imm (hopp-adderen)", "Zero og AND-porten til PCSrc"]}
       steg={
         <Steg>
@@ -168,13 +198,13 @@ export function EksamenD24Pc() {
 
 export function EksamenD25Utvidelse() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="D25 oppgave 2.1 og 2.3 (3 p + 3 p)"
+      tittel="Kontrollsignaler for slt og sb"
       sporsmal={[
         "Hvilke kontrollsignalverdier trengs for slt?",
         "Hvilke kontrollsignalverdier trengs for sb?",
       ]}
-      finne={<p>Kontrollsignalverdiene for slt og for sb.</p>}
       gitt={["Prosessoren i figuren i oppgaven"]}
       kunne={["slt er R-type, og sb er S-type", "Kontrollordet for en ny instruksjon utledes fra typen"]}
       steg={
@@ -199,10 +229,10 @@ export function EksamenD25Utvidelse() {
 
 export function EksamenD24Utvid() {
   return (
-    <EksamenBoks
+    <Eksamen
       kilde="D24 oppgave 2.4 (7 p)"
+      tittel="Multiplikasjon i ALUen"
       sporsmal="Hvordan kan ALUen utvides med multiplikasjon i en enkeltsykelprosessor, og hva må ellers endres i arkitekturen? Begrunn svaret."
-      finne={<p>Hvordan ALUen kan utvides, og hva som må endres ellers i arkitekturen.</p>}
       kunne={["Multiplikasjon av to 32-bit tall gir 64 bit", "En enkeltsykelprosessor må gjøre alt på én klokkesyklus"]}
       steg={
         <Steg>

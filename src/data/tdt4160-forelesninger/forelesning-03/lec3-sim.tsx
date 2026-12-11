@@ -52,9 +52,58 @@ export function KodingsSteg() {
     feil = e instanceof Error ? e.message : String(e);
   }
   const velg = (ny: string) => { setLinje(ny); setSteg(0); };
+  // Bare stegene som gjelder for instruksjonen er med, og de blir nummerert fortløpende (uten hull).
+  const stegListe: { tittel: string; innhold: ReactNode }[] = [];
+  if (k) {
+    const kk = k;
+    stegListe.push({ tittel: `Formatet er ${kk.format}-format`, innhold: <BitRad felt={kk.felt} liten /> });
+    stegListe.push({
+      tittel: "Opcode og funct: hentes fra oppgavetabellen",
+      innhold: (
+        <div className="t4160-kodeblokk">
+          {kk.felt.filter(f => f.navn === "opcode" || f.navn === "funct3" || f.navn === "funct7").map((f, n) => (
+            <div key={n} className="t4160-kodelinje-rad">
+              <Chip tekst={f.navn} rolle={f.navn} /> = <code>{f.verdi}</code>
+            </div>
+          ))}
+        </div>
+      ),
+    });
+    stegListe.push({
+      tittel: "Registrene: hvert nummer blir fem bit",
+      innhold: (
+        <div className="t4160-kodeblokk">
+          {(["rd", "rs1", "rs2"] as const).filter(r => kk.instruksjon[r] !== undefined).map(r => {
+            const n = kk.instruksjon[r] ?? 0;
+            const { forklaring, bin } = binaerForklaring(n, 5);
+            return (
+              <div key={r} className="t4160-kodelinje-rad">
+                <Chip tekst={`${r} = x${n}`} rolle={r} /> → {forklaring} → <code>{bin}</code>
+              </div>
+            );
+          })}
+        </div>
+      ),
+    });
+    if (kk.instruksjon.imm !== undefined) {
+      const bredde = kk.format === "U" ? 20 : kk.format === "J" ? 21 : kk.format === "B" ? 13 : 12;
+      const { forklaring, bin } = binaerForklaring(kk.instruksjon.imm, bredde);
+      stegListe.push({
+        tittel: "Konstanten: 2’s komplement i det antallet bit formatet har",
+        innhold: (
+          <div className="t4160-kodeblokk">
+            <div className="t4160-kodelinje-rad"><Chip tekst={`imm = ${kk.instruksjon.imm}`} rolle="imm" /> → {forklaring} → <code>{bin}</code></div>
+          </div>
+        ),
+      });
+    }
+    stegListe.push({ tittel: "Sett bitene inn i feltene, fra bit 31 til bit 0", innhold: <BitRad felt={kk.felt} /> });
+    stegListe.push({ tittel: "Gjør om til heksadesimal, fire bit om gangen", innhold: <HexGruppe bin={kk.bin} /> });
+  }
+  const siste = stegListe.length;
   return (
     <div className="t4160-sim">
-      <label className="t4160-sim-felt">
+      <label className="t4160-felt">
         Assembly
         <input className="t4160-input" value={linje} onChange={e => velg(e.target.value)} aria-label="Assembly-instruksjon" spellCheck={false} />
       </label>
@@ -64,65 +113,16 @@ export function KodingsSteg() {
       {feil && <p className="t4160-feil" role="alert">{feil}</p>}
       {k && (
         <>
+          <div className="t4160-lab-kontroll">
+            <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
+            <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg >= siste}>Neste steg</button>
+            <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Start på nytt</button>
+            <span className="t4160-merk">Steg {steg} av {siste}</span>
+          </div>
           <p className="t4160-sim-linje"><KodeLinje linje={linje} /></p>
           <ol className="t4160-steg-liste">
-            {steg >= 1 && (
-              <Steg nr={1} tittel={`Formatet er ${k.format}-format`}>
-                <BitRad felt={k.felt} liten />
-              </Steg>
-            )}
-            {steg >= 2 && (
-              <Steg nr={2} tittel="Opcode og funct: hentes fra oppgavetabellen">
-                <div className="t4160-kodeblokk">
-                  {k.felt.filter(f => f.navn === "opcode" || f.navn === "funct3" || f.navn === "funct7").map((f, n) => (
-                    <div key={n} className="t4160-kodelinje-rad">
-                      <Chip tekst={f.navn} rolle={f.navn} /> = <code>{f.verdi}</code>
-                    </div>
-                  ))}
-                </div>
-              </Steg>
-            )}
-            {steg >= 3 && (
-              <Steg nr={3} tittel="Registrene: hvert nummer blir fem bit">
-                <div className="t4160-kodeblokk">
-                  {(["rd", "rs1", "rs2"] as const).filter(r => k.instruksjon[r] !== undefined).map(r => {
-                    const n = k.instruksjon[r] ?? 0;
-                    const { forklaring, bin } = binaerForklaring(n, 5);
-                    return (
-                      <div key={r} className="t4160-kodelinje-rad">
-                        <Chip tekst={`${r} = x${n}`} rolle={r} /> → {forklaring} → <code>{bin}</code>
-                      </div>
-                    );
-                  })}
-                </div>
-              </Steg>
-            )}
-            {steg >= 4 && k.instruksjon.imm !== undefined && (
-              <Steg nr={4} tittel="Konstanten: 2’s komplement i det antallet bit formatet har">
-                <div className="t4160-kodeblokk">
-                  {(() => {
-                    const bredde = k.format === "U" ? 20 : k.format === "J" ? 21 : k.format === "B" ? 13 : 12;
-                    const { forklaring, bin } = binaerForklaring(k.instruksjon.imm ?? 0, bredde);
-                    return <div className="t4160-kodelinje-rad"><Chip tekst={`imm = ${k.instruksjon.imm}`} rolle="imm" /> → {forklaring} → <code>{bin}</code></div>;
-                  })()}
-                </div>
-              </Steg>
-            )}
-            {steg >= 5 && (
-              <Steg nr={5} tittel="Sett bitene inn i feltene, fra bit 31 til bit 0">
-                <BitRad felt={k.felt} />
-              </Steg>
-            )}
-            {steg >= 6 && (
-              <Steg nr={6} tittel="Gjør om til heksadesimal, fire bit om gangen">
-                <HexGruppe bin={k.bin} />
-              </Steg>
-            )}
+            {stegListe.slice(0, steg).map((s, n) => <Steg key={n} nr={n + 1} tittel={s.tittel}>{s.innhold}</Steg>)}
           </ol>
-          <div className="t4160-forhand" role="group" aria-label="Kjøring">
-            <button type="button" onClick={() => setSteg(s => Math.min(6, s + 1))} disabled={steg >= 6}>Neste steg</button>
-            <button type="button" onClick={() => setSteg(0)}>Start på nytt</button>
-          </div>
         </>
       )}
     </div>
@@ -173,9 +173,52 @@ export function DekodingsSteg() {
   const bits = d ? d.felt.map(f => f.verdi).join("") : "";
   const verdiAv = (navn: string) => felt.find(f => f.navn === navn)?.verdi ?? "";
   const immBits = felt.filter(f => f.navn === "imm").map(f => f.verdi).join("");
+  // Bare stegene som gjelder for kodeordet er med, og de blir nummerert fortløpende (uten hull).
+  const stegListe: { tittel: string; innhold: ReactNode }[] = [];
+  if (d) {
+    const dd = d;
+    stegListe.push({ tittel: "Gjør om til binær: 32 bit, fra bit 31 til bit 0", innhold: <><BitRad felt={felt} liten /><code className="t4160-binaer">{bits.replace(/(.{4})(?=.)/g, "$1 ")}</code></> });
+    stegListe.push({ tittel: "Opcode (bit 6–0) forteller formatet", innhold: <p><Chip tekst={`opcode ${verdiAv("opcode")}`} rolle="opcode" /> → {dd.format}-format</p> });
+    stegListe.push({ tittel: "funct3 (og funct7 for R-format) forteller hvilken instruksjon", innhold: <p><Chip tekst={`funct3 ${verdiAv("funct3")}`} rolle="funct3" />{dd.format === "R" && <> og <Chip tekst={`funct7 ${verdiAv("funct7")}`} rolle="funct7" /></>} → <strong>{dd.mnemonic}</strong></p> });
+    stegListe.push({
+      tittel: "Registrene: bitene gjøres om til tall",
+      innhold: (
+        <div className="t4160-kodeblokk">
+          {(["rd", "rs1", "rs2"] as const).filter(r => dd.instruksjon[r] !== undefined).map(r => {
+            const n = dd.instruksjon[r] ?? 0;
+            const b = felt.filter(f => f.navn === r).map(f => f.verdi).join("");
+            const s = binaerSum(b);
+            return (
+              <div key={r} className="t4160-kodelinje-rad">
+                <Chip tekst={r} rolle={r} /> <code>{b}</code> = {s.sum} = <strong>x{n}</strong>
+              </div>
+            );
+          })}
+        </div>
+      ),
+    });
+    if (dd.instruksjon.imm !== undefined) {
+      stegListe.push({
+        tittel: "Konstanten: bit 31 viser fortegnet",
+        innhold: (
+          <div className="t4160-kodeblokk">
+            <div className="t4160-kodelinje-rad">
+              <Chip tekst="imm" rolle="imm" /> <code>{immBits}</code>
+              {" "}→ {immBits.length > 0 && dd.instruksjon.imm < 0
+                ? <>{parseInt(immBits, 2)} − {2 ** immBits.length} = {parseInt(immBits, 2) - 2 ** immBits.length}</>
+                : <>{parseInt(immBits, 2)}</>} → <strong>{dd.instruksjon.imm}</strong>
+            </div>
+            <p className="t4160-merk">Bitene for konstanten står ikke i samme rekkefølge i B- og J-format. Se figuren over.</p>
+          </div>
+        ),
+      });
+    }
+    stegListe.push({ tittel: "Assembly", innhold: <p className="t4160-sim-linje"><KodeLinje linje={dd.asm} /></p> });
+  }
+  const siste = stegListe.length;
   return (
     <div className="t4160-sim">
-      <label className="t4160-sim-felt">
+      <label className="t4160-felt">
         Maskinkode (32 bit, heks eller binær)
         <input className="t4160-input" value={tekst} onChange={e => velg(e.target.value)} aria-label="Maskinkode" spellCheck={false} />
       </label>
@@ -185,62 +228,15 @@ export function DekodingsSteg() {
       {feil && <p className="t4160-feil" role="alert">{feil}</p>}
       {d && (
         <>
-          <ol className="t4160-steg-liste">
-            {steg >= 1 && (
-              <Steg nr={1} tittel="Gjør om til binær: 32 bit, fra bit 31 til bit 0">
-                <BitRad felt={felt} liten />
-                <code className="t4160-binaer">{bits.replace(/(.{4})(?=.)/g, "$1 ")}</code>
-              </Steg>
-            )}
-            {steg >= 2 && (
-              <Steg nr={2} tittel="Opcode (bit 6–0) forteller formatet">
-                <p><Chip tekst={`opcode ${verdiAv("opcode")}`} rolle="opcode" /> → {d.format}-format</p>
-              </Steg>
-            )}
-            {steg >= 3 && (
-              <Steg nr={3} tittel="funct3 (og funct7 for R-format) forteller hvilken instruksjon">
-                <p><Chip tekst={`funct3 ${verdiAv("funct3")}`} rolle="funct3" />{d.format === "R" && <> og <Chip tekst={`funct7 ${verdiAv("funct7")}`} rolle="funct7" /></>} → <strong>{d.mnemonic}</strong></p>
-              </Steg>
-            )}
-            {steg >= 4 && (
-              <Steg nr={4} tittel="Registrene: bitene gjøres om til tall">
-                <div className="t4160-kodeblokk">
-                  {(["rd", "rs1", "rs2"] as const).filter(r => d.instruksjon[r] !== undefined).map(r => {
-                    const n = d.instruksjon[r] ?? 0;
-                    const b = felt.filter(f => f.navn === r).map(f => f.verdi).join("");
-                    const s = binaerSum(b);
-                    return (
-                      <div key={r} className="t4160-kodelinje-rad">
-                        <Chip tekst={r} rolle={r} /> <code>{b}</code> = {s.sum} = <strong>x{n}</strong>
-                      </div>
-                    );
-                  })}
-                </div>
-              </Steg>
-            )}
-            {steg >= 5 && d.instruksjon.imm !== undefined && (
-              <Steg nr={5} tittel="Konstanten: bit 31 viser fortegnet">
-                <div className="t4160-kodeblokk">
-                  <div className="t4160-kodelinje-rad">
-                    <Chip tekst="imm" rolle="imm" /> <code>{immBits}</code>
-                    {" "}→ {immBits.length > 0 && d.instruksjon.imm < 0
-                      ? <>{parseInt(immBits, 2)} − {2 ** immBits.length} = {parseInt(immBits, 2) - 2 ** immBits.length}</>
-                      : <>{parseInt(immBits, 2)}</>} → <strong>{d.instruksjon.imm}</strong>
-                  </div>
-                  <p className="t4160-merk">Bitene for konstanten står ikke i samme rekkefølge i B- og J-format. Se figuren over.</p>
-                </div>
-              </Steg>
-            )}
-            {steg >= 6 && (
-              <Steg nr={6} tittel="Assembly">
-                <p className="t4160-sim-linje"><KodeLinje linje={d.asm} /></p>
-              </Steg>
-            )}
-          </ol>
-          <div className="t4160-forhand" role="group" aria-label="Kjøring">
-            <button type="button" onClick={() => setSteg(s => Math.min(6, s + 1))} disabled={steg >= 6}>Neste steg</button>
-            <button type="button" onClick={() => setSteg(0)}>Start på nytt</button>
+          <div className="t4160-lab-kontroll">
+            <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
+            <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg >= siste}>Neste steg</button>
+            <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Start på nytt</button>
+            <span className="t4160-merk">Steg {steg} av {siste}</span>
           </div>
+          <ol className="t4160-steg-liste">
+            {stegListe.slice(0, steg).map((s, n) => <Steg key={n} nr={n + 1} tittel={s.tittel}>{s.innhold}</Steg>)}
+          </ol>
         </>
       )}
     </div>
@@ -314,6 +310,13 @@ export function ProgramSteg({ start = PROGRAMMER[0].id }: { start?: string }) {
       </div>
       <p className="t4160-merk">{program.forklaring}</p>
 
+      <div className="t4160-lab-kontroll">
+        <button type="button" className="is-primær" onClick={neste} disabled={ferdig}>Neste steg</button>
+        <button type="button" onClick={() => setHistorikk(h => (h.length > 1 ? h.slice(0, -1) : h))} disabled={historikk.length <= 1}>Angre</button>
+        <button type="button" onClick={kjorAlt} disabled={ferdig}>Kjør alt</button>
+        <button type="button" onClick={() => setHistorikk([nyMaskin(0)])}>Start på nytt</button>
+      </div>
+
       <div className="t4160-programrad">
         <div className="t4160-programkol">
           <h4>Kode</h4>
@@ -344,12 +347,6 @@ export function ProgramSteg({ start = PROGRAMMER[0].id }: { start?: string }) {
       )}
       {maskin.sisteEndring && <p className="t4160-merk">Sist endret: {maskin.sisteEndring.tekst}.</p>}
 
-      <div className="t4160-forhand" role="group" aria-label="Kjøring">
-        <button type="button" onClick={neste} disabled={ferdig}>Neste steg</button>
-        <button type="button" onClick={() => setHistorikk(h => (h.length > 1 ? h.slice(0, -1) : h))} disabled={historikk.length <= 1}>Angre</button>
-        <button type="button" onClick={kjorAlt} disabled={ferdig}>Kjør alt</button>
-        <button type="button" onClick={() => setHistorikk([nyMaskin(0)])}>Start på nytt</button>
-      </div>
       <p className="t4160-merk">Farger: samme rolle har samme farge som i bitfeltene. Gult er PC.</p>
     </div>
   );

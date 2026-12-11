@@ -209,7 +209,7 @@ export function SimDram() {
           <text x={172} y={48} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>Transistor</text>
           <line x1={194} y1={56} x2={194} y2={70} stroke="var(--muted)" strokeWidth={2} />
           <line x1={320} y1={30} x2={320} y2={210} stroke="var(--muted)" strokeWidth={2} />
-          <text x={326} y={120} style={{ fill: "var(--muted)", fontSize: 12 }}>Bitlinje</text>
+          <text x={326} y={200} style={{ fill: "var(--muted)", fontSize: 12 }}>Bitlinje</text>
           <line x1={194} y1={70} x2={194} y2={92} stroke="var(--muted)" strokeWidth={2} />
           <line x1={174} y1={92} x2={214} y2={92} stroke="var(--fg)" strokeWidth={3} />
           <line x1={174} y1={104} x2={214} y2={104} stroke="var(--fg)" strokeWidth={3} />
@@ -295,7 +295,7 @@ export function FigurDramBrikke() {
 
         <rect x={200} y={50} width={110} height={60} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
         <text x={255} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Radvelger</text>
-        <text x={255} y={94} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>11 til 2048</text>
+        <text x={255} y={94} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>11 bit gir 2048 rader</text>
         <path d="M310 80 H330" style={linje} />
 
         <rect x={330} y={50} width={170} height={60} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />

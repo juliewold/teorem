@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 import { Figur } from "../shared/innhold";
 import { ReferansekortKnapp } from "../shared/referansekort";
 import { EksamenD24Multiplikasjon, EksamenD25AluKontroll, EksamenD25Multiplikasjon } from "./lec5-eksamen";
-import { FigurAlu32, FigurAluKontroll, FigurBnegate, FigurEnBitAlu, FigurFixedPoint, FigurFulladder, FigurMultiplikasjonsmaskin, FigurNullDeteksjon, FigurOverflyt, FigurRippel, FigurSlt } from "./lec5-visuelt";
+import { FigurAlu32, FigurAluKontroll, FigurBnegate, FigurEnBitAlu, FigurFixedPoint, FigurFulladder, FigurHalvadder, FigurMultiplikasjonsmaskin, FigurNullDeteksjon, FigurOverflyt, FigurRippel, FigurSlt } from "./lec5-visuelt";
 import { SimAluKontroll, SimDivisjon, SimEnBitAlu, SimFlerbitAdder, SimMultiplikasjon, SimSimd } from "./lec5-sim";
 
 // Forelesning 5: aritmetisk-logisk enhet (ALU). Eksamen styrer innholdet, og figurene forklarer kretsen steg for steg.
@@ -55,13 +55,19 @@ export function Tema52() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: flerbitsadder med bærtall</span>
       </Mal>
 
-      <h3>1. Fulladderen</h3>
-      <p>En fulladder legger sammen to bit og et bærtall inn. <strong>CarryIn</strong> er bærtallet inn, og <strong>CarryOut</strong> er bærtallet ut.</p>
+      <h3>1. Halvadderen</h3>
+      <p>En halvadder legger sammen to bit. Summen er XOR, og bærtallet er AND.</p>
+      <Figur tekst="Halvadder med a = 1 og b = 1. Summen blir 0, og CarryOut blir 1.">
+        <FigurHalvadder a={1} b={1} />
+      </Figur>
+
+      <h3>2. Fulladderen</h3>
+      <p>En fulladder legger sammen to bit og et bærtall inn. To halvadderer gjør jobben, og en OR-port samler bærtallene. <strong>CarryIn</strong> er bærtallet inn, og <strong>CarryOut</strong> er bærtallet ut.</p>
       <Figur tekst="Fulladder med a = 1, b = 1 og CarryIn = 1. Summen blir 1, og CarryOut blir 1.">
         <FigurFulladder a={1} b={1} cin={1} />
       </Figur>
 
-      <h3>2. Bærtallet ripler gjennom bitene</h3>
+      <h3>3. Bærtallet ripler gjennom bitene</h3>
       <p>CarryOut fra bit 0 blir CarryIn til bit 1, og så videre. Bærtallet må derfor gjennom alle bitene før resultatet er sikkert.</p>
       <p className="t4160-merk">Denne kretsen kalles ripple-carry. Læreboken har en raskere variant, carry lookahead, i appendiks A.6. Den er ikke en del av pensum for T3.3, og læreboken sier selv at den kan hoppes over. Carry save-addisjon står bare i øvingsoppgavene i appendiks A.14. Addertre står ikke i læreboken, og er heller ikke en del av T3.3.</p>
       <Figur tekst="Fire fulladdere i rekke for 6 + 7. Hver bit viser bærtallet inn og ut.">

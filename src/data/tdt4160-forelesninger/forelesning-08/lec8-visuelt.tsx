@@ -1,7 +1,6 @@
-import { ROLLE_FOR, brikkeStil } from "../shared/farger";
+import { ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
 import { STEG_ROLLE } from "../forelesning-07/lec7-oppsett";
 import { type Celle, type Resultat } from "./lec8-logikk";
-import { rolleStil } from "../shared/farger";
 import { CELLE_NAVN, cellStil } from "./lec8-stil";
 
 // Figurer og tidsdiagram i forelesning 8. Fargene er de samme som i forelesning 7: IF, ID, EX, MEM og WB
@@ -48,45 +47,105 @@ export function Tegnforklaring() {
 }
 
 // Videresending: ALU i EX kan få verdien fra EX/MEM eller MEM/WB i stedet for registerfila.
-// Registrene mellom stegene står på skillelinjene, og forwarding-banene går fra registerutgangen til ALU i EX.
+// Pilene har farge i stil (style), ikke i SVG-attributter, fordi CSS-variabler ikke virker i attributter.
+// Kilden til hver operand står ved pilen, med multiplekserkoden (10 eller 01).
 export function FigurVideresending() {
-  const steg = [
-    { navn: "IF", x: 20 }, { navn: "ID", x: 180 }, { navn: "EX", x: 340 }, { navn: "MEM", x: 500 }, { navn: "WB", x: 660 },
+  const steg: { navn: "IF" | "ID" | "EX" | "MEM" | "WB"; x: number }[] = [
+    { navn: "IF", x: 20 }, { navn: "ID", x: 170 }, { navn: "EX", x: 320 }, { navn: "MEM", x: 470 }, { navn: "WB", x: 620 },
   ];
   const register = [
-    { navn: "IF/ID", x: 160 }, { navn: "ID/EX", x: 320 }, { navn: "EX/MEM", x: 480 }, { navn: "MEM/WB", x: 640 },
+    { navn: "IF/ID", x: 155 }, { navn: "ID/EX", x: 305 }, { navn: "EX/MEM", x: 455 }, { navn: "MEM/WB", x: 605 },
   ];
-  const alu = 370;
+  const aKilde = rolleStil(ROLLE_FOR.kilde);
+  const bKilde = rolleStil(ROLLE_FOR.kilde2);
+  const aluX = 330;
+  const aluW = 100;
   return (
-    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Videresending fra EX/MEM og MEM/WB til ALU-inngangene i EX" className="t4160-f8-svg">
+    <svg viewBox="0 0 800 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Videresending fra EX/MEM og MEM/WB til ALU-inngangene i EX" className="t4160-f8-svg">
       <defs>
         <marker id="f8-pil-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill={`var(--f3-${ROLLE_FOR.kilde}-side)`} />
+          <path d="M0,0 L10,5 L0,10 z" style={{ fill: aKilde.c }} />
         </marker>
         <marker id="f8-pil-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill={`var(--f3-${ROLLE_FOR.kilde2}-side)`} />
+          <path d="M0,0 L10,5 L0,10 z" style={{ fill: bKilde.c }} />
         </marker>
       </defs>
-      {steg.map(s => (
-        <g key={s.navn}>
-          <rect x={s.x} y={50} width={120} height={60} rx={10} style={{ fill: `var(--f3-${STEG_ROLLE[s.navn as "IF"]}-bg)`, stroke: `var(--f3-${STEG_ROLLE[s.navn as "IF"]}-side)` }} strokeWidth={2} />
-          <text x={s.x + 60} y={86} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fill: `var(--f3-${STEG_ROLLE[s.navn as "IF"]}-tekst)`, fontWeight: 700, fontSize: 18 }}>{s.navn}</text>
-        </g>
-      ))}
+      {steg.map(s => {
+        const r = rolleStil(STEG_ROLLE[s.navn]);
+        return (
+          <g key={s.navn}>
+            <rect x={s.x} y={40} width={120} height={60} rx={10} style={{ fill: r.bg, stroke: r.c, strokeWidth: 2 }} />
+            <text x={s.x + 60} y={76} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fill: r.tekst, fontWeight: 800, fontSize: 18 }}>{s.navn}</text>
+          </g>
+        );
+      })}
       {register.map(r => (
         <g key={r.navn}>
-          <rect x={r.x - 6} y={44} width={12} height={72} fill="var(--muted)" opacity={0.7} />
-          <text x={r.x} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12 }}>{r.navn}</text>
+          <rect x={r.x - 4} y={34} width={8} height={74} style={{ fill: "var(--muted)", opacity: 0.6 }} />
+          <text x={r.x} y={26} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fontWeight: 700, fill: "var(--muted)" }}>{r.navn}</text>
         </g>
       ))}
-      <text x={alu} y={112} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 11, fill: "var(--muted)" }}>ALU</text>
 
-      <path d={`M480,116 V200 H${alu - 20} V112`} fill="none" stroke={`var(--f3-${ROLLE_FOR.kilde}-side)`} strokeWidth={3} markerEnd="url(#f8-pil-a)" />
-      <path d={`M640,116 V240 H${alu + 20} V112`} fill="none" stroke={`var(--f3-${ROLLE_FOR.kilde2}-side)`} strokeWidth={3} strokeDasharray="7 5" markerEnd="url(#f8-pil-b)" />
-      <text x={490} y={176} className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: `var(--f3-${ROLLE_FOR.kilde}-side)` }}>10: EX/MEM</text>
-      <text x={650} y={196} className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: `var(--f3-${ROLLE_FOR.kilde2}-side)` }}>01: MEM/WB</text>
+      {/* ALU i EX: to innganger, A øverst til venstre og B til høyre */}
+      <rect x={aluX} y={200} width={aluW} height={62} rx={8} style={{ fill: rolleStil(STEG_ROLLE.EX).bg, stroke: rolleStil(STEG_ROLLE.EX).c, strokeWidth: 2 }} />
+      <text x={aluX + aluW / 2} y={236} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: rolleStil(STEG_ROLLE.EX).tekst }}>ALU</text>
+      <text x={aluX + 22} y={184} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: aKilde.c }}>A</text>
+      <text x={aluX + aluW - 28} y={184} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: bKilde.c }}>B</text>
 
-      <text x={alu} y={262} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: "var(--muted)" }}>Registerfila gir 00 (ingen videresending)</text>
+      {/* EX/MEM går til A (10), MEM/WB går til B (01). Ruter som ikke krysser hverandre. */}
+      <path d={`M455,108 V140 H${aluX + 22} V200`} fill="none" strokeWidth={3} style={{ stroke: aKilde.c }} markerEnd="url(#f8-pil-a)" />
+      <path d={`M605,108 V170 H${aluX + 72} V200`} fill="none" strokeWidth={3} strokeDasharray="7 5" style={{ stroke: bKilde.c }} markerEnd="url(#f8-pil-b)" />
+      <text x={aluX - 8} y={150} textAnchor="end" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: aKilde.c }}>10 · EX/MEM</text>
+      <text x={520} y={162} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: bKilde.c }}>01 · MEM/WB</text>
+
+      <text x={aluX + aluW / 2} y={292} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fill: "var(--muted)" }}>00 = ingen videresending, verdien fra registerfila</text>
+    </svg>
+  );
+}
+
+// Load-use: hvorfor én stans er nødvendig selv med videresending. Verdien fra lw er klar først etter MEM,
+// og ALU i EX trenger den i sykel 4. Tegnet med de samme brikkene som i samlebåndsdiagrammet.
+export function FigurLoadUse() {
+  const kolonne = (c: number) => 200 + (c - 1) * 80;
+  const rader: { navn: string; y: number; celler: { c: number; s: "I" | "D" | "S" | "E" | "M" | "W" }[] }[] = [
+    { navn: "lw x3, 0(x1)", y: 62, celler: [{ c: 1, s: "I" }, { c: 2, s: "D" }, { c: 3, s: "E" }, { c: 4, s: "M" }, { c: 5, s: "W" }] },
+    { navn: "add x4, x3, x2", y: 116, celler: [{ c: 2, s: "I" }, { c: 3, s: "D" }, { c: 4, s: "S" }, { c: 5, s: "E" }, { c: 6, s: "M" }, { c: 7, s: "W" }] },
+  ];
+  const stil = (s: "I" | "D" | "E" | "M" | "W") => rolleStil(STEG_ROLLE[{ I: "IF", D: "ID", E: "EX", M: "MEM", W: "WB" }[s] as "IF"]);
+  return (
+    <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="lw og en avhengig add: verdien er klar etter MEM, så add må stanse én sykel" className="t4160-f8-svg">
+      {[1, 2, 3, 4, 5, 6, 7].map(c => (
+        <text key={c} x={kolonne(c) + 36} y={24} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fontWeight: 700, fill: "var(--muted)" }}>{c}</text>
+      ))}
+      {rader.map(r => (
+        <g key={r.navn}>
+          <text x={12} y={r.y + 22} className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 700, fill: "var(--fg)" }}>{r.navn}</text>
+          {r.celler.map(cel => {
+            const x = kolonne(cel.c) + 6;
+            if (cel.s === "S") {
+              return (
+                <g key={cel.c}>
+                  <rect x={x} y={r.y} width={68} height={40} rx={8} style={{ fill: "transparent", stroke: "var(--muted)", strokeWidth: 2, strokeDasharray: "5 4" }} />
+                  <text x={x + 34} y={r.y + 27} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: "var(--muted)" }}>S</text>
+                </g>
+              );
+            }
+            const st = stil(cel.s);
+            return (
+              <g key={cel.c}>
+                <rect x={x} y={r.y} width={68} height={40} rx={8} style={{ fill: st.bg, stroke: st.c, strokeWidth: 2 }} />
+                <text x={x + 34} y={r.y + 27} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: st.tekst }}>{cel.s}</text>
+              </g>
+            );
+          })}
+        </g>
+      ))}
+      {/* Verdien er først klar i MEM/WB i sykel 5, og da kan den videresendes til ALU i EX */}
+      <line x1={kolonne(4) + 40} y1={104} x2={kolonne(4) + 40} y2={176} style={{ stroke: "var(--muted)", strokeWidth: 1.5, strokeDasharray: "4 3" }} />
+      <line x1={kolonne(5) + 40} y1={104} x2={kolonne(5) + 40} y2={176} style={{ stroke: "var(--muted)", strokeWidth: 1.5, strokeDasharray: "4 3" }} />
+      <text x={kolonne(4) + 40} y={196} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>sykel 4</text>
+      <text x={kolonne(5) + 40} y={196} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>sykel 5</text>
+      <text x={12} y={222} className="t4160-f8-svg-tekst" style={{ fontSize: 14, fill: "var(--fg)" }}>I sykel 4 er lw i MEM, og verdien er ikke klar. Først i sykel 5 er den i MEM/WB, og da kan den videresendes til ALU.</text>
     </svg>
   );
 }

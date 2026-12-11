@@ -41,7 +41,7 @@ test("F10 T6.2: SRAM-figuren viser skrivesignal, OG-port og tristate-utgang (fig
 test("F10 T6.2: DRAM-figuren viser rad- og kolonneadressering med RAS og CAS, og 2048 × 2048 (figur A.9.6)", async () => {
   const kilde = await les("forelesning-10/lec10-minne.tsx");
   const figur = kilde.slice(kilde.indexOf("export function FigurDramBrikke"));
-  for (const ord of ["RAS", "CAS", "11 til 2048", "2048 × 2048", "Multiplekser", "Radlatcher"]) {
+  for (const ord of ["RAS", "CAS", "11 bit gir 2048 rader", "2048 × 2048", "Multiplekser", "Radlatcher"]) {
     assert.ok(figur.includes(ord), `DRAM-figuren mangler ${ord}`);
   }
 });
@@ -84,6 +84,28 @@ test("F1 øvinger: øvingsopplegget følger semesterplanen (én øving i uke 36�
 });
 
 // ---- Forelesning 2 ----
+
+test("F1 visuell: eksamensoppgaven er et sammenleggbart kort, lukket som standard, uten egen skjul-knapp", async () => {
+  const kort = await les("shared/oppgavekort.tsx");
+  const lec1 = await les("forelesning-01/lec1.tsx");
+  assert.ok(kort.includes("<details"), "oppgavekortet må være sammenleggbart");
+  assert.ok(!kort.includes("Skjul løsning") && !kort.includes("Vis løsning"), "oppgavekortet har ikke lenger egen skjul-knapp");
+  assert.ok(lec1.includes("<Oppgavekort"), "F1 bruker oppgavekortet");
+  assert.ok(!lec1.includes("<Eksamenskort"), "F1 bruker ikke lenger det gamle eksamenskortet");
+});
+
+test("F1 visuell: «varme» står ved pilen med start-forankring, og den gamle sentrerte etiketten er borte", async () => {
+  const figurer = await les("forelesning-01/lec1-figurer.tsx");
+  assert.ok(figurer.includes('tekst="varme" tx={336} ty={182} anchor="start"'), "etiketten for varme er ikke plassert ved siden av pilen");
+  assert.ok(!figurer.includes('label="varme ut"'), "den gamle etiketten sentrert over pilen er fjernet");
+});
+
+test("F1 visuell: den pedagogiske standarden beskriver oppgavekortet, ikke åpen-som-standard-regelen", async () => {
+  const doc = await readFile(new URL("../../../docs/tdt4160-pedagogisk-standard.md", base), "utf8");
+  assert.ok(doc.includes("Oppgavekort"), "standarden mangler oppgavekortet");
+  assert.ok(doc.includes("lukket som standard"), "standarden sier ikke at oppgaver er lukket som standard");
+  assert.ok(doc.includes("Regelen om at eksamensløsninger skal være åpne som standard er erstattet"), "den gamle regelen er ikke markert som erstattet");
+});
 
 test("F2 T1.3: dynamisk effekt er P ∝ ½·C·V²·f, slik lysark 17 viser", async () => {
   const kilde = await les("forelesning-02/lec2.tsx");

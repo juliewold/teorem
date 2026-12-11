@@ -1,18 +1,16 @@
 import { useMemo, useState } from "react";
 import {
-  EKS_22D, EKS_22D_SEKV, EKS_8BYTE, EKS_8BYTE_SEKV, amat, beregn, cpi, matrisemultiplikasjon, matrisesnutt, simuler, splitt, tomCache, type Resultat,
+  EKS_22D, EKS_22D_SEKV, EKS_8BYTE, EKS_8BYTE_SEKV, amat, beregn, cpi, matrisemultiplikasjon, matrisesnutt, simuler, splitt,
   type Format, type Tilgang, utforelsestid,
 } from "./lec10-logikk";
-import { FigurAdresse, FigurAmatBidrag, FigurMatrise, Linjebrett } from "./lec10-visuelt";
-import { DEL_ROLLE, HENDELSE_ROLLE } from "./lec10-farger";
-import { rolleStil } from "../shared/farger";
+import { Brikke, Formel, FigurAdresse, FigurAmatBidrag, FigurMatrise, Hurtigbufferbilde, Utfall } from "./lec10-visuelt";
 
 const nb = (n: number, d = 2) => (Number.isInteger(n) ? n.toString() : n.toFixed(d)).replace(".", ",");
 // Kort desimalform uten etterfølgende nuller, med nok siffer til at regnestykkene går opp.
 const kort = (n: number, d = 4) => Number(n.toFixed(d)).toString().replace(".", ",");
 const K = (n: number) => (n >= 1024 * 1024 ? `${n / (1024 * 1024)} MiB` : n >= 1024 ? `${n / 1024} KiB` : `${n} byte`);
 
-// Felles stegkontroll: forrige, neste og tilbake til start. Tidligere steg blir stående på skjermen.
+// Felles stegkontroll: tilbake til start, forrige, neste. Knappene står over innholdet, så de flytter seg ikke.
 function Stegkontroll({ total, steg, sett, etikett = "steg" }: { total: number; steg: number; sett: (n: number) => void; etikett?: string }) {
   return (
     <div className="t4160-f10-steg" role="group" aria-label="Styr simuleringen">
@@ -20,26 +18,6 @@ function Stegkontroll({ total, steg, sett, etikett = "steg" }: { total: number; 
       <button type="button" className="t4160-knapp" onClick={() => sett(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige {etikett}</button>
       <span className="t4160-f10-teller" aria-live="polite">{steg} av {total}</span>
       <button type="button" className="t4160-knapp" onClick={() => sett(Math.min(total, steg + 1))} disabled={steg >= total}>Neste {etikett}</button>
-    </div>
-  );
-}
-
-// Hurtigbufferen før og etter den valgte tilgangen. Gyldig-bit, dirty-bit og tag vises for hver linje.
-function FoerEtter({ f, r, n }: { f: Format; r: Resultat; n: number }) {
-  const tagBit = beregn(f).tagBit;
-  const aktiv = n > 0 ? r.steg[n - 1] : null;
-  if (!aktiv) return <Linjebrett linjer={tomCache(f)} tagBit={tagBit} />;
-  const fore = n > 1 ? r.steg[n - 2].linjer : tomCache(f);
-  return (
-    <div className="t4160-f10-foer-etter">
-      <div>
-        <h4>Før tilgangen</h4>
-        <Linjebrett linjer={fore} tagBit={tagBit} aktivSett={aktiv.indeks} aktivVei={aktiv.veiValgt ?? null} hendelse={null} />
-      </div>
-      <div>
-        <h4>Etter tilgangen</h4>
-        <Linjebrett linjer={aktiv.linjer} tagBit={tagBit} aktivSett={aktiv.indeks} aktivVei={aktiv.veiValgt ?? null} hendelse={aktiv.treff ? "treff" : aktiv.innlastet ? "innlasting" : "bom"} />
-      </div>
     </div>
   );
 }
@@ -127,6 +105,9 @@ export function SimAdresse() {
       {ok && sp && (
         <>
           <FigurAdresse f={f} adr={adr} />
+          <Formel>
+            <Brikke f="offset">offset</Brikke> = log₂(blokkstørrelse) · <Brikke f="indeks">indeks</Brikke> = log₂(antall sett) · <Brikke f="tag">tag</Brikke> = adressebit − indeks − offset
+          </Formel>
           <div className="t4160-f10-mellom">
             <h4>Mellomregninger</h4>
             <ol>
@@ -139,7 +120,6 @@ export function SimAdresse() {
           </div>
           <div className="t4160-f10-mellom">
             <h4>Adressen {adr}</h4>
-            <p>Desimal {adr} · heksadesimal {`0x${adr.toString(16).toUpperCase()}`} · binær {sp.adr.toString(2).padStart(adressebit, "0")}</p>
             <p>
               Adressen ligger i blokk <strong>{sp.blokkNr}</strong>, som hører til sett <strong>{sp.indeks}</strong> (
               {sp.blokkNr} mod {nb(b.sett, 0)} = {sp.indeks}). Byten er posisjon <strong>{sp.offset}</strong> i blokka.
@@ -164,8 +144,8 @@ export function SimAdresse() {
 type SekvensValg = "forelesning" | "d22" | "egen";
 
 const SEKV_VALG = {
-  forelesning: { navn: "Forelesningens eksempel: 24, 12, 8", tekst: "24, 12, 8", f: EKS_8BYTE },
-  d22: { navn: "22D oppgave 8: fire adresser i 16 bit", tekst: "0x2DB3, 0x06FC, 0x2DB8, 0xAAAB", f: EKS_22D },
+  forelesning: { navn: "Forelesningens eksempel: 24, 12, 8", f: EKS_8BYTE },
+  d22: { navn: "22D oppgave 8: fire adresser i 16 bit", f: EKS_22D },
 } as const;
 
 export function SimDirekte() {
@@ -196,21 +176,19 @@ export function SimDirekte() {
       </label>
       <p className="t4160-merk">Cachen har {f.kapasitet / f.blokk} linjer på {f.blokk} byte. Hver adresse deles i tag, indeks og offset.</p>
       <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
+      {aktiv && <FigurAdresse f={f} adr={aktiv.adr} />}
+      {aktiv && <Utregning f={f} adr={aktiv.adr} />}
+      <Hurtigbufferbilde f={f} r={r} n={n} />
       {aktiv && (
-        <>
-          <FigurAdresse f={f} adr={aktiv.adr} />
-          <Utregning f={f} adr={aktiv.adr} />
-          <FoerEtter f={f} r={r} n={n} />
-          <p className="t4160-f10-forklaring">
-            Tilgang {aktiv.nr}: adresse {aktiv.adr}. Indeks {aktiv.indeks} peker på linje {aktiv.indeks}.
-            {aktiv.treff
-              ? " Gyldig-bit er 1 og taggen er lik: treff."
-              : aktiv.utkastet
-                ? " Gyldig-bit er 1, men taggen er en annen: bom. Blokka som lå der, kastes ut."
-                : " Linja er tom: bom, og blokka hentes inn fra minnet."}
-            {aktiv.innlastet && " Hele blokka hentes inn, så neste adresse i samme blokk treffer."}
-          </p>
-        </>
+        <p className="t4160-f10-forklaring">
+          <Utfall treff={aktiv.treff} /> Tilgang {aktiv.nr}: adresse {aktiv.adr}. Indeks {aktiv.indeks} peker på sett {aktiv.indeks}.
+          {aktiv.treff
+            ? " Gyldig-bit er 1 og taggen er lik."
+            : aktiv.utkastet
+              ? " Gyldig-bit er 1, men taggen er en annen. Blokka som lå der, kastes ut."
+              : " Linja er tom, så blokka hentes inn fra minnet."}
+          {aktiv.innlastet && " Hele blokka hentes inn, så neste adresse i samme blokk treffer."}
+        </p>
       )}
       <div className="t4160-f10-mellom">
         <p>Treff: <strong>{r.treff}</strong> · Bom: <strong>{r.bom}</strong> · Treffrate: <strong>{nb(r.treffrate * 100, 1)} %</strong> · Bomrate: <strong>{nb(r.bomrate * 100, 1)} %</strong></p>
@@ -226,32 +204,29 @@ export function SimAssosiativ() {
   const blokk = 16;
   const sekv: Tilgang[] = [0, 64, 0, 128, 64, 0, 192, 64].map(adr => ({ adr, type: "L" as const }));
   const [steg, setSteg] = useState(0);
+  // Med fire blokker er fire-veis og fullt assosiativ samme organisasjon, så den viser vi bare én gang.
   const orgs = [
     { navn: "Direktetilordnet", veier: 1 },
     { navn: "2-veis settassosiativ", veier: 2 },
-    { navn: "4-veis settassosiativ", veier: 4 },
-    { navn: "Fullt assosiativ", veier: 4 },
+    { navn: "Fullt assosiativ (ett sett, 4 veier)", veier: cap / blokk },
   ];
   const kjorte = orgs.map(o => {
     const f: Format = { adressebit: 16, kapasitet: cap, blokk, veier: o.veier };
-    const fullt = o.navn.startsWith("Fullt");
-    const f2: Format = fullt ? { ...f, veier: cap / blokk } : f;
-    return { o, f: f2, r: simuler(f2, sekv) };
+    return { o, f, r: simuler(f, sekv) };
   });
   const n = Math.min(steg, sekv.length);
   return (
     <div className="t4160-f10-sim">
       <p className="t4160-merk">Alle fire organisasjonene har {cap} byte og blokker på {blokk} byte. Adressene er {sekv.map(s => s.adr).join(", ")}.</p>
       <Stegkontroll total={sekv.length} steg={n} sett={setSteg} etikett="tilgang" />
-      <div className="t4160-f10-fire">
+      <div className="t4160-f10-stabel">
         {kjorte.map(({ o, f, r }) => {
           const s = n > 0 ? r.steg[n - 1] : null;
           return (
             <div key={o.navn} className="t4160-f10-kort">
-              <h4>{o.navn}</h4>
-              <p>Sett: {beregn(f).sett}, veier: {f.veier}</p>
-              <FoerEtter f={f} r={r} n={n} />
-              <p>{s ? (s.treff ? "Treff" : "Bom") : "Ikke startet"} · bom totalt: {r.steg.slice(0, n).filter(x => !x.treff).length}</p>
+              <h4>{o.navn} <span className="t4160-f10-teller">· {beregn(f).sett} sett, {f.veier} {f.veier === 1 ? "vei" : "veier"}</span></h4>
+              <Hurtigbufferbilde f={f} r={r} n={n} visMinne={false} />
+              <p>{s ? <><Utfall treff={s.treff} /> </> : "Ikke startet. "}Bom til nå: <strong>{r.steg.slice(0, n).filter(x => !x.treff).length}</strong></p>
             </div>
           );
         })}
@@ -296,23 +271,18 @@ export function SimLRU() {
       </div>
       <p className="t4160-merk">Med 64 byte og 16 byte per blokk er det 4 blokker. To-veis gir 2 sett, og fire-veis gir ett sett.</p>
       <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
+      <Hurtigbufferbilde f={f} r={r} n={n} />
       {aktiv && (
-        <>
-          <FoerEtter f={f} r={r} n={n} />
-          <div className="t4160-f10-mellom">
-            <h4>Bruksrekkefølge i sett {aktiv.indeks}</h4>
-            <p>
-              Minst nylig brukt står først: {aktiv.rekkefolge[aktiv.indeks].map(v => `vei ${v}`).join(" → ")}.
-            </p>
-            <p>
-              {aktiv.treff
-                ? `Treff i vei ${aktiv.veiValgt}. Den veien blir mest nylig brukt.`
-                : aktiv.utkastet
-                  ? `Bom. Settet er fullt, så vei ${aktiv.veiValgt} blir erstattet (blokk ${aktiv.utkastet.blokkNr}).`
-                  : `Bom. Det finnes en ledig vei, og blokka legges i vei ${aktiv.veiValgt}.`}
-            </p>
-          </div>
-        </>
+        <div className="t4160-f10-mellom">
+          <p>
+            <Utfall treff={aktiv.treff} /> {aktiv.treff
+              ? `Treff i vei ${aktiv.veiValgt}. Den veien er nå den nyeste i settet.`
+              : aktiv.utkastet
+                ? `Settet er fullt, så vei ${aktiv.veiValgt} blir erstattet (blokk ${aktiv.utkastet.blokkNr}).`
+                : `Det finnes en ledig vei, og blokka legges i vei ${aktiv.veiValgt}.`}
+          </p>
+          <p>LRU-kolonnen viser rekkefølgen i settet. «Ut først» er den veien som blir erstattet ved neste bom når settet er fullt.</p>
+        </div>
       )}
       <div className="t4160-f10-mellom">
         <p>Treff: <strong>{r.treff}</strong> · Bom: <strong>{r.bom}</strong> · Konfliktbom: <strong>{r.konflikt}</strong></p>
@@ -339,7 +309,6 @@ export function SimSkriving() {
   const r = useMemo(() => simuler(f, seq, { skriving: politikk, allokering }), [f, seq, politikk, allokering]);
   const n = Math.min(steg, r.steg.length);
   const aktiv = n > 0 ? r.steg[n - 1] : null;
-  const minneOppdatert = r.steg.slice(0, n).filter(s => s.skrevetTilMinne).map(s => s.adr);
   return (
     <div className="t4160-f10-sim">
       <div className="t4160-f10-kontroller">
@@ -360,41 +329,19 @@ export function SimSkriving() {
         </label>
       </div>
       <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="operasjon" />
-      <FigurSkrivingKort politikk={politikk} />
+      <Hurtigbufferbilde f={f} r={r} n={n} />
       {aktiv && (
-        <>
-          <FoerEtter f={f} r={r} n={n} />
-          <p className="t4160-f10-forklaring">
-            Operasjon {aktiv.nr}: {aktiv.type === "S" ? "skriving" : "lesing"} til adresse {aktiv.adr}.
-            {aktiv.treff ? " Treff." : " Bom."}
-            {aktiv.type === "S" && politikk === "tilbake" && " Dirty-bit settes i cachen, og minnet er ikke oppdatert ennå."}
-            {aktiv.type === "S" && politikk === "gjennom" && " Skrivingen går også til minnet med en gang."}
-            {aktiv.skrevetTilMinne && aktiv.utkastet?.dirty && " Den utkastede blokka er dirty, så den skrives til minnet først."}
-            {aktiv.type === "S" && allokering === "ingen" && !aktiv.treff && " Ingen allokering: blokka legges ikke i cachen."}
-          </p>
-        </>
+        <p className="t4160-f10-forklaring">
+          <Utfall treff={aktiv.treff} /> Operasjon {aktiv.nr}: {aktiv.type === "S" ? "skriving" : "lesing"} til adresse {aktiv.adr}.
+          {aktiv.type === "S" && politikk === "tilbake" && " Dirty-bit settes i cachen, og minnet er ikke oppdatert ennå."}
+          {aktiv.type === "S" && politikk === "gjennom" && " Skrivingen går også til minnet med en gang."}
+          {aktiv.skrevetTilMinne && aktiv.utkastet?.dirty && " Den utkastede blokka er dirty, så den skrives til minnet først."}
+          {aktiv.type === "S" && allokering === "ingen" && !aktiv.treff && " Ingen allokering: blokka legges ikke i cachen."}
+        </p>
       )}
       <div className="t4160-f10-mellom">
-        <p>Adresser som er skrevet til hovedminnet så langt: {minneOppdatert.length ? minneOppdatert.join(", ") : "ingen"}.</p>
         <p>Skrivinger til minnet totalt: <strong>{r.minneSkriv}</strong></p>
       </div>
-    </div>
-  );
-}
-
-function FigurSkrivingKort({ politikk }: { politikk: "tilbake" | "gjennom" }) {
-  return (
-    <div className="t4160-f10-figur">
-      <div className="t4160-f10-figur-boks">
-        <svg viewBox="0 0 640 110" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={politikk === "gjennom" ? "Write-through: hver skriving går til cache og minne" : "Write-back: skriving til cache, minnet oppdateres ved utkasting"}>
-        <rect x={10} y={20} width={150} height={60} rx={10} fill={rolleStil(DEL_ROLLE.tag).bg} stroke={rolleStil(DEL_ROLLE.tag).c} strokeWidth={2} />
-        <text x={85} y={48} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 14, fontWeight: 700 }}>Cache</text>
-        <text x={85} y={66} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 12 }}>dirty-bit: {politikk === "tilbake" ? "brukes" : "brukes ikke"}</text>
-        <rect x={480} y={20} width={150} height={60} rx={10} fill={HENDELSE_ROLLE.dirty ? rolleStil(HENDELSE_ROLLE.dirty).bg : "var(--surface)"} stroke={rolleStil(HENDELSE_ROLLE.dirty).c} strokeWidth={2} />
-        <text x={555} y={48} textAnchor="middle" style={{ fill: rolleStil(HENDELSE_ROLLE.dirty).tekst, fontSize: 14, fontWeight: 700 }}>Hovedminne</text>
-        <text x={555} y={66} textAnchor="middle" style={{ fill: rolleStil(HENDELSE_ROLLE.dirty).tekst, fontSize: 12 }}>{politikk === "gjennom" ? "oppdateres med en gang" : "oppdateres ved utkasting"}</text>
-        <path d={politikk === "gjennom" ? "M160,50 H480" : "M160,50 H480"} stroke="var(--muted)" strokeWidth={politikk === "gjennom" ? 3 : 1.5} strokeDasharray={politikk === "gjennom" ? undefined : "6 5"} fill="none" />
-      </svg></div>
     </div>
   );
 }
@@ -429,11 +376,11 @@ export function SimMisses() {
         ))}
       </div>
       <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
+      <Hurtigbufferbilde f={cfg.f} r={r} n={n} />
       {aktiv && (
-        <>
-          <FoerEtter f={cfg.f} r={r} n={n} />
-          <p className="t4160-f10-forklaring">Tilgang {aktiv.nr}: adresse {aktiv.adr} → <strong>{klasseNavn[aktiv.klasse ?? "treff"]}</strong>. {klasseForklaring[aktiv.klasse ?? "treff"]}</p>
-        </>
+        <p className="t4160-f10-forklaring">
+          Tilgang {aktiv.nr}: adresse {aktiv.adr} → <strong>{klasseNavn[aktiv.klasse ?? "treff"]}</strong>. {klasseForklaring[aktiv.klasse ?? "treff"]}
+        </p>
       )}
       <div className="t4160-f10-mellom">
         <p>Kompulsoriske: <strong>{r.tvungne}</strong> · Kapasitet: <strong>{r.kapasitet}</strong> · Konflikt: <strong>{r.konflikt}</strong></p>
@@ -475,6 +422,9 @@ export function SimYtelse() {
         <label>Klokkeperiode (ns)<input type="number" step={0.1} min={0.1} value={periode} onChange={e => setPeriode(Number(e.target.value))} /></label>
         <label>Antall instruksjoner<input type="number" min={1} value={instr} onChange={e => setInstr(Number(e.target.value))} /></label>
       </div>
+      <Formel>
+        AMAT = <Brikke f="tid">trefftid L1</Brikke> + <Brikke f="bom">bomrate L1</Brikke> × (<Brikke f="tid">trefftid L2</Brikke> + <Brikke f="bom">bomrate L2</Brikke> × <Brikke f="straff">minnetid</Brikke>)
+      </Formel>
       <FigurAmatBidrag trinn={a.trinn} total={a.total} />
       <div className="t4160-f10-mellom">
         <h4>Mellomregninger</h4>
@@ -489,7 +439,7 @@ export function SimYtelse() {
           <li>Utførelsestid = {instr} × {kort(c)} × {kort(periode, 1)} ns = <strong>{kort(tid, 2)} ns</strong>.</li>
         </ol>
         <p>
-          Lokal bomrate for L2 gjelder bare forespørslene som når L2. Global bomrate er produktet av de to lokale. Global bomrate er {nb(global * 100, 2)} %.
+          Lokal bomrate for L2 gjelder bare forespørslene som når L2. Global bomrate er produktet av de to lokale: {nb(global * 100, 2)} %.
         </p>
       </div>
     </div>
@@ -519,12 +469,12 @@ export function SimLokalitet() {
           </button>
         ))}
       </div>
-      <p className="t4160-merk">{cfg.navn}. Cachen har 16 floats i 4 linjer på 4 floats, og alle linjene er i ett sett med LRU.</p>
+      <p className="t4160-merk">{cfg.navn}. Adressene er elementnummer i matrisen. Cachen har 4 blokker på 4 elementer, og alle blokkene er i ett sett med LRU.</p>
       <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
       {valg.startsWith("snutt") && <FigurMatrise seq={cfg.seq.slice(0, n)} rader={4} />}
       {aktiv && (
         <p className="t4160-f10-forklaring">
-          Tilgang {aktiv.nr} til adresse {aktiv.adr}: {aktiv.treff ? "treff" : "bom"}.
+          Tilgang {aktiv.nr} til adresse {aktiv.adr}: <Utfall treff={aktiv.treff} />
         </p>
       )}
       <div className="t4160-f10-mellom">
@@ -533,4 +483,3 @@ export function SimLokalitet() {
     </div>
   );
 }
-

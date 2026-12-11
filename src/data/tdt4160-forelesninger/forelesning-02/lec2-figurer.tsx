@@ -524,30 +524,26 @@ export function FigurPlassverdi() {
 }
 
 // To's komplement for −5 i 8 bit: start med 5, inverter alle bit, og legg til 1.
-export function FigurTwosComplementSteg() {
-  const start = rollefarge(ROLLE_FOR.verdi);
-  const inv = rollefarge(ROLLE_FOR.valg);
-  const mal = rollefarge(ROLLE_FOR.mål);
-  const boks = [
-    { tittel: "5", sub: "0000 0101", f: start },
-    { tittel: "inverter", sub: "1111 1010", f: inv },
-    { tittel: "+ 1", sub: "1111 1011 = −5", f: mal },
-  ];
+// To's komplement av 5 i 8 bit, steg for steg. Hvert trinn viser bitmønsteret etter trinnet, og steget styres av forelesningens knapper.
+const TWOS_TRINN_BITS = ["00000101", "11111010", "11111011"];
+const TWOS_TRINN_TITTEL = ["Start: 5 med 8 bit", "Inverter alle bit", "Legg til 1, som gir −5"];
+export function FigurTwosTrinn({ steg }: { steg: number }) {
+  const bits = TWOS_TRINN_BITS[steg];
+  const tittel = TWOS_TRINN_TITTEL[steg];
   return (
-    <Figure label="To's komplement av 5 i 8 bit: 0000 0101 inverteres til 1111 1010, og når 1 legges til, blir det 1111 1011, altså −5." width={640} height={200}>
-      {boks.map((b, i) => {
-        const x = 20 + i * 210;
+    <Figure label={`To's komplement av 5 i 8 bit, trinn ${steg + 1} av 3: ${tittel}. Bitmønsteret er ${bits.replace(/(.{4})(?=.)/g, "$1 ")}.`} width={640} height={130}>
+      <Tx x={20} y={28} bold size={15}>{tittel}</Tx>
+      {bits.split("").map((bit, i) => {
+        const f = i === 0 ? rollefarge(ROLLE_FOR.valg) : bitFarge(Number(bit));
+        const x = 90 + i * 62;
         return (
-          <g key={b.tittel}>
-            <rect x={x} y={56} width={170} height={60} rx={10} fill={b.f.bg} stroke={b.f.c} strokeWidth={1.5} />
-            <Tx x={x + 85} y={80} fill={b.f.tekst} anchor="middle" bold size={14}>{b.tittel}</Tx>
-            <Tx x={x + 85} y={102} fill={b.f.tekst} anchor="middle" mono size={13}>{b.sub}</Tx>
-            {i < 2 && <Tx x={x + 185} y={90} anchor="middle" size={20} fill={MUTED}>→</Tx>}
+          <g key={i}>
+            <rect x={x} y={44} width={54} height={50} rx={6} fill={f.bg} stroke={f.c} strokeWidth={1.6} />
+            <Tx x={x + 27} y={76} anchor="middle" bold size={20} fill={f.tekst} mono>{bit}</Tx>
           </g>
         );
       })}
-      <Tx x={20} y={148} size={13}>Regel: −x i to's komplement er inverter(x) + 1. Fortegnsbiten blir 1 for negative tall.</Tx>
-      <Tx x={20} y={176} fill={MUTED} size={12}>Med 8 bit kan du representere tallene fra −128 til 127.</Tx>
+      <Tx x={20} y={118} size={12} fill={MUTED}>Fortegnsbiten er oransje. Den har vekt −128 i 8 bit.</Tx>
     </Figure>
   );
 }
@@ -648,7 +644,7 @@ export function FigurAmdahlTak() {
     <Figure label="Speedup med 90 % forbedret: 1,82 for s = 2, 3,08 for s = 4, 5,26 for s = 10 og 9,17 for s = 100. Taket er 10." width={640} height={250}>
       <line x1={40} y1={basis} x2={600} y2={basis} stroke={MUTED} strokeWidth={1.4} />
       <line x1={40} y1={basis - 10 * skala} x2={600} y2={basis - 10 * skala} stroke={MUTED} strokeDasharray="5 4" />
-      <text x={600} y={basis - 10 * skala - 6} textAnchor="end" style={{ fill: INK }} fontSize={12} fontWeight={650}>Tak: 1 / (1 − f) = 10</text>
+      <text x={44} y={basis - 10 * skala - 6} textAnchor="start" style={{ fill: INK }} fontSize={12} fontWeight={650}>Tak: 1 / (1 − f) = 10</text>
       {AMDAHL_TAK_DATA.map((d, i) => {
         const x = 90 + i * 130;
         const h = d.verdi * skala;

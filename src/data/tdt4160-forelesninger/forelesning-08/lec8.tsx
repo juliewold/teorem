@@ -5,7 +5,7 @@ import {
   EksamenK22Tilpasset, EksamenK25Videresending, EksamenK25Verdier, EksamenK26Liste, EksamenK26Lokke, EksamenK26Optimalisering,
 } from "./lec8-eksamen";
 import { FigurStrukturfare, FigurUnntakAvbrudd } from "./lec8-interaktiv";
-import { FigurAvbrudd, FigurVideresending } from "./lec8-visuelt";
+import { FigurAvbrudd, FigurLoadUse, FigurVideresending } from "./lec8-visuelt";
 import { SimDatafarer, SimKontrollfare, SimLoadUse, SimMetoder, SimPrediksjon, SimVideresending } from "./lec8-sim";
 
 // Forelesning 8: datafarer, kontrollfarer, strukturfarer og avbrudd på samlebåndet. Simuleringene og eksamenskortene
@@ -145,7 +145,9 @@ export function Tema84() {
       </Mal>
 
       <h3>1. Hvorfor én stans?</h3>
-      <p>Instruksjonen etter lw kan ikke få verdien før lw har lest minnet i MEM. ALU i EX trenger verdien da, og den er ikke klar. Med én instruksjon mellom er det nok tid.</p>
+      <Figur tekst="Den avhengige add må være i EX i sykel 4, men verdien fra lw er bare klar i sykel 5. Derfor blir det én stans, også med videresending.">
+        <FigurLoadUse />
+      </Figur>
 
       <h3>2. Stans og boble i datastien</h3>
       <p>Velg programmet og bla sykel for sykel. Når konsumenten står i ID, og lw står i EX eller MEM, oppdager hazard detection-enheten avhengigheten.</p>

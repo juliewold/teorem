@@ -142,7 +142,7 @@ const MASKINER: Array<{ navn: string; egenskap: string }> = [
 export function FigurMaskintyper() {
   const effekt = stil(ROLLE_FOR.valg);
   return (
-    <Svg id="l1-maskin" label="Sju datamaskintyper fra ultralav effekt til datasenter. Effektforbruket øker fra venstre mot høyre." w={640} h={150} bred>
+    <Svg id="l1-maskin" label="Sju datamaskintyper fra ultralav effekt til datasenter. Effektforbruket øker fra venstre mot høyre." w={640} h={150}>
       {MASKINER.map((m, i) => {
         const x = 30 + i * 86;
         return (

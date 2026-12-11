@@ -26,7 +26,7 @@ const DELER: { tekst: string; rolle?: string }[] = [
 ];
 const LINJE = DELER.map(d => d.tekst).join("");
 // Operasjonen er en sirkel i midten. Pilene går til kanten, ikke inn i sirkelen.
-const CX = 504;
+const CX = 530;
 const CY = 112;
 const R = 34;
 
@@ -63,7 +63,7 @@ export function AddLab() {
       <p className="t4160-lab-tekst">{TEKST[steg]}</p>
 
       <div className="t4160-lab-figur">
-        <svg viewBox="0 0 760 220" className="t4160-add-fig" role="img" aria-label={`Figur: ${LINJE}. t1 = ${t1}, t2 = ${t2}, t3 = ${resultat ? sum : "ukjent"}`}>
+        <svg viewBox="0 0 770 220" className="t4160-add-fig" role="img" aria-label={`Figur: ${LINJE}. t1 = ${t1}, t2 = ${t2}, t3 = ${resultat ? sum : "ukjent"}`}>
           <defs>
             {(["rs1", "rs2", "rd"] as const).map(r => (
               <marker key={r} id={`add-pil-${r}`} viewBox="0 0 10 10" refX={9} refY={5} markerWidth={7} markerHeight={7} orient="auto-start-reverse">
@@ -88,8 +88,8 @@ export function AddLab() {
           {/* Piler fra kildene inn i operasjonen */}
           {pilerSynlige && (
             <g>
-              <path d={`M 450 72 C 470 72, 468 88, 480 88`} fill="none" style={{ stroke: rolleStil("rs1").side }} strokeWidth={2.5} markerEnd="url(#add-pil-rs1)" />
-              <path d={`M 450 182 C 470 182, 468 136, 480 136`} fill="none" style={{ stroke: rolleStil("rs2").side }} strokeWidth={2.5} markerEnd="url(#add-pil-rs2)" />
+              <path d={`M 450 72 C 480 72, 485 92, 497 96`} fill="none" style={{ stroke: rolleStil("rs1").side }} strokeWidth={2.5} markerEnd="url(#add-pil-rs1)" />
+              <path d={`M 450 182 C 480 182, 485 132, 497 128`} fill="none" style={{ stroke: rolleStil("rs2").side }} strokeWidth={2.5} markerEnd="url(#add-pil-rs2)" />
             </g>
           )}
 
@@ -97,18 +97,18 @@ export function AddLab() {
           <circle cx={CX} cy={CY} r={R} style={{ fill: rolleStil("opcode").bg, stroke: rolleStil("opcode").c, strokeWidth: sumSynlig ? 3 : 2 }} />
           <text x={CX} y={CY + 10} textAnchor="middle" style={{ fill: rolleStil("opcode").tekst, fontSize: 30, fontWeight: 800 }}>+</text>
           {sumSynlig && (
-            <text x={CX} y={CY + R + 26} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+            <text x={CX} y={CY - R - 14} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
               {`${t1} + ${t2} = ${sum}`}
             </text>
           )}
 
           {/* Pil fra operasjonen til målet */}
           {resultat && (
-            <path d={`M ${CX + R} ${CY} C 555 ${CY}, 560 128, 590 128`} fill="none" style={{ stroke: rolleStil("rd").side }} strokeWidth={2.5} markerEnd="url(#add-pil-rd)" />
+            <path d={`M ${CX + R} ${CY} C 575 ${CY}, 580 128, 606 128`} fill="none" style={{ stroke: rolleStil("rd").side }} strokeWidth={2.5} markerEnd="url(#add-pil-rd)" />
           )}
 
           {/* Målregisteret */}
-          <Kort x={590} y={96} rolle="rd" navn="t3 · mål" verdi={resultat ? String(sum) : "?"} vis={resultat} />
+          <Kort x={610} y={96} rolle="rd" navn="t3 · mål" verdi={resultat ? String(sum) : "?"} vis={resultat} />
         </svg>
       </div>
 

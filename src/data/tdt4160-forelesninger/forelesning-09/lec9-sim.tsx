@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { FIRE_EKSEMPEL, REN_EKSEMPEL, SPEK_KORREKT, SPEK_SPOR, SUPER_EKSEMPEL, UNNTAK_EKSEMPEL, kjorUtforelse, lokkeSpor, omdop, speedup, statiskeAvh, tilstandVed, type Instr, type Resultat, type Tilstand, registerEtter } from "./lec9-logikk";
 import { tilstandTekst } from "./lec9-stil";
-import { AvhengighetsListe, KodeTekst, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
+import { AvhengighetsListe, FigurAvhengigheter, KodeTekst, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
 
 // Simuleringene i forelesning 9. Alt regnes ut av lec9-logikk.ts, og samme kjøring gir samme tall i tidslinjen,
-// i oppsummeringen og i eksamenskortene. Man kan gå én syklus frem og tilbake for å se hva som skjer.
+// i oppsummeringen og i eksamenskortene. Knappene for syklus ligger over tidslinjen, slik at de ikke flytter seg.
 
 // Knapper og glidebryter for klokkesyklus. `t` er den aktive syklusen (1-basert).
 function Stegkontroll({ t, maks, sett }: { t: number; maks: number; sett: (n: number) => void }) {
@@ -24,7 +24,6 @@ function Stegkontroll({ t, maks, sett }: { t: number; maks: number; sett: (n: nu
 // Hvorfor en instruksjon er i den tilstanden den er i, med tall fra kjøringen.
 function forklaring(r: Resultat, k: number, t: number): string {
   const s: Tilstand = tilstandVed(r, k, t);
-  const j = r.instr[k];
   if (s === "") return "";
   if (s === "I") return "Hentes i denne syklusen.";
   if (s === "D") return "Sendes videre (dispatch) til ROB og issue buffer, slik at den får en plass i rekkefølgen.";
@@ -38,7 +37,7 @@ function forklaring(r: Resultat, k: number, t: number): string {
   if (s === "C") return "Fullført og skrevet. Den eldste i ROB fullføres først.";
   if (s === "U") return "Gir et unntak. Denne instruksjonen fullføres ikke, og alt etter den tømmes.";
   if (s === "X") return "Forkastet. Den var på feil sti eller etter et unntak.";
-  return tilstandTekst(s) + ` (${j.id})`;
+  return tilstandTekst(s);
 }
 
 // Produsentene som denne instruksjonen venter på i syklus t: de som ikke er ferdige ennå.
@@ -73,17 +72,6 @@ function NaaListe({ r, t }: { r: Resultat; t: number }) {
   );
 }
 
-function Oppsummering({ r, navn }: { r: Resultat; navn: string }) {
-  return (
-    <dl className="t4160-f9-oppsummering" aria-label={`Oppsummering for ${navn}`}>
-      <div><dt>Sykler</dt><dd>{r.sykler}</dd></div>
-      <div><dt>Fullførte instruksjoner</dt><dd>{r.fullfort_antall}</dd></div>
-      <div><dt>IPC</dt><dd>{r.ipc.toFixed(2).replace(".", ",")}</dd></div>
-      <div><dt>CPI</dt><dd>{r.cpi.toFixed(2).replace(".", ",")}</dd></div>
-    </dl>
-  );
-}
-
 // Registerverdiene som er committet etter syklus t. Startverdiene er 0, og bare committede instruksjoner teller.
 function Registerverdier({ r, t }: { r: Resultat; t: number }) {
   const v = registerEtter(r, undefined, t);
@@ -98,39 +86,45 @@ function Registerverdier({ r, t }: { r: Resultat; t: number }) {
   );
 }
 
-// ---- 1. Superskalar: samme program med én og to instruksjoner per syklus ----
+function desimal(n: number): string {
+  return n.toFixed(2).replace(".", ",");
+}
+
+// ---- 1. Superskalar: samme program med én og to instruksjoner per syklus, side om side ----
+
+const SKALAR = kjorUtforelse({ modus: "i-rekkefolge", bredde: 1, spor: SUPER_EKSEMPEL });
+const SUPERSKALAR = kjorUtforelse({ modus: "i-rekkefolge", bredde: 2, enheter: { alu: 2, mem: 1 }, spor: SUPER_EKSEMPEL });
 
 export function SimSuperskalar() {
-  const [bredde, setBredde] = useState<1 | 2>(2);
-  const r1 = useMemo(() => kjorUtforelse({ modus: "i-rekkefolge", bredde: 1, spor: SUPER_EKSEMPEL }), []);
-  const r = useMemo(
-    () => kjorUtforelse({ modus: "i-rekkefolge", bredde, enheter: bredde === 2 ? { alu: 2, mem: 1 } : { alu: 1, mem: 1 }, spor: SUPER_EKSEMPEL }),
-    [bredde],
-  );
+  const maks = Math.max(SKALAR.sykler, SUPERSKALAR.sykler);
   const [t, setT] = useState(1);
-  const aktiv = Math.min(t, r.sykler);
+  const aktiv = Math.min(t, maks);
   return (
     <div className="t4160-f9-sim">
       <p className="t4160-merk">Programmet er det samme i begge tilfellene. Bare antallet instruksjoner som kan starte per syklus endres.</p>
-      <div className="t4160-sim-knapper" role="group" aria-label="Antall instruksjoner per syklus">
-        <button type="button" className={`t4160-knapp${bredde === 1 ? " is-aktiv" : ""}`} aria-pressed={bredde === 1} onClick={() => { setBredde(1); setT(1); }}>Én per syklus</button>
-        <button type="button" className={`t4160-knapp${bredde === 2 ? " is-aktiv" : ""}`} aria-pressed={bredde === 2} onClick={() => { setBredde(2); setT(1); }}>To per syklus (to ALU)</button>
-      </div>
-      <Tidslinje r={r} vis={aktiv} etikett={`Superskalar med ${bredde} per syklus`} />
+      <Stegkontroll t={aktiv} maks={maks} sett={setT} />
+      <h4>Skalar: én instruksjon per syklus</h4>
+      <Tidslinje r={SKALAR} vis={aktiv} etikett="Skalar: én instruksjon per syklus" />
+      <h4>Superskalar: to instruksjoner per syklus, med to ALU-er</h4>
+      <Tidslinje r={SUPERSKALAR} vis={aktiv} etikett="Superskalar: to instruksjoner per syklus" />
       <Tegnforklaring vis={["I", "D", "V", "R", "E", "F", "C"]} />
-      <Stegkontroll t={aktiv} maks={r.sykler} sett={setT} />
-      <NaaListe r={r} t={aktiv} />
-      <Oppsummering r={r} navn={`bredde ${bredde}`} />
+      <table className="t4160-tabell">
+        <thead><tr><th>Prosessor</th><th>Sykler</th><th>IPC</th><th>CPI</th></tr></thead>
+        <tbody>
+          <tr><td>Skalar</td><td>{SKALAR.sykler}</td><td>{desimal(SKALAR.ipc)}</td><td>{desimal(SKALAR.cpi)}</td></tr>
+          <tr><td>Superskalar</td><td>{SUPERSKALAR.sykler}</td><td>{desimal(SUPERSKALAR.ipc)}</td><td>{desimal(SUPERSKALAR.cpi)}</td></tr>
+        </tbody>
+      </table>
       <p>
-        Med to per syklus blir det {r.sykler} sykler mot {r1.sykler} med én per syklus. Speedup er
-        {" "}<strong>{speedup(r1.sykler, r.sykler).toFixed(2).replace(".", ",")}</strong>. Den er ikke 2, fordi I5 og I6 må vente på
+        Med to per syklus blir det {SUPERSKALAR.sykler} sykler mot {SKALAR.sykler} med én per syklus. Speedup er
+        {" "}<strong>{desimal(speedup(SKALAR.sykler, SUPERSKALAR.sykler))}</strong>. Den er ikke 2, fordi I5 og I6 må vente på
         at I1 til I4 er ferdige, og fordi oppstart og siste fullføring tar tid.
       </p>
     </div>
   );
 }
 
-// ---- 2. I-rekkefølge og ut-av-rekkefølge på samme sekvens ----
+// ---- 2. I-rekkefølge og ut-av-rekkefølge på samme sekvens, side om side ----
 
 const UTFORELSE_PROGRAM: Record<"fire" | "lokke", { navn: string; spor: Instr[] }> = {
   fire: { navn: "Fire instruksjoner", spor: FIRE_EKSEMPEL },
@@ -139,13 +133,12 @@ const UTFORELSE_PROGRAM: Record<"fire" | "lokke", { navn: string; spor: Instr[] 
 
 export function SimUtforelse() {
   const [program, setProgram] = useState<"fire" | "lokke">("fire");
-  const [modus, setModus] = useState<"i-rekkefolge" | "ut-av-rekkefolge">("ut-av-rekkefolge");
   const spor = UTFORELSE_PROGRAM[program].spor;
-  const r = useMemo(() => kjorUtforelse({ modus, bredde: 2, spor }), [modus, spor]);
   const io = useMemo(() => kjorUtforelse({ modus: "i-rekkefolge", bredde: 2, spor }), [spor]);
   const oo = useMemo(() => kjorUtforelse({ modus: "ut-av-rekkefolge", bredde: 2, spor }), [spor]);
+  const maks = Math.max(io.sykler, oo.sykler);
   const [t, setT] = useState(1);
-  const aktiv = Math.min(t, r.sykler);
+  const aktiv = Math.min(t, maks);
   return (
     <div className="t4160-f9-sim">
       <p className="t4160-merk">Begge modeller har to instruksjoner per syklus og én ALU og én minneenhet. Bare rekkefølgen av utførelsen er ulik.</p>
@@ -156,20 +149,19 @@ export function SimUtforelse() {
           </button>
         ))}
       </div>
-      <div className="t4160-sim-knapper" role="group" aria-label="Velg modell">
-        <button type="button" className={`t4160-knapp${modus === "i-rekkefolge" ? " is-aktiv" : ""}`} aria-pressed={modus === "i-rekkefolge"} onClick={() => { setModus("i-rekkefolge"); setT(1); }}>I rekkefølge</button>
-        <button type="button" className={`t4160-knapp${modus === "ut-av-rekkefolge" ? " is-aktiv" : ""}`} aria-pressed={modus === "ut-av-rekkefolge"} onClick={() => { setModus("ut-av-rekkefolge"); setT(1); }}>Ut av rekkefølge</button>
-      </div>
-      <Tidslinje r={r} vis={aktiv} etikett={`${modus === "i-rekkefolge" ? "I rekkefølge" : "Ut av rekkefølge"}: ${UTFORELSE_PROGRAM[program].navn}`} />
+      <Stegkontroll t={aktiv} maks={maks} sett={setT} />
+      <h4>I rekkefølge: I2 må vente på I1, og I3 må vente på I2</h4>
+      <Tidslinje r={io} vis={aktiv} etikett={`I rekkefølge: ${UTFORELSE_PROGRAM[program].navn}`} />
+      <h4>Ut av rekkefølge: I3 kan starte mens I2 venter</h4>
+      <Tidslinje r={oo} vis={aktiv} etikett={`Ut av rekkefølge: ${UTFORELSE_PROGRAM[program].navn}`} />
       <Tegnforklaring />
-      <Stegkontroll t={aktiv} maks={r.sykler} sett={setT} />
-      <NaaListe r={r} t={aktiv} />
-      <Registerverdier r={r} t={aktiv} />
+      <NaaListe r={oo} t={aktiv} />
+      <Registerverdier r={oo} t={aktiv} />
       <table className="t4160-tabell">
         <thead><tr><th>Modell</th><th>Sykler</th><th>IPC</th><th>CPI</th></tr></thead>
         <tbody>
-          <tr><td>I rekkefølge</td><td>{io.sykler}</td><td>{io.ipc.toFixed(2).replace(".", ",")}</td><td>{io.cpi.toFixed(2).replace(".", ",")}</td></tr>
-          <tr><td>Ut av rekkefølge</td><td>{oo.sykler}</td><td>{oo.ipc.toFixed(2).replace(".", ",")}</td><td>{oo.cpi.toFixed(2).replace(".", ",")}</td></tr>
+          <tr><td>I rekkefølge</td><td>{io.sykler}</td><td>{desimal(io.ipc)}</td><td>{desimal(io.cpi)}</td></tr>
+          <tr><td>Ut av rekkefølge</td><td>{oo.sykler}</td><td>{desimal(oo.ipc)}</td><td>{desimal(oo.cpi)}</td></tr>
         </tbody>
       </table>
       <p>
@@ -182,18 +174,57 @@ export function SimUtforelse() {
 
 // ---- 3. Avhengigheter og register renaming ----
 
+// Verdien i destinasjonsregisteret før og etter hver instruksjon, regnet i programrekkefølge.
+// Programmet bruker bare addi og add, så verdiene kan regnes direkte.
+function verdierIRekkefolge(prog: Instr[]): Array<{ fra: number; etter: number }> {
+  const regs: Record<string, number> = { x0: 0 };
+  const verdi = (r: string) => regs[r] ?? 0;
+  return prog.map(j => {
+    const etter = j.op === "addi"
+      ? verdi(j.kilder[0]) + Number(j.tekst.split(",").pop())
+      : verdi(j.kilder[0]) + verdi(j.kilder[1]);
+    const fra = j.rd ? verdi(j.rd) : 0;
+    if (j.rd) regs[j.rd] = etter;
+    return { fra, etter };
+  });
+}
+
+const REN_OMDOPT = omdop(REN_EKSEMPEL);
+const VERDI_UTEN = verdierIRekkefolge(REN_EKSEMPEL);
+const VERDI_MED = verdierIRekkefolge(REN_OMDOPT.prog);
+
+// Tabell over destinasjonsregisteret før og etter hver instruksjon, uten og med renaming.
+function RenamingVerdier() {
+  return (
+    <table className="t4160-tabell t4160-f9-renaming">
+      <thead>
+        <tr><th>Instruksjon</th><th>Uten renaming: register, før → etter</th><th>Med renaming: nytt register, før → etter</th></tr>
+      </thead>
+      <tbody>
+        {REN_EKSEMPEL.map((j, k) => j.rd && (
+          <tr key={j.id}>
+            <td><span className="t4160-f9-id">{j.id}</span> <KodeTekst j={j} /></td>
+            <td>{j.rd}: {VERDI_UTEN[k].fra} → {VERDI_UTEN[k].etter}</td>
+            <td>{REN_OMDOPT.prog[k].rd}: – → {VERDI_MED[k].etter}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 export function SimRenaming() {
   const [med, setMed] = useState(false);
-  const prog = useMemo(() => (med ? omdop(REN_EKSEMPEL).prog : REN_EKSEMPEL), [med]);
+  const prog = med ? REN_OMDOPT.prog : REN_EKSEMPEL;
   const avh = useMemo(() => statiskeAvh(prog), [prog]);
   const antall = (type: string) => avh.filter(a => a.type === type).length;
-  const tabell = useMemo(() => omdop(REN_EKSEMPEL).tabell, []);
   return (
     <div className="t4160-f9-sim">
       <div className="t4160-sim-knapper" role="group" aria-label="Med eller uten renaming">
         <button type="button" className={`t4160-knapp${!med ? " is-aktiv" : ""}`} aria-pressed={!med} onClick={() => setMed(false)}>Uten renaming</button>
         <button type="button" className={`t4160-knapp${med ? " is-aktiv" : ""}`} aria-pressed={med} onClick={() => setMed(true)}>Med renaming</button>
       </div>
+      <FigurAvhengigheter prog={prog} />
       <div className="t4160-f9-to-kol">
         <div>
           <h4>Programmet</h4>
@@ -209,18 +240,7 @@ export function SimRenaming() {
           <p className="t4160-f9-antall">RAW: {antall("RAW")} · WAR: {antall("WAR")} · WAW: {antall("WAW")}</p>
         </div>
       </div>
-      {med && (
-        <>
-          <h4>Hvert destinasjonsregister får et nytt fysisk register</h4>
-          <ul className="t4160-f9-avhliste" aria-label="Navnene etter renaming">
-            {tabell.map((rad, n) => (
-              <li key={n}>
-                <span className="t4160-f9-id">{REN_EKSEMPEL[rad.i].id}</span> skriver <code>{rad.fra}</code> som <code>{rad.til}</code>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
+      <RenamingVerdier />
       <p>
         {med
           ? "Nå skriver hver instruksjon sitt eget register, så WAR og WAW er borte. RAW står igjen: I4 må fortsatt vente på verdien fra I3 og I2."
@@ -248,9 +268,9 @@ export function SimSpekulasjon() {
         Grenen I2 er predikert som ikke tatt, men den er tatt. I3 og I4 er på feil sti. De starter likevel, fordi
         prosessoren ikke venter på grenen. Når grenen er løst, tømmes alt etter I2, og riktig sti hentes.
       </p>
+      <Stegkontroll t={aktiv} maks={r.sykler} sett={setT} />
       <Tidslinje r={r} vis={aktiv} etikett="Spekulasjon: feil prediksjon av grenen" />
       <Tegnforklaring />
-      <Stegkontroll t={aktiv} maks={r.sykler} sett={setT} />
       <NaaListe r={r} t={aktiv} />
       <p>
         Det er bare de instruksjonene som er fullført i rekkefølge som endrer registerverdiene. I3 og I4 kunne ikke
@@ -277,9 +297,9 @@ export function SimUnntak() {
         I1 gir et unntak. I2, I3 og I4 er ferdige før I1 er ferdig. De er likevel ikke fullført, og blir forkastet. Da
         ser programmet ut som om ingen av dem har kjørt, og unntaket er presist.
       </p>
+      <Stegkontroll t={aktiv} maks={r.sykler} sett={setT} />
       <Tidslinje r={r} vis={aktiv} etikett="Presist unntak: I1 gir unntak" />
       <Tegnforklaring />
-      <Stegkontroll t={aktiv} maks={r.sykler} sett={setT} />
       <NaaListe r={r} t={aktiv} />
     </div>
   );

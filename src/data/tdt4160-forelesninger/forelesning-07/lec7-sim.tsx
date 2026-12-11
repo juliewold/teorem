@@ -116,7 +116,7 @@ export function SimSamleband() {
           ))}
           {program.map((ins, i) => (
             <div key={i} className="t4160-f7-rad-diagram" style={{ display: "contents" }}>
-              <div className="t4160-f7-celle t4160-f7-instr" role="rowheader"><code>I{i + 1}</code> {ins.tekst}</div>
+              <div className={`t4160-f7-celle t4160-f7-instr${stegVed(i, sykel) ? " is-i-gang" : ""}`} role="rowheader"><code>I{i + 1}</code> {ins.tekst}</div>
               {Array.from({ length: sykler }, (_, c) => {
                 const steg = stegVed(i, c + 1);
                 return (

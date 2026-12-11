@@ -72,7 +72,8 @@ export type Avh = { type: AvhType; fra: number; til: number; reg: string };
 export function statiskeAvh(prog: Instr[]): Avh[] {
   const ut: Avh[] = [];
   prog.forEach((j, til) => {
-    for (const r of j.kilder) {
+    // Samme register lest to ganger, for eksempel add x2, x1, x1, gir én RAW-avhengighet.
+    for (const r of new Set(j.kilder)) {
       const fra = naermesteSkriving(prog, til, r);
       if (fra >= 0) ut.push({ type: "RAW", fra, til, reg: r });
     }

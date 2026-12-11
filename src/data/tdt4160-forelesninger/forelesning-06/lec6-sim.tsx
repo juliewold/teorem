@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { INAKTIV_STIL, ROLLE_FOR } from "../shared/farger";
-import { FeltBits, FeltBits8, FigurDatasti, FigurTallinje, FigurTilstander } from "./lec6-visuelt";
+import { FeltBits, FeltBits8, FeltRad, FigurTallinje, Merke, MellomRad } from "./lec6-visuelt";
 import {
-  DOUBLE, EKSAMENSSIGNAL, FORLOP, LAREBOKSIGNAL, SINGLE, SPOR, SYKEL_BEGRUNNELSE, TILSTANDER, TOY_MAKS, addisjonSteg, bitsFraFelt,
+  DOUBLE, SINGLE, TOY_MAKS, addisjonSteg, bitsFraFelt,
   brokTilBinaer, cpi, enkeltsyklusLatens, feltFraBits, fmaxGHz, flersyklusKlokke, klasse, multiplikasjonSteg, tidPerInstruksjon,
   tilFlyttall, toyFraBits, toyNeste, toyTilFlyttall, toyVerdi, verdi,
-  type Felt, type Format, type InstruksjonsType, type KontrollOrd, type Tapt, type ToyFelt,
+  type Felt, type Format, type InstruksjonsType, type Tapt, type ToyFelt,
 } from "./lec6-logikk";
 
 // Simuleringene i forelesning 6. Alle beregninger ligger i lec6-logikk.ts, og tegningene i lec6-visuelt.tsx.
@@ -73,20 +73,6 @@ function FormatValg({ valgt, onEndre }: { valgt: Format; onEndre: (f: Format) =>
         <button key={f.navn} type="button" className={`t4160-knapp${valgt === f ? " is-aktiv" : ""}`} aria-pressed={valgt === f} onClick={() => onEndre(f)}>
           {f.navn}
         </button>
-      ))}
-    </div>
-  );
-}
-
-// Blokkene i maskinvaren for én operasjon. Teksten under hver blokk er det blokka gjør for dette regnestykket.
-function Maskin({ blokker }: { blokker: { navn: string; tekst: string }[] }) {
-  return (
-    <div className="t4160-f6-maskin" role="group" aria-label="Blokkene i maskinvaren for regnestykket">
-      {blokker.map(b => (
-        <div key={b.navn} className="t4160-f6-blokk">
-          <strong>{b.navn}</strong>
-          <span>{b.tekst}</span>
-        </div>
       ))}
     </div>
   );
@@ -265,24 +251,30 @@ export function SimIeee() {
           ))}
         </div>
 
-        <div className="t4160-sim-bits" role="group" aria-label="32 bit, klikk for å endre">
-          {streng.split("").map((b, i) => {
-            const pos = 31 - i;
-            const rolle = pos === 31 ? ROLLE_FOR.valg : pos >= 23 ? ROLLE_FOR.tilstand : ROLLE_FOR.verdi;
-            return (
-              <button
-                key={i}
-                type="button"
-                className="t4160-chip"
-                style={b === "1" ? brikkeStil(rolle) : INAKTIV_STIL}
-                aria-label={`Bit ${pos}, verdi ${b}`}
-                aria-pressed={b === "1"}
-                onClick={() => setBits((bits ^ (1 << pos)) >>> 0)}
-              >
-                {b}
-              </button>
-            );
-          })}
+        <div className="t4160-sim-nibler" role="group" aria-label="32 bit, klikk for å endre">
+          {[0, 1, 2, 3, 4, 5, 6, 7].map(g => (
+            // Ett nibble er fire bit, så hvert heksadesimalt siffer har sin egen gruppe.
+            <div key={g} className="t4160-sim-nibbel">
+              {streng.slice(g * 4, g * 4 + 4).split("").map((b, j) => {
+                const i = g * 4 + j;
+                const pos = 31 - i;
+                const rolle = pos === 31 ? ROLLE_FOR.valg : pos >= 23 ? ROLLE_FOR.tilstand : ROLLE_FOR.verdi;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className="t4160-chip"
+                    style={b === "1" ? brikkeStil(rolle) : INAKTIV_STIL}
+                    aria-label={`Bit ${pos}, verdi ${b}`}
+                    aria-pressed={b === "1"}
+                    onClick={() => setBits((bits ^ (1 << pos)) >>> 0)}
+                  >
+                    {b}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
 
         <FeltBits x={felt} f={SINGLE} />
@@ -338,43 +330,47 @@ export function SimRegning() {
           <button type="button" className={`t4160-knapp${op === "·" ? " is-aktiv" : ""}`} aria-pressed={op === "·"} onClick={() => setOp("·")}>a · b</button>
         </div>
 
+        <FeltRad navn="a" x={fa} f={SINGLE} />
+        <FeltRad navn="b" x={fb} f={SINGLE} />
+
         {op === "+" ? (() => {
           const s = addisjonSteg(fa, fb, SINGLE);
           return (
-            <div className="t4160-sim-utfall">
-              <p><strong>1. Eksponentene:</strong> a har eksponent {s.eksponentA}, b har {s.eksponentB}.</p>
-              <p><strong>2. Juster:</strong> {s.flyttes ? `den med lavest eksponent (${s.flyttes}) flyttes ${s.skift} plasser.` : "begge har samme eksponent, så ingenting må flyttes."}</p>
-              <p><code>{s.justertA}</code> (a)</p>
-              <p><code>{s.justertB}</code> (b)</p>
-              <p><strong>3. Summen av significandene:</strong> <code>{s.sumBits}</code></p>
-              <p><strong>4. Normaliser:</strong> {s.normalisering === 0 ? "ingen skift." : `${Math.abs(s.normalisering)} plass${Math.abs(s.normalisering) === 1 ? "" : "er"} mot ${s.normalisering > 0 ? "høyre" : "venstre"}.`}</p>
-              <p><strong>5. Avrunding:</strong> {TAPT_TEKST[s.resultat.tapt]}</p>
-              <p><strong>Resultat:</strong> <code>{formatTall(ta)} + {formatTall(tb)} = {formatTall(s.resultat.verdi)}</code></p>
-              <Maskin blokker={[
-                { navn: "Skifter", tekst: s.skift > 0 ? `flytter ${s.skift} plasser` : "ingen skift" },
-                { navn: "Adder", tekst: `summen ${s.sumBits}` },
-                { navn: "Normaliserer", tekst: s.normalisering === 0 ? "ingen skift" : `${Math.abs(s.normalisering)} plass mot ${s.normalisering > 0 ? "høyre" : "venstre"}` },
-                { navn: "Avrunder", tekst: TAPT_KORT[s.resultat.tapt] },
-              ]} />
-              <FeltBits x={s.resultat.felt} f={SINGLE} />
+            <div className="t4160-sim-utfall t4160-f6-mellom">
+              <div className="t4160-f6-trinn">
+                <Merke rolle={ROLLE_FOR.tilstand}>Eksponent a = {s.eksponentA}</Merke>
+                <Merke rolle={ROLLE_FOR.tilstand}>Eksponent b = {s.eksponentB}</Merke>
+                <Merke rolle={ROLLE_FOR.tilstand}>{s.flyttes ? `${s.flyttes} flyttes ${s.skift} plasser` : "lik eksponent, ingen skift"}</Merke>
+              </div>
+              <MellomRad navn="a justert" bits={s.justertA} lengde={s.sumBits.length} rolle={ROLLE_FOR.verdi} />
+              <MellomRad navn="b justert" bits={s.justertB} lengde={s.sumBits.length} rolle={ROLLE_FOR.verdi} />
+              <MellomRad navn="sum" bits={s.sumBits} lengde={s.sumBits.length} rolle={ROLLE_FOR.mål} />
+              <div className="t4160-f6-trinn">
+                <Merke rolle={ROLLE_FOR.instruksjon}>Normalisering: {s.normalisering === 0 ? "ingen skift" : `${Math.abs(s.normalisering)} plass${Math.abs(s.normalisering) === 1 ? "" : "er"} mot ${s.normalisering > 0 ? "høyre" : "venstre"}`}</Merke>
+                <Merke rolle={ROLLE_FOR.minne}>Avrunding: {TAPT_KORT[s.resultat.tapt]}</Merke>
+              </div>
+              <FeltRad navn="resultat" x={s.resultat.felt} f={SINGLE} />
+              <p className="t4160-sim-merk">{TAPT_TEKST[s.resultat.tapt]}</p>
+              <p>Resultat: <code>{formatTall(ta)} + {formatTall(tb)} = {formatTall(s.resultat.verdi)}</code></p>
             </div>
           );
         })() : (() => {
           const s = multiplikasjonSteg(fa, fb, SINGLE);
           return (
-            <div className="t4160-sim-utfall">
-              <p><strong>1. Eksponentene adderes:</strong> {s.eksponentA} + {s.eksponentB} = {s.eksponentSum}. Bias trekkes bare fra én gang.</p>
-              <p><strong>2. Significandene multipliseres:</strong> <code>{s.produktBits}</code></p>
-              <p><strong>3. Normaliser:</strong> {s.normaliseringsSkift === 0 ? "produktet er allerede 1,xxx, så ingen skift." : "produktet er 2 eller større, så det flyttes én plass."}</p>
-              <p><strong>4. Avrunding:</strong> {TAPT_TEKST[s.resultat.tapt]}</p>
-              <p><strong>Resultat:</strong> <code>{formatTall(ta)} · {formatTall(tb)} = {formatTall(s.resultat.verdi)}</code></p>
-              <Maskin blokker={[
-                { navn: "Eksponentadder", tekst: `${s.eksponentA} + ${s.eksponentB} = ${s.eksponentSum}` },
-                { navn: "Multiplikator", tekst: `produkt ${s.produktBits}` },
-                { navn: "Normaliserer", tekst: s.normaliseringsSkift === 0 ? "ingen skift" : "ett skift mot høyre" },
-                { navn: "Avrunder", tekst: TAPT_KORT[s.resultat.tapt] },
-              ]} />
-              <FeltBits x={s.resultat.felt} f={SINGLE} />
+            <div className="t4160-sim-utfall t4160-f6-mellom">
+              <div className="t4160-f6-trinn">
+                <Merke rolle={ROLLE_FOR.tilstand}>Eksponent a = {s.eksponentA}</Merke>
+                <Merke rolle={ROLLE_FOR.tilstand}>Eksponent b = {s.eksponentB}</Merke>
+                <Merke rolle={ROLLE_FOR.tilstand}>Sum = {s.eksponentSum}, bias trekkes én gang</Merke>
+              </div>
+              <MellomRad navn="produkt" bits={s.produktBits} lengde={s.produktBits.length} rolle={ROLLE_FOR.mål} />
+              <div className="t4160-f6-trinn">
+                <Merke rolle={ROLLE_FOR.instruksjon}>Normalisering: {s.normaliseringsSkift === 0 ? "ingen skift, 1,xxx" : "ett skift mot høyre"}</Merke>
+                <Merke rolle={ROLLE_FOR.minne}>Avrunding: {TAPT_KORT[s.resultat.tapt]}</Merke>
+              </div>
+              <FeltRad navn="resultat" x={s.resultat.felt} f={SINGLE} />
+              <p className="t4160-sim-merk">{TAPT_TEKST[s.resultat.tapt]}</p>
+              <p>Resultat: <code>{formatTall(ta)} · {formatTall(tb)} = {formatTall(s.resultat.verdi)}</code></p>
             </div>
           );
         })()}
@@ -383,85 +379,7 @@ export function SimRegning() {
   );
 }
 
-// ---- Simulering 5: flersykelprosessoren, én syklus om gangen ----
-
-const TYPER: { id: InstruksjonsType; navn: string }[] = [
-  { id: "R", navn: "R-type (add)" },
-  { id: "lw", navn: "lw" },
-  { id: "sw", navn: "sw" },
-  { id: "beq", navn: "beq" },
-];
-
-const ER_EKSAMEN = (signal: string) => (EKSAMENSSIGNAL as readonly string[]).includes(signal);
-
-export function SimFlersyklus() {
-  const [type, setType] = useState<InstruksjonsType>("R");
-  const [steg, setSteg] = useState(0);
-  const forlop = FORLOP[type];
-  const tilstand = forlop[steg];
-  const ord: KontrollOrd = TILSTANDER[tilstand].ord;
-  const spor = SPOR[type];
-
-  function velg(t: InstruksjonsType) {
-    setType(t);
-    setSteg(0);
-  }
-
-  return (
-    <div className="t4160-sim">
-      <div className="t4160-sim-kontroll">
-        <div className="t4160-sim-knapper" role="group" aria-label="Instruksjonstype">
-          {TYPER.map(t => (
-            <button key={t.id} type="button" className={`t4160-knapp${type === t.id ? " is-aktiv" : ""}`} aria-pressed={type === t.id} onClick={() => velg(t.id)}>{t.navn}</button>
-          ))}
-        </div>
-        <p className="t4160-sim-merk"><strong><code>{spor.instruksjon}</code></strong>: {SYKEL_BEGRUNNELSE[type]}</p>
-
-        <div className="t4160-sim-knapper">
-          <button type="button" className="t4160-knapp" disabled={steg === 0} onClick={() => setSteg(steg - 1)}>Forrige syklus</button>
-          <button type="button" className="t4160-knapp" disabled={steg === forlop.length - 1} onClick={() => setSteg(steg + 1)}>Neste syklus</button>
-          <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Start på nytt</button>
-        </div>
-        <p className="t4160-sim-merk">Klokkesyklus {steg + 1} av {forlop.length}: tilstand {tilstand}, {TILSTANDER[tilstand].navn}.</p>
-
-        <FigurTilstander tilstand={tilstand} />
-        <FigurDatasti tilstand={tilstand} />
-
-        <h4>Registerverdier på slutten av hver syklus</h4>
-        <div style={{ overflowX: "auto" }}>
-          <table className="t4160-tabell">
-            <thead><tr><th>Syklus</th><th>Tilstand</th><th>PC</th><th>IR</th><th>A</th><th>B</th><th>ALUOut</th><th>MDR</th><th>Skrevet</th></tr></thead>
-            <tbody>
-              {spor.steg.map((s, i) => (
-                <tr key={i} aria-current={i === steg ? "step" : undefined} style={i === steg ? { background: "var(--f3-pc-bg)" } : undefined}>
-                  <td>{i + 1}</td><td>{s.tilstand}</td><td><code>{s.PC}</code></td><td><code>{s.IR}</code></td><td><code>{s.A}</code></td><td><code>{s.B}</code></td><td><code>{s.ALUOut}</code></td><td><code>{s.MDR}</code></td><td>{s.skrevet}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="t4160-sim-merk">«–» betyr at verdien ikke brukes i den syklusen. Registrene A, B og ALUOut lastes hver syklus.</p>
-
-        <h4>Kontrollordet i tilstand {tilstand}</h4>
-        <table className="t4160-tabell">
-          <thead><tr><th>Kontrollsignal</th><th>Verdi</th><th>Hvor det brukes</th></tr></thead>
-          <tbody>
-            {[...EKSAMENSSIGNAL, ...LAREBOKSIGNAL].map(signal => (
-              <tr key={signal}>
-                <td><code>{signal}</code></td>
-                <td><code>{String(ord[signal as keyof KontrollOrd])}</code></td>
-                <td>{ER_EKSAMEN(signal) ? "Eksamen" : "Kun læreboken"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="t4160-sim-merk">«X» betyr «don't care»: signalet påvirker ikke resultatet i den syklusen. ALUOp er med i eksamensfiguren, men står ikke i kontrolltabellen på eksamen.</p>
-      </div>
-    </div>
-  );
-}
-
-// ---- Simulering 6: CPI og tid per instruksjon ----
+// ---- Simulering 5: CPI og tid per instruksjon ----
 
 const MIKSER: { navn: string; fordeling: Record<InstruksjonsType, number> }[] = [
   { navn: "Læreboken (20 % lw, 8 % sw, 62 % R, 10 % beq)", fordeling: { lw: 0.2, sw: 0.08, R: 0.62, beq: 0.1 } },

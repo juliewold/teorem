@@ -19,7 +19,7 @@ const RC = ROLLE_FOR.tilstand;
 
 function Svg({ w, h, label, children }: { w: number; h: number; label: string; children: React.ReactNode }) {
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className="t4160-figur" style={{ width: "100%", maxWidth: w, height: "auto", display: "block" }}>
+    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className="t4160-figur" style={{ width: "100%", maxWidth: 800, height: "auto", display: "block" }}>
       {children}
     </svg>
   );
@@ -105,7 +105,7 @@ export function FigurEnBitAlu({ a, b, cin, binvert, op }: { a: Bit; b: Bit; cin:
 
       {/* Operation-multiplekseren med de tre inngangene 0, 1 og 2 */}
       <path d="M262 30 L302 48 V176 L262 194 Z" fill={PANEL} stroke={INK} strokeWidth={1.4} />
-      <Tx x={282} y={114} anchor="middle" size={11} bold>MUX</Tx>
+      <Tx x={282} y={84} anchor="middle" size={11} bold>MUX</Tx>
       <Tx x={268} y={56} size={11}>0</Tx>
       <Tx x={268} y={114} size={11}>1</Tx>
       <Tx x={268} y={176} size={11}>2</Tx>
@@ -116,6 +116,30 @@ export function FigurEnBitAlu({ a, b, cin, binvert, op }: { a: Bit; b: Bit; cin:
       <Tx x={348} y={116} size={12} bold>Result = {s.res}</Tx>
       <path d="M282 30 V20" stroke={INK} strokeWidth={1.2} fill="none" />
       <Tx x={282} y={14} anchor="middle" size={11}>Operation</Tx>
+    </Svg>
+  );
+}
+
+// Halvadderen legger sammen to bit. Sum er XOR, og CarryOut er AND. Den kan ikke ta inn bærtall.
+export function FigurHalvadder({ a, b }: { a: Bit; b: Bit }) {
+  const s = (a ^ b) as Bit;
+  const c = (a & b) as Bit;
+  const v = (x: Bit) => (x === 1 ? INK : MUTED);
+  return (
+    <Svg w={560} h={170} label={`Halvadder med a = ${a} og b = ${b}. Sum ${s}, CarryOut ${c}.`}>
+      <Tx x={6} y={56} bold>a</Tx>
+      <Tx x={6} y={116} bold>b</Tx>
+      <path d="M26 52 H190" stroke={v(a)} strokeWidth={1.4} fill="none" />
+      <path d="M26 112 H190" stroke={v(b)} strokeWidth={1.4} fill="none" />
+      <rect x={190} y={28} width={130} height={110} rx={8} fill={PANEL} stroke={INK} strokeWidth={1.4} />
+      <Tx x={255} y={56} anchor="middle" size={12} bold>Halvadder</Tx>
+      <Tx x={255} y={80} anchor="middle" size={11}>s = a XOR b</Tx>
+      <Tx x={255} y={100} anchor="middle" size={11}>c = a AND b</Tx>
+      <path d="M320 62 H380" stroke={v(s)} strokeWidth={1.6} fill="none" />
+      <Tx x={388} y={66} size={12} bold>Sum = {s}</Tx>
+      <path d="M320 112 H380" stroke={v(c)} strokeWidth={1.6} fill="none" />
+      <Tx x={388} y={116} size={12} bold>CarryOut = {c}</Tx>
+      <Tx x={6} y={158} size={12} fill={MUTED}>Halvadderen legger sammen to bit, men kan ikke ta inn bærtall.</Tx>
     </Svg>
   );
 }
@@ -149,7 +173,8 @@ export function FigurFulladder({ a, b, cin }: { a: Bit; b: Bit; cin: Bit }) {
       {/* Halvadder 2 */}
       <rect x={236} y={36} width={80} height={60} rx={8} fill={PANEL} stroke={INK} strokeWidth={1.4} />
       <Tx x={276} y={62} anchor="middle" size={12} bold>Halvadder</Tx>
-      <Tx x={276} y={80} anchor="middle" size={11}>s, CarryIn → s, c</Tx>
+      <Tx x={276} y={78} anchor="middle" size={11}>s, CarryIn</Tx>
+      <Tx x={276} y={91} anchor="middle" size={11}>→ s, c</Tx>
       <path d="M316 52 H400" stroke={v(sum)} strokeWidth={1.6} fill="none" />
       <Tx x={404} y={56} size={12} bold>Sum = {sum}</Tx>
       <path d="M276 96 V130 H300" stroke={v(c2)} strokeWidth={1.4} fill="none" />
