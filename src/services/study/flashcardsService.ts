@@ -41,6 +41,7 @@ export type FlashcardFields = {
   questionImagePath: string | null;
   answerImagePath: string | null;
   explanation: string | null;
+  figureKey: string | null;
   multipleChoice: boolean;
   distractors: string[];
 };
@@ -159,6 +160,7 @@ export async function createFlashcard(input: {
     question_image_path: input.questionImagePath,
     answer_image_path: input.answerImagePath,
     explanation: input.explanation,
+    figure_key: input.figureKey,
     multiple_choice: input.multipleChoice,
     distractors: input.multipleChoice ? input.distractors : null,
   });
@@ -179,6 +181,7 @@ export async function updateFlashcard(id: string, input: FlashcardFields) {
       question_image_path: input.questionImagePath,
       answer_image_path: input.answerImagePath,
       explanation: input.explanation,
+      figure_key: input.figureKey,
       multiple_choice: input.multipleChoice,
       distractors: input.multipleChoice ? input.distractors : null,
     })

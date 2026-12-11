@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
+import { FIGURE_KEYS, FlashcardPlot } from "../../../components/flashcards/FlashcardPlot/FlashcardPlot";
 import { FlashcardImageField } from "./FlashcardImageField";
 import { FlashcardMarkdownField } from "./FlashcardMarkdownField";
 import { FlashcardEditorPreview } from "./FlashcardEditorPreview";
@@ -82,13 +83,14 @@ export const FlashcardEditModal = ({
   );
 
   // Which collapsible sections are open. Reset for each editing session.
-  const [folds, setFolds] = useState<{ key: string | null; explanation: boolean; extras: boolean }>({
+  const [folds, setFolds] = useState<{ key: string | null; explanation: boolean; figure: boolean; extras: boolean }>({
     key: null,
     explanation: false,
+    figure: false,
     extras: false,
   });
   if (folds.key !== sessionKey) {
-    setFolds({ key: sessionKey, explanation: Boolean(form.explanation.trim()), extras: hasExtras });
+    setFolds({ key: sessionKey, explanation: Boolean(form.explanation.trim()), figure: Boolean(form.figureKey), extras: hasExtras });
   }
 
   const discardAllowed = (message: string) => !hasChanges || window.confirm(message);
@@ -347,6 +349,43 @@ export const FlashcardEditModal = ({
                   rows={4}
                   placeholder="Skriv hvert steg på egen linje. Kode skrives mellom linjer med tre backticks."
                 />
+              </div>
+            </details>
+
+            <details
+              className="fc-fold"
+              open={folds.figure}
+              onToggle={(event) => {
+                const isOpen = event.currentTarget.open;
+                setFolds((current) => ({ ...current, figure: isOpen }));
+              }}
+            >
+              <summary>
+                <span>Figur</span>
+                <span className="fc-tag">Valgfri</span>
+              </summary>
+              <div className="fc-fold-body">
+                <div className="fc-field">
+                  <label htmlFor="flashcard-figure">Innebygd figur</label>
+                  <select
+                    id="flashcard-figure"
+                    className="fc-control"
+                    value={form.figureKey ?? ""}
+                    onChange={(e) => onUpdateForm({ figureKey: e.target.value || null })}
+                  >
+                    <option value="">Ingen figur</option>
+                    {FIGURE_KEYS.map((key) => (
+                      <option key={key} value={key}>{key}</option>
+                    ))}
+                  </select>
+                </div>
+                {form.figureKey && (
+                  <button type="button" className="fc-secondary" onClick={() => onUpdateForm({ figureKey: null })}>
+                    Fjern figur
+                  </button>
+                )}
+                <p className="fc-hint">Forhåndsvisning av figuren slik studenten ser den:</p>
+                <FlashcardPlot figureKey={form.figureKey} />
               </div>
             </details>
 
