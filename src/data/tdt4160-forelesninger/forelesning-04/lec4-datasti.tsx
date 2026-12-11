@@ -307,7 +307,7 @@ export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
         ...(leserRs2(spor.gruppe) && na("les") ? [`x${spor.felt.rs2} = ${tall(spor.rs2Verdi)}`] : []),
         ...(spor.kontroll.RegWrite === 1 && (steg === "skriv" || steg === "pc") ? [`x${spor.felt.rd} ← ${tall(spor.skriveData)}`] : []),
       ])}
-      {rom("immgen", 120, 440, 110, 40, ["Fortegn", spor.gruppe === "R" ? "–" : na("kontroll") ? `imm = ${spor.imm}` : ""])}
+      {rom("immgen", 120, 440, 110, 40, ["Imm Gen", spor.gruppe === "R" ? "–" : na("kontroll") ? `imm = ${spor.imm}` : ""])}
       {rom("actrl", 500, 400, 100, 40, ["ALU control", na("kontroll") ? spor.aluKontroll.kode : ""])}
       {rom("alu", 530, 262, 70, 90, ["ALU", na("alu") ? tall(spor.aluResultat) : ""])}
       {rom("dmem", 650, 262, 110, 110, ["Data-minne", !na("minne") ? "" : spor.minneAdresse !== undefined ? `adr ${spor.minneAdresse}` : "ikke i bruk"])}
