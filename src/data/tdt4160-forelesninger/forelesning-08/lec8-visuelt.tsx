@@ -58,10 +58,9 @@ export function FigurVideresending() {
   ];
   const aKilde = rolleStil(ROLLE_FOR.kilde);
   const bKilde = rolleStil(ROLLE_FOR.kilde2);
-  const aluX = 330;
-  const aluW = 100;
+  // Begge multiplekserne (ForwardA og ForwardB) kan ta imot fra både EX/MEM og MEM/WB, og fra ID/EX.
   return (
-    <svg viewBox="0 0 800 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Videresending fra EX/MEM og MEM/WB til ALU-inngangene i EX" className="t4160-f8-svg">
+    <svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Videresending: to multipleksere foran ALU-inngangene A og B. Hver kan velge ID/EX, EX/MEM eller MEM/WB." className="t4160-f8-svg">
       <defs>
         <marker id="f8-pil-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" style={{ fill: aKilde.c }} />
@@ -86,19 +85,28 @@ export function FigurVideresending() {
         </g>
       ))}
 
-      {/* ALU i EX: to innganger, A øverst til venstre og B til høyre */}
-      <rect x={aluX} y={200} width={aluW} height={62} rx={8} style={{ fill: rolleStil(STEG_ROLLE.EX).bg, stroke: rolleStil(STEG_ROLLE.EX).c, strokeWidth: 2 }} />
-      <text x={aluX + aluW / 2} y={236} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: rolleStil(STEG_ROLLE.EX).tekst }}>ALU</text>
-      <text x={aluX + 22} y={184} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: aKilde.c }}>A</text>
-      <text x={aluX + aluW - 28} y={184} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: bKilde.c }}>B</text>
+      {/* Kilder: ID/EX (00) er registerverdien, EX/MEM (10) og MEM/WB (01) er videresendte verdier */}
+      <path d="M309 128 H350 V150 M309 128 H426 V150" fill="none" strokeWidth={1.6} style={{ stroke: "var(--muted)" }} />
+      <path d="M455 108 V118 H368 V150 M455 118 H444 V150" fill="none" strokeWidth={3} style={{ stroke: aKilde.c }} markerEnd="url(#f8-pil-a)" />
+      <path d="M605 108 V140 H386 V150 M462 140 V150" fill="none" strokeWidth={3} strokeDasharray="7 5" style={{ stroke: bKilde.c }} markerEnd="url(#f8-pil-b)" />
+      <text x={520} y={114} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: aKilde.c }}>10 · EX/MEM</text>
+      <text x={556} y={162} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: bKilde.c }}>01 · MEM/WB</text>
+      <text x={250} y={122} textAnchor="end" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fill: "var(--muted)" }}>00 · ID/EX</text>
 
-      {/* EX/MEM går til A (10), MEM/WB går til B (01). Ruter som ikke krysser hverandre. */}
-      <path d={`M455,108 V140 H${aluX + 22} V200`} fill="none" strokeWidth={3} style={{ stroke: aKilde.c }} markerEnd="url(#f8-pil-a)" />
-      <path d={`M605,108 V170 H${aluX + 72} V200`} fill="none" strokeWidth={3} strokeDasharray="7 5" style={{ stroke: bKilde.c }} markerEnd="url(#f8-pil-b)" />
-      <text x={aluX - 8} y={150} textAnchor="end" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: aKilde.c }}>10 · EX/MEM</text>
-      <text x={520} y={162} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: bKilde.c }}>01 · MEM/WB</text>
+      {/* To multipleksere, en for hver ALU-inngang */}
+      <rect x={336} y={150} width={64} height={56} rx={10} style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.6 }} />
+      <text x={368} y={183} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fontWeight: 800, fill: "var(--fg)" }}>Mux A</text>
+      <rect x={412} y={150} width={64} height={56} rx={10} style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.6 }} />
+      <text x={444} y={183} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fontWeight: 800, fill: "var(--fg)" }}>Mux B</text>
+      <path d="M368 206 V262 M444 206 V262" fill="none" strokeWidth={1.6} style={{ stroke: "var(--fg)" }} />
+      <text x={368} y={224} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: "var(--muted)" }}>ForwardA</text>
+      <text x={444} y={224} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: "var(--muted)" }}>ForwardB</text>
 
-      <text x={aluX + aluW / 2} y={292} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fill: "var(--muted)" }}>00 = ingen videresending, verdien fra registerfila</text>
+      {/* ALU i EX med inngangene A og B */}
+      <rect x={336} y={262} width={140} height={40} rx={8} style={{ fill: rolleStil(STEG_ROLLE.EX).bg, stroke: rolleStil(STEG_ROLLE.EX).c, strokeWidth: 2 }} />
+      <text x={406} y={288} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: rolleStil(STEG_ROLLE.EX).tekst }}>ALU</text>
+
+      <text x={400} y={322} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fill: "var(--muted)" }}>00 = ingen videresending, verdien fra registerfila</text>
     </svg>
   );
 }

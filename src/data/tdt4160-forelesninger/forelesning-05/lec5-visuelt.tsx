@@ -53,69 +53,67 @@ function BitRad({ x, y, bits, rolle, w = 26, gap = 4 }: { x: number; y: number; 
   );
 }
 
-// 1-bit ALU med AND, OR, addisjon og valgfri invertering av B (figur A.5.6 og A.5.8).
+// 1-bit ALU som figur A.5.8 i læreboken: omramme, Binvert-multiplekser med inverter, AND, OR, adder med CarryIn
+// og CarryOut, og Operation-multiplekseren med 0 = AND, 1 = OR og 2 = sum. Koordinatene er fra figuren,
+// og verdiene settes på ledningene.
 export function FigurEnBitAlu({ a, b, cin, binvert, op }: { a: Bit; b: Bit; cin: Bit; binvert: Bit; op: 0 | 1 | 2 }) {
   const s = enBitAlu(a, b, cin, binvert, op);
   const verdiFarge = (v: Bit) => (v === 1 ? INK : MUTED);
   return (
-    <Svg w={560} h={250} label={`1-bit ALU med a = ${a}, b = ${b}, CarryIn = ${cin}, Binvert = ${binvert} og Operation = ${op}. Resultat ${s.res}, CarryOut ${s.cout}.`}>
-      {/* Inngangene a og b, og valget av B eller ¬B */}
-      <Tx x={6} y={58} bold>a</Tx>
-      <Celle x={20} y={38} v={a} rolle={RA} w={22} />
-      <Tx x={6} y={140} bold>b</Tx>
-      <rect x={60} y={116} width={50} height={36} rx={6} fill={PANEL} stroke={LINE} strokeWidth={1.2} />
-      <Tx x={85} y={139} anchor="middle" size={12}>{binvert ? "¬b" : "b"}</Tx>
-      <Celle x={20} y={122} v={b} rolle={RB} w={22} />
-      <path d="M42 135 H60" stroke={INK} strokeWidth={1.4} fill="none" />
-      <path d="M110 134 H128" stroke={INK} strokeWidth={1.4} fill="none" />
-      <Tx x={85} y={106} anchor="middle" size={11}>Binvert</Tx>
-      <path d={`M85 108 V116`} stroke={INK} strokeWidth={1.2} fill="none" />
+    <Svg w={600} h={470} label={`1-bit ALU med a = ${a}, b = ${b}, CarryIn = ${cin}, Binvert = ${binvert} og Operation = ${op}. Resultat ${s.res}, CarryOut ${s.cout}.`}>
+      <g transform="translate(-455 -930)">
+        {/* Omrammen og styresignalene Binvert og Operation */}
+        <rect x={490} y={992} width={445} height={348} fill="none" stroke={INK} strokeWidth={1.4} />
+        <Tx x={615} y={936} anchor="middle" size={13} fill={rolleStil(RK).c}>{`Binvert = ${binvert}`}</Tx>
+        <path d="M615 950 V1198" stroke={rolleStil(RK).c} strokeWidth={1.4} fill="none" />
+        <Tx x={891} y={936} anchor="middle" size={13} fill={rolleStil(RK).c}>{`Operation = ${op}`}</Tx>
+        <path d="M891 950 V1010" stroke={rolleStil(RK).c} strokeWidth={1.4} fill="none" />
 
-      {/* Bussene for a og B */}
-      <path d="M128 44 H146 V196" stroke={INK} strokeWidth={1.4} fill="none" />
-      <path d="M128 134 H152 V200" stroke={INK} strokeWidth={1.4} fill="none" />
-      <Tx x={150} y={20} size={11} fill={MUTED}>a og B</Tx>
+        {/* Inngangene a og b. b går til Binvert-multiplekseren, og ¬b via inverteren */}
+        <Tx x={456} y={1016} size={13} bold>{`a = ${a}`}</Tx>
+        <Tx x={456} y={1218} size={13} bold>{`b = ${b}`}</Tx>
+        <path d="M475 1022 H720" stroke={verdiFarge(a)} strokeWidth={1.4} fill="none" />
+        <path d="M475 1222 H513" stroke={verdiFarge(b)} strokeWidth={1.4} fill="none" />
+        <path d="M513 1222 H589" stroke={verdiFarge(b)} strokeWidth={1.2} fill="none" />
+        <path d="M513 1222 V1284 H527" stroke={INK} strokeWidth={1.2} fill="none" />
+        <path d="M527 1262 V1306 L563 1284 Z" fill={PANEL} stroke={INK} strokeWidth={1.2} />
+        <circle cx={568} cy={1284} r={4} fill={PANEL} stroke={INK} strokeWidth={1.2} />
+        <path d="M572 1284 H589" stroke={INK} strokeWidth={1.2} fill="none" />
+        <rect x={589} y={1198} width={56} height={122} rx={28} fill={PANEL} stroke={INK} strokeWidth={1.4} />
+        <Tx x={617} y={1226} anchor="middle" size={13} bold>0</Tx>
+        <Tx x={617} y={1288} anchor="middle" size={13} bold>1</Tx>
+        <path d="M645 1258 H735" stroke={verdiFarge(s.bi)} strokeWidth={1.4} fill="none" />
+        <Tx x={690} y={1250} anchor="middle" size={12}>{`b' = ${s.bi}`}</Tx>
 
-      {/* AND-port */}
-      <path d="M170 36 H190 A18 18 0 0 1 190 72 H170 Z" fill={PANEL} stroke={INK} strokeWidth={1.4} />
-      <path d="M146 46 H170" stroke={INK} strokeWidth={1.2} fill="none" />
-      <path d="M146 62 H170" stroke={INK} strokeWidth={1.2} fill="none" />
-      <path d="M208 54 H236" stroke={verdiFarge(s.and)} strokeWidth={1.6} fill="none" />
-      <Tx x={222} y={48} anchor="middle" size={11}>{s.and}</Tx>
+        {/* Forgreining av a og b til AND, OR og adderen */}
+        <circle cx={661} cy={1022} r={3.5} fill={INK} />
+        <path d="M661 1022 V1225 H735" stroke={INK} strokeWidth={1.2} fill="none" />
+        <path d="M661 1122 H703" stroke={INK} strokeWidth={1.2} fill="none" />
+        <circle cx={677} cy={1258} r={3.5} fill={INK} />
+        <path d="M677 1258 V1055 H720" stroke={INK} strokeWidth={1.2} fill="none" />
+        <path d="M677 1158 H703" stroke={INK} strokeWidth={1.2} fill="none" />
 
-      {/* OR-port */}
-      <path d="M170 92 Q186 110 170 128 Q198 128 212 110 Q198 92 170 92 Z" fill={PANEL} stroke={INK} strokeWidth={1.4} />
-      <path d="M146 100 H170" stroke={INK} strokeWidth={1.2} fill="none" />
-      <path d="M146 118 H170" stroke={INK} strokeWidth={1.2} fill="none" />
-      <path d="M212 110 H236" stroke={verdiFarge(s.or)} strokeWidth={1.6} fill="none" />
-      <Tx x={224} y={104} anchor="middle" size={11}>{s.or}</Tx>
+        {/* AND, OR og adderen */}
+        <path d="M720 1008 H760 A32 32 0 0 1 760 1072 H720 Z" fill={PANEL} stroke={INK} strokeWidth={1.4} />
+        <path d="M703 1108 Q742 1140 703 1172 Q765 1172 800 1140 Q765 1108 703 1108 Z" fill={PANEL} stroke={INK} strokeWidth={1.4} />
+        <rect x={735} y={1212} width={65} height={65} fill={PANEL} stroke={INK} strokeWidth={1.4} />
+        <Tx x={767} y={1250} anchor="middle" size={20} bold>+</Tx>
+        <path d="M767 976 V1186 H767 V1212" stroke={INK} strokeWidth={1.2} fill="none" />
+        <Tx x={830} y={958} anchor="middle" size={13}>{`CarryIn = ${cin}`}</Tx>
+        <path d="M767 1277 V1370" stroke={verdiFarge(s.cout)} strokeWidth={1.4} fill="none" />
+        <Tx x={767} y={1392} anchor="middle" size={13}>{`CarryOut = ${s.cout}`}</Tx>
 
-      {/* Adderer med CarryIn fra nedenfor */}
-      <rect x={170} y={150} width={56} height={44} rx={6} fill={PANEL} stroke={INK} strokeWidth={1.4} />
-      <Tx x={198} y={176} anchor="middle" bold>+</Tx>
-      <path d="M146 162 H170" stroke={INK} strokeWidth={1.2} fill="none" />
-      <path d="M146 182 H170" stroke={INK} strokeWidth={1.2} fill="none" />
-      <path d="M226 166 H236" stroke={verdiFarge(s.sum)} strokeWidth={1.6} fill="none" />
-      <Tx x={240} y={170} size={11}>{s.sum}</Tx>
-      <path d="M200 194 V214" stroke={verdiFarge(s.cout)} strokeWidth={1.6} fill="none" />
-      <Tx x={200} y={230} anchor="middle" size={12}>CarryOut = {s.cout}</Tx>
-      <path d="M186 214 V194" stroke={INK} strokeWidth={1.2} fill="none" />
-      <Tx x={6} y={222} size={12}>CarryIn = {cin}</Tx>
-      <path d="M100 218 H186 V214" stroke={INK} strokeWidth={1.2} fill="none" />
-
-      {/* Operation-multiplekseren med de tre inngangene 0, 1 og 2 */}
-      <path d="M262 30 L302 48 V176 L262 194 Z" fill={PANEL} stroke={INK} strokeWidth={1.4} />
-      <Tx x={282} y={84} anchor="middle" size={11} bold>MUX</Tx>
-      <Tx x={268} y={56} size={11}>0</Tx>
-      <Tx x={268} y={114} size={11}>1</Tx>
-      <Tx x={268} y={176} size={11}>2</Tx>
-      <path d="M236 54 H262" stroke={verdiFarge(s.and)} strokeWidth={1.4} fill="none" />
-      <path d="M236 110 H262" stroke={verdiFarge(s.or)} strokeWidth={1.4} fill="none" />
-      <path d="M236 170 H262" stroke={verdiFarge(s.sum)} strokeWidth={1.4} fill="none" />
-      <path d="M302 112 H340" stroke={verdiFarge(s.res)} strokeWidth={1.8} fill="none" />
-      <Tx x={348} y={116} size={12} bold>Result = {s.res}</Tx>
-      <path d="M282 30 V20" stroke={INK} strokeWidth={1.2} fill="none" />
-      <Tx x={282} y={14} anchor="middle" size={11}>Operation</Tx>
+        {/* Utgangene til Operation-multiplekseren */}
+        <path d="M800 1040 H864" stroke={verdiFarge(s.and)} strokeWidth={1.4} fill="none" />
+        <path d="M800 1140 H864" stroke={verdiFarge(s.or)} strokeWidth={1.4} fill="none" />
+        <path d="M800 1245 H864" stroke={verdiFarge(s.sum)} strokeWidth={1.4} fill="none" />
+        <rect x={864} y={1010} width={54} height={262} rx={27} fill={PANEL} stroke={INK} strokeWidth={1.4} />
+        <Tx x={891} y={1044} anchor="middle" size={13} bold>0</Tx>
+        <Tx x={891} y={1140} anchor="middle" size={13} bold>1</Tx>
+        <Tx x={891} y={1248} anchor="middle" size={13} bold>2</Tx>
+        <path d="M918 1140 H975" stroke={verdiFarge(s.res)} strokeWidth={1.8} fill="none" />
+        <Tx x={980} y={1145} size={13} bold>{`Result = ${s.res}`}</Tx>
+      </g>
     </Svg>
   );
 }
