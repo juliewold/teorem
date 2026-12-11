@@ -39,19 +39,23 @@ const SKJULT_PARAFRASE = new Set([
 // Alle læringsmål med en gitt kode (for eksempel «T2.2»). Samme ordlyd i flere forelesninger slås sammen til ett mål.
 export function maalForKode(kode: string): MaalVisning[] {
   const funnet = new Map<string, MaalVisning>();
-  for (const [lec, liste] of Object.entries(LAERINGSMAL_FOR_FORELESNING)) {
-    for (const mal of liste) {
-      if (mal.kode !== kode || SKJULT_PARAFRASE.has(mal.tekst)) continue;
-      const eksisterende = funnet.get(mal.tekst);
-      const lenker = mal.temaer.map(tema => ({ lec, tema, etikett: TEMA_ETIKETT[lec]?.[tema] ?? "" }));
-      if (eksisterende) {
-        for (const lenke of lenker) {
-          if (!eksisterende.lenker.some(x => x.lec === lenke.lec && x.tema === lenke.tema)) eksisterende.lenker.push(lenke);
-        }
-        if (!eksisterende.delvis && mal.delvis) eksisterende.delvis = mal.delvis;
-      } else {
-        funnet.set(mal.tekst, { kode: mal.kode, tekst: mal.tekst, delvis: mal.delvis, lenker });
+  const alle = Object.entries(LAERINGSMAL_FOR_FORELESNING).flatMap(([lec, liste]) => liste.map(mal => ({ lec, mal })))
+    .filter(({ mal }) => mal.kode === kode && !SKJULT_PARAFRASE.has(mal.tekst));
+  const nummer = (lec: string) => Number(lec.replace(/\D/g, ""));
+  for (const { lec, mal } of alle) {
+    // En delvis behandling i en tidligere forelesning, der målet blir fullt dekket senere, peker bare til den delvise
+    // undervisningen. Slike lenker hoppes over. Utvidelser i senere forelesninger (for eksempel F11 for T6.1) beholdes.
+    const dekketSenere = !!mal.delvis && alle.some(o => o.mal.tekst === mal.tekst && !o.mal.delvis && nummer(o.lec) > nummer(lec));
+    if (dekketSenere) continue;
+    const eksisterende = funnet.get(mal.tekst);
+    const lenker = mal.temaer.map(tema => ({ lec, tema, etikett: TEMA_ETIKETT[lec]?.[tema] ?? "" }));
+    if (eksisterende) {
+      for (const lenke of lenker) {
+        if (!eksisterende.lenker.some(x => x.lec === lenke.lec && x.tema === lenke.tema)) eksisterende.lenker.push(lenke);
       }
+      if (!eksisterende.delvis && mal.delvis) eksisterende.delvis = mal.delvis;
+    } else {
+      funnet.set(mal.tekst, { kode: mal.kode, tekst: mal.tekst, delvis: mal.delvis, lenker });
     }
   }
   return [...funnet.values()];
