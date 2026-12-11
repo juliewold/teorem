@@ -316,7 +316,7 @@ export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
       {/* Multipleksere og trapeser */}
       <g>
         <polygon points="820,40 846,52 846,98 820,110" fill={komp.has("pcmux") ? rolleStil("pc").bg : "var(--surface)"} stroke={komp.has("pcmux") ? rolleStil("pc").c : "var(--muted)"} opacity={komp.has("pcmux") ? 1 : 0.5} strokeWidth={komp.has("pcmux") ? 2.2 : 1.4} />
-        <text x="833" y="82" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>PCSrc</text>
+        <text x="833" y="32" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>PCSrc</text>
       </g>
       <g>
         <polygon points="470,285 492,297 492,343 470,355" fill={komp.has("amux") ? rolleStil("imm").bg : "var(--surface)"} stroke={komp.has("amux") ? rolleStil("imm").c : "var(--muted)"} opacity={komp.has("amux") ? 1 : 0.5} strokeWidth={komp.has("amux") ? 2.2 : 1.4} />
@@ -387,17 +387,21 @@ export function DatastiLab() {
         ))}
       </div>
 
+      {/* Knappene står først, og stegteksten står sist, så knappene aldri flytter seg. */}
       <div className="t4160-datasti-kontroll">
         <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>← Forrige steg</button>
-        <span className="t4160-datasti-steg-nr" aria-live="polite">Steg {steg + 1} av {STEG.length}: {STEG_TITTEL[aktivSteg]}</span>
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(STEG.length - 1, s + 1))} disabled={steg === STEG.length - 1}>Neste steg →</button>
+        <button type="button" className="t4160-knapp is-primær" onClick={() => setSteg(s => Math.min(STEG.length - 1, s + 1))} disabled={steg === STEG.length - 1}>Neste steg →</button>
         <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Start på nytt</button>
+        <span className="t4160-datasti-steg-nr" aria-live="polite">Steg {steg + 1} av {STEG.length}: {STEG_TITTEL[aktivSteg]}</span>
       </div>
 
       <div className="t4160-datasti-figur">
-        <p className="t4160-merk">
-        De sju stegene er ikke sju klokkesykluser. Dette er en enkeltsykelprosessor: alle stegene skjer i samme klokkesyklus. Stegene viser bare rekkefølgen signalene påvirker hverandre i, og klokkesyklusen må være lang nok til den tyngste veien.
-      </p>
+      <details className="t4160-utvid">
+        <summary>Hvorfor er det ikke sju klokkesykluser?</summary>
+        <div className="t4160-utvid-innhold">
+          <p className="t4160-merk">Alle stegene skjer i samme klokkesyklus. Stegene viser bare rekkefølgen signalene påvirker hverandre i, og klokkesyklusen må være lang nok til den tyngste veien.</p>
+        </div>
+      </details>
       <div className="t4160-datasti-forklaring" aria-label="Forklaring av figuren">
         <span><strong className="t4160-kontroll-1">1</strong> signalet er aktivt</span>
         <span><span className="t4160-kontroll-0">0</span> signalet er inaktivt</span>
@@ -408,16 +412,13 @@ export function DatastiLab() {
       </div>
 
       <div className="t4160-datasti-info">
-        <div className="t4160-datasti-kort">
+        <div className="t4160-datasti-kort t4160-datasti-kort-bred">
           <strong>Instruksjonen</strong>
           <KodeLinje linje={e.asm} />
           <div className="t4160-datasti-kode">
             <code>{"0x" + (e.ord >>> 0).toString(16).toUpperCase().padStart(8, "0")}</code>
           </div>
           <BitRad felt={kode.felt as Felt[]} />
-        </div>
-
-        <div className="t4160-datasti-kort">
           <strong>Kontrollord (figur 4.22)</strong>
           <div className="t4160-datasti-signaler">
             {(Object.keys(KONTROLLORD[spor.gruppe]) as Array<keyof typeof KONTROLLORD.R>).map(sig => {
