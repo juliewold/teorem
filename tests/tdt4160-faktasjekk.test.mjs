@@ -94,9 +94,9 @@ test("F1 visuell: eksamensoppgaven er et sammenleggbart kort, lukket som standar
   assert.ok(!lec1.includes("<Eksamenskort"), "F1 bruker ikke lenger det gamle eksamenskortet");
 });
 
-test("F1 visuell: «varme ut» står ved pilen og ikke over den (tekst med start-forankring etter pilen)", async () => {
+test("F1 visuell: «varme» står ved pilen med start-forankring, og den gamle sentrerte etiketten er borte", async () => {
   const figurer = await les("forelesning-01/lec1-figurer.tsx");
-  assert.ok(figurer.includes('<text x={332} y={198}'), "etiketten for varme ut er flyttet bort fra pilen");
+  assert.ok(figurer.includes('tekst="varme" tx={336} ty={182} anchor="start"'), "etiketten for varme er ikke plassert ved siden av pilen");
   assert.ok(!figurer.includes('label="varme ut"'), "den gamle etiketten sentrert over pilen er fjernet");
 });
 
