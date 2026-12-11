@@ -1,56 +1,114 @@
+import { type ReactNode } from "react";
 import { ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger";
-import { amat, beregn, splitt, type Format, type Linje } from "./lec10-logikk";
-import { DEL_ROLLE, HENDELSE_ROLLE } from "./lec10-farger";
+import { amat, beregn, splitt, tomCache, type Format, type Linje, type Resultat, type Steg } from "./lec10-logikk";
+import { BOM_BG, BOM_FARGE, DEL_ROLLE, HENDELSE_ROLLE, TREFF_FARGE } from "./lec10-farger";
 
-const rollefarge = (r: Rolle) => ({ fill: rolleStil(r).bg, stroke: rolleStil(r).c, text: rolleStil(r).tekst });
+// Farger for begreper i tekst og figurer. Tag, indeks og offset har sine adresse-roller. Treff og bom er grønne og røde.
+type Farge = { bg: string; tekst: string; c: string };
+const FARGE = {
+  treff: { bg: rolleStil(ROLLE_FOR.kilde).bg, tekst: rolleStil(ROLLE_FOR.kilde).tekst, c: TREFF_FARGE } as Farge,
+  bom: { bg: BOM_BG, tekst: BOM_FARGE, c: BOM_FARGE } as Farge,
+  tid: rolleStil(ROLLE_FOR.verdi) as Farge,
+  straff: rolleStil(ROLLE_FOR.tilstand) as Farge,
+  tag: rolleStil(DEL_ROLLE.tag) as Farge,
+  indeks: rolleStil(DEL_ROLLE.indeks) as Farge,
+  offset: rolleStil(DEL_ROLLE.offset) as Farge,
+};
+export type FargeNavn = keyof typeof FARGE;
 
-// Adressen med tag, indeks og offset i farger. Ved 32 bit grupperes bitene, slik at tekst ikke overlapper.
+// Et begrep med fast farge, brukt i formler og forklaringer: «treff», «bom», «tag» og så videre.
+export function Brikke({ f, children }: { f: FargeNavn; children: ReactNode }) {
+  const s = FARGE[f];
+  return (
+    <span style={{ background: s.bg, color: s.tekst, border: `1px solid ${s.c}`, borderRadius: 6, padding: "0 6px", fontWeight: 700, whiteSpace: "nowrap" }}>
+      {children}
+    </span>
+  );
+}
+
+// Utfallet av en tilgang, med grønn for treff og rød for bom.
+export function Utfall({ treff }: { treff: boolean }) {
+  return <Brikke f={treff ? "treff" : "bom"}>{treff ? "Treff" : "Bom"}</Brikke>;
+}
+
+// Formel som står alene. Den bruker vanlig tekst med brikker for begrepene, slik at de skilles fra resten.
+export function Formel({ children }: { children: ReactNode }) {
+  return <p className="t4160-f10-formel">{children}</p>;
+}
+
+// Adressen som bit-celler. Hver bit har sin plass, og tag, indeks og offset får sine faste farger. Ved 32 bit blir cellene
+// smalere, men alle bitene og verdiene vises fortsatt.
 export function FigurAdresse({ f, adr, visBits = true }: { f: Format; adr?: number; visBits?: boolean }) {
   const b = beregn(f);
   if (!b.gyldig) return null;
-  const deler = [
-    { navn: "Tag", bits: b.tagBit, rolle: DEL_ROLLE.tag, fra: b.offsetBit + b.indeksBit, til: f.adressebit - 1 },
-    { navn: "Indeks", bits: b.indeksBit, rolle: DEL_ROLLE.indeks, fra: b.offsetBit, til: b.offsetBit + b.indeksBit - 1 },
-    { navn: "Offset", bits: b.offsetBit, rolle: DEL_ROLLE.offset, fra: 0, til: b.offsetBit - 1 },
-  ].filter(d => d.bits > 0);
-  const bredde = 640;
-  const h = 96;
-  let x = 10;
-  const enhet = (bredde - 20) / f.adressebit;
-  const boksbredde = (d: (typeof deler)[number]) => Math.max(d.bits * enhet, 60);
-  const totalBredde = deler.reduce((s, d) => s + boksbredde(d), 0);
-  const skala = (bredde - 20) / totalBredde;
+  const n = f.adressebit;
+  const W = 720;
+  const celle = Math.min(52, (W - 40) / n);
+  const x0 = (W - celle * n) / 2;
+  const venstreX = (p: number) => x0 + (n - 1 - p) * celle;
+  type Del = { navn: string; bits: number; farge: FargeNavn; hoy: number; lav: number };
+  const alleDeler: Del[] = [
+    { navn: "Tag", bits: b.tagBit, farge: "tag", hoy: n - 1, lav: b.offsetBit + b.indeksBit },
+    { navn: "Indeks", bits: b.indeksBit, farge: "indeks", hoy: b.offsetBit + b.indeksBit - 1, lav: b.offsetBit },
+    { navn: "Offset", bits: b.offsetBit, farge: "offset", hoy: b.offsetBit - 1, lav: 0 },
+  ];
+  const deler: Del[] = alleDeler.filter(d => d.bits > 0);
+  const verdi = adr !== undefined ? splitt(adr, f) : null;
+  const delTekst = (d: (typeof deler)[number]): string => {
+    if (!verdi) return "";
+    const v = d.navn === "Tag" ? verdi.tag : d.navn === "Indeks" ? verdi.indeks : verdi.offset;
+    return v.toString(2).padStart(d.bits, "0");
+  };
+  const hoyde = verdi ? 186 : 128;
+  const hex = verdi ? `0x${(adr ?? 0).toString(16).toUpperCase().padStart(Math.ceil(n / 4), "0")}` : "";
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${bredde} ${h + 40}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`Adresseformat med ${f.adressebit} bit: ${deler.map(d => `${d.navn} ${d.bits} bit`).join(", ")}`}>
-      {deler.map((d, k) => {
-        const w = boksbredde(d) * skala;
-        const r = rollefarge(d.rolle);
-        const x0 = x;
-        x += w;
-        const verdi = adr !== undefined ? splitt(adr, f) : null;
-        const tekst = verdi
-          ? d.navn === "Tag" ? verdi.tag.toString(2).padStart(d.bits, "0")
-          : d.navn === "Indeks" ? verdi.indeks.toString(2).padStart(d.bits, "0")
-          : verdi.offset.toString(2).padStart(d.bits, "0")
-          : null;
-        return (
-          <g key={k}>
-            <rect x={x0 + 2} y={20} width={w - 4} height={44} rx={8} fill={r.fill} stroke={r.stroke} strokeWidth={2} />
-            <text x={x0 + w / 2} y={40} textAnchor="middle" style={{ fill: r.text, fontSize: 15, fontWeight: 700 }}>{d.navn}</text>
-            <text x={x0 + w / 2} y={58} textAnchor="middle" style={{ fill: r.text, fontSize: 12 }}>{d.bits} bit</text>
-            {visBits && (
-              <text x={x0 + w / 2} y={86} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>
-                bit {d.til}–{d.fra}
-              </text>
-            )}
-            {tekst && (
-              <text x={x0 + w / 2} y={108} textAnchor="middle" style={{ fill: r.text, fontSize: 13, fontWeight: 600 }}>{tekst}</text>
-            )}
-          </g>
-        );
-      })}
-    </svg></div>
+      <svg viewBox={`0 0 ${W} ${hoyde}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`Adresseformat med ${n} bit: ${deler.map(d => `${d.navn} ${d.bits} bit`).join(", ")}`}>
+        {deler.map(d => {
+          const s = FARGE[d.farge];
+          const venstre = venstreX(d.hoy);
+          const hoyreKant = venstreX(d.lav) + celle;
+          return (
+            <g key={d.navn}>
+              <rect x={venstre + 2} y={6} width={hoyreKant - venstre - 4} height={46} rx={8} strokeWidth={2} style={{ fill: s.bg, stroke: s.c }} />
+              <text x={(venstre + hoyreKant) / 2} y={26} textAnchor="middle" style={{ fill: s.tekst, fontSize: 14, fontWeight: 700 }}>{d.navn}</text>
+              <text x={(venstre + hoyreKant) / 2} y={44} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12 }}>{d.bits} bit</text>
+            </g>
+          );
+        })}
+        {Array.from({ length: n }, (_, k) => {
+          const p = n - 1 - k;
+          const d = deler.find(x => p <= x.hoy && p >= x.lav);
+          const s = d ? FARGE[d.farge] : null;
+          const bit = d && verdi ? delTekst(d)[d.hoy - p] : null;
+          return (
+            <g key={p}>
+              <rect x={venstreX(p) + 2} y={62} width={celle - 4} height={36} rx={6} strokeWidth={1.5}
+                style={{ fill: s && bit !== null ? s.bg : "var(--surface)", stroke: s ? s.c : "var(--line)" }} />
+              {bit !== null && (
+                <text x={venstreX(p) + celle / 2} y={86} textAnchor="middle" style={{ fill: s?.tekst, fontSize: 16, fontWeight: 700, fontFamily: "ui-monospace, monospace" }}>{bit}</text>
+              )}
+              {visBits && <text x={venstreX(p) + celle / 2} y={116} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{p}</text>}
+            </g>
+          );
+        })}
+        {verdi && (
+          <text x={W / 2} y={142} textAnchor="middle" style={{ fontFamily: "ui-monospace, monospace", fontSize: 15, fontWeight: 700 }}>
+            {deler.map((d, k) => (
+              <tspan key={d.navn}>
+                <tspan style={{ fill: FARGE[d.farge].c }}>{delTekst(d)}</tspan>
+                {k < deler.length - 1 && <tspan style={{ fill: "var(--muted)" }}>{"  ·  "}</tspan>}
+              </tspan>
+            ))}
+          </text>
+        )}
+        {verdi && (
+          <text x={W / 2} y={170} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13 }}>
+            Desimal {adr} · heksadesimal {hex}
+          </text>
+        )}
+      </svg>
+    </div>
   );
 }
 
@@ -71,72 +129,186 @@ export function FigurAmatBidrag({ trinn, total }: { trinn: ReturnType<typeof ama
   return (
     <div className="t4160-f10-figur-boks">
       <svg viewBox={`0 0 ${w} 130`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`Gjennomsnittlig aksesstid ${total.toFixed(2)} klokkesykler, delt i bidrag fra hvert nivå`}>
-      {trinn.map((t, k) => {
-        const { x: x1, w: w2 } = posisjoner[k];
-        const r = rolleStil(farger[k % farger.length]);
-        return (
-          <g key={k}>
-            <rect x={x1} y={30} width={w2} height={44} fill={r.bg} stroke={r.c} strokeWidth={2} />
-            {w2 > 90 && (
-              <text x={x1 + w2 / 2} y={58} textAnchor="middle" style={{ fill: r.tekst, fontSize: 13, fontWeight: 600 }}>
-                {t.bidrag.toFixed(2).replace(".", ",")}
-              </text>
-            )}
-          </g>
-        );
-      })}
-      <text x={x0} y={20} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Gjennomsnittlig aksesstid: {total.toFixed(2).replace(".", ",")} klokkesykler</text>
-      <text x={x0} y={100} style={{ fill: "var(--muted)", fontSize: 12 }}>
-        {trinn.map(t => `${t.navn}: ${kortDesimal(t.andel)} × ${t.latens}`).join("  ·  ")}
-      </text>
-    </svg></div>
+        {trinn.map((t, k) => {
+          const { x: x1, w: w2 } = posisjoner[k];
+          const r = rolleStil(farger[k % farger.length]);
+          return (
+            <g key={k}>
+              <rect x={x1} y={30} width={w2} height={44} fill={r.bg} stroke={r.c} strokeWidth={2} />
+              {w2 > 90 && (
+                <text x={x1 + w2 / 2} y={58} textAnchor="middle" style={{ fill: r.tekst, fontSize: 13, fontWeight: 600 }}>
+                  {t.bidrag.toFixed(2).replace(".", ",")}
+                </text>
+              )}
+            </g>
+          );
+        })}
+        <text x={x0} y={20} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Gjennomsnittlig aksesstid: {total.toFixed(2).replace(".", ",")} klokkesykler</text>
+        <text x={x0} y={100} style={{ fill: "var(--muted)", fontSize: 12 }}>
+          {trinn.map(t => `${t.navn}: ${kortDesimal(t.andel)} × ${t.latens}`).join("  ·  ")}
+        </text>
+      </svg>
+    </div>
   );
 }
 
-// Tegning av hurtigbufferens linjer: gyldig-bit (V), dirty-bit (D) og tag for hver linje. Brukes i alle simuleringene.
-export function Linjebrett({
-  linjer, aktivSett, aktivVei, hendelse, tagBit = 0,
-}: {
-  linjer: Linje[][];
-  aktivSett?: number;
-  aktivVei?: number | null;
-  hendelse?: "treff" | "bom" | "innlasting" | null;
-  tagBit?: number;
-}) {
-  const rader = linjer.length;
-  const rad = 38;
-  const kol = linjer[0]?.length ?? 1;
-  const w = 600;
-  const h = 40 + rader * rad + 12;
-  const kolBredde = (w - 150) / kol;
-  const hendelseRolle = hendelse === "treff" ? HENDELSE_ROLLE.treff : hendelse === "bom" ? HENDELSE_ROLLE.bom : hendelse === "innlasting" ? HENDELSE_ROLLE.innlasting : null;
+// Hurtigbufferen og hovedminnet i ett bilde. Hver linje viser gyldig-bit, dirty-bit, tag og blokk, før og etter den valgte
+// tilgangen. Pilene viser hvilken blokk som hentes inn, og hvilken som skrives til minnet.
+// `visMinne = false` brukes når en hurtigbuffer vises alene.
+export function Hurtigbufferbilde({ f, r, n, visMinne = true }: { f: Format; r: Resultat; n: number; visMinne?: boolean }) {
+  const b = beregn(f);
+  const cur: Steg | null = n > 0 ? r.steg[n - 1] : null;
+  const etter: Linje[][] = cur ? cur.linjer : tomCache(f);
+  const fore: Linje[][] = n > 1 ? r.steg[n - 2].linjer : tomCache(f);
+  const blokkNr = (adr: number) => Math.floor(adr / f.blokk);
+  const blokker = [...new Set(r.steg.map(s => blokkNr(s.adr)))].sort((x, y) => x - y);
+  // Hvor mange ganger hver blokk er skrevet til minnet, til og med aktiv tilgang.
+  const skrevet = new Map<number, number>();
+  for (const s of r.steg.slice(0, n)) {
+    if (!s.skrevetTilMinne) continue;
+    const k = s.utkastet?.dirty ? s.utkastet.blokkNr : blokkNr(s.adr);
+    skrevet.set(k, (skrevet.get(k) ?? 0) + 1);
+  }
+  const lru = f.veier > 1;
+  const rader = etter.flatMap((rad, s) => rad.map((_, v) => ({ s, v })));
+  const antRader = Math.max(rader.length, blokker.length, 1);
+  const rad = antRader > 8 ? 34 : 40;
+  const TOPP = 50;
+  const H = TOPP + antRader * rad + 30;
+  const kolonner = [
+    { navn: "Sett og vei", w: 96 },
+    { navn: "Gyldig", w: 60 },
+    { navn: "Dirty", w: 60 },
+    { navn: "Tag", w: 120 },
+    { navn: "Blokk", w: 100 },
+    ...(lru ? [{ navn: "LRU", w: 104 }] : []),
+  ];
+  const tabellBredde = kolonner.reduce((s, k) => s + k.w, 0);
+  const MX = 10;
+  const MW = 180;
+  const CX = visMinne ? 250 : 10;
+  const W = CX + tabellBredde + 10;
+  const kolX = kolonner.map((_, i) => CX + kolonner.slice(0, i).reduce((s, k) => s + k.w, 0));
+  const binaer = (t: number) => t.toString(2).padStart(b.tagBit, "0");
+  const linjeTekst = (l: Linje) => ({
+    gyldig: l.gyldig ? "1" : "0",
+    dirty: l.dirty ? "1" : "0",
+    tag: l.gyldig ? binaer(l.tag) : "–",
+    blokk: l.gyldig ? `blokk ${l.blokkNr}` : "tom",
+  });
+  const minneKant = MX + MW;
+  const arrowId = (navn: string) => `f10-hb-${navn}`;
+  const aktivBlokk = cur ? blokkNr(cur.adr) : null;
+  const minnePos = (k: number) => blokker.indexOf(k);
+  const cacheRad = (s: number, v: number) => s * f.veier + v;
+  const ym = (k: number) => TOPP + minnePos(k) * rad + (rad - 6) / 2;
+  const yc = (i: number, dy = 0) => TOPP + i * rad + (rad - 6) / 2 + dy;
+  const bane = (y1: number, y2: number) => {
+    const mx = (minneKant + CX) / 2;
+    return `M${minneKant},${y1} C${mx},${y1} ${mx},${y2} ${CX},${y2}`;
+  };
+  // Pilene. Innhenting fra minnet er gul og peker mot hurtigbufferen. Skriving til minnet er stiplet og peker mot minnet.
+  const piler: { d: string; farge: string; stiplet: boolean; mot: "cache" | "minne" }[] = [];
+  if (visMinne && cur && cur.veiValgt !== null && cur.innlastet && minnePos(blokkNr(cur.adr)) >= 0) {
+    piler.push({ d: bane(ym(blokkNr(cur.adr)), yc(cacheRad(cur.indeks, cur.veiValgt))), farge: rolleStil(HENDELSE_ROLLE.innlasting).c, stiplet: false, mot: "cache" });
+  }
+  if (visMinne && cur && cur.utkastet?.dirty && cur.veiValgt !== null && minnePos(cur.utkastet.blokkNr) >= 0) {
+    piler.push({ d: bane(ym(cur.utkastet.blokkNr), yc(cacheRad(cur.indeks, cur.veiValgt), 6)), farge: rolleStil(HENDELSE_ROLLE.dirty).c, stiplet: true, mot: "minne" });
+  }
+  if (visMinne && cur && cur.skrevetTilMinne && !cur.utkastet?.dirty && cur.veiValgt !== null && minnePos(aktivBlokk ?? -1) >= 0) {
+    piler.push({ d: bane(ym(aktivBlokk!), yc(cacheRad(cur.indeks, cur.veiValgt), -6)), farge: rolleStil(ROLLE_FOR.valg).c, stiplet: true, mot: "minne" });
+  }
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} ${h}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Linjene i hurtigbufferen med gyldig-bit, dirty-bit og tag">
-        <text x={10} y={22} style={{ fill: "var(--muted)", fontSize: 12 }}>Sett</text>
-        {Array.from({ length: kol }, (_, v) => (
-          <text key={v} x={150 + v * kolBredde + kolBredde / 2} y={22} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>
-            {kol === 1 ? "Linje" : `Vei ${v}`}
-          </text>
+      <svg viewBox={`0 0 ${W} ${H}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg"
+        aria-label="Hurtigbufferen og hovedminnet: linjene med gyldig-bit, dirty-bit, tag og blokk før og etter tilgangen, og pilene for blokker som hentes inn eller skrives til minnet">
+        <defs>
+          {[
+            { id: arrowId("innlasting"), c: rolleStil(HENDELSE_ROLLE.innlasting).c },
+            { id: arrowId("dirty"), c: rolleStil(HENDELSE_ROLLE.dirty).c },
+            { id: arrowId("valg"), c: rolleStil(ROLLE_FOR.valg).c },
+          ].map(m => (
+            <marker key={m.id} id={m.id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" style={{ fill: m.c }} />
+            </marker>
+          ))}
+        </defs>
+        {visMinne && <text x={MX} y={18} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hovedminne</text>}
+        <text x={CX} y={18} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hurtigbuffer</text>
+        {kolonner.map((k, i) => (
+          <text key={k.navn} x={kolX[i] + k.w / 2} y={TOPP - 12} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{k.navn}</text>
         ))}
-        {linjer.map((rad2, s) =>
-          rad2.map((l, v) => {
-            const y = 36 + s * rad;
-            const x = 150 + v * kolBredde + 4;
-            const aktiv = aktivSett === s && (aktivVei === v || aktivVei === undefined);
-            const stil = aktiv && hendelseRolle ? rolleStil(hendelseRolle) : { bg: "var(--surface)", c: "var(--line)", tekst: "var(--fg)" };
-            const tag = tagBit ? l.tag.toString(2).padStart(tagBit, "0") : String(l.tag);
-            return (
-              <g key={`${s}-${v}`}>
-                <rect x={x} y={y} width={kolBredde - 8} height={rad - 6} rx={6} fill={stil.bg} stroke={stil.c} strokeWidth={aktiv ? 3 : 1.5} />
-                <text x={x + 8} y={y + 20} style={{ fill: stil.tekst, fontSize: 13 }}>
-                  {l.gyldig ? `V 1 · D ${l.dirty ? 1 : 0} · tag ${tag}` : "V 0 · tom"}
-                </text>
-                <text x={10} y={y + 20} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: aktiv ? 700 : 400 }}>{s}</text>
-              </g>
-            );
-          }),
-        )}
+
+        {visMinne && blokker.map((k, i) => {
+          const y = TOPP + i * rad;
+          const s = rolleStil(ROLLE_FOR.minne);
+          const aktiv = k === aktivBlokk;
+          const aktivFarge = cur ? (cur.treff ? FARGE.treff : FARGE.bom) : null;
+          const c = skrevet.get(k) ?? 0;
+          return (
+            <g key={`m-${k}`}>
+              <rect x={MX} y={y} width={MW} height={rad - 6} rx={6} strokeWidth={aktiv ? 3 : 1.5}
+                style={{ fill: s.bg, stroke: aktiv && aktivFarge ? aktivFarge.c : s.c }} />
+              <text x={MX + 10} y={y + 15} style={{ fill: s.tekst, fontSize: 12, fontWeight: 700 }}>Blokk {k}</text>
+              <text x={MX + 10} y={y + 28} style={{ fill: s.tekst, fontSize: 11 }}>adresse {k * f.blokk}–{k * f.blokk + f.blokk - 1}</text>
+              {c > 0 && <text x={MX + MW - 8} y={y + 15} textAnchor="end" style={{ fill: s.tekst, fontSize: 11, fontWeight: 700 }}>skrevet {c}×</text>}
+            </g>
+          );
+        })}
+
+        {rader.map(({ s, v }, i) => {
+          const l = etter[s][v];
+          const g = fore[s][v];
+          const y = TOPP + i * rad;
+          const aktiv = cur !== null && cur.indeks === s && cur.veiValgt === v;
+          const stil = aktiv && cur ? (cur.treff ? FARGE.treff : FARGE.bom) : null;
+          const nu = linjeTekst(l);
+          const foer = n > 1 ? linjeTekst(g) : linjeTekst(tomCache(f)[s][v]);
+          const endret = (k: keyof ReturnType<typeof linjeTekst>) => n > 0 && foer[k] !== nu[k];
+          const celler: { k: string; tekst: string; foer: string | null }[] = [
+            { k: "sett", tekst: `Sett ${s} · vei ${v}`, foer: null },
+            { k: "gyldig", tekst: nu.gyldig, foer: endret("gyldig") ? foer.gyldig : null },
+            { k: "dirty", tekst: nu.dirty, foer: endret("dirty") ? foer.dirty : null },
+            { k: "tag", tekst: nu.tag, foer: endret("tag") ? foer.tag : null },
+            { k: "blokk", tekst: nu.blokk, foer: endret("blokk") ? foer.blokk : null },
+          ];
+          if (lru) {
+            const rang = cur ? cur.rekkefolge[s].indexOf(v) : -1;
+            const tekst = !l.gyldig ? "ledig" : rang === 0 ? "ut først" : `rang ${rang + 1}`;
+            celler.push({ k: "lru", tekst, foer: null });
+          }
+          return (
+            <g key={`c-${s}-${v}`}>
+              <rect x={CX} y={y} width={tabellBredde} height={rad - 6} rx={6} strokeWidth={aktiv ? 3 : 1.5}
+                style={{ fill: stil ? stil.bg : "var(--surface)", stroke: stil ? stil.c : "var(--line)" }} />
+              {celler.map((c, j) => {
+                const cx = kolX[j] + kolonner[j].w / 2;
+                const harFoer = c.foer !== null;
+                return (
+                  <g key={c.k}>
+                    <text x={cx} y={harFoer ? y + 15 : y + 21} textAnchor="middle"
+                      style={{ fill: stil ? stil.tekst : "var(--fg)", fontSize: 13, fontWeight: aktiv || c.k === "sett" ? 700 : 600, fontFamily: c.k === "tag" || c.k === "blokk" ? "ui-monospace, monospace" : undefined }}>
+                      {c.tekst}
+                    </text>
+                    {harFoer && (
+                      <text x={cx} y={y + 29} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>før: {c.foer}</text>
+                    )}
+                  </g>
+                );
+              })}
+            </g>
+          );
+        })}
+
+        {piler.map((p, i) => (
+          <path key={i} d={p.d} fill="none" strokeWidth={2.5} strokeDasharray={p.stiplet ? "6 5" : undefined}
+            style={{ stroke: p.farge }}
+            markerEnd={p.mot === "cache" ? `url(#${arrowId("innlasting")})` : undefined}
+            markerStart={p.mot === "minne" ? `url(#${p.farge === rolleStil(HENDELSE_ROLLE.dirty).c ? arrowId("dirty") : arrowId("valg")})` : undefined} />
+        ))}
+        <text x={10} y={H - 10} style={{ fill: "var(--muted)", fontSize: 12 }}>
+          {visMinne ? "Gul pil: blokk hentes inn fra minnet. Stiplet pil: skrives til minnet. Grønn ramme: treff. Rød ramme: bom." : "Grønn ramme: treff. Rød ramme: bom."}
+        </text>
       </svg>
     </div>
   );
@@ -162,7 +334,7 @@ export function FigurBegreper() {
         <line x1={20} y1={82} x2={20 + 4 * 37 - 4} y2={82} stroke="var(--fg)" strokeWidth={2} />
         <text x={20} y={100} style={{ fill: "var(--fg)", fontSize: 12 }}>1 ord = 4 byte = 32 bit</text>
         <line x1={20} y1={114} x2={20 + 16 * 37 - 4} y2={114} stroke="var(--fg)" strokeWidth={2} />
-        <text x={20} y={132} style={{ fill: "var(--fg)", fontSize: 12 }}>1 blokk = 16 byte, her 4 ord (byte 0–15 over)</text>
+        <text x={20} y={132} style={{ fill: "var(--fg)", fontSize: 12 }}>1 blokk = 16 byte = 4 ord</text>
         <text x={20} y={152} style={{ fill: "var(--muted)", fontSize: 12 }}>1 byte = 8 bit. Blokka er enheten som flyttes mellom nivåene.</text>
 
         <text x={20} y={184} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hurtigbufferen: linje og sett</text>
@@ -199,7 +371,7 @@ export function FigurBegreper() {
 export function FigurAssosiativ() {
   const veier = [0, 1, 2, 3];
   const w = 640;
-  const kolX = (v: number) => 110 + v * 120;
+  const kolX = (v: number) => 170 + v * 120;
   return (
     <div className="t4160-f10-figur-boks">
       <svg viewBox={`0 0 ${w} 260`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Fire-veis settassosiativ cache: indeks velger et sett, og tag sammenlignes med alle fire veier">
@@ -233,37 +405,53 @@ export function FigurAssosiativ() {
   );
 }
 
-// Skriveprinsipper: hva som skjer med cachen og minnet, for write-through og write-back.
+// Skriveprinsipper med et konkret eksempel: adresse 0 har verdien 5 i minnet og i hurtigbufferen. Så skrives 7.
+// Write-through skriver til minnet med en gang. Write-back setter dirty-bit, og minnet får verdien først ved utkasting.
 export function FigurSkriving({ politikk }: { politikk: "tilbake" | "gjennom" }) {
-  const w = 640;
-  const h = 150;
-  const boks = (x: number, y: number, t: string, sub: string, r: Rolle) => {
-    const s = rolleStil(r);
-    return (
-      <g key={t}>
-        <rect x={x} y={y} width={150} height={56} rx={10} fill={s.bg} stroke={s.c} strokeWidth={2} />
-        <text x={x + 75} y={y + 24} textAnchor="middle" style={{ fill: s.tekst, fontSize: 14, fontWeight: 700 }}>{t}</text>
-        <text x={x + 75} y={y + 43} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12 }}>{sub}</text>
-      </g>
-    );
-  };
+  const gjennom = politikk === "gjennom";
+  const prosessor = rolleStil(ROLLE_FOR.instruksjon);
+  const cache = rolleStil(ROLLE_FOR.kilde);
+  const minne = rolleStil(ROLLE_FOR.minne);
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} ${h}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={politikk === "gjennom" ? "Write-through: skrivingen går til cache og minne med en gang" : "Write-back: skrivingen går til cache, og minnet oppdateres når blokka kastes ut"}>
-      <defs>
-        <marker id="f10-skriv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
-        </marker>
-      </defs>
-      {boks(10, 46, "Prosessor", "skriver verdi", ROLLE_FOR.instruksjon)}
-      {boks(245, 46, "Hurtigbuffer", politikk === "gjennom" ? "oppdaterer blokka" : "setter dirty = 1", ROLLE_FOR.kilde)}
-      {boks(480, 46, "Minne", politikk === "gjennom" ? "oppdateres med en gang" : "oppdateres ved utkasting", ROLLE_FOR.minne)}
-      <path d="M160,74 H245" stroke="var(--muted)" strokeWidth={2} fill="none" markerEnd="url(#f10-skriv)" />
-      <path d={politikk === "gjennom" ? "M395,74 H480" : "M395,74 H480"} stroke={politikk === "gjennom" ? rolleStil(HENDELSE_ROLLE.bom).c : "var(--muted)"} strokeWidth={politikk === "gjennom" ? 3 : 1.5} strokeDasharray={politikk === "gjennom" ? undefined : "6 5"} fill="none" markerEnd="url(#f10-skriv)" />
-      <text x={w / 2} y={h - 14} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>
-        {politikk === "gjennom" ? "Hver skriving går til minnet. Ingen dirty bit trengs." : "Bare utkastede dirty blokker skrives til minnet."}
-      </text>
-    </svg></div>
+      <svg viewBox="0 0 720 176" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg"
+        aria-label={gjennom ? "Write-through: skriving av 7 til adresse 0 går til både hurtigbufferen og minnet" : "Write-back: skriving av 7 til adresse 0 går bare til hurtigbufferen, og dirty-bit settes"}>
+        <defs>
+          <marker id="f10-skriv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
+          </marker>
+        </defs>
+        <rect x={10} y={40} width={170} height={96} rx={10} fill={prosessor.bg} stroke={prosessor.c} strokeWidth={2} />
+        <text x={95} y={68} textAnchor="middle" style={{ fill: prosessor.tekst, fontSize: 14, fontWeight: 700 }}>Prosessor</text>
+        <text x={95} y={92} textAnchor="middle" style={{ fill: prosessor.tekst, fontSize: 13 }}>skriver 7</text>
+        <text x={95} y={112} textAnchor="middle" style={{ fill: prosessor.tekst, fontSize: 12 }}>til adresse 0</text>
+
+        <rect x={250} y={40} width={240} height={96} rx={10} fill={cache.bg} stroke={cache.c} strokeWidth={2} />
+        <text x={370} y={64} textAnchor="middle" style={{ fill: cache.tekst, fontSize: 13, fontWeight: 700 }}>Hurtigbuffer, blokk 0</text>
+        <text x={370} y={92} textAnchor="middle" style={{ fill: cache.tekst, fontSize: 18, fontWeight: 700 }}>5 → 7</text>
+        <text x={370} y={118} textAnchor="middle" style={{ fill: cache.tekst, fontSize: 12 }}>
+          {gjennom ? "V 1 · D 0 (samme som minnet)" : "V 1 · D 0 → 1 (endret)"}
+        </text>
+
+        <rect x={520} y={40} width={190} height={96} rx={10} fill={minne.bg} stroke={minne.c} strokeWidth={2} />
+        <text x={615} y={64} textAnchor="middle" style={{ fill: minne.tekst, fontSize: 13, fontWeight: 700 }}>Minne, adresse 0</text>
+        <text x={615} y={92} textAnchor="middle" style={{ fill: minne.tekst, fontSize: 18, fontWeight: 700 }}>{gjennom ? "5 → 7" : "5 (ikke oppdatert)"}</text>
+        <text x={615} y={118} textAnchor="middle" style={{ fill: minne.tekst, fontSize: 12 }}>
+          {gjennom ? "oppdateres med en gang" : "oppdateres ved utkasting"}
+        </text>
+
+        <path d="M180,88 H250" stroke="var(--muted)" strokeWidth={2.5} fill="none" markerEnd="url(#f10-skriv)" />
+        {gjennom ? (
+          <path d="M490,88 H520" stroke={rolleStil(ROLLE_FOR.valg).c} strokeWidth={3.5} fill="none" markerEnd="url(#f10-skriv)" />
+        ) : (
+          <path d="M490,88 H520" stroke="var(--muted)" strokeWidth={2} strokeDasharray="6 5" fill="none" markerEnd="url(#f10-skriv)" />
+        )}
+        <text x={505} y={30} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>{gjennom ? "samtidig" : "senere"}</text>
+        <text x={360} y={164} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>
+          {gjennom ? "Hver skriving går til minnet. Ingen dirty-bit trengs." : "Bare utkastede dirty blokker skrives til minnet."}
+        </text>
+      </svg>
+    </div>
   );
 }
 
@@ -271,11 +459,11 @@ export function FigurSkriving({ politikk }: { politikk: "tilbake" | "gjennom" })
 export function FigurIntegrasjon() {
   const w = 640;
   const steg = [
-    { navn: "IF", sub: "instruksjon", bu: "Instruksjons-\nhurtigbuffer", r: ROLLE_FOR.instruksjon },
-    { navn: "ID", sub: "dekodes", bu: "", r: ROLLE_FOR.kilde },
-    { navn: "EX", sub: "ALU", bu: "", r: ROLLE_FOR.valg },
-    { navn: "MEM", sub: "data", bu: "Datahurtig-\nbuffer", r: ROLLE_FOR.minne },
-    { navn: "WB", sub: "skriver", bu: "", r: ROLLE_FOR.mål },
+    { navn: "IF", sub: "instruksjon", r: ROLLE_FOR.instruksjon },
+    { navn: "ID", sub: "dekodes", r: ROLLE_FOR.kilde },
+    { navn: "EX", sub: "ALU", r: ROLLE_FOR.valg },
+    { navn: "MEM", sub: "data", r: ROLLE_FOR.minne },
+    { navn: "WB", sub: "skriver", r: ROLLE_FOR.mål },
   ];
   const bredde = 110;
   return (

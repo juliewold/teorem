@@ -15,3 +15,9 @@ export const HENDELSE_ROLLE = {
   bom: ROLLE_FOR.kilde2, // bom, rosa
   innlasting: ROLLE_FOR.tilstand, // blokk hentes fra minnet, amber
 } as const satisfies Record<string, Rolle>;
+
+// Treff og bom skal være grønne og røde, slik at de skiller seg fra alt annet. Grønn er rs1-fargen fra paletten, og rød
+// er samme rød som flush i forelesning 8, så feil og tomme steg har samme farge i hele faget.
+export const TREFF_FARGE = "#15803d";
+export const BOM_FARGE = "#b91c1c";
+export const BOM_BG = "#fee2e2";

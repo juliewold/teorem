@@ -631,6 +631,8 @@
 .fl-root .t4160-f10-mellom ol { padding-left: 1.2rem; display: grid; gap: 4px; }
 .fl-root .t4160-f10-fire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 700px) { .fl-root .t4160-f10-fire { grid-template-columns: 1fr; } }
+.fl-root .t4160-f10-stabel { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 12px; min-width: 0; }
+.fl-root .t4160-f10-formel { margin: 8px 0; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface); font-family: ui-monospace, monospace; font-size: 0.98rem; line-height: 1.8; overflow-x: auto; }
 .fl-root .t4160-f10-kort { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--surface); min-width: 0; }
 .fl-root .t4160-f10-kort h4 { margin: 0 0 4px; }
 .fl-root .t4160-f10-forklaring { margin: 6px 0; line-height: 1.5; }
