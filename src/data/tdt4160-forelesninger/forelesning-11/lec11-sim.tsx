@@ -1,9 +1,9 @@
 import { useMemo, useState, type ReactNode } from "react";
 import {
-  beregnOppsett, delAdresse, effektivAksesstid, eatLedd, kjorMinne, kjorTlb, lagSidetabell, oppslag, oversett,
-  type Oppsett, type Sidetabell,
+  TIDER_OPPSLAG, beregnOppsett, delAdresse, effektivAksesstid, eatLedd, kjorMinne, kjorTlb, lagSidetabell, oversett,
+  type Oppsett, type Sidetabell, type Utfall,
 } from "./lec11-logikk";
-import { FigurAdresseDeling, FigurOppslagskjede, FigurOversettelse, FigurVirtuellFysisk } from "./lec11-visuelt";
+import { FigurAdresseDeling, FigurMinnehierarki, FigurOversettelse, FigurVirtuellFysisk } from "./lec11-visuelt";
 import { ADRESSE_ROLLE, MINNE_ROLLE } from "./lec11-farger";
 import { rolleStil } from "../shared/farger";
 
@@ -295,31 +295,26 @@ export function SimSidefeil() {
 
 // ---- Simulering 6: oppslag gjennom hele minnehierarkiet ----
 
-const TIDER_6 = { tlbTid: 1, tabellTid: 100, cacheTid: 4, minneTid: 100, diskTid: 1_000_000 };
-const SCENARIER_6 = [
-  { navn: "TLB-treff, cache-treff", p: { tlbTreff: true, sidetabellGyldig: true, cacheTreff: true } },
-  { navn: "TLB-bom, siden i minnet, cache-bom", p: { tlbTreff: false, sidetabellGyldig: true, cacheTreff: false } },
-  { navn: "Sidefeil", p: { tlbTreff: false, sidetabellGyldig: false, cacheTreff: false } },
+const UTFALL_6: { navn: string; utfall: Utfall }[] = [
+  { navn: "TLB-treff, cache-treff", utfall: "treff" },
+  { navn: "TLB-bom, siden i minnet, cache-bom", utfall: "tlb-bom" },
+  { navn: "Sidefeil", utfall: "sidefeil" },
 ];
 
-// Samme virtuelle adresse kan gi helt ulik tid, avhengig av hvilke nivåer som treffer.
+// Samme virtuelle adresse kan gi helt ulik tid, avhengig av hvilke nivåer som treffer. Figuren viser de samme tallene som utregningen.
 export function SimOppslag() {
   const [sc, setSc] = useState(0);
-  const r = oppslag({ ...SCENARIER_6[sc].p, ...TIDER_6 });
   return (
     <Simboks tittel="Simulering 6: oppslag gjennom TLB, sidetabell, cache og minne" label="Simulering 6: oppslag gjennom hele minnehierarkiet">
-      <p className="t4160-f11-sim-tekst">Velg et utfall, og se hvilke nivåer som brukes, og hvor mye tid hvert nivå tar.</p>
+      <p className="t4160-f11-sim-tekst">Velg et utfall. Figuren viser adressen 0x2971 steg for steg, med bitene som brukes i hvert nivå.</p>
       <div className="t4160-f11-knapperad" role="group" aria-label="Velg scenario">
-        {SCENARIER_6.map((s, i) => (
+        {UTFALL_6.map((s, i) => (
           <button key={s.navn} type="button" className={`t4160-knapp${sc === i ? " t4160-f11-aktiv" : ""}`} onClick={() => setSc(i)}>{s.navn}</button>
         ))}
       </div>
-      <FigurOppslagskjede skritt={r.skritt} totalt={r.totalt} />
-      <ul className="t4160-f11-formler">
-        {r.skritt.map((s, i) => <li key={i}><strong>{s.navn}:</strong> {s.hva}</li>)}
-      </ul>
+      <FigurMinnehierarki utfall={UTFALL_6[sc].utfall} />
       <p className="t4160-f11-merk">
-        Tider: TLB {TIDER_6.tlbTid}, sidetabell {TIDER_6.tabellTid}, cache {TIDER_6.cacheTid}, minne {TIDER_6.minneTid} og disk {nb(TIDER_6.diskTid)} klokkesykler.
+        Tidene er modellverdier: TLB {TIDER_OPPSLAG.tlbTid}, sidetabell {TIDER_OPPSLAG.tabellTid}, cache {TIDER_OPPSLAG.cacheTid}, minne {TIDER_OPPSLAG.minneTid} og disk {nb(TIDER_OPPSLAG.diskTid)} klokkesykler.
       </p>
     </Simboks>
   );

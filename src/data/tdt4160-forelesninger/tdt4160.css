@@ -677,3 +677,34 @@
 .fl-root .t4160-f11-lag-vmm { border-color: var(--accent, #7c3aed); font-weight: 600; }
 .fl-root .t4160-f11-fyll { display: grid; gap: 8px; margin: 10px 0; }
 .fl-root .t4160-f11-svar { font-weight: 700; }
+
+/* Forelesning 11: figurer for bitdeling, oppslag, bom-typer og kombinasjoner. Alle farger kommer fra rollene i lec11-farger.ts. */
+.fl-root .t4160-f11-rad { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; min-width: 0; }
+.fl-root .t4160-f11-radtittel { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.fl-root .t4160-f11-felt-rad { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; min-width: 0; }
+.fl-root .t4160-f11-felt { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 8px; border: 1px solid; border-radius: 6px; min-width: 0; max-width: 100%; }
+.fl-root .t4160-f11-felt-bits { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; letter-spacing: 0.03em; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-felt-navn { font-size: 0.72rem; opacity: 0.9; text-align: center; }
+.fl-root .t4160-f11-flyt-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.fl-root .t4160-f11-flyt-steg { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-f11-flyt-nr { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); font-weight: 600; font-size: 0.9rem; }
+.fl-root .t4160-f11-flyt-innhold { flex: 1; min-width: 0; }
+.fl-root .t4160-f11-flyt-hode { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between; }
+.fl-root .t4160-f11-flyt-tittel { font-weight: 600; }
+.fl-root .t4160-f11-flyt-tid { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f11-flyt-tekst { margin: 6px 0 0; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-flyt-sum { margin: 10px 0 0; }
+.fl-root .t4160-f11-chip { display: inline-block; font-size: 0.85rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); margin-right: 2px; }
+.fl-root .t4160-f11-bom-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.fl-root .t4160-f11-bom-kort { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-f11-bom-kort p { margin: 6px 0 0; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-bom-navn { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+.fl-root .t4160-f11-kombi { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.fl-root .t4160-f11-kombi-kort { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.fl-root .t4160-f11-kombi-kort p { margin: 0; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.fl-root .t4160-f11-verdikt { align-self: flex-start; padding: 1px 10px; border-radius: 999px; border: 1px solid; font-weight: 600; font-size: 0.85rem; }
+.fl-root .t4160-f11-utvid { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
+.fl-root .t4160-f11-utvid > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.fl-root .t4160-f11-utvid[open] > summary { margin-bottom: 8px; }
+.fl-root .t4160-ek-kildenote { font-size: 0.92rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; margin: 0 0 10px; overflow-wrap: anywhere; }
