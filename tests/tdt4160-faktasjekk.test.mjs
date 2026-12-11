@@ -62,3 +62,23 @@ test("Eksamenskort har løsning åpen som standard i delt komponent", async () =
   const kilde = await les("shared/eksamenskort.tsx");
   assert.match(kilde, /startApen = true/);
 });
+
+// ---- Forelesning 1 ----
+
+test("F1 T1.2: transistoren beskrives som styrt av et elektrisk signal, ikke som strømstyrt (læreboken: switch controlled by an electric signal)", async () => {
+  const kilde = await les("forelesning-01/lec1.tsx");
+  assert.ok(!kilde.includes("en strømstyrt bryter"), "transistorbeskrivelsen er upresis");
+  assert.ok(kilde.includes("styres av et elektrisk signal"), "mangler presis beskrivelse av transistoren");
+});
+
+test("F1 T1.2: applikasjonsprogramvare og systemprogramvare er definert", async () => {
+  const kilde = await les("forelesning-01/lec1.tsx");
+  assert.ok(kilde.includes("Applikasjonsprogramvaren er programmene du bruker"), "mangler definisjon av applikasjonsprogramvare");
+  assert.ok(kilde.includes("Systemprogramvaren ligger mellom applikasjonen og maskinvaren"), "mangler plassering av systemprogramvare");
+});
+
+test("F1 øvinger: øvingsopplegget følger semesterplanen (én øving i uke 36–46, Ø1 i uke 35)", async () => {
+  const kilde = await les("forelesning-01/lec1.tsx");
+  assert.ok(kilde.includes("én øving hver uke fra uke 36 til og med uke 46"), "feil beskrivelse av øvingsuker");
+  assert.ok(!kilde.includes("Det er én øving i uke 36–46"), "gammel, upresis formulering finnes fortsatt");
+});

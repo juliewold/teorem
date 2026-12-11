@@ -211,7 +211,7 @@ export function Tema12() {
     <div className="t4160-tema">
       <section>
         <h3>Fra programmet til maskinvaren</h3>
-        <p>Programmet du skriver, går gjennom flere lag før det kjøres på maskinvaren. Kompilatoren oversetter høynivåkode til maskinkode. Operativsystemet håndterer inn- og utdata og fordeler minnet mellom programmene.</p>
+        <p>Programmet du skriver, går gjennom flere lag før det kjøres på maskinvaren. Applikasjonsprogramvaren er programmene du bruker, for eksempel nettleseren eller et spill. Systemprogramvaren ligger mellom applikasjonen og maskinvaren, og består av operativsystemet og kompilatoren. Kompilatoren oversetter høynivåkode til maskinkode. Operativsystemet håndterer inn- og utdata og fordeler minnet mellom programmene.</p>
         <Figur>
           <FigurAbstraksjon />
         </Figur>
@@ -238,7 +238,7 @@ export function Tema12() {
 
       <section>
         <h3>Transistorer og integrerte kretser</h3>
-        <p>En <strong>transistor</strong> er en strømstyrt bryter. Den er av eller på, og det er nok til å bygge logiske kretser.</p>
+        <p>En <strong>transistor</strong> er en bryter som er av eller på, og styres av et elektrisk signal (i praksis spenningen på porten). Det er nok til å bygge logiske kretser.</p>
         <Figur>
           <FigurTransistor />
         </Figur>
@@ -317,7 +317,7 @@ export function OversiktF1() {
       <ReferansekortKnapp />
 
       <h3>Øvinger</h3>
-      <p>Det er seks teoriøvinger (TØ1–TØ6) og fem praktiske øvinger (PØ1–PØ5). Alle må være godkjent for å gå opp til eksamen. Det er én øving i uke 36–46, og Ø1 er i uke 35. Øvingene leveres i INGInious, og programmene kjøres i Ripes.</p>
+      <p>Det er seks teoriøvinger (TØ1–TØ6) og fem praktiske øvinger (PØ1–PØ5). Alle må være godkjent for å gå opp til eksamen. Det skal leveres én øving hver uke fra uke 36 til og med uke 46. Ø1 er en forelesning om øvingsopplegget i uke 35. Øvingene leveres i INGInious, og programmene kjøres i Ripes.</p>
     </div>
   );
 }
