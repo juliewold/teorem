@@ -448,7 +448,8 @@ export function cpi(fordeling: Record<InstruksjonsType, number>): number {
 // Tid for å kjøre én instruksjon i enkeltsykelprosessoren og flersykelprosessoren.
 // Enkeltsyklus: klokkeperioden er lengste sti. Flersykel: klokkeperioden er lengste steg.
 // Eksemplet er ikke fullstendig: setup-tid og overhead for registre og multipleksere er utelatt.
-export const LATENS_PS = { instruksjonsminne: 200, registerLes: 100, registerSkriv: 100, alu: 200, datminne: 200 } as const;
+// Add 1 (PC + 4) og Add 2 (branch-adderen) står i latenstabellen i forelesningen. De er ikke på lw-stien, så de påvirker ikke klokkeperioden.
+export const LATENS_PS = { instruksjonsminne: 200, registerLes: 100, registerSkriv: 100, alu: 200, datminne: 200, add1: 50, add2: 200 } as const;
 
 export function enkeltsyklusLatens(type: InstruksjonsType): number {
   const { instruksjonsminne, registerLes, registerSkriv, alu, datminne } = LATENS_PS;

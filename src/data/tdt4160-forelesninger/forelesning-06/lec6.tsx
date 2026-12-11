@@ -270,6 +270,8 @@ export function Tema66() {
           <tr><td>Registre, skriv</td><td>{LATENS_PS.registerSkriv}</td></tr>
           <tr><td>ALU</td><td>{LATENS_PS.alu}</td></tr>
           <tr><td>Datminne</td><td>{LATENS_PS.datminne}</td></tr>
+          <tr><td>Add 1</td><td>{LATENS_PS.add1}</td></tr>
+          <tr><td>Add 2</td><td>{LATENS_PS.add2}</td></tr>
         </tbody>
       </table>
       <p>Enkeltsyklus: R-type 600 ps, lw 800 ps, sw 700 ps og beq 500 ps. Lengste sti, lw, gir klokkeperioden 800 ps. Med 200 ps slack blir makshastigheten 1 / (800 + 200) ps = 1 GHz.</p>
