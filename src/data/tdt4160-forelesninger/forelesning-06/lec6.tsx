@@ -1,8 +1,9 @@
 import { type ReactNode } from "react";
 import { Figur } from "../shared/innhold";
 import { EksamenD24Flersykel, EksamenD25Flyttall, EksamenK26Flersykel, EksamenK26Flyttall } from "./lec6-eksamen";
-import { FeltBits, FeltBits8, FigurDatasti, FigurLwSti, FigurTallinje, FigurTilstander } from "./lec6-visuelt";
-import { SimFlersyklus, SimIeee, SimKonvertering, SimRegning, SimToy, SimYtelse } from "./lec6-sim";
+import { FeltBits, FeltBits8, FigurLwSti, FigurTallinje } from "./lec6-visuelt";
+import { FlersyklusDatasti, FlersyklusLab } from "./lec6-datasti";
+import { SimIeee, SimKonvertering, SimRegning, SimToy, SimYtelse } from "./lec6-sim";
 import { EKSAMENSSIGNAL, LAREBOKSIGNAL, LATENS_PS, SINGLE, SYKEL_BEGRUNNELSE, TILSTANDER, tilFlyttall, toyFraBits } from "./lec6-logikk";
 
 // Forelesning 6: flyttall og flersykelprosessoren. Eksamen styrer innholdet, og figurene og simuleringene
@@ -183,7 +184,7 @@ export function Tema64() {
         <li><strong>ALUOut</strong> holder resultatet fra ALU-en til neste sykel.</li>
       </ul>
       <Figur tekst="Datastien. Minne og ALU brukes flere ganger per instruksjon, og de nye registrene holder verdier mellom syklusene.">
-        <FigurDatasti />
+        <FlersyklusDatasti />
       </Figur>
     </div>
   );
@@ -205,10 +206,7 @@ export function Tema65() {
       <p>Samme instruksjon har ulike signaler i ulike sykler. Kontrollenheten må derfor vite hvilken syklus den er i, og den lagrer dette i et tilstandsregister.</p>
 
       <h3>2. Tilstandsdiagrammet</h3>
-      <p>Hver instruksjonstype har sin egen vei gjennom diagrammet. Tilstand 0 og 1 er felles for alle.</p>
-      <Figur tekst="Tilstandsmaskinen med tilstandene 0 til 8. Den aktive tilstanden er markert.">
-        <FigurTilstander />
-      </Figur>
+      <p>Hver instruksjonstype har sin egen vei gjennom diagrammet. Tilstand 0 og 1 er felles for alle. Diagrammet vises sammen med datastien i seksjon 4, slik at du ser hvilken tilstand som er aktiv i hver syklus.</p>
       <ul>
         {(["R", "lw", "sw", "beq"] as const).map(t => <li key={t}><strong>{t}:</strong> {SYKEL_BEGRUNNELSE[t]}</li>)}
       </ul>
@@ -238,8 +236,8 @@ export function Tema65() {
       <p>Eksamensoppgavene bruker signalene i sine egne figurer, og løsningsforslagene godtar flere svar der signalet er «don't care». Læreboken har en mer detaljert tilstandsmaskin, med PCSource, RegDst og PCWriteCond i tillegg. Bruk bare de signalene som oppgaven nevner, og de som påvirker resultatet.</p>
 
       <h3>4. Følg én instruksjon</h3>
-      <p>Velg instruksjonstype og gå én syklus om gangen. Legg merke til at kontrollordet endrer seg for hver tilstand.</p>
-      <SimFlersyklus />
+      <p>Velg instruksjonstype og gå én syklus om gangen. Figuren, tilstandsdiagrammet og kontrollsignalene oppdateres sammen, og de aktive delene er farget.</p>
+      <FlersyklusLab />
 
       <h3>5. Eksamensoppgavene</h3>
       <EksamenK26Flersykel />

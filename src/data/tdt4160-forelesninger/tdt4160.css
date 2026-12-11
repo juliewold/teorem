@@ -420,6 +420,24 @@
 .fl-root .t4160-sim { overflow-x: auto; }
 .fl-root .t4160-sim-felt { width: 72px; min-height: 30px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); font: inherit; font-variant-numeric: tabular-nums; }
 
+/* Forelesning 6: den koordinerte datastien og tilstandsdiagrammet (samme layout som datastien i forelesning 4) */
+.fl-root .t4160-f6lab.t4160-sim { display: flex; flex-direction: column; gap: 12px; container-type: inline-size; overflow: visible; }
+.fl-root .t4160-f6lab-hoved { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.fl-root .t4160-f6lab-venstre { display: grid; gap: 8px; min-width: 0; }
+.fl-root .t4160-f6lab-hoyre { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.fl-root .t4160-f6lab-kontroll { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fl-root .t4160-f6lab-sykler { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 4px; list-style: none; margin: 0; padding: 0; }
+.fl-root .t4160-f6lab-sykler .t4160-datasti-trinn-knapp { font-size: 0.8rem; }
+.fl-root .t4160-f6lab-figur { overflow: visible; }
+.fl-root .t4160-f6lab .t4160-f6-svg { max-width: none; min-width: 0; }
+.fl-root .t4160-f6lab-farge { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.fl-root .t4160-f6lab-forklaring p { margin: 0; line-height: 1.5; }
+.fl-root .t4160-f6-tilstand-svg { width: 100%; height: auto; display: block; max-width: 420px; margin: 0 auto; }
+@container (min-width: 1000px) {
+  .fl-root .t4160-f6lab-hoved { grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); gap: 16px; }
+  .fl-root .t4160-f6lab-venstre { position: sticky; top: 176px; }
+}
+
 /* Forelesning 6: bitfelt for flyttall og figurer for datastien og tilstandsmaskinen */
 .fl-root .t4160-f6-felt { display: flex; flex-direction: column; gap: 12px; margin: 10px 0; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .fl-root .t4160-f6-gruppe { display: flex; flex-direction: column; gap: 6px; }
