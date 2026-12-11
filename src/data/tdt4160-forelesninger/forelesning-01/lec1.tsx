@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { Eksamenskort, LosningSteg, Steg, Tall } from "../shared/eksamenskort";
+import { LosningSteg, Steg, Tall } from "../shared/eksamenskort";
+import { Oppgavekort } from "../shared/oppgavekort";
 import { KunnskapsTag } from "../shared/innhold";
 import { ReferansekortKnapp } from "../shared/referansekort";
 import { FigurAbstraksjon, FigurBitByteOrd, FigurFemKomponenter, FigurInnUt, FigurInstruksjonssyklus, FigurLagretProgram, FigurPrefiks, FigurProduksjon, FigurTransistor } from "./lec1-figurer";
@@ -102,7 +103,7 @@ export function Tema11() {
     <div className="t4160-tema">
       <section>
         <h3>Datamaskiner</h3>
-        <p>En datamaskin tar inn data, utfører et program og gir ut et resultat. Et program består av enkle steg som kalles <strong>instruksjoner</strong>.</p>
+        <p>En datamaskin tar inn data, utfører et program og gir ut et resultat. Et program består av enkle steg som kalles <span className="t4160-nokkel">instruksjoner</span>.</p>
         <Figur>
           <FigurInnUt />
         </Figur>
@@ -128,7 +129,7 @@ export function Tema11() {
 
       <section>
         <h3>Størrelser og prefiks</h3>
-        <p><strong>Desimale</strong> prefiks er 10-er-potenser: KB, MB, GB. <strong>Binære</strong> prefiks er 2-er-potenser: KiB, MiB, GiB. Samme navn gir ulike tall.</p>
+        <p><span className="t4160-nokkel">Desimale</span> prefiks er 10-er-potenser: KB, MB, GB. <span className="t4160-nokkel">Binære</span> prefiks er 2-er-potenser: KiB, MiB, GiB. Samme navn gir ulike tall.</p>
         <Figur>
           <FigurBitByteOrd />
         </Figur>
@@ -155,14 +156,12 @@ export function Tema11() {
       </section>
 
       <section>
-        <h3>Illustrasjon: fra bit til adresse</h3>
-        <p>Dette er en enkel illustrasjon av bit, adresser og enheter. Den er ikke en eksamensoppgave.</p>
-        <Eksamenskort
+        <Oppgavekort
           kilde="Illustrasjon"
+          tittel="Adresser i 32 bit"
           type="illustrasjon"
           oppgave={<p>Adressene er 32 bit, og minnet er byte-adressert. Hvor mange byte kan prosessoren adressere, og hvor mange GiB er det?</p>}
           kunne={["potenser av 2", "GiB er 2³⁰ byte"]}
-          finne={<p>Antall byte som kan adresseres, og størrelsen i GiB.</p>}
           losning={
             <LosningSteg>
               <Steg tittel="Antall adresser" hvorfor="Hvert bit kan være 0 eller 1. Med 32 bit blir det 2³² mulige adresser.">
@@ -238,19 +237,14 @@ export function Tema12() {
 
       <section>
         <h3>Transistorer og integrerte kretser</h3>
-        <p>En <strong>transistor</strong> er en bryter som er av eller på, og styres av et elektrisk signal (i praksis spenningen på porten). Det er nok til å bygge logiske kretser.</p>
+        <p>En <span className="t4160-nokkel">transistor</span> er en bryter som er av eller på, og styres av et elektrisk signal (i praksis spenningen på porten). Det er nok til å bygge logiske kretser.</p>
         <Figur>
           <FigurTransistor />
         </Figur>
-        <p>En <strong>integrert krets</strong> er en brikke med mange transistorer, laget av silisium. Den lages i mange steg.</p>
+        <p>En <span className="t4160-nokkel">integrert krets</span> er en brikke med mange transistorer, laget av silisium. Den lages i mange steg.</p>
         <Figur>
           <FigurProduksjon />
         </Figur>
-      </section>
-
-      <section>
-        <h3>Eksamensoppgaver</h3>
-        <p>Oppgaver om datastien og kontrollsignalene står i forelesning 4, der komponentene er gjennomgått i detalj.</p>
       </section>
 
       <section>
@@ -312,8 +306,7 @@ export function OversiktF1() {
       </Boks>
 
       <h3>Referansekortet</h3>
-      <p>RISC-V Reference Card TDT4160 er et oppslagskort med registernavn, instruksjonsformater og pseudoinstruksjoner. Du trenger det fra forelesning 2, ikke i denne forelesningen.</p>
-      <p>Opcode- og funct-verdiene står ikke på kortet. Når du trenger dem, står de i oppgaven.</p>
+      <p>Kortet brukes fra forelesning 2. Opcode- og funct-verdiene står ikke på kortet, men i oppgaven.</p>
       <ReferansekortKnapp />
 
       <h3>Øvinger</h3>

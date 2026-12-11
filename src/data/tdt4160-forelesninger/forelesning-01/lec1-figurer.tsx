@@ -65,7 +65,8 @@ export function FigurInnUt() {
       <text x={320} y={118} textAnchor="middle" style={{ fill: MUTED }} fontSize={12}>steg for steg</text>
       <Pil id="l1-inn-ut" x1={395} y1={100} x2={455} y2={100} label="ut" labelY={92} />
       <Box x={460} y={60} w={160} h={80} title="Utdata" sub="skjerm, lyd, fil" />
-      <Pil id="l1-inn-ut" x1={320} y1={180} x2={320} y2={204} label="varme ut" labelX={350} labelY={198} />
+      <Pil id="l1-inn-ut" x1={320} y1={180} x2={320} y2={204} />
+      <text x={332} y={198} style={{ fill: MUTED }} fontSize={12}>varme ut</text>
     </Figure>
   );
 }
@@ -281,7 +282,6 @@ export function FigurInstruksjonssyklus() {
       })}
       <path d={`M ${16 + 4 * (w + gap) + w / 2} ${y + h} Q 320 ${y + h + 110} ${16 + w / 2} ${y + h}`} fill="none" stroke={MUTED} strokeWidth={1.8} />
       <Tx x={320} y={y + h + 74} anchor="middle" fill={MUTED} size={13}>PC øker, og neste instruksjon hentes</Tx>
-      <Tx x={20} y={246} fill={MUTED} size={12}>Instruksjoner og data ligger i samme minne. Prosessoren ser bare tall.</Tx>
     </Figure>
   );
 }
