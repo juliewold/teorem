@@ -64,6 +64,12 @@ export function KodingsSteg() {
       {feil && <p className="t4160-feil" role="alert">{feil}</p>}
       {k && (
         <>
+          <div className="t4160-lab-kontroll">
+            <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
+            <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(6, s + 1))} disabled={steg >= 6}>Neste steg</button>
+            <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Start på nytt</button>
+            <span className="t4160-merk">Steg {steg} av 6</span>
+          </div>
           <p className="t4160-sim-linje"><KodeLinje linje={linje} /></p>
           <ol className="t4160-steg-liste">
             {steg >= 1 && (
@@ -119,10 +125,6 @@ export function KodingsSteg() {
               </Steg>
             )}
           </ol>
-          <div className="t4160-forhand" role="group" aria-label="Kjøring">
-            <button type="button" onClick={() => setSteg(s => Math.min(6, s + 1))} disabled={steg >= 6}>Neste steg</button>
-            <button type="button" onClick={() => setSteg(0)}>Start på nytt</button>
-          </div>
         </>
       )}
     </div>
@@ -185,6 +187,12 @@ export function DekodingsSteg() {
       {feil && <p className="t4160-feil" role="alert">{feil}</p>}
       {d && (
         <>
+          <div className="t4160-lab-kontroll">
+            <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
+            <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(6, s + 1))} disabled={steg >= 6}>Neste steg</button>
+            <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Start på nytt</button>
+            <span className="t4160-merk">Steg {steg} av 6</span>
+          </div>
           <ol className="t4160-steg-liste">
             {steg >= 1 && (
               <Steg nr={1} tittel="Gjør om til binær: 32 bit, fra bit 31 til bit 0">
@@ -237,10 +245,6 @@ export function DekodingsSteg() {
               </Steg>
             )}
           </ol>
-          <div className="t4160-forhand" role="group" aria-label="Kjøring">
-            <button type="button" onClick={() => setSteg(s => Math.min(6, s + 1))} disabled={steg >= 6}>Neste steg</button>
-            <button type="button" onClick={() => setSteg(0)}>Start på nytt</button>
-          </div>
         </>
       )}
     </div>
@@ -314,6 +318,13 @@ export function ProgramSteg({ start = PROGRAMMER[0].id }: { start?: string }) {
       </div>
       <p className="t4160-merk">{program.forklaring}</p>
 
+      <div className="t4160-lab-kontroll">
+        <button type="button" className="is-primær" onClick={neste} disabled={ferdig}>Neste steg</button>
+        <button type="button" onClick={() => setHistorikk(h => (h.length > 1 ? h.slice(0, -1) : h))} disabled={historikk.length <= 1}>Angre</button>
+        <button type="button" onClick={kjorAlt} disabled={ferdig}>Kjør alt</button>
+        <button type="button" onClick={() => setHistorikk([nyMaskin(0)])}>Start på nytt</button>
+      </div>
+
       <div className="t4160-programrad">
         <div className="t4160-programkol">
           <h4>Kode</h4>
@@ -344,12 +355,6 @@ export function ProgramSteg({ start = PROGRAMMER[0].id }: { start?: string }) {
       )}
       {maskin.sisteEndring && <p className="t4160-merk">Sist endret: {maskin.sisteEndring.tekst}.</p>}
 
-      <div className="t4160-forhand" role="group" aria-label="Kjøring">
-        <button type="button" onClick={neste} disabled={ferdig}>Neste steg</button>
-        <button type="button" onClick={() => setHistorikk(h => (h.length > 1 ? h.slice(0, -1) : h))} disabled={historikk.length <= 1}>Angre</button>
-        <button type="button" onClick={kjorAlt} disabled={ferdig}>Kjør alt</button>
-        <button type="button" onClick={() => setHistorikk([nyMaskin(0)])}>Start på nytt</button>
-      </div>
       <p className="t4160-merk">Farger: samme rolle har samme farge som i bitfeltene. Gult er PC.</p>
     </div>
   );
