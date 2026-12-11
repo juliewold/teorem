@@ -39,7 +39,7 @@ const TRINN = [
 
 export function Tema31() {
   return (
-    <div className="t4160-tema t4160-visuell">
+    <div className="t4160-tema t4160-visuell t4160-f3">
       <p className="t4160-ingress">En instruksjon er et 32-bit tall. Feltene står alltid på samme sted, og det forteller maskinen hva den skal gjøre.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>Koding og dekoding</span>
@@ -90,7 +90,7 @@ export function Tema31() {
 
 export function Tema32() {
   return (
-    <div className="t4160-tema t4160-visuell">
+    <div className="t4160-tema t4160-visuell t4160-f3">
       <p className="t4160-ingress">Programmet tar beslutninger ved å endre PC. PC er adressen til instruksjonen som kjøres.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>beq og bne endrer PC</span>
@@ -130,7 +130,7 @@ export function Tema32() {
 
 export function Tema33() {
   return (
-    <div className="t4160-tema t4160-visuell">
+    <div className="t4160-tema t4160-visuell t4160-f3">
       <p className="t4160-ingress">En funksjon må huske hvor den ble kalt fra, og må ikke ødelegge det den kallende funksjonen trenger. Stakken gjør det.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>Seks steg ved et funksjonskall</span>
@@ -181,7 +181,7 @@ export function Tema34() {
   const lui = koding("lui x1, 0xababa");
   const addi = koding("addi x1, x1, 0x789");
   return (
-    <div className="t4160-tema t4160-visuell">
+    <div className="t4160-tema t4160-visuell t4160-f3">
       <p className="t4160-ingress">Ikke alt får plass i én instruksjon. Store konstanter settes sammen i to steg, og tekst er bare tall i minnet.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>Store konstanter med lui og addi</span>
@@ -281,7 +281,7 @@ export function Tema34() {
 
 export function OversiktF3() {
   return (
-    <div className="t4160-tema t4160-visuell">
+    <div className="t4160-tema t4160-visuell t4160-f3">
       <p className="t4160-ingress">Denne forelesningen lærer deg å lese og skrive RISC-V-instruksjoner, og å følge hva de gjør med registrene, minnet og PC. Start med eksamensoppgaven, og bruk figurene og simuleringene til å løse den selv.</p>
 
       <h3>Fargeregelen</h3>

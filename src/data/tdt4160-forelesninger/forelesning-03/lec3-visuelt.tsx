@@ -82,7 +82,7 @@ export function FigurFormater() {
   const rad = 42;
   const hoyde = 34 + FORMATER.length * rad + 46;
   return (
-    <svg viewBox={`0 0 640 ${hoyde}`} role="img" aria-label="De seks instruksjonsformatene R, I, S, SB, U og J med bitfelt for opcode, rs1, rs2, rd, funct3, funct7 og imm. Opcode står alltid på bit 6 til 0." className="t4160-figur" style={{ width: "100%", maxWidth: 640, height: "auto", display: "block" }}>
+    <svg viewBox={`0 0 640 ${hoyde}`} role="img" aria-label="De seks instruksjonsformatene R, I, S, SB, U og J med bitfelt for opcode, rs1, rs2, rd, funct3, funct7 og imm. Opcode står alltid på bit 6 til 0." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Instruksjonsformatene</title>
       {[31, 25, 20, 15, 12, 7, 0].map(b => (
         <text key={b} x={x(b) + bit / 2} y={18} textAnchor="middle" fontSize={11} style={{ fill: MUTED }}>{b}</text>
@@ -125,7 +125,7 @@ export function FigurBeqHopp() {
   };
   const pc = rolleStil("pc");
   return (
-    <svg viewBox="0 0 640 230" role="img" aria-label="Programmet med beq på PC 8, og neste PC blir 12 hvis verdiene er ulike og 16 hvis de er like." className="t4160-figur" style={{ width: "100%", maxWidth: 640, height: "auto", display: "block" }}>
+    <svg viewBox="0 0 640 230" role="img" aria-label="Programmet med beq på PC 8, og neste PC blir 12 hvis verdiene er ulike og 16 hvis de er like." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Hopp med beq</title>
       <defs>
         <marker id="pil-beq-pc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth={7} markerHeight={7} orient="auto">
@@ -164,7 +164,7 @@ export function FigurKallSekvens() {
     { x: 440, y: 130 }, { x: 230, y: 130 }, { x: 20, y: 130 },
   ];
   return (
-    <svg viewBox="0 0 640 220" role="img" aria-label="Seks steg i et funksjonskall: argumentene legges i a-registrene, jal hopper og setter ra, stakken lagrer, funksjonen utføres, returverdien legges i a0, og jalr hopper tilbake." className="t4160-figur" style={{ width: "100%", maxWidth: 640, height: "auto", display: "block" }}>
+    <svg viewBox="0 0 640 220" role="img" aria-label="Seks steg i et funksjonskall: argumentene legges i a-registrene, jal hopper og setter ra, stakken lagrer, funksjonen utføres, returverdien legges i a0, og jalr hopper tilbake." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Funksjonskall</title>
       <defs>
         <marker id="pil-kall" viewBox="0 0 10 10" refX="8" refY="5" markerWidth={7} markerHeight={7} orient="auto">
@@ -201,7 +201,7 @@ export function FigurRegisterRoller() {
     { tittel: "Midlertidige: kan endres fritt", navn: ["t0", "t1", "t2", "t3", "t4", "t5", "t6"], rolle: null, bredde: 46, y: 232 },
   ];
   return (
-    <svg viewBox="0 0 640 300" role="img" aria-label="Registrene grupperes etter bruk: a-registrene for argumenter og returverdi, ra og stakkregistrene, s-registrene som må gjenopprettes, og t-registrene som kan endres fritt." className="t4160-figur" style={{ width: "100%", maxWidth: 640, height: "auto", display: "block" }}>
+    <svg viewBox="0 0 640 300" role="img" aria-label="Registrene grupperes etter bruk: a-registrene for argumenter og returverdi, ra og stakkregistrene, s-registrene som må gjenopprettes, og t-registrene som kan endres fritt." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Registerroller</title>
       {grupper.map(g => {
         const stil = g.rolle ? rolleStil(g.rolle) : { bg: PANEL, tekst: MUTED, c: LINE, side: MUTED };

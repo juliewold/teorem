@@ -144,7 +144,7 @@
 .fl-root .t4160-regcelle span { color: var(--muted); font-family: ui-monospace, monospace; }
 .fl-root .t4160-regcelle strong { font-family: ui-monospace, monospace; }
 .fl-root .t4160-regcelle.is-tom { opacity: 0.45; }
-.fl-root .t4160-regcelle.is-aktiv span, .fl-root .t4160-regcelle.is-aktiv strong { color: var(--fg); }
+.fl-root .t4160-regcelle.is-aktiv span, .fl-root .t4160-regcelle.is-aktiv strong { color: inherit; }
 .fl-root .t4160-regcelle.is-endret { outline: 3px solid #d32f2f; outline-offset: 1px; }
 .fl-root .t4160-programrad { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .fl-root .t4160-programkol h4 { margin: 0 0 6px; }
@@ -240,7 +240,7 @@
 .fl-root .t4160-lab-ref { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
 .fl-root .t4160-lab-ref-tittel { font-weight: 700; color: var(--muted); font-size: 0.9rem; }
 .fl-root .t4160-lab-ref code { font-size: 0.9rem; }
-.fl-root .t4160-lab-kontroll { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.fl-root .t4160-lab-kontroll { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .fl-root .t4160-lab-kontroll button { border: 1px solid var(--line); border-radius: 10px; padding: 9px 16px; background: var(--surface); color: var(--fg); font-weight: 700; cursor: pointer; }
 .fl-root .t4160-lab-kontroll button.is-primær { background: var(--accent); border-color: var(--accent); color: #fff; }
 .fl-root .t4160-lab-kontroll button:disabled { opacity: 0.45; cursor: default; }
@@ -841,3 +841,11 @@
 /* F2: steg for steg med faste knapper. Knappene flytter seg ikke når en knapp er deaktivert. */
 .fl-root .t4160-sim-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
 .fl-root .t4160-trinn-tekst { min-height: 3.2em; margin: 6px 0 4px; }
+
+/* F3: inputfelt som tar hele bredden, slik at hele instruksjonen er synlig. Egen klasse, så F5–F10 ikke endres. */
+.fl-root .t4160-felt { display: flex; flex-direction: column; gap: 4px; width: 100%; font-weight: 600; font-size: 0.9rem; }
+.fl-root .t4160-felt .t4160-input { width: 100%; font-size: 1rem; }
+.fl-root .t4160-f3 h3 { margin: 18px 0 6px; }
+.fl-root .t4160-f3 .t4160-ingress { margin-bottom: 8px; }
+.fl-root .t4160-f3 .t4160-minnefig svg { width: 100%; max-width: 900px; height: auto; margin: 0 auto; display: block; }
+.fl-root .t4160-f3 .t4160-figur-wrap { padding: 8px 0; }
