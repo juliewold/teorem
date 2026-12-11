@@ -708,3 +708,77 @@
 .fl-root .t4160-f11-utvid > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
 .fl-root .t4160-f11-utvid[open] > summary { margin-bottom: 8px; }
 .fl-root .t4160-ek-kildenote { font-size: 0.92rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; margin: 0 0 10px; overflow-wrap: anywhere; }
+
+/* Forelesning 12: parallelle datamaskiner. Figurer skaleres med bredden, og rollefarger kommer fra lec12-farger.ts. */
+.fl-root .t4160-f12-mal { margin-bottom: 4px; }
+.fl-root .t4160-f12-pruv { margin-top: 12px; display: grid; gap: 8px; }
+.fl-root .t4160-f12-egen { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.fl-root .t4160-f12-figur { margin: 10px 0; min-width: 0; max-width: 100%; overflow-x: auto; }
+.fl-root .t4160-f12-svg { display: block; width: 100%; height: auto; max-width: 460px; margin: 0 auto; }
+.fl-root .t4160-f12-svgtekst { font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f12-pil { fill: none; stroke-width: 2; }
+.fl-root .t4160-f12-merk { margin: 4px 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; overflow-wrap: anywhere; }
+.fl-root .t4160-f12-brikke { display: inline-block; padding: 1px 8px; border: 1px solid; border-radius: 6px; font-size: 0.9rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fl-root .t4160-f12-inaktiv { border-color: var(--line); background: var(--surface); color: var(--muted); }
+.fl-root .t4160-f12-tall-inline { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; white-space: nowrap; }
+.fl-root .t4160-f12-liste { padding-left: 1.2rem; display: grid; gap: 6px; line-height: 1.5; }
+.fl-root .t4160-f12-typer { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+.fl-root .t4160-f12-type { margin: 0; border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--surface); min-width: 0; display: grid; gap: 8px; }
+.fl-root .t4160-f12-typesvg { width: 100%; height: auto; max-width: 160px; }
+.fl-root .t4160-f12-type figcaption { display: grid; gap: 2px; font-size: 0.9rem; overflow-wrap: anywhere; }
+.fl-root .t4160-f12-type figcaption span { color: var(--muted); }
+.fl-root .t4160-f12-synk { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 10px 0; }
+.fl-root .t4160-f12-synk-kol { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-f12-synk-kol h5 { margin: 0 0 6px; }
+.fl-root .t4160-f12-synk-liste { margin: 0; padding-left: 1.3rem; display: grid; gap: 6px; line-height: 1.6; }
+.fl-root .t4160-f12-latens { display: grid; gap: 6px; margin: 8px 0; overflow-x: auto; }
+.fl-root .t4160-f12-latens-rad { display: grid; grid-template-columns: 6.5rem repeat(8, minmax(2.6rem, 1fr)); gap: 4px; align-items: center; }
+.fl-root .t4160-f12-latens-navn { font-size: 0.9rem; color: var(--muted); }
+.fl-root .t4160-f12-rute { display: inline-block; text-align: center; padding: 3px 0; border: 1px solid; border-radius: 6px; font-size: 0.75rem; }
+.fl-root .t4160-f12-rute-tall { text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f12-latens-sum .t4160-f12-latens-navn { font-weight: 600; color: var(--fg); }
+.fl-root .t4160-f12-sim { display: grid; gap: 10px; margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); min-width: 0; max-width: 100%; }
+.fl-root .t4160-f12-sim-tittel { margin: 0; font-size: 1rem; }
+.fl-root .t4160-f12-sim-tekst { margin: 0; line-height: 1.5; }
+.fl-root .t4160-f12-sim-under { margin: 8px 0 0; font-size: 0.95rem; }
+.fl-root .t4160-f12-knapperad { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fl-root .t4160-f12-knapperad .t4160-knapp { max-width: 100%; white-space: normal; text-align: left; }
+.fl-root .t4160-f12-aktiv { border-color: var(--accent, #7c3aed); box-shadow: inset 0 0 0 1px var(--accent, #7c3aed); }
+.fl-root .t4160-f12-skjema { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.fl-root .t4160-f12-skjema label { display: grid; gap: 4px; font-size: 0.9rem; min-width: 0; }
+.fl-root .t4160-f12-velg { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); min-width: 0; max-width: 100%; width: 8rem; }
+.fl-root .t4160-f12-liten { display: inline-flex; gap: 6px; align-items: center; font-size: 0.9rem; }
+.fl-root .t4160-f12-formler { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; line-height: 1.5; overflow-wrap: anywhere; }
+.fl-root .t4160-f12-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.fl-root .t4160-f12-tabell { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f12-tabell th, .fl-root .t4160-f12-tabell td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+.fl-root .t4160-f12-stolpe { display: inline-block; max-width: 100%; min-width: 2rem; padding: 2px 6px; border: 1px solid; border-radius: 4px; box-sizing: border-box; }
+.fl-root .t4160-f12-flynn { display: grid; gap: 8px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; }
+.fl-root .t4160-f12-flynn-rad { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fl-root .t4160-f12-flynn-etikett { flex: 0 0 7rem; font-size: 0.85rem; color: var(--muted); }
+.fl-root .t4160-f12-enhet { display: inline-block; padding: 4px 10px; border: 1px solid; border-radius: 8px; font-size: 0.9rem; }
+.fl-root .t4160-f12-flynn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.fl-root .t4160-f12-flynn-celle { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.9rem; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .fl-root .t4160-f12-flynn-grid { grid-template-columns: 1fr; } }
+.fl-root .t4160-f12-noder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px; align-items: center; }
+.fl-root .t4160-f12-node { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; justify-items: start; }
+.fl-root .t4160-f12-nodetittel { font-size: 0.85rem; color: var(--muted); }
+.fl-root .t4160-f12-node-linje { font-size: 0.9rem; text-align: center; overflow-wrap: anywhere; }
+.fl-root .t4160-f12-pil-tekst { font-size: 0.85rem; }
+@media (max-width: 560px) { .fl-root .t4160-f12-noder { grid-template-columns: 1fr; } }
+.fl-root .t4160-f12-kopi { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; justify-items: start; }
+.fl-root .t4160-f12-verdi { font-size: 0.9rem; color: var(--muted); }
+.fl-root .t4160-f12-koherens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; align-items: stretch; }
+.fl-root .t4160-f12-buss { display: grid; gap: 6px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; min-width: 0; justify-items: start; }
+.fl-root .t4160-f12-buss-tekst { white-space: normal; }
+.fl-root .t4160-f12-minne { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; justify-items: start; }
+.fl-root .t4160-f12-logg { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fl-root .t4160-f12-logg li { display: flex; gap: 8px; align-items: baseline; line-height: 1.5; overflow-wrap: anywhere; }
+.fl-root .t4160-f12-logg-nr { flex: 0 0 auto; min-width: 1.6rem; height: 1.6rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; font-size: 0.85rem; }
+.fl-root .t4160-f12-banerad { display: flex; flex-wrap: wrap; gap: 6px; }
+.fl-root .t4160-f12-bane { display: inline-grid; justify-items: center; min-width: 3.2rem; padding: 4px 6px; border: 1px solid; border-radius: 8px; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f12-bane small { font-size: 0.75rem; opacity: 0.9; }
+.fl-root .t4160-f12-graf { max-width: 460px; }
+.fl-root .t4160-f12-roof { max-width: 460px; }
+.fl-root .t4160-f12-utvid { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
+.fl-root .t4160-f12-utvid > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }

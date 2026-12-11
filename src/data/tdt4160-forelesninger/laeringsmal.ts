@@ -141,6 +141,23 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T6.3", tekst: "Studenten skal kunne forklare hva en virtuell maskin er.", temaer: [5] },
     { kode: "T6.1", tekst: "Studenten skal kunne beregne hvordan minneaksesstid påvirker datamaskinens ytelse.", temaer: [5], delvis: "Utvidet her med TLB, sidetabell og sidefeil. Det grunnleggende står i forelesning 10." },
   ],
+  // Forelesning 12 dekker alle punktene under T7 (parallelle datamaskiner). Ordlyden er den offisielle fra læringsutbyttedokumentet for 2026.
+  f12: [
+    { kode: "T7.1", tekst: "Studenten skal kunne forklare hvorfor det er enklere å utnytte parallellitet mellom uavhengige program enn innad i ett program.", temaer: [1] },
+    { kode: "T7.1", tekst: "Studenten skal kunne bruke Amdahls lov til å analysere skalerbarheten til parallelle programmer.", temaer: [2] },
+    { kode: "T7.1", tekst: "Studenten skal kjenne til konseptene sterk og svak skalering og kunne bruke dem til å vurdere skalerbarheten til ulike applikasjoner.", temaer: [2] },
+    { kode: "T7.1", tekst: "Studenten skal kunne forklare Flynns taksonomi og kunne gi eksempler på SISD, SIMD, og MIMD maskiner.", temaer: [1] },
+    { kode: "T7.1", tekst: "Studenten skal kunne bruke Roofline-modellen og konseptet operasjonsintensitet til å analysere hvorvidt en applikasjon er minnebundet eller beregningsbundet på en gitt datamaskin.", temaer: [6] },
+    { kode: "T7.2", tekst: "Studenten kan beskrive den overordnede arkitekturen til multiprosessorer med delt minne og distribuert minne samt kjenne til deres styrker og svakheter.", temaer: [3] },
+    { kode: "T7.2", tekst: "Studenten skal kunne beskrive den overordnede arkitekturen til en flerkjerneprosessor og kunne motivere for hvorfor arkitekturen er som den er.", temaer: [3] },
+    { kode: "T7.2", tekst: "Studenten skal kunne forklare hvorfor synkronisering er nødvendig og de grove trekkene i hvordan synkronisering implementeres.", temaer: [3] },
+    { kode: "T7.2", tekst: "Studenten skal kjenne til behovet for å holde hurtigbuffere koherente og de grove trekkene i hvordan det løses.", temaer: [4] },
+    { kode: "T7.2", tekst: "Studenten skal kunne beskrive minnekonsistensproblemet og kjenne til de grove trekkene i hvordan det løses.", temaer: [4] },
+    { kode: "T7.3", tekst: "Studenten skal vite hva en heterogen datamaskin er og kunne forklare hvorfor datamaskiner med høy ytelse typisk er heterogene.", temaer: [5] },
+    { kode: "T7.3", tekst: "Studenten skal kunne forklare den overordnede arkitekturen til grafikkprosessorer (GPUer) samt kunne beskrive programmeringsmodellen som benyttes når man bruker GPUer til generell beregning.", temaer: [5] },
+    { kode: "T7.3", tekst: "Studenten skal kunne beskrive likheter og forskjeller mellom GPUer, vektorprosessorer, og SIMD-instruksjoner.", temaer: [5] },
+    { kode: "T7.3", tekst: "Studenten skal kunne forklare hva en domenespesifikk akselerator (DSA) er og motivere for hvorfor disse kan oppnå høyere ytelse enn mer generelle arkitekturer (altså CPUer og GPUer).", temaer: [5] },
+  ],
   // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
   f3: [
     { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },
