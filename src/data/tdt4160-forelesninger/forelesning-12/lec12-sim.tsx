@@ -9,6 +9,21 @@ import { f12Stil, type F12Rolle } from "./lec12-farger";
 
 const nb = (n: number, d = 0) => n.toLocaleString("nb-NO", { maximumFractionDigits: d, minimumFractionDigits: d });
 const kort = (n: number, d = 2) => (Number.isFinite(n) ? nb(n, d) : "∞");
+// Tre gjeldende siffer uten tiers-potens. Brukes der mellomregningene kan være små, for eksempel 0,1125.
+const fig = (n: number) => {
+  if (!Number.isFinite(n)) return "∞";
+  if (n === 0) return "0";
+  return nb(n, Math.max(0, 2 - Math.floor(Math.log10(Math.abs(n)))));
+};
+// Tre gjeldende siffer, og tiers-potens for svært store og svært små tall. Brukes der tallene kan variere over mange størrelsesordener (Roofline).
+const SUP: Record<string, string> = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", "-": "⁻" };
+const sig = (n: number) => {
+  if (!Number.isFinite(n)) return "∞";
+  if (n === 0) return "0";
+  const e = Math.floor(Math.log10(Math.abs(n)));
+  if (e >= 4 || e <= -3) return `${nb(n / 10 ** e, 2)} · 10${String(e).split("").map(c => SUP[c]).join("")}`;
+  return nb(n, Math.max(0, 2 - e));
+};
 
 function Simboks({ tittel, children, label }: { tittel: string; children: ReactNode; label?: string }) {
   return (
@@ -113,12 +128,15 @@ function AmdahlGraf({ T, f, k, p }: { T: number; f: number; k: number; p: number
   const xs = Array.from({ length: 9 }, (_, i) => Math.pow(2, i));
   const ymax = Math.max(8, Math.pow(2, Math.ceil(Math.log2(Math.max(2, maks)))));
   const X = (q: number) => x0 + (Math.log2(q) / 8) * (x1 - x0);
-  const Y = (s: number) => y0 - (Math.log2(Math.max(1, s)) / Math.log2(ymax)) * (y0 - y1);
+  // Speedup under 1 vises også, ned til 1/8. Verdier under det klemmes til aksen, og grafen sier fra om det.
+  const YMIN = 0.125;
+  const Y = (s: number) => y0 - ((Math.log2(Math.min(ymax, Math.max(YMIN, s))) + 3) / (Math.log2(ymax) + 3)) * (y0 - y1);
+  const klemt = Array.from({ length: 9 }, (_, i) => amdahlKommunikasjon(T, f, Math.pow(2, i), k).speedup).some(s => s < YMIN);
   const punkter: string[] = [];
   for (let q = 1; q <= 256; q *= 2) punkter.push(`${X(q)},${Y(amdahlKommunikasjon(T, f, q, k).speedup)}`);
   const ideal = xs.map(q => `${X(q)},${Y(Math.min(q, ymax))}`).join(" ");
   const maksLinje = f < 1 ? Y(1 / (1 - f)) : null;
-  const yTicks = Array.from({ length: Math.log2(ymax) + 1 }, (_, i) => Math.pow(2, i));
+  const yTicks = Array.from({ length: Math.log2(ymax) + 4 }, (_, i) => Math.pow(2, i - 3));
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="t4160-f12-svg t4160-f12-graf" role="img" aria-label="Speedup som funksjon av antall prosessorer">
       <line x1={x0} y1={y0} x2={x1} y2={y0} style={{ stroke: "var(--muted)" }} />
@@ -132,13 +150,14 @@ function AmdahlGraf({ T, f, k, p }: { T: number; f: number; k: number; p: number
       {yTicks.map(s => (
         <g key={s}>
           <line x1={x0 - 4} y1={Y(s)} x2={x0} y2={Y(s)} style={{ stroke: "var(--muted)" }} />
-          <Tk x={x0 - 8} y={Y(s) + 4} t={String(s)} anker="end" />
+          <Tk x={x0 - 8} y={Y(s) + 4} t={s < 1 ? `1/${Math.round(1 / s)}` : String(s)} anker="end" />
         </g>
       ))}
       <Tk x={(x0 + x1) / 2} y={H - 4} t="Antall prosessorer (logaritmisk)" />
       <polyline points={ideal} style={{ fill: "none", stroke: "var(--muted)", strokeDasharray: "4 4" }} />
       {maksLinje !== null && <line x1={x0} y1={maksLinje} x2={x1} y2={maksLinje} style={{ stroke: f12Stil("advarsel").c, strokeDasharray: "2 3" }} />}
       {maksLinje !== null && <Tk x={x1} y={maksLinje - 5} t={`maks ${kort(1 / (1 - f), 1)}`} anker="end" farge={f12Stil("advarsel").tekst} />}
+      {klemt && <Tk x={x0 + 8} y={y0 - 8} t="Verdier under 1/8 er vist ved aksen." anker="start" />}
       <polyline points={punkter.join(" ")} style={{ fill: "none", stroke: f12Stil("prosessor").c, strokeWidth: 2.5 }} />
       {[1, 2, 4, 8, 16, 32, 64, 128, 256].filter(q => q <= 256).map(q => (
         <circle key={q} cx={X(q)} cy={Y(amdahlKommunikasjon(T, f, q, k).speedup)} r={q === p ? 5 : 2.5} style={{ fill: q === p ? f12Stil("tilstand").c : f12Stil("prosessor").c }} />
@@ -217,14 +236,14 @@ export function SimAmdahl() {
             {k > 0 && <Brikke rolle="synk">kommunikasjon</Brikke>}
           </div>
           <ol className="t4160-f12-formler" aria-label="Mellomregninger">
-            <li>Seriell del: (1 − f) · T = (1 − {kort(f, 2)}) · {T} = <Brikke rolle="tilstand">{kort(basis.seriell, 2)}</Brikke></li>
-            <li>Parallell del: f · T / p = {kort(f, 2)} · {T} / {p} = <Brikke rolle="data">{kort(basis.parallell, 2)}</Brikke></li>
+            <li>Seriell del: (1 − f) · T = (1 − {fig(f)}) · {T} = <Brikke rolle="tilstand">{fig(basis.seriell)}</Brikke></li>
+            <li>Parallell del: f · T / p = {fig(f)} · {T} / {p} = <Brikke rolle="data">{fig(basis.parallell)}</Brikke></li>
             <li>Kommunikasjon: k · (p − 1) = {k} · {p - 1} = <Brikke rolle="synk">{kort(k * (p - 1), 2)}</Brikke></li>
-            <li>Ny tid: {kort(basis.seriell, 2)} + {kort(basis.parallell, 2)} + {kort(k * (p - 1), 2)} = <Brikke rolle="resultat">{kort(r.tid, 2)}</Brikke></li>
-            <li>Speedup: T / ny tid = {T} / {kort(r.tid, 2)} = <Brikke rolle="resultat">{kort(r.speedup, 2)}</Brikke></li>
-            <li>Effektivitet: speedup / p = {kort(r.speedup, 2)} / {p} = <Brikke rolle="resultat">{kort(r.effektivitet, 2)}</Brikke></li>
+            <li>Ny tid: {fig(basis.seriell)} + {fig(basis.parallell)} + {kort(k * (p - 1), 2)} = <Brikke rolle="resultat">{fig(r.tid)}</Brikke></li>
+            <li>Speedup: T / ny tid = {T} / {fig(r.tid)} = <Brikke rolle="resultat">{fig(r.speedup)}</Brikke></li>
+            <li>Effektivitet: speedup / p = {fig(r.speedup)} / {p} = <Brikke rolle="resultat">{fig(r.effektivitet)}</Brikke></li>
             <li>Maksimal speedup: 1 / (1 − f) = <Brikke rolle="advarsel">{f === 1 ? "∞" : kort(1 / (1 - f), 2)}</Brikke></li>
-            <li>Venting: p · ny tid − T = {p} · {kort(r.tid, 2)} − {T} = <Brikke rolle="advarsel">{kort(r.venting, 2)}</Brikke> prosessortid</li>
+            <li>Venting: p · ny tid − T = {p} · {fig(r.tid)} − {T} = <Brikke rolle="advarsel">{fig(r.venting)}</Brikke> prosessortid</li>
           </ol>
           <AmdahlGraf T={T} f={f} k={k} p={p} />
           <p className="t4160-f12-merk">Den stiplede linjen er ideell speedup, lik p. Den røde linjen er grensen 1 / (1 − f).</p>
@@ -296,7 +315,7 @@ export function SimMinne() {
         <label>Antall minnetilganger<select className="t4160-f12-velg" value={antall} onChange={e => setAntall(Number(e.target.value))}>{[100, 1000, 10000].map(v => <option key={v} value={v}>{nb(v)}</option>)}</select></label>
       </div>
       <ol className="t4160-f12-formler">
-        <li>Gjennomsnittlig latens: {andel / 100} · {lokal} + {kort(1 - andel / 100, 2)} · {ekstern} = <Brikke rolle="resultat">{kort(lat, 1)}</Brikke> klokkesykler</li>
+        <li>Gjennomsnittlig latens: {kort(andel / 100, 2)} · {lokal} + {kort(1 - andel / 100, 2)} · {ekstern} = <Brikke rolle="resultat">{kort(lat, 1)}</Brikke> klokkesykler</li>
         <li>Totalt for {nb(antall)} tilganger: {nb(antall)} · {kort(lat, 1)} = <Brikke rolle="resultat">{nb(antall * lat)}</Brikke> klokkesykler</li>
         <li>Ensartet minne (UMA): alle tar {kort(uma, 0)}, så totalt {nb(antall * uma)}. Den lokale delen er en fordel bare for NUMA.</li>
       </ol>
@@ -339,7 +358,7 @@ export function SimKoherens() {
         <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "les" })}>B leser X</button>
         <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "A", type: "skriv", verdi })}>A skriver {verdi}</button>
         <button type="button" className="t4160-knapp" onClick={() => legg({ kjerne: "B", type: "skriv", verdi })}>B skriver {verdi}</button>
-        <label className="t4160-f12-liten">Verdi <input className="t4160-f12-velg" type="number" value={verdi} onChange={e => setVerdi(Number(e.target.value) || 0)} /></label>
+        <label className="t4160-f12-liten">Verdi <input className="t4160-f12-velg" type="number" min={0} value={verdi} onChange={e => setVerdi(Math.max(0, Number(e.target.value) || 0))} /></label>
       </div>
       <div className="t4160-f12-knapperad" role="group" aria-label="Eksempel og tilbakestilling">
         <button type="button" className="t4160-knapp" onClick={() => setLogg([...LAREBOKEN_540])}>Eksempel fra læreboken (figur 5.40)</button>
@@ -367,7 +386,9 @@ export function SimKoherens() {
           </li>
         ))}
       </ol>
-      <p className="t4160-f12-merk">Læreboken viser at minnet også må oppdateres. Når B leser, skriver A den endrede verdien tilbake, og både A og B får verdien 1.</p>
+      {JSON.stringify(logg) === JSON.stringify(LAREBOKEN_540) && (
+        <p className="t4160-f12-merk">Læreboken viser at minnet også må oppdateres. Når B leser, skriver A den endrede verdien tilbake, og både A og B får verdien 1.</p>
+      )}
     </Simboks>
   );
 }
@@ -392,7 +413,7 @@ export function SimKonsistens() {
   const siste = trinn[trinn.length - 1];
   const utfall = kjorFletting(fletting);
   return (
-    <Simboks tittel="Minnekonsistens: hvilke verdier kan x1 og x2få?">
+    <Simboks tittel="Minnekonsistens: hvilke verdier kan x1 og x2 få?">
       <p className="t4160-f12-sim-tekst">Startverdier: minne[4] = 3 og minne[8] = 7. Velg en rekkefølge der hver prosess holder sin egen rekkefølge.</p>
       <div className="t4160-f12-knapperad" role="group" aria-label="Velg rekkefølge">
         {FLETINGER.map((_, i) => (
@@ -455,7 +476,7 @@ export function SimSimd() {
         {r.passer.map((p, g) => (
           <li key={g}>Gruppe {g + 1} ({bredde} baner): {p === 2 ? "begge grener, to sykler" : p === 1 ? "én gren, én sykel" : "ingen element"}</li>
         ))}
-        <li>Samlet: <Brikke rolle="tilstand">{r.sykluser}</Brikke> sykler med forgrening, mot <Brikke rolle="data">{r.sykluserUtenForgrening}</Brikke> uten.</li>
+        <li>Samlet: <Brikke rolle="tilstand">{r.sykluser}</Brikke> {r.sykluser === 1 ? "sykel" : "sykler"} med forgrening, mot <Brikke rolle="data">{r.sykluserUtenForgrening}</Brikke> {r.sykluserUtenForgrening === 1 ? "sykel" : "sykler"} uten.</li>
       </ol>
       <p className="t4160-f12-merk">Forgrening inne i en SIMD-instruksjon tvinger én gren av gangen. De andre banene er maskert. Derfor kjøres den ene grenen først og den andre etterpå.</p>
     </Simboks>
@@ -479,8 +500,11 @@ const LOG_X_MAX = 6; // 64
 const LOG_Y_MIN = 0; // 1 GFLOP/s
 const LOG_Y_MAX = 10; // 1024 GFLOP/s
 
-const XP = (ai: number) => X0 + ((Math.log2(ai) - LOG_X_MIN) / (LOG_X_MAX - LOG_X_MIN)) * (X1 - X0);
-const YP = (g: number) => Y0 - ((Math.log2(g) - LOG_Y_MIN) / (LOG_Y_MAX - LOG_Y_MIN)) * (Y0 - Y1);
+// Punkter utenfor aksene klemmes til kanten, så de alltid er synlige. Grafen sier fra når det skjer.
+const klem = (v: number, lav: number, hoy: number) => Math.min(hoy, Math.max(lav, v));
+const XP = (ai: number) => klem(X0 + ((Math.log2(ai) - LOG_X_MIN) / (LOG_X_MAX - LOG_X_MIN)) * (X1 - X0), X0, X1);
+const YP = (g: number) => klem(Y0 - ((Math.log2(g) - LOG_Y_MIN) / (LOG_Y_MAX - LOG_Y_MIN)) * (Y0 - Y1), Y1, Y0);
+const utenforAksene = (ai: number, g: number) => ai < 2 ** LOG_X_MIN || ai > 2 ** LOG_X_MAX || g < 2 ** LOG_Y_MIN || g > 2 ** LOG_Y_MAX;
 
 // Roofline-graf med log-log-akser, enheter og knekkpunkt. Taket er minst av minnegrensen og toppen.
 function RooflineGraf({ topp, bw, ai, oppnaaelig, knekk, minnebegrenset }: { topp: number; bw: number; ai: number; oppnaaelig: number; knekk: number; minnebegrenset: boolean }) {
@@ -490,6 +514,7 @@ function RooflineGraf({ topp, bw, ai, oppnaaelig, knekk, minnebegrenset }: { top
     punkter.push(`${XP(x)},${YP(Math.min(bw * x, topp))}`);
   }
   const xTicks = [0.125, 0.25, 0.5, 1, 2, 4, 8, 16, 32, 64];
+  const utenfor = utenforAksene(ai, oppnaaelig) || utenforAksene(knekk, topp);
   const yTicks = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
   return (
     <svg viewBox="0 0 460 302" className="t4160-f12-svg t4160-f12-roof" role="img" aria-label={`Roofline-graf med topp ${topp} GFLOP/s, båndbredde ${bw} GB/s og punktet for programmet`}>
@@ -501,13 +526,20 @@ function RooflineGraf({ topp, bw, ai, oppnaaelig, knekk, minnebegrenset }: { top
       <text x={12} y={(Y0 + Y1) / 2} transform={`rotate(-90 12 ${(Y0 + Y1) / 2})`} textAnchor="middle" className="t4160-f12-svgtekst" style={{ fill: "var(--fg)", fontSize: 11 }}>GFLOP/s</text>
       <polyline points={punkter.join(" ")} style={{ fill: "none", stroke: f12Stil("prosessor").c, strokeWidth: 2.5 }} />
       <line x1={XP(knekk)} y1={YP(topp)} x2={XP(knekk)} y2={Y0} style={{ stroke: "var(--muted)", strokeDasharray: "3 3" }} />
-      <Tk x={XP(knekk) + 4} y={Y0 - 6} t={`knekk ${kort(knekk, 2)}`} anker="start" />
+      <Tk x={XP(knekk) + 4} y={Y0 - 6} t={`knekk ${sig(knekk)}`} anker="start" />
       <line x1={XP(ai)} y1={YP(oppnaaelig)} x2={XP(ai)} y2={Y0} style={{ stroke: f12Stil("resultat").c, strokeDasharray: "2 2" }} />
       <circle cx={XP(ai)} cy={YP(oppnaaelig)} r={6} style={{ fill: f12Stil("resultat").c, stroke: "var(--surface)", strokeWidth: 2 }} />
-      <text x={XP(ai) + 10} y={YP(oppnaaelig) + 18} className="t4160-f12-svgtekst" style={{ fill: f12Stil("resultat").tekst, fontSize: 11, fontWeight: 600 }}>
-        {minnebegrenset ? "minnebegrenset" : "beregningsbegrenset"}
-      </text>
+      {/* Minnebegrenset: etiketten står over punktet, til venstre for det. Der linjen er under punktet, er det fritt. Ved venstre akse, der det er for lite plass, står den til høyre. */}
+      {(() => {
+        const venstre = minnebegrenset && XP(ai) - X0 >= 80;
+        return (
+          <text x={venstre ? XP(ai) - 4 : XP(ai) + 10} y={venstre ? YP(oppnaaelig) - 10 : YP(oppnaaelig) + 18} textAnchor={venstre ? "end" : "start"} className="t4160-f12-svgtekst" style={{ fill: f12Stil("resultat").tekst, fontSize: 10, fontWeight: 600 }}>
+            {minnebegrenset ? "minnebegrenset" : "beregningsbegrenset"}
+          </text>
+        );
+      })()}
       <Tk x={X1 - 4} y={YP(topp) - 6} t={`topp ${topp} GFLOP/s`} anker="end" farge={f12Stil("prosessor").tekst} />
+      {utenfor && <Tk x={X0 + 8} y={Y1 + 14} t="Verdiene er utenfor aksene. Tallene under stemmer." anker="start" />}
     </svg>
   );
 }
@@ -545,11 +577,11 @@ export function SimRoofline() {
         <>
           <RooflineGraf topp={topp} bw={bw} ai={r.ai} oppnaaelig={r.oppnaaelig} knekk={r.knekk} minnebegrenset={r.minnebegrenset} />
           <ol className="t4160-f12-formler" aria-label="Mellomregninger">
-            <li>Operasjonsintensitet: ops / bytes = {kort(ops, 2)} GFLOP / {kort(bytes, 2)} GB = <Brikke rolle="resultat">{kort(r.ai, 3)} FLOP/byte</Brikke></li>
-            <li>Minnebegrenset ytelse: bw · AI = {kort(bw, 0)} GB/s · {kort(r.ai, 3)} = <Brikke rolle="data">{kort(r.minneGrense, 2)} GFLOP/s</Brikke></li>
-            <li>Knekkpunkt: topp / bw = {kort(topp, 0)} GFLOP/s / {kort(bw, 0)} GB/s = <Brikke rolle="tilstand">{kort(r.knekk, 3)} FLOP/byte</Brikke></li>
-            <li>Oppnåelig ytelse: min({kort(r.minneGrense, 2)}, {kort(topp, 0)}) = <Brikke rolle="resultat">{kort(r.oppnaaelig, 2)} GFLOP/s</Brikke></li>
-            <li>Tid for beregning: ops / topp = {kort(r.tidBeregning, 3)} s, og tid for minne: bytes / bw = {kort(r.tidMinne, 3)} s</li>
+            <li>Operasjonsintensitet: ops / bytes = {sig(ops)} GFLOP / {sig(bytes)} GB = <Brikke rolle="resultat">{sig(r.ai)} FLOP/byte</Brikke></li>
+            <li>Minnebegrenset ytelse: bw · AI = {sig(bw)} GB/s · {sig(r.ai)} = <Brikke rolle="data">{sig(r.minneGrense)} GFLOP/s</Brikke></li>
+            <li>Knekkpunkt: topp / bw = {sig(topp)} GFLOP/s / {sig(bw)} GB/s = <Brikke rolle="tilstand">{sig(r.knekk)} FLOP/byte</Brikke></li>
+            <li>Oppnåelig ytelse: min({sig(r.minneGrense)}, {sig(topp)}) = <Brikke rolle="resultat">{sig(r.oppnaaelig)} GFLOP/s</Brikke></li>
+            <li>Tid for beregning: ops / topp = {sig(r.tidBeregning)} s, og tid for minne: bytes / bw = {sig(r.tidMinne)} s</li>
           </ol>
           <p className="t4160-f12-sim-tekst">
             {r.minnebegrenset
