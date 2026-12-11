@@ -56,6 +56,7 @@ export function Tema31() {
 
       <h3>3. Instruksjonsformatene</h3>
       <p>Formatet står i opcode-feltet, og det bestemmer hvor de andre feltene ligger. Samme kolonne betyr det samme i flere formater. rs1 står for eksempel alltid på bit 19–15 i R, I, S og SB.</p>
+      <p><strong>Designprinsipp 3: gode løsninger krever gode kompromisser.</strong> R-formatet har ikke plass til konstanter, og konstanter er vanlige. Derfor har RISC-V flere formater, for eksempel I-format for <code>addi</code> og <code>lw</code>, og S-format for <code>sw</code>. Formatene holdes likevel så like som mulig, så instruksjonene forblir enkle å dekode.</p>
       <Figur tekst="De seks formatene med samme bitskala. Bit 31 er til venstre, og bit 0 er til høyre.">
         <FigurFormater />
       </Figur>

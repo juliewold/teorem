@@ -155,6 +155,13 @@ test("F3 D22: teksten spør om ord, ikke adresser, og 2^20 er begrunnet med oppg
   assert.ok(!kilde.includes("Oppgaven i D22 spør om antall adresser"), "feil ordvalg i D22-forklaringen");
 });
 
+test("F3 T2.1: designprinsipp 3 (kompromisset med flere formater) står i forelesning 3, slik forelesning 2 lover", async () => {
+  const f3 = await les("forelesning-03/lec3.tsx");
+  const f2 = await les("forelesning-02/lec2.tsx");
+  assert.ok(f3.includes("Designprinsipp 3: gode løsninger krever gode kompromisser"), "designprinsipp 3 mangler i forelesning 3");
+  assert.ok(f2.includes("står i forelesning 3"), "forelesning 2 viser ikke til designprinsipp 3");
+});
+
 test("F3 eksamen: teksten viser ikke til praktisk øving 2 uten kilde", async () => {
   const kilde = await les("forelesning-03/lec3.tsx");
   assert.ok(!kilde.includes("Praktisk øving 2 bygger"), "påstanden om praktisk øving 2 er ikke verifisert");
