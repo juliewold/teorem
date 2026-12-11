@@ -73,7 +73,7 @@ export function EksamenD25SimdForgrening() {
           </Steg>
         </LosningSteg>
       }
-      kildenote={<>Følger løsningsforslaget. Sensoren gir poeng for forskjell, fordel og utfordring hver for seg, og alle tre momentene må besvares.</>}
+      kildenote={<>Følger løsningsforslaget. Faglærers anmerkning gir inntil 2 poeng for forskjell, fordel og utfordring hver for seg, og alle tre momentene må besvares.</>}
       svar={<p>SISD utfører én operasjon på ett dataelement, og SIMD utfører én operasjon på flere. En fordel er at henting og dekoding av én instruksjon deles over mange elementer. En utfordring er forgrening: elementene som tar ulik gren, må kjøres i to omganger med maskering.</p>}
     />
   );
@@ -157,7 +157,7 @@ export function EksamenK25Dsa() {
           </Steg>
         </LosningSteg>
       }
-      kildenote={<>Følger sensorveiledningen. Den godtar to av fem strategier, og andre godt begrunnede svar gir poeng.</>}
+      kildenote={<>Følger sensorveiledningen. Den godtar to av fem strategier, og andre godt begrunnede svar gir poeng. Eksemplene om KI-akseleratorer er egne.</>}
       svar={<p>To strategier er å tilpasse minnesystemet til domenet, og å ikke bruke flere bit i datatypen enn nødvendig. For eksempel bruker KI-akseleratorer ofte 4, 8 eller 16 bit.</p>}
     />
   );
@@ -169,7 +169,7 @@ export function Eksamen22DKoherens() {
   return (
     <Eksamenskort
       kilde="22D oppgave 1.4 · Koherens"
-      del="Del av oppgave 1, som gir 12 poeng"
+      del="Del 1.4 av oppgave 1, som totalt gir 12 poeng"
       oppgave={
         <p>
           En prosessor har 512 kjerner, og hver har sin egen L1-cache. Hovedminnet er 8 GB. Du skriver et flertrådet program som behandler et 128 GB datasett, uten operativsystem.
@@ -236,7 +236,7 @@ export function Eksamen22KCpi() {
       }
       kildenote={
         <>
-          Løsningsforslaget skriver 1,36 for CPI for én kjerne, men regningen gir 1,3456, som avrundet er 1,35. Grensen 0,71 er den samme. Vi har skrevet ut begge tallene.
+          Løsningsforslaget skriver 1,36 for CPI for én kjerne, men regningen gir 1,3456, som avrundet til to desimaler er 1,35. Grensen 0,71 stemmer bare med 1,3456: med 1,36 ville den blitt 0,73. Vi har brukt 1,3456 i regningen.
         </>
       }
       svar={<p>CPI for én kjerne er 1,35. Flerkjerneprosessoren må ha en CPI under 1,35 for å være bedre, og den delen som ikke er bom, må være under 0,71.</p>}
@@ -282,7 +282,7 @@ export function EksamenK24ProgramC() {
       }
       kildenote={
         <>
-          Løsningen følger løsningsforslaget, med ett avvik: minnetiden på akseleratoren er 8 GB / 512 GB/s = 0,016 s, ikke 0,01 s som løsningsforslaget skriver. Konklusjonen er den samme.
+          Løsningsforslaget skriver minnetiden på akseleratoren som 0,01 s. Regnestykket 8 GB / 512 GB/s gir 0,0156 s, som er en avrundingsfeil i løsningsforslaget. Minnetiden kjører parallelt med beregningen, så den lengste av dem, 8 s, bestemmer tiden. Feilen endrer derfor ikke totaltiden 10,25 s eller konklusjonen.
         </>
       }
       merk={<p className="t4160-f12-merk">Oppgave 5 gir 20 poeng. Del 5.1 gir 10 poeng.</p>}
