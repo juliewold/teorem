@@ -9,6 +9,7 @@ import { LaeringsmalBoks } from "../tdt4120-forelesninger/shared/laeringsmal-bok
 import { COURSE_LECTURES, VISIBLE_LECTURES, type LectureInfo } from "./lectureIndex";
 import { LAERINGSMAL_FOR_FORELESNING, laeringsmalForTema } from "./laeringsmal";
 import { FL_BASE } from "./routes";
+import { FORSTA_FAGET_KEY, ForstaFagetSide } from "./forsta-faget/forsta-faget";
 import { OversiktF1 } from "./forelesning-01/lec1";
 import { TEMA_1, TEMA_2 } from "./forelesning-01/temaer";
 import { OversiktF2 } from "./forelesning-02/lec2";
@@ -81,6 +82,19 @@ export function Home() {
         <h1>Datamaskiner</h1>
       </header>
       <p className="t4160-ingress">Forelesningene følger semesterplanen. Hvert tema har en kort tekst, figurer og tabeller, og læringsmålene vises øverst.</p>
+      <section className="fl-group">
+        <h2>Innføring</h2>
+        <div className="fl-grid">
+          <article className="fl-lec" style={{ "--c": "var(--accent)" } as React.CSSProperties}>
+            <div className="fl-lec-head">
+              <a className="fl-lec-main" href={lectureHref(FORSTA_FAGET_KEY)}>
+                <span className="fl-lec-no">Anbefalt før forelesning 1</span>
+                <span className="fl-lec-name">Forstå faget</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
       <section className="fl-group">
         <h2>Forelesninger</h2>
         <div className="fl-grid">
@@ -241,6 +255,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
 // Path below the lecture base path, for example "f1/1". The page wrapper gets it from the router.
 export function ForelesningerApp({ path }: { path: string }) {
   const parts = path.split("/").filter(Boolean);
+  if (parts[0] === FORSTA_FAGET_KEY) return <div className="wrap"><main><ForstaFagetSide /></main></div>;
   const lecture = VISIBLE_LECTURES.find(item => item.key === parts[0]);
   if (!lecture || !lecture.ready) return <div className="wrap"><main><Home /></main></div>;
   const theme = parts[1] === undefined ? 0 : (Number(parts[1]) || 0);
