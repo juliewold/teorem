@@ -25,7 +25,7 @@ export function FigurKontrollord() {
   const hoyde = 40 + GRUPPER.length * rad + 40;
   const bredde = x0 + SIGNALER.length * cella + 12;
   return (
-    <svg viewBox={`0 0 ${bredde} ${hoyde}`} role="img" aria-label="Kontrollordet for R-type, lw, sw og beq. Lys betyr 1, mørk betyr 0, og stiplet betyr X, som er don’t care." className="t4160-figur" style={{ width: "100%", maxWidth: bredde, height: "auto", display: "block" }}>
+    <svg viewBox={`0 0 ${bredde} ${hoyde}`} role="img" aria-label="Kontrollordet for R-type, lw, sw og beq. Lys betyr 1, mørk betyr 0, og stiplet betyr X, som er don’t care." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Kontrollord per instruksjonstype</title>
       {SIGNALER.map((s, i) => (
         <text key={s} x={x0 + i * cella + cella / 2} y={24} textAnchor="middle" fontSize={11} fontWeight={650} style={{ fill: INK }}>{s}</text>
@@ -87,7 +87,7 @@ export function FigurAluKontroll() {
     { x: 456, b: 152 },
   ];
   return (
-    <svg viewBox={`0 0 620 ${hoyde}`} role="img" aria-label="ALU control: for lw og sw er ALUOp 00, og operasjonen er add. For beq er ALUOp 01, og operasjonen er subtraksjon. For R-type gir funct7 og funct3 operasjonen." className="t4160-figur" style={{ width: "100%", maxWidth: 620, height: "auto", display: "block" }}>
+    <svg viewBox={`0 0 620 ${hoyde}`} role="img" aria-label="ALU control: for lw og sw er ALUOp 00, og operasjonen er add. For beq er ALUOp 01, og operasjonen er subtraksjon. For R-type gir funct7 og funct3 operasjonen." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>ALU control</title>
       {["Instruksjon", "ALUOp", "funct7", "funct3", "Operasjon i ALUen"].map((t, i) => (
         <text key={t} x={felt[i].x + felt[i].b / 2} y={22} textAnchor="middle" fontSize={11} fontWeight={650} style={{ fill: MUTED }}>{t}</text>
@@ -143,7 +143,7 @@ function Mux({ x, y, navn, velg, inn0, inn1, ut }: { x: number; y: number; navn:
 
 export function FigurMultipleksere() {
   return (
-    <svg viewBox="0 0 640 170" role="img" aria-label="Tre multiplekser i datastien. ALUSrc velger mellom rs2 og imm. MemtoReg velger mellom ALU-resultatet og minnet. PCSrc velger mellom PC + 4 og PC + imm." className="t4160-figur" style={{ width: "100%", maxWidth: 640, height: "auto", display: "block" }}>
+    <svg viewBox="0 0 640 170" role="img" aria-label="Tre multiplekser i datastien. ALUSrc velger mellom rs2 og imm. MemtoReg velger mellom ALU-resultatet og minnet. PCSrc velger mellom PC + 4 og PC + imm." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Multipleksere</title>
       <Mux x={60} y={20} navn="ALUSrc" velg="ALUSrc" inn0="rs2" inn1="imm" ut="til ALU" />
       <Mux x={270} y={20} navn="MemtoReg" velg="MemtoReg" inn0="ALU" inn1="minne" ut="til registerfil" />
@@ -169,7 +169,7 @@ export function FigurAktiveDeler() {
   const rad = 36;
   const hoyde = 44 + AKTIV.length * rad + 14;
   return (
-    <svg viewBox={`0 0 640 ${hoyde}`} role="img" aria-label="Aktive deler av datastien for R-type, lw, sw og beq. Fylt sirkel betyr at delen brukes." className="t4160-figur" style={{ width: "100%", maxWidth: 640, height: "auto", display: "block" }}>
+    <svg viewBox={`0 0 640 ${hoyde}`} role="img" aria-label="Aktive deler av datastien for R-type, lw, sw og beq. Fylt sirkel betyr at delen brukes." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Aktive deler</title>
       {kol.map(k => (
         <text key={k.k} x={k.x} y={26} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: INK }}>{k.k}</text>
@@ -205,7 +205,7 @@ export function FigurUtvidelse() {
   const bredde = 150;
   const mellom = 20;
   return (
-    <svg viewBox={`0 0 ${4 * bredde + 3 * mellom} 110`} role="img" aria-label="Fire steg for å utvide prosessoren med en ny instruksjon: finn typen, sett kontrollordet, legg til operasjonen i ALUen, og legg til en mux ved behov." className="t4160-figur" style={{ width: "100%", maxWidth: 4 * bredde + 3 * mellom, height: "auto", display: "block" }}>
+    <svg viewBox={`0 0 ${4 * bredde + 3 * mellom} 110`} role="img" aria-label="Fire steg for å utvide prosessoren med en ny instruksjon: finn typen, sett kontrollordet, legg til operasjonen i ALUen, og legg til en mux ved behov." className="t4160-figur" style={{ width: "100%", maxWidth: 1000, height: "auto", display: "block" }}>
       <title>Utvidelse av prosessoren</title>
       {UTVIDELSE.map((s, i) => {
         const x = i * (bredde + mellom);
