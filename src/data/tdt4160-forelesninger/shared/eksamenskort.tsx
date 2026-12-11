@@ -10,7 +10,7 @@ import { ReferansekortKnapp } from "./referansekort";
 
 type Referanse = { hva: string; sted?: string };
 
-export function Eksamenskort({ kilde, type = "eksamen", merke, del, oppgave, gitt = [], referanse = [], kunne = [], ikkeNodvendig = [], merk, finne, losning, svar, startApen = true }: {
+export function Eksamenskort({ kilde, type = "eksamen", merke, del, oppgave, gitt = [], referanse = [], kunne = [], ikkeNodvendig = [], merk, finne, kildenote, losning, svar, startApen = true }: {
   kilde: string;
   type?: "eksamen" | "illustrasjon";
   // Valgfri merkelapp som erstatter standardteksten, for eksempel for tilpassede øvingsoppgaver.
@@ -23,6 +23,8 @@ export function Eksamenskort({ kilde, type = "eksamen", merke, del, oppgave, git
   ikkeNodvendig?: string[];
   merk?: ReactNode;
   finne?: ReactNode;
+  // Hvor løsningen kommer fra: følger sensorveiledningen, eller er vår egen forklaring der kilden er mangelfull.
+  kildenote?: ReactNode;
   losning: ReactNode;
   svar: ReactNode;
   // Om løsningen er åpen ved første visning. Standard er åpen, slik de eldre forelesningene har den.
@@ -88,7 +90,10 @@ export function Eksamenskort({ kilde, type = "eksamen", merke, del, oppgave, git
           </button>
         </div>
         {aapen ? (
-          <div>{losning}</div>
+          <div>
+            {kildenote && <p className="t4160-ek-kildenote">{kildenote}</p>}
+            {losning}
+          </div>
         ) : (
           <p className="t4160-ek-skjult">Løsningen er skjult. Prøv selv, og vis den når du vil sjekke.</p>
         )}

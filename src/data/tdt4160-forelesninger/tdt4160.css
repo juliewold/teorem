@@ -619,3 +619,92 @@
 .fl-root .t4160-f10-pruv { margin-top: 16px; }
 .fl-root .t4160-f10-figur-boks { max-width: 100%; overflow-x: auto; margin: 8px 0; }
 .fl-root .t4160-f10-figur-boks > svg { min-width: 460px; }
+
+/* Forelesning 11: virtuelt minne. Figurer skaleres med bredden, og tekst brytes i stedet for å klippes. */
+.fl-root .t4160-f11-mal { margin-bottom: 4px; }
+.fl-root .t4160-f11-pruv { margin-top: 12px; }
+.fl-root .t4160-f11-figur { margin: 10px 0; min-width: 0; max-width: 100%; }
+.fl-root .t4160-f11-svgboks { overflow-x: auto; }
+.fl-root .t4160-f11-svg { display: block; width: 100%; height: auto; max-width: 460px; margin: 0 auto; }
+.fl-root .t4160-f11-svgtekst { font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f11-bitrad { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.fl-root .t4160-f11-bit { display: inline-block; min-width: 1.5rem; padding: 4px 2px; text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; border: 1px solid; border-radius: 5px; }
+.fl-root .t4160-f11-delrad { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.fl-root .t4160-f11-del, .fl-root .t4160-f11-brikke { display: inline-block; padding: 3px 8px; border: 1px solid; border-radius: 6px; font-size: 0.9rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-brikke { border-color: var(--line); background: var(--surface); }
+.fl-root .t4160-f11-hex { margin: 4px 0; color: var(--muted); font-size: 0.9rem; }
+.fl-root .t4160-f11-oversettelse { display: grid; gap: 6px; }
+.fl-root .t4160-f11-trinn { display: grid; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-f11-trinn-tittel { font-size: 0.85rem; color: var(--muted); }
+.fl-root .t4160-f11-pil { font-size: 0.85rem; color: var(--muted); padding-left: 12px; border-left: 2px dashed var(--line); overflow-wrap: anywhere; }
+.fl-root .t4160-f11-kjede-liste { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 6px 0; }
+.fl-root .t4160-f11-kjede-felt { display: grid; gap: 2px; min-width: 7.5rem; padding: 8px 10px; border: 1px solid; border-radius: 10px; font-size: 0.9rem; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-kjede-felt small { font-size: 0.8rem; opacity: 0.9; }
+.fl-root .t4160-f11-kjede-sum { margin: 6px 0; }
+.fl-root .t4160-f11-sim { display: grid; gap: 10px; margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); min-width: 0; max-width: 100%; }
+.fl-root .t4160-f11-sim-tittel { margin: 0; font-size: 1rem; }
+.fl-root .t4160-f11-sim-tekst { margin: 0; line-height: 1.5; }
+.fl-root .t4160-f11-knapperad { display: flex; flex-wrap: wrap; gap: 8px; }
+.fl-root .t4160-f11-knapperad .t4160-knapp { max-width: 100%; white-space: normal; text-align: left; }
+.fl-root .t4160-f11-aktiv { border-color: var(--accent, #7c3aed); box-shadow: inset 0 0 0 1px var(--accent, #7c3aed); }
+.fl-root .t4160-f11-skjema { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.fl-root .t4160-f11-skjema label { display: grid; gap: 4px; font-size: 0.9rem; min-width: 0; }
+.fl-root .t4160-f11-velg, .fl-root .t4160-f11-inndata { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); min-width: 0; max-width: 100%; }
+.fl-root .t4160-f11-inndata { width: 12rem; }
+.fl-root .t4160-f11-inndata-kort { width: 6rem; }
+.fl-root .t4160-f11-inndata[aria-invalid="true"] { border-color: #b91c1c; }
+.fl-root .t4160-f11-formler { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; line-height: 1.5; }
+.fl-root .t4160-f11-steg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fl-root .t4160-f11-teller { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; }
+.fl-root .t4160-f11-trinnliste { margin: 0; padding-left: 1.4rem; display: grid; gap: 6px; line-height: 1.5; }
+.fl-root .t4160-f11-tlb { display: flex; flex-wrap: wrap; gap: 8px; }
+.fl-root .t4160-f11-tlbplass { display: inline-block; min-width: 9rem; padding: 6px 8px; border: 1px solid; border-radius: 8px; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f11-tabell { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f11-tabell-smal { width: auto; }
+.fl-root .t4160-f11-tabell th, .fl-root .t4160-f11-tabell td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: middle; }
+.fl-root .t4160-f11-merk { margin: 4px 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.fl-root .t4160-f11-oppdateringer { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 0.9rem; line-height: 1.5; }
+.fl-root .t4160-f11-oppdateringer dt { color: var(--muted); }
+.fl-root .t4160-f11-oppdateringer dd { margin: 0; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-liste { padding-left: 1.2rem; display: grid; gap: 6px; line-height: 1.5; }
+.fl-root .t4160-f11-to { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .fl-root .t4160-f11-to { grid-template-columns: 1fr; } }
+.fl-root .t4160-f11-kort { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-f11-kort p { margin: 4px 0 0; line-height: 1.5; }
+.fl-root .t4160-f11-kort-tittel { font-weight: 600; }
+.fl-root .t4160-f11-lagdeling { display: grid; gap: 4px; margin: 8px 0; max-width: 32rem; }
+.fl-root .t4160-f11-lag { display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.9rem; }
+.fl-root .t4160-f11-lag-vmm { border-color: var(--accent, #7c3aed); font-weight: 600; }
+.fl-root .t4160-f11-fyll { display: grid; gap: 8px; margin: 10px 0; }
+.fl-root .t4160-f11-svar { font-weight: 700; }
+
+/* Forelesning 11: figurer for bitdeling, oppslag, bom-typer og kombinasjoner. Alle farger kommer fra rollene i lec11-farger.ts. */
+.fl-root .t4160-f11-rad { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; min-width: 0; }
+.fl-root .t4160-f11-radtittel { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.fl-root .t4160-f11-felt-rad { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; min-width: 0; }
+.fl-root .t4160-f11-felt { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 8px; border: 1px solid; border-radius: 6px; min-width: 0; max-width: 100%; }
+.fl-root .t4160-f11-felt-bits { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; letter-spacing: 0.03em; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-felt-navn { font-size: 0.72rem; opacity: 0.9; text-align: center; }
+.fl-root .t4160-f11-flyt-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.fl-root .t4160-f11-flyt-steg { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-f11-flyt-nr { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); font-weight: 600; font-size: 0.9rem; }
+.fl-root .t4160-f11-flyt-innhold { flex: 1; min-width: 0; }
+.fl-root .t4160-f11-flyt-hode { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between; }
+.fl-root .t4160-f11-flyt-tittel { font-weight: 600; }
+.fl-root .t4160-f11-flyt-tid { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f11-flyt-tekst { margin: 6px 0 0; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-flyt-sum { margin: 10px 0 0; }
+.fl-root .t4160-f11-chip { display: inline-block; font-size: 0.85rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); margin-right: 2px; }
+.fl-root .t4160-f11-bom-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.fl-root .t4160-f11-bom-kort { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-f11-bom-kort p { margin: 6px 0 0; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-bom-navn { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+.fl-root .t4160-f11-kombi { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.fl-root .t4160-f11-kombi-kort { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.fl-root .t4160-f11-kombi-kort p { margin: 0; overflow-wrap: anywhere; }
+.fl-root .t4160-f11-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.fl-root .t4160-f11-verdikt { align-self: flex-start; padding: 1px 10px; border-radius: 999px; border: 1px solid; font-weight: 600; font-size: 0.85rem; }
+.fl-root .t4160-f11-utvid { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
+.fl-root .t4160-f11-utvid > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+.fl-root .t4160-f11-utvid[open] > summary { margin-bottom: 8px; }
+.fl-root .t4160-ek-kildenote { font-size: 0.92rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; margin: 0 0 10px; overflow-wrap: anywhere; }

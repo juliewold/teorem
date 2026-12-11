@@ -132,6 +132,15 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
     { kode: "T6.1", tekst: "Studenten skal forstå hvorfor settassosiative og fullassosiative hurtigbuffere kan øke treffraten, og hvordan de konstrueres (gjengi og forklar figur 5.18).", temaer: [4], delvis: "Figuren står i læreboken." },
     { kode: "T6.1", tekst: "Studenten skal kjenne til hvordan man på programvarenivå kan påvirke treffraten i hurtigbuffere.", temaer: [7] },
   ],
+  // Forelesning 11 dekker virtuelt minne (T6.3). T6.1-punktet om ytelse utvides her med TLB, sidetabell og sidefeil.
+  f11: [
+    { kode: "T6.3", tekst: "Studenten skal kunne forklare hvordan virtuelle adresser oversettes til fysiske adresser, inkludert arbeidsfordelingen mellom maskinvare og programvare.", temaer: [1, 2] },
+    { kode: "T6.3", tekst: "Studenten skal kunne forklare hvordan et «Translation Lookaside Buffer (TLB)» brukes til å implementere rask adresseoversettelse.", temaer: [3] },
+    { kode: "T6.3", tekst: "Studenten skal kunne forklare hvordan virtuelt minne kan brukes til å beskytte prosesser fra hverandres minneaksesser.", temaer: [4] },
+    { kode: "T6.3", tekst: "Studenten skal kunne forklare hvordan sidefeil håndteres.", temaer: [4] },
+    { kode: "T6.3", tekst: "Studenten skal kunne forklare hva en virtuell maskin er.", temaer: [5] },
+    { kode: "T6.1", tekst: "Studenten skal kunne beregne hvordan minneaksesstid påvirker datamaskinens ytelse.", temaer: [5], delvis: "Utvidet her med TLB, sidetabell og sidefeil. Det grunnleggende står i forelesning 10." },
+  ],
   // Forelesning 3 fullfører T2.1 (prinsipp 3, maskinkode, formater og kontrollflyt i minnet) og dekker T2.3 og T2.4.
   f3: [
     { kode: "T2.1", tekst: "Studenten kjenner til de tre designprinsippene for instruksjonssettdesign og deres motivasjon.", temaer: [1], delvis: "Prinsipp 1 og 2 står i F2. Prinsipp 3 står her." },
