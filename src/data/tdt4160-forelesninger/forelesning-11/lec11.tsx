@@ -1,9 +1,9 @@
 import { type ReactNode } from "react";
-import { FigurVirtuellFysisk, FigurAdresseDeling } from "./lec11-visuelt";
+import { FigurAdresseDeling, FigurCacheDeling, FigurKombinasjoner, FigurTreTyperBom, FigurVirtuellFysisk } from "./lec11-visuelt";
 import { SimAdresseDeling, SimOppslag, SimOversett, SimSidefeil, SimTlb, SimVirtuelt, SimYtelse } from "./lec11-sim";
 import { EksamenD24, EksamenD25TLB, EksamenK21D, EksamenK23D1j, EksamenK23K5, EksamenK23K6 } from "./lec11-eksamen";
 import { ProvSelv } from "../shared/provselv";
-import { beregnOppsett } from "./lec11-logikk";
+import { EKSEMPEL, beregnOppsett } from "./lec11-logikk";
 
 // Forelesning 11: virtuelt minne (T6.3), og TLB-en som forbinder det med hurtigbufferen (T6.1). Parallelle datamaskiner (T7) står i forelesning 12.
 // Simuleringene og eksamenskortene bruker modellen i lec11-logikk.ts. Testene står i tests/tdt4160-forelesning-11.test.mjs.
@@ -149,15 +149,21 @@ export function Tema113() {
         en side kan ligge i hvilken som helst plass. Når den er full, kastes en side ut etter LRU-regelen. Den siden som er lengst siden brukt, kastes først.
       </p>
       <p>
-        Gjennomsnittet av treffene og bommene gir treffraten. Bom i TLB-en er dyrt, fordi oversettelsen må hentes fra minnet før minneforespørselen kan starte.
+        Treffraten er andelen av tilgangene som gir treff. En bom er dyr, fordi oversettelsen må hentes fra minnet før minneforespørselen kan starte.
       </p>
       <SimTlb />
 
-      <h3>TLB og hurtigbufferen</h3>
-      <p>
-        En hurtigbuffer med fysisk merking må vente på oversettelsen, fordi taggen er en fysisk adresse. Intrinsity FastMATH bruker virtuell indeksering og fysisk merking.
-        Indeksen tas fra offset-bitene, som ikke endres ved oversettelse. Taggen sammenlignes med den fysiske adressen fra TLB-en. Da kan TLB-en og hurtigbufferen slås opp samtidig.
-      </p>
+      <details className="t4160-f11-utvid">
+        <summary>Utvidelse: hurtigbuffer som er virtuelt indeksert og fysisk merket</summary>
+        <p>
+          Hurtigbuffen kan slå opp linja med den virtuelle adressen, så lenge indeks og blokkoffset ligger i sideoffset. Da er de like før og etter oversettelsen.
+          Taggen er den fysiske adressen (PPN), og den sjekkes mot svaret fra TLB-en. Fordi taggen er fysisk, kan samme blokk ikke ligge i hurtigbufferen under to virtuelle adresser.
+        </p>
+        <FigurCacheDeling o={EKSEMPEL.oppsett} c={EKSEMPEL.cache} adresse={EKSEMPEL.adresse} ppn={EKSEMPEL.ramme} />
+        <p>
+          Læreboken har 4 kB sider i figur 5.30, men FastMATH har 16 kB sider. Da får indeks og blokkoffset plass i sideoffset.
+        </p>
+      </details>
 
       <h3>Eksamensoppgave</h3>
       <EksamenD25TLB />
@@ -194,17 +200,21 @@ export function Tema114() {
         en TLB-bom fra en sidefeil.
       </Maal>
 
+      <h3>Tre typer bom</h3>
+      <FigurTreTyperBom />
+
       <h3>Sidefeil og TLB-bom</h3>
       <p>
-        Sidefeil er svært dyrt, og tar typisk tusenvis av klokkesykler. Operativsystemet håndterer sidefeil i fem trinn: lagre tilstanden, legg inn siden i
-        minnet, oppdater sidetabellen og TLB-en, gjenopprett tilstanden, og kjør instruksjonen på nytt.
+        En sidefeil er svært dyr. Skriving til disk kan ta millioner av klokkesykler, og modellen bruker 1 000 000. Operativsystemet henter siden fra disk,
+        oppdaterer sidetabellen og TLB-en, og kjører instruksjonen på nytt.
       </p>
       <SimSidefeil />
 
       <h3>Beskyttelse</h3>
       <p>
         Hver prosess har sin egen sidetabell. En prosess kan bare lese og skrive sider som står i sin egen tabell. Systemmodus kan endre tabellene, mens brukermodus
-        ikke kan. Bytte mellom modus skjer med systemkall (ecall) og systemretur (sret).
+        ikke kan. Bytte mellom modus skjer med systemkall (ecall) og systemretur (sret). Hver rad har også en skrivetilgang-bit. Et forsøk på å skrive til en side
+        som bare har lesetilgang, gir et unntak.
       </p>
 
       <h3>Eksamensoppgave</h3>
@@ -246,6 +256,12 @@ export function Tema115() {
       <p>Velg et utfall, og se hvilke nivåer som brukes. Tidene er klokkesykler i modellen.</p>
       <SimOppslag />
 
+      <details className="t4160-f11-utvid">
+        <summary>Utvidelse: hvilke kombinasjoner av bom kan skje?</summary>
+        <p>Her er alle kombinasjonene der minst ett nivå er en bom. Se på radene der TLB-en treffer, men siden ikke er i minnet. De er umulige.</p>
+        <FigurKombinasjoner />
+      </details>
+
       <h3>Effektiv aksesstid</h3>
       <p>
         Effektiv aksesstid legger sammen tiden for TLB, sidetabell ved TLB-bom, sidefeil og dataaksessen.
@@ -260,7 +276,8 @@ export function Tema115() {
       <h3>Virtuelle maskiner</h3>
       <p>
         Når hvert program ser ut til å kjøre alene, kan vi gå ett steg videre. En virtuell maskinmonitor (VMM), også kalt hypervisor, kjører flere operativsystemer
-        på samme maskin. Hvert operativsystem får sitt eget virtuelle maskinvaremiljø. Dette brukes mye i skyinfrastruktur.
+        på samme maskin. Hvert operativsystem får sitt eget virtuelle maskinvaremiljø. VMM-en gir hver gjest et grensesnitt som ligner den fysiske maskinen,
+        isolerer gjestene fra hverandre, og beskytter seg selv mot gjestene. Dette brukes mye i skyinfrastruktur.
       </p>
       <div className="t4160-f11-lagdeling" aria-label="Lag i en virtuell maskin">
         <span className="t4160-f11-lag">Applikasjoner</span>
@@ -313,24 +330,24 @@ export function OversiktF11() {
 
       <h3>Læringsmål og eksamen</h3>
       <ul className="t4160-f11-liste">
-        <li><strong>T6.3</strong> Oversettelse fra virtuell til fysisk adresse, og arbeidsfordelingen mellom maskinvare og programvare: tema 11.1 og 11.2. Eksamen: 21D oppgave 4, og 23K oppgave 5.</li>
-        <li><strong>T6.3</strong> TLB og rask adresseoversettelse: tema 11.3. Eksamen: D25 oppgave 7.5, og D24 oppgave 5.5 (sammen med tema 11.4).</li>
-        <li><strong>T6.3</strong> Beskyttelse mellom prosesser, og håndtering av sidefeil: tema 11.4. Eksamen: D24 oppgave 5.5.</li>
-        <li><strong>T6.3</strong> Virtuell maskin: tema 11.5.</li>
-        <li><strong>T6.1</strong> Minneaksesstid og ytelse, med TLB og sidetabell i regnestykket: tema 11.5. Eksamen: 23K oppgave 6 og 23D oppgave 1j om sidetabellens størrelse.</li>
+        <li><strong>T6.3</strong> Oversettelse fra virtuell til fysisk adresse, og arbeidsfordelingen mellom maskinvare og programvare: tema 11.1 og 11.2. Eksamen: Ord. 21 oppgave 4 (21D), og Kont. 23 oppgave 5 (23K).</li>
+        <li><strong>T6.3</strong> TLB for rask adresseoversettelse: tema 11.3. Eksamen: Ord. 25 oppgave 7 (D25 7.5).</li>
+        <li><strong>T6.3</strong> Beskyttelse mellom prosesser, og håndtering av sidefeil: tema 11.4. Eksamen: Ord. 24 oppgave 5.5 (D24 5.5).</li>
+        <li><strong>T6.3</strong> Virtuell maskin: tema 11.5. Ingen oppgave i læringsutbyttedokumentet dekker den direkte.</li>
+        <li><strong>T6.1</strong> Minneaksesstid og ytelse, med TLB og sidetabell i regnestykket: tema 11.5. Eksamen: Kont. 23 oppgave 6 (23K 6).</li>
       </ul>
 
       <h3>Forenklinger i modellen</h3>
       <ul className="t4160-f11-liste">
-        <li>Sidetabellen er én flat tabell i minnet. Hierarkiske tabeller nevnes bare i tekst, for å vise hvorfor de brukes.</li>
+        <li>Sidetabellen er én flat tabell i minnet. Flernivå-sidetabeller (læreboken, figur 5.28) er ikke en del av T6.3, og er utelatt. TLB-en fungerer på samme måte med dem.</li>
         <li>TLB-en er fullt assosiativ og bruker LRU i simuleringene. Maskinvare bruker ofte tilfeldig utkastelse.</li>
-        <li>Tidene er typiske verdier, ikke målinger fra en bestemt prosessor.</li>
+        <li>Tidene er typiske verdier, ikke målinger fra en bestemt prosessor. Sidefeil er modellert til 1 000 000 klokkesykler, i tråd med læreboken, som sier at skriving til disk kan ta millioner.</li>
         <li>Eksempeltabellen i 21D oppgave 4 har samme ramme for flere sider. Det er ikke mulig uten delt minne, så tabellen er et regneeksempel.</li>
       </ul>
 
       <p className="t4160-merk">
-        Læreboken: kapittel 5.6 og 5.7, med figurene 5.24 til 5.32. Figur 5.25 viser oversettelsen med 4 kB sider og 1 GiB fysisk minne, og
-        figur 5.29 viser TLB-en som en cache for sidetabellen.
+        Læreboken: kapittel 5.6 og 5.7, med figurene 5.24 til 5.32. Figur 5.25 viser oversettelsen med 4 kB sider og 1 GiB fysisk minne, figur 5.29 viser TLB-en som en cache
+        for sidetabellen, og figur 5.32 viser kombinasjonene av bom.
         Tallet {bp.tabellBytes.toLocaleString("nb-NO")} byte er sidetabellen for 32 bit adresser, 4 kB sider og 4 GB minne.
       </p>
     </div>
