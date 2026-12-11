@@ -418,6 +418,14 @@
 .fl-root .t4160-f6-kontroll { display: flex; flex-wrap: wrap; gap: 6px; }
 .fl-root .t4160-f6-reg { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.95rem; font-weight: 600; }
 .fl-root .t4160-f6-reg code { font-family: ui-monospace, monospace; font-weight: 700; color: var(--fg); }
+.fl-root .t4160-f6-mellom { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.fl-root .t4160-f6-linje { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fl-root .t4160-f6-rad-navn { min-width: 72px; font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.fl-root .t4160-f6-kompakt { flex-wrap: nowrap; }
+.fl-root .t4160-f6-kompakt.t4160-f6-bryt { flex-wrap: wrap; row-gap: 8px; }
+.fl-root .t4160-f6-bryt .t4160-chip { flex: 0 0 28px; }
+.fl-root .t4160-f6-kompakt .t4160-chip { min-width: 0; flex: 1 1 0; height: 30px; justify-content: center; padding: 0; font-size: 0.85rem; font-family: ui-monospace, monospace; }
+.fl-root .t4160-f6-trinn { display: flex; flex-wrap: wrap; gap: 6px; }
 .fl-root .t4160-f6-maskin { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
 .fl-root .t4160-f6-blokk { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 0.9rem; }
 .fl-root .t4160-f6-sti { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; margin: 10px 0; }

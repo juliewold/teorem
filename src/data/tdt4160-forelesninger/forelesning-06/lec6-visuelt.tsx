@@ -1,3 +1,4 @@
+import { type ReactNode } from "react";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { INAKTIV_STIL, ROLLE_FOR, ledningFarge, type Rolle } from "../shared/farger";
 import { LATENS_PS, TILSTANDER, bitsFraFelt, toyPositive, type Felt, type Format, type ToyFelt } from "./lec6-logikk";
@@ -194,6 +195,44 @@ export function FigurDatasti({ tilstand, verdier, ord }: { tilstand?: number; ve
       )}
     </div>
   );
+}
+
+// Ett flyttall som en rad med 32 bit. Fortegn er oransje, eksponent gul og mantisse blå, som i bitfeltet over.
+export function FeltRad({ navn, x, f }: { navn: string; x: Felt; f: Format }) {
+  const streng = bitsFraFelt(x, f).toString(2).padStart(1 + f.eksponentBit + f.fraksjonBit, "0");
+  return (
+    <div className="t4160-f6-linje">
+      <span className="t4160-f6-rad-navn">{navn}</span>
+      <div className="t4160-f6-bitrad t4160-f6-kompakt" aria-label={`${navn}, ${streng}`}>
+        {streng.split("").map((b, i, alle) => {
+          const rolle = i === 0 ? ROLLE_FOR.valg : i <= f.eksponentBit ? ROLLE_FOR.tilstand : ROLLE_FOR.verdi;
+          return (
+            <span key={i} className="t4160-chip" style={{ ...bitStil(b, rolle), marginRight: (i + 1) % 4 === 0 && i < alle.length - 1 ? 8 : 0 }}>{b}</span>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// En mellomregning som en rad med bit, høyrejustert til samme lengde som de andre radene. Da ser man skiftene.
+export function MellomRad({ navn, bits, lengde, rolle }: { navn: string; bits: string; lengde: number; rolle: Rolle }) {
+  const p = bits.padStart(lengde, "0");
+  return (
+    <div className="t4160-f6-linje">
+      <span className="t4160-f6-rad-navn">{navn}</span>
+      <div className={`t4160-f6-bitrad t4160-f6-kompakt${lengde > 32 ? " t4160-f6-bryt" : ""}`}>
+        {p.split("").map((b, i, alle) => (
+          <span key={i} className="t4160-chip" style={{ ...bitStil(b, rolle), marginRight: (alle.length - 1 - i) % 4 === 0 && i < alle.length - 1 ? 8 : 0 }}>{b}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// En brikke som merker et steg med samme farge som feltet det gjelder.
+export function Merke({ rolle, children }: { rolle: Rolle; children: ReactNode }) {
+  return <span className="t4160-chip" style={brikkeStil(rolle)}>{children}</span>;
 }
 
 // ---- Tilstandsdiagrammet ----
