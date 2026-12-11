@@ -21,7 +21,7 @@ export const ForelesningerPage = () => {
   const path = pathname.startsWith(base) ? pathname.slice(base.length) : "";
   const segment = path.split("/")[1];
   const lectureTitle = isTdt4160
-    ? TDT4160_LECTURES.find(item => item.ready && item.key === segment)?.title
+    ? TDT4160_LECTURES.find(item => item.ready && !item.hidden && item.key === segment)?.title
     : COURSE_LECTURES.find(item => item.ready && `f${item.no}` === segment)?.title;
   useRememberLearning(subjectId, lectureTitle);
 

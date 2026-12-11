@@ -68,7 +68,7 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const curriculumCount = lectures
     ? ORDINARY_LECTURES.length
     : subjectId === "tdt4160"
-      ? TDT4160_LECTURES.filter(item => item.ready).length
+      ? TDT4160_LECTURES.filter(item => item.ready && !item.hidden).length
       : (count("topics") || units?.length || count("topics"));
   const practice = practiceQuestions.filter(item => item.subjectId === subjectId).length;
   const summaries = {
