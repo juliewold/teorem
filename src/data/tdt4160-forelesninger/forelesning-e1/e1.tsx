@@ -658,6 +658,8 @@ export function TemaBoolsk() {
         </Figur>
         <p>Trykk på utgangen i en rad for å endre den. Uttrykket oppdateres med én gang.</p>
         <SopKalkulator />
+        <p>Den andre veien, fra uttrykk til tabell: sett inn alle kombinasjoner av A og B i uttrykket. {`A${STREK}B + AB${STREK}`} gir 1 på radene 01 og 10, og 0 på de andre radene. Det er XOR av A og B.</p>
+        <p>Noen rader spiller ingen rolle for utgangen, for eksempel fordi inngangen aldri kan oppstå. Da skriver du X («don’t care»). Du kan sette X til 0 eller 1, og velger det som gir enklest krets. Forelesning 4 bruker det samme for kontrollsignalene.</p>
       </section>
 
       <section>
@@ -782,20 +784,22 @@ export function TemaBusser() {
           sporsmal="Skriv hele minnekartet for M1 og M2. Figuren viser at A9 er koblet til M1, og at A0 til A5 er koblet til M2. Multiplekseren er koblet til to adresselinjer og to faste verdier (0 og 1)."
           finne={<p>Adresseområdet for M1 og M2, skrevet som hex.</p>}
           kunne={["Enhetene svarer bare for sine egne adresser", "Adresseområdet for hver enhet"]}
-          merk={<p>Løsningsforslaget lister hver blokk i hele adresserommet, og har også en enhet kalt Accel. Her vises starten på listen.</p>}
+          merk={<p>Løsningsforslaget gjelder MSB på adressen som MSB på MUX-velgeren. Oppgaven sier ikke noe om det, så begge tolkningene godtas.</p>}
           steg={
             <EksamenSteg>
-              <li><strong>M1:</strong> 0x0000–0x07FF, og deretter 0x1000–0x17FF, 0x2000–0x27FF og så videre. Blokkene er 2 KiB, med en start hver 4 KiB.</li>
-              <li><strong>M2:</strong> 0x0000–0x0FFF og 0x2000–0x2FFF, og flere blokker etter samme mønster.</li>
+              <li><strong>M1</strong> får blokker på 2 KiB, med en start hver 4 KiB: 0x0000–0x07FF, 0x1000–0x17FF, 0x2000–0x27FF og så videre, til 0xE000–0xE7FF.</li>
+              <li><strong>M2</strong> får tre blokker: 0x0000–0x0FFF, 0x2000–0x2FFF og 0x4000–0x5FFF.</li>
+              <li><strong>Accel</strong> får de samme blokkene som M2: 0x0000–0x0FFF, 0x2000–0x2FFF og 0x4000–0x5FFF.</li>
             </EksamenSteg>
           }
-          svar={<p>Skriv hvert adresseområde for M1 og M2 som egen linje. Flere linjer for samme enhet er godkjent.</p>}
+          svar={<p>Skriv hvert adresseområde for M1, M2 og Accel som egen linje. Flere linjer for samme enhet er godkjent.</p>}
         />
         <EksamenBoks
           kilde="K23 oppgave 2: buss og digitallogikk (5 + 5 poeng)"
           sporsmal="Skriv ned adressekartet til bussen. Bussen har et problem: hva er problemene, og hvorfor?"
           gitt={["Datalinjene drives når W er 0", "ROM-en drives når den er påslått"]}
           finne={<p>Adressekartet for ROM og RAM, og hva som er problemet med bussen.</p>}
+          merk={<p>Oppgaven har også et tredje spørsmål (3 poeng): kan enhetene skrive og lese hverandre via bussen? Det er ikke med her.</p>}
           kunne={["Enable-logikken for hver enhet", "Overlappende adresser gir flere drivere på datalinjene"]}
           steg={
             <EksamenSteg>

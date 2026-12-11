@@ -112,3 +112,25 @@ test("F2 K26 1.2: kortet viser oppgave 1.2 og 1.3, med maskinkode og assembly", 
   assert.ok(kilde.includes('kilde="K26 oppgave 1.2 og 1.3: 0xFF6A0293"'), "feil oppgavenummer på kortet");
   assert.ok(kilde.includes("Angi feltene i binær, og skriv instruksjonen i assembly"), "spørsmålet samsvarer ikke med oppgaven");
 });
+
+// ---- Ekstraforelesning 1: kombinatorisk logikk (T3.2) ----
+
+test("E1 T3.2: lesing fra uttrykk til tabell og «don’t care» (X) er forklart, slik slide 19–22 og 33 viser", async () => {
+  const kilde = await les("forelesning-e1/e1.tsx");
+  assert.ok(kilde.includes("Da skriver du X"), "X-forklaring mangler i Boolsk-temaet");
+  assert.ok(kilde.includes("Det er XOR av A og B"), "uttrykk-til-tabell-eksempel mangler");
+});
+
+test("E1 K22 3: minnekartet for M1, M2 og Accel er komplett, og følger sensorveiledningen", async () => {
+  const kilde = await les("forelesning-e1/e1.tsx");
+  for (const blokk of ["0xE000–0xE7FF", "0x0000–0x0FFF", "0x2000–0x2FFF", "0x4000–0x5FFF"]) {
+    assert.ok(kilde.includes(blokk), `mangler blokk ${blokk}`);
+  }
+  assert.ok(kilde.includes("Accel</strong> får de samme blokkene som M2"), "Accel mangler i løsningen");
+  assert.ok(!kilde.includes("Her vises starten på listen"), "kortet viser fortsatt bare starten på listen");
+});
+
+test("E1 K23 2: kortet sier at oppgaven har et tredje spørsmål på 3 poeng", async () => {
+  const kilde = await les("forelesning-e1/e1.tsx");
+  assert.ok(kilde.includes("tredje spørsmål (3 poeng)"), "tredje delspørsmål mangler i K23-kortet");
+});
