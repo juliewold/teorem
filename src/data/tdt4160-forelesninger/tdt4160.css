@@ -964,3 +964,20 @@
 .fl-root .t4160-f3 .t4160-ingress { margin-bottom: 8px; }
 .fl-root .t4160-f3 .t4160-minnefig svg { width: 100%; max-width: 900px; height: auto; margin: 0 auto; display: block; }
 .fl-root .t4160-f3 .t4160-figur-wrap { padding: 8px 0; }
+
+/* Oppsummering: eksamensrepetisjon med korte punkter, figurer og tabeller. */
+.fl-root .t4160-opps-seksjon { margin-top: 18px; }
+.fl-root .t4160-opps-maal { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 0.95rem; }
+.fl-root .t4160-opps-begreper { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 8px 16px; margin: 0; }
+.fl-root .t4160-opps-begreper > div { display: contents; }
+.fl-root .t4160-opps-begreper dt { font-weight: 700; }
+.fl-root .t4160-opps-begreper dd { margin: 0; }
+.fl-root .t4160-opps-formler { display: grid; gap: 6px; margin: 8px 0; }
+.fl-root .t4160-opps-formler .t4160-formel { margin: 0; }
+.fl-root .t4160-opps-figurer { display: grid; gap: 16px; margin: 12px 0; }
+.fl-root .t4160-opps-eksamen { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.fl-root .t4160-opps-tabell { margin: 8px 0; }
+@media (max-width: 600px) {
+  .fl-root .t4160-opps-begreper { grid-template-columns: 1fr; }
+  .fl-root .t4160-opps-begreper > div { display: grid; gap: 2px; }
+}
