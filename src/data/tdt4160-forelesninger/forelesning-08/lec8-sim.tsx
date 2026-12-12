@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ROLLE_FOR, brikkeStil, INAKTIV_STIL } from "../shared/farger";
+import { ROLLE_FOR, brikkeStil, INAKTIV_STIL, rolleStil } from "../shared/farger";
 import {
   BOK_PROGRAM, BOK_START, D23_PROGRAM, D23_START, K25_PROGRAM, K26_PROGRAM, K26_START, KONTROLL_PROGRAM, LOAD_USE_PROGRAM,
   LOAD_USE_START, PRIORITET_PROGRAM, avhengigheter, idealSykler, kilder, kjør, prediksjonsforlop, simuler,
@@ -338,6 +338,72 @@ export function SimKontrollfare() {
 
 // ---- Simulering 6: 1-bit og 2-bit prediksjon med redigerbar sekvens ----
 
+// Tilstandsdiagrammet for prediktoren, tegnet som i læreboken og lysark 38. Tilstand 3 og 2 forutsier tatt, 1 og 0 forutsier ikke tatt.
+// Tilstandene 3 og 0 er «sterke». En feil fra en sterk tilstand flytter bare til en svak tilstand, og prediksjonen endres først ved neste feil.
+function FigurTilstander({ p, aktiv }: { p: "1-bit" | "2-bit"; aktiv: number | null }) {
+  const linje = { stroke: "var(--muted)", strokeWidth: 1.6, fill: "none" } as const;
+  const node = (s: number, cx: number, cy: number, tittel: string, under: string) => {
+    const på = aktiv === s;
+    const st = rolleStil(ROLLE_FOR.valg);
+    return (
+      <g key={s}>
+        <ellipse cx={cx} cy={cy} rx={84} ry={36} fill={på ? st.bg : "var(--surface)"} stroke={på ? st.c : "var(--line)"} strokeWidth={på ? 2.5 : 1.5} />
+        <text x={cx} y={cy - 4} textAnchor="middle" style={{ fill: på ? st.tekst : "var(--fg)", fontSize: 14, fontWeight: 700 }}>{tittel}</text>
+        <text x={cx} y={cy + 14} textAnchor="middle" style={{ fill: på ? st.tekst : "var(--muted)", fontSize: 11 }}>{under}</text>
+      </g>
+    );
+  };
+  const etikett = (x: number, y: number, tekst: string, anker: "middle" | "end" | "start" = "middle") => (
+    <text x={x} y={y} textAnchor={anker} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>{tekst}</text>
+  );
+  return (
+    <svg viewBox="0 0 520 310" role="img" className="t4160-f8-svg" style={{ width: "100%", maxWidth: 520, height: "auto" }}>
+      <defs>
+        <marker id="f8-tilst-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
+        </marker>
+      </defs>
+      {p === "2-bit" ? (
+        <>
+          {node(3, 130, 90, "3 · sterk", "forutsier tatt")}
+          {node(2, 390, 90, "2 · svak", "forutsier tatt")}
+          {node(1, 390, 230, "1 · svak", "forutsier ikke tatt")}
+          {node(0, 130, 230, "0 · sterk", "forutsier ikke tatt")}
+          <path d="M100,56 C100,14 160,14 160,56" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(130, 16, "T")}
+          <path d="M214,82 H304" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(259, 74, "N")}
+          <path d="M304,98 H214" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(259, 114, "T")}
+          <path d="M380,126 V192" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(360, 165, "N", "end")}
+          <path d="M400,192 V126" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(420, 165, "T", "start")}
+          <path d="M304,214 H214" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(259, 208, "N")}
+          <path d="M214,246 H304" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(259, 262, "T")}
+          <path d="M100,264 C100,306 160,306 160,264" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(130, 302, "N")}
+        </>
+      ) : (
+        <>
+          {node(0, 130, 150, "0 · ikke tatt", "forutsier ikke tatt")}
+          {node(1, 390, 150, "1 · tatt", "forutsier tatt")}
+          <path d="M214,140 H304" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(259, 134, "T")}
+          <path d="M304,160 H214" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(259, 178, "N")}
+          <path d="M360,114 C360,74 420,74 420,114" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(390, 70, "T")}
+          <path d="M100,186 C100,226 160,226 160,186" style={linje} markerEnd="url(#f8-tilst-pil)" />
+          {etikett(130, 240, "N")}
+        </>
+      )}
+    </svg>
+  );
+}
+
 export function SimPrediksjon() {
   const [sekvens, setSekvens] = useState<boolean[]>([true, true, true, false, true, true, false]);
   const [p, setP] = useState<"1-bit" | "2-bit">("2-bit");
@@ -346,7 +412,6 @@ export function SimPrediksjon() {
   const riktige = forlop.filter(f => f.riktig).length;
   const feil = forlop.length - riktige;
   const siste = forlop[forlop.length - 1];
-  const tilstander = p === "1-bit" ? [0, 1] : [0, 1, 2, 3];
 
   const sett = (i: number, tatt: boolean) => setSekvens(s => s.map((x, n) => (n === i ? tatt : x)));
   const legg = () => sekvens.length < 16 && setSekvens(s => [...s, true]);
@@ -376,18 +441,9 @@ export function SimPrediksjon() {
           ))}
         </div>
 
-        <div className="t4160-f8-tilstander" aria-label="Tilstandsdiagram">
-          {tilstander.map(s => {
-            const aktiv = siste && siste.etter === s;
-            const forutsier = p === "1-bit" ? s === 1 : s >= 2;
-            return (
-              <div key={s} className={`t4160-f8-tilstand${aktiv ? " is-aktiv" : ""}`}>
-                <strong>{s}</strong>
-                <span>{forutsier ? "forutsier tatt" : "forutsier ikke tatt"}</span>
-              </div>
-            );
-          })}
-        </div>
+        <figure className="t4160-f8-tilstandsfigur" aria-label={p === "1-bit" ? "Tilstandsdiagram for 1-bit prediktor" : "Tilstandsdiagram for 2-bit prediktor med fire tilstander"}>
+          <FigurTilstander p={p} aktiv={siste ? siste.etter : null} />
+        </figure>
         <p className="t4160-sim-merk">
           {p === "1-bit"
             ? "1-bit lagrer bare forrige utfall. Den bytter prediksjon etter hver feil, så en løkke med hopp tilbake gir to feil per utgang."

@@ -270,7 +270,7 @@ export function KodeTekst({ j }: { j: Instr }) {
   );
 }
 
-// Lokalitet i det konkrete programmet fra slide 33: løkka leser og skriver tabellen med addi x1, x1, 4.
+// Lokalitet i en løkke som går gjennom en tabell, som C-eksemplet på lysark 42, her oversatt til RISC-V: lw og sw leser og skriver elementene med fire byte mellom seg.
 // Tidslokalitet: samme instruksjoner og samme adresse brukes om igjen. Romlokalitet: neste adresse er nabo.
 export function FigurLokalitet() {
   const adr = [1024, 1028, 1032, 1036];
