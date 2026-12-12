@@ -315,6 +315,21 @@
 .fl-root .t4160-komp-kort figcaption span { color: var(--muted); }
 .fl-root .t4160-komp-svg { width: 100%; height: auto; display: block; }
 .fl-root .t4160-komp-svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
+.fl-root .t4160-datasti-intro { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); min-width: 0; }
+.fl-root .t4160-datasti-intro-spalter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .fl-root .t4160-datasti-intro-spalter { grid-template-columns: minmax(0, 1fr); } }
+.fl-root .t4160-datasti-intro-spalte { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fl-root .t4160-datasti-intro-spalte h4 { margin: 0; font-size: 0.95rem; }
+.fl-root .t4160-datasti-intro-linje { margin: 0; font-size: 0.9rem; line-height: 1.45; }
+.fl-root .t4160-datasti-intro-verdier { display: flex; flex-wrap: wrap; gap: 6px; }
+.fl-root .t4160-datasti-intro-fra { color: var(--muted); font-size: 0.85rem; }
+.fl-root .t4160-datasti-intro-beqfigur { width: 100%; max-width: 360px; height: auto; display: block; }
+.fl-root .t4160-datasti-intro-beqfigur text { font-family: ui-sans-serif, system-ui, sans-serif; }
+.fl-root .t4160-datasti-intro-bits { display: flex; gap: 2px; width: 100%; }
+.fl-root .t4160-datasti-intro-bitfelt { min-width: 0; border-radius: 4px; padding: 3px 1px; text-align: center; font-size: 0.72rem; line-height: 1.2; overflow-wrap: anywhere; }
+.fl-root .t4160-datasti-intro-bitnr { display: block; font-size: 0.65rem; opacity: 0.8; }
+.fl-root .t4160-datasti-intro-bitfelt strong { display: block; white-space: nowrap; font-size: 0.6rem; overflow: hidden; text-overflow: clip; }
+.fl-root .t4160-datasti-intro-bitverdi { display: block; font-family: ui-monospace, monospace; font-size: 0.6rem; overflow-wrap: anywhere; }
 .fl-root .t4160-datasti-forklaring { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.9rem; color: var(--fg); }
 .fl-root .t4160-kontroll-1 { color: var(--fg); font-weight: 700; }
 .fl-root .t4160-kontroll-0 { color: var(--muted); }
