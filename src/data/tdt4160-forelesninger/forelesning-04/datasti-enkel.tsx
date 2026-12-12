@@ -1,7 +1,8 @@
 import { rolleFarge } from "../forelesning-03/riscv";
-import { rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
+import type { Rolle } from "../forelesning-03/lec3-farger";
 import { KOMP } from "./datasti-data";
 import type { TegningProps } from "./datasti-tegning";
+import { AddSymbol, AluControlSymbol, AluSymbol, DmemSymbol, ImemSymbol, ImmGenSymbol, MuxSymbol, PcSymbol, RegSymbol, type Boks } from "./datasti-symboler";
 
 // Datastien uten kontrollenheten, tegnet etter figur 4.19 i læreboken (side 275). Samme figur står i K26-eksamen, oppgave 2.
 // Kontrollsignalene vises som etiketter ved komponentene, ikke koblet til en kontrollenhet. ALU control er med, som i figuren.
@@ -66,12 +67,8 @@ const SIGNAL_ENKEL: Record<string, { x: number; y: number }> = {
 };
 
 export function DatastiEnkel({ komp, veier, aria, kompTekst = [], signaler = [], verdier = [] }: TegningProps) {
-  const kompStil = (id: string) => {
-    const c = KOMP[id];
-    if (!komp.has(id)) return { fill: "var(--surface)", stroke: "var(--muted)", tekst: "var(--muted)", op: 0.5 };
-    const s = rolleStil(c.rolle);
-    return { fill: s.bg, stroke: s.c, tekst: s.tekst, op: 1 };
-  };
+  // Symbolet for en komponent, med aktiv tilstand og rolle fra datadelen. Skalaen gir samme skrift som i figur 4.21.
+  const sym = (id: string, b: Boks) => ({ ...b, aktiv: komp.has(id), rolle: KOMP[id].rolle, u: U });
   const veiFarge = (id: string) => {
     const v = VEI_ENKEL[id];
     if (!veier.has(id)) return { stroke: "var(--muted)", op: 0.4 };
@@ -79,48 +76,13 @@ export function DatastiEnkel({ komp, veier, aria, kompTekst = [], signaler = [],
   };
   const veiMarker = (id: string) => (veier.has(id) ? `url(#enkel-pil-${VEI_ENKEL[id].rolle})` : "url(#enkel-pil-inaktiv)");
 
-  // Tekst inne i en komponent. Den første linjen er navnet.
-  const tekst = (id: string, x: number, y: number, linje: string, opts: { size?: number; bold?: boolean; anchor?: "start" | "middle" | "end" } = {}) => {
-    const st = kompStil(id);
-    return (
-      <text key={`${id}-${x}-${y}-${linje}`} x={x} y={y} textAnchor={opts.anchor ?? "middle"} style={{ fill: komp.has(id) ? st.tekst : "var(--fg)", fontSize: fs(opts.size ?? 20), fontWeight: opts.bold ? 700 : 400, opacity: komp.has(id) ? 1 : 0.7 }}>
-        {linje}
-      </text>
-    );
-  };
-  // Tekst som ikke hører til en komponent, for eksempel «4» ved adderen.
-  const merke = (x: number, y: number, linje: string, opts: { size?: number; bold?: boolean; anchor?: "start" | "middle" | "end" } = {}) => (
-    <text key={`m-${x}-${y}-${linje}`} x={x} y={y} textAnchor={opts.anchor ?? "middle"} style={{ fill: "var(--fg)", fontSize: fs(opts.size ?? 18), fontWeight: opts.bold ? 700 : 400 }}>
+  // Tekst som ikke hører til en komponent, for eksempel instruksjonsfeltene og «4» ved adderen.
+  const merke = (x: number, y: number, linje: string, opts: { size?: number; anchor?: "start" | "end" } = {}) => (
+    <text key={`m-${x}-${y}-${linje}`} x={x} y={y} textAnchor={opts.anchor ?? "middle"} style={{ fill: "var(--fg)", fontSize: fs(opts.size ?? 18) }}>
       {linje}
     </text>
   );
 
-  const rekt = (id: string, x: number, y: number, w: number, h: number) => {
-    const st = kompStil(id);
-    return <rect key={id} x={x} y={y} width={w} height={h} rx={3} fill={st.fill} stroke={st.stroke} strokeWidth={fs(komp.has(id) ? 2.6 : 1.8)} opacity={st.op} />;
-  };
-  const ellipse = (id: string, cx: number, cy: number, rx: number, ry: number) => {
-    const st = kompStil(id);
-    return <ellipse key={id} cx={cx} cy={cy} rx={rx} ry={ry} fill={st.fill} stroke={st.stroke} strokeWidth={fs(komp.has(id) ? 2.6 : 1.8)} opacity={st.op} />;
-  };
-  const trapes = (id: string, punkter: string) => {
-    const st = kompStil(id);
-    return <polygon key={id} points={punkter} fill={st.fill} stroke={st.stroke} strokeWidth={fs(komp.has(id) ? 2.6 : 1.8)} opacity={st.op} />;
-  };
-  // Multipleksere: avrundet rektangel med to inngangsmerker og M u x i midten, som i læreboken.
-  const mux = (id: string, x: number, y: number, w: number, h: number, labelTopp: string, labelBunn: string) => {
-    const st = kompStil(id);
-    return (
-      <g key={id}>
-        <rect x={x} y={y} width={w} height={h} rx={w / 2} fill={st.fill} stroke={st.stroke} strokeWidth={fs(komp.has(id) ? 2.6 : 1.8)} opacity={st.op} />
-        <text x={x + w / 2} y={y + 22} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: fs(16), fontWeight: 700 }}>{labelTopp}</text>
-        <text x={x + w / 2} y={y + h - 10} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: fs(16), fontWeight: 700 }}>{labelBunn}</text>
-        {["M", "u", "x"].map((b, i) => (
-          <text key={b} x={x + w / 2} y={y + h / 2 - 16 + i * 17} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: fs(13), fontWeight: 700 }}>{b}</text>
-        ))}
-      </g>
-    );
-  };
   // Knutepunkter der flere ledninger deler seg.
   const knutepunkt = (x: number, y: number) => <circle key={`k-${x}-${y}`} cx={x} cy={y} r={fs(4.5)} fill="var(--fg)" />;
 
@@ -165,67 +127,29 @@ export function DatastiEnkel({ komp, veier, aria, kompTekst = [], signaler = [],
       {[[228, 516], [228, 428], [465, 498], [465, 571], [465, 671], [465, 908], [738, 908], [1047, 660], [1070, 748], [1383, 652]].map(([x, y]) => knutepunkt(x, y))}
 
       {/* PC, instruksjonsminnet og PC + 4 */}
-      {rekt("pc", 155, 423, 57, 185)}
-      {tekst("pc", 183, 522, "PC", { bold: true, size: 21 })}
-      {rekt("imem", 266, 478, 178, 258)}
-      {tekst("imem", 279, 508, "Read", { anchor: "start", size: 17 })}
-      {tekst("imem", 279, 536, "address", { anchor: "start", size: 17 })}
-      {tekst("imem", 362, 612, "Instruction", { size: 17 })}
-      {tekst("imem", 362, 640, "[31-0]", { size: 17 })}
-      {tekst("imem", 355, 688, "Instruction", { bold: true, size: 18 })}
-      {tekst("imem", 355, 716, "memory", { bold: true, size: 18 })}
-      {trapes("add4", "353,124 454,183 454,297 353,358 353,270 383,240 353,208")}
-      {tekst("add4", 405, 246, "Add", { bold: true, size: 20 })}
+      <PcSymbol {...sym("pc", { x: 155, y: 423, w: 57, h: 185 })} />
+      <ImemSymbol {...sym("imem", { x: 266, y: 478, w: 178, h: 258 })} />
+      <AddSymbol {...sym("add4", { x: 353, y: 124, w: 101, h: 234 })} />
       {merke(272, 322, "4", { anchor: "end" })}
 
       {/* Registerfila */}
-      {rekt("regs", 782, 456, 242, 341)}
-      {tekst("regs", 797, 488, "Read", { anchor: "start", size: 17 })}
-      {tekst("regs", 797, 516, "register 1", { anchor: "start", size: 17 })}
-      {tekst("regs", 797, 556, "Read", { anchor: "start", size: 17 })}
-      {tekst("regs", 797, 586, "register 2", { anchor: "start", size: 17 })}
-      {tekst("regs", 797, 656, "Write", { anchor: "start", size: 17 })}
-      {tekst("regs", 797, 686, "register", { anchor: "start", size: 17 })}
-      {tekst("regs", 797, 745, "Write", { anchor: "start", size: 17 })}
-      {tekst("regs", 797, 775, "data", { anchor: "start", size: 17 })}
-      {tekst("regs", 1008, 530, "Read", { anchor: "end", size: 17 })}
-      {tekst("regs", 1008, 556, "data 1", { anchor: "end", size: 17 })}
-      {tekst("regs", 1008, 660, "Read", { anchor: "end", size: 17 })}
-      {tekst("regs", 1008, 686, "data 2", { anchor: "end", size: 17 })}
-      {tekst("regs", 1005, 778, "Registers", { bold: true, size: 18, anchor: "end" })}
+      <RegSymbol {...sym("regs", { x: 782, y: 456, w: 242, h: 341 })} />
 
       {/* Imm Gen og ALU control. Kontrollenheten er ikke med. */}
-      {ellipse("immgen", 903, 908, 57, 88)}
-      {tekst("immgen", 903, 900, "Imm", { bold: true, size: 19 })}
-      {tekst("immgen", 903, 930, "Gen", { bold: true, size: 19 })}
-      {ellipse("actrl", 1192, 925, 58, 85)}
-      {tekst("actrl", 1192, 918, "ALU", { bold: true, size: 19 })}
-      {tekst("actrl", 1192, 948, "control", { size: 19 })}
+      <ImmGenSymbol {...sym("immgen", { x: 846, y: 820, w: 114, h: 176 })} />
+      <AluControlSymbol {...sym("actrl", { x: 1134, y: 840, w: 116, h: 170 })} />
 
       {/* Adderen for hopp, og PCSrc-multiplekseren */}
-      {trapes("bradd", "1224,197 1389,256 1389,368 1224,432 1224,345 1245,310 1224,280")}
-      {tekst("bradd", 1270, 318, "Add", { bold: true, size: 20 })}
-      {tekst("bradd", 1352, 314, "Sum", { size: 17 })}
-      {mux("pcmux", 1475, 148, 48, 187, "0", "1")}
+      <AddSymbol {...sym("bradd", { x: 1224, y: 197, w: 165, h: 235 })} sum />
+      <MuxSymbol {...sym("pcmux", { x: 1475, y: 148, w: 48, h: 187 })} topp="0" bunn="1" />
 
       {/* ALU og ALUSrc-multiplekseren */}
-      {trapes("alu", "1198,510 1363,568 1363,680 1198,745 1198,683 1224,626 1198,570")}
-      {tekst("alu", 1255, 632, "ALU", { bold: true, size: 20 })}
-      {tekst("alu", 1318, 584, "Zero", { size: 15 })}
-      {tekst("alu", 1316, 630, "ALU", { size: 15 })}
-      {tekst("alu", 1312, 662, "result", { size: 15 })}
-      {mux("amux", 1110, 632, 48, 143, "0", "1")}
+      <AluSymbol {...sym("alu", { x: 1198, y: 510, w: 165, h: 235 })} />
+      <MuxSymbol {...sym("amux", { x: 1110, y: 632, w: 48, h: 143 })} topp="0" bunn="1" />
 
       {/* Dataminnet og MemtoReg-multiplekseren */}
-      {rekt("dmem", 1420, 566, 204, 304)}
-      {tekst("dmem", 1430, 652, "Address", { anchor: "start", size: 17 })}
-      {tekst("dmem", 1616, 636, "Read", { anchor: "end", size: 17 })}
-      {tekst("dmem", 1616, 662, "data", { anchor: "end", size: 17 })}
-      {tekst("dmem", 1430, 804, "Write", { anchor: "start", size: 17 })}
-      {tekst("dmem", 1430, 832, "data", { anchor: "start", size: 17 })}
-      {tekst("dmem", 1562, 782, "Data", { bold: true, size: 18 })}
-      {tekst("dmem", 1562, 812, "memory", { bold: true, size: 18 })}
-      {mux("mmux", 1681, 627, 48, 143, "1", "0")}
+      <DmemSymbol {...sym("dmem", { x: 1420, y: 566, w: 204, h: 304 })} />
+      <MuxSymbol {...sym("mmux", { x: 1681, y: 627, w: 48, h: 143 })} topp="1" bunn="0" />
 
       {/* Verdiene inne i komponentene, for eksempel registerverdier og latenser */}
       {kompTekst.map((t, i) => (
