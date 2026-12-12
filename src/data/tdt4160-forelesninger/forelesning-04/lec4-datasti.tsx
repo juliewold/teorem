@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { KodeLinje, BitRad } from "../forelesning-03/lec3-figurer";
+import { KodeLinje } from "../forelesning-03/lec3-figurer";
 import { koding, type Felt } from "../forelesning-03/riscv";
 import { brikkeStil, type Rolle } from "../forelesning-03/lec3-farger";
 import { DatastiTegning, VisningsValg, type Etikett, type KompTekst, type Visning, type VerdiTekst } from "./datasti-tegning";
 import { DatastiEnkel } from "./datasti-enkel";
-import { DatastiIntro } from "./datasti-intro";
+import { Bitrad, DatastiIntro } from "./datasti-intro";
 import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type AluOp, type Kontrollord, type Signal, type Spor, type Steg } from "./datasti";
 
 // Datastien i enkeltsykelprosessoren (figur 4.21 i læreboken). Én instruksjon om gangen, med de sju stegene i STEG.
@@ -253,7 +253,7 @@ export function DatastiLab() {
           </button>
         ))}
       </div>
-      <DatastiIntro e={e} spor={spor} onGaTil={s => setSteg(STEG.indexOf(s))} />
+      <DatastiIntro e={e} spor={spor} />
       <div className="t4160-datasti-hoved">
         <div className="t4160-datasti-venstre">
           {/* Knappene står på samme plass i hvert steg. */}
@@ -316,7 +316,7 @@ export function DatastiLab() {
               <div className="t4160-datasti-kode">
                 <code>{"0x" + (e.ord >>> 0).toString(16).toUpperCase().padStart(8, "0")}</code>
               </div>
-              <BitRad felt={kode.felt as Felt[]} />
+              <Bitrad felt={kode.felt as Felt[]} verdi />
             </div>
           </details>
 
