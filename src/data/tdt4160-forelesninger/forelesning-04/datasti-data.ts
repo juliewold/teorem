@@ -66,3 +66,15 @@ export const VEI: Record<string, { d: string; rolle: Rolle; tykk?: boolean }> = 
   dmemLes: { d: "M1213 770 H1250", rolle: "minne" },
   mmuxUt: { d: "M1283 805 H1298 V1065 H620 V840 H665", rolle: "rd" },
 };
+
+// Kontrolldelene: kontrollenheten, ALU-kontrollen og AND-porten for PCSrc. Skjules i den forenklede visningen.
+export const KONTROLL_KOMP = new Set(["ctrl", "actrl", "and"]);
+
+// Ledningene som bare hører til kontrolldelene: opcode og funct3/funct7 inn i kontrollene, kontrollsignalene,
+// ALU-kontrollens utgang, og ledningene til og fra AND-porten (zero og PCSrc). Instruksjonsfeltene til registrene,
+// immediaten og ALU-inngangene står igjen, fordi datastien bruker dem.
+export const KONTROLL_VEI = new Set([
+  "trunkTop", "opk", "funct",
+  "branch", "dMemRead", "dMemToReg", "ctrlALUOp", "dMemWrite", "dAluSrc", "dRegWrite",
+  "aluKode", "zero", "pcSel",
+]);

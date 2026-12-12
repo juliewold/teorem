@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { rolleFarge } from "../forelesning-03/riscv";
 import { rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
-import { KOMP, VEI, VIEWBOX } from "./datasti-data";
+import { KONTROLL_KOMP, KONTROLL_VEI, KOMP, VEI, VIEWBOX } from "./datasti-data";
 
 // Den komplette enkeltsykel-datastien, tegnet etter figur 4.21 i læreboken (side 277).
 // Komponentene og ledningene står på samme koordinater som i originalen, og tegningen brukes både i
@@ -23,12 +23,18 @@ export type TegningProps = {
   signaler?: Etikett[];
   verdier?: VerdiTekst[];
   tillegg?: ReactNode;
+  // Når false, skjules kontrollenheten, ALU-kontrollen, AND-porten, kontrolledningene og signalverdiene.
+  // Geometrien er den samme, så den forenklede figuren er den samme tegningen med færre deler.
+  visKontroll?: boolean;
 };
 
 const aluSignal = (s: number | string) => (s === 1 ? "1" : s === 0 ? "0" : String(s));
 
 // Aktive komponenter har pastellfarge og kant i rollefargen. Inaktive har grå kant og nedtonet flate.
-export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [], verdier = [], tillegg }: TegningProps) {
+export function DatastiTegning({ komp: aktivKomp, veier: aktivVei, aria, kompTekst = [], signaler = [], verdier = [], tillegg, visKontroll = true }: TegningProps) {
+  // Skjulte kontrolldeler er også inaktive, så de ikke blir stående igjen som aktive i figuren.
+  const komp = visKontroll ? aktivKomp : new Set(Array.from(aktivKomp).filter(id => !KONTROLL_KOMP.has(id)));
+  const veier = visKontroll ? aktivVei : new Set(Array.from(aktivVei).filter(id => !KONTROLL_VEI.has(id)));
   const kompStil = (id: string) => {
     const c = KOMP[id];
     if (!komp.has(id)) return { fill: "var(--surface)", stroke: "var(--muted)", tekst: "var(--muted)", op: 0.5 };
@@ -110,7 +116,7 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
       </defs>
 
       {/* Ledningene først, slik at komponentene ligger over dem */}
-      {Object.keys(VEI).map(veiEl)}
+      {Object.keys(VEI).filter(id => visKontroll || !KONTROLL_VEI.has(id)).map(veiEl)}
 
       {/* PC og instruksjonsminnet */}
       {rekt("pc", 255, 625, 37, 120)}
@@ -145,14 +151,22 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
       {tekst("regs", 770, 858, "Registers", { bold: true, size: 18 })}
 
       {/* Kontrollenheten, Imm Gen og ALU-kontroll */}
-      {ellipse("ctrl", 655, 532, 37, 102)}
-      {tekst("ctrl", 655, 538, "Control", { bold: true, size: 19 })}
+      {visKontroll && (
+        <>
+          {ellipse("ctrl", 655, 532, 37, 102)}
+          {tekst("ctrl", 655, 538, "Control", { bold: true, size: 19 })}
+        </>
+      )}
       {ellipse("immgen", 745, 940, 37, 57)}
       {tekst("immgen", 745, 936, "Imm", { bold: true, size: 19 })}
       {tekst("immgen", 745, 956, "Gen", { bold: true, size: 19 })}
-      {ellipse("actrl", 931, 950, 38, 55)}
-      {tekst("actrl", 931, 944, "ALU", { bold: true, size: 19 })}
-      {tekst("actrl", 931, 966, "control", { bold: true, size: 19 })}
+      {visKontroll && (
+        <>
+          {ellipse("actrl", 931, 950, 38, 55)}
+          {tekst("actrl", 931, 944, "ALU", { bold: true, size: 19 })}
+          {tekst("actrl", 931, 966, "control", { bold: true, size: 19 })}
+        </>
+      )}
 
       {/* ALU og ALUSrc-multiplekseren */}
       {trapes("alu", "935,680 1043,722 1043,790 935,832")}
@@ -176,8 +190,12 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
       {mux("mmux", 1250, 757, 95, "1", "0")}
       {mux("pcmux", 1115, 275, 125, "0", "1")}
       {tekst("pcmux", 1131, 262, "PCSrc", { size: 16, bold: true })}
-      <path key="and" d="M1073 435 H1093 A27 27.5 0 0 1 1093 490 H1073 Z" fill={kompStil("and").fill} stroke={kompStil("and").stroke} strokeWidth={komp.has("and") ? 2.6 : 1.8} opacity={kompStil("and").op} />
-      {tekst("and", 1100, 466, "&", { size: 18, bold: true })}
+      {visKontroll && (
+        <>
+          <path key="and" d="M1073 435 H1093 A27 27.5 0 0 1 1093 490 H1073 Z" fill={kompStil("and").fill} stroke={kompStil("and").stroke} strokeWidth={komp.has("and") ? 2.6 : 1.8} opacity={kompStil("and").op} />
+          {tekst("and", 1100, 466, "&", { size: 18, bold: true })}
+        </>
+      )}
 
       {/* Branch-adderen (PC + imm) */}
       {trapes("bradd", "953,310 1060,345 1060,420 953,458 970,384")}
@@ -196,7 +214,7 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
       ))}
 
       {/* Kontrollsignalene: etikett med verdi ved hver ledning */}
-      {signaler.map(s => {
+      {visKontroll && signaler.map(s => {
         const aktiv = s.vei !== undefined && veier.has(s.vei);
         return (
           <text key={s.navn} x={s.x} y={s.y} textAnchor="start" style={{ fill: aktiv ? rolleFarge("opcode") : "var(--muted)", fontSize: 15, fontWeight: aktiv ? 700 : 400, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>
@@ -206,12 +224,12 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
       })}
 
       {/* Feltene fra instruksjonen og konstanten */}
-      <text x={462} y={518} textAnchor="start" style={{ fill: "var(--fg)", fontSize: 15 }}>Instruction [6-0]</text>
+      {visKontroll && <text x={462} y={518} textAnchor="start" style={{ fill: "var(--fg)", fontSize: 15 }}>Instruction [6-0]</text>}
       <text x={468} y={662} textAnchor="start" style={{ fill: "var(--fg)", fontSize: 15 }}>Instruction [19-15]</text>
       <text x={468} y={710} textAnchor="start" style={{ fill: "var(--fg)", fontSize: 15 }}>Instruction [24-20]</text>
       <text x={468} y={776} textAnchor="start" style={{ fill: "var(--fg)", fontSize: 15 }}>Instruction [11-7]</text>
       <text x={468} y={930} textAnchor="start" style={{ fill: "var(--fg)", fontSize: 15 }}>Instruction [31-0]</text>
-      <text x={645} y={1030} textAnchor="start" style={{ fill: "var(--fg)", fontSize: 15 }}>Instruction [30,14-12]</text>
+      {visKontroll && <text x={645} y={1030} textAnchor="start" style={{ fill: "var(--fg)", fontSize: 15 }}>Instruction [30,14-12]</text>}
 
       {/* Verdier og merker som hører til ledningene */}
       {verdier.map((v, i) => (
@@ -222,5 +240,15 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
 
       {tillegg}
     </svg>
+  );
+}
+
+// Avkrysning som viser eller skjuler kontrolldelene. Den forenklede figuren er den samme tegningen uten dem.
+export function KontrollBryter({ vis, onEndre }: { vis: boolean; onEndre: (v: boolean) => void }) {
+  return (
+    <label className="t4160-datasti-bryter">
+      <input type="checkbox" checked={vis} onChange={e => onEndre(e.target.checked)} />
+      Vis kontrollenheten og kontrollsignalene
+    </label>
   );
 }
