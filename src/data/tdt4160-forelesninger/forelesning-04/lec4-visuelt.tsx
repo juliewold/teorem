@@ -1,5 +1,6 @@
 import { rolleStil } from "../forelesning-03/lec3-farger";
 import { KONTROLLORD, aluKontroll, type AluOp, type Gruppe, type Kontrollord, type Signal } from "./datasti";
+import { MuxSymbol } from "./datasti-symboler";
 
 // Visuelle forklaringer for forelesning 4. Fargene er rollefargene fra forelesning 3, slik at samme rolle har samme farge
 // i kontrollordet, i multiplekserne og i datastien. Figurene erstatter tabellene og listene i temaene.
@@ -121,15 +122,15 @@ export function FigurAluKontroll() {
   );
 }
 
-// Multiplekserne i datastien. Velgesignalet avgjør hvilken inngang som sendes videre.
+// Multiplekserne i datastien, med samme symbol som i datastien. Velgesignalet avgjør hvilken inngang som sendes videre.
 function Mux({ x, y, navn, velg, inn0, inn1, ut }: { x: number; y: number; navn: string; velg: string; inn0: string; inn1: string; ut: string }) {
-  const w = 96;
-  const h = 84;
+  const w = 40;
+  const h = 96;
   const stil = rolleStil("pc");
   return (
     <g>
-      <path d={`M${x} ${y} L${x + w} ${y + 18} L${x + w} ${y + h - 18} L${x} ${y + h} Z`} fill={PANEL} stroke={INK} strokeWidth={1.6} />
-      <text x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle" fontSize={11} fontWeight={700} style={{ fill: INK }}>{navn}</text>
+      <text x={x + w / 2} y={y - 6} textAnchor="middle" fontSize={12} fontWeight={700} style={{ fill: INK }}>{navn}</text>
+      <MuxSymbol x={x} y={y} w={w} h={h} aktiv rolle="pc" topp="0" bunn="1" />
       <text x={x - 6} y={y + 18} textAnchor="end" fontSize={11} style={{ fill: INK }}>{`0: ${inn0}`}</text>
       <text x={x - 6} y={y + h - 14} textAnchor="end" fontSize={11} style={{ fill: INK }}>{`1: ${inn1}`}</text>
       <path d={`M${x + w / 2} ${y + h} V ${y + h + 26}`} fill="none" stroke={stil.side} strokeWidth={1.6} />
