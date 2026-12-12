@@ -4,6 +4,7 @@ import { koding, type Felt } from "../forelesning-03/riscv";
 import { brikkeStil, type Rolle } from "../forelesning-03/lec3-farger";
 import { DatastiTegning, VisningsValg, type Etikett, type KompTekst, type Visning, type VerdiTekst } from "./datasti-tegning";
 import { DatastiEnkel } from "./datasti-enkel";
+import { DatastiIntro } from "./datasti-intro";
 import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type AluOp, type Kontrollord, type Signal, type Spor, type Steg } from "./datasti";
 
 // Datastien i enkeltsykelprosessoren (figur 4.21 i læreboken). Én instruksjon om gangen, med de sju stegene i STEG.
@@ -239,11 +240,14 @@ export function DatastiLab() {
   const t0 = nyTilstand(e.pc, e.registre, e.minne);
   const spor = kjor(e.ord, t0);
   const aktivSteg = STEG[steg];
+  // Komponentene som brukes i noen steg for denne instruksjonen, i den rekkefølgen de kommer i datastien.
+  const komponenter = [...new Set(STEG.flatMap(st => [...aktive(st, spor).komp]))];
 
   const velg = (n: number) => { setValg(n); setSteg(0); };
 
   return (
     <div className="t4160-sim t4160-datasti">
+      <DatastiIntro e={e} spor={spor} komp={komponenter} />
       <div className="t4160-datasti-hoved">
         <div className="t4160-datasti-venstre">
           {/* Knappene står på samme plass i hvert steg. */}
