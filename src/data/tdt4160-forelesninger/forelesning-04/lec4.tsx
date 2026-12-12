@@ -57,6 +57,13 @@ export function Tema42() {
       <DatastiLab />
       <h3>Hvilke deler som er aktive</h3>
       <p>De sju stegene er de samme for alle instruksjonene. Det som endrer seg er hvilke komponenter som brukes.</p>
+      <p><strong>Slik leser du tabellen:</strong> hver rad er en del av datastien, og hver kolonne er en type instruksjon. Fylt sirkel betyr at delen brukes av denne typen. Tom sirkel betyr at den ikke brukes.</p>
+      <ul className="t4160-datasti-liste">
+        <li><strong>R</strong> er instruksjoner som bruker tre registre, som add, sub, and og or. Registerfila leser rs1 og rs2, ALUen regner, og resultatet skrives til rd.</li>
+        <li><strong>lw</strong> (load word) leser et ord fra minnet. ALUen regner ut adressen, dataminnet leses, og verdien skrives til rd.</li>
+        <li><strong>sw</strong> (store word) skriver et register til minnet. ALUen regner ut adressen, og verdien fra rs2 skrives til dataminnet.</li>
+        <li><strong>beq</strong> (branch if equal) hopper hvis to registre er like. ALUen sammenligner dem, og adderen regner ut hoppadressen.</li>
+      </ul>
       <Figur tekst="Aktive deler per instruksjonstype. Fylt sirkel betyr at delen brukes, og tom sirkel at den ikke brukes.">
         <FigurAktiveDeler />
       </Figur>
