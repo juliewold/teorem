@@ -453,6 +453,7 @@ export function FigurCacheDeling({ o, c, adresse, ppn }: { o: Oppsett; c: Hurtig
 // Kombinasjonene av TLB, sidetabell og hurtigbuffer. Bare de som er mulige, og de som er umulige, er med.
 const KOMBINASJONER = [
   { tlb: "treff", side: "ikke lest", cache: "bom", mulig: true, tekst: "Sidetabellen leses ikke når TLB-en gir svaret. Blokka må da hentes fra hovedminnet." },
+  { tlb: "treff", side: "ikke lest", cache: "treff", mulig: true, tekst: "TLB-en gir oversettelsen, og blokka ligger i hurtigbufferen. Sidetabellen leses ikke." },
   { tlb: "bom", side: "treff", cache: "treff", mulig: true, tekst: "Oversettelsen hentes fra sidetabellen, og blokka er allerede i hurtigbufferen." },
   { tlb: "bom", side: "treff", cache: "bom", mulig: true, tekst: "Oversettelsen hentes fra sidetabellen, og blokka hentes fra hovedminnet." },
   { tlb: "bom", side: "bom", cache: "bom", mulig: true, tekst: "Sidefeil. Etter oppdateringen må blokka hentes fra hovedminnet." },
