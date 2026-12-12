@@ -308,3 +308,24 @@ test("F5 T3.3: carry lookahead og addertre er avgrenset fra pensum, og ALU-kontr
   assert.ok(kilde.includes("Addertre står ikke i læreboken"), "addertre-avgrensningen mangler");
   assert.ok(kilde.includes("Subtract er 0110, og slt er 0111"), "ALU-kontrollverdiene mangler");
 });
+
+// ---- Forelesning 4 og 6: enkeltsykel-datastien med og uten kontrollenheten (samme geometri, bare kontrolldelene skjules) ----
+
+test("F4 T3.1: den forenklede datastien skjuler kontrollenheten, ALU-kontrollen, AND-porten og kontrollsignalene", async () => {
+  const data = await les("forelesning-04/datasti-data.ts");
+  const tegning = await les("forelesning-04/datasti-tegning.tsx");
+  assert.match(data, /KONTROLL_KOMP = new Set\(\["ctrl", "actrl", "and"\]\)/);
+  assert.match(tegning, /visKontroll && \(\s*<>\s*\{ellipse\("ctrl"/);
+  assert.match(tegning, /visKontroll && \(\s*<>\s*\{ellipse\("actrl"/);
+  assert.match(tegning, /visKontroll && \(\s*<>\s*<path key="and"/);
+  assert.match(tegning, /visKontroll && signaler\.map/);
+});
+
+test("F4 T3.1 og F6 T4.2: kontrollvisningen finnes i både steg-for-steg-figuren og den kritiske stien", async () => {
+  const lec4 = await les("forelesning-04/lec4-datasti.tsx");
+  const lec6 = await les("forelesning-06/lec6-kritisk.tsx");
+  assert.match(lec4, /<KontrollBryter vis=\{visKontroll\}/);
+  assert.match(lec4, /<DatastiSVG spor=\{spor\} steg=\{aktivSteg\} visKontroll=\{visKontroll\} \/>/);
+  assert.match(lec6, /<KontrollBryter vis=\{visKontroll\}/);
+  assert.match(lec6, /visKontroll=\{visKontroll\}/);
+});

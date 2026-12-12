@@ -1,4 +1,5 @@
-import { DatastiTegning, type KompTekst } from "../forelesning-04/datasti-tegning";
+import { useState } from "react";
+import { DatastiTegning, KontrollBryter, type KompTekst } from "../forelesning-04/datasti-tegning";
 import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { LATENS_PS } from "./lec6-logikk";
 
@@ -26,13 +27,17 @@ const STI_SUM = LATENS_PS.instruksjonsminne + LATENS_PS.registerLes + LATENS_PS.
 const SLACK = 200;
 
 export function KritiskStiFigur() {
+  // Samme figur som i forelesning 4. Kontrolldelene kan skjules for den forenklede eksamensvisningen.
+  const [visKontroll, setVisKontroll] = useState(true);
   return (
     <div>
+      <KontrollBryter vis={visKontroll} onEndre={setVisKontroll} />
       <DatastiTegning
         komp={STI_KOMP}
         veier={STI_VEI}
-        aria="Den kritiske stien for lw i enkeltsykelprosessoren: instruksjonsminne, registre, ALU, dataminne og skriv tilbake til registrene"
+        aria={`Den kritiske stien for lw i enkeltsykelprosessoren: instruksjonsminne, registre, ALU, dataminne og skriv tilbake til registrene${visKontroll ? "" : ", uten kontrollenheten"}`}
         kompTekst={LATENS}
+        visKontroll={visKontroll}
       />
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", fontSize: 13, margin: "8px 0" }}>
         <span style={{ ...brikkeStil("minne"), borderRadius: 4, padding: "2px 8px" }}>På lw-stien: uthevet, latensen legges til</span>

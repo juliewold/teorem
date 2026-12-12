@@ -2,7 +2,7 @@ import { useState } from "react";
 import { KodeLinje, BitRad } from "../forelesning-03/lec3-figurer";
 import { koding, type Felt } from "../forelesning-03/riscv";
 import { brikkeStil, type Rolle } from "../forelesning-03/lec3-farger";
-import { DatastiTegning, type Etikett, type KompTekst, type VerdiTekst } from "./datasti-tegning";
+import { DatastiTegning, KontrollBryter, type Etikett, type KompTekst, type VerdiTekst } from "./datasti-tegning";
 import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type AluOp, type Kontrollord, type Signal, type Spor, type Steg } from "./datasti";
 
 // Datastien i enkeltsykelprosessoren (figur 4.21 i læreboken). Én instruksjon om gangen, med de sju stegene i STEG.
@@ -151,7 +151,7 @@ function stegForklaring(steg: Steg, s: Spor): string {
 }
 
 // Datastien for ett steg. Tegningen er felles med forelesning 6, og her settes aktive deler, verdier og signaler.
-export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
+export function DatastiSVG({ spor, steg, visKontroll = true }: { spor: Spor; steg: Steg; visKontroll?: boolean }) {
   const { komp, veier } = aktive(steg, spor);
   const k = spor.kontroll;
   // En komponent viser verdien sin først i steget der den blir brukt, så figuren ikke røper svaret tidlig.
@@ -179,10 +179,11 @@ export function DatastiSVG({ spor, steg }: { spor: Spor; steg: Steg }) {
     <DatastiTegning
       komp={komp}
       veier={veier}
-      aria={`Datastien for ${spor.navn}, steg: ${STEG_TITTEL[steg]}`}
+      aria={`Datastien for ${spor.navn}, steg: ${STEG_TITTEL[steg]}${visKontroll ? "" : ", uten kontrollenheten"}`}
       kompTekst={kompTekst}
       signaler={signaler}
       verdier={verdier}
+      visKontroll={visKontroll}
     />
   );
 }
@@ -216,6 +217,8 @@ function Signalchip({ navn, v }: { navn: keyof Kontrollord; v: Signal | AluOp })
 export function DatastiLab() {
   const [valg, setValg] = useState(0);
   const [steg, setSteg] = useState(0);
+  // Full figur med kontrollenheten som standard. Den forenklede eksamensvisningen skjuler kontrolldelene, med samme geometri.
+  const [visKontroll, setVisKontroll] = useState(true);
   const e = EKSEMPLER[valg];
   const kode = koding(e.asm);
 
@@ -260,7 +263,8 @@ export function DatastiLab() {
               <span><em className="t4160-kontroll-x">X</em> don’t care: verdien brukes ikke</span>
               <span><span className="t4160-veiforklaring-inaktiv">grå linje</span> ledningen er ikke i bruk i steget</span>
             </div>
-            <DatastiSVG spor={spor} steg={aktivSteg} />
+            <KontrollBryter vis={visKontroll} onEndre={setVisKontroll} />
+            <DatastiSVG spor={spor} steg={aktivSteg} visKontroll={visKontroll} />
           </div>
         </div>
 
@@ -276,6 +280,7 @@ export function DatastiLab() {
           <section className="t4160-datasti-kort t4160-datasti-steg" aria-label={`Steg ${steg + 1}: ${STEG_TITTEL[aktivSteg]}`}>
             <strong>Steg {steg + 1}: {STEG_TITTEL[aktivSteg]}</strong>
             <p>{stegForklaring(aktivSteg, spor)}</p>
+            {!visKontroll && aktivSteg === "kontroll" && <p className="t4160-merk">Kontrollenheten er skjult i denne visningen. Signalverdiene under gjelder fortsatt.</p>}
             <div className="t4160-datasti-verdier">
               {stegVerdier(aktivSteg, spor).map((v, n) => (
                 <span key={n} className="t4160-chip" style={v.rolle ? brikkeStil(v.rolle) : undefined}>{v.tekst}</span>
