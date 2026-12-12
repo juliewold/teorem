@@ -350,19 +350,22 @@ test("F4 T3.1 og F6 T4.2: begge visningene velges med samme valg i steg-for-steg
   assert.match(lec6, /<DatastiEnkel /);
 });
 
-test("F4 T3.1: introduksjonen over datastien viser gitt, betydning og det vi skal finne, og forklarer tabellen over aktive deler", async () => {
+test("F4 T3.1: introduksjonen over datastien forklarer eksemplet, og sender spørsmålene videre til stegene", async () => {
   const intro = await les("forelesning-04/datasti-intro.tsx");
   const lec4 = await les("forelesning-04/lec4-datasti.tsx");
   const side = await les("forelesning-04/lec4.tsx");
   // Introduksjonen får eksemplet og verdiene fra samme kjøring som simuleringen, slik at den oppdateres ved nytt valg.
-  assert.match(intro, /export function DatastiIntro\(\{ e, spor, komp \}/);
+  assert.match(intro, /export function DatastiIntro\(\{ e, spor, onGaTil \}/);
+  assert.match(intro, /Ord du trenger for eksemplet/);
   assert.match(intro, /1 · Gitt/);
   assert.match(intro, /2 · Hva betyr instruksjonen\?/);
   assert.match(intro, /3 · Hva skal vi finne\?/);
-  assert.match(intro, /Ny registerverdi/);
-  assert.match(intro, /Ny minneverdi/);
-  assert.match(intro, /Ny PC/);
-  assert.match(lec4, /<DatastiIntro e=\{e\} spor=\{spor\} komp=\{komponenter\} \/>/);
+  // Resultatene vises i steg-kortene, så introduksjonen skal ikke gi svarene selv.
+  assert.doesNotMatch(intro, /Ny registerverdi|Ny minneverdi|Ny PC/);
+  // Instruksjonsvelgeren står over introduksjonen, og stegknappene går til de riktige stegene.
+  assert.match(lec4, /datasti-velg-hoved/);
+  assert.ok(lec4.indexOf("datasti-velg-hoved") < lec4.indexOf("<DatastiIntro"));
+  assert.match(lec4, /<DatastiIntro e=\{e\} spor=\{spor\} onGaTil=\{s => setSteg\(STEG\.indexOf\(s\)\)\} \/>/);
   // Tabellen over aktive deler forklarer kolonnene, radene og sirklene.
   assert.match(side, /Slik leser du tabellen/);
   assert.match(side, /<strong>R<\/strong>/);
