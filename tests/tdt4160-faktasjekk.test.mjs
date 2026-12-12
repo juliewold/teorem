@@ -319,8 +319,25 @@ test("F4 T3.1: figur 4.19 uten kontrollenhet har ingen kontrollenhet eller AND-p
   for (const navn of ["RegWrite", "ALUSrc", "PCSrc", "MemWrite", "MemRead", "MemtoReg", "ALUOp"]) {
     assert.match(enkel, new RegExp(`${navn}: \\{ x:`));
   }
-  assert.match(enkel, /ellipse\("actrl"/);
-  assert.match(enkel, /"ALU", \{ bold: true, size: 19 \}/);
+  assert.match(enkel, /<AluControlSymbol \{\.\.\.sym\("actrl"/);
+});
+
+test("F4 T3.1 og 4.1: komponentene tegnes med de samme symbolene i datastiene og i komponentfigurene", async () => {
+  const symboler = await les("forelesning-04/datasti-symboler.tsx");
+  const tegning = await les("forelesning-04/datasti-tegning.tsx");
+  const enkel = await les("forelesning-04/datasti-enkel.tsx");
+  const komponenter = await les("forelesning-04/lec4-komponenter.tsx");
+  // Adderen og ALU har innhakket trapes fra læreboken, og multiplekseren er en pille med 0 og 1.
+  assert.match(symboler, /export function AddSymbol/);
+  assert.match(symboler, /export function AluSymbol/);
+  assert.match(symboler, /export function MuxSymbol/);
+  assert.match(symboler, /"ALU", s: 20, fet: true/);
+  assert.match(symboler, /"ALU", s: 19, fet: true/);
+  // Begge datastiene og komponentfigurene bruker symbolene, og ingen av dem har egne tegninger av dem.
+  assert.match(tegning, /<AddSymbol \{\.\.\.sym\("add4"/);
+  assert.match(enkel, /<AddSymbol \{\.\.\.sym\("add4"/);
+  assert.match(komponenter, /from "\.\/datasti-symboler"/);
+  assert.doesNotMatch(komponenter, /rx=\{8\}/);
 });
 
 test("F4 T3.1 og F6 T4.2: begge visningene velges med samme valg i steg-for-steg-figuren og i den kritiske stien", async () => {
