@@ -11,33 +11,33 @@ import { LAERINGSMAL_FOR_FORELESNING, laeringsmalForTema } from "./laeringsmal";
 import { FL_BASE } from "./routes";
 import { FORSTA_FAGET_KEY, ForstaFagetSide } from "./forsta-faget/forsta-faget";
 import { OversiktF1 } from "./forelesning-01/lec1";
-import { TEMA_1, TEMA_2 } from "./forelesning-01/temaer";
+import { TEMA_1, TEMA_2, TEMA_OPP_F1 } from "./forelesning-01/temaer";
 import { OversiktF2 } from "./forelesning-02/lec2";
-import { TEMA_13, TEMA_14, TEMA_21, TEMA_22 } from "./forelesning-02/temaer";
+import { TEMA_13, TEMA_14, TEMA_21, TEMA_22, TEMA_OPP_F2 } from "./forelesning-02/temaer";
 import { OversiktF3 } from "./forelesning-03/lec3";
-import { TEMA_31, TEMA_32, TEMA_33, TEMA_34 } from "./forelesning-03/temaer";
+import { TEMA_31, TEMA_32, TEMA_33, TEMA_34, TEMA_OPP_F3 } from "./forelesning-03/temaer";
 import { OversiktF4 } from "./forelesning-04/lec4";
-import { TEMA_41, TEMA_42, TEMA_43, TEMA_44 } from "./forelesning-04/temaer";
+import { TEMA_41, TEMA_42, TEMA_43, TEMA_44, TEMA_OPP_F4 } from "./forelesning-04/temaer";
 import { OversiktE1 } from "./forelesning-e1/e1";
-import { TEMA_E1_1, TEMA_E1_2, TEMA_E1_3, TEMA_E1_4 } from "./forelesning-e1/temaer";
+import { TEMA_E1_1, TEMA_E1_2, TEMA_E1_3, TEMA_E1_4, TEMA_OPP_E1 } from "./forelesning-e1/temaer";
 import { OversiktE2 } from "./forelesning-e2/e2";
-import { TEMA_E2_1, TEMA_E2_2, TEMA_E2_3, TEMA_E2_4 } from "./forelesning-e2/temaer";
+import { TEMA_E2_1, TEMA_E2_2, TEMA_E2_3, TEMA_E2_4, TEMA_OPP_E2 } from "./forelesning-e2/temaer";
 import { OversiktF5 } from "./forelesning-05/lec5";
-import { TEMA_51, TEMA_52, TEMA_53, TEMA_54, TEMA_55, TEMA_56 } from "./forelesning-05/temaer";
+import { TEMA_51, TEMA_52, TEMA_53, TEMA_54, TEMA_55, TEMA_56, TEMA_OPP_F5 } from "./forelesning-05/temaer";
 import { OversiktF6 } from "./forelesning-06/lec6";
-import { TEMA_61, TEMA_62, TEMA_63, TEMA_64, TEMA_65, TEMA_66 } from "./forelesning-06/temaer";
+import { TEMA_61, TEMA_62, TEMA_63, TEMA_64, TEMA_65, TEMA_66, TEMA_OPP_F6 } from "./forelesning-06/temaer";
 import { OversiktF7 } from "./forelesning-07/lec7";
-import { TEMA_71, TEMA_72, TEMA_73, TEMA_74, TEMA_75, TEMA_76 } from "./forelesning-07/temaer";
+import { TEMA_71, TEMA_72, TEMA_73, TEMA_74, TEMA_75, TEMA_76, TEMA_OPP_F7 } from "./forelesning-07/temaer";
 import { OversiktF8 } from "./forelesning-08/lec8";
-import { TEMA_81, TEMA_82, TEMA_83, TEMA_84, TEMA_85, TEMA_86 } from "./forelesning-08/temaer";
+import { TEMA_81, TEMA_82, TEMA_83, TEMA_84, TEMA_85, TEMA_86, TEMA_OPP_F8 } from "./forelesning-08/temaer";
 import { OversiktF9 } from "./forelesning-09/lec9";
-import { TEMA_91, TEMA_92, TEMA_93, TEMA_94, TEMA_95, TEMA_96 } from "./forelesning-09/temaer";
+import { TEMA_91, TEMA_92, TEMA_93, TEMA_94, TEMA_95, TEMA_96, TEMA_OPP_F9 } from "./forelesning-09/temaer";
 import { OversiktF10 } from "./forelesning-10/lec10";
-import { TEMA_101, TEMA_102, TEMA_103, TEMA_104, TEMA_105, TEMA_106, TEMA_107 } from "./forelesning-10/temaer";
+import { TEMA_101, TEMA_102, TEMA_103, TEMA_104, TEMA_105, TEMA_106, TEMA_107, TEMA_OPP_F10 } from "./forelesning-10/temaer";
 import { OversiktF11 } from "./forelesning-11/lec11";
-import { TEMA_111, TEMA_112, TEMA_113, TEMA_114, TEMA_115 } from "./forelesning-11/temaer";
+import { TEMA_111, TEMA_112, TEMA_113, TEMA_114, TEMA_115, TEMA_OPP_F11 } from "./forelesning-11/temaer";
 import { OversiktF12 } from "./forelesning-12/lec12";
-import { TEMA_121, TEMA_122, TEMA_123, TEMA_124, TEMA_125, TEMA_126 } from "./forelesning-12/temaer";
+import { TEMA_121, TEMA_122, TEMA_123, TEMA_124, TEMA_125, TEMA_126, TEMA_OPP_F12 } from "./forelesning-12/temaer";
 import { OversiktF13 } from "./forelesning-13/lec13";
 import { TEMA_131, TEMA_132, TEMA_133, TEMA_134, TEMA_135, TEMA_136, TEMA_137 } from "./forelesning-13/temaer";
 import { PENSUM_KEY, PensumOppsummering } from "./pensum/pensumoppsummering";
@@ -51,24 +51,29 @@ type LectureContent = { themes: Tema[]; Oversikt: () => React.JSX.Element };
 
 // Innholdet som finnes så langt. Forelesninger uten innhold vises som «Kommer senere» på forsiden.
 const CONTENT: Record<string, LectureContent> = {
-  f1: { themes: [TEMA_1, TEMA_2], Oversikt: OversiktF1 },
-  f2: { themes: [TEMA_13, TEMA_14, TEMA_21, TEMA_22], Oversikt: OversiktF2 },
-  f3: { themes: [TEMA_31, TEMA_32, TEMA_33, TEMA_34], Oversikt: OversiktF3 },
-  f4: { themes: [TEMA_41, TEMA_42, TEMA_43, TEMA_44], Oversikt: OversiktF4 },
-  e1: { themes: [TEMA_E1_1, TEMA_E1_2, TEMA_E1_3, TEMA_E1_4], Oversikt: OversiktE1 },
-  e2: { themes: [TEMA_E2_1, TEMA_E2_2, TEMA_E2_3, TEMA_E2_4], Oversikt: OversiktE2 },
-  f5: { themes: [TEMA_51, TEMA_52, TEMA_53, TEMA_54, TEMA_55, TEMA_56], Oversikt: OversiktF5 },
-  f6: { themes: [TEMA_61, TEMA_62, TEMA_63, TEMA_64, TEMA_65, TEMA_66], Oversikt: OversiktF6 },
-  f7: { themes: [TEMA_71, TEMA_72, TEMA_73, TEMA_74, TEMA_75, TEMA_76], Oversikt: OversiktF7 },
-  f8: { themes: [TEMA_81, TEMA_82, TEMA_83, TEMA_84, TEMA_85, TEMA_86], Oversikt: OversiktF8 },
-  f9: { themes: [TEMA_91, TEMA_92, TEMA_93, TEMA_94, TEMA_95, TEMA_96], Oversikt: OversiktF9 },
-  f10: { themes: [TEMA_101, TEMA_102, TEMA_103, TEMA_104, TEMA_105, TEMA_106, TEMA_107], Oversikt: OversiktF10 },
-  f11: { themes: [TEMA_111, TEMA_112, TEMA_113, TEMA_114, TEMA_115], Oversikt: OversiktF11 },
-  f12: { themes: [TEMA_121, TEMA_122, TEMA_123, TEMA_124, TEMA_125, TEMA_126], Oversikt: OversiktF12 },
+  f1: { themes: [TEMA_1, TEMA_2, TEMA_OPP_F1], Oversikt: OversiktF1 },
+  f2: { themes: [TEMA_13, TEMA_14, TEMA_21, TEMA_22, TEMA_OPP_F2], Oversikt: OversiktF2 },
+  f3: { themes: [TEMA_31, TEMA_32, TEMA_33, TEMA_34, TEMA_OPP_F3], Oversikt: OversiktF3 },
+  f4: { themes: [TEMA_41, TEMA_42, TEMA_43, TEMA_44, TEMA_OPP_F4], Oversikt: OversiktF4 },
+  e1: { themes: [TEMA_E1_1, TEMA_E1_2, TEMA_E1_3, TEMA_E1_4, TEMA_OPP_E1], Oversikt: OversiktE1 },
+  e2: { themes: [TEMA_E2_1, TEMA_E2_2, TEMA_E2_3, TEMA_E2_4, TEMA_OPP_E2], Oversikt: OversiktE2 },
+  f5: { themes: [TEMA_51, TEMA_52, TEMA_53, TEMA_54, TEMA_55, TEMA_56, TEMA_OPP_F5], Oversikt: OversiktF5 },
+  f6: { themes: [TEMA_61, TEMA_62, TEMA_63, TEMA_64, TEMA_65, TEMA_66, TEMA_OPP_F6], Oversikt: OversiktF6 },
+  f7: { themes: [TEMA_71, TEMA_72, TEMA_73, TEMA_74, TEMA_75, TEMA_76, TEMA_OPP_F7], Oversikt: OversiktF7 },
+  f8: { themes: [TEMA_81, TEMA_82, TEMA_83, TEMA_84, TEMA_85, TEMA_86, TEMA_OPP_F8], Oversikt: OversiktF8 },
+  f9: { themes: [TEMA_91, TEMA_92, TEMA_93, TEMA_94, TEMA_95, TEMA_96, TEMA_OPP_F9], Oversikt: OversiktF9 },
+  f10: { themes: [TEMA_101, TEMA_102, TEMA_103, TEMA_104, TEMA_105, TEMA_106, TEMA_107, TEMA_OPP_F10], Oversikt: OversiktF10 },
+  f11: { themes: [TEMA_111, TEMA_112, TEMA_113, TEMA_114, TEMA_115, TEMA_OPP_F11], Oversikt: OversiktF11 },
+  f12: { themes: [TEMA_121, TEMA_122, TEMA_123, TEMA_124, TEMA_125, TEMA_126, TEMA_OPP_F12], Oversikt: OversiktF12 },
   f13: { themes: [TEMA_131, TEMA_133, TEMA_132, TEMA_134, TEMA_135, TEMA_136, TEMA_137], Oversikt: OversiktF13 },
 };
 
 const READY_LECTURES = VISIBLE_LECTURES.filter(lecture => lecture.ready);
+
+// Temaer uten etikett (for eksempel «Oppsummering») vises med bare tittelen.
+function temaTekst(tema: Tema): string {
+  return tema.label ? `${tema.label} ${tema.title}` : tema.title;
+}
 
 function lectureHref(key: string) {
   return FL_BASE + "/" + key;
@@ -148,7 +153,7 @@ function LectureCard({ lecture }: { lecture: LectureInfo }) {
       {themes.length > 0 && (
         <ul className="fl-themes">
           {themes.map(tema => (
-            <li key={tema.id}><a href={`${lectureHref(lecture.key)}/${tema.id}`}>{tema.label} {tema.title}</a></li>
+            <li key={tema.id}><a href={`${lectureHref(lecture.key)}/${tema.id}`}>{temaTekst(tema)}</a></li>
           ))}
         </ul>
       )}
@@ -217,13 +222,13 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
           {T.map((tema, k) => (
             <LectureTopicLink key={tema.id} href={`${base}/${tema.id}`} className="chip"
               active={k === idx} progress={topicProgress.get(progressKey(tema))}>
-              {tema.label} {tema.title}
+              {temaTekst(tema)}
             </LectureTopicLink>
           ))}
         </div>
       </div>
 
-      {cur && <h2 style={{ marginTop: 18 }}>Tema {cur.label}: {cur.title}</h2>}
+      {cur && <h2 style={{ marginTop: 18 }}>{cur.label ? `Tema ${cur.label}: ${cur.title}` : cur.title}</h2>}
       <nav className="nav-bottom nav-top" aria-label="Bla mellom temaer">
         {prevHref
           ? <a href={prevHref} className="navbtn">◀ Forrige {idx === 0 ? "(oversikt)" : "tema"}</a>
@@ -253,7 +258,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
                 return (
                   <li key={mal.kode + mal.tekst}>
                     <strong>{mal.kode}</strong> {mal.tekst}
-                    {tema && <> · <a href={`${base}/${tema.id}`}>Gå til tema {tema.label}</a></>}
+                    {tema && <> · <a href={`${base}/${tema.id}`}>Gå til {tema.label ? `tema ${tema.label}` : tema.title.toLowerCase()}</a></>}
                     {mal.delvis && <> · <em>{mal.delvis}</em></>}
                   </li>
                 );
