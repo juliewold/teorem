@@ -17,7 +17,7 @@ export function lagTrinn(utfall: Utfall): { trinn: Trinn[]; e: ReturnType<typeof
   trinn.push({
     tittel: "TLB", tid: tid("TLB"),
     tekst: treff ? `Treff: VPN ${e.vpn} finnes i TLB-en og gir ramme ${e.ramme}.` : `Bom: VPN ${e.vpn} finnes ikke i TLB-en.`,
-    piler: treff ? ["a1", "a2"] : ["a1"], noder: ["cpu", "tlb"],
+    piler: ["a1"], noder: ["cpu", "tlb"],
     farge: treff ? UTFALL_FARGE.treff : UTFALL_FARGE.tlbBom,
   });
   if (!treff) {
@@ -45,7 +45,7 @@ export function lagTrinn(utfall: Utfall): { trinn: Trinn[]; e: ReturnType<typeof
     tekst: treff
       ? `Linje ${e.indeks} har samme tag. Byte ${e.blokk} i blokka er ${e.data}.`
       : `Linje ${e.indeks} har en annen tag. Blokka må hentes fra hovedminnet.`,
-    piler: treff ? ["a5", "a8"] : ["a5"], noder: ["cpu", "hb"],
+    piler: treff ? ["a5", "a8"] : ["a5"], noder: treff ? ["tlb", "hb", "cpu"] : ["tlb", "hb"],
     farge: treff ? UTFALL_FARGE.treff : UTFALL_FARGE.cacheBom,
   });
   if (!treff) {

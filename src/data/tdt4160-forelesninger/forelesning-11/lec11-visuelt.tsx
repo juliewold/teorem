@@ -223,10 +223,9 @@ const NODER: Record<NodeNavn, Node> = {
 // Pilene har fast plass. Verdiene står i boksene, så pilene trenger ingen egen tekst.
 const PILER: Record<string, string> = {
   a1: "M100,150 L230,90", // CPU til TLB: virtuell adresse
-  a2: "M200,60 L60,150", // TLB til CPU: fysisk adresse ved treff
   a3: "M255,90 L255,250", // TLB til sidetabell ved bom
   a4: "M295,250 L295,90", // sidetabell til TLB: ramme
-  a5: "M140,182 L400,182", // CPU til hurtigbuffer
+  a5: "M350,60 H465 V150", // TLB til hurtigbuffer: fysisk adresse, så hurtigbufferen er fysisk adressert
   a8: "M400,200 L140,200", // hurtigbuffer til CPU: data
   a6: "M440,214 L440,250", // hurtigbuffer til hovedminne ved bom
   a7: "M580,280 L530,280", // disk til hovedminne ved sidefeil
