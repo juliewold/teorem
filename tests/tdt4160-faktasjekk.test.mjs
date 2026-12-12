@@ -309,23 +309,26 @@ test("F5 T3.3: carry lookahead og addertre er avgrenset fra pensum, og ALU-kontr
   assert.ok(kilde.includes("Subtract er 0110, og slt er 0111"), "ALU-kontrollverdiene mangler");
 });
 
-// ---- Forelesning 4 og 6: enkeltsykel-datastien med og uten kontrollenheten (samme geometri, bare kontrolldelene skjules) ----
+// ---- Forelesning 4 og 6: enkeltsykel-datastien med og uten kontrollenheten (figur 4.21 og figur 4.19, K26 oppgave 2) ----
 
-test("F4 T3.1: den forenklede datastien skjuler kontrollenheten, ALU-kontrollen, AND-porten og kontrollsignalene", async () => {
-  const data = await les("forelesning-04/datasti-data.ts");
-  const tegning = await les("forelesning-04/datasti-tegning.tsx");
-  assert.match(data, /KONTROLL_KOMP = new Set\(\["ctrl", "actrl", "and"\]\)/);
-  assert.match(tegning, /visKontroll && \(\s*<>\s*\{ellipse\("ctrl"/);
-  assert.match(tegning, /visKontroll && \(\s*<>\s*\{ellipse\("actrl"/);
-  assert.match(tegning, /visKontroll && \(\s*<>\s*<path key="and"/);
-  assert.match(tegning, /visKontroll && signaler\.map/);
+test("F4 T3.1: figur 4.19 uten kontrollenhet har ingen kontrollenhet eller AND-port, og viser kontrollsignalene ved komponentene", async () => {
+  const enkel = await les("forelesning-04/datasti-enkel.tsx");
+  assert.doesNotMatch(enkel, /ellipse\("ctrl"/);
+  assert.doesNotMatch(enkel, /"Control"/);
+  assert.doesNotMatch(enkel, /key="and"/);
+  for (const navn of ["RegWrite", "ALUSrc", "PCSrc", "MemWrite", "MemRead", "MemtoReg", "ALUOp"]) {
+    assert.match(enkel, new RegExp(`${navn}: \\{ x:`));
+  }
+  assert.match(enkel, /ellipse\("actrl"/);
+  assert.match(enkel, /"ALU", \{ bold: true, size: 19 \}/);
 });
 
-test("F4 T3.1 og F6 T4.2: kontrollvisningen finnes i både steg-for-steg-figuren og den kritiske stien", async () => {
+test("F4 T3.1 og F6 T4.2: begge visningene velges med samme valg i steg-for-steg-figuren og i den kritiske stien", async () => {
   const lec4 = await les("forelesning-04/lec4-datasti.tsx");
   const lec6 = await les("forelesning-06/lec6-kritisk.tsx");
-  assert.match(lec4, /<KontrollBryter vis=\{visKontroll\}/);
-  assert.match(lec4, /<DatastiSVG spor=\{spor\} steg=\{aktivSteg\} visKontroll=\{visKontroll\} \/>/);
-  assert.match(lec6, /<KontrollBryter vis=\{visKontroll\}/);
-  assert.match(lec6, /visKontroll=\{visKontroll\}/);
+  assert.match(lec4, /<VisningsValg visning=\{visning\} onEndre=\{setVisning\} \/>/);
+  assert.match(lec4, /<DatastiSVG spor=\{spor\} steg=\{aktivSteg\} visning=\{visning\} \/>/);
+  assert.match(lec4, /<DatastiEnkel /);
+  assert.match(lec6, /<VisningsValg visning=\{visning\} onEndre=\{setVisning\} \/>/);
+  assert.match(lec6, /<DatastiEnkel /);
 });

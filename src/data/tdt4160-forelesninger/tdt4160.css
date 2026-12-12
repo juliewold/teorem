@@ -320,7 +320,6 @@
 .fl-root .t4160-kontroll-0 { color: var(--muted); }
 .fl-root .t4160-kontroll-x { color: var(--muted); font-style: italic; }
 .fl-root .t4160-veiforklaring-inaktiv { color: var(--muted); }
-.fl-root .t4160-datasti-bryter { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; color: var(--fg); cursor: pointer; }
 
 /* Visuelle ideer: én liten illustrasjon per idé, i et rutenett som bryter over på smale skjermer. */
 .fl-root .t4160-ideer { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0 18px; }

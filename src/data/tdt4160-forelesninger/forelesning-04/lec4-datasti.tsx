@@ -2,7 +2,8 @@ import { useState } from "react";
 import { KodeLinje, BitRad } from "../forelesning-03/lec3-figurer";
 import { koding, type Felt } from "../forelesning-03/riscv";
 import { brikkeStil, type Rolle } from "../forelesning-03/lec3-farger";
-import { DatastiTegning, KontrollBryter, type Etikett, type KompTekst, type VerdiTekst } from "./datasti-tegning";
+import { DatastiTegning, VisningsValg, type Etikett, type KompTekst, type Visning, type VerdiTekst } from "./datasti-tegning";
+import { DatastiEnkel } from "./datasti-enkel";
 import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type AluOp, type Kontrollord, type Signal, type Spor, type Steg } from "./datasti";
 
 // Datastien i enkeltsykelprosessoren (figur 4.21 i læreboken). Én instruksjon om gangen, med de sju stegene i STEG.
@@ -12,14 +13,14 @@ import { EKSEMPLER, KONTROLLORD, STEG, STEG_TITTEL, kjor, nyTilstand, type AluOp
 const tall = (n: number): string => String(n | 0);
 
 // Hvilke ledninger som er aktive i et steg, og de tilhørende verdiene. Verdiene vises ved ledningen.
-type VerdiVei = { vei: string; x: number; y: number; anchor: "start" | "end" | "middle"; rolle: Rolle; tekst: (s: Spor) => string | undefined };
+type VerdiVei = { vei: string; x: number; y: number; anchor: "start" | "end" | "middle"; rolle: Rolle; tekst: (s: Spor) => string | undefined; enkel: { x: number; y: number; anchor: "start" | "end" | "middle" } };
 const VERDI_VEI: VerdiVei[] = [
-  { vei: "rd1", x: 826, y: 694, anchor: "start", rolle: "rs1", tekst: s => tall(s.rs1Verdi) },
-  { vei: "rd2", x: 826, y: 772, anchor: "start", rolle: "rs2", tekst: s => tall(s.rs2Verdi) },
-  { vei: "zero", x: 1066, y: 640, anchor: "start", rolle: "pc", tekst: s => `Zero ${s.zero ? 1 : 0}` },
-  { vei: "aluRes", x: 1046, y: 762, anchor: "start", rolle: "rd", tekst: s => tall(s.aluResultat) },
-  { vei: "immAmux", x: 745, y: 1012, anchor: "middle", rolle: "imm", tekst: s => (s.kontroll.ALUSrc === 1 ? `imm = ${s.imm}` : undefined) },
-  { vei: "dmemLes", x: 1160, y: 800, anchor: "middle", rolle: "minne", tekst: s => (s.minneLest !== undefined ? String(s.minneLest) : undefined) },
+  { vei: "rd1", x: 826, y: 694, anchor: "start", rolle: "rs1", tekst: s => tall(s.rs1Verdi), enkel: { x: 1030, y: 532, anchor: "start" } },
+  { vei: "rd2", x: 826, y: 772, anchor: "start", rolle: "rs2", tekst: s => tall(s.rs2Verdi), enkel: { x: 1030, y: 652, anchor: "start" } },
+  { vei: "zero", x: 1066, y: 640, anchor: "start", rolle: "pc", tekst: s => `Zero ${s.zero ? 1 : 0}`, enkel: { x: 1370, y: 580, anchor: "start" } },
+  { vei: "aluRes", x: 1046, y: 762, anchor: "start", rolle: "rd", tekst: s => tall(s.aluResultat), enkel: { x: 1368, y: 640, anchor: "start" } },
+  { vei: "immAmux", x: 745, y: 1012, anchor: "middle", rolle: "imm", tekst: s => (s.kontroll.ALUSrc === 1 ? `imm = ${s.imm}` : undefined), enkel: { x: 1100, y: 800, anchor: "middle" } },
+  { vei: "dmemLes", x: 1160, y: 800, anchor: "middle", rolle: "minne", tekst: s => (s.minneLest !== undefined ? String(s.minneLest) : undefined), enkel: { x: 1652, y: 638, anchor: "middle" } },
 ];
 
 // Hvilke komponenter og ledninger som er aktive i hvert steg, for en gitt instruksjon.
@@ -124,13 +125,15 @@ function stegVerdier(steg: Steg, s: Spor): Array<{ tekst: string; rolle?: Rolle 
 }
 
 // Forklaringen i ett steg. Den forklarer hvorfor verdiene blir som de blir.
-function stegForklaring(steg: Steg, s: Spor): string {
+function stegForklaring(steg: Steg, s: Spor, visning: Visning): string {
   const k = s.kontroll;
   switch (steg) {
     case "hent":
       return "PC gir adressen. Instruksjonsminnet gir ordet, og PC + 4 regnes ut samtidig.";
     case "kontroll":
-      return "Opcode går til kontrollenheten, som setter signalene i figur 4.22. ALU control får funct3, funct7 og ALUOp.";
+      return visning === "uten"
+        ? "Signalene settes ut fra opcode, og vises ved komponentene de styrer. ALU control får funct3, funct7 og ALUOp."
+        : "Opcode går til kontrollenheten, som setter signalene i figur 4.22. ALU control får funct3, funct7 og ALUOp.";
     case "les":
       return "rs1 og rs2 peker ut to registre. Verdiene kommer ut på Read data 1 og Read data 2, og rd brukes senere til skrivingen.";
     case "alu":
@@ -151,16 +154,20 @@ function stegForklaring(steg: Steg, s: Spor): string {
 }
 
 // Datastien for ett steg. Tegningen er felles med forelesning 6, og her settes aktive deler, verdier og signaler.
-export function DatastiSVG({ spor, steg, visKontroll = true }: { spor: Spor; steg: Steg; visKontroll?: boolean }) {
+export function DatastiSVG({ spor, steg, visning = "med" }: { spor: Spor; steg: Steg; visning?: Visning }) {
   const { komp, veier } = aktive(steg, spor);
   const k = spor.kontroll;
   // En komponent viser verdien sin først i steget der den blir brukt, så figuren ikke røper svaret tidlig.
   const na = (s: Steg) => STEG.indexOf(steg) >= STEG.indexOf(s);
+  // Plasseringen av verdiene følger tegningen, så de står i riktig felt i begge visningene.
+  const p = visning === "uten"
+    ? { pc: [183, 650], pluss4: [405, 292], rs1: [903, 444], minne: [1520, 704] }
+    : { pc: [273, 720], pluss4: [412, 254], rs1: [745, 648], minne: [1146, 738] };
   const kompTekst: KompTekst[] = [
-    { x: 273, y: 720, linjer: [String(spor.pc)], storrelse: 16 },
-    ...(na("hent") ? [{ x: 412, y: 254, linjer: [String(spor.pcPluss4)], storrelse: 14 }] : []),
-    ...(na("les") ? [{ x: 745, y: 648, linjer: [`x${spor.felt.rs1} = ${tall(spor.rs1Verdi)}`], storrelse: 14 }] : []),
-    ...(na("minne") && (k.MemRead === 1 || k.MemWrite === 1) ? [{ x: 1146, y: 738, linjer: [spor.minneAdresse !== undefined ? `adr ${spor.minneAdresse}` : ""], storrelse: 14 }] : []),
+    { x: p.pc[0], y: p.pc[1], linjer: [String(spor.pc)], storrelse: 16 },
+    ...(na("hent") ? [{ x: p.pluss4[0], y: p.pluss4[1], linjer: [String(spor.pcPluss4)], storrelse: 14 }] : []),
+    ...(na("les") ? [{ x: p.rs1[0], y: p.rs1[1], linjer: [`x${spor.felt.rs1} = ${tall(spor.rs1Verdi)}`], storrelse: 14 }] : []),
+    ...(na("minne") && (k.MemRead === 1 || k.MemWrite === 1) ? [{ x: p.minne[0], y: p.minne[1], linjer: [spor.minneAdresse !== undefined ? `adr ${spor.minneAdresse}` : ""], storrelse: 14 }] : []),
   ];
   const signaler: Etikett[] = [
     { navn: "Branch", x: 698, y: 464, v: k.Branch, vei: "branch" },
@@ -173,17 +180,21 @@ export function DatastiSVG({ spor, steg, visKontroll = true }: { spor: Spor; ste
   ];
   const verdier: VerdiTekst[] = VERDI_VEI.flatMap(v => {
     const t = veier.has(v.vei) ? v.tekst(spor) : undefined;
-    return t === undefined ? [] : [{ x: v.x, y: v.y, anchor: v.anchor, rolle: v.rolle, tekst: t }];
+    const pos = visning === "uten" ? v.enkel : v;
+    return t === undefined ? [] : [{ x: pos.x, y: pos.y, anchor: pos.anchor, rolle: v.rolle, tekst: t }];
   });
+  const aria = `Datastien for ${spor.navn}, steg: ${STEG_TITTEL[steg]}${visning === "uten" ? ", uten kontrollenheten" : ""}`;
+  if (visning === "uten") {
+    return <DatastiEnkel komp={komp} veier={veier} aria={aria} kompTekst={kompTekst} signaler={signaler} verdier={verdier} />;
+  }
   return (
     <DatastiTegning
       komp={komp}
       veier={veier}
-      aria={`Datastien for ${spor.navn}, steg: ${STEG_TITTEL[steg]}${visKontroll ? "" : ", uten kontrollenheten"}`}
+      aria={aria}
       kompTekst={kompTekst}
       signaler={signaler}
       verdier={verdier}
-      visKontroll={visKontroll}
     />
   );
 }
@@ -217,8 +228,8 @@ function Signalchip({ navn, v }: { navn: keyof Kontrollord; v: Signal | AluOp })
 export function DatastiLab() {
   const [valg, setValg] = useState(0);
   const [steg, setSteg] = useState(0);
-  // Full figur med kontrollenheten som standard. Den forenklede eksamensvisningen skjuler kontrolldelene, med samme geometri.
-  const [visKontroll, setVisKontroll] = useState(true);
+  // Figur 4.21 med kontrollenheten er standard. Figur 4.19 uten kontrollenheten er figuren i K26-eksamen.
+  const [visning, setVisning] = useState<Visning>("med");
   const e = EKSEMPLER[valg];
   const kode = koding(e.asm);
 
@@ -263,8 +274,8 @@ export function DatastiLab() {
               <span><em className="t4160-kontroll-x">X</em> don’t care: verdien brukes ikke</span>
               <span><span className="t4160-veiforklaring-inaktiv">grå linje</span> ledningen er ikke i bruk i steget</span>
             </div>
-            <KontrollBryter vis={visKontroll} onEndre={setVisKontroll} />
-            <DatastiSVG spor={spor} steg={aktivSteg} visKontroll={visKontroll} />
+            <VisningsValg visning={visning} onEndre={setVisning} />
+            <DatastiSVG spor={spor} steg={aktivSteg} visning={visning} />
           </div>
         </div>
 
@@ -279,8 +290,7 @@ export function DatastiLab() {
 
           <section className="t4160-datasti-kort t4160-datasti-steg" aria-label={`Steg ${steg + 1}: ${STEG_TITTEL[aktivSteg]}`}>
             <strong>Steg {steg + 1}: {STEG_TITTEL[aktivSteg]}</strong>
-            <p>{stegForklaring(aktivSteg, spor)}</p>
-            {!visKontroll && aktivSteg === "kontroll" && <p className="t4160-merk">Kontrollenheten er skjult i denne visningen. Signalverdiene under gjelder fortsatt.</p>}
+            <p>{stegForklaring(aktivSteg, spor, visning)}</p>
             <div className="t4160-datasti-verdier">
               {stegVerdier(aktivSteg, spor).map((v, n) => (
                 <span key={n} className="t4160-chip" style={v.rolle ? brikkeStil(v.rolle) : undefined}>{v.tekst}</span>
