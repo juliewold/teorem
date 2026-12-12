@@ -41,7 +41,7 @@ test("F10 T6.2: SRAM-figuren viser skrivesignal, OG-port og tristate-utgang (fig
 test("F10 T6.2: DRAM-figuren viser rad- og kolonneadressering med RAS og CAS, og 2048 × 2048 (figur A.9.6)", async () => {
   const kilde = await les("forelesning-10/lec10-minne.tsx");
   const figur = kilde.slice(kilde.indexOf("export function FigurDramBrikke"));
-  for (const ord of ["RAS", "CAS", "11 bit gir 2048 rader", "2048 × 2048", "Multiplekser", "Radlatcher"]) {
+  for (const ord of ["RAS", "CAS", "11 bit gir 2048 rader", "2048 × 2048", "Multiplekser", "Kolonnelatcher"]) {
     assert.ok(figur.includes(ord), `DRAM-figuren mangler ${ord}`);
   }
 });
