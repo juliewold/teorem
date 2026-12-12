@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { rolleFarge } from "../forelesning-03/riscv";
 import { rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
 import { KOMP, VEI, VIEWBOX } from "./datasti-data";
+import { AddSymbol, AluControlSymbol, AluSymbol, DmemSymbol, ImemSymbol, ImmGenSymbol, MuxSymbol, PcSymbol, RegSymbol, type Boks } from "./datasti-symboler";
 
 // Den komplette enkeltsykel-datastien, tegnet etter figur 4.21 i læreboken (side 277).
 // Komponentene og ledningene står på samme koordinater som i originalen, og tegningen brukes både i
@@ -42,41 +43,12 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
   };
   const veiMarker = (id: string) => (veier.has(id) ? `url(#pil-${VEI[id].rolle})` : "url(#pil-inaktiv)");
 
-  // Tekst inne i en komponent. Den første linjen er navnet.
-  const tekst = (id: string, x: number, y: number, linje: string, opts: { size?: number; bold?: boolean; anchor?: "start" | "middle" | "end" } = {}) => {
-    const st = kompStil(id);
-    return (
-      <text key={`${id}-${x}-${y}-${linje}`} x={x} y={y} textAnchor={opts.anchor ?? "middle"} style={{ fill: komp.has(id) ? st.tekst : "var(--fg)", fontSize: opts.size ?? 20, fontWeight: opts.bold ? 700 : 400, opacity: komp.has(id) ? 1 : 0.7 }}>
-        {linje}
-      </text>
-    );
-  };
+  // Symbolet for en komponent, med aktiv tilstand og rolle fra datadelen.
+  const sym = (id: string, b: Boks) => ({ ...b, aktiv: komp.has(id), rolle: KOMP[id].rolle });
 
   const ellipse = (id: string, cx: number, cy: number, rx: number, ry: number) => {
     const st = kompStil(id);
     return <ellipse key={id} cx={cx} cy={cy} rx={rx} ry={ry} fill={st.fill} stroke={st.stroke} strokeWidth={komp.has(id) ? 2.6 : 1.8} opacity={st.op} />;
-  };
-  const rekt = (id: string, x: number, y: number, w: number, h: number) => {
-    const st = kompStil(id);
-    return <rect key={id} x={x} y={y} width={w} height={h} rx={3} fill={st.fill} stroke={st.stroke} strokeWidth={komp.has(id) ? 2.6 : 1.8} opacity={st.op} />;
-  };
-  const trapes = (id: string, punkter: string) => {
-    const st = kompStil(id);
-    return <polygon key={id} points={punkter} fill={st.fill} stroke={st.stroke} strokeWidth={komp.has(id) ? 2.6 : 1.8} opacity={st.op} />;
-  };
-  // Multipleksere: avrundet rektangel med 0 og 1 inngang, og M u x i midten, som i læreboken.
-  const mux = (id: string, x: number, y: number, h: number, labelTopp: string, labelBunn: string) => {
-    const st = kompStil(id);
-    return (
-      <g key={id}>
-        <rect x={x} y={y} width={33} height={h} rx={16} fill={st.fill} stroke={st.stroke} strokeWidth={komp.has(id) ? 2.6 : 1.8} opacity={st.op} />
-        <text x={x + 16.5} y={y + 19} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700 }}>{labelTopp}</text>
-        <text x={x + 16.5} y={y + h - 8} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700 }}>{labelBunn}</text>
-        {["M", "u", "x"].map((b, i) => (
-          <text key={b} x={x + 16.5} y={y + h / 2 - 15 + i * 15} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>{b}</text>
-        ))}
-      </g>
-    );
   };
 
   const veiEl = (id: string) => {
@@ -112,77 +84,37 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
       {/* Ledningene først, slik at komponentene ligger over dem */}
       {Object.keys(VEI).map(veiEl)}
 
-      {/* PC og instruksjonsminnet */}
-      {rekt("pc", 255, 625, 37, 120)}
-      {tekst("pc", 273, 692, "PC", { bold: true, size: 21 })}
-      {rekt("imem", 322, 660, 116, 168)}
-      {tekst("imem", 330, 680, "Read", { anchor: "start", size: 17 })}
-      {tekst("imem", 330, 700, "address", { anchor: "start", size: 17 })}
-      {tekst("imem", 428, 748, "Instruction", { anchor: "end", size: 17 })}
-      {tekst("imem", 428, 768, "[31-0]", { anchor: "end", size: 17 })}
-      {tekst("imem", 330, 802, "Instruction", { anchor: "start", size: 18, bold: true })}
-      {tekst("imem", 330, 822, "memory", { anchor: "start", size: 18, bold: true })}
-
-      {/* PC + 4 og konstanten 4 */}
-      {trapes("add4", "378,260 445,298 445,377 378,415 395,338")}
-      {tekst("add4", 412, 346, "Add", { bold: true, size: 20 })}
-      {tekst("add4", 332, 392, "4", { anchor: "start", size: 18 })}
+      {/* PC, instruksjonsminnet og PC + 4 */}
+      <PcSymbol {...sym("pc", { x: 255, y: 625, w: 37, h: 120 })} />
+      <ImemSymbol {...sym("imem", { x: 322, y: 660, w: 116, h: 168 })} />
+      <AddSymbol {...sym("add4", { x: 378, y: 260, w: 67, h: 155 })} />
+      <text x={332} y={392} textAnchor="start" style={{ fill: "var(--fg)", fontSize: 18 }}>4</text>
 
       {/* Registerfila */}
-      {rekt("regs", 665, 645, 157, 223)}
-      {tekst("regs", 675, 670, "Read", { anchor: "start", size: 17 })}
-      {tekst("regs", 675, 688, "register 1", { anchor: "start", size: 17 })}
-      {tekst("regs", 675, 723, "Read", { anchor: "start", size: 17 })}
-      {tekst("regs", 675, 741, "register 2", { anchor: "start", size: 17 })}
-      {tekst("regs", 675, 776, "Write", { anchor: "start", size: 17 })}
-      {tekst("regs", 675, 794, "register", { anchor: "start", size: 17 })}
-      {tekst("regs", 675, 833, "Write", { anchor: "start", size: 17 })}
-      {tekst("regs", 675, 851, "data", { anchor: "start", size: 17 })}
-      {tekst("regs", 812, 684, "Read", { anchor: "end", size: 17 })}
-      {tekst("regs", 812, 702, "data 1", { anchor: "end", size: 17 })}
-      {tekst("regs", 812, 764, "Read", { anchor: "end", size: 17 })}
-      {tekst("regs", 812, 782, "data 2", { anchor: "end", size: 17 })}
-      {tekst("regs", 770, 858, "Registers", { bold: true, size: 18 })}
+      <RegSymbol {...sym("regs", { x: 665, y: 645, w: 157, h: 223 })} />
 
       {/* Kontrollenheten, Imm Gen og ALU-kontroll */}
       {ellipse("ctrl", 655, 532, 37, 102)}
-      {tekst("ctrl", 655, 538, "Control", { bold: true, size: 19 })}
-      {ellipse("immgen", 745, 940, 37, 57)}
-      {tekst("immgen", 745, 936, "Imm", { bold: true, size: 19 })}
-      {tekst("immgen", 745, 956, "Gen", { bold: true, size: 19 })}
-      {ellipse("actrl", 931, 950, 38, 55)}
-      {tekst("actrl", 931, 944, "ALU", { bold: true, size: 19 })}
-      {tekst("actrl", 931, 966, "control", { bold: true, size: 19 })}
+      <text x={655} y={538} textAnchor="middle" style={{ fill: komp.has("ctrl") ? kompStil("ctrl").tekst : "var(--fg)", fontSize: 19, fontWeight: 700, opacity: komp.has("ctrl") ? 1 : 0.7 }}>Control</text>
+      <ImmGenSymbol {...sym("immgen", { x: 708, y: 883, w: 74, h: 114 })} />
+      <AluControlSymbol {...sym("actrl", { x: 893, y: 895, w: 76, h: 110 })} />
 
       {/* ALU og ALUSrc-multiplekseren */}
-      {trapes("alu", "935,680 1043,722 1043,790 935,832")}
-      {tekst("alu", 968, 762, "ALU", { bold: true, size: 20 })}
-      {tekst("alu", 1036, 728, "Zero", { anchor: "end", size: 15 })}
-      {tekst("alu", 1036, 752, "ALU", { anchor: "end", size: 15 })}
-      {tekst("alu", 1036, 770, "result", { anchor: "end", size: 15 })}
-      {mux("amux", 878, 760, 92, "0", "1")}
+      <AluSymbol {...sym("alu", { x: 935, y: 680, w: 108, h: 152 })} />
+      <MuxSymbol {...sym("amux", { x: 878, y: 760, w: 33, h: 92 })} topp="0" bunn="1" />
 
       {/* Dataminnet */}
-      {rekt("dmem", 1080, 715, 133, 200)}
-      {tekst("dmem", 1088, 772, "Address", { anchor: "start", size: 17 })}
-      {tekst("dmem", 1205, 766, "Read", { anchor: "end", size: 17 })}
-      {tekst("dmem", 1205, 784, "data", { anchor: "end", size: 17 })}
-      {tekst("dmem", 1088, 872, "Write", { anchor: "start", size: 17 })}
-      {tekst("dmem", 1088, 890, "data", { anchor: "start", size: 17 })}
-      {tekst("dmem", 1172, 852, "Data", { bold: true, size: 18 })}
-      {tekst("dmem", 1172, 872, "memory", { bold: true, size: 18 })}
+      <DmemSymbol {...sym("dmem", { x: 1080, y: 715, w: 133, h: 200 })} />
 
       {/* MemtoReg-multiplekseren, PCSrc-multiplekseren og AND-porten */}
-      {mux("mmux", 1250, 757, 95, "1", "0")}
-      {mux("pcmux", 1115, 275, 125, "0", "1")}
-      {tekst("pcmux", 1131, 262, "PCSrc", { size: 16, bold: true })}
+      <MuxSymbol {...sym("mmux", { x: 1250, y: 757, w: 33, h: 95 })} topp="1" bunn="0" />
+      <MuxSymbol {...sym("pcmux", { x: 1115, y: 275, w: 33, h: 125 })} topp="0" bunn="1" />
+      <text x={1131} y={262} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700 }}>PCSrc</text>
       <path key="and" d="M1073 435 H1093 A27 27.5 0 0 1 1093 490 H1073 Z" fill={kompStil("and").fill} stroke={kompStil("and").stroke} strokeWidth={komp.has("and") ? 2.6 : 1.8} opacity={kompStil("and").op} />
-      {tekst("and", 1100, 466, "&", { size: 18, bold: true })}
+      <text x={1100} y={466} textAnchor="middle" style={{ fill: komp.has("and") ? kompStil("and").tekst : "var(--fg)", fontSize: 18, fontWeight: 700, opacity: komp.has("and") ? 1 : 0.7 }}>&amp;</text>
 
       {/* Branch-adderen (PC + imm) */}
-      {trapes("bradd", "953,310 1060,345 1060,420 953,458 970,384")}
-      {tekst("bradd", 987, 392, "Add", { bold: true, size: 20 })}
-      {tekst("bradd", 1037, 388, "Sum", { size: 16 })}
+      <AddSymbol {...sym("bradd", { x: 953, y: 310, w: 107, h: 148 })} sum />
 
       {/* Tekst inne i komponentene og ved dem, for eksempel verdier eller latenser */}
       {kompTekst.map((t, i) => (
@@ -222,5 +154,16 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
 
       {tillegg}
     </svg>
+  );
+}
+
+// Valget mellom de to visningene. Den første er figur 4.21 med kontrollenheten, den andre er figur 4.19 uten.
+export type Visning = "med" | "uten";
+export function VisningsValg({ visning, onEndre }: { visning: Visning; onEndre: (v: Visning) => void }) {
+  return (
+    <div className="t4160-datasti-velg" role="group" aria-label="Velg visning av datastien">
+      <button type="button" className={`t4160-knapp${visning === "med" ? " is-aktiv" : ""}`} aria-pressed={visning === "med"} onClick={() => onEndre("med")}>Med kontrollenhet</button>
+      <button type="button" className={`t4160-knapp${visning === "uten" ? " is-aktiv" : ""}`} aria-pressed={visning === "uten"} onClick={() => onEndre("uten")}>Uten kontrollenhet</button>
+    </div>
   );
 }
