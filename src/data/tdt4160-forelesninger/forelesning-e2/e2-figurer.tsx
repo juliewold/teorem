@@ -290,7 +290,7 @@ export function FigurKritiskSti({ porter, tPort }: { porter: number; tPort: numb
       <Tx x={590} y={88} anchor="middle" bold>Vippe</Tx>
       <Ledning punkter={[[120, 83], [170, 83]]} aktiv rolle={ROLLE_FOR.tilstand} />
       <Ledning punkter={[[520, 83], [540, 83]]} aktiv rolle={ROLLE_FOR.tilstand} />
-      <Tx x={20} y={144} size={13}>{`T ≥ tProp + ${porter} · ${tPort} ns + tSetup = ${porter * tPort} ns, med 0 ns for koblingene og tSetup = 0.`}</Tx>
+      <Tx x={20} y={144} size={13}>{`T ≥ tProp + ${porter} · ${tPort} ns + tSetup. Med tProp = 0 og tSetup = 0 blir T = ${porter * tPort} ns.`}</Tx>
     </Figure>
   );
 }
@@ -392,8 +392,12 @@ export function FigurTrafikkTilstand({ t }: { t: TrafikkTilstand }) {
           <Tx x={302} y={(y(i) + y(i + 1)) / 2 + 4} size={12} fill={MUTED}>Bytt = 1</Tx>
         </g>
       ))}
-      <path d={`M380 ${y(0) - 6} C 440 ${y(0) - 30}, 440 ${y(0) + 22}, 380 ${y(0) + 8}`} fill="none" stroke={LINE} strokeWidth={1.4} />
-      <Tx x={448} y={y(0) + 4} size={12} fill={MUTED}>Bytt = 0</Tx>
+      {([0, 1, 2, 3] as TrafikkTilstand[]).map(i => (
+        <g key={`loop${i}`}>
+          <path d={`M380 ${y(i) - 6} C 440 ${y(i) - 30}, 440 ${y(i) + 22}, 380 ${y(i) + 8}`} fill="none" stroke={LINE} strokeWidth={1.4} />
+          <Tx x={448} y={y(i) + 4} size={12} fill={MUTED}>Bytt = 0</Tx>
+        </g>
+      ))}
       <path d={`M200 ${y(3)} C 100 ${y(3) + 10}, 100 ${y(0) - 10}, 200 ${y(0)}`} fill="none" stroke={LINE} strokeWidth={1.4} />
       <path d={`M200 ${y(0)} l 8 -4 l 0 8 z`} fill={LINE} />
       <Tx x={70} y={(y(0) + y(3)) / 2 + 4} size={12} fill={MUTED}>Bytt = 1</Tx>
