@@ -196,8 +196,8 @@ export function FigurKallSekvens() {
 export function FigurRegisterRoller() {
   const grupper: Array<{ tittel: string; navn: string[]; rolle: string | null; bredde: number; y: number }> = [
     { tittel: "Argumenter og returverdi", navn: ["a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7"], rolle: "rs1", bredde: 72, y: 36 },
-    { tittel: "Returadresse og stakk", navn: ["ra", "sp", "fp"], rolle: "minne", bredde: 72, y: 110 },
-    { tittel: "Lagrede registre: må gjenopprettes", navn: ["s0", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11"], rolle: "rs2", bredde: 46, y: 170 },
+    { tittel: "Returadresse og stakk", navn: ["ra", "sp"], rolle: "minne", bredde: 72, y: 110 },
+    { tittel: "Lagrede registre: må gjenopprettes", navn: ["s0/fp", "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11"], rolle: "rs2", bredde: 46, y: 170 },
     { tittel: "Midlertidige: kan endres fritt", navn: ["t0", "t1", "t2", "t3", "t4", "t5", "t6"], rolle: null, bredde: 46, y: 232 },
   ];
   return (
@@ -217,7 +217,7 @@ export function FigurRegisterRoller() {
           </g>
         );
       })}
-      <text x={4} y={290} fontSize={12} style={{ fill: MUTED }}>Registernummeret er x0–x31. ABI-navnet er det funksjonen bruker.</text>
+      <text x={4} y={290} fontSize={12} style={{ fill: MUTED }}>ABI-navnet er det funksjonen bruker. fp er et annet navn på s0 (x8).</text>
     </svg>
   );
 }
