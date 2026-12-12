@@ -169,7 +169,9 @@ export function DatastiSVG({ spor, steg, visning = "med" }: { spor: Spor; steg: 
     ...(na("les") ? [{ x: p.rs1[0], y: p.rs1[1], linjer: [`x${spor.felt.rs1} = ${tall(spor.rs1Verdi)}`], storrelse: 14 }] : []),
     ...(na("minne") && (k.MemRead === 1 || k.MemWrite === 1) ? [{ x: p.minne[0], y: p.minne[1], linjer: [spor.minneAdresse !== undefined ? `adr ${spor.minneAdresse}` : ""], storrelse: 14 }] : []),
   ];
+  // PCSrc står som etikett ved PC-multiplekseren i figur 4.19. I figur 4.21 står den på multiplekseren uten verdi.
   const signaler: Etikett[] = [
+    ...(visning === "uten" ? [{ navn: "PCSrc", x: 0, y: 0, v: spor.pcKilde, vei: "pcSel" }] : []),
     { navn: "Branch", x: 698, y: 464, v: k.Branch, vei: "branch" },
     { navn: "MemRead", x: 698, y: 489, v: k.MemRead, vei: "dMemRead" },
     { navn: "MemtoReg", x: 698, y: 512, v: k.MemtoReg, vei: "dMemToReg" },
