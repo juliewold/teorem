@@ -349,3 +349,25 @@ test("F4 T3.1 og F6 T4.2: begge visningene velges med samme valg i steg-for-steg
   assert.match(lec6, /<VisningsValg visning=\{visning\} onEndre=\{setVisning\} \/>/);
   assert.match(lec6, /<DatastiEnkel /);
 });
+
+test("F4 T3.1: introduksjonen over datastien viser gitt, betydning og det vi skal finne, og forklarer tabellen over aktive deler", async () => {
+  const intro = await les("forelesning-04/datasti-intro.tsx");
+  const lec4 = await les("forelesning-04/lec4-datasti.tsx");
+  const side = await les("forelesning-04/lec4.tsx");
+  // Introduksjonen får eksemplet og verdiene fra samme kjøring som simuleringen, slik at den oppdateres ved nytt valg.
+  assert.match(intro, /export function DatastiIntro\(\{ e, spor, komp \}/);
+  assert.match(intro, /1 · Gitt/);
+  assert.match(intro, /2 · Hva betyr instruksjonen\?/);
+  assert.match(intro, /3 · Hva skal vi finne\?/);
+  assert.match(intro, /Ny registerverdi/);
+  assert.match(intro, /Ny minneverdi/);
+  assert.match(intro, /Ny PC/);
+  assert.match(lec4, /<DatastiIntro e=\{e\} spor=\{spor\} komp=\{komponenter\} \/>/);
+  // Tabellen over aktive deler forklarer kolonnene, radene og sirklene.
+  assert.match(side, /Slik leser du tabellen/);
+  assert.match(side, /<strong>R<\/strong>/);
+  assert.match(side, /<strong>lw<\/strong>/);
+  assert.match(side, /<strong>sw<\/strong>/);
+  assert.match(side, /<strong>beq<\/strong>/);
+  assert.match(side, /Fylt sirkel betyr/);
+});
