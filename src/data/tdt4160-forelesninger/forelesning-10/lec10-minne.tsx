@@ -304,7 +304,7 @@ export function FigurDramBrikke() {
         <path d="M415 110 V150" style={linje} />
 
         <rect x={330} y={150} width={160} height={40} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-        <text x={410} y={175} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>Radlatcher (2048)</text>
+        <text x={410} y={175} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>Kolonnelatcher (2048)</text>
         <path d="M490 170 H510" style={linje} />
 
         <rect x={510} y={150} width={100} height={40} rx={6} fill={aktiv.bg} stroke={aktiv.c} strokeWidth={2} />
