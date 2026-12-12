@@ -350,22 +350,25 @@ test("F4 T3.1 og F6 T4.2: begge visningene velges med samme valg i steg-for-steg
   assert.match(lec6, /<DatastiEnkel /);
 });
 
-test("F4 T3.1: introduksjonen over datastien forklarer eksemplet, og sender spørsmålene videre til stegene", async () => {
+test("F4 T3.1: introduksjonen over datastien viser eksemplet, betydningen og en kort oppgave, og instruksjonsformatet er i nedtrekksboksen", async () => {
   const intro = await les("forelesning-04/datasti-intro.tsx");
   const lec4 = await les("forelesning-04/lec4-datasti.tsx");
   const side = await les("forelesning-04/lec4.tsx");
   // Introduksjonen får eksemplet og verdiene fra samme kjøring som simuleringen, slik at den oppdateres ved nytt valg.
-  assert.match(intro, /export function DatastiIntro\(\{ e, spor, onGaTil \}/);
-  assert.match(intro, /Ord du trenger for eksemplet/);
+  assert.match(intro, /export function DatastiIntro\(\{ e, spor \}/);
   assert.match(intro, /1 · Gitt/);
   assert.match(intro, /2 · Hva betyr instruksjonen\?/);
-  assert.match(intro, /3 · Hva skal vi finne\?/);
-  // Resultatene vises i steg-kortene, så introduksjonen skal ikke gi svarene selv.
-  assert.doesNotMatch(intro, /Ny registerverdi|Ny minneverdi|Ny PC/);
-  // Instruksjonsvelgeren står over introduksjonen, og stegknappene går til de riktige stegene.
+  assert.match(intro, /3 · Oppgave/);
+  // Ordlisten, spørsmålslisten og det duplisert instruksjonsformatet er fjernet.
+  assert.doesNotMatch(intro, /Ord du trenger|Hva skal vi finne|onGaTil|feltliste/);
+  assert.match(lec4, /<DatastiIntro e=\{e\} spor=\{spor\} \/>/);
+  // Instruksjonsformatet vises i nedtrekksboksen, med verdiene i feltene.
+  assert.match(lec4, /<Bitrad felt=\{kode\.felt as Felt\[\]\} verdi \/>/);
+  // Instruksjonsvelgeren står over introduksjonen.
   assert.match(lec4, /datasti-velg-hoved/);
   assert.ok(lec4.indexOf("datasti-velg-hoved") < lec4.indexOf("<DatastiIntro"));
-  assert.match(lec4, /<DatastiIntro e=\{e\} spor=\{spor\} onGaTil=\{s => setSteg\(STEG\.indexOf\(s\)\)\} \/>/);
+  // Én setning utenfor simuleringen om at alle stegene skjer i én klokkesyklus.
+  assert.match(side, /Alle de sju stegene under skjer i én klokkesyklus/);
   // Tabellen over aktive deler forklarer kolonnene, radene og sirklene.
   assert.match(side, /Slik leser du tabellen/);
   assert.match(side, /<strong>R<\/strong>/);
