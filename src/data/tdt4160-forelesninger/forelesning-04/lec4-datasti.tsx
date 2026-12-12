@@ -240,14 +240,20 @@ export function DatastiLab() {
   const t0 = nyTilstand(e.pc, e.registre, e.minne);
   const spor = kjor(e.ord, t0);
   const aktivSteg = STEG[steg];
-  // Komponentene som brukes i noen steg for denne instruksjonen, i den rekkefølgen de kommer i datastien.
-  const komponenter = [...new Set(STEG.flatMap(st => [...aktive(st, spor).komp]))];
 
   const velg = (n: number) => { setValg(n); setSteg(0); };
 
   return (
     <div className="t4160-sim t4160-datasti">
-      <DatastiIntro e={e} spor={spor} komp={komponenter} />
+      {/* Instruksjonsvelgeren står først, fordi hele eksempelet avhenger av hvilken instruksjon som er valgt. */}
+      <div className="t4160-datasti-velg t4160-datasti-velg-hoved" role="group" aria-label="Velg instruksjon">
+        {EKSEMPLER.map((x, n) => (
+          <button key={n} type="button" className={`t4160-knapp${n === valg ? " is-aktiv" : ""}`} onClick={() => velg(n)} aria-pressed={n === valg}>
+            <code>{x.asm}</code>{x.etikett ? <span className="t4160-knapp-etikett"> ({x.etikett})</span> : null}
+          </button>
+        ))}
+      </div>
+      <DatastiIntro e={e} spor={spor} onGaTil={s => setSteg(STEG.indexOf(s))} />
       <div className="t4160-datasti-hoved">
         <div className="t4160-datasti-venstre">
           {/* Knappene står på samme plass i hvert steg. */}
@@ -286,13 +292,6 @@ export function DatastiLab() {
         </div>
 
         <div className="t4160-datasti-hoyre">
-          <div className="t4160-datasti-velg" role="group" aria-label="Velg instruksjon">
-            {EKSEMPLER.map((x, n) => (
-              <button key={n} type="button" className={`t4160-knapp${n === valg ? " is-aktiv" : ""}`} onClick={() => velg(n)} aria-pressed={n === valg}>
-                <code>{x.asm}</code>{x.etikett ? <span className="t4160-knapp-etikett"> ({x.etikett})</span> : null}
-              </button>
-            ))}
-          </div>
 
           <section className="t4160-datasti-kort t4160-datasti-steg" aria-label={`Steg ${steg + 1}: ${STEG_TITTEL[aktivSteg]}`}>
             <strong>Steg {steg + 1}: {STEG_TITTEL[aktivSteg]}</strong>
