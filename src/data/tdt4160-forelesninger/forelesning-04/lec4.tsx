@@ -54,6 +54,7 @@ export function Tema42() {
         <KunnskapsTag type="maa" /> <span>Datastien, og hva hvert steg gjør</span>
         <KunnskapsTag type="slaa" /> <span>Kontrollsignalene, slik de står i figur 4.22</span>
       </Mal>
+      <p>Alle de sju stegene under skjer i én klokkesyklus. Stegene viser bare hvilken rekkefølge signalene påvirker hverandre i.</p>
       <DatastiLab />
       <h3>Hvilke deler som er aktive</h3>
       <p>De sju stegene er de samme for alle instruksjonene. Det som endrer seg er hvilke komponenter som brukes.</p>
