@@ -51,7 +51,7 @@ function Eksamen({ kilde, tittel, del, type, merke, oppgave, gitt = [], kunne = 
       kunne={kunne}
       oppgave={<>
         {oppgave}
-        {finne && <p className="t4160-merk"><strong>Finn:</strong> {finne}</p>}
+        {finne && <div className="t4160-merk"><strong>Finn:</strong> {finne}</div>}
         {gitt.length > 0 && <p className="t4160-merk">Gitt: {gitt.join(" · ")}.</p>}
         {merk}
       </>}
@@ -146,8 +146,8 @@ export function EksamenK26Lokke() {
           <LosningSteglinje tittel="Summen" hvorfor="De tre tilleggene legges til grunnsummen. Med alle tre får vi 35 sykler.">
             <p>25 + 4 + 6 = {K26_VID.sykler} sykler.</p>
           </LosningSteglinje>
-          <LosningSteglinje tittel="Verdien i x8" hvorfor="x8 summerer x7 i hver iterasjon. x7 er 16, 14, 4 og 8, og summen er 42. Med stans alene blir x8 også 42, men programmet tar 40 sykler. Uten noen håndtering blir x8 feil.">
-            <p>x8 = 16 + 14 + 4 + 8 = {K26_VID.endeligeVerdier[8]}. Uten farehåndtering får vi {K26_UTEN.endeligeVerdier[8]}, fordi L4 leser x7 før lw er ferdig.</p>
+          <LosningSteglinje tittel="Verdien i x8" hvorfor="x8 summerer x7 i hver iterasjon. x7 er 16, 14, 4 og 8, og summen er 42. Med videresending og stans blir x8 også 42. Uten noen håndtering blir x8 feil.">
+            <p>x8 = 16 + 14 + 4 + 8 = {K26_VID.endeligeVerdier[8]}. Uten farehåndtering blir x8 feil, {K26_UTEN.endeligeVerdier[8]}, fordi L4 leser x7 før lw er ferdig.</p>
           </LosningSteglinje>
         </LosningSteg>
       }
@@ -401,7 +401,7 @@ export function EksamenK24Verdier() {
             <p>t1 = {K24_STANS.endeligeVerdier[6]}, t2 = {K24_STANS.endeligeVerdier[7]}, t3 = {K24_STANS.endeligeVerdier[28]}, t4 = {K24_STANS.endeligeVerdier[29]}, t5 = {K24_STANS.endeligeVerdier[30]}.</p>
           </LosningSteglinje>
           <LosningSteglinje tittel="Uten håndtering blir det feil" hvorfor="I2 og I4 leser verdier før forrige instruksjon har skrevet dem.">
-            <p>Uten håndtering blir t2 = {K24_INGEN.endeligeVerdier[7]} og t5 = {K24_INGEN.endeligeVerdier[30]}. Fire verdier blir feil.</p>
+            <p>Uten håndtering blir t2 = {K24_INGEN.endeligeVerdier[7]}, t4 = {K24_INGEN.endeligeVerdier[29]} og t5 = {K24_INGEN.endeligeVerdier[30]}. Tre verdier blir feil: t2, t4 og t5. t1 og t3 er riktige.</p>
           </LosningSteglinje>
           <LosningSteglinje tittel="Holde igjen samlebåndet" hvorfor="Stans gir riktig resultat, men koster sykler. Diagrammet under viser stansene.">
             <Diagram sim={K24_STANS} etikett="K24 3, stans" />
@@ -414,7 +414,7 @@ export function EksamenK24Verdier() {
           </LosningSteglinje>
         </LosningSteg>
       }
-      svar={<p>Riktige verdier er t2 = {K24_STANS.endeligeVerdier[7]}, t4 = {K24_STANS.endeligeVerdier[29]} og t5 = {K24_STANS.endeligeVerdier[30]}. Samlebåndet må holde igjen eller videresende, og med videresending tar programmet {K24_VID.sykler} sykler.</p>}
+      svar={<p>Riktige verdier er t1 = {K24_STANS.endeligeVerdier[6]}, t2 = {K24_STANS.endeligeVerdier[7]}, t3 = {K24_STANS.endeligeVerdier[28]}, t4 = {K24_STANS.endeligeVerdier[29]} og t5 = {K24_STANS.endeligeVerdier[30]}. Samlebåndet må holde igjen eller videresende, og med videresending tar programmet {K24_VID.sykler} sykler.</p>}
     />
   );
 }

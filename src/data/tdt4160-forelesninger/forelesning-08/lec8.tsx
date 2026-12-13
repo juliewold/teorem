@@ -229,6 +229,14 @@ export function Tema86() {
         <li><strong>Presist unntak:</strong> alle eldre instruksjoner er fullført, og alle nyere er tømt. Det gjør at programmet kan fortsette fra SEPC.</li>
         <li><strong>Upresist unntak:</strong> noen eldre instruksjoner er ikke fullført, eller nyere har endret tilstanden. Det er vanskeligere å gjenopprette.</li>
       </ul>
+      <p>Slik håndterer RISC-V et unntak:</p>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">1</span>Lagre adressen til instruksjonen i SEPC.</li>
+        <li><span className="t4160-steg-nr">2</span>Lagre årsaken i SCAUSE.</li>
+        <li><span className="t4160-steg-nr">3</span>Hopp til operativsystemet på en fast adresse.</li>
+        <li><span className="t4160-steg-nr">4</span>Operativsystemet håndterer unntaket, og kan starte programmet på nytt fra SEPC.</li>
+      </ol>
+
       <h3>3. Se strukturfaren</h3>
       <p>Velg om instruksjonene og dataene ligger i ett minne eller i to. Se hvilken sykel konflikten oppstår i, og hvordan boblen løser den.</p>
       <FigurStrukturfare />
@@ -267,7 +275,7 @@ export function OversiktF8() {
         </tbody>
       </table>
       <p className="t4160-merk">
-        Læreboken dekker kapittel 4.7 til 4.11, med forwarding, stans, kontrollfarer og unntak. Figurene er laget for dette læremiddelet, og bruker samme stegfarger som F7.
+        Læreboken dekker kapittel 4.8 (datafarer), 4.9 (kontrollfarer) og 4.10 (unntak). Figur 4.65 er tilstandsdiagrammet for 2-bit prediksjon. Figurene er laget for dette læremiddelet, og bruker samme stegfarger som F7.
       </p>
     </div>
   );
