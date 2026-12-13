@@ -208,24 +208,57 @@ export function FigurLasVsVippe() {
   );
 }
 
-// D-lås som blokk. Når C er 1, er låsen åpen og Q følger D. Når C er 0, er låsen låst.
+// D-lås på portnivå, slik foreleseren tegner den: en inverter og to AND-porter gir S = D · C og R = D̄ · C,
+// og en krysskoblet SR-lås av to NOR-porter holder verdien. Når C er 1, er S eller R aktiv, og Q følger D.
 export function FigurDLas({ d, c, q }: { d: Bit; c: Bit; q: Bit }) {
   const aapen = c === 1;
+  const nd: Bit = d === 1 ? 0 : 1;
+  const nq: Bit = q === 1 ? 0 : 1;
+  const s: Bit = d === 1 && c === 1 ? 1 : 0;
+  const r: Bit = nd === 1 && c === 1 ? 1 : 0;
   return (
-    <Figure label={`D-lås med D = ${d} og C = ${c}. ${aapen ? "Låsen er åpen, og Q følger D." : "Låsen er låst, og Q holder verdien."}`} width={640} height={200}>
-      <rect x={230} y={40} width={180} height={100} rx={10} fill={PANEL} stroke={aapen ? ledningFarge(true, ROLLE_FOR.tilstand) : INK} strokeWidth={aapen ? 2.6 : 1.8} />
-      <Tx x={320} y={70} anchor="middle" bold>D-lås</Tx>
-      <Tx x={320} y={92} anchor="middle" size={12} fill={MUTED}>{aapen ? "åpen: Q = D" : "låst: Q holder"}</Tx>
-      <Tx x={236} y={62} size={12} fill={MUTED}>D</Tx>
-      <Tx x={236} y={124} size={12} fill={MUTED}>C</Tx>
-      <Ledning punkter={[[150, 66], [230, 66]]} aktiv={d === 1} rolle={ROLLE_FOR.kilde} />
-      <Ledning punkter={[[150, 122], [230, 122]]} aktiv={c === 1} rolle={ROLLE_FOR.tilstand} />
-      <Brikke x={130} y={66} v={d} rolle={ROLLE_FOR.kilde} />
-      <Brikke x={130} y={122} v={c} rolle={ROLLE_FOR.tilstand} />
-      <Ledning punkter={[[410, 66], [470, 66]]} aktiv={q === 1} rolle={ROLLE_FOR.mål} />
-      <Brikke x={490} y={66} v={q} rolle={ROLLE_FOR.mål} />
-      <Tx x={416} y={56} size={12} fill={MUTED}>Q</Tx>
-      <Tx x={20} y={176} size={12} fill={MUTED}>C = 1 slipper D gjennom. C = 0 låser verdien som låsen hadde da C gikk til 0.</Tx>
+    <Figure label={`D-lås på portnivå med D = ${d} og C = ${c}. ${aapen ? "Låsen er åpen, og Q følger D." : "Låsen er låst, og Q holder verdien."}`} width={640} height={262}>
+      <Tx x={20} y={22} bold>{`D-lås på portnivå: ${aapen ? "åpen" : "låst"}`}</Tx>
+      <Tx x={26} y={36} anchor="middle" size={12} fill={MUTED}>D</Tx>
+      <Brikke x={26} y={50} v={d} rolle={ROLLE_FOR.kilde} />
+      <Tx x={26} y={190} anchor="middle" size={12} fill={MUTED}>C</Tx>
+      <Brikke x={26} y={203} v={c} rolle={ROLLE_FOR.tilstand} />
+
+      {/* Inverter på D, gir D̄ */}
+      <Ledning punkter={[[38, 50], [100, 50]]} aktiv={d === 1} rolle={ROLLE_FOR.kilde} />
+      <path d="M100 40 L100 60 L118 50 Z" fill={PANEL} stroke={INK} strokeWidth={1.8} />
+      <circle cx={122} cy={50} r={4} fill={PANEL} stroke={INK} strokeWidth={1.8} />
+      <Ledning punkter={[[126, 50], [136, 50], [136, 77], [150, 77]]} aktiv={nd === 1} rolle={ROLLE_FOR.kilde2} />
+      <Forbindelse x={60} y={50} />
+      <Ledning punkter={[[60, 50], [60, 177], [150, 177]]} aktiv={d === 1} rolle={ROLLE_FOR.kilde} />
+
+      {/* C går til begge AND-portene */}
+      <Ledning punkter={[[38, 203], [70, 203], [150, 203]]} aktiv={c === 1} rolle={ROLLE_FOR.tilstand} />
+      <Forbindelse x={70} y={203} />
+      <Ledning punkter={[[70, 203], [70, 103], [150, 103]]} aktiv={c === 1} rolle={ROLLE_FOR.tilstand} />
+
+      {/* AND-portene: øverst D̄ · C (gir R), nederst D · C (gir S) */}
+      <AndPort x={150} yC={90} />
+      <AndPort x={150} yC={190} />
+      <Ledning punkter={[[202, 90], [226, 90], [226, 77], [250, 77]]} aktiv={r === 1} rolle={ROLLE_FOR.kilde2} />
+      <Ledning punkter={[[202, 190], [226, 190], [226, 177], [250, 177]]} aktiv={s === 1} rolle={ROLLE_FOR.kilde} />
+      <Tx x={230} y={70} size={11} fill={MUTED}>R</Tx>
+      <Tx x={230} y={170} size={11} fill={MUTED}>S</Tx>
+
+      {/* SR-låsen: to NOR-porter med krysskobling */}
+      <NorPort x={250} yC={90} />
+      <NorPort x={250} yC={190} />
+      <Ledning punkter={[[300, 90], [230, 203], [250, 203]]} aktiv={q === 1} rolle={ROLLE_FOR.mål} />
+      <Ledning punkter={[[300, 190], [230, 103], [250, 103]]} aktiv={nq === 1} rolle={ROLLE_FOR.tilstand} />
+      <Ledning punkter={[[300, 90], [350, 90]]} aktiv={q === 1} rolle={ROLLE_FOR.mål} />
+      <Ledning punkter={[[300, 190], [350, 190]]} aktiv={nq === 1} rolle={ROLLE_FOR.tilstand} />
+      <Tx x={326} y={82} size={12} bold>Q</Tx>
+      <Tx x={326} y={182} size={12} bold>Q̄</Tx>
+      <Brikke x={372} y={90} v={q} rolle={ROLLE_FOR.mål} />
+      <Brikke x={372} y={190} v={nq} rolle={ROLLE_FOR.tilstand} />
+
+      <Tx x={20} y={238} size={12} fill={MUTED}>C = 1 gir S = D og R = D̄, så Q følger D. C = 0 gir S = R = 0,</Tx>
+      <Tx x={20} y={254} size={12} fill={MUTED}>og SR-låsen holder verdien den hadde da C gikk til 0.</Tx>
     </Figure>
   );
 }
@@ -327,41 +360,70 @@ export function FigurRegister({ data, lagret, skriv }: { data: Bit[]; lagret: Bi
   );
 }
 
-// Registerfil med fire registre. Dekoderen velger hvilket register som skrives, og to leseporter viser verdiene
-// i de to registrene som er valgt for lesing.
+// Registerfil med fire registre og en multiplekser på hver leseport. Dekoderen velger hvilket register som skrives.
+// Hver mux har ett inngangssignal per register, og leseadressen velger hvilket av dem som kommer ut som Les A eller Les B.
 export function FigurRegisterfil({ filer, skrivNr, skriv, lesA, lesB }: {
   filer: Bit[][]; skrivNr: number; skriv: boolean; lesA: number; lesB: number;
 }) {
   const yRad = (i: number) => 60 + i * 52;
+  const xB = (i: number) => 370 + i * 10;
+  const yB = (i: number) => 262 + i * 18;
+  const muxAY = yRad(0) - 20;
+  const muxAH = yRad(3) - yRad(0) + 40;
+  const muxBY = yB(0) - 10;
+  const muxBH = yB(3) - yB(0) + 20;
   return (
-    <Figure label={`Registerfil med fire registre. Write er ${skriv ? 1 : 0} og skrives til register ${skrivNr}. Les A leser register ${lesA}, og les B leser register ${lesB}.`} width={640} height={290}>
+    <Figure label={`Registerfil med fire registre og en mux på hver leseport. Write er ${skriv ? 1 : 0} og skrives til register ${skrivNr}. Les A leser register ${lesA}, og les B leser register ${lesB}.`} width={640} height={404}>
       <Tx x={20} y={24} bold>Registerfil</Tx>
-      <Tx x={300} y={24} size={12} fill={MUTED}>Registre</Tx>
-      <Tx x={470} y={24} size={12} fill={MUTED}>Les A</Tx>
-      <Tx x={550} y={24} size={12} fill={MUTED}>Les B</Tx>
+      <rect x={20} y={muxAY} width={130} height={muxAH} rx={8} fill={PANEL} stroke={rolleStil(ROLLE_FOR.valg).c} strokeWidth={1.4} />
+      <Tx x={85} y={yRad(0) - 2} anchor="middle" size={12} bold>Dekoder</Tx>
+      <Tx x={85} y={yRad(0) + 16} anchor="middle" size={11} fill={MUTED}>velger rad</Tx>
+      <Tx x={85} y={yRad(3) + 6} anchor="middle" size={11} fill={MUTED}>{`Write = ${skriv ? 1 : 0}`}</Tx>
+      <Ledning punkter={[[150, yRad(skrivNr)], [190, yRad(skrivNr)]]} aktiv={skriv} rolle={ROLLE_FOR.valg} stiplet={!skriv} />
+
       {filer.map((reg, i) => {
         const y = yRad(i);
         const valgtSkriv = skriv && i === skrivNr;
         return (
           <g key={i}>
-            <rect x={300} y={y - 20} width={140} height={40} rx={7} fill={valgtSkriv ? rolleStil(ROLLE_FOR.mål).bg : PANEL} stroke={valgtSkriv ? rolleStil(ROLLE_FOR.mål).c : LINE} strokeWidth={valgtSkriv ? 2.2 : 1.2} />
-            <Tx x={312} y={y + 5} size={13} bold fill={valgtSkriv ? rolleStil(ROLLE_FOR.mål).tekst : INK}>x{i}</Tx>
-            {reg.map((b, j) => <Brikke key={j} x={356 + j * 26} y={y} v={b} rolle={ROLLE_FOR.mål} />)}
+            <rect x={190} y={y - 20} width={140} height={40} rx={7} fill={valgtSkriv ? rolleStil(ROLLE_FOR.mål).bg : PANEL} stroke={valgtSkriv ? rolleStil(ROLLE_FOR.mål).c : LINE} strokeWidth={valgtSkriv ? 2.2 : 1.2} />
+            <Tx x={196} y={y + 5} size={12} bold fill={valgtSkriv ? rolleStil(ROLLE_FOR.mål).tekst : INK}>{`x${i}`}</Tx>
+            {reg.map((b, j) => <Brikke key={j} x={232 + j * 26} y={y} v={b} rolle={ROLLE_FOR.mål} />)}
           </g>
         );
       })}
-      <Ledning punkter={[[170, yRad(skrivNr)], [300, yRad(skrivNr)]]} aktiv={skriv} rolle={ROLLE_FOR.valg} stiplet={!skriv} />
-      <Ledning punkter={[[440, yRad(lesA)], [470, yRad(lesA)]]} aktiv rolle={ROLLE_FOR.kilde} />
-      <Ledning punkter={[[440, yRad(lesB)], [550, yRad(lesB)]]} aktiv rolle={ROLLE_FOR.kilde2} />
-      <rect x={470} y={yRad(lesA) - 20} width={60} height={40} rx={6} fill={PANEL} stroke={rolleStil(ROLLE_FOR.kilde).c} strokeWidth={1.4} />
-      <Tx x={500} y={yRad(lesA) + 5} anchor="middle" size={12} bold>{filer[lesA].join("")}</Tx>
-      <rect x={550} y={yRad(lesB) - 20} width={70} height={40} rx={6} fill={PANEL} stroke={rolleStil(ROLLE_FOR.kilde2).c} strokeWidth={1.4} />
-      <Tx x={585} y={yRad(lesB) + 5} anchor="middle" size={12} bold>{filer[lesB].join("")}</Tx>
-      <rect x={20} y={yRad(0) - 20} width={130} height={yRad(3) - yRad(0) + 40} rx={8} fill={PANEL} stroke={rolleStil(ROLLE_FOR.valg).c} strokeWidth={1.4} />
-      <Tx x={85} y={yRad(0) - 2} anchor="middle" size={12} bold>Dekoder</Tx>
-      <Tx x={85} y={yRad(0) + 16} anchor="middle" size={11} fill={MUTED}>velger rad</Tx>
-      <Tx x={85} y={yRad(3) + 6} anchor="middle" size={11} fill={MUTED}>{`Write = ${skriv ? 1 : 0}`}</Tx>
-      <Tx x={20} y={278} size={12} fill={MUTED}>Skrivingen skjer på klokkeflanken. Les A og Les B leser samtidig, uten klokke.</Tx>
+
+      {/* Hvert register går til begge multiplekserne: Les A rett over, Les B via en egen ledning ned til mux B */}
+      {filer.map((_, i) => (
+        <g key={`ut${i}`}>
+          <Ledning punkter={[[330, yRad(i)], [420, yRad(i)]]} aktiv={false} />
+          <Ledning punkter={[[xB(i), yRad(i)], [xB(i), yB(i)], [420, yB(i)]]} aktiv={false} />
+          <Forbindelse x={xB(i)} y={yRad(i)} />
+        </g>
+      ))}
+
+      {/* Mux for Les A */}
+      <rect x={420} y={muxAY} width={36} height={muxAH} rx={8} fill={PANEL} stroke={rolleStil(ROLLE_FOR.valg).c} strokeWidth={1.4} />
+      <Tx x={438} y={yRad(0) + 80} anchor="middle" size={11}>Mux</Tx>
+      <Ledning punkter={[[438, 24], [438, muxAY]]} aktiv rolle={ROLLE_FOR.valg} />
+      <Tx x={438} y={18} anchor="middle" size={11} fill={MUTED}>{`nr ${lesA}`}</Tx>
+      <Ledning punkter={[[456, 138], [500, 138]]} aktiv rolle={ROLLE_FOR.mål} />
+      <Tx x={540} y={110} anchor="middle" size={12} fill={MUTED}>Les A</Tx>
+      <rect x={500} y={118} width={80} height={40} rx={6} fill={PANEL} stroke={rolleStil(ROLLE_FOR.mål).c} strokeWidth={1.4} />
+      <Tx x={540} y={143} anchor="middle" size={12} bold>{filer[lesA].join("")}</Tx>
+
+      {/* Mux for Les B */}
+      <rect x={420} y={muxBY} width={36} height={muxBH} rx={8} fill={PANEL} stroke={rolleStil(ROLLE_FOR.valg).c} strokeWidth={1.4} />
+      <Tx x={438} y={yB(1) + 6} anchor="middle" size={11}>Mux</Tx>
+      <Ledning punkter={[[438, muxBY + muxBH + 18], [438, muxBY + muxBH]]} aktiv rolle={ROLLE_FOR.valg} />
+      <Tx x={438} y={muxBY + muxBH + 32} anchor="middle" size={11} fill={MUTED}>{`nr ${lesB}`}</Tx>
+      <Ledning punkter={[[456, 290], [500, 290]]} aktiv rolle={ROLLE_FOR.mål} />
+      <Tx x={540} y={262} anchor="middle" size={12} fill={MUTED}>Les B</Tx>
+      <rect x={500} y={270} width={80} height={40} rx={6} fill={PANEL} stroke={rolleStil(ROLLE_FOR.mål).c} strokeWidth={1.4} />
+      <Tx x={540} y={295} anchor="middle" size={12} bold>{filer[lesB].join("")}</Tx>
+
+      <Tx x={20} y={378} size={12} fill={MUTED}>Skrivingen skjer på klokkeflanken. Les A og Les B leser samtidig.</Tx>
+      <Tx x={20} y={394} size={12} fill={MUTED}>Hver leseport er en mux. Nummeret velger hvilket register som leses, uten klokke.</Tx>
     </Figure>
   );
 }
