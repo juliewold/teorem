@@ -169,12 +169,12 @@ export function IdeAbstraksjon() {
   const midt = stil(ROLLE_FOR.kilde);
   const nederst = stil(ROLLE_FOR.minne);
   return (
-    <Svg id="l1-idea-abs" label="Tre lag: Python øverst, assembly i midten og bitmønstre nederst. Hvert lag bruker bare grensesnittet under." w={240} h={130}>
+    <Svg id="l1-idea-abs" label="Tre lag: høynivåspråk øverst, assembly i midten og bitmønstre nederst. Hvert lag bruker bare grensesnittet under." w={240} h={130}>
       <Rekt x={16} y={8} w={208} h={32} f={øverst} r={8} />
       <Tx x={28} y={29} mono size={12} fill={øverst.tekst}>c = a + b</Tx>
       <Pil id="l1-idea-abs" x1={120} y1={42} x2={120} y2={52} />
       <Rekt x={16} y={52} w={208} h={32} f={midt} r={8} />
-      <Tx x={28} y={73} mono size={12} fill={midt.tekst}>add x5, x6, x7</Tx>
+      <Tx x={28} y={73} mono size={12} fill={midt.tekst}>add x11, x13, x14</Tx>
       <Pil id="l1-idea-abs" x1={120} y1={86} x2={120} y2={96} />
       <Rekt x={16} y={96} w={208} h={28} f={nederst} r={8} />
       <Tx x={28} y={115} mono size={12} fill={nederst.tekst}>0110 0011 1010 …</Tx>

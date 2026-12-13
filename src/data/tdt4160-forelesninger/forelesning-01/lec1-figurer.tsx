@@ -152,24 +152,59 @@ export function FigurFemKomponenter() {
   const minne = stil(ROLLE_FOR.minne);
   const io = stil(ROLLE_FOR.kilde2);
   return (
-    <Svg label="Prosessoren består av kontrollenhet og datasti. Den er koblet til minne og til inndata og utdata." w={640} h={300}>
-      <rect x={160} y={18} width={310} height={206} rx={18} style={{ fill: PANEL, stroke: LINE }} strokeWidth={2} />
+    <Svg label="De fem hovedkomponentene nummerert 1 til 5: inndata, utdata, minne, kontrollenhet og datasti. Kontrollenhet og datasti står inne i prosessoren." w={640} h={300}>
+      <rect x={160} y={18} width={310} height={176} rx={18} style={{ fill: PANEL, stroke: LINE }} strokeWidth={2} />
       <Tx x={315} y={42} anchor="middle" bold size={14}>Prosessor (CPU)</Tx>
-      <Boks x={184} y={58} w={262} h={60} tittel="Kontrollenhet" sub="velger hvilke signaler som er aktive" s={kontroll} />
-      <Pil x1={315} y1={118} x2={315} y2={146} farge={stil(ROLLE_FOR.valg).side} tekst="signaler" tx={330} ty={136} anchor="start" />
-      <Boks x={184} y={146} w={262} h={60} tittel="Datasti" sub="utfører beregningene" s={sti} />
+      <Boks x={184} y={56} w={262} h={56} tittel="Kontrollenhet" sub="velger hvilke signaler som er aktive" s={kontroll} />
+      <Tx x={192} y={72} bold size={12} fill={kontroll.tekst}>4</Tx>
+      <Pil x1={315} y1={112} x2={315} y2={128} farge={stil(ROLLE_FOR.valg).side} tekst="signaler" tx={330} ty={124} anchor="start" />
+      <Boks x={184} y={130} w={262} h={46} tittel="Datasti" sub="utfører beregningene" s={sti} />
+      <Tx x={192} y={146} bold size={12} fill={sti.tekst}>5</Tx>
 
-      <Boks x={500} y={58} w={130} h={148} tittel="Minne" sub="program og data" s={minne} />
+      <Boks x={500} y={56} w={130} h={120} tittel="Minne" sub="program og data" s={minne} />
+      <Tx x={508} y={72} bold size={12} fill={minne.tekst}>3</Tx>
       <Pil x1={498} y1={92} x2={472} y2={92} farge={minne.side} tekst="les" ty={84} />
-      <Pil x1={472} y1={176} x2={498} y2={176} farge={sti.side} tekst="skriv" ty={168} />
+      <Pil x1={472} y1={150} x2={498} y2={150} farge={sti.side} tekst="skriv" ty={142} />
 
-      <Pil x1={315} y1={224} x2={315} y2={246} farge={io.side} />
-      <Boks x={160} y={248} w={310} h={44} tittel="Inndata og utdata (I/O)" s={io} />
+      <Pil x1={234} y1={252} x2={234} y2={198} farge={io.side} />
+      <Boks x={160} y={252} w={148} h={40} tittel="Inndata" s={io} />
+      <Tx x={170} y={278} bold size={12} fill={io.tekst}>1</Tx>
+      <Pil x1={396} y1={196} x2={396} y2={250} farge={io.side} />
+      <Boks x={322} y={252} w={148} h={40} tittel="Utdata" s={io} />
+      <Tx x={332} y={278} bold size={12} fill={io.tekst}>2</Tx>
     </Svg>
   );
 }
 
-// 5. Lagrede program: instruksjoner og data ligger i samme minne. PC peker på neste instruksjon.
+// 5a. Prinsippet om lagrede program, slik det står i forelesningen: prosessoren og minnet, med instruksjoner og data mellom dem.
+export function FigurCpuMinne() {
+  const cpu = stil(ROLLE_FOR.instruksjon);
+  const minne = stil(ROLLE_FOR.minne);
+  const data = stil(ROLLE_FOR.verdi);
+  const io = stil(ROLLE_FOR.kilde2);
+  return (
+    <Svg label="Prosessoren og minnet. Instruksjoner går fra minnet til prosessoren. Data går begge veier. Inndata og utdata står under." w={640} h={232}>
+      <rect x={20} y={20} width={250} height={130} rx={12} style={{ fill: cpu.bg, stroke: cpu.c }} strokeWidth={2} />
+      <Tx x={145} y={50} anchor="middle" bold size={14} fill={cpu.tekst}>Prosessor (CPU)</Tx>
+      <Tx x={145} y={80} anchor="middle" size={12} fill={cpu.tekst}>gjør beregninger på data</Tx>
+      <Tx x={145} y={98} anchor="middle" size={12} fill={cpu.tekst}>gitt instruksjonene den mottar</Tx>
+
+      <rect x={370} y={20} width={250} height={130} rx={12} style={{ fill: minne.bg, stroke: minne.c }} strokeWidth={2} />
+      <Tx x={495} y={50} anchor="middle" bold size={14} fill={minne.tekst}>Minne</Tx>
+      <Tx x={495} y={80} anchor="middle" size={12} fill={minne.tekst}>inneholder instruksjoner og data</Tx>
+
+      <Pil x1={368} y1={46} x2={272} y2={46} farge={cpu.side} tekst="instruksjoner" tx={320} ty={40} />
+      <Pil x1={368} y1={86} x2={272} y2={86} farge={data.side} tekst="les data" tx={320} ty={80} />
+      <Pil x1={272} y1={122} x2={368} y2={122} farge={data.side} tekst="skriv data" tx={320} ty={116} />
+
+      <rect x={20} y={172} width={600} height={44} rx={12} style={{ fill: io.bg, stroke: io.c }} strokeWidth={2} />
+      <Tx x={320} y={191} anchor="middle" bold size={13} fill={io.tekst}>Inndata/Utdata (I/O)</Tx>
+      <Tx x={320} y={208} anchor="middle" size={12} fill={io.tekst}>kommuniserer med omverdenen: skjerm, tastatur, nettverk</Tx>
+    </Svg>
+  );
+}
+
+// 5. Lagrede program med minneceller: samme bit kan være instruksjon eller data, avhengig av bruken. PC peker på neste instruksjon.
 export function FigurLagretProgram() {
   const celler = [
     { adresse: "0", instruksjon: true },
@@ -261,28 +296,39 @@ export function FigurTransistor() {
   );
 }
 
-// 8. Produksjon av integrerte kretser (forenklet). Fargene viser hva slags steg det er: materiale, prosess, test og resultat.
+// 8. Produksjon av integrerte kretser i åtte steg, slik lysarket viser dem. Første rad går mot høyre, og andre rad går mot venstre.
+// Materiale er grønt, prosess er fiolett, test er oransje og ferdig produkt er blågrønt.
 export function FigurProduksjon() {
   const steg = [
-    { navn: "Silisium", sub: "stav", s: stil(ROLLE_FOR.kilde) },
-    { navn: "Skiver", sub: "tynne plater", s: stil(ROLLE_FOR.kilde) },
-    { navn: "Prosess", sub: "mange lag", s: stil(ROLLE_FOR.instruksjon) },
-    { navn: "Test", sub: "av skivene", s: stil(ROLLE_FOR.valg) },
-    { navn: "Brikker", sub: "kutt og pakk", s: stil(ROLLE_FOR.mål) },
-    { navn: "Test", sub: "av brikkene", s: stil(ROLLE_FOR.valg) },
+    { navn: "Silisiumstav", sub: "råmateriale", s: stil(ROLLE_FOR.kilde) },
+    { navn: "Skiver", sub: "kuttet fra staven", s: stil(ROLLE_FOR.kilde) },
+    { navn: "Prosessering", sub: "20–40 prosesstrinn", s: stil(ROLLE_FOR.instruksjon) },
+    { navn: "Skivetest", sub: "defekte merkes", s: stil(ROLLE_FOR.valg) },
+    { navn: "Kutting", sub: "skiver blir brikker", s: stil(ROLLE_FOR.instruksjon) },
+    { navn: "Pakking", sub: "brikke i kapsling", s: stil(ROLLE_FOR.instruksjon) },
+    { navn: "Brikketest", sub: "defekte merkes", s: stil(ROLLE_FOR.valg) },
+    { navn: "Til kunde", sub: "sendes ut", s: stil(ROLLE_FOR.mål) },
   ];
+  const bredde = 140;
+  const hoyde = 64;
+  const rader = [30, 150];
+  // Plassering: steg 0–3 går mot høyre på øverste rad. Steg 4–7 går mot venstre på nederste rad, rett under.
+  const pos = (i: number) => (i < 4 ? { x: 10 + i * 160, y: rader[0] } : { x: 10 + (7 - i) * 160, y: rader[1] });
   return (
-    <Svg label="Produksjon av integrerte kretser: silisiumstav, skiver, prosesstrinn, test, kutting og pakking, og ny test." w={640} h={150}>
+    <Svg label="Produksjon av integrerte kretser i åtte steg: silisiumstav, skiver, 20 til 40 prosesstrinn, skivetest, kutting, pakking, brikketest og levering til kunde." w={640} h={250}>
       {steg.map((s, i) => {
-        const x = 12 + i * 108;
+        const { x, y } = pos(i);
+        const neste = i < steg.length - 1 ? pos(i + 1) : null;
         return (
-          <g key={i}>
-            <Boks x={x} y={34} w={84} h={58} tittel={s.navn} sub={s.sub} s={s.s} />
-            {i < steg.length - 1 && <Pil x1={x + 86} y1={63} x2={x + 106} y2={63} />}
+          <g key={s.navn}>
+            <Boks x={x} y={y} w={bredde} h={hoyde} tittel={s.navn} sub={s.sub} s={s.s} />
+            {neste && i === 3 && <Pil x1={x + bredde / 2} y1={y + hoyde + 2} x2={neste.x + bredde / 2} y2={neste.y - 2} />}
+            {neste && i < 3 && <Pil x1={x + bredde + 2} y1={y + hoyde / 2} x2={neste.x - 2} y2={neste.y + hoyde / 2} />}
+            {neste && i > 3 && <Pil x1={x - 2} y1={y + hoyde / 2} x2={neste.x + bredde + 2} y2={neste.y + hoyde / 2} />}
           </g>
         );
       })}
-      <Tx x={12} y={128} size={12} fill={MUTED}>Forenklet. Mange flere prosesstrinn er utelatt.</Tx>
+      <Tx x={10} y={244} size={12} fill={MUTED}>Test skjer to ganger: på skivene og på de ferdige brikkene. Defekte brikker sendes ikke videre.</Tx>
     </Svg>
   );
 }
