@@ -966,8 +966,6 @@
 .fl-root .t4160-f3 .t4160-figur-wrap { padding: 8px 0; }
 
 /* Oppsummering: eksamensrepetisjon med korte punkter, figurer og tabeller. */
-.fl-root .t4160-opps-seksjon { margin-top: 18px; }
-.fl-root .t4160-opps-maal { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; font-size: 0.95rem; }
 .fl-root .t4160-opps-begreper { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 8px 16px; margin: 0; }
 .fl-root .t4160-opps-begreper > div { display: contents; }
 .fl-root .t4160-opps-begreper dt { font-weight: 700; }

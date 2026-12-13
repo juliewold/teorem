@@ -1,11 +1,9 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFormler, OppsummeringMal, OppsummeringTabell } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
 
 // Oppsummering for forelesning 11: virtuelt minne, sidetabell, TLB, sidefeil og beskyttelse.
 export function OppsummeringF11() {
   return (
     <div>
-      <OppsummeringMal lec="f11" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

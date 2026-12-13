@@ -1,4 +1,4 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal, OppsummeringTabell } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
 import { KritiskStiFigur } from "./lec6-kritisk";
 import { FigurTallinje } from "./lec6-visuelt";
 
@@ -6,8 +6,6 @@ import { FigurTallinje } from "./lec6-visuelt";
 export function OppsummeringF6() {
   return (
     <div>
-      <OppsummeringMal lec="f6" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

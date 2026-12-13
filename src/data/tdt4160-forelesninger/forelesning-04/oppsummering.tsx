@@ -1,12 +1,10 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal, OppsummeringTabell } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
 import { FigurAluKontroll, FigurKontrollord, FigurMultipleksere } from "./lec4-visuelt";
 
 // Oppsummering for forelesning 4: enkeltsyklusprosessoren, datastien og kontrollsignalene.
 export function OppsummeringF4() {
   return (
     <div>
-      <OppsummeringMal lec="f4" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

@@ -1,4 +1,4 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal, OppsummeringTabell } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
 import { FigurAssosiativ, FigurBegreper, FigurIntegrasjon } from "./lec10-visuelt";
 import { FigurTeknologi } from "./lec10-minne";
 
@@ -6,8 +6,6 @@ import { FigurTeknologi } from "./lec10-minne";
 export function OppsummeringF10() {
   return (
     <div>
-      <OppsummeringMal lec="f10" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

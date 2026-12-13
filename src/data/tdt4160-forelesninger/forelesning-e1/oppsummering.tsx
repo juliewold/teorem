@@ -1,12 +1,10 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal, OppsummeringTabell } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
 import { FigurBuss, FigurDekoder, FigurHalvadderer, FigurMux, FigurSopKrets } from "./e1-figurer";
 
 // Oppsummering for ekstraforelesning 1: binær addisjon, logiske porter, boolsk algebra, multiplekser, dekoder og busser.
 export function OppsummeringE1() {
   return (
     <div>
-      <OppsummeringMal lec="e1" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

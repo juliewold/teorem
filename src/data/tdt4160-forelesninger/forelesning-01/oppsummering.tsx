@@ -1,12 +1,10 @@
-import { OppsummeringBegreper, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringFigurer, OppsummeringFormler } from "../shared/oppsummering";
 import { FigurFemKomponenter, FigurPrefiks } from "./lec1-figurer";
 
 // Oppsummering for forelesning 1: det viktigste å kunne til eksamen, med figurer.
 export function OppsummeringF1() {
   return (
     <div>
-      <OppsummeringMal lec="f1" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[
