@@ -102,21 +102,24 @@ export function FigurHalvadderer({ a, b }: { a: Bit; b: Bit }) {
 // Symbolet for en port med to innganger. Ledningene og utgangen har verdi-fargen, så du ser hva som er aktivt.
 export function FigurPort({ port, a, b }: { port: Port; a: Bit; b: Bit }) {
   const ut = portUt(port, a, b);
-  const harSirkel = port === "NAND" || port === "NOR";
+  const erInverter = port === "NOT";
+  const harSirkel = port === "NAND" || port === "NOR" || erInverter;
   const erAnd = port === "AND" || port === "NAND";
-  const kropp = erAnd
-    ? "M70 20 H105 A35 35 0 0 1 105 90 H70 Z"
-    : "M70 20 Q105 55 70 90 Q115 90 145 55 Q115 20 70 20 Z";
-  const spiss = erAnd ? 140 : 145;
+  const kropp = erInverter
+    ? "M70 20 L70 90 L128 55 Z"
+    : erAnd
+      ? "M70 20 H105 A35 35 0 0 1 105 90 H70 Z"
+      : "M70 20 Q105 55 70 90 Q115 90 145 55 Q115 20 70 20 Z";
+  const spiss = erInverter ? 128 : erAnd ? 140 : 145;
   return (
-    <Figure label={`Symbolet for ${port}-porten. A = ${a}, B = ${b}, og utgangen er ${ut}.`} width={380} height={120}>
-      <Ledning punkter={[[10, 35], [72, 35]]} verdi={a} />
-      <Ledning punkter={[[10, 75], [72, 75]]} verdi={b} />
+    <Figure label={erInverter ? `Symbolet for inverteren. A = ${a}, og utgangen er ${ut}.` : `Symbolet for ${port}-porten. A = ${a}, B = ${b}, og utgangen er ${ut}.`} width={380} height={120}>
+      <Ledning punkter={[[10, erInverter ? 55 : 35], [72, erInverter ? 55 : 35]]} verdi={a} />
+      {!erInverter && <Ledning punkter={[[10, 75], [72, 75]]} verdi={b} />}
       <path d={kropp} fill={ut === 1 ? rolleStil(ROLLE_FOR.verdi).bg : PANEL} stroke={ledningFarge(ut === 1)} strokeWidth={2.5} />
       {harSirkel && <circle cx={spiss + 6} cy={55} r={5} fill={PANEL} stroke={ledningFarge(ut === 1)} strokeWidth={2.5} />}
       <Ledning punkter={[[harSirkel ? spiss + 11 : spiss, 55], [260, 55]]} verdi={ut} />
-      <text x={6} y={30} style={{ fill: MUTED }} fontSize={13}>A</text>
-      <text x={6} y={70} style={{ fill: MUTED }} fontSize={13}>B</text>
+      <text x={6} y={erInverter ? 50 : 30} style={{ fill: MUTED }} fontSize={13}>A</text>
+      {!erInverter && <text x={6} y={70} style={{ fill: MUTED }} fontSize={13}>B</text>}
       <text x={300} y={60} style={{ fill: INK }} fontSize={14} fontWeight={650}>Ut = {ut}</text>
     </Figure>
   );

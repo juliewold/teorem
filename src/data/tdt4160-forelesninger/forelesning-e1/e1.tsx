@@ -10,6 +10,7 @@ import {
   bitIBuss,
   bitvis,
   evaluerSop,
+  halvadderer,
   mux,
   portUt,
   produkter,
@@ -28,7 +29,9 @@ import {
 // Hvert tema har samme rekkefølge som forelesning 2: hva du skal kunne, enkel forklaring, visuelt, metode, eksamen, prøv selv, oppsummering.
 // Eksamensreferansene er hentet fra oppgavesettene og sensorveiledningene.
 
-const PORTER: Port[] = ["AND", "OR", "NAND", "NOR"];
+// Porttypene i kalkulatoren. Inverteren kommer med, fordi den er den enkleste porten og har bare én inngang.
+const PORTER: Port[] = ["AND", "OR", "NOT", "NAND", "NOR"];
+const PORT_NAVN: Record<Port, string> = { AND: "AND", OR: "OR", NOT: "Inverter (NOT)", NAND: "NAND", NOR: "NOR" };
 
 function Felt({ tittel, children }: { tittel: string; children: ReactNode }) {
   return <label>{tittel}{children}</label>;
@@ -180,37 +183,47 @@ function KolonneTabell({ a, b }: { a: Bit[]; b: Bit[] }) {
   );
 }
 
-// Symbolet for porten, og sannhetstabellen der raden med de valgte inngangene er uthevet.
+// Symbolet for porten, og sannhetstabellen der raden med de valgte inngangene er uthevet. Inverteren har bare inngang A.
 function PorterKalkulator() {
   const [port, setPort] = useState<Port>("AND");
   const [a, setA] = useState<Bit>(1);
   const [b, setB] = useState<Bit>(0);
+  const erInverter = port === "NOT";
   const ut = portUt(port, a, b);
   return (
     <div className="t4160-konverter">
       <div className="t4160-konverter-felt">
         <Felt tittel="Port">
           <select value={port} onChange={e => setPort(e.target.value as Port)}>
-            {PORTER.map(p => <option key={p} value={p}>{p}</option>)}
+            {PORTER.map(p => <option key={p} value={p}>{PORT_NAVN[p]}</option>)}
           </select>
         </Felt>
         <Bitvalg tittel="Inngang A" verdi={a} onChange={setA} />
-        <Bitvalg tittel="Inngang B" verdi={b} onChange={setB} />
+        {!erInverter && <Bitvalg tittel="Inngang B" verdi={b} onChange={setB} />}
       </div>
       <FigurPort port={port} a={a} b={b} />
       <table className="t4160-tabell">
-        <thead><tr><th>A</th><th>B</th><th>Ut</th></tr></thead>
+        <thead><tr><th>A</th>{!erInverter && <th>B</th>}<th>Ut</th></tr></thead>
         <tbody>
-          {sannhetstabell(2).map(([x, y]) => (
-            <tr key={`${x}${y}`} className={x === a && y === b ? "is-aktiv" : undefined}>
-              <td>{x}</td>
-              <td>{y}</td>
-              <td>{portUt(port, x, y)}</td>
-            </tr>
-          ))}
+          {sannhetstabell(erInverter ? 1 : 2).map(rad => {
+            const x: Bit = rad[0];
+            const y: Bit = erInverter ? 0 : rad[1];
+            const aktiv = x === a && (erInverter || y === b);
+            return (
+              <tr key={rad.join("")} className={aktiv ? "is-aktiv" : undefined}>
+                <td>{x}</td>
+                {!erInverter && <td>{y}</td>}
+                <td>{portUt(port, x, y)}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
-      <p>Med A = {a} og B = {b} er utgangen <strong>{ut}</strong>.</p>
+      <p>
+        {erInverter
+          ? <>Med A = {a} er utgangen <strong>{ut}</strong>.</>
+          : <>Med A = {a} og B = {b} er utgangen <strong>{ut}</strong>.</>}
+      </p>
     </div>
   );
 }
@@ -266,6 +279,25 @@ function HalvadderKalkulator() {
         halvadderens regel: C er A XOR B, og D er A AND B.
       </p>
     </div>
+  );
+}
+
+// Alle fire kombinasjonene av A og B, med verdien på hver mellomport. C er 1 bare når A og B er ulike, og D er 1 bare når begge er 1.
+function HalvadderTabell() {
+  return (
+    <table className="t4160-tabell">
+      <thead><tr><th>A</th><th>B</th><th>g1</th><th>g2</th><th>g3</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        {sannhetstabell(2).map(([x, y]) => {
+          const h = halvadderer(x, y);
+          return (
+            <tr key={`${x}${y}`}>
+              <td>{x}</td><td>{y}</td><td>{h.g1}</td><td>{h.g2}</td><td>{h.g3}</td><td>{h.c}</td><td>{h.d}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
@@ -540,6 +572,7 @@ export function TemaPorter() {
           <li><strong>Inverter</strong> snur verdien.</li>
         </ul>
         <p>NAND er AND med sirkel, og NOR er OR med sirkel. Med n innganger har sannhetstabellen 2<sup>n</sup> rader.</p>
+        <p>Velg en port og endre inngangene. Raden som passer med inngangene, er uthevet i tabellen.</p>
         <PorterKalkulator />
       </section>
 
@@ -554,8 +587,11 @@ export function TemaPorter() {
 
       <section>
         <h3>En krets: halvadderen</h3>
-        <p>Kretsen har NAND-porter og en inverter. Trykk på A og B, og følg verdien fra inngangene til C og D.</p>
+        <p>Kretsen har fire NAND-porter og en inverter. Trykk på A og B, og følg verdien fra inngangene til C og D.</p>
         <HalvadderKalkulator />
+        <h4>Alle fire kombinasjonene</h4>
+        <p>Samme krets, rad for rad. g1, g2 og g3 er mellomverdiene i figuren.</p>
+        <HalvadderTabell />
       </section>
 
       <section>
@@ -576,13 +612,13 @@ export function TemaPorter() {
           kilde="D22 oppgave 4 og 5: halvadderen (5 + 4 poeng)"
           sporsmal="Fyll inn sannhetstabellen for kretsen med utgangene C og D, og beskriv hva kretsen gjør."
           finne={<p>Verdiene av C og D for hver kombinasjon av A og B, og hva kretsen gjør.</p>}
-          paaKortet={["Figuren: NAND-porten i midten gir X = NAND(A, B)", "Figuren: de to NAND-portene til høyre bruker X sammen med A og B. Inverteren etter X gir D."]}
+          paaKortet={["Figuren: NAND-porten til venstre gir g1 = NAND(A, B)", "Figuren: g2 og g3 bruker g1 sammen med A og B. Inverteren etter g1 gir D."]}
           kunne={["Gå port for port og skriv verdien ut av hver port", "Kjenne igjen en halvadder"]}
           steg={
             <EksamenSteg>
-              <li><strong>X:</strong> X = NAND(A, B). Med A = 1 og B = 1 er X = 0.</li>
-              <li><strong>C:</strong> de to NAND-portene til høyre gir XOR av A og B. C er 1 når A og B er ulike.</li>
-              <li><strong>D:</strong> inverteren etter X gir NOT X, som er AND av A og B.</li>
+              <li><strong>g1:</strong> g1 = NAND(A, B). Med A = 1 og B = 1 er g1 = 0.</li>
+              <li><strong>C:</strong> g2 = NAND(A, g1) og g3 = NAND(g1, B). Den fjerde NAND-porten gir C = NAND(g2, g3), som er XOR av A og B. C er 1 når A og B er ulike.</li>
+              <li><strong>D:</strong> inverteren etter g1 gir NOT g1, som er AND av A og B.</li>
               <li>Figuren viser kretsen med A = 1 og B = 1. Her er C = 0 og D = 1.</li>
             </EksamenSteg>
           }
@@ -890,7 +926,7 @@ export function OversiktE1() {
       </Boks>
 
       <h3>Pensum</h3>
-      <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Tema 2.2 er kapittel 2.4. Tema 3.2 er vedlegg A: kapittel A-1 til A-3, A.5, A.7, A.8, A.10 og A.11.</p>
+      <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Tema 2.2 er kapittel 2.4. Tema 3.2 er vedlegg A: kapittel A-1 til A-3, som forelesningsslidene også oppgir.</p>
     </div>
   );
 }
