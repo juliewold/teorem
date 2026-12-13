@@ -12,6 +12,8 @@ export function OppsummeringF4() {
           ["Datasti", "Komponentene og ledningene som flytter data: PC, instruksjonsminne, registerfil, ALU, dataminne og multipleksere."],
           ["Immediate generator", "Henter ut og utvider konstanten fra instruksjonen (fortegnsutvidelse)."],
           ["Kontrollenhet", "Leser opcode og lager kontrollsignalene. De styrer multiplekserne og enhetene i datastien."],
+          ["ALU control", "Lager ALU-operasjonen fra ALUOp og funct-feltene, for eksempel add, sub, and eller or."],
+          ["Kombinatorisk logikk", "Utgangen avhenger bare av inngangene akkurat nå. PC, registerfila og minnene er sekvensielle og husker verdier."],
         ]}
       />
 
@@ -24,6 +26,7 @@ export function OppsummeringF4() {
           ["MemRead / MemWrite", "Dataminnet leses eller skrives.", "Ingen minnetilgang."],
           ["MemtoReg", "Verdien fra dataminnet skrives til registeret.", "ALU-resultatet skrives til registeret."],
           ["Branch", "Instruksjonen er en betinget hopp. Hoppet tas bare når også Zero er 1.", "Ingen betinget hopp."],
+          ["PCSrc", "PC + imm velges. Det skjer når Branch og Zero er 1.", "PC + 4 velges."],
           ["ALUOp", "Sendes til ALU control. 00 gir add (lw og sw), og 01 gir subtraksjon (beq).", "R-type: funct-feltene velger operasjonen."],
         ]}
       />
@@ -47,10 +50,12 @@ export function OppsummeringF4() {
       <OppsummeringEksamen
         oppgaver={[
           { kilde: "K25 oppgave 2.1, 2.3 og 2.5", kunne: "Sette kontrollsignalene for en instruksjon, og si hva som blir 1, 0 eller X." },
-          { kilde: "D24 oppgave 2.1 og 2.3", kunne: "Datastien og kontrollsignalene for instruksjonene i oppgaven." },
-          { kilde: "D24 oppgave 2.4", kunne: "Hva hvert steg i datastien gjør, og hvilke verdier det gir." },
-          { kilde: "D25 oppgave 2.1 og 2.3", kunne: "Kontrollsignaler og ALU control for instruksjonene i oppgaven." },
-          { kilde: "K26 oppgave 2.1–2.3", kunne: "Datastien og kontrollsignaler for instruksjonene i oppgaven." },
+          { kilde: "K25 oppgave 2.4", kunne: "Forklare veien gjennom datastien for lw." },
+          { kilde: "D24 oppgave 2.1 og 2.3", kunne: "Kontrollsignalene for add og sw, og hvordan beq velger neste PC." },
+          { kilde: "D24 oppgave 2.2", kunne: "Rollene til registerfila, ALU og dataminne for sw." },
+          { kilde: "D24 oppgave 2.4", kunne: "Hvordan ALUen kan utvides for multiplikasjon, og hva som må endres i arkitekturen." },
+          { kilde: "D25 oppgave 2.1 og 2.3", kunne: "Kontrollsignalene for slt og sb." },
+          { kilde: "K26 oppgave 2.1–2.3", kunne: "Kontrollsignalene for sw, og hvordan et kontrollord kan brukes til å identifisere en instruksjon." },
         ]}
       />
     </div>
