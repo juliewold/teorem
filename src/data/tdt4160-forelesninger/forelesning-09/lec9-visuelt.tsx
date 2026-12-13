@@ -60,9 +60,10 @@ export function Tegnforklaring({ vis }: { vis?: Tilstand[] }) {
   );
 }
 
-// Arkitekturen i ut-av-rekkefølge-prosessoren. Stegene er de samme som i slidene (IF, ID, Rename, Dispatch, ROB og
-// issue buffer, enheter, WB). Læreboken (figur 4.73) deler dem i tre: utstedelse i rekkefølge, utførelse ut av
-// rekkefølge og commit i rekkefølge. Pilene viser hvor instruksjonen og resultatet går.
+// Arkitekturen i ut-av-rekkefølge-prosessoren, som i slide 22: IF, ID, Rename, Dispatch, ROB og issue buffer per
+// enhet, ALU og minne, og WB. Resultatet fra enhetene går til WB (write-back) og videre til ROB. ROB committer
+// verdiene til registrene i rekkefølge. Læreboken (figur 4.73) deler dette i tre: utstedelse i rekkefølge,
+// utførelse ut av rekkefølge og commit i rekkefølge.
 export function FigurArkitektur() {
   const b = (r: keyof typeof ROLLE_FOR) => ({ fill: `var(--f3-${ROLLE_FOR[r]}-bg)`, stroke: `var(--f3-${ROLLE_FOR[r]}-c)` });
   const t = (r: keyof typeof ROLLE_FOR) => ({ fill: `var(--f3-${ROLLE_FOR[r]}-tekst)` });
@@ -102,11 +103,11 @@ export function FigurArkitektur() {
 
         <rect x="500" y="100" width="150" height="60" rx="8" strokeWidth={2} {...b("tilstand")} />
         <text x="575" y="124" textAnchor="middle" style={hoved("tilstand")}>ROB</text>
-        <text x="575" y="144" textAnchor="middle" style={liten("tilstand")}>rekkefølge og verdier</text>
+        <text x="575" y="144" textAnchor="middle" style={liten("tilstand")}>commit (C), i rekkefølge</text>
 
         <rect x="690" y="100" width="120" height="60" rx="8" strokeWidth={2} {...b("mål")} />
         <text x="750" y="124" textAnchor="middle" style={hoved("mål")}>WB</text>
-        <text x="750" y="144" textAnchor="middle" style={liten("mål")}>commit (C)</text>
+        <text x="750" y="144" textAnchor="middle" style={liten("mål")}>write-back (F)</text>
 
         <rect x="500" y="178" width="150" height="52" rx="8" strokeWidth={2} strokeDasharray="6 4" {...b("minne")} />
         <text x="575" y="200" textAnchor="middle" style={hoved("minne")}>Issue buffer, minne</text>
@@ -122,9 +123,11 @@ export function FigurArkitektur() {
         <path d="M338,130 H358" />
         <path d="M458,116 H480 V56 H500" />
         <path d="M458,144 H480 V204 H500" />
-        <path d="M720,82 V91 H620 V100" />
-        <path d="M720,178 V170 H640 V160" />
-        <path d="M650,130 H690" />
+        <path d="M650,56 H690" />
+        <path d="M650,204 H690" />
+        <path d="M750,82 V100" />
+        <path d="M750,178 V160" />
+        <path d="M690,130 H650" />
       </g>
       <path d="M408,100 V76 H470 V130 H500" fill="none" stroke="var(--f3-tilstand-c, var(--muted))" strokeWidth={2} strokeDasharray="5 4" markerEnd="url(#f9-pil)" />
       <text x="398" y="66" textAnchor="end" style={{ fill: "var(--muted)", fontSize: 12 }}>rekkefølgen lagres i ROB</text>
