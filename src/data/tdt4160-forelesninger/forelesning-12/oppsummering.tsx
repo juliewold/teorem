@@ -21,7 +21,7 @@ export function OppsummeringF12() {
       <h3>Formler og huskeregler</h3>
       <OppsummeringFormler
         linjer={[
-          <>Speedup = 1 / ((1 − f) + f / s). Største speedup, når s går mot uendelig, er 1 / (1 − f).</>,
+          <>Speedup = 1 / ((1 − f) + f / p), der f er parallell andel (0 til 1) og p er antall prosessorer. Største speedup, når p går mot uendelig, er 1 / (1 − f).</>,
           <>Oppnåelig ytelse = min(topp, båndbredde · operasjonsintensitet). Roofline bruker 1 GFLOP = 10⁹ operasjoner.</>,
         ]}
       />
@@ -46,12 +46,13 @@ export function OppsummeringF12() {
       <h3>Må kunne løse på eksamen</h3>
       <OppsummeringEksamen
         oppgaver={[
-          { kilde: "D25 oppgave 8.2", kunne: "SISD og SIMD: hva som er parallellt i en gitt kode." },
-          { kilde: "K25 oppgave 5.1", kunne: "Flynns taksonomi, med eksempler." },
-          { kilde: "K25 oppgave 5.2", kunne: "Flerkjerneprosessorer." },
-          { kilde: "K25 oppgave 5.3 og 5.4", kunne: "Heterogen datamaskin, og domenespesifikke akseleratorer." },
-          { kilde: "K24 oppgave 5.1 og 5.2", kunne: "Akselerator for program C og program D." },
-          { kilde: "22D oppgave 1.4", kunne: "Koherens. Oppgaven er ikke i læringsutbyttet, men er relevant." },
+          { kilde: "D25 oppgave 8.2", kunne: "Forskjellen mellom SISD og SIMD, en fordel og en utfordring med forgrening i SIMD." },
+          { kilde: "K25 oppgave 5.1", kunne: "Flynns taksonomi, og klassifisering av en GPU som SIMD." },
+          { kilde: "K25 oppgave 5.2", kunne: "En utfordring i flerkjerneprosessorer, og hvordan den løses." },
+          { kilde: "K25 oppgave 5.3 og 5.4", kunne: "Heterogen datamaskin, og to strategier for domenespesifikke akseleratorer." },
+          { kilde: "K24 oppgave 5.1 og 5.2", kunne: "Akselerator for program C og program D, med overføringstid i regnestykket." },
+          { kilde: "22D oppgave 1.4", kunne: "Hvorfor kjerner kan se ulike verdier for samme adresse, og hva som løser det." },
+          { kilde: "22K oppgave 9", kunne: "CPI for én kjerne, og hvor lav CPI flerkjerneprosessoren må ha." },
         ]}
       />
     </div>
