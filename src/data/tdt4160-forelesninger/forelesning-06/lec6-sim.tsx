@@ -89,7 +89,6 @@ export function SimKonvertering() {
   if (tall === null || Number.isNaN(tall)) {
     return (
       <div className="t4160-sim">
-      <SimIntro eksempel={"Gjør et desimaltall om til flyttall i single-format, steg for steg: heltallsdelen, brøkdelen, normalisering og eksponent."} gitt={"Tallet du skriver inn, standard 18,5. Egne tall, ikke eksamensoppgave."} finn={"Bitene i flyttallsformatet, og verdien flyttallet faktisk representerer."} />
         <div className="t4160-sim-kontroll">
           <TallFelt navn="Desimaltall" verdi={tekst} onEndre={setTekst} />
           <p className="t4160-sim-merk">Skriv et tall, for eksempel 18,5 eller −3,25.</p>
@@ -106,9 +105,17 @@ export function SimKonvertering() {
   const heltallBits = heltall.toString(2);
   const bitsStreng = bitsFraFelt(felt, format).toString(2).padStart(1 + format.eksponentBit + format.fraksjonBit, "0");
   const verdiFlyttall = verdi(felt, format);
+  // Normalisering: 1-en foran kommaet, og eksponenten er hvor mange plasser kommaet flyttes.
+  const normal = (() => {
+    if (heltall >= 1) return { E: heltallBits.length - 1, siffer: heltallBits.slice(1) + brokSteg.bits };
+    const p = brokSteg.bits.indexOf("1");
+    return p < 0 ? { E: 0, siffer: "" } : { E: -(p + 1), siffer: brokSteg.bits.slice(p + 1) };
+  })();
+  const eksponentBits = (normal.E + format.bias).toString(2).padStart(format.eksponentBit, "0");
 
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Gjør et desimaltall om til flyttall i single-format, steg for steg: heltallsdelen, brøkdelen, normalisering og eksponent."} gitt={"Tallet du skriver inn, standard 18,5. Egne tall, ikke eksamensoppgave."} finn={"Bitene i flyttallsformatet, og verdien flyttallet faktisk representerer."} />
       <div className="t4160-sim-kontroll">
         <TallFelt navn="Desimaltall" verdi={tekst} onEndre={setTekst} />
         <FormatValg valgt={format} onEndre={setFormat} />
@@ -117,8 +124,14 @@ export function SimKonvertering() {
           <p><strong>1. Heltallsdelen:</strong> {heltall} = {heltallBits || "0"} binært.</p>
           <p><strong>2. Brøkdelen:</strong> {formatTall(brok)} gjentatt ganget med 2 gir {brokSteg.bits || "0"}.</p>
           <p><strong>3. Binært:</strong> {heltallBits || "0"},{brokSteg.bits || "0"}.</p>
-          <p><strong>4. Normaliser:</strong> flytt kommaet til etter den første 1-en, og tell hvor mange plasser det ble.</p>
-          <p><strong>5. Eksponent:</strong> bias {format.bias} legges til. Fraksjonen er resten etter den skjulte 1-en.</p>
+          {tall === 0 ? (
+            <p><strong>4. Null:</strong> null har ingen 1-er å normalisere, så alle bitene blir 0.</p>
+          ) : (
+            <>
+              <p><strong>4. Normaliser:</strong> {heltallBits || "0"},{brokSteg.bits || "0"} = 1,{normal.siffer || "0"} · 2<sup>{normal.E}</sup>. Kommaet flyttes {Math.abs(normal.E)} plasser {normal.E >= 0 ? "til venstre" : "til høyre"}, så det står rett etter den første 1-en.</p>
+              <p><strong>5. Eksponent:</strong> {normal.E} + bias {format.bias} = {normal.E + format.bias}, som binært er {eksponentBits}. Fraksjonen er sifrene etter den skjulte 1-en, fylt ut med nuller til {format.fraksjonBit} bit.</p>
+            </>
+          )}
         </div>
 
         <FeltBits x={felt} f={format} />
@@ -312,7 +325,6 @@ export function SimRegning() {
   if (ta === null || tb === null || Number.isNaN(ta) || Number.isNaN(tb)) {
     return (
       <div className="t4160-sim">
-      <SimIntro eksempel={"Addisjon og multiplikasjon av to flyttall. Resultatet rundes av til det som får plass i formatet."} gitt={"Tallene a og b, standard 0,28125 og 3. Egne tall, ikke eksamensoppgave."} finn={"Resultatet som flyttall, og om det blir tap av presisjon."} />
         <div className="t4160-sim-kontroll">
           <TallFelt navn="Tall a" verdi={a} onEndre={setA} />
           <TallFelt navn="Tall b" verdi={b} onEndre={setB} />
@@ -327,6 +339,7 @@ export function SimRegning() {
 
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Addisjon og multiplikasjon av to flyttall. Resultatet rundes av til det som får plass i formatet."} gitt={"Tallene a og b, standard 0,28125 og 3. Egne tall, ikke eksamensoppgave."} finn={"Resultatet som flyttall, og om det blir tap av presisjon."} />
       <div className="t4160-sim-kontroll">
         <TallFelt navn="Tall a" verdi={a} onEndre={setA} />
         <TallFelt navn="Tall b" verdi={b} onEndre={setB} />
