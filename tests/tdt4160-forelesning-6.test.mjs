@@ -302,7 +302,7 @@ test("antall sykler per instruksjonstype: R-type 4, lw 5, sw 4, beq 3 (læreboke
   assert.deepEqual(fp.FORLOP.R, [0, 1, 6, 7], "alle instruksjoner starter med hent og dekod");
 });
 
-test("CPI for læreboken-blandingen 20 % lw, 8 % sw, 62 % R og 10 % beq er 4,10", () => {
+test("CPI for eksempelfordelingen 20 % lw, 8 % sw, 62 % R og 10 % beq er 4,10", () => {
   const fordeling = { lw: 0.2, sw: 0.08, R: 0.62, beq: 0.1 };
   assert.ok(Math.abs(fp.cpi(fordeling) - 4.1) < 1e-12);
 });
@@ -318,10 +318,15 @@ test("makshastighet: 1 / (800 ps + 200 ps) er 1 GHz som i lysark 27", () => {
   assert.equal(fp.fmaxGHz(800, 200), 1);
 });
 
-test("tid per instruksjon: enkeltsyklus 638 ps mot flersykel 820 ps for læreboken-blandingen", () => {
+test("tid per instruksjon: enkeltsyklus har fast klokke på 800 ps (lw er lengste sti), flersykel 820 ps for eksempelfordelingen", () => {
   const { enkelt, flersykel } = fp.tidPerInstruksjon({ lw: 0.2, sw: 0.08, R: 0.62, beq: 0.1 });
-  assert.ok(Math.abs(enkelt - 638) < 1e-9, `enkelt=${enkelt}`);
+  assert.equal(enkelt, 800, `enkelt=${enkelt}`);
   assert.ok(Math.abs(flersykel - 820) < 1e-9, `flersykel=${flersykel}`);
+});
+
+test("enkeltsyklus-klokken er den lengste stien blant instruksjonene som finnes i fordelingen", () => {
+  assert.equal(fp.enkeltsyklusKlokke({ lw: 0, sw: 0, R: 1, beq: 0 }), 600);
+  assert.equal(fp.enkeltsyklusKlokke({ lw: 0, sw: 0.5, R: 0, beq: 0.5 }), 700);
 });
 
 // ---- Forenklet 8-bit-format (lysark 9–10) ----

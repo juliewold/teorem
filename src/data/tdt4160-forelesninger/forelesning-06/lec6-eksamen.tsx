@@ -160,7 +160,7 @@ export function EksamenD24Flersykel() {
       losning={
         <ol>
           <li><strong>Sykel 3 er utfør.</strong> Verdiene er: IorD = X, MemRead = 0, MemWrite = 0, IRWrite = 0, MemToReg = X, RegWrite = 0, ALUSrcA = 1 og ALUSrcB = 00.</li>
-          <li><strong>MDR</strong> har ingen skrivekontroll, og minnet er inaktivt i sykel 3. Innholdet avhenger derfor av hvordan minnet oppfører seg når ingen av MemRead og MemWrite er aktive. Oppgaven gir ikke svaret entydig, så det er riktig å si at vi ikke vet verdien.</li>
+          <li><strong>MDR</strong> har ingen skrivekontroll, og minnet er inaktivt i sykel 3. Innholdet avhenger derfor av hvordan minnet oppfører seg når ingen av MemRead og MemWrite er aktive. Svaret avhenger av hvordan minnet oppfører seg, og sensor godtar en begrunnet forklaring.</li>
           <li><strong>PC</strong> inneholder adressen til instruksjonen + 4, skrevet i sykel 1.</li>
           <li><strong>IR</strong> inneholder selve add-instruksjonen, skrevet i sykel 1.</li>
           <li><strong>A</strong> er verdien i x2, og <strong>B</strong> er verdien i x4, lest i sykel 2.</li>
