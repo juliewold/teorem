@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { rolleFarge } from "./riscv";
 import { rolleStil } from "./lec3-farger";
+import { SimIntro } from "../shared/simulering";
 
 // Minnekartet, stakken og heapen. Fargene følger fargeregelen i docs/tdt4160-pedagogisk-standard.md.
 
@@ -140,6 +141,7 @@ export function StakkSteg() {
   return (
     <section className="t4160-lab" aria-label="Stakken steg for steg">
       <div className="t4160-lab-steg">
+      <SimIntro eksempel={"Et funksjonskall lagrer ra og s0 på stakken, og henter dem tilbake før retur."} gitt={"Prosedyren fra forelesningen, med startverdier i registrene. Egne verdier, ikke eksamensoppgave."} finn={"Hvor sp peker, og hva som ligger på stakken i hvert steg."} />
         <span className="t4160-lab-teller">Steg {steg + 1} av {STAKK_STEG.length}</span>
         <h4 className="t4160-lab-tittel">{s.tittel}</h4>
       </div>

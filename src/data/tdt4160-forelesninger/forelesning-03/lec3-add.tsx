@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { rolleStil } from "./lec3-farger";
+import { SimIntro } from "../shared/simulering";
 
 // «Hva gjør instruksjonen?» for add t3, t1, t2: kode, registre med verdier, piler inn i en operasjon,
 // og resultatet i destinasjonsregisteret. Samme farger som i maskinkoden (se lec3-farger.ts).
@@ -57,6 +58,7 @@ export function AddLab() {
   return (
     <section className="t4160-lab is-lett" aria-label="Hva gjør instruksjonen add">
       <div className="t4160-lab-steg">
+      <SimIntro eksempel={"add t3, t1, t2: legg sammen to registre og skriv summen til et tredje."} gitt={"Verdiene i t1 og t2, valgt i simuleringen. Egne eksempler, ikke eksamensoppgave."} finn={"Summen i t3, og at t1 og t2 er uendret."} />
         <span className="t4160-lab-teller">Steg {steg + 1} av 4</span>
         <h4 className="t4160-lab-tittel">{STEG[steg]}</h4>
       </div>
