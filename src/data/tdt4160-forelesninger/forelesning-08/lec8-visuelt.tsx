@@ -1,5 +1,6 @@
 import { ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
 import { STEG_ROLLE } from "../forelesning-07/lec7-oppsett";
+import { ImemSymbol, MuxSymbol, PcSymbol, RegSymbol } from "../forelesning-04/datasti-symboler";
 import { type Celle, type Resultat } from "./lec8-logikk";
 import { CELLE_NAVN, cellStil } from "./lec8-stil";
 
@@ -107,6 +108,70 @@ export function FigurVideresending() {
       <text x={406} y={288} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: rolleStil(STEG_ROLLE.EX).tekst }}>ALU</text>
 
       <text x={400} y={322} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fill: "var(--muted)" }}>00 = ingen videresending, verdien fra registerfila</text>
+    </svg>
+  );
+}
+
+// Faredeteksjon: hazard detection-enheten i datastien, etter lysarkene. Den stanser PC og IF/ID, og setter
+// kontrollsignalene til 0 når lw leser i ID/EX og konsumenten i IF/ID leser samme register. Symbolene er de samme
+// som i datastien i forelesning 4.
+export function FigurFaredeteksjon() {
+  const pil = "url(#f8-hdu-pil)";
+  const linje = { fill: "none", strokeWidth: 1.8, style: { stroke: "var(--fg)" } } as const;
+  const stans = rolleStil(ROLLE_FOR.tilstand);
+  const valg = rolleStil(ROLLE_FOR.valg);
+  const kontroll = rolleStil(ROLLE_FOR.instruksjon);
+  return (
+    <svg viewBox="0 0 680 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Datastien med hazard detection-enheten. Den kan stanse PCWrite og IF/IDWrite, og sende 0 til kontrollsignalene i ID/EX." className="t4160-f8-svg">
+      <defs>
+        <marker id="f8-hdu-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--fg)" }} />
+        </marker>
+      </defs>
+
+      {/* Stegene */}
+      <text x={176} y={158} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "var(--muted)" }}>IF</text>
+      <text x={360} y={118} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "var(--muted)" }}>ID</text>
+
+      {/* Datastien: PC, instruksjonsminne og registerfila */}
+      <PcSymbol x={20} y={220} w={56} h={60} aktiv rolle="pc" />
+      <ImemSymbol x={106} y={170} w={140} h={150} u={0.9} aktiv rolle="opcode" />
+      <RegSymbol x={280} y={130} w={160} h={210} aktiv rolle="rs1" />
+      <path d="M76 250 H106" {...linje} markerEnd={pil} />
+      <path d="M246 240 H252" {...linje} markerEnd={pil} />
+      <path d="M264 240 H280" {...linje} markerEnd={pil} />
+
+      {/* IF/ID og ID/EX */}
+      <rect x={252} y={130} width={12} height={210} style={{ fill: "var(--muted)", opacity: 0.6 }} />
+      <text x={246} y={122} textAnchor="end" style={{ fontSize: 12, fontWeight: 700, fill: "var(--muted)" }}>IF/ID</text>
+      <rect x={500} y={110} width={12} height={230} style={{ fill: "var(--muted)", opacity: 0.6 }} />
+      <text x={506} y={358} textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: "var(--muted)" }}>ID/EX</text>
+
+      {/* Kontroll, mux som setter 0 ved stans, og faredeteksjon */}
+      <rect x={290} y={44} width={110} height={34} rx={17} style={{ fill: kontroll.bg, stroke: kontroll.c, strokeWidth: 2 }} />
+      <text x={345} y={66} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: kontroll.tekst }}>Kontroll</text>
+      <path d="M400 61 H428 V122 H446" {...linje} markerEnd={pil} />
+      <MuxSymbol x={446} y={104} w={36} h={60} aktiv rolle="funct3" topp="1" bunn="0" />
+      <path d="M482 134 H500" {...linje} markerEnd={pil} />
+      <rect x={470} y={30} width={150} height={56} rx={14} style={{ fill: stans.bg, stroke: stans.c, strokeWidth: 2.4 }} />
+      <text x={545} y={53} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: stans.tekst }}>Faredeteksjon</text>
+      <text x={545} y={71} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: stans.tekst }}>enhet</text>
+      <path d="M470 58 H464 V104" fill="none" strokeWidth={2} style={{ stroke: valg.c }} markerEnd={pil} />
+
+      {/* PCWrite og IF/IDWrite: stans av PC og IF/ID */}
+      <path d="M520 30 V14 H48 V220" fill="none" strokeWidth={2} style={{ stroke: stans.c }} markerEnd={pil} />
+      <text x={250} y={10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: stans.c }}>PCWrite</text>
+      <path d="M500 86 V96 H258 V130" fill="none" strokeWidth={2} style={{ stroke: stans.c }} markerEnd={pil} />
+      <text x={300} y={90} style={{ fontSize: 13, fontWeight: 800, fill: stans.c }}>IF/IDWrite</text>
+
+      {/* Inngangene til faredeteksjon: registerne i IF/ID, og Rd og MemRead i ID/EX */}
+      <path d="M258 340 V372 H545 V86" {...linje} strokeWidth={1.6} style={{ stroke: "var(--muted)" }} markerEnd={pil} />
+      <text x={300} y={366} style={{ fontSize: 12, fill: "var(--muted)" }}>IF/ID.RegisterRs1, IF/ID.RegisterRs2</text>
+      <path d="M512 200 H565 V86" {...linje} strokeWidth={1.6} style={{ stroke: "var(--muted)" }} markerEnd={pil} />
+      <text x={572} y={150} style={{ fontSize: 12, fill: "var(--muted)" }}>ID/EX.RegisterRd,</text>
+      <text x={572} y={164} style={{ fontSize: 12, fill: "var(--muted)" }}>ID/EX.MemRead</text>
+
+      <text x={20} y={388} style={{ fontSize: 12, fill: "var(--muted)" }}>Stans: PCWrite = 0, IF/IDWrite = 0, og 0 i kontrollsignalene.</text>
     </svg>
   );
 }

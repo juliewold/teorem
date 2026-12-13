@@ -5,7 +5,7 @@ import {
   EksamenK22Tilpasset, EksamenK25Videresending, EksamenK25Verdier, EksamenK26Liste, EksamenK26Lokke, EksamenK26Optimalisering,
 } from "./lec8-eksamen";
 import { FigurStrukturfare, FigurUnntakAvbrudd } from "./lec8-interaktiv";
-import { FigurAvbrudd, FigurLoadUse, FigurVideresending } from "./lec8-visuelt";
+import { FigurAvbrudd, FigurFaredeteksjon, FigurLoadUse, FigurVideresending } from "./lec8-visuelt";
 import { SimDatafarer, SimKontrollfare, SimLoadUse, SimMetoder, SimPrediksjon, SimVideresending } from "./lec8-sim";
 
 // Forelesning 8: datafarer, kontrollfarer, strukturfarer og avbrudd på samlebåndet. Simuleringene og eksamenskortene
@@ -150,6 +150,9 @@ export function Tema84() {
       </Figur>
 
       <h3>2. Stans og boble i datastien</h3>
+      <Figur tekst="Faredeteksjonsenheten sjekker to ting: leser lw fra minnet, og skal konsumenten lese et register som lw skriver? Hvis begge er ja, holdes PC og IF/ID, og 0 settes i kontrollsignalene.">
+        <FigurFaredeteksjon />
+      </Figur>
       <p>Velg programmet og bla sykel for sykel. Når konsumenten står i ID, og lw står i EX eller MEM, oppdager hazard detection-enheten avhengigheten.</p>
       <SimLoadUse />
 
