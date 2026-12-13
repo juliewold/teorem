@@ -43,6 +43,17 @@ export function Tema101() {
         SRAM, DRAM, flash og magnetisk disk. Du må også kunne forklare hvordan SRAM og DRAM er bygget.
       </Maal>
 
+      <h3>Hvorfor trenger vi hurtigbuffer?</h3>
+      <p>
+        En DRAM-aksess tar 50–70 ns. Med én klokkesyklus per ns betyr det 50–70 sykler for én minneaksess. Hvis prosessoren måtte vente
+        på hver aksess, ville den bruke mesteparten av tiden på å vente. Forelesningen kaller dette «The Memory Wall»: prosessoren blir
+        raskere, mens minnet ikke henger med.
+      </p>
+      <p>
+        Løsningen er en liten og rask SRAM mellom prosessoren og minnet. Den utnytter lokaliteten fra forelesning 9, så de fleste aksessene
+        treffer den raske delen. Hvordan den fungerer, viser tema 10.2 til 10.4. Hvordan treffene påvirker CPI, kommer i tema 10.6.
+      </p>
+
       <h3>Sammenligningen</h3>
       <FigurTeknologi />
       <p className="t4160-merk">Læreboken, tabell over minneteknologiene. Tallene er typiske verdier for 2020, og de endrer seg over tid.</p>
@@ -53,12 +64,15 @@ export function Tema101() {
         og koster mer per bit. Adressen velger en rad med dekoderen, og raden leser eller skriver.
       </p>
       <p>
-        Figur A.9.3 i læreboken bygger en 4×2 SRAM av slike celler. Dekoderen velger én rad, og to ting må til i hver celle. Skrivesignalet går gjennom en
-        OG-port sammen med ordlinja, så bare den valgte raden kan skrives. Utgangen er en tristate-buffer, som bare slipper verdien ut når ordlinja er aktiv, så
-        flere celler kan dele samme bit-linje.
+        Figur A.9.3 i læreboken bygger en 4×2 SRAM av slike celler. Dekoderen velger én rad med en ordlinje. Cellene i raden har D-latcher med
+        Enable, og utgangen er en tristate-buffer. Tristate-utgangen slipper bare verdien ut når cellen er valgt, så flere celler kan dele
+        samme bit-linje.
       </p>
       <FigurSramCelle />
-      <p className="t4160-merk">Figuren viser én bit. Figur A.9.3 i læreboken har fire rader med to bit hver, og den samme koblingen i alle cellene.</p>
+      <p className="t4160-merk">
+        Figuren viser én bit i forenklet form. Læreboken viser D-latcher med Enable og tristate-utgang, som i figur A.9.3. Den bruker ikke
+        OG-porten vi har tegnet, så det er ikke en del av læreboken.
+      </p>
       <SimSram />
 
       <h3>DRAM: ladningen lekker, og må oppfriskes</h3>
@@ -109,7 +123,8 @@ export function Tema102() {
       <p>
         Et <strong>ord</strong> er den bredden prosessoren arbeider med. Her er det 4 byte. En <strong>blokk</strong> er gruppen med bytes som flyttes
         mellom minnet og hurtigbufferen som én enhet. En <strong>linje</strong> er plassen i hurtigbufferen som holder én blokk, og den har også tag, gyldig-bit og dirty-bit.
-        Et <strong>sett</strong> er en gruppe linjer som indeksen velger mellom.
+        Et <strong>sett</strong> er en gruppe linjer som indeksen velger mellom. Hver linje i et sett kalles en <strong>vei</strong> («way»).
+        I en direktetilordnet cache er det én vei per sett. I en 4-veis cache har hvert sett fire veier, og en blokk kan ligge i en av dem.
       </p>
       <FigurBegreper />
 
@@ -119,8 +134,8 @@ export function Tema102() {
       <h3>Tre deler av adressen</h3>
       <ol className="t4160-f10-steg-liste">
         <li><strong>Offset</strong> velger byten inni blokka. En blokk på 64 byte gir 6 bit offset, fordi 2⁶ = 64.</li>
-        <li><strong>Indeks</strong> velger hvilket sett cachen skal sjekke.</li>
-        <li><strong>Tag</strong> er resten av adressen. Den skiller blokker som deler samme sett.</li>
+        <li><strong>Indeks</strong> velger hvilket sett cachen skal sjekke. Antall sett = kapasitet / (blokkstørrelse · veier), og indeks-bit = log₂(antall sett).</li>
+        <li><strong>Tag</strong> er resten av adressen. Den skiller blokker som deler samme sett. Tag-bit = adressebredde − indeks-bit − offset-bit.</li>
       </ol>
 
       <h3>Treff og bom</h3>
@@ -128,6 +143,12 @@ export function Tema102() {
         <strong>Treff</strong>: blokka er i cachen, og taggen stemmer. <strong>Bom</strong>: blokka er ikke der, og må hentes fra et lavere nivå.
         Nye blokker legges inn etter en bom. Blokka må være gyldig for å være et treff. Derfor har hver linje en gyldig-bit.
       </p>
+      <p>Slik avgjør cachen treff eller bom, i tre steg:</p>
+      <ol className="t4160-f10-steg-liste">
+        <li><strong>Indeks</strong> gir settet.</li>
+        <li><strong>Tag</strong> fra adressen sammenlignes med taggen i hver vei i settet.</li>
+        <li>Hvis en vei har <strong>gyldig-bit = 1</strong> og samme tag, er det treff, og offset velger byten. Ellers er det bom.</li>
+      </ol>
 
       <h3>Prøv selv</h3>
       <SimAdresse />
@@ -233,6 +254,10 @@ export function Tema105() {
 
       <FigurSkriving politikk="gjennom" />
       <FigurSkriving politikk="tilbake" />
+      <p>
+        Hva skjer ved en skrivebom? <strong>Write-allocate</strong> henter blokka inn i cachen først, og skriver så til den. <strong>No-write-allocate</strong>
+        skriver rett til minnet, og legger ikke blokka i cachen.
+      </p>
 
       <h3>Prøv selv</h3>
       <SimSkriving />
@@ -271,6 +296,15 @@ export function Tema106() {
         <strong>T6.1 · Må kunne selv:</strong> AMAT for ett og flere nivåer, global og lokal bomrate, CPI med minneaksesser, og utførelsestid.
       </Maal>
 
+      <h3>Et lite eksempel først</h3>
+      <p>
+        Hurtigbufferen treffer 90 % av gangene, og et treff tar 1 sykel. Ved bom må cachen først sjekkes (1 sykel), og så hentes fra minnet
+        (10 sykler). Da er AMAT = 0,9 · 1 + 0,1 · (1 + 10) = 0,9 + 1,1 = <strong>2 sykler</strong>.
+      </p>
+      <p>
+        Bommen betaler både oppslaget i hurtigbufferen og straffen fra minnet. Derfor står 1 + 10 i bomleddet.
+      </p>
+
       <FigurAmatBidrag trinn={AMAT_D25.trinn} total={AMAT_D25.total} />
 
       <h3>Prøv selv</h3>
@@ -280,10 +314,7 @@ export function Tema106() {
       <EksamenK26 />
       <EksamenK26Storrelse />
       <EksamenD25 />
-      <p className="t4160-merk">
-        Læringsutbyttefilen knytter «Ord. 26 oppgave 7» til T6.1. Ingen kilde i mappen er merket Ord. 26. Kortet over er D25 oppgave 7, og vi antar
-        ikke at de er samme oppgave. D25 oppgave 7.5 handler om TLB og virtuelt minne, som er T6.3 og hører til F11.
-      </p>
+      <p className="t4160-merk">D25 oppgave 7.5 handler om TLB og virtuelt minne. Det er T6.3, og det hører til forelesning 11.</p>
       <EksamenD24 />
       <EksamenD24Speedup />
       <EksamenK24Hierarki />
@@ -351,7 +382,7 @@ export function OversiktF10() {
 
       <h3>Læringsmål og eksamen</h3>
       <ul className="t4160-f10-liste">
-        <li><strong>T6.2</strong> Minneteknologier og egenskapene deres: tema 10.1. Eksamen: Ord. 21 (november) oppgave 2 og 3, som gjelder prioriteringer i minnehierarkiet og rekkefølgen etter aksesstid. Ingen oppgave i kildene tester SRAM- eller DRAM-konstruksjonen direkte.</li>
+        <li><strong>T6.2</strong> Minneteknologier og egenskapene deres: tema 10.1. Eksamen: 21D oppgave 2 og 3, som gjelder prioriteringer i minnehierarkiet og rekkefølgen etter aksesstid. Ingen oppgave i kildene tester SRAM- eller DRAM-konstruksjonen direkte.</li>
         <li><strong>T6.1</strong> Hurtigbufferens struktur, adresseinndeling, treff og bom: tema 10.2 og 10.3. Eksamen: 22D oppgave 8, K25 oppgave 4.2–4.4, K26 oppgave 6.3–6.4, og D24 oppgave 5.2.</li>
         <li><strong>T6.1</strong> Settassosiativ, LRU, tilfeldig utkastelse og klassifisering av bommer: tema 10.4. Eksamen: 23D oppgave 6, og K24 oppgave 4.3 om replacement policy.</li>
         <li><strong>T6.1</strong> Write-through, write-back, dirty-bit og write-allocate: tema 10.5. Dekkes også i 22K oppgave 4.</li>
@@ -370,7 +401,6 @@ export function OversiktF10() {
 
       <p className="t4160-merk">
         Læreboken: kapittel 5.1 til 5.4, med figurene 5.10 og 5.18, og tabell 5.2 for teknologiene. For SRAM og DRAM: figurene A.9.3, A.9.5 og A.9.6 i appendiks A.9.
-        Ord. 26 oppgave 7 står i læringsutbyttefilen under T6.1, men ingen kilde i mappen er merket Ord. 26. Vi antar ikke at det er D25 oppgave 7.
       </p>
     </div>
   );

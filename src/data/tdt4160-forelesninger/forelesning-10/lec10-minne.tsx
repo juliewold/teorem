@@ -233,7 +233,7 @@ export function SimDram() {
   );
 }
 
-// ---- Figur: én SRAM-bit etter A.9.3. Ordlinja og skrivesignalet gir skrivepuls til latchen, og tristate-utgangen
+// ---- Figur: én SRAM-bit, forenklet etter A.9.3 (læreboken bruker ikke OG-porten). Ordlinja og skrivesignalet gir skrivepuls til latchen, og tristate-utgangen
 // kobler verdien ut bare når ordlinja er aktiv. ----
 
 export function FigurSramCelle() {
