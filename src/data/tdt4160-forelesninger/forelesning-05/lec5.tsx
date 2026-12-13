@@ -30,6 +30,7 @@ export function Tema51() {
         <span className="t4160-kt t4160-kt-slaa">Kan slå opp: A.5.6 og A.5.8 i læreboken</span>
       </Mal>
 
+      <p>ALU-en er der alle beregningene skjer. Datastien fra forelesning 4 bruker den til adressene for lw og sw, til subtraksjonen i beq, og til add, sub, and og or.</p>
       <h3>1. Én bit om gangen</h3>
       <p>Alle operasjonene regnes ut samtidig for én bit. En multiplekser velger hvilket resultat som sendes ut. <strong>Binvert</strong> inverterer B, og <strong>Operation</strong> velger AND, OR eller add.</p>
       <Figur tekst="1-bit ALU med AND, OR og addisjon. Operation velger utgangen fra multiplekseren, og Binvert inverterer B.">
@@ -55,6 +56,16 @@ export function Tema52() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: flerbitsadder med bærtall</span>
       </Mal>
 
+      <h3>Først for hånd</h3>
+      <p>Vi legger sammen 0110 (6) og 0111 (7) bit for bit, fra høyre. Bærtallet blir 1 når summen i kolonnen er 2 eller mer.</p>
+      <ul className="t4160-merk-liste">
+        <li><strong>Bit 0:</strong> 0 + 1 = 1. Bærtallet er 0.</li>
+        <li><strong>Bit 1:</strong> 1 + 1 = 10. Sifferet er 0, og bærtallet er 1.</li>
+        <li><strong>Bit 2:</strong> 1 + 1 + 1 (bærtallet) = 11. Sifferet er 1, og bærtallet er 1.</li>
+        <li><strong>Bit 3:</strong> 0 + 0 + 1 (bærtallet) = 1. Sifferet er 1, og bærtallet er 0.</li>
+      </ul>
+      <p>Resultatet er 1101, som er 13. Hver bit i maskinvaren er en krets som gjør dette: to bit og et bærtall inn, og et siffer og et bærtall ut.</p>
+
       <h3>1. Halvadderen</h3>
       <p>En halvadder legger sammen to bit. Summen er XOR, og bærtallet er AND.</p>
       <Figur tekst="Halvadder med a = 1 og b = 1. Summen blir 0, og CarryOut blir 1.">
@@ -69,7 +80,7 @@ export function Tema52() {
 
       <h3>3. Bærtallet ripler gjennom bitene</h3>
       <p>CarryOut fra bit 0 blir CarryIn til bit 1, og så videre. Bærtallet må derfor gjennom alle bitene før resultatet er sikkert.</p>
-      <p className="t4160-merk">Denne kretsen kalles ripple-carry. Læreboken har en raskere variant, carry lookahead, i appendiks A.6. Den er ikke en del av pensum for T3.3, og læreboken sier selv at den kan hoppes over. Carry save-addisjon står bare i øvingsoppgavene i appendiks A.14. Addertre står ikke i læreboken, og er heller ikke en del av T3.3.</p>
+      <p className="t4160-merk">Denne kretsen kalles ripple-carry. Læreboken har en raskere variant, carry lookahead, i seksjon A.6, og seksjonen kan hoppes over. Den er ikke en del av T3.3. Addertre for multiplikasjon forklares i tema 5.5.</p>
       <Figur tekst="Fire fulladdere i rekke for 6 + 7. Hver bit viser bærtallet inn og ut.">
         <FigurRippel a={6} b={7} cin={0} />
       </Figur>
@@ -94,6 +105,7 @@ export function Tema53() {
       </Mal>
 
       <h3>1. Subtraksjon i to-komplement</h3>
+      <p>For å trekke fra må vi kunne skrive negative tall. I to-komplement er −2 i fire bit lik 1110: vi inverterer 0010 til 1101, og legger til 1.</p>
       <p>a − b er det samme som a + ¬b + 1. <strong>Bnegate</strong> inverterer B, og setter <strong>CarryIn</strong> i bit 0 til 1.</p>
       <Figur tekst="Subtraksjon 7 − 2 i fire bit. B inverteres til 1101, CarryIn er 1, og resultatet er 0101.">
         <FigurBnegate a={7} b={2} />
@@ -110,7 +122,7 @@ export function Tema53() {
         <li><strong>Bærtall ut uten overflyt:</strong> 1111 + 0001 = 0000. Det er −1 + 1, og fortegnet er riktig.</li>
         <li><strong>Begge:</strong> 1000 + 1111 = 0111. Det er −8 + (−1), og både bærtall ut og overflyt er 1.</li>
       </ul>
-      <p>Prøv de samme tilfellene i simuleringen i tema 5.2, der 8-bit-verdiene viser både bærtall og overflyt.</p>
+      <p>Prøv 127 + 1, −128 + (−1) og −1 + 1 i simuleringen i tema 5.2. Der er verdiene 8 bit, og du ser bærtall og overflyt hver for seg.</p>
 
       <h3>3. Zero for beq</h3>
       <p><strong>Zero</strong> er 1 når alle resultatbitene er 0. Dette brukes av beq, som tester om a − b er 0.</p>
@@ -148,7 +160,7 @@ export function Tema54() {
       <SimAluKontroll />
 
       <h3>3. slt, Less og Set</h3>
-      <p><strong>Less</strong> er en fjerde inngang til multiplekseren i bit 0. <strong>Set</strong> er Sum-MSB fra subtraksjonen, korrigert med Overflow. Når slt kjøres, blir Set ført til Less, og rd får verdien 1 hvis a &lt; b med fortegn.</p>
+      <p><strong>Less</strong> er en fjerde inngang til multiplekseren i bit 0. <strong>Set</strong> er Sum-MSB xor Overflow. Når slt kjøres, går Set til Less i bit 0, og rd får verdien 1 hvis a &lt; b med fortegn.</p>
       <Figur tekst="slt: a − b gir Sum-MSB. Xor med Overflow gir Set, og Set går til Less i bit 0.">
         <FigurSlt />
       </Figur>
@@ -172,7 +184,18 @@ export function Tema55() {
         <span className="t4160-kt t4160-kt-slaa">Kan slå opp: SIMD</span>
       </Mal>
 
-      <h3>1. Multiplikasjon i maskinvare</h3>
+      <h3>1. Multiplikasjon for hånd</h3>
+      <p>Multiplikasjon er ganging med forskyvning og summering, slik vi gjør det på papiret. Hver 1 i multiplier gir multiplicand forskjøvet til bitens plass. Hver 0 gir ingenting.</p>
+      <p>1000 × 1101 (8 × 13):</p>
+      <ul className="t4160-merk-liste">
+        <li><strong>Bit 0 er 1:</strong> 0000 1000</li>
+        <li><strong>Bit 1 er 0:</strong> 0000 0000</li>
+        <li><strong>Bit 2 er 1:</strong> 0010 0000, altså 1000 forskjøvet to plasser</li>
+        <li><strong>Bit 3 er 1:</strong> 0100 0000, altså 1000 forskjøvet tre plasser</li>
+      </ul>
+      <p>Summen er 0000 1000 + 0010 0000 + 0100 0000 = 0110 1000, som er 104.</p>
+
+      <h3>2. Multiplikasjon i maskinvare</h3>
       <p>Multiplicand skiftes venstre, og multiplier skiftes høyre. Produktregisteret får addert multiplicand når den minste bit i multiplier er 1.</p>
       <Figur tekst="Maskinvare for multiplikasjon. Test på minste bit i multiplier avgjør om ALU-en legger til.">
         <FigurMultiplikasjonsmaskin />
@@ -184,11 +207,12 @@ export function Tema55() {
       <EksamenD25Multiplikasjon />
       <EksamenD24Multiplikasjon />
 
-      <h3>2. Divisjon i maskinvare</h3>
+      <h3>3. Divisjon</h3>
+      <p>Divisjon er gjentatt subtraksjon. For hånd: 104 : 14 gir 7 med rest 6, fordi 14 · 7 = 98 og 104 − 98 = 6. Maskinvaren gjør det samme, én kvotientbit om gangen.</p>
       <p>Divisoren skiftes høyre hvert steg, og rest sammenlignes med den. Er differansen negativ, beholdes forrige rest og kvotientbiten blir 0. Ellers blir rest differansen og kvotientbiten blir 1.</p>
       <SimDivisjon />
 
-      <h3>3. SIMD</h3>
+      <h3>4. SIMD</h3>
       <p>Mange bruksområder trenger bare 8 bit per verdi. En bred ALU kan deles i felt, og bærtallet mellom feltene stoppes. Dermed kan fire små addisjoner skje i samme instruksjon.</p>
       <SimSimd />
     </div>
@@ -212,6 +236,7 @@ export function Tema56() {
         <FigurFixedPoint />
       </Figur>
       <p><strong>Fordel:</strong> regning fungerer som med heltall. <strong>Ulempe:</strong> kommaet står fast, så vi må velge mellom stort område og fin oppløsning.</p>
+      <p>Løsningen er flyttall. Kommaet flyter, og tallet skrives som (−1)<sup>s</sup> · fraction · 2<sup>exponent</sup>, slik at samme format dekker både store og små tall. Regning med flyttall står i forelesning 6.</p>
     </div>
   );
 }
@@ -235,11 +260,11 @@ export function OversiktF5() {
         <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
         <tbody>
           <tr><td>T3.3 32-bit ALU med add, sub, AND, OR og nulldeteksjon</td><td>Tema 5.1 til 5.4</td><td>D25 3.1 og 3.2</td></tr>
-          <tr><td>T3.3 Carry og overflyt</td><td>Tema 5.2 og 5.3</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T3.3 slt, Less og Set</td><td>Tema 5.4</td><td>Ikke eget spørsmål om ALU</td></tr>
+          <tr><td>T3.3 Carry og overflyt</td><td>Tema 5.2 og 5.3</td><td>Ikke eget spørsmål i D24, D25, K25 eller K26</td></tr>
+          <tr><td>T3.3 slt, Less og Set</td><td>Tema 5.4</td><td>Ikke eget ALU-spørsmål i D24, D25, K25 eller K26</td></tr>
           <tr><td>T3.3 Multiplikasjon og divisjon i maskinvare</td><td>Tema 5.5</td><td>D25 4.1 og 4.2, D24 2.4</td></tr>
-          <tr><td>T3.3 SIMD</td><td>Tema 5.5</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T3.3 Fixed point, fordeler og ulemper</td><td>Tema 5.6</td><td>Ikke eget spørsmål</td></tr>
+          <tr><td>T3.3 SIMD</td><td>Tema 5.5</td><td>Ikke eget spørsmål om SIMD-instruksjoner i D24, D25, K25 eller K26</td></tr>
+          <tr><td>T3.3 Fixed point, fordeler og ulemper</td><td>Tema 5.6</td><td>Ikke eget spørsmål i D24, D25, K25 eller K26</td></tr>
         </tbody>
       </table>
       <p className="t4160-merk">Flyttallsregning, konvertering mellom desimaltall og flyttall, og flyttallsmultiplikasjon i maskinvare står i forelesning 6.</p>

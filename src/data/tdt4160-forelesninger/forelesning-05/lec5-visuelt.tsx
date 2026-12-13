@@ -405,16 +405,15 @@ export function FigurMultiplikasjonsmaskin() {
       <Tx x={495} y={80} anchor="middle" size={11}>skriv</Tx>
       <path d="M170 65 H220" stroke={INK} strokeWidth={1.6} fill="none" />
       <path d="M370 65 H420" stroke={INK} strokeWidth={1.6} fill="none" />
-      <path d="M495 90 V150 H295 V90" stroke={INK} strokeWidth={1.4} fill="none" />
+      <path d="M495 90 V150 H320 V90" stroke={INK} strokeWidth={1.4} fill="none" />
       <rect x={20} y={170} width={150} height={50} rx={8} fill={PANEL} stroke={INK} strokeWidth={1.4} />
       <Tx x={95} y={192} anchor="middle" bold>Multiplier</Tx>
       <Tx x={95} y={210} anchor="middle" size={11}>skift høyre</Tx>
-      <path d="M95 170 V90" stroke={INK} strokeWidth={1.2} fill="none" />
       <rect x={220} y={175} width={150} height={40} rx={20} fill={PANEL} stroke={INK} strokeWidth={1.4} />
       <Tx x={295} y={200} anchor="middle" size={12} bold>Test: LSB = 1?</Tx>
       <path d="M170 195 H220" stroke={INK} strokeWidth={1.4} fill="none" />
-      <path d="M295 175 V115" stroke={INK} strokeWidth={1.4} fill="none" />
-      <Tx x={302} y={150} size={11}>Add</Tx>
+      <path d="M270 175 V90" stroke={INK} strokeWidth={1.4} fill="none" />
+      <Tx x={276} y={150} size={11}>Add</Tx>
       <Tx x={20} y={250} size={12} fill={MUTED}>Enkel versjon: ett steg per klokkesyklus.</Tx>
     </Svg>
   );

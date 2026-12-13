@@ -11,6 +11,9 @@ export function OppsummeringF5() {
           ["Halvadder", "Summen er A XOR B, og bærtallet er A · B."],
           ["Fulladder", "Legger til også et bærtall inn. Hver bit i en 32-bit ALU er en fulladder."],
           ["Ripple carry", "Bærtallet ripler gjennom alle bitene. Kjeden gir forsinkelse."],
+          ["ALU-kontroll", "Ainvert og Bnegate velger inngangsverdiene, og Operation velger AND, OR, add eller slt. Subtract er 0110."],
+          ["Multiplikasjon", "Skift og addisjon. Den minste bit i multiplier avgjør om multiplicand legges til."],
+          ["Divisjon", "Trekk fra divisoren så lenge resten ikke blir negativ. Hvert steg gir én kvotientbit."],
           ["Bærtall ut og overflyt", "Ikke det samme. Bærtall ut kan være 1 uten overflyt, for eksempel i subtraksjon med to's komplement."],
           ["Zero", "Utgang som er 1 når resultatet er 0. Brukes av beq."],
           ["slt", "Sett registeret til 1 hvis a < b, og til 0 ellers. Sammenligningen gjøres med fortegn."],
@@ -22,6 +25,7 @@ export function OppsummeringF5() {
       <OppsummeringFormler
         linjer={[
           <>a − b = a + ¬b + 1. Inverter alle bit i b, og legg til 1 med bærtallet inn.</>,
+          <>Utbytte = kvotient · divisor + rest.</>,
           <>Overflyt i to's komplement: to positive tall gir negativt svar, eller to negative gir positivt.</>,
         ]}
       />
