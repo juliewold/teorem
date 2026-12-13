@@ -108,9 +108,10 @@ test("F1 visuell: den pedagogiske standarden beskriver oppgavekortet, ikke åpen
   assert.ok(doc.includes("Regelen om at eksamensløsninger skal være åpne som standard er erstattet"), "den gamle regelen er ikke markert som erstattet");
 });
 
-test("F2 T1.3: dynamisk effekt er P ∝ ½·C·V²·f, slik lysark 17 viser", async () => {
+test("F2 T1.3: dynamisk effekt er Effekt ∝ ½·C·V²·f, slik lysark 17 viser", async () => {
   const kilde = await les("forelesning-02/lec2.tsx");
-  assert.ok(kilde.includes("P ∝ ½ · C · V² · f"), "mangler effektformelen");
+  assert.ok(kilde.includes("Effekt ∝ ½ · C · V² · f"), "mangler effektformelen");
+  assert.ok(kilde.includes("Eksempel fra læreboken"), "mangler regneeksempelet fra læreboken");
   assert.ok(kilde.includes("dobbel spenning gir fire ganger så mye effekt"), "mangler konsekvensen av V²");
 });
 

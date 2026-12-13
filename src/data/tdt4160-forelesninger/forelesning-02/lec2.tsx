@@ -321,13 +321,15 @@ export function Tema13() {
 
       <section>
         <h3>Energi og effekt</h3>
-        <p><strong>Energi</strong> er effekt ganger tid. 1 J = 1 W · s.</p>
+        <p><strong>Energi</strong> er effekt ganger tid. 1 J = 1 W · s. Energieffektivitet er hvor mye arbeid en maskin gjør per energienhet.</p>
         <Figur tekst="Begge maskinene bruker 12 J. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
           <FigurEnergi />
         </Figur>
-        <p>Dynamisk effekt, altså effekten som går med når transistorene skifter, er proporsjonal med kapasitiv last C, kvadratet av spenningen V og klokkefrekvensen f.</p>
-        <p className="t4160-formel"><strong>P ∝ ½ · C · V² · f</strong></p>
-        <p>Dobbel klokkefrekvens gir dobbel effekt, og dobbel spenning gir fire ganger så mye effekt. Derfor er lavere spenning det viktigste grepet for å spare energi.</p>
+        <p>Dynamisk effekt, altså effekten som går med når transistorene skifter, er proporsjonal med C (kapasitiv last i farad), V² (spenningen i volt, kvadrert) og f (klokkefrekvensen i hertz).</p>
+        <p className="t4160-formel"><strong>Effekt ∝ ½ · C · V² · f</strong></p>
+        <p>∝ betyr «er proporsjonal med». ½ er en fast konstant. Dobbel klokkefrekvens gir dobbel effekt, og dobbel spenning gir fire ganger så mye effekt.</p>
+        <p><strong>Eksempel fra læreboken:</strong> C, V og f er alle 15 % lavere. Effektforholdet blir 0,85 · 0,85² · 0,85 = 0,85⁴ ≈ 0,52, altså omtrent halvparten av effekten.</p>
+        <p>Lavere spenning gir mest, men det er vanskelig å gå lenger ned, fordi transistorene da begynner å lekke strøm.</p>
         <p className="t4160-merk">Testprogramsamlinger: den viktigste ytelsesmålingen er kjøretiden til ekte programmer, og en testprogramsamling er en representativ samling slike programmer.</p>
       </section>
 
@@ -354,11 +356,11 @@ export function Tema13() {
         <Oppgavekort
           kilde="K26 oppgave 5.5: forslag til optimalisering"
           tittel="Optimalisering av samlebåndsprogram"
-          oppgave={<p>Foreslå én optimalisering som reduserer kjøretiden. Begrunn den, og estimer den prosentvise ytelsesforbedringen. Oppgaven viser samlebåndsprogrammet fra oppgave 5.3 og 5.4, med 35 klokkesykler.</p>}
+          oppgave={<p>Foreslå én optimalisering som reduserer kjøretiden. Begrunn den, og estimer den prosentvise ytelsesforbedringen. Oppgaven bruker samlebåndsprogrammet fra oppgave 5.1–5.4. Programmet tar 35 klokkesykler (oppgave 5.3).</p>}
           kunne={["Redusert kjøretid og økt ytelse er ikke det samme", "Forbedring = u / n − 1"]}
           losning={
             <EksamenSteg>
-              <li><strong>Optimalisering:</strong> bytt rekkefølgen på de to add-instruksjonene i løkka, slik at lesebruken av x7 ikke gir stans. Det sparer 1 sykel i hver av de 4 iterasjonene, altså 4 sykler totalt.</li>
+              <li><strong>Optimalisering:</strong> bytt rekkefølgen på de to add-instruksjonene i løkka, slik at vi unngår «load-use»-faren: en instruksjon må ikke bruke verdien fra lw rett etter at den er lastet. Det sparer 1 sykel i hver av de 4 iterasjonene, altså 4 sykler totalt.</li>
               <li><strong>Ny kjøretid:</strong> 35 − 4 = 31 sykler. Forbedring: 35 / 31 − 1 = <strong>12,9 %</strong>.</li>
               <li><strong>To uavhengige optimaliseringer:</strong> 4 sykler fra omorganiseringen og 3 sykler fra en komparator i ID gir 35 − 4 − 3 = 28 sykler. Forbedring: 35 / 28 − 1 = <strong>25,0 %</strong>.</li>
             </EksamenSteg>
@@ -366,7 +368,7 @@ export function Tema13() {
           svar={
             <>
               <p>Foreslå å bytte rekkefølgen på add-instruksjonene. Det sparer 4 sykler, og ytelsen øker med 12,9 %.</p>
-              <p>Sensorene påpeker at det er <strong>ikke det samme</strong> å redusere kjøretiden og å øke ytelsen.</p>
+              <p>Faglæreren påpeker at det er <strong>ikke det samme</strong> å redusere kjøretiden og å øke ytelsen.</p>
             </>
           }
         />
@@ -413,7 +415,7 @@ export function Tema14() {
           <li><KunnskapsTag type="grunn" /> Hvorfor nesten alle datamaskiner i dag har flere prosessorkjerner.</li>
           <li><KunnskapsTag type="maa" /> Amdahls lov, og bruk av den til å regne ut speedup.</li>
         </ul>
-        <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 1.8 og 1.11. Eksamensoppgaver som bruker hurtigbuffer, for eksempel D24 oppgave 5.4, løses i forelesningen om hurtigbuffer.</p>
+        <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 1.8 og 1.11. D24 oppgave 5.4 bruker Amdahls lov, men krever i tillegg hurtigbufferlatens fra forelesningen om hurtigbuffer.</p>
       </section>
 
       <section>
@@ -703,7 +705,7 @@ export function Tema22() {
 
       <section>
         <h3>Skift</h3>
-        <p>Venstreskift med én plass er det samme som å gange med 2. Logisk skift setter nye bit til 0. Aritmetisk skift kopierer fortegnsbiten.</p>
+        <p>Venstreskift med én plass er det samme som å gange med 2. Ved høyreskift setter logisk skift nye bit til 0. Aritmetisk skift kopierer fortegnsbiten.</p>
         <Figur tekst="1111 0000 er −16 med fortegn. Logisk skift gir 0011 1100, og aritmetisk gir 1111 1100.">
           <FigurSkift />
         </Figur>
@@ -715,14 +717,13 @@ export function Tema22() {
           kilde="K26 oppgave 1.2 og 1.3: 0xFF6A0293"
           tittel="Instruksjonen 0xFF6A0293"
           oppgave={<p>Instruksjonen 0xFF6A0293 er gitt i hex. Angi feltene i binær, og skriv instruksjonen i assembly. Felt som ikke brukes, skrives «IB».</p>}
-          kunne={["Gjøre om hvert heksasiffer til fire bit", "Lese feltene fra bit 31 til 0", "Felt som ikke brukes (rs2 og func7 her), skrives «IB»"]}
+          kunne={["Gjøre om hvert heksasiffer til fire bit", "Lese feltene fra bit 31 til 0", "Felt som ikke brukes (rs2 her), skrives «IB»"]}
           losning={
             <EksamenSteg>
               <li><strong>Binært:</strong> 1111 1111 0110 1010 0000 0010 1001 0011.</li>
               <li><strong>Opcode</strong> er bit 6–0: 0010011. Det er I-type aritmetikk. <strong>Funct3</strong> er bit 14–12: 000, og det er addi.</li>
               <li><strong>rd</strong> er bit 11–7: 00101 = x5. <strong>rs1</strong> er bit 19–15: 10100 = x20. <strong>rs2</strong> er ikke brukt, og skrives «IB».</li>
               <li><strong>Immediate</strong> er bit 31–20: 1111 1111 0110, som er −10.</li>
-              <li><strong>func7</strong> finnes ikke i I-format, så det skrives «IB». rs2 er også «IB».</li>
             </EksamenSteg>
           }
           svar={<p>Instruksjonen er <code>addi x5, x20, -10</code>.</p>}
@@ -815,10 +816,10 @@ export function OversiktF2() {
 
       <h3>Eksamensoppgaver i denne forelesningen</h3>
       <ul>
-        <li><strong>T1.3:</strong> K26 oppgave 5.5.</li>
+        <li><strong>T1.3:</strong> K26 oppgave 5.5. D24 oppgave 5.4 hører også til T1.3, og bruker Amdahls lov.</li>
         <li><strong>T2.1:</strong> D24 oppgave 1.3.</li>
         <li><strong>T2.2:</strong> K26 oppgave 1.2, D25 oppgave 1.2 og 1.3.</li>
-        <li><strong>T1.4:</strong> ingen egne eksamensoppgaver. Amdahls lov med hurtigbuffer er i forelesningen om hurtigbuffer.</li>
+        <li><strong>T1.4:</strong> ingen spesielt relevante eksamensoppgaver.</li>
       </ul>
 
       <Boks tittel="Avvik i eksamenstabellen: sub" variant="ikke-pensum">
@@ -835,7 +836,7 @@ export function OversiktF2() {
       </Boks>
 
       <h3>Pensum</h3>
-      <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>, 2. utgave, kapittel 1.1–1.13 og 2.1–2.12. Læringsutbyttedokumentet viser at T1.3 dekkes av kapittel 1.6–1.9, T1.4 av kapittel 1.8 og 1.11, og T2.1 av kapittel 2.1–2.7.</p>
+      <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Læringsutbyttet gir disse kapitlene: T1.3 kapittel 1.6–1.9, T1.4 kapittel 1.8 og 1.11, og T2.1 kapittel 2.1–2.7. Tema 2.2 har kapittel 2.4 og 2.6 i lysarkene.</p>
 
       <h3>Referansekortet</h3>
       <p>Referansekortet har registernavnene, pseudoinstruksjonene, instruksjonslisten med format, og bitposisjonene for hvert format. Det har ikke opcode-, funct3- eller funct7-verdier. De står i oppgaven.</p>
@@ -843,9 +844,9 @@ export function OversiktF2() {
 
       <h3>Øvinger</h3>
       <ul>
-        <li><strong>Teoretisk øving 1</strong> har åtte oppgavetyper, blant annet om ytelse, CPI, speedup og vektet CPI.</li>
+        <li><strong>Teoretisk øving 1</strong> har åtte oppgaver, blant annet om hvor mye raskere en maskin er, CPI og speedup.</li>
         <li><strong>Praktiske øvinger 2.10 og 2.11</strong> dekker T2.2.</li>
-        <li><strong>Øvingsforelesning 1 og 2</strong> beskriver øvingssystemet og instruksjonstypene.</li>
+        <li><strong>Øvingsforelesning 1</strong> går gjennom øvingssystemet, og <strong>øvingsforelesning 2</strong> gjennom instruksjonstypene i RISC-V.</li>
       </ul>
     </div>
   );
