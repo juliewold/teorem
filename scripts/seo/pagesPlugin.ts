@@ -27,7 +27,7 @@ function publicContent(page: PublicPage, pages: PublicPage[]) {
     : "";
   return `<main>
       <h1>${escapeHtml(page.heading)}</h1>
-      <p>${escapeHtml(page.subject?.description ?? page.description)}</p>
+      <p>${escapeHtml(page.introduction)}</p>
       ${links}
       <nav aria-label="Teorem"><a href="/">Teorem</a> · <a href="/fag/">Utforsk fag</a></nav>
     </main>`;

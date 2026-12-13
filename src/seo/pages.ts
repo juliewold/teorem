@@ -11,6 +11,7 @@ export interface PublicPage {
   path: string;
   title: string;
   heading: string;
+  introduction: string;
   description: string;
   subject?: Subject;
 }
@@ -19,21 +20,24 @@ export function publicPages(publishedIds: readonly string[]): PublicPage[] {
   return [
     {
       path: "/",
-      title: "Teorem – læringsplattform for NTNU-studenter",
+      title: "Teorem – studiemateriale og eksamensøving for NTNU-fag",
       heading: "Komplisert pensum. Enkelt forklart.",
-      description: homeDescription,
+      introduction: homeDescription,
+      description: "Forbered deg til eksamen i NTNU-fag med Teorem. Utforsk algoritmer med simuleringer, løs oppgaver i diskret matematikk eller repeter statistikk med flashcards.",
     },
     {
       path: "/fag/",
-      title: "NTNU-fag og studiemateriale | Teorem",
+      title: "Fagkatalog – finn ditt NTNU-fag | Teorem",
       heading: "Fag",
-      description: catalogDescription,
+      introduction: catalogDescription,
+      description: "Søk etter fagkode eller fagnavn i Teorems katalog for NTNU-studenter. Finn fagsiden din og se hvilket studiemateriale som er tilgjengelig til eksamen.",
     },
     ...subjects.filter(subject => publishedIds.includes(subject.id)).map(subject => ({
       path: `/fag/${subject.id}/`,
-      title: `${subject.code} – ${subject.name} | Teorem`,
+      title: `${subject.seoTitle} | Teorem`,
       heading: `${subject.code} – ${subject.name}`,
-      description: `${subject.code} ved NTNU. ${subject.description}`,
+      introduction: subject.description,
+      description: subject.seoDescription,
       subject,
     })),
   ];

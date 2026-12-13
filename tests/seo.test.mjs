@@ -5,8 +5,25 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { build } from "vite";
 import { publishedSubjects, staticSeo } from "../scripts/seo/pagesPlugin.ts";
+import { subjects } from "../src/data/subjects.ts";
 import { publicPages } from "../src/seo/pages.ts";
 import { appHref, appLocation } from "../src/seo/routing.ts";
+
+test("each catalog entry has distinct search metadata and retains its visible introduction", () => {
+  const pages = publicPages(subjects.map(subject => subject.id));
+  assert.equal(pages.length, subjects.length + 2);
+  for (const field of ["title", "description"]) {
+    assert.equal(new Set(pages.map(page => page[field])).size, pages.length);
+  }
+  for (const subject of subjects) {
+    const page = pages.find(item => item.path === `/fag/${subject.id}/`);
+    assert.ok(page.title.includes(subject.code));
+    assert.equal(page.heading, `${subject.code} – ${subject.name}`);
+    assert.equal(page.introduction, subject.description);
+    assert.equal(page.description, subject.seoDescription);
+    assert.notEqual(page.description, page.introduction);
+  }
+});
 
 test("clean URLs coexist with old catalog, protected and password-recovery links", () => {
   const pages = publicPages(["tdt4120"]);
