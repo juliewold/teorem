@@ -57,7 +57,7 @@ export function KodingsSteg() {
   const stegListe: { tittel: string; innhold: ReactNode }[] = [];
   if (k) {
     const kk = k;
-    stegListe.push({ tittel: `Formatet er ${kk.format}-format`, innhold: <BitRad felt={kk.felt} liten /> });
+    stegListe.push({ tittel: `Formatet er ${kk.format}-format`, innhold: <><BitRad felt={kk.felt} liten /><p className="t4160-merk">Formatet ligger i opcode, de sju nederste bitene. Resten av ordet har plass til feltene for dette formatet.</p></> });
     stegListe.push({
       tittel: "Opcode og funct: hentes fra oppgavetabellen",
       innhold: (
@@ -67,6 +67,7 @@ export function KodingsSteg() {
               <Chip tekst={f.navn} rolle={f.navn} /> = <code>{f.verdi}</code>
             </div>
           ))}
+          <p className="t4160-merk">Verdiene står i oppgavetabellen for instruksjonen. Opcode og funct3 (og funct7 for R-format) skiller instruksjonene fra hverandre.</p>
         </div>
       ),
     });
@@ -83,6 +84,7 @@ export function KodingsSteg() {
               </div>
             );
           })}
+          <p className="t4160-merk">Fem bit gir 2⁵ = 32 registre, fra x0 til x31. Registernummeret skrives som binært tall.</p>
         </div>
       ),
     });
@@ -94,12 +96,13 @@ export function KodingsSteg() {
         innhold: (
           <div className="t4160-kodeblokk">
             <div className="t4160-kodelinje-rad"><Chip tekst={`imm = ${kk.instruksjon.imm}`} rolle="imm" /> → {forklaring} → <code>{bin}</code></div>
+            <p className="t4160-merk">Positivt tall: vanlig binær, med nuller foran. Negativt tall: 2’s komplement, der bitverdien er 2<sup>bredde</sup> + tallet, med bredden formatet har.</p>
           </div>
         ),
       });
     }
-    stegListe.push({ tittel: "Sett bitene inn i feltene, fra bit 31 til bit 0", innhold: <BitRad felt={kk.felt} /> });
-    stegListe.push({ tittel: "Gjør om til heksadesimal, fire bit om gangen", innhold: <HexGruppe bin={kk.bin} /> });
+    stegListe.push({ tittel: "Sett bitene inn i feltene, fra bit 31 til bit 0", innhold: <><BitRad felt={kk.felt} /><p className="t4160-merk">Hvert felt ligger på fast plass i ordet. Maskinen leser dem fra bit 31 ned til bit 0.</p></> });
+    stegListe.push({ tittel: "Gjør om til heksadesimal, fire bit om gangen", innhold: <><HexGruppe bin={kk.bin} /><p className="t4160-merk">Fire bit gir ett heksasiffer fra 0 til F. Ordet på 32 bit blir dermed åtte heksasiffer.</p></> });
   }
   const siste = stegListe.length;
   return (
@@ -180,8 +183,8 @@ export function DekodingsSteg() {
   if (d) {
     const dd = d;
     stegListe.push({ tittel: "Gjør om til binær: 32 bit, fra bit 31 til bit 0", innhold: <><BitRad felt={felt} liten /><code className="t4160-binaer">{bits.replace(/(.{4})(?=.)/g, "$1 ")}</code></> });
-    stegListe.push({ tittel: "Opcode (bit 6–0) forteller formatet", innhold: <p><Chip tekst={`opcode ${verdiAv("opcode")}`} rolle="opcode" /> → {dd.format}-format</p> });
-    stegListe.push({ tittel: "funct3 (og funct7 for R-format) forteller hvilken instruksjon", innhold: <p><Chip tekst={`funct3 ${verdiAv("funct3")}`} rolle="funct3" />{dd.format === "R" && <> og <Chip tekst={`funct7 ${verdiAv("funct7")}`} rolle="funct7" /></>} → <strong>{dd.mnemonic}</strong></p> });
+    stegListe.push({ tittel: "Opcode (bit 6–0) forteller formatet", innhold: <p><Chip tekst={`opcode ${verdiAv("opcode")}`} rolle="opcode" /> → {dd.format}-format. Opcode står i de sju nederste bitene, og de bestemmer hvilke felt som finnes.</p> });
+    stegListe.push({ tittel: "funct3 (og funct7 for R-format) forteller hvilken instruksjon", innhold: <><p><Chip tekst={`funct3 ${verdiAv("funct3")}`} rolle="funct3" />{dd.format === "R" && <> og <Chip tekst={`funct7 ${verdiAv("funct7")}`} rolle="funct7" /></>} → <strong>{dd.mnemonic}</strong></p><p className="t4160-merk">Flere instruksjoner kan dele opcode. Da er det funct3 og funct7 som skiller dem.</p></> });
     stegListe.push({
       tittel: "Registrene: bitene gjøres om til tall",
       innhold: (
@@ -192,7 +195,7 @@ export function DekodingsSteg() {
             const s = binaerSum(b);
             return (
               <div key={r} className="t4160-kodelinje-rad">
-                <Chip tekst={r} rolle={r} /> <code>{b}</code> = {s.sum} = <strong>x{n}</strong>
+                <Chip tekst={r} rolle={r} /> <code>{b}</code> = {s.sum} = {s.verdi} → <strong>x{n}</strong>
               </div>
             );
           })}
@@ -215,7 +218,7 @@ export function DekodingsSteg() {
         ),
       });
     }
-    stegListe.push({ tittel: "Assembly", innhold: <p className="t4160-sim-linje"><KodeLinje linje={dd.asm} /></p> });
+    stegListe.push({ tittel: "Assembly", innhold: <><p className="t4160-sim-linje"><KodeLinje linje={dd.asm} /></p><p className="t4160-merk">Assembly setter sammen instruksjonsnavnet, registrene og konstanten fra feltene over.</p></> });
   }
   const siste = stegListe.length;
   return (

@@ -145,7 +145,7 @@ export function KodingLab() {
   const erDekode = modus === "dekode";
   const tittel = erDekode ? DEKOD_STEG[steg] : "Assembly til maskinkode";
   const tekst = !erDekode
-    ? e.beskrivelse
+    ? `${e.beskrivelse} Feltene i bitene: ${k.felt.map(f => `${f.navn} ${f.verdi}`).join(" · ")}.`
     : [
         "Maskinkoden er ett 32-bit ord. Les det i fire bit om gangen.",
         `Opcode ${opVerdi} (bit 6–0) gir ${d.format}-format.`,
@@ -170,8 +170,8 @@ export function KodingLab() {
 
   return (
     <section className="t4160-lab is-lett" aria-label="Instruksjonskoding">
-      <div className="t4160-lab-velger">
       <SimIntro eksempel={"Hvordan en instruksjon blir til bitfelt og en heksadesimal verdi."} gitt={"Eksempelinstruksjonen valgt i listen. Egne eksempler, ikke eksamensoppgave."} finn={"Feltene, bitene og den heksadesimale verdien."} />
+      <div className="t4160-lab-velger">
         <div className="t4160-seg" role="group" aria-label="Retning">
           <button type="button" aria-pressed={modus === "kode"} className={modus === "kode" ? "is-valgt" : undefined} onClick={() => velgModus("kode")}>Assembly → maskinkode</button>
           <button type="button" aria-pressed={modus === "dekode"} className={modus === "dekode" ? "is-valgt" : undefined} onClick={() => velgModus("dekode")}>Maskinkode → assembly</button>

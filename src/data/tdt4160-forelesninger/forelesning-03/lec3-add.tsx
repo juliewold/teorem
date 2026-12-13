@@ -48,6 +48,12 @@ export function AddLab() {
   const [verdiNr, setVerdiNr] = useState(0);
   const { t1, t2 } = VERDIER[verdiNr];
   const sum = t1 + t2;
+  const tekstSteg = [
+    TEKST[0],
+    `Verdiene i t1 og t2 leses. t1 = ${t1} og t2 = ${t2}. Registrene endres ikke.`,
+    `Maskinen regner ut ${t1} + ${t2} = ${sum}.`,
+    `Summen ${sum} skrives til t3. t1 og t2 er uendret.`,
+  ];
 
   // Verdiene i kildene vises fra start. Pilene og operasjonen kommer i de neste stegene.
   const kilder = true;
@@ -57,12 +63,12 @@ export function AddLab() {
 
   return (
     <section className="t4160-lab is-lett" aria-label="Hva gjør instruksjonen add">
-      <div className="t4160-lab-steg">
       <SimIntro eksempel={"add t3, t1, t2: legg sammen to registre og skriv summen til et tredje."} gitt={"Verdiene i t1 og t2, valgt i simuleringen. Egne eksempler, ikke eksamensoppgave."} finn={"Summen i t3, og at t1 og t2 er uendret."} />
+      <div className="t4160-lab-steg">
         <span className="t4160-lab-teller">Steg {steg + 1} av 4</span>
         <h4 className="t4160-lab-tittel">{STEG[steg]}</h4>
       </div>
-      <p className="t4160-lab-tekst">{TEKST[steg]}</p>
+      <p className="t4160-lab-tekst">{tekstSteg[steg]}</p>
 
       <div className="t4160-lab-figur">
         <svg viewBox="0 0 770 220" className="t4160-add-fig" role="img" aria-label={`Figur: ${LINJE}. t1 = ${t1}, t2 = ${t2}, t3 = ${resultat ? sum : "ukjent"}`}>
