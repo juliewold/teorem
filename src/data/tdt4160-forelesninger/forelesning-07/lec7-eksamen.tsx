@@ -32,7 +32,7 @@ function Eksamen({ kilde, tittel, oppgave, gitt = [], kunne = [], ikkeNodvendig 
       kunne={kunne}
       oppgave={<>
         {oppgave}
-        {finne && <p className="t4160-merk"><strong>Finn:</strong> {finne}</p>}
+        {finne && <div className="t4160-merk"><strong>Finn:</strong> {finne}</div>}
         {gitt.length > 0 && <p className="t4160-merk">Gitt: {gitt.join(" · ")}.</p>}
         {ikkeNodvendig.length > 0 && <p className="t4160-merk">Ikke nødvendig: {ikkeNodvendig.join(" · ")}.</p>}
         {referanse.length > 0 && <p className="t4160-merk">Slå opp: {referanse.map(r => `${r.hva} (${r.sted})`).join(" · ")}.</p>}
@@ -42,7 +42,7 @@ function Eksamen({ kilde, tittel, oppgave, gitt = [], kunne = [], ikkeNodvendig 
     />
   );
 }
-// Alle tall er kontrollert mot eksamensfasiten (D25, K22, 23D og K24) og mot utregningen i lec7-logikk.ts.
+// Alle tall er kontrollert mot eksamensfasiten (D25, K22, 23D, K24 og K25) og mot utregningen i lec7-logikk.ts.
 
 // Verdiene til signalene i et register, som brikker med samme farge som i kontrollordet.
 function Signalrad({ verdier }: { verdier: Partial<Record<Signal, string | number>> }) {
@@ -128,7 +128,7 @@ export function EksamenD25Kontroll() {
       }
       gitt={["figuren av klokkesyklusen, med I1 i WB, I2 i MEM, I3 i EX og I4 i ID", "kontrollsignalene i de tre samlebåndsregistrene"]}
       kunne={["hvilke signaler som brukes i hvilket steg", "at kontrollordet følger instruksjonen gjennom samlebåndsregistrene"]}
-      merk={<p>Faglærers anmerkning i fasiten: en feil klokkesyklus gir fare for å miste poeng, men oppgaven kan forstås som alle sykler. Vi bruker bare den viste syklusen, som fasiten gjør.</p>}
+      merk={<p>Faglærers anmerkning i fasiten: bommer du på klokkesyklusen, men tenker riktig, kan du få inntil 3 poeng, forutsatt at 6.2 viser forståelsen. Fasiten vurderer bare den viste syklusen, og det gjør vi også.</p>}
       finne={<p>Verdien til hvert signal i de tre samlebåndsregistrene i denne klokkesyklusen.</p>}
       losning={
         <LosningSteg>
@@ -218,6 +218,41 @@ export function EksamenK22Klokke() {
   );
 }
 
+// ---- K25 3.1: antall klokkesykler ----
+
+export function EksamenK25Sykler() {
+  return (
+    <Eksamen
+      kilde="Kontinuasjonseksamen 2025, oppgave 3.1 · Kjøretid"
+      tittel="Antall klokkesykler for fem instruksjoner"
+      oppgave={
+        <>
+          <p>Programmet under kjører på 5-stegs samlebåndsprosessoren: <code>addi x1, x0, 10</code> · <code>addi x2, x0, 11</code> · <code>addi x3, x0, 12</code> · <code>add x3, x1, x1</code> · <code>add x5, x2, x3</code>.</p>
+          <p>Hvor mange klokkesykler tar det å kjøre programmet? Begrunn svaret. Oppgaven gir 2 poeng.</p>
+        </>
+      }
+      gitt={["programmet med fem instruksjoner", "5-stegs samlebåndsprosessor"]}
+      kunne={["at n instruksjoner uten stans bruker n + 4 sykler", "at den første instruksjonen er ferdig i sykel 5"]}
+      finne={<p>Antall klokkesykler fra den første instruksjonen starter til den siste er ferdig.</p>}
+      losning={
+        <LosningSteg>
+          <LosningSteglinje tittel="Tell instruksjonene" hvorfor="Hver instruksjon går gjennom de fem stegene, og de starter en sykel etter hverandre.">
+            <p>n = 5 instruksjoner.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Den første er ferdig i sykel 5" hvorfor="Den første instruksjonen trenger fem sykler, én for hvert steg: IF, ID, EX, MEM og WB.">
+            <p>I1 er i WB i sykel <Tall rolle="tilstand">5</Tall>.</p>
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Én ferdig per sykel" hvorfor="Når samlebåndet er i gang, blir én instruksjon ferdig i hver sykel. De fire siste instruksjonene legger til én sykel hver.">
+            <p>5 + (5 − 1) = <Tall rolle="tilstand">9</Tall> sykler, altså n + 4 = 5 + 4 = 9.</p>
+          </LosningSteglinje>
+        </LosningSteg>
+      }
+      svar={<p>Programmet tar <strong>9 klokkesykler</strong>.</p>}
+      merk={<p>Fasiten teller 9 og ser bort fra farer. Avhengigheten fra I4 til I5 gjelder x3 og har avstand 1, så den blir en datafare i denne designen. F8 viser hvordan den løses.</p>}
+    />
+  );
+}
+
 // ---- 23D 4a: avhengigheter ----
 
 export function EksamenD23Avhengigheter() {
@@ -248,7 +283,7 @@ export function EksamenD23Avhengigheter() {
           <LosningSteglinje tittel="Par skriver og leser" hvorfor="Et par gir en avhengighet bare når leseren bruker registeret som skriveren har endret.">
             <p>2 og 1 gjelder a4. 3 og 1 gjelder a4. 4 og 3 gjelder t1.</p>
           </LosningSteglinje>
-          <LosningSteglinje tittel="Tegn samlebåndsdiagrammet" hvorfor="Diagrammet viser når verdien er klar. Avhengigheten blir en fare når leseren er i ID før skriveren er i WB. Den stiplede rammen viser disse stegene.">
+          <LosningSteglinje tittel="Tegn samlebåndsdiagrammet" hvorfor="Diagrammet viser når verdien er klar. Avhengigheten blir en fare når leseren er i ID før skriveren har skrevet verdien i WB. Den stiplede rammen viser disse stegene.">
             <SamlebandsDiagram program={PROGRAM.d23} fare={farerFra(PROGRAM.d23)} />
           </LosningSteglinje>
           <LosningSteglinje tittel="Sjekk det som ikke gir avhengighet" hvorfor="t0 skrives ikke av noen instruksjon i sekvensen, så lesingen av t0 er ikke en avhengighet. Det er den samme verdien hele veien.">
@@ -296,7 +331,7 @@ export function EksamenK24Avhengigheter() {
       svar={
         <>
           <p>I2 er avhengig av I1. I4 er avhengig av I3. I5 er avhengig av I2 og I4 (og dermed implisitt av I1 og I3).</p>
-          <p className="t4160-merk">En avhengighet er en egenskap ved programmet. En fare er en avhengighet som gir feil på en bestemt samlebåndsprosessor. Den avhengigheten fra I2 til I5 har avstand 3, og gir ingen fare i denne designen.</p>
+          <p className="t4160-merk">En avhengighet er en egenskap ved programmet. En fare er en avhengighet som gir feil på en bestemt samlebåndsprosessor. I1 til I2, I3 til I4 og I4 til I5 har avstand 1, og er farer i denne designen. Avhengigheten fra I2 til I5 har avstand 3, og gir ingen fare.</p>
         </>
       }
     />
