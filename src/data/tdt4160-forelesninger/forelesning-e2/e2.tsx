@@ -380,11 +380,13 @@ export function TemaMinne() {
       <section>
         <h3>Enkel forklaring</h3>
         <p>
-          Kombinatorisk logikk har ingen minne. Utgangen er bare en funksjon av inngangene nå. Sekvensiell logikk har minne. Utgangen avhenger også av
-          verdien den hadde før, og den verdien lagres i kretsen.
+          Hvorfor trenger vi å lagre verdier? En datamaskin må huske ting mellom klokkesykler, for eksempel adressen til neste instruksjon (PC) og
+          verdiene i registrene. En kombinatorisk krets har ingen minne: utgangen er bare en funksjon av inngangene nå, og den glemmer alt når
+          inngangene endrer seg.
         </p>
         <p>
-          Minnet bygges ved å sende utgangen tilbake til inngangen. Figuren under viser SR-låsen.
+          Sekvensiell logikk har minne. Utgangen avhenger også av verdien den hadde før, og den verdien lagres i kretsen. Minnet bygges ved å sende
+          utgangen tilbake til inngangen. Figuren under viser SR-låsen.
         </p>
       </section>
 
@@ -393,20 +395,44 @@ export function TemaMinne() {
         <Figur tekst="Figur: Samme innganger gir ulik utgang i en AND-port og i en lås. Porten har ingen minne, og låsen husker.">
           <FigurKombinatorisk />
         </Figur>
-        <p>Trykk på S og R. Legg merke til at Q holder verdien når begge er 0, men ikke når begge er 1.</p>
+        <p>Slik endrer verdiene seg over tid. Q endrer seg bare når S eller R settes til 1, og holder verdien ellers.</p>
+        <table className="t4160-tabell">
+          <thead><tr><th>Steg</th><th>S</th><th>R</th><th>Q</th><th>Q̄</th><th>Hva skjer</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>Start. Låsen holder 0.</td></tr>
+            <tr><td>2</td><td>1</td><td>0</td><td>1</td><td>0</td><td>S = 1 setter Q.</td></tr>
+            <tr><td>3</td><td>0</td><td>0</td><td>1</td><td>0</td><td>S går tilbake til 0. Q holder 1.</td></tr>
+            <tr><td>4</td><td>0</td><td>1</td><td>0</td><td>1</td><td>R = 1 nullstiller Q.</td></tr>
+            <tr><td>5</td><td>0</td><td>0</td><td>0</td><td>1</td><td>R går tilbake til 0. Q holder 0.</td></tr>
+          </tbody>
+        </table>
+        <p>Trykk på S og R. Legg merke til at Q holder verdien når begge er 0, men at S = R = 1 gir en udefinert tilstand.</p>
         <SrKalkulator />
       </section>
 
       <section>
         <h3>Klokke og lås mot vippe</h3>
         <p>
-          Klokkesignalet deler tiden i like perioder. Flankene er overgangene: stigende fra 0 til 1, og synkende fra 1 til 0. En lås følger D så
-          lenge klokken er høy. En vippe tar opp D bare på flanken.
+          Klokkesignalet deler tiden i like perioder. Flankene er overgangene: stigende fra 0 til 1, og synkende fra 1 til 0.
+        </p>
+        <p>
+          <strong>Nivåstyring:</strong> en lås reagerer så lenge C er 1. <strong>Flankestyring:</strong> en vippe reagerer bare i det øyeblikket C
+          går fra 0 til 1.
         </p>
         <KlokkeKalkulator />
         <Figur tekst="Figur: D-lås og D-vippe med samme D og samme klokke. Låsen endrer Q når C er 1, og vippen endrer Q bare på den stigende flanken.">
           <FigurLasVsVippe />
         </Figur>
+        <table className="t4160-tabell">
+          <thead><tr><th>Steg</th><th>C</th><th>D</th><th>Q i D-lås</th><th>Q i D-vippe</th><th>Hva skjer</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>Begge holder 0.</td></tr>
+            <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>C er 0, så låsen er låst. Ingen flanke.</td></tr>
+            <tr><td>3</td><td>1</td><td>1</td><td>1</td><td>1</td><td>C går opp: stigende flanke. Låsen følger D, og vippen tar opp D = 1.</td></tr>
+            <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>1</td><td>Låsen følger D mens C er 1. Vippen venter på neste flanke.</td></tr>
+            <tr><td>5</td><td>0</td><td>0</td><td>0</td><td>1</td><td>C går ned. Låsen holder 0, og vippen holder 1.</td></tr>
+          </tbody>
+        </table>
         <DLasKalkulator />
       </section>
 
@@ -545,7 +571,7 @@ export function TemaVipper() {
           <div className="t4160-utvid-innhold">
             <p>
               D må være stabilt en kort stund før flanken (setup-tid) og en kort stund etter (hold-tid). Lærebokens kapittel A.11 går gjennom
-              klokkeskjevhet, der klokkeflanken kommer til to vipper til ulik tid, og metastabilitet, der et asynkront signal samples midt i en overgang.
+              klokkeskjevhet, der klokkeflanken kommer til to vipper til ulik tid. Metastabilitet, der et asynkront signal samples midt i en overgang, står i A.8.
             </p>
           </div>
         </details>
@@ -614,7 +640,7 @@ export function TemaRegistre() {
           <p>Ingenting. Muxen velger den gamle verdien, så registeret beholder den.</p>
         </Svar>
         <Svar sporsmal="Hvor mange porter trengs for å velge ett av 4 registre for skriving?">
-          <p>En dekoder med 2 innganger og 4 utganger. Hver utgang er én AND-port med Write og adressen.</p>
+          <p>En dekoder med 2 adressebit og 4 utganger. Hver utgang går til én AND-port sammen med Write, så bare ett register får skrivesignal.</p>
         </Svar>
       </section>
 
@@ -667,7 +693,7 @@ export function TemaTilstand() {
       <section>
         <h3>Eksamensoppgaver og løsningsmetode</h3>
         <EksamenBoks
-          kilde="August 2021, oppgave 2: tilstandsmaskin med to vipper og tre inngangsbit"
+          kilde="K21 oppgave 2 i): tilstandsmaskin med to vipper og tre inngangsbit"
           sporsmal="Hva er utgangssekvensen X når inngangene er 000, 001, 010, 100 og 000, og tilstanden er 00 før den første?"
           finne={<p>Utgangssekvensen X, med ett bit per inngangsmønster.</p>}
           gitt={["Tre inngangsbit i2 i1 i0", "To vipper Q1 Q0, startverdi 00"]}
@@ -767,7 +793,7 @@ export function OversiktE2() {
         <tbody>
           <tr><td>T4.2 SR-lås, D-lås og D-vippe</td><td>D22 oppgave 3 (SR-lås).</td></tr>
           <tr><td>T4.2 Registre og registerfiler</td><td>Ingen egen oppgave om å bygge registeret. Registerfilen i prosessoroppgavene hører til F4 og F5.</td></tr>
-          <tr><td>T4.2 Tilstandsmaskiner</td><td>D22 oppgave 2. Eksamen august 2021 oppgave 4a.</td></tr>
+          <tr><td>T4.2 Tilstandsmaskiner</td><td>D22 oppgave 2, og K21 oppgave 2 i).</td></tr>
           <tr><td>T4.2 Klokkesignal og kritisk sti</td><td>D22 oppgave 7 (2-bit ALU). Løsningsforslaget er merket 7.1.</td></tr>
         </tbody>
       </table>
