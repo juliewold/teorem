@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { FIRE_EKSEMPEL, REN_EKSEMPEL, SPEK_KORREKT, SPEK_SPOR, SUPER_EKSEMPEL, UNNTAK_EKSEMPEL, kjorUtforelse, lokkeSpor, omdop, speedup, statiskeAvh, tilstandVed, type Instr, type Resultat, type Tilstand, registerEtter } from "./lec9-logikk";
 import { tilstandTekst } from "./lec9-stil";
 import { AvhengighetsListe, FigurAvhengigheter, KodeTekst, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
+import { SimIntro } from "../shared/simulering";
 
 // Simuleringene i forelesning 9. Alt regnes ut av lec9-logikk.ts, og samme kjøring gir samme tall i tidslinjen,
 // i oppsummeringen og i eksamenskortene. Knappene for syklus ligger over tidslinjen, slik at de ikke flytter seg.
@@ -101,6 +102,7 @@ export function SimSuperskalar() {
   const aktiv = Math.min(t, maks);
   return (
     <div className="t4160-f9-sim">
+      <SimIntro eksempel={"Samme program med én og to instruksjoner per syklus, side om side."} gitt={"Programmet og startverdiene i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Antall sykler for hver variant, og hvor mye to instruksjoner per syklus gir."} />
       <p className="t4160-merk">Programmet er det samme i begge tilfellene. Bare antallet instruksjoner som kan starte per syklus endres.</p>
       <Stegkontroll t={aktiv} maks={maks} sett={setT} />
       <h4>Skalar: én instruksjon per syklus</h4>
@@ -141,6 +143,7 @@ export function SimUtforelse() {
   const aktiv = Math.min(t, maks);
   return (
     <div className="t4160-f9-sim">
+      <SimIntro eksempel={"Samme sekvens i programrekkefølge og ut av rekkefølge, side om side."} gitt={"Sekvensen i simuleringen, med avhengighetene mellom instruksjonene. Egen illustrasjon."} finn={"Når hver instruksjon starter og er ferdig, og når den committes."} />
       <p className="t4160-merk">Begge modeller har to instruksjoner per syklus og én ALU og én minneenhet. Bare rekkefølgen av utførelsen er ulik.</p>
       <div className="t4160-sim-knapper" role="group" aria-label="Velg program">
         {(Object.keys(UTFORELSE_PROGRAM) as Array<keyof typeof UTFORELSE_PROGRAM>).map(p => (
@@ -220,6 +223,7 @@ export function SimRenaming() {
   const antall = (type: string) => avh.filter(a => a.type === type).length;
   return (
     <div className="t4160-f9-sim">
+      <SimIntro eksempel={"Register renaming gir hver skriving et nytt fysisk register, slik at WAR og WAW forsvinner. Samme type som D25 oppgave 8.1."} gitt={"Programmet med addi og add, og startverdiene i registrene. Egen illustrasjon."} finn={"Verdien i destinasjonsregisteret før og etter hver instruksjon, uten og med renaming."} />
       <div className="t4160-sim-knapper" role="group" aria-label="Med eller uten renaming">
         <button type="button" className={`t4160-knapp${!med ? " is-aktiv" : ""}`} aria-pressed={!med} onClick={() => setMed(false)}>Uten renaming</button>
         <button type="button" className={`t4160-knapp${med ? " is-aktiv" : ""}`} aria-pressed={med} onClick={() => setMed(true)}>Med renaming</button>
@@ -264,6 +268,7 @@ export function SimSpekulasjon() {
   const aktiv = Math.min(t, r.sykler);
   return (
     <div className="t4160-f9-sim">
+      <SimIntro eksempel={"En gren kjøres spekulativt før den er avgjort. Feil sti forkastes, og bare riktig sti committes."} gitt={"Om grenen tas, valgt i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilke instruksjoner som committes, og hvilke som forkastes."} />
       <p className="t4160-merk">
         Grenen I2 er predikert som ikke tatt, men den er tatt. I3 og I4 er på feil sti. De starter likevel, fordi
         prosessoren ikke venter på grenen. Når grenen er løst, tømmes alt etter I2, og riktig sti hentes.
@@ -293,6 +298,7 @@ export function SimUnntak() {
   const aktiv = Math.min(t, r.sykler);
   return (
     <div className="t4160-f9-sim">
+      <SimIntro eksempel={"Presise unntak: en instruksjon som gir unntak blir ikke fullført, og senere instruksjoner forkastes."} gitt={"Hvilken instruksjon som gir unntak, valgt i simuleringen. Egen illustrasjon."} finn={"Hvilke instruksjoner som er committet når unntaket skjer."} />
       <p className="t4160-merk">
         I1 gir et unntak. I2, I3 og I4 er ferdige før I1 er ferdig. De er likevel ikke fullført, og blir forkastet. Da
         ser programmet ut som om ingen av dem har kjørt, og unntaket er presist.
