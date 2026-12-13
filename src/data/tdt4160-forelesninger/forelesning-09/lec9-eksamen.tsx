@@ -28,7 +28,7 @@ function Eksamen({ kilde, tittel, merke, oppgave, gitt = [], kunne = [], finne, 
       kunne={kunne}
       oppgave={<>
         {oppgave}
-        {finne && <p className="t4160-merk"><strong>Finn:</strong> {finne}</p>}
+        {finne && <div className="t4160-merk"><strong>Finn:</strong> {finne}</div>}
         {gitt.length > 0 && <p className="t4160-merk">Gitt: {gitt.join(" · ")}.</p>}
       </>}
       losning={losning}
@@ -95,7 +95,7 @@ export function EksamenD25Renaming() {
 export function EksamenD21Avhengigheter() {
   return (
     <Eksamen
-      kilde="November 2021, oppgave 1"
+      kilde="Desember 2021, flervalg"
       tittel="Avhengigheter i to instruksjoner"
       merke="Tilpasset eksamensoppgave (RISC-V)"
       oppgave={
