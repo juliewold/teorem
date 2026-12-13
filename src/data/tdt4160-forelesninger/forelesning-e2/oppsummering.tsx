@@ -31,7 +31,7 @@ export function OppsummeringE2() {
       <h3>Formler og huskeregler</h3>
       <OppsummeringFormler
         linjer={[
-          <>Minste klokkeperiode ≥ kritisk sti: summen av porttidene i den lengste veien mellom to vipper, pluss tiden vippen trenger.</>,
+          <>Minste klokkeperiode: T ≥ tProp + n · tPort + tSetup, der n er antall porter på den kritiske stien mellom to vipper.</>,
           <>I oppgaver: 0 ns for koblinger og 1 ns per port, slik i D22 oppgave 7.1.</>,
         ]}
       />
@@ -50,7 +50,7 @@ export function OppsummeringE2() {
           { kilde: "D22 oppgave 2.1 og 2.2", kunne: "To positivt flankestyrte vipper, og out etter tilstandene A–H." },
           { kilde: "D22 oppgave 3.1", kunne: "SR-lås med S = R = Q = 0, og Q̄ = 1." },
           { kilde: "D22 oppgave 7.1", kunne: "2-bit ALU: tid for kretsen med porttidene." },
-          { kilde: "August 2021 oppgave 2", kunne: "Tilstandsmaskin med to vipper og tre inngangsbit." },
+          { kilde: "K21 oppgave 2 i)", kunne: "Tilstandsmaskin med to vipper og tre inngangsbit." },
         ]}
       />
     </div>
