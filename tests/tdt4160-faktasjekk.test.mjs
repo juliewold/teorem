@@ -306,8 +306,8 @@ test("F5 T3.3: SIMD deler en bred ALU i felt, og bærtallet stoppes mellom felte
 
 test("F5 T3.3: carry lookahead og addertre er avgrenset fra pensum, og ALU-kontrollen er 0110 og 0111", async () => {
   const kilde = await les("forelesning-05/lec5.tsx");
-  assert.ok(kilde.includes("carry lookahead, i appendiks A.6"), "carry lookahead-avgrensningen mangler");
-  assert.ok(kilde.includes("Addertre står ikke i læreboken"), "addertre-avgrensningen mangler");
+  assert.ok(kilde.includes("carry lookahead, i seksjon A.6"), "carry lookahead-avgrensningen mangler");
+  assert.ok(kilde.includes("Addertre for multiplikasjon forklares i tema 5.5"), "addertre-henvisningen mangler");
   assert.ok(kilde.includes("Subtract er 0110, og slt er 0111"), "ALU-kontrollverdiene mangler");
 });
 
