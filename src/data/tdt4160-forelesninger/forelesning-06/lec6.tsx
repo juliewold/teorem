@@ -34,7 +34,24 @@ export function Tema61() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: gjøre om et desimaltall til flyttall og tilbake</span>
       </Mal>
 
-      <h3>1. Tre felt, én formel</h3>
+      <h3>1. Fra desimaltall til bit, steg for steg</h3>
+      <p>Bit etter komma har verdiene 2<sup>−1</sup>, 2<sup>−2</sup>, 2<sup>−3</sup> og så videre. Vi gjør om 18,5 i tre steg.</p>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">1</span>Heltallsdelen: 18 = 16 + 2 = 2<sup>4</sup> + 2<sup>1</sup>, altså 1 0010.</li>
+        <li><span className="t4160-steg-nr">2</span>Brøkdelen: 0,5 = 2<sup>−1</sup>, altså 1 på første plass etter komma: 0,1.</li>
+        <li><span className="t4160-steg-nr">3</span>Sett sammen: 18,5 = 10010,1.</li>
+      </ol>
+      <p>Normaliser ved å flytte kommaet til det står én 1 foran. Hver flytt til venstre deler med 2, og da må eksponenten gå opp med 1:</p>
+      <p><code>10010,1 → 1001,01 → 100,101 → 10,0101 → 1,00101 · 2<sup>4</sup></code></p>
+      <p>Eksponenten er 4, og fraksjonen er 00101. Den ledende 1-en lagres ikke, fordi den alltid er der. Det gir ett ekstra bit med presisjon.</p>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">4</span><strong>Fortegn:</strong> 18,5 er positivt, så fortegnsbitet er 0.</li>
+        <li><span className="t4160-steg-nr">5</span><strong>Eksponent:</strong> 4 + bias 127 = 131 = 1000 0011.</li>
+        <li><span className="t4160-steg-nr">6</span><strong>Fraksjon:</strong> 00101 etterfulgt av nuller til 23 bit, altså 0010 1000 0000 0000 0000 000.</li>
+        <li><span className="t4160-steg-nr">7</span><strong>Heksadesimalt:</strong> 0 1000 0011 0010 1000 … = 0100 0001 1001 0100 0000 0000 0000 0000 = <code>0x41940000</code>.</li>
+      </ol>
+
+      <h3>2. Tre felt, én formel</h3>
       <p>Et flyttall består av tre felt. Fortegnet er ett bit, eksponenten er det neste feltet, og fraksjonen er det siste.</p>
       <p><code>(−1)<sup>s</sup> · (1 + fraksjon) · 2<sup>eksponent − bias</sup></code></p>
       <Figur tekst="18,5 i single precision. Fortegn (oransje) er 0, eksponenten (gul) er 131 og fraksjonen (blå) er 0010 1000 …">
@@ -42,12 +59,10 @@ export function Tema61() {
       </Figur>
       <ul>
         <li><strong>Fortegn (oransje):</strong> 0 er positivt og 1 er negativt.</li>
-        <li><strong>Eksponent (gul):</strong> lagres med bias. Med 8 bit og bias 127 gir 131 eksponenten 4.</li>
+        <li><strong>Eksponent (gul):</strong> lagres med bias. Med 8 bit og bias 127 gir 131 eksponenten 4, og eksponenten −1 lagres som 126.</li>
         <li><strong>Fraksjon (blå):</strong> den ledende 1-en er skjult, så vi lagrer bare resten.</li>
       </ul>
-
-      <h3>2. Hvorfor normalisere?</h3>
-      <p>Tallet skrives alltid som 1,xxx · 2<sup>e</sup>. Den første 1-en er alltid der, og den trenger vi ikke lagre. Dermed får vi ett ekstra bit med presisjon.</p>
+      <p>Bias gjør at eksponenten kan være negativ uten eget fortegnsbit. Større eksponent gir alltid større tall, så flyttall med samme fortegn kan sorteres som heltall.</p>
 
       <h3>3. Et lite format først</h3>
       <p>Før IEEE 754 kan vi se på et format med 8 bit: ett fortegnsbit, fire eksponentbit og tre fraksjonsbit. Verdien er (−1)<sup>s</sup> · fraksjon · 2<sup>eksponent</sup>. Eksponenten er et vanlig heltall uten bias, og fraksjonen er 0,fff.</p>
@@ -104,12 +119,23 @@ export function Tema62() {
         </tbody>
       </table>
 
-      <h3>3. Eksamensoppgavene</h3>
+      <h3>3. Fra heksadesimal til desimal, steg for steg</h3>
+      <p>Vi gjør den andre veien med <code>0x41940000</code>, som er 18,5 fra forrige tema.</p>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">1</span><strong>Heks til binær:</strong> 4 = 0100, 1 = 0001, 9 = 1001 og 4 = 0100. De fire siste sifrene er 0, så de blir 0000 hver. Tallet er 0100 0001 1001 0100 0000 0000 0000 0000.</li>
+        <li><span className="t4160-steg-nr">2</span><strong>Del i felt:</strong> fortegn 0, eksponent 1000 0011 og fraksjon 0010 1000 0000 0000 0000 000.</li>
+        <li><span className="t4160-steg-nr">3</span><strong>Fortegn:</strong> 0, så tallet er positivt.</li>
+        <li><span className="t4160-steg-nr">4</span><strong>Eksponent:</strong> 1000 0011 = 131. Med bias 127 blir eksponenten 131 − 127 = 4.</li>
+        <li><span className="t4160-steg-nr">5</span><strong>Fraksjon:</strong> 0010 1000 gir 2<sup>−3</sup> + 2<sup>−5</sup> = 0,125 + 0,03125 = 0,15625.</li>
+        <li><span className="t4160-steg-nr">6</span><strong>Sett sammen:</strong> (1 + 0,15625) · 2<sup>4</sup> = 1,15625 · 16 = 18,5.</li>
+      </ol>
+
+      <h3>4. Eksamensoppgavene</h3>
       <p>Her er tre eksamensoppgaver. Løs dem selv før du ser på forslagene.</p>
       <EksamenD25Flyttall />
       <EksamenK26Flyttall />
 
-      <h3>4. Prøv selv</h3>
+      <h3>5. Prøv selv</h3>
       <p>Bytt bit og se hvordan fortegn, eksponent og fraksjon endrer verdien. Spesialtilfellene er merket med bit-mønsteret sitt.</p>
       <SimIeee />
     </div>
