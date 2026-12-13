@@ -101,7 +101,7 @@ export function SimFlerbitAdder() {
   ];
   return (
     <div className="t4160-sim">
-      <SimIntro eksempel={"8-bit addisjon og subtraksjon. Subtraksjon er a + ikke-b + 1: b inverteres (Bnegate), og CarryIn settes til 1."} gitt={"a og b, valgt med bitknappene, eller et av eksemplene. Ikke eksamensoppgave."} finn={"Summen i binær, heks og med fortegn. Om det blir overflyt, som er ikke det samme som bærtall ut."} />
+      <SimIntro eksempel={"8-bit addisjon og subtraksjon. Subtraksjon er a + ikke-b + 1: b inverteres (Bnegate), og CarryIn settes til 1."} gitt={"a og b, valgt med bitknappene, eller et av eksemplene. Ikke eksamensoppgave."} finn={"Summen i binær, heks og med fortegn. Om det blir overflyt. Bærtall ut er ikke det samme som overflyt."} />
       <div className="t4160-sim-kontroll">
         <BitKnapper navn="a" verdi={a} bredde={n} rolle={ROLLE_FOR.kilde} onEndre={setA} />
         <BitKnapper navn="b" verdi={b} bredde={n} rolle={ROLLE_FOR.kilde2} onEndre={setB} />

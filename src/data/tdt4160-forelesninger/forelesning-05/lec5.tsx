@@ -80,7 +80,7 @@ export function Tema52() {
 
       <h3>3. Bærtallet ripler gjennom bitene</h3>
       <p>CarryOut fra bit 0 blir CarryIn til bit 1, og så videre. Bærtallet må derfor gjennom alle bitene før resultatet er sikkert.</p>
-      <p className="t4160-merk">Denne kretsen kalles ripple-carry. Læreboken har en raskere variant, carry lookahead, i appendiks A.6. Den er ikke en del av pensum for T3.3, og læreboken sier selv at den kan hoppes over. Carry save-addisjon står bare i øvingsoppgavene i appendiks A.14. Addertre står ikke i læreboken, og er heller ikke en del av T3.3.</p>
+      <p className="t4160-merk">Denne kretsen kalles ripple-carry. Læreboken har en raskere variant, carry lookahead, i seksjon A.6, og seksjonen kan hoppes over. Den er ikke en del av T3.3. Addertre for multiplikasjon forklares i tema 5.5.</p>
       <Figur tekst="Fire fulladdere i rekke for 6 + 7. Hver bit viser bærtallet inn og ut.">
         <FigurRippel a={6} b={7} cin={0} />
       </Figur>
@@ -122,7 +122,7 @@ export function Tema53() {
         <li><strong>Bærtall ut uten overflyt:</strong> 1111 + 0001 = 0000. Det er −1 + 1, og fortegnet er riktig.</li>
         <li><strong>Begge:</strong> 1000 + 1111 = 0111. Det er −8 + (−1), og både bærtall ut og overflyt er 1.</li>
       </ul>
-      <p>Prøv de samme tilfellene i simuleringen i tema 5.2, der 8-bit-verdiene viser både bærtall og overflyt.</p>
+      <p>Prøv 127 + 1, −128 + (−1) og −1 + 1 i simuleringen i tema 5.2. Der er verdiene 8 bit, og du ser bærtall og overflyt hver for seg.</p>
 
       <h3>3. Zero for beq</h3>
       <p><strong>Zero</strong> er 1 når alle resultatbitene er 0. Dette brukes av beq, som tester om a − b er 0.</p>
@@ -160,7 +160,7 @@ export function Tema54() {
       <SimAluKontroll />
 
       <h3>3. slt, Less og Set</h3>
-      <p><strong>Less</strong> er en fjerde inngang til multiplekseren i bit 0. <strong>Set</strong> er Sum-MSB fra subtraksjonen, korrigert med Overflow. Når slt kjøres, blir Set ført til Less, og rd får verdien 1 hvis a &lt; b med fortegn.</p>
+      <p><strong>Less</strong> er en fjerde inngang til multiplekseren i bit 0. <strong>Set</strong> er Sum-MSB xor Overflow. Når slt kjøres, går Set til Less i bit 0, og rd får verdien 1 hvis a &lt; b med fortegn.</p>
       <Figur tekst="slt: a − b gir Sum-MSB. Xor med Overflow gir Set, og Set går til Less i bit 0.">
         <FigurSlt />
       </Figur>
@@ -236,6 +236,7 @@ export function Tema56() {
         <FigurFixedPoint />
       </Figur>
       <p><strong>Fordel:</strong> regning fungerer som med heltall. <strong>Ulempe:</strong> kommaet står fast, så vi må velge mellom stort område og fin oppløsning.</p>
+      <p>Løsningen er flyttall. Kommaet flyter, og tallet skrives som (−1)<sup>s</sup> · fraction · 2<sup>exponent</sup>, slik at samme format dekker både store og små tall. Regning med flyttall står i forelesning 6.</p>
     </div>
   );
 }
@@ -259,11 +260,11 @@ export function OversiktF5() {
         <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
         <tbody>
           <tr><td>T3.3 32-bit ALU med add, sub, AND, OR og nulldeteksjon</td><td>Tema 5.1 til 5.4</td><td>D25 3.1 og 3.2</td></tr>
-          <tr><td>T3.3 Carry og overflyt</td><td>Tema 5.2 og 5.3</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T3.3 slt, Less og Set</td><td>Tema 5.4</td><td>Ikke eget spørsmål om ALU</td></tr>
+          <tr><td>T3.3 Carry og overflyt</td><td>Tema 5.2 og 5.3</td><td>Ikke eget spørsmål i D24, D25, K25 eller K26</td></tr>
+          <tr><td>T3.3 slt, Less og Set</td><td>Tema 5.4</td><td>Ikke eget ALU-spørsmål i D24, D25, K25 eller K26</td></tr>
           <tr><td>T3.3 Multiplikasjon og divisjon i maskinvare</td><td>Tema 5.5</td><td>D25 4.1 og 4.2, D24 2.4</td></tr>
-          <tr><td>T3.3 SIMD</td><td>Tema 5.5</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T3.3 Fixed point, fordeler og ulemper</td><td>Tema 5.6</td><td>Ikke eget spørsmål</td></tr>
+          <tr><td>T3.3 SIMD</td><td>Tema 5.5</td><td>Ikke eget spørsmål om SIMD-instruksjoner i D24, D25, K25 eller K26</td></tr>
+          <tr><td>T3.3 Fixed point, fordeler og ulemper</td><td>Tema 5.6</td><td>Ikke eget spørsmål i D24, D25, K25 eller K26</td></tr>
         </tbody>
       </table>
       <p className="t4160-merk">Flyttallsregning, konvertering mellom desimaltall og flyttall, og flyttallsmultiplikasjon i maskinvare står i forelesning 6.</p>
