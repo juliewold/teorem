@@ -194,6 +194,56 @@ export function EksamenD24Pc() {
   );
 }
 
+// ---- K25 oppgave 2.4: veien gjennom datastien for lw ----
+
+export function EksamenK25Lw() {
+  return (
+    <Eksamen
+      kilde="K25 oppgave 2.4 (5 p)"
+      tittel="Veien gjennom datastien for lw"
+      sporsmal="Forklar hvordan kontrollsignalene for lw x3, 16(x1) gjør at instruksjonen utføres korrekt."
+      kunne={["ALUen regner ut adressen, og minnet gir verdien", "Veien fra dataminnet til registeret x3"]}
+      steg={
+        <Steg>
+          <li><strong>Hent og les:</strong> instruksjonen hentes fra adressen i PC. Verdien i x1 leses som Read data 1.</li>
+          <li><strong>Konstanten:</strong> 16 hentes ut av instruksjonen, og Imm Gen utvider den med fortegn.</li>
+          <li><strong>Adressen:</strong> ALUSrc = 1 velger 16, så ALUen regner ut x1 + 16.</li>
+          <li><strong>Minnet:</strong> MemRead = 1 leser ordet på adressen, og MemWrite = 0.</li>
+          <li><strong>Skrivingen:</strong> MemtoReg = 1 sender verdien fra minnet til registerfila, og RegWrite = 1 skriver den til x3.</li>
+          <li><strong>Neste PC:</strong> PCSrc = 0, så neste PC er PC + 4.</li>
+        </Steg>
+      }
+      svar={
+        <>
+          <Signaler rader={[["RegWrite", "1"], ["ALUSrc", "1"], ["PCSrc", "0"], ["MemWrite", "0"], ["MemRead", "1"], ["MemtoReg", "1"]]} />
+          <p>Verdien i x3 blir ordet som lå i minnet på adressen x1 + 16. Neste instruksjon er PC + 4.</p>
+        </>
+      }
+    />
+  );
+}
+
+// ---- D24 oppgave 2.2: rollene til registerfila, ALU og dataminne for sw ----
+
+export function EksamenD24Roller() {
+  return (
+    <Eksamen
+      kilde="D24 oppgave 2.2 (6 p)"
+      tittel="Rollene i datastien for sw"
+      sporsmal="Forklar rollen til registerfila («Registers»), ALU og «Data Memory» når prosessoren utfører sw x7, 8(x6). Gjør alle nødvendige antagelser."
+      kunne={["Read data 1 er grunnadressen, og Read data 2 er verdien som skrives", "ALUen regner ut x6 + 8, og dataminnet skriver"]}
+      steg={
+        <Steg>
+          <li><strong>Registerfila:</strong> Read data 1 gir x6, som er grunnadressen. Read data 2 gir x7, som er verdien som skal skrives.</li>
+          <li><strong>ALU:</strong> ALUSrc = 1 velger imm = 8, så ALUen legger 8 til x6 og gir adressen x6 + 8.</li>
+          <li><strong>Dataminne:</strong> MemWrite = 1 skriver x7 til adressen x6 + 8. MemRead = 0, fordi minnet ikke leses.</li>
+        </Steg>
+      }
+      svar={<p>Registerfila leverer grunnadressen og verdien som skal skrives. ALUen regner ut adressen x6 + 8, og dataminnet skriver x7 til den adressen.</p>}
+    />
+  );
+}
+
 // ---- D25 oppgave 2: utvidelse med slt og sb ----
 
 export function EksamenD25Utvidelse() {
@@ -232,7 +282,7 @@ export function EksamenD24Utvid() {
     <Eksamen
       kilde="D24 oppgave 2.4 (7 p)"
       tittel="Multiplikasjon i ALUen"
-      sporsmal="Hvordan kan ALUen utvides med multiplikasjon i en enkeltsykelprosessor, og hva må ellers endres i arkitekturen? Begrunn svaret."
+      sporsmal="Beskriv kort hvordan du ville endret ALUen for å støtte multiplikasjon. Må du endre andre ting i arkitekturen? Begrunn svaret."
       kunne={["Multiplikasjon av to 32-bit tall gir 64 bit", "En enkeltsykelprosessor må gjøre alt på én klokkesyklus"]}
       steg={
         <Steg>
@@ -241,7 +291,7 @@ export function EksamenD24Utvid() {
           <li><strong>Tid:</strong> en multiplikator bruker flere klokkesykler. I en enkeltsykelprosessor må den være ferdig i samme sykel, så prosessoren må endres til flersykel eller samlebånd.</li>
         </Steg>
       }
-      svar={<p>Sensorveiledningen forventer en beskrivelse av hvordan multiplikasjon utføres i maskinvare, for eksempel som i figur 3.3 i læreboken. Den ber også om en forklaring på hva som må endres. Den nevner 64-bit-resultatet og at en multiplikator bruker flere klokkesykler, og at det løses med flersykel eller samlebånd.</p>}
+      svar={<p>Sensorveiledningen gir inntil 4 poeng for en beskrivelse av multiplikasjon i maskinvare, for eksempel som figur 3.3 i læreboken, og inntil 3 poeng for en begrunnet endring. Den nevner at to 32-bit tall gir 64 bit, og at en multiplikator bruker flere klokkesykler. Løsningen er flersykel eller samlebånd.</p>}
     />
   );
 }

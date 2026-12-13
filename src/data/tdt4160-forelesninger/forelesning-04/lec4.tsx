@@ -5,7 +5,7 @@ import { Legende } from "../forelesning-03/lec3-figurer";
 import { DatastiLab } from "./lec4-datasti";
 import { KomponentGalleri, KomponentKobling } from "./lec4-komponenter";
 import { FigurAktiveDeler, FigurMultipleksere, FigurUtvidelse } from "./lec4-visuelt";
-import { EksamenD24Kontroll, EksamenD24Pc, EksamenD24Utvid, EksamenD25Utvidelse, EksamenK25Kontroll, EksamenK26Identifiser, EksamenK26Sw, SubMerknad } from "./lec4-eksamen";
+import { EksamenD24Kontroll, EksamenD24Pc, EksamenD24Roller, EksamenD24Utvid, EksamenD25Utvidelse, EksamenK25Kontroll, EksamenK25Lw, EksamenK26Identifiser, EksamenK26Sw, SubMerknad } from "./lec4-eksamen";
 
 // Forelesning 4: enkeltsykelprosessor. Eksamen styrer innholdet. Datastien er hovedpunktet, og den vises steg for steg.
 // Fargeregelen er den samme som i forelesning 3 (docs/tdt4160-pedagogisk-standard.md).
@@ -82,7 +82,7 @@ export { Tema43 } from "./lec4-kontroll";
 export function Tema44() {
   return (
     <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">Eksamensoppgavene i denne forelesningen gjelder kontrollsignaler, PC og utvidelser av prosessoren. Løs dem selv før du åpner forslaget til svar.</p>
+      <p className="t4160-ingress">Eksamensoppgavene i denne forelesningen gjelder kontrollsignaler, veien en instruksjon går gjennom datastien, og utvidelser av prosessoren. Løs dem selv før du åpner forslaget til svar.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>Sette opp kontrollordet og forklare hvordan instruksjonen utføres</span>
         <KunnskapsTag type="slaa" /> <span>Figuren og ALU control-tabellen i oppgaven</span>
@@ -95,6 +95,8 @@ export function Tema44() {
       <EksamenD24Kontroll />
 
       <h3>2. Å følge en instruksjon gjennom datastien</h3>
+      <EksamenK25Lw />
+      <EksamenD24Roller />
       <EksamenD24Pc />
 
       <h3>3. Utvidelser av prosessoren</h3>
