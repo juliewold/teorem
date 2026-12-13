@@ -3,7 +3,7 @@ import { Oppgavekort } from "../shared/oppgavekort";
 import { KunnskapsTag } from "../shared/innhold";
 import { ReferansekortKnapp } from "../shared/referansekort";
 import { brikkeStil, ROLLE_FOR } from "../shared/farger";
-import { FigurAbstraksjon, FigurBitByteOrd, FigurFemKomponenter, FigurInnUt, FigurInstruksjonssyklus, FigurLagretProgram, FigurPrefiks, FigurProduksjon, FigurTransistor } from "./lec1-figurer";
+import { FigurAbstraksjon, FigurBitByteOrd, FigurCpuMinne, FigurFemKomponenter, FigurInnUt, FigurPrefiks, FigurProduksjon, FigurTransistor } from "./lec1-figurer";
 import { FigurMaskintyper, IdeAbstraksjon, IdeHierarki, IdeParallell, IdePrediksjon, IdeRedundans, IdeSamleband, IdeVanligTilfelle } from "./lec1-visuelt";
 
 // Forelesning 1. Tema 1.1 dekker datamaskintyper, de sju store ideene og størrelser med prefiks (kapittel 1.1–1.2).
@@ -107,12 +107,12 @@ function PrefiksKonverter() {
 // De sju ideene med én liten illustrasjon hver.
 const SYV_IDEER: Array<{ navn: string; tekst: string; figur: ReactNode }> = [
   { navn: "Abstraksjon", tekst: "Skjul detaljer i lag.", figur: <IdeAbstraksjon /> },
-  { navn: "Gjør det vanlige raskt", tekst: "Det sjeldne kan være tregere.", figur: <IdeVanligTilfelle /> },
-  { navn: "Parallellitet", tekst: "Flere oppgaver samtidig.", figur: <IdeParallell /> },
-  { navn: "Samlebånd", tekst: "Flere oppgaver i gang på ulike steg.", figur: <IdeSamleband /> },
-  { navn: "Prediksjon", tekst: "Gjett, og rett opp hvis det var feil.", figur: <IdePrediksjon /> },
-  { navn: "Minnehierarki", tekst: "Lite og raskt nær, stort og tregt lenger unna.", figur: <IdeHierarki /> },
-  { navn: "Redundans", tekst: "Reserve gjør at systemet virker.", figur: <IdeRedundans /> },
+  { navn: "Gjør det vanlige tilfellet raskt", tekst: "Det vanlige er ofte enklere å gjøre raskt.", figur: <IdeVanligTilfelle /> },
+  { navn: "Ytelse gjennom parallellitet", tekst: "Flere oppgaver samtidig.", figur: <IdeParallell /> },
+  { navn: "Ytelse gjennom bruk av samlebånd", tekst: "Flere oppgaver i gang på ulike steg.", figur: <IdeSamleband /> },
+  { navn: "Ytelse gjennom prediksjon", tekst: "Gjett, og rett opp hvis det var feil.", figur: <IdePrediksjon /> },
+  { navn: "Lag et hierarki av minneenheter", tekst: "Lite og raskt nær, stort og tregt lenger unna.", figur: <IdeHierarki /> },
+  { navn: "Pålitelighet gjennom redundans", tekst: "Reservekomponenter tar over når noe feiler.", figur: <IdeRedundans /> },
 ];
 
 // ---------- Tema 1.1: Datamaskintyper og de sju store ideene ----------
@@ -122,13 +122,14 @@ export function Tema11() {
     <div className="t4160-tema">
       <section>
         <h3>Datamaskiner</h3>
-        <p>Et program er en liste med enkle steg, kalt <span className="t4160-nokkel">instruksjoner</span>. Datamaskinen tar inn data, utfører programmet og gir ut et resultat.</p>
         <Figur>
           <FigurInnUt />
         </Figur>
+        <p>Et program er en liste med enkle steg, kalt <span className="t4160-nokkel">instruksjoner</span>. Datamaskinen tar inn data, utfører programmet og gir ut et resultat.</p>
         <Figur>
           <FigurMaskintyper />
         </Figur>
+        <p>Datamaskintypene er laget for ulike mål, for eksempel lav pris, batteritid, ytelse eller pålitelighet.</p>
       </section>
 
       <section>
@@ -147,10 +148,10 @@ export function Tema11() {
 
       <section>
         <h3>Størrelser og prefiks</h3>
-        <p><span className="t4160-nokkel">Desimale</span> prefiks (KB, MB, GB) er 10-er-potenser. <span className="t4160-nokkel">Binære</span> prefiks (KiB, MiB, GiB) er 2-er-potenser.</p>
         <Figur>
           <FigurBitByteOrd />
         </Figur>
+        <p><span className="t4160-nokkel">Desimale</span> prefiks (KB, MB, GB) er 10-er-potenser. <span className="t4160-nokkel">Binære</span> prefiks (KiB, MiB, GiB) er 2-er-potenser.</p>
         <Figur>
           <FigurPrefiks />
         </Figur>
@@ -194,6 +195,12 @@ export function Tema11() {
         <Svar sporsmal="Hvor mange byte er 2 GB?">
           <p>2 GB = 2 · 10<sup>9</sup> = <strong>2 000 000 000 byte</strong>.</p>
         </Svar>
+        <Svar sporsmal="Hvor mange bit er 2 GB?">
+          <p>Én byte er 8 bit. 2 · 10<sup>9</sup> byte · 8 = <strong>16 · 10<sup>9</sup> bit</strong>.</p>
+        </Svar>
+        <Svar sporsmal="Gi to eksempler på parallellitet i en CPU.">
+          <p>Flere kjerner som kjører hver sin oppgave samtidig. Flere instruksjoner i gang samtidig i et samlebånd.</p>
+        </Svar>
       </section>
 
       <section>
@@ -219,39 +226,36 @@ export function Tema12() {
         </Figur>
         <ul className="t4160-legend">
           <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.instruksjon)}>Applikasjon</span> Applikasjonsprogramvaren er programmene du bruker, for eksempel nettleseren eller et spill.</li>
-          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>System</span> Systemprogramvaren ligger mellom applikasjonen og maskinvaren. Operativsystemet håndterer inn- og utdata og minnet, og kompilatoren oversetter høynivåkode til maskinkode.</li>
+          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>System</span> Systemprogramvaren ligger mellom applikasjonen og maskinvaren. Operativsystemet håndterer inn- og utdata og minnet, og kompilatoren oversetter høynivåkode til assemblykode. Assembleren oversetter assemblykode til maskinkode.</li>
           <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.mål)}>Maskinvare</span> Prosessoren, minnet og inn- og utdata.</li>
         </ul>
       </section>
 
       <section>
         <h3>De fem hovedkomponentene</h3>
-        <Figur>
+        <Figur tekst="Tallene 1–5 er de fem komponentene. Kontrollenhet og datasti er prosessoren.">
           <FigurFemKomponenter />
         </Figur>
       </section>
 
       <section>
         <h3>Prinsippet om lagrede program</h3>
-        <p>Instruksjoner og data ligger i samme minne. Derfor kan et program lagres som en fil og kjøres på en annen maskin med samme instruksjonssett.</p>
         <Figur>
-          <FigurLagretProgram />
+          <FigurCpuMinne />
         </Figur>
-        <Figur>
-          <FigurInstruksjonssyklus />
-        </Figur>
+        <p>Instruksjoner er tall, og programmet lagres i minnet på samme måte som data. Prosessoren henter instruksjonene og dataene fra minnet.</p>
       </section>
 
       <section>
         <h3>Transistorer og integrerte kretser</h3>
-        <p>En <span className="t4160-nokkel">transistor</span> er en bryter som er av eller på, og styres av et elektrisk signal. Den brukes i logiske kretser.</p>
         <Figur>
           <FigurTransistor />
         </Figur>
-        <p>En <span className="t4160-nokkel">integrert krets</span> er en brikke med mange transistorer, laget av silisium i mange steg.</p>
+        <p>En <span className="t4160-nokkel">transistor</span> er en bryter som er av eller på, og som styres av et elektrisk signal. En <span className="t4160-nokkel">integrert krets</span> er en brikke med mange transistorer.</p>
         <Figur>
           <FigurProduksjon />
         </Figur>
+        <p>Brikkene lages av silisium i 20 til 40 prosesstrinn. Hver skive blir mange brikker, og de testes før de sendes ut.</p>
       </section>
 
       <section>
@@ -262,8 +266,11 @@ export function Tema12() {
         <Svar sporsmal="Hva er forskjellen på kontrollenheten og datastien?">
           <p>Kontrollenheten bestemmer hvilke signaler som er aktive. Datastien utfører beregningene og flytter data.</p>
         </Svar>
-        <Svar sporsmal="Hvorfor kan et program kjøres på en annen maskin med samme instruksjonssett?">
-          <p>Instruksjonene er tall som prosessoren tolker likt på begge maskinene. Programmet trenger ikke oversettes på nytt.</p>
+        <Svar sporsmal="Kan prosessoren se på et tall i minnet og vite om det er en instruksjon?">
+          <p>Ikke av selve bitene. Det er hvordan programmet bruker tallet som avgjør om det er en instruksjon eller data.</p>
+        </Svar>
+        <Svar sporsmal="Hva skjer med en defekt brikke?">
+          <p>Den merkes under testene og sendes ikke videre til kunden.</p>
         </Svar>
       </section>
 
@@ -298,7 +305,7 @@ export function OversiktF1() {
       </ul>
 
       <Boks tittel="Eksamen" variant="eksamen">
-        <p>Enheter og prefiks brukes i oppgaver om minne og hurtigbuffer senere i faget. Datastien og kontrollsignalene, som er hovedkomponentene i tema 1.2, brukes i forelesning 4.</p>
+        <p>Eksamensoppgavene bruker både desimale og binære prefiks, for eksempel «32 KiB» (2024) og «256 KiB» (2025). Hovedkomponentene fra tema 1.2 brukes igjen i forelesning 4 om datastien.</p>
       </Boks>
 
       <Boks tittel="Pensum" variant="pensum">
@@ -306,15 +313,20 @@ export function OversiktF1() {
       </Boks>
 
       <Boks tittel="Forkunnskap" variant="tips">
-        <p>Du trenger ingen forkunnskap om digital logikk her. Ekstraforelesning 1 og 2 gir bakgrunnen du trenger for datastien.</p>
+        <p>Denne forelesningen forklarer begrepene den bygger på.</p>
       </Boks>
 
       <h3>Referansekortet</h3>
-      <p>Kortet brukes fra forelesning 2. Opcode- og funct-verdiene står ikke på kortet, men i oppgaven.</p>
+      <p>Referansekortet for RISC-V ligger i faget. Du må vite hvor du finner det.</p>
       <ReferansekortKnapp />
 
       <h3>Øvinger</h3>
-      <p>Det er seks teoriøvinger (TØ1–TØ6) og fem praktiske øvinger (PØ1–PØ5). Alle må være godkjent for å gå opp til eksamen. Det skal leveres én øving hver uke fra uke 36 til og med uke 46. Ø1 er en forelesning om øvingsopplegget i uke 35. Øvingene leveres i INGInious, og programmene kjøres i Ripes.</p>
+      <ul>
+        <li>Seks teoriøvinger (TØ1–TØ6) og fem praktiske øvinger (PØ1–PØ5). Alle er obligatoriske.</li>
+        <li>Fristen er kl. 16:00 fredag.</li>
+        <li>Ø1 er en forelesning om øvingsopplegget.</li>
+        <li>Øvingene leveres i INGInious. De praktiske programmene kjøres i Ripes.</li>
+      </ul>
     </div>
   );
 }

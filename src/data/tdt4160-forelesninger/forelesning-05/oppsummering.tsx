@@ -1,12 +1,10 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler } from "../shared/oppsummering";
 import { FigurAlu32, FigurFixedPoint, FigurOverflyt, FigurSlt } from "./lec5-visuelt";
 
 // Oppsummering for forelesning 5: ALU-en, addisjon, subtraksjon, overflyt og multiplikasjon i maskinvare.
 export function OppsummeringF5() {
   return (
     <div>
-      <OppsummeringMal lec="f5" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

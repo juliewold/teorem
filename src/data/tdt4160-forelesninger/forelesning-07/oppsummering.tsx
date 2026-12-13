@@ -1,12 +1,10 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal, OppsummeringTabell } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
 import { FigurFarer, FigurStegRekke, FigurTidSammenligning } from "./lec7-visuelt";
 
 // Oppsummering for forelesning 7: samlebåndet, de fem stegene, klokkeperiode, CPI og farer.
 export function OppsummeringF7() {
   return (
     <div>
-      <OppsummeringMal lec="f7" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

@@ -1,12 +1,10 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal, OppsummeringTabell } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
 import { FigurCpuGpu, FigurMsi, FigurParallellitetTyper } from "./lec12-visuelt";
 
 // Oppsummering for forelesning 12: parallelle arkitekturer, Amdahl, koherens, GPU, akseleratorer og Roofline.
 export function OppsummeringF12() {
   return (
     <div>
-      <OppsummeringMal lec="f12" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

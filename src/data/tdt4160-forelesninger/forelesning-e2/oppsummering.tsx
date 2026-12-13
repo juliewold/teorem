@@ -1,12 +1,10 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal, OppsummeringTabell } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
 import { FigurFsmStruktur, FigurKombinatorisk, FigurKritiskSti, FigurLasVsVippe } from "./e2-figurer";
 
 // Oppsummering for ekstraforelesning 2: sekvensiell logikk, SR-lås, D-lås, D-vippe, registre, tilstandsmaskiner og klokke.
 export function OppsummeringE2() {
   return (
     <div>
-      <OppsummeringMal lec="e2" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

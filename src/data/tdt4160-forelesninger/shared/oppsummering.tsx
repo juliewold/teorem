@@ -1,30 +1,9 @@
 import type { ReactNode } from "react";
-import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
-import { KunnskapsTag, type Kunnskap } from "./innhold";
 
 // Byggeklosser for oppsummeringstemaet («Oppsummering») i hver TDT4160-forelesning.
 // Oppsummeringen er eksamensrepetisjon: korte punkter, figurer og tabeller. Den gjentar ikke forelesningen.
+// Læringsmålene står i forelesningens oversikt, ikke her.
 // Stilene ligger i tdt4160.css under «Oppsummering».
-
-// «Studenten kan …» er må-kunne-mål. Resten er grunnforståelse.
-function kunnskapFor(tekst: string): Kunnskap {
-  return /^Studenten kan/i.test(tekst) ? "maa" : "grunn";
-}
-
-// Læringsmålene i forelesningen, med kunnskapstype. Ordlyden kommer fra laeringsmal.ts, så den er den samme som for 2026.
-export function OppsummeringMal({ lec }: { lec: string }) {
-  const liste = LAERINGSMAL_FOR_FORELESNING[lec] ?? [];
-  return (
-    <section className="t4160-opps-seksjon" aria-labelledby={`opps-mal-${lec}`}>
-      <h3 id={`opps-mal-${lec}`}>Læringsmål</h3>
-      <ul className="t4160-opps-maal">
-        {liste.map((m, i) => (
-          <li key={i}><KunnskapsTag type={kunnskapFor(m.tekst)} /> <span>{m.tekst}</span></li>
-        ))}
-      </ul>
-    </section>
-  );
-}
 
 // Sentrale begreper: term og kort forklaring.
 export function OppsummeringBegreper({ rader }: { rader: [string, ReactNode][] }) {

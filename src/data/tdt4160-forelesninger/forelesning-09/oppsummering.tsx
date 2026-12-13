@@ -1,12 +1,10 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal, OppsummeringTabell } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
 import { FigurLokalitet, FigurMinnehierarki } from "./lec9-visuelt";
 
 // Oppsummering for forelesning 9: parallellitet, avhengigheter, renaming, ROB og minnehierarki.
 export function OppsummeringF9() {
   return (
     <div>
-      <OppsummeringMal lec="f9" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[

@@ -1,12 +1,10 @@
-import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringMal } from "../shared/oppsummering";
+import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler } from "../shared/oppsummering";
 import { FigurAmdahl, FigurIronLaw } from "./lec2-figurer";
 
 // Oppsummering for forelesning 2: ytelse, Iron Law, Amdahls lov, RISC-V-tall og adresser.
 export function OppsummeringF2() {
   return (
     <div>
-      <OppsummeringMal lec="f2" />
-
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[
