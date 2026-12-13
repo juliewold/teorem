@@ -14,7 +14,8 @@ export function OppsummeringF8() {
           ["Stans (boble)", "Samlebåndet venter én sykel. Trengs etter lw, når neste instruksjon bruker resultatet."],
           ["Kontrollfare", "Vi vet ikke hvilken instruksjon som skal hentes før et hopp er avgjort."],
           ["Prediksjon og flush", "Hopp forutsies. Ved feil fjernes de feilaktige instruksjonene fra samlebåndet (flush)."],
-          ["Unntak og avbrudd", "Uventede hendelser som stanser normal flyt. Presise unntak lagrer tilstanden slik at den kan gjenopptas."],
+          ["Unntak og avbrudd", "Uventede hendelser som stanser normal flyt. Adressen lagres i SEPC og årsaken i SCAUSE."],
+          ["Presist unntak", "Alle eldre instruksjoner er ferdige, og alle nyere er tømt. Programmet kan startes på nytt fra SEPC."],
         ]}
       />
 
@@ -32,7 +33,7 @@ export function OppsummeringF8() {
         rader={[
           ["Datafare fra ALU-resultat", "Videresending", "Ingen stans"],
           ["Load-use", "Stans i én sykel, og så videresending", "1 sykel"],
-          ["Kontrollfare", "Prediksjon og flush ved feil", "Feil prediksjon"],
+          ["Kontrollfare", "Predict-not-taken og flush ved tatt hopp", "2 sykler per tatt hopp"],
         ]}
       />
 
@@ -47,7 +48,7 @@ export function OppsummeringF8() {
         oppgaver={[
           { kilde: "K25 oppgave 3.1–3.3", kunne: "Samlebånd uten farehåndtering: finn hva som blir feil." },
           { kilde: "K25 oppgave 3.4 og 3.5", kunne: "Videresendingsenheten og faredeteksjonsenheten." },
-          { kilde: "D24 oppgave 4.1–4.3", kunne: "Dataavhengigheter, datafarer og stans." },
+          { kilde: "D24 oppgave 4.1–4.3", kunne: "Dataavhengigheter, datafarer og videresending." },
           { kilde: "K24 oppgave 3.1 og 3.3", kunne: "Verdier og avhengigheter i en instruksjonssekvens." },
           { kilde: "K26 oppgave 5.1–5.5", kunne: "Lenket liste, løkke på samlebåndet, og optimalisering med farer." },
           { kilde: "23D oppgave 4b og 4c", kunne: "Samlebåndsdiagram med videresending og stans." },
