@@ -136,10 +136,11 @@ export function SimSamleband() {
           <p><strong>Sykel {sykel}:</strong> {iSteg.length === 0 ? "ingen instruksjoner i samlebåndet." : iSteg.map(x => (
             <span key={x.n} className="t4160-f7-status-post">I{x.n + 1} er i {x.steg}</span>
           ))}</p>
+          <p className="t4160-sim-merk">Stegene: IF henter instruksjonen, ID dekoder og leser registrene, EX regner, MEM leser eller skriver minne, og WB skriver resultatet til registeret. Hvert steg tar én sykel.</p>
           <p className="t4160-sim-merk">Fullført etter denne sykelen: {nb(ferdige)} av {nb(program.length)} instruksjoner.</p>
           {farer.map((a, n) => (
             <p key={n} className="t4160-f7-fare">
-              Datafare: I{a.til + 1} leser <code>{a.reg}</code> i ID, men I{a.fra + 1} skriver det først i sykel {a.fra + 5}. Modellen løser ikke farer, så I{a.til + 1} får ikke den nye verdien. Videresending og stans står i F8.
+              Datafare: I{a.til + 1} leser <code>{a.reg}</code> i ID i sykel {a.til + 2}. I{a.fra + 1} skriver ikke registeret før WB i sykel {a.fra + 5}, altså etter at I{a.til + 1} har lest. Modellen løser ikke farer, så I{a.til + 1} får den gamle verdien. Videresending og stans står i F8.
             </p>
           ))}
         </div>
@@ -211,7 +212,7 @@ export function SimYtelse() {
 
         <div className="t4160-sim-utfall t4160-f7-beregning">
           <p><strong>1. Klokkeperiode:</strong> det tregeste steget er {tregest}, altså <Tall rolle="tilstand">{nb(klokke)} ps</Tall>.</p>
-          <p><strong>2. Sykler:</strong> n + 4 = {nb(nGyldig)} + 4 = <Tall rolle="tilstand">{nb(sykler)}</Tall>.</p>
+          <p><strong>2. Sykler:</strong> den første instruksjonen bruker fem sykler, og hver nye gir én til. Det blir n + 4 = {nb(nGyldig)} + 4 = <Tall rolle="tilstand">{nb(sykler)}</Tall>.</p>
           <p><strong>3. Tid i samlebånd:</strong> {nb(sykler)} · {nb(klokke)} ps = <Tall rolle="tilstand">{nb(tidBand)} ps</Tall>.</p>
           <p><strong>4. Tid i enkeltsyklus:</strong> klokkeperioden må romme lw, som bruker alle fem steg: {STEG.map(s => nb(latens[s])).join(" + ")} = {nb(sum)} ps. Så n · {nb(sum)} ps = <Tall rolle="tilstand">{nb(tidEnkelt)} ps</Tall>.</p>
           <p><strong>5. Speedup:</strong> {nb(tidEnkelt)} / {nb(tidBand)} = <strong>{nb(speedup, 2)}</strong>.</p>
