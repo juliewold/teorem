@@ -8,6 +8,7 @@ import {
 import { FigurKontrollord } from "./lec7-visuelt";
 import { FigurKomplettDatasti } from "./lec7-datasti";
 import { STEG_ROLLE, mnemonic } from "./lec7-oppsett";
+import { SimIntro } from "../shared/simulering";
 
 // Simuleringene i forelesning 7. Alle tall kommer fra lec7-logikk.ts, og hver simulering kan prøves med
 // programmene fra forelesningen og eksamen.
@@ -50,6 +51,7 @@ export function SimSammenligning() {
   ];
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"To prosessorer, enkeltsyklus og samlebånd, kjører samme program. Vi sammenligner tiden og finner speedup."} gitt={"Programmet du velger: slides, D25 oppgave 6.1, 23D oppgave 4a, K24 oppgave 3.2, eller egne instruksjoner. Klokkeperiodene følger modellen."} finn={"Sykler, klokkeperiode og total tid for hver prosessor, og speedup for samlebåndet."} />
       <div className="t4160-sim-kontroll">
         <Programvalg valgt={valgt} onVelg={setValgt} />
         <p className="t4160-sim-merk">{program.length} instruksjoner: {program.map(mnemonic).join(", ")}</p>
@@ -100,6 +102,7 @@ export function SimSamleband() {
 
   return (
     <div className="t4160-sim t4160-f7-sim">
+      <SimIntro eksempel={"Samlebåndet steg for steg. Hver sykel viser hvilket steg hver instruksjon er i, og hvilke farer som oppstår."} gitt={"Programmet du velger, samme som i sammenligningen. Egne instruksjoner, ikke eksamensoppgave."} finn={"Hvilket steg hver instruksjon er i, og hvilken sykel alle instruksjonene er ferdige."} />
       <div className="t4160-sim-kontroll">
         <Programvalg valgt={valgt} onVelg={velg} />
         <div className="t4160-sim-rad">
@@ -171,6 +174,7 @@ export function SimYtelse() {
 
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Klokkeperiode, sykler og speedup for n instruksjoner i samlebånd mot enkeltsyklus."} gitt={"n, antall instruksjoner, og latensen i hvert steg (i ps) i modellen. Egne verdier."} finn={"Klokkeperioden, antall sykler, speedup og CPI."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-rad">
           <label className="t4160-sim-felt">
@@ -237,6 +241,7 @@ export function SimKontrollord() {
   const gjenstar = signalerIRegister(reg).length;
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Kontrollsignalene for en instruksjon følger den gjennom samlebåndsregistrene, og hvert steg bruker bare sin del."} gitt={"Instruksjonstypen (lw, sw, add eller beq) og samlebåndsregisteret du velger."} finn={"Hvilke signaler som er igjen i registeret, og hvilke som brukes i steget."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-rad">
           <span className="t4160-sim-navn">Instruksjon</span>
