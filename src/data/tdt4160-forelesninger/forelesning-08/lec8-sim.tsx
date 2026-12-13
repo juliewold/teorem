@@ -7,6 +7,7 @@ import {
 } from "./lec8-logikk";
 import { Diagram, Tegnforklaring } from "./lec8-visuelt";
 import { FEIL_FARGE } from "./lec8-stil";
+import { SimIntro } from "../shared/simulering";
 
 // De seks simuleringene i forelesning 8. Alt regnes ut av lec8-logikk.ts, og det samme programmet gir samme tall
 // i diagrammet, i tabellene og i eksamenskortene.
@@ -54,6 +55,7 @@ export function SimDatafarer() {
 
   return (
     <div className="t4160-sim t4160-f8-sim">
+      <SimIntro eksempel={"Avhengigheter i et program: hvilke instruksjoner som leser et register før det er skrevet."} gitt={"Programmet du velger: K25 oppgave 3, 23D oppgave 4, eller lærebokeksempel 4.8."} finn={"Hvilke par av instruksjoner som gir en datafare, og hvor langt fra hverandre de står."} />
       <div className="t4160-sim-kontroll">
         <ProgramValg valgt={valgt} onVelg={setValgt} valg={["k25", "d23", "bok"]} />
         <Programliste prog={p.prog} />
@@ -109,6 +111,7 @@ export function SimMetoder() {
 
   return (
     <div className="t4160-sim t4160-f8-sim">
+      <SimIntro eksempel={"Samme program uten videresending, med stans og med videresending."} gitt={"Programmet du velger: 23D oppgave 4, K25 oppgave 3, lærebokeksempel 4.8 eller K26 oppgave 5."} finn={"Hvor mange sykler hver metode bruker, og om resultatet blir riktig."} />
       <div className="t4160-sim-kontroll">
         <ProgramValg valgt={valgt} onVelg={setValgt} valg={["d23", "k25", "bok", "k26"]} />
         <div className="t4160-sim-knapper" role="group" aria-label="Velg metode">
@@ -165,6 +168,7 @@ export function SimVideresending() {
 
   return (
     <div className="t4160-sim t4160-f8-sim">
+      <SimIntro eksempel={"Videresendingsenheten velger hvor verdien kommer fra: EX/MEM, MEM/WB eller registerfila."} gitt={"Programmet du velger: 23D oppgave 4, K25 oppgave 3, lærebokeksempel 4.8, eller eksemplet med prioritet."} finn={"ForwardA og ForwardB i hvert steg, og hvilken kilde verdien kommer fra."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper" role="group" aria-label="Velg program">
           {(["d23", "k25", "bok"] as ProgramNavn[]).map(p => (
@@ -253,6 +257,7 @@ export function SimLoadUse() {
 
   return (
     <div className="t4160-sim t4160-f8-sim">
+      <SimIntro eksempel={"En lw etterfulgt av en add som bruker resultatet. Videresending alene er ikke nok her."} gitt={"Eksempelet med lw og add, valgt i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilken sykel samlebåndet stanser, og når verdien er klar."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper" role="group" aria-label="Velg program">
           {(["direkte", "mellom"] as const).map(n => (
@@ -308,6 +313,7 @@ export function SimKontrollfare() {
 
   return (
     <div className="t4160-sim t4160-f8-sim">
+      <SimIntro eksempel={"Et betinget hopp. Feil prediksjon gir flush av instruksjonene som ble hentet for tidlig."} gitt={"Om hoppet tas, valgt i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilke instruksjoner som fjernes, og hvor mange sykler feil prediksjon koster."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper" role="group" aria-label="Utfall av grenen">
           <button type="button" className={`t4160-knapp${tatt ? " is-aktiv" : ""}`} aria-pressed={tatt} onClick={() => setTatt(true)}>Grenen er tatt</button>
@@ -419,6 +425,7 @@ export function SimPrediksjon() {
 
   return (
     <div className="t4160-sim t4160-f8-sim">
+      <SimIntro eksempel={"Prediksjon av hopp med en 1-bit og en 2-bit prediktor over en sekvens av hopp."} gitt={"Sekvensen av tatt og ikke tatt, som du kan redigere. Startverdien er valgt i simuleringen. Egen illustrasjon."} finn={"Hvor mange prediksjoner som er riktige, og hvordan tilstanden endrer seg."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper" role="group" aria-label="Velg prediktor">
           <button type="button" className={`t4160-knapp${p === "1-bit" ? " is-aktiv" : ""}`} aria-pressed={p === "1-bit"} onClick={() => { setP("1-bit"); setStart(0); }}>1-bit</button>
