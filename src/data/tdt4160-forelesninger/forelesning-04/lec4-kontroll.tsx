@@ -75,13 +75,15 @@ export function Tema43() {
         <li><span className="t4160-dc">X</span> betyr «don’t care». MemtoReg er X når RegWrite er 0, fordi verdien aldri skrives noe sted.</li>
       </ul>
 
-      <h3>2. ALU control</h3>
+      <h3>2. Hvorfor to kontrollenheter</h3>
+      <p>Kontrollenheten leser bare opcode (7 bit), så tabellen har 2^7 = 128 rader. ALU control leser ALUOp, funct7 og funct3 (2 + 7 + 3 = 12 bit), så tabellen har 2^12 = 4096 rader. En samlet tabell måtte ta med begge sett med innganger, og ble mye større.</p>
+      <h3>3. ALU control</h3>
       <Figur tekst="ALU control: ALUOp og funct-feltene velger operasjonen i ALUen.">
         <FigurAluKontroll />
       </Figur>
       <p className="t4160-merk">ALUOp-verdiene og operasjonene følger kontrollen i læreboken. Funct-kodene er fra RISC-V-standarden, der sub har funct7 = 0100000. Avviket fra eksamensoppgavene står i tema 4.4.</p>
 
-      <h3>3. Identifiser instruksjonen fra kontrollordet</h3>
+      <h3>4. Identifiser instruksjonen fra kontrollordet</h3>
       <IdentifiserKontrollord />
     </div>
   );

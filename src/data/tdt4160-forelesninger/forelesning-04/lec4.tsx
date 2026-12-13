@@ -30,6 +30,14 @@ export function Tema41() {
       <Mal>
         <KunnskapsTag type="maa" /> <span>Hva hver komponent gjør, og hvilke verdier den tar og gir</span>
       </Mal>
+      <h3>Hva en enkeltsykelprosessor er</h3>
+      <p>En enkeltsykelprosessor utfører hver instruksjon i én klokkesyklus. Klokkeperioden må derfor romme den tyngste instruksjonen, og de andre instruksjonene venter.</p>
+      <p>Prosessoren må kunne hente instruksjonen fra minnet, lese minst ett register, skrive høyst ett register, lese og skrive minne, og endre PC ved hopp.</p>
+      <ul className="t4160-merk-liste">
+        <li><strong>Kombinatorisk logikk</strong> har utganger som bare avhenger av inngangene akkurat nå. Den husker ingenting.</li>
+        <li><strong>Sekvensiell logikk</strong> husker en verdi mellom klokkesyklusene. PC, registerfila og minnene er sekvensielle.</li>
+      </ul>
+      <p>En enkeltsykelprosessor er derfor nesten bare kombinatorisk logikk. Unntakene er PC, registerfila og minnene.</p>
       <Legende />
       <KomponentGalleri />
       <h3>Hvordan komponentene henger sammen</h3>
@@ -40,6 +48,8 @@ export function Tema41() {
       <Figur tekst="ALUSrc velger om ALU-en får rs2 eller imm. MemtoReg velger hva som skrives til registerfila. PCSrc velger neste PC.">
         <FigurMultipleksere />
       </Figur>
+      <h3>Zero og AND-porten</h3>
+      <p>Et betinget hopp tas bare når to ting er sanne: instruksjonen er et betinget hopp (Branch = 1), og ALUen finner at verdiene er like (Zero = 1). En AND-port gir PCSrc = Branch og Zero, og PCSrc velger PC + imm bare når begge er 1.</p>
     </div>
   );
 }
@@ -120,7 +130,7 @@ export function OversiktF4() {
       </p>
 
       <h3>Fargeregelen</h3>
-      <p>Samme rolle har samme farge i hele faget, også i datastien. Verdien som kommer ut av registerfila er rs1-farge, og verdien som skrives tilbake er rd-farge.</p>
+      <p>Samme rolle har samme farge i hele faget, også i datastien. Read data 1 har rs1-farge, Read data 2 har rs2-farge, og verdien som skrives tilbake til registerfila har rd-farge.</p>
       <Legende />
 
       <h3>Slik bruker du forelesningen</h3>
