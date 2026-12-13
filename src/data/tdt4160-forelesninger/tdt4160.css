@@ -981,3 +981,12 @@
   .fl-root .t4160-opps-begreper { grid-template-columns: 1fr; }
   .fl-root .t4160-opps-begreper > div { display: grid; gap: 2px; }
 }
+
+/* Innledning til simuleringer: tre korte linjer, uten egen boks. */
+.fl-root .t4160-sim-intro { margin: 0 0 12px; display: grid; gap: 4px; font-size: 0.95rem; }
+.fl-root .t4160-sim-intro > div { display: grid; grid-template-columns: 4.5rem 1fr; gap: 8px; }
+.fl-root .t4160-sim-intro dt { font-weight: 700; color: var(--muted); }
+.fl-root .t4160-sim-intro dd { margin: 0; }
+@media (max-width: 600px) {
+  .fl-root .t4160-sim-intro > div { grid-template-columns: 1fr; gap: 0; }
+}
