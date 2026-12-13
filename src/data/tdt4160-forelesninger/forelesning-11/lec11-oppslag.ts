@@ -55,5 +55,10 @@ export function lagTrinn(utfall: Utfall): { trinn: Trinn[]; e: ReturnType<typeof
       piler: ["a6"], noder: ["hb", "minne"], farge: UTFALL_FARGE.cacheBom,
     });
   }
+  // Tiden legges til i hvert steg, og den samlede tiden står til slutt, så regnestykket kan følges.
+  for (const t of trinn) if ((t.tid ?? 0) > 0) t.tekst += ` Tid: ${t.tid} sykler.`;
+  const siste = trinn[trinn.length - 1];
+  const tider = e.skritt.filter(s => s.tid > 0).map(s => s.tid);
+  if (tider.length > 1) siste.tekst += ` Samlet: ${tider.join(" + ")} = ${e.totalt} sykler.`;
   return { trinn, e };
 }

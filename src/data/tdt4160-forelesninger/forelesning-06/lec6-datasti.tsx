@@ -547,6 +547,20 @@ function forklaring(v: Vis): string {
   }
 }
 
+// Regningen i syklusen, med tallene fra eksempelet. Viser hvor verdiene kommer fra og hva ALU-en regner.
+function tallsetning(v: Vis): string {
+  switch (v.tilstand) {
+    case 0: return `Regning: PC ${v.pcFoer} + 4 = ${v.aluRes}.`;
+    case 1: return v.typ === "beq" ? `Regning: PC ${v.pcFoer} + ${IMM.beq} = ${v.aluRes}. Dette er hoppadressen, og den lagres i ALUOut.` : "";
+    case 2: return `Regning: ${v.aluA} + ${v.aluB} = ${v.aluRes}. Adressen er verdien i registeret pluss offset.`;
+    case 3: return `Minneadressen er ${v.aluOut}, og minne[${v.aluOut}] = ${v.mdr}.`;
+    case 6: return `Regning: ${v.aluA} + ${v.aluB} = ${v.aluRes}.`;
+    case 7: return `ALUOut = ${v.aluOut}, og det er denne verdien som skrives til x5.`;
+    case 8: return `Regning: ${v.aluA} − ${v.aluB} = ${Number(v.aluA) - Number(v.aluB)}. Zero blir ${v.zero ? 1 : 0}.`;
+    default: return "";
+  }
+}
+
 const TYPER: { id: InstruksjonsType; navn: string }[] = [
   { id: "R", navn: "R-type (add)" },
   { id: "lw", navn: "lw" },
@@ -632,6 +646,7 @@ export function FlersyklusLab() {
           <section className="t4160-datasti-kort t4160-f6lab-forklaring" aria-label={`Syklus ${steg + 1}: tilstand ${v.tilstand}`}>
             <strong>Syklus {steg + 1}: tilstand {v.tilstand}</strong>
             <p>{forklaring(v)}</p>
+            {tallsetning(v) ? <p className="t4160-merk">{tallsetning(v)}</p> : null}
             <div className="t4160-datasti-signaler" aria-label="Kontrollsignalene i syklusen">
               {signaler.map(([navn, verdi]) => {
                 const aktivt = !["0", "00", "X", "XX"].includes(verdi);

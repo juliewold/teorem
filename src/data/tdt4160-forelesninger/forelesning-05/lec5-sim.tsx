@@ -206,10 +206,10 @@ export function SimMultiplikasjon() {
           <div className="t4160-sim-rad"><span className="t4160-sim-navn">Produkt</span><span className="t4160-sim-tall">{tilBitsMsf(produkt, 8).join("")}</span></div>
           <p className="t4160-sim-utfall">
             {steg === 0
-              ? "Start: produktet er 0000 0000. Trykk «Neste steg»."
-              : `Steg ${steg}: minste bit i multiplier er ${sekvens[steg - 1].lsb}. ${sekvens[steg - 1].leggTil ? "Multiplicand legges til produktet." : "Ingenting legges til produktet."} Multiplicand skiftes venstre, og multiplier skiftes høyre.`}
+              ? `Start: produktet er 0000 0000. Multiplicand er ${md} og multiplier er ${mr}. Trykk «Neste steg».`
+              : `Steg ${steg}: minste bit i multiplier er ${sekvens[steg - 1].lsb}. ${sekvens[steg - 1].leggTil ? `Multiplicand ${sekvens[steg - 1].multiplicand} legges til produktet: ${steg >= 2 ? sekvens[steg - 2].produkt : 0} + ${sekvens[steg - 1].multiplicand} = ${sekvens[steg - 1].produkt}.` : `Ingenting legges til, så produktet er fortsatt ${sekvens[steg - 1].produkt}.`} Hvorfor: en 1 i multiplier betyr at multiplicand er med i produktet på denne plassen. Så skiftes multiplicand venstre og multiplier høyre, så neste bit gjelder neste plass.`}
           </p>
-          {steg === 4 ? <p className="t4160-sim-utfall">Ferdig: produktet er {tilBitsMsf(produkt, 8).join("")} ({produkt}).</p> : null}
+          {steg === 4 ? <p className="t4160-sim-utfall">Ferdig: {md} · {mr} = {produkt}, og binært er det {tilBitsMsf(produkt, 8).join("")}.</p> : null}
         </div>
       </div>
     </div>
@@ -275,7 +275,7 @@ export function SimDivisjon() {
               <div className="t4160-sim-rad"><span className="t4160-sim-navn">Rest</span><span className="t4160-sim-tall">{bin(rest, 8)}</span><span className="t4160-sim-navn">{rest}</span></div>
               <div className="t4160-sim-rad"><span className="t4160-sim-navn">Divisor</span><span className="t4160-sim-tall">{bin(skiftet, 8)}</span><span className="t4160-sim-navn">{skiftet}</span></div>
               <div className="t4160-sim-rad"><span className="t4160-sim-navn">Kvotient</span><span className="t4160-sim-tall">{bin(kvot, 4)}</span><span className="t4160-sim-navn">{kvot & 0xf}</span></div>
-              {steg === 0 ? <p className="t4160-sim-utfall">Start: Rest er utbyttet, og kvotienten er 0000.</p> : null}
+              {steg === 0 ? <p className="t4160-sim-utfall">Start: rest er utbyttet, og kvotienten er 0000. Divisoren står i de øverste bitene, så den kan trekkes fra resten.</p> : null}
               {forrige ? (
                 <p className="t4160-sim-utfall">
                   {`Forrige steg: ${forrige.restFor} − ${forrige.divisor} = ${tall(forrige.diff)}. ${forrige.positiv ? "Ikke negativt: Rest blir differansen, og kvotientbit er 1." : "Negativt: Rest beholdes, og kvotientbit er 0."}`}

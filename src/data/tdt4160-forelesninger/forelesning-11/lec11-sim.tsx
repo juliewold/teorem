@@ -160,10 +160,10 @@ export function SimOversett() {
   const delt = delAdresse(O3, adr);
   const valgEx = (n: number) => { setEx(n); setSteg(0); };
   const trinn = [
-    `Adressen ${adr} i binær er ${adr.toString(2).padStart(16, "0")}. Del den i VPN (${b.vpnBit} bit) og offset (${b.offsetBit} bit).`,
-    `VPN er ${delt.vpn}. Den velger rad ${delt.vpn} i sidetabellen, og raden sier at siden ligger i ramme ${r.ramme ?? "–"}.`,
-    `Rammen erstatter VPN i adressen. Offset ${delt.offset} blir stående uendret.`,
-    `Den fysiske adressen er ${r.fysisk} (${(r.fysisk ?? 0).toString(2).padStart(13, "0")} i ${b.ppnBit + b.offsetBit} bit).`,
+    `Adressen ${adr} i binær er ${adr.toString(2).padStart(16, "0")}. Del den i VPN (${b.vpnBit} bit) og offset (${b.offsetBit} bit). Offset er de nederste bitene, fordi de gir plassen inne i siden. VPN er resten.`,
+    `VPN er ${delt.vpn}. Den brukes som indeks i sidetabellen, så rad ${delt.vpn} sier at siden ligger i ramme ${r.ramme ?? "–"}.`,
+    `Rammen erstatter VPN i adressen. Offset ${delt.offset} blir stående uendret, fordi den er den samme i virtuelt og fysisk minne.`,
+    `Fysisk adresse: ramme ${r.ramme} · ${2 ** b.offsetBit} + offset ${delt.offset} = ${r.fysisk}, som binært er ${(r.fysisk ?? 0).toString(2).padStart(b.ppnBit + b.offsetBit, "0")}.`,
   ];
   return (
     <Simboks tittel="Simulering 3: fra virtuell til fysisk adresse" label="Simulering 3: fra virtuell til fysisk adresse">
