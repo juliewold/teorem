@@ -87,7 +87,7 @@ export function eksamenNeste(t: EksamenTilstand, input: Bit): EksamenTilstand {
 export const EKSAMEN_INPUT: Bit[] = [0, 0, 1, 1, 0, 0, 1, 1];
 export const EKSAMEN_FASIT: Bit[] = [1, 1, 1, 0, 1, 1, 1, 0];
 
-// Tilstandsmaskinen fra K21 oppgave 4 (utsnitt, bare radene som trengs for oppgavens inngangsmønster).
+// Tilstandsmaskinen fra K21 oppgave 2 i) (utsnitt, bare radene som trengs for oppgavens inngangsmønster).
 // Utgangen X gis i tilstanden som nås etter hver inngang. Løsningsforslaget gir X = 0 i tilstand 00 og X = 1 i de andre tilstandene.
 export const K21_OVERGANGER: Array<{ fra: string; inngang: string; til: string }> = [
   { fra: "00", inngang: "000", til: "00" },
