@@ -20,10 +20,10 @@ export function OppsummeringF2() {
       <h3>Formler og huskeregler</h3>
       <OppsummeringFormler
         linjer={[
-          <>T = I · CPI · P, der P = 1 / f. Sykler = I · CPI, og tid = sykler / f.</>,
+          <>T = I · CPI · P, der P er sekunder per klokkesyklus, og P = 1 / f. Sykler = I · CPI, og tid = sykler / f.</>,
           <>Lavere er bedre: forbedring = u / n − 1. Høyere er bedre: forbedring = n / u − 1.</>,
           <>Speedup = 1 / ((1 − f) + f / s), der f er andelen som forbedres og s er forbedringsfaktoren.</>,
-          <>P ∝ ½ · C · V² · f. Energi = effekt · tid.</>,
+          <>Effekt ∝ ½ · C · V² · f. Energi = effekt · tid.</>,
         ]}
       />
 
@@ -38,9 +38,9 @@ export function OppsummeringF2() {
         oppgaver={[
           { kilde: "K26 oppgave 5.5", kunne: "Ny kjøretid etter optimalisering, og prosentvis forbedring (35 / 31 − 1 ≈ 12,9 %)." },
           { kilde: "D24 oppgave 1.3", kunne: "Adressen i lw." },
-          { kilde: "D25 oppgave 1.2", kunne: "Verdien i andi, i binær og heksadesimal." },
-          { kilde: "D25 oppgave 1.3", kunne: "Adressen i sw med negativ offset." },
-          { kilde: "K26 oppgave 1.2 og 1.3", kunne: "Dekode 0xFF6A0293 til felt og instruksjon." },
+          { kilde: "D25 oppgave 1.2", kunne: "Maskinkode for andi med heksadesimal konstant." },
+          { kilde: "D25 oppgave 1.3", kunne: "Maskinkode for sw med negativ offset." },
+          { kilde: "K26 oppgave 1.2", kunne: "Dekode 0xFF6A0293 til felt og instruksjon." },
         ]}
       />
     </div>
