@@ -397,7 +397,7 @@ export function SimKoherens() {
   const sisteBuss = stegListe[stegListe.length - 1]?.buss ?? "Ingen";
   return (
     <Simboks tittel="Cachekoherens: to kjerner, ett minnested X">
-      <SimIntro eksempel={"To kjerner med hver sin cache kan ha en kopi av samme minnested. MSI-protokollen holder kopiene like. Samme type som 22D oppgave 1.4."} gitt={"Operasjonene som kjerne A og B utfører, valgt i simuleringen."} finn={"Tilstanden i hver cache (M, S eller I) etter hver operasjon."} />
+      <SimIntro eksempel={"To kjerner med hver sin cache kan ha en kopi av samme minnested. MSI-protokollen holder kopiene like. Samme problem som 22D oppgave 1.4."} gitt={"Operasjonene som kjerne A og B utfører, valgt i simuleringen."} finn={"Tilstanden i hver cache (M, S eller I) etter hver operasjon."} />
       <Delt
         venstre={<>
           <div className="t4160-f12-knapperad" role="group" aria-label="Handlinger">
