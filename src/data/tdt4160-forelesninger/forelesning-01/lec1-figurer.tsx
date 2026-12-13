@@ -161,10 +161,10 @@ export function FigurFemKomponenter() {
       <Boks x={184} y={130} w={262} h={46} tittel="Datasti" sub="utfører beregningene" s={sti} />
       <Tx x={192} y={146} bold size={12} fill={sti.tekst}>5</Tx>
 
-      <Boks x={500} y={56} w={130} h={120} tittel="Minne" sub="program og data" s={minne} />
-      <Tx x={508} y={72} bold size={12} fill={minne.tekst}>3</Tx>
-      <Pil x1={498} y1={92} x2={472} y2={92} farge={minne.side} tekst="les" ty={84} />
-      <Pil x1={472} y1={150} x2={498} y2={150} farge={sti.side} tekst="skriv" ty={142} />
+      <Boks x={510} y={56} w={120} h={120} tittel="Minne" sub="program og data" s={minne} />
+      <Tx x={518} y={72} bold size={12} fill={minne.tekst}>3</Tx>
+      <Pil x1={508} y1={92} x2={472} y2={92} farge={minne.side} tekst="les" ty={84} />
+      <Pil x1={472} y1={150} x2={508} y2={150} farge={sti.side} tekst="skriv" ty={142} />
 
       <Pil x1={234} y1={252} x2={234} y2={198} farge={io.side} />
       <Boks x={160} y={252} w={148} h={40} tittel="Inndata" s={io} />
