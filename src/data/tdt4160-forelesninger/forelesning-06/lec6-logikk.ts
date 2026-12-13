@@ -471,9 +471,15 @@ export function fmaxGHz(latensPs: number, slackPs = 200): number {
   return 1000 / (latensPs + slackPs);
 }
 
-// Tiden per instruksjon i ps for en fordeling. Brukes til å sammenligne de to prosessorene.
+// Enkeltsyklus: klokken er fast og lik den lengste stien blant instruksjonene som kjøres, og hver instruksjon
+// bruker én sykel. Klokken kan ikke variere per instruksjon, så tiden er lik for alle instruksjonene.
+export function enkeltsyklusKlokke(fordeling: Record<InstruksjonsType, number>): number {
+  return Math.max(...(Object.keys(fordeling) as InstruksjonsType[]).filter(t => fordeling[t] > 0).map(enkeltsyklusLatens));
+}
+
+// Tiden per instruksjon i ps for en fordeling, uten slack. Brukes til å sammenligne de to prosessorene.
 export function tidPerInstruksjon(fordeling: Record<InstruksjonsType, number>) {
-  const enkelt = (Object.keys(fordeling) as InstruksjonsType[]).reduce((s, t) => s + fordeling[t] * enkeltsyklusLatens(t), 0);
+  const enkelt = enkeltsyklusKlokke(fordeling);
   const flersykel = cpi(fordeling) * flersyklusKlokke();
   return { enkelt, flersykel };
 }

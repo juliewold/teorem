@@ -284,10 +284,15 @@ export function Tema66() {
         <li>Klokken er felles, så den må vente på den lengste stien, selv om andre instruksjoner er kortere.</li>
         <li>Forsinkelsen i registre og multipleksere er utelatt i eksemplet. Forelesningen sier at «alle andre latenser er så små at vi kan se bort fra dem».</li>
       </ul>
-      <p>Porter, koblinger og setup-tid, og den verst tenkelige kritiske stien i en ALU, står i ekstraforelesning 2 (D22 oppgave 7). Den gjentas ikke her.</p>
+      <p>Eksamen D22 oppgave 7 regner kritisk sti i en 2-bit ALU med forsinkelse per port. Den oppgaven er ikke gjennomgått her.</p>
 
       <h3>3. Enkeltsyklus mot flersykel</h3>
-      <p>I flersykelprosessoren er klokkeperioden det lengste steget, 200 ps. Med CPI 4,10 for læreboken-blandingen blir tiden 820 ps per instruksjon. Enkeltsyklus gir 638 ps. Med denne fordelingen er flersykelprosessoren altså litt tregere, selv om klokken er raskere.</p>
+      <p><strong>Oppgitt:</strong> latensene i tabellen og antall sykler per instruksjonstype. <strong>Beregnet:</strong> klokkeperioden, CPI og tiden per instruksjon.</p>
+      <ul>
+        <li><strong>Enkeltsyklus:</strong> klokkeperioden er den lengste stien, 800 ps (lw). Alle instruksjoner bruker én periode, så hver tar 800 ps.</li>
+        <li><strong>Flersykel:</strong> klokkeperioden er det lengste steget, 200 ps. Med CPI 4,10 for eksempelfordelingen blir tiden 4,10 · 200 ps = 820 ps per instruksjon.</li>
+      </ul>
+      <p>Med denne fordelingen er flersykelprosessoren altså litt tregere, selv om klokken er fire ganger raskere. Det skyldes at CPI-en er over 4. Tiden blir annerledes med andre fordelinger, og du kan prøve dem under.</p>
       <SimYtelse />
       <p className="t4160-merk">Tallene er forenklet, og setup-tid og overhead for registre og multipleksere er utelatt.</p>
     </div>

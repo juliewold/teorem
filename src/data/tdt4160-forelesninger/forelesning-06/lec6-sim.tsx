@@ -4,7 +4,7 @@ import { INAKTIV_STIL, ROLLE_FOR } from "../shared/farger";
 import { FeltBits, FeltBits8, FeltRad, FigurTallinje, Merke, MellomRad } from "./lec6-visuelt";
 import {
   DOUBLE, SINGLE, TOY_MAKS, addisjonSteg, bitsFraFelt,
-  brokTilBinaer, cpi, enkeltsyklusLatens, feltFraBits, fmaxGHz, flersyklusKlokke, klasse, multiplikasjonSteg, tidPerInstruksjon,
+  brokTilBinaer, cpi, enkeltsyklusKlokke, feltFraBits, fmaxGHz, flersyklusKlokke, klasse, multiplikasjonSteg, tidPerInstruksjon,
   tilFlyttall, toyFraBits, toyNeste, toyTilFlyttall, toyVerdi, verdi,
   type Felt, type Format, type InstruksjonsType, type Tapt, type ToyFelt,
 } from "./lec6-logikk";
@@ -400,7 +400,7 @@ export function SimRegning() {
 // ---- Simulering 5: CPI og tid per instruksjon ----
 
 const MIKSER: { navn: string; fordeling: Record<InstruksjonsType, number> }[] = [
-  { navn: "Læreboken (20 % lw, 8 % sw, 62 % R, 10 % beq)", fordeling: { lw: 0.2, sw: 0.08, R: 0.62, beq: 0.1 } },
+  { navn: "Eksempel (20 % lw, 8 % sw, 62 % R, 10 % beq)", fordeling: { lw: 0.2, sw: 0.08, R: 0.62, beq: 0.1 } },
   { navn: "Bare R-type", fordeling: { lw: 0, sw: 0, R: 1, beq: 0 } },
   { navn: "Mye lw", fordeling: { lw: 0.5, sw: 0.1, R: 0.3, beq: 0.1 } },
 ];
@@ -410,7 +410,7 @@ export function SimYtelse() {
   const m = MIKSER[valgt];
   const { enkelt, flersykel } = tidPerInstruksjon(m.fordeling);
   const cpiVerdi = cpi(m.fordeling);
-  const enkeltSyklus = Math.max(...(Object.keys(m.fordeling) as InstruksjonsType[]).filter(t => m.fordeling[t] > 0).map(enkeltsyklusLatens));
+  const enkeltSyklus = enkeltsyklusKlokke(m.fordeling);
   return (
     <div className="t4160-sim">
       <SimIntro eksempel={"Enkeltsyklus mot flersykel for en gitt fordeling av instruksjoner. Klokkeperioden og CPI bestemmer tiden per instruksjon."} gitt={"Instruksjonsfordelingen du velger, og sykler per instruksjonstype. Egne tall, ikke eksamensoppgave."} finn={"Klokkeperiode, CPI og tid per instruksjon for begge prosessorene."} />
@@ -428,7 +428,7 @@ export function SimYtelse() {
           </tbody>
         </table>
         <p className="t4160-sim-merk">
-          Maksfrekvens i enkeltsyklus: {fmaxGHz(enkeltSyklus).toFixed(2)} GHz (med 200 ps slack, som i forelesningen). Dette er en forenklet sammenligning uten overhead for registre og multipleksere.
+          Maksfrekvens i enkeltsyklus: {fmaxGHz(enkeltSyklus).toFixed(2)} GHz (med 200 ps slack, som i forelesningen). Tidene i tabellen bruker ingen slack, og de er en forenklet sammenligning uten overhead for registre og multipleksere.
         </p>
       </div>
     </div>
