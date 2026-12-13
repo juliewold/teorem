@@ -265,30 +265,41 @@ export function FigurCpuGpu() {
 // GPU-mikroarkitekturen som i kildesiden for forelesningen: én instruksjon sendes til alle SIMD-banene, og hver bane
 // har sine egne registre og sin lese-/skrive-enhet. Adressene samles før de går ut på nettet og til minnet.
 export function FigurGpuMikro() {
-  const baner = Array.from({ length: 8 }, (_, i) => i);
-  const x = (i: number) => 52 + i * 48;
+  const baner = Array.from({ length: 16 }, (_, i) => i);
+  const x0 = 14;
+  const steg = 27;
+  const senter = (i: number) => x0 + i * steg + 12;
+  const prosessor = f12Stil("prosessor");
+  const linje = { stroke: "var(--muted)", strokeWidth: 1.2 } as const;
+  const ramme = { fill: "none", stroke: "var(--muted)", strokeWidth: 0.8 } as const;
   return (
-    <figure className="t4160-f12-figur" aria-label="GPU-mikroarkitektur: én instruksjon til mange SIMD-baner, adresser samles før nettet og minnet">
-      <svg viewBox="0 0 460 240" className="t4160-f12-svg" role="img">
-        <Boks x={52} y={6} w={356} h={22} rolle="tilstand" størrelse={10}>Instruksjonsregister</Boks>
+    <figure className="t4160-f12-figur" aria-label="GPU-mikroarkitektur: én instruksjon til 16 SIMD-baner, adresser samles før nettet og minnet">
+      <svg viewBox="0 0 460 280" className="t4160-f12-svg" role="img">
+        <Boks x={14} y={4} w={429} h={20} rolle="tilstand" størrelse={9}>Instruksjonsregister</Boks>
         {baner.map(i => (
           <g key={i}>
-            <line x1={x(i) + 20} y1={28} x2={x(i) + 20} y2={44} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
-            <rect x={x(i)} y={44} width={40} height={62} rx={5} style={{ fill: "var(--surface)", stroke: f12Stil("prosessor").c, strokeWidth: 1.5 }} />
-            <Tekst x={x(i) + 20} y={53} størrelse={7} farge="var(--muted)">{`bane ${i}`}</Tekst>
-            <Boks x={x(i) + 4} y={57} w={32} h={16} rolle="prosessor" størrelse={8}>Reg</Boks>
-            <Boks x={x(i) + 4} y={79} w={32} h={20} rolle="data" størrelse={8}>LSU</Boks>
-            <line x1={x(i) + 20} y1={106} x2={x(i) + 20} y2={120} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+            <line x1={senter(i)} y1={24} x2={senter(i)} y2={40} style={linje} />
+            <rect x={x0 + i * steg} y={40} width={24} height={110} rx={3} style={{ fill: "var(--surface)", stroke: prosessor.c, strokeWidth: 1.2 }} />
+            <path d={`M${senter(i) - 7} 47 H${senter(i) + 7} L${senter(i)} 59 Z`} style={{ fill: "none", stroke: prosessor.c, strokeWidth: 1 }} />
+            <rect x={x0 + i * steg + 2} y={64} width={20} height={26} rx={2} style={ramme} />
+            <Tekst x={senter(i)} y={74} størrelse={6} farge="var(--muted)">Reg</Tekst>
+            <Tekst x={senter(i)} y={84} størrelse={5} farge="var(--muted)">1K×32</Tekst>
+            <rect x={x0 + i * steg + 2} y={96} width={20} height={44} rx={2} style={ramme} />
+            <Tekst x={senter(i)} y={120} størrelse={6} farge="var(--muted)">LSU</Tekst>
+            <line x1={senter(i)} y1={150} x2={senter(i)} y2={158} style={linje} />
           </g>
         ))}
-        <Boks x={52} y={120} w={356} h={22} rolle="tilstand" størrelse={10}>Samling av adresser (address coalescing)</Boks>
-        <line x1={230} y1={142} x2={230} y2={156} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
-        <Boks x={52} y={156} w={356} h={20} rolle="synk" størrelse={10}>Forbindelsesnett</Boks>
-        <line x1={150} y1={176} x2={150} y2={192} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
-        <line x1={330} y1={176} x2={330} y2={192} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
-        <Boks x={52} y={192} w={196} h={24} rolle="minne" størrelse={10}>Lokalt minne, 64 KB</Boks>
-        <Boks x={262} y={192} w={146} h={24} rolle="minne" størrelse={10}>Globalt minne</Boks>
-        <Tekst x={230} y={232} farge="var(--muted)" størrelse={10}>Samme instruksjon for alle banene, hver med sitt dataelement</Tekst>
+        <line x1={senter(0)} y1={158} x2={senter(15)} y2={158} style={linje} />
+        <line x1={95} y1={158} x2={95} y2={176} style={linje} />
+        <line x1={266} y1={158} x2={266} y2={176} style={linje} />
+        <Boks x={14} y={176} w={162} h={22} rolle="tilstand" størrelse={9}>Samling av adresser</Boks>
+        <Boks x={196} y={176} w={140} h={22} rolle="synk" størrelse={9}>Forbindelsesnett</Boks>
+        <line x1={95} y1={198} x2={95} y2={220} style={linje} />
+        <line x1={266} y1={198} x2={266} y2={220} style={linje} />
+        <path d="M336 187 H393 V220" style={{ ...linje, fill: "none" }} />
+        <Boks x={14} y={220} w={322} h={26} rolle="minne" størrelse={9}>Lokalt minne, 64 KB</Boks>
+        <Boks x={344} y={220} w={99} h={26} rolle="minne" størrelse={9}>Globalt minne</Boks>
+        <Tekst x={230} y={268} farge="var(--muted)" størrelse={10}>Samme instruksjon for alle banene, hver med sitt dataelement</Tekst>
       </svg>
       <figcaption className="t4160-f12-merk">En warp er en gruppe tråder som kjører samme instruksjon. Det er én SIMD-instruksjon, og den går til alle banene samtidig. LSU er lese- og skriveenheten til banen.</figcaption>
     </figure>
@@ -341,7 +352,7 @@ export function FigurMsi() {
   const buss = { fill: "none", stroke: "var(--muted)", strokeDasharray: "5 4" } as const;
   return (
     <figure className="t4160-f12-figur" aria-label="Tilstandene I, S og M i MSI-protokollen med de seks overgangene">
-      <svg viewBox="0 0 460 272" className="t4160-f12-svg" role="img">
+      <svg viewBox="0 -24 480 300" className="t4160-f12-svg" role="img">
         <defs>
           <marker id="f12-pil" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" style={{ fill: "var(--muted)" }} />
@@ -358,6 +369,12 @@ export function FigurMsi() {
         <Tekst x={390} y={202} størrelse={10} farge={m.tekst}>endret,</Tekst>
         <Tekst x={390} y={215} størrelse={10} farge={m.tekst}>eneste kopi</Tekst>
 
+        {/* Selvsløyfer: I ved bussforespørsler, S ved lesing og ved andres lesing, M ved lesing og skriving */}
+        <path d="M36 178 C 0 156 0 224 36 202" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={buss} />
+        <path d="M214 22 C 196 -12 264 -12 246 22" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={kjerne} />
+        <Tekst x={230} y={-10} størrelse={10}>Les, eller annen les: ingen endring</Tekst>
+        <path d="M428 178 C 470 154 470 218 428 202" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={kjerne} />
+        <Tekst x={390} y={252} størrelse={10}>Les og skriv: treff</Tekst>
         {/* I til S: kjernen leser, og den har ikke kopien */}
         <path d="M66 151 Q34 70 196 30" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={kjerne} />
         <Tekst x={40} y={40} anker="start" størrelse={10}>Les: bom</Tekst>
@@ -379,7 +396,7 @@ export function FigurMsi() {
         <path d="M358 224 Q230 268 102 224" className="t4160-f12-pil" markerEnd="url(#f12-pil)" style={buss} />
         <Tekst x={230} y={262} størrelse={10}>Annen skriver: skriv tilbake, ugyldig</Tekst>
       </svg>
-      <figcaption className="t4160-f12-merk">Heltrukne piler er kjernens egne forespørsler. Stiplede piler er forespørsler fra bussen, fra en annen kjerne.</figcaption>
+      <figcaption className="t4160-f12-merk">Heltrukne piler er kjernens egne forespørsler. Stiplede piler er forespørsler fra bussen, fra en annen kjerne. Selvsløyfen på I står for bussforespørsler som ikke endrer tilstanden.</figcaption>
     </figure>
   );
 }
