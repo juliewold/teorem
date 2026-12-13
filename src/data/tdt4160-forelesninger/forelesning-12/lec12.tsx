@@ -51,7 +51,22 @@ export function Tema121() {
       </p>
 
       <h3>Flynns taksonomi</h3>
-      <p>Flynn deler maskiner etter to spørsmål: én eller flere instruksjonsstrømmer, og én eller flere datastrømmer. Velg en klasse og se hva den gjør.</p>
+      <p>
+        Flynn deler maskiner etter to spørsmål: har vi én eller flere <strong>instruksjonsstrømmer</strong> (hva som gjøres), og én eller flere{" "}
+        <strong>datastrømmer</strong> (hvilke data det gjøres på)? To ja/nei-spørsmål gir fire klasser.
+      </p>
+      <table className="t4160-f12-tabell">
+        <thead>
+          <tr><th>Klasse</th><th>Instruksjonsstrømmer</th><th>Datastrømmer</th><th>Eksempel</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>SISD</td><td>1</td><td>1</td><td>En enkel prosessor, som den vi har bygget i kurset</td></tr>
+          <tr><td>SIMD</td><td>1</td><td>mange</td><td>SIMD-instruksjoner i en CPU, og GPU-er</td></tr>
+          <tr><td>MISD</td><td>mange</td><td>1</td><td>Sjelden i praksis. Samme data behandles av flere ulike programmer, for eksempel for å oppdage feil</td></tr>
+          <tr><td>MIMD</td><td>mange</td><td>mange</td><td>En multiprosessor, der hver kjerne kjører sitt eget program</td></tr>
+        </tbody>
+      </table>
+      <p>Velg en klasse i simuleringen og se hva den gjør.</p>
       <SimFlynn />
 
       <h3>Eksamensoppgaver</h3>
@@ -89,7 +104,9 @@ export function Tema122() {
 
       <h3>Formelen</h3>
       <p>
-        Den sekvensielle delen <span className="t4160-f12-tall-inline">(1 − f)</span> står fast, og den parallelle delen <span className="t4160-f12-tall-inline">f</span> deles på p.
+        Her er <span className="t4160-f12-tall-inline">f</span> andelen av kjøretiden på én prosessor som kan parallelliseres, et tall mellom 0 og 1.
+        <span className="t4160-f12-tall-inline"> p</span> er antall prosessorer. Speedup er forholdet mellom kjøretiden på én prosessor og kjøretiden på p prosessorer,
+        så den har ingen enhet. Den sekvensielle delen <span className="t4160-f12-tall-inline">(1 − f)</span> står fast, og den parallelle delen <span className="t4160-f12-tall-inline">f</span> deles på p.
         Speedup er <span className="t4160-f12-tall-inline">1 / ((1 − f) + f / p)</span>. Når p vokser uendelig, nærmer speedup seg <span className="t4160-f12-tall-inline">1 / (1 − f)</span>.
         Det er den samme Amdahls lov som i tema 1.4 i F2.
       </p>
@@ -165,12 +182,28 @@ export function Tema123() {
       <p>
         Med delt minne kan tilgangene være like raske (UMA) eller ulike (NUMA). Da er plasseringen av data avgjørende for ytelsen.
       </p>
+      <p>
+        Hvorfor ikke bare ett stort minne for alle? Jo flere kjerner, jo flere som ber om minne samtidig. En felles buss og ett minne blir flaskehalsen.
+        Distribuert minne unngår det ved at hver node har sitt eget minne, og kommuniserer med meldinger når den trenger data fra en annen node.
+      </p>
       <SimMinne />
 
       <h3>Flerkjerneprosessorer</h3>
       <p>
         En flerkjerneprosessor er et delt minne-system. Hver kjerne har private L1- og L2-cacher. L2-cachene er koblet til en delt siste cache (LLC) via et nettverk på brikken (NoC).
         Bom i LLC går til minnekontrolleren og hovedminnet. Kjernene deler altså LLC og minnet, mens de nærmeste nivåene er private.
+        Tallene fra lysarkene: L1 er rundt 32 kiB og har en trefftid på rundt 3 klokkesykler, og L2 er rundt 1 MiB.
+        L1 er liten fordi den må være rask, og L2 er større fordi den tåler litt lengre tid.
+      </p>
+      <h3>Hvorfor trengs synkronisering?</h3>
+      <p>
+        To prosesser kjører samtidig, og de deler minne. Prosess 0 skriver 0 til adresse 4 og leser adresse 8. Prosess 1 skriver 1 til adresse 8 og leser adresse 4.
+        Før kjøringen er minnet: adresse 8 har verdien 7, og adresse 4 har verdien 3. Hvilke verdier får x1 og x2?
+      </p>
+      <p>
+        Det avhenger av rekkefølgen. Hvis prosess 0 blir ferdig først, er x1 = 7 og x2 = 0. Hvis prosess 1 blir ferdig først, er x1 = 1 og x2 = 3.
+        Hvis skrivingene skjer først og lesingene etterpå, er x1 = 1 og x2 = 0. Uten synkronisering kan altså programmet gi ulike svar fra gang til gang.
+        Med sekvensiell konsistens (se tema 12.4) er x1 = 7 og x2 = 3 ikke mulig, fordi hver prosess må se sine egne operasjoner i programrekkefølge.
       </p>
 
       <h3>Synkronisering</h3>
@@ -214,11 +247,18 @@ export function Tema124() {
       </Maal>
 
       <h3>Simulering først</h3>
+      <p>
+        To kjerner, A og B, har hver sin cache. Begge kan lese samme adresse og få en kopi. Hvis A så skriver en ny verdi, får B en gammel kopi.
+        Det er koherensproblemet: kopiene må holdes i samsvar, ellers ser kjernene ulike verdier for samme adresse.
+      </p>
       <p>Velg «Eksempel fra læreboken». Det er figur 5.40 i læreboken, med de samme handlingene og verdiene. Prøv deretter egne handlinger.</p>
       <SimKoherens />
 
       <h3>Tilstandene i MSI</h3>
       <p>Hver kopi er i én av tre tilstander. Overgangene skjer når en kjerne leser eller skriver, eller når bussen sender en melding.</p>
+      <p>
+        <strong>I</strong> (invalid) betyr at kopien er ugyldig. <strong>S</strong> (shared) betyr at kopien er lik minnet, og at flere kan ha den samtidig.
+      </p>
       <p>
         Tilstanden M betyr at kopien er endret, og at den er den eneste gyldige kopien. Minnet er da utdatert, og kopien er <strong>skitten</strong>.
         Når en annen kjerne leser, skriver kjernen med M den endrede verdien tilbake til minnet og går til S. Når en annen kjerne skriver, må den endrede verdien skrives tilbake før den nye kopien lages, og den gamle kopien blir ugyldig (I).
@@ -281,7 +321,7 @@ export function Tema125() {
       <h3>Heterogene datamaskiner</h3>
       <FigurHeterogen />
       <p>
-        Dataparallellitet og lite forgrening gir SIMD-enheter, mens forgrening og lite parallellitet passer for CPU-en.
+        Mye dataparallellitet og lite forgrening passer for SIMD-enheter. Mye forgrening og irregulær kontrollflyt passer for CPU-en.
         Derfor fordeler vi oppgavene mellom enhetene, slik figuren under viser. Å hente og dekode en instruksjon kan bruke 10 til 4000 ganger så mye energi som én addisjon (Dally m.fl., 2020).
       </p>
       <FigurArbeidsfordeling />
@@ -357,12 +397,14 @@ export function Tema126() {
 
       <h3>Formlene</h3>
       <ul className="t4160-f12-liste">
-        <li><strong>Operasjonsintensitet (AI):</strong> operasjoner per byte hentet fra minnet.</li>
-        <li><strong>Knekkpunktet:</strong> topp / båndbredde. Under det er programmet minnebegrenset.</li>
-        <li><strong>Oppnåelig ytelse:</strong> min(båndbredde · AI, topp).</li>
+        <li><strong>Operasjonsintensitet (AI):</strong> operasjoner per byte hentet fra minnet, i FLOP/byte. FLOP er flyttalsoperasjoner.</li>
+        <li><strong>Toppytelse:</strong> maskinens beregningskapasitet, i GFLOP/s.</li>
+        <li><strong>Båndbredde:</strong> hvor mange GB per sekund minnet kan levere.</li>
+        <li><strong>Knekkpunktet:</strong> topp / båndbredde, i FLOP/byte. Under det er programmet minnebegrenset.</li>
+        <li><strong>Oppnåelig ytelse:</strong> min(båndbredde · AI, topp), i GFLOP/s.</li>
       </ul>
       <p>
-        Enhetene må stemme. GFLOP/s delt på GB/s gir FLOP/byte, og det er derfor AI i FLOP/byte passer med båndbredden i GB/s.
+        Enhetene henger sammen: (GB/s) · (FLOP/byte) = GFLOP/s. Derfor gir båndbredden i GB/s og AI i FLOP/byte en grense for ytelsen i GFLOP/s.
       </p>
       <p>
         Den teoretiske toppen er et tak, ikke garantert ytelse. Et program som ligger under taket, utnytter ikke maskinen fullt ut.
@@ -415,11 +457,11 @@ export function OversiktF12() {
 
       <h3>Læringsmål og eksamen</h3>
       <ul className="t4160-f12-liste">
-        <li><strong>T7.1</strong> Hvorfor uavhengige program er enklere å parallellisere, Amdahls lov, sterk og svak skalering, og Flynns taksonomi: tema 12.1 og 12.2. Eksamen: Ord. 25 oppgave 8 (D25 8.2), og Kont. 25 oppgave 5.1 (K25 5.1).</li>
-        <li><strong>T7.1</strong> Roofline-modellen og operasjonsintensitet: tema 12.6. Ingen tidligere eksamensoppgave bruker Roofline direkte. Oppgavene i tema 12.6 bruker operasjoner per byte fra K24 oppgave 5.</li>
-        <li><strong>T7.2</strong> Delt og distribuert minne, flerkjerneprosessorer, UMA og NUMA, og synkronisering: tema 12.3. Eksamen: Kont. 25 oppgave 5.2 (K25 5.2).</li>
-        <li><strong>T7.2</strong> Cachekoherens og minnekonsistens: tema 12.4. Koherens har ingen oppgave i læringsutbyttedokumentets liste. Oppgavene 22D 1.4 og 22K 9 er relevante, men de står ikke der.</li>
-        <li><strong>T7.3</strong> Heterogene datamaskiner, GPU-arkitektur og programmeringsmodell, likheter med SIMD og vektorprosessorer, og domenespesifikke akseleratorer: tema 12.5. Eksamen: Kont. 25 oppgave 5.3 og 5.4 (K25 5.3 og 5.4), og Kont. 24 oppgave 5 (K24 5.1 og 5.2).</li>
+        <li><strong>T7.1</strong> Tema 12.1 og 12.2. Eksamen: D25 oppgave 8.2 og K25 oppgave 5.1.</li>
+        <li><strong>T7.1</strong> Tema 12.6. Eksamen: K24 oppgave 5.1 og 5.2.</li>
+        <li><strong>T7.2</strong> Tema 12.3. Eksamen: K25 oppgave 5.2.</li>
+        <li><strong>T7.2</strong> Tema 12.4. Eksamen: 22D oppgave 1.4 og 22K oppgave 9.</li>
+        <li><strong>T7.3</strong> Tema 12.5. Eksamen: K25 oppgave 5.3 og 5.4.</li>
       </ul>
 
       <h3>Forenklinger i modellen</h3>
@@ -427,12 +469,11 @@ export function OversiktF12() {
         <li>Amdahl-simuleringen antar at den sekvensielle delen står fast, og at kommunikasjonen vokser lineært med antall prosessorer. Det er en modell, ikke en måling.</li>
         <li>Konsistensmodellen er sekvensiell konsistens. Maskinvare kan tillate flere utfall, og det løses med minnebarrierer.</li>
         <li>Roofline bruker desimale enheter: 1 GB = 10⁹ byte, og 1 GFLOP = 10⁹ operasjoner.</li>
-        <li>GPU-en er forklart med warper og SIMT. Grafikkpipelinen står ikke i pensum for T7.3, og er utelatt.</li>
+        <li>GPU-en er forklart med warper og SIMT. Grafikkpipelinen er utelatt.</li>
       </ul>
 
       <p className="t4160-merk">
-        Læreboken etter læringsutbyttedokumentet: T7.1 kapittel 6.1 til 6.3 og 6.11. T7.2 kapittel 6.4, 6.5, 6.8, 6.6, 6.7 og 6.19, pluss 5.10 og 2.11.
-        T7.3 kapittel 6.6 og 6.7. Kapittel 6.14 er ikke med, fordi dokumentet markerer det som urimelig tidkrevende.
+        Læreboken: kapittel 2.11, 5.10, 6.1 til 6.8, 6.11 og 6.19. Figur 5.40 viser MSI-eksemplet, og figur 6.19 viser Roofline-modellen.
       </p>
     </div>
   );
