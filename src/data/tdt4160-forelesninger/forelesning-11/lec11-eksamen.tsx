@@ -97,9 +97,9 @@ export function EksamenK21D() {
           <p>Sensorveiledningen godtar også en 16-bit form.</p>
         </>
       }
-      kildenote={<>Løsningen følger sensorveiledningen. Forklaringen der kaller de to rammebitene «virtuell side». Det er rammenummeret som settes inn, og kortet bruker det.</>}
+      kildenote={<>Sensorveiledningen kaller de to bitene «virtuell side». I kortet er det rammenummeret som settes inn i den fysiske adressen.</>}
       merk={
-        <p className="t4160-f11-merk">Flere sider har samme ramme. Side 0, 2, 4 og 6 ligger alle i ramme 0. Det er ikke mulig uten delt minne, så tabellen er et regneeksempel. Dette er vår egen vurdering.</p>
+        <p className="t4160-f11-merk">Flere sider har samme ramme. Side 0, 2, 4 og 6 ligger alle i ramme 0. Det betyr delt minne, som ikke tas med i forelesningen, så tabellen er bare en regneøvelse.</p>
       }
     />
   );
@@ -212,7 +212,7 @@ export function EksamenK23K6() {
               <p>2²⁰ · 4 byte = 2²² byte = <Tall rolle="verdi">4 MB</Tall>.</p>
             </Steg>
             <Steg tittel="Del b: 64 bit" hvorfor="Antall rader vokser med 2 opphøyd i antall VPN-bit, så en flat tabell blir for stor.">
-              <p>64 − 12 = 52 bit VPN, altså 2⁵² rader à 4 byte = 2⁵⁴ byte, omtrent 16 PB. Det er mye mer enn hele minnet.</p>
+              <p>64 − 12 = 52 bit VPN, altså 2⁵² rader à 4 byte = 2⁵⁴ byte, altså 16 PiB. Det er mye mer enn hele minnet.</p>
             </Steg>
           </LosningSteg>
         </>
@@ -220,7 +220,7 @@ export function EksamenK23K6() {
       svar={
         <>
           <p>Sidetabellen er <strong>4 MB</strong>.</p>
-          <p>Med 64 bit adresser blir en flat tabell omtrent <strong>16 PB</strong> (2⁵⁴ byte). Løsningen er hierarkiske sidetabeller, der tabellen deles i nivåer. Ulempen er at hver oversettelse må gå flere oppslag, en «page walk».</p>
+          <p>Med 64 bit adresser blir en flat tabell <strong>16 PiB</strong> (2⁵⁴ byte). Løsningen er hierarkiske sidetabeller, der tabellen deles i nivåer. Ulempen er at hver oversettelse må gå flere oppslag, en «page walk».</p>
         </>
       }
       kildenote={<>Del a og del b følger løsningsforslaget. Trinnene i utregningen er skrevet ut her.</>}
@@ -275,7 +275,7 @@ export function EksamenD24() {
           </Steg>
         </LosningSteg>
       }
-      kildenote={<>Hovedpunktene følger løsningsforslaget: isolasjon, oversettelse nær prosessoren, og TLB. Forklaringen om at sidetabellen ligger i minnet, og at oversettelsen derfor må hurtigbufferes, er vår egen. Læreboken sier det på side 588.</>}
+      kildenote={<>Hovedpunktene følger løsningsforslaget: isolasjon, oversettelse nær prosessoren, og TLB. Forklaringen om at sidetabellen ligger i minnet, og at oversettelsen derfor må hurtigbufferes, er vår egen. Den står i læreboken kapittel 5.7.</>}
       svar={<p>Virtuelt minne skiller programmets adresser fra de fysiske adressene. En fordel er at programmer kan isoleres fra hverandre. Oversettelsen går raskt fordi en TLB lagrer adresseoversettelsene.</p>}
     />
   );
