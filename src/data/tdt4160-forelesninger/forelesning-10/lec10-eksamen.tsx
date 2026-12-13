@@ -626,7 +626,7 @@ export function EksamenD24Speedup() {
 export function EksamenOrd21Hierarki() {
   return (
     <Eksamenskort
-      kilde="Ord. 21 (november) oppgave 2 og 3 · Minnehierarki"
+      kilde="21D oppgave 2 og 3 · Minnehierarki"
       oppgave={
         <>
           <p>Oppgave 2: Dra minnetypene inn i riktig boks i trekanten, basert på hvilke faktorer som er prioritert: kapasitet, aksesstid eller balansen mellom dem.</p>

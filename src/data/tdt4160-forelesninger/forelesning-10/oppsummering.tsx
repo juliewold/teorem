@@ -49,10 +49,10 @@ export function OppsummeringF10() {
       <h3>Må kunne løse på eksamen</h3>
       <OppsummeringEksamen
         oppgaver={[
-          { kilde: "K25 oppgave 4.2–4.4", kunne: "Adresseformat, taglagring og treff eller bom." },
+          { kilde: "K25 oppgave 4.2–4.4", kunne: "Adresseformat og taglagring." },
           { kilde: "D25 oppgave 7.1–7.4", kunne: "Adresseformat og aksesstid." },
           { kilde: "D24 oppgave 5.2–5.4", kunne: "Adresseinndeling, aksesstid og speed-up med to nivåer." },
-          { kilde: "K26 oppgave 6", kunne: "Aksesstid med flere nivåer, og CPI." },
+          { kilde: "K26 oppgave 6.1–6.4", kunne: "Aksesstid med to nivåer, og størrelsen på hurtigbufferet." },
           { kilde: "23D oppgave 6", kunne: "Cache med 4-veis settassosiativ og 2 sett." },
           { kilde: "K24 oppgave 4.3", kunne: "Replacement policy: hvilken linje som kastes." },
         ]}
