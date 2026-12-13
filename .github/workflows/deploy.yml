@@ -13,12 +13,15 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+
+    outputs:
+      changed_urls: ${{ steps.indexnow.outputs.urls }}
 
     steps:
       - name: Checkout
@@ -41,6 +44,12 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
+      - name: Compare public pages with the current deployment
+        id: indexnow
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 scripts/seo/indexnow.py compare
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -56,3 +65,17 @@ jobs:
     steps:
       - name: Deploy
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: [build, deploy]
+    if: needs.build.outputs.changed_urls != '' && needs.build.outputs.changed_urls != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notify IndexNow
+        env:
+          CHANGED_URLS: ${{ needs.build.outputs.changed_urls }}
+        run: python3 scripts/seo/indexnow.py submit
