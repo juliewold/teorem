@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ROLLE_FOR, rolleStil } from "../shared/farger";
+import { SimIntro } from "../shared/simulering";
 
 // Minneteknologiene i T6.2. Tallene er typiske verdier for 2020, fra læreboken (tabell over minneteknologiene).
 const MINNETEKNOLOGIER = [
@@ -84,6 +85,7 @@ export function SimSram() {
   const rad = (i: number) => 60 + i * 44;
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"En SRAM-celle i en rad med fire celler: adressen velger rad, og latchene lagrer eller viser verdien."} gitt={"Adressen og verdien du velger i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilken rad som aktiveres, og hva som skrives og leses."} />
       <div className="t4160-f10-kontroller">
         <div role="group" aria-label="Adresse">
           <span className="t4160-f10-teller">Adresse</span>
@@ -194,6 +196,7 @@ export function SimDram() {
   const hoyde = (ladning / 100) * 124;
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"En DRAM-celle med én kondensator og én transistor. Ladningen lekker, og må oppfriskes."} gitt={"Verdien i cellen, valgt i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Når verdien er gyldig, og når cellen må oppfriskes."} />
       <div className="t4160-sim-knapper" role="group" aria-label="Styr DRAM-cellen">
         <button type="button" className="t4160-knapp" onClick={() => skriv(1)}>Skriv 1</button>
         <button type="button" className="t4160-knapp" onClick={() => skriv(0)}>Skriv 0</button>
