@@ -389,8 +389,8 @@ export function OversiktF6() {
           <tr><td>T3.3 Motivere for flyttall, og prinsippene for addisjon og multiplikasjon i maskinvare</td><td>Tema 6.1 og 6.3</td><td>Ikke eget spørsmål</td></tr>
           <tr><td>T3.3 Konvertere fra desimaltall til flyttall og motsatt</td><td>Tema 6.1 og 6.2</td><td>D25 5.1–5.2, K26 3.1–3.4</td></tr>
           <tr><td>T4.1 Mikroarkitekturen til flersykelprosessoren</td><td>Tema 6.4</td><td>K26 4.1–4.2</td></tr>
-          <tr><td>T4.1 Kontrollenheten som tilstandsmaskin, og sammenhengen med kontrollordet</td><td>Tema 6.5</td><td>K26 4.1–4.2, D24 3</td></tr>
-          <tr><td>T4.1 Fordeler og ulemper sammenliknet med enkeltsykel</td><td>Tema 6.4 og 6.6</td><td>Ikke eget spørsmål</td></tr>
+          <tr><td>T4.1 Kontrollenheten som tilstandsmaskin, og sammenhengen med kontrollordet</td><td>Tema 6.5</td><td>K26 4.1–4.2, D24 3. Eldre: 21d oppgave 9 (annen ISA)</td></tr>
+          <tr><td>T4.1 Fordeler og ulemper sammenliknet med enkeltsykel</td><td>Tema 6.4 og 6.6</td><td>D24 3 (første del, 3 poeng)</td></tr>
           <tr><td>T4.2 Begrepet kritisk sti</td><td>Tema 6.6</td><td>Ikke eget spørsmål her</td></tr>
         </tbody>
       </table>
