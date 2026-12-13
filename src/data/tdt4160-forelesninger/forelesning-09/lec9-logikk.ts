@@ -27,9 +27,9 @@ export const TILSTAND_TEKST: Record<Exclude<Tilstand, "">, string> = {
   D: "dispatch: får plass i ROB og i issue buffer, etter renaming",
   V: "i issue buffer, venter på operander",
   R: "i issue buffer og klar, men enheten er opptatt",
-  E: "utstedt fra issue buffer og utføres i enheten",
-  F: "utført, venter på commit i programrekkefølge",
-  C: "commit: skrevet til registeret i programrekkefølge",
+  E: "utføres i enheten (utførelse)",
+  F: "write-back: resultatet er sendt til ROB, venter på commit i programrekkefølge",
+  C: "commit: ROB skriver verdien til registeret, i programrekkefølge",
   U: "gir unntak",
   X: "forkastet (tømt)",
 };
@@ -406,10 +406,11 @@ export const FIRE_EKSEMPEL: Instr[] = [
   { id: "I4", tekst: "add x7, x5, x2", op: "add", rd: "x7", kilder: ["x5", "x2"], enhet: "alu", lat: 1 },
 ];
 
-// Spekulasjon: grenen I2 er predikert ikke tatt, men er tatt. I3 og I4 er feil sti, og I5 og I6 er riktig sti.
+// Spekulasjon: grenen I2 er predikert ikke tatt, men er tatt. Med x1 = 1 er bne tatt, så prediksjonen er feil.
+// I3 og I4 er feil sti, og I5 og I6 er riktig sti.
 export const SPEK_SPOR: Instr[] = [
   { id: "I1", tekst: "addi x1, x0, 1", op: "addi", rd: "x1", kilder: ["x0"], enhet: "alu", lat: 1 },
-  { id: "I2", tekst: "beq x1, x0, slutt", op: "beq", rd: null, kilder: ["x1"], enhet: "alu", lat: 1, forgrening: true },
+  { id: "I2", tekst: "bne x1, x0, slutt", op: "bne", rd: null, kilder: ["x1"], enhet: "alu", lat: 1, forgrening: true },
   { id: "I3", tekst: "lw x3, 0(x1)", op: "lw", rd: "x3", kilder: ["x1"], enhet: "mem", lat: 2 },
   { id: "I4", tekst: "add x4, x3, x1", op: "add", rd: "x4", kilder: ["x3", "x1"], enhet: "alu", lat: 1 },
 ];
@@ -418,7 +419,8 @@ export const SPEK_KORREKT: Instr[] = [
   { id: "I6", tekst: "add x6, x5, x1", op: "add", rd: "x6", kilder: ["x5", "x1"], enhet: "alu", lat: 1 },
 ];
 
-// Unntak: den første instruksjonen gir unntak (for eksempel ugyldig minneadresse). De senere er ferdige først.
+// Unntak: den første instruksjonen gir unntak når den skal committes (i eksemplet er adressen gyldig, så unntaket er antatt).
+// De senere er ferdige først.
 export const UNNTAK_EKSEMPEL: Instr[] = [
   { id: "I1", tekst: "lw x3, 0(x1)", op: "lw", rd: "x3", kilder: ["x1"], enhet: "mem", lat: 2 },
   { id: "I2", tekst: "add x4, x2, x2", op: "add", rd: "x4", kilder: ["x2"], enhet: "alu", lat: 1 },
