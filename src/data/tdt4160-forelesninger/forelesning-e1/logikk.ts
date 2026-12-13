@@ -2,7 +2,7 @@
 // (tests/tdt4160-ekstraforelesning-1.test.mjs). Et bit er 0 eller 1. Bitmønstre skrives med den mest signifikante biten først.
 
 export type Bit = 0 | 1;
-export type Port = "AND" | "OR" | "NAND" | "NOR";
+export type Port = "AND" | "OR" | "NAND" | "NOR" | "NOT";
 
 // Kombinerende overstrek. Brukes når en variabel er inverter, for eksempel Ā.
 export const STREK = "̅";
@@ -14,9 +14,11 @@ export function inverter(a: Bit): Bit {
   return a === 1 ? 0 : 1;
 }
 
-// Utgangen til en port med to innganger. NAND og NOR er AND og OR med en inverter på utgangen.
+// Utgangen til en port. Inverteren har én inngang, og b brukes ikke. NAND og NOR er AND og OR med en inverter på utgangen.
 export function portUt(port: Port, a: Bit, b: Bit): Bit {
   switch (port) {
+    case "NOT":
+      return inverter(a);
     case "AND":
       return AND(a, b);
     case "OR":
