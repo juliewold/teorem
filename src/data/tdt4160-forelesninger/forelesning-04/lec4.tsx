@@ -5,7 +5,7 @@ import { Legende } from "../forelesning-03/lec3-figurer";
 import { DatastiLab } from "./lec4-datasti";
 import { KomponentGalleri, KomponentKobling } from "./lec4-komponenter";
 import { FigurAktiveDeler, FigurMultipleksere, FigurUtvidelse } from "./lec4-visuelt";
-import { EksamenD24Kontroll, EksamenD24Pc, EksamenD24Utvid, EksamenD25Utvidelse, EksamenK25Kontroll, EksamenK26Identifiser, EksamenK26Sw, SubMerknad } from "./lec4-eksamen";
+import { EksamenD24Kontroll, EksamenD24Pc, EksamenD24Roller, EksamenD24Utvid, EksamenD25Utvidelse, EksamenK25Kontroll, EksamenK25Lw, EksamenK26Identifiser, EksamenK26Sw, SubMerknad } from "./lec4-eksamen";
 
 // Forelesning 4: enkeltsykelprosessor. Eksamen styrer innholdet. Datastien er hovedpunktet, og den vises steg for steg.
 // Fargeregelen er den samme som i forelesning 3 (docs/tdt4160-pedagogisk-standard.md).
@@ -30,6 +30,14 @@ export function Tema41() {
       <Mal>
         <KunnskapsTag type="maa" /> <span>Hva hver komponent gjør, og hvilke verdier den tar og gir</span>
       </Mal>
+      <h3>Hva en enkeltsykelprosessor er</h3>
+      <p>En enkeltsykelprosessor utfører hver instruksjon i én klokkesyklus. Klokkeperioden må derfor romme den tyngste instruksjonen, og de andre instruksjonene venter.</p>
+      <p>Prosessoren må kunne hente instruksjonen fra minnet, lese minst ett register, skrive høyst ett register, lese og skrive minne, og endre PC ved hopp.</p>
+      <ul className="t4160-merk-liste">
+        <li><strong>Kombinatorisk logikk</strong> har utganger som bare avhenger av inngangene akkurat nå. Den husker ingenting.</li>
+        <li><strong>Sekvensiell logikk</strong> husker en verdi mellom klokkesyklusene. PC, registerfila og minnene er sekvensielle.</li>
+      </ul>
+      <p>En enkeltsykelprosessor er derfor nesten bare kombinatorisk logikk. Unntakene er PC, registerfila og minnene.</p>
       <Legende />
       <KomponentGalleri />
       <h3>Hvordan komponentene henger sammen</h3>
@@ -40,6 +48,8 @@ export function Tema41() {
       <Figur tekst="ALUSrc velger om ALU-en får rs2 eller imm. MemtoReg velger hva som skrives til registerfila. PCSrc velger neste PC.">
         <FigurMultipleksere />
       </Figur>
+      <h3>Zero og AND-porten</h3>
+      <p>Et betinget hopp tas bare når to ting er sanne: instruksjonen er et betinget hopp (Branch = 1), og ALUen finner at verdiene er like (Zero = 1). En AND-port gir PCSrc = Branch og Zero, og PCSrc velger PC + imm bare når begge er 1.</p>
     </div>
   );
 }
@@ -82,7 +92,7 @@ export { Tema43 } from "./lec4-kontroll";
 export function Tema44() {
   return (
     <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">Eksamensoppgavene i denne forelesningen gjelder kontrollsignaler, PC og utvidelser av prosessoren. Løs dem selv før du åpner forslaget til svar.</p>
+      <p className="t4160-ingress">Eksamensoppgavene i denne forelesningen gjelder kontrollsignaler, veien en instruksjon går gjennom datastien, og utvidelser av prosessoren. Løs dem selv før du åpner forslaget til svar.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>Sette opp kontrollordet og forklare hvordan instruksjonen utføres</span>
         <KunnskapsTag type="slaa" /> <span>Figuren og ALU control-tabellen i oppgaven</span>
@@ -95,6 +105,8 @@ export function Tema44() {
       <EksamenD24Kontroll />
 
       <h3>2. Å følge en instruksjon gjennom datastien</h3>
+      <EksamenK25Lw />
+      <EksamenD24Roller />
       <EksamenD24Pc />
 
       <h3>3. Utvidelser av prosessoren</h3>
@@ -118,7 +130,7 @@ export function OversiktF4() {
       </p>
 
       <h3>Fargeregelen</h3>
-      <p>Samme rolle har samme farge i hele faget, også i datastien. Verdien som kommer ut av registerfila er rs1-farge, og verdien som skrives tilbake er rd-farge.</p>
+      <p>Samme rolle har samme farge i hele faget, også i datastien. Read data 1 har rs1-farge, Read data 2 har rs2-farge, og verdien som skrives tilbake til registerfila har rd-farge.</p>
       <Legende />
 
       <h3>Slik bruker du forelesningen</h3>
