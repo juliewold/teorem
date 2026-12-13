@@ -5,7 +5,7 @@ import { FeltBits, FeltBits8, FigurTallinje } from "./lec6-visuelt";
 import { KritiskStiFigur } from "./lec6-kritisk";
 import { FlersyklusDatasti, FlersyklusLab } from "./lec6-datasti";
 import { SimIeee, SimKonvertering, SimRegning, SimToy, SimYtelse } from "./lec6-sim";
-import { EKSAMENSSIGNAL, LAREBOKSIGNAL, LATENS_PS, SINGLE, SYKEL_BEGRUNNELSE, TILSTANDER, tilFlyttall, toyFraBits } from "./lec6-logikk";
+import { EKSAMENSSIGNAL, FORLOP, LAREBOKSIGNAL, LATENS_PS, SINGLE, SYKEL_BEGRUNNELSE, TILSTANDER, TILSTANDSNAVN, tilFlyttall, toyFraBits } from "./lec6-logikk";
 
 // Forelesning 6: flyttall og flersykelprosessoren. Eksamen styrer innholdet, og figurene og simuleringene
 // forklarer hvert steg. Rollefargene er de samme som i forelesning 3, 4 og 5.
@@ -201,6 +201,7 @@ export function Tema64() {
         <li><strong>Ulempe:</strong> hver instruksjon bruker flere sykler, så ytelsen per instruksjon kan bli lavere.</li>
         <li><strong>Ulempe:</strong> kontrollenheten blir mer komplisert, fordi den må vite hvilket steg den er i.</li>
       </ul>
+      <p>Hvis alt skjer i én syklus, må klokken vente på den tregeste instruksjonen, lw. Når hver syklus bare bruker ett minne- eller ALU-steg, kan klokken gå raskere. Prisen er at en instruksjon tar flere sykler.</p>
 
       <h3>2. Datastien</h3>
       <p>Verdier som brukes i senere sykler, må lagres i registre. Det gir fem nye registre:</p>
@@ -213,6 +214,39 @@ export function Tema64() {
       <Figur tekst="Datastien. Minne og ALU brukes flere ganger per instruksjon, og de nye registrene holder verdier mellom syklusene.">
         <FlersyklusDatasti />
       </Figur>
+
+      <h3>3. Hva skjer i hver syklus</h3>
+      <p>Tabellen viser tilstandene for hver instruksjonstype, én rad per klokkesyklus. Tallet før tilstanden er nummeret i tilstandsdiagrammet i tema 6.5. «–» betyr at instruksjonstypen ikke bruker en sykel til dette.</p>
+      <div style={{ overflowX: "auto" }}>
+        <table className="t4160-tabell">
+          <thead>
+            <tr><th>Syklus</th>{(["R", "lw", "sw", "beq"] as const).map(t => <th key={t}>{t}</th>)}</tr>
+          </thead>
+          <tbody>
+            {[0, 1, 2, 3, 4].map(i => (
+              <tr key={i}>
+                <td>{i + 1}</td>
+                {(["R", "lw", "sw", "beq"] as const).map(t => {
+                  const tilstand = FORLOP[t][i];
+                  return <td key={t}>{tilstand === undefined ? "–" : `${tilstand} · ${TILSTANDSNAVN[tilstand]}`}</td>;
+                })}
+              </tr>
+            ))}
+            <tr>
+              <td><strong>Antall sykler</strong></td>
+              {(["R", "lw", "sw", "beq"] as const).map(t => <td key={t}><strong>{FORLOP[t].length}</strong></td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Hva skjer, og hvorfor:</p>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">1</span><strong>Hent:</strong> PC sendes til minnet, og instruksjonen lagres i IR. ALU-en er ledig, så PC + 4 regnes ut samtidig. Alle instruksjonstyper trenger dette.</li>
+        <li><span className="t4160-steg-nr">2</span><strong>Dekod og les registre:</strong> registerverdiene lagres i A og B. Instruksjonstypen er nå kjent, så vi vet hva som skal skje videre.</li>
+        <li><span className="t4160-steg-nr">3</span><strong>Utfør:</strong> ALU-en gjør operasjonen. R-type regner A op B, lw og sw regner adressen A + imm, og beq sammenligner A og B. Resultatet lagres i ALUOut, fordi det skal brukes i neste sykel.</li>
+        <li><span className="t4160-steg-nr">4</span><strong>Minne eller skriv:</strong> lw leser minnet inn i MDR, sw skriver til minnet, og R-type skriver ALUOut til registeret. Minnet kan bare brukes til én ting per sykel.</li>
+        <li><span className="t4160-steg-nr">5</span><strong>Skriv fra minne:</strong> bare lw trenger denne syklusen. Verdien i MDR skrives til registeret.</li>
+      </ol>
     </div>
   );
 }
