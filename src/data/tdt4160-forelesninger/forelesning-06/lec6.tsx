@@ -274,6 +274,15 @@ export function Tema65() {
 
       <h3>3. Kontrollordet i hver tilstand</h3>
       <p>Kontrollordet er utgangen fra tilstanden. Kombinert logikk regner ut neste tilstand og kontrollordet fra den nåværende tilstanden og opcode-en.</p>
+      <p><strong>Slik finner du kontrollsignalene i en syklus:</strong></p>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">1</span>Finn instruksjonstypen fra opcode: R, lw, sw eller beq.</li>
+        <li><span className="t4160-steg-nr">2</span>Finn tilstanden for syklusen i tabellen i tema 6.4.</li>
+        <li><span className="t4160-steg-nr">3</span>Les kontrollordet for tilstanden. Signaler som ikke trengs der er X.</li>
+        <li><span className="t4160-steg-nr">4</span>Sjekk at signalene gir riktig del av datastien. Multiplekserne velger kilden, og skrivesignalene bestemmer hvilke registre som oppdateres.</li>
+      </ol>
+      <p><strong>Sammenhengen med datastien:</strong> datastien er den samme i alle sykler. Det er tilstanden som avgjør hva som skjer i den. Tilstandsregisteret holder tilstanden for den nåværende syklusen, og opcode og tilstand avgjør neste tilstand.</p>
+      <p><strong>Oppgitt og beregnet:</strong> i en eksamensoppgave er datastien og signalnavnene oppgitt. Tilstandene og verdien til hvert signal i hver syklus må du finne selv.</p>
       <details className="t4160-utvid">
         <summary>Kontrollordet for alle ni tilstandene</summary>
       <div style={{ overflowX: "auto" }}>
