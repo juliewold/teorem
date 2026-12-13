@@ -40,21 +40,30 @@ export function Tema91() {
       </p>
       <Mal>
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: parallellitet i tid og i rom</span>
-        <span className="t4160-kt t4160-kt-maa">Må kunne selv: fordeler og ulemper med static multi-issue</span>
+        <span className="t4160-kt t4160-kt-grunn">Grunnforståelse: fordeler og ulemper med static multi-issue</span>
       </Mal>
 
-      <h3>1. Tid og rom</h3>
+      <h3>1. Hvorfor trenger vi mer?</h3>
+      <p>Samlebåndet vårt fra F7 og F8 har tre begrensninger:</p>
+      <ul>
+        <li><strong>Maks IPC er 1.</strong> Vi kan starte én instruksjon per syklus, uansett hvor mange enheter det finnes.</li>
+        <li><strong>Vi utfører i programrekkefølge.</strong> Når én instruksjon må vente, venter alle de andre også, selv om de er uavhengige.</li>
+        <li><strong>Alle R-type tar like lang tid.</strong> Heltallsaddisjon er enklere og raskere enn flyttallsaddisjon, men klokken må gå like raskt som den tregeste operasjonen.</li>
+      </ul>
+      <p>Vi trenger derfor både flere instruksjoner per syklus og en måte å finne parallellitet som ikke følger programrekkefølgen.</p>
+
+      <h3>2. Tid og rom</h3>
       <ul>
         <li><strong>Parallellitet i tid:</strong> samlebåndet deles i flere steg. Hvert steg jobber med en ny instruksjon, og den gamle går videre.</li>
         <li><strong>Parallellitet i rom:</strong> flere enheter jobber samtidig, og flere instruksjoner starter i samme syklus.</li>
         <li><strong>IPC og CPI:</strong> IPC er antall instruksjoner per syklus, og CPI er det motsatte. Superskalar gir høyere IPC.</li>
       </ul>
 
-      <h3>2. Samme program, to instruksjoner per syklus</h3>
+      <h3>3. Samme program, to instruksjoner per syklus</h3>
       <p>Det samme programmet, kjørt med én og med to instruksjoner per syklus. Se de to samlebåndene side om side.</p>
       <SimSuperskalar />
 
-      <h3>3. Static og dynamic multi-issue</h3>
+      <h3>4. Static og dynamic multi-issue</h3>
       <p>
         Ved <strong>static multi-issue</strong> setter kompilatoren sammen instruksjonene i pakker, og prosessoren følger pakkene.
         Det er enkel maskinvare, men kompilatoren må kjenne avhengighetene, og tomme plasser i pakkene blir sløsing.
@@ -63,11 +72,11 @@ export function Tema91() {
       </p>
 
       <ProvSelv
-        sporsmal={<p>Seks uavhengige instruksjoner skal kjøres med to per syklus. Hvor mange sykler trenger de, hvis vi ser bort fra oppstart?</p>}
-        svar={<p>Seks delt på to gir <strong>3 sykler</strong>. Simuleringen viser 6 sykler, fordi den også teller oppstart og den siste fullføringen.</p>}
+        sporsmal={<p>Simuleringen med to instruksjoner per syklus bruker 6 sykler for seks instruksjoner. Hvor mange sykler trenger de hvis vi ser bort fra oppstart og siste fullføring?</p>}
+        svar={<p>Seks delt på to gir <strong>3 sykler</strong>. Simuleringen bruker 6, fordi to sykler går til henting og dispatch før den første starter, og én sykel til siste commit.</p>}
       />
 
-      <h3>4. Eksamen: to eksempler på parallellitet</h3>
+      <h3>5. Eksamen: to eksempler på parallellitet</h3>
       <p>Her skal du gi eksempler på parallellitet, og bruke begrepene riktig.</p>
       <EksamenKontrollSuperskalar />
     </div>
@@ -85,7 +94,7 @@ export function Tema92() {
       </p>
       <Mal>
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: RAW, WAR og WAW, og avhengighetene som skaper dem</span>
-        <span className="t4160-kt t4160-kt-maa">Må kunne selv: hvordan renaming fjerner WAR og WAW</span>
+        <span className="t4160-kt t4160-kt-maa">Må forstå: hvordan renaming fjerner WAR og WAW</span>
       </Mal>
 
       <h3>1. Tre farer</h3>
@@ -94,6 +103,15 @@ export function Tema92() {
         <li><strong>WAR (skriving etter lesing):</strong> en eldre instruksjon leser et register, og en nyere skriver det. Hvis den nyere går først, leser den eldre feil verdi.</li>
         <li><strong>WAW (skriving etter skriving):</strong> to instruksjoner skriver samme register. Den eldste må ikke skrive sist.</li>
       </ul>
+      <p>Et eksempel på hver. Legg merke til hvilket register som er problemet, i hver linje.</p>
+      <table className="t4160-tabell">
+        <thead><tr><th>Fare</th><th>Eldste</th><th>Nyeste</th><th>Hva er problemet?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>RAW</strong></td><td><code>add x3, x2, x1</code></td><td><code>sub x7, x3, x6</code></td><td>sub trenger x3 etter at add har skrevet det. Den er ekte, og renaming kan ikke fjerne den.</td></tr>
+          <tr><td><strong>WAW</strong></td><td><code>add x3, x2, x1</code></td><td><code>sub x3, x5, x6</code></td><td>Begge skriver x3. Hvis sub blir ferdig først, ender x3 med feil verdi.</td></tr>
+          <tr><td><strong>WAR</strong></td><td><code>add x3, x2, x1</code></td><td><code>sub x2, x3, x6</code></td><td>add leser x2, og sub skriver x2. Hvis sub skriver først, leser add feil verdi.</td></tr>
+        </tbody>
+      </table>
 
       <h3>2. Finn avhengighetene, og se hva renaming gjør</h3>
       <p>Velg hvordan programmet kjøres. Legg merke til hvilke farer som forsvinner, og hvilke som står igjen.</p>
@@ -110,6 +128,11 @@ export function Tema92() {
         }
         svar={<p>Begge er <strong>RAW</strong>: <code>add</code> leser x1 og x2 etter at de er skrevet. Renaming fjerner ingen av dem, fordi verdiene må flyttes fra produsent til konsument.</p>}
       />
+
+      <p>
+        Renaming fungerer fordi hver instruksjon skriver til høyst ett register. Den kan derfor gi hver skriving et nytt fysisk
+        register, og peke de senere lesingene på riktig verdi.
+      </p>
 
       <h3>3. Eksamen: register renaming</h3>
       <p>Denne oppgaven spør om hva renaming gjør, og hvorfor det brukes. Løsningen viser hvilke farer som fjernes, og hva som blir igjen.</p>
@@ -132,8 +155,8 @@ export function Tema93() {
         og enheten er ledig. Fullføringen skjer likevel i programrekkefølge, fra ROB.
       </p>
       <Mal>
-        <span className="t4160-kt t4160-kt-maa">Må kunne selv: dispatch, issue buffer, funksjonelle enheter og ROB</span>
-        <span className="t4160-kt t4160-kt-maa">Må kunne selv: forskjellen på utførelsesrekkefølge og fullføringsrekkefølge</span>
+        <span className="t4160-kt t4160-kt-grunn">Grunnforståelse: prinsippene bak dispatch, issue buffer, enheter og ROB</span>
+        <span className="t4160-kt t4160-kt-maa">Må kunne selv: forskjellen på utførelse, write-back og commit</span>
       </Mal>
 
       <h3>1. Arkitekturen</h3>
@@ -142,21 +165,28 @@ export function Tema93() {
         <FigurArkitektur />
       </div>
       <p>
-        Læreboken (figur 4.73) deler stegene i tre: <strong>utstedelse</strong> i rekkefølge, <strong>utførelse</strong> ut av rekkefølge
-        og <strong>commit</strong> i rekkefølge. Slidene bruker «issue» om steget der instruksjonen forlater issue buffer og starter i enheten.
-        Her følger vi slidene: dispatch er når instruksjonen får plass i ROB og i bufferen, utstedelse er når den starter i enheten,
-        og commit er når resultatet skrives til registeret.
+        Læreboken (figur 4.73) deler stegene i tre: <strong>in-order issue</strong>, <strong>out-of-order execute</strong> og
+        <strong>in-order commit</strong>. Læreboken bruker «issue» om steget der instruksjonen kopieres inn i en reservation station. Det
+        er det vi kaller dispatch. Slidene bruker «issue» om steget der instruksjonen forlater issue buffer og starter i enheten.
+        Vi følger slidene for ordet «issue», og læreboken for figuren.
+      </p>
+      <p>
+        Issue buffer og reservation station gjør omtrent det samme: de holder instruksjonen til operandene og enheten er klare.
+        ROB er bufferen i commit-enheten i læreboken. Den har to oppgaver. Den holder rekkefølgen og resultatene, og den committer dem i rekkefølge.
       </p>
       <ul>
-        <li><strong>Dispatch:</strong> instruksjonen får en plass i ROB, og i issue buffer for sin enhetstype. Her skjer renaming.</li>
-        <li><strong>Issue buffer:</strong> instruksjonen venter her til operandene er klare. Den blir værende til enheten er ledig.</li>
-        <li><strong>ROB:</strong> holder programrekkefølgen. Instruksjonene fullføres og skriver registrene herfra, i den rekkefølgen de står.</li>
+        <li><strong>Dispatch:</strong> instruksjonen får en plass i ROB, og i issue buffer for sin enhetstype. Renaming skjer her.</li>
+        <li><strong>Issue buffer:</strong> instruksjonen venter her til operandene er klare, og den forlater bufferen når både operandene og enheten er klare.</li>
+        <li><strong>Utførelse:</strong> enheten regner ut resultatet. Det skjer bare når operandene er klare.</li>
+        <li><strong>Write-back:</strong> resultatet sendes til ROB og til instruksjoner som venter på det. Verdien er da klar, men ikke skrevet til registeret.</li>
+        <li><strong>Commit:</strong> ROB skriver verdien til registeret, i programrekkefølge. Først da endrer instruksjonen programmets tilstand.</li>
+        <li><strong>ROB:</strong> holder programrekkefølgen, og tar imot resultatene fra write-back. Den committer dem i den rekkefølgen de står.</li>
       </ul>
 
       <h3>2. Samme sekvens, i rekkefølge og ut av rekkefølge</h3>
       <p>
         I2 venter på lw, mens I3 er uavhengig. I rekkefølge må I3 vente på I2. Ut av rekkefølge kan I3 starte først, men den
-        blir ferdig og venter i F til I2 er fullført.
+        blir ferdig og venter i F til I1 og I2 er committet, for commit skjer i programrekkefølge.
       </p>
       <SimUtforelse />
 
@@ -185,7 +215,7 @@ export function Tema94() {
       </p>
       <Mal>
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: begrepet spekulasjon</span>
-        <span className="t4160-kt t4160-kt-maa">Må kunne selv: hvorfor ROB og renaming gir presise unntak</span>
+        <span className="t4160-kt t4160-kt-grunn">Grunnforståelse: hvorfor ROB og renaming gir presise unntak</span>
       </Mal>
 
       <h3>1. Feil prediksjon</h3>
@@ -202,8 +232,9 @@ export function Tema94() {
 
       <h3>2. Presise unntak</h3>
       <p>
-        Et unntak skal se ut som om alt før det er fullført, og ingenting etter det er gjort. ROB gir rekkefølgen, og renaming
-        holder de riktige verdiene. Så instruksjoner som er ferdige tidlig blir ikke fullført.
+        Et presist unntak betyr at alt før den feilende instruksjonen er committet, og at ingenting etter den har endret registrene.
+        Det er ikke nok at en instruksjon er ferdig. Den må også committes i rekkefølge. ROB gir rekkefølgen, og renaming holder
+        de riktige verdiene. En instruksjon som er ferdig tidlig, skriver derfor ikke over et register før eldre instruksjoner er committet.
       </p>
       <SimUnntak />
     </div>
@@ -275,7 +306,10 @@ export function Tema96() {
       <div className="t4160-f9-scroll">
         <FigurLokalitet />
       </div>
-      <p>Løkka i slide 33 går gjennom tabellen med addi x1, x1, 4. Hver iterasjon bruker den samme koden, og hver adresse er nabo til den forrige.</p>
+      <p>
+        Løkka på slide 22 går gjennom tabellen med <code>addi x1, x1, 4</code>. Hver iterasjon bruker den samme koden, og hver adresse
+        er 4 byte etter den forrige. Figuren under viser den samme ideen for C-eksemplet på slide 42.
+      </p>
 
       <h3>3. Nivåene</h3>
       <div className="t4160-f9-scroll">
@@ -310,9 +344,9 @@ export function OversiktF9() {
 
       <h3>Læringsmål og eksamen</h3>
       <ul className="t4160-f9-liste">
-        <li><strong>T5.2</strong> Presise unntak i ut-av-rekkefølge-prosessorer. Dekket i tema 9.3 og 9.4. Unntak i 5-stegssamlebåndet står i F8, og F8 og F9 dekker T5.2 samlet.</li>
+        <li><strong>T5.2</strong> Presise unntak i ut-av-rekkefølge-prosessorer. Dekket i tema 9.4. Unntak i 5-stegssamlebåndet står i F8, og F8 og F9 dekker T5.2 samlet.</li>
         <li><strong>T5.3</strong> Parallellitet i tid og i rom: tema 9.1. Eksamen: 23D oppgave 1 g.</li>
-        <li><strong>T5.3</strong> RAW, WAW og WAR, og avhengighetene som skaper dem: tema 9.2. Eksamen: November 2021 oppgave 1, og D25 oppgave 8.1.</li>
+        <li><strong>T5.3</strong> RAW, WAW og WAR, og avhengighetene som skaper dem: tema 9.2. Eksamen: desember 2021 (flervalg), og D25 oppgave 8.1.</li>
         <li><strong>T5.3</strong> Renaming fjerner WAR og WAW: tema 9.2. Eksamen: D25 oppgave 8.1.</li>
         <li><strong>T5.3</strong> Static multi-issue, fordeler og ulemper: tema 9.1. Ikke eget eksamensspørsmål.</li>
         <li><strong>T5.3</strong> Dynamic multi-issue (ut-av-rekkefølge): tema 9.3. Ikke eget eksamensspørsmål.</li>
@@ -331,7 +365,7 @@ export function OversiktF9() {
         <li>Unntaket gjelder én instruksjon per kjøring. Det finnes ingen multiplikator og ingen flyttallsenhet.</li>
       </ul>
       <p className="t4160-merk">
-        Læreboken: kapittel 4.11 og 4.31 for superskalar og ut-av-rekkefølge, og kapittel 5.1 for minnehierarkiet.
+        Læreboken: kapittel 4.11 for superskalar og ut-av-rekkefølge, 4.12 for virkelige prosessorer, og kapittel 5.1 for minnehierarkiet.
         Figurene er laget for dette læremiddelet, og bruker samme rollefarger som F7 og F8.
       </p>
       <Tegnforklaring />

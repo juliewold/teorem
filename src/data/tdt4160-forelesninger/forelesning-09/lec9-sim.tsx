@@ -300,8 +300,8 @@ export function SimUnntak() {
     <div className="t4160-f9-sim">
       <SimIntro eksempel={"Presise unntak: en instruksjon som gir unntak blir ikke fullført, og senere instruksjoner forkastes."} gitt={"Hvilken instruksjon som gir unntak, valgt i simuleringen. Egen illustrasjon."} finn={"Hvilke instruksjoner som er committet når unntaket skjer."} />
       <p className="t4160-merk">
-        I1 gir et unntak. I2, I3 og I4 er ferdige før I1 er ferdig. De er likevel ikke fullført, og blir forkastet. Da
-        ser programmet ut som om ingen av dem har kjørt, og unntaket er presist.
+        I1 gir et unntak når den skal committes. I2 og I3 er ferdige før det, men de er ikke committet, og de blir forkastet.
+        I4 venter på I2 og I3, og blir forkastet før den starter. Da ser programmet ut som om ingen av dem har kjørt, og unntaket er presist.
       </p>
       <Stegkontroll t={aktiv} maks={r.sykler} sett={setT} />
       <Tidslinje r={r} vis={aktiv} etikett="Presist unntak: I1 gir unntak" />
