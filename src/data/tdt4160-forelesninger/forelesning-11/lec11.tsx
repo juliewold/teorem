@@ -36,17 +36,33 @@ export function Tema111() {
         Flere program kjører samtidig, men de kan ikke få hvert sitt minne. Hvis alle programmer kan skrive hvor som helst, kan de skrive over hverandres data.
         Virtuelt minne gir hvert program sitt eget adresserom. Operativsystemet bestemmer hvilke fysiske sider som brukes.
       </p>
+      <p>Vi vil oppnå tre ting:</p>
+      <ul className="t4160-f11-liste">
+        <li><strong>Isolasjon:</strong> et program kan ikke lese eller skrive andre programmers minne.</li>
+        <li><strong>Deling:</strong> flere programmer kan bruke det samme fysiske minnet, uten å vite hvor de andre ligger.</li>
+        <li><strong>Større adresserom:</strong> et program kan bruke flere sider enn det fysiske minnet har plass til, fordi sidene kan ligge på disk.</li>
+      </ul>
 
       <h3>Sider i stedet for bytes</h3>
       <p>
         Minnet deles i sider, typisk 4 kB. Den virtuelle adressen deles i to: et <strong>virtuelt sidenummer (VPN)</strong> og en <strong>offset</strong>.
-        Ved oversettelse byttes VPN ut med et <strong>fysisk sidenummer (PPN)</strong>. Offset står uendret, fordi den peker til samme byte inni siden.
+        Ved oversettelse byttes VPN ut med et <strong>fysisk sidenummer (PPN)</strong>. Offset står uendret, fordi den peker til samme byte inni siden,
+        og siden har samme størrelse i begge adresserom.
       </p>
+      <p>Antall bit i hver del følger av tallene:</p>
+      <ul className="t4160-f11-liste">
+        <li><strong>Offset</strong> = log₂(sidestørrelse). En side på 4 kB gir 12 bit.</li>
+        <li><strong>VPN</strong> = adressebredde − offset. 32 bit og 4 kB gir 20 bit.</li>
+        <li><strong>PPN</strong> = log₂(fysisk minne / sidestørrelse). 1 GiB og 4 kB gir 18 bit, som i figur 5.25 i læreboken.</li>
+      </ul>
       <FigurAdresseDeling o={{ adressebit: 16, sidestorrelse: 2048, fysiskStorrelse: 8192 }} adresse={10609} />
       <FigurVaPa o={{ adressebit: 16, sidestorrelse: 2048, fysiskStorrelse: 8192 }} adresse={10609} ramme={2} />
 
       <h3>Sider i adresserommet og i minnet</h3>
-      <p>Hver virtuelle side har en plass i det fysiske minnet, en ramme, bare når den er i bruk. Sider som ikke er i minnet, ligger på disk.</p>
+      <p>
+        En virtuell side som er i bruk, har en plass i det fysiske minnet. Den plassen kalles en <strong>ramme</strong>, og den har samme størrelse som en side.
+        Læreboken kaller den physical page, og eksamen kaller den ramme. Sider som ikke er i minnet, ligger på disk.
+      </p>
       <FigurVirtuellFysisk antallVirtuelle={8} rammer={4} kart={{ 0: 3, 2: 0, 3: 1, 5: 2 }} />
 
       <h3>Hvem gjør hva</h3>
@@ -100,6 +116,12 @@ export function Tema112() {
       </Maal>
 
       <h3>Oversettelsen steg for steg</h3>
+      <p>Oversettelsen har tre steg:</p>
+      <ul className="t4160-f11-liste">
+        <li>VPN velger raden i sidetabellen.</li>
+        <li>Gyldig-bit må være 1. Er den 0, gir det sidefeil.</li>
+        <li>Rammen settes foran offset, og offset står uendret.</li>
+      </ul>
       <p>Gå gjennom ett eksempel. Hvert steg står igjen, så du kan følge utregningen.</p>
       <SimOversett />
 
@@ -150,6 +172,16 @@ export function Tema113() {
         en side kan ligge i hvilken som helst plass. Når den er full, kastes en side ut etter LRU-regelen. Den siden som er lengst siden brukt, kastes først.
       </p>
       <p>
+        Typisk har vi én TLB for instruksjoner og én for data, så de ikke gir strukturfare. Maskinvaren kan også slå opp i sidetabellen selv, som kalles
+        en page table walker. Da blir en bom billigere.
+      </p>
+      <p>Treff eller bom avgjøres i tre steg:</p>
+      <ul className="t4160-f11-liste">
+        <li>VPN fra adressen sammenlignes med alle oppføringene i TLB-en.</li>
+        <li>Treff: oppføringen er gyldig og har samme VPN. Rammen settes foran offset.</li>
+        <li>Bom: rammen hentes fra sidetabellen, og legges inn i TLB-en.</li>
+      </ul>
+      <p>
         Treffraten er andelen av tilgangene som gir treff. En bom er dyr, fordi oversettelsen må hentes fra minnet før minneforespørselen kan starte.
       </p>
       <SimTlb />
@@ -158,11 +190,13 @@ export function Tema113() {
         <summary>Utvidelse: hurtigbuffer som er virtuelt indeksert og fysisk merket</summary>
         <p>
           Hurtigbuffen kan slå opp linja med den virtuelle adressen, så lenge indeks og blokkoffset ligger i sideoffset. Da er de like før og etter oversettelsen.
-          Taggen er de øverste bitene i den fysiske adressen (PPN), og den sjekkes mot svaret fra TLB-en. Fordi taggen er fysisk, kan samme blokk ikke ligge i hurtigbufferen under to virtuelle adresser.
+          Taggen er de fysiske bitene over indeks og blokkoffset, og den sjekkes mot svaret fra TLB-en. To virtuelle adresser for samme fysiske blokk velger
+          derfor samme sett, og taggen viser at det er samme blokk.
         </p>
         <FigurCacheDeling o={EKSEMPEL.oppsett} c={EKSEMPEL.cache} adresse={EKSEMPEL.adresse} ppn={EKSEMPEL.ramme} />
         <p>
-          Læreboken har 4 kB sider i figur 5.30, men FastMATH har 16 kB sider. Da får indeks og blokkoffset plass i sideoffset.
+          Figur 5.30 i læreboken antar 4 kB sider, men FastMATH har 16 kB sider. Med 16 kB sider er sideoffset 14 bit. Indeks (8 bit) og blokkoffset (6 bit)
+          bruker 14 bit, så de får plass i sideoffset.
         </p>
       </details>
 
@@ -201,20 +235,38 @@ export function Tema114() {
         en TLB-bom fra en sidefeil.
       </Maal>
 
-      <h3>Tre typer bom</h3>
+      <h3>Tre ting kan mangle</h3>
+      <p>
+        Det er tre ulike ting som kan mangle, og de må holdes fra hverandre. <strong>TLB-bom</strong>: oversettelsen mangler i TLB-en.
+        <strong> Cache-bom</strong>: blokka mangler i hurtigbufferen. <strong>Sidefeil</strong>: siden mangler i minnet. Bare sidefeilen går til disk.
+      </p>
       <FigurUtfall />
 
-      <h3>Sidefeil og TLB-bom</h3>
+      <h3>Hva skjer ved sidefeil</h3>
+      <p>En sidefeil skjer når load-instruksjonen treffer en side som ikke er i minnet. Lysarkene viser tre steg:</p>
+      <ol className="t4160-f11-liste">
+        <li>Prosessoren fullfører de eldre instruksjonene og gir et unntak. PC peker på load-instruksjonen.</li>
+        <li>Operativsystemet bytter til systemmodus, lagrer tilstanden til prosessen, henter siden fra disk, oppdaterer sidetabellen og TLB-en, og bytter tilbake.</li>
+        <li>Load-instruksjonen kjøres på nytt, og den treffer nå i TLB-en.</li>
+      </ol>
       <p>
-        En sidefeil er svært dyr. Skriving til disk kan ta millioner av klokkesykler, og modellen bruker 1 000 000. Operativsystemet henter siden fra disk,
-        oppdaterer sidetabellen og TLB-en, og kjører instruksjonen på nytt.
+        Sidefeil er svært dyr. Forelesningen sier at den tar tusenvis av klokkesykler, og læreboken sier millioner. Modellen bruker 1 000 000 for å vise
+        hvor mye dyrere en sidefeil er enn en TLB-bom.
+      </p>
+
+      <h3>Sideerstatning</h3>
+      <p>
+        Når minnet er fullt, må operativsystemet velge en ramme å frigjøre. En side kan legges i hvilken som helst ramme, så operativsystemet kan velge fritt.
+        Simuleringen bruker LRU: siden som er lengst siden brukt, kastes ut. Hvis siden er endret (dirty-bit = 1), må den skrives tilbake til disk først.
+        Læreboken bruker write-back for virtuelt minne, fordi write-through ville vært for tregt.
       </p>
       <SimSidefeil />
 
       <h3>Beskyttelse</h3>
       <p>
         Hver prosess har sin egen sidetabell. En prosess kan bare lese og skrive sider som står i sin egen tabell. Systemmodus kan endre tabellene, mens brukermodus
-        ikke kan. Bytte mellom modus skjer med systemkall (ecall) og systemretur (sret). Hver rad har også en skrivetilgang-bit. Et forsøk på å skrive til en side
+        ikke kan. Bytte mellom modus skjer med systemkall (ecall) og systemretur (sret). Bytte mellom prosesser kalles et kontekstbytte: operativsystemet lagrer tilstanden
+        til den ene prosessen og gjenoppretter den andre. Hver rad har også en skrivetilgang-bit. Et forsøk på å skrive til en side
         som bare har lesetilgang, gir et unntak.
       </p>
 
@@ -257,6 +309,11 @@ export function Tema115() {
       <p>Velg et utfall, og se hvilke nivåer som brukes. Tidene er klokkesykler i modellen.</p>
       <SimOppslag />
 
+      <p>
+        TLB-en, hurtigbufferen, hovedminnet og disken henger sammen. TLB-en gir den fysiske adressen, hurtigbufferen gir dataene, hovedminnet holder dataene
+        som er i bruk, og disken brukes bare ved sidefeil. Ved treff i både TLB og hurtigbuffer er det to oppslag. Ved bom i en av dem må neste nivå hentes.
+      </p>
+
       <details className="t4160-f11-utvid">
         <summary>Utvidelse: hvilke kombinasjoner av bom kan skje?</summary>
         <p>Her er alle kombinasjonene der minst ett nivå er en bom. Se på radene der TLB-en treffer, men siden ikke er i minnet. De er umulige.</p>
@@ -267,6 +324,10 @@ export function Tema115() {
       <p>
         Effektiv aksesstid legger sammen tiden for TLB, sidetabell ved TLB-bom, sidefeil og dataaksessen.
         Med 99 % treff og ingen sidefeil blir det 1 + 0,01 · 100 + 100 = 102 klokkesykler.
+      </p>
+      <p>
+        Hvert ledd svarer til ett trinn. TLB-oppslaget (1) gjelder alle tilganger. Sidetabellen (100) gjelder bare TLB-bommene, altså 1 %. Dataaksessen (100)
+        gjelder alle. Tallene er verdier i modellen, ikke målinger.
       </p>
       <SimYtelse />
 
@@ -331,19 +392,20 @@ export function OversiktF11() {
 
       <h3>Læringsmål og eksamen</h3>
       <ul className="t4160-f11-liste">
-        <li><strong>T6.3</strong> Oversettelse fra virtuell til fysisk adresse, og arbeidsfordelingen mellom maskinvare og programvare: tema 11.1 og 11.2. Eksamen: Ord. 21 oppgave 4 (21D), og Kont. 23 oppgave 5 (23K).</li>
-        <li><strong>T6.3</strong> TLB for rask adresseoversettelse: tema 11.3. Eksamen: Ord. 25 oppgave 7 (D25 7.5).</li>
-        <li><strong>T6.3</strong> Beskyttelse mellom prosesser, og håndtering av sidefeil: tema 11.4. Eksamen: Ord. 24 oppgave 5.5 (D24 5.5).</li>
-        <li><strong>T6.3</strong> Virtuell maskin: tema 11.5. Ingen oppgave i læringsutbyttedokumentet dekker den direkte.</li>
-        <li><strong>T6.1</strong> Minneaksesstid og ytelse, med TLB og sidetabell i regnestykket: tema 11.5. Eksamen: Kont. 23 oppgave 6 (23K 6).</li>
+        <li><strong>T6.3</strong> Oversettelse fra virtuell til fysisk adresse, og arbeidsfordelingen mellom maskinvare og programvare: tema 11.1 og 11.2. Eksamen: 21D oppgave 4, og 23K oppgave 5.</li>
+        <li><strong>T6.3</strong> TLB for rask adresseoversettelse: tema 11.3. Eksamen: D25 oppgave 7.5.</li>
+        <li><strong>T6.3</strong> Beskyttelse mellom prosesser, og håndtering av sidefeil: tema 11.4. Eksamen: D24 oppgave 5.5.</li>
+        <li><strong>T6.3</strong> Virtuell maskin: tema 11.5. Ingen eksamensoppgave er knyttet til den her.</li>
+        <li><strong>T6.1</strong> Minneaksesstid og ytelse, med TLB og sidetabell i regnestykket: tema 11.5. Eksamen: 23K oppgave 6 gjelder størrelsen på sidetabellen.
+          Effektiv aksesstid har ingen egen eksamensoppgave i denne samlingen.</li>
       </ul>
 
       <h3>Forenklinger i modellen</h3>
       <ul className="t4160-f11-liste">
         <li>Sidetabellen er én flat tabell i minnet. Flernivå-sidetabeller (læreboken, figur 5.28) er ikke en del av T6.3, og er utelatt. TLB-en fungerer på samme måte med dem.</li>
         <li>TLB-en er fullt assosiativ og bruker LRU i simuleringene. Maskinvare bruker ofte tilfeldig utkastelse.</li>
-        <li>Tidene er typiske verdier, ikke målinger fra en bestemt prosessor. Sidefeil er modellert til 1 000 000 klokkesykler, i tråd med læreboken, som sier at skriving til disk kan ta millioner.</li>
-        <li>Eksempeltabellen i 21D oppgave 4 har samme ramme for flere sider. Det er ikke mulig uten delt minne, så tabellen er et regneeksempel.</li>
+        <li>Tidene er typiske verdier, ikke målinger fra en bestemt prosessor. Sidefeil er modellert til 1 000 000 klokkesykler. Læreboken sier millioner, og forelesningen sier tusenvis.</li>
+        <li>I 21D oppgave 4 peker flere sider på samme ramme. Det betyr delt minne, som ikke tas med her, så tabellen er bare en regneøvelse.</li>
       </ul>
 
       <p className="t4160-merk">
