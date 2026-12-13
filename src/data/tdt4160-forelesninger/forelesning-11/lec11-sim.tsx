@@ -7,6 +7,7 @@ import { FigurAdresseDeling, FigurOppslag, FigurSideerstatning, FigurVaPa, Figur
 import { lagTrinn } from "./lec11-oppslag";
 import { ADRESSE_ROLLE, UTFALL_FARGE } from "./lec11-farger";
 import { rolleStil } from "../shared/farger";
+import { SimIntro } from "../shared/simulering";
 
 // Simuleringene i forelesning 11. Hver simulering kan kjøres steg for steg eller justeres, og tallene er de samme som i testene.
 const KiB = 1024;
@@ -60,6 +61,7 @@ export function SimVirtuelt() {
   };
   return (
     <Simboks tittel="Simulering 1: sidene i det fysiske minnet" label="Simulering 1: sidene i det fysiske minnet">
+      <SimIntro eksempel={"Det virtuelle adresserommet er større enn det fysiske minnet. Hver side som legges inn, får en ramme."} gitt={"Sidene du legger inn, én og én. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilken ramme hver side får, og hva som skjer når minnet er fullt."} />
       <p className="t4160-f11-sim-tekst">
         Adresserommet har 8 sider på 2 kB. Det fysiske minnet har 4 rammer på 2 kB. Legg inn en side, og se hvilken ramme den får.
         Når alle rammene er brukt, må en side kastes ut før en ny kan legges inn (simulering 5).
@@ -98,6 +100,7 @@ export function SimAdresseDeling() {
   const gyldigAdresse = Number.isInteger(tallVerdi) && tallVerdi >= 0 && tallVerdi < 2 ** bredde;
   return (
     <Simboks tittel="Simulering 2: del adressen i VPN og offset" label="Simulering 2: del adressen i VPN og offset">
+      <SimIntro eksempel={"Adressen deles i virtuelt sidenummer (VPN) og offset. Antall bit i offset følger av sidestørrelsen."} gitt={"Adressebredde, sidestørrelse, fysisk minne og virtuell adresse, valgt i simuleringen. Egne tall."} finn={"VPN og offset, med utregningen av antall bit i hver del."} />
       <p className="t4160-f11-sim-tekst">
         Velg adressebredde, sidestørrelse og størrelse på minnet. Skriv inn en adresse, desimalt eller med 0x foran.
         Offset-bitene er alltid de laveste, og de teller antall byte i en side.
@@ -164,6 +167,7 @@ export function SimOversett() {
   ];
   return (
     <Simboks tittel="Simulering 3: fra virtuell til fysisk adresse" label="Simulering 3: fra virtuell til fysisk adresse">
+      <SimIntro eksempel={"Virtuell til fysisk adresse: VPN slås opp i sidetabellen, og rammenummeret settes sammen med offset."} gitt={"Adressen du velger i listen. Egen illustrasjon fra figurene, ikke eksamensoppgave."} finn={"Den fysiske adressen, steg for steg."} />
       <p className="t4160-f11-sim-tekst">Velg en adresse, og gå ett steg om gangen. Tidligere steg blir stående.</p>
       <div className="t4160-f11-knapperad" role="group" aria-label="Velg adresse">
         {EKSEMPLER_21D.map((e, i) => (
@@ -200,6 +204,7 @@ export function SimTlb() {
   const velg = (fn: () => void) => { fn(); setSteg(0); };
   return (
     <Simboks tittel="Simulering 4: TLB, treff og bom" label="Simulering 4: TLB, treff og bom">
+      <SimIntro eksempel={"TLB-en er en liten cache for oppslag i sidetabellen. Et treff gir rammen direkte, og en bom krever oppslag i sidetabellen."} gitt={"Størrelsen på TLB-en og adressene du velger, i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilke oppslag som er treff og bom, og hvilken side som kastes ut når TLB-en er full."} />
       <p className="t4160-f11-sim-tekst">
         TLB-en er et lite hurtigbuffer for sidetabellen. Den er fullt assosiativ, og ved erstatning kastes den side som er brukt
         lengst siden sist (LRU). Et treff oppdaterer rekkefølgen.
@@ -265,6 +270,7 @@ export function SimSidefeil() {
   const s = steg > 0 ? res[steg - 1] : null;
   return (
     <Simboks tittel="Simulering 5: TLB-bom og sidefeil" label="Simulering 5: TLB-bom og sidefeil">
+      <SimIntro eksempel={"En sidefeil skjer når siden ikke er i minnet. Siden må hentes fra disk, og en annen side kan bli kastet ut."} gitt={"Antall rammer og rekkefølgen av sideoppslagene, valgt i simuleringen. Egen illustrasjon."} finn={"Hvilke adresser som gir TLB-bom og sidefeil, og hvilken side som fjernes."} />
       <p className="t4160-f11-sim-tekst">
         Minnet har 2 rammer, og TLB-en har 2 plasser. Side 0 og 1 er i minnet ved start. Den siden som er lengst siden brukt, kastes ut først.
       </p>
@@ -292,6 +298,7 @@ export function SimOppslag() {
   const velg = (n: number) => { setSc(n); setSteg(0); };
   return (
     <Simboks tittel="Simulering 6: oppslag gjennom TLB, sidetabell, cache og minne" label="Simulering 6: oppslag gjennom hele minnehierarkiet">
+      <SimIntro eksempel={"Ett virtuelt oppslag går gjennom TLB, sidetabell, cache og minne. Samme adresse kan gi ulik tid, avhengig av hvilke nivåer som treffer."} gitt={"Adressen 0x2971, som i figurene, og utfallet du velger. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilke nivåer oppslaget bruker, og tiden det tar."} />
       <p className="t4160-f11-sim-tekst">Velg et utfall, og gå ett steg om gangen. Figuren viser adressen 0x2971 og hvilke nivåer som brukes.</p>
       <div className="t4160-f11-knapperad" role="group" aria-label="Velg scenario">
         {UTFALL_6.map((s, i) => (
@@ -318,6 +325,7 @@ export function SimYtelse() {
   const tabell = beregnOppsett({ adressebit: 32, sidestorrelse: 4 * KiB, fysiskStorrelse: 4 * GiB }, 12);
   return (
     <Simboks tittel="Simulering 7: effektiv aksesstid og størrelsen på sidetabellen" label="Simulering 7: effektiv aksesstid og størrelsen på sidetabellen">
+      <SimIntro eksempel={"Effektiv aksesstid (EAT) med TLB-treffrate h og sidefeilrate p per aksess, og størrelsen på sidetabellen."} gitt={"h, p, tidene for hvert nivå og antall sider, valgt i simuleringen. Egne tall."} finn={"Effektiv aksesstid, og hvor stor sidetabellen blir."} />
       <p className="t4160-f11-sim-tekst">
         Effektiv aksesstid er tiden per minneaksess når TLB, sidetabell og sidefeil er tatt med.
         EAT = t<sub>TLB</sub> + (1 − h) · t<sub>tabell</sub> + p · t<sub>feil</sub> + t<sub>data</sub>.
