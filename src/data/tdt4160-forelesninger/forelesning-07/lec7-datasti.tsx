@@ -16,10 +16,10 @@ type Ledning = { d: string; steg: Steg };
 const KOMPONENTER: Boks[] = [
   { id: "pcmux", x: 8, y: 262, w: 36, h: 52, steg: "IF", tekst: ["Mux"] },
   { id: "pc", x: 52, y: 270, w: 40, h: 36, steg: "IF", tekst: ["PC"] },
-  { id: "add4", x: 52, y: 200, w: 56, h: 28, steg: "IF", tekst: ["+4"] },
+  { id: "add4", x: 52, y: 200, w: 56, h: 28, steg: "IF", tekst: ["Add"] },
   { id: "imem", x: 112, y: 246, w: 96, h: 84, steg: "IF", tekst: ["Instruksjons-", "minne"] },
   { id: "kontroll", x: 258, y: 124, w: 98, h: 34, steg: "ID", tekst: ["Kontroll"], rx: 17 },
-  { id: "reg", x: 258, y: 196, w: 106, h: 150, steg: "ID", tekst: ["Registre", "les rs1, rs2", "skriv rd"] },
+  { id: "reg", x: 258, y: 196, w: 106, h: 150, steg: "ID", tekst: ["Registre", "Read register 1", "Read register 2", "Write register", "Write data"] },
   { id: "imm", x: 258, y: 392, w: 66, h: 30, steg: "ID", tekst: ["Imm Gen"] },
   { id: "badd", x: 500, y: 100, w: 56, h: 40, steg: "EX", tekst: ["Add"] },
   { id: "alumux", x: 496, y: 292, w: 34, h: 52, steg: "EX", tekst: ["Mux"] },
