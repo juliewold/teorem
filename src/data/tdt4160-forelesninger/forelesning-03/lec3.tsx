@@ -6,7 +6,7 @@ import { KodingLab } from "./lec3-format";
 import { AddLab } from "./lec3-add";
 import { MinneLab, StakkSteg } from "./lec3-minne";
 import { DekodingsSteg, KodingsSteg, ProgramSteg } from "./lec3-sim";
-import { EksamenD22AdressebussOrd, EksamenD22Endian, EksamenD24, EksamenD25, EksamenK24Add, EksamenK24Beq, EksamenK24Lw, EksamenK25, EksamenK26Hex, EksamenK26Sub } from "./lec3-eksamen";
+import { EksamenD22AdressebussOrd, EksamenD22Endian, EksamenD24Adresse, EksamenD24Felt, EksamenD24Koding, EksamenD25, EksamenK24Add, EksamenK24Beq, EksamenK24Lw, EksamenK25, EksamenK26Hex, EksamenK26Sub } from "./lec3-eksamen";
 import { koding } from "./riscv";
 import { brikkeStil } from "./lec3-farger";
 import { FigurBeqHopp, FigurFormater, FigurKallSekvens, FigurRegisterRoller } from "./lec3-visuelt";
@@ -44,6 +44,7 @@ export function Tema31() {
       <Mal>
         <KunnskapsTag type="maa" /> <span>Koding og dekoding</span>
         <KunnskapsTag type="slaa" /> <span>Opcode og funct fra tabellen i oppgaven</span>
+        <KunnskapsTag type="slaa" /> <span>Bitposisjonene for formatene fra referansekortet</span>
       </Mal>
       <Legende />
 
@@ -56,13 +57,18 @@ export function Tema31() {
 
       <h3>3. Instruksjonsformatene</h3>
       <p>Formatet står i opcode-feltet, og det bestemmer hvor de andre feltene ligger. Samme kolonne betyr det samme i flere formater. rs1 står for eksempel alltid på bit 19–15 i R, I, S og SB.</p>
-      <p><strong>Designprinsipp 3: gode løsninger krever gode kompromisser.</strong> R-formatet har ikke plass til konstanter, og konstanter er vanlige. Derfor har RISC-V flere formater, for eksempel I-format for <code>addi</code> og <code>lw</code>, og S-format for <code>sw</code>. Formatene holdes likevel så like som mulig, så instruksjonene forblir enkle å dekode.</p>
+      <div className="t4160-kort-rad">
+        <div className="t4160-kort"><strong>1. Regelmessighet forenkler</strong><span>Alle instruksjoner er 32 bit, og felt som betyr det samme står på samme bit.</span></div>
+        <div className="t4160-kort"><strong>2. Mindre er raskere</strong><span>Få registre og enkle instruksjoner gir raskere maskinvare.</span></div>
+        <div className="t4160-kort"><strong>3. Gode løsninger krever gode kompromisser</strong><span>R-formatet har ikke plass til konstanter, så RISC-V har flere formater. For eksempel brukes I-format til <code>addi</code> og <code>lw</code>, og S-format til <code>sw</code>.</span></div>
+      </div>
       <Figur tekst="De seks formatene med samme bitskala. Bit 31 er til venstre, og bit 0 er til høyre.">
         <FigurFormater />
       </Figur>
-      <ReferansekortKnapp sted="bit-diagrammene for R, I, S, SB, U og J under Instruksjonsformatene" />
+      <ReferansekortKnapp sted="bit-diagrammene for R, I, S, SB, U og UJ under Instruksjonsformatene" />
       <p>Eksempel: <code>addi x5, x20, -10</code>. Konstanten ligger i bit 31–20, og rs1, funct3 og rd ligger på samme bit som i R-formatet.</p>
       <BitRad felt={koding("addi x5, x20, -10").felt} />
+      <EksamenD24Felt />
 
       <h3>Full simulator: ett felt om gangen</h3>
       <KodingsSteg />
@@ -73,7 +79,7 @@ export function Tema31() {
       <EksamenK26Hex />
       <EksamenK25 />
       <EksamenD25 />
-      <EksamenD24 />
+      <EksamenD24Koding />
 
       <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="Hva er maskinkoden for addi x1, x0, 5, i heks?">
@@ -94,6 +100,7 @@ export function Tema32() {
       <p className="t4160-ingress">Programmet tar beslutninger ved å endre PC. PC er adressen til instruksjonen som kjøres.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>beq og bne endrer PC</span>
+        <KunnskapsTag type="maa" /> <span>Oversette en if-setning til hopp</span>
         <KunnskapsTag type="grunn" /> <span>jal og jalr</span>
       </Mal>
 
@@ -102,13 +109,24 @@ export function Tema32() {
       <Figur tekst="beq på PC 8 med offset +8. Verdiene er ulike gir PC 12, og verdiene er like gir PC 16.">
         <FigurBeqHopp />
       </Figur>
-      <ReferansekortKnapp sted="instruksjonslisten (beq er format SB) og bit-diagrammet for SB" />
+      <p>Rekkevidden er ±4 KiB for beq og ±1 MiB for jal. Lengre hopp gjøres med auipc og jalr.</p>
+      <ReferansekortKnapp sted="instruksjonslisten (beq er format SB), bit-diagrammet for SB og teksten om hopp under pseudoinstruksjonene" />
 
       <h3>2. Følg et program med en beslutning</h3>
       <p>Trykk «Neste steg» til beq er på PC 20. Når x3 og x4 er like, hopper beq over addi x5, og PC blir 28.</p>
       <ProgramSteg start="sum" />
 
-      <h3>3. Eksamensoppgave: beq</h3>
+      <h3>3. Fra if-setning til assembly</h3>
+      <p>En if-setning blir til et hopp. Hvis betingelsen ikke er oppfylt, hopper programmet til else-delen. Egenutviklet eksempel: f er x5, g er x6, h er x7, i er x8 og j er x9.</p>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-chip" style={brikkeStil("pc")}>0</span> <KodeLinje linje="bne x8, x9, +12" /> <span>i ≠ j: hopp til else. Adresse 0 + 12 = 12.</span></li>
+        <li><span className="t4160-chip" style={brikkeStil("pc")}>4</span> <KodeLinje linje="add x5, x6, x7" /> <span>f = g + h, når i = j.</span></li>
+        <li><span className="t4160-chip" style={brikkeStil("pc")}>8</span> <KodeLinje linje="jal x0, +8" /> <span>Hopp over else. Adresse 8 + 8 = 16. Dette er <code>j</code> på referansekortet.</span></li>
+        <li><span className="t4160-chip" style={brikkeStil("pc")}>12</span> <KodeLinje linje="sub x5, x6, x7" /> <span>else: f = g − h.</span></li>
+        <li><span className="t4160-chip" style={brikkeStil("pc")}>16</span> <span>exit: programmet fortsetter her.</span></li>
+      </ol>
+
+      <h3>4. Eksamensoppgave: beq</h3>
       <EksamenK24Beq />
       <p className="t4160-merk">K25 oppgave 2.5 spør om kontrollsignalene for beq i enkeltsykelprosessoren. Det er stoff fra forelesning 4.</p>
 
@@ -118,6 +136,9 @@ export function Tema32() {
       </Svar>
       <Svar sporsmal="Samme instruksjon, men x1 og x2 er like. Hva er PC etterpå?">
         <p>16. Hopp: PC = 8 + 8.</p>
+      </Svar>
+      <Svar sporsmal="bne x8, x9 på adresse 0 skal hoppe til else på adresse 20. Hva er offsetet?">
+        <p>+20. Offsetet er måladressen minus PC: 20 − 0 = 20.</p>
       </Svar>
       <Utvid tittel="Hvorfor er offsetet relativt til PC?">
         <p>Da kan programmet flyttes uten at hoppene må endres. Det er PC-relativ adressering.</p>
@@ -162,7 +183,7 @@ export function Tema33() {
       <ReferansekortKnapp sted="registertabellen: ABI-navnet, x-nummeret og bruken av registeret" />
 
       <h3>Eksamen</h3>
-      <p>Ingen av de undersøkte oppgavene i K26, D25, K25 eller D24 spør om funksjonskall. Forelesningsslidene sier at temaet tas opp i øvingene og øvingsforelesningene.</p>
+      <p>Ingen av oppgavene i K25, K26, D24 eller D25 spør om funksjonskall. Temaet tas opp i øvingene og øvingsforelesningene.</p>
 
       <h3>Prøv selv: egenutviklede spørsmål</h3>
       <Svar sporsmal="Hvilket register har returadressen etter jal ra, +12?">
@@ -195,7 +216,7 @@ export function Tema34() {
       <BitRad felt={lui.felt} />
       <KodeLinje linje="addi x1, x1, 0x789" />
       <BitRad felt={addi.felt} />
-      <p>Verdien i x1 blir <code>0xABABA789</code>.</p>
+      <p><code>lui</code> gir <code>0xABABA000</code>. Så legger <code>addi</code> til <code>0x789</code>: 0xABABA000 + 0x789 = <code>0xABABA789</code>.</p>
 
       <h3>2. Tekst er tall</h3>
       <div className="t4160-kort-rad">
@@ -219,7 +240,7 @@ export function Tema34() {
       <EksamenD22Endian />
       <EksamenD22AdressebussOrd />
       <Utvid tittel="Hvorfor 2^20 og ikke 2^18?">
-        <p>En 20-bit adressebuss gir 2^20 adresser, og hver adresse peker på én byte. Oppgaven i D22 spør om antall ord. Sensorveiledningen bruker 2^20, fordi oppgaven ikke gir noen annen ordstørrelse. Hvis du regner ord på 4 byte, blir antallet 2^18.</p>
+        <p>En 20-bit adressebuss gir 2^20 adresser, og hver adresse peker på én byte. Løsningsforslaget godtar 2^20 og 1 048 576. Oppgaven gir ingen ordstørrelse. Hvis hvert ord er 4 byte og du regner ord, blir svaret 2^18. Denne forklaringen er vår egen, ikke en del av løsningsforslaget.</p>
       </Utvid>
 
       <h3>4. De fire adressemodusene</h3>
@@ -249,8 +270,11 @@ export function Tema34() {
         </div>
       </div>
 
-      <h3>5. Eksamensoppgave: lw</h3>
+      <p>Lange hopp bruker auipc og jalr i stedet for beq eller jal. Referansekortet viser det under pseudoinstruksjonen <code>call</code>.</p>
+
+      <h3>5. Eksamensoppgaver: lw</h3>
       <EksamenK24Lw />
+      <EksamenD24Adresse />
 
       <h3>6. Fra kildekode til program i minnet</h3>
       <OppstartFigur />
@@ -258,11 +282,11 @@ export function Tema34() {
       <div className="t4160-kort-rad">
         <div className="t4160-kort">
           <strong>Statisk linking</strong>
-          <span>Biblioteket kopieres inn i den kjørbare filen. Det blir stort, og biblioteket kan ikke oppdateres uten å bygge programmet på nytt.</span>
+          <span>Hele biblioteket kopieres inn i den kjørbare filen, også funksjoner som ikke brukes. Biblioteket kan ikke oppdateres uavhengig av programmet.</span>
         </div>
         <div className="t4160-kort">
           <strong>Dynamisk linking</strong>
-          <span>Loaderen lager en tabell med pekere. Biblioteket lastes ved første kall, og brukes av alle programmene på maskinen.</span>
+          <span>Loaderen lager en tabell med pekere. Biblioteket deles mellom programmer på samme system, og lastes ved første kall.</span>
         </div>
       </div>
 
@@ -297,9 +321,9 @@ export function OversiktF3() {
       <table className="t4160-tabell">
         <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
         <tbody>
-          <tr><td>T2.1 Instruksjoner</td><td>Tema 2.1 (to sider)</td><td>K24 1.1–1.3, K26 1.1–1.3, D25, K25, D24 1.2–1.3</td></tr>
-          <tr><td>T2.3 Funksjonskall</td><td>Tema 2.3</td><td>Ingen eksamensoppgaver i de siste eksamenene.</td></tr>
-          <tr><td>T2.4 Diverse</td><td>Tema 2.4</td><td>K24 1.2, D22 oppgave 1</td></tr>
+          <tr><td>T2.1 Instruksjoner</td><td>Tema 2.1 (to sider)</td><td>K24 1.1–1.3, K25 1.1–1.3, K26 1.1–1.3, D25 1, D24 1.1–1.3</td></tr>
+          <tr><td>T2.3 Funksjonskall</td><td>Tema 2.3</td><td>Ingen av oppgavene i K25, K26, D24 og D25.</td></tr>
+          <tr><td>T2.4 Diverse</td><td>Tema 2.4</td><td>K24 1.2, D22 oppgave 1, D24 1.3</td></tr>
         </tbody>
       </table>
       <p className="t4160-merk">Oppgavene i tabellen er hentet fra eksamenene som er gått gjennom. Kortene i hvert tema viser hvilken oppgave og hvilket år hver av dem er fra.</p>

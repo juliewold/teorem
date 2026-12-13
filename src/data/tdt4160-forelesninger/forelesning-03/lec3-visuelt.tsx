@@ -82,7 +82,7 @@ export function FigurFormater() {
   const rad = 42;
   const hoyde = 34 + FORMATER.length * rad + 46;
   return (
-    <svg viewBox={`0 0 640 ${hoyde}`} role="img" aria-label="De seks instruksjonsformatene R, I, S, SB, U og J med bitfelt for opcode, rs1, rs2, rd, funct3, funct7 og imm. Opcode står alltid på bit 6 til 0." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
+    <svg viewBox={`0 0 640 ${hoyde}`} role="img" aria-label="De seks instruksjonsformatene R, I, S, SB, U og UJ med bitfelt for opcode, rs1, rs2, rd, funct3, funct7 og imm. Opcode står alltid på bit 6 til 0." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Instruksjonsformatene</title>
       {[31, 25, 20, 15, 12, 7, 0].map(b => (
         <text key={b} x={x(b) + bit / 2} y={18} textAnchor="middle" fontSize={11} style={{ fill: MUTED }}>{b}</text>

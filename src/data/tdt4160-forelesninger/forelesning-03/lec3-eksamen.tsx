@@ -76,7 +76,7 @@ export function EksamenK24Add() {
       kilde="K24 oppgave 1.1 (5 poeng)"
       tittel="Hva gjør add?"
       sporsmal="Hva gjør instruksjonen add t3, t1, t2? Gjør alle nødvendige antagelser. (5 poeng)"
-      paaKortet={["add er format R, med rd, rs1 og rs2.", "t1 er x6 i raden x5–x7."]}
+      paaKortet={["add er format R, med rd, rs1 og rs2.", "Registertabellen: t1 er x6, t2 er x7 og t3 er x28."]}
       kunne={["Lese registernavnene: t1, t2 leses, t3 skrives"]}
       steg={<Steg>
         <li>Les registrene: <KodeLinje linje="add t3, t1, t2" /></li>
@@ -238,7 +238,7 @@ export function EksamenK26Hex() {
   const d = dekod("0xFF6A0293");
   return (
     <Eksamen
-      kilde="K26 oppgave 1.2 og 1.3 (maskinkode i heks)"
+      kilde="K26 oppgave 1.2 (7 poeng) og 1.3 (8 poeng)"
       tittel="Instruksjonen 0xFF6A0293"
       sporsmal={[
         "Angi maskinkode for instruksjonen 0xFF6A0293. Oppgi verdiene i binær med rett antall bit. Hvis det er felt som ikke brukes, angir du strengen \"IB\". Vi gir 1 poeng for hvert riktige svar. Feil svar/ubesvart gir 0 poeng.",
@@ -297,19 +297,88 @@ export function EksamenK25() {
   );
 }
 
-export function EksamenD24() {
+// ---- D24 oppgave 1: hva feltene betyr, koding og adresse. Figuren med R- og I-format står i oppgaven. ----
+
+export function EksamenD24Felt() {
   return (
-    <KodeOppgave
-      kilde="D24 oppgave 1.2 og 1.3 (add og lw)"
-      tittel="add og adressen i lw"
+    <Eksamen
+      kilde="D24 oppgave 1.1 (6 poeng)"
+      tittel="Hva hvert felt forteller"
+      sporsmal="Figuren viser strukturen til instruksjonsformatene R og I i RISC-V. Hvilken informasjon gir hvert av feltene til datamaskinen?"
+      gitt={["Figuren med formatene R og I"]}
+      paaKortet={["Bit-diagrammet for R og I: hvilke bit hvert felt står på."]}
+      kunne={["Hva opcode, funct3, funct7, rs1, rs2, rd og imm betyr"]}
+      steg={<Steg>
+        <li><span className="t4160-chip" style={brikkeStil("opcode")}>opcode</span> er operasjonskoden på 7 bit. Den forteller hvilken operasjon som skal utføres.</li>
+        <li><span className="t4160-chip" style={brikkeStil("funct3")}>funct3</span> og <span className="t4160-chip" style={brikkeStil("funct7")}>funct7</span> velger variant innen operasjonen.</li>
+        <li><span className="t4160-chip" style={brikkeStil("rs1")}>rs1</span> og <span className="t4160-chip" style={brikkeStil("rs2")}>rs2</span> er registernummeret til første og andre operand.</li>
+        <li><span className="t4160-chip" style={brikkeStil("rd")}>rd</span> er registernummeret til destinasjonen, der resultatet skrives.</li>
+        <li><span className="t4160-chip" style={brikkeStil("imm")}>imm</span> er konstanten. I addi legges den direkte til et register.</li>
+      </Steg>}
+      svar={<p>opcode: operasjonen. funct3 og funct7: variant. rs1 og rs2: operandene. rd: resultatet. imm: konstanten.</p>}
+    />
+  );
+}
+
+export function EksamenD24Koding() {
+  const addi = koding("addi x5, x4, -5");
+  const b2 = binaerForklaring(2, 5);
+  const b3 = binaerForklaring(3, 5);
+  const b1 = binaerForklaring(1, 5);
+  const b4 = binaerForklaring(4, 5);
+  const b5 = binaerForklaring(5, 5);
+  const b6 = binaerForklaring(6, 5);
+  const b7 = binaerForklaring(7, 5);
+  const b8 = binaerForklaring(8, 12);
+  return (
+    <Eksamen
+      kilde="D24 oppgave 1.2 (9 poeng, 1 poeng per riktig felt)"
+      tittel="Feltverdiene i binær"
       sporsmal={[
-        "1.2: Hva blir feltverdiene under i binær for instruksjonen add x1, x2, x3? (3p)",
-        "1.3: Hvordan regner lw x7, 8(x6) ut adressen som skal lastes fra minnet? (2p)",
+        "Hva blir feltverdiene under i binær for instruksjonen add x1, x2, x3? (3p)",
+        "Hva blir feltverdiene under i binær for instruksjonen addi x5, x4, -5? (3p)",
+        "Hva blir feltverdiene under i binær for instruksjonen lw x7, 8(x6)? (3p)",
       ]}
-      linjer={["add x1, x2, x3"]}
-      gitt={["Figuren med instruksjonsformatene R og I (oppgave 1.1)"]}
-      kunne={["Feltene for rs1, rs2 og rd", "Adresse = verdien i rs1 + offset"]}
-      merk={<p className="t4160-merk">1.3: adressen er verdien i x6 pluss offsetet 8. Adressen er ikke 8 alene.</p>}
+      gitt={["Figuren med formatene R og I"]}
+      paaKortet={["Bitposisjonene for rs1, rd og imm i R- og I-format."]}
+      kunne={["Gjøre registernummer om til 5 bit", "Negative konstanter i 12 bit med to's komplement"]}
+      steg={<Steg>
+        <li>
+          <strong>add x1, x2, x3</strong>. rs1: x2 = {b2.forklaring} → <code>{b2.bin}</code>. rs2: x3 = {b3.forklaring} → <code>{b3.bin}</code>. rd: x1 = {b1.forklaring} → <code>{b1.bin}</code>.
+        </li>
+        <li>
+          <strong>addi x5, x4, -5</strong>. rs1: x4 = {b4.forklaring} → <code>{b4.bin}</code>. rd: x5 = {b5.forklaring} → <code>{b5.bin}</code>.
+          Konstanten −5 i 12 bit: 5 er <code>0000 0000 0101</code>. Snu bitene: <code>1111 1111 1010</code>. Legg til 1: <code>1111 1111 1011</code>, som er −5 i to's komplement.
+          <BitRad felt={addi.felt} />
+        </li>
+        <li>
+          <strong>lw x7, 8(x6)</strong>. rs1: x6 = {b6.forklaring} → <code>{b6.bin}</code>. rd: x7 = {b7.forklaring} → <code>{b7.bin}</code>. Konstanten 8 i 12 bit: <code>{b8.bin}</code>.
+        </li>
+      </Steg>}
+      svar={<ul>
+        <li>add x1, x2, x3: rs1 <code>00010</code>, rs2 <code>00011</code>, rd <code>00001</code>.</li>
+        <li>addi x5, x4, -5: rs1 <code>00100</code>, rd <code>00101</code>, imm <code>111111111011</code>.</li>
+        <li>lw x7, 8(x6): rs1 <code>00110</code>, rd <code>00111</code>, imm <code>000000001000</code>.</li>
+      </ul>}
+      merk={<p className="t4160-merk">Sensorveiledningen: 1 poeng per riktig felt. Feltene skal oppgis i binær, med riktig antall bit.</p>}
+    />
+  );
+}
+
+export function EksamenD24Adresse() {
+  return (
+    <Eksamen
+      kilde="D24 oppgave 1.3 (2 poeng)"
+      tittel="Adressen i lw"
+      sporsmal="Hvordan regner lw x7, 8(x6) ut adressen som skal lastes fra minnet?"
+      paaKortet={["Lw er format I med syntaksen rd, imm(rs1)."]}
+      kunne={["Adresse = verdien i rs1 pluss offsetet"]}
+      steg={<Steg>
+        <li>Basisadressen er verdien i x6 (rs1). Offsetet er 8 (imm).</li>
+        <li><Kjede deler={[{ tekst: "x6", rolle: "rs1" }, { tekst: "+" }, { tekst: "8", rolle: "imm" }, { tekst: "=" }, { tekst: "adressen", rolle: "minne" }]} /></li>
+      </Steg>}
+      svar={<p>Adressen er verdien i x6 pluss 8. Lw henter ordet som står på den adressen.</p>}
+      merk={<p className="t4160-merk">Adressen er ikke 8 alene. Verdien i x6 må legges til.</p>}
     />
   );
 }

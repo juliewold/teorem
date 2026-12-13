@@ -173,16 +173,16 @@ test("F3 T2.4: Unicode-setningen er rettet: UTF-16 er 16 bit, og lbu/lhu er ikke
   assert.ok(kilde.includes("UTF-16 bruker typisk 16 bit per tegn"), "UTF-16-setningen mangler");
 });
 
-test("F3 D22: teksten spør om ord, ikke adresser, og 2^20 er begrunnet med oppgavens formulering", async () => {
+test("F3 D22: 2^20 er det løsningsforslaget godtar, og forklaringen på 2^18 er merket som vår egen", async () => {
   const kilde = await les("forelesning-03/lec3.tsx");
-  assert.ok(kilde.includes("Oppgaven i D22 spør om antall ord"), "D22-forklaringen sier fortsatt «adresser»");
-  assert.ok(!kilde.includes("Oppgaven i D22 spør om antall adresser"), "feil ordvalg i D22-forklaringen");
+  assert.ok(kilde.includes("Løsningsforslaget godtar 2^20"), "D22-forklaringen mangler henvisning til løsningsforslaget");
+  assert.ok(kilde.includes("Denne forklaringen er vår egen"), "forklaringen om 2^18 er ikke merket som vår egen");
 });
 
 test("F3 T2.1: designprinsipp 3 (kompromisset med flere formater) står i forelesning 3, slik forelesning 2 lover", async () => {
   const f3 = await les("forelesning-03/lec3.tsx");
   const f2 = await les("forelesning-02/lec2.tsx");
-  assert.ok(f3.includes("Designprinsipp 3: gode løsninger krever gode kompromisser"), "designprinsipp 3 mangler i forelesning 3");
+  assert.ok(f3.includes("3. Gode løsninger krever gode kompromisser"), "designprinsipp 3 mangler i forelesning 3");
   assert.ok(f2.includes("står i forelesning 3"), "forelesning 2 viser ikke til designprinsipp 3");
 });
 

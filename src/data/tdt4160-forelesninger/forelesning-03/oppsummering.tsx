@@ -8,9 +8,9 @@ export function OppsummeringF3() {
       <h3>Sentrale begreper</h3>
       <OppsummeringBegreper
         rader={[
-          ["Formatene", "R, I, S, B, U og J. Opcode står alltid i de sju lavest bitene. Feltene plasseres ulikt for hvert format."],
+          ["Formatene", "R, I, S, SB, U og UJ. Opcode står alltid i de sju lavest bitene. Feltene plasseres ulikt for hvert format."],
           ["Opcode, funct3, funct7", "Velger instruksjonen. Verdiene står i oppgaven, ikke på referansekortet."],
-          ["Hopp", "beq og bne endrer PC når betingelsen er oppfylt. jal lagrer returadressen i ra."],
+          ["Hopp", "beq og bne endrer PC når betingelsen er oppfylt. jal lagrer returadressen i rd, for eksempel ra."],
           ["Funksjonskall", "Argumentene legges i a0–a7. Kallet gjøres med jal, og retur med jalr. Resultatet står i a0."],
           ["Minnekart", "Tekst, statiske data, dynamiske data (heap) og stakk. Stakken vokser nedover."],
         ]}
@@ -19,7 +19,7 @@ export function OppsummeringF3() {
       <h3>Formler og huskeregler</h3>
       <OppsummeringFormler
         linjer={[
-          <>Hoppadresse = PC + offset. PC-relative hopp bruker offsetten i B- og J-formatet.</>,
+          <>Hoppadresse = PC + offset, og offset = måladresse − PC. Offsetet står i SB- og UJ-formatet.</>,
           <>Stor konstant: lui legger de øvre 20 bitene, og addi legger til de nederste 12.</>,
         ]}
       />
@@ -45,13 +45,13 @@ export function OppsummeringF3() {
       <h3>Må kunne løse på eksamen</h3>
       <OppsummeringEksamen
         oppgaver={[
-          { kilde: "D22 oppgave 1 (del 1 og del 2)", kunne: "Koding og dekoding av instruksjoner, 12 poeng." },
-          { kilde: "D24 oppgave 1.2 og 1.3", kunne: "add og lw: felt, adresse og verdier." },
-          { kilde: "D25 oppgave 1", kunne: "slt, andi og sw: 16 poeng." },
-          { kilde: "K24 oppgave 1.1–1.3", kunne: "Koding og adresseberegning, 5 poeng hver." },
-          { kilde: "K25 oppgave 1.1–1.3", kunne: "xor, lw og sw." },
-          { kilde: "K26 oppgave 1.1", kunne: "Oversette assembly til maskinkode, 6 poeng." },
-          { kilde: "K26 oppgave 1.2 og 1.3", kunne: "Maskinkode i heksadesimal, og hvilken instruksjon den er." },
+          { kilde: "D22 oppgave 1 (12 poeng)", kunne: "Byterekkefølge i minnet (big-endian og little-endian), og antall ord i en 20-bit adressebuss." },
+          { kilde: "D24 oppgave 1.1–1.3", kunne: "Hva feltene betyr, binære feltverdier for add og addi, og adressen i lw." },
+          { kilde: "D25 oppgave 1", kunne: "Maskinkode for slt, andi og sw, 16 poeng." },
+          { kilde: "K24 oppgave 1.1–1.3", kunne: "Hva add, lw og beq gjør, 5 poeng hver." },
+          { kilde: "K25 oppgave 1.1–1.3", kunne: "Maskinkode for xor, lw og sw." },
+          { kilde: "K26 oppgave 1.1", kunne: "Maskinkode for sub, 6 poeng." },
+          { kilde: "K26 oppgave 1.2 og 1.3", kunne: "Dekode 0xFF6A0293 til felt og assembly, 7 og 8 poeng." },
         ]}
       />
     </div>
