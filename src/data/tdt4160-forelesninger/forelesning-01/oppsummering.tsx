@@ -11,9 +11,9 @@ export function OppsummeringF1() {
       <OppsummeringBegreper
         rader={[
           ["Sju store ideer", "Abstraksjon, hierarki, parallellitet, prediksjon, redundans, samlebånd og vanlig tilfelle først."],
-          ["Fem hovedkomponenter", "Inndata, utdata, minne, datasti og kontroll."],
+          ["Fem hovedkomponenter", "Inndata, utdata, minne, kontrollenhet og datasti."],
           ["Lagrede program", "Program og data ligger i minnet som bit. Instruksjoner og data skiller seg bare i hvordan de tolkes."],
-          ["Integrert krets", "Transistorer produseres på en silisiumskive. Skiva kuttes i brikker, og defekte brikker kastes."],
+          ["Integrert krets", "Brikker lages av silisium i 20 til 40 prosesstrinn. Skiva kuttes i brikker, og defekte brikker sendes ikke videre."],
         ]}
       />
 
@@ -32,10 +32,13 @@ export function OppsummeringF1() {
       </OppsummeringFigurer>
 
       <h3>Må kunne løse på eksamen</h3>
-      <p>Forelesningen har ingen eksamensoppgave i kildene. Dette må du kunne gjøre:</p>
+      <p>Dette må du kunne gjøre på eksamen:</p>
       <ul className="t4160-opps-eksamen">
         <li>Omregne mellom KB, GB, KiB og GiB, og si hvilket prefiks som er 2-er-potens.</li>
+        <li>Regne mellom byte og bit, for eksempel 2 GB = 16 · 10⁹ bit.</li>
         <li>Nevne de fem hovedkomponentene, og forklare prinsippet om lagrede program.</li>
+        <li>Gi to eksempler på parallellitet i en CPU.</li>
+        <li>Beskrive produksjonen av integrerte kretser i hovedtrekk.</li>
       </ul>
     </div>
   );
