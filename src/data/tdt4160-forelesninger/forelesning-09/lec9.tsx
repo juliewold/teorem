@@ -165,16 +165,22 @@ export function Tema93() {
         <FigurArkitektur />
       </div>
       <p>
-        Læreboken (figur 4.73) deler stegene i tre: <strong>utstedelse</strong> i rekkefølge, <strong>utførelse</strong> ut av rekkefølge
-        og <strong>commit</strong> i rekkefølge. Slidene bruker «issue» om steget der instruksjonen forlater issue buffer og starter i enheten.
-        Læreboken kaller issue buffer for «reservation station», og den kaller ROB for commit-enhetens buffer.
+        Læreboken (figur 4.73) deler stegene i tre: <strong>in-order issue</strong>, <strong>out-of-order execute</strong> og
+        <strong>in-order commit</strong>. Læreboken bruker «issue» om steget der instruksjonen kopieres inn i en reservation station. Det
+        er det vi kaller dispatch. Slidene bruker «issue» om steget der instruksjonen forlater issue buffer og starter i enheten.
+        Vi følger slidene for ordet «issue», og læreboken for figuren.
+      </p>
+      <p>
+        Issue buffer og reservation station gjør omtrent det samme: de holder instruksjonen til operandene og enheten er klare.
+        ROB er bufferen i commit-enheten i læreboken. Den har to oppgaver. Den holder rekkefølgen og resultatene, og den committer dem i rekkefølge.
       </p>
       <ul>
         <li><strong>Dispatch:</strong> instruksjonen får en plass i ROB, og i issue buffer for sin enhetstype. Renaming skjer her.</li>
-        <li><strong>Issue buffer:</strong> instruksjonen venter her til operandene er klare. Den forlater bufferen når enheten er ledig.</li>
+        <li><strong>Issue buffer:</strong> instruksjonen venter her til operandene er klare, og den forlater bufferen når både operandene og enheten er klare.</li>
         <li><strong>Utførelse:</strong> enheten regner ut resultatet. Det skjer bare når operandene er klare.</li>
         <li><strong>Write-back:</strong> resultatet sendes til ROB og til instruksjoner som venter på det. Verdien er da klar, men ikke skrevet til registeret.</li>
         <li><strong>Commit:</strong> ROB skriver verdien til registeret, i programrekkefølge. Først da endrer instruksjonen programmets tilstand.</li>
+        <li><strong>ROB:</strong> holder programrekkefølgen, og tar imot resultatene fra write-back. Den committer dem i den rekkefølgen de står.</li>
       </ul>
 
       <h3>2. Samme sekvens, i rekkefølge og ut av rekkefølge</h3>
