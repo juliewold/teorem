@@ -6,6 +6,7 @@ import {
 } from "./lec8-logikk";
 import { Diagram } from "./lec8-visuelt";
 import { FEIL_FARGE, TOMT_STIL, cellStil } from "./lec8-stil";
+import { SimIntro } from "../shared/simulering";
 
 // Interaktive deler av eksamensløsningene i forelesning 8. Studenten fyller ut samlebåndsdiagrammet selv,
 // ser hvilke registre hver instruksjon bruker, ser hvor en stans må settes inn, og følger et unntak steg for steg.
@@ -152,6 +153,7 @@ export function FigurStrukturfare() {
 
   return (
     <div className="t4160-f8-strukturfare">
+      <SimIntro eksempel={"Én minneport for både instruksjoner og data gir en strukturfare."} gitt={"Valget av ett eller to minner, med knappen. Egen illustrasjon."} finn={"Når to instruksjoner vil bruke minnet i samme sykel, og hvor samlebåndet må stanse."} />
       <div className="t4160-sim-knapper" role="group" aria-label="Minneoppsett">
         <button type="button" className={`t4160-knapp${!ettMinne ? " is-aktiv" : ""}`} aria-pressed={!ettMinne} onClick={() => setEttMinne(false)}>To minner (instruksjon og data)</button>
         <button type="button" className={`t4160-knapp${ettMinne ? " is-aktiv" : ""}`} aria-pressed={ettMinne} onClick={() => setEttMinne(true)}>Ett felles minne</button>
@@ -220,6 +222,7 @@ export function FigurUnntakAvbrudd() {
   };
   return (
     <div className="t4160-f8-unntak">
+      <SimIntro eksempel={"En instruksjon gir unntak, og samlebåndet må avbryte og lagre PC."} gitt={"Hvilken instruksjon som gir unntak, og hvilket steg du står på. Egen illustrasjon."} finn={"Hvilke instruksjoner som fullføres, og hvilke som forkastes."} />
       <div className="t4160-sim-knapper" role="group" aria-label="Velg hendelse">
         <button type="button" className={`t4160-knapp${type === "unntak" ? " is-aktiv" : ""}`} aria-pressed={type === "unntak"} onClick={() => velg("unntak")}>Unntak: fra instruksjonen selv</button>
         <button type="button" className={`t4160-knapp${type === "avbrudd" ? " is-aktiv" : ""}`} aria-pressed={type === "avbrudd"} onClick={() => velg("avbrudd")}>Avbrudd: fra utenfor prosessoren</button>

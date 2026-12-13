@@ -4,6 +4,7 @@ import {
   type Format, type Tilgang, utforelsestid,
 } from "./lec10-logikk";
 import { Brikke, Formel, FigurAdresse, FigurAmatBidrag, FigurMatrise, Hurtigbufferbilde, Utfall } from "./lec10-visuelt";
+import { SimIntro } from "../shared/simulering";
 
 const nb = (n: number, d = 2) => (Number.isInteger(n) ? n.toString() : n.toFixed(d)).replace(".", ",");
 // Kort desimalform uten etterfølgende nuller, med nok siffer til at regnestykkene går opp.
@@ -75,6 +76,7 @@ export function SimAdresse() {
   const fullt = ok && veier === b.blokker;
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"Hvordan en minneadresse deles i blokknummer, indeks, tag og offset."} gitt={"Adressen og cache-størrelsen du velger. Egne tall."} finn={"Blokknummer, indeks, tag og offset, med utregningen."} />
       <div className="t4160-f10-kontroller">
         <label>Adressebredde
           <select value={adressebit} onChange={e => setAdressebit(Number(e.target.value))}>
@@ -164,6 +166,7 @@ export function SimDirekte() {
   const aktiv = n > 0 ? r.steg[n - 1] : null;
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"Direktetilordnet hurtigbuffer: hver blokk har ett fast sted i cachen. Samme type som 22D oppgave 8."} gitt={"En sekvens av adresser og oppsettet i cachen, valgt i simuleringen. Egen illustrasjon."} finn={"Hvilke adresser som er treff og bom, og hva cachen inneholder etterpå."} />
       <div className="t4160-sim-knapper" role="group" aria-label="Velg sekvens">
         {(["forelesning", "d22"] as const).map(k => (
           <button key={k} type="button" className={`t4160-knapp${valg === k ? " is-aktiv" : ""}`} aria-pressed={valg === k}
@@ -217,6 +220,7 @@ export function SimAssosiativ() {
   const n = Math.min(steg, sekv.length);
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"Assosiative hurtigbuffere: en blokk kan ligge på flere plasser i samme sett."} gitt={"En sekvens av adresser og antall veier, valgt i simuleringen. Egen illustrasjon."} finn={"Hvilke adresser som er treff, og hvilken plass i settet som brukes."} />
       <p className="t4160-merk">Alle fire organisasjonene har {cap} byte og blokker på {blokk} byte. Adressene er {sekv.map(s => s.adr).join(", ")}.</p>
       <Stegkontroll total={sekv.length} steg={n} sett={setSteg} etikett="tilgang" />
       <div className="t4160-f10-stabel">
@@ -253,6 +257,7 @@ export function SimLRU() {
   const aktiv = n > 0 ? r.steg[n - 1] : null;
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"LRU-erstatning: når settet er fullt, kastes linjen som er brukt lengst siden. Samme type som K24 oppgave 4.3."} gitt={"En sekvens av adresser og antall plasser i settet. Egen illustrasjon."} finn={"Hvilken linje som kastes ved hver bom."} />
       <div className="t4160-f10-kontroller">
         <label>Veier i settet
           <select value={veier} onChange={e => { setVeier(Number(e.target.value)); setSteg(0); }}>
@@ -311,6 +316,7 @@ export function SimSkriving() {
   const aktiv = n > 0 ? r.steg[n - 1] : null;
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"Write-through og write-back: hva som skjer med minnet når cachen skrives til."} gitt={"Policyen du velger, og sekvensen av lese- og skriveoperasjoner. Egen illustrasjon."} finn={"Når minnet oppdateres, og hvilke linjer som har dirty-bit satt."} />
       <div className="t4160-f10-kontroller">
         <label>Skriveprinsipp
           <select value={politikk} onChange={e => { setPolitikk(e.target.value as "tilbake" | "gjennom"); setSteg(0); }}>
@@ -370,6 +376,7 @@ export function SimMisses() {
   };
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"Kompulsoriske, kapasitets- og konfliktbom: tre grunner til at en adresse blir en bom."} gitt={"Adressesekvensen og cache-oppsettet, valgt i simuleringen. Egen illustrasjon."} finn={"Hvilken type bom hver adresse gir."} />
       <div className="t4160-sim-knapper" role="group" aria-label="Velg adressesekvens">
         {(Object.keys(MISS_VALG) as Array<keyof typeof MISS_VALG>).map(k => (
           <button key={k} type="button" className={`t4160-knapp${valg === k ? " is-aktiv" : ""}`} aria-pressed={valg === k} onClick={() => { setValg(k); setSteg(0); }}>{MISS_VALG[k].navn}</button>
@@ -410,6 +417,7 @@ export function SimYtelse() {
   const global = (bom1 / 100) * (medL2 ? bom2 / 100 : 1);
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"Gjennomsnittlig aksesstid (AMAT) og CPI for ett eller flere cachenivåer."} gitt={"Treffetider, bomrater og straffen for bom, valgt i simuleringen. Egne tall, ikke eksamensoppgave."} finn={"AMAT, CPI og utførelsestid."} />
       <div className="t4160-f10-kontroller">
         <label>L1 latens (sykler)<input type="number" min={1} value={l1} onChange={e => setL1(Number(e.target.value))} /></label>
         <label>L1 bomrate (%)<input type="number" min={0} max={100} value={bom1} onChange={e => setBom1(Number(e.target.value))} /></label>
@@ -462,6 +470,7 @@ export function SimLokalitet() {
   const aktiv = n > 0 ? r.steg[n - 1] : null;
   return (
     <div className="t4160-f10-sim">
+      <SimIntro eksempel={"Lokalitet og blokkering: rekkefølgen i løkkene påvirker treffraten. Samme type som K25 oppgave 4.1."} gitt={"Matrisestørrelsen og løkkeordenen du velger. Egen illustrasjon."} finn={"Treffraten for hver rekkefølge."} />
       <div className="t4160-sim-knapper" role="group" aria-label="Velg tilgangsmønster">
         {(["snutt1", "snutt2", "blokk1", "blokk2"] as const).map(k => (
           <button key={k} type="button" className={`t4160-knapp${valg === k ? " is-aktiv" : ""}`} aria-pressed={valg === k} onClick={() => { setValg(k); setSteg(0); }}>

@@ -3,6 +3,7 @@ import { brikkeStil } from "../forelesning-03/lec3-farger";
 import { ROLLE_FOR } from "../shared/farger";
 import { FigurAluKontroll, FigurEnBitAlu } from "./lec5-visuelt";
 import { addBits, divisjon, divisjonsSteg, enBitAlu, medFortegn, multiplikasjonsSteg, simdAdd, sltSet, tilBitsMsf, type Bit } from "./lec5-logikk";
+import { SimIntro } from "../shared/simulering";
 
 // Simuleringene i forelesning 5. Hver simulering viser krets, bitverdier, kontrollsignaler og resultat samtidig.
 // Bitene klikkes direkte. Alle beregninger ligger i lec5-logikk.ts, og tegningene i lec5-visuelt.tsx.
@@ -51,6 +52,7 @@ export function SimEnBitAlu() {
   const valg = ["AND", "OR", "add"] as const;
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"En 1-bit ALU med AND, OR og add. Binvert inverterer b, og CarryIn er bærtallet inn."} gitt={"Egenvalgte verdier for a, b, CarryIn og Binvert. Ikke eksamensoppgave."} finn={"Resultatet og CarryOut for valgt operasjon. Med Binvert = 1 og CarryIn = 1 gir add a − b."} />
       <FigurEnBitAlu a={a} b={b} cin={cin} binvert={binvert} op={op} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper">
@@ -99,6 +101,7 @@ export function SimFlerbitAdder() {
   ];
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"8-bit addisjon og subtraksjon. Subtraksjon er a + ikke-b + 1: b inverteres (Bnegate), og CarryIn settes til 1."} gitt={"a og b, valgt med bitknappene, eller et av eksemplene. Ikke eksamensoppgave."} finn={"Summen i binær, heks og med fortegn. Om det blir overflyt, som er ikke det samme som bærtall ut."} />
       <div className="t4160-sim-kontroll">
         <BitKnapper navn="a" verdi={a} bredde={n} rolle={ROLLE_FOR.kilde} onEndre={setA} />
         <BitKnapper navn="b" verdi={b} bredde={n} rolle={ROLLE_FOR.kilde2} onEndre={setB} />
@@ -151,6 +154,7 @@ export function SimAluKontroll() {
   const zero = res === 0 ? 1 : 0;
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"ALU-en med operasjonene AND, OR, add, subtract og slt. slt gir 1 hvis a < b, med fortegn."} gitt={"Egenvalgte verdier for a og b, og valgt operasjon. Ikke eksamensoppgave."} finn={"Kontrollsignalene (Bnegate og Operation) og resultatet. Zero er 1 når resultatet er 0."} />
       <FigurAluKontroll valgt={valgt} />
       <div className="t4160-sim-kontroll">
         <BitKnapper navn="a" verdi={a} bredde={n} rolle={ROLLE_FOR.kilde} onEndre={setA} />
@@ -187,6 +191,7 @@ export function SimMultiplikasjon() {
   const reset = () => setSteg(0);
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Multiplikasjon 1010 × 1001 med skift-og-legg-til. Hvert steg ser på den minste biten i Multiplier."} gitt={"Multiplicand = 1010 (10) og Multiplier = 1001 (9). Oppgitt i eksamensoppgaven D25 oppgave 4.1 og 4.2."} finn={"Produktet etter hvert steg, og til slutt 0101 1010 (90)."} />
       <div className="t4160-sim-kontroll">
         <BitKnapper navn="Multiplicand" verdi={md} bredde={4} rolle={ROLLE_FOR.kilde} onEndre={v => { setMd(v); reset(); }} />
         <BitKnapper navn="Multiplier" verdi={mr} bredde={4} rolle={ROLLE_FOR.kilde2} onEndre={v => { setMr(v); reset(); }} />
@@ -246,6 +251,7 @@ export function SimDivisjon() {
   const forStor = gyldig && kvotient > 15;
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Heltallsdivisjon, der divisoren trekkes fra restet i hvert steg. Er differansen ikke negativ, settes kvotientbiten til 1."} gitt={"Utbytte og divisor, valgt med knappene. Standard er 104 : 14. Egen illustrasjon, ikke eksamensoppgave."} finn={"Kvotienten og resten, slik at utbytte = kvotient · divisor + rest."} />
       <div className="t4160-sim-kontroll">
         <BitKnapper navn="Utbytte" verdi={u} bredde={8} rolle={ROLLE_FOR.kilde} onEndre={v => { setU(v); reset(); }} />
         <BitKnapper navn="Divisor" verdi={d} bredde={4} rolle={ROLLE_FOR.kilde2} onEndre={v => { setD(v); reset(); }} />
@@ -309,6 +315,7 @@ export function SimSimd() {
   const verdi = (v: string) => Math.max(0, Math.min(255, Number(v) || 0));
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"SIMD: fire 8-bit felt i ett 32-bit ord, der hvert felt adderes for seg. Med SIMD stopper bærtallet mellom feltene."} gitt={"Egenvalgte felt i a og b, eller et av eksemplene. Ikke eksamensoppgave."} finn={"Summen av hvert felt, og om bærtallet fra ett felt går videre til det neste."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper" role="group" aria-label="Modus">
           <button type="button" className="t4160-knapp" aria-pressed={stopp} onClick={() => setStopp(true)}>SIMD: fire felt, bærtallet stoppes</button>

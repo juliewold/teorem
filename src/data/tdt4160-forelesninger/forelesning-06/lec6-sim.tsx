@@ -8,6 +8,7 @@ import {
   tilFlyttall, toyFraBits, toyNeste, toyTilFlyttall, toyVerdi, verdi,
   type Felt, type Format, type InstruksjonsType, type Tapt, type ToyFelt,
 } from "./lec6-logikk";
+import { SimIntro } from "../shared/simulering";
 
 // Simuleringene i forelesning 6. Alle beregninger ligger i lec6-logikk.ts, og tegningene i lec6-visuelt.tsx.
 // Hver simulering viser tallet på flere måter samtidig: desimal, binær, bitfelt og verdien som flyttallet har.
@@ -88,6 +89,7 @@ export function SimKonvertering() {
   if (tall === null || Number.isNaN(tall)) {
     return (
       <div className="t4160-sim">
+      <SimIntro eksempel={"Gjør et desimaltall om til flyttall i single-format, steg for steg: heltallsdelen, brøkdelen, normalisering og eksponent."} gitt={"Tallet du skriver inn, standard 18,5. Egne tall, ikke eksamensoppgave."} finn={"Bitene i flyttallsformatet, og verdien flyttallet faktisk representerer."} />
         <div className="t4160-sim-kontroll">
           <TallFelt navn="Desimaltall" verdi={tekst} onEndre={setTekst} />
           <p className="t4160-sim-merk">Skriv et tall, for eksempel 18,5 eller −3,25.</p>
@@ -153,6 +155,7 @@ export function SimToy() {
 
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Et lite flyttallsformat med 8 bit: ett fortegnsbit, eksponent og fraksjon. Eksempelet viser prinsippet uten store tall."} gitt={"Bitmønsteret du velger, eller et tall du skriver inn. Egne eksempler, ikke eksamensoppgave."} finn={"Verdien bitmønsteret gir, og om et tall må rundes av eller blir over- eller underflyt."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper" role="group" aria-label="Forhåndsvalg for det forenklede formatet">
           {TOY_FORHANDSVALG.map(v => (
@@ -244,6 +247,7 @@ export function SimIeee() {
 
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Dekoder et 32-bit IEEE 754-tall (single) fra heksadesimal til fortegn, eksponent og fraksjon."} gitt={"Heksverdien du velger. Egne eksempler, ikke eksamensoppgave."} finn={"Klassen (normalt, denormalt, uendelig eller NaN) og verdien."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper" role="group" aria-label="Forhåndsvalg">
           {FORHANDSVALG.map(v => (
@@ -308,6 +312,7 @@ export function SimRegning() {
   if (ta === null || tb === null || Number.isNaN(ta) || Number.isNaN(tb)) {
     return (
       <div className="t4160-sim">
+      <SimIntro eksempel={"Addisjon og multiplikasjon av to flyttall. Resultatet rundes av til det som får plass i formatet."} gitt={"Tallene a og b, standard 0,28125 og 3. Egne tall, ikke eksamensoppgave."} finn={"Resultatet som flyttall, og om det blir tap av presisjon."} />
         <div className="t4160-sim-kontroll">
           <TallFelt navn="Tall a" verdi={a} onEndre={setA} />
           <TallFelt navn="Tall b" verdi={b} onEndre={setB} />
@@ -395,6 +400,7 @@ export function SimYtelse() {
   const enkeltSyklus = Math.max(...(Object.keys(m.fordeling) as InstruksjonsType[]).filter(t => m.fordeling[t] > 0).map(enkeltsyklusLatens));
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Enkeltsyklus mot flersykel for en gitt fordeling av instruksjoner. Klokkeperioden og CPI bestemmer tiden per instruksjon."} gitt={"Instruksjonsfordelingen du velger, og sykler per instruksjonstype. Egne tall, ikke eksamensoppgave."} finn={"Klokkeperiode, CPI og tid per instruksjon for begge prosessorene."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper" role="group" aria-label="Instruksjonsfordeling">
           {MIKSER.map((x, i) => (

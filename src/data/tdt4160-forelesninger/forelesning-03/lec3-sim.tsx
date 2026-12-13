@@ -3,6 +3,7 @@ import { BitRad, KodeLinje, KontrollflytKart, LastLagreKjede, MinneOrd } from ".
 import { PROGRAMMER } from "./programmer";
 import { binaerForklaring, dekod, forklarSteg, koding, kjorEnSteg, linjeForPc, nyMaskin, type DelForklaring, type Felt, type Maskin } from "./riscv";
 import { brikkeStil } from "./lec3-farger";
+import { SimIntro } from "../shared/simulering";
 
 // Interaktive figurer for forelesning 3. Hvert steg vises, og tidligere steg blir stående, slik at du ser hele utregningen.
 
@@ -103,6 +104,7 @@ export function KodingsSteg() {
   const siste = stegListe.length;
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Oversett én RISC-V-instruksjon til 32-bit maskinkode, steg for steg."} gitt={"Instruksjonen du skriver inn, eller et forhåndsvalg. Egne eksempler, ikke eksamensoppgave."} finn={"Bitene i de seks feltene, og den heksadesimale verdien."} />
       <label className="t4160-felt">
         Assembly
         <input className="t4160-input" value={linje} onChange={e => velg(e.target.value)} aria-label="Assembly-instruksjon" spellCheck={false} />
@@ -218,6 +220,7 @@ export function DekodingsSteg() {
   const siste = stegListe.length;
   return (
     <div className="t4160-sim">
+      <SimIntro eksempel={"Dekoder en 32-bit instruksjon fra heksadesimal til assembly."} gitt={"Heksverdien du velger fra listen. Egne eksempler, ikke eksamensoppgave."} finn={"Formatet, opcode, funct-feltene, registrene og til slutt assembly."} />
       <label className="t4160-felt">
         Maskinkode (32 bit, heks eller binær)
         <input className="t4160-input" value={tekst} onChange={e => velg(e.target.value)} aria-label="Maskinkode" spellCheck={false} />
@@ -303,6 +306,7 @@ export function ProgramSteg({ start = PROGRAMMER[0].id }: { start?: string }) {
 
   return (
     <div className="t4160-sim t4160-programsim">
+      <SimIntro eksempel={"Et lite program der hver instruksjon endrer PC, registrene eller minnet."} gitt={"Programmet i valgt eksempel, og startverdiene i figuren. Egne eksempler, ikke eksamensoppgave."} finn={"Verdiene i registrene og minnet etter hver instruksjon, og hvilken instruksjon PC peker på."} />
       <div className="t4160-forhand" role="group" aria-label="Velg program">
         {PROGRAMMER.map(p => (
           <button key={p.id} type="button" aria-pressed={p.id === program.id} onClick={() => byttProgram(p.id)}>{p.tittel}</button>

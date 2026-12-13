@@ -4,6 +4,7 @@ import {
   lovligeUtfall, numaLatens, roofline, simdForgrening, type Flynn, type Handling, type Koherens,
 } from "./lec12-logikk";
 import { f12Stil, type F12Rolle } from "./lec12-farger";
+import { SimIntro } from "../shared/simulering";
 
 // Simuleringene i forelesning 12. Tallene er de samme som i fagmodellen, og testene står i tests/tdt4160-forelesning-12.test.mjs.
 
@@ -81,6 +82,7 @@ export function SimFlynn() {
   const data = Array.from({ length: n }, (_, i) => i + 1);
   return (
     <Simboks tittel="Flynns taksonomi: samme oppgave, fire måter å utføre den på">
+      <SimIntro eksempel={"Flynns taksonomi: samme oppgave kan utføres på fire måter, avhengig av hvor mange instruksjons- og datastrømmer som finnes."} gitt={"Oppgaven og antall elementer, valgt i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilken klasse hver utførelse tilhører, og hvor mange strømmer den bruker."} />
       <Delt
         venstre={<>
           <p className="t4160-f12-sim-tekst">Oppgaven er å legge til 1 til hvert av tallene 1 til {n}. Velg hvordan maskinen gjør det.</p>
@@ -250,6 +252,7 @@ export function SimAmdahl() {
   const basis = amdahl(T, f, p);
   return (
     <Simboks tittel="Amdahls lov: endre den parallelle andelen og antall prosessorer">
+      <SimIntro eksempel={"Amdahls lov: den seriedelen av programmet begrenser speedupen, uansett hvor mange prosessorer du legger til."} gitt={"Parallell andel f og antall prosessorer, valgt i simuleringen. Egne tall."} finn={"Speedupen, og grensen den nærmer seg."} />
       <Delt
         venstre={<>
           <div className="t4160-f12-skjema">
@@ -334,6 +337,7 @@ export function SimMinne() {
   const uma = (lokal + ekstern) / 2;
   return (
     <Simboks tittel="Lokal og ekstern minnetilgang: samme program, ulik plassering">
+      <SimIntro eksempel={"Lokal og ekstern minnetilgang gir ulik tid for samme program."} gitt={"Eksempeltallene i simuleringen, valgt for å vise forskjellen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Total tid for programmet med lokal og med ekstern tilgang."} />
       <p className="t4160-f12-sim-tekst">Eksempeltallene er valgt for å vise forskjellen. Lokal tilgang tar {lokal} klokkesykler, og ekstern tar {ekstern}.</p>
       <div className="t4160-f12-noder" aria-label="To noder, hver med egne kjerner og eget minne">
         <div className="t4160-f12-node">
@@ -393,6 +397,7 @@ export function SimKoherens() {
   const sisteBuss = stegListe[stegListe.length - 1]?.buss ?? "Ingen";
   return (
     <Simboks tittel="Cachekoherens: to kjerner, ett minnested X">
+      <SimIntro eksempel={"To kjerner med hver sin cache kan ha en kopi av samme minnested. MSI-protokollen holder kopiene like. Samme type som 22D oppgave 1.4."} gitt={"Operasjonene som kjerne A og B utfører, valgt i simuleringen."} finn={"Tilstanden i hver cache (M, S eller I) etter hver operasjon."} />
       <Delt
         venstre={<>
           <div className="t4160-f12-knapperad" role="group" aria-label="Handlinger">
@@ -460,6 +465,7 @@ export function SimKonsistens() {
   const siste = trinn[trinn.length - 1];
   return (
     <Simboks tittel="Minnekonsistens: hvilke verdier kan x1 og x2 få?">
+      <SimIntro eksempel={"Minnekonsistens: hvilke verdier x1 og x2 kan få, avhengig av hvilken rekkefølge skrivingene blir sett i."} gitt={"Programmet med to tråder, og minnemodellen du velger. Egen illustrasjon."} finn={"Hvilke verdier x1 og x2 kan få i den valgte modellen."} />
       <Delt
         venstre={<>
           <p className="t4160-f12-sim-tekst">Startverdier: minne[4] = 3 og minne[8] = 7. Velg en rekkefølge der hver prosess holder sin egen rekkefølge.</p>
@@ -530,6 +536,7 @@ export function SimSimd() {
   const r = simdForgrening(betingelser, bredde);
   return (
     <Simboks tittel="SIMD og forgrening: hver bane kan ta ulik gren, men banene deler instruksjon">
+      <SimIntro eksempel={"SIMD med forgrening: alle banene deler instruksjon, så en gren må kjøres av alle banene. Samme type som D25 oppgave 8.2."} gitt={"Verdiene i banene og betingelsen, valgt i simuleringen. Egen illustrasjon."} finn={"Hvilke baner som er aktive i hvert steg."} />
       <Delt
         venstre={<>
           <Valg verdier={MONSTRE.map((_, i) => i)} valgt={mønster} sett={setMønster} navn="Velg betingelse" vis={i => MONSTRE[i].navn} />
@@ -639,6 +646,7 @@ export function SimRoofline() {
   );
   return (
     <Simboks tittel="Roofline: er programmet minnebegrenset eller beregningsbegrenset?">
+      <SimIntro eksempel={"Roofline: ytelsen begrenses av toppytelsen eller av minnebåndbredden, avhengig av aritmetisk intensitet."} gitt={"Toppytelse, minnebåndbredde og aritmetisk intensitet, valgt i simuleringen. Egne tall."} finn={"Om programmet er minnebegrenset eller beregningsbegrenset, og den oppnåelige ytelsen."} />
       <Delt
         venstre={<>
           <Valg verdier={ROOF_FORVALG.map((_, i) => i)} valgt={forvalg} sett={velg} navn="Velg eksempel" vis={i => ROOF_FORVALG[i].navn} />

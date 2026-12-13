@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { dekod, kodeDeler, koding, SPEC, type Felt } from "./riscv";
 import { rolleStil } from "./lec3-farger";
+import { SimIntro } from "../shared/simulering";
 
 // Instruksjonskoding: én figur, fire steg, to retninger. Samme rollefarger som i «Hva gjør instruksjonen?».
 
@@ -170,6 +171,7 @@ export function KodingLab() {
   return (
     <section className="t4160-lab is-lett" aria-label="Instruksjonskoding">
       <div className="t4160-lab-velger">
+      <SimIntro eksempel={"Hvordan en instruksjon blir til bitfelt og en heksadesimal verdi."} gitt={"Eksempelinstruksjonen valgt i listen. Egne eksempler, ikke eksamensoppgave."} finn={"Feltene, bitene og den heksadesimale verdien."} />
         <div className="t4160-seg" role="group" aria-label="Retning">
           <button type="button" aria-pressed={modus === "kode"} className={modus === "kode" ? "is-valgt" : undefined} onClick={() => velgModus("kode")}>Assembly → maskinkode</button>
           <button type="button" aria-pressed={modus === "dekode"} className={modus === "dekode" ? "is-valgt" : undefined} onClick={() => velgModus("dekode")}>Maskinkode → assembly</button>
