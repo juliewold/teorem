@@ -461,6 +461,46 @@ const KOMBINASJONER = [
   { tlb: "bom", side: "bom", cache: "treff", mulig: false, tekst: "Blokka kan ikke ligge i hurtigbufferen når siden ikke er i minnet." },
 ];
 
+// Kompakt figur til oppsummeringen: én adresse gjennom sidetabellen. Tallene er fra 21D oppgave 4. Offset endres ikke.
+export function FigurOversettKompakt() {
+  const vpnS = stil(ADRESSE_ROLLE.vpn);
+  const offS = stil(ADRESSE_ROLLE.offset);
+  const ppnS = stil(ADRESSE_ROLLE.ppn);
+  const boks = (x: number, y: number, w: number, s: { bg: string; c: string; tekst: string }, linje1: string, linje2: string) => (
+    <g>
+      <rect x={x} y={y} width={w} height={40} rx={6} strokeWidth={2} style={{ fill: s.bg, stroke: s.c }} />
+      <text x={x + w / 2} y={y + 17} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12, fontWeight: 700 }}>{linje1}</text>
+      <text x={x + w / 2} y={y + 33} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12, fontFamily: "ui-monospace, monospace" }}>{linje2}</text>
+    </g>
+  );
+  return (
+    <figure className="t4160-f11-figur" aria-label="Adresseoversettelse: VPN slås opp i sidetabellen, rammen settes foran offset, og offset er uendret">
+      <svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f11-svg">
+        <defs>
+          <marker id="f11-kompakt-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--muted)" }} />
+          </marker>
+        </defs>
+        <text x={20} y={55} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Virtuell</text>
+        {boks(130, 30, 130, vpnS, "VPN · 5 bit", "00010 = 2")}
+        {boks(260, 30, 250, offS, "Offset · 11 bit", "00101110001")}
+        <text x={20} y={141} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Sidetabell</text>
+        <path d="M195,70 V116" strokeWidth={2} fill="none" style={{ stroke: "var(--muted)" }} markerEnd="url(#f11-kompakt-pil)" />
+        <rect x={130} y={116} width={200} height={44} rx={6} strokeWidth={1.5} style={{ fill: "var(--surface)", stroke: "var(--line)" }} />
+        <text x={230} y={134} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>Rad 2 → ramme 00</text>
+        <text x={230} y={150} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>VPN 2 slås opp i sidetabellen</text>
+        <path d="M195,160 V196" strokeWidth={2} fill="none" style={{ stroke: "var(--muted)" }} markerEnd="url(#f11-kompakt-pil)" />
+        <text x={20} y={221} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Fysisk</text>
+        {boks(130, 196, 130, ppnS, "PPN · 2 bit", "00")}
+        {boks(260, 196, 250, offS, "Offset · 11 bit", "00101110001")}
+        <path d="M385,70 V194" strokeWidth={2} strokeDasharray="5 4" fill="none" style={{ stroke: offS.c }} markerEnd="url(#f11-kompakt-pil)" />
+        <text x={395} y={140} style={{ fill: "var(--muted)", fontSize: 11 }}>uendret</text>
+        <text x={20} y={260} style={{ fill: "var(--muted)", fontSize: 11 }}>Virtuell 0001000101110001 (16 bit) blir fysisk 0000101110001 (13 bit).</text>
+      </svg>
+    </figure>
+  );
+}
+
 export function FigurKombinasjoner(): ReactNode {
   return (
     <figure className="t4160-f11-figur" aria-label="Kombinasjoner av TLB, sidetabell og hurtigbuffer">
