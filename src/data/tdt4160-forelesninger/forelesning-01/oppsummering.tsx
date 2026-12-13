@@ -10,7 +10,7 @@ export function OppsummeringF1() {
         rader={[
           ["Sju store ideer", "Abstraksjon, hierarki, parallellitet, prediksjon, redundans, samlebånd og vanlig tilfelle først."],
           ["Fem hovedkomponenter", "Inndata, utdata, minne, kontrollenhet og datasti."],
-          ["Lagrede program", "Program og data ligger i minnet som bit. Instruksjoner og data skiller seg bare i hvordan de tolkes."],
+          ["Lagrede program", "Instruksjoner er tall. Programmet ligger i minnet, og prosessoren henter instruksjonene derfra."],
           ["Integrert krets", "Brikker lages av silisium i 20 til 40 prosesstrinn. Skiva kuttes i brikker, og defekte brikker sendes ikke videre."],
         ]}
       />

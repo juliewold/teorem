@@ -107,12 +107,12 @@ function PrefiksKonverter() {
 // De sju ideene med én liten illustrasjon hver.
 const SYV_IDEER: Array<{ navn: string; tekst: string; figur: ReactNode }> = [
   { navn: "Abstraksjon", tekst: "Skjul detaljer i lag.", figur: <IdeAbstraksjon /> },
-  { navn: "Gjør det vanlige tilfellet raskt", tekst: "Det sjeldne kan være tregere.", figur: <IdeVanligTilfelle /> },
+  { navn: "Gjør det vanlige tilfellet raskt", tekst: "Det vanlige er ofte enklere å gjøre raskt.", figur: <IdeVanligTilfelle /> },
   { navn: "Ytelse gjennom parallellitet", tekst: "Flere oppgaver samtidig.", figur: <IdeParallell /> },
   { navn: "Ytelse gjennom bruk av samlebånd", tekst: "Flere oppgaver i gang på ulike steg.", figur: <IdeSamleband /> },
   { navn: "Ytelse gjennom prediksjon", tekst: "Gjett, og rett opp hvis det var feil.", figur: <IdePrediksjon /> },
   { navn: "Lag et hierarki av minneenheter", tekst: "Lite og raskt nær, stort og tregt lenger unna.", figur: <IdeHierarki /> },
-  { navn: "Pålitelighet gjennom redundans", tekst: "Reserve gjør at systemet virker.", figur: <IdeRedundans /> },
+  { navn: "Pålitelighet gjennom redundans", tekst: "Reservekomponenter tar over når noe feiler.", figur: <IdeRedundans /> },
 ];
 
 // ---------- Tema 1.1: Datamaskintyper og de sju store ideene ----------
@@ -129,7 +129,7 @@ export function Tema11() {
         <Figur>
           <FigurMaskintyper />
         </Figur>
-        <p><span className="t4160-nokkel">Effekt</span> måles i watt og er hvor mye energi maskinen bruker per sekund. Figuren viser at effekten varierer mye mellom datamaskintypene.</p>
+        <p>Datamaskintypene er laget for ulike mål, for eksempel lav pris, batteritid, ytelse eller pålitelighet.</p>
       </section>
 
       <section>
@@ -226,7 +226,7 @@ export function Tema12() {
         </Figur>
         <ul className="t4160-legend">
           <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.instruksjon)}>Applikasjon</span> Applikasjonsprogramvaren er programmene du bruker, for eksempel nettleseren eller et spill.</li>
-          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>System</span> Systemprogramvaren ligger mellom applikasjonen og maskinvaren. Operativsystemet håndterer inn- og utdata og minnet, og kompilatoren oversetter høynivåkode til maskinkode.</li>
+          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>System</span> Systemprogramvaren ligger mellom applikasjonen og maskinvaren. Operativsystemet håndterer inn- og utdata og minnet, og kompilatoren oversetter høynivåkode til assemblykode. Assembleren oversetter assemblykode til maskinkode.</li>
           <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.mål)}>Maskinvare</span> Prosessoren, minnet og inn- og utdata.</li>
         </ul>
       </section>
@@ -243,8 +243,7 @@ export function Tema12() {
         <Figur>
           <FigurCpuMinne />
         </Figur>
-        <p>Instruksjoner og data ligger i samme minne. Derfor kan et program lagres som en fil og kjøres på en annen maskin med samme instruksjonssett.</p>
-        <p>Prosessoren ser bare tall. Det er hvordan tallene brukes som avgjør om de er instruksjoner eller data.</p>
+        <p>Instruksjoner er tall, og programmet lagres i minnet på samme måte som data. Prosessoren henter instruksjonene og dataene fra minnet.</p>
       </section>
 
       <section>
@@ -252,7 +251,7 @@ export function Tema12() {
         <Figur>
           <FigurTransistor />
         </Figur>
-        <p>En <span className="t4160-nokkel">transistor</span> er en bryter som styres av et elektrisk signal. Når signalet er høyt, er bryteren på. En <span className="t4160-nokkel">integrert krets</span> er en brikke med mange transistorer.</p>
+        <p>En <span className="t4160-nokkel">transistor</span> er en bryter som er av eller på, og som styres av et elektrisk signal. En <span className="t4160-nokkel">integrert krets</span> er en brikke med mange transistorer.</p>
         <Figur>
           <FigurProduksjon />
         </Figur>
@@ -267,8 +266,8 @@ export function Tema12() {
         <Svar sporsmal="Hva er forskjellen på kontrollenheten og datastien?">
           <p>Kontrollenheten bestemmer hvilke signaler som er aktive. Datastien utfører beregningene og flytter data.</p>
         </Svar>
-        <Svar sporsmal="Hvorfor kan et program kjøres på en annen maskin med samme instruksjonssett?">
-          <p>Instruksjonene er tall som prosessoren tolker likt på begge maskinene. Programmet trenger ikke oversettes på nytt.</p>
+        <Svar sporsmal="Kan prosessoren se på et tall i minnet og vite om det er en instruksjon?">
+          <p>Ikke av selve bitene. Det er hvordan programmet bruker tallet som avgjør om det er en instruksjon eller data.</p>
         </Svar>
         <Svar sporsmal="Hva skjer med en defekt brikke?">
           <p>Den merkes under testene og sendes ikke videre til kunden.</p>
@@ -306,26 +305,26 @@ export function OversiktF1() {
       </ul>
 
       <Boks tittel="Eksamen" variant="eksamen">
-        <p>Eksamensoppgavene bruker KB og KiB. For eksempel bruker eksamen 2024 «32 KiB» og eksamen 2025 «256 KiB». Hovedkomponentene fra tema 1.2 brukes igjen i forelesning 4, der du bygger en enkel datasti.</p>
+        <p>Eksamensoppgavene bruker både desimale og binære prefiks, for eksempel «32 KiB» (2024) og «256 KiB» (2025). Hovedkomponentene fra tema 1.2 brukes igjen i forelesning 4 om datastien.</p>
       </Boks>
 
       <Boks tittel="Pensum" variant="pensum">
-        <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>, kapittel 1.1–1.5. Tema 1.1 dekker kapittel 1.1–1.2, og tema 1.2 dekker kapittel 1.3–1.5. Foreløpig pensum for hele faget er kapittel 1.1–1.13.</p>
+        <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>, kapittel 1.1–1.5. Tema 1.1 dekker kapittel 1.1–1.2, og tema 1.2 dekker kapittel 1.3–1.5.</p>
       </Boks>
 
       <Boks tittel="Forkunnskap" variant="tips">
-        <p>Du trenger ingen forkunnskap om digital logikk her. Ekstraforelesning 1 og 2 gir bakgrunnen du trenger for datastien.</p>
+        <p>Denne forelesningen forklarer begrepene den bygger på.</p>
       </Boks>
 
       <h3>Referansekortet</h3>
-      <p>Referansekortet for RISC-V ligger i faget. Du får det også i eksamensoppgavene, så du må vite hvor du finner det.</p>
+      <p>Referansekortet for RISC-V ligger i faget. Du må vite hvor du finner det.</p>
       <ReferansekortKnapp />
 
       <h3>Øvinger</h3>
       <ul>
         <li>Seks teoriøvinger (TØ1–TØ6) og fem praktiske øvinger (PØ1–PØ5). Alle er obligatoriske.</li>
-        <li>Det skal leveres én øving hver uke fra uke 36 til og med uke 46. Fristen er kl. 16:00 fredag.</li>
-        <li>Ø1 er en forelesning om øvingsopplegget i uke 35.</li>
+        <li>Fristen er kl. 16:00 fredag.</li>
+        <li>Ø1 er en forelesning om øvingsopplegget.</li>
         <li>Øvingene leveres i INGInious. De praktiske programmene kjøres i Ripes.</li>
       </ul>
     </div>

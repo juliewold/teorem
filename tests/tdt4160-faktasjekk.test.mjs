@@ -77,10 +77,11 @@ test("F1 T1.2: applikasjonsprogramvare og systemprogramvare er definert", async 
   assert.ok(kilde.includes("Systemprogramvaren ligger mellom applikasjonen og maskinvaren"), "mangler plassering av systemprogramvare");
 });
 
-test("F1 øvinger: øvingsopplegget følger semesterplanen (én øving i uke 36–46, Ø1 i uke 35)", async () => {
+test("F1 øvinger: bare bekreftede opplysninger om øvingene", async () => {
   const kilde = await les("forelesning-01/lec1.tsx");
-  assert.ok(kilde.includes("én øving hver uke fra uke 36 til og med uke 46"), "feil beskrivelse av øvingsuker");
-  assert.ok(!kilde.includes("Det er én øving i uke 36–46"), "gammel, upresis formulering finnes fortsatt");
+  assert.ok(kilde.includes("Fristen er kl. 16:00 fredag."), "fristen mangler");
+  assert.ok(kilde.includes("INGInious") && kilde.includes("Ripes"), "innleveringssystem eller simulator mangler");
+  assert.ok(!kilde.includes("uke 36") && !kilde.includes("uke 35"), "ukenummer som ikke er bekreftet finnes fortsatt");
 });
 
 // ---- Forelesning 2 ----

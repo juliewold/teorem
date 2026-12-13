@@ -130,13 +130,13 @@ function Maskin({ type }: { type: number }) {
 
 // Navn og viktigste egenskap for hver type. Egenskapen er kort, slik at den får plass under ikonet.
 const MASKINER: Array<{ navn: string; egenskap: string }> = [
-  { navn: "Ultralav", egenskap: "lite energi" },
-  { navn: "Innvevd", egenskap: "lav pris" },
+  { navn: "Ultralav", egenskap: "" },
+  { navn: "Innvevd", egenskap: "ett program" },
   { navn: "Mobil", egenskap: "batteritid" },
-  { navn: "Bærbar", egenskap: "batteri" },
+  { navn: "Bærbar", egenskap: "lav pris" },
   { navn: "Stasjonær", egenskap: "ytelse" },
   { navn: "Server", egenskap: "pålitelighet" },
-  { navn: "Datasenter", egenskap: "høy ytelse" },
+  { navn: "Datasenter", egenskap: "" },
 ];
 
 export function FigurMaskintyper() {
@@ -151,7 +151,7 @@ export function FigurMaskintyper() {
               <Maskin type={i} />
             </g>
             <Tx x={x + 42} y={92} anchor="middle" bold size={12}>{m.navn}</Tx>
-            <Tx x={x + 42} y={108} anchor="middle" size={11} fill={MUTED}>{m.egenskap}</Tx>
+            {m.egenskap && <Tx x={x + 42} y={108} anchor="middle" size={11} fill={MUTED}>{m.egenskap}</Tx>}
           </g>
         );
       })}
