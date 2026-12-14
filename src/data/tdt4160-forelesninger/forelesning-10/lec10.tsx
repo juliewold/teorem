@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { FigurAdresse, FigurAmatBidrag, FigurAssosiativ, FigurBegreper, FigurIntegrasjon, FigurSkriving } from "./lec10-visuelt";
-import { FigurDramBrikke, FigurSramCelle, FigurTeknologi, SimDram, SimSram } from "./lec10-minne";
+import { FigurDramBrikke, FigurSramCelle, FigurTeknologi, FigurTidsforskjell, SammenlignMinne, SimDram, SimSram } from "./lec10-minne";
 import { SimAdresse, SimAssosiativ, SimDirekte, SimLokalitet, SimLRU, SimMisses, SimSkriving, SimYtelse } from "./lec10-sim";
 import { EksamenD24, EksamenD24Speedup, EksamenD25, EksamenK21D, EksamenK22D, EksamenK22K, EksamenK23D, EksamenK24, EksamenK24Hierarki, EksamenK24Replacement, EksamenK25, EksamenK25Lokalitet, EksamenK26, EksamenK26Storrelse, EksamenOrd21Hierarki, ProvAksesstid } from "./lec10-eksamen";
 import { EKS_D25, amat } from "./lec10-logikk";
@@ -40,38 +40,41 @@ export function Tema101() {
       </Maal>
 
       <h3>Hvorfor trenger vi hurtigbuffer?</h3>
-      <p>Ett oppslag i DRAM tar 50–70 ns. Med én klokkesyklus per ns er det 50–70 sykler.</p>
-      <p>Hvis prosessoren venter på hvert oppslag, bruker den mesteparten av tiden på å vente.</p>
-      <p>Løsningen er et lite, raskt minne nær prosessoren: <strong>hurtigbufferen</strong> (cache).</p>
-      <FigurTeknologi />
-      <p className="t4160-merk">Typiske verdier fra læreboken. Tallene endrer seg over tid.</p>
-
-      <h3>SRAM: én bit i en latch</h3>
-      <p>En SRAM-celle er en latch. Den holder verdien så lenge det er strøm, og den trenger ingen refresh.</p>
-      <FigurSramCelle />
-      <p className="t4160-merk">Én bit i forenklet form.</p>
-      <SimSram />
-      <p>Hver bit bruker 4 til 6 transistorer. SRAM er derfor raskt, men dyrt og plasskrevende.</p>
-      <details className="t4160-utvid">
-        <summary>Fordypning: SRAM i læreboken (figur A.9.3)</summary>
-        <div className="t4160-utvid-innhold">
-          <p>Dekoderen velger én rad med en ordlinje. Cellene i raden har D-latcher med Enable, og utgangen er en tristate-buffer. Tristate-utgangen slipper bare verdien ut når cellen er valgt, så flere celler kan dele bit-linjen.</p>
+      <div className="t4160-f10-tekst-figur">
+        <div className="t4160-f10-tekst">
+          <p>Prosessoren bruker 1 ns på én syklus. Et oppslag i DRAM tar 50–70 ns.</p>
+          <p>Da venter prosessoren i 50–70 sykler på hvert oppslag.</p>
+          <p>Løsningen er et lite, raskt minne nær prosessoren: <strong>hurtigbufferen</strong>, eller cache.</p>
         </div>
-      </details>
+        <FigurTidsforskjell />
+      </div>
+
+      <h3>Minneteknologiene</h3>
+      <p>Raskt minne er dyrt, og billig minne er tregt. Tabellen viser avveiningen.</p>
+      <FigurTeknologi />
+      <p className="t4160-merk">Volatilt betyr at verdien forsvinner når strømmen går. Typiske verdier fra læreboken; tallene endrer seg over tid.</p>
+
+      <h3>SRAM og DRAM side om side</h3>
+      <p>Begge lagrer én bit. Forskjellen er hva som holder verdien.</p>
+      <SammenlignMinne />
+
+      <h3>SRAM: en latch som holder verdien</h3>
+      <p>Latchen tar imot verdien når skrivesignalet kommer, og holder den så lenge det er strøm. Tristate-utgangen slipper verdien ut bare når cellen er valgt.</p>
+      <div className="t4160-f10-kompakt">
+        <FigurSramCelle />
+      </div>
+      <p className="t4160-merk">Lærebokens figur A.9.3. Den enkle illustrasjonen over viser hovedidéen.</p>
+      <SimSram />
 
       <h3>DRAM: ladning i en kondensator</h3>
-      <p>En DRAM-celle har én transistor og én kondensator. Kondensatoren lagrer verdien som ladning.</p>
-      <p>Ladningen lekker ut, så cellen må oppfriskes (refresh).</p>
-      <p>Lesing tømmer kondensatoren, så verdien skrives tilbake.</p>
+      <p>Ladningen lekker ut, så cellen må oppfriskes. Lesing tømmer kondensatoren, så verdien skrives tilbake.</p>
+      <p>Adressen sendes i to deler: først radadressen med RAS, så kolonneadressen med CAS.</p>
+      <div className="t4160-f10-kompakt">
+        <FigurDramBrikke />
+      </div>
+      <p className="t4160-merk">Lærebokens figur A.9.6.</p>
       <SimDram />
-      <FigurDramBrikke />
-      <p>Resultatet: DRAM er tett og billig, men tar 50–70 ns, mot 0,5–2,5 ns for SRAM.</p>
-      <details className="t4160-utvid">
-        <summary>Fordypning: adressen deles i rad og kolonne (figur A.9.6)</summary>
-        <div className="t4160-utvid-innhold">
-          <p>RAS sender radadressen, og alle bitene i raden havner i kolonne-latcher. Så sender CAS kolonneadressen, og multiplekseren velger riktig bit. Når raden er åpen, kan neste bit hentes raskt.</p>
-        </div>
-      </details>
+      <p>DRAM er tett og billig, men tar 50–70 ns. SRAM tar 0,5–2,5 ns.</p>
 
       <h3>Eksamensoppgaver</h3>
       <EksamenOrd21Hierarki />
