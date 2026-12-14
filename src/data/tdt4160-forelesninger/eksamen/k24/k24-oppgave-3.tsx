@@ -1,4 +1,5 @@
-import { OriginalFigur, Samlebaand, SeEtter, Verdi, type CelleType } from "../felles/figurer";
+import { AnnotertFigur, Samlebaand, SeEtter, Verdi, type CelleType } from "../felles/figurer";
+import { samlebaandTrinn, type SamlebaandKoordinater } from "../felles/samlebaand";
 import { EksamenKort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 
 // K24 oppgave 3: mikroarkitektur. Programmet er gjengitt nøyaktig fra oppgavesettet (side 7).
@@ -41,11 +42,31 @@ const TIDSLINJE_FORWARDING = [
   { navn: "I2 addi t2, t1", celler: rad(2, ["IF", "ID", "EX", "MEM", "WB"]) },
 ];
 
+// Koordinatene for K24-figuren (1641 × 724). Stegene er felles, og ligger i felles/samlebaand.ts.
+const K24_SAMLEBAAND: SamlebaandKoordinater = {
+  bredde: 1641, hoyde: 724,
+  pc: { x: 13, y: 313, w: 49, h: 158 }, imem: { x: 120, y: 205, w: 159, h: 375 },
+  ifid: { x: 338, y: 68, w: 55, h: 620 }, reg: { x: 445, y: 205, w: 160, h: 375 },
+  idex: { x: 660, y: 68, w: 55, h: 625 }, alu: { x: 770, y: 203, w: 190, h: 352 },
+  exmem: { x: 1014, y: 68, w: 55, h: 625 }, dmem: { x: 1123, y: 203, w: 159, h: 375 },
+  memwb: { x: 1341, y: 68, w: 55, h: 625 }, regWb: { x: 1449, y: 203, w: 160, h: 375 },
+  pcTilImem: [[62, 392], [120, 392]], imemTilIfid: [[279, 392], [338, 392]],
+  ifidTilReg: [[393, 392], [445, 392]], regTilIdex: [[605, 392], [660, 392]],
+  idexTilAlu: [[715, 392], [770, 392]], aluTilExmem: [[960, 392], [1014, 392]],
+  exmemTilDmem: [[1069, 392], [1123, 392]], dmemTilMemwb: [[1282, 392], [1341, 392]],
+  memwbTilRegWb: [[1396, 392], [1449, 392]],
+  videresendingExmem: [[1041, 692], [1041, 715], [865, 715], [865, 555]],
+  videresendingMemwb: [[1368, 692], [1368, 706], [900, 706], [900, 555]],
+};
+
 export function K24Oppgave3() {
   return (
     <OppgaveGruppe sett="K24" nummer={3} tittel="Mikroarkitektur">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k24/k24-3-samlebaand.png"
+        bredde={K24_SAMLEBAAND.bredde}
+        hoyde={K24_SAMLEBAAND.hoyde}
+        trinn={samlebaandTrinn(K24_SAMLEBAAND)}
         alt="Skisse av en samlebåndsarkitektur med fem steg: PC og Instruction Cache, IF/ID, Registers, ID/EX, ALU, EX/MEM, Data Cache, MEM/WB og Registers"
         tekst={<>Samlebåndsarkitekturen fra oppgavesettet. Registerfilen skrives i første halvdel av WB og leses i andre halvdel av ID.</>}
       />
