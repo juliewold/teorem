@@ -8,9 +8,10 @@ import {
   EksamenK25Faredeteksjon, EksamenK25Verdier, EksamenK25Videresending, EksamenK26Liste, EksamenK26Lokke, EksamenK26Optimalisering,
 } from "./lec8-eksamen";
 import {
-  FigurAvbrudd, FigurAvstand, FigurCpi, FigurFaredeteksjon, FigurFireStrategier, FigurHoppstrategier, FigurKildeUnntakAvbrudd,
-  FigurPresiseUnntak, FigurSamlebandSteg, FigurStansPaaGrener, FigurTreTyperFarer, FigurVideresending,
+  FigurAvbrudd, FigurAvstand, FigurCpi, FigurFireStrategier, FigurHoppstrategier, FigurKildeUnntakAvbrudd,
+  FigurPresiseUnntak, FigurSamlebandSteg, FigurStansPaaGrener, FigurTreTyperFarer,
 } from "./lec8-visuelt";
+import { FigurSamlebandsprosessor } from "./lec8-prosessor";
 import {
   AVSTAND_PROGRAM, AVSTAND_START, BEQ_PROGRAM, BEQ_START, DATA_PROGRAM, DATA_START, LOAD_USE_PROGRAM, LOAD_USE_START,
   VIDERE_PROGRAM, VIDERE_START, kjør, simuler, tilstandsoverganger,
@@ -54,6 +55,8 @@ const videreSim = simuler(videreSpor, { modus: "videresending", lesing: "ID" });
 const luSpor = kjør(LOAD_USE_PROGRAM, LOAD_USE_START);
 const luUtenTiltak = simuler(luSpor, { modus: "ingen", lesing: "ID" });
 const luSim = simuler(luSpor, { modus: "videresending", lesing: "ID" });
+// Sykelen der load-use stanser: den første sykelen der en instruksjon står i stans.
+const luStans = luSim.rader.flatMap(r => r.celler.filter(x => x.s === "S").map(x => x.c))[0] ?? 1;
 
 const beqSpor = kjør(BEQ_PROGRAM, BEQ_START);
 const beqStans = simuler(beqSpor, { modus: "stans", lesing: "ID" });
@@ -203,7 +206,8 @@ export function TemaDatafarer() {
         />
         <h4>Videresendingsenheten</h4>
         <p>Videresendingsenheten sammenligner rs1 og rs2 i ID/EX med rd i EX/MEM og MEM/WB. Den styrer to multipleksere, ForwardA og ForwardB, på ALU-inngangene. Hvis EX/MEM skriver samme register, velges den, fordi den er nyest. Registeret x0 skrives aldri, så det gir aldri en avhengighet.</p>
-        <div className="t4160-f8-scroll"><FigurVideresending /></div>
+        <p>Figuren under er hele prosessoren. Ved sykel 4 er sub i EX, og ForwardA velger verdien fra EX/MEM, fordi add skriver x3 der.</p>
+        <div className="t4160-f8-scroll"><FigurSamlebandsprosessor sim={videreSim} spor={videreSpor} c={4} aria="Videresendingsenheten i sykel 4" /></div>
       </Seksjon>
 
       <Seksjon tittel="Load-use: videresending holder ikke alltid">
@@ -245,7 +249,8 @@ export function TemaDatafarer() {
         />
         <h4>Faredeteksjonsenheten</h4>
         <p>Faredeteksjonsenheten stiller to spørsmål: skal vi lese fra minnet i EX? Og skal neste instruksjon lese registeret som den skriver? Hvis svaret er ja på begge, gjør den to ting: den setter kontrollsignalene til 0 i ID/EX, slik at det settes inn en boble, og den holder PC og IF/ID i én sykel.</p>
-        <div className="t4160-f8-scroll"><FigurFaredeteksjon /></div>
+        <p>Faredeteksjonsenheten ser etter load-use i ID. Når add står i ID og lw står i EX, settes kontrollsignalene til 0, og PC og IF/ID holder verdien sin.</p>
+        <div className="t4160-f8-scroll"><FigurSamlebandsprosessor sim={luSim} spor={luSpor} c={luStans} aria="Faredeteksjonsenheten i stans" /></div>
       </Seksjon>
 
       <Seksjon tittel="Eksamen: avhengigheter og datafarer">
@@ -437,6 +442,8 @@ export function TemaUnntak() {
       </Seksjon>
 
       <Seksjon tittel="Implementere støtte for unntak">
+        <p>Figuren under viser prosessoren med støtte for unntak. Adressen lagres i SEPC, årsaken i SCAUSE, og PC settes til den faste adressen.</p>
+        <div className="t4160-f8-scroll"><FigurSamlebandsprosessor unntak aria="Prosessoren med støtte for unntak" /></div>
         <p>Unntaket oppdages i en av de fem stegene. Prosessoren lagrer PC i SEPC og årsaken i SCAUSE, setter PC til den faste adressen, og tømmer de instruksjonene som er hentet etter unntaket. Det gjøres ved å sette kontrollsignalene til 0 i IF/ID, ID/EX og EX/MEM.</p>
       </Seksjon>
     </div>
