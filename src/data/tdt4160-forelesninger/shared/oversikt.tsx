@@ -1,62 +1,53 @@
 import type { ReactNode } from "react";
 import type { Laeringsmal } from "../laeringsmal";
 
-// Gjenbrukbar oversiktsside for TDT4160-forelesningene. Oversikten er en kort miniforelesning:
-// 1. Introduksjon: hva forelesningen handler om, hvorfor det er viktig, og hva den bygger på.
-// 2. Dette skal du lære: ett klikkbart kort per tema, med spørsmålet temaet svarer på og sentrale begreper.
-// 3. Slik henger det sammen: figuren som viser sammenhengen mellom temaene (leveres av hver forelesning).
-// 4. Mer om forelesningen: sammenleggbare seksjoner, lukket som standard.
+// Gjenbrukbar oversiktsside for TDT4160-forelesningene. Oversikten er en introduksjonsforelesning i seg selv:
+// 1. Kort, overordnet introduksjon til forelesningen.
+// 2. En pedagogisk introduksjon til hvert tema, i forelesningens rekkefølge. Hvert tema har en lenke til den detaljerte gjennomgangen.
+// 3. Eventuelt en avsluttende figur som knytter temaene sammen.
+// 4. Sammenleggbare seksjoner, lukket som standard: læringsmål, pensum, referansekort, eksamensoppgaver, øvinger og kunnskapstyper.
 // Stilene ligger i tdt4160.css under «Oversiktssider».
 
-export type OversiktTema = {
-  id: number;
-  label: string;
+export type OversiktSeksjon = {
+  id: number; // Tema-ID, som brukes i adressen (…/<forelesning>/<tema-ID>) og i læringsmålene.
+  label: string; // Læringsmålkode, for eksempel «1.3».
   title: string;
-  sporsmal: string;
-  begreper: string[];
+  children: ReactNode; // Den pedagogiske introduksjonen til temaet.
 };
 
 export type OversiktDel = { tittel: string; children: ReactNode };
 
 export type ForelesningOversiktProps = {
-  base: string; // Adressen til forelesningen, for eksempel «#/fag/tdt4160/forelesninger/f2». Temakortene lenker til …/<tema-ID>.
+  base: string; // Adressen til forelesningen, for eksempel «#/fag/tdt4160/forelesninger/f2».
   intro: ReactNode;
-  temaer: OversiktTema[];
-  figur: ReactNode;
+  seksjoner: OversiktSeksjon[];
+  avslutning?: ReactNode;
   laeringsmal?: Laeringsmal[];
   supplerende?: OversiktDel[];
 };
 
-export function ForelesningOversikt({ base, intro, temaer, figur, laeringsmal = [], supplerende = [] }: ForelesningOversiktProps) {
-  const dekket = new Set(temaer.map(tema => tema.id));
+export function ForelesningOversikt({ base, intro, seksjoner, avslutning, laeringsmal = [], supplerende = [] }: ForelesningOversiktProps) {
+  const dekket = new Set(seksjoner.map(seksjon => seksjon.id));
   const ikkeDekket = laeringsmal.filter(mal => !mal.temaer.some(id => dekket.has(id)));
 
   return (
     <div className="t4160-tema t4160-ov">
       <section className="t4160-ov-intro">{intro}</section>
 
-      <section>
-        <h3>Dette skal du lære</h3>
-        <ul className="t4160-ov-temaer">
-          {temaer.map(tema => (
-            <li key={tema.id}>
-              <a className="t4160-ov-tema" href={`${base}/${tema.id}`}>
-                <span className="t4160-ov-nr">{tema.label ? `Tema ${tema.label}` : "Tema"}</span>
-                <strong className="t4160-ov-tittel">{tema.title}</strong>
-                <span className="t4160-ov-sporsmal">{tema.sporsmal}</span>
-                <span className="t4160-ov-begreper">
-                  {tema.begreper.map(begrep => <span key={begrep} className="t4160-ov-begrep">{begrep}</span>)}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {seksjoner.map(seksjon => (
+        <section key={seksjon.id} className="t4160-ov-seksjon">
+          <h3><span className="t4160-ov-nr">{seksjon.label}</span> {seksjon.title}</h3>
+          {seksjon.children}
+          <a className="t4160-ov-gaa" href={`${base}/${seksjon.id}`}>Gå til tema {seksjon.label} →</a>
+        </section>
+      ))}
 
-      <section>
-        <h3>Slik henger det sammen</h3>
-        {figur}
-      </section>
+      {avslutning && (
+        <section className="t4160-ov-seksjon">
+          <h3>Slik henger det sammen</h3>
+          {avslutning}
+        </section>
+      )}
 
       {(laeringsmal.length > 0 || supplerende.length > 0) && (
         <section className="t4160-ov-supp">
@@ -65,12 +56,12 @@ export function ForelesningOversikt({ base, intro, temaer, figur, laeringsmal = 
             <details className="t4160-ov-del">
               <summary>Offisielle læringsmål</summary>
               <div>
-                {temaer.map(tema => {
-                  const mal = laeringsmal.filter(item => item.temaer.includes(tema.id));
+                {seksjoner.map(seksjon => {
+                  const mal = laeringsmal.filter(item => item.temaer.includes(seksjon.id));
                   if (mal.length === 0) return null;
                   return (
-                    <div key={tema.id}>
-                      <h4><a href={`${base}/${tema.id}`}>{tema.label ? `Tema ${tema.label}: ${tema.title}` : tema.title}</a></h4>
+                    <div key={seksjon.id}>
+                      <h4><a href={`${base}/${seksjon.id}`}>{`Tema ${seksjon.label}: ${seksjon.title}`}</a></h4>
                       <ul className="t4160-ov-mal">
                         {mal.map(item => <MalRad key={item.kode + item.tekst} mal={item} />)}
                       </ul>
