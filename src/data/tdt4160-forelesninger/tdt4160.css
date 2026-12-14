@@ -547,6 +547,9 @@
   .fl-root .t4160-f7-stolpe-tall { grid-column: 2; }
 }
 
+.fl-root .t4160-f7-celle.is-fremtid { opacity: 0.35; }
+.fl-root .t4160-f7-klokke-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 10px; }
+
 /* Forelesning 8: datafarer, kontrollfarer og avbrudd */
 .fl-root .t4160-f8-diagram { min-width: 560px; }
 .fl-root .t4160-f8-feilvei .t4160-f8-tekst-dempet { font-family: ui-monospace, monospace; }
