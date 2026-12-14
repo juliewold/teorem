@@ -1,8 +1,7 @@
 import { type ReactNode } from "react";
 import { FigurAdresse, FigurAmatBidrag, FigurAssosiativ, FigurBegreper, FigurIntegrasjon, FigurSkriving } from "./lec10-visuelt";
-import { FigurDramBrikke, FigurHierarki, FigurSramCelle, FigurTeknologi, FigurTidsforskjell, SimDram, SimSram } from "./lec10-minne";
 import { SimAdresse, SimAssosiativ, SimDirekte, SimLokalitet, SimLRU, SimMisses, SimSkriving, SimYtelse } from "./lec10-sim";
-import { EksamenD24, EksamenD24Speedup, EksamenD25, EksamenK21D, EksamenK22D, EksamenK22K, EksamenK23D, EksamenK24, EksamenK24Hierarki, EksamenK24Replacement, EksamenK25, EksamenK25Lokalitet, EksamenK26, EksamenK26Storrelse, EksamenOrd21Hierarki, ProvAksesstid } from "./lec10-eksamen";
+import { EksamenD24, EksamenD24Speedup, EksamenD25, EksamenK21D, EksamenK22D, EksamenK22K, EksamenK23D, EksamenK24, EksamenK24Hierarki, EksamenK24Replacement, EksamenK25, EksamenK25Lokalitet, EksamenK26, EksamenK26Storrelse, ProvAksesstid } from "./lec10-eksamen";
 import { EKS_D25, amat } from "./lec10-logikk";
 import { ProvSelv } from "../shared/provselv";
 
@@ -26,86 +25,8 @@ const TRINN = [
   "Se hvorfor lokalitet gjør koden raskere",
 ];
 
-// ---- Tema 10.1: Minneteknologier ----
-
-export function Tema101() {
-  return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Minne bør være raskt, stort og billig. Ingen teknologi er alle tre, så datamaskiner bruker flere.
-      </p>
-
-      <Maal>
-        <strong>T6.2 · Må kunne selv:</strong> SRAM og DRAM: aksesstid og kostnad, og hva volatilt betyr.
-      </Maal>
-
-      <h3>1. Prosessoren venter</h3>
-      <div className="t4160-f10-tekst-figur">
-        <div className="t4160-f10-tekst">
-          <p>En prosessorsyklus tar 1 ns. Et oppslag i DRAM tar 50–70 ns.</p>
-          <p>Hvert DRAM-oppslag gir altså 50–70 sykler med venting.</p>
-        </div>
-        <FigurTidsforskjell />
-      </div>
-
-      <h3>2. Derfor brukes flere minner</h3>
-      <FigurHierarki />
-      <p>Cachen (SRAM) svarer først. Hovedminnet (DRAM) brukes bare når cachen ikke har dataen.</p>
-
-      <h3>3. Tre egenskaper, to teknologier</h3>
-      <FigurTeknologi />
-      <p className="t4160-merk">Volatilt betyr at verdien forsvinner når strømmen går.</p>
-
-      <h3>4. SRAM: en latch per bit</h3>
-      <p>
-        En <strong>latch</strong> er to kretser som holder hverandre i 0 eller 1, så lenge det er strøm.
-        Ordlinja velger cellen. Skrivesignal C sier når latchen skal ta imot verdien på Din.
-      </p>
-      <div className="t4160-f10-bred">
-        <FigurSramCelle />
-      </div>
-      <ol className="t4160-f10-steg-liste">
-        <li><strong>Ordlinja</strong> er aktiv, fordi dekoderen valgte denne raden.</li>
-        <li><strong>Skrivesignal C</strong> gir en puls, og latchen tar imot Din.</li>
-        <li><strong>Latchen</strong> holder verdien, også når ordlinja er av. Derfor trengs ingen refresh.</li>
-        <li><strong>Tristate-utgangen</strong> slipper Q ut på Dout bare når ordlinja er aktiv.</li>
-      </ol>
-      <SimSram />
-
-      <h3>5. DRAM: én transistor og én kondensator</h3>
-      <p>
-        En <strong>transistor</strong> er en bryter. Ordlinja åpner den, og bitlinja skriver ladning inn i
-        <strong> kondensatoren</strong> eller leser den ut. Ladningen lekker, så cellen må <strong>refreshes</strong>.
-      </p>
-      <div className="t4160-f10-bred">
-        <FigurDramBrikke />
-      </div>
-      <ol className="t4160-f10-steg-liste">
-        <li><strong>RAS</strong> sender radadressen. Radvelgeren åpner én av 2048 rader.</li>
-        <li><strong>Matrisen</strong> leser hele raden inn i kolonnelatchene.</li>
-        <li><strong>CAS</strong> sender kolonneadressen, og multiplekseren velger én bit.</li>
-        <li><strong>Lesing tømmer kondensatoren</strong>, så verdien må skrives tilbake.</li>
-      </ol>
-      <SimDram />
-
-      <h3>6. Adressebit i dekoderen</h3>
-      <p>
-        Dekoderen velger én rad. Fire rader krever to adressebit, fordi 2² = 4. Én bit gir bare to rader.
-        Regel: velg minste n der 2ⁿ er minst like stort som antall rader.
-      </p>
-
-      <h3>Eksamensoppgaver</h3>
-      <EksamenOrd21Hierarki />
-
-      <Pruv>
-        <ProvSelv
-          sporsmal={<p>Hvilken minneteknologi ville du brukt til hurtigbufferen i en prosessor, og hvorfor ikke en av de andre?</p>}
-          svar={<p>SRAM. Hurtigbufferen må svare på få nanosekunder, og da er lav latens viktigere enn lav kostnad.</p>}
-        />
-      </Pruv>
-    </div>
-  );
-}
+// ---- Tema 10.1: Minneteknologier. Egen fil, bygget fra grunnen av. ----
+export { Tema101 } from "./lec10-minnetema";
 
 // ---- Tema 10.2: Adresser og linjer ----
 
