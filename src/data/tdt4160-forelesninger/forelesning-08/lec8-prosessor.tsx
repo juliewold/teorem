@@ -11,7 +11,7 @@ import { FEIL_FARGE, fargekart } from "./lec8-stil";
 // Figuren er tegnet med klokkesyklusen som styres av stegene i gjennomgangen. Den aktive delen (komponent, ledning og
 // verdi) får rollefargen for steget den hører til. Stans er tilstandsfarge, videresending er valgfarge, og flush er rødt.
 
-type Tagg = Stadium | "FU" | "FWD_EXMEM" | "FWD_MEMWB" | "HZ" | "FL_IF" | "FL_ID" | "UNNTAK";
+type Tagg = Stadium | "FU" | "FWD_EXMEM" | "FWD_MEMWB" | "HZ" | "FL_IF" | "FL_ID" | "UNNTAK" | "BR" | "PCS";
 // `op` viser hvilken operand (A eller B) ledningen bærer. Det brukes for videresending, slik at riktig register får farge.
 type Vei = { id: string; d: string; tagg: Tagg; op?: "A" | "B" };
 
@@ -33,7 +33,8 @@ const VEIER: Vei[] = [
   { id: "ifid-rs2", d: "M266 250 H290", tagg: "ID" },
   { id: "ifid-imm", d: "M266 420 H300", tagg: "ID" },
   { id: "kontroll-mux0", d: "M400 112 H428", tagg: "ID" },
-  { id: "mux0-idex", d: "M450 112 H466", tagg: "ID" },
+  { id: "mux0-idex", d: "M450 112 H451 V140", tagg: "ID" },
+  { id: "exflush-idex", d: "M462 160 H466", tagg: "ID" },
   { id: "rd1-fwa", d: "M410 232 H520", tagg: "ID", op: "A" },
   { id: "rd2-fwb", d: "M410 250 H436 V312 H520", tagg: "ID", op: "B" },
   { id: "imm-alusrc", d: "M372 420 H556 V364 H572", tagg: "ID" },
@@ -66,9 +67,14 @@ const VEIER: Vei[] = [
   { id: "memwb-wbmux", d: "M894 264 H932", tagg: "WB" },
   { id: "wbmux-regs", d: "M958 288 V600 H270 V340 H290", tagg: "WB" },
   { id: "memwb-rd", d: "M894 470 V612 H262 V352 H290", tagg: "WB" },
-  // Flush: hopp som ikke skulle tas, tømmer IF/ID og ID/EX
-  { id: "flush-ifid", d: "M678 226 V160 H259 V96", tagg: "FL_IF" },
-  { id: "flush-idex", d: "M446 150 V130 H466", tagg: "FL_ID" },
+  // Branch i EX: komparatoren sjekker om operandene er like. PCSrc = branch og lik, og den velger PC-inngang 1 og flusher.
+  { id: "cmp-a", d: "M546 246 H560 V420 H600", tagg: "BR", op: "A" },
+  { id: "cmp-b", d: "M546 336 H550 V432 H600", tagg: "BR", op: "B" },
+  { id: "cmp-out", d: "M630 438 V458", tagg: "BR" },
+  { id: "pcsrc-mux", d: "M640 488 V500 H25 V318", tagg: "PCS" },
+  // Flush: PCSrc tømmer IF/ID og ID/EX (EX-flush-muxen nuller kontrollsignalene)
+  { id: "flush-ifid", d: "M660 473 H690 V84 H259 V96", tagg: "FL_IF" },
+  { id: "flush-idex", d: "M620 473 H451 V180", tagg: "FL_ID" },
 ];
 
 // Samlebåndsregistrene. IF/ID er stolpen mellom IF og ID, og så videre. Hver står ved begynnelsen av steget den mater.
@@ -210,6 +216,8 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
   const wbK = st.WB?.k;
   const exD = dyn(exK);
   const exR = rad(exK);
+  // Komparatoren og PCSrc virker bare når forgreningen står i EX.
+  const beqEX = aktiv("EX") && exD?.op === "beq";
   const idD = dyn(idK);
   const kA = exD?.rs1 !== undefined ? exR?.kilder.find(k => k.reg === exD.rs1) : undefined;
   const kB = exD?.rs2 !== undefined ? exR?.kilder.find(k => k.reg === exD.rs2) : undefined;
@@ -257,6 +265,8 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
       case "HZ": return stall;
       case "FL_IF": return flush("IF");
       case "FL_ID": return flush("ID");
+      case "BR": return beqEX;
+      case "PCS": return flush("IF");
       case "UNNTAK": return unntak;
     }
   };
@@ -265,6 +275,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
     if (v.tagg === "HZ") return rolleStil(ROLLE_FOR.tilstand).c;
     if (v.tagg === "FU") return rolleStil(ROLLE_FOR.valg).c;
     if (v.tagg === "UNNTAK") return rolleStil(ROLLE_FOR.tilstand).c;
+    if (v.tagg === "BR" || v.tagg === "PCS") return rolleStil(ROLLE_FOR.valg).c;
     return veiRegFarge(v) ?? (v.tagg === "FWD_EXMEM" || v.tagg === "FWD_MEMWB" ? rolleStil(ROLLE_FOR.valg).c : farge(v.tagg as Stadium).c);
   };
 
@@ -321,6 +332,12 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         <Mux f={{ x: 520, y: 222, w: 26, h: 48 }} aktiv={aktiv("EX") && fwdA !== "00"} rolle={ROLLE_FOR.valg} />
         <Mux f={{ x: 520, y: 300, w: 26, h: 48 }} aktiv={aktiv("EX") && fwdB !== "00"} rolle={ROLLE_FOR.valg} />
         <Mux f={{ x: 572, y: 334, w: 22, h: 40 }} aktiv={aktiv("EX")} rolle={ROLLE_FOR.valg} />
+        {/* Branch-komparatoren sjekker om de to operandene er like. PCSrc = branch og lik. */}
+        <Boks f={{ x: 600, y: 404, w: 60, h: 34 }} linjer={[{ t: "=", fy: 0.66, fet: true }]} aktiv={beqEX} rolle={ROLLE_FOR.valg} storrelse={16} />
+        <Boks f={{ x: 620, y: 458, w: 40, h: 30 }} linjer={[{ t: "&", fy: 0.7, fet: true }]} aktiv={flush("IF")} rolle={ROLLE_FOR.tilstand} storrelse={16} />
+        <text x={672} y={478} style={{ ...HALO, fill: flush("IF") ? rolleStil(ROLLE_FOR.tilstand).c : "var(--muted)", fontSize: 11, fontWeight: 800 }}>PCSrc</text>
+        {/* EX-flush: nuller kontrollsignalene i ID/EX når PCSrc flusher. */}
+        <Mux f={{ x: 440, y: 140, w: 22, h: 40 }} aktiv={flush("ID")} rolle={ROLLE_FOR.tilstand} bunn="0" />
         <Trapes f={{ x: 612, y: 226, w: 66, h: 110 }} tekst="ALU" aktiv={aktiv("EX")} rolle={ROLLE_FOR.valg} />
         <Enhet f={{ x: 540, y: 552, w: 140, h: 50 }} linjer={["Videresending", "enhet"]} aktiv={aktiv("EX") && fwdNoe} rolle={ROLLE_FOR.valg} />
         <Boks
@@ -342,6 +359,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         {stall && <Sirkel cx={355} cy={57} rx={82} ry={26} farge={rolleStil(ROLLE_FOR.tilstand).c} />}
         {stall && <Sirkel cx={74} cy={289} rx={34} ry={38} farge={rolleStil(ROLLE_FOR.tilstand).c} />}
         {aktiv("EX") && fwdNoe && <Sirkel cx={610} cy={577} rx={84} ry={34} farge={rolleStil(ROLLE_FOR.valg).c} />}
+        {beqEX && <Sirkel cx={630} cy={421} rx={44} ry={26} farge={rolleStil(ROLLE_FOR.valg).c} />}
 
         {/* Samlebåndsregistrene. IF/ID holdes ved stans, og tømte registre er røde. */}
         {REGISTRE.map(r => {
