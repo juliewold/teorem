@@ -217,6 +217,11 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
   og deretter tiltaket (oransje videresending, stans som stiplet boble, tømte instruksjoner ved flush).
   Oversikten bruker `shared/klokkesyklus.tsx` (`Klokkeoversikt`). Hele programmet vises, med startverdier.
   Den stegvise gjennomgangen markerer aktuell klokkesyklus. Samlebåndsfiguren kan stå som supplement, men klokkesyklusoversikten skal alltid være med.
+- **Full prosessorfigur for samlebåndsprosessorer.** Når en forelesning viser videresending, faredeteksjon, stans, flush eller
+  unntak, brukes hele samlebåndsprosessoren, ikke forenklede bokser. Den har multipleksere, samlebåndsregistre, kontrollsignaler,
+  videresendingsenheten og faredeteksjonsenheten, med samme komponenter og plassering som foreleserens figur og læreboken.
+  Figuren tegnes på nytt i SVG (`forelesning-08/lec8-prosessor.tsx`), og kildefiguren publiseres ikke. Aktive komponenter, ledninger
+  og verdier får rollefargen for steget, og figuren oppdateres i samme steg som klokkesyklusoversikten og registerverdiene.
 - **Sticky krever `overflow: visible`.** Simuleringer med klebende knapper må overstyre `overflow` på `.t4160-sim`,
   ellers blir den nærmeste scrollbeholderen den som klebes til. Se datastien i forelesning 4 og 6.
 
