@@ -23,7 +23,7 @@ function bitFarge(verdi: number): Farge {
 
 function Figure({ label, width, height, children }: { label: string; width: number; height: number; children: ReactNode }) {
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="t4160-figur" style={{ width: "100%", maxWidth: width, height: "auto", display: "block" }}>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="t4160-figur" style={{ width, maxWidth: "100%", height: "auto", display: "block" }}>
       <title>{label}</title>
       {children}
     </svg>
@@ -644,7 +644,7 @@ export function FigurAmdahlTak() {
     <Figure label="Speedup med 90 % forbedret: 1,82 for s = 2, 3,08 for s = 4, 5,26 for s = 10 og 9,17 for s = 100. Taket er 10." width={640} height={250}>
       <line x1={40} y1={basis} x2={600} y2={basis} stroke={MUTED} strokeWidth={1.4} />
       <line x1={40} y1={basis - 10 * skala} x2={600} y2={basis - 10 * skala} stroke={MUTED} strokeDasharray="5 4" />
-      <text x={44} y={basis - 10 * skala - 6} textAnchor="start" style={{ fill: INK }} fontSize={12} fontWeight={650}>Tak: 1 / (1 − f) = 10</text>
+      <text x={44} y={basis - 10 * skala + 18} textAnchor="start" style={{ fill: INK }} fontSize={12} fontWeight={650}>Tak: 1 / (1 − f) = 10</text>
       {AMDAHL_TAK_DATA.map((d, i) => {
         const x = 90 + i * 130;
         const h = d.verdi * skala;
@@ -690,6 +690,29 @@ export function FigurSkift() {
           </g>
         );
       })}
+    </Figure>
+  );
+}
+
+// Fra instruksjoner til sekunder: tre tall ganges sammen, og enhetene forkortes bort. Samme tall som i Iron Law-eksemplet.
+export function FigurFraInstruksjonTilSekund() {
+  const felt = [
+    { x: 0, w: 110, tittel: "2 · 10⁹", under: "instruksjoner", rolle: ROLLE_FOR.instruksjon },
+    { x: 138, w: 110, tittel: "1,5", under: "CPI", rolle: ROLLE_FOR.valg },
+    { x: 276, w: 110, tittel: "3 · 10⁹", under: "sykler", rolle: ROLLE_FOR.kilde },
+    { x: 414, w: 110, tittel: "0,5 ns", under: "per sykel (P)", rolle: ROLLE_FOR.tilstand },
+    { x: 552, w: 88, tittel: "1,5 s", under: "kjøretid", rolle: ROLLE_FOR.verdi },
+  ];
+  const tegn = ["×", "=", "×", "="];
+  return (
+    <Figure label="Instruksjoner ganger CPI gir sykler. Sykler ganger klokkeperioden gir kjøretid i sekunder: 2 · 10⁹ · 1,5 = 3 · 10⁹ sykler, og 3 · 10⁹ · 0,5 ns = 1,5 s." width={640} height={112}>
+      {felt.map((f, i) => (
+        <g key={f.tittel}>
+          <Brikke x={f.x} y={14} w={f.w} h={66} rolle={f.rolle} tittel={f.tittel} under={f.under} />
+          {i < tegn.length && <text x={f.x + f.w + 14} y={50} textAnchor="middle" style={{ fill: INK }} fontSize={22}>{tegn[i]}</text>}
+        </g>
+      ))}
+      <text x={320} y={102} textAnchor="middle" style={{ fill: MUTED }} fontSize={13}>Enheten sykel forkortes bort: sykler · sekunder per sykel = sekunder</text>
     </Figure>
   );
 }
