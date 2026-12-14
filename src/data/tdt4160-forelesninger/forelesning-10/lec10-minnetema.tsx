@@ -251,7 +251,7 @@ function DramBrikke() {
         <li><strong>RAS</strong> sender radadressen. Radvelgeren åpner én av 2048 rader.</li>
         <li><strong>Matrisen</strong> leser hele raden inn i kolonnelatchene.</li>
         <li><strong>CAS</strong> sender kolonneadressen, og multiplekseren velger én bit.</li>
-        <li><strong>Lesing tømmer kondensatoren</strong>, så verdien må skrives tilbake.</li>
+        <li><strong>Lesing tømmer kondensatoren, så verdien må skrives tilbake.</strong></li>
       </ol>
     </div>
   );
