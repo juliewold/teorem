@@ -60,8 +60,8 @@ export function FigurEnBitAlu({ a, b, cin, binvert, op }: { a: Bit; b: Bit; cin:
   const s = enBitAlu(a, b, cin, binvert, op);
   const verdiFarge = (v: Bit) => (v === 1 ? INK : MUTED);
   return (
-    <Svg w={600} h={470} label={`1-bit ALU med a = ${a}, b = ${b}, CarryIn = ${cin}, Binvert = ${binvert} og Operation = ${op}. Resultat ${s.res}, CarryOut ${s.cout}.`}>
-      <g transform="translate(-455 -930)">
+    <Svg w={600} h={500} label={`1-bit ALU med a = ${a}, b = ${b}, CarryIn = ${cin}, Binvert = ${binvert} og Operation = ${op}. Resultat ${s.res}, CarryOut ${s.cout}.`}>
+      <g transform="translate(-455 -915)">
         {/* Omrammen og styresignalene Binvert og Operation */}
         <rect x={490} y={992} width={445} height={348} fill="none" stroke={INK} strokeWidth={1.4} />
         <Tx x={615} y={936} anchor="middle" size={13} fill={rolleStil(RK).c}>{`Binvert = ${binvert}`}</Tx>
