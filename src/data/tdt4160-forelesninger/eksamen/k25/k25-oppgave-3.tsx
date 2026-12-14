@@ -1,4 +1,6 @@
-import { OriginalFigur, Verdi } from "../felles/figurer";
+import { AnnotertFigur, Samlebaand, Verdi, type CelleType } from "../felles/figurer";
+import { videresendingTrinn, type VideresendingKoordinater } from "../felles/samlebaand";
+import { FIGURFARGE as F } from "../felles/figurfarger";
 import { EksamenKort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 
 // K25 oppgave 3: samlebåndsprosessor (20p). Programmet og figurene er fra oppgavesettet (side 12 og 15).
@@ -10,13 +12,86 @@ const PROGRAM = `1 addi x1, x0, 10
 4 add x3, x1, x1
 5 add x5, x2, x3`;
 
+// Klokkesyklusene for de fem instruksjonene. Hver rad er en instruksjon, og hver kolonne er en klokkesykel.
+const T = 9;
+const rad = (start: number): CelleType[] => {
+  const celler: CelleType[] = Array(T).fill("");
+  ["IF", "ID", "EX", "MEM", "WB"].forEach((t, i) => { celler[start - 1 + i] = t as CelleType; });
+  return celler;
+};
+const KLOKKESYKLUSER = [1, 2, 3, 4, 5].map(n => ({ navn: `I${n}`, celler: rad(n) }));
+
+// Koordinatene for samlebåndsfiguren (1594 × 901). Markeringene er våre egne.
+const K25_SAMLEBAAND = {
+  bredde: 1594, hoyde: 901,
+  trinn: [
+    {
+      tittel: "Sykel 5: I1 skriver x1, I4 leser x1",
+      forklaring: "I1 skriver x1 i første halvdel av sykel 5. I4 leser x1 i andre halvdel av samme sykel, så den får 10.",
+      markeringer: [
+        { form: "boks" as const, x: 1450, y: 125, w: 40, h: 668, farge: F.rod },
+        { form: "boks" as const, x: 620, y: 357, w: 175, h: 184, farge: F.rod },
+        { form: "boks" as const, x: 457, y: 125, w: 40, h: 668, farge: F.blaa },
+        { form: "pil" as const, punkter: [[1570, 487], [1582, 487], [1582, 866], [585, 866], [585, 513], [620, 513]] as [number, number][], farge: F.rod },
+        { form: "pil" as const, punkter: [[497, 448], [535, 448], [535, 368], [620, 368]] as [number, number][], farge: F.blaa },
+      ],
+    },
+    {
+      tittel: "Sykel 6: I2 skriver x2, I5 leser x2 og x3",
+      forklaring: "I2 skriver x2 i første halvdel av sykel 6, og I5 leser x2 og får 11. I3 er i MEM og I4 er i EX, og x3 er ikke skrevet ennå.",
+      markeringer: [
+        { form: "boks" as const, x: 1450, y: 125, w: 40, h: 668, farge: F.rod },
+        { form: "boks" as const, x: 620, y: 357, w: 175, h: 184, farge: F.rod },
+        { form: "boks" as const, x: 457, y: 125, w: 40, h: 668, farge: F.blaa },
+        { form: "boks" as const, x: 1163, y: 125, w: 38, h: 668, farge: F.oransje },
+        { form: "boks" as const, x: 853, y: 125, w: 39, h: 668, farge: F.oransje },
+        { form: "pil" as const, punkter: [[1570, 487], [1582, 487], [1582, 866], [585, 866], [585, 513], [620, 513]] as [number, number][], farge: F.rod },
+        { form: "pil" as const, punkter: [[497, 448], [535, 448], [535, 368], [620, 368]] as [number, number][], farge: F.blaa },
+        { form: "pil" as const, punkter: [[497, 448], [535, 448], [535, 418], [620, 418]] as [number, number][], farge: F.blaa },
+      ],
+    },
+    {
+      tittel: "Sykel 7: x5 = 11",
+      forklaring: "I5 er i EX i sykel 7 og regner ut 11 + 0 = 11 i ALU. Resultatet skrives til x5 i WB.",
+      markeringer: [
+        { form: "boks" as const, x: 853, y: 125, w: 39, h: 668, farge: F.oransje },
+        { form: "boks" as const, x: 1025, y: 370, w: 93, h: 130, farge: F.oransje },
+        { form: "pil" as const, punkter: [[795, 390], [853, 390]] as [number, number][], farge: F.oransje },
+        { form: "pil" as const, punkter: [[795, 460], [853, 460]] as [number, number][], farge: F.oransje },
+      ],
+    },
+  ],
+};
+
+// Koordinatene for videresendingsfiguren (1554 × 954). Stegene er felles, og ligger i felles/samlebaand.ts.
+const K25_VIDERESENDING: VideresendingKoordinater = {
+  bredde: 1554, hoyde: 954,
+  pc: { x: 45, y: 476, w: 33, h: 71 }, ifid: { x: 262, y: 312, w: 40, h: 475 },
+  hazard: { x: 370, y: 25, w: 160, h: 90 }, bobleMux: { x: 686, y: 182, w: 34, h: 115 },
+  idex: { x: 782, y: 312, w: 40, h: 475 }, muxA: { x: 960, y: 336, w: 33, h: 115 },
+  muxB: { x: 960, y: 485, w: 33, h: 115 }, alu: { x: 1070, y: 380, w: 65, h: 203 },
+  exmem: { x: 1152, y: 312, w: 40, h: 475 }, memwb: { x: 1395, y: 312, w: 40, h: 475 },
+  fwd: { x: 1023, y: 790, w: 127, h: 82 },
+  hazardTilPc: [[370, 50], [63, 50], [63, 476]], hazardTilIfid: [[370, 62], [282, 62], [282, 312]],
+  hazardTilBoble: [[530, 80], [705, 80], [705, 182]], idexMemreadTilHazard: [[871, 240], [871, 72], [530, 72]],
+  exmemRdTilFwd: [[1201, 755], [1201, 818], [1150, 818]], exmemWbTilFwd: [[1210, 237], [1210, 828], [1150, 828]],
+  fwdTilMuxA: [[1033, 806], [1033, 475], [975, 475], [975, 452]], fwdTilMuxB: [[1012, 790], [1012, 625], [975, 625], [975, 600]],
+  muxAUt: [[993, 395], [1070, 395]],
+  memwbRdTilFwd: [[1440, 768], [1440, 845], [1150, 845]], memwbWbTilFwd: [[1462, 290], [1462, 862], [1150, 862]],
+  memwbTilMuxB: [[1520, 487], [1530, 487], [1530, 925], [880, 925], [880, 545], [960, 545]],
+  muxBUt: [[993, 545], [1070, 545]],
+};
+
 export function K25Oppgave3() {
   return (
     <OppgaveGruppe sett="K25" nummer={3} tittel="Samlebåndsprosessor">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k25/k25-3-samlebaand.png"
         alt="Samlebåndsprosessor med IF/ID, ID/EX, EX/MEM og MEM/WB, Registers, ALU, Data memory, Imm Gen, ALU control, PCSrc og Branch"
         tekst={<>Samlebåndsprosessoren fra oppgavesettet, som programmet under kjører på.</>}
+        bredde={K25_SAMLEBAAND.bredde}
+        hoyde={K25_SAMLEBAAND.hoyde}
+        trinn={K25_SAMLEBAAND.trinn}
       />
       <pre className="eks-kode" aria-label="Programmet i oppgave 3">{PROGRAM}</pre>
 
@@ -36,6 +111,9 @@ export function K25Oppgave3() {
             </Steg>
             <Steg tittel="De andre fire" hvorfor="Når samlebåndet er fullt, blir én instruksjon ferdig hver sykel.">
               <p>5 + 4 = <Verdi rolle="mål">9 sykler</Verdi>.</p>
+            </Steg>
+            <Steg tittel="Klokkesyklusoversikt" hvorfor="Hver rad er en instruksjon, og hver kolonne er en klokkesykel. Da ser vi når hver instruksjon er i hvert steg.">
+              <Samlebaand rader={KLOKKESYKLUSER} sykler={T} />
             </Steg>
           </Losning>
         }
@@ -91,10 +169,13 @@ export function K25Oppgave3() {
         svar={<p>x3 = 20 fordi instruksjon 1 skriver x1 før instruksjon 4 leser den. x5 = 11 fordi instruksjon 5 leser x3 før instruksjon 3 og 4 har skrevet det.</p>}
       />
 
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k25/k25-3-videresending.png"
         alt="Samlebåndsprosessor med Hazard detection unit, Forwarding unit, Control, IF/ID, ID/EX, EX/MEM og MEM/WB, og muxer som styres av ForwardA og ForwardB"
         tekst={<>Vi bytter nå til denne arkitekturen. Videresendingsenheten og faredeteksjonsenheten er tegnet inn.</>}
+        bredde={K25_VIDERESENDING.bredde}
+        hoyde={K25_VIDERESENDING.hoyde}
+        trinn={videresendingTrinn(K25_VIDERESENDING)}
       />
 
       <EksamenKort
