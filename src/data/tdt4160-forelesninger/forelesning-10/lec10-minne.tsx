@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ROLLE_FOR, rolleStil } from "../shared/farger";
-import { SimIntro } from "../shared/simulering";
 
 // Minneteknologiene i T6.2. Tallene er typiske verdier for 2020, fra læreboken (tabell over minneteknologiene).
 const MINNETEKNOLOGIER = [
@@ -9,6 +8,54 @@ const MINNETEKNOLOGIER = [
   { navn: "Flash", lav: 5000, hoy: 50000, tid: "5 000–50 000 ns", kost: "$0,06–$0,12 per GiB", volatil: false, celle: "ikke-volatil lagring i brikken", rolle: ROLLE_FOR.valg },
   { navn: "Magnetisk disk", lav: 5000000, hoy: 20000000, tid: "5 000 000–20 000 000 ns", kost: "$0,01–$0,02 per GiB", volatil: false, celle: "magnetisk lag på en roterende plate", rolle: ROLLE_FOR.tilstand },
 ] as const;
+
+// Nummerert markør som knytter en del av figuren til forklaringen under.
+function Markor({ x, y, n }: { x: number; y: number; n: number }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r={11} style={{ fill: "var(--accent)" }} />
+      <text x={x} y={y + 4} textAnchor="middle" style={{ fill: "#fff", fontSize: 12, fontWeight: 700 }}>{n}</text>
+    </g>
+  );
+}
+
+// Hierarkiet: CPU, cache (SRAM) og hovedminne (DRAM). CPU spør cachen først, og hovedminnet brukes bare ved bom.
+export function FigurHierarki() {
+  const cpu = rolleStil(ROLLE_FOR.tilstand);
+  const sram = rolleStil(ROLLE_FOR.verdi);
+  const dram = rolleStil(ROLLE_FOR.kilde);
+  return (
+    <div className="t4160-f10-bred">
+      <svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="CPU spør først cachen (SRAM, 0,5 til 2,5 ns). Ved bom hentes dataen fra hovedminnet (DRAM, 50 til 70 ns), og sendes tilbake via cachen til CPU.">
+        <rect x={10} y={30} width={160} height={80} rx={10} fill={cpu.bg} stroke={cpu.c} strokeWidth={2} />
+        <text x={90} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700 }}>CPU</text>
+        <text x={90} y={86} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>1 ns per syklus</text>
+
+        <line x1={170} y1={60} x2={236} y2={60} stroke="var(--fg)" strokeWidth={2.5} />
+        <polygon points="238,60 228,54 228,66" fill="var(--fg)" />
+        <text x={203} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>spør først</text>
+
+        <rect x={240} y={30} width={170} height={80} rx={10} fill={sram.bg} stroke={sram.c} strokeWidth={2} />
+        <text x={325} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 700 }}>Cache (SRAM)</text>
+        <text x={325} y={80} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>0,5–2,5 ns, lite</text>
+        <text x={325} y={98} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>og raskt</text>
+
+        <line x1={410} y1={60} x2={476} y2={60} stroke="var(--fg)" strokeWidth={2.5} />
+        <polygon points="478,60 468,54 468,66" fill="var(--fg)" />
+        <text x={443} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>bom: hent</text>
+
+        <rect x={480} y={30} width={150} height={80} rx={10} fill={dram.bg} stroke={dram.c} strokeWidth={2} />
+        <text x={555} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hovedminne</text>
+        <text x={555} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>(DRAM)</text>
+        <text x={555} y={98} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>50–70 ns, stort</text>
+
+        <path d="M555 112 V132 H325 V116" fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="5 4" />
+        <polygon points="325,114 319,124 331,124" fill="var(--muted)" />
+        <text x={440} y={148} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>dataen sendes tilbake til CPU</text>
+      </svg>
+    </div>
+  );
+}
 
 // Tidsforskjellen på en lineær skala: én prosessorsyklus, SRAM og DRAM. Den enkleste illustrasjonen i temaet.
 export function FigurTidsforskjell() {
@@ -144,7 +191,7 @@ export function SimSram() {
   const rad = (i: number) => 60 + i * 44;
   return (
     <div className="t4160-f10-sim">
-      <SimIntro eksempel={"En SRAM-celle i en rad med fire celler: adressen velger rad, og latchene lagrer eller viser verdien."} gitt={"Adressen og verdien du velger i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilken rad som aktiveres, og hva som skrives og leses."} />
+      <p className="t4160-f10-forklaring">Prøv selv: velg en adresse, sett verdien på Din, og trykk Skriv. Trykk så Les på samme adresse.</p>
       <div className="t4160-f10-sim-rad">
         <div className="t4160-f10-kontroller">
           <div role="group" aria-label="Adresse">
@@ -257,7 +304,7 @@ export function SimDram() {
   const hoyde = (ladning / 100) * 124;
   return (
     <div className="t4160-f10-sim">
-      <SimIntro eksempel={"En DRAM-celle med én kondensator og én transistor. Ladningen lekker, og må oppfriskes."} gitt={"Verdien i cellen, valgt i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Når verdien er gyldig, og når cellen må oppfriskes."} />
+      <p className="t4160-f10-forklaring">Prøv selv: skriv 1, la tiden gå, og se når verdien blir tolket feil. Refresh gjenoppretter den.</p>
       <div className="t4160-f10-sim-rad">
         <div className="t4160-sim-knapper t4160-f10-sim-kontroll" role="group" aria-label="Styr DRAM-cellen">
           <button type="button" className="t4160-knapp" onClick={() => skriv(1)}>Skriv 1</button>
@@ -338,6 +385,10 @@ export function FigurSramCelle() {
         <text x={420} y={90} style={{ fill: "var(--muted)", fontSize: 10 }}>slipper Q ut bare når ordlinja er på</text>
 
         <text x={20} y={206} style={{ fill: "var(--muted)", fontSize: 12 }}>Skriving: ordlinje og skrivesignal gir pulsen til C, og latchen tar imot Din. Lesing: tristate slipper Q til Dout.</text>
+        <Markor x={250} y={40} n={1} />
+        <Markor x={150} y={182} n={2} />
+        <Markor x={280} y={74} n={3} />
+        <Markor x={462} y={112} n={4} />
       </svg>
     </div>
   );
@@ -381,6 +432,12 @@ export function FigurDramBrikke() {
         <path d="M75 168 V240 H530 V190" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
         <text x={230} y={232} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>CAS</text>
         <text x={230} y={250} style={{ fill: "var(--muted)", fontSize: 10 }}>kolonneadresse, til multiplekseren</text>
+        <Markor x={180} y={80} n={1} />
+        <Markor x={255} y={40} n={2} />
+        <Markor x={415} y={40} n={3} />
+        <Markor x={490} y={130} n={4} />
+        <Markor x={560} y={135} n={5} />
+        <Markor x={470} y={240} n={6} />
       </svg>
     </div>
   );
