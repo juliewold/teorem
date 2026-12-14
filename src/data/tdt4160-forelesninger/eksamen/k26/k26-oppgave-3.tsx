@@ -1,20 +1,20 @@
-import { BitFelt, Nibbel, OriginalFigur, SeEtter, Verdi } from "./k26-figurer";
-import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "./k26-kort";
+import { BitFelt, Nibbel, OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 import { dekodFlyttall, kodFlyttall, ordTilBits } from "./k26-logikk";
 
-// Oppgave 3: IEEE 754 single precision. Verdiene er regnet ut fra funksjonene i k26-logikk.
+// Oppgave 3: IEEE 754 single precision. Verdiene er regnet ut fra funksjonene i eks-logikk.
 const TALL_31 = dekodFlyttall(0x410c0000);
 const TALL_33 = kodFlyttall(6.5);
 
 export function K26Oppgave3() {
   return (
-    <OppgaveGruppe nummer={3} tittel="Flyttall">
+    <OppgaveGruppe sett="K26" nummer={3} tittel="Flyttall">
       <OriginalFigur
-        fil="k26-3-ieee754.png"
+        fil="eksamen-k26/k26-3-ieee754.png"
         alt="Felt for IEEE 754 single precision: fortegn 1 bit, eksponent 8 bit, fraksjon 23 bit, og formelen for verdien"
         tekst={<>Oppsettet av et single precision-ord og formelen som brukes i oppgavene. Formelen står i figuren.</>}
       />
-      <p className="k26-merk">Denne oppgaven omhandler IEEE 754 "single precision" flyttall:</p>
+      <p className="eks-merk">Denne oppgaven omhandler IEEE 754 "single precision" flyttall:</p>
 
       <K26Kort
         del="3.1"
@@ -135,7 +135,7 @@ export function K26Oppgave3() {
             </Steg>
             <Steg tittel="Finn fraksjonen" hvorfor="Vi deler 6,5 med 4 og trekker fra 1. Resten er fraksjonen. Den binære verdien finner vi ved å gange med 2 hver gang.">
               <p>6,5 = (1 + f) · 2<sup>2</sup> gir 1 + f = 6,5 / 4 = 1,625, altså f = 0,625</p>
-              <table className="k26-tabell-liten">
+              <table className="eks-tabell-liten">
                 <thead><tr><th scope="col">Steg</th><th scope="col">Multipliser med 2</th><th scope="col">Bit</th><th scope="col">Rest</th></tr></thead>
                 <tbody>
                   <tr><td>1</td><td>0,625 · 2 = 1,25</td><td>1</td><td>0,25</td></tr>

@@ -1,21 +1,21 @@
-import { BitFelt, Nibbel, OriginalFigur, SeEtter, Verdi } from "./k26-figurer";
-import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "./k26-kort";
+import { BitFelt, Nibbel, OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 import { bygRFormat, dekodIFormat, ordTilBits, usignert } from "./k26-logikk";
 
-// Oppgave 1: maskinkode i RISC-V. Tallene er regnet ut fra funksjonene i k26-logikk.
+// Oppgave 1: maskinkode i RISC-V. Tallene er regnet ut fra funksjonene i eks-logikk.
 const SUB_ORD = bygRFormat({ funct7: "0110000", rs2: "10001", rs1: "11101", funct3: "000", rd: "00010", opcode: "0110011" });
 const ADDI_ORD = 0xff6a0293;
 const ADDI = dekodIFormat(ADDI_ORD);
 
 export function K26Oppgave1() {
   return (
-    <OppgaveGruppe nummer={1} tittel="Maskinkode i RISC-V">
+    <OppgaveGruppe sett="K26" nummer={1} tittel="Maskinkode i RISC-V">
       <OriginalFigur
-        fil="k26-1-instruksjonstabell.png"
+        fil="eksamen-k26/k26-1-instruksjonstabell.png"
         alt="Tabell over instruksjonene i oppgavesettet, med opcode, funct3 og funct7 for hver instruksjon"
         tekst={<>Instruksjonstabellen i oppgavesettet. Svarene i oppgave 1 skal bygge på denne tabellen, ikke på det du husker.</>}
       />
-      <p className="k26-merk">
+      <p className="eks-merk">
         Tabellen er oppgavens egen. For <code>sub</code> står funct7 som <code>0110000</code>. I standard RISC-V er funct7 for <code>sub</code> <code>0100000</code>,
         og det er den verdien du finner i læreboka. Her gjelder tabellen.
       </p>
@@ -58,7 +58,7 @@ export function K26Oppgave1() {
               <p><Verdi rolle="instruksjon">opcode = 0110011</Verdi> · <Verdi rolle="valg">funct3 = 000</Verdi> · <Verdi rolle="valg">funct7 = 0110000</Verdi></p>
             </Steg>
             <Steg tittel="Registernumrene" hvorfor="Et register skrives som et 5-bit tall. Vi gjør om hvert navn til et tall og så til binær: 29 = 16 + 8 + 4 + 1 gir 11101.">
-              <ul className="k26-rekke">
+              <ul className="eks-rekke">
                 <li><Verdi rolle="kilde">rs1 = x29 = 11101</Verdi> første kilde, står først i assembly</li>
                 <li><Verdi rolle="kilde2">rs2 = x17 = 10001</Verdi> andre kilde, 17 = 16 + 1</li>
                 <li><Verdi rolle="mål">rd = x2 = 00010</Verdi> resultatet, står først i assembly</li>
@@ -69,7 +69,7 @@ export function K26Oppgave1() {
         svar={
           <>
             <p><strong>opcode</strong> 0110011 · <strong>rs1</strong> 11101 · <strong>rs2</strong> 10001 · <strong>rd</strong> 00010 · <strong>func3</strong> 000 · <strong>func7</strong> 0110000</p>
-            <p className="k26-tekst-liten">Ordet som binær streng: <code>{SUB_ORD}</code></p>
+            <p className="eks-tekst-liten">Ordet som binær streng: <code>{SUB_ORD}</code></p>
           </>
         }
       />
@@ -116,7 +116,7 @@ export function K26Oppgave1() {
                 { navn: "rd", fra: 11, til: 7, rolle: "rd", verdi: ADDI.rd, merke: `= x${ADDI.rdNummer}` },
                 { navn: "opcode", fra: 6, til: 0, rolle: "opcode", verdi: ADDI.opcode },
               ]} />
-              <p className="k26-tekst-liten">rs2 og funct7 står ikke i I-formatet, så de blir «IB».</p>
+              <p className="eks-tekst-liten">rs2 og funct7 står ikke i I-formatet, så de blir «IB».</p>
             </Steg>
             <Steg tittel="Imm er negativt" hvorfor="Bit 31 er 1, så immediate er et negativt tall i to's komplement. Vi finner verdien ved å trekke fra 2¹² = 4096.">
               <p>imm = <code>{ADDI.imm}</code> = {usignert(ADDI.imm)} − 4096 = <Verdi rolle="verdi">{ADDI.immDesimal}</Verdi></p>
@@ -126,7 +126,7 @@ export function K26Oppgave1() {
         svar={
           <>
             <p><strong>opcode</strong> 0010011 · <strong>rs1</strong> 10100 · <strong>rs2</strong> IB · <strong>rd</strong> 00101 · <strong>imm</strong> 111111110110 · <strong>func3</strong> 000 · <strong>func7</strong> IB</p>
-            <p className="k26-tekst-liten">Instruksjonen er <code>addi x5, x20, -10</code>.</p>
+            <p className="eks-tekst-liten">Instruksjonen er <code>addi x5, x20, -10</code>.</p>
           </>
         }
       />
@@ -147,7 +147,7 @@ export function K26Oppgave1() {
             </Steg>
             <Steg tittel="Skriv instruksjonen i assembly" hvorfor="Assembly er det endelige svaret. Rekkefølgen er rd, rs1, imm.">
               <p><code>addi x5, x20, -10</code></p>
-              <p className="k26-tekst-liten">Samme verdi kan skrives som <code>0b111111110110</code> eller <code>0xFF6</code>, fordi immediate er 12 bit.</p>
+              <p className="eks-tekst-liten">Samme verdi kan skrives som <code>0b111111110110</code> eller <code>0xFF6</code>, fordi immediate er 12 bit.</p>
             </Steg>
           </Losning>
         }

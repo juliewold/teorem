@@ -1,5 +1,5 @@
-import { OriginalFigur, SeEtter, Verdi } from "./k26-figurer";
-import { K26Kort, Losning, OppgaveGruppe, Steg } from "./k26-kort";
+import { OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { K26Kort, Losning, OppgaveGruppe, Steg } from "../felles/kort";
 
 // Oppgave 4: flersykelprosessoren. Kolonnene og radene følger oppgavens tabell. Svarene er de samme som i løsningsforslaget.
 const KOLONNER = ["PCWrite", "IorD", "MemRead", "MemWrite", "IRWrite", "MemToReg", "RegWrite", "ALUSrcA", "ALUSrcB"] as const;
@@ -12,7 +12,7 @@ const SVAR: Record<number, string[]> = {
 
 function Kontrolltabell({ medSvar }: { medSvar: boolean }) {
   return (
-    <table className="k26-tabell-liten k26-kontrolltabell">
+    <table className="eks-tabell-liten eks-kontrolltabell">
       <thead>
         <tr><th scope="col">Sykel</th>{KOLONNER.map(k => <th scope="col" key={k}>{k}</th>)}</tr>
       </thead>
@@ -32,13 +32,13 @@ function Kontrolltabell({ medSvar }: { medSvar: boolean }) {
 
 export function K26Oppgave4() {
   return (
-    <OppgaveGruppe nummer={4} tittel="Flersykelprosessor">
+    <OppgaveGruppe sett="K26" nummer={4} tittel="Flersykelprosessor">
       <OriginalFigur
-        fil="k26-4-flersykel.png"
+        fil="eksamen-k26/k26-4-flersykel.png"
         alt="Flersykelprosessor med PC, minne, instruksjonsregister, registerfil, ALU og ALUOut, og kontrollsignalene merket i blått"
         tekst={<>Flersykelprosessoren fra oppgavesettet. Kontrollsignalene står merket i blått på figuren.</>}
       />
-      <p className="k26-merk">Denne oppgaven omhandler flersykelprosessoren under.</p>
+      <p className="eks-merk">Denne oppgaven omhandler flersykelprosessoren under.</p>
 
       <K26Kort
         del="4.1"

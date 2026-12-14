@@ -1,21 +1,21 @@
-import { BitFelt, OriginalFigur, SeEtter, Verdi } from "./k26-figurer";
-import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "./k26-kort";
+import { BitFelt, OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 import { amat, hurtigbufferKapasitet } from "./k26-logikk";
 
-// Oppgave 6: hurtigbuffer og minne. Tallene er regnet ut fra funksjonene i k26-logikk.
+// Oppgave 6: hurtigbuffer og minne. Tallene er regnet ut fra funksjonene i eks-logikk.
 const MEDTID = amat({ l1Latens: 2, l1Treff: 0.9, l2Latens: 15, l2Treff: 0.5, minneLatens: 50 });
 const KAPASITET = hurtigbufferKapasitet({ offsetBit: 5, indeksBit: 9, veier: 2 });
 
 export function K26Oppgave6() {
   return (
-    <OppgaveGruppe nummer={6} tittel="Hurtigbuffer og minne">
+    <OppgaveGruppe sett="K26" nummer={6} tittel="Hurtigbuffer og minne">
       <K26Kort
         del="6.1"
         tittel="Gjennomsnittlig minneaksesstid"
         poeng={2}
         oppgave={
           <>
-            <table className="k26-tabell-liten">
+            <table className="eks-tabell-liten">
               <thead>
                 <tr><th scope="col">Enhet</th><th scope="col">Latens (klokkesykler)</th><th scope="col">Treffrate</th></tr>
               </thead>
@@ -81,7 +81,7 @@ export function K26Oppgave6() {
         oppgave={
           <>
             <OriginalFigur
-              fil="k26-6-adresseformat.png"
+              fil="eksamen-k26/k26-6-adresseformat.png"
               alt="Adresseformat på 32 bit: tag er bit 31 til 14, indeks er bit 13 til 5, og offset er bit 4 til 0"
               tekst={<>Adresseformatet fra oppgavesettet. Tallene er bitposisjoner.</>}
             />

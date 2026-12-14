@@ -1,5 +1,5 @@
-import { Kontrollsignaler, OriginalFigur, SeEtter, Verdi } from "./k26-figurer";
-import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "./k26-kort";
+import { Kontrollsignaler, OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 
 // Oppgave 2: enkeltsykelprosessoren. Figuren og signalnavnene er hentet fra oppgavesettet.
 const SW_SIGNALER = [
@@ -15,18 +15,18 @@ const SW_SIGNALER = [
 
 export function K26Oppgave2() {
   return (
-    <OppgaveGruppe nummer={2} tittel="Enkeltsykelprosessor">
+    <OppgaveGruppe sett="K26" nummer={2} tittel="Enkeltsykelprosessor">
       <OriginalFigur
-        fil="k26-2-enkeltsykel.png"
+        fil="eksamen-k26/k26-2-enkeltsykel.png"
         alt="Enkeltsykelprosessor med datasti, kontrollsignaler, ALU og minne, slik den står i oppgavesettet"
         tekst={<>Datastien fra oppgavesettet. Orienteringen er den samme som i originalen.</>}
       />
       <OriginalFigur
-        fil="k26-2-alu-kontroll.png"
+        fil="eksamen-k26/k26-2-alu-kontroll.png"
         alt="Tabell over ALUOp, funct7, funct3 og ALU-kontrollinnganger for lw, sw, beq og R-type"
         tekst={<>Tabellen fra oppgavesettet. Den viser hvordan ALUOp og funct-feltene styrer ALU-kontrollen.</>}
       />
-      <p className="k26-merk">Denne seksjonen omhandler prosessoren vist over. Følgende informasjon kan være nyttig:</p>
+      <p className="eks-merk">Denne seksjonen omhandler prosessoren vist over. Følgende informasjon kan være nyttig:</p>
 
       <K26Kort
         del="2.1"
@@ -100,7 +100,7 @@ export function K26Oppgave2() {
         oppgave={
           <>
             <p>Anta følgende kontrollsignaler:</p>
-            <ul className="k26-liste">
+            <ul className="eks-liste">
               <li>RegWrite: 1</li>
               <li>ALUSrc: 0</li>
               <li>PCSrc: 0</li>
@@ -118,7 +118,7 @@ export function K26Oppgave2() {
         steg={
           <Losning>
             <Steg tittel="Les signalene" hvorfor="Hvert signal forteller hva datastien gjør. Vi går gjennom dem én for én.">
-              <ul className="k26-rekke">
+              <ul className="eks-rekke">
                 <li><Verdi rolle="valg">ALUOp = 10</Verdi> ALU control ser på funct-feltene, slik tabellen viser for R-type.</li>
                 <li><Verdi rolle="mål">RegWrite = 1 og MemtoReg = 0</Verdi> resultatet fra ALU skrives til rd.</li>
                 <li><Verdi rolle="kilde2">ALUSrc = 0</Verdi> ALU får to registerverdier, ikke immediate.</li>

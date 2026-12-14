@@ -1,5 +1,5 @@
-import { FL_BASE } from "../routes";
-import "./eksamen-k26.css";
+import { FL_BASE } from "../../routes";
+import "../felles/eksamen.css";
 import { K26Oppgave1 } from "./k26-oppgave-1";
 import { K26Oppgave2 } from "./k26-oppgave-2";
 import { K26Oppgave3 } from "./k26-oppgave-3";
@@ -22,31 +22,31 @@ const OPPGAVER = [
 
 export function EksamenK26Side() {
   return (
-    <article className="k26-side">
-      <header className="k26-hode">
-        <div className="k26-eyebrow">TDT4160 · Kontinuasjonseksamen 2026</div>
+    <article className="eks-side">
+      <header className="eks-hode">
+        <div className="eks-eyebrow">TDT4160 · Kontinuasjonseksamen 2026</div>
         <h1>Eksamen K26</h1>
-        <p className="k26-ingress">
+        <p className="eks-ingress">
           Eksamen 6. august 2026, 100 poeng. Oppgaveteksten er gjengitt fra oppgavesettet. Løsningene er laget for å følges steg for steg.
           Hvert deloppgave er et kort. Trykk på overskriften for å åpne det, og prøv selv før du åpner løsningen.
         </p>
       </header>
 
-      <details className="k26-om">
+      <details className="eks-om">
         <summary>Om eksamenen</summary>
         <p><strong>Dato:</strong> 6. august 2026 · <strong>Tid:</strong> 09:00 – 13:00</p>
         <p><strong>Hjelpemiddelkode/Tillatte hjelpemidler:</strong> D: Ingen trykte eller håndskrevne hjelpemidler tillatt. Bestemt, enkel kalkulator tillatt.</p>
         <p><strong>Vekting av oppgavene:</strong> Det gis inntil 100 poeng på denne eksamenen, og det er oppgitt hvor mange poeng som kan oppnås på hver deloppgave. Poengsummen til en deloppgave gir en indikasjon på forventet tidsbruk på deloppgaven.</p>
       </details>
 
-      <nav className="k26-oversikt" aria-label="Oppgavene i K26">
+      <nav className="eks-oversikt" aria-label="Oppgavene i K26">
         <h2>Oppgavene</h2>
         <ul>
           {OPPGAVER.map(o => (
             <li key={o.nr}>
               <a href={`#k26-oppgave-${o.nr}`}><strong>Oppgave {o.nr}</strong> {o.tittel}</a>
-              <span className="k26-oversikt-poeng">{o.poeng} poeng</span>
-              <span className="k26-oversikt-lenker">
+              <span className="eks-oversikt-poeng">{o.poeng} poeng</span>
+              <span className="eks-oversikt-lenker">
                 Undervises i{" "}
                 {o.lenker.map((l, i) => (
                   <span key={l.key}>
@@ -60,7 +60,7 @@ export function EksamenK26Side() {
         </ul>
       </nav>
 
-      <aside className="k26-avvik" aria-label="Avvik fra løsningsforslaget">
+      <aside className="eks-avvik" aria-label="Avvik fra løsningsforslaget">
         <h2>Avvik fra det offisielle løsningsforslaget</h2>
         <ul>
           <li>
@@ -87,7 +87,7 @@ export function EksamenK26Side() {
       <K26Oppgave5 />
       <K26Oppgave6 />
 
-      <footer className="k26-kilde">
+      <footer className="eks-kilde">
         Kilde: TDT4160 Kontinuasjonseksamen 2026, 6. august 2026. Oppgaveteksten og figurene er hentet fra oppgavesettet. Løsningsforslaget er sammenlignet med sensorveiledningen.
       </footer>
     </article>

@@ -1,8 +1,8 @@
-import { NodeKjede, OriginalFigur, Samlebaand, SeEtter, Verdi, type CelleType } from "./k26-figurer";
-import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "./k26-kort";
+import { NodeKjede, OriginalFigur, Samlebaand, SeEtter, Verdi, type CelleType } from "../felles/figurer";
+import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 import { K26_MINNE, SAMLEBAAND_BASIS, lenketListeSum, samlebaandSykler, ytelsesforbedring } from "./k26-logikk";
 
-// Oppgave 5: assemblyprogram og samlebånd. Verdiene er regnet ut fra funksjonene i k26-logikk.
+// Oppgave 5: assemblyprogram og samlebånd. Verdiene er regnet ut fra funksjonene i eks-logikk.
 const START = 0x10000000;
 const KJEDE = lenketListeSum(K26_MINNE, START);
 const TOTAL = samlebaandSykler(SAMLEBAAND_BASIS);
@@ -31,18 +31,18 @@ const SAMLEBAAND_RADER = [
 
 export function K26Oppgave5() {
   return (
-    <OppgaveGruppe nummer={5} tittel="Assembly og samlebånd">
+    <OppgaveGruppe sett="K26" nummer={5} tittel="Assembly og samlebånd">
       <OriginalFigur
-        fil="k26-5-registre-minne.png"
+        fil="eksamen-k26/k26-5-registre-minne.png"
         alt="Tabeller over registerverdier (x5 og x8) og minneinnhold ved start av programmet"
         tekst={<>Registerverdiene og minneverdiene når programmet starter. Tabellene står øverst i oppgaven.</>}
       />
       <OriginalFigur
-        fil="k26-5-samlebaand.png"
+        fil="eksamen-k26/k26-5-samlebaand.png"
         alt="Kodelisten L1 til L7 og en samlebåndsprosessor med forwarding og hazard detection"
         tekst={<>Assemblyprogrammet L1 til L7, og samlebåndsarkitekturen. L1 er bare etiketten <code>loop:</code>.</>}
       />
-      <p className="k26-merk">
+      <p className="eks-merk">
         I denne oppgaven tar vi for oss assemblyprogrammet og samlebåndsarkitekturen over. Tabellene øverst på siden angir de relevante registerverdiene og minneverdiene når assemblyprogrammet starter.
         På tallsvarsoppgavene gir vi 2 poeng for rett svar og 0 poeng for feil svar/ubesvart. Gjør alle nødvendige antagelser i tekstsvarsoppgavene.
       </p>
@@ -158,7 +158,7 @@ export function K26Oppgave5() {
               <p>Tre hopp tas (iterasjon 1 til 3). Fjerde gang faller bne gjennom.</p>
             </Steg>
             <Steg tittel="Oppsummer fasene" hvorfor="Når vi legger sammen fasene, får vi samme tall som formelen i 5.3.">
-              <table className="k26-tabell-liten">
+              <table className="eks-tabell-liten">
                 <thead><tr><th scope="col">Fase</th><th scope="col">Sykler</th><th scope="col">Syklus</th></tr></thead>
                 <tbody>
                   <tr><td>Iterasjon 1 (L2–L6, med stall)</td><td>6</td><td>1–6</td></tr>
@@ -194,7 +194,7 @@ export function K26Oppgave5() {
               <p>add x5 (L5) bruker x5 og x6, ikke x7. Den kan flyttes opp.</p>
             </Steg>
             <Steg tittel="Bytt rekkefølgen på L4 og L5" hvorfor="Nå er det to instruksjoner mellom lw x7 og add x8. Lesingen av x7 skjer to sykler etter lw, så dataene er klare uten stall.">
-              <pre className="k26-kode">{`loop: lw   x6, 0(x5)
+              <pre className="eks-kode">{`loop: lw   x6, 0(x5)
       lw   x7, 4(x5)
       add  x5, x5, x6
       add  x8, x8, x7

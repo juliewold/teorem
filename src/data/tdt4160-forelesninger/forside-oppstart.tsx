@@ -41,7 +41,7 @@ import { TEMA_121, TEMA_122, TEMA_123, TEMA_124, TEMA_125, TEMA_126, TEMA_OPP_F1
 import { OversiktF13 } from "./forelesning-13/lec13";
 import { TEMA_131, TEMA_132, TEMA_133, TEMA_134, TEMA_135, TEMA_136, TEMA_137 } from "./forelesning-13/temaer";
 import { PENSUM_KEY, PensumOppsummering } from "./pensum/pensumoppsummering";
-import { EKSAMEN_K26_KEY, EksamenK26Side } from "./eksamen-k26/eksamen-k26-side";
+import { EKSAMEN_K26_KEY, EksamenK26Side } from "./eksamen/k26/eksamen-k26-side";
 import "./tdt4160.css";
 
 // Progresjon lagres under «tdt4160/<forelesning>/<tema-ID>». Tema-ID-en er adressen, slik som i TDT4120.
