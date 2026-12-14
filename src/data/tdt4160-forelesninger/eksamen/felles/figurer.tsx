@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ROLLE_FOR, brikkeStil, rolleStil, type Rolle } from "../../shared/farger";
 import { Tall } from "../../shared/eksamenskort";
 
@@ -155,5 +155,59 @@ export function PoengTabell({ rader }: { rader: { del: string; poeng: number; in
         ))}
       </tbody>
     </table>
+  );
+}
+
+// Stegvis visualisering oppå en original figur. Markeringene ligger som et SVG-lag over bildet, og selve figuren er uendret.
+// Koordinatene er i pikslene til bildet (bredde × høyde), så de følger bildet når det skaleres.
+export type Markering =
+  | { form: "boks"; x: number; y: number; w: number; h: number; farge: string }
+  | { form: "pil"; punkter: [number, number][]; farge: string };
+
+export type FigurTrinn = { tittel: string; forklaring: ReactNode; markeringer: Markering[] };
+
+
+export function AnnotertFigur({ fil, alt, tekst, bredde, hoyde, trinn }: { fil: string; alt: string; tekst: ReactNode; bredde: number; hoyde: number; trinn: FigurTrinn[] }) {
+  const [aktiv, setAktiv] = useState(0);
+  const t = trinn[aktiv];
+  return (
+    <figure className="eks-figur eks-annotert">
+      <div className="eks-figur-ramme">
+        <a href={FIGURMAPPE + fil} target="_blank" rel="noopener" aria-label={`Åpne figuren i full størrelse: ${alt}`}>
+          <img src={FIGURMAPPE + fil} alt={alt} loading="lazy" width={bredde} height={hoyde} />
+        </a>
+        <svg className="eks-markering" viewBox={`0 0 ${bredde} ${hoyde}`} preserveAspectRatio="none" aria-hidden="true">
+          {t.markeringer.map((m, i) => m.form === "boks"
+            ? <rect key={i} x={m.x} y={m.y} width={m.w} height={m.h} rx={8} stroke={m.farge} fill={m.farge} fillOpacity={0.1} strokeWidth={6} />
+            : <Pil key={i} punkter={m.punkter} farge={m.farge} />)}
+        </svg>
+      </div>
+      <div className="eks-trinn" aria-live="polite">
+        <p className="eks-trinn-tittel"><strong>Steg {aktiv + 1} av {trinn.length}: {t.tittel}</strong></p>
+        <div className="eks-trinn-forklaring">{t.forklaring}</div>
+        <div className="eks-trinn-knapper">
+          <button type="button" className="eks-knapp" onClick={() => setAktiv(a => Math.max(0, a - 1))} disabled={aktiv === 0}>Forrige</button>
+          <button type="button" className="eks-knapp" onClick={() => setAktiv(a => Math.min(trinn.length - 1, a + 1))} disabled={aktiv === trinn.length - 1}>Neste</button>
+        </div>
+      </div>
+      <figcaption>{tekst}</figcaption>
+    </figure>
+  );
+}
+
+function Pil({ punkter, farge }: { punkter: [number, number][]; farge: string }) {
+  const [[x1, y1], [x2, y2]] = punkter.slice(-2);
+  const vinkel = Math.atan2(y2 - y1, x2 - x1);
+  const s = 24;
+  const hode = [
+    [x2, y2],
+    [x2 - s * Math.cos(vinkel - 0.45), y2 - s * Math.sin(vinkel - 0.45)],
+    [x2 - s * Math.cos(vinkel + 0.45), y2 - s * Math.sin(vinkel + 0.45)],
+  ].map(p => p.join(",")).join(" ");
+  return (
+    <g>
+      <polyline points={punkter.map(p => p.join(",")).join(" ")} fill="none" stroke={farge} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" />
+      <polygon points={hode} fill={farge} />
+    </g>
   );
 }

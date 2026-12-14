@@ -1,14 +1,36 @@
-import { Kontrollsignaler, OriginalFigur, Verdi } from "../felles/figurer";
+import { AnnotertFigur, Kontrollsignaler, Verdi } from "../felles/figurer";
+import { enkeltsyklusTrinn, type EnkeltsyklusKoordinater } from "../felles/enkeltsykel";
 import { EksamenKort, Losning, OppgaveGruppe, Steg } from "../felles/kort";
 
 // H25 oppgave 2: enkeltsykelprosessor (16p). Figuren er fra oppgavesettet (side 3).
 // Løsningene følger løsningsforslaget (sensorveiledningen, versjon 4). Automatisk rettet: 0,5 poeng for riktig, -0,25 for feil.
 
+// Koordinatene for H25-figuren (1401 × 867). Stegene er felles, og ligger i felles/enkeltsykel.ts.
+const H25_KOORDINATER: EnkeltsyklusKoordinater = {
+  bredde: 1401, hoyde: 867,
+  pc: { x: 75, y: 308, w: 46, h: 148 }, imem: { x: 163, y: 352, w: 144, h: 208 },
+  reg: { x: 577, y: 333, w: 193, h: 274 }, alusrc: { x: 822, y: 475, w: 56, h: 118 },
+  alu: { x: 908, y: 378, w: 135, h: 188 }, dmem: { x: 1087, y: 420, w: 164, h: 246 },
+  mtr: { x: 1290, y: 468, w: 46, h: 118 }, immgen: { x: 627, y: 627, w: 92, h: 128 },
+  aluctrl: { x: 857, y: 678, w: 93, h: 98 }, pcsrc: { x: 1120, y: 88, w: 52, h: 150 },
+  pcTilImem: [[122, 383], [163, 383]],
+  rs1: [[325, 368], [576, 368]], rs2: [[325, 425], [576, 425]], rd: [[325, 508], [576, 508]],
+  imm: [[325, 697], [627, 697]], aluctl: [[540, 697], [540, 820], [850, 820]],
+  rd1: [[772, 398], [908, 398]], rd2: [[772, 497], [822, 497]], aluSrcUt: [[878, 520], [908, 520]],
+  aluResultat: [[1043, 492], [1087, 492]], minneLes: [[1252, 492], [1290, 492]],
+  tilbakeskriving: [[1336, 528], [1352, 528], [1352, 852], [520, 852], [520, 573], [578, 573]],
+  pcAdd4Inn: [[132, 310], [132, 160], [232, 160]], pcAdd4Ut: [[316, 160], [458, 160], [458, 110], [1120, 110]],
+  pcTilbake: [[1172, 160], [1200, 160], [1200, 25], [40, 25], [40, 383], [75, 383]],
+};
+
 export function H25Oppgave2() {
   return (
     <OppgaveGruppe sett="H25" nummer={2} tittel="Enkeltsykelprosessor">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-h25/h25-2-enkeltsykel.png"
+        trinn={enkeltsyklusTrinn(H25_KOORDINATER)}
+        bredde={H25_KOORDINATER.bredde}
+        hoyde={H25_KOORDINATER.hoyde}
         alt="Enkeltsykelprosessor med PC, instruksjonsminne, registerfil, ALU, dataminne, Imm Gen, ALU control, PCSrc, RegWrite, ALUSrc, MemWrite, MemRead, MemtoReg og ALUOp"
         tekst={<>Denne seksjonen omhandler prosessoren vist over. Du må bruke “don’t care” (X) når du kan. I oppgavene som er automatisk rettet, gir vi 0,5 poeng for riktige svar og -0,25 poeng for feil svar. Ubesvarte oppgaver gir 0 poeng.</>}
       />

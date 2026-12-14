@@ -1,14 +1,36 @@
-import { Kontrollsignaler, OriginalFigur, Verdi } from "../felles/figurer";
+import { AnnotertFigur, Kontrollsignaler, Verdi } from "../felles/figurer";
+import { enkeltsyklusTrinn, type EnkeltsyklusKoordinater } from "../felles/enkeltsykel";
 import { EksamenKort, Losning, OppgaveGruppe, Steg } from "../felles/kort";
 
 // K25 oppgave 2: enkeltsykelprosessor (24p). Figuren er fra oppgavesettet (side 5).
 // Løsningene følger løsningsforslaget (sensorveiledningen, versjon 2). Automatisk rettede oppgaver: 0,5 poeng for riktig, -0,25 for feil.
 
+// Koordinatene for K25-figuren (1574 × 1007). Stegene er felles, og ligger i felles/enkeltsykel.ts.
+const K25_KOORDINATER: EnkeltsyklusKoordinater = {
+  bredde: 1574, hoyde: 1007,
+  pc: { x: 62, y: 355, w: 54, h: 172 }, imem: { x: 166, y: 407, w: 165, h: 239 },
+  reg: { x: 645, y: 385, w: 225, h: 318 }, alusrc: { x: 948, y: 550, w: 48, h: 133 },
+  alu: { x: 1030, y: 435, w: 156, h: 217 }, dmem: { x: 1237, y: 487, w: 191, h: 284 },
+  mtr: { x: 1478, y: 543, w: 49, h: 134 }, immgen: { x: 705, y: 725, w: 105, h: 163 },
+  aluctrl: { x: 970, y: 740, w: 110, h: 160 }, pcsrc: { x: 1288, y: 97, w: 47, h: 176 },
+  pcTilImem: [[118, 440], [166, 440]],
+  rs1: [[352, 425], [645, 425]], rs2: [[352, 492], [645, 492]], rd: [[352, 585], [645, 585]],
+  imm: [[352, 806], [705, 806]], aluctl: [[605, 806], [605, 948], [935, 948], [935, 820], [968, 820]],
+  rd1: [[870, 465], [1030, 465]], rd2: [[890, 575], [948, 575]], aluSrcUt: [[996, 612], [1030, 612]],
+  aluResultat: [[1186, 567], [1237, 567]], minneLes: [[1428, 567], [1478, 567]],
+  tilbakeskriving: [[1527, 610], [1545, 610], [1545, 985], [578, 985], [578, 662], [645, 662]],
+  pcAdd4Inn: [[132, 360], [132, 116], [246, 116]], pcAdd4Ut: [[340, 188], [508, 188], [508, 126], [1288, 126]],
+  pcTilbake: [[1335, 185], [1365, 185], [1365, 28], [22, 28], [22, 440], [62, 440]],
+};
+
 export function K25Oppgave2() {
   return (
     <OppgaveGruppe sett="K25" nummer={2} tittel="Enkeltsykelprosessor">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k25/k25-2-enkeltsykel.png"
+        bredde={K25_KOORDINATER.bredde}
+        hoyde={K25_KOORDINATER.hoyde}
+        trinn={enkeltsyklusTrinn(K25_KOORDINATER)}
         alt="Enkeltsykelprosessor med PC, instruksjonsminne, registerfil med Read register 1 og 2, Write register og Write data, ALU med ALUSrc, Imm Gen, ALU control, dataminne med MemWrite og MemRead, og PCSrc"
         tekst={<>Enkeltsykelprosessoren fra oppgavesettet. Du må bruke «don’t care» (X) når du kan. Gjør alle nødvendige antagelser.</>}
       />

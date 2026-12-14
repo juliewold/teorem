@@ -1,14 +1,36 @@
-import { Kontrollsignaler, OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { AnnotertFigur, Kontrollsignaler, SeEtter, Verdi } from "../felles/figurer";
+import { enkeltsyklusTrinn, type EnkeltsyklusKoordinater } from "../felles/enkeltsykel";
 import { EksamenKort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 
 // H24 oppgave 2: enkeltsykelprosessor (27p). Figuren og ALU control-tabellen er fra oppgavesettet (side 5).
 // Løsningene følger løsningsforslaget (sensorveiledningen, versjon 3).
 
+// Koordinatene for H24-figuren (1514 × 974). Stegene er felles, og ligger i felles/enkeltsykel.ts.
+const H24_KOORDINATER: EnkeltsyklusKoordinater = {
+  bredde: 1514, hoyde: 974,
+  pc: { x: 49, y: 342, w: 52, h: 168 }, imem: { x: 150, y: 393, w: 162, h: 234 },
+  reg: { x: 620, y: 372, w: 219, h: 310 }, alusrc: { x: 918, y: 535, w: 44, h: 127 },
+  alu: { x: 997, y: 420, w: 150, h: 213 }, dmem: { x: 1199, y: 472, w: 187, h: 276 },
+  mtr: { x: 1436, y: 527, w: 45, h: 130 }, immgen: { x: 677, y: 705, w: 104, h: 157 },
+  aluctrl: { x: 938, y: 720, w: 108, h: 155 }, pcsrc: { x: 1248, y: 92, w: 46, h: 170 },
+  pcTilImem: [[116, 427], [150, 427]],
+  rs1: [[330, 410], [620, 410]], rs2: [[330, 477], [620, 477]], rd: [[330, 568], [620, 568]],
+  imm: [[330, 783], [677, 783]], aluctl: [[580, 783], [580, 922], [903, 922], [903, 797], [936, 797]],
+  rd1: [[839, 450], [997, 450]], rd2: [[839, 557], [918, 557]], aluSrcUt: [[962, 594], [997, 594]],
+  aluResultat: [[1147, 548], [1199, 548]], minneLes: [[1386, 548], [1436, 548]],
+  tilbakeskriving: [[1481, 593], [1497, 593], [1497, 955], [553, 955], [553, 642], [620, 642]],
+  pcAdd4Inn: [[116, 427], [116, 108], [230, 108]], pcAdd4Ut: [[322, 182], [485, 182], [485, 118], [1248, 118]],
+  pcTilbake: [[1294, 175], [1322, 175], [1322, 20], [10, 20], [10, 427], [49, 427]],
+};
+
 export function H24Oppgave2() {
   return (
     <OppgaveGruppe sett="H24" nummer={2} tittel="Enkeltsykelprosessor">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-h24/h24-2-enkeltsykel.png"
+        bredde={H24_KOORDINATER.bredde}
+        hoyde={H24_KOORDINATER.hoyde}
+        trinn={enkeltsyklusTrinn(H24_KOORDINATER)}
         alt="Enkeltsykelprosessor med PC, instruksjonsminne, registerfil, ALU, dataminne, Imm Gen, ALU control og signalene PCSrc, RegWrite, ALUSrc, MemWrite, MemRead, MemtoReg og ALUOp"
         tekst={<>Enkeltsykelprosessoren fra oppgavesettet. Signalene er i blått, og ALU control styres av ALUOp.</>}
       />

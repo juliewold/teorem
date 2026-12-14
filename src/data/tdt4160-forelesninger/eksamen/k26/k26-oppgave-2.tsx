@@ -1,4 +1,5 @@
-import { Kontrollsignaler, OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { AnnotertFigur, Kontrollsignaler, OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { enkeltsyklusTrinn, type EnkeltsyklusKoordinater } from "../felles/enkeltsykel";
 import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 
 // Oppgave 2: enkeltsykelprosessoren. Figuren og signalnavnene er hentet fra oppgavesettet.
@@ -13,11 +14,32 @@ const SW_SIGNALER = [
   { navn: "ALUOp1", verdi: "0" },
 ];
 
+// Koordinatene for K26-figuren (1381 × 901). Stegene er felles, og ligger i felles/enkeltsykel.ts.
+const K26_KOORDINATER: EnkeltsyklusKoordinater = {
+  bredde: 1381, hoyde: 901,
+  pc: { x: 67, y: 318, w: 47, h: 148 }, imem: { x: 157, y: 362, w: 143, h: 207 },
+  reg: { x: 570, y: 344, w: 193, h: 273 }, alusrc: { x: 832, y: 480, w: 39, h: 120 },
+  alu: { x: 902, y: 386, w: 134, h: 188 }, dmem: { x: 1080, y: 432, w: 164, h: 244 },
+  mtr: { x: 1288, y: 480, w: 40, h: 113 }, immgen: { x: 621, y: 636, w: 92, h: 140 },
+  aluctrl: { x: 850, y: 650, w: 94, h: 140 }, pcsrc: { x: 1123, y: 97, w: 40, h: 150 },
+  pcTilImem: [[114, 392], [157, 392]],
+  rs1: [[316, 378], [566, 378]], rs2: [[316, 436], [566, 436]], rd: [[316, 517], [566, 517]],
+  imm: [[316, 706], [621, 706]], aluctl: [[535, 706], [535, 830], [818, 830], [818, 718], [850, 718]],
+  rd1: [[763, 412], [902, 412]], rd2: [[763, 508], [832, 508]], aluSrcUt: [[871, 540], [902, 540]],
+  aluResultat: [[1035, 500], [1080, 500]], minneLes: [[1244, 500], [1288, 500]],
+  tilbakeskriving: [[1328, 540], [1343, 540], [1343, 858], [512, 858], [512, 583], [570, 583]],
+  pcAdd4Inn: [[127, 392], [127, 112], [226, 112]], pcAdd4Ut: [[307, 176], [452, 176], [452, 120], [1123, 120]],
+  pcTilbake: [[1163, 172], [1189, 172], [1189, 36], [35, 36], [35, 392], [67, 392]],
+};
+
 export function K26Oppgave2() {
   return (
     <OppgaveGruppe sett="K26" nummer={2} tittel="Enkeltsykelprosessor">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k26/k26-2-enkeltsykel.png"
+        bredde={K26_KOORDINATER.bredde}
+        hoyde={K26_KOORDINATER.hoyde}
+        trinn={enkeltsyklusTrinn(K26_KOORDINATER)}
         alt="Enkeltsykelprosessor med datasti, kontrollsignaler, ALU og minne, slik den står i oppgavesettet"
         tekst={<>Datastien fra oppgavesettet. Orienteringen er den samme som i originalen.</>}
       />
