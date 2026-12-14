@@ -388,6 +388,14 @@ export function TemaMinne() {
           Sekvensiell logikk har minne. Utgangen avhenger også av verdien den hadde før, og den verdien lagres i kretsen. Minnet bygges ved å sende
           utgangen tilbake til inngangen. Figuren under viser SR-låsen.
         </p>
+        <table className="t4160-tabell">
+          <thead><tr><th></th><th>Kombinatorisk</th><th>Sekvensiell</th></tr></thead>
+          <tbody>
+            <tr><td>Utgangen avhenger av</td><td>inngangene nå</td><td>inngangene nå, og det som er lagret</td></tr>
+            <tr><td>Har minne</td><td>nei</td><td>ja</td></tr>
+            <tr><td>Eksempel</td><td>AND-port, ALU</td><td>lås, vippe, register, tilstandsmaskin</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section>
@@ -407,6 +415,12 @@ export function TemaMinne() {
           </tbody>
         </table>
         <p>Trykk på S og R. Legg merke til at Q holder verdien når begge er 0, men at S = R = 1 gir en udefinert tilstand.</p>
+        <h4>Hvordan låsen husker én bit</h4>
+        <ol className="t4160-kjede-vertikal">
+          <li><span className="t4160-steg-nr">1</span>Q og Q̄ er koblet tilbake til hverandre, så verdien går i ring.</li>
+          <li><span className="t4160-steg-nr">2</span>Med S = R = 0 er Q = NOR(0, Q̄), altså det motsatte av Q̄. Ringen holder seg, og verdien beholdes.</li>
+          <li><span className="t4160-steg-nr">3</span>S = 1 gir Q̄ = NOR(1, Q) = 0. Da blir Q = NOR(0, 0) = 1, og ringen er låst på 1.</li>
+        </ol>
         <SrKalkulator />
       </section>
 
@@ -419,18 +433,25 @@ export function TemaMinne() {
           <strong>Nivåstyring:</strong> en lås reagerer så lenge C er 1. <strong>Flankestyring:</strong> en vippe reagerer bare i det øyeblikket C
           går fra 0 til 1.
         </p>
+        <table className="t4160-tabell">
+          <thead><tr><th></th><th>Nivåstyrt (lås)</th><th>Flankestyrt (vippe)</th></tr></thead>
+          <tbody>
+            <tr><td>Når endres Q?</td><td>hele tiden mens C er 1</td><td>bare i øyeblikket C går fra 0 til 1</td></tr>
+            <tr><td>Hva skjer med D mellom flankene?</td><td>Q følger D</td><td>Q ignorerer D</td></tr>
+          </tbody>
+        </table>
         <KlokkeKalkulator />
         <Figur tekst="Figur: D-lås og D-vippe med samme D og samme klokke. Låsen endrer Q når C er 1, og vippen endrer Q bare på den stigende flanken.">
           <FigurLasVsVippe />
         </Figur>
         <table className="t4160-tabell">
-          <thead><tr><th>Steg</th><th>C</th><th>D</th><th>Q i D-lås</th><th>Q i D-vippe</th><th>Hva skjer</th></tr></thead>
+          <thead><tr><th>Steg</th><th>C</th><th>D</th><th>Q i D-lås</th><th>Q i D-vippe</th><th>Flanke på C</th><th>Hva skjer</th></tr></thead>
           <tbody>
-            <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>Begge holder 0.</td></tr>
-            <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>C er 0, så låsen er låst. Ingen flanke.</td></tr>
-            <tr><td>3</td><td>1</td><td>1</td><td>1</td><td>1</td><td>C går opp: stigende flanke. Låsen følger D, og vippen tar opp D = 1.</td></tr>
-            <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>1</td><td>Låsen følger D mens C er 1. Vippen venter på neste flanke.</td></tr>
-            <tr><td>5</td><td>0</td><td>0</td><td>0</td><td>1</td><td>C går ned. Låsen holder 0, og vippen holder 1.</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td><td>Begge holder 0.</td></tr>
+            <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td><td>–</td><td>C er 0, så låsen er låst. Ingen flanke.</td></tr>
+            <tr><td>3</td><td>1</td><td>1</td><td>1</td><td>1</td><td>↑ stigende</td><td>C går opp: stigende flanke. Låsen følger D, og vippen tar opp D = 1.</td></tr>
+            <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>1</td><td>–</td><td>Låsen følger D mens C er 1. Vippen venter på neste flanke.</td></tr>
+            <tr><td>5</td><td>0</td><td>0</td><td>0</td><td>1</td><td>↓ synkende</td><td>C går ned. Låsen holder 0, og vippen holder 1.</td></tr>
           </tbody>
         </table>
         <DLasKalkulator />
