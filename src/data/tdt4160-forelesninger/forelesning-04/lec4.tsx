@@ -26,30 +26,45 @@ const TRINN = [
 export function Tema41() {
   return (
     <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">Datastien er satt sammen av åtte komponenter. Her er hver av dem, med verdier fra eksemplet add x3, x1, x2 der det går an.</p>
+      <p className="t4160-ingress">Én instruksjon går gjennom datastien på én klokkesyklus. Komponentene er verktøyene som gjør hvert steg.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>Hva hver komponent gjør, og hvilke verdier den tar og gir</span>
       </Mal>
-      <h3>Hva en enkeltsykelprosessor er</h3>
+
+      <h3>Hva skjer med én instruksjon?</h3>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">1</span><span><strong>Hent:</strong> PC gir adressen, og instruksjonsminnet gir instruksjonen.</span></li>
+        <li><span className="t4160-steg-nr">2</span><span><strong>Les:</strong> feltene i instruksjonen velger registre. Registerfila gir verdiene i rs1 og rs2.</span></li>
+        <li><span className="t4160-steg-nr">3</span><span><strong>Regn:</strong> ALUen regner ut et resultat eller en adresse. En beq-instruksjon sammenligner to verdier.</span></li>
+        <li><span className="t4160-steg-nr">4</span><span><strong>Minne:</strong> lw leser fra dataminnet, og sw skriver til det. R-instruksjoner bruker ikke minnet.</span></li>
+        <li><span className="t4160-steg-nr">5</span><span><strong>Skriv:</strong> resultatet skrives til rd, og PC går til neste instruksjon.</span></li>
+      </ol>
+      <p className="t4160-merk">Simuleringen i tema 4.2 deler dette i sju mindre steg. Rekkefølgen er retningen signalene går i datastien.</p>
+
+      <h3>Komponentene</h3>
       <p>En enkeltsykelprosessor utfører hver instruksjon i én klokkesyklus. Klokkeperioden må derfor romme den tyngste instruksjonen, og de andre instruksjonene venter.</p>
-      <p>Prosessoren må kunne hente instruksjonen fra minnet, lese minst ett register, skrive høyst ett register, lese og skrive minne, og endre PC ved hopp.</p>
       <ul className="t4160-merk-liste">
         <li><strong>Kombinatorisk logikk</strong> har utganger som bare avhenger av inngangene akkurat nå. Den husker ingenting.</li>
         <li><strong>Sekvensiell logikk</strong> husker en verdi mellom klokkesyklusene. PC, registerfila og minnene er sekvensielle.</li>
       </ul>
       <p>En enkeltsykelprosessor er derfor nesten bare kombinatorisk logikk. Unntakene er PC, registerfila og minnene.</p>
+      <p>Prosessoren må kunne hente instruksjonen fra minnet, lese minst ett register, skrive høyst ett register, lese og skrive minne, og endre PC ved hopp.</p>
       <Legende />
       <KomponentGalleri />
       <h3>Hvordan komponentene henger sammen</h3>
       <KomponentKobling />
+
       <h3>Multipleksere: valg av signalvei</h3>
-      <p>En multiplekser sender én av to innganger videre. Velgesignalet avgjør hvilken. Tre multipleksere velger signalveien i datastien.</p>
+      <p>En multiplekser er en vei-velger. Velgesignalet <strong>0</strong> sender den første inngangen videre, og <strong>1</strong> sender den andre.</p>
+      <p><strong>Eksempel:</strong> ALUSrc = 0 gir ALUen rs2 fra registerfila. ALUSrc = 1 gir ALUen imm fra instruksjonen. Add bruker rs2, og addi bruker imm.</p>
       <p className="t4160-merk">Det finnes ingen RegDst-multiplekser her, slik det finnes i MIPS. I RISC-V står rd alltid på bit 11–7 i formatene som skriver til registerfila, så registerfila får alltid rd fra instruksjonen.</p>
       <Figur tekst="ALUSrc velger om ALU-en får rs2 eller imm. MemtoReg velger hva som skrives til registerfila. PCSrc velger neste PC.">
         <FigurMultipleksere />
       </Figur>
+
       <h3>Zero og AND-porten</h3>
       <p>Et betinget hopp tas bare når to ting er sanne: instruksjonen er et betinget hopp (Branch = 1), og ALUen finner at verdiene er like (Zero = 1). En AND-port gir PCSrc = Branch og Zero, og PCSrc velger PC + imm bare når begge er 1.</p>
+      <p><strong>Eksempel:</strong> beq x1, x2, +8 med x1 = 5 og x2 = 5. ALUen gir Zero = 1, og Branch = 1. PCSrc = 1, så neste PC blir PC + 8. Med x2 = 7 blir Zero = 0, og PC går til PC + 4.</p>
     </div>
   );
 }
@@ -59,25 +74,26 @@ export function Tema41() {
 export function Tema42() {
   return (
     <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">Velg en instruksjon, og gå gjennom den steg for steg. Aktive komponenter og ledninger har rollefargen sin, og det inaktive er nedtonet.</p>
+      <p className="t4160-ingress">Velg en instruksjon, og følg den steg for steg. Aktive deler har rollefargen sin, og inaktive deler er nedtonet.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>Datastien, og hva hvert steg gjør</span>
         <KunnskapsTag type="slaa" /> <span>Kontrollsignalene, slik de står i figur 4.22</span>
       </Mal>
       <p>Alle de sju stegene under skjer i én klokkesyklus. Stegene viser bare hvilken rekkefølge signalene påvirker hverandre i.</p>
       <DatastiLab />
-      <h3>Hvilke deler som er aktive</h3>
-      <p>De sju stegene er de samme for alle instruksjonene. Det som endrer seg er hvilke komponenter som brukes.</p>
-      <p><strong>Slik leser du tabellen:</strong> hver rad er en del av datastien, og hver kolonne er en type instruksjon. Fylt sirkel betyr at delen brukes av denne typen. Tom sirkel betyr at den ikke brukes.</p>
-      <ul className="t4160-datasti-liste">
-        <li><strong>R</strong> er instruksjoner som bruker tre registre, som add, sub, and og or. Registerfila leser rs1 og rs2, ALUen regner, og resultatet skrives til rd.</li>
-        <li><strong>lw</strong> (load word) leser et ord fra minnet. ALUen regner ut adressen, dataminnet leses, og verdien skrives til rd.</li>
-        <li><strong>sw</strong> (store word) skriver et register til minnet. ALUen regner ut adressen, og verdien fra rs2 skrives til dataminnet.</li>
-        <li><strong>beq</strong> (branch if equal) hopper hvis to registre er like. ALUen sammenligner dem, og adderen regner ut hoppadressen.</li>
-      </ul>
+
+      <h3>Hvilke deler brukes?</h3>
+      <p>Stegene er de samme for alle instruksjonene. Det som endrer seg er hvilke deler som er aktive.</p>
+      <p><strong>Slik leser du tabellen:</strong> hver rad er en del av datastien, og hver kolonne er en instruksjonstype. Fylt sirkel betyr at delen brukes.</p>
       <Figur tekst="Aktive deler per instruksjonstype. Fylt sirkel betyr at delen brukes, og tom sirkel at den ikke brukes.">
         <FigurAktiveDeler />
       </Figur>
+      <ul className="t4160-datasti-liste">
+        <li><strong>R</strong> (add, sub, and, or): registerfila leser rs1 og rs2, ALUen regner, og resultatet skrives til rd.</li>
+        <li><strong>lw</strong>: ALUen regner ut adressen, dataminnet leses, og verdien skrives til rd.</li>
+        <li><strong>sw</strong>: ALUen regner ut adressen, og verdien fra rs2 skrives til dataminnet.</li>
+        <li><strong>beq</strong>: ALUen sammenligner rs1 og rs2, og adderen regner ut hoppadressen.</li>
+      </ul>
       <ReferansekortKnapp sted="bit-diagrammet for I-format, der opcode står på bit 6–0" />
     </div>
   );
