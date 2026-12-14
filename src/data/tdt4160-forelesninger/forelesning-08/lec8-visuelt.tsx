@@ -264,7 +264,7 @@ export function FigurTreTyperFarer() {
   const tilst = rolleStil(ROLLE_FOR.tilstand);
   const panel = { fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 1, opacity: 0.9 } as const;
   return (
-    <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre typer farer: datafare, strukturfare og kontrollfare, hver med en liten illustrasjon." className="t4160-f8-svg">
+    <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre typer farer: datafare, strukturfare og kontrollfare, hver med en liten illustrasjon." className="t4160-f8-svg t4160-f8-svg-bred">
       <defs>
         <marker id="f8-tf-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--muted)" }} />
@@ -334,7 +334,7 @@ export function FigurHoppstrategier() {
     });
 
   return (
-    <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre måter å håndtere hopp på: stans, predict-not-taken og avgjør i ID. Grå ruter er tapte sykler." className="t4160-f8-svg">
+    <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre måter å håndtere hopp på: stans, predict-not-taken og avgjør i ID. Grå ruter er tapte sykler." className="t4160-f8-svg t4160-f8-svg-bred">
       {/* Stans: samlebåndet venter, uansett om hoppet tas */}
       <rect x={0} y={0} width={226} height={190} rx={12} style={panel} />
       <text x={113} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Stans</text>

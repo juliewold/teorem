@@ -554,6 +554,8 @@
 .fl-root .t4160-f8-forklaring li { display: flex; gap: 8px; align-items: center; }
 .fl-root .t4160-f8-svg { width: 100%; height: auto; max-width: 760px; display: block; margin: 8px auto; }
 .fl-root .t4160-f8-svg-tekst { fill: var(--fg); font-family: inherit; }
+/* Smale figurer med mange ord: på mobil scrolles de vannrett i stedet for å krympe teksten. */
+.fl-root .t4160-f8-svg-bred { min-width: 560px; }
 .fl-root .t4160-f8-avbrudd { display: grid; gap: 10px; margin: 10px 0; }
 .fl-root .t4160-f8-avbrudd-rad { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 8px; overflow-x: auto; }
 .fl-root .t4160-f8-avbrudd-steg { display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); font-size: 0.86rem; }

@@ -67,7 +67,7 @@ export function Tema81() {
       <Kort nr={1} tittel="Tre typer farer">
         <p>En fare kan stoppe eller forstyrre samlebåndet. Det finnes tre typer. Denne forelesningen går gjennom datafarer og kontrollfarer, og strukturfarer kommer i tema 8.6.</p>
         <Figur tekst="Datafare er en konflikt i tid, strukturfare er en konflikt om en enhet, og kontrollfare er usikkerhet om hvilken instruksjon som kommer neste.">
-          <FigurTreTyperFarer />
+          <div className="t4160-f8-scroll"><FigurTreTyperFarer /></div>
         </Figur>
         <p>Datafarer og kontrollfarer håndteres med fire strategier: unngåelse (bygg maskinvaren slik at konflikten ikke oppstår), videresending, stans og prediksjon.</p>
       </Kort>
@@ -260,7 +260,7 @@ export function Tema85() {
       <Kort nr={1} tittel="Feil prediksjon og flush">
         <p>Uten kontrollfarer ville hver instruksjon fullføre i gjennomsnitt på én sykel (CPI = 1). Hopp er vanlige, så det er viktig å ikke miste sykler på dem. Figuren viser tre måter å håndtere et hopp på.</p>
         <Figur tekst="Grå, stiplede ruter er sykler som går tapt.">
-          <FigurHoppstrategier />
+          <div className="t4160-f8-scroll"><FigurHoppstrategier /></div>
         </Figur>
         <p><strong>Stans</strong> er enklest, men venter alltid. <strong>Predict-not-taken</strong> sparer tid når hoppet ikke tas, og tømmer to instruksjoner når det tas. <strong>Avgjør i ID</strong> krever ekstra videresending til ID og faredeteksjon for hopp, men tømmer bare én instruksjon.</p>
         <p>Programmet: bne x1, x0, H, og så to instruksjoner som bare kjøres hvis hoppet ikke tas. Med predict-not-taken hentes B og C etter grenen. Når x1 ≠ 0, tas hoppet i EX i sykel 3, og B og C tømmes.</p>
