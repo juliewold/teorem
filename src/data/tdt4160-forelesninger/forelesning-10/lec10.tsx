@@ -152,7 +152,7 @@ export function OversiktF10() {
           tittel: "Eksamensoppgaver",
           children: (
             <ul>
-              <li><strong>T6.1</strong> (delt med forelesning 9 og 11): K26 oppgave 6, K25 oppgave 4, D24 oppgave 5, K24 oppgave 4, D23 oppgave 6 og D22 oppgave 8.</li>
+              <li><strong>T6.1</strong> (delt med forelesning 9 og 11): K26 oppgave 6, K25 oppgave 4, D24 oppgave 5, K24 oppgave 4, D23 oppgave 6 og D22 oppgave 8. D26 oppgave 7 er ikke avholdt ennå.</li>
               <li><strong>T6.2:</strong> ingen spesielt relevante eksamensoppgaver.</li>
             </ul>
           ),
@@ -163,6 +163,17 @@ export function OversiktF10() {
             <ul>
               <li><strong>Teoriøving 6</strong> for T6.1 er felles med forelesning 9 og 11.</li>
               <li><strong>T6.2:</strong> ingen tilgjengelige oppgaver i læringsutbyttedokumentet.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Forenklinger i modellen",
+          children: (
+            <ul>
+              <li>Adressene er byte-adresserbare, og blokkene er på 2 til 128 byte.</li>
+              <li>Alle simuleringer starter med en tom cache.</li>
+              <li>Tallene i aksesstid er typiske verdier, ikke målinger fra en bestemt prosessor.</li>
+              <li>Overhead er tag, gyldig-bit og dirty-bit per linje. LRU-bits regnes med bare der oppgaven krever dem.</li>
             </ul>
           ),
         },

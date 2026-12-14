@@ -480,7 +480,7 @@ export function OversiktF7() {
           tittel: "Eksamensoppgaver",
           children: (
             <ul>
-              <li><strong>T5.1</strong> (delt med forelesning 8): K26 oppgave 5, K25 oppgave 3, D24 oppgave 4, K24 oppgave 3, D23 oppgave 4, K23 oppgave 4, D22 oppgave 10 og K22 oppgave 10.</li>
+              <li><strong>T5.1</strong> (delt med forelesning 8): K26 oppgave 5, K25 oppgave 3, D24 oppgave 4, K24 oppgave 3, D23 oppgave 4, K23 oppgave 4, D22 oppgave 10 og K22 oppgave 10. D26 oppgave 6 er ikke avholdt ennå.</li>
             </ul>
           ),
         },

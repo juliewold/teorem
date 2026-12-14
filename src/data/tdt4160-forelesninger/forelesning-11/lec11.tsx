@@ -583,6 +583,16 @@ export function OversiktF11() {
           ),
         },
         {
+          tittel: "Forenklinger i modellen",
+          children: (
+            <ul>
+              <li>Sidetabellen er én flat tabell i minnet. Flernivå-sidetabeller (læreboken, figur 5.28) er ikke en del av T6.3, og er utelatt. TLB-en fungerer på samme måte med dem.</li>
+              <li>TLB-en er fullt assosiativ og bruker LRU i simuleringene. Maskinvare bruker ofte tilfeldig utkastelse.</li>
+              <li>Tidene er typiske verdier, ikke målinger fra en bestemt prosessor. Sidefeil er modellert til {kr(TIDER_OPPSLAG.diskTid)} klokkesykler. Læreboken sier millioner, og forelesningen sier tusenvis.</li>
+            </ul>
+          ),
+        },
+        {
           tittel: "Kunnskapstyper",
           children: (
             <ul className="t4160-kunnskap-liste">

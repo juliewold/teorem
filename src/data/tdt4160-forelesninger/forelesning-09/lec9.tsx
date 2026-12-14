@@ -482,7 +482,7 @@ export function OversiktF9() {
           children: (
             <ul>
               <li><strong>T5.3:</strong> D25 oppgave 8.</li>
-              <li><strong>T6.1</strong> (delt med forelesning 10 og 11): K26 oppgave 6, K25 oppgave 4, D24 oppgave 5, K24 oppgave 4, D23 oppgave 6 og D22 oppgave 8.</li>
+              <li><strong>T6.1</strong> (delt med forelesning 10 og 11): K26 oppgave 6, K25 oppgave 4, D24 oppgave 5, K24 oppgave 4, D23 oppgave 6 og D22 oppgave 8. D26 oppgave 7 er ikke avholdt ennå.</li>
             </ul>
           ),
         },
