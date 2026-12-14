@@ -26,7 +26,7 @@ export function FigurHierarki() {
   const dram = rolleStil(ROLLE_FOR.kilde);
   return (
     <div className="t4160-f10-bred">
-      <svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="CPU spør først cachen (SRAM, 0,5 til 2,5 ns). Ved bom hentes dataen fra hovedminnet (DRAM, 50 til 70 ns), og sendes tilbake via cachen til CPU.">
+      <svg viewBox="0 0 640 160" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="CPU spør først cachen (SRAM, 0,5 til 2,5 ns). Ved bom hentes dataen fra hovedminnet (DRAM, 50 til 70 ns), og sendes tilbake via cachen til CPU.">
         <rect x={10} y={30} width={160} height={80} rx={10} fill={cpu.bg} stroke={cpu.c} strokeWidth={2} />
         <text x={90} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700 }}>CPU</text>
         <text x={90} y={86} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>1 ns per syklus</text>
@@ -72,7 +72,7 @@ export function FigurTidsforskjell() {
   ];
   return (
     <div className="t4160-f10-kompakt-liten">
-      <svg viewBox="0 0 430 150" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Tidsforskjell på en lineær skala fra 0 til 70 ns: én prosessorsyklus er 1 ns, SRAM tar 0,5 til 2,5 ns, og DRAM tar 50 til 70 ns">
+      <svg viewBox="0 0 430 150" width={430} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Tidsforskjell på en lineær skala fra 0 til 70 ns: én prosessorsyklus er 1 ns, SRAM tar 0,5 til 2,5 ns, og DRAM tar 50 til 70 ns">
         {[0, 20, 40, 60].map(t => (
           <g key={t}>
             <line x1={x(t)} y1={6} x2={x(t)} y2={126} stroke="var(--line)" strokeDasharray="3 4" />
@@ -126,7 +126,7 @@ export function SammenlignMinne() {
   return (
     <div className="t4160-f10-fire">
       <div className="t4160-f10-kort">
-        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg t4160-f10-ikon" aria-label="SRAM: en latch holder verdien så lenge det er strøm">
+        <svg viewBox="0 0 220 110" width={220} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg t4160-f10-ikon" aria-label="SRAM: en latch holder verdien så lenge det er strøm">
           <line x1={12} y1={55} x2={60} y2={55} stroke="var(--muted)" strokeWidth={2} />
           <text x={36} y={46} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>strøm</text>
           <rect x={60} y={25} width={110} height={60} rx={8} fill={s.bg} stroke={s.c} strokeWidth={2.5} />
@@ -140,7 +140,7 @@ export function SammenlignMinne() {
         <p>En latch per bit. Raskt, og den trenger ingen refresh. Men 4–6 transistorer per bit gjør den dyr.</p>
       </div>
       <div className="t4160-f10-kort">
-        <svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg t4160-f10-ikon" aria-label="DRAM: én transistor og én kondensator. Ladningen lekker ut, så cellen må oppfriskes">
+        <svg viewBox="0 0 220 110" width={220} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg t4160-f10-ikon" aria-label="DRAM: én transistor og én kondensator. Ladningen lekker ut, så cellen må oppfriskes">
           <text x={32} y={30} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 10 }}>transistor</text>
           <rect x={12} y={40} width={40} height={30} rx={4} fill={d.bg} stroke={d.c} strokeWidth={2} />
           <line x1={52} y1={55} x2={100} y2={55} stroke="var(--muted)" strokeWidth={2} />
@@ -218,7 +218,7 @@ export function SimSram() {
           </div>
         </div>
         <div className="t4160-f10-figur-boks">
-          <svg viewBox="0 0 440 270" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="4 gange 2 SRAM: adressen velger en rad via en dekoder, og rad-latchene leser eller skriver Din og Dout">
+          <svg viewBox="0 0 440 270" width={440} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="4 gange 2 SRAM: adressen velger en rad via en dekoder, og rad-latchene leser eller skriver Din og Dout">
             <rect x={8} y={40} width={72} height={170} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
             <text x={44} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Adresse</text>
             <text x={44} y={120} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 700 }}>{adr.toString(2).padStart(2, "0")}</text>
@@ -314,7 +314,7 @@ export function SimDram() {
           <button type="button" className="t4160-knapp" onClick={les}>Les</button>
         </div>
         <div className="t4160-f10-figur-boks">
-          <svg viewBox="40 0 500 220" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`DRAM-celle med kondensator med ladning ${ladning} av 100`}>
+          <svg viewBox="40 0 500 220" width={500} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`DRAM-celle med kondensator med ladning ${ladning} av 100`}>
             <line x1={60} y1={30} x2={320} y2={30} stroke="var(--muted)" strokeWidth={2} />
             <text x={60} y={20} style={{ fill: "var(--muted)", fontSize: 12 }}>Ordlinje (slås på under skriv, les og refresh)</text>
             <rect x={150} y={30} width={44} height={26} fill="var(--surface)" stroke={rolleStil(ROLLE_FOR.valg).c} strokeWidth={2} />
@@ -351,7 +351,7 @@ export function FigurSramCelle() {
   const linje = { stroke: "var(--muted)", strokeWidth: 2, fill: "none" } as const;
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Én SRAM-bit: en OG-port med ordlinje og skrivesignal styrer latchen, og en tristate-buffer kobler Q ut på Dout bare når ordlinja er aktiv">
+      <svg viewBox="0 0 640 220" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Én SRAM-bit: en OG-port med ordlinje og skrivesignal styrer latchen, og en tristate-buffer kobler Q ut på Dout bare når ordlinja er aktiv">
         <text x={20} y={46} style={{ fill: "var(--muted)", fontSize: 12 }}>Ordlinje fra dekoderen</text>
         <path d="M20 60 H380" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
         <path d="M100 60 V128 H120" style={linje} />
@@ -401,7 +401,7 @@ export function FigurDramBrikke() {
   const linje = { stroke: "var(--muted)", strokeWidth: 2, fill: "none" } as const;
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox="0 0 640 290" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="DRAM-brikke: adressen A[10–0] sendes først til radvelgeren via RAS, deretter til multiplekseren via CAS. Radvelgeren velger én rad av 2048 i matrisen, og multiplekseren velger én bit av radlatchene.">
+      <svg viewBox="0 0 640 290" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="DRAM-brikke: adressen A[10–0] sendes først til radvelgeren via RAS, deretter til multiplekseren via CAS. Radvelgeren velger én rad av 2048 i matrisen, og multiplekseren velger én bit av radlatchene.">
         <rect x={20} y={112} width={110} height={56} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
         <text x={75} y={136} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Adresse</text>
         <text x={75} y={154} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>A[10–0]</text>
