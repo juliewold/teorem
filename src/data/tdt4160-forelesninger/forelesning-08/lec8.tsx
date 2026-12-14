@@ -9,7 +9,7 @@ import {
   EksamenK22Tilpasset, EksamenK25Videresending, EksamenK25Verdier, EksamenK26Liste, EksamenK26Lokke, EksamenK26Optimalisering,
 } from "./lec8-eksamen";
 import { FigurStrukturfare, FigurUnntakAvbrudd } from "./lec8-interaktiv";
-import { Diagram, FigurAvbrudd, FigurFaredeteksjon, FigurLoadUse, FigurVideresending, Tegnforklaring } from "./lec8-visuelt";
+import { Diagram, FigurAvbrudd, FigurFaredeteksjon, FigurHoppstrategier, FigurLoadUse, FigurTreTyperFarer, FigurVideresending, Tegnforklaring } from "./lec8-visuelt";
 import { SimDatafarer, SimKontrollfare, SimLoadUse, SimMetoder, SimPrediksjon, SimVideresending } from "./lec8-sim";
 import { KONTROLL_PROGRAM, LOAD_USE_PROGRAM, LOAD_USE_START, kjør, simuler, type Statisk } from "./lec8-logikk";
 
@@ -64,8 +64,16 @@ export function Tema81() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: når en avhengighet blir en fare på dette samlebåndet</span>
       </Mal>
 
-      <Kort nr={1} tittel="Finn avhengighetene">
-        <p>Programmet: I1 og I2 skriver x1 og x2, og I3 og I4 leser dem. Avstanden er antall instruksjoner mellom produsent og konsument.</p>
+      <Kort nr={1} tittel="Tre typer farer">
+        <p>En fare kan stoppe eller forstyrre samlebåndet. Det finnes tre typer. Denne forelesningen går gjennom datafarer og kontrollfarer, og strukturfarer kommer i tema 8.6.</p>
+        <Figur tekst="Datafare er en konflikt i tid, strukturfare er en konflikt om en enhet, og kontrollfare er usikkerhet om hvilken instruksjon som kommer neste.">
+          <FigurTreTyperFarer />
+        </Figur>
+        <p>Datafarer og kontrollfarer håndteres med fire strategier: unngåelse (bygg maskinvaren slik at konflikten ikke oppstår), videresending, stans og prediksjon.</p>
+      </Kort>
+
+      <Kort nr={2} tittel="Finn avhengighetene">
+        <p>Programmet: I1 og I2 skriver x1 og x2, og I3 og I4 leser dem. Avstanden er hvor mange plasser etter produsenten konsumenten står. Avstand 1 betyr at den står rett etter.</p>
         <table className="t4160-tabell">
           <thead><tr><th>Konsument</th><th>Leser</th><th>Produsent</th><th>Avstand</th><th>Fare uten håndtering?</th></tr></thead>
           <tbody>
@@ -77,7 +85,7 @@ export function Tema81() {
         </table>
       </Kort>
 
-      <Kort nr={2} tittel="Når blir en avhengighet en fare?">
+      <Kort nr={3} tittel="Når blir en avhengighet en fare?">
         <p>Konsumenten leser i ID. Hvor er produsenten da, og er verdien skrevet?</p>
         <table className="t4160-tabell">
           <thead><tr><th>Avstand</th><th>Produsenten er i</th><th>Fare?</th></tr></thead>
@@ -87,15 +95,15 @@ export function Tema81() {
             <tr><td>3</td><td>WB. Registerfila skriver i første halvdel av sykelen og leser i andre</td><td>Nei</td></tr>
           </tbody>
         </table>
-        <p className="t4160-merk">Så I3 og I4 har fare hver for seg. I1 og x1 er avstand 3 for I4, og er ikke en fare.</p>
+        <p className="t4160-merk">I3 har to farer, og I4 har én. Avhengigheten fra I1 til I4 har avstand 3, så den er ikke en fare.</p>
       </Kort>
 
-      <Kort nr={3} tittel="Prøv selv: finn avhengighetene">
+      <Kort nr={4} tittel="Prøv selv: finn avhengighetene">
         <p>Velg programmet, og se hvilke avhengigheter som finnes. Legg merke til hvilke som er farer på dette samlebåndet.</p>
         <SimDatafarer />
       </Kort>
 
-      <Kort nr={4} tittel="Eksamen: uten farehåndtering og med løkke">
+      <Kort nr={5} tittel="Eksamen: uten farehåndtering og med løkke">
         <p>Uten farehåndtering regner programmet riktig, men konsumenten kan få en gammel verdi. Oppgaven viser hvordan det ser ut.</p>
         <EksamenK25Verdier />
         <details className="t4160-utvidelse">
@@ -121,6 +129,7 @@ export function Tema82() {
       </Mal>
 
       <Kort nr={1} tittel="Hvor kommer verdien fra?">
+        <p>Mellom stegene ligger samlebåndsregistrene IF/ID, ID/EX, EX/MEM og MEM/WB. De holder verdiene til neste steg. Videresending bruker de to siste, EX/MEM og MEM/WB, fordi verdien der er klar før den er skrevet til registerfila.</p>
         <Figur tekst="Videresending fra EX/MEM og MEM/WB til ALU-inngangene. ALU får verdien fra den nyeste produsenten.">
           <FigurVideresending />
         </Figur>
@@ -159,7 +168,7 @@ export function Tema82() {
 export function Tema83() {
   return (
     <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">Videresendingsenheten velger hvilken verdi ALU skal bruke. Den sammenligner rd i EX/MEM og MEM/WB med rs1 og rs2 i EX, og styrer to multiplekser.</p>
+      <p className="t4160-ingress">Videresendingsenheten velger hvilken verdi ALU skal bruke. Den sammenligner rd i EX/MEM og MEM/WB med rs1 og rs2 i EX, og styrer to multiplekser. For at den skal kunne sammenligne, må registernummeret rd lagres i EX/MEM og MEM/WB sammen med verdien.</p>
       <Mal>
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: ForwardA og ForwardB</span>
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: prioriteten når flere skriver samme register</span>
@@ -214,6 +223,7 @@ export function Tema84() {
         <Diagram sim={luStans} sykel={4} etikett="Load-use med stans" />
         <p><strong>Videresending:</strong> stansen blir én sykel, siden verdien fra lw kommer fra MEM/WB i sykel 5, rett før add går inn i EX. Totalt 7 sykler.</p>
         <Diagram sim={luVid} sykel={5} etikett="Load-use med videresending" />
+        <p>Maskinvaren løser alle datafarer, så programmet blir riktig uten at kompilatoren tar hensyn til dem. For ytelse lønner det seg likevel å ordne koden slik at en instruksjon ikke bruker resultatet av en lw rett etter. Da slipper samlebåndet stansen.</p>
       </Kort>
 
       <Kort nr={3} tittel="Stans og boble i datastien">
@@ -248,6 +258,11 @@ export function Tema85() {
       </Mal>
 
       <Kort nr={1} tittel="Feil prediksjon og flush">
+        <p>Uten kontrollfarer ville hver instruksjon fullføre i gjennomsnitt på én sykel (CPI = 1). Hopp er vanlige, så det er viktig å ikke miste sykler på dem. Figuren viser tre måter å håndtere et hopp på.</p>
+        <Figur tekst="Grå, stiplede ruter er sykler som går tapt.">
+          <FigurHoppstrategier />
+        </Figur>
+        <p><strong>Stans</strong> er enklest, men venter alltid. <strong>Predict-not-taken</strong> sparer tid når hoppet ikke tas, og tømmer to instruksjoner når det tas. <strong>Avgjør i ID</strong> krever ekstra videresending til ID og faredeteksjon for hopp, men tømmer bare én instruksjon.</p>
         <p>Programmet: bne x1, x0, H, og så to instruksjoner som bare kjøres hvis hoppet ikke tas. Med predict-not-taken hentes B og C etter grenen. Når x1 ≠ 0, tas hoppet i EX i sykel 3, og B og C tømmes.</p>
         <p><strong>Hoppet tas (x1 = 1):</strong> markert sykel er der grenen avgjøres og de to hentede instruksjonene tømmes. Det koster 2 sykler. Totalt 8 sykler.</p>
         <Diagram sim={kontrollTatt} sykel={3} etikett="Kontrollfare, hoppet tas" />
@@ -259,6 +274,10 @@ export function Tema85() {
       <Kort nr={2} tittel="1-bit og 2-bit prediksjon">
         <p>1-bit lagrer forrige utfall. 2-bit har fire tilstander, og prediksjonen endrer seg først etter to feil på rad. I en lang løkke bommer 2-bit normalt bare én gang per runde, ved utgangen. 1-bit bommer både ved utgangen og når løkka starter igjen.</p>
         <SimPrediksjon />
+        <details className="t4160-utvidelse">
+          <summary>Hva med mer avansert prediksjon?</summary>
+          <p>Hopp er ikke tilfeldige, så maskinvaren kan lære mønsteret. En branch target buffer (BTB) husker hvor et hopp gikk sist. Prediktoren kan også huske utfallet av de siste n gangene den samme grenen ble sett (lokal historikk), og/eller utfallet av de siste m grenene (global historikk). Høyytelsesprosessorer gjetter feil i under 5 % av tilfellene.</p>
+        </details>
       </Kort>
 
       <Kort nr={3} tittel="Eksamen: lenket liste i minnet">
@@ -284,7 +303,7 @@ export function Tema85() {
 export function Tema86() {
   return (
     <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">Strukturfarer og avbrudd er den tredje og fjerde gruppen av farer. En strukturfare er en enhet som trengs av to instruksjoner samtidig. Et avbrudd eller unntak kommer uventet, og samlebåndet må ta vare på tilstanden.</p>
+      <p className="t4160-ingress">En strukturfare oppstår når to instruksjoner trenger samme enhet i samme sykel. Et unntak eller avbrudd er en hendelse som kommer uventet og avbryter vanlig kjøring. Samlebåndet må da ta vare på tilstanden.</p>
       <Mal>
         <span className="t4160-kt t4160-kt-grunn">Grunnforståelse: strukturfarer, med et eksempel</span>
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: SEPC og SCAUSE, og hvilke instruksjoner som tømmes</span>
@@ -298,6 +317,7 @@ export function Tema86() {
       </Kort>
 
       <Kort nr={2} tittel="Avbrudd og unntak">
+        <p><strong>Unntak</strong> er en uventet endring i kontrollflyten som kommer fra instruksjonen selv, for eksempel en ugyldig instruksjon. <strong>Avbrudd</strong> er et unntak der kilden er utenfor prosessoren, for eksempel I/O. Ordene brukes ikke alltid likt, men her skiller vi mellom interne og eksterne kilder.</p>
         <Figur tekst="Et unntak i EX. Eldre instruksjoner fullføres, og nyere tømmes. Adressen til instruksjonen lagres i SEPC.">
           <FigurAvbrudd />
         </Figur>
@@ -314,6 +334,10 @@ export function Tema86() {
           <li><span className="t4160-steg-nr">3</span>Hopp til operativsystemet på en fast adresse.</li>
           <li><span className="t4160-steg-nr">4</span>Operativsystemet håndterer unntaket, og kan starte programmet på nytt fra SEPC.</li>
         </ol>
+        <details className="t4160-utvidelse">
+          <summary>Finnes det andre måter å hoppe til unntaksrutinen på?</summary>
+          <p>Ja. Med vektoriserte unntak hopper prosessoren til en egen adresse for hver type unntak. Da trenger den ikke lagre årsaken i SCAUSE, siden adressen forteller hva som skjedde. SEPC lagres fortsatt.</p>
+        </details>
         <p>Velg hendelsen, og følg den steg for steg. Legg merke til hvilke instruksjoner som fullføres, hvilke som tømmes, og hva som lagres i SEPC og SCAUSE.</p>
         <FigurUnntakAvbrudd />
       </Kort>
@@ -431,7 +455,7 @@ export function OversiktF8() {
       supplerende={[
         {
           tittel: "Pensum",
-          children: <p>Patterson og Hennessy, kapittel 4.6–4.9 for T5.1 (delt med forelesning 7), og kapittel 4.10–4.11 for T5.2.</p>,
+          children: <p>Patterson og Hennessy, kapittel 4.8 for datafarer og 4.9 for kontrollfarer (T5.1, delt med forelesning 7), og kapittel 4.10 for unntak og avbrudd (T5.2).</p>,
         },
         {
           tittel: "Eksamensoppgaver",
