@@ -24,7 +24,25 @@ export function K25Oppgave2() {
         kildenote={<>Følger løsningsforslaget. 0,5 poeng per riktig signal (3p), -0,25 per feil, ubesvart gir 0.</>}
         steg={
           <Losning>
-            <Steg tittel="Signalene for sub" hvorfor="sub er en R-type instruksjon. Den skriver resultatet til x3, bruker to registerverdier og hopper ikke.">
+                        <Steg tittel="RegWrite = 1" hvorfor="sub skriver resultatet til x3, så registerfila må skrives.">
+              <p>RegWrite = 1.</p>
+            </Steg>
+            <Steg tittel="ALUSrc = 0" hvorfor="sub er R-type. Begge operandene er registre, så ALU-inngangen kommer fra registerfila og ikke fra en konstant.">
+              <p>ALUSrc = 0.</p>
+            </Steg>
+            <Steg tittel="PCSrc = 0" hvorfor="sub hopper ikke. Neste instruksjon er PC+4.">
+              <p>PCSrc = 0.</p>
+            </Steg>
+            <Steg tittel="MemWrite = 0" hvorfor="sub skriver ikke til minnet.">
+              <p>MemWrite = 0.</p>
+            </Steg>
+            <Steg tittel="MemRead = 0" hvorfor="sub leser ikke fra minnet.">
+              <p>MemRead = 0.</p>
+            </Steg>
+            <Steg tittel="MemtoReg = 0" hvorfor="Verdien som skal til x3 er resultatet fra ALU, ikke en verdi fra minnet.">
+              <p>MemtoReg = 0.</p>
+            </Steg>
+            <Steg tittel="Samlet" hvorfor="De seks signalene sett sammen, slik de vises i løsningsforslaget.">
               <Kontrollsignaler signaler={[
                 { navn: "RegWrite", verdi: "1" }, { navn: "ALUSrc", verdi: "0" }, { navn: "PCSrc", verdi: "0" },
                 { navn: "MemWrite", verdi: "0" }, { navn: "MemRead", verdi: "0" }, { navn: "MemtoReg", verdi: "0" },
@@ -74,7 +92,25 @@ export function K25Oppgave2() {
         kildenote={<>Følger løsningsforslaget. 0,5 poeng per riktig signal (3p), -0,25 per feil, ubesvart gir 0.</>}
         steg={
           <Losning>
-            <Steg tittel="Signalene for lw" hvorfor="lw leser fra minnet og skriver verdien til et register. Adressen regnes ut i ALU med konstanten fra instruksjonen.">
+                        <Steg tittel="RegWrite = 1" hvorfor="lw skriver verdien fra minnet til x3.">
+              <p>RegWrite = 1.</p>
+            </Steg>
+            <Steg tittel="ALUSrc = 1" hvorfor="Adressen er x1 + 16. Konstanten 16 står i instruksjonen, så ALU-inngangen er en konstant og ikke registerverdi.">
+              <p>ALUSrc = 1.</p>
+            </Steg>
+            <Steg tittel="PCSrc = 0" hvorfor="lw hopper ikke. Neste instruksjon er PC+4.">
+              <p>PCSrc = 0.</p>
+            </Steg>
+            <Steg tittel="MemWrite = 0" hvorfor="lw skriver ikke til minnet.">
+              <p>MemWrite = 0.</p>
+            </Steg>
+            <Steg tittel="MemRead = 1" hvorfor="lw leser verdien fra minnet på adressen fra ALU.">
+              <p>MemRead = 1.</p>
+            </Steg>
+            <Steg tittel="MemtoReg = 1" hvorfor="Verdien som skal til x3 kommer fra minnet, ikke fra ALU.">
+              <p>MemtoReg = 1.</p>
+            </Steg>
+            <Steg tittel="Samlet" hvorfor="De seks signalene sett sammen, slik de vises i løsningsforslaget.">
               <Kontrollsignaler signaler={[
                 { navn: "RegWrite", verdi: "1" }, { navn: "ALUSrc", verdi: "1" }, { navn: "PCSrc", verdi: "0" },
                 { navn: "MemWrite", verdi: "0" }, { navn: "MemRead", verdi: "1" }, { navn: "MemtoReg", verdi: "1" },
@@ -124,7 +160,22 @@ export function K25Oppgave2() {
         kildenote={<>Følger løsningsforslaget. 0,5 poeng per riktig signal (2,5p), -0,25 per feil, ubesvart gir 0.</>}
         steg={
           <Losning>
-            <Steg tittel="Signalene for beq" hvorfor="beq skriver ikke til registerfila og bruker ikke minnet. Da kan MemtoReg være X, fordi verdien ikke brukes.">
+                        <Steg tittel="RegWrite = 0" hvorfor="beq skriver ikke til registerfila. Den sjekker bare om x1 og x2 er like.">
+              <p>RegWrite = 0.</p>
+            </Steg>
+            <Steg tittel="ALUSrc = 0" hvorfor="x1 og x2 trekkes fra hverandre i ALU, så begge inngangene er registerverdier.">
+              <p>ALUSrc = 0.</p>
+            </Steg>
+            <Steg tittel="MemWrite = 0" hvorfor="beq skriver ikke til minnet.">
+              <p>MemWrite = 0.</p>
+            </Steg>
+            <Steg tittel="MemRead = 0" hvorfor="beq leser ikke fra minnet.">
+              <p>MemRead = 0.</p>
+            </Steg>
+            <Steg tittel="MemtoReg = X" hvorfor="Verdien brukes ikke, fordi RegWrite = 0.">
+              <p>MemtoReg = X.</p>
+            </Steg>
+            <Steg tittel="Samlet" hvorfor="De seks signalene sett sammen, slik de vises i løsningsforslaget.">
               <Kontrollsignaler signaler={[
                 { navn: "RegWrite", verdi: "0" }, { navn: "ALUSrc", verdi: "0" }, { navn: "MemWrite", verdi: "0" },
                 { navn: "MemRead", verdi: "0" }, { navn: "MemtoReg", verdi: "X" },

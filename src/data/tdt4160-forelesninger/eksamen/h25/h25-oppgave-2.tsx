@@ -24,7 +24,25 @@ export function H25Oppgave2() {
         kildenote={<>Automatisk rettet: 0,5 poeng for riktige svar og -0,25 poeng for feil svar. Ubesvarte oppgaver gir 0 poeng.</>}
         steg={
           <Losning>
-            <Steg tittel="Signalene for slt" hvorfor="slt er R-type. Den skriver til x-registeret, bruker to registerverdier og hopper ikke.">
+                        <Steg tittel="RegWrite = 1" hvorfor="slt skriver resultatet (1 eller 0) til et register.">
+              <p>RegWrite = 1.</p>
+            </Steg>
+            <Steg tittel="ALUSrc = 0" hvorfor="slt er R-type og sammenligner to registerverdier, så ALU-inngangen kommer fra registerfila.">
+              <p>ALUSrc = 0.</p>
+            </Steg>
+            <Steg tittel="PCSrc = 0" hvorfor="slt hopper ikke. Neste instruksjon er PC+4.">
+              <p>PCSrc = 0.</p>
+            </Steg>
+            <Steg tittel="MemWrite = 0" hvorfor="slt skriver ikke til minnet.">
+              <p>MemWrite = 0.</p>
+            </Steg>
+            <Steg tittel="MemRead = 0" hvorfor="slt leser ikke fra minnet.">
+              <p>MemRead = 0.</p>
+            </Steg>
+            <Steg tittel="MemtoReg = 0" hvorfor="Resultatet fra ALU skal til registeret, ikke fra minnet.">
+              <p>MemtoReg = 0.</p>
+            </Steg>
+            <Steg tittel="Samlet" hvorfor="De seks signalene sett sammen, slik de vises i løsningsforslaget.">
               <Kontrollsignaler signaler={[
                 { navn: "RegWrite", verdi: "1" }, { navn: "ALUSrc", verdi: "0" }, { navn: "PCSrc", verdi: "0" },
                 { navn: "MemWrite", verdi: "0" }, { navn: "MemRead", verdi: "0" }, { navn: "MemtoReg", verdi: "0" },
@@ -71,7 +89,25 @@ export function H25Oppgave2() {
         kildenote={<>Automatisk rettet: 0,5 poeng for riktige svar og -0,25 poeng for feil svar. Ubesvarte oppgaver gir 0 poeng.</>}
         steg={
           <Losning>
-            <Steg tittel="Signalene for sb" hvorfor="sb skriver til minnet og skriver ikke til registerfila.">
+                        <Steg tittel="RegWrite = 0" hvorfor="sb skriver til minnet, ikke til registerfila.">
+              <p>RegWrite = 0.</p>
+            </Steg>
+            <Steg tittel="ALUSrc = 1" hvorfor="Adressen regnes ut som registerverdi pluss konstant fra instruksjonen, så ALU-inngangen er en konstant.">
+              <p>ALUSrc = 1.</p>
+            </Steg>
+            <Steg tittel="PCSrc = 0" hvorfor="sb hopper ikke. Neste instruksjon er PC+4.">
+              <p>PCSrc = 0.</p>
+            </Steg>
+            <Steg tittel="MemWrite = 1" hvorfor="sb skriver en byte til minnet på adressen fra ALU.">
+              <p>MemWrite = 1.</p>
+            </Steg>
+            <Steg tittel="MemRead = 0" hvorfor="sb leser ikke fra minnet.">
+              <p>MemRead = 0.</p>
+            </Steg>
+            <Steg tittel="MemtoReg = X" hvorfor="Verdien brukes ikke, fordi RegWrite = 0.">
+              <p>MemtoReg = X.</p>
+            </Steg>
+            <Steg tittel="Samlet" hvorfor="De seks signalene sett sammen, slik de vises i løsningsforslaget.">
               <Kontrollsignaler signaler={[
                 { navn: "RegWrite", verdi: "0" }, { navn: "ALUSrc", verdi: "1" }, { navn: "PCSrc", verdi: "0" },
                 { navn: "MemWrite", verdi: "1" }, { navn: "MemRead", verdi: "0" }, { navn: "MemtoReg", verdi: "X" },
