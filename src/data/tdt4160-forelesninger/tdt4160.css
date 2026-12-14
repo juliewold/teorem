@@ -1069,3 +1069,11 @@
 @media (max-width: 600px) {
   .fl-root .t4160-m10-steg { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* F1: figur og forklaring side om side. Kompakt, og forklaringen legges under figuren på smal skjerm. */
+.fl-root .t4160-f1 h3 { margin: 14px 0 4px; }
+.fl-root .t4160-f1 p { margin: 3px 0; }
+.fl-root .t4160-f1-rad { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 6px 0; }
+.fl-root .t4160-f1-rad > .t4160-figur-wrap { flex: 0 1 auto; margin: 0; min-width: 0; max-width: 100%; }
+.fl-root .t4160-f1-rad > .t4160-f1-tekst { flex: 1 1 260px; min-width: 0; }
+.fl-root .t4160-f1-rad .t4160-legend { margin: 0; }
