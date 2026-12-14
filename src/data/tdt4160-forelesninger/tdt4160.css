@@ -1204,3 +1204,19 @@
 .fl-root .t4160-ov-kompakt .t4160-ov-brikke { min-width: 0; flex: 1 1 0; padding: 8px 4px; }
 .fl-root .t4160-ov-kompakt .t4160-ov-op { font-size: 1rem; }
 
+
+/* Klokkesyklusoversikt: instruksjoner nedover, klokkesykluser bortover. Standard for samlebåndseksempler i TDT4160. */
+.fl-root .t4160-kl { margin: 0.75rem 0; }
+.fl-root .t4160-kl-scroll { overflow-x: auto; max-width: 100%; }
+.fl-root .t4160-kl-svg { display: block; }
+.fl-root .t4160-kl-forklaring { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.85rem; }
+
+.fl-root .t4160-eksempel { margin: 0.75rem 0 1.25rem; }
+.fl-root .t4160-f8-gruppe { margin: 1rem 0; }
+.fl-root .t4160-f8-gruppe h4 { margin: 0.25rem 0; }
+.fl-root .t4160-f8-tekst { margin-bottom: 0.25rem; }
+.fl-root .t4160-f8-tekst-dempet { color: var(--muted); font-size: 0.9rem; }
+.fl-root .t4160-f8-program { margin: 0.5rem 0 1rem; }
+.fl-root .t4160-f8-programtabell { max-width: 520px; }
+.fl-root .t4160-f8-startregs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.fl-root .t4160-f8-gjenn-knapper { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
