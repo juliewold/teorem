@@ -1,7 +1,7 @@
 import { OppsummeringBegreper, OppsummeringEksamen, OppsummeringFigurer, OppsummeringFormler, OppsummeringTabell } from "../shared/oppsummering";
-import { FigurLoadUse, FigurVideresending } from "./lec8-visuelt";
+import { FigurFireStrategier, FigurHoppstrategier } from "./lec8-visuelt";
 
-// Oppsummering for forelesning 8: datafarer, videresending, stans, kontrollfarer, prediksjon og unntak.
+// Oppsummering for forelesning 8: farer, datafarer, videresending, stans, kontrollfarer, prediksjon og unntak.
 export function OppsummeringF8() {
   return (
     <div>
@@ -42,8 +42,8 @@ export function OppsummeringF8() {
 
       <h3>Figurer</h3>
       <OppsummeringFigurer>
-        <FigurVideresending />
-        <FigurLoadUse />
+        <FigurFireStrategier />
+        <FigurHoppstrategier />
       </OppsummeringFigurer>
 
       <h3>Må kunne løse på eksamen</h3>
