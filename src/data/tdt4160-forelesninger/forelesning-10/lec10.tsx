@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { FigurAdresse, FigurAmatBidrag, FigurAssosiativ, FigurBegreper, FigurIntegrasjon, FigurSkriving } from "./lec10-visuelt";
-import { FigurDramBrikke, FigurSramCelle, FigurTeknologi, FigurTidsforskjell, SammenlignMinne, SimDram, SimSram } from "./lec10-minne";
+import { FigurDramBrikke, FigurHierarki, FigurSramCelle, FigurTeknologi, FigurTidsforskjell, SammenlignMinne, SimDram, SimSram } from "./lec10-minne";
 import { SimAdresse, SimAssosiativ, SimDirekte, SimLokalitet, SimLRU, SimMisses, SimSkriving, SimYtelse } from "./lec10-sim";
 import { EksamenD24, EksamenD24Speedup, EksamenD25, EksamenK21D, EksamenK22D, EksamenK22K, EksamenK23D, EksamenK24, EksamenK24Hierarki, EksamenK24Replacement, EksamenK25, EksamenK25Lokalitet, EksamenK26, EksamenK26Storrelse, EksamenOrd21Hierarki, ProvAksesstid } from "./lec10-eksamen";
 import { EKS_D25, amat } from "./lec10-logikk";
@@ -39,42 +39,83 @@ export function Tema101() {
         <strong>T6.2 · Må kunne selv:</strong> SRAM og DRAM: hva de er, og omtrent aksesstid og kostnad. Volatilt og ikke-volatilt minne.
       </Maal>
 
-      <h3>Hvorfor trenger vi hurtigbuffer?</h3>
+      <h3>1. Hvorfor trenger vi dette?</h3>
+      <p>Prosessoren kan regne mye raskere enn minnet kan levere data. Venter den på hvert minneoppslag, står den stille mesteparten av tiden.</p>
       <div className="t4160-f10-tekst-figur">
         <div className="t4160-f10-tekst">
-          <p>Prosessoren bruker 1 ns på én syklus. Et oppslag i DRAM tar 50–70 ns.</p>
-          <p>Da venter prosessoren i 50–70 sykler på hvert oppslag.</p>
-          <p>Løsningen er et lite, raskt minne nær prosessoren: <strong>hurtigbufferen</strong>, eller cache.</p>
+          <p>Én prosessorsyklus tar 1 ns. Et oppslag i DRAM tar 50–70 ns, altså 50–70 sykler med venting.</p>
+          <p>Løsningen er et lite, raskt minne nærmest prosessoren, og et stort minne lenger unna.</p>
         </div>
         <FigurTidsforskjell />
       </div>
+      <FigurHierarki />
 
-      <h3>Minneteknologiene</h3>
-      <p>Raskt minne er dyrt, og billig minne er tregt. Tabellen viser avveiningen.</p>
+      <h3>2. Hva er minneteknologiene?</h3>
+      <p>SRAM er cachen, og DRAM er hovedminnet. Tabellen viser hvorfor vi trenger begge.</p>
       <FigurTeknologi />
-      <p className="t4160-merk">Volatilt betyr at verdien forsvinner når strømmen går. Typiske verdier fra læreboken; tallene endrer seg over tid.</p>
-
-      <h3>SRAM og DRAM side om side</h3>
-      <p>Begge lagrer én bit. Forskjellen er hva som holder verdien.</p>
+      <p className="t4160-merk">Volatilt betyr at verdien forsvinner når strømmen går.</p>
+      <table className="t4160-tabell">
+        <thead>
+          <tr><th>Begrep</th><th>Betyr</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Transistor</strong></td><td>En bryter som styres av et signal. Den slipper strøm gjennom, eller stenger den.</td></tr>
+          <tr><td><strong>Latch</strong></td><td>To kretser som holder hverandre i en stabil verdi, 0 eller 1, så lenge det er strøm.</td></tr>
+          <tr><td><strong>Kondensator</strong></td><td>To metallplater som kan lagre ladning, som en liten beholder.</td></tr>
+          <tr><td><strong>Refresh</strong></td><td>Å lese verdien og skrive den tilbake før ladningen har lekket ut.</td></tr>
+        </tbody>
+      </table>
       <SammenlignMinne />
 
-      <h3>SRAM: en latch som holder verdien</h3>
-      <p>Latchen tar imot verdien når skrivesignalet kommer, og holder den så lenge det er strøm. Tristate-utgangen slipper verdien ut bare når cellen er valgt.</p>
-      <div className="t4160-f10-kompakt">
+      <h3>3. Hvordan fungerer det?</h3>
+      <h4>Dekoderen: hvorfor fire rader trenger to bit</h4>
+      <p>Dekoderen velger én rad ut fra adressen. Hver adressebit dobler antall valg.</p>
+      <table className="t4160-tabell">
+        <thead>
+          <tr><th>Adressebit</th><th>Antall valg</th><th>Adressene</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>2</td><td>0 og 1</td></tr>
+          <tr><td>2</td><td>4</td><td>00, 01, 10 og 11</td></tr>
+          <tr><td>3</td><td>8</td><td>000 til 111</td></tr>
+        </tbody>
+      </table>
+      <p>Fire rader krever altså to bit, fordi 2² = 4. Med én bit får du bare to rader.</p>
+
+      <h4>SRAM: én bit i en latch</h4>
+      <p>Ordlinja velger cellen. Skrivesignal C sier når latchen skal ta imot verdien på Din. Latchen holder verdien også etter at ordlinja er slått av, så cellen trenger ingen refresh.</p>
+      <div className="t4160-f10-bred">
         <FigurSramCelle />
       </div>
-      <p className="t4160-merk">Lærebokens figur A.9.3. Den enkle illustrasjonen over viser hovedidéen.</p>
+      <ol className="t4160-f10-steg-liste">
+        <li><strong>Ordlinja</strong> er aktiv, fordi dekoderen valgte denne raden.</li>
+        <li><strong>Skrivesignal C</strong> og OG-porten i figuren gir en puls, som lar latchen ta imot Din.</li>
+        <li><strong>Latchen</strong> holder verdien, også når ordlinja er av.</li>
+        <li><strong>Tristate-utgangen</strong> slipper Q ut på Dout bare når ordlinja er aktiv.</li>
+      </ol>
       <SimSram />
 
-      <h3>DRAM: ladning i en kondensator</h3>
-      <p>Ladningen lekker ut, så cellen må oppfriskes. Lesing tømmer kondensatoren, så verdien skrives tilbake.</p>
-      <p>Adressen sendes i to deler: først radadressen med RAS, så kolonneadressen med CAS.</p>
-      <div className="t4160-f10-kompakt">
+      <h4>DRAM: én transistor og én kondensator</h4>
+      <p>Transistoren er en bryter. Ordlinja åpner den, og da kan bitlinja skrive ladning inn i kondensatoren eller lese den ut. Ladningen lekker, så cellen må refreshes. Lesing tømmer kondensatoren, så verdien skrives tilbake.</p>
+      <div className="t4160-f10-bred">
         <FigurDramBrikke />
       </div>
-      <p className="t4160-merk">Lærebokens figur A.9.6.</p>
+      <ol className="t4160-f10-steg-liste">
+        <li><strong>RAS</strong> sender radadressen til radvelgeren.</li>
+        <li><strong>Radvelgeren</strong> åpner én av 2048 rader i matrisen.</li>
+        <li><strong>Matrisen</strong> leser ut hele raden.</li>
+        <li><strong>Kolonnelatchene</strong> holder alle bitene i raden.</li>
+        <li><strong>Multiplekseren</strong> velger én bit ut.</li>
+        <li><strong>CAS</strong> sender kolonneadressen, som bestemmer hvilken bit multiplekseren velger.</li>
+      </ol>
       <SimDram />
-      <p>DRAM er tett og billig, men tar 50–70 ns. SRAM tar 0,5–2,5 ns.</p>
+
+      <h3>4. Hvordan bruker vi dette i oppgaver?</h3>
+      <ol className="t4160-f10-steg-liste">
+        <li>Les hva oppgaven spør om: aksesstid, kostnad, volatilitet, eller antall adressebit.</li>
+        <li>Finn teknologien i tabellen. Cache er SRAM, og hovedminne er DRAM.</li>
+        <li>For adressebit: velg den minste n der 2ⁿ er minst like stort som antall rader.</li>
+      </ol>
 
       <h3>Eksamensoppgaver</h3>
       <EksamenOrd21Hierarki />
