@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Oppgavekort } from "../../shared/oppgavekort";
 import { LosningSteg, Steg } from "../../shared/eksamenskort";
 import { EksamenMestring } from "./mestring";
+import { oppgaveAnker } from "./anker";
 
 // Felles oppsett for eksamenskortene i TDT4160 (K24, H24, K25, H25 og K26).
 // Hvert deloppgave er ett sammenleggbart Oppgavekort, lukket som standard.
@@ -64,10 +65,6 @@ export function Losning({ children }: { children: ReactNode }) {
 
 export { Steg };
 
-// Id-en til en oppgavegruppe, for eksempel «k24-oppgave-3». Brukes både som anker og i oversikten.
-export function oppgaveAnker(sett: EksamensSett, nummer: number | string) {
-  return `${sett.toLowerCase()}-oppgave-${nummer}`;
-}
 
 // Gruppe av deloppgaver med felles oppgavetekst eller figur, for eksempel tabellen i oppgave 1.
 export function OppgaveGruppe({ sett, nummer, tittel, children }: { sett: EksamensSett; nummer: number; tittel: string; children?: ReactNode }) {
