@@ -47,8 +47,8 @@ test("F10 T6.2: DRAM-figuren viser rad- og kolonneadressering med RAS og CAS, og
 });
 
 test("F10 T6.2: DRAM-teksten sier at lesing tømmer cellen og krever tilbakeskriving", async () => {
-  const kilde = await les("forelesning-10/lec10.tsx");
-  assert.ok(kilde.includes("Lesing tømmer også kondensatoren"), "mangler at lesing tømmer kondensatoren");
+  const kilde = await les("forelesning-10/lec10-minnetema.tsx");
+  assert.ok(kilde.includes("Lesing tømmer kondensatoren, så verdien må skrives tilbake"), "mangler at lesing tømmer kondensatoren");
 });
 
 // ---- Forelesning 9: eksamensløsninger skal være åpne som standard (pedagogisk standard) ----

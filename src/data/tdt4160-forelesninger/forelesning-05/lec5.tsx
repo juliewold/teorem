@@ -80,7 +80,7 @@ export function Tema52() {
 
       <h3>3. Bærtallet ripler gjennom bitene</h3>
       <p>CarryOut fra bit 0 blir CarryIn til bit 1, og så videre. Bærtallet må derfor gjennom alle bitene før resultatet er sikkert.</p>
-      <p className="t4160-merk">Denne kretsen kalles ripple-carry. Læreboken har en raskere variant, carry lookahead, i seksjon A.6, og seksjonen kan hoppes over. Den er ikke en del av T3.3. Addertre for multiplikasjon forklares i tema 5.5.</p>
+      <p className="t4160-merk">Denne kretsen kalles ripple-carry. Læreboken har en raskere variant, carry lookahead, i seksjon A.6. Den kan hoppes over. Addertre for multiplikasjon forklares i tema 5.5.</p>
       <Figur tekst="Fire fulladdere i rekke for 6 + 7. Hver bit viser bærtallet inn og ut.">
         <FigurRippel a={6} b={7} cin={0} />
       </Figur>
