@@ -5,14 +5,28 @@ import {
   EksamenK22Tilpasset, EksamenK25Videresending, EksamenK25Verdier, EksamenK26Liste, EksamenK26Lokke, EksamenK26Optimalisering,
 } from "./lec8-eksamen";
 import { FigurStrukturfare, FigurUnntakAvbrudd } from "./lec8-interaktiv";
-import { FigurAvbrudd, FigurFaredeteksjon, FigurLoadUse, FigurVideresending } from "./lec8-visuelt";
+import { Diagram, FigurAvbrudd, FigurFaredeteksjon, FigurLoadUse, FigurVideresending, Tegnforklaring } from "./lec8-visuelt";
 import { SimDatafarer, SimKontrollfare, SimLoadUse, SimMetoder, SimPrediksjon, SimVideresending } from "./lec8-sim";
+import { KONTROLL_PROGRAM, LOAD_USE_PROGRAM, LOAD_USE_START, kjør, simuler, type Statisk } from "./lec8-logikk";
 
 // Forelesning 8: datafarer, kontrollfarer, strukturfarer og avbrudd på samlebåndet. Simuleringene og eksamenskortene
 // bruker den samme modellen, som er testet mot eksamensfasitene. Rollefargene og stegfargene er de samme som i F7.
 
 function Mal({ children }: { children: ReactNode }) {
   return <div className="t4160-mal-rad t4160-f8-mal">{children}</div>;
+}
+
+// Et kort med nummer og tittel, samme oppsett som i F7.
+function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
+  return (
+    <div className="t4160-m10-kort">
+      <div className="t4160-m10-kort-hode">
+        <span className="t4160-m10-nr">{nr}</span>
+        <span className="t4160-m10-tittel">{tittel}</span>
+      </div>
+      {children}
+    </div>
+  );
 }
 
 const TRINN = [
@@ -23,6 +37,26 @@ const TRINN = [
   "Se hvordan et hopp gir tapte sykler, og hvordan prediksjon endrer det",
   "Se hva som skjer når et avbrudd eller unntak kommer i EX",
 ];
+
+// ---- Eksempelsekvensene: samme program med og uten håndtering. Tallene kommer fra samme modell som simuleringene. ----
+
+// I1 og I2 gir verdier til x1 og x2. I3 og I4 leser dem rett etter, så det blir farer.
+const FARE_PROGRAM: Statisk[] = [
+  { adresse: "1", op: "addi", tekst: "addi x1, x0, 5", rd: 1, rs1: 0, imm: 5 },
+  { adresse: "2", op: "addi", tekst: "addi x2, x0, 3", rd: 2, rs1: 0, imm: 3 },
+  { adresse: "3", op: "add", tekst: "add x3, x1, x2", rd: 3, rs1: 1, rs2: 2 },
+  { adresse: "4", op: "sub", tekst: "sub x4, x3, x1", rd: 4, rs1: 3, rs2: 1 },
+];
+const fareSpor = kjør(FARE_PROGRAM, {});
+const fareStans = simuler(fareSpor, { modus: "stans", lesing: "ID", prediksjon: "ikke-tatt" });
+const fareVid = simuler(fareSpor, { modus: "videresending", lesing: "ID", prediksjon: "ikke-tatt" });
+
+const luSpor = kjør(LOAD_USE_PROGRAM, LOAD_USE_START);
+const luStans = simuler(luSpor, { modus: "stans", lesing: "ID", prediksjon: "ikke-tatt" });
+const luVid = simuler(luSpor, { modus: "videresending", lesing: "ID", prediksjon: "ikke-tatt" });
+
+const kontrollTatt = simuler(kjør(KONTROLL_PROGRAM, { regs: { 1: 1 } }), { modus: "videresending", lesing: "ID", prediksjon: "ikke-tatt" });
+const kontrollIkke = simuler(kjør(KONTROLL_PROGRAM, { regs: { 1: 0 } }), { modus: "videresending", lesing: "ID", prediksjon: "ikke-tatt" });
 
 // ---- Tema 8.1: Datafarer og avhengigheter ----
 
@@ -35,30 +69,47 @@ export function Tema81() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: når en avhengighet blir en fare på dette samlebåndet</span>
       </Mal>
 
-      <h3>1. Avhengighet og fare</h3>
-      <ul>
-        <li><strong>Avhengighet:</strong> en instruksjon skriver et register, og en senere instruksjon leser det. Den finnes i programmet, uansett hvilken maskin som kjører det.</li>
-        <li><strong>Fare:</strong> samlebåndet leser registeret før verdien er skrevet, og får en gammel verdi. Det er bare en fare når det skjer.</li>
-        <li><strong>Avstand 3 eller mer:</strong> registerfila skriver i første halvdel av sykelen og leser i andre, så verdien er klar i tide. Det er ingen fare.</li>
-      </ul>
-      <p>Hvorfor er avstand 2 en fare? Når konsumenten er i ID, er produsenten fortsatt i MEM. Verdien er ikke skrevet ennå. Med avstand 3 er produsenten i WB i samme sykel, og den skrivingen er ferdig før lesingen.</p>
+      <Kort nr={1} tittel="Finn avhengighetene">
+        <p>Programmet: I1 og I2 skriver x1 og x2, og I3 og I4 leser dem. Avstanden er antall instruksjoner mellom produsent og konsument.</p>
+        <table className="t4160-tabell">
+          <thead><tr><th>Konsument</th><th>Leser</th><th>Produsent</th><th>Avstand</th><th>Fare uten håndtering?</th></tr></thead>
+          <tbody>
+            <tr><td>I3 add x3, x1, x2</td><td>x1</td><td>I1</td><td>2</td><td>Ja</td></tr>
+            <tr><td>I3 add x3, x1, x2</td><td>x2</td><td>I2</td><td>1</td><td>Ja</td></tr>
+            <tr><td>I4 sub x4, x3, x1</td><td>x3</td><td>I3</td><td>1</td><td>Ja</td></tr>
+            <tr><td>I4 sub x4, x3, x1</td><td>x1</td><td>I1</td><td>3</td><td>Nei</td></tr>
+          </tbody>
+        </table>
+      </Kort>
 
-      <h3>2. Finn avhengighetene i programmet</h3>
-      <p>Velg programmet, og se hvilke avhengigheter som finnes. Legg merke til hvilke som er farer på dette samlebåndet.</p>
-      <SimDatafarer />
+      <Kort nr={2} tittel="Når blir en avhengighet en fare?">
+        <p>Konsumenten leser i ID. Hvor er produsenten da, og er verdien skrevet?</p>
+        <table className="t4160-tabell">
+          <thead><tr><th>Avstand</th><th>Produsenten er i</th><th>Fare?</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>EX, og verdien skrives først i WB</td><td>Ja</td></tr>
+            <tr><td>2</td><td>MEM, og verdien skrives først i WB</td><td>Ja</td></tr>
+            <tr><td>3</td><td>WB. Registerfila skriver i første halvdel av sykelen og leser i andre</td><td>Nei</td></tr>
+          </tbody>
+        </table>
+        <p className="t4160-merk">Så I3 og I4 har fare hver for seg. I1 og x1 er avstand 3 for I4, og er ikke en fare.</p>
+      </Kort>
 
-      <h3>3. Eksamen: det uten farehåndtering</h3>
-      <p>Hva skjer hvis samlebåndet ikke gjør noe med farene? Programmet regner riktig med en gang, men konsumenten kan få en gammel verdi. Oppgaven viser hvordan det ser ut.</p>
-      <EksamenK25Verdier />
+      <Kort nr={3} tittel="Prøv selv: finn avhengighetene">
+        <p>Velg programmet, og se hvilke avhengigheter som finnes. Legg merke til hvilke som er farer på dette samlebåndet.</p>
+        <SimDatafarer />
+      </Kort>
 
-      <details className="t4160-utvidelse">
-        <summary>Hva med WAR og WAW?</summary>
-        <p>Samlebåndet her skriver alltid i programrekkefølge, og leser alltid i ID. Da kan ikke en eldre instruksjon skrive etter en nyere, så WAR og WAW gir ingen farer. De hører til utenfor-rekkefølge-utføring, som ikke er med i denne modellen.</p>
-      </details>
-
-      <h3>4. Eksamen: dataavhengigheter og datafarer</h3>
-      <p>Her skal du finne avhengighetene i et program med løkke, og avgjøre hvilke som er farer. Se hvilke registre som leses og skrives.</p>
-      <EksamenD24Avhengigheter />
+      <Kort nr={4} tittel="Eksamen: uten farehåndtering og med løkke">
+        <p>Uten farehåndtering regner programmet riktig, men konsumenten kan få en gammel verdi. Oppgaven viser hvordan det ser ut.</p>
+        <EksamenK25Verdier />
+        <details className="t4160-utvidelse">
+          <summary>Hva med WAR og WAW?</summary>
+          <p>Samlebåndet her skriver alltid i programrekkefølge, og leser alltid i ID. Da kan ikke en eldre instruksjon skrive etter en nyere, så WAR og WAW gir ingen farer. De hører til utenfor-rekkefølge-utføring, som ikke er med i denne modellen.</p>
+        </details>
+        <p>Her skal du finne avhengighetene i et program med løkke, og avgjøre hvilke som er farer.</p>
+        <EksamenD24Avhengigheter />
+      </Kort>
     </div>
   );
 }
@@ -74,26 +125,36 @@ export function Tema82() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: sykler med og uten videresending</span>
       </Mal>
 
-      <h3>1. Hvor kommer verdien fra?</h3>
-      <Figur tekst="Videresending fra EX/MEM og MEM/WB til ALU-inngangene. ALU får verdien fra den nyeste produsenten.">
-        <FigurVideresending />
-      </Figur>
-      <ul>
-        <li><strong>EX/MEM:</strong> ALU-resultatet fra forrige instruksjon, klart én sykel før den er skrevet.</li>
-        <li><strong>MEM/WB:</strong> verdien som skal skrives i WB, eller verdien fra et lw som har lest minnet.</li>
-        <li><strong>Prioritet:</strong> EX/MEM er nyere enn MEM/WB, så den vinner når begge skriver samme register.</li>
-      </ul>
+      <Kort nr={1} tittel="Hvor kommer verdien fra?">
+        <Figur tekst="Videresending fra EX/MEM og MEM/WB til ALU-inngangene. ALU får verdien fra den nyeste produsenten.">
+          <FigurVideresending />
+        </Figur>
+        <ul>
+          <li><strong>EX/MEM:</strong> ALU-resultatet fra forrige instruksjon, klart én sykel før den er skrevet.</li>
+          <li><strong>MEM/WB:</strong> verdien som skal skrives i WB, eller verdien fra et lw som har lest minnet.</li>
+          <li><strong>Prioritet:</strong> EX/MEM er nyere enn MEM/WB, så den vinner når begge skriver samme register.</li>
+        </ul>
+      </Kort>
 
-      <h3>2. Sykler med og uten videresending</h3>
-      <p>Sammenlign tre måter å håndtere farene på. «Uten håndtering» er ikke riktig, men viser hvordan feil verdier oppstår. «Bare stans» er riktig, men tar lang tid.</p>
-      <SimMetoder />
+      <Kort nr={2} tittel="Samme program: stans mot videresending">
+        <p>Programmet fra tema 8.1. Uten håndtering blir x3 = 0 og x4 = −5, i stedet for 8 og 3. Stans gir riktige verdier, men tar 12 sykler. Videresending gir de samme verdiene på 8 sykler.</p>
+        <p><strong>Stans:</strong> I3 er i ID i sykel 4, og produsentene I1 og I2 er ikke skrevet ennå. Den markerte sykelen er der I3 stanser.</p>
+        <Diagram sim={fareStans} sykel={4} etikett="Samme program med stans" />
+        <p><strong>Videresending:</strong> I3 er i EX i sykel 5. Verdien for x1 kommer fra MEM/WB, og verdien for x2 kommer fra EX/MEM. Ingen stanser trengs.</p>
+        <Diagram sim={fareVid} sykel={5} etikett="Samme program med videresending" />
+        <Tegnforklaring />
+      </Kort>
 
-      <h3>3. Eksamen: samlebåndsdiagram</h3>
-      <p>Tegn diagrammet for et program med avhengigheter, både med stans og med videresending. Diagrammet viser nøyaktig hvor stansene er.</p>
-      <EksamenD23Diagram />
+      <Kort nr={3} tittel="Sykler med og uten videresending">
+        <p>Sammenlign tre måter å håndtere farene på. «Uten håndtering» er ikke riktig, men viser hvordan feil verdier oppstår. «Bare stans» er riktig, men tar lang tid.</p>
+        <SimMetoder />
+      </Kort>
 
-      <h3>4. Eksamen: verdier, stans og videresending</h3>
-      <EksamenK24Verdier />
+      <Kort nr={4} tittel="Eksamen: samlebåndsdiagram og verdier">
+        <p>Tegn diagrammet for et program med avhengigheter, både med stans og med videresending. Diagrammet viser nøyaktig hvor stansene er.</p>
+        <EksamenD23Diagram />
+        <EksamenK24Verdier />
+      </Kort>
     </div>
   );
 }
@@ -109,26 +170,28 @@ export function Tema83() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: prioriteten når flere skriver samme register</span>
       </Mal>
 
-      <h3>1. Reglene</h3>
-      <ul>
-        <li><strong>ForwardA = 10</strong> når EX/MEM skriver rs1, og rd ≠ x0.</li>
-        <li><strong>ForwardA = 01</strong> når MEM/WB skriver rs1, og EX/MEM ikke gjelder.</li>
-        <li><strong>ForwardB</strong> følger samme regler for rs2.</li>
-        <li><strong>00</strong> betyr at verdien kommer fra registerfila.</li>
-      </ul>
-      <p>x0 er alltid 0 og skrives aldri, så det er ingen avhengighet på x0. Derfor må rd ≠ 0 kontrolleres i enheten.</p>
+      <Kort nr={1} tittel="Reglene">
+        <ul>
+          <li><strong>ForwardA = 10</strong> når EX/MEM skriver rs1, og rd ≠ x0.</li>
+          <li><strong>ForwardA = 01</strong> når MEM/WB skriver rs1, og EX/MEM ikke gjelder.</li>
+          <li><strong>ForwardB</strong> følger samme regler for rs2.</li>
+          <li><strong>00</strong> betyr at verdien kommer fra registerfila.</li>
+        </ul>
+        <p>x0 er alltid 0 og skrives aldri, så det er ingen avhengighet på x0. Derfor må rd ≠ 0 kontrolleres i enheten.</p>
+      </Kort>
 
-      <h3>2. Velg instruksjon, og se multiplekserne</h3>
-      <SimVideresending />
+      <Kort nr={2} tittel="Velg instruksjon, og se multiplekserne">
+        <SimVideresending />
+      </Kort>
 
-      <h3>3. Eksamen: videresendingsenheten</h3>
-      <EksamenK25Videresending />
-      <EksamenD25Videresending />
-
-      <details className="t4160-utvidelse">
-        <summary>Hvorfor har EX/MEM prioritet?</summary>
-        <p>EX/MEM holder den nyeste verdien. Hvis både EX/MEM og MEM/WB skriver rs1, er EX/MEM den som skriver sist i programrekkefølge, og det er den verdien som skal brukes.</p>
-      </details>
+      <Kort nr={3} tittel="Eksamen: videresendingsenheten">
+        <EksamenK25Videresending />
+        <EksamenD25Videresending />
+        <details className="t4160-utvidelse">
+          <summary>Hvorfor har EX/MEM prioritet?</summary>
+          <p>EX/MEM holder den nyeste verdien. Hvis både EX/MEM og MEM/WB skriver rs1, er EX/MEM den som skriver sist i programrekkefølge, og det er den verdien som skal brukes.</p>
+        </details>
+      </Kort>
     </div>
   );
 }
@@ -144,25 +207,35 @@ export function Tema84() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: hva PCWrite, IF/IDWrite og boblen gjør</span>
       </Mal>
 
-      <h3>1. Hvorfor én stans?</h3>
-      <Figur tekst="Den avhengige add må være i EX i sykel 4, men verdien fra lw er bare klar i sykel 5. Derfor blir det én stans, også med videresending.">
-        <FigurLoadUse />
-      </Figur>
+      <Kort nr={1} tittel="Hvorfor én stans?">
+        <Figur tekst="Den avhengige add må være i EX i sykel 4, men verdien fra lw er bare klar i sykel 5. Derfor blir det én stans, også med videresending.">
+          <FigurLoadUse />
+        </Figur>
+      </Kort>
 
-      <h3>2. Stans og boble i datastien</h3>
-      <Figur tekst="Faredeteksjonsenheten sjekker to ting: leser lw fra minnet, og skal konsumenten lese et register som lw skriver? Hvis begge er ja, holdes PC og IF/ID, og 0 settes i kontrollsignalene.">
-        <FigurFaredeteksjon />
-      </Figur>
-      <p>Velg programmet og bla sykel for sykel. Når konsumenten står i ID, og lw står i EX eller MEM, oppdager hazard detection-enheten avhengigheten.</p>
-      <SimLoadUse />
+      <Kort nr={2} tittel="Load-use: samme sekvens med og uten videresending">
+        <p>lw x3, 0(x1) og add x4, x3, x2. Med x1 = 1024 og x2 = 5 blir x3 = 10 og x4 = 15.</p>
+        <p><strong>Stans:</strong> add er i ID i sykel 3, og lw er i EX. I sykel 4 er lw i MEM, og verdien er ikke klar. Den markerte sykelen er stansen. Totalt 8 sykler.</p>
+        <Diagram sim={luStans} sykel={4} etikett="Load-use med stans" />
+        <p><strong>Videresending:</strong> stansen blir én sykel, siden verdien fra lw kommer fra MEM/WB i sykel 5, rett før add går inn i EX. Totalt 7 sykler.</p>
+        <Diagram sim={luVid} sykel={5} etikett="Load-use med videresending" />
+      </Kort>
 
-      <h3>3. Eksamen: hazard detection-enheten</h3>
-      <EksamenK25Faredeteksjon />
+      <Kort nr={3} tittel="Stans og boble i datastien">
+        <Figur tekst="Faredeteksjonsenheten sjekker to ting: leser lw fra minnet, og skal konsumenten lese et register som lw skriver? Hvis begge er ja, holdes PC og IF/ID, og 0 settes i kontrollsignalene.">
+          <FigurFaredeteksjon />
+        </Figur>
+        <p>Velg programmet og bla sykel for sykel. Når konsumenten står i ID, og lw står i EX eller MEM, oppdager hazard detection-enheten avhengigheten.</p>
+        <SimLoadUse />
+        <details className="t4160-utvidelse">
+          <summary>Hva gjør boblen?</summary>
+          <p>Boblen er en instruksjon som ikke gjør noe. Kontrollsignalene for RegWrite, MemRead, MemWrite og Branch settes til 0 i ID/EX. PC og IF/ID holdes, så den samme instruksjonen blir stående i ID.</p>
+        </details>
+      </Kort>
 
-      <details className="t4160-utvidelse">
-        <summary>Hva gjør boblen?</summary>
-        <p>Boblen er en instruksjon som ikke gjør noe. Kontrollsignalene for RegWrite, MemRead, MemWrite og Branch settes til 0 i ID/EX. PC og IF/ID holdes, så den samme instruksjonen blir stående i ID.</p>
-      </details>
+      <Kort nr={4} tittel="Eksamen: hazard detection-enheten">
+        <EksamenK25Faredeteksjon />
+      </Kort>
     </div>
   );
 }
@@ -179,27 +252,34 @@ export function Tema85() {
         <span className="t4160-kt t4160-kt-slaa">Kan slå opp: figur 4.65 i læreboken for 2-bit</span>
       </Mal>
 
-      <h3>1. Feil prediksjon og flush</h3>
-      <p>Med predict-not-taken hentes instruksjonen etter grenen, og den tømmes hvis grenen er tatt. Et tatt hopp koster to sykler med denne designen.</p>
-      <SimKontrollfare />
+      <Kort nr={1} tittel="Feil prediksjon og flush">
+        <p>Programmet: bne x1, x0, H, og så to instruksjoner som bare kjøres hvis hoppet ikke tas. Med predict-not-taken hentes B og C etter grenen. Når x1 ≠ 0, tas hoppet i EX i sykel 3, og B og C tømmes.</p>
+        <p><strong>Hoppet tas (x1 = 1):</strong> markert sykel er der grenen avgjøres og de to hentede instruksjonene tømmes. Det koster 2 sykler. Totalt 8 sykler.</p>
+        <Diagram sim={kontrollTatt} sykel={3} etikett="Kontrollfare, hoppet tas" />
+        <p><strong>Hoppet tas ikke (x1 = 0):</strong> ingen flush, og programmet kjører videre på B og C. Totalt 8 sykler.</p>
+        <Diagram sim={kontrollIkke} etikett="Kontrollfare, hoppet tas ikke" />
+        <SimKontrollfare />
+      </Kort>
 
-      <h3>2. 1-bit og 2-bit prediksjon</h3>
-      <p>1-bit lagrer forrige utfall. 2-bit har fire tilstander, og prediksjonen endrer seg først etter to feil på rad. I en lang løkke bommer 2-bit normalt bare én gang per runde, ved utgangen. 1-bit bommer både ved utgangen og når løkka starter igjen.</p>
-      <SimPrediksjon />
+      <Kort nr={2} tittel="1-bit og 2-bit prediksjon">
+        <p>1-bit lagrer forrige utfall. 2-bit har fire tilstander, og prediksjonen endrer seg først etter to feil på rad. I en lang løkke bommer 2-bit normalt bare én gang per runde, ved utgangen. 1-bit bommer både ved utgangen og når løkka starter igjen.</p>
+        <SimPrediksjon />
+      </Kort>
 
-      <h3>3. Eksamen: lenket liste i minnet</h3>
-      <p>Programmet går gjennom en lenket liste i minnet. Les nodene, og finn verdien i x8 før du ser på neste oppgave.</p>
-      <EksamenK26Liste />
+      <Kort nr={3} tittel="Eksamen: lenket liste i minnet">
+        <p>Programmet går gjennom en lenket liste i minnet. Les nodene, og finn verdien i x8 før du ser på neste oppgave.</p>
+        <EksamenK26Liste />
+      </Kort>
 
-      <h3>4. Eksamen: løkke med load-use og kontrollfare</h3>
-      <EksamenK26Lokke />
+      <Kort nr={4} tittel="Eksamen: løkke, load-use og optimalisering">
+        <EksamenK26Lokke />
+        <EksamenK26Optimalisering />
+      </Kort>
 
-      <h3>5. Eksamen: optimalisering</h3>
-      <EksamenK26Optimalisering />
-
-      <h3>6. Eksamen: stans, flush og registerlesing i EX</h3>
-      <p>Programmet har en løkke med lw, slt og bne. Registerlesingen skjer i EX, og samlebåndet kan bare stanse, ikke videresende.</p>
-      <EksamenK22Tilpasset />
+      <Kort nr={5} tittel="Eksamen: stans, flush og registerlesing i EX">
+        <p>Programmet har en løkke med lw, slt og bne. Registerlesingen skjer i EX, og samlebåndet kan bare stanse, ikke videresende.</p>
+        <EksamenK22Tilpasset />
+      </Kort>
     </div>
   );
 }
@@ -216,34 +296,32 @@ export function Tema86() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: presise og upresise unntak</span>
       </Mal>
 
-      <h3>1. Strukturfarer</h3>
-      <p>Hvis instruksjonene og dataene ligger i ett minne med én port, må IF og MEM bruke minnet i samme sykel. Den ene må da vente. Det er en strukturfare. Med separat instruksjonsminne og dataminne, som i datastien i F7, oppstår ikke denne strukturfaren.</p>
+      <Kort nr={1} tittel="Strukturfarer">
+        <p>Hvis instruksjonene og dataene ligger i ett minne med én port, må IF og MEM bruke minnet i samme sykel. Den ene må da vente. Det er en strukturfare. Med separat instruksjonsminne og dataminne, som i datastien i F7, oppstår ikke denne strukturfaren.</p>
+        <p>Velg om instruksjonene og dataene ligger i ett minne eller i to. Se hvilken sykel konflikten oppstår i, og hvordan boblen løser den.</p>
+        <FigurStrukturfare />
+      </Kort>
 
-      <h3>2. Avbrudd og unntak</h3>
-      <Figur tekst="Et unntak i EX. Eldre instruksjoner fullføres, og nyere tømmes. Adressen til instruksjonen lagres i SEPC.">
-        <FigurAvbrudd />
-      </Figur>
-      <ul>
-        <li><strong>SEPC:</strong> adressen til instruksjonen som ble avbrutt, så programmet kan fortsette etter behandlingen.</li>
-        <li><strong>SCAUSE:</strong> årsaken, for eksempel en ugyldig instruksjon. Hendelsen kommer fra instruksjonen selv, eller fra utenfor prosessoren.</li>
-        <li><strong>Presist unntak:</strong> alle eldre instruksjoner er fullført, og alle nyere er tømt. Det gjør at programmet kan fortsette fra SEPC.</li>
-        <li><strong>Upresist unntak:</strong> noen eldre instruksjoner er ikke fullført, eller nyere har endret tilstanden. Det er vanskeligere å gjenopprette.</li>
-      </ul>
-      <p>Slik håndterer RISC-V et unntak:</p>
-      <ol className="t4160-kjede-vertikal">
-        <li><span className="t4160-steg-nr">1</span>Lagre adressen til instruksjonen i SEPC.</li>
-        <li><span className="t4160-steg-nr">2</span>Lagre årsaken i SCAUSE.</li>
-        <li><span className="t4160-steg-nr">3</span>Hopp til operativsystemet på en fast adresse.</li>
-        <li><span className="t4160-steg-nr">4</span>Operativsystemet håndterer unntaket, og kan starte programmet på nytt fra SEPC.</li>
-      </ol>
-
-      <h3>3. Se strukturfaren</h3>
-      <p>Velg om instruksjonene og dataene ligger i ett minne eller i to. Se hvilken sykel konflikten oppstår i, og hvordan boblen løser den.</p>
-      <FigurStrukturfare />
-
-      <h3>4. Unntak og avbrudd</h3>
-      <p>Velg hendelsen, og følg den steg for steg. Legg merke til hvilke instruksjoner som fullføres, hvilke som tømmes, og hva som lagres i SEPC og SCAUSE.</p>
-      <FigurUnntakAvbrudd />
+      <Kort nr={2} tittel="Avbrudd og unntak">
+        <Figur tekst="Et unntak i EX. Eldre instruksjoner fullføres, og nyere tømmes. Adressen til instruksjonen lagres i SEPC.">
+          <FigurAvbrudd />
+        </Figur>
+        <ul>
+          <li><strong>SEPC:</strong> adressen til instruksjonen som ble avbrutt, så programmet kan fortsette etter behandlingen.</li>
+          <li><strong>SCAUSE:</strong> årsaken, for eksempel en ugyldig instruksjon. Hendelsen kommer fra instruksjonen selv, eller fra utenfor prosessoren.</li>
+          <li><strong>Presist unntak:</strong> alle eldre instruksjoner er fullført, og alle nyere er tømt. Det gjør at programmet kan fortsette fra SEPC.</li>
+          <li><strong>Upresist unntak:</strong> noen eldre instruksjoner er ikke fullført, eller nyere har endret tilstanden. Det er vanskeligere å gjenopprette.</li>
+        </ul>
+        <p>Slik håndterer RISC-V et unntak:</p>
+        <ol className="t4160-kjede-vertikal">
+          <li><span className="t4160-steg-nr">1</span>Lagre adressen til instruksjonen i SEPC.</li>
+          <li><span className="t4160-steg-nr">2</span>Lagre årsaken i SCAUSE.</li>
+          <li><span className="t4160-steg-nr">3</span>Hopp til operativsystemet på en fast adresse.</li>
+          <li><span className="t4160-steg-nr">4</span>Operativsystemet håndterer unntaket, og kan starte programmet på nytt fra SEPC.</li>
+        </ol>
+        <p>Velg hendelsen, og følg den steg for steg. Legg merke til hvilke instruksjoner som fullføres, hvilke som tømmes, og hva som lagres i SEPC og SCAUSE.</p>
+        <FigurUnntakAvbrudd />
+      </Kort>
     </div>
   );
 }
