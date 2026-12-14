@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
 import type { Laeringsmal } from "../laeringsmal";
 
-// Gjenbrukbar oversiktsside for TDT4160-forelesningene. Oversikten er en introduksjonsforelesning i seg selv:
-// 1. Kort, overordnet introduksjon til forelesningen.
-// 2. En pedagogisk introduksjon til hvert tema, i forelesningens rekkefølge. Hvert tema har en lenke til den detaljerte gjennomgangen.
-// 3. Eventuelt en avsluttende figur som knytter temaene sammen.
+// Gjenbrukbar oversiktsside for TDT4160-forelesningene. Oversikten gir et mentalt kart over stoffet, ikke en full gjennomgang:
+// 1. Ett kort avsnitt om hva forelesningen handler om.
+// 2. En kort introduksjon til hvert tema, i forelesningens rekkefølge, med én hovedfigur. Hvert tema har en lenke til den detaljerte gjennomgangen.
+// 3. Eventuelt en avsluttende figur som viser hvordan temaene henger sammen.
 // 4. Sammenleggbare seksjoner, lukket som standard: læringsmål, pensum, referansekort, eksamensoppgaver, øvinger og kunnskapstyper.
 // Stilene ligger i tdt4160.css under «Oversiktssider».
 
@@ -87,6 +87,16 @@ export function ForelesningOversikt({ base, intro, seksjoner, avslutning, laerin
           ))}
         </section>
       )}
+    </div>
+  );
+}
+
+// Kort tekst med én hovedfigur. På desktop står de ved siden av hverandre, og på mobil under hverandre.
+export function OvDuo({ tekst, figur }: { tekst: ReactNode; figur: ReactNode }) {
+  return (
+    <div className="t4160-ov-duo">
+      <div className="t4160-ov-duo-tekst">{tekst}</div>
+      <div className="t4160-ov-duo-figur">{figur}</div>
     </div>
   );
 }

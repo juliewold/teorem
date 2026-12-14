@@ -4,20 +4,15 @@ import { EksamenSteg } from "../shared/eksamen";
 import { Oppgavekort } from "../shared/oppgavekort";
 import { ReferansekortKnapp } from "../shared/referansekort";
 import { brikkeStil, ROLLE_FOR, type Rolle } from "../shared/farger";
-import { ForelesningOversikt, type OversiktSeksjon } from "../shared/oversikt";
+import { ForelesningOversikt, OvDuo, type OversiktSeksjon } from "../shared/oversikt";
 import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
 import { FL_BASE } from "../routes";
 import {
-  FigurAmdahlOversikt,
-  FigurBitOperasjonerOversikt,
-  FigurFelterOversikt,
   FigurIronLawOversikt,
   FigurKjernerOversikt,
-  FigurLwOversikt,
   FigurRegistreOversikt,
   FigurSammenhengF2,
   FigurTallOversikt,
-  FigurToKomplementOversikt,
 } from "./oversikt-figur";
 import {
   FigurAmdahl,
@@ -985,38 +980,27 @@ export function Tema22() {
   );
 }
 
-// Introduksjonen til hele forelesningen. Den forklarer begrepene før de brukes, og sier hvordan forelesningen bygger på forelesning 1.
+// Innledningen til hele forelesningen: ett kort avsnitt.
 const INTRO_F2 = (
-  <>
-    <p>Et program er en liste med instruksjoner. En <strong>instruksjon</strong> er én operasjon, for eksempel å legge sammen to tall. Denne forelesningen svarer på tre spørsmål: hvor lang tid et program bruker, hvordan vi kan gjøre det raskere, og hvordan instruksjonene og tallene ser ut for maskinen.</p>
-    <p><strong>Hvorfor er det viktig?</strong> Før du kan gjøre et program raskere, må du vite hva som tar tid. Alt maskinen lagrer og regner med, er binære tall, altså tall som bare består av 0 og 1.</p>
-    <p><strong>Hva bygger den på?</strong> Forelesning 1 viste at datamaskinen henter instruksjoner fra minnet og utfører dem. Nå ser vi på hva som bestemmer hvor raskt det skjer.</p>
-  </>
+  <p>Forelesningen handler om hva som gjør et program raskt, og hvordan instruksjoner og tall ser ut inne i maskinen.</p>
 );
 
-// En introduksjon til hvert tema, i forelesningens rekkefølge. Den detaljerte gjennomgangen kommer etter lenken.
+// En kort introduksjon til hvert tema, i forelesningens rekkefølge. Den detaljerte gjennomgangen kommer etter lenken.
 const OVERSIKT_SEKSJONER_F2: OversiktSeksjon[] = [
   {
     id: 1,
     label: "1.3",
     title: "Ytelse",
     children: (
-      <>
-        <p><strong>Ytelse</strong> er hvor raskt datamaskinen gjør en oppgave. Vi måler det på to måter:</p>
-        <ul>
-          <li><strong>Kjøretid</strong> er tiden ett program bruker fra start til slutt. Lavere er bedre.</li>
-          <li><strong>Gjennomstrømning</strong> er hvor mye arbeid som blir ferdig per tidsenhet, for eksempel antall programmer per time. Høyere er bedre.</li>
-        </ul>
-        <p>Gjennomstrømning kan øke uten at ett program blir raskere, for eksempel når flere programmer kjører samtidig. Derfor må vi velge mål etter oppgaven. For å sammenligne maskiner bruker vi en <strong>testprogramsamling</strong> (benchmark). Det er et sett programmer som kjøres likt på alle maskinene, og de bør ligne den vanlige bruken av maskinen.</p>
-        <p>Kjøretiden kan vi regne ut med <strong>The Iron Law</strong>:</p>
-        <FigurIronLawOversikt />
-        <ul>
-          <li><strong>I</strong> er antall instruksjoner i programmet. Det bestemmes av programmet og av kompilatoren, som oversetter det til instruksjoner.</li>
-          <li><strong>CPI</strong> er gjennomsnittlig antall klokkesykler per instruksjon. Det bestemmes av hvordan prosessoren er bygget. Det omvendte, 1/CPI, kalles IPC (instruksjoner per sykel).</li>
-          <li><strong>P</strong> er tiden for én klokkesyklus. Klokka styrer prosessoren, og hver klokkesyklus er ett tikk i klokka. Klokkefrekvensen f er antall sykler per sekund, og P = 1 / f. 2 GHz betyr 2 milliarder sykler per sekund, så P = 0,5 ns.</li>
-        </ul>
-        <p>Hvis CPI halveres og alt annet er likt, halveres kjøretiden: 1,5 s blir 0,75 s. Høyere klokkefrekvens er heller ikke gratis. Effektforbruket er proporsjonalt med ½ · C · V² · f, der C er kapasitans, V er spenningen og f er klokkefrekvensen. Det er en av grunnene til at dagens prosessorer har flere kjerner i stedet for høyere klokkefrekvens. Det tar vi i neste tema.</p>
-      </>
+      <OvDuo
+        tekst={
+          <>
+            <p><strong>Kjøretid</strong> er tiden et program bruker fra start til slutt. <strong>Gjennomstrømning</strong> er hvor mye arbeid som blir ferdig per tidsenhet.</p>
+            <p>Kjøretiden kan vi dele i tre med <strong>The Iron Law</strong>.</p>
+          </>
+        }
+        figur={<FigurIronLawOversikt />}
+      />
     ),
   },
   {
@@ -1024,18 +1008,15 @@ const OVERSIKT_SEKSJONER_F2: OversiktSeksjon[] = [
     label: "1.4",
     title: "Parallelle datamaskiner og Amdahls lov",
     children: (
-      <>
-        <p>En <strong>prosessorkjerne</strong> er en egen del av prosessoren som kan utføre et program. En prosessor med fire kjerner kan kjøre fire oppgaver samtidig. Å dele opp et program slik at delene kan kjøres samtidig, kalles <strong>parallellisering</strong>.</p>
-        <FigurKjernerOversikt />
-        <p>Flere kjerner kan gjøre programmer raskere, men ikke alt kan parallelliseres. Den delen som må kjøres i rekkefølge (den <strong>serielle</strong> delen), blir ikke raskere. Gevinsten av en forbedring er alltid begrenset av den delen du ikke forbedrer. <strong>Amdahls lov</strong> viser hvor mye hele programmet blir raskere når en del av det forbedres. <strong>Speedup</strong> er hvor mange ganger raskere programmet blir:</p>
-        <p className="t4160-ov-formel">Speedup = 1 / ((1 − f) + f / s)</p>
-        <ul>
-          <li><strong>f</strong> er andelen av kjøretiden som kan forbedres.</li>
-          <li><strong>s</strong> er hvor mange ganger den delen blir raskere, for eksempel antall kjerner.</li>
-        </ul>
-        <FigurAmdahlOversikt />
-        <p>Med fire kjerner blir ikke programmet fire ganger raskere. Her er f = 0,8 og s = 4, så speedupen er 1 / (0,2 + 0,8 / 4) = 2,5. Selv med uendelig mange kjerner er speedupen høyst 1 / (1 − f) = 5. Jo større den serielle delen er, desto mindre gir flere kjerner.</p>
-      </>
+      <OvDuo
+        tekst={
+          <>
+            <p>En <strong>prosessorkjerne</strong> er en egen del av prosessoren som kan utføre et program. <strong>Parallellisering</strong> betyr å dele et program slik at delene kjøres samtidig på flere kjerner.</p>
+            <p><strong>Amdahls lov</strong> viser at gevinsten er begrenset av den delen som ikke kan parallelliseres.</p>
+          </>
+        }
+        figur={<FigurKjernerOversikt />}
+      />
     ),
   },
   {
@@ -1043,23 +1024,15 @@ const OVERSIKT_SEKSJONER_F2: OversiktSeksjon[] = [
     label: "2.1",
     title: "Instruksjonssett og RISC-V",
     children: (
-      <>
-        <p>Alle instruksjonene en prosessor forstår, utgjør et <strong>instruksjonssett</strong>. <strong>RISC-V</strong> er et åpent instruksjonssett med enkle, like instruksjoner. Det er det vi bruker i faget.</p>
-        <p>Instruksjonene jobber mest med <strong>registre</strong>. Et register er en liten og rask lagringsplass inne i prosessoren. RISC-V har 32 registre på 32 bit, fra x0 til x31.</p>
-        <FigurRegistreOversikt />
-        <p>Formatet er <code>add rd, rs1, rs2</code>: én operasjon og tre registre. <strong>rd</strong> er registeret resultatet skrives til. <strong>rs1</strong> og <strong>rs2</strong> er registrene som leses.</p>
-        <p>Hver instruksjon er 32 bit. Hvert felt har en fast plass, så maskinen kan lese instruksjonen med én gang. <code>opcode</code> sier hvilken type operasjon det er. <code>funct3</code> og <code>funct7</code> velger den nøyaktige operasjonen.</p>
-        <FigurFelterOversikt />
-        <p>Registrene er få, så data som ikke trengs akkurat nå, ligger i <strong>minnet</strong>. Et <strong>ord</strong> er 32 bit, altså fire byte. <strong>lw</strong> (load word) henter et ord fra minnet til et register, og <strong>sw</strong> (store word) skriver et register til minnet. Adressen er innholdet i et register pluss en konstant. Adresser skrives ofte med 0x foran, som betyr heksadesimalt (se 2.2).</p>
-        <FigurLwOversikt />
-        <p>Designprinsippene for instruksjonssettet gir enkle og raske instruksjoner:</p>
-        <ul>
-          <li><strong>Regelmessighet forenkler:</strong> like instruksjoner har lik oppbygning, og det gjør dem enklere å bygge og bruke.</li>
-          <li><strong>Mindre er raskere:</strong> få registre er raskere å bruke enn mange, fordi det tar kortere tid å lese dem.</li>
-        </ul>
-        <p>Det tredje designprinsippet, gode løsninger krever gode kompromisser, står i forelesning 3.</p>
-        <p>Et høynivåspråk som C oversettes av en kompilator til <strong>assembly</strong>. Assembly er en tekstlig form for instruksjonene, der hver linje normalt er én instruksjon. Assembly oversettes videre til <strong>maskinkode</strong>, som er tallene maskinen faktisk leser.</p>
-      </>
+      <OvDuo
+        tekst={
+          <>
+            <p>En <strong>instruksjon</strong> er én operasjon prosessoren kan utføre. Alle instruksjonene den forstår, utgjør et <strong>instruksjonssett</strong>. <strong>RISC-V</strong> er et åpent instruksjonssett, og det bruker vi i faget.</p>
+            <p>Instruksjonene jobber med <strong>registre</strong>, som er små og raske lagringsplasser inne i prosessoren. <strong>lw</strong> henter et ord fra minnet til et register, og <strong>sw</strong> skriver et register tilbake til minnet.</p>
+          </>
+        }
+        figur={<FigurRegistreOversikt />}
+      />
     ),
   },
   {
@@ -1067,20 +1040,21 @@ const OVERSIKT_SEKSJONER_F2: OversiktSeksjon[] = [
     label: "2.2",
     title: "Heltall og logiske operasjoner",
     children: (
-      <>
-        <p>Datamaskinen lagrer alt som <strong>bit</strong>, og en bit er enten 0 eller 1. Grunntallet forteller hvor mange sifre systemet bruker. Et <strong>binært</strong> tall har grunntall 2, og hver plass er en potens av 2. Plassene telles fra høyre, og den første plassen er 2⁰ = 1. Et <strong>heksadesimalt</strong> tall har grunntall 16. Det bruker sifrene 0–9 og A–F, og fire bit er ett heksadesimalt siffer.</p>
-        <FigurTallOversikt />
-        <p>Negative tall skrives i <strong>to's komplement</strong>. Den første biten til venstre er <strong>fortegnsbiten</strong>, og den har negativ verdi. For å finne −5 med 8 bit skriver vi 5 som 0000 0101, snur alle bitene til 1111 1010, og legger til 1. Da får vi 1111 1011.</p>
-        <FigurToKomplementOversikt />
-        <p><strong>Fortegnsutvidelse</strong> betyr at fortegnsbiten kopieres til venstre når vi går til flere bit. Verdien endres ikke. <strong>Overflyt</strong> oppstår når resultatet ikke får plass i antall bit vi har. Med 8 bit kan vi vise −128 til 127, så 100 + 50 gir et feil svar.</p>
-        <p>Logiske operasjoner virker bit for bit. <strong>AND</strong> gir 1 bare der begge bitene er 1. Vi bruker det til å velge ut bit med en <strong>maske</strong>, som er et tallmønster for hvilke bit vi vil beholde. <strong>OR</strong> gir 1 der minst én av bitene er 1, og vi bruker det til å sette bit til 1. <strong>Skift</strong> flytter bitene, og ett skift til venstre gir det dobbelte av tallet. Ved skift til høyre må vi velge hva som kommer inn til venstre. Logisk skift setter 0, mens aritmetisk skift kopierer fortegnsbiten, slik at negative tall forblir negative.</p>
-        <FigurBitOperasjonerOversikt />
-      </>
+      <OvDuo
+        tekst={
+          <>
+            <p>Alt i maskinen er <strong>bit</strong>, altså 0 eller 1. Tall skrives <strong>binært</strong> eller <strong>heksadesimalt</strong>, der fire bit blir ett siffer.</p>
+            <p>Negative tall skrives i <strong>to's komplement</strong>, og <strong>fortegnsutvidelse</strong> betyr å kopiere fortegnsbiten til flere bit. <strong>Overflyt</strong> oppstår når et resultat ikke får plass i antall bit.</p>
+            <p><strong>AND</strong> og <strong>OR</strong> virker bit for bit, og <strong>skift</strong> flytter bitene.</p>
+          </>
+        }
+        figur={<FigurTallOversikt />}
+      />
     ),
   },
 ];
 
-// Oversikten for forelesningen: introduksjon, en pedagogisk introduksjon til hvert tema, en avsluttende figur,
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema, et kart,
 // og sammenleggbare seksjoner for læringsmål, pensum, referansekort, eksamensoppgaver, øvinger og kunnskapstyper.
 export function OversiktF2() {
   return (
