@@ -7,8 +7,6 @@ import { EKS_D25, amat } from "./lec10-logikk";
 import { ProvSelv } from "../shared/provselv";
 
 // Forelesning 10: minneteknologier og hurtigbuffer (T6.1 og T6.2). T6.3 (TLB og virtuelt minne) hører til forelesning 11.
-// Simuleringene, figurene og eksamenskortene bruker den samme modellen i lec10-logikk.ts. Tallene er testet i
-// tests/tdt4160-forelesning-10.test.mjs.
 
 function Mal({ children }: { children: ReactNode }) {
   return <div className="t4160-mal-rad t4160-f10-mal">{children}</div>;
@@ -20,12 +18,12 @@ function Maal({ children }: { children: ReactNode }) {
 }
 
 const TRINN = [
-  "Se hva som skjer på hver minneaksess: treff, bom, og hva bommen fører med seg",
+  "Se hva som skjer på hver minneaksess: treff og bom",
   "Del adressen i tag, indeks og offset, og finn linja i cachen",
-  "Følg en sekvens av adresser gjennom direktetilordnet, settassosiativ og fullt assosiativ cache",
+  "Følg adresser gjennom direktetilordnet og assosiativ cache",
   "Se hvordan LRU og skriveprinsipper endrer utfallet",
-  "Regn ut gjennomsnittlig aksesstid, CPI og utførelsestid for flere nivåer",
-  "Se hvorfor lokalitet og blokkering gjør koden raskere",
+  "Regn ut gjennomsnittlig aksesstid og CPI",
+  "Se hvorfor lokalitet gjør koden raskere",
 ];
 
 // ---- Tema 10.1: Minneteknologier ----
@@ -34,59 +32,46 @@ export function Tema101() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">
-        Minnet må være raskt, stort og billig, men ingen teknologi er alle tre. SRAM er raskest og dyrest. DRAM er tettere og billigere.
-        Flash og disk beholder data uten strøm, men er langsommere.
+        Vi vil ha minne som er raskt, stort og billig. Ingen teknologi har alle tre, så datamaskiner bruker flere typer.
       </p>
 
       <Maal>
-        <strong>T6.2 · Må kunne selv:</strong> volatilt og ikke-volatilt minne, statisk og dynamisk minne, og omtrentlig aksesstid og kostnad for
-        SRAM, DRAM, flash og magnetisk disk. Du må også kunne forklare hvordan SRAM og DRAM er bygget.
+        <strong>T6.2 · Må kunne selv:</strong> SRAM og DRAM: hva de er, og omtrent aksesstid og kostnad. Volatilt og ikke-volatilt minne.
       </Maal>
 
       <h3>Hvorfor trenger vi hurtigbuffer?</h3>
-      <p>
-        En DRAM-aksess tar 50–70 ns. Med én klokkesyklus per ns betyr det 50–70 sykler for én minneaksess. Hvis prosessoren måtte vente
-        på hver aksess, ville den bruke mesteparten av tiden på å vente. Forelesningen kaller dette «The Memory Wall»: prosessoren blir
-        raskere, mens minnet ikke henger med.
-      </p>
-      <p>
-        Løsningen er en liten og rask SRAM mellom prosessoren og minnet. Den utnytter lokaliteten fra forelesning 9, så de fleste aksessene
-        treffer den raske delen. Hvordan den fungerer, viser tema 10.2 til 10.4. Hvordan treffene påvirker CPI, kommer i tema 10.6.
-      </p>
-
-      <h3>Sammenligningen</h3>
+      <p>Ett oppslag i DRAM tar 50–70 ns. Med én klokkesyklus per ns er det 50–70 sykler.</p>
+      <p>Hvis prosessoren venter på hvert oppslag, bruker den mesteparten av tiden på å vente.</p>
+      <p>Løsningen er et lite, raskt minne nær prosessoren: <strong>hurtigbufferen</strong> (cache).</p>
       <FigurTeknologi />
-      <p className="t4160-merk">Læreboken, tabell over minneteknologiene. Tallene er typiske verdier for 2020, og de endrer seg over tid.</p>
+      <p className="t4160-merk">Typiske verdier fra læreboken. Tallene endrer seg over tid.</p>
 
-      <h3>SRAM: verdien står så lenge det er strøm</h3>
-      <p>
-        En SRAM-celle er en latch. Den holder verdien så lenge det er strøm, og den trenger ingen refresh. Hver bit bruker 4 til 6 transistorer, så cellen tar mer plass
-        og koster mer per bit. Adressen velger en rad med dekoderen, og raden leser eller skriver.
-      </p>
-      <p>
-        Figur A.9.3 i læreboken bygger en 4×2 SRAM av slike celler. Dekoderen velger én rad med en ordlinje. Cellene i raden har D-latcher med
-        Enable, og utgangen er en tristate-buffer. Tristate-utgangen slipper bare verdien ut når cellen er valgt, så flere celler kan dele
-        samme bit-linje.
-      </p>
+      <h3>SRAM: én bit i en latch</h3>
+      <p>En SRAM-celle er en latch. Den holder verdien så lenge det er strøm, og den trenger ingen refresh.</p>
       <FigurSramCelle />
-      <p className="t4160-merk">Én bit i forenklet form. Læreboken, figur A.9.3, bruker D-latcher med Enable og tristate-utgang.</p>
+      <p className="t4160-merk">Én bit i forenklet form.</p>
       <SimSram />
+      <p>Hver bit bruker 4 til 6 transistorer. SRAM er derfor raskt, men dyrt og plasskrevende.</p>
+      <details className="t4160-utvid">
+        <summary>Fordypning: SRAM i læreboken (figur A.9.3)</summary>
+        <div className="t4160-utvid-innhold">
+          <p>Dekoderen velger én rad med en ordlinje. Cellene i raden har D-latcher med Enable, og utgangen er en tristate-buffer. Tristate-utgangen slipper bare verdien ut når cellen er valgt, så flere celler kan dele bit-linjen.</p>
+        </div>
+      </details>
 
-      <h3>DRAM: ladningen lekker, og må oppfriskes</h3>
-      <p>
-        En DRAM-celle har én transistor og én kondensator. Kondensatoren lagrer verdien som ladning. Ladningen lekker ut, så cellen må
-        oppfriskes. Lesing tømmer kondensatoren, så verdien skrives tilbake etter lesing. Refresh oppfrisker en hel rad samtidig.
-      </p>
+      <h3>DRAM: ladning i en kondensator</h3>
+      <p>En DRAM-celle har én transistor og én kondensator. Kondensatoren lagrer verdien som ladning.</p>
+      <p>Ladningen lekker ut, så cellen må oppfriskes (refresh).</p>
+      <p>Lesing tømmer kondensatoren, så verdien skrives tilbake.</p>
       <SimDram />
-      <p>
-        Figur A.9.6 i læreboken viser hvordan en 4M×1-brikke bygges. Adressen deles i rad og kolonne, og den sendes i to steg. RAS sender radadressen til
-        radvelgeren, som velger én av 2048 rader. Alle bitene i raden havner i kolonne-latcher. Så sender CAS kolonneadressen til multiplekseren, som velger riktig
-        bit. Når raden er åpen, kan neste bit hentes raskt ved å sende en ny kolonneadresse.
-      </p>
       <FigurDramBrikke />
-      <p>
-        Med tallene i tabellen over har DRAM aksesstid på 50–70 ns, mot 0,5–2,5 ns for SRAM. Til gjengjeld er DRAM mye tettere per bit, og derfor billigere.
-      </p>
+      <p>Resultatet: DRAM er tett og billig, men tar 50–70 ns, mot 0,5–2,5 ns for SRAM.</p>
+      <details className="t4160-utvid">
+        <summary>Fordypning: adressen deles i rad og kolonne (figur A.9.6)</summary>
+        <div className="t4160-utvid-innhold">
+          <p>RAS sender radadressen, og alle bitene i raden havner i kolonne-latcher. Så sender CAS kolonneadressen, og multiplekseren velger riktig bit. Når raden er åpen, kan neste bit hentes raskt.</p>
+        </div>
+      </details>
 
       <h3>Eksamensoppgaver</h3>
       <EksamenOrd21Hierarki />
@@ -94,7 +79,7 @@ export function Tema101() {
       <Pruv>
         <ProvSelv
           sporsmal={<p>Hvilken minneteknologi ville du brukt til hurtigbufferen i en prosessor, og hvorfor ikke en av de andre?</p>}
-          svar={<p>SRAM. Hurtigbufferen må svare på få nanosekunder, og da er det viktigere med lav latens enn lav kostnad. DRAM er for treg, og flash og disk er langt tregere.</p>}
+          svar={<p>SRAM. Hurtigbufferen må svare på få nanosekunder, og da er lav latens viktigere enn lav kostnad.</p>}
         />
       </Pruv>
     </div>
@@ -107,44 +92,38 @@ export function Tema102() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">
-        Hurtigbufferen ligger mellom prosessoren og minnet. Når prosessoren ber om en adresse, sjekker cachen om blokka allerede er der.
-        Adressen forteller hvor i cachen blokka skal ligge, og hvordan den skal gjenkjennes.
+        Cachen flytter data i blokker. Når prosessoren ber om en adresse, må cachen finne ut om blokka allerede er der.
       </p>
 
       <Maal>
         <strong>T6.1 · Må kunne selv:</strong> treff og bom, og hvordan en adresse deles i tag, indeks og offset. Du må også kunne regne ut antall bit i hver del.
       </Maal>
 
-      <h3>Begrepene</h3>
-      <p>
-        Et <strong>ord</strong> er den bredden prosessoren arbeider med. Her er det 4 byte. En <strong>blokk</strong> er gruppen med bytes som flyttes
-        mellom minnet og hurtigbufferen som én enhet. En <strong>linje</strong> er plassen i hurtigbufferen som holder én blokk, og den har også tag, gyldig-bit og dirty-bit.
-        Et <strong>sett</strong> er en gruppe linjer som indeksen velger mellom. Hver linje i et sett kalles en <strong>vei</strong> («way»).
-        I en direktetilordnet cache er det én vei per sett. I en 4-veis cache har hvert sett fire veier, og en blokk kan ligge i en av dem.
-      </p>
+      <h3>Begrepene, ett om gangen</h3>
+      <p>En <strong>blokk</strong> er bytes som flyttes mellom minnet og cachen som én enhet.</p>
+      <p>En <strong>linje</strong> er plassen i cachen som holder én blokk. Den har også tag, gyldig-bit og dirty-bit.</p>
+      <p>Et <strong>sett</strong> er en gruppe linjer. Indeksen velger hvilket sett. Hver linje i settet kalles en <strong>vei</strong>.</p>
       <FigurBegreper />
 
       <h3>Adressen deles i tre</h3>
+      <p>Eksempel: formatet fra D25. Adressen er 32 bit, cachen er 256 KiB, blokkene er 128 byte, og det er 2 veier.</p>
       <FigurAdresse f={EKS_D25} />
-
-      <h3>Tre deler av adressen</h3>
       <ol className="t4160-f10-steg-liste">
-        <li><strong>Offset</strong> velger byten inni blokka. En blokk på 64 byte gir 6 bit offset, fordi 2⁶ = 64.</li>
-        <li><strong>Indeks</strong> velger hvilket sett cachen skal sjekke. Antall sett = kapasitet / (blokkstørrelse · veier), og indeks-bit = log₂(antall sett).</li>
-        <li><strong>Tag</strong> er resten av adressen. Den skiller blokker som deler samme sett. Tag-bit = adressebredde − indeks-bit − offset-bit.</li>
+        <li><strong>Offset</strong>: 128 byte = 2⁷, så offset er <strong>7 bit</strong>.</li>
+        <li><strong>Indeks</strong>: 256 KiB / (128 · 2) = 1 024 = 2¹⁰, så indeks er <strong>10 bit</strong>.</li>
+        <li><strong>Tag</strong>: resten av adressen. 32 − 10 − 7 = <strong>15 bit</strong>.</li>
       </ol>
 
       <h3>Treff og bom</h3>
       <p>
-        <strong>Treff</strong>: blokka er i cachen, og taggen stemmer. <strong>Bom</strong>: blokka er ikke der, og må hentes fra et lavere nivå.
-        Nye blokker legges inn etter en bom. Blokka må være gyldig for å være et treff. Derfor har hver linje en gyldig-bit.
+        <strong>Treff</strong>: blokka er i cachen, og taggen stemmer. <strong>Bom</strong>: blokka mangler, og må hentes fra et lavere nivå.
       </p>
-      <p>Slik avgjør cachen treff eller bom, i tre steg:</p>
       <ol className="t4160-f10-steg-liste">
-        <li><strong>Indeks</strong> gir settet.</li>
-        <li><strong>Tag</strong> fra adressen sammenlignes med taggen i hver vei i settet.</li>
-        <li>Hvis en vei har <strong>gyldig-bit = 1</strong> og samme tag, er det treff, og offset velger byten. Ellers er det bom.</li>
+        <li><strong>Indeks</strong> velger settet.</li>
+        <li><strong>Tag</strong> sammenlignes med taggen i hver vei i settet.</li>
+        <li>Gyldig-bit = 1 og samme tag gir treff. Offset velger byten. Ellers er det bom.</li>
       </ol>
+      <p>Etter en bom legges den nye blokka inn, og gyldig-bit settes til 1.</p>
 
       <h3>Prøv selv</h3>
       <SimAdresse />
@@ -165,13 +144,20 @@ export function Tema103() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">
-        I en direktetilordnet cache har hver adresse bare én plass den kan ligge på. Det gjør den enkel og rask, men to adresser som deler indeks
-        kan kaste hverandre ut hele tiden.
+        I en direktetilordnet cache har hver blokk bare ett sted å ligge. Enkelt og raskt, men to blokker med samme indeks kaster hverandre ut.
       </p>
 
       <Maal>
         <strong>T6.1 · Må kunne selv:</strong> gå gjennom en sekvens av adresser og si hvilke som blir treff og bom, med tag og indeks.
       </Maal>
+
+      <h3>Et eksempel</h3>
+      <p>Cachen har 4 sett, og hver blokk er 1 byte. Indeks = adresse mod 4.</p>
+      <ol className="t4160-f10-steg-liste">
+        <li>Adresse 0: indeks 0. Settet er tomt, så det er <strong>bom</strong>. Blokk 0 legges inn.</li>
+        <li>Adresse 4: indeks 0. Samme sett, men tag 1 mot 0. <strong>Bom</strong>. Blokk 0 kastes ut.</li>
+        <li>Adresse 0: indeks 0. Nå ligger blokk 4 der. <strong>Bom</strong> igjen.</li>
+      </ol>
 
       <h3>Prøv selv</h3>
       <SimDirekte />
@@ -196,29 +182,33 @@ export function Tema104() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">
-        Hvis flere blokker deler et sett, kan de ligge samtidig i ulike veier. Da må cachen velge hvilken vei som skal kastes ut.
-        LRU kaster den blokka som er brukt lengst siden. Tilfeldig utkastelse velger en vei ved tilfeldighet.
+        Med flere veier i et sett kan blokker ligge samtidig. Når settet er fullt, må cachen velge hvem som kastes ut.
       </p>
 
       <Maal>
-        <strong>T6.1 · Må kunne selv:</strong> settassosiativ og fullt assosiativ cache, LRU, og klassifisering av bommer som kompulsoriske,
-        kapasitets- eller konfliktbommer.
+        <strong>T6.1 · Må kunne selv:</strong> settassosiativ og fullt assosiativ cache, LRU, og klassifisering av bommer som kompulsoriske, kapasitets- eller konfliktbommer.
       </Maal>
 
+      <h3>Flere veier i et sett</h3>
       <FigurAssosiativ />
-
-      <h3>Prøv selv: assosiativ sammenligning</h3>
       <SimAssosiativ />
 
-      <h3>Prøv selv: LRU</h3>
+      <h3>LRU: kast den som er brukt lengst siden</h3>
+      <p>Eksempel med 2 veier i ett sett. Adressene kommer i rekkefølgen A, B, A, C.</p>
+      <ol className="t4160-f10-steg-liste">
+        <li>A: bom. A legges i vei 1.</li>
+        <li>B: bom. B legges i vei 2.</li>
+        <li>A: <strong>treff</strong>. A er nå den nyeste, så B er den som er brukt lengst siden.</li>
+        <li>C: bom. Settet er fullt, og <strong>B kastes ut</strong>.</li>
+      </ol>
       <SimLRU />
 
-      <h3>Klassifisering av bommer</h3>
-      <p>
-        <strong>Kompulsorisk</strong> er første gang en blokk hentes. <strong>Kapasitetsbom</strong> skjer fordi cachen er for liten, også om den
-        var fullt assosiativ. <strong>Konfliktbom</strong> skjer bare fordi flere blokker deler et sett. En fullt assosiativ cache av samme størrelse
-        ville truffet.
-      </p>
+      <h3>Tre typer bom</h3>
+      <ul>
+        <li><strong>Kompulsorisk</strong>: første gang blokka hentes.</li>
+        <li><strong>Kapasitetsbom</strong>: cachen er for liten til alle blokkene.</li>
+        <li><strong>Konfliktbom</strong>: flere blokker deler et sett. En fullt assosiativ cache av samme størrelse ville truffet.</li>
+      </ul>
       <SimMisses />
 
       <h3>Eksamensoppgaver</h3>
@@ -240,29 +230,35 @@ export function Tema105() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">
-        Lesing fra cachen er enkelt. Skriving må også holde cachen og minnet i samsvar. Write-through skriver til begge med en gang.
-        Write-back skriver bare når blokka kastes ut, og bruker en dirty-bit for å huske at den er endret.
+        Ved skriving må cachen og minnet være enige. Det finnes to måter å gjøre det på.
       </p>
 
       <Maal>
         <strong>T6.1 · Må kunne selv:</strong> write-through og write-back, dirty-bit, og write-allocate og no-write-allocate.
       </Maal>
 
+      <h3>Eksempel: prosessoren skriver 7</h3>
+      <p>Cachen har blokka med verdien 5. Prosessoren skriver 7 til den samme adressen.</p>
+      <ul>
+        <li><strong>Write-through</strong>: 7 skrives både i cachen og i minnet, med én gang. Minnet er alltid riktig.</li>
+        <li><strong>Write-back</strong>: 7 skrives bare i cachen, og blokka merkes med en <strong>dirty-bit</strong>. Minnet får 7 først når blokka kastes ut.</li>
+      </ul>
       <FigurSkriving politikk="gjennom" />
       <FigurSkriving politikk="tilbake" />
       <p>
-        Hva skjer ved en skrivebom? <strong>Write-allocate</strong> henter blokka inn i cachen først, og skriver så til den. <strong>No-write-allocate</strong>
-        skriver rett til minnet, og legger ikke blokka i cachen.
+        Dirty-bit trengs bare ved write-back: cachen må huske hvilke blokker som må skrives tilbake før de kastes ut.
+      </p>
+
+      <h3>Skrivebom</h3>
+      <p>
+        <strong>Write-allocate</strong>: blokka hentes inn i cachen først, og så skrives den. <strong>No-write-allocate</strong>: skrivingen går rett til minnet.
       </p>
 
       <h3>Prøv selv</h3>
       <SimSkriving />
 
       <h3>Integrasjon i samlebåndet</h3>
-      <p>
-        Instruksjoner hentes fra instruksjonshurtigbufferen i IF-steget. Data leses og skrives i datahurtigbufferen i MEM-steget.
-        Derfor kan en bom i IF eller MEM stoppe samlebåndet.
-      </p>
+      <p>Instruksjoner hentes fra instruksjonscachen i IF-steget. Data leses og skrives i datacachen i MEM-steget. En bom i ett av disse stegene kan stoppe samlebåndet.</p>
       <FigurIntegrasjon />
 
       <Pruv>
@@ -284,8 +280,7 @@ export function Tema106() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">
-        Gjennomsnittlig aksesstid, AMAT, sier hvor lang tid en minneaksess tar i snitt. Hvert nivå bidrar med sin latens, men bare for den andelen
-        av forespørslene som kommer så langt. Derfor er bomraten i nivå 2 en lokal rate.
+        Gjennomsnittlig aksesstid, AMAT, er hvor lang tid en minneaksess tar i snitt. Hvert nivå har sin latens.
       </p>
 
       <Maal>
@@ -293,13 +288,13 @@ export function Tema106() {
       </Maal>
 
       <h3>Et lite eksempel først</h3>
-      <p>
-        Hurtigbufferen treffer 90 % av gangene, og et treff tar 1 sykel. Ved bom må cachen først sjekkes (1 sykel), og så hentes fra minnet
-        (10 sykler). Da er AMAT = 0,9 · 1 + 0,1 · (1 + 10) = 0,9 + 1,1 = <strong>2 sykler</strong>.
-      </p>
-      <p>
-        Bommen betaler både oppslaget i hurtigbufferen og straffen fra minnet. Derfor står 1 + 10 i bomleddet.
-      </p>
+      <p>Cachen treffer 90 % av gangene. Et treff tar 1 sykel. Et bom sjekker cachen (1 sykel) og henter så fra minnet (10 sykler).</p>
+      <ul className="t4160-f10-liste">
+        <li>Treff: 0,9 · 1 = 0,9</li>
+        <li>Bom: 0,1 · (1 + 10) = 0,1 · 11 = 1,1</li>
+        <li>AMAT = 0,9 + 1,1 = <strong>2 sykler</strong></li>
+      </ul>
+      <p>Bommen betaler både oppslaget i cachen og straffen fra minnet. Derfor står 1 + 10 i bomleddet.</p>
 
       <FigurAmatBidrag trinn={AMAT_D25.trinn} total={AMAT_D25.total} />
 
@@ -331,13 +326,19 @@ export function Tema107() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">
-        Programmer bruker minnet på forutsigbare måter. Tidsmessig lokalitet betyr at det som nylig ble brukt, snart brukes igjen. Romlig lokalitet
-        betyr at nabo-adressene brukes sammen. Rekkefølgen i koden avgjør hvor godt begge utnyttes.
+        Programmer bruker minnet på forutsigbare måter. Det gjør at cachen ofte treffer, hvis koden bruker minnet riktig.
       </p>
 
       <Maal>
         <strong>T6.1 · Må kunne selv:</strong> romlig og tidsmessig lokalitet, og hvordan rekkefølgen i en løkke påvirker bommene.
       </Maal>
+
+      <h3>To typer lokalitet</h3>
+      <ul>
+        <li><strong>Tidsmessig</strong>: det du brukte nylig, brukes snart igjen.</li>
+        <li><strong>Romlig</strong>: nabo-adressene brukes sammen.</li>
+      </ul>
+      <p>En matrise lagres radvis, så a[0][0], a[0][1], a[0][2] ligger etter hverandre i minnet. Går du radvis, bruker du hver blokk helt før neste hentes.</p>
 
       <h3>Prøv selv</h3>
       <SimLokalitet />
@@ -367,33 +368,36 @@ export function OversiktF10() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">
-        Denne forelesningen handler om hurtigbufferen: hvordan den er bygget, hvordan adressene deles, og hvordan den påvirker ytelsen.
-        Minnehierarkiet er introdusert i forelesning 9, og vi går rett på hurtigbufferen her.
+        Hurtigbufferen er et lite, raskt minne mellom prosessoren og hovedminnet. Denne forelesningen viser hvordan den fungerer, og hva den betyr for ytelsen.
       </p>
 
-      <h3>Slik bruker du forelesningen</h3>
+      <h3>Slik går vi gjennom stoffet</h3>
       <ol className="t4160-kjede-vertikal">
         {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
       </ol>
 
       <h3>Læringsmål og eksamen</h3>
       <ul className="t4160-f10-liste">
-        <li><strong>T6.2</strong> Minneteknologier og egenskapene deres: tema 10.1. Eksamen: 21D oppgave 2 og 3, som gjelder prioriteringer i minnehierarkiet og rekkefølgen etter aksesstid. Ingen oppgave i kildene tester SRAM- eller DRAM-konstruksjonen direkte.</li>
-        <li><strong>T6.1</strong> Hurtigbufferens struktur, adresseinndeling, treff og bom: tema 10.2 og 10.3. Eksamen: 22D oppgave 8, K25 oppgave 4.2–4.4, K26 oppgave 6.3–6.4, og D24 oppgave 5.2.</li>
-        <li><strong>T6.1</strong> Settassosiativ, LRU, tilfeldig utkastelse og klassifisering av bommer: tema 10.4. Eksamen: 23D oppgave 6, og K24 oppgave 4.3 om replacement policy.</li>
-        <li><strong>T6.1</strong> Write-through, write-back, dirty-bit og write-allocate: tema 10.5. Dekkes også i 22K oppgave 4.</li>
-        <li><strong>T6.1</strong> Aksesstid med ett og flere nivåer, CPI og utførelsestid: tema 10.6. Eksamen: K26 oppgave 6, D25 oppgave 7, D24 oppgave 5.3–5.4, K24 oppgave 4.1–4.2, og 21D oppgave 6.</li>
+        <li><strong>T6.2</strong> Minneteknologier: tema 10.1. Eksamen: 21D oppgave 2 og 3.</li>
+        <li><strong>T6.1</strong> Adresser, treff og bom: tema 10.2 og 10.3. Eksamen: 22D oppgave 8, K25 oppgave 4.2–4.4, K26 oppgave 6.3–6.4, og D24 oppgave 5.2.</li>
+        <li><strong>T6.1</strong> Settassosiativ, LRU og bommer: tema 10.4. Eksamen: 23D oppgave 6, og K24 oppgave 4.3.</li>
+        <li><strong>T6.1</strong> Write-through, write-back og write-allocate: tema 10.5. Eksamen: 22K oppgave 4.</li>
+        <li><strong>T6.1</strong> AMAT, CPI og utførelsestid: tema 10.6. Eksamen: K26 oppgave 6, D25 oppgave 7, D24 oppgave 5.3–5.4, K24 oppgave 4.1–4.2, og 21D oppgave 6.</li>
         <li><strong>T6.1</strong> Lokalitet og blokkering: tema 10.7. Eksamen: K25 oppgave 4.1, og 22K oppgave 4.</li>
-        <li><strong>T6.3</strong> TLB og virtuelt minne hører til forelesning 11. Hurtigbufferen brukes der bare for oversettelse.</li>
+        <li><strong>T6.3</strong> TLB og virtuelt minne hører til forelesning 11.</li>
       </ul>
 
-      <h3>Forenklinger i modellen</h3>
-      <ul className="t4160-f10-liste">
-        <li>Adressene er byte-adresserbare, og blokkene er på 2 til 128 byte.</li>
-        <li>Alle simuleringer starter med en tom cache.</li>
-        <li>Tallene i aksesstid er typiske verdier, ikke målinger fra en bestemt prosessor.</li>
-        <li>Overhead er tag, gyldig-bit og dirty-bit per linje. LRU-bits regnes med bare der oppgaven krever dem.</li>
-      </ul>
+      <details className="t4160-utvid">
+        <summary>Forenklinger i modellen</summary>
+        <div className="t4160-utvid-innhold">
+          <ul className="t4160-f10-liste">
+            <li>Adressene er byte-adresserbare, og blokkene er på 2 til 128 byte.</li>
+            <li>Alle simuleringer starter med en tom cache.</li>
+            <li>Tallene i aksesstid er typiske verdier, ikke målinger fra en bestemt prosessor.</li>
+            <li>Overhead er tag, gyldig-bit og dirty-bit per linje. LRU-bits regnes med bare der oppgaven krever dem.</li>
+          </ul>
+        </div>
+      </details>
 
       <p className="t4160-merk">
         Læreboken: kapittel 5.1 til 5.4, med figurene 5.10 og 5.18, og tabell 5.2 for teknologiene. For SRAM og DRAM: figurene A.9.3, A.9.5 og A.9.6 i appendiks A.9.
@@ -401,4 +405,3 @@ export function OversiktF10() {
     </div>
   );
 }
-
