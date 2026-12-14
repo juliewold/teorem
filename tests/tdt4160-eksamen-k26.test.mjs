@@ -11,7 +11,7 @@ import { test } from "node:test";
 import ts from "typescript";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const kildeMappe = join(root, "src/data/tdt4160-forelesninger/eksamen-k26");
+const kildeMappe = join(root, "src/data/tdt4160-forelesninger/eksamen/k26");
 const tmp = mkdtempSync(join(tmpdir(), "t4160-k26-"));
 
 // Kompilerer en TypeScript-fil uten avhengigheter til React, og importerer den.
@@ -154,8 +154,8 @@ test("K26: oppgaveteksten gjengis med originale formuleringer", () => {
 
 test("K26: vis-og-skjul-løsning finnes via Oppgavekort, og siden er koblet til routingen", () => {
   const side = readFileSync(join(root, "src/data/tdt4160-forelesninger/forside-oppstart.tsx"), "utf8");
-  assert.ok(side.includes("EKSAMEN_K26_KEY"));
-  assert.ok(side.includes("EksamenK26Side"));
+  assert.ok(side.includes("eksamenSettFraKey"), "forsiden skal finne settet fra adressen");
+  assert.ok(side.includes("EksamenSettSide"), "forsiden skal vise eksamenssiden");
   const kort = readFileSync(join(root, "src/data/tdt4160-forelesninger/shared/oppgavekort.tsx"), "utf8");
   assert.ok(kort.includes("<details"), "Oppgavekort skal være sammenleggbart");
 });
