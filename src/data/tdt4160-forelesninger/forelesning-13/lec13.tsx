@@ -1,3 +1,10 @@
+import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
+import { KunnskapsTag } from "../shared/innhold";
+import { FigurAmatBidrag } from "../forelesning-10/lec10-visuelt";
+import { amat } from "../forelesning-10/lec10-logikk";
+import { FigurVirtuellFysisk } from "../forelesning-11/lec11-visuelt";
+import { FigurAvhengigheter } from "../forelesning-09/lec9-visuelt";
+import { REN_EKSEMPEL } from "../forelesning-09/lec9-logikk";
 import { type ReactNode } from "react";
 import { FL_BASE } from "../routes";
 import { ProvSelv } from "../shared/provselv";
@@ -529,16 +536,7 @@ export function Tema137() {
 
 // ---- Oversikt ----
 
-const TRINN = [
-  "Ta tema 13.1 om hurtigbufferen, og regn AMAT selv (G1)",
-  "Se hvordan virtuelt minne og TLB oversetter adresser i tema 13.2 (G2)",
-  "Gå gjennom ALU-en og multiplikasjonen i tema 13.3 (G3)",
-  "Sammenlign prosessortypene i tema 13.4 med kjøretidsformelen (G4)",
-  "Sjekk kontrollsignalene for add og sw i tema 13.5 (G5)",
-  "Følg farene og stansene på samlebåndet i tema 13.6 (G6)",
-  "Avslutt med avhengigheter, renaming og ROB i tema 13.7 (G7)",
-];
-
+// Må kunne uten referansekortet, per tema. Referansekortet har ikke disse, og de må læres utenat.
 const MA_KUNNE_UTEN_KORT = [
   "G1: AMAT = treffrate · treffsyklus + bomrate · bomkostnad, og adressedelingen i offset, indeks og tag.",
   "G2: sideoffset og virtuelt sidenummer, hva TLB-en gjør, og at en sidefeil er et unntak.",
@@ -549,47 +547,177 @@ const MA_KUNNE_UTEN_KORT = [
   "G7: RAW, WAR og WAW, og at renaming fjerner WAR og WAW. ROB gir presise unntak.",
 ];
 
+// Forenklinger og avgrensninger for repetisjonen.
+const FORENKLINGER = [
+  "Ytelse, RISC-V-instruksjoner, binære tall, kombinatorikk og flyttall er ikke med her. De står i sine egne forelesninger.",
+  "Addertre er med som utvidelse i tema 13.3, fordi lysarkene 24–25 og T3.3 nevner det. Carry-save-detaljene står i læreboken, utenfor T3.3.",
+  "Ingen av eksamensoppgavene fra 2021 til 2026 som er gått gjennom, handler om unntak. Tema 13.6 viser SEPC og SCAUSE, men har ingen oppgave.",
+  "Referansekortet har ikke SEPC og SCAUSE, så de må læres utenat.",
+  "Eksamenskortene er de samme komponentene som i forelesningene der stoffet læres. Samme oppgave har derfor samme løsning og samme kilde.",
+];
+
+// Eksempel for AMAT i repetisjonen. Samme nivåer som i forelesning 10, slik at tallene kan sammenlignes.
+const NIVAER_F13 = [
+  { navn: "L1", latens: 1, bomrate: 0.05 },
+  { navn: "L2", latens: 10, bomrate: 0.2 },
+];
+const AMAT_F13 = amat(NIVAER_F13, 100);
+
+// Oversikten for repetisjonen: en kort innledning, en kort gjennomgang av hvert av de sju temaene og sammenleggbare seksjoner.
 export function OversiktF13() {
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Denne forelesningen er repetisjon før eksamen. Den går gjennom det viktigste fra F1 til F12 i sju temaer, og lenker til der stoffet læres.
-        Den dekker ikke alt, og den er ikke en fullstendig gjennomgang av pensum.
-      </p>
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål</h3>
-      <p>
-        Læringsutbyttedokumentet for 2026 har ingen egne mål for F13. Temaene følger ønskene for repetisjon, G1 til G7, i samme rekkefølge
-        som i ønskelisten.
-      </p>
-
-      <h3>Må kunne uten referansekortet</h3>
-      <p>
-        Referansekortet har instruksjonsformatene, registernavnene og bitposisjonene. Det har ikke AMAT, kontrollordet, SEPC, SCAUSE eller
-        fareregler, så dette må du kunne selv:
-      </p>
-      <ul className="t4160-f13-liste">
-        {MA_KUNNE_UTEN_KORT.map(t => <li key={t}>{t}</li>)}
-      </ul>
-
-      <h3>Forenklinger og avgrensninger</h3>
-      <ul className="t4160-f13-liste">
-        <li>Ytelse, RISC-V-instruksjoner, binære tall, kombinatorikk og flyttall er ikke med her. De står i sine egne forelesninger.</li>
-        <li>Addertre er med som utvidelse i tema 13.3, fordi lysarkene 24–25 og T3.3 nevner det. Carry-save-detaljene står i læreboken, utenfor T3.3.</li>
-        <li>Ingen av eksamensoppgavene fra 2021 til 2026 som er gått gjennom, handler om unntak. Tema 13.6 viser SEPC og SCAUSE, men har ingen oppgave.</li>
-        <li>Referansekortet har ikke SEPC og SCAUSE, så de må læres utenat.</li>
-        <li>Eksamenskortene er de samme komponentene som i forelesningene der stoffet læres. Samme oppgave har derfor samme løsning og samme kilde.</li>
-      </ul>
-
-      <p className="t4160-merk">
-        Forelesningen er laget for repetisjon og lenker. Den erstatter ikke de tidligere forelesningene.
-      </p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f13`}
+      intro={<p>Denne forelesningen er repetisjon før eksamen. Den går gjennom det viktigste fra F1 til F12 i sju temaer, og lenker til der stoffet læres. Den dekker ikke alt.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "G1",
+          title: "Hurtigbuffer og AMAT",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Hurtigbufferen er et lite, raskt minne mellom prosessoren og hovedminnet. Adressen deles i tag, indeks og offset.</p>
+                  <p>AMAT summerer bidragene fra hvert nivå. Hvert nivå bidrar ut fra hvor ofte det når.</p>
+                </>
+              }
+              figur={<FigurAmatBidrag trinn={AMAT_F13.trinn} total={AMAT_F13.total} />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "G2",
+          title: "Virtuelt minne og TLB",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Virtuelt minne oversetter virtuelle sidenummer til fysiske rammer. TLB-en er en cache for oversettelsene.</p>
+                  <p>En sidefeil er et unntak, og siden må hentes fra disk.</p>
+                </>
+              }
+              figur={<FigurVirtuellFysisk antallVirtuelle={8} rammer={4} kart={{ 0: 3, 2: 0, 3: 1, 5: 2 }} />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "G3",
+          title: "ALU, multiplikasjon og divisjon",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Multiplikasjon er skift og addisjon. Divisjon er subtraksjon og skift.</p>
+                  <p>Divisjon med 0 gir et avbrudd.</p>
+                </>
+              }
+              figur={<FigurMultiplikasjonsmaskin />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "G4",
+          title: "Prosessortyper",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Kjøretid er antall instruksjoner, ganget med CPI, ganget med sykeltiden.</p>
+                  <p>Enkeltsykelprosessoren har lav CPI og høy sykeltid. Flersykelprosessoren har det motsatte.</p>
+                </>
+              }
+              figur={<FigurProsessortyper />}
+            />
+          ),
+        },
+        {
+          id: 5,
+          label: "G5",
+          title: "Datasti og kontrollenhet",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Kontrollordet er signalene som styrer datastien for én instruksjonstype.</p>
+                  <p>RegWrite og MemWrite er de viktigste forskjellene mellom add og sw.</p>
+                </>
+              }
+              figur={<FigurKontrollord />}
+            />
+          ),
+        },
+        {
+          id: 6,
+          label: "G6",
+          title: "Samlebånd, farer og unntak",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Samlebåndet stanser ved load-use, videresender der det går, og tømmer etter en gren.</p>
+                  <p>Ved et unntak lagres årsaken i SCAUSE og adressen i SEPC.</p>
+                </>
+              }
+              figur={<FigurAvbrudd />}
+            />
+          ),
+        },
+        {
+          id: 7,
+          label: "G7",
+          title: "Høyere ytelse og renaming",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>RAW er en ekte avhengighet. WAR og WAW er falske avhengigheter fra gjenbruk av registernavn.</p>
+                  <p>Renaming fjerner WAR og WAW, og ROB gir presise unntak.</p>
+                </>
+              }
+              figur={<FigurAvhengigheter prog={REN_EKSEMPEL} />}
+            />
+          ),
+        },
+      ]}
+      supplerende={[
+        {
+          tittel: "Læringsmål",
+          children: (
+            <p>Læringsutbyttedokumentet for 2026 har ingen egne mål for denne forelesningen. Temaene følger ønskene for repetisjon, G1 til G7, i samme rekkefølge som i ønskelisten.</p>
+          ),
+        },
+        {
+          tittel: "Må kunne uten referansekortet",
+          children: (
+            <ul className="t4160-f13-liste">
+              {MA_KUNNE_UTEN_KORT.map(t => <li key={t}>{t}</li>)}
+            </ul>
+          ),
+        },
+        {
+          tittel: "Forenklinger og avgrensninger",
+          children: (
+            <ul className="t4160-f13-liste">
+              {FORENKLINGER.map(t => <li key={t}>{t}</li>)}
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }
 
