@@ -554,6 +554,8 @@
 .fl-root .t4160-f8-forklaring li { display: flex; gap: 8px; align-items: center; }
 .fl-root .t4160-f8-svg { width: 100%; height: auto; max-width: 760px; display: block; margin: 8px auto; }
 .fl-root .t4160-f8-svg-tekst { fill: var(--fg); font-family: inherit; }
+/* Smale figurer med mange ord: på mobil scrolles de vannrett i stedet for å krympe teksten. */
+.fl-root .t4160-f8-svg-bred { min-width: 560px; }
 .fl-root .t4160-f8-avbrudd { display: grid; gap: 10px; margin: 10px 0; }
 .fl-root .t4160-f8-avbrudd-rad { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 8px; overflow-x: auto; }
 .fl-root .t4160-f8-avbrudd-steg { display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 10px; border: 1px solid var(--line); font-size: 0.86rem; }
@@ -581,6 +583,32 @@
 .fl-root .t4160-f8-tilstand.is-aktiv { border-color: var(--accent, #7c3aed); box-shadow: inset 0 0 0 2px var(--accent, #7c3aed); }
 .fl-root .t4160-f8-scroll { overflow-x: auto; max-width: 100%; }
 .fl-root .t4160-f8-mal .t4160-kt { white-space: normal; max-width: 100%; text-align: left; line-height: 1.3; }
+
+/* Forelesning 8, etter foreleserens inndeling. Figurene er små, så de står i rutenett som bryter over på mobil. */
+.fl-root .t4160-f8-seksjon { margin: 1.6rem 0 0.4rem; }
+.fl-root .t4160-f8-samleband { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0; }
+.fl-root .t4160-f8-samleband-steg { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 0.86rem; }
+.fl-root .t4160-f8-avstand { display: grid; gap: 10px; margin: 10px 0; }
+.fl-root .t4160-f8-avstand-rad { display: grid; grid-template-columns: 78px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 0.85rem; }
+.fl-root .t4160-f8-avstand-celle { text-align: center; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; font-family: ui-monospace, monospace; color: var(--muted); }
+.fl-root .t4160-f8-avstand-celle.is-brukt { font-weight: 800; color: inherit; border-width: 2px; }
+.fl-root .t4160-f8-avstand-svar { grid-column: 1 / -1; line-height: 1.4; }
+.fl-root .t4160-f8-avstand-svar.is-fare { font-weight: 700; }
+.fl-root .t4160-f8-strategier { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
+.fl-root .t4160-f8-strategi { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 0.9rem; }
+.fl-root .t4160-f8-strategi svg { color: var(--fg); }
+.fl-root .t4160-f8-grenrutenett { display: grid; gap: 4px; align-items: center; font-size: 0.85rem; }
+.fl-root .t4160-f8-cpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; margin: 10px 0; }
+.fl-root .t4160-f8-cpi-kol { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 0.85rem; }
+.fl-root .t4160-f8-cpi-verdi { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f8-cpi-stolpe { width: 56px; border-radius: 8px 8px 0 0; background: var(--accent, #7c3aed); opacity: 0.75; }
+.fl-root .t4160-f8-cpi-navn { font-weight: 700; }
+.fl-root .t4160-f8-cpi-prosent { color: var(--muted); }
+.fl-root .t4160-f8-kilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.fl-root .t4160-f8-kilde { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 0.9rem; }
+.fl-root .t4160-f8-presise { display: grid; gap: 6px; margin: 10px 0; }
+.fl-root .t4160-f8-presise-rad { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fl-root .t4160-f8-presise-rad code { min-width: 140px; }
 
 /* Utfylling av samlebåndsdiagram i eksamenskort (forelesning 8). */
 .fl-root .t4160-f8-utfylling { display: grid; gap: 0.75rem; }
@@ -1176,3 +1204,58 @@
 .fl-root .t4160-ov-kompakt .t4160-ov-brikke { min-width: 0; flex: 1 1 0; padding: 8px 4px; }
 .fl-root .t4160-ov-kompakt .t4160-ov-op { font-size: 1rem; }
 
+
+/* Klokkesyklusoversikt: instruksjoner nedover, klokkesykluser bortover. Standard for samlebåndseksempler i TDT4160. */
+.fl-root .t4160-kl { margin: 0.75rem 0; }
+.fl-root .t4160-kl-scroll { overflow-x: auto; max-width: 100%; }
+.fl-root .t4160-kl-svg { display: block; }
+.fl-root .t4160-kl-forklaring { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-size: 0.85rem; }
+
+.fl-root .t4160-eksempel { margin: 0.75rem 0 1.25rem; }
+.fl-root .t4160-f8-gruppe { margin: 1rem 0; }
+.fl-root .t4160-f8-gruppe h4 { margin: 0.25rem 0; }
+.fl-root .t4160-f8-tekst { margin-bottom: 0.25rem; }
+.fl-root .t4160-f8-tekst-dempet { color: var(--muted); font-size: 0.9rem; }
+.fl-root .t4160-f8-program { margin: 0.5rem 0 1rem; }
+.fl-root .t4160-f8-programtabell { max-width: 520px; }
+.fl-root .t4160-f8-startregs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.fl-root .t4160-f8-gjenn-knapper { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0.5rem 0; }
+
+/* Avhengighetene i sykelen: én brikke per videresending eller stans, i registerens farge. */
+.fl-root .t4160-f8-avhengigheter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.fl-root .t4160-f8-chiptekst {
+  display: inline;
+  white-space: normal;
+}
+
+/* Farger for registre som skaper avhengigheter, og for instruksjonene I1–I5 i samlebåndseksempler.
+   De er lyse nok på mørk bakgrunn i mørk modus. */
+:root {
+  --f8-r1: #1d4ed8;
+  --f8-r2: #0e7490;
+  --f8-r3: #7e22ce;
+  --f8-r4: #be185d;
+  --f8-r5: #0f766e;
+  --f8-i1: #c2410c;
+  --f8-i2: #a16207;
+  --f8-i3: #a21caf;
+  --f8-i4: #15803d;
+  --f8-i5: #4d7c0f;
+}
+:root[data-theme="dark"] {
+  --f8-r1: #93c5fd;
+  --f8-r2: #67e8f9;
+  --f8-r3: #d8b4fe;
+  --f8-r4: #f9a8d4;
+  --f8-r5: #5eead4;
+  --f8-i1: #fdba74;
+  --f8-i2: #fde047;
+  --f8-i3: #f0abfc;
+  --f8-i4: #86efac;
+  --f8-i5: #bef264;
+}

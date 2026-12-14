@@ -211,6 +211,37 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
   instruksjonen eller syklusen studenten er.
 - **Aktive deler styres av kontrollsignalene.** Komponentene, ledningene og tilstanden som vises som aktive, følger
   kontrollordet i det aktive steget. Figur, tilstandsdiagram og kontrollsignaler oppdateres i samme steg.
+- **Klokkesyklusoversikt for samlebåndseksempler.** Alle eksempler med samlebånd i forelesninger og eksamensbanken viser en
+  fullstendig klokkesyklusoversikt: instruksjonene nedover, klokkesyklusene bortover, og hver celle markert med IF, ID, EX, MEM eller WB.
+  Rekkefølgen er fast: først samlebåndet uten farer, så avhengighetene og farene uten tiltak (stiplede piler, røde feil),
+  og deretter tiltaket (oransje videresending, stans som stiplet boble, tømte instruksjoner ved flush).
+  Oversikten bruker `shared/klokkesyklus.tsx` (`Klokkeoversikt`). Hele programmet vises, med startverdier.
+  Den stegvise gjennomgangen markerer aktuell klokkesyklus. Samlebåndsfiguren kan stå som supplement, men klokkesyklusoversikten skal alltid være med.
+- **Full prosessorfigur for samlebåndsprosessorer.** Når en forelesning viser videresending, faredeteksjon, stans, flush eller
+  unntak, brukes hele samlebåndsprosessoren, ikke forenklede bokser. Den har multipleksere, samlebåndsregistre, kontrollsignaler,
+  videresendingsenheten og faredeteksjonsenheten, med samme komponenter og plassering som foreleserens figur og læreboken.
+  Figuren tegnes på nytt i SVG (`forelesning-08/lec8-prosessor.tsx`), og kildefiguren publiseres ikke. Aktive komponenter, ledninger
+  og verdier får rollefargen for steget, og figuren oppdateres i samme steg som klokkesyklusoversikten og registerverdiene.
+- **Avhengighet har én farge.** Et register som skaper en avhengighet får én farge for hele eksemplet. Fargen brukes på
+  registernavnet i alle instruksjonene der registeret inngår, på pilen som viser avhengigheten, på verdien i registerfila og
+  på ledningen som bærer verdien i samlebåndsfiguren. Den er ikke rollefargen, så den kan ikke forveksles med en rolle i samme figur.
+  Fargekartet bygges med `fargekart` i `forelesning-08/lec8-stil.ts`, og teksten fargelegges med `segmenter` i `shared/farger.ts`.
+- **Instruksjoner har egen farge.** I1, I2 og I3 har hver sin farge (`INSTRUKSJON_FARGE`). Fargen brukes på radnavnet i
+  klokkesyklusoversikten, på instruksjonen i samlebåndsregistrene, og på instruksjonsnummeret i forklaringen.
+- **Teksten bruker samme farger som figuren.** Registre og instruksjonsnumre i forklaringen under figuren får samme farge som
+  i figuren og oversikten. Forklaringen ligger rett ved figuren, og den sier bare det som sykelen viser.
+- **Marker det som virker nå.** Enheter som gjør arbeid i sykelen, markeres med en sirkel, slik foreleseren sirkler
+  videresendingsenheten og faredeteksjonsenheten. En mux som velger en annen kilde, får rollefarge. Inaktive komponenter og
+  ledninger uten signal er nedtonet og grå. Det er ikke nok å fremheve; resten skal bort i bakgrunnen.
+- **Stans markeres som i presentasjonen.** Ved stans er faredeteksjonsenheten, mux-en som nuller kontrollsignalene, og
+  IF/ID som holdes, markert samtidig. Stans er tilstandsfarge, og IF/ID har stiplet kontur.
+- **Videresending markeres som i presentasjonen.** Den aktive videresendingsenheten har sirkel, og bare de muxene som
+  faktisk velger videresending er aktive. Verdien som videresendes, står ved muxen med registerfarge.
+- **Fagstoff fjernes ikke for å korte ned.** Forenkle forklaringen, ikke pensumet. Det som står i presentasjonen, skal være
+  med i forelesningen. Stoff som er merket i presentasjonen, men ikke er pensum, skal være merket slik, ikke fjernet.
+- **Lærerens grep som standard.** Avhengigheten vises med samme farge i alle instruksjonene. Figuren fremhever kun det som er
+  relevant for steget. Kort tekst ved figuren forklarer det som skjer nå.
+
 - **Sticky krever `overflow: visible`.** Simuleringer med klebende knapper må overstyre `overflow` på `.t4160-sim`,
   ellers blir den nærmeste scrollbeholderen den som klebes til. Se datastien i forelesning 4 og 6.
 

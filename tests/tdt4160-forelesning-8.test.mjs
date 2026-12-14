@@ -510,3 +510,21 @@ test("K26 5.5: bytte av L4 og L5 gir 31 sykler (12,9 %), komparator i ID gir 32 
   assert.equal(prosent(35, 28), "25.0");
   assert.equal(((35 - 31) / 35 * 100).toFixed(1), "11.4", "tidsreduksjon er ikke ytelsesforbedring");
 });
+
+test("videresending i tre instruksjoner: ingen stans, og programmet tar 7 sykler", () => {
+  const sim = simuler(kjør(m.VIDERE_PROGRAM, m.VIDERE_START), { modus: "videresending", lesing: "ID" });
+  assert.equal(sim.sykler, 7);
+  assert.equal(sim.rader.flatMap(r => r.celler).filter(c => c.s === "S").length, 0);
+});
+
+test("uten videresending og med stans: samme tre instruksjoner tar 9 sykler", () => {
+  const sim = simuler(kjør(m.VIDERE_PROGRAM, m.VIDERE_START), { modus: "stans", lesing: "ID" });
+  assert.equal(sim.sykler, 9);
+});
+
+test("beq som tas med predict-not-taken: instruksjonene på 4 og 8 tømmes, og 16 er neste (8 sykler)", () => {
+  const sim = simuler(kjør(m.BEQ_PROGRAM, m.BEQ_START), { modus: "videresending", lesing: "ID", prediksjon: "ikke-tatt" });
+  assert.equal(sim.sykler, 8);
+  const tomme = sim.rader.flatMap(r => r.celler).filter(c => c.s === "F");
+  assert.equal(tomme.length, 2, "to flush-celler, som gir to tapte sykler");
+});

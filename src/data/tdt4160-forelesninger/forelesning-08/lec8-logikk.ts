@@ -7,7 +7,7 @@
 //
 // Klokkesykler er 1-baserte. Alle stegene er 1 sykkel, og ingen steg er delt mellom to instruksjoner.
 
-export type Op = "add" | "sub" | "and" | "or" | "addi" | "andi" | "lui" | "slt" | "lw" | "sw" | "beq" | "bne" | "ble";
+export type Op = "add" | "sub" | "mul" | "and" | "or" | "addi" | "andi" | "lui" | "slt" | "lw" | "sw" | "beq" | "bne" | "ble";
 export type Statisk = {
   adresse: string;
   op: Op;
@@ -33,8 +33,8 @@ export type Dyn = Statisk & {
 
 export type Spor = { dyn: Dyn[]; start: Start };
 
-const BRUKER_RS2 = new Set<Op>(["add", "sub", "and", "or", "slt", "sw", "beq", "bne", "ble"]);
-const SKRIVER_REG = new Set<Op>(["add", "sub", "and", "or", "addi", "andi", "lui", "slt", "lw"]);
+const BRUKER_RS2 = new Set<Op>(["add", "sub", "mul", "and", "or", "slt", "sw", "beq", "bne", "ble"]);
+const SKRIVER_REG = new Set<Op>(["add", "sub", "mul", "and", "or", "addi", "andi", "lui", "slt", "lw"]);
 const GREN = new Set<Op>(["beq", "bne", "ble"]);
 
 export function kilder(d: Statisk): number[] {
@@ -71,6 +71,7 @@ export function kjør(prog: Statisk[], start: Start, maks = 500): Spor {
     switch (p.op) {
       case "add": res = v1 + v2; break;
       case "sub": res = v1 - v2; break;
+      case "mul": res = v1 * v2; break;
       case "and": res = v1 & v2; break;
       case "or": res = v1 | v2; break;
       case "addi": res = v1 + (p.imm ?? 0); break;
@@ -134,6 +135,8 @@ export type Kilde = {
   reg: number;
   fra: "register" | "EX/MEM" | "MEM/WB" | "ingen skriving";
   fraK: number | null;
+  // Den instruksjonen som sist skrev registeret før denne leser, uansett om verdien ble videresendt eller ikke.
+  produsent: number | null;
   verdi: number;
   forventet: number;
   feil: boolean;
@@ -232,7 +235,8 @@ export function simuler(spor: Spor, valg: Valg): Resultat {
   for (let k = 0; k < n; k++) {
     const d = dyn[k];
     let ifK = k === 0 ? 1 : Math.max(IF[k - 1] + 1, ID[k - 1]);
-    if (k > 0 && flushEtter.has(k - 1)) ifK = EX[k - 1] + 1;
+    // Ved stans hentes ingen instruksjon før grenen er avgjort i EX, så det blir ingen feil vei.
+    if (k > 0 && (flushEtter.has(k - 1) || (modus === "stans" && erGren(dyn[k - 1])))) ifK = EX[k - 1] + 1;
     IF[k] = ifK;
     const idK = Math.max(ifK + 1, k > 0 ? EX[k - 1] : 0);
     ID[k] = idK;
@@ -283,7 +287,7 @@ export function simuler(spor: Spor, valg: Valg): Resultat {
         verdi = l.verdi;
         fraK = l.fra;
       }
-      kildeListe.push({ reg: r, fra, fraK, verdi, forventet, feil: verdi !== forventet });
+      kildeListe.push({ reg: r, fra, fraK, produsent: j >= 0 ? j : null, verdi, forventet, feil: verdi !== forventet });
     }
     kilderUt[k] = kildeListe;
 
@@ -294,6 +298,7 @@ export function simuler(spor: Spor, valg: Valg): Resultat {
     switch (d.op) {
       case "add": res = v1 + v2; break;
       case "sub": res = v1 - v2; break;
+      case "mul": res = v1 * v2; break;
       case "and": res = v1 & v2; break;
       case "or": res = v1 | v2; break;
       case "addi": res = v1 + (d.imm ?? 0); break;
@@ -315,7 +320,7 @@ export function simuler(spor: Spor, valg: Valg): Resultat {
       const predikert = predikerer(pred, tilst, d.adresse, startTilst);
       const riktig = predikert === tatt;
       if (pred !== "ikke-tatt") tilst.set(d.adresse, oppdaterTilstand(pred, s0, tatt));
-      if (!riktig) flushEtter.add(k);
+      if (!riktig && modus !== "stans") flushEtter.add(k);
       prediksjoner.push({
         k,
         adresse: d.adresse,
@@ -506,7 +511,8 @@ export const LOAD_USE_PROGRAM: Statisk[] = [
   { adresse: "1", op: "lw", tekst: "lw x3, 0(x1)", rd: 3, rs1: 1, imm: 0 },
   { adresse: "2", op: "add", tekst: "add x4, x3, x2", rd: 4, rs1: 3, rs2: 2 },
 ];
-export const LOAD_USE_START: Start = { regs: { 1: 1024, 2: 5 }, mem: { 1024: 10 } };
+// Samme startverdier som foreleserens registerfil og minnetabell. x3 og x4 er ikke skrevet ennå.
+export const LOAD_USE_START: Start = { regs: { 1: 1024, 2: 5, 3: 1, 4: -1 }, mem: { 1024: 10 } };
 
 // Prioritet: to instruksjoner skriver samme register, og en tredje leser det. Den nyeste verdien skal brukes.
 export const PRIORITET_PROGRAM: Statisk[] = [
@@ -655,3 +661,41 @@ export function settInnStans(sim: Resultat, k: number, sykel: number): Resultat 
   });
   return { ...sim, rader, sykler: sim.sykler + 1 };
 }
+
+// Foreleserens eksempler. Verdiene og rekkefølgen er de samme som i kildematerialet.
+
+// Datafare i fem steg: t1 og t2 skrives like før add leser dem. Ingen videresending og ingen stans.
+export const DATA_START: Start = { regs: {} };
+export const DATA_PROGRAM: Statisk[] = [
+  { adresse: "1", op: "addi", tekst: "addi t1, x0, 17", rd: 6, rs1: 0, imm: 17 },
+  { adresse: "2", op: "addi", tekst: "addi t2, x0, 13", rd: 7, rs1: 0, imm: 13 },
+  { adresse: "3", op: "add", tekst: "add s0, t1, t2", rd: 8, rs1: 6, rs2: 7 },
+];
+
+// Videresending: add skriver x3, sub leser x3 rett etter, og mul leser x3 to plasser etter.
+export const VIDERE_PROGRAM: Statisk[] = [
+  { adresse: "1", op: "add", tekst: "add x3, x1, x2", rd: 3, rs1: 1, rs2: 2 },
+  { adresse: "2", op: "sub", tekst: "sub x4, x3, x2", rd: 4, rs1: 3, rs2: 2 },
+  { adresse: "3", op: "mul", tekst: "mul x5, x2, x3", rd: 5, rs1: 2, rs2: 3 },
+];
+export const VIDERE_START: Start = { regs: { 1: 5, 2: 10, 3: 3, 4: 4, 5: 5 } };
+
+// Hopp som tas: beq på adresse 0 hopper til 16. Instruksjonene på 4 og 8 hentes feil og må tømmes med predict-not-taken.
+export const BEQ_PROGRAM: Statisk[] = [
+  { adresse: "0", op: "beq", tekst: "beq x1, x2, 16", rs1: 1, rs2: 2, mål: "16" },
+  { adresse: "4", op: "add", tekst: "add x3, x1, x2", rd: 3, rs1: 1, rs2: 2 },
+  { adresse: "8", op: "addi", tekst: "…", rd: 5, rs1: 0, imm: 1 },
+  { adresse: "12", op: "addi", tekst: "…", rd: 6, rs1: 0, imm: 1 },
+  { adresse: "16", op: "addi", tekst: "…", rd: 7, rs1: 0, imm: 1 },
+];
+export const BEQ_START: Start = { regs: { 1: 15, 2: 15 } };
+
+// Foreleserens avhengighetseksempel: sub skriver x2, og and, or, add og sw leser den på ulike avstander.
+export const AVSTAND_PROGRAM: Statisk[] = [
+  { adresse: "1", op: "sub", tekst: "sub x2, x1, x3", rd: 2, rs1: 1, rs2: 3 },
+  { adresse: "2", op: "and", tekst: "and x12, x2, x5", rd: 12, rs1: 2, rs2: 5 },
+  { adresse: "3", op: "or", tekst: "or x13, x6, x2", rd: 13, rs1: 6, rs2: 2 },
+  { adresse: "4", op: "add", tekst: "add x14, x2, x2", rd: 14, rs1: 2, rs2: 2 },
+  { adresse: "5", op: "sw", tekst: "sw x15, 100(x2)", rs1: 2, rs2: 15, imm: 100 },
+];
+export const AVSTAND_START: Start = { regs: { 1: 10, 2: 10, 3: 30 } };

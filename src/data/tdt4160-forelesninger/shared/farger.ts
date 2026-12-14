@@ -32,3 +32,33 @@ export function bitStil(verdi: 0 | 1) {
 export function ledningFarge(aktiv: boolean, rolle: Rolle = ROLLE_FOR.verdi): string {
   return aktiv ? `var(--f3-${rolle}-side)` : "var(--muted)";
 }
+
+// Fargekart for en samlebåndsgjennomgang. `reg` gir fargen for et register som skaper en avhengighet, `instr` gir fargen
+// til I1, I2 og så videre, og `navn` finner registre som er skrevet med ABI-navn (for eksempel t1).
+export type FargeKart = {
+  reg: Map<number, string>;
+  instr: string[];
+  navn?: Record<number, string>;
+};
+
+export type Segment = { t: string; farge?: string };
+
+// Deler en tekst i segmenter. Registre (x3, t1) og instruksjonsnumre (I2) får farge hvis de finnes i fargekartet.
+export function segmenter(tekst: string, farger?: FargeKart): Segment[] {
+  if (!farger) return [{ t: tekst }];
+  const ut: Segment[] = [];
+  for (const del of tekst.split(/(\bI\d+\b|\bx\d+\b|\b[tsa]\d+\b)/)) {
+    if (del === "") continue;
+    let farge: string | undefined;
+    const instr = /^I(\d+)$/.exec(del);
+    if (instr) farge = farger.instr[Number(instr[1]) - 1];
+    const x = /^x(\d+)$/.exec(del);
+    if (x) farge = farger.reg.get(Number(x[1]));
+    if (!farge && farger.navn) {
+      const reg = Object.keys(farger.navn).find(r => farger.navn![Number(r)] === del);
+      if (reg !== undefined) farge = farger.reg.get(Number(reg));
+    }
+    ut.push({ t: del, farge });
+  }
+  return ut;
+}

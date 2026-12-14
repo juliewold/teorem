@@ -93,12 +93,13 @@ export const LAERINGSMAL_FOR_FORELESNING: Record<string, Laeringsmal[]> = {
   ],
   // Forelesning 8 dekker strategiene for å løse farer. Videresending, stans og prediksjon står her, og er ikke lenger «delvis» i F7.
   f8: [
-    { kode: "T5.1", tekst: "Studenten skal kjenne til de fire overordnede strategiene for å håndtere farer (unngåelse, videresending, stans, og prediksjon).", temaer: [2, 4, 5] },
-    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan videresending og stans kan brukes til å håndtere datafarer samt kunne analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [1, 2, 3, 4] },
-    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan kontrollfarer kan håndteres med stans og prediksjon samt analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [5] },
-    { kode: "T5.2", tekst: "Studenten skal kunne forklare begrepene unntak og avbrudd, inkludert presise unntak.", temaer: [6] },
-    { kode: "T5.2", tekst: "Studenten skal kunne beskrive hvordan presise unntak kan implementeres i 5-stegssamlebåndet.", temaer: [6] },
-    { kode: "T5.2", tekst: "Studenten skal kjenne til prinsippene bak hvordan presise unntak implementeres i prosessorer som utfører instruksjoner ut-av-rekkefølge.", temaer: [6], delvis: "Prinsippene for ut-av-rekkefølge står i forelesning 9." },
+    { kode: "T5.1", tekst: "Studenten skal kunne beskrive forskjellen mellom avhengigheter og farer samt gjengi de tre hovedgruppene av farer (strukturfarer, datafarer, og kontrollfarer).", temaer: [1] },
+    { kode: "T5.1", tekst: "Studenten skal kjenne til de fire overordnede strategiene for å håndtere farer (unngåelse, videresending, stans, og prediksjon).", temaer: [1, 2, 3] },
+    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan videresending og stans kan brukes til å håndtere datafarer samt kunne analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [2] },
+    { kode: "T5.1", tekst: "Studenten skal kunne forklare hvordan kontrollfarer kan håndteres med stans og prediksjon samt analysere hvordan strategiene påvirker prosessorens ytelse.", temaer: [3] },
+    { kode: "T5.2", tekst: "Studenten skal kunne forklare begrepene unntak og avbrudd, inkludert presise unntak.", temaer: [4] },
+    { kode: "T5.2", tekst: "Studenten skal kunne beskrive hvordan presise unntak kan implementeres i 5-stegssamlebåndet.", temaer: [4] },
+    { kode: "T5.2", tekst: "Studenten skal kjenne til prinsippene bak hvordan presise unntak implementeres i prosessorer som utfører instruksjoner ut-av-rekkefølge.", temaer: [4], delvis: "Prinsippene for ut-av-rekkefølge står i forelesning 9." },
   ],
   // Forelesning 9 dekker prosessorer med høyere ytelse (T5.3), ut-av-rekkefølge og speculation (T5.2 og T5.3), og
   // lokalitet og minnehierarki (T6.1). Hurtigbuffer, aksesstid og skriveprinsipper står i forelesning 10 og 11.
