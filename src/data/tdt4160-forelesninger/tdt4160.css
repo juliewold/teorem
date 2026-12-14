@@ -1,16 +1,16 @@
 /* Stiler for innholdet i TDT4160-forelesningene. Den generelle forelesningsstilen ligger i forelesninger.css under .fl-root. */
 .fl-root .t4160-ingress { font-size: 1.02rem; line-height: 1.5; color: var(--fg); }
 .fl-root .t4160-tema { line-height: 1.55; font-size: 1rem; }
-.fl-root .t4160-tema h3 { margin: 24px 0 8px; font-size: 1.12rem; }
+.fl-root .t4160-tema h3 { margin: 16px 0 6px; font-size: 1.05rem; }
 .fl-root .t4160-tema ol, .fl-root .t4160-tema ul { padding-left: 1.3em; }
-.fl-root .t4160-tema li + li { margin-top: 4px; }
+.fl-root .t4160-tema li + li { margin-top: 2px; }
 .fl-root .t4160-merk { color: var(--muted); font-size: 0.85rem; }
 
-.fl-root .t4160-tabell { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 10px 0 14px; display: block; overflow-x: auto; }
-.fl-root .t4160-tabell th, .fl-root .t4160-tabell td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.fl-root .t4160-tabell { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 6px 0 10px; display: block; overflow-x: auto; }
+.fl-root .t4160-tabell th, .fl-root .t4160-tabell td { border-bottom: 1px solid var(--line); padding: 4px 7px; text-align: left; vertical-align: top; }
 .fl-root .t4160-tabell th { font-weight: 700; color: var(--fg); background: var(--accent-soft); }
 
-.fl-root .t4160-figur-wrap { margin: 14px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+.fl-root .t4160-figur-wrap { margin: 10px 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow-x: auto; }
 .fl-root .t4160-figur-wrap figcaption { margin-top: 8px; color: var(--muted); font-size: 0.85rem; }
 /* Figurene har tekst i fast størrelse. På smale skjermer får de en minstebredde og kan skrolles sideveis, så teksten forblir lesbar. */
 .fl-root .t4160-figur { display: block; width: 100%; min-width: 520px; height: auto; }
@@ -19,14 +19,14 @@
   .fl-root .t4160-tabell th, .fl-root .t4160-tabell td { padding: 4px 6px; }
 }
 
-.fl-root .t4160-boks { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.fl-root .t4160-boks { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .fl-root .t4160-boks > strong:first-child { display: block; margin-bottom: 4px; }
 .fl-root .t4160-boks p { margin: 4px 0; }
 .fl-root .t4160-boks-pensum { border-left: 4px solid var(--accent); }
 .fl-root .t4160-boks-ikke-pensum { border-left: 4px dashed var(--muted); }
 .fl-root .t4160-boks-tips { border-left: 4px solid var(--teal); }
 
-.fl-root .t4160-svar { margin: 12px 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.fl-root .t4160-svar { margin: 6px 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .fl-root .t4160-svar summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
 .fl-root .t4160-svar > div { padding: 4px 0 6px; }
 
@@ -86,7 +86,7 @@
 .fl-root .t4160-kode td code { white-space: normal; word-break: break-all; }
 
 /* ---- Visuell standard for forelesning 3 (se docs/tdt4160-pedagogisk-standard.md). Gjelder bare de visuelle komponentene. ---- */
-.fl-root .t4160-visuell h3 { margin-top: 28px; }
+.fl-root .t4160-visuell h3 { margin-top: 18px; }
 .fl-root .t4160-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 6px; color: var(--fg); font-size: 0.82rem; font-weight: 700; font-family: ui-monospace, monospace; white-space: nowrap; }
 .fl-root .t4160-legende { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 14px; list-style: none; padding: 10px 12px; margin: 8px 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .fl-root .t4160-legende li { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
@@ -153,7 +153,7 @@
 .fl-root .t4160-forklaring { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; line-height: 2; }
 @media (max-width: 900px) { .fl-root .t4160-programrad { grid-template-columns: 1fr; } }
 
-.fl-root .t4160-sim { margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.fl-root .t4160-sim { margin: 8px 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .fl-root .t4160-sim-felt { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 0.9rem; }
 .fl-root .t4160-sim-linje { margin: 8px 0; }
 .fl-root .t4160-kodelinje { font-size: 1rem; font-family: ui-monospace, monospace; background: var(--bg); padding: 4px 8px; border-radius: 6px; }
