@@ -1119,6 +1119,9 @@
 
 @media (max-width: 720px) {
   .fl-root .t4160-ov-figur { padding: 8px; }
+  /* Brede figurer skal forbli lesbare på smal skjerm: de scroller i sin egen boks i stedet for å krympe teksten. */
+  .fl-root .t4160-ov-duo-figur { overflow-x: auto; }
+  .fl-root .t4160-ov-duo-figur svg { min-width: 560px; }
 }
 
 /* Oversikt for forelesning 2: pedagogisk introduksjon per tema, med figurer som flyter om på smal skjerm. */
@@ -1176,3 +1179,4 @@
 .fl-root .t4160-ov-kompakt .t4160-ov-rad { flex-wrap: nowrap; }
 .fl-root .t4160-ov-kompakt .t4160-ov-brikke { min-width: 0; flex: 1 1 0; padding: 8px 4px; }
 .fl-root .t4160-ov-kompakt .t4160-ov-op { font-size: 1rem; }
+

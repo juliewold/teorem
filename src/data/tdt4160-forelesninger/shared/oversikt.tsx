@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import { brikkeStil } from "./farger";
 import type { Laeringsmal } from "../laeringsmal";
 
 // Gjenbrukbar oversiktsside for TDT4160-forelesningene. Oversikten gir et mentalt kart over stoffet, ikke en full gjennomgang:
@@ -107,5 +108,22 @@ function MalRad({ mal }: { mal: Laeringsmal }) {
       <strong>{mal.kode}</strong> {mal.tekst}
       {mal.delvis && <> <em className="t4160-ov-delvis">{mal.delvis}</em></>}
     </li>
+  );
+}
+
+// En kjede av steg i en rad, for eksempel ulike stegvis fremgangsmåter. Hvert steg er en brikke, og pilen viser rekkefølgen.
+export function OvKjede({ tittel, steg }: { tittel: string; steg: string[] }) {
+  return (
+    <div className="t4160-ov-figur">
+      <strong>{tittel}</strong>
+      <div className="t4160-ov-rad">
+        {steg.map((s, i) => (
+          <Fragment key={s}>
+            {i > 0 && <span className="t4160-ov-op" aria-hidden="true">→</span>}
+            <div className="t4160-ov-brikke" style={brikkeStil("verdi")}><span>{s}</span></div>
+          </Fragment>
+        ))}
+      </div>
+    </div>
   );
 }
