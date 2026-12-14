@@ -41,7 +41,7 @@ export function H24Oppgave3() {
         oppgave={
           <>
             <p>Utføringen av en addisjonsinstruksjon vil ta 4 klokkesykler på denne arkitekturen, og vi er nå i den tredje klokkesykelen av instruksjonen <em>add x1, x2, x4</em> sin utføring.</p>
-            <p>Oppgi verdiene til alle kontrollsignalene. (Du kan se bort fra signalet «ALUOp».) (5p)</p>
+            <p>Oppgi verdiene til alle kontrollsignalene. (Du kan se bort fra signalet «ALUOp»). (5p)</p>
           </>
         }
         finne={<p>Hva som skjer i sykel 3: ALU regner ut addisjonen, og ingen av minnene eller registrene skal skrives.</p>}

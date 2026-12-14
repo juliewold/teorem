@@ -133,7 +133,7 @@ export function K25Oppgave1() {
         tittel="Antagelser"
         poeng={0}
         bankId="k25-1.4"
-        oppgave={<p>Oppgi eventuelle antagelser her.</p>}
+        oppgave={<p>Oppgi eventuelle antagelser her:</p>}
         finne={<p>Hvilke antagelser du har gjort, hvis noen.</p>}
         kildenote={<>Oppgaven gir 0 poeng. Den finnes i oppgavesettet, og den er tatt med for å vise hele oppgaven.</>}
         steg={<Losning><Steg tittel="Ingen egne steg" hvorfor="Oppgaven gir 0 poeng, så det er ingen løsning å vise."><p>Skriv antagelsene dine i besvarelsen.</p></Steg></Losning>}

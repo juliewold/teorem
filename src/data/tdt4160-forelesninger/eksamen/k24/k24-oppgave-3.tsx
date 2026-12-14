@@ -135,7 +135,7 @@ export function K24Oppgave3() {
         tittel="Korrekthet"
         poeng={10}
         bankId="k24-3.3"
-        oppgave={<p>Hva må man gjøre i samlebåndsarkitekturen for å garantere at programmet utføres korrekt? Gi et eksempel på hvordan løsningen din vil fungere for de to første instruksjonene i programmet.</p>}
+        oppgave={<p>Hva må man gjøre i samlebåndsarkitekturen for å garantere at programmet uføres korrekt? Gi et eksempel på hvordan løsningen din vil fungere for de to første instruksjonene i programmet.</p>}
         finne={<p>Hva som går galt når I2 leser <em>t1</em> før I1 har skrevet den, og hvordan vi holder I2 igjen.</p>}
         kunne={["Lese-etter-skrive-fare (RAW)", "Stall: holde igjen instruksjoner i IF og ID"]}
         kildenote={<>Følger løsningsforslaget. Vi har laget to tidslinjer: én uten tiltak og én med stall, slik at det er lett å se forskjellen.</>}

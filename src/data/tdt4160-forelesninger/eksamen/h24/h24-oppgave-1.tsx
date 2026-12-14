@@ -111,7 +111,7 @@ export function H24Oppgave1() {
         oppgave={
           <>
             <p>Hvordan regner <em>lw x7, 8(x6)</em> ut adressen som skal lastes fra minnet?</p>
-            <p>Hvis du ønsker, kan du forklare hvordan du kom frem til svarene i oppgave 1.2.</p>
+            <p>Hvis du ønsker, kan du forklare hvordan du kom frem til svarene i oppgave 1.2 i tekstboksen under.</p>
           </>
         }
         finne={<p>Hvilket register som brukes som basis, og hvilken konstant som legges til.</p>}

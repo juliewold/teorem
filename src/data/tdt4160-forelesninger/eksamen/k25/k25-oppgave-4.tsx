@@ -41,7 +41,7 @@ export function K25Oppgave4() {
         tittel="Bitfordeling i adressen"
         poeng={3}
         bankId="k25-4.2"
-        oppgave={<p>Anta et direktetilordnet 256 KiB hurtigbuffer med 64 byte blokker, 32 bit minneadresser, og at minnet er byte-adresserbart. Hvilke bit i adressen brukes til offset, indeks, og tag? Indeksen til det minst signifikante bitet er 0. Vi gir 0,5 poeng for rett svar og 0 poeng for feil svar/ubesvart.</p>}
+        oppgave={<p>Anta et direktetilordnet 256 KiB hurtigbuffer med 64 byte blokker, 32 bit minneadresser, og at minnet er byte-adresserbart. Hvilke bit i adressen brukes til offset, indeks, og tag? Indeksen til det minst signifikante bitet er 0. Vi gir 0.5 poeng for rett svar og 0 poeng for feil svar/ubesvart.</p>}
         finne={<p>Hvor mange bit som går til offset, indeks og tag, og hvilke posisjoner de har.</p>}
         kildenote={<>Følger løsningsforslaget. Se oppgave 4.3 for hvordan bitene regnes ut.</>}
         steg={

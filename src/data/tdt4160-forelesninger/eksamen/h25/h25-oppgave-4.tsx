@@ -18,7 +18,7 @@ export function H25Oppgave4() {
         tittel="Verdier i Product-registeret"
         poeng={4}
         bankId="h25-4.1"
-        oppgave={<><p>Multiplikatoren skal gange de binære tallene 1010 og 1001 med hverandre, altså utføre operasjonen 1010 × 1001. Angi verdien som Product-registeret inneholder etter hver iterasjon.</p><p>Angi registerverdiene i binær med rett antall bit. Vi gir 1 poeng for hvert riktige svar. Feil svar/ubesvart gir 0 poeng.</p></>}
+        oppgave={<><p>Multiplikatoren skal gange de binære tallene 1010 og 1001 med hverandre, altså utføre operasjonen 1010 x 1001. Angi verdien som Product-registeret inneholder etter hver iterasjon.</p><p>Angi registerverdiene i binær med rett antall bit. Vi gir 1 poeng for hvert riktige svar. Feil svar/ubesvart gir 0 poeng.</p></>}
         finne={<p>Verdien i Product etter hver av de fire iterasjonene.</p>}
         kildenote={<>Automatisk rettet. Se 4.2 for utledning. 1 poeng for hvert riktige svar. Blanding av multiplikand og multiplikator gir ikke trekk, hvis det er den eneste feilen.</>}
         steg={
