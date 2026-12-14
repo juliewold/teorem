@@ -4,6 +4,10 @@ import { EksamenSteg } from "../shared/eksamen";
 import { Oppgavekort } from "../shared/oppgavekort";
 import { ReferansekortKnapp } from "../shared/referansekort";
 import { brikkeStil, ROLLE_FOR, type Rolle } from "../shared/farger";
+import { ForelesningOversikt, type OversiktTema } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
+import { FigurSammenhengF2 } from "./oversikt-figur";
 import {
   FigurAmdahl,
   FigurAmdahlTak,
@@ -811,6 +815,15 @@ export function Tema21() {
           <div>Formatet finner du på referansekortet. Opcode og funct-verdiene finner du i oppgaven</div>
         </div>
       </section>
+
+      <Boks tittel="Avvik i eksamenstabellen: sub" variant="ikke-pensum">
+        <p>Tabellen i K25 og K26 oppgir funct7 = 0110000 for <code>sub</code>. RISC-V-standarden har 0100000, som er samme verdi som for <code>sra</code>.</p>
+        <p>Når tabellen står i oppgaven, bruker du den som den er gitt, og skriver det du bruker. Merk avviket i besvarelsen.</p>
+      </Boks>
+
+      <Boks tittel="Står i forelesning 3" variant="tips">
+        <p>Instruksjonsformatene, oversettelse fra assembly til maskinkode, og hvordan instruksjoner lagres i minnet og brukes til kontrollflyt.</p>
+      </Boks>
     </div>
   );
 }
@@ -953,65 +966,103 @@ export function Tema22() {
           <div>Fortegnsutvidelse kopierer fortegnsbiten, og verdien er den samme</div>
         </div>
       </section>
+
+      <Boks tittel="Videre i ekstraforelesning 1" variant="tips">
+        <p>Ekstraforelesning 1 repeterer T2.2 og tar bitvis AND og OR.</p>
+      </Boks>
     </div>
   );
 }
 
-// Oversikten for forelesningen: hva du skal kunne, kunnskapstyper, eksamen, pensum, referansekortet og øvinger.
+// Temakortene på oversiktssiden. Tema-ID-ene er adressene (…/f2/1 til …/f2/4), og etikettene er læringsmålkodene.
+const OVERSIKT_TEMAER_F2: OversiktTema[] = [
+  {
+    id: 1,
+    label: "1.3",
+    title: "Ytelse",
+    sporsmal: "Hvor lang tid tar et program, og hvordan kan vi vite om en endring gjør det raskere?",
+    begreper: ["Kjøretid", "Gjennomstrømning", "The Iron Law", "CPI", "Speedup"],
+  },
+  {
+    id: 2,
+    label: "1.4",
+    title: "Parallelle datamaskiner og Amdahls lov",
+    sporsmal: "Hvorfor har nesten alle prosessorer flere kjerner, og hvor mye raskere blir et program av det?",
+    begreper: ["Kjerne", "Parallellisme", "Amdahls lov"],
+  },
+  {
+    id: 3,
+    label: "2.1",
+    title: "Instruksjonssett og RISC-V",
+    sporsmal: "Hvordan ser en instruksjon ut, og hvorfor er instruksjonene bygget slik de er?",
+    begreper: ["RISC-V", "Register", "Designprinsipp", "lw og sw", "Instruksjonsfelt"],
+  },
+  {
+    id: 4,
+    label: "2.2",
+    title: "Heltall og logiske operasjoner",
+    sporsmal: "Hvordan skriver vi negative tall i binær, og hva skjer når et tall blir for stort?",
+    begreper: ["Binær og heksadesimal", "To's komplement", "Fortegnsutvidelse", "Overflyt", "Skift"],
+  },
+];
+
+// Oversikten for forelesningen: introduksjon, ett kort per tema, figuren som viser sammenhengen, og sammenleggbare seksjoner.
 export function OversiktF2() {
   return (
-    <div className="t4160-tema">
-      <p className="t4160-ingress">Denne forelesningen handler om hvordan ytelse måles, og om de første instruksjonene i RISC-V.</p>
-
-      <h3>Hva skal du kunne?</h3>
-      <ul>
-        <li><strong>Tema 1.3:</strong> kjøretid, gjennomstrømning, The Iron Law, og forbedring i prosent.</li>
-        <li><strong>Tema 1.4:</strong> hvorfor prosessorer har flere kjerner, og Amdahls lov.</li>
-        <li><strong>Tema 2.1:</strong> instruksjonssettet, designprinsippene 1 og 2, registre, feltene i en instruksjon, og adressen i lw og sw.</li>
-        <li><strong>Tema 2.2:</strong> binære og heksadesimale tall, to's komplement, fortegnsutvidelse, overflyt og skift.</li>
-      </ul>
-
-      <h3>Kunnskapstyper</h3>
-      <ul className="t4160-kunnskap-liste">
-        <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
-        <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
-        <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
-      </ul>
-
-      <h3>Eksamensoppgaver i denne forelesningen</h3>
-      <ul>
-        <li><strong>T1.3:</strong> K26 oppgave 5.5. D24 oppgave 5.4 hører også til T1.3, og bruker Amdahls lov.</li>
-        <li><strong>T2.1:</strong> D24 oppgave 1.3.</li>
-        <li><strong>T2.2:</strong> K26 oppgave 1.2, D25 oppgave 1.2 og 1.3.</li>
-        <li><strong>T1.4:</strong> ingen spesielt relevante eksamensoppgaver.</li>
-      </ul>
-
-      <Boks tittel="Avvik i eksamenstabellen: sub" variant="ikke-pensum">
-        <p>Tabellen i K25 og K26 oppgir funct7 = 0110000 for <code>sub</code>. RISC-V-standarden har 0100000, som er samme verdi som for <code>sra</code>.</p>
-        <p>Når tabellen står i oppgaven, bruker du den som den er gitt, og skriver det du bruker. Merk avviket i besvarelsen.</p>
-      </Boks>
-
-      <Boks tittel="Delvis dekket i denne forelesningen" variant="tips">
-        <ul>
-          <li>Instruksjonsformater, oversettelse fra assembly til maskinkode, og minne og kontrollflyt står i forelesning 3.</li>
-          <li>Designprinsipp 3 står i forelesning 3.</li>
-          <li>T2.2 er også i ekstraforelesning 1. Der tar du bitvis AND og OR.</li>
-        </ul>
-      </Boks>
-
-      <h3>Pensum</h3>
-      <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Læringsutbyttet gir disse kapitlene: T1.3 kapittel 1.6–1.9, T1.4 kapittel 1.8 og 1.11, og T2.1 kapittel 2.1–2.7. Tema 2.2 har kapittel 2.4 og 2.6 i lysarkene.</p>
-
-      <h3>Referansekortet</h3>
-      <p>Referansekortet har registernavnene, pseudoinstruksjonene, instruksjonslisten med format, og bitposisjonene for hvert format. Det har ikke opcode-, funct3- eller funct7-verdier. De står i oppgaven.</p>
-      <ReferansekortKnapp />
-
-      <h3>Øvinger</h3>
-      <ul>
-        <li><strong>Teoretisk øving 1</strong> har åtte oppgaver, blant annet om hvor mye raskere en maskin er, CPI og speedup.</li>
-        <li><strong>Praktiske øvinger 2.10 og 2.11</strong> dekker T2.2.</li>
-        <li><strong>Øvingsforelesning 1</strong> går gjennom øvingssystemet, og <strong>øvingsforelesning 2</strong> gjennom instruksjonstypene i RISC-V.</li>
-      </ul>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f2`}
+      intro={
+        <>
+          <p>Et program er en liste med instruksjoner. En instruksjon er én operasjon, for eksempel å legge sammen to tall. Maskinen regner med binære tall, som bare består av 0 og 1. Denne forelesningen handler om hvor lang tid et program bruker, og hvordan instruksjonene og tallene ser ut.</p>
+          <p><strong>Hvorfor er det viktig?</strong> Før du kan gjøre et program raskere, må du vite hva som tar tid. Eksamen tester også om du kan oversette kode til instruksjoner og lese binære og heksadesimale tall.</p>
+          <p><strong>Hva bygger den på?</strong> Forelesning 1 viste at datamaskinen henter og utfører instruksjoner fra minnet. Nå ser vi nærmere på hva en instruksjon er, og hvordan vi måler hvor raskt den blir utført.</p>
+        </>
+      }
+      temaer={OVERSIKT_TEMAER_F2}
+      figur={<FigurSammenhengF2 />}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f2}
+      supplerende={[
+        {
+          tittel: "Pensum og referansekort",
+          children: (
+            <>
+              <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Læringsutbyttet gir disse kapitlene: T1.3 kapittel 1.6–1.9, T1.4 kapittel 1.8 og 1.11, og T2.1 kapittel 2.1–2.7. Tema 2.2 har kapittel 2.4 og 2.6 i lysarkene.</p>
+              <p>Referansekortet har registernavnene, pseudoinstruksjonene, instruksjonslisten med format, og bitposisjonene for hvert format. Det har ikke opcode-, funct3- eller funct7-verdier. De står i oppgaven.</p>
+              <ReferansekortKnapp />
+            </>
+          ),
+        },
+        {
+          tittel: "Eksamensoppgaver og øvinger",
+          children: (
+            <>
+              <h4>Eksamensoppgaver</h4>
+              <ul>
+                <li><strong>T1.3:</strong> K26 oppgave 5.5. D24 oppgave 5.4 hører også til T1.3, og bruker Amdahls lov.</li>
+                <li><strong>T2.1:</strong> D24 oppgave 1.3.</li>
+                <li><strong>T2.2:</strong> K26 oppgave 1.2, D25 oppgave 1.2 og 1.3.</li>
+                <li><strong>T1.4:</strong> ingen spesielt relevante eksamensoppgaver.</li>
+              </ul>
+              <h4>Øvinger</h4>
+              <ul>
+                <li><strong>Teoretisk øving 1</strong> har åtte oppgaver, blant annet om hvor mye raskere en maskin er, CPI og speedup.</li>
+                <li><strong>Praktiske øvinger 2.10 og 2.11</strong> dekker T2.2.</li>
+                <li><strong>Øvingsforelesning 1</strong> går gjennom øvingssystemet, og <strong>øvingsforelesning 2</strong> gjennom instruksjonstypene i RISC-V.</li>
+              </ul>
+            </>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }
