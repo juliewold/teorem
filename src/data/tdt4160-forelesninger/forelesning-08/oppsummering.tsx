@@ -12,9 +12,10 @@ export function OppsummeringF8() {
           ["Datafare", "Samlebåndet leser registeret før verdien er skrevet. Bare en fare når avstanden er for kort."],
           ["Videresending", "Verdien tas direkte fra EX/MEM eller MEM/WB, i stedet for fra registerfila."],
           ["Stans (boble)", "Samlebåndet venter én sykel. Trengs etter lw, når neste instruksjon bruker resultatet."],
+          ["Strukturfare", "To instruksjoner trenger samme enhet i samme sykel. Løses med en ekstra enhet eller ved å stanse."],
           ["Kontrollfare", "Vi vet ikke hvilken instruksjon som skal hentes før et hopp er avgjort."],
           ["Prediksjon og flush", "Hopp forutsies. Ved feil fjernes de feilaktige instruksjonene fra samlebåndet (flush)."],
-          ["Unntak og avbrudd", "Uventede hendelser som stanser normal flyt. Adressen lagres i SEPC og årsaken i SCAUSE."],
+          ["Unntak og avbrudd", "Unntak kommer fra instruksjonen selv. Avbrudd kommer fra utenfor prosessoren. Adressen lagres i SEPC og årsaken i SCAUSE."],
           ["Presist unntak", "Alle eldre instruksjoner er ferdige, og alle nyere er tømt. Programmet kan startes på nytt fra SEPC."],
         ]}
       />
@@ -34,6 +35,8 @@ export function OppsummeringF8() {
           ["Datafare fra ALU-resultat", "Videresending", "Ingen stans"],
           ["Load-use", "Stans i én sykel, og så videresending", "1 sykel"],
           ["Kontrollfare", "Predict-not-taken og flush ved tatt hopp", "2 sykler per tatt hopp"],
+          ["Kontrollfare", "Stans på alle hopp", "2 sykler per hopp"],
+          ["Kontrollfare", "Avgjør hoppet i ID", "1 sykel per tatt hopp"],
         ]}
       />
 
