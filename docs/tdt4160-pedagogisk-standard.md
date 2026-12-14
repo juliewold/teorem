@@ -211,6 +211,12 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
   instruksjonen eller syklusen studenten er.
 - **Aktive deler styres av kontrollsignalene.** Komponentene, ledningene og tilstanden som vises som aktive, følger
   kontrollordet i det aktive steget. Figur, tilstandsdiagram og kontrollsignaler oppdateres i samme steg.
+- **Klokkesyklusoversikt for samlebåndseksempler.** Alle eksempler med samlebånd i forelesninger og eksamensbanken viser en
+  fullstendig klokkesyklusoversikt: instruksjonene nedover, klokkesyklusene bortover, og hver celle markert med IF, ID, EX, MEM eller WB.
+  Rekkefølgen er fast: først samlebåndet uten farer, så avhengighetene og farene uten tiltak (stiplede piler, røde feil),
+  og deretter tiltaket (oransje videresending, stans som stiplet boble, tømte instruksjoner ved flush).
+  Oversikten bruker `shared/klokkesyklus.tsx` (`Klokkeoversikt`). Hele programmet vises, med startverdier.
+  Den stegvise gjennomgangen markerer aktuell klokkesyklus. Samlebåndsfiguren kan stå som supplement, men klokkesyklusoversikten skal alltid være med.
 - **Sticky krever `overflow: visible`.** Simuleringer med klebende knapper må overstyre `overflow` på `.t4160-sim`,
   ellers blir den nærmeste scrollbeholderen den som klebes til. Se datastien i forelesning 4 og 6.
 
