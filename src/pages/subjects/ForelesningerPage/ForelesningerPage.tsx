@@ -29,7 +29,7 @@ export const ForelesningerPage = () => {
     return (
       <div className="page-container">
         <div className={segment ? `fl-root fl-lec-${segment}` : "fl-root"}>
-          <TDT4160ForelesningerApp path={path} />
+          <ExamBankProgressProvider><TDT4160ForelesningerApp path={path} /></ExamBankProgressProvider>
         </div>
       </div>
     );

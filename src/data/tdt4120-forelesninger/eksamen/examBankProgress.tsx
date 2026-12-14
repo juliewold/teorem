@@ -38,15 +38,16 @@ function UserProgress({ userId, children }: { userId?: string; children: ReactNo
     if (!userId) return;
     let active = true;
     async function load() {
-      const { data, error } = await supabase.from("exam_bank_progress")
-        .select("card_id, level").eq("user_id", userId);
-      if (!active) return;
-      if (error) {
-        setError("Kunne ikke hente mestring. Last inn siden på nytt for å prøve igjen.");
-        return;
+      try {
+        const { data, error } = await supabase.from("exam_bank_progress")
+          .select("card_id, level").eq("user_id", userId);
+        if (!active) return;
+        if (error) throw error;
+        setProgress(new Map(data.map(row => [row.card_id, { level: row.level }])));
+        setReady(true);
+      } catch {
+        if (active) setError("Kunne ikke hente mestring. Last inn siden på nytt for å prøve igjen.");
       }
-      setProgress(new Map(data.map(row => [row.card_id, { level: row.level }])));
-      setReady(true);
     }
     void load();
     return () => { active = false; };
