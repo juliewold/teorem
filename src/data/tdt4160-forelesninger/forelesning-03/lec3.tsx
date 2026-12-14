@@ -525,7 +525,7 @@ export function OversiktF3() {
           tittel: "Eksamensoppgaver",
           children: (
             <ul>
-              <li><strong>T2.1</strong> (delt med forelesning 2): K26 oppgave 1, K25 oppgave 1, D25 oppgave 1, D24 oppgave 1, K24 oppgave 1 og D22 oppgave 1.</li>
+              <li><strong>T2.1</strong> (delt med forelesning 2): K26 oppgave 1, K25 oppgave 1, D25 oppgave 1, D24 oppgave 1, K24 oppgave 1 og D22 oppgave 11.</li>
               <li><strong>T2.3:</strong> ingen spesielt relevante eksamensoppgaver.</li>
               <li><strong>T2.4:</strong> ingen spesielt relevante eksamensoppgaver.</li>
             </ul>
