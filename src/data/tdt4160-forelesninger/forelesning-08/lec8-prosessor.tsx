@@ -79,6 +79,9 @@ const REGISTRE: { navn: string; x: number; steg: Stadium }[] = [
 ];
 
 // Hvilken komponent som hører til hvilket steg, for fargen når den er aktiv.
+// Tekst får en bakgrunnsfarge rundt bokstavene, så ledninger går bak teksten og ikke over den.
+const HALO = { stroke: "var(--surface)", strokeWidth: 3.2, strokeLinejoin: "round" as const, paintOrder: "stroke" as const };
+
 function farge(steg: Stadium) {
   return rolleStil(STEG_ROLLE[steg]);
 }
@@ -88,11 +91,11 @@ function Bar({ navn, x, aktiv, steg, tekst }: { navn: string; x: number; aktiv: 
   return (
     <g>
       <rect x={x} y={TOPP} width={14} height={BUNN - TOPP} rx={3}
-        style={{ fill: aktiv ? s.bg : "var(--surface)", stroke: aktiv ? s.c : "var(--muted)", strokeWidth: aktiv ? 2 : 1.2 }} />
-      <text x={x + 7} y={TOPP - 8} textAnchor="middle" style={{ fill: aktiv ? s.c : "var(--muted)", fontSize: 11, fontWeight: 800 }}>{navn}</text>
+        style={{ ...HALO, fill: aktiv ? s.bg : "var(--surface)", stroke: aktiv ? s.c : "var(--muted)", strokeWidth: aktiv ? 2 : 1.2 }} />
+      <text x={x + 7} y={BUNN + 16} textAnchor="middle" style={{ ...HALO, fill: aktiv ? s.c : "var(--fg)", opacity: aktiv ? 1 : 0.6, fontSize: 11, fontWeight: 800 }}>{navn}</text>
       {tekst && (
         <text transform={`rotate(-90 ${x + 7} ${TOPP + 90})`} x={x + 7} y={TOPP + 90} textAnchor="middle"
-          style={{ fill: s.tekst, fontSize: 12, fontWeight: 800 }}>{tekst}</text>
+          style={{ ...HALO, fill: s.tekst, fontSize: 12, fontWeight: 800 }}>{tekst}</text>
       )}
     </g>
   );
@@ -113,10 +116,10 @@ function Boks({ f, linjer, aktiv, rolle, storrelse = 12 }: { f: Form; linjer: Ar
   const st = stilFor(aktiv, rolle);
   return (
     <g>
-      <rect x={f.x} y={f.y} width={f.w} height={f.h} rx={3} style={{ fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
+      <rect x={f.x} y={f.y} width={f.w} height={f.h} rx={3} style={{ ...HALO, fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
       {linjer.map((l, n) => (
         <text key={n} x={f.x + (l.fx ?? 0.5) * f.w} y={f.y + l.fy * f.h} textAnchor={l.a ?? "middle"}
-          style={{ fill: st.tekst, fontSize: storrelse, fontWeight: l.fet ? 800 : 500 }}>{l.t}</text>
+          style={{ ...HALO, fill: st.tekst, fontSize: storrelse, fontWeight: l.fet ? 800 : 500 }}>{l.t}</text>
       ))}
     </g>
   );
@@ -129,7 +132,7 @@ function Trapes({ f, tekst, aktiv, rolle }: { f: Form; tekst: string; aktiv: boo
   const p = [[x, y], [x + w, y + 0.25 * h], [x + w, y + 0.75 * h], [x, y + h], [x, y + 0.7 * h], [x + 0.3 * w, y + 0.5 * h], [x, y + 0.3 * h]];
   return (
     <g>
-      <polygon points={p.map(([a, b]) => `${a},${b}`).join(" ")} style={{ fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
+      <polygon points={p.map(([a, b]) => `${a},${b}`).join(" ")} style={{ ...HALO, fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
       <text x={x + 0.42 * w} y={y + 0.56 * h} textAnchor="middle" style={{ fill: st.tekst, fontSize: 12, fontWeight: 800 }}>{tekst}</text>
     </g>
   );
@@ -140,12 +143,12 @@ function Mux({ f, aktiv, rolle, topp = "", bunn = "" }: { f: Form; aktiv: boolea
   const st = stilFor(aktiv, rolle);
   return (
     <g>
-      <rect x={f.x} y={f.y} width={f.w} height={f.h} rx={f.w / 2} style={{ fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
+      <rect x={f.x} y={f.y} width={f.w} height={f.h} rx={f.w / 2} style={{ ...HALO, fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
       {["M", "u", "x"].map((t, n) => (
         <text key={t} x={f.x + f.w / 2} y={f.y + f.h * (0.4 + n * 0.2)} textAnchor="middle" style={{ fill: st.tekst, fontSize: 11, fontWeight: 800 }}>{t}</text>
       ))}
-      {topp && <text x={f.x + f.w / 2} y={f.y - 3} textAnchor="middle" style={{ fill: st.tekst, fontSize: 10, fontWeight: 700 }}>{topp}</text>}
-      {bunn && <text x={f.x + f.w / 2} y={f.y + f.h + 10} textAnchor="middle" style={{ fill: st.tekst, fontSize: 10, fontWeight: 700 }}>{bunn}</text>}
+      {topp && <text x={f.x + f.w / 2} y={f.y - 3} textAnchor="middle" style={{ ...HALO, fill: "var(--fg)", fontSize: 10, fontWeight: 700 }}>{topp}</text>}
+      {bunn && <text x={f.x + f.w / 2} y={f.y + f.h + 10} textAnchor="middle" style={{ ...HALO, fill: "var(--fg)", fontSize: 10, fontWeight: 700 }}>{bunn}</text>}
     </g>
   );
 }
@@ -155,7 +158,7 @@ function Ellipse({ f, linjer, aktiv, rolle }: { f: Form; linjer: string[]; aktiv
   const st = stilFor(aktiv, rolle);
   return (
     <g>
-      <ellipse cx={f.x + f.w / 2} cy={f.y + f.h / 2} rx={f.w / 2} ry={f.h / 2} style={{ fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
+      <ellipse cx={f.x + f.w / 2} cy={f.y + f.h / 2} rx={f.w / 2} ry={f.h / 2} style={{ ...HALO, fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
       {linjer.map((t, n) => (
         <text key={t} x={f.x + f.w / 2} y={f.y + f.h / 2 + (n - (linjer.length - 1) / 2) * 14 + 4} textAnchor="middle" style={{ fill: st.tekst, fontSize: 11, fontWeight: 800 }}>{t}</text>
       ))}
@@ -168,7 +171,7 @@ function Enhet({ f, linjer, aktiv, rolle }: { f: Form; linjer: string[]; aktiv: 
   const st = stilFor(aktiv, rolle);
   return (
     <g>
-      <rect x={f.x} y={f.y} width={f.w} height={f.h} rx={f.h / 2} style={{ fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
+      <rect x={f.x} y={f.y} width={f.w} height={f.h} rx={f.h / 2} style={{ ...HALO, fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
       {linjer.map((t, n) => (
         <text key={t} x={f.x + f.w / 2} y={f.y + f.h / 2 + (n - (linjer.length - 1) / 2) * 13 + 4} textAnchor="middle" style={{ fill: st.tekst, fontSize: 11, fontWeight: 800 }}>{t}</text>
       ))}
@@ -222,7 +225,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
   const wbD = dyn(wbK);
   const wbVerdi = wbD && skriverRegister(wbD) ? wbD.res : undefined;
 
-  const tekst = (k: number | undefined) => (k === undefined || !spor ? "" : `I${k + 1} ${spor.dyn[k].op}`);
+  const tekst = (k: number | undefined) => (k === undefined || k < 0 || !spor || !spor.dyn[k] ? "" : `I${k + 1} ${spor.dyn[k].op}`);
   const aktivVei = (v: Vei) => {
     switch (v.tagg) {
       case "IF": case "ID": case "EX": case "MEM": case "WB": return aktiv(v.tagg);
@@ -244,7 +247,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
   };
 
   const verdi = (x: number, y: number, t: string | undefined, farge: string, anker: "start" | "middle" | "end" = "start") =>
-    t === undefined ? null : <text x={x} y={y} textAnchor={anker} style={{ fill: farge, fontSize: 12, fontWeight: 800 }}>{t}</text>;
+    t === undefined ? null : <text x={x} y={y} textAnchor={anker} style={{ ...HALO, fill: farge, fontSize: 12, fontWeight: 800 }}>{t}</text>;
 
   return (
     <div className="t4160-f8-prosessor">
@@ -252,7 +255,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         {/* Stegoverskrifter */}
         {(["IF", "ID", "EX", "MEM", "WB"] as Stadium[]).map((s, n) => {
           const x = [120, 330, 600, 800, 940][n];
-          return <text key={s} x={x} y={22} textAnchor="middle" style={{ fill: aktiv(s) ? farge(s).c : "var(--muted)", fontSize: 14, fontWeight: 800 }}>{s}</text>;
+          return <text key={s} x={x} y={22} textAnchor="middle" style={{ ...HALO, fill: aktiv(s) ? farge(s).c : "var(--muted)", fontSize: 14, fontWeight: 800 }}>{s}</text>;
         })}
 
         {/* Ledningene */}
@@ -325,19 +328,19 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         {verdi(600, 378, aluB !== undefined ? String(aluB) : undefined, farge("EX").tekst)}
         {verdi(684, 272, aluUt !== undefined && aluUt !== null ? String(aluUt) : undefined, farge("EX").tekst)}
         {verdi(768, 376, memData !== undefined ? `Skriv ${memData}` : memLes !== undefined && memLes !== null ? `Les ${memLes}` : undefined, farge("MEM").c)}
-        {verdi(962, 300, wbVerdi !== undefined && wbVerdi !== null && wbD?.rd !== undefined ? `x${wbD.rd} = ${wbVerdi}` : undefined, farge("WB").c)}
+        {verdi(945, 250, wbVerdi !== undefined && wbVerdi !== null && wbD?.rd !== undefined ? `x${wbD.rd} = ${wbVerdi}` : undefined, farge("WB").c, "middle")}
         {stall && verdi(424, 30, "stans", rolleStil(ROLLE_FOR.tilstand).c)}
 
         {/* Forklaring av hva som er aktivt i sykelen */}
-        {sim && <text x={12} y={612} style={{ fill: "var(--muted)", fontSize: 12 }}>{`Sykel ${c}`}</text>}
+        {sim && <text x={12} y={612} style={{ ...HALO, fill: "var(--muted)", fontSize: 12 }}>{`Sykel ${c}`}</text>}
 
         {unntak && (
           <g>
-            <rect x={10} y={330} width={60} height={18} rx={3} style={{ fill: "var(--surface)", stroke: "var(--muted)" }} />
-            <text x={40} y={343} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11, fontWeight: 700 }}>1C090000</text>
-            <rect x={600} y={440} width={92} height={40} rx={4} style={{ fill: rolleStil(ROLLE_FOR.tilstand).bg, stroke: rolleStil(ROLLE_FOR.tilstand).c, strokeWidth: 2 }} />
-            <text x={646} y={458} textAnchor="middle" style={{ fill: rolleStil(ROLLE_FOR.tilstand).tekst, fontSize: 12, fontWeight: 800 }}>SEPC</text>
-            <text x={646} y={474} textAnchor="middle" style={{ fill: rolleStil(ROLLE_FOR.tilstand).tekst, fontSize: 12, fontWeight: 800 }}>SCAUSE</text>
+            <rect x={10} y={330} width={60} height={18} rx={3} style={{ ...HALO, fill: "var(--surface)", stroke: "var(--muted)" }} />
+            <text x={40} y={343} textAnchor="middle" style={{ ...HALO, fill: "var(--muted)", fontSize: 11, fontWeight: 700 }}>1C090000</text>
+            <rect x={600} y={440} width={92} height={40} rx={4} style={{ ...HALO, fill: rolleStil(ROLLE_FOR.tilstand).bg, stroke: rolleStil(ROLLE_FOR.tilstand).c, strokeWidth: 2 }} />
+            <text x={646} y={458} textAnchor="middle" style={{ ...HALO, fill: rolleStil(ROLLE_FOR.tilstand).tekst, fontSize: 12, fontWeight: 800 }}>SEPC</text>
+            <text x={646} y={474} textAnchor="middle" style={{ ...HALO, fill: rolleStil(ROLLE_FOR.tilstand).tekst, fontSize: 12, fontWeight: 800 }}>SCAUSE</text>
             <path d="M650 336 V440" fill="none" strokeWidth={2} style={{ stroke: rolleStil(ROLLE_FOR.tilstand).c }} />
           </g>
         )}
