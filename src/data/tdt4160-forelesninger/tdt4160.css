@@ -584,6 +584,32 @@
 .fl-root .t4160-f8-scroll { overflow-x: auto; max-width: 100%; }
 .fl-root .t4160-f8-mal .t4160-kt { white-space: normal; max-width: 100%; text-align: left; line-height: 1.3; }
 
+/* Forelesning 8, etter foreleserens inndeling. Figurene er små, så de står i rutenett som bryter over på mobil. */
+.fl-root .t4160-f8-seksjon { margin: 1.6rem 0 0.4rem; }
+.fl-root .t4160-f8-samleband { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 10px 0; }
+.fl-root .t4160-f8-samleband-steg { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 0.86rem; }
+.fl-root .t4160-f8-avstand { display: grid; gap: 10px; margin: 10px 0; }
+.fl-root .t4160-f8-avstand-rad { display: grid; grid-template-columns: 78px repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; font-size: 0.85rem; }
+.fl-root .t4160-f8-avstand-celle { text-align: center; padding: 6px 0; border: 1px solid var(--line); border-radius: 8px; font-family: ui-monospace, monospace; color: var(--muted); }
+.fl-root .t4160-f8-avstand-celle.is-brukt { font-weight: 800; color: inherit; border-width: 2px; }
+.fl-root .t4160-f8-avstand-svar { grid-column: 1 / -1; line-height: 1.4; }
+.fl-root .t4160-f8-avstand-svar.is-fare { font-weight: 700; }
+.fl-root .t4160-f8-strategier { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0; }
+.fl-root .t4160-f8-strategi { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 0.9rem; }
+.fl-root .t4160-f8-strategi svg { color: var(--fg); }
+.fl-root .t4160-f8-grenrutenett { display: grid; gap: 4px; align-items: center; font-size: 0.85rem; }
+.fl-root .t4160-f8-cpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; margin: 10px 0; }
+.fl-root .t4160-f8-cpi-kol { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 0.85rem; }
+.fl-root .t4160-f8-cpi-verdi { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.fl-root .t4160-f8-cpi-stolpe { width: 56px; border-radius: 8px 8px 0 0; background: var(--accent, #7c3aed); opacity: 0.75; }
+.fl-root .t4160-f8-cpi-navn { font-weight: 700; }
+.fl-root .t4160-f8-cpi-prosent { color: var(--muted); }
+.fl-root .t4160-f8-kilder { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 10px 0; }
+.fl-root .t4160-f8-kilde { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); font-size: 0.9rem; }
+.fl-root .t4160-f8-presise { display: grid; gap: 6px; margin: 10px 0; }
+.fl-root .t4160-f8-presise-rad { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fl-root .t4160-f8-presise-rad code { min-width: 140px; }
+
 /* Utfylling av samlebåndsdiagram i eksamenskort (forelesning 8). */
 .fl-root .t4160-f8-utfylling { display: grid; gap: 0.75rem; }
 .fl-root .t4160-f8-celle-knapp {

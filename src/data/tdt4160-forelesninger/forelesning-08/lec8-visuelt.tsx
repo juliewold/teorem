@@ -2,7 +2,7 @@ import { ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
 import { STEG_ROLLE } from "../forelesning-07/lec7-oppsett";
 import { ImemSymbol, MuxSymbol, PcSymbol, RegSymbol } from "../forelesning-04/datasti-symboler";
 import { type Celle, type Resultat } from "./lec8-logikk";
-import { CELLE_NAVN, cellStil } from "./lec8-stil";
+import { CELLE_NAVN, FEIL_FARGE, cellStil } from "./lec8-stil";
 
 // Figurer og tidsdiagram i forelesning 8. Fargene er de samme som i forelesning 7: IF, ID, EX, MEM og WB
 // har faste farger. Stans (boble), feil vei og videresending har egne, nedtonede markeringer.
@@ -122,7 +122,7 @@ export function FigurFaredeteksjon() {
   const valg = rolleStil(ROLLE_FOR.valg);
   const kontroll = rolleStil(ROLLE_FOR.instruksjon);
   return (
-    <svg viewBox="0 0 680 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Datastien med hazard detection-enheten. Den kan stanse PCWrite og IF/IDWrite, og sende 0 til kontrollsignalene i ID/EX." className="t4160-f8-svg">
+    <svg viewBox="0 -10 680 402" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Datastien med hazard detection-enheten. Den kan stanse PCWrite og IF/IDWrite, og sende 0 til kontrollsignalene i ID/EX." className="t4160-f8-svg">
       <defs>
         <marker id="f8-hdu-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--fg)" }} />
@@ -353,5 +353,236 @@ export function FigurHoppstrategier() {
       {rad(510, 70, [{ t: "bne", kind: "bne" }, { t: "tømt", kind: "tapt" }, { t: "H", kind: "neste" }])}
       <text x={607} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: "var(--fg)" }}>1 sykel per tatt hopp</text>
     </svg>
+  );
+}
+
+// Samlebåndet i fem steg. En ny instruksjon starter i IF hver sykel, og hvert steg gjør én oppgave.
+export function FigurSamlebandSteg() {
+  const steg = [
+    { navn: "IF", tekst: "hent instruksjon" },
+    { navn: "ID", tekst: "les registrene" },
+    { navn: "EX", tekst: "regn i ALU" },
+    { navn: "MEM", tekst: "les eller skriv minne" },
+    { navn: "WB", tekst: "skriv til registerfila" },
+  ] as const;
+  return (
+    <div className="t4160-f8-samleband" role="img" aria-label="Fem steg på samlebåndet: IF, ID, EX, MEM og WB">
+      {steg.map(s => (
+        <div key={s.navn} className="t4160-f8-samleband-steg">
+          <span className="t4160-chip" style={brikkeStil(STEG_ROLLE[s.navn as "IF"])}>{s.navn}</span>
+          <span className="t4160-f8-tekst-dempet">{s.tekst}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Avstanden mellom produsent (A) og konsument (B). B er i ID, og A står foran. Det som skiller farene er hvor A er.
+export function FigurAvstand() {
+  const stegNavn = ["IF", "ID", "EX", "MEM", "WB"] as const;
+  const rader = [
+    { avstand: 1, a: "EX", fare: true, tekst: "A er ikke ferdig regnet ut" },
+    { avstand: 2, a: "MEM", fare: true, tekst: "A er ikke skrevet til registerfila" },
+    { avstand: 3, a: "WB", fare: false, tekst: "A skriver i første halvdel, B leser i andre" },
+  ];
+  const prod = rolleStil(ROLLE_FOR.mål);
+  const konsument = rolleStil(ROLLE_FOR.kilde);
+  return (
+    <div className="t4160-f8-avstand" role="img" aria-label="Avstand 1, 2 og 3 mellom produsent A og konsument B. Avstand 1 og 2 er farer, avstand 3 er ikke fare.">
+      {rader.map(r => (
+        <div key={r.avstand} className="t4160-f8-avstand-rad">
+          <span className="t4160-f8-tekst-dempet">Avstand {r.avstand}</span>
+          {stegNavn.map(n => {
+            const erA = n === r.a;
+            const erB = n === "ID";
+            const stil = erA ? { background: prod.bg, borderColor: prod.c, color: prod.tekst } : erB ? { background: konsument.bg, borderColor: konsument.c, color: konsument.tekst } : undefined;
+            return (
+              <span key={n} className={`t4160-f8-avstand-celle${erA || erB ? " is-brukt" : ""}`} style={stil}>
+                {erA ? "A" : erB ? "B" : n}
+              </span>
+            );
+          })}
+          <span className={`t4160-f8-avstand-svar${r.fare ? " is-fare" : ""}`}>{r.fare ? "Fare" : "Ingen fare"}: {r.tekst}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// De fire strategiene, med en liten ikon og ett eksempel hver. Ikonene tegnes med egne former.
+export function FigurFireStrategier() {
+  const stil = { fill: "none", strokeWidth: 2, style: { stroke: "var(--fg)" } } as const;
+  const boks = rolleStil(ROLLE_FOR.minne);
+  const strat = [
+    {
+      tittel: "Unngåelse",
+      tekst: "Egne minner for instruksjoner og data. Da trenger ikke IF og MEM samme minne.",
+      ikon: (
+        <>
+          <rect x={4} y={6} width={20} height={28} rx={4} style={{ fill: boks.bg, stroke: boks.c, strokeWidth: 2 }} />
+          <rect x={32} y={6} width={20} height={28} rx={4} style={{ fill: boks.bg, stroke: boks.c, strokeWidth: 2 }} />
+        </>
+      ),
+    },
+    {
+      tittel: "Videresending",
+      tekst: "Verdien tas fra EX/MEM eller MEM/WB, og ikke fra registerfila.",
+      ikon: (
+        <>
+          <rect x={4} y={10} width={18} height={20} rx={4} style={{ fill: boks.bg, stroke: boks.c, strokeWidth: 2 }} />
+          <rect x={34} y={10} width={18} height={20} rx={4} style={{ fill: boks.bg, stroke: boks.c, strokeWidth: 2 }} />
+          <path d="M22 20 H34" {...stil} markerEnd="url(#f8-fs-pil)" />
+        </>
+      ),
+    },
+    {
+      tittel: "Stans",
+      tekst: "Samlebåndet venter én eller flere sykler. Brukes etter lw, og på hopp.",
+      ikon: (
+        <>
+          <rect x={14} y={8} width={8} height={24} rx={2} style={{ fill: "var(--muted)" }} />
+          <rect x={30} y={8} width={8} height={24} rx={2} style={{ fill: "var(--muted)" }} />
+        </>
+      ),
+    },
+    {
+      tittel: "Prediksjon",
+      tekst: "Samlebåndet gjetter hvilken vei hoppet går. Ved feil gjetning tømmes de feil hentede instruksjonene.",
+      ikon: (
+        <>
+          <path d="M8 22 H22 L38 10 M22 22 L38 34" {...stil} />
+          <circle cx={40} cy={10} r={3} style={{ fill: "var(--fg)" }} />
+          <circle cx={40} cy={34} r={3} style={{ fill: "var(--fg)" }} />
+        </>
+      ),
+    },
+  ];
+  return (
+    <div className="t4160-f8-strategier" role="img" aria-label="Fire strategier for farer: unngåelse, videresending, stans og prediksjon">
+      <svg width={0} height={0} style={{ position: "absolute" }} aria-hidden="true">
+        <defs>
+          <marker id="f8-fs-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--fg)" }} />
+          </marker>
+        </defs>
+      </svg>
+      {strat.map(s => (
+        <div key={s.tittel} className="t4160-f8-strategi">
+          <svg viewBox="0 0 56 40" width={56} height={40} aria-hidden="true">{s.ikon}</svg>
+          <strong>{s.tittel}</strong>
+          <span className="t4160-f8-tekst-dempet">{s.tekst}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Stans på alle grenser mot prediksjon: én rad per instruksjon, en kolonne per sykel. Tomme ruter er bobler.
+export function FigurStansPaaGrener() {
+  const sykler = 8;
+  const boble = { border: "1px dashed var(--muted)", color: "var(--muted)", background: "transparent" } as const;
+  const rader: Array<{ navn: string; start: number; steg: Array<"IF" | "ID" | "EX" | "MEM" | "WB" | "boble"> }> = [
+    { navn: "Beq", start: 1, steg: ["IF", "ID", "EX", "MEM", "WB"] },
+    { navn: "Stans: add", start: 4, steg: ["IF", "ID", "EX", "MEM", "WB"] },
+    { navn: "Perfekt prediksjon: add", start: 2, steg: ["IF", "ID", "EX", "MEM", "WB"] },
+  ];
+  return (
+    <div className="t4160-f8-scroll">
+      <div className="t4160-f8-grenrutenett" style={{ gridTemplateColumns: `minmax(160px, max-content) repeat(${sykler}, minmax(34px, 1fr))` }} role="table" aria-label="Samlebåndet med stans på hvert hopp, og med perfekt prediksjon">
+        <span className="t4160-f7-celle t4160-f7-hode" role="columnheader">Instruksjon</span>
+        {Array.from({ length: sykler }, (_, i) => (
+          <span key={i} className="t4160-f7-celle t4160-f7-hode" role="columnheader">{i + 1}</span>
+        ))}
+        {rader.map(r => (
+          <div key={r.navn} style={{ display: "contents" }}>
+            <span className="t4160-f7-celle t4160-f7-instr" role="rowheader"><code>{r.navn}</code></span>
+            {Array.from({ length: sykler }, (_, i) => {
+              const k = i + 1 - r.start;
+              const steg = k >= 0 && k < r.steg.length ? r.steg[k] : null;
+              const bobleFør = r.navn.startsWith("Stans") && i + 1 >= 2 && i + 1 <= 3;
+              const tekst = bobleFør ? "–" : steg;
+              const stil = bobleFør ? boble : steg ? brikkeStil(STEG_ROLLE[steg as "IF"]) : undefined;
+              return (
+                <span key={i} className="t4160-f7-celle" role="cell">
+                  {tekst && <span className="t4160-chip" style={stil}>{tekst}</span>}
+                </span>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// CPI for samme hopp-andel og ulik straff. Søylene viser CPI, og regnestykket står under.
+export function FigurCpi() {
+  const eksempler = [
+    { navn: "Ideelt", andel: 0, straff: 3, ekstra: "" },
+    { navn: "10 % hopp, 2 sykler per hopp", andel: 0.1, straff: 3, ekstra: "" },
+    { navn: "20 % hopp, 2 sykler per hopp", andel: 0.2, straff: 3, ekstra: "" },
+    { navn: "20 % hopp, 4 sykler per hopp", andel: 0.2, straff: 5, ekstra: "" },
+  ];
+  const fmt = (x: number) => x.toFixed(1).replace(".", ",");
+  return (
+    <div className="t4160-f8-cpi" role="img" aria-label="Søylediagram for CPI: ideelt 1, 1,2, 1,4 og 1,8">
+      {eksempler.map(e => {
+        const cpi = e.andel === 0 ? 1 : e.andel * e.straff + (1 - e.andel) * 1;
+        const prosent = Math.round((cpi - 1) * 100);
+        return (
+          <div key={e.navn} className="t4160-f8-cpi-kol">
+            <strong className="t4160-f8-cpi-verdi">{fmt(cpi)}</strong>
+            <div className="t4160-f8-cpi-stolpe" style={{ height: `${Math.round(cpi * 80)}px` }} />
+            <span className="t4160-f8-cpi-navn">{e.navn}</span>
+            <span className="t4160-f8-tekst-dempet">
+              {e.andel === 0 ? "Alle instruksjoner: CPI = 1" : `${fmt(e.andel)} · ${e.straff} + ${fmt(1 - e.andel)} · 1 = ${fmt(cpi)}`}
+            </span>
+            {e.andel > 0 && <span className="t4160-f8-cpi-prosent">{prosent} % tregere enn ideelt</span>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// Unntak og avbrudd skiller seg på kilden. Samlebåndet behandler dem likt.
+export function FigurKildeUnntakAvbrudd() {
+  const instr = rolleStil(ROLLE_FOR.instruksjon);
+  const minne = rolleStil(ROLLE_FOR.minne);
+  return (
+    <div className="t4160-f8-kilder">
+      <div className="t4160-f8-kilde" style={{ borderColor: instr.c }}>
+        <strong>Unntak</strong>
+        <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.instruksjon)}>xxx xx, xx, xx</span>
+        <span className="t4160-f8-tekst-dempet">Kilden er instruksjonen selv. Eksempel: en instruksjon som ikke er implementert.</span>
+      </div>
+      <div className="t4160-f8-kilde" style={{ borderColor: minne.c }}>
+        <strong>Avbrudd</strong>
+        <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.minne)}>I/O</span>
+        <span className="t4160-f8-tekst-dempet">Kilden er utenfor prosessoren. Eksempel: en tastatur- eller nettverkshendelse.</span>
+      </div>
+    </div>
+  );
+}
+
+// Presist unntak: eldre instruksjoner er ferdige, og nyere er tømt. Tilstanden ser ut som i en maskin uten unntak.
+export function FigurPresiseUnntak() {
+  const ferdig = rolleStil(ROLLE_FOR.kilde);
+  const rader = [
+    { tekst: "add x3, x2, x1", status: "Fullført", stil: { background: ferdig.bg, borderColor: ferdig.c, color: ferdig.tekst } },
+    { tekst: "add x6, x5, x4", status: "Fullført", stil: { background: ferdig.bg, borderColor: ferdig.c, color: ferdig.tekst } },
+    { tekst: "xxx xx, xx, xx", status: "Unntak her: ikke-implementert", stil: { background: "transparent", borderColor: FEIL_FARGE, color: FEIL_FARGE } },
+    { tekst: "sub x3, x2, x1", status: "Tømmes", stil: { background: "transparent", borderColor: "var(--muted)", color: "var(--muted)" } },
+    { tekst: "sub x6, x5, x4", status: "Tømmes", stil: { background: "transparent", borderColor: "var(--muted)", color: "var(--muted)" } },
+  ];
+  return (
+    <div className="t4160-f8-presise" role="img" aria-label="Presist unntak: to instruksjoner er fullført, unntaket skjer i den tredje, og de to siste tømmes">
+      {rader.map(r => (
+        <div key={r.tekst} className="t4160-f8-presise-rad">
+          <code>{r.tekst}</code>
+          <span className="t4160-chip" style={{ ...r.stil, border: `1px ${r.status === "Tømmes" ? "dashed" : "solid"} ${r.stil.borderColor}`, textDecoration: r.status === "Tømmes" ? "line-through" : undefined }}>{r.status}</span>
+        </div>
+      ))}
+    </div>
   );
 }
