@@ -92,7 +92,7 @@ function Bar({ navn, x, aktiv, steg, tekst, tekstFarge, hold = false }: { navn: 
   return (
     <g>
       <rect x={x} y={TOPP} width={14} height={BUNN - TOPP} rx={3}
-        style={{ ...HALO, fill: aktiv ? s.bg : "var(--surface)", stroke: aktiv ? s.c : "var(--muted)", strokeWidth: aktiv ? 2 : 1.2 }} />
+        style={{ ...HALO, fill: "var(--surface)", stroke: aktiv ? (tekstFarge ?? s.c) : "var(--muted)", strokeWidth: aktiv ? 2.4 : 1.2 }} />
       {hold && <rect x={x - 4} y={TOPP - 4} width={22} height={BUNN - TOPP + 8} rx={6} fill="none" stroke={rolleStil(ROLLE_FOR.tilstand).c} strokeWidth={2.4} strokeDasharray="5 3" />}
       <text x={x + 7} y={BUNN + 16} textAnchor="middle" style={{ ...HALO, fill: aktiv ? s.c : "var(--fg)", opacity: aktiv ? 1 : 0.6, fontSize: 11, fontWeight: 800 }}>{navn}</text>
       {tekst && (
@@ -291,10 +291,11 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         })}
 
         {/* Komponentene, med symbolene fra F4. Inaktive komponenter er nedtonet. */}
-        <Boks f={{ x: 56, y: 272, w: 36, h: 34 }} linjer={[{ t: "PC", fy: 0.6, fet: true }]} aktiv={aktiv("IF")} rolle={ROLLE_FOR.instruksjon} />
+        <Boks f={{ x: 56, y: 272, w: 36, h: 34 }} linjer={[{ t: "PC", fy: 0.6, fet: true }]} aktiv={aktiv("IF") || stall} rolle={stall ? ROLLE_FOR.tilstand : ROLLE_FOR.instruksjon} />
         <Trapes f={{ x: 56, y: 170, w: 60, h: 40 }} tekst="Add" aktiv={aktiv("IF")} rolle={ROLLE_FOR.instruksjon} />
         <Boks f={{ x: 120, y: 246, w: 92, h: 92 }} linjer={[{ t: "Instruksjons-", fy: 0.44, fet: true }, { t: "minne", fy: 0.6, fet: true }]} aktiv={aktiv("IF")} rolle={ROLLE_FOR.instruksjon} />
-        <Mux f={{ x: 10, y: 262, w: 30, h: 56 }} aktiv={aktiv("IF")} rolle={ROLLE_FOR.instruksjon} topp="0" bunn="1" />
+        {/* PC-mux: ved stans velger den inngang 0, slik at PC beholder verdien sin. */}
+        <Mux f={{ x: 10, y: 262, w: 30, h: 56 }} aktiv={aktiv("IF") || stall} rolle={stall ? ROLLE_FOR.tilstand : ROLLE_FOR.instruksjon} topp="0" bunn="1" />
         {/* Faredeteksjonsenheten og kontrollen som nuller signalene. Ved stans er både enheten og mux 0 i bruk. */}
         <Enhet f={{ x: 290, y: 40, w: 130, h: 34 }} linjer={["Faredeteksjon"]} aktiv={stall} rolle={ROLLE_FOR.tilstand} />
         <Enhet f={{ x: 290, y: 96, w: 110, h: 34 }} linjer={["Kontroll"]} aktiv={aktiv("ID")} rolle={ROLLE_FOR.kilde} />
@@ -339,6 +340,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
 
         {/* Markeringer: sirkler rundt enhetene som virker nå, som foreleseren gjør i presentasjonen. */}
         {stall && <Sirkel cx={355} cy={57} rx={82} ry={26} farge={rolleStil(ROLLE_FOR.tilstand).c} />}
+        {stall && <Sirkel cx={74} cy={289} rx={34} ry={38} farge={rolleStil(ROLLE_FOR.tilstand).c} />}
         {aktiv("EX") && fwdNoe && <Sirkel cx={610} cy={577} rx={84} ry={34} farge={rolleStil(ROLLE_FOR.valg).c} />}
 
         {/* Samlebåndsregistrene. IF/ID holdes ved stans, og tømte registre er røde. */}
