@@ -22,7 +22,7 @@ function stil(r: Rolle): Stil {
 // Ramme for alle figurene. Bredden følger skjermen, men ikke over figurens naturlige størrelse.
 function Svg({ label, w, h, children }: { label: string; w: number; h: number; children: ReactNode }) {
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className="t4160-f1-svg" style={{ display: "block", width: "100%", maxWidth: w, height: "auto" }}>
+    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className="t4160-f1-svg" style={{ display: "block", width: w, maxWidth: "100%", height: "auto" }}>
       <title>{label}</title>
       {children}
     </svg>

@@ -20,7 +20,7 @@ function stil(r: Rolle): Stil {
 // Bredere figurer får den delte figurklassen, slik at de scroller i sin egen boks på smale skjermer og teksten forblir lesbar.
 function Svg({ id, label, w, h, bred = false, children }: { id: string; label: string; w: number; h: number; bred?: boolean; children: ReactNode }) {
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className={bred ? "t4160-figur" : undefined} style={{ width: "100%", height: "auto", display: "block", maxWidth: w }}>
+    <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} className={bred ? "t4160-figur" : undefined} style={{ width: w, height: "auto", display: "block", maxWidth: "100%" }}>
       <title>{label}</title>
       <defs>
         <marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
