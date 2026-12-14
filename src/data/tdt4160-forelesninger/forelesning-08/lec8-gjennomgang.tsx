@@ -1,26 +1,98 @@
 import { useState } from "react";
 import { ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
+import { Klokkeoversikt, type KlokkeVisning } from "../shared/klokkesyklus";
 import { STEG_ROLLE } from "../forelesning-07/lec7-oppsett";
 import { FEIL_FARGE } from "./lec8-stil";
-import { skriverRegister, type Dyn, type Resultat, type Rad, type Spor } from "./lec8-logikk";
+import { skriverRegister, type Dyn, type Resultat, type Spor, type Start, type Statisk } from "./lec8-logikk";
+import type { Gruppe } from "./lec8-klokke";
 
-// Steg for steg gjennom ett eksempel, sykel for sykel. Forrige og Neste går ett steg om gangen.
-// Hver sykel viser hvilken instruksjon som er i hvert steg, hvilke registre som er skrevet, og hvor verdiene kommer fra.
-// Farger: instruksjon er fiolett, registeret som leses er grønt, registeret som skrives er blågrønt, verdier er blå,
-// videresending er oransje, og stans og tømte instruksjoner er amber og grå.
+// Samlebåndseksempler i forelesning 8. Hvert eksempel har samme oppbygning:
+// 1. Programmet, med hele assemblykoden og startverdiene.
+// 2. Klokkesyklusoversikten uten farer, der hver instruksjon starter én sykel etter den forrige.
+// 3. Farene uten tiltak, med stiplede avhengighetspiler og røde feil.
+// 4. Tiltaket (videresending, stans eller flush), med oransje videresendingspiler, stans og tømte instruksjoner.
+// 5. Steg for steg: Forrige og Neste markerer én klokkesyklus i oversikten, og samlebåndsfiguren viser samme sykel.
+
+// Programlisting: hele assemblyprogrammet, med startverdiene til registrene. Ikke utførte instruksjoner står også.
+export function Programlisting({ program, start, merknad = {}, navn = {} }: {
+  program: Statisk[];
+  start?: Start;
+  merknad?: Record<string, string>;
+  navn?: Record<number, string>;
+}) {
+  const regs = Object.entries(start?.regs ?? {});
+  return (
+    <div className="t4160-f8-program">
+      <p className="t4160-f8-tekst-dempet">Programmet</p>
+      <table className="t4160-tabell t4160-f8-programtabell">
+        <thead>
+          <tr><th>Adresse</th><th>Instruksjon</th><th>Merknad</th></tr>
+        </thead>
+        <tbody>
+          {program.map(p => (
+            <tr key={p.adresse}>
+              <td>{p.adresse}</td>
+              <td><code>{p.tekst}</code></td>
+              <td>{merknad[p.adresse] ?? ""}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {regs.length > 0 && (
+        <div className="t4160-f8-startregs" aria-label="Startverdier">
+          {regs.map(([reg, verdi]) => (
+            <span key={reg} className="t4160-chip" style={brikkeStil(ROLLE_FOR.verdi)}>
+              <strong>{navn[Number(reg)] ?? `x${reg}`}</strong> = {verdi}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Eksempelet: programmet, de statiske oversiktene, og til slutt den stegvise gjennomgangen.
+export function Eksempel({ tittel, program, start, merknad, navn, grupper, steg }: {
+  tittel: string;
+  program: Statisk[];
+  start?: Start;
+  merknad?: Record<string, string>;
+  navn?: Record<number, string>;
+  grupper: Gruppe[];
+  steg?: { tittel: string; spor: Spor; sim: Resultat; forklaringer: string[]; visning?: KlokkeVisning };
+}) {
+  return (
+    <div className="t4160-eksempel">
+      <Programlisting program={program} start={start} merknad={merknad} navn={navn} />
+      {grupper.map(g => (
+        <div key={g.tittel} className="t4160-f8-gruppe">
+          <h4>{g.tittel}</h4>
+          <div className="t4160-f8-tekst">{g.tekst}</div>
+          <Klokkeoversikt rader={g.rader} sykler={g.sykler} visning={g.visning} tittel={`${tittel}: ${g.tittel}`} />
+        </div>
+      ))}
+      {steg && (
+        <div className="t4160-f8-gruppe">
+          <h4>{steg.tittel}</h4>
+          <Gjennomgang tittel={`${tittel}: ${steg.tittel}`} spor={steg.spor} sim={steg.sim} forklaringer={steg.forklaringer} navn={navn} visning={steg.visning} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---- Stegvis gjennomgang ----
 
 type Stadium = "IF" | "ID" | "EX" | "MEM" | "WB";
 const STADIER: Stadium[] = ["IF", "ID", "EX", "MEM", "WB"];
-
-// Venstre kant til hvert steg, bredde og midtpunkt for hvert pipeline-register mellom stegene.
 const X: Record<Stadium, number> = { IF: 38, ID: 174, EX: 310, MEM: 446, WB: 582 };
 const BREDDE = 100;
 const TOPP = 74;
 const HOYDE = 96;
 const REGISTER_X: Record<string, number> = { "IF/ID": 156, "ID/EX": 292, "EX/MEM": 428, "MEM/WB": 564 };
 
-// Celle i diagrammet til stadium. Stans (S) står i ID, og tømt (F) står i IF eller ID.
-function stadiumFor(r: Rad, c: number): { steg: Stadium; status: "normal" | "stans" | "tømt" } | null {
+// Stadiet en celle står i ved en gitt sykel. Stans står i ID, og tømt står i IF eller ID.
+function stadiumFor(r: { celler: { c: number; s: string }[] }, c: number): { steg: Stadium; status: "normal" | "stans" | "tømt" } | null {
   const celle = r.celler.find(x => x.c === c);
   if (!celle) return null;
   if (celle.s === "F") {
@@ -31,7 +103,7 @@ function stadiumFor(r: Rad, c: number): { steg: Stadium; status: "normal" | "sta
   return { steg: steg[celle.s], status: celle.s === "S" ? "stans" : "normal" };
 }
 
-// Verdien i registeret etter sykel c. Skrivingen skjer i WB, og første halvdel av sykelen.
+// Registerverdiene etter sykel c. Skrivingen er synlig fra WB-sykelen.
 function registerVerdier(spor: Spor, sim: Resultat, c: number, navn: Record<number, string>) {
   const kjente = new Set<number>();
   for (const d of spor.dyn) {
@@ -40,7 +112,7 @@ function registerVerdier(spor: Spor, sim: Resultat, c: number, navn: Record<numb
     if (skriverRegister(d) && d.rd) kjente.add(d.rd);
   }
   for (const r of Object.keys(spor.start.regs ?? {})) kjente.add(Number(r));
-  const ut = [...kjente].sort((a, b) => a - b).map(reg => {
+  return [...kjente].sort((a, b) => a - b).map(reg => {
     let verdi: number | null = spor.start.regs?.[reg] ?? null;
     let endret = false;
     for (const r of sim.rader) {
@@ -52,10 +124,9 @@ function registerVerdier(spor: Spor, sim: Resultat, c: number, navn: Record<numb
     }
     return { reg, navn: navn[reg] ?? `x${reg}`, verdi, endret };
   });
-  return ut;
 }
 
-// Pilene for videresending: kilden er EX/MEM eller MEM/WB, og målet er inngangen til ALU i EX.
+// Videresendingene i sykel c: kilden er EX/MEM eller MEM/WB, og målet er ALU-inngangen i EX.
 function videresendinger(sim: Resultat, c: number) {
   const ut: Array<{ fra: "EX/MEM" | "MEM/WB"; reg: number }> = [];
   for (const r of sim.rader) {
@@ -67,19 +138,21 @@ function videresendinger(sim: Resultat, c: number) {
   return ut;
 }
 
-export function Gjennomgang({ spor, sim, forklaringer, navn = {}, tittel }: {
+// Stegvis gjennomgang: klokkesyklusoversikten med markert sykel, samlebåndsfiguren og registerfila.
+export function Gjennomgang({ tittel, spor, sim, forklaringer, navn = {}, visning = { videresending: true, feil: true } }: {
+  tittel: string;
   spor: Spor;
   sim: Resultat;
   forklaringer: string[];
   navn?: Record<number, string>;
-  tittel: string;
+  visning?: KlokkeVisning;
 }) {
   const maks = sim.sykler;
   const [c, setC] = useState(1);
   const forrige = () => setC(x => Math.max(1, x - 1));
   const neste = () => setC(x => Math.min(maks, x + 1));
 
-  const plasser: Record<Stadium, Array<{ r: Rad; status: "normal" | "stans" | "tømt" }>> = { IF: [], ID: [], EX: [], MEM: [], WB: [] };
+  const plasser: Record<Stadium, Array<{ r: (typeof sim.rader)[number]; status: "normal" | "stans" | "tømt" }>> = { IF: [], ID: [], EX: [], MEM: [], WB: [] };
   for (const r of sim.rader) {
     const s = stadiumFor(r, c);
     if (s) plasser[s.steg].push({ r, status: s.status });
@@ -88,13 +161,19 @@ export function Gjennomgang({ spor, sim, forklaringer, navn = {}, tittel }: {
   const regs = registerVerdier(spor, sim, c, navn);
   const pilStil = rolleStil(ROLLE_FOR.valg);
   const stansStil = rolleStil(ROLLE_FOR.tilstand);
-  const bokStil = { fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 1.2 } as const;
 
   return (
     <div className="t4160-f8-gjenn" role="group" aria-label={tittel}>
-      <div className="t4160-f8-gjenn-hode">
+      <Klokkeoversikt rader={sim.rader} sykler={sim.sykler} visning={visning} aktiv={c} tittel={tittel} forklaring={false} />
+
+      <div className="t4160-f8-gjenn-knapper">
+        <button type="button" className="t4160-knapp" onClick={forrige} disabled={c === 1}>Forrige</button>
         <span className="t4160-f8-tekst-dempet">Sykel {c} av {maks}</span>
+        <button type="button" className="t4160-knapp" onClick={neste} disabled={c === maks}>Neste</button>
+        <button type="button" className="t4160-knapp" onClick={() => setC(1)} disabled={c === 1}>Nullstill</button>
       </div>
+
+      <p className="t4160-f8-gjenn-forklaring"><strong>Sykel {c}:</strong> {forklaringer[c - 1] ?? ""}</p>
 
       <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Samlebåndet i sykel ${c}`} className="t4160-f8-svg t4160-f8-svg-bred">
         <defs>
@@ -105,29 +184,29 @@ export function Gjennomgang({ spor, sim, forklaringer, navn = {}, tittel }: {
 
         {STADIER.map(s => (
           <g key={s}>
-            <text x={X[s] + BREDDE / 2} y={TOPP - 10} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: rolleStil(STEG_ROLLE[s]).tekst }}>{s}</text>
-            <rect x={X[s]} y={TOPP} width={BREDDE} height={HOYDE} rx={10} style={bokStil} />
+            <text x={X[s] + BREDDE / 2} y={TOPP - 10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: rolleStil(STEG_ROLLE[s]).tekst }}>{s}</text>
+            <rect x={X[s]} y={TOPP} width={BREDDE} height={HOYDE} rx={10} style={{ fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 1.2 }} />
             {plasser[s].map(p => {
               const rs = rolleStil(STEG_ROLLE[s]);
               const stil = p.status === "tømt"
                 ? { fill: "transparent", stroke: "var(--muted)" }
                 : p.status === "stans" ? { fill: stansStil.bg, stroke: stansStil.c } : { fill: rs.bg, stroke: rs.c };
-              const y = TOPP;
-              // I ID vises bare lesing som er feil. I EX vises hvor videresendt verdi kommer fra.
               const kilder = p.r.kilder.filter(k => (s === "ID" ? k.feil : (s === "EX" && (k.fra === "EX/MEM" || k.fra === "MEM/WB"))));
               const kildeTekst = p.status === "normal"
-                ? kilder.slice(0, 2).map(k => (k.feil ? `${navn[k.reg] ?? "x" + k.reg} = ${k.verdi} (feil)` : `${navn[k.reg] ?? "x" + k.reg} fra ${k.fra}`))
+                ? kilder.slice(0, 2).map(k => (k.feil ? `${navn[k.reg] ?? "x" + k.reg} = feil` : `${navn[k.reg] ?? "x" + k.reg} fra ${k.fra}`))
                 : [];
               return (
                 <g key={p.r.navn + s}>
-                  <rect x={X[s] + 6} y={y + 18} width={BREDDE - 12} height={HOYDE - 26} rx={8}
+                  <rect x={X[s] + 6} y={TOPP + 18} width={BREDDE - 12} height={HOYDE - 26} rx={8}
                     style={{ ...stil, strokeWidth: 2, strokeDasharray: p.status === "tømt" || p.status === "stans" ? "4 3" : undefined }} />
-                  <text x={X[s] + BREDDE / 2} y={y + 36} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fontWeight: 800, fill: rs.tekst }}>{p.status === "tømt" ? "Feil vei" : p.r.navn}</text>
-                  {p.status !== "tømt" && <text x={X[s] + BREDDE / 2} y={y + 50} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 9, fill: rs.tekst }}>{p.r.tekst}</text>}
-                  <text x={X[s] + BREDDE / 2} y={y + 64} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 9, fontWeight: 700, fill: p.status === "stans" ? stansStil.tekst : p.status === "tømt" ? FEIL_FARGE : rs.tekst }}>
+                  <text x={X[s] + BREDDE / 2} y={TOPP + 36} textAnchor="middle" style={{ fontSize: 12, fontWeight: 800, fill: rs.tekst }}>
+                    {p.status === "tømt" ? "Feil vei" : p.r.navn}
+                  </text>
+                  {p.status !== "tømt" && <text x={X[s] + BREDDE / 2} y={TOPP + 50} textAnchor="middle" style={{ fontSize: 9, fill: rs.tekst }}>{p.r.tekst}</text>}
+                  <text x={X[s] + BREDDE / 2} y={TOPP + 64} textAnchor="middle" style={{ fontSize: 9, fontWeight: 700, fill: p.status === "stans" ? stansStil.tekst : p.status === "tømt" ? FEIL_FARGE : rs.tekst }}>
                     {p.status === "stans" ? "stans" : p.status === "tømt" ? "tømt" : kildeTekst[0] ?? ""}
                   </text>
-                  {kildeTekst[1] && <text x={X[s] + BREDDE / 2} y={y + 76} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 9, fill: rs.tekst }}>{kildeTekst[1]}</text>}
+                  {kildeTekst[1] && <text x={X[s] + BREDDE / 2} y={TOPP + 76} textAnchor="middle" style={{ fontSize: 9, fill: rs.tekst }}>{kildeTekst[1]}</text>}
                 </g>
               );
             })}
@@ -137,7 +216,7 @@ export function Gjennomgang({ spor, sim, forklaringer, navn = {}, tittel }: {
         {Object.entries(REGISTER_X).map(([navnReg, x]) => (
           <g key={navnReg}>
             <rect x={x - 5} y={TOPP} width={10} height={HOYDE} rx={2} style={{ fill: "var(--muted)", opacity: 0.35 }} />
-            <text x={x} y={TOPP + HOYDE + 14} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 10, fill: "var(--muted)" }}>{navnReg}</text>
+            <text x={x} y={TOPP + HOYDE + 14} textAnchor="middle" style={{ fontSize: 10, fill: "var(--muted)" }}>{navnReg}</text>
           </g>
         ))}
 
@@ -159,33 +238,6 @@ export function Gjennomgang({ spor, sim, forklaringer, navn = {}, tittel }: {
           </span>
         ))}
       </div>
-
-      <p className="t4160-f8-gjenn-forklaring"><strong>Sykel {c}:</strong> {forklaringer[c - 1] ?? ""}</p>
-
-      <div className="t4160-f8-gjenn-knapper">
-        <button type="button" className="t4160-knapp" onClick={forrige} disabled={c === 1}>Forrige</button>
-        <button type="button" className="t4160-knapp" onClick={neste} disabled={c === maks}>Neste</button>
-        <button type="button" className="t4160-knapp" onClick={() => setC(1)} disabled={c === 1}>Nullstill</button>
-      </div>
     </div>
-  );
-}
-
-// Fargene som brukes i alle eksemplene, med ord i stedet for farge alene.
-export function Fargeforklaring() {
-  const rader: Array<{ rolle: Parameters<typeof brikkeStil>[0]; tekst: string }> = [
-    { rolle: ROLLE_FOR.instruksjon, tekst: "instruksjon" },
-    { rolle: ROLLE_FOR.kilde, tekst: "register som leses" },
-    { rolle: ROLLE_FOR.mål, tekst: "register som skrives" },
-    { rolle: ROLLE_FOR.verdi, tekst: "verdi" },
-    { rolle: ROLLE_FOR.valg, tekst: "videresending" },
-    { rolle: ROLLE_FOR.tilstand, tekst: "stans" },
-  ];
-  return (
-    <ul className="t4160-f8-forklaring t4160-f8-fargeforklaring" aria-label="Fargeforklaring">
-      {rader.map(r => (
-        <li key={r.tekst}><span className="t4160-chip" style={brikkeStil(r.rolle)}>{r.tekst}</span></li>
-      ))}
-    </ul>
   );
 }

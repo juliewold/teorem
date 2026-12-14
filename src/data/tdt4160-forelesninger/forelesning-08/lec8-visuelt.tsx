@@ -2,39 +2,21 @@ import { ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
 import { STEG_ROLLE } from "../forelesning-07/lec7-oppsett";
 import { ImemSymbol, MuxSymbol, PcSymbol, RegSymbol } from "../forelesning-04/datasti-symboler";
 import { type Celle, type Resultat } from "./lec8-logikk";
+import { Klokkeoversikt, type KlokkeVisning } from "../shared/klokkesyklus";
 import { CELLE_NAVN, FEIL_FARGE, cellStil } from "./lec8-stil";
 
 // Figurer og tidsdiagram i forelesning 8. Fargene er de samme som i forelesning 7: IF, ID, EX, MEM og WB
 // har faste farger. Stans (boble), feil vei og videresending har egne, nedtonede markeringer.
 
-// Samlebåndsdiagram: en rad per instruksjon, en kolonne per sykel. Feil vei vises med tømt-markering.
-export function Diagram({ sim, sykel, etikett }: { sim: Resultat; sykel?: number; etikett: string }) {
-  const sykler = sim.sykler;
-  return (
-    <div className="t4160-f8-scroll">
-    <div className="t4160-f7-diagram t4160-f8-diagram" style={{ gridTemplateColumns: `minmax(170px, max-content) repeat(${sykler}, minmax(34px, 1fr))` }} role="table" aria-label={etikett}>
-      <div className="t4160-f7-celle t4160-f7-hode" role="columnheader">Instruksjon</div>
-      {Array.from({ length: sykler }, (_, c) => (
-        <div key={c} className={`t4160-f7-celle t4160-f7-hode${c + 1 === sykel ? " is-aktiv" : ""}`} role="columnheader">{c + 1}</div>
-      ))}
-      {sim.rader.map((rad, i) => (
-        <div key={i} className="t4160-f7-rad-diagram" style={{ display: "contents" }}>
-          <div className={`t4160-f7-celle t4160-f7-instr${rad.feilVei ? " t4160-f8-feilvei" : ""}`} role="rowheader">
-            {rad.feilVei ? <span className="t4160-f8-tekst-dempet">{rad.navn}</span> : <code>{rad.navn}</code>} {rad.feilVei ? "" : rad.tekst}
-          </div>
-          {Array.from({ length: sykler }, (_, c) => {
-            const cel = rad.celler.find(x => x.c === c + 1);
-            return (
-              <div key={c} className={`t4160-f7-celle${c + 1 === sykel ? " is-aktiv" : ""}`} role="cell">
-                {cel && <span className="t4160-chip" style={cellStil(cel.s)} title={CELLE_NAVN[cel.s]}>{cel.s}</span>}
-              </div>
-            );
-          })}
-        </div>
-      ))}
-    </div>
-    </div>
-  );
+// Samlebåndsdiagram: instruksjonene nedover, klokkesyklusene bortover. Det er den samme klokkesyklusoversikten som
+// brukes i eksemplene, så eksamenskort og simuleringer følger samme standard. Videresending og feil lesing markeres.
+export function Diagram({ sim, sykel, etikett, visning = { videresending: true, feil: true } }: {
+  sim: Resultat;
+  sykel?: number;
+  etikett: string;
+  visning?: KlokkeVisning;
+}) {
+  return <Klokkeoversikt rader={sim.rader} sykler={sim.sykler} aktiv={sykel} tittel={etikett} visning={visning} forklaring={false} />;
 }
 
 export function Tegnforklaring() {
