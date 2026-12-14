@@ -1,4 +1,5 @@
-import { NodeKjede, OriginalFigur, Samlebaand, SeEtter, Verdi, type CelleType } from "../felles/figurer";
+import { AnnotertFigur, NodeKjede, OriginalFigur, Samlebaand, SeEtter, Verdi, type CelleType, type FigurTrinn } from "../felles/figurer";
+import { FIGURFARGE as F } from "../felles/figurfarger";
 import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 import { K26_MINNE, SAMLEBAAND_BASIS, lenketListeSum, samlebaandSykler, ytelsesforbedring } from "./k26-logikk";
 
@@ -8,6 +9,47 @@ const KJEDE = lenketListeSum(K26_MINNE, START);
 const TOTAL = samlebaandSykler(SAMLEBAAND_BASIS);
 const OPTIMERT = samlebaandSykler({ ...SAMLEBAAND_BASIS, iterasjonSykler: SAMLEBAAND_BASIS.iterasjonSykler - 1 });
 const FORBEDRING = ytelsesforbedring(TOTAL, OPTIMERT);
+
+// Koordinatene for samlebåndsfiguren (1354 × 608). Figuren viser også kodelisten til venstre, og den står urørt.
+// Markeringene viser stall i 5.4, videresending etter stallen og hoppet som tømmer IF og ID.
+type Punkt = [number, number];
+const K26_SAMLEBAAND_TRINN: FigurTrinn[] = [
+  {
+    tittel: "Stall: L4 (add x8) venter én sykel",
+    forklaring: "L4 leser x7 rett etter at L3 (lw) har lest den. Faredeteksjonsenheten holder PC og IF/ID og setter en boble inn i ID/EX.",
+    markeringer: [
+      { form: "boks", x: 605, y: 24, w: 95, h: 54, farge: F.rod },
+      { form: "boks", x: 535, y: 200, w: 25, h: 298, farge: F.rod },
+      { form: "boks", x: 797, y: 135, w: 23, h: 57, farge: F.rod },
+      { form: "boks", x: 859, y: 118, w: 28, h: 381, farge: F.rod },
+      { form: "pil", punkter: [[913, 155], [913, 52], [700, 52]] as Punkt[], farge: F.rod },
+      { form: "pil", punkter: [[603, 38], [410, 38], [410, 318]] as Punkt[], farge: F.rod },
+      { form: "pil", punkter: [[603, 62], [550, 62], [550, 200]] as Punkt[], farge: F.rod },
+      { form: "pil", punkter: [[700, 65], [805, 65], [806, 135]] as Punkt[], farge: F.rod },
+    ],
+  },
+  {
+    tittel: "Videresending av x7 etter stallen",
+    forklaring: "Nå er lw (L3) i MEM/WB, og x7 er klar. Videresendingsenheten sender verdien inn i ALU, og L4 kan kjøres.",
+    markeringer: [
+      { form: "boks", x: 1240, y: 186, w: 26, h: 313, farge: F.lilla },
+      { form: "boks", x: 1005, y: 500, w: 85, h: 56, farge: F.lilla },
+      { form: "boks", x: 971, y: 308, w: 19, h: 70, farge: F.lilla },
+      { form: "pil", punkter: [[1253, 499], [1253, 540], [1090, 540]] as Punkt[], farge: F.lilla },
+      { form: "pil", punkter: [[1020, 500], [1020, 390], [990, 390], [990, 378]] as Punkt[], farge: F.lilla },
+    ],
+  },
+  {
+    tittel: "bne tar hoppet: IF og ID tømmes",
+    forklaring: "bne avgjøres i EX. Instruksjonene som er hentet etter bne, er feil, og IF og ID tømmes. Det koster 2 sykler per hopp.",
+    markeringer: [
+      { form: "boks", x: 859, y: 118, w: 28, h: 381, farge: F.oransje },
+      { form: "boks", x: 535, y: 200, w: 25, h: 298, farge: F.oransje },
+      { form: "boks", x: 1000, y: 250, w: 80, h: 98, farge: F.oransje },
+      { form: "pil", punkter: [[887, 300], [1000, 300]] as Punkt[], farge: F.oransje },
+    ],
+  },
+];
 
 const hex = (adresse: number) => "0x" + adresse.toString(16).padStart(8, "0");
 
@@ -37,10 +79,13 @@ export function K26Oppgave5() {
         alt="Tabeller over registerverdier (x5 og x8) og minneinnhold ved start av programmet"
         tekst={<>Registerverdiene og minneverdiene når programmet starter. Tabellene står øverst i oppgaven.</>}
       />
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k26/k26-5-samlebaand.png"
         alt="Kodelisten L1 til L7 og en samlebåndsprosessor med forwarding og hazard detection"
         tekst={<>Assemblyprogrammet L1 til L7, og samlebåndsarkitekturen. L1 er bare etiketten <code>loop:</code>.</>}
+        bredde={1354}
+        hoyde={608}
+        trinn={K26_SAMLEBAAND_TRINN}
       />
       <p className="eks-merk">
         I denne oppgaven tar vi for oss assemblyprogrammet og samlebåndsarkitekturen over. Tabellene øverst på siden angir de relevante registerverdiene og minneverdiene når assemblyprogrammet starter.
@@ -121,11 +166,11 @@ export function K26Oppgave5() {
         kildenote={<>Følger løsningsforslaget. Løsningsforslaget godtar andre rimelige antagelser, så lenge de er konsekvent brukt. Forklaringen står i 5.4.</>}
         steg={
           <Losning>
-            <Steg tittel="Del opp i faser" hvorfor="Programmet er en løkke som kjøres fire ganger, med en hoppstraff for hvert hopp som tas. Vi legger sammen fasene.">
-              <p>Total = iterasjoner · sykler per iterasjon + hopp som tas · hoppstraff + tømming etter siste iterasjon</p>
+            <Steg tittel="Del opp i faser" hvorfor="Løkka kjøres fire ganger, og hvert hopp som tas koster 2 sykler. I tillegg kommer 4 sykler for å fylle samlebåndet og 1 sykel for andi, som ikke er del av løkka.">
+              <p>Total = iterasjoner · sykler per iterasjon + hopp som tas · hoppstraff + fylling og andi</p>
             </Steg>
             <Steg tittel="Sett inn tallene" hvorfor="Formelen gir samme tall som den detaljerte tidslinjen i 5.4. Vi viser begge for å kontrollere hverandre.">
-              <p>{SAMLEBAAND_BASIS.iterasjoner} · {SAMLEBAAND_BASIS.iterasjonSykler} + {SAMLEBAAND_BASIS.taken} · {SAMLEBAAND_BASIS.hoppstraff} + {SAMLEBAAND_BASIS.tomgang} = <Verdi rolle="tilstand">{TOTAL}</Verdi></p>
+              <p>{SAMLEBAAND_BASIS.iterasjoner} · {SAMLEBAAND_BASIS.iterasjonSykler} + {SAMLEBAAND_BASIS.taken} · {SAMLEBAAND_BASIS.hoppstraff} + ({SAMLEBAAND_BASIS.tomgang} = 4 + 1) = <Verdi rolle="tilstand">{TOTAL}</Verdi></p>
             </Steg>
           </Losning>
         }
@@ -165,14 +210,15 @@ export function K26Oppgave5() {
               <table className="eks-tabell-liten">
                 <thead><tr><th scope="col">Fase</th><th scope="col">Sykler</th><th scope="col">Syklus</th></tr></thead>
                 <tbody>
-                  <tr><td>Iterasjon 1 (L2–L6, med stall)</td><td>6</td><td>1–6</td></tr>
-                  <tr><td>Hopp tas (bne), tømmer L7</td><td>2</td><td>7–8</td></tr>
-                  <tr><td>Iterasjon 2</td><td>6</td><td>9–14</td></tr>
-                  <tr><td>Hopp tas</td><td>2</td><td>15–16</td></tr>
-                  <tr><td>Iterasjon 3</td><td>6</td><td>17–22</td></tr>
-                  <tr><td>Hopp tas</td><td>2</td><td>23–24</td></tr>
-                  <tr><td>Iterasjon 4 (bne tas ikke)</td><td>6</td><td>25–30</td></tr>
-                  <tr><td>Tømming: bne og andi fullføres</td><td>5</td><td>31–35</td></tr>
+                  <tr><td>Samlebåndet fylles</td><td>4</td><td>1–4</td></tr>
+                  <tr><td>Iterasjon 1 (L2–L6, med én stall)</td><td>6</td><td>5–10</td></tr>
+                  <tr><td>Hoppstraff (bne tas)</td><td>2</td><td>11–12</td></tr>
+                  <tr><td>Iterasjon 2</td><td>6</td><td>13–18</td></tr>
+                  <tr><td>Hoppstraff (bne tas)</td><td>2</td><td>19–20</td></tr>
+                  <tr><td>Iterasjon 3</td><td>6</td><td>21–26</td></tr>
+                  <tr><td>Hoppstraff (bne tas)</td><td>2</td><td>27–28</td></tr>
+                  <tr><td>Iterasjon 4 (bne tas ikke)</td><td>6</td><td>29–34</td></tr>
+                  <tr><td>Siste instruksjon (andi)</td><td>1</td><td>35</td></tr>
                 </tbody>
               </table>
               <p>Summen er 4 · 6 + 3 · 2 + 5 = <Verdi rolle="tilstand">{TOTAL}</Verdi> klokkesykler.</p>
