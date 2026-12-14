@@ -63,7 +63,7 @@ export function FigurAdresse({ f, adr, visBits = true }: { f: Format; adr?: numb
   const hex = verdi ? `0x${(adr ?? 0).toString(16).toUpperCase().padStart(Math.ceil(n / 4), "0")}` : "";
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${W} ${hoyde}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`Adresseformat med ${n} bit: ${deler.map(d => `${d.navn} ${d.bits} bit`).join(", ")}`}>
+      <svg viewBox={`0 0 ${W} ${hoyde}`} width={W} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`Adresseformat med ${n} bit: ${deler.map(d => `${d.navn} ${d.bits} bit`).join(", ")}`}>
         {deler.map(d => {
           const s = FARGE[d.farge];
           const venstre = venstreX(d.hoy);
@@ -128,7 +128,7 @@ export function FigurAmatBidrag({ trinn, total }: { trinn: ReturnType<typeof ama
   const farger: Rolle[] = [ROLLE_FOR.verdi, ROLLE_FOR.kilde, ROLLE_FOR.minne, ROLLE_FOR.valg];
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} 130`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`Gjennomsnittlig aksesstid ${total.toFixed(2)} klokkesykler, delt i bidrag fra hvert nivå`}>
+      <svg viewBox={`0 0 ${w} 130`} width={w} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`Gjennomsnittlig aksesstid ${total.toFixed(2)} klokkesykler, delt i bidrag fra hvert nivå`}>
         {trinn.map((t, k) => {
           const { x: x1, w: w2 } = posisjoner[k];
           const r = rolleStil(farger[k % farger.length]);
@@ -220,7 +220,7 @@ export function Hurtigbufferbilde({ f, r, n, visMinne = true }: { f: Format; r: 
   }
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${W} ${H}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg"
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg"
         aria-label="Hurtigbufferen og hovedminnet: linjene med gyldig-bit, dirty-bit, tag og blokk før og etter tilgangen, og pilene for blokker som hentes inn eller skrives til minnet">
         <defs>
           {[
@@ -320,7 +320,7 @@ export function FigurBegreper() {
   const bytes = Array.from({ length: 16 }, (_, k) => k);
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} 360`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Byte, ord og blokk i minnet, og linje og sett i hurtigbufferen">
+      <svg viewBox={`0 0 ${w} 360`} width={w} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Byte, ord og blokk i minnet, og linje og sett i hurtigbufferen">
         <text x={20} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Minnet: byte, ord og blokk</text>
         {bytes.map(k => {
           const s = rolleStil(ROLLE_FOR.kilde);
@@ -375,7 +375,7 @@ export function FigurAssosiativ() {
   const kol = [140, 255, 370, 485];
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Fire-veis settassosiativ cache: indeksen velger samme sett i alle veiene, tag sammenlignes med hver vei, og 4-til-1-multiplekseren velger dataene fra veien som treffer">
+      <svg viewBox="0 0 640 300" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Fire-veis settassosiativ cache: indeksen velger samme sett i alle veiene, tag sammenlignes med hver vei, og 4-til-1-multiplekseren velger dataene fra veien som treffer">
         <defs>
           <marker id="f10-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
@@ -436,7 +436,7 @@ export function FigurSkriving({ politikk }: { politikk: "tilbake" | "gjennom" })
   const minne = rolleStil(ROLLE_FOR.minne);
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox="0 0 720 176" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg"
+      <svg viewBox="0 0 720 176" width={720} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg"
         aria-label={gjennom ? "Write-through: skriving av 7 til adresse 0 går til både hurtigbufferen og minnet" : "Write-back: skriving av 7 til adresse 0 går bare til hurtigbufferen, og dirty-bit settes"}>
         <defs>
           <marker id="f10-skriv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -490,7 +490,7 @@ export function FigurIntegrasjon() {
   const bredde = 110;
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} 170`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Samlebånd med instruksjonshurtigbuffer i IF og datahurtigbuffer i MEM">
+      <svg viewBox={`0 0 ${w} 170`} width={w} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Samlebånd med instruksjonshurtigbuffer i IF og datahurtigbuffer i MEM">
       {steg.map((s, k) => {
         const x = 10 + k * 125;
         const st = rolleStil(s.r);
@@ -527,7 +527,7 @@ export function FigurMatrise({ seq, rader = 4 }: { seq: { adr: number; type: "L"
   }
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} ${h}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Rekkefølgen matriseelementene skrives i">
+      <svg viewBox={`0 0 ${w} ${h}`} width={w} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Rekkefølgen matriseelementene skrives i">
       {Array.from({ length: n * n }, (_, a) => {
         const r = Math.floor(a / n);
         const c = a % n;

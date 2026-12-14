@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ROLLE_FOR, rolleStil } from "../shared/farger";
-import { SimIntro } from "../shared/simulering";
 
 // Minneteknologiene i T6.2. Tallene er typiske verdier for 2020, fra læreboken (tabell over minneteknologiene).
 const MINNETEKNOLOGIER = [
@@ -10,46 +9,153 @@ const MINNETEKNOLOGIER = [
   { navn: "Magnetisk disk", lav: 5000000, hoy: 20000000, tid: "5 000 000–20 000 000 ns", kost: "$0,01–$0,02 per GiB", volatil: false, celle: "magnetisk lag på en roterende plate", rolle: ROLLE_FOR.tilstand },
 ] as const;
 
-// Aksesstid på logaritmisk skala, med kostnad og egenskaper ved siden av. Ingen tekst ligger over søylene.
-export function FigurTeknologi() {
-  const w = 640;
-  const rad = 62;
-  const h = 80 + MINNETEKNOLOGIER.length * rad + 40;
-  const venstre = 160;
-  const hoyre = 400;
-  const logLav = Math.log10(0.1);
-  const logHoy = Math.log10(3e7);
-  const x = (ns: number) => venstre + ((Math.log10(ns) - logLav) / (logHoy - logLav)) * (hoyre - venstre);
-  const akse: { ns: number; t: string }[] = [
-    { ns: 1, t: "1 ns" }, { ns: 100, t: "100 ns" }, { ns: 10000, t: "10 µs" }, { ns: 1000000, t: "1 ms" },
+// Nummerert markør som knytter en del av figuren til forklaringen under.
+function Markor({ x, y, n }: { x: number; y: number; n: number }) {
+  return (
+    <g>
+      <circle cx={x} cy={y} r={11} style={{ fill: "var(--accent)" }} />
+      <text x={x} y={y + 4} textAnchor="middle" style={{ fill: "#fff", fontSize: 12, fontWeight: 700 }}>{n}</text>
+    </g>
+  );
+}
+
+// Hierarkiet: CPU, cache (SRAM) og hovedminne (DRAM). CPU spør cachen først, og hovedminnet brukes bare ved bom.
+export function FigurHierarki() {
+  const cpu = rolleStil(ROLLE_FOR.tilstand);
+  const sram = rolleStil(ROLLE_FOR.verdi);
+  const dram = rolleStil(ROLLE_FOR.kilde);
+  return (
+    <div className="t4160-f10-bred">
+      <svg viewBox="0 0 640 160" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="CPU spør først cachen (SRAM, 0,5 til 2,5 ns). Ved bom hentes dataen fra hovedminnet (DRAM, 50 til 70 ns), og sendes tilbake via cachen til CPU.">
+        <rect x={10} y={30} width={160} height={80} rx={10} fill={cpu.bg} stroke={cpu.c} strokeWidth={2} />
+        <text x={90} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700 }}>CPU</text>
+        <text x={90} y={86} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>1 ns per syklus</text>
+
+        <line x1={170} y1={60} x2={236} y2={60} stroke="var(--fg)" strokeWidth={2.5} />
+        <polygon points="238,60 228,54 228,66" fill="var(--fg)" />
+        <text x={203} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>spør først</text>
+
+        <rect x={240} y={30} width={170} height={80} rx={10} fill={sram.bg} stroke={sram.c} strokeWidth={2} />
+        <text x={325} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 700 }}>Cache (SRAM)</text>
+        <text x={325} y={80} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>0,5–2,5 ns, lite</text>
+        <text x={325} y={98} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>og raskt</text>
+
+        <line x1={410} y1={60} x2={476} y2={60} stroke="var(--fg)" strokeWidth={2.5} />
+        <polygon points="478,60 468,54 468,66" fill="var(--fg)" />
+        <text x={443} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>bom: hent</text>
+
+        <rect x={480} y={30} width={150} height={80} rx={10} fill={dram.bg} stroke={dram.c} strokeWidth={2} />
+        <text x={555} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hovedminne</text>
+        <text x={555} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>(DRAM)</text>
+        <text x={555} y={98} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>50–70 ns, stort</text>
+
+        <path d="M555 112 V132 H325 V116" fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="5 4" />
+        <polygon points="325,114 319,124 331,124" fill="var(--muted)" />
+        <text x={440} y={148} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>dataen sendes tilbake til CPU</text>
+      </svg>
+    </div>
+  );
+}
+
+// Tidsforskjellen på en lineær skala: én prosessorsyklus, SRAM og DRAM. Den enkleste illustrasjonen i temaet.
+export function FigurTidsforskjell() {
+  const maks = 70;
+  const venstre = 92;
+  const bredde = 430 - venstre - 10;
+  const x = (ns: number) => venstre + (ns / maks) * bredde;
+  const sram = MINNETEKNOLOGIER[0];
+  const dram = MINNETEKNOLOGIER[1];
+  const rader = [
+    { navn: "Prosessor", tekst: "1 ns / syklus", lav: 1, hoy: 1, rolle: ROLLE_FOR.tilstand },
+    { navn: "SRAM", tekst: sram.tid, lav: sram.lav, hoy: sram.hoy, rolle: sram.rolle },
+    { navn: "DRAM", tekst: dram.tid, lav: dram.lav, hoy: dram.hoy, rolle: dram.rolle },
   ];
   return (
-    <div className="t4160-f10-figur-boks">
-      <svg viewBox={`0 0 ${w} ${h}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Minneteknologiene sammenlignet: aksesstid på logaritmisk skala, kostnad per GiB, volatilitet og cellestruktur, med verdier fra 2020">
-        <text x={10} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Typiske verdier i 2020</text>
-        <text x={venstre} y={44} style={{ fill: "var(--muted)", fontSize: 12 }}>Aksesstid (logaritmisk)</text>
-        <text x={440} y={44} style={{ fill: "var(--muted)", fontSize: 12 }}>Kostnad per GiB, 2020</text>
-        <text x={580} y={44} style={{ fill: "var(--muted)", fontSize: 12 }}>Volatilt</text>
-        {akse.map(a => (
-          <g key={a.ns}>
-            <line x1={x(a.ns)} y1={54} x2={x(a.ns)} y2={h - 36} stroke="var(--line)" strokeDasharray="3 4" />
-            <text x={x(a.ns)} y={h - 16} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{a.t}</text>
+    <div className="t4160-f10-kompakt-liten">
+      <svg viewBox="0 0 430 150" width={430} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Tidsforskjell på en lineær skala fra 0 til 70 ns: én prosessorsyklus er 1 ns, SRAM tar 0,5 til 2,5 ns, og DRAM tar 50 til 70 ns">
+        {[0, 20, 40, 60].map(t => (
+          <g key={t}>
+            <line x1={x(t)} y1={6} x2={x(t)} y2={126} stroke="var(--line)" strokeDasharray="3 4" />
+            <text x={x(t)} y={142} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{t === 60 ? "60 ns" : t}</text>
           </g>
         ))}
-        {MINNETEKNOLOGIER.map((m, k) => {
-          const y = 66 + k * rad;
-          const s = rolleStil(m.rolle);
+        {rader.map((r, k) => {
+          const s = rolleStil(r.rolle);
+          const y = 18 + k * 36;
           return (
-            <g key={m.navn}>
-              <text x={10} y={y + 20} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>{m.navn}</text>
-              <text x={10} y={y + 38} style={{ fill: "var(--muted)", fontSize: 11 }}>{m.celle}</text>
-              <rect x={x(m.lav)} y={y + 6} width={Math.max(x(m.hoy) - x(m.lav), 6)} height={20} rx={4} fill={s.bg} stroke={s.c} strokeWidth={2} />
-              <text x={440} y={y + 20} style={{ fill: "var(--fg)", fontSize: 13 }}>{m.kost}</text>
-              <text x={580} y={y + 20} style={{ fill: "var(--fg)", fontSize: 13 }}>{m.volatil ? "ja" : "nei"}</text>
+            <g key={r.navn}>
+              <text x={8} y={y + 16} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>{r.navn}</text>
+              <text x={8} y={y + 31} style={{ fill: "var(--muted)", fontSize: 11 }}>{r.tekst}</text>
+              <rect x={x(r.lav)} y={y + 4} width={Math.max(x(r.hoy) - x(r.lav), 6)} height={20} rx={4} fill={s.bg} stroke={s.c} strokeWidth={2} />
             </g>
           );
         })}
       </svg>
+    </div>
+  );
+}
+
+// Tabellen erstatter den store logaritmiske figuren. Tallene er de samme som i MINNETEKNOLOGIER.
+export function FigurTeknologi() {
+  return (
+    <table className="t4160-tabell">
+      <thead>
+        <tr><th>Teknologi</th><th>Aksesstid</th><th>Kostnad per GiB</th><th>Volatilt</th></tr>
+      </thead>
+      <tbody>
+        {MINNETEKNOLOGIER.map(m => {
+          const s = rolleStil(m.rolle);
+          return (
+            <tr key={m.navn}>
+              <td><strong style={{ color: s.c }}>{m.navn}</strong></td>
+              <td>{m.tid}</td>
+              <td>{m.kost}</td>
+              <td>{m.volatil ? "ja" : "nei"}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}
+
+// SRAM og DRAM side om side. Samme oppgave, to måter å holde én bit på. Ikonene er forenklet, læreboken har figurene lenger ned.
+export function SammenlignMinne() {
+  const s = rolleStil(ROLLE_FOR.verdi);
+  const d = rolleStil(ROLLE_FOR.kilde);
+  return (
+    <div className="t4160-f10-fire">
+      <div className="t4160-f10-kort">
+        <svg viewBox="0 0 220 110" width={220} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg t4160-f10-ikon" aria-label="SRAM: en latch holder verdien så lenge det er strøm">
+          <line x1={12} y1={55} x2={60} y2={55} stroke="var(--muted)" strokeWidth={2} />
+          <text x={36} y={46} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>strøm</text>
+          <rect x={60} y={25} width={110} height={60} rx={8} fill={s.bg} stroke={s.c} strokeWidth={2.5} />
+          <text x={115} y={48} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>latch</text>
+          <text x={115} y={72} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 20, fontWeight: 700 }}>1</text>
+          <line x1={170} y1={55} x2={208} y2={55} stroke="var(--muted)" strokeWidth={2} />
+          <text x={189} y={46} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>ut</text>
+          <text x={110} y={102} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>holder verdien med strøm på</text>
+        </svg>
+        <strong>SRAM</strong>
+        <p>En latch per bit. Raskt, og den trenger ingen refresh. Men 4–6 transistorer per bit gjør den dyr.</p>
+      </div>
+      <div className="t4160-f10-kort">
+        <svg viewBox="0 0 220 110" width={220} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg t4160-f10-ikon" aria-label="DRAM: én transistor og én kondensator. Ladningen lekker ut, så cellen må oppfriskes">
+          <text x={32} y={30} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 10 }}>transistor</text>
+          <rect x={12} y={40} width={40} height={30} rx={4} fill={d.bg} stroke={d.c} strokeWidth={2} />
+          <line x1={52} y1={55} x2={100} y2={55} stroke="var(--muted)" strokeWidth={2} />
+          <line x1={100} y1={36} x2={100} y2={74} stroke="var(--fg)" strokeWidth={3} />
+          <line x1={120} y1={36} x2={120} y2={74} stroke="var(--fg)" strokeWidth={3} />
+          <line x1={120} y1={55} x2={176} y2={55} stroke="var(--muted)" strokeWidth={2} />
+          <line x1={176} y1={55} x2={176} y2={82} stroke="var(--muted)" strokeWidth={2} />
+          <line x1={164} y1={82} x2={188} y2={82} stroke="var(--muted)" strokeWidth={2} />
+          <text x={110} y={24} textAnchor="middle" style={{ fill: d.c, fontSize: 11, fontWeight: 700 }}>ladning</text>
+          <text x={110} y={92} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 10 }}>kondensator</text>
+          <text x={110} y={108} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>ladningen lekker ut</text>
+        </svg>
+        <strong>DRAM</strong>
+        <p>Én transistor og én kondensator per bit. Ladningen lekker ut, så cellen må oppfriskes. Tett og billig, men tregere.</p>
+      </div>
     </div>
   );
 }
@@ -81,73 +187,75 @@ export function SimSram() {
     setMelding(`Leser adresse ${adr}: Dout = ${toBit(rader[adr])}. Ordlinja er aktiv, og verdiene i raden går ut på Dout.`);
   };
 
-  const kol = [{ x: 420, navn: "Q[1]" }, { x: 500, navn: "Q[0]" }];
+  const kol = [{ x: 300, navn: "Q[1]" }, { x: 360, navn: "Q[0]" }];
   const rad = (i: number) => 60 + i * 44;
   return (
     <div className="t4160-f10-sim">
-      <SimIntro eksempel={"En SRAM-celle i en rad med fire celler: adressen velger rad, og latchene lagrer eller viser verdien."} gitt={"Adressen og verdien du velger i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Hvilken rad som aktiveres, og hva som skrives og leses."} />
-      <div className="t4160-f10-kontroller">
-        <div role="group" aria-label="Adresse">
-          <span className="t4160-f10-teller">Adresse</span>
+      <p className="t4160-f10-forklaring">Prøv selv: velg en adresse, sett verdien på Din, og trykk Skriv. Trykk så Les på samme adresse.</p>
+      <div className="t4160-f10-sim-rad">
+        <div className="t4160-f10-kontroller">
+          <div role="group" aria-label="Adresse">
+            <span className="t4160-f10-teller">Adresse</span>
+            <div className="t4160-sim-knapper">
+              {[0, 1, 2, 3].map(a => (
+                <button key={a} type="button" className={`t4160-knapp${adr === a ? " is-aktiv" : ""}`} aria-pressed={adr === a} onClick={() => { setAdr(a); setAktivRad(null); setDout(null); }}>{a}</button>
+              ))}
+            </div>
+          </div>
+          <div role="group" aria-label="Verdi på Din">
+            <span className="t4160-f10-teller">Din (to bit)</span>
+            <div className="t4160-sim-knapper">
+              {[0, 1].map(k => (
+                <button key={k} type="button" className="t4160-knapp" aria-label={`Din[${1 - k}] = ${din[k]}`} onClick={() => setDin(din.map((b, j) => (j === k ? 1 - b : b)))}>
+                  Din[{1 - k}] = {din[k]}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="t4160-sim-knapper">
-            {[0, 1, 2, 3].map(a => (
-              <button key={a} type="button" className={`t4160-knapp${adr === a ? " is-aktiv" : ""}`} aria-pressed={adr === a} onClick={() => { setAdr(a); setAktivRad(null); setDout(null); }}>{a}</button>
-            ))}
+            <button type="button" className="t4160-knapp" onClick={skriv}>Skriv</button>
+            <button type="button" className="t4160-knapp" onClick={les}>Les</button>
           </div>
         </div>
-        <div role="group" aria-label="Verdi på Din">
-          <span className="t4160-f10-teller">Din (to bit)</span>
-          <div className="t4160-sim-knapper">
-            {[0, 1].map(k => (
-              <button key={k} type="button" className="t4160-knapp" aria-label={`Din[${1 - k}] = ${din[k]}`} onClick={() => setDin(din.map((b, j) => (j === k ? 1 - b : b)))}>
-                Din[{1 - k}] = {din[k]}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="t4160-sim-knapper">
-          <button type="button" className="t4160-knapp" onClick={skriv}>Skriv</button>
-          <button type="button" className="t4160-knapp" onClick={les}>Les</button>
-        </div>
-      </div>
-      <div className="t4160-f10-figur-boks">
-        <svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="4 gange 2 SRAM: adressen velger en rad via en dekoder, og rad-latchene leser eller skriver Din og Dout">
-          <rect x={10} y={40} width={90} height={190} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-          <text x={55} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Adresse</text>
-          <text x={55} y={130} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 700 }}>{adr.toString(2).padStart(2, "0")}</text>
-          <text x={55} y={156} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>binært</text>
-          <rect x={130} y={40} width={110} height={190} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-          <text x={185} y={66} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>2-til-4</text>
-          <text x={185} y={84} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>dekoder</text>
-          <line x1={100} y1={135} x2={130} y2={135} stroke="var(--muted)" strokeWidth={2} />
-          {[0, 1, 2, 3].map(i => {
-            const aktiv = aktivRad === i;
-            const s = aktiv ? rolleStil(ROLLE_FOR.valg) : null;
-            return (
-              <g key={i}>
-                <text x={224} y={rad(i) + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13 }}>{i}</text>
-                <line x1={240} y1={rad(i)} x2={420} y2={rad(i)} stroke={s ? s.c : "var(--muted)"} strokeWidth={aktiv ? 4 : 1.5} />
-                {kol.map((k, j) => {
-                  const bit = rader[i][j];
-                  return (
-                    <g key={k.navn}>
-                      <rect x={k.x} y={rad(i) - 15} width={56} height={30} rx={6} fill={aktiv ? s!.bg : "var(--surface)"} stroke={aktiv ? s!.c : "var(--line)"} strokeWidth={aktiv ? 2.5 : 1.5} />
-                      <text x={k.x + 28} y={rad(i) + 5} textAnchor="middle" style={{ fill: aktiv ? s!.tekst : "var(--fg)", fontSize: 15, fontWeight: 700 }}>{bit}</text>
-                    </g>
-                  );
-                })}
+        <div className="t4160-f10-figur-boks">
+          <svg viewBox="0 0 440 270" width={440} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="4 gange 2 SRAM: adressen velger en rad via en dekoder, og rad-latchene leser eller skriver Din og Dout">
+            <rect x={8} y={40} width={72} height={170} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+            <text x={44} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Adresse</text>
+            <text x={44} y={120} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 700 }}>{adr.toString(2).padStart(2, "0")}</text>
+            <text x={44} y={146} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>binært</text>
+            <line x1={80} y1={125} x2={104} y2={125} stroke="var(--muted)" strokeWidth={2} />
+            <rect x={104} y={40} width={84} height={170} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+            <text x={146} y={66} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>2-til-4</text>
+            <text x={146} y={84} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>dekoder</text>
+            {[0, 1, 2, 3].map(i => {
+              const aktiv = aktivRad === i;
+              const s = aktiv ? rolleStil(ROLLE_FOR.valg) : null;
+              return (
+                <g key={i}>
+                  <text x={200} y={rad(i) + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13 }}>{i}</text>
+                  <line x1={208} y1={rad(i)} x2={300} y2={rad(i)} stroke={s ? s.c : "var(--muted)"} strokeWidth={aktiv ? 4 : 1.5} />
+                  {kol.map((k, j) => {
+                    const bit = rader[i][j];
+                    return (
+                      <g key={k.navn}>
+                        <rect x={k.x} y={rad(i) - 15} width={50} height={30} rx={6} fill={aktiv ? s!.bg : "var(--surface)"} stroke={aktiv ? s!.c : "var(--line)"} strokeWidth={aktiv ? 2.5 : 1.5} />
+                        <text x={k.x + 25} y={rad(i) + 5} textAnchor="middle" style={{ fill: aktiv ? s!.tekst : "var(--fg)", fontSize: 15, fontWeight: 700 }}>{bit}</text>
+                      </g>
+                    );
+                  })}
+                </g>
+              );
+            })}
+            {kol.map((k, j) => (
+              <g key={`in-${k.navn}`}>
+                <line x1={k.x + 25} y1={44} x2={k.x + 25} y2={58} stroke="var(--muted)" strokeWidth={2} />
+                <text x={k.x + 25} y={36} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>Din[{1 - j}]={din[j]}</text>
+                <line x1={k.x + 25} y1={222} x2={k.x + 25} y2={236} stroke="var(--muted)" strokeWidth={2} />
+                <text x={k.x + 25} y={254} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>Dout[{1 - j}]={dout ? dout[j] : "–"}</text>
               </g>
-            );
-          })}
-          {kol.map((k, j) => (
-            <g key={`in-${k.navn}`}>
-              <line x1={k.x + 28} y1={44} x2={k.x + 28} y2={58} stroke="var(--muted)" strokeWidth={2} />
-              <text x={k.x + 28} y={36} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>Din[{1 - j}] = {din[j]}</text>
-              <line x1={k.x + 28} y1={236} x2={k.x + 28} y2={252} stroke="var(--muted)" strokeWidth={2} />
-              <text x={k.x + 28} y={266} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>Dout[{1 - j}] = {dout ? dout[j] : "–"}</text>
-            </g>
-          ))}
-        </svg>
+            ))}
+          </svg>
+        </div>
       </div>
       <p className="t4160-f10-forklaring" aria-live="polite">{melding}</p>
       {aktivType === "skriv" && <p className="t4160-merk">Lagringen krever ikke refresh, så lenge det er strøm på brikken.</p>}
@@ -196,37 +304,39 @@ export function SimDram() {
   const hoyde = (ladning / 100) * 124;
   return (
     <div className="t4160-f10-sim">
-      <SimIntro eksempel={"En DRAM-celle med én kondensator og én transistor. Ladningen lekker, og må oppfriskes."} gitt={"Verdien i cellen, valgt i simuleringen. Egen illustrasjon, ikke eksamensoppgave."} finn={"Når verdien er gyldig, og når cellen må oppfriskes."} />
-      <div className="t4160-sim-knapper" role="group" aria-label="Styr DRAM-cellen">
-        <button type="button" className="t4160-knapp" onClick={() => skriv(1)}>Skriv 1</button>
-        <button type="button" className="t4160-knapp" onClick={() => skriv(0)}>Skriv 0</button>
-        <button type="button" className="t4160-knapp" onClick={vent}>La tiden gå</button>
-        <button type="button" className="t4160-knapp" onClick={refresh}>Refresh</button>
-        <button type="button" className="t4160-knapp" onClick={les}>Les</button>
-      </div>
-      <div className="t4160-f10-figur-boks">
-        <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`DRAM-celle med kondensator med ladning ${ladning} av 100`}>
-          <line x1={60} y1={30} x2={320} y2={30} stroke="var(--muted)" strokeWidth={2} />
-          <text x={60} y={20} style={{ fill: "var(--muted)", fontSize: 12 }}>Ordlinje (slås på under skriv, les og refresh)</text>
-          <rect x={150} y={30} width={44} height={26} fill="var(--surface)" stroke={rolleStil(ROLLE_FOR.valg).c} strokeWidth={2} />
-          <text x={172} y={48} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>Transistor</text>
-          <line x1={194} y1={56} x2={194} y2={70} stroke="var(--muted)" strokeWidth={2} />
-          <line x1={320} y1={30} x2={320} y2={210} stroke="var(--muted)" strokeWidth={2} />
-          <text x={326} y={200} style={{ fill: "var(--muted)", fontSize: 12 }}>Bitlinje</text>
-          <line x1={194} y1={70} x2={194} y2={92} stroke="var(--muted)" strokeWidth={2} />
-          <line x1={174} y1={92} x2={214} y2={92} stroke="var(--fg)" strokeWidth={3} />
-          <line x1={174} y1={104} x2={214} y2={104} stroke="var(--fg)" strokeWidth={3} />
-          <line x1={194} y1={104} x2={194} y2={130} stroke="var(--muted)" strokeWidth={2} />
-          <rect x={150} y={130} width={88} height={130} rx={4} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-          <rect x={152} y={258 - hoyde} width={84} height={hoyde} fill={rolleStil(ROLLE_FOR.instruksjon).bg} />
-          <text x={194} y={200} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>{ladning}</text>
-          <text x={260} y={150} style={{ fill: "var(--fg)", fontSize: 13 }}>Kondensator</text>
-          <text x={260} y={168} style={{ fill: "var(--muted)", fontSize: 12 }}>ladning: {ladning} av 100</text>
-          <text x={360} y={60} style={{ fill: "var(--fg)", fontSize: 13 }}>Lagret verdi tolkes som</text>
-          <text x={360} y={90} style={{ fill: "var(--fg)", fontSize: 26, fontWeight: 700 }}>{verdi(ladning)}</text>
-          <text x={360} y={116} style={{ fill: "var(--muted)", fontSize: 12 }}>grense: {DRAM_TERSKEL} av 100</text>
-          {lest !== null && <text x={460} y={90} style={{ fill: rolleStil(ROLLE_FOR.mål).c, fontSize: 16, fontWeight: 700 }}>Les: {lest}</text>}
-        </svg>
+      <p className="t4160-f10-forklaring">Prøv selv: skriv 1, la tiden gå, og se når verdien blir tolket feil. Refresh holder en gyldig verdi oppe, men kan ikke hente tilbake en verdi som allerede er tolket feil.</p>
+      <div className="t4160-f10-sim-rad">
+        <div className="t4160-sim-knapper t4160-f10-sim-kontroll" role="group" aria-label="Styr DRAM-cellen">
+          <button type="button" className="t4160-knapp" onClick={() => skriv(1)}>Skriv 1</button>
+          <button type="button" className="t4160-knapp" onClick={() => skriv(0)}>Skriv 0</button>
+          <button type="button" className="t4160-knapp" onClick={vent}>La tiden gå</button>
+          <button type="button" className="t4160-knapp" onClick={refresh}>Refresh</button>
+          <button type="button" className="t4160-knapp" onClick={les}>Les</button>
+        </div>
+        <div className="t4160-f10-figur-boks">
+          <svg viewBox="40 0 500 220" width={500} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label={`DRAM-celle med kondensator med ladning ${ladning} av 100`}>
+            <line x1={60} y1={30} x2={320} y2={30} stroke="var(--muted)" strokeWidth={2} />
+            <text x={60} y={20} style={{ fill: "var(--muted)", fontSize: 12 }}>Ordlinje (slås på under skriv, les og refresh)</text>
+            <rect x={150} y={30} width={44} height={26} fill="var(--surface)" stroke={rolleStil(ROLLE_FOR.valg).c} strokeWidth={2} />
+            <text x={172} y={48} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>Transistor</text>
+            <line x1={194} y1={56} x2={194} y2={70} stroke="var(--muted)" strokeWidth={2} />
+            <line x1={320} y1={30} x2={320} y2={210} stroke="var(--muted)" strokeWidth={2} />
+            <text x={326} y={200} style={{ fill: "var(--muted)", fontSize: 12 }}>Bitlinje</text>
+            <line x1={194} y1={70} x2={194} y2={92} stroke="var(--muted)" strokeWidth={2} />
+            <line x1={174} y1={92} x2={214} y2={92} stroke="var(--fg)" strokeWidth={3} />
+            <line x1={174} y1={104} x2={214} y2={104} stroke="var(--fg)" strokeWidth={3} />
+            <line x1={194} y1={104} x2={194} y2={130} stroke="var(--muted)" strokeWidth={2} />
+            <rect x={150} y={130} width={88} height={130} rx={4} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
+            <rect x={152} y={258 - hoyde} width={84} height={hoyde} fill={rolleStil(ROLLE_FOR.instruksjon).bg} />
+            <text x={194} y={200} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>{ladning}</text>
+            <text x={260} y={150} style={{ fill: "var(--fg)", fontSize: 13 }}>Kondensator</text>
+            <text x={260} y={168} style={{ fill: "var(--muted)", fontSize: 12 }}>ladning: {ladning} av 100</text>
+            <text x={360} y={60} style={{ fill: "var(--fg)", fontSize: 13 }}>Lagret verdi tolkes som</text>
+            <text x={360} y={90} style={{ fill: "var(--fg)", fontSize: 26, fontWeight: 700 }}>{verdi(ladning)}</text>
+            <text x={360} y={116} style={{ fill: "var(--muted)", fontSize: 12 }}>grense: {DRAM_TERSKEL} av 100</text>
+            {lest !== null && <text x={460} y={90} style={{ fill: rolleStil(ROLLE_FOR.mål).c, fontSize: 16, fontWeight: 700 }}>Les: {lest}</text>}
+          </svg>
+        </div>
       </div>
       <p className="t4160-f10-forklaring" aria-live="polite">{melding}</p>
     </div>
@@ -241,7 +351,7 @@ export function FigurSramCelle() {
   const linje = { stroke: "var(--muted)", strokeWidth: 2, fill: "none" } as const;
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Én SRAM-bit: en OG-port med ordlinje og skrivesignal styrer latchen, og en tristate-buffer kobler Q ut på Dout bare når ordlinja er aktiv">
+      <svg viewBox="0 0 640 220" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Én SRAM-bit: en OG-port med ordlinje og skrivesignal styrer latchen, og en tristate-buffer kobler Q ut på Dout bare når ordlinja er aktiv">
         <text x={20} y={46} style={{ fill: "var(--muted)", fontSize: 12 }}>Ordlinje fra dekoderen</text>
         <path d="M20 60 H380" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
         <path d="M100 60 V128 H120" style={linje} />
@@ -275,6 +385,10 @@ export function FigurSramCelle() {
         <text x={420} y={90} style={{ fill: "var(--muted)", fontSize: 10 }}>slipper Q ut bare når ordlinja er på</text>
 
         <text x={20} y={206} style={{ fill: "var(--muted)", fontSize: 12 }}>Skriving: ordlinje og skrivesignal gir pulsen til C, og latchen tar imot Din. Lesing: tristate slipper Q til Dout.</text>
+        <Markor x={250} y={40} n={1} />
+        <Markor x={150} y={182} n={2} />
+        <Markor x={280} y={74} n={3} />
+        <Markor x={462} y={112} n={4} />
       </svg>
     </div>
   );
@@ -287,7 +401,7 @@ export function FigurDramBrikke() {
   const linje = { stroke: "var(--muted)", strokeWidth: 2, fill: "none" } as const;
   return (
     <div className="t4160-f10-figur-boks">
-      <svg viewBox="0 0 640 290" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="DRAM-brikke: adressen A[10–0] sendes først til radvelgeren via RAS, deretter til multiplekseren via CAS. Radvelgeren velger én rad av 2048 i matrisen, og multiplekseren velger én bit av radlatchene.">
+      <svg viewBox="0 0 640 290" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="DRAM-brikke: adressen A[10–0] sendes først til radvelgeren via RAS, deretter til multiplekseren via CAS. Radvelgeren velger én rad av 2048 i matrisen, og multiplekseren velger én bit av radlatchene.">
         <rect x={20} y={112} width={110} height={56} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
         <text x={75} y={136} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Adresse</text>
         <text x={75} y={154} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>A[10–0]</text>
@@ -318,6 +432,12 @@ export function FigurDramBrikke() {
         <path d="M75 168 V240 H530 V190" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
         <text x={230} y={232} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>CAS</text>
         <text x={230} y={250} style={{ fill: "var(--muted)", fontSize: 10 }}>kolonneadresse, til multiplekseren</text>
+        <Markor x={180} y={80} n={1} />
+        <Markor x={255} y={40} n={2} />
+        <Markor x={415} y={40} n={3} />
+        <Markor x={490} y={130} n={4} />
+        <Markor x={560} y={135} n={5} />
+        <Markor x={470} y={240} n={6} />
       </svg>
     </div>
   );
