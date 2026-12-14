@@ -51,3 +51,37 @@ export function samlebaandTrinn(k: SamlebaandKoordinater): FigurTrinn[] {
     },
   ];
 }
+
+// Stegvis gjennomgang av videresending og faredeteksjon (Forwarding unit og Hazard detection unit).
+// Brukes på figurer med videresendingsenhet. Koordinatene er i pikslene til den originale figuren.
+export type VideresendingKoordinater = {
+  bredde: number;
+  hoyde: number;
+  pc: Boks; ifid: Boks; hazard: Boks; bobleMux: Boks; idex: Boks; muxA: Boks; muxB: Boks; alu: Boks;
+  exmem: Boks; memwb: Boks; fwd: Boks;
+  hazardTilPc: Punkter; hazardTilIfid: Punkter; hazardTilBoble: Punkter; idexMemreadTilHazard: Punkter;
+  exmemRdTilFwd: Punkter; exmemWbTilFwd: Punkter; fwdTilMuxA: Punkter; fwdTilMuxB: Punkter; muxAUt: Punkter;
+  memwbRdTilFwd: Punkter; memwbWbTilFwd: Punkter; memwbTilMuxB: Punkter; muxBUt: Punkter;
+};
+
+export function videresendingTrinn(k: VideresendingKoordinater): FigurTrinn[] {
+  const pil = (punkter: Punkter, farge: string): Markering => ({ form: "pil", punkter, farge });
+  const boks = (b: Boks, farge: string): Markering => ({ form: "boks", ...b, farge });
+  return [
+    {
+      tittel: "Videresending av x1 (linje 11 til 12)",
+      forklaring: "Linje 12 trenger x1 rett etter at linje 11 har regnet den ut. Verdien ligger i EX/MEM. Videresendingsenheten velger den i ALU-multiplekseren i stedet for registerfila.",
+      markeringer: [boks(k.exmem, F.oransje), boks(k.fwd, F.oransje), boks(k.muxA, F.oransje), boks(k.alu, F.oransje), pil(k.exmemRdTilFwd, F.oransje), pil(k.fwdTilMuxA, F.oransje), pil(k.muxAUt, F.oransje)],
+    },
+    {
+      tittel: "Stall ved les-bruk-fare (linje 8 til 9)",
+      forklaring: "Linje 8 er en lw, og verdien er først klar i slutten av MEM. Videresending rekker ikke. Faredeteksjonsenheten stanser PC og IF/ID og setter en boble inn i ID/EX.",
+      markeringer: [boks(k.hazard, F.rod), boks(k.ifid, F.rod), boks(k.bobleMux, F.rod), boks(k.idex, F.rod), pil(k.idexMemreadTilHazard, F.rod), pil(k.hazardTilPc, F.rod), pil(k.hazardTilIfid, F.rod), pil(k.hazardTilBoble, F.rod)],
+    },
+    {
+      tittel: "Videresending av x7 etter stallen",
+      forklaring: "Når linje 8 er i MEM/WB, er x7 klar. Videresendingsenheten henter den derfra inn til ALU, og linje 9 kan kjøres.",
+      markeringer: [boks(k.memwb, F.lilla), boks(k.fwd, F.lilla), boks(k.muxB, F.lilla), boks(k.alu, F.lilla), pil(k.memwbRdTilFwd, F.lilla), pil(k.fwdTilMuxB, F.lilla), pil(k.memwbTilMuxB, F.lilla), pil(k.muxBUt, F.lilla)],
+    },
+  ];
+}
