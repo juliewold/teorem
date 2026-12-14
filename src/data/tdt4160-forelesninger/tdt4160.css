@@ -98,8 +98,6 @@
 .fl-root .t4160-bitrad-visning.is-liten .t4160-felt { min-height: 34px; }
 .fl-root .t4160-felt-rad { display: flex; gap: 2px; min-width: 600px; }
 .fl-root .t4160-felt { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 52px; padding: 4px 2px; border-radius: 6px; color: var(--fg); font-size: 0.74rem; line-height: 1.2; overflow: hidden; }
-.fl-root .t4160-felt-navn { font-weight: 700; white-space: nowrap; }
-.fl-root .t4160-felt-verdi { font-family: ui-monospace, monospace; word-break: break-all; text-align: center; }
 
 .fl-root .t4160-formatkart { display: grid; gap: 10px; margin: 10px 0; }
 .fl-root .t4160-formatrad { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
@@ -141,8 +139,6 @@
 .fl-root .t4160-minnetabell .is-sp td { background: var(--accent-soft); font-weight: 700; }
 .fl-root .t4160-regnett { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 5px; margin: 6px 0; }
 .fl-root .t4160-regcelle { display: flex; justify-content: space-between; align-items: center; padding: 3px 7px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); font-size: 0.82rem; }
-.fl-root .t4160-regcelle span { color: var(--muted); font-family: ui-monospace, monospace; }
-.fl-root .t4160-regcelle strong { font-family: ui-monospace, monospace; }
 .fl-root .t4160-regcelle.is-tom { opacity: 0.45; }
 .fl-root .t4160-regcelle.is-aktiv span, .fl-root .t4160-regcelle.is-aktiv strong { color: inherit; }
 .fl-root .t4160-regcelle.is-endret { outline: 3px solid #d32f2f; outline-offset: 1px; }
@@ -1090,3 +1086,93 @@
 .fl-root .t4160-variabler { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 4px; }
 .fl-root .t4160-variabler li { display: flex; gap: 8px; align-items: baseline; font-size: 0.95rem; }
 .fl-root .t4160-f2 .t4160-m10-kort + .t4160-m10-kort { margin-top: 10px; }
+
+/* Oversiktssider: introduksjon, temakort, figuren som viser sammenhengen, og sammenleggbare seksjoner. */
+.fl-root .t4160-ov { display: block; }
+.fl-root .t4160-ov > section { margin-top: 14px; }
+.fl-root .t4160-ov h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.fl-root .t4160-ov-intro { font-size: 1rem; line-height: 1.55; color: var(--fg); }
+.fl-root .t4160-ov-intro p { margin: 0 0 8px; }
+.fl-root .t4160-ov-intro p:last-child { margin-bottom: 0; }
+
+.fl-root .t4160-ov-nr { font-family: ui-monospace, monospace; font-size: 0.78rem; font-weight: 800; color: var(--accent); letter-spacing: 0.02em; }
+
+.fl-root .t4160-ov-figur { margin: 0; display: grid; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+
+/* Pil til høyre mellom to brikker. Pilen under 2.2 peker ned. */
+
+.fl-root .t4160-ov-supp > h3 { margin-bottom: 4px; }
+.fl-root .t4160-ov-del { margin: 8px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.fl-root .t4160-ov-del > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 8px 12px; font-weight: 700; color: var(--fg); }
+.fl-root .t4160-ov-del > div { padding: 0 12px 12px; line-height: 1.5; }
+.fl-root .t4160-ov-del > div > p:first-child { margin-top: 0; }
+.fl-root .t4160-ov-del h4 { margin: 12px 0 4px; font-size: 0.95rem; }
+.fl-root .t4160-ov-del ul { padding-left: 1.2em; margin: 4px 0; }
+.fl-root .t4160-ov-mal { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 6px; }
+.fl-root .t4160-ov-mal li { padding: 6px 10px; border-left: 3px solid var(--accent); border-radius: 6px; background: var(--bg); font-size: 0.92rem; }
+.fl-root .t4160-ov-delvis { color: var(--muted); font-size: 0.85rem; }
+.fl-root .t4160-ov-del h4 a { color: var(--accent); }
+
+@media (max-width: 720px) {
+  .fl-root .t4160-ov-figur { padding: 8px; }
+  /* Brede figurer skal forbli lesbare på smal skjerm: de scroller i sin egen boks i stedet for å krympe teksten. */
+  .fl-root .t4160-ov-duo-figur { overflow-x: auto; }
+  .fl-root .t4160-ov-duo-figur svg { min-width: 720px; }
+}
+
+/* Oversikt for forelesning 2: pedagogisk introduksjon per tema, med figurer som flyter om på smal skjerm. */
+.fl-root .t4160-ov-seksjon { margin-top: 26px; }
+.fl-root .t4160-ov-seksjon > h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.fl-root .t4160-ov-seksjon > p, .fl-root .t4160-ov-seksjon > ul { margin: 8px 0; }
+.fl-root .t4160-ov-seksjon ul { padding-left: 1.2em; }
+.fl-root .t4160-ov-seksjon li + li { margin-top: 3px; }
+.fl-root .t4160-ov-gaa { display: inline-block; margin-top: 6px; min-height: 36px; line-height: 36px; font-size: 0.9rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+.fl-root .t4160-ov-gaa:hover { text-decoration: underline; }
+.fl-root .t4160-ov-gaa:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.fl-root .t4160-ov-rad { display: flex; flex-wrap: wrap; align-items: stretch; justify-content: center; gap: 6px; }
+.fl-root .t4160-ov-brikke { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 92px; padding: 8px 10px; border-radius: 10px; text-align: center; }
+.fl-root .t4160-ov-brikke strong { font-size: 1rem; }
+.fl-root .t4160-ov-verdi { font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.95rem; }
+.fl-root .t4160-ov-brikke small { font-size: 0.78rem; line-height: 1.25; }
+.fl-root .t4160-ov-op { align-self: center; font-size: 1.2rem; font-weight: 800; color: var(--muted); }
+.fl-root .t4160-ov-merk { margin: 6px 0 0; text-align: center; font-size: 0.88rem; color: var(--muted); }
+.fl-root .t4160-ov-merk code { font-size: 0.85rem; }
+
+.fl-root .t4160-ov-gruppe { display: grid; grid-template-columns: 84px minmax(0, 1fr) 60px; align-items: center; gap: 8px; }
+.fl-root .t4160-ov-etikett { font-size: 0.88rem; font-weight: 700; color: var(--fg); }
+.fl-root .t4160-ov-varig { font-family: ui-monospace, monospace; font-size: 0.88rem; font-weight: 700; text-align: right; color: var(--fg); }
+.fl-root .t4160-ov-kolonne { display: grid; gap: 4px; min-width: 0; }
+.fl-root .t4160-ov-bane { display: flex; gap: 3px; min-width: 0; }
+.fl-root .t4160-ov-oppgave { min-width: 0; min-height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-weight: 700; font-size: 0.85rem; overflow: hidden; white-space: nowrap; }
+.fl-root .t4160-ov-akse { display: grid; grid-template-columns: 84px minmax(0, 1fr) 60px; gap: 8px; margin-top: 4px; }
+.fl-root .t4160-ov-ticks { display: flex; justify-content: space-between; font-family: ui-monospace, monospace; font-size: 0.75rem; color: var(--muted); }
+
+.fl-root .t4160-ov-bitgruppe { display: grid; justify-items: center; gap: 4px; margin-top: 6px; }
+.fl-root .t4160-ov-bitrad { display: flex; gap: 3px; justify-content: center; width: 100%; max-width: 100%; }
+.fl-root .t4160-ov-bitcelle { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; flex: 1 1 0; max-width: 44px; }
+.fl-root .t4160-ov-vekt { font-family: ui-monospace, monospace; font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
+.fl-root .t4160-ov-bit { display: flex; align-items: center; justify-content: center; width: 100%; min-width: 18px; height: 34px; border-radius: 6px; font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.92rem; }
+
+
+@media (max-width: 720px) {
+  .fl-root .t4160-ov-gruppe, .fl-root .t4160-ov-akse { grid-template-columns: 64px minmax(0, 1fr) 52px; gap: 6px; }
+  .fl-root .t4160-ov-brikke { min-width: 80px; }
+  .fl-root .t4160-ov-bit { height: 30px; font-size: 0.85rem; }
+}
+
+
+/* Tekst og figur: ved siden av hverandre på desktop, under hverandre på mobil */
+.fl-root .t4160-ov-duo { display: grid; gap: 12px; align-items: center; }
+.fl-root .t4160-ov-duo-tekst > p:first-child { margin-top: 0; }
+.fl-root .t4160-ov-duo-tekst > p:last-child { margin-bottom: 0; }
+.fl-root .t4160-ov-duo-figur { min-width: 0; }
+@media (min-width: 900px) {
+  .fl-root .t4160-ov-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; }
+}
+
+/* Rader som skal stå på én linje, også på smal skjerm */
+.fl-root .t4160-ov-kompakt .t4160-ov-rad { flex-wrap: nowrap; }
+.fl-root .t4160-ov-kompakt .t4160-ov-brikke { min-width: 0; flex: 1 1 0; padding: 8px 4px; }
+.fl-root .t4160-ov-kompakt .t4160-ov-op { font-size: 1rem; }
+

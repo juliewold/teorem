@@ -1,7 +1,11 @@
+import { KunnskapsTag } from "../shared/innhold";
+import { ForelesningOversikt, OvDuo, OvKjede } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { type ReactNode, useState } from "react";
 import { Figur } from "../shared/innhold";
 import { EksamenD23Avhengigheter, EksamenD25Forklaring, EksamenD25Kontroll, EksamenK22Klokke, EksamenK24Avhengigheter, EksamenK25Sykler, ProvSelvSamleband } from "./lec7-eksamen";
-import { FigurDatastiEnkel, FigurFarer, FigurStegRekke, FigurTidSammenligning, StegBrikke } from "./lec7-visuelt";
+import { FigurDatastiEnkel, FigurFarer, FigurKontrollord, FigurStegRekke, FigurTidSammenligning, StegBrikke } from "./lec7-visuelt";
 import { SimKontrollord, SimSammenligning, SimSamleband, SimYtelse } from "./lec7-sim";
 import { PROGRAM, STEG, samlebandSykler, stegVed, type Steg } from "./lec7-logikk";
 
@@ -29,15 +33,6 @@ function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: 
 function Stegliste({ children }: { children: ReactNode }) {
   return <ol className="t4160-m10-steg">{children}</ol>;
 }
-
-const TRINN = [
-  "Sammenlign de tre prosessorene for samme program, og se hva samlebåndet vinner",
-  "Se de fem stegene og samlebåndsregistrene, og hvem som er i hvert steg",
-  "Følg instruksjonene i klokkesyklustabellen, sykel for sykel",
-  "Se hvordan kontrollordet følger instruksjonen gjennom registrene",
-  "Regn ut klokkeperiode, sykler og speedup, og løs eksamensoppgavene",
-  "Finn avhengighetene i programmet, og se hvilke som blir farer",
-];
 
 // Eksempelet for klokkesyklustabellen: de tre instruksjonene i PROGRAM.kontroll, med registerverdiene som gjør mellomregningene synlige.
 const EKSEMPEL = PROGRAM.kontroll;
@@ -371,34 +366,143 @@ export function Tema76() {
 
 // ---- Oversikten ----
 
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF7() {
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Denne forelesningen handler om samlebåndsprosessoren med fem steg. Den er den vanligste arkitekturen i dag, og den gir høy ytelse med lite ekstra maskinvare.
-      </p>
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
-        <tbody>
-          <tr><td>T5.1 Fordeler og ulemper sammenlignet med flersykel og enkeltsyklus</td><td>Tema 7.1</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T5.1 Oppstartskostnad og balanse mellom steg</td><td>Tema 7.1, 7.3 og 7.5</td><td>22K 1 (klokkeperiode)</td></tr>
-          <tr><td>T5.1 Avhengigheter, og de tre hovedgruppene av farer</td><td>Tema 7.6</td><td>K24 3.2, 23D 4a</td></tr>
-          <tr><td>T5.1 Mikroarkitekturen til 5-stegs samlebåndet</td><td>Tema 7.2</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T5.1 Hvordan kontroll implementeres i samlebåndet</td><td>Tema 7.4</td><td>D25 6.1–6.2</td></tr>
-          <tr><td>T5.1 Sykler, klokkeperiode og CPI for et samlebånd</td><td>Tema 7.3 og 7.5</td><td>K25 3.1, 22K 1</td></tr>
-          <tr><td>T5.1 De fire strategiene for å løse farer</td><td>Tema 7.6, punkt 3 (grunnprinsipp)</td><td>Videresending og stans i F8</td></tr>
-        </tbody>
-      </table>
-      <p className="t4160-merk">
-        Videresending, stans og prediksjon, og oppgavene som bruker dem, står i F8. Læreboken dekker kapittel 4.6 og 4.7 her. Datastien følger figur 4.43 og eksamensfiguren, uten videresendingsmultipleksere, som hører til F8.
-      </p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f7`}
+      intro={<p>Forelesningen handler om samlebåndsprosessoren med fem steg. Den gir høy ytelse med lite ekstra maskinvare, og den er grunnlaget for det neste temaet om farer.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "5.1",
+          title: "Samlebånd og ytelse",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Samlebåndet starter en ny instruksjon før den forrige er ferdig. Den enkelte instruksjonen blir ikke raskere, men det kommer en ny ferdig hver klokkesyklus.</p>
+                  <p>Samlebåndet har oppstartskostnad, og det blir ikke helt likt det ideelle når stegene er ulike.</p>
+                </>
+              }
+              figur={<FigurTidSammenligning />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "5.1",
+          title: "De fem stegene og samlebåndsregistrene",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>De fem stegene er IF, ID, EX, MEM og WB. Mellom hvert steg ligger et register som holder verdiene til neste steg.</p>
+                  <p>Samlebåndsregistrene gjør at flere instruksjoner kan være aktive samtidig.</p>
+                </>
+              }
+              figur={<FigurStegRekke />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "5.1",
+          title: "Tidsdiagrammet: oppstart og tømming",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Tidsdiagrammet viser hvilket steg hver instruksjon er i, til hver klokkesyklus.</p>
+                  <p>Det tar noen sykler før samlebåndet er fullt, og noen sykler å tømme det igjen.</p>
+                </>
+              }
+              figur={<KlokkeTabell />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "5.1",
+          title: "Kontrollsignaler gjennom samlebåndet",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Kontrollenheten lager hele kontrollordet i ID. Signalene sendes videre i samlebåndsregistrene.</p>
+                  <p>Hvert steg bruker bare sin del, og resten følger instruksjonen videre.</p>
+                </>
+              }
+              figur={<FigurKontrollord type="lw" valgt="ID/EX" />}
+            />
+          ),
+        },
+        {
+          id: 5,
+          label: "5.1",
+          title: "Klokkeperiode, CPI og speedup",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Klokkeperioden er lengden på det tregeste steget. Samlebåndet med fem steg bruker n + 4 sykler for n instruksjoner.</p>
+                  <p>Speedupen fra enkeltsyklus avhenger av hvor like stegene er, og av hvor mange instruksjoner programmet kjører.</p>
+                </>
+              }
+              figur={<OvKjede tittel="Ytelse" steg={["Klokkeperiode: tregeste steg", "Sykler: n + 4", "Speedup: avhenger av balansen"]} />}
+            />
+          ),
+        },
+        {
+          id: 6,
+          label: "5.1",
+          title: "Avhengigheter og farer",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En avhengighet betyr at en instruksjon trenger resultatet fra en annen. Det blir en fare når samlebåndet ikke kan gjøre det neste steget i tide.</p>
+                  <p>Det finnes strukturfarer, datafarer og kontrollfarer.</p>
+                </>
+              }
+              figur={<FigurFarer />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f7}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, kapittel 4.6–4.9 for T5.1, delt med forelesning 8.</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T5.1</strong> (delt med forelesning 8): K26 oppgave 5, K25 oppgave 3, D24 oppgave 4, K24 oppgave 3, D23 oppgave 4, K23 oppgave 4, D22 oppgave 10 og K22 oppgave 10. D26 oppgave 6 er ikke avholdt ennå.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Teoriøving 5</strong> oppgavene 4.16, 4.17, 4.18, 4.22–4.25, 4.27, 4.28.1 og 4.28.2.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

@@ -1,4 +1,8 @@
+import { KunnskapsTag } from "../shared/innhold";
 import { type ReactNode } from "react";
+import { ForelesningOversikt, OvDuo, OvKjede } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { Figur } from "../shared/innhold";
 import {
   EksamenD23Diagram, EksamenD24Avhengigheter, EksamenD25Videresending, EksamenK24Verdier, EksamenK25Faredeteksjon,
@@ -28,15 +32,6 @@ function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: 
     </div>
   );
 }
-
-const TRINN = [
-  "Finn datafarene i et program, og se hvilke avhengigheter som faktisk er farer",
-  "Se hvordan videresending sparer sykler, og hvor den ikke er nok",
-  "Følg videresendingsenheten i datastien, og se hvilken verdi ALU får",
-  "Se hvorfor load-use må stanse, og hva hazard detection gjør",
-  "Se hvordan et hopp gir tapte sykler, og hvordan prediksjon endrer det",
-  "Se hva som skjer når et avbrudd eller unntak kommer i EX",
-];
 
 // ---- Eksempelsekvensene: samme program med og uten håndtering. Tallene kommer fra samme modell som simuleringene. ----
 
@@ -328,33 +323,145 @@ export function Tema86() {
 
 // ---- Oversikten ----
 
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF8() {
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Denne forelesningen handler om farene på samlebåndet, og hvordan de håndteres. Vi bruker det samme samlebåndet som i F7, og ser hva videresending, stans og prediksjon gjør med sykler og riktige verdier.
-      </p>
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
-        <tbody>
-          <tr><td>T5.1 Avhengighet og fare, og de tre hovedgruppene</td><td>Tema 8.1, 8.6</td><td>K25 3.1–3.3, D24 4.1–4.2</td></tr>
-          <tr><td>T5.1 Videresending og stans for datafarer, og ytelse</td><td>Tema 8.2–8.4</td><td>23D 4b og 4c, K24 3.1 og 3.3, K25 3.4–3.5, D25 6.3 (illustrasjon), D24 4.3</td></tr>
-          <tr><td>T5.1 Kontrollfarer med stans og prediksjon, og ytelse</td><td>Tema 8.5</td><td>K26 5.3–5.5</td></tr>
-          <tr><td>T5.1 De fire strategiene for å løse farer</td><td>Tema 8.2–8.5 (oversikt)</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T5.2 Unntak og avbrudd, og presise unntak</td><td>Tema 8.6</td><td>Ikke eget spørsmål i denne samlingen</td></tr>
-          <tr><td>T5.2 Presise unntak i ut-av-rekkefølge-prosessorer</td><td>Forelesning 9</td><td>Ikke i F8</td></tr>
-        </tbody>
-      </table>
-      <p className="t4160-merk">
-        Læreboken dekker kapittel 4.8 (datafarer), 4.9 (kontrollfarer) og 4.10 (unntak). Figur 4.65 er tilstandsdiagrammet for 2-bit prediksjon. Figurene er laget for dette læremiddelet, og bruker samme stegfarger som F7.
-      </p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f8`}
+      intro={<p>Forelesningen handler om farene på samlebåndet, og hvordan de håndteres med videresending, stans og prediksjon. Samlebåndet er det samme som i forelesning 7.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "5.1",
+          title: "Datafarer og avhengigheter",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En avhengighet er en egenskap ved programmet: en instruksjon leser et register som en tidligere instruksjon skriver.</p>
+                  <p>Det blir en datafare først når samlebåndet ville lest verdien før den er klar.</p>
+                </>
+              }
+              figur={<OvKjede tittel="Avhengighet" steg={["add skriver x5", "sub leser x5", "Fare hvis sub er for tidlig"]} />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "5.1",
+          title: "Videresending",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Verdien finnes allerede i EX/MEM eller MEM/WB, og sendes direkte til inngangene på ALU-en.</p>
+                  <p>Da trenger ikke instruksjonen å vente på at verdien skrives til registeret.</p>
+                </>
+              }
+              figur={<FigurVideresending />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "5.1",
+          title: "Videresendingsenheten",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Videresendingsenheten sammenligner målregisteret i de to mellomregistrene med rs1 og rs2 i EX.</p>
+                  <p>Hvis flere skriver samme register, er det den nyeste som gjelder.</p>
+                </>
+              }
+              figur={<OvKjede tittel="Valg" steg={["Sjekk EX/MEM", "Sjekk MEM/WB", "ForwardA og ForwardB velger"]} />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "5.1",
+          title: "Stans og load-use",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Verdien fra <code>lw</code> er først klar i MEM. Hvis neste instruksjon trenger den, må samlebåndet stanse ett steg.</p>
+                  <p>Dette kalles load-use, og videresending alene løser det ikke.</p>
+                </>
+              }
+              figur={<FigurLoadUse />}
+            />
+          ),
+        },
+        {
+          id: 5,
+          label: "5.1",
+          title: "Kontrollfarer og prediksjon",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Et hopp avgjøres i EX, men samlebåndet har allerede hentet neste instruksjon.</p>
+                  <p>Ved feil gjetning tømmes de hentede instruksjonene. Prediksjon gjør at det skjer sjeldnere.</p>
+                </>
+              }
+              figur={<OvKjede tittel="Hopp" steg={["Hent neste instruksjon", "Hopp avgjøres i EX", "Feil gjetning: tøm"]} />}
+            />
+          ),
+        },
+        {
+          id: 6,
+          label: "5.2",
+          title: "Strukturfarer, unntak og avbrudd",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Et unntak er en hendelse som avbryter vanlig kjøring. Et presist unntak betyr at eldre instruksjoner er ferdige og nyere er tømt.</p>
+                  <p>Adressen til instruksjonen som ble avbrutt, lagres i SEPC.</p>
+                </>
+              }
+              figur={<FigurAvbrudd />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f8}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, kapittel 4.6–4.9 for T5.1 (delt med forelesning 7), og kapittel 4.10–4.11 for T5.2.</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T5.1</strong> (delt med forelesning 7): se forelesning 7.</li>
+              <li><strong>T5.2:</strong> D22 oppgave 10 (litt relevant).</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Teoriøving 5</strong> er felles med forelesning 7.</li>
+              <li><strong>Oppgave 4.30</strong> i boka for T5.2.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

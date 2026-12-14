@@ -1,3 +1,6 @@
+import { ForelesningOversikt, OvDuo, type OversiktSeksjon } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { useState, type ReactNode } from "react";
 import { Oppgavekort } from "../shared/oppgavekort";
 import { KunnskapsTag } from "../shared/innhold";
@@ -9,17 +12,6 @@ import { FigurMaskintyper, IdeAbstraksjon, IdeHierarki, IdeParallell, IdePrediks
 // Forelesning 1. Tema 1.1 dekker datamaskintyper, de sju store ideene og størrelser med prefiks (kapittel 1.1–1.2).
 // Tema 1.2 dekker programmer og maskinvare, de fem hovedkomponentene og prinsippet om lagrede program (kapittel 1.3–1.5).
 // Figuren kommer først, og teksten forklarer bare det figuren ikke viser.
-
-type Boksvariant = "tips" | "pensum" | "ikke-pensum" | "eksamen";
-
-function Boks({ tittel, children, variant = "tips" }: { tittel: string; children: ReactNode; variant?: Boksvariant }) {
-  return (
-    <aside className={`t4160-boks t4160-boks-${variant}`}>
-      <strong>{tittel}</strong>
-      <div>{children}</div>
-    </aside>
-  );
-}
 
 function Svar({ sporsmal, children }: { sporsmal: string; children: ReactNode }) {
   return (
@@ -294,48 +286,107 @@ export function Tema12() {
   );
 }
 
-// Oversikten for forelesningen: hva du skal kunne, kunnskapstyper, eksamen, pensum, forkunnskap, referansekortet og øvinger.
+// Innledningen til hele forelesningen: ett kort avsnitt.
+const INTRO_F1 = (
+  <p>Forelesningen gir deg begrepene resten av faget bygger på: hva en datamaskin består av, og hvordan programmet ditt havner i maskinvaren.</p>
+);
+
+// En kort introduksjon til hvert tema, i forelesningens rekkefølge.
+const OVERSIKT_SEKSJONER_F1: OversiktSeksjon[] = [
+  {
+    id: 1,
+    label: "1.1",
+    title: "Datamaskintyper og de sju store ideene",
+    children: (
+      <OvDuo
+        tekst={
+          <>
+            <p>Datamaskiner finnes i mange typer, fra innvevde systemer til superdatamaskiner. De bygges likevel etter de samme sju store ideene: abstraksjon, å gjøre det vanlige tilfellet raskt, parallellitet, samlebånd, prediksjon, minnehierarki og redundans.</p>
+            <p>Den viktigste er <strong>abstraksjon</strong>: hvert lag skjuler detaljene under seg, og bare grensesnittet mot laget over er viktig.</p>
+            <p>Størrelser måles med prefiks. KB er 1000 byte, mens KiB er 1024 byte.</p>
+          </>
+        }
+        figur={<FigurAbstraksjon />}
+      />
+    ),
+  },
+  {
+    id: 2,
+    label: "1.2",
+    title: "Under overflaten",
+    children: (
+      <OvDuo
+        tekst={
+          <>
+            <p>Programmet ditt kjøres via <strong>systemprogramvare</strong>. Operativsystemet styrer I/O og minne, og <strong>kompilatoren</strong> oversetter høynivåkode til maskinkode.</p>
+            <p>Maskinvaren har fem komponenter. Instruksjoner og data ligger i samme minne, og det kalles <strong>prinsippet om lagrede program</strong>.</p>
+            <p>Brikkene lages av silisium: transistorene er strømstyrte brytere, og mange like kretser lages samtidig på en skive som deles opp etterpå.</p>
+          </>
+        }
+        figur={<FigurFemKomponenter />}
+      />
+    ),
+  },
+];
+
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema,
+// og sammenleggbare seksjoner for læringsmål, pensum, referansekort, eksamensoppgaver, øvinger og kunnskapstyper.
 export function OversiktF1() {
   return (
-    <div className="t4160-tema">
-      <p className="t4160-ingress">Denne forelesningen gir deg begrepene du trenger i resten av faget: størrelser i byte, hvordan programmer kjøres på maskinvaren, og de fem hovedkomponentene.</p>
-
-      <h3>Hva skal du kunne?</h3>
-      <ul>
-        <li><strong>Tema 1.1:</strong> datamaskintypene, de sju store ideene og omregning mellom KB, GB, KiB og GiB.</li>
-        <li><strong>Tema 1.2:</strong> programmene mellom deg og maskinvaren, de fem hovedkomponentene, lagrede program og trinnene i produksjonen av integrerte kretser.</li>
-      </ul>
-
-      <h3>Kunnskapstyper</h3>
-      <ul className="t4160-kunnskap-liste">
-        <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
-        <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
-        <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
-      </ul>
-
-      <Boks tittel="Eksamen" variant="eksamen">
-        <p>Eksamensoppgavene bruker både desimale og binære prefiks, for eksempel «32 KiB» (2024) og «256 KiB» (2025). Hovedkomponentene fra tema 1.2 brukes igjen i forelesning 4 om datastien.</p>
-      </Boks>
-
-      <Boks tittel="Pensum" variant="pensum">
-        <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>, kapittel 1.1–1.5. Tema 1.1 dekker kapittel 1.1–1.2, og tema 1.2 dekker kapittel 1.3–1.5.</p>
-      </Boks>
-
-      <Boks tittel="Forkunnskap" variant="tips">
-        <p>Denne forelesningen forklarer begrepene den bygger på.</p>
-      </Boks>
-
-      <h3>Referansekortet</h3>
-      <p>Referansekortet for RISC-V ligger i faget. Du må vite hvor du finner det.</p>
-      <ReferansekortKnapp />
-
-      <h3>Øvinger</h3>
-      <ul>
-        <li>Seks teoriøvinger (TØ1–TØ6) og fem praktiske øvinger (PØ1–PØ5). Alle er obligatoriske.</li>
-        <li>Fristen er kl. 16:00 fredag.</li>
-        <li>Ø1 er en forelesning om øvingsopplegget.</li>
-        <li>Øvingene leveres i INGInious. De praktiske programmene kjøres i Ripes.</li>
-      </ul>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f1`}
+      intro={INTRO_F1}
+      seksjoner={OVERSIKT_SEKSJONER_F1}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f1}
+      supplerende={[
+        {
+          tittel: "Forkunnskap",
+          children: (
+            <p>Du bør kunne programmere, men ikke et bestemt språk. Digitalteknikken som trengs, står i ekstraforelesning E1 og E2.</p>
+          ),
+        },
+        {
+          tittel: "Pensum",
+          children: (
+            <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Læringsutbyttet peker til kapittel 1.1–1.2 for T1.1, og kapittel 1.3–1.5 for T1.2.</p>
+          ),
+        },
+        {
+          tittel: "Referansekort",
+          children: (
+            <>
+              <p>Referansekortet for RISC-V ligger i faget. Du må vite hvor du finner det.</p>
+              <ReferansekortKnapp />
+            </>
+          ),
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <p>Ingen spesielt relevante eksamensoppgaver for T1.1 og T1.2. Temaene dukker likevel opp i korte faktaspørsmål, typisk oppgave 1.</p>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Oppgaver i boka:</strong> 1.1 og 1.2 for T1.1, og 1.3 og 1.11 for T1.2.</li>
+              <li>Fristen er kl. 16:00 fredag.</li>
+              <li><strong>Øvingsforelesning 1</strong> går gjennom øvingsopplegget. Øvingene leveres i INGInious, og de praktiske øvingene skrives i Ripes.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

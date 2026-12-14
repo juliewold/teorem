@@ -1,5 +1,9 @@
+import { KunnskapsTag } from "../shared/innhold";
 import { type ReactNode } from "react";
-import { FigurArkitektur, FigurLokalitet, FigurMinnehierarki, KodeTekst, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
+import { ForelesningOversikt, OvDuo, OvKjede } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
+import { FigurArkitektur, FigurAvhengigheter, FigurLokalitet, FigurMinnehierarki, KodeTekst, Tegnforklaring, Tidslinje } from "./lec9-visuelt";
 import { ProvSelv } from "../shared/provselv";
 import { EgenOvingCpiSpeedup, EksamenD21Avhengigheter, EksamenD25Renaming, EksamenKontrollSuperskalar } from "./lec9-eksamen";
 import { SimRenaming, SimSpekulasjon, SimSuperskalar, SimUnntak, SimUtforelse } from "./lec9-sim";
@@ -39,15 +43,6 @@ function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: 
     </div>
   );
 }
-
-const TRINN = [
-  "Se hvordan en prosessor kan starte flere instruksjoner per syklus, og hva som begrenser det",
-  "Finn avhengighetene i et program, og se hvilke av dem renaming fjerner",
-  "Følg en instruksjon gjennom dispatch, buffer, enhet og ROB, en syklus om gangen",
-  "Se hvorfor en prosessor kan spekulere, og hva som skjer når spekulasjonen er feil",
-  "Regn ut CPI, IPC og speedup på samme program",
-  "Se hvorfor lokalitet gjør at et lite, raskt minne hjelper",
-];
 
 // ---- Tema 9.1: Parallellitet i tid og i rom ----
 
@@ -371,49 +366,146 @@ export function Tema96() {
   );
 }
 
-// Forelesningens oversikt: læringsmål, trinnene og hvilke temaer som dekker hva.
+
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF9() {
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Denne forelesningen handler om hvordan en prosessor kan utføre flere instruksjoner samtidig. Vi starter med det samme samlebåndet som i F7 og F8,
-        og bygger opp til ut-av-rekkefølge, renaming og spekulasjon. Til slutt ser vi på minnehierarkiet.
-      </p>
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <ul className="t4160-f9-liste">
-        <li><strong>T5.2</strong> Presise unntak i ut-av-rekkefølge-prosessorer. Dekket i tema 9.4. Unntak i 5-stegssamlebåndet står i F8, og F8 og F9 dekker T5.2 samlet.</li>
-        <li><strong>T5.3</strong> Parallellitet i tid og i rom: tema 9.1. Eksamen: 23D oppgave 1 g.</li>
-        <li><strong>T5.3</strong> RAW, WAW og WAR, og avhengighetene som skaper dem: tema 9.2. Eksamen: desember 2021 (flervalg), og D25 oppgave 8.1.</li>
-        <li><strong>T5.3</strong> Renaming fjerner WAR og WAW: tema 9.2. Eksamen: D25 oppgave 8.1.</li>
-        <li><strong>T5.3</strong> Static multi-issue, fordeler og ulemper: tema 9.1. Ikke eget eksamensspørsmål.</li>
-        <li><strong>T5.3</strong> Dynamic multi-issue (ut-av-rekkefølge): tema 9.3. Ikke eget eksamensspørsmål.</li>
-        <li><strong>T5.3</strong> Speculation: tema 9.4. Ikke eget eksamensspørsmål.</li>
-        <li><strong>T6.1</strong> Lokalitet i tid og i rom: tema 9.6. Ikke eget eksamensspørsmål.</li>
-        <li><strong>T6.1</strong> Minnehierarki som gir et stort og raskt minne: tema 9.6. Treff og bom introduseres her.</li>
-        <li><strong>T6.1</strong> Hurtigbuffer, blokker, integrasjon i samlebånd, skriveprinsipper og aksesstid: forelesning 10. Forelesning 11 dekker virtuelt minne, og bruker hurtigbuffer bare for oversettelse (TLB).</li>
-      </ul>
-      <h3>Forenklinger i prosessormodellen</h3>
-      <ul className="t4160-f9-liste">
-        <li>Én ALU og én minneenhet som standard. Superskalar-eksemplet bruker to ALU-er.</li>
-        <li>Fast latens: ALU bruker 1 syklus, og minnet 2. Det finnes ingen hurtigbuffer, så minnet er alltid like raskt.</li>
-        <li>Renaming skjer i dispatch. Slidene har et eget Rename-steg, som er samme arbeid.</li>
-        <li>Enhetene leverer resultatet til ROB. En felles databuss er utelatt.</li>
-        <li>Forgreningen er predikert feil i ett bestemt eksempel. Det finnes ingen prediksjonsenhet, og bare ett avvik per kjøring.</li>
-        <li>Unntaket gjelder én instruksjon per kjøring. Det finnes ingen multiplikator og ingen flyttallsenhet.</li>
-      </ul>
-      <p className="t4160-merk">
-        Læreboken: kapittel 4.11 for superskalar og ut-av-rekkefølge, 4.12 for virkelige prosessorer, og kapittel 5.1 for minnehierarkiet.
-        Figurene er laget for dette læremiddelet, og bruker samme rollefarger som F7 og F8.
-      </p>
-      <Tegnforklaring />
-      <p className="t4160-merk">Tidslinjene i temaene bruker samme bokstaver som forklaringen over.</p>
-      <Tidslinje r={kjorUtforelse({ modus: "i-rekkefolge", bredde: 1, spor: FIRE_EKSEMPEL })} etikett="Eksempel: én instruksjon per syklus" />
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f9`}
+      intro={<p>Forelesningen viser hvordan moderne prosessorer får mer ut av hver syklus, og hvorfor minnehierarkiet er nødvendig for å holde dem fôret.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "5.3",
+          title: "Parallellitet i tid og i rom",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En pipeline utnytter parallellitet i tid: ulike instruksjoner er i ulike steg samtidig.</p>
+                  <p>En superskalar prosessor har flere enheter, og utnytter parallellitet i rom ved å starte flere instruksjoner i samme syklus.</p>
+                </>
+              }
+              figur={<Tidslinje r={SUPERSKALAR} vis={2} etikett="Superskalar: to instruksjoner per syklus" />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "5.3",
+          title: "Avhengigheter og register renaming",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>RAW er en ekte avhengighet: en instruksjon må vente på resultatet fra en tidligere. WAR og WAW er falske avhengigheter fra gjenbruk av registernavn.</p>
+                  <p>Register renaming gir hver skriving sitt eget fysiske register, og fjerner WAR og WAW.</p>
+                </>
+              }
+              figur={<FigurAvhengigheter prog={REN_EKSEMPEL} />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "5.2",
+          title: "Ut-av-rekkefølge med ROB og issue buffer",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Prosessoren starter en instruksjon så snart operandene er klare. Issue buffer holder de ventende instruksjonene.</p>
+                  <p>ROB (reorder buffer) sørger for at resultatene skrives i programrekkefølge.</p>
+                </>
+              }
+              figur={<FigurArkitektur />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "5.2",
+          title: "Spekulasjon og presise unntak",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Speculation betyr at en instruksjon utføres før det er sikkert at den skal utføres, for eksempel etter et hopp.</p>
+                  <p>Resultatene holdes tilbake til hoppet er avgjort. Da kan et unntak gjøres presist.</p>
+                </>
+              }
+              figur={<OvKjede tittel="Spekulasjon" steg={["Utfør før hoppet er avgjort", "Hold resultatet tilbake", "Bekreft eller forkast"]} />}
+            />
+          ),
+        },
+        {
+          id: 5,
+          label: "5.3",
+          title: "Ytelse: CPI, IPC og speedup",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>CPI er antall sykluser per instruksjon, og IPC er instruksjoner per syklus. IPC er det motsatte av CPI.</p>
+                  <p>Når prosessoren utfører flere instruksjoner per syklus, blir CPI lavere enn 1.</p>
+                </>
+              }
+              figur={<OvKjede tittel="Mål" steg={["CPI: sykluser per instruksjon", "IPC = 1 / CPI", "Speedup: ny tid mot gammel"]} />}
+            />
+          ),
+        },
+        {
+          id: 6,
+          label: "6.1",
+          title: "Lokalitet og minnehierarki",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Lokalitet i tid betyr at en adresse brukes igjen snart. Lokalitet i rom betyr at nabo-adresser brukes samtidig.</p>
+                  <p>Et minnehierarki utnytter dette: små og raske minner er nærmest prosessoren, store og trege lenger unna.</p>
+                </>
+              }
+              figur={<FigurMinnehierarki />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f9}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, kapittel 4.11 for T5.2 og T5.3, og kapittel 5.1 for T6.1 (delt med forelesning 10 og 11).</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T5.3:</strong> D25 oppgave 8.</li>
+              <li><strong>T6.1</strong> (delt med forelesning 10 og 11): K26 oppgave 6, K25 oppgave 4, D24 oppgave 5, K24 oppgave 4, D23 oppgave 6 og D22 oppgave 8. D26 oppgave 7 er ikke avholdt ennå.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Oppgave 4.31</strong> i boka for T5.3.</li>
+              <li><strong>Teoriøving 6</strong> for T6.1: oppgavene 5.1, 5.2, 5.3, 5.5, 5.7, 5.10 og 5.11.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

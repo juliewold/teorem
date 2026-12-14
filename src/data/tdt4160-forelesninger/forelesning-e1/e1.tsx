@@ -1,4 +1,7 @@
 import { useState, type ReactNode } from "react";
+import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { Boks, Figur, KunnskapsTag, Svar } from "../shared/innhold";
 import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
 import { bitStil, brikkeStil, ROLLE_FOR } from "../shared/farger";
@@ -1013,41 +1016,112 @@ export function TemaBusser() {
   );
 }
 
-// Oversikten for ekstraforelesningen: læringsmål, eksamen, pensum og sammenheng med andre forelesninger.
+// Oversikten for ekstraforelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktE1() {
   return (
-    <div className="t4160-tema">
-      <p className="t4160-ingress">Denne ekstraforelesningen bygger videre på forelesning 2. Du lærer logiske porter, sannhetstabeller, boolske uttrykk og kretsene multiplekser og dekoder.</p>
-
-      <h3>Hva skal du kunne?</h3>
-      <ul>
-        <li><strong>Tema 2.2:</strong> binær addisjon og overflyt. Heks, to's komplement og fortegnsutvidelse repeteres fra forelesning 2.</li>
-        <li><strong>Tema 3.2:</strong> logiske porter og sannhetstabeller, boolske uttrykk og sum av produkter, multiplekser, dekoder og busser.</li>
-      </ul>
-
-      <h3>Kunnskapstyper</h3>
-      <ul className="t4160-kunnskap-liste">
-        <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
-        <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
-        <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
-      </ul>
-
-      <h3>Eksamensoppgaver i denne forelesningen</h3>
-      <ul>
-        <li><strong>T2.2:</strong> D22 oppgave 6.1, med ALU-en. Kontrollsignalene hører til tema 3.3.</li>
-        <li><strong>T3.2:</strong> D23 oppgave 1f og 3, K22 oppgave 3, K23 oppgave 2 og K24 oppgave 2.1.</li>
-      </ul>
-
-      <Boks tittel="Sammenheng med andre forelesninger" variant="tips">
-        <ul>
-          <li>T2.2 er også i forelesning 2. Skift står bare i forelesning 2.</li>
-          <li>Binær addisjon og ALU-en, som bruker den, er tema 3.3 i forelesning 5.</li>
-          <li>Sekvensiell logikk, med flip-flopper og tilstandsmaskiner, er ekstraforelesning 2.</li>
-        </ul>
-      </Boks>
-
-      <h3>Pensum</h3>
-      <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Tema 2.2 er kapittel 2.4. Tema 3.2 er vedlegg A: kapittel A-1 til A-3, som forelesningsslidene også oppgir.</p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/e1`}
+      intro={<p>Ekstraforelesningen gir deg digitalteknikken som trengs i resten av faget: binær addisjon, logiske porter og hvordan enkle kretser bygges av dem.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "2.2",
+          title: "Binær addisjon og overflyt",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En halvadder legger sammen to bit og gir en sum og et bærtall. En fulladder tar også inn bærtallet fra forrige bit.</p>
+                  <p>Overflyt oppstår når resultatet ikke får plass i antall bit som er til rådighet.</p>
+                </>
+              }
+              figur={<FigurHalvadderer a={1} b={1} />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "3.2",
+          title: "Logiske porter og sannhetstabeller",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>AND, OR og NOT er de enkleste portene. En sannhetstabell viser utgangen for hver kombinasjon av inngangene.</p>
+                  <p>NAND og NOR er kombinasjoner av disse, og er enklere å bygge i maskinvare.</p>
+                </>
+              }
+              figur={<FigurPort port="AND" a={1} b={0} />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "3.2",
+          title: "Boolsk algebra og sum av produkter",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En sannhetstabell kan skrives som et boolsk uttrykk. Sum av produkter er et uttrykk der hver rad med utgang 1 blir et produkt, og radene legges sammen.</p>
+                  <p>Det gir en krets med to nivåer av porter.</p>
+                </>
+              }
+              figur={<FigurSopKrets />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "3.2",
+          title: "Multiplekser, dekoder og busser",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En multiplekser velger én av flere innganger, og en dekoder aktiverer én av flere utganger ut fra en adresse.</p>
+                  <p>En buss er flere ledninger som sammen bærer et tall, og enkeltlinjene adresseres med nummer.</p>
+                </>
+              }
+              figur={<FigurBuss />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.e1}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, vedlegg A.1–A.3 for T3.2.</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T2.2</strong> (delt med forelesning 2): se forelesning 2.</li>
+              <li><strong>T3.2:</strong> K24 oppgave 2, D23 oppgave 3, K23 oppgave 2, D22 oppgave 4 og 5, og K22 oppgave 3.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Oppgaver i boka:</strong> A.5, A.7, A.8, A.10 og A.11 for T3.2.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

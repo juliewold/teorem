@@ -1,4 +1,8 @@
 import { type ReactNode } from "react";
+import { ForelesningOversikt, OvDuo, OvKjede } from "../shared/oversikt";
+import { KunnskapsTag } from "../shared/innhold";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { FigurArbeidsfordeling, FigurBrikke, FigurCpuGpu, FigurFlerkjerne, FigurHeterogen, FigurLatens, FigurMsi, FigurParallellitetTyper, FigurSynk, FigurGpuMikro } from "./lec12-visuelt";
 import { SimAmdahl, SimFlynn, SimKoherens, SimKonsistens, SimMinne, SimRoofline, SimSimd } from "./lec12-sim";
 import { Eksamen22DKoherens, Eksamen22KCpi, EksamenD25SimdForgrening, EksamenK24ProgramC, EksamenK24ProgramD, EksamenK25Dsa, EksamenK25Flerkjerne, EksamenK25Flynn, EksamenK25Heterogen } from "./lec12-eksamen";
@@ -563,48 +567,171 @@ export function Tema126() {
 
 // ---- Oversikt ----
 
-const TRINN = [
-  "Se hvorfor flere kjerner og hvilke typer parallellitet som finnes",
-  "Lær Amdahls lov og skalering, og hva som begrenser speedup",
-  "Se hvordan multiprosessorer deler minne, og hvorfor synkronisering trengs",
-  "Følg cachekoherens og minnekonsistens steg for steg",
-  "Sammenlign CPU, GPU og akseleratorer, og se hvordan arbeidet fordeles",
-  "Bruk Roofline-modellen til å avgjøre hva som begrenser et program",
-];
+// Skjematisk roofline. Skråningen er minnets båndbredde, og det flate taket er maskinens toppytelse.
+// Til venstre for knekkpunktet er programmet minnebundet, og til høyre er det beregningsbundet.
+function FigurRoofline() {
+  return (
+    <svg viewBox="0 0 360 230" role="img" aria-label="Roofline-modell: ytelsen øker med operasjonsintensiteten til knekkpunktet, og deretter er den konstant" className="t4160-f12-roofline" style={{ display: "block", width: 360, maxWidth: "100%", height: "auto" }}>
+      <title>Roofline-modell</title>
+      <line x1="40" y1="190" x2="340" y2="190" stroke="var(--muted)" strokeWidth="1.5" />
+      <line x1="40" y1="20" x2="40" y2="190" stroke="var(--muted)" strokeWidth="1.5" />
+      <line x1="40" y1="190" x2="227.5" y2="48.3" stroke="var(--fg)" strokeWidth="3" />
+      <line x1="227.5" y1="48.3" x2="340" y2="48.3" stroke="var(--fg)" strokeWidth="3" />
+      <text x="236" y="36" style={{ fill: "var(--fg)", fontSize: 12 }}>Beregningsbundet</text>
+      <text x="150" y="176" style={{ fill: "var(--fg)", fontSize: 12 }}>Minnebundet</text>
+      <text x="190" y="218" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>Operasjonsintensitet</text>
+      <text x="14" y="105" textAnchor="middle" transform="rotate(-90 14 105)" style={{ fill: "var(--muted)", fontSize: 12 }}>Ytelse</text>
+    </svg>
+  );
+}
 
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF12() {
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Denne forelesningen handler om parallelle datamaskiner. Å bruke én prosessor er en grunnleggende begrensning, og multiprosessorer,
-        GPU-er og akseleratorer er svarene på den. Forelesningen dekker alle punktene under T7 i læringsutbyttet.
-      </p>
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <ul className="t4160-f12-liste">
-        <li><strong>T7.1</strong> Tema 12.1 og 12.2. Eksamen: D25 oppgave 8.2 og K25 oppgave 5.1.</li>
-        <li><strong>T7.1</strong> Tema 12.6. Eksamen: K24 oppgave 5.1 og 5.2.</li>
-        <li><strong>T7.2</strong> Tema 12.3. Eksamen: K25 oppgave 5.2.</li>
-        <li><strong>T7.2</strong> Tema 12.4. Eksamen: 22D oppgave 1.4 og 22K oppgave 9.</li>
-        <li><strong>T7.3</strong> Tema 12.5. Eksamen: K25 oppgave 5.3 og 5.4.</li>
-      </ul>
-
-      <h3>Forenklinger i modellen</h3>
-      <ul className="t4160-f12-liste">
-        <li>Amdahl-simuleringen antar at den sekvensielle delen står fast, og at kommunikasjonen vokser lineært med antall prosessorer. Det er en modell, ikke en måling.</li>
-        <li>Konsistensmodellen er sekvensiell konsistens. Maskinvare kan tillate flere utfall, og det løses med minnebarrierer.</li>
-        <li>Roofline bruker desimale enheter: 1 GB = 10⁹ byte, og 1 GFLOP = 10⁹ operasjoner.</li>
-        <li>GPU-en er forklart med warper og SIMT. Grafikkpipelinen er utelatt.</li>
-      </ul>
-
-      <p className="t4160-merk">
-        Læreboken: kapittel 2.11, 5.10, 6.1 til 6.8, 6.11 og 6.19. Figur 5.40 viser MSI-eksemplet, og figur 6.19 viser Roofline-modellen.
-      </p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f12`}
+      intro={<p>Forelesningen handler om parallelle datamaskiner: hvorfor en prosessor ikke er nok, hvordan flere kjerner og akseleratorer deler arbeidet, og hva som begrenser ytelsen.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "7.1",
+          title: "Parallellitet og Flynns taksonomi",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Parallellitet mellom uavhengige programmer er enklere å utnytte enn parallellitet inne i ett program.</p>
+                  <p>Flynns taksonomi deler maskinene etter hvor mange instruksjoner og data som behandles samtidig: SISD, SIMD og MIMD.</p>
+                </>
+              }
+              figur={<FigurParallellitetTyper />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "7.1",
+          title: "Amdahls lov og skalering",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Den delen av programmet som ikke kan parallelliseres, setter en grense for speedupen.</p>
+                  <p>Sterk skalering holder problemet like stort, og svak skalering gjør problemet større med flere prosessorer.</p>
+                </>
+              }
+              figur={<OvKjede tittel="Amdahl" steg={["Seriell del", "Parallell del", "Speedup begrenset av den serielle delen"]} />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "7.2",
+          title: "Multiprosessorer og synkronisering",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En flerkjerneprosessor har flere kjerner som deler minnet. Synkronisering sørger for at kjernene ikke skriver over hverandre.</p>
+                  <p>Delt minne og distribuert minne har ulike styrker og svakheter.</p>
+                </>
+              }
+              figur={<FigurFlerkjerne />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "7.2",
+          title: "Cachekoherens og konsistens",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Hver kjerne har sin egen cache, og kopiene må holdes like. Det kalles cachekoherens.</p>
+                  <p>Minnekonsistens bestemmer i hvilken rekkefølge skrivinger fra ulike kjerner blir synlige.</p>
+                </>
+              }
+              figur={<FigurMsi />}
+            />
+          ),
+        },
+        {
+          id: 5,
+          label: "7.3",
+          title: "CPU, GPU og akseleratorer",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En GPU har mange enkle kjerner, og passer for mye data med lik operasjon.</p>
+                  <p>En domene-spesifikk akselerator gjør én type oppgave svært effektivt, og en moderne datamaskin er ofte heterogen.</p>
+                </>
+              }
+              figur={<FigurCpuGpu />}
+            />
+          ),
+        },
+        {
+          id: 6,
+          label: "7.1",
+          title: "Roofline og operasjonsintensitet",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Operasjonsintensitet er antall operasjoner per byte som hentes fra minnet.</p>
+                  <p>Til venstre for knekkpunktet begrenses programmet av minnets båndbredde. Til høyre begrenses det av maskinens toppytelse.</p>
+                </>
+              }
+              figur={<FigurRoofline />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f12}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: (
+            <ul>
+              <li><strong>T7.1:</strong> kapittel 6.1–6.3 og 6.11.</li>
+              <li><strong>T7.2:</strong> kapittel 6.4, 6.5 og 6.8, 5.10 og 2.11.</li>
+              <li><strong>T7.3:</strong> kapittel 6.6 og 6.7.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T7.1:</strong> D25 oppgave 8 og K25 oppgave 5.1.</li>
+              <li><strong>T7.2:</strong> K25 oppgave 5.2.</li>
+              <li><strong>T7.3:</strong> K25 oppgave 5.3 og 5.4, og K24 oppgave 5.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>T7.1:</strong> oppgavene 6.2, 6.3 og 6.11 i boka.</li>
+              <li><strong>T7.2:</strong> oppgavene 6.6, 6.7 og 6.19 i boka.</li>
+              <li><strong>T7.3:</strong> ingen oppgaver. Oppgave 6.14 er urimelig tidkrevende.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

@@ -67,8 +67,8 @@ export function Tegnforklaring({ vis }: { vis?: Tilstand[] }) {
 export function FigurArkitektur() {
   const b = (r: keyof typeof ROLLE_FOR) => ({ fill: `var(--f3-${ROLLE_FOR[r]}-bg)`, stroke: `var(--f3-${ROLLE_FOR[r]}-c)` });
   const t = (r: keyof typeof ROLLE_FOR) => ({ fill: `var(--f3-${ROLLE_FOR[r]}-tekst)` });
-  const hoved = (r: keyof typeof ROLLE_FOR) => ({ ...t(r), fontSize: 15, fontWeight: 700 });
-  const liten = (r: keyof typeof ROLLE_FOR) => ({ ...t(r), fontSize: 12 });
+  const hoved = (r: keyof typeof ROLLE_FOR) => ({ ...t(r), fontSize: 16, fontWeight: 700 });
+  const liten = (r: keyof typeof ROLLE_FOR) => ({ ...t(r), fontSize: 14 });
   return (
     <svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arkitektur for ut-av-rekkefølge: henting, dekoding, renaming, dispatch til ROB og issue buffer, enheter, ROB og WB" className="t4160-f9-svg">
       <defs>
@@ -89,29 +89,29 @@ export function FigurArkitektur() {
         <text x="290" y="126" textAnchor="middle" style={hoved("kilde2")}>Rename</text>
         <text x="290" y="146" textAnchor="middle" style={liten("kilde2")}>nye navn</text>
 
-        <rect x="358" y="100" width="100" height="60" rx="8" strokeWidth={2} {...b("kilde")} />
-        <text x="408" y="126" textAnchor="middle" style={hoved("kilde")}>Dispatch</text>
-        <text x="408" y="146" textAnchor="middle" style={liten("kilde")}>til ROB og buffer</text>
+        <rect x="358" y="100" width="120" height="60" rx="8" strokeWidth={2} {...b("kilde")} />
+        <text x="418" y="126" textAnchor="middle" style={hoved("kilde")}>Dispatch</text>
+        <text x="418" y="146" textAnchor="middle" style={liten("kilde")}>til ROB og buffer</text>
 
-        <rect x="500" y="30" width="150" height="52" rx="8" strokeWidth={2} strokeDasharray="6 4" {...b("valg")} />
-        <text x="575" y="52" textAnchor="middle" style={hoved("valg")}>Issue buffer, ALU</text>
-        <text x="575" y="70" textAnchor="middle" style={liten("valg")}>venter på operander</text>
+        <rect x="500" y="30" width="170" height="52" rx="8" strokeWidth={2} strokeDasharray="6 4" {...b("valg")} />
+        <text x="585" y="52" textAnchor="middle" style={hoved("valg")}>Issue buffer, ALU</text>
+        <text x="585" y="70" textAnchor="middle" style={liten("valg")}>venter på operander</text>
 
         <rect x="690" y="30" width="120" height="52" rx="8" strokeWidth={2} {...b("valg")} />
         <text x="750" y="52" textAnchor="middle" style={hoved("valg")}>ALU</text>
         <text x="750" y="70" textAnchor="middle" style={liten("valg")}>utfører (E)</text>
 
-        <rect x="500" y="100" width="150" height="60" rx="8" strokeWidth={2} {...b("tilstand")} />
-        <text x="575" y="124" textAnchor="middle" style={hoved("tilstand")}>ROB</text>
-        <text x="575" y="144" textAnchor="middle" style={liten("tilstand")}>commit (C), i rekkefølge</text>
+        <rect x="500" y="100" width="170" height="60" rx="8" strokeWidth={2} {...b("tilstand")} />
+        <text x="585" y="124" textAnchor="middle" style={hoved("tilstand")}>ROB</text>
+        <text x="585" y="144" textAnchor="middle" style={liten("tilstand")}>commit (C), i rekkefølge</text>
 
         <rect x="690" y="100" width="120" height="60" rx="8" strokeWidth={2} {...b("mål")} />
         <text x="750" y="124" textAnchor="middle" style={hoved("mål")}>WB</text>
         <text x="750" y="144" textAnchor="middle" style={liten("mål")}>write-back (F)</text>
 
-        <rect x="500" y="178" width="150" height="52" rx="8" strokeWidth={2} strokeDasharray="6 4" {...b("minne")} />
-        <text x="575" y="200" textAnchor="middle" style={hoved("minne")}>Issue buffer, minne</text>
-        <text x="575" y="218" textAnchor="middle" style={liten("minne")}>venter på adresse</text>
+        <rect x="500" y="178" width="170" height="52" rx="8" strokeWidth={2} strokeDasharray="6 4" {...b("minne")} />
+        <text x="585" y="200" textAnchor="middle" style={hoved("minne")}>Issue buffer, minne</text>
+        <text x="585" y="218" textAnchor="middle" style={liten("minne")}>venter på adresse</text>
 
         <rect x="690" y="178" width="120" height="52" rx="8" strokeWidth={2} {...b("minne")} />
         <text x="750" y="200" textAnchor="middle" style={hoved("minne")}>Minne</text>
@@ -121,13 +121,13 @@ export function FigurArkitektur() {
         <path d="M106,130 H126" />
         <path d="M222,130 H242" />
         <path d="M338,130 H358" />
-        <path d="M458,116 H480 V56 H500" />
-        <path d="M458,144 H480 V204 H500" />
-        <path d="M650,56 H690" />
-        <path d="M650,204 H690" />
+        <path d="M478,116 H490 V56 H500" />
+        <path d="M478,144 H490 V204 H500" />
+        <path d="M670,56 H690" />
+        <path d="M670,204 H690" />
         <path d="M750,82 V100" />
         <path d="M750,178 V160" />
-        <path d="M690,130 H650" />
+        <path d="M690,130 H670" />
       </g>
       <path d="M408,100 V76 H470 V130 H500" fill="none" stroke="var(--f3-tilstand-c, var(--muted))" strokeWidth={2} strokeDasharray="5 4" markerEnd="url(#f9-pil)" />
       <text x="398" y="66" textAnchor="end" style={{ fill: "var(--muted)", fontSize: 12 }}>rekkefølgen lagres i ROB</text>

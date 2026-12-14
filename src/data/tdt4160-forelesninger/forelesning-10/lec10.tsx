@@ -1,13 +1,12 @@
-// Forelesning 10: minneteknologier og hurtigbuffer (T6.1 og T6.2). T6.3 (TLB og virtuelt minne) hører til forelesning 11.
+import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
+import { KunnskapsTag } from "../shared/innhold";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
+import { FigurTeknologi } from "./lec10-minne";
+import { FigurAdresse, FigurAmatBidrag, FigurAssosiativ, FigurBegreper, FigurIntegrasjon, FigurMatrise } from "./lec10-visuelt";
+import { EKS_8BYTE, amat, matrisesnutt } from "./lec10-logikk";
 
-const TRINN = [
-  "Se hva som skjer på hver minneaksess: treff og bom",
-  "Del adressen i tag, indeks og offset, og finn linja i cachen",
-  "Følg adresser gjennom direktetilordnet og assosiativ cache",
-  "Se hvordan LRU og skriveprinsipper endrer utfallet",
-  "Regn ut gjennomsnittlig aksesstid og CPI",
-  "Se hvorfor lokalitet gjør koden raskere",
-];
+// Forelesning 10: minneteknologier og hurtigbuffer (T6.1 og T6.2). T6.3 (TLB og virtuelt minne) hører til forelesning 11.
 
 // ---- Tema 10.1: Minneteknologier. Egen fil, bygget fra grunnen av. ----
 export { Tema101 } from "./lec10-minnetema";
@@ -17,44 +16,178 @@ export { Tema102, Tema103, Tema104, Tema105, Tema106, Tema107 } from "./lec10-te
 
 // ---- Oversikt ----
 
+// Eksempel for gjennomsnittlig aksesstid: L1 og L2 før hovedminnet. Tallene er illustrasjon, ikke svar på en eksamensoppgave.
+const NIVAER_OVERSIKT = [
+  { navn: "L1", latens: 1, bomrate: 0.05 },
+  { navn: "L2", latens: 10, bomrate: 0.2 },
+];
+const AMAT_OVERSIKT = amat(NIVAER_OVERSIKT, 100);
+
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF10() {
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Hurtigbufferen er et lite, raskt minne mellom prosessoren og hovedminnet. Denne forelesningen viser hvordan den fungerer, og hva den betyr for ytelsen.
-      </p>
-
-      <h3>Slik går vi gjennom stoffet</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <ul className="t4160-f10-liste">
-        <li><strong>T6.2</strong> Minneteknologier: tema 10.1. Eksamen: 21D oppgave 2 og 3.</li>
-        <li><strong>T6.1</strong> Adresser, treff og bom: tema 10.2 og 10.3. Eksamen: 22D oppgave 8, K25 oppgave 4.2–4.4, K26 oppgave 6.3–6.4, og D24 oppgave 5.2.</li>
-        <li><strong>T6.1</strong> Settassosiativ, LRU og bommer: tema 10.4. Eksamen: 23D oppgave 6, og K24 oppgave 4.3.</li>
-        <li><strong>T6.1</strong> Write-through, write-back og write-allocate: tema 10.5. Eksamen: 22K oppgave 4.</li>
-        <li><strong>T6.1</strong> AMAT, CPI og utførelsestid: tema 10.6. Eksamen: K26 oppgave 6, D25 oppgave 7, D24 oppgave 5.3–5.4, K24 oppgave 4.1–4.2, og 21D oppgave 6.</li>
-        <li><strong>T6.1</strong> Lokalitet og blokkering: tema 10.7. Eksamen: K25 oppgave 4.1, og 22K oppgave 4.</li>
-        <li><strong>T6.3</strong> TLB og virtuelt minne hører til forelesning 11.</li>
-      </ul>
-
-      <details className="t4160-utvid">
-        <summary>Forenklinger i modellen</summary>
-        <div className="t4160-utvid-innhold">
-          <ul className="t4160-f10-liste">
-            <li>Adressene er byte-adresserbare, og blokkene er på 2 til 128 byte.</li>
-            <li>Alle simuleringer starter med en tom cache.</li>
-            <li>Tallene i aksesstid er typiske verdier, ikke målinger fra en bestemt prosessor.</li>
-            <li>Overhead er tag, gyldig-bit og dirty-bit per linje. LRU-bits regnes med bare der oppgaven krever dem.</li>
-          </ul>
-        </div>
-      </details>
-
-      <p className="t4160-merk">
-        Læreboken: kapittel 5.1 til 5.4, med figurene 5.10 og 5.18, og tabell 5.2 for teknologiene. For SRAM og DRAM: figurene A.9.3, A.9.5 og A.9.6 i appendiks A.9.
-      </p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f10`}
+      intro={<p>Hurtigbufferen er et lite, raskt minne mellom prosessoren og hovedminnet. Forelesningen viser hvordan den fungerer, og hva den betyr for ytelsen.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "6.2",
+          title: "Minneteknologier",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>SRAM er statisk og raskt, men dyrt. DRAM er dynamisk og tettere, og billigere per bit.</p>
+                  <p>Volatilt minne mister innholdet uten strøm. Flash og disk beholder det.</p>
+                </>
+              }
+              figur={<FigurTeknologi />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "6.1",
+          title: "Adresser og linjer",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En blokk er enheten som flyttes mellom minnenivåene. En linje i cachen holder én blokk, pluss tag og bit som viser gyldig og endret.</p>
+                </>
+              }
+              figur={<FigurBegreper />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "6.1",
+          title: "Direktetilordnet hurtigbuffer",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>I en direktetilordnet cache har hver blokk én fast linje, som indeksen peker på.</p>
+                  <p>Adressen deles i tag, indeks og offset. Taggen sjekkes for å avgjøre om det er treff.</p>
+                </>
+              }
+              figur={<FigurAdresse f={EKS_8BYTE} />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "6.1",
+          title: "Assosiativitet, LRU og bommer",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En assosiativ cache lar en blokk ligge i flere linjer innenfor samme sett.</p>
+                  <p>Ved bom velges en linje å kaste. LRU kaster den som er brukt lengst siden.</p>
+                </>
+              }
+              figur={<FigurAssosiativ />}
+            />
+          ),
+        },
+        {
+          id: 5,
+          label: "6.1",
+          title: "Skriving og samlebåndet",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Ved skriving kan cachen oppdatere minnet med en gang (write-through), eller først når blokken kastes (write-back).</p>
+                  <p>I samlebåndet har instruksjons- og datacachen hvert sitt sted, i IF og MEM.</p>
+                </>
+              }
+              figur={<FigurIntegrasjon />}
+            />
+          ),
+        },
+        {
+          id: 6,
+          label: "6.1",
+          title: "Aksesstid, CPI og flere nivåer",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Gjennomsnittlig aksesstid, AMAT, summerer hva hvert nivå bidrar med. Et nivå får bare de forespørslene som bommet på nivået over.</p>
+                  <p>En lav bomrate på første nivå gir mest.</p>
+                </>
+              }
+              figur={<FigurAmatBidrag trinn={AMAT_OVERSIKT.trinn} total={AMAT_OVERSIKT.total} />}
+            />
+          ),
+        },
+        {
+          id: 7,
+          label: "6.1",
+          title: "Lokalitet og blokkering",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Lokalitet betyr at data brukes igjen, både snart og nær andre data.</p>
+                  <p>Blokkering endrer rekkefølgen av tilgangene, slik at blokkene i cachen brukes flere ganger før de kastes.</p>
+                </>
+              }
+              figur={<FigurMatrise seq={matrisesnutt(1)} />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f10}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, kapittel 5.1, 5.3 og 5.4 for T6.1, og kapittel 5.2 og vedlegg A.9 for T6.2.</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T6.1</strong> (delt med forelesning 9 og 11): K26 oppgave 6, K25 oppgave 4, D24 oppgave 5, K24 oppgave 4, D23 oppgave 6 og D22 oppgave 8. D26 oppgave 7 er ikke avholdt ennå.</li>
+              <li><strong>T6.2:</strong> ingen spesielt relevante eksamensoppgaver.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Teoriøving 6</strong> for T6.1 er felles med forelesning 9 og 11.</li>
+              <li><strong>T6.2:</strong> ingen tilgjengelige oppgaver i læringsutbyttedokumentet.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Forenklinger i modellen",
+          children: (
+            <ul>
+              <li>Adressene er byte-adresserbare, og blokkene er på 2 til 128 byte.</li>
+              <li>Alle simuleringer starter med en tom cache.</li>
+              <li>Tallene i aksesstid er typiske verdier, ikke målinger fra en bestemt prosessor.</li>
+              <li>Overhead er tag, gyldig-bit og dirty-bit per linje. LRU-bits regnes med bare der oppgaven krever dem.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

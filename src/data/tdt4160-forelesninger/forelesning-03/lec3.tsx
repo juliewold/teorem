@@ -1,4 +1,7 @@
 import { type ReactNode } from "react";
+import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { KunnskapsTag, Svar } from "../shared/innhold";
 import { ReferansekortKnapp } from "../shared/referansekort";
 import { BitRad, KodeLinje, Legende, OppstartFigur } from "./lec3-figurer";
@@ -59,13 +62,6 @@ function Rad({ figur, tekst, children }: { figur: ReactNode; tekst?: string; chi
 function Steg({ children }: { children: ReactNode }) {
   return <ol className="t4160-m10-steg">{children}</ol>;
 }
-
-const TRINN = [
-  "Les eksamensoppgaven og finn hva den spør om",
-  "Se figuren, og følg utregningen steg for steg",
-  "Kjør programmet, og se hva som endres",
-  "Løs den tilsvarende oppgaven selv før du åpner svaret",
-];
 
 // Hva hver instruksjon gjør, i vanlig språk. Formelen viser hva som skjer med registrene og minnet.
 const GJOR = [
@@ -436,30 +432,124 @@ export function Tema34() {
 
 // ---- Oversikt ----
 
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF3() {
   return (
-    <div className="t4160-tema t4160-visuell t4160-f3">
-      <p className="t4160-ingress">Denne forelesningen lærer deg å lese og skrive RISC-V-instruksjoner, og å følge hva de gjør med registrene, minnet og PC. Start med eksamensoppgaven, og bruk figurene og simuleringene til å løse den selv.</p>
-
-      <h3>Fargeregelen</h3>
-      <p>Den samme rollen har samme farge i hele faget. Sett deg inn i den nå, så ser du den igjen i datastien og prosessoren senere.</p>
-      <Legende />
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
-        <tbody>
-          <tr><td>T2.1 Instruksjoner</td><td>Tema 2.1 (to sider)</td><td>K24 1.1–1.3, K25 1.1–1.3, K26 1.1–1.3, D25 1, D24 1.1–1.3</td></tr>
-          <tr><td>T2.3 Funksjonskall</td><td>Tema 2.3</td><td>Ingen av oppgavene i K25, K26, D24 og D25.</td></tr>
-          <tr><td>T2.4 Diverse</td><td>Tema 2.4</td><td>K24 1.2, D22 oppgave 1, D24 1.3</td></tr>
-        </tbody>
-      </table>
-      <p className="t4160-merk">Oppgavene i tabellen er hentet fra eksamenene som er gått gjennom. Kortene i hvert tema viser hvilken oppgave og hvilket år hver av dem er fra.</p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f3`}
+      intro={<p>Forelesningen viser hvordan en instruksjon blir til bits, hvordan programmet hopper, og hvordan funksjonskall og minne henger sammen.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "2.1",
+          title: "Koding og formater",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Hver RISC-V-instruksjon er ett 32-bit ord. Bitene deles i felt for operasjon, registre og konstanter.</p>
+                  <p>Formatet bestemmer hvilke felt som finnes. Det er et kompromiss: flere formater gir plass til ulike instruksjoner, og de er like nok til at avkodingen blir enkel.</p>
+                </>
+              }
+              figur={<FigurFormater />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "2.1",
+          title: "Beslutninger og kontrollflyt",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Programmet hopper ved å endre PC. <code>beq</code> hopper når to registre er like, og offsetet legges til PC.</p>
+                  <p>Når betingelsen ikke er oppfylt, fortsetter PC til neste instruksjon.</p>
+                </>
+              }
+              figur={<FigurBeqHopp />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "2.3",
+          title: "Funksjonskall og stakk",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Et funksjonskall sender argumenter, lagrer returadressen og hopper tilbake når funksjonen er ferdig.</p>
+                  <p>Kallkonvensjonen bestemmer hvilke registre som brukes til hva, og stakken holder data som må overleve kallet.</p>
+                </>
+              }
+              figur={<FigurKallSekvens />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "2.4",
+          title: "Tekst, store konstanter og oppstart",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Tekst lagres som bytes, ett tegn per byte. En stor konstant settes sammen av to instruksjoner.</p>
+                  <p>Et program lastes inn i minnet og starter i flere steg før det kjører sin første instruksjon.</p>
+                </>
+              }
+              figur={<OppstartFigur />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f3}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: (
+            <p>Patterson og Hennessy, kapittel 2.1–2.7 for T2.1, kapittel 2.8 for T2.3, og kapittel 2.9–2.10 og 2.12 for T2.4.</p>
+          ),
+        },
+        {
+          tittel: "Referansekortet",
+          children: (
+            <>
+              <p>Referansekortet viser formatene med feltene. Verdiene til <code>opcode</code> og <code>funct</code> for hver instruksjon står ikke der.</p>
+              <ReferansekortKnapp />
+            </>
+          ),
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T2.1</strong> (delt med forelesning 2): K26 oppgave 1, K25 oppgave 1, D25 oppgave 1, D24 oppgave 1, K24 oppgave 1 og D22 oppgave 11.</li>
+              <li><strong>T2.3:</strong> ingen spesielt relevante eksamensoppgaver.</li>
+              <li><strong>T2.4:</strong> ingen spesielt relevante eksamensoppgaver.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Oppgaver i boka:</strong> 2.1–2.4, 2.12 og 2.13 for T2.1, 2.30–2.32 for T2.3, og 2.22 og 2.34 for T2.4.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

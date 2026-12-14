@@ -1,5 +1,9 @@
 import { type ReactNode } from "react";
-import { FigurAdresseDeling, FigurCacheDeling, FigurKombinasjoner, FigurUtfall, FigurVaPa, FigurVirtuellFysisk } from "./lec11-visuelt";
+import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
+import { KunnskapsTag } from "../shared/innhold";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
+import { FigurAdresseDeling, FigurCacheDeling, FigurKombinasjoner, FigurOppslag, FigurUtfall, FigurVaPa, FigurVirtuellFysisk } from "./lec11-visuelt";
 import { SimAdresseDeling, SimOppslag, SimOversett, SimSidefeil, SimTlb, SimVirtuelt, SimYtelse } from "./lec11-sim";
 import { EksamenD24, EksamenD25TLB, EksamenK21D, EksamenK23D1j, EksamenK23K5, EksamenK23K6 } from "./lec11-eksamen";
 import { ProvSelv } from "../shared/provselv";
@@ -467,49 +471,138 @@ export function Tema115() {
 
 // ---- Oversikt ----
 
-const TRINN = [
-  "Se hvordan programmer får sine egne adresserom, og hvordan sidene plasseres i fysisk minne",
-  "Følg en oversettelse fra virtuell til fysisk adresse, steg for steg",
-  "Se hvordan TLB-en gir treff, bom og utkastelse, og hele veien til hurtigbufferen",
-  "Se hva som skjer ved sidefeil, og hvordan minnet beskyttes mellom prosesser",
-  "Regn ut ytelse og størrelse på sidetabellen, og se hvordan virtuelle maskiner bygger på dette",
-];
-
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF11() {
+  const oppsett = { adressebit: 16, sidestorrelse: 2048, fysiskStorrelse: 8192 };
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Denne forelesningen handler om virtuelt minne. Programmer får sitt eget adresserom, og operativsystemet og maskinvaren samarbeider om å oversette
-        adressene. TLB-en gjør oversettelsen rask, og sidefeil håndteres av operativsystemet.
-      </p>
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <ul className="t4160-f11-liste">
-        <li><strong>T6.3</strong> Oversettelse fra virtuell til fysisk adresse, og arbeidsfordelingen mellom maskinvare og programvare: tema 11.1 og 11.2. Eksamen: 21D oppgave 4, og 23K oppgave 5.</li>
-        <li><strong>T6.3</strong> TLB for rask adresseoversettelse: tema 11.3. Eksamen: D25 oppgave 7.5.</li>
-        <li><strong>T6.3</strong> Beskyttelse mellom prosesser, og håndtering av sidefeil: tema 11.4. Eksamen: D24 oppgave 5.5.</li>
-        <li><strong>T6.3</strong> Virtuell maskin: tema 11.5. Ingen eksamensoppgave er knyttet til den her.</li>
-        <li><strong>T6.1</strong> Minneaksesstid og ytelse, med TLB og sidetabell i regnestykket: tema 11.5. Eksamen: 23K oppgave 6 gjelder størrelsen på sidetabellen.
-          Effektiv aksesstid har ingen egen eksamensoppgave i denne samlingen.</li>
-      </ul>
-
-      <h3>Forenklinger i modellen</h3>
-      <ul className="t4160-f11-liste">
-        <li>Sidetabellen er én flat tabell i minnet. Flernivå-sidetabeller (læreboken, figur 5.28) er ikke en del av T6.3, og er utelatt. TLB-en fungerer på samme måte med dem.</li>
-        <li>TLB-en er fullt assosiativ og bruker LRU i simuleringene. Maskinvare bruker ofte tilfeldig utkastelse.</li>
-        <li>Tidene er typiske verdier, ikke målinger fra en bestemt prosessor. Sidefeil er modellert til {kr(TIDER_OPPSLAG.diskTid)} klokkesykler. Læreboken sier millioner, og forelesningen sier tusenvis.</li>
-        <li>I 21D oppgave 4 peker flere sider på samme ramme. Det betyr delt minne, som ikke tas med her, så tabellen er bare en regneøvelse.</li>
-      </ul>
-
-      <p className="t4160-merk">
-        Læreboken: kapittel 5.6 og 5.7, med figurene 5.24 til 5.32. Figur 5.25 viser oversettelsen med 4 kB sider og 1 GiB fysisk minne, figur 5.29 viser TLB-en som en cache
-        for sidetabellen, og figur 5.32 viser kombinasjonene av bom.
-      </p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f11`}
+      intro={<p>Forelesningen handler om virtuelt minne: hvordan programmer får egne adresserom, hvordan adressene oversettes, og hvorfor det er nødvendig å beskytte prosessene fra hverandre.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "6.3",
+          title: "Virtuelle adresser og sider",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Hvert program får sitt eget virtuelle adresserom. Det er delt i sider, og hver side får en fysisk ramme i minnet.</p>
+                  <p>Sidene trenger ikke ligge sammenhengende i det fysiske minnet.</p>
+                </>
+              }
+              figur={<FigurVirtuellFysisk antallVirtuelle={8} rammer={4} kart={{ 0: 3, 2: 0, 3: 1, 5: 2 }} />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "6.3",
+          title: "Sidetabellen og oversettelsen",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Sidetabellen oversetter virtuelt sidenummer til fysisk rammenummer. Offsetet er det samme i begge adressene.</p>
+                  <p>Adressen deles derfor i to: sidenummer og offset.</p>
+                </>
+              }
+              figur={<FigurVaPa o={oppsett} adresse={10609} ramme={2} />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "6.3",
+          title: "TLB: treff, bom og utkastelse",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>TLB-en er en liten cache for sidetabellen. Treff gir oversettelsen med én gang.</p>
+                  <p>Ved bom må sidetabellen leses, og en gammel linje i TLB-en kastes ut.</p>
+                </>
+              }
+              figur={<FigurOppslag utfall="tlb-bom" steg={99} />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "6.3",
+          title: "Sidefeil og beskyttelse",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En sidefeil betyr at siden ikke ligger i hovedminnet, og må hentes fra disk.</p>
+                  <p>Sidetabellen gir også beskyttelse, slik at ett program ikke kan lese et annet programs minne.</p>
+                </>
+              }
+              figur={<FigurUtfall />}
+            />
+          ),
+        },
+        {
+          id: 5,
+          label: "6.3",
+          title: "Ytelse, oppslag og virtuelle maskiner",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Ytelsen avhenger av om TLB, sidetabell og hurtigbuffer treffer.</p>
+                  <p>En virtuell maskin er et lag som later som om den har egen maskinvare, og bruker de samme mekanismene.</p>
+                </>
+              }
+              figur={<FigurKombinasjoner />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f11}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, kapittel 5.6 og 5.7 for T6.3.</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T6.3:</strong> D25 oppgave 7, D24 oppgave 5.5, K23 oppgave 5 og 6, og D21 oppgave 4.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Oppgave 5.16 og 5.19</strong> i boka for T6.3.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Forenklinger i modellen",
+          children: (
+            <ul>
+              <li>Sidetabellen er én flat tabell i minnet. Flernivå-sidetabeller (læreboken, figur 5.28) er ikke en del av T6.3, og er utelatt. TLB-en fungerer på samme måte med dem.</li>
+              <li>TLB-en er fullt assosiativ og bruker LRU i simuleringene. Maskinvare bruker ofte tilfeldig utkastelse.</li>
+              <li>Tidene er typiske verdier, ikke målinger fra en bestemt prosessor. Sidefeil er modellert til {kr(TIDER_OPPSLAG.diskTid)} klokkesykler. Læreboken sier millioner, og forelesningen sier tusenvis.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

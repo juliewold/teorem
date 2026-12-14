@@ -1,9 +1,13 @@
+import { KunnskapsTag } from "../shared/innhold";
 import { type ReactNode } from "react";
+import { ForelesningOversikt, OvDuo, OvKjede } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { Figur } from "../shared/innhold";
 import { EksamenD24Flersykel, EksamenD25Flyttall, EksamenK26Flersykel, EksamenK26Flyttall } from "./lec6-eksamen";
 import { FeltBits, FeltBits8, FigurTallinje } from "./lec6-visuelt";
 import { KritiskStiFigur } from "./lec6-kritisk";
-import { FlersyklusDatasti, FlersyklusLab } from "./lec6-datasti";
+import { FlersyklusDatasti, FlersyklusLab, FlersyklusTilstander } from "./lec6-datasti";
 import { SimIeee, SimKonvertering, SimRegning, SimToy, SimYtelse } from "./lec6-sim";
 import { EKSAMENSSIGNAL, FORLOP, LAREBOKSIGNAL, LATENS_PS, SINGLE, SPOR, SYKEL_BEGRUNNELSE, TILSTANDER, TILSTANDSNAVN, tilFlyttall, toyFraBits, type SporSteg } from "./lec6-logikk";
 
@@ -13,14 +17,6 @@ import { EKSAMENSSIGNAL, FORLOP, LAREBOKSIGNAL, LATENS_PS, SINGLE, SPOR, SYKEL_B
 function Mal({ children }: { children: ReactNode }) {
   return <div className="t4160-mal-rad">{children}</div>;
 }
-
-const TRINN = [
-  "Start med et enkelt tall og se hvordan det blir til tre felt",
-  "Gjør om desimaltall til bit og tilbake, og se hvordan avrundingen virker",
-  "Regn med to flyttall, og se hvert steg før og etter avrunding",
-  "Følg én instruksjon syklus for syklus, og se hvilke signaler som er aktive",
-  "Løs eksamensoppgavene selv før du åpner forslagene til svar",
-];
 
 // ---- Tema 6.1: Hvorfor flyttall, og hvordan et tall lagres ----
 
@@ -429,31 +425,151 @@ export function Tema66() {
 
 // ---- Oversikten over forelesningen ----
 
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF6() {
+  const atten = tilFlyttall(18.5, SINGLE).felt;
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Denne forelesningen handler om to ting: hvordan flyttall er bygget opp og regnes med, og hvorfor flersykelprosessoren trenger en tilstandsmaskin som kontrollenhet.
-      </p>
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
-        <tbody>
-          <tr><td>T3.3 Motivere for flyttall, og prinsippene for addisjon og multiplikasjon i maskinvare</td><td>Tema 6.1 og 6.3</td><td>Ikke eget spørsmål</td></tr>
-          <tr><td>T3.3 Konvertere fra desimaltall til flyttall og motsatt</td><td>Tema 6.1 og 6.2</td><td>D25 5.1–5.2, K26 3.1–3.4</td></tr>
-          <tr><td>T4.1 Mikroarkitekturen til flersykelprosessoren</td><td>Tema 6.4</td><td>K26 4.1–4.2</td></tr>
-          <tr><td>T4.1 Kontrollenheten som tilstandsmaskin, og sammenhengen med kontrollordet</td><td>Tema 6.5</td><td>K26 4.1–4.2, D24 3. Eldre: 21d oppgave 9 (annen ISA)</td></tr>
-          <tr><td>T4.1 Fordeler og ulemper sammenliknet med enkeltsykel</td><td>Tema 6.4 og 6.6</td><td>D24 3 (første del, 3 poeng)</td></tr>
-          <tr><td>T4.2 Begrepet kritisk sti</td><td>Tema 6.6</td><td>Ikke eget spørsmål her</td></tr>
-        </tbody>
-      </table>
-      <p className="t4160-merk">Klokkesignalet og oppførselen til D-vippen står i ekstraforelesning 2. Figurene fra læreboken er forenklet her.</p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f6`}
+      intro={<p>Forelesningen handler om to ting: hvordan flyttall er bygget opp og regnes med, og hvorfor flersykelprosessoren trenger en tilstandsmaskin som kontrollenhet.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "3.3",
+          title: "Hvorfor flyttall, og hvordan et tall lagres",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Med et fast antall bit kan ikke alle reelle tall lagres. Flyttall har et fortegn, en eksponent og en fraksjon, som gir et stort område.</p>
+                  <p>Tallene ligger tettest nær null og blir glisne for store verdier.</p>
+                </>
+              }
+              figur={<FigurTallinje />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "3.3",
+          title: "IEEE 754, bias og spesialverdier",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>IEEE 754 er standarden. Single og double har samme oppbygning, men ulik lengde på feltene.</p>
+                  <p>Eksponenten er lagret med en bias, og noen eksponenter har egne verdier, for eksempel null og uendelig.</p>
+                </>
+              }
+              figur={<FeltBits x={atten} f={SINGLE} />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "3.3",
+          title: "Regning med flyttall",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Addisjon gjør eksponentene like før fraksjonene legges sammen. Multiplikasjon legger sammen eksponentene.</p>
+                  <p>Etter regningen normaliseres resultatet, slik at det får én 1 foran komma.</p>
+                </>
+              }
+              figur={
+                <>
+                  <OvKjede tittel="Addisjon" steg={["Gjør eksponentene like", "Legg sammen fraksjonene", "Normaliser"]} />
+                  <OvKjede tittel="Multiplikasjon" steg={["Legg sammen eksponentene", "Multipliser fraksjonene", "Normaliser"]} />
+                </>
+              }
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "4.1",
+          title: "Flersykelprosessoren",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En flersykelprosessor bruker minnet og ALU-en flere ganger per instruksjon. Registre mellom syklusene holder verdiene.</p>
+                  <p>Klokkeperioden blir kortere, fordi hver syklus bare gjør ett steg.</p>
+                </>
+              }
+              figur={<OvKjede tittel="Syklusene for én instruksjon" steg={["Hent instruksjon", "Les registre", "Utfør i ALU", "Minne eller hopp", "Skriv til registeret"]} />}
+            />
+          ),
+        },
+        {
+          id: 5,
+          label: "4.1",
+          title: "Kontrollordet og tilstandsmaskinen",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Kontrollenheten er en tilstandsmaskin. Hver tilstand har sitt kontrollord, og neste tilstand avgjøres av instruksjonen.</p>
+                  <p>Kontrollordet i en tilstand er det som styrer datastien i den syklusen.</p>
+                </>
+              }
+              figur={<FlersyklusTilstander />}
+            />
+          ),
+        },
+        {
+          id: 6,
+          label: "4.2",
+          title: "Ytelse, CPI og kritisk sti",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>CPI er antall sykluser per instruksjon. Den kritiske stien er den lengste kjeden av forsinkelser.</p>
+                  <p>Den kritiske stien bestemmer den minste klokkeperioden som prosessoren kan ha.</p>
+                </>
+              }
+              figur={<OvKjede tittel="Kritisk sti for lw" steg={["Instruksjonsminne", "Registre", "ALU", "Dataminne", "Registre igjen"]} />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f6}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, kapittel 3.1–3.6 og vedlegg A.5 for flyttall, og kapittel 4.5 for flersykelprosessoren.</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T3.3</strong> (flyttall, se også forelesning 5): D25 oppgave 3 og K26 oppgave 3.</li>
+              <li><strong>T4.1:</strong> K26 oppgave 4 og D24 oppgave 3.</li>
+              <li><strong>T4.2</strong> (kritisk sti): D23 oppgave 2, D22 oppgave 2 og 3, og K22 oppgave 2.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Teoriøving 4</strong> har ingen tilgjengelige oppgaver for T4.1 i læringsutbyttedokumentet.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }

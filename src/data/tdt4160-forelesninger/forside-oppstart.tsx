@@ -47,12 +47,13 @@ import "./tdt4160.css";
 const PROGRESS_SUBJECT = "tdt4160";
 
 type Tema = { id: number; label: string; title: string; C: () => React.JSX.Element };
-type LectureContent = { themes: Tema[]; Oversikt: () => React.JSX.Element };
+// `egenLaeringsmal` er satt når oversikten viser læringsmålene selv, slik at de ikke vises to ganger.
+type LectureContent = { themes: Tema[]; Oversikt: () => React.JSX.Element; egenLaeringsmal?: boolean };
 
 // Innholdet som finnes så langt. Forelesninger uten innhold vises som «Kommer senere» på forsiden.
 const CONTENT: Record<string, LectureContent> = {
   f1: { themes: [TEMA_1, TEMA_2, TEMA_OPP_F1], Oversikt: OversiktF1 },
-  f2: { themes: [TEMA_13, TEMA_14, TEMA_21, TEMA_22, TEMA_OPP_F2], Oversikt: OversiktF2 },
+  f2: { themes: [TEMA_13, TEMA_14, TEMA_21, TEMA_22, TEMA_OPP_F2], Oversikt: OversiktF2, egenLaeringsmal: true },
   f3: { themes: [TEMA_31, TEMA_32, TEMA_33, TEMA_34, TEMA_OPP_F3], Oversikt: OversiktF3 },
   f4: { themes: [TEMA_41, TEMA_42, TEMA_43, TEMA_44, TEMA_OPP_F4], Oversikt: OversiktF4 },
   e1: { themes: [TEMA_E1_1, TEMA_E1_2, TEMA_E1_3, TEMA_E1_4, TEMA_OPP_E1], Oversikt: OversiktE1 },
@@ -250,7 +251,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
       ) : (
         <div key={lecKey + "-overview"} className="lec-body">
           <Overview />
-          <section className="t4160-tema">
+          {!content.egenLaeringsmal && <section className="t4160-tema">
             <h3>Læringsmål i denne forelesningen</h3>
             <ul className="t4160-oversikt-mal">
               {(LAERINGSMAL_FOR_FORELESNING[lecKey] ?? []).map(mal => {
@@ -264,7 +265,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
                 );
               })}
             </ul>
-          </section>
+          </section>}
         </div>
       )}
     </div>

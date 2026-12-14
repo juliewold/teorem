@@ -1,3 +1,7 @@
+import { KunnskapsTag } from "../shared/innhold";
+import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { type ReactNode } from "react";
 import { Figur } from "../shared/innhold";
 import { ReferansekortKnapp } from "../shared/referansekort";
@@ -12,13 +16,6 @@ import { SimAluKontroll, SimDivisjon, SimEnBitAlu, SimFlerbitAdder, SimMultiplik
 function Mal({ children }: { children: ReactNode }) {
   return <div className="t4160-mal-rad">{children}</div>;
 }
-
-const TRINN = [
-  "Start med én bit, og følg hvordan AND, OR og addisjon velges",
-  "Legg bærtallet inn fra forrige bit, og se hvordan det ripler",
-  "Snu B og sett bærtallet til 1 for å få subtraksjon",
-  "Løs eksamensoppgaven selv før du åpner forslaget til svar",
-];
 
 // ---- Hjelpere: samme kortoppsett som i de andre forelesningene ----
 
@@ -347,31 +344,143 @@ export function Tema56() {
 
 // ---- Oversikt ----
 
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF5() {
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Denne forelesningen viser hvordan ALU-en bygges av små kretser. Du følger én bit, deretter en flerbitsadder, subtraksjon og overflyt, og til slutt multiplikasjon, divisjon og SIMD.
-      </p>
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
-        <tbody>
-          <tr><td>T3.3 32-bit ALU med add, sub, AND, OR og nulldeteksjon</td><td>Tema 5.1 til 5.4</td><td>D25 3.1 og 3.2</td></tr>
-          <tr><td>T3.3 Carry og overflyt</td><td>Tema 5.2 og 5.3</td><td>Ikke eget spørsmål i D24, D25, K25 eller K26</td></tr>
-          <tr><td>T3.3 slt, Less og Set</td><td>Tema 5.4</td><td>Ikke eget ALU-spørsmål i D24, D25, K25 eller K26</td></tr>
-          <tr><td>T3.3 Multiplikasjon og divisjon i maskinvare</td><td>Tema 5.5</td><td>D25 4.1 og 4.2, D24 2.4</td></tr>
-          <tr><td>T3.3 SIMD</td><td>Tema 5.5</td><td>Ikke eget spørsmål om SIMD-instruksjoner i D24, D25, K25 eller K26</td></tr>
-          <tr><td>T3.3 Fixed point, fordeler og ulemper</td><td>Tema 5.6</td><td>Ikke eget spørsmål i D24, D25, K25 eller K26</td></tr>
-        </tbody>
-      </table>
-      <p className="t4160-merk">Flyttallsregning, konvertering mellom desimaltall og flyttall, og flyttallsmultiplikasjon i maskinvare står i forelesning 6.</p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f5`}
+      intro={<p>Forelesningen viser hvordan ALU-en bygges av små kretser: først én bit, så en 32-bit ALU, og til slutt operasjoner som multiplikasjon og divisjon.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "3.3",
+          title: "ALU-en og enkle operasjoner",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>ALU-en er kretsen som utfører operasjonene. En 1-bit ALU kan gjøre AND, OR og addisjon.</p>
+                  <p>Kontrollsignalene velger operasjon, og en multiplekser velger hvilket resultat som går ut.</p>
+                </>
+              }
+              figur={<FigurEnBitAlu a={1} b={0} cin={0} binvert={0} op={2} />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "3.3",
+          title: "Addisjon og bærtall",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En fulladder legger sammen to bit og et bærtall inn, og gir en sum og et bærtall ut.</p>
+                  <p>Når fulladderne kobles i rekke, får du en flerbitsadder. Bærtallet ripler fra bit til bit.</p>
+                </>
+              }
+              figur={<FigurRippel a={6} b={7} cin={0} />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "3.3",
+          title: "Subtraksjon, overflyt og nulldeteksjon",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Subtraksjon er addisjon av det inverterte tallet med CarryIn = 1.</p>
+                  <p>Overflyt skjer når to tall med samme fortegn gir et resultat med motsatt fortegn. Zero blir 1 når resultatet er 0.</p>
+                </>
+              }
+              figur={<FigurBnegate a={7} b={2} />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "3.3",
+          title: "ALU-kontroll og 32-bit ALU",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>32 1-bit ALU-er settes sammen til en 32-bit ALU. Kontrollsignalene styrer alle bitene samtidig.</p>
+                  <p>Operasjonen <code>slt</code> sammenligner to tall med subtraksjon, og gir 1 hvis det første er mindre.</p>
+                </>
+              }
+              figur={<FigurAlu32 />}
+            />
+          ),
+        },
+        {
+          id: 5,
+          label: "3.3",
+          title: "Multiplikasjon, divisjon og SIMD",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Multiplikasjon legger til multiplikanden for hver 1 i multiplikatoren, og skifter etter hvert steg. Divisjon er gjentatt subtraksjon og skifting.</p>
+                  <p>SIMD deler et register i felt, og utfører samme operasjon på alle feltene samtidig.</p>
+                </>
+              }
+              figur={<FigurMultiplikasjonsmaskin />}
+            />
+          ),
+        },
+        {
+          id: 6,
+          label: "3.3",
+          title: "Fixed point og flyttall",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Fixed point har et fast antall bit til heltall og et fast antall bit til brøk. Det er enkelt, men dekker et lite område.</p>
+                  <p>Flyttall dekker et mye større område, og er forklart i forelesning 6.</p>
+                </>
+              }
+              figur={<FigurFixedPoint />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f5}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, kapittel 3.1–3.6 og vedlegg A.5.</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T3.3</strong> (delt med forelesning 6): K26 oppgave 3, D25 oppgave 3, D25 oppgave 4, D25 oppgave 5 og D22 oppgave 6 og 7.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Teoriøving 3</strong> oppgavene 3.3, 3.6–3.8, 3.12, 3.18 og 3.20–3.23.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }
