@@ -387,10 +387,10 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
           <g>
             <rect x={10} y={330} width={60} height={18} rx={3} style={{ ...HALO, fill: "var(--surface)", stroke: "var(--muted)" }} />
             <text x={40} y={343} textAnchor="middle" style={{ ...HALO, fill: "var(--muted)", fontSize: 11, fontWeight: 700 }}>1C090000</text>
-            <rect x={600} y={440} width={92} height={40} rx={4} style={{ ...HALO, fill: rolleStil(ROLLE_FOR.tilstand).bg, stroke: rolleStil(ROLLE_FOR.tilstand).c, strokeWidth: 2 }} />
-            <text x={646} y={458} textAnchor="middle" style={{ ...HALO, fill: rolleStil(ROLLE_FOR.tilstand).tekst, fontSize: 12, fontWeight: 800 }}>SEPC</text>
-            <text x={646} y={474} textAnchor="middle" style={{ ...HALO, fill: rolleStil(ROLLE_FOR.tilstand).tekst, fontSize: 12, fontWeight: 800 }}>SCAUSE</text>
-            <path d="M650 336 V440" fill="none" strokeWidth={2} style={{ stroke: rolleStil(ROLLE_FOR.tilstand).c }} />
+            <rect x={730} y={420} width={92} height={40} rx={4} style={{ ...HALO, fill: rolleStil(ROLLE_FOR.tilstand).bg, stroke: rolleStil(ROLLE_FOR.tilstand).c, strokeWidth: 2 }} />
+            <text x={776} y={438} textAnchor="middle" style={{ ...HALO, fill: rolleStil(ROLLE_FOR.tilstand).tekst, fontSize: 12, fontWeight: 800 }}>SEPC</text>
+            <text x={776} y={454} textAnchor="middle" style={{ ...HALO, fill: rolleStil(ROLLE_FOR.tilstand).tekst, fontSize: 12, fontWeight: 800 }}>SCAUSE</text>
+            <path d="M650 336 V386 H740 V420" fill="none" strokeWidth={2} style={{ stroke: rolleStil(ROLLE_FOR.tilstand).c }} />
           </g>
         )}
       </svg>
