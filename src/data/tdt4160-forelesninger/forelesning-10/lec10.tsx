@@ -69,17 +69,13 @@ export function Tema101() {
         samme bit-linje.
       </p>
       <FigurSramCelle />
-      <p className="t4160-merk">
-        Figuren viser én bit i forenklet form. Læreboken viser D-latcher med Enable og tristate-utgang, som i figur A.9.3. Den bruker ikke
-        OG-porten vi har tegnet, så det er ikke en del av læreboken.
-      </p>
+      <p className="t4160-merk">Én bit i forenklet form. Læreboken, figur A.9.3, bruker D-latcher med Enable og tristate-utgang.</p>
       <SimSram />
 
       <h3>DRAM: ladningen lekker, og må oppfriskes</h3>
       <p>
-        En DRAM-celle har én transistor og én kondensator. Transistoren er porten til cellen, og kondensatoren lagrer verdien som ladning.
-        Ladningen lekker ut, så cellen må oppfriskes. Lesing tømmer også kondensatoren, så verdien må skrives tilbake etter at den er lest. Refresh leser verdien og
-        skriver den tilbake med full ladning, og en hel rad oppfriskes samtidig.
+        En DRAM-celle har én transistor og én kondensator. Kondensatoren lagrer verdien som ladning. Ladningen lekker ut, så cellen må
+        oppfriskes. Lesing tømmer kondensatoren, så verdien skrives tilbake etter lesing. Refresh oppfrisker en hel rad samtidig.
       </p>
       <SimDram />
       <p>
