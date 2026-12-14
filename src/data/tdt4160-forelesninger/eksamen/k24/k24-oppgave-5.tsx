@@ -1,4 +1,5 @@
-import { OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { AnnotertFigur, SeEtter, Verdi, type FigurTrinn } from "../felles/figurer";
+import { FIGURFARGE as F } from "../felles/figurfarger";
 import { EksamenKort, Losning, OppgaveGruppe, Steg } from "../felles/kort";
 
 // K24 oppgave 5: akseleratorer. Tallene er hentet fra figuren og tabellen i oppgavesettet (side 15–16).
@@ -52,13 +53,47 @@ function Bolker({ deler }: { deler: { navn: string; tid: number }[] }) {
   );
 }
 
+// Koordinatene for akseleratorfiguren (1641 × 1081). Markeringene viser datastrømmen i de tre stegene.
+const AKSELERATOR_TRINN: FigurTrinn[] = [
+  {
+    tittel: "Inn: datasettet over bussen",
+    forklaring: "Datasettet flyttes fra CPU til akseleratoren over bussen på 4 GB/s. Denne bussen er den smaleste, så den bestemmer tiden: 8 GB / 4 GB/s = 2 s.",
+    markeringer: [
+      { form: "boks", x: 13, y: 708, w: 590, h: 350, farge: F.blaa },
+      { form: "boks", x: 945, y: 715, w: 590, h: 350, farge: F.blaa },
+      { form: "pil", punkter: [[605, 883], [940, 883]], farge: F.blaa },
+    ],
+  },
+  {
+    tittel: "Beregning i akseleratoren",
+    forklaring: "Beregningen og minnet i akseleratoren kjører parallelt, så det lengste leddet bestemmer tiden. For program C er beregningen lengst: 80 GOps / 10 GOps/s = 8 s.",
+    markeringer: [
+      { form: "boks", x: 945, y: 715, w: 590, h: 350, farge: F.oransje },
+      { form: "boks", x: 945, y: 20, w: 590, h: 350, farge: F.oransje },
+      { form: "pil", punkter: [[1240, 375], [1240, 715]], farge: F.oransje },
+    ],
+  },
+  {
+    tittel: "Ut: resultatet tilbake over bussen",
+    forklaring: "Resultatet på 1 GB sendes tilbake til CPU-minnet over den samme bussen: 1 GB / 4 GB/s = 0,25 s.",
+    markeringer: [
+      { form: "boks", x: 13, y: 708, w: 590, h: 350, farge: F.lilla },
+      { form: "boks", x: 13, y: 13, w: 590, h: 350, farge: F.lilla },
+      { form: "pil", punkter: [[940, 883], [605, 883]], farge: F.lilla },
+    ],
+  },
+];
+
 export function K24Oppgave5() {
   return (
     <OppgaveGruppe sett="K24" nummer={5} tittel="Akseleratorer">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k24/k24-5-akselerator.png"
         alt="CPU med 2 GOps/s og CPU-minne på 256 GB med 32 GB/s, akselerator med 10 GOps/s og akseleratorminne på 40 GB med 512 GB/s, og 4 GB/s mellom CPU og akselerator"
         tekst={<>Figuren fra oppgavesettet. Båndbreddene er mellom enhetene og minnene, og ytelsen er i GOps/s.</>}
+        bredde={1641}
+        hoyde={1081}
+        trinn={AKSELERATOR_TRINN}
       />
       <p className="eks-merk">
         Odd Rune har fått seg ny jobb og vil imponere sin nye arbeidsgiver. Han ser for seg å oppnå dette gjennom å akselerere bedriftens viktigste dataprogrammer, men det har gått over et halvt år siden han foreleste om akseleratorer. Han trenger derfor hjelp av deg.
