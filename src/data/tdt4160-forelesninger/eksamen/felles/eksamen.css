@@ -100,3 +100,9 @@
   .fl-root .eks-bitfelt-navn, .fl-root .eks-bitfelt-pos { min-width: 0; }
   .fl-root .eks-node { min-width: 0; width: 100%; }
 }
+
+.fl-root .eks-bolker { display: flex; height: 26px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 10px 0; }
+.fl-root .eks-bolk { height: 100%; background: var(--accent); opacity: 0.85; min-width: 0; }
+.fl-root .eks-bolk + .eks-bolk { border-left: 2px solid var(--bg); }
+.fl-root .eks-bolk:nth-child(even) { opacity: 0.6; }
+.fl-root .eks-tabell-wrap { max-width: 100%; overflow-x: auto; }
