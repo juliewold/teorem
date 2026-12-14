@@ -1,0 +1,168 @@
+import { Kontrollsignaler, OriginalFigur, Verdi } from "../felles/figurer";
+import { EksamenKort, Losning, OppgaveGruppe, Steg } from "../felles/kort";
+
+// K25 oppgave 2: enkeltsykelprosessor (24p). Figuren er fra oppgavesettet (side 5).
+// Løsningene følger løsningsforslaget (sensorveiledningen, versjon 2). Automatisk rettede oppgaver: 0,5 poeng for riktig, -0,25 for feil.
+
+export function K25Oppgave2() {
+  return (
+    <OppgaveGruppe sett="K25" nummer={2} tittel="Enkeltsykelprosessor">
+      <OriginalFigur
+        fil="eksamen-k25/k25-2-enkeltsykel.png"
+        alt="Enkeltsykelprosessor med PC, instruksjonsminne, registerfil med Read register 1 og 2, Write register og Write data, ALU med ALUSrc, Imm Gen, ALU control, dataminne med MemWrite og MemRead, og PCSrc"
+        tekst={<>Enkeltsykelprosessoren fra oppgavesettet. Du må bruke «don’t care» (X) når du kan. Gjør alle nødvendige antagelser.</>}
+      />
+
+      <EksamenKort
+        sett="K25"
+        del="2.1"
+        tittel="Kontrollsignaler for sub"
+        poeng={3}
+        bankId="k25-2.1"
+        oppgave={<><p>Prosessoren skal utføre instruksjonen <em>sub x3, x1, x2</em>. Hvilke verdier må kontrollsignalene ha?</p><p>RegWrite · ALUSrc · PCSrc · MemWrite · MemRead · MemtoReg</p></>}
+        finne={<p>Verdien på hvert av de seks kontrollsignalene for en R-type-instruksjon.</p>}
+        kildenote={<>Følger løsningsforslaget. 0,5 poeng per riktig signal (3p), -0,25 per feil, ubesvart gir 0.</>}
+        steg={
+          <Losning>
+            <Steg tittel="Signalene for sub" hvorfor="sub er en R-type instruksjon. Den skriver resultatet til x3, bruker to registerverdier og hopper ikke.">
+              <Kontrollsignaler signaler={[
+                { navn: "RegWrite", verdi: "1" }, { navn: "ALUSrc", verdi: "0" }, { navn: "PCSrc", verdi: "0" },
+                { navn: "MemWrite", verdi: "0" }, { navn: "MemRead", verdi: "0" }, { navn: "MemtoReg", verdi: "0" },
+              ]} />
+            </Steg>
+          </Losning>
+        }
+        svar={<p>RegWrite = 1, ALUSrc = 0, PCSrc = 0, MemWrite = 0, MemRead = 0, MemtoReg = 0.</p>}
+      />
+
+      <EksamenKort
+        sett="K25"
+        del="2.2"
+        tittel="Hvordan sub utføres"
+        poeng={5}
+        bankId="k25-2.2"
+        oppgave={<p>Forklar hvordan kontrollsignalene du har oppgitt fører til at <em>sub x3, x1, x2</em> utføres korrekt.</p>}
+        finne={<p>Hva hver del av datastien gjør for sub, fra PC til skrivingen til x3.</p>}
+        kildenote={<>Følger løsningsforslaget.</>}
+        steg={
+          <Losning>
+            <Steg tittel="Hent instruksjonen" hvorfor="Prosessoren må først vite hva den skal gjøre.">
+              <p>Adressen i PC brukes til å hente instruksjonen fra minnet, og instruksjonen dekodes.</p>
+            </Steg>
+            <Steg tittel="Regn ut" hvorfor="sub må trekke x2 fra x1. ALUSrc = 0 sørger for at ALU bruker verdien fra registerfila.">
+              <p>Verdiene i <Verdi rolle="kilde">x1</Verdi> og <Verdi rolle="kilde2">x2</Verdi> hentes fra registerfila og legges i ALU. ALUSrc = 0. Resultatet er <Verdi rolle="mål">x1 − x2</Verdi>.</p>
+            </Steg>
+            <Steg tittel="Skriv resultatet" hvorfor="Resultatet skal tilbake til x3, ikke til minnet.">
+              <p>MemtoReg = 0 sender ALU-resultatet tilbake til registerfila. RegWrite = 1 skriver det til x3. MemWrite og MemRead er 0, siden instruksjonen ikke bruker minnet.</p>
+            </Steg>
+            <Steg tittel="Neste instruksjon" hvorfor="Instruksjonen påvirker ikke kontrollflyten.">
+              <p>PCSrc = 0, så neste instruksjon er PC + 4.</p>
+            </Steg>
+          </Losning>
+        }
+        svar={<p>PC hentes, x1 og x2 trekkes fra hverandre i ALU (ALUSrc = 0), og MemtoReg = 0 sender resultatet til registerfila. RegWrite = 1 skriver det til x3. PCSrc = 0 gir PC + 4.</p>}
+      />
+
+      <EksamenKort
+        sett="K25"
+        del="2.3"
+        tittel="Kontrollsignaler for lw"
+        poeng={3}
+        bankId="k25-2.3"
+        oppgave={<><p>Prosessoren skal utføre instruksjonen <em>lw x3, 16(x1)</em>. Hvilke verdier må kontrollsignalene ha?</p><p>RegWrite · ALUSrc · PCSrc · MemWrite · MemRead · MemtoReg</p></>}
+        finne={<p>Verdien på hvert av de seks kontrollsignalene for lw.</p>}
+        kildenote={<>Følger løsningsforslaget. 0,5 poeng per riktig signal (3p), -0,25 per feil, ubesvart gir 0.</>}
+        steg={
+          <Losning>
+            <Steg tittel="Signalene for lw" hvorfor="lw leser fra minnet og skriver verdien til et register. Adressen regnes ut i ALU med konstanten fra instruksjonen.">
+              <Kontrollsignaler signaler={[
+                { navn: "RegWrite", verdi: "1" }, { navn: "ALUSrc", verdi: "1" }, { navn: "PCSrc", verdi: "0" },
+                { navn: "MemWrite", verdi: "0" }, { navn: "MemRead", verdi: "1" }, { navn: "MemtoReg", verdi: "1" },
+              ]} />
+            </Steg>
+          </Losning>
+        }
+        svar={<p>RegWrite = 1, ALUSrc = 1, PCSrc = 0, MemWrite = 0, MemRead = 1, MemtoReg = 1.</p>}
+      />
+
+      <EksamenKort
+        sett="K25"
+        del="2.4"
+        tittel="Hvordan lw utføres"
+        poeng={5}
+        bankId="k25-2.4"
+        oppgave={<p>Forklar hvordan kontrollsignalene du har oppgitt fører til at <em>lw x3, 16(x1)</em> utføres korrekt.</p>}
+        finne={<p>Hvordan adressen regnes ut, hvordan verdien leses fra minnet, og hvor den skrives.</p>}
+        kildenote={<>Følger løsningsforslaget.</>}
+        steg={
+          <Losning>
+            <Steg tittel="Hent instruksjonen og adressen" hvorfor="lw trenger både basisregisteret og en konstant. Konstanten må gjøres om til 32 bit.">
+              <p>Instruksjonen hentes fra PC og dekodes. Verdien i <Verdi rolle="kilde">x1</Verdi> hentes fra registerfila. Konstanten 16 plukkes ut og sendes til Imm Gen for fortegnsutvidelse.</p>
+            </Steg>
+            <Steg tittel="Regn ut adressen" hvorfor="ALU legger offset til basisadressen. ALUSrc = 1 sender konstanten inn i ALU.">
+              <p><Verdi rolle="mål">x1 + 16</Verdi>, med ALUSrc = 1.</p>
+            </Steg>
+            <Steg tittel="Les og skriv" hvorfor="Verdien skal leses fra minnet og legges i x3. Minnet skal ikke skrives.">
+              <p>MemRead = 1 leser fra adressen, og MemWrite = 0. MemtoReg = 1 sender minneverdien til registerfila, og RegWrite = 1 skriver den til x3.</p>
+            </Steg>
+            <Steg tittel="Neste instruksjon" hvorfor="lw påvirker ikke kontrollflyten.">
+              <p>PCSrc = 0, så neste instruksjon er PC + 4.</p>
+            </Steg>
+          </Losning>
+        }
+        svar={<p>Adressen x1 + 16 regnes ut i ALU (ALUSrc = 1). MemRead = 1 leser verdien, MemtoReg = 1 sender den til registerfila, og RegWrite = 1 skriver den til x3. PCSrc = 0 gir PC + 4.</p>}
+      />
+
+      <EksamenKort
+        sett="K25"
+        del="2.5"
+        tittel="Kontrollsignaler for beq"
+        poeng={2.5}
+        bankId="k25-2.5"
+        oppgave={<><p>Prosessoren skal utføre instruksjonen <em>beq x1, x2, 1024</em>. Hvilke verdier må kontrollsignalene under ha?</p><p>RegWrite · ALUSrc · MemWrite · MemRead · MemtoReg</p></>}
+        finne={<p>Verdien på de fem signalene som er oppgitt, for en betinget hopp-instruksjon.</p>}
+        kildenote={<>Følger løsningsforslaget. 0,5 poeng per riktig signal (2,5p), -0,25 per feil, ubesvart gir 0.</>}
+        steg={
+          <Losning>
+            <Steg tittel="Signalene for beq" hvorfor="beq skriver ikke til registerfila og bruker ikke minnet. Da kan MemtoReg være X, fordi verdien ikke brukes.">
+              <Kontrollsignaler signaler={[
+                { navn: "RegWrite", verdi: "0" }, { navn: "ALUSrc", verdi: "0" }, { navn: "MemWrite", verdi: "0" },
+                { navn: "MemRead", verdi: "0" }, { navn: "MemtoReg", verdi: "X" },
+              ]} />
+            </Steg>
+          </Losning>
+        }
+        svar={<p>RegWrite = 0, ALUSrc = 0, MemWrite = 0, MemRead = 0, MemtoReg = X.</p>}
+      />
+
+      <EksamenKort
+        sett="K25"
+        del="2.6"
+        tittel="Hvordan beq utføres"
+        poeng={5.5}
+        bankId="k25-2.6"
+        oppgave={<p>Forklar hvordan kontrollsignalene du har oppgitt fører til at <em>beq x1, x2, 1024</em> utføres korrekt.</p>}
+        finne={<p>Hvordan x1 og x2 sammenliknes, og hvordan PCSrc velger riktig neste adresse.</p>}
+        kildenote={<>Følger løsningsforslaget. Det gis inntil 3p for kontrollsignalene utenom PCSrc, og inntil 2,5p for hvordan betingede hopp implementeres, inkludert PCSrc.</>}
+        steg={
+          <Losning>
+            <Steg tittel="Hent og dekod" hvorfor="beq trenger verdiene i x1 og x2 og konstanten 1024.">
+              <p>Instruksjonen hentes fra PC og dekodes. Verdiene i x1 og x2 hentes fra registerfila, og konstanten 1024 plukkes ut og sendes til Imm Gen.</p>
+            </Steg>
+            <Steg tittel="Sammenlign" hvorfor="Zero-signalet forteller om x1 og x2 er like.">
+              <p>x1 − x2 i ALU, med ALUSrc = 0. Zero går høyt hvis verdiene er like.</p>
+            </Steg>
+            <Steg tittel="Velg PCSrc" hvorfor="Hoppet tas bare hvis instruksjonen er et betinget hopp og verdiene er like.">
+              <p>Zero og et signal for betinget hopp går inn i en AND-port, og utgangen styrer PCSrc.</p>
+              <p>Ulike: <Verdi rolle="mål">PC + 4</Verdi> · Like: <Verdi rolle="mål">PC + 1024</Verdi></p>
+            </Steg>
+            <Steg tittel="Skrivinger" hvorfor="beq skriver verken til minnet eller registerfila.">
+              <p>MemWrite = 0 og MemRead = 0 siden instruksjonen ikke bruker minnet. RegWrite = 0 siden registerfila ikke skrives, så MemtoReg er X.</p>
+            </Steg>
+          </Losning>
+        }
+        svar={<p>x1 og x2 trekkes fra hverandre i ALU. Zero går høyt hvis de er like, og AND-porten styrer PCSrc. Hvis de er ulike, blir neste instruksjon PC + 4. Hvis de er like, blir den PC + 1024.</p>}
+      />
+    </OppgaveGruppe>
+  );
+}
