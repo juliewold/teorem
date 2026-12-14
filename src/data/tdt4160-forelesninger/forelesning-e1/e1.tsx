@@ -365,6 +365,7 @@ function MuxKalkulator() {
       <p>
         S = {velg}, så utgangen er {velg === 0 ? "I0" : "I1"} = <strong>{ut}</strong>.
       </p>
+      <MuxSteg velg={velg} i0={i0} i1={i1} />
       <table className="t4160-tabell">
         <thead><tr><th>S</th><th>I0</th><th>I1</th><th>Ut</th></tr></thead>
         <tbody>
@@ -434,6 +435,97 @@ function BussKalkulator() {
       </div>
       <p>A[{indeks}] = <strong>{bitIBuss(buss, indeks)}</strong></p>
     </div>
+  );
+}
+
+// Ett produkt for én rad: en variabel står uten strek når den er 1, og med strek når den er 0.
+function produktTekst(navn: string[], rad: Bit[]): string {
+  return navn.map((v, i) => (rad[i] === 1 ? v : `${v}${STREK}`)).join("");
+}
+
+// Fra tabell til uttrykk: radene der utgangen er 1 får hvert sitt produkt. Radene med utgang 0 får ingen plass i uttrykket.
+const TABELL_NAVN = ["A", "B", "C"];
+const TABELL_UT: Bit[] = [0, 0, 0, 1, 0, 0, 1, 0];
+
+function TabellTilUttrykk() {
+  const rader = sannhetstabell(3);
+  return (
+    <>
+      <table className="t4160-tabell">
+        <thead>
+          <tr><th>A</th><th>B</th><th>C</th><th>Ut</th><th>Produkt for raden</th></tr>
+        </thead>
+        <tbody>
+          {rader.map((rad, i) => (
+            <tr key={i} className={TABELL_UT[i] === 1 ? "is-aktiv" : undefined}>
+              <td>{rad[0]}</td><td>{rad[1]}</td><td>{rad[2]}</td><td>{TABELL_UT[i]}</td>
+              <td>{TABELL_UT[i] === 1 ? produktTekst(TABELL_NAVN, rad) : "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>Utgangen er 1 på radene 011 og 110, så uttrykket er <strong>{sumAvProdukterTekst(TABELL_NAVN, TABELL_UT)}</strong>.</p>
+    </>
+  );
+}
+
+// Don't care: rad 11 kan ikke oppstå, så utgangen der er X. Vi velger X = 1 eller X = 0, og velger det enkleste uttrykket.
+function DontCareEksempel() {
+  const rader = sannhetstabell(2);
+  const ut = ["0", "1", "1", "X"];
+  const medX1: Bit[] = [0, 1, 1, 1];
+  const medX0: Bit[] = [0, 1, 1, 0];
+  return (
+    <>
+      <table className="t4160-tabell">
+        <thead>
+          <tr><th>A</th><th>B</th><th>Ut</th><th>Med X = 1</th><th>Med X = 0</th></tr>
+        </thead>
+        <tbody>
+          {rader.map((rad, i) => (
+            <tr key={i}>
+              <td>{rad[0]}</td><td>{rad[1]}</td><td>{ut[i]}</td><td>{medX1[i]}</td><td>{medX0[i]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <ul>
+        <li>Med X = 1 blir utgangen 1 for 01, 10 og 11. Det er <strong>A + B</strong>, og én OR-port er nok.</li>
+        <li>Med X = 0 blir utgangen 1 for 01 og 10. Det er <strong>Ā · B + A · B̄</strong>, som krever flere porter.</li>
+        <li>Vi velger X = 1, fordi det gir den enkleste kretsen. Rad 11 kan ikke oppstå, så begge valgene gir en riktig krets.</li>
+      </ul>
+    </>
+  );
+}
+
+// De viktigste reglene i boolsk algebra. Hver regel kan kontrolleres ved å sette inn 0 og 1 for variablene.
+function BoolskeRegler() {
+  return (
+    <table className="t4160-tabell">
+      <thead><tr><th>Regel</th><th>Hvorfor den stemmer</th></tr></thead>
+      <tbody>
+        <tr><td><code>A · 1 = A</code> og <code>A + 0 = A</code></td><td>Med 1 i AND beholdes A. Med 0 i OR beholdes A.</td></tr>
+        <tr><td><code>A · 0 = 0</code> og <code>A + 1 = 1</code></td><td>Med 0 i AND blir resultatet 0. Med 1 i OR blir resultatet 1.</td></tr>
+        <tr><td><code>A · Ā = 0</code> og <code>A + Ā = 1</code></td><td>A og Ā er alltid ulike, så den ene av dem er 1 og den andre 0.</td></tr>
+        <tr><td>De Morgan: <code>(A · B)‾ = Ā + B̄</code></td><td>Samme som NAND: ikke både A og B, altså ikke A, eller ikke B.</td></tr>
+        <tr><td>De Morgan: <code>(A + B)‾ = Ā · B̄</code></td><td>Samme som NOR: verken A eller B, altså ikke A og ikke B.</td></tr>
+      </tbody>
+    </table>
+  );
+}
+
+// Trinnene i multiplekseren med de valgte verdiene. Det ene produktet blir alltid 0, og det andre gir verdien som S velger.
+function MuxSteg({ velg, i0, i1 }: { velg: Bit; i0: Bit; i1: Bit }) {
+  const inv = (1 - velg) as Bit;
+  const leddA = inv & i0;
+  const leddB = velg & i1;
+  return (
+    <ol className="t4160-kjede-vertikal">
+      <li><span className="t4160-steg-nr">1</span>S = {velg}, så S̄ = {inv}.</li>
+      <li><span className="t4160-steg-nr">2</span>S̄ · I0 = {inv} · {i0} = <strong>{leddA}</strong>.</li>
+      <li><span className="t4160-steg-nr">3</span>S · I1 = {velg} · {i1} = <strong>{leddB}</strong>.</li>
+      <li><span className="t4160-steg-nr">4</span>Ut = {leddA} + {leddB} = <strong>{leddA | leddB}</strong>.</li>
+    </ol>
   );
 }
 
@@ -574,6 +666,17 @@ export function TemaPorter() {
         <p>NAND er AND med sirkel, og NOR er OR med sirkel. Med n innganger har sannhetstabellen 2<sup>n</sup> rader.</p>
         <p>Velg en port og endre inngangene. Raden som passer med inngangene, er uthevet i tabellen.</p>
         <PorterKalkulator />
+        <h4>Når gir hver port 1?</h4>
+        <table className="t4160-tabell">
+          <thead><tr><th>Port</th><th>Utgangen er 1 når</th><th>Eksempel med A = 1 og B = 0</th></tr></thead>
+          <tbody>
+            <tr><td>AND</td><td>alle innganger er 1</td><td>1 · 0 = 0, fordi B er 0</td></tr>
+            <tr><td>OR</td><td>minst én inngang er 1</td><td>1 + 0 = 1, fordi A er 1</td></tr>
+            <tr><td>NOT</td><td>inngangen er 0</td><td>Ā = 0, fordi A er 1</td></tr>
+            <tr><td>NAND</td><td>ikke alle innganger er 1</td><td>NAND(1, 0) = 1, fordi B er 0</td></tr>
+            <tr><td>NOR</td><td>alle innganger er 0</td><td>NOR(1, 0) = 0, fordi A er 1</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section>
@@ -689,6 +792,7 @@ export function TemaBoolsk() {
         <p>Boolsk algebra er et språk for logiske uttrykk. <em>A + B</em> betyr A eller B. <em>A · B</em> betyr A og B. <em>Ā</em> betyr ikke A.</p>
         <p>Sum av produkter er en fast metode: lag ett produkt for hver rad der utgangen er 1. En variabel står uten strek når den er 1 på raden, og med strek når den er 0.</p>
         <p>Eksempel: utgangen er 1 på radene 011 og 110. Rad 011 gir {`A${STREK}BC`}, og rad 110 gir {`ABC${STREK}`}. Uttrykket er {`A${STREK}BC + ABC${STREK}`}.</p>
+        <TabellTilUttrykk />
         <Figur tekst="Fra sannhetstabell til uttrykk og krets. Radene der utgangen er 1, gir ett produktledd hver.">
           <FigurSopKrets />
         </Figur>
@@ -696,6 +800,13 @@ export function TemaBoolsk() {
         <SopKalkulator />
         <p>Den andre veien, fra uttrykk til tabell: sett inn alle kombinasjoner av A og B i uttrykket. {`A${STREK}B + AB${STREK}`} gir 1 på radene 01 og 10, og 0 på de andre radene. Det er XOR av A og B.</p>
         <p>Noen rader spiller ingen rolle for utgangen, for eksempel fordi inngangen aldri kan oppstå. Da skriver du X («don’t care»). Du kan sette X til 0 eller 1, og velger det som gir enklest krets. Forelesning 4 bruker det samme for kontrollsignalene.</p>
+        <DontCareEksempel />
+      </section>
+
+      <section>
+        <h3>Boolske regler</h3>
+        <p>Reglene brukes til å forenkle uttrykk. Du trenger dem ikke utenat, men du må kunne se dem i et uttrykk.</p>
+        <BoolskeRegler />
       </section>
 
       <section>
@@ -784,6 +895,16 @@ export function TemaBusser() {
         <h3>Dekoder</h3>
         <p>En dekoder gjør et binært tall om til ett valgt signal. Med to inngangsbit er det fire utganger, og utgangen med samme nummer som tallet på inngangen er 1. Inngangen 10 gir utgang 2.</p>
         <DekoderKalkulator />
+        <p>Hver utgang er ett produkt av begge inngangene. Bare ett produkt kan være 1 om gangen, så bare én utgang er 1.</p>
+        <table className="t4160-tabell">
+          <thead><tr><th>Utgang</th><th>Produkt</th><th>Er 1 når inngangen er</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>Ā · B̄</td><td>00</td></tr>
+            <tr><td>1</td><td>Ā · B</td><td>01</td></tr>
+            <tr><td>2</td><td>A · B̄</td><td>10</td></tr>
+            <tr><td>3</td><td>A · B</td><td>11</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section>
