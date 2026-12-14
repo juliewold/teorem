@@ -41,7 +41,7 @@ function BitRad({ y, x0, cw, felter, bits }: { y: number; x0: number; cw: number
                   <rect x={cx + 1} y={y} width={cw - 2} height={CH} rx={4} strokeWidth={1.5} style={{ fill: f.stil.bg, stroke: f.stil.c }} />
                   <text x={cx + cw / 2} y={y + CH / 2 + 5} textAnchor="middle"
                     style={{ fill: f.stil.tekst, fontSize: cw < 24 ? 12 : 16, fontWeight: 700, fontFamily: "ui-monospace, monospace" }}>{c}</text>
-                  <text x={cx + cw / 2} y={y + CH + 13} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 9 }}>{posisjon}</text>
+                  <text x={cx + cw / 2} y={y + CH + 13} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>{posisjon}</text>
                 </g>
               );
             })}

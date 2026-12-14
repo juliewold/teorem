@@ -98,8 +98,6 @@
 .fl-root .t4160-bitrad-visning.is-liten .t4160-felt { min-height: 34px; }
 .fl-root .t4160-felt-rad { display: flex; gap: 2px; min-width: 600px; }
 .fl-root .t4160-felt { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 52px; padding: 4px 2px; border-radius: 6px; color: var(--fg); font-size: 0.74rem; line-height: 1.2; overflow: hidden; }
-.fl-root .t4160-felt-navn { font-weight: 700; white-space: nowrap; }
-.fl-root .t4160-felt-verdi { font-family: ui-monospace, monospace; word-break: break-all; text-align: center; }
 
 .fl-root .t4160-formatkart { display: grid; gap: 10px; margin: 10px 0; }
 .fl-root .t4160-formatrad { display: grid; grid-template-columns: 120px 1fr; gap: 6px 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
@@ -141,8 +139,6 @@
 .fl-root .t4160-minnetabell .is-sp td { background: var(--accent-soft); font-weight: 700; }
 .fl-root .t4160-regnett { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 5px; margin: 6px 0; }
 .fl-root .t4160-regcelle { display: flex; justify-content: space-between; align-items: center; padding: 3px 7px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); font-size: 0.82rem; }
-.fl-root .t4160-regcelle span { color: var(--muted); font-family: ui-monospace, monospace; }
-.fl-root .t4160-regcelle strong { font-family: ui-monospace, monospace; }
 .fl-root .t4160-regcelle.is-tom { opacity: 0.45; }
 .fl-root .t4160-regcelle.is-aktiv span, .fl-root .t4160-regcelle.is-aktiv strong { color: inherit; }
 .fl-root .t4160-regcelle.is-endret { outline: 3px solid #d32f2f; outline-offset: 1px; }
@@ -1121,7 +1117,7 @@
   .fl-root .t4160-ov-figur { padding: 8px; }
   /* Brede figurer skal forbli lesbare på smal skjerm: de scroller i sin egen boks i stedet for å krympe teksten. */
   .fl-root .t4160-ov-duo-figur { overflow-x: auto; }
-  .fl-root .t4160-ov-duo-figur svg { min-width: 560px; }
+  .fl-root .t4160-ov-duo-figur svg { min-width: 720px; }
 }
 
 /* Oversikt for forelesning 2: pedagogisk introduksjon per tema, med figurer som flyter om på smal skjerm. */
