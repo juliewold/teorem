@@ -45,7 +45,7 @@ export const SETT_INFO: Record<EksamensSett, SettInfo> = {
     dato: "7. august 2024", tid: "09:00–13:00", hjelpemidler: HJELPEMIDLER,
     oppgaver: [
       { nr: 1, tittel: "RISC-V-instruksjoner", poeng: 15, lenker: [forelesning(2), forelesning(3)] },
-      { nr: 2, tittel: "Digitalteknikk", poeng: 20, lenker: [forelesning(5)] },
+      { nr: 2, tittel: "Digitalteknikk", poeng: 20, lenker: [forelesning(2), forelesning(10)] },
       { nr: 3, tittel: "Mikroarkitektur", poeng: 30, lenker: [forelesning(4), forelesning(6), forelesning(7), forelesning(8)] },
       { nr: 4, tittel: "Minnesystemer", poeng: 15, lenker: [forelesning(9), forelesning(10)] },
       { nr: 5, tittel: "Akseleratorer", poeng: 20, lenker: [forelesning(12)] },
