@@ -12,8 +12,7 @@ import {
   FigurFortegnsutvidelse,
   FigurHexBit,
   FigurInstruksjonsfelt,
-  FigurIronLaw,
-  FigurIronLawSteg,
+  FigurFraInstruksjonTilSekund,
   FigurKjerner,
   FigurKjoretidOgGjennomstromning,
   FigurKlokke,
@@ -251,11 +250,64 @@ function TwosTrinn() {
   );
 }
 
+// ---------- Hjelpere for temaene ----------
+
+// Ett kort per begrep eller formel: nummer, tittel, og innhold under.
+function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
+  return (
+    <div className="t4160-m10-kort">
+      <div className="t4160-m10-kort-hode">
+        <span className="t4160-m10-nr">{nr}</span>
+        <span className="t4160-m10-tittel">{tittel}</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// Figur og forklaring side om side der skjermen er bred nok. På smal skjerm legges forklaringen under figuren.
+function Rad({ figur, tekst, children }: { figur: ReactNode; tekst?: string; children: ReactNode }) {
+  return (
+    <div className="t4160-rad">
+      <Figur tekst={tekst}>{figur}</Figur>
+      <div className="t4160-rad-tekst">{children}</div>
+    </div>
+  );
+}
+
+// Formelen står alene, med variablene under. Fargene er de samme som i figurene: I er instruksjoner, CPI er valg, og f og P er tilstand.
+function Formel({ children }: { children: ReactNode }) {
+  return <p className="t4160-formel">{children}</p>;
+}
+
+function Variabler({ liste }: { liste: Array<{ symbol: string; betydning: string; rolle: Rolle }> }) {
+  return (
+    <ul className="t4160-variabler">
+      {liste.map(v => (
+        <li key={v.symbol}>
+          <span className="t4160-chip" style={brikkeStil(v.rolle)}>{v.symbol}</span>
+          <span>{v.betydning}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// Utregning der hver linje er ett steg, og svaret står i en egen, uthevet rute.
+function Regning({ linjer, svar }: { linjer: ReactNode[]; svar: ReactNode }) {
+  return (
+    <div className="t4160-regning">
+      {linjer.map((linje, i) => <div key={i} className="t4160-regning-linje">{linje}</div>)}
+      <div className="t4160-regning-svar">{svar}</div>
+    </div>
+  );
+}
+
 // ---------- Tema 1.3: Ytelse ----------
 
 export function Tema13() {
   return (
-    <div className="t4160-tema">
+    <div className="t4160-tema t4160-f2">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
         <ul className="t4160-kunnskap-liste">
@@ -268,33 +320,89 @@ export function Tema13() {
         <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 1.6–1.9.</p>
       </section>
 
-      <section>
-        <h3>Kjøretid og gjennomstrømning</h3>
-        <p><strong>Kjøretid</strong> er tiden fra programmet starter til det er ferdig. Lavere er bedre. <strong>Gjennomstrømning</strong> er arbeid per tidsenhet. Høyere er bedre.</p>
-        <p><strong>Velg metrikk etter oppgaven.</strong> Kjøretid for ett program, og gjennomstrømning for mange uavhengige oppgaver.</p>
-        <Figur tekst="Én kjerne gir kortest kjøretid per program. Fire kjerner gir flest ferdige programmer per sekund. Tallene er egne eksempler.">
-          <FigurKjoretidOgGjennomstromning />
-        </Figur>
-      </section>
+      <Kort nr={1} tittel="Kjøretid og gjennomstrømning">
+        <Rad figur={<FigurKjoretidOgGjennomstromning />} tekst="Én kjerne gir kortest kjøretid per program. Fire kjerner gir flest ferdige programmer per sekund. Tallene er egne eksempler.">
+          <p><strong>Kjøretid</strong> er tiden ett program bruker fra start til ferdig. Lavere er bedre.</p>
+          <p><strong>Gjennomstrømning</strong> er hvor mange oppgaver som blir ferdige per tidsenhet. Høyere er bedre.</p>
+          <p><strong>Velg metrikk etter oppgaven.</strong> Ett program: bruk kjøretid. Mange uavhengige oppgaver: bruk gjennomstrømning.</p>
+        </Rad>
+      </Kort>
 
-      <section>
-        <h3>The Iron Law</h3>
-        <p className="t4160-formel"><strong>T = I · CPI · P</strong>, der <strong>P = 1 / f</strong></p>
-        <Figur>
-          <FigurIronLaw />
-        </Figur>
-        <Figur tekst="2 · 10⁹ instruksjoner gir 3 · 10⁹ sykler ved CPI 1,5. Med 2 GHz blir kjøretiden 1,5 sekunder.">
-          <FigurIronLawSteg />
-        </Figur>
-        <Figur tekst="Klokkeperioden P er tiden mellom to like punkter. Frekvensen er 1 delt på perioden.">
-          <FigurKlokke />
-        </Figur>
-        <p>Lavere CPI er bedre. IPC = 1 / CPI er det motsatte.</p>
+      <Kort nr={2} tittel="Klokkefrekvens og klokkeperiode">
+        <Rad figur={<FigurKlokke />} tekst="Klokkeperioden P er tiden mellom to like punkter. Frekvensen er 1 delt på perioden.">
+          <p>Klokken gir et fast takt, og hvert takt er én <strong>klokkesyklus</strong>. Frekvensen f er antall takt per sekund. Klokkeperioden P er tiden for ett takt.</p>
+          <Variabler liste={[
+            { symbol: "f", betydning: "klokkefrekvens, i hertz (Hz). 1 GHz = 10⁹ Hz.", rolle: ROLLE_FOR.tilstand },
+            { symbol: "P", betydning: "klokkeperiode, i sekunder per sykel.", rolle: ROLLE_FOR.tilstand },
+          ]} />
+          <Formel>P = 1 / f</Formel>
+          <Regning
+            linjer={[
+              <span key="a">Oppgitt: f = 2 GHz = 2 · 10⁹ Hz.</span>,
+              <span key="b">P = 1 / (2 · 10⁹ Hz) = 0,5 · 10⁻⁹ s</span>,
+            ]}
+            svar={<span>P = 0,5 ns</span>}
+          />
+        </Rad>
+      </Kort>
+
+      <Kort nr={3} tittel="Klokkesykler">
+        <p>Et program bruker I instruksjoner. Hver instruksjon bruker i snitt CPI klokkesykler. Antall sykler blir derfor I · CPI.</p>
+        <Variabler liste={[
+          { symbol: "I", betydning: "antall instruksjoner i programmet (ingen enhet).", rolle: ROLLE_FOR.instruksjon },
+          { symbol: "CPI", betydning: "klokkesykler per instruksjon, i snitt.", rolle: ROLLE_FOR.valg },
+          { symbol: "sykler", betydning: "totalt antall klokkesykler (ingen enhet).", rolle: ROLLE_FOR.kilde },
+        ]} />
+        <Formel>sykler = I · CPI</Formel>
+        <Regning
+          linjer={[
+            <span key="a">Oppgitt: I = 2 · 10⁹ og CPI = 1,5.</span>,
+            <span key="b">sykler = 2 · 10⁹ instruksjoner · 1,5 sykler per instruksjon</span>,
+            <span key="c">Enheten «instruksjoner» forkortes bort.</span>,
+          ]}
+          svar={<span>3 · 10⁹ sykler</span>}
+        />
+      </Kort>
+
+      <Kort nr={4} tittel="CPI og IPC">
+        <p><strong>CPI</strong> er sykler delt på instruksjoner, altså gjennomsnittet: hvor mange sykler en instruksjon bruker i snitt.</p>
+        <p><strong>IPC</strong> er det motsatte: instruksjoner delt på sykler. IPC = 1 / CPI. Lav CPI er bra, og høy IPC er bra.</p>
+        <Regning
+          linjer={[
+            <span key="a">Et program kjører 250 instruksjoner på 400 sykler.</span>,
+            <span key="b">CPI = 400 sykler / 250 instruksjoner = 1,6 sykler per instruksjon</span>,
+            <span key="c">IPC = 250 instruksjoner / 400 sykler = 0,625 instruksjoner per sykel</span>,
+            <span key="d">Kontroll: 1 / 1,6 = 0,625.</span>,
+          ]}
+          svar={<span>CPI = 1,6 og IPC = 0,625</span>}
+        />
+      </Kort>
+
+      <Kort nr={5} tittel="The Iron Law: kjøretid i sekunder">
+        <Rad figur={<FigurFraInstruksjonTilSekund />} tekst="Tre tall ganges sammen. Enhetene forkortes bort, og det som er igjen, er sekunder.">
+          <p>Vi vil finne kjøretiden T i sekunder. Iron Law sier at tiden er antall instruksjoner, ganget med CPI, ganget med klokkeperioden.</p>
+        </Rad>
+        <Variabler liste={[
+          { symbol: "T", betydning: "kjøretid, i sekunder.", rolle: ROLLE_FOR.verdi },
+          { symbol: "I", betydning: "antall instruksjoner.", rolle: ROLLE_FOR.instruksjon },
+          { symbol: "CPI", betydning: "sykler per instruksjon, i snitt.", rolle: ROLLE_FOR.valg },
+          { symbol: "P", betydning: "klokkeperiode, i sekunder per sykel. P = 1 / f.", rolle: ROLLE_FOR.tilstand },
+        ]} />
+        <Formel>T = I · CPI · P, der P = 1 / f</Formel>
+        <Regning
+          linjer={[
+            <span key="a">Oppgitt: I = 2 · 10⁹, CPI = 1,5 og f = 2 GHz.</span>,
+            <span key="b">Steg 1, klokkeperiode: P = 1 / (2 · 10⁹ Hz) = 0,5 · 10⁻⁹ s</span>,
+            <span key="c">Steg 2, sykler: I · CPI = 2 · 10⁹ · 1,5 = 3 · 10⁹ sykler</span>,
+            <span key="d">Steg 3, tid: 3 · 10⁹ sykler · 0,5 · 10⁻⁹ s per sykel = 1,5 s</span>,
+          ]}
+          svar={<span>T = 1,5 s</span>}
+        />
+        <p>Hver faktor virker på samme måte. Halver du én av dem, halveres T.</p>
         <YtelseKalkulator />
-      </section>
+      </Kort>
 
-      <section>
-        <h3>Tre begreper som ser like ut</h3>
+      <Kort nr={6} tittel="Tre begreper som ser like ut">
         <p>Samme endring, fra u = 100 s til n = 80 s.</p>
         <Figur>
           <FigurSammeEndring />
@@ -317,21 +425,48 @@ export function Tema13() {
           </div>
         </div>
         <p><strong>Viktig:</strong> 20 % lavere kjøretid gir ikke 20 % bedre ytelse. Les hva oppgaven spør etter.</p>
-      </section>
+      </Kort>
 
-      <section>
-        <h3>Energi og effekt</h3>
-        <p><strong>Energi</strong> er effekt ganger tid. 1 J = 1 W · s. Energieffektivitet er hvor mye arbeid en maskin gjør per energienhet.</p>
-        <Figur tekst="Begge maskinene bruker 12 J. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
-          <FigurEnergi />
-        </Figur>
-        <p>Dynamisk effekt, altså effekten som går med når transistorene skifter, er proporsjonal med C (kapasitiv last i farad), V² (spenningen i volt, kvadrert) og f (klokkefrekvensen i hertz).</p>
-        <p className="t4160-formel"><strong>Effekt ∝ ½ · C · V² · f</strong></p>
+      <Kort nr={7} tittel="Energi og effekt">
+        <Rad figur={<FigurEnergi />} tekst="Begge maskinene bruker 12 J. Maskin A har lavere effekt over lengre tid, og maskin B har høyere effekt over kortere tid.">
+          <p><strong>Energi</strong> E er effekt ganger tid. <strong>Effekt</strong> er hvor fort energien brukes, i watt (W). Enheter: 1 J = 1 W · s.</p>
+          <p className="t4160-merk">Effekt skrives i ord her, fordi P står for klokkeperiode.</p>
+        </Rad>
+        <Formel>Energi = effekt · tid</Formel>
+        <Regning
+          linjer={[
+            <span key="a">Maskin A: 2 W · 6 s = 12 J</span>,
+            <span key="b">Maskin B: 3 W · 4 s = 12 J</span>,
+          ]}
+          svar={<span>Samme energi, men ulik effekt</span>}
+        />
+        <p>Effekten som går med når transistorene skifter, avhenger av kapasitans C (farad), spenning V (volt) og klokkefrekvens f (hertz).</p>
+        <Formel>Effekt ∝ ½ · C · V² · f</Formel>
         <p>∝ betyr «er proporsjonal med». ½ er en fast konstant. Dobbel klokkefrekvens gir dobbel effekt, og dobbel spenning gir fire ganger så mye effekt.</p>
-        <p><strong>Eksempel fra læreboken:</strong> C, V og f er alle 15 % lavere. Effektforholdet blir 0,85 · 0,85² · 0,85 = 0,85⁴ ≈ 0,52, altså omtrent halvparten av effekten.</p>
+        <p><strong>Eksempel fra læreboken:</strong> C, V og f er alle 15 % lavere.</p>
+        <Regning
+          linjer={[
+            <span key="a">Forholdet for C: 0,85</span>,
+            <span key="b">Forholdet for V²: 0,85²</span>,
+            <span key="c">Forholdet for f: 0,85</span>,
+            <span key="d">Samlet: 0,85 · 0,85² · 0,85 = 0,85⁴ ≈ 0,52</span>,
+          ]}
+          svar={<span>Omtrent halvparten av effekten</span>}
+        />
         <p>Lavere spenning gir mest, men det er vanskelig å gå lenger ned, fordi transistorene da begynner å lekke strøm.</p>
-        <p className="t4160-merk">Testprogramsamlinger: den viktigste ytelsesmålingen er kjøretiden til ekte programmer, og en testprogramsamling er en representativ samling slike programmer.</p>
-      </section>
+        <details className="t4160-utvid">
+          <summary>Utvidelse: hva skjer med energien per program?</summary>
+          <div className="t4160-utvid-innhold">
+            <p>Et program bruker tiden t = I · CPI · P. Setter vi inn effekt = ½ · C · V² · f og P = 1 / f i energi = effekt · tid, faller f ut:</p>
+            <p><strong>Energi = ½ · C · V² · I · CPI</strong></p>
+            <p>Lavere klokkefrekvens gir lavere effekt, men lenger tid, og energien per program blir den samme. Lavere spenning reduserer energien per program.</p>
+          </div>
+        </details>
+      </Kort>
+
+      <Kort nr={8} tittel="Testprogramsamlinger">
+        <p>Den viktigste ytelsesmålingen er kjøretiden til ekte programmer. En <strong>testprogramsamling</strong> er en samling representative programmer, som brukes til å sammenligne maskiner på samme grunnlag.</p>
+      </Kort>
 
       <section>
         <h3>Metode</h3>
@@ -389,16 +524,17 @@ export function Tema13() {
         <Svar sporsmal="Et program har 5 · 10⁹ instruksjoner, CPI 0,8 og klokkefrekvens 2,5 GHz. Hva er kjøretiden?">
           <p>Sykler: 5 · 10⁹ · 0,8 = 4 · 10⁹. Tid: 4 · 10⁹ / (2,5 · 10⁹) = <strong>1,6 s</strong>.</p>
         </Svar>
+        <Svar sporsmal="En maskin bruker effekt 4 W i 10 s. Hvor mye energi bruker den?">
+          <p>Energi = 4 W · 10 s = <strong>40 J</strong>.</p>
+        </Svar>
       </section>
 
       <section>
-        <Boks tittel="Det viktigste fra tema 1.3" variant="tips">
-          <ul>
-            <li>Kjøretid er den viktigste ytelsesmåten. Lavere kjøretid er bedre.</li>
-            <li>The Iron Law: T = I · CPI · P, der P = 1 / f.</li>
-            <li>Redusert tid, speedup og prosentvis forbedring er tre ulike tall.</li>
-          </ul>
-        </Boks>
+        <div className="t4160-husk">
+          <div><strong>T = I · CPI · P</strong>, der P = 1 / f</div>
+          <div>Redusert tid, speedup og prosentvis forbedring er tre ulike tall</div>
+          <div>Energi = effekt · tid. Effekt ∝ C · V² · f</div>
+        </div>
       </section>
     </div>
   );
@@ -408,7 +544,7 @@ export function Tema13() {
 
 export function Tema14() {
   return (
-    <div className="t4160-tema">
+    <div className="t4160-tema t4160-f2">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
         <ul className="t4160-kunnskap-liste">
@@ -418,31 +554,80 @@ export function Tema14() {
         <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 1.8 og 1.11. D24 oppgave 5.4 bruker Amdahls lov, men krever i tillegg hurtigbufferlatens fra forelesningen om hurtigbuffer.</p>
       </section>
 
-      <section>
-        <h3>Hvorfor flere kjerner?</h3>
-        <p>Ytelsen kommer nå fra parallellitet mellom tråder og programmer, ikke bare mellom instruksjoner.</p>
-        <Figur tekst="Fire oppgaver på 4 s hver tar 16 s på én kjerne, og 4 s når de kjører samtidig på fire kjerner.">
-          <FigurKjerner />
-        </Figur>
-      </section>
+      <Kort nr={1} tittel="Hvorfor flere kjerner?">
+        <Rad figur={<FigurKjerner />} tekst="Fire oppgaver på 4 s hver tar 16 s på én kjerne, og 4 s når de kjører samtidig på fire kjerner.">
+          <p>Ytelsen kommer nå fra parallellitet mellom tråder og programmer, ikke bare mellom instruksjoner.</p>
+        </Rad>
+      </Kort>
 
-      <section>
-        <h3>Amdahls lov</h3>
-        <p>Gevinsten av en optimalisering er begrenset av den delen du ikke optimaliserer. Mål først, og optimaliser deretter det som tar mest tid. Prinsippet kalles «make the common case fast».</p>
-        <p>Symbolene er <code>T</code> den opprinnelige kjøretiden, <code>f</code> andelen som forbedres (40 % skrives som 0,4), og <code>s</code> forbedringsfaktoren.</p>
-        <p className="t4160-formel"><strong>speedup = T / ny tid = 1 / ((1 − f) + f / s)</strong></p>
-        <Figur tekst="Bare multiplikasjonen er forbedret, og den blir to ganger raskere. Den grå delen er uendret.">
-          <FigurAmdahlTidslinje />
-        </Figur>
-        <Figur tekst="Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s og resten 49 s. Totalt 100 s.">
-          <FigurAmdahl />
-        </Figur>
-        <p>Multiplikasjonen 2 ganger raskere gir 11 % forbedring. Addisjonen 2 ganger raskere gir 18 %. Fjerner du lesingen av inndata, gir det 1 %.</p>
-        <Figur tekst="Med 90 % forbedret blir speedupen aldri større enn 10, selv om s går mot uendelig.">
-          <FigurAmdahlTak />
-        </Figur>
+      <Kort nr={2} tittel="Amdahls lov: speedup for hele programmet">
+        <p>Vi vil finne speedupen for hele programmet når bare én del av det blir raskere. Gevinsten er begrenset av den delen du ikke forbedrer.</p>
+        <Variabler liste={[
+          { symbol: "T", betydning: "opprinnelig kjøretid, i sekunder.", rolle: ROLLE_FOR.verdi },
+          { symbol: "f", betydning: "andelen av T som forbedres, som brøk. 40 % skrives som 0,4.", rolle: ROLLE_FOR.tilstand },
+          { symbol: "s", betydning: "forbedringsfaktoren for den delen. s = 4 betyr fire ganger så raskt.", rolle: ROLLE_FOR.valg },
+          { symbol: "speedup", betydning: "T / ny tid. Et forhold uten enhet.", rolle: ROLLE_FOR.kilde },
+        ]} />
+        <Formel>speedup = 1 / ((1 − f) + f / s)</Formel>
+        <Rad figur={<FigurAmdahlTidslinje />} tekst="Bare multiplikasjonen er forbedret, og den blir to ganger raskere. Den grå delen er uendret.">
+          <p>Uendret del er 1 − f. Den forbedrede delen tar f / s av den gamle tiden.</p>
+        </Rad>
+        <Regning
+          linjer={[
+            <span key="a">Oppgitt: 40 % (f = 0,4) forbedres fire ganger (s = 4).</span>,
+            <span key="b">Uendret del: 1 − 0,4 = 0,6 av T</span>,
+            <span key="c">Forbedret del: 0,4 / 4 = 0,1 av T</span>,
+            <span key="d">Ny tid: 0,6 + 0,1 = 0,7 av T</span>,
+          ]}
+          svar={<span>Speedup = 1 / 0,7 = 1,43, altså 43 % bedre</span>}
+        />
+      </Kort>
+
+      <Kort nr={3} tittel="Hvilken del gir mest?">
+        <p>Eksempel: programmet tar 100 s. Multiplikasjon tar 20 s, addisjon 30 s, lesing av inndata 1 s, og resten 49 s.</p>
+        <Rad figur={<FigurAmdahl />}>
+          <Regning
+            linjer={[
+              <span key="a">Multiplikasjon 2 ganger raskere: f = 0,2, s = 2</span>,
+              <span key="b">Ny tid: 100 · 0,8 + 100 · 0,2 / 2 = 80 + 10 = 90 s</span>,
+              <span key="c">Speedup: 100 / 90 = 1,11</span>,
+            ]}
+            svar={<span>11 % bedre</span>}
+          />
+          <Regning
+            linjer={[
+              <span key="a">Addisjon 2 ganger raskere: f = 0,3, s = 2</span>,
+              <span key="b">Ny tid: 100 · 0,7 + 100 · 0,3 / 2 = 70 + 15 = 85 s</span>,
+              <span key="c">Speedup: 100 / 85 = 1,18</span>,
+            ]}
+            svar={<span>18 % bedre</span>}
+          />
+          <Regning
+            linjer={[
+              <span key="a">Fjerner lesingen av inndata: 1 s borte</span>,
+              <span key="b">Ny tid: 99 s, og speedup 100 / 99 = 1,01</span>,
+            ]}
+            svar={<span>1 % bedre</span>}
+          />
+        </Rad>
+        <p><strong>Lærdommen:</strong> det som teller, er andelen f av totaltiden. Addisjonen er 30 % av tiden og multiplikasjonen 20 %, så å forbedre addisjonen gir mest.</p>
+        <p className="t4160-merk">Prinsippet kalles «make the common case fast»: mål først, og optimaliser deretter det som tar mest tid.</p>
         <AmdahlKalkulator />
-      </section>
+      </Kort>
+
+      <Kort nr={4} tittel="Grensen: hvor mye kan du vinne?">
+        <Rad figur={<FigurAmdahlTak />} tekst="Med 90 % forbedret blir speedupen aldri større enn 10, selv om s går mot uendelig.">
+          <p>Den uforbedrede delen er 0,1 av T. Den blir aldri kortere, så ny tid er minst 0,1 · T.</p>
+          <Regning
+            linjer={[
+              <span key="a">1 / ((1 − 0,9) + 0,9 / s)</span>,
+              <span key="b">Når s går mot uendelig, går 0,9 / s mot 0.</span>,
+              <span key="c">Speedup går mot 1 / 0,1 = 10.</span>,
+            ]}
+            svar={<span>Største speedup er 1 / (1 − f)</span>}
+          />
+        </Rad>
+      </Kort>
 
       <section>
         <h3>Metode</h3>
@@ -489,13 +674,11 @@ export function Tema14() {
       </section>
 
       <section>
-        <Boks tittel="Det viktigste fra tema 1.4" variant="tips">
-          <ul>
-            <li>Prosessorer har flere kjerner, fordi parallellitet mellom tråder og programmer gir mest i dag.</li>
-            <li>Amdahls lov: speedup = 1 / ((1 − f) + f / s).</li>
-            <li>Den delen som ikke forbedres, begrenser hvor mye du kan vinne.</li>
-          </ul>
-        </Boks>
+        <div className="t4160-husk">
+          <div>Prosessorer har flere kjerner, fordi parallellitet mellom tråder og programmer gir mest i dag</div>
+          <div>Amdahls lov: speedup = 1 / ((1 − f) + f / s)</div>
+          <div>Den delen som ikke forbedres, begrenser hvor mye du kan vinne</div>
+        </div>
       </section>
     </div>
   );
@@ -505,7 +688,7 @@ export function Tema14() {
 
 export function Tema21() {
   return (
-    <div className="t4160-tema">
+    <div className="t4160-tema t4160-f2">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
         <ul className="t4160-kunnskap-liste">
@@ -518,30 +701,26 @@ export function Tema21() {
         <p className="t4160-merk">Pensum: Patterson og Hennessy, kapittel 2.1–2.7. Maskinkode, formater og kontrollflyt er i forelesning 3.</p>
       </section>
 
-      <section>
-        <h3>Instruksjonssettet</h3>
-        <p>Instruksjonssettet (ISA) er grensesnittet mellom programvare og maskinvare. Vi bruker <strong>RISC-V</strong>, som er en åpen standard. En aritmetisk instruksjon har én operasjon og tre operander.</p>
-        <Figur tekst="add x11, x13, x14: verdiene i x13 og x14 legges sammen, og summen skrives til x11.">
-          <FigurRegistre />
-        </Figur>
-      </section>
+      <Kort nr={1} tittel="Instruksjonssettet">
+        <Rad figur={<FigurRegistre />} tekst="add x11, x13, x14: verdiene i x13 og x14 legges sammen, og summen skrives til x11.">
+          <p>Instruksjonssettet (ISA) er grensesnittet mellom programvare og maskinvare. Vi bruker <strong>RISC-V</strong>, som er en åpen standard.</p>
+          <p>En aritmetisk instruksjon har én operasjon og tre operander.</p>
+        </Rad>
+      </Kort>
 
-      <section>
-        <h3>Fra uttrykk til assembly</h3>
-        <Figur tekst="f = (g + h) − (i + j). Den innerste delen blir først, og resultatet bruker sub.">
-          <FigurUttrykkTre />
-        </Figur>
-        <Boks tittel="Metode: oversett f = (g + h) − (i + j)" variant="tips">
-          <ol>
-            <li><strong>Velg registre</strong> for g, h, i, j og f. Registervalget er fritt, så lenge hver variabel har sitt eget.</li>
-            <li><strong>Delregninger:</strong> <code>add x5, x11, x12</code> gir x5 = g + h. <code>add x6, x13, x14</code> gir x6 = i + j.</li>
-            <li><strong>Resultatet:</strong> <code>sub x10, x5, x6</code> gir f.</li>
-          </ol>
-        </Boks>
-      </section>
+      <Kort nr={2} tittel="Fra uttrykk til assembly">
+        <Rad figur={<FigurUttrykkTre />} tekst="f = (g + h) − (i + j). Den innerste delen blir først, og resultatet bruker sub.">
+          <Boks tittel="Metode: oversett f = (g + h) − (i + j)" variant="tips">
+            <ol>
+              <li><strong>Velg registre</strong> for g, h, i, j og f. Registervalget er fritt, så lenge hver variabel har sitt eget.</li>
+              <li><strong>Delregninger:</strong> <code>add x5, x11, x12</code> gir x5 = g + h. <code>add x6, x13, x14</code> gir x6 = i + j.</li>
+              <li><strong>Resultatet:</strong> <code>sub x10, x5, x6</code> gir f.</li>
+            </ol>
+          </Boks>
+        </Rad>
+      </Kort>
 
-      <section>
-        <h3>To designprinsipp</h3>
+      <Kort nr={3} tittel="To designprinsipp">
         <div className="t4160-begrep-rad">
           <div className="t4160-begrep">
             <strong>1. Regelmessighet forenkler</strong>
@@ -553,18 +732,16 @@ export function Tema21() {
           </div>
         </div>
         <p>Designprinsipp 3, kompromisset med flere instruksjonsformater, står i forelesning 3.</p>
-      </section>
+      </Kort>
 
-      <section>
-        <h3>Feltene i en instruksjon</h3>
+      <Kort nr={4} tittel="Feltene i en instruksjon">
         <p>En instruksjon er et 32-bit tall. Hvert felt har sin plass, og fargene er de samme i alle figurene i faget.</p>
         <Figur tekst="add x11, x13, x14 delt i felt. rd er turkis, rs1 grønn, rs2 rosa, og opcode står alltid nederst.">
           <FigurInstruksjonsfelt />
         </Figur>
-        <Figur tekst="R-format på referansekortet. Feltene er de samme som i figuren over.">
-          <FigurRefKortRFormat />
-        </Figur>
-        <ReferansekortKnapp sted="bit-diagrammet for R-format, som viser bit 31–25 til 6–0" />
+        <Rad figur={<FigurRefKortRFormat />} tekst="R-format på referansekortet. Feltene er de samme som i figuren over.">
+          <ReferansekortKnapp sted="bit-diagrammet for R-format, som viser bit 31–25 til 6–0" />
+        </Rad>
         <Boks tittel="Metode: binære feltverdier for add x1, x2, x3" variant="tips">
           <ol>
             <li>Finn registernummeret: x1 er 1, x2 er 2, x3 er 3.</li>
@@ -572,24 +749,22 @@ export function Tema21() {
             <li>Skriv alle bitene, også nullene foran.</li>
           </ol>
         </Boks>
-      </section>
+      </Kort>
 
-      <section>
-        <h3>Minne og adresser</h3>
+      <Kort nr={5} tittel="Minne og adresser">
         <p>Minnet er byte-adresserbart, og et 32-bit ord er fire byte. Neste ord ligger fire adresser lenger fram.</p>
-        <Figur tekst="Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
-          <FigurOrdIMinnet />
-        </Figur>
-        <Figur tekst="Adressen i lw x9, 8(x14): verdien i x14 pluss 8.">
-          <FigurLwAdresse />
-        </Figur>
-        <Boks tittel="Metode: adressen i lw og sw" variant="tips">
-          <ol>
-            <li>Finn basisregisteret, og verdien i det. Legg til offset (tallet foran parentesen).</li>
-            <li>For <code>lw x9, 8(x14)</code> med x14 = 0x10000000 er adressen 0x10000008.</li>
-          </ol>
-        </Boks>
-      </section>
+        <Rad figur={<FigurOrdIMinnet />} tekst="Et 32-bit ord i minnet består av fire byte. Adressen til neste ord er fire høyere.">
+          <p>Hvert ord tar fire adresser.</p>
+        </Rad>
+        <Rad figur={<FigurLwAdresse />} tekst="Adressen i lw x9, 8(x14): verdien i x14 pluss 8.">
+          <Boks tittel="Metode: adressen i lw og sw" variant="tips">
+            <ol>
+              <li>Finn basisregisteret, og verdien i det. Legg til offset (tallet foran parentesen).</li>
+              <li>For <code>lw x9, 8(x14)</code> med x14 = 0x10000000 er adressen 0x10000008.</li>
+            </ol>
+          </Boks>
+        </Rad>
+      </Kort>
 
       <section>
         <h3>Eksamensoppgave</h3>
@@ -630,14 +805,11 @@ export function Tema21() {
       </section>
 
       <section>
-        <Boks tittel="Det viktigste fra tema 2.1" variant="tips">
-          <ul>
-            <li>Et uttrykk blir til instruksjoner med én operasjon og tre operander.</li>
-            <li>Registre er raske, men det er få av dem. Minnet er større, og et ord er fire byte.</li>
-            <li>Adressen i lw og sw er basisregisteret pluss offset.</li>
-            <li>Formatet finner du på referansekortet. Opcode og funct-verdiene finner du i oppgaven.</li>
-          </ul>
-        </Boks>
+        <div className="t4160-husk">
+          <div>Et uttrykk blir til instruksjoner med én operasjon og tre operander</div>
+          <div>Adressen i lw og sw er basisregisteret pluss offset</div>
+          <div>Formatet finner du på referansekortet. Opcode og funct-verdiene finner du i oppgaven</div>
+        </div>
       </section>
     </div>
   );
@@ -647,7 +819,7 @@ export function Tema21() {
 
 export function Tema22() {
   return (
-    <div className="t4160-tema">
+    <div className="t4160-tema t4160-f2">
       <section>
         <h3>Hva skal du kunne til eksamen?</h3>
         <ul className="t4160-kunnskap-liste">
@@ -659,57 +831,51 @@ export function Tema22() {
         </ul>
       </section>
 
-      <section>
-        <h3>Binært og heksadesimalt</h3>
-        <p>Hvert heksasiffer tilsvarer fire bit.</p>
-        <Figur tekst="0x7FB er 0111 1111 1011 i binær. Gruppér bitene i fire, fra høyre.">
-          <FigurHexBit />
-        </Figur>
+      <Kort nr={1} tittel="Binært og heksadesimalt">
+        <Rad figur={<FigurHexBit />} tekst="0x7FB er 0111 1111 1011 i binær. Gruppér bitene i fire, fra høyre.">
+          <p>Hvert heksasiffer tilsvarer fire bit.</p>
+        </Rad>
         <Svar sporsmal="Heksadesimal tabell (0–F)">
           <HexTabell />
         </Svar>
-      </section>
+      </Kort>
 
-      <section>
-        <h3>To's komplement</h3>
+      <Kort nr={2} tittel="To's komplement">
         <p>Med n bit kan du representere tallene fra −2<sup>n−1</sup> til 2<sup>n−1</sup> − 1. For 8 bit er det −128 til 127. Den mest signifikante biten er <strong>fortegnsbiten</strong>. Den er 1 for negative tall.</p>
-        <Figur tekst="Plassverdier i binær. 01011010 er 90.">
-          <FigurPlassverdi />
-        </Figur>
-        <Figur tekst="Åtte bit med to's komplement. Vektene står over hver bit. 00000101 er 5, og 11111011 er −5.">
-          <FigurTwosComplement />
-        </Figur>
+        <Rad figur={<FigurPlassverdi />} tekst="Plassverdier i binær. 01011010 er 90.">
+          <p>Hver bit har en plassverdi, og verdien er summen av plassverdiene der biten er 1.</p>
+        </Rad>
+        <Rad figur={<FigurTwosComplement />} tekst="Åtte bit med to's komplement. Vektene står over hver bit. 00000101 er 5, og 11111011 er −5.">
+          <Boks tittel="Metode: fra desimal til to's komplement" variant="tips">
+            <ol>
+              <li>Skriv |verdien| som n-bit binært tall, og inverter alle bit.</li>
+              <li>Legg til 1. For −5 i 8 bit: 0000 0101 → 1111 1010 → 1111 1011, som er 0xFB.</li>
+            </ol>
+            <p>Fra bitmønster til desimal: er fortegnsbiten 1, regner du verdien uten fortegn og trekker fra 2<sup>n</sup>. For 1111 1011: 251 − 256 = −5.</p>
+          </Boks>
+        </Rad>
         <TwosTrinn />
-        <Boks tittel="Metode: fra desimal til to's komplement" variant="tips">
-          <ol>
-            <li>Skriv |verdien| som n-bit binært tall, og inverter alle bit.</li>
-            <li>Legg til 1. For −5 i 8 bit: 0000 0101 → 1111 1010 → 1111 1011, som er 0xFB.</li>
-          </ol>
-          <p>Fra bitmønster til desimal: er fortegnsbiten 1, regner du verdien uten fortegn og trekker fra 2<sup>n</sup>. For 1111 1011: 251 − 256 = −5.</p>
-        </Boks>
         <TallKalkulator />
-      </section>
+      </Kort>
 
-      <section>
-        <h3>Fortegnsutvidelse og overflyt</h3>
+      <Kort nr={3} tittel="Fortegnsutvidelse og overflyt">
         <p>Når du utvider et tall med fortegn til flere bit, kopierer du fortegnsbiten til venstre. Verdien endrer seg ikke.</p>
         <p>Hvorfor? Fortegnsbiten har vekt −2<sup>n−1</sup> i n bit. I n + 1 bit har den vekten −2<sup>n</sup>, og den gamle posisjonen får vekt +2<sup>n−1</sup>. Når fortegnsbiten brukes to ganger, blir summen −2<sup>n</sup> + 2<sup>n−1</sup> = −2<sup>n−1</sup>, altså samme verdi.</p>
-        <Figur tekst="Fortegnsbiten kopieres til venstre. Verdien er −5 både i 8 og 12 bit.">
-          <FigurFortegnsutvidelse />
-        </Figur>
+        <Rad figur={<FigurFortegnsutvidelse />} tekst="Fortegnsbiten kopieres til venstre. Verdien er −5 både i 8 og 12 bit.">
+          <p>Eksempel: 11111011 er −5 i 8 bit. Kopier fortegnsbiten fire ganger, så blir det 1111 1111 1011 i 12 bit, og verdien er fortsatt −5.</p>
+        </Rad>
         <p>Ved addisjon av to tall med samme fortegn oppstår overflyt når resultatet får motsatt fortegn. Tall med ulikt fortegn kan ikke gi overflyt ved addisjon. For 8 bit med fortegn gir 127 + 1 resultatet −128.</p>
-        <Figur tekst="Overflyt med 8 bit og fortegn. 127 + 1 blir −128.">
-          <FigurOverflyt />
-        </Figur>
-      </section>
+        <Rad figur={<FigurOverflyt />} tekst="Overflyt med 8 bit og fortegn. 127 + 1 blir −128.">
+          <p>Overflyt betyr at resultatet ikke får plass i antall bit du har.</p>
+        </Rad>
+      </Kort>
 
-      <section>
-        <h3>Skift</h3>
+      <Kort nr={4} tittel="Skift">
         <p>Venstreskift med én plass er det samme som å gange med 2. Ved høyreskift setter logisk skift nye bit til 0. Aritmetisk skift kopierer fortegnsbiten.</p>
-        <Figur tekst="1111 0000 er −16 med fortegn. Logisk skift gir 0011 1100, og aritmetisk gir 1111 1100.">
-          <FigurSkift />
-        </Figur>
-      </section>
+        <Rad figur={<FigurSkift />} tekst="1111 0000 er −16 med fortegn. Logisk skift gir 0011 1100, og aritmetisk gir 1111 1100.">
+          <p>Logisk skift brukes for tall uten fortegn. Aritmetisk skift brukes for tall med fortegn.</p>
+        </Rad>
+      </Kort>
 
       <section>
         <h3>Eksamensoppgaver</h3>
@@ -781,13 +947,11 @@ export function Tema22() {
       </section>
 
       <section>
-        <Boks tittel="Det viktigste fra tema 2.2" variant="tips">
-          <ul>
-            <li>Hex: fire bit per siffer. Desimal med fortegn: to's komplement.</li>
-            <li>Negativt tall: skriv |verdien|, inverter, og legg til 1.</li>
-            <li>Fortegnsutvidelse kopierer fortegnsbiten, og verdien er den samme.</li>
-          </ul>
-        </Boks>
+        <div className="t4160-husk">
+          <div>Hex: fire bit per siffer. Desimal med fortegn: to's komplement</div>
+          <div>Negativt tall: skriv |verdien|, inverter, og legg til 1</div>
+          <div>Fortegnsutvidelse kopierer fortegnsbiten, og verdien er den samme</div>
+        </div>
       </section>
     </div>
   );
