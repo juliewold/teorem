@@ -141,8 +141,12 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
           {rader.map((r, i) => (
             <g key={`r${i}`}>
               <text x={6} y={cy(i) + 4} fontSize={12} fill={r.feilVei ? "var(--muted)" : "var(--fg)"} fontStyle={r.feilVei ? "italic" : "normal"}>
-                <tspan fontWeight={800}>{r.navn}</tspan>
-                <tspan dx={6} fontFamily="ui-monospace, monospace">{r.tekst}</tspan>
+                {r.feilVei ? <tspan>Feil vei (tømt)</tspan> : (
+                  <>
+                    <tspan fontWeight={800}>{r.navn}</tspan>
+                    <tspan dx={6} fontFamily="ui-monospace, monospace">{r.tekst}</tspan>
+                  </>
+                )}
               </text>
               {r.celler.map(k => {
                 const rs = rolleStil(ROLLE_FOR_STEG[k.s]);
