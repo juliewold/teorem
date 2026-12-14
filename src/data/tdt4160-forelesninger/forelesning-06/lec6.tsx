@@ -207,6 +207,60 @@ export function Tema63() {
   );
 }
 
+const TYPER = ["R", "lw", "sw", "beq"] as const;
+
+// Kontrollsignalene som er aktive i en tilstand: signaler som er 1, og signaler med en kode, som ALUOp=10. Signaler som er 0 eller X, er utelatt.
+function aktiveSignaler(tilstand: number): string {
+  const ord = TILSTANDER[tilstand].ord as unknown as Record<string, unknown>;
+  return Object.entries(ord)
+    .filter(([, v]) => v !== 0 && v !== "X" && v !== "XX")
+    .map(([k, v]) => `${k}=${String(v)}`)
+    .join(" ");
+}
+
+// Den viktigste verdien som er ferdig i en syklus: det som skrives til registeret, eller tallene som er lagret.
+function verdiISyklus(s: SporSteg): string {
+  if (s.skrevet !== "–") return s.skrevet;
+  if (s.tilstand === 0) return `PC + 4 = ${s.ALUOut}`;
+  if (s.tilstand === 1) return `A = ${s.A}${s.B !== "–" ? `, B = ${s.B}` : ""}`;
+  if (s.MDR !== "–") return `MDR = ${s.MDR}`;
+  if (s.ALUOut !== "–") return `ALUOut = ${s.ALUOut}`;
+  return "";
+}
+
+// Klokkesyklustabellen: én rad per instruksjonstype, én kolonne per klokkesyklus.
+function SyklusTabell() {
+  const sykler = 5;
+  return (
+    <div style={{ overflowX: "auto" }}>
+      <table className="t4160-tabell">
+        <thead>
+          <tr><th>Instruksjon</th>{Array.from({ length: sykler }, (_, i) => <th key={i}>Syklus {i + 1}</th>)}</tr>
+        </thead>
+        <tbody>
+          {TYPER.map(t => (
+            <tr key={t}>
+              <th scope="row">{SPOR[t].instruksjon}<br /><small>{FORLOP[t].length} sykler</small></th>
+              {Array.from({ length: sykler }, (_, i) => {
+                const tilstand = FORLOP[t][i];
+                const s = tilstand === undefined ? undefined : SPOR[t].steg.find(x => x.tilstand === tilstand);
+                if (tilstand === undefined || !s) return <td key={i}>–</td>;
+                return (
+                  <td key={i}>
+                    <strong>{tilstand} · {TILSTANDSNAVN[tilstand]}</strong>
+                    <div>{verdiISyklus(s)}</div>
+                    <small><code>{aktiveSignaler(tilstand)}</code></small>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 // ---- Tema 6.4: Flersykelprosessoren ----
 
 export function Tema64() {
@@ -241,29 +295,9 @@ export function Tema64() {
       </Figur>
 
       <h3>3. Hva skjer i hver syklus</h3>
-      <p>Tabellen viser tilstandene for hver instruksjonstype, én rad per klokkesyklus. Tallet før tilstanden er nummeret i tilstandsdiagrammet i tema 6.5. «–» betyr at instruksjonstypen ikke bruker en sykel til dette.</p>
-      <div style={{ overflowX: "auto" }}>
-        <table className="t4160-tabell">
-          <thead>
-            <tr><th>Syklus</th>{(["R", "lw", "sw", "beq"] as const).map(t => <th key={t}>{t}</th>)}</tr>
-          </thead>
-          <tbody>
-            {[0, 1, 2, 3, 4].map(i => (
-              <tr key={i}>
-                <td>{i + 1}</td>
-                {(["R", "lw", "sw", "beq"] as const).map(t => {
-                  const tilstand = FORLOP[t][i];
-                  return <td key={t}>{tilstand === undefined ? "–" : `${tilstand} · ${TILSTANDSNAVN[tilstand]}`}</td>;
-                })}
-              </tr>
-            ))}
-            <tr>
-              <td><strong>Antall sykler</strong></td>
-              {(["R", "lw", "sw", "beq"] as const).map(t => <td key={t}><strong>{FORLOP[t].length}</strong></td>)}
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <p>Rad per instruksjonstype, kolonne per klokkesyklus. Hver celle viser tilstanden, verdien som er ferdig i syklusen, og kontrollsignalene som er aktive. «–» betyr at instruksjonen er ferdig.</p>
+      <p>Eksemplene: add x5, x1, x2 med x1 = 3 og x2 = 4. lw og sw med x2 = 100 og adressen 108. beq x1, x2, 16 med x1 = x2 = 3.</p>
+      <SyklusTabell />
       <p>Hva skjer, og hvorfor:</p>
       <ol className="t4160-kjede-vertikal">
         <li><span className="t4160-steg-nr">1</span><strong>Hent:</strong> PC sendes til minnet, og instruksjonen lagres i IR. ALU-en er ledig, så PC + 4 regnes ut samtidig. Alle instruksjonstyper trenger dette.</li>
