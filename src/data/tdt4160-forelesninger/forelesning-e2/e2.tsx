@@ -1,4 +1,7 @@
 import { useState, type ReactNode } from "react";
+import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { Boks, Figur, KunnskapsTag, Svar } from "../shared/innhold";
 import { EksamenBoks, EksamenSteg } from "../shared/eksamen";
 import {
@@ -784,57 +787,122 @@ export function TemaTilstand() {
   );
 }
 
-// Oversikten over ekstraforelesningen: mål, kunnskapstyper, eksamensoppgaver og pensum.
+// Eksempelverdier for figurene i oversikten.
+const D_VIPPE_KLOKKE: Bit[] = [0, 1, 0, 1, 0, 1, 0, 1];
+const D_VIPPE_D: Bit[] = [1, 1, 0, 0, 1, 1, 0, 0];
+const D_VIPPE_Q: Bit[] = [0, 1, 1, 0, 0, 1, 1, 0];
+const REGISTERFIL: Bit[][] = [
+  [0, 1, 0, 1],
+  [1, 1, 0, 0],
+  [0, 0, 1, 1],
+  [1, 0, 0, 1],
+];
+
+// Oversikten for ekstraforelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktE2() {
   return (
-    <div className="t4160-tema">
-      <p className="t4160-ingress">
-        Denne ekstraforelesningen gir deg sekvensiell logikk: lagring av én bit, registre og tilstandsmaskiner. Den forklarer også hvordan klokken styrer
-        når minnet oppdateres.
-      </p>
-
-      <h3>Hva skal du kunne?</h3>
-      <ul>
-        <li><strong>Tema 4.2:</strong> SR-lås, D-lås og D-vippe. Registre og registerfiler. Tilstandsmaskiner. Klokkesignalet og kritisk sti.</li>
-      </ul>
-
-      <h3>Kunnskapstyper</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Type</th><th>Hva betyr det?</th></tr></thead>
-        <tbody>
-          <tr><td><KunnskapsTag type="maa" /></td><td>Du må skrive det ut av hodet på eksamen.</td></tr>
-          <tr><td><KunnskapsTag type="slaa" /></td><td>Det står på referansearket eller i oppgaven. Du må vite hvor.</td></tr>
-          <tr><td><KunnskapsTag type="grunn" /></td><td>Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</td></tr>
-        </tbody>
-      </table>
-
-      <h3>Eksamen og læringsmål</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Eksamensoppgaver (fra læringsutbyttedokumentet og tidligere eksamener)</th></tr></thead>
-        <tbody>
-          <tr><td>T4.2 SR-lås, D-lås og D-vippe</td><td>D22 oppgave 3 (SR-lås).</td></tr>
-          <tr><td>T4.2 Registre og registerfiler</td><td>Ingen egen oppgave om å bygge registeret. Registerfilen i prosessoroppgavene hører til F4 og F5.</td></tr>
-          <tr><td>T4.2 Tilstandsmaskiner</td><td>D22 oppgave 2, og K21 oppgave 2 i).</td></tr>
-          <tr><td>T4.2 Klokkesignal og kritisk sti</td><td>D22 oppgave 7 (2-bit ALU). Løsningsforslaget er merket 7.1.</td></tr>
-        </tbody>
-      </table>
-
-      <Boks tittel="Begreper på engelsk" variant="tips">
-        <p>Lås = latch. Vippe = flip-flop. Port = gate. Læreboken og de engelske figurtekstene i eksamensoppgavene bruker disse begrepene.</p>
-      </Boks>
-
-      <Boks tittel="Kilder og avvik" variant="pensum">
-        <ul>
-          <li>D-vippen kan trigges av synkende eller stigende flanke. Begge gir samme prinsipp, og simuleringen lar deg velge.</li>
-          <li>Kretsen i D22 oppgave 2 er tegnet etter figuren i oppgaven.</li>
-        </ul>
-      </Boks>
-
-      <h3>Pensum</h3>
-      <p>
-        Pensum er Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Kapittel A.8 (lås, vipper og registre), A.10
-        (tilstandsmaskiner) og A.11 (klokke og tidsbestemmelse). Øvingsoppgavene A.36–A.38 i læreboken er også oppgitt.
-      </p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/e2`}
+      intro={<p>Ekstraforelesningen handler om sekvensiell logikk: kretser som husker tilstand. Det er grunnlaget for registrene og kontrollenheten i resten av faget.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "4.2",
+          title: "SR-lås, D-lås og klokke",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En SR-lås husker en verdi, og en D-lås lar inngangen styre verdien mens klokken er aktiv.</p>
+                  <p>Klokkesignalet bestemmer når kretsen kan endre seg.</p>
+                </>
+              }
+              figur={<FigurLasVsVippe />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "4.2",
+          title: "D-vippe og kritisk sti",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En D-vippe endrer verdien bare på en klokkekant. Mellom klokkekantene er den stabil.</p>
+                  <p>Den kritiske stien er den lengste kjeden av porter mellom to vipper, og den bestemmer klokkeperioden.</p>
+                </>
+              }
+              figur={<FigurDVippe flanke="stigende" C={D_VIPPE_KLOKKE} D={D_VIPPE_D} Q={D_VIPPE_Q} />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "4.2",
+          title: "Registre og registerfiler",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Et register er flere vipper som lagrer ett tall. Skrivesignalet bestemmer om registeret endrer verdi på neste klokkekant.</p>
+                  <p>En registerfil har flere registre, og to lesinger kan skje samtidig.</p>
+                </>
+              }
+              figur={<FigurRegisterfil filer={REGISTERFIL} skrivNr={2} skriv={false} lesA={1} lesB={3} />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "4.2",
+          title: "Tilstandsmaskiner",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En tilstandsmaskin har et sett tilstander, og neste tilstand avhenger av nåværende tilstand og inngangene.</p>
+                  <p>Kontrollenheten i flersykelprosessoren er en slik maskin.</p>
+                </>
+              }
+              figur={<FigurFsmStruktur />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.e2}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, vedlegg A.8, A.10 og A.11 for T4.2.</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T4.2:</strong> D23 oppgave 2, D22 oppgave 2 og 3, og K22 oppgave 2.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Oppgaver i boka:</strong> A.36, A.37, A.38 og A.39 for T4.2.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }
