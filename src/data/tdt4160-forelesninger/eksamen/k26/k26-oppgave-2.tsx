@@ -30,6 +30,7 @@ export function K26Oppgave2() {
 
       <K26Kort
         del="2.1"
+        bankId="k26-2.1"
         tittel="Kontrollsignaler for sw"
         poeng={4}
         oppgave={
@@ -68,6 +69,7 @@ export function K26Oppgave2() {
 
       <K26Kort
         del="2.2"
+        bankId="k26-2.2"
         tittel="Hvorfor signalene gir sw"
         poeng={4}
         oppgave={
@@ -95,6 +97,7 @@ export function K26Oppgave2() {
 
       <K26Kort
         del="2.3"
+        bankId="k26-2.3"
         tittel="Identifiser instruksjonen fra signalene"
         poeng={4}
         oppgave={

@@ -49,6 +49,7 @@ export function K26Oppgave5() {
 
       <K26Kort
         del="5.1"
+        bankId="k26-5.1"
         tittel="Verdien i x8 etter L7"
         poeng={2}
         oppgave={
@@ -71,6 +72,7 @@ export function K26Oppgave5() {
 
       <K26Kort
         del="5.2"
+        bankId="k26-5.2"
         tittel="Gå gjennom den lenkede listen"
         poeng={6}
         oppgave={
@@ -106,6 +108,7 @@ export function K26Oppgave5() {
 
       <K26Kort
         del="5.3"
+        bankId="k26-5.3"
         tittel="Antall klokkesykler"
         poeng={2}
         oppgave={
@@ -131,6 +134,7 @@ export function K26Oppgave5() {
 
       <K26Kort
         del="5.4"
+        bankId="k26-5.4"
         tittel="Tidslinjen for samlebåndet"
         poeng={6}
         oppgave={
@@ -180,6 +184,7 @@ export function K26Oppgave5() {
 
       <K26Kort
         del="5.5"
+        bankId="k26-5.5"
         tittel="Optimalisering og ytelsesforbedring"
         poeng={6}
         oppgave={

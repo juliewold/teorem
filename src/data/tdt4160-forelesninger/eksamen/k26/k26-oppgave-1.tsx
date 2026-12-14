@@ -22,6 +22,7 @@ export function K26Oppgave1() {
 
       <K26Kort
         del="1.1"
+        bankId="k26-1.1"
         tittel="Maskinkode for sub"
         poeng={6}
         oppgave={
@@ -76,6 +77,7 @@ export function K26Oppgave1() {
 
       <K26Kort
         del="1.2"
+        bankId="k26-1.2"
         tittel="Dekode av 0xFF6A0293"
         poeng={7}
         oppgave={
@@ -133,6 +135,7 @@ export function K26Oppgave1() {
 
       <K26Kort
         del="1.3"
+        bankId="k26-1.3"
         tittel="Forklar og skriv assembly"
         poeng={8}
         oppgave={

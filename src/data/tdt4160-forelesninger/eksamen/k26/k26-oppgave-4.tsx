@@ -42,6 +42,7 @@ export function K26Oppgave4() {
 
       <K26Kort
         del="4.1"
+        bankId="k26-4.1"
         tittel="Kontrollsignaler for srl"
         poeng={9}
         oppgave={
@@ -81,6 +82,7 @@ export function K26Oppgave4() {
 
       <K26Kort
         del="4.2"
+        bankId="k26-4.2"
         tittel="Hvorfor signalene gir riktig resultat"
         poeng={8}
         oppgave={

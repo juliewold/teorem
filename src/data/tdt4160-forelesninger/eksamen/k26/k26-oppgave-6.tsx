@@ -11,6 +11,7 @@ export function K26Oppgave6() {
     <OppgaveGruppe sett="K26" nummer={6} tittel="Hurtigbuffer og minne">
       <K26Kort
         del="6.1"
+        bankId="k26-6.1"
         tittel="Gjennomsnittlig minneaksesstid"
         poeng={2}
         oppgave={
@@ -47,6 +48,7 @@ export function K26Oppgave6() {
 
       <K26Kort
         del="6.2"
+        bankId="k26-6.2"
         tittel="Forklar treffratene"
         poeng={4}
         oppgave={
@@ -76,6 +78,7 @@ export function K26Oppgave6() {
 
       <K26Kort
         del="6.3"
+        bankId="k26-6.3"
         tittel="Størrelsen på hurtigbufferet"
         poeng={2}
         oppgave={
@@ -109,6 +112,7 @@ export function K26Oppgave6() {
 
       <K26Kort
         del="6.4"
+        bankId="k26-6.4"
         tittel="Forklar kapasiteten"
         poeng={4}
         oppgave={

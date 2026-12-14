@@ -18,6 +18,7 @@ export function K26Oppgave3() {
 
       <K26Kort
         del="3.1"
+        bankId="k26-3.1"
         tittel="Desimaltall fra 0x410c0000"
         poeng={2}
         oppgave={
@@ -45,6 +46,7 @@ export function K26Oppgave3() {
 
       <K26Kort
         del="3.2"
+        bankId="k26-3.2"
         tittel="Forklar utregningen fra bitene"
         poeng={6}
         oppgave={
@@ -84,6 +86,7 @@ export function K26Oppgave3() {
 
       <K26Kort
         del="3.3"
+        bankId="k26-3.3"
         tittel="6,5 som single precision"
         poeng={2}
         oppgave={
@@ -117,6 +120,7 @@ export function K26Oppgave3() {
 
       <K26Kort
         del="3.4"
+        bankId="k26-3.4"
         tittel="Forklar hvordan du fant 6,5"
         poeng={6}
         oppgave={
