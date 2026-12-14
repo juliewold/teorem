@@ -26,7 +26,10 @@ export function H25Oppgave4() {
             <Steg tittel="Start" hvorfor="Product starter på 0, og vi legger til multiplikanden når multiplikatorens minst signifikante bit er 1.">
               <p>Product = <Verdi rolle="verdi">0000 0000</Verdi></p>
             </Steg>
-            <Steg tittel="Iterasjonene" hvorfor="Product akkumuleres etter hver iterasjon. Vi legger til 0000 1010 når den siste biten i multiplikatoren er 1.">
+            <Steg tittel="Iterasjonene" hvorfor="Product akkumuleres etter hver iterasjon. Multiplikanden legges til når den minst signifikante biten i multiplikatoren er 1. Multiplikanden skifter ett hakk til venstre per iterasjon, så i 4. iterasjon er den 0101 0000.">
+              <p>Iterasjon 1: multiplikatorens minst signifikante bit er 1, så vi legger til 0000 1010.</p>
+              <p>Iterasjon 2 og 3: bit er 0, så Product endrer seg ikke.</p>
+              <p>Iterasjon 4: bit er 1, så vi legger til det skiftede multiplikanden, 0101 0000.</p>
               <p>Etter 1. iterasjon: <Verdi rolle="verdi">0000 1010</Verdi> · Etter 2.: <Verdi rolle="verdi">0000 1010</Verdi> · Etter 3.: <Verdi rolle="verdi">0000 1010</Verdi></p>
               <p>Etter 4. iterasjon: 0000 1010 + 0101 0000 = <Verdi rolle="mål">0101 1010</Verdi></p>
             </Steg>
