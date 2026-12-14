@@ -7,7 +7,7 @@
 //
 // Klokkesykler er 1-baserte. Alle stegene er 1 sykkel, og ingen steg er delt mellom to instruksjoner.
 
-export type Op = "add" | "sub" | "and" | "or" | "addi" | "andi" | "lui" | "slt" | "lw" | "sw" | "beq" | "bne" | "ble";
+export type Op = "add" | "sub" | "mul" | "and" | "or" | "addi" | "andi" | "lui" | "slt" | "lw" | "sw" | "beq" | "bne" | "ble";
 export type Statisk = {
   adresse: string;
   op: Op;
@@ -33,8 +33,8 @@ export type Dyn = Statisk & {
 
 export type Spor = { dyn: Dyn[]; start: Start };
 
-const BRUKER_RS2 = new Set<Op>(["add", "sub", "and", "or", "slt", "sw", "beq", "bne", "ble"]);
-const SKRIVER_REG = new Set<Op>(["add", "sub", "and", "or", "addi", "andi", "lui", "slt", "lw"]);
+const BRUKER_RS2 = new Set<Op>(["add", "sub", "mul", "and", "or", "slt", "sw", "beq", "bne", "ble"]);
+const SKRIVER_REG = new Set<Op>(["add", "sub", "mul", "and", "or", "addi", "andi", "lui", "slt", "lw"]);
 const GREN = new Set<Op>(["beq", "bne", "ble"]);
 
 export function kilder(d: Statisk): number[] {
@@ -71,6 +71,7 @@ export function kjør(prog: Statisk[], start: Start, maks = 500): Spor {
     switch (p.op) {
       case "add": res = v1 + v2; break;
       case "sub": res = v1 - v2; break;
+      case "mul": res = v1 * v2; break;
       case "and": res = v1 & v2; break;
       case "or": res = v1 | v2; break;
       case "addi": res = v1 + (p.imm ?? 0); break;
@@ -294,6 +295,7 @@ export function simuler(spor: Spor, valg: Valg): Resultat {
     switch (d.op) {
       case "add": res = v1 + v2; break;
       case "sub": res = v1 - v2; break;
+      case "mul": res = v1 * v2; break;
       case "and": res = v1 & v2; break;
       case "or": res = v1 | v2; break;
       case "addi": res = v1 + (d.imm ?? 0); break;
@@ -656,11 +658,21 @@ export function settInnStans(sim: Resultat, k: number, sykel: number): Resultat 
   return { ...sim, rader, sykler: sim.sykler + 1 };
 }
 
-// Videresending i tre instruksjoner: I2 får x3 fra EX/MEM, og I3 får x3 fra MEM/WB.
+// Foreleserens eksempler. Verdiene og rekkefølgen er de samme som i kildematerialet.
+
+// Datafare i fem steg: t1 og t2 skrives like før add leser dem. Ingen videresending og ingen stans.
+export const DATA_START: Start = { regs: {} };
+export const DATA_PROGRAM: Statisk[] = [
+  { adresse: "1", op: "addi", tekst: "addi t1, x0, 17", rd: 6, rs1: 0, imm: 17 },
+  { adresse: "2", op: "addi", tekst: "addi t2, x0, 13", rd: 7, rs1: 0, imm: 13 },
+  { adresse: "3", op: "add", tekst: "add s0, t1, t2", rd: 8, rs1: 6, rs2: 7 },
+];
+
+// Videresending: add skriver x3, sub leser x3 rett etter, og mul leser x3 to plasser etter.
 export const VIDERE_PROGRAM: Statisk[] = [
   { adresse: "1", op: "add", tekst: "add x3, x1, x2", rd: 3, rs1: 1, rs2: 2 },
   { adresse: "2", op: "sub", tekst: "sub x4, x3, x2", rd: 4, rs1: 3, rs2: 2 },
-  { adresse: "3", op: "add", tekst: "add x5, x2, x3", rd: 5, rs1: 2, rs2: 3 },
+  { adresse: "3", op: "mul", tekst: "mul x5, x2, x3", rd: 5, rs1: 2, rs2: 3 },
 ];
 export const VIDERE_START: Start = { regs: { 1: 5, 2: 10, 3: 3, 4: 4, 5: 5 } };
 
