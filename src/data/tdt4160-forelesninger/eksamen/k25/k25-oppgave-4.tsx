@@ -1,16 +1,48 @@
-import { BitFelt, OriginalFigur, Verdi } from "../felles/figurer";
+import { AnnotertFigur, BitFelt, Verdi, type FigurTrinn } from "../felles/figurer";
+import { FIGURFARGE as F } from "../felles/figurfarger";
 import { EksamenKort, Losning, OppgaveGruppe, Steg } from "../felles/kort";
 
 // K25 oppgave 4: minnesystem (19p). Kodeutdraget er fra oppgavesettet (side 17).
 // Løsningene følger løsningsforslaget (sensorveiledningen, versjon 2).
 
+// Koordinatene for kodebildet (1288 × 794). Linjene er markert, og a[i] og b[j] står i linje 5.
+const KODE_TRINN: FigurTrinn[] = [
+  {
+    tittel: "Ytre løkke: i",
+    forklaring: "For hvert i gjøres hele den indre løkka. a[i] er det samme for alle j i én i-iterasjon, så a[i] brukes igjen og igjen.",
+    markeringer: [
+      { form: "boks", x: 70, y: 130, w: 870, h: 72, farge: F.oransje },
+      { form: "boks", x: 755, y: 395, w: 135, h: 70, farge: F.blaa },
+    ],
+  },
+  {
+    tittel: "Indre løkke: j",
+    forklaring: "b[j] brukes for hvert partall j. Neste i-iterasjon bruker de samme elementene b[0], b[2], … igjen.",
+    markeringer: [
+      { form: "boks", x: 215, y: 220, w: 870, h: 72, farge: F.blaa },
+      { form: "boks", x: 1005, y: 395, w: 100, h: 70, farge: F.lilla },
+    ],
+  },
+  {
+    tittel: "Bare for partall: if (j % 2 == 0)",
+    forklaring: "a[i] og b[j] leses bare når j er partall. Det gir SIZE/2 lesinger av a[i] i hver i-iterasjon, ikke SIZE.",
+    markeringer: [
+      { form: "boks", x: 360, y: 300, w: 540, h: 72, farge: F.oransje },
+      { form: "boks", x: 500, y: 395, w: 690, h: 70, farge: F.rod },
+    ],
+  },
+];
+
 export function K25Oppgave4() {
   return (
     <OppgaveGruppe sett="K25" nummer={4} tittel="Minnesystemet">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k25/k25-4-kode.png"
         alt="C-kode med int acc = 0, en ytre løkke over i med SIZE, en indre løkke over j med SIZE, en if-setning for j % 2 == 0, og acc += a[i] + b[j]"
         tekst={<>Kodesnutten fra oppgavesettet, med tabellene a og b.</>}
+        bredde={1288}
+        hoyde={794}
+        trinn={KODE_TRINN}
       />
 
       <EksamenKort
@@ -21,11 +53,11 @@ export function K25Oppgave4() {
         bankId="k25-4.1"
         oppgave={<p>Hvilke former for lokalitet oppstår når tabellene a og b aksesseres i kodesnutten over?</p>}
         finne={<p>Hvilken lokalitet hver av de to tabellene har, og hvorfor.</p>}
-        kildenote={<>Følger løsningsforslaget. Det gis inntil 2 poeng per tabell for lokalitet i tid og rom. Å bare nevne lokalitet i rom og tid gir 1 poeng. Lokalitet i tid for variabelen acc gir ikke poeng, fordi oppgaven spør om tabellene.</>}
+        kildenote={<>Følger løsningsforslaget. Det gis inntil 2 poeng per tabell for lokalitet i tid og rom. Å bare nevne lokalitet i rom og tid gir 1 poeng. Lokalitet i tid for variabelen acc gir ikke poeng, fordi oppgaven spør om tabellene. Løsningsforslaget skriver at a[i] aksesseres SIZE ganger. Koden leser a[i] bare for partall j, så det er SIZE/2 ganger. Lokalitetskonklusjonen er den samme.</>}
         steg={
           <Losning>
-            <Steg tittel="Tabell a" hvorfor="a[i] brukes SIZE ganger i hver iterasjon av den ytre løkka, og a[i+1] ligger ofte i samme blokk som a[i].">
-              <p><strong>Lokalitet i tid:</strong> element i brukes SIZE ganger i hver ytre iterasjon. <strong>Lokalitet i rom:</strong> element i + 1 ligger ofte i samme hurtigbufferblokk.</p>
+            <Steg tittel="Tabell a" hvorfor="a[i] leses bare når j er partall, så a[i] brukes SIZE/2 ganger i hver ytre iterasjon. a[i+1] ligger ofte i samme blokk som a[i].">
+              <p><strong>Lokalitet i tid:</strong> element i brukes SIZE/2 ganger i hver ytre iterasjon. <strong>Lokalitet i rom:</strong> element i + 1 ligger ofte i samme hurtigbufferblokk.</p>
             </Steg>
             <Steg tittel="Tabell b" hvorfor="b[j] for partall-indekser brukes om og om igjen i den indre løkka.">
               <p><strong>Lokalitet i tid:</strong> elementene 0, 2, 4 … brukes igjen og igjen, men bare hvis SIZE er liten nok til at hurtigbufferet kan holde dem. <strong>Lokalitet i rom:</strong> sannsynlig, fordi en int er 32 bit og en blokk er 64 byte.</p>
