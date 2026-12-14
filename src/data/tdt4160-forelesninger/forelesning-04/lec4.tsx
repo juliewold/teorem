@@ -1,10 +1,13 @@
+import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
+import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
+import { FL_BASE } from "../routes";
 import { type ReactNode } from "react";
 import { Figur, KunnskapsTag } from "../shared/innhold";
 import { ReferansekortKnapp } from "../shared/referansekort";
 import { Legende } from "../forelesning-03/lec3-figurer";
 import { DatastiLab } from "./lec4-datasti";
 import { KomponentGalleri, KomponentKobling } from "./lec4-komponenter";
-import { FigurAktiveDeler, FigurMultipleksere, FigurUtvidelse } from "./lec4-visuelt";
+import { FigurAktiveDeler, FigurKontrollord, FigurMultipleksere, FigurUtvidelse } from "./lec4-visuelt";
 import { EksamenD24Kontroll, EksamenD24Pc, EksamenD24Roller, EksamenD24Utvid, EksamenD25Utvidelse, EksamenK25Kontroll, EksamenK25Lw, EksamenK26Identifiser, EksamenK26Sw, SubMerknad } from "./lec4-eksamen";
 
 // Forelesning 4: enkeltsykelprosessor. Eksamen styrer innholdet. Datastien er hovedpunktet, og den vises steg for steg.
@@ -13,13 +16,6 @@ import { EksamenD24Kontroll, EksamenD24Pc, EksamenD24Roller, EksamenD24Utvid, Ek
 function Mal({ children }: { children: ReactNode }) {
   return <div className="t4160-mal-rad">{children}</div>;
 }
-
-const TRINN = [
-  "Les eksamensoppgaven og finn hvilket signal eller hvilken komponent den spør om",
-  "Følg instruksjonen gjennom datastien i simuleringen, steg for steg",
-  "Se hvilke kontrollsignaler som blir 1, 0 eller X, og hvorfor",
-  "Løs den tilsvarende oppgaven selv før du åpner forslaget til svar",
-];
 
 // ---- Tema 4.1: komponentene ----
 
@@ -138,33 +134,111 @@ export function Tema44() {
   );
 }
 
+// Oversikten for forelesningen: en kort innledning, en kort introduksjon til hvert tema og sammenleggbare seksjoner.
 export function OversiktF4() {
   return (
-    <div className="t4160-tema t4160-visuell">
-      <p className="t4160-ingress">
-        Denne forelesningen viser hvordan en enkeltsykelprosessor utfører én instruksjon på én klokkesyklus. Du får se komponentene enkeltvis, deretter datastien steg for steg, og til slutt kontrollenheten og eksamensoppgavene.
-      </p>
-
-      <h3>Fargeregelen</h3>
-      <p>Samme rolle har samme farge i hele faget, også i datastien. Read data 1 har rs1-farge, Read data 2 har rs2-farge, og verdien som skrives tilbake til registerfila har rd-farge.</p>
-      <Legende />
-
-      <h3>Slik bruker du forelesningen</h3>
-      <ol className="t4160-kjede-vertikal">
-        {TRINN.map((t, n) => <li key={n}><span className="t4160-steg-nr">{n + 1}</span>{t}</li>)}
-      </ol>
-
-      <h3>Læringsmål og eksamen</h3>
-      <table className="t4160-tabell">
-        <thead><tr><th>Læringsmål</th><th>Der i forelesningen</th><th>Eksamen</th></tr></thead>
-        <tbody>
-          <tr><td>T3.1 Datasti og kontrollenhet</td><td>Tema 4.1 og 4.2</td><td>K26 2.2, D24 2.3</td></tr>
-          <tr><td>T3.1 Mikroarkitekturen (figur 4.21)</td><td>Tema 4.2</td><td>D24 2.3</td></tr>
-          <tr><td>T3.1 Kontrollord og «don’t care»</td><td>Tema 4.3 og 4.4</td><td>K26 2.1, K25 2.1, 2.3, 2.5, D24 2.1</td></tr>
-          <tr><td>T3.1 Instruksjonstype fra kontrollord</td><td>Tema 4.3 og 4.4</td><td>K26 2.3</td></tr>
-        </tbody>
-      </table>
-      <p className="t4160-merk">Utvidelse av prosessoren (D25 2.1 og 2.3, D24 2.4) står ikke som eget læringsmål i T3.1, men er tatt med fordi eksamen spør om det.</p>
-    </div>
+    <ForelesningOversikt
+      base={`${FL_BASE}/f4`}
+      intro={<p>Forelesningen viser hvordan en enkel prosessor utfører én instruksjon per syklus, fra PC til registerfilen, og hvordan kontrollenheten styrer det hele.</p>}
+      seksjoner={[
+        {
+          id: 1,
+          label: "3.1",
+          title: "Komponentene",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Datastien er komponentene som bærer data: PC, instruksjonsminne, registerfilen, ALU-en og datminnet.</p>
+                  <p>Kontrollenheten er den delen som sender signaler til datastien og bestemmer hva hver komponent gjør.</p>
+                </>
+              }
+              figur={<KomponentKobling />}
+            />
+          ),
+        },
+        {
+          id: 2,
+          label: "3.1",
+          title: "Datastien steg for steg",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>En enkeltsykelprosessor fullfører hele instruksjonen i én klokkesyklus.</p>
+                  <p>Ulike instruksjonstyper bruker ulike deler av datastien. Figuren viser hvilke deler som er aktive for hver type.</p>
+                </>
+              }
+              figur={<FigurAktiveDeler />}
+            />
+          ),
+        },
+        {
+          id: 3,
+          label: "3.1",
+          title: "Kontrollenheten og kontrollord",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Kontrollenheten leser opcode og setter kontrollordet, som er signalene for denne instruksjonen.</p>
+                  <p>Der en verdi ikke betyr noe for instruksjonen, skriver du «don’t care» (X).</p>
+                </>
+              }
+              figur={<FigurKontrollord />}
+            />
+          ),
+        },
+        {
+          id: 4,
+          label: "3.1",
+          title: "Eksamensoppgaver og utvidelse",
+          children: (
+            <OvDuo
+              tekst={
+                <>
+                  <p>Eksamensoppgavene ber deg sette opp kontrollord, følge en instruksjon gjennom datastien, eller legge til en ny instruksjon.</p>
+                  <p>Figuren viser stegene for å legge til en instruksjon.</p>
+                </>
+              }
+              figur={<FigurUtvidelse />}
+            />
+          ),
+        },
+      ]}
+      laeringsmal={LAERINGSMAL_FOR_FORELESNING.f4}
+      supplerende={[
+        {
+          tittel: "Pensum",
+          children: <p>Patterson og Hennessy, kapittel 4.1–4.4 for T3.1.</p>,
+        },
+        {
+          tittel: "Eksamensoppgaver",
+          children: (
+            <ul>
+              <li><strong>T3.1:</strong> K26 oppgave 2, D25 oppgave 2, K25 oppgave 2, D24 oppgave 2, K23 oppgave 3 og D23 oppgave 5.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Øvinger",
+          children: (
+            <ul>
+              <li><strong>Teoriøving 2</strong> oppgavene 4.1, 4.3, 4.5 og 4.7.</li>
+            </ul>
+          ),
+        },
+        {
+          tittel: "Kunnskapstyper",
+          children: (
+            <ul className="t4160-kunnskap-liste">
+              <li><KunnskapsTag type="maa" /> Du må skrive det ut av hodet på eksamen.</li>
+              <li><KunnskapsTag type="slaa" /> Det står på referansekortet eller i oppgaven. Du må vite hvor.</li>
+              <li><KunnskapsTag type="grunn" /> Du trenger det for å forstå oppgaven, men det testes sjelden direkte.</li>
+            </ul>
+          ),
+        },
+      ]}
+    />
   );
 }
