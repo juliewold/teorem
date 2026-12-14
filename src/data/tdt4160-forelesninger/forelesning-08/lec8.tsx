@@ -218,7 +218,17 @@ export function TemaKontrollfarer() {
 
       <Seksjon tittel="Hva koster et hopp?">
         <FigurStansPaaGrener />
-        <p><strong>Stans:</strong> vent til hoppet er avgjort. <strong>Predict-not-taken:</strong> hent neste instruksjon med en gang. Hvis hoppet tas, tømmes de feilaktige instruksjonene med flush.</p>
+        <p><strong>Stans:</strong> vent til hoppet er avgjort. Da koster hvert hopp to sykler.</p>
+      </Seksjon>
+
+      <Seksjon tittel="Ytelse">
+        <p>CPI er gjennomsnittlig antall sykler per instruksjon. Hvis andelen hopp er R, og hvert hopp koster 2 tapte sykler (stans på alle hopp), er CPI = 1 + 2 · R.</p>
+        <p>Eksempel: 15 % hopp gir CPI = 1 + 2 · 0,15 = 1,3, altså 30 % tap.</p>
+        <FigurCpi />
+      </Seksjon>
+
+      <Seksjon tittel="Predict-not-taken: beq som tas">
+        <p><strong>Predict-not-taken:</strong> hent neste instruksjon med en gang, som om hoppet ikke ble tatt. Hvis hoppet tas, tømmes de feilaktige instruksjonene med flush. Da koster hoppet to sykler, men bare når det tas.</p>
         <Eksempel
           tittel="Beq som tas"
           program={BEQ_PROGRAM}
@@ -257,40 +267,37 @@ export function TemaKontrollfarer() {
         />
       </Seksjon>
 
-      <Seksjon tittel="Ytelse">
-        <p>CPI er gjennomsnittlig antall sykler per instruksjon. Hvis andelen hopp er R, og hvert hopp koster 2 tapte sykler (stans på alle hopp), er CPI = 1 + 2 · R.</p>
-        <p>Eksempel: 15 % hopp gir CPI = 1 + 2 · 0,15 = 1,3, altså 30 % tap.</p>
-        <FigurCpi />
-      </Seksjon>
-
       <Seksjon tittel="Avgjør hoppet tidligere">
         <p>Hvis hoppet avgjøres i ID, tømmes bare én instruksjon. Da må måladressen og likheten regnes ut i ID.</p>
         <EksamenK26Optimalisering />
       </Seksjon>
 
       <Seksjon tittel="Mer avansert prediksjon">
-        <p>Hopp er ikke tilfeldige. Dynamisk prediksjon bruker maskinvare som husker hva hoppet gjorde sist. 2-bit prediksjon endrer gjetning først etter to feil på rad.</p>
-        <table className="t4160-tabell">
-          <thead>
-            <tr><th>Tilstand</th><th>Hopp tas</th><th>Hopp tas ikke</th></tr>
-          </thead>
-          <tbody>
-            {[0, 1, 2, 3].map(t => {
-              const til = tilstandsoverganger("2-bit");
-              const tatt = til.find(o => o.fra === t && o.tatt)?.til;
-              const ikke = til.find(o => o.fra === t && !o.tatt)?.til;
-              const forutsier = t >= 2 ? "forutsier tatt" : "forutsier ikke tatt";
-              return (
-                <tr key={t}>
-                  <td>{t} ({forutsier})</td>
-                  <td>→ {tatt}</td>
-                  <td>→ {ikke}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        <p><strong>BTB (branch target buffer)</strong> husker hvor et hopp gikk sist, så prediktoren kan hente målet med én gang. <strong>Lokal historikk</strong> bruker hva dette hoppet gjorde de siste n gangene. <strong>Global historikk</strong> bruker hva de siste m instruksjonene gjorde.</p>
+        <details className="t4160-utvidelse">
+          <summary>2-bit prediksjon, BTB og historikk</summary>
+          <p>Hopp er ikke tilfeldige. Dynamisk prediksjon bruker maskinvare som husker hva hoppet gjorde sist. 2-bit prediksjon endrer gjetning først etter to feil på rad.</p>
+          <table className="t4160-tabell">
+            <thead>
+              <tr><th>Tilstand</th><th>Hopp tas</th><th>Hopp tas ikke</th></tr>
+            </thead>
+            <tbody>
+              {[0, 1, 2, 3].map(t => {
+                const til = tilstandsoverganger("2-bit");
+                const tatt = til.find(o => o.fra === t && o.tatt)?.til;
+                const ikke = til.find(o => o.fra === t && !o.tatt)?.til;
+                const forutsier = t >= 2 ? "forutsier tatt" : "forutsier ikke tatt";
+                return (
+                  <tr key={t}>
+                    <td>{t} ({forutsier})</td>
+                    <td>→ {tatt}</td>
+                    <td>→ {ikke}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p><strong>BTB (branch target buffer)</strong> husker hvor et hopp gikk sist, så prediktoren kan hente målet med én gang. <strong>Lokal historikk</strong> bruker hva dette hoppet gjorde de siste n gangene. <strong>Global historikk</strong> bruker hva de siste m instruksjonene gjorde.</p>
+        </details>
       </Seksjon>
 
       <Seksjon tittel="Eksamen: løkker og lenket liste">
