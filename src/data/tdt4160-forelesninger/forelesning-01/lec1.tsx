@@ -115,21 +115,33 @@ const SYV_IDEER: Array<{ navn: string; tekst: string; figur: ReactNode }> = [
   { navn: "Pålitelighet gjennom redundans", tekst: "Reservekomponenter tar over når noe feiler.", figur: <IdeRedundans /> },
 ];
 
+// Figur og forklaring side om side der det går. På smal skjerm legges forklaringen under figuren.
+function Rad({ figur, children }: { figur: ReactNode; children: ReactNode }) {
+  return (
+    <div className="t4160-f1-rad">
+      <Figur>{figur}</Figur>
+      <div className="t4160-f1-tekst">{children}</div>
+    </div>
+  );
+}
+
 // ---------- Tema 1.1: Datamaskintyper og de sju store ideene ----------
 
 export function Tema11() {
   return (
-    <div className="t4160-tema">
+    <div className="t4160-tema t4160-f1">
       <section>
-        <h3>Datamaskiner</h3>
-        <Figur>
-          <FigurInnUt />
-        </Figur>
-        <p>Et program er en liste med enkle steg, kalt <span className="t4160-nokkel">instruksjoner</span>. Datamaskinen tar inn data, utfører programmet og gir ut et resultat.</p>
-        <Figur>
-          <FigurMaskintyper />
-        </Figur>
-        <p>Datamaskintypene er laget for ulike mål, for eksempel lav pris, batteritid, ytelse eller pålitelighet.</p>
+        <h3>Hva gjør en datamaskin?</h3>
+        <Rad figur={<FigurInnUt />}>
+          <p>Et program er en liste med enkle steg, kalt <span className="t4160-nokkel">instruksjoner</span>. Datamaskinen tar inn data, utfører programmet og gir ut et resultat.</p>
+        </Rad>
+      </section>
+
+      <section>
+        <h3>Datamaskintyper</h3>
+        <Rad figur={<FigurMaskintyper />}>
+          <p>Hver type er bygget for ett mål: lav pris, batteritid, ytelse eller pålitelighet.</p>
+        </Rad>
       </section>
 
       <section>
@@ -147,22 +159,25 @@ export function Tema11() {
       </section>
 
       <section>
-        <h3>Størrelser og prefiks</h3>
-        <Figur>
-          <FigurBitByteOrd />
-        </Figur>
-        <p><span className="t4160-nokkel">Desimale</span> prefiks (KB, MB, GB) er 10-er-potenser. <span className="t4160-nokkel">Binære</span> prefiks (KiB, MiB, GiB) er 2-er-potenser.</p>
-        <Figur>
-          <FigurPrefiks />
-        </Figur>
-        <p>Hvor mye større er 1 GiB enn 1 GB?</p>
-        <Regning
-          linjer={[
-            <span key="a">1 073 741 824 byte − 1 000 000 000 byte</span>,
-            <span key="b">= 73 741 824 byte</span>,
-          ]}
-          svar={<span>73 741 824 / 1 000 000 000 ≈ <strong>7,4 % større</strong></span>}
-        />
+        <h3>Bit, byte og ord</h3>
+        <Rad figur={<FigurBitByteOrd />}>
+          <p>Ett bit er ett siffer. En byte er 8 bit. Et ord er 4 byte, altså 32 bit.</p>
+        </Rad>
+      </section>
+
+      <section>
+        <h3>Prefiks: 10-er eller 2-er</h3>
+        <Rad figur={<FigurPrefiks />}>
+          <p><span className="t4160-nokkel">Desimale</span> prefiks (KB, MB, GB) er 10-er-potenser. <span className="t4160-nokkel">Binære</span> prefiks (KiB, MiB, GiB) er 2-er-potenser.</p>
+          <p>Hvor mye større er 1 GiB enn 1 GB?</p>
+          <Regning
+            linjer={[
+              <span key="a">1 073 741 824 byte − 1 000 000 000 byte</span>,
+              <span key="b">= 73 741 824 byte</span>,
+            ]}
+            svar={<span>73 741 824 / 1 000 000 000 ≈ <strong>7,4 % større</strong></span>}
+          />
+        </Rad>
         <PrefiksKonverter />
       </section>
 
@@ -198,9 +213,6 @@ export function Tema11() {
         <Svar sporsmal="Hvor mange bit er 2 GB?">
           <p>Én byte er 8 bit. 2 · 10<sup>9</sup> byte · 8 = <strong>16 · 10<sup>9</sup> bit</strong>.</p>
         </Svar>
-        <Svar sporsmal="Gi to eksempler på parallellitet i en CPU.">
-          <p>Flere kjerner som kjører hver sin oppgave samtidig. Flere instruksjoner i gang samtidig i et samlebånd.</p>
-        </Svar>
       </section>
 
       <section>
@@ -218,44 +230,44 @@ export function Tema11() {
 
 export function Tema12() {
   return (
-    <div className="t4160-tema">
+    <div className="t4160-tema t4160-f1">
       <section>
-        <h3>Fra programmet til maskinvaren</h3>
-        <Figur>
-          <FigurAbstraksjon />
-        </Figur>
-        <ul className="t4160-legend">
-          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.instruksjon)}>Applikasjon</span> Applikasjonsprogramvaren er programmene du bruker, for eksempel nettleseren eller et spill.</li>
-          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>System</span> Systemprogramvaren ligger mellom applikasjonen og maskinvaren. Operativsystemet håndterer inn- og utdata og minnet, og kompilatoren oversetter høynivåkode til assemblykode. Assembleren oversetter assemblykode til maskinkode.</li>
-          <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.mål)}>Maskinvare</span> Prosessoren, minnet og inn- og utdata.</li>
-        </ul>
+        <h3>Fra program til maskinvare</h3>
+        <Rad figur={<FigurAbstraksjon />}>
+          <ul className="t4160-legend">
+            <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.instruksjon)}>Applikasjon</span> Applikasjonsprogramvaren er programmene du bruker, for eksempel nettleseren eller et spill.</li>
+            <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>System</span> Systemprogramvaren ligger mellom applikasjonen og maskinvaren. Operativsystemet håndterer inn- og utdata og minnet, og kompilatoren oversetter høynivåkode til assemblykode. Assembleren oversetter assemblykode til maskinkode.</li>
+            <li><span className="t4160-chip" style={brikkeStil(ROLLE_FOR.mål)}>Maskinvare</span> Prosessoren, minnet og inn- og utdata.</li>
+          </ul>
+        </Rad>
       </section>
 
       <section>
         <h3>De fem hovedkomponentene</h3>
-        <Figur tekst="Tallene 1–5 er de fem komponentene. Kontrollenhet og datasti er prosessoren.">
-          <FigurFemKomponenter />
-        </Figur>
+        <Rad figur={<FigurFemKomponenter />}>
+          <p>Tallene 1–5 er de fem komponentene. Kontrollenhet og datasti er prosessoren.</p>
+        </Rad>
       </section>
 
       <section>
         <h3>Prinsippet om lagrede program</h3>
-        <Figur>
-          <FigurCpuMinne />
-        </Figur>
-        <p>Instruksjoner er tall, og programmet lagres i minnet på samme måte som data. Prosessoren henter instruksjonene og dataene fra minnet.</p>
+        <Rad figur={<FigurCpuMinne />}>
+          <p>Instruksjoner er tall, og programmet lagres i minnet på samme måte som data. Prosessoren henter instruksjonene og dataene fra minnet.</p>
+        </Rad>
       </section>
 
       <section>
         <h3>Transistorer og integrerte kretser</h3>
-        <Figur>
-          <FigurTransistor />
-        </Figur>
-        <p>En <span className="t4160-nokkel">transistor</span> er en bryter som er av eller på, og som styres av et elektrisk signal. En <span className="t4160-nokkel">integrert krets</span> er en brikke med mange transistorer.</p>
-        <Figur>
-          <FigurProduksjon />
-        </Figur>
-        <p>Brikkene lages av silisium i 20 til 40 prosesstrinn. Hver skive blir mange brikker, og de testes før de sendes ut.</p>
+        <Rad figur={<FigurTransistor />}>
+          <p>En <span className="t4160-nokkel">transistor</span> er en bryter som er av eller på, og som styres av et elektrisk signal. En <span className="t4160-nokkel">integrert krets</span> er en brikke med mange transistorer.</p>
+        </Rad>
+      </section>
+
+      <section>
+        <h3>Produksjon</h3>
+        <Rad figur={<FigurProduksjon />}>
+          <p>Brikkene lages av silisium i 20 til 40 prosesstrinn. Hver skive blir mange brikker, og de testes før de sendes ut.</p>
+        </Rad>
       </section>
 
       <section>
@@ -268,9 +280,6 @@ export function Tema12() {
         </Svar>
         <Svar sporsmal="Kan prosessoren se på et tall i minnet og vite om det er en instruksjon?">
           <p>Ikke av selve bitene. Det er hvordan programmet bruker tallet som avgjør om det er en instruksjon eller data.</p>
-        </Svar>
-        <Svar sporsmal="Hva skjer med en defekt brikke?">
-          <p>Den merkes under testene og sendes ikke videre til kunden.</p>
         </Svar>
       </section>
 
