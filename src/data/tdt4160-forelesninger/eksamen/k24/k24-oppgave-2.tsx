@@ -1,4 +1,5 @@
-import { OriginalFigur, Nibbel, SeEtter, Verdi } from "../felles/figurer";
+import { AnnotertFigur, Nibbel, SeEtter, Verdi, type FigurTrinn } from "../felles/figurer";
+import { FIGURFARGE as F } from "../felles/figurfarger";
 import { EksamenKort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 
 // K24 oppgave 2: digitalteknikk. Verdiene i minnene er gjengitt nøyaktig fra oppgavesettet (side 3–4).
@@ -20,13 +21,63 @@ function minneVerdi(adresse: string, les: string) {
   return { minne: "SRAM 2", indeks: parseInt(adresse.slice(0, 4), 2), verdi: SRAM2[parseInt(adresse.slice(0, 4), 2)], nibble: adresse.slice(0, 4) };
 }
 
+// Koordinatene for digitalfiguren (1641 × 1141). Markeringene viser Les-ledningene, adressebitene og porten.
+type Punkt = [number, number];
+const DIGITAL_TRINN: FigurTrinn[] = [
+  {
+    tittel: "Les velger hvilket minne som svarer",
+    forklaring: "Les 0 går til Enable på SRAM 1, og Les 1 går til Enable på SRAM 2. Med Les = 01 svarer SRAM 1. Med Les = 10 svarer SRAM 2.",
+    markeringer: [
+      { form: "boks", x: 40, y: 30, w: 205, h: 125, farge: F.oransje },
+      { form: "pil", punkter: [[245, 62], [1103, 62], [1103, 478], [1387, 478], [1387, 452]] as Punkt[], farge: F.oransje },
+      { form: "pil", punkter: [[245, 118], [1045, 118], [1045, 816], [1387, 816], [1387, 788]] as Punkt[], farge: F.oransje },
+    ],
+  },
+  {
+    tittel: "Adressebit 0–3 går til SRAM 1",
+    forklaring: "SRAM 1 er koblet til adressebit 0 til 3. Når Les = 01, velges en av de 16 adressene med de fire minst signifikante bitene.",
+    markeringer: [
+      { form: "boks", x: 1140, y: 170, w: 475, h: 283, farge: F.blaa },
+      { form: "pil", punkter: [[245, 230], [1140, 230]] as Punkt[], farge: F.blaa },
+      { form: "pil", punkter: [[245, 285], [1140, 285]] as Punkt[], farge: F.blaa },
+      { form: "pil", punkter: [[245, 340], [1140, 340]] as Punkt[], farge: F.blaa },
+      { form: "pil", punkter: [[245, 395], [1140, 395]] as Punkt[], farge: F.blaa },
+    ],
+  },
+  {
+    tittel: "Adressebit 4–7 går til SRAM 2",
+    forklaring: "SRAM 2 er koblet til adressebit 4 til 7. Når Les = 10, velges adressen med de fire mest signifikante bitene.",
+    markeringer: [
+      { form: "boks", x: 1140, y: 505, w: 475, h: 283, farge: F.gronn },
+      { form: "pil", punkter: [[245, 563], [1140, 563]] as Punkt[], farge: F.gronn },
+      { form: "pil", punkter: [[245, 618], [1140, 618]] as Punkt[], farge: F.gronn },
+      { form: "pil", punkter: [[245, 673], [1140, 673]] as Punkt[], farge: F.gronn },
+      { form: "pil", punkter: [[245, 728], [1140, 728]] as Punkt[], farge: F.gronn },
+    ],
+  },
+  {
+    tittel: "Lysdioden: ¬(a3 ∧ a7)",
+    forklaring: "Bit 3 og bit 7 går inn i AND-porten. Inverteren snur resultatet, så LED-en lyser når minst én av dem er 0.",
+    markeringer: [
+      { form: "boks", x: 535, y: 905, w: 190, h: 155, farge: F.rod },
+      { form: "boks", x: 860, y: 905, w: 130, h: 150, farge: F.rod },
+      { form: "boks", x: 1140, y: 838, w: 475, h: 285, farge: F.rod },
+      { form: "pil", punkter: [[410, 395], [410, 1023], [535, 1023]] as Punkt[], farge: F.rod },
+      { form: "pil", punkter: [[448, 728], [448, 937], [535, 937]] as Punkt[], farge: F.rod },
+    ],
+  },
+];
+
 export function K24Oppgave2() {
   return (
     <OppgaveGruppe sett="K24" nummer={2} tittel="Digitalteknikk">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k24/k24-2-digitalt.png"
         alt="CPU med adressebitene 0 til 7, registeret Les med bit 0 og 1, SRAM 1, SRAM 2, en AND-port og en inverter som driver en LED"
         tekst={<>Systemet fra oppgavesettet. Adresseregisteret har bit 0 (LSB) til 7 (MSB), og «Les» styrer hvilken SRAM-enhet som svarer.</>}
+        bredde={1641}
+        hoyde={1141}
+        trinn={DIGITAL_TRINN}
       />
       <div className="eks-tabell-wrap">
         <table className="eks-tabell-liten">
