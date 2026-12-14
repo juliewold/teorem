@@ -14,7 +14,7 @@ import {
 import { FigurSamlebandsprosessor } from "./lec8-prosessor";
 import {
   BEQ_PROGRAM, BEQ_START, DATA_PROGRAM, DATA_START, LOAD_USE_PROGRAM, LOAD_USE_START,
-  VIDERE_PROGRAM, VIDERE_START, kjør, simuler,
+  VIDERE_PROGRAM, VIDERE_START, kjør, simuler, tilstandsoverganger,
 } from "./lec8-logikk";
 import { Eksempel } from "./lec8-gjennomgang";
 import { gruppeFraSim, idealRader, idealSykler } from "./lec8-klokke";
@@ -143,13 +143,13 @@ export function TemaDatafarer() {
             sim: videreSim,
             visning: { videresending: true, feil: true },
             forklaringer: [
-              "add hentes.",
-              "add leser x1 og x2 i ID. sub hentes.",
-              "add regner ut 5 + 10 = 15 i EX. sub leser x3 i ID, men add har ikke skrevet den. mul hentes.",
-              "sub trenger x3 i EX. Verdien 15 ligger i EX/MEM, og ForwardA velger den (oransje). mul leser x2 i ID.",
-              "add skriver x3 = 15 i WB. mul trenger x3 i EX, og ForwardB henter 15 fra MEM/WB. 10 · 15 = 150.",
-              "sub skriver x4 = 5 i WB.",
-              "mul skriver x5 = 150 i WB. Ingen stans.",
+              "I1 (add) hentes.",
+              "I1 leser x1 og x2 i ID. I2 (sub) hentes.",
+              "I1 regner ut 5 + 10 = 15 i EX. I2 leser x3 i ID, men I1 har ikke skrevet x3 ennå. I3 (mul) hentes.",
+              "I2 trenger x3 i EX. Verdien 15 ligger i EX/MEM, og ForwardA velger den. I3 leser x2 i ID.",
+              "I1 skriver x3 = 15 i WB. I3 trenger x3 i EX, og ForwardB henter 15 fra MEM/WB. 10 · 15 = 150.",
+              "I2 skriver x4 = 5 i WB.",
+              "I3 skriver x5 = 150 i WB. Ingen stans.",
             ],
           }}
         />
@@ -178,13 +178,13 @@ export function TemaDatafarer() {
             sim: luSim,
             visning: { videresending: true, feil: true },
             forklaringer: [
-              "lw hentes.",
-              "lw leser adressen x1 i ID. add hentes.",
-              "lw regner ut adressen 1024 i EX. Faredeteksjonsenheten ser at add i ID leser x3 fra lw.",
-              "add stanser ett steg i ID, og PC og IF/ID holder verdien sin. lw leser 10 fra minnet i MEM.",
-              "lw skriver x3 = 10 i WB. add i EX får 10 fra MEM/WB (ForwardA), og regner 10 + 5 = 15.",
-              "add er i MEM med 15.",
-              "add skriver x4 = 15 i WB.",
+              "I1 (lw) hentes.",
+              "I1 leser x1 i ID. I2 (add) hentes.",
+              "I1 regner ut adressen 1024 i EX. Faredeteksjonsenheten ser at I2 leser x3, som I1 henter fra minnet.",
+              "I2 stanser ett steg i ID, og PC og IF/ID holder verdien sin. I1 leser 10 fra minnet i MEM.",
+              "I1 skriver x3 = 10 i WB. I2 får 10 fra MEM/WB (ForwardA) i EX, og regner 10 + 5 = 15.",
+              "I2 er i MEM med 15.",
+              "I2 skriver x4 = 15 i WB.",
             ],
           }}
         />
@@ -266,6 +266,31 @@ export function TemaKontrollfarer() {
       <Seksjon tittel="Avgjør hoppet tidligere">
         <p>Hvis hoppet avgjøres i ID, tømmes bare én instruksjon. Da må måladressen og likheten regnes ut i ID.</p>
         <EksamenK26Optimalisering />
+      </Seksjon>
+
+      <Seksjon tittel="Mer avansert prediksjon">
+        <p>Hopp er ikke tilfeldige. Dynamisk prediksjon bruker maskinvare som husker hva hoppet gjorde sist. 2-bit prediksjon endrer gjetning først etter to feil på rad.</p>
+        <table className="t4160-tabell">
+          <thead>
+            <tr><th>Tilstand</th><th>Hopp tas</th><th>Hopp tas ikke</th></tr>
+          </thead>
+          <tbody>
+            {[0, 1, 2, 3].map(t => {
+              const til = tilstandsoverganger("2-bit");
+              const tatt = til.find(o => o.fra === t && o.tatt)?.til;
+              const ikke = til.find(o => o.fra === t && !o.tatt)?.til;
+              const forutsier = t >= 2 ? "forutsier tatt" : "forutsier ikke tatt";
+              return (
+                <tr key={t}>
+                  <td>{t} ({forutsier})</td>
+                  <td>→ {tatt}</td>
+                  <td>→ {ikke}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p><strong>BTB (branch target buffer)</strong> husker hvor et hopp gikk sist, så prediktoren kan hente målet med én gang. <strong>Lokal historikk</strong> bruker hva dette hoppet gjorde de siste n gangene. <strong>Global historikk</strong> bruker hva de siste m instruksjonene gjorde.</p>
       </Seksjon>
 
       <Seksjon tittel="Eksamen: løkker og lenket liste">
