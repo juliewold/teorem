@@ -101,7 +101,7 @@ export function EksamenK25Verdier() {
           <LosningSteglinje tittel="x3 er 20" hvorfor="I4 leser x1 og x1 og skriver x3 = 20. Det er den siste skrivingen til x3, og den vinner til slutt.">
             <p>x3 = x1 + x1 = 10 + 10 = {sluttX3}.</p>
           </LosningSteglinje>
-          <LosningSteglinje tittel="x5 er 11, og ikke 31" hvorfor="I5 leser x3 i ID før I4 har skrevet x3 i WB. Den får derfor den gamle verdien 0.">
+          <LosningSteglinje tittel="x5 er 11, og ikke 31" hvorfor="I5 leser x3 i ID før I4 har skrevet x3 i WB. I3 har heller ikke skrevet x3 ennå, så den gamle verdien er 0.">
             <p>I5 får x2 = 11 og x3 = 0, så x5 = 11 + 0 = {sluttX5}. Riktig verdi med videresending ville vært 11 + 20 = 31.</p>
           </LosningSteglinje>
         </LosningSteg>
@@ -214,12 +214,12 @@ export function EksamenK26Optimalisering() {
         </>
       }
       merk={<p>Oppgaven ber om én optimalisering. Her vises tre alternativer for å se hvordan tallene henger sammen.</p>}
-      gitt={["kjøretid på 35 sykler fra 5.3", "fire tatte hopp per tre iterasjoner i løkka", "videresending og stans for load-use"]}
+      gitt={["kjøretid på 35 sykler fra 5.3", "bne tar hoppet i tre av fire iterasjoner", "videresending og stans for load-use"]}
       kunne={["hvordan én endring i programmet flytter instruksjonene", "hvordan en mindre hoppstraff gir færre tapte sykler", "forskjellen på redusert kjøretid og ytelsesforbedring"]}
       finne={<p>Ny kjøretid og ytelsesforbedring i prosent for minst ett forslag.</p>}
       losning={
         <LosningSteg>
-          <LosningSteglinje tittel="Alternativ 1: bytt add-linjene L4 og L5" hvorfor="L5 skriver x5, og L4 og L5 leser ikke hverandres resultat. Når L5 står først, unngår vi at L4 venter på lw-verdien i x7, og vi sparer én sykel i hver iterasjon.">
+          <LosningSteglinje tittel="Alternativ 1: bytt add-linjene L4 og L5" hvorfor="L4 og L5 leser ikke hverandres resultat, så de kan bytte plass. Når L5 kommer mellom lw x7 og add x8, får lw-verdien tid til å bli klar, og L4 slipper stansen. Det sparer én sykel i hver iterasjon.">
             <p>Ny kjøretid: {base} − 4 = {bytte} sykler. Ytelsesforbedring: ({base}/{bytte}) − 1 = {prosent(base, bytte)} %.</p>
           </LosningSteglinje>
           <LosningSteglinje tittel="Alternativ 2: komparator i ID" hvorfor="Når hopp beslutes i ID i stedet for EX, tømmes bare én instruksjon per tatt hopp, i stedet for to. Løkka hopper tre ganger, så vi sparer tre sykler.">
@@ -307,16 +307,19 @@ export function EksamenD24Avhengigheter() {
       tittel="Avhengigheter i en løkke"
       oppgave={
         <>
-          <p>Programmet under har en løkke som starter på linje 8. Oppgi dataavhengighetene ved hjelp av linjenumrene. Gi deretter ett eksempel på en datafare som gir feil svar, og en datafare som videresendingsenheten kan håndtere.</p>
+          <p>Programmet under har en løkke som starter på linje 8.</p>
           <ol className="t4160-f8-program">
             {D24_PROGRAM.map(p => <li key={p.adresse}><code>{p.adresse}</code> {p.tekst}</li>)}
           </ol>
+          <p><strong>4.1</strong> Hvilke dataavhengigheter er det? Oppgi dem med linjenumrene.</p>
+          <p><strong>4.2</strong> Programmet kjøres på arkitekturen med videresending, men gir feil svar. Gi ett eksempel på en datafare som bidrar til feilen.</p>
+          <p><strong>4.3</strong> Finn én datafare som videresendingsenheten kan håndtere, og én som den ikke kan håndtere alene, og forklar hvordan hver av dem løses.</p>
         </>
       }
-      merk={<p>Dataavhengighet er en egenskap ved programmet. Fare er en avhengighet som gir feil resultat på en bestemt arkitektur. Oppgaven spør etter det første.</p>}
+      merk={<p>Dataavhengighet er en egenskap ved programmet. Fare er en avhengighet som gir feil resultat på en bestemt arkitektur.</p>}
       gitt={["programmet over", "løkka starter på linje 8", "fem-stegs samlebånd med videresending og stans for load-use"]}
       kunne={["å lese av avhengigheter mellom linjer", "å skille avhengighet, fare og løkkeavhengighet", "når lw gir verdien, og når videresending er nok"]}
-      finne={<p>Avhengighetene, en datafare som gir feil, og en datafare som videresending håndterer.</p>}
+      finne={<p>Avhengighetene (4.1), en datafare som gir feil svar (4.2), og én datafare hver for videresendingsenheten og faredeteksjonsenheten (4.3).</p>}
       losning={
         <LosningSteg>
           <LosningSteglinje tittel="Avhengigheter uten løkka" hvorfor="Hver les-operand får verdien fra den nyeste skrivingen i programrekkefølge.">
@@ -329,12 +332,15 @@ export function EksamenD24Avhengigheter() {
             <p>lw på linje 8 er i EX når lui på linje 4 er i WB. lw bruker da en gammel x3, og adressen blir feil.</p>
           </LosningSteglinje>
           <LosningSteglinje tittel="Datafare som videresendingen håndterer" hvorfor="ble på linje 12 leser x1 fra linje 11, som er rett før. Verdien er klar i EX/MEM når ble er i EX.">
-            <p>x1 fra linje 11 til linje 12 videresendes fra EX/MEM. Load-use-faren mellom linje 8 og 9 kan ikke videresendes alene, og krever én stanssyklus.</p>
+            <p>x1 fra linje 11 til linje 12 videresendes fra EX/MEM. Videresendingsenheten setter opp den øverste ALU-multiplekseren til å ta verdien fra EX/MEM.</p>
             <RegisterOversikt spor={kjør(D24_PROGRAM, {})} sim={D24_VID} />
+          </LosningSteglinje>
+          <LosningSteglinje tittel="Datafare som faredeteksjonsenheten håndterer" hvorfor="lw på linje 8 gir verdien først i slutten av MEM. Add på linje 9 trenger x7 i EX, altså før verdien er klar, og videresending kan ikke sende den tilbake i tid.">
+            <p>Faredeteksjonsenheten stanser ved lw og en avhengig instruksjon: PC og IF/ID holdes i én sykel, og kontrollsignalene settes til 0, slik at det settes inn en boble. Deretter videresendes verdien fra MEM/WB.</p>
           </LosningSteglinje>
         </LosningSteg>
       }
-      svar={<p>Viktige avhengigheter er x1 fra 11 til 12 og x4 fra 5 til 9. Datafare som gir feil svar er lui på linje 4 mot lw på linje 8. Videresendingsenheten håndterer 11 til 12, mens 8 til 9 krever en stanssyklus.</p>}
+      svar={<p>Avhengighetene er blant annet x1 fra 11 til 12 og x4 fra 5 til 9. Datafare som gir feil svar er lui på linje 4 mot lw på linje 8. Videresendingsenheten håndterer 11 til 12. Load-use-faren mellom 8 og 9 krever en stanssyklus, som faredeteksjonsenheten setter inn.</p>}
     />
   );
 }
@@ -425,9 +431,9 @@ export function EksamenK24Verdier() {
 export function EksamenK22Tilpasset() {
   return (
     <Eksamen
-      kilde="K22 10 · Samleband 2 (tilpasset til RISC-V)"
+      kilde="August 2022 · oppgave 10 (tilpasset til RISC-V)"
       tittel="Løkke med stans og flush"
-      merke="Tilpasset øvingsoppgave, ikke original eksamensoppgave"
+      merke="Tilpasset fra eksamensoppgaven: ARM Thumb-2 er oversatt til RISC-V"
       oppgave={
         <>
           <p>Programmet under kjøres på et fem-stegs samlebånd uten videresending. Registerlesingen skjer i EX. Samlebåndet kan oppdage avhengigheter og stanse, og sette inn bobler. Adresse 41 i minnet inneholder 99, og x6 starter som 1. Vis hvordan programmet kjøres, med stanser og flush der det trengs.</p>
@@ -506,7 +512,7 @@ export function EksamenK26Liste() {
       finne={<p>Verdien i x8, og en forklaring av hvordan nodene er lest.</p>}
       losning={
         <LosningSteg>
-          <LosningSteglinje tittel="Les nodene" hvorfor="Hver node har offset på adressen den peker på, og dataelementet 4 bytes høyere. Offset 0 betyr at listen er slutt.">
+          <LosningSteglinje tittel="Les nodene" hvorfor="Offsetet ligger på nodens egen adresse, og gir avstanden til neste node. Dataelementet ligger 4 bytes høyere. Offset 0 betyr at listen er slutt.">
             <table className="t4160-tabell t4160-f8-tabell">
               <thead><tr><th>Node</th><th>Adresse</th><th>Offset til neste</th><th>Dataelement</th></tr></thead>
               <tbody>
