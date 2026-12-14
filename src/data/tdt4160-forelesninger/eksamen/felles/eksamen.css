@@ -127,3 +127,12 @@
 .fl-root .eks-trinn-knapper { display: flex; gap: 8px; margin-top: 10px; }
 .fl-root .eks-knapp { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
 .fl-root .eks-knapp:disabled { opacity: 0.4; cursor: default; }
+
+/* Bitdeling og minneoppslag */
+.fl-root .eks-bits { margin: 8px 0; min-width: 0; }
+.fl-root .eks-bits-rad { display: flex; gap: 4px; min-width: 0; }
+.fl-root .eks-bits-felt { min-width: 0; padding: 6px 8px; border-radius: 6px; color: #fff; display: flex; flex-direction: column; gap: 2px; flex-basis: 0; overflow: hidden; }
+.fl-root .eks-bits-navn { font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
+.fl-root .eks-bits-pos { font-size: 12px; opacity: 0.9; }
+.fl-root .eks-bits-skala { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.fl-root .eks-minneoppslag code { overflow-wrap: anywhere; word-break: break-all; }

@@ -1,8 +1,29 @@
-import { BitFelt, OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { AnnotertFigur, BitFelt, SeEtter, Verdi, type FigurTrinn } from "../felles/figurer";
+import { HurtigbufferOppslag } from "../felles/minneoppslag";
+import { FIGURFARGE as F } from "../felles/figurfarger";
 import { K26Kort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 import { amat, hurtigbufferKapasitet } from "./k26-logikk";
 
 // Oppgave 6: hurtigbuffer og minne. Tallene er regnet ut fra funksjonene i eks-logikk.
+// Bitfeltene i adresseformatfiguren (1594 × 148). Kolonnene er tag (31–14), indeks (13–5) og offset (4–0).
+const ADRESSEFORMAT_TRINN: FigurTrinn[] = [
+  {
+    tittel: "Offset: 5 bit gir 32 byte per blokk",
+    forklaring: "De 5 minst signifikante bitene, bit 4 til 0, velger byte inni blokka. 2⁵ = 32 byte per blokk.",
+    markeringer: [{ form: "boks", x: 1333, y: 28, w: 240, h: 94, farge: F.gronn }],
+  },
+  {
+    tittel: "Indeks: 9 bit gir 512 sett",
+    forklaring: "Bit 13 til 5 velger sett. 2⁹ = 512 sett. Hvert sett har 2 blokker, fordi buffer er 2-veis.",
+    markeringer: [{ form: "boks", x: 893, y: 28, w: 431, h: 94, farge: F.blaa }],
+  },
+  {
+    tittel: "Tag: 18 bit avgjør treff",
+    forklaring: "Bit 31 til 14 lagres som tag. Tagen sammenlignes med adressen for å avgjøre om riktig blokk ligger i buffer.",
+    markeringer: [{ form: "boks", x: 24, y: 28, w: 861, h: 94, farge: F.lilla }],
+  },
+];
+
 const MEDTID = amat({ l1Latens: 2, l1Treff: 0.9, l2Latens: 15, l2Treff: 0.5, minneLatens: 50 });
 const KAPASITET = hurtigbufferKapasitet({ offsetBit: 5, indeksBit: 9, veier: 2 });
 
@@ -83,10 +104,13 @@ export function K26Oppgave6() {
         poeng={2}
         oppgave={
           <>
-            <OriginalFigur
+            <AnnotertFigur
               fil="eksamen-k26/k26-6-adresseformat.png"
               alt="Adresseformat på 32 bit: tag er bit 31 til 14, indeks er bit 13 til 5, og offset er bit 4 til 0"
               tekst={<>Adresseformatet fra oppgavesettet. Tallene er bitposisjoner.</>}
+              bredde={1594}
+              hoyde={148}
+              trinn={ADRESSEFORMAT_TRINN}
             />
             <p>Ett to-veis settassosiativt hurtigbuffer har adresseformatet over. Hvor stort er hurtigbufferet?</p>
             <p><strong>Svar:</strong> ______ KiB.</p>
@@ -123,6 +147,9 @@ export function K26Oppgave6() {
         kildenote={<>Følger løsningsforslaget. Vi har laget en figur for bitfeltene og lagt til hva hvert felt sier om hurtigbufferet.</>}
         steg={
           <Losning>
+            <Steg tittel="Et oppslag, steg for steg" hvorfor="Vi gjennomgår hva som skjer med én adresse i dette hurtigbufferet. Adressen og de lagrede tagene er eksempeltall, og de er våre egne.">
+              <HurtigbufferOppslag adresse={0x0001a6c8} offsetBits={5} indeksBits={9} lagredeTagger={[11, 6]} />
+            </Steg>
             <Steg tittel="Les adressefeltene" hvorfor="Adressen deles i tre felt. Offset velger byte i blokken, indeks velger sett, og tag avgjør om riktig blokk ligger i hurtigbufferet.">
               <BitFelt tittel="Adresseformat, 32 bit" felter={[
                 { navn: "tag", fra: 31, til: 14, rolle: "tilstand", verdi: "18 bit", merke: "avgjør treff" },

@@ -1,4 +1,5 @@
 import { BitFelt, Verdi } from "../felles/figurer";
+import { AdresseOversettelse, Bitdeling } from "../felles/minneoppslag";
 import { EksamenKort, Losning, OppgaveGruppe, Steg } from "../felles/kort";
 
 // H25 oppgave 7: hurtigbuffer og virtuelt minne (19p). Løsningene følger løsningsforslaget (sensorveiledningen, versjon 4).
@@ -36,6 +37,13 @@ export function H25Oppgave7() {
         kildenote={<>Følger løsningsforslaget.</>}
         steg={
           <Losning>
+            <Steg tittel="Hele adressen" hvorfor="Vi deler de 32 bitene i tre felt. Hvert felt regnes ut for seg, og de må dekke alle bitene uten overlapp.">
+              <Bitdeling bits={32} felter={[
+                { navn: "tag", fra: 17, til: 31, farge: "#9c36b5" },
+                { navn: "indeks", fra: 7, til: 16, farge: "#1c7ed6" },
+                { navn: "offset", fra: 0, til: 6, farge: "#2f9e44" },
+              ]} />
+            </Steg>
             <Steg tittel="Offset" hvorfor="En blokk på 128 byte krever 7 bit for å velge byte inne i blokken.">
               <p>128 = 2<sup>7</sup>, så offset er bit 0 til 6.</p>
             </Steg>
@@ -102,6 +110,9 @@ export function H25Oppgave7() {
         kildenote={<>Følger løsningsforslaget.</>}
         steg={
           <Losning>
+            <Steg tittel="Eksempel: adresseoversettelse" hvorfor="Figuren viser et eksempel med 4 KiB sider. Eksempelet er vårt eget, og det er ikke tall fra eksamensoppgaven.">
+              <AdresseOversettelse vaddr={0x00402a7c} sideBits={12} tlb={{ 0x00100: 0x2a }} sidetabell={{ 0x00402: 0x1f3 }} />
+            </Steg>
             <Steg tittel="Hva TLB gjør" hvorfor="TLB er et lite hurtigbuffer for oversettelser fra virtuelle til fysiske adresser.">
               <p>Den ligger nær prosessoren, og vi slipper å lese sidetabellen i minnet hver gang.</p>
             </Steg>
