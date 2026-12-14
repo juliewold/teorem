@@ -304,7 +304,7 @@ export function SimDram() {
   const hoyde = (ladning / 100) * 124;
   return (
     <div className="t4160-f10-sim">
-      <p className="t4160-f10-forklaring">Prøv selv: skriv 1, la tiden gå, og se når verdien blir tolket feil. Refresh gjenoppretter den.</p>
+      <p className="t4160-f10-forklaring">Prøv selv: skriv 1, la tiden gå, og se når verdien blir tolket feil. Refresh holder en gyldig verdi oppe, men kan ikke hente tilbake en verdi som allerede er tolket feil.</p>
       <div className="t4160-f10-sim-rad">
         <div className="t4160-sim-knapper t4160-f10-sim-kontroll" role="group" aria-label="Styr DRAM-cellen">
           <button type="button" className="t4160-knapp" onClick={() => skriv(1)}>Skriv 1</button>
