@@ -1,14 +1,43 @@
-import { Kontrollsignaler, OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { AnnotertFigur, Kontrollsignaler, SeEtter, Verdi } from "../felles/figurer";
+import { flersyklusTrinn, type FlersyklusKoordinater } from "../felles/flersykel";
 import { EksamenKort, Losning, OppgaveGruppe, Steg, Svarliste } from "../felles/kort";
 
 // H24 oppgave 3: flersykelprosessor (13p). Figuren er fra oppgavesettet (side 13).
 // Løsningene følger løsningsforslaget (sensorveiledningen, versjon 3).
 
+// Koordinatene for H24-figuren (1514 × 931). Stegene er felles, og ligger i felles/flersykel.ts.
+const H24_FLERSYKEL: FlersyklusKoordinater = {
+  bredde: 1514, hoyde: 931,
+  pc: { x: 38, y: 147, w: 55, h: 142 }, iord: { x: 127, y: 195, w: 46, h: 130 },
+  minne: { x: 202, y: 233, w: 157, h: 247 }, ir: { x: 395, y: 205, w: 146, h: 296 },
+  reg: { x: 751, y: 205, w: 208, h: 315 }, a: { x: 988, y: 255, w: 38, h: 58 },
+  b: { x: 988, y: 396, w: 38, h: 56 }, immgen: { x: 750, y: 551, w: 105, h: 205 },
+  alumuxA: { x: 1097, y: 208, w: 45, h: 130 }, alumuxB: { x: 1083, y: 396, w: 60, h: 124 },
+  alu: { x: 1178, y: 247, w: 134, h: 216 }, aluctrl: { x: 1153, y: 600, w: 110, h: 157 },
+  aluout: { x: 1378, y: 337, w: 105, h: 72 }, mdr: { x: 402, y: 609, w: 116, h: 102 },
+  mtr: { x: 660, y: 470, w: 46, h: 135 },
+  pcTilIorD: [[102, 215], [127, 215]], iordUt: [[173, 258], [202, 258]],
+  minneTilIr: [[358, 355], [395, 355]], minneTilMdr: [[370, 355], [370, 658], [402, 658]],
+  rs1: [[540, 245], [751, 245]], rs2: [[540, 322], [751, 322]], imm: [[555, 653], [750, 653]],
+  rd1: [[958, 285], [988, 285]], rd2: [[958, 425], [988, 425]],
+  aTilMuxA: [[1026, 285], [1097, 320]], bTilMuxB: [[1026, 425], [1083, 425]],
+  muxAUt: [[1142, 290], [1178, 290]], muxBUt: [[1143, 430], [1178, 430]],
+  aluResultatTilAluOut: [[1313, 373], [1378, 373]],
+  aluResultatTilPc: [[1313, 373], [1355, 373], [1355, 115], [13, 115], [13, 215], [38, 215]],
+  aluOutTilIorD: [[1495, 373], [1495, 852], [93, 852], [93, 305], [128, 305]],
+  mdrTilMtr: [[518, 635], [636, 635], [636, 500], [662, 500]],
+  mtrTilRegistre: [[706, 500], [751, 480]],
+  aluOutTilMtr: [[1495, 373], [1495, 852], [625, 852], [625, 583], [660, 583]],
+};
+
 export function H24Oppgave3() {
   return (
     <OppgaveGruppe sett="H24" nummer={3} tittel="Flersykelprosessor">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-h24/h24-3-flersykel.png"
+        bredde={H24_FLERSYKEL.bredde}
+        hoyde={H24_FLERSYKEL.hoyde}
+        trinn={flersyklusTrinn(H24_FLERSYKEL)}
         alt="Flersykelprosessor med PC, minne med IorD, MemRead, MemWrite og IRWrite, instruksjonsregister, registerfil med RegWrite, registrene A og B, ALU med ALUSrcA og ALUSrcB, ALUOut og ALU control med ALUOp"
         tekst={<>Flersykelprosessoren fra oppgavesettet. Kontrollsignalene står på de blå linjene.</>}
       />

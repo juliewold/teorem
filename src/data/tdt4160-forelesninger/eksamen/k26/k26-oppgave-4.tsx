@@ -1,4 +1,5 @@
-import { OriginalFigur, SeEtter, Verdi } from "../felles/figurer";
+import { AnnotertFigur, SeEtter, Verdi } from "../felles/figurer";
+import { flersyklusTrinn, type FlersyklusKoordinater } from "../felles/flersykel";
 import { K26Kort, Losning, OppgaveGruppe, Steg } from "../felles/kort";
 
 // Oppgave 4: flersykelprosessoren. Kolonnene og radene følger oppgavens tabell. Svarene er de samme som i løsningsforslaget.
@@ -30,11 +31,39 @@ function Kontrolltabell({ medSvar }: { medSvar: boolean }) {
   );
 }
 
+// Koordinatene for K26-figuren (1354 × 828). Stegene er felles, og ligger i felles/flersykel.ts.
+const K26_FLERSYKEL: FlersyklusKoordinater = {
+  bredde: 1354, hoyde: 828,
+  pc: { x: 64, y: 137, w: 46, h: 122 }, iord: { x: 140, y: 220, w: 40, h: 70 },
+  minne: { x: 205, y: 213, w: 135, h: 212 }, ir: { x: 371, y: 187, w: 126, h: 256 },
+  reg: { x: 678, y: 187, w: 180, h: 273 }, a: { x: 883, y: 248, w: 32, h: 34 },
+  b: { x: 883, y: 372, w: 32, h: 30 }, immgen: { x: 676, y: 540, w: 95, h: 125 },
+  alumuxA: { x: 975, y: 215, w: 40, h: 75 }, alumuxB: { x: 965, y: 354, w: 48, h: 104 },
+  alu: { x: 1045, y: 220, w: 120, h: 190 }, aluctrl: { x: 1025, y: 548, w: 95, h: 120 },
+  aluout: { x: 1218, y: 300, w: 90, h: 62 }, mdr: { x: 377, y: 540, w: 101, h: 85 },
+  mtr: { x: 600, y: 417, w: 40, h: 113 },
+  pcTilIorD: [[118, 198], [140, 198]], iordUt: [[180, 255], [205, 255]],
+  minneTilIr: [[340, 318], [371, 318]], minneTilMdr: [[345, 318], [345, 578], [377, 578]],
+  rs1: [[497, 222], [678, 222]], rs2: [[497, 292], [678, 292]], imm: [[510, 577], [676, 577]],
+  rd1: [[858, 262], [883, 262]], rd2: [[858, 382], [883, 388]],
+  aTilMuxA: [[917, 265], [975, 280]], bTilMuxB: [[915, 388], [965, 388]],
+  muxAUt: [[1015, 250], [1045, 250]], muxBUt: [[1013, 400], [1045, 400]],
+  aluResultatTilAluOut: [[1165, 330], [1218, 330]],
+  aluResultatTilPc: [[1195, 305], [1200, 108], [40, 108], [40, 195], [64, 195]],
+  aluOutTilIorD: [[1322, 330], [1322, 745], [110, 745], [110, 276], [140, 276]],
+  mdrTilMtr: [[478, 560], [580, 560], [580, 528], [600, 528]],
+  mtrTilRegistre: [[640, 430], [678, 432]],
+  aluOutTilMtr: [[1322, 330], [1322, 745], [570, 745], [570, 437], [600, 437]],
+};
+
 export function K26Oppgave4() {
   return (
     <OppgaveGruppe sett="K26" nummer={4} tittel="Flersykelprosessor">
-      <OriginalFigur
+      <AnnotertFigur
         fil="eksamen-k26/k26-4-flersykel.png"
+        bredde={K26_FLERSYKEL.bredde}
+        hoyde={K26_FLERSYKEL.hoyde}
+        trinn={flersyklusTrinn(K26_FLERSYKEL)}
         alt="Flersykelprosessor med PC, minne, instruksjonsregister, registerfil, ALU og ALUOut, og kontrollsignalene merket i blått"
         tekst={<>Flersykelprosessoren fra oppgavesettet. Kontrollsignalene står merket i blått på figuren.</>}
       />
