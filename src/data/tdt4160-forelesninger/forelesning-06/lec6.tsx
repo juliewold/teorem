@@ -5,7 +5,7 @@ import { FeltBits, FeltBits8, FigurTallinje } from "./lec6-visuelt";
 import { KritiskStiFigur } from "./lec6-kritisk";
 import { FlersyklusDatasti, FlersyklusLab } from "./lec6-datasti";
 import { SimIeee, SimKonvertering, SimRegning, SimToy, SimYtelse } from "./lec6-sim";
-import { EKSAMENSSIGNAL, FORLOP, LAREBOKSIGNAL, LATENS_PS, SINGLE, SYKEL_BEGRUNNELSE, TILSTANDER, TILSTANDSNAVN, tilFlyttall, toyFraBits } from "./lec6-logikk";
+import { EKSAMENSSIGNAL, FORLOP, LAREBOKSIGNAL, LATENS_PS, SINGLE, SPOR, SYKEL_BEGRUNNELSE, TILSTANDER, TILSTANDSNAVN, tilFlyttall, toyFraBits, type SporSteg } from "./lec6-logikk";
 
 // Forelesning 6: flyttall og flersykelprosessoren. Eksamen styrer innholdet, og figurene og simuleringene
 // forklarer hvert steg. Rollefargene er de samme som i forelesning 3, 4 og 5.
@@ -34,34 +34,47 @@ export function Tema61() {
         <span className="t4160-kt t4160-kt-maa">Må kunne selv: gjøre om et desimaltall til flyttall og tilbake</span>
       </Mal>
 
-      <h3>1. Fra desimaltall til bit, steg for steg</h3>
-      <p>Bit etter komma har verdiene 2<sup>−1</sup>, 2<sup>−2</sup>, 2<sup>−3</sup> og så videre. Vi gjør om 18,5 i tre steg.</p>
+      <h3>1. Desimaltall til binær, og normalisering</h3>
+      <p>Plassene til venstre for komma er 1, 2, 4, 8 og så videre. Plassene til høyre er ½, ¼ og så videre. Vi skriver 18,5 med én bit per plass.</p>
+      <table className="t4160-tabell">
+        <thead><tr><th>Plass</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th><th>,</th><th>½</th></tr></thead>
+        <tbody><tr><td>Bit</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>,</td><td>1</td></tr></tbody>
+      </table>
+      <p>18 = 16 + 2, og 0,5 = ½. Altså 10010,1.</p>
+      <p>Normaliser ved å flytte kommaet til det står én 1 foran. Hver gang kommaet flyttes én plass til venstre, deles tallet på 2, og eksponenten går opp med 1.</p>
+      <table className="t4160-tabell">
+        <thead><tr><th>Flytt</th><th>Tallet nå</th><th>Eksponent</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>10010,1</td><td>0</td></tr>
+          <tr><td>1</td><td>1001,01</td><td>1</td></tr>
+          <tr><td>2</td><td>100,101</td><td>2</td></tr>
+          <tr><td>3</td><td>10,0101</td><td>3</td></tr>
+          <tr><td>4</td><td><strong>1,00101</strong></td><td>4</td></tr>
+        </tbody>
+      </table>
+      <p>Nå står det én 1 foran kommaet, så tallet er normalisert: 1,00101 · 2<sup>4</sup>. Fraksjonen er 00101. Den ledende 1-en lagres ikke, fordi den alltid er der.</p>
+
+      <h4>Koding til 32 bit, steg for steg</h4>
       <ol className="t4160-kjede-vertikal">
-        <li><span className="t4160-steg-nr">1</span>Heltallsdelen: 18 = 16 + 2 = 2<sup>4</sup> + 2<sup>1</sup>, altså 1 0010.</li>
-        <li><span className="t4160-steg-nr">2</span>Brøkdelen: 0,5 = 2<sup>−1</sup>, altså 1 på første plass etter komma: 0,1.</li>
-        <li><span className="t4160-steg-nr">3</span>Sett sammen: 18,5 = 10010,1.</li>
-      </ol>
-      <p>Normaliser ved å flytte kommaet til det står én 1 foran. Hver flytt til venstre deler med 2, og da må eksponenten gå opp med 1:</p>
-      <p><code>10010,1 → 1001,01 → 100,101 → 10,0101 → 1,00101 · 2<sup>4</sup></code></p>
-      <p>Eksponenten er 4, og fraksjonen er 00101. Den ledende 1-en lagres ikke, fordi den alltid er der. Det gir ett ekstra bit med presisjon.</p>
-      <ol className="t4160-kjede-vertikal">
-        <li><span className="t4160-steg-nr">4</span><strong>Fortegn:</strong> 18,5 er positivt, så fortegnsbitet er 0.</li>
-        <li><span className="t4160-steg-nr">5</span><strong>Eksponent:</strong> 4 + bias 127 = 131 = 1000 0011.</li>
-        <li><span className="t4160-steg-nr">6</span><strong>Fraksjon:</strong> 00101 etterfulgt av nuller til 23 bit, altså 0010 1000 0000 0000 0000 000.</li>
-        <li><span className="t4160-steg-nr">7</span><strong>Heksadesimalt:</strong> 0 1000 0011 0010 1000 … = 0100 0001 1001 0100 0000 0000 0000 0000 = <code>0x41940000</code>.</li>
+        <li><span className="t4160-steg-nr">1</span><strong>Fortegn:</strong> 18,5 er positivt, så fortegnsbitet er 0.</li>
+        <li><span className="t4160-steg-nr">2</span><strong>Eksponent:</strong> 4 + bias 127 = 131 = 1000 0011.</li>
+        <li><span className="t4160-steg-nr">3</span><strong>Fraksjon:</strong> 00101 etterfulgt av nuller til 23 bit, altså 0010 1000 0000 0000 0000 000.</li>
+        <li><span className="t4160-steg-nr">4</span><strong>Heksadesimalt:</strong> 0 1000 0011 0010 1000 … = 0100 0001 1001 0100 0000 0000 0000 0000 = <code>0x41940000</code>.</li>
       </ol>
 
       <h3>2. Tre felt, én formel</h3>
-      <p>Et flyttall består av tre felt. Fortegnet er ett bit, eksponenten er det neste feltet, og fraksjonen er det siste.</p>
       <p><code>(−1)<sup>s</sup> · (1 + fraksjon) · 2<sup>eksponent − bias</sup></code></p>
       <Figur tekst="18,5 i single precision. Fortegn (oransje) er 0, eksponenten (gul) er 131 og fraksjonen (blå) er 0010 1000 …">
         <FeltBits x={atten} f={SINGLE} />
       </Figur>
-      <ul>
-        <li><strong>Fortegn (oransje):</strong> 0 er positivt og 1 er negativt.</li>
-        <li><strong>Eksponent (gul):</strong> lagres med bias. Med 8 bit og bias 127 gir 131 eksponenten 4, og eksponenten −1 lagres som 126.</li>
-        <li><strong>Fraksjon (blå):</strong> den ledende 1-en er skjult, så vi lagrer bare resten.</li>
-      </ul>
+      <table className="t4160-tabell">
+        <thead><tr><th>Felt</th><th>Antall bit</th><th>Verdi for 18,5</th><th>Betydning</th></tr></thead>
+        <tbody>
+          <tr><td>Fortegn (oransje)</td><td>1</td><td>0</td><td>0 er positivt, og 1 er negativt</td></tr>
+          <tr><td>Eksponent (gul)</td><td>8</td><td>1000 0011 = 131</td><td>Lagres med bias 127, så 131 − 127 = 4</td></tr>
+          <tr><td>Fraksjon (blå)</td><td>23</td><td>0010 1000 …</td><td>Brøkdelen etter den skjulte 1-eren, her 0,00101</td></tr>
+        </tbody>
+      </table>
       <p>Bias gjør at eksponenten kan være negativ uten eget fortegnsbit. Større eksponent gir alltid større tall, så flyttall med samme fortegn kan sorteres som heltall.</p>
 
       <h3>3. Et lite format først</h3>
@@ -130,12 +143,24 @@ export function Tema62() {
         <li><span className="t4160-steg-nr">6</span><strong>Sett sammen:</strong> (1 + 0,15625) · 2<sup>4</sup> = 1,15625 · 16 = 18,5.</li>
       </ol>
 
-      <h3>4. Eksamensoppgavene</h3>
+      <h3>4. Koding av −0,75, steg for steg</h3>
+      <p>Samme metode som for 18,5, men tallet er negativt.</p>
+      <ol className="t4160-kjede-vertikal">
+        <li><span className="t4160-steg-nr">1</span><strong>Binært:</strong> 0,75 = 0,5 + 0,25 = 0,11 (binært).</li>
+        <li><span className="t4160-steg-nr">2</span><strong>Normaliser:</strong> 0,11 = 1,1 · 2<sup>−1</sup>. Kommaet flyttes én plass til høyre, og eksponenten er −1.</li>
+        <li><span className="t4160-steg-nr">3</span><strong>Fortegn:</strong> tallet er negativt, så fortegnsbitet er 1.</li>
+        <li><span className="t4160-steg-nr">4</span><strong>Eksponent:</strong> −1 + bias 127 = 126 = 0111 1110.</li>
+        <li><span className="t4160-steg-nr">5</span><strong>Fraksjon:</strong> 1 etter den skjulte 1-eren, og resten nuller: 1000 0000 0000 0000 0000 000.</li>
+        <li><span className="t4160-steg-nr">6</span><strong>Sett sammen:</strong> 1 · 0111 1110 · 1000 0000 0000 0000 0000 000 = 1011 1111 0100 0000 0000 0000 0000 0000 = <code>0xBF400000</code>.</li>
+      </ol>
+      <p><strong>Sjekk:</strong> 0xBF400000 gir fortegn 1, eksponent 126 − 127 = −1, og (1 + 0,5) · 2<sup>−1</sup> = 0,75. Altså −0,75.</p>
+
+      <h3>5. Eksamensoppgavene</h3>
       <p>Her er tre eksamensoppgaver. Løs dem selv før du ser på forslagene.</p>
       <EksamenD25Flyttall />
       <EksamenK26Flyttall />
 
-      <h3>5. Prøv selv</h3>
+      <h3>6. Prøv selv</h3>
       <p>Bytt bit og se hvordan fortegn, eksponent og fraksjon endrer verdien. Spesialtilfellene er merket med bit-mønsteret sitt.</p>
       <SimIeee />
     </div>
