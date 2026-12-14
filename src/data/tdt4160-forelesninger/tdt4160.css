@@ -1039,3 +1039,14 @@
 @media (max-width: 600px) {
   .fl-root .t4160-m10-to-kol { grid-template-columns: minmax(0, 1fr); }
 }
+.fl-root .t4160-m10-steg { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; counter-reset: m10steg; }
+.fl-root .t4160-m10-steg li { counter-increment: m10steg; padding: 6px 10px 6px 40px; position: relative; border-left: 3px solid var(--line); background: var(--bg, transparent); border-radius: 6px; }
+.fl-root .t4160-m10-steg li::before { content: counter(m10steg); position: absolute; left: 10px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.fl-root .t4160-m10-liste { padding-left: 1.2em; margin: 8px 0; display: grid; gap: 4px; }
+.fl-root .t4160-m10-tre { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0; }
+.fl-root .t4160-m10-tre.t4160-m10-to { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fl-root .t4160-m10-kort-lite { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg, transparent); min-width: 0; }
+.fl-root .t4160-m10-kort-lite p { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .fl-root .t4160-m10-tre, .fl-root .t4160-m10-tre.t4160-m10-to { grid-template-columns: minmax(0, 1fr); }
+}
