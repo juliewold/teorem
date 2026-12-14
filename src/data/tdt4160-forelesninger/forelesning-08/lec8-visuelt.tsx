@@ -253,3 +253,105 @@ export function FigurAvbrudd() {
 export function RolleBrikke({ rolle, tekst }: { rolle: Parameters<typeof rolleStil>[0]; tekst: string }) {
   return <span className="t4160-chip" style={brikkeStil(rolle)}>{tekst}</span>;
 }
+
+// De tre typene farer, med én liten illustrasjon per type: datafare (for tidlig lesing), strukturfare (samme enhet)
+// og kontrollfare (usikkert hvilken instruksjon som kommer neste).
+export function FigurTreTyperFarer() {
+  const kilde = rolleStil(ROLLE_FOR.kilde);
+  const mål = rolleStil(ROLLE_FOR.mål);
+  const instr = rolleStil(ROLLE_FOR.instruksjon);
+  const minne = rolleStil(ROLLE_FOR.minne);
+  const tilst = rolleStil(ROLLE_FOR.tilstand);
+  const panel = { fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 1, opacity: 0.9 } as const;
+  return (
+    <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre typer farer: datafare, strukturfare og kontrollfare, hver med en liten illustrasjon." className="t4160-f8-svg">
+      <defs>
+        <marker id="f8-tf-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--muted)" }} />
+        </marker>
+      </defs>
+
+      {/* Datafare: produsenten skriver x1, konsumenten leser før verdien er klar */}
+      <rect x={0} y={0} width={220} height={220} rx={12} style={panel} />
+      <text x={110} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Datafare</text>
+      <rect x={14} y={62} width={70} height={52} rx={8} style={{ fill: mål.bg, stroke: mål.c, strokeWidth: 2 }} />
+      <text x={49} y={84} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: mål.tekst }}>skriver</text>
+      <text x={49} y={102} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: mål.tekst }}>x1</text>
+      <rect x={136} y={62} width={70} height={52} rx={8} style={{ fill: kilde.bg, stroke: kilde.c, strokeWidth: 2 }} />
+      <text x={171} y={84} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: kilde.tekst }}>leser</text>
+      <text x={171} y={102} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: kilde.tekst }}>x1</text>
+      <path d="M86 88 H134" fill="none" strokeWidth={2} strokeDasharray="6 4" style={{ stroke: "var(--muted)" }} markerEnd="url(#f8-tf-pil)" />
+      <text x={110} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 11, fill: "var(--muted)" }}>for tidlig</text>
+      <text x={110} y={156} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fill: "var(--fg)" }}>Leser før verdien er klar</text>
+
+      {/* Strukturfare: to instruksjoner trenger samme minne i samme sykel */}
+      <rect x={240} y={0} width={220} height={220} rx={12} style={panel} />
+      <text x={350} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Strukturfare</text>
+      <rect x={262} y={56} width={68} height={38} rx={8} style={{ fill: instr.bg, stroke: instr.c, strokeWidth: 2 }} />
+      <text x={296} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: instr.tekst }}>I1</text>
+      <rect x={370} y={56} width={68} height={38} rx={8} style={{ fill: instr.bg, stroke: instr.c, strokeWidth: 2 }} />
+      <text x={404} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: instr.tekst }}>I2</text>
+      <path d="M296 96 V124 M404 96 V124" fill="none" strokeWidth={2} style={{ stroke: "var(--muted)" }} markerEnd="url(#f8-tf-pil)" />
+      <rect x={270} y={126} width={160} height={36} rx={8} style={{ fill: minne.bg, stroke: minne.c, strokeWidth: 2 }} />
+      <text x={350} y={149} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: minne.tekst }}>Ett minne</text>
+      <text x={350} y={190} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fill: "var(--fg)" }}>To trenger samme enhet</text>
+
+      {/* Kontrollfare: hoppet er ikke avgjort, så det er uklart hvilken instruksjon som kommer neste */}
+      <rect x={480} y={0} width={220} height={220} rx={12} style={panel} />
+      <text x={590} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Kontrollfare</text>
+      <rect x={540} y={56} width={100} height={38} rx={8} style={{ fill: instr.bg, stroke: instr.c, strokeWidth: 2 }} />
+      <text x={590} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: instr.tekst }}>bne</text>
+      <path d="M566 96 L530 124 M614 96 L650 124" fill="none" strokeWidth={2} style={{ stroke: "var(--muted)" }} markerEnd="url(#f8-tf-pil)" />
+      <rect x={490} y={126} width={84} height={36} rx={8} style={{ fill: tilst.bg, stroke: tilst.c, strokeWidth: 2 }} />
+      <text x={532} y={149} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: tilst.tekst }}>hopp: H</text>
+      <rect x={606} y={126} width={84} height={36} rx={8} style={{ fill: tilst.bg, stroke: tilst.c, strokeWidth: 2 }} />
+      <text x={648} y={149} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: tilst.tekst }}>neste: B</text>
+      <text x={590} y={190} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fill: "var(--fg)" }}>Vi vet ikke hvilken vei</text>
+    </svg>
+  );
+}
+
+// De tre måtene å håndtere et hopp på. Hver rute er én sykel i samlebåndet. Grå, stiplede ruter er sykler som går tapt.
+export function FigurHoppstrategier() {
+  const instr = rolleStil(ROLLE_FOR.instruksjon);
+  const tilst = rolleStil(ROLLE_FOR.tilstand);
+  const panel = { fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 1, opacity: 0.9 } as const;
+  const tapt = { fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 1.4, strokeDasharray: "4 3" } as const;
+  const tekstTapt = { fontSize: 11, fill: "var(--muted)" } as const;
+
+  // Én rad med ruter for en strategi. Ruten er enten en instruksjon, en tapt sykel eller neste instruksjon.
+  const rad = (x0: number, y: number, ruter: Array<{ t: string; kind: "bne" | "tapt" | "neste" }>) =>
+    ruter.map((r, i) => {
+      const x = x0 + i * 50;
+      const stil = r.kind === "bne" ? { fill: instr.bg, stroke: instr.c, strokeWidth: 2 } : r.kind === "neste" ? { fill: tilst.bg, stroke: tilst.c, strokeWidth: 2 } : tapt;
+      const tekst = r.kind === "bne" ? { fontSize: 12, fontWeight: 800, fill: instr.tekst } : r.kind === "neste" ? { fontSize: 12, fontWeight: 800, fill: tilst.tekst } : tekstTapt;
+      return (
+        <g key={i}>
+          <rect x={x} y={y} width={44} height={36} rx={7} style={stil} />
+          <text x={x + 22} y={y + 23} textAnchor="middle" className="t4160-f8-svg-tekst" style={tekst}>{r.t}</text>
+        </g>
+      );
+    });
+
+  return (
+    <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre måter å håndtere hopp på: stans, predict-not-taken og avgjør i ID. Grå ruter er tapte sykler." className="t4160-f8-svg">
+      {/* Stans: samlebåndet venter, uansett om hoppet tas */}
+      <rect x={0} y={0} width={226} height={190} rx={12} style={panel} />
+      <text x={113} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Stans</text>
+      {rad(16, 70, [{ t: "bne", kind: "bne" }, { t: "vent", kind: "tapt" }, { t: "vent", kind: "tapt" }, { t: "neste", kind: "neste" }])}
+      <text x={113} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: "var(--fg)" }}>2 sykler, alltid</text>
+
+      {/* Predict-not-taken: neste instruksjon hentes, og tømmes hvis hoppet tas */}
+      <rect x={247} y={0} width={226} height={190} rx={12} style={panel} />
+      <text x={360} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Predict-not-taken</text>
+      {rad(263, 70, [{ t: "bne", kind: "bne" }, { t: "tømt", kind: "tapt" }, { t: "tømt", kind: "tapt" }, { t: "H", kind: "neste" }])}
+      <text x={360} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: "var(--fg)" }}>2 sykler per tatt hopp</text>
+
+      {/* Avgjør i ID: hoppet er avgjort tidligere, så bare én instruksjon tømmes */}
+      <rect x={494} y={0} width={226} height={190} rx={12} style={panel} />
+      <text x={607} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Avgjør i ID</text>
+      {rad(510, 70, [{ t: "bne", kind: "bne" }, { t: "tømt", kind: "tapt" }, { t: "H", kind: "neste" }])}
+      <text x={607} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: "var(--fg)" }}>1 sykel per tatt hopp</text>
+    </svg>
+  );
+}
