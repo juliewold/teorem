@@ -157,7 +157,7 @@ export function K26Oppgave2() {
           </Losning>
         }
         svar={
-          <p>Signalene gjør at ALU utfører en R-type-operasjon med to registerverdier, og resultatet skrives til et register. Instruksjonen er en av <code>add</code>, <code>sub</code>, <code>and</code> eller <code>or</code>. Den kan ikke identifiseres fullt ut uten funct3 og funct7.</p>
+          <p>Signalene gjør at ALU utfører en R-type-operasjon med to registerverdier, og resultatet skrives til et register. Instruksjonen er en av <code>add</code>, <code>sub</code>, <code>and</code> eller <code>or</code>. Den kan ikke identifiseres fullt ut uten funct3 og funct7. For å identifisere instruksjonen helt må vi også vite registerfeltene rs1, rs2 og rd.</p>
         }
       />
     </OppgaveGruppe>
