@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ROLLE_FOR, brikkeStil, INAKTIV_STIL, rolleStil } from "../shared/farger";
 import {
   BOK_PROGRAM, BOK_START, D23_PROGRAM, D23_START, K25_PROGRAM, K26_PROGRAM, K26_START, KONTROLL_PROGRAM, LOAD_USE_PROGRAM,
-  LOAD_USE_START, PRIORITET_PROGRAM, avhengigheter, idealSykler, kilder, kjør, prediksjonsforlop, simuler,
+  LOAD_USE_START, PRIORITET_PROGRAM, VIDERE_PROGRAM, VIDERE_START, avhengigheter, idealSykler, kilder, kjør, prediksjonsforlop, simuler,
   type Modus, type Prediksjon, type Resultat, type Spor, type Start, type Statisk,
 } from "./lec8-logikk";
 import { Diagram, Tegnforklaring } from "./lec8-visuelt";
@@ -14,7 +14,8 @@ import { SimIntro } from "../shared/simulering";
 
 type Program = { navn: string; prog: Statisk[]; start: Start; tekst: string };
 
-const PROGRAMMER: Record<"k25" | "d23" | "bok" | "k26", Program> = {
+const PROGRAMMER: Record<"videre" | "k25" | "d23" | "bok" | "k26", Program> = {
+  videre: { navn: "Videresending", prog: VIDERE_PROGRAM, start: VIDERE_START, tekst: "Tre instruksjoner med videresending" },
   k25: { navn: "K25", prog: K25_PROGRAM, start: {}, tekst: "K25 3: fem instruksjoner" },
   d23: { navn: "23D", prog: D23_PROGRAM, start: D23_START, tekst: "23D 4: add, sw, lw, sub" },
   bok: { navn: "Lærebok", prog: BOK_PROGRAM, start: BOK_START, tekst: "Lærebokeksempel 4.8" },
@@ -148,8 +149,8 @@ const PRIORITET_TEKST = "Når to instruksjoner skriver samme register, skal den 
 
 const PRIORITET_START: Start = {};
 
-export function SimVideresending() {
-  const [valgt, setValgt] = useState<ProgramNavn | "prioritet">("d23");
+export function SimVideresending({ forvalgt = "d23" }: { forvalgt?: ProgramNavn } = {}) {
+  const [valgt, setValgt] = useState<ProgramNavn | "prioritet">(forvalgt);
   const [k, setK] = useState(1);
   const prog: Statisk[] = valgt === "prioritet" ? PRIORITET_PROGRAM : PROGRAMMER[valgt].prog;
   const start: Start = valgt === "prioritet" ? PRIORITET_START : PROGRAMMER[valgt].start;
@@ -161,6 +162,8 @@ export function SimVideresending() {
   const kildeA = rad?.kilder.find(x => x.reg === dyn.rs1);
   const kildeB = dyn.rs2 !== undefined && kilder(dyn).includes(dyn.rs2) ? rad?.kilder.find(x => x.reg === dyn.rs2) : undefined;
 
+  const valgListe: ProgramNavn[] = forvalgt === "videre" ? ["videre", "d23", "k25", "bok"] : ["d23", "k25", "bok"];
+
   const velg = (v: ProgramNavn | "prioritet") => {
     setValgt(v);
     setK(1);
@@ -171,7 +174,7 @@ export function SimVideresending() {
       <SimIntro eksempel={"Videresendingsenheten velger hvor verdien kommer fra: EX/MEM, MEM/WB eller registerfila."} gitt={"Programmet du velger: 23D oppgave 4, K25 oppgave 3, lærebokeksempel 4.8, eller eksemplet med prioritet."} finn={"ForwardA og ForwardB i hvert steg, og hvilken kilde verdien kommer fra."} />
       <div className="t4160-sim-kontroll">
         <div className="t4160-sim-knapper" role="group" aria-label="Velg program">
-          {(["d23", "k25", "bok"] as ProgramNavn[]).map(p => (
+          {valgListe.map(p => (
             <button key={p} type="button" className={`t4160-knapp${valgt === p ? " is-aktiv" : ""}`} aria-pressed={valgt === p} onClick={() => velg(p)}>{PROGRAMMER[p].tekst}</button>
           ))}
           <button type="button" className={`t4160-knapp${valgt === "prioritet" ? " is-aktiv" : ""}`} aria-pressed={valgt === "prioritet"} onClick={() => velg("prioritet")}>To skrivinger til x1</button>

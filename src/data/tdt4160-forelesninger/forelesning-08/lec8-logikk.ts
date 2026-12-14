@@ -655,3 +655,21 @@ export function settInnStans(sim: Resultat, k: number, sykel: number): Resultat 
   });
   return { ...sim, rader, sykler: sim.sykler + 1 };
 }
+
+// Videresending i tre instruksjoner: I2 får x3 fra EX/MEM, og I3 får x3 fra MEM/WB.
+export const VIDERE_PROGRAM: Statisk[] = [
+  { adresse: "1", op: "add", tekst: "add x3, x1, x2", rd: 3, rs1: 1, rs2: 2 },
+  { adresse: "2", op: "sub", tekst: "sub x4, x3, x2", rd: 4, rs1: 3, rs2: 2 },
+  { adresse: "3", op: "add", tekst: "add x5, x2, x3", rd: 5, rs1: 2, rs2: 3 },
+];
+export const VIDERE_START: Start = { regs: { 1: 5, 2: 10, 3: 3, 4: 4, 5: 5 } };
+
+// Hopp som tas: beq på adresse 0 hopper til 16. Instruksjonene på 4 og 8 hentes feil og må tømmes med predict-not-taken.
+export const BEQ_PROGRAM: Statisk[] = [
+  { adresse: "0", op: "beq", tekst: "beq x1, x2, 16", rs1: 1, rs2: 2, mål: "16" },
+  { adresse: "4", op: "add", tekst: "add x3, x1, x2", rd: 3, rs1: 1, rs2: 2 },
+  { adresse: "8", op: "addi", tekst: "addi x5, x0, 1", rd: 5, rs1: 0, imm: 1 },
+  { adresse: "12", op: "addi", tekst: "addi x6, x0, 1", rd: 6, rs1: 0, imm: 1 },
+  { adresse: "16", op: "addi", tekst: "addi x7, x0, 1", rd: 7, rs1: 0, imm: 1 },
+];
+export const BEQ_START: Start = { regs: { 1: 15, 2: 15 } };
