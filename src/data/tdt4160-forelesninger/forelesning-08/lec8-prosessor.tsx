@@ -1,7 +1,7 @@
 import { ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger";
 import { STEG_ROLLE } from "../forelesning-07/lec7-oppsett";
 import { skriverRegister, stadiumVed, type Resultat, type Spor, type Stadium } from "./lec8-logikk";
-import { FEIL_FARGE } from "./lec8-stil";
+import { FEIL_FARGE, fargekart } from "./lec8-stil";
 
 // Den fullstendige samlebåndsprosessoren med videresending, faredeteksjon og flush, etter figurene i forelesningen
 // (slide 11, 18, 21–26 og 44). Komponentene er de samme som i F4 og F7: PC, instruksjonsminne, registerfil, Imm Gen,
@@ -12,7 +12,8 @@ import { FEIL_FARGE } from "./lec8-stil";
 // verdi) får rollefargen for steget den hører til. Stans er tilstandsfarge, videresending er valgfarge, og flush er rødt.
 
 type Tagg = Stadium | "FU" | "FWD_EXMEM" | "FWD_MEMWB" | "HZ" | "FL_IF" | "FL_ID" | "UNNTAK";
-type Vei = { id: string; d: string; tagg: Tagg; pil?: boolean };
+// `op` viser hvilken operand (A eller B) ledningen bærer. Det brukes for videresending, slik at riktig register får farge.
+type Vei = { id: string; d: string; tagg: Tagg; op?: "A" | "B" };
 
 const TOPP = 96;
 const BUNN = 510;
@@ -33,8 +34,8 @@ const VEIER: Vei[] = [
   { id: "ifid-imm", d: "M266 420 H300", tagg: "ID" },
   { id: "kontroll-mux0", d: "M400 112 H428", tagg: "ID" },
   { id: "mux0-idex", d: "M450 112 H466", tagg: "ID" },
-  { id: "rd1-fwa", d: "M410 232 H520", tagg: "ID" },
-  { id: "rd2-fwb", d: "M410 250 H436 V312 H520", tagg: "ID" },
+  { id: "rd1-fwa", d: "M410 232 H520", tagg: "ID", op: "A" },
+  { id: "rd2-fwb", d: "M410 250 H436 V312 H520", tagg: "ID", op: "B" },
   { id: "imm-alusrc", d: "M372 420 H556 V364 H572", tagg: "ID" },
   // Faredeteksjon: stall stopper PC og IF/ID, og nuller kontrollsignalene
   { id: "hz-ifidwrite", d: "M290 54 H259 V90", tagg: "HZ" },
@@ -44,16 +45,16 @@ const VEIER: Vei[] = [
   // EX: videresending og ALU
   { id: "idex-rs1", d: "M473 510 V566 H540", tagg: "FU" },
   { id: "idex-rs2", d: "M466 510 V584 H540", tagg: "FU" },
-  { id: "fwa-alu", d: "M546 246 H600 V250 H612", tagg: "EX" },
-  { id: "fwb-alusrc", d: "M546 324 V344 H572", tagg: "EX" },
-  { id: "alusrc-alu", d: "M594 354 H604 V300 H612", tagg: "EX" },
+  { id: "fwa-alu", d: "M546 246 H600 V250 H612", tagg: "EX", op: "A" },
+  { id: "fwb-alusrc", d: "M546 324 V344 H572", tagg: "EX", op: "B" },
+  { id: "alusrc-alu", d: "M594 354 H604 V300 H612", tagg: "EX", op: "B" },
   { id: "alu-exmem", d: "M678 281 H716", tagg: "EX" },
-  { id: "bus-exmem-a", d: "M723 510 V528 H506 V246 H520", tagg: "FWD_EXMEM" },
-  { id: "bus-exmem-b", d: "M506 324 H520", tagg: "FWD_EXMEM" },
-  { id: "bus-memwb-a", d: "M887 510 V540 H498 V258 H520", tagg: "FWD_MEMWB" },
-  { id: "bus-memwb-b", d: "M498 336 H520", tagg: "FWD_MEMWB" },
-  { id: "fu-fwa", d: "M556 552 V284 H533 V270", tagg: "FU" },
-  { id: "fu-fwb", d: "M566 552 V364 H533 V348", tagg: "FU" },
+  { id: "bus-exmem-a", d: "M723 510 V528 H506 V246 H520", tagg: "FWD_EXMEM", op: "A" },
+  { id: "bus-exmem-b", d: "M506 324 H520", tagg: "FWD_EXMEM", op: "B" },
+  { id: "bus-memwb-a", d: "M887 510 V540 H498 V258 H520", tagg: "FWD_MEMWB", op: "A" },
+  { id: "bus-memwb-b", d: "M498 336 H520", tagg: "FWD_MEMWB", op: "B" },
+  { id: "fu-fwa", d: "M556 552 V284 H533 V270", tagg: "FU", op: "A" },
+  { id: "fu-fwb", d: "M566 552 V364 H533 V348", tagg: "FU", op: "B" },
   { id: "fu-exmem", d: "M723 520 V560 H680", tagg: "FU" },
   { id: "fu-memwb", d: "M887 520 V586 H680", tagg: "FU" },
   // MEM: datamine og samlebåndsregistre
@@ -86,16 +87,17 @@ function farge(steg: Stadium) {
   return rolleStil(STEG_ROLLE[steg]);
 }
 
-function Bar({ navn, x, aktiv, steg, tekst }: { navn: string; x: number; aktiv: boolean; steg: Stadium; tekst?: string }) {
+function Bar({ navn, x, aktiv, steg, tekst, tekstFarge, hold = false }: { navn: string; x: number; aktiv: boolean; steg: Stadium; tekst?: string; tekstFarge?: string; hold?: boolean }) {
   const s = farge(steg);
   return (
     <g>
       <rect x={x} y={TOPP} width={14} height={BUNN - TOPP} rx={3}
         style={{ ...HALO, fill: aktiv ? s.bg : "var(--surface)", stroke: aktiv ? s.c : "var(--muted)", strokeWidth: aktiv ? 2 : 1.2 }} />
+      {hold && <rect x={x - 4} y={TOPP - 4} width={22} height={BUNN - TOPP + 8} rx={6} fill="none" stroke={rolleStil(ROLLE_FOR.tilstand).c} strokeWidth={2.4} strokeDasharray="5 3" />}
       <text x={x + 7} y={BUNN + 16} textAnchor="middle" style={{ ...HALO, fill: aktiv ? s.c : "var(--fg)", opacity: aktiv ? 1 : 0.6, fontSize: 11, fontWeight: 800 }}>{navn}</text>
       {tekst && (
         <text transform={`rotate(-90 ${x + 7} ${TOPP + 90})`} x={x + 7} y={TOPP + 90} textAnchor="middle"
-          style={{ ...HALO, fill: s.tekst, fontSize: 12, fontWeight: 800 }}>{tekst}</text>
+          style={{ ...HALO, fill: tekstFarge ?? s.tekst, fontSize: 12, fontWeight: 800 }}>{tekst}</text>
       )}
     </g>
   );
@@ -119,7 +121,7 @@ function Boks({ f, linjer, aktiv, rolle, storrelse = 12 }: { f: Form; linjer: Ar
       <rect x={f.x} y={f.y} width={f.w} height={f.h} rx={3} style={{ ...HALO, fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
       {linjer.map((l, n) => (
         <text key={n} x={f.x + (l.fx ?? 0.5) * f.w} y={f.y + l.fy * f.h} textAnchor={l.a ?? "middle"}
-          style={{ ...HALO, fill: st.tekst, fontSize: storrelse, fontWeight: l.fet ? 800 : 500 }}>{l.t}</text>
+          style={{ fill: st.tekst, fontSize: storrelse, fontWeight: l.fet ? 800 : 500 }}>{l.t}</text>
       ))}
     </g>
   );
@@ -166,6 +168,11 @@ function Ellipse({ f, linjer, aktiv, rolle }: { f: Form; linjer: string[]; aktiv
   );
 }
 
+// Markering rundt en enhet som virker i denne sykelen, slik foreleseren sirkler den i presentasjonen.
+function Sirkel({ cx, cy, rx, ry, farge }: { cx: number; cy: number; rx: number; ry: number; farge: string }) {
+  return <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={farge} strokeWidth={2.6} />;
+}
+
 // Avrundet pille for kontroll og enheter, med tekst.
 function Enhet({ f, linjer, aktiv, rolle }: { f: Form; linjer: string[]; aktiv: boolean; rolle: Rolle }) {
   const st = stilFor(aktiv, rolle);
@@ -190,6 +197,7 @@ export type ProsessorProps = {
 
 export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, aria = "Samlebåndsprosessoren" }: ProsessorProps) {
   const st = sim && spor ? stadiumVed(sim, c) : {};
+  const kart = spor ? fargekart(spor) : undefined;
   const aktiv = (s: Stadium) => st[s] !== undefined && st[s]!.status !== "flush";
   const flush = (s: Stadium) => st[s]?.status === "flush";
   const stall = st.ID?.status === "stall";
@@ -202,6 +210,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
   const wbK = st.WB?.k;
   const exD = dyn(exK);
   const exR = rad(exK);
+  const idD = dyn(idK);
   const kA = exD?.rs1 !== undefined ? exR?.kilder.find(k => k.reg === exD.rs1) : undefined;
   const kB = exD?.rs2 !== undefined ? exR?.kilder.find(k => k.reg === exD.rs2) : undefined;
   const bruker = (exD?.op === "addi" || exD?.op === "andi" || exD?.op === "lui" || exD?.op === "lw" || exD?.op === "sw");
@@ -209,14 +218,11 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
   const fraB = bruker ? "register" : kB?.fra ?? "register";
   const fwdA = fraA === "EX/MEM" ? "10" : fraA === "MEM/WB" ? "01" : "00";
   const fwdB = fraB === "EX/MEM" ? "10" : fraB === "MEM/WB" ? "01" : "00";
-  const fwdExMem = fwdA === "10" || fwdB === "10";
-  const fwdMemWb = fwdA === "01" || fwdB === "01";
+  const fwdNoe = fwdA !== "00" || fwdB !== "00";
   const aluA = kA?.verdi;
   const aluB = bruker ? exD?.imm : kB?.verdi;
   const aluUt = exD ? (exD.op === "lw" || exD.op === "sw" ? exD.adr : exD.res) : undefined;
 
-  const idD = dyn(idK);
-  
   const memD = dyn(memK);
   const memR = rad(memK);
   const memData = memD?.op === "sw" ? memR?.kilder.find(k => k.reg === memD.rs2)?.verdi : undefined;
@@ -225,13 +231,29 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
   const wbD = dyn(wbK);
   const wbVerdi = wbD && skriverRegister(wbD) ? wbD.res : undefined;
 
+  // Registerfargen: et register som skaper en avhengighet har samme farge i figuren, i klokkesyklusen og i teksten.
+  const regFarge = (reg: number | undefined) => (reg !== undefined ? kart?.reg.get(reg) : undefined);
+  // Ledningen får registerfargen når den bærer en av operandene til et register som skaper en avhengighet.
+  const veiRegFarge = (v: Vei) => {
+    if (!v.op) return undefined;
+    const reg = v.id.startsWith("rd") ? (v.op === "A" ? idD?.rs1 : idD?.rs2) : (v.op === "A" ? exD?.rs1 : exD?.rs2);
+    return regFarge(reg);
+  };
+
   const tekst = (k: number | undefined) => (k === undefined || k < 0 || !spor || !spor.dyn[k] ? "" : `I${k + 1} ${spor.dyn[k].op}`);
+  const instrFarge = (k: number | undefined) => (k === undefined || k < 0 ? undefined : kart?.instr[k]);
+
   const aktivVei = (v: Vei) => {
     switch (v.tagg) {
       case "IF": case "ID": case "EX": case "MEM": case "WB": return aktiv(v.tagg);
-      case "FU": return aktiv("EX");
-      case "FWD_EXMEM": return aktiv("EX") && fwdExMem;
-      case "FWD_MEMWB": return aktiv("EX") && fwdMemWb;
+      case "FU": {
+        if (!aktiv("EX")) return false;
+        if (v.op === "A") return fwdA !== "00";
+        if (v.op === "B") return fwdB !== "00";
+        return fwdNoe;
+      }
+      case "FWD_EXMEM": return aktiv("EX") && (v.op === "A" ? fwdA === "10" : fwdB === "10");
+      case "FWD_MEMWB": return aktiv("EX") && (v.op === "A" ? fwdA === "01" : fwdB === "01");
       case "HZ": return stall;
       case "FL_IF": return flush("IF");
       case "FL_ID": return flush("ID");
@@ -241,13 +263,14 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
   const veiFarge = (v: Vei) => {
     if (v.tagg === "FL_IF" || v.tagg === "FL_ID") return FEIL_FARGE;
     if (v.tagg === "HZ") return rolleStil(ROLLE_FOR.tilstand).c;
-    if (v.tagg === "FU" || v.tagg === "FWD_EXMEM" || v.tagg === "FWD_MEMWB") return rolleStil(ROLLE_FOR.valg).c;
+    if (v.tagg === "FU") return rolleStil(ROLLE_FOR.valg).c;
     if (v.tagg === "UNNTAK") return rolleStil(ROLLE_FOR.tilstand).c;
-    return farge(v.tagg as Stadium).c;
+    return veiRegFarge(v) ?? (v.tagg === "FWD_EXMEM" || v.tagg === "FWD_MEMWB" ? rolleStil(ROLLE_FOR.valg).c : farge(v.tagg as Stadium).c);
   };
 
   const verdi = (x: number, y: number, t: string | undefined, farge: string, anker: "start" | "middle" | "end" = "start") =>
     t === undefined ? null : <text x={x} y={y} textAnchor={anker} style={{ ...HALO, fill: farge, fontSize: 12, fontWeight: 800 }}>{t}</text>;
+  const regEllerRolle = (reg: number | undefined, rolle: string) => regFarge(reg) ?? farge(rolle as Stadium).tekst;
 
   return (
     <div className="t4160-f8-prosessor">
@@ -258,23 +281,24 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
           return <text key={s} x={x} y={22} textAnchor="middle" style={{ ...HALO, fill: aktiv(s) ? farge(s).c : "var(--muted)", fontSize: 14, fontWeight: 800 }}>{s}</text>;
         })}
 
-        {/* Ledningene */}
+        {/* Ledningene. Aktive ledninger får farge etter operanden eller registeret de bærer. */}
         {VEIER.map(v => {
           const on = aktivVei(v);
           return (
-            <path key={v.id} d={v.d} fill="none" strokeWidth={on ? 2.4 : 1.4} strokeDasharray={v.tagg === "FL_IF" || v.tagg === "FL_ID" ? "5 3" : undefined}
-              style={{ stroke: on ? veiFarge(v) : "var(--muted)", opacity: on ? 1 : 0.45 }} markerEnd={on ? undefined : undefined} />
+            <path key={v.id} d={v.d} fill="none" strokeWidth={on ? 2.6 : 1.4} strokeDasharray={v.tagg === "FL_IF" || v.tagg === "FL_ID" ? "5 3" : undefined}
+              style={{ stroke: on ? veiFarge(v) : "var(--muted)", opacity: on ? 1 : 0.4 }} />
           );
         })}
 
-        {/* Komponentene, med symbolene fra F4 */}
+        {/* Komponentene, med symbolene fra F4. Inaktive komponenter er nedtonet. */}
         <Boks f={{ x: 56, y: 272, w: 36, h: 34 }} linjer={[{ t: "PC", fy: 0.6, fet: true }]} aktiv={aktiv("IF")} rolle={ROLLE_FOR.instruksjon} />
         <Trapes f={{ x: 56, y: 170, w: 60, h: 40 }} tekst="Add" aktiv={aktiv("IF")} rolle={ROLLE_FOR.instruksjon} />
         <Boks f={{ x: 120, y: 246, w: 92, h: 92 }} linjer={[{ t: "Instruksjons-", fy: 0.44, fet: true }, { t: "minne", fy: 0.6, fet: true }]} aktiv={aktiv("IF")} rolle={ROLLE_FOR.instruksjon} />
         <Mux f={{ x: 10, y: 262, w: 30, h: 56 }} aktiv={aktiv("IF")} rolle={ROLLE_FOR.instruksjon} topp="0" bunn="1" />
+        {/* Faredeteksjonsenheten og kontrollen som nuller signalene. Ved stans er både enheten og mux 0 i bruk. */}
         <Enhet f={{ x: 290, y: 40, w: 130, h: 34 }} linjer={["Faredeteksjon"]} aktiv={stall} rolle={ROLLE_FOR.tilstand} />
         <Enhet f={{ x: 290, y: 96, w: 110, h: 34 }} linjer={["Kontroll"]} aktiv={aktiv("ID")} rolle={ROLLE_FOR.kilde} />
-        <Mux f={{ x: 428, y: 94, w: 22, h: 40 }} aktiv={aktiv("ID")} rolle={ROLLE_FOR.kilde} bunn="0" />
+        <Mux f={{ x: 428, y: 94, w: 22, h: 40 }} aktiv={stall || aktiv("ID")} rolle={stall ? ROLLE_FOR.valg : ROLLE_FOR.kilde} bunn="0" />
         <Boks
           f={{ x: 290, y: 200, w: 120, h: 170 }}
           linjer={[
@@ -292,11 +316,12 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         />
         <Ellipse f={{ x: 300, y: 400, w: 72, h: 40 }} linjer={["Imm", "Gen"]} aktiv={aktiv("ID")} rolle={ROLLE_FOR.kilde} />
         <Trapes f={{ x: 540, y: 96, w: 56, h: 34 }} tekst="Add" aktiv={aktiv("EX")} rolle={ROLLE_FOR.valg} />
-        <Mux f={{ x: 520, y: 222, w: 26, h: 48 }} aktiv={aktiv("EX")} rolle={ROLLE_FOR.valg} />
-        <Mux f={{ x: 520, y: 300, w: 26, h: 48 }} aktiv={aktiv("EX")} rolle={ROLLE_FOR.valg} />
+        {/* Multiplekserne før ALU velger bare en annen kilde når videresending er i bruk. */}
+        <Mux f={{ x: 520, y: 222, w: 26, h: 48 }} aktiv={aktiv("EX") && fwdA !== "00"} rolle={ROLLE_FOR.valg} />
+        <Mux f={{ x: 520, y: 300, w: 26, h: 48 }} aktiv={aktiv("EX") && fwdB !== "00"} rolle={ROLLE_FOR.valg} />
         <Mux f={{ x: 572, y: 334, w: 22, h: 40 }} aktiv={aktiv("EX")} rolle={ROLLE_FOR.valg} />
         <Trapes f={{ x: 612, y: 226, w: 66, h: 110 }} tekst="ALU" aktiv={aktiv("EX")} rolle={ROLLE_FOR.valg} />
-        <Enhet f={{ x: 540, y: 552, w: 140, h: 50 }} linjer={["Videresending", "enhet"]} aktiv={aktiv("EX")} rolle={ROLLE_FOR.valg} />
+        <Enhet f={{ x: 540, y: 552, w: 140, h: 50 }} linjer={["Videresending", "enhet"]} aktiv={aktiv("EX") && fwdNoe} rolle={ROLLE_FOR.valg} />
         <Boks
           f={{ x: 776, y: 236, w: 84, h: 96 }}
           linjer={[
@@ -312,23 +337,27 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         />
         <Mux f={{ x: 932, y: 262, w: 26, h: 52 }} aktiv={aktiv("WB")} rolle={ROLLE_FOR.mål} />
 
-        {/* Samlebåndsregistrene */}
+        {/* Markeringer: sirkler rundt enhetene som virker nå, som foreleseren gjør i presentasjonen. */}
+        {stall && <Sirkel cx={355} cy={57} rx={82} ry={26} farge={rolleStil(ROLLE_FOR.tilstand).c} />}
+        {aktiv("EX") && fwdNoe && <Sirkel cx={610} cy={577} rx={84} ry={34} farge={rolleStil(ROLLE_FOR.valg).c} />}
+
+        {/* Samlebåndsregistrene. IF/ID holdes ved stans, og tømte registre er røde. */}
         {REGISTRE.map(r => {
           const innhold = r.navn === "IF/ID" ? idK : r.navn === "ID/EX" ? exK : r.navn === "EX/MEM" ? memK : wbK;
           const on = innhold !== undefined;
-          return <Bar key={r.navn} navn={r.navn} x={r.x} aktiv={on} steg={r.steg} tekst={tekst(innhold)} />;
+          return <Bar key={r.navn} navn={r.navn} x={r.x} aktiv={on} steg={r.steg} tekst={tekst(innhold)} tekstFarge={instrFarge(innhold)} hold={stall && r.navn === "IF/ID"} />;
         })}
 
-        {/* Verdier og videresendingskoder. Verdiene vises der de flyter, i rollefargen for steget. */}
-        {verdi(414, 228, idD?.rs1 !== undefined ? `x${idD.rs1}` : undefined, farge("ID").tekst)}
-        {verdi(414, 266, idD?.rs2 !== undefined ? `x${idD.rs2}` : undefined, farge("ID").tekst)}
-        {verdi(486, 214, exD ? `ForwardA ${fwdA}` : undefined, farge("EX").tekst, "start")}
-        {verdi(486, 360, exD ? `ForwardB ${fwdB}` : undefined, farge("EX").tekst, "start")}
-        {verdi(552, 238, aluA !== undefined ? String(aluA) : undefined, farge("EX").tekst)}
-        {verdi(600, 378, aluB !== undefined ? String(aluB) : undefined, farge("EX").tekst)}
+        {/* Verdier og videresendingskoder. Verdiene får registerfargen når de er en avhengighet, ellers rollefargen for steget. */}
+        {verdi(414, 228, idD?.rs1 !== undefined ? `x${idD.rs1}` : undefined, regEllerRolle(idD?.rs1, "ID"))}
+        {verdi(414, 266, idD?.rs2 !== undefined ? `x${idD.rs2}` : undefined, regEllerRolle(idD?.rs2, "ID"))}
+        {verdi(486, 214, exD ? `ForwardA ${fwdA}` : undefined, fwdA !== "00" ? regEllerRolle(exD?.rs1, "EX") : farge("EX").tekst, "start")}
+        {verdi(486, 360, exD ? `ForwardB ${fwdB}` : undefined, fwdB !== "00" ? regEllerRolle(exD?.rs2, "EX") : farge("EX").tekst, "start")}
+        {verdi(552, 238, aluA !== undefined ? String(aluA) : undefined, regEllerRolle(exD?.rs1, "EX"))}
+        {verdi(600, 378, aluB !== undefined ? String(aluB) : undefined, bruker ? farge("EX").tekst : regEllerRolle(exD?.rs2, "EX"))}
         {verdi(684, 272, aluUt !== undefined && aluUt !== null ? String(aluUt) : undefined, farge("EX").tekst)}
         {verdi(768, 376, memData !== undefined ? `Skriv ${memData}` : memLes !== undefined && memLes !== null ? `Les ${memLes}` : undefined, farge("MEM").c)}
-        {verdi(945, 250, wbVerdi !== undefined && wbVerdi !== null && wbD?.rd !== undefined ? `x${wbD.rd} = ${wbVerdi}` : undefined, farge("WB").c, "middle")}
+        {verdi(945, 250, wbVerdi !== undefined && wbVerdi !== null && wbD?.rd !== undefined ? `x${wbD.rd} = ${wbVerdi}` : undefined, regFarge(wbD?.rd) ?? farge("WB").c, "middle")}
         {stall && verdi(424, 30, "stans", rolleStil(ROLLE_FOR.tilstand).c)}
 
         {/* Forklaring av hva som er aktivt i sykelen */}
