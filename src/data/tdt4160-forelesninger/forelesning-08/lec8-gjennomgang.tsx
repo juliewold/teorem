@@ -113,16 +113,17 @@ export function Gjennomgang({ spor, sim, forklaringer, navn = {}, tittel }: {
                 ? { fill: "transparent", stroke: "var(--muted)" }
                 : p.status === "stans" ? { fill: stansStil.bg, stroke: stansStil.c } : { fill: rs.bg, stroke: rs.c };
               const y = TOPP;
-              const kilder = p.r.kilder.filter(k => k.feil || k.fra === "EX/MEM" || k.fra === "MEM/WB");
-              const kildeTekst = p.status === "normal" && (s === "EX" || s === "ID")
+              // I ID vises bare lesing som er feil. I EX vises hvor videresendt verdi kommer fra.
+              const kilder = p.r.kilder.filter(k => (s === "ID" ? k.feil : (s === "EX" && (k.fra === "EX/MEM" || k.fra === "MEM/WB"))));
+              const kildeTekst = p.status === "normal"
                 ? kilder.slice(0, 2).map(k => (k.feil ? `${navn[k.reg] ?? "x" + k.reg} = ${k.verdi} (feil)` : `${navn[k.reg] ?? "x" + k.reg} fra ${k.fra}`))
                 : [];
               return (
                 <g key={p.r.navn + s}>
                   <rect x={X[s] + 6} y={y + 18} width={BREDDE - 12} height={HOYDE - 26} rx={8}
                     style={{ ...stil, strokeWidth: 2, strokeDasharray: p.status === "tømt" || p.status === "stans" ? "4 3" : undefined }} />
-                  <text x={X[s] + BREDDE / 2} y={y + 36} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fontWeight: 800, fill: rs.tekst }}>{p.r.navn}</text>
-                  <text x={X[s] + BREDDE / 2} y={y + 50} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 9, fill: rs.tekst }}>{p.r.tekst}</text>
+                  <text x={X[s] + BREDDE / 2} y={y + 36} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fontWeight: 800, fill: rs.tekst }}>{p.status === "tømt" ? "Feil vei" : p.r.navn}</text>
+                  {p.status !== "tømt" && <text x={X[s] + BREDDE / 2} y={y + 50} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 9, fill: rs.tekst }}>{p.r.tekst}</text>}
                   <text x={X[s] + BREDDE / 2} y={y + 64} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 9, fontWeight: 700, fill: p.status === "stans" ? stansStil.tekst : p.status === "tømt" ? FEIL_FARGE : rs.tekst }}>
                     {p.status === "stans" ? "stans" : p.status === "tømt" ? "tømt" : kildeTekst[0] ?? ""}
                   </text>
