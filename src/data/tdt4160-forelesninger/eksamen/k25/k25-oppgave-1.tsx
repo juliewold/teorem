@@ -31,6 +31,7 @@ export function K25Oppgave1() {
           ))}
         </tbody>
       </table>
+      <p className="eks-merk">Merk: Tabellen over er gjengitt slik den står i oppgavesettet, med originale skrivefeil. Funct7 for <em>sub</em> er oppgitt som 0110000 der RISC-V Reference Card har 0100000. Oppgave 1 har ingen sub-spørsmål, men <em>sub</em> brukes i oppgave 2.</p>
 
       <EksamenKort
         sett="K25"
