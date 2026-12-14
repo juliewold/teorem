@@ -7,10 +7,10 @@ import { EksamenOrd21Hierarki } from "./lec10-eksamen";
 // Tema 6.2 (minneteknologier). Tallene er typiske verdier fra læreboken og forelesningen.
 // Aksesstid i ns. Samme tall brukes i alle figurene under.
 const TEKNOLOGI = [
-  { navn: "SRAM", lav: 0.5, hoy: 2.5, tid: "0,5–2,5 ns", rolle: ROLLE_FOR.verdi, x: 120, y: 58 },
-  { navn: "DRAM", lav: 50, hoy: 70, tid: "50–70 ns", rolle: ROLLE_FOR.kilde, x: 260, y: 110 },
-  { navn: "Flash", lav: 5000, hoy: 50000, tid: "5 000–50 000 ns", rolle: ROLLE_FOR.valg, x: 400, y: 160 },
-  { navn: "Disk", lav: 5000000, hoy: 20000000, tid: "5–20 millioner ns", rolle: ROLLE_FOR.tilstand, x: 540, y: 206 },
+  { navn: "SRAM", lav: 0.5, hoy: 2.5, tid: "0,5–2,5 ns", kort: "0,5–2,5 ns", rolle: ROLLE_FOR.verdi, x: 160, y: 42 },
+  { navn: "DRAM", lav: 50, hoy: 70, tid: "50–70 ns", kort: "50–70 ns", rolle: ROLLE_FOR.kilde, x: 240, y: 86 },
+  { navn: "Flash", lav: 5000, hoy: 50000, tid: "5 000–50 000 ns", kort: "5 000–50 000 ns", rolle: ROLLE_FOR.valg, x: 320, y: 130 },
+  { navn: "Disk", lav: 5000000, hoy: 20000000, tid: "5–20 millioner ns", kort: "5–20 mill. ns", rolle: ROLLE_FOR.tilstand, x: 400, y: 174 },
 ] as const;
 
 const fmt = (n: number) => n.toLocaleString("nb-NO", { maximumFractionDigits: 1 });
@@ -56,25 +56,27 @@ function Plan() {
         <span className="t4160-m10-nr">2</span>
         <span className="t4160-m10-tittel">Ingen har alle tre</span>
       </div>
-      <svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-m10-svg" aria-label="Fart mot pris: SRAM er raskest og dyrest, disk er tregest og billigst. DRAM og Flash ligger mellom.">
-        <line x1={70} y1={225} x2={640} y2={225} stroke="var(--muted)" strokeWidth={2} />
-        <line x1={70} y1={225} x2={70} y2={20} stroke="var(--muted)" strokeWidth={2} />
-        <text x={360} y={246} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13 }}>Tregere →</text>
-        <text x={58} y={18} textAnchor="end" style={{ fill: "var(--muted)", fontSize: 13 }}>Dyrere</text>
-        <text x={58} y={232} textAnchor="end" style={{ fill: "var(--muted)", fontSize: 13 }}>Billigere</text>
-        <line x1={110} y1={70} x2={560} y2={200} stroke="var(--muted)" strokeWidth={1.5} strokeDasharray="5 5" />
-        {TEKNOLOGI.map(m => {
-          const s = rolleStil(m.rolle);
-          return (
-            <g key={m.navn}>
-              <rect x={m.x - 62} y={m.y - 26} width={124} height={52} rx={10} fill={s.bg} stroke={s.c} strokeWidth={2.5} />
-              <text x={m.x} y={m.y - 4} textAnchor="middle" style={{ fill: s.tekst, fontSize: 15, fontWeight: 800 }}>{m.navn}</text>
-              <text x={m.x} y={m.y + 14} textAnchor="middle" style={{ fill: s.tekst, fontSize: 11 }}>{m.tid}</text>
-            </g>
-          );
-        })}
-      </svg>
-      <p className="t4160-m10-tekst-liten">Den stiplede linjen viser avveiningen: jo raskere, jo dyrere.</p>
+      <div className="t4160-m10-rad">
+        <svg viewBox="0 0 500 244" width={500} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-m10-svg" aria-label="Fart mot pris: SRAM er raskest og dyrest, disk er tregest og billigst. DRAM og Flash ligger mellom.">
+          <line x1={96} y1={212} x2={490} y2={212} stroke="var(--muted)" strokeWidth={2} />
+          <line x1={96} y1={212} x2={96} y2={14} stroke="var(--muted)" strokeWidth={2} />
+          <text x={300} y={236} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13 }}>Tregere →</text>
+          <text x={88} y={22} textAnchor="end" style={{ fill: "var(--muted)", fontSize: 13 }}>Dyrere</text>
+          <text x={88} y={208} textAnchor="end" style={{ fill: "var(--muted)", fontSize: 13 }}>Billigere</text>
+          <line x1={160} y1={42} x2={400} y2={174} stroke="var(--muted)" strokeWidth={1.5} strokeDasharray="5 5" />
+          {TEKNOLOGI.map(m => {
+            const s = rolleStil(m.rolle);
+            return (
+              <g key={m.navn}>
+                <rect x={m.x - 55} y={m.y - 20} width={110} height={40} rx={9} fill={s.bg} stroke={s.c} strokeWidth={2.5} />
+                <text x={m.x} y={m.y - 2} textAnchor="middle" style={{ fill: s.tekst, fontSize: 14, fontWeight: 800 }}>{m.navn}</text>
+                <text x={m.x} y={m.y + 13} textAnchor="middle" style={{ fill: s.tekst, fontSize: 11 }}>{m.kort}</text>
+              </g>
+            );
+          })}
+        </svg>
+        <p className="t4160-m10-tekst">Den stiplede linjen viser avveiningen: jo raskere, jo dyrere.</p>
+      </div>
     </div>
   );
 }
@@ -107,7 +109,7 @@ function Latch() {
       </div>
       <p>Én bit lagres i en latch. Den trenger ingen refresh, men den er dyr og tar plass.</p>
       <div className="t4160-m10-to-kol">
-        <svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-m10-svg" aria-label={`SRAM-bit: verdi ${vis}, strøm ${strom ? "på" : "av"}`}>
+        <svg viewBox="0 0 240 150" width={240} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-m10-svg" aria-label={`SRAM-bit: verdi ${vis}, strøm ${strom ? "på" : "av"}`}>
           <rect x={60} y={20} width={120} height={100} rx={12} fill={s.bg} stroke={s.c} strokeWidth={3} />
           <text x={120} y={44} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13 }}>latch</text>
           <text x={120} y={100} textAnchor="middle" style={{ fill: strom ? s.tekst : "var(--muted)", fontSize: 48, fontWeight: 800 }}>{vis}</text>
@@ -203,7 +205,7 @@ function DramCelle() {
       </div>
       <p>Ordlinja åpner transistoren. Bitlinja skriver ladning inn i kondensatoren, eller leser den ut. Ladningen lekker, så cellen må refreshes.</p>
       <div className="t4160-m10-to-kol">
-        <svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-m10-svg" aria-label={`DRAM-celle: ladning ${lad} av 100. ${tapt ? "Verdien er tapt." : lesbar ? "Lesbar." : ""}`}>
+        <svg viewBox="0 0 220 180" width={220} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-m10-svg" aria-label={`DRAM-celle: ladning ${lad} av 100. ${tapt ? "Verdien er tapt." : lesbar ? "Lesbar." : ""}`}>
           <text x={6} y={16} style={{ fill: "var(--muted)", fontSize: 12 }}>ordlinje</text>
           <line x1={60} y1={24} x2={60} y2={70} stroke="var(--muted)" strokeWidth={2} />
           <rect x={44} y={70} width={32} height={16} rx={3} fill={s.bg} stroke={s.c} strokeWidth={2} />
