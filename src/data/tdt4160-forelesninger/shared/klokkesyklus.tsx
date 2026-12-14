@@ -81,7 +81,7 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
         const y2 = cy(i);
         const dy = (y2 - y1) / 3;
         piler.push(
-          <path key={`v${i}-${kd.reg}-${j}`} d={`M ${x1} ${y1} C ${x1 + 16} ${y1 + dy}, ${x1 + 16} ${y2 - dy}, ${x1} ${y2}`}
+          <path key={`v${i}-${kd.reg}-${j}-${piler.length}`} d={`M ${x1} ${y1} C ${x1 + 16} ${y1 + dy}, ${x1 + 16} ${y2 - dy}, ${x1} ${y2}`}
             fill="none" stroke={rolleStil(ROLLE_FOR.valg).c} strokeWidth={2.2} markerEnd={`url(#${id}-o)`} />,
         );
       }
@@ -106,7 +106,7 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
         const y2 = cy(i) - CELLE_H / 2;
         const farge = kd.feil ? FEIL : rolleStil(ROLLE_FOR.kilde2).c;
         piler.push(
-          <path key={`a${i}-${kd.reg}-${j}`} d={`M ${x1} ${y1} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}`}
+          <path key={`a${i}-${kd.reg}-${j}-${piler.length}`} d={`M ${x1} ${y1} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}`}
             fill="none" stroke={farge} strokeWidth={1.8} strokeDasharray="5 4" markerEnd={`url(#${id}-${kd.feil ? "f" : "a"})`} />,
         );
       }
