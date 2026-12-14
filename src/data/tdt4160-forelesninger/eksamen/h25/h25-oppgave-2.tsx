@@ -46,7 +46,7 @@ export function H25Oppgave2() {
         kildenote={<>Automatisk rettet: 0,5 poeng for riktige svar og -0,25 poeng for feil svar. Ubesvarte oppgaver gir 0 poeng.</>}
         steg={
           <Losning>
-                        <Steg tittel="RegWrite = 1" hvorfor="slt skriver resultatet (1 eller 0) til et register.">
+            <Steg tittel="RegWrite = 1" hvorfor="slt skriver resultatet (1 eller 0) til et register.">
               <p>RegWrite = 1.</p>
             </Steg>
             <Steg tittel="ALUSrc = 0" hvorfor="slt er R-type og sammenligner to registerverdier, så ALU-inngangen kommer fra registerfila.">
@@ -111,7 +111,7 @@ export function H25Oppgave2() {
         kildenote={<>Automatisk rettet: 0,5 poeng for riktige svar og -0,25 poeng for feil svar. Ubesvarte oppgaver gir 0 poeng.</>}
         steg={
           <Losning>
-                        <Steg tittel="RegWrite = 0" hvorfor="sb skriver til minnet, ikke til registerfila.">
+            <Steg tittel="RegWrite = 0" hvorfor="sb skriver til minnet, ikke til registerfila.">
               <p>RegWrite = 0.</p>
             </Steg>
             <Steg tittel="ALUSrc = 1" hvorfor="Adressen regnes ut som registerverdi pluss konstant fra instruksjonen, så ALU-inngangen er en konstant.">
