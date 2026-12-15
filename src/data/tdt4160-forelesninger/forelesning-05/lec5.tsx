@@ -39,7 +39,7 @@ function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: 
 // Figur og forklaring side om side der skjermen er bred nok. På smal skjerm legges forklaringen under figuren.
 function Rad({ figur, tekst, children }: { figur: ReactNode; tekst?: string; children: ReactNode }) {
   return (
-    <div className="t4160-rad">
+    <div className="t4160-rad t4160-rad-bred">
       <figure className="t4160-figur-wrap">
         {figur}
         {tekst && <figcaption>{tekst}</figcaption>}
