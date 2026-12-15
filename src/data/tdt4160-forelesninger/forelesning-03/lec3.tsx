@@ -404,7 +404,7 @@ export function Tema34() {
 
       <Kort nr={5} tittel="Fra kildekode til program i minnet">
         <OppstartFigur />
-        <p className="t4160-merk">Blå er verktøy. Grå er filer. Pseudoinstruksjoner som mv og li byttes ut med ekte instruksjoner under assembleringen.</p>
+        <p className="t4160-merk">Blå er verktøy. Grå er filer. Pseudoinstruksjoner som mv og li byttes ut med ekte instruksjoner under assembleringen. Krysskompilering betyr at du kompilerer for et annet instruksjonssett enn maskinen du står på.</p>
         <div className="t4160-kort-rad">
           <div className="t4160-kort">
             <strong>Statisk linking</strong>
@@ -415,6 +415,23 @@ export function Tema34() {
             <span>Loaderen lager en tabell med pekere. Biblioteket deles mellom programmer på samme system, og lastes ved første kall.</span>
           </div>
         </div>
+      </Kort>
+
+      <Kort nr={6} tittel="Synkronisering: bare én prosessor av gangen">
+        <p>Når to prosessorer kan skrive til samme minnested, må lesing og skriving av en verdi skje uten at noen skriver imellom. Den koden kalles en <span className="t4160-nokkel">kritisk seksjon</span>.</p>
+        <div className="t4160-kort-rad">
+          <div className="t4160-kort">
+            <strong>lr.w</strong>
+            <span>Leser minneverdien og reserverer adressen.</span>
+            <KodeLinje linje="lr.w x5, (x10)" />
+          </div>
+          <div className="t4160-kort">
+            <strong>sc.w</strong>
+            <span>Skriver bare hvis ingen har skrevet til adressen etter lr.w. Resultatet i rd er 0 ved suksess, og ikke 0 ved feil.</span>
+            <KodeLinje linje="sc.w x6, x7, (x10)" />
+          </div>
+        </div>
+        <p className="t4160-merk">Grunnforståelse: du må vite hva parene gjør. Du trenger ikke kunne skrive dem utenat.</p>
       </Kort>
 
       <section>
