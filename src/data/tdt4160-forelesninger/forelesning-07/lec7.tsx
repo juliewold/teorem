@@ -112,6 +112,16 @@ export function Tema71() {
         <p>Klokkeperioden er det tregeste steget. Er stegene like lange, blir speedupen nær antall steg. Er de ulike, blir speedupen mindre.</p>
         <p>Med 800 ps i enkeltsyklus og fem like lange steg: 800 ps / 5 = 160 ps, altså ideelt 5 ganger raskere. Stegene i forelesningen har 200 ps som lengste steg, så speedupen blir 800 / 200 = 4.</p>
       </Kort>
+
+      <Kort nr={5} tittel="Oppstartskostnad: n − 1 sykler ekstra">
+        <p>Det tar n − 1 sykler å fylle et n-stegs samlebånd. Deretter blir én instruksjon ferdig per sykel. Antall sykler blir derfor antall instruksjoner pluss n − 1.</p>
+        <div className="t4160-regning">
+          <div className="t4160-regning-linje">5 steg, 96 instruksjoner: 96 + 4 = 100 sykler</div>
+          <div className="t4160-regning-linje">10 steg, 91 instruksjoner: 91 + 9 = 100 sykler</div>
+          <div className="t4160-regning-linje">10 steg, 991 instruksjoner: 991 + 9 = 1000 sykler</div>
+          <div className="t4160-regning-svar">Flere steg gir lengre oppstart i sykler. Oppstarten betyr mest for korte programmer.</div>
+        </div>
+      </Kort>
     </div>
   );
 }
