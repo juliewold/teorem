@@ -153,9 +153,11 @@ export function Tema52() {
       </Kort>
 
       <Kort nr={3} tittel="Bærtallet ripler gjennom bitene">
-        <Rad figur={<FigurRippel a={6} b={7} cin={0} />} tekst="Fire fulladdere i rekke for 6 + 7. Hver bit viser bærtallet inn og ut.">
-          <p>CarryOut fra bit 0 blir CarryIn til bit 1, og så videre. Det er den samme tabellen som over, bare med kretser.</p>
-        </Rad>
+        <figure className="t4160-figur-wrap">
+          <FigurRippel a={6} b={7} cin={0} />
+          <figcaption>Fire fulladdere i rekke for 6 + 7. Hver bit viser bærtallet inn og ut.</figcaption>
+        </figure>
+        <p>CarryOut fra bit 0 blir CarryIn til bit 1, og så videre. Det er den samme tabellen som over, bare med kretser.</p>
         <p className="t4160-merk">Denne kretsen kalles ripple-carry. Læreboken har en raskere variant, carry lookahead, i seksjon A.6. Den kan hoppes over. Addertre for multiplikasjon forklares i tema 5.5.</p>
         <p>Prøv selv: bytt bitene i a og b. Bærtallene per bit viser hvordan addisjonen går.</p>
         <SimFlerbitAdder />
