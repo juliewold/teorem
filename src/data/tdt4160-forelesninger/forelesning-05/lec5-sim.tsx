@@ -185,7 +185,7 @@ export function SimMultiplikasjon() {
   const sekvens = multiplikasjonsSteg(md, mr, 4);
   const naa = steg === 0 ? null : sekvens[steg - 1];
   const produkt = naa ? naa.produkt : 0;
-  // Etter steg s er multiplicand skiftet venstre og multiplier skiftet høyre, slik lysarkene viser det.
+  // Etter steg s er multiplicand skiftet venstre og multiplier skiftet høyre, slik forelesningen viser det.
   const multiplicandNaa = naa ? (naa.multiplicand << 1) & 0xff : md & 0xff;
   const multiplierNaa = naa ? naa.multiplier >> 1 : mr & 0xf;
   const reset = () => setSteg(0);
@@ -244,7 +244,7 @@ export function SimDivisjon() {
   const forrige = gyldig && steg > 0 ? sekvens[steg - 1] : null;
   const rest = forrige ? forrige.restEtter : u;
   const kvot = forrige ? forrige.kvotientEtter : 0;
-  // Divisoren ligger i de øverste bitene og skiftes høyre hvert steg, slik lysarkene viser det.
+  // Divisoren ligger i de øverste bitene og skiftes høyre hvert steg, slik forelesningen viser det.
   const skiftet = gyldig ? ((d << n) & 0xff) >> steg : 0;
   const neste = gyldig && steg < sekvens.length ? sekvens[steg] : null;
   const { kvotient, rest: slutrest } = gyldig ? divisjon(u, d, n) : { kvotient: 0, rest: 0 };

@@ -347,7 +347,7 @@ export function SimKontrollfare() {
 
 // ---- Simulering 6: 1-bit og 2-bit prediksjon med redigerbar sekvens ----
 
-// Tilstandsdiagrammet for prediktoren, tegnet som i læreboken og lysark 38. Tilstand 3 og 2 forutsier tatt, 1 og 0 forutsier ikke tatt.
+// Tilstandsdiagrammet for prediktoren, tegnet som i læreboken og forelesningen. Tilstand 3 og 2 forutsier tatt, 1 og 0 forutsier ikke tatt.
 // Tilstandene 3 og 0 er «sterke». En feil fra en sterk tilstand flytter bare til en svak tilstand, og prediksjonen endres først ved neste feil.
 function FigurTilstander({ p, aktiv }: { p: "1-bit" | "2-bit"; aktiv: number | null }) {
   const linje = { stroke: "var(--muted)", strokeWidth: 1.6, fill: "none" } as const;
