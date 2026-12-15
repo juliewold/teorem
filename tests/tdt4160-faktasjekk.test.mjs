@@ -79,9 +79,10 @@ test("F1 T1.2: applikasjonsprogramvare og systemprogramvare er definert", async 
 
 test("F1 øvinger: bare bekreftede opplysninger om øvingene", async () => {
   const kilde = await les("forelesning-01/lec1.tsx");
-  assert.ok(kilde.includes("Fristen er kl. 16:00 fredag."), "fristen mangler");
+  assert.ok(!kilde.includes("16:00"), "klokkeslett for frist finnes, men er ikke bekreftet av forelesningen");
+  assert.ok(kilde.includes("Alle øvingene må være godkjent for å gå opp til eksamen"), "krav om godkjente øvinger mangler");
+  assert.ok(kilde.includes("uke 36 til og med uke 46"), "ukeperioden for øvingene mangler");
   assert.ok(kilde.includes("INGInious") && kilde.includes("Ripes"), "innleveringssystem eller simulator mangler");
-  assert.ok(!kilde.includes("uke 36") && !kilde.includes("uke 35"), "ukenummer som ikke er bekreftet finnes fortsatt");
 });
 
 // ---- Forelesning 2 ----
