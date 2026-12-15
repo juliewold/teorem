@@ -355,7 +355,7 @@ export function Tema114() {
       </Kort>
 
       <Kort nr={2} tittel="Hva skjer ved sidefeil">
-        <p>En sidefeil skjer når load-instruksjonen treffer en side som ikke er i minnet. Lysarkene viser tre steg:</p>
+        <p>En sidefeil skjer når load-instruksjonen treffer en side som ikke er i minnet. Det skjer i tre steg:</p>
         <ol className="t4160-kjede-vertikal">
           <li><span className="t4160-steg-nr">1</span>Prosessoren fullfører de eldre instruksjonene og gir et unntak. PC peker på load-instruksjonen.</li>
           <li><span className="t4160-steg-nr">2</span>Operativsystemet bytter til systemmodus, lagrer tilstanden til prosessen, henter siden fra disk, oppdaterer sidetabellen og TLB-en, og bytter tilbake.</li>

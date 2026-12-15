@@ -283,7 +283,7 @@ export function Tema123() {
       <Kort nr={2} tittel="Flerkjerneprosessorer">
         <p>
           En flerkjerneprosessor er et delt minne-system. Hver kjerne har private L1- og L2-cacher. L2-cachene er koblet til en delt siste cache (LLC) via et nettverk på brikken (NoC).
-          Bom i LLC går til minnekontrolleren og hovedminnet. Tallene fra lysarkene: L1 er rundt 32 kiB og har en trefftid på rundt 3 klokkesykler, og L2 er rundt 1 MiB.
+          Bom i LLC går til minnekontrolleren og hovedminnet. Typiske størrelser: L1 er rundt 32 kiB og har en trefftid på rundt 3 klokkesykler, og L2 er rundt 1 MiB.
           L1 er liten fordi den må være rask, og L2 er større fordi den tåler litt lengre tid.
         </p>
       </Kort>

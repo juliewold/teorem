@@ -16,7 +16,7 @@ import { SimIntro } from "../shared/simulering";
 type ProgramNavn = keyof typeof PROGRAM;
 
 const PROGRAM_VALG: { navn: ProgramNavn; tekst: string }[] = [
-  { navn: "kontroll", tekst: "Slides: add, lw, beq" },
+  { navn: "kontroll", tekst: "Kontrolleksempel: add, lw, beq" },
   { navn: "d25", tekst: "D25 6.1: sw, lw, addi, beq" },
   { navn: "d23", tekst: "23D 4a: add, sw, lw, sub" },
   { navn: "k24", tekst: "K24 3.2: fem instruksjoner" },
@@ -51,7 +51,7 @@ export function SimSammenligning() {
   ];
   return (
     <div className="t4160-sim">
-      <SimIntro eksempel={"To prosessorer, enkeltsyklus og samlebånd, kjører samme program. Vi sammenligner tiden og finner speedup."} gitt={"Programmet du velger: slides, D25 oppgave 6.1, 23D oppgave 4a, K24 oppgave 3.2, eller egne instruksjoner. Klokkeperiodene følger modellen."} finn={"Sykler, klokkeperiode og total tid for hver prosessor, og speedup for samlebåndet."} />
+      <SimIntro eksempel={"To prosessorer, enkeltsyklus og samlebånd, kjører samme program. Vi sammenligner tiden og finner speedup."} gitt={"Programmet du velger: kontrolleksemplet, D25 oppgave 6.1, 23D oppgave 4a, K24 oppgave 3.2, eller egne instruksjoner. Klokkeperiodene følger modellen."} finn={"Sykler, klokkeperiode og total tid for hver prosessor, og speedup for samlebåndet."} />
       <div className="t4160-sim-kontroll">
         <Programvalg valgt={valgt} onVelg={setValgt} />
         <p className="t4160-sim-merk">{program.length} instruksjoner: {program.map(mnemonic).join(", ")}</p>

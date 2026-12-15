@@ -205,8 +205,8 @@ export function Tema93() {
         </ul>
         <p className="t4160-merk">
           Læreboken (figur 4.73) deler stegene i tre: in-order issue, out-of-order execute og in-order commit. Læreboken bruker «issue» om steget der
-          instruksjonen kopieres inn i en reservation station, og det er det vi kaller dispatch. Slidene bruker «issue» om steget der instruksjonen
-          forlater issue buffer. Vi følger slidene for ordet, og læreboken for figuren.
+          instruksjonen kopieres inn i en reservation station, og det kalles dispatch her. «Issue» brukes her om steget der instruksjonen
+          forlater issue buffer. Figuren følger læreboken.
         </p>
       </Kort>
 
@@ -343,8 +343,8 @@ export function Tema96() {
           <FigurLokalitet />
         </div>
         <p>
-          Løkka på slide 22 går gjennom tabellen med <code>addi x1, x1, 4</code>. Hver iterasjon bruker den samme koden, og hver adresse
-          er 4 byte etter den forrige. Figuren over viser den samme ideen for C-eksemplet på slide 42.
+          Løkka går gjennom tabellen med <code>addi x1, x1, 4</code>. Hver iterasjon bruker den samme koden, og hver adresse
+          er 4 byte etter den forrige. Figuren over viser den samme ideen for C-eksemplet.
         </p>
         <ProvSelv
           sporsmal={<p>Hvorfor er det nyttig at tabellen ligger i nabominner, når løkka leser én adresse om gangen?</p>}

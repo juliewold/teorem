@@ -1068,7 +1068,7 @@ export function OversiktF2() {
         {
           tittel: "Pensum",
           children: (
-            <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Læringsutbyttet peker til kapittel 1.6–1.9 for T1.3, kapittel 1.8 og 1.11 for T1.4, og kapittel 2.1–2.7 for T2.1. Lysarkene for tema 2.2 viser til kapittel 2.4 og 2.6.</p>
+            <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Læringsutbyttet peker til kapittel 1.6–1.9 for T1.3, kapittel 1.8 og 1.11 for T1.4, og kapittel 2.1–2.7 for T2.1. Tema 2.2 følger kapittel 2.4 og 2.6.</p>
           ),
         },
         {
