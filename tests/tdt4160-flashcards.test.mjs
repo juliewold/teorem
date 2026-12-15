@@ -5,7 +5,7 @@ import katex from "katex";
 
 import { tdt4160Cards } from "../src/data/flashcards/tdt4160Cards.ts";
 import { buildFlashcardFields, emptyForm } from "../src/hooks/admin/flashcardFormLogic.ts";
-import { buildSeedSql, cardId, MIGRATION_PATH } from "../scripts/tdt4160-flashcard-seed.mjs";
+import { buildRenewalSql, cardId, MIGRATION_PATH } from "../scripts/tdt4160-flashcard-seed.mjs";
 
 const TEMAER = [
   "Introduksjon og ytelse",
@@ -63,16 +63,24 @@ test("the registry has at least twenty figure keys", () => {
 
 test("the committed migration matches the card source", async () => {
   const committed = await readFile(MIGRATION_PATH, "utf8");
-  assert.equal(committed, buildSeedSql(), "run node scripts/tdt4160-flashcard-seed.mjs");
+  assert.equal(committed, buildRenewalSql(), "run node scripts/tdt4160-flashcard-seed.mjs");
 });
 
-test("the migration only inserts, never changes or deletes existing rows", async () => {
+test("the renewal migration updates by slug, keeps IDs and stops before deleting cards with progress", async () => {
   const sql = await readFile(MIGRATION_PATH, "utf8");
-  assert.doesNotMatch(sql, /\bUPDATE\b/);
-  assert.doesNotMatch(sql, /\bDELETE\b/);
-  assert.match(sql, /ON CONFLICT DO NOTHING/);
-  assert.match(sql, /RAISE EXCEPTION/, "missing tema must stop the migration");
+  assert.match(sql, /UPDATE public\.flashcards f/, "existing cards are updated, not replaced");
+  assert.match(sql, /f\.slug = c\.slug/, "cards are matched by slug, so IDs and progress are kept");
+  assert.match(sql, /flashcard_progress/, "deletion must check for progress first");
+  assert.match(sql, /RAISE EXCEPTION 'TDT4160 flashcard renewal: % progress rows/);
+  assert.match(sql, /RAISE EXCEPTION 'TDT4160 flashcard renewal: % tema\/undertema missing/, "missing tema must stop the migration");
   assert.match(sql, /standard_conforming_strings = on/);
+  assert.match(sql, new RegExp(`expected ${tdt4160Cards.length} cards`), "the final count must match the source");
+});
+
+test("the bank contains no calculation tasks", () => {
+  for (const card of tdt4160Cards) {
+    assert.doesNotMatch(card.question, /regn ut|beregn |utled/i, `${card.slug}: calculation or derivation`);
+  }
 });
 
 test("the admin keeps the figure key when a card is saved", async () => {
