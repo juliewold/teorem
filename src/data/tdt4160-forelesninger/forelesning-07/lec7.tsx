@@ -8,6 +8,7 @@ import { EksamenD23Avhengigheter, EksamenD25Forklaring, EksamenD25Kontroll, Eksa
 import { FigurDatastiEnkel, FigurFarer, FigurKontrollord, FigurStegRekke, FigurTidSammenligning, StegBrikke } from "./lec7-visuelt";
 import { SimKontrollord, SimSammenligning, SimSamleband, SimYtelse } from "./lec7-sim";
 import { PROGRAM, STEG, samlebandSykler, stegVed, type Steg } from "./lec7-logikk";
+import { Klokkeoversikt, type KlokkeRad, type KlokkeSteg } from "../shared/klokkesyklus";
 
 // Forelesning 7: samlebåndsprosessoren med fem steg. Eksamen styrer innholdet, og figurene og simuleringene
 // forklarer hvert steg. Rollefargene er de samme som i forelesning 3 til 6, og hvert steg har sin egen farge.
@@ -42,6 +43,15 @@ const EKSEMPEL_VERDI: Record<Steg, string>[] = [
   { IF: "Henter instruksjonen", ID: "Leser x7 = 3 og x8 = 4", EX: "ALU: 3 − 4 = −1, så Zero = 0", MEM: "Zero = 0, så hoppet tas ikke", WB: "Gjør ingenting" },
 ];
 
+// Samme oversikt som i resten av TDT4160: instruksjonene nedover, klokkesyklusene bortover, og hver celle viser steget.
+const KLOKKE_STEG: Record<Steg, KlokkeSteg> = { IF: "I", ID: "D", EX: "E", MEM: "M", WB: "W" };
+const KLOKKE_RADER: KlokkeRad[] = EKSEMPEL.map((ins, i) => ({
+  navn: `I${i + 1}`,
+  tekst: ins.tekst,
+  k: i,
+  celler: Array.from({ length: samlebandSykler(EKSEMPEL.length) }, (_, c) => ({ c: c + 1, s: stegVed(i, c + 1) })).flatMap(({ c, s }) => (s ? [{ c, s: KLOKKE_STEG[s] }] : [])),
+}));
+
 // Klokkesyklustabellen med alle syklene synlige. Den valgte sykelen er markert, og fremtidige sykler er nedtonet.
 function KlokkeTabell() {
   const sykler = samlebandSykler(EKSEMPEL.length);
@@ -56,26 +66,7 @@ function KlokkeTabell() {
         <span className="t4160-knapp-etikett">Sykel {valgt} av {sykler}</span>
       </div>
       <div className="t4160-f7-scroll">
-        <div className="t4160-f7-diagram" style={{ gridTemplateColumns: `minmax(170px, max-content) repeat(${sykler}, minmax(44px, 1fr))` }} role="table" aria-label="Klokkesyklustabell for tre instruksjoner">
-          <div className="t4160-f7-celle t4160-f7-hode" role="columnheader">Instruksjon</div>
-          {Array.from({ length: sykler }, (_, c) => (
-            <div key={c} className={`t4160-f7-celle t4160-f7-hode${c + 1 === valgt ? " is-aktiv" : ""}`} role="columnheader">{c + 1}</div>
-          ))}
-          {EKSEMPEL.map((ins, i) => (
-            <div key={i} className="t4160-f7-rad-diagram" style={{ display: "contents" }}>
-              <div className={`t4160-f7-celle t4160-f7-instr${stegVed(i, valgt) ? " is-i-gang" : ""}`} role="rowheader"><code>I{i + 1}</code> {ins.tekst}</div>
-              {Array.from({ length: sykler }, (_, c) => {
-                const steg = stegVed(i, c + 1);
-                const klasse = c + 1 === valgt ? " is-aktiv" : c + 1 > valgt ? " is-fremtid" : "";
-                return (
-                  <div key={c} className={`t4160-f7-celle${klasse}`} role="cell">
-                    {steg && <StegBrikke steg={steg} />}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
+        <Klokkeoversikt rader={KLOKKE_RADER} sykler={sykler} aktiv={valgt} tittel="Klokkesyklustabell for tre instruksjoner" />
       </div>
       <ul className="t4160-f7-stegliste" aria-live="polite">
         {aktive.map(({ i, steg }) => (
