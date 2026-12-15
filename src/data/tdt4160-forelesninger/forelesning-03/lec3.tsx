@@ -423,12 +423,12 @@ export function Tema34() {
           <div className="t4160-kort">
             <strong>lr.w</strong>
             <span>Leser minneverdien og reserverer adressen.</span>
-            <KodeLinje linje="lr.w x5, (x10)" />
+            <code className="t4160-kodelinje">lr.w x5, (x10)</code>
           </div>
           <div className="t4160-kort">
             <strong>sc.w</strong>
             <span>Skriver bare hvis ingen har skrevet til adressen etter lr.w. Resultatet i rd er 0 ved suksess, og ikke 0 ved feil.</span>
-            <KodeLinje linje="sc.w x6, x7, (x10)" />
+            <code className="t4160-kodelinje">sc.w x6, x7, (x10)</code>
           </div>
         </div>
         <p className="t4160-merk">Grunnforståelse: du må vite hva parene gjør. Du trenger ikke kunne skrive dem utenat.</p>
