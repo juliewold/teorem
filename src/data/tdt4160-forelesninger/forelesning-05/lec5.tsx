@@ -308,6 +308,7 @@ export function Tema55() {
         </Steg>
         <p>Kvotient 4, og rest 1. Sjekk: 3 · 4 + 1 = 13.</p>
         <p>Maskinvaren gjør det samme, én kvotientbit om gangen. Divisoren skiftes høyre hvert steg, og rest sammenlignes med den. Er differansen negativ, beholdes forrige rest og kvotientbiten blir 0. Ellers blir rest differansen og kvotientbiten blir 1.</p>
+        <p>Samme metode på 0110 1000 (104) delt på 1110 (14) gir kvotient 0111 (7) og rest 0110 (6). Sjekk: 14 · 7 + 6 = 104.</p>
         <SimDivisjon />
       </Kort>
 
