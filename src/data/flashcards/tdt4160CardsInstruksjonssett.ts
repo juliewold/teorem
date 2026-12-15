@@ -6,6 +6,7 @@ import type { TdtCard } from "./tdt4160Cards.ts";
 const RISC = { topic: "Instruksjonssett", subtopic: "RISC-V og maskinkode" } as const;
 const BIN = { topic: "Instruksjonssett", subtopic: "Binære tall og 2-komplement" } as const;
 const FLOW = { topic: "Instruksjonssett", subtopic: "Kontrollflyt og funksjonskall" } as const;
+const MINNEKART = { topic: "Instruksjonssett", subtopic: "Minnekart og oppstart av programmer" } as const;
 
 export const tdt4160CardsInstruksjonssett: TdtCard[] = [
   // ---- Binære tall og 2-komplement --------------------------------------------------------------------
@@ -155,7 +156,7 @@ export const tdt4160CardsInstruksjonssett: TdtCard[] = [
   {
     slug: "tdt4160-riscv-format-addi", ...RISC,
     question: "Hvilket instruksjonsformat har addi, og hvilke felt har det?",
-    answer: "I-format: opcode, rd, funct3, rs1 og et 12-bit immediate.",
+    answer: "I-format: opcode, rd, funct3, rs1 og et 12-bit immediate",
     explanation: "addi x1, x2, 5 legger et konstant tall til rs1 og skriver resultatet i rd.",
     distractors: ["R-format", "S-format", "B-format"],
   },
@@ -163,19 +164,19 @@ export const tdt4160CardsInstruksjonssett: TdtCard[] = [
     slug: "tdt4160-riscv-format-sw", ...RISC,
     question: "Hvilket instruksjonsformat har sw, og hvorfor finnes det ikke et rd-felt?",
     answer:
-      "S-format. Lagring skriver til minnet, og har ingen destinasjonsregister. Adressen er rs1 + immediate, og verdien som skrives kommer fra rs2.",
+      "S-format. Lagring skriver til minnet, og har ingen destinasjonsregister. Adressen er rs1 + immediate, og verdien som skrives kommer fra rs2",
     distractors: ["I-format", "R-format", "U-format"],
   },
   {
     slug: "tdt4160-riscv-format-lw", ...RISC,
     question: "Hvilket instruksjonsformat har lw?",
-    answer: "I-format. lw leser fra minnet og skriver til rd, og adressen er rs1 + et 12-bit immediate.",
+    answer: "I-format. lw leser fra minnet og skriver til rd, og adressen er rs1 + et 12-bit immediate",
     distractors: ["S-format", "R-format", "B-format"],
   },
   {
     slug: "tdt4160-riscv-maskinkode-r-opcode", ...RISC,
     question: "Hva er opcode for R-type-instruksjoner i RISC-V?",
-    answer: "$0110011_2$ (0x33).",
+    answer: "$0110011_2$ (0x33)",
     explanation: "Opcode for R-type er bit 6 til 0. Det er funct3 og funct7 som velger add, sub, and, or, xor og andre.",
     distractors: ["$0000011_2$ (0x03)", "$0100011_2$ (0x23)", "$1100011_2$ (0x63)"],
   },
@@ -207,7 +208,7 @@ export const tdt4160CardsInstruksjonssett: TdtCard[] = [
     answer:
       "ble hopper til målet hvis $x1 \\leq x2$ (less than or equal).\n" +
       "Den tilsvarer $\\texttt{bge x2, x1, mål}$, der operandene er byttet om.",
-    explanation: "ble står ikke på referansekortet. Den er en pseudoinstruksjon, så den må oversettes til ordinære instruksjoner.",
+    explanation: "ble står under «Jumps and branch aliases» på referansekortet. Den er en pseudoinstruksjon, og assembleren oversetter den til bge med operandene byttet om.",
   },
   {
     slug: "tdt4160-pseudo-mv-li-j", ...RISC,
@@ -270,5 +271,60 @@ export const tdt4160CardsInstruksjonssett: TdtCard[] = [
       "Målet er PC + immediate. Immediate er et multippel av 2, siden instruksjonene ligger på partallsadresser.\n" +
       "Bit 0 i immediate er alltid 0, og den utelates i kodingen.",
     explanation: "Immediate er delt i flere felt i B-format. Det er derfor ikke rett frem å lese det direkte fra ordet.",
+  },
+  // ---- Designprinsipper, adressering og minnekart ------------------------------------------------------
+  {
+    slug: "tdt4160-designprinsipper", ...RISC,
+    question: "Hva er de tre designprinsippene for instruksjonssettdesign?",
+    answer:
+      "1. Regelmessighet forenkler: få formater og fast lengde på instruksjonene gjør maskinvaren enklere.\n" +
+      "2. Mindre er raskere: få registre gir raskere tilgang, og mange registre gjør tilgangen treg.\n" +
+      "3. Gode løsninger krever gode kompromiss: for eksempel deles immediate-feltet i S- og B-format, slik at rs1 og rs2 står på samme plass i alle formatene.",
+  },
+  {
+    slug: "tdt4160-adressemoder", ...RISC,
+    question: "Hvilke fire adressemodi har RISC-V?",
+    answer:
+      "- Konstantbasert: verdien står i instruksjonen som immediate\n" +
+      "- Registerbasert: operanden ligger i et register\n" +
+      "- Grunnadressebasert: adressen er innholdet i et register pluss et immediate, for eksempel lw og sw\n" +
+      "- PC-relativ: adressen er PC pluss et immediate, for eksempel hopp med beq og jal",
+  },
+  {
+    slug: "tdt4160-minnekart", ...MINNEKART,
+    question: "Hva er RISC-Vs minnekart, og hva ligger i de ulike segmentene?",
+    answer:
+      "- Tekst: programkoden\n" +
+      "- Statiske data: globale variabler\n" +
+      "- Heap: dynamiske data fra malloc og new. Heapen vokser mot høyere adresser.\n" +
+      "- Stakk: funksjonskall og lokale variabler. Stakken vokser mot lavere adresser.\n" +
+      "Hvis stakken møter dynamisk allokerte data, oppstår stack overflow.",
+  },
+  {
+    slug: "tdt4160-statisk-dynamisk-data", ...MINNEKART,
+    question: "Hva er forskjellen mellom statiske og dynamiske data?",
+    answer:
+      "- Statiske data: størrelse og plass bestemmes når programmet kompileres, for eksempel globale variabler.\n" +
+      "- Dynamiske data: bestemmes mens programmet kjører, og allokeres på heapen med malloc eller new.",
+  },
+  {
+    slug: "tdt4160-tekst-representasjon", ...MINNEKART,
+    question: "Hvordan representeres tekst i en datamaskin?",
+    answer:
+      "Hver bokstav representeres som et tall. ASCII bruker 8 bit (en byte) per tegn. Unicode bruker typisk 16 bit per tegn (et halvord).",
+  },
+  {
+    slug: "tdt4160-statisk-dynamisk-linking", ...MINNEKART,
+    question: "Hva er forskjellen mellom statisk og dynamisk linking?",
+    answer:
+      "- Statisk linking: linkeren kopierer bibliotekrutinene inn i det kjørbare programmet. Hvert program får da sin egen kopi.\n" +
+      "- Dynamisk linking: bibliotekene deles mellom programmer på samme system, og lastes ved kjøring.",
+  },
+  {
+    slug: "tdt4160-bitvis-and-or", ...BIN,
+    question: "Hva gjør bitvis AND og OR, og hvordan brukes AND til å hente ut bit?",
+    answer:
+      "Bitvis AND gir 1 på en bit bare når begge inngangene er 1. Bitvis OR gir 1 når minst én av inngangene er 1.\n" +
+      "Med AND og en maske, der 1 står på bitene du vil ha, nuller du alle andre bit. Dermed kan du hente ut bitene du er interessert i.",
   },
 ];

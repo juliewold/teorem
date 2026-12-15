@@ -55,7 +55,7 @@ export const tdt4160CardsSamleband: TdtCard[] = [
     answer:
       "Speedup nærmer seg antall steg bare når stegene er like lange, og det ikke finnes farer.\n" +
       "I praksis gir farer, stall og flush, og ulik lengde på stegene, lavere speedup.",
-    explanation: "Speedup måles mot en enkeltsykelprosessor med samme klokkefrekvens. Samlebåndet må derfor være like raskt per klokkesyklus.",
+    explanation: "Speedup er forholdet mellom klokkeperioden og CPI-en til de to prosessorene. Ulik steglengde gir en lengre klokkeperiode, og CPI over 1 trekker speedupen ned.",
   },
   {
     slug: "tdt4160-pipeline-klokkeperiode", ...PIPE,
@@ -137,8 +137,8 @@ export const tdt4160CardsSamleband: TdtCard[] = [
     slug: "tdt4160-forwarding-vs-stall", ...FARE,
     question: "Når er forwarding nok, og når trengs stall?",
     answer:
-      "Forwarding er nok når verdien finnes et sted i pipelinen før den trengs i EX.\n" +
-      "Ved lastbruk-fare trengs stall, fordi verdien fra lw først er klar etter MEM, men instruksjonen som bruker den er i EX allerede.",
+      "Forwarding er nok når verdien er beregnet eller lest i et steg før den trengs i EX.\n" +
+      "Ved lastbruk-fare trengs stall, fordi verdien fra lw først er klar etter MEM, og den avhengige instruksjonen må være i EX samtidig.",
   },
   {
     slug: "tdt4160-lastbruk-fare", ...FARE,
@@ -165,7 +165,7 @@ export const tdt4160CardsSamleband: TdtCard[] = [
     slug: "tdt4160-stall-vs-flush", ...FARE,
     question: "Hva er forskjellen mellom stall og flush?",
     answer:
-      "- Stall: holder tilbake en instruksjon i ett eller flere steg, og lar instruksjonene foran gå videre.\n" +
+      "- Stall: holder en instruksjon tilbake i sitt steg, mens instruksjonene som allerede er lenger fremme i samlebåndet fortsetter.\n" +
       "- Flush: fjerner instruksjoner som allerede er hentet inn i samlebåndet, for eksempel etter et tatt hopp som ble predikert feil.",
   },
   {
@@ -270,5 +270,71 @@ export const tdt4160CardsSamleband: TdtCard[] = [
       "- Superskalar utførelse\n" +
       "- Out-of-order-utførelse med spekulasjon",
     explanation: "Sammenlignet med flerkjerneprosessorer utnytter ILP parallellitet i ett program uten at programmereren må skrive parallelle programmer.",
+  },
+  // ---- Fordeler, oppstart og balanse ----------------------------------------------------------------------
+  {
+    slug: "tdt4160-samleband-fordeler-ulemper", ...PIPE,
+    question: "Hva er fordeler og ulemper med samlebåndsprosessoren sammenlignet med flersykel og enkeltsykel?",
+    answer:
+      "- Fordeler: høy gjennomstrømning, og kortere klokkeperiode enn enkeltsykelprosessoren.\n" +
+      "- Ulemper: mer maskinvare (samlebåndsregistre), farer som krever stall og flush, og oppstartskostnad og ubalanse mellom stegene gir lavere ytelse.",
+  },
+  {
+    slug: "tdt4160-oppstartskostnad", ...PIPE,
+    question: "Hvorfor tar det n − 1 klokkesykler før et n-stegs samlebånd er fullt?",
+    answer:
+      "Den første instruksjonen må gå gjennom alle stegene først, og hver ny instruksjon starter én syklus etter den forrige. Det tar derfor n − 1 sykluser før alle stegene er i gang.\n" +
+      "Oppstartskostnaden betyr mest for korte programmer.",
+  },
+  {
+    slug: "tdt4160-balanse-samleband", ...PIPE,
+    question: "Hvordan påvirker balansen mellom stegene ytelsen i et samlebånd?",
+    answer:
+      "Klokkeperioden er lengden på det tregeste steget. Hvis stegene har ulik lengde, må de raskere vente, og samlebåndet blir ikke fullt utnyttet.\n" +
+      "Perfekt balanse gir den største gjennomstrømningen.",
+  },
+
+  // ---- Strategier for farer ------------------------------------------------------------------------------
+  {
+    slug: "tdt4160-fire-strategier-farer", ...FARE,
+    question: "Hvilke fire overordnede strategier finnes for å håndtere farer?",
+    answer:
+      "1. Unngåelse: planlegg programmet eller kompilatoren slik at farene ikke oppstår.\n" +
+      "2. Videresending: send verdien direkte fra et senere steg.\n" +
+      "3. Stans: hold tilbake instruksjonene til avhengigheten er løst.\n" +
+      "4. Prediksjon: gjett utfallet, og rett opp hvis gjetningen er feil.",
+  },
+  {
+    slug: "tdt4160-avhengighet-vs-fare", ...FARE,
+    question: "Hva er forskjellen mellom en avhengighet og en fare?",
+    answer:
+      "En avhengighet er en egenskap ved programmet: en instruksjon bruker resultatet av en annen.\n" +
+      "En fare er en avhengighet som faktisk påvirker utførelsen på en gitt prosessor, og gir feil svar eller stall hvis den ikke håndteres.",
+    explanation: "Samme avhengighet kan være en fare på ett samlebånd, og uten betydning på en prosessor som kjører instruksjonene langt fra hverandre.",
+  },
+
+  // ---- Static og dynamic multi-issue ---------------------------------------------------------------------
+  {
+    slug: "tdt4160-static-multi-issue", ...HOY,
+    question: "Hva er static multi-issue, og hva er fordeler og ulemper?",
+    answer:
+      "Kompilatoren setter sammen instruksjoner som kan utføres samtidig, i en instruksjonspakke (VLIW).\n" +
+      "- Fordel: maskinvaren blir enklere, fordi den ikke må finne uavhengige instruksjoner selv.\n" +
+      "- Ulempe: kompilatoren må finne mye parallellitet, og koden som er optimalisert for én maskin, passer ikke like godt til en annen.",
+  },
+  {
+    slug: "tdt4160-statisk-vs-dynamisk-multi-issue", ...HOY,
+    question: "Hva er forskjellen mellom static og dynamic multi-issue?",
+    answer:
+      "- Static multi-issue: kompilatoren bestemmer hvilke instruksjoner som utføres samtidig.\n" +
+      "- Dynamic multi-issue: maskinvaren finner uavhengige instruksjoner under kjøring, og kan utføre dem ut av rekkefølge.",
+  },
+  {
+    slug: "tdt4160-tid-og-rom", ...HOY,
+    question: "Hva er forskjellen mellom parallellitet i tid og parallellitet i rom?",
+    answer:
+      "- Parallellitet i tid: samlebånd, der hvert steg jobber med ulike instruksjoner.\n" +
+      "- Parallellitet i rom: superskalar utføring, der flere instruksjoner utføres samtidig i ulike enheter.\n" +
+      "Superskalare samlebånd bruker begge.",
   },
 ];

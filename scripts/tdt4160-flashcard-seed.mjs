@@ -2,7 +2,7 @@
 //
 //   node scripts/tdt4160-flashcard-seed.mjs
 //
-// The output is database/migrations/20261215_tdt4160_flashcard_renewal.sql. The migration brings the TDT4160 bank in
+// The output is database/migrations/20261216_tdt4160_flashcard_qa.sql. The migration brings the TDT4160 bank in
 // the database in line with the source, by slug:
 //   - cards that exist keep their ID and their progress, and get the new text, choices, explanation and figure;
 //   - cards that are missing are inserted with a stable ID derived from the slug;
@@ -16,7 +16,7 @@ import { dirname, resolve } from "node:path";
 
 import { tdt4160Cards } from "../src/data/flashcards/tdt4160Cards.ts";
 
-export const MIGRATION_PATH = "database/migrations/20261215_tdt4160_flashcard_renewal.sql";
+export const MIGRATION_PATH = "database/migrations/20261216_tdt4160_flashcard_qa.sql";
 
 const URL_NAMESPACE = "6ba7b811-9dad-11d1-80b4-00c04fd430c8";
 
