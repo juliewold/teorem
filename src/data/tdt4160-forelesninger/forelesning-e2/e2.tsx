@@ -645,6 +645,7 @@ export function TemaRegistre() {
       <section>
         <h3>Registerfil</h3>
         <p>Skriv til ett register og les to andre samtidig. Verdien skrives først etter klokkeflanken.</p>
+        <p>Store minner bygges ikke av registre. Hovedminnet og hurtigbuffere bygges på andre måter, som F10 viser.</p>
         <RegisterfilKalkulator />
       </section>
 
