@@ -242,3 +242,140 @@
     min-block-size: 4lh;
   }
 }
+
+/*
+ * Practice layout. Only applies inside the practice screen (FlashcardPractice). The topic list uses the same
+ * card and keeps its own layout. The screen fills the window below the page header (height set in FlashcardPractice.tsx).
+ * The stage above it scrolls when content is long. The control panel below never moves.
+ */
+
+/* The screen already fills the window. Without this, the page could scroll down to the footer and move the controls. */
+html:has(.flashcard-practice-page),
+body:has(.flashcard-practice-page) {
+  overflow: hidden;
+}
+
+.flashcard-practice-screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  height: calc(100dvh - 220px);
+}
+
+.flashcard-practice-screen .flashcard-practice-top {
+  flex: none;
+}
+
+.flashcard-practice-screen .flashcard-practice-top .flashcard-end-practice {
+  margin-bottom: 12px;
+}
+
+.flashcard-practice-screen .flashcard-practice-top .flashcard-progress-track {
+  margin-top: 14px;
+}
+
+.flashcard-practice-screen > .flashcard-practice-stage {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 4px 8px;
+}
+
+/* Explanations keep their height. The card takes the free height of the stage and scrolls inside itself when its content is longer. */
+.flashcard-practice-screen > .flashcard-practice-stage > * {
+  flex: none;
+}
+
+.flashcard-practice-screen > .flashcard-practice-stage > .flashcard-practice-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 12px auto 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Lists and code get the same vertical centring as plain text, so the content does not drift to the bottom of a tall card. */
+.flashcard-practice-screen .flashcard-practice-card > .flashcard-card-title {
+  margin: auto 0;
+  width: 100%;
+}
+
+/* Figures keep their proportions and take at most about 40% of the window height, so they leave room for the text. */
+.flashcard-practice-screen .flashcard-practice-card .flashcard-plot {
+  max-width: 100%;
+}
+
+.flashcard-practice-screen .flashcard-practice-card .flashcard-plot svg {
+  width: auto;
+  max-width: 100%;
+  height: min(40dvh, 340px);
+  margin: 0 auto;
+}
+
+.flashcard-practice-screen .flashcard-practice-card .flashcard-figure {
+  max-height: min(40dvh, 320px);
+}
+
+.flashcard-practice-screen > .flashcard-practice-controls {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 4px 6px;
+  border-top: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.flashcard-practice-screen > .flashcard-practice-controls > .flashcard-rating {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+
+.flashcard-practice-screen > .flashcard-practice-controls > .flashcard-practice-navigation {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  flex-direction: row;
+}
+
+.flashcard-practice-screen > .flashcard-practice-controls > .flashcard-practice-navigation > button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+/* Answers are lighter and smaller than questions. Long text gets a smaller size still, so it fits without scrolling. */
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer .flashcard-card-title {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long h2,
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long .flashcard-card-title {
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .flashcard-practice-screen {
+    min-height: 320px;
+  }
+
+  .flashcard-practice-screen .flashcard-practice-top .flashcard-progress-track {
+    margin-top: 10px;
+  }
+
+  .flashcard-practice-screen > .flashcard-practice-stage > .flashcard-practice-card {
+    margin-top: 8px;
+    padding: 22px 18px;
+  }
+
+  .flashcard-practice-screen > .flashcard-practice-controls {
+    gap: 8px;
+    padding-top: 10px;
+  }
+}
