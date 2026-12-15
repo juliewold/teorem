@@ -191,7 +191,7 @@ export const tdt4160CardsEnkeltsykel: TdtCard[] = [
     slug: "tdt4160-ctrl-memwrite", ...KONTROLL,
     question: "Hvilket kontrollsignal må være 1 for at sw skal skrive til minnet?",
     answer:
-      "MemWrite. Datminnet skriver verdien fra rs2 til adressen fra ALU-en på klokkekanten.",
+      "MemWrite. Datminnet skriver verdien fra rs2 til adressen fra ALU-en på klokkekanten",
     distractors: ["MemRead", "RegWrite", "MemtoReg"],
   },
   {

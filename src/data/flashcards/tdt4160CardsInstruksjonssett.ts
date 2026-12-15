@@ -156,7 +156,7 @@ export const tdt4160CardsInstruksjonssett: TdtCard[] = [
   {
     slug: "tdt4160-riscv-format-addi", ...RISC,
     question: "Hvilket instruksjonsformat har addi, og hvilke felt har det?",
-    answer: "I-format: opcode, rd, funct3, rs1 og et 12-bit immediate.",
+    answer: "I-format: opcode, rd, funct3, rs1 og et 12-bit immediate",
     explanation: "addi x1, x2, 5 legger et konstant tall til rs1 og skriver resultatet i rd.",
     distractors: ["R-format", "S-format", "B-format"],
   },
@@ -164,19 +164,19 @@ export const tdt4160CardsInstruksjonssett: TdtCard[] = [
     slug: "tdt4160-riscv-format-sw", ...RISC,
     question: "Hvilket instruksjonsformat har sw, og hvorfor finnes det ikke et rd-felt?",
     answer:
-      "S-format. Lagring skriver til minnet, og har ingen destinasjonsregister. Adressen er rs1 + immediate, og verdien som skrives kommer fra rs2.",
+      "S-format. Lagring skriver til minnet, og har ingen destinasjonsregister. Adressen er rs1 + immediate, og verdien som skrives kommer fra rs2",
     distractors: ["I-format", "R-format", "U-format"],
   },
   {
     slug: "tdt4160-riscv-format-lw", ...RISC,
     question: "Hvilket instruksjonsformat har lw?",
-    answer: "I-format. lw leser fra minnet og skriver til rd, og adressen er rs1 + et 12-bit immediate.",
+    answer: "I-format. lw leser fra minnet og skriver til rd, og adressen er rs1 + et 12-bit immediate",
     distractors: ["S-format", "R-format", "B-format"],
   },
   {
     slug: "tdt4160-riscv-maskinkode-r-opcode", ...RISC,
     question: "Hva er opcode for R-type-instruksjoner i RISC-V?",
-    answer: "$0110011_2$ (0x33).",
+    answer: "$0110011_2$ (0x33)",
     explanation: "Opcode for R-type er bit 6 til 0. Det er funct3 og funct7 som velger add, sub, and, or, xor og andre.",
     distractors: ["$0000011_2$ (0x03)", "$0100011_2$ (0x23)", "$1100011_2$ (0x63)"],
   },
