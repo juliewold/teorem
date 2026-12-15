@@ -467,8 +467,8 @@ export function Tema13() {
         <details className="t4160-utvid">
           <summary>Utvidelse: hva skjer med energien per program?</summary>
           <div className="t4160-utvid-innhold">
-            <p>Et program bruker tiden t = I · CPI · P. Setter vi inn effekt = ½ · C · V² · f og P = 1 / f i energi = effekt · tid, faller f ut:</p>
-            <p><strong>Energi = ½ · C · V² · I · CPI</strong></p>
+            <p>Et program bruker tiden t = I · CPI · P. Setter vi inn effekt ∝ ½ · C · V² · f og P = 1 / f i energi = effekt · tid, faller f ut:</p>
+            <p><strong>Energi ∝ ½ · C · V² · I · CPI</strong></p>
             <p>Lavere klokkefrekvens gir lavere effekt, men lenger tid, og energien per program blir den samme. Lavere spenning reduserer energien per program.</p>
           </div>
         </details>
