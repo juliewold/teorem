@@ -61,8 +61,9 @@ function KlokkeTabell() {
   return (
     <div className="t4160-f7-klokke">
       <div className="t4160-f7-klokke-knapper">
-        <button type="button" className="t4160-knapp" onClick={() => setValgt(c => Math.max(1, c - 1))} disabled={valgt <= 1}>Forrige sykel</button>
-        <button type="button" className="t4160-knapp" onClick={() => setValgt(c => Math.min(sykler, c + 1))} disabled={valgt >= sykler}>Neste sykel</button>
+        <button type="button" className="t4160-knapp" onClick={() => setValgt(c => Math.max(1, c - 1))} disabled={valgt <= 1}>Forrige</button>
+        <button type="button" className="t4160-knapp" onClick={() => setValgt(c => Math.min(sykler, c + 1))} disabled={valgt >= sykler}>Neste</button>
+        <button type="button" className="t4160-knapp" onClick={() => setValgt(1)} disabled={valgt <= 1}>Nullstill</button>
         <span className="t4160-knapp-etikett">Sykel {valgt} av {sykler}</span>
       </div>
       <div className="t4160-f7-scroll">

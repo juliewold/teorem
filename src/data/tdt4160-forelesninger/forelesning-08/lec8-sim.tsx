@@ -268,8 +268,9 @@ export function SimLoadUse() {
           ))}
         </div>
         <div className="t4160-sim-rad">
-          <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.max(1, s - 1))} disabled={aktivSykel <= 1}>Tilbake én sykel</button>
-          <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.min(maks, s + 1))} disabled={aktivSykel >= maks}>Neste sykel</button>
+          <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.max(1, s - 1))} disabled={aktivSykel <= 1}>Forrige</button>
+          <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.min(maks, s + 1))} disabled={aktivSykel >= maks}>Neste</button>
+          <button type="button" className="t4160-knapp" onClick={() => setSykel(1)} disabled={aktivSykel <= 1}>Nullstill</button>
           <span className="t4160-knapp-etikett">Sykel {aktivSykel} av {maks}</span>
         </div>
         <Diagram sim={sim} sykel={aktivSykel} etikett="Load-use i samlebåndsdiagram" />
