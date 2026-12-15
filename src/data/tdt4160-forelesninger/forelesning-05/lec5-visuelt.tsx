@@ -1,5 +1,5 @@
-import { rolleStil } from "../forelesning-03/lec3-farger";
-import { ROLLE_FOR } from "../shared/farger";
+import { rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
+import { ledningFarge, ROLLE_FOR } from "../shared/farger";
 import { enBitAlu, overflytSjekk, tilBitsMsf, type Bit } from "./lec5-logikk";
 
 // Figurer for forelesning 5 (ALU). Fargene er rollefargene fra forelesning 3 og 4:
@@ -58,7 +58,8 @@ function BitRad({ x, y, bits, rolle, w = 26, gap = 4 }: { x: number; y: number; 
 // og verdiene settes på ledningene.
 export function FigurEnBitAlu({ a, b, cin, binvert, op }: { a: Bit; b: Bit; cin: Bit; binvert: Bit; op: 0 | 1 | 2 }) {
   const s = enBitAlu(a, b, cin, binvert, op);
-  const verdiFarge = (v: Bit) => (v === 1 ? INK : MUTED);
+  // Ledninger med signal får rollefargen for signalet, og ledninger uten signal er grå (ledningFarge).
+  const verdiFarge = (v: Bit, rolle: Rolle) => ledningFarge(v === 1, rolle);
   return (
     <Svg w={600} h={500} label={`1-bit ALU med a = ${a}, b = ${b}, CarryIn = ${cin}, Binvert = ${binvert} og Operation = ${op}. Resultat ${s.res}, CarryOut ${s.cout}.`}>
       <g transform="translate(-455 -915)">
@@ -72,9 +73,9 @@ export function FigurEnBitAlu({ a, b, cin, binvert, op }: { a: Bit; b: Bit; cin:
         {/* Inngangene a og b. b går til Binvert-multiplekseren, og ¬b via inverteren */}
         <Tx x={456} y={1016} size={13} bold>{`a = ${a}`}</Tx>
         <Tx x={456} y={1218} size={13} bold>{`b = ${b}`}</Tx>
-        <path d="M475 1022 H720" stroke={verdiFarge(a)} strokeWidth={1.4} fill="none" />
-        <path d="M475 1222 H513" stroke={verdiFarge(b)} strokeWidth={1.4} fill="none" />
-        <path d="M513 1222 H589" stroke={verdiFarge(b)} strokeWidth={1.2} fill="none" />
+        <path d="M475 1022 H720" stroke={verdiFarge(a, ROLLE_FOR.kilde)} strokeWidth={1.4} fill="none" />
+        <path d="M475 1222 H513" stroke={verdiFarge(b, ROLLE_FOR.kilde2)} strokeWidth={1.4} fill="none" />
+        <path d="M513 1222 H589" stroke={verdiFarge(b, ROLLE_FOR.kilde2)} strokeWidth={1.2} fill="none" />
         <path d="M513 1222 V1284 H527" stroke={INK} strokeWidth={1.2} fill="none" />
         <path d="M527 1262 V1306 L563 1284 Z" fill={PANEL} stroke={INK} strokeWidth={1.2} />
         <circle cx={568} cy={1284} r={4} fill={PANEL} stroke={INK} strokeWidth={1.2} />
@@ -82,8 +83,8 @@ export function FigurEnBitAlu({ a, b, cin, binvert, op }: { a: Bit; b: Bit; cin:
         <rect x={589} y={1198} width={56} height={122} rx={28} fill={PANEL} stroke={INK} strokeWidth={1.4} />
         <Tx x={617} y={1226} anchor="middle" size={13} bold>0</Tx>
         <Tx x={617} y={1288} anchor="middle" size={13} bold>1</Tx>
-        <path d="M645 1258 H735" stroke={verdiFarge(s.bi)} strokeWidth={1.4} fill="none" />
-        <Tx x={690} y={1250} anchor="middle" size={12}>{`b' = ${s.bi}`}</Tx>
+        <path d="M645 1258 H735" stroke={verdiFarge(s.bi, ROLLE_FOR.kilde2)} strokeWidth={1.4} fill="none" />
+        <Tx x={690} y={1278} anchor="middle" size={12}>{`b' = ${s.bi}`}</Tx>
 
         {/* Forgreining av a og b til AND, OR og adderen */}
         <circle cx={661} cy={1022} r={3.5} fill={INK} />
@@ -100,18 +101,18 @@ export function FigurEnBitAlu({ a, b, cin, binvert, op }: { a: Bit; b: Bit; cin:
         <Tx x={767} y={1250} anchor="middle" size={20} bold>+</Tx>
         <path d="M767 976 V1186 H767 V1212" stroke={INK} strokeWidth={1.2} fill="none" />
         <Tx x={830} y={958} anchor="middle" size={13}>{`CarryIn = ${cin}`}</Tx>
-        <path d="M767 1277 V1370" stroke={verdiFarge(s.cout)} strokeWidth={1.4} fill="none" />
+        <path d="M767 1277 V1370" stroke={verdiFarge(s.cout, ROLLE_FOR.tilstand)} strokeWidth={1.4} fill="none" />
         <Tx x={767} y={1392} anchor="middle" size={13}>{`CarryOut = ${s.cout}`}</Tx>
 
         {/* Utgangene til Operation-multiplekseren */}
-        <path d="M800 1040 H864" stroke={verdiFarge(s.and)} strokeWidth={1.4} fill="none" />
-        <path d="M800 1140 H864" stroke={verdiFarge(s.or)} strokeWidth={1.4} fill="none" />
-        <path d="M800 1245 H864" stroke={verdiFarge(s.sum)} strokeWidth={1.4} fill="none" />
+        <path d="M800 1040 H864" stroke={verdiFarge(s.and, ROLLE_FOR.mål)} strokeWidth={1.4} fill="none" />
+        <path d="M800 1140 H864" stroke={verdiFarge(s.or, ROLLE_FOR.mål)} strokeWidth={1.4} fill="none" />
+        <path d="M800 1245 H864" stroke={verdiFarge(s.sum, ROLLE_FOR.mål)} strokeWidth={1.4} fill="none" />
         <rect x={864} y={1010} width={54} height={262} rx={27} fill={PANEL} stroke={INK} strokeWidth={1.4} />
         <Tx x={891} y={1044} anchor="middle" size={13} bold>0</Tx>
         <Tx x={891} y={1140} anchor="middle" size={13} bold>1</Tx>
         <Tx x={891} y={1248} anchor="middle" size={13} bold>2</Tx>
-        <path d="M918 1140 H975" stroke={verdiFarge(s.res)} strokeWidth={1.8} fill="none" />
+        <path d="M918 1140 H975" stroke={verdiFarge(s.res, ROLLE_FOR.mål)} strokeWidth={1.8} fill="none" />
         <Tx x={980} y={1145} size={13} bold>{`Result = ${s.res}`}</Tx>
       </g>
     </Svg>
