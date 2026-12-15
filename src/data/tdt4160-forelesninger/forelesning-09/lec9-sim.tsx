@@ -11,9 +11,10 @@ import { SimIntro } from "../shared/simulering";
 function Stegkontroll({ t, maks, sett }: { t: number; maks: number; sett: (n: number) => void }) {
   return (
     <div className="t4160-f9-steg" role="group" aria-label="Velg klokkesyklus">
-      <button type="button" className="t4160-knapp" onClick={() => sett(Math.max(1, t - 1))} disabled={t <= 1}>Forrige syklus</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(Math.max(1, t - 1))} disabled={t <= 1}>Forrige</button>
       <span className="t4160-f9-steg-tekst" aria-live="polite">Syklus {t} av {maks}</span>
-      <button type="button" className="t4160-knapp" onClick={() => sett(Math.min(maks, t + 1))} disabled={t >= maks}>Neste syklus</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(Math.min(maks, t + 1))} disabled={t >= maks}>Neste</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(1)} disabled={t <= 1}>Nullstill</button>
       <input
         type="range" min={1} max={maks} value={t} onChange={e => sett(Number(e.target.value))}
         aria-label="Klokkesyklus" className="t4160-f9-glider"
