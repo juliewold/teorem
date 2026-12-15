@@ -140,7 +140,7 @@ export const tdt4160CardsFlersykel: TdtCard[] = [
     question: "Hva lagrer registrene A og B i flersykelprosessoren?",
     answer:
       "De holder verdiene som er lest fra registerfilen, rs1 og rs2.\n" +
-      "Registerfilen kan ikke brukes direkte av ALU-en i samme syklus som den leses i flersykelprosessoren, så verdiene lagres først.",
+      "ALU-en får inngangene fra A og B i de følgende syklene, og registerfilen er ikke koblet direkte til ALU-en. A og B er derfor mellomlagre som holder verdiene til ALU-en bruker dem.",
   },
   {
     slug: "tdt4160-flersykel-aluout-begrunnelse", ...FSD,
@@ -215,5 +215,32 @@ export const tdt4160CardsFlersykel: TdtCard[] = [
     answer:
       "Hver instruksjon går gjennom flere sykluser, og ALU-en brukes i ulike sykluser til ulike formål: adresseberegning, hopp og operasjonen selv.",
     explanation: "Mellomresultatene lagres i registre (A, B, ALUOut, MDR), slik at ALU-en kan gjenbrukes uten å miste dataene.",
+  },
+  // ---- Kontrollsignaler i flersykelprosessoren ------------------------------------------------------------
+  {
+    slug: "tdt4160-flersykel-kontrollsignaler", ...FSD,
+    question: "Hva styrer kontrollsignalene PCWrite, IorD, IRWrite, ALUSrcA og ALUSrcB i flersykelprosessoren?",
+    answer:
+      "- PCWrite: skriver ny verdi til PC\n" +
+      "- IorD: velger adressen til minnet, enten PC (for instruksjonen) eller ALUOut (for data)\n" +
+      "- IRWrite: lagrer instruksjonen fra minnet i IR\n" +
+      "- ALUSrcA: velger første ALU-inngang, enten A eller PC\n" +
+      "- ALUSrcB: velger andre ALU-inngang, enten B, konstanten 4 eller immediate",
+    explanation: "MemRead, MemWrite, MemToReg og RegWrite styrer resten av stegene. Samme signal kan ha ulik verdi i ulike sykluser.",
+  },
+  {
+    slug: "tdt4160-fixed-point", ...ALU,
+    question: "Hva er fordeler og ulemper med fixed-point-tall sammenlignet med flyttall?",
+    answer:
+      "- Fordeler: enkel maskinvare, og operasjonene er like raske som heltallsaritmetikk. Det trengs ingen eksponent.\n" +
+      "- Ulemper: kommaet står fast, så området og presisjonen er begrenset. Veldig store og veldig små tall kan ikke representeres samtidig.",
+  },
+  {
+    slug: "tdt4160-divisjon-maskinvare", ...ALU,
+    question: "Hvordan implementeres divisjon av binære tall i maskinvare?",
+    answer:
+      "Divisjon gjøres med en løkke som trekker fra divisoren og skifter ett steg hver gang. Hvert steg gir én bit i kvotienten, og det som er igjen til slutt, er resten.\n" +
+      "Divisjon med 0 er ikke lov, og må håndteres som et unntak (avbrudd).",
+    explanation: "Divisjon følger de samme prinsippene som multiplikasjon, men med subtraksjon i stedet for addisjon.",
   },
 ];

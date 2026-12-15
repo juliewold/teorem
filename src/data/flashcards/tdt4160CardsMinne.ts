@@ -222,4 +222,48 @@ export const tdt4160CardsMinne: TdtCard[] = [
     answer:
       "Sidetabellen har rettighetsbit for lesing, skriving og kjøring for hver side. Et forsøk på å bryte reglene gir et unntak til operativsystemet, som avslutter eller stopper programmet.",
   },
+  // ---- Minneteknologier (tillegg) -----------------------------------------------------------------------
+  {
+    slug: "tdt4160-volatilt-minne", ...MHIER,
+    question: "Hva er forskjellen mellom volatilt og ikke-volatilt minne?",
+    answer:
+      "Volatilt minne mister verdiene når strømmen skrus av, for eksempel SRAM og DRAM.\n" +
+      "Ikke-volatilt minne beholder verdiene, for eksempel Flash og magnetiske harddisker.",
+  },
+  {
+    slug: "tdt4160-minneteknologier-kostnad", ...MHIER,
+    question: "Hvordan skiller SRAM, DRAM, Flash og magnetisk disk seg i aksesstid og kostnad per bit?",
+    answer:
+      "- SRAM: raskest, men dyrest per bit. Brukes i cacher.\n" +
+      "- DRAM: tregere, men billigere per bit. Brukes som hovedminne.\n" +
+      "- Flash: ikke-volatilt og billigere per bit enn DRAM, men mye tregere. Brukes i SSD-er og som lagring.\n" +
+      "- Magnetisk disk: billigst per bit, og tregest. Brukes som lagring.",
+    explanation: "Hver teknologi passer til et nivå i minnehierarkiet: rask og dyr nær prosessoren, stor og billig lenger unna.",
+  },
+  {
+    slug: "tdt4160-disk-tilgang", ...MHIER,
+    question: "Hvorfor er ikke magnetisk disk et random access-minne?",
+    answer:
+      "For å lese en adresse må lesehodet flyttes til riktig spor, og platen må rotere til riktig sektor. Ulike adresser tar derfor ulik tid å lese.\n" +
+      "Det lønner seg å lese mye data når hodet først er på riktig sted.",
+  },
+
+  // ---- Hurtigbuffer i samlebånd (tillegg) ----------------------------------------------------------------
+  {
+    slug: "tdt4160-cache-samleband", ...CACHE,
+    question: "Hvordan integreres hurtigbuffere i samlebåndet?",
+    answer:
+      "- Instruksjonscache brukes i IF-steget.\n" +
+      "- Datacache brukes i MEM-steget, for lw og sw.\n" +
+      "- Ved bom stanser samlebåndet, til blokken er hentet fra nivået under.",
+  },
+
+  // ---- Virtuelle maskiner --------------------------------------------------------------------------------
+  {
+    slug: "tdt4160-virtuell-maskin", ...VM,
+    question: "Hva er en virtuell maskin?",
+    answer:
+      "En virtuell maskin er et programvarelag som later som den er en fysisk maskin. Gjesteprogrammene kjører isolert fra hverandre og fra den fysiske maskinen.\n" +
+      "Flere virtuelle maskiner kan dele én fysisk maskin.",
+  },
 ];

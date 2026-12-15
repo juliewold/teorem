@@ -220,7 +220,7 @@ export const tdt4160CardsParallell: TdtCard[] = [
       "- Parallellisering: seriell kode begrenser speedupen (Amdahl). Løses ved å skrive parallelle programmer og minimere den seriell delen.\n" +
       "- Cachekoherens: kopier av samme blokk i ulike cacher kan bli utdaterte. Løses med en koherensprotokoll, for eksempel MSI.\n" +
       "- Synkronisering: kjerner må ikke oppdatere delte data samtidig. Løses med atomiske instruksjoner og låser.\n" +
-      "- Minnekonsistens: rekkefølgen av skrivinger kan se ulik ut for ulike kjerner. Løses med en minnekonsistensmodell og fence-instruksjoner.\n" +
+      "- Minnekonsistens: rekkefølgen av skrivinger kan se ulik ut for ulike kjerner. Løses med en konsistensmodell og synkroniseringsinstruksjoner.\n" +
       "- Minnebåndbredde og effekt: kjernene deler minnet, og båndbredden blir en flaskehals. Løses med store delte cacher, bedre datalokalitet og akseleratorer.",
   },
   {
@@ -239,5 +239,30 @@ export const tdt4160CardsParallell: TdtCard[] = [
       "- Mange enkle kjerner som utfører samme instruksjon på mange dataelementer (SIMT).\n" +
       "- Optimalisert for gjennomstrømning, ikke for lav latens for én tråd.\n" +
       "- Mye av brikken brukes til regnekjerner, og mindre til kontrollogikk og store cacher.",
+  },
+  // ---- Minnekonsistens, delt og distribuert minne (tillegg) ----------------------------------------------
+  {
+    slug: "tdt4160-minnekonsistens", ...KOH,
+    question: "Hva er minnekonsistens, og hvordan skiller det seg fra cachekoherens?",
+    answer:
+      "- Koherens gjelder én minneadresse: alle kjerner må se skrivingene til den adressen i en rimelig rekkefølge.\n" +
+      "- Konsistens gjelder rekkefølgen av operasjoner på ulike adresser. Den bestemmer hvilke rekkefølger som er lovlige, og maskinen må sørge for at bare de lovlige kan oppstå.",
+    explanation: "Konsistensmodellen er avtalen mellom maskinvare og programmerer om hvilke rekkefølger som kan observeres.",
+  },
+  {
+    slug: "tdt4160-delt-vs-distribuert-minne", ...KOH,
+    question: "Hva er forskjellen mellom multiprosessorer med delt minne og med distribuert minne?",
+    answer:
+      "- Delt minne: alle prosessorer deler ett adresserom. Det er enkelt å programmere, men vanskelig å skalere, og koherens og synkronisering må håndteres.\n" +
+      "- Distribuert minne: hver prosessor har sitt eget minne, og prosessorene kommuniserer ved å sende meldinger. Det skalerer bedre, men programmeringen blir mer krevende.",
+  },
+
+  // ---- SIMD (tillegg) ------------------------------------------------------------------------------------
+  {
+    slug: "tdt4160-simd-instruksjoner", ...FLYNN,
+    question: "Hva er SIMD-instruksjoner, og hva brukes de til?",
+    answer:
+      "SIMD-instruksjoner utfører samme operasjon på flere dataelementer samtidig, for eksempel fire 32-bit tall i ett register.\n" +
+      "De brukes til oppgaver der samme operasjon gjøres på mange data, for eksempel bilde-, lyd- og grafikkbehandling.",
   },
 ];

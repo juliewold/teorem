@@ -5,6 +5,7 @@ import type { TdtCard } from "./tdt4160Cards.ts";
 const CPU = { topic: "Introduksjon og ytelse", subtopic: "CPU-tid og speedup" } as const;
 const TYPER = { topic: "Introduksjon og ytelse", subtopic: "Datamaskintyper og de 7 store ideene" } as const;
 const OVER = { topic: "Introduksjon og ytelse", subtopic: "Under overflaten" } as const;
+const PARA = { topic: "Introduksjon og ytelse", subtopic: "Parallelle datamaskiner og ytelse" } as const;
 
 export const tdt4160CardsYtelse: TdtCard[] = [
   // ---- CPU-tid og speedup ------------------------------------------------------------------------------
@@ -206,5 +207,45 @@ export const tdt4160CardsYtelse: TdtCard[] = [
       "- Allokerer og frigjør minne, og gir hvert program sitt eget virtuelle adresserom\n" +
       "- Beskytter programmer mot hverandre\n" +
       "- Gir grunnleggende tjenester, som filer og prosesser, til programmene",
+  },
+  // ---- Parallelle datamaskiner og ytelse ----------------------------------------------------------------
+  {
+    slug: "tdt4160-benchmark-suites", ...PARA,
+    question: "Hva er en testprogramsamling (benchmark suite), og hvorfor brukes den?",
+    answer:
+      "En samling testprogrammer som skal være representativ for den typiske arbeidslasten til systemet.\n" +
+      "Kjøretiden til programmene er det fundamentale ytelsesmålet. Kjente samlinger er SPEC CPU, TPC og MLPerf.",
+    explanation: "For å gjøre det vanlige tilfellet raskt må man vite hva det vanlige tilfellet er. Derfor må testprogrammene speile den faktiske bruken.",
+  },
+  {
+    slug: "tdt4160-spenning-frekvens-effekt", ...PARA,
+    question: "Hvordan påvirker klokkefrekvens og spenning effektforbruket i en brikke?",
+    answer:
+      "Dynamisk effektforbruk øker med klokkefrekvensen og med kvadratet av spenningen, altså proporsjonalt med $V^2 \\cdot f$.\n" +
+      "Høyere frekvens krever ofte høyere spenning, og da stiger effekten raskt.",
+    explanation: "Derfor kan ikke klokkefrekvensen økes fritt. Varmen fra effekten setter en grense for hva brikken tåler.",
+  },
+  {
+    slug: "tdt4160-flerkjerne-arsak", ...PARA,
+    question: "Hvorfor har nesten alle datamaskiner i dag mer enn én prosessorkjerne?",
+    answer:
+      "Ytelsen til én prosessor øker mindre per generasjon, og det er vanskelig å øke klokkefrekvensen mer uten at effekt og varme blir for store.\n" +
+      "Flere kjerner gir mer ytelse per effektenhet, så lenge programmet kan parallelliseres.",
+    explanation: "Amdahls lov begrenser gevinsten: en stor seriell del av programmet gjør at flere kjerner gir liten effekt.",
+  },
+  {
+    slug: "tdt4160-uavhengige-program", ...PARA,
+    question: "Hvorfor er det enklere å utnytte parallellitet mellom uavhengige programmer enn innad i ett program?",
+    answer:
+      "Uavhengige programmer kan kjøres samtidig på hver sin kjerne, uten at de må synkroniseres eller dele data.\n" +
+      "Parallellitet innad i ett program krever at programmereren deler opp arbeidet, og at delene samarbeider og synkroniseres.",
+  },
+  {
+    slug: "tdt4160-sterk-svak-skalering", ...PARA,
+    question: "Hva er forskjellen mellom sterk og svak skalering?",
+    answer:
+      "- Sterk skalering: problemstørrelsen holdes lik, og antall prosessorer økes. Det er dette Amdahls lov beskriver.\n" +
+      "- Svak skalering: problemstørrelsen vokser i takt med antall prosessorer.",
+    explanation: "Hvilket mønster som passer, avhenger av situasjonen programmet brukes i.",
   },
 ];

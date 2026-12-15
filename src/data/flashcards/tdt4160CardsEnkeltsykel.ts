@@ -275,4 +275,20 @@ export const tdt4160CardsEnkeltsykel: TdtCard[] = [
       "- ALUOp = 01",
     explanation: "ALU-en subtraherer rs2 fra rs1. Zero-utgangen avgjør om hoppet tas.",
   },
+  // ---- Boolske uttrykk og busser ---------------------------------------------------------------------------
+  {
+    slug: "tdt4160-sum-av-produkt", ...LOGIKK,
+    question: "Hvordan skriver man en sannhetstabell som et boolsk uttrykk på sum-av-produkt-form?",
+    answer:
+      "Lag ett produktledd (AND) for hver rad der utgangen er 1. Bruk variabelen der inngangen er 1, og den inverterte der inngangen er 0. Legg produktleddene sammen med OR.\n" +
+      "Eksempel: XOR gir 1 for radene 10 og 01, så $Y = A\\bar{B} + \\bar{A}B$.",
+    explanation: "Sum-av-produkt er en fast form som kan bygges direkte med AND-porter, en OR-port og inverterte innganger.",
+  },
+  {
+    slug: "tdt4160-buss-notasjon", ...LOGIKK,
+    question: "Hva er en buss i en digital krets, og hvordan adresseres enkeltlinjer?",
+    answer:
+      "En buss er flere ledninger som bærer relaterte signaler samlet, for eksempel et 32-bit dataord.\n" +
+      "Enkeltlinjer adresseres med indeks: $A[3]$ er linje 3 i bussen A, og $A[7:0]$ er linjene 0 til 7.",
+  },
 ];
