@@ -112,6 +112,7 @@ export function SimSamleband() {
           <span className="t4160-knapp-etikett">Sykel {sykel} av {sykler}</span>
         </div>
 
+        <div className="t4160-f8-scroll">
         <div className="t4160-f7-diagram" style={{ gridTemplateColumns: `minmax(150px, max-content) repeat(${sykler}, minmax(38px, 1fr))` }} role="table" aria-label="Samlebåndsdiagram">
           <div className="t4160-f7-celle t4160-f7-hode" role="columnheader">Instruksjon</div>
           {Array.from({ length: sykler }, (_, c) => (
@@ -130,6 +131,7 @@ export function SimSamleband() {
               })}
             </div>
           ))}
+        </div>
         </div>
 
         <div className="t4160-f7-status" aria-live="polite">
