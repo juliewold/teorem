@@ -15,7 +15,7 @@ const K = (n: number) => (n >= 1024 * 1024 ? `${n / (1024 * 1024)} MiB` : n >= 1
 function Stegkontroll({ total, steg, sett, etikett = "steg" }: { total: number; steg: number; sett: (n: number) => void; etikett?: string }) {
   return (
     <div className="t4160-f10-steg" role="group" aria-label="Styr simuleringen">
-      <button type="button" className="t4160-knapp" onClick={() => sett(0)} disabled={steg === 0}>Tilbake til start</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(0)} disabled={steg === 0}>Nullstill</button>
       <button type="button" className="t4160-knapp" onClick={() => sett(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige {etikett}</button>
       <span className="t4160-f10-teller" aria-live="polite">{steg} av {total}</span>
       <button type="button" className="t4160-knapp" onClick={() => sett(Math.min(total, steg + 1))} disabled={steg >= total}>Neste {etikett}</button>
