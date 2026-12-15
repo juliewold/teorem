@@ -258,8 +258,8 @@ export function DatastiLab() {
         <div className="t4160-datasti-venstre">
           {/* Knappene står på samme plass i hvert steg. */}
           <div className="t4160-datasti-kontroll" role="group" aria-label="Styr simuleringen">
-            <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>← Forrige steg</button>
-            <button type="button" className="t4160-knapp is-primær" onClick={() => setSteg(s => Math.min(STEG.length - 1, s + 1))} disabled={steg === STEG.length - 1}>Neste steg →</button>
+            <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige</button>
+            <button type="button" className="t4160-knapp is-primær" onClick={() => setSteg(s => Math.min(STEG.length - 1, s + 1))} disabled={steg === STEG.length - 1}>Neste</button>
             <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Nullstill</button>
             <span className="t4160-datasti-steg-nr" aria-live="polite">Steg {steg + 1} av {STEG.length}</span>
           </div>
