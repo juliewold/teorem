@@ -23,6 +23,7 @@ export function Tema41() {
   return (
     <div className="t4160-tema t4160-visuell">
       <p className="t4160-ingress">Én instruksjon går gjennom datastien på én klokkesyklus. Komponentene er verktøyene som gjør hvert steg.</p>
+      <p>Prosessoren i denne forelesningen støtter bare lw, sw, add, sub, and, or og beq. U-type-instruksjoner utelates. Flere instruksjoner ville gi mer av det samme arbeidet, ikke noe nytt i prinsippet.</p>
       <Mal>
         <KunnskapsTag type="maa" /> <span>Hva hver komponent gjør, og hvilke verdier den tar og gir</span>
       </Mal>
