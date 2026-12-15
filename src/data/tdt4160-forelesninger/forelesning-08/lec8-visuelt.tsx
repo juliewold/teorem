@@ -94,7 +94,7 @@ export function FigurVideresending() {
   );
 }
 
-// Faredeteksjon: hazard detection-enheten i datastien, etter lysarkene. Den stanser PC og IF/ID, og setter
+// Faredeteksjon: hazard detection-enheten i datastien, i tråd med forelesningen. Den stanser PC og IF/ID, og setter
 // kontrollsignalene til 0 når lw leser i ID/EX og konsumenten i IF/ID leser samme register. Symbolene er de samme
 // som i datastien i forelesning 4.
 export function FigurFaredeteksjon() {

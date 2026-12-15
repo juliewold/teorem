@@ -550,7 +550,7 @@ const MA_KUNNE_UTEN_KORT = [
 // Forenklinger og avgrensninger for repetisjonen.
 const FORENKLINGER = [
   "Ytelse, RISC-V-instruksjoner, binære tall, kombinatorikk og flyttall er ikke med her. De står i sine egne forelesninger.",
-  "Addertre er med som utvidelse i tema 13.3, fordi lysarkene 24–25 og T3.3 nevner det. Carry-save-detaljene står i læreboken, utenfor T3.3.",
+  "Addertre er med som utvidelse i tema 13.3, fordi læringsmålet T3.3 nevner det. Carry-save-detaljene står i læreboken, utenfor T3.3.",
   "Ingen av eksamensoppgavene fra 2021 til 2026 som er gått gjennom, handler om unntak. Tema 13.6 viser SEPC og SCAUSE, men har ingen oppgave.",
   "Referansekortet har ikke SEPC og SCAUSE, så de må læres utenat.",
   "Eksamenskortene er de samme komponentene som i forelesningene der stoffet læres. Samme oppgave har derfor samme løsning og samme kilde.",

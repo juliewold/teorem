@@ -85,6 +85,7 @@ function SamlebandsDiagram({ program, fare }: { program: Instr[]; fare: Avhengig
   const sykler = samlebandSykler(program.length);
   const markert = "1px dashed var(--fg)";
   return (
+    <div className="t4160-f8-scroll">
     <div className="t4160-f7-diagram" style={{ gridTemplateColumns: `minmax(120px, max-content) repeat(${sykler}, minmax(38px, 1fr))` }} role="table" aria-label="Samlebåndsdiagram for sekvensen">
       <div className="t4160-f7-celle t4160-f7-hode" role="columnheader">Instruksjon</div>
       {Array.from({ length: sykler }, (_, c) => (
@@ -104,6 +105,7 @@ function SamlebandsDiagram({ program, fare }: { program: Instr[]; fare: Avhengig
           })}
         </div>
       ))}
+    </div>
     </div>
   );
 }

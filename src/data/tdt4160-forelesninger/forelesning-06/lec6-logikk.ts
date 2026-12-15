@@ -3,7 +3,7 @@
 
 export type Bit = 0 | 1;
 
-// Et flyttallsformat: antall bit i eksponent og fraksjon, og bias. Single og double er de to i lysarkene.
+// Et flyttallsformat: antall bit i eksponent og fraksjon, og bias. Single og double er de to formatene i forelesningen.
 export type Format = { navn: string; eksponentBit: number; fraksjonBit: number; bias: number };
 export const SINGLE: Format = { navn: "single precision", eksponentBit: 8, fraksjonBit: 23, bias: 127 };
 export const DOUBLE: Format = { navn: "double precision", eksponentBit: 11, fraksjonBit: 52, bias: 1023 };
@@ -34,7 +34,7 @@ export function bitsFraFelt(x: Felt, f: Format): bigint {
 }
 
 // Hva feltene betyr. Eksponent 0 og fraksjon 0 er null, eksponent 0 med fraksjon er et denormalisert tall,
-// og eksponent som er alle 1 gir uendelig eller NaN. Det er tabellen i lysark 11.
+// og eksponent som er alle 1 gir uendelig eller NaN. Det er tabellen i forelesningen.
 export function klasse(x: Felt, f: Format): Klasse {
   if (x.eksp === maksEksp(f)) return x.frac === 0n ? "uendelig" : "NaN";
   if (x.eksp === 0) return x.frac === 0n ? "null" : "denormalisert";
@@ -127,7 +127,7 @@ export function nan(f: Format): Felt {
   return { s: 0, eksp: maksEksp(f), frac: 1n << BigInt(f.fraksjonBit - 1) };
 }
 
-// Brøkdelen gjentatt ganget med 2, slik lysarkene gjør 0,625 → 101. Stopper når resten er null.
+// Brøkdelen gjentatt ganget med 2, slik forelesningen gjør 0,625 → 101. Stopper når resten er null.
 export function brokTilBinaer(brok: number, antall: number): { steg: { verdi: number; bit: Bit }[]; bits: string } {
   const steg: { verdi: number; bit: Bit }[] = [];
   let r = brok;
@@ -188,7 +188,7 @@ export function multipliser(a: Felt, b: Felt, f: Format): Resultat {
   return resultat(felt, tapt, f);
 }
 
-// Mellomsteg for addisjon, slik lysark 15–16 viser dem. Bare for normale og denormaliserte tall.
+// Mellomsteg for addisjon, slik forelesningen viser dem. Bare for normale og denormaliserte tall.
 export type AddisjonSteg = {
   eksponentA: number; // lokal eksponent (uten bias) til ledende bit i a
   eksponentB: number;
@@ -261,7 +261,7 @@ export function multiplikasjonSteg(a: Felt, b: Felt, f: Format): MultiplikasjonS
   };
 }
 
-// ---- Forenklet 8-bit-format (lysark 9–10) ----
+// ---- Forenklet 8-bit-format (fra forelesningen) ----
 
 // 1 fortegnsbit, 4 eksponentbit og 3 fraksjonsbit. Verdien er (−1)^s · fraksjon · 2^eksponent, der eksponenten
 // er et heltall uten bias, og fraksjonen er 0,fff uten skjult 1-er. Formatet er ikke normalisert, så samme

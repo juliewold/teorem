@@ -228,8 +228,9 @@ export function FigurUnntakAvbrudd() {
         <button type="button" className={`t4160-knapp${type === "avbrudd" ? " is-aktiv" : ""}`} aria-pressed={type === "avbrudd"} onClick={() => velg("avbrudd")}>Avbrudd: fra utenfor prosessoren</button>
       </div>
       <div className="t4160-sim-rad">
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(liste.length - 1, s + 1))} disabled={steg >= liste.length - 1}>Neste steg</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(liste.length - 1, s + 1))} disabled={steg >= liste.length - 1}>Neste</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(0)} disabled={steg === 0}>Nullstill</button>
         <span className="t4160-knapp-etikett">Steg {steg + 1} av {liste.length}</span>
       </div>
       <p className="t4160-f8-status" aria-live="polite"><strong>{aktiv.tittel}.</strong> {aktiv.tekst}</p>

@@ -31,6 +31,9 @@ export function OppsummeringF4() {
         ]}
       />
 
+      <h3>Hvorfor vi går videre</h3>
+      <p>Enkeltsyklusprosessoren er enkel, men ytelsen er dårlig. Klokkeperioden må romme den lengste instruksjonen, og alle instruksjoner venter på den. Neste forelesninger bygger flersykel- og samlebåndsprosessorer for å få kortere klokkeperiode.</p>
+
       <h3>Formler og huskeregler</h3>
       <OppsummeringFormler
         linjer={[

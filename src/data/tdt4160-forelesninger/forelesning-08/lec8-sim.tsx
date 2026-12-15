@@ -268,8 +268,9 @@ export function SimLoadUse() {
           ))}
         </div>
         <div className="t4160-sim-rad">
-          <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.max(1, s - 1))} disabled={aktivSykel <= 1}>Tilbake én sykel</button>
-          <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.min(maks, s + 1))} disabled={aktivSykel >= maks}>Neste sykel</button>
+          <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.max(1, s - 1))} disabled={aktivSykel <= 1}>Forrige</button>
+          <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.min(maks, s + 1))} disabled={aktivSykel >= maks}>Neste</button>
+          <button type="button" className="t4160-knapp" onClick={() => setSykel(1)} disabled={aktivSykel <= 1}>Nullstill</button>
           <span className="t4160-knapp-etikett">Sykel {aktivSykel} av {maks}</span>
         </div>
         <Diagram sim={sim} sykel={aktivSykel} etikett="Load-use i samlebåndsdiagram" />
@@ -347,7 +348,7 @@ export function SimKontrollfare() {
 
 // ---- Simulering 6: 1-bit og 2-bit prediksjon med redigerbar sekvens ----
 
-// Tilstandsdiagrammet for prediktoren, tegnet som i læreboken og lysark 38. Tilstand 3 og 2 forutsier tatt, 1 og 0 forutsier ikke tatt.
+// Tilstandsdiagrammet for prediktoren, tegnet som i læreboken og forelesningen. Tilstand 3 og 2 forutsier tatt, 1 og 0 forutsier ikke tatt.
 // Tilstandene 3 og 0 er «sterke». En feil fra en sterk tilstand flytter bare til en svak tilstand, og prediksjonen endres først ved neste feil.
 function FigurTilstander({ p, aktiv }: { p: "1-bit" | "2-bit"; aktiv: number | null }) {
   const linje = { stroke: "var(--muted)", strokeWidth: 1.6, fill: "none" } as const;

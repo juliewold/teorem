@@ -195,8 +195,6 @@ export function AluSymbol(p: SymbolProps) {
         liste={[
           { fx: 0.4, fy: 0.52, t: "ALU", s: 20, fet: true },
           { fx: 0.73, fy: 0.32, t: "Zero", s: 15 },
-          { fx: 0.72, fy: 0.51, t: "ALU", s: 15 },
-          { fx: 0.69, fy: 0.65, t: "result", s: 15 },
         ]}
       />
     </g>

@@ -296,7 +296,7 @@ export function FigurTransistor() {
   );
 }
 
-// 8. Produksjon av integrerte kretser i åtte steg, slik lysarket viser dem. Første rad går mot høyre, og andre rad går mot venstre.
+// 8. Produksjon av integrerte kretser i åtte steg, slik forelesningen viser dem. Første rad går mot høyre, og andre rad går mot venstre.
 // Materiale er grønt, prosess er fiolett, test er oransje og ferdig produkt er blågrønt.
 export function FigurProduksjon() {
   const steg = [

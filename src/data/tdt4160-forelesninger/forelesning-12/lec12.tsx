@@ -283,7 +283,7 @@ export function Tema123() {
       <Kort nr={2} tittel="Flerkjerneprosessorer">
         <p>
           En flerkjerneprosessor er et delt minne-system. Hver kjerne har private L1- og L2-cacher. L2-cachene er koblet til en delt siste cache (LLC) via et nettverk på brikken (NoC).
-          Bom i LLC går til minnekontrolleren og hovedminnet. Tallene fra lysarkene: L1 er rundt 32 kiB og har en trefftid på rundt 3 klokkesykler, og L2 er rundt 1 MiB.
+          Bom i LLC går til minnekontrolleren og hovedminnet. Typiske størrelser: L1 er rundt 32 kiB og har en trefftid på rundt 3 klokkesykler, og L2 er rundt 1 MiB.
           L1 er liten fordi den må være rask, og L2 er større fordi den tåler litt lengre tid.
         </p>
       </Kort>
@@ -318,6 +318,30 @@ export function Tema123() {
             }
           />
         </Pruv>
+      </Kort>
+
+      <Kort nr={5} tittel="Maskinvaretråder: flere prosesser i samme kjerne">
+        <p>
+          Noen minneintensive programmer utnytter kjernen dårlig, fordi den venter på minnet. Hardware multithreading lar kjernen ha flere prosesser klare samtidig, med egen PC og egen registerfil for hver tråd.
+        </p>
+        <ul>
+          <li><strong>Coarse MT:</strong> bytt prosess når den kjørende prosessen stanser lenge.</li>
+          <li><strong>Fine MT:</strong> bytt prosess hver klokkesykel blant prosessene som ikke har stanset.</li>
+          <li><strong>SMT:</strong> prosessene kjører samtidig i samme kjerne.</li>
+        </ul>
+        <p className="t4160-merk">
+          Hardware multithreading skrur man ofte av. Beregningsintensive prosesser blir mye tregere når de deler kjernen med en annen tråd.
+        </p>
+      </Kort>
+
+      <Kort nr={6} tittel="Distribuert minne i datasentre">
+        <p>
+          Multiprosessorer med distribuert minne skaleres langt. Hver node har sitt eget minne, og prosessene sender meldinger over nettverket.
+          Datasentre for brukerforespørsler er et godt eksempel. Hvert søk er uavhengig av de andre, og en datastruktur som bare leses er enkel å fordele.
+        </p>
+        <p>
+          Energi gir størrelsen på dette. Et datasenter med 860 MW effekt bruker 7,5 TWh i løpet av ett år. Det tilsvarer rundt 5 % av Norges årlige strømforbruk, som er rundt 140 TWh.
+        </p>
       </Kort>
     </div>
   );

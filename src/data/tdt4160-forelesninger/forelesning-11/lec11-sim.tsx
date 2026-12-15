@@ -18,13 +18,13 @@ const kort = (n: number) => Number(n.toPrecision(6)).toString().replace(".", ","
 const bytes = (n: number) => (n >= GiB ? `${nb(n / GiB, 0)} GiB` : n >= MiB ? `${nb(n / MiB, 0)} MiB` : n >= KiB ? `${nb(n / KiB, 0)} KiB` : `${nb(n)} byte`);
 
 // Felles stegkontroll. Tidligere steg blir stående, så utregningen kan følges hele veien.
-function Stegkontroll({ total, steg, sett, etikett = "steg" }: { total: number; steg: number; sett: (n: number) => void; etikett?: string }) {
+function Stegkontroll({ total, steg, sett }: { total: number; steg: number; sett: (n: number) => void }) {
   return (
     <div className="t4160-f11-steg" role="group" aria-label="Styr simuleringen">
-      <button type="button" className="t4160-knapp" onClick={() => sett(0)} disabled={steg === 0}>Tilbake til start</button>
-      <button type="button" className="t4160-knapp" onClick={() => sett(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige {etikett}</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(0)} disabled={steg === 0}>Nullstill</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige</button>
       <span className="t4160-f11-teller" aria-live="polite">{steg} av {total}</span>
-      <button type="button" className="t4160-knapp" onClick={() => sett(Math.min(total, steg + 1))} disabled={steg >= total}>Neste {etikett}</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(Math.min(total, steg + 1))} disabled={steg >= total}>Neste</button>
     </div>
   );
 }
@@ -217,7 +217,7 @@ export function SimTlb() {
           <button key={s.navn} type="button" className={`t4160-knapp${seq === i ? " t4160-f11-aktiv" : ""}`} onClick={() => velg(() => setSeq(i))}>{s.navn}</button>
         ))}
       </div>
-      <Stegkontroll total={res.steg.length} steg={steg} sett={setSteg} etikett="tilgang" />
+      <Stegkontroll total={res.steg.length} steg={steg} sett={setSteg} />
       <div className="t4160-f11-tlb" aria-label="Innholdet i TLB-en">
         {Array.from({ length: kap }, (_, i) => {
           const v = naa[i];
@@ -274,7 +274,7 @@ export function SimSidefeil() {
       <p className="t4160-f11-sim-tekst">
         Minnet har 2 rammer, og TLB-en har 2 plasser. Side 0 og 1 er i minnet ved start. Den siden som er lengst siden brukt, kastes ut først.
       </p>
-      <Stegkontroll total={res.length} steg={steg} sett={setSteg} etikett="tilgang" />
+      <Stegkontroll total={res.length} steg={steg} sett={setSteg} />
       {s && <p className="t4160-f11-merk" role="status">{FORKLARING_5[s.utfall]}</p>}
       <FigurSideerstatning steg={res} n={steg} antallRammer={ANT_RAMMER_5} tlbKapasitet={TLB_5} />
     </Simboks>

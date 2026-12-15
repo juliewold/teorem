@@ -251,9 +251,9 @@ function TwosTrinn() {
       <FigurTwosTrinn steg={steg} />
       <p className="t4160-sim-linje t4160-trinn-tekst">{TWOS_TRINN[steg]}</p>
       <div className="t4160-sim-knapper">
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(0)} disabled={steg === 0}>Start på nytt</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(0)} disabled={steg === 0}>Nullstill</button>
         <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige</button>
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg === siste}>Neste steg</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg === siste}>Neste</button>
         <span className="t4160-merk">Steg {steg + 1}/{siste + 1}</span>
       </div>
     </div>
@@ -467,8 +467,8 @@ export function Tema13() {
         <details className="t4160-utvid">
           <summary>Utvidelse: hva skjer med energien per program?</summary>
           <div className="t4160-utvid-innhold">
-            <p>Et program bruker tiden t = I · CPI · P. Setter vi inn effekt = ½ · C · V² · f og P = 1 / f i energi = effekt · tid, faller f ut:</p>
-            <p><strong>Energi = ½ · C · V² · I · CPI</strong></p>
+            <p>Et program bruker tiden t = I · CPI · P. Setter vi inn effekt ∝ ½ · C · V² · f og P = 1 / f i energi = effekt · tid, faller f ut:</p>
+            <p><strong>Energi ∝ ½ · C · V² · I · CPI</strong></p>
             <p>Lavere klokkefrekvens gir lavere effekt, men lenger tid, og energien per program blir den samme. Lavere spenning reduserer energien per program.</p>
           </div>
         </details>
@@ -1068,7 +1068,7 @@ export function OversiktF2() {
         {
           tittel: "Pensum",
           children: (
-            <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Læringsutbyttet peker til kapittel 1.6–1.9 for T1.3, kapittel 1.8 og 1.11 for T1.4, og kapittel 2.1–2.7 for T2.1. Lysarkene for tema 2.2 viser til kapittel 2.4 og 2.6.</p>
+            <p>Patterson og Hennessy, <em>Computer Organization and Design, RISC-V Edition</em>. Læringsutbyttet peker til kapittel 1.6–1.9 for T1.3, kapittel 1.8 og 1.11 for T1.4, og kapittel 2.1–2.7 for T2.1. Tema 2.2 følger kapittel 2.4 og 2.6.</p>
           ),
         },
         {

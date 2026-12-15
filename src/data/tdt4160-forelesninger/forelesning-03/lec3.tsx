@@ -217,7 +217,7 @@ export function Tema32() {
       </Kort>
 
       <Kort nr={2} tittel="Følg et program med en beslutning">
-        <p>Trykk «Neste steg» til beq er på PC 20. Når x3 og x4 er like, hopper beq over addi x5, og PC blir 28.</p>
+        <p>Trykk «Neste» til beq er på PC 20. Når x3 og x4 er like, hopper beq over addi x5, og PC blir 28.</p>
         <ProgramSteg start="sum" />
       </Kort>
 
@@ -276,7 +276,7 @@ export function Tema33() {
       </Kort>
 
       <Kort nr={2} tittel="Stakken, steg for steg">
-        <p>Hver funksjon får sitt område på stakken. Trykk «Neste steg», og legg merke til sp og til verdiene i minnet.</p>
+        <p>Hver funksjon får sitt område på stakken. Trykk «Neste», og legg merke til sp og til verdiene i minnet.</p>
         <StakkSteg />
       </Kort>
 
@@ -353,8 +353,7 @@ export function Tema34() {
           </div>
           <div className="t4160-kort">
             <strong>Unicode</strong>
-            <span>UTF-16 bruker typisk 16 bit per tegn. RISC-V har instruksjonene</span>
-            <code>lbu</code> og <code>lhu</code> for å laste én byte eller et halvord uten fortegn.
+            <span>UTF-16 bruker typisk 16 bit per tegn. RISC-V har instruksjonene <code>lbu</code> og <code>lhu</code> for å laste én byte eller et halvord uten fortegn.</span>
           </div>
         </div>
       </Kort>
@@ -404,7 +403,7 @@ export function Tema34() {
 
       <Kort nr={5} tittel="Fra kildekode til program i minnet">
         <OppstartFigur />
-        <p className="t4160-merk">Blå er verktøy. Grå er filer. Pseudoinstruksjoner som mv og li byttes ut med ekte instruksjoner under assembleringen.</p>
+        <p className="t4160-merk">Blå er verktøy. Grå er filer. Pseudoinstruksjoner som mv og li byttes ut med ekte instruksjoner under assembleringen. Krysskompilering betyr at du kompilerer for et annet instruksjonssett enn maskinen du står på.</p>
         <div className="t4160-kort-rad">
           <div className="t4160-kort">
             <strong>Statisk linking</strong>
@@ -415,6 +414,23 @@ export function Tema34() {
             <span>Loaderen lager en tabell med pekere. Biblioteket deles mellom programmer på samme system, og lastes ved første kall.</span>
           </div>
         </div>
+      </Kort>
+
+      <Kort nr={6} tittel="Synkronisering: bare én prosessor av gangen">
+        <p>Når to prosessorer kan skrive til samme minnested, må lesing og skriving av en verdi skje uten at noen skriver imellom. Den koden kalles en <span className="t4160-nokkel">kritisk seksjon</span>.</p>
+        <div className="t4160-kort-rad">
+          <div className="t4160-kort">
+            <strong>lr.w</strong>
+            <span>Leser minneverdien og reserverer adressen.</span>
+            <code className="t4160-kodelinje">lr.w x5, (x10)</code>
+          </div>
+          <div className="t4160-kort">
+            <strong>sc.w</strong>
+            <span>Skriver bare hvis ingen har skrevet til adressen etter lr.w. Resultatet i rd er 0 ved suksess, og ikke 0 ved feil.</span>
+            <code className="t4160-kodelinje">sc.w x6, x7, (x10)</code>
+          </div>
+        </div>
+        <p className="t4160-merk">Grunnforståelse: du må vite hva parene gjør. Du trenger ikke kunne skrive dem utenat.</p>
       </Kort>
 
       <section>

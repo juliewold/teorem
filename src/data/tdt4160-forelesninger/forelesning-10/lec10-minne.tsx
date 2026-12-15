@@ -407,8 +407,8 @@ export function FigurDramBrikke() {
         <text x={75} y={154} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>A[10–0]</text>
 
         <path d="M130 124 H160 V80 H200" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
-        <text x={138} y={100} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>RAS</text>
-        <text x={138} y={114} style={{ fill: "var(--muted)", fontSize: 10 }}>radadresse</text>
+        <text x={136} y={146} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>RAS</text>
+        <text x={136} y={160} style={{ fill: "var(--muted)", fontSize: 10 }}>radadresse</text>
 
         <rect x={200} y={50} width={110} height={60} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
         <text x={255} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Radvelger</text>

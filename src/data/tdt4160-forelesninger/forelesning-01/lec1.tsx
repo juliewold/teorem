@@ -133,7 +133,18 @@ export function Tema11() {
         <h3>Datamaskintyper</h3>
         <Rad figur={<FigurMaskintyper />}>
           <p>Hver type er bygget for ett mål: lav pris, batteritid, ytelse eller pålitelighet.</p>
+          <p>Effektforbruket varierer med tolv størrelsesordener mellom den minste og den største, og ytelsen varierer nesten like mye.</p>
         </Rad>
+      </section>
+
+      <section>
+        <h3>Samme beregning, ulik ytelse</h3>
+        <p>Matrisemultiplikasjon av to 1024 × 1024-matriser gir samme svar i begge versjonene. Den naive løkken bruker 101,5 sekunder, og numpy bruker 0,1 sekund.</p>
+        <Regning
+          linjer={[<span key="a">101,5 s : 0,1 s</span>]}
+          svar={<span>≈ <strong>1000 ganger raskere</strong></span>}
+        />
+        <p>Forskjellen kommer av hvor godt programmet utnytter maskinen. Det er hovedgrunnen til at faget ser på hvordan maskinvaren virker.</p>
       </section>
 
       <section>
@@ -363,7 +374,7 @@ export function OversiktF1() {
         {
           tittel: "Eksamensoppgaver",
           children: (
-            <p>Ingen spesielt relevante eksamensoppgaver for T1.1 og T1.2. Temaene dukker likevel opp i korte faktaspørsmål, typisk oppgave 1.</p>
+            <p>Ingen eksamensoppgaver fra 2021 til 2026 handler direkte om T1.1 og T1.2. Prefiksene brukes likevel i minneoppgaver, for eksempel 256 KiB hurtigbuffer i K25 oppgave 4.2.</p>
           ),
         },
         {
@@ -371,7 +382,7 @@ export function OversiktF1() {
           children: (
             <ul>
               <li><strong>Oppgaver i boka:</strong> 1.1 og 1.2 for T1.1, og 1.3 og 1.11 for T1.2.</li>
-              <li>Fristen er kl. 16:00 fredag.</li>
+              <li>Én øving leveres hver uke fra uke 36 til og med uke 46. Alle øvingene må være godkjent for å gå opp til eksamen.</li>
               <li><strong>Øvingsforelesning 1</strong> går gjennom øvingsopplegget. Øvingene leveres i INGInious, og de praktiske øvingene skrives i Ripes.</li>
             </ul>
           ),

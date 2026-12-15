@@ -288,7 +288,7 @@ function TrafikkKalkulator() {
       <div className="t4160-kontroll">
         <Bryter tittel="Bytt" navn="Bytt" aktiv={bytt === 1} onChange={() => setBytt(bytt === 1 ? 0 : 1)} />
         <Knapp onClick={klokkeflanke}>Klokkeflanke</Knapp>
-        <Knapp onClick={nullstill}>Start på nytt</Knapp>
+        <Knapp onClick={nullstill}>Nullstill</Knapp>
       </div>
       <Figur tekst="Figur: Tilstandsdiagram for trafikklyset. Bytt = 1 gir neste tilstand på klokkeflanken. Bytt = 0 gir løkken.">
         <FigurTrafikkTilstand t={t} />
@@ -322,7 +322,7 @@ function EksamenKalkulator() {
       </div>
       <div className="t4160-kontroll">
         <Knapp onClick={() => setSteg(Math.min(steg + 1, input.length))}>Neste flanke</Knapp>
-        <Knapp onClick={() => setSteg(0)}>Start på nytt</Knapp>
+        <Knapp onClick={() => setSteg(0)}>Nullstill</Knapp>
       </div>
       <Figur tekst="Figur: Kretsen fra D22 oppgave 2 etter den valgte flanken. Verdiene viser tilstanden etter flanken.">
         <FigurEksamenKrets input={steg > 0 ? input[steg - 1] : 0} q1={naa.q1} q2={naa.q2} ut={eksamenUt(naa)} />
@@ -645,6 +645,7 @@ export function TemaRegistre() {
       <section>
         <h3>Registerfil</h3>
         <p>Skriv til ett register og les to andre samtidig. Verdien skrives først etter klokkeflanken.</p>
+        <p>Store minner bygges ikke av registre. Hovedminnet og hurtigbuffere bygges på andre måter, som F10 viser.</p>
         <RegisterfilKalkulator />
       </section>
 

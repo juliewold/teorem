@@ -8,6 +8,7 @@ import { EksamenD23Avhengigheter, EksamenD25Forklaring, EksamenD25Kontroll, Eksa
 import { FigurDatastiEnkel, FigurFarer, FigurKontrollord, FigurStegRekke, FigurTidSammenligning, StegBrikke } from "./lec7-visuelt";
 import { SimKontrollord, SimSammenligning, SimSamleband, SimYtelse } from "./lec7-sim";
 import { PROGRAM, STEG, samlebandSykler, stegVed, type Steg } from "./lec7-logikk";
+import { Klokkeoversikt, type KlokkeRad, type KlokkeSteg } from "../shared/klokkesyklus";
 
 // Forelesning 7: samlebåndsprosessoren med fem steg. Eksamen styrer innholdet, og figurene og simuleringene
 // forklarer hvert steg. Rollefargene er de samme som i forelesning 3 til 6, og hvert steg har sin egen farge.
@@ -42,6 +43,15 @@ const EKSEMPEL_VERDI: Record<Steg, string>[] = [
   { IF: "Henter instruksjonen", ID: "Leser x7 = 3 og x8 = 4", EX: "ALU: 3 − 4 = −1, så Zero = 0", MEM: "Zero = 0, så hoppet tas ikke", WB: "Gjør ingenting" },
 ];
 
+// Samme oversikt som i resten av TDT4160: instruksjonene nedover, klokkesyklusene bortover, og hver celle viser steget.
+const KLOKKE_STEG: Record<Steg, KlokkeSteg> = { IF: "I", ID: "D", EX: "E", MEM: "M", WB: "W" };
+const KLOKKE_RADER: KlokkeRad[] = EKSEMPEL.map((ins, i) => ({
+  navn: `I${i + 1}`,
+  tekst: ins.tekst,
+  k: i,
+  celler: Array.from({ length: samlebandSykler(EKSEMPEL.length) }, (_, c) => ({ c: c + 1, s: stegVed(i, c + 1) })).flatMap(({ c, s }) => (s ? [{ c, s: KLOKKE_STEG[s] }] : [])),
+}));
+
 // Klokkesyklustabellen med alle syklene synlige. Den valgte sykelen er markert, og fremtidige sykler er nedtonet.
 function KlokkeTabell() {
   const sykler = samlebandSykler(EKSEMPEL.length);
@@ -51,31 +61,13 @@ function KlokkeTabell() {
   return (
     <div className="t4160-f7-klokke">
       <div className="t4160-f7-klokke-knapper">
-        <button type="button" className="t4160-knapp" onClick={() => setValgt(c => Math.max(1, c - 1))} disabled={valgt <= 1}>Forrige sykel</button>
-        <button type="button" className="t4160-knapp" onClick={() => setValgt(c => Math.min(sykler, c + 1))} disabled={valgt >= sykler}>Neste sykel</button>
+        <button type="button" className="t4160-knapp" onClick={() => setValgt(c => Math.max(1, c - 1))} disabled={valgt <= 1}>Forrige</button>
+        <button type="button" className="t4160-knapp" onClick={() => setValgt(c => Math.min(sykler, c + 1))} disabled={valgt >= sykler}>Neste</button>
+        <button type="button" className="t4160-knapp" onClick={() => setValgt(1)} disabled={valgt <= 1}>Nullstill</button>
         <span className="t4160-knapp-etikett">Sykel {valgt} av {sykler}</span>
       </div>
       <div className="t4160-f7-scroll">
-        <div className="t4160-f7-diagram" style={{ gridTemplateColumns: `minmax(170px, max-content) repeat(${sykler}, minmax(44px, 1fr))` }} role="table" aria-label="Klokkesyklustabell for tre instruksjoner">
-          <div className="t4160-f7-celle t4160-f7-hode" role="columnheader">Instruksjon</div>
-          {Array.from({ length: sykler }, (_, c) => (
-            <div key={c} className={`t4160-f7-celle t4160-f7-hode${c + 1 === valgt ? " is-aktiv" : ""}`} role="columnheader">{c + 1}</div>
-          ))}
-          {EKSEMPEL.map((ins, i) => (
-            <div key={i} className="t4160-f7-rad-diagram" style={{ display: "contents" }}>
-              <div className={`t4160-f7-celle t4160-f7-instr${stegVed(i, valgt) ? " is-i-gang" : ""}`} role="rowheader"><code>I{i + 1}</code> {ins.tekst}</div>
-              {Array.from({ length: sykler }, (_, c) => {
-                const steg = stegVed(i, c + 1);
-                const klasse = c + 1 === valgt ? " is-aktiv" : c + 1 > valgt ? " is-fremtid" : "";
-                return (
-                  <div key={c} className={`t4160-f7-celle${klasse}`} role="cell">
-                    {steg && <StegBrikke steg={steg} />}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </div>
+        <Klokkeoversikt rader={KLOKKE_RADER} sykler={sykler} aktiv={valgt} tittel="Klokkesyklustabell for tre instruksjoner" />
       </div>
       <ul className="t4160-f7-stegliste" aria-live="polite">
         {aktive.map(({ i, steg }) => (
@@ -120,6 +112,16 @@ export function Tema71() {
       <Kort nr={4} tittel="Oppstart og balanse">
         <p>Klokkeperioden er det tregeste steget. Er stegene like lange, blir speedupen nær antall steg. Er de ulike, blir speedupen mindre.</p>
         <p>Med 800 ps i enkeltsyklus og fem like lange steg: 800 ps / 5 = 160 ps, altså ideelt 5 ganger raskere. Stegene i forelesningen har 200 ps som lengste steg, så speedupen blir 800 / 200 = 4.</p>
+      </Kort>
+
+      <Kort nr={5} tittel="Oppstartskostnad: n − 1 sykler ekstra">
+        <p>Det tar n − 1 sykler å fylle et n-stegs samlebånd. Deretter blir én instruksjon ferdig per sykel. Antall sykler blir derfor antall instruksjoner pluss n − 1.</p>
+        <div className="t4160-regning">
+          <div className="t4160-regning-linje">5 steg, 96 instruksjoner: 96 + 4 = 100 sykler</div>
+          <div className="t4160-regning-linje">10 steg, 91 instruksjoner: 91 + 9 = 100 sykler</div>
+          <div className="t4160-regning-linje">10 steg, 991 instruksjoner: 991 + 9 = 1000 sykler</div>
+          <div className="t4160-regning-svar">Flere steg gir lengre oppstart i sykler. Oppstarten betyr mest for korte programmer.</div>
+        </div>
       </Kort>
     </div>
   );
@@ -250,17 +252,22 @@ export function Tema74() {
       </Kort>
 
       <Kort nr={2} tittel="Hvor verdiene kommer fra">
-        <table className="t4160-tabell">
-          <thead><tr><th>Verdi</th><th>Kommer fra</th><th>Brukes i</th></tr></thead>
-          <tbody>
-            <tr><td>Kontrollsignalene</td><td>Opcode-feltet i instruksjonen, dekodet av kontrollenheten</td><td>Lages i ID, og sendes videre i registrene</td></tr>
-            <tr><td>Registerverdiene rs1 og rs2</td><td>Registerfila, lest i ID</td><td>EX (ALU), og MEM for sw</td></tr>
-            <tr><td>Immediate-verdien</td><td>Instruksjonsbitene, utvidet av Imm Gen i ID</td><td>EX (ALU), eller adressen i MEM</td></tr>
-            <tr><td>ALUOp</td><td>Kontrollenheten, ut fra opcode</td><td>EX, der ALU-kontrollen velger operasjonen</td></tr>
-            <tr><td>MemRead, MemWrite og Branch</td><td>Kontrollenheten i ID</td><td>MEM</td></tr>
-            <tr><td>MemtoReg og RegWrite</td><td>Kontrollenheten i ID</td><td>WB</td></tr>
-          </tbody>
-        </table>
+        <ul className="t4160-f7-prov" style={{ listStyle: "none", padding: 0 }}>
+          {[
+            ["Kontrollsignalene", "Opcode-feltet i instruksjonen, dekodet av kontrollenheten", "Lages i ID, og sendes videre i registrene"],
+            ["Registerverdiene rs1 og rs2", "Registerfila, lest i ID", "EX (ALU), og MEM for sw"],
+            ["Immediate-verdien", "Instruksjonsbitene, utvidet av Imm Gen i ID", "EX (ALU), eller adressen i MEM"],
+            ["ALUOp", "Kontrollenheten, ut fra opcode", "EX, der ALU-kontrollen velger operasjonen"],
+            ["MemRead, MemWrite og Branch", "Kontrollenheten i ID", "MEM"],
+            ["MemtoReg og RegWrite", "Kontrollenheten i ID", "WB"],
+          ].map(([verdi, kommerFra, brukesI]) => (
+            <li key={verdi} className="t4160-f7-oppgave">
+              <strong>{verdi}</strong>
+              <div>Kommer fra: {kommerFra}</div>
+              <div>Brukes i: {brukesI}</div>
+            </li>
+          ))}
+        </ul>
       </Kort>
 
       <Kort nr={3} tittel="Eksamen: kontrollsignaler i en klokkesyklus">

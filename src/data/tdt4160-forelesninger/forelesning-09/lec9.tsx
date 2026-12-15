@@ -205,8 +205,8 @@ export function Tema93() {
         </ul>
         <p className="t4160-merk">
           Læreboken (figur 4.73) deler stegene i tre: in-order issue, out-of-order execute og in-order commit. Læreboken bruker «issue» om steget der
-          instruksjonen kopieres inn i en reservation station, og det er det vi kaller dispatch. Slidene bruker «issue» om steget der instruksjonen
-          forlater issue buffer. Vi følger slidene for ordet, og læreboken for figuren.
+          instruksjonen kopieres inn i en reservation station, og det kalles dispatch her. «Issue» brukes her om steget der instruksjonen
+          forlater issue buffer. Figuren følger læreboken.
         </p>
       </Kort>
 
@@ -226,6 +226,8 @@ export function Tema93() {
         <p>
           Det er samme prosessor og samme program, men ulik rekkefølge. Tidslinjen viser hvor lang tid det tar, og hvor mye som venter.
           Det er derfor ut-av-rekkefølge gir høyere IPC når avhengighetene tillater det.
+          Den øvre grensen kalles <span className="t4160-nokkel">dataflytgrensen</span> (data flow limit): antallet instruksjoner som kan kjøres samtidig når bare sanne dataavhengigheter teller.
+          Ut-av-rekkefølge-prosessorer nærmer seg denne grensen når de har nok ressurser.
         </p>
         <ProvSelv
           sporsmal={<p>I eksemplet med fire instruksjoner: hvilken av I2 og I3 kan utstedes først i ut-av-rekkefølge-modellen, og hvorfor?</p>}
@@ -343,8 +345,8 @@ export function Tema96() {
           <FigurLokalitet />
         </div>
         <p>
-          Løkka på slide 22 går gjennom tabellen med <code>addi x1, x1, 4</code>. Hver iterasjon bruker den samme koden, og hver adresse
-          er 4 byte etter den forrige. Figuren over viser den samme ideen for C-eksemplet på slide 42.
+          Løkka går gjennom tabellen med <code>addi x1, x1, 4</code>. Hver iterasjon bruker den samme koden, og hver adresse
+          er 4 byte etter den forrige. Figuren over viser den samme ideen for C-eksemplet.
         </p>
         <ProvSelv
           sporsmal={<p>Hvorfor er det nyttig at tabellen ligger i nabominner, når løkka leser én adresse om gangen?</p>}
@@ -361,6 +363,16 @@ export function Tema96() {
           allerede er i det raske nivået. Et bom betyr at det må hentes fra det tregere nivået. Hvordan treff og bom avgjøres, og hvor raskt det går,
           behandles i forelesning 10.
         </p>
+      </Kort>
+
+      <Kort nr={4} tittel="Gjennomsnittlig aksesstid">
+        <p>Noen aksesser treffer, og andre bommer. Ventetiden blir derfor et gjennomsnitt: treffiden for alle aksessene, pluss straffen for bommene.</p>
+        <div className="t4160-regning">
+          <div className="t4160-regning-linje">Treffid 1 sykel, bomrate 10 %, straff 20 sykler</div>
+          <div className="t4160-regning-linje">Gjennomsnitt = 1 + 0,10 · 20 = 1 + 2 = 3 sykler</div>
+          <div className="t4160-regning-svar">3 sykler per aksess i snitt</div>
+        </div>
+        <p className="t4160-merk">Med 1 % bom blir gjennomsnittet 1 + 0,01 · 20 = 1,2 sykler. Bomraten påvirker derfor ytelsen mer enn treffiden.</p>
       </Kort>
     </div>
   );

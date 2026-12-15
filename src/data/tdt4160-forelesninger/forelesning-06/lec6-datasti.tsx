@@ -460,24 +460,26 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
 }
 
 // Tilstandsdiagrammet: tilstandene 0 til 8, med overgangene fra figuren i læreboken. Aktiv tilstand og overgangen til den er markert.
-const NODER: Record<number, { x: number; y: number; navn: string }> = {
+// Navnet plasseres under, til venstre eller oppe til høyre, slik at ingen pil går gjennom teksten.
+type NavnPlass = "under" | "venstre" | "hoyre-over";
+const NODER: Record<number, { x: number; y: number; navn: string; plass?: NavnPlass }> = {
   0: { x: 62, y: 60, navn: "Hent" },
-  1: { x: 200, y: 60, navn: "Dekod" },
-  2: { x: 80, y: 170, navn: "Adresse" },
-  6: { x: 200, y: 170, navn: "Utfør R" },
+  1: { x: 200, y: 60, navn: "Dekod", plass: "hoyre-over" },
+  2: { x: 80, y: 170, navn: "Adresse", plass: "venstre" },
+  6: { x: 200, y: 170, navn: "Utfør R", plass: "venstre" },
   8: { x: 330, y: 170, navn: "beq" },
-  3: { x: 40, y: 280, navn: "Les minne" },
+  3: { x: 40, y: 280, navn: "Les minne", plass: "venstre" },
   5: { x: 140, y: 280, navn: "Skriv minne" },
   7: { x: 260, y: 280, navn: "Skriv reg." },
-  4: { x: 40, y: 360, navn: "Skriv reg." },
+  4: { x: 40, y: 360, navn: "Skriv reg.", plass: "venstre" },
 };
-const KANTER: Array<{ fra: number; til: number; tekst: string }> = [
+const KANTER: Array<{ fra: number; til: number; tekst: string; lx?: number; ly?: number; anker?: "end" | "middle" }> = [
   { fra: 0, til: 1, tekst: "" },
-  { fra: 1, til: 2, tekst: "lw, sw" },
+  { fra: 1, til: 2, tekst: "lw, sw", lx: 124, ly: 122, anker: "end" },
   { fra: 1, til: 6, tekst: "R" },
   { fra: 1, til: 8, tekst: "beq" },
   { fra: 2, til: 3, tekst: "lw" },
-  { fra: 2, til: 5, tekst: "sw" },
+  { fra: 2, til: 5, tekst: "sw", lx: 132, ly: 226 },
   { fra: 3, til: 4, tekst: "" },
   { fra: 6, til: 7, tekst: "" },
 ];
@@ -485,7 +487,7 @@ const RADIUS = 26;
 
 export function FlersyklusTilstander({ tilstand, forrige }: { tilstand?: number; forrige?: number }) {
   return (
-    <svg viewBox="0 0 420 400" role="img" aria-label="Tilstandsdiagrammet for kontrollenheten, med tilstandene 0 til 8" className="t4160-f6-tilstand-svg">
+    <svg viewBox="-60 0 480 400" role="img" aria-label="Tilstandsdiagrammet for kontrollenheten, med tilstandene 0 til 8" className="t4160-f6-tilstand-svg">
       <defs>
         <marker id="f6tilst-pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
           <path d="M0 0 L10 5 L0 10 z" fill="var(--muted)" />
@@ -507,12 +509,12 @@ export function FlersyklusTilstander({ tilstand, forrige }: { tilstand?: number;
         const x2 = b.x - ux * (RADIUS + 4);
         const y2 = b.y - uy * (RADIUS + 4);
         const aktiv = tilstand !== undefined && forrige !== undefined && k.fra === forrige && k.til === tilstand;
-        const mx = (a.x + b.x) / 2 + (k.tekst ? -8 : 0);
-        const my = (a.y + b.y) / 2 - 6;
+        const mx = k.lx ?? (a.x + b.x) / 2 + (k.tekst ? -8 : 0);
+        const my = k.ly ?? (a.y + b.y) / 2 - 6;
         return (
           <g key={`${k.fra}-${k.til}`}>
             <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: aktiv ? rolleFarge("pc") : "var(--muted)" }} strokeWidth={aktiv ? 4 : 1.8} opacity={aktiv ? 1 : 0.6} markerEnd={aktiv ? "url(#f6tilst-pil-aktiv)" : "url(#f6tilst-pil)"} />
-            {k.tekst && <text x={mx} y={my} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13 }}>{k.tekst}</text>}
+            {k.tekst && <text x={mx} y={my} textAnchor={k.anker ?? "middle"} style={{ fill: "var(--muted)", fontSize: 13 }}>{k.tekst}</text>}
           </g>
         );
       })}
@@ -523,7 +525,7 @@ export function FlersyklusTilstander({ tilstand, forrige }: { tilstand?: number;
           <g key={id}>
             <circle cx={n.x} cy={n.y} r={RADIUS} style={{ fill: aktiv ? rolleStil(ROLLE_FOR.tilstand).bg : "var(--surface)", stroke: aktiv ? rolleStil(ROLLE_FOR.tilstand).c : "var(--muted)" }} strokeWidth={aktiv ? 4 : 1.8} opacity={aktiv || tilstand === undefined ? 1 : 0.6} />
             <text x={n.x} y={n.y + 7} textAnchor="middle" style={{ fill: aktiv ? rolleStil(ROLLE_FOR.tilstand).tekst : "var(--fg)", fontSize: 18, fontWeight: 700 }}>{id}</text>
-            <text x={n.x} y={n.y + RADIUS + 16} textAnchor="middle" style={{ fill: aktiv ? "var(--fg)" : "var(--muted)", fontSize: 12, fontWeight: aktiv ? 700 : 400 }}>{n.navn}</text>
+            <text x={n.plass === "venstre" ? n.x - RADIUS - 6 : n.plass === "hoyre-over" ? n.x + RADIUS + 6 : n.x} y={n.plass === "venstre" ? n.y + 4 : n.plass === "hoyre-over" ? n.y - 10 : n.y + RADIUS + 16} textAnchor={n.plass === "venstre" ? "end" : n.plass === "hoyre-over" ? "start" : "middle"} style={{ fill: aktiv ? "var(--fg)" : "var(--muted)", fontSize: 12, fontWeight: aktiv ? 700 : 400 }}>{n.navn}</text>
           </g>
         );
       })}
@@ -608,9 +610,9 @@ export function FlersyklusLab() {
 
           {/* Knappene står på samme plass i hver syklus, så de ikke flytter seg når du går videre. */}
           <div className="t4160-f6lab-kontroll" role="group" aria-label="Styr syklusene">
-            <button type="button" className="t4160-knapp" disabled={steg === 0} onClick={() => setSteg(steg - 1)}>← Forrige syklus</button>
-            <button type="button" className="t4160-knapp is-primær" disabled={steg === forlop.length - 1} onClick={() => setSteg(steg + 1)}>Neste syklus →</button>
-            <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Start på nytt</button>
+            <button type="button" className="t4160-knapp" disabled={steg === 0} onClick={() => setSteg(steg - 1)}>Forrige</button>
+            <button type="button" className="t4160-knapp is-primær" disabled={steg === forlop.length - 1} onClick={() => setSteg(steg + 1)}>Neste</button>
+            <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Nullstill</button>
             <span className="t4160-datasti-steg-nr" aria-live="polite">Syklus {steg + 1} av {forlop.length}</span>
           </div>
 

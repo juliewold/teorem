@@ -82,7 +82,7 @@ export function overflytSjekk(a: number, b: number) {
   return { sum: r.sum, cout: r.cout, overflyt: r.overflyt };
 }
 
-// Divisjon i maskinvare slik forelesningen viser den (lysark 34–39). Divisoren skiftes høyre hvert steg,
+// Divisjon i maskinvare slik forelesningen viser den (fra forelesningen). Divisoren skiftes høyre hvert steg,
 // og resten sammenlignes med den. Er differansen negativ, beholdes forrige rest og kvotientbiten blir 0.
 // Divisoren er n bit, og kvotienten får n + 1 bit internt, slik at de n laveste bitene vises i figuren.
 export type DivSteg = {

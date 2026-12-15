@@ -39,7 +39,7 @@ function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: 
 // Figur og forklaring side om side der skjermen er bred nok. På smal skjerm legges forklaringen under figuren.
 function Rad({ figur, tekst, children }: { figur: ReactNode; tekst?: string; children: ReactNode }) {
   return (
-    <div className="t4160-rad">
+    <div className="t4160-rad t4160-rad-bred">
       <figure className="t4160-figur-wrap">
         {figur}
         {tekst && <figcaption>{tekst}</figcaption>}
@@ -153,9 +153,11 @@ export function Tema52() {
       </Kort>
 
       <Kort nr={3} tittel="Bærtallet ripler gjennom bitene">
-        <Rad figur={<FigurRippel a={6} b={7} cin={0} />} tekst="Fire fulladdere i rekke for 6 + 7. Hver bit viser bærtallet inn og ut.">
-          <p>CarryOut fra bit 0 blir CarryIn til bit 1, og så videre. Det er den samme tabellen som over, bare med kretser.</p>
-        </Rad>
+        <figure className="t4160-figur-wrap">
+          <FigurRippel a={6} b={7} cin={0} />
+          <figcaption>Fire fulladdere i rekke for 6 + 7. Hver bit viser bærtallet inn og ut.</figcaption>
+        </figure>
+        <p>CarryOut fra bit 0 blir CarryIn til bit 1, og så videre. Det er den samme tabellen som over, bare med kretser.</p>
         <p className="t4160-merk">Denne kretsen kalles ripple-carry. Læreboken har en raskere variant, carry lookahead, i seksjon A.6. Den kan hoppes over. Addertre for multiplikasjon forklares i tema 5.5.</p>
         <p>Prøv selv: bytt bitene i a og b. Bærtallene per bit viser hvordan addisjonen går.</p>
         <SimFlerbitAdder />
@@ -308,6 +310,7 @@ export function Tema55() {
         </Steg>
         <p>Kvotient 4, og rest 1. Sjekk: 3 · 4 + 1 = 13.</p>
         <p>Maskinvaren gjør det samme, én kvotientbit om gangen. Divisoren skiftes høyre hvert steg, og rest sammenlignes med den. Er differansen negativ, beholdes forrige rest og kvotientbiten blir 0. Ellers blir rest differansen og kvotientbiten blir 1.</p>
+        <p>Samme metode på 0110 1000 (104) delt på 1110 (14) gir kvotient 0111 (7) og rest 0110 (6). Sjekk: 14 · 7 + 6 = 104.</p>
         <SimDivisjon />
       </Kort>
 

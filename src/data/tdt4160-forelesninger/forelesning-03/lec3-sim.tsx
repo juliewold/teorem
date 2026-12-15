@@ -119,9 +119,9 @@ export function KodingsSteg() {
       {k && (
         <>
           <div className="t4160-lab-kontroll">
-            <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
-            <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg >= siste}>Neste steg</button>
-            <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Start på nytt</button>
+            <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige</button>
+            <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg >= siste}>Neste</button>
+            <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Nullstill</button>
             <span className="t4160-merk">Steg {steg} av {siste}</span>
           </div>
           <p className="t4160-sim-linje"><KodeLinje linje={linje} /></p>
@@ -235,9 +235,9 @@ export function DekodingsSteg() {
       {d && (
         <>
           <div className="t4160-lab-kontroll">
-            <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
-            <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg >= siste}>Neste steg</button>
-            <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Start på nytt</button>
+            <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige</button>
+            <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg >= siste}>Neste</button>
+            <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Nullstill</button>
             <span className="t4160-merk">Steg {steg} av {siste}</span>
           </div>
           <ol className="t4160-steg-liste">
@@ -318,10 +318,10 @@ export function ProgramSteg({ start = PROGRAMMER[0].id }: { start?: string }) {
       <p className="t4160-merk">{program.forklaring}</p>
 
       <div className="t4160-lab-kontroll">
-        <button type="button" className="is-primær" onClick={neste} disabled={ferdig}>Neste steg</button>
+        <button type="button" className="is-primær" onClick={neste} disabled={ferdig}>Neste</button>
         <button type="button" onClick={() => setHistorikk(h => (h.length > 1 ? h.slice(0, -1) : h))} disabled={historikk.length <= 1}>Angre</button>
         <button type="button" onClick={kjorAlt} disabled={ferdig}>Kjør alt</button>
-        <button type="button" onClick={() => setHistorikk([nyMaskin(0)])}>Start på nytt</button>
+        <button type="button" onClick={() => setHistorikk([nyMaskin(0)])}>Nullstill</button>
       </div>
 
       <div className="t4160-programrad">

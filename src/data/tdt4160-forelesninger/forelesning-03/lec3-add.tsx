@@ -130,8 +130,9 @@ export function AddLab() {
       </div>
 
       <div className="t4160-lab-kontroll">
-        <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige steg</button>
-        <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(3, s + 1))} disabled={steg === 3}>Neste steg</button>
+        <button type="button" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige</button>
+        <button type="button" className="is-primær" onClick={() => setSteg(s => Math.min(3, s + 1))} disabled={steg === 3}>Neste</button>
+        <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Nullstill</button>
       </div>
     </section>
   );

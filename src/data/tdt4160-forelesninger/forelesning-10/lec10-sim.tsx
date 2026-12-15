@@ -12,13 +12,13 @@ const kort = (n: number, d = 4) => Number(n.toFixed(d)).toString().replace(".", 
 const K = (n: number) => (n >= 1024 * 1024 ? `${n / (1024 * 1024)} MiB` : n >= 1024 ? `${n / 1024} KiB` : `${n} byte`);
 
 // Felles stegkontroll: tilbake til start, forrige, neste. Knappene står over innholdet, så de flytter seg ikke.
-function Stegkontroll({ total, steg, sett, etikett = "steg" }: { total: number; steg: number; sett: (n: number) => void; etikett?: string }) {
+function Stegkontroll({ total, steg, sett }: { total: number; steg: number; sett: (n: number) => void }) {
   return (
     <div className="t4160-f10-steg" role="group" aria-label="Styr simuleringen">
-      <button type="button" className="t4160-knapp" onClick={() => sett(0)} disabled={steg === 0}>Tilbake til start</button>
-      <button type="button" className="t4160-knapp" onClick={() => sett(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige {etikett}</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(0)} disabled={steg === 0}>Nullstill</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige</button>
       <span className="t4160-f10-teller" aria-live="polite">{steg} av {total}</span>
-      <button type="button" className="t4160-knapp" onClick={() => sett(Math.min(total, steg + 1))} disabled={steg >= total}>Neste {etikett}</button>
+      <button type="button" className="t4160-knapp" onClick={() => sett(Math.min(total, steg + 1))} disabled={steg >= total}>Neste</button>
     </div>
   );
 }
@@ -178,7 +178,7 @@ export function SimDirekte() {
         <input value={egenTekst} onChange={e => { setEgenTekst(e.target.value); setValg("egen"); setSteg(0); }} aria-label="Adresser i sekvensen" />
       </label>
       <p className="t4160-merk">Cachen har {f.kapasitet / f.blokk} linjer på {f.blokk} byte. Hver adresse deles i tag, indeks og offset.</p>
-      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
+      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} />
       {aktiv && <FigurAdresse f={f} adr={aktiv.adr} />}
       {aktiv && <Utregning f={f} adr={aktiv.adr} />}
       <Hurtigbufferbilde f={f} r={r} n={n} />
@@ -222,7 +222,7 @@ export function SimAssosiativ() {
     <div className="t4160-f10-sim">
       <SimIntro eksempel={"Assosiative hurtigbuffere: en blokk kan ligge på flere plasser i samme sett."} gitt={"En sekvens av adresser og antall veier, valgt i simuleringen. Egen illustrasjon."} finn={"Hvilke adresser som er treff, og hvilken plass i settet som brukes."} />
       <p className="t4160-merk">Alle fire organisasjonene har {cap} byte og blokker på {blokk} byte. Adressene er {sekv.map(s => s.adr).join(", ")}.</p>
-      <Stegkontroll total={sekv.length} steg={n} sett={setSteg} etikett="tilgang" />
+      <Stegkontroll total={sekv.length} steg={n} sett={setSteg} />
       <div className="t4160-f10-stabel">
         {kjorte.map(({ o, f, r }) => {
           const s = n > 0 ? r.steg[n - 1] : null;
@@ -275,7 +275,7 @@ export function SimLRU() {
         </label>
       </div>
       <p className="t4160-merk">Med 64 byte og 16 byte per blokk er det 4 blokker. To-veis gir 2 sett, og fire-veis gir ett sett.</p>
-      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
+      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} />
       <Hurtigbufferbilde f={f} r={r} n={n} />
       {aktiv && (
         <div className="t4160-f10-mellom">
@@ -334,7 +334,7 @@ export function SimSkriving() {
           <input value={tekst} onChange={e => { setTekst(e.target.value); setSteg(0); }} aria-label="Sekvens av lese- og skriveoperasjoner" />
         </label>
       </div>
-      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="operasjon" />
+      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} />
       <Hurtigbufferbilde f={f} r={r} n={n} />
       {aktiv && (
         <p className="t4160-f10-forklaring">
@@ -382,7 +382,7 @@ export function SimMisses() {
           <button key={k} type="button" className={`t4160-knapp${valg === k ? " is-aktiv" : ""}`} aria-pressed={valg === k} onClick={() => { setValg(k); setSteg(0); }}>{MISS_VALG[k].navn}</button>
         ))}
       </div>
-      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
+      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} />
       <Hurtigbufferbilde f={cfg.f} r={r} n={n} />
       {aktiv && (
         <p className="t4160-f10-forklaring">
@@ -479,7 +479,7 @@ export function SimLokalitet() {
         ))}
       </div>
       <p className="t4160-merk">{cfg.navn}. Adressene er elementnummer i matrisen. Cachen har 4 blokker på 4 elementer, og alle blokkene er i ett sett med LRU.</p>
-      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} etikett="tilgang" />
+      <Stegkontroll total={r.steg.length} steg={n} sett={setSteg} />
       {valg.startsWith("snutt") && <FigurMatrise seq={cfg.seq.slice(0, n)} rader={4} />}
       {aktiv && (
         <p className="t4160-f10-forklaring">

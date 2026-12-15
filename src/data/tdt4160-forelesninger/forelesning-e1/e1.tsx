@@ -667,6 +667,7 @@ export function TemaPorter() {
           <li><strong>Inverter</strong> snur verdien.</li>
         </ul>
         <p>NAND er AND med sirkel, og NOR er OR med sirkel. Med n innganger har sannhetstabellen 2<sup>n</sup> rader.</p>
+        <p>Porter er bygget av transistorer. Vi tegner dem som symboler, fordi transistornivået blir for detaljert til å følge med på. Synteseverktøy gjør overgangen når datamaskinen lages.</p>
         <p>Velg en port og endre inngangene. Raden som passer med inngangene, er uthevet i tabellen.</p>
         <PorterKalkulator />
         <h4>Når gir hver port 1?</h4>
@@ -899,6 +900,7 @@ export function TemaBusser() {
         <p>En dekoder gjør et binært tall om til ett valgt signal. Med to inngangsbit er det fire utganger, og utgangen med samme nummer som tallet på inngangen er 1. Inngangen 10 gir utgang 2.</p>
         <DekoderKalkulator />
         <p>Hver utgang er ett produkt av begge inngangene. Bare ett produkt kan være 1 om gangen, så bare én utgang er 1.</p>
+        <p>Den motsatte kretsen kalles en encoder. Den tar en utgang som er 1, og gjør den om til et binært tall.</p>
         <table className="t4160-tabell">
           <thead><tr><th>Utgang</th><th>Produkt</th><th>Er 1 når inngangen er</th></tr></thead>
           <tbody>
