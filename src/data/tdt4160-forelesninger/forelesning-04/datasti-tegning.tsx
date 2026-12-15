@@ -95,7 +95,7 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
 
       {/* Kontrollenheten, Imm Gen og ALU-kontroll */}
       {ellipse("ctrl", 655, 532, 37, 102)}
-      <text x={655} y={538} textAnchor="middle" style={{ fill: komp.has("ctrl") ? kompStil("ctrl").tekst : "var(--fg)", fontSize: 19, fontWeight: 700, opacity: komp.has("ctrl") ? 1 : 0.7 }}>Control</text>
+      <text x={655} y={538} textAnchor="middle" style={{ fill: komp.has("ctrl") ? kompStil("ctrl").tekst : "var(--fg)", fontSize: 16, fontWeight: 700, opacity: komp.has("ctrl") ? 1 : 0.7 }}>Control</text>
       <ImmGenSymbol {...sym("immgen", { x: 708, y: 883, w: 74, h: 114 })} />
       <AluControlSymbol {...sym("actrl", { x: 893, y: 895, w: 76, h: 110 })} />
 
