@@ -288,6 +288,21 @@ function Adressebit() {
 }
 
 // 10. Forhold. Regn ut hvor mange ganger tregere, med mellomregning.
+function FlashOgDisk() {
+  return (
+    <div className="t4160-m10-kort">
+      <div className="t4160-m10-kort-hode">
+        <span className="t4160-m10-nr">11</span>
+        <span className="t4160-m10-tittel">Flash og disk: ikke-volatile, men tregere</span>
+      </div>
+      <ul className="t4160-m10-tekst-liten">
+        <li><strong>Flash</strong> er en EEPROM. Hver celle tåler bare et begrenset antall skrivinger, så skrivingen fordeles over hele minnet («wear leveling»).</li>
+        <li><strong>Magnetisk disk</strong> er ikke tilfeldig aksess. Lesehodet må flyttes til riktig spor, og platen må rotere til riktig sektor. Lønnsomt når mye data leses etter at hodet står riktig.</li>
+      </ul>
+    </div>
+  );
+}
+
 function Forhold() {
   return (
     <div className="t4160-m10-kort">
@@ -318,6 +333,7 @@ export function Tema101() {
       <DramBrikke />
       <Adressebit />
       <Forhold />
+      <FlashOgDisk />
 
       <div className="t4160-m10-husk">
         <strong>Husk</strong>
