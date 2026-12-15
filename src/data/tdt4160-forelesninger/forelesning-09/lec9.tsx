@@ -226,6 +226,8 @@ export function Tema93() {
         <p>
           Det er samme prosessor og samme program, men ulik rekkefølge. Tidslinjen viser hvor lang tid det tar, og hvor mye som venter.
           Det er derfor ut-av-rekkefølge gir høyere IPC når avhengighetene tillater det.
+          Den øvre grensen kalles <span className="t4160-nokkel">dataflytgrensen</span> (data flow limit): antallet instruksjoner som kan kjøres samtidig når bare sanne dataavhengigheter teller.
+          Ut-av-rekkefølge-prosessorer nærmer seg denne grensen når de har nok ressurser.
         </p>
         <ProvSelv
           sporsmal={<p>I eksemplet med fire instruksjoner: hvilken av I2 og I3 kan utstedes først i ut-av-rekkefølge-modellen, og hvorfor?</p>}
@@ -361,6 +363,16 @@ export function Tema96() {
           allerede er i det raske nivået. Et bom betyr at det må hentes fra det tregere nivået. Hvordan treff og bom avgjøres, og hvor raskt det går,
           behandles i forelesning 10.
         </p>
+      </Kort>
+
+      <Kort nr={4} tittel="Gjennomsnittlig aksesstid">
+        <p>Noen aksesser treffer, og andre bommer. Ventetiden blir derfor et gjennomsnitt: treffiden for alle aksessene, pluss straffen for bommene.</p>
+        <div className="t4160-regning">
+          <div className="t4160-regning-linje">Treffid 1 sykel, bomrate 10 %, straff 20 sykler</div>
+          <div className="t4160-regning-linje">Gjennomsnitt = 1 + 0,10 · 20 = 1 + 2 = 3 sykler</div>
+          <div className="t4160-regning-svar">3 sykler per aksess i snitt</div>
+        </div>
+        <p className="t4160-merk">Med 1 % bom blir gjennomsnittet 1 + 0,01 · 20 = 1,2 sykler. Bomraten påvirker derfor ytelsen mer enn treffiden.</p>
       </Kort>
     </div>
   );
