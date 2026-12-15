@@ -190,7 +190,7 @@ export function MinneOrd({ maskin }: { maskin: Maskin }) {
 
 // Oppstart av et program (figur 2.20). Verktøy har kontur uten farge, og filer har grå flate.
 export function OppstartFigur() {
-  const verktoy = (t: string) => <span className="t4160-steg-verktoy">{t}</span>;
+  const verktoy = (t: string) => <span className="t4160-steg-verktoy" style={brikkeStil("imm")}>{t}</span>;
   const fil = (t: string) => <span className="t4160-steg-fil">{t}</span>;
   return (
     <ol className="t4160-oppstart" aria-label="Fra kildekode til program i minnet">
