@@ -1,6 +1,6 @@
 // TDT4160: kort om parallelle datamaskiner: Flynns taksonomi, Amdahls lov, Roofline, multiprosessorer med
 // cachekoherens (MSI), GPU-er og domenespesifikke akseleratorer. Kildene er forelesning F12, GPU-gjesteforelesningen,
-// læreboka (kap. 6 og 7) og eksamensoppgavene om parallelle datamaskiner. Figurkort ligger i tdt4160CardsFigur.ts.
+// læreboka (kap. 6 og 7) og eksamensoppgavene om parallelle datamaskiner.
 import type { TdtCard } from "./tdt4160Cards.ts";
 
 const FLYNN = { topic: "Parallelle datamaskiner", subtopic: "Flynn og Amdahls lov" } as const;
@@ -20,22 +20,6 @@ export const tdt4160CardsParallell: TdtCard[] = [
       "- MIMD: mange instruksjonsstrømmer og mange datastrømmer (flerkjerneprosessorer)",
   },
   {
-    slug: "tdt4160-flynn-mimd", ...FLYNN,
-    question: "Hvilken Flynn-klasse passer en flerkjerneprosessor som kjører ulike programmer samtidig?",
-    answer: "MIMD",
-    explanation:
-      "MIMD har mange instruksjonsstrømmer og mange datastrømmer. Hver kjerne henter sine egne instruksjoner og jobber på sine egne data.",
-    distractors: ["SISD", "SIMD", "MISD"],
-  },
-  {
-    slug: "tdt4160-flynn-gpu", ...FLYNN,
-    question: "Hvilken Flynn-klasse passer best til en grafikkprosessor (GPU)?",
-    answer: "SIMD",
-    explanation:
-      "Én instruksjon brukes på mange dataelementer samtidig. GPU-er bruker i praksis en variant som kalles SIMT.",
-    distractors: ["SISD", "MISD", "MIMD"],
-  },
-  {
     slug: "tdt4160-amdahl-formel", ...FLYNN,
     question: "Hva er Amdahls lov, og hva betyr symbolene?",
     answer:
@@ -44,12 +28,6 @@ export const tdt4160CardsParallell: TdtCard[] = [
       "- $s$: speedupen for den parallelle delen, for eksempel antall prosessorer\n" +
       "- $1 - p$: den seriell delen, som ikke kan parallelliseres",
     explanation: "Den seriell delen blir ikke raskere, og den bestemmer den øvre grensen for speedup.",
-  },
-  {
-    slug: "tdt4160-amdahl-grense", ...FLYNN,
-    question: "Hva er den største speedupen Amdahls lov gir når antall prosessorer går mot uendelig?",
-    answer: "$\\dfrac{1}{1 - p}$, der $p$ er den parallelliserbare andelen.",
-    explanation: "Når $s$ blir stor, går $p/s$ mot 0, og speedupen begrenses av den seriell delen.",
   },
   {
     slug: "tdt4160-amdahl-konsekvens", ...FLYNN,
@@ -64,28 +42,6 @@ export const tdt4160CardsParallell: TdtCard[] = [
     answer:
       "Mange tråder kjører samme instruksjon samtidig, men hver tråd har egne registre og egne dataelementer.\n" +
       "Det er GPU-ens modell, som ligner SIMD men gir programmereren trådbasert programmering.",
-  },
-  {
-    slug: "tdt4160-warp", ...GPU,
-    question: "Hva er en warp i en GPU?",
-    answer:
-      "En gruppe tråder som kjører samme instruksjon samtidig, men på ulike data.\n" +
-      "Planleggeren i GPU-en velger hvilken warp som kjøres, og bytter raskt mellom warper for å skjule minneforsinkelser.",
-  },
-  {
-    slug: "tdt4160-warp-divergens", ...GPU,
-    question: "Hva skjer ved grenskjøring (divergens) i en warp?",
-    answer:
-      "Trådene i warpen skal kjøre samme instruksjon. Når de tar ulike veier i et hopp, kjøres de ulike veiene etter hverandre.\n" +
-      "Tråder som ikke er aktive i en gren, står stille mens den andre grenen kjøres.",
-    explanation: "Divergens gir lavere utnyttelse av GPU-en, fordi noen tråder bruker tid uten å gjøre nyttig arbeid.",
-  },
-  {
-    slug: "tdt4160-address-coalescing", ...GPU,
-    question: "Hva er address coalescing i en GPU?",
-    answer:
-      "Minneforespørsler fra trådene i en warp samles til færrest mulig minnetransaksjoner når adressene ligger nær hverandre.\n" +
-      "Dermed utnyttes minnebåndbredden bedre.",
   },
   {
     slug: "tdt4160-akselerator", ...GPU,
@@ -144,13 +100,6 @@ export const tdt4160CardsParallell: TdtCard[] = [
       "Til venstre for knekkpunktet er programmet minnebegrenset. Til høyre er det regnebegrenset.",
   },
   {
-    slug: "tdt4160-minne-vs-regne-begrenset", ...ROOF,
-    question: "Hva er forskjellen mellom et minnebegrenset og et regnebegrenset program?",
-    answer:
-      "- Minnebegrenset: lav operasjonell intensitet. Ytelsen begrenses av minnebåndbredden.\n" +
-      "- Regnebegrenset: høy operasjonell intensitet. Ytelsen begrenses av toppytelsen til prosessoren.",
-  },
-  {
     slug: "tdt4160-roofline-tiltak", ...ROOF,
     question: "Hvordan kan ytelsen økes for et minnebegrenset program?",
     answer:
@@ -167,44 +116,12 @@ export const tdt4160CardsParallell: TdtCard[] = [
       "Problemet er å sikre at alle kjerner ser en konsistent verdi for samme adresse.",
   },
   {
-    slug: "tdt4160-koherens-nodvendig", ...KOH,
-    question: "Hvorfor er cachekoherens nødvendig?",
-    answer:
-      "Uten koherens kan en kjerne lese en utdatert verdi, og programmet gir feil svar.\n" +
-      "Koherensprotokollen sørger for at en skriving blir synlig for alle kjerner, og at bare én kjerne kan skrive til en blokk om gangen.",
-  },
-  {
     slug: "tdt4160-msi-tilstander", ...KOH,
     question: "Hva er de tre tilstandene i MSI-protokollen?",
     answer:
       "- Modified (M): blokken er endret og bare denne kjernen har den. Minnet er utdatert.\n" +
       "- Shared (S): blokken er lest og kan finnes i flere cacher. Den er lik minnet.\n" +
       "- Invalid (I): blokken er ugyldig, og kjernen må hente den på nytt før den kan brukes.",
-  },
-  {
-    slug: "tdt4160-msi-lesmiss-i", ...KOH,
-    question: "Hva skjer i MSI ved en lesemiss i tilstand I?",
-    answer:
-      "Blokken hentes via bussen, og tilstanden settes til S. Hvis en annen kjerne har blokken i M, må den skrives tilbake først.",
-  },
-  {
-    slug: "tdt4160-msi-skriv-s", ...KOH,
-    question: "Hva skjer i MSI når en kjerne skriver til en blokk som er i tilstand S?",
-    answer:
-      "Kjernen sender en bussmelding (BusUpgr) som ugyldiggjør de andre kopiene. Tilstanden går til M.",
-    explanation: "Kjernen har allerede blokken, så den trenger ikke hente den på nytt.",
-  },
-  {
-    slug: "tdt4160-msi-buss-les-m", ...KOH,
-    question: "Hva skjer i MSI når en annen kjerne leser en blokk som er i tilstand M?",
-    answer:
-      "Eieren skriver blokken tilbake til minnet, og både eierens kopi og den nye kopien går til S.",
-  },
-  {
-    slug: "tdt4160-msi-buss-skriv-m", ...KOH,
-    question: "Hva skjer i MSI når en annen kjerne skriver til en blokk som er i tilstand M?",
-    answer:
-      "Eieren skriver blokken tilbake til minnet, og sin kopi går til I. Den nye skriveren får blokken i tilstand M.",
   },
   {
     slug: "tdt4160-synkronisering", ...KOH,
@@ -222,13 +139,6 @@ export const tdt4160CardsParallell: TdtCard[] = [
       "- Synkronisering: kjerner må ikke oppdatere delte data samtidig. Løses med atomiske instruksjoner og låser.\n" +
       "- Minnekonsistens: rekkefølgen av skrivinger kan se ulik ut for ulike kjerner. Løses med en konsistensmodell og synkroniseringsinstruksjoner.\n" +
       "- Minnebåndbredde og effekt: kjernene deler minnet, og båndbredden blir en flaskehals. Løses med store delte cacher, bedre datalokalitet og akseleratorer.",
-  },
-  {
-    slug: "tdt4160-flerkjerne-cache", ...KOH,
-    question: "Hvilke cachenivåer er private per kjerne, og hvilke er delt?",
-    answer:
-      "L1 og L2 er vanligvis private per kjerne. Den siste cachen før minnet (LLC, ofte L3) er delt mellom kjernene.",
-    explanation: "Den delte cachen gjør at kjernene kan dele data uten å gå til hovedminnet.",
   },
 
   // ---- GPU og akseleratorer ----------------------------------------------------------------------------
@@ -265,4 +175,5 @@ export const tdt4160CardsParallell: TdtCard[] = [
       "SIMD-instruksjoner utfører samme operasjon på flere dataelementer samtidig, for eksempel fire 32-bit tall i ett register.\n" +
       "De brukes til oppgaver der samme operasjon gjøres på mange data, for eksempel bilde-, lyd- og grafikkbehandling.",
   },
+  { slug: "tdt4160-msi-s-til-m", ...KOH, figureKey: "t4160-msi:msi-quiz", question: "Hva er overgangen markert med ? fra S til M ved PrWr, og hvilken bussmelding sendes?", answer: "BusUpgr. Kjernen har allerede kopien, så den sender BusUpgr for å ugyldiggjøre de andre kopiene, og går til M." },
 ];
