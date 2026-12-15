@@ -331,22 +331,22 @@ export function Tema114() {
       <Kort nr={1} tittel="TLB-bom, cache-bom eller sidefeil?">
         <table className="t4160-tabell">
           <thead>
-            <tr><th>Hva mangler?</th><th>Hvor lenge (i modellen)</th><th>Hva skjer</th></tr>
+            <tr><th>Hva mangler?</th><th>Tid i modellen (totalt)</th><th>Hva skjer</th></tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>TLB-bom</strong>: oversettelsen</td>
-              <td>{kr(TIDER_OPPSLAG.tabellTid)} klokkesykler</td>
+              <td>{kr(TIDER_OPPSLAG.tlbTid + TIDER_OPPSLAG.tabellTid)} klokkesykler</td>
               <td>Rammen hentes fra sidetabellen, og settes inn i TLB-en.</td>
             </tr>
             <tr>
               <td><strong>Cache-bom</strong>: blokka i hurtigbufferen</td>
-              <td>{kr(TIDER_OPPSLAG.minneTid)} klokkesykler fra minnet</td>
+              <td>{kr(TIDER_OPPSLAG.cacheTid + TIDER_OPPSLAG.minneTid)} klokkesykler</td>
               <td>Blokka hentes fra hovedminnet. Siden er allerede i minnet.</td>
             </tr>
             <tr>
               <td><strong>Sidefeil</strong>: siden i minnet</td>
-              <td>{kr(TIDER_OPPSLAG.diskTid)} klokkesykler fra disk</td>
+              <td>{kr(TIDER_OPPSLAG.diskTid)} klokkesykler</td>
               <td>Operativsystemet henter siden fra disk. Bare denne går til disk.</td>
             </tr>
           </tbody>
