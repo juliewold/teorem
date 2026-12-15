@@ -141,7 +141,7 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
         {/* IF/ID er en smal stolpe. Instruksjonen står på tvers av stolpen. */}
         <rect x={226} y={110} width={14} height={390} rx={2}
           style={{ fill: aktivt("ID") ? farge("ID").bg : "var(--surface)", stroke: aktivt("ID") ? farge("ID").c : "var(--muted)", strokeWidth: aktivt("ID") ? 2 : 1 }} />
-        <text x={233} y={102} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}>IF/ID</text>
+        <text x={233} y={102} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 700 }}>IF/ID</text>
         {iRegister("IF/ID") !== undefined && (
           <text transform="rotate(-90 233 300)" x={233} y={300} textAnchor="middle" style={{ fill: farge("ID").tekst, fontSize: 13, fontWeight: 800 }}>
             {`I${iRegister("IF/ID")! + 1} ${mnemonic(program[iRegister("IF/ID")!])}`}
@@ -162,7 +162,7 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
                 <text x={r.x + 8} y={r.y + 36} style={{ fill: s.tekst, fontSize: 13, fontWeight: 800 }}>{`I${i! + 1} ${mnemonic(program[i!])}`}</text>
               )}
               {signaler.map((sig, n) => (
-                <text key={sig.navn} x={r.x + 8} y={r.y + 58 + n * 16} style={{ fill: s.tekst, fontSize: 12, fontWeight: 700 }}>{`${sig.navn} ${sig.verdi}`}</text>
+                <text key={sig.navn} x={r.x + 8} y={r.y + 58 + n * 16} style={{ fill: s.tekst, fontSize: 13, fontWeight: 700 }}>{`${sig.navn} ${sig.verdi}`}</text>
               ))}
             </g>
           );
@@ -170,19 +170,19 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
 
         {/* Registerfila og MemtoReg-multiplekseren viser signalene som er i bruk i sykelen. */}
         {wbVerdi !== undefined && (
-          <text x={268} y={334} style={{ fill: farge("ID").tekst, fontSize: 12, fontWeight: 700 }}>{`RegWrite ${wbVerdi}`}</text>
+          <text x={268} y={334} style={{ fill: farge("ID").tekst, fontSize: 13, fontWeight: 700 }}>{`RegWrite ${wbVerdi}`}</text>
         )}
         {memVerdi !== undefined && (
           <>
-            <text x={752} y={300} style={{ fill: farge("MEM").c, fontSize: 12, fontWeight: 700 }}>{`MemRead ${memVerdi.MemRead}`}</text>
-            <text x={752} y={316} style={{ fill: farge("MEM").c, fontSize: 12, fontWeight: 700 }}>{`MemWrite ${memVerdi.MemWrite}`}</text>
+            <text x={752} y={300} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 700 }}>{`MemRead ${memVerdi.MemRead}`}</text>
+            <text x={752} y={316} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 700 }}>{`MemWrite ${memVerdi.MemWrite}`}</text>
           </>
         )}
 
-        <text x={44} y={34} style={{ fill: farge("MEM").c, fontSize: 12, fontWeight: 700 }}>PCSrc</text>
-        <text x={14} y={520} style={{ fill: farge("MEM").c, fontSize: 12, fontWeight: 700 }}>Hoppadresse</text>
-        <text x={620} y={590} textAnchor="middle" style={{ fill: farge("WB").c, fontSize: 12, fontWeight: 700 }}>Skriv tilbake til registrene</text>
-        <text x={330} y={106} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>PC+4</text>
+        <text x={44} y={34} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 700 }}>PCSrc</text>
+        <text x={14} y={520} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 700 }}>Hoppadresse</text>
+        <text x={620} y={590} textAnchor="middle" style={{ fill: farge("WB").c, fontSize: 13, fontWeight: 700 }}>Skriv tilbake til registrene</text>
+        <text x={330} y={106} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>PC+4</text>
       </svg>
     </div>
   );
