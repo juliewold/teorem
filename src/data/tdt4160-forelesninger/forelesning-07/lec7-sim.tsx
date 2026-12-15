@@ -108,7 +108,7 @@ export function SimSamleband() {
         <div className="t4160-sim-rad">
           <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.max(1, s - 1))} disabled={sykel <= 1}>Tilbake én sykel</button>
           <button type="button" className="t4160-knapp" onClick={() => setSykel(s => Math.min(sykler, s + 1))} disabled={sykel >= sykler}>Neste sykel</button>
-          <button type="button" className="t4160-knapp" onClick={() => setSykel(1)} disabled={sykel === 1}>Start på nytt</button>
+          <button type="button" className="t4160-knapp" onClick={() => setSykel(1)} disabled={sykel === 1}>Nullstill</button>
           <span className="t4160-knapp-etikett">Sykel {sykel} av {sykler}</span>
         </div>
 

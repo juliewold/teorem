@@ -217,7 +217,7 @@ export function Tema32() {
       </Kort>
 
       <Kort nr={2} tittel="Følg et program med en beslutning">
-        <p>Trykk «Neste steg» til beq er på PC 20. Når x3 og x4 er like, hopper beq over addi x5, og PC blir 28.</p>
+        <p>Trykk «Neste» til beq er på PC 20. Når x3 og x4 er like, hopper beq over addi x5, og PC blir 28.</p>
         <ProgramSteg start="sum" />
       </Kort>
 
@@ -276,7 +276,7 @@ export function Tema33() {
       </Kort>
 
       <Kort nr={2} tittel="Stakken, steg for steg">
-        <p>Hver funksjon får sitt område på stakken. Trykk «Neste steg», og legg merke til sp og til verdiene i minnet.</p>
+        <p>Hver funksjon får sitt område på stakken. Trykk «Neste», og legg merke til sp og til verdiene i minnet.</p>
         <StakkSteg />
       </Kort>
 

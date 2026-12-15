@@ -293,7 +293,7 @@ export function FigurOppslag({ utfall, steg }: { utfall: Utfall; steg: number })
       <p className="t4160-f11-flyt-tekst" role="status" aria-live="polite">
         {naa
           ? <>{naa.tekst}{naa.tid !== undefined && naa.tid > 0 && <> <small className="t4160-f11-flyt-tid">({tidTekst(naa.tid)})</small></>}</>
-          : `Adressen ${hex(e.adresse, 16)} sendes fra CPU-en. Trykk «Neste steg» for å følge oppslaget.`}
+          : `Adressen ${hex(e.adresse, 16)} sendes fra CPU-en. Trykk «Neste» for å følge oppslaget.`}
       </p>
       <p className="t4160-f11-flyt-sum">Tid til nå: <strong>{kr(tidTil)}</strong> klokkesykler. Totalt for dette utfallet: <strong>{kr(e.totalt)}</strong>.</p>
     </figure>

@@ -251,9 +251,9 @@ function TwosTrinn() {
       <FigurTwosTrinn steg={steg} />
       <p className="t4160-sim-linje t4160-trinn-tekst">{TWOS_TRINN[steg]}</p>
       <div className="t4160-sim-knapper">
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(0)} disabled={steg === 0}>Start på nytt</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(0)} disabled={steg === 0}>Nullstill</button>
         <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.max(0, s - 1))} disabled={steg === 0}>Forrige</button>
-        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg === siste}>Neste steg</button>
+        <button type="button" className="t4160-knapp" onClick={() => setSteg(s => Math.min(siste, s + 1))} disabled={steg === siste}>Neste</button>
         <span className="t4160-merk">Steg {steg + 1}/{siste + 1}</span>
       </div>
     </div>

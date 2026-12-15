@@ -196,9 +196,9 @@ export function SimMultiplikasjon() {
         <BitKnapper navn="Multiplicand" verdi={md} bredde={4} rolle={ROLLE_FOR.kilde} onEndre={v => { setMd(v); reset(); }} />
         <BitKnapper navn="Multiplier" verdi={mr} bredde={4} rolle={ROLLE_FOR.kilde2} onEndre={v => { setMr(v); reset(); }} />
         <div className="t4160-sim-knapper" role="group" aria-label="Steg">
-          <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige steg</button>
-          <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.min(4, steg + 1))} disabled={steg === 4}>Neste steg</button>
-          <button type="button" className="t4160-knapp" onClick={reset}>Start på nytt</button>
+          <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige</button>
+          <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.min(4, steg + 1))} disabled={steg === 4}>Neste</button>
+          <button type="button" className="t4160-knapp" onClick={reset}>Nullstill</button>
         </div>
         <div className="t4160-sim-maskin" aria-live="polite">
           <div className="t4160-sim-rad"><span className="t4160-sim-navn">Multiplicand</span><span className="t4160-sim-tall">{tilBitsMsf(multiplicandNaa, 8).join("")}</span></div>
@@ -206,7 +206,7 @@ export function SimMultiplikasjon() {
           <div className="t4160-sim-rad"><span className="t4160-sim-navn">Produkt</span><span className="t4160-sim-tall">{tilBitsMsf(produkt, 8).join("")}</span></div>
           <p className="t4160-sim-utfall">
             {steg === 0
-              ? `Start: produktet er 0000 0000. Multiplicand er ${md} og multiplier er ${mr}. Trykk «Neste steg».`
+              ? `Start: produktet er 0000 0000. Multiplicand er ${md} og multiplier er ${mr}. Trykk «Neste».`
               : `Steg ${steg}: minste bit i multiplier er ${sekvens[steg - 1].lsb}. ${sekvens[steg - 1].leggTil ? `Multiplicand ${sekvens[steg - 1].multiplicand} legges til produktet: ${steg >= 2 ? sekvens[steg - 2].produkt : 0} + ${sekvens[steg - 1].multiplicand} = ${sekvens[steg - 1].produkt}.` : `Ingenting legges til, så produktet er fortsatt ${sekvens[steg - 1].produkt}.`} Hvorfor: en 1 i multiplier betyr at multiplicand er med i produktet på denne plassen. Så skiftes multiplicand venstre og multiplier høyre, så neste bit gjelder neste plass.`}
           </p>
           {steg === 4 ? <p className="t4160-sim-utfall">Ferdig: {md} · {mr} = {produkt}, og binært er det {tilBitsMsf(produkt, 8).join("")}.</p> : null}
@@ -267,9 +267,9 @@ export function SimDivisjon() {
         ) : (
           <>
             <div className="t4160-sim-knapper" role="group" aria-label="Steg">
-              <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige steg</button>
-              <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.min(sekvens.length, steg + 1))} disabled={steg === sekvens.length}>Neste steg</button>
-              <button type="button" className="t4160-knapp" onClick={reset}>Start på nytt</button>
+              <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.max(0, steg - 1))} disabled={steg === 0}>Forrige</button>
+              <button type="button" className="t4160-knapp" onClick={() => setSteg(Math.min(sekvens.length, steg + 1))} disabled={steg === sekvens.length}>Neste</button>
+              <button type="button" className="t4160-knapp" onClick={reset}>Nullstill</button>
             </div>
             <div className="t4160-sim-maskin" aria-live="polite">
               <div className="t4160-sim-rad"><span className="t4160-sim-navn">Rest</span><span className="t4160-sim-tall">{bin(rest, 8)}</span><span className="t4160-sim-navn">{rest}</span></div>

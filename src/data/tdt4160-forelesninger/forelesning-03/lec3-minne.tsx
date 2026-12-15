@@ -199,8 +199,9 @@ export function StakkSteg() {
       </figure>
 
       <div className="t4160-lab-kontroll">
-        <button type="button" onClick={() => setSteg(n => Math.max(0, n - 1))} disabled={steg === 0}>Forrige steg</button>
-        <button type="button" className="is-primær" onClick={() => setSteg(n => Math.min(STAKK_STEG.length - 1, n + 1))} disabled={steg === STAKK_STEG.length - 1}>Neste steg</button>
+        <button type="button" onClick={() => setSteg(n => Math.max(0, n - 1))} disabled={steg === 0}>Forrige</button>
+        <button type="button" className="is-primær" onClick={() => setSteg(n => Math.min(STAKK_STEG.length - 1, n + 1))} disabled={steg === STAKK_STEG.length - 1}>Neste</button>
+        <button type="button" onClick={() => setSteg(0)} disabled={steg === 0}>Nullstill</button>
       </div>
     </section>
   );

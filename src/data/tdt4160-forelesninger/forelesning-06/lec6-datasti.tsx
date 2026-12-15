@@ -612,7 +612,7 @@ export function FlersyklusLab() {
           <div className="t4160-f6lab-kontroll" role="group" aria-label="Styr syklusene">
             <button type="button" className="t4160-knapp" disabled={steg === 0} onClick={() => setSteg(steg - 1)}>← Forrige syklus</button>
             <button type="button" className="t4160-knapp is-primær" disabled={steg === forlop.length - 1} onClick={() => setSteg(steg + 1)}>Neste syklus →</button>
-            <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Start på nytt</button>
+            <button type="button" className="t4160-knapp" onClick={() => setSteg(0)}>Nullstill</button>
             <span className="t4160-datasti-steg-nr" aria-live="polite">Syklus {steg + 1} av {forlop.length}</span>
           </div>
 
