@@ -353,8 +353,7 @@ export function Tema34() {
           </div>
           <div className="t4160-kort">
             <strong>Unicode</strong>
-            <span>UTF-16 bruker typisk 16 bit per tegn. RISC-V har instruksjonene</span>
-            <code>lbu</code> og <code>lhu</code> for å laste én byte eller et halvord uten fortegn.
+            <span>UTF-16 bruker typisk 16 bit per tegn. RISC-V har instruksjonene <code>lbu</code> og <code>lhu</code> for å laste én byte eller et halvord uten fortegn.</span>
           </div>
         </div>
       </Kort>
