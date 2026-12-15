@@ -251,17 +251,22 @@ export function Tema74() {
       </Kort>
 
       <Kort nr={2} tittel="Hvor verdiene kommer fra">
-        <table className="t4160-tabell">
-          <thead><tr><th>Verdi</th><th>Kommer fra</th><th>Brukes i</th></tr></thead>
-          <tbody>
-            <tr><td>Kontrollsignalene</td><td>Opcode-feltet i instruksjonen, dekodet av kontrollenheten</td><td>Lages i ID, og sendes videre i registrene</td></tr>
-            <tr><td>Registerverdiene rs1 og rs2</td><td>Registerfila, lest i ID</td><td>EX (ALU), og MEM for sw</td></tr>
-            <tr><td>Immediate-verdien</td><td>Instruksjonsbitene, utvidet av Imm Gen i ID</td><td>EX (ALU), eller adressen i MEM</td></tr>
-            <tr><td>ALUOp</td><td>Kontrollenheten, ut fra opcode</td><td>EX, der ALU-kontrollen velger operasjonen</td></tr>
-            <tr><td>MemRead, MemWrite og Branch</td><td>Kontrollenheten i ID</td><td>MEM</td></tr>
-            <tr><td>MemtoReg og RegWrite</td><td>Kontrollenheten i ID</td><td>WB</td></tr>
-          </tbody>
-        </table>
+        <ul className="t4160-f7-prov" style={{ listStyle: "none", padding: 0 }}>
+          {[
+            ["Kontrollsignalene", "Opcode-feltet i instruksjonen, dekodet av kontrollenheten", "Lages i ID, og sendes videre i registrene"],
+            ["Registerverdiene rs1 og rs2", "Registerfila, lest i ID", "EX (ALU), og MEM for sw"],
+            ["Immediate-verdien", "Instruksjonsbitene, utvidet av Imm Gen i ID", "EX (ALU), eller adressen i MEM"],
+            ["ALUOp", "Kontrollenheten, ut fra opcode", "EX, der ALU-kontrollen velger operasjonen"],
+            ["MemRead, MemWrite og Branch", "Kontrollenheten i ID", "MEM"],
+            ["MemtoReg og RegWrite", "Kontrollenheten i ID", "WB"],
+          ].map(([verdi, kommerFra, brukesI]) => (
+            <li key={verdi} className="t4160-f7-oppgave">
+              <strong>{verdi}</strong>
+              <div>Kommer fra: {kommerFra}</div>
+              <div>Brukes i: {brukesI}</div>
+            </li>
+          ))}
+        </ul>
       </Kort>
 
       <Kort nr={3} tittel="Eksamen: kontrollsignaler i en klokkesyklus">
