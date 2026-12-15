@@ -271,7 +271,15 @@ export function Tema106() {
         <p className="t4160-m10-tekst-liten">Regn innerst først: nivå 2 står inni bomleddet til nivå 1.</p>
       </Kort>
 
-      <Kort nr={4} tittel="Prøv selv">
+      <Kort nr={4} tittel="Hvor mye betyr minnet for CPI?">
+        <p>
+          CPI er summen av beregningsdelen og minnedelen: CPI = C<sub>beregning</sub> / I + C<sub>minne</sub> / I.
+          Minnedelen er stor når programmet er minneintensivt, altså når det bruker lite tid på beregning, eller når minnelatensen er høy.
+          Jo mer minneintensivt programmet er, jo mer betyr minnelatensen for ytelsen.
+        </p>
+      </Kort>
+
+      <Kort nr={5} tittel="Prøv selv">
         <SimYtelse />
       </Kort>
 
