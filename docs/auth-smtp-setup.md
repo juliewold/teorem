@@ -2,14 +2,14 @@
 
 This guide describes the sending setup for account e-mails (confirmation, password reset, resend) and how to verify it. Supabase's built-in e-mail service is limited to a few messages per hour and is not meant for production.
 
-Status: Resend is the provider in use, with the EU (Ireland) region. Custom SMTP is connected to Supabase, the Teorem e-mail templates are customised and translated to Norwegian, and e-mail confirmation is on in production. Registration and delivery were tested in production.
+Status: Resend is the provider in use, in region Ireland, with the sending domain `mail.teorem.no`. Custom SMTP is connected to Supabase, the Teorem e-mail templates are customised and translated to Norwegian, and e-mail confirmation is on in production. Registration and delivery were tested in production.
 
-Placeholders are written in angle brackets, such as `<mail-subdomain>`. Use the exact values the provider shows you. Never commit SMTP passwords, API keys or DNS tokens. Keep them in a password manager or another approved secrets store.
+Placeholders are written in angle brackets, such as `<dkim-selector>`. Use the exact values the provider shows you. Never commit SMTP passwords, API keys or DNS tokens. Keep them in a password manager or another approved secrets store.
 
 ## 0. Preconditions
 
-- [x] Sender domain: a subdomain of the site domain, so that the apex domain keeps its own SPF record.
-- [x] Sender address on the authenticated domain.
+- [x] Sender domain: `mail.teorem.no`, a subdomain of the site domain, so that the apex domain keeps its own SPF record.
+- [x] Sender address on the authenticated domain: `no-reply@mail.teorem.no`.
 - [ ] Check that the production site URL is `https://teorem.no` and that the redirect allow list contains only `https://teorem.no/` and `https://teorem.no/#/oppdater-passord`.
 
 ## 1. Provider
@@ -19,7 +19,7 @@ Resend is used for SMTP relay. Check the current plan and limits on the provider
 ## 2. Create an SMTP credential
 
 1. In Resend, create an API key with the sending permission only. Store it in the secrets store.
-2. Use the SMTP settings in section 4. Resend documents the login name `resend`, and the password is the API key. Confirm both in the Resend panel, because the panel is the source of truth.
+2. Use the SMTP settings in section 4. The login name is `resend`, and the password is the API key.
 
 ## 3. Verify the sender domain (DNS)
 
@@ -27,10 +27,10 @@ Add the sending subdomain in Resend's domain settings. Resend then shows the DNS
 
 | Purpose | Type | Name (host) | Value |
 | --- | --- | --- | --- |
-| Domain verification | TXT | `<mail-subdomain>` | value from the Resend panel |
-| DKIM signature | TXT | `<dkim-selector>._domainkey.<mail-subdomain>` | value from the Resend panel |
-| SPF | TXT (and MX for the bounce host, if shown) | `<bounce-subdomain>.<mail-subdomain>` | value from the Resend panel |
-| DMARC | TXT | `_dmarc.<mail-subdomain>` | `v=DMARC1; p=none; rua=mailto:<reporting-address>` |
+| Domain verification | TXT | `mail.teorem.no` | value from the Resend panel |
+| DKIM signature | TXT | `<dkim-selector>._domainkey.mail.teorem.no` | value from the Resend panel (the selector is not repeated here) |
+| SPF | TXT (and MX for the bounce host, if shown) | `<bounce-subdomain>.mail.teorem.no` | value from the Resend panel (the bounce host is not repeated here) |
+| DMARC | TXT | `_dmarc.mail.teorem.no` | `v=DMARC1; p=none; rua=mailto:<reporting-address>` |
 
 Notes:
 
@@ -40,9 +40,9 @@ Notes:
 Check the records from a terminal once they are published:
 
 ```bash
-dig +short TXT <mail-subdomain>.teorem.no
-dig +short TXT _dmarc.<mail-subdomain>.teorem.no
-dig +short TXT <dkim-selector>._domainkey.<mail-subdomain>.teorem.no
+dig +short TXT mail.teorem.no
+dig +short TXT _dmarc.mail.teorem.no
+dig +short TXT <dkim-selector>._domainkey.mail.teorem.no
 ```
 
 Wait until Resend shows the domain as verified before you send test mail.
@@ -54,11 +54,11 @@ Open the project's Authentication settings for e-mail (SMTP settings). The menu 
 | Field | Value |
 | --- | --- |
 | Enable custom SMTP | on |
-| Sender e-mail | `no-reply@<mail-subdomain>.teorem.no` |
+| Sender e-mail | `no-reply@mail.teorem.no` |
 | Sender name | `Teorem` |
-| Host | `smtp.resend.com` (verify in the Resend panel) |
-| Port | `465` (SSL) or `587` (STARTTLS), as the panel shows |
-| Username | `resend` (verify in the Resend panel) |
+| Host | `smtp.resend.com` |
+| Port | `465` (SSL) |
+| Username | `resend` |
 | Password | the API key from section 2 (paste it, do not store it in the repo) |
 
 Set the rate limit for auth e-mails to match the expected sign-ups, with some margin for resends. Supabase's production checklist gives 30 new users per hour as the default for custom SMTP.
