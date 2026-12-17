@@ -86,21 +86,54 @@ API. Any fix would need a direct database change, which is not tested.
 - Rollback: turn the Google provider off in Supabase. Existing Google-only accounts
   then cannot sign in until a password is set; check this before rolling back.
 
+## Server-side controls (tested on the isolated stack)
+
+Supabase links an external identity automatically when the provider reports a verified
+e-mail that matches an existing account. Supabase settings cannot turn this off:
+
+- **Manual linking** (`enable_manual_linking`) only enables the voluntary
+  `linkIdentity` path. With it on, automatic linking still happens.
+- **Admin API:** setting `email_confirm: false` on a confirmed account has no effect.
+
+A database trigger on `auth.identities` can enforce rules on the server before the
+identity is written, for both automatic and voluntary linking. Tested as a test-only
+trigger on the isolated stack, then removed:
+
+```sql
+-- Sketch: a BEFORE INSERT trigger on auth.identities, installed in a private schema.
+-- Rejects a non-email identity when (a) the user is on a reviewed list, or
+-- (b) the identity's e-mail does not match the account's e-mail.
+-- Exact SQL and the reviewed list are not committed; they contain account IDs.
+```
+
+Measured results with the trigger:
+
+| Scenario | Result |
+| --- | --- |
+| Account on the reviewed list, verified Google e-mail | Rejected (`Error creating identity`), identities unchanged, password still works |
+| Account not on the list, same verified e-mail | Linked as before (same user ID) |
+| Account not on the list, voluntary link with a different verified e-mail | Rejected (`Error creating identity`), identities unchanged |
+| Account not on the list, voluntary link with the same e-mail | Linked |
+| New Google user | Created as before |
+
+Notes:
+
+- The trigger rejects only the identity insert. The user gets a generic GoTrue error,
+  so the app must map the redirect error to a Norwegian message. This is not built yet.
+- A `security definer` trigger on `auth.identities` is a privileged database change.
+  Review it before it is applied to production.
+- The reviewed list must be built from production data with a read-only query before
+  any change. Criteria to check: `email_confirmed_at` set, no confirmation e-mail ever
+  sent (`confirmation_sent_at` null), and created before e-mail confirmation was enabled.
+
 ## Open decision before production
 
-Options for the 27 auto-confirmed accounts. None is applied; each changes production
-account data and needs an explicit decision:
+1. **Approve the server-side guard** (trigger above) and build the reviewed list with a
+   read-only production query. Existing users keep their password, data and sign-in.
+   The reviewed accounts cannot connect Google until a voluntary path for them is
+   designed. Users are not asked to change password or confirm e-mail again.
+2. **Build the app error handling** for rejected identity links, with Norwegian text.
+3. **Decide on a voluntary path for the reviewed accounts** (later, separate change).
+4. Accepting the risk for the reviewed accounts is not recommended.
 
-1. **Return the 27 accounts to unconfirmed in the database** (`auth.users`:
-   `email_confirmed_at` and `confirmed_at`), so the next verified Google link removes the
-   old password identity. Owners who use password login must then confirm their e-mail
-   again. This is the strongest option, but the admin API cannot do it and the database
-   change is untested.
-2. **Force a password reset for the 27 accounts** and invalidate their sessions. This
-   keeps the accounts confirmed. An attacker who knows the old password loses it, but
-   the attacker's address remains confirmed.
-3. **Accept the risk** for these accounts and document it. Not recommended.
-
-Whichever option is chosen, test it on the isolated stack first, then apply it in a
-separate, reviewed change.
-
+Do not apply any of this to production until it is reviewed and approved.
