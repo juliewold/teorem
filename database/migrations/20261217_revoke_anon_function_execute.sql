@@ -1,18 +1,17 @@
 -- Removes EXECUTE from anon and PUBLIC on functions that only triggers or signed-in
 -- admin screens use, and fixes the search_path of one trigger function.
 --
--- Why: Supabase grants EXECUTE on public functions to anon by default. The earlier
--- REVOKE ... FROM PUBLIC statements did not remove those direct grants, so the
--- Security Advisor still lists them and anon can call admin-only functions. Each
--- function body still checks the caller, so this is defence in depth, not a data
--- exposure found in testing.
+-- Why: Supabase grants EXECUTE on public functions to anon by default, and PUBLIC
+-- keeps EXECUTE on some functions. The Security Advisor lists the anon grants, and
+-- anon can call admin-only functions. Each function body still checks the caller, so
+-- this is defence in depth, not a data exposure found in testing.
 --
 -- Kept on purpose:
 --   username_available(text)    anon: the registration page checks names before sign-in.
 --   can_manage_note_folders()   anon: RLS guard policies evaluate it for anon requests.
 --   review_concept_action(...)  already anon-free; authenticated keeps it.
 --
--- Snapshot: the EXECUTE grants on the ten affected functions (PUBLIC, anon and
+-- Snapshot: the EXECUTE grants on the eleven affected functions (PUBLIC, anon and
 -- authenticated) are stored in security_backup.function_acl_snapshot_20261217 before
 -- anything changes. The schema is not exposed by PostgREST.
 --
@@ -81,6 +80,7 @@ WHERE p.oid IN (
     to_regprocedure('public.validate_exam_task_note()'),
     to_regprocedure('public.validate_note_folder_parent()'),
     to_regprocedure('public.append_note_order()'),
+    to_regprocedure('public.set_calendar_event_updated_at()'),
     to_regprocedure('public.delete_note_folder(uuid)'),
     to_regprocedure('public.reorder_notes(text,uuid,uuid[])'),
     to_regprocedure('public.reorder_note_folders(text,uuid[])'),
@@ -95,6 +95,7 @@ REVOKE ALL ON FUNCTION public.guard_concept_review_delete() FROM PUBLIC, anon, a
 REVOKE ALL ON FUNCTION public.validate_exam_task_note() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.validate_note_folder_parent() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.append_note_order() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.set_calendar_event_updated_at() FROM PUBLIC, anon, authenticated;
 
 -- Admin RPCs: signed-in users keep EXECUTE; the function body enforces the admin role.
 REVOKE ALL ON FUNCTION public.delete_note_folder(uuid) FROM PUBLIC, anon;
@@ -120,7 +121,8 @@ BEGIN
     'public.guard_concept_review_delete()', 'public.validate_exam_task_note()',
     'public.validate_note_folder_parent()', 'public.append_note_order()',
     'public.delete_note_folder(uuid)', 'public.reorder_notes(text,uuid,uuid[])',
-    'public.reorder_note_folders(text,uuid[])', 'public.complete_subject_structure(text,jsonb,jsonb)'
+    'public.reorder_note_folders(text,uuid[])', 'public.complete_subject_structure(text,jsonb,jsonb)',
+    'public.set_calendar_event_updated_at()'
   ] LOOP
     IF has_function_privilege('anon', sig, 'EXECUTE') THEN bad := bad || ' anon:' || sig; END IF;
   END LOOP;

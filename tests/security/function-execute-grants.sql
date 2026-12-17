@@ -14,7 +14,8 @@ BEGIN
     'public.guard_concept_review_delete()',
     'public.validate_exam_task_note()',
     'public.validate_note_folder_parent()',
-    'public.append_note_order()'
+    'public.append_note_order()',
+    'public.set_calendar_event_updated_at()'
   ] LOOP
     IF to_regprocedure(sig) IS NULL THEN violations := violations || ' missing:' || sig; CONTINUE; END IF;
     IF has_function_privilege('anon', sig, 'EXECUTE') THEN violations := violations || ' anon:' || sig; END IF;
