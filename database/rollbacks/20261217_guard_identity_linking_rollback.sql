@@ -5,5 +5,6 @@ BEGIN;
 
 DROP TRIGGER IF EXISTS guard_identity_link ON auth.identities;
 DROP FUNCTION IF EXISTS private.guard_identity_link();
+DROP TABLE IF EXISTS private.guard_legacy_accounts;
 
 COMMIT;
