@@ -6,8 +6,18 @@ export const googleSignInErrorMessage = "Kunne ikke starte innlogging med Google
 /** sessionStorage key for a Google re-authentication for account deletion (pending, then confirmed). */
 export const GOOGLE_REAUTH_KEY = "teorem.accountDeletion.googleReauth";
 
-/** Must be shorter than the 300 second window the delete-account function accepts. */
+/**
+ * How long a confirmed re-authentication stays usable. Must be shorter than the 300 second window
+ * the delete-account function accepts for the Google login time.
+ */
 export const GOOGLE_REAUTH_MAX_AGE_MS = 4 * 60 * 1000;
+
+/**
+ * How long after the click the return from Google is still accepted. Google sign-in can include
+ * account choice, a password and a second factor, so this is longer than the confirmed window.
+ * The server does not measure from the click; it checks the Google login time at deletion.
+ */
+export const GOOGLE_REAUTH_PENDING_MAX_MS = 15 * 60 * 1000;
 
 /** Allowed difference between this browser's clock and the token times from Supabase. */
 export const GOOGLE_REAUTH_CLOCK_TOLERANCE_MS = 5 * 1000;
@@ -76,7 +86,7 @@ export function reviewGoogleReauthReturn(input: {
   const { record, userId, sessionUserId, oauthAuthTimesMs, now } = input;
   const tolerance = GOOGLE_REAUTH_CLOCK_TOLERANCE_MS;
   if (record.userId !== userId || sessionUserId !== userId) return { outcome: "cancelled" };
-  if (now - record.startedAt > GOOGLE_REAUTH_MAX_AGE_MS || now - record.startedAt < -tolerance) return { outcome: "cancelled" };
+  if (now - record.startedAt > GOOGLE_REAUTH_PENDING_MAX_MS || now - record.startedAt < -tolerance) return { outcome: "cancelled" };
   const fresh = oauthAuthTimesMs.filter(time => time >= record.startedAt - tolerance && time <= now + tolerance);
   if (fresh.length === 0) return { outcome: "cancelled" };
   const reauthAt = Math.max(...fresh);

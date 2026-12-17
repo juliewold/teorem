@@ -45,7 +45,10 @@ assert.equal(review({ oauthAuthTimesMs: [pending.startedAt - 120_000] }).outcome
 assert.equal(review({ oauthAuthTimesMs: [now - 30_000], record: { ...pending, userId: 'u2' } }).outcome, 'cancelled', 'record for another account');
 assert.equal(review({ sessionUserId: 'u2' }).outcome, 'cancelled', 'session is another account than the one shown');
 assert.equal(review({ sessionUserId: null }).outcome, 'cancelled', 'no session');
-assert.equal(review({ now: pending.startedAt + m.GOOGLE_REAUTH_MAX_AGE_MS + 1, oauthAuthTimesMs: [now] }).outcome, 'cancelled', 'start is stale');
+assert.equal(review({ now: pending.startedAt + m.GOOGLE_REAUTH_PENDING_MAX_MS + 1, oauthAuthTimesMs: [pending.startedAt + m.GOOGLE_REAUTH_PENDING_MAX_MS] }).outcome, 'cancelled', 'pending start is older than the window');
+// A slow Google sign-in (account choice, password, second factor) must still confirm.
+assert.deepEqual(review({ now: pending.startedAt + 6 * 60 * 1000, oauthAuthTimesMs: [pending.startedAt + 6 * 60 * 1000 - 20_000] }), { outcome: 'confirmed', reauthAt: pending.startedAt + 6 * 60 * 1000 - 20_000 }, 'slow Google sign-in after 6 minutes confirms');
+assert.equal(m.GOOGLE_REAUTH_PENDING_MAX_MS > m.GOOGLE_REAUTH_MAX_AGE_MS, true, 'pending window is longer than the confirmed window');
 assert.equal(review({ oauthAuthTimesMs: [now + 60_000] }).outcome, 'cancelled', 'token time far in the future');
 assert.equal(review({ oauthAuthTimesMs: [pending.startedAt - 2_000] }).outcome, 'confirmed', 'small clock difference is accepted');
 
