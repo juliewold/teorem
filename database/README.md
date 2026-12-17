@@ -245,6 +245,27 @@ the grants the Security Advisor listed before the migration.
 Test: `tests/security/function-execute-grants.sql`, run after
 `tests/security/setup_local.sh` against the local Supabase stack.
 
+## Legacy storage policies
+
+`migrations/20261217_drop_legacy_storage_policies.sql` removes four PERMISSIVE
+policies on `storage.objects` that are not defined in this repository:
+`Enable read access for all users` and `Public can view images 6bl3n7_0` (SELECT to
+`public`), `Enable insert for authenticated users only` and `Authenticated users can
+upload images 6bl3n7_0` (INSERT to `authenticated`). Both buckets are private and the
+restrictive `study_files_*_guard` policies already block anonymous reads and
+non-admin writes, so the migration changes no access that the guards allow today. It
+removes the policies that would open the buckets if a guard were dropped.
+
+The app reads files through signed URLs created by the signed-in caller, which
+`study_files_registered_read` allows. Admin uploads use `study_files_admin_insert`.
+
+The pre-check requires the 13 current policies to match production, verified on
+2026-12-17 with a count and md5 over name, type, command, roles, USING and WITH CHECK.
+Rollback: `rollbacks/20261217_drop_legacy_storage_policies_rollback.sql`.
+
+Test: `tests/security/storage-legacy-policies.sql` and the signed-URL checks in
+`tests/security/access_matrix.py`.
+
 ## Persistent note ordering
 
 Manually apply `migrations/20261013_note_order.sql` after the folder-order,
