@@ -182,12 +182,31 @@ note_subtopics`, `Allow public update access to note_subtopics` and `Allow publi
 delete access to note_subtopics`. These policies are not defined in this
 repository. Their names come from the production advisor.
 
-The migration aborts before changing anything unless the admin PERMISSIVE and
-RESTRICTIVE guard policies from `20261013_shared_note_admin.sql` are present.
-It does not change SELECT policies, table grants, `notes` policies or the
-`profiles` role protection. Verify the production definitions with
-`SELECT policyname, cmd, roles, qual, with_check FROM pg_policies WHERE tablename = 'note_subtopics';`
-before applying it.
+The migration compares the complete `note_subtopics` policy set with the state
+verified in production with `pg_policies` on 2026-12-17: policy names, PERMISSIVE
+or RESTRICTIVE type, command and roles. Any extra policy, missing policy or
+mismatch aborts the transaction before anything is dropped. After the drops it
+checks that exactly seven policies remain. It does not change SELECT policies
+(`Allow public read access to note_subtopics` is kept), table grants, `notes`
+policies or the `profiles` role protection.
+
+Read-only check of table grants before and after applying (anon and
+authenticated, with PUBLIC shown separately):
+
+```sql
+SELECT c.relname AS table_name,
+       CASE WHEN a.grantee = 0 THEN 'PUBLIC' ELSE r.rolname END AS grantee,
+       a.privilege_type,
+       a.is_grantable
+FROM pg_catalog.pg_class c
+JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+CROSS JOIN LATERAL aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
+LEFT JOIN pg_catalog.pg_roles r ON r.oid = a.grantee
+WHERE n.nspname = 'public'
+  AND c.relname = 'note_subtopics'
+  AND (a.grantee = 0 OR r.rolname IN ('anon', 'authenticated'))
+ORDER BY 1, 2, 3;
+```
 
 Test: `tests/note-subtopics-public-policies.sql`, run only in an empty disposable
 database. It checks anonymous users and readers before and after the migration,
