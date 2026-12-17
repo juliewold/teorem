@@ -67,6 +67,11 @@ await check(request(token(),{}, {headers:{Origin:'https://attacker.invalid'}}),4
 await check(request(token({iat:seconds,amr:[{method:'password',timestamp:seconds-301}]})),409,'REAUTHENTICATION_REQUIRED');
 await check(request(token({amr:[]})),409,'REAUTHENTICATION_REQUIRED');
 await check(request(token({amr:[{method:'password',timestamp:seconds+1000}]})),409,'REAUTHENTICATION_REQUIRED');
+// Google (OAuth) sign-in is recent reauthentication too; a stale or future login is not.
+await check(request(token({amr:[{method:'oauth',timestamp:seconds-30}]})),200,'ACCOUNT_DELETED',true);
+await check(request(token({amr:[{method:'oauth',timestamp:seconds-301}]})),409,'REAUTHENTICATION_REQUIRED');
+await check(request(token({amr:[{method:'oauth',timestamp:seconds+1000}]})),409,'REAUTHENTICATION_REQUIRED');
+await check(request(token({amr:[{method:'otp',timestamp:seconds-30}]})),409,'REAUTHENTICATION_REQUIRED');
 user={id,is_anonymous:true};await check(request(),403,'REGISTERED_ACCOUNT_REQUIRED');
 user={id,is_anonymous:false,factors:[{status:'verified'}]};await check(request(),409,'MFA_REQUIRED');user={id,is_anonymous:false};
 rpcStatus=400;rpcMessage='ACCOUNT_STORAGE_OWNERSHIP';await check(request(),409,'STORAGE_REVIEW_REQUIRED');

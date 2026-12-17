@@ -2,7 +2,9 @@ import "./SettingsPage.css";
 import { useTheme } from "../../hooks/useTheme";
 import { useContext, useRef, useState, type SyntheticEvent } from "react";
 import { AuthContext } from "../../context/AuthContext/AuthContext";
-import { deleteOwnAccount, finishDeletedAccountSession } from "../../services/account/accountDeletionService";
+import { deleteOwnAccount, deleteOwnAccountAfterGoogleSignIn, finishDeletedAccountSession } from "../../services/account/accountDeletionService";
+import { clearGoogleReauth, hasFreshGoogleReauth, startGoogleReauthentication } from "../../services/auth/googleSignInService";
+import { hasPasswordLogin } from "../../services/auth/googleSignInRules";
 import { buildAccountExport, downloadAccountExport } from "../../services/account/accountDataExportService";
 import { clearYoutubeChoice, getYoutubeChoice, type YoutubeChoice } from "../../services/media/youtubeConsent";
 
@@ -19,6 +21,26 @@ export const SettingsPage = () => {
   const [error, setError] = useState("");
   const [deleted, setDeleted] = useState(false);
   const inFlight = useRef(false);
+  // Accounts that only sign in with Google have no password to confirm deletion with.
+  const hasPassword = hasPasswordLogin(user?.identities);
+  // Returning from a Google re-authentication started for account deletion reopens the dialog.
+  // Derived during render, so no effect is needed; the stored start time expires after four minutes.
+  const googleConfirmed = Boolean(user) && !hasPassword && hasFreshGoogleReauth();
+  const dialogOpen = confirming || googleConfirmed;
+
+  const cancelDeletion = () => {
+    clearGoogleReauth();
+    setConfirming(false);
+    setConfirmation("");
+    setPassword("");
+    setError("");
+  };
+
+  const handleGoogleReauthentication = async () => {
+    setError("");
+    const problem = await startGoogleReauthentication(window.location.origin);
+    if (problem) setError(problem);
+  };
 
   const handleExport = async () => {
     if (!user || exporting) return;
@@ -35,7 +57,8 @@ export const SettingsPage = () => {
 
   const handleDelete = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (inFlight.current || !user || confirmation !== "SLETT" || !password) return;
+    if (inFlight.current || !user || confirmation !== "SLETT") return;
+    if (hasPassword ? !password : !googleConfirmed) return;
     inFlight.current = true;
     setBusy(true);
     setError("");
@@ -43,7 +66,9 @@ export const SettingsPage = () => {
     const submittedPassword = password;
     setPassword("");
     try {
-      await deleteOwnAccount(submittedPassword, user.id);
+      if (hasPassword) await deleteOwnAccount(submittedPassword, user.id);
+      else await deleteOwnAccountAfterGoogleSignIn(user.id);
+      clearGoogleReauth();
       setDeleted(true);
       const cleared = await finishDeletedAccountSession();
       if (cleared) {
@@ -161,18 +186,28 @@ export const SettingsPage = () => {
           <p>Kontoen, profilen, favorittene, fagvalgene og den personlige fremdriften slettes permanent. Felles notater, PDF-er, bilder og eksamensfiler bevares.</p>
           <p>Sikkerhetskopier og sikkerhetslogger kan beholdes i en begrenset periode. Nedlastede filer og data i andre nettlesere slettes ikke automatisk.</p>
           <p>Øvingshistorikken og påbegynte økter er knyttet til kontoen din og slettes sammen med den.</p>
-          {deleted ? <p role="status">Kontoen er slettet.</p> : !user ? <a href="#/logg-inn">Logg inn for å administrere kontoen</a> : !confirming ? (
+          {deleted ? <p role="status">Kontoen er slettet.</p> : !user ? <a href="#/logg-inn">Logg inn for å administrere kontoen</a> : !dialogOpen ? (
             <button className="delete-account-button" type="button" onClick={() => setConfirming(true)}>Slett konto</button>
+          ) : !hasPassword && !googleConfirmed ? (
+            <div aria-label="Bekreft med Google">
+              <p>Kontoen logger inn med Google og har ikke passord. Bekreft slettingen med en ny Google-innlogging. Innloggingen må skje de siste fire minuttene før slettingen.</p>
+              <div className="account-deletion-actions">
+                <button className="delete-account-button" type="button" disabled={busy} onClick={handleGoogleReauthentication}>Bekreft med Google</button>
+                <button type="button" disabled={busy} onClick={cancelDeletion}>Avbryt</button>
+              </div>
+            </div>
           ) : (
             <form onSubmit={handleDelete} aria-label="Bekreft kontosletting">
-              <p>Dette kan ikke angres. Skriv <strong>SLETT</strong> og bekreft passordet ditt. Hvis kontoen eier filer, må eierskapet avklares før kontoen kan slettes.</p>
+              <p>Dette kan ikke angres. Skriv <strong>SLETT</strong> og {hasPassword ? "bekreft passordet ditt" : "bekreft med Google"}. Hvis kontoen eier filer, må eierskapet avklares før kontoen kan slettes.</p>
               <label htmlFor="delete-confirmation">Skriv SLETT</label>
               <input id="delete-confirmation" value={confirmation} onChange={event => setConfirmation(event.target.value)} required autoComplete="off" disabled={busy} />
-              <label htmlFor="delete-password">Passord</label>
-              <input id="delete-password" type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required disabled={busy} />
+              {hasPassword && <>
+                <label htmlFor="delete-password">Passord</label>
+                <input id="delete-password" type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required disabled={busy} />
+              </>}
               <div className="account-deletion-actions">
-                <button className="delete-account-button" type="submit" disabled={busy || confirmation !== "SLETT" || !password}>{busy ? "Sletter konto…" : "Slett kontoen permanent"}</button>
-                <button type="button" disabled={busy} onClick={() => { setConfirming(false); setConfirmation(""); setPassword(""); setError(""); }}>Avbryt</button>
+                <button className="delete-account-button" type="submit" disabled={busy || confirmation !== "SLETT" || (hasPassword && !password)}>{busy ? "Sletter konto…" : "Slett kontoen permanent"}</button>
+                <button type="button" disabled={busy} onClick={cancelDeletion}>Avbryt</button>
               </div>
             </form>
           )}

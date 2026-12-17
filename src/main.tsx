@@ -7,6 +7,9 @@ import "./styles/containers.css";
 import "./styles/theme.css";
 import "./styles/skeleton.css";
 import { AuthProvider } from "./context/AuthContext/AuthProvider";
+import { handleOAuthErrorRedirect } from "./services/auth/oauthErrorRedirect";
+
+handleOAuthErrorRedirect();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -65,7 +65,8 @@ export function createDeleteAccountHandler(config: Config, transport: Fetch = fe
       if (claims.sub !== user.id) return reply(401, "UNAUTHENTICATED");
       const seconds = now() / 1000;
       if (!Array.isArray(claims.amr) || !claims.amr.some((entry: { method?: string; timestamp?: number }) =>
-        entry?.method === "password" && typeof entry.timestamp === "number"
+        // A password login or a Google (OAuth) login counts as recent authentication.
+        (entry?.method === "password" || entry?.method === "oauth") && typeof entry.timestamp === "number"
         && entry.timestamp <= seconds + 30 && entry.timestamp >= seconds - 300)) return reply(409, "REAUTHENTICATION_REQUIRED");
       if (user.factors?.some((factor: { status: string }) => factor.status === "verified") && claims.aal !== "aal2") return reply(409, "MFA_REQUIRED");
       const adminHeaders: Record<string, string> = { apikey: config.secretKey, "Content-Type": "application/json" };

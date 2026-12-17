@@ -1,6 +1,7 @@
 import { useEffect, useState, type SyntheticEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
+import { GoogleSignInButton } from "../../../components/auth/GoogleSignInButton/GoogleSignInButton";
 import { supabase } from "../../../lib/supabase";
 import {
   RESEND_COOLDOWN_SECONDS,
@@ -270,6 +271,7 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
           {isLoading ? "Oppretter konto..." : "Registrer deg"}
         </button>
       </form>
+      <GoogleSignInButton onError={setErrorMessage} />
 
       <p className="auth-switch">
         Har du allerede en konto?{" "}

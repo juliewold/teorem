@@ -1,0 +1,61 @@
+/* Google Sans Medium is the button font in Google's current branding guidelines. It is loaded
+   only where this button is rendered (login and register pages). */
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&display=swap");
+
+.auth-divider {
+  margin: 4px 0 0;
+  text-align: center;
+  color: var(--theme-muted, #6b6480);
+  font-size: 0.9rem;
+}
+
+/* Follows the Google Identity "Sign in with Google" colours (light: #FFFFFF with #747775 stroke,
+   dark: #131314 with #8E918F stroke). Teorem keeps its own radius and width. */
+.google-sign-in-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  border: 1px solid #747775;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1f1f1f;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.google-sign-in-logo {
+  flex: 0 0 18px;
+  display: block;
+}
+
+.google-sign-in-button:hover:not(:disabled) {
+  background-image: linear-gradient(rgba(31, 31, 31, 0.08), rgba(31, 31, 31, 0.08));
+}
+
+.google-sign-in-button:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.google-sign-in-button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+[data-theme="dark"] .google-sign-in-button {
+  border-color: #8e918f;
+  background: #131314;
+  color: #e3e3e3;
+}
+
+[data-theme="dark"] .google-sign-in-button:hover:not(:disabled) {
+  background-image: linear-gradient(rgba(227, 227, 227, 0.08), rgba(227, 227, 227, 0.08));
+}

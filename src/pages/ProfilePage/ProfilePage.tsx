@@ -119,6 +119,7 @@ export const ProfilePage = () => {
         </div>
 
         <form className="profile-form" onSubmit={handleSubmit}>
+          {!username && <p className="profile-help" role="status">Velg et brukernavn for profilen din. Kontoer opprettet med Google får ikke brukernavn automatisk.</p>}
           <label htmlFor="username">Brukernavn</label>
           <input
             id="username"
