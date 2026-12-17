@@ -1,5 +1,5 @@
 import { useEffect, useState, type SyntheticEvent } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { GoogleSignInButton } from "../../../components/auth/GoogleSignInButton/GoogleSignInButton";
 import { supabase } from "../../../lib/supabase";
@@ -11,6 +11,7 @@ import {
   signUpErrorMessage,
 } from "../../../services/auth/authMessages";
 import { passwordIsBreached } from "../../../services/auth/breachedPasswordCheck";
+import { registrationDestination } from "../../../services/auth/registrationDestination";
 import { isUsernameAvailable } from "../../../services/auth/usernameAvailabilityService";
 import {
   maxPasswordLength,
@@ -29,6 +30,7 @@ const hintClass = (ok: boolean) => (ok ? "auth-hint auth-hint-ok" : "auth-hint a
 
 export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: () => void; onSuccess?: () => void; destination?: string }) => {
   const { state } = useLocation();
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -125,12 +127,18 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
     });
 
     if (error) {
-      setErrorMessage(signUpErrorMessage(error.message));
+      setErrorMessage(signUpErrorMessage(error.message, error.code));
       setIsLoading(false);
       return;
     }
 
-    if (data.session && onSuccess) { onSuccess(); return; }
+    // Confirmation off: the session is already active, so continue into the app
+    // instead of asking the user to check their inbox.
+    if (data.session) {
+      if (onSuccess) onSuccess();
+      else navigate(registrationDestination(data.user?.user_metadata) ?? "/min-side", { replace: true });
+      return;
+    }
 
     // No session: e-mail confirmation is on. Same answer whether or not the
     // address already had an account, so the form does not reveal registrations.
@@ -238,10 +246,7 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
         />
         <div id="password-hints" className="auth-hints" aria-live="polite">
           <p className={hintClass(passwordChecks.length)}>
-            {passwordChecks.length ? "✓" : "✗"} {minPasswordLength}–{maxPasswordLength} tegn
-          </p>
-          <p className={hintClass(passwordChecks.letterAndDigit)}>
-            {passwordChecks.letterAndDigit ? "✓" : "✗"} Minst én bokstav og ett tall
+            {passwordChecks.length ? "✓" : "✗"} {minPasswordLength}–{maxPasswordLength} tegn. Mellomrom er tillatt.
           </p>
           <p className={hintClass(passwordChecks.notCommon)}>
             {passwordChecks.notCommon ? "✓" : "✗"} Ikke et vanlig passord

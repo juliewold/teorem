@@ -19,7 +19,9 @@ const GENERIC_SIGN_UP_FAILURE =
  * address is already registered. Username conflicts are reported separately
  * because the username is chosen by the user and checked by the app itself.
  */
-export function signUpErrorMessage(rawMessage: string): string {
+export function signUpErrorMessage(rawMessage: string, code?: string): string {
+  const passwordMessage = passwordErrorMessage(code);
+  if (passwordMessage) return passwordMessage;
   const message = rawMessage.toLowerCase();
   if (message.includes("duplicate") || message.includes("username")) {
     return "Dette brukernavnet er allerede i bruk. Velg et annet.";
@@ -31,6 +33,20 @@ export function signUpErrorMessage(rawMessage: string): string {
     return "For mange forsøk. Vent litt og prøv igjen.";
   }
   return GENERIC_SIGN_UP_FAILURE;
+}
+
+export const WEAK_PASSWORD_MESSAGE = "Passordet kan ikke brukes. Det må ha minst 12 tegn, og det kan ikke være et vanlig eller lekket passord.";
+export const SAME_PASSWORD_MESSAGE = "Det nye passordet må være annerledes enn det gamle.";
+
+/**
+ * Maps a server rejection of a password to a message. The server enforces the
+ * password policy, so its rejection is shown instead of a generic failure.
+ * Returns null when the error is not about the password.
+ */
+export function passwordErrorMessage(code?: string): string | null {
+  if (code === "weak_password") return WEAK_PASSWORD_MESSAGE;
+  if (code === "same_password") return SAME_PASSWORD_MESSAGE;
+  return null;
 }
 
 /** Shown after a sign-up that needs e-mail confirmation. Same text whether or not the address was already registered. */

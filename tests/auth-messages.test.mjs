@@ -20,6 +20,14 @@ assert.equal(m.signUpErrorMessage('Database error saving new user'), 'Kontoen ku
 assert.equal(m.signUpErrorMessage('duplicate key value violates unique constraint "profiles_username_key"'), 'Dette brukernavnet er allerede i bruk. Velg et annet.');
 assert.equal(m.signUpErrorMessage('email rate limit exceeded'), 'For mange forsøk. Vent litt og prøv igjen.');
 
+// Server password rejections are shown as such, not as a generic sign-up failure.
+assert.equal(m.signUpErrorMessage('Password should be at least 12 characters.', 'weak_password'), m.WEAK_PASSWORD_MESSAGE);
+assert.equal(m.passwordErrorMessage('weak_password'), m.WEAK_PASSWORD_MESSAGE);
+assert.equal(m.passwordErrorMessage('same_password'), m.SAME_PASSWORD_MESSAGE);
+assert.equal(m.passwordErrorMessage('invalid_credentials'), null);
+assert.equal(m.passwordErrorMessage(undefined), null);
+assert.equal(enumerating.test(m.WEAK_PASSWORD_MESSAGE), false);
+
 // Confirmation-pending text is the same whatever the address state; it must not claim an account exists.
 assert.equal(enumerating.test(m.confirmationSentMessage), false);
 assert.equal(enumerating.test(m.resendSentMessage), false);

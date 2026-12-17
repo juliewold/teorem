@@ -5,6 +5,7 @@ import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
 import { passwordRules, maxPasswordLength, minPasswordLength } from "../RegisterPage/registerValidation";
 import { passwordIsBreached } from "../../../services/auth/breachedPasswordCheck";
+import { passwordErrorMessage } from "../../../services/auth/authMessages";
 import "./UpdatePasswordPage.css";
 
 export const UpdatePasswordPage = () => {
@@ -100,7 +101,7 @@ export const UpdatePasswordPage = () => {
       typeof user?.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "",
     ].flatMap((value) => value.split(/\s+/));
     if (!passwordRules(password, accountNames).all) {
-      setErrorMessage("Passordet oppfyller ikke kravene. Se listen under passordfeltet.");
+      setErrorMessage("Passordet oppfyller ikke kravene. Se kravene under «Nytt passord».");
       return;
     }
 
@@ -120,7 +121,8 @@ export const UpdatePasswordPage = () => {
     if (error) {
       console.error("Kunne ikke oppdatere passord:", error);
 
-      setErrorMessage("Kunne ikke oppdatere passordet. Lenken kan ha utløpt.");
+      // The server enforces the password policy; show its reason when it rejects the password.
+      setErrorMessage(passwordErrorMessage(error.code) ?? "Kunne ikke oppdatere passordet. Lenken kan ha utløpt.");
       setIsLoading(false);
       return;
     }
@@ -159,7 +161,7 @@ export const UpdatePasswordPage = () => {
         />
         <div id="password-rules" className="auth-hints" aria-live="polite">
           <p className="auth-hint">
-            {minPasswordLength}–{maxPasswordLength} tegn, minst én bokstav og ett tall, ikke et vanlig passord,
+            {minPasswordLength}–{maxPasswordLength} tegn. Mellomrom er tillatt. Ikke et vanlig passord,
             og uten brukernavn, e-post eller navn.
           </p>
         </div>
