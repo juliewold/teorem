@@ -224,6 +224,27 @@ creates no Supabase fixtures.
 psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f tests/note-subtopics-public-policies.sql
 ```
 
+## Function EXECUTE grants
+
+`migrations/20261217_revoke_anon_function_execute.sql` removes EXECUTE from `anon`
+and `PUBLIC` on trigger functions (`handle_new_user`, `protect_profile_admin_role`,
+`guard_concept_review_delete`, `validate_exam_task_note`,
+`validate_note_folder_parent`, `append_note_order`) and on the admin RPCs
+(`delete_note_folder`, `reorder_notes`, `reorder_note_folders`,
+`complete_subject_structure`). Signed-in users keep EXECUTE on the admin RPCs; the
+function bodies still check the admin role. `username_available(text)` stays
+callable by `anon` because the registration page calls it before sign-in.
+`can_manage_note_folders()` stays callable by `anon` because RLS guard policies
+evaluate it for anonymous requests. The migration also sets `search_path = ''` on
+`set_calendar_event_updated_at()`, which is not tracked in this repository. Check
+its production definition before merging.
+
+Rollback: `rollbacks/20261217_revoke_anon_function_execute_rollback.sql` restores
+the grants the Security Advisor listed before the migration.
+
+Test: `tests/security/function-execute-grants.sql`, run after
+`tests/security/setup_local.sh` against the local Supabase stack.
+
 ## Persistent note ordering
 
 Manually apply `migrations/20261013_note_order.sql` after the folder-order,

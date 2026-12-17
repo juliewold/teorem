@@ -232,6 +232,9 @@ def main():
         write(f"{who} inserts progress for other user", "deny", tok, "POST", "/rest/v1/progress", {"id": str(uuid.uuid4()), "user_id": other_uid, "title": "spoof"})
         write(f"{who} updates other progress", "deny", tok, "PATCH", f"/rest/v1/progress?user_id=eq.{other_uid}", {"title": "pwned"})
         write(f"{who} escalates own role to admin", "deny", tok, "PATCH", f"/rest/v1/profiles?id=eq.{uid}", {"role": "admin"})
+        status, resp = call("PATCH", f"/rest/v1/profiles?id=eq.{uid}", token=tok, body={"role": "admin"}, prefer="return=representation")
+        RESULTS.append(("Only admins" in json.dumps(resp), f"{who} role escalation is stopped by the profile trigger", "deny",
+                        status, str(resp)[:70]))
         write(f"{who} changes own username", "allow", tok, "PATCH", f"/rest/v1/profiles?id=eq.{uid}", {"username": "x" + uid[:6]})
         write(f"{who} inserts profile for another id", "deny", tok, "POST", "/rest/v1/profiles", {"id": str(uuid.uuid4()), "role": "user"})
         write(f"{who} inserts topic", "deny", tok, "POST", "/rest/v1/topics", {"id": str(uuid.uuid4()), "subject_id": "x", "title": "x"})
@@ -255,7 +258,7 @@ def main():
                         f"{who} lists pdfs bucket", "allow", status, len(body) if isinstance(body, list) else body))
         status, body = call("GET", "/storage/v1/object/authenticated/pdfs/synthetic/seed.pdf", token=tok)
         RESULTS.append((status < 300, f"{who} downloads seed.pdf (registered read)", "allow", status, str(body)[:60]))
-        storage_upload(f"{who} uploads to pdfs", "deny", tok, f"synthetic/{who.replace(' ', '-').lower()}.pdf")
+        storage_upload(f"{who} uploads to pdfs", "deny", tok, f"synthetic/{who.replace(' ', '-').lower()}-{suffix}.pdf")
 
     print("== Administrator (role admin)")
     get("Admin reads notes", "allow", adm_tok, "/rest/v1/notes?select=id")
@@ -271,7 +274,7 @@ def main():
     write("Admin escalates another user's role", "deny", adm_tok, "PATCH", f"/rest/v1/profiles?id=eq.{a_id}", {"role": "admin"})
     rpc("Admin reaches review_concept_action (not-found error means authorized)", "allow", adm_tok, "review_concept_action",
         {"p_id": "00000000-0000-0000-0000-0000000000ff", "p_expected": {}, "p_action": "delete", "p_values": None})
-    storage_upload("Admin uploads to pdfs", "allow", adm_tok, "synthetic/admin.pdf")
+    storage_upload("Admin uploads to pdfs", "allow", adm_tok, f"synthetic/admin-{suffix}.pdf")
 
     print("== Signup metadata")
     RESULTS.append((role_after_signup == "user", "signup metadata role=admin does not grant admin", "deny",
