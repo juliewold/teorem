@@ -19,9 +19,28 @@ export async function deleteOwnAccount(password: string, expectedUserId: string)
   const { data, error } = await supabase.auth.signInWithPassword({ email: user.email, password })
     .catch(() => { throw new Error("Passordet kunne ikke bekreftes. Kontoen er ikke slettet."); });
   if (error || !data.session || data.user?.id !== user.id) throw new Error("Passordet kunne ikke bekreftes. Kontoen er ikke slettet.");
+  await requestDeletion(data.session.access_token);
+}
+
+/**
+ * For accounts without a password (Google only). The user confirms with a fresh
+ * Google sign-in, which the function accepts as re-authentication for a few minutes.
+ * The current session must come from that sign-in; the client never sends a user ID.
+ */
+export async function deleteOwnAccountAfterGoogleSignIn(expectedUserId: string): Promise<void> {
+  const { data: { user }, error: userError } = await supabase.auth.getUser()
+    .catch(() => { throw new Error(messages.UNAUTHENTICATED); });
+  if (userError || !user?.email || user.is_anonymous || user.id !== expectedUserId) throw new Error(messages.UNAUTHENTICATED);
+  const { data: { session } } = await supabase.auth.getSession()
+    .catch(() => { throw new Error(messages.UNAUTHENTICATED); });
+  if (!session || session.user.id !== user.id) throw new Error(messages.UNAUTHENTICATED);
+  await requestDeletion(session.access_token);
+}
+
+async function requestDeletion(accessToken: string): Promise<void> {
   const { data: result, error: deletionError } = await supabase.functions.invoke("delete-account", {
     body: { confirmation: "DELETE" },
-    headers: { Authorization: `Bearer ${data.session.access_token}` },
+    headers: { Authorization: `Bearer ${accessToken}` },
   }).catch(() => { throw new Error(uncertainOutcome); });
   if (deletionError) {
     let code: string | undefined;
