@@ -1,6 +1,13 @@
-/* Google Sans Medium is the button font in Google's current branding guidelines. It is loaded
-   only where this button is rendered (login and register pages). */
-@import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@500&display=swap");
+/* Google Sans Medium is the button font in Google's current branding guidelines. The font file is
+   the unmodified official variable font (OFL, see public/fonts/google-sans/). It is only fetched
+   where this button is rendered. */
+@font-face {
+  font-family: "Google Sans";
+  src: url("/fonts/google-sans/GoogleSans-VariableFont_GRAD_opsz_wght.ttf") format("truetype");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: swap;
+}
 
 .auth-divider {
   margin: 4px 0 0;
