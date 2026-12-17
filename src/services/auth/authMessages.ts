@@ -35,7 +35,7 @@ export function signUpErrorMessage(rawMessage: string, code?: string): string {
   return GENERIC_SIGN_UP_FAILURE;
 }
 
-export const WEAK_PASSWORD_MESSAGE = "Passordet oppfyller ikke kravene. Se kravene under passordfeltet.";
+export const WEAK_PASSWORD_MESSAGE = "Passordet kan ikke brukes. Det må ha minst 12 tegn, og det kan ikke være et vanlig eller lekket passord.";
 export const SAME_PASSWORD_MESSAGE = "Det nye passordet må være annerledes enn det gamle.";
 
 /**

@@ -9,9 +9,11 @@ import {
   resendSentMessage,
   signUpErrorMessage,
 } from "../../../services/auth/authMessages";
+import { passwordIsBreached } from "../../../services/auth/breachedPasswordCheck";
 import { registrationDestination } from "../../../services/auth/registrationDestination";
 import { isUsernameAvailable } from "../../../services/auth/usernameAvailabilityService";
 import {
+  maxPasswordLength,
   maxUsernameLength,
   minPasswordLength,
   minUsernameLength,
@@ -62,8 +64,10 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
   }, [username]);
 
   const usernameChecks = usernameRules(username);
-  const passwordChecks = passwordRules(password);
   const normalizedUsername = username.trim().toLowerCase();
+  // Account names must not appear in the password, so a guessed profile cannot be used to crack it.
+  const accountNames = [normalizedUsername, email.split("@")[0] ?? "", ...fullName.split(/\s+/)];
+  const passwordChecks = passwordRules(password, accountNames);
   const usernameStatus: UsernameStatus = !usernameIsValid(username)
     ? "idle"
     : usernameResult?.name === normalizedUsername
@@ -72,7 +76,7 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
   const canSubmit =
     usernameIsValid(username) &&
     usernameStatus !== "taken" &&
-    passwordChecks.length &&
+    passwordChecks.all &&
     !isLoading;
 
   const handleSubmit = async (
@@ -92,7 +96,19 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
       return;
     }
 
+    if (!passwordChecks.all) {
+      setErrorMessage("Passordet oppfyller ikke kravene. Se listen under passordfeltet.");
+      return;
+    }
+
     setIsLoading(true);
+
+    // Fails open: an unreachable breach check does not block sign-up.
+    if ((await passwordIsBreached(password)) === true) {
+      setErrorMessage("Dette passordet finnes i kjente datalekkasjer. Velg et annet passord.");
+      setIsLoading(false);
+      return;
+    }
 
     const address = email.trim();
     const { error, data } = await supabase.auth.signUp({
@@ -223,12 +239,19 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
           onChange={(event) => setPassword(event.target.value)}
           autoComplete="new-password"
           minLength={minPasswordLength}
+          maxLength={maxPasswordLength}
           aria-describedby="password-hints"
           required
         />
         <div id="password-hints" className="auth-hints" aria-live="polite">
           <p className={hintClass(passwordChecks.length)}>
-            {passwordChecks.length ? "✓" : "✗"} Minst {minPasswordLength} tegn
+            {passwordChecks.length ? "✓" : "✗"} {minPasswordLength}–{maxPasswordLength} tegn. Mellomrom er tillatt.
+          </p>
+          <p className={hintClass(passwordChecks.notCommon)}>
+            {passwordChecks.notCommon ? "✓" : "✗"} Ikke et vanlig passord
+          </p>
+          <p className={hintClass(passwordChecks.notAccountName)}>
+            {passwordChecks.notAccountName ? "✓" : "✗"} Inneholder ikke brukernavn, e-post eller navn
           </p>
         </div>
 

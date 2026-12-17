@@ -21,7 +21,7 @@ assert.equal(m.signUpErrorMessage('duplicate key value violates unique constrain
 assert.equal(m.signUpErrorMessage('email rate limit exceeded'), 'For mange forsøk. Vent litt og prøv igjen.');
 
 // Server password rejections are shown as such, not as a generic sign-up failure.
-assert.equal(m.signUpErrorMessage('Password should be at least 10 characters.', 'weak_password'), m.WEAK_PASSWORD_MESSAGE);
+assert.equal(m.signUpErrorMessage('Password should be at least 12 characters.', 'weak_password'), m.WEAK_PASSWORD_MESSAGE);
 assert.equal(m.passwordErrorMessage('weak_password'), m.WEAK_PASSWORD_MESSAGE);
 assert.equal(m.passwordErrorMessage('same_password'), m.SAME_PASSWORD_MESSAGE);
 assert.equal(m.passwordErrorMessage('invalid_credentials'), null);
