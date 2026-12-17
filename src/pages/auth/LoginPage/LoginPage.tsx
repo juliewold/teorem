@@ -1,3 +1,4 @@
+import { signInErrorMessage } from "../../../services/auth/authMessages";
 import { registrationDestination } from "../../../services/auth/registrationDestination";
 import { useState, type SyntheticEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -26,7 +27,7 @@ export const LoginPage = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
     });
 
     if (error) {
-      setErrorMessage("Feil e-post eller passord.");
+      setErrorMessage(signInErrorMessage(error.message, error.code));
       setIsLoading(false);
       return;
     }
