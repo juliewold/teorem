@@ -21,8 +21,8 @@ ALTER TABLE notes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE note_subtopics ENABLE ROW LEVEL SECURITY;
 -- Legacy notes policy kept as in the existing shared-note test fixture.
 CREATE POLICY legacy_notes ON notes TO anon,authenticated USING(true) WITH CHECK(true);
--- Assumed read policy (not reported by the advisor). Its name is not one of the policies being removed.
-CREATE POLICY legacy_note_subtopics_read ON note_subtopics FOR SELECT TO public USING(true);
+-- Production read policy (pg_policies, 2026-12-17). It must survive the migration.
+CREATE POLICY "Allow public read access to note_subtopics" ON note_subtopics FOR SELECT TO public USING(true);
 -- The three policies reported by Security Advisor as "RLS Policy Always True".
 CREATE POLICY "Allow public insert access to note_subtopics" ON note_subtopics FOR INSERT TO public WITH CHECK(true);
 CREATE POLICY "Allow public update access to note_subtopics" ON note_subtopics FOR UPDATE TO public USING(true) WITH CHECK(true);
@@ -69,7 +69,7 @@ GRANT EXECUTE ON FUNCTION public.test_non_admin_attempts() TO anon, authenticate
 -- BEFORE the migration: the legacy policies exist, and the restrictive guards must already block them.
 DO $$ BEGIN
  IF (SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename='note_subtopics'
-     AND policyname LIKE 'Allow public % access to note_subtopics') <> 3
+     AND policyname IN ('Allow public delete access to note_subtopics','Allow public insert access to note_subtopics','Allow public update access to note_subtopics')) <> 3
  THEN RAISE EXCEPTION 'Fixture does not reproduce the three legacy policies'; END IF;
 END $$;
 SET ROLE anon;
@@ -90,13 +90,18 @@ END $$;
 -- AFTER the migration: exactly the three legacy policies are gone and everything else is kept.
 DO $$ BEGIN
  IF EXISTS(SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='note_subtopics'
-           AND policyname LIKE 'Allow public % access to note_subtopics')
+           AND policyname IN ('Allow public delete access to note_subtopics','Allow public insert access to note_subtopics','Allow public update access to note_subtopics'))
  THEN RAISE EXCEPTION 'Legacy note_subtopics write policy still present'; END IF;
- IF (SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename='note_subtopics') <> 7
- THEN RAISE EXCEPTION 'Unexpected policy count on note_subtopics'; END IF;
+ IF (SELECT array_agg(policyname::text ORDER BY policyname::text) FROM pg_policies WHERE schemaname='public' AND tablename='note_subtopics')
+    IS DISTINCT FROM ARRAY[
+      'Allow public read access to note_subtopics',
+      'note_subtopics_admin_delete', 'note_subtopics_admin_delete_guard',
+      'note_subtopics_admin_insert', 'note_subtopics_admin_insert_guard',
+      'note_subtopics_admin_update', 'note_subtopics_admin_update_guard']::text[]
+ THEN RAISE EXCEPTION 'Unexpected policy set on note_subtopics after migration'; END IF;
  IF NOT (SELECT relrowsecurity FROM pg_class WHERE oid='public.note_subtopics'::regclass)
  THEN RAISE EXCEPTION 'RLS disabled on note_subtopics'; END IF;
- IF NOT EXISTS(SELECT 1 FROM pg_policies WHERE tablename='note_subtopics' AND policyname='legacy_note_subtopics_read')
+ IF NOT EXISTS(SELECT 1 FROM pg_policies WHERE tablename='note_subtopics' AND policyname='Allow public read access to note_subtopics')
  THEN RAISE EXCEPTION 'Read policy was removed'; END IF;
 END $$;
 
