@@ -1,36 +1,28 @@
 import { useContext, useEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
-import {
-  ACCOUNT_SETTINGS_PATH,
-  GOOGLE_REAUTH_KEY,
-  shouldReturnToDeletionSettings,
-} from "../../../services/auth/googleSignInRules";
+import { ACCOUNT_SETTINGS_PATH } from "../../../services/auth/googleSignInRules";
+import { readGoogleReauth, reviewPendingGoogleReauth } from "../../../services/auth/googleSignInService";
 
 /**
- * Takes the user from the Google return to the account deletion dialog. The dialog itself,
- * its final "SLETT" confirmation and the server checks stay unchanged. Navigates only once per
- * page load, so the user can still move on within the re-authentication window.
+ * After the Google return, checks the pending re-authentication for the signed-in account. Only a
+ * confirmed re-authentication opens the account deletion dialog on the settings page. Ordinary
+ * Google sign-ins, another account or a cancelled step leave the user where they were.
  */
 export const GoogleReauthReturn = () => {
   const { user, isLoading } = useContext(AuthContext);
   const navigate = useNavigate();
-  const { pathname } = useLocation();
-  const handled = useRef(false);
+  const reviewing = useRef(false);
 
   useEffect(() => {
-    if (handled.current) return;
-    const shouldReturn = shouldReturnToDeletionSettings({
-      isLoading,
-      signedIn: Boolean(user),
-      pathname,
-      reauthStartedAt: sessionStorage.getItem(GOOGLE_REAUTH_KEY),
-      now: Date.now(),
+    if (isLoading || !user || reviewing.current) return;
+    if (readGoogleReauth()?.state !== "pending") return;
+    reviewing.current = true;
+    void reviewPendingGoogleReauth(user.id).then(outcome => {
+      reviewing.current = false;
+      if (outcome === "confirmed") navigate(ACCOUNT_SETTINGS_PATH, { replace: true });
     });
-    if (!shouldReturn) return;
-    handled.current = true;
-    navigate(ACCOUNT_SETTINGS_PATH, { replace: true });
-  }, [isLoading, user, pathname, navigate]);
+  }, [isLoading, user, navigate]);
 
   return null;
 };

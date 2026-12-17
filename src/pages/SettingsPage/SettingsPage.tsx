@@ -3,7 +3,7 @@ import { useTheme } from "../../hooks/useTheme";
 import { useContext, useRef, useState, type SyntheticEvent } from "react";
 import { AuthContext } from "../../context/AuthContext/AuthContext";
 import { deleteOwnAccount, deleteOwnAccountAfterGoogleSignIn, finishDeletedAccountSession } from "../../services/account/accountDeletionService";
-import { clearGoogleReauth, hasFreshGoogleReauth, startGoogleReauthentication } from "../../services/auth/googleSignInService";
+import { clearGoogleReauth, hasConfirmedGoogleReauth, startGoogleReauthentication } from "../../services/auth/googleSignInService";
 import { hasPasswordLogin } from "../../services/auth/googleSignInRules";
 import { buildAccountExport, downloadAccountExport } from "../../services/account/accountDataExportService";
 import { clearYoutubeChoice, getYoutubeChoice, type YoutubeChoice } from "../../services/media/youtubeConsent";
@@ -23,9 +23,9 @@ export const SettingsPage = () => {
   const inFlight = useRef(false);
   // Accounts that only sign in with Google have no password to confirm deletion with.
   const hasPassword = hasPasswordLogin(user?.identities);
-  // Returning from a Google re-authentication started for account deletion reopens the dialog.
-  // Derived during render, so no effect is needed; the stored start time expires after four minutes.
-  const googleConfirmed = Boolean(user) && !hasPassword && hasFreshGoogleReauth();
+  // Shown only after a confirmed Google re-authentication of this account (see GoogleReauthReturn).
+  // Derived during render; the confirmation expires after four minutes.
+  const googleConfirmed = user !== null && !hasPassword && hasConfirmedGoogleReauth(user.id);
   const dialogOpen = confirming || googleConfirmed;
 
   const cancelDeletion = () => {
@@ -38,7 +38,8 @@ export const SettingsPage = () => {
 
   const handleGoogleReauthentication = async () => {
     setError("");
-    const problem = await startGoogleReauthentication(window.location.origin);
+    if (!user) return;
+    const problem = await startGoogleReauthentication(window.location.origin, user.id);
     if (problem) setError(problem);
   };
 

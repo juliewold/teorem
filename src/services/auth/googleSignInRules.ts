@@ -3,11 +3,93 @@
 
 export const googleSignInErrorMessage = "Kunne ikke starte innlogging med Google. Prøv igjen.";
 
-/** sessionStorage key set just before a Google re-authentication for account deletion. */
-export const GOOGLE_REAUTH_KEY = "teorem.accountDeletion.googleReauthStartedAt";
+/** sessionStorage key for a Google re-authentication for account deletion (pending, then confirmed). */
+export const GOOGLE_REAUTH_KEY = "teorem.accountDeletion.googleReauth";
 
 /** Must be shorter than the 300 second window the delete-account function accepts. */
 export const GOOGLE_REAUTH_MAX_AGE_MS = 4 * 60 * 1000;
+
+/** Allowed difference between this browser's clock and the token times from Supabase. */
+export const GOOGLE_REAUTH_CLOCK_TOLERANCE_MS = 5 * 1000;
+
+export type PendingGoogleReauth = { state: "pending"; userId: string; startedAt: number };
+export type ConfirmedGoogleReauth = { state: "confirmed"; userId: string; reauthAt: number };
+export type GoogleReauthRecord = PendingGoogleReauth | ConfirmedGoogleReauth;
+
+/** Reads the stored record. Anything that does not have the expected shape is ignored. */
+export function parseGoogleReauth(raw: string | null): GoogleReauthRecord | null {
+  if (!raw) return null;
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!value || typeof value !== "object") return null;
+  const record = value as Record<string, unknown>;
+  if (typeof record.userId !== "string" || record.userId === "") return null;
+  if (record.state === "pending" && typeof record.startedAt === "number" && Number.isFinite(record.startedAt)) {
+    return { state: "pending", userId: record.userId, startedAt: record.startedAt };
+  }
+  if (record.state === "confirmed" && typeof record.reauthAt === "number" && Number.isFinite(record.reauthAt)) {
+    return { state: "confirmed", userId: record.userId, reauthAt: record.reauthAt };
+  }
+  return null;
+}
+
+/** Times (ms) of the OAuth logins in an access token's `amr` claim. Only the claim is read; the server verifies the token. */
+export function oauthAuthTimesFromAccessToken(accessToken: string): number[] {
+  const payload = accessToken.split(".")[1];
+  if (!payload) return [];
+  try {
+    const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+    const claims = JSON.parse(atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4))) as { amr?: unknown };
+    if (!Array.isArray(claims.amr)) return [];
+    const times: number[] = [];
+    for (const entry of claims.amr) {
+      if (!entry || typeof entry !== "object") continue;
+      const { method, timestamp } = entry as { method?: unknown; timestamp?: unknown };
+      if (method === "oauth" && typeof timestamp === "number" && Number.isFinite(timestamp)) times.push(timestamp * 1000);
+    }
+    return times;
+  } catch {
+    return [];
+  }
+}
+
+export type GoogleReauthReview =
+  | { outcome: "confirmed"; reauthAt: number }
+  | { outcome: "cancelled" };
+
+/**
+ * Decides what a return from Google means. Only a Google login of the same account that happened
+ * after the re-authentication started counts. A password session, an ordinary Google sign-in before
+ * the click, another account, a stale start or a cancelled Google step all cancel.
+ */
+export function reviewGoogleReauthReturn(input: {
+  record: PendingGoogleReauth;
+  userId: string;
+  sessionUserId: string | null;
+  oauthAuthTimesMs: number[];
+  now: number;
+}): GoogleReauthReview {
+  const { record, userId, sessionUserId, oauthAuthTimesMs, now } = input;
+  const tolerance = GOOGLE_REAUTH_CLOCK_TOLERANCE_MS;
+  if (record.userId !== userId || sessionUserId !== userId) return { outcome: "cancelled" };
+  if (now - record.startedAt > GOOGLE_REAUTH_MAX_AGE_MS || now - record.startedAt < -tolerance) return { outcome: "cancelled" };
+  const fresh = oauthAuthTimesMs.filter(time => time >= record.startedAt - tolerance && time <= now + tolerance);
+  if (fresh.length === 0) return { outcome: "cancelled" };
+  const reauthAt = Math.max(...fresh);
+  if (now - reauthAt > GOOGLE_REAUTH_MAX_AGE_MS) return { outcome: "cancelled" };
+  return { outcome: "confirmed", reauthAt };
+}
+
+/** True when the stored record is a completed re-authentication of this account, still inside the window. */
+export function isGoogleReauthConfirmed(record: GoogleReauthRecord | null, userId: string, now: number): boolean {
+  if (!record || record.state !== "confirmed" || record.userId !== userId) return false;
+  const age = now - record.reauthAt;
+  return age <= GOOGLE_REAUTH_MAX_AGE_MS && age >= -GOOGLE_REAUTH_CLOCK_TOLERANCE_MS;
+}
 
 /**
  * Options for signInWithOAuth. Redirects to the site root, which is on the
@@ -30,13 +112,6 @@ export function hasPasswordLogin(identities: { provider?: string }[] | undefined
   return identities.some((identity) => identity.provider === "email");
 }
 
-/** Whether a stored re-authentication start time is still usable. */
-export function googleReauthIsFresh(startedAt: string | null, now: number): boolean {
-  if (!startedAt) return false;
-  const started = Number(startedAt);
-  return Number.isFinite(started) && now - started >= 0 && now - started <= GOOGLE_REAUTH_MAX_AGE_MS;
-}
-
 /** Shown when Google sign-in is refused for an account, e.g. an account that must keep password sign-in. */
 export const googleLinkBlockedMessage = "Google-innlogging kan ikke brukes for denne kontoen. Logg inn med e-post og passord.";
 
@@ -55,19 +130,3 @@ export function oauthErrorMessageFromHash(hash: string): string | null {
 
 /** The settings page is where the account deletion dialog lives. */
 export const ACCOUNT_SETTINGS_PATH = "/innstillinger";
-
-/**
- * Google sends the browser back to the site root, so a fresh re-authentication for account
- * deletion must be taken to the settings page once the session is known. Read-only.
- */
-export function shouldReturnToDeletionSettings(input: {
-  isLoading: boolean;
-  signedIn: boolean;
-  pathname: string;
-  reauthStartedAt: string | null;
-  now: number;
-}): boolean {
-  if (input.isLoading || !input.signedIn) return false;
-  if (input.pathname === ACCOUNT_SETTINGS_PATH) return false;
-  return googleReauthIsFresh(input.reauthStartedAt, input.now);
-}
