@@ -17,8 +17,8 @@ Console and the Supabase dashboard.
    auto-confirmed before e-mail confirmation existed were never proven to belong to the
    person who created them. For these, a confirmed password identity survives a Google
    link, so whoever knows the old password keeps access after the real owner links
-   Google. Do not enable Google sign-in in production until this is decided (see
-   "Open decision" below).
+   Google. Do not enable Google sign-in in production until the server-side guard is applied
+   (see "Server-side guard" below).
 3. The existing confirmation and password PRs are merged, so new users reach the
    confirmation panel.
 4. The flow has been tested on the isolated stack and on a preview site with a test
@@ -86,54 +86,82 @@ API. Any fix would need a direct database change, which is not tested.
 - Rollback: turn the Google provider off in Supabase. Existing Google-only accounts
   then cannot sign in until a password is set; check this before rolling back.
 
-## Server-side controls (tested on the isolated stack)
+## Server-side guard (migration, not applied to production)
 
 Supabase links an external identity automatically when the provider reports a verified
-e-mail that matches an existing account. Supabase settings cannot turn this off:
+e-mail that matches an existing account, and that cannot be turned off in the project
+settings. Manual linking (`enable_manual_linking`) only enables the voluntary
+`linkIdentity` path; it does not stop automatic linking.
 
-- **Manual linking** (`enable_manual_linking`) only enables the voluntary
-  `linkIdentity` path. With it on, automatic linking still happens.
-- **Admin API:** setting `email_confirm: false` on a confirmed account has no effect.
+The guard is a database trigger on `auth.identities`. Every identity insert, and every
+change of provider or user, passes through it, for automatic and voluntary linking alike.
+It rejects a non-e-mail identity when either:
 
-A database trigger on `auth.identities` can enforce rules on the server before the
-identity is written, for both automatic and voluntary linking. Tested as a test-only
-trigger on the isolated stack, then removed:
+1. the account is confirmed, has an e-mail identity, and was never sent a confirmation
+   e-mail (confirmed without proof of ownership). This covers the accounts created before
+   e-mail confirmation existed. Admin-created confirmed accounts match this rule too; it
+   cannot tell them apart; or
+2. the e-mail reported by the provider differs from the account's e-mail (case-insensitive).
 
-```sql
--- Sketch: a BEFORE INSERT trigger on auth.identities, installed in a private schema.
--- Rejects a non-email identity when (a) the user is on a reviewed list, or
--- (b) the identity's e-mail does not match the account's e-mail.
--- Exact SQL and the reviewed list are not committed; they contain account IDs.
-```
+E-mail identities (sign-up, password) are never affected. Nothing on existing rows is
+changed, so existing users keep their password, data and sign-in. The rule is evaluated
+from the database, so no account IDs are stored in the repository.
 
-Measured results with the trigger:
+Files:
 
-| Scenario | Result |
+- Migration: `database/migrations/20261217_guard_identity_linking.sql`
+- Rollback: `database/rollbacks/20261217_guard_identity_linking_rollback.sql`
+- Rule checks (SQL, rolled back, local stack only): `database/tests/20261217_guard_identity_linking_test.sql`
+
+### Affected accounts (read-only check, production)
+
+A single read-only `SELECT` on the production project returned counts only:
+28 users in total, 27 confirmed without a confirmation e-mail and with an e-mail identity,
+1 with a confirmation e-mail sent, and 0 non-e-mail identities. No account data was stored.
+Re-run the same count before applying the migration; the number may change.
+
+### Test results (isolated stack, synthetic accounts)
+
+| Check | Result |
 | --- | --- |
-| Account on the reviewed list, verified Google e-mail | Rejected (`Error creating identity`), identities unchanged, password still works |
-| Account not on the list, same verified e-mail | Linked as before (same user ID) |
-| Account not on the list, voluntary link with a different verified e-mail | Rejected (`Error creating identity`), identities unchanged |
-| Account not on the list, voluntary link with the same e-mail | Linked |
-| New Google user | Created as before |
+| SQL rule checks (9 checks, in a transaction that is rolled back) | Pass |
+| Rollback removes the guard; the same SQL checks then fail; reapplying restores it | Pass |
+| Automatic link, account confirmed without proof | Rejected, identities and password unchanged |
+| Automatic link, proven account, same e-mail | Allowed, same user ID |
+| Voluntary link, different e-mail | Rejected |
+| Voluntary link, same e-mail | Allowed (only with manual linking on, as a test setting) |
+| New Google user | Created |
+| Password sign-in for a legacy account, also in a browser | Works |
+| Password reset for a legacy account | Accepted, identities unchanged |
+| Deletion of a legacy account | Deleted |
+| API role writing to `auth.identities` | Permission denied; the function is not executable by `anon` or `authenticated` |
+| Existing auth-flow integration (sign-up, confirmation, resend, reset, password policy) | 11 of 11 pass |
+| Account deletion integration runner (own disposable stack) | 10 of 10 pass; this stack did not include the guard |
 
-Notes:
+Not tested: a real Google account, and `signInWithIdToken` with a Google ID token. The
+second path must be checked before Google is enabled, because it may create identities
+through a different route.
 
-- The trigger rejects only the identity insert. The user gets a generic GoTrue error,
-  so the app must map the redirect error to a Norwegian message. This is not built yet.
-- A `security definer` trigger on `auth.identities` is a privileged database change.
-  Review it before it is applied to production.
-- The reviewed list must be built from production data with a read-only query before
-  any change. Criteria to check: `email_confirmed_at` set, no confirmation e-mail ever
-  sent (`confirmation_sent_at` null), and created before e-mail confirmation was enabled.
+### Message for the user
 
-## Open decision before production
+When Google sign-in is refused, the callback returns to the login page with the
+Norwegian message "Google-innlogging kan ikke brukes for denne kontoen. Logg inn med e-post og passord."
+The message is set by `src/services/auth/oauthErrorRedirect.ts` before the app renders.
 
-1. **Approve the server-side guard** (trigger above) and build the reviewed list with a
-   read-only production query. Existing users keep their password, data and sign-in.
-   The reviewed accounts cannot connect Google until a voluntary path for them is
-   designed. Users are not asked to change password or confirm e-mail again.
-2. **Build the app error handling** for rejected identity links, with Norwegian text.
-3. **Decide on a voluntary path for the reviewed accounts** (later, separate change).
-4. Accepting the risk for the reviewed accounts is not recommended.
+## Production steps (not performed)
 
-Do not apply any of this to production until it is reviewed and approved.
+1. Re-run the read-only count above.
+2. Take a backup or confirm the current Supabase backup point.
+3. Apply `database/migrations/20261217_guard_identity_linking.sql` in a single transaction
+   in an approved window. Check the trigger exists on `auth.identities`.
+4. Confirm an existing password user can sign in. Do not use any real user's credentials.
+5. Keep "Allow manual linking" OFF until the voluntary path is decided. With it off, voluntary
+   linking returns `manual_linking_disabled`.
+6. Keep Google OFF until the `signInWithIdToken` path is tested.
+7. Rollback: apply `database/rollbacks/20261217_guard_identity_linking_rollback.sql`. This
+   reopens automatic linking for the blocked accounts.
+
+## Decisions still open
+
+- Whether to enable manual linking in production, and for which accounts (later, separate change).
+- Whether to enable Google sign-in in production (separate change, after the steps above).
