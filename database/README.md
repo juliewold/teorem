@@ -266,6 +266,29 @@ Rollback: `rollbacks/20261217_drop_legacy_storage_policies_rollback.sql`.
 Test: `tests/security/storage-legacy-policies.sql` and the signed-URL checks in
 `tests/security/access_matrix.py`.
 
+## Table grants for anon and authenticated
+
+`migrations/20261217_revoke_table_grants.sql` removes privileges that PostgREST never
+uses from `anon` and `authenticated` on every public table: TRUNCATE, REFERENCES,
+TRIGGER and MAINTAIN. It also removes INSERT, UPDATE and DELETE from `anon`, because
+no policy allows anonymous writes. The three `*_backup_20260910` tables lose all
+privileges for both roles. Default privileges for tables created by `postgres` stop
+granting those privileges to `anon`, and the unused ones to `authenticated`.
+
+Row access is unchanged. RLS still decides what `authenticated` users see and change,
+and `authenticated` keeps SELECT, INSERT, UPDATE and DELETE. `anon` keeps SELECT, which
+the public catalog pages use.
+
+The migration first copies the exact `anon` and `authenticated` privileges on public
+tables into `security_backup.grant_snapshot_20261217`. The schema is not exposed by
+PostgREST, and neither API role has privileges on it. The snapshot is kept for audit.
+
+Rollback: `rollbacks/20261217_revoke_table_grants_rollback.sql` restores the snapshot
+exactly and resets the default privileges. It was checked locally: the grant fingerprint
+after rollback matches the fingerprint before the migration.
+
+Test: `tests/security/table-grants.sql`, run after `tests/security/setup_local.sh`.
+
 ## Persistent note ordering
 
 Manually apply `migrations/20261013_note_order.sql` after the folder-order,
