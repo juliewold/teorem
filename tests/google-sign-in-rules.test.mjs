@@ -31,4 +31,15 @@ assert.equal(m.googleReauthIsFresh(String(now + 60_000), now), false, 'future ti
 assert.equal(m.googleReauthIsFresh('not-a-number', now), false);
 assert.ok(m.GOOGLE_REAUTH_MAX_AGE_MS < 300 * 1000, 'must stay inside the 300 second server window');
 
-console.log('PASS: Google sign-in redirects to the allow-listed root and reauth is short-lived');
+
+// After the Google return, a signed-in user with a fresh re-authentication goes to settings once.
+const back = { isLoading: false, signedIn: true, pathname: '/', reauthStartedAt: String(now - 60_000), now };
+assert.equal(m.ACCOUNT_SETTINGS_PATH, '/innstillinger');
+assert.equal(m.shouldReturnToDeletionSettings(back), true, 'fresh return from Google goes to settings');
+assert.equal(m.shouldReturnToDeletionSettings({ ...back, isLoading: true }), false, 'wait until the session and role are known');
+assert.equal(m.shouldReturnToDeletionSettings({ ...back, signedIn: false }), false, 'no session, no return');
+assert.equal(m.shouldReturnToDeletionSettings({ ...back, pathname: '/innstillinger' }), false, 'already on settings');
+assert.equal(m.shouldReturnToDeletionSettings({ ...back, reauthStartedAt: null }), false, 'ordinary sign-in is not redirected');
+assert.equal(m.shouldReturnToDeletionSettings({ ...back, reauthStartedAt: String(now - m.GOOGLE_REAUTH_MAX_AGE_MS - 1) }), false, 'stale re-authentication is ignored');
+
+console.log('PASS: Google sign-in redirects to the allow-listed root, reauth is short-lived and returns to settings once');

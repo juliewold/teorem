@@ -52,3 +52,22 @@ export function oauthErrorMessageFromHash(hash: string): string | null {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
   return params.has("error") || params.has("error_code") ? googleLinkBlockedMessage : null;
 }
+
+/** The settings page is where the account deletion dialog lives. */
+export const ACCOUNT_SETTINGS_PATH = "/innstillinger";
+
+/**
+ * Google sends the browser back to the site root, so a fresh re-authentication for account
+ * deletion must be taken to the settings page once the session is known. Read-only.
+ */
+export function shouldReturnToDeletionSettings(input: {
+  isLoading: boolean;
+  signedIn: boolean;
+  pathname: string;
+  reauthStartedAt: string | null;
+  now: number;
+}): boolean {
+  if (input.isLoading || !input.signedIn) return false;
+  if (input.pathname === ACCOUNT_SETTINGS_PATH) return false;
+  return googleReauthIsFresh(input.reauthStartedAt, input.now);
+}
