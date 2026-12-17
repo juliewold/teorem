@@ -23,6 +23,7 @@ assert.equal(m.signUpErrorMessage('email rate limit exceeded'), 'For mange fors√
 // Server password rejections are shown as such, not as a generic sign-up failure.
 assert.equal(m.signUpErrorMessage('Password should be at least 12 characters.', 'weak_password'), m.WEAK_PASSWORD_MESSAGE);
 assert.equal(m.passwordErrorMessage('weak_password'), m.WEAK_PASSWORD_MESSAGE);
+assert.match(m.WEAK_PASSWORD_MESSAGE, /lekket/, 'server weak_password also covers leaked passwords');
 assert.equal(m.passwordErrorMessage('same_password'), m.SAME_PASSWORD_MESSAGE);
 assert.equal(m.passwordErrorMessage('invalid_credentials'), null);
 assert.equal(m.passwordErrorMessage(undefined), null);

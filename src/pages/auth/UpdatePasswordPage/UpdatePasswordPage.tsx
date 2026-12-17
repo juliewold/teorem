@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
 import { passwordRules, maxPasswordLength, minPasswordLength } from "../RegisterPage/registerValidation";
-import { passwordIsBreached } from "../../../services/auth/breachedPasswordCheck";
 import { passwordErrorMessage } from "../../../services/auth/authMessages";
 import "./UpdatePasswordPage.css";
 
@@ -106,13 +105,6 @@ export const UpdatePasswordPage = () => {
     }
 
     setIsLoading(true);
-
-    // Fails open: an unreachable breach check does not block the change.
-    if ((await passwordIsBreached(password)) === true) {
-      setErrorMessage("Dette passordet finnes i kjente datalekkasjer. Velg et annet passord.");
-      setIsLoading(false);
-      return;
-    }
 
     const { error } = await supabase.auth.updateUser({
       password,
