@@ -86,7 +86,7 @@ API. Any fix would need a direct database change, which is not tested.
 - Rollback: turn the Google provider off in Supabase. Existing Google-only accounts
   then cannot sign in until a password is set; check this before rolling back.
 
-## Server-side guard (migration, not applied to production)
+## Server-side guard (applied to production 2026-12-17)
 
 Supabase links an external identity automatically when the provider reports a verified
 e-mail that matches an existing account, and that cannot be turned off in the project
@@ -169,24 +169,31 @@ When Google sign-in is refused, the callback returns to the login page with the
 Norwegian message "Google-innlogging kan ikke brukes for denne kontoen. Logg inn med e-post og passord."
 The message is set by `src/services/auth/oauthErrorRedirect.ts` before the app renders.
 
-## Production steps (not performed)
+## Production apply (2026-12-17)
 
-1. Re-run the read-only count above. Expect the same number of accounts as the snapshot will take.
-2. Confirm the Supabase backup point, or take a snapshot, before applying.
-3. Apply `database/migrations/20261217_guard_identity_linking.sql` in a single transaction in
-   an approved window. Check the trigger exists on `auth.identities`, and that the snapshot
-   has the expected number of rows.
-4. Check that an existing password user can sign in. Use only a test account, never a real
-   user's credentials.
-5. Keep "Allow manual linking" OFF. With it off, voluntary linking returns `manual_linking_disabled`.
-   This keeps the voluntary path closed until it is designed.
-6. Enable Google only in a separate, later change, after the `signInWithIdToken` path is
-   confirmed in production on a test account.
-7. Rollback: apply `database/rollbacks/20261217_guard_identity_linking_rollback.sql`. This
-   removes the snapshot and reopens automatic linking for the blocked accounts.
+Applied once, in the production SQL editor, as one transaction. Before and after:
+
+- Users 28 and identities 28, unchanged. Non-e-mail identities 0.
+- Snapshot rows 27 (matches the read-only count taken before the apply).
+- Trigger `guard_identity_link` on `auth.identities`: 1 (0 before).
+- Snapshot table with row level security on and no policies, so API roles have no access.
+- Function and trigger definitions match the version tested on the isolated stack
+  (checksums of `pg_get_functiondef` and `pg_get_triggerdef` compared).
+
+The migration does not write to `auth.users` or `auth.identities`; it only inserts into the
+private snapshot table and adds the trigger. Google sign-in stays disabled in Supabase, and
+"Allow manual linking" stays off. No existing user had to change anything.
+
+Not verified in production: a live password sign-in by an existing user. No production
+credentials were used. An existing user can check this themselves; it is a plain password sign-in.
+
+Rollback, if needed: apply `database/rollbacks/20261217_guard_identity_linking_rollback.sql`.
+It removes the trigger, the function and the snapshot, and reopens automatic linking for the
+blocked accounts.
 
 ## Decisions still open
 
 - Voluntary linking for existing users (later, separate change, with its own design).
-- Whether to enable Google sign-in in production (separate change, after the steps above).
+- Whether to enable Google sign-in in production (separate change; the guard is now in place).
+- Whether to enable manual linking, and how voluntary linking is designed (separate change).
 - Whether to add post-snapshot unproven accounts (for example admin-created ones) to the list.
