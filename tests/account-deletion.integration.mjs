@@ -24,6 +24,9 @@ for(const endpoint of [api,db]) assert.ok(['127.0.0.1','localhost'].includes(end
 assert.equal(api.protocol,'http:');assert.equal(db.pathname,'/postgres');
 const admin=createClient(api.origin,env.SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
 const tables=['favorites','progress','book_progress','book_task_progress','exam_task_progress','semester_subjects','practice_sessions','practice_active_sessions'];
+// Every production table in account_deletion_targets(), including tables with no id column.
+const ownedTables=[...tables,'flashcard_progress','exam_bank_progress'];
+const flashcardId='00000000-0000-4000-8000-00000000f001';
 const password='Synthetic-Account-Delete-2026!';
 const sql=query=>execFileSync('psql',['-X','-q','-A','-t','-v','ON_ERROR_STOP=1','--dbname',env.DB_URL,'--command',query],{
  encoding:'utf8',stdio:['ignore','pipe','pipe'],env:{PATH:process.env.PATH,LANG:'en_US.UTF-8'},
@@ -37,7 +40,9 @@ async function createUser(label,role='user'){
  assert.equal(error,null,`create synthetic ${label}`);const id=data.user.id;
  sql(`INSERT INTO profiles(id,role,username,full_name) VALUES (${uuid(id)},'${role}','synthetic-${label}','Synthetic account');`+
   tables.map(t=>`INSERT INTO ${t}(user_id,value) VALUES (${uuid(id)},'synthetic-${label}');`).join('')+
-  `INSERT INTO calendar_events(user_id,title) VALUES (${uuid(id)},'synthetic calendar');`);
+  `INSERT INTO calendar_events(user_id,title) VALUES (${uuid(id)},'synthetic calendar');`+
+  `INSERT INTO flashcard_progress(user_id,flashcard_id,level) VALUES (${uuid(id)},${uuid(flashcardId)},'red');`+
+  `INSERT INTO exam_bank_progress(user_id,card_id,level) VALUES (${uuid(id)},'synthetic-${label}','red');`);
  return {id,email,role};
 }
 async function session(user){
@@ -58,12 +63,12 @@ function snapshot(user){
  `'refresh_tokens',(SELECT coalesce(jsonb_agg(to_jsonb(t) ORDER BY id),'[]') FROM auth.refresh_tokens t WHERE user_id::text=${uuid(user.id)}::text),`+
  `'mfa_factors',(SELECT coalesce(jsonb_agg(to_jsonb(f) ORDER BY id),'[]') FROM auth.mfa_factors f WHERE user_id=${uuid(user.id)}),`+
  `'profile',(SELECT to_jsonb(p) FROM profiles p WHERE id=${uuid(user.id)}),`+
- tables.map(t=>`'${t}',(SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY id),'[]') FROM ${t} x WHERE user_id=${uuid(user.id)})`).join(',')+
+ ownedTables.map(t=>`'${t}',(SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY to_jsonb(x)::text),'[]') FROM ${t} x WHERE user_id=${uuid(user.id)})`).join(',')+
  `,'calendar',(SELECT coalesce(jsonb_agg(to_jsonb(c) ORDER BY id),'[]') FROM calendar_events c WHERE user_id=${uuid(user.id)}))`);
 }
 function personalState(user){
  return scalar(`SELECT json_build_object('profile',(SELECT to_jsonb(p) FROM profiles p WHERE id=${uuid(user.id)}),`+
- tables.map(t=>`'${t}',(SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY id),'[]') FROM ${t} x WHERE user_id=${uuid(user.id)})`).join(',')+
+ ownedTables.map(t=>`'${t}',(SELECT coalesce(jsonb_agg(to_jsonb(x) ORDER BY to_jsonb(x)::text),'[]') FROM ${t} x WHERE user_id=${uuid(user.id)})`).join(',')+
  `,'calendar',(SELECT coalesce(jsonb_agg(to_jsonb(c) ORDER BY id),'[]') FROM calendar_events c WHERE user_id=${uuid(user.id)}))`);
 }
 function erased(user){
@@ -98,8 +103,8 @@ if(process.argv[3]==='setup'){
  assert.equal(sql("SELECT to_regclass('public.profiles') IS NULL"),'t');
  const schema=await readFile('tests/account-deletion.integration-schema.sql','utf8');
  sql("SET app.account_deletion.integration='synthetic-only';"+schema);
- sql(await readFile('database/migrations/20261101_account_deletion.sql','utf8'));
-sql(await readFile('database/migrations/20261118_account_deletion_log.sql','utf8'));
+ // Same order as the production deployment; each later migration extends the earlier targets.
+ for(const migration of ['20261101_account_deletion','20261118_account_deletion_log','20261118_practice_history','20261121_flashcard_practice_progress','20261203_exam_bank_progress']) sql(await readFile(`database/migrations/${migration}.sql`,'utf8'));
  const names=['survivor','reader-success','admin-success','storage-owner','unknown-dependency','silent-child','silent-parent','raised-error','early-parent','ui-success','ui-owner'];
  const users={};for(const label of names)users[label]=await createUser(label,label==='admin-success'?'admin':'user');
  sql(`INSERT INTO notes(content,created_by) VALUES ('synthetic shared note',${uuid(users['reader-success'].id)});`);

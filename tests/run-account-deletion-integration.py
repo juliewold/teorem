@@ -78,7 +78,10 @@ enable_confirmations = false
             config.write_text("import react from " + json.dumps(str(repo / "node_modules/@vitejs/plugin-react/dist/index.js")) +
                               ";\nexport default {root:" + json.dumps(str(repo)) +
                               ',envDir:' + json.dumps(str(frontend_env)) +
-                              ',plugins:[react()],server:{host:"127.0.0.1",port:5189,strictPort:true}};\n')
+                              # The app reads these build-time globals from vite.config.ts; the
+                              # isolated frontend has no published SEO pages and no local PDF.
+                              ',define:{__SEO_PUBLISHED_IDS__:[],__REFERANSEKORT_LOKAL__:false},' +
+                              'plugins:[react()],server:{host:"127.0.0.1",port:5189,strictPort:true}};\n')
             with (root / "frontend.log").open("w") as log:
                 frontend = subprocess.Popen(["node", "node_modules/vite/bin/vite.js", "--config", str(config)],
                                             cwd=repo, env=env, stdout=log, stderr=subprocess.STDOUT,

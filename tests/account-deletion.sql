@@ -19,6 +19,9 @@ DO $$ DECLARE t text; BEGIN
 END $$;
 CREATE TABLE public.notes(id int PRIMARY KEY, content text, created_by uuid REFERENCES public.profiles ON DELETE SET NULL);
 CREATE TABLE public.calendar_events(id int PRIMARY KEY, title text);
+-- Minimal stubs needed by the later production migrations (RLS policies and flashcard FK).
+CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULL::uuid $$;
+CREATE TABLE public.flashcards(id uuid PRIMARY KEY);
 INSERT INTO auth.users VALUES ('00000000-0000-0000-0000-000000000001'),('00000000-0000-0000-0000-000000000002');
 INSERT INTO profiles SELECT id,'user' FROM auth.users;
 DO $$ DECLARE t text; BEGIN
@@ -35,6 +38,11 @@ ALTER TABLE book_task_progress DROP CONSTRAINT book_task_progress_user_id_fkey;
 \ir ../database/migrations/20261101_book_task_progress_auth_user_fk.sql
 \ir ../database/migrations/20261101_account_deletion.sql
 \ir ../database/migrations/20261101_account_deletion.sql
+-- Later production migrations extend account_deletion_targets() and the completion guard.
+\ir ../database/migrations/20261118_account_deletion_log.sql
+\ir ../database/migrations/20261118_practice_history.sql
+\ir ../database/migrations/20261121_flashcard_practice_progress.sql
+\ir ../database/migrations/20261203_exam_bank_progress.sql
 
 SET ROLE authenticated;
 DO $$ BEGIN
