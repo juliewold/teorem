@@ -19,6 +19,9 @@ DO $$ DECLARE t text; BEGIN
   EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY',t);
  END LOOP;
 END $$;
+-- Synthetic card that the flashcard progress migration references.
+CREATE TABLE public.flashcards(id uuid PRIMARY KEY);
+INSERT INTO public.flashcards(id) VALUES ('00000000-0000-4000-8000-00000000f001');
 CREATE TABLE public.calendar_events(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),user_id uuid REFERENCES auth.users(id) ON DELETE CASCADE,title text NOT NULL);
 CREATE TABLE public.notes(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),content text NOT NULL,created_by uuid REFERENCES public.profiles(id) ON DELETE SET NULL);
 ALTER TABLE public.calendar_events ENABLE ROW LEVEL SECURITY;
