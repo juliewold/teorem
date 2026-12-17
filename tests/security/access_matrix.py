@@ -119,6 +119,22 @@ def rpc_no_effect(label, token, name, args, table_count_sql):
     RESULTS.append((refused or before == after, label, "deny", status, f"rows {before}->{after}"))
 
 
+def signed_download(label, expect, token, path):
+    """Creates a signed URL as the caller (the app's own method), then downloads through it."""
+    status, body = call("POST", f"/storage/v1/object/sign/pdfs/{path}", token=token, body={"expiresIn": 60})
+    if status >= 300 or not isinstance(body, dict) or "signedURL" not in body:
+        RESULTS.append((expect == "deny", label, expect, status, str(body)[:70]))
+        return
+    req = urllib.request.Request(f"{API}/storage/v1{body['signedURL']}", method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            dl_status, data = resp.status, resp.read()
+    except urllib.error.HTTPError as err:
+        dl_status, data = err.code, err.read()
+    ok = (dl_status < 300 and data.startswith(b"%PDF")) if expect == "allow" else dl_status >= 400
+    RESULTS.append((ok, label, expect, dl_status, data[:20]))
+
+
 def storage_upload(label, expect, token, path):
     req = urllib.request.Request(f"{API}/storage/v1/object/pdfs/{path}", data=b"%PDF-1.4 probe", method="POST",
                                  headers={"apikey": ANON, "Authorization": f"Bearer {token}",
@@ -213,6 +229,7 @@ def main():
     rpc("anon calls delete_note_folder", "deny", None, "delete_note_folder", {"p_folder_id": "00000000-0000-0000-0000-00000000a003"})
     rpc("anon calls review_concept_action", "deny", None, "review_concept_action",
         {"p_id": "00000000-0000-0000-0000-00000000a005", "p_expected": {}, "p_action": "delete", "p_values": None})
+    signed_download("anon cannot create a signed URL for seed.pdf", "deny", None, "synthetic/seed.pdf")
     status, body = call("GET", "/storage/v1/object/pdfs/synthetic/seed.pdf", token=None)
     RESULTS.append((status in (400, 401, 403, 404), "anon downloads seed.pdf (private bucket)", "deny", status, str(body)[:60]))
 
@@ -258,6 +275,7 @@ def main():
                         f"{who} lists pdfs bucket", "allow", status, len(body) if isinstance(body, list) else body))
         status, body = call("GET", "/storage/v1/object/authenticated/pdfs/synthetic/seed.pdf", token=tok)
         RESULTS.append((status < 300, f"{who} downloads seed.pdf (registered read)", "allow", status, str(body)[:60]))
+        signed_download(f"{who} downloads seed.pdf through a signed URL", "allow", tok, "synthetic/seed.pdf")
         storage_upload(f"{who} uploads to pdfs", "deny", tok, f"synthetic/{who.replace(' ', '-').lower()}-{suffix}.pdf")
 
     print("== Administrator (role admin)")
@@ -275,6 +293,7 @@ def main():
     rpc("Admin reaches review_concept_action (not-found error means authorized)", "allow", adm_tok, "review_concept_action",
         {"p_id": "00000000-0000-0000-0000-0000000000ff", "p_expected": {}, "p_action": "delete", "p_values": None})
     storage_upload("Admin uploads to pdfs", "allow", adm_tok, f"synthetic/admin-{suffix}.pdf")
+    signed_download("Admin downloads seed.pdf through a signed URL", "allow", adm_tok, "synthetic/seed.pdf")
 
     print("== Signup metadata")
     RESULTS.append((role_after_signup == "user", "signup metadata role=admin does not grant admin", "deny",
