@@ -1,6 +1,6 @@
-import { signInErrorMessage } from "../../../services/auth/authMessages";
+import { RESEND_COOLDOWN_SECONDS, confirmationRedirectUrl, resendSentMessage, signInErrorMessage } from "../../../services/auth/authMessages";
 import { registrationDestination } from "../../../services/auth/registrationDestination";
-import { useState, type SyntheticEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
@@ -14,6 +14,30 @@ export const LoginPage = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  // Set when sign-in fails because the address is not confirmed yet; enables the resend action.
+  const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(null);
+  const [resendNotice, setResendNotice] = useState("");
+  const [resendCooldown, setResendCooldown] = useState(0);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = window.setTimeout(() => setResendCooldown((seconds) => seconds - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [resendCooldown]);
+
+  const handleResend = async () => {
+    if (!unconfirmedEmail || resendCooldown > 0) return;
+    setResendNotice("");
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email: unconfirmedEmail,
+      options: { emailRedirectTo: confirmationRedirectUrl(window.location.origin) },
+    });
+    // Same answer whether or not the address has an account, except for the rate limit.
+    const rateLimited = error?.message.toLowerCase().match(/rate limit|too many|seconds/);
+    setResendNotice(rateLimited ? "For mange forsøk. Vent litt og prøv igjen." : resendSentMessage);
+    setResendCooldown(RESEND_COOLDOWN_SECONDS);
+  };
 
   const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -28,6 +52,8 @@ export const LoginPage = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
 
     if (error) {
       setErrorMessage(signInErrorMessage(error.message, error.code));
+      setUnconfirmedEmail(error.code === "email_not_confirmed" ? email.trim() : null);
+      setResendNotice("");
       setIsLoading(false);
       return;
     }
@@ -71,6 +97,13 @@ export const LoginPage = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
         {errorMessage && (
           <p className="auth-message auth-message-error">{errorMessage}</p>
         )}
+
+        {unconfirmedEmail && (
+          <button type="button" onClick={handleResend} disabled={resendCooldown > 0}>
+            {resendCooldown > 0 ? `Send på nytt om ${resendCooldown} s` : "Send bekreftelsen på nytt"}
+          </button>
+        )}
+        {resendNotice && <p className="auth-message" role="status">{resendNotice}</p>}
 
         <button type="submit" disabled={isLoading}>
           {isLoading ? "Logger inn..." : "Logg inn"}
