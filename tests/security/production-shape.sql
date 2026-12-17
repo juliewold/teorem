@@ -309,11 +309,15 @@ ALTER TABLE public.subject_publications ADD COLUMN IF NOT EXISTS is_published bo
 ALTER TABLE public.subject_feature_publications ADD COLUMN IF NOT EXISTS is_published boolean;
 ALTER TABLE public.subject_feature_publications ADD COLUMN IF NOT EXISTS feature_id text;
 
--- Stand-in for a production trigger function that is not tracked in the repository.
--- Only its name, signature, trigger use and search_path state matter for these tests.
+-- Production definition of a trigger function that is not tracked in the repository
+-- (read with pg_get_functiondef; md5 of prosrc verified). It has no search_path setting.
 ALTER TABLE public.calendar_events ADD COLUMN IF NOT EXISTS updated_at timestamptz;
-CREATE OR REPLACE FUNCTION public.set_calendar_event_updated_at() RETURNS trigger
-LANGUAGE plpgsql AS $$ BEGIN NEW.updated_at := now(); RETURN NEW; END $$;
+CREATE OR REPLACE FUNCTION public.set_calendar_event_updated_at() RETURNS trigger LANGUAGE plpgsql AS $function$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$function$;
 DROP TRIGGER IF EXISTS set_calendar_event_updated_at ON public.calendar_events;
 CREATE TRIGGER set_calendar_event_updated_at BEFORE UPDATE ON public.calendar_events
 FOR EACH ROW EXECUTE FUNCTION public.set_calendar_event_updated_at();
