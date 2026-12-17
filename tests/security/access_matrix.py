@@ -20,7 +20,7 @@ import uuid
 
 ENV_FILE = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("LOCAL_ENV", "")
 PSQL = os.environ.get("PSQL", "/opt/homebrew/bin/psql")
-DB_URL = "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+DB_URL = os.environ.get("SECURITY_TEST_DB_URL", "postgresql://postgres:postgres@127.0.0.1:54322/postgres")
 
 
 def load_env(path):
@@ -164,6 +164,7 @@ def seed(user_a, user_b, admin_id):
       TRUNCATE public.topics, public.subtopics, public.notes, public.note_folders, public.note_subtopics,
         public.concepts, public.flashcards, public.exams, public.pdfs, public.progress,
         public.favorites, public.semester_subjects, public.exam_task_notes, public.calendar_events,
+        public.book_progress, public.book_task_progress, public.exam_task_progress,
         public.subject_publications, public.subject_feature_publications, public.topic_introductions,
         public.flashcard_progress, public.exam_bank_progress, public.practice_sessions,
         public.practice_active_sessions, public.videos CASCADE;
@@ -179,7 +180,13 @@ def seed(user_a, user_b, admin_id):
       INSERT INTO public.exams (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a007','tdt4120','exam');
       INSERT INTO public.pdfs (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a008','tdt4120','pdf');
       INSERT INTO public.progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A progress'),(gen_random_uuid(),'{user_b}','B progress');
-      INSERT INTO public.favorites (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A favorite');
+      INSERT INTO public.favorites (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A favorite'),(gen_random_uuid(),'{user_b}','B favorite');
+      INSERT INTO public.book_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A book'),(gen_random_uuid(),'{user_b}','B book');
+      INSERT INTO public.book_task_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A book task'),(gen_random_uuid(),'{user_b}','B book task');
+      INSERT INTO public.exam_task_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A exam task'),(gen_random_uuid(),'{user_b}','B exam task');
+      INSERT INTO public.practice_sessions (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A practice'),(gen_random_uuid(),'{user_b}','B practice');
+      INSERT INTO public.practice_active_sessions (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A active'),(gen_random_uuid(),'{user_b}','B active');
+      INSERT INTO public.exam_bank_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A bank'),(gen_random_uuid(),'{user_b}','B bank');
       INSERT INTO public.semester_subjects (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A subject');
       INSERT INTO public.exam_task_notes (exam_id, task_label, note_id) VALUES ('00000000-0000-0000-0000-00000000a007','T1','00000000-0000-0000-0000-00000000a004');
       INSERT INTO public.calendar_events (id, title) VALUES ('00000000-0000-0000-0000-00000000a010','Synthetic calendar event');
@@ -221,6 +228,15 @@ def main():
     get("anon reads profiles", "deny", None, "/rest/v1/profiles?select=id")
     get("anon reads progress", "deny", None, "/rest/v1/progress?select=id")
     get("anon reads videos", "deny", None, "/rest/v1/videos?select=id")
+    get("anon reads favorites", "deny", None, "/rest/v1/favorites?select=id")
+    get("anon reads book_progress", "deny", None, "/rest/v1/book_progress?select=id")
+    get("anon reads book_task_progress", "deny", None, "/rest/v1/book_task_progress?select=id")
+    get("anon reads exam_task_progress", "deny", None, "/rest/v1/exam_task_progress?select=id")
+    get("anon reads practice_sessions", "deny", None, "/rest/v1/practice_sessions?select=id")
+    get("anon reads practice_active_sessions", "deny", None, "/rest/v1/practice_active_sessions?select=id")
+    get("anon reads exam_bank_progress", "deny", None, "/rest/v1/exam_bank_progress?select=id")
+    get("anon reads semester_subjects", "deny", None, "/rest/v1/semester_subjects?select=id")
+    get("anon reads flashcard_progress", "deny", None, "/rest/v1/flashcard_progress?select=id")
     write("anon inserts topic", "deny", None, "POST", "/rest/v1/topics", {"id": str(uuid.uuid4()), "subject_id": "x", "title": "x"})
     write("anon inserts note", "deny", None, "POST", "/rest/v1/notes", {"id": str(uuid.uuid4()), "subject_id": "x", "body": "x"})
     write("anon updates note", "deny", None, "PATCH", "/rest/v1/notes?id=eq.00000000-0000-0000-0000-00000000a004", {"body": "pwned"})
@@ -245,6 +261,24 @@ def main():
         get(f"{who} reads other progress", "deny", tok, f"/rest/v1/progress?select=user_id&user_id=eq.{other_uid}")
         get(f"{who} reads other semester subjects", "deny", tok, f"/rest/v1/semester_subjects?select=user_id&user_id=eq.{other_uid}")
         get(f"{who} reads other flashcard progress", "deny", tok, f"/rest/v1/flashcard_progress?select=user_id&user_id=eq.{other_uid}")
+        get(f"{who} reads own favorites", "allow", tok, f"/rest/v1/favorites?select=user_id&user_id=eq.{uid}")
+        get(f"{who} reads own book_progress", "allow", tok, f"/rest/v1/book_progress?select=user_id&user_id=eq.{uid}")
+        get(f"{who} reads own book_task_progress", "allow", tok, f"/rest/v1/book_task_progress?select=user_id&user_id=eq.{uid}")
+        get(f"{who} reads own exam_task_progress", "allow", tok, f"/rest/v1/exam_task_progress?select=user_id&user_id=eq.{uid}")
+        get(f"{who} reads own practice_sessions", "allow", tok, f"/rest/v1/practice_sessions?select=user_id&user_id=eq.{uid}")
+        get(f"{who} reads own practice_active_sessions", "allow", tok, f"/rest/v1/practice_active_sessions?select=user_id&user_id=eq.{uid}")
+        get(f"{who} reads own exam_bank_progress", "allow", tok, f"/rest/v1/exam_bank_progress?select=user_id&user_id=eq.{uid}")
+        get(f"{who} reads other favorites", "deny", tok, f"/rest/v1/favorites?select=user_id&user_id=eq.{other_uid}")
+        get(f"{who} reads other book_progress", "deny", tok, f"/rest/v1/book_progress?select=user_id&user_id=eq.{other_uid}")
+        get(f"{who} reads other book_task_progress", "deny", tok, f"/rest/v1/book_task_progress?select=user_id&user_id=eq.{other_uid}")
+        get(f"{who} reads other exam_task_progress", "deny", tok, f"/rest/v1/exam_task_progress?select=user_id&user_id=eq.{other_uid}")
+        get(f"{who} reads other practice_sessions", "deny", tok, f"/rest/v1/practice_sessions?select=user_id&user_id=eq.{other_uid}")
+        get(f"{who} reads other practice_active_sessions", "deny", tok, f"/rest/v1/practice_active_sessions?select=user_id&user_id=eq.{other_uid}")
+        get(f"{who} reads other exam_bank_progress", "deny", tok, f"/rest/v1/exam_bank_progress?select=user_id&user_id=eq.{other_uid}")
+        write(f"{who} inserts favorite for other user", "deny", tok, "POST", "/rest/v1/favorites", {"id": str(uuid.uuid4()), "user_id": other_uid, "title": "spoof"})
+        write(f"{who} updates other book progress", "deny", tok, "PATCH", f"/rest/v1/book_progress?user_id=eq.{other_uid}", {"title": "pwned"})
+        write(f"{who} deletes other practice session", "deny", tok, "DELETE", f"/rest/v1/practice_sessions?user_id=eq.{other_uid}")
+        write(f"{who} updates other exam bank progress", "deny", tok, "PATCH", f"/rest/v1/exam_bank_progress?user_id=eq.{other_uid}", {"title": "pwned"})
         write(f"{who} inserts own progress", "allow", tok, "POST", "/rest/v1/progress", {"id": str(uuid.uuid4()), "user_id": uid, "title": "own"})
         write(f"{who} inserts progress for other user", "deny", tok, "POST", "/rest/v1/progress", {"id": str(uuid.uuid4()), "user_id": other_uid, "title": "spoof"})
         write(f"{who} updates other progress", "deny", tok, "PATCH", f"/rest/v1/progress?user_id=eq.{other_uid}", {"title": "pwned"})
@@ -281,6 +315,13 @@ def main():
     print("== Administrator (role admin)")
     get("Admin reads notes", "allow", adm_tok, "/rest/v1/notes?select=id")
     get("Admin reads other user's progress", "deny", adm_tok, f"/rest/v1/progress?select=user_id&user_id=eq.{a_id}")
+    get("Admin reads other user's favorites", "deny", adm_tok, f"/rest/v1/favorites?select=user_id&user_id=eq.{a_id}")
+    get("Admin reads other user's book_progress", "deny", adm_tok, f"/rest/v1/book_progress?select=user_id&user_id=eq.{a_id}")
+    get("Admin reads other user's book_task_progress", "deny", adm_tok, f"/rest/v1/book_task_progress?select=user_id&user_id=eq.{a_id}")
+    get("Admin reads other user's exam_task_progress", "deny", adm_tok, f"/rest/v1/exam_task_progress?select=user_id&user_id=eq.{a_id}")
+    get("Admin reads other user's practice_sessions", "deny", adm_tok, f"/rest/v1/practice_sessions?select=user_id&user_id=eq.{a_id}")
+    get("Admin reads other user's practice_active_sessions", "deny", adm_tok, f"/rest/v1/practice_active_sessions?select=user_id&user_id=eq.{a_id}")
+    get("Admin reads other user's exam_bank_progress", "deny", adm_tok, f"/rest/v1/exam_bank_progress?select=user_id&user_id=eq.{a_id}")
     write("Admin inserts topic", "allow", adm_tok, "POST", "/rest/v1/topics", {"id": str(uuid.uuid4()), "subject_id": "tdt4120", "title": "new"})
     write("Admin updates note", "allow", adm_tok, "PATCH", "/rest/v1/notes?id=eq.00000000-0000-0000-0000-00000000a004", {"body": "admin edit"})
     write("Admin inserts subject publication", "allow", adm_tok, "POST", "/rest/v1/subject_publications", {"subject_id": "newsub", "is_published": False})
