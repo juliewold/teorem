@@ -235,6 +235,38 @@ failing case in the pull request.
 - Disable Google again unless the merge has been approved.
 - Delete test accounts that were created for the test.
 
+## Combined production rollout (PR #263, not yet applied)
+
+Apply in this order. Each step is a separate, approved action. Google stays disabled and the
+redirect allow list stays unchanged throughout.
+
+1. Apply `database/migrations/20261218_account_deletion_guard_snapshot.sql` in production after
+   `20261217_guard_identity_linking.sql`. It only replaces the preflight function; it adds no data
+   and changes no grants. Rollback: `database/rollbacks/20261218_account_deletion_guard_snapshot_rollback.sql`.
+2. Deploy the `delete-account` Edge Function from the same commit. Do not change any secret
+   (`ACCOUNT_DELETION_ENABLED`, `ACCOUNT_DELETION_ORIGINS`, the publishable and secret keys).
+   `ACCOUNT_DELETION_ORIGINS` is not changed: production already allows the app origin, and the
+   new code only adds `oauth` as a recent-authentication method.
+3. Verify read-only: `account_deletion_preflight` returns without error for an existing account,
+   and the guard snapshot has no policies and RLS enabled.
+
+Evidence for this rollout, all on an isolated local stack with synthetic accounts only:
+
+- Migration chain and the guard migration applied, then the deletion flow run end to end with
+  a local OIDC mock standing in for Google sign-in (not the real Google provider): correct account (200, account and identities removed, one log row),
+  a token for another account cannot target a third account (400), expired re-authentication
+  (409, account kept), a refreshed token keeps the original authentication time (409), and
+  cancelled or invalid confirmations (400, account kept). A denied origin is refused before any
+  action.
+- A cascading guard snapshot row is removed together with the account.
+- The preflight still refuses an unreviewed cascading foreign key to `auth.users`.
+- Offline client tests: the Google re-authentication path never sends a deletion request for a
+  different account than the one shown.
+
+Not yet done in production: applying the migration, deploying the function, the real Google
+deletion test on a dedicated test account, and enabling Google. Each of these needs the user's
+approval.
+
 ## Decisions still open
 
 - Voluntary linking for existing users (later, separate change, with its own design).
