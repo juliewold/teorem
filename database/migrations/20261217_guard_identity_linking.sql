@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS private.guard_legacy_accounts (
 );
 
 REVOKE ALL ON private.guard_legacy_accounts FROM PUBLIC, anon, authenticated;
+ALTER TABLE private.guard_legacy_accounts ENABLE ROW LEVEL SECURITY;
 
 -- One-time snapshot. Runs once, when this migration is applied.
 INSERT INTO private.guard_legacy_accounts (user_id)
