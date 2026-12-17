@@ -14,7 +14,7 @@ supabase db reset --local >/dev/null
 "$PSQL" "$URL" -X -q -v ON_ERROR_STOP=1 -f tests/security/production-shape.sql >/dev/null
 for m in 20261013_note_folder_order 20261013_note_folder_admin 20261013_note_order \
          20261012_complete_subject_structure 20261020_concept_review_actions \
-         20261110_note_subfolders 20261117_exam_task_notes; do
+         20261110_note_subfolders 20261117_exam_task_notes 20261217_revoke_anon_function_execute; do
   f=$(ls database/migrations/${m}.sql)
   "$PSQL" "$URL" -X -q -v ON_ERROR_STOP=1 -f "$f" >/dev/null || { echo "migration failed: $f"; exit 1; }
 done
