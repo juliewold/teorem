@@ -4,11 +4,15 @@
 //
 // The password policy applies only where a password is chosen (sign-up, reset,
 // change). Sign-in never checks it, so existing users are not blocked.
+//
+// Standard: 12–64 characters, no mandatory digits, upper-case letters or symbols.
+// Spaces, passphrases and password managers are allowed. Leaked passwords are
+// rejected by the server (Supabase leaked-password protection).
 
 export const minUsernameLength = 3;
 export const maxUsernameLength = 30;
-export const minPasswordLength = 10;
-export const maxPasswordLength = 128;
+export const minPasswordLength = 12;
+export const maxPasswordLength = 64;
 
 const usernameCharacters = /^[A-Za-z0-9_-]+$/;
 
@@ -45,7 +49,6 @@ export function passwordRules(value: string, accountNames: string[] = []) {
     .filter((name) => name.length >= 4);
   const rules = {
     length: value.length >= minPasswordLength && value.length <= maxPasswordLength,
-    letterAndDigit: /\p{L}/u.test(value) && /\d/.test(value),
     notCommon: !commonPasswords.has(lowered),
     notAccountName: !names.some((name) => lowered.includes(name)),
   };
