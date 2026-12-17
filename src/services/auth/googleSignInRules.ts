@@ -36,3 +36,19 @@ export function googleReauthIsFresh(startedAt: string | null, now: number): bool
   const started = Number(startedAt);
   return Number.isFinite(started) && now - started >= 0 && now - started <= GOOGLE_REAUTH_MAX_AGE_MS;
 }
+
+/** Shown when Google sign-in is refused for an account, e.g. an account that must keep password sign-in. */
+export const googleLinkBlockedMessage = "Google-innlogging kan ikke brukes for denne kontoen. Logg inn med e-post og passord.";
+
+/** sessionStorage key for a message that survives the redirect back to the login page. */
+export const OAUTH_FLASH_KEY = "teorem.auth.flash";
+
+/**
+ * Failed OAuth callbacks come back to the site root with the error in the URL fragment,
+ * e.g. "#error=server_error&error_code=unexpected_failure&...". Successful callbacks carry
+ * access_token instead. Returns the Norwegian message for a failed callback, else null.
+ */
+export function oauthErrorMessageFromHash(hash: string): string | null {
+  const params = new URLSearchParams(hash.replace(/^#/, ""));
+  return params.has("error") || params.has("error_code") ? googleLinkBlockedMessage : null;
+}

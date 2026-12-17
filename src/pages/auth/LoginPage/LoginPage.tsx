@@ -1,5 +1,6 @@
 import { RESEND_COOLDOWN_SECONDS, confirmationRedirectUrl, resendSentMessage, signInErrorMessage } from "../../../services/auth/authMessages";
 import { registrationDestination } from "../../../services/auth/registrationDestination";
+import { clearOAuthErrorFlash, peekOAuthErrorFlash } from "../../../services/auth/oauthErrorRedirect";
 import { useEffect, useState, type SyntheticEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
@@ -13,12 +14,17 @@ export const LoginPage = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
+  // Message left by a refused Google sign-in that redirected back here.
+  const [errorMessage, setErrorMessage] = useState(() => peekOAuthErrorFlash() ?? "");
   const [isLoading, setIsLoading] = useState(false);
   // Set when sign-in fails because the address is not confirmed yet; enables the resend action.
   const [unconfirmedEmail, setUnconfirmedEmail] = useState<string | null>(null);
   const [resendNotice, setResendNotice] = useState("");
   const [resendCooldown, setResendCooldown] = useState(0);
+
+  useEffect(() => {
+    clearOAuthErrorFlash();
+  }, []);
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
