@@ -1,21 +1,38 @@
--- Restores the EXECUTE grants that database/migrations/20261217_revoke_anon_function_execute.sql removed,
--- as the Security Advisor listed them on production before the migration:
---   PUBLIC and signed-in users on trigger functions, anon on the admin RPCs and on append_note_order.
--- Also restores the default search_path of set_calendar_event_updated_at.
--- Use only if the migration breaks something. It reopens the exposure the migration closes.
+-- Restores the EXECUTE grants recorded in security_backup.function_acl_snapshot_20261217 by
+-- database/migrations/20261217_revoke_anon_function_execute.sql, and resets the search_path of
+-- set_calendar_event_updated_at. Use only if the migration causes a regression that cannot be
+-- fixed forward. It reopens the exposure that migration closes. The snapshot table is kept for audit.
 BEGIN;
 
-GRANT EXECUTE ON FUNCTION public.handle_new_user() TO PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.protect_profile_admin_role() TO PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.guard_concept_review_delete() TO PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.validate_exam_task_note() TO PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.validate_note_folder_parent() TO PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.append_note_order() TO anon, authenticated;
+-- Pre-check: the snapshot must exist and must not be empty.
+DO $$
+BEGIN
+  IF to_regclass('security_backup.function_acl_snapshot_20261217') IS NULL THEN
+    RAISE EXCEPTION 'Rollback pre-check failed: snapshot table is missing';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM security_backup.function_acl_snapshot_20261217) THEN
+    RAISE EXCEPTION 'Rollback pre-check failed: snapshot table is empty';
+  END IF;
+END $$;
 
-GRANT EXECUTE ON FUNCTION public.delete_note_folder(uuid) TO anon;
-GRANT EXECUTE ON FUNCTION public.reorder_notes(text,uuid,uuid[]) TO anon;
-GRANT EXECUTE ON FUNCTION public.reorder_note_folders(text,uuid[]) TO anon;
-GRANT EXECUTE ON FUNCTION public.complete_subject_structure(text,jsonb,jsonb) TO anon;
+-- Clear PUBLIC, anon and authenticated on each affected function, then grant back exactly the snapshot.
+DO $$
+DECLARE
+  f record;
+  g record;
+BEGIN
+  FOR f IN SELECT DISTINCT function_signature FROM security_backup.function_acl_snapshot_20261217 LOOP
+    EXECUTE format('REVOKE ALL ON FUNCTION %s FROM PUBLIC, anon, authenticated', f.function_signature);
+  END LOOP;
+
+  FOR g IN SELECT function_signature, grantee, privilege_type FROM security_backup.function_acl_snapshot_20261217 LOOP
+    IF g.grantee = 'PUBLIC' THEN
+      EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO PUBLIC', g.function_signature);
+    ELSE
+      EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO %I', g.function_signature, g.grantee);
+    END IF;
+  END LOOP;
+END $$;
 
 ALTER FUNCTION public.set_calendar_event_updated_at() RESET search_path;
 

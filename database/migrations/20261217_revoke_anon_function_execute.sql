@@ -12,10 +12,14 @@
 --   can_manage_note_folders()   anon: RLS guard policies evaluate it for anon requests.
 --   review_concept_action(...)  already anon-free; authenticated keeps it.
 --
+-- Snapshot: the EXECUTE grants on the ten affected functions (PUBLIC, anon and
+-- authenticated) are stored in security_backup.function_acl_snapshot_20261217 before
+-- anything changes. The schema is not exposed by PostgREST.
+--
 -- Rollback: database/rollbacks/20261217_revoke_anon_function_execute_rollback.sql
 BEGIN;
 
--- Pre-check: fail before changing anything if a target function is missing.
+-- Pre-check: every target function must exist, so a missing one fails before anything changes.
 DO $$
 DECLARE
   sig text;
@@ -42,6 +46,47 @@ BEGIN
     RAISE EXCEPTION 'Pre-check failed, functions not found:%', missing USING ERRCODE = '42883';
   END IF;
 END $$;
+
+-- Pre-check: the snapshot must not exist yet, so a second run cannot overwrite it.
+DO $$
+BEGIN
+  IF to_regclass('security_backup.function_acl_snapshot_20261217') IS NOT NULL THEN
+    RAISE EXCEPTION 'Pre-check failed: security_backup.function_acl_snapshot_20261217 already exists';
+  END IF;
+END $$;
+
+CREATE SCHEMA IF NOT EXISTS security_backup;
+REVOKE ALL ON SCHEMA security_backup FROM PUBLIC, anon, authenticated;
+
+CREATE TABLE security_backup.function_acl_snapshot_20261217 (
+  function_signature text NOT NULL,
+  grantee text NOT NULL,
+  privilege_type text NOT NULL,
+  PRIMARY KEY (function_signature, grantee, privilege_type)
+);
+REVOKE ALL ON security_backup.function_acl_snapshot_20261217 FROM PUBLIC, anon, authenticated;
+
+INSERT INTO security_backup.function_acl_snapshot_20261217 (function_signature, grantee, privilege_type)
+SELECT n.nspname || '.' || p.proname || '(' || pg_catalog.pg_get_function_identity_arguments(p.oid) || ')',
+       CASE WHEN a.grantee = 0 THEN 'PUBLIC' ELSE r.rolname END,
+       a.privilege_type
+FROM pg_catalog.pg_proc p
+JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+CROSS JOIN LATERAL aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a
+LEFT JOIN pg_catalog.pg_roles r ON r.oid = a.grantee
+WHERE p.oid IN (
+    to_regprocedure('public.handle_new_user()'),
+    to_regprocedure('public.protect_profile_admin_role()'),
+    to_regprocedure('public.guard_concept_review_delete()'),
+    to_regprocedure('public.validate_exam_task_note()'),
+    to_regprocedure('public.validate_note_folder_parent()'),
+    to_regprocedure('public.append_note_order()'),
+    to_regprocedure('public.delete_note_folder(uuid)'),
+    to_regprocedure('public.reorder_notes(text,uuid,uuid[])'),
+    to_regprocedure('public.reorder_note_folders(text,uuid[])'),
+    to_regprocedure('public.complete_subject_structure(text,jsonb,jsonb)')
+  )
+  AND (a.grantee = 0 OR r.rolname IN ('anon', 'authenticated'));
 
 -- Trigger-only functions: nobody needs to call these over the API.
 REVOKE ALL ON FUNCTION public.handle_new_user() FROM PUBLIC, anon, authenticated;
