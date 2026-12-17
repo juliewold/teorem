@@ -173,6 +173,57 @@ Privileged service-role/database-owner maintenance retains its standard bypass.
 The new migration is tested locally and is **not applied to live Supabase**;
 the UI change alone does not protect the database until it is applied.
 
+### Removing legacy note_subtopics write policies
+
+`migrations/20261217_note_subtopics_drop_public_policies.sql` drops three
+legacy PERMISSIVE write policies on `note_subtopics` that Supabase Security
+Advisor reports as "RLS Policy Always True": `Allow public insert access to
+note_subtopics`, `Allow public update access to note_subtopics` and `Allow public
+delete access to note_subtopics`. These policies are not defined in this
+repository. Their names come from the production advisor.
+
+The migration compares the complete `note_subtopics` policy set with the state
+verified in production with `pg_policies` on 2026-12-17: policy names, PERMISSIVE
+or RESTRICTIVE type, command, roles, and the `USING` (`qual`) and `WITH CHECK`
+(`with_check`) expressions. Any extra policy, missing policy or mismatch aborts
+the transaction before anything is dropped. After the drops it checks that
+exactly seven policies remain. It does not change SELECT policies
+(`Allow public read access to note_subtopics` is kept), table grants, `notes`
+policies or the `profiles` role protection.
+
+Rollback: `rollbacks/20261217_note_subtopics_drop_public_policies_rollback.sql`
+recreates the three legacy policies exactly as they were in production. It
+restores the advisor finding but no data, since the migration changes no rows.
+Use it only if the migration itself causes a regression that cannot be fixed
+forward.
+
+Read-only check of table grants before and after applying (anon and
+authenticated, with PUBLIC shown separately):
+
+```sql
+SELECT c.relname AS table_name,
+       CASE WHEN a.grantee = 0 THEN 'PUBLIC' ELSE r.rolname END AS grantee,
+       a.privilege_type,
+       a.is_grantable
+FROM pg_catalog.pg_class c
+JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+CROSS JOIN LATERAL aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
+LEFT JOIN pg_catalog.pg_roles r ON r.oid = a.grantee
+WHERE n.nspname = 'public'
+  AND c.relname = 'note_subtopics'
+  AND (a.grantee = 0 OR r.rolname IN ('anon', 'authenticated'))
+ORDER BY 1, 2, 3;
+```
+
+Test: `tests/note-subtopics-public-policies.sql`, run only in an empty disposable
+database. It checks anonymous users and readers before and after the migration,
+role escalation through `profiles`, administrator writes and reads. The test
+creates no Supabase fixtures.
+
+```sh
+psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f tests/note-subtopics-public-policies.sql
+```
+
 ## Persistent note ordering
 
 Manually apply `migrations/20261013_note_order.sql` after the folder-order,
