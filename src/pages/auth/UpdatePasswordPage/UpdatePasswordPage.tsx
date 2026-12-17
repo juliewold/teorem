@@ -101,7 +101,7 @@ export const UpdatePasswordPage = () => {
       typeof user?.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "",
     ].flatMap((value) => value.split(/\s+/));
     if (!passwordRules(password, accountNames).all) {
-      setErrorMessage("Passordet oppfyller ikke kravene. Se listen under passordfeltet.");
+      setErrorMessage("Passordet oppfyller ikke kravene. Se kravene under «Nytt passord».");
       return;
     }
 
