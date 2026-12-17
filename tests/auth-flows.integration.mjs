@@ -3,6 +3,13 @@
 // <stack-dir>/status.json is the output of `supabase status --output-format json`
 // for that stack. Only 127.0.0.1 / localhost endpoints are accepted. All accounts
 // are synthetic (example.invalid).
+//
+// The stack must match the password settings proposed for production:
+//   minimum_password_length = 10, password_requirements = "letters_digits".
+// Otherwise the password checks at the end fail on purpose.
+//
+// EXPECTED_SITE_URL sets the expected confirmation redirect. It defaults to the
+// production site root; a local test stack must set its own site URL.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -15,6 +22,7 @@ for (const url of [env.API_URL, env.MAILPIT_URL]) assert.ok(['127.0.0.1', 'local
 
 const SITE = 'https://teorem.no';
 const ROOT_REDIRECT = 'https://teorem.no/';
+const EXPECTED_ROOT = process.env.EXPECTED_SITE_URL ?? 'https://teorem.no/';
 const password = 'Synthetic-Auth-Flow-2026!';
 const stamp = Date.now().toString(36);
 const anon = () => createClient(env.API_URL, env.PUBLISHABLE_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
@@ -56,7 +64,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const emailA = `auth-flow-${stamp}-a@example.invalid`;
 const signUp = await anon().auth.signUp({
   email: emailA, password,
-  options: { emailRedirectTo: ROOT_REDIRECT, data: { username: `flow-a-${stamp}`.slice(0, 20), full_name: 'Synthetic A' } },
+  options: { emailRedirectTo: EXPECTED_ROOT, data: { username: `flow-a-${stamp}`.slice(0, 20), full_name: 'Synthetic A' } },
 });
 assert.equal(signUp.error, null, 'sign-up succeeds');
 assert.equal(signUp.data.session, null, 'no session before confirmation');
@@ -65,7 +73,7 @@ const userAId = signUp.data.user.id;
 ok('sign-up with confirmation returns no session');
 
 // 2. Same address again: same answer as a new address (no enumeration).
-const again = await anon().auth.signUp({ email: emailA, password, options: { emailRedirectTo: ROOT_REDIRECT } });
+const again = await anon().auth.signUp({ email: emailA, password, options: { emailRedirectTo: EXPECTED_ROOT } });
 assert.ok(tolerated(again.error), `repeat sign-up is not an enumeration signal, got ${again.error?.code}`);
 assert.equal(again.data?.session ?? null, null);
 ok(`repeat sign-up for the same address: ${again.error ? again.error.code : 'accepted'}`);
@@ -81,7 +89,7 @@ ok('unconfirmed sign-in is distinguished only after the password is correct');
 // Wait out the per-address interval so the resend is not rate limited.
 await sleep(65_000);
 const beforeResend = (await mailTo(emailA)).length;
-const resend = await anon().auth.resend({ type: 'signup', email: emailA, options: { emailRedirectTo: ROOT_REDIRECT } });
+const resend = await anon().auth.resend({ type: 'signup', email: emailA, options: { emailRedirectTo: EXPECTED_ROOT } });
 assert.equal(resend.error, null, 'resend succeeds');
 await sleep(800);
 const afterResend = await mailTo(emailA);
@@ -90,10 +98,10 @@ ok('resend sends a new confirmation e-mail');
 
 // 6. The confirmation link lands on the allow-listed site root.
 const location = await followRedirect(linkFrom(afterResend[afterResend.length - 1]));
-assert.ok(location.startsWith(ROOT_REDIRECT), `confirmation redirects to the allow-listed root, got ${location.split('#')[0]}`);
+assert.ok(location.startsWith(EXPECTED_ROOT), `confirmation redirects to the expected site root, got ${location.split('#')[0]}`);
 const errorCode = (location.match(/error_code=([a-z_]+)/) || [])[1];
 assert.equal(errorCode, undefined, `confirmation redirect carries an error code: ${errorCode}`);
-ok('confirmation link redirects to https://teorem.no/');
+ok(`confirmation link redirects to ${EXPECTED_ROOT}`);
 
 // 7. After confirmation the same password signs in, with the same user ID.
 const confirmed = await anon().auth.signInWithPassword({ email: emailA, password });
@@ -139,9 +147,12 @@ const legacySignIn = await anon().auth.signInWithPassword({ email: legacyEmail, 
 assert.equal(legacySignIn.error, null, 'legacy account keeps sign-in');
 ok('existing account confirmed earlier keeps sign-in');
 
-// 12. Finding, not a pass/fail: the server minimum on this stack.
-const weak = await anon().auth.signUp({ email: `auth-flow-${stamp}-weak@example.invalid`, password: 'abc123' });
-console.log(`INFO: server accepts a 6-character password on this stack: ${weak.error === null}`);
+// 12. Server password policy: too short, letters without a digit, and digits without a letter are rejected with weak_password.
+for (const [label, pw] of [['short', 'abc123Xy'], ['nodigit', 'abcdefghijk'], ['noletter', '1234567890']]) {
+  const weak = await anon().auth.signUp({ email: `auth-flow-${stamp}-${label}@example.invalid`, password: pw });
+  assert.equal(weak.error?.code, 'weak_password', `server rejects a password with ${label}`);
+}
+ok('server rejects too short, digit-less and letter-less passwords with weak_password');
 
 for (const name of results) console.log('PASS:', name);
 console.log(`PASS: ${results.length} auth flow checks`);
