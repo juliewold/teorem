@@ -5,6 +5,7 @@ import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
 import { passwordRules, maxPasswordLength, minPasswordLength } from "../RegisterPage/registerValidation";
 import { passwordIsBreached } from "../../../services/auth/breachedPasswordCheck";
+import { passwordErrorMessage } from "../../../services/auth/authMessages";
 import "./UpdatePasswordPage.css";
 
 export const UpdatePasswordPage = () => {
@@ -120,7 +121,8 @@ export const UpdatePasswordPage = () => {
     if (error) {
       console.error("Kunne ikke oppdatere passord:", error);
 
-      setErrorMessage("Kunne ikke oppdatere passordet. Lenken kan ha utløpt.");
+      // The server enforces the password policy; show its reason when it rejects the password.
+      setErrorMessage(passwordErrorMessage(error.code) ?? "Kunne ikke oppdatere passordet. Lenken kan ha utløpt.");
       setIsLoading(false);
       return;
     }
