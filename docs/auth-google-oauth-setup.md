@@ -94,18 +94,29 @@ settings. Manual linking (`enable_manual_linking`) only enables the voluntary
 `linkIdentity` path; it does not stop automatic linking.
 
 The guard is a database trigger on `auth.identities`. Every identity insert, and every
-change of provider or user, passes through it, for automatic and voluntary linking alike.
-It rejects a non-e-mail identity when either:
+change of provider or user, passes through it. That covers automatic linking, voluntary
+linking and the `signInWithIdToken` path. It rejects a non-e-mail identity when either:
 
-1. the account is confirmed, has an e-mail identity, and was never sent a confirmation
-   e-mail (confirmed without proof of ownership). This covers the accounts created before
-   e-mail confirmation existed. Admin-created confirmed accounts match this rule too; it
-   cannot tell them apart; or
+1. the account is in `private.guard_legacy_accounts`. That list is a fixed snapshot,
+   taken once when the migration runs. It holds accounts that are confirmed but were never
+   sent a confirmation e-mail, i.e. created before e-mail confirmation existed. Ownership of
+   their address was never proven. Accounts created later are not in the list; or
 2. the e-mail reported by the provider differs from the account's e-mail (case-insensitive).
 
-E-mail identities (sign-up, password) are never affected. Nothing on existing rows is
-changed, so existing users keep their password, data and sign-in. The rule is evaluated
-from the database, so no account IDs are stored in the repository.
+E-mail identities (sign-up, password) are never affected. Existing rows are not changed,
+so existing users keep their password, data and sign-in, and nobody has to change a
+password, confirm an e-mail again or sign in again. The snapshot lives in the private
+schema of the database and is not readable by API roles. No account IDs are in the repository.
+
+Why a snapshot and not a flag check: `confirmation_sent_at` was checked on the isolated
+stack after password recovery, magic link, reauthentication, e-mail change and resend.
+None of them set it on a confirmed account. A fixed list does not depend on that flag
+staying as it is in future GoTrue versions.
+
+Limitation: an account that is confirmed without a confirmation e-mail and is created
+after the snapshot (for example by an administrator) is not in the list. For those, only
+the e-mail match rule applies. Treat such accounts as unproven, or add them to the list by
+hand after review.
 
 Files:
 
@@ -118,29 +129,39 @@ Files:
 A single read-only `SELECT` on the production project returned counts only:
 28 users in total, 27 confirmed without a confirmation e-mail and with an e-mail identity,
 1 with a confirmation e-mail sent, and 0 non-e-mail identities. No account data was stored.
-Re-run the same count before applying the migration; the number may change.
+Re-run the same count before applying the migration; the number may change. The snapshot
+the migration takes uses the same criteria, so it should contain the same accounts.
 
 ### Test results (isolated stack, synthetic accounts)
 
 | Check | Result |
 | --- | --- |
-| SQL rule checks (9 checks, in a transaction that is rolled back) | Pass |
-| Rollback removes the guard; the same SQL checks then fail; reapplying restores it | Pass |
-| Automatic link, account confirmed without proof | Rejected, identities and password unchanged |
+| SQL rule checks (11 checks, in a transaction that is rolled back) | Pass |
+| Rollback removes the guard; the SQL checks then fail; reapplying restores it | Pass (earlier version) |
+| `confirmation_sent_at` after password recovery, magic link, reauthentication, e-mail change, resend | Not set on confirmed accounts |
+| Automatic link, account in snapshot | Rejected, identities and password unchanged |
 | Automatic link, proven account, same e-mail | Allowed, same user ID |
-| Voluntary link, different e-mail | Rejected |
-| Voluntary link, same e-mail | Allowed (only with manual linking on, as a test setting) |
+| Voluntary link (manual linking on, test setting only), different e-mail | Rejected |
+| Voluntary link, same e-mail | Allowed |
+| `signInWithIdToken` (local OIDC key), account in snapshot | Rejected with `identity_link_blocked`, no identity added |
+| `signInWithIdToken`, baseline with the guard dropped in the test database | Snapshot account linked (`email`, `keycloak`): the guard closes this path |
+| `signInWithIdToken`, proven account, same e-mail | Allowed |
+| `signInWithIdToken`, different e-mail | New account created; no link to the existing account |
 | New Google user | Created |
-| Password sign-in for a legacy account, also in a browser | Works |
-| Password reset for a legacy account | Accepted, identities unchanged |
-| Deletion of a legacy account | Deleted |
-| API role writing to `auth.identities` | Permission denied; the function is not executable by `anon` or `authenticated` |
-| Existing auth-flow integration (sign-up, confirmation, resend, reset, password policy) | 11 of 11 pass |
-| Account deletion integration runner (own disposable stack) | 10 of 10 pass; this stack did not include the guard |
+| Password sign-in for a snapshot account, also in a browser | Works |
+| Password reset for a snapshot account | Accepted, identities unchanged |
+| Deletion of a snapshot account | Deleted; snapshot row removed with it |
+| API role writing to `auth.identities`, or reading the snapshot | Permission denied |
+| Auth-flow integration (sign-up, confirmation, resend, reset, password policy) | 11 of 11 pass |
+| Account deletion integration runner (own disposable stack, no guard) | 10 of 10 pass |
+| Reauthentication for deletion (`tests/account-deletion.mjs`) | Pass; password or fresh OAuth login within 5 minutes is required |
 
-Not tested: a real Google account, and `signInWithIdToken` with a Google ID token. The
-second path must be checked before Google is enabled, because it may create identities
-through a different route.
+Not tested: a real Google account. The local OIDC provider uses the same GoTrue linking and
+identity code, and the same `id_token` path, but not Google's servers.
+
+The test database could not disable the trigger with `ALTER TABLE ... DISABLE TRIGGER`
+(the test role is not the table owner). That is good: the guard cannot be switched off by
+the database role used for testing. Removing it requires the rollback, which is visible.
 
 ### Message for the user
 
@@ -150,18 +171,22 @@ The message is set by `src/services/auth/oauthErrorRedirect.ts` before the app r
 
 ## Production steps (not performed)
 
-1. Re-run the read-only count above.
-2. Take a backup or confirm the current Supabase backup point.
-3. Apply `database/migrations/20261217_guard_identity_linking.sql` in a single transaction
-   in an approved window. Check the trigger exists on `auth.identities`.
-4. Confirm an existing password user can sign in. Do not use any real user's credentials.
-5. Keep "Allow manual linking" OFF until the voluntary path is decided. With it off, voluntary
-   linking returns `manual_linking_disabled`.
-6. Keep Google OFF until the `signInWithIdToken` path is tested.
+1. Re-run the read-only count above. Expect the same number of accounts as the snapshot will take.
+2. Confirm the Supabase backup point, or take a snapshot, before applying.
+3. Apply `database/migrations/20261217_guard_identity_linking.sql` in a single transaction in
+   an approved window. Check the trigger exists on `auth.identities`, and that the snapshot
+   has the expected number of rows.
+4. Check that an existing password user can sign in. Use only a test account, never a real
+   user's credentials.
+5. Keep "Allow manual linking" OFF. With it off, voluntary linking returns `manual_linking_disabled`.
+   This keeps the voluntary path closed until it is designed.
+6. Enable Google only in a separate, later change, after the `signInWithIdToken` path is
+   confirmed in production on a test account.
 7. Rollback: apply `database/rollbacks/20261217_guard_identity_linking_rollback.sql`. This
-   reopens automatic linking for the blocked accounts.
+   removes the snapshot and reopens automatic linking for the blocked accounts.
 
 ## Decisions still open
 
-- Whether to enable manual linking in production, and for which accounts (later, separate change).
+- Voluntary linking for existing users (later, separate change, with its own design).
 - Whether to enable Google sign-in in production (separate change, after the steps above).
+- Whether to add post-snapshot unproven accounts (for example admin-created ones) to the list.
