@@ -3,6 +3,8 @@ import { useEffect, useState, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
+import { passwordRules, maxPasswordLength, minPasswordLength } from "../RegisterPage/registerValidation";
+import { passwordIsBreached } from "../../../services/auth/breachedPasswordCheck";
 import "./UpdatePasswordPage.css";
 
 export const UpdatePasswordPage = () => {
@@ -89,7 +91,27 @@ export const UpdatePasswordPage = () => {
       return;
     }
 
+    // Account names come from the recovery session, so the password cannot reuse them.
+    const { data: userData } = await supabase.auth.getUser();
+    const user = userData.user;
+    const accountNames = [
+      user?.email?.split("@")[0] ?? "",
+      typeof user?.user_metadata?.username === "string" ? user.user_metadata.username : "",
+      typeof user?.user_metadata?.full_name === "string" ? user.user_metadata.full_name : "",
+    ].flatMap((value) => value.split(/\s+/));
+    if (!passwordRules(password, accountNames).all) {
+      setErrorMessage("Passordet oppfyller ikke kravene. Se listen under passordfeltet.");
+      return;
+    }
+
     setIsLoading(true);
+
+    // Fails open: an unreachable breach check does not block the change.
+    if ((await passwordIsBreached(password)) === true) {
+      setErrorMessage("Dette passordet finnes i kjente datalekkasjer. Velg et annet passord.");
+      setIsLoading(false);
+      return;
+    }
 
     const { error } = await supabase.auth.updateUser({
       password,
@@ -130,9 +152,17 @@ export const UpdatePasswordPage = () => {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           autoComplete="new-password"
-          minLength={6}
+          minLength={minPasswordLength}
+          maxLength={maxPasswordLength}
+          aria-describedby="password-rules"
           required
         />
+        <div id="password-rules" className="auth-hints" aria-live="polite">
+          <p className="auth-hint">
+            {minPasswordLength}–{maxPasswordLength} tegn, minst én bokstav og ett tall, ikke et vanlig passord,
+            og uten brukernavn, e-post eller navn.
+          </p>
+        </div>
 
         <label htmlFor="confirmPassword">Bekreft passord</label>
 
@@ -143,7 +173,8 @@ export const UpdatePasswordPage = () => {
           value={confirmPassword}
           onChange={(event) => setConfirmPassword(event.target.value)}
           autoComplete="new-password"
-          minLength={6}
+          minLength={minPasswordLength}
+          maxLength={maxPasswordLength}
           required
         />
 
