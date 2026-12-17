@@ -245,10 +245,7 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
         />
         <div id="password-hints" className="auth-hints" aria-live="polite">
           <p className={hintClass(passwordChecks.length)}>
-            {passwordChecks.length ? "✓" : "✗"} {minPasswordLength}–{maxPasswordLength} tegn
-          </p>
-          <p className={hintClass(passwordChecks.letterAndDigit)}>
-            {passwordChecks.letterAndDigit ? "✓" : "✗"} Minst én bokstav og ett tall
+            {passwordChecks.length ? "✓" : "✗"} {minPasswordLength}–{maxPasswordLength} tegn. Mellomrom er tillatt.
           </p>
           <p className={hintClass(passwordChecks.notCommon)}>
             {passwordChecks.notCommon ? "✓" : "✗"} Ikke et vanlig passord

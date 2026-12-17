@@ -161,7 +161,7 @@ export const UpdatePasswordPage = () => {
         />
         <div id="password-rules" className="auth-hints" aria-live="polite">
           <p className="auth-hint">
-            {minPasswordLength}–{maxPasswordLength} tegn, minst én bokstav og ett tall, ikke et vanlig passord,
+            {minPasswordLength}–{maxPasswordLength} tegn. Mellomrom er tillatt. Ikke et vanlig passord,
             og uten brukernavn, e-post eller navn.
           </p>
         </div>
