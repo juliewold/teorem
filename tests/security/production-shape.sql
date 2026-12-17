@@ -43,8 +43,33 @@ CREATE TRIGGER protect_profile_admin_role BEFORE INSERT OR UPDATE ON public.prof
 FOR EACH ROW EXECUTE FUNCTION public.protect_profile_admin_role();
 
 -- As read from production pg_get_functiondef on 2026-12-17.
-CREATE OR REPLACE FUNCTION public.handle_new_user() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO '' AS $function$ begin insert into public.profiles ( id, username, full_name ) values ( new.id, lower( nullif( trim(new.raw_user_meta_data ->> 'username'), '' ) ), nullif( trim(new.raw_user_meta_data ->> 'full_name'), '' ) ); return new; end; $function$;
-CREATE OR REPLACE FUNCTION public.username_available(p_username text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO '' AS $function$ select not exists (select 1 from public.profiles where username = lower(p_username)); $function$;
+CREATE OR REPLACE FUNCTION public.handle_new_user() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO '' AS $function$
+begin
+  insert into public.profiles (
+    id,
+    username,
+    full_name
+  )
+  values (
+    new.id,
+    lower(
+      nullif(
+        trim(new.raw_user_meta_data ->> 'username'),
+        ''
+      )
+    ),
+    nullif(
+      trim(new.raw_user_meta_data ->> 'full_name'),
+      ''
+    )
+  );
+
+  return new;
+end;
+$function$;
+CREATE OR REPLACE FUNCTION public.username_available(p_username text) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO '' AS $function$
+  select not exists (select 1 from public.profiles where username = lower(p_username));
+  $function$;
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
