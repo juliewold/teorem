@@ -191,6 +191,50 @@ Rollback, if needed: apply `database/rollbacks/20261217_guard_identity_linking_r
 It removes the trigger, the function and the snapshot, and reopens automatic linking for the
 blocked accounts.
 
+## Controlled Google test (before the sign-in button is published)
+
+The button is not gated by a feature flag: it appears on the login and registration pages as soon
+as this branch is merged. The branch must not be merged until every case below passes with a real
+Google account.
+
+### Preconditions
+
+- Google provider enabled in Supabase, with the client ID and secret entered in the dashboard.
+  Keep it disabled outside the test window.
+- Local development origin added to the redirect URL allow list for the test window only.
+  Remove it again afterwards.
+- "Allow manual linking" stays off.
+- Guard applied: one trigger on `auth.identities`, 27 rows in `private.guard_legacy_accounts`,
+  row level security on the snapshot table.
+- Four Google addresses are prepared:
+  1. no existing account (new user),
+  2. the e-mail of an existing account whose address was verified by a confirmation e-mail,
+  3. the e-mail of a legacy account (confirmed without a confirmation e-mail),
+  4. a dedicated test address for the deletion case.
+
+### Cases
+
+| # | Google address | Expected result |
+|---|----------------|-----------------|
+| 1 | new | Signed in. A new account exists with a Google identity. |
+| 2 | verified existing | Signed in to the existing account. Password sign-in still works afterwards. |
+| 3 | legacy | Refused with the Norwegian message. Identities unchanged. Password sign-in still works. |
+| 4 | dedicated test | Account deletion asks for Google re-confirmation and then removes the account and its data. |
+
+After each case, check with read-only queries that the identities of the test accounts match the
+expected result. Do not copy addresses or identifiers into the repository.
+
+### Stop conditions
+
+Any case that differs from the expected result: keep Google disabled, do not merge, and record the
+failing case in the pull request.
+
+### After the test
+
+- Remove the local redirect URL from the allow list.
+- Disable Google again unless the merge has been approved.
+- Delete test accounts that were created for the test.
+
 ## Decisions still open
 
 - Voluntary linking for existing users (later, separate change, with its own design).
