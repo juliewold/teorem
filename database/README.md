@@ -173,6 +173,31 @@ Privileged service-role/database-owner maintenance retains its standard bypass.
 The new migration is tested locally and is **not applied to live Supabase**;
 the UI change alone does not protect the database until it is applied.
 
+### Removing legacy note_subtopics write policies
+
+`migrations/20261217_note_subtopics_drop_public_policies.sql` drops three
+legacy PERMISSIVE write policies on `note_subtopics` that Supabase Security
+Advisor reports as "RLS Policy Always True": `Allow public insert access to
+note_subtopics`, `Allow public update access to note_subtopics` and `Allow public
+delete access to note_subtopics`. These policies are not defined in this
+repository. Their names come from the production advisor.
+
+The migration aborts before changing anything unless the admin PERMISSIVE and
+RESTRICTIVE guard policies from `20261013_shared_note_admin.sql` are present.
+It does not change SELECT policies, table grants, `notes` policies or the
+`profiles` role protection. Verify the production definitions with
+`SELECT policyname, cmd, roles, qual, with_check FROM pg_policies WHERE tablename = 'note_subtopics';`
+before applying it.
+
+Test: `tests/note-subtopics-public-policies.sql`, run only in an empty disposable
+database. It checks anonymous users and readers before and after the migration,
+role escalation through `profiles`, administrator writes and reads. The test
+creates no Supabase fixtures.
+
+```sh
+psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f tests/note-subtopics-public-policies.sql
+```
+
 ## Persistent note ordering
 
 Manually apply `migrations/20261013_note_order.sql` after the folder-order,
