@@ -3,6 +3,7 @@ import { registrationDestination } from "../../../services/auth/registrationDest
 import { useState, type SyntheticEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
+import { GoogleSignInButton } from "../../../components/auth/GoogleSignInButton/GoogleSignInButton";
 import { supabase } from "../../../lib/supabase";
 import "./LoginPage.css";
 
@@ -76,6 +77,7 @@ export const LoginPage = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
           {isLoading ? "Logger inn..." : "Logg inn"}
         </button>
       </form>
+      <GoogleSignInButton onError={setErrorMessage} />
       <p className="auth-switch">
         Har du ikke en konto? {onRegister ? <button className="auth-link-button" type="button" onClick={onRegister}>Registrer deg</button> : <Link to="/registrer" state={location.state}>Registrer deg</Link>}
       </p>
