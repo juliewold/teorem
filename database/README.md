@@ -184,11 +184,18 @@ repository. Their names come from the production advisor.
 
 The migration compares the complete `note_subtopics` policy set with the state
 verified in production with `pg_policies` on 2026-12-17: policy names, PERMISSIVE
-or RESTRICTIVE type, command and roles. Any extra policy, missing policy or
-mismatch aborts the transaction before anything is dropped. After the drops it
-checks that exactly seven policies remain. It does not change SELECT policies
+or RESTRICTIVE type, command, roles, and the `USING` (`qual`) and `WITH CHECK`
+(`with_check`) expressions. Any extra policy, missing policy or mismatch aborts
+the transaction before anything is dropped. After the drops it checks that
+exactly seven policies remain. It does not change SELECT policies
 (`Allow public read access to note_subtopics` is kept), table grants, `notes`
 policies or the `profiles` role protection.
+
+Rollback: `rollbacks/20261217_note_subtopics_drop_public_policies_rollback.sql`
+recreates the three legacy policies exactly as they were in production. It
+restores the advisor finding but no data, since the migration changes no rows.
+Use it only if the migration itself causes a regression that cannot be fixed
+forward.
 
 Read-only check of table grants before and after applying (anon and
 authenticated, with PUBLIC shown separately):
