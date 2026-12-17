@@ -1,7 +1,15 @@
 import { useEffect, useState, type SyntheticEvent } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
+import {
+  RESEND_COOLDOWN_SECONDS,
+  confirmationRedirectUrl,
+  confirmationSentMessage,
+  resendSentMessage,
+  signUpErrorMessage,
+} from "../../../services/auth/authMessages";
+import { registrationDestination } from "../../../services/auth/registrationDestination";
 import { isUsernameAvailable } from "../../../services/auth/usernameAvailabilityService";
 import {
   maxUsernameLength,
@@ -19,6 +27,7 @@ const hintClass = (ok: boolean) => (ok ? "auth-hint auth-hint-ok" : "auth-hint a
 
 export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: () => void; onSuccess?: () => void; destination?: string }) => {
   const { state } = useLocation();
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -28,8 +37,17 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
   const [usernameResult, setUsernameResult] = useState<{ name: string; status: UsernameStatus } | null>(null);
 
   const [errorMessage, setErrorMessage] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  // Set when sign-up needs e-mail confirmation; replaces the form with a resend panel.
+  const [pendingEmail, setPendingEmail] = useState<string | null>(null);
+  const [resendNotice, setResendNotice] = useState("");
+  const [resendCooldown, setResendCooldown] = useState(0);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = window.setTimeout(() => setResendCooldown((seconds) => seconds - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [resendCooldown]);
 
   // Live availability check, debounced so we do not query on every keystroke.
   useEffect(() => {
@@ -63,7 +81,6 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
     event.preventDefault();
 
     setErrorMessage("");
-    setSuccessMessage("");
 
     if (!privacyAccepted) {
       setErrorMessage("Du må lese og godta personvernerklæringen for å opprette konto.");
@@ -77,10 +94,12 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
 
     setIsLoading(true);
 
+    const address = email.trim();
     const { error, data } = await supabase.auth.signUp({
-      email: email.trim(),
+      email: address,
       password,
       options: {
+        emailRedirectTo: confirmationRedirectUrl(window.location.origin),
         data: {
           username: normalizedUsername,
           full_name: fullName.trim(),
@@ -91,42 +110,57 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
     });
 
     if (error) {
-      const message = error.message.toLowerCase();
-
-      if (message.includes("duplicate") || message.includes("username")) {
-        setErrorMessage("Dette brukernavnet er allerede i bruk. Velg et annet.");
-      } else if (message.includes("already")) {
-        setErrorMessage(
-          "Det finnes allerede en konto med denne e-postadressen.",
-        );
-      } else if (message.includes("database error")) {
-        // Username uniqueness is enforced when the profile row is created, so a
-        // taken username surfaces as this generic Auth error.
-        setErrorMessage(
-          "Kontoen kunne ikke opprettes. Brukernavnet kan allerede være i bruk. Prøv et annet brukernavn.",
-        );
-      } else {
-        setErrorMessage("Kunne ikke opprette kontoen. Prøv igjen.");
-      }
-
+      setErrorMessage(signUpErrorMessage(error.message, error.code));
       setIsLoading(false);
       return;
     }
 
-    if (data.session && onSuccess) { onSuccess(); return; }
+    // Confirmation off: the session is already active, so continue into the app
+    // instead of asking the user to check their inbox.
+    if (data.session) {
+      if (onSuccess) onSuccess();
+      else navigate(registrationDestination(data.user?.user_metadata) ?? "/min-side", { replace: true });
+      return;
+    }
 
-    setSuccessMessage(
-      "Kontoen ble opprettet. Du kan nå logge inn.",
-    );
-
-    setUsername("");
-    setFullName("");
-    setEmail("");
+    // No session: e-mail confirmation is on. Same answer whether or not the
+    // address already had an account, so the form does not reveal registrations.
     setPassword("");
-    setPrivacyAccepted(false);
-    setUsernameResult(null);
+    setPendingEmail(address);
+    setResendCooldown(RESEND_COOLDOWN_SECONDS);
     setIsLoading(false);
   };
+
+  const handleResend = async () => {
+    if (!pendingEmail || resendCooldown > 0) return;
+    setResendNotice("");
+    const { error } = await supabase.auth.resend({
+      type: "signup",
+      email: pendingEmail,
+      options: { emailRedirectTo: confirmationRedirectUrl(window.location.origin) },
+    });
+    const rateLimited = error?.message.toLowerCase().match(/rate limit|too many|seconds/);
+    setResendNotice(rateLimited ? "For mange forsøk. Vent litt og prøv igjen." : resendSentMessage);
+    setResendCooldown(RESEND_COOLDOWN_SECONDS);
+  };
+
+  if (pendingEmail) {
+    return (
+      <AuthLayout label="Bekreft e-posten din" title="Sjekk innboksen">
+        <p className="auth-message auth-message-success" role="status">{confirmationSentMessage}</p>
+        <div className="auth-form">
+          <button type="button" onClick={handleResend} disabled={resendCooldown > 0}>
+            {resendCooldown > 0 ? `Send på nytt om ${resendCooldown} s` : "Send bekreftelsen på nytt"}
+          </button>
+          {resendNotice && <p className="auth-message" role="status">{resendNotice}</p>}
+        </div>
+        <p className="auth-switch">
+          Har du bekreftet allerede?{" "}
+          {onLogin ? <button className="auth-link-button" type="button" onClick={onLogin}>Logg inn</button> : <Link to="/logg-inn" state={state}>Logg inn</Link>}
+        </p>
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout label="Opprett en konto" title="Registrer deg">
@@ -214,12 +248,6 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
         {errorMessage && (
           <p className="auth-message auth-message-error">
             {errorMessage}
-          </p>
-        )}
-
-        {successMessage && (
-          <p className="auth-message auth-message-success">
-            {successMessage}
           </p>
         )}
 
