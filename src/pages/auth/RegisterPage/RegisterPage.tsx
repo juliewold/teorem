@@ -124,7 +124,7 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
     });
 
     if (error) {
-      setErrorMessage(signUpErrorMessage(error.message));
+      setErrorMessage(signUpErrorMessage(error.message, error.code));
       setIsLoading(false);
       return;
     }
