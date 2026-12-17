@@ -7,12 +7,13 @@ import ts from 'typescript';
 const source = await readFile('src/pages/auth/RegisterPage/registerValidation.ts', 'utf8');
 const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }}).outputText;
 const moduleUrl = 'data:text/javascript;base64,' + Buffer.from(code).toString('base64');
-const { usernameRules, usernameIsValid, passwordRules, minUsernameLength, maxUsernameLength, minPasswordLength, maxPasswordLength } = await import(moduleUrl);
+const { usernameRules, usernameIsValid, passwordRules, minUsernameLength, maxUsernameLength, minPasswordLength, maxPasswordLength, maxPasswordBytes } = await import(moduleUrl);
 
 assert.equal(minUsernameLength, 3);
 assert.equal(maxUsernameLength, 30);
 assert.equal(minPasswordLength, 12);
 assert.equal(maxPasswordLength, 64);
+assert.equal(maxPasswordBytes, 72);
 
 assert.equal(usernameIsValid('ab'), false, 'too short');
 assert.equal(usernameIsValid('abc'), true, 'minimum length');
@@ -33,6 +34,8 @@ assert.equal(passwordRules('a'.repeat(64)).length, true, 'sixty-four characters 
 assert.equal(passwordRules('a'.repeat(65)).length, false, 'sixty-five characters is too long');
 assert.equal(passwordRules('correct horse battery staple').all, true, 'passphrase with spaces is allowed');
 assert.equal(passwordRules('Sjøfugl Hav Vind Sol').all, true, 'spaces and non-ASCII letters are allowed');
+assert.equal(passwordRules('æ'.repeat(36)).length, true, '36 two-byte characters is 72 bytes');
+assert.equal(passwordRules('æ'.repeat(37)).length, false, '37 two-byte characters exceeds 72 bytes');
 assert.equal(passwordRules('Passord1234').notCommon, false, 'common password, case-insensitive');
 assert.equal(passwordRules('Ola_nordmann-7', ['ola_nordmann']).notAccountName, false, 'username inside password');
 assert.equal(passwordRules('Ole-Nordmann-7', ['ola_nordmann']).notAccountName, true, 'different name is fine');

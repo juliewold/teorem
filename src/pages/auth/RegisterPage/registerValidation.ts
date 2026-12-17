@@ -12,7 +12,10 @@
 export const minUsernameLength = 3;
 export const maxUsernameLength = 30;
 export const minPasswordLength = 12;
+// Supabase (bcrypt) rejects passwords longer than 72 bytes, so non-ASCII text
+// can reach the byte limit before the character limit.
 export const maxPasswordLength = 64;
+export const maxPasswordBytes = 72;
 
 const usernameCharacters = /^[A-Za-z0-9_-]+$/;
 
@@ -48,7 +51,10 @@ export function passwordRules(value: string, accountNames: string[] = []) {
     .map((name) => name.trim().toLowerCase())
     .filter((name) => name.length >= 4);
   const rules = {
-    length: value.length >= minPasswordLength && value.length <= maxPasswordLength,
+    length:
+      value.length >= minPasswordLength &&
+      value.length <= maxPasswordLength &&
+      new TextEncoder().encode(value).length <= maxPasswordBytes,
     notCommon: !commonPasswords.has(lowered),
     notAccountName: !names.some((name) => lowered.includes(name)),
   };
