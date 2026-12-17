@@ -20,23 +20,25 @@ DECLARE
   missing text[];
   mismatched text[];
 BEGIN
-  WITH expected(policyname, permissive, cmd, roles, legacy) AS (VALUES
-    ('Allow public read access to note_subtopics',       'PERMISSIVE',  'SELECT', '{public}'::text[],                 false),
-    ('Allow public delete access to note_subtopics',     'PERMISSIVE',  'DELETE', '{public}'::text[],                 true),
-    ('Allow public insert access to note_subtopics',     'PERMISSIVE',  'INSERT', '{public}'::text[],                 true),
-    ('Allow public update access to note_subtopics',     'PERMISSIVE',  'UPDATE', '{public}'::text[],                 true),
-    ('note_subtopics_admin_delete',                      'PERMISSIVE',  'DELETE', '{authenticated}'::text[],          false),
-    ('note_subtopics_admin_delete_guard',                'RESTRICTIVE', 'DELETE', '{anon,authenticated}'::text[],     false),
-    ('note_subtopics_admin_insert',                      'PERMISSIVE',  'INSERT', '{authenticated}'::text[],          false),
-    ('note_subtopics_admin_insert_guard',                'RESTRICTIVE', 'INSERT', '{anon,authenticated}'::text[],     false),
-    ('note_subtopics_admin_update',                      'PERMISSIVE',  'UPDATE', '{authenticated}'::text[],          false),
-    ('note_subtopics_admin_update_guard',                'RESTRICTIVE', 'UPDATE', '{anon,authenticated}'::text[],     false)
+  WITH expected(policyname, permissive, cmd, roles, qual, with_check, legacy) AS (VALUES
+    ('Allow public read access to note_subtopics',   'PERMISSIVE',  'SELECT', '{public}'::text[],             'true',                     NULL,                        false),
+    ('Allow public delete access to note_subtopics', 'PERMISSIVE',  'DELETE', '{public}'::text[],             'true',                     NULL,                        true),
+    ('Allow public insert access to note_subtopics', 'PERMISSIVE',  'INSERT', '{public}'::text[],             NULL,                       'true',                      true),
+    ('Allow public update access to note_subtopics', 'PERMISSIVE',  'UPDATE', '{public}'::text[],             'true',                     'true',                      true),
+    ('note_subtopics_admin_delete',                  'PERMISSIVE',  'DELETE', '{authenticated}'::text[],      'can_manage_note_folders()', NULL,                        false),
+    ('note_subtopics_admin_delete_guard',            'RESTRICTIVE', 'DELETE', '{anon,authenticated}'::text[], 'can_manage_note_folders()', NULL,                        false),
+    ('note_subtopics_admin_insert',                  'PERMISSIVE',  'INSERT', '{authenticated}'::text[],      NULL,                       'can_manage_note_folders()', false),
+    ('note_subtopics_admin_insert_guard',            'RESTRICTIVE', 'INSERT', '{anon,authenticated}'::text[], NULL,                       'can_manage_note_folders()', false),
+    ('note_subtopics_admin_update',                  'PERMISSIVE',  'UPDATE', '{authenticated}'::text[],      'can_manage_note_folders()', 'can_manage_note_folders()', false),
+    ('note_subtopics_admin_update_guard',            'RESTRICTIVE', 'UPDATE', '{anon,authenticated}'::text[], 'can_manage_note_folders()', 'can_manage_note_folders()', false)
   ),
   actual AS (
     SELECT p.policyname::text AS policyname,
            p.permissive::text AS permissive,
            p.cmd::text AS cmd,
-           ARRAY(SELECT r::text FROM unnest(p.roles) AS r ORDER BY r::text) AS roles
+           ARRAY(SELECT r::text FROM unnest(p.roles) AS r ORDER BY r::text) AS roles,
+           p.qual AS qual,
+           p.with_check AS with_check
     FROM pg_catalog.pg_policies p
     WHERE p.schemaname = 'public' AND p.tablename = 'note_subtopics'
   )
@@ -45,7 +47,8 @@ BEGIN
     array_agg(e.policyname ORDER BY e.policyname) FILTER (WHERE a.policyname IS NULL AND NOT e.legacy),
     array_agg(e.policyname ORDER BY e.policyname) FILTER (
       WHERE a.policyname IS NOT NULL
-        AND (a.permissive <> e.permissive OR a.cmd <> e.cmd OR a.roles <> e.roles))
+        AND (a.permissive <> e.permissive OR a.cmd <> e.cmd OR a.roles <> e.roles
+             OR a.qual IS DISTINCT FROM e.qual OR a.with_check IS DISTINCT FROM e.with_check))
   INTO unexpected, missing, mismatched
   FROM actual a
   FULL JOIN expected e ON e.policyname = a.policyname;
