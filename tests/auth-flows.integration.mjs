@@ -5,7 +5,7 @@
 // are synthetic (example.invalid).
 //
 // The stack must match the password settings proposed for production:
-//   minimum_password_length = 10, password_requirements = "letters_digits".
+//   minimum_password_length = 12, password_requirements = "" (no composition rules).
 // Otherwise the password checks at the end fail on purpose.
 //
 // EXPECTED_SITE_URL sets the expected confirmation redirect. It defaults to the
@@ -147,12 +147,14 @@ const legacySignIn = await anon().auth.signInWithPassword({ email: legacyEmail, 
 assert.equal(legacySignIn.error, null, 'legacy account keeps sign-in');
 ok('existing account confirmed earlier keeps sign-in');
 
-// 12. Server password policy: too short, letters without a digit, and digits without a letter are rejected with weak_password.
-for (const [label, pw] of [['short', 'abc123Xy'], ['nodigit', 'abcdefghijk'], ['noletter', '1234567890']]) {
-  const weak = await anon().auth.signUp({ email: `auth-flow-${stamp}-${label}@example.invalid`, password: pw });
-  assert.equal(weak.error?.code, 'weak_password', `server rejects a password with ${label}`);
-}
-ok('server rejects too short, digit-less and letter-less passwords with weak_password');
+// 12. Server password policy (12-64 characters, no composition rules, 72-byte limit).
+const tooShort = await anon().auth.signUp({ email: `auth-flow-${stamp}-short@example.invalid`, password: 'Abcdefghijk' });
+assert.equal(tooShort.error?.code, 'weak_password', 'server rejects eleven characters with weak_password');
+const lettersOnly = await anon().auth.signUp({ email: `auth-flow-${stamp}-letters@example.invalid`, password: 'abcdefghijkl' });
+assert.equal(lettersOnly.error, null, 'twelve letters without digits or symbols is accepted');
+const tooManyBytes = await anon().auth.signUp({ email: `auth-flow-${stamp}-bytes@example.invalid`, password: 'a'.repeat(73) });
+assert.ok(tooManyBytes.error, 'server rejects more than 72 bytes');
+ok('server enforces 12 characters, accepts letters-only passwords and rejects more than 72 bytes');
 
 for (const name of results) console.log('PASS:', name);
 console.log(`PASS: ${results.length} auth flow checks`);
