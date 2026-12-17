@@ -21,7 +21,7 @@ MIGRATIONS=(
   20261013_note_folder_order 20261013_note_folder_admin 20261013_note_order
   20261012_complete_subject_structure 20261020_concept_review_actions
   20261110_note_subfolders 20261117_exam_task_notes 20261217_revoke_anon_function_execute
-  20261217_drop_legacy_storage_policies 20261217_revoke_table_grants
+  20261217_drop_legacy_storage_policies 20261217_revoke_table_grants 20261217_revoke_anon_personal_reads
 )
 if [ -n "$STOP_BEFORE" ]; then
   printf '%s\n' "${MIGRATIONS[@]}" | grep -qx "$STOP_BEFORE" || { echo "unknown migration: $STOP_BEFORE"; exit 1; }

@@ -12,6 +12,7 @@ CHANGES=(
   "20261217_revoke_anon_function_execute function-execute-grants.sql"
   "20261217_drop_legacy_storage_policies storage-legacy-policies.sql"
   "20261217_revoke_table_grants table-grants.sql"
+  "20261217_revoke_anon_personal_reads personal-table-reads.sql"
 )
 for entry in "${CHANGES[@]}"; do
   name="${entry%% *}"
