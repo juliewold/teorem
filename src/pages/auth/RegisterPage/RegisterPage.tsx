@@ -9,7 +9,6 @@ import {
   resendSentMessage,
   signUpErrorMessage,
 } from "../../../services/auth/authMessages";
-import { passwordIsBreached } from "../../../services/auth/breachedPasswordCheck";
 import { registrationDestination } from "../../../services/auth/registrationDestination";
 import { isUsernameAvailable } from "../../../services/auth/usernameAvailabilityService";
 import {
@@ -102,13 +101,6 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
     }
 
     setIsLoading(true);
-
-    // Fails open: an unreachable breach check does not block sign-up.
-    if ((await passwordIsBreached(password)) === true) {
-      setErrorMessage("Dette passordet finnes i kjente datalekkasjer. Velg et annet passord.");
-      setIsLoading(false);
-      return;
-    }
 
     const address = email.trim();
     const { error, data } = await supabase.auth.signUp({
