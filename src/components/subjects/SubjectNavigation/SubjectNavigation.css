@@ -3,6 +3,16 @@
   border-bottom: 1px solid var(--app-border);
 }
 
+/* The overview's back link sits on the page background, without the tab bar strip. */
+.subject-navigation.is-overview {
+  background: transparent;
+  border-bottom: 0;
+}
+
+.subject-navigation.is-overview > nav {
+  padding-top: 18px;
+}
+
 .subject-navigation > nav {
   display: flex;
   flex-wrap: wrap;
