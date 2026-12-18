@@ -7,15 +7,17 @@ import { ExamBankProgressProvider } from "../../../data/tdt4120-forelesninger/ek
 import { ForelesningerApp as TDT4160ForelesningerApp } from "../../../data/tdt4160-forelesninger/forside-oppstart";
 import { COURSE_LECTURES as TDT4160_LECTURES } from "../../../data/tdt4160-forelesninger/lectureIndex";
 import { LECTURE_BASE as TDT4160_BASE } from "../../../data/tdt4160-forelesninger/routes";
+import { subjectConfig } from "../../../services/subjects/subjectConfig";
 
-// Each subject with a lecture module has its own base path (see routes.ts in each module).
+// Each lecture app has its own base path (see routes.ts in each module), chosen by the subject config.
 // The TDT4120 material keeps its own page setup (exam bank provider, stylesheet). TDT4160 has its own module.
 const LECTURE_BASE = "/fag/tdt4120/forelesninger";
 
 export const ForelesningerPage = () => {
   const { subjectId } = useParams();
   const { pathname } = useLocation();
-  const isTdt4160 = subjectId === "tdt4160";
+  const lectureApp = subjectConfig(subjectId).lectureApp;
+  const isTdt4160 = lectureApp === "tdt4160";
 
   const base = isTdt4160 ? TDT4160_BASE : LECTURE_BASE;
   const path = pathname.startsWith(base) ? pathname.slice(base.length) : "";
@@ -34,7 +36,7 @@ export const ForelesningerPage = () => {
       </div>
     );
   }
-  if (subjectId !== "tdt4120") return <Navigate to={`/fag/${subjectId}`} replace />;
+  if (lectureApp !== "tdt4120") return <Navigate to={`/fag/${subjectId}`} replace />;
 
   return (
     <div className="page-container">

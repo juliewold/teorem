@@ -1,4 +1,5 @@
 import { conceptSubjectSource } from "../../../services/subjects/conceptSubjectSource";
+import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import { subjectParent } from "../../../services/subjects/subjectParent";
 import { useRegisteredSubjectBack } from "./subjectBackRegistry";
 import { ArrowLeft } from "lucide-react";
@@ -59,7 +60,7 @@ export const SubjectNavigation = () => {
     : conceptSource ? { to: conceptSource.to, label: conceptSource.to.includes("/notater/") ? "Notat" : "Fagressurs" }
     : subjectParent(subjectId, match?.params["*"] ?? "", backSearch);
 
-  const returningToAlgorithmBank = subjectId === "tdt4120" && back.label === "Algoritmebanken";
+  const returningToAlgorithmBank = Boolean(subjectConfig(subjectId).algorithmBankSegment) && back.label === "Algoritmebanken";
 
   const changeSection = async (event: MouseEvent<HTMLAnchorElement>, to: string) => {
     if (!user || current !== "notater" || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

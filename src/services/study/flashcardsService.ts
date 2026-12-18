@@ -1,4 +1,5 @@
-import { inactiveTdt4120Filter, isActiveFlashcard } from "../../data/flashcards/tdt4120StudyPlan";
+import { isActiveFlashcard } from "../../data/flashcards/tdt4120StudyPlan";
+import { subjectConfig } from "../subjects/subjectConfig";
 import { supabase } from "../../lib/supabase";
 
 export type DatabaseFlashcard = {
@@ -121,7 +122,8 @@ export async function getFlashcardsBySubject(
     .from("flashcards")
     .select(flashcardSelect)
     .eq("subject_id", subjectId);
-  if (subjectId === "tdt4120" && !includeInactive) query.not("id", "in", inactiveTdt4120Filter);
+  const inactiveFilter = subjectConfig(subjectId).inactiveFlashcardFilter;
+  if (inactiveFilter && !includeInactive) query.not("id", "in", inactiveFilter);
   const { data, error } = await query.order("created_at", { ascending: true });
 
   if (error) {

@@ -27,6 +27,7 @@ import {
 } from "../../../services/study/flashcardPracticeOrder";
 import { compareCurriculumOrder, withTopics } from "../../../services/study/flashcardTopics";
 import { getTopicsBySubject, type DatabaseTopic } from "../../../services/subjects/subjectStructureService";
+import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import {
   getFlashcardsBySubject,
   type DatabaseFlashcard,
@@ -177,7 +178,7 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
     [flashcards],
   );
 
-  const isDrillSubject = subjectId === "tdt4120";
+  const isDrillSubject = subjectConfig(subjectId).drillFlashcards === true;
 
   const startPractice = (
     title: string,
