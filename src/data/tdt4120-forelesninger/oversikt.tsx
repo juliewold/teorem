@@ -1,10 +1,9 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { LectureTopicLink } from "../../components/progress/LectureTopicProgress/LectureTopicProgress";
 import { getLectures } from "./registry";
 import { LAERINGSMAL_PER_FORELESNING } from "./laeringsmal";
 import { FL_BASE } from "./routes";
-import { progressKey, temaNummer } from "./temaNavigasjon";
+import { temaNummer } from "./temaNavigasjon";
 
 // ---------- Oversiktssider: første side i hver forelesning (etter mønster fra Oversikt.pdf) ----------
 // Hver forelesning har: hva den handler om, spørsmålet den svarer på, og en tabell med begrepene.
@@ -106,23 +105,15 @@ export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", 
 
 // Standard for oversiktssiden (fra forelesning 4): læringsmålene fra pensumheftet, med original ordlyd, nummer og
 // prioritet (!), og en lenke til temaet der målet undervises. Temaoversikten er ikke gjentatt.
-function GoalOverview({ o, L, base, lecKey, getProgress, error }) {
+// Temanavigasjonen ligger i sidepanelet, så temaene vises ikke her på nytt.
+function GoalOverview({ o, L, base, lecKey, error }) {
   const labelOf = id => { const t = L.themes.find(x => x.id === id); return !t ? String(id) : t.numbered === false ? t.title : temaNummer(t) + ". " + t.title; };
   const goals = LAERINGSMAL_PER_FORELESNING[lecKey] || [];
   return (
     <div>
       {o.intro && <p className="lead" style={{ marginTop: 6 }}>{o.intro}</p>}
       {o.showQ && o.q && <div className="rule"><b>Spørsmålet vi svarer på:</b> {o.q}</div>}
-      <h3>Temaene i forelesningen</h3>
       {error && <p className="lecture-progress-error" role="alert">{error}</p>}
-      <div className="lecture-topic-cards">
-        {L.themes.map(topic => (
-          <LectureTopicLink key={topic.id} href={base + "/" + topic.id} className="lecture-topic-card"
-            progress={getProgress(progressKey(topic))}>
-            {topic.numbered === false ? topic.title : temaNummer(topic) + ". " + topic.title}
-          </LectureTopicLink>
-        ))}
-      </div>
       <h3>Læringsmål (pensumheftet 2026)</h3>
       <table className="tab goals">
         <colgroup><col style={{ width: "4.5rem" }} /><col /><col style={{ width: "11rem" }} /></colgroup>
@@ -139,17 +130,16 @@ function GoalOverview({ o, L, base, lecKey, getProgress, error }) {
       </table>
       <p className="small muted" style={{ marginTop: 8 }}>Læringsmål Z1–Z10 i pensumheftet gjelder alle forelesninger. De står i <a href={FL_BASE + "/pensum"}>pensumoppsummeringen</a>.</p>
       {o.note && <p className="small muted" style={{ marginTop: 8 }}>{o.note}</p>}
-      <a href={base + "/1"} className="navbtn next" style={{ marginTop: 10 }}>Start med tema 1 ▶</a>
     </div>
   );
 }
 
 // Oversikten er temaene: hver rad er et tema, og begrepene i temaet står under. Hele raden kan klikkes.
-export function OverviewPage({ lecKey, base, getProgress, error }) {
+export function OverviewPage({ lecKey, base, error }) {
   const o = LEC_OVERVIEW[lecKey];
   const L = getLectures()[lecKey];
   if (!o) return null;
-  if (LAERINGSMAL_PER_FORELESNING[lecKey]) return <GoalOverview o={o} L={L} base={base} lecKey={lecKey} getProgress={getProgress} error={error} />;
+  if (LAERINGSMAL_PER_FORELESNING[lecKey]) return <GoalOverview o={o} L={L} base={base} lecKey={lecKey} error={error} />;
   const Oversikt = L.oversikt;
   const forklar = {};
   o.rows.forEach(r => { forklar[r[0]] = r[1]; });
@@ -183,7 +173,6 @@ export function OverviewPage({ lecKey, base, getProgress, error }) {
           </tbody>
         </table>
       </div>
-      <a href={base + "/1"} className="navbtn next" style={{ marginTop: 10 }}>Start med tema 1 ▶</a>
     </div>
   );
 }
