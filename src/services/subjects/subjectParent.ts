@@ -1,3 +1,4 @@
+import { subjectConfig } from "./subjectConfig";
 import { subjectOrigin, withSubjectOrigin } from "./subjectOrigin";
 
 export type SubjectParent = { to: string; label: string };
@@ -23,7 +24,7 @@ export function subjectParent(subjectId: string, rest: string, search: string): 
       if (item) return parent("/tema", "Pensumgjennomgang");
       break;
     case "forelesninger":
-      if (subjectId === "tdt4120" && item === "alg" && detail) {
+      if (item !== undefined && item === subjectConfig(subjectId).algorithmBankSegment && detail) {
         return { to: base + "/forelesninger/alg" + search, label: "Algoritmebanken" };
       }
       if (/^f\d+[ab]?$/.test(item ?? "") && detail && detail !== "0") {

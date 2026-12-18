@@ -2,18 +2,14 @@ import { supabase } from "../../lib/supabase";
 import { getCurriculumConfig } from "../../data/curriculum";
 import { practiceQuestions } from "../../data/practiceQuestions";
 
-// Subjects whose lecture content is bundled in the app, not stored in the database.
-const STATIC_LECTURE_SUBJECT_IDS: readonly string[] = ["tdt4120"];
+import { subjectConfig } from "./subjectConfig";
 
-export const hasStaticLectures = (subjectId: string) =>
-  STATIC_LECTURE_SUBJECT_IDS.includes(subjectId);
+// Lecture content bundled in the app, not stored in the database (see subjectConfig).
+export const hasStaticLectures = (subjectId: string) => subjectConfig(subjectId).staticLectures === true;
 
 // Subjects with a lecture module (its own page under /forelesninger). Unlike hasStaticLectures, this does not
 // redirect old tema pages, so the database topics of a subject stay reachable while its module is built.
-const LECTURE_MODULE_SUBJECT_IDS: readonly string[] = ["tdt4120", "tdt4160"];
-
-export const hasLectureModule = (subjectId: string) =>
-  LECTURE_MODULE_SUBJECT_IDS.includes(subjectId);
+export const hasLectureModule = (subjectId: string) => subjectConfig(subjectId).lectureModule === true;
 
 export const hasCurriculumContent = (subjectId: string) =>
   getCurriculumConfig(subjectId) !== undefined;

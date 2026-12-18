@@ -1,4 +1,4 @@
-import { inactiveTdt4120Filter } from "../../data/flashcards/tdt4120StudyPlan";
+import { subjectConfig } from "../subjects/subjectConfig";
 import { supabase } from "../../lib/supabase";
 import { getVideosBySubject, type DatabaseVideo } from "../media/videosService";
 
@@ -44,7 +44,8 @@ async function countWeeklyFlashcards(subjectId: string, weekStart: string): Prom
   const query = supabase.from("flashcards")
     .select("id", { count: "exact", head: true })
     .eq("subject_id", subjectId).gte("created_at", weekStart);
-  if (subjectId === "tdt4120") query.not("id", "in", inactiveTdt4120Filter);
+  const inactiveFilter = subjectConfig(subjectId).inactiveFlashcardFilter;
+  if (inactiveFilter) query.not("id", "in", inactiveFilter);
   const { count, error } = await query;
   if (error) throw error;
   return count ?? 0;

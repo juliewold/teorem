@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { DEFAULT_LECTURE_SUBJECT_ID } from "../subjects/subjectConfig";
 
 export type Progress = {
   completed: boolean;
@@ -179,7 +180,7 @@ export async function saveStudyPlanItem(
 }
 const lectureTopicType = "lecture_topic";
 
-export async function getLectureTopicProgress(userId: string, lectureId: string, subjectId = "tdt4120") {
+export async function getLectureTopicProgress(userId: string, lectureId: string, subjectId = DEFAULT_LECTURE_SUBJECT_ID) {
   const { data, error } = await supabase
     .from("progress")
     .select("item_id, completed, rating")

@@ -4,6 +4,7 @@ import { test } from "node:test";
 import vm from "node:vm";
 import { createClient } from "@supabase/supabase-js";
 import ts from "typescript";
+import { DEFAULT_LECTURE_SUBJECT_ID } from "../src/services/subjects/subjectConfig.ts";
 
 const source = await readFile(new URL("../src/services/progress/progressService.ts", import.meta.url), "utf8");
 const { outputText } = ts.transpileModule(source, {
@@ -13,9 +14,16 @@ const { outputText } = ts.transpileModule(source, {
 async function setup(fetch) {
   const client = createClient("https://supabase.example.test", "test-key", { global: { fetch } });
   const service = new vm.SourceTextModule(outputText);
-  await service.link(() => new vm.SyntheticModule(["supabase"], function () {
-    this.setExport("supabase", client);
-  }));
+  await service.link((specifier) => {
+    if (specifier.endsWith("subjectConfig")) {
+      return new vm.SyntheticModule(["DEFAULT_LECTURE_SUBJECT_ID"], function () {
+        this.setExport("DEFAULT_LECTURE_SUBJECT_ID", DEFAULT_LECTURE_SUBJECT_ID);
+      });
+    }
+    return new vm.SyntheticModule(["supabase"], function () {
+      this.setExport("supabase", client);
+    });
+  });
   await service.evaluate();
   return service.namespace;
 }
