@@ -6,6 +6,7 @@ import { useFlashcardRating } from "../../../hooks/useFlashcardRating";
 import { usePrivateStorageUrl } from "../../../hooks/usePrivateStorageUrl";
 import type { FlashcardLevel, FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
+import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
 import { LearningAidControls, type FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
@@ -223,7 +224,8 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
 };
 
 function isRuntimeCard(card: DatabaseFlashcard) {
-  return card.subjectId === "tdt4120" && card.multipleChoice && card.slug.startsWith("runtime-");
+  const aids = subjectConfig(card.subjectId).learningAids;
+  return aids !== undefined && card.multipleChoice && card.slug.startsWith(aids.slugPrefix);
 }
 
 const Tdt4120LearningCard = lazy(() => import("../Tdt4120LearningAids/Tdt4120LearningCard"));

@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import type { DatabaseTopic } from "../../../services/subjects/subjectStructureService";
 import type { FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import { countFlashcardLevels } from "../../../services/study/flashcardProgressStats";
+import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import { FlashcardProgressBar } from "../FlashcardProgressBar/FlashcardProgressBar";
 
@@ -32,12 +33,12 @@ export const FlashcardTopicSections = ({ subjectId, topics, isLoading, errorMess
     topicId: topic.id as string | undefined,
     allCards: flashcards.filter(({ topicId }) => topicId === topic.id),
   }));
-  // TDT4120 hides temaer without cards (the support lectures), and never hides a card without a tema.
-  const isTdt4120 = subjectId === "tdt4120";
+  // Some courses hide temaer without cards (the support lectures), and never hide a card without a tema.
+  const hidesEmptyTopics = subjectConfig(subjectId).hideEmptyTopics === true;
   const withoutTopic = flashcards.filter(({ topicId }) => !topics.some(({ id }) => id === topicId));
   const rows = [
-    ...topicRows.filter(({ allCards }) => !isTdt4120 || allCards.length > 0),
-    ...(isTdt4120 && topics.length > 0 && withoutTopic.length > 0
+    ...topicRows.filter(({ allCards }) => !hidesEmptyTopics || allCards.length > 0),
+    ...(hidesEmptyTopics && topics.length > 0 && withoutTopic.length > 0
       ? [{ key: "without-topic", title: "Uten tema", topicId: undefined, allCards: withoutTopic }]
       : []),
   ];

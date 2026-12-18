@@ -14,7 +14,8 @@ import { ORDINARY_LECTURES } from "../../../data/tdt4120-forelesninger/lectureIn
 import { COURSE_LECTURES as TDT4160_LECTURES } from "../../../data/tdt4160-forelesninger/lectureIndex";
 import { practiceQuestions } from "../../../data/practiceQuestions";
 import { getSubjectFeatureCounts } from "../../../services/subjects/subjectContentCountService";
-import { hasStaticLectures } from "../../../services/subjects/subjectContent";
+import { hasLectureModule, hasStaticLectures } from "../../../services/subjects/subjectContent";
+import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import { getSubjectFeatures } from "../../../data/subjectFeatures";
 import { useFeaturePublications } from "../../../hooks/useFeaturePublications";
 import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
@@ -64,10 +65,10 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const lectures = hasStaticLectures(subjectId);
   const units = getCurriculumConfig(subjectId)?.units;
   // Module subjects count their ready lectures. Old database topics stay reachable from the lecture page.
-  const lectureModule = Boolean(lectures) || subjectId === "tdt4160";
+  const lectureModule = hasLectureModule(subjectId);
   const curriculumCount = lectures
     ? ORDINARY_LECTURES.length
-    : subjectId === "tdt4160"
+    : subjectConfig(subjectId).lectureApp === "tdt4160"
       ? TDT4160_LECTURES.filter(item => item.ready && !item.hidden).length
       : (count("topics") || units?.length || count("topics"));
   const practice = practiceQuestions.filter(item => item.subjectId === subjectId).length;
