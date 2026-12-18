@@ -24,20 +24,26 @@ export const SubjectNavigation = () => {
   const { pathname, search, hash, state } = useLocation();
   const navigate = useNavigate();
   const registeredBack = useRegisteredSubjectBack();
-  const previous = useRef<{ subjectId?: string; search: string }>(undefined);
+  const [previous, setPrevious] = useState<{ subjectId?: string; search: string }>();
   const pendingNavigation = useRef(false);
   const [saveErrorRoute, setSaveErrorRoute] = useState("");
   const conceptSource = pathname.startsWith("/concepts/") ? conceptSubjectSource(search) : undefined;
   const isConcept = Boolean(conceptSource);
   const subjectId = match?.params.subjectId ?? conceptSource?.subjectId;
   const explicitOrigin = new URLSearchParams(search).has("fra");
-  const inheritedSearch = subjectId && previous.current?.subjectId === subjectId
-    ? previous.current.search
+  const inheritedSearch = subjectId && previous?.subjectId === subjectId
+    ? previous.search
     : "";
   const originSearch = conceptSource?.search ?? (explicitOrigin ? search : inheritedSearch);
 
   useLayoutEffect(() => {
-    previous.current = { subjectId, search: originSearch };
+    // Remembers the origin for the next render, so a subject keeps its ?fra= origin when
+    // navigating within it. The state only changes when the origin changes, so this does
+    // not cascade. Deriving it from the URL instead would change navigation behaviour.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setPrevious(current => current !== undefined && current.subjectId === subjectId && current.search === originSearch
+      ? current
+      : { subjectId, search: originSearch });
     if (!isConcept && subjectId && !explicitOrigin && originSearch) {
       navigate(withSubjectOrigin(pathname + search + hash, originSearch), { replace: true, state });
     }
