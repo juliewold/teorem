@@ -33,13 +33,12 @@ export const MySubjectsPage = () => {
   const recent = readRecentLearning(user?.id);
   const recentSubject = subjects.find(subject => subject.id === recent?.subjectId);
   const canResume = recent && recentSubject && (isAdmin || publications?.get(recent.subjectId) === true);
-  const addLink = <Link className="logged-out-primary-button" to="/min-side/fag"><Plus size={18} /> Legg til fag</Link>;
+  const addLink = <Link className="my-subjects-add" to="/min-side/fag"><Plus size={16} aria-hidden="true" /> Legg til fag</Link>;
   const empty = !semesterSubjects.length && !semesterSubjectsError;
 
   return <main className="site-container my-subjects personal-home site-heading-page">
     <header className="site-page-heading">
-      <h1>Velkommen tilbake!</h1>
-      <p>Fortsett der du slapp, eller utforsk fagene dine.</p>
+      <h1>Min side</h1>
     </header>
     {canResume && <section className="recent-learning" aria-label="Fortsett der du slapp">
       <div><h2>Fortsett der du slapp</h2><p>{recentSubject.code} · {recentSubject.name}</p><strong>{recent.title}</strong></div>
