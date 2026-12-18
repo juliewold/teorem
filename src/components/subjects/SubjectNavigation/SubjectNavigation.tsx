@@ -17,6 +17,7 @@ const sections = [
   { label: "Studieplan", path: "fremdrift" },
 ];
 const progressRoutes = ["fremdrift", "studieplan", "bok"];
+const lectureSegmentPattern = /^forelesninger\/(f\d+[ab]?|e\d+)(\/|$)/;
 
 export const SubjectNavigation = () => {
   const { user, isLoading } = useContext(AuthContext);
@@ -75,6 +76,10 @@ export const SubjectNavigation = () => {
       </div>
     );
   }
+
+  // A single lecture has its own side panel with a back link, so the subject row is hidden there.
+  // The lecture overview, pensum and other lecture-app pages keep it.
+  if (!isConcept && lectureSegmentPattern.test(match?.params["*"] ?? "")) return null;
 
   const returningToAlgorithmBank = Boolean(subjectConfig(subjectId).algorithmBankSegment) && back.label === "Algoritmebanken";
 

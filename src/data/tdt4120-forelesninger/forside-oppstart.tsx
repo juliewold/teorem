@@ -2,9 +2,13 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { AuthContext } from "../../context/AuthContext/AuthContext";
-import { LectureTopicProgress, LectureTopicLink } from "../../components/progress/LectureTopicProgress/LectureTopicProgress";
+import { LectureTopicProgress } from "../../components/progress/LectureTopicProgress/LectureTopicProgress";
 import { useLectureTopicProgress } from "../../components/progress/LectureTopicProgress/useLectureTopicProgress";
 import { useLocation } from "react-router-dom";
+import { LectureSidebar } from "../../components/lecture/LectureSidebar/LectureSidebar";
+import { LectureLayout } from "../../components/lecture/LectureLayout/LectureLayout";
+import { useLectureSidebarOpen } from "../../components/lecture/LectureLayout/useLectureSidebarOpen";
+import { LectureTopicFooter } from "../../components/lecture/LectureTopicFooter/LectureTopicFooter";
 import { FL_BASE } from "./routes";
 import { progressKey, temaIndex, temaNummer } from "./temaNavigasjon";
 import { getLectures } from "./registry";
@@ -160,22 +164,6 @@ export function Home() {
 
 const supportLectures = COURSE_LECTURES.filter(lecture => "supporting" in lecture && lecture.ready);
 
-function LectureStep({ href, direction }: { href?: string; direction: "previous" | "next" }) {
-  const previous = direction === "previous";
-  const label = previous ? "Forrige" : "Neste";
-  const className = "navbtn lecture-step lecture-step-" + direction;
-  const contents = (
-    <>
-      {previous && <span aria-hidden="true">←</span>}
-      <span>{label}<span className="lecture-step-word"> forelesning</span></span>
-      {!previous && <span aria-hidden="true">→</span>}
-    </>
-  );
-  return href
-    ? <a className={className} href={href} aria-label={label + " forelesning"}>{contents}</a>
-    : <button type="button" className={className} disabled aria-label={label + " forelesning"}>{contents}</button>;
-}
-
 export function LectureView({ lecKey, theme }) {
   const { user } = React.useContext(AuthContext);
   return <LectureWithProgress key={user?.id} userId={user?.id} lecKey={lecKey} theme={theme} />;
@@ -187,78 +175,60 @@ function LectureWithProgress({ userId, lecKey, theme }) {
   const T = L.themes;
   const { search } = useLocation();
   const readyLectures = SUPPORT_NOS.includes(lecKey) ? supportLectures : ORDINARY_LECTURES;
-  const lectureIndex = readyLectures.findIndex(lecture => lecture.no === lecKey);
-  const previousLecture = readyLectures[lectureIndex - 1];
-  const nextLecture = readyLectures[lectureIndex + 1];
-  const themeLinks = React.useRef<HTMLDivElement>(null);
   const base = FL_BASE + "/f" + lecKey;
   // Adressen bruker tema-ID, ikke posisjon i listen. Ukjent ID (og 0) viser oversiktssiden.
   const idx = temaIndex(T, theme);
   const cur = idx >= 0 ? T[idx] : null;
   const Comp = cur ? cur.C : null;
+  const [sidebarOpen, toggleSidebar] = useLectureSidebarOpen();
   React.useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-
-    const links = themeLinks.current;
-    const active = links?.querySelector<HTMLAnchorElement>('[aria-current="page"]');
-    if (!links || !active) return;
-    const revealActive = () => {
-      const left = active.offsetLeft;
-      const right = left + active.offsetWidth;
-      if (left < links.scrollLeft || right > links.scrollLeft + links.clientWidth) {
-        links.scrollLeft = left - 4;
-      }
-    };
-    revealActive();
-    const observer = new ResizeObserver(revealActive);
-    observer.observe(links);
-    return () => observer.disconnect();
   }, [idx, lecKey]);
   React.useEffect(() => { mathifyRoot(document.querySelector(".lec-body")); }, [idx, lecKey]);
   const prevHref = idx > 0 ? base + "/" + T[idx - 1].id : idx === 0 ? base : null;
   const nextHref = idx + 1 < T.length ? base + "/" + T[idx + 1].id : null;
+
+  const lectures = readyLectures.map(lecture => ({
+    key: lecture.no,
+    heading: `Forelesning ${lecture.no}`,
+    title: lecture.title,
+    href: lecture.route + search,
+  }));
+  const themes = T.map(t => ({
+    id: t.id,
+    title: t.title,
+    href: base + "/" + t.id,
+    progress: topicProgress.get(progressKey(t)),
+  }));
+
+  const sidebar = (
+    <LectureSidebar subjectCode="TDT4120" lectures={lectures} currentLectureKey={lecKey} overviewHref={base}
+      themes={themes} activeThemeId={cur ? cur.id : null} />
+  );
+
   return (
-    <div>
-      <div className="themebar">
-        <nav className="lecture-nav" aria-label="Bla mellom forelesninger">
-          <LectureStep href={previousLecture && previousLecture.route + search} direction="previous" />
-          <h2>Forelesning {L.no}: {L.title}</h2>
-          <LectureStep href={nextLecture && nextLecture.route + search} direction="next" />
-        </nav>
-        <div ref={themeLinks} className="chips" role="navigation" aria-label={"Temaer i forelesning " + L.no}>
-          <a href={base} className={"chip" + (idx === -1 ? " on" : "")}
-            style={{ textDecoration: "none", border: "1px solid var(--line)", color: idx === -1 ? "var(--on-accent)" : "var(--fg)", background: idx === -1 ? "var(--accent)" : "var(--surface)" }}
-            aria-current={idx === -1 ? "page" : undefined}>
-            Oversikt
-          </a>
-          {T.map((t, k) => (
-            <LectureTopicLink key={t.id} href={base + "/" + t.id} className="chip"
-              active={k === idx} progress={topicProgress.get(progressKey(t))}>
-              {t.numbered === false ? t.title : temaNummer(t) + ". " + t.title}
-            </LectureTopicLink>
-          ))}
-        </div>
-      </div>
-      {cur && <h2 style={{ marginTop: 18 }}>{cur.numbered === false ? cur.title : `Tema ${temaNummer(cur)}: ${cur.title}`}</h2>}
-      <nav className="nav-bottom nav-top" aria-label="Bla mellom temaer">
-        {prevHref
-          ? <a href={prevHref} className="navbtn">◀ Forrige {idx === 0 ? "(oversikt)" : "tema"}</a>
-          : <span />}
-        {nextHref
-          ? <a href={nextHref} className="navbtn next">Neste {idx === -1 ? "tema" : "tema"} ▶</a>
-          : <span />}
-      </nav>
+    <LectureLayout heading={`Forelesning ${L.no}: ${L.title}`} backHref={FL_BASE} backLabel="Alle forelesninger" sidebar={sidebar}
+      sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
+      {cur && <h2 className="lec-title">{cur.numbered === false ? cur.title : `Tema ${temaNummer(cur)}: ${cur.title}`}</h2>}
       {cur ? (
         <div key={lecKey + "-" + idx} className="lec-body">
-          <LectureTopicProgress progress={topicProgress.get(progressKey(cur))} ready={topicProgress.ready}
-            savingCompleted={topicProgress.isSaving(progressKey(cur), "completed")}
-            savingRating={topicProgress.isSaving(progressKey(cur), "rating")} error={topicProgress.error}
-            onChange={change => void topicProgress.change(progressKey(cur), change)} />
           {cur.title !== "Eksamensrepetisjon" && <LaeringsmalForTema lecKey={lecKey} temaId={cur.id} />}
           <Comp />
+          <LectureTopicFooter
+            progress={<LectureTopicProgress progress={topicProgress.get(progressKey(cur))} ready={topicProgress.ready}
+              savingCompleted={topicProgress.isSaving(progressKey(cur), "completed")}
+              savingRating={topicProgress.isSaving(progressKey(cur), "rating")} error={topicProgress.error}
+              onChange={change => void topicProgress.change(progressKey(cur), change)} />}
+            previous={prevHref ? { href: prevHref, label: idx === 0 ? "Forrige (oversikt)" : "Forrige tema" } : undefined}
+            next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
         </div>
-      ) : <OverviewPage lecKey={lecKey} base={base} getProgress={topicProgress.get} error={topicProgress.error} />}
-    </div>
+      ) : (
+        <div key={lecKey + "-overview"}>
+          <OverviewPage lecKey={lecKey} base={base} error={topicProgress.error} />
+          <LectureTopicFooter next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
+        </div>
+      )}
+    </LectureLayout>
   );
 }
 
