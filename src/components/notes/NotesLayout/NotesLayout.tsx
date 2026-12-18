@@ -1,4 +1,4 @@
-import { useSubjectBackOverride } from "../../subjects/SubjectNavigation/SubjectBackContext";
+import { useSubjectBackOverride } from "../../subjects/SubjectNavigation/subjectBackRegistry";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { folderToneClass } from "../../../services/notes/noteFolderOrder";
 import "../FolderCard/folderColors.css";

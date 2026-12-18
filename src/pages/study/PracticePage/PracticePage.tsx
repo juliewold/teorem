@@ -1,4 +1,4 @@
-import { useSubjectBackOverride } from "../../../components/subjects/SubjectNavigation/SubjectBackContext";
+import { useSubjectBackOverride } from "../../../components/subjects/SubjectNavigation/subjectBackRegistry";
 import "./PracticePage.css";
 import "./styles/PracticeSetup.css";
 import "./styles/PracticeSession.css";

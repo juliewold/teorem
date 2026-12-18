@@ -1,6 +1,6 @@
 import { conceptSubjectSource } from "../../../services/subjects/conceptSubjectSource";
 import { subjectParent } from "../../../services/subjects/subjectParent";
-import { useRegisteredSubjectBack } from "./SubjectBackContext";
+import { useRegisteredSubjectBack } from "./subjectBackRegistry";
 import { ArrowLeft } from "lucide-react";
 import { ContentLink } from "../../auth/ContentAccess/ContentAccess";
 import { useContext, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
