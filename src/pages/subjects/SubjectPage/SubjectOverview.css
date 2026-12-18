@@ -1,0 +1,255 @@
+/* Fagoversikten: en smal, sentrert flate med sidehode (fremdrift og «Fortsett»), pensum til venstre og ressurser til høyre.
+   Layouten tilpasser seg hva som finnes i faget: uten pensum blir ressursene full bredde, og omvendt. */
+
+.subject-overview {
+  margin-block: 0 56px;
+  padding-block: 0;
+
+  /* Gruppefargene fra forelesningsmodulen, også for pensumlisten på fagsiden. */
+  --blue: #2563eb;
+  --teal: #0b736a;
+  --purple: #7c3aed;
+  --orange: #ea6a0c;
+  --red: #c81e1e;
+}
+
+[data-theme="dark"] .subject-overview {
+  --blue: #7fb0ff;
+  --teal: #5ee0d2;
+  --purple: #c4a7ff;
+  --orange: #ffb07a;
+  --red: #ff8f8f;
+}
+
+/* Sidehode */
+
+.subject-overview-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px 28px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--theme-border, #ece7f5);
+}
+
+.subject-overview-title { min-width: 0; }
+
+.subject-overview-title h1 {
+  margin: 4px 0 2px;
+  font-size: 2.45rem;
+  line-height: 1.05;
+}
+
+.subject-overview-title .subject-description {
+  max-width: 66ch;
+  margin: 8px 0 0;
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.subject-overview-actions {
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+  width: min(300px, 100%);
+}
+
+.subject-overview-progress {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
+
+.subject-overview-progress-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.95rem;
+}
+
+.subject-overview-progress-row strong {
+  color: var(--theme-text, #211a32);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.subject-overview-progress-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--theme-soft, #ece6f7);
+}
+
+.subject-overview-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--theme-accent, #7c3aed);
+}
+
+.subject-overview-progress-link {
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.subject-overview-progress-link:hover { text-decoration: underline; }
+
+.subject-overview-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--theme-accent, #7c3aed);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+/* In dark mode the accent is light, so the label takes the dark background colour for contrast. */
+[data-theme="dark"] .subject-overview-resume { color: var(--app-background, #191520); }
+
+.subject-overview-resume:hover { filter: brightness(1.06); }
+.subject-overview-resume:active { transform: translateY(1px); }
+.subject-overview-resume:focus-visible {
+  outline: 2px solid var(--theme-accent, #7c3aed);
+  outline-offset: 3px;
+}
+
+.subject-overview-save {
+  grid-column: 1;
+  margin: 0;
+}
+
+.subject-overview-save .logged-out-primary-button {
+  min-height: 40px;
+  gap: 6px;
+}
+
+/* Hoveddel */
+
+.subject-overview-body {
+  display: grid;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.subject-overview-body.is-split {
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  align-items: start;
+}
+
+.subject-resources h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+/* At most three cards per row. Narrower screens drop to two, then one. */
+.subject-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* The grid cards are the same height on each row, so the row reads as one band. */
+.subject-resources-grid > * { align-self: stretch; }
+
+/* Bunnraden: studieplan til venstre og en sammenleggbar «Under utvikling» til høyre. */
+
+.subject-overview-foot {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--theme-border, #ece7f5);
+}
+
+.subject-overview-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.subject-overview-foot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--theme-accent, #7950c6);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.subject-overview-foot-link:hover { text-decoration: underline; }
+
+.subject-overview-later-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--theme-muted, #6b7280);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.subject-overview-later-toggle:hover { color: var(--theme-text, #211a32); }
+
+.subject-overview-later-toggle:focus-visible {
+  outline: 2px solid var(--theme-accent, #7c3aed);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.subject-overview-later-toggle svg {
+  transition: transform 0.2s ease;
+}
+
+.subject-overview-later-toggle svg.is-open { transform: rotate(180deg); }
+
+.subject-overview-later-list {
+  margin: 10px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--theme-border, #ece7f5);
+  list-style: none;
+}
+
+/* Smale skjermer: pensum først (sammenlagt), deretter ressursene */
+
+@media (max-width: 900px) {
+  .subject-overview-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .subject-overview-actions {
+    justify-items: stretch;
+    width: 100%;
+  }
+
+  .subject-overview-body.is-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .subject-resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones keep two cards per row so the cards stay compact. */
+@media (max-width: 520px) {
+  .subject-resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
