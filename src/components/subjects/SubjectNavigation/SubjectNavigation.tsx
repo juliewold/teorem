@@ -60,6 +60,22 @@ export const SubjectNavigation = () => {
     : conceptSource ? { to: conceptSource.to, label: conceptSource.to.includes("/notater/") ? "Notat" : "Fagressurs" }
     : subjectParent(subjectId, match?.params["*"] ?? "", backSearch);
 
+  // The overview has no section tabs. A plain link back to the reader's subjects replaces them.
+  if (match && !match.params["*"] && !isConcept) {
+    // Signed-in readers go back to their subjects. Everyone else goes to the catalogue, with the same label as elsewhere.
+    const overviewBack = user ? { to: "/min-side", label: "Mine fag" } : { to: back.to, label: "Tilbake til fagkatalogen" };
+    return (
+      <div className="subject-navigation is-overview">
+        <nav className="site-container" aria-label="Fagnavigasjon">
+          <Link className="subject-navigation-return" to={overviewBack.to}>
+            <ArrowLeft size={17} aria-hidden="true" />
+            {overviewBack.label}
+          </Link>
+        </nav>
+      </div>
+    );
+  }
+
   const returningToAlgorithmBank = Boolean(subjectConfig(subjectId).algorithmBankSegment) && back.label === "Algoritmebanken";
 
   const changeSection = async (event: MouseEvent<HTMLAnchorElement>, to: string) => {
