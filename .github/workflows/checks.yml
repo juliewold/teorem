@@ -31,6 +31,9 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Theme light regression
+        run: node tests/theme-light-regression.mjs
+
       - name: Type check
         run: npx tsc -b
 

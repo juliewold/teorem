@@ -26,7 +26,7 @@
   padding: 10px 12px 0;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--theme-text-muted, #6b6680);
+  color: var(--theme-muted, #6b6680);
 }
 
 .topic-overview {
