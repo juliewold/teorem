@@ -31,5 +31,8 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Type check and build
-        run: npm run build
+      - name: Type check
+        run: npx tsc -b
+
+      - name: Build
+        run: npx vite build
