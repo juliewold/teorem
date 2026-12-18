@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { bindPrivateNoteImage, getNoteImagePath } from "../../services/media/privateStorage";
+import { sanitizeNoteHtml } from "./sanitizeNoteHtml";
 
 export function PrivateNoteHtml({ html, className }: { html: string; className: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -12,7 +13,7 @@ export function PrivateNoteHtml({ html, className }: { html: string; className: 
         image.removeAttribute("src");
       }
     });
-    return doc.body.innerHTML;
+    return sanitizeNoteHtml(doc.body.innerHTML);
   }, [html]);
   useEffect(() => {
     const release = Array.from(root.current?.querySelectorAll<HTMLImageElement>("img[data-storage-source]") ?? [])
