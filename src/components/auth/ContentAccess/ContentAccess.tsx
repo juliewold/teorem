@@ -16,9 +16,9 @@ export function ContentAccess({ children }: { children: ReactNode }) {
   const [request, setRequest] = useState<{ destination: string; key: string }>();
   const [mode, setMode] = useState<"login" | "register" | "reset">("login");
   const dialog = useRef<HTMLDialogElement>(null);
-  const dismissed = useRef<string | null>(null);
+  const [dismissedKey, setDismissedKey] = useState<string | null>(null);
   const destination = request?.key === location.key ? request.destination
-    : dismissed.current === location.key ? undefined : location.state?.contentAccess as string | undefined;
+    : dismissedKey === location.key ? undefined : location.state?.contentAccess as string | undefined;
 
   useEffect(() => {
     const element = dialog.current;
@@ -27,7 +27,7 @@ export function ContentAccess({ children }: { children: ReactNode }) {
   }, [destination, user]);
 
   function dismiss() {
-    dismissed.current = location.key;
+    setDismissedKey(location.key);
     setRequest(undefined);
     setMode("login");
     if (location.state?.contentAccess) {
@@ -42,7 +42,7 @@ export function ContentAccess({ children }: { children: ReactNode }) {
   }
 
   return <AccessContext.Provider value={target => {
-    dismissed.current = null;
+    setDismissedKey(null);
     setMode("login");
     setRequest({ destination: target, key: location.key });
   }}>
