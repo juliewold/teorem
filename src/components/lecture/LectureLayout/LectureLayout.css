@@ -1,0 +1,199 @@
+/* The lecture panel. On wide screens it is a full-height column flush to the left edge, from under the top bar down to the
+   site footer, with its own surface and a thin divider. Phones stack it above the content. */
+
+/* Lecture pages use the full width and no bottom padding, so the panel runs down to the site footer. */
+.page-container:has(.lec-layout) {
+  width: 100%;
+  max-width: none;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-inline: 0;
+}
+
+/* The lecture root has its own bottom padding (48px). On lecture pages the lecture footer and site footer are the bottom. */
+.fl-root:has(.lec-layout) { padding-bottom: 0; }
+
+.fl-root .lec-layout {
+  --lec-sidebar-w: 268px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The rail is the full-height column behind the panel. The panel inside it is sticky under the top bar. */
+.fl-root .lec-layout > .lec-rail { display: none; }
+.fl-root .lec-layout.is-sidebar-open > .lec-rail { display: block; }
+
+.fl-root .lec-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px 20px 24px;
+  /* No scroll anchoring: the page or the theme list must not jump when content above it changes size. */
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.fl-root .lec-sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+}
+
+/* The back link uses Teorem's global .back-link colour and weight. Only the layout is set here. */
+.fl-root .lec-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
+.fl-root .lec-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Same hover as Teorem's global .app-icon-button in the top bar. */
+.fl-root .lec-icon-btn:hover {
+  background: var(--app-soft);
+  color: var(--app-accent);
+}
+
+.fl-root .lec-back:focus-visible,
+.fl-root .lec-icon-btn:focus-visible,
+.fl-root .lec-toggle:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+/* The content column. Its bottom has no extra space: the lecture footer sits right above the site footer. */
+.fl-root .lec-main {
+  min-width: 0;
+  width: 100%;
+  max-width: 1120px;
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding: 32px clamp(20px, 3vw, 40px) 0;
+}
+
+.fl-root .lec-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.fl-root .lec-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fl-root .lec-toggle:hover { border-color: var(--app-accent); }
+
+.fl-root .lec-kicker {
+  margin: 0;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* The heading of the content. Breathing room above it, so the page does not start cramped under the top bar. */
+.fl-root .lec-title { margin-top: 0; }
+
+/* Wide screens: the rail is a column from under the top bar to the site footer. The footer's top margin (56px, global
+   .footer rule) is covered, so the rail's background and divider reach the footer.
+   The panel is fixed under the top bar, so its position never changes while the page scrolls. Near the footer it is
+   shortened to the space above the footer, so it never runs under the footer. */
+@media (min-width: 900px) {
+  .fl-root .lec-layout.is-sidebar-open {
+    grid-template-columns: var(--lec-sidebar-w) minmax(0, 1fr);
+  }
+
+  .fl-root .lec-layout.is-sidebar-open > .lec-rail {
+    background: var(--surface);
+    border-right: 1px solid var(--line);
+    margin-bottom: -56px;
+  }
+
+  .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
+    position: fixed;
+    top: var(--lec-top);
+    left: 0;
+    z-index: 10;
+    width: var(--lec-sidebar-w);
+    /* Set by LectureLayout: the space between the top bar and the site footer. Only the theme list gives up space
+       when the footer comes into view. The header and the overview stay where they are. */
+    height: var(--lec-panel-h, calc(100vh - var(--lec-top)));
+    overflow: hidden;
+    background: none;
+  }
+
+  /* Only the theme list and the progress scroll, together. Back link, lecture switcher and overview stay in place. */
+  .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar > .lec-scroll {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-anchor: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  /* Short windows: the header takes less room, so more of the theme list fits. */
+  @media (max-height: 640px) {
+    .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
+      gap: 10px;
+      padding-top: 12px;
+    }
+
+    .fl-root .lec-layout.is-sidebar-open .lec-overview { min-height: 36px; padding: 6px 12px; }
+    .fl-root .lec-layout.is-sidebar-open .lec-menu-summary { padding-bottom: 8px; }
+  }
+}
+
+/* Phones: the panel sits above the content, separated by a line. */
+@media (max-width: 899px) {
+  .fl-root .lec-layout.is-sidebar-open > .lec-rail {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
+    max-height: min(65vh, 580px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 16px;
+  }
+
+  .fl-root .lec-main { padding-top: 24px; padding-inline: 20px; }
+}
