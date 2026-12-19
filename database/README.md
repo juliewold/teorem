@@ -475,7 +475,6 @@ testdatabase til automatiske tester som trenger skrivetilgang.
 | Ressurs | Tilgang med dagens regler |
 | --- | --- |
 | Statiske forelesninger, simuleringer, pensumoppsummeringer, Algoritmebanken, Eksamensbanken og Oppgaver | JavaScript og andre offentlige byggeartefakter kan hentes direkte uten innlogging. |
-| Forelesningslyd | Publiserte lydfiler serveres direkte fra `/lecture-audio/`. |
 | Databaseinnhold | Notater, forelesningsnotater, videoer, flashcards, eksamener, studieplaner, bøker, temaer og tilknyttede data følger eksisterende Supabase-grants og RLS. Statusbryterne sperrer fagrutene. Direkte API-lesing og andre innganger, som globale samlesider, søk, begreper og progresjonsvisning, følger dagens tilgang til radene. |
 | PDF-er, eksamensfiler og bilder fra Supabase Storage | Produksjonsbøttene `pdfs` og `note-images` er private. Innloggede brukere kan fortsatt få signerte lenker etter eksisterende lagringspolicy. Signerte lenker kan brukes fram til utløp. |
 | Eksterne videoer, bilder og dokumenter | Direkte tilgang avgjøres av tjenesten som eier ressursen, også etter at funksjonen er skjult på Teorem. |

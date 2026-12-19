@@ -20,7 +20,7 @@ progress into one workspace.
 | Area | Location | Responsibility |
 | --- | --- | --- |
 | Web application | `src/` | React and TypeScript UI, Vite build, routes, and data access |
-| Learning material | `src/data/`, `public/lecture-audio/` | Course content, simulations, and audio assets |
+| Learning material | `src/data/` | Course content and simulations |
 | Data and authentication | `database/`, `supabase/` | Supabase migrations, operational guides, and Edge Functions |
 | AI-assisted features | `backend/` | Django endpoints for supported note and concept workflows |
 | Verification | `tests/` | Node tests, browser fixtures, and isolated SQL and Supabase tests |
