@@ -221,7 +221,7 @@ export const ExamNotesPanel = ({
             </Link>
           )}
 
-          {isAdmin && linkedNoteId && (
+          {canEditCourseContent && linkedNoteId && (
             <>
               <button type="button" className="exam-notes-action" onClick={openPicker} disabled={isWorking}>
                 <Link2 size={15} aria-hidden="true" /> Bytt notat
@@ -260,7 +260,7 @@ export const ExamNotesPanel = ({
         <div className="exam-notes-missing">
           <h3>Ingen skrevet løsning er koblet til denne oppgaven ennå.</h3>
 
-          {isAdmin ? (
+          {canEditCourseContent ? (
             <div className="exam-notes-actions">
               <button type="button" className="exam-notes-primary" onClick={openPicker} disabled={isWorking}>
                 <Link2 size={16} aria-hidden="true" /> Koble til eksisterende notat
@@ -269,13 +269,15 @@ export const ExamNotesPanel = ({
                 <Plus size={16} aria-hidden="true" /> Opprett nytt notat
               </button>
             </div>
+          ) : isAdmin ? (
+            <p>Kursinnhold er skrivebeskyttet på nettsiden. Koblinger gjøres i det lokale arbeidsmiljøet.</p>
           ) : (
             <p>Den skrevne løsningen legges til av administrator.</p>
           )}
         </div>
       )}
 
-      {isPickerOpen && isAdmin && (
+      {isPickerOpen && canEditCourseContent && (
         <div className="exam-notes-picker">
           <div className="exam-notes-picker-header">
             <h3>Velg notat for oppgave {taskLabel}</h3>
