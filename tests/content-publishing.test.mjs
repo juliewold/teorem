@@ -403,3 +403,20 @@ test("en tom introduksjon er gyldig, fordi publisering ikke sletter den lagrede 
   });
   assert.equal(res.status, 0, res.stderr);
 });
+
+test("mellomrom og linjeskift i starten og slutten av en introduksjon er gyldig, fordi teksten bevares slik den er", () => {
+  const res = kjorIntro({
+    rader: `${TEMA}\tintroductions/mellomrom.txt`,
+    filer: { "introductions/mellomrom.txt": "  Første linje.\nAndre linje.\n" },
+  });
+  assert.equal(res.status, 0, res.stderr);
+});
+
+test("en introduksjonsfil som ikke står i structure/topic_introductions.tsv, gir advarsel og publiseres ikke", () => {
+  const res = kjorIntro({
+    rader: `${TEMA}\tintroductions/a.txt`,
+    filer: { "introductions/a.txt": "a", "introductions/gammel.txt": "gammel" },
+  });
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(res.stderr, /introductions\/gammel\.txt står ikke i structure\/topic_introductions\.tsv/);
+});

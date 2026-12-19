@@ -236,6 +236,7 @@ notes = []
 seen_ids, seen_keys, seen_files, seen_lecture = set(), set(), set(), set()
 # Introductions are optional. A topic without a row keeps its stored introduction.
 introductions = {}
+seen_introduction_files = set()
 if os.path.isfile(os.path.join(store, "structure/topic_introductions.tsv")):
     for number, row in read_table("structure/topic_introductions.tsv", INTRODUCTION_HEADER):
         where = f"structure/topic_introductions.tsv linje {number}"
@@ -260,8 +261,11 @@ if os.path.isfile(os.path.join(store, "structure/topic_introductions.tsv")):
             fail(f"{row['file']} inneholder NUL-tegn")
         if len(text) > INTRODUCTION_MAX:
             fail(f"{where}: introduksjonen er lengre enn {INTRODUCTION_MAX} tegn")
-        check_text(where, "introduksjon", text, allow_empty=True)
+        # Introduction text is free text: leading and trailing spaces are kept. Only the publish separator and NUL are refused.
+        if FORBIDDEN in text:
+            fail(f"{where}: introduksjonen inneholder skilletegnet {FORBIDDEN} og kan ikke publiseres")
         introductions[topic_id] = text
+        seen_introduction_files.add(f"introductions/{os.path.basename(row['file'])}")
 
 for number, row in read_table("manifest.tsv", MANIFEST_HEADER):
     where = f"manifest.tsv linje {number}"
@@ -357,6 +361,11 @@ for number, row in read_table("manifest.tsv", MANIFEST_HEADER):
                   "json_text": json_text, "json_md5": json_md5,
                   "sort_order": sort_order, "lecture_key": lecture_key, "theme_no": theme_no,
                   "subtopic_id": primary_subtopic, "subtopic_ids": subtopic_ids, "where": where})
+
+if os.path.isdir(os.path.join(store, "introductions")):
+    for name in sorted(os.listdir(os.path.join(store, "introductions"))):
+        if name.endswith(".txt") and f"introductions/{name}" not in seen_introduction_files:
+            print(f"Advarsel: introductions/{name} står ikke i structure/topic_introductions.tsv og publiseres ikke", file=sys.stderr)
 
 present = {f"notes/{name}" for name in os.listdir(os.path.join(store, "notes")) if name.endswith((".html", ".json"))}
 for orphan in sorted(present - seen_files):

@@ -91,6 +91,27 @@ keep_committed_order structure/subtopics.tsv
 } > "$FOLDERS"
 keep_committed_order structure/folders.tsv
 
+# --- Temaintroduksjoner ----------------------------------------------------------------------------
+# Only introductions with text are exported. A topic without text has no row, so publishing leaves its
+# stored introduction alone. Files are written byte for byte; psql adds one newline, which is removed.
+INTRODUCTIONS="$STORE/structure/topic_introductions.tsv"
+mkdir -p "$STORE/introductions"
+printf 'topic_id\tfile\n' > "$INTRODUCTIONS"
+psql_query "select ti.topic_id from public.topic_introductions ti
+            join public.topics t on t.id = ti.topic_id
+            where t.subject_id <> 'tdt4100' and ti.introduction <> ''
+            order by t.subject_id, t.sort_order, t.name" |
+  while read -r topic_id; do
+    [ -n "$topic_id" ] || continue
+    file="introductions/$topic_id.txt"
+    docker exec "$CONTAINER" psql -U postgres -d postgres -X -At -v ON_ERROR_STOP=1 \
+      -c "select introduction from public.topic_introductions where topic_id = '$topic_id'" |
+      perl -0777 -pe 's/\n\z//' > "$STORE/$file"
+    printf '%s\t%s\n' "$topic_id" "$file" >> "$INTRODUCTIONS"
+    echo "introduksjon $topic_id -> $file"
+  done
+keep_committed_order structure/topic_introductions.tsv
+
 # --- Notater ----------------------------------------------------------------------------------------
 printf 'id\tsubject\tslug\ttitle\tdescription\tfile\tfolder_id\tsort_order\tlecture_key\ttheme_no\tsubtopic_id\tsubtopic_link_ids\tcontent_json_file\n' > "$MANIFEST"
 
