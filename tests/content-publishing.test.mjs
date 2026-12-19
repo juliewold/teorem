@@ -33,6 +33,7 @@ function lagLager({ manifest, filer = {}, ekstra = [], topics = TOPIC_HEADER, su
   dirs.push(dir);
   mkdirSync(join(dir, "notes"));
   mkdirSync(join(dir, "structure"));
+  mkdirSync(join(dir, "introductions"));
   for (const [navn, innhold] of Object.entries(filer)) {
     writeFileSync(join(dir, navn), innhold);
   }
@@ -319,4 +320,86 @@ test("en content_json-fil må være gyldig JSON og hete notes/*.json", () => {
   const ugyldig = kjorCheck(lagLager({ manifest, filer: { "notes/tdt4120-a.html": "<p>a</p>", "notes/tdt4120-a.json": "{ikke json" } }));
   assert.equal(ugyldig.status, 1);
   assert.match(ugyldig.stderr, /gyldig UTF-8-JSON/);
+});
+
+// Temaintroduksjoner: valgfri structure/topic_introductions.tsv med en tekstfil per tema.
+const INTRO_HEADER = "topic_id\tfile";
+const introTema = `${TOPIC_HEADER}\n${TEMA}\ttdt4120\tTema\t0`;
+
+function kjorIntro({ rader, filer = {}, topics = introTema }) {
+  return kjorCheck(lagLager({
+    manifest: `${MANIFEST_HEADER}\n`,
+    topics,
+    filer: { "structure/topic_introductions.tsv": `${INTRO_HEADER}\n${rader}\n`, ...filer },
+  }));
+}
+
+test("en temaintroduksjon for et eksisterende tema passerer kontrollen", () => {
+  const res = kjorIntro({
+    rader: `${TEMA}\tintroductions/${TEMA}.txt`,
+    filer: { [`introductions/${TEMA}.txt`]: "Velkommen til temaet." },
+  });
+  assert.equal(res.status, 0, res.stderr);
+  assert.match(res.stdout, /Gyldig innholdslager/);
+});
+
+test("uten structure/topic_introductions.tsv er temaintroduksjoner valgfritt", () => {
+  const res = kjorCheck(lagLager({ manifest: `${MANIFEST_HEADER}\n`, topics: introTema }));
+  assert.equal(res.status, 0, res.stderr);
+});
+
+test("en temaintroduksjon for et tema som ikke finnes, stoppes", () => {
+  const res = kjorIntro({
+    rader: `${UKJENT}\tintroductions/${UKJENT}.txt`,
+    filer: { [`introductions/${UKJENT}.txt`]: "Tekst." },
+  });
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /finnes ikke i structure\/topics.tsv/);
+});
+
+test("to introduksjoner for samme tema stoppes", () => {
+  const res = kjorIntro({
+    rader: `${TEMA}\tintroductions/a.txt\n${TEMA}\tintroductions/b.txt`,
+    filer: { "introductions/a.txt": "a", "introductions/b.txt": "b" },
+  });
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /flere introduksjoner/);
+});
+
+test("en fil utenfor introductions/ stoppes", () => {
+  const res = kjorIntro({ rader: `${TEMA}\tnotes/intro.txt`, filer: { "notes/intro.txt": "Tekst." } });
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /ugyldig filnavn/);
+});
+
+test("en manglende introduksjonsfil stoppes", () => {
+  const res = kjorIntro({ rader: `${TEMA}\tintroductions/mangler.txt` });
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /fant ikke introductions\/mangler.txt/);
+});
+
+test("en introduksjon over 3000 tegn stoppes", () => {
+  const res = kjorIntro({
+    rader: `${TEMA}\tintroductions/lang.txt`,
+    filer: { "introductions/lang.txt": "x".repeat(3001) },
+  });
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /lengre enn 3000 tegn/);
+});
+
+test("en introduksjon med skilletegnet for publisering stoppes", () => {
+  const res = kjorIntro({
+    rader: `${TEMA}\tintroductions/skille.txt`,
+    filer: { "introductions/skille.txt": "tekst $teorem_v$ mer" },
+  });
+  assert.equal(res.status, 1);
+  assert.match(res.stderr, /skilletegnet/);
+});
+
+test("en tom introduksjon er gyldig, fordi publisering ikke sletter den lagrede teksten", () => {
+  const res = kjorIntro({
+    rader: `${TEMA}\tintroductions/tom.txt`,
+    filer: { "introductions/tom.txt": "" },
+  });
+  assert.equal(res.status, 0, res.stderr);
 });
