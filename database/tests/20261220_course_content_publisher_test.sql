@@ -124,12 +124,15 @@ BEGIN
   END IF;
 
   -- HTML and content_json move together. A content change without a new content_json clears the json.
+  -- Direct writes are not granted to the publisher (20261223). These trigger checks run as the owner.
+  RESET ROLE;
   UPDATE public.notes SET content = 'Hei igjen' WHERE id = n_id;
   IF (SELECT content_json FROM public.notes WHERE id = n_id) IS NOT NULL THEN
     RAISE EXCEPTION 'a content change left a stale content_json';
   END IF;
   -- A change to both keeps the new json.
   UPDATE public.notes SET content = 'Tredje', content_json = '{"b": 1}'::jsonb WHERE id = n_id;
+  SET ROLE content_publisher;
   IF (SELECT content_json FROM public.notes WHERE id = n_id) IS DISTINCT FROM '{"b": 1}'::jsonb THEN
     RAISE EXCEPTION 'content and content_json changed together were not both kept';
   END IF;
@@ -164,9 +167,10 @@ BEGIN
   IF (SELECT content_json FROM public.notes WHERE id = n_id) IS DISTINCT FROM '{"c": 1}'::jsonb THEN
     RAISE EXCEPTION 'save function did not keep HTML and content_json together';
   END IF;
-  SET ROLE content_publisher;
-  -- Restore the state the rest of the test expects.
+  -- Restore the state the rest of the test expects. Direct writes run as the owner, see 20261223.
+  RESET ROLE;
   UPDATE public.notes SET content = 'Hei', content_json = '{"a": 1}'::jsonb WHERE id = n_id;
+  SET ROLE content_publisher;
 
   -- A refused json checksum changes nothing.
   BEGIN

@@ -9,7 +9,7 @@
 \set ON_ERROR_STOP on
 BEGIN;
 
--- 1. Privileges. anon and authenticated may not write the five course tables. content_publisher may.
+-- 1. Privileges. anon and authenticated may not write the five course tables. content_publisher may not either (20261223).
 DO $$
 DECLARE
   t text;
@@ -25,9 +25,10 @@ BEGIN
         END IF;
       END LOOP;
     END LOOP;
+    -- Since 20261223 the publisher writes only through the publish functions, never directly.
     FOREACH p IN ARRAY ARRAY['INSERT', 'UPDATE', 'DELETE'] LOOP
-      IF NOT has_table_privilege('content_publisher', 'public.' || t, p) THEN
-        RAISE EXCEPTION 'content_publisher lacks % on %', p, t;
+      IF has_table_privilege('content_publisher', 'public.' || t, p) THEN
+        RAISE EXCEPTION 'content_publisher still has % on %', p, t;
       END IF;
     END LOOP;
     IF NOT has_table_privilege('authenticated', 'public.' || t, 'SELECT') THEN
