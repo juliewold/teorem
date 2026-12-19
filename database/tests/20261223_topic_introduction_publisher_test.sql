@@ -37,11 +37,16 @@ BEGIN
     'public.publish_course_note(uuid, text, text, text, text, text, text, text, text, uuid, integer, text, integer, uuid, text)',
     'public.publish_course_note_subtopics(uuid, uuid[], text)'
   ] LOOP
-    IF has_function_privilege('anon', fn, 'EXECUTE') OR has_function_privilege('authenticated', fn, 'EXECUTE') THEN
-      RAISE EXCEPTION 'an app account may execute %', fn;
+    IF has_function_privilege('anon', fn, 'EXECUTE') OR has_function_privilege('authenticated', fn, 'EXECUTE')
+       OR has_function_privilege('service_role', fn, 'EXECUTE') THEN
+      RAISE EXCEPTION 'an app or service account may execute %', fn;
     END IF;
     IF NOT has_function_privilege('content_publisher', fn, 'EXECUTE') THEN
       RAISE EXCEPTION 'content_publisher cannot execute %', fn;
+    END IF;
+    IF (SELECT proowner FROM pg_proc WHERE oid = fn::regprocedure)
+       IS DISTINCT FROM (SELECT relowner FROM pg_class WHERE oid = 'public.topics'::regclass) THEN
+      RAISE EXCEPTION '% is not owned by the owner of the course tables', fn;
     END IF;
     IF NOT (SELECT prosecdef FROM pg_proc WHERE oid = fn::regprocedure) THEN
       RAISE EXCEPTION '% does not run with definer rights', fn;
@@ -165,6 +170,23 @@ BEGIN
   BEGIN EXECUTE 'DELETE FROM public.content_publications WHERE false';
     RAISE EXCEPTION 'direct delete from the log was allowed';
   EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+END
+$$;
+
+-- App and service accounts cannot call a publish function at runtime, not just by privilege lookup.
+DO $$
+DECLARE
+  r text;
+BEGIN
+  FOREACH r IN ARRAY ARRAY['anon', 'authenticated', 'service_role'] LOOP
+    EXECUTE format('SET ROLE %I', r);
+    BEGIN
+      PERFORM public.publish_course_topic_introduction('20000000-0000-4000-8000-000000000001'::uuid, 'direct', 'test-rev');
+      RAISE EXCEPTION '% ran publish_course_topic_introduction', r;
+    EXCEPTION WHEN insufficient_privilege THEN NULL;
+    END;
+    RESET ROLE;
+  END LOOP;
 END
 $$;
 

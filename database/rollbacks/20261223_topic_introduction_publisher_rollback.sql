@@ -46,3 +46,10 @@ DROP POLICY IF EXISTS content_publisher_read ON public.content_publications;
 CREATE POLICY content_publisher_all ON public.content_publications FOR ALL TO content_publisher USING (true) WITH CHECK (true);
 DROP POLICY IF EXISTS content_publisher_read ON public.topic_introductions;
 REVOKE SELECT ON public.topic_introductions FROM content_publisher;
+
+-- Restores the default grant to service_role that 20261220 left in place.
+GRANT EXECUTE ON FUNCTION public.publish_course_topic(uuid, text, text, integer, text) TO service_role;
+GRANT EXECUTE ON FUNCTION public.publish_course_subtopic(uuid, uuid, text, integer, text) TO service_role;
+GRANT EXECUTE ON FUNCTION public.publish_course_folder(uuid, text, text, uuid, uuid, integer, integer, text) TO service_role;
+GRANT EXECUTE ON FUNCTION public.publish_course_note(uuid, text, text, text, text, text, text, text, text, uuid, integer, text, integer, uuid, text) TO service_role;
+GRANT EXECUTE ON FUNCTION public.publish_course_note_subtopics(uuid, uuid[], text) TO service_role;

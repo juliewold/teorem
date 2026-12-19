@@ -34,6 +34,13 @@ test("migration 20261223 runs the publish functions with definer rights and a fi
   assert.match(migration, /CREATE OR REPLACE FUNCTION public\.publish_course_topic_introduction[\s\S]*?SECURITY DEFINER\s+SET search_path = ''/);
 });
 
+test("migration 20261223 removes EXECUTE from service_role on every publish function", () => {
+  const migration = read(MIGRATION);
+  for (const fn of [...PUBLISH_FUNCTIONS, "publish_course_topic_introduction(uuid, text, text)"]) {
+    assert.ok(migration.includes(`REVOKE ALL ON FUNCTION public.${fn} FROM service_role;`), `service_role keeps ${fn}`);
+  }
+});
+
 test("migration 20261223 lets the publisher read, but never write, the introductions", () => {
   const migration = read(MIGRATION);
   assert.match(migration, /GRANT SELECT ON public\.topic_introductions TO content_publisher;/);

@@ -107,3 +107,12 @@ $$;
 
 REVOKE ALL ON FUNCTION public.publish_course_topic_introduction(uuid, text, text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.publish_course_topic_introduction(uuid, text, text) TO content_publisher;
+
+-- 6. Supabase grants EXECUTE on new functions to service_role by default. The publish functions are for the
+--    publisher only, so service_role loses it too. The owner keeps EXECUTE.
+REVOKE ALL ON FUNCTION public.publish_course_topic(uuid, text, text, integer, text) FROM service_role;
+REVOKE ALL ON FUNCTION public.publish_course_subtopic(uuid, uuid, text, integer, text) FROM service_role;
+REVOKE ALL ON FUNCTION public.publish_course_folder(uuid, text, text, uuid, uuid, integer, integer, text) FROM service_role;
+REVOKE ALL ON FUNCTION public.publish_course_note(uuid, text, text, text, text, text, text, text, text, uuid, integer, text, integer, uuid, text) FROM service_role;
+REVOKE ALL ON FUNCTION public.publish_course_note_subtopics(uuid, uuid[], text) FROM service_role;
+REVOKE ALL ON FUNCTION public.publish_course_topic_introduction(uuid, text, text) FROM service_role;
