@@ -180,6 +180,32 @@ scripts/notes/compare-production-introductions.sh <prosjekt-ref> <innholdslager>
 
 Skriptet kjører `production-export/introductions.sql` med `supabase db query --read-only`. Det kontrollerer lageret først og skriver ut antall for `created`, `updated`, `unchanged` og `refused`, med tema-id-er. Det skriver aldri tekst, og det endrer ingen data. `refused` betyr at lageret har en tom tekst der produksjon har tekst; publisering ville stoppe der.
 
+## Produksjonspublisering
+
+Skriptet publiserer til produksjon bare med innloggingsrollen `teorem_publisher`, som er medlem av `content_publisher`. Rollen har lesetilgang på kursinnhold og EXECUTE på publiseringsfunksjonene. Den har ingen direkte skrivetilgang, ingen tilgang til progresjon eller profiler, og den er ikke superbruker eller `BYPASSRLS`. Den begrenses til fem samtidige forbindelser.
+
+Passordet ligger i `~/.teorem-test/publisher-prod.env` med rettighet 600. Det er utenfor repoet og skrives aldri ut.
+
+Kjør alltid planen først. Den er skrivebeskyttet:
+
+```bash
+TEOREM_PRODUCTION_REF=<prosjekt-ref> TEOREM_PRODUCTION_CONFIRM=<prosjekt-ref> \
+  NOTES_PROD_DB_HOST=<pooler-vert> NOTES_PROD_DB_PORT=5432 NOTES_PROD_SSLMODE=require \
+  TEOREM_PRODUCTION_IMAGE_LIST=<fil med bildestier> \
+  scripts/notes/publish-content.sh --check --production <innholdslager>
+```
+
+Bildelisten er én sti per linje fra `storage.objects` i bøtten `note-images`. Den hentes skrivebeskyttet med `supabase db query --remote=<prosjekt-ref> --read-only`. Planen skriver ut antall per tabell og blokkerende funn, med id-er, aldri tekst. Den stopper hvis:
+
+- en slug er i bruk av et annet notat-id,
+- fag eller slug til et eksisterende notat ville endret seg,
+- lageret har tomt innhold der produksjon har innhold,
+- HTML er endret, mens `content_json` er den lagrede versjonen,
+- et publisert notat refererer til et bilde som mangler i produksjonsbøtten,
+- en tom introduksjon ville erstatte lagret tekst.
+
+Publisering uten `--check` kjører planen på nytt, og skriver bare hvis planen er uten blokkerende funn. Den skriver i én transaksjon. `TEOREM_PRODUCTION_CONFIRM` må være lik prosjekt-ref, og innholdslageret må være committet.
+
 ## Utrulling
 
 Migrasjonene og appen må rulles ut i denne rekkefølgen i produksjon. Hvert steg krever egen godkjenning.
@@ -214,7 +240,7 @@ Migrasjon 3 og produksjonsbygget med `VITE_COURSE_CONTENT_EDITABLE=false` ligger
 
 ## Åpne punkter
 
-0. **Publisering til produksjon.** Skriptet har ikke et produksjonsmål ennå. Det bygges når publiseringskontoen i produksjon finnes, og bildene er lastet opp til produksjonsbøtten. Sammenligningen over er bare lesing.
+0. **Bilder i produksjonsbøtten.** Publisering av et notat som refererer til et bilde som ikke finnes i produksjonsbøtten `note-images`, stopper i planen. Bildene lastes ikke opp fra denne maskinen, fordi lagringsserveren må være lokal. Gamle bilder skal ikke lastes opp uten egen godkjenning.
 
 1. **Bildefiler.** Et nytt lager må få bildene importert med `note-images.mjs import <lager> <mappe>` før publisering kan stoppe ved manglende filer.
 2. **Produksjonsrader.** Temaer, undertemaer og mapper i produksjon er ikke kontrollert av denne endringen. Det må gjøres med godkjent lesetilgang før eksport.

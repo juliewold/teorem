@@ -26,16 +26,17 @@
 set -euo pipefail
 
 usage() {
-  echo "Bruk: scripts/notes/publish-content.sh [--check] <innholdslager>" >&2
+  echo "Bruk: scripts/notes/publish-content.sh [--check] [--production] <innholdslager>" >&2
   exit 2
 }
 
 MODE=publish
 TARGET=test
-while [ "${1:-}" = "--check" ] || [ "${1:-}" = "--workspace" ]; do
+while [ "${1:-}" = "--check" ] || [ "${1:-}" = "--workspace" ] || [ "${1:-}" = "--production" ]; do
   case "$1" in
     --check) MODE=check ;;
     --workspace) TARGET=workspace ;;
+    --production) TARGET=production ;;
   esac
   shift
 done
@@ -416,6 +417,66 @@ with open(sql_path, "w", encoding="utf-8") as out:
         out.write(f"select 'links {n['subject']}/{n['slug']}: ' || public.publish_course_note_subtopics("
                   f"'{n['id']}'::uuid, {array}, {lit(revision)});\n")
 PY
+
+# --- Produksjon -------------------------------------------------------------------------------------
+# Produksjon publiseres bare med kontoen teorem_publisher (medlem av content_publisher), etter en
+# skrivebeskyttet plan. Planen må være uten blokkerende funn før noe skrives. Alle nødvendige
+# verdier må settes eksplisitt, og prosjekt-ref må bekreftes to ganger. Bildene lastes ikke opp hit:
+# en publisering som trenger et bilde som mangler i produksjonsbøtten, stopper i planen.
+production_settings() {
+  [ -n "${TEOREM_PRODUCTION_REF:-}" ] || fail "Sett TEOREM_PRODUCTION_REF til prosjekt-ref for produksjon. Ingenting er endret."
+  [ "${TEOREM_PRODUCTION_CONFIRM:-}" = "$TEOREM_PRODUCTION_REF" ] \
+    || fail "Produksjon krever TEOREM_PRODUCTION_CONFIRM med samme prosjekt-ref. Ingenting er endret."
+  [ -n "${NOTES_PROD_DB_HOST:-}" ] || fail "Sett NOTES_PROD_DB_HOST til databasens adresse. Ingenting er endret."
+  [ -f "${TEOREM_PRODUCTION_IMAGE_LIST:-}" ] \
+    || fail "Sett TEOREM_PRODUCTION_IMAGE_LIST til en fil med bildestiene i produksjonsbøtten. Ingenting er endret."
+  PROD_USER="${TEOREM_PRODUCTION_USER:-teorem_publisher.$TEOREM_PRODUCTION_REF}"
+  PROD_PORT="${NOTES_PROD_DB_PORT:-5432}"
+  PROD_SSL="${NOTES_PROD_SSLMODE:-require}"
+  PROD_ENV="${TEOREM_PRODUCTION_ENV:-$HOME/.teorem-test/publisher-prod.env}"
+  [ -f "$PROD_ENV" ] || fail "Mangler $PROD_ENV. Opprett publiseringskontoen først. Ingenting er endret."
+  PROD_PASSWORD="$(sed -n 's/^TEOREM_PUBLISHER_PASSWORD=//p' "$PROD_ENV")"
+  [ -n "$PROD_PASSWORD" ] || fail "Fant ikke passordet i $PROD_ENV. Ingenting er endret."
+}
+
+# Runs one read-only query. The session is set to read only before the query. The password comes from an
+# environment variable, so it is not in the process list.
+prod_query_to() {
+  PGPASSWORD="$PROD_PASSWORD" psql "host=$NOTES_PROD_DB_HOST port=$PROD_PORT user=$PROD_USER dbname=$DB_NAME sslmode=$PROD_SSL" \
+    -X -q -At -F $'\t' -v ON_ERROR_STOP=1 -c "set default_transaction_read_only = on" -c "$1" > "$2" \
+    || fail "Kunne ikke lese produksjon. Ingenting er endret."
+}
+
+production_run() {
+  production_settings
+  PLAN_DIR="$WORK/prod"
+  mkdir -p "$PLAN_DIR"
+  prod_query_to "select id, subject_id, name, sort_order from public.topics order by id" "$PLAN_DIR/p-topics.tsv"
+  prod_query_to "select id, topic_id, name, sort_order from public.subtopics order by id" "$PLAN_DIR/p-subtopics.tsv"
+  prod_query_to "select id, subject_id, name, coalesce(topic_id::text,''), coalesce(parent_id::text,''), coalesce(sort_order::text,''), coalesce(color_index::text,'') from public.note_folders order by id" "$PLAN_DIR/p-folders.tsv"
+  prod_query_to "select id, subject_id, slug, md5(coalesce(title,'')), md5(coalesce(description,'')), md5(coalesce(content,'')), length(coalesce(content,'')), coalesce(content_json::text,''), coalesce(folder_id::text,''), coalesce(sort_order::text,''), coalesce(lecture_key,''), coalesce(theme_no::text,''), coalesce(subtopic_id::text,'') from public.notes order by id" "$PLAN_DIR/p-notes.tsv"
+  prod_query_to "select note_id, subtopic_id from public.note_subtopics order by note_id, subtopic_id" "$PLAN_DIR/p-links.tsv"
+  prod_query_to "select topic_id, md5(coalesce(introduction,'')), length(coalesce(introduction,'')) from public.topic_introductions order by topic_id" "$PLAN_DIR/p-intros.tsv"
+
+  PLAN="$(cd "$(dirname "$0")" && pwd)/production-plan.py"
+  python3 "$PLAN" "$STORE" "$PLAN_DIR" "$TEOREM_PRODUCTION_IMAGE_LIST" \
+    || fail "Produksjonsplanen har blokkerende funn. Ingenting er publisert."
+
+  if [ "$MODE" = "check" ]; then
+    echo "Skrivebeskyttet plan fullført. Produksjonsdatabasen er ikke rørt."
+    exit 0
+  fi
+
+  PGPASSWORD="$PROD_PASSWORD" psql "host=$NOTES_PROD_DB_HOST port=$PROD_PORT user=$PROD_USER dbname=$DB_NAME sslmode=$PROD_SSL" \
+    -X -At -1 -v ON_ERROR_STOP=1 < "$SQL" > /dev/null \
+    || fail "Publiseringen til produksjon feilet. Transaksjonen er rullet tilbake."
+  echo "Publisering til produksjon ferdig fra innholdslageret (revisjon $REVISION)."
+  exit 0
+}
+
+if [ "$TARGET" = "production" ]; then
+  production_run
+fi
 
 if [ "$MODE" = "check" ]; then
   echo "Sjekk fullført. Databasen er ikke rørt."
