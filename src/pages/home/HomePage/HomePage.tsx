@@ -1,6 +1,6 @@
 import "./HomePage.css";
 import { homeDescription } from "../../../seo/pages";
-import "../../subjects/curriculum/lecture/LecturePlayer.css";
+import "../../subjects/curriculum/lecture/animations/animations.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Eye, Layers, PencilLine } from "lucide-react";
