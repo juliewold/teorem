@@ -1,0 +1,1 @@
+select t.id as topic_id, t.subject_id, (ti.topic_id is not null) as has_row, length(ti.introduction) as chars, md5(ti.introduction) as md5 from public.topics t left join public.topic_introductions ti on ti.topic_id = t.id order by t.subject_id, t.id;

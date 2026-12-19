@@ -146,7 +146,7 @@ scripts/notes/publish-content.sh --workspace <lagermappe>
    NOTES_STORAGE_KEY="$(docker exec supabase_storage_<prosjekt> printenv SERVICE_KEY)" \
      scripts/notes/export-content-store.sh <lagermappe>
    ```
-   Eksporten skriver over manifestet og strukturen, men sletter ingen filer. Endringene vises som en vanlig git-diff. Den henter bildefiler som lageret mangler, og stopper hvis en fil ikke finnes der heller.
+   Eksporten skriver over manifestet og strukturen, men sletter ingen filer. Temaintroduksjoner skrives til `structure/topic_introductions.tsv` og `introductions/<tema-id>.txt`, bare for temaer med tekst. En fil som ikke står i tabellen, gir en advarsel ved kontroll og publiseres ikke. Endringene vises som en vanlig git-diff. Den henter bildefiler som lageret mangler, og stopper hvis en fil ikke finnes der heller.
 3. **Commit** i innholdslageret.
 4. **Sjekk** uten å røre databasen:
    ```bash
@@ -169,6 +169,16 @@ git -C <lagermappe> init -q -b main                                             
 ```
 
 Passordet for `teorem_publisher` lages ved oppsett og lagres i `~/.teorem-test/publisher.env` med filrettigheter 600. Det er utenfor repoet.
+
+### Sammenligning med produksjon (skrivebeskyttet)
+
+Før en publisering kan du se hva temaintroduksjonene ville gjort i produksjon:
+
+```bash
+scripts/notes/compare-production-introductions.sh <prosjekt-ref> <innholdslager> <utdatamappe utenfor repoet>
+```
+
+Skriptet kjører `production-export/introductions.sql` med `supabase db query --read-only`. Det kontrollerer lageret først og skriver ut antall for `created`, `updated`, `unchanged` og `refused`, med tema-id-er. Det skriver aldri tekst, og det endrer ingen data. `refused` betyr at lageret har en tom tekst der produksjon har tekst; publisering ville stoppe der.
 
 ## Utrulling
 
@@ -198,10 +208,13 @@ Migrasjon 3 og produksjonsbygget med `VITE_COURSE_CONTENT_EDITABLE=false` ligger
 - `database/tests/20261223_topic_introduction_publisher_test.sql`: tester at publiseringsrollen ikke kan skrive direkte, at funksjonene kjører med eierens rettigheter, at temaintroduksjoner publiseres som opprettet, uendret, oppdatert, og at en tom tekst ikke sletter. Den tester også at hver publisering gir én rad i loggen med innloggingsrollen. Kjøres bare mot et stack der migrasjon 5 skal være brukt.
 - `tests/topic-introduction-publisher.test.mjs`: kontrollerer migrasjon 5, rollbacken og publiseringsskriptet for temaintroduksjoner.
 - `tests/content-publishing.test.mjs` inneholder valideringen av `structure/topic_introductions.tsv`.
+- `scripts/notes/compare-production-introductions.sh`: testet manuelt mot et lite lager og en fast CLI-respons, med `created`, `updated`, `unchanged` og `refused`. Ingen produksjonsdata er brukt i testen.
 - `database/tests/20261222_restrict_topic_introduction_writes_test.sql`: tester at `anon` og `authenticated` ikke kan skrive `topic_introductions`, og at lesing fungerer. Kjøres bare mot et stack der migrasjon 4 skal være brukt.
 - `scripts/notes/check-access.py`: viser tilgangene i det lokale stacket. Skrivetilgangen for `anon` og `authenticated` er først begrenset etter migrasjon 3, så resultatet for skriving forventes først da.
 
 ## Åpne punkter
+
+0. **Publisering til produksjon.** Skriptet har ikke et produksjonsmål ennå. Det bygges når publiseringskontoen i produksjon finnes, og bildene er lastet opp til produksjonsbøtten. Sammenligningen over er bare lesing.
 
 1. **Bildefiler.** Et nytt lager må få bildene importert med `note-images.mjs import <lager> <mappe>` før publisering kan stoppe ved manglende filer.
 2. **Produksjonsrader.** Temaer, undertemaer og mapper i produksjon er ikke kontrollert av denne endringen. Det må gjøres med godkjent lesetilgang før eksport.
