@@ -57,7 +57,7 @@ const isAppleMobileDevice = () => {
 export const PdfViewerPage = () => {
   const { subjectId, pdfId } = useParams();
 
-  const { isAdmin } = useContext(AuthContext);
+  const { canEditCourseContent } = useContext(AuthContext);
 
   const [pdf, setPdf] = useState<DatabasePdf | null>(null);
   const fileAccess = usePrivateStorageUrl("pdfs", pdf?.filePath);
@@ -272,7 +272,7 @@ export const PdfViewerPage = () => {
               Se oppsummering
             </button>
           ) : (
-            isAdmin && (
+            canEditCourseContent && (
               <button
                 type="button"
                 className="pdf-summary-button"
@@ -332,7 +332,7 @@ export const PdfViewerPage = () => {
           <EditableNote
             note={summaryNote}
             subjectCode={subject.code}
-            isAdmin={isAdmin}
+            canEdit={canEditCourseContent}
             onNoteUpdated={setSummaryNote}
             showClassification={false}
           />

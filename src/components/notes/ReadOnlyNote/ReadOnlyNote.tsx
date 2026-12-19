@@ -19,6 +19,9 @@ import { common, createLowlight } from "lowlight";
 import { TableKit } from "@tiptap/extension-table";
 import { Callout } from "../NoteEditor/Callout";
 import { ExamMark } from "../NoteEditor/ExamMark";
+import { NoteSimulation } from "../NoteEditor/NoteSimulation";
+import { WorkedSolution } from "../NoteEditor/WorkedSolution";
+import { StepperTable } from "../NoteEditor/StepperTable";
 import { ConceptLink } from "../../concepts/ConceptLink/ConceptLink";
 import { AutomaticConceptLinks } from "../../concepts/AutomaticConceptLinks/AutomaticConceptLinks";
 
@@ -97,6 +100,9 @@ export const ReadOnlyNote = ({ content, header }: ReadOnlyNoteProps) => {
         }),
 
         Callout,
+        NoteSimulation,
+        WorkedSolution,
+        StepperTable,
         ExamMark,
         ConceptLink,
 

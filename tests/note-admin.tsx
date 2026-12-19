@@ -9,7 +9,7 @@ for (const isAdmin of [false, true]) {
   const element = document.createElement('div');
   document.body.append(element);
   const root = createRoot(element);
-  flushSync(() => root.render(<AuthContext.Provider value={{user:null,role:isAdmin?'admin':'user',isAdmin,isLoading:false,signOut:async()=>{}}}>
+  flushSync(() => root.render(<AuthContext.Provider value={{user:null,role:isAdmin?'admin':'user',isAdmin,canEditCourseContent:isAdmin,isLoading:false,signOut:async()=>{}}}>
     <MemoryRouter><NoteCard note={note} subjectId="subject" progress={{completed:true,rating:3}}
       actions={<button>Legg til i favoritter</button>} /></MemoryRouter>
   </AuthContext.Provider>));

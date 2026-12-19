@@ -1,4 +1,5 @@
 import type { Editor } from "@tiptap/react";
+import { simulationsForSubject } from "../../../data/note-simulations/registry";
 import {
   BadgeCheck,
   BookMarked,
@@ -16,6 +17,7 @@ import {
   ListChecks,
   ListOrdered,
   Minus,
+  Play,
   Puzzle,
   Quote,
   Search,
@@ -281,16 +283,65 @@ export const slashCommands: SlashCommandItem[] = [
       editor.chain().focus().setHorizontalRule().run();
     },
   },
+  {
+    title: "Pseudokode",
+    description: "Kodeblokk for pseudokode, vist som i forelesningen",
+    searchTerms: ["pseudokode", "pseudo", "algoritme", "kode"],
+    icon: Code2,
+    command: (editor) => {
+      editor.chain().focus().toggleCodeBlock({ language: "pseudo" }).run();
+    },
+  },
+  {
+    title: "Utregning (løsning)",
+    description: "Løsning med steg, formler og forklaringer",
+    searchTerms: ["utregning", "løsning", "losning", "steg", "eksamen"],
+    icon: ListChecks,
+    command: (editor) => {
+      editor.chain().focus().insertWorkedSolution().run();
+    },
+  },
+  {
+    title: "Steg-for-steg-tabell",
+    description: "Tabell der forelesningen viser én rad om gangen",
+    searchTerms: ["steg", "stegvis", "tabell", "stakk", "kallstakk"],
+    icon: Table2,
+    command: (editor) => {
+      editor
+        .chain()
+        .focus()
+        .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
+        .setStepperTable()
+        .run();
+    },
+  },
 ];
 
-export const filterSlashCommands = (query: string): SlashCommandItem[] => {
+// Simuleringene i slash-menyen er bare de som hører til faget i notatet.
+const simulationCommands = (subjectId: string): SlashCommandItem[] =>
+  simulationsForSubject(subjectId).map((simulation): SlashCommandItem => ({
+    title: simulation.label,
+    description: simulation.description,
+    searchTerms: ["simulering", "animasjon", "interaktiv", simulation.id],
+    icon: Play,
+    command: (editor) => {
+      editor.chain().focus().insertNoteSimulation(simulation.id).run();
+    },
+  }));
+
+const commandsForSubject = (subjectId: string): SlashCommandItem[] => [
+  ...slashCommands,
+  ...simulationCommands(subjectId),
+];
+
+export const filterSlashCommands = (query: string, subjectId: string): SlashCommandItem[] => {
   const normalizedQuery = query.trim().toLowerCase();
 
   if (!normalizedQuery) {
-    return slashCommands;
+    return commandsForSubject(subjectId);
   }
 
-  return slashCommands.filter((item) => {
+  return commandsForSubject(subjectId).filter((item) => {
     const searchableText = [item.title, item.description, ...item.searchTerms]
       .join(" ")
       .toLowerCase();

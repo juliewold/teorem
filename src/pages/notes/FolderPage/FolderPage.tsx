@@ -54,7 +54,7 @@ export const FolderPage = () => {
   const { subjectId, folderId } = useParams();
   const navigate = useNavigate();
 
-  const { user, isAdmin } = useContext(AuthContext);
+  const { user, canEditCourseContent } = useContext(AuthContext);
 
   const userId = user?.id;
 
@@ -233,7 +233,7 @@ export const FolderPage = () => {
   };
 
   const handleCreateNote = async () => {
-    if (!isAdmin) return;
+    if (!canEditCourseContent) return;
     if (!subjectId || !folderId) {
       return;
     }
@@ -334,7 +334,7 @@ export const FolderPage = () => {
           )}
         </div>
 
-        {isAdmin && (
+        {canEditCourseContent && (
           <div className="folder-page-actions">
             <button
               type="button"
@@ -404,7 +404,7 @@ export const FolderPage = () => {
         )
       ) : (
         <SortableNotes key={`${subjectId}:${folderId}`} subjectId={subjectId!} folderId={folderId!}
-          notes={sortedNotes} className="folder-notes-grid" enabled={isAdmin && !isCreatingNote} onReordered={setNotes}>
+          notes={sortedNotes} className="folder-notes-grid" enabled={canEditCourseContent && !isCreatingNote} onReordered={setNotes}>
           {(note) => (
             <FolderNoteCard
               key={note.id}
@@ -455,7 +455,7 @@ export const FolderPage = () => {
         </SortableNotes>
       )}
 
-      {isAdmin && isCreateSubfolderModalOpen && (
+      {canEditCourseContent && isCreateSubfolderModalOpen && (
         <FolderNameModal
           idPrefix={`create-subfolder-page-${folder.id}`}
           label="Ny undermappe"
@@ -475,7 +475,7 @@ export const FolderPage = () => {
         />
       )}
 
-      {isAdmin && isCreateNoteModalOpen && (
+      {canEditCourseContent && isCreateNoteModalOpen && (
         <div
           className="folder-modal-backdrop"
           onMouseDown={closeCreateNoteModal}

@@ -18,7 +18,7 @@ import { EditableNote } from "../../../components/notes/EditableNote/EditableNot
 export const NotePage = () => {
   const { subjectId, noteId } = useParams();
 
-  const { isAdmin } = useContext(AuthContext);
+  const { canEditCourseContent } = useContext(AuthContext);
 
   const [note, setNote] = useState<DatabaseNote | null>(null);
 
@@ -126,7 +126,7 @@ export const NotePage = () => {
         key={note.id}
         note={note}
         subjectCode={subject.code}
-        isAdmin={isAdmin}
+        canEdit={canEditCourseContent}
         onNoteUpdated={setNote}
         resourceId={resourceId}
       />

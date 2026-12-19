@@ -46,7 +46,7 @@ export function Preview() {
     <nav className="navbar"><a className="logo"><span className="logo-mark"/><span>Teorem</span></a><span>Fag · Profil</span></nav>
     <main className="note-page">
       <label><input type="checkbox" onChange={event => { failSave = event.target.checked; }}/> Simuler lagringsfeil</label>
-      <EditableNote note={note} subjectCode="TMA4240" isAdmin onNoteUpdated={setNote}/>
+      <EditableNote note={note} subjectCode="TMA4240" canEdit onNoteUpdated={setNote}/>
       <output aria-label="Lagret tittel">{note.title}</output>
     </main>
   </>;

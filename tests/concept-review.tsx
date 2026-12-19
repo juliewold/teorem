@@ -52,7 +52,7 @@ window.fetch = async (input, init) => {
 };
 const root = createRoot(document.getElementById("root")!);
 function renderAccess(user: User | null, isAdmin: boolean, key: string) {
-  flushSync(() => root.render(<AuthContext.Provider value={{ user, isAdmin, role: isAdmin ? "admin" : "user", isLoading: false, signOut: async () => {} }}>
+  flushSync(() => root.render(<AuthContext.Provider value={{ user, isAdmin, canEditCourseContent: isAdmin, role: isAdmin ? "admin" : "user", isLoading: false, signOut: async () => {} }}>
     <MemoryRouter key={key} initialEntries={["/review"]}><Routes>
       <Route path="/review" element={<AdminRoute><ConceptReviewPage /></AdminRoute>} />
       <Route path="*" element={<p>Ingen tilgang</p>} />

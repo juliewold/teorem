@@ -41,9 +41,14 @@ type UpdateNoteInput = {
   title: string;
   description: string;
   content: string;
-  contentJson?: NoteContentJson;
+  // The structured version of `content`. Always sent with the HTML it belongs to. Missing means null,
+  // so an older structured version is never kept next to newer HTML.
+  contentJson?: NoteContentJson | null;
   folderId?: string | null;
   subtopicId?: string | null;
+  // The HTML this edit is based on. The update only applies if the stored HTML still matches it,
+  // so a stale tab cannot overwrite a newer change.
+  expectedContent?: string;
 };
 
 type TopicRelation = {
@@ -347,24 +352,66 @@ export async function updateNote(
     contentJson,
     folderId,
     subtopicId,
+    expectedContent,
   }: UpdateNoteInput,
 ): Promise<DatabaseNote> {
+  if (expectedContent !== undefined) {
+    // Saves only if the stored HTML is still the version this edit started from. The check runs in the
+    // database, so a stale tab cannot overwrite a newer change.
+    const { data: updatedId, error: saveError } = await supabase.rpc(
+      "update_note_if_current",
+      {
+        p_id: id,
+        p_expected_content: expectedContent,
+        p_title: title,
+        p_description: description,
+        p_content: content,
+        p_content_json: contentJson ?? null,
+        p_update_folder: folderId !== undefined,
+        p_folder_id: folderId ?? null,
+        p_update_subtopic: subtopicId !== undefined,
+        p_subtopic_id: subtopicId ?? null,
+      },
+    );
+
+    if (saveError) {
+      throw saveError;
+    }
+
+    if (!updatedId) {
+      throw new Error(
+        "Notatet er endret i en annen fane. Last siden på nytt før du lagrer.",
+      );
+    }
+
+    const { data, error } = await supabase
+      .from("notes")
+      .select(noteSelect)
+      .eq("id", id)
+      .single();
+
+    if (error) {
+      throw error;
+    }
+
+    notifyNotesChanged({ note: mapNoteMetadata(data as NoteRow) });
+
+    return mapDatabaseNote(data as NoteRow);
+  }
+
   const updates: {
     title: string;
     description: string;
     content: string;
-    content_json?: NoteContentJson;
+    content_json: NoteContentJson | null;
     folder_id?: string | null;
     subtopic_id?: string | null;
   } = {
     title,
     description,
     content,
+    content_json: contentJson ?? null,
   };
-
-  if (contentJson !== undefined) {
-    updates.content_json = contentJson;
-  }
 
   if (folderId !== undefined) {
     updates.folder_id = folderId;
@@ -457,15 +504,21 @@ export async function moveNoteToFolder(
   id: string,
   folderId: string | null,
 ): Promise<void> {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("notes")
     .update({
       folder_id: folderId,
     })
-    .eq("id", id);
+    .eq("id", id)
+    .select("id");
 
   if (error) {
     throw error;
+  }
+
+  // An update that touches no row is not a move. Report it instead of letting the list drop the note.
+  if (!data || data.length === 0) {
+    throw new Error("Notatet ble ikke flyttet. Last siden på nytt og prøv igjen.");
   }
 
   notifyNotesChanged();

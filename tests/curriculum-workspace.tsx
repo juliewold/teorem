@@ -167,7 +167,7 @@ export function Navigator() {
 const navigate = (to: string) => router.navigate(to);
 const user = { id: "u1" } as User;
 createRoot(document.getElementById("root")!).render(
-  <AuthContext.Provider value={{ user, isAdmin: false, role: "user", isLoading: false, signOut: async () => {} }}>
+  <AuthContext.Provider value={{ user, isAdmin: false, canEditCourseContent: false, role: "user", isLoading: false, signOut: async () => {} }}>
     <MemoryRouter initialEntries={["/fag/tdt4120/tema"]}><Navigator /><Routes>
       <Route path="/fag/:subjectId/tema" element={<CurriculumLayout />}>
         <Route index element={<CurriculumOverviewPage />} />

@@ -30,7 +30,7 @@ supabase.auth.getUser = async () => ({ data: { user }, error: null });
 supabase.auth.signInWithPassword = (async () => ({ data: { user, session: { access_token: "isolated-token" } }, error: null })) as typeof supabase.auth.signInWithPassword;
 supabase.auth.signOut = async () => ({ error: { message: "Simulated browser cleanup failure" } }) as Awaited<ReturnType<typeof supabase.auth.signOut>>;
 const render = (role: "admin" | "user", signedIn = true) => {
- flushSync(() => root.render(<AuthContext.Provider value={{ user: signedIn ? user : null, role, isAdmin: role === "admin", isLoading: false, signOut: async () => {} }}><SettingsPage key={`${role}-${signedIn}`} /></AuthContext.Provider>));
+ flushSync(() => root.render(<AuthContext.Provider value={{ user: signedIn ? user : null, role, isAdmin: role === "admin", canEditCourseContent: role === "admin", isLoading: false, signOut: async () => {} }}><SettingsPage key={`${role}-${signedIn}`} /></AuthContext.Provider>));
 };
 try {
  check(import.meta.env.VITE_ACCOUNT_DELETION_ENABLED === "true", "UI interaction suite requires the isolated enabled build");

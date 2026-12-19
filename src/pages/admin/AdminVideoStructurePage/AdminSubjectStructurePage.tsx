@@ -7,6 +7,7 @@ import {
   type SyntheticEvent,
 } from "react";
 import { subjects } from "../../../data/subjects";
+import { COURSE_CONTENT_EDITABLE } from "../../../config/courseContentEditing";
 import {
   createSubtopic,
   createTopic,
@@ -545,12 +546,14 @@ export const AdminSubjectStructurePage = () => {
                 <h2>Temaer</h2>
               </div>
 
-              <button type="button" onClick={openCreateTopicForm}>
-                + Nytt tema
-              </button>
+              {COURSE_CONTENT_EDITABLE && (
+                <button type="button" onClick={openCreateTopicForm}>
+                  + Nytt tema
+                </button>
+              )}
             </div>
 
-            {topicFormOpen && (
+            {COURSE_CONTENT_EDITABLE && topicFormOpen && (
               <form
                 className="subject-structure-form"
                 onSubmit={handleTopicSubmit}
@@ -638,23 +641,25 @@ export const AdminSubjectStructurePage = () => {
                       </span>
                     </button>
 
-                    <div className="subject-structure-item-actions">
-                      <button
-                        type="button"
-                        onClick={() => openEditTopicForm(topic)}
-                      >
-                        Rediger
-                      </button>
+                    {COURSE_CONTENT_EDITABLE && (
+                      <div className="subject-structure-item-actions">
+                        <button
+                          type="button"
+                          onClick={() => openEditTopicForm(topic)}
+                        >
+                          Rediger
+                        </button>
 
-                      <button
-                        type="button"
-                        className="subject-structure-delete-button"
-                        disabled={deletingTopicId === topic.id}
-                        onClick={() => handleDeleteTopic(topic)}
-                      >
-                        {deletingTopicId === topic.id ? "Sletter..." : "Slett"}
-                      </button>
-                    </div>
+                        <button
+                          type="button"
+                          className="subject-structure-delete-button"
+                          disabled={deletingTopicId === topic.id}
+                          onClick={() => handleDeleteTopic(topic)}
+                        >
+                          {deletingTopicId === topic.id ? "Sletter..." : "Slett"}
+                        </button>
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>
@@ -669,13 +674,15 @@ export const AdminSubjectStructurePage = () => {
                 <h2>Undertemaer</h2>
               </div>
 
-              <button
-                type="button"
-                onClick={() => openCreateSubtopicForm()}
-                disabled={!selectedTopicId}
-              >
-                + Nytt undertema
-              </button>
+              {COURSE_CONTENT_EDITABLE && (
+                <button
+                  type="button"
+                  onClick={() => openCreateSubtopicForm()}
+                  disabled={!selectedTopicId}
+                >
+                  + Nytt undertema
+                </button>
+              )}
             </div>
 
             {!selectedTopic ? (
@@ -692,7 +699,7 @@ export const AdminSubjectStructurePage = () => {
                   </strong>
                 </div>
 
-                {subtopicFormOpen && (
+                {COURSE_CONTENT_EDITABLE && subtopicFormOpen && (
                   <form
                     className="subject-structure-form"
                     onSubmit={handleSubtopicSubmit}
@@ -788,25 +795,27 @@ export const AdminSubjectStructurePage = () => {
                           <strong>{subtopic.name}</strong>
                         </div>
 
-                        <div className="subject-structure-item-actions">
-                          <button
-                            type="button"
-                            onClick={() => openEditSubtopicForm(subtopic)}
-                          >
-                            Rediger
-                          </button>
+                        {COURSE_CONTENT_EDITABLE && (
+                          <div className="subject-structure-item-actions">
+                            <button
+                              type="button"
+                              onClick={() => openEditSubtopicForm(subtopic)}
+                            >
+                              Rediger
+                            </button>
 
-                          <button
-                            type="button"
-                            className="subject-structure-delete-button"
-                            disabled={deletingSubtopicId === subtopic.id}
-                            onClick={() => handleDeleteSubtopic(subtopic)}
-                          >
-                            {deletingSubtopicId === subtopic.id
-                              ? "Sletter..."
-                              : "Slett"}
-                          </button>
-                        </div>
+                            <button
+                              type="button"
+                              className="subject-structure-delete-button"
+                              disabled={deletingSubtopicId === subtopic.id}
+                              onClick={() => handleDeleteSubtopic(subtopic)}
+                            >
+                              {deletingSubtopicId === subtopic.id
+                                ? "Sletter..."
+                                : "Slett"}
+                            </button>
+                          </div>
+                        )}
                       </article>
                     ))}
                   </div>

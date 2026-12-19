@@ -24,6 +24,6 @@ window.fetch = async (input, init) => {
 const fixtureUser = { id: "layout-test", email: "student@example.test", user_metadata: { full_name: "Teststudent" } } as User;
 export function Preview() {
   const [user, setUser] = useState<User | null>(fixtureUser);
-  return <AuthContext.Provider value={{ user, role: "admin", isAdmin: !!user, isLoading: false, signOut: async () => setUser(null) }}><App /></AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, role: "admin", isAdmin: !!user, canEditCourseContent: !!user, isLoading: false, signOut: async () => setUser(null) }}><App /></AuthContext.Provider>;
 }
 createRoot(document.getElementById("root")!).render(<Preview />);

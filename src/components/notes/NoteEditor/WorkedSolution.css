@@ -1,0 +1,12 @@
+/* Utregning i editoren og i notatvisningen: en avgrenset boks, med vanlig innhold inni. */
+.note-worked-solution {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line, #d6d3d1);
+  border-left: 3px solid var(--line, #d6d3d1);
+  border-radius: 10px;
+}
+
+.note-worked-solution-body > :first-child {
+  margin-top: 0;
+}
