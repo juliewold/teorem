@@ -89,6 +89,8 @@ Migrasjonene:
 2. `database/migrations/20261220_course_content_publisher.sql`: rollen, valgfrie forelesnings- og temanøkler på notater, de publiseringsfunksjonene som trengs, og loggtabellen. Den fjerner ingen rettigheter for app-kontoer. Rollback: `database/rollbacks/20261220_course_content_publisher_rollback.sql`.
 3. `database/migrations/20261221_restrict_course_content_writes.sql`: fjerner skrivetilgangen for `anon` og `authenticated` på de fem tabellene. Den brukes i produksjon først etter godkjenning. Se [Utrulling](#utrulling). Rollback: `database/rollbacks/20261221_restrict_course_content_writes_rollback.sql`.
 
+4. `database/migrations/20261222_restrict_topic_introduction_writes.sql`: fjerner skrivetilgangen for `anon` og `authenticated` på `topic_introductions`. Rollback: `database/rollbacks/20261222_restrict_topic_introduction_writes_rollback.sql`. Den brukes i produksjon bare etter egen godkjenning.
+
 Rollbacken for migrasjon 2 fjerner publiseringsobjektene og kolonnene `lecture_key` og `theme_no`. Den gir ikke tilbake skrivetilgang. Kjør rollbacken for migrasjon 3 først, hvis begrensningen er brukt.
 
 ## Redigering i appen
@@ -103,7 +105,8 @@ Flagget er bare en visning. Databasen er sikkerhetsgrensen. Se også [Utrulling]
 - `src/config/courseContentEditing.ts`: flagget.
 - `src/context/AuthContext`: `canEditCourseContent` er `isAdmin` og flagget.
 - Brukt i: notatkort og notatmeny (`NoteMenu`), notatoversikt og mappeoversikt (`NotesPage`, `FolderPage`), notatsiden og PDF-sammendraget (`EditableNote`, `PdfViewerPage`), skrevet-løsning-panelet i eksamen (`ExamNotesPanel`), admin-notatskjermen (`AdminNotesPage`) og fagstrukturskjermen (`AdminSubjectStructurePage`).
-- Ikke endret: kalenderen, konseptgjennomgangen, eksamenskoblinger (`exam_task_notes`) og temaintroduksjoner (`topic_introductions`). Disse tabellene er ikke begrenset.
+- Ikke endret: kalenderen, konseptgjennomgangen og eksamenskoblinger (`exam_task_notes`). Disse tabellene er ikke begrenset.
+- Begrenset av migrasjon 4 (`20261222`): temaintroduksjoner (`topic_introductions`). Administratorer kan ikke skrive direkte mot tabellen. Redigering skjer lokalt, og publisering av introduksjoner er ikke bygget ennå.
 
 Fagstrukturskjermen brukes også til videoer, PDF-er og flashcards, fordi temaer og undertemaer er delt. Endringer i strukturen gjelder derfor også disse.
 
@@ -184,6 +187,8 @@ Migrasjon 3 og produksjonsbygget med `VITE_COURSE_CONTENT_EDITABLE=false` ligger
 
 - `tests/course-content-write-lock.test.mjs`: kontrollerer at produksjonsbygget setter flagget til `false`, at redigering er på som standard lokalt, og at migrasjon 3 og rollbacken dekker de fem tabellene.
 - `database/tests/20261221_restrict_course_content_writes_test.sql`: tester rettighetene for `anon`, `authenticated` og `content_publisher`, og at administratorer ikke kan skrive via REST. Kjøres bare mot et stack der migrasjon 3 skal være brukt, aldri mot arbeidsmiljøet.
+- `tests/topic-introduction-write-lock.test.mjs`: kontrollerer migrasjon 4, rollbacken og at temasiden bare tilbyr redigering når flagget er på.
+- `database/tests/20261222_restrict_topic_introduction_writes_test.sql`: tester at `anon` og `authenticated` ikke kan skrive `topic_introductions`, og at lesing fungerer. Kjøres bare mot et stack der migrasjon 4 skal være brukt.
 - `scripts/notes/check-access.py`: viser tilgangene i det lokale stacket. Skrivetilgangen for `anon` og `authenticated` er først begrenset etter migrasjon 3, så resultatet for skriving forventes først da.
 
 ## Åpne punkter
