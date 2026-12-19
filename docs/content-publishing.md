@@ -87,7 +87,7 @@ Migrasjonene:
 
 1. `database/migrations/20261219_revoke_anon_account_functions.sql`: fjerner EXECUTE fra `anon` på kontofunksjonene. Rollback: `database/rollbacks/20261219_revoke_anon_account_functions_rollback.sql`.
 2. `database/migrations/20261220_course_content_publisher.sql`: rollen, valgfrie forelesnings- og temanøkler på notater, de publiseringsfunksjonene som trengs, og loggtabellen. Den fjerner ingen rettigheter for app-kontoer. Rollback: `database/rollbacks/20261220_course_content_publisher_rollback.sql`.
-3. `database/migrations/20261221_restrict_course_content_writes.sql`: fjerner skrivetilgangen for `anon` og `authenticated` på de fem tabellene. Den er ikke med i denne endringen. Se [Utrulling](#utrulling). Rollback: `database/rollbacks/20261221_restrict_course_content_writes_rollback.sql`.
+3. `database/migrations/20261221_restrict_course_content_writes.sql`: fjerner skrivetilgangen for `anon` og `authenticated` på de fem tabellene. Den brukes i produksjon først etter godkjenning. Se [Utrulling](#utrulling). Rollback: `database/rollbacks/20261221_restrict_course_content_writes_rollback.sql`.
 
 Rollbacken for migrasjon 2 fjerner publiseringsobjektene og kolonnene `lecture_key` og `theme_no`. Den gir ikke tilbake skrivetilgang. Kjør rollbacken for migrasjon 3 først, hvis begrensningen er brukt.
 
@@ -96,7 +96,7 @@ Rollbacken for migrasjon 2 fjerner publiseringsobjektene og kolonnene `lecture_k
 Redigeringskontrollene vises for administratorer. Dette styres av flagget `VITE_COURSE_CONTENT_EDITABLE`:
 
 - Standard er redigering på, slik at dagens oppførsel bevares.
-- `VITE_COURSE_CONTENT_EDITABLE=false` ved bygging skjuler kontrollene. Produksjonsbygget skal bruke dette når migrasjon 3 er brukt.
+- `VITE_COURSE_CONTENT_EDITABLE=false` ved bygging skjuler kontrollene. Produksjonsbygget i `.github/workflows/deploy.yml` setter dette hardkodet, ikke via en repo-variabel, så det ikke kan slås på ved en feil.
 
 Flagget er bare en visning. Databasen er sikkerhetsgrensen. Se også [Utrulling](#utrulling).
 
@@ -171,7 +171,7 @@ Migrasjonene og appen må rulles ut i denne rekkefølgen i produksjon. Hvert ste
 3. **Ny app rulles ut** med redigeringskontrollene slik de er.
 4. **Migrasjon 3 (`20261221`) brukes i produksjon etter at den nye appen er ute og kontrollert.** Produksjonsbygget må samtidig settes med `VITE_COURSE_CONTENT_EDITABLE=false`. Før det fører migrasjon 3 til at administratorer ikke kan lagre notater i produksjon.
 
-Migrasjon 3 er ikke med i denne endringen. Den ligger i en egen pull request, og er ikke brukt noe sted ennå.
+Migrasjon 3 og produksjonsbygget med `VITE_COURSE_CONTENT_EDITABLE=false` ligger i samme pull request. Migrasjon 3 er ikke brukt i produksjon. Den skal ikke brukes før pull requesten er godkjent og produksjonsbygget med flagget er ute.
 
 ## Tester
 
@@ -182,6 +182,8 @@ Migrasjon 3 er ikke med i denne endringen. Den ligger i en egen pull request, og
   docker exec -i <container> psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 -f - < database/tests/20261220_course_content_publisher_test.sql
   ```
 
+- `tests/course-content-write-lock.test.mjs`: kontrollerer at produksjonsbygget setter flagget til `false`, at redigering er på som standard lokalt, og at migrasjon 3 og rollbacken dekker de fem tabellene.
+- `database/tests/20261221_restrict_course_content_writes_test.sql`: tester rettighetene for `anon`, `authenticated` og `content_publisher`, og at administratorer ikke kan skrive via REST. Kjøres bare mot et stack der migrasjon 3 skal være brukt, aldri mot arbeidsmiljøet.
 - `scripts/notes/check-access.py`: viser tilgangene i det lokale stacket. Skrivetilgangen for `anon` og `authenticated` er først begrenset etter migrasjon 3, så resultatet for skriving forventes først da.
 
 ## Åpne punkter
