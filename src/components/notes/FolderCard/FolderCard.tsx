@@ -44,7 +44,7 @@ export const FolderCard = ({
   onFolderUpdated,
   onFolderDeleted,
 }: FolderCardProps) => {
-  const { isAdmin } = useContext(AuthContext);
+  const { canEditCourseContent } = useContext(AuthContext);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const [activeModal, setActiveModal] = useState<FolderModal | null>(null);
@@ -110,7 +110,7 @@ export const FolderCard = ({
   };
 
   const handleCreateSubfolder = async (name: string) => {
-    if (!isAdmin) return;
+    if (!canEditCourseContent) return;
 
     const createdFolder = await createNoteFolder(subjectId, name, null, folder.id);
 
@@ -119,7 +119,7 @@ export const FolderCard = ({
   };
 
   const handleRename = async (name: string) => {
-    if (!isAdmin) return;
+    if (!canEditCourseContent) return;
 
     await updateNoteFolder(folder.id, name);
 
@@ -131,7 +131,7 @@ export const FolderCard = ({
   };
 
   const handleMove = async (parentId: string | null) => {
-    if (!isAdmin) return;
+    if (!canEditCourseContent) return;
 
     await updateNoteFolderParent(folder.id, parentId);
 
@@ -143,7 +143,7 @@ export const FolderCard = ({
   };
 
   const handleDelete = async () => {
-    if (!isAdmin) return;
+    if (!canEditCourseContent) return;
     try {
       setIsDeleteLoading(true);
       setDeleteErrorMessage("");
@@ -194,7 +194,7 @@ export const FolderCard = ({
           </span>
         </Link>
 
-        {isAdmin && <div className="folder-card-menu" ref={menuRef}>
+        {canEditCourseContent && <div className="folder-card-menu" ref={menuRef}>
           <button
             type="button"
             className="folder-card-menu-button"
@@ -236,7 +236,7 @@ export const FolderCard = ({
         </div>}
       </div>
 
-      {isAdmin && activeModal === "create" && (
+      {canEditCourseContent && activeModal === "create" && (
         <FolderNameModal
           idPrefix={`create-subfolder-${folder.id}`}
           label="Ny undermappe"
@@ -251,7 +251,7 @@ export const FolderCard = ({
         />
       )}
 
-      {isAdmin && activeModal === "rename" && (
+      {canEditCourseContent && activeModal === "rename" && (
         <FolderNameModal
           idPrefix={`rename-folder-${folder.id}`}
           label="Mappe"
@@ -266,7 +266,7 @@ export const FolderCard = ({
         />
       )}
 
-      {isAdmin && activeModal === "move" && (
+      {canEditCourseContent && activeModal === "move" && (
         <FolderMoveModal
           folder={folder}
           allFolders={allFolders}
@@ -275,7 +275,7 @@ export const FolderCard = ({
         />
       )}
 
-      {isAdmin && activeModal === "delete" && (
+      {canEditCourseContent && activeModal === "delete" && (
         <div
           className="folder-modal-backdrop"
           onMouseDown={(event) => {
