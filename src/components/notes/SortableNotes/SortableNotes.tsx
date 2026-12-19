@@ -16,7 +16,7 @@ type Props = {
 };
 
 export const SortableNotes = ({ subjectId, folderId, className, notes, enabled, onReordered, children }: Props) => {
-  const { isAdmin } = useContext(AuthContext);
+  const { canEditCourseContent } = useContext(AuthContext);
   const drag = useRef<{ source: string; target: string } | null>(null);
   const pending = useRef(false);
   const [target, setTarget] = useState<string | null>(null);
@@ -24,7 +24,7 @@ export const SortableNotes = ({ subjectId, folderId, className, notes, enabled, 
   const [message, setMessage] = useState("");
   const cancel = () => { drag.current = null; setTarget(null); };
   const save = async (source: string, destination: string) => {
-    if (!isAdmin || !enabled || pending.current || source === destination) return;
+    if (!canEditCourseContent || !enabled || pending.current || source === destination) return;
     pending.current = true;
     setSaving(true);
     setMessage("");
@@ -47,7 +47,7 @@ export const SortableNotes = ({ subjectId, folderId, className, notes, enabled, 
       {notes.map((note, index) => <div key={note.id} data-note-id={note.id}
         className={`sortable-note${target === note.id ? " is-drop-target" : ""}`}>
         {children(note)}
-        {isAdmin && enabled && notes.length > 1 && <button type="button" className="note-drag-handle"
+        {canEditCourseContent && enabled && notes.length > 1 && <button type="button" className="note-drag-handle"
           aria-label={`Flytt ${note.title}`} title="Dra for å flytte. Bruk piltaster med tastatur."
           disabled={saving}
           onPointerDown={event => {
