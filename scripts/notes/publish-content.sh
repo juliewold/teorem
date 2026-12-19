@@ -7,6 +7,7 @@
 #   structure/topics.tsv       temaer (topics)
 #   structure/subtopics.tsv    undertemaer (subtopics), med tema
 #   structure/folders.tsv      mapper (note_folders), med tema, foreldermappe, rekkefølge og farge
+#   structure/topic_introductions.tsv  valgfri: temaintroduksjon per tema, med en tekstfil (introductions/*.txt)
 #
 # Alle rader har id-er. Publisering oppdaterer rader med samme id og lager nye rader med nye id-er.
 # Den sletter ingen temaer, undertemaer, mapper eller notater. Koblingene mellom et notat og dets
@@ -104,6 +105,9 @@ MANIFEST_HEADER = ["id", "subject", "slug", "title", "description", "file", "fol
 TOPIC_HEADER = ["id", "subject", "name", "sort_order"]
 SUBTOPIC_HEADER = ["id", "topic_id", "name", "sort_order"]
 FOLDER_HEADER = ["id", "subject", "name", "topic_id", "parent_id", "sort_order", "color_index"]
+INTRODUCTION_HEADER = ["topic_id", "file"]
+INTRODUCTION_FILE = re.compile(r"^introductions/[a-z0-9][a-z0-9._-]*\.txt$")
+INTRODUCTION_MAX = 3000
 
 
 def fail(message):
@@ -230,6 +234,35 @@ while pending:
 # --- Notes -----------------------------------------------------------------------------------------
 notes = []
 seen_ids, seen_keys, seen_files, seen_lecture = set(), set(), set(), set()
+# Introductions are optional. A topic without a row keeps its stored introduction.
+introductions = {}
+if os.path.isfile(os.path.join(store, "structure/topic_introductions.tsv")):
+    for number, row in read_table("structure/topic_introductions.tsv", INTRODUCTION_HEADER):
+        where = f"structure/topic_introductions.tsv linje {number}"
+        topic_id = check_uuid(where, "topic_id", row["topic_id"])
+        if topic_id not in topics:
+            fail(f"{where}: tema {topic_id} finnes ikke i structure/topics.tsv")
+        if topic_id in introductions:
+            fail(f"{where}: tema {topic_id} har flere introduksjoner")
+        if not INTRODUCTION_FILE.match(row["file"]):
+            fail(f"{where}: ugyldig filnavn {row['file']!r}, forventet introductions/<navn>.txt")
+        path = os.path.join(store, row["file"])
+        if not os.path.isfile(path):
+            fail(f"{where}: fant ikke {row['file']}")
+        raw = open(path, "rb").read()
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            fail(f"{row['file']} må være UTF-8")
+        if "\r" in text:
+            fail(f"{row['file']} må bruke LF-linjeskift, ikke CRLF")
+        if "\x00" in text:
+            fail(f"{row['file']} inneholder NUL-tegn")
+        if len(text) > INTRODUCTION_MAX:
+            fail(f"{where}: introduksjonen er lengre enn {INTRODUCTION_MAX} tegn")
+        check_text(where, "introduksjon", text, allow_empty=True)
+        introductions[topic_id] = text
+
 for number, row in read_table("manifest.tsv", MANIFEST_HEADER):
     where = f"manifest.tsv linje {number}"
     note_id = check_uuid(where, "id", row["id"])
@@ -349,6 +382,9 @@ with open(sql_path, "w", encoding="utf-8") as out:
     for topic_id, t in topics.items():
         out.write(f"select 'topic {topic_id}: ' || public.publish_course_topic('{topic_id}'::uuid, "
                   f"{lit(t['subject'])}, {dollar(t['name'])}, {t['sort_order']}, {lit(revision)});\n")
+    for topic_id, text in introductions.items():
+        out.write(f"select 'introduction {topic_id}: ' || public.publish_course_topic_introduction('{topic_id}'::uuid, "
+                  f"{dollar(text)}, {lit(revision)});\n")
     for subtopic_id, s in subtopics.items():
         out.write(f"select 'subtopic {subtopic_id}: ' || public.publish_course_subtopic('{subtopic_id}'::uuid, "
                   f"'{s['topic_id']}'::uuid, {dollar(s['name'])}, {s['sort_order']}, {lit(revision)});\n")
