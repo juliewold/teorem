@@ -90,7 +90,7 @@ const [{ default: App }, { AuthContext }] = await Promise.all([
   import("../src/context/AuthContext/AuthContext"),
 ]);
 createRoot(document.getElementById("root")!).render(
-  <AuthContext.Provider value={{ user, role: "admin", isAdmin: true, isLoading: false, signOut: async () => {} }}>
+  <AuthContext.Provider value={{ user, role: "admin", isAdmin: true, canEditCourseContent: true, isLoading: false, signOut: async () => {} }}>
     <App />
   </AuthContext.Provider>,
 );

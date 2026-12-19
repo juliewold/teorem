@@ -24,7 +24,7 @@ export function PdfSummaryNavigationPreview() {
       <ReadOnlyNote content={content}/>
     </main>
     <PdfSummaryModal isOpen={open} onClose={() => setOpen(false)}>
-      <EditableNote note={note} subjectCode="TMA4240" isAdmin onNoteUpdated={() => {}} showClassification={false}/>
+      <EditableNote note={note} subjectCode="TMA4240" canEdit onNoteUpdated={() => {}} showClassification={false}/>
     </PdfSummaryModal>
   </>;
 }

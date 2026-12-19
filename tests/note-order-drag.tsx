@@ -16,7 +16,7 @@ window.fetch = async (input, options) => {
 try {
   let done!: (ids: string) => void;
   const saved = new Promise<string>(resolve => { done = resolve; });
-  flushSync(() => root.render(<AuthContext.Provider value={{user:null,role:'admin',isAdmin:true,isLoading:false,signOut:async()=>{}}}>
+  flushSync(() => root.render(<AuthContext.Provider value={{user:null,role:'admin',isAdmin:true,canEditCourseContent:true,isLoading:false,signOut:async()=>{}}}>
     <SortableNotes subjectId="subject" folderId={null} notes={notes} enabled className="test-notes" onReordered={items=>done(items.map(n=>n.id).join(','))}>
       {note=><div style={{height:60,paddingLeft:40}}>{note.title}</div>}
     </SortableNotes>

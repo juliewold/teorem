@@ -59,4 +59,4 @@ window.fetch = async (input, init) => {
 const isAdmin = new URLSearchParams(location.search).get("role") !== "user";
 const user = { id: "sidebar-test", email: "student@example.test", user_metadata: {} } as User;
 if (!location.hash) location.hash = "#/fag/tma4240/notater";
-createRoot(document.getElementById("root")!).render(<AuthContext.Provider value={{ user, role: isAdmin ? "admin" : "user", isAdmin, isLoading: false, signOut: async () => {} }}><App /></AuthContext.Provider>);
+createRoot(document.getElementById("root")!).render(<AuthContext.Provider value={{ user, role: isAdmin ? "admin" : "user", isAdmin, canEditCourseContent: isAdmin, isLoading: false, signOut: async () => {} }}><App /></AuthContext.Provider>);

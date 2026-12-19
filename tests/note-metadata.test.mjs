@@ -92,6 +92,58 @@ for (const name of ['createNote', 'updateNote']) {
     } finally { globalThis.window = previousWindow; }
   });
 }
+test('updateNote always sends content_json with its HTML, and saves over the expected version through the database', async () => {
+  const previousWindow = globalThis.window;
+  const previousRpc = globalThis.__metadataTestClient.rpc;
+  globalThis.window = new EventTarget();
+  const rpcCalls = [];
+  let rpcResult = { data: 'b', error: null };
+  globalThis.__metadataTestClient.rpc = (...args) => { rpcCalls.push(args); return Promise.resolve(rpcResult); };
+  try {
+    // Without a base version the update still clears a stale structured version.
+    reset(row);
+    await service.updateNote('b', { title: 'T', description: 'D', content: '<p>new</p>' });
+    assert.equal(calls.find(call => call[0] === 'update')[1].content_json, null);
+    assert.equal(rpcCalls.length, 0);
+
+    // With a base version the database checks that exact HTML and the structured version is saved with it.
+    reset(row);
+    await service.updateNote('b', { title: 'T', description: 'D', content: '<p>new</p>', contentJson: { type: 'doc' }, expectedContent: '<p>old</p>' });
+    assert.equal(rpcCalls.length, 1);
+    assert.equal(rpcCalls[0][0], 'update_note_if_current');
+    assert.equal(rpcCalls[0][1].p_expected_content, '<p>old</p>');
+    assert.deepEqual(rpcCalls[0][1].p_content_json, { type: 'doc' });
+    assert.equal(rpcCalls[0][1].p_id, 'b');
+    // The expected HTML is in the request body, never in a query string.
+    assert.ok(!calls.some(call => call[0] === 'eq' && call[1] === 'content'));
+
+    // When the stored HTML has changed, the user gets a clear message and nothing is saved.
+    rpcResult = { data: null, error: null };
+    await assert.rejects(
+      service.updateNote('b', { title: 'T', description: 'D', content: '<p>new</p>', expectedContent: '<p>old</p>' }),
+      /endret i en annen fane/,
+    );
+  } finally {
+    globalThis.window = previousWindow;
+    globalThis.__metadataTestClient.rpc = previousRpc;
+  }
+});
+test('moving a note reports a real change only, and refuses an update that touched no row', async () => {
+  const previousWindow = globalThis.window;
+  globalThis.window = { dispatchEvent: () => true };
+  try {
+    reset([{ id: 'n1' }]);
+    await service.moveNoteToFolder('n1', null);
+    assert.ok(calls.some(([method, values]) => method === 'update' && values.folder_id === null && 'folder_id' in values));
+    assert.ok(calls.some(([method, value]) => method === 'select' && value === 'id'));
+
+    reset([]);
+    await assert.rejects(service.moveNoteToFolder('n1', 'f2'), /ikke flyttet/);
+  } finally {
+    globalThis.window = previousWindow;
+  }
+});
+
 test('single-note reads retain missing-note and null-content behavior', async () => {
   reset(null); assert.equal(await service.getNoteById('missing'), null);
   reset({ ...row, content: null, content_json: null, subtopics: { id: 'sub', name: 'Subtopic', topics: { id: 'topic', name: 'Topic' } } });

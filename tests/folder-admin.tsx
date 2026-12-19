@@ -6,7 +6,7 @@ import { SortableFolders } from '../src/components/notes/SortableFolders/Sortabl
 const folders = ['a', 'b'].map((id, i) => ({id, subjectId:'subject', name:id, createdAt:id, topicId:null, topicName:null, colorIndex:i, sortOrder:i}));
 for (const isAdmin of [false, true]) {
   const element = document.createElement('div');
-  element.innerHTML = renderToStaticMarkup(<AuthContext.Provider value={{ user:null, role:isAdmin ? 'admin' : 'user', isAdmin, isLoading:false, signOut:async()=>{} }}>
+  element.innerHTML = renderToStaticMarkup(<AuthContext.Provider value={{ user:null, role:isAdmin ? 'admin' : 'user', isAdmin, canEditCourseContent: isAdmin, isLoading:false, signOut:async()=>{} }}>
     <MemoryRouter><SortableFolders subjectId="subject" folders={folders} enabled={true} onReordered={()=>{}}>
       {folder=><FolderCard folder={folder} subjectId="subject" noteCount={1} onFolderUpdated={()=>{}} onFolderDeleted={()=>{}} />}
     </SortableFolders></MemoryRouter>

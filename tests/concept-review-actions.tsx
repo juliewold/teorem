@@ -15,7 +15,7 @@ window.fetch = async (_input, init) => {
   writes.push(JSON.parse(String(init?.body)));
   return fail ? Response.json({ message: "Begrepet refereres fra notatdata" }, { status: 400 }) : new Response(null, { status: 204 });
 };
-function render(admin: boolean, key: string) { flushSync(() => root.render(<AuthContext.Provider value={{ user: null, role: admin ? "admin" : "user", isAdmin: admin, isLoading: false, signOut: async () => {} }}><ConceptReviewActions key={key} concept={concept} onChange={value => { changed = value; }} /></AuthContext.Provider>)); }
+function render(admin: boolean, key: string) { flushSync(() => root.render(<AuthContext.Provider value={{ user: null, role: admin ? "admin" : "user", isAdmin: admin, canEditCourseContent: admin, isLoading: false, signOut: async () => {} }}><ConceptReviewActions key={key} concept={concept} onChange={value => { changed = value; }} /></AuthContext.Provider>)); }
 function click(label: string) { const button = [...document.querySelectorAll('button')].find(item => item.textContent === label)!; flushSync(() => button.click()); }
 function input(value: string) {
   const field = document.querySelector('input')!;
