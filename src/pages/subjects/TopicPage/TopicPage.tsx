@@ -17,7 +17,7 @@ export const TopicPage = () => {
 };
 
 function TopicDetails({ subjectId, topicId }: { subjectId?: string; topicId?: string }) {
-  const { isAdmin } = useContext(AuthContext);
+  const { canEditCourseContent } = useContext(AuthContext);
   const { pathname, search } = useLocation();
   const [data, setData] = useState<LearningData | null>(null);
   useRememberLearning(subjectId, data?.topic.name);
@@ -36,7 +36,7 @@ function TopicDetails({ subjectId, topicId }: { subjectId?: string; topicId?: st
   }, [subjectId, topicId]);
 
   async function save() {
-    if (!isAdmin || !topicId || !data) return;
+    if (!canEditCourseContent || !topicId || !data) return;
     setSaving(true); setSaveMessage("");
     try {
       const introduction = await saveTopicIntroduction(topicId, draft);
@@ -52,13 +52,13 @@ function TopicDetails({ subjectId, topicId }: { subjectId?: string; topicId?: st
     {error ? <p role="alert">{error}</p> : !data ? <LoadingPlaceholder label="Laster tema..." /> : <>
       <header><p className="learning-label">Tema</p><h1>{data.topic.name}</h1>
         {data.introductionError && <p role="alert">{data.introductionError}</p>}
-        {editing && isAdmin ? <form className="topic-introduction-editor" onSubmit={event => { event.preventDefault(); void save(); }}>
+        {editing && canEditCourseContent ? <form className="topic-introduction-editor" onSubmit={event => { event.preventDefault(); void save(); }}>
           <label htmlFor="topic-introduction">Kort introduksjon</label>
           <textarea id="topic-introduction" value={draft} maxLength={3000} rows={5} disabled={saving} onChange={event => setDraft(event.target.value)} />
           <div><button disabled={saving} type="submit">{saving ? "Lagrer…" : "Lagre"}</button>{" "}<button type="button" disabled={saving} onClick={() => { setDraft(data.introduction); setEditing(false); }}>Avbryt</button></div>
         </form> : <>
           {data.introduction && <p className="topic-introduction"><MathText>{data.introduction}</MathText></p>}
-          {isAdmin && !data.introductionError && <button className="topic-introduction-control" type="button" onClick={() => { setDraft(data.introduction); setSaveMessage(""); setEditing(true); }}>{data.introduction ? "Rediger introduksjon" : "Legg til introduksjon"}</button>}
+          {canEditCourseContent && !data.introductionError && <button className="topic-introduction-control" type="button" onClick={() => { setDraft(data.introduction); setSaveMessage(""); setEditing(true); }}>{data.introduction ? "Rediger introduksjon" : "Legg til introduksjon"}</button>}
         </>}
         {saveMessage && <p role="status">{saveMessage}</p>}
       </header>
