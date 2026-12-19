@@ -147,3 +147,15 @@ export function MtCasesFig() {
     </div>
   );
 }
+
+// Tre faste oppsett av rekursjonstreet, brukt i Rekurrenser. De registreres som simuleringer i notatene, og
+// hver har sin egen funksjon fordi split og f er funksjoner som ikke kan lagres i notatet.
+export function RekurrensTreMinusEn() {
+  return <RekTreeFig n={5} split={s => (s > 1 ? [s - 1] : [])} f={() => 1} aName="1" sizeTex="n − i" costTex="1" />;
+}
+export function RekurrensTreToDeler() {
+  return <RekTreeFig n={8} split={s => (s > 1 ? [s / 2, s / 2] : [])} f={s => s} aName="2" />;
+}
+export function RekurrensTreEnDel() {
+  return <RekTreeFig n={8} split={s => (s > 1 ? [s / 2] : [])} f={() => 1} aName="1" />;
+}

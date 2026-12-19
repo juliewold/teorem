@@ -3,7 +3,20 @@ import "./NoteEditor.css";
 import "katex/dist/katex.min.css";
 import { Callout, type CalloutType } from "./Callout";
 import { ExamMark } from "./ExamMark";
+import {
+  BoldAsB,
+  GenericBlockContainer,
+  GenericSpan,
+  GenericTextBlock,
+  KeepClassAndStyle,
+  KeepListItemText,
+  KeepTableCellText,
+  KeepTableHeaderText,
+} from "./GenericHtml";
 import { ExamMarkControls } from "./ExamMarkControls";
+import { NoteSimulation } from "./NoteSimulation";
+import { WorkedSolution } from "./WorkedSolution";
+import { StepperTable } from "./StepperTable";
 import { ConceptLink } from "../../concepts/ConceptLink/ConceptLink";
 import { ConceptPicker } from "../../concepts/ConceptPicker/ConceptPicker";
 
@@ -76,6 +89,8 @@ const EXAM_CALLOUT_BUTTONS: { type: CalloutType; label: string; icon: typeof Fil
 
 type NoteEditorProps = {
   value: string;
+  // Faget notatet hører til. Bare simuleringer for faget vises i slash-menyen.
+  subjectId: string;
   header?: ReactNode;
   onChange: (value: string, contentJson: NoteContentJson) => void;
 };
@@ -104,7 +119,7 @@ type FormulaControlsPosition = {
   top: number;
 };
 
-export const NoteEditor = ({ value, onChange, header }: NoteEditorProps) => {
+export const NoteEditor = ({ value, onChange, header, subjectId }: NoteEditorProps) => {
   const outlineId = useId();
   const importInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -189,7 +204,11 @@ export const NoteEditor = ({ value, onChange, header }: NoteEditorProps) => {
       createHeadingAnchors(outlineId),
       StarterKit.configure({
         codeBlock: false,
+        bold: false,
+        listItem: false,
       }),
+      BoldAsB,
+      KeepListItemText,
 
       CodeBlockLowlight.configure({
         lowlight,
@@ -224,12 +243,23 @@ export const NoteEditor = ({ value, onChange, header }: NoteEditorProps) => {
             class: "note-table",
           },
         },
+        tableCell: false,
+        tableHeader: false,
       }),
+      KeepTableCellText,
+      KeepTableHeaderText,
 
       Callout,
+      NoteSimulation,
+      WorkedSolution,
+      StepperTable,
       ExamMark,
       ConceptLink,
       FormulaConceptLink,
+      GenericTextBlock,
+      GenericBlockContainer,
+      GenericSpan,
+      KeepClassAndStyle,
     ],
 
     content: value,
@@ -248,7 +278,7 @@ export const NoteEditor = ({ value, onChange, header }: NoteEditorProps) => {
         }
 
         if (currentSlashMenu) {
-          const items = filterSlashCommands(currentSlashMenu.query);
+          const items = filterSlashCommands(currentSlashMenu.query, subjectId);
 
           if (event.key === "ArrowDown") {
             event.preventDefault();
@@ -710,7 +740,7 @@ export const NoteEditor = ({ value, onChange, header }: NoteEditorProps) => {
         return;
       }
 
-      const items = filterSlashCommands(currentSlashMenu.query);
+      const items = filterSlashCommands(currentSlashMenu.query, subjectId);
 
       if (event.key === "ArrowDown") {
         event.preventDefault();
@@ -819,14 +849,14 @@ export const NoteEditor = ({ value, onChange, header }: NoteEditorProps) => {
         true,
       );
     };
-  }, [editor]);
+  }, [editor, subjectId]);
 
   if (!editor) {
     return null;
   }
 
   const isInsideTable = editor.isActive("table");
-  const slashItems = filterSlashCommands(slashMenu?.query ?? "");
+  const slashItems = filterSlashCommands(slashMenu?.query ?? "", subjectId);
 
   const slashMenuLeft = slashMenu
     ? Math.max(12, Math.min(slashMenu.left, window.innerWidth - 344))
