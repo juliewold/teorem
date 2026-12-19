@@ -4,6 +4,7 @@ import "./AdminNotesPage.css";
 import { NoteEditor } from "../../../components/notes/NoteEditor/NoteEditor";
 import { subjects } from "../../../data/subjects";
 import { useAdminNotes } from "../../../hooks/admin/useAdminNotes";
+import { COURSE_CONTENT_EDITABLE } from "../../../config/courseContentEditing";
 
 export const AdminNotesPage = () => {
   const {
@@ -63,9 +64,18 @@ export const AdminNotesPage = () => {
       <h1>Administrer notater</h1>
 
       <p className="page-description">
-        Opprett, rediger og slett notater på nettsiden.
+        {COURSE_CONTENT_EDITABLE
+          ? "Opprett, rediger og slett notater på nettsiden."
+          : "Se publiserte notater. Kursinnhold er skrivebeskyttet på nettsiden."}
       </p>
 
+      {!COURSE_CONTENT_EDITABLE && (
+        <p className="admin-note-readonly">
+          Endringer gjøres i det lokale arbeidsmiljøet og publiseres derfra.
+        </p>
+      )}
+
+      {COURSE_CONTENT_EDITABLE && (
       <section className="admin-note-card admin-note-editor-card">
         <h2>{editingNote ? "Rediger notat" : "Opprett nytt notat"}</h2>
 
@@ -173,7 +183,7 @@ export const AdminNotesPage = () => {
           </div>
 
           <div className="admin-note-editor-section">
-            <NoteEditor value={content} onChange={setContent} />
+            <NoteEditor value={content} onChange={setContent} subjectId={subjectId ?? ""} />
           </div>
 
           {errorMessage && (
@@ -210,6 +220,7 @@ export const AdminNotesPage = () => {
           </div>
         </form>
       </section>
+      )}
 
       <section className="admin-note-card uploaded-notes-section">
         <h2>Opprettede notater</h2>
@@ -246,22 +257,26 @@ export const AdminNotesPage = () => {
                     Åpne
                   </a>
 
-                  <button
-                    type="button"
-                    className="edit-note-button"
-                    onClick={() => handleEdit(note)}
-                  >
-                    Rediger
-                  </button>
+                  {COURSE_CONTENT_EDITABLE && (
+                    <>
+                      <button
+                        type="button"
+                        className="edit-note-button"
+                        onClick={() => handleEdit(note)}
+                      >
+                        Rediger
+                      </button>
 
-                  <button
-                    type="button"
-                    className="delete-note-button"
-                    disabled={deletingNoteId === note.id}
-                    onClick={() => handleDelete(note)}
-                  >
-                    {deletingNoteId === note.id ? "Sletter..." : "Slett"}
-                  </button>
+                      <button
+                        type="button"
+                        className="delete-note-button"
+                        disabled={deletingNoteId === note.id}
+                        onClick={() => handleDelete(note)}
+                      >
+                        {deletingNoteId === note.id ? "Sletter..." : "Slett"}
+                      </button>
+                    </>
+                  )}
                 </div>
               </article>
             ))}

@@ -34,7 +34,7 @@ export const NoteMenu = ({
   currentFolderId,
   onNoteChanged,
 }: NoteMenuProps) => {
-  const { isAdmin } = useContext(AuthContext);
+  const { canEditCourseContent } = useContext(AuthContext);
   const [isOpen, setIsOpen] = useState(false);
 
   const [isMoveModalOpen, setIsMoveModalOpen] = useState(false);
@@ -138,7 +138,12 @@ export const NoteMenu = ({
   };
 
   const handleMove = async () => {
-    if (!isAdmin) return;
+    if (!canEditCourseContent) return;
+    // Keeping the note where it is is not a move: close without a change, so the list keeps the note.
+    if (selectedFolderId === currentFolderId) {
+      setIsMoveModalOpen(false);
+      return;
+    }
     setIsMoving(true);
 
     try {
@@ -161,7 +166,7 @@ export const NoteMenu = ({
   };
 
   const handleRename = async () => {
-    if (!isAdmin) return;
+    if (!canEditCourseContent) return;
     const trimmedTitle = newTitle.trim();
 
     if (!trimmedTitle) {
@@ -193,7 +198,7 @@ export const NoteMenu = ({
   };
 
   const handleDelete = async () => {
-    if (!isAdmin) return;
+    if (!canEditCourseContent) return;
     setIsDeleting(true);
 
     try {
@@ -215,7 +220,7 @@ export const NoteMenu = ({
     }
   };
 
-  if (!isAdmin) return null;
+  if (!canEditCourseContent) return null;
 
   return (
     <>

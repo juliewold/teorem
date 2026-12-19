@@ -1,8 +1,9 @@
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import "./ExamNotesPanel.css";
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { FileText, Link2, Plus, Search, Unlink } from "lucide-react";
+import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { EditableNote } from "../../notes/EditableNote/EditableNote";
 import {
   getNoteById,
@@ -47,6 +48,7 @@ export const ExamNotesPanel = ({
   isAdmin,
   onLinksChanged,
 }: Props) => {
+  const { canEditCourseContent } = useContext(AuthContext);
   const [loadedNote, setLoadedNote] = useState<DatabaseNote | null>(null);
   const [noteError, setNoteError] = useState("");
 
@@ -247,7 +249,7 @@ export const ExamNotesPanel = ({
           key={currentNote.id}
           note={currentNote}
           subjectCode={subjectCode}
-          isAdmin={isAdmin}
+          canEdit={canEditCourseContent}
           onNoteUpdated={setLoadedNote}
           showClassification={false}
           resourceId={resourceId}

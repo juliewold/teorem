@@ -6,6 +6,7 @@ export type AuthContextType = {
   user: User | null;
   role: UserRole | null;
   isAdmin: boolean;
+  canEditCourseContent: boolean;
   isLoading: boolean;
   signOut: () => Promise<void>;
 };

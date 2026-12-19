@@ -45,7 +45,7 @@ import { splitExamNoteHtml } from "../../exams/splitExamNote";
 type EditableNoteProps = {
   note: DatabaseNote;
   subjectCode: string;
-  isAdmin: boolean;
+  canEdit: boolean;
   onNoteUpdated: (updatedNote: DatabaseNote) => void;
   showClassification?: boolean;
   resourceId?: string;
@@ -66,7 +66,7 @@ type NoteDraft = {
 export const EditableNote = ({
   note,
   subjectCode,
-  isAdmin,
+  canEdit,
   onNoteUpdated,
   showClassification = true,
   resourceId,
@@ -78,8 +78,8 @@ export const EditableNote = ({
   const activeData = useRef(data);
   useEffect(() => { activeData.current = data; }, [data]);
   const [isLoadingEditor, setIsLoadingEditor] = useState(false);
-  const adminAccess = useRef(isAdmin);
-  useEffect(() => { adminAccess.current = isAdmin; }, [isAdmin]);
+  const editAccess = useRef(canEdit);
+  useEffect(() => { editAccess.current = canEdit; }, [canEdit]);
   const [isEditing, setIsEditing] = useState(false);
 
   const [title, setTitle] = useState(note.title);
@@ -149,10 +149,10 @@ export const EditableNote = ({
   }, [data, showClassification]);
 
   const loadConceptSuggestions = async () => {
-    if (!adminAccess.current) return;
+    if (!editAccess.current) return;
     try {
       const loaded = await data.suggestions(true);
-      if (activeData.current === data && adminAccess.current) setConceptSuggestions(loaded);
+      if (activeData.current === data && editAccess.current) setConceptSuggestions(loaded);
     } catch (error) {
       console.error("Kunne ikke hente konseptforslag:", error);
     }
@@ -189,7 +189,7 @@ export const EditableNote = ({
 
   const saveQueue = useRef<Promise<boolean>>(Promise.resolve(true));
   const persistDraft = async (draft: NoteDraft): Promise<boolean> => {
-    if (!adminAccess.current) return false;
+    if (!editAccess.current) return false;
     if (!draft.title) {
       setErrorMessage("Notatet må ha en tittel.");
       setSaveStatus("error");
@@ -209,8 +209,10 @@ export const EditableNote = ({
         title: draft.title,
         description: draft.description,
         content: draft.content,
-        contentJson: draft.contentJson,
+        contentJson: draft.contentJson ?? null,
         subtopicId: draft.subtopicId || null,
+        // Only save over the version this editor last saved, so a newer change is not overwritten.
+        expectedContent: lastSavedDraft.current.content,
       });
 
       await replaceNoteSubtopics(note.id, draft.subtopicIds);
@@ -262,7 +264,7 @@ export const EditableNote = ({
 
   // Flush queued saves and any typing that happens while navigation is waiting.
   useEffect(() => registerNotesNavigationGuard(async () => {
-    if (!isAdmin || !isEditing) return true;
+    if (!canEdit || !isEditing) return true;
     if (!(await saveDraft(navigationDraft.current()))) return false;
     while (hasUnsavedChanges(navigationDraft.current())) {
       if (!(await saveDraft(navigationDraft.current()))) return false;
@@ -271,7 +273,7 @@ export const EditableNote = ({
   }));
 
   useEffect(() => {
-    if (!isAdmin || !isEditing) {
+    if (!canEdit || !isEditing) {
       return;
     }
 
@@ -301,17 +303,17 @@ export const EditableNote = ({
     contentJson,
     selectedSubtopicIds,
     isEditing,
-    isAdmin,
+    canEdit,
   ]);
 
   const handleStartEditing = async () => {
-    if (!isAdmin || isLoadingEditor) return;
+    if (!canEdit || isLoadingEditor) return;
     setIsLoadingEditor(true);
     let loaded: Awaited<ReturnType<typeof data.editing>>;
     try {
       loaded = await data.editing();
       if (editorReady.current === data) loaded = { ...loaded, ids: [...selectedSubtopicIds] };
-      if (activeData.current !== data || !adminAccess.current) return;
+      if (activeData.current !== data || !editAccess.current) return;
     } catch (error) {
       console.error("Kunne ikke hente redigeringsdata:", error);
       setErrorMessage("Kunne ikke hente redigeringsdata. Prøv igjen.");
@@ -429,7 +431,7 @@ export const EditableNote = ({
     selectedTopicIds.has(topic.id),
   );
 
-  if (isAdmin && isEditing) {
+  if (canEdit && isEditing) {
     return (
       <article className="editable-note editable-note-editing">
         <header className="editable-note-topbar">
@@ -459,6 +461,7 @@ export const EditableNote = ({
 
         <div className="editable-note-editor">
           <NoteEditor
+            subjectId={note.subjectId}
             header={
               <div className="editable-note-document-header">
                 <input
@@ -594,7 +597,7 @@ export const EditableNote = ({
         <span className="editable-note-subject">{subjectCode}</span>
 
         {resourceId && <ResourceProgress resourceId={resourceId} variant="compact" />}
-        {isAdmin && (
+        {canEdit && (
           <button
             type="button"
             className="editable-note-edit-button"
@@ -664,10 +667,10 @@ export const EditableNote = ({
       {toolbar}
       {readingContent}
 
-      {isAdmin && (
+      {canEdit && (
         <details onToggle={event => {
           if (event.currentTarget.open) void data.suggestions().then(loaded => {
-            if (activeData.current === data && adminAccess.current) setConceptSuggestions(loaded);
+            if (activeData.current === data && editAccess.current) setConceptSuggestions(loaded);
           }).catch(error => console.error("Kunne ikke hente konseptforslag:", error));
         }}>
         <summary>Begrepsforslag</summary>

@@ -5,6 +5,7 @@ export const AuthContext = createContext<AuthContextType>({
   user: null,
   role: null,
   isAdmin: false,
+  canEditCourseContent: false,
   isLoading: true,
   signOut: async () => {},
 });

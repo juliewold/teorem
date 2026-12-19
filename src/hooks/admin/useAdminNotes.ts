@@ -193,7 +193,9 @@ export const useAdminNotes = () => {
           title: trimmedTitle,
           description: trimmedDescription,
           content: trimmedContent,
+          contentJson: null,
           subtopicId,
+          expectedContent: editingNote.content,
         });
 
         resetForm();

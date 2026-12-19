@@ -58,7 +58,7 @@ const createNoteSlug = (
 export const NotesPage = () => {
   const { subjectId } = useParams();
 
-  const { isAdmin } = useContext(AuthContext);
+  const { canEditCourseContent } = useContext(AuthContext);
 
   const [view, setView] = useState<"all" | "topics">("all");
   const [query, setQuery] = useState("");
@@ -545,7 +545,7 @@ export const NotesPage = () => {
           <p>{subject.name}</p>
         </div>
 
-        {isAdmin && (
+        {canEditCourseContent && (
           <div className="notes-header-actions">
             <button
               type="button"
@@ -590,7 +590,7 @@ export const NotesPage = () => {
 
       {view === "all" && !isLoadingFolders && sortedFolders.length > 0 && (
         <SortableFolders key={subject.id} subjectId={subject.id} folders={sortedFolders}
-          enabled={isAdmin && !isGeneratingStructure && !isCreatingFolder}
+          enabled={canEditCourseContent && !isGeneratingStructure && !isCreatingFolder}
           onReordered={(reordered) => setFolders((currentFolders) => [
             // Drag-sorting returns only top-level folders; keep the subfolders already loaded.
             ...currentFolders.filter((currentFolder) => !reordered.some((item) => item.id === currentFolder.id)),
@@ -646,7 +646,7 @@ export const NotesPage = () => {
         ) : (
           <>
             <SortableNotes key={subject.id} subjectId={subject.id} folderId={null}
-              notes={visibleNotes} className="notes-list" enabled={isAdmin && !query.trim() && !isGeneratingStructure}
+              notes={visibleNotes} className="notes-list" enabled={canEditCourseContent && !query.trim() && !isGeneratingStructure}
               onReordered={(ordered) => setNotes(current => [...current.filter(note => note.folderId !== null), ...ordered])}>
               {renderNote}
             </SortableNotes>
@@ -655,7 +655,7 @@ export const NotesPage = () => {
         )
       )}
 
-      {isAdmin && isFolderModalOpen && (
+      {canEditCourseContent && isFolderModalOpen && (
         <div className="folder-modal-backdrop" onMouseDown={closeFolderModal}>
           <section
             className="folder-modal"

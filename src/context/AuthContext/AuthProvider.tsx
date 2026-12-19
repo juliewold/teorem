@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 
+import { COURSE_CONTENT_EDITABLE } from "../../config/courseContentEditing";
 import { supabase } from "../../lib/supabase";
 import { AuthContext } from "./AuthContext";
 import type { UserRole } from "./types";
@@ -76,6 +77,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   };
 
   const isAdmin = role === "admin";
+  const canEditCourseContent = isAdmin && COURSE_CONTENT_EDITABLE;
 
   return (
     <AuthContext.Provider
@@ -83,6 +85,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         user,
         role,
         isAdmin,
+        canEditCourseContent,
         isLoading,
         signOut,
       }}
