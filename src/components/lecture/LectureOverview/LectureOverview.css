@@ -16,7 +16,7 @@
   font-weight: 600;
 }
 
-.fl-root .lec-ov .lec-ov-title {
+.fl-root .lec-ov-title {
   margin: 0;
   font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem);
   line-height: 1.2;
@@ -53,6 +53,10 @@
 
 /* Closed sections, read as one list. */
 .fl-root .lec-ov-sections { margin-top: 24px; border-top: 1px solid var(--line); }
+
+/* On a topic page the learning goals sit between the heading and the teaching, in the reading column. */
+.fl-root .lec-topic-goals { max-width: var(--lec-read-w, 760px); margin: 4px 0 20px; }
+.fl-root .lec-topic-goals .lec-ov-sections { margin-top: 0; }
 
 .fl-root .lec-ov-section { border-bottom: 1px solid var(--line); }
 

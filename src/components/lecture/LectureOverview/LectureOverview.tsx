@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import "./LectureOverview.css";
 
-// Shared building blocks for the first page of a lecture («Oversikt og læringsmål») in every subject.
+// Shared building blocks for the lecture pages in every subject: the first page («Oversikt og læringsmål») and the
+// heading and learning goals of each topic page.
 // Order on the page: header, short introduction, one compact figure where it helps, then closed sections for
 // learning goals, curriculum and other reference material. No cards or frames: sections are separated by thin lines.
 
@@ -77,5 +78,20 @@ export function LectureGoalList({ goals }: { goals: LectureGoal[] }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+// The learning goals of one topic page: one closed section above the teaching, with the full original goals.
+export function LectureTopicGoals({ goals }: { goals: Omit<LectureGoal, "links">[] }) {
+  if (goals.length === 0) return null;
+  return (
+    <div className="lec-topic-goals">
+      <LectureOverviewSections>
+        <LectureOverviewSection title="Læringsmål" meta={goals.length === 1 ? "1 mål" : `${goals.length} mål`}>
+          <LectureGoalList goals={goals.map(goal => ({ ...goal, links: [] }))} />
+          {goals.some(goal => goal.priority) && <p className="lec-ov-small">! markerer prioriterte mål i pensumheftet.</p>}
+        </LectureOverviewSection>
+      </LectureOverviewSections>
+    </div>
   );
 }

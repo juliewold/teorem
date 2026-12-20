@@ -1,10 +1,23 @@
 /* Previous and next theme buttons. They use Teorem's app tokens: a surface button with a border, and a filled accent button for next. */
+/* The end of a topic: a thin line, the read status row, then the pager. */
+.fl-root .lec-footer {
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.fl-root .lec-footer .lec-pager { margin-top: 18px; }
+
+/* On the overview there is no read status, so the line and the room above it are left out. */
+.fl-root .lec-footer:not(:has(.lecture-topic-progress)) { margin-top: 24px; padding-top: 0; border-top: 0; }
+.fl-root .lec-footer:not(:has(.lecture-topic-progress)) .lec-pager { margin-top: 0; }
+
 .fl-root .lec-pager-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 42px;
-  padding: 10px 14px;
+  min-height: 44px;
+  padding: 10px 16px;
   border: 1px solid var(--app-border);
   border-radius: 10px;
   background: var(--app-surface);

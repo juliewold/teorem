@@ -1,10 +1,9 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { ChevronLeft, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import "./LectureLayout.css";
+import "../LectureContent/LectureContent.css";
 
 type Props = {
-  // Shown beside the «Vis temaer» button. Leave it empty where the page has its own lecture heading (the overview).
-  heading?: string;
   backHref: string;
   backLabel: string;
   sidebar: ReactNode;
@@ -16,7 +15,7 @@ type Props = {
 // The lecture panel starts directly under the global top bar. Its top row holds the back link and the hide button.
 // When the panel is hidden, the content takes the full width and a show button sits above the content.
 // The panel is only hidden with CSS, so its links stay in the page.
-export function LectureLayout({ heading, backHref, backLabel, sidebar, sidebarOpen, onToggleSidebar, children }: Props) {
+export function LectureLayout({ backHref, backLabel, sidebar, sidebarOpen, onToggleSidebar, children }: Props) {
   const layoutRef = useRef<HTMLDivElement>(null);
 
   // The panel sticks just below the global top bar. Its height is measured, so it follows wrapping on narrow screens.
@@ -84,7 +83,6 @@ export function LectureLayout({ heading, backHref, backLabel, sidebar, sidebarOp
               <PanelLeftOpen size={18} aria-hidden="true" />
               <span>Vis temaer</span>
             </button>
-            {heading && <p className="lec-kicker">{heading}</p>}
           </div>
         )}
         {children}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./LectureTopicFooter.css";
 
 type Link = { href: string; label: string };
@@ -10,17 +11,18 @@ type Props = {
   next?: Link;
 };
 
-// Bottom of a learning page: read status and rating first, then previous and next theme.
+// Bottom of a learning page: read status and rating in one quiet row, then previous and next theme.
+// Both pager buttons have the same height and an icon on the side they lead to. Next is the filled one.
 export function LectureTopicFooter({ progress, previous, next }: Props) {
   return (
     <footer className="lec-footer" aria-label="Lesestatus og navigasjon mellom temaer">
       {progress}
       <nav className="nav-bottom lec-pager" aria-label="Bla mellom temaer">
         {previous
-          ? <a href={previous.href} className="lec-pager-link">◀ {previous.label}</a>
+          ? <a href={previous.href} className="lec-pager-link"><ChevronLeft size={18} aria-hidden="true" />{previous.label}</a>
           : <span />}
         {next
-          ? <a href={next.href} className="lec-pager-link is-primary">{next.label} ▶</a>
+          ? <a href={next.href} className="lec-pager-link is-primary">{next.label}<ChevronRight size={18} aria-hidden="true" /></a>
           : <span />}
       </nav>
     </footer>

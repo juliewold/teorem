@@ -9,10 +9,9 @@ import { useLectureSidebarOpen } from "../../components/lecture/LectureLayout/us
 import { LectureTopicFooter } from "../../components/lecture/LectureTopicFooter/LectureTopicFooter";
 import { useLectureTopicProgress } from "../../components/progress/LectureTopicProgress/useLectureTopicProgress";
 import { progressKey, temaIndex } from "../tdt4120-forelesninger/temaNavigasjon";
-import { LaeringsmalBoks } from "../tdt4120-forelesninger/shared/laeringsmal-boks";
 import { COURSE_LECTURES, VISIBLE_LECTURES, type LectureInfo } from "./lectureIndex";
 import { laeringsmalForTema } from "./laeringsmal";
-import { LectureOverviewHeader } from "../../components/lecture/LectureOverview/LectureOverview";
+import { LectureOverviewHeader, LectureTopicGoals } from "../../components/lecture/LectureOverview/LectureOverview";
 import { FL_BASE, SUBJECT_HREF } from "./routes";
 import { FORSTA_FAGET_KEY, ForstaFagetSide } from "./forsta-faget/forsta-faget";
 import { OversiktF1 } from "./forelesning-01/lec1";
@@ -238,20 +237,21 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
   );
 
   return (
-    <LectureLayout heading={cur ? `${lecture.heading}: ${lecture.title}` : undefined} backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
+    <LectureLayout backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
       sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
-      {cur && <h2 className="lec-title">{cur.label ? `Tema ${cur.label}: ${cur.title}` : cur.title}</h2>}
+      {cur && <LectureOverviewHeader title={cur.title}
+        kicker={cur.label ? `${lecture.heading} · Tema ${cur.label}` : lecture.heading} />}
 
       {cur && Comp ? (
         <div key={lecKey + "-" + idx} className="lec-body">
-          <LaeringsmalBoks mal={laeringsmalForTema(lecKey, cur.id)} color="var(--accent)" title="Læringsmål" />
+          <LectureTopicGoals goals={laeringsmalForTema(lecKey, cur.id).map(mal => ({ code: mal.kode, text: mal.tekst, note: mal.delvis }))} />
           <Comp />
           <LectureTopicFooter
             progress={<LectureTopicProgress progress={topicProgress.get(progressKey(cur))} ready={topicProgress.ready}
               savingCompleted={topicProgress.isSaving(progressKey(cur), "completed")}
               savingRating={topicProgress.isSaving(progressKey(cur), "rating")} error={topicProgress.error}
               onChange={change => void topicProgress.change(progressKey(cur), change)} />}
-            previous={prevHref ? { href: prevHref, label: idx === 0 ? "Forrige (oversikt)" : "Forrige tema" } : undefined}
+            previous={prevHref ? { href: prevHref, label: idx === 0 ? "Oversikten" : "Forrige tema" } : undefined}
             next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
         </div>
       ) : (
