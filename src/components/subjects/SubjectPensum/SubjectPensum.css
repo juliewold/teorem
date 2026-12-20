@@ -1,5 +1,5 @@
-/* Innholdsfortegnelsen på fagsiden: et rutenett med to like store forelesningskort i bredden.
-   Kortene har diskret ramme og rolig flate. Temafargen brukes bare i nummeret, punktene og en svak kant ved hover. */
+/* Innholdsfortegnelsen på fagsiden: forelesningene i to spalter, skilt med tynne linjer.
+   Temafargen brukes bare i nummeret. Titler og temaer er vanlig tekst med lenke. */
 
 .subject-toc {
   --tone: var(--theme-accent, #7c3aed);
@@ -60,118 +60,102 @@
   font-weight: 500;
 }
 
-/* Rutenett og kort */
+/* To spalter som en innholdsfortegnelse i en bok: ingen bokser, bare tynne linjer mellom forelesningene.
+   Hver forelesning har samme oppbygging, så radene står likt i lukket tilstand. */
 
 .subject-toc-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 12px 0 0;
+  column-gap: 40px;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.subject-toc-supporting .subject-toc-grid { margin-top: 0; }
-
-/* Kortene på en rad er like høye. Når et kort viser alle temaene, vokser bare det, og naboen beholder sin høyde. */
+/* Når en forelesning viser alle temaene, vokser bare den, og naboen beholder sin høyde. */
 .subject-toc-grid:has(.is-open) { align-items: start; }
 
-/* Kortet er et rutenett: nummeret står i egen smal spalte, og tittel, temaer og bunnlinje står i spalten ved siden av.
-   Da står tittelen tett inntil nummeret, og punktene står rett under tittelen, også for tosifrede nummer. */
-.subject-toc-card {
+.subject-toc-lecture {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 2.3rem minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
-  column-gap: 7px;
   row-gap: 6px;
   min-width: 0;
-  padding: 12px 14px 10px;
-  border: 1px solid var(--theme-border, #ece7f5);
-  border-radius: 14px;
-  background: var(--app-surface, #ffffff);
-  transition: border-color 0.15s ease;
+  padding: 16px 0 14px;
+  border-top: 1px solid var(--theme-border, #ece7f5);
 }
 
-.subject-toc-card > :not(.subject-toc-number) { grid-column: 2; }
+.subject-toc-lecture > :not(.subject-toc-number) { grid-column: 2; }
 
-.subject-toc-card:hover { border-color: color-mix(in srgb, var(--tone) 35%, var(--theme-border, #ece7f5)); }
+.subject-toc-number {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--tone);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
 
-.subject-toc-card-head {
+.subject-toc-lecture-head {
   display: flex;
   align-items: baseline;
   gap: 8px;
   min-width: 0;
 }
 
-.subject-toc-number {
-  grid-column: 1;
-  grid-row: 1;
-  color: var(--tone);
-  font-size: 0.98rem;
-  font-weight: 800;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-}
-
-.subject-toc-card-title {
+.subject-toc-lecture-title {
   flex: 1;
   min-width: 0;
   color: var(--theme-text, #211a32);
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.3;
+  letter-spacing: -0.005em;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.subject-toc-card-title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.subject-toc-lecture-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-.subject-toc-card.is-done .subject-toc-card-title { color: var(--theme-muted, #6b7280); }
+.subject-toc-lecture.is-done .subject-toc-lecture-title { color: var(--theme-muted, #6b7280); }
 
 .subject-toc-check { flex: none; align-self: center; color: var(--tone); }
 
-/* Temaer */
+/* Temaer: nøytral tekst uten punkter, rett under tittelen. */
 
 .subject-toc-themes {
   display: grid;
-  gap: 0;
+  gap: 1px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .subject-toc-theme {
-  position: relative;
   display: block;
-  padding: 1px 0 1px 12px;
   overflow: hidden;
-  color: var(--theme-muted, #6b7280);
-  font-size: 0.86rem;
-  line-height: 1.4;
+  color: color-mix(in srgb, var(--theme-text, #211a32) 72%, transparent);
+  font-size: 0.92rem;
+  line-height: 1.5;
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.subject-toc-theme::before {
-  content: "";
-  position: absolute;
-  top: 0.78em;
-  left: 1px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--tone) 70%, transparent);
-}
-
 /* Den fulle listen bryter lange titler i stedet for å forkorte dem. */
 .subject-toc-themes.is-full .subject-toc-theme { white-space: normal; }
 
-.subject-toc-theme:hover { color: var(--theme-text, #211a32); text-decoration: underline; text-underline-offset: 3px; }
+.subject-toc-theme:hover {
+  color: var(--theme-text, #211a32);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
 
-/* Bunnlinjen ligger nederst i kortet, så kortene på samme rad står likt. */
+/* «Vis alle»: tekstlenke i nøytral farge med en liten pil, nederst i raden så radene står likt. */
 
-.subject-toc-card-foot {
+.subject-toc-lecture-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -182,20 +166,19 @@
 .subject-toc-more {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   min-height: 26px;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--theme-accent, #7950c6);
+  color: var(--theme-muted, #6b7280);
   font: inherit;
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: 0.85rem;
   cursor: pointer;
 }
 
-.subject-toc-more:hover { text-decoration: underline; text-underline-offset: 3px; }
-.subject-toc-more svg { transition: transform 0.2s ease; }
+.subject-toc-more:hover { color: var(--theme-text, #211a32); }
+.subject-toc-more svg { opacity: 0.8; transition: transform 0.2s ease; }
 .subject-toc-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 .subject-toc-count {
@@ -205,7 +188,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.subject-toc-card-title:focus-visible,
+.subject-toc-lecture-title:focus-visible,
 .subject-toc-theme:focus-visible,
 .subject-toc-more:focus-visible {
   outline: 2px solid var(--theme-accent, #7c3aed);
@@ -214,6 +197,6 @@
 }
 
 @media (max-width: 640px) {
-  .subject-toc-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .subject-toc-card { padding: 12px 14px 10px; }
+  .subject-toc-grid { grid-template-columns: minmax(0, 1fr); }
+  .subject-toc-lecture { padding: 14px 0 12px; }
 }

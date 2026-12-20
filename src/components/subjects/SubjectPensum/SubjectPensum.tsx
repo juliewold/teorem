@@ -38,7 +38,8 @@ function itemProgress(item: PensumItem, topicProgress?: Map<string, Progress>): 
 }
 
 /**
- * The table of contents of a subject: a grid of lecture (or curriculum unit) cards in pensum order.
+ * The table of contents of a subject: two columns of lectures (or curriculum units) in pensum order,
+ * separated by thin lines like the contents page of a book.
  * The cards are numbered 1, 2, 3 in pensum order. The lecture codes (F1, E1) stay in the addresses and data.
  * Each card previews its first teaching themes and can open the full list. Supporting material comes last,
  * unnumbered and apart from the pensum.
@@ -55,7 +56,7 @@ export function SubjectPensum({ groups, loading, error, allHref, allLabel, link,
   const supporting = groups.filter(group => group.supporting);
   // The pensum is one continuous grid in pensum order. The main topic shows only as the colour of the number.
 
-  const card = (item: PensumItem, group: PensumGroup, number?: number) => <SubjectTocCard key={item.id} item={item} link={link}
+  const card = (item: PensumItem, group: PensumGroup, number?: number) => <SubjectTocLecture key={item.id} item={item} link={link}
     number={number} tone={group.supporting ? undefined : group.color}
     done={reviewed?.has(item.id) ?? false} progress={itemProgress(item, topicProgress)}
     open={open.has(item.id)} onToggle={() => toggle(item.id)} />;
@@ -81,12 +82,12 @@ export function SubjectPensum({ groups, loading, error, allHref, allLabel, link,
   </section>;
 }
 
-function SubjectTocCard({ item, link, number, tone, done, progress, open, onToggle }: {
+function SubjectTocLecture({ item, link, number, tone, done, progress, open, onToggle }: {
   item: PensumItem;
   link: (path: string) => string;
   /** Course numbering in pensum order. Supporting material has none. */
   number?: number;
-  /** The main topic's colour, used sparingly in the card. */
+  /** The main topic's colour, used only in the number. */
   tone?: string;
   done: boolean;
   progress?: Progress;
@@ -98,10 +99,10 @@ function SubjectTocCard({ item, link, number, tone, done, progress, open, onTogg
   const preview = themes.filter(theme => theme.label).slice(0, PREVIEW_THEMES);
   const shown = open ? themes : preview;
   const listId = `subject-toc-themes-${item.id}`;
-  return <li className={["subject-toc-card", done && "is-done", open && "is-open"].filter(Boolean).join(" ")} style={tone ? { "--tone": tone } as CSSProperties : undefined}>
+  return <li className={["subject-toc-lecture", done && "is-done", open && "is-open"].filter(Boolean).join(" ")} style={tone ? { "--tone": tone } as CSSProperties : undefined}>
     {number !== undefined && <span className="subject-toc-number">{number}.</span>}
-    <div className="subject-toc-card-head">
-      <ContentLink to={link(item.path)} className="subject-toc-card-title">{item.title}</ContentLink>
+    <div className="subject-toc-lecture-head">
+      <ContentLink to={link(item.path)} className="subject-toc-lecture-title">{item.title}</ContentLink>
       {done && <Check className="subject-toc-check" size={16} aria-label="Gjennomgått" />}
     </div>
 
@@ -111,10 +112,10 @@ function SubjectTocCard({ item, link, number, tone, done, progress, open, onTogg
       </li>)}
     </ul>}
 
-    {(themes.length > preview.length || progress) && <div className="subject-toc-card-foot">
+    {(themes.length > preview.length || progress) && <div className="subject-toc-lecture-foot">
       {themes.length > preview.length && <button type="button" className="subject-toc-more" aria-expanded={open}
         aria-controls={listId} onClick={onToggle}>
-        {open ? "Vis færre" : `Alle ${themes.length} temaer`}
+        {open ? "Vis færre temaer" : `Vis alle ${themes.length} temaer`}
         <ChevronDown size={14} aria-hidden="true" />
       </button>}
       {progress && <span className="subject-toc-count" aria-label={`${progress.completed} av ${progress.total} ressurser fullført`}>
