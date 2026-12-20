@@ -176,7 +176,6 @@
       padding-top: 12px;
     }
 
-    .fl-root .lec-layout.is-sidebar-open .lec-overview { min-height: 36px; padding: 6px 12px; }
     .fl-root .lec-layout.is-sidebar-open .lec-menu-summary { padding-bottom: 8px; }
   }
 }
