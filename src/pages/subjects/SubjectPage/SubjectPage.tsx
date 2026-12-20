@@ -1,11 +1,11 @@
-import { ArrowRight, ChevronDown, Plus } from "lucide-react";
+import { ArrowRight, ChevronDown, Plus, ScrollText } from "lucide-react";
 import { ContentLink } from "../../../components/auth/ContentAccess/ContentAccess";
 import "./SubjectPage.css";
 import "./SubjectOverview.css";
 import { useContext, useEffect, useMemo, useState } from "react";
 import { useLocation, useParams } from "react-router-dom";
 import { SubjectPensum } from "../../../components/subjects/SubjectPensum/SubjectPensum";
-import { SubjectResourceCard, SubjectResourceListItem, type ResourceArtId } from "../../../components/subjects/SubjectResourceCard/SubjectResourceCard";
+import { SubjectResourceList, type SubjectResource } from "../../../components/subjects/SubjectResourceList/SubjectResourceList";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { ProtectedRoute } from "../../../components/auth/ProtectedRoute/ProtectedRoute";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
@@ -26,8 +26,22 @@ type Section = "laer-pensum" | "studiemateriale" | "oving";
 // Where each old section link lands on the overview. The overview has one resource area for both.
 const SECTION_ANCHOR: Record<Section, string> = { "laer-pensum": "pensum", studiemateriale: "ressurser", oving: "ressurser" };
 
-// The study tools come first, then the secondary resources.
-const RESOURCE_ORDER = ["flashcards", "exam_bank", "algorithm_bank", "summary", "practice", "exams", "pdfs", "notes", "videos"];
+// The study tools come first, then the secondary resources. The study plan and books come last.
+const RESOURCE_ORDER = ["flashcards", "exam_bank", "algorithm_bank", "summary", "practice", "exams", "pdfs", "notes", "videos", "study"];
+
+// Short descriptions for the side column. Features without one here use their own description.
+const RESOURCE_DESCRIPTION: Record<string, string> = {
+  flashcards: "Repeter begreper og formler.",
+  exam_bank: "Tidligere oppgaver etter tema.",
+  algorithm_bank: "Algoritmer, kjøretider og simuleringer.",
+  summary: "Hele pensum samlet på én side.",
+  practice: "Flervalg og tallsvar.",
+  exams: "Tidligere eksamener.",
+  pdfs: "Lysark og forelesningsnotater.",
+  notes: "Fagnotater og sammendrag.",
+  videos: "Videoer til temaene.",
+  study: "Studieplan og pensumbøker.",
+};
 
 // Palette colours from the lecture module, varied across the cards.
 const RESOURCE_TONE: Record<string, string> = {
@@ -86,18 +100,22 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const features = getSubjectFeatures(subjectId).map(feature => ({
     ...feature, published: publications?.get(feature.id) === true,
   }));
-  const resourceFeatures = features.filter(feature => feature.id !== "curriculum" && feature.id !== "study");
+  const resourceFeatures = features.filter(feature => feature.id !== "curriculum");
   // The pensum summary belongs to the lecture module, so it follows the pensum's visibility.
   const summaryItems = hasStaticLectures(subjectId) && curriculumVisible
-    ? [{ id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true }] : [];
-  const cards = [...resourceFeatures.filter(feature => feature.published), ...summaryItems]
-    .sort((a, b) => resourceRank(a.id) - resourceRank(b.id));
-  const later = resourceFeatures.filter(feature => !feature.published);
-  const studyFeature = features.find(feature => feature.id === "study");
+    ? [{ id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true, icon: ScrollText, description: "" }] : [];
+  const toResource = (feature: { id: string; title: string; path: string; icon: SubjectResource["icon"]; description: string }, locked = false): SubjectResource => ({
+    id: feature.id, title: feature.title, icon: feature.icon, link: link(feature.path), tone: RESOURCE_TONE[feature.id], locked,
+    description: RESOURCE_DESCRIPTION[feature.id] ?? feature.description,
+  });
+  const resources = [...resourceFeatures.filter(feature => feature.published), ...summaryItems]
+    .sort((a, b) => resourceRank(a.id) - resourceRank(b.id)).map(feature => toResource(feature));
+  // Features that are not published yet are only shown to admins, who can open them before students see them.
+  const later = isAdmin ? resourceFeatures.filter(feature => !feature.published) : [];
   const ready = publications !== undefined || isAdmin;
 
   const hasPensum = curriculumVisible && (pensum.loading || pensum.error || pensum.groups.length > 0);
-  const hasCards = cards.length > 0;
+  const hasResources = resources.length > 0 || later.length > 0;
   const progressData = resourceProgress.subjectProgress;
   const progressReady = signedIn && !resourceProgress.isLoading && !resourceProgress.errorMessage && progressData.total > 0;
 
@@ -163,35 +181,25 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
       {publications === undefined && <LoadingPlaceholder label="Laster publiseringsstatus…" />}
       {publications === null && <p role="alert">Kunne ikke hente publiseringsstatus.</p>}
 
-      {ready && <div className={`subject-overview-body${hasPensum && hasCards ? " is-split" : ""}`}>
+      {ready && <div className={`subject-overview-body${hasPensum && hasResources ? " is-split" : ""}`}>
         {hasPensum && <SubjectPensum groups={pensum.groups} loading={pensum.loading} error={pensum.error}
-          allHref={pensum.allPath} link={link} reviewed={pensum.trackable ? reviewed.completed : undefined}
+          allHref={pensum.allPath} allLabel={pensum.allPath === "forelesninger" ? "Alle forelesninger" : "Alle temaer"}
+          link={link} reviewed={pensum.trackable ? reviewed.completed : undefined}
           topicProgress={signedIn ? topicMap(progressData.topicProgress) : undefined} />}
 
-        {hasCards && <section className="subject-resources" id="ressurser" aria-labelledby="subject-resources-title">
+        {hasResources && <aside className="subject-resources" id="ressurser" aria-labelledby="subject-resources-title">
           <h2 id="subject-resources-title">Læringsressurser</h2>
-          <div className="subject-resources-grid">
-            {cards.map(feature => <SubjectResourceCard key={feature.path} id={feature.id as ResourceArtId} title={feature.title}
-              link={link(feature.path)} tone={RESOURCE_TONE[feature.id]} />)}
-          </div>
-        </section>}
+          {resources.length > 0 && <SubjectResourceList resources={resources} />}
+          {later.length > 0 && <div className="subject-resources-later">
+            <button type="button" className="subject-overview-later-toggle" aria-expanded={laterOpen}
+              aria-controls="subject-overview-later" onClick={() => setLaterOpen(open => !open)}>
+              Under utvikling <ChevronDown size={15} aria-hidden="true" className={laterOpen ? "is-open" : undefined} />
+            </button>
+            {laterOpen && <SubjectResourceList id="subject-overview-later"
+              resources={later.sort((a, b) => resourceRank(a.id) - resourceRank(b.id)).map(feature => toResource(feature))} />}
+          </div>}
+        </aside>}
       </div>}
-
-      {ready && (studyFeature?.published || later.length > 0) && <footer className="subject-overview-foot">
-        <div className="subject-overview-foot-row">
-          {studyFeature?.published ? <ContentLink className="subject-overview-foot-link" to={link(studyFeature.path)}>
-            {studyFeature.title} <ArrowRight size={14} aria-hidden="true" />
-          </ContentLink> : <span />}
-          {later.length > 0 && <button type="button" className="subject-overview-later-toggle" aria-expanded={laterOpen}
-            aria-controls="subject-overview-later" onClick={() => setLaterOpen(open => !open)}>
-            Under utvikling <ChevronDown size={15} aria-hidden="true" className={laterOpen ? "is-open" : undefined} />
-          </button>}
-        </div>
-        {laterOpen && later.length > 0 && <ul id="subject-overview-later" className="subject-overview-later-list">
-          {later.map(feature => <SubjectResourceListItem key={feature.path} title={feature.title}
-            link={link(feature.path)} locked={!isAdmin} tone={RESOURCE_TONE[feature.id]} />)}
-        </ul>}
-      </footer>}
     </>}
   </main>;
 }

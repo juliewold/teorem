@@ -1,5 +1,5 @@
-/* Fagoversikten: en smal, sentrert flate med sidehode (fremdrift og «Fortsett»), pensum til venstre og ressurser til høyre.
-   Layouten tilpasser seg hva som finnes i faget: uten pensum blir ressursene full bredde, og omvendt. */
+/* Fagoversikten: sidehode med fremdrift og «Fortsett», innholdsfortegnelsen som hovedinnhold (omtrent 70 %)
+   og en smal kolonne med læringsressurser til høyre. Uten pensum blir ressursene full bredde, og omvendt. */
 
 .subject-overview {
   margin-block: 0 56px;
@@ -138,57 +138,32 @@
 
 .subject-overview-body {
   display: grid;
-  gap: 32px;
-  margin-top: 24px;
+  gap: 40px;
+  margin-top: 28px;
 }
 
 .subject-overview-body.is-split {
-  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr);
   align-items: start;
 }
 
+/* Ressurskolonnen følger med når innholdsfortegnelsen er lang. */
+.subject-overview-body.is-split .subject-resources {
+  position: sticky;
+  top: 88px;
+}
+
 .subject-resources h2 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   font-size: 1.2rem;
   line-height: 1.25;
 }
 
-/* At most three cards per row. Narrower screens drop to two, then one. */
-.subject-resources-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-/* The grid cards are the same height on each row, so the row reads as one band. */
-.subject-resources-grid > * { align-self: stretch; }
-
-/* Bunnraden: studieplan til venstre og en sammenleggbar «Under utvikling» til høyre. */
-
-.subject-overview-foot {
-  margin-top: 28px;
-  padding-top: 14px;
+.subject-resources-later {
+  margin-top: 14px;
+  padding-top: 10px;
   border-top: 1px solid var(--theme-border, #ece7f5);
 }
-
-.subject-overview-foot-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.subject-overview-foot-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--theme-accent, #7950c6);
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.subject-overview-foot-link:hover { text-decoration: underline; }
 
 .subject-overview-later-toggle {
   display: inline-flex;
@@ -217,14 +192,8 @@
 
 .subject-overview-later-toggle svg.is-open { transform: rotate(180deg); }
 
-.subject-overview-later-list {
-  margin: 10px 0 0;
-  padding: 0;
-  border-top: 1px solid var(--theme-border, #ece7f5);
-  list-style: none;
-}
 
-/* Smale skjermer: pensum først (sammenlagt), deretter ressursene */
+/* Smale skjermer: innholdsfortegnelsen først, deretter ressursene */
 
 @media (max-width: 900px) {
   .subject-overview-head {
@@ -238,18 +207,8 @@
 
   .subject-overview-body.is-split {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+    gap: 32px;
   }
 
-  .subject-resources-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* Phones keep two cards per row so the cards stay compact. */
-@media (max-width: 520px) {
-  .subject-resources-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
+  .subject-overview-body.is-split .subject-resources { position: static; }
 }
