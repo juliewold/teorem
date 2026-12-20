@@ -25,6 +25,7 @@ export const useAdminExams = () => {
   const [semester, setSemester] = useState("");
   const [year, setYear] = useState("");
   const [relevantTasks, setRelevantTasks] = useState("");
+  const [durationMinutes, setDurationMinutes] = useState("");
 
   const [examFile, setExamFile] = useState<File | null>(null);
   const [solutionFile, setSolutionFile] = useState<File | null>(null);
@@ -61,6 +62,7 @@ export const useAdminExams = () => {
     setSemester("");
     setYear("");
     setRelevantTasks("");
+    setDurationMinutes("");
     setExamFile(null);
     setSolutionFile(null);
     setMySolutionFile(null);
@@ -161,9 +163,19 @@ export const useAdminExams = () => {
 
     const parsedYear = Number(year);
     const parsedRelevantTasks = parseRelevantTasks(relevantTasks);
+    const trimmedDuration = durationMinutes.trim();
+    const parsedDuration = trimmedDuration === "" ? null : Number(trimmedDuration);
 
     if (!Number.isInteger(parsedYear) || parsedYear < 1900) {
       setErrorMessage("Skriv inn et gyldig årstall.");
+      return;
+    }
+
+    if (
+      parsedDuration !== null &&
+      (!Number.isInteger(parsedDuration) || parsedDuration < 1 || parsedDuration > 1440)
+    ) {
+      setErrorMessage("Varighet må være et heltall mellom 1 og 1440 minutter, eller tomt.");
       return;
     }
 
@@ -215,6 +227,7 @@ export const useAdminExams = () => {
           examFilePath,
           solutionFilePath,
           mySolutionFilePath,
+          parsedDuration,
         );
 
         const replacedPaths: string[] = [];
@@ -260,6 +273,7 @@ export const useAdminExams = () => {
         examFilePath,
         solutionFilePath,
         mySolutionFilePath,
+        parsedDuration,
       );
 
       resetForm();
@@ -294,6 +308,7 @@ export const useAdminExams = () => {
     setSemester(exam.semester);
     setYear(String(exam.year));
     setRelevantTasks(exam.relevantTasks.join(", "));
+    setDurationMinutes(exam.durationMinutes ? String(exam.durationMinutes) : "");
     setExamFile(null);
     setSolutionFile(null);
     setMySolutionFile(null);
@@ -373,6 +388,9 @@ export const useAdminExams = () => {
 
     relevantTasks,
     setRelevantTasks,
+
+    durationMinutes,
+    setDurationMinutes,
 
     setExamFile,
     setSolutionFile,
