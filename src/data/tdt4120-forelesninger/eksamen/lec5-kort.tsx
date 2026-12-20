@@ -5,7 +5,7 @@ import { SRC_O4 } from "./lec4-kort";
 
 // Eksamenskort og øvingskort for forelesning 5 (rotfestede trær, hauger og binære søketrær).
 // Oppgavetekst og fasit er hentet fra eksamenssettene 2022 des., 2023 aug. og des., 2024–2026 og øving 5 (lf-05).
-// Der svaralternativene er laget av meg, står det i kortet (ownOptions).
+// Der svaralternativene er utarbeidet av Teorem, står det i kortet (ownOptions).
 export const SRC_O5 = { oppg: "Øving 5, INGInious (arkiv)", oppgUrl: "https://drive.google.com/file/d/1f7OhuQZKL9HHdOEsPfu1Z3lRes-D-a84/view", losn: "lf-05 (løsningsforslag til øving 5)" };
 export const SRC_22D_O = SRC_22D;
 export const SRC_23A_O = SRC_23A;

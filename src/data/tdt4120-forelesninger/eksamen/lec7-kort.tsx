@@ -6,7 +6,7 @@ import { OvWellFig, OvCoinFig } from "../forelesning-07/lec7-ovingfigurer";
 // Eksamens- og øvingskort for forelesning 7 (grådige algoritmer).
 // Oppgavetekst og fasit er hentet fra eksamenssettene 2023 des., 2024 aug. og des., 2025 des., 2026 aug.
 // (de øvrige settene gir ingen grådige oppgaver) og øving 7 med løsningsforslaget lf-07.
-// Svaralternativene er laget av meg (ownOptions eller tilsvarende). Kjøretider som ikke står i fasiten, er merket som analyse.
+// Svaralternativene er utarbeidet av Teorem (ownOptions eller tilsvarende). Kjøretider som ikke står i fasiten, er merket som analyse.
 
 export const SRC_O7 = { oppg: "Øving 7, INGInious (arkiv)", oppgUrl: "https://drive.google.com/file/d/1Kj6HfGppIc8jDov59sqYympJKU-yc9Cq/view", losn: "lf-07 (løsningsforslag til øving 7)" };
 // Eksamenssett 2017 aug., 2018 aug., 2018 des. og 2020 nov. har ingen Drive-lenke i arkivet, så kilden peker til emnesiden.

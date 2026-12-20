@@ -1,6 +1,6 @@
 // @ts-nocheck
 // Statiske figurer for forelesning 7. Begreper uten prosess, så de er ikke simuleringer (standarden, punkt 6).
-// Tallene følger lærebokens og lysarkenes eksempler, eller er valgt av meg for å vise én idé (mynter, tidslinjer).
+// Tallene følger lærebokens og lysarkenes eksempler, eller er valgt av Teorem for å vise én idé (mynter, tidslinjer).
 import * as React from "react";
 import { CL } from "../shared/felles-algoritmefigurer";
 import { chip7, txt7, liq7, TEKST_MORK } from "./lec7-farger";
