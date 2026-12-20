@@ -13,13 +13,13 @@ import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanati
 import { FlashcardPlot } from "../FlashcardPlot/FlashcardPlot";
 import {
   FlashcardFigure,
+  LONG_TEXT_LENGTH,
   PracticeActions,
   PracticeRatingRow,
   PracticeScreen,
   PracticeTopBar,
   type PracticeAction,
 } from "../FlashcardPractice/FlashcardPractice";
-import { usesCentredLayout } from "../FlashcardPractice/cardLayout";
 import { renderChoice } from "../FlashcardPractice/cardRendering";
 
 type UnitProps = {
@@ -119,8 +119,8 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, isFirst, onGrad
   const levelOf = (cardId: string) => progress.get(cardId)?.level;
   const cardLevel = items.length === 1 ? levelOf(items[0].card.id) : undefined;
 
-  // A card with one item and short text is centred: the question in the middle, the result below it.
-  const centred = items.length === 1 && usesCentredLayout(items[0].card);
+  // Long question or answer text gets the smaller size on every card type, so the card keeps its content in view.
+  const longText = items.some(({ card }) => card.question.length > LONG_TEXT_LENGTH || card.answer.length > LONG_TEXT_LENGTH);
 
   // The question part of an item: its label, the question, any figure and the answer field or choices.
   const renderQuestion = (index: number) => {
@@ -205,6 +205,7 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, isFirst, onGrad
           "flashcard-practice-card",
           "drill-card",
           "flashcard-practice-card--flip",
+          longText ? "flashcard-practice-card--long" : "",
           cardLevel ? `flashcard-card-${cardLevel}` : "",
         ].filter(Boolean).join(" ")}
         role="button"
@@ -247,22 +248,13 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, isFirst, onGrad
           className={[
             "flashcard-practice-card",
             "drill-card",
-            centred ? "flashcard-practice-card--centred" : "",
+            longText ? "flashcard-practice-card--long" : "",
             cardLevel ? `flashcard-card-${cardLevel}` : "",
             unit.kind === "runtime" ? "drill-card--grouped" : "",
           ].filter(Boolean).join(" ")}
           aria-label={unit.kind === "runtime" ? unit.title : "Teorispørsmål"}
         >
-          {centred ? (
-            <>
-              <div className="flashcard-card-main">
-                {title}
-                <div className="drill-item">{renderQuestion(0)}</div>
-              </div>
-              <div className="flashcard-card-extras">{renderResult(0)}</div>
-            </>
-          ) : (
-            <>
+          <>
               {title}
               {items.map(({ card }, index) => {
                 const itemLevel = items.length > 1 ? levelOf(card.id) : undefined;
@@ -274,8 +266,7 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, isFirst, onGrad
                   </div>
                 );
               })}
-            </>
-          )}
+          </>
         </section>
         )}
       </div>

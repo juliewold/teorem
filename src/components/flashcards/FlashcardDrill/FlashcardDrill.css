@@ -30,7 +30,7 @@
  */
 .flashcard-practice-screen .drill-answer {
   display: block;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.5;
 }
 
@@ -97,11 +97,11 @@
   margin: 0;
 }
 
-/* The answer side of a single flip card. The same size as the answer on ordinary flip cards. */
+/* The answer side of a single flip card: the same size and weight as its question. */
 .flashcard-practice-screen .drill-answer-main {
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.5;
+  font-size: var(--card-text-size);
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 /*
@@ -113,8 +113,18 @@
 }
 
 .flashcard-practice-screen .flashcard-practice-card.drill-card--grouped .drill-item {
-  gap: 0.45rem;
-  padding: 0.6rem 0.75rem;
+  gap: 0.35rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.flashcard-practice-screen .flashcard-practice-card.drill-card--grouped .flashcard-choices {
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.flashcard-practice-screen .flashcard-practice-card.drill-card--grouped .flashcard-choice {
+  min-height: 40px;
+  padding: 0.45rem 0.7rem;
 }
 
 .flashcard-practice-screen .flashcard-practice-card.drill-card--grouped .drill-question {
@@ -128,8 +138,8 @@
     font-size: 16px;
   }
 
-  .flashcard-practice-screen .drill-answer-main {
-    font-size: 20px;
+  .drill-input {
+    font-size: 16px;
   }
 }
 
@@ -138,8 +148,7 @@
   min-height: 48px;
   box-sizing: border-box;
   padding: 0.7rem 0.9rem;
-  /* At least 16px, so iOS does not zoom when the field gets focus. */
-  font-size: 1rem;
+  font-size: 17px;
   background: var(--theme-soft, #f6f3fb);
   color: var(--theme-text, #17142a);
   border: 1px solid var(--theme-border, #e4dfeb);
