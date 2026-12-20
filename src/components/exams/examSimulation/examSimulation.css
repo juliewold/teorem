@@ -13,6 +13,9 @@
   --attempt-right: #1f7a4d;
   --attempt-wrong: #b42318;
   --attempt-warn: #b45309;
+  --attempt-answered-bg: #e2f3e9;
+  --attempt-on-accent: #ffffff;
+  --attempt-work-width: 800px;
 
   width: 100%;
   color: var(--attempt-text);
@@ -24,6 +27,8 @@
   --attempt-warn: #f5b355;
   --attempt-right: #6ee7a8;
   --attempt-wrong: #ff8a80;
+  --attempt-answered-bg: #173a2a;
+  --attempt-on-accent: #16111f;
 }
 
 .attempt-sim .sr-only {
@@ -197,48 +202,10 @@
 .attempt-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 0.3rem;
+  gap: 0.35rem;
   margin: 0.55rem 0 0;
   padding: 0;
   list-style: none;
-}
-
-.attempt-grid button {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1;
-  min-width: 0;
-  padding: 0;
-  border: 1px solid var(--attempt-border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--attempt-text);
-  font: inherit;
-  font-size: 0.86rem;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-}
-
-.attempt-grid button.is-answered {
-  background: var(--attempt-accent-soft);
-  border-color: transparent;
-  font-weight: 700;
-}
-
-.attempt-grid button.is-current {
-  border: 2px solid var(--attempt-accent);
-  font-weight: 700;
-}
-
-.attempt-grid button.is-marked::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--attempt-warn);
 }
 
 .attempt-legend {
@@ -252,26 +219,91 @@
   color: var(--attempt-muted);
 }
 
+/* Oppgaveflisene: status vises med farge, ikon og ramme samtidig, slik at det ikke bare er farge som skiller dem. */
+.attempt-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px dashed var(--attempt-muted);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--attempt-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.attempt-tile.is-answered {
+  border: 1px solid var(--attempt-right);
+  background: var(--attempt-answered-bg);
+  color: var(--attempt-text);
+  font-weight: 700;
+}
+
+.attempt-tile.is-current {
+  border: 2px solid var(--attempt-accent);
+  background: var(--attempt-accent);
+  color: var(--attempt-on-accent);
+  font-weight: 700;
+}
+
+.attempt-tile.is-marked:not(.is-current) {
+  border-style: solid;
+  border-color: var(--attempt-warn);
+  color: var(--attempt-text);
+}
+
+.attempt-tile-icon {
+  color: var(--attempt-right);
+}
+
+.attempt-tile.is-current .attempt-tile-icon {
+  color: var(--attempt-on-accent);
+}
+
+.attempt-tile .is-flag,
+.attempt-tile-icon.is-flag {
+  color: var(--attempt-warn);
+}
+
+.attempt-tile.is-current .is-flag {
+  color: var(--attempt-on-accent);
+}
+
+.attempt-sim button:focus-visible,
+.attempt-results button:focus-visible,
+.attempt-sim summary:focus-visible {
+  outline: 2px solid var(--attempt-accent);
+  outline-offset: 2px;
+}
+
+.attempt-sim button:focus:not(:focus-visible),
+.attempt-results button:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .attempt-legend li {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
 }
 
-.attempt-legend .swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  border: 1px solid var(--attempt-border);
-}
-
-.attempt-legend .swatch.is-answered {
-  background: var(--attempt-accent-soft);
-  border-color: transparent;
-}
-
-.attempt-legend .swatch.is-current {
-  border: 2px solid var(--attempt-accent);
+.attempt-legend .attempt-tile {
+  width: 20px;
+  height: 20px;
+  aspect-ratio: auto;
+  font-size: 0.7rem;
+  border-radius: 5px;
+  cursor: default;
 }
 
 .attempt-pdf-pane {
@@ -319,16 +351,25 @@
   white-space: nowrap;
 }
 
+/* Arbeidsflaten: oppgave, Forrige/Neste og lagringsstatus deler bredde og venstrekant, også for lange oppgaver. */
+.attempt-workarea {
+  max-width: var(--attempt-work-width);
+  min-width: 0;
+}
+
+.attempt-save {
+  margin: 0.6rem 0 0;
+  min-height: 1.2em;
+  font-size: 0.8rem;
+  color: var(--attempt-muted);
+  text-align: right;
+}
+
 .attempt-question {
-  max-width: 760px;
   background: var(--attempt-surface);
   border: 1px solid var(--attempt-border);
   border-radius: 14px;
   padding: 1.1rem 1.25rem 1.25rem;
-}
-
-.attempt-question:has(.attempt-figure, .attempt-code) {
-  max-width: none;
 }
 
 .attempt-question-header {
@@ -357,6 +398,7 @@
 }
 
 .attempt-question-body p {
+  max-width: 68ch;
   margin: 0 0 0.75rem;
   font-size: 1.04rem;
   line-height: 1.65;
@@ -444,13 +486,14 @@
 }
 
 .attempt-textarea:focus {
-  outline: 2px solid var(--attempt-accent);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--attempt-accent);
+  box-shadow: 0 0 0 1px var(--attempt-accent);
 }
 
 /* Resultatvisning: pedagogisk gjennomgang. Oppsummering, kompakt oppgaveoversikt og én oppgave om gangen. */
 .attempt-results {
-  max-width: 920px;
+  max-width: 960px;
 }
 
 .attempt-results-header {
@@ -474,11 +517,13 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.35rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid var(--attempt-border);
-  background: var(--attempt-surface);
-  font-size: 0.88rem;
+  font-size: 0.92rem;
+}
+
+.attempt-chip + .attempt-chip::before {
+  content: "·";
+  margin-right: 0.4rem;
+  color: var(--attempt-muted);
 }
 
 .attempt-chip strong {
@@ -554,17 +599,25 @@
   min-width: 0;
   display: grid;
   gap: 0.8rem;
+  padding: 1.1rem 1.25rem 1.25rem;
+  background: var(--attempt-surface);
+  border: 1px solid var(--attempt-border);
+  border-radius: 14px;
 }
 
 .attempt-review-card .attempt-pager {
   position: static;
+  background: transparent;
 }
 
 .attempt-review-block {
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--attempt-border);
-  border-radius: 12px;
-  background: var(--attempt-surface);
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--attempt-border);
+}
+
+.attempt-review-block:first-of-type {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .attempt-review-block h3 {
@@ -586,19 +639,19 @@
 
 .attempt-review-option {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: 0.5rem;
-  padding: 0.45rem 0.6rem;
-  border-radius: 8px;
+  padding: 0.4rem 0.2rem 0.4rem 0.6rem;
+  border-left: 3px solid transparent;
   line-height: 1.45;
 }
 
 .attempt-review-option.is-correct {
-  background: color-mix(in srgb, var(--attempt-right) 12%, transparent);
+  border-left-color: var(--attempt-right);
 }
 
 .attempt-review-option.is-chosen-wrong {
-  background: color-mix(in srgb, var(--attempt-wrong) 12%, transparent);
+  border-left-color: var(--attempt-wrong);
 }
 
 .attempt-review-option .tag {
@@ -609,11 +662,8 @@
 
 .attempt-status {
   display: inline-block;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
-  border: 1px solid var(--attempt-border);
 }
 
 .attempt-status.tone-right {
@@ -664,6 +714,10 @@
   .attempt-grid,
   .attempt-review-list {
     grid-template-columns: repeat(8, 1fr);
+  }
+
+  .attempt-workarea {
+    max-width: none;
   }
 
   .attempt-pdf {

@@ -1,5 +1,6 @@
 import "./examSimulation.css";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Check, Flag } from "lucide-react";
 import { useExamPdfUrl } from "../../../hooks/useExamPdfUrl";
 import {
   saveExamAnswer,
@@ -259,7 +260,6 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
         <p className="attempt-bar-progress" aria-live="polite">
           <span>{counts.answered} av {counts.total} besvart</span>
           {counts.marked > 0 && <span>{counts.marked} markert</span>}
-          <span className="attempt-save">{saveLabel(saveStatus)}</span>
         </p>
         <div className={`attempt-countdown${remaining <= WARNING_SECONDS ? " is-warning" : ""}`}>
           <span className="attempt-countdown-label">Tid igjen</span>
@@ -293,6 +293,7 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
                 const marked = Boolean(answer?.marked);
                 const current = taskIndex === index;
                 const classes = [
+                  "attempt-tile",
                   current && "is-current",
                   answered && "is-answered",
                   marked && "is-marked",
@@ -306,17 +307,19 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
                       aria-label={`${task.label}, ${answered ? "besvart" : "ubesvart"}${marked ? ", markert" : ""}`}
                       onClick={() => setIndex(taskIndex)}
                     >
-                      {taskNumber(task.label)}
+                      <span>{taskNumber(task.label)}</span>
+                      {answered && <Check className="attempt-tile-icon" size={11} aria-hidden="true" />}
+                      {marked && <Flag className="attempt-tile-icon is-flag" size={11} aria-hidden="true" />}
                     </button>
                   </li>
                 );
               })}
             </ol>
             <ul className="attempt-legend">
-              <li><span className="swatch is-current" aria-hidden="true" />Aktiv</li>
-              <li><span className="swatch is-answered" aria-hidden="true" />Besvart</li>
-              <li><span className="swatch" aria-hidden="true" />Ubesvart</li>
-              <li><span className="swatch" aria-hidden="true" />Markert</li>
+              <li><span className="attempt-tile is-current" aria-hidden="true">1</span>Aktiv</li>
+              <li><span className="attempt-tile is-answered" aria-hidden="true"><Check size={11} /></span>Besvart</li>
+              <li><span className="attempt-tile" aria-hidden="true">2</span>Ubesvart</li>
+              <li><span className="attempt-tile is-marked" aria-hidden="true"><Flag size={11} className="is-flag" /></span>Markert</li>
             </ul>
           </details>
         </nav>
@@ -329,33 +332,36 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
 
         {current && (
           <main className="attempt-main">
-            <div className="attempt-pager">
-              <button type="button" className="attempt-step" onClick={() => setIndex((value) => Math.max(0, value - 1))} disabled={index === 0}>
-                ← Forrige
-              </button>
-              <span className="attempt-pager-position" aria-live="polite">Oppgave {index + 1} av {tasks.length}</span>
-              <button
-                type="button"
-                className="attempt-step"
-                onClick={() => setIndex((value) => Math.min(tasks.length - 1, value + 1))}
-                disabled={isLast}
-              >
-                Neste →
-              </button>
-            </div>
-            <AttemptQuestion
-              label={`Oppgave ${taskNumber(current.label)}`}
-              kind={current.kind}
-              card={currentCard}
-              hasPdf={Boolean(pdfPath)}
-              choiceKey={answers[current.key]?.choiceKey ?? null}
-              answerText={answers[current.key]?.answerText ?? null}
-              marked={answers[current.key]?.marked ?? false}
-              disabled={expired || busy}
-              onChoose={(choice) => updateAnswer(current.key, { choiceKey: choice }, 0)}
-              onText={(value) => updateAnswer(current.key, { answerText: value }, SAVE_DELAY_MS)}
-              onToggleMark={() => updateAnswer(current.key, { marked: !answers[current.key]?.marked }, 0)}
-            />
+            <div className="attempt-workarea">
+              <div className="attempt-pager">
+                <button type="button" className="attempt-step" onClick={() => setIndex((value) => Math.max(0, value - 1))} disabled={index === 0}>
+                  ← Forrige
+                </button>
+                <span className="attempt-pager-position" aria-live="polite">Oppgave {index + 1} av {tasks.length}</span>
+                <button
+                  type="button"
+                  className="attempt-step"
+                  onClick={() => setIndex((value) => Math.min(tasks.length - 1, value + 1))}
+                  disabled={isLast}
+                >
+                  Neste →
+                </button>
+              </div>
+              <AttemptQuestion
+                label={`Oppgave ${taskNumber(current.label)}`}
+                kind={current.kind}
+                card={currentCard}
+                hasPdf={Boolean(pdfPath)}
+                choiceKey={answers[current.key]?.choiceKey ?? null}
+                answerText={answers[current.key]?.answerText ?? null}
+                marked={answers[current.key]?.marked ?? false}
+                disabled={expired || busy}
+                onChoose={(choice) => updateAnswer(current.key, { choiceKey: choice }, 0)}
+                onText={(value) => updateAnswer(current.key, { answerText: value }, SAVE_DELAY_MS)}
+                onToggleMark={() => updateAnswer(current.key, { marked: !answers[current.key]?.marked }, 0)}
+              />
+              <p className="attempt-save" role="status" aria-live="polite">{saveLabel(saveStatus)}</p>
+              </div>
           </main>
         )}
       </div>
