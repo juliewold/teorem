@@ -8,7 +8,6 @@ import { FlashcardProgressBar } from "../../../components/flashcards/FlashcardPr
 import { ExamStartDialog } from "../../../components/exams/ExamStartDialog/ExamStartDialog";
 import { simulationTasksFor } from "../../../components/exams/examSimulation/simulationTasks";
 import { attemptStatusLabel } from "../../../components/exams/examSimulation/examAttemptModel";
-import { hasStaticLectures } from "../../../services/subjects/subjectContent";
 import { countFlashcardLevels } from "../../../services/study/flashcardProgressStats";
 import {
   listExamAttempts,
@@ -83,6 +82,12 @@ function SetRow({ row, subjectId, pending, onSimulate }: {
         {row.pdfAlternative && (
           <Link className="exam-row-link" to={`${base}/eksamen/database/${row.pdfAlternative.id}`}>PDF</Link>
         )}
+        {row.kind === "pdf" && row.pdfExamId && row.pdfResources?.solution && (
+          <Link className="exam-row-link" to={`${base}/eksamen/database/${row.pdfExamId}/solution`}>Løsning</Link>
+        )}
+        {row.kind === "pdf" && row.pdfExamId && row.pdfResources?.ipad && (
+          <Link className="exam-row-link" to={`${base}/eksamen/database/${row.pdfExamId}/ipad`}>iPad</Link>
+        )}
         {pending && row.examRef && (
           <Link className="exam-row-button is-primary" to={`${base}/eksamen/forsok/${pending.id}`}>Fortsett</Link>
         )}
@@ -125,7 +130,8 @@ function ExamHub({ tab }: { tab: Tab }) {
   const { subjectId = "" } = useParams();
   const navigate = useNavigate();
   const base = `/fag/${subjectId}/eksamen`;
-  const hasBank = hasStaticLectures(subjectId);
+  const examSources = subjectConfig(subjectId).exams ?? {};
+  const hasBank = Boolean(examSources.bank);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -179,9 +185,9 @@ function ExamHub({ tab }: { tab: Tab }) {
       pdfExams,
       pdfCompleted,
       simulatable,
-      solutions: subjectConfig(subjectId).lectureApp === "tdt4160" ? tdt4160SolutionSets() : [],
+      solutions: examSources.lecturePageSets ? tdt4160SolutionSets() : [],
     }),
-    [subjectId, hasBank, pdfExams, pdfCompleted, simulatable],
+    [subjectId, hasBank, examSources.lecturePageSets, pdfExams, pdfCompleted, simulatable],
   );
 
   const groups = useMemo(() => groupRowsByYear(rows), [rows]);
@@ -212,6 +218,11 @@ function ExamHub({ tab }: { tab: Tab }) {
         <Link to={`${base}/forsok`} className={tab === "forsok" ? "is-current" : undefined} aria-current={tab === "forsok" ? "page" : undefined}>
           Mine eksamensforsøk
         </Link>
+        {examSources.themePath && (
+          <Link className="exam-theme-link" to={`/fag/${subjectId}/${examSources.themePath}`}>
+            Øv etter tema
+          </Link>
+        )}
       </nav>
 
       {error && <p className="attempt-notice attempt-error" role="alert">{error}</p>}

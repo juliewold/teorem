@@ -23,6 +23,18 @@ export type SubjectConfig = {
   inactiveFlashcardFilter?: string;
   /** Topic groups on the practice page. */
   practiceTopicGroups?: readonly { title: string; topics: readonly string[] }[];
+  /**
+   * Exam material that is built into the app, next to the exam PDFs that are stored in the database.
+   * A course without this key shows only its PDF exams.
+   */
+  exams?: {
+    /** Structured sets with cards and self-assessment, from the static exam bank. */
+    bank?: boolean;
+    /** Exam sets written as lecture pages with solutions. */
+    lecturePageSets?: boolean;
+    /** Practice by theme, under the subject. Linked from the exam overview when present. */
+    themePath?: string;
+  };
 };
 
 export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
@@ -35,10 +47,12 @@ export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
     learningAids: { slugPrefix: "runtime-" },
     algorithmBankSegment: "alg",
     inactiveFlashcardFilter: inactiveTdt4120Filter,
+    exams: { bank: true, themePath: "forelesninger/bank/tema" },
   },
   tdt4160: {
     lectureModule: true,
     lectureApp: "tdt4160",
+    exams: { lecturePageSets: true, themePath: "forelesninger/eksamen/tema" },
   },
   tma4412: {
     practiceTopicGroups: [

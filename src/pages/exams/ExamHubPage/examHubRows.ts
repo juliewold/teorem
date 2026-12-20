@@ -49,6 +49,8 @@ export type HubRow = {
   pdfExamId?: string;
   pdfCompleted?: number;
   pdfTotal?: number;
+  /** Which of the PDF exam's other views have a file. Each one is linked directly from the row. */
+  pdfResources?: { solution: boolean; ipad: boolean };
   /** Bankraden kan også vise det originale PDF-oppgavesettet når det finnes. */
   pdfAlternative?: { id: string };
   solutionKey?: string;
@@ -141,6 +143,7 @@ export function buildHubRows(input: {
       pdfExamId: exam.id,
       pdfCompleted: input.pdfCompleted[exam.id] ?? 0,
       pdfTotal: total,
+      pdfResources: { solution: Boolean(exam.solutionFilePath), ipad: Boolean(exam.mySolutionFilePath) },
     });
   }
 
