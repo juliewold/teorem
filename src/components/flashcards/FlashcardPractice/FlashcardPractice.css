@@ -543,16 +543,31 @@ main.flashcard-practice-page {
   text-align: left;
 }
 
-/* On a flip card the explanation is plain text under the answer, without a box, centred with the answer. */
+/*
+ * On a flip card the answer and its explanation are one text block: the same font, size, weight and line height,
+ * centred as a whole, with only a small gap between them. Paragraphs and lists keep their shape.
+ */
 .flashcard-practice-screen .flashcard-practice-card--flip .flashcard-explanation {
-  margin: 1rem 0 0;
+  margin: 0.5rem 0 0;
   padding: 0;
   border: 0;
   border-radius: 0;
   background: none;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--card-text-size);
+  font-weight: 600;
+  line-height: 1.35;
   text-align: center;
+}
+
+.flashcard-practice-screen .flashcard-practice-card--flip .flashcard-explanation .flashcard-explanation-text,
+.flashcard-practice-screen .flashcard-practice-card--flip .flashcard-explanation .rich-p {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+.flashcard-practice-screen .flashcard-practice-card--flip .flashcard-explanation .flashcard-explanation-text + .flashcard-explanation-text {
+  margin-top: 0.35em;
 }
 
 /* A bullet or numbered answer is a centred block whose items stay left-aligned, so the list keeps its shape. */
