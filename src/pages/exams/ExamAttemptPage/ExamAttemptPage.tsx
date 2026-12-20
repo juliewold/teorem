@@ -75,7 +75,12 @@ export const ExamAttemptPage = () => {
     return (getBankCard(attempt.examRef, taskKey) as QuestionCard | null) ?? null;
   };
 
+  // Løsningsforslag: bankoppgaver åpnes i øvingsvisningen, PDF-eksamener i løsningsvisningen.
   const solutionHref = (task: AttemptTask): string | null => {
+    if (attempt.examRef.startsWith("bank:")) {
+      const setId = attempt.examRef.slice("bank:".length);
+      return `/fag/${subjectId}/forelesninger/bank/eksamen/${setId}/${encodeURIComponent(task.key)}`;
+    }
     if (!pdfExam?.solutionFilePath) return null;
     return `/fag/${subjectId}/eksamen/database/${pdfExam.id}/solution/${encodeURIComponent(task.key)}`;
   };
@@ -103,7 +108,7 @@ export const ExamAttemptPage = () => {
         attempt={attempt}
         resolveCard={resolveCard}
         solutionHref={solutionHref}
-        backHref={`/fag/${subjectId}/eksamen`}
+        hasPdf={Boolean(pdfExam?.examFilePath)}
       />
     </main>
   );

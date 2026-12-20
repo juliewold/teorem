@@ -89,15 +89,13 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
     ...feature, published: publications?.get(feature.id) === true,
   }));
   const resourceFeatures = features.filter(feature => feature.id !== "curriculum");
-  // Pages in the lecture module follow the pensum's visibility. TDT4160 keeps its exam bank there too;
-  // the bank also lists the exam sets with solutions. TDT4120's banks are separate features.
+  // Pages in the lecture module follow the pensum's visibility. The exam resource ("Eksamen") is one feature
+  // for every subject, so the lecture module only contributes the pensum summary.
   const lectureApp = subjectConfig(subjectId).lectureApp;
   const summaryItems = !curriculumVisible ? []
-    : hasStaticLectures(subjectId) ? [{ id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true }]
-    : lectureApp === "tdt4160" ? [
-      { id: "exam_bank", title: "Eksamensbanken", path: "forelesninger/eksamen", published: true },
-      { id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true },
-    ] : [];
+    : hasStaticLectures(subjectId) || lectureApp === "tdt4160"
+      ? [{ id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true }]
+      : [];
   const resources = [...resourceFeatures.filter(feature => feature.published), ...summaryItems]
     .sort((a, b) => resourceRank(a.id) - resourceRank(b.id));
   // Features that are not published yet are only shown to admins, who can open them before students see them.

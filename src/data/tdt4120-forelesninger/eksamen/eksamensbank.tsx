@@ -1,6 +1,6 @@
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, ChevronDown, FileText } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ChevronDown } from "lucide-react";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { FlashcardProgressBar } from "../../../components/flashcards/FlashcardProgressBar/FlashcardProgressBar";
 import { orderFlashcardsForPractice, type PracticeOrder } from "../../../services/study/flashcardPracticeOrder";
@@ -55,33 +55,6 @@ function Legend() {
     <ul className="exam-bank-legend small muted" aria-label="Mestringsnivåene">
       {levels.map(level => <li key={level}><span className={`flashcard-progress-segment-${level}`} />{labels[level]}</li>)}
     </ul>
-  );
-}
-
-function Home({ resume }: { resume?: string }) {
-  const { to, state } = useBankRoute();
-  const { all, exams } = getBank();
-  return (
-    <>
-      <p className="page-label">TDT4120</p>
-      <h1>Eksamensbanken</h1>
-      <p className="lead">Øv på tidligere eksamensoppgaver i TDT4120.</p>
-      <div className="exam-bank-grid exam-bank-entrances">
-        {[
-          { path: "/tema", icon: BookOpen, title: "Øv etter tema", description: "Velg en forelesning eller et tema, og øv på relevante eksamensoppgaver.", count: taskCount(all.length), action: "Utforsk temaer" },
-          { path: "/eksamen", icon: FileText, title: "Øv etter eksamen", description: "Velg et eksamenssett og gjennomfør oppgavene i original rekkefølge.", count: `${exams.length} eksamenssett`, action: "Utforsk eksamener" },
-        ].map(({ path, icon: Icon, title, description, count, action }) => (
-          <Link className="card exam-bank-entrance" key={path} to={to(path)} state={state}>
-            <span className="fl-quick-icon"><Icon size={20} aria-hidden="true" /></span>
-            <h2>{title}</h2>
-            <p>{description}</p>
-            <span className="small muted">{count}</span>
-            <span className="navbtn exam-bank-action">{action} →</span>
-          </Link>
-        ))}
-      </div>
-      {resume && <Link to={to(resume)} state={state} className="navbtn">Fortsett øvingen →</Link>}
-    </>
   );
 }
 
@@ -159,7 +132,7 @@ function Topics({ lectureId, themeId, storage, resume }: { lectureId?: string; t
 
   return (
     <div onClickCapture={save}>
-      <OverviewBack>Eksamensbanken</OverviewBack>
+      <OverviewBack>Eksamen</OverviewBack>
       <h1>Øv etter tema</h1>
       {resume && <Link to={to(resume)} state={state} className="navbtn">Fortsett øvingen →</Link>}
       <Legend />
@@ -212,42 +185,6 @@ const coverage = (exam: ExamSet) => {
   if (exam.coverage === "partial") return "Ufullstendig eksamenssett";
   return "Fullstendighet ikke bekreftet";
 };
-
-function Exams({ storage }: { storage: BankStorage }) {
-  const { to, state } = useBankRoute();
-  const { exams } = getBank();
-  const { save } = useOverview(storage, "eksamen");
-  return (
-    <div onClickCapture={save}>
-      <OverviewBack>Eksamensbanken</OverviewBack>
-      <h1>Øv etter eksamen</h1>
-      <Legend />
-      {[...new Set(exams.map(exam => exam.year))].map(year => (
-        <section className="exam-bank-year" key={year}>
-          <h2>{year}</h2>
-          <div className="exam-bank-grid">
-            {exams.filter(exam => exam.year === year).map(exam => {
-              const position = storage.examPosition(exam.id);
-              return (
-                <article className="card exam-bank-set" key={exam.id}>
-                  <strong>{exam.type} {exam.year}</strong>
-                  <Mastery cards={exam.cards} />
-                  <span className={`small ${exam.coverage === "complete" ? "muted" : "exam-bank-coverage"}`}>{coverage(exam)}</span>
-                  <div className="exam-bank-set-actions">
-                    <Link className="navbtn exam-bank-action" state={state} to={to(`/eksamen/${exam.id}`)}>Øv på eksamen</Link>
-                    {position && position !== exam.cards[0].id && exam.cards.some(card => card.id === position) && (
-                      <Link state={state} to={to(`/eksamen/${exam.id}/${position}`)}>Fortsett eksamen</Link>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      ))}
-    </div>
-  );
-}
 
 function Step({ card, path, next = false }: { card?: ExamCardEntry; path?: string; next?: boolean }) {
   const { to, state } = useBankRoute();
@@ -303,9 +240,8 @@ function TaskView({ title, cards, active, prefix, back, exam, onFinish }: {
 
   return (
     <>
-      <OverviewBack path={back}>{back === "/eksamen" ? "Øv etter eksamen" : back === "/tema" ? "Øv etter tema" : "Eksamensbanken"}</OverviewBack>
       <h1>{title}</h1>
-      {exam && <p className={`small ${exam.coverage === "complete" ? "muted" : "exam-bank-coverage"}`}>{coverage(exam)} · {taskCount(cards.length)} tilgjengelig</p>}
+      {exam && <p className={`exam-bank-meta small ${exam.coverage === "complete" ? "muted" : "exam-bank-coverage"}`}>{coverage(exam)} · {taskCount(cards.length)}</p>}
       {card ? (
         <>
           <div className="exam-bank-toolbar" ref={toolbar}>
@@ -330,11 +266,11 @@ function TaskView({ title, cards, active, prefix, back, exam, onFinish }: {
                   aria-label={finishLabel}>Avslutt →</Link>
               )}
             </nav>
-            <ExamBankRating card={card.card} toolbar />
           </div>
           <div className="exam-bank-task-content" ref={content}>
             <ExamCard key={`${prefix}/${card.id}`} card={card.card} standalone
               className={`exam-bank-task-card${level ? ` flashcard-card-${level}` : ""}`} />
+            <ExamBankRating card={card.card} />
           </div>
         </>
       ) : <p role="status">Fant ikke oppgaven i denne økten.</p>}
@@ -390,12 +326,13 @@ function UserBank({ userId, parts }: { userId: string; parts: string[] }) {
   const requestedCard = (mode === "oppgave" ? id : mode) ?? params.get("oppgave") ?? params.get("task") ?? hash.slice(1);
   const legacy = byId.get(requestedCard === "e24a-ab" ? "e24a-18" : requestedCard);
   const exam = mode === "eksamen" ? exams.find(exam => exam.id === id) : undefined;
+  const { subjectId = "tdt4120" } = useParams();
+  const overview = `/fag/${subjectId}/eksamen`;
   let page;
   if (mode === "tema") page = <Topics lectureId={id} themeId={active} storage={storage} resume={resume} />;
   else if (exam) page = <ExamSession exam={exam} active={active} storage={storage} />;
-  else if (mode === "eksamen") page = <Exams storage={storage} />;
   else if (mode === "oving" && id) page = <Practice sessionId={id} active={active} storage={storage} />;
-  else if (legacy) page = <TaskView title="Eksamensbanken" cards={[legacy]} prefix="/oppgave" back="/oversikt" />;
-  else page = <Home resume={resume} />;
+  else if (legacy) page = <TaskView title="Eksamen" cards={[legacy]} prefix="/oppgave" back="/oversikt" />;
+  else page = <Navigate to={overview} replace />;
   return <div className="exbank">{page}</div>;
 }

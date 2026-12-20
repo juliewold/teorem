@@ -18,7 +18,8 @@ test("the TDT4160 pages linked from the subject page keep their keys", async () 
   assert.match(hook, /path: "forelesninger\/forsta-faget"/);
   assert.match(pensum, /export const PENSUM_KEY = "pensum";/);
   assert.match(exams, /export const EKSAMENSBANK_KEY = "eksamen";/);
-  assert.match(page, /path: "forelesninger\/eksamen"/);
+  // The exam resource is one feature for every subject, so the lecture module no longer links a separate bank.
+  assert.doesNotMatch(page, /path: "forelesninger\/eksamen"/);
   assert.match(page, /path: "forelesninger\/pensum"/);
 });
 

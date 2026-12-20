@@ -1,67 +1,226 @@
+/* Eksamensoversikten: ett fag, to faner, kompakte rader grupert etter år. */
+
 .exam-hub {
-  max-width: 760px;
-  padding-top: 0.75rem;
+  max-width: 880px;
 }
 
-.exam-hub h1 {
-  margin: 0.15rem 0 1rem;
-}
-
-.exam-hub-active {
+.exam-tabs {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  padding: 0.7rem 1rem;
-  border-radius: 14px;
-  border: 1px solid var(--app-accent-border, #d8c7ff);
-  background: var(--app-soft, #f3edfc);
-  color: inherit;
+  gap: 4px;
+  margin: 18px 0 8px;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.exam-tabs a {
+  position: relative;
+  padding: 10px 12px 12px;
+  color: var(--app-muted);
+  font-weight: 600;
   text-decoration: none;
 }
 
-.exam-hub-active strong {
-  color: var(--app-accent, #6d28d9);
+.exam-tabs a:hover {
+  color: var(--app-text);
 }
 
-.exam-hub-list {
-  display: grid;
-  border: 1px solid var(--app-border, #ece6f3);
-  border-radius: 16px;
-  background: var(--app-surface, #ffffff);
+.exam-tabs a.is-current {
+  color: var(--app-text);
+}
+
+.exam-tabs a.is-current::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: -1px;
+  left: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--app-accent);
+}
+
+.exam-year {
+  margin-top: 22px;
+}
+
+.exam-year h2 {
+  margin: 0 0 6px;
+  color: var(--app-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.exam-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface);
   overflow: hidden;
 }
 
-.exam-hub-row {
+.exam-rows > li + li {
+  border-top: 1px solid var(--app-border);
+}
+
+.exam-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 1.1rem;
+  gap: 10px 16px;
+  padding: 12px 14px;
+}
+
+.exam-row-main {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.exam-row-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.exam-row-name {
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.exam-row-meta {
+  margin: 0;
+  color: var(--app-muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.exam-cover {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--app-soft);
+  color: var(--app-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.exam-cover.tone-complete {
+  color: var(--app-accent);
+}
+
+.exam-cover.tone-custom {
+  color: var(--app-text);
+}
+
+.exam-cover.tone-partial {
+  color: var(--app-muted);
+  border: 1px dashed var(--app-border);
+  background: transparent;
+}
+
+.exam-row-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: var(--app-muted);
+  font-size: 0.84rem;
+}
+
+.exam-row-bar {
+  display: inline-block;
+  width: 120px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--app-soft);
+}
+
+.exam-row-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--app-accent);
+}
+
+.exam-row-bar .flashcard-progress-bar,
+.exam-row-bar > div {
+  height: 100%;
+}
+
+.exam-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.exam-row-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--app-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.exam-row-button:hover {
+  border-color: var(--app-accent);
+}
+
+.exam-row-button.is-primary {
+  border-color: var(--app-accent);
+  background: var(--app-accent);
+  color: #fff;
+}
+
+.exam-row-link {
+  color: var(--app-muted);
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.exam-attempt-link {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
   color: inherit;
   text-decoration: none;
-  border-top: 1px solid var(--app-border, #ece6f3);
 }
 
-.exam-hub-row:first-child {
-  border-top: 0;
+.exam-empty {
+  margin: 20px 0;
+  color: var(--app-muted);
 }
 
-.exam-hub-row:hover {
-  background: var(--app-soft, #f3edfc);
+@media (max-width: 560px) {
+  .exam-row-actions {
+    width: 100%;
+  }
+
+  .exam-row-bar {
+    width: 100px;
+  }
 }
 
-.exam-hub-row-text {
-  display: grid;
-  gap: 0.15rem;
-}
-
-.exam-hub-row-title {
-  font-weight: 700;
-}
-
-.exam-hub-row-description {
-  font-size: 0.88rem;
-  color: var(--app-muted, #756b83);
+/* Lys tekst på lilla knapper blir for svak i mørk modus, der aksenten er lys. */
+:root[data-theme="dark"] .exam-row-button.is-primary {
+  color: #16111f;
 }

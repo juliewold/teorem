@@ -48,3 +48,24 @@ export function bankTaskGrading(card: ExamCardEntry): BankTaskGrading {
   if (correct === 1) return { kind: "choice" };
   return { kind: "not-auto-gradable", reason: correct === 0 ? "ingen riktig løsning er markert" : "flere riktige svar" };
 }
+
+// Eksamenssettene i banken, for eksamensoversikten. Samme sett og id-er som øvingssidene bruker.
+export type BankSetSummary = {
+  id: string;
+  year: number;
+  month: number;
+  type: string;
+  coverage: "complete" | "curriculum" | "partial" | "unknown";
+  taskCount: number;
+};
+
+export function listBankSets(): BankSetSummary[] {
+  return getBank().exams.map((exam) => ({
+    id: exam.id,
+    year: exam.year,
+    month: exam.month,
+    type: exam.type,
+    coverage: exam.coverage as BankSetSummary["coverage"],
+    taskCount: exam.cards.length,
+  }));
+}
