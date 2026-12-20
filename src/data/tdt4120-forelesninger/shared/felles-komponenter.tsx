@@ -9,6 +9,7 @@ import { examQuestionNumber } from "../eksamen/examBankData";
 import { ExamBankRating } from "../eksamen/examBankProgress";
 import { getExamCards } from "./registry-hook";
 import { checkBankAnswer, getBankSolution } from "../eksamen/examBankServer";
+import { AuthContext } from "../../../context/AuthContext/AuthContext";
 
 // ---------- Felles komponenter ----------
 // Fargekoder for variabler og begreper (brukes overalt):
@@ -284,6 +285,7 @@ export function SolutionBlock({ solution }) {
   const s = solution;
   return (
     <div className="sol">
+      {s.note && <p className="small muted">{rt(s.note)}</p>}
       {s.vis && <h4>Figur</h4>}
       {s.vis && <VisBlock vis={s.vis} />}
       {s.fig && <AsymFig {...s.fig} />}
@@ -315,12 +317,12 @@ export function BankSolution({ cardId }) {
     setState({ status: "loading", solution: null });
     getBankSolution(cardId).then(
       solution => { if (alive) setState({ status: "ready", solution }); },
-      () => { if (alive) setState({ status: "error", solution: null }); },
+      error => { if (alive) setState({ status: "error", solution: null, message: error?.message }); },
     );
     return () => { alive = false; };
   }, [cardId]);
   if (state.status === "loading") return <p className="small muted">Laster løsningsforslaget…</p>;
-  if (state.status === "error") return <p className="small c-red">Løsningsforslaget kunne ikke lastes. Prøv igjen.</p>;
+  if (state.status === "error") return <p className="small c-red">{state.message || "Løsningsforslaget kunne ikke lastes. Prøv igjen."}</p>;
   return <SolutionBlock solution={state.solution} />;
 }
 
@@ -361,7 +363,7 @@ function ExamHead({ card, inFold, showTopic }) {
   return <div className="exam-head">{badges}{showTopic && topic}</div>;
 }
 
-export function MultiExamCard({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
+function MultiExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
   const [sel, setSel] = React.useState({});
   const [verdict, setVerdict] = React.useState(null);
   const [checking, setChecking] = React.useState(false);
@@ -443,6 +445,23 @@ export function MultiExamCard({ card, standalone = false, className = "", inFold
   );
 }
 
+// Svarstatus hører til én oppgave og én innlogget bruker. Nøkkelen nullstiller visningen ved oppgavebytte
+// og brukerskifte, slik at en gammel kontroll eller et gammelt løsningsforslag ikke blir stående.
+function useExamCardKey(card) {
+  const user = React.useContext(AuthContext).user;
+  return card.id + ":" + (user?.id ?? "anonym");
+}
+
+export function MultiExamCard(props) {
+  const key = useExamCardKey(props.card);
+  return <MultiExamCardView key={key} {...props} />;
+}
+
+export function SingleExamCard(props) {
+  const key = useExamCardKey(props.card);
+  return <SingleExamCardView key={key} {...props} />;
+}
+
 // Eksamenskortet kan åpnes og lukkes. Tittel og kilde vises når det er lukket.
 export function ExamCard({ card, open = false, standalone = false, className = "", showTopic = false }) {
   const inFold = !standalone;
@@ -461,7 +480,7 @@ export function noteWithoutOptionOrigin(card) {
   return card.note.replace(/\s*Alternativene er skrevet for denne repetisjonen\.?/g, "").trim() || card.note;
 }
 
-export function SingleExamCard({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
+function SingleExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
   const [pick, setPick] = React.useState(null);
   const [verdict, setVerdict] = React.useState(null);
   const [checking, setChecking] = React.useState(false);

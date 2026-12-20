@@ -6,6 +6,7 @@ import { supabase } from "../../../lib/supabase";
 export type BankCheck = { correct: boolean; correctChoices: number[] };
 
 export type BankSolution = {
+  note?: string;
   steps?: unknown[];
   thinking?: string[];
   traps?: { t: string; why: string }[];
@@ -13,8 +14,6 @@ export type BankSolution = {
   vis?: unknown;
   fig?: unknown;
 };
-
-const solutions = new Map<string, Promise<BankSolution>>();
 
 export async function checkBankAnswer(cardId: string, choices: number[]): Promise<BankCheck> {
   const { data, error } = await supabase.rpc("check_exam_bank_answer", { p_card_id: cardId, p_choices: choices });
@@ -26,17 +25,15 @@ export async function checkBankAnswer(cardId: string, choices: number[]): Promis
   };
 }
 
-export function getBankSolution(cardId: string): Promise<BankSolution> {
-  const cached = solutions.get(cardId);
-  if (cached) return cached;
-  const pending = loadBankSolution(cardId);
-  pending.catch(() => solutions.delete(cardId));
-  solutions.set(cardId, pending);
-  return pending;
+// Ingen klientcache: hver visning spør serveren, som avgjør om oppgaven er låst av en pågående simulering.
+// En cache her kunne vist fasit etter at simuleringen startet, og etter utlogging og innlogging.
+export async function getBankSolution(cardId: string): Promise<BankSolution> {
+  return loadBankSolution(cardId);
 }
 
 async function loadBankSolution(cardId: string): Promise<BankSolution> {
   const { data, error } = await supabase.rpc("get_exam_bank_solution", { p_card_id: cardId });
+  if (error?.message?.includes("innlevering")) throw new Error("Løsningsforslaget vises først etter innlevering.");
   if (error || !data) throw new Error("Løsningsforslaget kunne ikke lastes.");
   return data as BankSolution;
 }
