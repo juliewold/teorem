@@ -175,11 +175,11 @@ export function OverviewPage({ lecKey, base, error }) {
   const lecture = COURSE_LECTURES.find(item => item.no === lecKey);
   if (LAERINGSMAL_PER_FORELESNING[lecKey]) {
     return (
-      <div className="lec-ov">
+      <>
         <LectureOverviewHeader kicker={`Forelesning ${lecKey}${lecture && "supporting" in lecture ? " · Støttelitteratur" : ""}`}
           title={lecture ? lecture.title : L.title} />
         <GoalOverview o={o} L={L} base={base} lecKey={lecKey} error={error} />
-      </div>
+      </>
     );
   }
   const Oversikt = L.oversikt;

@@ -226,7 +226,7 @@ function LectureWithProgress({ userId, lecKey, theme }) {
             next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
         </div>
       ) : (
-        <div key={lecKey + "-overview"}>
+        <div key={lecKey + "-overview"} className="lec-ov">
           <OverviewPage lecKey={lecKey} base={base} error={topicProgress.error} />
           <LectureTopicFooter next={nextHref ? { href: nextHref, label: "Start undervisningen" } : undefined} />
         </div>
