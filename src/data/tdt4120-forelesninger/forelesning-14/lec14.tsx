@@ -40,23 +40,11 @@ export const EXAM_CARDS_PART_12 = [
     note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget: det er mulig, og poenget er retningen i reduksjonen.",
     ownOptions: true,
     options: [
-      { t: "Ja, det er mulig. Spenntreproblemet er i NP, og TSP er NP-komplett, så alt i NP kan reduseres til TSP. Det sier ingenting om at spenntreproblemet er vanskelig.", ok: true },
-      { t: "Nei, det er umulig. Hvis spenntreproblemet kan reduseres til TSP, blir det NP-komplett, og da er P = NP.", ok: false },
-      { t: "Ja, og det viser at spenntreproblemet er NP-komplett, siden det reduseres til et NP-komplett problem.", ok: false },
-      { t: "Nei, fordi spenntreproblemet kan løses i polynomisk tid, og en reduksjon til TSP ville være umulig.", ok: false }
-    ],
-    steps: [
-      "Spenntreproblemet med vekt ≤ k er i NP: et spenntre er et sertifikat, og vekten sjekkes i polynomisk tid.",
-      "TSP er NP-komplett, så alt i NP kan reduseres til TSP. Det gjelder også dette problemet.",
-      "Dermed er det mulig å redusere, og Gløgsund har rett i at reduksjonen finnes. Klokland tar feil i at det er umulig.",
-      "Men reduksjonen viser ikke at spenntreproblemet er vanskelig. Den går i feil retning for å vise NP-kompletthet: vi må redusere fra det kjente NP-komplette problemet, ikke til TSP. Spenntreproblemet er løst i polynomisk tid, så det er ikke NP-komplett med mindre P = NP."
-    ],
-    thinking: ["Hvilken retning sier reduksjonen noe om, og hva gjør det med hardheten til det nye problemet?"],
-    traps: [
-      { t: "Reduksjon til TSP gir NP-komplett", why: "Feil retning. For å vise NP-kompletthet må vi redusere fra et kjent NP-komplett problem til vårt problem." },
-      { t: "Umulig", why: "Det er mulig, fordi alt i NP reduserer til et NP-komplett problem." }
-    ],
-    answer: "[[green:Ja, det er mulig.]] Alt i NP reduserer til TSP, så reduksjonen finnes. Men den viser ikke at spenntreproblemet er vanskelig."
+      { t: "Ja, det er mulig. Spenntreproblemet er i NP, og TSP er NP-komplett, så alt i NP kan reduseres til TSP. Det sier ingenting om at spenntreproblemet er vanskelig." },
+      { t: "Nei, det er umulig. Hvis spenntreproblemet kan reduseres til TSP, blir det NP-komplett, og da er P = NP." },
+      { t: "Ja, og det viser at spenntreproblemet er NP-komplett, siden det reduseres til et NP-komplett problem." },
+      { t: "Nei, fordi spenntreproblemet kan løses i polynomisk tid, og en reduksjon til TSP ville være umulig." }
+    ]
   },
   {
     id: "e23d-9a", lecture: 14, theme: 8, year: 2023, term: "12. desember 2023", oppg: 9,
@@ -68,23 +56,11 @@ export const EXAM_CARDS_PART_12 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Fasit er fra løsningsforslaget: reduksjon fra SUBSET-SUM, der heltallene blir sekunder.",
     ownOptions: true,
     options: [
-      { t: "Reduser fra SUBSET-SUM: sangenes lengder er tallene, og t er målsummen. Det finnes en spilleliste hvis og bare hvis det finnes en delmengde med sum t.", ok: true },
-      { t: "Reduser spillelisteproblemet til SUBSET-SUM. Da vet vi at det er NP-komplett.", ok: false },
-      { t: "Det er lett, fordi vi kan prøve alle sangene i polynomisk tid.", ok: false },
-      { t: "Det er lett, fordi grådig velger den lengste sangen som ikke overskrider t.", ok: false }
-    ],
-    steps: [
-      "Vi kjenner SUBSET-SUM som NP-komplett. Spørsmålet er om vi kan bruke det som kjent vanskelig problem.",
-      "Sett lengdene $\\ell_i = a_i$ og $t = t$. En spilleliste med lengde nøyaktig $t$ er akkurat en delmengde med sum $t$.",
-      "Reduksjonen er polynomisk, siden vi bare bruker tallene som de er. Derfor er spillelisteproblemet NP-hardt.",
-      "Riktig retning: vi reduserer fra SUBSET-SUM til spillelisteproblemet. Retningen gjør at beviset holder."
-    ],
-    thinking: ["Hvilket kjent problem har samme struktur som spillelisten?"],
-    traps: [
-      { t: "Reduser til SUBSET-SUM", why: "Det er feil retning. Vi må redusere fra det kjente vanskelige problemet til vårt problem." },
-      { t: "Grådig", why: "Grådig fungerer ikke for delsumproblemet, og det viser ikke vanskelighet." }
-    ],
-    answer: "[[green:Reduser fra SUBSET-SUM: lengdene blir tallene, og t blir målsummen. Dermed er spillelisteproblemet NP-hardt.]]"
+      { t: "Reduser fra SUBSET-SUM: sangenes lengder er tallene, og t er målsummen. Det finnes en spilleliste hvis og bare hvis det finnes en delmengde med sum t." },
+      { t: "Reduser spillelisteproblemet til SUBSET-SUM. Da vet vi at det er NP-komplett." },
+      { t: "Det er lett, fordi vi kan prøve alle sangene i polynomisk tid." },
+      { t: "Det er lett, fordi grådig velger den lengste sangen som ikke overskrider t." }
+    ]
   },
   {
     id: "e23a-8", lecture: 14, theme: 6, year: 2023, term: "10. august 2023", oppg: 8,
@@ -95,23 +71,11 @@ export const EXAM_CARDS_PART_12 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Det er realistisk, fordi en grådig rute alltid finner en slik rute.", ok: false },
-      { t: "Det er urealistisk. Å finne en slik rute er HAM-CYCLE, som er NP-komplett. Vi kjenner ingen polynomisk algoritme, og en slik ville gitt P = NP.", ok: true },
-      { t: "Det er urealistisk, fordi grafen alltid er for stor til at Dijkstra kan kjøres.", ok: false },
-      { t: "Det er realistisk, siden problemet kan løses med en enkel DFS.", ok: false }
-    ],
-    steps: [
-      "Ruten som besøker hver by nøyaktig én gang, og kommer tilbake, er en Hamilton-sykel. Problemet heter HAM-CYCLE.",
-      "HAM-CYCLE er NP-komplett. Det finnes ingen kjent polynomisk algoritme for det.",
-      "En polynomisk algoritme for HAM-CYCLE ville gitt polynomisk algoritme for alle problemer i NP, altså P = NP. Det er ikke bevist, men mange tror det ikke stemmer.",
-      "Derfor er Smartnes mest rett. Svaret må nevne HAM-CYCLE eller NP-kompletthet for full uttelling."
-    ],
-    thinking: ["Hvilket problem beskriver ruten? Er det en sti eller en sykel?"],
-    traps: [
-      { t: "Grådig", why: "En grådig regel finner ikke alltid en hamiltonsykel. Det finnes ikke en enkel grådig regel som alltid virker." },
-      { t: "DFS", why: "DFS finner en traversering, ikke en rute som besøker hver node nøyaktig én gang og lukker sykelen." }
-    ],
-    answer: "[[green:Smartnes har rett. Å avgjøre om det finnes en Hamilton-sykel er NP-komplett, så vi kjenner ingen effektiv algoritme.]]"
+      { t: "Det er realistisk, fordi en grådig rute alltid finner en slik rute." },
+      { t: "Det er urealistisk. Å finne en slik rute er HAM-CYCLE, som er NP-komplett. Vi kjenner ingen polynomisk algoritme, og en slik ville gitt P = NP." },
+      { t: "Det er urealistisk, fordi grafen alltid er for stor til at Dijkstra kan kjøres." },
+      { t: "Det er realistisk, siden problemet kan løses med en enkel DFS." }
+    ]
   },
   {
     id: "e23a-20", lecture: 14, theme: 5, year: 2023, term: "10. august 2023", oppg: 20,
@@ -122,23 +86,11 @@ export const EXAM_CARDS_PART_12 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Finn størrelsen k med binærsøk på 1 … |V|. Fjern så en node v og spør A om resten har et nodedekke med k − 1 noder. Hvis ja, tas v med i løsningen. Hvis nei, forkastes v. Gjenta.", ok: true },
-      { t: "Sjekk alle nodene én gang. Hvis en node dekker flere kanter enn en annen, ta den med.", ok: false },
-      { t: "Kjør A på hele grafen med k = 1, 2, 3, … og ta med alle nodene som A sier ja til.", ok: false },
-      { t: "Finn en maksimal klikk i komplementgrafen. Da er komplementet av klikken et minst mulig nodedekke.", ok: false }
-    ],
-    steps: [
-      "A svarer bare ja eller nei. Først må vi finne den minste størrelsen k. Binærsøk på 1 … |V| gjør det med få kall til A.",
-      "Fjern en node v og de tilstøtende kantene. Spør A om resten har et nodedekke med k − 1 noder.",
-      "Hvis ja, tas v med i løsningen, og vi fortsetter med resten av grafen og k − 1. Hvis nei, forkastes v, og den blir liggende i grafen.",
-      "Når alle nodene er sjekket, er mengden av de tatt med noder et minst mulig nodedekke."
-    ],
-    thinking: ["Hva spør vi A om etter at vi har fjernet v?"],
-    traps: [
-      { t: "Grådig dekning", why: "Noden som dekker flest kanter, gir ikke alltid et minst mulig dekke. Vi må få ja/nei fra A." },
-      { t: "Alle k", why: "Å kjøre A med alle k gir bare størrelsen, ikke et dekke." }
-    ],
-    answer: "[[green:Binærsøk på størrelsen k. For hver node v: fjern v og spør om resten har et dekke med k − 1 noder. Ja: ta v med i løsningen. Nei: forkast v.]]"
+      { t: "Finn størrelsen k med binærsøk på 1 … |V|. Fjern så en node v og spør A om resten har et nodedekke med k − 1 noder. Hvis ja, tas v med i løsningen. Hvis nei, forkastes v. Gjenta." },
+      { t: "Sjekk alle nodene én gang. Hvis en node dekker flere kanter enn en annen, ta den med." },
+      { t: "Kjør A på hele grafen med k = 1, 2, 3, … og ta med alle nodene som A sier ja til." },
+      { t: "Finn en maksimal klikk i komplementgrafen. Da er komplementet av klikken et minst mulig nodedekke." }
+    ]
   },
   {
     id: "e16d-20", lecture: 14, theme: 5, year: 2016, term: "17. desember 2016", oppg: 20,
@@ -152,24 +104,11 @@ export const EXAM_CARDS_PART_12 = [
     note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget: én ny node w per kant (u, v), koblet til u og v.",
     ownOptions: true,
     options: [
-      { t: "DOMINATING-SET er i NP fordi den dominerende mengden er et sertifikat. Reduser fra VERTEX-COVER: for hver kant (u, v) legg til en ny node w med kanter til u og v. Vis begge veier.", ok: true },
-      { t: "Reduser fra DOMINATING-SET til VERTEX-COVER, fordi DOMINATING-SET er det vanskeligste av de to.", ok: false },
-      { t: "Ingen reduksjon trengs: en dominerende mengde er et nodedekke, så DOMINATING-SET er NP-komplett med en gang.", ok: false },
-      { t: "Legg til en ny node for hver node i G, og koble den til alle naboene sine.", ok: false }
-    ],
-    steps: [
-      "Sertifikat: den dominerende mengden. Vi sjekker at hver node utenfor mengden har en nabo i mengden. Det tar polynomisk tid, så DOMINATING-SET er i NP.",
-      "Reduksjon fra VERTEX-COVER: for hver kant (u, v) i G legger vi til en ny node w med kanter til u og v. Den nye grafen kaller vi G′.",
-      "Ja → ja: et nodedekke C med k noder i G er en dominerende mengde i G′. Hver node utenfor C har en nabo i C, og hver ny node w har u eller v i C.",
-      "Ja ← ja: en dominerende mengde D med k noder i G′. Bytt hver w i D med u eller v. Da er mengden fortsatt dominerende, og den inneholder bare noder fra G. Hver ny node w må være dominert, så hver kant (u, v) har u eller v i D. Dermed er D et nodedekke med k noder.",
-      "Det er én ny node per kant, så reduksjonen er polynomisk. Derfor er DOMINATING-SET NP-hardt, og med sertifikatet NP-komplett."
-    ],
-    thinking: ["Hvilke noder kan dominere w? Og hva skjer hvis vi bytter w med u?"],
-    traps: [
-      { t: "Reduksjon fra DOMINATING-SET", why: "Da viser vi feil retning. Vi må redusere fra det kjente problemet, VERTEX-COVER, til DOMINATING-SET." },
-      { t: "Én ny node per node", why: "Det gir ikke riktig svar. Det er en ny node per kant, slik at hver kant må dekkes." }
-    ],
-    answer: "[[green:Reduser fra VERTEX-COVER: én ny node w per kant (u, v), koblet til u og v. Bytt ut w med u eller v. Dermed er DOMINATING-SET NP-komplett.]]"
+      { t: "DOMINATING-SET er i NP fordi den dominerende mengden er et sertifikat. Reduser fra VERTEX-COVER: for hver kant (u, v) legg til en ny node w med kanter til u og v. Vis begge veier." },
+      { t: "Reduser fra DOMINATING-SET til VERTEX-COVER, fordi DOMINATING-SET er det vanskeligste av de to." },
+      { t: "Ingen reduksjon trengs: en dominerende mengde er et nodedekke, så DOMINATING-SET er NP-komplett med en gang." },
+      { t: "Legg til en ny node for hver node i G, og koble den til alle naboene sine." }
+    ]
   },
   {
     id: "e23a-18", lecture: 14, theme: 1, year: 2023, term: "10. august 2023", oppg: 18,
@@ -180,21 +119,11 @@ export const EXAM_CARDS_PART_12 = [
     note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget: sertifikatet.",
     ownOptions: true,
     options: [
-      { t: "Sertifikatet y, altså den delen av inputen som vi står fritt til å velge. Instansen x er innbakt i kretsen som konstanter.", ok: true },
-      { t: "Den konkrete instansen x, fordi kretsen skal sjekke x.", ok: false },
-      { t: "Både x og y, og selve verifikasjonsalgoritmen A.", ok: false },
-      { t: "Tilstanden til en Turing-maskin etter hvert steg.", ok: false }
-    ],
-    steps: [
-      "Kretsen simulerer verifikasjonsalgoritmen A(x, y). Instansen x er kjent, så den blir innbakt i kretsen som konstanter.",
-      "Det vi ikke vet, er sertifikatet y. Det er den delen vi kan sette fritt til 0 eller 1.",
-      "Spørsmålet er om det finnes en y der kretsen gir 1 ut, altså A(x, y) = 1. Derfor er input til kretsen y."
-    ],
-    thinking: ["Hva er kjent, og hva er ukjent, når vi lager kretsen?"],
-    traps: [
-      { t: "Hele x", why: "x er kjent og skal ikke velges. Den er med i kretsen, men den er ikke fri input." }
-    ],
-    answer: "[[green:Sertifikatet y.]] x er innbakt i kretsen, og y er den frie inngangen."
+      { t: "Sertifikatet y, altså den delen av inputen som vi står fritt til å velge. Instansen x er innbakt i kretsen som konstanter." },
+      { t: "Den konkrete instansen x, fordi kretsen skal sjekke x." },
+      { t: "Både x og y, og selve verifikasjonsalgoritmen A." },
+      { t: "Tilstanden til en Turing-maskin etter hvert steg." }
+    ]
   },
   {
     id: "e25a-7", lecture: 14, theme: 7, year: 2025, term: "5. august 2025", oppg: 7,
@@ -206,23 +135,11 @@ export const EXAM_CARDS_PART_12 = [
     note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget: euklidsk TSP er NP-hardt, og det å besøke noder flere ganger endrer ikke svaret.",
     ownOptions: true,
     options: [
-      { t: "Det er NP-hardt. Å besøke noder flere ganger lønner seg aldri, fordi trekantulikheten gjør at direkte veier ikke er lengre enn omveier. Reduksjonen fra TSP er dermed triviell.", ok: true },
-      { t: "Det er polynomisk, fordi euklidsk TSP er et spesialtilfelle med en enkel grådig løsning.", ok: false },
-      { t: "Det er NP-hardt bare fordi vi tillater at noder besøkes flere ganger. Uten det er det polynomisk.", ok: false },
-      { t: "Vi vet ikke, fordi problemet ikke er i NP, så vi kan ikke si noe om vanskeligheten.", ok: false }
-    ],
-    steps: [
-      "Spesialtilfellet der nodene er punkter i planet, er fortsatt NP-hardt. Oppgaven sier det selv.",
-      "Det andre punktet: å besøke noder flere ganger hjelper ikke, fordi avstandene oppfyller trekantulikheten, c(u, v) ≤ c(u, x) + c(x, v).",
-      "Det gir: en rundtur som besøker noder flere ganger, kan forkortes til en rundtur som besøker hver node én gang, uten at kostnaden øker.",
-      "Reduksjonen fra TSP er derfor triviell: samme instans og samme k. Det endrer ikke svaret, så problemet er NP-hardt."
-    ],
-    thinking: ["Hva må være sant om avstandene, for at en omvei aldri er kortere enn en direkte vei?"],
-    traps: [
-      { t: "Polynomisk pga. planargeometri", why: "Punkter i planet gjør ikke TSP lett. Euklidsk TSP er fortsatt NP-hardt." },
-      { t: "Ingen reduksjon", why: "Vi må vise NP-hardhet med en reduksjon eller en algoritme. Her er reduksjonen triviell, men den må argumenteres for." }
-    ],
-    answer: "[[green:Det er NP-hardt.]] Trekantulikheten gjør at det aldri lønner seg å besøke en node to ganger, så reduksjonen fra TSP er triviell."
+      { t: "Det er NP-hardt. Å besøke noder flere ganger lønner seg aldri, fordi trekantulikheten gjør at direkte veier ikke er lengre enn omveier. Reduksjonen fra TSP er dermed triviell." },
+      { t: "Det er polynomisk, fordi euklidsk TSP er et spesialtilfelle med en enkel grådig løsning." },
+      { t: "Det er NP-hardt bare fordi vi tillater at noder besøkes flere ganger. Uten det er det polynomisk." },
+      { t: "Vi vet ikke, fordi problemet ikke er i NP, så vi kan ikke si noe om vanskeligheten." }
+    ]
   }
 ];
 
