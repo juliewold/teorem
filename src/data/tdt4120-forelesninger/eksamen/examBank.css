@@ -135,6 +135,8 @@
 .fl-root .exam-bank-toolbar .alg-nav-top {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
   margin: 0;
+  /* Same width and left edge as the task card below it. */
+  max-width: 800px;
 }
 
 .fl-root .exam-bank-toolbar .alg-picker { grid-area: auto; }
@@ -176,7 +178,7 @@
 /* Felles oppgavevisning: korte tekstoppgaver får en smal kolonne, figurer, kode og PDF-er får mer plass.
    Øvingen og eksamenssimuleringen bruker samme tekststørrelse og avstander. */
 .fl-root .exam-bank-task-content .card.exam {
-  max-width: 760px;
+  max-width: 800px;
 }
 
 .fl-root .exam-bank-task-content .card.exam:has(.exam-fig, .pseudo, table, svg) {
@@ -199,7 +201,7 @@
 
 .fl-root .exam-bank-task-content > .flashcard-rating,
 .fl-root .exam-bank-task-content > .exam-bank-rating {
-  max-width: 760px;
+  max-width: 800px;
   margin-top: 12px;
 }
 
