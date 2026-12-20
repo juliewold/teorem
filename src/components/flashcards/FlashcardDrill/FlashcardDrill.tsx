@@ -28,6 +28,8 @@ type UnitProps = {
   progress: Map<string, FlashcardProgress>;
   isSaving: boolean;
   isLast: boolean;
+  isFirst: boolean;
+  onPrevious: () => void;
   /** An automatically checked answer. It never changes the mastery level. */
   onGraded: (cardId: string, correct: boolean) => void;
   /** The learner's own mastery rating. */
@@ -40,7 +42,7 @@ type UnitProps = {
  * The card keeps a fixed size and scrolls inside itself. The rating row and the action row sit below it,
  * so they stay in the same place while the learner answers, rates and moves on.
  */
-const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRate, onNext }: UnitProps) => {
+const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, isFirst, onGraded, onRate, onPrevious, onNext }: UnitProps) => {
   const items = unit.kind === "runtime" ? unit.items : [{ label: "", card: unit.card }];
   const [choices] = useState(() => items.map(({ card }) => (mode === "flip" ? [] : choicesFor(card))));
   // Theory keeps answer choices when typing is chosen. Cards without choices are flipped.
@@ -219,7 +221,6 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
       >
         <div className="flashcard-card-main">
           <div className="flashcard-face" key={showBack ? "back" : "front"}>
-            <p className="flashcard-label">{showBack ? "Svar" : "Spørsmål"}</p>
             {showBack ? (
               <div className="drill-answer-main"><RichText mode="block">{card.answer}</RichText></div>
             ) : (
@@ -227,12 +228,10 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
             )}
             <FlashcardPlot figureKey={card.figureKey} />
             {figure && <FlashcardFigure key={figure} path={figure} />}
+            {showBack && card.explanation && (
+              <div className="flashcard-explanation"><FlashcardExplanation text={card.explanation} /></div>
+            )}
           </div>
-        </div>
-        <div className="flashcard-card-extras">
-          {showBack && card.explanation && (
-            <div className="flashcard-explanation"><FlashcardExplanation text={card.explanation} /></div>
-          )}
         </div>
       </section>
     );
@@ -290,6 +289,7 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
         />
 
         <PracticeActions
+          previous={{ label: "← Forrige", onClick: onPrevious, disabled: isFirst }}
           middle={middle}
           next={{ label: isLast ? "Se resultat" : "Neste →", onClick: onNext }}
         />
@@ -311,6 +311,8 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
   const [queue, setQueue] = useState(units);
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
+  // The furthest unit reached. Units up to it stay mounted but hidden, so going back keeps their answers and ratings on screen.
+  const [reached, setReached] = useState(0);
   const [graded, setGraded] = useState<Map<string, boolean>>(() => new Map());
   const [rated, setRated] = useState<Set<string>>(() => new Set());
   const { rate, isSaving, errorMessage } = useFlashcardRating(progress, onProgressChange);
@@ -332,16 +334,21 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
     void rate(cardId, level);
   };
 
+  // Moving never rates or grades anything. Only the rating buttons and the answer checks do that.
   const next = () => {
     setIndex((current) => current + 1);
+    setReached((current) => Math.max(current, index + 1));
     window.scrollTo({ top: 0 });
   };
+
+  const previous = () => setIndex((current) => Math.max(0, current - 1));
 
   const repeatWrong = () => {
     setQueue(toRepeat);
     setGraded(new Map());
     setRated(new Set());
     setIndex(0);
+    setReached(0);
     setRound((current) => current + 1);
   };
 
@@ -367,19 +374,24 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
         errorMessage={errorMessage}
       />
 
-      {unit ? (
-        <DrillUnitCard
-          key={`${round}-${unit.key}`}
-          unit={unit}
-          mode={mode}
-          progress={progress}
-          isSaving={isSaving}
-          isLast={index === queue.length - 1}
-          onGraded={recordGrade}
-          onRate={rateCard}
-          onNext={next}
-        />
-      ) : (
+      {queue.slice(0, reached + 1).map((item, position) => (
+        <div key={`${round}-${item.key}`} className="flashcard-practice-slot" hidden={position !== index}>
+          <DrillUnitCard
+            unit={item}
+            mode={mode}
+            progress={progress}
+            isSaving={isSaving}
+            isLast={position === queue.length - 1}
+            isFirst={position === 0}
+            onGraded={recordGrade}
+            onRate={rateCard}
+            onPrevious={previous}
+            onNext={next}
+          />
+        </div>
+      ))}
+
+      {!unit && (
         <div className="flashcard-practice-stage">
           <section className="flashcard-practice-card drill-card drill-summary">
             <p className="flashcard-label">Oppsummering</p>
