@@ -205,6 +205,7 @@ export function PensumOppsummering() {
 
   return (
     <div className="pensum-side">
+      <p className="page-label">TDT4160</p>
       <h1>Pensumoppsummering</h1>
       <p className="lead">TDT4160 på én side: de sju hovedtemaene i læringsutbyttet, med underemnene, figurene og formlene.</p>
 

@@ -1,3 +1,4 @@
+import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { useSubjectBackOverride } from "../../../components/subjects/SubjectNavigation/subjectBackRegistry";
 import "./PracticePage.css";
 import "./styles/PracticeSetup.css";
@@ -1108,22 +1109,8 @@ export const PracticePage = () => {
   return (
     <main className="practice-page site-container">
 
-      <section className="practice-hero">
-        <div className="practice-hero-icon">
-          <Sparkles size={24} />
-        </div>
-
-        <div>
-          <p className="page-label">Oppgaver</p>
-
-          <h1>Sett sammen en øvingsøkt</h1>
-
-          <p className="practice-intro">
-            Velg tema, oppgavetype og nivå. Vi lager en variert økt tilpasset
-            valgene dine.
-          </p>
-        </div>
-      </section>
+      <SubjectPageHeader subjectId={subjectId} title="Oppgaver"
+        description="Sett sammen en øvingsøkt. Velg tema, oppgavetype og nivå, så lager vi en variert økt tilpasset valgene dine." />
 
       {activeSession && (
         <section className="active-session-card">

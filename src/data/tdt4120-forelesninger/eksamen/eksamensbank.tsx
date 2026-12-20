@@ -63,6 +63,7 @@ function Home({ resume }: { resume?: string }) {
   const { all, exams } = getBank();
   return (
     <>
+      <p className="page-label">TDT4120</p>
       <h1>Eksamensbanken</h1>
       <p className="lead">Øv på tidligere eksamensoppgaver i TDT4120.</p>
       <div className="exam-bank-grid exam-bank-entrances">

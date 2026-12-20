@@ -1,3 +1,4 @@
+import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./StudyPlanPage.css";
 
@@ -50,14 +51,8 @@ export const StudyPlanPage = () => {
   return (
     <main className="page-container">
 
-      <p className="page-label">Studieplan</p>
-
-      <h1>Fremdriftsplan</h1>
-
-      <p>
-        Kryss av det du har lest, sett eller gjort. Planen er sortert etter
-        tema, slik at du kan øve i ditt eget tempo.
-      </p>
+      <SubjectPageHeader subjectId={subjectId} title="Studieplan og bøker"
+        description="Kryss av det du har lest, sett eller gjort. Planen er sortert etter tema, slik at du kan øve i ditt eget tempo." />
 
       <section className="study-plan-summary">
         <div>

@@ -1,3 +1,4 @@
+import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./VideosPage.css";
@@ -209,9 +210,7 @@ export const VideosPage = () => {
         </div>
       )}
 
-      <p className="page-label">Videoer</p>
-
-      <h1>{subjectId?.toUpperCase()}</h1>
+      <SubjectPageHeader subjectId={subjectId} title="Videoer" />
 
       {isLoadingVideos && <LoadingPlaceholder label="Laster videoer..." />}
 

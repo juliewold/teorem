@@ -1,3 +1,4 @@
+import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./ExamsPage.css";
 import { useEffect, useMemo, useState } from "react";
@@ -92,9 +93,7 @@ export const ExamsPage = () => {
   return (
     <main className="page-container">
 
-      <p className="page-label">Eksamen</p>
-
-      <h1>{subjectId?.toUpperCase()}</h1>
+      <SubjectPageHeader subjectId={subjectId} title="Tidligere eksamener" />
 
       {isLoadingExams && <LoadingPlaceholder label="Laster eksamener..." />}
 

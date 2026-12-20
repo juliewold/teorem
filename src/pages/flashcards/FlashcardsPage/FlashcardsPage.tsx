@@ -1,3 +1,4 @@
+import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./FlashcardsPage.css";
 import "./FlashcardFigure.css";
@@ -241,11 +242,7 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
   return (
     <main className="page-container">
 
-      <p className="page-label">Flashcards</p>
-
-      <h1>{subjectId?.toUpperCase()}</h1>
-
-      <p className="page-description">Velg hvilke flashcards du vil øve på.</p>
+      <SubjectPageHeader subjectId={subjectId} title="Flashcards" description="Velg hvilke flashcards du vil øve på." />
 
       {isLoadingFlashcards && <LoadingPlaceholder label="Laster flashcards..." />}
 

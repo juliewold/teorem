@@ -464,6 +464,7 @@ export function AlgBank() {
   const alleKeys = ALG_GROUPS.map(c => c.cat);
   return (
     <div className="algbank">
+      <p className="page-label">TDT4120</p>
       <h1>Algoritmebanken</h1>
       <p className="lead">Pensumalgoritmene i pensumheftet 2026. Åpne en kategori, eller søk, og klikk på en algoritme.</p>
       <div className="alg-filter" role="search">
