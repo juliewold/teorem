@@ -2,11 +2,12 @@ import "./FlashcardTopicOverview.css";
 
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { FlashcardSegmentBar } from "../FlashcardProgressSummary/FlashcardProgressSummary";
-import type { DatabaseTopic } from "../../../services/subjects/subjectStructureService";
 import type { FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import { countFlashcardLevels } from "../../../services/study/flashcardProgressStats";
 import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
+import { groupFlashcardsByTopic } from "../../../services/study/flashcardTopicGroups";
+import type { DatabaseTopic } from "../../../services/subjects/subjectStructureService";
 
 type FlashcardTopicOverviewProps = {
   subjectId: string;
@@ -23,20 +24,7 @@ type FlashcardTopicOverviewProps = {
  */
 export const FlashcardTopicOverview = ({ subjectId, topics, isLoading, errorMessage, flashcards, progress }: FlashcardTopicOverviewProps) => {
   // Some courses hide temaer without cards (the support lectures), and never hide a card without a tema.
-  const hidesEmptyTopics = subjectConfig(subjectId).hideEmptyTopics === true;
-  const withoutTopic = flashcards.filter(({ topicId }) => !topics.some(({ id }) => id === topicId));
-  const rows = [
-    ...topics
-      .map((topic) => ({
-        key: topic.id,
-        title: topic.name,
-        cards: flashcards.filter(({ topicId }) => topicId === topic.id),
-      }))
-      .filter(({ cards }) => !hidesEmptyTopics || cards.length > 0),
-    ...(hidesEmptyTopics && topics.length > 0 && withoutTopic.length > 0
-      ? [{ key: "without-topic", title: "Uten tema", cards: withoutTopic }]
-      : []),
-  ];
+  const rows = groupFlashcardsByTopic(topics, flashcards, subjectConfig(subjectId).hideEmptyTopics === true);
 
   if (isLoading && rows.length === 0) {
     return <LoadingPlaceholder label="Laster temaer..." />;
