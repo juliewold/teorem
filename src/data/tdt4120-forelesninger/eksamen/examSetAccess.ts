@@ -33,3 +33,18 @@ export function getBankSetCards(examRef: string): ExamCardEntry[] | null {
 export function getBankCard(examRef: string, cardId: string): ExamCardEntry | null {
   return getBankSetCards(examRef)?.find((card) => card.id === cardId) ?? null;
 }
+
+// Hvordan en oppgave rettes i simuleringen. Flervalgsoppgaver med én riktig løsning rettes automatisk.
+// Oppgaver med flere riktige svar, eller uten alternativer, rettes ikke automatisk.
+export type BankTaskGrading =
+  | { kind: "choice" }
+  | { kind: "text" }
+  | { kind: "not-auto-gradable"; reason: string };
+
+export function bankTaskGrading(card: ExamCardEntry): BankTaskGrading {
+  const options = (card as unknown as { options?: { ok?: boolean }[] }).options;
+  if (!options || options.length === 0) return { kind: "text" };
+  const correct = options.filter((option) => option.ok === true).length;
+  if (correct === 1) return { kind: "choice" };
+  return { kind: "not-auto-gradable", reason: correct === 0 ? "ingen riktig løsning er markert" : "flere riktige svar" };
+}

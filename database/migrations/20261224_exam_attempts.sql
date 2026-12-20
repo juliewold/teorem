@@ -186,6 +186,7 @@ DECLARE
   v_now timestamptz := now();
   v_extra integer;
   v_task jsonb;
+  v_kind text;
   v_order integer := 0;
 BEGIN
   IF uid IS NULL THEN
@@ -234,7 +235,7 @@ BEGIN
     v_now + make_interval(secs => v_minutes * 60 + v_extra)
   ) RETURNING id INTO v_attempt;
 
-  -- Bank sets send their task keys; PDF exams use the task labels stored on the exam.
+  -- PDF exams: tasks are the labels stored on the exam and are written by hand, so they are text tasks.
   IF p_exam_ref ~ '^db:' THEN
     FOR v_task IN
       SELECT jsonb_build_object('key', lbl, 'label', lbl)
@@ -243,28 +244,28 @@ BEGIN
        ORDER BY idx
     LOOP
       INSERT INTO public.exam_attempt_tasks (attempt_id, user_id, task_key, label, sort_order, answer_kind)
-      VALUES (
-        v_attempt, uid, v_task->>'key', v_task->>'label', v_order,
-        CASE WHEN EXISTS (
-          SELECT 1 FROM public.exam_answer_keys k
-           WHERE k.exam_ref = p_exam_ref AND k.task_key = v_task->>'key'
-        ) THEN 'choice' ELSE 'text' END
-      );
+      VALUES (v_attempt, uid, v_task->>'key', v_task->>'label', v_order, 'text');
       v_order := v_order + 1;
     END LOOP;
   ELSE
+    -- Bank sets: the client declares each task's kind. A choice task is only accepted when the
+    -- server holds its answer key, so a set with incomplete keys cannot be graded misleadingly.
     IF p_tasks IS NULL OR jsonb_typeof(p_tasks) <> 'array' THEN
       RAISE EXCEPTION 'Ugyldig oppgaveliste' USING ERRCODE = '22023';
     END IF;
     FOR v_task IN SELECT value FROM jsonb_array_elements(p_tasks) LOOP
+      v_kind := v_task->>'kind';
+      IF v_kind IS NULL OR v_kind NOT IN ('choice', 'text') THEN
+        RAISE EXCEPTION 'Ugyldig oppgavetype' USING ERRCODE = '22023';
+      END IF;
+      IF v_kind = 'choice' AND NOT EXISTS (
+        SELECT 1 FROM public.exam_answer_keys k
+         WHERE k.exam_ref = p_exam_ref AND k.task_key = v_task->>'key'
+      ) THEN
+        RAISE EXCEPTION 'Fasit mangler for flervalgsoppgaven %', v_task->>'key' USING ERRCODE = 'P0001';
+      END IF;
       INSERT INTO public.exam_attempt_tasks (attempt_id, user_id, task_key, label, sort_order, answer_kind)
-      VALUES (
-        v_attempt, uid, v_task->>'key', v_task->>'label', v_order,
-        CASE WHEN EXISTS (
-          SELECT 1 FROM public.exam_answer_keys k
-           WHERE k.exam_ref = p_exam_ref AND k.task_key = v_task->>'key'
-        ) THEN 'choice' ELSE 'text' END
-      );
+      VALUES (v_attempt, uid, v_task->>'key', v_task->>'label', v_order, v_kind);
       v_order := v_order + 1;
     END LOOP;
   END IF;

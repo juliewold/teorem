@@ -3,13 +3,14 @@ import "../../../components/exams/examSimulation/examSimulation.css";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
-import { getBankSetCards } from "../../../data/tdt4120-forelesninger/eksamen/examSetAccess";
+import { bankTaskGrading, getBankSetCards } from "../../../data/tdt4120-forelesninger/eksamen/examSetAccess";
 import {
   listExamAttempts,
   listSimulatableExams,
   startExamAttempt,
   type AttemptSummary,
   type SimulatableExam,
+  type StartTask,
 } from "../../../services/exams/examAttemptsService";
 
 const EXTRA_TIME_OPTIONS = [0, 10, 15, 30, 60];
@@ -22,13 +23,22 @@ const formatDuration = (minutes: number) => {
   return `${hours} t ${rest} min`;
 };
 
-// Oppgavene som sendes ved start. Bankoppgaver har nøkler i klienten. PDF-eksamener får oppgavene fra databasen.
-const tasksFor = (examRef: string) => {
-  if (!examRef.startsWith("bank:")) return [];
-  return (getBankSetCards(examRef) ?? []).map((card) => ({
-    key: card.id,
-    label: `Oppgave ${card.oppg}`,
-  }));
+// Oppgavene som sendes ved start. Bankoppgaver rettes bare automatisk når de har ett riktig svar.
+// Oppgaver med flere riktige svar tas ut av simuleringen, og det sies fra på siden.
+// PDF-eksamener får oppgavene fra databasen.
+const tasksFor = (examRef: string): { tasks: StartTask[]; excluded: number } => {
+  if (!examRef.startsWith("bank:")) return { tasks: [], excluded: 0 };
+  const tasks: StartTask[] = [];
+  let excluded = 0;
+  for (const card of getBankSetCards(examRef) ?? []) {
+    const grading = bankTaskGrading(card);
+    if (grading.kind === "not-auto-gradable") {
+      excluded += 1;
+      continue;
+    }
+    tasks.push({ key: card.id, label: `Oppgave ${card.oppg}`, kind: grading.kind });
+  }
+  return { tasks, excluded };
 };
 
 export const ExamSimulationListPage = () => {
@@ -65,7 +75,7 @@ export const ExamSimulationListPage = () => {
     setStarting(exam.examRef);
     setError("");
     try {
-      const attemptId = await startExamAttempt(exam.examRef, (extra[exam.examRef] ?? 0) * 60, tasksFor(exam.examRef));
+      const attemptId = await startExamAttempt(exam.examRef, (extra[exam.examRef] ?? 0) * 60, tasksFor(exam.examRef).tasks);
       navigate(`/fag/${subjectId}/eksamen/forsok/${attemptId}`);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Kunne ikke starte eksamensforsøket.");
@@ -101,6 +111,11 @@ export const ExamSimulationListPage = () => {
                 <div className="exam-hub-row-text">
                   <span className="exam-hub-row-title">{exam.title}</span>
                   <span className="exam-hub-row-description">Varighet {formatDuration(exam.durationMinutes)}</span>
+                  {tasksFor(exam.examRef).excluded > 0 && (
+                    <span className="exam-hub-row-description">
+                      {tasksFor(exam.examRef).excluded} oppgaver med flere riktige svar er ikke med i simuleringen.
+                    </span>
+                  )}
                 </div>
                 <div className="simulation-actions">
                   <label className="simulation-extra">

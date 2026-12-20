@@ -22,7 +22,7 @@ SELECT pg_temp.as_user('00000000-0000-4000-8000-000000000021');
 DO $$
 DECLARE a1 uuid; a2 uuid; r record;
 BEGIN
-  a1 := public.start_exam_attempt('bank:2026-8', 600, '[{"key":"e26a-1","label":"Oppgave 1"},{"key":"e26a-99","label":"Oppgave 99"}]'::jsonb);
+  a1 := public.start_exam_attempt('bank:2026-8', 600, '[{"key":"e26a-1","label":"Oppgave 1","kind":"choice"},{"key":"e26a-99","label":"Oppgave 99","kind":"text"}]'::jsonb);
   a2 := public.start_exam_attempt('bank:2026-8', 0, '[]'::jsonb);
   IF a1 IS DISTINCT FROM a2 THEN RAISE EXCEPTION 'Resume must return the active attempt'; END IF;
   SELECT * INTO r FROM public.exam_attempts WHERE id = a1;
@@ -42,7 +42,7 @@ END $$;
 DO $$
 BEGIN
   BEGIN
-    PERFORM public.start_exam_attempt('bank:2026-8', 4000, '[{"key":"e26a-1","label":"Oppgave 1"}]'::jsonb);
+    PERFORM public.start_exam_attempt('bank:2026-8', 4000, '[{"key":"e26a-1","label":"Oppgave 1","kind":"choice"}]'::jsonb);
     RAISE EXCEPTION 'Extra time above one hour must be rejected';
   EXCEPTION WHEN invalid_parameter_value THEN NULL;
   END;
@@ -174,7 +174,7 @@ END $$;
 DO $$
 DECLARE a2 uuid; lst jsonb;
 BEGIN
-  a2 := public.start_exam_attempt('bank:2026-8', 0, '[{"key":"e26a-1","label":"Oppgave 1"}]'::jsonb);
+  a2 := public.start_exam_attempt('bank:2026-8', 0, '[{"key":"e26a-1","label":"Oppgave 1","kind":"choice"}]'::jsonb);
   IF a2 IS NULL THEN RAISE EXCEPTION 'New attempt must start'; END IF;
   lst := public.list_exam_attempts('tdt4120');
   IF jsonb_array_length(lst) <> 2 THEN RAISE EXCEPTION 'List must show both attempts'; END IF;
@@ -204,6 +204,26 @@ BEGIN
   IF (SELECT count(*) FROM public.account_deletion_targets()
        WHERE table_name IN ('exam_attempts', 'exam_attempt_tasks', 'exam_attempt_answers')) <> 3 THEN
     RAISE EXCEPTION 'Deletion manifest misses exam attempt tables';
+  END IF;
+END $$;
+
+-- 11. A choice task without a server-side answer key is refused, so a set with incomplete keys
+--     cannot be simulated with misleading grading. User 22 has no active attempt.
+SELECT pg_temp.as_user('00000000-0000-4000-8000-000000000022');
+DO $$
+BEGIN
+  BEGIN
+    PERFORM public.start_exam_attempt('bank:2026-8', 0, '[{"key":"e26a-999","label":"Oppgave 999","kind":"choice"}]'::jsonb);
+    RAISE EXCEPTION 'A choice task without an answer key must be rejected';
+  EXCEPTION WHEN sqlstate 'P0001' THEN NULL;
+  END;
+  BEGIN
+    PERFORM public.start_exam_attempt('bank:2026-8', 0, '[{"key":"e26a-1","label":"Oppgave 1"}]'::jsonb);
+    RAISE EXCEPTION 'A task without a declared kind must be rejected';
+  EXCEPTION WHEN sqlstate '22023' THEN NULL;
+  END;
+  IF EXISTS (SELECT 1 FROM public.exam_attempts WHERE user_id = '00000000-0000-4000-8000-000000000022') THEN
+    RAISE EXCEPTION 'A rejected start must not leave an attempt behind';
   END IF;
 END $$;
 

@@ -59,7 +59,7 @@ export type AnswerState = {
 
 export type SaveResult = { ok: true; savedAt: string } | { ok: false; status: AttemptStatus };
 
-export type StartTask = { key: string; label: string };
+export type StartTask = { key: string; label: string; kind: "choice" | "text" };
 
 function requireData<T>(data: T | null, error: { message: string } | null, fallback: string): T {
   if (error) throw new Error(error.message || fallback);
