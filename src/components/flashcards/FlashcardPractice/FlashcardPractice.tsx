@@ -11,7 +11,6 @@ import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlace
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
 import { LearningAidControls, type FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
 import { FlashcardPlot } from "../FlashcardPlot/FlashcardPlot";
-import { usesCentredLayout } from "./cardLayout";
 import { renderCardText, renderChoice, shuffle } from "./cardRendering";
 
 const levelOrder: FlashcardLevel[] = ["red", "yellow", "green"];
@@ -24,13 +23,13 @@ const levelButtonLabels: Record<FlashcardLevel, string> = {
 };
 
 // Longer question or answer text gets a smaller font, so more of it fits in the card without scrolling.
-const LONG_TEXT_LENGTH = 180;
+export const LONG_TEXT_LENGTH = 180;
 
 // The practice screen never gets shorter than this, so the card keeps a usable size on very small windows.
 const MIN_SCREEN_HEIGHT = 320;
 
 // On wide screens the practice screen is capped, so the card does not leave a lot of empty space. Stable for the whole session.
-const DESKTOP_MAX_SCREEN_HEIGHT = 580;
+const DESKTOP_MAX_SCREEN_HEIGHT = 620;
 const DESKTOP_MIN_WIDTH = 701;
 
 // Air between the control row and the bottom edge of the window.
@@ -248,14 +247,16 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
   // Multiple-choice explanations are shown inside the feedback box instead.
   const showExplanation = !isMultipleChoice && isFlipped && Boolean(flashcard.explanation);
 
+  // Long text is decided by the card, not by the side shown, so the question and the answer keep the same size.
+  const isLongText = [flashcard.question, flashcard.answer].some((text) => text.length > LONG_TEXT_LENGTH);
+
   const cardClassName = [
     "flashcard-practice-card",
     learningAids ? "flashcard-practice-card--learning" : "",
-    // Ordinary flip cards centre the side that shows, whatever its length. Other cards centre only when they are short.
-    framed && isFlipCard ? "flashcard-practice-card--flip" : framed && usesCentredLayout(flashcard) ? "flashcard-practice-card--centred" : "",
+    // Only ordinary flip cards centre their side. Every other card flows from the top, so the question stays near the top.
+    framed && isFlipCard ? "flashcard-practice-card--flip" : "",
     progress ? `flashcard-card-${progress.level}` : "",
-    isFlipped && !isMultipleChoice ? "flashcard-practice-card--answer" : "",
-    shownText.length > LONG_TEXT_LENGTH ? "flashcard-practice-card--long" : "",
+    isLongText ? "flashcard-practice-card--long" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -293,7 +294,7 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
 
   const content = (
     <>
-      {!(framed && isFlipCard) && <p className="flashcard-label">{isFlipped ? "Svar" : "Spørsmål"}</p>}
+      {!framed && <p className="flashcard-label">{isFlipped ? "Svar" : "Spørsmål"}</p>}
 
       {renderCardText(shownText)}
 

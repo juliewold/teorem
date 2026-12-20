@@ -448,11 +448,11 @@ main.flashcard-practice-page {
  * without scrolling. The weight is the same for questions and answers.
  */
 .flashcard-practice-screen .flashcard-practice-card {
-  --card-text-size: 26px;
+  --card-text-size: 24px;
 }
 
 .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long {
-  --card-text-size: 22px;
+  --card-text-size: 20px;
 }
 
 .flashcard-practice-screen .flashcard-practice-card h2,
@@ -472,13 +472,6 @@ main.flashcard-practice-page {
   white-space: pre-wrap;
 }
 
-/* The answer side of a flipped card is smaller and lighter than the question. */
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer .flashcard-card-title {
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.5;
-}
 
 /* Formulas are as tall as the text around them. KaTeX sets them 21% larger by default. */
 .flashcard-practice-screen .math-text-inline .katex {
@@ -502,9 +495,8 @@ main.flashcard-practice-page {
 }
 
 /*
- * Card layout. Short cards are centred in the wide layout: the question sits in the middle of the card, and the
- * solution or feedback starts below it. The two rows above and below the question have the same height, so the
- * question does not move when the answer appears. Long cards, figures and narrow screens flow from the top.
+ * Card layout. Every card flows from the top: the question first, then the choices, the input or the feedback.
+ * Only ordinary flip cards centre their side (see the flip rules above). Too much content scrolls inside the card.
  */
 .flashcard-practice-screen .flashcard-card-extras {
   min-width: 0;
@@ -551,7 +543,7 @@ main.flashcard-practice-page {
   text-align: left;
 }
 
-/* On a flip card the explanation is plain text under the answer, without a box. */
+/* On a flip card the explanation is plain text under the answer, without a box, centred with the answer. */
 .flashcard-practice-screen .flashcard-practice-card--flip .flashcard-explanation {
   margin: 1rem 0 0;
   padding: 0;
@@ -560,6 +552,14 @@ main.flashcard-practice-page {
   background: none;
   font-size: 16px;
   line-height: 1.5;
+  text-align: center;
+}
+
+/* A bullet or numbered answer is a centred block whose items stay left-aligned, so the list keeps its shape. */
+.flashcard-practice-screen .flashcard-practice-card--flip > .flashcard-card-main .rich-list {
+  display: inline-block;
+  margin: 0;
+  text-align: left;
 }
 
 /* A short, quiet turn when the card changes side. The new side comes in from the edge. */
@@ -582,29 +582,6 @@ main.flashcard-practice-page {
 @media (prefers-reduced-motion: reduce) {
   .flashcard-practice-screen .flashcard-face {
     animation: none;
-  }
-}
-
-@media (min-width: 701px) {
-  .flashcard-practice-screen .flashcard-practice-card--centred {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 0;
-    justify-content: stretch;
-  }
-
-  .flashcard-practice-screen .flashcard-practice-card--centred > .flashcard-card-main {
-    grid-row: 2;
-    text-align: center;
-  }
-
-  .flashcard-practice-screen .flashcard-practice-card--centred > .flashcard-card-extras {
-    grid-row: 3;
-    align-self: stretch;
-    min-height: 0;
-    overflow-y: auto;
-    text-align: left;
   }
 }
 
@@ -632,6 +609,12 @@ main.flashcard-practice-page {
   margin-top: 0.75rem;
   padding: 0.6rem 0.8rem;
   border-radius: 10px;
+  font-size: 17px;
+}
+
+.flashcard-practice-screen .flashcard-feedback-title {
+  font-size: 17px;
+  font-weight: 600;
 }
 
 .flashcard-practice-screen .flashcard-explanation {
@@ -755,15 +738,28 @@ main.flashcard-practice-page {
   }
 
   .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long {
-    --card-text-size: 18px;
+    --card-text-size: 17px;
   }
 
-  .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
-  .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer .flashcard-card-title {
-    font-size: 20px;
+  /* Phones: tighter options and feedback, so the solution fits in the card without scrolling. */
+  .flashcard-practice-screen .flashcard-choices {
+    gap: 0.4rem;
+    margin-top: 0.6rem;
   }
 
   .flashcard-practice-screen .flashcard-choice {
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    font-size: 16px;
+  }
+
+  .flashcard-practice-screen .flashcard-feedback {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 15px;
+  }
+
+  .flashcard-practice-screen .flashcard-feedback-title {
     font-size: 15px;
   }
 
