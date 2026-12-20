@@ -72,7 +72,7 @@ export function AttemptQuestion({
           )}
         </div>
       ) : (
-        hasPdf && <p className="attempt-muted">Oppgaveteksten finnes i oppgavesettet til venstre.</p>
+        hasPdf && <p className="attempt-muted">Oppgaveteksten finnes i oppgavesettet.</p>
       )}
 
       {kind === "choice" && card && (
