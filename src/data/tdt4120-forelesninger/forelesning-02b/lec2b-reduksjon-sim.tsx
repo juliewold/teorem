@@ -12,6 +12,7 @@ import * as React from "react";
 import { SimBare } from "../shared/felles-simuleringer-clrs";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 export const RED_N = 5;
 // Nabomatrise for G. Det er 7 kanter.
@@ -128,7 +129,7 @@ export function SimReduction() {
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
             <button onClick={S.next} disabled={cur >= RED_STEPS.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>

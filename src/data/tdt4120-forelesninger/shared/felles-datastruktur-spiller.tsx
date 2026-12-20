@@ -4,6 +4,7 @@ import * as React from "react";
 import { Pseudo, Vars, rt, useStepper } from "./felles-komponenter";
 import { VizLegend } from "./felles-algoritmevisualisering";
 import { ReservertHoyde } from "./felles-stabil-hoyde";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Gjenbrukbar spiller for datastrukturer (samme oppsett som algoritmevisualiseringene) ----------
 // steps: liste med tilstander. render(st) tegner stadiet. st har: what, why, cond, banner, vars, line, counters.
@@ -48,7 +49,9 @@ export function DsPlayer({ steps, render, title, legend, codeLines }) {
       <div className="viz-controls">
         <button onClick={s.reset}>⏮ Start på nytt</button>
         <button onClick={s.prev} disabled={s.i === 0}>◀ Forrige</button>
-        {s.playing ? <button onClick={s.pause}>⏸ Pause</button> : <button className="primary" onClick={s.play}>▶ Start</button>}
+        <button className={s.playing ? undefined : "primary"} onClick={s.playing ? s.pause : s.play}>
+          <SimPlayLabel playing={s.playing} play="▶ Start" />
+        </button>
         <button onClick={s.next} disabled={s.i >= s.total - 1}>Neste ▶</button>
       </div>
     </div>

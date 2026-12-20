@@ -13,6 +13,7 @@ import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 import { ROLLE13, pageCol, JaNei13 } from "../forelesning-13/lec13-farger";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { useSteps } from "../shared/felles-algoritmefigurer";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 // Kilde for 2016 des. (oppgave 20 er bekreftet ved å rendere oppgavesiden, side 7 av 8.)
 const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", losn: "2016.des.tdt4120.losn.no.pdf" };
@@ -352,7 +353,7 @@ function N14Sim({ title, steps, fig, minExpl, rules }) {
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
             <button onClick={S.next} disabled={cur >= steg.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>

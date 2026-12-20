@@ -12,6 +12,7 @@ import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel8, YellowBox8, VCODE8, WIN8 } from "./lec8-farger";
 import "./lec8.css";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, figH = 300, maxScale = 1.2, minYellow = 96, noCode = false, extra = null, nodeValues = null, aside = null }) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
@@ -39,7 +40,7 @@ export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, f
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
             <button onClick={S.reset} style={btn}>⏮ Start</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>

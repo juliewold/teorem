@@ -5,6 +5,7 @@ import * as React from "react";
 import { MacKode } from "./lec1-mac-kode";
 import { rt } from "../shared/felles-komponenter";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 const box = (extra = {}) => ({
   border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)",
@@ -228,7 +229,7 @@ export function ToLokkerFigur() {
           <div className="row" style={{ gap: 6, flexWrap: "wrap", marginTop: 8 }}>
             <button style={btn} onClick={() => { setPlay(false); setK(0); }}>⏮ Start</button>
             <button style={btn} onClick={() => setK(Math.min(total, k + 1))} disabled={k >= total}>Neste ▶</button>
-            <button style={btn} onClick={() => setPlay(!play)} disabled={k >= total}>{play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button style={btn} onClick={() => setPlay(!play)} disabled={k >= total}><SimPlayLabel playing={play} /></button>
           </div>
           <div className="slider" style={{ marginTop: 10 }}>
             <label htmlFor="to-n">n = <span style={{ color: "var(--pink)", fontWeight: 800 }}>{n}</span></label>

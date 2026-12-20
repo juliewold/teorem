@@ -10,6 +10,7 @@ import { VarsPanel10, YellowBox10, VCODE10, WIN10, EDGE10, STATE10, lt10, VCOL10
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 
 import { dd } from "./lec10-graf";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 export { G10, R10, dd, wt } from "./lec10-graf";
 
@@ -65,7 +66,7 @@ export function Sim10({ steps, code, title, macTitle, figure, minYellow = 90, li
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
             <button onClick={S.reset} style={btn}>⏮ Start</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>

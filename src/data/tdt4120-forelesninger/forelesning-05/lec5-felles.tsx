@@ -10,6 +10,7 @@ import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel5, YellowBox5, VCODE, WIN5 } from "./lec5-farger";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400, maxScale = 1.25, minYellow = 96, desc = null, varColors = VCODE, winVars = WIN5, noCode = false }) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
@@ -33,7 +34,7 @@ export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400,
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
             <button onClick={S.reset} style={btn}>⏮ Start</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
             <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
