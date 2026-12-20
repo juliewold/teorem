@@ -12,6 +12,8 @@ export type HubBankSet = {
   type: string;
   coverage: BankCoverage;
   taskCount: number;
+  /** Ett eller flere flervalgsalternativer er skrevet av Teorem, ikke hentet fra eksamen. */
+  customOptions: boolean;
 };
 
 export type HubSolutionSet = {
@@ -24,13 +26,21 @@ export type HubSolutionSet = {
 
 export type HubRowKind = "bank" | "pdf" | "solution";
 
+export type Tag = { label: string; tone: "complete" | "custom" | "partial" | "original" };
+
+const ORIGINAL_FORM: Tag = { label: "Original svarform", tone: "original" };
+const CUSTOM_FORM: Tag = { label: "Tilpasset svarform", tone: "custom" };
+
 export type HubRow = {
   id: string;
   kind: HubRowKind;
   year: number;
   title: string;
   meta: string;
-  coverage: { label: string; tone: "complete" | "custom" | "partial" | "original" };
+  /** Hvor mye av eksamenen som er med: komplett, utvalg etter pensum eller ufullstendig. */
+  coverage: Tag;
+  /** Hvilken svarform oppgavene har: original, eller tilpasset med egne alternativer. */
+  form: Tag;
   /** Eksamensforsøkets referanse, når simulering er mulig. Null uten registrert varighet. */
   examRef: string | null;
   durationMinutes: number | null;
@@ -52,12 +62,13 @@ export function formatDuration(minutes: number): string {
   return `${hours} t ${rest} min`;
 }
 
-const BANK_COVERAGE: Record<BankCoverage, HubRow["coverage"]> = {
-  complete: { label: "Komplett", tone: "complete" },
-  curriculum: { label: "Tilpasset pensum", tone: "custom" },
-  partial: { label: "Ufullstendig", tone: "partial" },
-  unknown: { label: "Ikke bekreftet", tone: "partial" },
+const BANK_COVERAGE: Record<BankCoverage, Tag> = {
+  complete: { label: "Komplett dekning", tone: "complete" },
+  curriculum: { label: "Utvalg etter pensum", tone: "custom" },
+  partial: { label: "Ufullstendig dekning", tone: "partial" },
+  unknown: { label: "Dekning ikke bekreftet", tone: "partial" },
 };
+const COMPLETE_COVERAGE: Tag = { label: "Komplett dekning", tone: "complete" };
 
 // Kontinuasjonseksamen er august i Teorem-banken. Andre ordinære eksamener er november eller desember.
 export function isContinuationSemester(semester: string): boolean {
@@ -102,6 +113,7 @@ export function buildHubRows(input: {
       title: `${set.type} ${set.year}`,
       meta: metaParts([set.type === "Kontinuasjonseksamen" ? "August" : "Ordinær", `${set.taskCount} oppgaver`, durationLabel(duration)]),
       coverage: BANK_COVERAGE[set.coverage],
+      form: set.customOptions ? CUSTOM_FORM : ORIGINAL_FORM,
       examRef: duration !== null ? examRef : null,
       durationMinutes: duration,
       taskCount: set.taskCount,
@@ -121,7 +133,8 @@ export function buildHubRows(input: {
       year: exam.year,
       title: exam.title,
       meta: metaParts([exam.semester, `${total} oppgaver`, durationLabel(duration)]),
-      coverage: { label: "Originalt oppgavesett", tone: "original" },
+      coverage: COMPLETE_COVERAGE,
+      form: ORIGINAL_FORM,
       examRef: duration !== null ? examRef : null,
       durationMinutes: duration,
       taskCount: total,
@@ -138,7 +151,8 @@ export function buildHubRows(input: {
       year: solution.year,
       title: solution.title,
       meta: metaParts([solution.dateLabel, `${solution.taskCount} oppgaver`]),
-      coverage: { label: "Løsningsforslag", tone: "original" },
+      coverage: COMPLETE_COVERAGE,
+      form: ORIGINAL_FORM,
       examRef: null,
       durationMinutes: null,
       taskCount: solution.taskCount,

@@ -57,6 +57,7 @@ export type BankSetSummary = {
   type: string;
   coverage: "complete" | "curriculum" | "partial" | "unknown";
   taskCount: number;
+  customOptions: boolean;
 };
 
 export function listBankSets(): BankSetSummary[] {
@@ -67,5 +68,6 @@ export function listBankSets(): BankSetSummary[] {
     type: exam.type,
     coverage: exam.coverage as BankSetSummary["coverage"],
     taskCount: exam.cards.length,
+    customOptions: exam.cards.some((card) => Boolean((card as { ownOptions?: boolean }).ownOptions)),
   }));
 }

@@ -18,7 +18,7 @@ const { buildHubRows, groupRowsByYear, isSameSitting, formatDuration } = await i
   '../src/pages/exams/ExamHubPage/examHubRows.ts'
 );
 
-const bank = (overrides = {}) => ({ id: '2026-8', year: 2026, month: 8, type: 'Kontinuasjonseksamen', coverage: 'complete', taskCount: 20, ...overrides });
+const bank = (overrides = {}) => ({ id: '2026-8', year: 2026, month: 8, type: 'Kontinuasjonseksamen', coverage: 'complete', taskCount: 20, customOptions: false, ...overrides });
 const pdf = (overrides = {}) => ({
   id: 'p1', subjectId: 'tma4240', title: 'Eksamen H25', semester: 'Høst', year: 2025,
   relevantTasks: ['1', '2'], durationMinutes: 240, examFilePath: 'x.pdf', solutionFilePath: null,
@@ -68,16 +68,17 @@ test('simulation is offered only with a registered duration', () => {
   assert.equal(known.pdfTotal, 2);
 });
 
-test('the coverage label says what kind of set it is', () => {
+test('coverage and answer form are separate, and own options make a set custom', () => {
   const rows = buildHubRows({
     subjectId: 'tdt4120',
-    bankSets: [bank({ id: '2025-12', year: 2025, month: 12, coverage: 'curriculum', type: 'Ordinær eksamen' }), bank({ coverage: 'partial' })],
+    bankSets: [bank({ customOptions: true }), bank({ id: '2025-12', year: 2025, month: 12, coverage: 'curriculum', type: 'Ordinær eksamen' }), bank({ id: '2023-8', year: 2023, coverage: 'partial' })],
     pdfExams: [],
     pdfCompleted: {},
     simulatable: [],
     solutions: [{ key: 'eksamen-k24', title: 'Eksamen K24', year: 2024, dateLabel: '7. august 2024', taskCount: 5 }],
   });
-  assert.deepEqual(rows.map((row) => row.coverage.label), ['Ufullstendig', 'Tilpasset pensum', 'Løsningsforslag']);
+  assert.deepEqual(rows.map((row) => row.coverage.label), ['Komplett dekning', 'Utvalg etter pensum', 'Komplett dekning', 'Ufullstendig dekning']);
+  assert.deepEqual(rows.map((row) => row.form.label), ['Tilpasset svarform', 'Original svarform', 'Original svarform', 'Original svarform']);
 });
 
 test('rows are grouped by year, newest first', () => {

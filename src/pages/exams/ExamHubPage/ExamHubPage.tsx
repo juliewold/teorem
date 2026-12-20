@@ -65,6 +65,7 @@ function SetRow({ row, subjectId, pending, onSimulate }: {
         <div className="exam-row-title">
           <span className="exam-row-name">{row.title}</span>
           <span className={`exam-cover tone-${row.coverage.tone}`}>{row.coverage.label}</span>
+          <span className={`exam-cover exam-form tone-${row.form.tone}`}>{row.form.label}</span>
         </div>
         <p className="exam-row-meta">{row.meta}</p>
         {row.kind === "bank" && row.bankSetId && <BankMastery examRef={`bank:${row.bankSetId}`} />}
