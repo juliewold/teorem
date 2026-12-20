@@ -1,0 +1,110 @@
+import "../../../components/exams/examSimulation/examSimulation.css";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
+import { ExamSimulationView } from "../../../components/exams/examSimulation/ExamSimulationView";
+import { AttemptResults } from "../../../components/exams/examSimulation/AttemptResults";
+import type { QuestionCard } from "../../../components/exams/examSimulation/AttemptQuestion";
+import { getBankCard } from "../../../data/tdt4120-forelesninger/eksamen/examSetAccess";
+import {
+  getExamAttempt,
+  type AttemptTask,
+  type ExamAttempt,
+} from "../../../services/exams/examAttemptsService";
+import { getExamsBySubject, type DatabaseExam } from "../../../services/exams/examsService";
+
+// Ett forsøk: simuleringen mens det pågår, og resultatet etterpå. Samme adresse for begge.
+export const ExamAttemptPage = () => {
+  const { subjectId = "", attemptId = "" } = useParams();
+  const [attempt, setAttempt] = useState<ExamAttempt | null>(null);
+  const [pdfExam, setPdfExam] = useState<DatabaseExam | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const load = async () => {
+      try {
+        const loaded = await getExamAttempt(attemptId);
+        if (cancelled) return;
+        let pdf: DatabaseExam | null = null;
+        if (loaded.examRef.startsWith("db:")) {
+          const exams = await getExamsBySubject(subjectId);
+          pdf = exams.find((exam) => exam.id === loaded.examRef.slice(3)) ?? null;
+        }
+        if (cancelled) return;
+        setAttempt(loaded);
+        setPdfExam(pdf);
+        setError("");
+      } catch (caught) {
+        if (cancelled) return;
+        setError(caught instanceof Error ? caught.message : "Kunne ikke hente eksamensforsøket.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [attemptId, subjectId, reloadKey]);
+
+  if (loading && !attempt) {
+    return (
+      <main className="page-container">
+        <LoadingPlaceholder label="Laster eksamensforsøk..." />
+      </main>
+    );
+  }
+
+  if (error || !attempt) {
+    return (
+      <main className="page-container">
+        <Link to={`/fag/${subjectId}/eksamen/forsok`} className="attempt-back">← Mine eksamensforsøk</Link>
+        <h1>Fant ikke eksamensforsøket</h1>
+        {error && <p>{error}</p>}
+      </main>
+    );
+  }
+
+  const resolveCard = (taskKey: string): QuestionCard | null => {
+    if (!attempt.examRef.startsWith("bank:")) return null;
+    return (getBankCard(attempt.examRef, taskKey) as QuestionCard | null) ?? null;
+  };
+
+  const solutionHref = (task: AttemptTask): string | null => {
+    if (!pdfExam?.solutionFilePath) return null;
+    return `/fag/${subjectId}/eksamen/database/${pdfExam.id}/solution/${encodeURIComponent(task.key)}`;
+  };
+
+  const finished = attempt.status !== "in_progress";
+
+  if (!finished) {
+    return (
+      <main className="page-container attempt-page">
+        <ExamSimulationView
+          key={attempt.id}
+          attempt={attempt}
+          title={attempt.examTitle}
+          pdfPath={pdfExam?.examFilePath ?? null}
+          resolveCard={resolveCard}
+          onFinished={() => setReloadKey((value) => value + 1)}
+        />
+      </main>
+    );
+  }
+
+  return (
+    <main className="page-container attempt-page">
+      <AttemptResults
+        attempt={attempt}
+        resolveCard={resolveCard}
+        solutionHref={solutionHref}
+        backHref={`/fag/${subjectId}/eksamen`}
+      />
+    </main>
+  );
+};

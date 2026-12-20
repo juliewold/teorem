@@ -33,6 +33,10 @@ import { FlashcardsPage } from "./pages/flashcards/FlashcardsPage/FlashcardsPage
 import { TopicFlashcardsPage } from "./pages/flashcards/TopicFlashcardsPage/TopicFlashcardsPage";
 import { VideosPage } from "./pages/videos/VideosPage/VideosPage";
 import { ExamsPage } from "./pages/exams/ExamsPage/ExamsPage";
+import { ExamHubPage } from "./pages/exams/ExamHubPage/ExamHubPage";
+import { ExamSimulationListPage } from "./pages/exams/ExamSimulationListPage/ExamSimulationListPage";
+import { ExamAttemptPage } from "./pages/exams/ExamAttemptPage/ExamAttemptPage";
+import { ExamAttemptHistoryPage } from "./pages/exams/ExamAttemptHistoryPage/ExamAttemptHistoryPage";
 import { AllNotesPage } from "./pages/notes/AllNotesPage/AllNotesPage";
 import { AllFlashcardsPage } from "./pages/flashcards/AllFlashcardsPage/AllFlashcardsPage";
 import { AllVideosPage } from "./pages/videos/AllVideosPage/AllVideosPage";
@@ -223,7 +227,43 @@ function App() {
           path="/fag/:subjectId/eksamen"
           element={
             <ProtectedRoute>
+              <ExamHubPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/fag/:subjectId/eksamen/tidligere"
+          element={
+            <ProtectedRoute>
               <ExamsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/fag/:subjectId/eksamen/simulering"
+          element={
+            <ProtectedRoute>
+              <ExamSimulationListPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/fag/:subjectId/eksamen/forsok"
+          element={
+            <ProtectedRoute>
+              <ExamAttemptHistoryPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/fag/:subjectId/eksamen/forsok/:attemptId"
+          element={
+            <ProtectedRoute>
+              <ExamAttemptPage />
             </ProtectedRoute>
           }
         />
