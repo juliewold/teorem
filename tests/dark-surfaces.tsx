@@ -1,6 +1,7 @@
 import { FolderNoteCard } from "../src/components/notes/FolderNoteCard/FolderNoteCard";
 import { Footer } from "../src/components/layout/Footer/Footer";
 import "../src/pages/flashcards/FlashcardsPage/FlashcardsPage.css";
+import "../src/components/flashcards/FlashcardTopicOverview/FlashcardTopicOverview.css";
 import { createRoot } from "react-dom/client";
 import { MemoryRouter } from "react-router-dom";
 import { ThemeProvider } from "../src/context/ThemeProvider";
@@ -22,9 +23,11 @@ export function SurfacePreview() {
   return <main className="page-container">
     <h1>Flater og kontrast</h1><button onClick={toggleTheme}>{dark ? "Lyst tema" : "Mørkt tema"}</button>
     <FolderNoteCard note={note} subjectId="tma4240" progress={{ completed: false, rating: 3 }} />
-    <section className="flashcard-topic-section">
-      <header className="flashcard-topic-header"><div><p className="flashcard-topic-label">Tema</p><h2>Sannsynlighet</h2><p>8 flashcards</p></div></header>
-      <div className="flashcard-subtopic-card"><div><p className="flashcard-subtopic-label">Undertema</p><h3>Forventning</h3><span>4 flashcards</span></div><button className="flashcard-secondary-button">Øv</button></div>
+    <section className="flashcard-topic-overview">
+      <h2>Temaoversikt</h2>
+      <ul className="flashcard-topic-grid">
+        <li className="flashcard-topic-panel"><p className="flashcard-topic-name">Sannsynlighet</p><div className="flashcard-topic-meta"><span>8 kort</span><span>25 % kan godt</span></div></li>
+      </ul>
     </section>
     <Footer />
     <div className="notes-search"><label htmlFor="search">Søk i notater</label><input id="search" placeholder="Søk etter tema…" /></div>

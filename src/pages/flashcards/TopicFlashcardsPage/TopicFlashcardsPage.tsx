@@ -1,5 +1,4 @@
 import "../FlashcardsPage/FlashcardsPage.css";
-import "../FlashcardsPage/FlashcardFigure.css";
 import "./TopicFlashcardsPage.css";
 
 import { useEffect, useMemo, useState } from "react";

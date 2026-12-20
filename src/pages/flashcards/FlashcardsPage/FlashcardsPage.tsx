@@ -1,19 +1,13 @@
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./FlashcardsPage.css";
-import "./FlashcardFigure.css";
 import { FlashcardSessionDialog } from "../../../components/flashcards/FlashcardSessionDialog/FlashcardSessionDialog";
-import { FlashcardTopicSections } from "../../../components/flashcards/FlashcardTopicSections/FlashcardTopicSections";
+import { FlashcardTopicOverview } from "../../../components/flashcards/FlashcardTopicOverview/FlashcardTopicOverview";
+import { FlashcardProgressSummary } from "../../../components/flashcards/FlashcardProgressSummary/FlashcardProgressSummary";
 import { FlashcardPractice } from "../../../components/flashcards/FlashcardPractice/FlashcardPractice";
 import { FlashcardDrill } from "../../../components/flashcards/FlashcardDrill/FlashcardDrill";
 import { buildDrillUnits, type DrillCategory, type DrillMode, type DrillUnit } from "../../../services/study/flashcardDrill";
-import { FlashcardProgressBar } from "../../../components/flashcards/FlashcardProgressBar/FlashcardProgressBar";
-import { FlashcardStatusFilter as StatusFilterChips } from "../../../components/flashcards/FlashcardStatusFilter/FlashcardStatusFilter";
-import {
-  countFlashcardLevels,
-  filterFlashcardsByStatus,
-  type FlashcardStatusFilter,
-} from "../../../services/study/flashcardProgressStats";
+import { countFlashcardLevels } from "../../../services/study/flashcardProgressStats";
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 
@@ -27,6 +21,7 @@ import {
   type PracticeOrder,
 } from "../../../services/study/flashcardPracticeOrder";
 import { compareCurriculumOrder, withTopics } from "../../../services/study/flashcardTopics";
+import { groupFlashcardsByTopic } from "../../../services/study/flashcardTopicGroups";
 import { getTopicsBySubject, type DatabaseTopic } from "../../../services/subjects/subjectStructureService";
 import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import {
@@ -63,9 +58,6 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
 
   const [practiceSession, setPracticeSession] =
     useState<PracticeSession | null>(null);
-
-  // Which cards the learner wants to practise: all, not rated, red, yellow, green or needing practice.
-  const [statusFilter, setStatusFilter] = useState<FlashcardStatusFilter>("all");
 
   const [practiceSetup, setPracticeSetup] = useState<PracticeSession | null>(null);
 
@@ -154,25 +146,6 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
   };
 
   const flashcards = useMemo(() => withTopics(loadedCards, topics), [loadedCards, topics]);
-  const visibleFlashcards = filterFlashcardsByStatus(flashcards, progress, statusFilter);
-
-  const openPractice = (title: string, cards: DatabaseFlashcard[]) =>
-    setPracticeSetup({ title, flashcards: cards });
-
-  // Exam sub-tasks, so practice can follow an exam task instead of the curriculum structure.
-  const examTaskGroups = (() => {
-    const groups = new Map<string, DatabaseFlashcard[]>();
-
-    visibleFlashcards.forEach((flashcard) => {
-      if (!flashcard.examTask) return;
-
-      groups.set(flashcard.examTask, [...(groups.get(flashcard.examTask) ?? []), flashcard]);
-    });
-
-    return Array.from(groups.entries())
-      .map(([label, cards]) => ({ label, flashcards: cards }))
-      .sort((first, second) => first.label.localeCompare(second.label, "nb"));
-  })();
 
   const curriculumRanks = useMemo(
     () => new Map([...flashcards].sort(compareCurriculumOrder).map(({ id }, index) => [id, index])),
@@ -181,15 +154,23 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
 
   const isDrillSubject = subjectConfig(subjectId).drillFlashcards === true;
 
+  const topicGroups = useMemo(
+    () => groupFlashcardsByTopic(topics, flashcards, subjectConfig(subjectId).hideEmptyTopics === true),
+    [topics, flashcards, subjectId],
+  );
+
+  const openPractice = (title: string, cards: DatabaseFlashcard[]) =>
+    setPracticeSetup({ title, flashcards: cards });
+
   const startPractice = (
     title: string,
-    selectedFlashcards: DatabaseFlashcard[],
+    cards: DatabaseFlashcard[],
     length: PracticeLength,
     order: PracticeOrder,
     category: DrillCategory,
     mode: DrillMode,
   ) => {
-    if (selectedFlashcards.length === 0) {
+    if (cards.length === 0) {
       return;
     }
 
@@ -198,9 +179,9 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
     setPracticeSetup(null);
     setPracticeSession({
       title,
-      flashcards: orderFlashcardsForPractice(selectedFlashcards, progress, length, order, curriculumRank),
+      flashcards: orderFlashcardsForPractice(cards, progress, length, order, curriculumRank),
       drill: isDrillSubject
-        ? { mode, units: buildDrillUnits(selectedFlashcards, { category, order, length, progress, curriculumRank }) }
+        ? { mode, units: buildDrillUnits(cards, { category, order, length, progress, curriculumRank }) }
         : undefined,
     });
 
@@ -239,10 +220,13 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
     );
   }
 
+  const subjectTitle = subjectId?.toUpperCase() ?? "Hele faget";
+  const hasFlashcards = !isLoadingFlashcards && !errorMessage && flashcards.length > 0;
+
   return (
     <main className="page-container">
 
-      <SubjectPageHeader subjectId={subjectId} title="Flashcards" description="Velg hvilke flashcards du vil øve på." />
+      <SubjectPageHeader subjectId={subjectId} title="Flashcards" description="Repeter fagstoffet og følg progresjonen din." />
 
       {isLoadingFlashcards && <LoadingPlaceholder label="Laster flashcards..." />}
 
@@ -252,97 +236,43 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
         <p>Ingen flashcards er lagt til ennå.</p>
       )}
 
-      {!isLoadingFlashcards && !errorMessage && flashcards.length > 0 && (
-        <section className="flashcard-subject-progress" aria-label="Fremdrift">
-          <FlashcardProgressBar counts={countFlashcardLevels(flashcards, progress)} />
-
-          <p>
-            {countFlashcardLevels(flashcards, progress).green} av {flashcards.length} kan godt
-          </p>
-        </section>
-      )}
-
-      {!isLoadingFlashcards && !errorMessage && flashcards.length > 0 && (
-        <>
-          <StatusFilterChips
-            flashcards={flashcards}
-            progress={progress}
-            value={statusFilter}
-            onChange={setStatusFilter}
-          />
-
-          <section className="flashcard-all-practice-card">
-            <div>
-              <p className="flashcard-topic-label">Hele faget</p>
-              <h2>Øv på flashcards i {subjectId?.toUpperCase()}</h2>
-              <p>{statusFilter === "all"
-                ? `${flashcards.length} kort`
-                : `${visibleFlashcards.length} av ${flashcards.length} kort`}</p>
-            </div>
-
+      {hasFlashcards && (
+        <FlashcardProgressSummary
+          counts={countFlashcardLevels(flashcards, progress)}
+          action={
             <button
               type="button"
-              className="flashcard-primary-button"
-              onClick={() =>
-                openPractice(subjectId?.toUpperCase() ?? "Hele faget", visibleFlashcards)
-              }
+              className="flashcard-start-button"
+              onClick={() => openPractice(subjectTitle, flashcards)}
             >
               Start øving
             </button>
-          </section>
-
-        </>
+          }
+        />
       )}
 
-      {!isLoadingFlashcards && !errorMessage && examTaskGroups.length > 0 && (
-        <section className="flashcard-exam-tasks">
-          <p className="flashcard-topic-label">Eksamensoppgaver</p>
-
-          <h2>Øv på en eksamensoppgave</h2>
-
-          <div className="flashcard-subtopics">
-            {examTaskGroups.map((group) => (
-              <article key={group.label} className="flashcard-subtopic-card">
-                <div>
-                  <p className="flashcard-subtopic-label">Oppgave</p>
-
-                  <h3>{group.label}</h3>
-
-                  <span>{group.flashcards.length} kort</span>
-                </div>
-
-                <button
-                  type="button"
-                  className="flashcard-secondary-button"
-                  onClick={() => openPractice(group.label, group.flashcards)}
-                >
-                  Øv på oppgaven
-                </button>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {subjectId && (
-        <FlashcardTopicSections
+      {hasFlashcards && subjectId && (
+        <FlashcardTopicOverview
           subjectId={subjectId}
           topics={topics}
           isLoading={isLoadingTopics}
           errorMessage={topicsError}
           flashcards={flashcards}
           progress={progress}
-          eligibleCardIds={new Set(visibleFlashcards.map(({ id }) => id))}
-          onStartPractice={openPractice}
         />
       )}
+
       {practiceSetup && (
         <FlashcardSessionDialog
           title={practiceSetup.title}
           cards={practiceSetup.flashcards}
+          topicGroups={topicGroups}
+          progress={progress}
           drill={isDrillSubject}
           onClose={() => setPracticeSetup(null)}
-          onStart={(...choice) => startPractice(practiceSetup.title, ...choice)}
+          onStart={(selection, length, order, category, mode) =>
+            startPractice(selection.title, selection.cards, length, order, category, mode)
+          }
         />
       )}
     </main>

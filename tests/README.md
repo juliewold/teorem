@@ -194,7 +194,7 @@ avskjæres; fagvalg og utlogging påvirker bare testvisningen.
 
 Åpne `/tests/dark-surfaces.html` med Vite. Testvisningen bruker
 samme CSS og notat-/fagkort som appen, uten nettverkskall til studiedata.
-Bytt mellom lyst og mørkt tema og kontroller notatkort, tema/undertema,
+Bytt mellom lyst og mørkt tema og kontroller notatkort, temapaneler,
 progresjonsbokser, underordnede kort og søkefelt. Kontroller også hover,
 tastaturfokus og at rosa fagaksent og grønne vurderingsstjerner beholdes.
 Størrelser og plassering skal være identiske i begge temaer.

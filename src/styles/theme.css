@@ -164,8 +164,8 @@
 /* Generic dark card borders must not erase a subject's existing accent. */
 [data-theme="dark"] :is(.subject-card,.exam-page-card) { border-left-color: var(--subject-accent); }
 
-/* Folder notes, flashcard topic groups and the homepage footer. */
-[data-theme="dark"] :is(.folder-note-item, .flashcard-topic-section) {
+/* Folder notes and the homepage footer. */
+[data-theme="dark"] .folder-note-item {
   background: var(--app-surface);
   border-color: var(--app-border);
   color: var(--app-text);
@@ -174,25 +174,16 @@
   background: var(--app-surface-hover);
   border-color: var(--app-control-border);
 }
-[data-theme="dark"] .flashcard-topic-section .flashcard-subtopic-card {
-  background: var(--app-surface-raised);
-  border-color: var(--app-border);
-}
-[data-theme="dark"] :is(.folder-note-title, .flashcard-topic-header h2, .flashcard-subtopic-card h3) {
+[data-theme="dark"] .folder-note-title {
   color: var(--app-text);
 }
-[data-theme="dark"] :is(.folder-note-description, .folder-note-read, .folder-note-menu .note-menu-button,
-  .flashcard-topic-header p:not(.flashcard-topic-label), .flashcard-subtopic-card span) {
+[data-theme="dark"] :is(.folder-note-description, .folder-note-read, .folder-note-menu .note-menu-button) {
   color: var(--app-muted);
 }
-[data-theme="dark"] :is(.folder-note-icon, .flashcard-topic-section .flashcard-secondary-button) {
+[data-theme="dark"] :is(.folder-note-icon) {
   background: var(--app-soft);
   color: var(--app-accent);
 }
-[data-theme="dark"] .flashcard-topic-section .flashcard-secondary-button:hover {
-  background: var(--app-surface-hover);
-}
-[data-theme="dark"] :is(.flashcard-topic-label, .flashcard-subtopic-label) { color: var(--app-accent); }
 [data-theme="dark"] .footer,
 [data-theme="dark"] .footer :is(h3, p) { color: var(--app-background); }
 [data-theme="dark"] .footer-content p { opacity: 1; }
