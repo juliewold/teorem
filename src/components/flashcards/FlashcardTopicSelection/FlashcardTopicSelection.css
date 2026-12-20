@@ -1,0 +1,213 @@
+/* Temaer as compact rows separated by hairlines. No cards, shadows or gradients. */
+.flashcard-selection {
+  margin-top: 28px;
+  min-width: 0;
+}
+
+.flashcard-selection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+
+.flashcard-selection-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.flashcard-selection-all {
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--theme-accent, #7c3aed);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.flashcard-selection-all:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.flashcard-selection-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 12px 0 8px;
+}
+
+.flashcard-selection-filter-label {
+  color: var(--theme-muted, #6b6578);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* The filter keeps its chips; the surrounding row provides the spacing. */
+.flashcard-selection-filter .flashcard-status-filter {
+  margin: 0;
+  gap: 6px;
+}
+
+.flashcard-selection-filter .flashcard-status-chip {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.86rem;
+}
+
+.flashcard-topic-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--theme-border, #e6e0ee);
+}
+
+.flashcard-topic-item {
+  border-bottom: 1px solid var(--theme-border, #e6e0ee);
+}
+
+/* One row: expand, checkbox, name, count and bar. Undertema rows use the same columns. */
+.flashcard-select-row {
+  display: grid;
+  grid-template-columns: 28px 22px minmax(0, 1fr) max-content minmax(96px, 200px);
+  align-items: center;
+  column-gap: 12px;
+  min-height: 52px;
+  padding: 8px 0;
+  min-width: 0;
+}
+
+.flashcard-select-row-nested {
+  grid-template-columns: 22px minmax(0, 1fr) max-content minmax(96px, 200px);
+  min-height: 42px;
+  padding: 6px 0 6px 40px;
+  border-top: 1px solid var(--theme-border, #e6e0ee);
+}
+
+.flashcard-expand-button,
+.flashcard-expand-spacer {
+  width: 28px;
+  height: 28px;
+}
+
+.flashcard-expand-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--theme-muted, #6b6578);
+  cursor: pointer;
+}
+
+.flashcard-expand-button:hover {
+  background: var(--theme-soft, #f4edff);
+  color: var(--theme-text, #17142a);
+}
+
+.flashcard-expand-button svg {
+  transition: transform 0.15s ease;
+}
+
+.flashcard-expand-button .flashcard-expand-open {
+  transform: rotate(90deg);
+}
+
+.flashcard-select-box {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+.flashcard-select-box:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.flashcard-select-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--theme-text, #17142a);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.flashcard-select-row-nested .flashcard-select-title {
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.flashcard-select-count {
+  color: var(--theme-muted, #6b6578);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.flashcard-select-bar {
+  min-width: 0;
+}
+
+.flashcard-select-bar .flashcard-segment-bar {
+  height: 6px;
+}
+
+.flashcard-subtopic-list {
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
+}
+
+.flashcard-subtopic-link-row {
+  padding: 4px 0 8px 40px;
+}
+
+.flashcard-topic-open-link {
+  color: var(--theme-accent, #7c3aed);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.flashcard-topic-open-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .flashcard-selection-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .flashcard-select-row {
+    grid-template-columns: 28px 22px minmax(0, 1fr) max-content;
+    row-gap: 6px;
+    padding: 10px 0;
+  }
+
+  .flashcard-select-row .flashcard-select-bar {
+    grid-column: 3 / -1;
+    grid-row: 2;
+  }
+
+  .flashcard-select-row-nested {
+    grid-template-columns: 22px minmax(0, 1fr) max-content;
+    padding: 8px 0 8px 40px;
+  }
+
+  .flashcard-select-row-nested .flashcard-select-bar {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+
+  .flashcard-subtopic-link-row {
+    padding-left: 40px;
+  }
+}
