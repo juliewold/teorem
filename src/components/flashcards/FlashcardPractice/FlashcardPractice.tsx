@@ -26,10 +26,13 @@ const levelButtonLabels: Record<FlashcardLevel, string> = {
 const LONG_TEXT_LENGTH = 180;
 
 // The practice screen never gets shorter than this, so the card keeps a usable size on very small windows.
-const MIN_SCREEN_HEIGHT = 360;
+const MIN_SCREEN_HEIGHT = 320;
+
+// Air between the control row and the bottom edge of the window.
+const BOTTOM_GAP = 20;
 
 /**
- * Height of the practice screen: from its top edge down to the bottom of the window.
+ * Height of the practice screen: from its top edge down to the bottom of the window, minus a small gap.
  * The rating and action rows sit at the bottom of that screen, so they stay in the same place for the whole session.
  */
 function usePracticeScreenHeight(ref: RefObject<HTMLDivElement | null>) {
@@ -41,7 +44,7 @@ function usePracticeScreenHeight(ref: RefObject<HTMLDivElement | null>) {
       if (!element) return;
 
       const top = element.getBoundingClientRect().top + window.scrollY;
-      setHeight(Math.max(MIN_SCREEN_HEIGHT, Math.floor(window.innerHeight - top)));
+      setHeight(Math.max(MIN_SCREEN_HEIGHT, Math.floor(window.innerHeight - top - BOTTOM_GAP)));
     };
 
     // Start at the top of the page, so the measured top edge is the screen's real position.
@@ -142,27 +145,31 @@ export const PracticeRatingRow = ({ current, disabled, onRate, label = "Hvor god
   </div>
 );
 
-export type PracticeAction = { label: string; onClick?: () => void; disabled?: boolean };
+export type PracticeAction = { label: string; onClick: () => void };
 
-/** Skip on the left, the answer action in the middle and the next step on the right, in equal widths. */
-export const PracticeActions = ({ skip, middle, next }: { skip: PracticeAction; middle: PracticeAction; next: PracticeAction }) => (
+/**
+ * The action row. The answer action (Vis fasit, Sjekk svar) sits in the middle and only appears when it is needed.
+ * Next is always on the right. The left column is kept empty, so Next and the answer action keep their
+ * places on every card type.
+ */
+export const PracticeActions = ({ middle, next }: { middle?: PracticeAction; next: PracticeAction }) => (
   <div className="flashcard-practice-actions">
-    <button type="button" className="flashcard-secondary-button" onClick={skip.onClick} disabled={skip.disabled}>
-      {skip.label}
-    </button>
-    <button type="button" className="flashcard-secondary-button" onClick={middle.onClick} disabled={middle.disabled}>
-      {middle.label}
-    </button>
-    <button type="button" className="flashcard-primary-button" onClick={next.onClick} disabled={next.disabled}>
+    <span aria-hidden="true" />
+    {middle ? (
+      <button type="button" className="flashcard-secondary-button" onClick={middle.onClick}>
+        {middle.label}
+      </button>
+    ) : (
+      <span aria-hidden="true" />
+    )}
+    <button type="button" className="flashcard-primary-button" onClick={next.onClick}>
       {next.label}
     </button>
   </div>
 );
 
 export type PracticeNavigation = {
-  /** Moves on without a rating. */
-  onSkip: () => void;
-  skipDisabled: boolean;
+  /** Moves on. A card that is not answered is skipped without any rating. */
   onNext: () => void;
   nextLabel: string;
 };
@@ -175,14 +182,18 @@ export type PracticeCardProps = {
   learningAids?: FlashcardLearningAids;
   /** Only the practice screen passes this. The topic page shows the card and the ratings only. */
   navigation?: PracticeNavigation;
+  /**
+   * In the practice screen the feedback and explanations sit inside the fixed card, so they never move the controls.
+   * Elsewhere they stay below the card, as before.
+   */
+  framed?: boolean;
 };
 
 /**
  * One card. Its state (side, chosen option) resets because the parent gives each card its own key.
- * The card is a fixed-size frame that scrolls inside itself. Feedback and explanations live inside the
- * frame, so the rows below never move. The rating row and the action row sit below the frame.
+ * Renders the card, and below it the rating row and (in the practice screen) the action row.
  */
-export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learningAids, navigation }: PracticeCardProps) => {
+export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learningAids, navigation, framed = false }: PracticeCardProps) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [options] = useState(() =>
@@ -244,73 +255,86 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
     </div>
   );
 
-  // The middle action follows the answer method: flipping, choosing an option, or typing (drill only).
-  const middle: PracticeAction = isMultipleChoice
-    ? { label: hasChosen ? "Svar valgt" : "Velg et svar", disabled: true }
-    : { label: isFlipped ? "Fasit vist" : "Vis fasit", onClick: flip, disabled: isFlipped };
+  const feedbackBlock = (
+    <>
+      {!learningAids && feedback}
+
+      {showExplanation && (
+        <div className="flashcard-explanation">
+          <FlashcardExplanation text={flashcard.explanation ?? ""} />
+        </div>
+      )}
+
+      {learningAids && (
+        <LearningAidControls aids={learningAids} answered={hasChosen}>
+          {feedback}
+        </LearningAidControls>
+      )}
+    </>
+  );
+
+  // The answer action only exists where a card has something to show: flip cards before the flip.
+  // Multiple-choice cards are answered by choosing an option, so they have none.
+  const middle: PracticeAction | undefined =
+    isMultipleChoice || isFlipped ? undefined : { label: "Vis fasit", onClick: flip };
+
+  const card = (
+    <div
+      className={cardClassName}
+      role={isMultipleChoice ? undefined : "button"}
+      tabIndex={isMultipleChoice ? undefined : 0}
+      aria-pressed={isMultipleChoice ? undefined : isFlipped}
+      onClick={isMultipleChoice ? undefined : flip}
+      onKeyDown={isMultipleChoice ? undefined : handleKeyDown}
+    >
+      <p className="flashcard-label">{isFlipped ? "Svar" : "Spørsmål"}</p>
+
+      {renderCardText(shownText)}
+
+      <FlashcardPlot figureKey={flashcard.figureKey} />
+
+      {shownFigure && <FlashcardFigure key={shownFigure} path={shownFigure} />}
+
+      {isMultipleChoice && (
+        <div className={`flashcard-choices${learningAids ? " flashcard-choices--learning" : ""}`} role="group" aria-label="Svaralternativer">
+          {options.map((option, index) => {
+            const stateClass =
+              selectedIndex === null
+                ? ""
+                : index === correctIndex
+                  ? "flashcard-choice-correct"
+                  : index === selectedIndex
+                    ? "flashcard-choice-wrong"
+                    : "";
+
+            return (
+              <button
+                key={option}
+                type="button"
+                className={`flashcard-choice ${stateClass}`}
+                disabled={selectedIndex !== null}
+                onClick={(event) => chooseOption(event, index)}
+              >
+                {renderChoice(option)}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {framed && (
+        <div className="flashcard-card-extras" onClick={stopCardEvent} onKeyDown={stopCardEvent}>
+          {feedbackBlock}
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <>
       <div className="flashcard-practice-stage">
-        <div
-          className={cardClassName}
-          role={isMultipleChoice ? undefined : "button"}
-          tabIndex={isMultipleChoice ? undefined : 0}
-          aria-pressed={isMultipleChoice ? undefined : isFlipped}
-          onClick={isMultipleChoice ? undefined : flip}
-          onKeyDown={isMultipleChoice ? undefined : handleKeyDown}
-        >
-          <p className="flashcard-label">{isFlipped ? "Svar" : "Spørsmål"}</p>
-
-          {renderCardText(shownText)}
-
-          <FlashcardPlot figureKey={flashcard.figureKey} />
-
-          {shownFigure && <FlashcardFigure key={shownFigure} path={shownFigure} />}
-
-          {isMultipleChoice && (
-            <div className="flashcard-choices" role="group" aria-label="Svaralternativer">
-              {options.map((option, index) => {
-                const stateClass =
-                  selectedIndex === null
-                    ? ""
-                    : index === correctIndex
-                      ? "flashcard-choice-correct"
-                      : index === selectedIndex
-                        ? "flashcard-choice-wrong"
-                        : "";
-
-                return (
-                  <button
-                    key={option}
-                    type="button"
-                    className={`flashcard-choice ${stateClass}`}
-                    disabled={selectedIndex !== null}
-                    onClick={(event) => chooseOption(event, index)}
-                  >
-                    {renderChoice(option)}
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="flashcard-card-extras" onClick={stopCardEvent} onKeyDown={stopCardEvent}>
-            {!learningAids && feedback}
-
-            {showExplanation && (
-              <div className="flashcard-explanation">
-                <FlashcardExplanation text={flashcard.explanation ?? ""} />
-              </div>
-            )}
-
-            {learningAids && (
-              <LearningAidControls aids={learningAids} answered={hasChosen}>
-                {feedback}
-              </LearningAidControls>
-            )}
-          </div>
-        </div>
+        {card}
+        {!framed && feedbackBlock}
       </div>
 
       <div className="flashcard-practice-controls">
@@ -318,7 +342,6 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
 
         {navigation && (
           <PracticeActions
-            skip={{ label: "Hopp over", onClick: navigation.onSkip, disabled: navigation.skipDisabled }}
             middle={middle}
             next={{ label: navigation.nextLabel, onClick: navigation.onNext }}
           />
@@ -391,9 +414,8 @@ export const FlashcardPractice = ({
       <PracticeCard
         key={currentFlashcard.id}
         flashcard={currentFlashcard}
+        framed
         navigation={{
-          onSkip: goToNext,
-          skipDisabled: isLastCard,
           onNext: isLastCard ? onExit : goToNext,
           nextLabel: isLastCard ? "Fullfør øving" : "Neste →",
         }}

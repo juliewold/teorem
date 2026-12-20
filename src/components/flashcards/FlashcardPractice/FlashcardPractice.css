@@ -227,28 +227,29 @@
 
 /*
  * Practice layout. Only applies inside the practice screen (FlashcardPractice.tsx and FlashcardDrill.tsx).
- * The topic list uses the same card and keeps its own layout.
+ * The topic list and the admin preview use the shared rules above and keep their own layout.
  *
- * The screen fills the window below the page header (height is set inline by usePracticeScreenHeight).
- * The card has a fixed size and scrolls inside itself. Feedback and explanations live inside the card,
- * so the rating row and the action row below it never move.
+ * The screen is at most 900px wide and fills the window below the page header (height is set inline by
+ * usePracticeScreenHeight). The card has a fixed size and scrolls inside itself. Feedback and explanations live
+ * inside the card, so the rating row and the action row below it never move.
  */
 
-/* The screen already fills the window. Without this, the page could scroll down to the footer and move the controls. */
+/* The screen already fills the window. Without this, the page could scroll and move the controls. */
 html:has(.flashcard-practice-page),
 body:has(.flashcard-practice-page) {
   overflow: hidden;
 }
 
 /*
- * The site footer sits below the screen. If it is in the document, the browser can scroll to it (for example when
- * a control is clicked), and then the whole screen moves. The practice view hides it, so the document never scrolls.
+ * The site footer and the subject row sit outside the practice view. They are hidden there, so the document
+ * is exactly the window high, and the only way back is «Avslutt øving».
  */
-body:has(.flashcard-practice-page) .footer {
+body:has(.flashcard-practice-page) .footer,
+body:has(.flashcard-practice-page) .subject-navigation {
   display: none;
 }
 
-/* The page wrapper and the practice page keep no space below the screen, so the document is exactly the window high. */
+/* The page wrapper and the practice page keep no space below the screen. */
 body:has(.flashcard-practice-page) .app-page {
   min-height: 0;
 }
@@ -260,9 +261,12 @@ main.flashcard-practice-page {
 .flashcard-practice-screen {
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  width: min(100%, 900px);
   min-width: 0;
-  min-height: 360px;
+  min-height: 320px;
   height: calc(100dvh - 220px);
+  margin: 0 auto;
 }
 
 /* Top row: exit, the subject or tema, and the position in the session. */
@@ -332,7 +336,7 @@ main.flashcard-practice-page {
 
 .flashcard-practice-screen .flashcard-progress-track {
   height: 6px;
-  margin-top: 0.7rem;
+  margin-top: 0.6rem;
 }
 
 .flashcard-practice-screen .flashcards-error {
@@ -345,7 +349,7 @@ main.flashcard-practice-page {
   flex: 1 1 0;
   flex-direction: column;
   min-height: 0;
-  margin-top: 0.875rem;
+  margin-top: 0.75rem;
 }
 
 .flashcard-practice-screen .flashcard-practice-card {
@@ -356,7 +360,7 @@ main.flashcard-practice-page {
   min-height: 0;
   width: 100%;
   margin: 0;
-  padding: 1.5rem 1.75rem;
+  padding: 1.25rem 1.5rem;
   box-sizing: border-box;
   border: 1px solid var(--theme-border, #e4dfeb);
   border-radius: 14px;
@@ -377,7 +381,7 @@ main.flashcard-practice-page {
 
 /* The question starts at the same place on every card. */
 .flashcard-practice-screen .flashcard-practice-card .flashcard-label {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.5rem;
   font-size: 0.78rem;
 }
 
@@ -394,14 +398,6 @@ main.flashcard-practice-page {
 .flashcard-practice-screen .flashcard-practice-card > .flashcard-card-title {
   width: 100%;
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-}
-
-/* Long formulas scroll inside the card instead of making the whole page wider. */
-.flashcard-practice-card math {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-  box-sizing: border-box;
 }
 
 /* Answers are lighter and smaller than questions. Long text gets a smaller size still, so it fits without scrolling. */
@@ -434,24 +430,62 @@ main.flashcard-practice-page {
   max-height: min(40dvh, 320px);
 }
 
-.flashcard-practice-screen .flashcard-practice-card .flashcard-learning-aid-controls .flashcard-secondary-button {
-  padding: 0.4rem 0.65rem;
+/* Options: two equal columns. One column on narrow screens (see the media query below). */
+.flashcard-practice-screen .flashcard-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
 }
 
-/* Fixed control area: the three ratings on top, then skip / answer / next. */
+.flashcard-practice-screen .flashcard-choice {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.flashcard-practice-screen .flashcard-feedback {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+}
+
+.flashcard-practice-screen .flashcard-explanation {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+/* Fixed control area: the three ratings on top, then the answer action and next. */
 .flashcard-practice-screen > .flashcard-practice-controls {
   display: grid;
   flex: none;
   gap: 0.5rem;
-  margin-top: 0.875rem;
-  padding-top: 0.875rem;
+  margin-top: 0.625rem;
+  padding-top: 0.625rem;
   border-top: 1px solid var(--theme-border, #e4dfeb);
 }
 
 .flashcard-practice-screen .flashcard-practice-rating {
+  gap: 0.5rem;
   margin: 0;
 }
 
+.flashcard-practice-screen .flashcard-practice-rating .flashcard-rating-button {
+  min-height: 44px;
+  padding: 0.5rem 0.6rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+/* Same three columns as the ratings, so Next sits under «Kan godt» on every card. */
 .flashcard-practice-actions {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -485,12 +519,12 @@ main.flashcard-practice-page {
   color: #ffffff;
 }
 
-.flashcard-practice-screen .flashcard-practice-actions > button:not(:disabled):hover {
+.flashcard-practice-screen .flashcard-practice-actions > button:hover {
   transform: none;
   box-shadow: none;
 }
 
-.flashcard-practice-screen .flashcard-practice-actions .flashcard-secondary-button:not(:disabled):hover {
+.flashcard-practice-screen .flashcard-practice-actions .flashcard-secondary-button:hover {
   background: var(--theme-soft, #f4edff);
 }
 
@@ -500,7 +534,7 @@ main.flashcard-practice-page {
 }
 
 @media (max-width: 700px) {
-  .flashcard-choices {
+  .flashcard-practice-screen .flashcard-choices {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -510,12 +544,8 @@ main.flashcard-practice-page {
     min-height: 320px;
   }
 
-  .flashcard-practice-screen .flashcard-practice-top .flashcard-progress-track {
-    margin-top: 0.6rem;
-  }
-
   .flashcard-practice-screen .flashcard-practice-card {
-    padding: 1.1rem 1rem;
+    padding: 1rem;
   }
 
   .flashcard-practice-screen .flashcard-practice-card h2 {
@@ -524,7 +554,7 @@ main.flashcard-practice-page {
 
   .flashcard-practice-screen > .flashcard-practice-controls {
     gap: 0.4rem;
-    padding-top: 0.7rem;
+    padding-top: 0.6rem;
   }
 
   .flashcard-practice-screen .flashcard-practice-actions > button {

@@ -58,7 +58,6 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
   const answered = (index: number) =>
     kinds[index] === "typed" ? grades !== null : kinds[index] === "choice" ? index in picked : revealed;
   const answeredIndexes = items.flatMap((_, index) => (answered(index) ? [index] : []));
-  const done = answeredIndexes.length === items.length;
 
   // The rating row rates the first answered item that has no rating yet. When all are rated, it changes the last one.
   const ratingIndex =
@@ -92,16 +91,16 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
     onGraded(items[index].card.id, option === items[index].card.answer);
   };
 
-  // The middle action follows the answer method of this unit.
+  // The middle action only appears when this unit needs it: a check for typed answers, a reveal for flipped cards.
+  // Choice units have none, since choosing an option is the answer.
   const hasTyped = kinds.includes("typed");
   const hasFlip = kinds.includes("flip");
-  const middle: PracticeAction = done
-    ? { label: hasTyped ? "Svar sjekket" : hasFlip ? "Fasit vist" : "Svar valgt", disabled: true }
-    : hasTyped && grades === null
+  const middle: PracticeAction | undefined =
+    hasTyped && grades === null
       ? { label: "Sjekk svar", onClick: check }
       : hasFlip && !revealed
         ? { label: "Vis fasit", onClick: () => setRevealed(true) }
-        : { label: "Velg et svar", disabled: true };
+        : undefined;
 
   return (
     <>
@@ -185,9 +184,8 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
         />
 
         <PracticeActions
-          skip={{ label: "Hopp over", onClick: onNext, disabled: done }}
           middle={middle}
-          next={{ label: isLast ? "Se resultat" : "Neste →", onClick: onNext, disabled: !done }}
+          next={{ label: isLast ? "Se resultat" : "Neste →", onClick: onNext }}
         />
       </div>
     </>
