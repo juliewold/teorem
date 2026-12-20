@@ -1,4 +1,4 @@
-/* Tema panels: informative only. Thin border, quiet background, moderate radius. */
+/* Tema panels: quiet surface, thin border and moderate radius. Each panel starts practice for its tema. */
 .flashcard-topic-overview {
   margin-top: 32px;
   min-width: 0;
@@ -21,15 +21,33 @@
 .flashcard-topic-panel {
   display: grid;
   gap: 8px;
+  width: 100%;
   min-width: 0;
   padding: 14px 16px;
   border: 1px solid var(--theme-border, #e6e0ee);
   border-radius: 10px;
   background: var(--theme-surface, #ffffff);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.flashcard-topic-panel:hover:not(:disabled) {
+  border-color: var(--theme-accent, #7c3aed);
+}
+
+.flashcard-topic-panel:focus-visible {
+  outline: 2px solid var(--theme-accent, #7c3aed);
+  outline-offset: 2px;
+}
+
+.flashcard-topic-panel:disabled {
+  cursor: default;
 }
 
 .flashcard-topic-name {
-  margin: 0;
+  display: block;
   color: var(--theme-text, #17142a);
   font-size: 1rem;
   font-weight: 650;
@@ -45,8 +63,12 @@
   font-variant-numeric: tabular-nums;
 }
 
+.flashcard-topic-meta > span {
+  display: block;
+}
+
 .flashcard-topic-panel .flashcard-segment-bar {
-  height: 6px;
+  height: 9px;
 }
 
 @media (max-width: 640px) {
