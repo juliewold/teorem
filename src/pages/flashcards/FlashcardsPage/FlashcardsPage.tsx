@@ -1,7 +1,6 @@
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./FlashcardsPage.css";
-import "./FlashcardFigure.css";
 import { FlashcardSessionDialog } from "../../../components/flashcards/FlashcardSessionDialog/FlashcardSessionDialog";
 import { FlashcardTopicSelection } from "../../../components/flashcards/FlashcardTopicSelection/FlashcardTopicSelection";
 import { FlashcardProgressSummary } from "../../../components/flashcards/FlashcardProgressSummary/FlashcardProgressSummary";
