@@ -2,115 +2,6 @@
   color: var(--theme-danger-text, #dc2626);
 }
 
-.flashcard-all-practice-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
-
-  margin-top: 32px;
-  padding: 32px;
-
-  border: 1px solid rgba(139, 92, 246, 0.14);
-  border-radius: 26px;
-
-  background: linear-gradient(135deg, var(--theme-surface, #ffffff) 0%, var(--theme-surface-raised, #faf7ff) 100%);
-
-  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.08);
-}
-
-.flashcard-all-practice-card h2 {
-  margin: 6px 0 10px;
-  color: var(--theme-text, #17142a);
-}
-
-.flashcard-all-practice-card p {
-  margin: 0;
-  color: var(--theme-muted, #6b7280);
-}
-
-.flashcard-topics {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-
-  margin-top: 36px;
-}
-
-.flashcard-topic-section {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-
-  padding: 28px;
-  border-radius: 26px;
-
-  background: var(--theme-surface, rgba(255, 255, 255, 0.62));
-  border: 1px solid rgba(139, 92, 246, 0.1);
-}
-
-.flashcard-topic-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 28px;
-}
-
-.flashcard-topic-header h2 {
-  margin: 5px 0 8px;
-  color: var(--theme-text, #17142a);
-}
-
-.flashcard-topic-header p:not(.flashcard-topic-label) {
-  margin: 0;
-  color: var(--theme-muted, #6b7280);
-}
-
-.flashcard-topic-label,
-.flashcard-subtopic-label {
-  margin: 0;
-
-  color: var(--theme-accent, #8b5cf6);
-
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.flashcard-subtopics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-}
-
-.flashcard-subtopic-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-
-  padding: 22px;
-  border-radius: 20px;
-
-  background: var(--theme-surface, #ffffff);
-  border: 1px solid rgba(23, 20, 42, 0.07);
-
-  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.04);
-}
-
-.flashcard-subtopic-card h3 {
-  margin: 5px 0 8px;
-  color: var(--theme-text, #17142a);
-  font-size: 1.05rem;
-}
-
-.flashcard-subtopic-card span {
-  color: var(--theme-muted, #6b7280);
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
 .flashcard-primary-button,
 .flashcard-secondary-button,
 .flashcard-end-practice {
@@ -309,20 +200,6 @@
 }
 
 @media (max-width: 800px) {
-  .flashcard-all-practice-card,
-  .flashcard-topic-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .flashcard-subtopics {
-    grid-template-columns: 1fr;
-  }
-
-  .flashcard-subtopic-card {
-    align-items: flex-start;
-    flex-direction: column;
-  }
 
   .flashcard-primary-button,
   .flashcard-secondary-button {
@@ -331,72 +208,6 @@
 }
 
 @media (max-width: 600px) {
-  .flashcard-all-practice-card {
-    gap: 18px;
-
-    margin-top: 24px;
-    padding: 20px;
-
-    border-radius: 20px;
-  }
-
-  .flashcard-all-practice-card h2 {
-    margin: 5px 0 8px;
-
-    font-size: 1.2rem;
-    line-height: 1.35;
-  }
-
-  .flashcard-all-practice-card p {
-    font-size: 0.9rem;
-  }
-
-  .flashcard-topics {
-    gap: 20px;
-
-    margin-top: 24px;
-  }
-
-  .flashcard-topic-section {
-    gap: 16px;
-
-    padding: 18px;
-
-    border-radius: 20px;
-  }
-
-  .flashcard-topic-header {
-    gap: 14px;
-  }
-
-  .flashcard-topic-header h2 {
-    margin: 4px 0 6px;
-
-    font-size: 1.2rem;
-    line-height: 1.35;
-  }
-
-  .flashcard-subtopics {
-    gap: 12px;
-  }
-
-  .flashcard-subtopic-card {
-    gap: 14px;
-
-    padding: 16px;
-
-    border-radius: 16px;
-  }
-
-  .flashcard-subtopic-card h3 {
-    margin: 4px 0 6px;
-
-    font-size: 1rem;
-  }
-
-  .flashcard-subtopic-card span {
-    font-size: 0.85rem;
-  }
 
   .flashcard-primary-button,
   .flashcard-secondary-button {
@@ -466,5 +277,77 @@
 
   .flashcard-practice-navigation button {
     width: 100%;
+  }
+}
+
+/* Front page overview: progress beside the practice panel, stacked on narrow screens. */
+.flashcard-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.flashcard-exam-tasks {
+  margin-top: 36px;
+}
+
+.flashcard-exam-heading {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.flashcard-exam-task-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--theme-border, #e6e0ee);
+}
+
+.flashcard-exam-task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--theme-border, #e6e0ee);
+}
+
+.flashcard-exam-task-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--theme-text, #17142a);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.flashcard-exam-task-count {
+  color: var(--theme-muted, #6b6578);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.flashcard-exam-task-button {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--theme-control-border, #cfc6dc);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--theme-text, #17142a);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.flashcard-exam-task-button:hover {
+  background: var(--theme-soft, #f4edff);
+}
+
+@media (max-width: 800px) {
+  .flashcard-overview {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
