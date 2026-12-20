@@ -11,6 +11,7 @@ import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlace
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
 import { LearningAidControls, type FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
 import { FlashcardPlot } from "../FlashcardPlot/FlashcardPlot";
+import { usesCentredLayout } from "./cardLayout";
 import { renderCardText, renderChoice, shuffle } from "./cardRendering";
 
 const levelOrder: FlashcardLevel[] = ["red", "yellow", "green"];
@@ -236,6 +237,7 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
   const cardClassName = [
     "flashcard-practice-card",
     learningAids ? "flashcard-practice-card--learning" : "",
+    framed && usesCentredLayout(flashcard) ? "flashcard-practice-card--centred" : "",
     progress ? `flashcard-card-${progress.level}` : "",
     isFlipped && !isMultipleChoice ? "flashcard-practice-card--answer" : "",
     shownText.length > LONG_TEXT_LENGTH ? "flashcard-practice-card--long" : "",
@@ -278,15 +280,8 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
   const middle: PracticeAction | undefined =
     isMultipleChoice || isFlipped ? undefined : { label: "Vis fasit", onClick: flip };
 
-  const card = (
-    <div
-      className={cardClassName}
-      role={isMultipleChoice ? undefined : "button"}
-      tabIndex={isMultipleChoice ? undefined : 0}
-      aria-pressed={isMultipleChoice ? undefined : isFlipped}
-      onClick={isMultipleChoice ? undefined : flip}
-      onKeyDown={isMultipleChoice ? undefined : handleKeyDown}
-    >
+  const content = (
+    <>
       <p className="flashcard-label">{isFlipped ? "Svar" : "Spørsmål"}</p>
 
       {renderCardText(shownText)}
@@ -322,10 +317,28 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
         </div>
       )}
 
-      {framed && (
-        <div className="flashcard-card-extras" onClick={stopCardEvent} onKeyDown={stopCardEvent}>
-          {feedbackBlock}
-        </div>
+    </>
+  );
+
+  // In the practice screen the question and the feedback are two parts of the card, so the feedback never moves the question.
+  const card = (
+    <div
+      className={cardClassName}
+      role={isMultipleChoice ? undefined : "button"}
+      tabIndex={isMultipleChoice ? undefined : 0}
+      aria-pressed={isMultipleChoice ? undefined : isFlipped}
+      onClick={isMultipleChoice ? undefined : flip}
+      onKeyDown={isMultipleChoice ? undefined : handleKeyDown}
+    >
+      {framed ? (
+        <>
+          <div className="flashcard-card-main">{content}</div>
+          <div className="flashcard-card-extras" onClick={stopCardEvent} onKeyDown={stopCardEvent}>
+            {feedbackBlock}
+          </div>
+        </>
+      ) : (
+        content
       )}
     </div>
   );

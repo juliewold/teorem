@@ -416,39 +416,51 @@ main.flashcard-practice-page {
   flex: none;
 }
 
-/* The question starts at the same place on every card. */
+/* Labels, sub-question names and headings in the card are small and quiet. Only the text itself is large. */
 .flashcard-practice-screen .flashcard-practice-card .flashcard-label {
   margin: 0 0 0.5rem;
-  font-size: 0.78rem;
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.flashcard-practice-screen .flashcard-practice-card h2 {
+.flashcard-practice-screen .flashcard-practice-card h3 {
+  margin: 0;
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/*
+ * One text size for every question and answer, on every card type. Long text is a little smaller, so it fits
+ * without scrolling. The weight is the same for questions and answers.
+ */
+.flashcard-practice-screen .flashcard-practice-card {
+  --card-text-size: clamp(1.1rem, 1.9vw, 1.35rem);
+}
+
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long {
+  --card-text-size: clamp(1rem, 1.6vw, 1.15rem);
+}
+
+.flashcard-practice-screen .flashcard-practice-card h2,
+.flashcard-practice-screen .flashcard-practice-card > .flashcard-card-title,
+.flashcard-practice-screen .flashcard-practice-card .drill-question {
+  width: 100%;
   margin: 0;
   color: var(--theme-text, #17142a);
-  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
-  line-height: 1.4;
-  white-space: pre-wrap;
+  font-size: var(--card-text-size);
+  font-weight: 500;
+  line-height: 1.45;
   max-width: 100%;
   overflow-x: auto;
 }
 
-.flashcard-practice-screen .flashcard-practice-card > .flashcard-card-title {
-  width: 100%;
-  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-}
-
-/* Answers are lighter and smaller than questions. Long text gets a smaller size still, so it fits without scrolling. */
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer > .flashcard-card-title {
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long h2,
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long > .flashcard-card-title {
-  font-size: clamp(1rem, 1.7vw, 1.2rem);
-  line-height: 1.5;
+.flashcard-practice-screen .flashcard-practice-card h2 {
+  white-space: pre-wrap;
 }
 
 /* Figures keep their proportions and take at most about 40% of the window height, so they leave room for the text. */
@@ -465,6 +477,43 @@ main.flashcard-practice-page {
 
 .flashcard-practice-screen .flashcard-practice-card .flashcard-figure {
   max-height: min(40dvh, 320px);
+}
+
+/*
+ * Card layout. Short cards are centred in the wide layout: the question sits in the middle of the card, and the
+ * solution or feedback starts below it. The two rows above and below the question have the same height, so the
+ * question does not move when the answer appears. Long cards, figures and narrow screens flow from the top.
+ */
+.flashcard-practice-screen .flashcard-card-extras {
+  min-width: 0;
+  padding-top: 0.75rem;
+}
+
+.flashcard-practice-screen .flashcard-card-extras > :first-child {
+  margin-top: 0;
+}
+
+@media (min-width: 701px) {
+  .flashcard-practice-screen .flashcard-practice-card--centred {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0;
+    justify-content: stretch;
+  }
+
+  .flashcard-practice-screen .flashcard-practice-card--centred > .flashcard-card-main {
+    grid-row: 2;
+    text-align: center;
+  }
+
+  .flashcard-practice-screen .flashcard-practice-card--centred > .flashcard-card-extras {
+    grid-row: 3;
+    align-self: stretch;
+    min-height: 0;
+    overflow-y: auto;
+    text-align: left;
+  }
 }
 
 /* Options: two equal columns. One column on narrow screens (see the media query below). */
@@ -583,10 +632,6 @@ main.flashcard-practice-page {
 
   .flashcard-practice-screen .flashcard-practice-card {
     padding: 1rem;
-  }
-
-  .flashcard-practice-screen .flashcard-practice-card h2 {
-    font-size: 1.3rem;
   }
 
   .flashcard-practice-screen > .flashcard-practice-controls {
