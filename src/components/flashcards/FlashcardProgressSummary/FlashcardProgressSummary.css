@@ -100,8 +100,8 @@
 }
 
 .flashcard-legend-unrated {
-  background: var(--theme-soft, #efeaf6);
-  box-shadow: inset 0 0 0 1px var(--theme-border, #d8d0e6);
+  background: var(--theme-border, #e6e0ee);
+  box-shadow: inset 0 0 0 1px var(--theme-muted, #9a93a8);
 }
 
 .flashcard-progress-legend {
