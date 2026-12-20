@@ -36,13 +36,16 @@ export const FlashcardProgressSummary = ({ counts }: { counts: FlashcardLevelCou
       <div className="flashcard-progress-ring" role="img" aria-label={`${percent} % av kortene kan godt`}>
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle className="flashcard-progress-ring-track" cx="60" cy="60" r={RING_RADIUS} />
-          <circle
-            className="flashcard-progress-ring-arc"
-            cx="60"
-            cy="60"
-            r={RING_RADIUS}
-            strokeDasharray={`${(percent / 100) * RING_LENGTH} ${RING_LENGTH}`}
-          />
+          {/* No arc at 0 %: the round line cap would otherwise draw a dot at the top. */}
+          {percent > 0 && (
+            <circle
+              className="flashcard-progress-ring-arc"
+              cx="60"
+              cy="60"
+              r={RING_RADIUS}
+              strokeDasharray={`${(percent / 100) * RING_LENGTH} ${RING_LENGTH}`}
+            />
+          )}
         </svg>
         <span className="flashcard-progress-ring-label" aria-hidden="true">
           <strong>{percent} %</strong>
