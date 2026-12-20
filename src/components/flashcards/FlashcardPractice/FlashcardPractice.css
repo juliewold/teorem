@@ -344,7 +344,16 @@ main.flashcard-practice-page {
 }
 
 /* The card takes all the free height of the screen. */
-.flashcard-practice-screen > .flashcard-practice-stage {
+/* A card's slot passes its stage and controls through to the screen. A hidden slot takes no room. */
+.flashcard-practice-screen .flashcard-practice-slot {
+  display: contents;
+}
+
+.flashcard-practice-screen .flashcard-practice-slot[hidden] {
+  display: none;
+}
+
+.flashcard-practice-screen .flashcard-practice-stage {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
@@ -466,7 +475,7 @@ main.flashcard-practice-page {
 /* The answer side of a flipped card is smaller and lighter than the question. */
 .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
 .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer .flashcard-card-title {
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -540,6 +549,17 @@ main.flashcard-practice-page {
   min-height: 0;
   overflow-y: auto;
   text-align: left;
+}
+
+/* On a flip card the explanation is plain text under the answer, without a box. */
+.flashcard-practice-screen .flashcard-practice-card--flip .flashcard-explanation {
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 /* A short, quiet turn when the card changes side. The new side comes in from the edge. */
@@ -628,7 +648,7 @@ main.flashcard-practice-page {
 }
 
 /* Fixed control area: the three ratings on top, then the answer action and next. */
-.flashcard-practice-screen > .flashcard-practice-controls {
+.flashcard-practice-screen .flashcard-practice-controls {
   display: grid;
   flex: none;
   gap: 0.5rem;
@@ -712,7 +732,7 @@ main.flashcard-practice-page {
     padding: 1rem;
   }
 
-  .flashcard-practice-screen > .flashcard-practice-controls {
+  .flashcard-practice-screen .flashcard-practice-controls {
     gap: 0.4rem;
     padding-top: 0.6rem;
   }
@@ -740,7 +760,7 @@ main.flashcard-practice-page {
 
   .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
   .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer .flashcard-card-title {
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .flashcard-practice-screen .flashcard-choice {

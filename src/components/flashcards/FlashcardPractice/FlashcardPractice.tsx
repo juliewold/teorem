@@ -29,6 +29,10 @@ const LONG_TEXT_LENGTH = 180;
 // The practice screen never gets shorter than this, so the card keeps a usable size on very small windows.
 const MIN_SCREEN_HEIGHT = 320;
 
+// On wide screens the practice screen is capped, so the card does not leave a lot of empty space. Stable for the whole session.
+const DESKTOP_MAX_SCREEN_HEIGHT = 580;
+const DESKTOP_MIN_WIDTH = 701;
+
 // Air between the control row and the bottom edge of the window.
 const BOTTOM_GAP = 20;
 
@@ -45,7 +49,9 @@ function usePracticeScreenHeight(ref: RefObject<HTMLDivElement | null>) {
       if (!element) return;
 
       const top = element.getBoundingClientRect().top + window.scrollY;
-      setHeight(Math.max(MIN_SCREEN_HEIGHT, Math.floor(window.innerHeight - top - BOTTOM_GAP)));
+      const fitsWindow = Math.floor(window.innerHeight - top - BOTTOM_GAP);
+      const limit = window.innerWidth >= DESKTOP_MIN_WIDTH ? DESKTOP_MAX_SCREEN_HEIGHT : Infinity;
+      setHeight(Math.max(MIN_SCREEN_HEIGHT, Math.min(limit, fitsWindow)));
     };
 
     // Start at the top of the page, so the measured top edge is the screen's real position.
@@ -90,13 +96,11 @@ type PracticeTopBarProps = {
   counter: ReactNode;
   /** 0 to 1, the share of the session that has been reached. */
   fraction: number;
-  onPrevious?: () => void;
-  previousDisabled?: boolean;
   errorMessage?: string;
 };
 
 /** One compact row with exit, the tema or subject, and the progress. The progress line sits right below it. */
-export const PracticeTopBar = ({ title, onExit, counter, fraction, onPrevious, previousDisabled, errorMessage }: PracticeTopBarProps) => (
+export const PracticeTopBar = ({ title, onExit, counter, fraction, errorMessage }: PracticeTopBarProps) => (
   <div className="flashcard-practice-top">
     <div className="flashcard-practice-bar-row">
       <button type="button" className="flashcard-end-practice" onClick={onExit}>
@@ -106,11 +110,6 @@ export const PracticeTopBar = ({ title, onExit, counter, fraction, onPrevious, p
       <h1 className="flashcard-practice-title">{title}</h1>
 
       <div className="flashcard-practice-counter">
-        {onPrevious && (
-          <button type="button" className="flashcard-previous-button" onClick={onPrevious} disabled={previousDisabled}>
-            ← Forrige
-          </button>
-        )}
         <span className="flashcard-practice-progress">{counter}</span>
       </div>
     </div>
@@ -149,13 +148,23 @@ export const PracticeRatingRow = ({ current, disabled, onRate, label = "Hvor god
 export type PracticeAction = { label: string; onClick: () => void };
 
 /**
- * The action row. The answer action (Vis fasit, Sjekk svar) sits in the middle and only appears when it is needed.
- * Next is always on the right. The left column is kept empty, so Next and the answer action keep their
- * places on every card type.
+ * The action row. Back is bottom left and Next bottom right, so they mirror each other.
+ * The answer action (Vis fasit, Sjekk svar) sits in the middle and only appears when it is needed.
+ * Every column keeps its place on every card type.
  */
-export const PracticeActions = ({ middle, next }: { middle?: PracticeAction; next: PracticeAction }) => (
+export const PracticeActions = ({ previous, middle, next }: {
+  previous?: PracticeAction & { disabled?: boolean };
+  middle?: PracticeAction;
+  next: PracticeAction;
+}) => (
   <div className="flashcard-practice-actions">
-    <span aria-hidden="true" />
+    {previous ? (
+      <button type="button" className="flashcard-secondary-button flashcard-previous-action" onClick={previous.onClick} disabled={previous.disabled}>
+        {previous.label}
+      </button>
+    ) : (
+      <span aria-hidden="true" />
+    )}
     {middle ? (
       <button type="button" className="flashcard-secondary-button" onClick={middle.onClick}>
         {middle.label}
@@ -173,6 +182,9 @@ export type PracticeNavigation = {
   /** Moves on. A card that is not answered is skipped without any rating. */
   onNext: () => void;
   nextLabel: string;
+  /** Moves back. Answers and ratings already given stay as they are. */
+  onPrevious?: () => void;
+  previousDisabled?: boolean;
 };
 
 export type PracticeCardProps = {
@@ -264,7 +276,8 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
     <>
       {!learningAids && feedback}
 
-      {showExplanation && (
+      {/* On a flip card in the practice screen the explanation sits with the answer, in the centred group. */}
+      {showExplanation && !(framed && isFlipCard) && (
         <div className="flashcard-explanation">
           <FlashcardExplanation text={flashcard.explanation ?? ""} />
         </div>
@@ -280,13 +293,19 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
 
   const content = (
     <>
-      <p className="flashcard-label">{isFlipped ? "Svar" : "Spørsmål"}</p>
+      {!(framed && isFlipCard) && <p className="flashcard-label">{isFlipped ? "Svar" : "Spørsmål"}</p>}
 
       {renderCardText(shownText)}
 
       <FlashcardPlot figureKey={flashcard.figureKey} />
 
       {shownFigure && <FlashcardFigure key={shownFigure} path={shownFigure} />}
+
+      {framed && isFlipCard && showExplanation && (
+        <div className="flashcard-explanation">
+          <FlashcardExplanation text={flashcard.explanation ?? ""} />
+        </div>
+      )}
 
       {isMultipleChoice && (
         <div className={`flashcard-choices${learningAids ? " flashcard-choices--learning" : ""}`} role="group" aria-label="Svaralternativer">
@@ -366,7 +385,10 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
         <PracticeRatingRow current={progress?.level} disabled={isSaving} onRate={onRate} />
 
         {navigation && (
-          <PracticeActions next={{ label: navigation.nextLabel, onClick: navigation.onNext }} />
+          <PracticeActions
+            previous={navigation.onPrevious ? { label: "← Forrige", onClick: navigation.onPrevious, disabled: navigation.previousDisabled } : undefined}
+            next={{ label: navigation.nextLabel, onClick: navigation.onNext }}
+          />
         )}
       </div>
     </>
@@ -408,17 +430,22 @@ export const FlashcardPractice = ({
   onExit,
 }: FlashcardPracticeProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
+  // The furthest card reached. Cards up to it stay mounted but hidden, so going back keeps their answers and side.
+  const [reachedIndex, setReachedIndex] = useState(0);
   const { rate, isSaving, errorMessage } = useFlashcardRating(progress, onProgressChange);
 
   const currentFlashcard = flashcards[currentIndex];
-  const isFirstCard = currentIndex === 0;
-  const isLastCard = currentIndex === flashcards.length - 1;
 
   if (!currentFlashcard) {
     return null;
   }
 
-  const goToNext = () => setCurrentIndex((index) => Math.min(index + 1, flashcards.length - 1));
+  // Moving does not rate anything. Ratings are only saved by the rating buttons.
+  const goToNext = () => {
+    const next = Math.min(currentIndex + 1, flashcards.length - 1);
+    setCurrentIndex(next);
+    setReachedIndex((reached) => Math.max(reached, next));
+  };
   const goToPrevious = () => setCurrentIndex((index) => Math.max(index - 1, 0));
 
   return (
@@ -428,23 +455,26 @@ export const FlashcardPractice = ({
         onExit={onExit}
         counter={`${currentIndex + 1} av ${flashcards.length}`}
         fraction={(currentIndex + 1) / flashcards.length}
-        onPrevious={goToPrevious}
-        previousDisabled={isFirstCard}
         errorMessage={errorMessage}
       />
 
-      <PracticeCard
-        key={currentFlashcard.id}
-        flashcard={currentFlashcard}
-        framed
-        navigation={{
-          onNext: isLastCard ? onExit : goToNext,
-          nextLabel: isLastCard ? "Fullfør øving" : "Neste →",
-        }}
-        progress={progress.get(currentFlashcard.id)}
-        isSaving={isSaving}
-        onRate={(level) => rate(currentFlashcard.id, level)}
-      />
+      {flashcards.slice(0, reachedIndex + 1).map((flashcard, index) => (
+        <div key={flashcard.id} className="flashcard-practice-slot" hidden={index !== currentIndex}>
+          <PracticeCard
+            flashcard={flashcard}
+            framed
+            navigation={{
+              onNext: index === flashcards.length - 1 ? onExit : goToNext,
+              nextLabel: index === flashcards.length - 1 ? "Fullfør øving" : "Neste →",
+              onPrevious: goToPrevious,
+              previousDisabled: index === 0,
+            }}
+            progress={progress.get(flashcard.id)}
+            isSaving={isSaving}
+            onRate={(level) => rate(flashcard.id, level)}
+          />
+        </div>
+      ))}
     </PracticeScreen>
   );
 };
