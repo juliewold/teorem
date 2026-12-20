@@ -37,7 +37,6 @@ export const EXAM_CARDS_PART_12 = [
     text: [
       "Din venn Gløgsund vil vite om en graf har et minimalt spenntre med vekt mindre eller lik k, og mener hun har klart å redusere problemet i polynomisk tid til handelsreiseproblemet (TSP). Din andre venn Klokland klarer ikke helt å følge beviset hennes, men mener det umulig kan stemme. Tror du det er mulig? Forklar kort."
     ],
-    note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget: det er mulig, og poenget er retningen i reduksjonen.",
     ownOptions: true,
     options: [
       { t: "Ja, det er mulig. Spenntreproblemet er i NP, og TSP er NP-komplett, så alt i NP kan reduseres til TSP. Det sier ingenting om at spenntreproblemet er vanskelig." },
@@ -53,7 +52,6 @@ export const EXAM_CARDS_PART_12 = [
       "Du skal lage en spilleliste som er nøyaktig t sekunder lang. Du har n sanger å velge mellom. Du kan anta at alle sangene varer et helt antall sekunder.",
       "Hvordan kan du vise at dette er et vanskelig problem? (Oppgave a.)"
     ],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Fasit er fra løsningsforslaget: reduksjon fra SUBSET-SUM, der heltallene blir sekunder.",
     ownOptions: true,
     options: [
       { t: "Reduser fra SUBSET-SUM: sangenes lengder er tallene, og t er målsummen. Det finnes en spilleliste hvis og bare hvis det finnes en delmengde med sum t." },
@@ -101,7 +99,6 @@ export const EXAM_CARDS_PART_12 = [
       "Hint: Anta at noden w bare har u og v som naboer, og at u og v er naboer med hverandre, som i figur 6. Hvis w er med i løsningen, kan vi bytte den ut med u eller v."
     ],
     figure: <N14DomFig />,
-    note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget: én ny node w per kant (u, v), koblet til u og v.",
     ownOptions: true,
     options: [
       { t: "DOMINATING-SET er i NP fordi den dominerende mengden er et sertifikat. Reduser fra VERTEX-COVER: for hver kant (u, v) legg til en ny node w med kanter til u og v. Vis begge veier." },
@@ -116,7 +113,6 @@ export const EXAM_CARDS_PART_12 = [
     text: [
       "I beviset for at CIRCUIT-SAT er NP-komplett konstrueres en logisk krets som simulerer en datamaskin som utfører en verifikasjonsalgoritme. Hva er input for denne kretsen? Her trenger du ikke beskrive konstante «inputs», bare dem man står fritt til å sette til 0 eller 1 for å løse oppfyllbarhetsproblemet. Du kan svare svært kort."
     ],
-    note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget: sertifikatet.",
     ownOptions: true,
     options: [
       { t: "Sertifikatet y, altså den delen av inputen som vi står fritt til å velge. Instansen x er innbakt i kretsen som konstanter." },
@@ -132,7 +128,6 @@ export const EXAM_CARDS_PART_12 = [
       "Gløgsund spiller et spill der hun skal utforske et sett med landsbyer. Hun mener det er omtrent som handelsreiseproblemet (TSP), men det er to forskjeller: 1. nodene er punkter i planet, og kostnaden er avstanden i rett linje. 2. Hun kan besøke en node flere ganger.",
       "Hjelp Gløgsund, ved å enten finne en effektiv algoritme for problemet, eller ved å bruke en reduksjon til å vise at det er NP-hardt. Forklar svaret ditt. (Oppgave 8, der spillet også har teleportasjon, er ikke tatt med her.)"
     ],
-    note: "Svaralternativene er laget for kortet. Fasit er fra løsningsforslaget: euklidsk TSP er NP-hardt, og det å besøke noder flere ganger endrer ikke svaret.",
     ownOptions: true,
     options: [
       { t: "Det er NP-hardt. Å besøke noder flere ganger lønner seg aldri, fordi trekantulikheten gjør at direkte veier ikke er lengre enn omveier. Reduksjonen fra TSP er dermed triviell." },

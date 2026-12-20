@@ -182,7 +182,6 @@ export const OVING_KORT_FOR_F13 = [
       "STAVKAPPING MED ETTERSPØRSEL. Input: en stavlengde n, og tre sekvenser med positive heltall: lengder ℓ1…ℓk, priser p1…pk og etterspørsler e1…ek. Alle lengdene er unike. Output: en sekvens s1…sm med positive heltall der Σ sj = n, som maksimerer Σi pi · min{ei, ni}, der ni er antall tall i sekvensen som er lik ℓi.",
       "Vis at problemet er NP-hardt."
     ],
-    note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er laget for kortet. Det riktige svaret er løsningsforslagets reduksjon fra det binære ryggsekkproblemet med unike verdier og vekter. Fasit er fra løsningsforslaget.",
     ownOptions: true,
     options: [
       { t: "Reduser fra ryggsekk med unike verdier og vekter. Sett n = W, lengdene = vektene, prisene = verdiene og etterspørslene = 1. Hver løsning kan oversettes tilbake i polynomisk tid, og verdien bevares." },

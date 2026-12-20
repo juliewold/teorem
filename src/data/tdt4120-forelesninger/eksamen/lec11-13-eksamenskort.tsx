@@ -16,7 +16,6 @@ const EXAM_CARDS_PART_7_KILDE = [
       "Det holder at du finner lengdene til de m korteste stiene. Du trenger altså ikke finne de faktiske stiene.",
       "Merk: Vi tar de m første når stiene sorteres etter lengde. Stiene kan inneholde sykler."
     ],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Fasiten bruker den samme ideen: en liste med m verdier per par.",
     ownOptions: true,
     options: [
       { t: "Ta vare på en liste d_ij av de m minste lengdene for hvert par. For hver k blir d_ij de m minste verdiene av d_ij og alle summene x + y der x ∈ d_ik og y ∈ d_kj." },

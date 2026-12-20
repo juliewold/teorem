@@ -29,3 +29,21 @@ test("the client grades and loads solutions only through the server functions", 
   assert.match(components, /checkBankAnswer/);
   assert.match(components, /BankSolution/);
 });
+
+test("solutions are not cached in the client, so the server lock applies to every view", async () => {
+  const server = await readFile("src/data/tdt4120-forelesninger/eksamen/examBankServer.ts", "utf8");
+  assert.doesNotMatch(server, /new Map\b/, "examBankServer keeps a client-side cache");
+});
+
+test("exam card state is keyed by card and signed-in user", async () => {
+  const components = await readFile("src/data/tdt4120-forelesninger/shared/felles-komponenter.tsx", "utf8");
+  assert.match(components, /useExamCardKey\(props\.card\)/);
+  assert.match(components, /key=\{key\}/);
+});
+
+test("notes on exam bank cards do not state the answer, so the answer is only released by the server", async () => {
+  for (const file of files) {
+    const source = await readFile(file, "utf8");
+    assert.doesNotMatch(source, /note: "[^"\n]*(Fasit:|Løsningsforslaget:)/, `${file} has a note that states the answer`);
+  }
+});

@@ -232,7 +232,6 @@ export const EXAM_CARDS_PART_1 = [
     id: "e18d-11", lecture: "2a", support: true, theme: 2, year: 2018, term: "10. desember 2018", oppg: 11,
     title: "Finn head og tail i en full kø", source: SRC_18D,
     text: ["Din venn Gløgsund har satt inn n ulike tall i stigende rekkefølge i en FIFO-kø Q, implementert som en tabell. Køen er full, så tabellen inneholder kun elementene hun har satt inn. Elementene utgjør enten ett stigende segment, ⟨x1, …, xn⟩, eller to stigende segmenter, ⟨xk, …, xn, x1, …, xk−1⟩, der xi < xi+1 for i = 1 … n−1.", "Gløgsund har glemt hvor køen starter og slutter, altså Q.head og Q.tail. Beskriv en algoritme som finner dem så effektivt som mulig. Hva blir kjøretiden?"],
-    note: "Eksempeltabellen er laget for kortet. Figurene i eksamensoppgaven er ikke gjengitt. Fasit er fra løsningsforslaget: binærsøk etter splittpunktet, Θ(lg n).",
     ownOptions: true,
     options: [
       { t: "Lineært søk gjennom tabellen til vi finner det minste elementet. Θ(n)." },

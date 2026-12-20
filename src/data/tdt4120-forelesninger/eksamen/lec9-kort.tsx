@@ -91,7 +91,6 @@ export const EXAM_CARDS_PART_LEC9 = [
     id: "e21d-3", lecture: 9, theme: 2, year: 2021, term: "14. desember 2021", oppg: 3,
     title: "Strategien i MST-algoritmene", source: SRC_21D,
     text: ["Når vi finner minimale spenntrær, bruker vi den samme strategien i begge pensumalgoritmene. Forklar denne strategien kort med egne ord. Merk: Her er vi ute etter noe mer spesifikt enn grådighet."],
-    note: "Kjernen i fasiten er at kanten velges over et snitt som respekterer løsningen så langt.",
     ownOptions: true,
     options: [
       { t: "Vi velger hele tiden en av de korteste kantene over et snitt som respekterer løsningen så langt." },
@@ -174,7 +173,6 @@ export const EXAM_CARDS_PART_LEC9 = [
     id: "e24d-1", lecture: 9, theme: 4, year: 2024, term: "9. desember 2024", oppg: 1,
     title: "Kjøretiden til MST-Kruskal", source: SRC_24D,
     text: ["Hva er kjøretiden til MST-Kruskal? Oppgi svaret med O-notasjon."],
-    note: "Løsningsforslaget gir full uttelling for O(E lg V). O(E lg E) gir 4 av 5 poeng i fasiten, selv om det er asymptotisk likt. Svaralternativene er laget for kortet.",
     ownOptions: true,
     options: [
       { t: "O(E lg V)" },
@@ -187,7 +185,6 @@ export const EXAM_CARDS_PART_LEC9 = [
     id: "e22a-4", lecture: 9, theme: 5, year: 2022, term: "9. august 2022", oppg: 4,
     title: "Build-Min-Heap eller Min-Heap-Insert i Prim", source: SRC_22A,
     text: ["Lurvik og Smartnes vil implementere Prims algoritme med en binærhaug (binary heap) som prioritetskø Q. Lurvik bygger Q ved å legge inn én og én node, med Min-Heap-Insert, mens Smartnes mener det gir bedre asymptotisk kjøretid totalt sett å bruke Build-Min-Heap. Hva mener du? Forklar kort."],
-    note: "Svaralternativene er laget for kortet. Fasit: Build-Min-Heap er raskere isolert sett, men det dominerer ikke totalt.",
     ownOptions: true,
     options: [
       { t: "Smartnes har rett isolert sett, men den totale kjøretiden blir O(E lg V) med begge måtene å bygge Q, så det er ingen asymptotisk forskjell." },
@@ -245,7 +242,6 @@ export const EXAM_CARDS_PART_LEC9 = [
     id: "o9-6", lecture: 9, theme: 7, practice: true, multi: false, ovNo: "9", oppg: 6, year: 2026, term: "øving 9", support: false,
     title: "Den tyngste kanten i grafen", source: SRC_O9,
     text: ["Hvis en kant (u, v) har strengt høyere kantvekt enn alle de andre kantene i en sammenhengende graf G med |E| ≥ |V|, vil denne kanten være med i et minimalt spenntre?"],
-    note: "Svaralternativene er fra øvingen. Fasiten viser to grafer: i den ene er den tyngste kanten ikke med, og i den andre er den med i alle minimale spenntrær.",
     options: [
       { t: "Ja, alltid" },
       { t: "I noen tilfeller" },
@@ -316,7 +312,6 @@ export const EXAM_CARDS_PART_LEC9 = [
     title: "Splitt-og-hersk-algoritmen for minimale spenntrær", source: SRC_O9,
     text: ["Algoritmen MST-D&C(G, V, w) deler V i to mengder V1 og V2, finner minimale spenntrær T1 og T2 for hver del rekursivt, og legger til den letteste kanten mellom V1 og V2. Vil algoritmen alltid finne et minimalt spenntre når input er en sammenhengende graf?"],
     figure: <OppgTrekant18 />,
-    note: "Figuren er et motexempel fra løsningsforslaget: C–A og C–B har vekt 1, og A–B har vekt 2. Svaralternativene er fra øvingen.",
     options: [
       { t: "Ja" },
       { t: "Nei" }

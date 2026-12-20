@@ -24,7 +24,6 @@ export const EXAM_CARDS_PART_2 = [
     id: "e26a-13", lecture: 3, theme: 6, year: 2026, term: "3. august 2026", oppg: 13,
     title: "Masterteoremet: T(n) = 3T(n/2) + n", source: SRC_26A,
     text: ["Løs rekurrensen T(n) = 3T(n/2) + n. Oppgi svaret i $\\Theta$-notasjon.", "Hint i oppgaven: log₂ 3 = 1.5496 …"],
-    note: "Rettelse: hintet i eksamensoppgaven er feil, og riktig verdi er log₂ 3 ≈ 1.585. Kortet bruker riktig verdi. Svaralternativene er laget for denne siden, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [{ t: "$\\Theta(n \\lg n)$" }, { t: "$\\Theta(n^{\\log_2 3})$" }, { t: "$\\Theta(n^2)$" }, { t: "$\\Theta(n^3)$" }]
   },

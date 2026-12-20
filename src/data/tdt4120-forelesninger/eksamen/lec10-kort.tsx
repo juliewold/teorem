@@ -48,7 +48,6 @@ export const EXAM_CARDS_PART_LEC10 = [
     id: "e20a-4", lecture: 10, theme: 6, year: 2020, term: "august 2020", oppg: 4,
     title: "BFS på vektede grafer ved å dele kanter", source: SRC_20A,
     text: ["Lurvik vil finne korteste vei i en vektet, rettet graf med positive heltallsvekter. Han erstatter hver kant (u, v) med vekt k med en sti ⟨u, x₁, …, xₖ₋₁, v⟩ med k kanter, og kjører BFS. Hvilke fordeler og ulemper har metoden? Diskuter slektskap med algoritmer i pensum."],
-    note: "Kortet tar med hovedpoenget fra løsningsforslaget: ulempen er kjøretiden. Svaralternativene er laget for kortet. Diskusjonen om maksimal flyt med heltallskapasiteter er ikke med her.",
     ownOptions: true,
     options: [
       { t: "Metoden er enkel, men kjøretiden kan bli eksponentiell i vektenes bitlengde, fordi hver kant erstattes av like mange kanter som tallverdien." },
@@ -76,7 +75,6 @@ export const EXAM_CARDS_PART_LEC10 = [
     id: "e17d-1e", lecture: 10, theme: 4, year: 2017, term: "4. desember 2017", oppg: 1,
     title: "Hva grafen har når Bellman-Ford feiler", source: SRC_17D,
     text: ["Hva har grafen hvis Bellman-Ford feiler (dvs. returnerer false)?"],
-    note: "Løsningsforslaget sier bare «negative sykler». Kortet presiserer at sykelen må kunne nås fra startnoden.",
     options: [
       { t: "Negative sykler som kan nås fra startnoden." },
       { t: "En sykel med positiv vekt." },
@@ -88,7 +86,6 @@ export const EXAM_CARDS_PART_LEC10 = [
     id: "e17d-1f", lecture: 10, theme: 6, year: 2017, term: "4. desember 2017", oppg: 1,
     title: "Hva v.π representerer", source: SRC_17D,
     text: ["Hva representerer attributten v.π i (for eksempel) Prim og Dijkstra?"],
-    note: "Løsningsforslaget: forgjengeren (predecessor) eller forelderen (parent) til v.",
     options: [
       { t: "Forgjengeren eller forelderen til v i treet." },
       { t: "Den totale vekten av treet." },
@@ -100,7 +97,6 @@ export const EXAM_CARDS_PART_LEC10 = [
     id: "e19n-1", lecture: 10, theme: 5, year: 2019, term: "november 2019", oppg: 1,
     title: "Utsagn om negative kanter i Dijkstra", source: SRC_19N,
     text: ["Vurder følgende utsagn om Dijkstra: Kantvektene kan være negative, i motsetning til i Bellman-Ford. Stemmer dette? Svar ja eller nei og forklar kort."],
-    note: "Løsningsforslaget: «Nei. Det er Bellman-Ford som tillater negative kantvekter.»",
     options: [
       { t: "Nei. Det er Bellman-Ford som tillater negative kantvekter." },
       { t: "Ja. Dijkstra tåler negative kanter, men ikke negative sykler." },
@@ -112,7 +108,6 @@ export const EXAM_CARDS_PART_LEC10 = [
     id: "e19n-6", lecture: 10, theme: 6, year: 2019, term: "november 2019", oppg: 6,
     title: "Algoritmer for korteste vei fra én til alle", source: SRC_19N,
     text: ["Hvilke algoritmer i pensum finner korteste veier fra én til alle (single-source shortest paths) i vektede, rettede grafer? Ikke inkluder algoritmer som finner korteste veier fra alle til alle."],
-    note: "Fasit: Bellman-Ford, Dijkstra og DAG-Shortest-Paths. Løsningsforslaget trekker ikke for at BFS nevnes, men BFS er ikke et korrekt svar: den finner korteste vei med færrest kanter, og løser ikke vektede grafer. Derfor er BFS ikke med i fasiten.",
     multi: true,
     options: [
       { t: "Bellman-Ford" },
@@ -139,7 +134,6 @@ export const EXAM_CARDS_PART_LEC10 = [
     id: "e23a-4", lecture: 10, theme: 5, year: 2023, term: "10. august 2023", oppg: 4,
     title: "Hvilken node Dijkstra velger", source: SRC_23A,
     text: ["Dijkstra velger en node i hver iterasjon. Hvilken?"],
-    note: "Løsningsforslaget: lavest v.d. Ved likhet er valget en implementasjonsdetalj.",
     options: [
       { t: "Den med lavest avstandsestimat v.d blant de gjenværende nodene i Q." },
       { t: "Den noden som har flest naboer." },
@@ -151,7 +145,6 @@ export const EXAM_CARDS_PART_LEC10 = [
     id: "e21a-2", lecture: 10, theme: 6, year: 2021, term: "august 2021", oppg: 2,
     title: "Krav til Dijkstra, Bellman-Ford og DAG-Shortest-Paths", source: SRC_21A,
     text: ["Dijkstra, Bellman-Ford og Dag-Shortest-Paths brukes alle for å finne korteste veier fra én til alle, i rettede vektede grafer. Forklar kort hvilke krav hver av algoritmene stiller for at den skal kunne finne rett svar."],
-    note: "Svaralternativene er laget for kortet. Løsningsforslaget gir Bellman-Ford og DAG-Shortest-Paths samme krav som her.",
     multi: true,
     options: [
       { t: "Dijkstra krever at kantvektene er ikke-negative." },

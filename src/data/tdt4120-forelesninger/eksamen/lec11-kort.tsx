@@ -155,7 +155,6 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
     id: "e18d-5", lecture: 11, theme: 4, year: 2018, term: "10. desember 2018", oppg: 5,
     title: "Hva π_ij betyr", source: SRC_18D,
     text: ["Anta at Π er en forgjengermatrise for alle-til-alle-varianten av korteste vei-problemet. Hva representerer π_ij, om du antar π_ij ≠ nil?"],
-    note: "Svaralternativene er laget for kortet. Fasiten er kort: forgjengeren til j langs en korteste vei fra i til j.",
     ownOptions: true,
     options: [
       { t: "Forgjengeren til j langs en av de korteste veiene fra i til j." },
@@ -168,7 +167,6 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
     id: "e18a-12", lecture: 11, theme: 5, year: 2018, term: "15. august 2018", oppg: 12,
     title: "Oppdatere transitiv lukning etter en ny kant", source: SRC_18A,
     text: ["Anta at du har funnet den transitive lukningen G* = (V, E*) av grafen G = (V, E), i form av en boolsk matrise. Vis hvordan G* kan oppdateres effektivt dersom en kant {u, v} legges til i G. Hva blir kjøretiden?"],
-    note: "Svaralternativene er laget for kortet. Fasiten bruker samme idé: nye par kommer fra stier som går gjennom den nye kanten.",
     ownOptions: true,
     options: [
       { t: "For alle s som kan nå u, og alle t som kan nås fra v, sett s → t i matrisen. Kjøretid O(V²)." },

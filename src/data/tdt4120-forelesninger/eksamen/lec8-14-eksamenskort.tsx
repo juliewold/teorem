@@ -120,7 +120,6 @@ export const EXAM_CARDS_PART_8 = [
     id: "e18a-6", lecture: 8, theme: 2, year: 2018, term: "august 2018", oppg: 6,
     title: "BFS med en vilkårlig kø", source: { oppg: "2018.aug.tdt4120.oppg.no.pdf", losn: "2018.aug.tdt4120.losn.no.pdf" },
     text: ["Du prøver å implementere BFS for urettede grafer, men på grunn av en kodefeil er rekkefølgen på nodene i køen din ikke lenger FIFO, men helt vilkårlig. Kan du nå være sikker på å besøke alle nodene? Forklar."],
-    note: "Alternativene er skrevet for denne repetisjonen. Svaret «ja, dersom grafen er sammenhengende» er fra løsningsforslaget.",
     ownOptions: true,
     options: [
       { t: "Ja, dersom grafen er sammenhengende." },
@@ -146,7 +145,6 @@ export const EXAM_CARDS_PART_8 = [
     id: "e19n-4", lecture: 8, theme: 6, year: 2019, term: "november 2019", oppg: 4,
     title: "Hvilken rekkefølge gir Topological-Sort?", source: { oppg: "2019.nov.tdt4120.oppg.no.pdf", losn: "2019.nov.tdt4120.losn.no.pdf" },
     text: ["Vurder følgende utsagn om Topological-Sort: «Nodene sorteres etter synkende starttid (discover-time).» Stemmer dette? Svar ja eller nei og forklar kort."],
-    note: "Alternativene er skrevet for denne repetisjonen. Løsningsforslaget sier at økende sluttid også gir full uttelling, fordi kantene da peker den andre veien.",
     ownOptions: true,
     options: [
       { t: "Nei. Nodene sorteres etter synkende sluttid (finish-time)." },
