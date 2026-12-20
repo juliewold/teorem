@@ -1,7 +1,8 @@
 /* Eksamenssimulering og resultatvisning. Bruker Teorems temavariabler, så lys og mørk modus følger appen. */
 
 .attempt-sim,
-.attempt-results {
+.attempt-results,
+.simulation-list {
   --attempt-surface: var(--app-surface, #ffffff);
   --attempt-border: var(--app-border, #ece6f3);
   --attempt-muted: var(--app-muted, #756b83);
