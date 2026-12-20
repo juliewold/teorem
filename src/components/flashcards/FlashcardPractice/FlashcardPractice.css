@@ -516,6 +516,11 @@ main.flashcard-practice-page {
   }
 }
 
+/* Formulas are as tall as the text around them. KaTeX sets them 21% larger by default. */
+.flashcard-practice-screen .math-text-inline .katex {
+  font-size: 1em;
+}
+
 /* Options: two equal columns. One column on narrow screens (see the media query below). */
 .flashcard-practice-screen .flashcard-choices {
   display: grid;
@@ -524,9 +529,9 @@ main.flashcard-practice-page {
   margin-top: 0.75rem;
 }
 
+/* Block, not flex: a flex box splits text and formulas into separate items and drops the spaces between them. */
 .flashcard-practice-screen .flashcard-choice {
-  display: flex;
-  align-items: center;
+  display: block;
   min-width: 0;
   min-height: 48px;
   padding: 0.6rem 0.8rem;

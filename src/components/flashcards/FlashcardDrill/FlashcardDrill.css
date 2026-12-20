@@ -143,3 +143,14 @@
   gap: 0.6rem;
   margin-top: 1rem;
 }
+
+/*
+ * The solution after a typed or chosen answer. Block layout, so the words and formulas keep their spaces.
+ */
+.flashcard-practice-screen .drill-answer {
+  display: block;
+}
+
+.flashcard-practice-screen .drill-answer .rich-p {
+  display: inline;
+}
