@@ -2,7 +2,7 @@ import "./FlashcardPractice.css";
 
 import { lazy, Suspense, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, type SyntheticEvent } from "react";
 
-import { useFlashcardRating } from "../../../hooks/useFlashcardRating";
+import { useFlashcardRating, type FlashcardRatingStore } from "../../../hooks/useFlashcardRating";
 import { usePrivateStorageUrl } from "../../../hooks/usePrivateStorageUrl";
 import type { FlashcardLevel, FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
@@ -11,6 +11,8 @@ import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlace
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
 import { LearningAidControls, type FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
 import { FlashcardPlot } from "../FlashcardPlot/FlashcardPlot";
+import { FlashcardSummary } from "../FlashcardSummary/FlashcardSummary";
+import { tallyAnswers, tallyRatings } from "../FlashcardSummary/sessionTally";
 import { renderCardText, renderChoice, shuffle } from "./cardRendering";
 
 const levelOrder: FlashcardLevel[] = ["red", "yellow", "green"];
@@ -90,7 +92,8 @@ export const PracticeScreen = ({ children }: { children: ReactNode }) => {
 
 type PracticeTopBarProps = {
   title: string;
-  onExit: () => void;
+  /** Left out once the session is finished, so there is nothing to exit from. */
+  onExit?: () => void;
   /** The session position, for example "3 av 20". */
   counter: ReactNode;
   /** 0 to 1, the share of the session that has been reached. */
@@ -102,9 +105,14 @@ type PracticeTopBarProps = {
 export const PracticeTopBar = ({ title, onExit, counter, fraction, errorMessage }: PracticeTopBarProps) => (
   <div className="flashcard-practice-top">
     <div className="flashcard-practice-bar-row">
-      <button type="button" className="flashcard-end-practice" onClick={onExit}>
-        ← Avslutt øving
-      </button>
+      {onExit ? (
+        <button type="button" className="flashcard-end-practice" onClick={onExit}>
+          ← Avslutt øving
+        </button>
+      ) : (
+        // Keeps the title in place when there is no exit button.
+        <span aria-hidden="true" />
+      )}
 
       <h1 className="flashcard-practice-title">{title}</h1>
 
@@ -191,6 +199,8 @@ export type PracticeCardProps = {
   progress: FlashcardProgress | undefined;
   isSaving: boolean;
   onRate: (level: FlashcardLevel) => void;
+  /** Called once, when a multiple-choice card is answered. The summary counts these answers. */
+  onAnswer?: (correct: boolean) => void;
   learningAids?: FlashcardLearningAids;
   /** Only the practice screen passes this. The topic page shows the card and the ratings only. */
   navigation?: PracticeNavigation;
@@ -205,7 +215,7 @@ export type PracticeCardProps = {
  * One card. Its state (side, chosen option) resets because the parent gives each card its own key.
  * Renders the card, and below it the rating row and (in the practice screen) the action row.
  */
-export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learningAids, navigation, framed = false }: PracticeCardProps) => {
+export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, onAnswer, learningAids, navigation, framed = false }: PracticeCardProps) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [options] = useState(() =>
@@ -229,6 +239,7 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
 
     if (selectedIndex === null) {
       setSelectedIndex(index);
+      onAnswer?.(index === correctIndex);
     }
   };
 
@@ -422,6 +433,8 @@ type FlashcardPracticeProps = {
   progress: Map<string, FlashcardProgress>;
   onProgressChange: (flashcardId: string, next: FlashcardProgress | null) => void;
   onExit: () => void;
+  /** Where ratings are saved. Only tests pass their own store. */
+  ratingStore?: FlashcardRatingStore;
 };
 
 export const FlashcardPractice = ({
@@ -430,33 +443,50 @@ export const FlashcardPractice = ({
   progress,
   onProgressChange,
   onExit,
+  ratingStore,
 }: FlashcardPracticeProps) => {
+  // One past the last card when the session is finished. Then the summary is shown.
   const [currentIndex, setCurrentIndex] = useState(0);
   // The furthest card reached. Cards up to it stay mounted but hidden, so going back keeps their answers and side.
   const [reachedIndex, setReachedIndex] = useState(0);
-  const { rate, isSaving, errorMessage } = useFlashcardRating(progress, onProgressChange);
+  // This session's checked answers and ratings. Only these are counted in the summary.
+  const [answered, setAnswered] = useState<Map<string, boolean>>(() => new Map());
+  const [rated, setRated] = useState<Set<string>>(() => new Set());
+  const { rate, isSaving, errorMessage } = useFlashcardRating(progress, onProgressChange, ratingStore);
 
-  const currentFlashcard = flashcards[currentIndex];
-
-  if (!currentFlashcard) {
-    return null;
-  }
+  const finished = currentIndex >= flashcards.length;
 
   // Moving does not rate anything. Ratings are only saved by the rating buttons.
   const goToNext = () => {
-    const next = Math.min(currentIndex + 1, flashcards.length - 1);
+    const next = Math.min(currentIndex + 1, flashcards.length);
     setCurrentIndex(next);
-    setReachedIndex((reached) => Math.max(reached, next));
+    setReachedIndex((reached) => Math.max(reached, Math.min(next, flashcards.length - 1)));
   };
   const goToPrevious = () => setCurrentIndex((index) => Math.max(index - 1, 0));
+
+  const rateCard = (cardId: string, level: FlashcardLevel) => {
+    setRated((current) => new Set(current).add(cardId));
+    void rate(cardId, level);
+  };
+  const recordAnswer = (cardId: string, correct: boolean) => {
+    setAnswered((current) => new Map(current).set(cardId, correct));
+  };
+
+  // Multiple-choice cards are answered. The others are turned and rated, so only their ratings are counted.
+  const answerIds = flashcards.filter((card) => card.multipleChoice).map((card) => card.id);
+  const ratingIds = flashcards.filter((card) => !card.multipleChoice).map((card) => card.id);
+  const answers = answerIds.length > 0 ? tallyAnswers(answerIds, answered) : undefined;
+  const ratings = ratingIds.length > 0 ? tallyRatings(ratingIds, rated, (cardId) => progress.get(cardId)?.level) : undefined;
+
+  const position = Math.min(currentIndex + 1, flashcards.length);
 
   return (
     <PracticeScreen>
       <PracticeTopBar
         title={title}
-        onExit={onExit}
-        counter={`${currentIndex + 1} av ${flashcards.length}`}
-        fraction={(currentIndex + 1) / flashcards.length}
+        onExit={finished ? undefined : onExit}
+        counter={`${position} av ${flashcards.length}`}
+        fraction={flashcards.length ? position / flashcards.length : 1}
         errorMessage={errorMessage}
       />
 
@@ -466,17 +496,24 @@ export const FlashcardPractice = ({
             flashcard={flashcard}
             framed
             navigation={{
-              onNext: index === flashcards.length - 1 ? onExit : goToNext,
-              nextLabel: index === flashcards.length - 1 ? "Fullfør øving" : "Neste →",
+              onNext: goToNext,
+              nextLabel: index === flashcards.length - 1 ? "Se resultat" : "Neste →",
               onPrevious: goToPrevious,
               previousDisabled: index === 0,
             }}
             progress={progress.get(flashcard.id)}
             isSaving={isSaving}
-            onRate={(level) => rate(flashcard.id, level)}
+            onRate={(level) => rateCard(flashcard.id, level)}
+            onAnswer={(correct) => recordAnswer(flashcard.id, correct)}
           />
         </div>
       ))}
+
+      {finished && (
+        <div className="flashcard-practice-stage">
+          <FlashcardSummary total={flashcards.length} answers={answers} ratings={ratings} onExit={onExit} />
+        </div>
+      )}
     </PracticeScreen>
   );
 };

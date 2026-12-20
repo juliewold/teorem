@@ -29,10 +29,24 @@ import {
   type PracticeAction,
 } from "../FlashcardPractice/FlashcardPractice";
 import { renderChoice } from "../FlashcardPractice/cardRendering";
+import { FlashcardSummary } from "../FlashcardSummary/FlashcardSummary";
+import { tallyAnswers, tallyRatings } from "../FlashcardSummary/sessionTally";
+
+type AnswerKind = "typed" | "choice" | "flip";
+
+/**
+ * How a step is answered. Grouped running times are typed in "Skriv selv". Theory keeps answer choices when typing
+ * is chosen. A card without choices is turned, like an ordinary flip card.
+ */
+const answerKindOf = (step: DrillStep<DatabaseFlashcard>, mode: DrillMode): AnswerKind => {
+  if (mode === "flip") return "flip";
+  if (mode === "typed" && step.unit.kind === "runtime") return "typed";
+  return choicesFor(step.item.card).length > 0 ? "choice" : "flip";
+};
 
 type StepProps = {
   step: DrillStep<DatabaseFlashcard>;
-  mode: DrillMode;
+  kind: AnswerKind;
   progress: Map<string, FlashcardProgress>;
   isSaving: boolean;
   isFirst: boolean;
@@ -51,13 +65,10 @@ type StepProps = {
  * The card has the same layout for every answer mode. The rating row and the action row sit below it,
  * so they stay in the same place while the learner answers, rates and moves on.
  */
-const DrillStepCard = ({ step, mode, progress, isSaving, isFirst, isLast, onGraded, onRate, onPrevious, onNext }: StepProps) => {
+const DrillStepCard = ({ step, kind, progress, isSaving, isFirst, isLast, onGraded, onRate, onPrevious, onNext }: StepProps) => {
   const { unit, item: { label, card }, position, size } = step;
   const grouped = unit.kind === "runtime";
-  const [choices] = useState(() => (mode === "flip" ? [] : choicesFor(card)));
-  // Grouped running times are typed in "Skriv selv". Theory keeps answer choices when typing is chosen.
-  // A card without choices is turned, like an ordinary flip card.
-  const kind: "typed" | "choice" | "flip" = mode === "typed" && grouped ? "typed" : choices.length > 0 ? "choice" : "flip";
+  const [choices] = useState(() => (kind === "choice" ? choicesFor(card) : []));
 
   const [typed, setTyped] = useState("");
   const [grade, setGrade] = useState<GradeResult | null>(null);
@@ -284,6 +295,7 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
 
   // Grouped running times are shown one at a time. The count in the top bar is still the number of units.
   const steps = useMemo(() => drillStepsOf(queue), [queue]);
+  const kinds = useMemo(() => new Map(steps.map((item) => [item.key, answerKindOf(item, mode)])), [steps, mode]);
   const step = steps[index];
   const unitPosition = step ? step.unitIndex + 1 : queue.length;
   // Flipped cards are not checked, so there is no score to show for them.
@@ -291,6 +303,15 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
   const correct = [...graded.values()].filter(Boolean).length;
   const wrong = graded.size - correct;
   const toRepeat = unitsToRepeat(queue, graded, rated, (cardId) => progress.get(cardId)?.level);
+
+  // The summary counts this session's tasks only. Checked cards are answers, the rest are flipped and rated.
+  const answerIds = steps.filter((item) => kinds.get(item.key) !== "flip").map((item) => item.item.card.id);
+  const ratingIds = steps.filter((item) => kinds.get(item.key) === "flip").map((item) => item.item.card.id);
+  const answerTally = answerIds.length > 0 ? tallyAnswers(answerIds, graded) : undefined;
+  const ratingTally = ratingIds.length > 0 ? tallyRatings(ratingIds, rated, (cardId) => progress.get(cardId)?.level) : undefined;
+  const repeatLabel = answerTally && ratingTally
+    ? "Øv på de som trenger repetisjon"
+    : answerTally ? "Øv på feilene" : "Øv på de usikre";
 
   const recordGrade = (cardId: string, isCorrect: boolean) => {
     setGraded((current) => new Map(current).set(cardId, isCorrect));
@@ -335,7 +356,7 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
     <PracticeScreen>
       <PracticeTopBar
         title={title}
-        onExit={onExit}
+        onExit={step ? onExit : undefined}
         counter={counter}
         fraction={queue.length ? unitPosition / queue.length : 1}
         errorMessage={errorMessage}
@@ -345,7 +366,7 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
         <div key={`${round}-${item.key}`} className="flashcard-practice-slot" hidden={position !== index}>
           <DrillStepCard
             step={item}
-            mode={mode}
+            kind={kinds.get(item.key) ?? "flip"}
             progress={progress}
             isSaving={isSaving}
             isFirst={position === 0}
@@ -360,19 +381,13 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
 
       {!step && (
         <div className="flashcard-practice-stage">
-          <section className="flashcard-practice-card drill-card drill-summary">
-            <p className="flashcard-label">Oppsummering</p>
-            <h2>Ferdig!</h2>
-            {hasScore && <p className="drill-summary-score">{correct} riktige og {wrong} feil.</p>}
-            <div className="drill-summary-actions">
-              {toRepeat.length > 0 && (
-                <button type="button" className="flashcard-primary-button" onClick={repeatWrong}>
-                  {hasScore ? "Øv på feilene" : "Øv på de usikre"} ({toRepeat.length})
-                </button>
-              )}
-              <button type="button" className="flashcard-secondary-button" onClick={onExit}>Til oversikten</button>
-            </div>
-          </section>
+          <FlashcardSummary
+            total={steps.length}
+            answers={answerTally}
+            ratings={ratingTally}
+            repeat={toRepeat.length > 0 ? { label: repeatLabel, count: drillStepsOf(toRepeat).length, onClick: repeatWrong } : undefined}
+            onExit={onExit}
+          />
         </div>
       )}
     </PracticeScreen>

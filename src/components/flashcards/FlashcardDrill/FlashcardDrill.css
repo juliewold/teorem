@@ -204,13 +204,3 @@
   align-items: baseline;
 }
 
-.drill-summary-score {
-  margin: 0.25rem 0 0;
-}
-
-.drill-summary-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1rem;
-}
