@@ -2,8 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import { buildDrillUnits, type DrillCategory, type DrillMode } from "../../../services/study/flashcardDrill";
+import type { FlashcardProgress } from "../../../services/study/flashcardProgressService";
+import {
+  filterFlashcardsByStatus,
+  flashcardStatusFilterLabels,
+  flashcardStatusFilterOrder,
+  type FlashcardStatusFilter,
+} from "../../../services/study/flashcardProgressStats";
 import type { PracticeLength, PracticeOrder } from "../../../services/study/flashcardPracticeOrder";
 import { loadPracticeSettings, savePracticeSettings, type PracticeSettings } from "../../../services/study/practiceSettings";
+import type { TopicGroup } from "../../../services/study/flashcardTopicGroups";
 import "../../notes/FolderCard/FolderCard.css";
 import "./FlashcardSessionDialog.css";
 
@@ -24,22 +32,68 @@ const modes = [
   ["choice", "Fire svaralternativer"],
   ["typed", "Skriv selv"],
 ] as const;
+const scopes = [
+  ["all", "Hele faget"],
+  ["topics", "Velg tema"],
+] as const;
+
+type Scope = (typeof scopes)[number][0];
+
+/** What the learner picked: the cards to practise, and the title shown during the session. */
+export type PracticeSelection = {
+  title: string;
+  cards: DatabaseFlashcard[];
+};
 
 type ChoicesProps<Value> = {
   legend: string;
   options: readonly (readonly [Value, string])[];
   value: Value;
   onChange: (value: Value) => void;
+  /** Shown after the label, for example how many cards a choice gives. */
+  countOf?: (value: Value) => number;
 };
 
-const Choices = <Value extends string | number>({ legend, options, value, onChange }: ChoicesProps<Value>) => (
+const Choices = <Value extends string | number>({ legend, options, value, onChange, countOf }: ChoicesProps<Value>) => (
   <fieldset>
     <legend>{legend}</legend>
     <div className="flashcard-session-chips">
       {options.map(([option, label]) => (
         <label key={option} className="flashcard-session-chip">
           <input type="radio" name={legend} checked={value === option} onChange={() => onChange(option)} />
-          <span>{label}</span>
+          <span>
+            {label}
+            {countOf && <span className="flashcard-session-count">{countOf(option)}</span>}
+          </span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+);
+
+type TopicChoicesProps = {
+  groups: TopicGroup[];
+  selected: ReadonlySet<string>;
+  onToggle: (key: string) => void;
+};
+
+/** Temaer the learner can add to the practice. A tema without cards cannot be chosen. */
+const TopicChoices = ({ groups, selected, onToggle }: TopicChoicesProps) => (
+  <fieldset className="flashcard-session-topics">
+    <legend>Temaer</legend>
+    <div className="flashcard-session-chips">
+      {groups.map(({ key, title, cards }) => (
+        <label key={key} className="flashcard-session-chip">
+          <input
+            type="checkbox"
+            checked={selected.has(key)}
+            disabled={cards.length === 0}
+            onChange={() => onToggle(key)}
+          />
+          <span>
+            {title}
+            <span className="flashcard-session-count">{cards.length}</span>
+          </span>
         </label>
       ))}
     </div>
@@ -48,12 +102,15 @@ const Choices = <Value extends string | number>({ legend, options, value, onChan
 
 type Props = {
   title: string;
+  /** Every card in the subject. The dialog narrows them by tema and mestring. */
   cards: DatabaseFlashcard[];
+  topicGroups: TopicGroup[];
+  progress: Map<string, FlashcardProgress>;
   onClose: () => void;
   /** Adds category and answer method, with one unit per algorithm, and remembers the choices. */
   drill?: boolean;
   onStart: (
-    cards: DatabaseFlashcard[],
+    selection: PracticeSelection,
     length: PracticeLength,
     order: PracticeOrder,
     category: DrillCategory,
@@ -61,7 +118,7 @@ type Props = {
   ) => void;
 };
 
-export const FlashcardSessionDialog = ({ title, cards, drill, onClose, onStart }: Props) => {
+export const FlashcardSessionDialog = ({ title, cards, topicGroups, progress, drill, onClose, onStart }: Props) => {
   const dialog = useRef<HTMLDialogElement>(null);
   const [settings, setSettings] = useState<PracticeSettings>(() =>
     drill ? loadPracticeSettings() : { category: "mixed", mode: "typed", length: 20, order: "practice" },
@@ -73,15 +130,35 @@ export const FlashcardSessionDialog = ({ title, cards, drill, onClose, onStart }
     if (drill) savePracticeSettings(next);
   };
 
+  // The choices below are not remembered between visits; only the drill settings are.
+  const [scope, setScope] = useState<Scope>("all");
+  const [selectedTopics, setSelectedTopics] = useState<ReadonlySet<string>>(() => new Set());
+  const [status, setStatus] = useState<FlashcardStatusFilter>("all");
+
   useEffect(() => {
     const element = dialog.current;
     element?.showModal();
     return () => element?.close();
   }, []);
 
+  const chosenGroups = topicGroups.filter(({ key }) => selectedTopics.has(key));
+  const scopeCards = scope === "all" ? cards : chosenGroups.flatMap(({ cards: groupCards }) => groupCards);
+  const selectedCards = filterFlashcardsByStatus(scopeCards, progress, status);
+  const hasTopicChoice = scope === "topics" && chosenGroups.length === 0;
+
   const available = drill
-    ? buildDrillUnits(cards, { category, order: "curriculum", length: "all", progress: new Map(), curriculumRank: () => 0 }).length
-    : cards.length;
+    ? buildDrillUnits(selectedCards, { category, order: "curriculum", length: "all", progress: new Map(), curriculumRank: () => 0 }).length
+    : selectedCards.length;
+
+  const sessionTitle =
+    scope === "all" ? title : chosenGroups.length === 1 ? chosenGroups[0].title : `${chosenGroups.length} temaer`;
+
+  const toggleTopic = (key: string) => {
+    const next = new Set(selectedTopics);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    setSelectedTopics(next);
+  };
 
   return (
     <dialog
@@ -111,8 +188,26 @@ export const FlashcardSessionDialog = ({ title, cards, drill, onClose, onStart }
 
       <form onSubmit={(event) => {
         event.preventDefault();
-        if (available > 0) onStart(cards, length, order, category, mode);
+        if (available > 0) onStart({ title: sessionTitle, cards: selectedCards }, length, order, category, mode);
       }}>
+        <Choices<Scope>
+          legend="Tema"
+          options={scopes}
+          value={scope}
+          onChange={setScope}
+        />
+        {scope === "topics" && (
+          <TopicChoices groups={topicGroups} selected={selectedTopics} onToggle={toggleTopic} />
+        )}
+
+        <Choices<FlashcardStatusFilter>
+          legend="Mestringsnivå"
+          options={flashcardStatusFilterOrder.map((option) => [option, flashcardStatusFilterLabels[option]] as const)}
+          value={status}
+          onChange={setStatus}
+          countOf={(option) => filterFlashcardsByStatus(scopeCards, progress, option).length}
+        />
+
         {drill && (
           <>
             <Choices legend="Kategori" options={categories} value={category} onChange={(value) => change({ category: value })} />
@@ -124,13 +219,13 @@ export const FlashcardSessionDialog = ({ title, cards, drill, onClose, onStart }
         <Choices<PracticeOrder> legend="Rekkefølge" options={drill ? drillOrders : orders} value={order}
           onChange={(value) => change({ order: value })} />
 
-        {available === 0 && (
-          <p role="status">
-            {cards.length > 0
-              ? "Ingen kort i denne kategorien. Velg en annen."
-              : "Ingen kort matcher progresjonsfilteret. Lukk vinduet for å endre filteret."}
-          </p>
-        )}
+        <p className="flashcard-session-status" role="status">
+          {hasTopicChoice && "Velg minst ett tema."}
+          {!hasTopicChoice && available === 0 && selectedCards.length > 0 && "Ingen oppgaver i denne kategorien. Velg en annen."}
+          {!hasTopicChoice && available === 0 && selectedCards.length === 0 && "Ingen kort matcher valget. Endre tema eller mestringsnivå."}
+          {!hasTopicChoice && available > 0 && `${selectedCards.length} kort i valget`}
+        </p>
+
         <div className="folder-modal-actions">
           <button type="submit" className="folder-modal-submit" disabled={available === 0}>Start øving</button>
         </div>

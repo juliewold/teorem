@@ -21,6 +21,7 @@ import {
   type PracticeOrder,
 } from "../../../services/study/flashcardPracticeOrder";
 import { compareCurriculumOrder, withTopics } from "../../../services/study/flashcardTopics";
+import { groupFlashcardsByTopic } from "../../../services/study/flashcardTopicGroups";
 import { getTopicsBySubject, type DatabaseTopic } from "../../../services/subjects/subjectStructureService";
 import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import {
@@ -153,6 +154,11 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
 
   const isDrillSubject = subjectConfig(subjectId).drillFlashcards === true;
 
+  const topicGroups = useMemo(
+    () => groupFlashcardsByTopic(topics, flashcards, subjectConfig(subjectId).hideEmptyTopics === true),
+    [topics, flashcards, subjectId],
+  );
+
   const openPractice = (title: string, cards: DatabaseFlashcard[]) =>
     setPracticeSetup({ title, flashcards: cards });
 
@@ -260,9 +266,13 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
         <FlashcardSessionDialog
           title={practiceSetup.title}
           cards={practiceSetup.flashcards}
+          topicGroups={topicGroups}
+          progress={progress}
           drill={isDrillSubject}
           onClose={() => setPracticeSetup(null)}
-          onStart={(...choice) => startPractice(practiceSetup.title, ...choice)}
+          onStart={(selection, length, order, category, mode) =>
+            startPractice(selection.title, selection.cards, length, order, category, mode)
+          }
         />
       )}
     </main>
