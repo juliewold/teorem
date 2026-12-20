@@ -28,10 +28,7 @@ export function EksamenSide({ info, avvik, children }: { info: SettInfo; avvik?:
       <header className="eks-hode">
         <div className="eks-eyebrow">{info.eyebrow}</div>
         <h1>{info.tittel}</h1>
-        <p className="eks-ingress">
-          Eksamen {info.dato}, 100 poeng. Oppgaveteksten er gjengitt fra oppgavesettet. Løsningene er laget for å følges steg for steg.
-          Hver deloppgave er et kort. Trykk på overskriften for å åpne det, og prøv selv før du åpner løsningen.
-        </p>
+        <p className="eks-ingress">{info.dato} · 100 poeng · Oppgaveteksten er hentet fra oppgavesettet.</p>
         <EksamenSettMestring sett={info.sett} />
       </header>
 
