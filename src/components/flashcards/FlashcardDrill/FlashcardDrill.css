@@ -11,17 +11,32 @@
   min-width: 0;
 }
 
-/* Several algorithm rows on one card are separated by a thin line. */
-.drill-item + .drill-item {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--theme-border, #e4dfeb);
+.drill-card {
+  gap: 0.75rem;
 }
 
-.drill-item h3 {
-  color: var(--theme-accent, #7c3aed);
-  font-size: 0.95rem;
-  font-weight: 700;
+/* Several algorithm rows on one card: each row is a box in the colour of its own rating. */
+.drill-item--red,
+.drill-item--yellow,
+.drill-item--green {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+.drill-item--red {
+  background: var(--card-tint-red);
+  border-color: var(--card-edge-red);
+}
+
+.drill-item--yellow {
+  background: var(--card-tint-yellow);
+  border-color: var(--card-edge-yellow);
+}
+
+.drill-item--green {
+  background: var(--card-tint-green);
+  border-color: var(--card-edge-green);
 }
 
 .drill-question,

@@ -102,21 +102,28 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
         ? { label: "Vis fasit", onClick: () => setRevealed(true) }
         : undefined;
 
+  // A single item gives its mastery colour to the whole card. Several items each take the colour of their own rating.
+  const levelOf = (cardId: string) => progress.get(cardId)?.level;
+  const cardLevel = items.length === 1 ? levelOf(items[0].card.id) : undefined;
+
   return (
     <>
       <div className="flashcard-practice-stage">
-        <section className="flashcard-practice-card drill-card" aria-label={unit.kind === "runtime" ? unit.title : "Teorispørsmål"}>
-          <p className="flashcard-label">{unit.kind === "runtime" ? "Kjøretider" : "Teorispørsmål"}</p>
-          {unit.kind === "runtime" && <h2>{unit.title}</h2>}
+        <section
+          className={["flashcard-practice-card", "drill-card", cardLevel ? `flashcard-card-${cardLevel}` : ""].filter(Boolean).join(" ")}
+          aria-label={unit.kind === "runtime" ? unit.title : "Teorispørsmål"}
+        >
+          {unit.kind === "runtime" && <p className="drill-unit-title">{unit.title}</p>}
 
           {items.map(({ label, card }, index) => {
             const grade = grades?.[index];
             const correct = kinds[index] === "typed" ? grade?.correct : picked[index] === card.answer;
             const showResult = answered(index);
+            const itemLevel = items.length > 1 ? levelOf(card.id) : undefined;
 
             return (
-              <div className="drill-item" key={card.id}>
-                {label && <h3>{label}</h3>}
+              <div className={`drill-item${itemLevel ? ` drill-item--${itemLevel}` : ""}`} key={card.id}>
+                {label && <p className="drill-item-label">{label}</p>}
                 <div className="drill-question"><RichText mode="block">{card.question}</RichText></div>
                 <FlashcardPlot figureKey={card.figureKey} />
                 {card.questionImagePath && <FlashcardFigure path={card.questionImagePath} />}

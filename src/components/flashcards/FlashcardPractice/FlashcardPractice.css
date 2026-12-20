@@ -374,6 +374,43 @@ main.flashcard-practice-page {
   box-shadow: none;
 }
 
+/*
+ * Mastery colour. A soft tint and an edge line on the card (and on each sub-question of a grouped card).
+ * The light values are close to the rating buttons; the dark values come from the theme's own colours.
+ */
+.flashcard-practice-screen {
+  --card-tint-red: #fdf0ee;
+  --card-edge-red: #e8b1a9;
+  --card-tint-yellow: #fdf7e2;
+  --card-edge-yellow: #e6cd7e;
+  --card-tint-green: #eef9f2;
+  --card-edge-green: #a6dbbb;
+}
+
+[data-theme="dark"] .flashcard-practice-screen {
+  --card-tint-red: var(--theme-danger-surface, #422530);
+  --card-edge-red: color-mix(in srgb, var(--theme-danger-text, #ffb3ba) 45%, transparent);
+  --card-tint-yellow: var(--theme-warning-surface, #3c3221);
+  --card-edge-yellow: color-mix(in srgb, var(--theme-warning-text, #f5d18c) 45%, transparent);
+  --card-tint-green: var(--theme-success-surface, #20392f);
+  --card-edge-green: color-mix(in srgb, var(--theme-success-text, #9fe0b4) 45%, transparent);
+}
+
+.flashcard-practice-screen .flashcard-practice-card.flashcard-card-red {
+  background: var(--card-tint-red);
+  border-color: var(--card-edge-red);
+}
+
+.flashcard-practice-screen .flashcard-practice-card.flashcard-card-yellow {
+  background: var(--card-tint-yellow);
+  border-color: var(--card-edge-yellow);
+}
+
+.flashcard-practice-screen .flashcard-practice-card.flashcard-card-green {
+  background: var(--card-tint-green);
+  border-color: var(--card-edge-green);
+}
+
 /* Every part of the card keeps its height. Only the card itself scrolls. */
 .flashcard-practice-screen .flashcard-practice-card > * {
   flex: none;
