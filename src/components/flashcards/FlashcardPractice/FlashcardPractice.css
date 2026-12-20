@@ -384,7 +384,7 @@ main.flashcard-practice-page {
 }
 
 /*
- * Mastery colour. A soft tint and an edge line on the card (and on each sub-question of a grouped card).
+ * Mastery colour. A soft tint and an edge line on the card.
  * The light values are close to the rating buttons; the dark values come from the theme's own colours.
  */
 .flashcard-practice-screen {

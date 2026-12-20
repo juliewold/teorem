@@ -1,10 +1,18 @@
 import "../FlashcardPractice/FlashcardPractice.css";
 import "./FlashcardDrill.css";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useMemo, useState, type KeyboardEvent } from "react";
 
 import { useFlashcardRating } from "../../../hooks/useFlashcardRating";
-import { choicesFor, gradeCardAnswer, unitsToRepeat, type DrillMode, type DrillUnit } from "../../../services/study/flashcardDrill";
+import {
+  choicesFor,
+  drillStepsOf,
+  gradeCardAnswer,
+  unitsToRepeat,
+  type DrillMode,
+  type DrillStep,
+  type DrillUnit,
+} from "../../../services/study/flashcardDrill";
 import type { FlashcardLevel, FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import { type GradeResult } from "../../../services/study/runtimeAnswerGrading";
@@ -22,261 +30,205 @@ import {
 } from "../FlashcardPractice/FlashcardPractice";
 import { renderChoice } from "../FlashcardPractice/cardRendering";
 
-type UnitProps = {
-  unit: DrillUnit<DatabaseFlashcard>;
+type StepProps = {
+  step: DrillStep<DatabaseFlashcard>;
   mode: DrillMode;
   progress: Map<string, FlashcardProgress>;
   isSaving: boolean;
-  isLast: boolean;
   isFirst: boolean;
+  isLast: boolean;
   onPrevious: () => void;
+  onNext: () => void;
   /** An automatically checked answer. It never changes the mastery level. */
   onGraded: (cardId: string, correct: boolean) => void;
-  /** The learner's own mastery rating. */
+  /** The learner's own mastery rating for this card. */
   onRate: (cardId: string, level: FlashcardLevel) => void;
-  onNext: () => void;
 };
 
 /**
- * One algorithm with all its running times, or one theory question. Remounted for every unit.
- * The card keeps a fixed size and scrolls inside itself. The rating row and the action row sit below it,
+ * One card on screen: a theory question, or one running time of an algorithm. Remounted for every round,
+ * and kept mounted after it has been shown, so going back keeps the answer and the rating.
+ * The card has the same layout for every answer mode. The rating row and the action row sit below it,
  * so they stay in the same place while the learner answers, rates and moves on.
  */
-const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, isFirst, onGraded, onRate, onPrevious, onNext }: UnitProps) => {
-  const items = unit.kind === "runtime" ? unit.items : [{ label: "", card: unit.card }];
-  const [choices] = useState(() => items.map(({ card }) => (mode === "flip" ? [] : choicesFor(card))));
-  // Theory keeps answer choices when typing is chosen. Cards without choices are flipped.
-  const kinds = items.map((_, index) =>
-    mode === "typed" && unit.kind === "runtime" ? "typed" : choices[index].length > 0 ? "choice" : "flip",
-  );
+const DrillStepCard = ({ step, mode, progress, isSaving, isFirst, isLast, onGraded, onRate, onPrevious, onNext }: StepProps) => {
+  const { unit, item: { label, card }, position, size } = step;
+  const grouped = unit.kind === "runtime";
+  const [choices] = useState(() => (mode === "flip" ? [] : choicesFor(card)));
+  // Grouped running times are typed in "Skriv selv". Theory keeps answer choices when typing is chosen.
+  // A card without choices is turned, like an ordinary flip card.
+  const kind: "typed" | "choice" | "flip" = mode === "typed" && grouped ? "typed" : choices.length > 0 ? "choice" : "flip";
 
-  // A single theory card in flip mode is an ordinary flip card: the question on the front, the answer on the back.
-  const isSingleFlip = unit.kind === "theory" && kinds[0] === "flip";
+  const [typed, setTyped] = useState("");
+  const [grade, setGrade] = useState<GradeResult | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  // A flip card has been turned at least once. Turning back does not take that away.
+  const [turned, setTurned] = useState(false);
   const [showBack, setShowBack] = useState(false);
 
-  const [typed, setTyped] = useState<string[]>(() => items.map(() => ""));
-  const [grades, setGrades] = useState<GradeResult[] | null>(null);
-  const [picked, setPicked] = useState<Record<number, string>>({});
-  const [revealed, setRevealed] = useState(false);
-  // Items whose mastery rating has been given during this unit.
-  const [ratedIndexes, setRatedIndexes] = useState<number[]>([]);
-  const inputs = useRef<(HTMLInputElement | null)[]>([]);
+  const answered = kind === "typed" ? grade !== null : kind === "choice" ? picked !== null : turned;
+  const correct = kind === "typed" ? grade?.correct === true : picked !== null && picked === card.answer;
 
-  const answered = (index: number) =>
-    kinds[index] === "typed" ? grades !== null : kinds[index] === "choice" ? index in picked : revealed;
-  const answeredIndexes = items.flatMap((_, index) => (answered(index) ? [index] : []));
+  // The mastery colour of this card is the colour of its own rating.
+  const level = progress.get(card.id)?.level;
 
-  // The rating row rates the first answered item that has no rating yet. When all are rated, it changes the last one.
-  const ratingIndex =
-    answeredIndexes.find((index) => !ratedIndexes.includes(index)) ?? answeredIndexes[answeredIndexes.length - 1];
-  const ratingCard = ratingIndex === undefined ? undefined : items[ratingIndex].card;
-
-  const rateItem = (level: FlashcardLevel) => {
-    if (ratingIndex === undefined || !ratingCard) return;
-    setRatedIndexes((current) => (current.includes(ratingIndex) ? current : [...current, ratingIndex]));
-    onRate(ratingCard.id, level);
-  };
-
+  // Checking a typed answer, choosing an option or turning a card is the answer. Only then can it be rated.
   const check = () => {
-    const results = items.map(({ card }, index) => gradeCardAnswer(typed[index], card));
-    setGrades(results);
-    results.forEach((result, index) => onGraded(items[index].card.id, result.correct));
+    const result = gradeCardAnswer(typed, card);
+    setGrade(result);
+    onGraded(card.id, result.correct);
   };
 
-  // Enter moves to the next empty field, and checks when every field is filled.
-  const handleEnter = (event: KeyboardEvent<HTMLInputElement>, index: number) => {
-    if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+  // Enter checks the typed answer, once.
+  const handleEnter = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== "Enter" || event.nativeEvent.isComposing || grade !== null) return;
     event.preventDefault();
-    const order = [...typed.keys()].map((offset) => (index + 1 + offset) % typed.length);
-    const empty = order.find((other) => !typed[other].trim());
-    if (empty === undefined) check();
-    else inputs.current[empty]?.focus();
+    check();
   };
 
-  const pick = (index: number, option: string) => {
-    setPicked((current) => ({ ...current, [index]: option }));
-    onGraded(items[index].card.id, option === items[index].card.answer);
+  const pick = (option: string) => {
+    setPicked(option);
+    onGraded(card.id, option === card.answer);
   };
 
-  // The middle action only appears when this unit needs it: a check for typed answers, a reveal for flipped cards.
-  // Choice units have none, since choosing an option is the answer.
-  const hasTyped = kinds.includes("typed");
-  const hasFlip = kinds.includes("flip");
-  const middle: PracticeAction | undefined =
-    hasTyped && grades === null
-      ? { label: "Sjekk svar", onClick: check }
-      : hasFlip && !revealed && !isSingleFlip
-        ? { label: "Vis fasit", onClick: () => setRevealed(true) }
-        : undefined;
-
-  // Turning the card counts as having answered it, so it can be rated. Turning back does not take that away.
-  const flipSingle = () => {
+  const flip = () => {
     setShowBack((current) => !current);
-    setRevealed(true);
+    setTurned(true);
   };
 
-  // A single item gives its mastery colour to the whole card. Several items each take the colour of their own rating.
-  const levelOf = (cardId: string) => progress.get(cardId)?.level;
-  const cardLevel = items.length === 1 ? levelOf(items[0].card.id) : undefined;
+  // Only a typed answer has a middle action. Choices and flips are done by the card itself.
+  const middle: PracticeAction | undefined = kind === "typed" && grade === null
+    ? { label: "Sjekk svar", onClick: check }
+    : undefined;
 
-  // Long question or answer text gets the smaller size on every card type, so the card keeps its content in view.
-  const longText = items.some(({ card }) => card.question.length > LONG_TEXT_LENGTH || card.answer.length > LONG_TEXT_LENGTH);
+  // Long question or answer text gets the smaller size, so the card keeps its content in view.
+  const longText = card.question.length > LONG_TEXT_LENGTH || card.answer.length > LONG_TEXT_LENGTH;
+  const figure = showBack ? card.answerImagePath : card.questionImagePath;
 
-  // The question part of an item: its label, the question, any figure and the answer field or choices.
-  const renderQuestion = (index: number) => {
-    const { label, card } = items[index];
+  const classes = [
+    "flashcard-practice-card",
+    "drill-card",
+    kind === "flip" ? "flashcard-practice-card--flip" : "",
+    grouped ? "drill-card--grouped" : "",
+    longText ? "flashcard-practice-card--long" : "",
+    level ? `flashcard-card-${level}` : "",
+  ].filter(Boolean).join(" ");
 
-    return (
-      <>
-        {label && <p className="drill-item-label">{label}</p>}
-        <div className="drill-question"><RichText mode="block">{card.question}</RichText></div>
-        <FlashcardPlot figureKey={card.figureKey} />
-        {card.questionImagePath && <FlashcardFigure path={card.questionImagePath} />}
+  // The header of a grouped task: the algorithm and the running time's label on the left, the place on the right.
+  const header = grouped ? (
+    <div className="drill-step-header">
+      <span className="drill-unit-title">
+        {unit.title}
+        {label && <span className="drill-step-label"> · {label}</span>}
+      </span>
+      <span className="drill-step-count">{position} av {size}</span>
+    </div>
+  ) : null;
 
-        {kinds[index] === "typed" && (
-          <input
-            ref={(element) => { inputs.current[index] = element; }}
-            className={`drill-input${grades?.[index] ? (grades[index].correct ? " drill-input-correct" : " drill-input-wrong") : ""}`}
-            type="text"
-            value={typed[index]}
-            readOnly={grades !== null}
-            autoFocus={index === 0}
-            autoCapitalize="none"
-            autoCorrect="off"
-            autoComplete="off"
-            spellCheck={false}
-            placeholder="Skriv svaret, f.eks. Theta(n lg n)"
-            aria-label={`${label}: ${card.question}`}
-            onChange={(event) => setTyped((current) => current.map((value, i) => (i === index ? event.target.value : value)))}
-            onKeyDown={(event) => handleEnter(event, index)}
-          />
-        )}
+  // Choice and typed cards: the question, the answer field or the choices, and the solution once answered.
+  const renderQuestion = () => (
+    <div className="drill-item">
+      <div className="drill-question"><RichText mode="block">{card.question}</RichText></div>
+      <FlashcardPlot figureKey={card.figureKey} />
+      {card.questionImagePath && <FlashcardFigure path={card.questionImagePath} />}
 
-        {kinds[index] === "choice" && (
-          <div className="flashcard-choices" role="group" aria-label="Svaralternativer">
-            {choices[index].map((option) => (
-              <button
-                key={option}
-                type="button"
-                className={`flashcard-choice ${!answered(index) ? "" : option === card.answer ? "flashcard-choice-correct" : option === picked[index] ? "flashcard-choice-wrong" : ""}`}
-                disabled={answered(index)}
-                onClick={() => pick(index, option)}
-              >
-                {renderChoice(option)}
-              </button>
-            ))}
-          </div>
-        )}
-      </>
-    );
-  };
+      {kind === "typed" && (
+        <input
+          className={`drill-input${grade ? (grade.correct ? " drill-input-correct" : " drill-input-wrong") : ""}`}
+          type="text"
+          value={typed}
+          readOnly={grade !== null}
+          autoFocus
+          autoCapitalize="none"
+          autoCorrect="off"
+          autoComplete="off"
+          spellCheck={false}
+          placeholder="Skriv svaret, f.eks. Theta(n lg n)"
+          aria-label={`${label || "Svar"}: ${card.question}`}
+          onChange={(event) => setTyped(event.target.value)}
+          onKeyDown={handleEnter}
+        />
+      )}
 
-  // The result part of an item: right or wrong, the solution and the explanation. Empty until the item is answered.
-  const renderResult = (index: number) => {
-    if (!answered(index)) return null;
-
-    const { card } = items[index];
-    const grade = grades?.[index];
-    const correct = kinds[index] === "typed" ? grade?.correct : picked[index] === card.answer;
-
-    return (
-      <div
-        className={`drill-result${kinds[index] === "flip" ? "" : correct ? " drill-result-correct" : " drill-result-wrong"}`}
-        role="status"
-      >
-        {kinds[index] !== "flip" && (
-          <strong>{correct ? "✓ Riktig" : `✗ ${grade?.message ?? "Feil"}`}</strong>
-        )}
-        <div className="drill-answer"><span>Fasit:</span> <RichText mode="block">{card.answer}</RichText></div>
-        {card.answerImagePath && <FlashcardFigure path={card.answerImagePath} />}
-        {card.explanation && <FlashcardExplanation text={card.explanation} />}
-      </div>
-    );
-  };
-
-  // The whole card turns on a click, a tap or Enter/Space. The front shows only the question, the back only the answer and its explanation.
-  const renderFlipCard = () => {
-    const { card } = items[0];
-    const figure = showBack ? card.answerImagePath : card.questionImagePath;
-
-    return (
-      <section
-        className={[
-          "flashcard-practice-card",
-          "drill-card",
-          "flashcard-practice-card--flip",
-          longText ? "flashcard-practice-card--long" : "",
-          cardLevel ? `flashcard-card-${cardLevel}` : "",
-        ].filter(Boolean).join(" ")}
-        role="button"
-        tabIndex={0}
-        aria-pressed={showBack}
-        aria-label="Teorispørsmål"
-        onClick={flipSingle}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            flipSingle();
-          }
-        }}
-      >
-        <div className="flashcard-card-main">
-          <div className="flashcard-face" key={showBack ? "back" : "front"}>
-            {showBack ? (
-              <div className="drill-answer-main"><RichText mode="block">{card.answer}</RichText></div>
-            ) : (
-              <div className="drill-question"><RichText mode="block">{card.question}</RichText></div>
-            )}
-            <FlashcardPlot figureKey={card.figureKey} />
-            {figure && <FlashcardFigure key={figure} path={figure} />}
-            {showBack && card.explanation && (
-              <div className="flashcard-explanation"><FlashcardExplanation text={card.explanation} /></div>
-            )}
-          </div>
+      {kind === "choice" && (
+        <div className="flashcard-choices" role="group" aria-label="Svaralternativer">
+          {choices.map((option) => (
+            <button
+              key={option}
+              type="button"
+              className={`flashcard-choice ${!answered ? "" : option === card.answer ? "flashcard-choice-correct" : option === picked ? "flashcard-choice-wrong" : ""}`}
+              disabled={answered}
+              onClick={() => pick(option)}
+            >
+              {renderChoice(option)}
+            </button>
+          ))}
         </div>
-      </section>
-    );
-  };
+      )}
 
-  const title = unit.kind === "runtime" ? <p className="drill-unit-title">{unit.title}</p> : null;
+      {kind !== "flip" && answered && (
+        <div className={`drill-result${correct ? " drill-result-correct" : " drill-result-wrong"}`} role="status">
+          <strong>{correct ? "✓ Riktig" : `✗ ${grade?.message ?? "Feil"}`}</strong>
+          <div className="drill-answer"><span>Fasit:</span> <RichText mode="block">{card.answer}</RichText></div>
+          {card.answerImagePath && <FlashcardFigure path={card.answerImagePath} />}
+          {card.explanation && <FlashcardExplanation text={card.explanation} />}
+        </div>
+      )}
+    </div>
+  );
+
+  // Flip cards: the whole card turns on a click, a tap or Enter/Space. The front shows only the question,
+  // the back only the answer and its explanation.
+  const flipCard = (
+    <section
+      className={classes}
+      role="button"
+      tabIndex={0}
+      aria-pressed={showBack}
+      aria-label={grouped ? `${unit.title}: ${label}` : "Teorispørsmål"}
+      onClick={flip}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          flip();
+        }
+      }}
+    >
+      {header}
+      <div className="flashcard-card-main">
+        <div className="flashcard-face" key={showBack ? "back" : "front"}>
+          {showBack ? (
+            <div className="drill-answer-main"><RichText mode="block">{card.answer}</RichText></div>
+          ) : (
+            <div className="drill-question"><RichText mode="block">{card.question}</RichText></div>
+          )}
+          <FlashcardPlot figureKey={card.figureKey} />
+          {figure && <FlashcardFigure key={figure} path={figure} />}
+          {showBack && card.explanation && (
+            <div className="flashcard-explanation"><FlashcardExplanation text={card.explanation} /></div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <>
       <div className="flashcard-practice-stage">
-        {isSingleFlip ? renderFlipCard() : (
-        <section
-          className={[
-            "flashcard-practice-card",
-            "drill-card",
-            longText ? "flashcard-practice-card--long" : "",
-            cardLevel ? `flashcard-card-${cardLevel}` : "",
-            unit.kind === "runtime" ? "drill-card--grouped" : "",
-          ].filter(Boolean).join(" ")}
-          aria-label={unit.kind === "runtime" ? unit.title : "Teorispørsmål"}
-        >
-          <>
-              {title}
-              {items.map(({ card }, index) => {
-                const itemLevel = items.length > 1 ? levelOf(card.id) : undefined;
-
-                return (
-                  <div className={`drill-item${itemLevel ? ` drill-item--${itemLevel}` : ""}`} key={card.id}>
-                    {renderQuestion(index)}
-                    {renderResult(index)}
-                  </div>
-                );
-              })}
-          </>
-        </section>
+        {kind === "flip" ? flipCard : (
+          <section className={classes} aria-label={grouped ? unit.title : "Teorispørsmål"}>
+            {header}
+            {renderQuestion()}
+          </section>
         )}
       </div>
 
       <div className="flashcard-practice-controls">
         <PracticeRatingRow
-          current={ratingCard ? progress.get(ratingCard.id)?.level : undefined}
-          disabled={isSaving || !ratingCard}
-          onRate={rateItem}
-          label={ratingCard ? `Hvor godt kan du ${items[ratingIndex ?? 0].label || "dette"}?` : undefined}
+          current={level}
+          disabled={isSaving || !answered}
+          onRate={(rating) => onRate(card.id, rating)}
+          label={`Hvor godt kan du ${label || "dette"}?`}
         />
 
         <PracticeActions
@@ -302,19 +254,21 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
   const [queue, setQueue] = useState(units);
   const [round, setRound] = useState(0);
   const [index, setIndex] = useState(0);
-  // The furthest unit reached. Units up to it stay mounted but hidden, so going back keeps their answers and ratings on screen.
+  // The furthest step reached. Steps up to it stay mounted but hidden, so going back keeps their answers and ratings.
   const [reached, setReached] = useState(0);
   const [graded, setGraded] = useState<Map<string, boolean>>(() => new Map());
   const [rated, setRated] = useState<Set<string>>(() => new Set());
   const { rate, isSaving, errorMessage } = useFlashcardRating(progress, onProgressChange);
 
-  const unit = queue[index];
+  // Grouped running times are shown one at a time. The count in the top bar is still the number of units.
+  const steps = useMemo(() => drillStepsOf(queue), [queue]);
+  const step = steps[index];
+  const unitPosition = step ? step.unitIndex + 1 : queue.length;
   // Flipped cards are not checked, so there is no score to show for them.
   const hasScore = mode !== "flip";
   const correct = [...graded.values()].filter(Boolean).length;
   const wrong = graded.size - correct;
   const toRepeat = unitsToRepeat(queue, graded, rated, (cardId) => progress.get(cardId)?.level);
-  const position = Math.min(index + 1, queue.length);
 
   const recordGrade = (cardId: string, isCorrect: boolean) => {
     setGraded((current) => new Map(current).set(cardId, isCorrect));
@@ -345,7 +299,7 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
 
   const counter = (
     <>
-      {position} av {queue.length}
+      {unitPosition} av {queue.length}
       {hasScore && (
         <>
           {" · "}<span className="drill-score-correct">✓ {correct}</span>{" "}
@@ -361,19 +315,19 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
         title={title}
         onExit={onExit}
         counter={counter}
-        fraction={queue.length ? position / queue.length : 1}
+        fraction={queue.length ? unitPosition / queue.length : 1}
         errorMessage={errorMessage}
       />
 
-      {queue.slice(0, reached + 1).map((item, position) => (
+      {steps.slice(0, reached + 1).map((item, position) => (
         <div key={`${round}-${item.key}`} className="flashcard-practice-slot" hidden={position !== index}>
-          <DrillUnitCard
-            unit={item}
+          <DrillStepCard
+            step={item}
             mode={mode}
             progress={progress}
             isSaving={isSaving}
-            isLast={position === queue.length - 1}
             isFirst={position === 0}
+            isLast={position === steps.length - 1}
             onGraded={recordGrade}
             onRate={rateCard}
             onPrevious={previous}
@@ -382,7 +336,7 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
         </div>
       ))}
 
-      {!unit && (
+      {!step && (
         <div className="flashcard-practice-stage">
           <section className="flashcard-practice-card drill-card drill-summary">
             <p className="flashcard-label">Oppsummering</p>
