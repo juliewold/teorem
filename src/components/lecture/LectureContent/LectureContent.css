@@ -18,6 +18,16 @@
 
 .fl-root .lec-body p { max-width: var(--lec-read-w); line-height: 1.6; }
 
+/* A wide table scrolls sideways inside the block that holds it, so the lesson page itself does not. */
+.fl-root div:has(> table) { overflow-x: auto; }
+
+/* Flex and grid children may shrink, so a wide block inside them scrolls instead of widening the column. */
+.fl-root .lec-body :is(div, section) { min-width: 0; }
+
+/* Figures never wider than the column; the pipeline diagram keeps its own scroll box. */
+.fl-root .lec-body svg { max-width: 100%; min-width: 0; }
+.fl-root .lec-body .t4160-kl-scroll svg { max-width: none; }
+
 /* Headings inside the teaching: one size per level, a thin divider under section headings. */
 .fl-root .lec-body h3 {
   margin: 2rem 0 0.6rem;
