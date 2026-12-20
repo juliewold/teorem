@@ -8,6 +8,7 @@ import { AsymFig } from "./felles-asymptotisk-figur";
 import { examQuestionNumber } from "../eksamen/examBankData";
 import { ExamBankRating } from "../eksamen/examBankProgress";
 import { getExamCards } from "./registry-hook";
+import { checkBankAnswer, getBankSolution } from "../eksamen/examBankServer";
 
 // ---------- Felles komponenter ----------
 // Fargekoder for variabler og begreper (brukes overalt):
@@ -278,30 +279,49 @@ export function Why({ children }) {
   return <div className="why"><strong>Hvorfor trenger du dette?</strong><div>{children}</div></div>;
 }
 
-export function SolutionBlock({ card }) {
+// Løsningsforslaget kommer fra databasen. Klientkoden har ikke løsningsfeltene.
+export function SolutionBlock({ solution }) {
+  const s = solution;
   return (
     <div className="sol">
-      {card.vis && <h4>Figur</h4>}
-      {card.vis && <VisBlock vis={card.vis} />}
-      {card.fig && <AsymFig {...card.fig} />}
+      {s.vis && <h4>Figur</h4>}
+      {s.vis && <VisBlock vis={s.vis} />}
+      {s.fig && <AsymFig {...s.fig} />}
       <h4>Steg for steg</h4>
-      <Steps steps={card.steps} />
-      {card.thinking && card.thinking.length > 0 && (
+      <Steps steps={s.steps ?? []} />
+      {s.thinking && s.thinking.length > 0 && (
         <>
           <h4>Slik tenker du</h4>
-          <ul className="plain">{card.thinking.map((t, k) => <li key={k}>{rt(t)}</li>)}</ul>
+          <ul className="plain">{s.thinking.map((t, k) => <li key={k}>{rt(t)}</li>)}</ul>
         </>
       )}
-      {card.traps && card.traps.length > 0 && (
+      {s.traps && s.traps.length > 0 && (
         <>
           <h4>Misforståelser bak de gale svarene</h4>
-          <ul className="plain">{card.traps.map((t, k) => <li key={k}><span className="c-red">{rt(t.t)}:</span> {rt(t.why)}</li>)}</ul>
+          <ul className="plain">{s.traps.map((t, k) => <li key={k}><span className="c-red">{rt(t.t)}:</span> {rt(t.why)}</li>)}</ul>
         </>
       )}
       <h4>Slik kunne du skrevet på eksamen</h4>
-      <div className="answer">{rt(card.answer)}</div>
+      <div className="answer">{rt(s.answer ?? "")}</div>
     </div>
   );
+}
+
+// Henter løsningsforslaget for ett kort når det vises. Feil vises som en kort melding.
+export function BankSolution({ cardId }) {
+  const [state, setState] = React.useState({ status: "loading", solution: null });
+  React.useEffect(() => {
+    let alive = true;
+    setState({ status: "loading", solution: null });
+    getBankSolution(cardId).then(
+      solution => { if (alive) setState({ status: "ready", solution }); },
+      () => { if (alive) setState({ status: "error", solution: null }); },
+    );
+    return () => { alive = false; };
+  }, [cardId]);
+  if (state.status === "loading") return <p className="small muted">Laster løsningsforslaget…</p>;
+  if (state.status === "error") return <p className="small c-red">Løsningsforslaget kunne ikke lastes. Prøv igjen.</p>;
+  return <SolutionBlock solution={state.solution} />;
 }
 
 // Kort med flere riktige svar: avkrysningsbokser, og svaret vises etter "Sjekk svar".
@@ -343,9 +363,25 @@ function ExamHead({ card, inFold, showTopic }) {
 
 export function MultiExamCard({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
   const [sel, setSel] = React.useState({});
-  const [checked, setChecked] = React.useState(false);
+  const [verdict, setVerdict] = React.useState(null);
+  const [checking, setChecking] = React.useState(false);
+  const [checkError, setCheckError] = React.useState("");
   const [showSolution, setShowSolution] = React.useState(false);
-  const allOk = card.options.every((o, k) => !!sel[k] === !!o.ok);
+  const checked = verdict !== null;
+  const correct = new Set(verdict ? verdict.correctChoices : []);
+  const allOk = checked && verdict.correct;
+  const check = async () => {
+    setChecking(true);
+    setCheckError("");
+    try {
+      const chosen = card.options.map((_, k) => k).filter(k => !!sel[k]);
+      setVerdict(await checkBankAnswer(card.id, chosen));
+    } catch (error) {
+      setCheckError(error.message);
+    } finally {
+      setChecking(false);
+    }
+  };
   const src = card.source;
   return (
     <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
@@ -368,11 +404,11 @@ export function MultiExamCard({ card, standalone = false, className = "", inFold
           const on = !!sel[k];
           let cls = "opt";
           if (checked) {
-            if (o.ok) cls += " right";
+            if (correct.has(k)) cls += " right";
             else if (on) cls += " wrong";
           }
           return (
-            <button key={k} className={cls} disabled={checked} aria-pressed={on}
+            <button key={k} className={cls} disabled={checked || checking} aria-pressed={on}
               onClick={() => setSel(prev => ({ ...prev, [k]: !prev[k] }))}>
               {on ? "☑ " : "☐ "}{rt(o.t)}
             </button>
@@ -381,7 +417,8 @@ export function MultiExamCard({ card, standalone = false, className = "", inFold
       </div>
       {!checked && (
         <div className="row" style={{ marginTop: 12 }}>
-          <button onClick={() => setChecked(true)}>Sjekk svar</button>
+          <button onClick={check} disabled={checking}>Sjekk svar</button>
+          {checkError && <p className="small c-red">{checkError}</p>}
         </div>
       )}
       {checked && (
@@ -389,10 +426,10 @@ export function MultiExamCard({ card, standalone = false, className = "", inFold
           <div className={"verdict " + (allOk ? "ok" : "bad")}>
             {allOk ? "Riktig! Alle svarene stemmer." : "Ikke helt. Grønne svar er riktige. Røde er valgt, men feil."}
           </div>
-          <SolutionBlock card={card} />
+          <BankSolution cardId={card.id} />
           {!standalone && <ExamBankRating card={card} />}
           <div className="row" style={{ marginTop: 14 }}>
-            <button onClick={() => { setSel({}); setChecked(false); setShowSolution(false); }}>Nullstill og prøv igjen</button>
+            <button onClick={() => { setSel({}); setVerdict(null); setShowSolution(false); }}>Nullstill og prøv igjen</button>
           </div>
         </div>
       )}
@@ -401,7 +438,7 @@ export function MultiExamCard({ card, standalone = false, className = "", inFold
           {showSolution ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
         </button>
       )}
-      {!checked && showSolution && <SolutionBlock card={card} />}
+      {!checked && showSolution && <BankSolution cardId={card.id} />}
     </article>
   );
 }
@@ -426,10 +463,26 @@ export function noteWithoutOptionOrigin(card) {
 
 export function SingleExamCard({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
   const [pick, setPick] = React.useState(null);
+  const [verdict, setVerdict] = React.useState(null);
+  const [checking, setChecking] = React.useState(false);
+  const [checkError, setCheckError] = React.useState("");
   const [showSolution, setShowSolution] = React.useState(false);
-  const right = card.options.findIndex(o => o.ok);
-  const done = pick !== null;
-  const ok = pick === right;
+  const done = verdict !== null;
+  const right = done && verdict.correctChoices.length ? verdict.correctChoices[0] : -1;
+  const ok = done && verdict.correct;
+  const choose = async (k) => {
+    setPick(k);
+    setChecking(true);
+    setCheckError("");
+    try {
+      setVerdict(await checkBankAnswer(card.id, [k]));
+    } catch (error) {
+      setPick(null);
+      setCheckError(error.message);
+    } finally {
+      setChecking(false);
+    }
+  };
   const src = card.source;
   return (
     <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
@@ -455,19 +508,20 @@ export function SingleExamCard({ card, standalone = false, className = "", inFol
             if (k === right) cls += " right";
             else if (k === pick) cls += " wrong";
           }
-          return <button key={k} className={cls} disabled={done} onClick={() => setPick(k)}>{rt(o.t)}</button>;
+          return <button key={k} className={cls} disabled={done || checking} onClick={() => choose(k)}>{rt(o.t)}</button>;
         })}
       </div>
+      {checkError && <p className="small c-red">{checkError}</p>}
       {done && (
         <div>
           <div className={"verdict " + (ok ? "ok" : "bad")}>
             {ok ? "Riktig!" : "Ikke riktig. Det riktige svaret er markert med grønt."}
           </div>
           {!ok && <p className="small">Du valgte: <span className="c-red">{rt(card.options[pick].t)}</span></p>}
-          <SolutionBlock card={card} />
+          <BankSolution cardId={card.id} />
           {!standalone && <ExamBankRating card={card} />}
           <div className="row" style={{ marginTop: 14 }}>
-            <button onClick={() => { setPick(null); setShowSolution(false); }}>Nullstill og prøv igjen</button>
+            <button onClick={() => { setPick(null); setVerdict(null); setShowSolution(false); }}>Nullstill og prøv igjen</button>
           </div>
         </div>
       )}
@@ -476,7 +530,7 @@ export function SingleExamCard({ card, standalone = false, className = "", inFol
           {showSolution ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
         </button>
       )}
-      {!done && showSolution && <SolutionBlock card={card} />}
+      {!done && showSolution && <BankSolution cardId={card.id} />}
     </article>
   );
 }

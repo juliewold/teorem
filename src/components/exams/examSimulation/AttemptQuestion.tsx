@@ -6,7 +6,7 @@ import { choiceLetter } from "./examAttemptModel";
 // Innholdsfeltene i Eksamensbanken-kortene. Fasit og løsningsforslag hentes aldri inn i simuleringen.
 export type QuestionCard = ExamCardEntry & {
   text: ReactNode[];
-  options: { t: ReactNode; ok: boolean }[];
+  options: { t: ReactNode }[];
   figure?: ReactNode;
   code?: string[];
   ownOptions?: boolean;

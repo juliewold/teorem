@@ -36,17 +36,17 @@ export function getBankCard(examRef: string, cardId: string): ExamCardEntry | nu
 
 // Hvordan en oppgave rettes i simuleringen. Flervalgsoppgaver med én riktig løsning rettes automatisk.
 // Oppgaver med flere riktige svar, eller uten alternativer, rettes ikke automatisk.
+// Fasiten ligger på serveren. Serveren avviser en valgoppgave som ikke har nøyaktig ett riktig svar.
 export type BankTaskGrading =
   | { kind: "choice" }
   | { kind: "text" }
   | { kind: "not-auto-gradable"; reason: string };
 
 export function bankTaskGrading(card: ExamCardEntry): BankTaskGrading {
-  const options = (card as unknown as { options?: { ok?: boolean }[] }).options;
+  const { options, multi } = card as unknown as { options?: unknown[]; multi?: boolean };
   if (!options || options.length === 0) return { kind: "text" };
-  const correct = options.filter((option) => option.ok === true).length;
-  if (correct === 1) return { kind: "choice" };
-  return { kind: "not-auto-gradable", reason: correct === 0 ? "ingen riktig løsning er markert" : "flere riktige svar" };
+  if (multi === true) return { kind: "not-auto-gradable", reason: "flere riktige svar" };
+  return { kind: "choice" };
 }
 
 // Eksamenssettene i banken, for eksamensoversikten. Samme sett og id-er som øvingssidene bruker.
