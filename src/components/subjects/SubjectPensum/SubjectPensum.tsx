@@ -38,7 +38,7 @@ function itemProgress(item: PensumItem, topicProgress?: Map<string, Progress>): 
 }
 
 /**
- * The table of contents of a subject: a grid of lecture (or curriculum unit) cards, grouped by main topic.
+ * The table of contents of a subject: a grid of lecture (or curriculum unit) cards in pensum order.
  * The cards are numbered 1, 2, 3 in pensum order. The lecture codes (F1, E1) stay in the addresses and data.
  * Each card previews its first teaching themes and can open the full list. Supporting material comes last,
  * unnumbered and apart from the pensum.
@@ -53,13 +53,10 @@ export function SubjectPensum({ groups, loading, error, allHref, allLabel, link,
 
   const pensum = groups.filter(group => !group.supporting);
   const supporting = groups.filter(group => group.supporting);
-  // The pensum is one continuous grid in pensum order, so main topics do not leave gaps in it.
-  // Each card names its main topic instead, when the subject has more than one.
-  const showTopics = pensum.length > 1;
+  // The pensum is one continuous grid in pensum order. The main topic shows only as the colour of the number.
 
   const card = (item: PensumItem, group: PensumGroup, number?: number) => <SubjectTocCard key={item.id} item={item} link={link}
-    number={number} topic={showTopics && !group.supporting ? group.title : undefined}
-    tone={group.supporting ? undefined : group.color}
+    number={number} tone={group.supporting ? undefined : group.color}
     done={reviewed?.has(item.id) ?? false} progress={itemProgress(item, topicProgress)}
     open={open.has(item.id)} onToggle={() => toggle(item.id)} />;
 
@@ -84,13 +81,11 @@ export function SubjectPensum({ groups, loading, error, allHref, allLabel, link,
   </section>;
 }
 
-function SubjectTocCard({ item, link, number, topic, tone, done, progress, open, onToggle }: {
+function SubjectTocCard({ item, link, number, tone, done, progress, open, onToggle }: {
   item: PensumItem;
   link: (path: string) => string;
   /** Course numbering in pensum order. Supporting material has none. */
   number?: number;
-  /** The main topic the lecture belongs to. */
-  topic?: string;
   /** The main topic's colour, used sparingly in the card. */
   tone?: string;
   done: boolean;
@@ -104,9 +99,8 @@ function SubjectTocCard({ item, link, number, topic, tone, done, progress, open,
   const shown = open ? themes : preview;
   const listId = `subject-toc-themes-${item.id}`;
   return <li className={["subject-toc-card", done && "is-done", open && "is-open"].filter(Boolean).join(" ")} style={tone ? { "--tone": tone } as CSSProperties : undefined}>
-    {topic && <p className="subject-toc-topic"><span className="subject-toc-topic-dot" aria-hidden="true" />{topic}</p>}
+    {number !== undefined && <span className="subject-toc-number">{number}.</span>}
     <div className="subject-toc-card-head">
-      {number !== undefined && <span className="subject-toc-number">{number}.</span>}
       <ContentLink to={link(item.path)} className="subject-toc-card-title">{item.title}</ContentLink>
       {done && <Check className="subject-toc-check" size={16} aria-label="Gjennomgått" />}
     </div>
