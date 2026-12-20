@@ -320,7 +320,28 @@ function ExamSource({ source }) {
   );
 }
 
-export function MultiExamCard({ card, standalone = false, className = "" }) {
+// Header of an exam card. Inside a fold the source label and title already sit in the summary, so only
+// the badges remain, and the lecture and topic line only where the card is shown outside its own topic.
+function ExamHead({ card, inFold, showTopic }) {
+  const label = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card);
+  const badges = <>
+    {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
+    {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "color-mix(in srgb, var(--green) 85%, var(--fg))" }}>Øving, ikke eksamen</span>}
+  </>;
+  const topic = <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>;
+  if (!inFold) {
+    return (
+      <>
+        <div className="exam-head"><span className="tag">{label}</span>{badges}{topic}</div>
+        <h2>{rt(card.title)}</h2>
+      </>
+    );
+  }
+  if (!card.support && !card.practice && !showTopic) return null;
+  return <div className="exam-head">{badges}{showTopic && topic}</div>;
+}
+
+export function MultiExamCard({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
   const [sel, setSel] = React.useState({});
   const [checked, setChecked] = React.useState(false);
   const [showSolution, setShowSolution] = React.useState(false);
@@ -328,13 +349,7 @@ export function MultiExamCard({ card, standalone = false, className = "" }) {
   const src = card.source;
   return (
     <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
-      <div className="exam-head">
-        <span className="tag">{card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
-        {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
-        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "color-mix(in srgb, var(--green) 85%, var(--fg))" }}>Øving, ikke eksamen</span>}
-        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>
-      </div>
-      <h2>{rt(card.title)}</h2>
+      <ExamHead card={card} inFold={inFold} showTopic={showTopic} />
       <div className="orig">
         <div className="orig-label">Original oppgavetekst</div>
         {card.text.map((p, k) => <p key={k}>{rt(p)}</p>)}
@@ -392,8 +407,9 @@ export function MultiExamCard({ card, standalone = false, className = "" }) {
 }
 
 // Eksamenskortet kan åpnes og lukkes. Tittel og kilde vises når det er lukket.
-export function ExamCard({ card, open = false, standalone = false, className = "" }) {
-  const content = card.multi ? <MultiExamCard card={card} standalone={standalone} className={className} /> : <SingleExamCard card={card} standalone={standalone} className={className} />;
+export function ExamCard({ card, open = false, standalone = false, className = "", showTopic = false }) {
+  const inFold = !standalone;
+  const content = card.multi ? <MultiExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} /> : <SingleExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} />;
   if (standalone) return content;
   const tag = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card);
   return (
@@ -401,7 +417,7 @@ export function ExamCard({ card, open = false, standalone = false, className = "
   );
 }
 
-export function SingleExamCard({ card, standalone = false, className = "" }) {
+export function SingleExamCard({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
   const [pick, setPick] = React.useState(null);
   const [showSolution, setShowSolution] = React.useState(false);
   const right = card.options.findIndex(o => o.ok);
@@ -410,13 +426,7 @@ export function SingleExamCard({ card, standalone = false, className = "" }) {
   const src = card.source;
   return (
     <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
-      <div className="exam-head">
-        <span className="tag">{card.practice ? "Øving " + (card.ovNo || "2a") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card)}</span>
-        {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
-        {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "color-mix(in srgb, var(--green) 85%, var(--fg))" }}>Øving, ikke eksamen</span>}
-        <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>
-      </div>
-      <h2>{rt(card.title)}</h2>
+      <ExamHead card={card} inFold={inFold} showTopic={showTopic} />
       <div className="orig">
         <div className="orig-label">Original oppgavetekst</div>
         {card.text.map((p, k) => <p key={k}>{rt(p)}</p>)}
@@ -429,7 +439,7 @@ export function SingleExamCard({ card, standalone = false, className = "" }) {
       </div>
       <ExamSource source={src} />
       {card.note && <p className="small muted">{rt(card.note)}</p>}
-      {card.ownOptions && <p className="small muted">Svaralternativene er laget av meg, ikke fra eksamen. Ett er riktig.</p>}
+      {card.ownOptions && <p className="small muted">Svaralternativene er utarbeidet av Teorem og er ikke fra den originale eksamenen. Ett alternativ er riktig.</p>}
       <p><strong>Velg ett svar:</strong></p>
       <div className="opts">
         {card.options.map((o, k) => {
