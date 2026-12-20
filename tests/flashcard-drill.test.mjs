@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { runtimeCards } from "../src/components/flashcards/Tdt4120LearningAids/runtimeCards.ts";
 import { activeTdt4120CardIds } from "../src/data/flashcards/tdt4120StudyPlan.ts";
-import { buildDrillUnits, cardsOfUnit, choicesFor, unitsToRepeat } from "../src/services/study/flashcardDrill.ts";
+import { buildDrillUnits, cardsOfUnit, choicesFor, drillStepsOf, unitsToRepeat } from "../src/services/study/flashcardDrill.ts";
 import { gradeRuntimeAnswer } from "../src/services/study/runtimeAnswerGrading.ts";
 
 const active = new Set(activeTdt4120CardIds);
@@ -83,4 +83,25 @@ test("repeats wrong answers regardless of the mastery level", () => {
   // a was answered wrong but known well, b was right but rated red, c was only flipped and rated
   // unsure, and d keeps an older red rating without being touched in this session.
   assert.deepEqual(repeat.map((unit) => unit.key), ["a", "c"]);
+});
+
+test("each running time is one step, in its unit's order, and no card is lost", () => {
+  const units = build();
+  const steps = drillStepsOf(units);
+  const expected = units.flatMap(cardsOfUnit).map((card) => card.id);
+  assert.deepEqual(steps.map((step) => step.item.card.id), expected);
+  assert.equal(new Set(steps.map((step) => step.key)).size, steps.length);
+});
+
+test("a grouped algorithm numbers its running times within the group", () => {
+  const steps = drillStepsOf(build({ category: "runtime" })).filter((step) => step.unit.key === "insertion");
+  assert.deepEqual(steps.map((step) => step.position), [1, 2, 3]);
+  assert.ok(steps.every((step) => step.size === 3));
+  assert.equal(new Set(steps.map((step) => step.unitIndex)).size, 1);
+});
+
+test("a theory card is one step of size one, and steps keep their unit index", () => {
+  const steps = drillStepsOf(build({ category: "theory" }));
+  assert.ok(steps.every((step) => step.unit.kind === "theory" && step.size === 1 && step.position === 1));
+  assert.deepEqual(steps.map((step) => step.unitIndex), steps.map((_, index) => index));
 });

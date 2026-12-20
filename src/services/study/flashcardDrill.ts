@@ -241,6 +241,35 @@ export const cardsOfUnit = <Card extends DrillCard>(unit: DrillUnit<Card>): Card
   unit.kind === "runtime" ? unit.items.map(({ card }) => card) : [unit.card];
 
 /**
+ * One card on screen. A grouped algorithm gives one step per running time, in its own order, so the
+ * learner moves between running times with Forrige and Neste. A theory card is one step.
+ * The units themselves are unchanged, so grouping, counts and repetition still work on units.
+ */
+export type DrillStep<Card extends DrillCard = DrillCard> = {
+  key: string;
+  unit: DrillUnit<Card>;
+  /** Index of the unit in the session. */
+  unitIndex: number;
+  item: { label: string; card: Card };
+  /** Position inside the unit, starting at 1, and the number of items in the unit. */
+  position: number;
+  size: number;
+};
+
+export const drillStepsOf = <Card extends DrillCard>(units: readonly DrillUnit<Card>[]): DrillStep<Card>[] =>
+  units.flatMap((unit, unitIndex) => {
+    const items = unit.kind === "runtime" ? unit.items : [{ label: "", card: unit.card }];
+    return items.map((item, index) => ({
+      key: `${unit.key}:${item.card.id}`,
+      unit,
+      unitIndex,
+      item,
+      position: index + 1,
+      size: items.length,
+    }));
+  });
+
+/**
  * Units worth another round. A checked answer counts when it was wrong, whatever the mastery level.
  * A card that was only flipped counts when the learner rated it red or yellow in this session.
  */
