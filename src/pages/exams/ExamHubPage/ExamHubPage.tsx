@@ -218,11 +218,6 @@ function ExamHub({ tab }: { tab: Tab }) {
         <Link to={`${base}/forsok`} className={tab === "forsok" ? "is-current" : undefined} aria-current={tab === "forsok" ? "page" : undefined}>
           Mine eksamensforsøk
         </Link>
-        {examSources.themePath && (
-          <Link className="exam-theme-link" to={`/fag/${subjectId}/${examSources.themePath}`}>
-            Øv etter tema
-          </Link>
-        )}
       </nav>
 
       {error && <p className="attempt-notice attempt-error" role="alert">{error}</p>}

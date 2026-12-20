@@ -32,8 +32,6 @@ export type SubjectConfig = {
     bank?: boolean;
     /** Exam sets written as lecture pages with solutions. */
     lecturePageSets?: boolean;
-    /** Practice by theme, under the subject. Linked from the exam overview when present. */
-    themePath?: string;
   };
 };
 
@@ -47,12 +45,12 @@ export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
     learningAids: { slugPrefix: "runtime-" },
     algorithmBankSegment: "alg",
     inactiveFlashcardFilter: inactiveTdt4120Filter,
-    exams: { bank: true, themePath: "forelesninger/bank/tema" },
+    exams: { bank: true },
   },
   tdt4160: {
     lectureModule: true,
     lectureApp: "tdt4160",
-    exams: { lecturePageSets: true, themePath: "forelesninger/eksamen/tema" },
+    exams: { lecturePageSets: true },
   },
   tma4412: {
     practiceTopicGroups: [

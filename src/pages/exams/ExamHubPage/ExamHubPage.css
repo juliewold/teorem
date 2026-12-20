@@ -225,19 +225,3 @@
   color: #16111f;
 }
 
-/* Øv etter tema er et sekundært valg, så det ligger til høyre på fanelinjen. */
-.exam-hub-tabs a.exam-theme-link {
-  flex: none;
-  margin-left: auto;
-  align-self: center;
-  padding: 0 0 2px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--app-accent);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.exam-theme-link:hover {
-  text-decoration: underline;
-}
