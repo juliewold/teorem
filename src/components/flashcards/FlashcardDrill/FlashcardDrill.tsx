@@ -11,10 +11,15 @@ import { type GradeResult } from "../../../services/study/runtimeAnswerGrading";
 import { RichText } from "../../common/RichText/RichText";
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
 import { FlashcardPlot } from "../FlashcardPlot/FlashcardPlot";
-import { FlashcardFigure } from "../FlashcardPractice/FlashcardPractice";
+import {
+  FlashcardFigure,
+  PracticeActions,
+  PracticeRatingRow,
+  PracticeScreen,
+  PracticeTopBar,
+  type PracticeAction,
+} from "../FlashcardPractice/FlashcardPractice";
 import { renderChoice } from "../FlashcardPractice/cardRendering";
-
-const ratings: [FlashcardLevel, string][] = [["red", "Kan dårlig"], ["yellow", "Usikker"], ["green", "Kan godt"]];
 
 type UnitProps = {
   unit: DrillUnit<DatabaseFlashcard>;
@@ -29,7 +34,11 @@ type UnitProps = {
   onNext: () => void;
 };
 
-/** One algorithm with all its running times, or one theory question. Remounted for every unit. */
+/**
+ * One algorithm with all its running times, or one theory question. Remounted for every unit.
+ * The card keeps a fixed size and scrolls inside itself. The rating row and the action row sit below it,
+ * so they stay in the same place while the learner answers, rates and moves on.
+ */
 const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRate, onNext }: UnitProps) => {
   const items = unit.kind === "runtime" ? unit.items : [{ label: "", card: unit.card }];
   const [choices] = useState(() => items.map(({ card }) => (mode === "flip" ? [] : choicesFor(card))));
@@ -42,11 +51,25 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
   const [grades, setGrades] = useState<GradeResult[] | null>(null);
   const [picked, setPicked] = useState<Record<number, string>>({});
   const [revealed, setRevealed] = useState(false);
+  // Items whose mastery rating has been given during this unit.
+  const [ratedIndexes, setRatedIndexes] = useState<number[]>([]);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
 
   const answered = (index: number) =>
     kinds[index] === "typed" ? grades !== null : kinds[index] === "choice" ? index in picked : revealed;
-  const done = items.every((_, index) => answered(index));
+  const answeredIndexes = items.flatMap((_, index) => (answered(index) ? [index] : []));
+  const done = answeredIndexes.length === items.length;
+
+  // The rating row rates the first answered item that has no rating yet. When all are rated, it changes the last one.
+  const ratingIndex =
+    answeredIndexes.find((index) => !ratedIndexes.includes(index)) ?? answeredIndexes[answeredIndexes.length - 1];
+  const ratingCard = ratingIndex === undefined ? undefined : items[ratingIndex].card;
+
+  const rateItem = (level: FlashcardLevel) => {
+    if (ratingIndex === undefined || !ratingCard) return;
+    setRatedIndexes((current) => (current.includes(ratingIndex) ? current : [...current, ratingIndex]));
+    onRate(ratingCard.id, level);
+  };
 
   const check = () => {
     const results = items.map(({ card }, index) => gradeCardAnswer(typed[index], card));
@@ -69,110 +92,105 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
     onGraded(items[index].card.id, option === items[index].card.answer);
   };
 
+  // The middle action follows the answer method of this unit.
+  const hasTyped = kinds.includes("typed");
+  const hasFlip = kinds.includes("flip");
+  const middle: PracticeAction = done
+    ? { label: hasTyped ? "Svar sjekket" : hasFlip ? "Fasit vist" : "Svar valgt", disabled: true }
+    : hasTyped && grades === null
+      ? { label: "Sjekk svar", onClick: check }
+      : hasFlip && !revealed
+        ? { label: "Vis fasit", onClick: () => setRevealed(true) }
+        : { label: "Velg et svar", disabled: true };
+
   return (
-    <section className="drill-card" aria-label={unit.kind === "runtime" ? unit.title : "Teorispørsmål"}>
-      <p className="flashcard-label">{unit.kind === "runtime" ? "Kjøretider" : "Teorispørsmål"}</p>
-      {unit.kind === "runtime" && <h2>{unit.title}</h2>}
+    <>
+      <div className="flashcard-practice-stage">
+        <section className="flashcard-practice-card drill-card" aria-label={unit.kind === "runtime" ? unit.title : "Teorispørsmål"}>
+          <p className="flashcard-label">{unit.kind === "runtime" ? "Kjøretider" : "Teorispørsmål"}</p>
+          {unit.kind === "runtime" && <h2>{unit.title}</h2>}
 
-      {items.map(({ label, card }, index) => {
-        const grade = grades?.[index];
-        const correct = kinds[index] === "typed" ? grade?.correct : picked[index] === card.answer;
-        const showResult = answered(index);
+          {items.map(({ label, card }, index) => {
+            const grade = grades?.[index];
+            const correct = kinds[index] === "typed" ? grade?.correct : picked[index] === card.answer;
+            const showResult = answered(index);
 
-        return (
-          <div className="drill-item" key={card.id}>
-            {label && <h3>{label}</h3>}
-            <div className="drill-question"><RichText mode="block">{card.question}</RichText></div>
-            <FlashcardPlot figureKey={card.figureKey} />
-            {card.questionImagePath && <FlashcardFigure path={card.questionImagePath} />}
+            return (
+              <div className="drill-item" key={card.id}>
+                {label && <h3>{label}</h3>}
+                <div className="drill-question"><RichText mode="block">{card.question}</RichText></div>
+                <FlashcardPlot figureKey={card.figureKey} />
+                {card.questionImagePath && <FlashcardFigure path={card.questionImagePath} />}
 
-            {kinds[index] === "typed" && (
-              <input
-                ref={(element) => { inputs.current[index] = element; }}
-                className={`drill-input${grade ? (grade.correct ? " drill-input-correct" : " drill-input-wrong") : ""}`}
-                type="text"
-                value={typed[index]}
-                readOnly={grades !== null}
-                autoFocus={index === 0}
-                autoCapitalize="none"
-                autoCorrect="off"
-                autoComplete="off"
-                spellCheck={false}
-                placeholder="f.eks. Theta(n lg n)"
-                aria-label={`${label}: ${card.question}`}
-                onChange={(event) => setTyped((current) => current.map((value, i) => (i === index ? event.target.value : value)))}
-                onKeyDown={(event) => handleEnter(event, index)}
-              />
-            )}
-
-            {kinds[index] === "choice" && (
-              <div className="flashcard-choices" role="group" aria-label="Svaralternativer">
-                {choices[index].map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    className={`flashcard-choice ${!showResult ? "" : option === card.answer ? "flashcard-choice-correct" : option === picked[index] ? "flashcard-choice-wrong" : ""}`}
-                    disabled={showResult}
-                    onClick={() => pick(index, option)}
-                  >
-                    {renderChoice(option)}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {showResult && (
-              <div
-                className={`drill-result${kinds[index] === "flip" ? "" : correct ? " drill-result-correct" : " drill-result-wrong"}`}
-                role="status"
-              >
-                {kinds[index] !== "flip" && (
-                  <strong>{correct ? "✓ Riktig" : `✗ ${grade?.message ?? "Feil"}`}</strong>
+                {kinds[index] === "typed" && (
+                  <input
+                    ref={(element) => { inputs.current[index] = element; }}
+                    className={`drill-input${grade ? (grade.correct ? " drill-input-correct" : " drill-input-wrong") : ""}`}
+                    type="text"
+                    value={typed[index]}
+                    readOnly={grades !== null}
+                    autoFocus={index === 0}
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    autoComplete="off"
+                    spellCheck={false}
+                    placeholder="Skriv svaret, f.eks. Theta(n lg n)"
+                    aria-label={`${label}: ${card.question}`}
+                    onChange={(event) => setTyped((current) => current.map((value, i) => (i === index ? event.target.value : value)))}
+                    onKeyDown={(event) => handleEnter(event, index)}
+                  />
                 )}
-                <div className="drill-answer"><span>Fasit:</span> <RichText mode="block">{card.answer}</RichText></div>
-                {card.answerImagePath && <FlashcardFigure path={card.answerImagePath} />}
-                {card.explanation && <FlashcardExplanation text={card.explanation} />}
-              </div>
-            )}
 
-            {showResult && (
-              <div className="flashcard-rating" role="group" aria-label={label ? `Hvor godt kan du ${label}?` : "Hvor godt kan du dette?"}>
-                {ratings.map(([level, text]) => (
-                  <button
-                    key={level}
-                    type="button"
-                    aria-pressed={progress.get(card.id)?.level === level}
-                    className={`flashcard-rating-button flashcard-rating-${level} ${progress.get(card.id)?.level === level ? "flashcard-rating-current" : ""}`}
-                    disabled={isSaving}
-                    onClick={() => onRate(card.id, level)}
+                {kinds[index] === "choice" && (
+                  <div className="flashcard-choices" role="group" aria-label="Svaralternativer">
+                    {choices[index].map((option) => (
+                      <button
+                        key={option}
+                        type="button"
+                        className={`flashcard-choice ${!showResult ? "" : option === card.answer ? "flashcard-choice-correct" : option === picked[index] ? "flashcard-choice-wrong" : ""}`}
+                        disabled={showResult}
+                        onClick={() => pick(index, option)}
+                      >
+                        {renderChoice(option)}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {showResult && (
+                  <div
+                    className={`drill-result${kinds[index] === "flip" ? "" : correct ? " drill-result-correct" : " drill-result-wrong"}`}
+                    role="status"
                   >
-                    {text}
-                  </button>
-                ))}
+                    {kinds[index] !== "flip" && (
+                      <strong>{correct ? "✓ Riktig" : `✗ ${grade?.message ?? "Feil"}`}</strong>
+                    )}
+                    <div className="drill-answer"><span>Fasit:</span> <RichText mode="block">{card.answer}</RichText></div>
+                    {card.answerImagePath && <FlashcardFigure path={card.answerImagePath} />}
+                    {card.explanation && <FlashcardExplanation text={card.explanation} />}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        );
-      })}
-
-      <div className="drill-actions">
-        {done ? (
-          <button key="next" type="button" className="flashcard-primary-button" autoFocus onClick={onNext}>
-            {isLast ? "Se resultat" : "Neste →"}
-          </button>
-        ) : (
-          <>
-            {kinds.includes("typed") && (
-              <button type="button" className="flashcard-primary-button" onClick={check}>Sjekk svar</button>
-            )}
-            {kinds.includes("flip") && (
-              <button type="button" className="flashcard-primary-button" autoFocus onClick={() => setRevealed(true)}>Vis fasit</button>
-            )}
-            <button type="button" className="flashcard-secondary-button" onClick={onNext}>Hopp over</button>
-          </>
-        )}
+            );
+          })}
+        </section>
       </div>
-    </section>
+
+      <div className="flashcard-practice-controls">
+        <PracticeRatingRow
+          current={ratingCard ? progress.get(ratingCard.id)?.level : undefined}
+          disabled={isSaving || !ratingCard}
+          onRate={rateItem}
+          label={ratingCard ? `Hvor godt kan du ${items[ratingIndex ?? 0].label || "dette"}?` : undefined}
+        />
+
+        <PracticeActions
+          skip={{ label: "Hopp over", onClick: onNext, disabled: done }}
+          middle={middle}
+          next={{ label: isLast ? "Se resultat" : "Neste →", onClick: onNext, disabled: !done }}
+        />
+      </div>
+    </>
   );
 };
 
@@ -199,6 +217,7 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
   const correct = [...graded.values()].filter(Boolean).length;
   const wrong = graded.size - correct;
   const toRepeat = unitsToRepeat(queue, graded, rated, (cardId) => progress.get(cardId)?.level);
+  const position = Math.min(index + 1, queue.length);
 
   const recordGrade = (cardId: string, isCorrect: boolean) => {
     setGraded((current) => new Map(current).set(cardId, isCorrect));
@@ -222,31 +241,27 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
     setRound((current) => current + 1);
   };
 
+  const counter = (
+    <>
+      {position} av {queue.length}
+      {hasScore && (
+        <>
+          {" · "}<span className="drill-score-correct">✓ {correct}</span>{" "}
+          <span className="drill-score-wrong">✗ {wrong}</span>
+        </>
+      )}
+    </>
+  );
+
   return (
-    <main className="page-container">
-      <button type="button" className="flashcard-end-practice" onClick={onExit}>← Avslutt øving</button>
-
-      <div className="flashcard-practice-header">
-        <div>
-          <p className="page-label">Flashcards</p>
-          <h1>{title}</h1>
-        </div>
-        <span className="flashcard-practice-progress">
-          {Math.min(index + 1, queue.length)} av {queue.length}
-          {hasScore && (
-            <>
-              {" · "}<span className="drill-score-correct">✓ {correct}</span>{" "}
-              <span className="drill-score-wrong">✗ {wrong}</span>
-            </>
-          )}
-        </span>
-      </div>
-
-      <div className="flashcard-progress-track">
-        <div className="flashcard-progress-bar" style={{ width: `${(Math.min(index + 1, queue.length) / queue.length) * 100}%` }} />
-      </div>
-
-      {errorMessage && <p className="flashcards-error">{errorMessage}</p>}
+    <PracticeScreen>
+      <PracticeTopBar
+        title={title}
+        onExit={onExit}
+        counter={counter}
+        fraction={queue.length ? position / queue.length : 1}
+        errorMessage={errorMessage}
+      />
 
       {unit ? (
         <DrillUnitCard
@@ -261,19 +276,22 @@ export const FlashcardDrill = ({ title, units, mode, progress, onProgressChange,
           onNext={next}
         />
       ) : (
-        <section className="drill-card drill-summary">
-          <h2>Ferdig!</h2>
-          {hasScore && <p>{correct} riktige og {wrong} feil.</p>}
-          <div className="drill-actions">
-            {toRepeat.length > 0 && (
-              <button type="button" className="flashcard-primary-button" autoFocus onClick={repeatWrong}>
-                {hasScore ? "Øv på feilene" : "Øv på de usikre"} ({toRepeat.length})
-              </button>
-            )}
-            <button type="button" className="flashcard-secondary-button" onClick={onExit}>Til oversikten</button>
-          </div>
-        </section>
+        <div className="flashcard-practice-stage">
+          <section className="flashcard-practice-card drill-card drill-summary">
+            <p className="flashcard-label">Oppsummering</p>
+            <h2>Ferdig!</h2>
+            {hasScore && <p className="drill-summary-score">{correct} riktige og {wrong} feil.</p>}
+            <div className="drill-summary-actions">
+              {toRepeat.length > 0 && (
+                <button type="button" className="flashcard-primary-button" onClick={repeatWrong}>
+                  {hasScore ? "Øv på feilene" : "Øv på de usikre"} ({toRepeat.length})
+                </button>
+              )}
+              <button type="button" className="flashcard-secondary-button" onClick={onExit}>Til oversikten</button>
+            </div>
+          </section>
+        </div>
       )}
-    </main>
+    </PracticeScreen>
   );
 };
