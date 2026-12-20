@@ -15,23 +15,13 @@ type FlashcardTopicOverviewProps = {
   errorMessage: string;
   flashcards: DatabaseFlashcard[];
   progress: Map<string, FlashcardProgress>;
-  /** Opens the practice settings for one tema's cards. */
-  onStartPractice: (title: string, cards: DatabaseFlashcard[]) => void;
 };
 
 /**
- * One panel per tema, in the order of the subject's topics. A panel with cards starts practice
- * for that tema; the settings dialog handles the choices.
+ * One informative panel per tema, in the order of the subject's topics. The panels are not links
+ * and do not start practice; practice per tema is handled by the settings dialog.
  */
-export const FlashcardTopicOverview = ({
-  subjectId,
-  topics,
-  isLoading,
-  errorMessage,
-  flashcards,
-  progress,
-  onStartPractice,
-}: FlashcardTopicOverviewProps) => {
+export const FlashcardTopicOverview = ({ subjectId, topics, isLoading, errorMessage, flashcards, progress }: FlashcardTopicOverviewProps) => {
   // Some courses hide temaer without cards (the support lectures), and never hide a card without a tema.
   const hidesEmptyTopics = subjectConfig(subjectId).hideEmptyTopics === true;
   const withoutTopic = flashcards.filter(({ topicId }) => !topics.some(({ id }) => id === topicId));
@@ -68,22 +58,15 @@ export const FlashcardTopicOverview = ({
           const percent = cards.length === 0 ? 0 : Math.round((counts.green / cards.length) * 100);
 
           return (
-            <li key={key}>
-              <button
-                type="button"
-                className="flashcard-topic-panel"
-                disabled={cards.length === 0}
-                onClick={() => onStartPractice(title, cards)}
-              >
-                <span className="flashcard-topic-name">{title}</span>
+            <li key={key} className="flashcard-topic-panel">
+              <p className="flashcard-topic-name">{title}</p>
 
-                <span className="flashcard-topic-meta">
-                  <span>{cards.length === 0 ? "Flashcards kommer" : `${cards.length} kort`}</span>
-                  {cards.length > 0 && <span>{percent} % kan godt</span>}
-                </span>
+              <div className="flashcard-topic-meta">
+                <span>{cards.length === 0 ? "Flashcards kommer" : `${cards.length} kort`}</span>
+                {cards.length > 0 && <span>{percent} % kan godt</span>}
+              </div>
 
-                {cards.length > 0 && <FlashcardSegmentBar counts={counts} inline />}
-              </button>
+              {cards.length > 0 && <FlashcardSegmentBar counts={counts} />}
             </li>
           );
         })}

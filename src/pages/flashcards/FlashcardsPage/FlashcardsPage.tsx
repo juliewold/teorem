@@ -217,21 +217,6 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
   const subjectTitle = subjectId?.toUpperCase() ?? "Hele faget";
   const hasFlashcards = !isLoadingFlashcards && !errorMessage && flashcards.length > 0;
 
-  // Exam sub-tasks, so practice can follow an exam task instead of the curriculum structure.
-  const examTaskGroups = (() => {
-    const groups = new Map<string, DatabaseFlashcard[]>();
-
-    flashcards.forEach((flashcard) => {
-      if (!flashcard.examTask) return;
-
-      groups.set(flashcard.examTask, [...(groups.get(flashcard.examTask) ?? []), flashcard]);
-    });
-
-    return Array.from(groups.entries())
-      .map(([label, cards]) => ({ label, flashcards: cards }))
-      .sort((first, second) => first.label.localeCompare(second.label, "nb"));
-  })();
-
   return (
     <main className="page-container">
 
@@ -268,32 +253,7 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
           errorMessage={topicsError}
           flashcards={flashcards}
           progress={progress}
-          onStartPractice={openPractice}
         />
-      )}
-
-      {hasFlashcards && examTaskGroups.length > 0 && (
-        <section className="flashcard-exam-tasks" aria-labelledby="flashcard-exam-title">
-          <h2 id="flashcard-exam-title" className="flashcard-exam-heading">Eksamensoppgaver</h2>
-
-          <ul className="flashcard-exam-task-list">
-            {examTaskGroups.map((group) => (
-              <li key={group.label} className="flashcard-exam-task-row">
-                <span className="flashcard-exam-task-name">{group.label}</span>
-
-                <span className="flashcard-exam-task-count">{group.flashcards.length} kort</span>
-
-                <button
-                  type="button"
-                  className="flashcard-exam-task-button"
-                  onClick={() => openPractice(group.label, group.flashcards)}
-                >
-                  Øv på oppgaven
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
 
       {practiceSetup && (
