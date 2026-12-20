@@ -229,6 +229,8 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
 
   // Multiple-choice cards are answered, not flipped. Other cards flip between question and answer.
   const isMultipleChoice = flashcard.multipleChoice;
+  // Ordinary flip cards: neither multiple choice nor a learning card.
+  const isFlipCard = !isMultipleChoice && !learningAids;
   const hasChosen = selectedIndex !== null;
   const wasCorrect = hasChosen && selectedIndex === correctIndex;
   // Multiple-choice explanations are shown inside the feedback box instead.
@@ -237,7 +239,8 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
   const cardClassName = [
     "flashcard-practice-card",
     learningAids ? "flashcard-practice-card--learning" : "",
-    framed && usesCentredLayout(flashcard) ? "flashcard-practice-card--centred" : "",
+    // Ordinary flip cards centre the side that shows, whatever its length. Other cards centre only when they are short.
+    framed && isFlipCard ? "flashcard-practice-card--flip" : framed && usesCentredLayout(flashcard) ? "flashcard-practice-card--centred" : "",
     progress ? `flashcard-card-${progress.level}` : "",
     isFlipped && !isMultipleChoice ? "flashcard-practice-card--answer" : "",
     shownText.length > LONG_TEXT_LENGTH ? "flashcard-practice-card--long" : "",
@@ -274,11 +277,6 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
       )}
     </>
   );
-
-  // The answer action only exists where a card has something to show: flip cards before the flip.
-  // Multiple-choice cards are answered by choosing an option, so they have none.
-  const middle: PracticeAction | undefined =
-    isMultipleChoice || isFlipped ? undefined : { label: "Vis fasit", onClick: flip };
 
   const content = (
     <>
@@ -320,6 +318,16 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
     </>
   );
 
+  // Ordinary flip cards get a keyed face, so each side plays the short turn when it appears.
+  // Multiple-choice cards and the topic page keep their markup.
+  const face = framed && !isMultipleChoice ? (
+    <div key={isFlipped ? "back" : "front"} className="flashcard-face">{content}</div>
+  ) : content;
+
+  // The explanations and choices of a multiple-choice card or a learning card are controls, so a click there must not flip.
+  // Ordinary flip cards flip on any click, also on the explanation.
+  const feedbackIsInteractive = !isFlipCard;
+
   // In the practice screen the question and the feedback are two parts of the card, so the feedback never moves the question.
   const card = (
     <div
@@ -332,8 +340,12 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
     >
       {framed ? (
         <>
-          <div className="flashcard-card-main">{content}</div>
-          <div className="flashcard-card-extras" onClick={stopCardEvent} onKeyDown={stopCardEvent}>
+          <div className="flashcard-card-main">{face}</div>
+          <div
+            className="flashcard-card-extras"
+            onClick={feedbackIsInteractive ? stopCardEvent : undefined}
+            onKeyDown={feedbackIsInteractive ? stopCardEvent : undefined}
+          >
             {feedbackBlock}
           </div>
         </>
@@ -354,10 +366,7 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
         <PracticeRatingRow current={progress?.level} disabled={isSaving} onRate={onRate} />
 
         {navigation && (
-          <PracticeActions
-            middle={middle}
-            next={{ label: navigation.nextLabel, onClick: navigation.onNext }}
-          />
+          <PracticeActions next={{ label: navigation.nextLabel, onClick: navigation.onNext }} />
         )}
       </div>
     </>

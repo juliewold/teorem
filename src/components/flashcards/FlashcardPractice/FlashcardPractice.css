@@ -447,7 +447,7 @@ main.flashcard-practice-page {
 }
 
 .flashcard-practice-screen .flashcard-practice-card h2,
-.flashcard-practice-screen .flashcard-practice-card > .flashcard-card-title,
+.flashcard-practice-screen .flashcard-practice-card .flashcard-card-title,
 .flashcard-practice-screen .flashcard-practice-card .drill-question {
   width: 100%;
   margin: 0;
@@ -465,7 +465,7 @@ main.flashcard-practice-page {
 
 /* The answer side of a flipped card is smaller and lighter than the question. */
 .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer > .flashcard-card-title {
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer .flashcard-card-title {
   font-size: 18px;
   font-weight: 500;
   line-height: 1.5;
@@ -504,6 +504,65 @@ main.flashcard-practice-page {
 
 .flashcard-practice-screen .flashcard-card-extras > :first-child {
   margin-top: 0;
+}
+
+/* Ordinary flip cards: the whole card is one button. A click, a tap, or Enter/Space turns it. */
+.flashcard-practice-screen .flashcard-practice-card[role="button"] {
+  cursor: pointer;
+  user-select: none;
+}
+
+.flashcard-practice-screen .flashcard-practice-card[role="button"]:focus-visible {
+  outline: 2px solid var(--theme-accent, #7c3aed);
+  outline-offset: 3px;
+}
+
+/*
+ * Ordinary flip cards centre the side that is showing, both ways, at every width. The explanation sits
+ * below it. A long side scrolls inside the card, so the centring stays in place.
+ */
+.flashcard-practice-screen .flashcard-practice-card--flip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0;
+  justify-content: stretch;
+}
+
+.flashcard-practice-screen .flashcard-practice-card--flip > .flashcard-card-main {
+  grid-row: 2;
+  text-align: center;
+}
+
+.flashcard-practice-screen .flashcard-practice-card--flip > .flashcard-card-extras {
+  grid-row: 3;
+  align-self: stretch;
+  min-height: 0;
+  overflow-y: auto;
+  text-align: left;
+}
+
+/* A short, quiet turn when the card changes side. The new side comes in from the edge. */
+.flashcard-practice-screen .flashcard-face {
+  animation: flashcard-face-turn 240ms ease-out;
+}
+
+@keyframes flashcard-face-turn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-60deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard-practice-screen .flashcard-face {
+    animation: none;
+  }
 }
 
 @media (min-width: 701px) {
@@ -680,7 +739,7 @@ main.flashcard-practice-page {
   }
 
   .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
-  .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer > .flashcard-card-title {
+  .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer .flashcard-card-title {
     font-size: 16px;
   }
 
