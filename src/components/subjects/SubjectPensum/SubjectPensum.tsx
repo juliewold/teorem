@@ -12,10 +12,9 @@ type SubjectPensumProps = {
   groups: PensumGroup[];
   loading: boolean;
   error: boolean;
-  /** The full structure view, such as the lecture overview or the tema page. */
-  allHref: string;
-  /** Label for the link to the full structure view. */
-  allLabel: string;
+  /** A fuller structure view, such as the tema page with formulas and concepts. Lecture subjects have none:
+   * this list is their table of contents. */
+  all?: { href: string; label: string };
   link: (path: string) => string;
   /** Units that are marked as reviewed by the signed-in user. */
   reviewed?: Set<string>;
@@ -44,7 +43,7 @@ function itemProgress(item: PensumItem, topicProgress?: Map<string, Progress>): 
  * Each card previews its first teaching themes and can open the full list. Supporting material comes last,
  * unnumbered and apart from the pensum.
  */
-export function SubjectPensum({ groups, loading, error, allHref, allLabel, link, reviewed, topicProgress }: SubjectPensumProps) {
+export function SubjectPensum({ groups, loading, error, all, link, reviewed, topicProgress }: SubjectPensumProps) {
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
   const toggle = (id: string) => setOpen(current => {
     const next = new Set(current);
@@ -66,7 +65,7 @@ export function SubjectPensum({ groups, loading, error, allHref, allLabel, link,
   return <section className="subject-toc" id="pensum" aria-labelledby="subject-toc-title">
     <header className="subject-toc-header">
       <h2 id="subject-toc-title">Innhold</h2>
-      {groups.length > 0 && <Link to={link(allHref)} className="subject-toc-all">{allLabel}</Link>}
+      {all && groups.length > 0 && <Link to={link(all.href)} className="subject-toc-all">{all.label}</Link>}
     </header>
 
     {error ? <p role="alert" className="subject-toc-message">Kunne ikke hente pensumstrukturen.</p>
@@ -75,7 +74,7 @@ export function SubjectPensum({ groups, loading, error, allHref, allLabel, link,
       : <>
         <ol className="subject-toc-grid">{numbered.map(({ item, group }, index) => card(item, group, index + 1))}</ol>
         {supporting.map(group => <div key={group.id} className="subject-toc-supporting">
-          <h3 className="subject-toc-group-title">{group.title} <span className="subject-toc-note">Ikke ordinært eksamenspensum</span></h3>
+          <h3 className="subject-toc-group-title">{group.title} {group.note && <span className="subject-toc-note">{group.note}</span>}</h3>
           <ul className="subject-toc-grid">{group.items.map(item => card(item, group))}</ul>
         </div>)}
       </>}

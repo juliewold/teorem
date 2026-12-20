@@ -36,6 +36,8 @@ export type PensumGroup = {
   color?: string;
   /** Supporting material that is not ordinary exam curriculum. Shown apart from the pensum. */
   supporting?: boolean;
+  /** A short note next to the group title, such as why the material is supporting. */
+  note?: string;
   items: PensumItem[];
 };
 
@@ -72,7 +74,7 @@ function tdt4120Groups(): PensumGroup[] {
   });
   // The supporting lectures 2a and 2b are not ordinary exam curriculum, so they get their own group after the pensum.
   const groups: PensumGroup[] = LECTURE_GROUPS.map(group => ({ id: group.name, title: group.name, color: group.color, items: items(group.nos) }));
-  groups.push({ id: "stottelitteratur", title: "Støttelitteratur", supporting: true, items: items(SUPPORT_NOS) });
+  groups.push({ id: "stottelitteratur", title: "Støttelitteratur", supporting: true, note: "Ikke ordinært eksamenspensum", items: items(SUPPORT_NOS) });
   return groups.filter(group => group.items.length > 0);
 }
 
@@ -84,7 +86,15 @@ function tdt4160Groups(): PensumGroup[] {
     path: `forelesninger/${lecture.key}`,
     themes: lectureThemes("tdt4160", lecture.key, `forelesninger/${lecture.key}`),
   }));
-  return items.length ? [{ id: "forelesninger", title: "Forelesninger", items }] : [];
+  if (!items.length) return [];
+  // «Forstå faget» is an introduction recommended before the first lecture. It is not a lecture, so it is
+  // listed apart from the pensum. The path is FORSTA_FAGET_KEY in tdt4160-forelesninger/forsta-faget, which is not
+  // imported here because that module carries the whole page (tests/subject-page-links.test.mjs checks it).
+  return [
+    { id: "forelesninger", title: "Forelesninger", items },
+    { id: "stottelitteratur", title: "Støttelitteratur", supporting: true, note: "Anbefalt før forelesning 1",
+      items: [{ id: "forsta-faget", title: "Forstå faget", path: "forelesninger/forsta-faget" }] },
+  ];
 }
 
 function unitGroups(units: CurriculumUnit[]): PensumGroup[] {

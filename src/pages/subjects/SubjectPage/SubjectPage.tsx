@@ -15,6 +15,7 @@ import { getSubjectFeatures } from "../../../data/subjectFeatures";
 import { useFeaturePublications } from "../../../hooks/useFeaturePublications";
 import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
 import { hasStaticLectures } from "../../../services/subjects/subjectContent";
+import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import { useSubjectPensum } from "../../../hooks/useSubjectPensum";
 import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
 import { useCurriculumProgress } from "../../../hooks/useCurriculumProgress";
@@ -87,9 +88,15 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
     ...feature, published: publications?.get(feature.id) === true,
   }));
   const resourceFeatures = features.filter(feature => feature.id !== "curriculum");
-  // The pensum summary belongs to the lecture module, so it follows the pensum's visibility.
-  const summaryItems = hasStaticLectures(subjectId) && curriculumVisible
-    ? [{ id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true }] : [];
+  // Pages in the lecture module follow the pensum's visibility. TDT4160 keeps its exam bank there too;
+  // the bank also lists the exam sets with solutions. TDT4120's banks are separate features.
+  const lectureApp = subjectConfig(subjectId).lectureApp;
+  const summaryItems = !curriculumVisible ? []
+    : hasStaticLectures(subjectId) ? [{ id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true }]
+    : lectureApp === "tdt4160" ? [
+      { id: "exam_bank", title: "Eksamensbanken", path: "forelesninger/eksamen", published: true },
+      { id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true },
+    ] : [];
   const resources = [...resourceFeatures.filter(feature => feature.published), ...summaryItems]
     .sort((a, b) => resourceRank(a.id) - resourceRank(b.id));
   // Features that are not published yet are only shown to admins, who can open them before students see them.
@@ -165,7 +172,7 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
 
       {ready && <div className={`subject-overview-body${hasPensum && hasResources ? " is-split" : ""}`}>
         {hasPensum && <SubjectPensum groups={pensum.groups} loading={pensum.loading} error={pensum.error}
-          allHref={pensum.allPath} allLabel={pensum.allPath === "forelesninger" ? "Alle forelesninger" : "Alle temaer"}
+          all={pensum.allPath === "forelesninger" ? undefined : { href: pensum.allPath, label: "Alle temaer" }}
           link={link} reviewed={pensum.trackable ? reviewed.completed : undefined}
           topicProgress={signedIn ? topicMap(progressData.topicProgress) : undefined} />}
 
