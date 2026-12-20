@@ -29,7 +29,6 @@ export const FlashcardSegmentBar = ({ counts }: { counts: FlashcardLevelCounts }
 /** Progress for the whole subject: a percentage ring, the segmented line and a legend with card counts. */
 export const FlashcardProgressSummary = ({ counts }: { counts: FlashcardLevelCounts }) => {
   const percent = counts.total === 0 ? 0 : Math.round((counts.green / counts.total) * 100);
-  const countOf = { green: counts.green, yellow: counts.yellow, red: counts.red, unrated: counts.unrated };
 
   return (
     <section className="flashcard-progress-summary" aria-label="Fremdrift">
@@ -55,7 +54,7 @@ export const FlashcardProgressSummary = ({ counts }: { counts: FlashcardLevelCou
 
       <div className="flashcard-progress-body">
         <p className="flashcard-progress-headline">
-          {counts.green} av {counts.total} kort kan godt
+          {counts.green} av {counts.total} kort mestret
         </p>
 
         <FlashcardSegmentBar counts={counts} />
@@ -64,7 +63,7 @@ export const FlashcardProgressSummary = ({ counts }: { counts: FlashcardLevelCou
           {levels.map(({ key, label }) => (
             <li key={key}>
               <span className={`flashcard-legend-dot flashcard-legend-${key}`} aria-hidden="true" />
-              {label} <strong>{countOf[key]}</strong>
+              {label} <strong>{counts[key]}</strong>
             </li>
           ))}
         </ul>
