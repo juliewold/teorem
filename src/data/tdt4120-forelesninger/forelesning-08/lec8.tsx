@@ -3,6 +3,7 @@ import { ExamSection, RuntimeDerivation } from "../shared/felles-komponenter";
 import { NodeVerdier, TabellBoks, rt8 as rt } from "./lec8-farger";
 import "./lec8.css";
 import { Graph, SimBFS, SimPrintPath, SimDFS, SimTopo, SimSCC, SimSCCFeil, SimH9, TreKoer, EDGE, EX_V, EX_ADJ, EX_POS, EX_EDGES } from "./lec8-slide-sim";
+import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Forelesning 8: Traversering av grafer ----------
 // Pensum: innledningen til del VI, kap. 20 (CLRS) og appendiks F. Læringsmål H1–H9 står i oversikten.
@@ -11,10 +12,7 @@ import { Graph, SimBFS, SimPrintPath, SimDFS, SimTopo, SimSCC, SimSCCFeil, SimH9
 // Sammenleggbar boks: innholdet er lukket til leseren åpner den.
 function Fordyp({ tittel, children }) {
   return (
-    <details className="fl-fold">
-      <summary>{rt(tittel)}</summary>
-      <div className="fl-fold-body">{children}</div>
-    </details>
+    <LectureFold title={rt(tittel)}>{children}</LectureFold>
   );
 }
 

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
 
 // Oppgavekort for eksamensoppgaver og illustrasjoner i TDT4160. Samme prinsipp som i Algdat (`Eks` i `felles-losning.tsx`):
 // hele oppgaven er sammenleggbar, og den er lukket som standard. Studenten åpner den ved å trykke på overskriften.
@@ -20,12 +21,10 @@ export function Oppgavekort({ kilde, tittel, type = "eksamen", merke, oppgave, k
 }) {
   const illustrasjon = type === "illustrasjon";
   return (
-    <details className={`t4160-oppgave${illustrasjon ? " t4160-oppgave-ill" : ""}`}>
-      <summary>
-        <span className="t4160-oppgave-kilde">{kilde}</span>
-        <span className="t4160-oppgave-tittel">{tittel}</span>
-        <span className="t4160-oppgave-merke">{merke ?? (illustrasjon ? "Illustrasjon, ikke eksamensoppgave" : "Parafrasert eksamensoppgave")}</span>
-      </summary>
+    <LectureFold className="t4160-oppgave" tag={kilde} ownTag={illustrasjon} title={<>
+      <span className="t4160-oppgave-tittel">{tittel}</span>{" "}
+      <span className="t4160-oppgave-merke">{merke ?? (illustrasjon ? "Illustrasjon, ikke eksamensoppgave" : "Parafrasert eksamensoppgave")}</span>
+    </>}>
       <div className="t4160-oppgave-kropp">
         <div className="t4160-oppgave-tekst">{oppgave}</div>
         {kunne.length > 0 && (
@@ -37,6 +36,6 @@ export function Oppgavekort({ kilde, tittel, type = "eksamen", merke, oppgave, k
           <div>{svar}</div>
         </div>
       </div>
-    </details>
+    </LectureFold>
   );
 }

@@ -611,7 +611,7 @@ export function AlgPage({ slug }) {
       {cards.length > 0 && (
         <details className="alg-eksamen">
           <summary>Eksamensoppgaver om denne algoritmen ({cards.length})</summary>
-          {cards.map(c => <ExamCard key={c.id} card={c} />)}
+          {cards.map(c => <ExamCard key={c.id} card={c} showTopic />)}
         </details>
       )}
       <nav className="alg-nav-bottom" aria-label="Forrige og neste algoritme">

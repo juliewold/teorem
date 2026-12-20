@@ -1,0 +1,162 @@
+/* Shared design standard for the teaching on a topic page (.lec-body), in every subject.
+   - Text reads in one column (--lec-read-w). Figures, tables and simulations keep the full content width.
+   - Headings and dividers are quiet: thin lines, no coloured frames.
+   - Collapsible sections (.lec-fold) look like the sections on the lecture overview.
+   Colours come from the lecture stylesheet (--fg, --muted, --line, --accent), so light and dark mode follow. */
+
+.fl-root .lec-body {
+  --lec-read-w: 46rem;
+}
+
+/* Reading width for running text in the topic flow. Wider elements (figures, tables, simulations) are not touched. */
+.fl-root .lec-body > div > :is(p, ul, ol, h3, h4, .rule),
+.fl-root .lec-body > div > section > :is(p, ul, ol, h3, h4, .rule),
+.fl-root .lec-body > div > section > section > :is(p, ul, ol, h3, h4, .rule),
+.fl-root .lec-fold-body > :is(p, ul, ol, h4, .rule) {
+  max-width: var(--lec-read-w);
+}
+
+.fl-root .lec-body p { max-width: var(--lec-read-w); line-height: 1.6; }
+
+/* A wide table scrolls sideways inside the block that holds it, so the lesson page itself does not. */
+.fl-root div:has(> table) { overflow-x: auto; }
+
+/* Flex and grid children may shrink, so a wide block inside them scrolls instead of widening the column. */
+.fl-root .lec-body :is(div, section) { min-width: 0; }
+
+/* Figures never wider than the column; the pipeline diagram keeps its own scroll box. */
+.fl-root .lec-body svg { max-width: 100%; min-width: 0; }
+.fl-root .lec-body .t4160-kl-scroll svg { max-width: none; }
+
+/* Headings inside the teaching: one size per level, a thin divider under section headings. */
+.fl-root .lec-body h3 {
+  margin: 2rem 0 0.6rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.fl-root .lec-body h4 { margin: 1.25rem 0 0.4rem; font-size: 1rem; line-height: 1.35; }
+
+/* A rule of thumb or key point: a quiet bar in the teaching colour, no filled card. */
+.fl-root .lec-body .rule {
+  margin: 14px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+  background: color-mix(in srgb, var(--teal-soft) 60%, transparent);
+}
+
+/* ---------- Collapsible sections ---------- */
+
+.fl-root details.lec-fold {
+  margin: 20px 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  min-width: 0;
+}
+
+/* Folds that follow each other read as one list. */
+.fl-root details.lec-fold + details.lec-fold { margin-top: -20px; border-top: 0; }
+
+.fl-root details.lec-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  list-style: none;
+  cursor: pointer;
+  color: var(--fg);
+  font-weight: 650;
+}
+
+.fl-root details.lec-fold > summary::-webkit-details-marker { display: none; }
+
+/* Chevron, drawn with borders so it needs no icon in the markup. Points right when closed, down when open. */
+.fl-root details.lec-fold > summary::before {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  margin: 0 6px 0 4px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.fl-root details.lec-fold[open] > summary::before { transform: rotate(45deg); }
+.fl-root details.lec-fold > summary::after { content: none; }
+.fl-root details.lec-fold > summary:hover { color: var(--accent); }
+
+.fl-root details.lec-fold > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The content of an open fold sits under the title, without a frame of its own. */
+.fl-root details.lec-fold > :not(summary) {
+  margin: 0;
+  padding: 4px 0 18px 24px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.fl-root .lec-fold-title { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
+
+/* A task card inside a fold loses its own frame: the fold is the frame. */
+.fl-root .lec-fold-body > .card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Source labels in a fold title: an original exam task is marked in the accent colour, own material in grey. */
+.fl-root .lec-fold-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.fl-root .lec-fold-tag.is-own {
+  background: none;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 600;
+}
+
+/* ---------- Simulation controls ---------- */
+
+/* Play and pause share one button. Both labels take up space, so the buttons after it never move. */
+.lec-sim-toggle { display: inline-grid; }
+.lec-sim-toggle > span { grid-area: 1 / 1; text-align: center; }
+.lec-sim-toggle > [aria-hidden="true"] { visibility: hidden; }
+
+/* Step counters keep their width while the number changes, also when they sit between two buttons. */
+.fl-root .lec-body :is(.counter, button + span:has(+ button)) { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 599px) {
+  .fl-root details.lec-fold > :not(summary) { padding-left: 0; }
+  .fl-root .lec-body h3 { margin-top: 1.6rem; }
+}

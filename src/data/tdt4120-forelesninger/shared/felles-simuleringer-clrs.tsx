@@ -6,6 +6,7 @@ import { AlgoBoard, colX, spanX, useSteps } from "./felles-algoritmeboard";
 import { CL } from "./felles-farger";
 import { VizLegend } from "./felles-algoritmevisualisering";
 import { ReservertHoyde } from "./felles-stabil-hoyde";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Algoritmesimuleringer med original pseudokode (CLRS / pensum) ----------
 // Hver simulering følger pseudokoden linje for linje. Den aktive linjen markeres,
@@ -166,7 +167,7 @@ export function AlgoPlayer({ title, steps, render, codeLines, legend, start, int
             <div className="row" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
               <button onClick={S.reset} style={{ minHeight: 34 }}>⏮ Start på nytt</button>
               <button onClick={S.prev} disabled={cur === 0} style={{ minHeight: 34 }}>◀ Forrige steg</button>
-              <button onClick={() => S.setPlay(!S.play)} style={{ minHeight: 34 }}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+              <button onClick={() => S.setPlay(!S.play)} style={{ minHeight: 34 }}><SimPlayLabel playing={S.play} /></button>
               <button onClick={S.next} disabled={cur >= list.length - 1} style={{ minHeight: 34 }}>Neste steg ▶</button>
               <button onClick={S.end} style={{ minHeight: 34 }}>⏭ Siste steg</button>
               <select value={S.speed} onChange={e => S.setSpeed(Number(e.target.value))} style={{ minHeight: 34 }} aria-label="Hastighet">

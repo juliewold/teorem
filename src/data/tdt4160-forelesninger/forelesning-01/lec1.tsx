@@ -15,7 +15,7 @@ import { FigurMaskintyper, IdeAbstraksjon, IdeHierarki, IdeParallell, IdePrediks
 
 function Svar({ sporsmal, children }: { sporsmal: string; children: ReactNode }) {
   return (
-    <details className="t4160-svar">
+    <details className="t4160-svar lec-fold">
       <summary>{sporsmal}</summary>
       <div>{children}</div>
     </details>

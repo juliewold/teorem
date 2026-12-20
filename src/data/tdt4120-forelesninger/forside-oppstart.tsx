@@ -19,7 +19,8 @@ import { mathifyRoot } from "./shared/felles-komponenter";
 import { ExamBank } from "./eksamen/eksamensbank";
 import { PensumOppsummering } from "./pensumoppsummering";
 import { OverviewPage } from "./oversikt";
-import { LaeringsmalForTema } from "./shared/laeringsmal-boks";
+import { laeringsmalForTema } from "./laeringsmal";
+import { LectureOverviewHeader, LectureTopicGoals } from "../../components/lecture/LectureOverview/LectureOverview";
 import { AlgBank, AlgPage } from "./algoritmebank/algoritmebanken";
 
 import { COURSE_LECTURES, ORDINARY_LECTURES } from "./lectureIndex";
@@ -210,25 +211,28 @@ function LectureWithProgress({ userId, lecKey, theme }) {
   );
 
   return (
-    <LectureLayout heading={`Forelesning ${L.no}: ${L.title}`} backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
+    <LectureLayout backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
       sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
-      {cur && <h2 className="lec-title">{cur.numbered === false ? cur.title : `Tema ${temaNummer(cur)}: ${cur.title}`}</h2>}
+      {cur && <LectureOverviewHeader title={cur.title}
+        kicker={cur.numbered === false ? `Forelesning ${L.no}` : `Forelesning ${L.no} · Tema ${temaNummer(cur)}`} />}
       {cur ? (
         <div key={lecKey + "-" + idx} className="lec-body">
-          {cur.title !== "Eksamensrepetisjon" && <LaeringsmalForTema lecKey={lecKey} temaId={cur.id} />}
+          {cur.title !== "Eksamensrepetisjon" && <LectureTopicGoals goals={laeringsmalForTema(lecKey, cur.id).map(mal => ({
+            code: mal.kode, text: mal.tekst, priority: !!mal.prio, note: mal.merk,
+          }))} />}
           <Comp />
           <LectureTopicFooter
             progress={<LectureTopicProgress progress={topicProgress.get(progressKey(cur))} ready={topicProgress.ready}
               savingCompleted={topicProgress.isSaving(progressKey(cur), "completed")}
               savingRating={topicProgress.isSaving(progressKey(cur), "rating")} error={topicProgress.error}
               onChange={change => void topicProgress.change(progressKey(cur), change)} />}
-            previous={prevHref ? { href: prevHref, label: idx === 0 ? "Forrige (oversikt)" : "Forrige tema" } : undefined}
+            previous={prevHref ? { href: prevHref, label: idx === 0 ? "Oversikten" : "Forrige tema" } : undefined}
             next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
         </div>
       ) : (
-        <div key={lecKey + "-overview"}>
+        <div key={lecKey + "-overview"} className="lec-ov">
           <OverviewPage lecKey={lecKey} base={base} error={topicProgress.error} />
-          <LectureTopicFooter next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
+          <LectureTopicFooter next={nextHref ? { href: nextHref, label: "Start undervisningen" } : undefined} />
         </div>
       )}
     </LectureLayout>

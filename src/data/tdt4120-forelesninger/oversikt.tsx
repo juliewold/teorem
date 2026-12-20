@@ -4,6 +4,20 @@ import { getLectures } from "./registry";
 import { LAERINGSMAL_PER_FORELESNING } from "./laeringsmal";
 import { FL_BASE } from "./routes";
 import { temaNummer } from "./temaNavigasjon";
+import { COURSE_LECTURES } from "./lectureIndex";
+import {
+  LectureGoalList, LectureOverviewFigure, LectureOverviewHeader, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections,
+} from "../../components/lecture/LectureOverview/LectureOverview";
+import { BruteFigur } from "./forelesning-01/lec1-intro";
+import { DirectFig } from "./forelesning-02a/lec2a-sim";
+import { StabilFig } from "./forelesning-04/lec4";
+import { DelinstansFig } from "./forelesning-06/lec6-figurer";
+import { CoinFig } from "./forelesning-07/lec7-figurer";
+import { SpenntreFig } from "./forelesning-09/lec9-sim";
+import { RaskesteVeiFig } from "./forelesning-10/lec10-figurer";
+import { GrafMatrisFig } from "./forelesning-11/lec11-figurer";
+import { N13KlasseFig } from "./forelesning-13/lec13-figurer";
+import { N14ChainFig } from "./forelesning-14/lec14";
 
 // ---------- Oversiktssider: første side i hver forelesning (etter mønster fra Oversikt.pdf) ----------
 // Hver forelesning har: hva den handler om, spørsmålet den svarer på, og en tabell med begrepene.
@@ -103,34 +117,53 @@ export const LEC_MAP = {
 
 export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", "c-green", "c-amber", "c-sky"];
 
-// Standard for oversiktssiden (fra forelesning 4): læringsmålene fra pensumheftet, med original ordlyd, nummer og
-// prioritet (!), og en lenke til temaet der målet undervises. Temaoversikten er ikke gjentatt.
-// Temanavigasjonen ligger i sidepanelet, så temaene vises ikke her på nytt.
+// Figuren som vises på oversiktssiden. Bare forelesninger der én statisk figur gir et godt bilde av stoffet har en.
+// Figurene gjenbrukes fra temaene (ingen nye figurer).
+const OVERVIEW_FIGURE = {
+  "1": BruteFigur,
+  "2a": DirectFig,
+  "4": StabilFig,
+  "6": DelinstansFig,
+  "7": CoinFig,
+  "9": SpenntreFig,
+  "10": RaskesteVeiFig,
+  "11": GrafMatrisFig,
+  "13": N13KlasseFig,
+  "14": N14ChainFig,
+};
+
+// Standard for oversiktssiden (felles for fagene, se components/lecture/LectureOverview): overskrift, kort introduksjon,
+// én kompakt figur der det gir mening, og lukkede seksjoner for læringsmål og pensum. Læringsmålene har pensumheftets
+// ordlyd, nummer og prioritet (!), merknader og lenker til temaene der de undervises.
 function GoalOverview({ o, L, base, lecKey, error }) {
   const labelOf = id => { const t = L.themes.find(x => x.id === id); return !t ? String(id) : t.numbered === false ? t.title : temaNummer(t) + ". " + t.title; };
-  const goals = LAERINGSMAL_PER_FORELESNING[lecKey] || [];
+  const goals = (LAERINGSMAL_PER_FORELESNING[lecKey] || []).map(g => ({
+    code: g.kode,
+    priority: !!g.prio,
+    text: g.tekst,
+    note: g.merk,
+    links: (g.temaer || []).map(t => ({ href: base + "/" + t, label: labelOf(t) })),
+  }));
+  const Figure = OVERVIEW_FIGURE[lecKey];
   return (
-    <div>
-      {o.intro && <p className="lead" style={{ marginTop: 6 }}>{o.intro}</p>}
-      {o.showQ && o.q && <div className="rule"><b>Spørsmålet vi svarer på:</b> {o.q}</div>}
+    <>
+      <LectureOverviewIntro>
+        {o.intro && <p>{o.intro}</p>}
+        {o.showQ && o.q && <p className="lec-ov-question"><b>Spørsmålet vi svarer på:</b> {o.q}</p>}
+      </LectureOverviewIntro>
+      {Figure && <LectureOverviewFigure><Figure /></LectureOverviewFigure>}
       {error && <p className="lecture-progress-error" role="alert">{error}</p>}
-      <h3>Læringsmål (pensumheftet 2026)</h3>
-      <table className="tab goals">
-        <colgroup><col style={{ width: "4.5rem" }} /><col /><col style={{ width: "11rem" }} /></colgroup>
-        <thead><tr><th>Mål</th><th>Læringsmål</th><th>Tema</th></tr></thead>
-        <tbody>
-          {goals.map(g => (
-            <tr key={g.kode}>
-              <td style={{ fontWeight: 800, whiteSpace: "nowrap" }}>{g.prio ? "! " : ""}{g.kode}</td>
-              <td>{g.tekst}{g.merk && <div className="small muted" style={{ marginTop: 3 }}>{g.merk}</div>}</td>
-              <td>{(g.temaer || []).map(t => <div key={t}><a href={base + "/" + t} style={{ fontWeight: 800, textDecoration: "none" }}>{labelOf(t)}</a></div>)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="small muted" style={{ marginTop: 8 }}>Læringsmål Z1–Z10 i pensumheftet gjelder alle forelesninger. De står i <a href={FL_BASE + "/pensum"}>pensumoppsummeringen</a>.</p>
-      {o.note && <p className="small muted" style={{ marginTop: 8 }}>{o.note}</p>}
-    </div>
+      <LectureOverviewSections>
+        <LectureOverviewSection title="Læringsmål" meta={`${goals.length} mål`}>
+          <LectureGoalList goals={goals} />
+          {goals.some(g => g.priority) && <p className="lec-ov-small">! markerer prioriterte mål i pensumheftet.</p>}
+        </LectureOverviewSection>
+        <LectureOverviewSection title="Pensum">
+          {o.note && <p>{o.note}</p>}
+          <p>Læringsmål Z1–Z10 i pensumheftet gjelder alle forelesninger. De står i <a href={FL_BASE + "/pensum"}>pensumoppsummeringen</a>.</p>
+        </LectureOverviewSection>
+      </LectureOverviewSections>
+    </>
   );
 }
 
@@ -139,7 +172,16 @@ export function OverviewPage({ lecKey, base, error }) {
   const o = LEC_OVERVIEW[lecKey];
   const L = getLectures()[lecKey];
   if (!o) return null;
-  if (LAERINGSMAL_PER_FORELESNING[lecKey]) return <GoalOverview o={o} L={L} base={base} lecKey={lecKey} error={error} />;
+  const lecture = COURSE_LECTURES.find(item => item.no === lecKey);
+  if (LAERINGSMAL_PER_FORELESNING[lecKey]) {
+    return (
+      <>
+        <LectureOverviewHeader kicker={`Forelesning ${lecKey}${lecture && "supporting" in lecture ? " · Støttelitteratur" : ""}`}
+          title={lecture ? lecture.title : L.title} />
+        <GoalOverview o={o} L={L} base={base} lecKey={lecKey} error={error} />
+      </>
+    );
+  }
   const Oversikt = L.oversikt;
   const forklar = {};
   o.rows.forEach(r => { forklar[r[0]] = r[1]; });

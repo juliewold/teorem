@@ -90,7 +90,7 @@ test("F1 øvinger: bare bekreftede opplysninger om øvingene", async () => {
 test("F1 visuell: eksamensoppgaven er et sammenleggbart kort, lukket som standard, uten egen skjul-knapp", async () => {
   const kort = await les("shared/oppgavekort.tsx");
   const lec1 = await les("forelesning-01/lec1.tsx");
-  assert.ok(kort.includes("<details"), "oppgavekortet må være sammenleggbart");
+  assert.ok(kort.includes("<LectureFold"), "oppgavekortet må være sammenleggbart");
   assert.ok(!kort.includes("Skjul løsning") && !kort.includes("Vis løsning"), "oppgavekortet har ikke lenger egen skjul-knapp");
   assert.ok(lec1.includes("<Oppgavekort"), "F1 bruker oppgavekortet");
   assert.ok(!lec1.includes("<Eksamenskort"), "F1 bruker ikke lenger det gamle eksamenskortet");

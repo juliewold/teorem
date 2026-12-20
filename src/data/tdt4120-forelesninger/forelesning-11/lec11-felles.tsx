@@ -11,6 +11,7 @@ import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel11, YellowBox11, VCODE11, WIN11, VCOL11, EDGE11, CELL11, fmt, rtc11 } from "./lec11-farger";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Nodeplasseringer (stabile i hele forelesningen) ----------
 // Grafen for Floyd-Warshall (lysark s. 407) er tegnet uten kryssende kanter. Den er 560 × 270.
@@ -184,7 +185,7 @@ export function Sim11({ steps, code, title, macTitle, figure, figW = 560, figH =
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
             <button onClick={S.reset} style={btn}>⏮ Start</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>

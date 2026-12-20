@@ -464,7 +464,7 @@ export function Tema13() {
           svar={<span>Omtrent halvparten av effekten</span>}
         />
         <p>Lavere spenning gir mest, men det er vanskelig å gå lenger ned, fordi transistorene da begynner å lekke strøm.</p>
-        <details className="t4160-utvid">
+        <details className="t4160-utvid lec-fold">
           <summary>Utvidelse: hva skjer med energien per program?</summary>
           <div className="t4160-utvid-innhold">
             <p>Et program bruker tiden t = I · CPI · P. Setter vi inn effekt ∝ ½ · C · V² · f og P = 1 / f i energi = effekt · tid, faller f ut:</p>

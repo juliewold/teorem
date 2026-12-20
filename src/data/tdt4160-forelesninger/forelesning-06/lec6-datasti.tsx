@@ -667,7 +667,7 @@ export function FlersyklusLab() {
             <p className="t4160-merk">Etter tilstand 4, 5, 7 og 8 går maskinen tilbake til 0. Den aktive overgangen er markert.</p>
           </div>
 
-          <details className="t4160-utvid">
+          <details className="t4160-utvid lec-fold">
             <summary>Verdiene i registrene i alle syklusene</summary>
             <div className="t4160-utvid-innhold" style={{ overflowX: "auto" }}>
               <table className="t4160-tabell">
@@ -684,7 +684,7 @@ export function FlersyklusLab() {
             </div>
           </details>
 
-          <details className="t4160-utvid">
+          <details className="t4160-utvid lec-fold">
             <summary>Hvorfor trenger {typ === "R" ? "R-type" : typ} så mange sykler?</summary>
             <div className="t4160-utvid-innhold">
               <p className="t4160-merk">{SYKEL_BEGRUNNELSE[typ]}</p>

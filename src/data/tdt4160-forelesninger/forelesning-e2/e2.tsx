@@ -590,7 +590,7 @@ export function TemaVipper() {
 
       <section>
         <h3>Utvidelse</h3>
-        <details className="t4160-utvid">
+        <details className="t4160-utvid lec-fold">
           <summary>Setup-tid, hold-tid og klokkeskjevhet</summary>
           <div className="t4160-utvid-innhold">
             <p>

@@ -11,6 +11,7 @@ import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { VAR3 } from "./lec3-layout";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 // Farger for variablene. I kodevinduet brukes lysere varianter, siden vinduet alltid er mørkt.
 export const BS_VARC = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", v: "var(--v-B)", A: "var(--v-A)" };
@@ -264,7 +265,7 @@ export function SimBinary({ example }: { example?: "first" | "last" } = {}) {
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
             <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
             <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>

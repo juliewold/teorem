@@ -338,7 +338,7 @@ export function Tema65() {
       </ol>
       <p><strong>Sammenhengen med datastien:</strong> datastien er den samme i alle sykler. Det er tilstanden som avgjør hva som skjer i den. Tilstandsregisteret holder tilstanden for den nåværende syklusen, og opcode og tilstand avgjør neste tilstand.</p>
       <p><strong>Oppgitt og beregnet:</strong> i en eksamensoppgave er datastien og signalnavnene oppgitt. Tilstandene og verdien til hvert signal i hver syklus må du finne selv.</p>
-      <details className="t4160-utvid">
+      <details className="t4160-utvid lec-fold">
         <summary>Kontrollordet for alle ni tilstandene</summary>
       <div style={{ overflowX: "auto" }}>
         <table className="t4160-tabell">

@@ -1,7 +1,6 @@
-// Felles læringsmålkomponent: brukes på temasidene og i pensumoppsummeringen.
+// Læringsmålboks for pensumoppsummeringen. Temasidene bruker LectureTopicGoals (components/lecture/LectureOverview).
 // Kompakt, nøytral boks uten bakgrunnsfarge: liten målikon, tydelig målnummer, original ordlyd og prioritet (!).
 import * as React from "react";
-import { laeringsmalForTema } from "../laeringsmal";
 import type { Laeringsmal } from "../laeringsmal";
 import { LECTURE_GROUPS } from "../forelesning-grupper";
 
@@ -38,9 +37,4 @@ export function LaeringsmalBoks({ mal, lecKey, color, title = "Læringsmål fra 
       </ul>
     </aside>
   );
-}
-
-// Boksen for ett tema: viser målene som undervises i temaet. Tomt for temaer uten egne mål.
-export function LaeringsmalForTema({ lecKey, temaId }: { lecKey: string; temaId: number }) {
-  return <LaeringsmalBoks mal={laeringsmalForTema(lecKey, temaId)} lecKey={lecKey} />;
 }

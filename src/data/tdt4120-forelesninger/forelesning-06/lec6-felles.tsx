@@ -10,6 +10,7 @@ import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel6, YellowBox6, VCODE6, WIN6 } from "./lec6-farger";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 
 export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420, maxScale = 1.2, minYellow = 80, desc = null, noCode = false, footer = null }) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
@@ -30,7 +31,7 @@ export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420,
           <div className="sim6-nav">
             <button onClick={S.reset} style={btn}>⏮ Start</button>
             <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}>{S.play ? "⏸ Pause" : "▶ Spill av"}</button>
+            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
             <span className="counter" style={{ marginLeft: "auto", fontSize: 13 }}>Steg {cur + 1}/{steps.length}</span>

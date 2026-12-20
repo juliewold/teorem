@@ -136,7 +136,7 @@ export function Tema132() {
         Maskinvaren må da gi et unntak i stedet for å regne videre.
       </p>
 
-      <details className="t4160-f13-utvid">
+      <details className="t4160-f13-utvid lec-fold">
         <summary>Utvidelse: raskere multiplikasjon med addertre</summary>
         <p>
           Skift og addisjon kan gjøres i parallell, og da trenger ikke ALU-en å være like bred. Den raskeste varianten legger alle delproduktene

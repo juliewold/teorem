@@ -22,6 +22,7 @@ const renderOnlyImports = {
   "../forelesning-04/lec4-felles": ["FitFig"],
   "../shared/felles-stabil-hoyde": ["ReservertHoyde"],
   "../shared/felles-gul-boks": ["GUL_BOKS"],
+  "../../../components/lecture/LectureContent/LectureContent": ["SimPlayLabel"],
 };
 const sim = modules.get("./lec9-sim");
 await sim.link(path => modules.get(path) ?? new vm.SyntheticModule(renderOnlyImports[path], () => {}));

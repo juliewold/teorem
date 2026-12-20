@@ -1,12 +1,6 @@
 /* Forelesning 8: sammenleggbare fordypninger, og fargede ord på sidens bakgrunn.
    Variabelfargene ligger ikke her: de er rollene i lec8-farger.tsx (chip8), slik at figur, kode, panel og gul boks samsvarer.
    Verdiene under må holdes i synk med CHIP8 og WIN8 i lec8-farger.tsx. */
-.fl-root .fl-fold { margin: 10px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-.fl-root .fl-fold > summary { cursor: pointer; list-style: none; padding: 9px 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.fl-root .fl-fold > summary::-webkit-details-marker { display: none; }
-.fl-root .fl-fold > summary::after { content: "Åpne ▸"; margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 600; }
-.fl-root .fl-fold[open] > summary::after { content: "Lukk ▾"; }
-.fl-root .fl-fold > .fl-fold-body { padding: 2px 12px 12px; }
 
 :root {
   --t8-u: #1d4ed8; --t8-v: #0e7490; --t8-Q: #4d7c0f; --t8-S: #be185d; --t8-d: #c2410c; --t8-f: #6d28d9;

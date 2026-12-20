@@ -3,6 +3,7 @@
 // Flyttet hit fra forelesning-03/lec3-splitt-og-hersk.tsx for å bryte importsyklusen mellom forelesning 3 og 9.
 import * as React from "react";
 import { rt, TeX, VB, mathSplit } from "./felles-tekst";
+import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
 
 export function MSol({ steps }) {
   return (
@@ -26,9 +27,8 @@ export function MSol({ steps }) {
 
 export function Eks({ tittel, children }) {
   return (
-    <details className="exam-fold">
-      <summary><span>{rt(tittel)}</span></summary>
-      <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "12px 4px 4px" }}>{children}</div>
-    </details>
+    <LectureFold className="exam-fold" title={rt(tittel)}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>{children}</div>
+    </LectureFold>
   );
 }

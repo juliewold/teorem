@@ -6,7 +6,7 @@ import { SRC_22D, SRC_23A, SRC_23D, SRC_24D, SRC_25A, SRC_25D, SRC_26A } from ".
 // Oppgavetekst og fasit er hentet fra eksamenssettene 2017 aug. og des., 2018 des., 2021 aug., 2022 des., 2023 aug. og des.,
 // 2024 aug. og des., 2025 aug. og des., og 2026 aug. Settene 2014–2015 finnes ikke i tilgjengelige filer.
 // Kortene er kontrollert mot løsningsforslagene (desember 2026, forelesning 6).
-// Svaralternativene er laget av meg (ownOptions). Kjøretider som ikke står i fasiten, er merket som egen analyse.
+// Svaralternativene er utarbeidet av Teorem (ownOptions). Kjøretider som ikke står i fasiten, er merket som egen analyse.
 
 // Kilder for eksamenssettene som er lagt til i forelesning 6 (løsningsforslag ligger i Algdat-mappen).
 export const SRC_17A = { oppg: "2017.aug.tdt4120.oppg.no.pdf", losn: "2017.aug.tdt4120.losn.no.pdf" };

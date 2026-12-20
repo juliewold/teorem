@@ -1,7 +1,7 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 // Eksamenskort for forelesning 1. Oppgavetekst er hentet fra eksamensfilene på Google Disk.
-// ownOptions: true betyr at svaralternativene er laget av meg (ikke fra eksamen).
+// ownOptions: true betyr at svaralternativene er utarbeidet av Teorem (ikke fra eksamen).
 // Markup i tekst: [[farge:tekst]] gir farget tekst. Farger: blue, purple, teal, orange, pink, green, red.
 export const SRC_23A = { oppg: "2023.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1EPZ-c88kdW5Ze0jX7fXm-oFdKEI2lL4G/view", losn: "2023.aug.tdt4120.losn.no.pdf" };
 export const SRC_23D = { oppg: "2023.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1I4eJqraqFJ52-0YDRAhoJqg5Gj1nkKWR/view", losn: "2023.des.tdt4120.losn.no.pdf" };

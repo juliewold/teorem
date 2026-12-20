@@ -7,6 +7,7 @@ import { SimDecode } from "./lec7-decode";
 import { SimDrink } from "./lec7-drink";
 import { CoinFig, ExchangeFig, HuffBytteFig, HuffProblemFig, AntenneFig, RyggsekkForskjellFig, ActCounterFig } from "./lec7-figurer";
 import { VCODE7, WIN7 } from "./lec7-farger";
+import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Forelesning 7: Grådige algoritmer ----------
 // Pensum: kap. 15 i CLRS 4. utgave (innledning og 15.1–15.3). Læringsmål G1–G4 (pensumheftet, side 9).
@@ -22,10 +23,7 @@ import { VCODE7, WIN7 } from "./lec7-farger";
 // Sammenleggbar boks: bare for utledninger og formelle bevis. Intuisjonen står alltid synlig.
 function Fordyp({ tittel, children }) {
   return (
-    <details className="fl-fold">
-      <summary>{rt(tittel)}</summary>
-      <div className="fl-fold-body">{children}</div>
-    </details>
+    <LectureFold title={rt(tittel)}>{children}</LectureFold>
   );
 }
 

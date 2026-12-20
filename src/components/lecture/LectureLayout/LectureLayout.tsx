@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { ChevronLeft, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import "./LectureLayout.css";
+import "../LectureContent/LectureContent.css";
 
 type Props = {
-  heading: string;
   backHref: string;
   backLabel: string;
   sidebar: ReactNode;
@@ -15,18 +15,18 @@ type Props = {
 // The lecture panel starts directly under the global top bar. Its top row holds the back link and the hide button.
 // When the panel is hidden, the content takes the full width and a show button sits above the content.
 // The panel is only hidden with CSS, so its links stay in the page.
-export function LectureLayout({ heading, backHref, backLabel, sidebar, sidebarOpen, onToggleSidebar, children }: Props) {
+export function LectureLayout({ backHref, backLabel, sidebar, sidebarOpen, onToggleSidebar, children }: Props) {
   const layoutRef = useRef<HTMLDivElement>(null);
 
   // The panel sticks just below the global top bar. Its height is measured, so it follows wrapping on narrow screens.
-  // Near the bottom the panel shrinks to the space left above the site footer, so its top never goes behind the top bar.
+  // Near the bottom the panel shrinks to the space left at the end of the rail, so its top never goes behind the top bar.
   useLayoutEffect(() => {
     const layout = layoutRef.current;
     const topbar = document.querySelector<HTMLElement>(".app-topbar");
     const rail = layout?.querySelector<HTMLElement>(".lec-rail");
     if (!layout || !topbar || !rail) return;
     const applyTop = () => layout.style.setProperty("--lec-top", `${topbar.offsetHeight}px`);
-    // The panel is as tall as the space between the top bar and the site footer. Only the theme list gives up space.
+    // The panel is as tall as the space between the top bar and the end of the rail. Only the theme list gives up space.
     // Only writes when the value changes, so scrolling does not restyle the panel on every frame.
     let lastHeight = "";
     const applyHeight = () => {
@@ -49,6 +49,8 @@ export function LectureLayout({ heading, backHref, backLabel, sidebar, sidebarOp
     window.addEventListener("resize", onResize);
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(onResize);
     observer?.observe(topbar);
+    // The rail also changes size when the panel is shown or hidden, and when the content grows or shrinks.
+    observer?.observe(rail);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
@@ -81,7 +83,6 @@ export function LectureLayout({ heading, backHref, backLabel, sidebar, sidebarOp
               <PanelLeftOpen size={18} aria-hidden="true" />
               <span>Vis temaer</span>
             </button>
-            <p className="lec-kicker">{heading}</p>
           </div>
         )}
         {children}

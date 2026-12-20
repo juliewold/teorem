@@ -293,7 +293,7 @@ export function Tema113() {
       </Kort>
 
       <Kort nr={3} tittel="Utvidelse: hurtigbuffer med virtuell indeks">
-        <details className="t4160-f11-utvid">
+        <details className="t4160-f11-utvid lec-fold">
           <summary>Les mer om hurtigbuffer som er virtuelt indeksert og fysisk merket</summary>
           <p>
             Hurtigbufferen kan slå opp linja med den virtuelle adressen, så lenge indeks og blokkoffset ligger i sideoffset. Da er de like før og etter oversettelsen.
@@ -415,7 +415,7 @@ export function Tema115() {
         <p>
           TLB-en, hurtigbufferen, hovedminnet og disken henger sammen. Ved treff i både TLB og hurtigbuffer er det to oppslag. Ved bom i en av dem må neste nivå hentes.
         </p>
-        <details className="t4160-f11-utvid">
+        <details className="t4160-f11-utvid lec-fold">
           <summary>Utvidelse: hvilke kombinasjoner av bom kan skje?</summary>
           <p>Her er alle kombinasjonene der minst ett nivå er en bom. Se på radene der TLB-en treffer, men siden ikke er i minnet. De er umulige.</p>
           <FigurKombinasjoner />

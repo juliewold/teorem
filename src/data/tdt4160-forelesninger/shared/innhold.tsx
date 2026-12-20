@@ -17,7 +17,7 @@ export function Boks({ tittel, children, variant = "tips" }: { tittel: string; c
 // Svaret er gjemt bak en knapp, slik at leseren kan prøve selv før hen ser løsningen.
 export function Svar({ sporsmal, children }: { sporsmal: string; children: ReactNode }) {
   return (
-    <details className="t4160-svar">
+    <details className="t4160-svar lec-fold">
       <summary>{sporsmal}</summary>
       <div>{children}</div>
     </details>

@@ -26,16 +26,10 @@
 .fl-root .t4160-boks-ikke-pensum { border-left: 4px dashed var(--muted); }
 .fl-root .t4160-boks-tips { border-left: 4px solid var(--teal); }
 
-.fl-root .t4160-svar { margin: 6px 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.fl-root .t4160-svar summary { cursor: pointer; font-weight: 600; min-height: 36px; display: flex; align-items: center; }
-.fl-root .t4160-svar > div { padding: 4px 0 6px; }
 
-.fl-root .t4160-oversikt-mal { display: grid; gap: 8px; padding: 0; margin: 10px 0; list-style: none; }
-.fl-root .t4160-oversikt-mal li { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; background: var(--surface); padding: 8px 12px; }
-.fl-root .t4160-oversikt-mal a { color: var(--accent); font-weight: 600; }
 
 /* Kunnskapstyper: farge og tekst gir samme betydning, så etiketten kan leses alene. */
-.fl-root .t4160-kt { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.fl-root .t4160-kt { display: inline-block; max-width: 100%; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: normal; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .fl-root .t4160-kt-maa { border-color: var(--accent); background: var(--accent-soft); }
 .fl-root .t4160-kt-slaa { border-color: var(--teal); }
 .fl-root .t4160-kt-grunn { border-style: dashed; color: var(--muted); }
@@ -184,7 +178,7 @@
 .fl-root .t4160-byte-verdi { min-width: 52px; padding: 6px 8px; border-radius: 6px; color: var(--fg); text-align: center; font-family: ui-monospace, monospace; font-weight: 700; }
 
 .fl-root .t4160-kort-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
-.fl-root .t4160-kort { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 10px; background: var(--surface); font-size: 0.92rem; }
+.fl-root .t4160-kort { display: flex; flex-direction: column; gap: 6px; padding: 10px 2px 4px; border-top: 2px solid var(--accent); font-size: 0.92rem; }
 .fl-root .t4160-kort strong { font-size: 0.98rem; }
 .fl-root .t4160-pc-regel { display: inline-block; padding: 4px 8px; border-radius: 6px; background: var(--bg); font-family: ui-monospace, monospace; font-weight: 700; }
 .fl-root .t4160-kjede-vertikal { list-style: none; padding: 0; display: grid; gap: 6px; }
@@ -194,8 +188,6 @@
 .fl-root .t4160-bit-celle { width: 26px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 5px; font-family: ui-monospace, monospace; background: var(--bg); }
 .fl-root .t4160-bit-celle.is-on { color: var(--fg); font-weight: 800; }
 
-.fl-root .t4160-utvid { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
-.fl-root .t4160-utvid summary { cursor: pointer; font-weight: 700; }
 .fl-root .t4160-utvid-innhold { padding-top: 6px; }
 .fl-root .t4160-mal-rad { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 10px; font-size: 0.9rem; }
 .fl-root .t4160-mal-rad span { color: var(--muted); }
@@ -532,8 +524,6 @@
 .fl-root .t4160-f7-prov { display: grid; gap: 10px; margin: 10px 0; }
 .fl-root .t4160-f7-oppgave { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .fl-root .t4160-f7-formel { font-family: ui-monospace, monospace; font-weight: 700; font-size: 1rem; }
-.fl-root .t4160-utvidelse { margin: 10px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.fl-root .t4160-utvidelse summary { cursor: pointer; font-weight: 700; }
 .fl-root .t4160-utvidelse p { margin: 8px 0 2px; }
 @media (max-width: 640px) {
   .fl-root .t4160-f7-datasti { min-width: 760px; }
@@ -676,7 +666,7 @@
 }
 
 /* Forelesning 9: «Prøv selv» med svaret bak en knapp, og figuren for lokalitet. */
-.fl-root .t4160-f9-prov { border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; margin: 14px 0; display: grid; gap: 8px; background: var(--surface); }
+.fl-root .t4160-f9-prov { margin: 14px 0; padding: 6px 0 6px 14px; display: grid; gap: 8px; border-left: 3px solid var(--accent); }
 .fl-root .t4160-f9-prov-tittel { margin: 0; font-size: 0.95rem; }
 .fl-root .t4160-f9-prov-oppgave p { margin: 0; line-height: 1.5; }
 .fl-root .t4160-f9-prov-svar { border-top: 1px solid var(--line); padding-top: 8px; line-height: 1.5; }
@@ -840,9 +830,6 @@
 .fl-root .t4160-f11-kombi-kort p { margin: 0; overflow-wrap: anywhere; }
 .fl-root .t4160-f11-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .fl-root .t4160-f11-verdikt { align-self: flex-start; padding: 1px 10px; border-radius: 999px; border: 1px solid; font-weight: 600; font-size: 0.85rem; }
-.fl-root .t4160-f11-utvid { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
-.fl-root .t4160-f11-utvid > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
-.fl-root .t4160-f11-utvid[open] > summary { margin-bottom: 8px; }
 .fl-root .t4160-ek-kildenote { font-size: 0.92rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; margin: 0 0 10px; overflow-wrap: anywhere; }
 
 /* Forelesning 12: parallelle datamaskiner. Figurer skaleres med bredden, og rollefarger kommer fra lec12-farger.ts. */
@@ -875,9 +862,6 @@
 .fl-root .t4160-f13-tabell th, .fl-root .t4160-f13-tabell td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
 .fl-root .t4160-f13-tabell thead th { background: var(--surface); font-weight: 600; }
 .fl-root .t4160-f13-tabell tbody th { font-weight: 600; }
-.fl-root .t4160-f13-utvid { margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); }
-.fl-root .t4160-f13-utvid > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
-.fl-root .t4160-f13-utvid[open] > summary { margin-bottom: 8px; }
 .fl-root .t4160-f12-synk-kol { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); min-width: 0; }
 .fl-root .t4160-f12-synk-kol h5 { margin: 0 0 6px; }
 .fl-root .t4160-f12-synk-liste { margin: 0; padding-left: 1.3rem; display: grid; gap: 6px; line-height: 1.6; }
@@ -960,15 +944,9 @@
 /* Oppgavekort: hele oppgaven er sammenleggbar og lukket som standard, slik Algdat viser eksamensoppgaver. */
 .fl-root .t4160-ide-figur { display: flex; justify-content: center; align-items: center; margin-bottom: 6px; }
 .fl-root .t4160-ide-figur svg { width: 100%; height: auto; max-width: 100%; }
-.fl-root .t4160-oppgave { margin: 16px 0 20px; border: 2px solid var(--accent); border-radius: 14px; background: var(--surface); min-width: 0; }
-.fl-root .t4160-oppgave > summary { cursor: pointer; list-style: none; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 700; }
-.fl-root .t4160-oppgave > summary::-webkit-details-marker { display: none; }
-.fl-root .t4160-oppgave > summary::after { content: "▸"; margin-left: auto; color: var(--accent); font-size: 18px; }
-.fl-root .t4160-oppgave[open] > summary::after { content: "▾"; }
-.fl-root .t4160-oppgave-kilde { padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.82rem; font-weight: 800; }
 .fl-root .t4160-oppgave-tittel { font-size: 1rem; }
-.fl-root .t4160-oppgave-merke { font-size: 0.78rem; font-weight: 500; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
-.fl-root .t4160-oppgave-kropp { padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.fl-root .t4160-oppgave-merke { margin-left: 6px; font-size: 0.8rem; font-weight: 500; color: var(--muted); }
+.fl-root .t4160-oppgave-kropp { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .fl-root .t4160-oppgave-tekst p { margin: 0; }
 .fl-root .t4160-oppgave-kunne { margin: 0; font-size: 0.9rem; }
 .fl-root .t4160-oppgave-kunne span { font-weight: 700; }
@@ -976,8 +954,6 @@
 .fl-root .t4160-oppgave-svar { padding: 10px 12px; border-radius: 10px; border-left: 4px solid var(--accent); background: var(--code-bg); }
 .fl-root .t4160-oppgave-svar-tittel { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px; }
 .fl-root .t4160-oppgave-svar p { margin: 0; }
-.fl-root .t4160-oppgave-ill { border-style: dashed; border-color: var(--teal); }
-.fl-root .t4160-oppgave-ill > summary::after { color: var(--teal); }
 
 /* Det studenten må huske: definisjoner, formler og sentrale regler. Brukes sparsomt. */
 .fl-root .t4160-nokkel { font-weight: 700; color: var(--accent); }
@@ -994,7 +970,7 @@
 .fl-root .t4160-konverter-brikke span { font-size: 0.8rem; font-weight: 600; }
 .fl-root .t4160-konverter-brikke strong { font-size: 1.05rem; word-break: break-all; }
 .fl-root .t4160-husk { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 16px 0 4px; }
-.fl-root .t4160-husk > div { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); border-top: 3px solid var(--accent); background: var(--surface); font-size: 0.95rem; }
+.fl-root .t4160-husk > div { padding: 8px 14px; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--teal-soft) 60%, transparent); font-size: 0.95rem; }
 .fl-root .t4160-konverter-felt { align-items: flex-end; }
 .fl-root .t4160-konverter-felt label { flex: 1 1 140px; }
 
@@ -1017,7 +993,7 @@
 .fl-root .t4160-opps-begreper dd { margin: 0; }
 .fl-root .t4160-opps-formler { display: grid; gap: 6px; margin: 8px 0; }
 .fl-root .t4160-opps-formler .t4160-formel { margin: 0; }
-.fl-root .t4160-opps-figurer { display: grid; gap: 16px; margin: 12px 0; }
+.fl-root .t4160-opps-figurer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 12px 0; }
 .fl-root .t4160-opps-eksamen { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .fl-root .t4160-opps-tabell { margin: 8px 0; }
 @media (max-width: 600px) {
@@ -1132,17 +1108,6 @@
 
 /* Pil til høyre mellom to brikker. Pilen under 2.2 peker ned. */
 
-.fl-root .t4160-ov-supp > h3 { margin-bottom: 4px; }
-.fl-root .t4160-ov-del { margin: 8px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.fl-root .t4160-ov-del > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 8px 12px; font-weight: 700; color: var(--fg); }
-.fl-root .t4160-ov-del > div { padding: 0 12px 12px; line-height: 1.5; }
-.fl-root .t4160-ov-del > div > p:first-child { margin-top: 0; }
-.fl-root .t4160-ov-del h4 { margin: 12px 0 4px; font-size: 0.95rem; }
-.fl-root .t4160-ov-del ul { padding-left: 1.2em; margin: 4px 0; }
-.fl-root .t4160-ov-mal { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 6px; }
-.fl-root .t4160-ov-mal li { padding: 6px 10px; border-left: 3px solid var(--accent); border-radius: 6px; background: var(--bg); font-size: 0.92rem; }
-.fl-root .t4160-ov-delvis { color: var(--muted); font-size: 0.85rem; }
-.fl-root .t4160-ov-del h4 a { color: var(--accent); }
 
 @media (max-width: 720px) {
   .fl-root .t4160-ov-figur { padding: 8px; }
@@ -1152,7 +1117,7 @@
 }
 
 /* Oversikt for forelesning 2: pedagogisk introduksjon per tema, med figurer som flyter om på smal skjerm. */
-.fl-root .t4160-ov-seksjon { margin-top: 26px; }
+.fl-root .t4160-ov-seksjon { margin-top: 22px; }
 .fl-root .t4160-ov-seksjon > h3 { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .fl-root .t4160-ov-seksjon > p, .fl-root .t4160-ov-seksjon > ul { margin: 8px 0; }
 .fl-root .t4160-ov-seksjon ul { padding-left: 1.2em; }
@@ -1193,14 +1158,13 @@
 }
 
 
-/* Tekst og figur: ved siden av hverandre på desktop, under hverandre på mobil */
-.fl-root .t4160-ov-duo { display: grid; gap: 12px; align-items: center; }
+/* Tekst og figur: kort tekst først, så en kompakt figur under, i oversiktens lesekolonne (felles standard med TDT4120).
+   Figuren holdes lav, slik at hele oversikten er lett å skumme. */
+.fl-root .t4160-ov-duo { display: grid; gap: 10px; }
 .fl-root .t4160-ov-duo-tekst > p:first-child { margin-top: 0; }
 .fl-root .t4160-ov-duo-tekst > p:last-child { margin-bottom: 0; }
 .fl-root .t4160-ov-duo-figur { min-width: 0; }
-@media (min-width: 900px) {
-  .fl-root .t4160-ov-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; }
-}
+.fl-root .t4160-ov-duo-figur > svg { display: block; width: auto; max-width: 100%; max-height: 380px; margin-inline: auto; }
 
 /* Rader som skal stå på én linje, også på smal skjerm */
 .fl-root .t4160-ov-kompakt .t4160-ov-rad { flex-wrap: nowrap; }
