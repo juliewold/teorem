@@ -210,7 +210,7 @@ function LectureWithProgress({ userId, lecKey, theme }) {
   );
 
   return (
-    <LectureLayout heading={`Forelesning ${L.no}: ${L.title}`} backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
+    <LectureLayout heading={cur ? `Forelesning ${L.no}: ${L.title}` : undefined} backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
       sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
       {cur && <h2 className="lec-title">{cur.numbered === false ? cur.title : `Tema ${temaNummer(cur)}: ${cur.title}`}</h2>}
       {cur ? (
@@ -228,7 +228,7 @@ function LectureWithProgress({ userId, lecKey, theme }) {
       ) : (
         <div key={lecKey + "-overview"}>
           <OverviewPage lecKey={lecKey} base={base} error={topicProgress.error} />
-          <LectureTopicFooter next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
+          <LectureTopicFooter next={nextHref ? { href: nextHref, label: "Start undervisningen" } : undefined} />
         </div>
       )}
     </LectureLayout>
