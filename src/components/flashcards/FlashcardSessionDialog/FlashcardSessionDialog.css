@@ -80,11 +80,11 @@
 .flashcard-session-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 1.25rem;
+  gap: 0.9rem 1.25rem;
 }
 
-.flashcard-session-pair > fieldset {
-  margin-top: 0;
+.flashcard-session-dialog .flashcard-session-pair > fieldset {
+  margin: 0;
 }
 
 .flashcard-session-options {
@@ -133,8 +133,10 @@
 
 .flashcard-session-option input:checked + span {
   border-color: var(--theme-accent, #7352a5);
+  box-shadow: inset 0 0 0 1px var(--theme-accent, #7352a5);
   background: var(--theme-soft, #f5effc);
-  font-weight: 600;
+  color: var(--theme-accent, #7352a5);
+  font-weight: 700;
 }
 
 .flashcard-session-option input:focus-visible + span {
@@ -145,6 +147,16 @@
 .flashcard-session-option input:disabled + span {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+/* The two settings columns: the choices in each column sit on one line, so headings and buttons line up. */
+.flashcard-session-pair .flashcard-session-options {
+  flex-wrap: nowrap;
+}
+
+.flashcard-session-pair .flashcard-session-option > span {
+  flex: 0 1 auto;
+  white-space: nowrap;
 }
 
 /* A tema row: name on the left, number of cards on the right, in the same place for every tema. */
@@ -196,6 +208,13 @@
   font-weight: 600;
 }
 
+.flashcard-session-dialog .flashcard-session-start:disabled {
+  border-color: var(--theme-border, #e7deef);
+  background: var(--theme-border, #e7deef);
+  color: var(--theme-muted, #6b6578);
+  cursor: not-allowed;
+}
+
 @media (max-width: 640px) {
   .flashcard-session-dialog {
     width: min(calc(100% - 1rem), 46rem);
@@ -206,7 +225,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .flashcard-session-pair > fieldset {
+  .flashcard-session-pair .flashcard-session-options {
+    flex-wrap: wrap;
+  }
+
+  .flashcard-session-dialog .flashcard-session-pair > fieldset + fieldset {
     margin-top: 0.75rem;
   }
 

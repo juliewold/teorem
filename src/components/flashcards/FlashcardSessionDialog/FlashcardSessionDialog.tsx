@@ -30,7 +30,7 @@ const categories = [
 ] as const;
 const modes = [
   ["flip", "Vis fasit"],
-  ["choice", "Fire svaralternativer"],
+  ["choice", "Flervalg"],
   ["typed", "Skriv selv"],
 ] as const;
 const scopes = [
