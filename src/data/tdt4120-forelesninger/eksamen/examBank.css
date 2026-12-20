@@ -5,6 +5,11 @@
   font-size: 0.9rem;
   font-weight: 650;
   margin-bottom: 0.35rem;
+  text-decoration: none;
+}
+
+.fl-root .exam-bank-back:hover {
+  text-decoration: underline;
 }
 
 .fl-root .exam-bank-grid {
