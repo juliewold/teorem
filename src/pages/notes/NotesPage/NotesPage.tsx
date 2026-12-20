@@ -1,3 +1,4 @@
+import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { sortNotes } from "../../../services/notes/noteOrder";
 import { SortableNotes } from "../../../components/notes/SortableNotes/SortableNotes";
@@ -536,17 +537,8 @@ export const NotesPage = () => {
   return (
     <main className="notes-page site-container">
 
-      <div className="notes-header">
-        <div>
-          <p className="notes-label">Notater</p>
-
-          <h1>{subject.code}</h1>
-
-          <p>{subject.name}</p>
-        </div>
-
-        {canEditCourseContent && (
-          <div className="notes-header-actions">
+      <SubjectPageHeader subjectId={subject.id} title="Notater" actions={canEditCourseContent ? (
+        <div className="notes-header-actions">
             <button
               type="button"
               className="generate-structure-button"
@@ -568,8 +560,7 @@ export const NotesPage = () => {
               Ny mappe
             </button>
           </div>
-        )}
-      </div>
+      ) : undefined} />
 
       {structureMessage && (
         <p className="structure-message">{structureMessage}</p>

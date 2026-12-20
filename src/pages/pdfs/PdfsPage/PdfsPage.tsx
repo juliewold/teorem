@@ -1,3 +1,4 @@
+import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./PdfsPage.css";
 import { useEffect, useState } from "react";
@@ -186,9 +187,7 @@ export const PdfsPage = () => {
   return (
     <main className="page-container">
 
-      <p className="page-label">PDF-er</p>
-
-      <h1>{subjectId?.toUpperCase()}</h1>
+      <SubjectPageHeader subjectId={subjectId} title="Forelesningsnotater" />
 
       {(isLoadingProgress || isLoadingPdfs) && <LoadingPlaceholder label="Laster PDF-er..." />}
 

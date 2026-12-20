@@ -21,6 +21,7 @@ import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
 import { useCurriculumProgress } from "../../../hooks/useCurriculumProgress";
 import { readRecentLearning } from "../../../hooks/useRecentLearning";
 import { SubjectProgress } from "./SubjectProgress";
+import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 
 type Section = "laer-pensum" | "studiemateriale" | "oving";
 
@@ -122,11 +123,7 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
 
   return <main className={progress ? "subject-page site-container subject-page-tabs" : "subject-page site-container subject-overview"}>
     {progress ? <>
-      <header className="public-subject-heading">
-        <p className="page-label">{code}</p>
-        <h1>{name}</h1>
-        {subject && <p className="subject-description">{subject.description}</p>}
-      </header>
+      <SubjectPageHeader subjectId={subjectId} title="Fremdrift" description={`Hvordan du ligger an i ${name}.`} />
       <SubjectProgress key={subjectId} subjectId={subjectId} />
     </> : <>
       <header className="subject-overview-head">

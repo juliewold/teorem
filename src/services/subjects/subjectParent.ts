@@ -9,7 +9,8 @@ export function subjectParent(subjectId: string, rest: string, search: string): 
   const [section, item, detail, view, task] = parts;
   const parent = (path: string, label: string) => ({ to: withSubjectOrigin(base + path, search), label });
 
-  if (!section || ["fremdrift", "pensum", "ressurser", "oving"].includes(section)) {
+  // pensum, ressurser and oving are old anchors on the subject page itself, so they go where the subject page goes.
+  if (!section || ["pensum", "ressurser", "oving"].includes(section)) {
     const origin = subjectOrigin(search);
     return { to: origin.to, label: origin.params.fra === "din-side" ? "Min side" : "Fag" };
   }
@@ -42,7 +43,7 @@ export function subjectParent(subjectId: string, rest: string, search: string): 
       if (task) return parent(`/eksamen/${item}/${detail}/${view}`, "Eksamen");
       if (item) return parent("/eksamen", "Eksamensoversikt");
       break;
-    case "studieplan": return parent("/fremdrift", "Studieplan");
+    case "studieplan": return parent("/fremdrift", "Fremdrift");
     case "bok": return parent("/studieplan", "Studieplan og bøker");
   }
 

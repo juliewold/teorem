@@ -148,6 +148,7 @@ function PensumListe({ direkteSeksjon }: { direkteSeksjon?: string }) {
 
   return (
     <div className="pensum-side">
+      <p className="page-label">TDT4120</p>
       <h1>Pensumoppsummering</h1>
       <p className="lead">Alle læringsmålene fra pensumheftet 2026, samlet på én side.</p>
 
