@@ -29,7 +29,7 @@ type Section = "laer-pensum" | "studiemateriale" | "oving";
 const SECTION_ANCHOR: Record<Section, string> = { "laer-pensum": "pensum", studiemateriale: "ressurser", oving: "ressurser" };
 
 // The study tools come first, then the secondary resources. The study plan and books come last.
-const RESOURCE_ORDER = ["flashcards", "exam_bank", "algorithm_bank", "summary", "practice", "exams", "pdfs", "notes", "videos", "study"];
+const RESOURCE_ORDER = ["flashcards", "exams", "algorithm_bank", "summary", "practice", "pdfs", "notes", "videos", "study"];
 
 // Palette colours from the lecture module, varied across the cards.
 const RESOURCE_TONE: Record<string, string> = {
