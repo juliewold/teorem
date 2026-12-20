@@ -1,66 +1,31 @@
-.subject-navigation {
-  background: var(--app-surface);
-  border-bottom: 1px solid var(--app-border);
-}
-
-/* The overview's back link sits on the page background, without the tab bar strip. */
-.subject-navigation.is-overview {
-  background: transparent;
-  border-bottom: 0;
-}
-
-.subject-navigation.is-overview > nav {
-  padding-top: 18px;
-}
-
+/* One quiet back link above the page header, on the page background. Subpages have no section tabs:
+   the subject page is the hub, and each page's own header names the subject and the resource. */
 .subject-navigation > nav {
   display: flex;
   flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0 clamp(5px, 1.5vw, 18px);
-  margin-block: 0;
-}
-
-.subject-navigation nav a {
-  display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding-inline: clamp(3px, .65vw, 9px);
-  border-bottom: 3px solid transparent;
-  color: var(--app-muted);
-  font-size: .9rem;
-  text-decoration: none;
-}
-
-.subject-navigation nav a:hover,
-.subject-navigation nav a[aria-current] {
-  color: var(--app-accent);
-}
-
-.subject-navigation nav a[aria-current] {
-  border-bottom-color: currentColor;
-  font-weight: 700;
-}
-
-.subject-navigation nav a:focus-visible {
-  outline: 2px solid var(--app-accent, #7c3aed);
-  outline-offset: -2px;
-  border-radius: 4px;
+  margin-block: 0;
+  padding-top: 18px;
 }
 
 .subject-navigation nav .subject-navigation-return {
+  display: inline-flex;
+  align-items: center;
   gap: 5px;
-  padding-left: 0;
+  min-height: 36px;
   color: var(--app-accent, #7c3aed);
+  font-size: .9rem;
   font-weight: 650;
+  text-decoration: none;
   white-space: nowrap;
 }
 
-.subject-navigation-divider {
-  align-self: center;
-  width: 1px;
-  height: 20px;
-  background: var(--app-border, #e5dcf3);
+.subject-navigation nav .subject-navigation-return:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.subject-navigation nav .subject-navigation-return:focus-visible {
+  outline: 2px solid var(--app-accent, #7c3aed);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .subject-navigation [role="alert"] {
@@ -68,7 +33,8 @@
   margin-block: 8px;
 }
 
-@media (max-width: 380px) {
-  .subject-navigation > nav { gap: 0 4px; }
-  .subject-navigation nav a { font-size: .825rem; }
+/* The page right below the back link starts close to it, so the link reads as part of the page header. */
+.subject-navigation + .app-page > :is(.page-container, .site-container):not(.subject-overview):first-child {
+  margin-top: 0;
+  padding-top: 14px;
 }

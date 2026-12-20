@@ -3,7 +3,6 @@ import { subjectConfig } from "../../../services/subjects/subjectConfig";
 import { subjectParent } from "../../../services/subjects/subjectParent";
 import { useRegisteredSubjectBack } from "./subjectBackRegistry";
 import { ArrowLeft } from "lucide-react";
-import { ContentLink } from "../../auth/ContentAccess/ContentAccess";
 import { useContext, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, useLocation, useMatch, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
@@ -12,12 +11,8 @@ import { prepareNotesNavigation } from "../../../services/notes/notesNavigationE
 import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
 import "./SubjectNavigation.css";
 
-const sections = [
-  { label: "Faginnhold", path: "" },
-  { label: "Studieplan", path: "fremdrift" },
-];
-const progressRoutes = ["fremdrift", "studieplan", "bok"];
-const lectureSegmentPattern = /^forelesninger\/(f\d+[ab]?|e\d+)(\/|$)/;
+// Lectures, and pages in the same format (TDT4160 «Forstå faget»), have their own back link to the subject page.
+const lectureSegmentPattern = /^forelesninger\/(f\d+[ab]?|e\d+|forsta-faget)(\/|$)/;
 
 export const SubjectNavigation = () => {
   const { user, isLoading } = useContext(AuthContext);
@@ -54,19 +49,18 @@ export const SubjectNavigation = () => {
   if (isLoading || (user && (needsSubjectSetup || isLoadingSemesterSubjects)) || !subjectId) return null;
 
   const current = match?.params["*"]?.split("/")[0] ?? "";
-  const base = `/fag/${encodeURIComponent(subjectId)}`;
   const backSearch = explicitOrigin ? search : new URL(withSubjectOrigin(pathname + search, originSearch), "https://teorem.invalid").search;
   const back = registeredBack
     ? { ...registeredBack, to: withSubjectOrigin(registeredBack.to, originSearch) }
     : conceptSource ? { to: conceptSource.to, label: conceptSource.to.includes("/notater/") ? "Notat" : "Fagressurs" }
     : subjectParent(subjectId, match?.params["*"] ?? "", backSearch);
 
-  // The overview has no section tabs. A plain link back to the reader's subjects replaces them.
+  // The subject page itself links back to the reader's subjects.
   if (match && !match.params["*"] && !isConcept) {
     // Signed-in readers go back to their subjects. Everyone else goes to the catalogue, with the same label as elsewhere.
     const overviewBack = user ? { to: "/min-side", label: "Mine fag" } : { to: back.to, label: "Tilbake til fagkatalogen" };
     return (
-      <div className="subject-navigation is-overview">
+      <div className="subject-navigation">
         <nav className="site-container" aria-label="Fagnavigasjon">
           <Link className="subject-navigation-return" to={overviewBack.to}>
             <ArrowLeft size={17} aria-hidden="true" />
@@ -100,6 +94,8 @@ export const SubjectNavigation = () => {
     }
   };
 
+  // The subject page is the hub for all teaching and resources, so subpages only get a back link here.
+  // The page's own header (SubjectPageHeader) shows the subject code and the resource name below it.
   return (
     <div className="subject-navigation">
       <nav className="site-container" aria-label="Fagnavigasjon">
@@ -112,13 +108,6 @@ export const SubjectNavigation = () => {
           <ArrowLeft size={17} aria-hidden="true" />
           {back.label}
         </Link>
-        <span className="subject-navigation-divider" aria-hidden="true" />
-        {sections.map(({ label, path }) => {
-          const target = path ? `${base}/${path}` : base;
-          const to = withSubjectOrigin(target, originSearch);
-          const TabLink = path === "fremdrift" ? ContentLink : Link;
-          return <TabLink key={label} to={to} onClick={event => void changeSection(event, to)} aria-current={pathname === target ? "page" : (path === "fremdrift" ? progressRoutes.includes(current) : !progressRoutes.includes(current)) ? "location" : undefined}>{label}</TabLink>;
-        })}
         {saveErrorRoute === pathname && <p role="alert">Notatet kunne ikke lagres. Rett feilen før du bytter side.</p>}
       </nav>
     </div>
