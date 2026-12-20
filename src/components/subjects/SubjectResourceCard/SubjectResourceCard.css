@@ -1,0 +1,98 @@
+/* Ressurskort: stor illustrasjon og sentrert navn under. Samme ramme, flate og hjørneradius som forelesningskortene. */
+
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 8px 12px;
+  border: 1px solid var(--theme-border, #ece7f5);
+  border-radius: 14px;
+  background: var(--app-surface, #ffffff);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+  container-type: inline-size;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  --art-fill: var(--app-surface, #ffffff);
+}
+
+a.resource-card:hover { border-color: color-mix(in srgb, var(--theme-accent, #7c3aed) 35%, var(--theme-border, #ece7f5)); }
+
+a.resource-card:active { transform: translateY(1px); }
+
+.resource-card:focus-visible {
+  outline: 2px solid var(--theme-accent, #7c3aed);
+  outline-offset: 2px;
+}
+
+.resource-card-art {
+  display: block;
+  width: 100%;
+  height: 84px;
+}
+
+.resource-card-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.resource-card-art .art-fill {
+  fill: var(--art-fill);
+}
+
+.resource-card-title {
+  color: var(--theme-text, #211a32);
+  max-width: 100%;
+  /* Følger kortbredden, så lange navn som «Pensumoppsummering» får plass på én linje også i en smal kolonne. */
+  font-size: min(0.92rem, 8.4cqi);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Kompakt rad for ressurser under utvikling, i den sammenleggbare seksjonen. */
+
+.resource-list-item {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--theme-border, #ece7f5);
+  color: var(--theme-text, #211a32);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+a.resource-list-item:hover { color: var(--theme-accent, #7950c6); }
+
+a.resource-list-item:focus-visible {
+  outline: 2px solid var(--theme-accent, #7c3aed);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.resource-list-item.is-locked { color: var(--theme-muted, #6b7280); }
+
+.resource-list-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--theme-accent, #7c3aed);
+}
+
+.resource-list-title { min-width: 0; }
+
+.resource-list-chevron { color: var(--theme-muted, #6b7280); }
+
+.resource-list-lock { color: var(--theme-muted, #6b7280); }
+
+@media (max-width: 520px) {
+  .resource-card { padding: 14px 8px 12px; }
+  .resource-card-art { height: 72px; }
+}

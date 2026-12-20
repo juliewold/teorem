@@ -138,12 +138,12 @@
 
 .subject-overview-body {
   display: grid;
-  gap: 40px;
-  margin-top: 28px;
+  gap: 32px;
+  margin-top: 24px;
 }
 
 .subject-overview-body.is-split {
-  grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr);
+  grid-template-columns: minmax(0, 13fr) minmax(280px, 7fr);
   align-items: start;
 }
 
@@ -153,10 +153,25 @@
   top: 88px;
 }
 
+/* Overskriftene i begge spalter har samme høyde og avstand, så innholdet starter på samme linje. */
 .subject-resources h2 {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 1.2rem;
   line-height: 1.25;
+}
+
+/* To like store ressurskort i bredden. En ressurs alene får halv bredde, så kortene har samme størrelse i alle fag. */
+.subject-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.subject-overview-later-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .subject-resources-later {
@@ -211,4 +226,7 @@
   }
 
   .subject-overview-body.is-split .subject-resources { position: static; }
+
+  /* Under innholdet er det plass til flere ressurskort i bredden. */
+  .subject-resources-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
