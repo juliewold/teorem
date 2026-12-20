@@ -29,7 +29,7 @@
 
 
 /* Kunnskapstyper: farge og tekst gir samme betydning, så etiketten kan leses alene. */
-.fl-root .t4160-kt { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.fl-root .t4160-kt { display: inline-block; max-width: 100%; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: normal; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .fl-root .t4160-kt-maa { border-color: var(--accent); background: var(--accent-soft); }
 .fl-root .t4160-kt-slaa { border-color: var(--teal); }
 .fl-root .t4160-kt-grunn { border-style: dashed; color: var(--muted); }
@@ -993,7 +993,7 @@
 .fl-root .t4160-opps-begreper dd { margin: 0; }
 .fl-root .t4160-opps-formler { display: grid; gap: 6px; margin: 8px 0; }
 .fl-root .t4160-opps-formler .t4160-formel { margin: 0; }
-.fl-root .t4160-opps-figurer { display: grid; gap: 16px; margin: 12px 0; }
+.fl-root .t4160-opps-figurer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 12px 0; }
 .fl-root .t4160-opps-eksamen { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
 .fl-root .t4160-opps-tabell { margin: 8px 0; }
 @media (max-width: 600px) {
