@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import "./FlashcardProgressSummary.css";
 
 import type { FlashcardLevelCounts } from "../../../services/study/flashcardProgressStats";
@@ -14,20 +15,25 @@ const levels = [
 ] as const;
 
 /** One segmented line: green, yellow and red cards, with the unrated part as the track. */
-export const FlashcardSegmentBar = ({ counts }: { counts: FlashcardLevelCounts }) => {
+export const FlashcardSegmentBar = ({ counts, inline = false }: { counts: FlashcardLevelCounts; inline?: boolean }) => {
   const percent = (value: number) => (counts.total === 0 ? 0 : (value / counts.total) * 100);
+  // A span inside a button keeps the markup valid; the bar is laid out the same way either way.
+  const Tag = inline ? "span" : "div";
 
   return (
-    <div className="flashcard-segment-bar" aria-hidden="true">
+    <Tag className="flashcard-segment-bar" aria-hidden="true">
       <span className="flashcard-segment-green" style={{ width: `${percent(counts.green)}%` }} />
       <span className="flashcard-segment-yellow" style={{ width: `${percent(counts.yellow)}%` }} />
       <span className="flashcard-segment-red" style={{ width: `${percent(counts.red)}%` }} />
-    </div>
+    </Tag>
   );
 };
 
-/** Progress for the whole subject: a percentage ring, the segmented line and a legend with card counts. */
-export const FlashcardProgressSummary = ({ counts }: { counts: FlashcardLevelCounts }) => {
+/**
+ * Progress for the whole subject: a percentage ring, the segmented line and a legend with card counts.
+ * The page's start button sits on the right, inside the same panel.
+ */
+export const FlashcardProgressSummary = ({ counts, action }: { counts: FlashcardLevelCounts; action?: ReactNode }) => {
   const percent = counts.total === 0 ? 0 : Math.round((counts.green / counts.total) * 100);
 
   return (
@@ -54,7 +60,7 @@ export const FlashcardProgressSummary = ({ counts }: { counts: FlashcardLevelCou
 
       <div className="flashcard-progress-body">
         <p className="flashcard-progress-headline">
-          {counts.green} av {counts.total} kort mestret
+          {counts.green} av {counts.total} kort kan godt
         </p>
 
         <FlashcardSegmentBar counts={counts} />
@@ -68,6 +74,8 @@ export const FlashcardProgressSummary = ({ counts }: { counts: FlashcardLevelCou
           ))}
         </ul>
       </div>
+
+      {action && <div className="flashcard-progress-action">{action}</div>}
     </section>
   );
 };

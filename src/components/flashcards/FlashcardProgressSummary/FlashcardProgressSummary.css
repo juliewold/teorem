@@ -1,8 +1,8 @@
 /* Progress for a whole subject. Flat surface and one border; the colours are the rating colours. */
 .flashcard-progress-summary {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 28px;
   align-items: center;
   padding: 20px 22px;
   border: 1px solid var(--theme-border, #e6e0ee);
@@ -13,8 +13,8 @@
 
 .flashcard-progress-ring {
   position: relative;
-  width: 112px;
-  height: 112px;
+  width: 136px;
+  height: 136px;
 }
 
 .flashcard-progress-ring svg {
@@ -47,7 +47,7 @@
 }
 
 .flashcard-progress-ring-label strong {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
   line-height: 1;
   color: var(--theme-text, #17142a);
 }
@@ -62,6 +62,11 @@
   min-width: 0;
 }
 
+.flashcard-progress-action {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .flashcard-progress-headline {
   margin: 0 0 12px;
   color: var(--theme-text, #17142a);
@@ -72,7 +77,7 @@
 .flashcard-segment-bar {
   display: flex;
   width: 100%;
-  height: 10px;
+  height: 14px;
   overflow: hidden;
   border-radius: 999px;
   background: var(--theme-soft, #efeaf6);
@@ -138,12 +143,20 @@
   }
 
   .flashcard-progress-ring {
-    width: 88px;
-    height: 88px;
+    width: 108px;
+    height: 108px;
   }
 
   .flashcard-progress-ring-label strong {
-    font-size: 1.15rem;
+    font-size: 1.3rem;
+  }
+
+  .flashcard-progress-action {
+    grid-column: 1 / -1;
+  }
+
+  .flashcard-progress-action > button {
+    width: 100%;
   }
 
   .flashcard-progress-legend {
