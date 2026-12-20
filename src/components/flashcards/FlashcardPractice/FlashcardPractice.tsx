@@ -255,6 +255,7 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
     learningAids ? "flashcard-practice-card--learning" : "",
     // Only ordinary flip cards centre their side. Every other card flows from the top, so the question stays near the top.
     framed && isFlipCard ? "flashcard-practice-card--flip" : "",
+    framed && isMultipleChoice && !learningAids ? "flashcard-practice-card--choice" : "",
     progress ? `flashcard-card-${progress.level}` : "",
     isLongText ? "flashcard-practice-card--long" : "",
   ]

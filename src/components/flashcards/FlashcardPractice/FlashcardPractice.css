@@ -570,6 +570,40 @@ main.flashcard-practice-page {
   margin-top: 0.35em;
 }
 
+/*
+ * Multiple-choice cards: the question and the options are centred and sit in the middle of the card. The solution
+ * has a fixed area under the options, so the question and the options stay in place when it appears. A long
+ * solution scrolls inside that area.
+ */
+.flashcard-practice-screen .flashcard-practice-card--choice {
+  --choice-feedback-height: 10rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto var(--choice-feedback-height) minmax(0, 1fr);
+  gap: 0;
+  justify-content: stretch;
+}
+
+.flashcard-practice-screen .flashcard-practice-card--choice > .flashcard-card-main {
+  grid-row: 2;
+  min-width: 0;
+  text-align: center;
+}
+
+.flashcard-practice-screen .flashcard-practice-card--choice > .flashcard-card-extras {
+  grid-row: 3;
+  align-self: stretch;
+  height: var(--choice-feedback-height);
+  min-height: 0;
+  padding-top: 0.6rem;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.flashcard-practice-screen .flashcard-practice-card--choice .flashcard-choice {
+  text-align: center;
+}
+
 /* A bullet or numbered answer is a centred block whose items stay left-aligned, so the list keeps its shape. */
 .flashcard-practice-screen .flashcard-practice-card--flip > .flashcard-card-main .rich-list {
   display: inline-block;

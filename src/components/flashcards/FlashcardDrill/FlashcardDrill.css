@@ -40,8 +40,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* On a flip card the header stays at the top, above the centred side. */
-.flashcard-practice-screen .flashcard-practice-card--flip > .drill-step-header {
+/* On a flip or choice card the header stays at the top, above the centred part. */
+.flashcard-practice-screen .flashcard-practice-card--flip > .drill-step-header,
+.flashcard-practice-screen .flashcard-practice-card--choice > .drill-step-header {
   grid-row: 1;
   align-self: start;
 }
@@ -97,8 +98,36 @@
 
 /* Grouped tasks have the same layout and sizes as ordinary cards. Only the header and the small label are extra,
  * so the spacing is tighter to keep the solution inside the card. */
-.flashcard-practice-screen .flashcard-practice-card.drill-card--grouped {
+.flashcard-practice-screen .flashcard-practice-card.drill-card--grouped:not(.flashcard-practice-card--choice):not(.flashcard-practice-card--flip) {
   gap: 0.45rem;
+}
+
+/*
+ * Grouped flip and choice cards get a row for the header, so the header never overlaps the centred part when the
+ * card is full. Ordinary cards keep their rows.
+ */
+.flashcard-practice-screen .flashcard-practice-card--choice.drill-card--grouped {
+  grid-template-rows: auto minmax(0, 1fr) auto var(--choice-feedback-height) minmax(0, 1fr);
+}
+
+.flashcard-practice-screen .flashcard-practice-card--choice.drill-card--grouped > .flashcard-card-main {
+  grid-row: 3;
+}
+
+.flashcard-practice-screen .flashcard-practice-card--choice.drill-card--grouped > .flashcard-card-extras {
+  grid-row: 4;
+}
+
+.flashcard-practice-screen .flashcard-practice-card--flip.drill-card--grouped {
+  grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.flashcard-practice-screen .flashcard-practice-card--flip.drill-card--grouped > .flashcard-card-main {
+  grid-row: 3;
+}
+
+.drill-step-header {
+  padding-bottom: 0.4rem;
 }
 
 .flashcard-practice-screen .flashcard-practice-card.drill-card--grouped .drill-item {
