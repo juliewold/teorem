@@ -1,8 +1,8 @@
-/* Eksamenssimulering og resultatvisning. Bruker Teorems temavariabler, så lys og mørk modus følger appen. */
+/* Eksamenssimulering og resultatvisning. Bruker Teorems temavariabler, så lys og mørk modus følger appen.
+   Samme oppgavekort, knapper og avstander som vanlig eksamensøving (examBank.css). */
 
 .attempt-sim,
-.attempt-results,
-.simulation-list {
+.attempt-results {
   --attempt-surface: var(--app-surface, #ffffff);
   --attempt-border: var(--app-border, #ece6f3);
   --attempt-muted: var(--app-muted, #756b83);
@@ -15,10 +15,15 @@
   --attempt-warn: #b45309;
 
   width: 100%;
+  color: var(--attempt-text);
 }
 
-.attempt-sim {
-  padding-bottom: 4.5rem;
+:root[data-theme="dark"] .attempt-sim,
+:root[data-theme="dark"] .attempt-results {
+  --attempt-accent: #a78bfa;
+  --attempt-warn: #f5b355;
+  --attempt-right: #6ee7a8;
+  --attempt-wrong: #ff8a80;
 }
 
 .attempt-sim .sr-only {
@@ -30,118 +35,16 @@
   white-space: nowrap;
 }
 
-/* Mørk modus bruker appens egne flater. Lilla aksent beholdes for knapper og valgt tilstand. */
-:root[data-theme="dark"] .attempt-sim,
-:root[data-theme="dark"] .attempt-results {
-  --attempt-accent: #a78bfa;
-  --attempt-warn: #f5b355;
-  --attempt-right: #6ee7a8;
-  --attempt-wrong: #ff8a80;
-}
-
-:root[data-theme="dark"] .attempt-submit {
-  color: #16111f;
-}
-
-/* Topplinje: tittel, status og nedtelling. Holdes synlig under scrolling. */
-.attempt-bar {
-  position: sticky;
-  top: var(--app-topbar-height, 77px);
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-  padding: 0.6rem 0;
-  background: var(--attempt-background);
-  border-bottom: 1px solid var(--attempt-border);
-}
-
-.attempt-bar-title {
-  flex: 1 1 260px;
-  min-width: 0;
-}
-
-.attempt-bar-kicker {
-  margin: 0;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.attempt-muted {
   color: var(--attempt-muted);
 }
 
-.attempt-bar h1 {
-  margin: 0.1rem 0 0;
-  font-size: 1.1rem;
+.attempt-note {
+  font-size: 0.88rem;
 }
 
-.attempt-bar-counts {
-  display: flex;
-  gap: 1rem;
-  margin: 0;
-}
-
-.attempt-bar-counts div {
-  text-align: center;
-}
-
-.attempt-bar-counts dt {
-  font-size: 0.72rem;
-  color: var(--attempt-muted);
-}
-
-.attempt-bar-counts dd {
-  margin: 0;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.attempt-countdown {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  min-width: 96px;
-}
-
-.attempt-countdown-label {
-  font-size: 0.72rem;
-  color: var(--attempt-muted);
-}
-
-.attempt-countdown strong {
-  font-size: 1.25rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.attempt-countdown.is-warning strong {
-  color: var(--attempt-warn);
-}
-
-.attempt-submit,
-.attempt-step,
-.attempt-mark,
-.attempt-assess-option {
-  font: inherit;
-  cursor: pointer;
-  border-radius: 999px;
-  border: 1px solid var(--attempt-border);
-  background: var(--attempt-surface);
-  color: inherit;
-  padding: 0.45rem 0.9rem;
-}
-
-.attempt-submit {
-  background: var(--attempt-accent);
-  border-color: var(--attempt-accent);
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.attempt-submit:disabled,
-.attempt-step:disabled {
-  opacity: 0.45;
-  cursor: default;
+.attempt-error {
+  color: var(--attempt-wrong);
 }
 
 .attempt-notice {
@@ -151,88 +54,224 @@
   background: var(--attempt-accent-soft);
 }
 
-.attempt-error {
-  color: var(--attempt-wrong);
-}
-
-.attempt-muted {
-  color: var(--attempt-muted);
-}
-
-.attempt-note {
-  font-size: 0.85rem;
-}
-
-/* Tre kolonner: oppgaveliste, eventuell PDF, og selve oppgaven. */
-.attempt-body {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 1.25rem;
-  margin-top: 1rem;
-}
-
-.attempt-sim.has-pdf .attempt-body {
-  grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr);
-}
-
-.attempt-nav ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.attempt-nav-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: 100%;
-  text-align: left;
+.attempt-submit,
+.attempt-step,
+.attempt-mark,
+.attempt-assess-option {
   font: inherit;
-  padding: 0.4rem 0.55rem;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background: none;
-  color: inherit;
+  font-size: 0.92rem;
   cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid var(--attempt-border);
+  background: var(--attempt-surface);
+  color: var(--attempt-text);
+  min-height: 36px;
+  padding: 0 0.85rem;
 }
 
-.attempt-nav-item:hover {
-  background: var(--attempt-accent-soft);
-}
-
-.attempt-nav-item.is-current {
+.attempt-submit {
+  background: var(--attempt-accent);
   border-color: var(--attempt-accent);
+  color: #ffffff;
   font-weight: 700;
 }
 
-.attempt-nav-label {
-  flex: 1;
+:root[data-theme="dark"] .attempt-submit {
+  color: #16111f;
 }
 
-.attempt-nav-flag {
+.attempt-submit:disabled,
+.attempt-step:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Topplinje: eksamensnavn, progresjon, lagring, nedtelling og innlevering. Holdes synlig under scrolling. */
+.attempt-bar {
+  position: sticky;
+  top: var(--app-topbar-height, 77px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  padding: 0.55rem 0;
+  background: var(--attempt-background);
+  border-bottom: 1px solid var(--attempt-border);
+}
+
+.attempt-bar-title {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.attempt-bar-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--attempt-muted);
+}
+
+.attempt-bar h1 {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+
+.attempt-bar-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--attempt-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.attempt-save {
+  font-style: italic;
+}
+
+.attempt-countdown {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.attempt-countdown-label {
+  font-size: 0.78rem;
+  color: var(--attempt-muted);
+}
+
+.attempt-countdown strong {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.attempt-countdown.is-warning strong {
   color: var(--attempt-warn);
 }
 
-.attempt-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1.5px solid var(--attempt-muted);
-  flex: none;
+/* To kolonner: oppgavenavigasjon og oppgaven. PDF-eksamen legger oppgavesettet til høyre. */
+.attempt-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 0.9rem;
 }
 
-.attempt-dot.is-answered {
-  background: var(--attempt-accent);
-  border-color: var(--attempt-accent);
+.attempt-sim.has-pdf .attempt-body {
+  grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr);
 }
 
-.attempt-save-status {
-  margin: 0.75rem 0 0;
-  font-size: 0.8rem;
+.attempt-nav-details {
+  border: 1px solid var(--attempt-border);
+  border-radius: 12px;
+  background: var(--attempt-surface);
+  padding: 0.5rem 0.6rem 0.6rem;
+}
+
+.attempt-nav-details summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.attempt-nav-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.attempt-nav-details summary span {
   color: var(--attempt-muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.attempt-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attempt-grid button {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--attempt-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--attempt-text);
+  font: inherit;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.attempt-grid button.is-answered {
+  background: var(--attempt-accent-soft);
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.attempt-grid button.is-current {
+  border: 2px solid var(--attempt-accent);
+  font-weight: 700;
+}
+
+.attempt-grid button.is-marked::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--attempt-warn);
+}
+
+.attempt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.7rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.76rem;
+  color: var(--attempt-muted);
+}
+
+.attempt-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.attempt-legend .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid var(--attempt-border);
+}
+
+.attempt-legend .swatch.is-answered {
+  background: var(--attempt-accent-soft);
+  border-color: transparent;
+}
+
+.attempt-legend .swatch.is-current {
+  border: 2px solid var(--attempt-accent);
 }
 
 .attempt-pdf-pane {
@@ -241,7 +280,7 @@
 
 .attempt-pdf {
   width: 100%;
-  height: calc(100vh - 200px);
+  height: calc(100vh - 220px);
   min-height: 480px;
   border: 1px solid var(--attempt-border);
   border-radius: 12px;
@@ -252,47 +291,100 @@
   min-width: 0;
 }
 
+/* Forrige og Neste står fast øverst i arbeidsområdet, uansett hvor lang oppgaven er. */
+.attempt-pager {
+  position: sticky;
+  top: calc(var(--app-topbar-height, 77px) + var(--attempt-bar-height, 0px));
+  z-index: 4;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  background: var(--attempt-background);
+}
+
+.attempt-pager .attempt-step:first-child {
+  justify-self: start;
+}
+
+.attempt-pager .attempt-step:last-child {
+  justify-self: end;
+}
+
+.attempt-pager-position {
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .attempt-question {
+  max-width: 760px;
   background: var(--attempt-surface);
   border: 1px solid var(--attempt-border);
-  border-radius: 16px;
-  padding: 1.1rem 1.25rem;
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+.attempt-question:has(.attempt-figure, .attempt-code) {
+  max-width: none;
 }
 
 .attempt-question-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  align-items: center;
+  gap: 0.75rem;
   margin-bottom: 0.6rem;
 }
 
 .attempt-question-header h2 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
+}
+
+.attempt-mark {
+  min-height: 32px;
+  font-size: 0.86rem;
+  padding: 0 0.75rem;
 }
 
 .attempt-mark.is-marked {
   border-color: var(--attempt-warn);
   color: var(--attempt-warn);
+  font-weight: 700;
+}
+
+.attempt-question-body p {
+  margin: 0 0 0.75rem;
+  font-size: 1.04rem;
+  line-height: 1.65;
 }
 
 .attempt-figure {
-  margin: 0.6rem 0;
-  max-width: 420px;
+  margin: 0.4rem 0 0.9rem;
+  overflow-x: auto;
+}
+
+.attempt-code {
+  margin: 0.4rem 0 0.9rem;
 }
 
 .attempt-options {
-  border: 0;
-  margin: 0.8rem 0 0;
-  padding: 0;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
 }
 
 .attempt-options legend {
+  padding: 0;
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  margin-bottom: 0.4rem;
 }
 
 .attempt-option {
@@ -300,10 +392,16 @@
   grid-template-columns: auto auto 1fr;
   align-items: start;
   gap: 0.6rem;
-  padding: 0.6rem 0.75rem;
+  padding: 0.6rem 0.8rem;
   border: 1px solid var(--attempt-border);
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.attempt-option:hover {
+  border-color: var(--attempt-accent);
 }
 
 .attempt-option.is-selected {
@@ -311,131 +409,211 @@
   background: var(--attempt-accent-soft);
 }
 
+.attempt-option input {
+  margin-top: 0.3rem;
+  accent-color: var(--attempt-accent);
+}
+
 .attempt-option-letter {
   font-weight: 700;
-  min-width: 1.2rem;
+  color: var(--attempt-muted);
+}
+
+.attempt-note {
+  margin: 0.5rem 0 0;
+}
+
+.attempt-answer-label {
+  display: block;
+  margin: 0.8rem 0 0.4rem;
+  font-weight: 700;
 }
 
 .attempt-textarea {
   width: 100%;
   min-height: 260px;
-  font: inherit;
-  padding: 0.7rem 0.8rem;
-  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
   border: 1px solid var(--attempt-border);
-  background: var(--attempt-surface);
-  color: inherit;
+  border-radius: 10px;
+  background: var(--attempt-background);
+  color: var(--attempt-text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
   resize: vertical;
 }
 
-.attempt-answer-label {
-  display: block;
-  font-weight: 700;
-  margin: 0.8rem 0 0.4rem;
+.attempt-textarea:focus {
+  outline: 2px solid var(--attempt-accent);
+  outline-offset: 1px;
 }
 
-/* Fast bunnlinje: samme plassering for Forrige og Neste i alle oppgaver. */
-.attempt-footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 6;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 1rem;
-  background: var(--attempt-background);
-  border-top: 1px solid var(--attempt-border);
-}
-
-.attempt-footer .attempt-step:first-child {
-  justify-self: start;
-}
-
-.attempt-footer .attempt-step:last-child {
-  justify-self: end;
-}
-
-.attempt-footer-position {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Resultat og historikk. */
+/* Resultatvisning: pedagogisk gjennomgang. Oppsummering, kompakt oppgaveoversikt og én oppgave om gangen. */
 .attempt-results {
-  max-width: 880px;
+  max-width: 920px;
 }
 
-.attempt-back {
-  display: inline-block;
-  margin: 0.5rem 0;
-  color: var(--attempt-accent);
-  text-decoration: none;
+.attempt-results-header {
+  margin: 0.25rem 0 0.9rem;
 }
 
 .attempt-results-header h1 {
-  margin: 0.2rem 0 0.6rem;
-  font-size: 1.4rem;
+  margin: 0.15rem 0 0;
+  font-size: 1.5rem;
 }
 
 .attempt-summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 2rem;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.attempt-chip {
+  display: inline-flex;
   align-items: baseline;
-  padding: 0.9rem 1rem;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
   border: 1px solid var(--attempt-border);
-  border-radius: 14px;
   background: var(--attempt-surface);
+  font-size: 0.88rem;
 }
 
-.attempt-summary-item span {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--attempt-muted);
-}
-
-.attempt-summary-item strong {
+.attempt-chip strong {
   font-variant-numeric: tabular-nums;
 }
 
+.attempt-chip.tone-right strong {
+  color: var(--attempt-right);
+}
+
+.attempt-chip.tone-wrong strong {
+  color: var(--attempt-wrong);
+}
+
 .attempt-summary .attempt-note {
-  flex-basis: 100%;
-  margin: 0;
+  flex: 1 1 100%;
+  margin: 0.2rem 0 0;
 }
 
-.attempt-result-list {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0;
+.attempt-review {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
 }
 
-.attempt-result {
+.attempt-review-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attempt-review-list button {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--attempt-border);
+  background: var(--attempt-surface);
+  color: var(--attempt-text);
+  font: inherit;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.attempt-review-list button.tone-right {
+  border-color: var(--attempt-right);
+  color: var(--attempt-right);
+  font-weight: 700;
+}
+
+.attempt-review-list button.tone-wrong {
+  border-color: var(--attempt-wrong);
+  color: var(--attempt-wrong);
+  font-weight: 700;
+}
+
+.attempt-review-list button.tone-open {
+  color: var(--attempt-muted);
+  border-style: dashed;
+}
+
+.attempt-review-list button.is-current {
+  box-shadow: 0 0 0 2px var(--attempt-accent);
+}
+
+.attempt-review-card {
+  min-width: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.attempt-review-card .attempt-pager {
+  position: static;
+}
+
+.attempt-review-block {
   padding: 0.9rem 1rem;
   border: 1px solid var(--attempt-border);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--attempt-surface);
 }
 
-.attempt-result header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+.attempt-review-block h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--attempt-muted);
 }
 
-.attempt-result h2 {
-  margin: 0;
-  font-size: 1rem;
+.attempt-review-block p {
+  margin: 0 0 0.6rem;
+  line-height: 1.6;
+}
+
+.attempt-review-block p:last-child {
+  margin-bottom: 0;
+}
+
+.attempt-review-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  line-height: 1.45;
+}
+
+.attempt-review-option.is-correct {
+  background: color-mix(in srgb, var(--attempt-right) 12%, transparent);
+}
+
+.attempt-review-option.is-chosen-wrong {
+  background: color-mix(in srgb, var(--attempt-wrong) 12%, transparent);
+}
+
+.attempt-review-option .tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--attempt-muted);
 }
 
 .attempt-status {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
+  border: 1px solid var(--attempt-border);
 }
 
 .attempt-status.tone-right {
@@ -446,35 +624,10 @@
   color: var(--attempt-wrong);
 }
 
-.attempt-status.tone-none {
-  color: var(--attempt-muted);
-}
-
-.attempt-result-choices {
-  margin: 0.6rem 0 0;
-  display: grid;
-  gap: 0.35rem;
-}
-
-.attempt-result-choices dt {
-  font-size: 0.8rem;
-  color: var(--attempt-muted);
-}
-
-.attempt-result-choices dd {
-  margin: 0;
-}
-
-.attempt-answer-readonly {
-  white-space: pre-wrap;
-  margin: 0.5rem 0;
-}
-
 .attempt-assess {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: 0.6rem;
 }
 
 .attempt-assess-option.is-selected {
@@ -483,91 +636,41 @@
   font-weight: 700;
 }
 
+.attempt-answer-readonly {
+  white-space: pre-wrap;
+}
+
 .attempt-solution-link {
-  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--attempt-accent);
-}
-
-.attempt-history-list {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.attempt-history-list a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.25rem 1rem;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--attempt-border);
-  border-radius: 14px;
-  background: var(--attempt-surface);
-  color: inherit;
-  text-decoration: none;
-}
-
-.attempt-history-list small {
-  color: var(--attempt-muted);
 }
 
 @media (max-width: 760px) {
   .attempt-body,
-  .attempt-sim.has-pdf .attempt-body {
+  .attempt-sim.has-pdf .attempt-body,
+  .attempt-review {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .attempt-nav ol {
-    flex-direction: row;
-    flex-wrap: wrap;
+  /* På smal skjerm kommer oppgaven før oppgavesettet, så man ikke må scrolle gjennom PDF-en for å svare. */
+  .attempt-main {
+    order: 2;
+  }
+
+  .attempt-pdf-pane {
+    order: 3;
+  }
+
+  .attempt-grid,
+  .attempt-review-list {
+    grid-template-columns: repeat(8, 1fr);
   }
 
   .attempt-pdf {
-    height: 60vh;
+    height: 70vh;
   }
-}
 
-/* Liste over eksamener som kan simuleres på forsiden for simulering. */
-.simulation-list {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0;
-}
-
-.simulation-row {
-  cursor: default;
-}
-
-.simulation-row:hover {
-  background: var(--app-surface, #ffffff);
-}
-
-.simulation-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.simulation-extra {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
-  color: var(--attempt-muted);
-}
-
-.simulation-extra select {
-  font: inherit;
-  padding: 0.3rem 0.5rem;
-  border-radius: 10px;
-  border: 1px solid var(--attempt-border);
-  background: var(--attempt-surface);
-  color: inherit;
-}
-
-.simulation-start {
-  text-decoration: none;
-  display: inline-block;
+  .attempt-question-body p {
+    font-size: 1rem;
+  }
 }

@@ -24,6 +24,15 @@ type Props = {
   onFinished: () => void;
 };
 
+const taskNumber = (label: string) => label.replace(/^Oppgave\s*/i, "");
+
+function saveLabel(status: "idle" | "saving" | "saved" | "error"): string {
+  if (status === "saving") return "Lagrer…";
+  if (status === "saved") return "Alle endringer er lagret";
+  if (status === "error") return "Lagring feilet";
+  return "";
+}
+
 const SAVE_DELAY_MS = 500;
 const RETRY_DELAY_MS = 4000;
 const WARNING_SECONDS = 300;
@@ -79,6 +88,8 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLElement>(null);
 
   const remaining = remainingSeconds(
     attempt.deadlineAt,
@@ -218,6 +229,18 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
   const isLast = index >= tasks.length - 1;
   const expired = remaining <= 0;
 
+  // Forrige og Neste sitter under topplinjen. Høyden måles, så de ikke havner under den.
+  useEffect(() => {
+    const bar = barRef.current;
+    const root = rootRef.current;
+    if (!bar || !root) return;
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty("--attempt-bar-height", `${bar.offsetHeight}px`);
+    });
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, []);
+
   const handleSubmit = () => {
     const unanswered = counts.unanswered;
     const text = unanswered > 0
@@ -227,18 +250,18 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
   };
 
   return (
-    <div className={`attempt-sim${pdfPath ? " has-pdf" : ""}`}>
-      <header className="attempt-bar">
+    <div className={`attempt-sim${pdfPath ? " has-pdf" : ""}`} ref={rootRef}>
+      <header className="attempt-bar" ref={barRef}>
         <div className="attempt-bar-title">
           <p className="attempt-bar-kicker">Eksamenssimulering</p>
           <h1>{title}</h1>
         </div>
-        <dl className="attempt-bar-counts" aria-label="Status for oppgavene">
-          <div><dt>Besvart</dt><dd>{counts.answered}</dd></div>
-          <div><dt>Ubesvart</dt><dd>{counts.unanswered}</dd></div>
-          <div><dt>Markert</dt><dd>{counts.marked}</dd></div>
-        </dl>
-        <div className={`attempt-countdown${remaining <= WARNING_SECONDS ? " is-warning" : ""}`} aria-live="off">
+        <p className="attempt-bar-progress" aria-live="polite">
+          <span>{counts.answered} av {counts.total} besvart</span>
+          {counts.marked > 0 && <span>{counts.marked} markert</span>}
+          <span className="attempt-save">{saveLabel(saveStatus)}</span>
+        </p>
+        <div className={`attempt-countdown${remaining <= WARNING_SECONDS ? " is-warning" : ""}`}>
           <span className="attempt-countdown-label">Tid igjen</span>
           <strong>{formatCountdown(remaining)}</strong>
         </div>
@@ -259,31 +282,43 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
 
       <div className="attempt-body">
         <nav className="attempt-nav" aria-label="Oppgaver">
-          <ol>
-            {tasks.map((task, taskIndex) => {
-              const answer = answers[task.key];
-              const isAnswered = isAnsweredView(toView(task.kind, answer));
-              return (
-                <li key={task.key}>
-                  <button
-                    type="button"
-                    className={`attempt-nav-item${taskIndex === index ? " is-current" : ""}`}
-                    aria-current={taskIndex === index ? "step" : undefined}
-                    onClick={() => setIndex(taskIndex)}
-                  >
-                    <span className={`attempt-dot${isAnswered ? " is-answered" : ""}`} aria-hidden="true" />
-                    <span className="attempt-nav-label">{task.label}</span>
-                    {answer?.marked && <span className="attempt-nav-flag" aria-label="Markert">⚑</span>}
-                    <span className="sr-only">{isAnswered ? "besvart" : "ubesvart"}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-          <p className="attempt-save-status" aria-live="polite">
-            {saveStatus === "saving" && "Lagrer…"}
-            {saveStatus === "saved" && "Alle endringer er lagret"}
-          </p>
+          <details className="attempt-nav-details" open>
+            <summary>
+              Oppgaver <span>{counts.answered}/{counts.total}</span>
+            </summary>
+            <ol className="attempt-grid">
+              {tasks.map((task, taskIndex) => {
+                const answer = answers[task.key];
+                const answered = isAnsweredView(toView(task.kind, answer));
+                const marked = Boolean(answer?.marked);
+                const current = taskIndex === index;
+                const classes = [
+                  current && "is-current",
+                  answered && "is-answered",
+                  marked && "is-marked",
+                ].filter(Boolean).join(" ");
+                return (
+                  <li key={task.key}>
+                    <button
+                      type="button"
+                      className={classes}
+                      aria-current={current ? "step" : undefined}
+                      aria-label={`${task.label}, ${answered ? "besvart" : "ubesvart"}${marked ? ", markert" : ""}`}
+                      onClick={() => setIndex(taskIndex)}
+                    >
+                      {taskNumber(task.label)}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            <ul className="attempt-legend">
+              <li><span className="swatch is-current" aria-hidden="true" />Aktiv</li>
+              <li><span className="swatch is-answered" aria-hidden="true" />Besvart</li>
+              <li><span className="swatch" aria-hidden="true" />Ubesvart</li>
+              <li><span className="swatch" aria-hidden="true" />Markert</li>
+            </ul>
+          </details>
         </nav>
 
         {pdfPath && (
@@ -294,8 +329,22 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
 
         {current && (
           <main className="attempt-main">
+            <div className="attempt-pager">
+              <button type="button" className="attempt-step" onClick={() => setIndex((value) => Math.max(0, value - 1))} disabled={index === 0}>
+                ← Forrige
+              </button>
+              <span className="attempt-pager-position" aria-live="polite">Oppgave {index + 1} av {tasks.length}</span>
+              <button
+                type="button"
+                className="attempt-step"
+                onClick={() => setIndex((value) => Math.min(tasks.length - 1, value + 1))}
+                disabled={isLast}
+              >
+                Neste →
+              </button>
+            </div>
             <AttemptQuestion
-              label={current.label}
+              label={`Oppgave ${taskNumber(current.label)}`}
               kind={current.kind}
               card={currentCard}
               hasPdf={Boolean(pdfPath)}
@@ -310,21 +359,6 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
           </main>
         )}
       </div>
-
-      <footer className="attempt-footer">
-        <button type="button" className="attempt-step" onClick={() => setIndex((value) => Math.max(0, value - 1))} disabled={index === 0}>
-          ← Forrige
-        </button>
-        <span className="attempt-footer-position">Oppgave {index + 1} av {tasks.length}</span>
-        <button
-          type="button"
-          className="attempt-step"
-          onClick={() => setIndex((value) => Math.min(tasks.length - 1, value + 1))}
-          disabled={isLast}
-        >
-          Neste →
-        </button>
-      </footer>
     </div>
   );
 }

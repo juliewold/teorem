@@ -361,7 +361,7 @@ export function MultiExamCard({ card, standalone = false, className = "", inFold
         )}
       </div>
       <ExamSource source={src} />
-      {card.note && <p className="small muted">{rt(card.note)}</p>}
+      {card.note && <p className="small muted">{rt(noteWithoutOptionOrigin(card))}</p>}
       <p><strong>Kryss av for alle svar som er riktige:</strong></p>
       <div className="opts">
         {card.options.map((o, k) => {
@@ -417,6 +417,13 @@ export function ExamCard({ card, open = false, standalone = false, className = "
   );
 }
 
+// Kortene skriver ofte «Alternativene er skrevet for denne repetisjonen.» i notatet. Når kortet har ownOptions,
+// sier den egen linjen det samme, så setningen fjernes fra notatet for ikke å gjenta den.
+export function noteWithoutOptionOrigin(card) {
+  if (!card.ownOptions || typeof card.note !== "string") return card.note;
+  return card.note.replace(/\s*Alternativene er skrevet for denne repetisjonen\.?/g, "").trim() || card.note;
+}
+
 export function SingleExamCard({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
   const [pick, setPick] = React.useState(null);
   const [showSolution, setShowSolution] = React.useState(false);
@@ -438,7 +445,7 @@ export function SingleExamCard({ card, standalone = false, className = "", inFol
         )}
       </div>
       <ExamSource source={src} />
-      {card.note && <p className="small muted">{rt(card.note)}</p>}
+      {card.note && <p className="small muted">{rt(noteWithoutOptionOrigin(card))}</p>}
       {card.ownOptions && <p className="small muted">Svaralternativene er utarbeidet av Teorem og er ikke fra den originale eksamenen. Ett alternativ er riktig.</p>}
       <p><strong>Velg ett svar:</strong></p>
       <div className="opts">
