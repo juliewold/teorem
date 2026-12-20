@@ -1,0 +1,35 @@
+// Gir simuleringen tilgang til oppgavene i et Eksamensbanken-sett. Bruker samme bank som øvingssidene,
+// så oppgaveinnholdet og nøklene (id-ene) er like i begge.
+import "../registry";
+import { getExamCards, getLectures } from "../shared/registry-hook";
+import {
+  buildExamBank,
+  type ExamBankCard,
+  type ExamBankLecture,
+  type ExamCardEntry,
+} from "./examBankData";
+
+let bank: ReturnType<typeof buildExamBank> | undefined;
+const getBank = () =>
+  (bank ??= buildExamBank(
+    getExamCards() as ExamBankCard[],
+    getLectures() as Record<string, ExamBankLecture>,
+  ));
+
+// «bank:2026-8» gir settet «2026-8».
+export function bankSetIdFromRef(examRef: string): string | null {
+  const match = /^bank:([0-9]{4}-[0-9]{1,2})$/.exec(examRef);
+  return match ? match[1] : null;
+}
+
+// Oppgavene i et sett, i samme rekkefølge som i øvingsmodusen.
+export function getBankSetCards(examRef: string): ExamCardEntry[] | null {
+  const setId = bankSetIdFromRef(examRef);
+  if (!setId) return null;
+  const set = getBank().exams.find((exam) => exam.id === setId);
+  return set ? set.cards : null;
+}
+
+export function getBankCard(examRef: string, cardId: string): ExamCardEntry | null {
+  return getBankSetCards(examRef)?.find((card) => card.id === cardId) ?? null;
+}
