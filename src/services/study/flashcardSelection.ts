@@ -4,7 +4,7 @@ import type { DatabaseFlashcard } from "./flashcardsService";
  * A subtopic inside a tema, as one selectable unit on the flashcards page. Cards without a
  * subtopic share one unit per tema, with an empty subtopic id.
  */
-export type SelectionUnit = {
+type SelectionUnit = {
   key: string;
   topicId: string;
   subtopicId: string;

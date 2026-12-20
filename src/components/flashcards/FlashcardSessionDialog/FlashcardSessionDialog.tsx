@@ -41,7 +41,7 @@ const scopes = [
 type Scope = (typeof scopes)[number][0];
 
 /** What the learner picked: the cards to practise, and the title shown during the session. */
-export type PracticeSelection = {
+type PracticeSelection = {
   title: string;
   cards: DatabaseFlashcard[];
 };

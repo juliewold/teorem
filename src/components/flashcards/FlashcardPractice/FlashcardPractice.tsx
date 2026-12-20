@@ -185,7 +185,7 @@ export const PracticeActions = ({ previous, middle, next }: {
   </div>
 );
 
-export type PracticeNavigation = {
+type PracticeNavigation = {
   /** Moves on. A card that is not answered is skipped without any rating. */
   onNext: () => void;
   nextLabel: string;
