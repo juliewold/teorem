@@ -309,7 +309,7 @@ export function DatastiLab() {
             {e.kommentar && <p className="t4160-merk">{e.kommentar} Neste PC: <span className="t4160-chip" style={brikkeStil("pc")}>{spor.nestePc}</span></p>}
           </section>
 
-          <details className="t4160-utvid t4160-datasti-seksjon">
+          <details className="t4160-utvid t4160-datasti-seksjon lec-fold">
             <summary>Instruksjonen og instruksjonsformatet</summary>
             <div className="t4160-utvid-innhold">
               <KodeLinje linje={e.asm} />
@@ -320,7 +320,7 @@ export function DatastiLab() {
             </div>
           </details>
 
-          <details className="t4160-utvid t4160-datasti-seksjon">
+          <details className="t4160-utvid t4160-datasti-seksjon lec-fold">
             <summary>Hele kontrollordet for instruksjonen (figur 4.22)</summary>
             <div className="t4160-utvid-innhold">
               <div className="t4160-datasti-signaler">
@@ -331,7 +331,7 @@ export function DatastiLab() {
             </div>
           </details>
 
-          <details className="t4160-utvid t4160-datasti-seksjon">
+          <details className="t4160-utvid t4160-datasti-seksjon lec-fold">
             <summary>Mellomregninger så langt ({steg + 1} av {STEG.length} steg)</summary>
             <div className="t4160-utvid-innhold">
               <ol className="t4160-datasti-liste">
@@ -348,7 +348,7 @@ export function DatastiLab() {
             </div>
           </details>
 
-          <details className="t4160-utvid">
+          <details className="t4160-utvid lec-fold">
             <summary>Hvorfor er det ikke sju klokkesykluser?</summary>
             <div className="t4160-utvid-innhold">
               <p className="t4160-merk">Alle stegene skjer i samme klokkesyklus. Stegene viser bare rekkefølgen signalene påvirker hverandre i, og klokkesyklusen må være lang nok til den tyngste veien.</p>

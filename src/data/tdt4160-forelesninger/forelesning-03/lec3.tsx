@@ -20,7 +20,7 @@ import { FigurBeqHopp, FigurFormater, FigurKallSekvens, FigurRegisterRoller } fr
 
 function Utvid({ tittel, children }: { tittel: string; children: ReactNode }) {
   return (
-    <details className="t4160-utvid">
+    <details className="t4160-utvid lec-fold">
       <summary>{tittel}</summary>
       <div className="t4160-utvid-innhold">{children}</div>
     </details>

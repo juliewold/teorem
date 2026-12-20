@@ -1,12 +1,6 @@
 /* Forelesning 7: sammenleggbare fordypninger (bevis, kjøretid og mellomsteg). Lukket som standard, så temasiden er kort.
    Variabelfargene ligger ikke her: de er rollene i lec7-farger.tsx (chip7), slik at figur, kode, panel og gul boks samsvarer. */
 
-.fl-root .fl-fold { margin: 10px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-.fl-root .fl-fold > summary { cursor: pointer; list-style: none; padding: 9px 12px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.fl-root .fl-fold > summary::-webkit-details-marker { display: none; }
-.fl-root .fl-fold > summary::after { content: "Åpne ▸"; margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 600; }
-.fl-root .fl-fold[open] > summary::after { content: "Lukk ▾"; }
-.fl-root .fl-fold > .fl-fold-body { padding: 2px 12px 12px; }
 
 /* Fargede ord på sidens bakgrunn (variabelnavn i panelet, bokstaver under bladene, drinkpriser). Lys modus bruker brikkefargen,
    mørk modus en lysere variant, slik at teksten har god kontrast. Den gule boksen og brikkene har egen lys bakgrunn, og bruker

@@ -157,5 +157,5 @@ test("K26: vis-og-skjul-løsning finnes via Oppgavekort, og siden er koblet til 
   assert.ok(side.includes("eksamenSettFraKey"), "forsiden skal finne settet fra adressen");
   assert.ok(side.includes("EksamenSettSide"), "forsiden skal vise eksamenssiden");
   const kort = readFileSync(join(root, "src/data/tdt4160-forelesninger/shared/oppgavekort.tsx"), "utf8");
-  assert.ok(kort.includes("<details"), "Oppgavekort skal være sammenleggbart");
+  assert.ok(kort.includes("<LectureFold"), "Oppgavekort skal være sammenleggbart");
 });

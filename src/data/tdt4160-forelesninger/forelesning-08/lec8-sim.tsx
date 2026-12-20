@@ -293,7 +293,7 @@ export function SimLoadUse() {
         <p className="t4160-sim-merk">
           Verdien fra lw er først klar i MEM/WB, så konsumenten må vente én sykel. Med én instruksjon mellom er verdien klar i tide, og det er ingen stans. Velg en sykel for å se hva hazard detection gjør.
         </p>
-        <details className="t4160-utvidelse">
+        <details className="t4160-utvidelse lec-fold">
           <summary>Hvilke instruksjoner er i hvert steg i sykel {aktivSykel}?</summary>
           <ul>
             {rader.map(r => {

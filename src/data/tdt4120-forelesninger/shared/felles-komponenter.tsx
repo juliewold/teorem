@@ -1,6 +1,7 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
+import { LectureFold, SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 import { AsymFig } from "./felles-asymptotisk-figur";
@@ -44,9 +45,9 @@ export function StepControls({ s }) {
     <div className="ctrl">
       <button onClick={s.reset}>⏮ Nullstill</button>
       <button onClick={s.prev} disabled={s.i === 0}>◀ Ett steg tilbake</button>
-      {s.playing
-        ? <button onClick={s.pause}>⏸ Pause</button>
-        : <button className="primary" onClick={s.play}>▶ Animer</button>}
+      <button className={s.playing ? undefined : "primary"} onClick={s.playing ? s.pause : s.play}>
+        <SimPlayLabel playing={s.playing} play="▶ Animer" />
+      </button>
       <button onClick={s.next} disabled={s.i >= s.total - 1}>Ett steg frem ▶</button>
       <span className="muted small">Steg {s.i + 1}/{s.total}</span>
     </div>
@@ -396,10 +397,7 @@ export function ExamCard({ card, open = false, standalone = false, className = "
   if (standalone) return content;
   const tag = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card);
   return (
-    <details className="exam-fold" open={open}>
-      <summary><span className="tag">{tag}</span><span>{rt(card.title)}</span></summary>
-      {content}
-    </details>
+    <LectureFold className="exam-fold" tag={tag} title={rt(card.title)} open={open}>{content}</LectureFold>
   );
 }
 

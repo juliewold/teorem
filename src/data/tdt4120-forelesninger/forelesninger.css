@@ -416,13 +416,6 @@
 .fl-root .var-name.v-q, .fl-root .var-name.v-x { color: var(--purple); }
 .fl-root .var-name.v-L { color: #0891b2; }
 .fl-root .var-name.v-Rt { color: var(--pink); }
-.fl-root .exam-fold { margin: 12px 0; }
-.fl-root .exam-fold > summary { cursor: pointer; list-style: none; padding: 12px 16px; border: 2px solid var(--purple); border-radius: 12px; background: var(--card); font-weight: 700; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.fl-root .exam-fold > summary::-webkit-details-marker { display: none; }
-.fl-root .exam-fold > summary::after { content: "▸"; margin-left: auto; color: var(--purple); font-size: 18px; }
-.fl-root .exam-fold[open] > summary::after { content: "▾"; }
-.fl-root .exam-fold[open] > summary { border-radius: 12px 12px 0 0; margin-bottom: 0; }
-.fl-root .exam-fold > .exam { margin-top: 0; border-top: none; border-radius: 0 0 12px 12px; }
 /* Innlinjematematikk (KaTeX) skal ha samme størrelse som brødteksten. KaTeX-standarden er 1.21em. Visningsformler (.katex-display) beholdes. */
 .fl-root :not(.katex-display) > .katex { font-size: 1em; }
 .fl-root .vb.r-nb { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }

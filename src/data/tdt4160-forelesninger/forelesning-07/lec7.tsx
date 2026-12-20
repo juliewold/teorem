@@ -167,7 +167,7 @@ export function Tema72() {
         <Figur tekst="De fem stegene med programmet add, lw og beq ved sykel 3. Det aktive steget får sin farge.">
           <FigurDatastiEnkel program={PROGRAM.kontroll} sykel={3} />
         </Figur>
-        <details className="t4160-utvidelse">
+        <details className="t4160-utvidelse lec-fold">
           <summary>Hvorfor skriver registerfila i første halvdel av sykelen?</summary>
           <p>Registerfila skriver i første halvdel og leser i andre halvdel av sykelen. Da kan en instruksjon i ID lese en verdi som WB skriver i samme sykel. Det er grunnen til at en avhengighet med avstand 3 ikke er en fare i denne designen.</p>
         </details>
@@ -220,7 +220,7 @@ export function Tema73() {
       <Kort nr={4} tittel="Datastien og simuleringen">
         <p>Velg program i simuleringen, og se hvilke steg som er i bruk i hver sykel. Samlebåndsregistrene viser instruksjonene videre til neste steg.</p>
         <SimSamleband />
-        <details className="t4160-utvidelse">
+        <details className="t4160-utvidelse lec-fold">
           <summary>Hva betyr multiplekserne og signalene?</summary>
           <ul>
             <li><strong>PCSrc:</strong> velger neste PC. 0 gir PC+4, og 1 gir hoppadressen fra EX/MEM, når grenen er tatt.</li>
@@ -362,7 +362,7 @@ export function Tema76() {
       <Kort nr={4} tittel="Eksamen: avhengigheter">
         <EksamenK24Avhengigheter />
         <EksamenD23Avhengigheter />
-        <details className="t4160-utvidelse">
+        <details className="t4160-utvidelse lec-fold">
           <summary>Hva løses i F8?</summary>
           <p>F8 går gjennom hvordan videresending, stans og prediksjon fungerer i detalj, og hvordan de påvirker ytelsen. Presise avbrudd er også i F8.</p>
         </details>

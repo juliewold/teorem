@@ -273,7 +273,7 @@ export function TemaKontrollfarer() {
       </Seksjon>
 
       <Seksjon tittel="Mer avansert prediksjon">
-        <details className="t4160-utvidelse">
+        <details className="t4160-utvidelse lec-fold">
           <summary>2-bit prediksjon, BTB og historikk</summary>
           <p>Hopp er ikke tilfeldige. Dynamisk prediksjon bruker maskinvare som husker hva hoppet gjorde sist. 2-bit prediksjon endrer gjetning først etter to feil på rad.</p>
           <table className="t4160-tabell">
