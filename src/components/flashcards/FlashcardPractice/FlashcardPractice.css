@@ -17,11 +17,11 @@
   font-size: 1.05rem;
 }
 
-/* Feedback after a multiple-choice answer, below the card. */
+/* Feedback after a multiple-choice answer. Sits inside the card, so it never moves the controls. */
 .flashcard-feedback {
-  margin-top: 0.75rem;
-  padding: 1rem 1.2rem;
-  border-radius: 16px;
+  margin-top: 0.875rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
   border: 1px solid transparent;
 }
 
@@ -39,49 +39,56 @@
 
 .flashcard-feedback-title {
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 /* Worked solution inside the feedback box. Line breaks from the admin editor are kept. */
 .flashcard-feedback-explanation {
   margin-top: 0.6rem;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   line-height: 1.6;
   white-space: pre-line;
   overflow-x: auto;
 }
 
-/* Worked solution below the card, in its own box. Line breaks from the admin editor are kept. */
+/* Worked solution after a flipped card. Line breaks from the admin editor are kept. */
 .flashcard-explanation {
-  margin-top: 0.75rem;
-  padding: 1rem 1.2rem;
-  border-radius: 16px;
+  margin-top: 0.875rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
   background: var(--theme-surface, #ffffff);
-  border: 1px solid rgba(124, 110, 230, 0.15);
+  border: 1px solid var(--theme-border, #e4dfeb);
   text-align: left;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   line-height: 1.6;
   white-space: pre-line;
   overflow-x: auto;
 }
 
+/* Four options: two equal columns. One column on narrow screens (see the media query below). */
 .flashcard-choices {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
   margin-top: 1rem;
 }
 
 .flashcard-choice {
-  font: inherit;
-  text-align: left;
+  display: flex;
+  align-items: center;
+  min-width: 0;
   min-height: 52px;
-  padding: 0.75rem 0.9rem;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: left;
   border-radius: 10px;
   border: 1px solid var(--theme-border, #e4dfeb);
   background: var(--theme-surface, #ffffff);
   color: var(--theme-text, #24202a);
   cursor: pointer;
+  overflow-wrap: anywhere;
 }
 
 /* Question or answer that contains code. Same size as the heading, but it may hold a code block. */
@@ -127,15 +134,15 @@
 .flashcard-rating {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.6rem;
+  gap: 0.5rem;
   margin-top: 0.75rem;
 }
 
 /* Soft pastel colours. The chosen rating also colours the whole card. */
 .flashcard-rating-button {
-  min-height: 48px;
+  min-height: 44px;
   padding: 0.5rem 0.6rem;
-  border-radius: 14px;
+  border-radius: 10px;
   border: 2px solid transparent;
   font: inherit;
   font-size: 0.95rem;
@@ -144,7 +151,7 @@
 }
 
 .flashcard-rating-button:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: default;
 }
 
@@ -218,35 +225,13 @@
   margin-top: 0.65rem;
 }
 
-.flashcard-choices--learning {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.flashcard-choices--learning .flashcard-choice {
-  min-width: 0;
-  overflow-x: auto;
-}
-
-/* Leave room for ordinary wrapping and let the longest questions grow naturally. */
-.flashcard-practice-card--learning h2 {
-  min-block-size: 3lh;
-}
-
-.flashcard-practice-card.flashcard-practice-card--learning:hover,
-.flashcard-practice-navigation--learning > button:hover {
-  transform: none;
-}
-
-@media (max-width: 560px) {
-  .flashcard-practice-card--learning h2 {
-    min-block-size: 4lh;
-  }
-}
-
 /*
- * Practice layout. Only applies inside the practice screen (FlashcardPractice). The topic list uses the same
- * card and keeps its own layout. The screen fills the window below the page header (height set in FlashcardPractice.tsx).
- * The stage above it scrolls when content is long. The control panel below never moves.
+ * Practice layout. Only applies inside the practice screen (FlashcardPractice.tsx and FlashcardDrill.tsx).
+ * The topic list uses the same card and keeps its own layout.
+ *
+ * The screen fills the window below the page header (height is set inline by usePracticeScreenHeight).
+ * The card has a fixed size and scrolls inside itself. Feedback and explanations live inside the card,
+ * so the rating row and the action row below it never move.
  */
 
 /* The screen already fills the window. Without this, the page could scroll down to the footer and move the controls. */
@@ -255,53 +240,182 @@ body:has(.flashcard-practice-page) {
   overflow: hidden;
 }
 
+/*
+ * The site footer sits below the screen. If it is in the document, the browser can scroll to it (for example when
+ * a control is clicked), and then the whole screen moves. The practice view hides it, so the document never scrolls.
+ */
+body:has(.flashcard-practice-page) .footer {
+  display: none;
+}
+
+/* The page wrapper and the practice page keep no space below the screen, so the document is exactly the window high. */
+body:has(.flashcard-practice-page) .app-page {
+  min-height: 0;
+}
+
+main.flashcard-practice-page {
+  padding-bottom: 0;
+}
+
 .flashcard-practice-screen {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 360px;
   height: calc(100dvh - 220px);
 }
 
+/* Top row: exit, the subject or tema, and the position in the session. */
 .flashcard-practice-screen .flashcard-practice-top {
   flex: none;
 }
 
-.flashcard-practice-screen .flashcard-practice-top .flashcard-end-practice {
-  margin-bottom: 12px;
+.flashcard-practice-bar-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
 }
 
-.flashcard-practice-screen .flashcard-practice-top .flashcard-progress-track {
-  margin-top: 14px;
+.flashcard-practice-screen .flashcard-end-practice {
+  margin: 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
 }
 
+.flashcard-practice-screen .flashcard-end-practice:hover {
+  transform: none;
+}
+
+.flashcard-practice-title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--theme-text, #17142a);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flashcard-practice-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+
+.flashcard-previous-button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--theme-accent, #7c3aed);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.flashcard-previous-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.flashcard-practice-progress {
+  color: var(--theme-muted, #6b7280);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.flashcard-practice-screen .flashcard-progress-track {
+  height: 6px;
+  margin-top: 0.7rem;
+}
+
+.flashcard-practice-screen .flashcards-error {
+  margin: 0.5rem 0 0;
+}
+
+/* The card takes all the free height of the screen. */
 .flashcard-practice-screen > .flashcard-practice-stage {
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
   min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 4px 4px 8px;
+  margin-top: 0.875rem;
 }
 
-/* Explanations keep their height. The card takes the free height of the stage and scrolls inside itself when its content is longer. */
-.flashcard-practice-screen > .flashcard-practice-stage > * {
+.flashcard-practice-screen .flashcard-practice-card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 1.5rem 1.75rem;
+  box-sizing: border-box;
+  border: 1px solid var(--theme-border, #e4dfeb);
+  border-radius: 14px;
+  box-shadow: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.flashcard-practice-screen .flashcard-practice-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Every part of the card keeps its height. Only the card itself scrolls. */
+.flashcard-practice-screen .flashcard-practice-card > * {
   flex: none;
 }
 
-.flashcard-practice-screen > .flashcard-practice-stage > .flashcard-practice-card {
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: 12px auto 0;
-  box-sizing: border-box;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+/* The question starts at the same place on every card. */
+.flashcard-practice-screen .flashcard-practice-card .flashcard-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
 }
 
-/* Lists and code get the same vertical centring as plain text, so the content does not drift to the bottom of a tall card. */
+.flashcard-practice-screen .flashcard-practice-card h2 {
+  margin: 0;
+  color: var(--theme-text, #17142a);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .flashcard-practice-screen .flashcard-practice-card > .flashcard-card-title {
-  margin: auto 0;
   width: 100%;
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+}
+
+/* Long formulas scroll inside the card instead of making the whole page wider. */
+.flashcard-practice-card math {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+/* Answers are lighter and smaller than questions. Long text gets a smaller size still, so it fits without scrolling. */
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer > .flashcard-card-title {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long h2,
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long > .flashcard-card-title {
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  line-height: 1.5;
 }
 
 /* Figures keep their proportions and take at most about 40% of the window height, so they leave room for the text. */
@@ -320,44 +434,75 @@ body:has(.flashcard-practice-page) {
   max-height: min(40dvh, 320px);
 }
 
+.flashcard-practice-screen .flashcard-practice-card .flashcard-learning-aid-controls .flashcard-secondary-button {
+  padding: 0.4rem 0.65rem;
+}
+
+/* Fixed control area: the three ratings on top, then skip / answer / next. */
 .flashcard-practice-screen > .flashcard-practice-controls {
-  display: flex;
+  display: grid;
   flex: none;
-  flex-direction: column;
-  gap: 10px;
-  padding: 12px 4px 6px;
-  border-top: 1px solid rgba(139, 92, 246, 0.1);
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--theme-border, #e4dfeb);
 }
 
-.flashcard-practice-screen > .flashcard-practice-controls > .flashcard-rating {
-  width: min(100%, 760px);
-  margin: 0 auto;
+.flashcard-practice-screen .flashcard-practice-rating {
+  margin: 0;
 }
 
-.flashcard-practice-screen > .flashcard-practice-controls > .flashcard-practice-navigation {
-  width: min(100%, 760px);
-  margin: 0 auto;
-  flex-direction: row;
+.flashcard-practice-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
 }
 
-.flashcard-practice-screen > .flashcard-practice-controls > .flashcard-practice-navigation > button {
-  flex: 1 1 0;
-  width: auto;
+.flashcard-practice-screen .flashcard-practice-actions > button {
+  width: 100%;
   min-width: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: none;
+  transform: none;
 }
 
-/* Answers are lighter and smaller than questions. Long text gets a smaller size still, so it fits without scrolling. */
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer .flashcard-card-title {
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  font-weight: 500;
-  line-height: 1.5;
+.flashcard-practice-screen .flashcard-practice-actions .flashcard-secondary-button {
+  border: 1px solid var(--theme-border, #e4dfeb);
+  background: transparent;
+  color: var(--theme-text, #17142a);
 }
 
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long h2,
-.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long .flashcard-card-title {
-  font-size: clamp(1rem, 1.7vw, 1.2rem);
-  line-height: 1.5;
+.flashcard-practice-screen .flashcard-practice-actions .flashcard-primary-button {
+  border: 1px solid var(--theme-accent, #7c3aed);
+  background: var(--theme-accent, #7c3aed);
+  color: #ffffff;
+}
+
+.flashcard-practice-screen .flashcard-practice-actions > button:not(:disabled):hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.flashcard-practice-screen .flashcard-practice-actions .flashcard-secondary-button:not(:disabled):hover {
+  background: var(--theme-soft, #f4edff);
+}
+
+.flashcard-practice-screen .flashcard-practice-actions > button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .flashcard-choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 600px) {
@@ -366,16 +511,29 @@ body:has(.flashcard-practice-page) {
   }
 
   .flashcard-practice-screen .flashcard-practice-top .flashcard-progress-track {
-    margin-top: 10px;
+    margin-top: 0.6rem;
   }
 
-  .flashcard-practice-screen > .flashcard-practice-stage > .flashcard-practice-card {
-    margin-top: 8px;
-    padding: 22px 18px;
+  .flashcard-practice-screen .flashcard-practice-card {
+    padding: 1.1rem 1rem;
+  }
+
+  .flashcard-practice-screen .flashcard-practice-card h2 {
+    font-size: 1.3rem;
   }
 
   .flashcard-practice-screen > .flashcard-practice-controls {
-    gap: 8px;
-    padding-top: 10px;
+    gap: 0.4rem;
+    padding-top: 0.7rem;
+  }
+
+  .flashcard-practice-screen .flashcard-practice-actions > button {
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .flashcard-practice-screen .flashcard-practice-rating .flashcard-rating-button {
+    font-size: 0.875rem;
+    padding: 0.4rem 0.3rem;
   }
 }

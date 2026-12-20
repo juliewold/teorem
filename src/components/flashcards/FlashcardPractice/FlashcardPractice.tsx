@@ -1,6 +1,6 @@
 import "./FlashcardPractice.css";
 
-import { lazy, Suspense, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, type SyntheticEvent } from "react";
 
 import { useFlashcardRating } from "../../../hooks/useFlashcardRating";
 import { usePrivateStorageUrl } from "../../../hooks/usePrivateStorageUrl";
@@ -30,7 +30,7 @@ const MIN_SCREEN_HEIGHT = 360;
 
 /**
  * Height of the practice screen: from its top edge down to the bottom of the window.
- * The rating and navigation panel sits at the bottom of that screen, so it stays in the same place for the whole session.
+ * The rating and action rows sit at the bottom of that screen, so they stay in the same place for the whole session.
  */
 function usePracticeScreenHeight(ref: RefObject<HTMLDivElement | null>) {
   const [height, setHeight] = useState<number | null>(null);
@@ -65,18 +65,122 @@ export const FlashcardFigure = ({ path }: { path: string }) => {
   return null;
 };
 
+/** The practice screen: a fixed height, a page without scrolling, and a centred column of constant width. */
+export const PracticeScreen = ({ children }: { children: ReactNode }) => {
+  const screenRef = useRef<HTMLDivElement>(null);
+  const screenHeight = usePracticeScreenHeight(screenRef);
+
+  return (
+    <main className="page-container flashcard-practice-page">
+      <div className="flashcard-practice-screen" ref={screenRef} style={screenHeight ? { height: screenHeight } : undefined}>
+        {children}
+      </div>
+    </main>
+  );
+};
+
+type PracticeTopBarProps = {
+  title: string;
+  onExit: () => void;
+  /** The session position, for example "3 av 20". */
+  counter: ReactNode;
+  /** 0 to 1, the share of the session that has been reached. */
+  fraction: number;
+  onPrevious?: () => void;
+  previousDisabled?: boolean;
+  errorMessage?: string;
+};
+
+/** One compact row with exit, the tema or subject, and the progress. The progress line sits right below it. */
+export const PracticeTopBar = ({ title, onExit, counter, fraction, onPrevious, previousDisabled, errorMessage }: PracticeTopBarProps) => (
+  <div className="flashcard-practice-top">
+    <div className="flashcard-practice-bar-row">
+      <button type="button" className="flashcard-end-practice" onClick={onExit}>
+        ← Avslutt øving
+      </button>
+
+      <h1 className="flashcard-practice-title">{title}</h1>
+
+      <div className="flashcard-practice-counter">
+        {onPrevious && (
+          <button type="button" className="flashcard-previous-button" onClick={onPrevious} disabled={previousDisabled}>
+            ← Forrige
+          </button>
+        )}
+        <span className="flashcard-practice-progress">{counter}</span>
+      </div>
+    </div>
+
+    <div className="flashcard-progress-track">
+      <div className="flashcard-progress-bar" style={{ width: `${fraction * 100}%` }} />
+    </div>
+
+    {errorMessage && <p className="flashcards-error">{errorMessage}</p>}
+  </div>
+);
+
+/** The three ratings in one row of equal width. They are disabled, not removed, when they do not apply. */
+export const PracticeRatingRow = ({ current, disabled, onRate, label = "Hvor godt kan du dette?" }: {
+  current?: FlashcardLevel;
+  disabled: boolean;
+  onRate: (level: FlashcardLevel) => void;
+  label?: string;
+}) => (
+  <div className="flashcard-rating flashcard-practice-rating" role="group" aria-label={label}>
+    {levelOrder.map((level) => (
+      <button
+        key={level}
+        type="button"
+        aria-pressed={current === level}
+        className={`flashcard-rating-button flashcard-rating-${level} ${current === level ? "flashcard-rating-current" : ""}`}
+        disabled={disabled}
+        onClick={() => onRate(level)}
+      >
+        {levelButtonLabels[level]}
+      </button>
+    ))}
+  </div>
+);
+
+export type PracticeAction = { label: string; onClick?: () => void; disabled?: boolean };
+
+/** Skip on the left, the answer action in the middle and the next step on the right, in equal widths. */
+export const PracticeActions = ({ skip, middle, next }: { skip: PracticeAction; middle: PracticeAction; next: PracticeAction }) => (
+  <div className="flashcard-practice-actions">
+    <button type="button" className="flashcard-secondary-button" onClick={skip.onClick} disabled={skip.disabled}>
+      {skip.label}
+    </button>
+    <button type="button" className="flashcard-secondary-button" onClick={middle.onClick} disabled={middle.disabled}>
+      {middle.label}
+    </button>
+    <button type="button" className="flashcard-primary-button" onClick={next.onClick} disabled={next.disabled}>
+      {next.label}
+    </button>
+  </div>
+);
+
+export type PracticeNavigation = {
+  /** Moves on without a rating. */
+  onSkip: () => void;
+  skipDisabled: boolean;
+  onNext: () => void;
+  nextLabel: string;
+};
+
 export type PracticeCardProps = {
   flashcard: DatabaseFlashcard;
   progress: FlashcardProgress | undefined;
   isSaving: boolean;
   onRate: (level: FlashcardLevel) => void;
   learningAids?: FlashcardLearningAids;
-  navigation?: ReactNode;
+  /** Only the practice screen passes this. The topic page shows the card and the ratings only. */
+  navigation?: PracticeNavigation;
 };
 
 /**
  * One card. Its state (side, chosen option) resets because the parent gives each card its own key.
- * Renders two regions: the card and its explanations (scrolls when needed), and the fixed control panel below.
+ * The card is a fixed-size frame that scrolls inside itself. Feedback and explanations live inside the
+ * frame, so the rows below never move. The rating row and the action row sit below the frame.
  */
 export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learningAids, navigation }: PracticeCardProps) => {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -104,6 +208,9 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
       setSelectedIndex(index);
     }
   };
+
+  // Buttons and explanations inside the card must not flip it when they are used.
+  const stopCardEvent = (event: SyntheticEvent) => event.stopPropagation();
 
   const shownFigure = isFlipped ? flashcard.answerImagePath : flashcard.questionImagePath;
   const shownText = isFlipped ? flashcard.answer : flashcard.question;
@@ -137,6 +244,11 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
     </div>
   );
 
+  // The middle action follows the answer method: flipping, choosing an option, or typing (drill only).
+  const middle: PracticeAction = isMultipleChoice
+    ? { label: hasChosen ? "Svar valgt" : "Velg et svar", disabled: true }
+    : { label: isFlipped ? "Fasit vist" : "Vis fasit", onClick: flip, disabled: isFlipped };
+
   return (
     <>
       <div className="flashcard-practice-stage">
@@ -157,7 +269,7 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
           {shownFigure && <FlashcardFigure key={shownFigure} path={shownFigure} />}
 
           {isMultipleChoice && (
-            <div className={`flashcard-choices${learningAids ? " flashcard-choices--learning" : ""}`} role="group" aria-label="Svaralternativer">
+            <div className="flashcard-choices" role="group" aria-label="Svaralternativer">
               {options.map((option, index) => {
                 const stateClass =
                   selectedIndex === null
@@ -182,42 +294,35 @@ export const PracticeCardBody = ({ flashcard, progress, isSaving, onRate, learni
               })}
             </div>
           )}
-        </div>
 
-        {!learningAids && feedback}
+          <div className="flashcard-card-extras" onClick={stopCardEvent} onKeyDown={stopCardEvent}>
+            {!learningAids && feedback}
 
-        {showExplanation && (
-          <div className="flashcard-explanation">
-            <FlashcardExplanation text={flashcard.explanation ?? ""} />
+            {showExplanation && (
+              <div className="flashcard-explanation">
+                <FlashcardExplanation text={flashcard.explanation ?? ""} />
+              </div>
+            )}
+
+            {learningAids && (
+              <LearningAidControls aids={learningAids} answered={hasChosen}>
+                {feedback}
+              </LearningAidControls>
+            )}
           </div>
-        )}
-
-        {learningAids && (
-          <LearningAidControls aids={learningAids} answered={hasChosen}>
-            {feedback}
-          </LearningAidControls>
-        )}
+        </div>
       </div>
 
       <div className="flashcard-practice-controls">
-        <div className="flashcard-rating" role="group" aria-label="Hvor godt kan du dette?">
-          {levelOrder.map((level) => (
-            <button
-              key={level}
-              type="button"
-              aria-pressed={progress?.level === level}
-              className={`flashcard-rating-button flashcard-rating-${level} ${
-                progress?.level === level ? "flashcard-rating-current" : ""
-              }`}
-              disabled={isSaving}
-              onClick={() => onRate(level)}
-            >
-              {levelButtonLabels[level]}
-            </button>
-          ))}
-        </div>
+        <PracticeRatingRow current={progress?.level} disabled={isSaving} onRate={onRate} />
 
-        {navigation}
+        {navigation && (
+          <PracticeActions
+            skip={{ label: "Hopp over", onClick: navigation.onSkip, disabled: navigation.skipDisabled }}
+            middle={middle}
+            next={{ label: navigation.nextLabel, onClick: navigation.onNext }}
+          />
+        )}
       </div>
     </>
   );
@@ -259,8 +364,6 @@ export const FlashcardPractice = ({
 }: FlashcardPracticeProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const { rate, isSaving, errorMessage } = useFlashcardRating(progress, onProgressChange);
-  const screenRef = useRef<HTMLDivElement>(null);
-  const screenHeight = usePracticeScreenHeight(screenRef);
 
   const currentFlashcard = flashcards[currentIndex];
   const isFirstCard = currentIndex === 0;
@@ -270,77 +373,34 @@ export const FlashcardPractice = ({
     return null;
   }
 
-  const hasRuntimeLayout = isRuntimeCard(currentFlashcard);
-  const navigation = (
-    <div className={`flashcard-practice-navigation${hasRuntimeLayout ? " flashcard-practice-navigation--learning" : ""}`}>
-      <button
-        type="button"
-        className="flashcard-secondary-button"
-        onClick={() => setCurrentIndex((index) => Math.max(index - 1, 0))}
-        disabled={isFirstCard}
-      >
-        ← Forrige
-      </button>
-
-      {isLastCard ? (
-        <button type="button" className="flashcard-primary-button" onClick={onExit}>
-          Fullfør øving
-        </button>
-      ) : (
-        <button
-          type="button"
-          className="flashcard-primary-button"
-          onClick={() => setCurrentIndex((index) => Math.min(index + 1, flashcards.length - 1))}
-        >
-          Neste →
-        </button>
-      )}
-    </div>
-  );
+  const goToNext = () => setCurrentIndex((index) => Math.min(index + 1, flashcards.length - 1));
+  const goToPrevious = () => setCurrentIndex((index) => Math.max(index - 1, 0));
 
   return (
-    <main className="page-container flashcard-practice-page">
-      <div
-        className="flashcard-practice-screen"
-        ref={screenRef}
-        style={screenHeight ? { height: screenHeight } : undefined}
-      >
-        <div className="flashcard-practice-top">
-          <button type="button" className="flashcard-end-practice" onClick={onExit}>
-            ← Avslutt øving
-          </button>
+    <PracticeScreen>
+      <PracticeTopBar
+        title={title}
+        onExit={onExit}
+        counter={`${currentIndex + 1} av ${flashcards.length}`}
+        fraction={(currentIndex + 1) / flashcards.length}
+        onPrevious={goToPrevious}
+        previousDisabled={isFirstCard}
+        errorMessage={errorMessage}
+      />
 
-          <div className="flashcard-practice-header">
-            <div>
-              <p className="page-label">Flashcards</p>
-
-              <h1>{title}</h1>
-            </div>
-
-            <span className="flashcard-practice-progress">
-              {currentIndex + 1} av {flashcards.length}
-            </span>
-          </div>
-
-          <div className="flashcard-progress-track">
-            <div
-              className="flashcard-progress-bar"
-              style={{ width: `${((currentIndex + 1) / flashcards.length) * 100}%` }}
-            />
-          </div>
-
-          {errorMessage && <p className="flashcards-error">{errorMessage}</p>}
-        </div>
-
-        <PracticeCard
-          key={currentFlashcard.id}
-          flashcard={currentFlashcard}
-          navigation={navigation}
-          progress={progress.get(currentFlashcard.id)}
-          isSaving={isSaving}
-          onRate={(level) => rate(currentFlashcard.id, level)}
-        />
-      </div>
-    </main>
+      <PracticeCard
+        key={currentFlashcard.id}
+        flashcard={currentFlashcard}
+        navigation={{
+          onSkip: goToNext,
+          skipDisabled: isLastCard,
+          onNext: isLastCard ? onExit : goToNext,
+          nextLabel: isLastCard ? "Fullfør øving" : "Neste →",
+        }}
+        progress={progress.get(currentFlashcard.id)}
+        isSaving={isSaving}
+        onRate={(level) => rate(currentFlashcard.id, level)}
+      />
+    </PracticeScreen>
   );
 };
