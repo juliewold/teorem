@@ -97,6 +97,42 @@
   margin: 0;
 }
 
+/* The answer side of a single flip card. The same size as the answer on ordinary flip cards. */
+.flashcard-practice-screen .drill-answer-main {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/*
+ * Grouped algorithm tasks keep their own layout. Their sub-questions are smaller and the rows are tighter,
+ * so the title and every sub-question fit in the card without scrolling.
+ */
+.flashcard-practice-screen .flashcard-practice-card.drill-card--grouped {
+  gap: 0.5rem;
+}
+
+.flashcard-practice-screen .flashcard-practice-card.drill-card--grouped .drill-item {
+  gap: 0.45rem;
+  padding: 0.6rem 0.75rem;
+}
+
+.flashcard-practice-screen .flashcard-practice-card.drill-card--grouped .drill-question {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .flashcard-practice-screen .flashcard-practice-card.drill-card--grouped .drill-question {
+    font-size: 16px;
+  }
+
+  .flashcard-practice-screen .drill-answer-main {
+    font-size: 16px;
+  }
+}
+
 .drill-input {
   width: 100%;
   min-height: 48px;

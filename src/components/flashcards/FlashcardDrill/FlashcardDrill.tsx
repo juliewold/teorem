@@ -48,6 +48,10 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
     mode === "typed" && unit.kind === "runtime" ? "typed" : choices[index].length > 0 ? "choice" : "flip",
   );
 
+  // A single theory card in flip mode is an ordinary flip card: the question on the front, the answer on the back.
+  const isSingleFlip = unit.kind === "theory" && kinds[0] === "flip";
+  const [showBack, setShowBack] = useState(false);
+
   const [typed, setTyped] = useState<string[]>(() => items.map(() => ""));
   const [grades, setGrades] = useState<GradeResult[] | null>(null);
   const [picked, setPicked] = useState<Record<number, string>>({});
@@ -99,9 +103,15 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
   const middle: PracticeAction | undefined =
     hasTyped && grades === null
       ? { label: "Sjekk svar", onClick: check }
-      : hasFlip && !revealed
+      : hasFlip && !revealed && !isSingleFlip
         ? { label: "Vis fasit", onClick: () => setRevealed(true) }
         : undefined;
+
+  // Turning the card counts as having answered it, so it can be rated. Turning back does not take that away.
+  const flipSingle = () => {
+    setShowBack((current) => !current);
+    setRevealed(true);
+  };
 
   // A single item gives its mastery colour to the whole card. Several items each take the colour of their own rating.
   const levelOf = (cardId: string) => progress.get(cardId)?.level;
@@ -182,17 +192,65 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
     );
   };
 
+  // The whole card turns on a click, a tap or Enter/Space. The front shows only the question, the back only the answer and its explanation.
+  const renderFlipCard = () => {
+    const { card } = items[0];
+    const figure = showBack ? card.answerImagePath : card.questionImagePath;
+
+    return (
+      <section
+        className={[
+          "flashcard-practice-card",
+          "drill-card",
+          "flashcard-practice-card--flip",
+          cardLevel ? `flashcard-card-${cardLevel}` : "",
+        ].filter(Boolean).join(" ")}
+        role="button"
+        tabIndex={0}
+        aria-pressed={showBack}
+        aria-label="Teorispørsmål"
+        onClick={flipSingle}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            flipSingle();
+          }
+        }}
+      >
+        <div className="flashcard-card-main">
+          <div className="flashcard-face" key={showBack ? "back" : "front"}>
+            <p className="flashcard-label">{showBack ? "Svar" : "Spørsmål"}</p>
+            {showBack ? (
+              <div className="drill-answer-main"><RichText mode="block">{card.answer}</RichText></div>
+            ) : (
+              <div className="drill-question"><RichText mode="block">{card.question}</RichText></div>
+            )}
+            <FlashcardPlot figureKey={card.figureKey} />
+            {figure && <FlashcardFigure key={figure} path={figure} />}
+          </div>
+        </div>
+        <div className="flashcard-card-extras">
+          {showBack && card.explanation && (
+            <div className="flashcard-explanation"><FlashcardExplanation text={card.explanation} /></div>
+          )}
+        </div>
+      </section>
+    );
+  };
+
   const title = unit.kind === "runtime" ? <p className="drill-unit-title">{unit.title}</p> : null;
 
   return (
     <>
       <div className="flashcard-practice-stage">
+        {isSingleFlip ? renderFlipCard() : (
         <section
           className={[
             "flashcard-practice-card",
             "drill-card",
             centred ? "flashcard-practice-card--centred" : "",
             cardLevel ? `flashcard-card-${cardLevel}` : "",
+            unit.kind === "runtime" ? "drill-card--grouped" : "",
           ].filter(Boolean).join(" ")}
           aria-label={unit.kind === "runtime" ? unit.title : "Teorispørsmål"}
         >
@@ -220,6 +278,7 @@ const DrillUnitCard = ({ unit, mode, progress, isSaving, isLast, onGraded, onRat
             </>
           )}
         </section>
+        )}
       </div>
 
       <div className="flashcard-practice-controls">
