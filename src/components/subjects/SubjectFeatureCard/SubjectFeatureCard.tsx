@@ -46,6 +46,7 @@ export const SubjectFeatureCard = ({
       case "Videoer":
         return <Video size={24} />;
 
+      case "Eksamen":
       case "Tidligere eksamener":
         return <GraduationCap size={24} />;
 

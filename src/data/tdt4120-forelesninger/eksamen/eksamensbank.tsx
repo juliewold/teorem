@@ -234,7 +234,7 @@ function TaskView({ title, cards, active, prefix, back, exam, onFinish }: {
 
   const previous = cards[index - 1];
   const next = cards[index + 1];
-  const finishLabel = exam ? "Avslutt eksamen" : back === "/tema" ? "Avslutt øvingen" : "Til Eksamensbanken";
+  const finishLabel = exam ? "Avslutt eksamen" : back === "/tema" ? "Avslutt øvingen" : "Til eksamen";
   const previousPath = previous && `${prefix}/${previous.id}`;
   const nextPath = next && `${prefix}/${next.id}`;
 
