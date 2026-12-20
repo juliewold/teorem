@@ -4,14 +4,14 @@
   max-width: 880px;
 }
 
-.exam-tabs {
+.exam-hub-tabs {
   display: flex;
   gap: 4px;
   margin: 18px 0 8px;
   border-bottom: 1px solid var(--app-border);
 }
 
-.exam-tabs a {
+.exam-hub-tabs a {
   position: relative;
   padding: 10px 12px 12px;
   color: var(--app-muted);
@@ -19,15 +19,15 @@
   text-decoration: none;
 }
 
-.exam-tabs a:hover {
+.exam-hub-tabs a:hover {
   color: var(--app-text);
 }
 
-.exam-tabs a.is-current {
+.exam-hub-tabs a.is-current {
   color: var(--app-text);
 }
 
-.exam-tabs a.is-current::after {
+.exam-hub-tabs a.is-current::after {
   content: "";
   position: absolute;
   right: 10px;
@@ -226,7 +226,7 @@
 }
 
 /* Øv etter tema er et sekundært valg, så det ligger til høyre på fanelinjen. */
-.exam-tabs a.exam-theme-link {
+.exam-hub-tabs a.exam-theme-link {
   flex: none;
   margin-left: auto;
   align-self: center;

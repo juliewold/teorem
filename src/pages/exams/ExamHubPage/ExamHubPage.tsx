@@ -211,7 +211,7 @@ function ExamHub({ tab }: { tab: Tab }) {
 
   return (
     <>
-      <nav className="exam-tabs" aria-label="Eksamensområdet">
+      <nav className="exam-hub-tabs" aria-label="Eksamensområdet">
         <Link to={base} className={tab === "sett" ? "is-current" : undefined} aria-current={tab === "sett" ? "page" : undefined}>
           Eksamenssett
         </Link>
