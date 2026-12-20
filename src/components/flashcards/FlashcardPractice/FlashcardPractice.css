@@ -439,11 +439,11 @@ main.flashcard-practice-page {
  * without scrolling. The weight is the same for questions and answers.
  */
 .flashcard-practice-screen .flashcard-practice-card {
-  --card-text-size: clamp(1.1rem, 1.9vw, 1.35rem);
+  --card-text-size: 26px;
 }
 
 .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long {
-  --card-text-size: clamp(1rem, 1.6vw, 1.15rem);
+  --card-text-size: 22px;
 }
 
 .flashcard-practice-screen .flashcard-practice-card h2,
@@ -453,14 +453,27 @@ main.flashcard-practice-page {
   margin: 0;
   color: var(--theme-text, #17142a);
   font-size: var(--card-text-size);
-  font-weight: 500;
-  line-height: 1.45;
+  font-weight: 600;
+  line-height: 1.35;
   max-width: 100%;
   overflow-x: auto;
 }
 
 .flashcard-practice-screen .flashcard-practice-card h2 {
   white-space: pre-wrap;
+}
+
+/* The answer side of a flipped card is smaller and lighter than the question. */
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
+.flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer > .flashcard-card-title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Formulas are as tall as the text around them. KaTeX sets them 21% larger by default. */
+.flashcard-practice-screen .math-text-inline .katex {
+  font-size: 1em;
 }
 
 /* Figures keep their proportions and take at most about 40% of the window height, so they leave room for the text. */
@@ -516,11 +529,6 @@ main.flashcard-practice-page {
   }
 }
 
-/* Formulas are as tall as the text around them. KaTeX sets them 21% larger by default. */
-.flashcard-practice-screen .math-text-inline .katex {
-  font-size: 1em;
-}
-
 /* Options: two equal columns. One column on narrow screens (see the media query below). */
 .flashcard-practice-screen .flashcard-choices {
   display: grid;
@@ -535,7 +543,7 @@ main.flashcard-practice-page {
   min-width: 0;
   min-height: 48px;
   padding: 0.6rem 0.8rem;
-  font-size: 0.95rem;
+  font-size: 17px;
   line-height: 1.4;
   border-radius: 10px;
   overflow-wrap: anywhere;
@@ -551,7 +559,13 @@ main.flashcard-practice-page {
   margin-top: 0.75rem;
   padding: 0.6rem 0.8rem;
   border-radius: 10px;
-  font-size: 0.95rem;
+  font-size: 16px;
+}
+
+/* Worked solutions under the answer, in the feedback box and in the drill result. */
+.flashcard-practice-screen .flashcard-feedback-explanation,
+.flashcard-practice-screen .flashcard-explanation-text {
+  font-size: 16px;
 }
 
 /* Fixed control area: the three ratings on top, then the answer action and next. */
@@ -652,5 +666,31 @@ main.flashcard-practice-page {
   .flashcard-practice-screen .flashcard-practice-rating .flashcard-rating-button {
     font-size: 0.875rem;
     padding: 0.4rem 0.3rem;
+  }
+}
+
+/* Narrow screens: the same hierarchy in smaller sizes, so the question still fits above the options. */
+@media (max-width: 600px) {
+  .flashcard-practice-screen .flashcard-practice-card {
+    --card-text-size: 20px;
+  }
+
+  .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--long {
+    --card-text-size: 18px;
+  }
+
+  .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer h2,
+  .flashcard-practice-screen .flashcard-practice-card.flashcard-practice-card--answer > .flashcard-card-title {
+    font-size: 16px;
+  }
+
+  .flashcard-practice-screen .flashcard-choice {
+    font-size: 15px;
+  }
+
+  .flashcard-practice-screen .flashcard-explanation,
+  .flashcard-practice-screen .flashcard-feedback-explanation,
+  .flashcard-practice-screen .flashcard-explanation-text {
+    font-size: 15px;
   }
 }
