@@ -1,117 +1,234 @@
-/* Practice settings. Compact, visible choice buttons with clear spacing between the groups. */
+/* Practice settings: a wide, compact dialog with rectangular choices, a scrolling body and a fixed footer. */
 .flashcard-session-dialog {
-  width: min(calc(100% - 2rem), 34rem);
+  box-sizing: border-box;
+  width: min(calc(100% - 2rem), 46rem);
   max-height: calc(100dvh - 2rem);
   margin: auto;
-  padding: 1.2rem 1.25rem 1.25rem;
-  overflow: auto;
+  padding: 0;
+  overflow: hidden;
   color: var(--theme-text, #28232d);
+}
+
+.flashcard-session-dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .flashcard-session-dialog::backdrop {
   background: rgb(26 20 31 / 45%);
 }
 
-.flashcard-session-dialog .folder-modal-label {
-  color: var(--theme-accent, #8564a8);
+.flashcard-session-dialog .folder-modal-header {
+  margin: 0;
+  padding: 1rem 1.25rem 0.9rem;
+  border-bottom: 1px solid var(--theme-border, #e7deef);
 }
 
-.flashcard-session-dialog .folder-modal-header {
-  margin-bottom: 1rem;
+.flashcard-session-dialog .folder-modal-label {
+  color: var(--theme-accent, #8564a8);
+  font-size: 0.8rem;
 }
 
 .flashcard-session-dialog .folder-modal-header h2 {
-  margin-top: 0;
-  font-size: 1.25rem;
+  margin: 0.15rem 0 0;
+  font-size: 1.2rem;
+}
+
+.flashcard-session-form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.flashcard-session-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 1.25rem;
+}
+
+.flashcard-session-section {
+  padding: 0.85rem 0;
+}
+
+.flashcard-session-section + .flashcard-session-section {
+  border-top: 1px solid var(--theme-border, #e7deef);
 }
 
 .flashcard-session-dialog fieldset {
   min-width: 0;
+  margin: 0;
   padding: 0;
-  margin: 0 0 1.1rem;
   border: 0;
 }
 
+.flashcard-session-dialog fieldset + fieldset {
+  margin-top: 0.75rem;
+}
+
 .flashcard-session-dialog legend {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
+  padding: 0;
   color: var(--theme-muted, #6b6578);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
-.flashcard-session-dialog .flashcard-session-topics {
-  margin-top: -0.4rem;
+/* Two equal columns for the settings: category and answer method, then length and order. */
+.flashcard-session-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
 }
 
-.flashcard-session-dialog .folder-modal-actions {
-  margin-top: 1.25rem;
+.flashcard-session-pair > fieldset {
+  margin-top: 0;
 }
 
-.flashcard-session-dialog .folder-modal-actions button {
-  width: 100%;
-  min-height: 2.9rem;
-  font-size: 1.05rem;
-}
-
-.flashcard-session-chips {
+.flashcard-session-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
-.flashcard-session-chip {
+.flashcard-session-options-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.flashcard-session-options-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.flashcard-session-option {
   position: relative;
+  display: flex;
+  min-width: 0;
   cursor: pointer;
 }
 
-.flashcard-session-chip input {
+.flashcard-session-option input {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
 
-.flashcard-session-chip span {
-  display: inline-flex;
+.flashcard-session-option > span {
+  display: flex;
+  flex: 1 1 auto;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 2.1rem;
-  padding: 0.3rem 0.75rem;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0.35rem 0.7rem;
   border: 1px solid var(--theme-border, #e7deef);
-  border-radius: 999px;
-  font-size: 0.95rem;
+  border-radius: 6px;
+  font-size: 0.93rem;
+  line-height: 1.25;
+  text-align: center;
 }
 
-.flashcard-session-count {
-  color: var(--theme-muted, #6b6578);
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.flashcard-session-chip input:checked + span {
+.flashcard-session-option input:checked + span {
   border-color: var(--theme-accent, #7352a5);
   background: var(--theme-soft, #f5effc);
   font-weight: 600;
 }
 
-.flashcard-session-chip input:checked + span .flashcard-session-count {
-  color: var(--theme-accent, #7352a5);
-}
-
-.flashcard-session-chip input:disabled + span {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.flashcard-session-chip input:focus-visible + span {
+.flashcard-session-option input:focus-visible + span {
   outline: 2px solid var(--theme-accent, #7352a5);
   outline-offset: 2px;
 }
 
+.flashcard-session-option input:disabled + span {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* A tema row: name on the left, number of cards on the right, in the same place for every tema. */
+.flashcard-session-topic > span {
+  justify-content: space-between;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.flashcard-session-topic-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.flashcard-session-count {
+  flex: 0 0 auto;
+  color: var(--theme-muted, #6b6578);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.flashcard-session-option input:checked + span .flashcard-session-count {
+  color: var(--theme-accent, #7352a5);
+}
+
+.flashcard-session-footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem 1rem;
+  border-top: 1px solid var(--theme-border, #e7deef);
+}
+
 .flashcard-session-status {
-  min-height: 1.2rem;
+  min-width: 0;
   margin: 0;
   color: var(--theme-muted, #6b6578);
   font-size: 0.9rem;
+}
+
+.flashcard-session-dialog .flashcard-session-start {
+  flex: 0 0 auto;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .flashcard-session-dialog {
+    width: min(calc(100% - 1rem), 46rem);
+    max-height: calc(100dvh - 1rem);
+  }
+
+  .flashcard-session-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flashcard-session-pair > fieldset {
+    margin-top: 0.75rem;
+  }
+
+  .flashcard-session-options-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flashcard-session-footer {
+    flex-wrap: wrap;
+  }
+
+  .flashcard-session-status {
+    flex: 1 1 100%;
+  }
+
+  .flashcard-session-dialog .flashcard-session-start {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .flashcard-session-options-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
