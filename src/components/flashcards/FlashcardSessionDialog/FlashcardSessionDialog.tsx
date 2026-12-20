@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
-import { buildDrillUnits, type DrillCategory, type DrillMode } from "../../../services/study/flashcardDrill";
+import type { DrillCategory, DrillMode } from "../../../services/study/flashcardDrill";
 import type { FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import {
   filterFlashcardsByStatus,
@@ -10,6 +10,7 @@ import {
   type FlashcardStatusFilter,
 } from "../../../services/study/flashcardProgressStats";
 import type { PracticeLength, PracticeOrder } from "../../../services/study/flashcardPracticeOrder";
+import { practiceSessionSize } from "../../../services/study/practiceSessionSize";
 import { loadPracticeSettings, savePracticeSettings, type PracticeSettings } from "../../../services/study/practiceSettings";
 import type { TopicGroup } from "../../../services/study/flashcardTopicGroups";
 import "../../notes/FolderCard/FolderCard.css";
@@ -146,9 +147,13 @@ export const FlashcardSessionDialog = ({ title, cards, topicGroups, progress, dr
   const selectedCards = filterFlashcardsByStatus(scopeCards, progress, status);
   const hasTopicChoice = scope === "topics" && chosenGroups.length === 0;
 
-  const available = drill
-    ? buildDrillUnits(selectedCards, { category, order: "curriculum", length: "all", progress: new Map(), curriculumRank: () => 0 }).length
-    : selectedCards.length;
+  // Same count as the session gets: drill subjects count units, and the chosen length applies to them.
+  const { items: sessionItems, selectedCards: selectedCount } = practiceSessionSize(selectedCards, {
+    drill: drill === true,
+    category,
+    length,
+  });
+  const available = sessionItems;
 
   const sessionTitle =
     scope === "all" ? title : chosenGroups.length === 1 ? chosenGroups[0].title : `${chosenGroups.length} temaer`;
@@ -223,7 +228,9 @@ export const FlashcardSessionDialog = ({ title, cards, topicGroups, progress, dr
           {hasTopicChoice && "Velg minst ett tema."}
           {!hasTopicChoice && available === 0 && selectedCards.length > 0 && "Ingen oppgaver i denne kategorien. Velg en annen."}
           {!hasTopicChoice && available === 0 && selectedCards.length === 0 && "Ingen kort matcher valget. Endre tema eller mestringsnivå."}
-          {!hasTopicChoice && available > 0 && `${selectedCards.length} kort i valget`}
+          {!hasTopicChoice && available > 0 && (drill
+            ? `Økten har ${sessionItems} oppgaver (${selectedCount} kort i valget).`
+            : `Økten har ${sessionItems} kort${sessionItems < selectedCount ? ` (av ${selectedCount} i valget)` : ""}.`)}
         </p>
 
         <div className="folder-modal-actions">
