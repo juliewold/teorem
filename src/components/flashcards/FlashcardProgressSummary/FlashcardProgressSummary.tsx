@@ -15,17 +15,15 @@ const levels = [
 ] as const;
 
 /** One segmented line: green, yellow and red cards, with the unrated part as the track. */
-export const FlashcardSegmentBar = ({ counts, inline = false }: { counts: FlashcardLevelCounts; inline?: boolean }) => {
+export const FlashcardSegmentBar = ({ counts }: { counts: FlashcardLevelCounts }) => {
   const percent = (value: number) => (counts.total === 0 ? 0 : (value / counts.total) * 100);
-  // A span inside a button keeps the markup valid; the bar is laid out the same way either way.
-  const Tag = inline ? "span" : "div";
 
   return (
-    <Tag className="flashcard-segment-bar" aria-hidden="true">
+    <div className="flashcard-segment-bar" aria-hidden="true">
       <span className="flashcard-segment-green" style={{ width: `${percent(counts.green)}%` }} />
       <span className="flashcard-segment-yellow" style={{ width: `${percent(counts.yellow)}%` }} />
       <span className="flashcard-segment-red" style={{ width: `${percent(counts.red)}%` }} />
-    </Tag>
+    </div>
   );
 };
 
