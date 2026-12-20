@@ -11,7 +11,8 @@ import { useLectureTopicProgress } from "../../components/progress/LectureTopicP
 import { progressKey, temaIndex } from "../tdt4120-forelesninger/temaNavigasjon";
 import { LaeringsmalBoks } from "../tdt4120-forelesninger/shared/laeringsmal-boks";
 import { COURSE_LECTURES, VISIBLE_LECTURES, type LectureInfo } from "./lectureIndex";
-import { LAERINGSMAL_FOR_FORELESNING, laeringsmalForTema } from "./laeringsmal";
+import { laeringsmalForTema } from "./laeringsmal";
+import { LectureOverviewHeader } from "../../components/lecture/LectureOverview/LectureOverview";
 import { FL_BASE, SUBJECT_HREF } from "./routes";
 import { FORSTA_FAGET_KEY, ForstaFagetSide } from "./forsta-faget/forsta-faget";
 import { OversiktF1 } from "./forelesning-01/lec1";
@@ -53,13 +54,13 @@ import "./tdt4160.css";
 const PROGRESS_SUBJECT = "tdt4160";
 
 type Tema = { id: number; label: string; title: string; C: () => React.JSX.Element };
-// `egenLaeringsmal` er satt når oversikten viser læringsmålene selv, slik at de ikke vises to ganger.
-type LectureContent = { themes: Tema[]; Oversikt: () => React.JSX.Element; egenLaeringsmal?: boolean };
+// Oversikten viser selv læringsmålene og pensum, i lukkede seksjoner (se shared/oversikt.tsx).
+type LectureContent = { themes: Tema[]; Oversikt: () => React.JSX.Element };
 
 // Innholdet som finnes så langt. Forelesninger uten innhold vises som «Kommer senere» på forsiden.
 const CONTENT: Record<string, LectureContent> = {
   f1: { themes: [TEMA_1, TEMA_2, TEMA_OPP_F1], Oversikt: OversiktF1 },
-  f2: { themes: [TEMA_13, TEMA_14, TEMA_21, TEMA_22, TEMA_OPP_F2], Oversikt: OversiktF2, egenLaeringsmal: true },
+  f2: { themes: [TEMA_13, TEMA_14, TEMA_21, TEMA_22, TEMA_OPP_F2], Oversikt: OversiktF2 },
   f3: { themes: [TEMA_31, TEMA_32, TEMA_33, TEMA_34, TEMA_OPP_F3], Oversikt: OversiktF3 },
   f4: { themes: [TEMA_41, TEMA_42, TEMA_43, TEMA_44, TEMA_OPP_F4], Oversikt: OversiktF4 },
   e1: { themes: [TEMA_E1_1, TEMA_E1_2, TEMA_E1_3, TEMA_E1_4, TEMA_OPP_E1], Oversikt: OversiktE1 },
@@ -237,7 +238,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
   );
 
   return (
-    <LectureLayout heading={`${lecture.heading}: ${lecture.title}`} backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
+    <LectureLayout heading={cur ? `${lecture.heading}: ${lecture.title}` : undefined} backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
       sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
       {cur && <h2 className="lec-title">{cur.label ? `Tema ${cur.label}: ${cur.title}` : cur.title}</h2>}
 
@@ -254,24 +255,10 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
             next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
         </div>
       ) : (
-        <div key={lecKey + "-overview"} className="lec-body">
+        <div key={lecKey + "-overview"} className="lec-body lec-ov">
+          <LectureOverviewHeader kicker={lecture.heading} title={lecture.title} />
           <Overview />
-          {!content.egenLaeringsmal && <section className="t4160-tema">
-            <h3>Læringsmål i denne forelesningen</h3>
-            <ul className="t4160-oversikt-mal">
-              {(LAERINGSMAL_FOR_FORELESNING[lecKey] ?? []).map(mal => {
-                const tema = T.find(item => mal.temaer.includes(item.id));
-                return (
-                  <li key={mal.kode + mal.tekst}>
-                    <strong>{mal.kode}</strong> {mal.tekst}
-                    {tema && <> · <a href={`${base}/${tema.id}`}>Gå til {tema.label ? `tema ${tema.label}` : tema.title.toLowerCase()}</a></>}
-                    {mal.delvis && <> · <em>{mal.delvis}</em></>}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>}
-          <LectureTopicFooter next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
+          <LectureTopicFooter next={nextHref ? { href: nextHref, label: "Start undervisningen" } : undefined} />
         </div>
       )}
     </LectureLayout>

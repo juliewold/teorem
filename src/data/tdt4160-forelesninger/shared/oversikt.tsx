@@ -1,12 +1,14 @@
 import { Fragment, type ReactNode } from "react";
 import { brikkeStil } from "./farger";
 import type { Laeringsmal } from "../laeringsmal";
+import { LectureGoalList, LectureOverviewSection, LectureOverviewSections } from "../../../components/lecture/LectureOverview/LectureOverview";
 
 // Gjenbrukbar oversiktsside for TDT4160-forelesningene. Oversikten gir et mentalt kart over stoffet, ikke en full gjennomgang:
 // 1. Ett kort avsnitt om hva forelesningen handler om.
 // 2. En kort introduksjon til hvert tema, i forelesningens rekkefølge, med én hovedfigur. Hvert tema har en lenke til den detaljerte gjennomgangen.
 // 3. Eventuelt en avsluttende figur som viser hvordan temaene henger sammen.
 // 4. Sammenleggbare seksjoner, lukket som standard: læringsmål, pensum, referansekort, eksamensoppgaver, øvinger og kunnskapstyper.
+//    De bruker de felles komponentene i components/lecture/LectureOverview, som TDT4120.
 // Stilene ligger i tdt4160.css under «Oversiktssider».
 
 export type OversiktSeksjon = {
@@ -28,12 +30,9 @@ export type ForelesningOversiktProps = {
 };
 
 export function ForelesningOversikt({ base, intro, seksjoner, avslutning, laeringsmal = [], supplerende = [] }: ForelesningOversiktProps) {
-  const dekket = new Set(seksjoner.map(seksjon => seksjon.id));
-  const ikkeDekket = laeringsmal.filter(mal => !mal.temaer.some(id => dekket.has(id)));
-
   return (
     <div className="t4160-tema t4160-ov">
-      <section className="t4160-ov-intro">{intro}</section>
+      <section className="t4160-ov-intro lec-ov-intro">{intro}</section>
 
       {seksjoner.map(seksjon => (
         <section key={seksjon.id} className="t4160-ov-seksjon">
@@ -51,42 +50,24 @@ export function ForelesningOversikt({ base, intro, seksjoner, avslutning, laerin
       )}
 
       {(laeringsmal.length > 0 || supplerende.length > 0) && (
-        <section className="t4160-ov-supp">
-          <h3>Mer om forelesningen</h3>
+        <LectureOverviewSections>
           {laeringsmal.length > 0 && (
-            <details className="t4160-ov-del">
-              <summary>Offisielle læringsmål</summary>
-              <div>
-                {seksjoner.map(seksjon => {
-                  const mal = laeringsmal.filter(item => item.temaer.includes(seksjon.id));
-                  if (mal.length === 0) return null;
-                  return (
-                    <div key={seksjon.id}>
-                      <h4><a href={`${base}/${seksjon.id}`}>{`Tema ${seksjon.label}: ${seksjon.title}`}</a></h4>
-                      <ul className="t4160-ov-mal">
-                        {mal.map(item => <MalRad key={item.kode + item.tekst} mal={item} />)}
-                      </ul>
-                    </div>
-                  );
-                })}
-                {ikkeDekket.length > 0 && (
-                  <div>
-                    <h4>Øvrige mål</h4>
-                    <ul className="t4160-ov-mal">
-                      {ikkeDekket.map(item => <MalRad key={item.kode + item.tekst} mal={item} />)}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </details>
+            <LectureOverviewSection title="Læringsmål" meta={`${laeringsmal.length} mål`}>
+              <LectureGoalList goals={laeringsmal.map(mal => ({
+                code: mal.kode,
+                text: mal.tekst,
+                note: mal.delvis,
+                links: mal.temaer.flatMap(id => {
+                  const seksjon = seksjoner.find(item => item.id === id);
+                  return seksjon ? [{ href: `${base}/${id}`, label: `Tema ${seksjon.label}: ${seksjon.title}` }] : [];
+                }),
+              }))} />
+            </LectureOverviewSection>
           )}
           {supplerende.map(del => (
-            <details key={del.tittel} className="t4160-ov-del">
-              <summary>{del.tittel}</summary>
-              <div>{del.children}</div>
-            </details>
+            <LectureOverviewSection key={del.tittel} title={del.tittel}>{del.children}</LectureOverviewSection>
           ))}
-        </section>
+        </LectureOverviewSections>
       )}
     </div>
   );
@@ -99,15 +80,6 @@ export function OvDuo({ tekst, figur }: { tekst: ReactNode; figur: ReactNode }) 
       <div className="t4160-ov-duo-tekst">{tekst}</div>
       <div className="t4160-ov-duo-figur">{figur}</div>
     </div>
-  );
-}
-
-function MalRad({ mal }: { mal: Laeringsmal }) {
-  return (
-    <li>
-      <strong>{mal.kode}</strong> {mal.tekst}
-      {mal.delvis && <> <em className="t4160-ov-delvis">{mal.delvis}</em></>}
-    </li>
   );
 }
 
