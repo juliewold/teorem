@@ -22,6 +22,8 @@ test("the progress page goes back to the subject page, which links to it", async
   assert.doesNotMatch(parent, /\["fremdrift"/);
   assert.match(parent, /return parent\("", "Fagsiden"\);\n}/);
   assert.match(page, /to=\{link\("fremdrift"\)\}/);
+  // «Studieplan og bøker» is opened from the progress page, so it goes back there under the page's name.
+  assert.match(parent, /case "studieplan": return parent\("\/fremdrift", "Fremdrift"\);/);
 });
 
 test("the learning resources use the shared subject page header", async () => {

@@ -43,7 +43,7 @@ export function subjectParent(subjectId: string, rest: string, search: string): 
       if (task) return parent(`/eksamen/${item}/${detail}/${view}`, "Eksamen");
       if (item) return parent("/eksamen", "Eksamensoversikt");
       break;
-    case "studieplan": return parent("/fremdrift", "Studieplan");
+    case "studieplan": return parent("/fremdrift", "Fremdrift");
     case "bok": return parent("/studieplan", "Studieplan og bøker");
   }
 
