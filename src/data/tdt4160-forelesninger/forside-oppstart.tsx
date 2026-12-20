@@ -12,7 +12,7 @@ import { progressKey, temaIndex } from "../tdt4120-forelesninger/temaNavigasjon"
 import { LaeringsmalBoks } from "../tdt4120-forelesninger/shared/laeringsmal-boks";
 import { COURSE_LECTURES, VISIBLE_LECTURES, type LectureInfo } from "./lectureIndex";
 import { LAERINGSMAL_FOR_FORELESNING, laeringsmalForTema } from "./laeringsmal";
-import { FL_BASE } from "./routes";
+import { FL_BASE, SUBJECT_HREF } from "./routes";
 import { FORSTA_FAGET_KEY, ForstaFagetSide } from "./forsta-faget/forsta-faget";
 import { OversiktF1 } from "./forelesning-01/lec1";
 import { TEMA_1, TEMA_2, TEMA_OPP_F1 } from "./forelesning-01/temaer";
@@ -237,7 +237,7 @@ function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKe
   );
 
   return (
-    <LectureLayout heading={`${lecture.heading}: ${lecture.title}`} backHref={FL_BASE} backLabel="Alle forelesninger" sidebar={sidebar}
+    <LectureLayout heading={`${lecture.heading}: ${lecture.title}`} backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
       sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
       {cur && <h2 className="lec-title">{cur.label ? `Tema ${cur.label}: ${cur.title}` : cur.title}</h2>}
 

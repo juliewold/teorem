@@ -15,7 +15,7 @@ const LECTURE_BASE = "/fag/tdt4120/forelesninger";
 
 export const ForelesningerPage = () => {
   const { subjectId } = useParams();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const lectureApp = subjectConfig(subjectId).lectureApp;
   const isTdt4160 = lectureApp === "tdt4160";
 
@@ -26,6 +26,10 @@ export const ForelesningerPage = () => {
     ? TDT4160_LECTURES.find(item => item.ready && !item.hidden && item.key === segment)?.title
     : COURSE_LECTURES.find(item => item.ready && `f${item.no}` === segment)?.title;
   useRememberLearning(subjectId, lectureTitle);
+
+  // The subject page lists every lecture and its themes, so the old lecture overview address leads there.
+  // Lectures, themes, the banks and the other pages below it keep their addresses.
+  if (!segment && (isTdt4160 || lectureApp === "tdt4120")) return <Navigate to={`/fag/${subjectId}${search}`} replace />;
 
   if (isTdt4160) {
     return (

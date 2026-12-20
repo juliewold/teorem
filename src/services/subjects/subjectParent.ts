@@ -30,7 +30,8 @@ export function subjectParent(subjectId: string, rest: string, search: string): 
       if (/^f\d+[ab]?$/.test(item ?? "") && detail && detail !== "0") {
         return parent(`/forelesninger/${item}`, "Forelesning");
       }
-      if (item) return parent("/forelesninger", "Forelesningsoversikt");
+      // The subject page is the table of contents for the lectures, so pages in the lecture module go back there.
+      if (item) return parent("", "Fagsiden");
       break;
     case "videoer": {
       const params = new URLSearchParams(search);

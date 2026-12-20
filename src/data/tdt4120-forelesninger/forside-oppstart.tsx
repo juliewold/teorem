@@ -10,6 +10,9 @@ import { LectureLayout } from "../../components/lecture/LectureLayout/LectureLay
 import { useLectureSidebarOpen } from "../../components/lecture/LectureLayout/useLectureSidebarOpen";
 import { LectureTopicFooter } from "../../components/lecture/LectureTopicFooter/LectureTopicFooter";
 import { FL_BASE } from "./routes";
+
+// The subject page is the table of contents for the lectures, so the back link goes there.
+const SUBJECT_HREF = "#/fag/tdt4120";
 import { progressKey, temaIndex, temaNummer } from "./temaNavigasjon";
 import { getLectures } from "./registry";
 import { mathifyRoot } from "./shared/felles-komponenter";
@@ -207,7 +210,7 @@ function LectureWithProgress({ userId, lecKey, theme }) {
   );
 
   return (
-    <LectureLayout heading={`Forelesning ${L.no}: ${L.title}`} backHref={FL_BASE} backLabel="Alle forelesninger" sidebar={sidebar}
+    <LectureLayout heading={`Forelesning ${L.no}: ${L.title}`} backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
       sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
       {cur && <h2 className="lec-title">{cur.numbered === false ? cur.title : `Tema ${temaNummer(cur)}: ${cur.title}`}</h2>}
       {cur ? (

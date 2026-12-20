@@ -1,0 +1,41 @@
+// The subject page replaces the lecture overview. These tests check that the pages it links to in the lecture
+// modules exist under the addresses it uses, and that the old overview address and back links lead to it.
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { test } from "node:test";
+
+const read = path => readFile(new URL(`../src/${path}`, import.meta.url), "utf8");
+
+test("the TDT4160 pages linked from the subject page keep their keys", async () => {
+  const [forstaFaget, pensum, exams, hook, page] = await Promise.all([
+    read("data/tdt4160-forelesninger/forsta-faget/forsta-faget.tsx"),
+    read("data/tdt4160-forelesninger/pensum/pensumoppsummering.tsx"),
+    read("data/tdt4160-forelesninger/eksamen/felles/eksamenssett.ts"),
+    read("hooks/useSubjectPensum.ts"),
+    read("pages/subjects/SubjectPage/SubjectPage.tsx"),
+  ]);
+  assert.match(forstaFaget, /export const FORSTA_FAGET_KEY = "forsta-faget";/);
+  assert.match(hook, /path: "forelesninger\/forsta-faget"/);
+  assert.match(pensum, /export const PENSUM_KEY = "pensum";/);
+  assert.match(exams, /export const EKSAMENSBANK_KEY = "eksamen";/);
+  assert.match(page, /path: "forelesninger\/eksamen"/);
+  assert.match(page, /path: "forelesninger\/pensum"/);
+});
+
+test("the old lecture overview address leads to the subject page", async () => {
+  const source = await read("pages/subjects/ForelesningerPage/ForelesningerPage.tsx");
+  assert.match(source, /if \(!segment && \(isTdt4160 \|\| lectureApp === "tdt4120"\)\) return <Navigate to=\{`\/fag\/\$\{subjectId\}\$\{search\}`\} replace \/>;/);
+});
+
+test("lecture pages and pages in the lecture module go back to the subject page", async () => {
+  const [tdt4120, tdt4160, parent] = await Promise.all([
+    read("data/tdt4120-forelesninger/forside-oppstart.tsx"),
+    read("data/tdt4160-forelesninger/forside-oppstart.tsx"),
+    read("services/subjects/subjectParent.ts"),
+  ]);
+  for (const source of [tdt4120, tdt4160]) {
+    assert.match(source, /backHref=\{SUBJECT_HREF\} backLabel="Fagsiden"/);
+    assert.doesNotMatch(source, /backLabel="Alle forelesninger"/);
+  }
+  assert.doesNotMatch(parent, /Forelesningsoversikt/);
+});

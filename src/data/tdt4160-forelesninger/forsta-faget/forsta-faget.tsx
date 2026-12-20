@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { brikkeStil, ROLLE_FOR, type Rolle } from "../shared/farger";
-import { FL_BASE } from "../routes";
+import { FL_BASE, SUBJECT_HREF } from "../routes";
 import "./forsta-faget.css";
 import {
   FigurAddBetydning,
@@ -412,7 +412,7 @@ export function ForstaFagetSide() {
     <div>
       <div className="themebar">
         <nav className="lecture-nav" aria-label="Bla mellom forelesninger">
-          <a className="navbtn lecture-step lecture-step-previous" href={FL_BASE}><span aria-hidden="true">←</span><span>Oversikt</span></a>
+          <a className="navbtn lecture-step lecture-step-previous" href={SUBJECT_HREF}><span aria-hidden="true">←</span><span>Fagsiden</span></a>
           <h2>Forstå faget</h2>
           <a className="navbtn lecture-step lecture-step-next" href={FL_BASE + "/f1"}><span>Forelesning 1</span><span aria-hidden="true">→</span></a>
         </nav>
