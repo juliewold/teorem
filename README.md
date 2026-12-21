@@ -74,8 +74,11 @@ environment, then run:
 
 ```sh
 cd backend
-python manage.py test ai concepts
+DJANGO_DEBUG=1 python manage.py test config ai concepts
 ```
+
+Set `DJANGO_DEBUG=1` in `backend/.env` for local development. Production settings
+are described in the [backend authentication guide](backend/AI_AUTH.md#production-settings).
 
 See the [test guide](tests/README.md) for browser fixtures and isolated
 database tests. `npm run preview` serves the production build locally.
