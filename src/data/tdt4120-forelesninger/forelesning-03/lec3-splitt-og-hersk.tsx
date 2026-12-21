@@ -187,6 +187,8 @@ export function QtNode({ T, id, labelColor, label, active }) {
   const [arrows, setArrows] = React.useState([]);
   const hasKids = !!(n && (n.L || n.R) && n.kind !== "pivot");
   // Piler fra foreldrenodens rad ned til venstre og høyre barnenode (pivot-noden får ingen pil)
+  // Kjøres etter hver render, fordi posisjonene må måles på nytt. setArrows stopper selv når verdien er uendret, så det blir ingen løkke.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   React.useLayoutEffect(() => {
     if (!hasKids || !rowRef.current || !arrRef.current) { setArrows(prev => (prev.length ? [] : prev)); return; }
     const rr = rowRef.current.getBoundingClientRect(), ar = arrRef.current.getBoundingClientRect();
