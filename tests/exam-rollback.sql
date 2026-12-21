@@ -1,5 +1,5 @@
 -- Checks the exam simulation rollback. Run only on the disposable database exam_deletion_test:
---   psql "postgresql://postgres:postgres@127.0.0.1:57322/exam_deletion_test" -X -v ON_ERROR_STOP=1 -f tests/exam-rollback.sql
+--   psql "$DISPOSABLE_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f tests/exam-rollback.sql
 -- The rollback script makes changes, so the test restores the grants at the end.
 \set ON_ERROR_STOP on
 \c exam_deletion_test
