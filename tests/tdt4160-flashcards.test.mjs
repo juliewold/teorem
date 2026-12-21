@@ -17,7 +17,7 @@ const TEMAER = [
   "Parallelle datamaskiner",
 ];
 
-const registrySource = await readFile("src/components/flashcards/FlashcardPlot/tdt4160FigureRegistry.ts", "utf8");
+const registrySource = await readFile("src/data/tdt4160-forelesninger/flashcards/tdt4160FigureRegistry.ts", "utf8");
 const FIGURE_KEYS = new Set([...registrySource.matchAll(/"(t4160-[^"]+)":/g)].map(([, key]) => key));
 
 test("every TDT4160 card has a unique slug and ID and belongs to a known tema", () => {
