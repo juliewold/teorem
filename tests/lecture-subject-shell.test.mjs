@@ -2,6 +2,7 @@
 // Source checks, like the other lecture tests: the lecture modules import CSS, which node cannot load.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { existsSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
 const read = (path) => readFile(new URL(`../src/${path}`, import.meta.url), "utf8");
@@ -28,15 +29,25 @@ test("each lecture module saves progress under its own subject", async () => {
   }
 });
 
-test("the forelesning page knows only the lecture apps listed in the subject configuration", async () => {
-  const config = await read("services/subjects/subjectConfig.ts");
+test("the forelesning page finds each subject's module by folder and names no course", async () => {
+  const registry = await read("services/subjects/lectureApps.ts");
+  assert.match(registry, /import\.meta\.glob[^;]*data\/\*-forelesninger\/lectureApp\.tsx/, "page modules are found by folder");
+  assert.match(registry, /import\.meta\.glob[^;]*data\/\*-forelesninger\/pensum\.ts/, "pensum modules are found by folder");
   const page = await read("pages/subjects/ForelesningerPage/ForelesningerPage.tsx");
-  const configured = config.match(/lectureApp\?: ("[a-z0-9]+"(?: \| "[a-z0-9]+")*)/)?.[1];
-  assert.ok(configured, "lectureApp type found");
-  const apps = [...configured.matchAll(/"([a-z0-9]+)"/g)].map(([, id]) => id).sort();
-  const keys = [...page.matchAll(/^\s+(tdt\d+): tdt\d+LectureApp,$/gm)].map(([, id]) => id).sort();
-  assert.deepEqual(keys, apps);
-  assert.doesNotMatch(page, /"tdt\d+"/, "the page names no course; the configuration and the module do");
+  assert.match(page, /loadLectureApp\(subjectId\)/, "the page loads the module of its subject");
+  assert.doesNotMatch(page, /data\/tdt\d+-forelesninger\/(lectureApp|pensum|forside-oppstart)/, "the page imports no lecture module");
+  assert.doesNotMatch(page, /"tdt\d+"/, "the page names no course");
+});
+
+test("every lecture module folder has its page, lecture list and shared forside", () => {
+  const dataDir = new URL("../src/data/", import.meta.url);
+  const modules = readdirSync(dataDir).filter((name) => name.endsWith("-forelesninger"));
+  assert.ok(modules.length >= 2, "the lecture modules are found");
+  for (const dir of modules) {
+    for (const file of ["lectureApp.tsx", "pensum.ts", "forside-oppstart.tsx"]) {
+      assert.ok(existsSync(new URL(`${dir}/${file}`, dataDir)), `${dir}/${file} exists`);
+    }
+  }
 });
 
 test("the lecture modules share the page, navigation and header instead of copying them", async () => {

@@ -9,10 +9,12 @@
 export type SubjectConfig = {
   /** Lecture content is bundled in the app, not stored in the database. Old tema pages redirect. */
   staticLectures?: boolean;
-  /** The course has a lecture module under /fag/<id>/forelesninger. */
+  /**
+   * The course has a lecture module under /fag/<id>/forelesninger. The module is the folder
+   * src/data/<id>-forelesninger (its pages and lecture list are loaded on demand, see services/subjects/lectureApps.ts).
+   * A test keeps this flag and the folders in step.
+   */
   lectureModule?: boolean;
-  /** Which lecture module renders the course's lectures. */
-  lectureApp?: "tdt4120" | "tdt4160";
   /** Flashcards are practised in drill mode. */
   drillFlashcards?: boolean;
   /** Temaer without flashcards are hidden, and cards without a tema get their own row. */
@@ -46,7 +48,6 @@ export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
   tdt4120: {
     staticLectures: true,
     lectureModule: true,
-    lectureApp: "tdt4120",
     drillFlashcards: true,
     hideEmptyTopics: true,
     learningAids: { slugPrefix: "runtime-" },
@@ -56,7 +57,6 @@ export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
   },
   tdt4160: {
     lectureModule: true,
-    lectureApp: "tdt4160",
     exams: { lecturePageSets: true },
   },
   tma4412: {

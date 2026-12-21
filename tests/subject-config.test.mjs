@@ -16,8 +16,6 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 test("TDT4120 keeps its lecture, drill, learning aid and filter settings", async () => {
   const settings = subjectConfig("tdt4120");
   assert.equal(settings.staticLectures, true);
-  assert.equal(settings.lectureModule, true);
-  assert.equal(settings.lectureApp, "tdt4120");
   assert.equal(settings.drillFlashcards, true);
   assert.equal(settings.hideEmptyTopics, true);
   assert.deepEqual(settings.learningAids, { slugPrefix: "runtime-" });
@@ -26,10 +24,8 @@ test("TDT4120 keeps its lecture, drill, learning aid and filter settings", async
   assert.equal(await loadInactiveFlashcardIds("tdt4120"), inactiveTdt4120CardIds);
 });
 
-test("TDT4160 has a lecture module of its own, but no static lectures or TDT4120 features", () => {
+test("TDT4160 has no static lectures or TDT4120 features in its configuration", () => {
   const settings = subjectConfig("tdt4160");
-  assert.equal(settings.lectureModule, true);
-  assert.equal(settings.lectureApp, "tdt4160");
   assert.notEqual(settings.staticLectures, true);
   assert.equal(settings.inactiveFlashcards, undefined);
   assert.equal(settings.drillFlashcards, undefined);
@@ -77,12 +73,16 @@ test("the subject configuration does not import course content", () => {
   assert.doesNotMatch(source, /^import\s[^;]*from\s+["'][^"']*\/data\//m);
 });
 
-test("every configured course has an explicit lecture app only when it has a lecture module", () => {
-  for (const [id, settings] of Object.entries(SUBJECT_CONFIG)) {
-    if (settings.lectureApp !== undefined) {
-      assert.equal(settings.lectureModule, true, `${id} names a lecture app without a lecture module`);
-    }
-  }
+test("a course has lectureModule in its configuration exactly when it has a src/data/<id>-forelesninger folder", () => {
+  const folders = readdirSync(join(root, "src/data"))
+    .filter((name) => name.endsWith("-forelesninger"))
+    .map((name) => name.replace(/-forelesninger$/, ""))
+    .sort();
+  const configured = Object.entries(SUBJECT_CONFIG)
+    .filter(([, settings]) => settings.lectureModule === true)
+    .map(([id]) => id)
+    .sort();
+  assert.deepEqual(configured, folders);
 });
 
 function sourceFiles(dir) {
