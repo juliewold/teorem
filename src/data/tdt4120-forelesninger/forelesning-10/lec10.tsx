@@ -8,7 +8,8 @@ import { rtc } from "./lec10-farger";
 // Pseudokodene følger lysarkene for forelesning 10. Tidslinjene genereres fra algoritmene i lec10-algoritmer.ts.
 // Samme moteksempel for negative kanter i Dijkstra gjennom hele forelesningen: s → a (3), s → b (2), a → b (−2), b → c (1).
 import * as React from "react";
-import { ExamSection, rt } from "../shared/felles-komponenter";
+import { rt } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { INIT_CODE, SimBellmanFord, SimBFNeg, SimDag, SimDijkFail, SimDijkstra } from "./lec10-sim";
 import { SimRelax } from "./lec10-relax-sim";
 import { RaskesteVeiFig, NegKantFig, NegSyklerFig, KorresTreFig, DpKoblingFig, BfRundeFig, PrimDijkstraFig, PrimDijkstraGrafFig, MstSpFig, BfsDjFig, DecisionFig, TopoFig, BensinFig } from "./lec10-figurer";

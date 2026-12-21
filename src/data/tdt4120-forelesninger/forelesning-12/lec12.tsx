@@ -1,7 +1,8 @@
 // @ts-nocheck
 // Forelesning 12: Maksimal flyt. Pensum: CLRS kap. 24 (hele kapitlet), pensumheftet 2026 og lysark forelesn12_kort.pdf.
 // Læringsmålene L1–L13 står i oversikten (oversikt.tsx). Figurene er bygget av lec12-algoritmer.ts.
-import { ExamSection, rt } from "../shared/felles-komponenter";
+import { rt } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { SimFlowBasics, SimResidual, SimFF, FFMethodCode, SimEdmondsKarp, SimMinCut, SimBipMatch } from "./lec12-sim";
 import { SimIntro12, Derivation12 } from "./lec12-felles";
 

@@ -1,6 +1,7 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { ExamSection, TemaPlan, rt } from "../shared/felles-komponenter";
+import { TemaPlan, rt } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 
 // Øving 1 (forelesning 1): beviset for Dual-Sort med løkkeinvariant (øving 1, spørsmål 10),
 // og oppgavene som kort. Løsningsforslag: lf-01.pdf.

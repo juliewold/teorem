@@ -1,7 +1,8 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
-import { ExamSection, Why, rt } from "../shared/felles-komponenter";
+import { Why, rt } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { SimReduction } from "./lec2b-reduksjon-sim";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 

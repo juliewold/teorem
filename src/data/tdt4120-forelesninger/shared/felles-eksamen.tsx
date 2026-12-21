@@ -1,0 +1,301 @@
+// Eksamenskort og løsningsforslag i temaene og i eksamensbanken.
+// Utskilt fra felles-komponenter.tsx, som ikke skal avhenge av eksamensbanken og innlogging.
+// Se docs/tdt4120-forelesninger.md.
+// @ts-nocheck: Fjernes når modulen er typesatt.
+import * as React from "react";
+import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
+import { AsymFig } from "./felles-asymptotisk-figur";
+import { examQuestionNumber } from "../eksamen/examBankData";
+import { ExamBankRating } from "../eksamen/examBankProgress";
+import { getExamCards } from "./registry-hook";
+import { checkBankAnswer, getBankSolution } from "../eksamen/examBankServer";
+import { AuthContext } from "../../../context/AuthContext/AuthContext";
+import { colorPseudo, Steps, VisBlock, rt } from "./felles-komponenter";
+
+// Løsningsforslaget kommer fra databasen. Klientkoden har ikke løsningsfeltene.
+export function SolutionBlock({ solution }) {
+  const s = solution;
+  return (
+    <div className="sol">
+      {s.note && <p className="small muted">{rt(s.note)}</p>}
+      {s.vis && <h4>Figur</h4>}
+      {s.vis && <VisBlock vis={s.vis} />}
+      {s.fig && <AsymFig {...s.fig} />}
+      <h4>Steg for steg</h4>
+      <Steps steps={s.steps ?? []} />
+      {s.thinking && s.thinking.length > 0 && (
+        <>
+          <h4>Slik tenker du</h4>
+          <ul className="plain">{s.thinking.map((t, k) => <li key={k}>{rt(t)}</li>)}</ul>
+        </>
+      )}
+      {s.traps && s.traps.length > 0 && (
+        <>
+          <h4>Misforståelser bak de gale svarene</h4>
+          <ul className="plain">{s.traps.map((t, k) => <li key={k}><span className="c-red">{rt(t.t)}:</span> {rt(t.why)}</li>)}</ul>
+        </>
+      )}
+      <h4>Slik kunne du skrevet på eksamen</h4>
+      <div className="answer">{rt(s.answer ?? "")}</div>
+    </div>
+  );
+}
+
+// Henter løsningsforslaget for ett kort når det vises. Feil vises som en kort melding.
+export function BankSolution({ cardId }) {
+  const [state, setState] = React.useState({ status: "loading", solution: null });
+  React.useEffect(() => {
+    let alive = true;
+    setState({ status: "loading", solution: null });
+    getBankSolution(cardId).then(
+      solution => { if (alive) setState({ status: "ready", solution }); },
+      error => { if (alive) setState({ status: "error", solution: null, message: error?.message }); },
+    );
+    return () => { alive = false; };
+  }, [cardId]);
+  if (state.status === "loading") return <p className="small muted">Laster løsningsforslaget…</p>;
+  if (state.status === "error") return <p className="small c-red">{state.message || "Løsningsforslaget kunne ikke lastes. Prøv igjen."}</p>;
+  return <SolutionBlock solution={state.solution} />;
+}
+
+// Kort med flere riktige svar: avkrysningsbokser, og svaret vises etter "Sjekk svar".
+function ExamSource({ source }) {
+  const archiveUrl = name => /^\d{4}\.(aug|nov|des)\.tdt4120\.(oppg|losn)\.no\.pdf$/.test(name)
+    ? "https://algdat.idi.ntnu.no/arkiv/" + name : undefined;
+  const questionUrl = archiveUrl(source.oppg) ?? source.oppgUrl;
+  const solutionUrl = archiveUrl(source.losn);
+  return (
+    <p className="small muted">
+      Kilde: <a href={questionUrl} target="_blank" rel="noopener noreferrer">{source.oppg}</a>
+      {" · "}Løsningsforslag: {solutionUrl
+        ? <a href={solutionUrl} target="_blank" rel="noopener noreferrer">{source.losn}</a>
+        : source.losn}
+    </p>
+  );
+}
+
+// Header of an exam card. Inside a fold the source label and title already sit in the summary, so only
+// the badges remain, and the lecture and topic line only where the card is shown outside its own topic.
+function ExamHead({ card, inFold, showTopic }) {
+  const label = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card);
+  const badges = <>
+    {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
+    {card.practice && <span className="tag" style={{ background: "var(--green-soft)", color: "color-mix(in srgb, var(--green) 85%, var(--fg))" }}>Øving, ikke eksamen</span>}
+  </>;
+  const topic = <span className="muted small">Forelesning {card.lecture} · {card.later ? card.later : "Tema " + (card.temaNummer ?? card.theme)}</span>;
+  if (!inFold) {
+    return (
+      <>
+        <div className="exam-head"><span className="tag">{label}</span>{badges}{topic}</div>
+        <h2>{rt(card.title)}</h2>
+      </>
+    );
+  }
+  if (!card.support && !card.practice && !showTopic) return null;
+  return <div className="exam-head">{badges}{showTopic && topic}</div>;
+}
+
+function MultiExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
+  const [sel, setSel] = React.useState({});
+  const [verdict, setVerdict] = React.useState(null);
+  const [checking, setChecking] = React.useState(false);
+  const [checkError, setCheckError] = React.useState("");
+  const [showSolution, setShowSolution] = React.useState(false);
+  const checked = verdict !== null;
+  const correct = new Set(verdict ? verdict.correctChoices : []);
+  const allOk = checked && verdict.correct;
+  const check = async () => {
+    setChecking(true);
+    setCheckError("");
+    try {
+      const chosen = card.options.map((_, k) => k).filter(k => !!sel[k]);
+      setVerdict(await checkBankAnswer(card.id, chosen));
+    } catch (error) {
+      setCheckError(error.message);
+    } finally {
+      setChecking(false);
+    }
+  };
+  const src = card.source;
+  return (
+    <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
+      <ExamHead card={card} inFold={inFold} showTopic={showTopic} />
+      <div className="orig">
+        <div className="orig-label">Original oppgavetekst</div>
+        {card.text.map((p, k) => <p key={k}>{rt(p)}</p>)}
+        {card.figure && <div className="exam-fig" style={{ margin: "8px 0", maxWidth: 420 }}>{card.figure}</div>}
+        {card.code && (
+          <div className="pseudo" style={{ marginTop: 8 }}>
+            {card.code.map((c, k) => <span className="ln" key={k}>{colorPseudo(c)}</span>)}
+          </div>
+        )}
+      </div>
+      <ExamSource source={src} />
+      {card.note && <p className="small muted">{rt(noteWithoutOptionOrigin(card))}</p>}
+      <p><strong>Kryss av for alle svar som er riktige:</strong></p>
+      <div className="opts">
+        {card.options.map((o, k) => {
+          const on = !!sel[k];
+          let cls = "opt";
+          if (checked) {
+            if (correct.has(k)) cls += " right";
+            else if (on) cls += " wrong";
+          }
+          return (
+            <button key={k} className={cls} disabled={checked || checking} aria-pressed={on}
+              onClick={() => setSel(prev => ({ ...prev, [k]: !prev[k] }))}>
+              {on ? "☑ " : "☐ "}{rt(o.t)}
+            </button>
+          );
+        })}
+      </div>
+      {!checked && (
+        <div className="row" style={{ marginTop: 12 }}>
+          <button onClick={check} disabled={checking}>Sjekk svar</button>
+          {checkError && <p className="small c-red">{checkError}</p>}
+        </div>
+      )}
+      {checked && (
+        <div>
+          <div className={"verdict " + (allOk ? "ok" : "bad")}>
+            {allOk ? "Riktig! Alle svarene stemmer." : "Ikke helt. Grønne svar er riktige. Røde er valgt, men feil."}
+          </div>
+          <BankSolution cardId={card.id} />
+          {!standalone && <ExamBankRating card={card} />}
+          <div className="row" style={{ marginTop: 14 }}>
+            <button onClick={() => { setSel({}); setVerdict(null); setShowSolution(false); }}>Nullstill og prøv igjen</button>
+          </div>
+        </div>
+      )}
+      {standalone && !checked && (
+        <button type="button" aria-expanded={showSolution} onClick={() => setShowSolution(value => !value)}>
+          {showSolution ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
+        </button>
+      )}
+      {!checked && showSolution && <BankSolution cardId={card.id} />}
+    </article>
+  );
+}
+
+// Svarstatus hører til én oppgave og én innlogget bruker. Nøkkelen nullstiller visningen ved oppgavebytte
+// og brukerskifte, slik at en gammel kontroll eller et gammelt løsningsforslag ikke blir stående.
+function useExamCardKey(card) {
+  const user = React.useContext(AuthContext).user;
+  return card.id + ":" + (user?.id ?? "anonym");
+}
+
+export function MultiExamCard(props) {
+  const key = useExamCardKey(props.card);
+  return <MultiExamCardView key={key} {...props} />;
+}
+
+export function SingleExamCard(props) {
+  const key = useExamCardKey(props.card);
+  return <SingleExamCardView key={key} {...props} />;
+}
+
+// Eksamenskortet kan åpnes og lukkes. Tittel og kilde vises når det er lukket.
+export function ExamCard({ card, open = false, standalone = false, className = "", showTopic = false }) {
+  const inFold = !standalone;
+  const content = card.multi ? <MultiExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} /> : <SingleExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} />;
+  if (standalone) return content;
+  const tag = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card);
+  return (
+    <LectureFold className="exam-fold" tag={tag} title={rt(card.title)} open={open}>{content}</LectureFold>
+  );
+}
+
+// Kortene skriver ofte «Alternativene er skrevet for denne repetisjonen.» i notatet. Når kortet har ownOptions,
+// sier den egen linjen det samme, så setningen fjernes fra notatet for ikke å gjenta den.
+export function noteWithoutOptionOrigin(card) {
+  if (!card.ownOptions || typeof card.note !== "string") return card.note;
+  return card.note.replace(/\s*Alternativene er skrevet for denne repetisjonen\.?/g, "").trim() || card.note;
+}
+
+function SingleExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
+  const [pick, setPick] = React.useState(null);
+  const [verdict, setVerdict] = React.useState(null);
+  const [checking, setChecking] = React.useState(false);
+  const [checkError, setCheckError] = React.useState("");
+  const [showSolution, setShowSolution] = React.useState(false);
+  const done = verdict !== null;
+  const right = done && verdict.correctChoices.length ? verdict.correctChoices[0] : -1;
+  const ok = done && verdict.correct;
+  const choose = async (k) => {
+    setPick(k);
+    setChecking(true);
+    setCheckError("");
+    try {
+      setVerdict(await checkBankAnswer(card.id, [k]));
+    } catch (error) {
+      setPick(null);
+      setCheckError(error.message);
+    } finally {
+      setChecking(false);
+    }
+  };
+  const src = card.source;
+  return (
+    <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
+      <ExamHead card={card} inFold={inFold} showTopic={showTopic} />
+      <div className="orig">
+        <div className="orig-label">Original oppgavetekst</div>
+        {card.text.map((p, k) => <p key={k}>{rt(p)}</p>)}
+        {card.figure && <div className="exam-fig" style={{ margin: "8px 0", maxWidth: 420 }}>{card.figure}</div>}
+        {card.code && (
+          <div className="pseudo" style={{ marginTop: 8 }}>
+            {card.code.map((c, k) => <span className="ln" key={k}>{colorPseudo(c)}</span>)}
+          </div>
+        )}
+      </div>
+      <ExamSource source={src} />
+      {card.note && <p className="small muted">{rt(noteWithoutOptionOrigin(card))}</p>}
+      {card.ownOptions && <p className="small muted">Svaralternativene er utarbeidet av Teorem og er ikke fra den originale eksamenen. Ett alternativ er riktig.</p>}
+      <p><strong>Velg ett svar:</strong></p>
+      <div className="opts">
+        {card.options.map((o, k) => {
+          let cls = "opt";
+          if (done) {
+            if (k === right) cls += " right";
+            else if (k === pick) cls += " wrong";
+          }
+          return <button key={k} className={cls} disabled={done || checking} onClick={() => choose(k)}>{rt(o.t)}</button>;
+        })}
+      </div>
+      {checkError && <p className="small c-red">{checkError}</p>}
+      {done && (
+        <div>
+          <div className={"verdict " + (ok ? "ok" : "bad")}>
+            {ok ? "Riktig!" : "Ikke riktig. Det riktige svaret er markert med grønt."}
+          </div>
+          {!ok && <p className="small">Du valgte: <span className="c-red">{rt(card.options[pick].t)}</span></p>}
+          <BankSolution cardId={card.id} />
+          {!standalone && <ExamBankRating card={card} />}
+          <div className="row" style={{ marginTop: 14 }}>
+            <button onClick={() => { setPick(null); setVerdict(null); setShowSolution(false); }}>Nullstill og prøv igjen</button>
+          </div>
+        </div>
+      )}
+      {standalone && !done && (
+        <button type="button" aria-expanded={showSolution} onClick={() => setShowSolution(value => !value)}>
+          {showSolution ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
+        </button>
+      )}
+      {!done && showSolution && <BankSolution cardId={card.id} />}
+    </article>
+  );
+}
+
+// Viser eksamenskort i et tema. Samme kort gjenbrukes i eksamensbanken.
+export function ExamSection({ ids, title, lecture }) {
+  const all = getExamCards() || [];
+  const cards = ids.map(id => all.find(c => c.id === id && (lecture == null || String(c.lecture) === String(lecture)))).filter(Boolean);
+  if (!cards.length) return null;
+  return (
+    <section aria-label="Eksamensoppgaver">
+      <h3>{title || "Eksamensoppgaver til dette temaet"}</h3>
+      <p className="muted small">Velg et svar først. Løsningen vises etterpå.</p>
+      {cards.map(c => <ExamCard key={c.id} card={c} />)}
+    </section>
+  );
+}

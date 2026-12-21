@@ -1,7 +1,8 @@
 // Forelesning 2a: Datastrukturer (støttestoff). Følger docs/tdt4120-pedagogisk-standard.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
-import { ExamSection, RuntimeDerivation, VB, Why, rt } from "../shared/felles-komponenter";
+import { RuntimeDerivation, VB, Why, rt } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { medNotasjon } from "../shared/felles-tekst";
 import { StaticArr } from "../shared/felles-algoritmevisualisering";
 import { DirectFig, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV } from "./lec2a-sim";

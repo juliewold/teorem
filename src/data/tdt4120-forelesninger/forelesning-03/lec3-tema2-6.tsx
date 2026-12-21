@@ -4,7 +4,8 @@
 // med konkrete tall før generelle formler. Alle gjennomregnede eksempler har oppgave, mål, steg, markert svar og
 // en forklaring på hvorfor vi er ferdige (`Gjennomregnet`).
 import * as React from "react";
-import { rt, TeX, ExamSection, MstPseudo } from "../shared/felles-komponenter";
+import { rt, TeX, MstPseudo } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { MSol, Eks } from "../shared/felles-losning";
 import { RekTreeFig } from "./lec3-rectree";
 import { MK, mc } from "./lec3-splitt-og-hersk-farger";

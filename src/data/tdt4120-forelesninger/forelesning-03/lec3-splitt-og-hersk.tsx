@@ -1,7 +1,8 @@
 // Tema 2 og 6 ligger i lec3-rekurrenser.tsx. Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
-import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
+import { RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { CL } from "../shared/felles-algoritmefigurer";
 import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "./lec3-sim";
