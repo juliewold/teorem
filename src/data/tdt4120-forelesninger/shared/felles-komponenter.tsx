@@ -1,7 +1,7 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
-import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
+import { LectureFold, SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
 import katex from "katex";
 import "katex/dist/katex.min.css";
 
@@ -280,5 +280,21 @@ export function MstPseudo({ lines }) {
     <div className="pseudo" style={{ margin: "8px 0", fontSize: 15 }}>
       {lines.map((l, k) => <div key={k} style={{ whiteSpace: "pre" }}>{colorPseudo(l)}</div>)}
     </div>
+  );
+}
+
+// Må kunne-boksen under en tema-oppsummering: hva studenten må kunne, og hvorfor det er viktig.
+export function Maa({ kunne, hvorfor }) {
+  return (
+    <div className="rule">
+      <b>Må kunne:</b> {rt(kunne)}
+      <div className="muted" style={{ fontSize: 14, marginTop: 2 }}><b>Hvorfor:</b> {rt(hvorfor)}</div>
+    </div>
+  );
+}
+
+export function Fordyp({ tittel, children }) {
+  return (
+    <LectureFold title={rt(tittel)}>{children}</LectureFold>
   );
 }

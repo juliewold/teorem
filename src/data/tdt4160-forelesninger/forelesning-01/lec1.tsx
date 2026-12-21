@@ -3,7 +3,7 @@ import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
 import { FL_BASE } from "../routes";
 import { useState, type ReactNode } from "react";
 import { Oppgavekort } from "../shared/oppgavekort";
-import { KunnskapsTag } from "../shared/innhold";
+import { KunnskapsTag, Svar } from "../shared/innhold";
 import { ReferansekortKnapp } from "../shared/referansekort";
 import { brikkeStil, ROLLE_FOR } from "../shared/farger";
 import { FigurAbstraksjon, FigurBitByteOrd, FigurCpuMinne, FigurFemKomponenter, FigurInnUt, FigurPrefiks, FigurProduksjon, FigurTransistor } from "./lec1-figurer";
@@ -12,15 +12,6 @@ import { FigurMaskintyper, IdeAbstraksjon, IdeHierarki, IdeParallell, IdePrediks
 // Forelesning 1. Tema 1.1 dekker datamaskintyper, de sju store ideene og størrelser med prefiks (kapittel 1.1–1.2).
 // Tema 1.2 dekker programmer og maskinvare, de fem hovedkomponentene og prinsippet om lagrede program (kapittel 1.3–1.5).
 // Figuren kommer først, og teksten forklarer bare det figuren ikke viser.
-
-function Svar({ sporsmal, children }: { sporsmal: string; children: ReactNode }) {
-  return (
-    <details className="t4160-svar lec-fold">
-      <summary>{sporsmal}</summary>
-      <div>{children}</div>
-    </details>
-  );
-}
 
 // Figur uten fast bildetekst. Teksten under figuren brukes bare når figuren trenger en forklaring som ikke står i den.
 function Figur({ children, tekst }: { children: ReactNode; tekst?: string }) {

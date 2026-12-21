@@ -37,3 +37,11 @@ export function Cells({ values, x, y, highlight, label }: { values: (number | st
     {label && <text x={x + index * (cell + 8) + cell / 2} y={y + cell + 4} textAnchor="middle" className="lf-text lf-small lf-muted">{label(index)}</text>}
   </g>)}</g>;
 }
+
+// Tegnforklaring: en farge og en tekst per linje.
+export function Legend({ items, x, y, step = 20 }: { items: [string, string][]; x: number; y: number; step?: number }) {
+  return <g>{items.map(([tone, label], index) => <g key={label}>
+    <rect x={x} y={y + index * step} width="14" height="14" rx="3" className={tone} />
+    <text x={x + 21} y={y + 11 + index * step} className="lf-text lf-small">{label}</text>
+  </g>)}</g>;
+}

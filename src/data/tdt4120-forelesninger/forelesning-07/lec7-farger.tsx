@@ -4,6 +4,7 @@
 // variabelpanel og gul boks. Brikkene er ugjennomsiktige og like i lys og mørk modus.
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
+import { mixWhite } from "../shared/felles-farger";
 
 // Rolle -> farge. Variabler har egen farge. Gjenstander og flasker i fraksjonell ryggsekk og drink heter g1, g2, g3.
 // ok er ferdig resultat (grønt), dim er inaktivt eller fjernet, og t er et vanlig tall uten variabel (nøytral).
@@ -49,11 +50,6 @@ export const VCODE7 = {
 };
 
 // Blanding mot hvitt, så bakgrunnen er ugjennomsiktig og lik i begge moduser.
-export function mixWhite(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  const ch = s => Math.round(((n >> s) & 255) * a + 255 * (1 - a));
-  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
-}
 // Væske og fyllfarge i figurer: rollens farge blandet mot hvitt, mørk tekst oppå. Ugjennomsiktig i begge moduser.
 export function liq7(name) {
   return CHIP7[name] ? mixWhite(CHIP7[name], 0.5) : "#e5e7eb";

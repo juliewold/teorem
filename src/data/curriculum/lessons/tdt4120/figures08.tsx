@@ -1,6 +1,6 @@
 // Figures for lecture 8, drawn from the examples in the lecture slides, CLRS chapter 20 and exercise 8.
 // Every traversal order, time stamp, tree, edge type and component is computed by the algorithm it illustrates.
-import { Svg } from "../figureKit";
+import { Legend, Svg } from "../figureKit";
 import { sccGraph as scc, sccPositions as sccAt, clothesGraph as clothes, clothesPositions as clothesAt, traversalGraph as graph, traversalPositions as at } from "../exampleGraphs";
 
 type Point = { x: number; y: number };
@@ -34,13 +34,6 @@ function Edge({ from, to, r = 16, className = "lf-line", bend = 0, both = false,
 function Lines({ x, y, lines, step = 19 }: { x: number; y: number; lines: [string, boolean?][]; step?: number }) {
   return <g>{lines.map(([text, strong], index) =>
     <text key={index} x={x} y={y + index * step} className={`lf-text lf-small${strong ? " lf-strong" : ""}`}>{text}</text>)}</g>;
-}
-
-function Legend({ items, x, y, step = 20 }: { items: [string, string][]; x: number; y: number; step?: number }) {
-  return <g>{items.map(([tone, label], index) => <g key={label}>
-    <rect x={x} y={y + index * step} width="14" height="14" rx="3" className={tone} />
-    <text x={x + 21} y={y + 11 + index * step} className="lf-text lf-small">{label}</text>
-  </g>)}</g>;
 }
 
 const edgesOf = (adj: Adj) => Object.entries(adj).flatMap(([u, vs]) => vs.map(v => [u, v] as const));

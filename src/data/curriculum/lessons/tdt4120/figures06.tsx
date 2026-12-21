@@ -1,6 +1,6 @@
 // Figures for lecture 6, drawn from the examples in the lecture slides, CLRS chapter 14, appendix E of the
 // pensum booklet and exercise 6. All tables were computed from the CLRS pseudocode.
-import { Svg } from "../figureKit";
+import { Legend, Svg } from "../figureKit";
 
 type Point = { x: number; y: number };
 
@@ -28,13 +28,6 @@ function Cell({ x, y, w, h, value, tone = "lf-box", small = false }: Point & { w
 function Lines({ x, y, lines, step = 20 }: { x: number; y: number; lines: [string, boolean?][]; step?: number }) {
   return <g>{lines.map(([text, strong], index) =>
     <text key={index} x={x} y={y + index * step} className={`lf-text lf-small${strong ? " lf-strong" : ""}`}>{text}</text>)}</g>;
-}
-
-function Legend({ items, x, y, step = 20 }: { items: [string, string][]; x: number; y: number; step?: number }) {
-  return <g>{items.map(([tone, label], index) => <g key={label}>
-    <rect x={x} y={y + index * step} width="14" height="14" rx="3" className={tone} />
-    <text x={x + 21} y={y + 11 + index * step} className="lf-text lf-small">{label}</text>
-  </g>)}</g>;
 }
 
 type CallNode = Point & { n: number; parent?: CallNode; kind: "computed" | "lookup" | "skipped" };

@@ -5,6 +5,7 @@
 // ugjennomsiktige i både lys og mørk modus. Blå og turkis brukes ikke i samme simulering.
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
+import { mixWhite } from "../shared/felles-farger";
 
 // Rolle -> brikkefarge. Variabler har egen farge. «ok» er et ferdig resultat, «bytt» er et element som flyttes,
 // «dim» er et fjernet element utenfor heapen, og «t» er et vanlig tall uten variabel.
@@ -48,12 +49,6 @@ export const VCOL = CHIP5;
 const NOYTRAL = { color: "#1c1917", border: "#78716c", background: "#ffffff" };
 
 // Blanding mot hvitt, så bakgrunnen er ugjennomsiktig.
-function mixWhite(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  const ch = s => Math.round(((n >> s) & 255) * a + 255 * (1 - a));
-  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
-}
-
 // Stil for en brikke med rollen name.
 export function chip5(name) {
   const c = CHIP5[name];

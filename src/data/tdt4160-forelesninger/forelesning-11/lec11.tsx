@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
-import { KunnskapsTag } from "../shared/innhold";
+import { Kort, KunnskapsTag } from "../shared/innhold";
 import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
 import { FL_BASE } from "../routes";
 import { FigurAdresseDeling, FigurCacheDeling, FigurKombinasjoner, FigurOppslag, FigurUtfall, FigurVaPa, FigurVirtuellFysisk } from "./lec11-visuelt";
@@ -24,18 +24,6 @@ function Pruv({ children }: { children: ReactNode }) {
 }
 
 // Et kort med nummer og tittel, samme oppsett som i F7 til F9.
-function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
-  return (
-    <div className="t4160-m10-kort">
-      <div className="t4160-m10-kort-hode">
-        <span className="t4160-m10-nr">{nr}</span>
-        <span className="t4160-m10-tittel">{tittel}</span>
-      </div>
-      {children}
-    </div>
-  );
-}
-
 // Regnestykket for to oppsett, med hvert mellomsteg. Tallene kommer fra beregnOppsett, så de stemmer med figurene.
 const A = beregnOppsett(EKSEMPEL.oppsett);
 const B = beregnOppsett({ adressebit: 32, sidestorrelse: 4096, fysiskStorrelse: 2 ** 30 }, 1);
