@@ -17,7 +17,7 @@ import { LoginPage } from "./pages/auth/LoginPage/LoginPage";
 import { RegisterPage } from "./pages/auth/RegisterPage/RegisterPage";
 import { Navigate, Routes, Route } from "react-router-dom";
 import { AppRouter } from "./seo/AppRouter";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { LoadingPlaceholder } from "./components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { ThemeProvider } from "./context/ThemeProvider";
 import { SemesterSubjectsProvider } from "./context/SemesterSubjectsProvider";
@@ -32,8 +32,6 @@ import { NotePage } from "./pages/notes/NotePage/NotePage";
 import { FlashcardsPage } from "./pages/flashcards/FlashcardsPage/FlashcardsPage";
 import { TopicFlashcardsPage } from "./pages/flashcards/TopicFlashcardsPage/TopicFlashcardsPage";
 import { VideosPage } from "./pages/videos/VideosPage/VideosPage";
-import { ExamHubPage } from "./pages/exams/ExamHubPage/ExamHubPage";
-import { ExamAttemptPage } from "./pages/exams/ExamAttemptPage/ExamAttemptPage";
 import { ExamHubRedirect } from "./pages/exams/ExamHubPage/ExamHubRedirect";
 import { AllNotesPage } from "./pages/notes/AllNotesPage/AllNotesPage";
 import { AllFlashcardsPage } from "./pages/flashcards/AllFlashcardsPage/AllFlashcardsPage";
@@ -43,14 +41,10 @@ import { PdfViewerPage } from "./pages/pdfs/PdfViewerPage/PdfViewerPage";
 import { AllPdfsPage } from "./pages/pdfs/AllPdfsPage/AllPdfsPage";
 import { SemesterStartPage } from "./pages/subjects/SemesterStartPage/SemesterStartPage";
 import { YearPage } from "./pages/subjects/YearPage/YearPage";
-import { ExamOverviewPage } from "./pages/exams/ExamOverviewPage/ExamOverviewPage";
 import { StudyPlanPage } from "./pages/study/StudyPlanPage/StudyPlanPage";
 import { BookProgressPage } from "./pages/study/BookProgressPage/BookProgressPage";
-import { ProgrammingPage } from "./pages/programming/ProgrammingPage/ProgrammingPage";
-import { ProgrammingTopicPage } from "./pages/programming/ProgrammingTopicPage/ProgrammingTopicPage";
 import { MySubjectsPage } from "./pages/subjects/MySubjectsPage/MySubjectsPage";
 import { FavoritesPage } from "./pages/FavoritesPage/FavoritesPage";
-import { ExamViewerPage } from "./pages/exams/ExamViewerPage/ExamViewerPage";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute/ProtectedRoute";
 import { PublicOnlyRoute } from "./components/auth/PublicOnlyRoute/PublicOnlyRoute";
 import { ForgotPasswordPage } from "./pages/auth/ForgotPasswordPage/ForgotPasswordPage";
@@ -74,7 +68,6 @@ import { AdminSubjectStructurePage } from "./pages/admin/AdminVideoStructurePage
 import { AdminExamsPage } from "./pages/admin/AdminExamsPage/AdminExamsPage";
 import { AdminStudyPlansPage } from "./pages/admin/AdminStudyPlansPage/AdminStudyPlansPage";
 import { FolderPage } from "./pages/notes/FolderPage/FolderPage";
-import { PracticePage } from "./pages/study/PracticePage/PracticePage";
 import { CalendarPage } from "./pages/CalendarPage/CalendarPage";
 import { AdminBooksPage } from "./pages/admin/AdminBooksPage/AdminBooksPage";
 import { ConceptPage } from "./pages/concepts/ConceptPage/ConceptPage";
@@ -86,6 +79,35 @@ import { AdminConceptsPage } from "./pages/admin/AdminConceptsPage/AdminConcepts
 const ForelesningerPage = lazy(() =>
   import("./pages/subjects/ForelesningerPage/ForelesningerPage").then(module => ({ default: module.ForelesningerPage }))
 );
+
+// Eksamenssidene bruker eksamensbanken, som bygges av innholdet i alle forelesningene. Koden lastes
+// derfor først når en eksamensside åpnes, slik at forsiden og fagsidene ikke laster alt på forhånd.
+const ExamHubPage = lazy(() =>
+  import("./pages/exams/ExamHubPage/ExamHubPage").then(module => ({ default: module.ExamHubPage }))
+);
+const ExamAttemptPage = lazy(() =>
+  import("./pages/exams/ExamAttemptPage/ExamAttemptPage").then(module => ({ default: module.ExamAttemptPage }))
+);
+const ExamOverviewPage = lazy(() =>
+  import("./pages/exams/ExamOverviewPage/ExamOverviewPage").then(module => ({ default: module.ExamOverviewPage }))
+);
+const ExamViewerPage = lazy(() =>
+  import("./pages/exams/ExamViewerPage/ExamViewerPage").then(module => ({ default: module.ExamViewerPage }))
+);
+// Øvingsoppgavene og programmeringssidene er egne fag med eget innhold. De lastes også først når siden åpnes.
+const PracticePage = lazy(() =>
+  import("./pages/study/PracticePage/PracticePage").then(module => ({ default: module.PracticePage }))
+);
+const ProgrammingPage = lazy(() =>
+  import("./pages/programming/ProgrammingPage/ProgrammingPage").then(module => ({ default: module.ProgrammingPage }))
+);
+const ProgrammingTopicPage = lazy(() =>
+  import("./pages/programming/ProgrammingTopicPage/ProgrammingTopicPage").then(module => ({ default: module.ProgrammingTopicPage }))
+);
+
+function PageSuspense({ children, label = "Laster side…" }: { children: ReactNode; label?: string }) {
+  return <Suspense fallback={<LoadingPlaceholder label={label} />}>{children}</Suspense>;
+}
 
 function App() {
   return (
@@ -207,7 +229,7 @@ function App() {
           path="/fag/:subjectId/oppgaver"
           element={
             <ProtectedRoute>
-              <PracticePage />
+              <PageSuspense><PracticePage /></PageSuspense>
             </ProtectedRoute>
           }
         />
@@ -225,7 +247,7 @@ function App() {
           path="/fag/:subjectId/eksamen"
           element={
             <ProtectedRoute>
-              <ExamHubPage tab="sett" />
+              <PageSuspense label="Laster eksamen…"><ExamHubPage tab="sett" /></PageSuspense>
             </ProtectedRoute>
           }
         />
@@ -234,7 +256,7 @@ function App() {
           path="/fag/:subjectId/eksamen/forsok"
           element={
             <ProtectedRoute>
-              <ExamHubPage tab="forsok" />
+              <PageSuspense label="Laster eksamen…"><ExamHubPage tab="forsok" /></PageSuspense>
             </ProtectedRoute>
           }
         />
@@ -246,7 +268,7 @@ function App() {
           path="/fag/:subjectId/eksamen/forsok/:attemptId"
           element={
             <ProtectedRoute>
-              <ExamAttemptPage />
+              <PageSuspense label="Laster eksamen…"><ExamAttemptPage /></PageSuspense>
             </ProtectedRoute>
           }
         />
@@ -336,7 +358,7 @@ function App() {
           path="/eksamen"
           element={
             <ProtectedRoute>
-              <ExamOverviewPage />
+              <PageSuspense label="Laster eksamen…"><ExamOverviewPage /></PageSuspense>
             </ProtectedRoute>
           }
         />
@@ -372,7 +394,7 @@ function App() {
           path="/programmering"
           element={
             <ProtectedRoute>
-              <ProgrammingPage />
+              <PageSuspense><ProgrammingPage /></PageSuspense>
             </ProtectedRoute>
           }
         />
@@ -381,7 +403,7 @@ function App() {
           path="/programmering/:topicId"
           element={
             <ProtectedRoute>
-              <ProgrammingTopicPage />
+              <PageSuspense><ProgrammingTopicPage /></PageSuspense>
             </ProtectedRoute>
           }
         />
@@ -390,7 +412,7 @@ function App() {
           path="/programmering/:topicId/:lessonId"
           element={
             <ProtectedRoute>
-              <ProgrammingTopicPage />
+              <PageSuspense><ProgrammingTopicPage /></PageSuspense>
             </ProtectedRoute>
           }
         />
@@ -408,7 +430,7 @@ function App() {
           path="/fag/:subjectId/eksamen/:source/:examId"
           element={
             <ProtectedRoute>
-              <ExamViewerPage />
+              <PageSuspense label="Laster eksamen…"><ExamViewerPage /></PageSuspense>
             </ProtectedRoute>
           }
         />
@@ -417,7 +439,7 @@ function App() {
           path="/fag/:subjectId/eksamen/:source/:examId/:view/:task?"
           element={
             <ProtectedRoute>
-              <ExamViewerPage />
+              <PageSuspense label="Laster eksamen…"><ExamViewerPage /></PageSuspense>
             </ProtectedRoute>
           }
         />
