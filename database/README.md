@@ -598,6 +598,24 @@ kort for kort.
 - Lokal baseline: `tests/security/setup_local.sh` har `20261231` i migrasjonslisten og
   `EXPECTED_FP` lik produksjonsverdien.
 
+### Gjenskaping av baselinen (status 2026-12-21)
+
+Baselinen er **ikke** gjenskapt fra tomt Supabase-grunnlag. Det ble verifisert slik:
+
+- Repoet har 55 migrasjoner. Oppsettskriptet `tests/security/setup_local.sh` kjørte 27 av dem, og 20261101 er nå lagt til.
+- Fra tomt grunnlag uten fixture feiler første migrasjon, `20261012_complete_subject_structure`, fordi `topics` mangler.
+  Grunnskjemaet fra før 2026-10-12 finnes ikke i repoet.
+- Med `tests/security/production-shape.sql` stopper kjeden i `20261220_course_content_publisher`, fordi `notes.content`
+  mangler i fixturen. Fixturen er et syntetisk øyeblikksbilde og dekker ikke alle kolonner.
+- Det som er verifisert: den lokale stacken som bygges med fixture og migrasjoner til og med 20261231 har samme
+  politikk-fingeravtrykk som produksjon (`153|4e2dfa72…`). Det er tilstanden testene bruker. Den er ikke bygget
+  fra tomt.
+- Tiltak (egen fase): utvide fixturen til et fullt grunnskjema, eller hente grunnskjemaet fra produksjon som
+  skjemaeksport, og sørge for at alle migrasjoner er med i kjeden.
+
+`setup_local.sh` kjører `supabase db reset --local` mot prosjektet som `SUPABASE_PROJECT_ID` peker på. Skriptet
+nekter `studienotater`, som er det lokale utviklingsprosjektet. Kjør det bare mot et eget testprosjekt.
+
 ### Åpne punkter
 
 - **Grants er ikke identiske med produksjon.** `tests/security/state-fingerprint.sql` viser forskjeller i
