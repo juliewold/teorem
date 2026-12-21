@@ -10,7 +10,7 @@ import { TableCell, TableHeader } from "@tiptap/extension-table";
 
 type KeptAttributes = Record<string, string>;
 
-export function keptAttributes(element: Element): KeptAttributes {
+function keptAttributes(element: Element): KeptAttributes {
   const kept: KeptAttributes = {};
   for (const { name, value } of Array.from(element.attributes)) {
     if (name === "class" || name === "style" || name.startsWith("data-")) kept[name] = value;

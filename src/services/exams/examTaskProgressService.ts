@@ -120,20 +120,3 @@ export async function setExamTaskCompleted(
   }
 }
 
-export async function removeExamTaskProgress(
-  examId: string,
-  taskLabel: string,
-): Promise<void> {
-  const userId = await getAuthenticatedUserId();
-
-  const { error } = await supabase
-    .from("exam_task_progress")
-    .delete()
-    .eq("user_id", userId)
-    .eq("exam_id", examId)
-    .eq("task_label", taskLabel);
-
-  if (error) {
-    throw error;
-  }
-}

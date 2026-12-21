@@ -1,7 +1,7 @@
 import { supabase } from "../../lib/supabase";
 
 export type StudyBucket = "pdfs" | "note-images";
-export const STORAGE_URL_LIFETIME = 300;
+const STORAGE_URL_LIFETIME = 300;
 export type StorageUrlState = { url: string | null; loading: boolean; error: string | null };
 
 function validPath(path: string): boolean {

@@ -20,7 +20,7 @@ export const GOOGLE_REAUTH_MAX_AGE_MS = 4 * 60 * 1000;
 export const GOOGLE_REAUTH_PENDING_MAX_MS = 15 * 60 * 1000;
 
 /** Allowed difference between this browser's clock and the token times from Supabase. */
-export const GOOGLE_REAUTH_CLOCK_TOLERANCE_MS = 5 * 1000;
+const GOOGLE_REAUTH_CLOCK_TOLERANCE_MS = 5 * 1000;
 
 export type PendingGoogleReauth = { state: "pending"; userId: string; startedAt: number };
 export type ConfirmedGoogleReauth = { state: "confirmed"; userId: string; reauthAt: number };

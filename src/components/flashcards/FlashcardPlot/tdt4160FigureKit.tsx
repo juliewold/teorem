@@ -22,7 +22,7 @@ export const NOYTRAL: Stil = {
 };
 
 export const AKSENT = "var(--app-accent, #7c3aed)";
-export const DEMPET = "var(--app-muted, #8a8394)";
+const DEMPET = "var(--app-muted, #8a8394)";
 
 export function Rute({ x, y, w, h, s = NOYTRAL, ramme = false, children }: {
   x: number; y: number; w: number; h: number; s?: Stil; ramme?: boolean; children?: ReactNode;

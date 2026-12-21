@@ -26,7 +26,7 @@ export type CurriculumWorkspace = {
 // without editor JSON, the first time a page needs it, and reused afterwards.
 const workspaces = new Map<string, Promise<CurriculumWorkspace>>();
 const noteContents = new Map<string, Promise<string>>();
-export function invalidateCurriculumWorkspace() { workspaces.clear(); }
+function invalidateCurriculumWorkspace() { workspaces.clear(); }
 if (typeof window !== "undefined") {
   window.addEventListener(NOTES_CHANGED, () => { workspaces.clear(); noteContents.clear(); });
   window.addEventListener(CONCEPTS_CHANGED, invalidateCurriculumWorkspace);

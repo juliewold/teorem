@@ -17,7 +17,7 @@ export type GenerateSubjectStructureResult = {
   skippedNoteTitles: string[];
 };
 
-export const emptyStructureResult = (): GenerateSubjectStructureResult => ({
+const emptyStructureResult = (): GenerateSubjectStructureResult => ({
   topicsCreated: 0, subtopicsCreated: 0, topicsReused: 0, subtopicsReused: 0,
   notesOrganized: 0, notesSkipped: 0, skippedNoteTitles: [], structureStatus: "not-requested",
 });

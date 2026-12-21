@@ -18,7 +18,7 @@ export async function storeNoteImage(file: File): Promise<{ url: string; path: s
 }
 
 /** Convert only source-backed mathematics; never infer LaTeX from rendered glyphs. */
-export function normalizeImportHtml(html: string): Document {
+function normalizeImportHtml(html: string): Document {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   doc.querySelectorAll('script,style,iframe,object,embed,link,meta').forEach(el => el.remove());
   doc.querySelectorAll('*').forEach(el => {

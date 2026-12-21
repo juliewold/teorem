@@ -31,7 +31,7 @@ let cachedSessions: StoredPracticeSession[] = [];
 let cachedUserId: string | null = null;
 let writeChain: Promise<void> = Promise.resolve();
 
-export const isStoredPracticeAnswer = (
+const isStoredPracticeAnswer = (
   value: unknown,
 ): value is StoredPracticeAnswer => {
   if (typeof value !== "object" || value === null) {
@@ -56,7 +56,7 @@ export const isStoredPracticeAnswer = (
   );
 };
 
-export const isStoredPracticeSession = (
+const isStoredPracticeSession = (
   value: unknown,
 ): value is StoredPracticeSession => {
   if (typeof value !== "object" || value === null) {
@@ -247,7 +247,7 @@ const replaceSessions = (next: StoredPracticeSession[]) => {
   }
 };
 
-export const getPracticeSessions =
+const getPracticeSessions =
   (): StoredPracticeSession[] => cachedSessions;
 
 export const savePracticeSession = (

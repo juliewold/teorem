@@ -1,9 +1,9 @@
 // Deler notatets HTML i oppgavetekst, besvarelse og støtte. Brukes bare når notatet har eksamensbokser.
 // Boksene velges etter callout-type, ikke etter tekst. Rekkefølgen i støtten er den samme som i notatet.
 
-export const EXAM_TASK_TYPE = "exam-task";
-export const EXAM_LEARNING_TYPE = "exam-learning";
-export const EXAM_SUPPORT_TYPES = [
+const EXAM_TASK_TYPE = "exam-task";
+const EXAM_LEARNING_TYPE = "exam-learning";
+const EXAM_SUPPORT_TYPES = [
   "exam-signal",
   "exam-book",
   "exam-missing",

@@ -15,7 +15,7 @@ export type PopoverPlacement = {
 };
 
 export const POPOVER_EDGE_MARGIN = 8;
-export const POPOVER_GAP = 8;
+const POPOVER_GAP = 8;
 export const POPOVER_MAX_WIDTH = 320;
 
 // Bobla plasseres over markeringen når det er plass, ellers under. Vannrett starter den ved markeringens venstre kant.

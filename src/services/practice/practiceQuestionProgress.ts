@@ -146,17 +146,6 @@ export const getQuestionProgressForSubject = (
   return progressByQuestion;
 };
 
-export const getQuestionProgress = (
-  subjectId: string,
-  questionId: string,
-): PracticeQuestionProgress | null => {
-  return (
-    getQuestionProgressForSubject(subjectId).get(
-      questionId,
-    ) ?? null
-  );
-};
-
 export type TopicMasteryStatistics = {
   topic: string;
   totalQuestions: number;

@@ -171,7 +171,7 @@ export const gradeCardAnswer = (input: string, card: Pick<DrillCard, "slug" | "a
 export const isRuntimeDrillCard = (card: DrillCard) =>
   card.slug.startsWith("runtime-") && isAsymptoticAnswer(card.answer);
 
-export const runtimeGroupOf = (card: DrillCard) => {
+const runtimeGroupOf = (card: DrillCard) => {
   const name = card.slug.replace(/^runtime-/, "");
   const [key, label] = grouped[name]
     ?? [name.replace(/-(best|worst|average|expected|amortized)$/, ""), caseLabel(card.question)];

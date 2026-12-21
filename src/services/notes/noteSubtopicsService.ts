@@ -18,40 +18,6 @@ export async function getSubtopicIdsByNote(noteId: string): Promise<string[]> {
   return (data ?? []).map((row) => row.subtopic_id);
 }
 
-export async function addNoteSubtopic(
-  noteId: string,
-  subtopicId: string,
-): Promise<void> {
-  const { error } = await supabase.from("note_subtopics").upsert(
-    {
-      note_id: noteId,
-      subtopic_id: subtopicId,
-    },
-    {
-      onConflict: "note_id,subtopic_id",
-    },
-  );
-
-  if (error) {
-    throw error;
-  }
-}
-
-export async function removeNoteSubtopic(
-  noteId: string,
-  subtopicId: string,
-): Promise<void> {
-  const { error } = await supabase
-    .from("note_subtopics")
-    .delete()
-    .eq("note_id", noteId)
-    .eq("subtopic_id", subtopicId);
-
-  if (error) {
-    throw error;
-  }
-}
-
 export async function replaceNoteSubtopics(
   noteId: string,
   subtopicIds: string[],

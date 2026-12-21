@@ -43,11 +43,3 @@ export async function getSubjectContentCounts(
 }
 
 
-export async function getSubjectFeatureCounts(subjectId: string) {
-  const tables = ["topics", "notes", "pdfs", "videos", "flashcards", "exams"] as const;
-  const results = await Promise.allSettled(tables.map(table => countBySubject(table, subjectId)));
-  return Object.fromEntries(tables.map((table, index) => {
-    const result = results[index];
-    return [table, result.status === "fulfilled" ? result.value : undefined];
-  })) as Partial<Record<(typeof tables)[number], number>>;
-}
