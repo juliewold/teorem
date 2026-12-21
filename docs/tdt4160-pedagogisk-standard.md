@@ -3,6 +3,7 @@
 Forelesningsmodulen dekker læringsmålene i TDT4160 Datamaskiner. Hver forelesning
 skal gjøre det mulig å løse eksamensoppgaver selv. Stoffet bygges derfor ut fra
 eksamen, ikke fra lysarkene alene.
+Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](pensumgjennomgang-standard.md).
 
 ## Arbeidsrekkefølge før hver forelesning
 

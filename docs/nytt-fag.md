@@ -1,6 +1,7 @@
 # Nytt fag
 
 Teorem har tre nivåer av fagspesifikt innhold. Et fag tar bare de nivåene det trenger.
+Strukturen og kravene til pensumgjennomganger står i [standarden for pensumgjennomganger](pensumgjennomgang-standard.md).
 
 | Nivå | Innhold | Hva må gjøres i koden |
 |---|---|---|

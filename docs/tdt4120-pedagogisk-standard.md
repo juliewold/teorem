@@ -3,6 +3,7 @@
 Forelesningsmodulen dekker læringsmålene i Algoritmer og datastrukturer. Hvert tema
 skal kunne brukes til å lære metoden, forstå forutsetningene og etterprøve et
 eksempel. Dokumentert pensumdekning finnes i pensumkontrollene per forelesning.
+Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](pensumgjennomgang-standard.md).
 
 ## Kilder og dekning
 
