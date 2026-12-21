@@ -138,7 +138,7 @@ export function Home() {
             <div className="fl-lec-head">
               <a className="fl-lec-main" href={lectureHref(EKSAMENSBANK_KEY)}>
                 <span className="fl-lec-no">Øv etter eksamen</span>
-                <span className="fl-lec-name">Eksamensbanken</span>
+                <span className="fl-lec-name">Eksamen</span>
               </a>
             </div>
           </article>

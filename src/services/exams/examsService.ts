@@ -7,6 +7,8 @@ export type DatabaseExam = {
   semester: string;
   year: number;
   relevantTasks: string[];
+  /** Original exam duration. Null until an admin registers it; simulation requires it. */
+  durationMinutes: number | null;
   examFilePath: string | null;
   solutionFilePath: string | null;
   mySolutionFilePath: string | null;
@@ -20,6 +22,7 @@ function mapDatabaseExam(exam: {
   semester: string;
   year: number;
   relevant_tasks: string[] | null;
+  duration_minutes: number | null;
   exam_file_path: string | null;
   solution_file_path: string | null;
   my_solution_file_path: string | null;
@@ -32,6 +35,7 @@ function mapDatabaseExam(exam: {
     semester: exam.semester,
     year: exam.year,
     relevantTasks: exam.relevant_tasks ?? [],
+    durationMinutes: exam.duration_minutes,
     examFilePath: exam.exam_file_path,
     solutionFilePath: exam.solution_file_path,
     mySolutionFilePath: exam.my_solution_file_path,
@@ -77,8 +81,10 @@ export async function createExam(
   examFilePath: string | null,
   solutionFilePath: string | null,
   mySolutionFilePath: string | null,
+  durationMinutes: number | null,
 ): Promise<void> {
   const { error } = await supabase.from("exams").insert({
+    duration_minutes: durationMinutes,
     subject_id: subjectId,
     title,
     semester,
@@ -103,10 +109,12 @@ export async function updateExam(
   examFilePath: string | null,
   solutionFilePath: string | null,
   mySolutionFilePath: string | null,
+  durationMinutes: number | null,
 ): Promise<void> {
   const { error } = await supabase
     .from("exams")
     .update({
+      duration_minutes: durationMinutes,
       title,
       semester,
       year,

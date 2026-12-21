@@ -29,7 +29,7 @@ test("the progress page goes back to the subject page, which links to it", async
 test("the learning resources use the shared subject page header", async () => {
   const pages = {
     "pages/flashcards/FlashcardsPage/FlashcardsPage.tsx": "Flashcards",
-    "pages/exams/ExamsPage/ExamsPage.tsx": "Tidligere eksamener",
+    "pages/exams/ExamHubPage/ExamHubPage.tsx": "Eksamen",
     "pages/videos/VideosPage/VideosPage.tsx": "Videoer",
     "pages/pdfs/PdfsPage/PdfsPage.tsx": "Forelesningsnotater",
     "pages/notes/NotesPage/NotesPage.tsx": "Notater",

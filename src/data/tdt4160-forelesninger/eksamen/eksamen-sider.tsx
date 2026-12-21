@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
+import { Navigate, useParams } from "react-router-dom";
 import { EksamenSide } from "./felles/eksamen-side";
-import { EksamensBankEksamen, EksamensBankHub, EksamensBankTema } from "./felles/eksamensbank";
+import { EksamensBankTema } from "./felles/eksamensbank";
 import { SETT_INFO } from "./felles/eksamenssett";
 import type { EksamensSett } from "./felles/kort";
 import { K24Oppgave1 } from "./k24/k24-oppgave-1";
@@ -56,9 +57,9 @@ export function EksamenSettSide({ sett }: { sett: EksamensSett }) {
   );
 }
 
-// Eksamensbanken har tre sider: forsiden, «Øv etter eksamen» og «Øv etter tema».
+// Eksamen i TDT4160 vises i eksamensoversikten under fagets Eksamen. Øv etter tema er den eneste siden i banken.
 export function EksamensBankRute({ seksjon }: { seksjon?: string }) {
-  if (seksjon === "eksamen") return <EksamensBankEksamen />;
+  const { subjectId = "tdt4160" } = useParams();
   if (seksjon === "tema") return <EksamensBankTema />;
-  return <EksamensBankHub />;
+  return <Navigate to={`/fag/${subjectId}/eksamen`} replace />;
 }

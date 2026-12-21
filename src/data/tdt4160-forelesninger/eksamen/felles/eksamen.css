@@ -1,16 +1,17 @@
 /* Stiler for eksamen K26. Alt er scopet under .fl-root, slik resten av TDT4160-modulen er.
    Farger kommer fra temavariablene og rollefargene (brikkeStil), så lys og mørk modus følger med. */
 
-.fl-root .eks-side { max-width: 980px; margin: 0 auto; padding: 8px 4px 40px; min-width: 0; }
-.fl-root .eks-hode h1 { margin: 4px 0 8px; }
+/* Samme bredde og hierarki som eksamensoversikten og oppgavevisningen i resten av eksamensområdet. */
+.fl-root .eks-side { max-width: 960px; margin: 0 auto; padding: 8px 4px 40px; min-width: 0; }
+.fl-root .eks-hode h1 { margin: 2px 0 4px; font-size: 1.6rem; line-height: 1.25; }
 .fl-root .eks-eyebrow { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
-.fl-root .eks-ingress { color: var(--muted); margin: 0 0 14px; }
+.fl-root .eks-ingress { color: var(--muted); margin: 0 0 10px; font-size: 0.95rem; }
 
-.fl-root .eks-om { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 0 0 16px; background: var(--surface); }
-.fl-root .eks-om > summary { cursor: pointer; font-weight: 700; }
+.fl-root .eks-om { margin: 0 0 16px; font-size: 0.95rem; }
+.fl-root .eks-om > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
 .fl-root .eks-om p { margin: 8px 0 0; }
 
-.fl-root .eks-oversikt, .fl-root .eks-avvik { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 0 0 18px; background: var(--surface); }
+.fl-root .eks-oversikt, .fl-root .eks-avvik { margin: 0 0 18px; padding: 12px 0 0; border-top: 1px solid var(--line); }
 .fl-root .eks-oversikt h2, .fl-root .eks-avvik h2 { margin: 0 0 8px; font-size: 1.1rem; }
 .fl-root .eks-oversikt ul, .fl-root .eks-avvik ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .fl-root .eks-oversikt li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
@@ -109,8 +110,8 @@
 
 .fl-root .eks-mestring { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 10px 0 0; }
 .fl-root .eks-mestring .exam-bank-bar { flex: 1 1 180px; max-width: 360px; }
-.fl-root .eks-hubliste { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 12px; }
-.fl-root .eks-hubkort { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--surface); }
+.fl-root .eks-hubliste { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 0; }
+.fl-root .eks-hubkort { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .fl-root .eks-hubkort > a { display: grid; gap: 2px; color: inherit; text-decoration: none; }
 .fl-root .eks-hubkort > a:hover strong { text-decoration: underline; }
 .fl-root .eks-temaoppgaver { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 4px; }

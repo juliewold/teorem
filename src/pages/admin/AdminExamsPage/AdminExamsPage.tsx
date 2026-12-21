@@ -32,6 +32,9 @@ export const AdminExamsPage = () => {
     relevantTasks,
     setRelevantTasks,
 
+    durationMinutes,
+    setDurationMinutes,
+
     setExamFile,
     setSolutionFile,
     setMySolutionFile,
@@ -196,6 +199,23 @@ export const AdminExamsPage = () => {
                 />
               </div>
             </div>
+
+            <label htmlFor="exam-duration">Varighet (minutter)</label>
+
+            <input
+              id="exam-duration"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={1440}
+              value={durationMinutes}
+              onChange={(event) => setDurationMinutes(event.target.value)}
+              placeholder="240"
+            />
+
+            <p className="admin-exam-help">
+              Original varighet fra eksamensoppgaven. Eksamenssimulering vises bare når denne er satt.
+            </p>
 
             <label htmlFor="exam-relevant-tasks">Relevante oppgaver</label>
 

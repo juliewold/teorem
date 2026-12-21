@@ -17,6 +17,10 @@ export const exportTables = [
   { table: "practice_sessions", column: "user_id" },
   { table: "practice_active_sessions", column: "user_id" },
   { table: "flashcard_progress", column: "user_id" },
+  { table: "exam_bank_progress", column: "user_id" },
+  { table: "exam_attempts", column: "user_id" },
+  { table: "exam_attempt_tasks", column: "user_id" },
+  { table: "exam_attempt_answers", column: "user_id" },
 ] as const;
 
 export type ExportUser = {

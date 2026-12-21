@@ -15,20 +15,11 @@ export const EXAM_CARDS_PART_9 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Med heltallskapasiteter finnes en maks-flyt der alle flytverdiene er heltall.", ok: true },
-      { t: "Med heltallskapasiteter er alle flytverdiene i enhver flyt heltall.", ok: false },
-      { t: "Maks-flyten er alltid mindre enn summen av kapasitetene.", ok: false },
-      { t: "Maks-flyten er alltid lik den minste kapasiteten i nettet.", ok: false }
-    ],
-    steps: [
-      "Heltallsteoremet: med heltallskapasiteter er maks-flyten funnet av Ford-Fulkerson heltallig, og [[green:alle flytverdiene og |f| er heltall]].",
-      "Grunnen er at hver forøkende sti har en flaskehals som er et heltall, og vi øker med heltall hver gang."
-    ],
-    thinking: ["Hva er det minste steget vi kan øke flyten med i en forøkende sti?"],
-    traps: [
-      { t: "Alle flyter i enhver flyt", why: "Teoremet gjelder for maks-flyten som Ford-Fulkerson finner, ikke for enhver flyt. Det finnes ikke-heltallige flyter med samme verdi." }
-    ],
-    answer: "[[green:Med heltallskapasiteter er flyten Ford-Fulkerson finner heltallig: f(u, v) er heltall på hver kant, og |f| er heltall.]]"
+      { t: "Med heltallskapasiteter finnes en maks-flyt der alle flytverdiene er heltall." },
+      { t: "Med heltallskapasiteter er alle flytverdiene i enhver flyt heltall." },
+      { t: "Maks-flyten er alltid mindre enn summen av kapasitetene." },
+      { t: "Maks-flyten er alltid lik den minste kapasiteten i nettet." }
+    ]
   },
   {
     id: "e22d-13", lecture: 12, theme: 2, year: 2022, term: "19. desember 2022", oppg: 13,
@@ -37,21 +28,11 @@ export const EXAM_CARDS_PART_9 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "cf(u, v) = c(u, v) − f(u, v), og cf(v, u) = f(u, v).", ok: true },
-      { t: "cf(u, v) = c(u, v) + f(u, v) for alle kanter.", ok: false },
-      { t: "cf(u, v) = f(u, v) for alle kanter.", ok: false },
-      { t: "cf(u, v) = c(u, v) for alle kanter, uavhengig av flyten.", ok: false }
-    ],
-    steps: [
-      "For en kant (u, v) er [[green:cf(u, v) = c(u, v) − f(u, v)]] hvor mye vi fortsatt kan sende framover.",
-      "cf(v, u) = f(u, v) er hvor mye vi kan oppheve, ved å sende flyten tilbake fra u til v.",
-      "Restnettet er grafen med disse restkapasitetene."
-    ],
-    thinking: ["Hvor mye flyt går allerede fra u til v, og hvor mye er det mulig å øke?"],
-    traps: [
-      { t: "cf(u, v) = c(u, v)", why: "Det tar ikke hensyn til flyten som allerede er sendt, så vi kan ikke sende mer enn kapasiteten minus flyten." }
-    ],
-    answer: "[[green:cf(u, v) = c(u, v) − f(u, v), og cf(v, u) = f(u, v).]]"
+      { t: "cf(u, v) = c(u, v) − f(u, v), og cf(v, u) = f(u, v)." },
+      { t: "cf(u, v) = c(u, v) + f(u, v) for alle kanter." },
+      { t: "cf(u, v) = f(u, v) for alle kanter." },
+      { t: "cf(u, v) = c(u, v) for alle kanter, uavhengig av flyten." }
+    ]
   },
   {
     id: "e25d-8", lecture: 12, theme: 2, year: 2025, term: "15. desember 2025", oppg: 8,
@@ -60,21 +41,11 @@ export const EXAM_CARDS_PART_9 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "En forklaring av de to tilfellene: vi kan øke flyten på (u, v) opp til c(u, v), eller oppheve flyten f(v, u) ved å sende den tilbake.", ok: true },
-      { t: "Grunntilfellet, der cf(u, v) = ∞ når det ikke finnes noen kant.", ok: false },
-      { t: "At restkapasiteten alltid må være større enn null.", ok: false },
-      { t: "En tredje case der cf(u, v) = c(u, v).", ok: false }
-    ],
-    steps: [
-      "Første tilfelle: vi kan øke flyten fra f(u, v) til c(u, v) langs kanten (u, v).",
-      "Andre tilfelle: vi kan oppheve flyten f(v, u) ved å sende den tilbake fra u til v.",
-      "Det er disse to mulighetene definisjonen beskriver. [[green:Det som mangler, er forklaringen av hvorfor vi kan gjøre begge deler.]]"
-    ],
-    thinking: ["Hva betyr det at det går flyt i kanten (v, u), og hva kan vi gjøre med den?"],
-    traps: [
-      { t: "Grunntilfellet", why: "Grunntilfellet står allerede, med 0 når det ikke finnes noen kant. Det som mangler, er forklaringen av de to tilfellene." }
-    ],
-    answer: "[[green:Forklaringen av de to tilfellene: vi kan øke flyten langs (u, v), eller oppheve flyten f(v, u).]]"
+      { t: "En forklaring av de to tilfellene: vi kan øke flyten på (u, v) opp til c(u, v), eller oppheve flyten f(v, u) ved å sende den tilbake." },
+      { t: "Grunntilfellet, der cf(u, v) = ∞ når det ikke finnes noen kant." },
+      { t: "At restkapasiteten alltid må være større enn null." },
+      { t: "En tredje case der cf(u, v) = c(u, v)." }
+    ]
   },
   {
     id: "e22d-17", lecture: 12, theme: 4, year: 2022, term: "19. desember 2022", oppg: 17,
@@ -83,21 +54,11 @@ export const EXAM_CARDS_PART_9 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Dijkstra. Den finner korteste forøkende sti, så antall iterasjoner blir polynomisk, som i Edmonds-Karp.", ok: true },
-      { t: "Transitive-Closure, fordi den finner alle stier.", ok: false },
-      { t: "Begge, fordi restnettet alltid har polynomisk størrelse.", ok: false },
-      { t: "Ingen av dem, fordi Ford-Fulkerson alltid er eksponentiell.", ok: false }
-    ],
-    steps: [
-      "Dijkstra finner korteste forøkende sti. Da gir argumentet for Edmonds-Karp et polynomisk antall iterasjoner.",
-      "Transitive-Closure finner ikke nødvendigvis korteste stier. Derfor kan vi ende med et eksponentielt antall iterasjoner.",
-      "Argumentet for polynomisk tid i Edmonds-Karp bryter sammen for Transitive-Closure, så [[green:bare Dijkstra-versjonen er garantert polynomisk]]."
-    ],
-    thinking: ["Hvilken egenskap ved den forøkende stien er det som gir det polynomiske antallet iterasjoner?"],
-    traps: [
-      { t: "Transitive-Closure", why: "Den finner om det finnes en sti, men ikke den korteste. Det er den korteste stien som gir polynomisk antall iterasjoner." }
-    ],
-    answer: "[[green:Dijkstra-versjonen.]] Den finner korteste forøkende sti, og da gjelder argumentet fra Edmonds-Karp."
+      { t: "Dijkstra. Den finner korteste forøkende sti, så antall iterasjoner blir polynomisk, som i Edmonds-Karp." },
+      { t: "Transitive-Closure, fordi den finner alle stier." },
+      { t: "Begge, fordi restnettet alltid har polynomisk størrelse." },
+      { t: "Ingen av dem, fordi Ford-Fulkerson alltid er eksponentiell." }
+    ]
   },
   {
     id: "e22d-20", lecture: 12, theme: 5, year: 2022, term: "19. desember 2022", oppg: 20,
@@ -106,22 +67,11 @@ export const EXAM_CARDS_PART_9 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Lag en graf der hver region og utlandet er en node, og hver grense er en kant med kapasitet lik byggekostnaden. Finn minimalt snitt mellom slottet og utlandet med Edmonds-Karp.", ok: true },
-      { t: "Finn den billigste sykelen i regiongrafen, uten å bry seg om hvor slottet er.", ok: false },
-      { t: "Sorter grensene etter kostnad, og bygg muren med de billigste først.", ok: false },
-      { t: "Bruk Prim på regiongrafen.", ok: false }
-    ],
-    steps: [
-      "Lag en graf der hver region, og også utlandet, er en node. Hver grense er en kant, med kapasitet lik kostnaden for å bygge langs grensen.",
-      "Et snitt mellom slottet og utlandet svarer til en mur rundt slottet. Kapasiteten til snittet er kostnaden for muren.",
-      "Hvis muren skal omslutte flere regioner, legg til en superkilde med kanter av uendelig kapasitet til disse regionene, slik at de havner på kilde-siden av snittet.",
-      "Finn minimalt snitt med maks-flyt, for eksempel Edmonds-Karp. [[green:Det minimale snittet gir den billigste muren.]]"
-    ],
-    thinking: ["Hva svarer et snitt mellom slottet og utlandet til, i kongerikene?"],
-    traps: [
-      { t: "Billigste sykel", why: "Sykelen må også omslutte slottet. Den billigste sykelen uten hensyn til slottet kan ligge et annet sted." }
-    ],
-    answer: "[[green:Lag en graf med regioner som noder og grenser som kanter. Finn minimalt snitt mellom slottet og utlandet med maks-flyt.]]"
+      { t: "Lag en graf der hver region og utlandet er en node, og hver grense er en kant med kapasitet lik byggekostnaden. Finn minimalt snitt mellom slottet og utlandet med Edmonds-Karp." },
+      { t: "Finn den billigste sykelen i regiongrafen, uten å bry seg om hvor slottet er." },
+      { t: "Sorter grensene etter kostnad, og bygg muren med de billigste først." },
+      { t: "Bruk Prim på regiongrafen." }
+    ]
   },
   {
     id: "e26a-11", lecture: 12, theme: 3, year: 2026, term: "3. august 2026", oppg: 11,
@@ -130,21 +80,11 @@ export const EXAM_CARDS_PART_9 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Klokland har rett: Ford-Fulkerson gir heltallige kanter, men det kan finnes andre optimale løsninger der noen kanter ikke er heltallige.", ok: true },
-      { t: "Gløgsund har rett: alle kanter må ha heltallsflyt i enhver optimal løsning.", ok: false },
-      { t: "Flinckenhagen har rett: Ford-Fulkerson kan gi ikke-heltallige kanter.", ok: false },
-      { t: "Ingen av dem har rett.", ok: false }
-    ],
-    steps: [
-      "Heltallsteoremet sier at Ford-Fulkerson gir en heltallig flyt, så Ford-Fulkerson gir heltallige kanter.",
-      "Men det finnes flere optimale flyter, og noen av dem kan ha ikke-heltallige kanter. [[green:Klokland har rett.]]",
-      "Gløgsund tar feil, siden kravet bare gjelder for løsningen Ford-Fulkerson finner. Flinckenhagen tar feil om Ford-Fulkerson."
-    ],
-    thinking: ["Hva sier heltallsteoremet om løsningene som Ford-Fulkerson finner?"],
-    traps: [
-      { t: "Gløgsund", why: "Heltallighet for alle optimale løsninger følger ikke av teoremet. Det gjelder bare for løsningen Ford-Fulkerson finner." }
-    ],
-    answer: "[[green:Klokland har rett.]] Ford-Fulkerson gir heltallige kanter, men andre optimale flyter kan ha ikke-heltallige kanter."
+      { t: "Klokland har rett: Ford-Fulkerson gir heltallige kanter, men det kan finnes andre optimale løsninger der noen kanter ikke er heltallige." },
+      { t: "Gløgsund har rett: alle kanter må ha heltallsflyt i enhver optimal løsning." },
+      { t: "Flinckenhagen har rett: Ford-Fulkerson kan gi ikke-heltallige kanter." },
+      { t: "Ingen av dem har rett." }
+    ]
   },
   {
     id: "e26a-12", lecture: 13, theme: 3, year: 2026, term: "3. august 2026", oppg: 12,
@@ -153,21 +93,11 @@ export const EXAM_CARDS_PART_9 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "NP-komplette problemer er også i NP. NP-harde problemer trenger ikke å være det.", ok: true },
-      { t: "NP-harde problemer er alltid i NP, men NP-komplette problemer er ikke det.", ok: false },
-      { t: "Det er ingen forskjell for beslutningsproblemer.", ok: false },
-      { t: "NP-komplette problemer kan løses i polynomisk tid, men NP-harde ikke.", ok: false }
-    ],
-    steps: [
-      "NP-hard: alle problemer i NP kan reduseres til problemet i polynomisk tid.",
-      "NP-komplett: NP-hard, og [[green:problemet er i NP selv]].",
-      "Så forskjellen er at NP-komplette problemer også må være i NP. Det trenger ikke NP-harde problemer å være."
-    ],
-    thinking: ["Hva må et NP-hardt problem ha i tillegg, for å være NP-komplett?"],
-    traps: [
-      { t: "NP-harde i NP", why: "Det er omvendt. NP-harde problemer trenger ikke å ligge i NP. NP-komplette må være der." }
-    ],
-    answer: "[[green:NP-komplette problemer er også i NP. NP-harde problemer trenger ikke være det.]]"
+      { t: "NP-komplette problemer er også i NP. NP-harde problemer trenger ikke å være det." },
+      { t: "NP-harde problemer er alltid i NP, men NP-komplette problemer er ikke det." },
+      { t: "Det er ingen forskjell for beslutningsproblemer." },
+      { t: "NP-komplette problemer kan løses i polynomisk tid, men NP-harde ikke." }
+    ]
   },
   {
     id: "e24a-9", lecture: 13, theme: 1, year: 2024, term: "5. august 2024", oppg: 9,
@@ -176,21 +106,11 @@ export const EXAM_CARDS_PART_9 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Nei: W kan være eksponentielt stor i forhold til antall bits i input.", ok: true },
-      { t: "Ja: n · W er polynomisk i n og W, så det er polynomisk.", ok: false },
-      { t: "Ja, fordi det er dynamisk programmering.", ok: false },
-      { t: "Nei, fordi n kan være stor.", ok: false }
-    ],
-    steps: [
-      "Kjøretiden er polynomisk i n og i tallet W.",
-      "Men input-størrelsen måles i antall bits. W trenger bare lg W bits, så W kan vokse eksponentielt i forhold til input.",
-      "Derfor er [[green:nei, algoritmen er ikke polynomisk]]. Den er pseudopolynomisk."
-    ],
-    thinking: ["Hvor mange bits trenger vi for å skrive ned tallet W?"],
-    traps: [
-      { t: "Ja, n · W", why: "Polynomisk i tallverdiene er ikke det samme som polynomisk i input-størrelsen, som er antall bits." }
-    ],
-    answer: "[[green:Nei.]] W kan være eksponentielt stor i forhold til antall bits, så algoritmen er pseudopolynomisk, ikke polynomisk."
+      { t: "Nei: W kan være eksponentielt stor i forhold til antall bits i input." },
+      { t: "Ja: n · W er polynomisk i n og W, så det er polynomisk." },
+      { t: "Ja, fordi det er dynamisk programmering." },
+      { t: "Nei, fordi n kan være stor." }
+    ]
   }
 ];
 
@@ -204,21 +124,11 @@ export const EXAM_CARDS_PART_10 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Vi setter inn en ny node v′ på én av kantene: (v1, v′) og (v′, v2) får samme kapasitet som (v1, v2).", ok: true },
-      { t: "Vi sletter begge kantene, fordi flytnettet ikke kan ha antiparallelle kanter.", ok: false },
-      { t: "Vi slår sammen de to kantene til én med kapasitet lik summen av de to kapasitetene.", ok: false },
-      { t: "Vi legger til en kant med kapasitet 0 mellom v1 og v2 for å gjøre grafen symmetrisk.", ok: false }
-    ],
-    steps: [
-      "Pensum tillater ikke to kanter som går begge veier. Men vi kan fjerne problemet uten å endre svaret.",
-      "Vi splitter den ene kanten med en ny node v′. De to nye kantene (v1, v′) og (v′, v2) får samme kapasitet som den gamle kanten.",
-      "[[green:Det gir et ekvivalent nettverk uten antiparallelle kanter.]]"
-    ],
-    thinking: ["Hvordan kan du sette en ny node inn på en kant, uten å endre hvor mye flyt som kan gå?"],
-    traps: [
-      { t: "Slå sammen kantene", why: "Da kan vi sende mer enn nettverket tillater. Med to kanter på 1 enhet hver, begge veier, er maks-flyten 1. Slått sammen blir den 2." }
-    ],
-    answer: "[[green:Sett inn en ny node på én av kantene, med samme kapasitet på de to nye kantene.]]"
+      { t: "Vi setter inn en ny node v′ på én av kantene: (v1, v′) og (v′, v2) får samme kapasitet som (v1, v2)." },
+      { t: "Vi sletter begge kantene, fordi flytnettet ikke kan ha antiparallelle kanter." },
+      { t: "Vi slår sammen de to kantene til én med kapasitet lik summen av de to kapasitetene." },
+      { t: "Vi legger til en kant med kapasitet 0 mellom v1 og v2 for å gjøre grafen symmetrisk." }
+    ]
   },
   {
     id: "e23a-14", lecture: 12, theme: 1, year: 2023, term: "10. august 2023", oppg: 14,
@@ -227,21 +137,11 @@ export const EXAM_CARDS_PART_10 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Ingen egentlig begrensning: vi kan splitte én av kantene i hvert par med en ny node, og få et ekvivalent nettverk.", ok: true },
-      { t: "Stor begrensning: maks-flyten blir alltid mindre uten antiparallelle kanter.", ok: false },
-      { t: "Stor begrensning: restnettet kan ikke defineres uten antiparallelle kanter.", ok: false },
-      { t: "Begrensningen gjelder bare når kapasitetene er heltall.", ok: false }
-    ],
-    steps: [
-      "Har vi et par antiparallelle kanter, kan vi splitte den ene med en ny node.",
-      "Den nye noden gir to kanter med samme kapasitet som den gamle, og flyten kan bli den samme.",
-      "[[green:Det er ingen egentlig begrensning.]]"
-    ],
-    thinking: ["Kan vi alltid få samme flyt etter å ha satt inn en ny node?"],
-    traps: [
-      { t: "Stor begrensning", why: "Vi kan alltid splitte kantene, så maks-flyten endres ikke. Begrensningen er liten." }
-    ],
-    answer: "[[green:Ingen egentlig begrensning: splitt én av kantene i hvert par med en ny node.]]"
+      { t: "Ingen egentlig begrensning: vi kan splitte én av kantene i hvert par med en ny node, og få et ekvivalent nettverk." },
+      { t: "Stor begrensning: maks-flyten blir alltid mindre uten antiparallelle kanter." },
+      { t: "Stor begrensning: restnettet kan ikke defineres uten antiparallelle kanter." },
+      { t: "Begrensningen gjelder bare når kapasitetene er heltall." }
+    ]
   },
   {
     id: "e23a-17", lecture: 12, theme: 6, year: 2023, term: "10. august 2023", oppg: 17,
@@ -250,22 +150,11 @@ export const EXAM_CARDS_PART_10 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "Lag et flytnett: kilde til hver ansatt (kapasitet 1), ansatt til rolle i prosjekt der vedkommende kan delta (kapasitet 1), rolle til prosjekt (kapasitet lik antall som trengs), prosjekt til sluk (ubegrenset). Løs maks-flyt.", ok: true },
-      { t: "Sorter de ansatte etter avstand, og gi hver ansatt det nærmeste ledige prosjektet.", ok: false },
-      { t: "Bruk Bellman-Ford fra hver ansatt for å finne korteste vei til prosjektene.", ok: false },
-      { t: "Gjør en tilfeldig tildeling, og test alle kombinasjoner.", ok: false }
-    ],
-    steps: [
-      "Dette er et flytproblem: ansatte, roller i prosjektene og prosjektene er noder.",
-      "Kilden får kant til hver ansatt med kapasitet 1, fordi hver ansatt bare kan fylle én rolle.",
-      "Ansatt til rolle i prosjekt har kapasitet 1 når den ansatte er kompetent og innenfor avstanden. Rolle til prosjekt har kapasitet lik antall som trengs, og prosjekt til sluk har ubegrenset kapasitet.",
-      "[[green:Maks-flyt gir fordelingen. Heltallsteoremet gir at hver ansatt får 0 eller 1 enhet.]]"
-    ],
-    thinking: ["Hvilke kapasiteter må være 1, og hvilke må være lik antall som trengs?"],
-    traps: [
-      { t: "Grådig tildeling", why: "Den nærmeste ledige jobben kan ta en ansatt som trengs et annet sted. Da kan et prosjekt bli stående uten nok folk, selv om en gyldig fordeling finnes." }
-    ],
-    answer: "[[green:Løs som maks-flyt: ansatte, roller og prosjekter som noder, med kapasitet 1 på ansatte, antall som trengs på roller, og ubegrenset til sluk.]]"
+      { t: "Lag et flytnett: kilde til hver ansatt (kapasitet 1), ansatt til rolle i prosjekt der vedkommende kan delta (kapasitet 1), rolle til prosjekt (kapasitet lik antall som trengs), prosjekt til sluk (ubegrenset). Løs maks-flyt." },
+      { t: "Sorter de ansatte etter avstand, og gi hver ansatt det nærmeste ledige prosjektet." },
+      { t: "Bruk Bellman-Ford fra hver ansatt for å finne korteste vei til prosjektene." },
+      { t: "Gjør en tilfeldig tildeling, og test alle kombinasjoner." }
+    ]
   },
   {
     id: "e23d-6", lecture: 12, theme: 4, year: 2023, term: "12. desember 2023", oppg: 6,
@@ -274,22 +163,11 @@ export const EXAM_CARDS_PART_10 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "4, 5, 3, 6 og deretter 4, 7, 8, 9, 6.", ok: true },
-      { t: "4, 5, 6 og deretter 4, 7, 8, 9, 6.", ok: false },
-      { t: "4, 1, 2, 3, 6 og deretter 4, 7, 8, 9, 6.", ok: false },
-      { t: "Bare 4, 7, 8, 9, 6, fordi den er den eneste som ikke bruker en baklengs kant.", ok: false }
-    ],
-    steps: [
-      "Runde 1: den korteste stien i restnettet er 4 → 5 → 3 → 6. Kanten 4→5 har restkapasitet 3 − 1 = 2. Kanten 5→3 er baklengs på 3→5, som har flyt 2, så restkapasiteten er 2. Kanten 3→6 har restkapasitet 6 − 3 = 3. [[green:Flaskehalsen er 2.]]",
-      "Etter runde 1 har 4→5 flyt 3, 3→5 har flyt 0 og 3→6 har flyt 5.",
-      "Runde 2: stien 4 → 7 → 8 → 9 → 6 har restkapasiteter 3, 2, 2 og 4. [[green:Flaskehalsen er 2.]] Etter runde 2 finnes ingen forøkende sti til."
-    ],
-    thinking: ["Hvilken sti er kortest i antall kanter i restnettet, og må stien bruke en baklengs kant?"],
-    traps: [
-      { t: "Bare den siste stien", why: "Første sti bruker den baklengs kanten 5→3, som opphever flyten 3→5. Den må med, ellers mangler første runde." },
-      { t: "Stien 4, 5, 6", why: "Kanten 5→6 er full (5/5), så den har ingen restkapasitet." }
-    ],
-    answer: "[[green:4, 5, 3, 6 og deretter 4, 7, 8, 9, 6.]] Den første stien har flaskehals 2, og den andre også."
+      { t: "4, 5, 3, 6 og deretter 4, 7, 8, 9, 6." },
+      { t: "4, 5, 6 og deretter 4, 7, 8, 9, 6." },
+      { t: "4, 1, 2, 3, 6 og deretter 4, 7, 8, 9, 6." },
+      { t: "Bare 4, 7, 8, 9, 6, fordi den er den eneste som ikke bruker en baklengs kant." }
+    ]
   },
   {
     id: "e25d-17", lecture: 12, theme: 4, year: 2025, term: "15. desember 2025", oppg: 17,
@@ -298,21 +176,11 @@ export const EXAM_CARDS_PART_10 = [
     note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
-      { t: "s, 2, 5, t", ok: true },
-      { t: "s, 1, 5, t", ok: false },
-      { t: "s, 3, 7, t", ok: false },
-      { t: "s, 2, 6, 3, 7, t", ok: false }
-    ],
-    steps: [
-      "Edmonds-Karp bruker den korteste stien i antall kanter i restnettet. Kantene s→1, s→3 og s→4 er mettet (2/2, 1/1, 1/1), så de kan ikke brukes.",
-      "Stien s → 2 → 5 → t har lengde 3. Kanten s→2 har restkapasitet 2 (0/2). Kanten 2→5 er baklengs på 5→2, som har flyt 1, så restkapasiteten er 1. Kanten 5→t har restkapasitet 1 (1/2).",
-      "[[green:Stien er s, 2, 5, t, med flaskehals 1.]] Stien s, 2, 6, 3, 7, t er også mulig, men den er lengre."
-    ],
-    thinking: ["Hvilke kanter fra s har restkapasitet, og hvilken av dem fører raskest til t?"],
-    traps: [
-      { t: "Glemt baklengs kant", why: "Kanten 5→2 har flyt, så vi kan gå 2→5 baklengs. Glemmer man den, ender man med lengre stier som s, 2, 6, 3, 7, t." }
-    ],
-    answer: "[[green:s, 2, 5, t]] Edmonds-Karp velger den korteste stien, og den baklengs kanten 5→2 er med."
+      { t: "s, 2, 5, t" },
+      { t: "s, 1, 5, t" },
+      { t: "s, 3, 7, t" },
+      { t: "s, 2, 6, 3, 7, t" }
+    ]
   }
 ];
 

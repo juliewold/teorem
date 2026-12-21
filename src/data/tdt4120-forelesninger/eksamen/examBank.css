@@ -5,6 +5,11 @@
   font-size: 0.9rem;
   font-weight: 650;
   margin-bottom: 0.35rem;
+  text-decoration: none;
+}
+
+.fl-root .exam-bank-back:hover {
+  text-decoration: underline;
 }
 
 .fl-root .exam-bank-grid {
@@ -135,6 +140,8 @@
 .fl-root .exam-bank-toolbar .alg-nav-top {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
   margin: 0;
+  /* Same width and left edge as the task card below it. */
+  max-width: 800px;
 }
 
 .fl-root .exam-bank-toolbar .alg-picker { grid-area: auto; }
@@ -171,4 +178,41 @@
   flex-wrap: wrap;
   gap: 8px 12px;
   font-size: 0.9rem;
+}
+
+/* Felles oppgavevisning: korte tekstoppgaver får en smal kolonne, figurer, kode og PDF-er får mer plass.
+   Øvingen og eksamenssimuleringen bruker samme tekststørrelse og avstander. */
+.fl-root .exam-bank-task-content .card.exam {
+  max-width: 800px;
+}
+
+.fl-root .exam-bank-task-content .card.exam:has(.exam-fig, .pseudo, table, svg) {
+  max-width: none;
+}
+
+.fl-root .exam-bank-task-card .orig p {
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+
+.fl-root .exam-bank-task-card p.small {
+  margin: 0.4rem 0;
+  font-size: 0.84rem;
+}
+
+.fl-root .exam-bank-meta {
+  margin: 0 0 0.5rem;
+}
+
+.fl-root .exam-bank-task-content > .flashcard-rating,
+.fl-root .exam-bank-task-content > .exam-bank-rating {
+  max-width: 800px;
+  margin-top: 12px;
+}
+
+.fl-root .exam-bank-task-content > .flashcard-rating button,
+.fl-root .exam-bank-task-content > .exam-bank-rating button {
+  min-height: 32px;
+  padding: 0 0.7rem;
+  font-size: 0.86rem;
 }

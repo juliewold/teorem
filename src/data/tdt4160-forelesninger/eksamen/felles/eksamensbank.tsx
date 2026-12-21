@@ -3,8 +3,7 @@ import { flashcardStatusFilterLabels as labels } from "../../../../services/stud
 import { levels } from "../../../tdt4120-forelesninger/eksamen/examBankData";
 import "../../../tdt4120-forelesninger/eksamen/examBank.css";
 import { FL_BASE } from "../../routes";
-import { BANK_IDS } from "./bankliste";
-import { EKSAMEN_SETT_LISTE, SETT_INFO } from "./eksamenssett";
+import { SETT_INFO } from "./eksamenssett";
 import type { EksamensSett } from "./kort";
 import { temaOversikt, type Tema } from "./tema";
 import { useIdMestring, useSettMestring } from "./settmestring";
@@ -39,68 +38,9 @@ function Forklaring() {
   );
 }
 
-function Tilbake({ til, tekst }: { til: string; tekst: string }) {
-  return <a href={adresse(til)} className="exam-bank-back">← {tekst}</a>;
-}
-
-// Forsiden for eksamensbanken: to veier inn, som i TDT4120.
-export function EksamensBankHub() {
-  const antall = EKSAMEN_SETT_LISTE.reduce((sum, sett) => sum + BANK_IDS[sett].length, 0);
-  return (
-    <article className="eks-side">
-      <header className="eks-hode">
-        <div className="eks-eyebrow">TDT4160</div>
-        <h1>Eksamensbanken</h1>
-        <p className="eks-ingress">Øv på tidligere eksamensoppgaver i TDT4160. Vurder hver deloppgave etter hvor godt du kan den, og følg fremdriften din.</p>
-      </header>
-      <ul className="eks-hubliste">
-        <li className="eks-hubkort">
-          <a href={adresse("eksamen/tema")}>
-            <strong>Øv etter tema</strong>
-            <span className="eks-eyebrow">Velg en forelesning, og øv på de eksamensoppgavene som dekker den.</span>
-            <span className="eks-eyebrow">{antall} deloppgaver fra {EKSAMEN_SETT_LISTE.length} eksamenssett</span>
-          </a>
-        </li>
-        <li className="eks-hubkort">
-          <a href={adresse("eksamen/eksamen")}>
-            <strong>Øv etter eksamen</strong>
-            <span className="eks-eyebrow">Velg et eksamenssett, og gjennomfør oppgavene i original rekkefølge.</span>
-            <span className="eks-eyebrow">{EKSAMEN_SETT_LISTE.length} eksamenssett</span>
-          </a>
-        </li>
-      </ul>
-      <Forklaring />
-    </article>
-  );
-}
-
-// Øv etter eksamen: ett kort per eksamenssett, med fremdrift.
-export function EksamensBankEksamen() {
-  return (
-    <article className="eks-side">
-      <Tilbake til="eksamen" tekst="Eksamensbanken" />
-      <header className="eks-hode">
-        <div className="eks-eyebrow">TDT4160 · Øv etter eksamen</div>
-        <h1>Øv etter eksamen</h1>
-        <p className="eks-ingress">Velg et eksamenssett. Oppgavene ligger i original rekkefølge, og hver deloppgave har sin egen vurdering.</p>
-      </header>
-      <ul className="eks-hubliste">
-        {EKSAMEN_SETT_LISTE.map(sett => {
-          const info = SETT_INFO[sett];
-          return (
-            <li key={sett} className="eks-hubkort">
-              <a href={adresse(info.key)}>
-                <strong>{info.tittel}</strong>
-                <span className="eks-eyebrow">{info.eyebrow} · {info.dato}</span>
-              </a>
-              <EksamenSettMestring sett={sett} />
-            </li>
-          );
-        })}
-      </ul>
-      <Forklaring />
-    </article>
-  );
+// Tilbake går til eksamensoversikten, som er den eneste inngangen til eksamen i faget.
+function Tilbake() {
+  return <a href="/#/fag/tdt4160/eksamen" className="exam-bank-back">← Eksamen</a>;
 }
 
 // Ett tema: forelesningen, med oppgavene som dekker den og fremdriften for dem.
@@ -127,7 +67,7 @@ function TemaKort({ tema }: { tema: Tema }) {
 export function EksamensBankTema() {
   return (
     <article className="eks-side">
-      <Tilbake til="eksamen" tekst="Eksamensbanken" />
+      <Tilbake />
       <header className="eks-hode">
         <div className="eks-eyebrow">TDT4160 · Øv etter tema</div>
         <h1>Øv etter tema</h1>

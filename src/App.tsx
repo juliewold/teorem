@@ -32,7 +32,9 @@ import { NotePage } from "./pages/notes/NotePage/NotePage";
 import { FlashcardsPage } from "./pages/flashcards/FlashcardsPage/FlashcardsPage";
 import { TopicFlashcardsPage } from "./pages/flashcards/TopicFlashcardsPage/TopicFlashcardsPage";
 import { VideosPage } from "./pages/videos/VideosPage/VideosPage";
-import { ExamsPage } from "./pages/exams/ExamsPage/ExamsPage";
+import { ExamHubPage } from "./pages/exams/ExamHubPage/ExamHubPage";
+import { ExamAttemptPage } from "./pages/exams/ExamAttemptPage/ExamAttemptPage";
+import { ExamHubRedirect } from "./pages/exams/ExamHubPage/ExamHubRedirect";
 import { AllNotesPage } from "./pages/notes/AllNotesPage/AllNotesPage";
 import { AllFlashcardsPage } from "./pages/flashcards/AllFlashcardsPage/AllFlashcardsPage";
 import { AllVideosPage } from "./pages/videos/AllVideosPage/AllVideosPage";
@@ -223,7 +225,28 @@ function App() {
           path="/fag/:subjectId/eksamen"
           element={
             <ProtectedRoute>
-              <ExamsPage />
+              <ExamHubPage tab="sett" />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/fag/:subjectId/eksamen/forsok"
+          element={
+            <ProtectedRoute>
+              <ExamHubPage tab="forsok" />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route path="/fag/:subjectId/eksamen/tidligere" element={<ExamHubRedirect />} />
+        <Route path="/fag/:subjectId/eksamen/simulering" element={<ExamHubRedirect />} />
+
+        <Route
+          path="/fag/:subjectId/eksamen/forsok/:attemptId"
+          element={
+            <ProtectedRoute>
+              <ExamAttemptPage />
             </ProtectedRoute>
           }
         />

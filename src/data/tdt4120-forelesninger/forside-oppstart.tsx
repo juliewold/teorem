@@ -125,7 +125,7 @@ export function Home() {
             </svg>
           </span>
           <span>
-            <span className="fl-quick-title">Eksamensbanken</span>
+            <span className="fl-quick-title">Eksamen</span>
             <span className="fl-quick-desc">Tidligere eksamensoppgaver</span>
           </span>
         </a>

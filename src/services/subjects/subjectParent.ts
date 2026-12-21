@@ -41,7 +41,9 @@ export function subjectParent(subjectId: string, rest: string, search: string): 
     }
     case "eksamen":
       if (task) return parent(`/eksamen/${item}/${detail}/${view}`, "Eksamen");
-      if (item) return parent("/eksamen", "Eksamensoversikt");
+      // Both tabs of the exam overview go back to the subject page. Pages below a tab go back to the overview.
+      if (item === "forsok" && !detail) return parent("", "Fagsiden");
+      if (item) return parent("/eksamen", "Eksamen");
       break;
     case "studieplan": return parent("/fremdrift", "Fremdrift");
     case "bok": return parent("/studieplan", "Studieplan og bøker");
