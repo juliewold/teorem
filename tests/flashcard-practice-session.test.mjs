@@ -13,7 +13,7 @@ const load = async (path) => {
 
 const { orderFlashcardsForPractice } = await load("src/services/study/flashcardPracticeOrder.ts");
 const { runtimeStudyPlan } = await import("../src/data/flashcards/tdt4120StudyPlan.ts");
-const { runtimeCards } = await load("src/components/flashcards/Tdt4120LearningAids/runtimeCards.ts");
+const { runtimeCards } = await load("src/data/flashcards/tdt4120RuntimeCards.ts");
 const cards = runtimeStudyPlan.map(([id], rank) => ({ id, rank }));
 const rank = (card) => card.rank;
 

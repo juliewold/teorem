@@ -1,7 +1,7 @@
 import { MathText } from "../../common/MathText/MathText";
 import { PracticeCardBody, type PracticeCardProps } from "../FlashcardPractice/FlashcardPractice";
 import type { FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
-import { runtimeCards } from "./runtimeCards";
+import { runtimeCards } from "../../../data/flashcards/tdt4120RuntimeCards";
 import { runtimeLearningAids } from "./runtimeAids";
 import "../../../data/tdt4120-forelesninger/forelesninger.css";
 import "./Tdt4120LearningAids.css";

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import katex from "katex";
-import { runtimeCards } from "../src/components/flashcards/Tdt4120LearningAids/runtimeCards.ts";
+import { runtimeCards } from "../src/data/flashcards/tdt4120RuntimeCards.ts";
 import { theoryCards } from "../src/data/flashcards/tdt4120TheoryCards.ts";
 
 import { activeTdt4120CardIds, inactiveTdt4120CardIds, runtimeStudyPlan } from "../src/data/flashcards/tdt4120StudyPlan.ts";
