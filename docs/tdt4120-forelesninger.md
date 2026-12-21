@@ -17,12 +17,15 @@ og ingen Babel-kompilering i nettleseren.
 | `eksamen/` | Eksamenskort (`EXAM_CARDS_PART_*`). Kortene er delt etter kildefil, ikke etter forelesning. Feltet `lecture` sier hvilken forelesning kortet hører til. |
 | `algoritmebank/` | Algoritmebanken og nivåene (`levels.ts`). |
 | `oversikt.tsx` | Oversiktssiden for hver forelesning (`LEC_OVERVIEW`). |
-| `forside-oppstart.tsx` | Ruting internt i læremiddelet, forside, forelesningsvisning og topplinje. |
+| `forside-oppstart.tsx` | Forsiden for forelesningene og rutingen innenfor forelesningsmodulen. Forelesningssiden selv (temaer, sidepanel, fremdrift) er felles, se under. |
+| `lectureApp.tsx` | Det forelesningssiden trenger fra modulen: adresse, rotklasse og innhold. Fagets `lectureApp` i konfigurasjonen velger denne. |
 | `registry.ts` | Samler eksamenskortene (`getExamCards()`) og forelesningene (`getLectures()`). |
-| `routes.ts` | Basisadressen (`FL_BASE`) som alle interne lenker bruker. |
+| `routes.ts` | Fagkode for fremdrift (`SUBJECT_ID`), adressene (`LECTURE_BASE`, `FL_BASE`) og tilbakelenken til fagsiden (`SUBJECT_HREF`). |
 | `forelesninger.css` | Forelesningsmodulens stiler. Alle regler ligger under `.fl-root`, så de ikke påvirker resten av appen. |
 
-Siden som vises er `src/pages/subjects/ForelesningerPage/ForelesningerPage.tsx`. Den lastes med `lazy`
+Forelesningssiden er felles for alle fag med forelesninger: `src/components/lecture/LectureTopicPage/LectureTopicPage.tsx`. Den tar inn temaene, læringsmålene, oversikten og fagkoden for fremdrift, og står for sidepanelet, forrige/neste og lesestatus. Temanavigasjonen ligger i samme mappe (`temaNavigasjon.ts`).
+
+Siden som vises er `src/pages/subjects/ForelesningerPage/ForelesningerPage.tsx`. Den velger forelesningsmodul etter `lectureApp` i fagets konfigurasjon. Den lastes med `lazy`
 i `src/App.tsx`, så koden bare hentes når en forelesningsside åpnes.
 
 ## Forelesning 1 som referanse

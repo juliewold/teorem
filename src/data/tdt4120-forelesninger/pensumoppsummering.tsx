@@ -12,7 +12,7 @@ import { FORKLARINGER } from "./laeringsmal-forklaringer";
 import { FIGUR_FOR_MAL } from "./laeringsmal-figurer";
 import { rt } from "./shared/felles-tekst";
 import { FL_BASE } from "./routes";
-import { temaNummer } from "./temaNavigasjon";
+import { temaNummer } from "../../components/lecture/LectureTopicPage/temaNavigasjon";
 
 type LecInfo = { no: string; title: string; themes?: { id: number; title: string; nummer?: number; numbered?: boolean }[] };
 

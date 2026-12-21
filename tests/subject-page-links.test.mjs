@@ -25,7 +25,8 @@ test("the TDT4160 pages linked from the subject page keep their keys", async () 
 
 test("the old lecture overview address leads to the subject page", async () => {
   const source = await read("pages/subjects/ForelesningerPage/ForelesningerPage.tsx");
-  assert.match(source, /if \(!segment && \(isTdt4160 \|\| lectureApp === "tdt4120"\)\) return <Navigate to=\{`\/fag\/\$\{subjectId\}\$\{search\}`\} replace \/>;/);
+  assert.match(source, /if \(!segment\) return <Navigate to=\{`\/fag\/\$\{subjectId\}\$\{search\}`\} replace \/>;/);
+  assert.match(source, /if \(!app\) return <Navigate to=\{`\/fag\/\$\{subjectId\}`\} replace \/>;/);
 });
 
 test("lecture pages and pages in the lecture module go back to the subject page", async () => {
@@ -35,7 +36,7 @@ test("lecture pages and pages in the lecture module go back to the subject page"
     read("services/subjects/subjectParent.ts"),
   ]);
   for (const source of [tdt4120, tdt4160]) {
-    assert.match(source, /backHref=\{SUBJECT_HREF\} backLabel="Fagsiden"/);
+    assert.match(source, /subjectHref=\{SUBJECT_HREF\}/);
     assert.doesNotMatch(source, /backLabel="Alle forelesninger"/);
   }
   assert.doesNotMatch(parent, /Forelesningsoversikt/);

@@ -36,7 +36,7 @@ function parseThemes(source) {
   return themes;
 }
 
-const { temaIndex, progressKey } = await loadTsModule("temaNavigasjon.ts");
+const { temaIndex, progressKey } = await loadTsModule("../../components/lecture/LectureTopicPage/temaNavigasjon.ts");
 
 test("temaIndex finds a theme by id, not by its position in the list", () => {
   // Lenge lå forelesning 10 med ID-ene 1, 2, 4, 3, 5 …: ID 3 står på posisjon 4 (indeks 3), ikke på indeks 2.
@@ -157,8 +157,9 @@ test("every lecture has unique theme ids, and unique progress keys", async () =>
 });
 
 test("the lecture page resolves theme links by id, not by position", async () => {
-  const source = await readSource("forside-oppstart.tsx");
-  assert.match(source, /temaIndex\(T, theme\)/);
+  // The shared lecture page owns the lookup for every subject.
+  const source = await readFile(new URL("../src/components/lecture/LectureTopicPage/LectureTopicPage.tsx", import.meta.url), "utf8");
+  assert.match(source, /temaIndex\(themes, theme\)/);
   assert.doesNotMatch(source, /Math\.min\(theme, T\.length\)/, "posisjonsoppslaget må ikke komme tilbake");
   assert.match(source, /progressKey\(cur\)/);
 });
