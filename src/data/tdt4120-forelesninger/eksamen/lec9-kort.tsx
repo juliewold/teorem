@@ -2,10 +2,9 @@
 // Eksamenskort for forelesning 9 (minimale spenntrær og disjunkte mengder).
 // Oppgavetekst og fasit er kontrollert mot løsningsforslagene (lf-XX.pdf i eksamensarkivet). Svaralternativene er laget for kortene.
 // Kort som ligger i eksamensarkivet uten Drive-lenke, peker til emnesiden, som i forelesning 7.
-import { SRC_23D, SRC_24A, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
-const SRC_22A = { oppg: "2022.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2022.aug.tdt4120.losn.no.pdf" };
-const SRC_O9 = { oppg: "Øving 9, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/09", losn: "lf-09 (løsningsforslag til øving 9)" };
+import { SRC_24A, SRC_26A } from "./lec1-eksamenskort";
 import { OppgKruskal16, OppgPrim17, OppgSnitt24, OppgMST7, OppgTre16, OppgTrekant18 } from "../forelesning-09/lec9-oppgavefigurer";
+import { SRC_22A, SRC_23D, SRC_24D, SRC_25D, SRC_O9 } from "./eksamenKilder";
 
 const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2016.des.tdt4120.losn.no.pdf" };
 const SRC_17A = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };

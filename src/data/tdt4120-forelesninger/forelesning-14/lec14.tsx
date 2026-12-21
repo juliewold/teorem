@@ -6,7 +6,7 @@
 // Pensumet gir ingen pseudokode for NP-komplette problemer, så det finnes ingen pseudokode her.
 // HAM-CYCLE- og TSP-eksemplet er grafen fra lysark 89 og 127 (6 noder, 9 kanter). CLIQUE bruker lysark 83-grafen (10 kanter).
 import * as React from "react";
-import { SRC_23A, SRC_23D, SRC_25A, SRC_26A } from "../eksamen/lec1-eksamenskort";
+import { SRC_23A, SRC_26A } from "../eksamen/lec1-eksamenskort";
 import { rt } from "../shared/felles-komponenter";
 import { ExamSection } from "../shared/felles-eksamen";
 import { N13CookFig } from "../forelesning-13/lec13-figurer";
@@ -15,6 +15,7 @@ import { ROLLE13, pageCol, JaNei13 } from "../forelesning-13/lec13-farger";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
+import { SRC_23D, SRC_25A } from "../eksamen/eksamenKilder";
 
 // Kilde for 2016 des. (oppgave 20 er bekreftet ved å rendere oppgavesiden, side 7 av 8.)
 const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", losn: "2016.des.tdt4120.losn.no.pdf" };

@@ -1,9 +1,9 @@
+import { SRC_OV1 } from "./eksamenKilder";
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 // ---------- Øving 1 som kort i samme format som eksamenskortene ----------
 // Oppgavene er fra øving 1 (INGInious). Fasit er fra løsningsforslaget lf-01 på Drive.
 // practice: true betyr at kortet er øving, ikke eksamen.
-export const SRC_OV1 = { oppg: "Øving 1, INGInious", oppgUrl: "https://drive.google.com/file/d/1R_ZZBxTmOKgfqFdav8CT3ITIBeEix8bM/view", losn: "lf-01.pdf (Drive)" };
 
 export const EXAM_CARDS_PART_11 = [
   {

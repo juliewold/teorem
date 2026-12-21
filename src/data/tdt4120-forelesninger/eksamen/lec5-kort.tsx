@@ -1,12 +1,11 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { SRC_22D, SRC_23A, SRC_23D, SRC_24D, SRC_25A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
-import { SRC_O4 } from "./lec4-kort";
+import { SRC_23A, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_22D, SRC_23D, SRC_24D, SRC_25A, SRC_25D, SRC_O4, SRC_O5 } from "./eksamenKilder";
 
 // Eksamenskort og øvingskort for forelesning 5 (rotfestede trær, hauger og binære søketrær).
 // Oppgavetekst og fasit er hentet fra eksamenssettene 2022 des., 2023 aug. og des., 2024–2026 og øving 5 (lf-05).
 // Der svaralternativene er utarbeidet av Teorem, står det i kortet (ownOptions).
-export const SRC_O5 = { oppg: "Øving 5, INGInious (arkiv)", oppgUrl: "https://drive.google.com/file/d/1f7OhuQZKL9HHdOEsPfu1Z3lRes-D-a84/view", losn: "lf-05 (løsningsforslag til øving 5)" };
 export const SRC_22D_O = SRC_22D;
 export const SRC_23A_O = SRC_23A;
 export const SRC_23D_O = SRC_23D;

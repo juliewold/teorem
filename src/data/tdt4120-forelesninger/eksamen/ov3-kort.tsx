@@ -5,7 +5,8 @@
 // Oppgave 2–3, 5–8, 10 og 13–20 ligger her. Oppgave 4, 12, 21 og 22 ligger i lec3-eksamenskort.tsx.
 // Oppgave 9 og 11 er Python-kodeoppgaver som testes i INGInious, og er ikke med her.
 // Oppgave 23 har ingen offisiell fasit, og oppgave 24 er ekstraoppgaver.
-import { SRC_O3, xc } from "./lec3-eksamenskort";
+import { xc } from "./lec3-eksamenskort";
+import { SRC_O3 } from "./eksamenKilder";
 
 export const OVING_KORT_FOR_F3 = [
   {

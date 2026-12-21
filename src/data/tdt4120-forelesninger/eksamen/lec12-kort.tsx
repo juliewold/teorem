@@ -3,12 +3,11 @@
 // og lf-12. Eldre kort fra forelesning 12 ligger fortsatt i ekstra-eksamenskort.tsx og lec11-13-eksamenskort.tsx.
 // Figurene er gjenskapt med samme noder og tall som i oppgaven (se forelesning-12/lec12-oppgavefigurer.tsx).
 import { FigOving6, FigOving12, FigOving13, FigEksamen2016, FigEksamen2017, FigEksamen2021, FigEksamen2024, FigKOrient, FigOving20 } from "../forelesning-12/lec12-oppgavefigurer";
+import { SRC_16D2, SRC_17A2, SRC_17D2, SRC_18A, SRC_20N, SRC_24D2, SRC_O12 } from "./eksamenKilder";
 
 const SRC_19A = { oppg: "2019.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2019.aug.tdt4120.losn.no.pdf" };
 const SRC_19N = { oppg: "2019.nov.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2019.nov.tdt4120.losn.no.pdf" };
 const SRC_17D = { oppg: "2017.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.des.tdt4120.losn.no.pdf" };
-const SRC_20N = { oppg: "2020.nov.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2020.nov.tdt4120.losn.no.pdf" };
-const SRC_O12 = { oppg: "Øving 12, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/12", losn: "lf-12 (løsningsforslag til øving 12)" };
 
 // Nye eksamenskort fra eksamen 2019 aug., 2019 nov., 2017 des. og 2020 nov. Oppgavetekst er fra eksamen.
 // Svaralternativene er laget for kortene.
@@ -194,12 +193,7 @@ export const OVING_KORT_FOR_F12 = [
 
 
 // ---------- Manglende oppgaver (kontrollert mot løsningsforslagene) ----------
-const SRC_16D2 = { oppg: "2016.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2016.des.tdt4120.losn.no.pdf" };
-const SRC_17A2 = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };
 const SRC_21D = { oppg: "2021.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2021.des.tdt4120.losn.no.pdf" };
-const SRC_24D2 = { oppg: "2024.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2024.des.tdt4120.losn.no.pdf" };
-const SRC_17D2 = { oppg: "2017.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.des.tdt4120.losn.no.pdf" };
-const SRC_18A = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.aug.tdt4120.losn.no.pdf" };
 
 export const EXAM_CARDS_LEC12_MISSING = [
   {
