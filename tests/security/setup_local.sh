@@ -5,6 +5,9 @@
 # 3. Applies the admin-function migrations from the repository, in order.
 # 4. Verifies the policy fingerprint against production's value (full run only).
 #
+# Status: this rebuild is NOT yet from empty. The base schema (tables such as topics and notes) is created by
+# history that is not in database/migrations, and the production-shape fixture is a synthetic snapshot that
+# lacks some columns used by later migrations (for example notes.content). See database/README.md.
 # Usage: setup_local.sh [MIGRATION_NAME]
 #   With a migration name, applies only the migrations before it. Used by rollback-check.sh.
 set -euo pipefail
@@ -24,7 +27,7 @@ STOP_BEFORE="${1:-}"
 [ "$SUPABASE_PROJECT_ID" != "studienotater" ] || { echo "refusing: SUPABASE_PROJECT_ID must not be studienotater"; exit 1; }
 MIGRATIONS=(
   20261013_note_folder_order 20261013_note_folder_admin 20261013_note_order
-  20261012_complete_subject_structure 20261020_concept_review_actions
+  20261012_complete_subject_structure 20261020_concept_review_actions 20261101_account_deletion
   20261110_note_subfolders 20261117_exam_task_notes 20261217_revoke_anon_function_execute
   20261217_drop_legacy_storage_policies 20261217_revoke_table_grants 20261217_revoke_anon_personal_reads
   20261217_guard_identity_linking 20261217_note_subtopics_drop_public_policies
