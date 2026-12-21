@@ -36,7 +36,7 @@
   --locked-card-surface: #292929;
   --locked-icon-surface: #3a3a3a;
 }
-.catalog-subject-grid .subject-card.subject-card-unavailable :is(.subject-card-icon, .subject-code, h3, .subject-card-lock, .subject-card-empty-text) {
+.catalog-subject-grid .subject-card.subject-card-unavailable :is(.subject-card-icon,.subject-code,h3,.subject-card-lock,.subject-card-empty-text){
   color: var(--locked-card-text);
 }
 .catalog-subject-grid .subject-card.subject-card-unavailable .subject-card-icon { background: var(--locked-icon-surface); }

@@ -166,7 +166,7 @@
   --flashcard-dark-green: #294437;
 }
 /* The shared dark card rule otherwise paints every -card class with the neutral surface. */
-[data-theme="dark"] .flashcard-practice-card:is(.flashcard-card-red, .flashcard-card-yellow, .flashcard-card-green) {
+[data-theme="dark"] .flashcard-practice-card:is(.flashcard-card-red,.flashcard-card-yellow,.flashcard-card-green){
   background: var(--flashcard-card-background);
 }
 .flashcard-learning-aids {

@@ -1,5 +1,5 @@
 .sortable-note { position: relative; min-width: 0; }
-.sortable-note:has(.note-drag-handle) :is(.note-card, .folder-note-link) { padding-left: 38px; }
+.sortable-note:has(.note-drag-handle) :is(.note-card,.folder-note-link){ padding-left: 38px; }
 .note-drag-handle {
   position: absolute; left: 5px; top: 50%; transform: translateY(-50%);
   display: grid; place-items: center; width: 28px; height: 40px;

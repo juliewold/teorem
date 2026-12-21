@@ -30,7 +30,7 @@
   text-decoration: none;
 }
 .fl-root .exam-bank-entrance:hover { border-color: var(--purple); }
-.fl-root .exam-bank-entrance :is(h2, p) { margin: 0; }
+.fl-root .exam-bank-entrance :is(h2,p){ margin: 0; }
 .fl-root .exbank .fl-quick-icon,
 .fl-root .exbank .exam-bank-action {
   background: var(--purple-soft);
@@ -71,7 +71,7 @@
 .fl-root .exam-bank-topics { padding: 0 12px 10px; }
 .fl-root .exam-bank-topics ul { padding: 0; margin: 8px 0 0; list-style: none; }
 .fl-root .exam-bank-topics li + li { border-top: 1px solid var(--line); }
-.fl-root .exam-bank-topics li > :is(a, div) {
+.fl-root .exam-bank-topics li > :is(a,div){
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(5rem, auto) 1rem;
   align-items: center;
@@ -127,7 +127,7 @@
 .fl-root .exam-bank-toolbar .alg-picker { grid-area: auto; }
 .fl-root .exam-bank-toolbar .alg-step { width: auto; }
 .fl-root .exam-bank-toolbar .flashcard-rating { gap: 6px; margin-top: 6px; }
-.fl-root .exam-bank-task-content :is([id], a, button, input, summary, [tabindex]) {
+.fl-root .exam-bank-task-content :is([id],a,button,input,summary,[tabindex]){
   scroll-margin-top: calc(var(--app-topbar-height, 77px) + var(--exam-bank-toolbar-height, 116px) + 8px);
 }
 .fl-root .card.exam.exam-bank-task-card {
