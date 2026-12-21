@@ -38,7 +38,7 @@ source boxes keep the note styles. */
 }
 .learning-page .learning-entry:first-child { padding-top: 0; }
 .learning-page a:hover { color: var(--app-accent, #7c3aed); text-decoration: underline; text-underline-offset: 3px; }
-.learning-page :is(a, summary, button):focus-visible { outline: 2px solid var(--app-accent, #7c3aed); outline-offset: 4px; }
+.learning-page :is(a,summary,button):focus-visible{ outline: 2px solid var(--app-accent, #7c3aed); outline-offset: 4px; }
 .learning-page .learning-source-list { list-style: none; padding: 0; margin: 0; }
 .learning-page .learning-source-list li + li { border-top: 1px solid var(--app-border, #e6dfed); }
 .learning-page .learning-source-list a { display: block; padding-block: 9px; color: var(--app-muted, #716879); text-decoration: none; font-size: .93rem; }

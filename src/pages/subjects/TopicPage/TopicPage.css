@@ -7,7 +7,7 @@
 .topic-learning .topic-concept-list a span { color: var(--app-muted, #716879); }
 .topic-learning .topic-rule { margin-block: 16px; }
 .topic-learning .topic-rule h3 { margin: 0 0 8px; font-size: 1rem; }
-.topic-learning :is(.topic-example, .topic-more) { margin-top: 12px; }
+.topic-learning :is(.topic-example,.topic-more){ margin-top: 12px; }
 .topic-learning summary { cursor: pointer; color: var(--app-text, #29252f); font-size: .94rem; padding-block: 6px; }
 .topic-learning .topic-introduction-editor { display: grid; gap: 8px; margin-top: 12px; }
 .topic-learning textarea { width: 100%; box-sizing: border-box; resize: vertical; padding: 10px; font: inherit; color: inherit; background: var(--app-surface, #fff); border: 1px solid var(--app-border, #ddd); border-radius: 8px; }

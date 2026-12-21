@@ -23,6 +23,6 @@
 .site-workspace {
   column-gap: var(--site-gutter);
 }
-.site-workspace-content > :is(.site-container, .page-container) {
+.site-workspace-content > :is(.site-container,.page-container){
   width: 100%;
 }
