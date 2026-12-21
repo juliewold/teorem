@@ -17,7 +17,6 @@
   --t7-tegn: #a5b4fc; --t7-W: #cbd5e1; --t7-rest: #cbd5e1; --t7-verdi: #fda4af; --t7-g1: #5eead4;
   --t7-g2: #facc15; --t7-g3: #c4b5fd; --t7-ok: #86efac; --t7-dim: #94a3b8; --t7-bad: #fca5a5;
 }
-
 /* Nøytrale brikker (--n7-) i tema 3 og 4 er mørke i mørk modus. Den gule boksen (--gul7-) og tidslinjens bånd (--tl-band)
    brukes bare i simuleringene for tema 3 og 4, slik at den delte gule boksen i andre temaer og forelesninger er uendret. */
 :root {
