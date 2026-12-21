@@ -1,13 +1,13 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { SRC_16D, SRC_22D, SRC_23D, SRC_24A, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_16D, SRC_24A, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_22D, SRC_23D, SRC_24D, SRC_25D, SRC_O4 } from "./eksamenKilder";
 
 const SRC_20A = { oppg: "2020.aug.tdt4120.oppg.no.pdf", losn: "2020.aug.tdt4120.losn.no.pdf" };
 
 // Eksamenskort og øvingskort for forelesning 4 (lineær tid og seleksjon).
 // Oppgavetekst og fasit er hentet fra eksamensfilene og øving 4 (INGInious + løsningsforslag lf-04).
 // multi: true betyr at flere svar kan være riktige (avkrysningsbokser).
-export const SRC_O4 = { oppg: "Øving 4, INGInious (arkiv)", oppgUrl: "https://drive.google.com/file/d/1E7jTmI9w_ILcUbq7OQkC9FAxh-5qEJbU/view", losn: "lf-04 (løsningsforslag til øving 4)" };
 
 export const EXAM_CARDS_PART_3 = [
   {

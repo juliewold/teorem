@@ -4,6 +4,7 @@
 // Svaralternativene er laget for kortene der oppgaven er fritekst eller bare har en celle som spørsmål,
 // og er merket «ownOptions». Kortet e24a-15 er flyttet hit fra ekstra-eksamenskort.tsx.
 import { OppgFigD2Pi16, OppgFigD3Pi17, OppgFigT3 } from "../forelesning-11/lec11-oppgavefigurer";
+import { SRC_18A } from "./eksamenKilder";
 
 const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2016.des.tdt4120.losn.no.pdf" };
 const SRC_17A = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };
@@ -14,7 +15,6 @@ const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat
 const SRC_23A = { oppg: "2023.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2023.aug.tdt4120.losn.no.pdf" };
 const SRC_24A = { oppg: "2024.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2024.aug.tdt4120.losn.no.pdf" };
 const SRC_26A = { oppg: "2026.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2026.aug.tdt4120.losn.no.pdf" };
-const SRC_18A = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.aug.tdt4120.losn.no.pdf" };
 const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.des.tdt4120.losn.no.pdf" };
 const SRC_O11 ={ oppg: "Øving 11, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/11", losn: "lf-11 (løsningsforslag til øving 11)" };
 

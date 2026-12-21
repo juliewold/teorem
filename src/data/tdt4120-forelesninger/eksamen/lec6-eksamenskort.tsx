@@ -1,6 +1,7 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { SRC_22D, SRC_23A, SRC_23D, SRC_24D, SRC_25A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_23A, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_22D, SRC_23D, SRC_24D, SRC_25A, SRC_25D, SRC_O6 } from "./eksamenKilder";
 
 // Eksamenskort for forelesning 6 (dynamisk programmering).
 // Oppgavetekst og fasit er hentet fra eksamenssettene 2017 aug. og des., 2018 des., 2021 aug., 2022 des., 2023 aug. og des.,
@@ -245,7 +246,6 @@ export const EXAM_CARDS_PART_5 = [
 
 
 // Øvingskort for forelesning 6 (øving 6, med lf-06). Alternativene er fra INGInious-oppgavene.
-export const SRC_O6 = { oppg: "Øving 6, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026-ARKIV/06", losn: "lf-06 (løsningsforslag til øving 6)" };
 
 export const OVING_KORT_FOR_F6 = [
   {

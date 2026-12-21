@@ -1,11 +1,11 @@
 import { N13K33Fig } from "../forelesning-13/lec13-figurer";
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { SRC_24A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_24A, SRC_26A } from "./lec1-eksamenskort";
 import { OppgDAG, OppgBFS, OppgSCC, OppgSti, OppgUrettet, OppgPuslespill } from "../forelesning-08/lec8-oppgavefigurer";
+import { SRC_25D, SRC_O8 } from "./eksamenKilder";
 
 // Øving 8 (INGInious-arkivet) og løsningsforslaget lf-08.
-const SRC_O8 = { oppg: "Øving 8, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026-ARKIV/08", losn: "Løsningsforslag til øving 8" };
 
 // Eksamenskort for forelesning 8 (grafer) og 14 (NP-komplette problemer).
 // Oppgavetekst og fasit er hentet fra løsningsforslagene i Drive: 2024 aug., 2025 des., 2026 aug.

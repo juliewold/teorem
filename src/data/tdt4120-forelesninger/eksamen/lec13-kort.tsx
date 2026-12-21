@@ -1,16 +1,10 @@
 // @ts-nocheck: nye kort for forelesning 13 (NP-kompletthet). Typesettes senere.
 // Oppgavetekst og løsning er kontrollert mot tidligere eksamener og løsningsforslag (losn) og øving 13.
 // Svaralternativer for eksamenskort som ikke er flervalg på eksamen, er laget for kortet (ownOptions).
-import { SRC_24A, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_24A, SRC_26A } from "./lec1-eksamenskort";
 import { N13OvingGrafFig, N13K33Fig } from "../forelesning-13/lec13-figurer";
+import { SRC_17A13, SRC_18A13, SRC_19A13, SRC_21A13, SRC_22A13, SRC_23A13, SRC_O13 } from "./eksamenKilder";
 
-const SRC_22A13 = { oppg: "2022.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2022.aug.tdt4120.losn.no.pdf" };
-const SRC_21A13 = { oppg: "2021.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2021.aug.tdt4120.losn.no.pdf" };
-const SRC_19A13 = { oppg: "2019.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2019.aug.tdt4120.losn.no.pdf" };
-const SRC_18A13 = { oppg: "2018.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2018.aug.tdt4120.losn.no.pdf" };
-const SRC_23A13 = { oppg: "2023.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2023.aug.tdt4120.losn.no.pdf" };
-const SRC_17A13 = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };
-const SRC_O13 = { oppg: "Øving 13, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/13", losn: "Løsningsforslag til øving 13" };
 
 // ---------- Eksamenskort som er nye i forelesning 13 ----------
 export const EXAM_CARDS_LEC13_NEW = [

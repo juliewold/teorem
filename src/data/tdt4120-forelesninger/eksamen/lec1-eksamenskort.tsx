@@ -1,19 +1,15 @@
+import { SRC_22D, SRC_23D, SRC_24D, SRC_25A, SRC_25D } from "./eksamenKilder";
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 // Eksamenskort for forelesning 1. Oppgavetekst er hentet fra eksamensfilene på Google Disk.
 // ownOptions: true betyr at svaralternativene er utarbeidet av Teorem (ikke fra eksamen).
 // Markup i tekst: [[farge:tekst]] gir farget tekst. Farger: blue, purple, teal, orange, pink, green, red.
 export const SRC_23A = { oppg: "2023.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1EPZ-c88kdW5Ze0jX7fXm-oFdKEI2lL4G/view", losn: "2023.aug.tdt4120.losn.no.pdf" };
-export const SRC_23D = { oppg: "2023.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1I4eJqraqFJ52-0YDRAhoJqg5Gj1nkKWR/view", losn: "2023.des.tdt4120.losn.no.pdf" };
 export const SRC_24A = { oppg: "2024.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1Kl9VfwApGHXUa7vtxSy5W7hCizbuH9ba/view", losn: "2024.aug.tdt4120.losn.no.pdf" };
-export const SRC_24D = { oppg: "2024.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1Mh9F4CxoY9d62xixuo2T_KIIr7FDdmvn/view", losn: "2024.des.tdt4120.losn.no.pdf" };
-export const SRC_25A = { oppg: "2025.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1fN1qucb63sGdNauY4KfT9suDi0pAZabI/view", losn: "2025.aug.tdt4120.losn.no.pdf" };
-export const SRC_25D = { oppg: "2025.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1x3s3EHlpQDm97VCeDgCJsc9VUGlBfAZe/view", losn: "2025.des.tdt4120.losn.no.pdf" };
 // The NTNU paper ends with this question. The bank still checks that each preceding number is represented.
 export const SRC_26A = { finalQuestionId: "e26a-20", oppg: "2026.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1C94UA40bj_4G8SGG5aja1o5Ek5rJoxHt/view", losn: "2026.aug.tdt4120.losn.no.pdf" };
 export const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", losn: "2016.des.tdt4120.losn.no.pdf" };
 export const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", losn: "2018.des.tdt4120.losn.no.pdf" };
-export const SRC_22D = { oppg: "2022.des.tdt4120.oppg.no.pdf", oppgUrl: "https://drive.google.com/file/d/1EOBWEAebhwgVwYWaDrDIPnUpEG3OYq44/view", losn: "2022.des.tdt4120.losn.no.pdf" };
 
 export const EXAM_CARDS_PART_1 = [
   {

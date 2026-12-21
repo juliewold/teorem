@@ -1,7 +1,7 @@
+import { SRC_O4 } from "./eksamenKilder";
 // @ts-nocheck: migrert og ikke typet ennå, som resten av eksamenskortene.
 // Øvingsoppgaver 4 (Rangering i lineær tid), med løsning fra løsningsforslaget lf-04. Vises i egen øvingsside i forelesning 4.
 // Oppgavene er omformulert fra INGInious-sandkassen. Oppgave 11, 17, 19 (kode), 21–23 (datastrukturer og CLRS uten løsning) er utelatt.
-import { SRC_O4 } from "./lec4-kort";
 
 export const OVING_KORT_FOR_F4 = [
   {

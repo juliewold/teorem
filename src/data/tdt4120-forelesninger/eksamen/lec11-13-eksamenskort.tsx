@@ -1,7 +1,7 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { SRC_23D, SRC_24D } from "./lec1-eksamenskort";
 import { medTemaNummer11 } from "./lec11-kort";
+import { SRC_23D, SRC_24D } from "./eksamenKilder";
 
 // Eksamenskort for forelesning 11, 12 og 13 fra eksamen 9. desember 2024.
 // Oppgavetekst og fasit er hentet fra 2024.des.tdt4120 (oppgave og løsningsforslag, Drive).

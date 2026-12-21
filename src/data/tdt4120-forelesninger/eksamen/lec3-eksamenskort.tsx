@@ -1,7 +1,8 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { SRC_22D, SRC_23A, SRC_23D, SRC_24D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_23A, SRC_26A } from "./lec1-eksamenskort";
 import { MK } from "../forelesning-03/lec3-splitt-og-hersk-farger";
+import { SRC_22D, SRC_23D, SRC_24D, SRC_25D, SRC_O3 } from "./eksamenKilder";
 
 // 2017 desember: oppgavetekst og løsning er lest fra PDF-ene. Lenken til oppgaven mangler, fordi den ikke er i Drive-listen.
 const SRC_19A = { oppg: "2019.aug.tdt4120.oppg.no.pdf", losn: "2019.aug.tdt4120.losn.no.pdf" };
@@ -13,7 +14,6 @@ const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", losn: "2021.aug.tdt4120.
 // Eksamenskort for forelesning 3 (splitt og hersk). Oppgavetekst er hentet fra eksamensfilene og øving 3 på Google Disk.
 // multi: true betyr at flere svar kan være riktige (avkrysningsbokser).
 // ovNo: øvingsnummer for øvingskort (practice: true).
-export const SRC_O3 = { oppg: "Øving 3, INGInious (arkiv)", oppgUrl: "https://drive.google.com/file/d/1E14SjWeQj8vDYzQggZ-XG2sneqe2SGJN/view", losn: "lf-03 (løsningsforslag til øving 3)" };
 
 // Farger i matematikken i løsningene: samme skjema som masterteoremet i forelesning 3
 export const XC_HEX = { ...MK, t3: MK.tot };  // samme farger som figurene (lec3-splitt-og-hersk-farger)

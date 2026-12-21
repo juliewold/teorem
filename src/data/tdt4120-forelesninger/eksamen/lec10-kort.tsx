@@ -2,8 +2,9 @@
 // Eksamenskort og øvingskort for forelesning 10 (korteste vei fra én til alle).
 // Oppgavetekst og fasit er kontrollert mot løsningsforslagene (losn). Svaralternativene er laget for kortene,
 // merket «ownOptions» der oppgaven er fritekst. Kort som ble flyttet hit fra andre filer, står først.
-import { SRC_22D, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_26A } from "./lec1-eksamenskort";
 import { OppgDijkstra17, OppgBF25, OppgDijkstra26 } from "../forelesning-10/lec10-oppgavefigurer";
+import { SRC_22D, SRC_25D, SRC_O10 } from "./eksamenKilder";
 
 const SRC_17A = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };
 const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2016.des.tdt4120.losn.no.pdf" };
@@ -12,7 +13,6 @@ const SRC_19N = { oppg: "2019.nov.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat
 const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2021.aug.tdt4120.losn.no.pdf" };
 const SRC_23A = { oppg: "2023.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2023.aug.tdt4120.losn.no.pdf" };
 const SRC_20A = { oppg: "2020.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2020.aug.tdt4120.losn.no.pdf" };
-const SRC_O10 = { oppg: "Øving 10, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/10", losn: "lf-10 (løsningsforslag til øving 10)" };
 
 export const EXAM_CARDS_PART_LEC10 = [
   // ---- Flyttet hit fra andre filer ----
