@@ -1,5 +1,3 @@
-import { Check } from "lucide-react";
-import type { ReactNode } from "react";
 import { StarIcon } from "../../common/RatingStars/RatingStars";
 import type { Progress } from "../../../services/progress/progressService";
 import "../ResourceProgress/ResourceProgress.css";
@@ -43,18 +41,3 @@ export function LectureTopicProgress({ progress, ready, savingCompleted, savingR
   );
 }
 
-export function LectureTopicLink({ href, className, active, progress, children }: {
-  href: string;
-  className: string;
-  active?: boolean;
-  progress: Progress;
-  children: ReactNode;
-}) {
-  return (
-    <a href={href} className={`${className} lecture-topic-link${progress.rating ? ` rating-stars-${progress.rating}` : ""}`}
-      data-rated={progress.rating > 0 ? "" : undefined} aria-current={active ? "page" : undefined}>
-      {children}
-      {progress.completed && <Check size={15} role="img" aria-label="Lest" />}
-    </a>
-  );
-}
