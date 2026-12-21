@@ -1,4 +1,4 @@
-import { subjectConfig } from "../subjects/subjectConfig";
+import { loadInactiveFlashcardIds, notInList } from "../subjects/subjectConfig";
 import { supabase } from "../../lib/supabase";
 import { getVideosBySubject, type DatabaseVideo } from "../media/videosService";
 
@@ -44,8 +44,8 @@ async function countWeeklyFlashcards(subjectId: string, weekStart: string): Prom
   const query = supabase.from("flashcards")
     .select("id", { count: "exact", head: true })
     .eq("subject_id", subjectId).gte("created_at", weekStart);
-  const inactiveFilter = subjectConfig(subjectId).inactiveFlashcardFilter;
-  if (inactiveFilter) query.not("id", "in", inactiveFilter);
+  const inactiveIds = await loadInactiveFlashcardIds(subjectId);
+  if (inactiveIds) query.not("id", "in", notInList(inactiveIds));
   const { count, error } = await query;
   if (error) throw error;
   return count ?? 0;

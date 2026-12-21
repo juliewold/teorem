@@ -43,7 +43,8 @@ registerHooks({
   },
 });
 
-const { inactiveTdt4120Filter } = await import('../src/data/flashcards/tdt4120StudyPlan.ts');
+const { inactiveTdt4120CardIds } = await import('../src/data/flashcards/tdt4120StudyPlan.ts');
+const { notInList } = await import('../src/services/subjects/subjectConfig.ts');
 const { getSubjectContentCounts } = await import('../src/services/subjects/subjectContentCountService.ts');
 
 test('counts the five subject tables with head-only queries filtered by subject', async () => {
@@ -55,7 +56,7 @@ test('counts the five subject tables with head-only queries filtered by subject'
   for (const call of calls) {
     assert.deepEqual(call.options, { count: 'exact', head: true });
     assert.deepEqual(call.filters, call.table === 'flashcards'
-      ? [['subject_id', 'tdt4120'], ['id', 'in', inactiveTdt4120Filter]]
+      ? [['subject_id', 'tdt4120'], ['id', 'in', notInList(inactiveTdt4120CardIds)]]
       : [['subject_id', 'tdt4120']]);
   }
 });

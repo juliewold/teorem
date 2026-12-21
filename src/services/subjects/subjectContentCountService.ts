@@ -1,4 +1,4 @@
-import { subjectConfig } from "./subjectConfig";
+import { loadInactiveFlashcardIds, notInList } from "./subjectConfig";
 import { supabase } from "../../lib/supabase";
 
 export type SubjectContentCounts = {
@@ -17,8 +17,8 @@ async function countBySubject(table: CountedTable, subjectId: string) {
     .from(table)
     .select("*", { count: "exact", head: true })
     .eq("subject_id", subjectId);
-  const inactiveFilter = subjectConfig(subjectId).inactiveFlashcardFilter;
-  if (table === "flashcards" && inactiveFilter) query.not("id", "in", inactiveFilter);
+  const inactiveIds = await loadInactiveFlashcardIds(subjectId);
+  if (table === "flashcards" && inactiveIds) query.not("id", "in", notInList(inactiveIds));
   const { count, error } = await query;
 
   if (error) {
