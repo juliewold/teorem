@@ -526,3 +526,51 @@ rettighetstabell. Publiseringsstatus skal ikke brukes som betalingsvilkår.
 
 Endre denne tabellen når en av beslutningene endres.
 
+
+## Innholdstabeller og eksamens-RPC-er
+
+Migrasjonen `20261231_study_content_read_access.sql` bruker samme publiseringsmodell som Storage på
+lesing av innholdstabeller. Før migrasjonen kunne alle innloggede brukere lese notater, eksamener,
+flashcards, PDF-rader, videoer, bøker og studieplaner for alle fag, også upubliserte.
+
+| Tabell | Krav for elev |
+| --- | --- |
+| `notes`, `note_folders`, `upcoming_exams`, `concept_suggestions` (via `notes`) | Faget publisert |
+| `exams`, `exam_task_notes` (via `exams`) | Faget publisert og funksjonen `exams` publisert |
+| `exam_sets` (eksamensbanken) | Faget publisert og funksjonen `exam_bank` publisert |
+| `pdfs` | Faget publisert og funksjonen `pdfs` publisert |
+| `flashcards` | Faget publisert og funksjonen `flashcards` publisert |
+| `videos` | Faget publisert og funksjonen `videos` publisert |
+| `books`, `book_chapters`, `book_chapter_tasks`, `study_topics`, `study_topic_items`, `study_topic_resources` | Faget publisert og funksjonen `study` publisert |
+
+Eksamens-RPC-ene `start_exam_attempt`, `get_exam_attempt`, `list_exam_attempts`, `save_exam_answer` og
+`set_exam_self_assessment` krever at funksjonen for eksamensreferansen er publisert. Referansen `bank:…`
+gir funksjonen `exam_bank`, og `db:…` gir `exams`. `submit_exam_attempt` er ikke begrenset, slik at en elev
+alltid kan avslutte et forsøk som allerede er startet. Administrator leser alt.
+
+Tilsvarende regel gjelder for Storage, som er beskrevet over. Begge bruker `study_access.can_read_subject` og
+`study_access.can_read_feature`. Helperne er `SECURITY DEFINER`, har tomt `search_path` og er ikke tilgjengelige for `anon`.
+
+Konsekvens i produksjon, målt med skrivebeskyttet spørring 2026-12-21 (før utrulling):
+elever mister bare rader under fag som ikke er publisert (`it1901`, `tdt4180`, `tdt4109`). Ingen rader under
+publiserte fag mister tilgang. Eksamensbanken for `tdt4120` er synlig for elever fordi funksjonen `exam_bank` er
+publisert for faget.
+
+Test: `tests/security/content_read_access.py` oppretter syntetiske brukere og fag, sjekker elev, administrator og
+anonym mot tabellene, og sjekker eksamens-RPC-ene. Den kjøres bare mot en isolert lokal stack, med
+`SECURITY_TEST_DB_URL` satt til den lokale databasen. Rollback gir 18 feil i testen, og migrasjonen gir 102 av 102 grønne.
+Rollback: `database/rollbacks/20261231_study_content_read_access_rollback.sql`.
+Når migrasjonen er rullet ut i produksjon, legges den til i `MIGRATIONS` i `tests/security/setup_local.sh`, og
+`EXPECTED_FP` oppdateres til den nye produksjonsfingeravtrykket. Før det vil en full oppsettkjøring feile på fingeravtrykket.
+
+### Åpne punkter
+
+- **Eksamensbanken er ikke begrenset av RPC-ene.** `get_exam_bank_solution` og `check_exam_bank_answer` har bare
+  sjekk på innlogging og låst status. Kortene i `exam_bank_keys` og `exam_bank_solutions` har ingen fagkolonne, og bare
+  20 av 387 kort ligger i `exam_bank_set_cards`. Et fag kan derfor ikke knyttes til kortene uten en egen
+  kortnøkkel-til-fag-tabell. Så lenge bare `tdt4120` er publisert, er ingen fasit tilgjengelig for upubliserte fag i dag.
+- **Statisk innhold i frontend-bundelen er offentlig etter design.** `public/tdt4160/` og bildene i `dist/tdt4160/` er
+  statiske filer uten innlogging. Alternativene i de statiske kortfilene under `src/data/tdt4120-forelesninger/eksamen` har bare tekst, ikke
+riktig/galt-merking. Riktige svar kommer først fra `check_exam_bank_answer` etter at eleven har svart.
+- **Katalogtabeller er åpne etter design.** `topics`, `subtopics`, `concepts` og `concept_subtopics` brukes på tvers av fag
+  og er ikke knyttet til publisering.
