@@ -11,7 +11,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 PSQL="${PSQL:-/opt/homebrew/bin/psql}"
 URL="${SECURITY_TEST_DB_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}"
-EXPECTED_FP="147|dcffb21bd8e5cf5d6677dc6700d9110c"
+# Production fingerprint read read-only on 2026-12-21 (after 20261228). Before that: 147|dcffb21bd8e5cf5d6677dc6700d9110c.
+EXPECTED_FP="153|aa4bb69f468315fae60a7eea713f2fa4"
 STOP_BEFORE="${1:-}"
 # `db reset` acts on the project named by SUPABASE_PROJECT_ID, or on the default project.
 # Refuse to run unless that is set to an isolated test project, so the default stack is never reset.
@@ -22,6 +23,13 @@ MIGRATIONS=(
   20261012_complete_subject_structure 20261020_concept_review_actions
   20261110_note_subfolders 20261117_exam_task_notes 20261217_revoke_anon_function_execute
   20261217_drop_legacy_storage_policies 20261217_revoke_table_grants 20261217_revoke_anon_personal_reads
+  20261217_guard_identity_linking 20261217_note_subtopics_drop_public_policies
+  20261218_account_deletion_guard_snapshot 20261219_revoke_anon_account_functions
+  20261220_course_content_publisher 20261221_restrict_course_content_writes
+  20261222_restrict_topic_introduction_writes 20261223_topic_introduction_publisher
+  20261224_exam_attempts 20261225_exam_bank_answer_protection 20261226_exam_bank_notes_after_answer
+  20261227_exam_attempt_account_deletion 20261228_exam_attempt_validation
+  20261229_study_object_read_access 20261230_revoke_exam_guard_trigger_execute
 )
 if [ -n "$STOP_BEFORE" ]; then
   printf '%s\n' "${MIGRATIONS[@]}" | grep -qx "$STOP_BEFORE" || { echo "unknown migration: $STOP_BEFORE"; exit 1; }

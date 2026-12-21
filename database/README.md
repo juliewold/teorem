@@ -494,8 +494,10 @@ Regelen for en fil:
 | Forelesningsnotat (`pdfs.file_path`) | `pdfs.subject_id` | Faget publisert og funksjonen `pdfs` publisert |
 | Eksamensfil, løsning og iPad-løsning (`exams.*_file_path`) | `exams.subject_id` | Faget publisert og funksjonen `exams` publisert |
 | Flashcard-bilde (`flashcards.question_image_path`, `answer_image_path`) | `flashcards.subject_id` | Faget publisert og funksjonen `flashcards` publisert |
-| Bilde i notat (referert i `notes.content`) | `notes.subject_id` | Faget publisert (notatbilder følger faget, fordi notattekst vises på flere sider) |
+| Bilde i notat (referert i `notes.content` eller `notes.content_json`) | `notes.subject_id` | Faget publisert (notatbilder følger faget, fordi notattekst vises på flere sider) |
 | Fil uten referanse | ingen | Bare administrator |
+
+Bilder som ingen rad refererer til (for eksempel slettede notater) kan bare leses av administrator. Preflight-skriptet viser disse som «orphan».
 
 Administrator kan lese alle filer, også for upubliserte fag. Anonyme innlogginger får ingen filtilgang.
 Funksjonene ligger i skjemaet `study_access`, som ikke er eksponert i Data API.
