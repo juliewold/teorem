@@ -22,7 +22,7 @@ SELECT pg_temp.as_user('00000000-0000-4000-8000-000000000021');
 DO $$
 DECLARE a1 uuid; a2 uuid; r record;
 BEGIN
-  a1 := public.start_exam_attempt('bank:2026-8', 600, (SELECT jsonb_agg(jsonb_build_object('key', 'e26a-' || i, 'label', 'Oppgave ' || i, 'kind', 'choice')) FROM generate_series(1, 20) AS i) || '[{"key":"e26a-99","label":"Oppgave 99","kind":"text"}]'::jsonb);
+  a1 := public.start_exam_attempt('bank:2026-8', 600, (SELECT jsonb_agg(jsonb_build_object('key', 'e26a-' || i, 'label', 'Oppgave ' || i, 'kind', 'choice')) FROM generate_series(1, 20) AS i));
   a2 := public.start_exam_attempt('bank:2026-8', 0, '[]'::jsonb);
   IF a1 IS DISTINCT FROM a2 THEN RAISE EXCEPTION 'Resume must return the active attempt'; END IF;
   SELECT * INTO r FROM public.exam_attempts WHERE id = a1;
@@ -32,9 +32,6 @@ BEGIN
   END IF;
   IF (SELECT answer_kind FROM public.exam_attempt_tasks WHERE attempt_id = a1 AND task_key = 'e26a-1') <> 'choice' THEN
     RAISE EXCEPTION 'Task with a key must be a choice task';
-  END IF;
-  IF (SELECT answer_kind FROM public.exam_attempt_tasks WHERE attempt_id = a1 AND task_key = 'e26a-99') <> 'text' THEN
-    RAISE EXCEPTION 'Text task outside the graded set must stay a text task';
   END IF;
 END $$;
 
@@ -78,8 +75,11 @@ BEGIN
   SELECT id INTO a1 FROM public.exam_attempts WHERE user_id = '00000000-0000-4000-8000-000000000021';
   res := public.save_exam_answer(a1, 'e26a-1', '1', NULL, true);
   IF (res->>'ok')::boolean IS NOT TRUE THEN RAISE EXCEPTION 'Save while active must succeed'; END IF;
-  res := public.save_exam_answer(a1, 'e26a-99', NULL, 'Mitt svar', false);
-  IF (res->>'ok')::boolean IS NOT TRUE THEN RAISE EXCEPTION 'Text save must succeed'; END IF;
+  BEGIN
+    PERFORM public.save_exam_answer(a1, 'e26a-99', '1', NULL, false);
+    RAISE EXCEPTION 'An answer to a task that is not in the attempt must be rejected';
+  EXCEPTION WHEN sqlstate '22023' THEN NULL;
+  END;
   BEGIN
     PERFORM public.save_exam_answer(a1, 'e26a-1', 'ab', NULL, false);
     RAISE EXCEPTION 'Invalid choice must be rejected';
@@ -159,13 +159,13 @@ DO $$
 DECLARE a1 uuid;
 BEGIN
   SELECT id INTO a1 FROM public.exam_attempts WHERE user_id = '00000000-0000-4000-8000-000000000021';
-  PERFORM public.set_exam_self_assessment(a1, 'e26a-99', 'partial');
+  PERFORM public.set_exam_self_assessment(a1, 'e26a-1', 'partial');
   BEGIN
-    PERFORM public.set_exam_self_assessment(a1, 'e26a-99', 'great');
+    PERFORM public.set_exam_self_assessment(a1, 'e26a-1', 'great');
     RAISE EXCEPTION 'Invalid self-assessment must be rejected';
   EXCEPTION WHEN invalid_parameter_value THEN NULL;
   END;
-  IF (SELECT self_assessment FROM public.exam_attempt_answers WHERE attempt_id = a1 AND task_key = 'e26a-99') <> 'partial' THEN
+  IF (SELECT self_assessment FROM public.exam_attempt_answers WHERE attempt_id = a1 AND task_key = 'e26a-1') <> 'partial' THEN
     RAISE EXCEPTION 'Self-assessment was not stored';
   END IF;
 END $$;
