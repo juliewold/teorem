@@ -504,7 +504,15 @@ Funksjonene ligger i skjemaet `study_access`, som ikke er eksponert i Data API.
 Ved betaling skal tilgangen utvides i `study_access.can_read_study_object` med en egen
 rettighetstabell. Publiseringsstatus skal ikke brukes som betalingsvilkår.
 
-### Før produksjonskjøring
+### Produksjonskjøring (utført 2026-12-21)
+
+Migrasjonene `20261229` og `20261230` er utrullet til produksjon 2026-12-21. Etter utrulling finnes
+`study_files_read_published`, og `study_files_registered_read` er borte. Preflight gir samme tall som før
+utrulling: 428 notatbilder og 162 PDF-er er lesbare for elever. 2 PDF-er under upubliserte fag er ikke lesbare for elever.
+De 174 urefererte notatbildene beholdes, og de er bare lesbare for administrator. Ingenting er slettet.
+
+Steg for en eventuell ny kjøring:
+
 
 1. Kjør `tests/security/study-object-access-preflight.sql` i SQL-editoren som `postgres`. Skriptet
    endrer ingenting og viser hvilke filer elever mister tilgang til, og om noen fag mangler
@@ -526,3 +534,87 @@ rettighetstabell. Publiseringsstatus skal ikke brukes som betalingsvilkår.
 
 Endre denne tabellen når en av beslutningene endres.
 
+
+## Innholdstabeller og eksamens-RPC-er
+
+Migrasjonen `20261231_study_content_read_access.sql` bruker samme publiseringsmodell som Storage på
+lesing av innholdstabeller. Før migrasjonen kunne alle innloggede brukere lese notater, eksamener,
+flashcards, PDF-rader, videoer, bøker og studieplaner for alle fag, også upubliserte.
+
+| Tabell | Krav for elev |
+| --- | --- |
+| `notes`, `note_folders`, `upcoming_exams`, `concept_suggestions` (via `notes`) | Faget publisert |
+| `exams`, `exam_task_notes` (via `exams`) | Faget publisert og funksjonen `exams` publisert |
+| `exam_sets` (eksamensbanken) | Faget publisert og funksjonen `exam_bank` publisert |
+| `pdfs` | Faget publisert og funksjonen `pdfs` publisert |
+| `flashcards` | Faget publisert og funksjonen `flashcards` publisert |
+| `videos` | Faget publisert og funksjonen `videos` publisert |
+| `books`, `book_chapters`, `book_chapter_tasks`, `study_topics`, `study_topic_items`, `study_topic_resources` | Faget publisert og funksjonen `study` publisert |
+
+Eksamens-RPC-ene `start_exam_attempt`, `get_exam_attempt`, `list_exam_attempts`, `save_exam_answer` og
+`set_exam_self_assessment` krever at funksjonen for eksamensreferansen er publisert. Referansen `bank:…`
+gir funksjonen `exam_bank`, og `db:…` gir `exams`. `submit_exam_attempt` er ikke begrenset, slik at en elev
+alltid kan avslutte et forsøk som allerede er startet. Den setter bare status og `is_correct` på elevens egne
+svar, og returnerer ingen fasit. Administrator leser alt.
+
+Helperne ligger i `study_access`, som ikke er eksponert i Data API, og har ingen EXECUTE for `anon`.
+Storage, tabeller og RPC-er bruker samme helpere: `study_access.can_read_subject`, `can_read_feature`,
+`can_read_exam_ref`, `can_read_exam_attempt` og `can_read_bank_card`.
+
+### Eksamensbanken: fag per kort
+
+Hvert kort i eksamensbanken har en rad i `public.exam_bank_card_subjects`, som gir kortets fag.
+Kilden er `getExamCards()` i `src/data/tdt4120-forelesninger/registry.ts`: de 387 kortene i registeret er
+de samme som i `exam_bank_keys`. Radene legges ikke inn etter regel som «alle bankkort er TDT4120», men
+kort for kort.
+
+- `check_exam_bank_answer` og `get_exam_bank_solution` krever at funksjonen `exam_bank` er publisert for
+  kortets fag. Fasit og løsning returneres ikke ellers.
+- Et kort uten rad kan bare administrator se. Det er bevisst: et nytt kort skal ikke være åpent før fag er satt.
+- Nye kort: legg dem til i registeret, kjør `node scripts/exam-bank/registry-card-ids.mjs --sql` og legg
+  radene inn i en ny migrasjon. Migrasjonen `20261231` stopper hvis et kort i `exam_bank_keys` mangler fag,
+  eller hvis et settkort hører til et annet fag enn settet.
+
+### Utrulling og verifisering (2026-12-21)
+
+- Utrullet til produksjon: `20261229` og `20261230` fra PR #297, deretter `20261231`.
+- Etter `20261231`: 387 rader i `exam_bank_card_subjects`, RLS på, ingen rettigheter for `anon` eller
+  `authenticated`. Helperne er ikke eksekverbare for `anon`. Kall-gatene er bekreftet i funksjonsdefinisjonene.
+- Politikk-fingeravtrykket er `153|4e2dfa72ed4086b3763a12ee942c2566`, det samme som lokal baseline.
+- Eksamensforsøk: 0 rader i `exam_attempts`, så ingen forsøk ble berørt. Progresjon er uendret
+  (360 rader i `progress`, 380 i `flashcard_progress`). Ingen av migrasjonene endrer disse tabellene.
+- Konsekvens for elever, målt skrivebeskyttet før utrulling: bare rader under upubliserte fag mister tilgang.
+  Notater: 5 (`it1901`). Notatmapper: 2 (`it1901`). PDF-er: 2 (`it1901`, `tdt4180`). Kommende eksamener: 2
+  (`it1901`, `tdt4109`). Ingen rader under publiserte fag mister tilgang. Alle 387 bankkort tilhører `tdt4120`,
+  der `exam_bank` er publisert.
+
+### Tester
+
+- `tests/security/content_read_access.py`: 116 av 116 på den isolerte stacken. Dekker tabeller for elev,
+  administrator og anonym, eksamensforsøk og bankkort. Rollback gir feil i testen.
+- `tests/security/access_matrix.py`: 150 av 150.
+- `tests/security/study_storage_access.py`: 63 av 63.
+- Testene kjøres bare mot en isolert lokal stack, med `SECURITY_TEST_DB_URL` satt til den lokale databasen.
+- Lokal baseline: `tests/security/setup_local.sh` har `20261231` i migrasjonslisten og
+  `EXPECTED_FP` lik produksjonsverdien.
+
+### Åpne punkter
+
+- **Grants er ikke identiske med produksjon.** `tests/security/state-fingerprint.sql` viser forskjeller i
+  tabell- og funksjonsrettigheter. Den lokale Supabase-oppsettet gir `service_role` eksplisitte rettigheter, og
+  lokalt finnes noen tabellrettigheter som produksjon ikke har (blant annet `account_deletion_log`,
+  `subject_publications` og `subject_feature_publications` for `authenticated`). Politikkene, som bestemmer
+  tilgang, er identiske. Rettighetene skal ryddes i egen sak.
+- **Legacy-politikk i Storage.** Produksjon har `Admins can delete pdf files` (bare administrator, `pdfs`).
+  Den ble beholdt av `20261217` og finnes ikke i repositoriets migrasjoner. Den er overflødig med
+  `study_files_admin_delete`, og den er ikke i den lokale baselinen.
+- **Publiseringsrolle.** `content_publisher_read` på `notes` og `note_folders` gjelder rollen `content_publisher`
+  for publisering, ikke elever. Den er bevisst.
+- **Statisk innhold er offentlig gjennom frontend-bundelen.** Dette gjelder hele `dist/`-bundelen, som inneholder
+  innholdet i `src/data` for TDT4120 og TDT4160: forelesninger, notater, simuleringer, øvingsoppgaver og teksten i
+  eksamensbankkortene. Alternativene i kortene er bare tekst, uten riktig/galt-merking. Riktige svar og løsninger
+  hentes bare via RPC. Bilder i `public/tdt4160/` (eksamensfigurer, 26 filer) og `public/` ligger som statiske filer
+  uten innlogging. Arkitekturendringen for dette tas i neste fase.
+- **Katalogtabeller er åpne etter design.** `topics`, `subtopics`, `concepts` og `concept_subtopics` brukes på tvers
+  av fag og er ikke knyttet til publisering.
+- **Submit og finish er ikke gatet.** Det er bevisst; se over.
