@@ -2,7 +2,7 @@ import { type ReactNode } from "react";
 import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
 import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
 import { FL_BASE } from "../routes";
-import { KunnskapsTag, Svar } from "../shared/innhold";
+import { Kort, KunnskapsTag, Svar, Utvid } from "../shared/innhold";
 import { ReferansekortKnapp } from "../shared/referansekort";
 import { BitRad, KodeLinje, Legende, OppstartFigur } from "./lec3-figurer";
 import { KodingLab } from "./lec3-format";
@@ -18,33 +18,12 @@ import { FigurBeqHopp, FigurFormater, FigurKallSekvens, FigurRegisterRoller } fr
 // og regneeksempler med mellomsteg. Eksamenskortene er uendret. De gjennomgås samlet senere.
 // Fargeregelen i alle figurer: samme rolle, samme farge (se docs/tdt4160-pedagogisk-standard.md).
 
-function Utvid({ tittel, children }: { tittel: string; children: ReactNode }) {
-  return (
-    <details className="t4160-utvid lec-fold">
-      <summary>{tittel}</summary>
-      <div className="t4160-utvid-innhold">{children}</div>
-    </details>
-  );
-}
-
 // Til hvert tema: hvilke kunnskapstyper som gjelder, slik at du ser hva du må huske selv.
 function Mal({ children }: { children: ReactNode }) {
   return <div className="t4160-mal-rad">{children}</div>;
 }
 
 // Ett kort per begrep, med nummer og tittel. Samme oppsett som i forelesning 2.
-function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
-  return (
-    <div className="t4160-m10-kort">
-      <div className="t4160-m10-kort-hode">
-        <span className="t4160-m10-nr">{nr}</span>
-        <span className="t4160-m10-tittel">{tittel}</span>
-      </div>
-      {children}
-    </div>
-  );
-}
-
 // Figur og forklaring side om side der skjermen er bred nok. På smal skjerm legges forklaringen under figuren.
 function Rad({ figur, tekst, children }: { figur: ReactNode; tekst?: string; children: ReactNode }) {
   return (

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Boks, KunnskapsTag, Svar } from "../shared/innhold";
+import { Boks, Kort, KunnskapsTag, Svar } from "../shared/innhold";
 import { EksamenSteg } from "../shared/eksamen";
 import { Oppgavekort } from "../shared/oppgavekort";
 import { ReferansekortKnapp } from "../shared/referansekort";
@@ -263,18 +263,6 @@ function TwosTrinn() {
 // ---------- Hjelpere for temaene ----------
 
 // Ett kort per begrep eller formel: nummer, tittel, og innhold under.
-function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
-  return (
-    <div className="t4160-m10-kort">
-      <div className="t4160-m10-kort-hode">
-        <span className="t4160-m10-nr">{nr}</span>
-        <span className="t4160-m10-tittel">{tittel}</span>
-      </div>
-      {children}
-    </div>
-  );
-}
-
 // Figur og forklaring side om side der skjermen er bred nok. På smal skjerm legges forklaringen under figuren.
 function Rad({ figur, tekst, children }: { figur: ReactNode; tekst?: string; children: ReactNode }) {
   return (

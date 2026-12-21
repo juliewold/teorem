@@ -1,4 +1,4 @@
-import { KunnskapsTag } from "../shared/innhold";
+import { Kort, KunnskapsTag } from "../shared/innhold";
 import { type ReactNode } from "react";
 import { ForelesningOversikt, OvDuo, OvKjede } from "../shared/oversikt";
 import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
@@ -32,18 +32,6 @@ function Mal({ children }: { children: ReactNode }) {
 }
 
 // Et kort med nummer og tittel, samme oppsett som i F7 og F8.
-function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
-  return (
-    <div className="t4160-m10-kort">
-      <div className="t4160-m10-kort-hode">
-        <span className="t4160-m10-nr">{nr}</span>
-        <span className="t4160-m10-tittel">{tittel}</span>
-      </div>
-      {children}
-    </div>
-  );
-}
-
 // ---- Tema 9.1: Parallellitet i tid og i rom ----
 
 export function Tema91() {

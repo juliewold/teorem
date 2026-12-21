@@ -1,4 +1,4 @@
-import { KunnskapsTag } from "../shared/innhold";
+import { Kort, KunnskapsTag } from "../shared/innhold";
 import { ForelesningOversikt, OvDuo } from "../shared/oversikt";
 import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
 import { FL_BASE } from "../routes";
@@ -22,18 +22,6 @@ function Mal({ children }: { children: ReactNode }) {
 // Nummererte steg. Hvert steg er én handling, og svaret står i steget.
 function Steg({ children }: { children: ReactNode }) {
   return <ol className="t4160-m10-steg">{children}</ol>;
-}
-
-function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
-  return (
-    <div className="t4160-m10-kort">
-      <div className="t4160-m10-kort-hode">
-        <span className="t4160-m10-nr">{nr}</span>
-        <span className="t4160-m10-tittel">{tittel}</span>
-      </div>
-      {children}
-    </div>
-  );
 }
 
 // Figur og forklaring side om side der skjermen er bred nok. På smal skjerm legges forklaringen under figuren.

@@ -24,6 +24,29 @@ export function Svar({ sporsmal, children }: { sporsmal: string; children: React
   );
 }
 
+// Utvidet stoff som ikke trengs for å løse oppgavene, men som gir dypere forståelse.
+export function Utvid({ tittel, children }: { tittel: string; children: ReactNode }) {
+  return (
+    <details className="t4160-utvid lec-fold">
+      <summary>{tittel}</summary>
+      <div className="t4160-utvid-innhold">{children}</div>
+    </details>
+  );
+}
+
+// Kortet med nummer og tittel som samler et tema i forelesningen.
+export function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
+  return (
+    <div className="t4160-m10-kort">
+      <div className="t4160-m10-kort-hode">
+        <span className="t4160-m10-nr">{nr}</span>
+        <span className="t4160-m10-tittel">{tittel}</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 export function Figur({ children, tekst }: { children: ReactNode; tekst: string }) {
   return (
     <figure className="t4160-figur-wrap">

@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { ForelesningOversikt, OvDuo, OvKjede } from "../shared/oversikt";
-import { KunnskapsTag } from "../shared/innhold";
+import { Kort, KunnskapsTag } from "../shared/innhold";
 import { LAERINGSMAL_FOR_FORELESNING } from "../laeringsmal";
 import { FL_BASE } from "../routes";
 import { FigurArbeidsfordeling, FigurBrikke, FigurCpuGpu, FigurFlerkjerne, FigurHeterogen, FigurLatens, FigurMsi, FigurParallellitetTyper, FigurSynk, FigurGpuMikro } from "./lec12-visuelt";
@@ -25,18 +25,6 @@ function Pruv({ children }: { children: ReactNode }) {
 }
 
 // Et kort med nummer og tittel, samme oppsett som i F7 til F11.
-function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
-  return (
-    <div className="t4160-m10-kort">
-      <div className="t4160-m10-kort-hode">
-        <span className="t4160-m10-nr">{nr}</span>
-        <span className="t4160-m10-tittel">{tittel}</span>
-      </div>
-      {children}
-    </div>
-  );
-}
-
 // ---- MSI steg for steg ----
 
 // En celle viser tilstanden og verdien, for eksempel S (1). Ugyldige kopier har ingen verdi.

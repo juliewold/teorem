@@ -4,21 +4,10 @@ import { FigurAdresse, FigurAmatBidrag, FigurAssosiativ, FigurBegreper, FigurInt
 import { SimAdresse, SimAssosiativ, SimDirekte, SimLokalitet, SimLRU, SimMisses, SimSkriving, SimYtelse } from "./lec10-sim";
 import { EksamenD24, EksamenD24Speedup, EksamenD25, EksamenK21D, EksamenK22D, EksamenK22K, EksamenK23D, EksamenK24, EksamenK24Hierarki, EksamenK24Replacement, EksamenK25, EksamenK25Lokalitet, EksamenK26, EksamenK26Storrelse, ProvAksesstid } from "./lec10-eksamen";
 import { EKS_D25, amat } from "./lec10-logikk";
+import { Kort, Utvid } from "../shared/innhold";
 
 // Temaene 10.2–10.7 (T6.1), bygget på samme måte som 10.1: korte kort, figur først, og ett begrep om gangen.
 // Hvert tema har sin egen rekkefølge. Eksamen er først, og resten ligger i utvidelse.
-
-function Kort({ nr, tittel, children }: { nr: number; tittel: string; children: ReactNode }) {
-  return (
-    <div className="t4160-m10-kort">
-      <div className="t4160-m10-kort-hode">
-        <span className="t4160-m10-nr">{nr}</span>
-        <span className="t4160-m10-tittel">{tittel}</span>
-      </div>
-      {children}
-    </div>
-  );
-}
 
 function Husk({ children }: { children: ReactNode }) {
   return (
@@ -34,15 +23,6 @@ function Pruv({ children }: { children: ReactNode }) {
 }
 
 // Eksamen i to deler: de viktigste åpne, og resten i utvidelse.
-function Mer({ tittel, children }: { tittel: string; children: ReactNode }) {
-  return (
-    <details className="t4160-utvid lec-fold">
-      <summary>{tittel}</summary>
-      <div className="t4160-utvid-innhold">{children}</div>
-    </details>
-  );
-}
-
 // ---- Tema 10.2: Adresser og linjer ----
 
 export function Tema102() {
@@ -126,9 +106,9 @@ export function Tema103() {
 
       <h3>Eksamen</h3>
       <EksamenK22D />
-      <Mer tittel="Flere eksamensoppgaver">
+      <Utvid tittel="Flere eksamensoppgaver">
         <EksamenK25 />
-      </Mer>
+      </Utvid>
 
       <Husk>
         <li>Direktetilordnet: indeks = adresse mod antall sett.</li>
@@ -286,7 +266,7 @@ export function Tema106() {
       <h3>Eksamen</h3>
       <EksamenK26 />
       <EksamenK26Storrelse />
-      <Mer tittel="Flere eksamensoppgaver">
+      <Utvid tittel="Flere eksamensoppgaver">
         <EksamenD25 />
         <p className="t4160-merk">D25 oppgave 7.5 handler om TLB og virtuelt minne. Det er T6.3, og det hører til forelesning 11.</p>
         <EksamenD24 />
@@ -295,7 +275,7 @@ export function Tema106() {
         <EksamenK24 />
         <EksamenK24Replacement />
         <EksamenK21D />
-      </Mer>
+      </Utvid>
 
       <Pruv>
         <ProvAksesstid />
