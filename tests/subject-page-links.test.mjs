@@ -35,7 +35,7 @@ test("lecture pages and pages in the lecture module go back to the subject page"
     read("services/subjects/subjectParent.ts"),
   ]);
   for (const source of [tdt4120, tdt4160]) {
-    assert.match(source, /backHref=\{SUBJECT_HREF\} backLabel="Fagsiden"/);
+    assert.match(source, /subjectHref=\{SUBJECT_HREF\}/);
     assert.doesNotMatch(source, /backLabel="Alle forelesninger"/);
   }
   assert.doesNotMatch(parent, /Forelesningsoversikt/);

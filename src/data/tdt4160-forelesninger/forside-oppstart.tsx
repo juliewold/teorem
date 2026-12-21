@@ -1,18 +1,12 @@
 // Forelesningsmodulen for TDT4160. Samme oppbygging som TDT4120: forside, forelesning med temaer, oversikt og lesestatus.
-// Generelle deler (temanavigasjon, læringsmålboks, progresjonsknapper og stiler) gjenbrukes fra TDT4120-modulen.
+// Sideoppsett, temanavigasjon og lesestatus kommer fra components/lecture/LectureTopicPage.
 import * as React from "react";
-import { AuthContext } from "../../context/AuthContext/AuthContext";
-import { LectureTopicProgress } from "../../components/progress/LectureTopicProgress/LectureTopicProgress";
-import { LectureSidebar } from "../../components/lecture/LectureSidebar/LectureSidebar";
-import { LectureLayout } from "../../components/lecture/LectureLayout/LectureLayout";
-import { useLectureSidebarOpen } from "../../components/lecture/LectureLayout/useLectureSidebarOpen";
-import { LectureTopicFooter } from "../../components/lecture/LectureTopicFooter/LectureTopicFooter";
-import { useLectureTopicProgress } from "../../components/progress/LectureTopicProgress/useLectureTopicProgress";
-import { progressKey, temaIndex } from "../../components/lecture/LectureTopicPage/temaNavigasjon";
+import { LectureTopicPage } from "../../components/lecture/LectureTopicPage/LectureTopicPage";
+import { LectureHomeHeader } from "../../components/lecture/LectureHomeHeader/LectureHomeHeader";
+import { LectureOverviewHeader } from "../../components/lecture/LectureOverview/LectureOverview";
 import { COURSE_LECTURES, VISIBLE_LECTURES, type LectureInfo } from "./lectureIndex";
 import { laeringsmalForTema } from "./laeringsmal";
-import { LectureOverviewHeader, LectureTopicGoals } from "../../components/lecture/LectureOverview/LectureOverview";
-import { FL_BASE, SUBJECT_HREF } from "./routes";
+import { FL_BASE, SUBJECT_HREF, SUBJECT_ID } from "./routes";
 import { FORSTA_FAGET_KEY, ForstaFagetSide } from "./forsta-faget/forsta-faget";
 import { OversiktF1 } from "./forelesning-01/lec1";
 import { TEMA_1, TEMA_2, TEMA_OPP_F1 } from "./forelesning-01/temaer";
@@ -48,9 +42,6 @@ import { PENSUM_KEY, PensumOppsummering } from "./pensum/pensumoppsummering";
 import { EKSAMENSBANK_KEY, EKSAMEN_SETT_LISTE, SETT_INFO, EksamenSettSide, EksamensBankRute } from "./eksamen/eksamen-sider";
 import { eksamenSettFraKey } from "./eksamen/felles/eksamenssett";
 import "./tdt4160.css";
-
-// Progresjon lagres under «tdt4160/<forelesning>/<tema-ID>». Tema-ID-en er adressen, slik som i TDT4120.
-const PROGRESS_SUBJECT = "tdt4160";
 
 type Tema = { id: number; label: string; title: string; C: () => React.JSX.Element };
 // Oversikten viser selv læringsmålene og pensum, i lukkede seksjoner (se shared/oversikt.tsx).
@@ -90,10 +81,7 @@ function lectureHref(key: string) {
 export function Home() {
   return (
     <div className="fl-home">
-      <header className="fl-home-head">
-        <div className="fl-home-eyebrow">TDT4160 · NTNU · høst 2026</div>
-        <h1>Datamaskiner</h1>
-      </header>
+      <LectureHomeHeader eyebrow="TDT4160 · NTNU · høst 2026" title="Datamaskiner" />
       <p className="t4160-ingress">Forelesningene følger semesterplanen. Hvert tema har en kort tekst, figurer og tabeller, og læringsmålene vises øverst.</p>
       <section className="fl-group">
         <h2>Innføring</h2>
@@ -192,76 +180,29 @@ function LectureCard({ lecture }: { lecture: LectureInfo }) {
 }
 
 export function LectureView({ lecKey, theme }: { lecKey: string; theme: number }) {
-  const { user } = React.useContext(AuthContext);
-  return <LectureWithProgress key={user?.id ?? "anonymous"} userId={user?.id} lecKey={lecKey} theme={theme} />;
-}
-
-function LectureWithProgress({ userId, lecKey, theme }: { userId?: string; lecKey: string; theme: number }) {
-  const topicProgress = useLectureTopicProgress(userId, lecKey, PROGRESS_SUBJECT);
   const lecture = COURSE_LECTURES.find(item => item.key === lecKey);
   const content = CONTENT[lecKey];
-  const base = lectureHref(lecKey);
-  const T = content?.themes ?? [];
-  // Adressen bruker tema-ID. Ukjent ID viser oversiktssiden.
-  const idx = temaIndex(T, theme);
-  const cur = idx >= 0 ? T[idx] : null;
-  const [sidebarOpen, toggleSidebar] = useLectureSidebarOpen();
-
-  React.useLayoutEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [idx, lecKey]);
-
-  const prevHref = idx > 0 ? `${base}/${T[idx - 1].id}` : idx === 0 ? base : null;
-  const nextHref = idx + 1 < T.length ? `${base}/${T[idx + 1].id}` : null;
-
   if (!lecture || !content) return <Home />;
-  const Comp = cur ? cur.C : null;
-  const Overview = content.Oversikt;
-
-  const lectures = READY_LECTURES.map(item => ({
-    key: item.key,
-    heading: item.heading,
-    title: item.title,
-    href: lectureHref(item.key),
-  }));
-  const themes = T.map(tema => ({
-    id: tema.id,
-    title: tema.title,
-    href: `${base}/${tema.id}`,
-    progress: topicProgress.get(progressKey(tema)),
-  }));
-
-  const sidebar = (
-    <LectureSidebar subjectCode="TDT4160" lectures={lectures} currentLectureKey={lecKey} overviewHref={base}
-      themes={themes} activeThemeId={cur ? cur.id : null} />
-  );
-
   return (
-    <LectureLayout backHref={SUBJECT_HREF} backLabel="Fagsiden" sidebar={sidebar}
-      sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
-      {cur && <LectureOverviewHeader title={cur.title}
-        kicker={cur.label ? `${lecture.heading} · Tema ${cur.label}` : lecture.heading} />}
-
-      {cur && Comp ? (
-        <div key={lecKey + "-" + idx} className="lec-body">
-          <LectureTopicGoals goals={laeringsmalForTema(lecKey, cur.id).map(mal => ({ code: mal.kode, text: mal.tekst, note: mal.delvis }))} />
-          <Comp />
-          <LectureTopicFooter
-            progress={<LectureTopicProgress progress={topicProgress.get(progressKey(cur))} ready={topicProgress.ready}
-              savingCompleted={topicProgress.isSaving(progressKey(cur), "completed")}
-              savingRating={topicProgress.isSaving(progressKey(cur), "rating")} error={topicProgress.error}
-              onChange={change => void topicProgress.change(progressKey(cur), change)} />}
-            previous={prevHref ? { href: prevHref, label: idx === 0 ? "Oversikten" : "Forrige tema" } : undefined}
-            next={nextHref ? { href: nextHref, label: "Neste tema" } : undefined} />
-        </div>
-      ) : (
-        <div key={lecKey + "-overview"} className="lec-body lec-ov">
+    <LectureTopicPage
+      subjectId={SUBJECT_ID}
+      subjectCode="TDT4160"
+      subjectHref={SUBJECT_HREF}
+      lecture={lecture}
+      base={lectureHref(lecKey)}
+      themes={content.themes}
+      lectures={READY_LECTURES.map(item => ({ key: item.key, heading: item.heading, title: item.title, href: lectureHref(item.key) }))}
+      theme={theme}
+      kicker={tema => (tema.label ? `${lecture.heading} · Tema ${tema.label}` : lecture.heading)}
+      goals={tema => laeringsmalForTema(lecKey, tema.id).map(mal => ({ code: mal.kode, text: mal.tekst, note: mal.delvis }))}
+      overviewClassName="lec-body lec-ov"
+      overview={() => (
+        <>
           <LectureOverviewHeader kicker={lecture.heading} title={lecture.title} />
-          <Overview />
-          <LectureTopicFooter next={nextHref ? { href: nextHref, label: "Start undervisningen" } : undefined} />
-        </div>
+          <content.Oversikt />
+        </>
       )}
-    </LectureLayout>
+    />
   );
 }
 

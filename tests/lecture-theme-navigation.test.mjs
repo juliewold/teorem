@@ -157,8 +157,9 @@ test("every lecture has unique theme ids, and unique progress keys", async () =>
 });
 
 test("the lecture page resolves theme links by id, not by position", async () => {
-  const source = await readSource("forside-oppstart.tsx");
-  assert.match(source, /temaIndex\(T, theme\)/);
+  // The shared lecture page owns the lookup for every subject.
+  const source = await readFile(new URL("../src/components/lecture/LectureTopicPage/LectureTopicPage.tsx", import.meta.url), "utf8");
+  assert.match(source, /temaIndex\(themes, theme\)/);
   assert.doesNotMatch(source, /Math\.min\(theme, T\.length\)/, "posisjonsoppslaget må ikke komme tilbake");
   assert.match(source, /progressKey\(cur\)/);
 });
