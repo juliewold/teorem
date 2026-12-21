@@ -277,7 +277,8 @@ export const ExamHubPage = ({ tab }: { tab: Tab }) => {
     <main className="page-container exam-hub">
       <SubjectPageHeader subjectId={subjectId} title="Eksamen" />
       <ExamBankProgressProvider>
-        <ExamHub tab={tab} />
+        {/* Nøkkelen gjør at et nytt fag får ny tilstand. Ellers kan rader og lenker fra forrige fag bli stående under innlasting. */}
+        <ExamHub key={subjectId} tab={tab} />
       </ExamBankProgressProvider>
     </main>
   );
