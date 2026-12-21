@@ -194,7 +194,7 @@ def seed(user_a, user_b, admin_id):
       INSERT INTO public.exam_task_notes (exam_id, task_label, note_id) VALUES ('00000000-0000-0000-0000-00000000a007','T1','00000000-0000-0000-0000-00000000a004');
       INSERT INTO public.calendar_events (id, title, start_at) VALUES ('00000000-0000-0000-0000-00000000a010','Synthetic calendar event', now());
       INSERT INTO public.subject_publications (subject_id, is_published) VALUES ('tdt4120', true);
-      INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('tdt4120','notes', true), ('tdt4120','pdfs', true);
+      INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('tdt4120','notes', false), ('tdt4120','pdfs', true), ('tdt4120','flashcards', true), ('tdt4120','exams', true), ('tdt4120','videos', true), ('tdt4120','study', true), ('tdt4120','exam_bank', true);  -- mirrors production: only notes is unpublished for tdt4120
       INSERT INTO public.topic_introductions (topic_id, introduction) VALUES ('00000000-0000-0000-0000-00000000a001','intro');
       INSERT INTO public.videos (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a012','tdt4120','video');
       INSERT INTO public.flashcard_progress (user_id, flashcard_id, level) VALUES ('{user_b}','00000000-0000-0000-0000-00000000a006','red');
