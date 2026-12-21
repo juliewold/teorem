@@ -104,7 +104,10 @@ export function ArrRow({ values, sortedTo = 0 }) {
 }
 
 export function KortVisning({ start, label, svar }) {
-  const steps = React.useMemo(() => kortSteg(start), [start.join(",")]);
+  const startKey = start.join(",");
+  // start er en innlinjert liste fra forelderen og får ny identitet ved hver render. Nøkkelen er innholdet, og det styrer når stegene beregnes.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const steps = React.useMemo(() => kortSteg(start), [startKey]);
   const [k, setK] = React.useState(0);
   const s = steps[k];
   return (

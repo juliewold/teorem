@@ -32,6 +32,8 @@ const PAD_R = 78;       // plass til summen per nivå til høyre
 // sizeTex og costTex sier hvordan størrelsen og kostnaden til et kall på nivå i ser ut. Standard er halvering (n/b^i).
 // Quicksort i verste tilfelle har størrelse n − i, og der må figuren si det.
 export function RekTreeFig({ n, split, f, aName, sizeTex = "n/b^i", costTex = "f(n/b^i)", width = 560 }) {
+  // split og f er rene funksjoner som gir samme resultat for samme n. Forelderen sender dem innlinjert, og ny identitet skal ikke gi ny beregning.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const levels = React.useMemo(() => buildLevels(n, split, f), [n]);
   const W = width;
   const innerW = W - PAD_L - PAD_R;
