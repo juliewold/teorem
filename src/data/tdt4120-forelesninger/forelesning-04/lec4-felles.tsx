@@ -11,6 +11,7 @@ import { MacKode } from "../forelesning-01/lec1-mac-kode";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 import { SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";
+import { mixWhite } from "../shared/felles-farger";
 
 // Fargene i siden (lys og mørk modus, via CSS-variablene i forelesninger.css).
 export const V4 = {
@@ -114,11 +115,6 @@ export const CHIP_C = {
   d: "#a04a07", L: "#0e7490", R: "#be123c", b: "#1c1917"
 };
 // Blanding mot hvitt, så bakgrunnen er ugjennomsiktig (en gjennomsiktig farge ville blitt mørk i mørk modus).
-function mixWhite(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  const ch = s => Math.round(((n >> s) & 255) * a + 255 * (1 - a));
-  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
-}
 // Stil for en brikke med rollen key. Nøytral (b) er hvit med grå kant.
 export function chip(key) {
   const c = CHIP_C[key] || CHIP_C.b;

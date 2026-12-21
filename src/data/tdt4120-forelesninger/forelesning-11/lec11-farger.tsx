@@ -10,6 +10,7 @@
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
+import { mixWhite } from "../shared/felles-farger";
 
 // Én kilde for rollefargene i forelesning 11. Alt leser herfra: figur, matrise, variabelpanel, pseudokode, brikker,
 // gul boks og KaTeX. light er for lys flate (gul boks, brikker, formler), og dark er for mørk flate (figur og matrise
@@ -143,15 +144,10 @@ export function BVar({ c, children }) {
 // Brikker (visuell standard, avsnitt 31). Samme utseende i variabelpanel, figur og gul boks, og i begge temaer:
 // ugjennomsiktig tint av rollefargen, med rollefargen som kant og tekst. Verdier er firkanter, indekser er piller.
 const NOYTRAL11 = { color: "#1c1917", border: "#78716c", background: "#ffffff" };
-function mixWhite11(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  const ch = (sh) => Math.round(((n >> sh) & 255) * a + 255 * (1 - a));
-  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
-}
 export function chip11(c) {
   const col = YBOX11[c];
   if (!col) return NOYTRAL11;
-  return { color: col, border: col, background: mixWhite11(col, 0.14) };
+  return { color: col, border: col, background: mixWhite(col, 0.14) };
 }
 export const INDEKS11 = { i: true, j: true, k: true };
 // Verdi-brikke (firkant). c er rollen: d, pi, t, neg, eller tom for nøytral.

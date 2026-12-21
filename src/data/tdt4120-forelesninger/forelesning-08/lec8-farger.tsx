@@ -8,6 +8,7 @@ import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { rt, mathSplit } from "../shared/felles-tekst";
 import * as React from "react";
 import "./lec8.css";
+import { mixWhite } from "../shared/felles-farger";
 
 // Rolle -> farge. Variabler, verdier, kanttyper og komponenter har hver sin farge.
 // ok er bekreftet sant eller ferdig resultat (grønn), bad er falsk eller tap (rød), dim er inaktiv, t er nøytral (node og tall uten variabel).
@@ -52,12 +53,6 @@ export const VCODE8 = {
 export const VCOL8 = CHIP8;
 
 // Blanding mot hvitt, så bakgrunnen er ugjennomsiktig og lik i begge moduser.
-export function mixWhite(hex, a) {
-  const n = parseInt(hex.slice(1), 16);
-  const ch = s => Math.round(((n >> s) & 255) * a + 255 * (1 - a));
-  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
-}
-
 // Nøytral brikke (rolle t): hvit med grå kant.
 const NOYTRAL = { color: "#1c1917", border: "#78716c", background: "#ffffff" };
 
