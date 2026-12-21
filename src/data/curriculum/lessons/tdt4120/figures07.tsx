@@ -1,6 +1,6 @@
 // Figures for lecture 7, drawn from the examples in the lecture slides, CLRS chapter 15 (and 25.2 for
 // Gale-Shapley) and exercise 7. Selections, Huffman trees and matchings are computed by the algorithms.
-import { Svg } from "../figureKit";
+import { Legend, Svg } from "../figureKit";
 import { huffmanFrequencies } from "../exampleGraphs";
 
 type Point = { x: number; y: number };
@@ -22,13 +22,6 @@ function Arrow({ from, to, r = 15, accent = false, dashed = false }: { from: Poi
 function Lines({ x, y, lines, step = 20 }: { x: number; y: number; lines: [string, boolean?][]; step?: number }) {
   return <g>{lines.map(([text, strong], index) =>
     <text key={index} x={x} y={y + index * step} className={`lf-text lf-small${strong ? " lf-strong" : ""}`}>{text}</text>)}</g>;
-}
-
-function Legend({ items, x, y, step = 20 }: { items: [string, string][]; x: number; y: number; step?: number }) {
-  return <g>{items.map(([tone, label], index) => <g key={label}>
-    <rect x={x} y={y + index * step} width="14" height="14" rx="3" className={tone} />
-    <text x={x + 21} y={y + 11 + index * step} className="lf-text lf-small">{label}</text>
-  </g>)}</g>;
 }
 
 export function GreedyVsDpFigure() {
