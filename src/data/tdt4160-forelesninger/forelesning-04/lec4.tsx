@@ -11,7 +11,7 @@ import { FigurAktiveDeler, FigurKontrollord, FigurMultipleksere, FigurUtvidelse 
 import { EksamenD24Kontroll, EksamenD24Pc, EksamenD24Roller, EksamenD24Utvid, EksamenD25Utvidelse, EksamenK25Kontroll, EksamenK25Lw, EksamenK26Identifiser, EksamenK26Sw, SubMerknad } from "./lec4-eksamen";
 
 // Forelesning 4: enkeltsykelprosessor. Eksamen styrer innholdet. Datastien er hovedpunktet, og den vises steg for steg.
-// Fargeregelen er den samme som i forelesning 3 (docs/tdt4160-pedagogisk-standard.md).
+// Fargeregelen er den samme som i forelesning 3 (docs/standarder/tdt4160-pedagogisk-standard.md).
 
 function Mal({ children }: { children: ReactNode }) {
   return <div className="t4160-mal-rad">{children}</div>;

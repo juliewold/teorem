@@ -45,7 +45,7 @@ jobs:
         env:
           SEO_FETCH_PUBLICATIONS: "true"
           VITE_ACCOUNT_DELETION_ENABLED: ${{ vars.VITE_ACCOUNT_DELETION_ENABLED || 'false' }}
-          # Hard-coded, not a variable: course content is read-only on teorem.no (see docs/content-publishing.md).
+          # Hard-coded, not a variable: course content is read-only on teorem.no (see docs/drift/content-publishing.md).
           VITE_COURSE_CONTENT_EDITABLE: "false"
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}

@@ -1,4 +1,4 @@
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 // Eksamenskort for forelesning 1. Oppgavetekst er hentet fra eksamensfilene på Google Disk.
 // ownOptions: true betyr at svaralternativene er utarbeidet av Teorem (ikke fra eksamen).

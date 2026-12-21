@@ -1,6 +1,6 @@
 # TDT4120: visuell dekning av pensumalgoritmene (2026-11-30)
 
-Oversikten gjelder alle 76 oppføringer i Algoritmebanken. Nivå og type følger pensumheftet 2026 (`pensumhefte.pdf`), slik som i `docs/tdt4120-algoritmebank-kontroll.md`. Kolonnen «Visuelt» sier hvordan undervisningen viser algoritmen.
+Oversikten gjelder alle 76 oppføringer i Algoritmebanken. Nivå og type følger pensumheftet 2026 (`pensumhefte.pdf`), slik som i `docs/kontroll/tdt4120/tdt4120-algoritmebank-kontroll.md`. Kolonnen «Visuelt» sier hvordan undervisningen viser algoritmen.
 
 ## Oppsummering
 

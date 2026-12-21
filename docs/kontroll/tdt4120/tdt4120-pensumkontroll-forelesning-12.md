@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 12 (Maksimal flyt)
 
-Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 19–23 gjelder denne forelesningen, særlig kantmarkering, pilhoder, kontrast, fargematching og CSS-variabler ved hot reload).
+Standarden står i `docs/standarder/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/standarder/visuell-standard-simulering.md` (avsnitt 19–23 gjelder denne forelesningen, særlig kantmarkering, pilhoder, kontrast, fargematching og CSS-variabler ved hot reload).
 
 ## Kilder
 
@@ -118,7 +118,7 @@ Kortfilene er `eksamen/lec12-kort.tsx` (nye og øving) og `eksamen/ekstra-eksame
 - `algoritmebank/algoritmebanken.tsx`: fem oppføringer peker til de nye simuleringene.
 - `forelesninger.css`: fargeklasser for forelesning 12 i fagtekst (`c-*12`), og KaTeX-regler (`.c12-math`).
 - `registry.ts`: registrerer de nye kortene.
-- `docs/visuell-standard-simulering.md` (avsnitt 19–23) og `docs/tdt4120-pedagogisk-standard.md`: erfaringer og status.
+- `docs/standarder/visuell-standard-simulering.md` (avsnitt 19–23) og `docs/standarder/tdt4120-pedagogisk-standard.md`: erfaringer og status.
 - **Kort 2026-11-30:** Kortet `e17a-10` er rettet til `e17a-9` og `oppg: 9`. Teksten er oppgave 9 i oppgavesettet 2017 aug. (flytspørsmålet). Oppgave 10 er «P ⊆ co-NP», som er `e17a-10` i forelesning 13. `lec12.tsx` peker nå på `e17a-9`. Ingen annen endring i forelesning 12.
 
 ## Visuell gjennomgang 2026-12-03 (sluttstatus)

@@ -1,6 +1,6 @@
 // Eksamenskort og løsningsforslag i temaene og i eksamensbanken.
 // Utskilt fra felles-komponenter.tsx, som ikke skal avhenge av eksamensbanken og innlogging.
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";

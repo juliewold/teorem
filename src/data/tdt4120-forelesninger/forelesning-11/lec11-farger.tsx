@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Forelesning 11: én fargestandard for variablene (docs/visuell-standard-simulering.md, avsnitt 17).
+// Forelesning 11: én fargestandard for variablene (docs/standarder/visuell-standard-simulering.md, avsnitt 17).
 // Samme variabel har samme farge i matrise, graf, pseudokode, variabelpanel og gul boks. Blå og turkis brukes ikke
 // samtidig. Rosa og violett er holdt fra hverandre, og brungull er holdt fra rød og grønn. Fargene er CSS-variabler (--c11-*), med lys og
 // mørk variant, og følger appens temaknapp. Kodevinduet er mørkt i begge moduser.

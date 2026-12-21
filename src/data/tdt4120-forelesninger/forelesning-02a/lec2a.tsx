@@ -1,4 +1,4 @@
-// Forelesning 2a: Datastrukturer (støttestoff). Følger docs/tdt4120-pedagogisk-standard.md.
+// Forelesning 2a: Datastrukturer (støttestoff). Følger docs/standarder/tdt4120-pedagogisk-standard.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { RuntimeDerivation, VB, Why, rt } from "../shared/felles-komponenter";

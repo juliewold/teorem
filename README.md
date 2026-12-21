@@ -21,13 +21,14 @@ progress into one workspace.
 | --- | --- | --- |
 | Web application | `src/` | React and TypeScript UI, Vite build, routes, and data access |
 | Learning material | `src/data/` | Course content and simulations |
+| Documentation | `docs/` | Standards, control reports, subject guide, and operations guides (see `docs/README.md`) |
 | Data and authentication | `database/`, `supabase/` | Supabase migrations, operational guides, and Edge Functions |
 | AI-assisted features | `backend/` | Django endpoints for supported note and concept workflows |
 | Verification | `tests/` | Node tests, browser fixtures, and isolated SQL and Supabase tests |
 
 The note editor uses Tiptap and KaTeX. Supabase provides authentication,
 PostgreSQL, and Storage. The web application is deployed to GitHub Pages by
-the workflow in `.github/workflows/deploy.yml`. See the [SEO and publishing guide](docs/seo.md)
+the workflow in `.github/workflows/deploy.yml`. See the [SEO and publishing guide](docs/drift/seo.md)
 for public course pages and sitemap updates.
 
 ## Local development
@@ -86,5 +87,5 @@ database tests. `npm run preview` serves the production build locally.
 ## Contributing
 
 Read [AGENTS.md](AGENTS.md) for repository conventions. For updates to
-course material, consult the [TDT4120 module overview](docs/tdt4120-forelesninger.md)
-and its [pedagogical standard](docs/tdt4120-pedagogisk-standard.md).
+course material, consult the [TDT4120 module overview](docs/fag/tdt4120-forelesninger.md)
+and its [pedagogical standard](docs/standarder/tdt4120-pedagogisk-standard.md).

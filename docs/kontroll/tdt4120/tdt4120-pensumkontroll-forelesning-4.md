@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 4 (Rangering i lineær tid)
 
-**Status: godkjent 2026-12-03 med dokumenterte avvik (nederst).** Kontrollen følger `docs/tdt4120-pensumkontroll-forelesning-1.md` og `docs/tdt4120-pensumkontroll-forelesning-3.md`.
+**Status: godkjent 2026-12-03 med dokumenterte avvik (nederst).** Kontrollen følger `docs/kontroll/tdt4120/tdt4120-pensumkontroll-forelesning-1.md` og `docs/kontroll/tdt4120/tdt4120-pensumkontroll-forelesning-3.md`.
 
 ## Kilder
 

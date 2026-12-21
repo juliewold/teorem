@@ -2,7 +2,7 @@
 
 Temaene følger foreleserens inndeling (1. Reduksjon, 2. Verifikasjon, 3. Kompletthet, 4. Nyansering, 5. Oppfyllbarhet).
 
-Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 24).
+Standarden står i `docs/standarder/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/standarder/visuell-standard-simulering.md` (avsnitt 24).
 
 ## Kilder
 
@@ -94,8 +94,8 @@ Temanavnene og rekkefølgen er foreleserens egen inndeling (PDF side 5). Pensumh
 
 Disse er gjort etter konkret tillatelse, og er dokumentert i pensumkontrollen for den forelesningen.
 
-- **Forelesning 6:** `e24a-9` er fjernet fra tema 6. Oppgaven hører til forelesning 13 og vises der (tema 1). Ingen annen endring i forelesning 6. Se `docs/tdt4120-pensumkontroll-forelesning-6.md`.
-- **Forelesning 12:** kortet `e17a-10` er rettet til `e17a-9` med `oppg: 9`. Teksten er oppgave 9 i 2017 aug. (flytspørsmålet). Oppgave 10 er «P ⊆ co-NP», som er `e17a-10` i forelesning 13. Referansen i `lec12.tsx` er oppdatert. Ingen annen endring i forelesning 12. Se `docs/tdt4120-pensumkontroll-forelesning-12.md`.
+- **Forelesning 6:** `e24a-9` er fjernet fra tema 6. Oppgaven hører til forelesning 13 og vises der (tema 1). Ingen annen endring i forelesning 6. Se `docs/kontroll/tdt4120/tdt4120-pensumkontroll-forelesning-6.md`.
+- **Forelesning 12:** kortet `e17a-10` er rettet til `e17a-9` med `oppg: 9`. Teksten er oppgave 9 i 2017 aug. (flytspørsmålet). Oppgave 10 er «P ⊆ co-NP», som er `e17a-10` i forelesning 13. Referansen i `lec12.tsx` er oppdatert. Ingen annen endring i forelesning 12. Se `docs/kontroll/tdt4120/tdt4120-pensumkontroll-forelesning-12.md`.
 
 ## Avvik og gjenstående
 

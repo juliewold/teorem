@@ -32,9 +32,9 @@ i `src/App.tsx`, så koden bare hentes når en forelesningsside åpnes.
 
 Forelesning 1 er referansen for struktur, visuell standard og kildekontroll. Se:
 
-- `docs/tdt4120-pedagogisk-standard.md`: prinsipper, struktur, kildekrav og arbeidsrutiner.
-- `docs/visuell-standard-simulering.md`: visuell standard, tallbokser og kodevindu.
-- `docs/tdt4120-pensumkontroll-forelesning-1.md`: pensumkontroll med status per mål.
+- `docs/standarder/tdt4120-pedagogisk-standard.md`: prinsipper, struktur, kildekrav og arbeidsrutiner.
+- `docs/standarder/visuell-standard-simulering.md`: visuell standard, tallbokser og kodevindu.
+- `docs/kontroll/tdt4120/tdt4120-pensumkontroll-forelesning-1.md`: pensumkontroll med status per mål.
 
 Filene i `forelesning-01/`: `lec1-temaer.tsx` (temaer og rekkefølge), `lec1-insertion-sim.tsx` (referansesimuleringen),
 `lec1-mac-kode.tsx` (kodevindu), `lec1-kjoretid.tsx` (kjøretid), `lec1-asymptotikk.tsx` (asymptotisk notasjon),
@@ -61,7 +61,7 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
   gjort om til hex-farger i `shared/felles-komponenter.tsx`.
 - **Overlapp med temasidene.** TDT4120 har også temasider i `src/data/curriculum/lessons/tdt4120/`. Innholdet
   overlapper delvis. Det er ikke samordnet.
-- **Eksamensinnhold delvis kontrollert.** Forelesning 1 er kontrollert mot lysarkene, pensumet og alle kortene (se `docs/tdt4120-pensumkontroll-forelesning-1.md`). Eksamenskortene for 2023 og 2024 er kontrollert mot løsningsforslagene. Kortene for 2022, 2025 og 2026 er ikke kontrollert i denne gjennomgangen.
+- **Eksamensinnhold delvis kontrollert.** Forelesning 1 er kontrollert mot lysarkene, pensumet og alle kortene (se `docs/kontroll/tdt4120/tdt4120-pensumkontroll-forelesning-1.md`). Eksamenskortene for 2023 og 2024 er kontrollert mot løsningsforslagene. Kortene for 2022, 2025 og 2026 er ikke kontrollert i denne gjennomgangen.
 ## Opphavsrett og publisering
 
 Materialet inneholder eksamensoppgaver, løsningsforslag og figurer fra NTNU. Bygget legger all kode, også

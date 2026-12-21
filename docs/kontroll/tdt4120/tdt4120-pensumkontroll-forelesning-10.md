@@ -1,8 +1,8 @@
 # Pensumkontroll: forelesning 10 (Korteste vei fra én til alle)
 
-**Visuell kvalitetssikring 2026-12-02:** gul boks bruker markup og rollefarger, sluttstegene viser endelige avstander, og vekter er oliven (`w`). Se `docs/visuell-standard-simulering.md`, avsnitt 37, for kontroller og gjenstående avvik.
+**Visuell kvalitetssikring 2026-12-02:** gul boks bruker markup og rollefarger, sluttstegene viser endelige avstander, og vekter er oliven (`w`). Se `docs/standarder/visuell-standard-simulering.md`, avsnitt 37, for kontroller og gjenstående avvik.
 
-Standarden for arbeidet står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md`.
+Standarden for arbeidet står i `docs/standarder/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/standarder/visuell-standard-simulering.md`.
 
 ## Kilder
 
@@ -134,4 +134,4 @@ Disse er ikke rettet. De er dokumentert, og de står for seg selv i denne forele
 
 ## Erfaringer
 
-Erfaringene om fargematching, distinkte variabelfarger, kontrast, synkronisering og visuell kontroll er skrevet i `docs/tdt4120-pedagogisk-standard.md`, under «Erfaringer fra forelesning 10». De tekniske reglene står i `docs/visuell-standard-simulering.md`, avsnitt 15–17.
+Erfaringene om fargematching, distinkte variabelfarger, kontrast, synkronisering og visuell kontroll er skrevet i `docs/standarder/tdt4120-pedagogisk-standard.md`, under «Erfaringer fra forelesning 10». De tekniske reglene står i `docs/standarder/visuell-standard-simulering.md`, avsnitt 15–17.

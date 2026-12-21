@@ -103,7 +103,7 @@ test("F1 visuell: «varme» står ved pilen med start-forankring, og den gamle s
 });
 
 test("F1 visuell: den pedagogiske standarden beskriver oppgavekortet, ikke åpen-som-standard-regelen", async () => {
-  const doc = await readFile(new URL("../../../docs/tdt4160-pedagogisk-standard.md", base), "utf8");
+  const doc = await readFile(new URL("../../../docs/standarder/tdt4160-pedagogisk-standard.md", base), "utf8");
   assert.ok(doc.includes("Oppgavekort"), "standarden mangler oppgavekortet");
   assert.ok(doc.includes("lukket som standard"), "standarden sier ikke at oppgaver er lukket som standard");
   assert.ok(doc.includes("Regelen om at eksamensløsninger skal være åpne som standard er erstattet"), "den gamle regelen er ikke markert som erstattet");

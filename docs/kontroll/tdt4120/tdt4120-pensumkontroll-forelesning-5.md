@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 5 (Rotfestede trestrukturer)
 
-Kontrollen er gjort 2026-11-29, etter omarbeidingen av forelesning 5. Den følger `docs/tdt4120-pensumkontroll-forelesning-4.md`.
+Kontrollen er gjort 2026-11-29, etter omarbeidingen av forelesning 5. Den følger `docs/kontroll/tdt4120/tdt4120-pensumkontroll-forelesning-4.md`.
 
 **Kilder, i prioritert rekkefølge**
 

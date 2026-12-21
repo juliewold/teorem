@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 3 (Splitt og hersk)
 
-Kontrollen supplerer `docs/tdt4120-kvalitetssikring.md`.
+Kontrollen supplerer `docs/kontroll/tdt4120/tdt4120-kvalitetssikring.md`.
 
 **Kilder**
 

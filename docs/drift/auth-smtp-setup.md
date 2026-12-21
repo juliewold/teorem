@@ -79,7 +79,7 @@ Run this on a non-production stack or test project before any production change,
 4. Check the e-mail log in Resend. Confirm that the mail was delivered and that no error is shown.
 5. Ask for a password reset. The result must be the same for known and unknown addresses.
 
-Confirm first that existing accounts are not affected (see `docs/auth-google-oauth-setup.md`).
+Confirm first that existing accounts are not affected (see `docs/drift/auth-google-oauth-setup.md`).
 
 ## 7. Rollback
 

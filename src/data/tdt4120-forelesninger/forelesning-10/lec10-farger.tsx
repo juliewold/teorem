@@ -3,7 +3,7 @@
 // tabeller, kø, matematikk og gul boks. Fargene er egne CSS-variabler (--c10-*), med lys og mørk variant, så de
 // følger appens temaknapp. De gamle --v-* tokenene i forelesninger.css er ikke endret, fordi godkjente forelesninger bruker dem.
 //
-// Regler (gjelder også kommende forelesninger, se docs/visuell-standard-simulering.md, avsnitt 17):
+// Regler (gjelder også kommende forelesninger, se docs/standarder/visuell-standard-simulering.md, avsnitt 17):
 //  - blå og turkis (cyan/teal) brukes ikke samtidig som variabelfarger
 //  - hver variabel har sin egen tonefamilie: blå, fiolett, skifer, oransje, grønn, gull, rosa, brun, turkis
 //  - oransje og brun, og gull og brun, ligner hverandre. Brun er mørkest, oransje er klarest.

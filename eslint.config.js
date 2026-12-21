@@ -20,7 +20,7 @@ export default defineConfig([
     },
   },
   {
-    // Migrated TDT4120 lecture material (see docs/tdt4120-forelesninger.md). Generated from the original
+    // Migrated TDT4120 lecture material (see docs/fag/tdt4120-forelesninger.md). Generated from the original
     // artifact: it is not yet typed or split, and its exports are not React Refresh boundaries.
     files: ['src/data/tdt4120-forelesninger/**/*.{ts,tsx}'],
     rules: {

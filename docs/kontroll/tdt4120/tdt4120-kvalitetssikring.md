@@ -1,9 +1,9 @@
 # Kvalitetssikring av TDT4120-innhold
 
-Bruk den [pedagogiske standarden](tdt4120-pedagogisk-standard.md) som
+Bruk den [pedagogiske standarden](../../standarder/tdt4120-pedagogisk-standard.md) som
 grunnlag for kilder og dekning. Pensumkontrollene dokumenterer hvilke
 læringsmål som er dekket og hvilke avvik som fortsatt gjelder. Den
-[visuelle standarden](visuell-standard-simulering.md) beskriver felles
+[visuelle standarden](../../standarder/visuell-standard-simulering.md) beskriver felles
 visuelle regler.
 
 ## Kontroll ved innholdsendringer

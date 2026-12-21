@@ -16,7 +16,7 @@ import { FigurBeqHopp, FigurFormater, FigurKallSekvens, FigurRegisterRoller } fr
 
 // Forelesning 3: instruksjoner 2. Samme oppbygging som forelesning 2: ett kort per begrep, figur ved siden av forklaringen,
 // og regneeksempler med mellomsteg. Eksamenskortene er uendret. De gjennomgås samlet senere.
-// Fargeregelen i alle figurer: samme rolle, samme farge (se docs/tdt4160-pedagogisk-standard.md).
+// Fargeregelen i alle figurer: samme rolle, samme farge (se docs/standarder/tdt4160-pedagogisk-standard.md).
 
 // Til hvert tema: hvilke kunnskapstyper som gjelder, slik at du ser hva du må huske selv.
 function Mal({ children }: { children: ReactNode }) {

@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 9 (Minimale spenntrær)
 
-Arbeidsprosessen står i `docs/tdt4120-pedagogisk-standard.md`.
+Arbeidsprosessen står i `docs/standarder/tdt4120-pedagogisk-standard.md`.
 
 ## Kilder
 

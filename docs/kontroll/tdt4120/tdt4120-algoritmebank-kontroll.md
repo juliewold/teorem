@@ -69,7 +69,7 @@ binær haug. For Bellman-Ford er det at alle noder kan nås fra s.
 - Detaljsidene vises i to kolonner fra 700 px innholdsbredde: forklaring til venstre og kjøretid til høyre. Simuleringen
   vises i full bredde under. På smale skjermer stables kolonnene.
 - Mørk modus er kontrollert på detaljsidene for Insertion-Sort, Merge-Sort, Bisect og H9. Lys modus er kontrollert på Bisect. Liggende iPad (1194 px) og telefonbredde (375 px) er testet.
-- Gul forklaringsboks og aktiv kodelinje er rettet med delt styling (se [visuell standard](visuell-standard-simulering.md), avsnitt 25).
+- Gul forklaringsboks og aktiv kodelinje er rettet med delt styling (se [visuell standard](../../standarder/visuell-standard-simulering.md), avsnitt 25).
 - Simuleringene er ikke bygget om. Bare stilen er endret.
 
 ## 5. Endringer i denne runden

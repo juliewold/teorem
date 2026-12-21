@@ -184,7 +184,7 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
 ## Visuell undervisning
 
 > **Status: gjelder fra `refactor/tdt4160-visual-learning`, startet med forelesning 1.** Algdat (TDT4120) er designstandarden.
-> Algdat endres ikke. Kjente kilder: `docs/visuell-standard-simulering.md` og `src/data/tdt4120-forelesninger/shared/`.
+> Algdat endres ikke. Kjente kilder: `docs/standarder/visuell-standard-simulering.md` og `src/data/tdt4120-forelesninger/shared/`.
 
 - **Figuren er hovedundervisningen.** Teksten forklarer det figuren ikke viser. Det som kan vises med en figur, skrives ikke som tekst.
 - **Mindre tekst, uten tap av pensum.** Erstatt lange forklaringer med bedre visualiseringer. Gjentakelser og fyll fjernes.
