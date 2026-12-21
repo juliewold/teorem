@@ -191,7 +191,7 @@ the light palette and component geometry stay intact. */
 [data-theme="dark"] .footer,
 [data-theme="dark"] .footer :is(h3, p) { color: var(--app-background); }
 [data-theme="dark"] .footer-content p { opacity: 1; }
-[data-theme="dark"] .footer-copy { opacity: 1 !important; }
+[data-theme="dark"] .footer-content .footer-copy { opacity: 1; }
 
 /* Legacy light palettes opt into these semantic roles with their original color
    as fallback. Keep these aliases dark-only: light mode remains pixel-identical. */

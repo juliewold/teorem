@@ -22,11 +22,11 @@
 
   opacity: 0.9;
 }
-.footer-copy {
-  margin-top: 12px !important;
+.footer-content .footer-copy {
+  margin-top: 12px;
 
-  font-size: 0.82rem !important;
-  opacity: 0.7 !important;
+  font-size: 0.82rem;
+  opacity: 0.7;
 }
 @media (max-width: 600px){.footer {
     margin-top: 40px;
@@ -38,7 +38,7 @@
 .footer-content p {
     font-size: 0.85rem;
   }
-.footer-copy {
-    margin-top: 10px !important;
+.footer-content .footer-copy {
+    margin-top: 10px;
   }
 }
