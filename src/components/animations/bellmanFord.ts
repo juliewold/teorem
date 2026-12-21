@@ -1,4 +1,4 @@
-import { bellmanFordEdges, bellmanFordNodes } from "../../../../../data/curriculum/lessons/exampleGraphs";
+import { bellmanFordEdges, bellmanFordNodes } from "../../data/curriculum/lessons/exampleGraphs";
 
 // Step-by-step trace of Bellman-Ford(G, w, s) from lecture 10, on the example of the figure. Every
 // edge is relaxed once per pass, in list order, so the table of estimates fills in pass by pass.

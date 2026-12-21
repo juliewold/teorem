@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from "react";
-import { RichText } from "../../curriculumShared";
+import { RichText } from "../../pages/subjects/curriculum/curriculumShared";
 
 export function StablePreviewSize({ children, alternatives }: {
   children: ReactNode;

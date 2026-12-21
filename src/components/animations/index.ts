@@ -1,4 +1,4 @@
-import type { LessonBlock } from "../../../../../data/curriculum/lessons/types";
+import type { LessonBlock } from "../../data/curriculum/lessons/types";
 
 // Shared types for the animation views on the home page and in lesson animations.
 
