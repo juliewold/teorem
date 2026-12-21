@@ -11,8 +11,12 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 PSQL="${PSQL:-/opt/homebrew/bin/psql}"
 URL="${SECURITY_TEST_DB_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}"
-# Production fingerprint read read-only on 2026-12-21 (after 20261228). Before that: 147|dcffb21bd8e5cf5d6677dc6700d9110c.
-EXPECTED_FP="153|aa4bb69f468315fae60a7eea713f2fa4"
+# Production policy fingerprint, read read-only on 2026-12-21 after 20261231 was applied. It matches this
+# local stack exactly. 20261229 and 20261230 do not change public policies, so the value is the same after them.
+# Before 20261231: 153|aa4bb69f468315fae60a7eea713f2fa4. Before 20261229: 147|dcffb21bd8e5cf5d6677dc6700d9110c.
+# Grants (tests/security/state-fingerprint.sql) differ from production by the local Supabase setup and by a few
+# table grants; production also keeps the legacy policy "Admins can delete pdf files" (see database/README.md).
+EXPECTED_FP="153|4e2dfa72ed4086b3763a12ee942c2566"
 STOP_BEFORE="${1:-}"
 # `db reset` acts on the project named by SUPABASE_PROJECT_ID, or on the default project.
 # Refuse to run unless that is set to an isolated test project, so the default stack is never reset.
@@ -30,6 +34,7 @@ MIGRATIONS=(
   20261224_exam_attempts 20261225_exam_bank_answer_protection 20261226_exam_bank_notes_after_answer
   20261227_exam_attempt_account_deletion 20261228_exam_attempt_validation
   20261229_study_object_read_access 20261230_revoke_exam_guard_trigger_execute
+  20261231_study_content_read_access
 )
 if [ -n "$STOP_BEFORE" ]; then
   printf '%s\n' "${MIGRATIONS[@]}" | grep -qx "$STOP_BEFORE" || { echo "unknown migration: $STOP_BEFORE"; exit 1; }
