@@ -27,7 +27,6 @@
   border-color: #a879ee;
   box-shadow: 0 0 0 3px rgb(168 121 238 / 15%);
 }
-@media (max-width: 600px) {
-  .site-search-field :is(input[type="search"], .global-search input) { font-size: 16px; padding-left: 34px; }
-  .site-search-field > svg { left: 10px; width: 16px; }
+@media (max-width: 600px){.site-search-field :is(input[type="search"], .global-search input) { font-size: 16px; padding-left: 34px; }
+.site-search-field > svg { left: 10px; width: 16px; }
 }

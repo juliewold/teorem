@@ -6,34 +6,28 @@
   --lec-ov-w: 760px;
   max-width: var(--lec-ov-w);
 }
-
 .fl-root .lec-ov-head { margin: 0 0 12px; }
-
 .fl-root .lec-ov-kicker {
   margin: 0 0 4px;
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 600;
 }
-
 .fl-root .lec-ov-title {
   margin: 0;
   font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem);
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
-
 .fl-root .lec-ov-intro {
   font-size: 1.02rem;
   line-height: 1.6;
   color: var(--fg);
 }
-
 .fl-root .lec-ov-intro p { margin: 0 0 8px; }
 .fl-root .lec-ov-intro p:last-child { margin-bottom: 0; }
 .fl-root .lec-ov-question { color: var(--muted); }
 .fl-root .lec-ov-question b { color: var(--fg); font-weight: 600; }
-
 /* The figure keeps its own size up to the column width. Wide figures scroll sideways instead of shrinking text. */
 .fl-root .lec-ov-figure { margin: 20px 0 4px; }
 .fl-root .lec-ov-figure-body { overflow-x: auto; }
@@ -50,16 +44,12 @@
 }
 .fl-root .lec-ov-figure-body svg { max-width: 100%; height: auto; }
 .fl-root .lec-ov-figure figcaption { margin-top: 6px; color: var(--muted); font-size: 0.88rem; }
-
 /* Closed sections, read as one list. */
 .fl-root .lec-ov-sections { margin-top: 24px; border-top: 1px solid var(--line); }
-
 /* On a topic page the learning goals sit between the heading and the teaching, in the reading column. */
 .fl-root .lec-topic-goals { max-width: var(--lec-read-w, 760px); margin: 4px 0 20px; }
 .fl-root .lec-topic-goals .lec-ov-sections { margin-top: 0; }
-
 .fl-root .lec-ov-section { border-bottom: 1px solid var(--line); }
-
 .fl-root .lec-ov-section > summary {
   display: flex;
   align-items: center;
@@ -71,35 +61,28 @@
   color: var(--fg);
   font-weight: 650;
 }
-
 .fl-root .lec-ov-section > summary::-webkit-details-marker { display: none; }
 .fl-root .lec-ov-section > summary:hover .lec-ov-section-title { color: var(--accent); }
-
 .fl-root .lec-ov-section > summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
-
 .fl-root .lec-ov-chevron { flex-shrink: 0; color: var(--muted); transition: transform 0.15s ease; }
 .fl-root .lec-ov-section[open] > summary .lec-ov-chevron { transform: rotate(90deg); }
 .fl-root .lec-ov-section-meta { margin-left: auto; color: var(--muted); font-size: 0.86rem; font-weight: 500; }
-
 .fl-root .lec-ov-section-body {
   padding: 0 0 16px 26px;
   font-size: 0.95rem;
   line-height: 1.55;
 }
-
 .fl-root .lec-ov-section-body > :first-child { margin-top: 0; }
 .fl-root .lec-ov-section-body > :last-child { margin-bottom: 0; }
 .fl-root .lec-ov-section-body p { margin: 0 0 8px; }
 .fl-root .lec-ov-section-body h4 { margin: 14px 0 4px; font-size: 0.95rem; }
 .fl-root .lec-ov-section-body ul { margin: 4px 0 8px; padding-left: 1.2em; }
-
 /* Learning goals: code in a narrow column, text beside it, thin lines between goals. */
 .fl-root .lec-goals { margin: 0; padding: 0; list-style: none; }
-
 .fl-root .lec-goal {
   display: grid;
   grid-template-columns: 4.2rem minmax(0, 1fr);
@@ -107,21 +90,17 @@
   padding: 10px 0;
   border-top: 1px solid var(--line);
 }
-
 .fl-root .lec-goal:first-child { border-top: 0; padding-top: 2px; }
-
 .fl-root .lec-goal-code {
   color: var(--fg);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-
 .fl-root .lec-goal-prio { margin-right: 3px; color: var(--accent); }
 .fl-root .lec-goal-main { min-width: 0; }
 .fl-root .lec-ov-section-body .lec-goal-text { margin: 0; }
 .fl-root .lec-ov-section-body .lec-goal-note { margin: 3px 0 0; color: var(--muted); font-size: 0.86rem; }
-
 .fl-root .lec-ov-section-body .lec-goal-links {
   display: flex;
   flex-wrap: wrap;
@@ -129,13 +108,9 @@
   margin: 4px 0 0;
   font-size: 0.88rem;
 }
-
 .fl-root .lec-goal-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .fl-root .lec-goal-links a:hover { text-decoration: underline; }
-
 .fl-root .lec-ov-small { color: var(--muted); font-size: 0.88rem; }
-
-@media (max-width: 599px) {
-  .fl-root .lec-ov-section-body { padding-left: 0; }
-  .fl-root .lec-goal { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 8px; }
+@media (max-width: 599px){.fl-root .lec-ov-section-body { padding-left: 0; }
+.fl-root .lec-goal { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 8px; }
 }

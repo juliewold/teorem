@@ -7,17 +7,14 @@
   font-size: 1rem;
   line-height: 1.6;
 }
-
 .all-pdfs-years {
   display: flex;
   flex-direction: column;
   gap: 3rem;
 }
-
 .all-pdfs-year {
   min-width: 0;
 }
-
 .all-pdfs-year-title {
   margin: 0 0 1.25rem;
 
@@ -26,30 +23,23 @@
   font-size: 1.25rem;
   font-weight: 700;
 }
-
 .all-pdfs-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
-
-@media (max-width: 900px) {
-  .all-pdfs-grid {
+@media (max-width: 900px){.all-pdfs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-@media (max-width: 600px) {
-  .all-pdfs-years {
+@media (max-width: 600px){.all-pdfs-years {
     gap: 2.5rem;
   }
-
-  .all-pdfs-year-title {
+.all-pdfs-year-title {
     margin-bottom: 1rem;
     font-size: 1.1rem;
   }
-
-  .all-pdfs-grid {
+.all-pdfs-grid {
     grid-template-columns: 1fr;
   }
 }

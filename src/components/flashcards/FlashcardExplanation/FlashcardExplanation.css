@@ -1,7 +1,6 @@
 .flashcard-explanation-text + .flashcard-explanation-text {
   margin-top: 0.4rem;
 }
-
 .flashcard-code {
   margin: 0.6rem 0;
   padding: 0.8rem 1rem;
@@ -15,7 +14,6 @@
   overflow-x: auto;
   text-align: left;
 }
-
 .flashcard-code code {
   font: inherit;
 }

@@ -9,13 +9,10 @@
   padding-bottom: 0;
   padding-inline: 0;
 }
-
 /* The lecture root has its own bottom padding (48px). On lecture pages the lecture footer is the bottom. */
 .fl-root:has(.lec-layout) { padding-bottom: 0; }
-
 /* The lecture view is a work surface: the large site footer is left out here and kept on every other page. */
 body:has(.lec-layout) .footer { display: none; }
-
 .fl-root .lec-layout {
   --lec-sidebar-w: 268px;
   display: grid;
@@ -23,11 +20,9 @@ body:has(.lec-layout) .footer { display: none; }
   /* Without the site footer, a short page must still fill the window, so the panel column reaches the bottom. */
   min-height: calc(100vh - var(--lec-top, 0px));
 }
-
 /* The rail is the full-height column behind the panel. The panel inside it is sticky under the top bar. */
 .fl-root .lec-layout > .lec-rail { display: none; }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail { display: block; }
-
 .fl-root .lec-sidebar {
   display: flex;
   flex-direction: column;
@@ -40,7 +35,6 @@ body:has(.lec-layout) .footer { display: none; }
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
-
 .fl-root .lec-sidebar-top {
   display: flex;
   align-items: center;
@@ -48,7 +42,6 @@ body:has(.lec-layout) .footer { display: none; }
   gap: 8px;
   min-height: 36px;
 }
-
 /* The back link uses Teorem's global .back-link colour and weight. Only the layout is set here. */
 .fl-root .lec-back {
   display: inline-flex;
@@ -78,14 +71,12 @@ body:has(.lec-layout) .footer { display: none; }
   background: var(--app-soft);
   color: var(--app-accent);
 }
-
 .fl-root .lec-back:focus-visible,
 .fl-root .lec-icon-btn:focus-visible,
 .fl-root .lec-toggle:focus-visible {
   outline: 2px solid var(--app-accent);
   outline-offset: 2px;
 }
-
 /* The content column. The lecture footer ends the page, with some room below it. */
 .fl-root .lec-main {
   min-width: 0;
@@ -95,7 +86,6 @@ body:has(.lec-layout) .footer { display: none; }
   margin-inline: auto;
   padding: 32px clamp(20px, 3vw, 40px) 40px;
 }
-
 .fl-root .lec-toolbar {
   display: flex;
   align-items: center;
@@ -103,7 +93,6 @@ body:has(.lec-layout) .footer { display: none; }
   margin-bottom: 12px;
   min-width: 0;
 }
-
 .fl-root .lec-toggle {
   display: inline-flex;
   align-items: center;
@@ -120,23 +109,15 @@ body:has(.lec-layout) .footer { display: none; }
   font-weight: 600;
   cursor: pointer;
 }
-
 .fl-root .lec-toggle:hover { border-color: var(--app-accent); }
-
-/* Wide screens: the rail is a column from under the top bar to the bottom of the page.
-   The panel is fixed under the top bar, so its position never changes while the page scrolls. Near the bottom of the
-   page it is shortened to the space left, so it never runs past the rail. */
-@media (min-width: 900px) {
-  .fl-root .lec-layout.is-sidebar-open {
+@media (min-width: 900px){.fl-root .lec-layout.is-sidebar-open {
     grid-template-columns: var(--lec-sidebar-w) minmax(0, 1fr);
   }
-
-  .fl-root .lec-layout.is-sidebar-open > .lec-rail {
+.fl-root .lec-layout.is-sidebar-open > .lec-rail {
     background: var(--surface);
     border-right: 1px solid var(--line);
   }
-
-  .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
+.fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
     position: fixed;
     top: var(--lec-top);
     left: 0;
@@ -148,8 +129,7 @@ body:has(.lec-layout) .footer { display: none; }
     overflow: hidden;
     background: none;
   }
-
-  /* Only the theme list and the progress scroll, together. Back link, lecture switcher and overview stay in place. */
+/* Only the theme list and the progress scroll, together. Back link, lecture switcher and overview stay in place. */
   .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar > .lec-scroll {
     flex: 0 1 auto;
     min-height: 0;
@@ -159,31 +139,22 @@ body:has(.lec-layout) .footer { display: none; }
     scrollbar-width: thin;
     scrollbar-color: var(--line) transparent;
   }
-
-  /* Short windows: the header takes less room, so more of the theme list fits. */
-  @media (max-height: 640px) {
-    .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
+@media (max-height: 640px){.fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
       gap: 10px;
       padding-top: 12px;
     }
-
-    .fl-root .lec-layout.is-sidebar-open .lec-menu-summary { padding-bottom: 8px; }
-  }
+.fl-root .lec-layout.is-sidebar-open .lec-menu-summary { padding-bottom: 8px; }
 }
-
-/* Phones: the panel sits above the content, separated by a line. */
-@media (max-width: 899px) {
-  .fl-root .lec-layout.is-sidebar-open > .lec-rail {
+}
+@media (max-width: 899px){.fl-root .lec-layout.is-sidebar-open > .lec-rail {
     background: var(--surface);
     border-bottom: 1px solid var(--line);
   }
-
-  .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
+.fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
     max-height: min(65vh, 580px);
     overflow-y: auto;
     overscroll-behavior: contain;
     padding-bottom: 16px;
   }
-
-  .fl-root .lec-main { padding-top: 24px; padding-inline: 20px; }
+.fl-root .lec-main { padding-top: 24px; padding-inline: 20px; }
 }

@@ -8,7 +8,6 @@
   background: white;
   box-shadow: 0 16px 40px rgba(28, 21, 40, 0.12);
 }
-
 .slash-menu-item {
   display: flex;
   width: 100%;
@@ -21,12 +20,10 @@
   cursor: pointer;
   text-align: left;
 }
-
 .slash-menu-item:hover,
 .slash-menu-item.is-selected {
   background: #f5f1fb;
 }
-
 .slash-menu-icon {
   display: flex;
   width: 38px;
@@ -38,17 +35,14 @@
   background: #f4effb;
   color: #7a54d8;
 }
-
 .slash-menu-text {
   min-width: 0;
 }
-
 .slash-menu-title {
   color: #27242d;
   font-size: 0.95rem;
   font-weight: 600;
 }
-
 .slash-menu-description {
   margin-top: 2px;
   overflow: hidden;
@@ -57,7 +51,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .slash-menu-empty {
   padding: 1rem;
   color: #8a8494;

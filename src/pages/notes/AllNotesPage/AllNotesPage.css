@@ -7,17 +7,14 @@
   font-size: 1rem;
   line-height: 1.6;
 }
-
 .all-notes-years {
   display: flex;
   flex-direction: column;
   gap: 3rem;
 }
-
 .all-notes-year {
   min-width: 0;
 }
-
 .all-notes-year-title {
   margin: 0 0 1.25rem;
 
@@ -26,30 +23,23 @@
   font-size: 1.25rem;
   font-weight: 700;
 }
-
 .all-notes-subject-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
-
-@media (max-width: 900px) {
-  .all-notes-subject-grid {
+@media (max-width: 900px){.all-notes-subject-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
-@media (max-width: 600px) {
-  .all-notes-years {
+@media (max-width: 600px){.all-notes-years {
     gap: 2.5rem;
   }
-
-  .all-notes-year-title {
+.all-notes-year-title {
     margin-bottom: 1rem;
     font-size: 1.1rem;
   }
-
-  .all-notes-subject-grid {
+.all-notes-subject-grid {
     grid-template-columns: 1fr;
   }
 }

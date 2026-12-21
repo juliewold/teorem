@@ -7,17 +7,14 @@
   color: var(--app-text);
   box-shadow: 0 18px 48px rgb(0 0 0 / 0.18);
 }
-
 .exam-start-dialog::backdrop {
   background: rgb(20 16 36 / 0.42);
 }
-
 .exam-start-dialog h2 {
   margin: 0 0 14px;
   font-size: 1.2rem;
   line-height: 1.25;
 }
-
 .exam-start-facts {
   display: grid;
   gap: 0;
@@ -26,7 +23,6 @@
   border-radius: 10px;
   overflow: hidden;
 }
-
 .exam-start-facts > div {
   display: flex;
   align-items: center;
@@ -34,22 +30,18 @@
   gap: 12px;
   padding: 9px 12px;
 }
-
 .exam-start-facts > div + div {
   border-top: 1px solid var(--app-border);
 }
-
 .exam-start-facts dt {
   color: var(--app-muted);
   font-size: 0.92rem;
 }
-
 .exam-start-facts dd {
   margin: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-
 .exam-start-facts select {
   min-height: 34px;
   padding: 0 8px;
@@ -59,11 +51,9 @@
   color: var(--app-text);
   font: inherit;
 }
-
 .exam-start-total dd {
   color: var(--app-accent);
 }
-
 .exam-start-info {
   display: grid;
   gap: 6px;
@@ -73,19 +63,16 @@
   font-size: 0.92rem;
   line-height: 1.45;
 }
-
 .exam-start-error {
   margin: 0 0 12px;
   color: var(--app-danger, #b42318);
   font-size: 0.92rem;
 }
-
 .exam-start-actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
 }
-
 .exam-start-actions button {
   min-height: 40px;
   padding: 0 16px;
@@ -94,19 +81,16 @@
   font-weight: 600;
   cursor: pointer;
 }
-
 .exam-start-cancel {
   border: 1px solid var(--app-border);
   background: transparent;
   color: var(--app-text);
 }
-
 .exam-start-confirm {
   border: 0;
   background: var(--app-accent);
   color: #fff;
 }
-
 .exam-start-actions button:disabled {
   opacity: 0.6;
   cursor: default;
