@@ -1,26 +1,12 @@
 import { Check } from "lucide-react";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { supabase } from "../../../lib/supabase";
 import type { FlashcardLevel } from "../../../services/study/flashcardProgressService";
 import { flashcardStatusFilterLabels } from "../../../services/study/flashcardProgressStats";
-import "../../../components/flashcards/FlashcardPractice/FlashcardPractice.css";
+import "../../flashcards/FlashcardPractice/FlashcardPractice.css";
 import { examCardId, type ExamBankCard, type ExamProgress } from "./examBankData";
-
-type ProgressState = {
-  progress: ExamProgress;
-  ready: boolean;
-  error: string;
-  saving: string | null;
-  rate: (id: string, level: FlashcardLevel) => Promise<void>;
-};
-
-const empty = new Map();
-const ProgressContext = createContext<ProgressState>({
-  progress: empty, ready: false, error: "", saving: null, rate: async () => {},
-});
-
-export const useExamBankProgress = () => useContext(ProgressContext);
+import { ExamBankProgressContext, emptyExamProgress, useExamBankProgress, type ExamBankProgressState } from "./examBankContext";
 
 export function ExamBankProgressProvider({ children }: { children: ReactNode }) {
   const { user } = useContext(AuthContext);
@@ -28,7 +14,7 @@ export function ExamBankProgressProvider({ children }: { children: ReactNode }) 
 }
 
 function UserProgress({ userId, children }: { userId?: string; children: ReactNode }) {
-  const [progress, setProgress] = useState<ExamProgress>(empty);
+  const [progress, setProgress] = useState<ExamProgress>(emptyExamProgress);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState<string | null>(null);
@@ -83,7 +69,7 @@ function UserProgress({ userId, children }: { userId?: string; children: ReactNo
     }
   }
 
-  return <ProgressContext.Provider value={{ progress, ready, error, saving, rate }}>{children}</ProgressContext.Provider>;
+  return <ExamBankProgressContext.Provider value={{ progress, ready, error, saving, rate } satisfies ExamBankProgressState}>{children}</ExamBankProgressContext.Provider>;
 }
 
 const ratingLevels = ["red", "yellow", "green"] as const;

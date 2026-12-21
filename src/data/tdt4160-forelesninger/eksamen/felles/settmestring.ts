@@ -1,5 +1,5 @@
-import { countExamLevels, type ExamBankCard, type ExamCardEntry } from "../../../tdt4120-forelesninger/eksamen/examBankData";
-import { useExamBankProgress } from "../../../tdt4120-forelesninger/eksamen/examBankProgress";
+import { countExamLevels, type ExamBankCard, type ExamCardEntry } from "../../../../components/exams/examBank/examBankData";
+import { useExamBankProgress } from "../../../../components/exams/examBank/examBankContext";
 import { BANK_IDS } from "./bankliste";
 import type { EksamensSett } from "./kort";
 

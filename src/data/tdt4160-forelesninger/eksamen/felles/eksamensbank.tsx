@@ -1,7 +1,7 @@
 import { FlashcardProgressBar } from "../../../../components/flashcards/FlashcardProgressBar/FlashcardProgressBar";
 import { flashcardStatusFilterLabels as labels } from "../../../../services/study/flashcardProgressStats";
-import { levels } from "../../../tdt4120-forelesninger/eksamen/examBankData";
-import "../../../tdt4120-forelesninger/eksamen/examBank.css";
+import { levels } from "../../../../components/exams/examBank/examBankData";
+import "../../../../components/exams/examBank/examBank.css";
 import { FL_BASE } from "../../routes";
 import { SETT_INFO } from "./eksamenssett";
 import type { EksamensSett } from "./kort";

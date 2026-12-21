@@ -1,6 +1,6 @@
 // Se docs/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { isOrdinaryExamCard } from "../eksamen/examBankData";
+import { isOrdinaryExamCard } from "../../../components/exams/examBank/examBankData";
 import { LVL } from "./levels";
 import { kjoretidRader, VARIABLER } from "./kjoretid";
 import { HV } from "./hvordan";

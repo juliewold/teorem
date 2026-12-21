@@ -7,7 +7,7 @@ import {
   type ExamBankCard,
   type ExamBankLecture,
   type ExamCardEntry,
-} from "./examBankData";
+} from "../../../components/exams/examBank/examBankData";
 
 let bank: ReturnType<typeof buildExamBank> | undefined;
 const getBank = () =>

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import "../../../data/tdt4120-forelesninger/forelesninger.css";
-import { ExamBankProgressProvider } from "../../../data/tdt4120-forelesninger/eksamen/examBankProgress";
+import { ExamBankProgressProvider } from "../../../components/exams/examBank/examBankProgress";
 import type { LectureAppDefinition } from "../../../components/lecture/LectureTopicPage/lectureApp";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { loadLectureApp } from "../../../services/subjects/lectureApps";
