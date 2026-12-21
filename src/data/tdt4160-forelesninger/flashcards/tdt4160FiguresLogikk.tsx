@@ -1,6 +1,6 @@
 // Logikkfigurer for TDT4160-flashcards: porter, dekoder, lås, vippe, 1-bits og 32-bits ALU og ALU-kontroll.
 // Hver figur tegner det som er gitt i spørsmålet og skjuler svaret. Variant-format er beskrevet ved hver komponent.
-import { Svg } from "../../../data/curriculum/lessons/figureKit";
+import { Svg } from "../../curriculum/lessons/figureKit";
 import { Boks, Linje, NOYTRAL, Rute, stil, Tekst } from "./tdt4160FigureKit";
 
 const bit = (tegn: string | undefined) => (tegn === "1" ? 1 : 0);

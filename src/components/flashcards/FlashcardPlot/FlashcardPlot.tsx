@@ -3,7 +3,7 @@ import "./FlashcardPlot.css";
 import type { ComponentType } from "react";
 
 import { Svg } from "../../../data/curriculum/lessons/figureKit";
-import { tdt4160Figures } from "./tdt4160FigureRegistry";
+import { tdt4160Figures } from "../../../data/tdt4160-forelesninger/flashcards/tdt4160FigureRegistry";
 import {
   CLTFigure,
   ConfidenceIntervalsFigure,

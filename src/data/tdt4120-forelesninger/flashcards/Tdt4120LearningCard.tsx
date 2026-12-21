@@ -1,9 +1,9 @@
-import { MathText } from "../../common/MathText/MathText";
-import { PracticeCardBody, type PracticeCardProps } from "../FlashcardPractice/FlashcardPractice";
-import type { FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
-import { runtimeCards } from "../../../data/flashcards/tdt4120RuntimeCards";
+import { MathText } from "../../../components/common/MathText/MathText";
+import { PracticeCardBody, type PracticeCardProps } from "../../../components/flashcards/FlashcardPractice/FlashcardPractice";
+import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
+import { runtimeCards } from "../../flashcards/tdt4120RuntimeCards";
 import { runtimeLearningAids } from "./runtimeAids";
-import "../../../data/tdt4120-forelesninger/forelesninger.css";
+import "../forelesninger.css";
 import "./Tdt4120LearningAids.css";
 
 type DerivationStep = { lines: string; text: string; cost: string };
