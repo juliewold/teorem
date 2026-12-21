@@ -1,4 +1,4 @@
-import { dagEdges, dagOrder } from "../../../../../data/curriculum/lessons/exampleGraphs";
+import { dagEdges, dagOrder } from "../../data/curriculum/lessons/exampleGraphs";
 
 // Step-by-step trace of DAG-Shortest-Paths(G, w, s) from lecture 10, on the example of the figure. The
 // vertices are processed in topological order, so every edge into a vertex has been relaxed before the

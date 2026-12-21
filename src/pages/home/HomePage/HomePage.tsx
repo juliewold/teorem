@@ -1,16 +1,16 @@
 import "./HomePage.css";
 import { homeDescription } from "../../../seo/pages";
-import "../../subjects/curriculum/lecture/animations/animations.css";
+import "../../../components/animations/animations.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Eye, Layers, PencilLine } from "lucide-react";
 import { tdt4120Curriculum } from "../../../data/curriculum/tdt4120";
 import { kongruensQuestions } from "../../../data/practiceQuestions/tma4412/kongruens";
-import { BfsView, DijkstraView } from "../../subjects/curriculum/lecture/animations/GraphViews";
-import { traceDijkstra } from "../../subjects/curriculum/lecture/animations/dijkstra";
-import { InsertionSortView } from "../../subjects/curriculum/lecture/animations/InsertionSortView";
-import { StablePreviewSize } from "../../subjects/curriculum/lecture/animations/StablePreviewSize";
-import { traceInsertionSort } from "../../subjects/curriculum/lecture/animations/insertionSort";
+import { BfsView, DijkstraView } from "../../../components/animations/GraphViews";
+import { traceDijkstra } from "../../../components/animations/dijkstra";
+import { InsertionSortView } from "../../../components/animations/InsertionSortView";
+import { StablePreviewSize } from "../../../components/animations/StablePreviewSize";
+import { traceInsertionSort } from "../../../components/animations/insertionSort";
 import noteOne from "../../../assets/notat.png";
 import noteTwo from "../../../assets/notat-2.png";
 

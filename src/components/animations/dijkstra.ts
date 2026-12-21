@@ -1,4 +1,4 @@
-import { shortestPathEdges, shortestPathNodes } from "../../../../../data/curriculum/lessons/exampleGraphs";
+import { shortestPathEdges, shortestPathNodes } from "../../data/curriculum/lessons/exampleGraphs";
 
 // Step-by-step trace of Dijkstra(G, w, s) from lecture 10, on the example graph of the figure.
 // Each frame is one extraction or one relaxation, so the estimates change where the caption says.

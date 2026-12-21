@@ -64,7 +64,7 @@ test('a note links to one task and cannot be picked for another', () => {
   assert.deepEqual([...links.collectLinkedNoteIdsExcept(all, 'e1', '3a')].sort(), ['n1', 'n2', 'n3']);
 });
 
-const state = await import('../src/hooks/examTaskProgressState.ts');
+const state = await import('../src/services/exams/examTaskProgressState.ts');
 
 test('progress from another exam is never shown or saved for this exam', () => {
   const loadedForE1 = { examId: 'e1', completed: new Set(['1a']) };

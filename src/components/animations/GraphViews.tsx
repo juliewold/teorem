@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { AnimationViewProps } from ".";
-import { bellmanFordEdges, bellmanFordNodes, clothesGraph, clothesPositions, dagEdges, dagOrder, dagPositions, sccGraph, sccPositions, shortestPathEdges, shortestPathNodes, shortestPathPositions, traversalGraph, traversalPositions } from "../../../../../data/curriculum/lessons/exampleGraphs";
+import { bellmanFordEdges, bellmanFordNodes, clothesGraph, clothesPositions, dagEdges, dagOrder, dagPositions, sccGraph, sccPositions, shortestPathEdges, shortestPathNodes, shortestPathPositions, traversalGraph, traversalPositions } from "../../data/curriculum/lessons/exampleGraphs";
 import { AlgorithmLayout, GraphCanvas, type GraphEdge, type GraphNode } from "./graphCanvas";
 import { traceBfs } from "./bfs";
 import { kindName, traceDfs } from "./dfs";

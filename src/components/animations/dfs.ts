@@ -1,4 +1,4 @@
-import { traversalGraph } from "../../../../../data/curriculum/lessons/exampleGraphs";
+import { traversalGraph } from "../../data/curriculum/lessons/exampleGraphs";
 
 // Step-by-step trace of DFS(G) with DFS-Visit from lecture 8, on the example graph of the figures.
 // The call stack is shown, so the student sees the algorithm go deep, come back, and go deep again.

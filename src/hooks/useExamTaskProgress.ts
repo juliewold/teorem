@@ -7,7 +7,7 @@ import {
   progressForExam,
   toggleCompletedTask,
   type LoadedExamProgress,
-} from "./examTaskProgressState";
+} from "../services/exams/examTaskProgressState";
 
 const EMPTY_TASKS: Set<string> = new Set();
 

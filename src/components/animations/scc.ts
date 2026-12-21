@@ -1,4 +1,4 @@
-import { sccGraph } from "../../../../../data/curriculum/lessons/exampleGraphs";
+import { sccGraph } from "../../data/curriculum/lessons/exampleGraphs";
 import { traceDfs, type DfsFrame } from "./dfs";
 
 // Step-by-step trace of Strongly-Connected-Components(G) from lecture 8 (Kosaraju, CLRS 20.5), on the

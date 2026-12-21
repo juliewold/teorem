@@ -1,4 +1,4 @@
-import { clothesGraph } from "../../../../../data/curriculum/lessons/exampleGraphs";
+import { clothesGraph } from "../../data/curriculum/lessons/exampleGraphs";
 import { traceDfs, type DfsFrame } from "./dfs";
 
 // Step-by-step trace of Topological-Sort(G) from lecture 8: DFS runs as usual, and each vertex is
