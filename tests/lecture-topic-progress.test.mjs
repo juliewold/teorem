@@ -4,7 +4,6 @@ import { test } from "node:test";
 import vm from "node:vm";
 import { createClient } from "@supabase/supabase-js";
 import ts from "typescript";
-import { DEFAULT_LECTURE_SUBJECT_ID } from "../src/services/subjects/subjectConfig.ts";
 
 const source = await readFile(new URL("../src/services/progress/progressService.ts", import.meta.url), "utf8");
 const { outputText } = ts.transpileModule(source, {
@@ -15,11 +14,6 @@ async function setup(fetch) {
   const client = createClient("https://supabase.example.test", "test-key", { global: { fetch } });
   const service = new vm.SourceTextModule(outputText);
   await service.link((specifier) => {
-    if (specifier.endsWith("subjectConfig")) {
-      return new vm.SyntheticModule(["DEFAULT_LECTURE_SUBJECT_ID"], function () {
-        this.setExport("DEFAULT_LECTURE_SUBJECT_ID", DEFAULT_LECTURE_SUBJECT_ID);
-      });
-    }
     return new vm.SyntheticModule(["supabase"], function () {
       this.setExport("supabase", client);
     });
@@ -42,9 +36,55 @@ test("loads only the reader's topic progress for the selected lecture", async ()
     return response([{ item_id: itemId, completed: true, rating: 4 }]);
   });
 
-  const result = await getLectureTopicProgress(userId, "2a");
+  const result = await getLectureTopicProgress(userId, "2a", "tdt4120");
   assert.deepEqual(result.get(itemId), { completed: true, rating: 4 });
 });
+
+test("progress for one course never includes lectures with the same number in another course", async () => {
+  const requested = [];
+  const { getLectureTopicProgress } = await setup(async input => {
+    requested.push(new URL(input).searchParams.get("item_id"));
+    return response([]);
+  });
+
+  await getLectureTopicProgress(userId, "2a", "tma4412");
+  await getLectureTopicProgress(userId, "2a", "tdt4160");
+  assert.deepEqual(requested, ["like.tma4412/2a/%", "like.tdt4160/2a/%"]);
+});
+
+test("the lecture progress subject has no default, so every caller names its course", async () => {
+  const service = await readFile(new URL("../src/services/progress/progressService.ts", import.meta.url), "utf8");
+  const hook = await readFile(new URL("../src/components/progress/LectureTopicProgress/useLectureTopicProgress.ts", import.meta.url), "utf8");
+  assert.match(service, /function getLectureTopicProgress\(userId: string, lectureId: string, subjectId: string\)/);
+  assert.match(hook, /function useLectureTopicProgress\(userId: string \| undefined, lectureId: string, subjectId: string\)/);
+  assert.doesNotMatch(service + hook, /DEFAULT_LECTURE_SUBJECT_ID/);
+});
+
+test("every call site of the lecture progress hook and reader passes a course", async () => {
+  const root = new URL("../src/", import.meta.url);
+  const files = await collectSourceFiles(new URL(".", root));
+  const calls = [];
+  for (const file of files) {
+    const text = await readFile(file, "utf8");
+    for (const match of text.matchAll(/\b(useLectureTopicProgress|getLectureTopicProgress)\(([^()]*)\)/g)) {
+      calls.push({ file: file.pathname.split("/src/")[1], name: match[1], args: match[2].split(",").length });
+    }
+  }
+  assert.ok(calls.length >= 3, "expected the lecture pages and the service to be found");
+  for (const call of calls) assert.equal(call.args, 3, `${call.file} calls ${call.name} without a course`);
+});
+
+async function collectSourceFiles(dir) {
+  const { readdir } = await import("node:fs/promises");
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const url = new URL(entry.name + (entry.isDirectory() ? "/" : ""), dir);
+    if (entry.isDirectory()) files.push(...await collectSourceFiles(url));
+    else if (/\.(ts|tsx)$/.test(entry.name)) files.push(url);
+  }
+  return files;
+}
 
 test("keeps read state and rating independent, including a concurrent first save", async () => {
   let row;

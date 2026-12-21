@@ -206,14 +206,10 @@ const studyPlan = [
 export const activeTdt4120CardIds = studyPlan.map(([id]): string => id);
 
 // Only these are hidden, so cards created later in flashcard admin show up without a code change.
-const inactiveIds = new Set<string>(
+// The subject configuration loads this set on demand (see services/subjects/subjectConfig.ts).
+export const inactiveTdt4120CardIds: ReadonlySet<string> = new Set<string>(
   runtimeStudyPlan.map(([id]): string => id).filter((id) => !activeTdt4120CardIds.includes(id)),
 );
-/** PostgREST list for `.not("id", "in", ...)`. */
-export const inactiveTdt4120Filter = `(${[...inactiveIds].join(",")})`;
-export function isActiveFlashcard(subjectId: string, cardId: string): boolean {
-  return subjectId !== "tdt4120" || !inactiveIds.has(cardId);
-}
 
 export const runtimeStudyMetadata = new Map(
   studyPlan.map(([id, lecture, priority], rank) => [id as string, { lecture, priority, rank }] as const),

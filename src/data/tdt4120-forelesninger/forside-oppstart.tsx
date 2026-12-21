@@ -9,7 +9,7 @@ import { LectureSidebar } from "../../components/lecture/LectureSidebar/LectureS
 import { LectureLayout } from "../../components/lecture/LectureLayout/LectureLayout";
 import { useLectureSidebarOpen } from "../../components/lecture/LectureLayout/useLectureSidebarOpen";
 import { LectureTopicFooter } from "../../components/lecture/LectureTopicFooter/LectureTopicFooter";
-import { FL_BASE } from "./routes";
+import { FL_BASE, SUBJECT_ID } from "./routes";
 
 // The subject page is the table of contents for the lectures, so the back link goes there.
 const SUBJECT_HREF = "#/fag/tdt4120";
@@ -174,7 +174,7 @@ export function LectureView({ lecKey, theme }) {
 }
 
 function LectureWithProgress({ userId, lecKey, theme }) {
-  const topicProgress = useLectureTopicProgress(userId, lecKey);
+  const topicProgress = useLectureTopicProgress(userId, lecKey, SUBJECT_ID);
   const L = getLectures()[lecKey];
   const T = L.themes;
   const { search } = useLocation();

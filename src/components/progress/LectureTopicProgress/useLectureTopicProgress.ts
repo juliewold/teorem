@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { DEFAULT_LECTURE_SUBJECT_ID } from "../../../services/subjects/subjectConfig";
 import {
   getLectureTopicProgress,
   saveLectureTopicProgress,
@@ -8,7 +7,7 @@ import {
 
 const unread: Progress = { completed: false, rating: 0 };
 
-export function useLectureTopicProgress(userId: string | undefined, lectureId: string, subjectId = DEFAULT_LECTURE_SUBJECT_ID) {
+export function useLectureTopicProgress(userId: string | undefined, lectureId: string, subjectId: string) {
   const [items, setItems] = useState(new Map<string, Progress>());
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");

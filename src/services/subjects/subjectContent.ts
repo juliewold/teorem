@@ -1,6 +1,5 @@
 import { supabase } from "../../lib/supabase";
 import { getCurriculumConfig } from "../../data/curriculum";
-import { practiceQuestions } from "../../data/practiceQuestions";
 
 import { subjectConfig } from "./subjectConfig";
 
@@ -15,7 +14,7 @@ export const hasCurriculumContent = (subjectId: string) =>
   getCurriculumConfig(subjectId) !== undefined;
 
 export const hasPracticeQuestions = (subjectId: string) =>
-  practiceQuestions.some((question) => question.subjectId === subjectId);
+  subjectConfig(subjectId).practiceQuestions === true;
 
 export const hasStaticSubjectContent = (subjectId: string) =>
   hasStaticLectures(subjectId) ||

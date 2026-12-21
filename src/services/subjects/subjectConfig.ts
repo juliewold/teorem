@@ -1,8 +1,10 @@
-import { inactiveTdt4120Filter } from "../../data/flashcards/tdt4120StudyPlan.ts";
-
 /**
  * The settings that differ between courses. A new course is added here, not by adding its id to
  * components or services. Each key is optional, and a course without a key gets the default behaviour.
+ *
+ * This file describes what a course supports. It does not decide whether a course is published or who may
+ * read it: that is in the database (subject_publications, subject_feature_publications and the study_access
+ * read rules). Keep this file free of course content imports; load content on demand instead.
  */
 export type SubjectConfig = {
   /** Lecture content is bundled in the app, not stored in the database. Old tema pages redirect. */
@@ -19,8 +21,13 @@ export type SubjectConfig = {
   learningAids?: { slugPrefix: string };
   /** The lecture path segment that is the algorithm bank. */
   algorithmBankSegment?: string;
-  /** Flashcards that are not in the active study plan. Hidden everywhere except the admin editor. */
-  inactiveFlashcardFilter?: string;
+  /**
+   * Flashcards that are not in the active study plan. Hidden everywhere except the admin editor.
+   * Loaded on demand, so the study plan data is not imported by this file.
+   */
+  inactiveFlashcards?: () => Promise<ReadonlySet<string>>;
+  /** The course has questions in src/data/practiceQuestions. Keep in step with that data (see tests). */
+  practiceQuestions?: boolean;
   /** Topic groups on the practice page. */
   practiceTopicGroups?: readonly { title: string; topics: readonly string[] }[];
   /**
@@ -44,7 +51,7 @@ export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
     hideEmptyTopics: true,
     learningAids: { slugPrefix: "runtime-" },
     algorithmBankSegment: "alg",
-    inactiveFlashcardFilter: inactiveTdt4120Filter,
+    inactiveFlashcards: () => import("../../data/flashcards/tdt4120StudyPlan.ts").then(module => module.inactiveTdt4120CardIds),
     exams: { bank: true },
   },
   tdt4160: {
@@ -53,6 +60,7 @@ export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
     exams: { lecturePageSets: true },
   },
   tma4412: {
+    practiceQuestions: true,
     practiceTopicGroups: [
       {
         title: "📘 Mengder og logikk",
@@ -82,8 +90,14 @@ export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
   },
 };
 
-/** The course whose lecture progress is used when no course is given. */
-export const DEFAULT_LECTURE_SUBJECT_ID = "tdt4120";
+/** The inactive flashcard ids for a course, or undefined when it has none. */
+export async function loadInactiveFlashcardIds(subjectId: string): Promise<ReadonlySet<string> | undefined> {
+  const load = subjectConfig(subjectId).inactiveFlashcards;
+  return load ? load() : undefined;
+}
+
+/** The PostgREST list used in `.not("id", "in", ...)` for the given ids. */
+export const notInList = (ids: ReadonlySet<string>): string => `(${[...ids].join(",")})`;
 
 /** The settings for a course. Unknown ids, including inherited names such as "constructor", get none. */
 export function subjectConfig(subjectId: string | undefined): SubjectConfig {
