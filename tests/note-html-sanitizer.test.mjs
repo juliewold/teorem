@@ -83,3 +83,44 @@ test("leaves real KaTeX output unchanged", async () => {
     }
   }
 });
+
+// Regression set: vectors that run script, load external content or smuggle a javascript: URL
+// through SVG, MathML, encoding tricks, form attributes or parser quirks. Each must come out inert.
+const EXECUTABLE = /javascript:|\bon[a-z]+\s*=|<script|<iframe|<object|<embed|<form|<base|<meta|<link|<animate|<set\b|formaction|srcdoc|@import|data:text\/html/i;
+
+test("neutralises known script-execution vectors in note HTML", () => {
+  // The matcher must flag unsanitised input, otherwise the assertions below prove nothing.
+  assert.equal(EXECUTABLE.test('<a href="javascript:alert(1)">x</a>'), true);
+  const vectors = [
+    '<svg><animate attributeName="href" values="javascript:alert(1)"/><a><text>x</text></a></svg>',
+    '<svg><set attributeName="href" to="javascript:alert(1)"/><a><text>x</text></a></svg>',
+    '<svg onload="alert(1)"></svg>',
+    '<svg><use href="data:image/svg+xml;base64,PHN2Zy8+"/></svg>',
+    '<svg><foreignObject><iframe src="javascript:alert(1)"></iframe></foreignObject></svg>',
+    '<a href="JaVaScRiPt:alert(1)">x</a>',
+    '<a href="&#106;avascript:alert(1)">x</a>',
+    '<a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==">x</a>',
+    '<img src="x" srcset="javascript:alert(1) 1x">',
+    '<details open ontoggle="alert(1)">x</details>',
+    '<math><mi xlink:href="javascript:alert(1)">x</mi></math>',
+    '<math><mtext><table><mglyph><style><img src=x onerror=alert(1)></style></mglyph></table></mtext></math>',
+    '<style>@import "https://example.invalid/x.css";</style><p>x</p>',
+    '<button formaction="javascript:alert(1)">x</button>',
+    '<form><button formaction="https://example.invalid">x</button></form>',
+    '<iframe srcdoc="<script>alert(1)</script>"></iframe>',
+    '<noscript><p title="</noscript><img src=x onerror=alert(1)>">',
+    '<img src=x onerror=alert(1)//',
+    '<base href="https://example.invalid/"><a href="x">x</a>',
+    '<meta http-equiv="refresh" content="0;url=https://example.invalid">',
+    '<link rel="import" href="https://example.invalid/x.html">',
+  ];
+  for (const vector of vectors) {
+    const out = clean(vector);
+    assert.equal(EXECUTABLE.test(out), false, `${vector} -> ${out}`);
+  }
+});
+
+test("keeps https links in note HTML", () => {
+  const out = clean('<a href="https://example.invalid/kilde">kilde</a>');
+  assert.match(out, /href="https:\/\/example\.invalid\/kilde"/);
+});
